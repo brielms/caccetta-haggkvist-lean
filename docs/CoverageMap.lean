@@ -1,6 +1,7 @@
 import checkpoints.shen_extension.CompromiseQuotaReplay
 import checkpoints.shen_extension.SymbolicQuotaSweep
 import checkpoints.shen_extension.SharedBankOrderTransfer
+import checkpoints.shen_extension.WideQuotaWindow
 
 namespace LeanCH.BR.CoverageMapPreview
 open CHRuleCatalog ProjectedQuotaTransfer
@@ -16,6 +17,7 @@ def rule (n r q : ℕ) : Nat :=
   else if SinkDepthCover.Fits n r q then 7
   else if LowShellCycleSelection.searchedWindow n r q then 8
   else if SharedBankOrderTransfer.Window n r q projectionFloor then 9
+  else if WideQuotaWindow.Window n r q projectionFloor then 10
   else 0
 
 theorem zero_on_bad (p : Input) (bad : Bad p) : rule p.n p.s (cutoff p) = 0 := by
@@ -33,14 +35,20 @@ theorem zero_on_bad (p : Input) (bad : Bad p) : rule p.n p.s (cutoff p) = 0 := b
     rintro ⟨h,le⟩; exact (triangle h).not_gt (by omega), quota, strip, fifth,
     Nat.not_lt_of_ge (ShellBankFrontier.native_order p bad),
     SinkDepthCover.exclude bad, LowShellCycleSelection.outside_search bad,
-    SharedBankOrderTransfer.from_prefix bad]
+    SharedBankOrderTransfer.from_prefix bad, WideQuotaWindow.from_prefix bad]
 
 /-- Both degree-nine results in the README appear in the generated map. -/
 example : rule 34 9 (CH.ceilDiv 34 9) ≠ 0 ∧ rule 35 9 (CH.ceilDiv 35 9) ≠ 0 := by decide
 
+/-- The wide-cutoff rule fires at the first degree above the closed ones, one order above the quota window. -/
+example : rule (projectionFloor*(projectionFloor-1)+2) projectionFloor
+    (CH.ceilDiv (projectionFloor*(projectionFloor-1)+2) projectionFloor) = 10 := by decide
+
 #print axioms zero_on_bad
 #eval do
   for r in [1:13] do
-    let cells := (List.range 275).map fun i => Char.ofNat (48 + rule (i+1) r (CH.ceilDiv (i+1) r))
+    let cells := (List.range 275).map fun i =>
+      let id := rule (i+1) r (CH.ceilDiv (i+1) r)
+      Char.ofNat (if id < 10 then 48 + id else 55 + id)
     IO.println s!"ROW {r} {String.ofList cells}"
 end LeanCH.BR.CoverageMapPreview

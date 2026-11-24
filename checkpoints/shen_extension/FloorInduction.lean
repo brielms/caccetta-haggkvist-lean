@@ -422,6 +422,50 @@ theorem two_of_sink_case {q t : ℕ}
     simp only [Nat.mul_add, Nat.mul_one] at avg
     omega
 
+/-! ### The top size from a reducing bank
+
+Erase a bank `B` of `q` labels from a graph on `q t` labels and lower the
+quota by one. The bank is *reducing* when this strictly lowers the
+shortfall. With the natural floor at quota `t - 1`, a graph that has a
+reducing bank has shortfall at least `t`. So the floor on `q t` labels is
+exactly the statement that every graph there which is not a host has a
+reducing bank. In the cases sampled at cutoff three (`3 t` labels,
+`t = 3, 4, 5`, and every extremal graph found on nine labels) a reducing
+triple exists of the form `{x, a, b}` with `b → a → x` for each short row
+`x`. Scripts: `checkpoints/capstone_audit_20261123/top/`. -/
+
+/-- A bank of `q` labels whose removal, with the quota lowered by one,
+strictly lowers the shortfall. -/
+def Reducing (q t : ℕ) (E : CH.Digraph) (U : Finset ℕ) : Prop :=
+  ∃ B ⊆ U, B.card = q ∧ total (t-1) E (U \ B) + 1 ≤ total t E U
+
+/-- **The top size from a reducing bank.** -/
+theorem top_of_reducing {q t : ℕ} (hq : 1 ≤ q) (ht : 2 ≤ t)
+    (law : ShortfallFloor q (t-1) (t-1)) {E : CH.Digraph} {U : Finset ℕ}
+    (size : U.card = q * t) (free : QFree E U q) (bank : Reducing q t E U) :
+    t ≤ total t E U := by
+  obtain ⟨B, sub, card, drop⟩ := bank
+  have left : (U \ B).card = q * (t-1) := by
+    rw [card_sdiff_of_subset sub, card, size]
+    obtain ⟨k, rfl⟩ : ∃ k, t = k + 1 := ⟨t - 1, by omega⟩
+    simp [Nat.mul_succ]
+  have room : 1 ≤ q * (t-1) := Nat.mul_pos hq (by omega)
+  have base := law E (U \ B) (card_pos.mp (by omega)) (by omega)
+    (free.mono_set sdiff_subset)
+  omega
+
+/-- The triangle case: the floor on `3 t` labels follows from the floor one
+quota down once every graph that is not a host has a reducing triple. -/
+theorem triangle_top {t : ℕ} (ht : 2 ≤ t) (law : ShortfallFloor 3 (t-1) (t-1))
+    {E : CH.Digraph} {U : Finset ℕ} (size : U.card = 3 * t) (free : QFree E U 3)
+    (bank : (∃ u ∈ U, (outN E U u).card < t) → Reducing 3 t E U) : t ≤ total t E U := by
+  have live : U.Nonempty := card_pos.mp (by omega)
+  by_cases host : ∀ u ∈ U, t ≤ (outN E U u).card
+  · have := triangle_of_floor free host live ht law
+    omega
+  · push Not at host
+    exact top_of_reducing (by decide) ht law size free (bank host)
+
 /-! ### The stacked-sink value
 
 Put `m` sinks in a transitive stack under a host of degree `t - m` on
@@ -504,6 +548,8 @@ theorem floor_two_low {q : ℕ} (hq : 1 ≤ q) (E : CH.Digraph) (U : Finset ℕ)
 #print axioms plateau_first
 #print axioms exactFloor_two
 #print axioms two_of_sink_case
+#print axioms top_of_reducing
+#print axioms triangle_top
 #print axioms floor_one
 #print axioms floor_cutoff_two
 #print axioms one_short_row

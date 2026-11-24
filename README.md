@@ -6,6 +6,7 @@ Goal: every loopless digraph on n vertices with minimum outdegree r has a direct
 
 - All orders n for 1 ≤ r ≤ 8 (`degree_one_to_eight`).
 - n = 34 or 35 with r = 9: a cycle of length at most 4 (`degree_nine_at_34_or_35`). [Liang–Xu](https://content.scirp.org/pdf/AM20120700013_11769404.pdf) give 5.
+- n ≤ q(r − 1) + 2 with q = ⌈n/r⌉ ≥ r, once every degree below r is closed (`cutoff_at_least_degree`). Today that adds n = 74 and 82 at r = 9 (`first_open_degree_at_wide_orders`).
 
 ![Who closes each order n and degree r](docs/attribution-n-r.svg)
 
