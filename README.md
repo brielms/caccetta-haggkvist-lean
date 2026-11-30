@@ -23,6 +23,13 @@ Above the diagonal (q ≥ r) every remaining open case has r ≤ 231 and r ≤ q
 
 Sources: [Caccetta–Häggkvist](https://www.sciencedirect.com/science/article/pii/0095895687900098) · Hamidoune · [Hoàng–Reed](https://www.sciencedirect.com/science/article/pii/0012365X87901221) · [Shen](https://www.sciencedirect.com/science/article/pii/S0012365X99003234) · [Hladký–Král’–Norin](https://arxiv.org/abs/0908.2791) · [Josh P. (unpublished)](https://github.com/joshp123/solve-a-maths-problem-dont-care-which-make-no-mistakes/blob/main/paper/manuscript.md). Each order is credited to the first of these that covers it, and to briel only when none does, so the Lean proofs also cover many orders shown under an earlier name. The comparison is with these sources only. The briel orders are certified by [CoverageMap.lean](docs/CoverageMap.lean).
 
+## Two classes of digraphs
+
+Let $D$ be a nonempty digraph with minimum outdegree $r$ and no directed cycle of length at most $q$.
+
+- For $q\ge3$, if every two distinct out-neighbours of a vertex are joined by an arc, then $|V(D)|>qr$. The proof also gives a vertex with a small weighted row for every nonnegative rational weighting. [Out-fork theorem](checkpoints/graph_classes_20261130/NoOutFork.lean)
+- For $q\ge r-2$, the same strict order bound holds if the arcs have binary labels whose sum is odd on every directed cycle of length at most $2q$. The double cover preserves outdegree and has no directed cycle of length at most $2q$. [Voltage-cover theorem](checkpoints/graph_classes_20261130/GraphCover.lean)
+
 ## Also proved
 
 Every theorem named here is in the [same file](checkpoints/shen_extension/PublicResults.lean), with the standard axioms only. In the first two tables D is a loopless digraph on n ≥ 1 vertices with minimum outdegree r.

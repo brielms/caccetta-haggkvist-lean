@@ -323,7 +323,8 @@ compile "checkpoints/shen_extension/LayerFifthFloor.lean"
 compile "checkpoints/shen_extension/LayerPaymentAssembly.lean"
 
 # Cubic pair-count region: CH at degree r when r <= q and 1024 r^2 < q^3.
-lake build LeanCH.BR.BR45Base LeanCH.BR.BR76Residual LeanCH.BR.BRBoundaryDeficiency \
+lake build LeanCH.BR.BRWeightedRealDual LeanCH.BR.BRWeightedSmallRow \
+  LeanCH.BR.BR45Base LeanCH.BR.BR76Residual LeanCH.BR.BRBoundaryDeficiency \
   LeanCH.BR.BRDeficiencyCompletion LeanCH.BR.BRDeficiencyEmbedding LeanCH.BR.BRHalfBallWindowCap \
   LeanCH.BR.BRq2Ball LeanCH.BR.BRq3BallAll LeanCH.BR.BRq4All LeanCH.BR.BRq5All
 compile "checkpoints/shen_extension/ShapeClimbDead4.lean"
@@ -341,6 +342,10 @@ for module in claude_Pair1 claude_LawS2 ext_uniform_far_engine claude_LawS5 clau
     ext_pair_boundary ext_pair_order ext_pair_constant ext_strip_frontier PublicPairCount; do
   compile "$pair_count_dir/$module.lean"
 done
+
+mkdir -p .lake/build/lib/lean/checkpoints/graph_classes_20261130
+compile "checkpoints/graph_classes_20261130/GraphCover.lean"
+compile "checkpoints/graph_classes_20261130/NoOutFork.lean"
 
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 
