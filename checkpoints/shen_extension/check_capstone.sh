@@ -337,7 +337,8 @@ for module in claude_Pair1 claude_LawS2 ext_uniform_far_engine claude_LawS5 clau
     ext_capstone_degree ext_floor_depth ext_completed_inball ext_recentered_floor ext_pair_cap \
     ext_pair_paths ext_pair_uniform claude_Deep1 ext_tail_completion ext_tail_vector ext_flat_top_tail \
     ext_layer_tail_bounds ext_interior_centre ext_ch_q_le_6 ext_small_region ext_deep_floor \
-    ext_residual_floor claude_Pair2 PublicPairCount; do
+    ext_residual_floor claude_Pair2 ext_pair_theorem ext_pair_sharp ext_pair_closed ext_pair_moments \
+    ext_pair_boundary ext_pair_order ext_pair_constant PublicPairCount; do
   compile "$pair_count_dir/$module.lean"
 done
 
