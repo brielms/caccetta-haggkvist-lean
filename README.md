@@ -5,7 +5,7 @@ Goal: every loopless digraph on n vertices with minimum outdegree r has a direct
 ## Results ([Lean](checkpoints/shen_extension/PublicResults.lean))
 
 - CH is proved for all orders n for 1 ≤ r ≤ 9 (`degree_one_to_nine`; degree nine alone is `degree_nine`).
-- Extension of the [Shen](https://www.sciencedirect.com/science/article/pii/S0012365X99003234) bound (`beyond_shen`):
+- Extension of the [Shen](https://www.sciencedirect.com/science/article/pii/S0012365X99003234) bound (`beyond_shen`; the r ≥ 1025 row is `cubic_region`, [Lean](checkpoints/pair_count_20261130/PublicPairCount.lean), which holds whenever r ≤ ⌈n/r⌉ and 1024·r² < ⌈n/r⌉³):
 
 | | Degrees | CH holds for |
 |---|---|---|
@@ -14,6 +14,7 @@ Goal: every loopless digraph on n vertices with minimum outdegree r has a direct
 | briel | r ≥ 13 | n ≥ 2r² − 8r + 1 |
 | briel | r ≥ 6276 | n ≥ 2r² − 9r + 1 |
 | briel | r ≥ 424·G² | n ≥ 2r² − G·r + 1 |
+| briel | r ≥ 1025 | n ≥ r² − r + 1 |
 
 ![Who closes each order n, by cutoff q = ⌈n/r⌉ and degree r](docs/coverage-q-r.svg)
 
@@ -76,6 +77,7 @@ In each row there is a vertex $v$ of the same source with $\lvert B_{q-i}(v)\rve
 lake exe cache get
 bash checkpoints/shen_extension/check_capstone.sh --build-only
 lake env lean checkpoints/shen_extension/PublicResults.lean
+lake env lean checkpoints/pair_count_20261130/PublicPairCount.lean
 bash checkpoints/shen_extension/check_capstone.sh --replay   # exits 1: the open goals
 ```
 

@@ -322,6 +322,25 @@ compile "checkpoints/shen_extension/R10FifthPatterns.lean"
 compile "checkpoints/shen_extension/LayerFifthFloor.lean"
 compile "checkpoints/shen_extension/LayerPaymentAssembly.lean"
 
+# Cubic pair-count region: CH at degree r when r <= q and 1024 r^2 < q^3.
+lake build LeanCH.BR.BR45Base LeanCH.BR.BR76Residual LeanCH.BR.BRBoundaryDeficiency \
+  LeanCH.BR.BRDeficiencyCompletion LeanCH.BR.BRDeficiencyEmbedding LeanCH.BR.BRHalfBallWindowCap \
+  LeanCH.BR.BRq2Ball LeanCH.BR.BRq3BallAll LeanCH.BR.BRq4All LeanCH.BR.BRq5All
+compile "checkpoints/shen_extension/ShapeClimbDead4.lean"
+pair_count_dir=checkpoints/pair_count_20261130
+mkdir -p ".lake/build/lib/lean/$pair_count_dir"
+for module in claude_Pair1 claude_LawS2 ext_uniform_far_engine claude_LawS5 claude_LawS6 claude_LawS8 \
+    claude_LawS9 claude_LawS10 claude_LawS11 claude_LawS12 claude_LawS13 claude_LawS14 claude_LawS15 \
+    claude_LawS16 claude_LawS17 claude_LawS18 ext_lawS_f2_diag_return ext_tight_dip_and_window \
+    ext_flat_incoming ext_diagonal_incoming ext_boundary_fan ext_three_shell_fan ext_fourth_dip \
+    ext_marked_puncture ext_row_induction ext_retained_segment ext_depth_region ext_wide_segment \
+    ext_capstone_degree ext_floor_depth ext_completed_inball ext_recentered_floor ext_pair_cap \
+    ext_pair_paths ext_pair_uniform claude_Deep1 ext_tail_completion ext_tail_vector ext_flat_top_tail \
+    ext_layer_tail_bounds ext_interior_centre ext_ch_q_le_6 ext_small_region ext_deep_floor \
+    ext_residual_floor claude_Pair2 PublicPairCount; do
+  compile "$pair_count_dir/$module.lean"
+done
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 
 if [[ ${1:-} == --build-only ]]; then
