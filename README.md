@@ -17,6 +17,8 @@ Goal: every loopless digraph on n vertices with minimum outdegree r has a direct
 | briel | r ≥ 232 | n ≥ r² − r + 1 |
 | briel | every r | n ≥ r² + 31r + 1 |
 
+Above the diagonal (q ≥ r) every remaining open case has r ≤ 231 and r ≤ q ≤ r + 31: a finite set of (q, r) (`strip_frontier`, [Lean](checkpoints/pair_count_20261130/PublicPairCount.lean)).
+
 ![Who closes each order n, by cutoff q = ⌈n/r⌉ and degree r](docs/coverage-q-r.svg)
 
 Sources: [Caccetta–Häggkvist](https://www.sciencedirect.com/science/article/pii/0095895687900098) · Hamidoune · [Hoàng–Reed](https://www.sciencedirect.com/science/article/pii/0012365X87901221) · [Shen](https://www.sciencedirect.com/science/article/pii/S0012365X99003234) · [Hladký–Král’–Norin](https://arxiv.org/abs/0908.2791) · [Josh P. (unpublished)](https://github.com/joshp123/solve-a-maths-problem-dont-care-which-make-no-mistakes/blob/main/paper/manuscript.md). Each order is credited to the first of these that covers it, and to briel only when none does, so the Lean proofs also cover many orders shown under an earlier name. The comparison is with these sources only. The briel orders are certified by [CoverageMap.lean](docs/CoverageMap.lean).

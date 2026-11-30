@@ -1,5 +1,6 @@
 import checkpoints.pair_count_20261130.ext_pair_order
 import checkpoints.pair_count_20261130.ext_pair_constant
+import checkpoints.pair_count_20261130.ext_strip_frontier
 
 /-!
 # The pair-count region
@@ -14,6 +15,8 @@ cubic case with constant 1024 is `ClaudePair2.pair_ch`.
 The statements below unfold the definition: first on a vertex set `W`, then in the
 conjecture's own form at the cutoff `q = ⌈n/r⌉`. In terms of `n`: `q ≥ r` is
 `n ≥ r² - r + 1`, and `q ≥ r + 32` is `n ≥ r² + 31r + 1`.
+`strip_frontier` collects what remains above the diagonal: `r ≤ 231`,
+`q ≤ r + 31` and `q + 6 ≤ 2r` (`ExtStripFrontier.strip_frontier`).
 -/
 
 namespace LeanCH.Results
@@ -87,6 +90,29 @@ theorem above_diagonal_32 {n r : ℕ} (D : CH.Digraph) (order : 0 < n) (positive
     (LeanCH.BR.ExtPairSharp.ch_pair_region (by omega)
       (LeanCH.BR.ExtPairConstant.region_add_32 gap) D)
 
+/-- **The open cases above the diagonal.** If `r ≤ q` and some nonempty set `W` with no
+closed walk of length `1..q` and every out-degree inside `W` at least `r` has at most
+`q·r` vertices, then `r ≤ 231`, `q ≤ r + 31`, `q + 6 ≤ 2r`, and `(q, r)` fails the
+finite pair-count test `PairRegion`. -/
+theorem strip_frontier {q r : ℕ} (row : r ≤ q)
+    (open_case : ∃ (D : CH.Digraph) (W : Finset ℕ), W.Nonempty ∧
+      (∀ v ∈ W, r ≤ (outN D W v).card) ∧ QFree D W q ∧ W.card ≤ q*r) :
+    r ≤ 231 ∧ q ≤ r + 31 ∧ q + 6 ≤ 2*r ∧ ¬ LeanCH.BR.ExtPairSharp.PairRegion q r :=
+  LeanCH.BR.ExtStripFrontier.strip_frontier row (fun closed => by
+    obtain ⟨D, W, ne, degree, free, small⟩ := open_case
+    have := closed D W ne degree free
+    omega)
+
+/-- **Finitely many open cases above the diagonal.** The pairs `(q, r)` with `r ≤ q`
+that admit a set as in `strip_frontier` all have `q < 263` and `r < 232`. -/
+theorem strip_frontier_finite :
+    {p : ℕ × ℕ | p.2 ≤ p.1 ∧ ∃ (D : CH.Digraph) (W : Finset ℕ), W.Nonempty ∧
+      (∀ v ∈ W, p.2 ≤ (outN D W v).card) ∧ QFree D W p.1 ∧ W.card ≤ p.1*p.2} ⊆
+      Set.Iio 263 ×ˢ Set.Iio 232 := by
+  intro p ⟨row, open_case⟩
+  have bounds := strip_frontier row open_case
+  exact ⟨show p.1 < 263 by omega, show p.2 < 232 by omega⟩
+
 end LeanCH.Results
 
 /-- info: 'LeanCH.Results.cubic_region_set' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -101,3 +127,9 @@ end LeanCH.Results
 /-- info: 'LeanCH.Results.above_diagonal_32' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Results.above_diagonal_32
+/-- info: 'LeanCH.Results.strip_frontier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.strip_frontier
+/-- info: 'LeanCH.Results.strip_frontier_finite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.strip_frontier_finite
