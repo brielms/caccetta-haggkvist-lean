@@ -1,3 +1,5 @@
+import checkpoints.graph_classes_20261130.DominanceCycle
+import checkpoints.graph_classes_20261130.CommonExitMargin
 import checkpoints.shen_extension.CommonTensorClosure
 import checkpoints.shen_extension.LayerFifthFloor
 import checkpoints.shen_extension.ThirdStrip
@@ -456,8 +458,13 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
       obtain ⟨dualBudget,dualSource,hDualSupportSize,hDualSmaller⟩ :=
         Closure.GlobalFamilyDual.select weightedSource (by omega : 2≤q)
       have hNativeSeedLanes := Closure.TwoHeadRepairLanes.native dualSource (by omega : 3≤q) hDualSmaller
+      have hNativeDominanceTerminal (z : ℕ) (hz : z ∈ dualSource.V) :=
+        DominanceCycle.model_terminal_from dualSource (by omega : 3 ≤ q) hz
       obtain ⟨seedW,seedC,hSeedMass,hSeedStrict,hSeedPos,hSeedRows,hSeedFrontier⟩ :=
         Closure.TwoHeadRepairReplay.on_native dualSource (by omega : 3≤q) hNativeSeedLanes
+      have hSeedConnectedLoss (M : Finset ℕ) (A : Finset (ℕ × ℕ)) :=
+        CommonExitMargin.equalized_connected_loss (M := M) (A := A) hDualSmaller dualSource.free
+          (fun x hx => (hSeedPos x hx).le) (hSeedMass ▸ hSeedStrict) hSeedRows
       obtain ⟨selectedFamily,hSelectedSub,hSelectedCard,hSelectedFeasible,hSelectedMinimal,hSelectedEndpoints⟩ :=
         Closure.JointCycleFamilyBarrier.joint dualSource (by omega : 2≤q)
       obtain ⟨dualX,dualP,dualValue,hDualHigh,hDualXPos,hDualPPos,hDualXMass,hDualPMass,hSelectedRows,hSelectedColumns⟩ :=
@@ -1336,8 +1343,13 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
     obtain ⟨dualBudget,dualSource,hDualSupportSize,hDualSmaller⟩ :=
       Closure.GlobalFamilyDual.select weightedSource (by omega : 2≤q)
     have hNativeSeedLanes := Closure.TwoHeadRepairLanes.native dualSource (by omega : 3≤q) hDualSmaller
+    have hNativeDominanceTerminal (z : ℕ) (hz : z ∈ dualSource.V) :=
+      DominanceCycle.model_terminal_from dualSource (by omega : 3 ≤ q) hz
     obtain ⟨seedW,seedC,hSeedMass,hSeedStrict,hSeedPos,hSeedRows,hSeedFrontier⟩ :=
       Closure.TwoHeadRepairReplay.on_native dualSource (by omega : 3≤q) hNativeSeedLanes
+    have hSeedConnectedLoss (M : Finset ℕ) (A : Finset (ℕ × ℕ)) :=
+      CommonExitMargin.equalized_connected_loss (M := M) (A := A) hDualSmaller dualSource.free
+        (fun x hx => (hSeedPos x hx).le) (hSeedMass ▸ hSeedStrict) hSeedRows
     obtain ⟨selectedFamily,hSelectedSub,hSelectedCard,hSelectedFeasible,hSelectedMinimal,hSelectedEndpoints⟩ :=
       Closure.JointCycleFamilyBarrier.joint dualSource (by omega : 2≤q)
     obtain ⟨dualX,dualP,dualValue,hDualHigh,hDualXPos,hDualPPos,hDualXMass,hDualPMass,hSelectedRows,hSelectedColumns⟩ :=

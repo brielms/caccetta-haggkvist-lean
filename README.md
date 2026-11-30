@@ -30,6 +30,8 @@ Let $D$ be a nonempty digraph with minimum outdegree $r$ and no directed cycle o
 - For $q\ge3$, if every two distinct out-neighbours of a vertex are joined by an arc, then $|V(D)|>qr$. The proof also gives a vertex with a small weighted row for every nonnegative rational weighting. [Out-fork theorem](checkpoints/graph_classes_20261130/NoOutFork.lean)
 - For $q\ge r-2$, the same strict order bound holds if the arcs have binary labels whose sum is odd on every directed cycle of length at most $2q$. The double cover preserves outdegree and has no directed cycle of length at most $2q$. [Voltage-cover theorem](checkpoints/graph_classes_20261130/GraphCover.lean)
 
+In a strict capstone model, follow an arc from $x$ to $y$ whenever $y$ also points to every other out-neighbour of $x$. Every such path terminates. From any starting vertex one can reach a row where each successor misses at least one other head. For a proper subset of rows, the outgoing weight lost along any strongly connected collection of comparisons must also cover the strict row margin after multiplication by $q$. [Terminal-row theorem](checkpoints/graph_classes_20261130/DominanceCycle.lean) · [Weight bound](checkpoints/graph_classes_20261130/CommonExitMargin.lean)
+
 ## Also proved
 
 Every theorem named here is in the [same file](checkpoints/shen_extension/PublicResults.lean), with the standard axioms only. In the first two tables D is a loopless digraph on n ≥ 1 vertices with minimum outdegree r.
