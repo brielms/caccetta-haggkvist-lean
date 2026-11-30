@@ -1,152 +1,152 @@
 {
   "source_log": "Capstone.log",
-  "sha256": "1b5c89a22eab98d6bd1703b7cc57c67114a7ee4cd03ec89124620b8eda0e25ea",
+  "sha256": "a309108a317af874ab90eef60d6caddbc1f0cb0269f69d03c29f2f72cde65c3e",
   "open_leaves": 16,
   "rounds": [
     "CH-FAMILY ROUND [anonymous] added=223 expanded=2 children=1",
     "CH-FAMILY ROUND [anonymous] added=2 expanded=0 children=1",
-    "CH-FAMILY ROUND neg.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=144 expanded=5 children=4",
-    "CH-FAMILY ROUND neg.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=8 expanded=2 children=1",
-    "CH-FAMILY ROUND neg.inl.inl.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=4 expanded=1 children=1",
-    "CH-FAMILY ROUND neg.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=6 expanded=4 children=1",
-    "CH-FAMILY ROUND neg.inl.inl.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=0 expanded=0 children=1",
-    "CH-FAMILY ROUND neg.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=1 expanded=0 children=1",
-    "CH-FAMILY ROUND neg.inl.inr.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=149 expanded=6 children=8",
-    "CH-FAMILY ROUND neg.inl.inr.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=49 expanded=2 children=1",
-    "CH-FAMILY ROUND neg.inl.inr.inl.inl.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=45 expanded=1 children=1",
-    "CH-FAMILY ROUND neg.inl.inr.inl.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=49 expanded=2 children=1",
-    "CH-FAMILY ROUND neg.inl.inr.inl.inr.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=45 expanded=1 children=1",
-    "CH-FAMILY ROUND neg.inl.inr.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=6 expanded=4 children=1",
-    "CH-FAMILY ROUND neg.inl.inr.inl.inl.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=0 expanded=0 children=1",
-    "CH-FAMILY ROUND neg.inl.inr.inl.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=6 expanded=4 children=1",
-    "CH-FAMILY ROUND neg.inl.inr.inl.inr.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=0 expanded=0 children=1",
-    "CH-FAMILY ROUND neg.inl.inr.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=1 expanded=0 children=1",
-    "CH-FAMILY ROUND neg.inl.inr.inl.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=1 expanded=0 children=1",
-    "CH-FAMILY ROUND neg.inl.inr.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=150 expanded=5 children=4",
-    "CH-FAMILY ROUND neg.inl.inr.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=8 expanded=2 children=1",
-    "CH-FAMILY ROUND neg.inl.inr.inr.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=4 expanded=1 children=1",
-    "CH-FAMILY ROUND neg.inl.inr.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=6 expanded=4 children=1",
-    "CH-FAMILY ROUND neg.inl.inr.inr.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=0 expanded=0 children=1",
-    "CH-FAMILY ROUND neg.inl.inr.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=1 expanded=0 children=1",
-    "CH-FAMILY ROUND neg.inr.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=145 expanded=5 children=4",
-    "CH-FAMILY ROUND neg.inr.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=8 expanded=2 children=1",
-    "CH-FAMILY ROUND neg.inr.inl.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=4 expanded=1 children=1",
-    "CH-FAMILY ROUND neg.inr.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=6 expanded=4 children=1",
-    "CH-FAMILY ROUND neg.inr.inl.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=0 expanded=0 children=1",
-    "CH-FAMILY ROUND neg.inr.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=1 expanded=0 children=1",
-    "CH-FAMILY ROUND neg.inr.inr.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=150 expanded=6 children=8",
-    "CH-FAMILY ROUND neg.inr.inr.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=49 expanded=2 children=1",
-    "CH-FAMILY ROUND neg.inr.inr.inl.inl.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=45 expanded=1 children=1",
-    "CH-FAMILY ROUND neg.inr.inr.inl.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=49 expanded=2 children=1",
-    "CH-FAMILY ROUND neg.inr.inr.inl.inr.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=45 expanded=1 children=1",
-    "CH-FAMILY ROUND neg.inr.inr.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=6 expanded=4 children=1",
-    "CH-FAMILY ROUND neg.inr.inr.inl.inl.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=0 expanded=0 children=1",
-    "CH-FAMILY ROUND neg.inr.inr.inl.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=6 expanded=4 children=1",
-    "CH-FAMILY ROUND neg.inr.inr.inl.inr.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=0 expanded=0 children=1",
-    "CH-FAMILY ROUND neg.inr.inr.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=1 expanded=0 children=1",
-    "CH-FAMILY ROUND neg.inr.inr.inl.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=1 expanded=0 children=1",
-    "CH-FAMILY ROUND neg.inr.inr.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=151 expanded=5 children=4",
-    "CH-FAMILY ROUND neg.inr.inr.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=8 expanded=2 children=1",
-    "CH-FAMILY ROUND neg.inr.inr.inr.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=4 expanded=1 children=1",
-    "CH-FAMILY ROUND neg.inr.inr.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=6 expanded=4 children=1",
-    "CH-FAMILY ROUND neg.inr.inr.inr.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=0 expanded=0 children=1",
-    "CH-FAMILY ROUND neg.inr.inr.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19193 added=1 expanded=0 children=1"
+    "CH-FAMILY ROUND neg.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=144 expanded=5 children=4",
+    "CH-FAMILY ROUND neg.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=8 expanded=2 children=1",
+    "CH-FAMILY ROUND neg.inl.inl.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=4 expanded=1 children=1",
+    "CH-FAMILY ROUND neg.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=6 expanded=4 children=1",
+    "CH-FAMILY ROUND neg.inl.inl.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=0 expanded=0 children=1",
+    "CH-FAMILY ROUND neg.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=1 expanded=0 children=1",
+    "CH-FAMILY ROUND neg.inl.inr.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=149 expanded=6 children=8",
+    "CH-FAMILY ROUND neg.inl.inr.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=49 expanded=2 children=1",
+    "CH-FAMILY ROUND neg.inl.inr.inl.inl.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=45 expanded=1 children=1",
+    "CH-FAMILY ROUND neg.inl.inr.inl.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=49 expanded=2 children=1",
+    "CH-FAMILY ROUND neg.inl.inr.inl.inr.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=45 expanded=1 children=1",
+    "CH-FAMILY ROUND neg.inl.inr.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=6 expanded=4 children=1",
+    "CH-FAMILY ROUND neg.inl.inr.inl.inl.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=0 expanded=0 children=1",
+    "CH-FAMILY ROUND neg.inl.inr.inl.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=6 expanded=4 children=1",
+    "CH-FAMILY ROUND neg.inl.inr.inl.inr.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=0 expanded=0 children=1",
+    "CH-FAMILY ROUND neg.inl.inr.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=1 expanded=0 children=1",
+    "CH-FAMILY ROUND neg.inl.inr.inl.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=1 expanded=0 children=1",
+    "CH-FAMILY ROUND neg.inl.inr.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=150 expanded=5 children=4",
+    "CH-FAMILY ROUND neg.inl.inr.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=8 expanded=2 children=1",
+    "CH-FAMILY ROUND neg.inl.inr.inr.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=4 expanded=1 children=1",
+    "CH-FAMILY ROUND neg.inl.inr.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=6 expanded=4 children=1",
+    "CH-FAMILY ROUND neg.inl.inr.inr.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=0 expanded=0 children=1",
+    "CH-FAMILY ROUND neg.inl.inr.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=1 expanded=0 children=1",
+    "CH-FAMILY ROUND neg.inr.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=145 expanded=5 children=4",
+    "CH-FAMILY ROUND neg.inr.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=8 expanded=2 children=1",
+    "CH-FAMILY ROUND neg.inr.inl.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=4 expanded=1 children=1",
+    "CH-FAMILY ROUND neg.inr.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=6 expanded=4 children=1",
+    "CH-FAMILY ROUND neg.inr.inl.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=0 expanded=0 children=1",
+    "CH-FAMILY ROUND neg.inr.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=1 expanded=0 children=1",
+    "CH-FAMILY ROUND neg.inr.inr.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=150 expanded=6 children=8",
+    "CH-FAMILY ROUND neg.inr.inr.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=49 expanded=2 children=1",
+    "CH-FAMILY ROUND neg.inr.inr.inl.inl.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=45 expanded=1 children=1",
+    "CH-FAMILY ROUND neg.inr.inr.inl.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=49 expanded=2 children=1",
+    "CH-FAMILY ROUND neg.inr.inr.inl.inr.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=45 expanded=1 children=1",
+    "CH-FAMILY ROUND neg.inr.inr.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=6 expanded=4 children=1",
+    "CH-FAMILY ROUND neg.inr.inr.inl.inl.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=0 expanded=0 children=1",
+    "CH-FAMILY ROUND neg.inr.inr.inl.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=6 expanded=4 children=1",
+    "CH-FAMILY ROUND neg.inr.inr.inl.inr.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=0 expanded=0 children=1",
+    "CH-FAMILY ROUND neg.inr.inr.inl.inl.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=1 expanded=0 children=1",
+    "CH-FAMILY ROUND neg.inr.inr.inl.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=1 expanded=0 children=1",
+    "CH-FAMILY ROUND neg.inr.inr.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=151 expanded=5 children=4",
+    "CH-FAMILY ROUND neg.inr.inr.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=8 expanded=2 children=1",
+    "CH-FAMILY ROUND neg.inr.inr.inr.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=4 expanded=1 children=1",
+    "CH-FAMILY ROUND neg.inr.inr.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=6 expanded=4 children=1",
+    "CH-FAMILY ROUND neg.inr.inr.inr.inl.inr._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=0 expanded=0 children=1",
+    "CH-FAMILY ROUND neg.inr.inr.inr.inl.inl._@.checkpoints.shen_extension.Capstone.3379678192._hygCtx._hyg.19345 added=1 expanded=0 children=1"
   ],
   "leaves": [
     {
       "case": "neg.inl.inl.inl.inr",
-      "context_line": 50256,
-      "goal_line": 58918,
+      "context_line": 50640,
+      "goal_line": 59320,
       "missing_implication_conclusion": "Closure.SharedArcPivotGate.ProgressAt dualSource attachFamily outsideCycle packetInverse terminalPrices\n      terminalValue ∨\n    Closure.ForwardMerge.NativeMergePays q dualSource.D dualSource.V ∨\n      Closure.RankedMerge.PairPays q dualSource.D dualSource.V"
     },
     {
       "case": "neg.inl.inl.inl.inl",
-      "context_line": 58923,
-      "goal_line": 67736,
+      "context_line": 59325,
+      "goal_line": 68156,
       "missing_implication_conclusion": "Closure.SharedArcPivotGate.ProgressAt dualSource attachFamily outsideCycle packetInverse terminalPrices\n      terminalValue ∨\n    Closure.ForwardMerge.NativeMergePays q dualSource.D dualSource.V ∨\n      Closure.RankedMerge.PairPays q dualSource.D dualSource.V"
     },
     {
       "case": "neg.inl.inr.inl.inl.inl.inr",
-      "context_line": 67741,
-      "goal_line": 76732,
+      "context_line": 68161,
+      "goal_line": 77170,
       "missing_implication_conclusion": "Closure.SharedArcPivotGate.ProgressAt dualSource attachFamily outsideCycle packetInverse terminalPrices\n      terminalValue ∨\n    Closure.ForwardMerge.NativeMergePays q dualSource.D dualSource.V ∨\n      Closure.RankedMerge.PairPays q dualSource.D dualSource.V"
     },
     {
       "case": "neg.inl.inr.inl.inr.inl.inr",
-      "context_line": 76737,
-      "goal_line": 85728,
+      "context_line": 77175,
+      "goal_line": 86184,
       "missing_implication_conclusion": "Closure.SharedArcPivotGate.ProgressAt dualSource attachFamily outsideCycle packetInverse terminalPrices\n      terminalValue ∨\n    Closure.ForwardMerge.NativeMergePays q dualSource.D dualSource.V ∨\n      Closure.RankedMerge.PairPays q dualSource.D dualSource.V"
     },
     {
       "case": "neg.inl.inr.inl.inl.inl.inl",
-      "context_line": 85733,
-      "goal_line": 94875,
+      "context_line": 86189,
+      "goal_line": 95349,
       "missing_implication_conclusion": "Closure.SharedArcPivotGate.ProgressAt dualSource attachFamily outsideCycle packetInverse terminalPrices\n      terminalValue ∨\n    Closure.ForwardMerge.NativeMergePays q dualSource.D dualSource.V ∨\n      Closure.RankedMerge.PairPays q dualSource.D dualSource.V"
     },
     {
       "case": "neg.inl.inr.inl.inr.inl.inl",
-      "context_line": 94880,
-      "goal_line": 104022,
+      "context_line": 95354,
+      "goal_line": 104514,
       "missing_implication_conclusion": "Closure.SharedArcPivotGate.ProgressAt dualSource attachFamily outsideCycle packetInverse terminalPrices\n      terminalValue ∨\n    Closure.ForwardMerge.NativeMergePays q dualSource.D dualSource.V ∨\n      Closure.RankedMerge.PairPays q dualSource.D dualSource.V"
     },
     {
       "case": "neg.inl.inr.inr.inl.inr",
-      "context_line": 104027,
-      "goal_line": 113554,
+      "context_line": 104519,
+      "goal_line": 114064,
       "missing_implication_conclusion": "Closure.SharedArcPivotGate.ProgressAt dualSource attachFamily outsideCycle packetInverse terminalPrices\n      terminalValue ∨\n    Closure.ForwardMerge.NativeMergePays q dualSource.D dualSource.V ∨\n      Closure.RankedMerge.PairPays q dualSource.D dualSource.V"
     },
     {
       "case": "neg.inl.inr.inr.inl.inl",
-      "context_line": 113559,
-      "goal_line": 123237,
+      "context_line": 114069,
+      "goal_line": 123765,
       "missing_implication_conclusion": "Closure.SharedArcPivotGate.ProgressAt dualSource attachFamily outsideCycle packetInverse terminalPrices\n      terminalValue ∨\n    Closure.ForwardMerge.NativeMergePays q dualSource.D dualSource.V ∨\n      Closure.RankedMerge.PairPays q dualSource.D dualSource.V"
     },
     {
       "case": "neg.inr.inl.inl.inr",
-      "context_line": 123242,
-      "goal_line": 131469,
+      "context_line": 123770,
+      "goal_line": 132015,
       "missing_implication_conclusion": "Closure.SharedArcPivotGate.ProgressAt dualSource attachFamily outsideCycle packetInverse terminalPrices\n      terminalValue ∨\n    Closure.ForwardMerge.NativeMergePays q dualSource.D dualSource.V ∨\n      Closure.RankedMerge.PairPays q dualSource.D dualSource.V"
     },
     {
       "case": "neg.inr.inl.inl.inl",
-      "context_line": 131474,
-      "goal_line": 139852,
+      "context_line": 132020,
+      "goal_line": 140416,
       "missing_implication_conclusion": "Closure.SharedArcPivotGate.ProgressAt dualSource attachFamily outsideCycle packetInverse terminalPrices\n      terminalValue ∨\n    Closure.ForwardMerge.NativeMergePays q dualSource.D dualSource.V ∨\n      Closure.RankedMerge.PairPays q dualSource.D dualSource.V"
     },
     {
       "case": "neg.inr.inr.inl.inl.inl.inr",
-      "context_line": 139857,
-      "goal_line": 148413,
+      "context_line": 140421,
+      "goal_line": 148995,
       "missing_implication_conclusion": "Closure.SharedArcPivotGate.ProgressAt dualSource attachFamily outsideCycle packetInverse terminalPrices\n      terminalValue ∨\n    Closure.ForwardMerge.NativeMergePays q dualSource.D dualSource.V ∨\n      Closure.RankedMerge.PairPays q dualSource.D dualSource.V"
     },
     {
       "case": "neg.inr.inr.inl.inr.inl.inr",
-      "context_line": 148418,
-      "goal_line": 156974,
+      "context_line": 149000,
+      "goal_line": 157574,
       "missing_implication_conclusion": "Closure.SharedArcPivotGate.ProgressAt dualSource attachFamily outsideCycle packetInverse terminalPrices\n      terminalValue ∨\n    Closure.ForwardMerge.NativeMergePays q dualSource.D dualSource.V ∨\n      Closure.RankedMerge.PairPays q dualSource.D dualSource.V"
     },
     {
       "case": "neg.inr.inr.inl.inl.inl.inl",
-      "context_line": 156979,
-      "goal_line": 165686,
+      "context_line": 157579,
+      "goal_line": 166304,
       "missing_implication_conclusion": "Closure.SharedArcPivotGate.ProgressAt dualSource attachFamily outsideCycle packetInverse terminalPrices\n      terminalValue ∨\n    Closure.ForwardMerge.NativeMergePays q dualSource.D dualSource.V ∨\n      Closure.RankedMerge.PairPays q dualSource.D dualSource.V"
     },
     {
       "case": "neg.inr.inr.inl.inr.inl.inl",
-      "context_line": 165691,
-      "goal_line": 174398,
+      "context_line": 166309,
+      "goal_line": 175034,
       "missing_implication_conclusion": "Closure.SharedArcPivotGate.ProgressAt dualSource attachFamily outsideCycle packetInverse terminalPrices\n      terminalValue ∨\n    Closure.ForwardMerge.NativeMergePays q dualSource.D dualSource.V ∨\n      Closure.RankedMerge.PairPays q dualSource.D dualSource.V"
     },
     {
       "case": "neg.inr.inr.inr.inl.inr",
-      "context_line": 174403,
-      "goal_line": 183495,
+      "context_line": 175039,
+      "goal_line": 184149,
       "missing_implication_conclusion": "Closure.SharedArcPivotGate.ProgressAt dualSource attachFamily outsideCycle packetInverse terminalPrices\n      terminalValue ∨\n    Closure.ForwardMerge.NativeMergePays q dualSource.D dualSource.V ∨\n      Closure.RankedMerge.PairPays q dualSource.D dualSource.V"
     },
     {
       "case": "neg.inr.inr.inr.inl.inl",
-      "context_line": 183500,
-      "goal_line": 192743,
+      "context_line": 184154,
+      "goal_line": 193415,
       "missing_implication_conclusion": "Closure.SharedArcPivotGate.ProgressAt dualSource attachFamily outsideCycle packetInverse terminalPrices\n      terminalValue ∨\n    Closure.ForwardMerge.NativeMergePays q dualSource.D dualSource.V ∨\n      Closure.RankedMerge.PairPays q dualSource.D dualSource.V"
     }
   ],
@@ -1578,6 +1578,120 @@
       "¬BankRefinementReplay.DeletionWindow { n := n, s := s, D := D }.n { n := n, s := s, D := D }.s (CHRuleCatalog.cutoff { n := n, s := s, D := D })"
     ]
   },
+  "native_ball_refinements": {
+    "neg.inl.inl.inl.inr": [
+      "LayerWindowPayment.Core q source.V.card",
+      "s + 2 ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 5)).card = source.floor (q - 5) ∧ 5 * s + (ball source.D source.V v (q - 5)).card ≤ source.V.card",
+      "s ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 4)).card = source.floor (q - 4) ∧ 4 * s + (ball source.D source.V v (q - 4)).card ≤ source.V.card",
+      "∀ u ∈ source.V, s + 2 ≤ q → 5 * s + 1 ≤ (ball source.D source.V u 5).card",
+      "∀ u ∈ source.V, s ≤ q → 4 * s + 1 ≤ (ball source.D source.V u 4).card"
+    ],
+    "neg.inl.inl.inl.inl": [
+      "LayerWindowPayment.Core q source.V.card",
+      "s + 2 ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 5)).card = source.floor (q - 5) ∧ 5 * s + (ball source.D source.V v (q - 5)).card ≤ source.V.card",
+      "s ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 4)).card = source.floor (q - 4) ∧ 4 * s + (ball source.D source.V v (q - 4)).card ≤ source.V.card",
+      "∀ u ∈ source.V, s + 2 ≤ q → 5 * s + 1 ≤ (ball source.D source.V u 5).card",
+      "∀ u ∈ source.V, s ≤ q → 4 * s + 1 ≤ (ball source.D source.V u 4).card"
+    ],
+    "neg.inl.inr.inl.inl.inl.inr": [
+      "LayerWindowPayment.Core q source.V.card",
+      "s + 2 ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 5)).card = source.floor (q - 5) ∧ 5 * s + (ball source.D source.V v (q - 5)).card ≤ source.V.card",
+      "s ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 4)).card = source.floor (q - 4) ∧ 4 * s + (ball source.D source.V v (q - 4)).card ≤ source.V.card",
+      "∀ u ∈ source.V, s + 2 ≤ q → 5 * s + 1 ≤ (ball source.D source.V u 5).card",
+      "∀ u ∈ source.V, s ≤ q → 4 * s + 1 ≤ (ball source.D source.V u 4).card"
+    ],
+    "neg.inl.inr.inl.inr.inl.inr": [
+      "LayerWindowPayment.Core q source.V.card",
+      "s + 2 ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 5)).card = source.floor (q - 5) ∧ 5 * s + (ball source.D source.V v (q - 5)).card ≤ source.V.card",
+      "s ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 4)).card = source.floor (q - 4) ∧ 4 * s + (ball source.D source.V v (q - 4)).card ≤ source.V.card",
+      "∀ u ∈ source.V, s + 2 ≤ q → 5 * s + 1 ≤ (ball source.D source.V u 5).card",
+      "∀ u ∈ source.V, s ≤ q → 4 * s + 1 ≤ (ball source.D source.V u 4).card"
+    ],
+    "neg.inl.inr.inl.inl.inl.inl": [
+      "LayerWindowPayment.Core q source.V.card",
+      "s + 2 ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 5)).card = source.floor (q - 5) ∧ 5 * s + (ball source.D source.V v (q - 5)).card ≤ source.V.card",
+      "s ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 4)).card = source.floor (q - 4) ∧ 4 * s + (ball source.D source.V v (q - 4)).card ≤ source.V.card",
+      "∀ u ∈ source.V, s + 2 ≤ q → 5 * s + 1 ≤ (ball source.D source.V u 5).card",
+      "∀ u ∈ source.V, s ≤ q → 4 * s + 1 ≤ (ball source.D source.V u 4).card"
+    ],
+    "neg.inl.inr.inl.inr.inl.inl": [
+      "LayerWindowPayment.Core q source.V.card",
+      "s + 2 ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 5)).card = source.floor (q - 5) ∧ 5 * s + (ball source.D source.V v (q - 5)).card ≤ source.V.card",
+      "s ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 4)).card = source.floor (q - 4) ∧ 4 * s + (ball source.D source.V v (q - 4)).card ≤ source.V.card",
+      "∀ u ∈ source.V, s + 2 ≤ q → 5 * s + 1 ≤ (ball source.D source.V u 5).card",
+      "∀ u ∈ source.V, s ≤ q → 4 * s + 1 ≤ (ball source.D source.V u 4).card"
+    ],
+    "neg.inl.inr.inr.inl.inr": [
+      "LayerWindowPayment.Core q source.V.card",
+      "s + 2 ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 5)).card = source.floor (q - 5) ∧ 5 * s + (ball source.D source.V v (q - 5)).card ≤ source.V.card",
+      "s ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 4)).card = source.floor (q - 4) ∧ 4 * s + (ball source.D source.V v (q - 4)).card ≤ source.V.card",
+      "∀ u ∈ source.V, s + 2 ≤ q → 5 * s + 1 ≤ (ball source.D source.V u 5).card",
+      "∀ u ∈ source.V, s ≤ q → 4 * s + 1 ≤ (ball source.D source.V u 4).card"
+    ],
+    "neg.inl.inr.inr.inl.inl": [
+      "LayerWindowPayment.Core q source.V.card",
+      "s + 2 ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 5)).card = source.floor (q - 5) ∧ 5 * s + (ball source.D source.V v (q - 5)).card ≤ source.V.card",
+      "s ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 4)).card = source.floor (q - 4) ∧ 4 * s + (ball source.D source.V v (q - 4)).card ≤ source.V.card",
+      "∀ u ∈ source.V, s + 2 ≤ q → 5 * s + 1 ≤ (ball source.D source.V u 5).card",
+      "∀ u ∈ source.V, s ≤ q → 4 * s + 1 ≤ (ball source.D source.V u 4).card"
+    ],
+    "neg.inr.inl.inl.inr": [
+      "LayerWindowPayment.Core q source.V.card",
+      "s + 2 ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 5)).card = source.floor (q - 5) ∧ 5 * s + (ball source.D source.V v (q - 5)).card ≤ source.V.card",
+      "s ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 4)).card = source.floor (q - 4) ∧ 4 * s + (ball source.D source.V v (q - 4)).card ≤ source.V.card",
+      "∀ u ∈ source.V, s + 2 ≤ q → 5 * s + 1 ≤ (ball source.D source.V u 5).card",
+      "∀ u ∈ source.V, s ≤ q → 4 * s + 1 ≤ (ball source.D source.V u 4).card"
+    ],
+    "neg.inr.inl.inl.inl": [
+      "LayerWindowPayment.Core q source.V.card",
+      "s + 2 ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 5)).card = source.floor (q - 5) ∧ 5 * s + (ball source.D source.V v (q - 5)).card ≤ source.V.card",
+      "s ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 4)).card = source.floor (q - 4) ∧ 4 * s + (ball source.D source.V v (q - 4)).card ≤ source.V.card",
+      "∀ u ∈ source.V, s + 2 ≤ q → 5 * s + 1 ≤ (ball source.D source.V u 5).card",
+      "∀ u ∈ source.V, s ≤ q → 4 * s + 1 ≤ (ball source.D source.V u 4).card"
+    ],
+    "neg.inr.inr.inl.inl.inl.inr": [
+      "LayerWindowPayment.Core q source.V.card",
+      "s + 2 ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 5)).card = source.floor (q - 5) ∧ 5 * s + (ball source.D source.V v (q - 5)).card ≤ source.V.card",
+      "s ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 4)).card = source.floor (q - 4) ∧ 4 * s + (ball source.D source.V v (q - 4)).card ≤ source.V.card",
+      "∀ u ∈ source.V, s + 2 ≤ q → 5 * s + 1 ≤ (ball source.D source.V u 5).card",
+      "∀ u ∈ source.V, s ≤ q → 4 * s + 1 ≤ (ball source.D source.V u 4).card"
+    ],
+    "neg.inr.inr.inl.inr.inl.inr": [
+      "LayerWindowPayment.Core q source.V.card",
+      "s + 2 ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 5)).card = source.floor (q - 5) ∧ 5 * s + (ball source.D source.V v (q - 5)).card ≤ source.V.card",
+      "s ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 4)).card = source.floor (q - 4) ∧ 4 * s + (ball source.D source.V v (q - 4)).card ≤ source.V.card",
+      "∀ u ∈ source.V, s + 2 ≤ q → 5 * s + 1 ≤ (ball source.D source.V u 5).card",
+      "∀ u ∈ source.V, s ≤ q → 4 * s + 1 ≤ (ball source.D source.V u 4).card"
+    ],
+    "neg.inr.inr.inl.inl.inl.inl": [
+      "LayerWindowPayment.Core q source.V.card",
+      "s + 2 ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 5)).card = source.floor (q - 5) ∧ 5 * s + (ball source.D source.V v (q - 5)).card ≤ source.V.card",
+      "s ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 4)).card = source.floor (q - 4) ∧ 4 * s + (ball source.D source.V v (q - 4)).card ≤ source.V.card",
+      "∀ u ∈ source.V, s + 2 ≤ q → 5 * s + 1 ≤ (ball source.D source.V u 5).card",
+      "∀ u ∈ source.V, s ≤ q → 4 * s + 1 ≤ (ball source.D source.V u 4).card"
+    ],
+    "neg.inr.inr.inl.inr.inl.inl": [
+      "LayerWindowPayment.Core q source.V.card",
+      "s + 2 ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 5)).card = source.floor (q - 5) ∧ 5 * s + (ball source.D source.V v (q - 5)).card ≤ source.V.card",
+      "s ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 4)).card = source.floor (q - 4) ∧ 4 * s + (ball source.D source.V v (q - 4)).card ≤ source.V.card",
+      "∀ u ∈ source.V, s + 2 ≤ q → 5 * s + 1 ≤ (ball source.D source.V u 5).card",
+      "∀ u ∈ source.V, s ≤ q → 4 * s + 1 ≤ (ball source.D source.V u 4).card"
+    ],
+    "neg.inr.inr.inr.inl.inr": [
+      "LayerWindowPayment.Core q source.V.card",
+      "s + 2 ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 5)).card = source.floor (q - 5) ∧ 5 * s + (ball source.D source.V v (q - 5)).card ≤ source.V.card",
+      "s ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 4)).card = source.floor (q - 4) ∧ 4 * s + (ball source.D source.V v (q - 4)).card ≤ source.V.card",
+      "∀ u ∈ source.V, s + 2 ≤ q → 5 * s + 1 ≤ (ball source.D source.V u 5).card",
+      "∀ u ∈ source.V, s ≤ q → 4 * s + 1 ≤ (ball source.D source.V u 4).card"
+    ],
+    "neg.inr.inr.inr.inl.inl": [
+      "LayerWindowPayment.Core q source.V.card",
+      "s + 2 ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 5)).card = source.floor (q - 5) ∧ 5 * s + (ball source.D source.V v (q - 5)).card ≤ source.V.card",
+      "s ≤ q → ∃ v ∈ source.V, (ball source.D source.V v (q - 4)).card = source.floor (q - 4) ∧ 4 * s + (ball source.D source.V v (q - 4)).card ≤ source.V.card",
+      "∀ u ∈ source.V, s + 2 ≤ q → 5 * s + 1 ≤ (ball source.D source.V u 5).card",
+      "∀ u ∈ source.V, s ≤ q → 4 * s + 1 ≤ (ball source.D source.V u 4).card"
+    ]
+  },
   "common_head_refinements": {
     "neg.inl.inl.inl.inr": [],
     "neg.inl.inl.inl.inl": [
@@ -1744,8 +1858,8 @@
           "freshMenu.card = q",
           "freshHead ∈ freshMenu",
           "freshRow ∈ freshCycle",
-          "seedPair.x ∈ freshMenu",
           "freshHead ∈ freshCycle",
+          "seedPair.x ∈ freshMenu",
           "seedPair.y ∈ freshMenu"
         ],
         "one_context_per_kind": [

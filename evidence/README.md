@@ -1,6 +1,8 @@
 # Saved full replay
 
-The 27 Nov 2026 replay of [Capstone.lean](../checkpoints/shen_extension/Capstone.lean) ended with 16 open Lean contexts and one unsolved-goals diagnostic at the root. The reporter groups the alternatives into factors of 4, 2 and 2, giving 8 separate obligations by its counting convention. Full CH remains open.
+The 29 Nov 2026 replay of [Capstone.lean](../checkpoints/shen_extension/Capstone.lean) ended with 16 open Lean contexts and one unsolved-goals diagnostic at the root. The reporter groups the alternatives into factors of 4, 2 and 2, giving 8 separate obligations by its counting convention. Full CH remains open.
+
+All 16 contexts carry induction on smaller vertex sets at the same cutoff, the fourth- and fifth-ball bounds, and an attained complementary minimum in each case. The fourth-ball bound requires `s ≤ q`. The fifth-ball bound requires `s + 2 ≤ q`. The frontier comparison checks all five statements against the graph and radii printed by Lean. [Fourth-ball proof](../checkpoints/shen_extension/LayerFourthFloor.lean) · [Fifth-ball proof](../checkpoints/shen_extension/LayerFifthFloor.lean)
 
 The capstone now chooses a deletion bank with two surviving short rows. The 16 lone-bank contexts in the previous replay close. Eight open contexts retain the shared-parent alternative with $2^{q-1}<s$. The other eight retain the missed-parent alternative with $q(s-1)+3\le n$. The shared-parent contexts also carry the bound $2^{2^{\lfloor q/2\rfloor}+1}\le q(s-1)+3$. The domination bound $(2^{\lfloor q/2\rfloor}+2)2^{2^{\lfloor q/2\rfloor}-1}\le q(s-1)+3$ also holds in those eight shared-parent contexts. At $q=4$ it forces $s\ge 13$ for this alternative. The frontier index records all four bounds.
 

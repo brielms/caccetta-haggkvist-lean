@@ -51,7 +51,22 @@ Every theorem named here is in the [same file](checkpoints/shen_extension/Public
 
 **The coverage map.** CH holds at every (n, r) whose cell in the map is nonzero (`of_covered_cell`); this is what the picture above draws. [Interactive map](docs/coverage.html).
 
+## Bounds on a minimum-order counterexample
+
+For a hypothetical counterexample of order $n$ and minimum outdegree $r$, fix `q = ⌈n/r⌉`. The capstone chooses a minimum-order source at that cutoff with outdegree exactly $r$ at each vertex. Write $B_i(u)$ for the vertices reachable from $u$ in at most $i$ steps, including $u$. For $r \ge 8$ the following bounds hold at **every vertex** of this source.
+
+| Cutoff | Ball size | Lean proof |
+|---|---|---|
+| $q \ge r$ | $\lvert B_4(u)\rvert \ge 4r+1$ | [Fourth-ball theorem](checkpoints/shen_extension/LayerFourthFloor.lean) |
+| $q \ge r+2$ | $\lvert B_5(u)\rvert \ge 5r+1$ | [Fifth-ball theorem](checkpoints/shen_extension/LayerFifthFloor.lean) |
+
+The fifth-ball proof uses the R10 layer theorems to eliminate three of the four remaining width profiles. [R10 proofs](checkpoints/shen_extension/R10FifthPatterns.lean)
+
+In each row there is a vertex $v$ of the same source with $\lvert B_{q-i}(v)\rvert \le (q-i)r$. This supplies a specific vertex at which to test the next bound. Both estimates and both witnesses appear in all 16 open contexts. The coverage image records orders with a proved cycle bound. [Replay evidence](evidence/README.md)
+
 ## Research notes
+
+- The signed layer payment permits a first cumulative shortfall at two consecutive narrow shells. [Arithmetic obstruction and sufficient recovery condition](checkpoints/shen_extension/LayerPaymentAssembly.lean).
 
 - [Counterexample to the joint in-degree and second out-neighborhood bound (GD)](docs/gd-counterexample.md).
 

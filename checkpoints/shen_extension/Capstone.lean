@@ -1,4 +1,5 @@
 import checkpoints.shen_extension.CommonTensorClosure
+import checkpoints.shen_extension.LayerFifthFloor
 import checkpoints.shen_extension.ThirdStrip
 import checkpoints.shen_extension.ThirdStripEndpoints
 import checkpoints.shen_extension.DotTwoPassShellTransport_20261117
@@ -394,6 +395,15 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
         exact registeredExclusion no .fourthBelow ⟨hfourth,hbelowTop⟩
       by_contra hnoCycle
       obtain ⟨source,horder,hCycleRegular,seed,hSeed,hCycleReach⟩ := hcycleSource hnoCycle
+      have hNativeWindowCore : LayerWindowPayment.Core q source.V.card := LayerWindowPayment.native_core hMinimalChild (by omega : 1 ≤ q) source
+      have hNativeFourthBallFloor (u : ℕ) (hu : u ∈ source.V) :=
+        LayerFourthFloor.fourth source hCycleRegular hNativeWindowCore degreeFrontier.floor u hu
+      have hComplementaryFourthWitness :=
+        LayerFourthFloor.witness source hCycleRegular hNativeWindowCore degreeFrontier.floor
+      have hNativeFifthBallFloor (u : ℕ) (hu : u ∈ source.V) :=
+        LayerFifthFloor.fifth source hCycleRegular hNativeWindowCore degreeFrontier.floor u hu
+      have hComplementaryFifthWitness :=
+        LayerFifthFloor.witness source hCycleRegular hNativeWindowCore degreeFrontier.floor
       rw [Finset.card_range] at horder
       obtain ⟨jointBank,hJointMarked,hJointShort,hSelectedParentOrder⟩ :=
         BypassBankReplay.exists_ordered_joint_mark source hCycleRegular hq3
@@ -1305,6 +1315,15 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
       rw [h3] at hcover hnoCycle
       exact ShenSharedHead.large_arc_of_survival hn hs hcover hloop hdegree hnoCycle
     obtain ⟨source,horder,hCycleRegular,seed,hSeed,hCycleReach⟩ := hcycleSource hnoCycle
+    have hNativeWindowCore : LayerWindowPayment.Core q source.V.card := LayerWindowPayment.native_core hMinimalChild (by omega : 1 ≤ q) source
+    have hNativeFourthBallFloor (u : ℕ) (hu : u ∈ source.V) :=
+      LayerFourthFloor.fourth source hCycleRegular hNativeWindowCore degreeFrontier.floor u hu
+    have hComplementaryFourthWitness :=
+      LayerFourthFloor.witness source hCycleRegular hNativeWindowCore degreeFrontier.floor
+    have hNativeFifthBallFloor (u : ℕ) (hu : u ∈ source.V) :=
+      LayerFifthFloor.fifth source hCycleRegular hNativeWindowCore degreeFrontier.floor u hu
+    have hComplementaryFifthWitness :=
+      LayerFifthFloor.witness source hCycleRegular hNativeWindowCore degreeFrontier.floor
     rw [Finset.card_range] at horder
     obtain ⟨jointBank,hJointMarked,hJointShort,hSelectedParentOrder⟩ :=
       BypassBankReplay.exists_ordered_joint_mark source hCycleRegular hq3

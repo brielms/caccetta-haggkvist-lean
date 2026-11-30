@@ -89,6 +89,17 @@ def leaf_facts(lines, leaf, *, strip_hygiene=True):
     return facts
 
 
+def native_ball_refinements(lines, leaf):
+    """Track both ball floors and the attained complementary minima on the same source."""
+    expected = {"LayerWindowPayment.Core q source.V.card"}
+    for radius, guard in ((4, "s ≤ q"), (5, "s + 2 ≤ q")):
+        ball = f"(ball source.D source.V v (q - {radius})).card"
+        expected.add(f"∀ u ∈ source.V, {guard} → {radius} * s + 1 ≤ (ball source.D source.V u {radius}).card")
+        expected.add(f"{guard} → ∃ v ∈ source.V, {ball} = source.floor (q - {radius}) ∧ "
+                     f"{radius} * s + {ball} ≤ source.V.card")
+    return sorted(leaf_facts(lines, leaf) & expected)
+
+
 def native_bank_refinements(lines, leaf):
     """Track refinements of the surviving input and its native source."""
     local_inputs = ("input", "{ n := n, s := s, D := D }")
@@ -346,6 +357,9 @@ def main():
     native = {leaf["case"]: native_bank_refinements(lines, leaf) for leaf in leaves}
     if any(native.values()):
         result["native_bank_refinements"] = native
+    balls = {leaf["case"]: native_ball_refinements(lines, leaf) for leaf in leaves}
+    if any(balls.values()):
+        result["native_ball_refinements"] = balls
     common_head = {leaf["case"]: common_head_refinements(lines, leaf) for leaf in leaves}
     if any(common_head.values()):
         result["common_head_refinements"] = common_head
