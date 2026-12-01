@@ -716,4 +716,38 @@ theorem two_excess_proper {D : CH.Digraph} {V : Finset ℕ} {u q r k t : ℕ}
   exact (mem_sdiff.mp xP).2 (mem_outN.mpr ⟨(mem_sdiff.mp xP).1,edge⟩)
 
 #print axioms two_excess_proper
+
+/-- The nested set of vertices reaching b inside B within t edges. -/
+noncomputable def nearbyAncestors (D : CH.Digraph) (B : Finset ℕ) (b t : ℕ) :
+    Finset ℕ := within D B b t
+
+theorem mem_nearbyAncestors {D B b t x} :
+    x ∈ nearbyAncestors D B b t ↔ x ∈ B ∧ Near D B x t b := by
+  classical
+  exact mem_filter
+
+theorem nearbyAncestors_growth {D B b} (bm : b ∈ B) (t : ℕ) :
+    min (ancestors D B b).card (t+1) ≤ (nearbyAncestors D B b t).card :=
+  within_growth bm t
+
+/-- From a shell whose vertices all reach b internally, one can select at
+least n sources with return paths of length strictly below n. -/
+theorem short_ancestor_set {D : CH.Digraph} {B : Finset ℕ} {b n : ℕ}
+    (bm : b ∈ B) (allReach : ∀ x ∈ B, ∃ j, Walk D B x b j) (size : n ≤ B.card) :
+    ∃ Z ⊆ B, n ≤ Z.card ∧ ∀ x ∈ Z, ∃ j < n, Walk D B x b j := by
+  classical
+  cases n with
+  | zero => exact ⟨∅,empty_subset _,by simp,by simp⟩
+  | succ t =>
+    have full : ancestors D B b = B := Subset.antisymm (filter_subset _ _)
+      (fun x hx => mem_filter.mpr ⟨hx,allReach x hx⟩)
+    have lb := within_growth (D := D) bm t
+    rw [full,min_eq_right size] at lb
+    refine ⟨within D B b t,filter_subset _ _,lb,?_⟩
+    intro x hx
+    obtain ⟨_,j,jt,w⟩ := mem_filter.mp hx
+    exact ⟨j,by omega,w⟩
+
+#print axioms short_ancestor_set
+#print axioms nearbyAncestors_growth
 end LeanCH.BR.ExtWideTopCore

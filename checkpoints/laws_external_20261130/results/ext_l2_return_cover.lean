@@ -96,6 +96,21 @@ theorem cover_equality_fans {D : CH.Digraph} {V B C H N : Finset ℕ} {q r : ℕ
     exact mem_union_right _ n
   exact (mem_outN.mp (eq.ge yu)).2
 
+/-- Covering all earlier exits from the undeleted rows exposes a smaller
+CH instance at each proposed surviving degree. -/
+theorem cover_order {D : CH.Digraph} {V B C H N : Finset ℕ} {q r l : ℕ}
+    (free : QFree D V q) (bv : B ⊆ V) (ch : ExtRowInduction.CHdegAt q l)
+    (degree : ∀ x ∈ B, r ≤ (outN D V x).card)
+    (rows : ∀ x ∈ B \ C, outN D V x ⊆ B ∪ H ∪ N) (ne : (B \ C).Nonempty)
+    (enough : l+C.card+H.card+N.card ≤ r) : q*l < (B \ C).card := by
+  apply ch D (B \ C) ne _ (free.mono_set (sdiff_subset.trans bv))
+  intro x hx
+  have bound := (degree x (mem_sdiff.mp hx).1).trans ((card_le_card
+    (heads_in (C := C) (rows x hx))).trans (union_cap _ _ _ _))
+  omega
+
+#print axioms cover_order
+
 #print axioms cover_bound
 #print axioms cover_equality_fans
 end LeanCH.BR.ExtL2ReturnCover

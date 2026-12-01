@@ -4,6 +4,8 @@ import checkpoints.laws_external_20261130.results.ext_d3_exact_dominance
 import checkpoints.laws_external_20261130.results.ext_d3_first_subdiagonal
 import checkpoints.laws_external_20261130.results.ext_l2_signed
 import checkpoints.laws_external_20261130.results.ext_capstone_degree
+import checkpoints.laws_external_20261130.results.ext_l2_triangular_return
+import checkpoints.laws_external_20261130.results.ext_l2_deficit_order
 
 /-!
 # Excursion payment, the two-unit diagonal fan and Law (D) on the strip
@@ -29,6 +31,13 @@ return to it). All statements are generic in `q` and `r`.
   `E j + |L (j+1)| = E (j+1) + r`, and suppose every dip before radius `K` follows a
   layer that is not entirely tail-closed. If `r + E K + 2 ≤ 2q`, then every earlier
   excess is at most `E K + 1` and every earlier dip has exactly `r − 1` vertices.
+* `single_return_triangle`: a shell `B` of width at most `r + e` whose vertices all
+  reach `b` inside `B`, where `b` points back into an acyclically ranked core `A`
+  closed up to `B` and containing a parent of `b`, forces
+  `|A| ≥ h(h+1)/2 + 2` (`triangle h + 2`) whenever `h ≤ r`, `e + h + 1 ≤ q`.
+* `puncture_deficit`: if CH holds at cutoff `q` and degree `m` and the punctured
+  ball of radius `k < q` has at most `q·m` vertices, the next layer has more than
+  `r − m` vertices.
 -/
 
 namespace LeanCH.Results
@@ -91,6 +100,32 @@ theorem law_D_first_subdiagonal_exact_growth {D : CH.Digraph} {V : Finset ℕ} {
 
 end
 
+section
+open Finset LeanCH.BR LeanCH.BR.BRq2 LeanCH.BR.BRq3 LeanCH.BR.ExtTightDipAndWindow
+  LeanCH.BR.ExtMarkedPuncture
+
+theorem single_return_triangle {D : CH.Digraph} {V A B : Finset ℕ} {a b q r e h : ℕ}
+    (free : QFree D V q) (av : A ⊆ V) (bv : B ⊆ V)
+    (rank : ℕ → ℕ) (up : ∀ x ∈ A, ∀ y ∈ A, D x y = true → rank x < rank y)
+    (closed : ∀ x ∈ A, outN D V x ⊆ A ∪ B) (deg : ∀ x ∈ A, r ≤ (outN D V x).card)
+    (width : B.card ≤ r + e) (allReach : ∀ x ∈ B, ∃ j, Walk D B x b j)
+    (am : a ∈ A) (bm : b ∈ B) (back : D b a = true)
+    (parent : ∃ p ∈ A, D p b = true) (hr : h ≤ r) (time : e + h + 1 ≤ q) (room : h + 2 ≤ q) :
+    ExtL2TriangleReturn.triangle h + 2 ≤ A.card :=
+  ExtL2TriangleReturn.single_return free av bv rank up closed deg width allReach am bm back
+    parent hr time room
+
+theorem puncture_deficit {D : CH.Digraph} {V : Finset ℕ} {u q r k m : ℕ}
+    (free : QFree D V q) (hu : u ∈ V) (time : k + 1 ≤ q)
+    (deg : ∀ x ∈ V, r ≤ (outN D V x).card)
+    (ch : ∀ (D' : CH.Digraph) (W : Finset ℕ), W.Nonempty →
+      (∀ v ∈ W, m ≤ (outN D' W v).card) → QFree D' W q → q * m < W.card)
+    (ne : (puncture D V u k).Nonempty) (area : (puncture D V u k).card ≤ q * m) :
+    r < (bfs D V u (k + 1)).card + m :=
+  ExtL2DeficitOrder.puncture_deficit free hu time deg ch ne area
+
+end
+
 end LeanCH.Results
 
 /-- info: 'LeanCH.Results.excursion_payment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -108,3 +143,9 @@ end LeanCH.Results
 /-- info: 'LeanCH.Results.history_before_all_tail_dip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Results.history_before_all_tail_dip
+/-- info: 'LeanCH.Results.single_return_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.single_return_triangle
+/-- info: 'LeanCH.Results.puncture_deficit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.puncture_deficit
