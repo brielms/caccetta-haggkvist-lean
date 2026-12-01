@@ -32,20 +32,14 @@ private theorem disjoint_budget {D : CH.Digraph} {W X : Finset ℕ} {u : ℕ}
   rw [card_insert_of_notMem fresh, card_union_of_disjoint sep] at total
   omega
 
-theorem two_fifths {D : CH.Digraph} {W : Finset ℕ} {R : ℕ} (ne : W.Nonempty)
-    (pos : 0 < R) (free : QFree D W 3) (degree : ∀ u ∈ W, R ≤ (outN D W u).card) :
-    5 * R + 3 ≤ 2 * W.card := by
+/-- On a marked arc, the internal heads are exactly the labels counted twice. -/
+theorem arc_budget {D : CH.Digraph} {W : Finset ℕ} {u v : ℕ}
+    (free : QFree D W 3) (hu : u ∈ W) (hv : v ∈ outN D W u) :
+    1 + (outN D W u).card + (outN D W v).card + (inN D W u).card ≤
+      W.card + (outN D (outN D W u) v).card := by
   classical
-  obtain ⟨u, hu, heavy⟩ := exists_heavy_in D ne
   let O := outN D W u
   have sub : O ⊆ W := filter_subset _ _
-  have row : R ≤ O.card := degree u hu
-  obtain ⟨v, hv, small⟩ := exists_heavy_in D (card_pos.mp (pos.trans_le row))
-  have internal := disjoint_budget (u := v) (X := outN D O v)
-    (free.mono_set sub) hv (filter_subset _ _) (by
-      intro z hz
-      obtain ⟨hzO, edge⟩ := mem_outN.mp hz
-      exact ⟨1, by decide, by decide, .step hzO edge (.refl _)⟩)
   have outer := disjoint_budget (u := u) (X := O ∪ outN D W v)
     free hu (union_subset sub (filter_subset _ _)) (by
       intro z hz
@@ -61,9 +55,32 @@ theorem two_fifths {D : CH.Digraph} {W : Finset ℕ} {R : ℕ} (ne : W.Nonempty)
     exact ⟨fun h => ⟨h.1, h.2.2⟩, fun h => ⟨h.1, sub h.1, h.2⟩⟩
   have sizes := card_union_add_card_inter O (outN D W v)
   rw [inter] at sizes
+  change 1 + O.card + (outN D W v).card + (inN D W u).card ≤ W.card + (outN D O v).card
+  omega
+
+theorem two_fifths {D : CH.Digraph} {W : Finset ℕ} {R : ℕ} (ne : W.Nonempty)
+    (pos : 0 < R) (free : QFree D W 3) (degree : ∀ u ∈ W, R ≤ (outN D W u).card) :
+    5 * R + 3 ≤ 2 * W.card := by
+  classical
+  obtain ⟨u, hu, heavy⟩ := exists_heavy_in D ne
+  let O := outN D W u
+  have sub : O ⊆ W := filter_subset _ _
+  have row : R ≤ O.card := degree u hu
+  obtain ⟨v, hv, small⟩ := exists_heavy_in D (card_pos.mp (pos.trans_le row))
+  have internal := disjoint_budget (u := v) (X := outN D O v)
+    (free.mono_set sub) hv (filter_subset _ _) (by
+      intro z hz
+      obtain ⟨hzO, edge⟩ := mem_outN.mp hz
+      exact ⟨1, by decide, by decide, .step hzO edge (.refl _)⟩)
+  have outer := arc_budget free hu hv
+  change 1 + O.card + (outN D W v).card + (inN D W u).card ≤ W.card + (outN D O v).card at outer
   change O.card ≤ (inN D W u).card at heavy
   have vrow := degree v (sub hv)
   omega
+
+/-- info: 'LeanCH.TensorPricing.arc_budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LeanCH.TensorPricing.arc_budget
 
 /-- info: 'LeanCH.TensorPricing.two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

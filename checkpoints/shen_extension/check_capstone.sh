@@ -414,8 +414,8 @@ compile "checkpoints/graph_classes_20261130/NoOutFork.lean"
 compile "checkpoints/graph_classes_20261130/DominanceCycle.lean"
 compile "checkpoints/graph_classes_20261130/CommonExitMargin.lean"
 
-compile "checkpoints/tensor_pricing/SpectralPrice.lean"
 compile "checkpoints/tensor_pricing/NeighbourBudget.lean"
+compile "checkpoints/tensor_pricing/SpectralPrice.lean"
 
 # Layer-profile laws for near-flat BFS profiles and the climb registry built on them,
 # in import order, then the public statement.

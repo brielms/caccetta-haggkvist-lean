@@ -1,4 +1,4 @@
-import LeanCH.BR.BRq2Walk
+import checkpoints.tensor_pricing.NeighbourBudget
 import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -67,6 +67,30 @@ structure SpectralPrice {d : ℕ} [Nonempty J] (x : J ↪ Space d) where
 def SpectralPrice.cost {d : ℕ} [Nonempty J] {x : J ↪ Space d}
     (P : SpectralPrice x) (T : SiteTensor J) : WithBot ℝ :=
   if P.value T = 0 then ⊥ else ↑(width x univ univ_nonempty * Real.logb 2 (P.value T : ℝ))
+
+/-- The common label used to price a packing of vertices. -/
+abbrev copyLabel (m : ℕ) : SiteTensor (Fin 3) :=
+  ⟨fun _ => m, fun i => if i 0 = i 1 ∧ i 1 = i 2 then 1 else 0⟩
+
+/-- A packing of labels gives explicit local matrices at all three sites. -/
+theorem restrict_copyLabel {m n : ℕ} (e : Fin m ↪ Fin n) :
+    Restricts (copyLabel n) (copyLabel m) := by
+  classical
+  refine ⟨fun _ y z => if z = e y then 1 else 0, ?_⟩
+  intro y
+  change Fin 3 → Fin m at y
+  dsimp only [copyLabel]
+  simp only [Fintype.prod_boole]
+  have eq_word (z : Fin 3 → Fin n) : (∀ j, z j = e (y j)) ↔ z = (fun j => e (y j)) :=
+    funext_iff.symm
+  simp [eq_word, mul_ite]
+
+/-- The finite neighborhood packing as an inequality between actual spectral values. -/
+theorem priced_two_fifths {d R : ℕ} {x : Fin 3 ↪ Space d} (P : SpectralPrice x)
+    {D : CH.Digraph} {W : Finset ℕ} (ne : W.Nonempty) (pos : 0 < R)
+    (free : BR.BRq2.QFree D W 3) (degree : ∀ u ∈ W, R ≤ (BR.BRq3.outN D W u).card) :
+    P.value (copyLabel (5 * R + 3)) ≤ P.value (copyLabel (2 * W.card)) :=
+  P.monotone (restrict_copyLabel (Fin.castLEEmb (two_fifths ne pos free degree)))
 
 def walkTensor (D : CH.Digraph) (n : ℕ) : SiteTensor (Fin 3) :=
   ⟨fun _ => n, fun i => if D (i 0) (i 1) && D (i 1) (i 2) then 1 else 0⟩
@@ -159,6 +183,9 @@ theorem walkCut_rank {n : ℕ} (D : CH.Digraph) (hinv : (adjacency D n).det ≠ 
   rw [factor, Matrix.rank_mul_eq_left_of_det_ne_zero _ _ rightDet,
     Matrix.rank_mul_eq_right_of_det_ne_zero _ _ leftDet, pairedCut_rank]
 
+/-- info: 'LeanCH.TensorPricing.priced_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LeanCH.TensorPricing.priced_two_fifths
 /-- info: 'LeanCH.TensorPricing.maskedWalk_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LeanCH.TensorPricing.maskedWalk_eq
