@@ -21,6 +21,10 @@ Above the diagonal (q ≥ r) every remaining open case has r ≤ 231 and r ≤ q
 
 Layer-profile laws for near-flat BFS profiles (flat, one wide layer, rise-and-dip, restart, packing, donor banks) and a sound climb registry generic in q, r (`registered_climb_sound`, [Lean](checkpoints/laws_external_20261130/PublicShapeRegistry.lean)).
 
+Half-depth laws, generic in q, r ([Lean](checkpoints/laws_external_20261130/PublicFrontier.lean)):
+- With a regular first layer, a BFS prefix of depth at most ⌈q/2⌉ whose layers exceed r by at most one or two vertices in total has no layer below r (`one_unit_half_depth`, `two_unit_half_depth`); for any budget X ≤ r/4, a deficient punctured ball is preceded by one more than X above its floor (`peak_before_failure`).
+- An empty decidable `Residual` gives the next punctured-ball floor (`level_of_no_residual`); an M-sheeted cover with r + 32 ≤ M·q gives |V| > q·r (`order_of_winding`); at odd q the decidable `Region q r` implies |V| > q·r (`odd_region_order`).
+
 ![Who closes each order n, by cutoff q = ⌈n/r⌉ and degree r](docs/coverage-q-r.svg)
 
 Sources: [Caccetta–Häggkvist](https://www.sciencedirect.com/science/article/pii/0095895687900098) · Hamidoune · [Hoàng–Reed](https://www.sciencedirect.com/science/article/pii/0012365X87901221) · [Shen](https://www.sciencedirect.com/science/article/pii/S0012365X99003234) · [Hladký–Král’–Norin](https://arxiv.org/abs/0908.2791) · [Josh P. (unpublished)](https://github.com/joshp123/solve-a-maths-problem-dont-care-which-make-no-mistakes/blob/main/paper/manuscript.md). Each order is credited to the first of these that covers it, and to briel only when none does, so the Lean proofs also cover many orders shown under an earlier name. The comparison is with these sources only. The briel orders are certified by [CoverageMap.lean](docs/CoverageMap.lean).

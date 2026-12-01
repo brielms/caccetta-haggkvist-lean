@@ -585,6 +585,47 @@ for src in "${ext_files[@]}"; do
   compile "$src"
 done
 
+# Half-depth layer laws, the residual test, covers and the odd allowance, in
+# import order, then the public statements.
+frontier_files=(
+  checkpoints/laws_external_20261130/results/ext_cover.lean
+  checkpoints/laws_external_20261130/results/ext_pair_cap.lean
+  checkpoints/laws_external_20261130/results/ext_pair_paths.lean
+  checkpoints/laws_external_20261130/results/ext_pair_uniform.lean
+  checkpoints/laws_external_20261130/results/ext_residual_floor.lean
+  checkpoints/r10_20261128/claude_Pair1.lean
+  checkpoints/laws_external_20261130/results/ext_pair_theorem.lean
+  checkpoints/laws_external_20261130/results/ext_pair_sharp.lean
+  checkpoints/laws_external_20261130/results/ext_pair_closed.lean
+  checkpoints/laws_external_20261130/results/ext_pair_moments.lean
+  checkpoints/laws_external_20261130/results/ext_pair_boundary.lean
+  checkpoints/laws_external_20261130/results/ext_pair_constant.lean
+  checkpoints/laws_external_20261130/results/ext_cover_pair_region.lean
+  checkpoints/laws_external_20261130/results/ext_even_terminal_region.lean
+  checkpoints/laws_external_20261130/results/ext_excess_area.lean
+  checkpoints/laws_external_20261130/results/ext_odd_allowance.lean
+  checkpoints/laws_external_20261130/results/ext_p1_reach_clock.lean
+  checkpoints/laws_external_20261130/results/ext_p1_source_charge.lean
+  checkpoints/r10_20261128/claude_LawS19.lean
+  checkpoints/r10_20261128/claude_LawS20.lean
+  checkpoints/laws_external_20261130/results/ext_p1_wide_window.lean
+  checkpoints/laws_external_20261130/results/ext_p1_wide_step.lean
+  checkpoints/laws_external_20261130/results/ext_tail_escape.lean
+  checkpoints/laws_external_20261130/results/ext_tail_mass.lean
+  checkpoints/laws_external_20261130/results/ext_p1_bounded_mass.lean
+  checkpoints/laws_external_20261130/results/ext_p1_one_rise.lean
+  checkpoints/laws_external_20261130/results/ext_p1_one_unit.lean
+  checkpoints/laws_external_20261130/results/ext_p1_peak_floor.lean
+  checkpoints/laws_external_20261130/results/ext_residual_core.lean
+  checkpoints/laws_external_20261130/results/ext_residual_order_pair.lean
+  checkpoints/laws_external_20261130/results/ext_residual.lean
+  checkpoints/laws_external_20261130/results/ext_residual_finite.lean
+  checkpoints/laws_external_20261130/PublicFrontier.lean
+)
+for src in "${frontier_files[@]}"; do
+  compile "$src"
+done
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 
