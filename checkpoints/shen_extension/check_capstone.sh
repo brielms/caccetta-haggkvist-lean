@@ -638,6 +638,9 @@ excursion_files=(
   checkpoints/laws_external_20261130/results/ext_p1_dominant_run.lean
   checkpoints/laws_external_20261130/results/ext_p2_donor_completion.lean
   checkpoints/laws_external_20261130/results/ext_p2_weighted_count.lean
+  checkpoints/laws_external_20261130/results/ext_d3_first_subdiagonal.lean
+  checkpoints/laws_external_20261130/results/ext_l2_signed.lean
+  checkpoints/laws_external_20261130/results/ext_l2_return_cover.lean
   checkpoints/laws_external_20261130/PublicExcursion.lean
 )
 for src in "${excursion_files[@]}"; do

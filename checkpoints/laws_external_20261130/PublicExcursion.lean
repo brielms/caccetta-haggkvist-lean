@@ -1,6 +1,9 @@
 import checkpoints.laws_external_20261130.results.ext_cycle_excursion
 import checkpoints.laws_external_20261130.results.ext_diag_two_fans
 import checkpoints.laws_external_20261130.results.ext_d3_exact_dominance
+import checkpoints.laws_external_20261130.results.ext_d3_first_subdiagonal
+import checkpoints.laws_external_20261130.results.ext_l2_signed
+import checkpoints.laws_external_20261130.results.ext_capstone_degree
 
 /-!
 # Excursion payment, the two-unit diagonal fan and Law (D) on the strip
@@ -20,6 +23,12 @@ return to it). All statements are generic in `q` and `r`.
 * `law_D_strip_exact_growth`: at order `q·r + 1` with `2 ≤ q`, `1 ≤ r ≤ q`, if
   every ball of radius `i ≤ q` has exactly `1 + i·r` vertices, then in `D` and in
   its reverse every row has a vertex pointing to all other members of that row.
+* `law_D_first_subdiagonal_exact_growth`: the same conclusion for `r = q + 1`,
+  `q ≥ 3`, at order `q·(q + 1) + 1`.
+* `history_before_all_tail_dip`: let `E` be the signed excess of the BFS layers,
+  `E j + |L (j+1)| = E (j+1) + r`, and suppose every dip before radius `K` follows a
+  layer that is not entirely tail-closed. If `r + E K + 2 ≤ 2q`, then every earlier
+  excess is at most `E K + 1` and every earlier dip has exactly `r − 1` vertices.
 -/
 
 namespace LeanCH.Results
@@ -34,6 +43,19 @@ theorem excursion_payment {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
     (proper : (Tl D V (bfs D V u) k).card < (bfs D V u k).card) :
     q + r + (Tl D V (bfs D V u) k).card ≤ (bfs D V u k).card + (bfs D V u (k + 1)).card :=
   ExtCycleExcursion.proper_core_pays free hu deg rq short proper
+
+theorem history_before_all_tail_dip {D : CH.Digraph} {V : Finset ℕ} {u q r K : ℕ}
+    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ x ∈ V, r ≤ (outN D V x).card)
+    (rq : r ≤ q) (q3 : 3 ≤ q)
+    (E : ℕ → ℕ) (account : ∀ j, j < K → E j + (bfs D V u (j + 1)).card = E (j + 1) + r)
+    (root : r ≤ (bfs D V u 1).card)
+    (prior : ∀ j, 1 ≤ j → j + 1 ≤ K → (bfs D V u (j + 1)).card < r →
+      (Tl D V (bfs D V u) j).card < (bfs D V u j).card)
+    (small : r + E K + 2 ≤ 2 * q) :
+    ∀ j, j ≤ K → E j ≤ E K + 1 ∧
+      (1 ≤ j → (bfs D V u j).card < r → (bfs D V u j).card + 1 = r) :=
+  ExtL2Signed.first_all_tail_history free hu deg rq (by omega)
+    (ExtCapstoneDegree.capstone_degree (by omega) q3 (by omega)) E account root prior small
 
 theorem two_unit_diagonal_fan {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
@@ -59,6 +81,14 @@ theorem law_D_strip_exact_growth {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
       ∀ x ∈ outN (fun x y => D y x) V v, x ≠ s → D x s = true) :=
   ExtD3Dominance.law_D_strip growth free order q2 r1 rq
 
+theorem law_D_first_subdiagonal_exact_growth {D : CH.Digraph} {V : Finset ℕ} {q : ℕ}
+    (growth : ∀ v ∈ V, ∀ i ≤ q, (ball D V v i).card = 1 + i * (q + 1))
+    (free : QFree D V q) (order : V.card = q * (q + 1) + 1) (q3 : 3 ≤ q) :
+    (∀ v ∈ V, ∃ s ∈ outN D V v, ∀ x ∈ outN D V v, x ≠ s → D s x = true) ∧
+    (∀ v ∈ V, ∃ s ∈ outN (fun x y => D y x) V v,
+      ∀ x ∈ outN (fun x y => D y x) V v, x ≠ s → D x s = true) :=
+  ExtD3Dominance.law_D_first_subdiagonal growth free order q3
+
 end
 
 end LeanCH.Results
@@ -72,3 +102,9 @@ end LeanCH.Results
 /-- info: 'LeanCH.Results.law_D_strip_exact_growth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Results.law_D_strip_exact_growth
+/-- info: 'LeanCH.Results.law_D_first_subdiagonal_exact_growth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.law_D_first_subdiagonal_exact_growth
+/-- info: 'LeanCH.Results.history_before_all_tail_dip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.history_before_all_tail_dip
