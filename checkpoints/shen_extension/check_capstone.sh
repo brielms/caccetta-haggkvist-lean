@@ -634,6 +634,12 @@ excursion_files=(
   checkpoints/laws_external_20261130/results/ext_dense_private_children.lean
   checkpoints/laws_external_20261130/results/ext_diag_two_fans.lean
   checkpoints/laws_external_20261130/results/ext_donor_columns.lean
+  checkpoints/r10_20261128/claude_LawS22.lean
+  checkpoints/laws_external_20261130/results/ext_l1_cycle_frame.lean
+  checkpoints/laws_external_20261130/results/ext_l1_cycle_geometry.lean
+  checkpoints/laws_external_20261130/results/ext_l1_window_cases.lean
+  checkpoints/laws_external_20261130/results/ext_l1_window_raised.lean
+  checkpoints/laws_external_20261130/results/ext_l1_height_three.lean
   checkpoints/laws_external_20261130/results/ext_p1_local_window.lean
   checkpoints/laws_external_20261130/results/ext_p1_dominant_run.lean
   checkpoints/laws_external_20261130/results/ext_p2_donor_completion.lean
@@ -646,6 +652,68 @@ excursion_files=(
   checkpoints/laws_external_20261130/PublicExcursion.lean
 )
 for src in "${excursion_files[@]}"; do
+  compile "$src"
+done
+
+# Signed-excess levels, local windows of height three and four, returning rows and
+# dense tight boundaries, in import order, then the public statements.
+lake build LeanCH.BR.BRWeightedCycleInterface LeanCH.BR.BRForcedOutSaturation LeanCH.BR.BRCyclicRowCap
+levels_files=(
+  checkpoints/laws_external_20261130/results/ext_dense_binary_control.lean
+  checkpoints/laws_external_20261130/results/ext_dense_tight_boundary.lean
+  checkpoints/laws_external_20261130/results/ext_dense_first_second.lean
+  checkpoints/laws_external_20261130/results/ext_diagonal_carrier.lean
+  checkpoints/laws_external_20261130/results/ext_l2_far_incidence.lean
+  checkpoints/laws_external_20261130/results/ext_l2_cut_degree.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_atd_cut.lean
+  checkpoints/laws_external_20261130/results/ext_l1_terminal_window.lean
+  checkpoints/laws_external_20261130/results/ext_l1_landing_cone.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_atd_predecessor.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_pair_credit.lean
+  checkpoints/laws_external_20261130/results/ext_l1_two_source_holes.lean
+  checkpoints/laws_external_20261130/results/ext_l1_spill_bank.lean
+  checkpoints/laws_external_20261130/results/ext_l1_exact_packets.lean
+  checkpoints/laws_external_20261130/results/ext_l1_height_frontier.lean
+  checkpoints/laws_external_20261130/results/ext_l1_shifted_window.lean
+  checkpoints/laws_external_20261130/results/ext_l1_height_four_raised.lean
+  checkpoints/laws_external_20261130/results/ext_l1_height_four.lean
+  checkpoints/laws_external_20261130/results/ext_l1_four_registered.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_window_peak.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_graph_window.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_window_level.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_excursion_trace.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_excursion_floor.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_excursion_price.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_excursion_level.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_geometric_trace.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_geometric_floor.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_geometric_level.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_saturation.lean
+  checkpoints/laws_external_20261130/results/ext_l1_landing_integral.lean
+  checkpoints/laws_external_20261130/results/ext_l1_ancestor_price.lean
+  checkpoints/laws_external_20261130/results/ext_l1_terminal_ancestors.lean
+  checkpoints/laws_external_20261130/results/ext_l1_adjacent_shadow.lean
+  checkpoints/laws_external_20261130/results/ext_l1_long_spill.lean
+  checkpoints/laws_external_20261130/results/ext_l1_packet_chain.lean
+  checkpoints/laws_external_20261130/results/ext_l1_interior_packet.lean
+  checkpoints/laws_external_20261130/results/ext_l1_paid_plateau.lean
+  checkpoints/laws_external_20261130/results/ext_l1_displaced_packet.lean
+  checkpoints/laws_external_20261130/results/ext_l1_four_terminal.lean
+  checkpoints/laws_external_20261130/results/ext_l1_terminal_tail_price.lean
+  checkpoints/laws_external_20261130/results/ext_l1_tail_forest.lean
+  checkpoints/laws_external_20261130/results/ext_l2_core_capacity.lean
+  checkpoints/laws_external_20261130/results/ext_l2_paid_words.lean
+  checkpoints/laws_external_20261130/results/ext_l2_zero_restart.lean
+  checkpoints/laws_external_20261130/results/ext_l2_last_exception.lean
+  checkpoints/laws_external_20261130/results/ext_l2_parent_profile.lean
+  checkpoints/laws_external_20261130/results/ext_l2_raw_multiplicity.lean
+  checkpoints/laws_external_20261130/results/ext_l2_signed_forward.lean
+  checkpoints/laws_external_20261130/results/ext_l2_reciprocal_return.lean
+  checkpoints/laws_external_20261130/results/ext_l2_shadow_sink.lean
+  checkpoints/laws_external_20261130/results/ext_returning_target.lean
+  checkpoints/laws_external_20261130/PublicLevels.lean
+)
+for src in "${levels_files[@]}"; do
   compile "$src"
 done
 

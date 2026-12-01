@@ -19,7 +19,7 @@ private theorem ancestor {D : CH.Digraph} {V : Finset ℕ} {u b i : ℕ}
 /-- The last flat shell controls a whole terminal window. A point returning
 to any earlier core can reach a BFS ancestor in that flat shell. An earlier
 tail head is charged the length of its escape to an earlier core. -/
-theorem wide_window_step_source_cases {D : CH.Digraph} {V : Finset ℕ} {u q r K B P X C : ℕ}
+theorem wide_window_step_with {D : CH.Digraph} {V : Finset ℕ} {u q r K B P X C : ℕ}
     (hu : u ∈ V) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (H : GP D V (bfs D V u) q r K u)
     (b1 : 1 ≤ B) (bp : B < P) (pk : P ≤ K-1)
@@ -31,8 +31,9 @@ theorem wide_window_step_source_cases {D : CH.Digraph} {V : Finset ℕ} {u q r K
     (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r) (clock : P-1+C+2*X ≤ q)
     (nearClock : ∀ j, 1 ≤ j → j+1=B →
       (Yc D V (bfs D V u) j).card+(P-B)+1 ≤ q)
-    (bill : ((∑ i ∈ Icc B P, (((bfs D V u i).card:ℤ)-r)) + r + ((P-B:ℕ):ℤ) ≤ q) ∨
-      B+2 ≤ P ∧ (∑ i ∈ Icc B P, (((bfs D V u i).card:ℤ)-r)) + r + ((P-B-1:ℕ):ℤ) ≤ q) :
+    (supply : (∀ i, B ≤ i → i ≤ P → ∀ v ∈ bfs D V u i, ∀ x ∈ outN D V v,
+      ∀ j, j < B → x∉bfs D V u j) → ∃ s ∈ Yc D V (bfs D V u) (P-1),
+        outN D V s ⊆ bfs D V u P \ Tl D V (bfs D V u) P) :
     r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card := by
   classical
   let L := bfs D V u
@@ -87,17 +88,34 @@ theorem wide_window_step_source_cases {D : CH.Digraph} {V : Finset ℕ} {u q r K
       exact xs (mem_sdiff.mpr ⟨xj,no⟩)
     obtain ⟨a,a1,deep,y,ys,n,cost,xy⟩ := escape j j1 jb x xt
     exact close a1 deep ys cost xy
-  have supplier : ∃ s∈Yc D V L (P-1), outN D V s ⊆ L P \ Tl D V L P := by
-    rcases bill with short | ⟨length,long⟩
-    · exact H.Tl_window b1 bp pk clear short
-    exact H.Tl_window1 b1 length pk clear long
-  obtain ⟨s,sm,out⟩ := supplier
+  obtain ⟨s,sm,out⟩ := supply clear
   have paid := (H.quota (P-1) (by omega) (by omega) s (mem_sdiff.mp sm).1).trans (card_le_card out)
   have count := card_sdiff_add_card_eq_card (Tl_sub (D := D) (V := V) (L := L) (ℓ := P))
   change r ≤ (L P \ Tl D V L P).card at paid
   change (L P \ Tl D V L P).card+(Tl D V L P).card=(L P).card at count
   change r+(Tl D V L P).card ≤ (L P).card
   omega
+
+theorem wide_window_step_source_cases {D : CH.Digraph} {V : Finset ℕ} {u q r K B P X C : ℕ}
+    (hu : u ∈ V) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (H : GP D V (bfs D V u) q r K u)
+    (b1 : 1 ≤ B) (bp : B < P) (pk : P ≤ K-1)
+    (flat : (bfs D V u B).card=r)
+    (cores : ∀ m, 1 ≤ m → m ≤ B → r ≤ (Yc D V (bfs D V u) m).card)
+    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X:ℤ))
+    (escape : ∀ j, 1 ≤ j → j < B → ∀ x ∈ Tl D V (bfs D V u) j,
+      ∃ a, 1 ≤ a ∧ a+2 ≤ B ∧ ∃ y ∈ Yc D V (bfs D V u) a, ∃ n ≤ X, Walk D V x y n)
+    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r) (clock : P-1+C+2*X ≤ q)
+    (nearClock : ∀ j, 1 ≤ j → j+1=B →
+      (Yc D V (bfs D V u) j).card+(P-B)+1 ≤ q)
+    (bill : ((∑ i ∈ Icc B P, (((bfs D V u i).card:ℤ)-r)) + r + ((P-B:ℕ):ℤ) ≤ q) ∨
+      B+2 ≤ P ∧ (∑ i ∈ Icc B P, (((bfs D V u i).card:ℤ)-r)) + r + ((P-B-1:ℕ):ℤ) ≤ q) :
+    r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card  := by
+  apply wide_window_step_with hu degree H b1 bp pk flat cores mass escape tri fit clock nearClock
+  intro clear
+  rcases bill with short | ⟨length,long⟩
+  · exact H.Tl_window b1 bp pk clear short
+  exact H.Tl_window1 b1 length pk clear long
 
 theorem wide_window_step_cases {D : CH.Digraph} {V : Finset ℕ} {u q r K B P X C : ℕ}
     (hu : u ∈ V) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
@@ -133,6 +151,7 @@ theorem wide_window_step {D : CH.Digraph} {V : Finset ℕ} {u q r K B P X C : �
     r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card :=
   wide_window_step_cases hu degree H b1 bp pk flat cores mass escape tri fit clock nearClock (Or.inl bill)
 
+#print axioms wide_window_step_with
 #print axioms wide_window_step_source_cases
 #print axioms wide_window_step_cases
 #print axioms wide_window_step
