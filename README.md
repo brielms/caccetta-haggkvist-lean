@@ -95,4 +95,7 @@ lake env lean checkpoints/pair_count_20261130/PublicPairCount.lean
 bash checkpoints/shen_extension/check_capstone.sh --replay   # exits 1: the open goals
 ```
 
+CI compiles a branch without touching main: `git push origin HEAD:verify/<name>` (results, including Lean errors, appear as public check-run annotations).
+On main the full capstone replay runs only when a file it reads changed since its last passing replay ([replay_inputs.py](checkpoints/shen_extension/replay_inputs.py)); run the workflow by hand with `full: true` to force it.
+
 Vendored Apache-2.0 proof: [notice](checkpoints/shen_extension/vendor/seymour/README.md).

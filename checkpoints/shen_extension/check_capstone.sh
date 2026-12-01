@@ -41,6 +41,36 @@ while read -r key_path key_value; do
 done < <(python checkpoints/shen_extension/module_keys.py | tr -d '\r')
 compiled=0
 skipped=0
+compiled_files=()
+build_start=$SECONDS
+
+# On GitHub Actions, report results as check-run annotations, which anyone can
+# read through the public API without signing in (job logs need credentials).
+# Annotation text must escape %, CR and LF; properties also escape : and ,.
+ci_escape() { local s=${1//%/%25}; s=${s//$'\r'/%0D}; printf '%s' "${s//$'\n'/%0A}"; }
+ci_summary() { [[ -n ${GITHUB_STEP_SUMMARY:-} ]] && printf '%s\n' "$1" >> "$GITHUB_STEP_SUMMARY" || true; }
+ci_failed=
+ci_lean_error() {
+  local src=$1 log=$2 line msg
+  # Lean prints `<file>:<line>:<col>: error: <message>`; take the first one.
+  line=$(grep -m1 -E '^[^ ]+:[0-9]+:[0-9]+: error' "$log" || true)
+  if [[ $line =~ :([0-9]+):[0-9]+:\ error:?\ ?(.*)$ ]]; then
+    msg=${BASH_REMATCH[2]}
+    line=${BASH_REMATCH[1]}
+  else
+    msg=$(grep -m1 -v '^[[:space:]]*$' "$log" || echo "lean exited with an error")
+    line=1
+  fi
+  msg=${msg:0:300}
+  echo "::error file=$src,line=$line,title=Lean::$(ci_escape "$msg")"
+  ci_summary "**Lean error** in \`$src\` line $line: $msg"
+  ci_failed=1
+}
+if [[ -n ${GITHUB_ACTIONS:-} ]]; then
+  # Any other failing command (for example a `lake build`) gets one annotation too.
+  trap '[[ -n $ci_failed ]] || echo "::error title=check_capstone.sh::command failed at line $LINENO: $(ci_escape "$BASH_COMMAND")"' ERR
+fi
+
 compile() {
   local src=$1
   local out=".lake/build/lib/lean/${src%.lean}.olean"
@@ -55,9 +85,44 @@ compile() {
   fi
   rm -f -- "$out.key"
   mkdir -p "$(dirname "$out")"
-  lake env lean -o "$out" "$src"
+  if [[ -n ${GITHUB_ACTIONS:-} ]]; then
+    local log status=0
+    log=$(mktemp)
+    lake env lean -o "$out" "$src" > "$log" 2>&1 || status=$?
+    cat "$log"
+    if ((status != 0)); then
+      ci_lean_error "$src" "$log"
+      return "$status"
+    fi
+  else
+    lake env lean -o "$out" "$src"
+  fi
   printf '%s' "$key" > "$out.key"
   compiled=$((compiled + 1))
+  compiled_files+=("$src")
+}
+
+# After a good build on GitHub Actions: one notice with the count and time, and
+# one listing the public theorems whose axioms a `#guard_msgs` check pinned in
+# the files compiled this time.
+ci_report() {
+  [[ -n ${GITHUB_ACTIONS:-} ]] || return 0
+  local elapsed=$((SECONDS - build_start)) src names=()
+  echo "::notice title=Compiled::$compiled new files in ${elapsed}s ($skipped up to date)"
+  ci_summary "Compiled $compiled new checkpoint files in ${elapsed}s; $skipped were up to date."
+  for src in "${compiled_files[@]}"; do
+    # A guarded check is a `#guard_msgs` line followed by `#print axioms <name>`.
+    while read -r name; do
+      names+=("$name")
+    done < <(grep -A1 '^#guard_msgs' "$src" | sed -n 's/^#print axioms[[:space:]]\+\([^[:space:]]\+\).*/\1/p')
+  done
+  if ((${#names[@]})); then
+    local list
+    list=$(printf '%s, ' "${names[@]}")
+    list=${list%, }
+    echo "::notice title=Axioms::$(ci_escape "${#names[@]} guarded theorems use no axioms beyond [propext, Classical.choice, Quot.sound]: ${list:0:900}")"
+    ci_summary "Guarded theorems with no axioms beyond [propext, Classical.choice, Quot.sound]: $list"
+  fi
 }
 
 lake build LeanCH.BR.BRWeightedInverseTransport LeanCH.BR.BRWeightedBallExit LeanCH.BR.BRFiniteWalk LeanCH.BR.BRFiveCutoff OAI.Combinatorics.SecondNeighborhood.Main LeanCH.BR.BRWeightedUnitCoreExtension LeanCH.BR.BRWeightedFoldBoundary LeanCH.BR.BRWeightedCycleStructure LeanCH.BR.BRWeightedExtremalCompetitors LeanCH.BR.BRDeficiencyRigidity LeanCH.BR.BRWeightedOutUniformSaturation LeanCH.BR.BRWeightedRetainedHeadTransfer LeanCH.BR.BRDonorWalks LeanCH.BR.BRRegionCycle LeanCH.BR.BRCirculantReturnCapacity
@@ -521,6 +586,7 @@ for src in "${ext_files[@]}"; do
 done
 
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
+ci_report
 
 if [[ ${1:-} == --build-only ]]; then
   exit 0

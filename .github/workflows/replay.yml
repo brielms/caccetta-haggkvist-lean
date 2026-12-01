@@ -1,9 +1,20 @@
 name: Replay the CH research frontier
+# Two jobs.
+#   build   compiles every checkpoint file, including the `#guard_msgs` axiom
+#           checks of the public theorems. It runs on every push to main, on
+#           pushes to `verify/**` branches, on pull requests and by hand.
+#   replay  runs the regression replays, the coverage-map check and the full
+#           capstone replay with the frontier comparison. It runs after build
+#           whenever its result can change: always for pull requests; on main
+#           when a file the replay reads changed since the last main commit
+#           whose replay passed (checkpoints/shen_extension/replay_inputs.py);
+#           and by hand with `full: true`. It never runs for `verify/**` pushes.
+# To check a branch without touching main: git push origin HEAD:verify/<name>
 on:
-  # Run only when something the replay reads has changed. README, images and
+  # Run only when something the checks read has changed. README, images and
   # other documentation commits do not start a run.
   push:
-    branches: [main]
+    branches: [main, "verify/**"]
     paths:
       - "**/*.lean"
       - lakefile.toml
@@ -28,18 +39,37 @@ on:
       - docs/coverage.html
       - .github/workflows/replay.yml
   workflow_dispatch:
-# A newer push to the same branch or pull request cancels the older run.
+    inputs:
+      full:
+        description: Also run the full capstone replay
+        type: boolean
+        default: false
+# A newer push to the same branch or pull request cancels the older run. The
+# group is per ref, so a `verify/**` push never cancels a main run or the other
+# way round. A cancelled main run cannot hide a capstone change: the replay
+# decision diffs against the last main commit whose replay passed, not against
+# the previous push.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 permissions:
   contents: read
+# The project build cache: only main saves it (see the save step). Other refs
+# restore main's newest entry through the prefix in restore-keys; a branch can
+# read the default branch's caches but cannot write to them.
 jobs:
-  replay:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: read # to find the last main run whose replay passed
+    outputs:
+      full: ${{ steps.decide.outputs.full }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0 # the replay decision diffs against an earlier commit
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           auto-config: "false"
@@ -55,13 +85,84 @@ jobs:
             ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
       - name: Verify archived evidence
         run: python3 evidence/check_snapshot.py
+      # A failing file is reported as a check-run annotation, which the public
+      # API shows without signing in (job logs need credentials).
       - name: Build proof dependencies
         run: bash checkpoints/shen_extension/check_capstone.sh --build-only
+      # Each compile is keyed by its source and imports, so the partial build of
+      # a failed run is safe to reuse; saving it lets a fix-forward commit start
+      # where the failure stopped. Only main writes the cache.
       - name: Save the project build
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # same pin lean-action uses
         with:
           path: .lake/build
           key: ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ hashFiles('**/*.lean') }}
+      # Any doubt gives the full replay.
+      - name: Decide whether the full replay must run
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          FORCE: ${{ inputs.full }}
+        run: |
+          set -uo pipefail
+          verdict=full
+          if [[ $EVENT == workflow_dispatch ]]; then
+            if [[ $FORCE == true ]]; then reason="requested by hand"; else verdict=skip; reason="not requested (full: false)"; fi
+          elif [[ $EVENT == pull_request ]]; then
+            reason="pull request"
+          elif [[ $GITHUB_REF != refs/heads/main ]]; then
+            verdict=skip; reason="branch push; the full replay runs on main"
+          else
+            # The newest main commit whose replay job passed.
+            base=""
+            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/replay.yml/runs?branch=main&status=success&per_page=30" \
+              --jq '.workflow_runs[] | "\(.id) \(.head_sha)"') || runs=""
+            while read -r id sha; do
+              [[ -n ${id:-} ]] || continue
+              conclusion=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" \
+                --jq '[.jobs[] | select(.name == "replay") | .conclusion][0] // ""') || conclusion=""
+              if [[ $conclusion == success ]]; then base=$sha; break; fi
+            done <<< "$runs"
+            if [[ -z $base ]]; then
+              reason="no earlier main run with a passing replay found"
+            elif ! python3 checkpoints/shen_extension/replay_inputs.py --check-oleans; then
+              reason="some replay import is not built by check_capstone.sh"
+            elif out=$(python3 checkpoints/shen_extension/replay_inputs.py --changed "$base"); then
+              verdict=$(sed -n 1p <<< "$out")
+              reason=$(sed -n 2p <<< "$out")
+              [[ $verdict == skip ]] || verdict=full
+            else
+              reason="replay_inputs.py failed"
+            fi
+          fi
+          echo "Full replay: $verdict ($reason)"
+          echo "::notice title=Full replay::$verdict: $reason"
+          echo "Full replay: **$verdict** ($reason)" >> "$GITHUB_STEP_SUMMARY"
+          if [[ $verdict == skip ]]; then echo "full=false"; else echo "full=true"; fi >> "$GITHUB_OUTPUT"
+  replay:
+    needs: build
+    if: ${{ needs.build.outputs.full == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+      - name: Restore the project build
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # same pin lean-action uses
+        with:
+          path: .lake/build
+          key: ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ hashFiles('**/*.lean') }}
+          restore-keys: |
+            ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      # On main the build job saved this exact cache, so this step only checks
+      # content keys. Where nothing was saved (pull requests) it compiles.
+      - name: Build proof dependencies
+        run: bash checkpoints/shen_extension/check_capstone.sh --build-only
       - name: Test replay and catalog
         run: bash checkpoints/shen_extension/check_regressions.sh
       - name: Check coverage map against Lean
