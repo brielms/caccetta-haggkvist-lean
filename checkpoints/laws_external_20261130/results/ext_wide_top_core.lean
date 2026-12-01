@@ -79,12 +79,12 @@ private theorem within_growth {D B b} (hb : b ∈ B) (t : ℕ) :
 
 /-- A raw return at b must avoid short paths from its destination through A
 to distinct in-layer ancestors of b. -/
-private theorem return_cap {D : CH.Digraph} {V A B : Finset ℕ} {b q r m t j a : ℕ}
+private theorem return_cap_width {D : CH.Digraph} {V A B : Finset ℕ} {b q r m t j a : ℕ}
     {rank : ℕ → ℕ} (free : QFree D V q) (bv : B ⊆ V) (hb : b ∈ B)
     (order : ∀ x ∈ A, ∀ y ∈ A, D x y = true → rank x < rank y)
     (rows : ∀ x ∈ A, outN D V x ⊆ A ∪ B) (deg : ∀ x ∈ A, r ≤ (outN D V x).card)
-    (width : B.card ≤ r+1) (am : a ∈ A) {s : ℕ} (ba : Walk D V b a s) (sp : 0 < s)
-    (budget : s+t+j ≤ q) (capacity : A.card ≤ m*t) (mpos : 0<m) (mj : m ≤ j) :
+    (am : a ∈ A) {s : ℕ} (ba : Walk D V b a s) (sp : 0 < s)
+    (budget : s+t+j ≤ q) (capacity : A.card ≤ m*t) (mpos : 0<m) (priceBound : B.card+m ≤ r+(j+1)) :
     (ancestors D B b).card ≤ j := by
   classical
   by_contra! large
@@ -99,6 +99,15 @@ private theorem return_cap {D : CH.Digraph} {V A B : Finset ℕ} {b q r m t j a 
     ((above_card_lt (h := rank) am).trans capacity)
   obtain ⟨_,k,kj,xb⟩ := mem_filter.mp xP
   exact free b (s+n+k) (by omega) (by omega) ((ba.append ax).append (xb.mono bv))
+
+private theorem return_cap {D : CH.Digraph} {V A B : Finset ℕ} {b q r m t j a : ℕ}
+    {rank : ℕ → ℕ} (free : QFree D V q) (bv : B ⊆ V) (hb : b ∈ B)
+    (order : ∀ x ∈ A, ∀ y ∈ A, D x y = true → rank x < rank y)
+    (rows : ∀ x ∈ A, outN D V x ⊆ A ∪ B) (deg : ∀ x ∈ A, r ≤ (outN D V x).card)
+    (width : B.card ≤ r+1) (am : a ∈ A) {s : ℕ} (ba : Walk D V b a s) (sp : 0 < s)
+    (budget : s+t+j ≤ q) (capacity : A.card ≤ m*t) (mpos : 0<m) (mj : m ≤ j) :
+    (ancestors D B b).card ≤ j := by
+  exact return_cap_width free bv hb order rows deg am ba sp budget capacity mpos (by omega)
 
 private noncomputable def safe (D : CH.Digraph) (V : Finset ℕ) (L : ℕ → Finset ℕ)
     (i : ℕ) : Finset ℕ := by
@@ -645,4 +654,66 @@ theorem wide_tail_count {D : CH.Digraph} {V : Finset ℕ} {u q r k m t : ℕ}
 #print axioms wide_top_ancestor_budget
 #print axioms wide_top_ancestors_half
 #print axioms wide_top_core_floor
+/-- At half depth after a flat prefix, two units of width give a proper
+tail closure. The two explicit clocks separate the return and power bounds. -/
+theorem two_excess_proper {D : CH.Digraph} {V : Finset ℕ} {u q r k t : ℕ}
+    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (r10 : 10 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (half : k ≤ (r+1)/2)
+    (flat : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card = r)
+    (top : (bfs D V u k).card = r+2)
+    (returnClock : 2+(r+1)/2+3 ≤ q) (powerClock : 2*(4+t) ≤ q)
+    (capacity : r ≤ (r/2)*t) : (Tl D V (bfs D V u) k).card < (bfs D V u k).card := by
+  classical
+  let L := bfs D V u
+  let A := safe D V L (k-1)
+  let B := L k
+  have H := bfs_diag free hu deg (by omega) rq (by omega) flat
+  have av : A ⊆ L (k-1) := filter_subset _ _
+  have aSize : A.card ≤ r := (card_le_card av).trans (flat (k-1) (by omega) (by omega)).le
+  obtain ⟨h,up⟩ := ExtTightDipAndWindow.exists_rank A (free.mono_set (av.trans (bfs_sub hu _)))
+    (aSize.trans rq)
+  have rows : ∀ x ∈ A, outN D V x ⊆ A ∪ B := by
+    intro x xm
+    simpa only [show k-1+1=k by omega] using safe_rows H (by omega) (by omega) xm
+  have bSize : B.card = r+2 := top
+  change (Tl D V L k).card < B.card
+  by_contra! all
+  have eq : Tl D V L k = B := eq_of_subset_of_card_le Tl_sub all
+  obtain ⟨z,zm,sparse⟩ := ExtReachPower.power_two_traversals (T := B) (t := 4+t) free
+    (by omega) (card_pos.mp (by omega))
+  have zt : z ∈ Tl D V L k := eq.symm ▸ zm
+  obtain ⟨_,b,bm,n,path,back⟩ := mem_Tl.mp zt
+  obtain ⟨a,am,s,sp,st,ba⟩ := short_access free hu deg r10 rq k2 half flat bm back
+  have three : (ancestors D B b).card ≤ 3 := return_cap_width free (bfs_sub hu k) bm up rows
+    (fun v vm => deg v (bfs_sub hu _ (av vm))) am ba sp
+    (t := (r+1)/2) (by omega) (show A.card ≤ 2*((r+1)/2) by omega) (by decide) (by omega)
+  have short : within D B b 2 = ancestors D B b := by
+    apply eq_of_subset_of_card_le within_sub
+    have bound : (ancestors D B b).card ≤ 2+1 := three
+    exact (min_eq_left bound) ▸ (within_growth (D := D) (B := B) bm 2)
+  have za : z ∈ ancestors D B b := mem_filter.mpr ⟨zm,n,path⟩
+  obtain ⟨_,j,j1,zb⟩ := mem_filter.mp (short.symm ▸ za)
+  let R := outN (ExtReachPower.power D V (4+t)) B z
+  let P := B \ R
+  have rs : R ⊆ B := fun _ hm => (mem_outN.mp hm).1
+  have remain : (B \ P).card = R.card := by
+    change (B \ (B \ R)).card = R.card
+    rw [Finset.sdiff_sdiff_eq_self rs]
+  have small : 2*R.card < B.card := sparse
+  have price : (B \ P).card+r/2 ≤ r := by rw [remain]; omega
+  have room := above_card_lt (X := A) (h := h) am
+  obtain ⟨x,xP,l,l2,ax⟩ := ranked_hit up rows (fun v vm => deg v (bfs_sub hu _ (av vm)))
+    price (by omega) t a am (lt_of_lt_of_le room (aSize.trans capacity))
+  have zx := ((zb.mono (bfs_sub hu k)).append ba).append ax
+  have pos : 1 ≤ j+s+l := by omega
+  have len : j+s+l ≤ 4+t := by omega
+  have ne : z ≠ x := by
+    rintro rfl
+    exact free z _ pos (by omega) zx
+  have edge : ExtReachPower.power D V (4+t) z x = true := by
+    simpa only [ExtReachPower.power,decide_eq_true_eq] using
+      (show z ≠ x ∧ ∃ a, 1≤a ∧ a≤4+t ∧ Walk D V z x a from ⟨ne,_,pos,len,zx⟩)
+  exact (mem_sdiff.mp xP).2 (mem_outN.mpr ⟨(mem_sdiff.mp xP).1,edge⟩)
+
+#print axioms two_excess_proper
 end LeanCH.BR.ExtWideTopCore

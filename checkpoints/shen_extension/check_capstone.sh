@@ -626,6 +626,24 @@ for src in "${frontier_files[@]}"; do
   compile "$src"
 done
 
+# Excursion payment, diagonal fans, donor columns and Law (D) under exact growth,
+# in import order, then the public statements.
+excursion_files=(
+  checkpoints/laws_external_20261130/results/ext_cycle_excursion.lean
+  checkpoints/laws_external_20261130/results/ext_d3_exact_dominance.lean
+  checkpoints/laws_external_20261130/results/ext_dense_private_children.lean
+  checkpoints/laws_external_20261130/results/ext_diag_two_fans.lean
+  checkpoints/laws_external_20261130/results/ext_donor_columns.lean
+  checkpoints/laws_external_20261130/results/ext_p1_local_window.lean
+  checkpoints/laws_external_20261130/results/ext_p1_dominant_run.lean
+  checkpoints/laws_external_20261130/results/ext_p2_donor_completion.lean
+  checkpoints/laws_external_20261130/results/ext_p2_weighted_count.lean
+  checkpoints/laws_external_20261130/PublicExcursion.lean
+)
+for src in "${excursion_files[@]}"; do
+  compile "$src"
+done
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 
