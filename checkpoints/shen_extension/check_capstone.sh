@@ -717,6 +717,37 @@ for src in "${levels_files[@]}"; do
   compile "$src"
 done
 
+# Joint levels, the position-dependent pair price, acyclic terminal shells, the retained
+# suffix, the all-prefix rule and the successor assembly to CH, in import order, then the
+# public statements.
+assembly_files=(
+  checkpoints/laws_external_20261130/results/ext_inbox_joint_level.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_joint_enumerator.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_joint_registered.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_graph_trace.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_ramp_credit.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_ramp_joint.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_acyclic_discount.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_flat_suffix_order.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_flat_suffix_cases.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_flat_suffix_pattern.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_flat_suffix_receipt.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_prefix_window.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_prefix_returns.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_prefix_c2.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_prefix_level.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_prefix_fast.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_prefix_realization.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_degree_assembly.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_degree_residual.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_paired_induction.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_paired_tests.lean
+  checkpoints/laws_external_20261130/PublicAssembly.lean
+)
+for src in "${assembly_files[@]}"; do
+  compile "$src"
+done
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 
