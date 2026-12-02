@@ -11,9 +11,12 @@ from pair_moments import export_dual
 from direct_moments import export
 
 
-def profile(n,d,h,charge,colored,tiers=False,reverse=False,no_reach=False,static=False,plain_tags=False):
-    if h!=d+1:raise ValueError("The exact charge formula uses an indegree ceiling of d+1")
+def profile(n,d,h,charge,colored,tiers=False,reverse=False,no_reach=False,static=False,plain_tags=False,rank_bounds=False):
+    if h<=d or ((charge or tiers) and h!=d+1):
+        raise ValueError("The maximum must exceed d; charge and three-tier profiles require h=d+1")
     N=n-1; z=N-d-h; sizes={0:d,2:z,3:h}
+    if rank_bounds and (not z<d or n>3*d or charge or tiers):
+        raise ValueError("Rank bounds use a minimum-rich-head root at order at most 3d and z<d")
     levels=3 if tiers else 2
     groups=[c for c in sizes for _ in range(levels)]; bound=[sizes[c] for c in groups]
     fixed=[{},{}]; data=[([],[],[]),([],[],[])]; grams=defaultdict(lambda:([],[],[]))
@@ -51,6 +54,20 @@ def profile(n,d,h,charge,colored,tiers=False,reverse=False,no_reach=False,static
                     sum(arc(s,t)<<(3*i+j) for i,s in enumerate(kept) for j,t in enumerate(kept)))
                 def ext(f):
                     return sum(f(t) for t in kept)+(N-3)*f(v)
+                if rank_bounds:
+                    # The root minimizes its number of maximum-indegree heads.
+                    # All maxima have zero returns and the same neutral count.
+                    total_rich=1+ext(lambda t:int(rich[t]))
+                    root_rich_heads=ext(lambda t:int(rich[t] and cols[t]==0))
+                    if h==d+1:
+                        ub[flag,"min_rich_count"]+=2*(3*d+1-n)+1-total_rich
+                    ub[flag,"sparse_rich_root"]+=3*root_rich_heads+1-total_rich
+                    limit=max(0,d-3*(d-z)-1)
+                    ub[flag,"root_rank"]+=root_rich_heads-limit
+                    if rich[u]:
+                        own_rich_heads=arc(u,4)+ext(lambda t:arc(u,t)*rich[t])
+                        ub[flag,"own_rank"]+=own_rich_heads-limit
+                        ub[flag,"minimum_root"]+=root_rich_heads-own_rich_heads
                 f_id=fixed[0].setdefault((flag,"out"),len(fixed[0]))
                 for key,val in (("mass",1),("rich",1+ext(lambda t:int(rich[t]))),
                                 ("deficit",d-ext(lambda t:arc(t,u))-arc(4,u))):
@@ -117,12 +134,15 @@ if __name__=="__main__":
     p.add_argument("--no-reach",action="store_true",help="Omit conditional two-step return requirements")
     p.add_argument("--static",action="store_true",help="Use only degree budgets activated by the root colour")
     p.add_argument("--plain-tags",action="store_true",help="Omit extra restrictions beyond shared heads and root bans")
+    p.add_argument("--rank-bounds",action="store_true",help="Use the indegree shortfall, rich-row ranks and a sparsest rich root")
     p.add_argument("--ranges",nargs="+",help="Probe fixed intervals for the number of rich vertices, e.g. 1-6 7-15")
     p.add_argument("--lp",action="store_true",help="Check the color equations before imposing square inequalities")
     p.add_argument("--cert",type=Path,help="Round a dual and check each tagged sample in integer arithmetic")
     p.add_argument("--solver",choices=("CLARABEL","SCS"),default="CLARABEL")
     a=p.parse_args()
-    eq,ub,rhs,blocks,rows,counts,_=profile(a.n,a.d,a.h,a.charge,a.colored,a.tiers,a.reverse,a.no_reach,a.static,a.plain_tags)
+    if a.ranges and a.h!=a.d+1:
+        p.error("The deficit inequality for a fixed rich-count interval requires h=d+1")
+    eq,ub,rhs,blocks,rows,counts,_=profile(a.n,a.d,a.h,a.charge,a.colored,a.tiers,a.reverse,a.no_reach,a.static,a.plain_tags,a.rank_bounds)
     print(f"columns={eq.shape[1]} equations={eq.shape[0]} inequalities={ub.shape[0]} cones={len(blocks)}",flush=True)
     for interval in a.ranges or [f"1-{a.n-1}"]:
         lo,hi=map(int,interval.split("-"))
@@ -141,7 +161,7 @@ if __name__=="__main__":
         extra=vstack(parts,format="csr");keys=(rows[0],named)
         params=dict(n=a.n,d=a.d,h=a.h,rho=0,k=4,simple=False,charge=a.charge,colored=a.colored,tiers=a.tiers,
                     reverse=a.reverse,no_reach=a.no_reach,static=a.static,plain_tags=a.plain_tags,
-                    rich_interval=(lo,hi) if a.ranges else None)
+                    rich_interval=(lo,hi) if a.ranges else None,rank_bounds=a.rank_bounds)
         out=a.cert.with_name(a.cert.stem+"-"+interval+".json") if a.cert and a.ranges else a.cert
         print(f"rich={interval}",flush=True)
         if a.lp:

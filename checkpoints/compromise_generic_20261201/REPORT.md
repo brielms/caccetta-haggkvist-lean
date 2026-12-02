@@ -1,5 +1,17 @@
 # Generic compromise payment
 
+## 2 December — indegree shortfall at every degree
+
+Let d be a positive lower bound on the outdegrees of a triangle-free oriented graph of order n ≤ 3d. Lean proves that the sum of max(d − indegree(v), 0) over all vertices is strictly greater than 2(3d + 1 − n). This also covers nonregular outdegrees. Equality in the two-vertex second-neighbourhood product would concentrate the entire shortfall on two vertices. The [three-row lemma](cg_SeymourThree.lean) rules this out using a balanced probability measure on the equality rows. In particular, an outregular graph on 3d vertices with indegree ceiling d+1 must have at least three vertices at that ceiling. [Indegree shortfall](cg_SeymourDeficit.lean) · [Maximum count and induced-subset root](cg_MaximumCount.lean)
+
+Inside the head class of a zero-return maximum with z < d neutral vertices, each maximum-indegree head has a distinct internal outdegree of at least 3(d − z) + 1. Thus the root has at most max(d − 3(d − z) − 1, 0) such heads. The rank comparison only needs the first vertex of an arc to be comparable to the entire finite class. [Rank and multiplicity bounds](cg_TagRanks.lean)
+
+A maximum root can be chosen to send fewer than one third of all maximum-indegree vertices an arc. Their outgoing neighbourhoods inside any subset of maxima form tournaments. Following two successive terminal heads packs three disjoint outgoing rows outside the first vertex. This argument applies even when the subset is too large for the lower-degree test. For a general cutoff q, q successive terminal heads suffice for the same packing bound qd < n. [Terminal-head packing](cg_RichRows.lean) · [Minimum root and rank bounds](cg_MinimumRoot.lean)
+
+## 2 December — sampling vertices by their indegrees
+
+The [four-label population identities](cg_TagPopulation.lean) turn arbitrary affine inequalities on three fixed labels and a fourth sampled vertex into a sum over unordered four-sets. Positive semidefinite terms may use any finite integer factor list and any indexing map. The [graph frame](cg_TagFrame.lean) retains the degree, indegree ceiling and neutral count as parameters. It records which of the three root classes a vertex belongs to and whether it attains the indegree ceiling. The order-48 comparison now has an exact integer certificate without the root-charge or reverse-neighbourhood inequalities. [Degree-sixteen replay and remaining obligation](../compromise_sixteen_20261202/REPORT.md)
+
 ## 2 December — weighted witnesses and the strict second neighbourhood
 
 Lean proves that every finite oriented graph of positive minimum outdegree d has two distinct vertices a and v with |N²(a)|·|N²(v)| ≥ d². Here N² is the strict second neighbourhood. The proof allows arbitrary integral weights and arbitrary finite set systems. Reweight the first neighbourhood of a good vertex. If every other row violated the product bound, the new weighting would have no good vertex. [Product theorem and general partner lemma](cg_SeymourPartner.lean)
