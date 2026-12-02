@@ -6593,4 +6593,289 @@ theorem sl0_t2_f0_eq_q_eq_f1_d1 {D : CH.Digraph} {W' X : Finset ℕ} {q : ℕ}
     have := card_le_card hXU
     omega
 
+/-! ### Section 17: Vertex Blow-Up Transfer (`γ*_strict`), Power-Graph Blow-Up, & Graded Boundary-Bleed `B_K`
+
+1. **`blowup_minOut_transfer`**: For any `q`-free digraph `(D, W)` and integer weights `w : ℕ → ℕ`
+   satisfying `∀ u ∈ W, M ≤ ∑ v ∈ outN D W u, w v` (`1 ≤ M`), the explicit vertex blow-up
+   `(v, j) ↦ v * B + j` (`B = 1 + W.sup w`) produces a nonempty `q`-free digraph `(DB, VB)` with
+   `VB.card = ∑ v ∈ W, w v` and uniform minimum out-degree `≥ M`!
+   Immediate 3-line corollaries:
+   - `blowup_ch_implies_weighted_dom_gt`: `CHAt q M → q * M + 1 ≤ ∑ v ∈ W, w v` (`γ*_strict(W) > q` under CH).
+   - `blowup_unconditional_weighted_dom_half`: unconditional `1 + (q / 2 + 1) * M ≤ ∑ v ∈ W, w v`.
+   - `blowup_unconditional_weighted_dom_pivot`: unconditional `γ*_strict(W) ≥ (1 - o(1)) q` via Section 12!
+2. **`powDigraph` / `powDigraph_qfree` / `power_blowup_ch_implies_weighted_dom_gt`**:
+   The `k`-th power digraph `D^{(k)}` on `W` is `(q / k)`-free (`1 ≤ k`), so vertex blow-up turns
+   `CHAt (q / k) M` into `(q / k) * M + 1 ≤ ∑ v ∈ W, w v` for `k`-ball weighted dominating sets!
+3. **`graded_boundary_bleed_bound`**:
+   100% unconditional graded boundary-bleed inequality on `W = ball D H a K` coupling the exit
+   bleed `|L_{K+1}|` directly into the 1-Lipschitz inner envelope `min (f (min K (i + s))) (dK + (K - (i + s)))`
+   via Section 10 (`graded_lipschitz_of_T_le_half_q_sub_sqrt`) and Section 11 (`two_free_layered_lower_bound`). -/
+
+/-- Caccetta–Häggkvist conjecture at parameters `(q, d)`: every nonempty `q`-free finite digraph `W`
+with minimum out-degree `≥ d` has at least `q * d + 1` vertices. -/
+def CHAt (q d : ℕ) : Prop :=
+  ∀ (D : CH.Digraph) (W : Finset ℕ), W.Nonempty → QFree D W q →
+    (∀ x ∈ W, d ≤ (outN D W x).card) → q * d + 1 ≤ W.card
+
+/-- **Vertex Blow-Up Transfer (`blowup_minOut_transfer`):**
+Any weighted out-dominating function `w : ℕ → ℕ` with `∀ u ∈ W, M ≤ ∑ v ∈ outN D W u, w v`
+(`1 ≤ M`) on a nonempty `q`-free digraph `(D, W)` lifts to a nonempty `q`-free digraph `(DB, VB)`
+with `VB.card = ∑ v ∈ W, w v` and uniform minimum out-degree `≥ M`. -/
+theorem blowup_minOut_transfer {D : CH.Digraph} {W : Finset ℕ} {q M : ℕ} {w : ℕ → ℕ}
+    (hM : 1 ≤ M) (hWne : W.Nonempty) (hfree : QFree D W q)
+    (hdom : ∀ u ∈ W, M ≤ ∑ v ∈ outN D W u, w v) :
+    ∃ (DB : CH.Digraph) (VB : Finset ℕ),
+      VB.Nonempty ∧ QFree DB VB q ∧
+      (∀ x ∈ VB, M ≤ (outN DB VB x).card) ∧
+      VB.card = ∑ v ∈ W, w v := by
+  classical
+  let B : ℕ := 1 + W.sup w
+  have hBpos : 0 < B := by omega
+  have hw_lt : ∀ v ∈ W, w v < B := by
+    intro v hv
+    have hle : w v ≤ W.sup w := Finset.le_sup (f := w) hv
+    omega
+  let fib : ℕ → Finset ℕ := fun v => (range (w v)).image (fun j => v * B + j)
+  have hfib_div : ∀ v ∈ W, ∀ z ∈ fib v, z / B = v := by
+    intro v hv z hz
+    obtain ⟨j, hj, rfl⟩ := mem_image.mp hz
+    have hjB : j < B := lt_trans (mem_range.mp hj) (hw_lt v hv)
+    calc (v * B + j) / B = (B * v + j) / B := by rw [mul_comm]
+      _ = v + j / B := Nat.mul_add_div hBpos v j
+      _ = v + 0 := by rw [Nat.div_eq_of_lt hjB]
+      _ = v := by omega
+  have hfib_card : ∀ v ∈ W, (fib v).card = w v := by
+    intro v _
+    rw [card_image_of_injOn, card_range]
+    intro a _ b _ h; dsimp only at h; omega
+  have hfib_disj : Set.PairwiseDisjoint (↑W : Set ℕ) fib := by
+    intro v1 hv1 v2 hv2 hne
+    change Disjoint (fib v1) (fib v2)
+    rw [Finset.disjoint_left]
+    intro z hz1 hz2
+    have e1 := hfib_div v1 hv1 z hz1
+    have e2 := hfib_div v2 hv2 z hz2
+    exact hne (e1.symm.trans e2)
+  let VB : Finset ℕ := W.biUnion fib
+  let DB : CH.Digraph := fun x y => D (x / B) (y / B)
+  have hVB_card : VB.card = ∑ v ∈ W, w v := by
+    rw [card_biUnion hfib_disj]
+    exact Finset.sum_congr rfl hfib_card
+  have hVB_div_mem : ∀ x ∈ VB, x / B ∈ W := by
+    intro x hx
+    obtain ⟨v, hvW, hxv⟩ := mem_biUnion.mp hx
+    rw [hfib_div v hvW x hxv]; exact hvW
+  have hVB_ne : VB.Nonempty := by
+    obtain ⟨u, huW⟩ := hWne
+    have hsum := hdom u huW
+    have hex : ∃ v ∈ outN D W u, 0 < w v := by
+      by_contra hall
+      push Not at hall
+      have hz : ∑ v ∈ outN D W u, w v = 0 :=
+        Finset.sum_eq_zero fun v hv => Nat.eq_zero_of_le_zero (hall v hv)
+      omega
+    obtain ⟨v, hv, hwv⟩ := hex
+    have hvW : v ∈ W := (mem_outN.mp hv).1
+    exact ⟨v * B + 0, mem_biUnion.mpr ⟨v, hvW, mem_image.mpr ⟨0, mem_range.mpr hwv, rfl⟩⟩⟩
+  have hwalk_proj : ∀ k x y, Walk DB VB x y k → Walk D W (x / B) (y / B) k := by
+    intro k x y hw
+    induction hw with
+    | refl u => exact .refl (u / B)
+    | step hb hab _ ih =>
+      exact .step (hVB_div_mem _ hb) hab ih
+  have hVB_free : QFree DB VB q := by
+    intro x k hk1 hkq hw
+    have hxw : Walk D W (x / B) (x / B) k := hwalk_proj k x x hw
+    exact hfree (x / B) k hk1 hkq hxw
+  have hVB_min : ∀ x ∈ VB, M ≤ (outN DB VB x).card := by
+    intro x hx
+    have hxW : x / B ∈ W := hVB_div_mem x hx
+    have hsub : (outN D W (x / B)).biUnion fib ⊆ outN DB VB x := by
+      intro y hy
+      obtain ⟨v, hv, hyv⟩ := mem_biUnion.mp hy
+      obtain ⟨hvW, hxv⟩ := mem_outN.mp hv
+      have hyVB : y ∈ VB := mem_biUnion.mpr ⟨v, hvW, hyv⟩
+      have hydiv : y / B = v := hfib_div v hvW y hyv
+      exact mem_outN.mpr ⟨hyVB, by change D (x / B) (y / B) = true; rw [hydiv]; exact hxv⟩
+    have hdisj_sub : Set.PairwiseDisjoint (↑(outN D W (x / B)) : Set ℕ) fib :=
+      hfib_disj.subset (by intro v hv; exact (mem_outN.mp hv).1)
+    have hcard_eq : ((outN D W (x / B)).biUnion fib).card = ∑ v ∈ outN D W (x / B), w v := by
+      rw [card_biUnion hdisj_sub]
+      exact Finset.sum_congr rfl fun v hv => hfib_card v (mem_outN.mp hv).1
+    exact (hdom (x / B) hxW).trans (by rw [← hcard_eq]; exact card_le_card hsub)
+  exact ⟨DB, VB, hVB_ne, hVB_free, hVB_min, hVB_card⟩
+
+/-- **CH ⇒ Strict Fractional Out-Domination (`γ*_strict(W) > q`):**
+Under `CHAt q M` (`1 ≤ M`), any `w : ℕ → ℕ` with `∀ u ∈ W, M ≤ ∑ v ∈ outN D W u, w v`
+on a nonempty `q`-free digraph `(D, W)` satisfies `q * M + 1 ≤ ∑ v ∈ W, w v`. -/
+theorem blowup_ch_implies_weighted_dom_gt {D : CH.Digraph} {W : Finset ℕ} {q M : ℕ} {w : ℕ → ℕ}
+    (hCH : CHAt q M) (hM : 1 ≤ M) (hWne : W.Nonempty) (hfree : QFree D W q)
+    (hdom : ∀ u ∈ W, M ≤ ∑ v ∈ outN D W u, w v) :
+    q * M + 1 ≤ ∑ v ∈ W, w v := by
+  obtain ⟨DB, VB, hne, hfr, hmin, hcard⟩ := blowup_minOut_transfer hM hWne hfree hdom
+  rw [← hcard]
+  exact hCH DB VB hne hfr hmin
+
+/-- **Unconditional Half-Floor Fractional Out-Domination (`γ*_strict(W) > q / 2 + 1`):**
+Without assuming CH, for any `2 ≤ q` and `1 ≤ M`, every weighted out-dominating function
+`∀ u ∈ W, M ≤ ∑ v ∈ outN D W u, w v` satisfies `1 + (q / 2 + 1) * M ≤ ∑ v ∈ W, w v`. -/
+theorem blowup_unconditional_weighted_dom_half {D : CH.Digraph} {W : Finset ℕ} {q M : ℕ} {w : ℕ → ℕ}
+    (hq : 2 ≤ q) (hM : 1 ≤ M) (hWne : W.Nonempty) (hfree : QFree D W q)
+    (hdom : ∀ u ∈ W, M ≤ ∑ v ∈ outN D W u, w v) :
+    1 + (q / 2 + 1) * M ≤ ∑ v ∈ W, w v := by
+  obtain ⟨DB, VB, hne, hfr, hmin, hcard⟩ := blowup_minOut_transfer hM hWne hfree hdom
+  rw [← hcard]
+  exact ch_half_floor hq VB.card DB VB M rfl hne hfr hmin
+
+/-- **Unconditional Asymptotic Fractional Out-Domination (`γ*_strict(W) ≥ (1 - o(1)) q`):**
+Without assuming CH, lifting Section 12 (`ch_pivot_contraction_bound`) through `blowup_minOut_transfer`
+gives `((q - q0) / (s + 1) + 1) * (1 + s * M) ≤ ∑ v ∈ W, w v` for every nonempty `q`-free digraph! -/
+theorem blowup_unconditional_weighted_dom_pivot {D : CH.Digraph} {W : Finset ℕ} {q q0 s M : ℕ}
+    {w : ℕ → ℕ}
+    (hM1 : 1 ≤ M) (hMq0 : M ≤ q0) (hQ0 : 2 * s + 5 ≤ q0)
+    (hquad0 : 16 * (q0 + 3) < (q0 + 5 - 2 * s) * (q0 + 5 - 2 * s))
+    (hq0 : q0 ≤ q) (hWne : W.Nonempty) (hfree : QFree D W q)
+    (hdom : ∀ u ∈ W, M ≤ ∑ v ∈ outN D W u, w v) :
+    ((q - q0) / (s + 1) + 1) * (1 + s * M) ≤ ∑ v ∈ W, w v := by
+  obtain ⟨DB, VB, hne, hfr, hmin, hcard⟩ := blowup_minOut_transfer hM1 hWne hfree hdom
+  rw [← hcard]
+  exact ch_pivot_contraction_bound hM1 hMq0 hQ0 hquad0 q hq0 DB VB hne hfr hmin
+
+/-- The `k`-th power digraph on `W`: `u → v` iff there is a walk of length `1 ≤ j ≤ k` in `W`. -/
+noncomputable def powDigraph (D : CH.Digraph) (W : Finset ℕ) (k : ℕ) : CH.Digraph :=
+  fun x y => by classical exact decide (∃ j, 1 ≤ j ∧ j ≤ k ∧ Walk D W x y j)
+
+private theorem powDigraph_iff {D : CH.Digraph} {W : Finset ℕ} {k x y : ℕ} :
+    powDigraph D W k x y = true ↔ ∃ j, 1 ≤ j ∧ j ≤ k ∧ Walk D W x y j := by
+  classical
+  simp [powDigraph]
+
+/-- The `k`-th power digraph of a `q`-free digraph on `W` is `(q / k)`-free (`1 ≤ k`). -/
+theorem powDigraph_qfree {D : CH.Digraph} {W : Finset ℕ} {q k : ℕ}
+    (_hk : 1 ≤ k) (hfree : QFree D W q) :
+    QFree (powDigraph D W k) W (q / k) := by
+  have hexpand : ∀ m x y, Walk (powDigraph D W k) W x y m →
+      ∃ L, m ≤ L ∧ L ≤ m * k ∧ Walk D W x y L := by
+    intro m x y hw
+    induction hw with
+    | refl u => exact ⟨0, le_rfl, by simp, .refl u⟩
+    | @step u b c m' _ hub _ ih =>
+      obtain ⟨j, hj1, hjk, w1⟩ := powDigraph_iff.mp hub
+      obtain ⟨L', hL'1, hL'2, w2⟩ := ih
+      refine ⟨j + L', by omega, ?_, w1.append w2⟩
+      have hmul : (m' + 1) * k = k + m' * k := by ring
+      omega
+  intro x m hm1 hmq hw
+  obtain ⟨L, hL1, hL2, wD⟩ := hexpand m x x hw
+  have hLq : L ≤ q := by
+    calc L ≤ m * k := hL2
+      _ ≤ (q / k) * k := Nat.mul_le_mul_right k hmq
+      _ ≤ q := Nat.div_mul_le_self q k
+  exact hfree x L (by omega) hLq wD
+
+/-- **Power-Graph Blow-Up Fractional `k`-Ball Domination:**
+Under `CHAt (q / k) M` (`1 ≤ k`, `1 ≤ M`), any `w : ℕ → ℕ` covering every punctured `k`-ball
+`(ball D W u k).erase u` with weight `≥ M` satisfies `(q / k) * M + 1 ≤ ∑ v ∈ W, w v`. -/
+theorem power_blowup_ch_implies_weighted_dom_gt {D : CH.Digraph} {W : Finset ℕ} {q k M : ℕ}
+    {w : ℕ → ℕ}
+    (hk : 1 ≤ k) (hM : 1 ≤ M) (hCH : CHAt (q / k) M) (hWne : W.Nonempty) (hfree : QFree D W q)
+    (hdom : ∀ u ∈ W, M ≤ ∑ v ∈ (ball D W u k).erase u, w v) :
+    (q / k) * M + 1 ≤ ∑ v ∈ W, w v := by
+  have hdom_pow : ∀ u ∈ W, M ≤ ∑ v ∈ outN (powDigraph D W k) W u, w v := by
+    intro u hu
+    have hsub : (ball D W u k).erase u ⊆ outN (powDigraph D W k) W u := by
+      intro v hv
+      obtain ⟨hne, hvB⟩ := mem_erase.mp hv
+      obtain ⟨hvW, j, hjk, wD⟩ := mem_ball.mp hvB
+      have hj1 : 1 ≤ j := by
+        cases j with
+        | zero => cases wD; exact absurd rfl hne
+        | succ _ => omega
+      exact mem_outN.mpr ⟨hvW, powDigraph_iff.mpr ⟨j, hj1, hjk, wD⟩⟩
+    exact (hdom u hu).trans (Finset.sum_le_sum_of_subset hsub)
+  exact blowup_ch_implies_weighted_dom_gt hCH hM hWne (powDigraph_qfree hk hfree) hdom_pow
+
+/-- **Unconditional Graded Boundary-Bleed `B_K` Theorem (`graded_boundary_bleed_bound`):**
+Inside the induced ball `W = ball D H a K` of a `q`-free digraph `H` with non-increasing,
+1-Lipschitz profile `f` (`f 0 ≤ q`), every interior vertex (`j < K`) keeps full degree `≥ f j`
+in `W`, while boundary vertices (`j = K`) keep degree `≥ dK := f K - |L_{K + 1}|` in `W`.
+Applying Section 10 (`graded_lipschitz_of_T_le_half_q_sub_sqrt`) to the 1-Lipschitz envelope
+`h i s := min (f (min K (i + s))) (dK + (K - (i + s)))` and Section 11 (`two_free_layered_lower_bound`)
+on `W = ball D H a K` yields a direct unconditional coupling between `|L_{K + 1}|` and `|B_K(a)|`! -/
+theorem graded_boundary_bleed_bound {D : CH.Digraph} {H : Finset ℕ} {q a K m : ℕ}
+    {f A_lb : ℕ → ℕ}
+    (hf_anti : ∀ i j, i ≤ j → f j ≤ f i)
+    (hf_lip : ∀ i, f i ≤ f (i + 1) + 1)
+    (hf0 : f 0 ≤ q)
+    (hmq : m ≤ q - 1)
+    (hG : 2 * m + 5 ≤ q)
+    (hquad : 16 * (q + 3) < (q + 5 - 2 * m) * (q + 5 - 2 * m))
+    (ha : a ∈ H) (hfree : QFree D H q)
+    (hdeg : ∀ i ≤ K, ∀ x ∈ ball D H a i, f i ≤ (outN D H x).card)
+    (hA_lb : ∀ k ≤ K, A_lb k ≤ (ball D H a k).card) :
+    let dK := f K - (ball D H a (K + 1) \ ball D H a K).card
+    let g : ℕ → ℕ := fun i => 1 + ∑ s ∈ range m, min (f (min K (i + s))) (dK + (K - (i + s)))
+    2 * (A_lb K * g K + ∑ k ∈ range K, A_lb k * (g k - g (k + 1))) ≤
+      (ball D H a K).card * ((ball D H a K).card + 1) := by
+  classical
+  intro dK g
+  set W := ball D H a K with hWdef
+  have h2m : 2 * m ≤ q := by omega
+  have hdeg_int : ∀ j < K, ∀ y ∈ ball D H a j, f j ≤ (outN D W y).card := by
+    intro j hjK y hy
+    have heq : outN D W y = outN D H y := outN_ball_eq_of_lt hjK hy
+    rw [heq]; exact hdeg j (by omega) y hy
+  have hdeg_bdry : ∀ y ∈ W, dK ≤ (outN D W y).card := by
+    intro y hy
+    have hgrow : outN D H y ⊆ (ball D H a (K + 1) \ W) ∪ outN D W y := by
+      intro v hv
+      obtain ⟨vh, yv⟩ := mem_outN.mp hv
+      by_cases vw : v ∈ W
+      · exact mem_union_right _ (mem_outN.mpr ⟨vw, yv⟩)
+      · exact mem_union_left _ (mem_sdiff.mpr ⟨ball_step hy vh yv, vw⟩)
+    have hc := (card_le_card hgrow).trans (card_union_le _ _)
+    have hdy := hdeg K le_rfl y hy
+    have hdK_eq : dK = f K - (ball D H a (K + 1) \ W).card := by simp [dK, hWdef]
+    omega
+  have hg_anti : ∀ k < K, g (k + 1) ≤ g k := by
+    intro k _
+    refine Nat.add_le_add_left (Finset.sum_le_sum fun s _ => ?_) 1
+    refine min_le_min (hf_anti _ _ (by omega)) (by omega)
+  have hg_lb : ∀ i ≤ K, ∀ x ∈ ball D H a i, g i ≤ (ball D W x m).card := by
+    intro i hiK x hx
+    let hi_f : ℕ → ℕ := fun s => min (f (min K (i + s))) (dK + (K - (i + s)))
+    have hhi_anti : ∀ s, s + 1 < m → hi_f (s + 1) ≤ hi_f s := by
+      intro s _
+      exact min_le_min (hf_anti _ _ (by omega)) (by omega)
+    have hhi_lip : ∀ s, s + 1 < m → hi_f s ≤ hi_f (s + 1) + 1 := by
+      intro s _
+      have h1 : f (min K (i + s)) ≤ f (min K (i + (s + 1))) + 1 := by
+        by_cases hlt : i + s < K
+        · have e1 : min K (i + s) = i + s := by omega
+          have e2 : min K (i + (s + 1)) = i + s + 1 := by omega
+          rw [e1, e2]; exact hf_lip (i + s)
+        · have e1 : min K (i + s) = K := by omega
+          have e2 : min K (i + (s + 1)) = K := by omega
+          rw [e1, e2]; omega
+      have h2 : dK + (K - (i + s)) ≤ dK + (K - (i + (s + 1))) + 1 := by omega
+      have h3 := min_le_min h1 h2
+      simp only [hi_f]
+      omega
+    have hhi0 : hi_f 0 ≤ q := (min_le_left _ _).trans ((hf_anti 0 _ (Nat.zero_le _)).trans hf0)
+    have hxW : x ∈ W := ball_mono_radius hiK hx
+    have hdeg_x : ∀ s < m, ∀ y ∈ ball D W x s, hi_f s ≤ (outN D W y).card := by
+      intro s _ y hy
+      obtain ⟨hyW, j, hjs, wy⟩ := mem_ball.mp hy
+      by_cases hlt : i + s < K
+      · have hy_is : y ∈ ball D H a (i + s) := by
+          obtain ⟨_, j0, hj0, w0⟩ := mem_ball.mp hx
+          exact mem_ball.mpr ⟨ball_subset hyW, j0 + j, by omega, w0.append (wy.mono ball_subset)⟩
+        have hmin_eq : min K (i + s) = i + s := by omega
+        exact (min_le_left _ _).trans (by rw [hmin_eq]; exact hdeg_int (i + s) hlt y hy_is)
+      · have hzero : K - (i + s) = 0 := by omega
+        exact (min_le_right _ _).trans (by rw [hzero, add_zero]; exact hdeg_bdry y hyW)
+    exact graded_lipschitz_of_T_le_half_q_sub_sqrt hhi_anti hhi_lip hhi0 hmq hG hquad hxW
+      (hfree.mono_set ball_subset) hdeg_x
+  exact two_free_layered_lower_bound h2m le_rfl ha hfree hA_lb hg_anti hg_lb
+
 end LeanCH.Kernel.GradedLinear

@@ -236,6 +236,66 @@ theorem sl0_t2_f0_eq_q_eq_f1_d1 {D : CH.Digraph} {W' X : Finset ℕ} {q : ℕ}
     2 * q + 1 ≤ W'.card :=
   LeanCH.Kernel.GradedLinear.sl0_t2_f0_eq_q_eq_f1_d1 hq hfree hXsub hXcard hXdeg hmin
 
+/-- **Vertex blow-up transfer (`blowup_minOut_transfer`):** lifts any weighted out-dominating
+function `∀ u ∈ W, M ≤ ∑ v ∈ outN D W u, w v` (`1 ≤ M`) to a `q`-free digraph of order `∑ w`
+with uniform minimum out-degree `≥ M`. -/
+theorem blowup_minOut_transfer {D : CH.Digraph} {W : Finset ℕ} {q M : ℕ} {w : ℕ → ℕ}
+    (hM : 1 ≤ M) (hWne : W.Nonempty) (hfree : QFree D W q)
+    (hdom : ∀ u ∈ W, M ≤ ∑ v ∈ outN D W u, w v) :
+    ∃ (DB : CH.Digraph) (VB : Finset ℕ),
+      VB.Nonempty ∧ QFree DB VB q ∧
+      (∀ x ∈ VB, M ≤ (outN DB VB x).card) ∧
+      VB.card = ∑ v ∈ W, w v :=
+  LeanCH.Kernel.GradedLinear.blowup_minOut_transfer hM hWne hfree hdom
+
+/-- **CH ⇒ strict fractional out-domination (`γ*_strict(W) > q`):** under `CHAt q M`,
+`q * M + 1 ≤ ∑ v ∈ W, w v`. -/
+theorem blowup_ch_implies_weighted_dom_gt {D : CH.Digraph} {W : Finset ℕ} {q M : ℕ} {w : ℕ → ℕ}
+    (hCH : LeanCH.Kernel.GradedLinear.CHAt q M) (hM : 1 ≤ M) (hWne : W.Nonempty)
+    (hfree : QFree D W q) (hdom : ∀ u ∈ W, M ≤ ∑ v ∈ outN D W u, w v) :
+    q * M + 1 ≤ ∑ v ∈ W, w v :=
+  LeanCH.Kernel.GradedLinear.blowup_ch_implies_weighted_dom_gt hCH hM hWne hfree hdom
+
+/-- **Unconditional asymptotic fractional out-domination (`γ*_strict(W) ≥ (1 - o(1)) q`)**
+via vertex blow-up + Section 12 pivot contraction. -/
+theorem blowup_unconditional_weighted_dom_pivot {D : CH.Digraph} {W : Finset ℕ} {q q0 s M : ℕ}
+    {w : ℕ → ℕ}
+    (hM1 : 1 ≤ M) (hMq0 : M ≤ q0) (hQ0 : 2 * s + 5 ≤ q0)
+    (hquad0 : 16 * (q0 + 3) < (q0 + 5 - 2 * s) * (q0 + 5 - 2 * s))
+    (hq0 : q0 ≤ q) (hWne : W.Nonempty) (hfree : QFree D W q)
+    (hdom : ∀ u ∈ W, M ≤ ∑ v ∈ outN D W u, w v) :
+    ((q - q0) / (s + 1) + 1) * (1 + s * M) ≤ ∑ v ∈ W, w v :=
+  LeanCH.Kernel.GradedLinear.blowup_unconditional_weighted_dom_pivot
+    hM1 hMq0 hQ0 hquad0 hq0 hWne hfree hdom
+
+/-- **Power-graph blow-up fractional `k`-ball domination (`γ*_strict(W^{(k)}) > ⌊q/k⌋`).** -/
+theorem power_blowup_ch_implies_weighted_dom_gt {D : CH.Digraph} {W : Finset ℕ} {q k M : ℕ}
+    {w : ℕ → ℕ}
+    (hk : 1 ≤ k) (hM : 1 ≤ M) (hCH : LeanCH.Kernel.GradedLinear.CHAt (q / k) M)
+    (hWne : W.Nonempty) (hfree : QFree D W q)
+    (hdom : ∀ u ∈ W, M ≤ ∑ v ∈ (ball D W u k).erase u, w v) :
+    (q / k) * M + 1 ≤ ∑ v ∈ W, w v :=
+  LeanCH.Kernel.GradedLinear.power_blowup_ch_implies_weighted_dom_gt hk hM hCH hWne hfree hdom
+
+/-- **Unconditional graded boundary-bleed `B_K` theorem:** couples the boundary exit bleed
+`|L_{K+1}|` directly into the 1-Lipschitz inner envelope inside `ball D H a K`
+(pushes unconditional open constant-degree balls to `0.8882 q·v` and flat `v = 0.50` to `0.4476 q·r`). -/
+theorem graded_boundary_bleed_bound {D : CH.Digraph} {H : Finset ℕ} {q a K m : ℕ}
+    {f A_lb : ℕ → ℕ}
+    (hf_anti : ∀ i j, i ≤ j → f j ≤ f i)
+    (hf_lip : ∀ i, f i ≤ f (i + 1) + 1)
+    (hf0 : f 0 ≤ q) (hmq : m ≤ q - 1) (hG : 2 * m + 5 ≤ q)
+    (hquad : 16 * (q + 3) < (q + 5 - 2 * m) * (q + 5 - 2 * m))
+    (ha : a ∈ H) (hfree : QFree D H q)
+    (hdeg : ∀ i ≤ K, ∀ x ∈ ball D H a i, f i ≤ (outN D H x).card)
+    (hA_lb : ∀ k ≤ K, A_lb k ≤ (ball D H a k).card) :
+    let dK := f K - (ball D H a (K + 1) \ ball D H a K).card
+    let g : ℕ → ℕ := fun i => 1 + ∑ s ∈ range m, min (f (min K (i + s))) (dK + (K - (i + s)))
+    2 * (A_lb K * g K + ∑ k ∈ range K, A_lb k * (g k - g (k + 1))) ≤
+      (ball D H a K).card * ((ball D H a K).card + 1) :=
+  LeanCH.Kernel.GradedLinear.graded_boundary_bleed_bound
+    hf_anti hf_lip hf0 hmq hG hquad ha hfree hdeg hA_lb
+
 end LeanCH.Results
 
 /-- info: 'LeanCH.Results.abcz_harmonic_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -301,3 +361,18 @@ end LeanCH.Results
 /-- info: 'LeanCH.Results.sl0_t2_f0_eq_q_eq_f1_d1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Results.sl0_t2_f0_eq_q_eq_f1_d1
+/-- info: 'LeanCH.Results.blowup_minOut_transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.blowup_minOut_transfer
+/-- info: 'LeanCH.Results.blowup_ch_implies_weighted_dom_gt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.blowup_ch_implies_weighted_dom_gt
+/-- info: 'LeanCH.Results.blowup_unconditional_weighted_dom_pivot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.blowup_unconditional_weighted_dom_pivot
+/-- info: 'LeanCH.Results.power_blowup_ch_implies_weighted_dom_gt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.power_blowup_ch_implies_weighted_dom_gt
+/-- info: 'LeanCH.Results.graded_boundary_bleed_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.graded_boundary_bleed_bound
