@@ -762,6 +762,40 @@ kernel_files=(
   checkpoints/kernel_20261201/kn_GradedKernelBase.lean
   checkpoints/kernel_20261201/PublicGradedKernel.lean
   checkpoints/kernel_20261201/kn_PairBoost.lean
+  checkpoints/kernel_20261201/v2certs/Defs.lean
+  checkpoints/kernel_20261201/v2certs/Exc01.lean
+  checkpoints/kernel_20261201/v2certs/Exc02.lean
+  checkpoints/kernel_20261201/v2certs/Exc03.lean
+  checkpoints/kernel_20261201/v2certs/Exc04.lean
+  checkpoints/kernel_20261201/v2certs/Direct01.lean
+  checkpoints/kernel_20261201/v2certs/Direct02.lean
+  checkpoints/kernel_20261201/v2certs/Direct03.lean
+  checkpoints/kernel_20261201/v2certs/Direct04.lean
+  checkpoints/kernel_20261201/v2certs/Direct05.lean
+  checkpoints/kernel_20261201/v2certs/Direct06.lean
+  checkpoints/kernel_20261201/v2certs/Direct07.lean
+  checkpoints/kernel_20261201/v2certs/Direct08.lean
+  checkpoints/kernel_20261201/v2certs/Direct09.lean
+  checkpoints/kernel_20261201/v2certs/Direct10.lean
+  checkpoints/kernel_20261201/v2certs/Direct11.lean
+  checkpoints/kernel_20261201/v2certs/Direct12.lean
+  checkpoints/kernel_20261201/v2certs/Direct13.lean
+  checkpoints/kernel_20261201/v2certs/Direct14.lean
+  checkpoints/kernel_20261201/v2certs/Direct15.lean
+  checkpoints/kernel_20261201/v2certs/Direct16.lean
+  checkpoints/kernel_20261201/v2certs/Direct17.lean
+  checkpoints/kernel_20261201/v2certs/Direct18.lean
+  checkpoints/kernel_20261201/v2certs/Direct19.lean
+  checkpoints/kernel_20261201/v2certs/Direct20.lean
+  checkpoints/kernel_20261201/v2certs/Direct21.lean
+  checkpoints/kernel_20261201/v2certs/Direct22.lean
+  checkpoints/kernel_20261201/v2certs/Direct23.lean
+  checkpoints/kernel_20261201/v2certs/Direct24.lean
+  checkpoints/kernel_20261201/v2certs/Direct25.lean
+  checkpoints/kernel_20261201/v2certs/Direct26.lean
+  checkpoints/kernel_20261201/v2certs/Direct27.lean
+  checkpoints/kernel_20261201/v2certs/Direct28.lean
+  checkpoints/kernel_20261201/v2certs/Direct29.lean
   checkpoints/kernel_20261201/kn_PairBoostV2Certs.lean
   checkpoints/kernel_20261201/kn_PairBoostV2.lean
   checkpoints/kernel_20261201/PublicPairBoost.lean

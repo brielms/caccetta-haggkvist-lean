@@ -155,7 +155,7 @@ private theorem mixed_failure_cost {D : CH.Digraph} {V : Finset ℕ} {u q r k d 
     (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k + 1)).card)
     (width : (bfs D V u (k + 1)).card + d ≤ r + h)
     (safe : 1 ≤ e ∨ (bfs D V u (k + 1)).card ≤ q)
-    (d1 : 1 ≤ d) (short : (bfs D V u (k + 2)).card + e < d)
+    (_d1 : 1 ≤ d) (short : (bfs D V u (k + 2)).card + e < d)
     (ch : CHdegAt q d) :
     q * d < (puncture D V u k).card + h + h * (d - (e + 1)) + ((bfs D V u (k + 1)).card - q) := by
   classical

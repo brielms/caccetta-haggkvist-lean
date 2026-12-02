@@ -1038,11 +1038,35 @@ theorem graph_budget_v2 {D : CH.Digraph} {V : Finset ℕ} {q r u k b e x N loss 
 /-- Re-export `isOpen37` in `LeanCH.Kernel.PairBoostV2` for public consumers. -/
 abbrev isOpen37 := PairBoostV2Certs.isOpen37
 
+private theorem forceNat_eq {α : Type} (x : ℕ) (f : ℕ → α) : forceNat x f = f x := by
+  cases x <;> rfl
+
+private theorem forceList_eq {α : Type} (l : List ℕ) (f : List ℕ → α) : forceList l f = f l := by
+  induction l generalizing f with
+  | nil => rfl
+  | cons x xs ih => simp only [forceList, forceNat_eq, ih]
+
+private theorem forceTbl_eq {α : Type} (l : List (ℕ × List ℕ)) (f : List (ℕ × List ℕ) → α) :
+    forceTbl l f = f l := by
+  induction l generalizing f with
+  | nil => rfl
+  | cons p rest ih =>
+    rcases p with ⟨d, xs⟩
+    simp only [forceTbl, forceNat_eq, forceList_eq, ih]
+
 private theorem natMax_eq_max (a b : ℕ) : natMax a b = max a b := by
-  unfold natMax; split_ifs <;> omega
+  unfold natMax
+  cases h : a.ble b with
+  | true => have := Nat.ble_eq.mp h; omega
+  | false => have : ¬ a ≤ b := fun hle => by rw [Nat.ble_eq.mpr hle] at h; cases h
+             omega
 
 private theorem natMin_eq_min (a b : ℕ) : natMin a b = min a b := by
-  unfold natMin; split_ifs <;> omega
+  unfold natMin
+  cases h : a.ble b with
+  | true => have := Nat.ble_eq.mp h; omega
+  | false => have : ¬ a ≤ b := fun hle => by rw [Nat.ble_eq.mpr hle] at h; cases h
+             omega
 
 private theorem depthN_eq (q r d : ℕ) : depthN q r d = LeanCH.BR.ExtFloorDepth.depth q r d := by
   unfold depthN LeanCH.BR.ExtFloorDepth.depth; rw [natMin_eq_min]
@@ -1059,8 +1083,44 @@ private theorem allowanceN_eq (q j : ℕ) : allowanceN q j = allowance q j := by
 private theorem dpStepN_eq (q d M_prev M_curr : ℕ) (isT0 : Bool) :
     dpStepN q d M_prev M_curr isT0 = dpStep q d M_prev M_curr isT0 := by
   unfold dpStepN dpStep
-  simp only [natMax_eq_max, natMin_eq_min, beq_iff_eq, Bool.and_eq_true, decide_eq_true_eq,
-    and_assoc]
+  cases M_curr with
+  | zero => simp
+  | succ m =>
+    simp only [Nat.succ_ne_zero, ↓reduceIte, natMax_eq_max, natMin_eq_min]
+    have hs2 : (match (m + 1).ble (q * d), (0 : ℕ).blt (m + 1 - M_prev) with
+        | true, true => min d (min (m + 1 - M_prev) (1 + (q * d - (m + 1)) / (m + 1 - M_prev)))
+        | _, _ => 0) =
+        (if m + 1 ≤ q * d ∧ 0 < m + 1 - M_prev then
+          min d (min (m + 1 - M_prev) (1 + (q * d - (m + 1)) / (m + 1 - M_prev))) else 0) := by
+      cases h1 : (m + 1).ble (q * d) <;> cases h2 : (0 : ℕ).blt (m + 1 - M_prev)
+      · have : ¬ (m + 1 ≤ q * d) := fun hle => by rw [Nat.ble_eq.mpr hle] at h1; cases h1
+        simp [this]
+      · have : ¬ (m + 1 ≤ q * d) := fun hle => by rw [Nat.ble_eq.mpr hle] at h1; cases h1
+        simp [this]
+      · have : ¬ (0 < m + 1 - M_prev) := fun hlt => by rw [Nat.blt_eq.mpr hlt] at h2; cases h2
+        simp [this]
+      · have ha := Nat.ble_eq.mp h1
+        have hb := Nat.blt_eq.mp h2
+        simp [ha, hb]
+    have hs3 : (match isT0, (m + 1).ble (q * d), M_prev.ble (q * d) with
+        | true, true, true => min d (min (q * d - (m + 1)) ((q * d - M_prev) / d))
+        | _, _, _ => 0) =
+        (if isT0 && decide (m + 1 ≤ q * d ∧ M_prev ≤ q * d) then
+          min d (min (q * d - (m + 1)) ((q * d - M_prev) / d)) else 0) := by
+      cases isT0
+      · simp
+      · cases h1 : (m + 1).ble (q * d) <;> cases h2 : M_prev.ble (q * d)
+        · have : ¬ (m + 1 ≤ q * d) := fun hle => by rw [Nat.ble_eq.mpr hle] at h1; cases h1
+          simp [this]
+        · have : ¬ (m + 1 ≤ q * d) := fun hle => by rw [Nat.ble_eq.mpr hle] at h1; cases h1
+          simp [this]
+        · have : ¬ (M_prev ≤ q * d) := fun hle => by rw [Nat.ble_eq.mpr hle] at h2; cases h2
+          simp [this]
+        · have ha := Nat.ble_eq.mp h1
+          have hb := Nat.ble_eq.mp h2
+          simp [ha, hb]
+    dsimp only
+    rw [hs2, hs3]
 
 private theorem dpStep_eq_zero_of_gt {q d M_prev M_curr : ℕ} {isT0 : Bool}
     (hqpos : 0 < q) (hgt : q * d < M_curr) : dpStep q d M_prev M_curr isT0 = 0 := by
@@ -1100,22 +1160,31 @@ private theorem dpIterN_eq (q d : ℕ) :
     intro Mp Mc t0
     unfold dpIterN dpIter
     dsimp only
-    by_cases hgt : 0 < q ∧ q * d < Mc
-    · rw [show (decide (0 < q) && decide (q * d < Mc)) = true by simp [hgt]]
-      simp only [↓reduceIte]
-      rw [dpStep_eq_zero_of_gt hgt.1 hgt.2, add_zero, dpIter_const_of_gt q d hgt.1 s Mc Mc false hgt.2]
-    · have hf : (decide (0 < q) && decide (q * d < Mc)) = false := by
-        apply Bool.and_eq_false_iff.mpr
-        by_cases h1 : 0 < q
-        · exact Or.inr (decide_eq_false (by omega))
-        · exact Or.inl (decide_eq_false h1)
-      rw [hf]
-      simp only [Bool.false_eq_true, ↓reduceIte, dpStepN_eq]
-      exact ih _ _ _
+    cases h1 : (0 : ℕ).blt q <;> cases h2 : (q * d).blt Mc
+    · simp only [forceNat_eq, dpStepN_eq]; exact ih _ _ _
+    · simp only [forceNat_eq, dpStepN_eq]; exact ih _ _ _
+    · simp only [forceNat_eq, dpStepN_eq]; exact ih _ _ _
+    · have hq := Nat.blt_eq.mp h1
+      have hgt := Nat.blt_eq.mp h2
+      rw [dpStep_eq_zero_of_gt hq hgt, add_zero, dpIter_const_of_gt q d hq s Mc Mc false hgt]
 
 private theorem dpRawN_eq (q r d a t : ℕ) : dpRawN q r d a t = dpRaw q r d a t := by
   unfold dpRawN dpRaw
-  simp only [natMin_eq_min, dpIterN_eq]
+  simp only [forceNat_eq, natMin_eq_min, dpIterN_eq]
+  cases h : (1 : ℕ).ble (min t a) with
+  | true =>
+    have h1 := Nat.ble_eq.mp h
+    simp [h1]
+  | false =>
+    have h1 : ¬ (1 ≤ min t a) := fun hle => by rw [Nat.ble_eq.mpr hle] at h; cases h
+    simp [h1]
+
+private theorem dpArrN_tail (q r d a m : ℕ) :
+    (dpArrN q r d a (m + 1)).tail = dpArrN q r d a m := by
+  unfold dpArrN
+  cases h : dpArrN q r d a m with
+  | nil => simp [forceNat_eq]
+  | cons hd tl => simp [forceNat_eq]
 
 private theorem dpArrN_spec (q r d a : ℕ) :
     ∀ m, (dpArrN q r d a m).length = m ∧
@@ -1127,22 +1196,35 @@ private theorem dpArrN_spec (q r d a : ℕ) :
   | succ m ih =>
     obtain ⟨hlen, hget, hhead⟩ := ih
     unfold dpArrN
-    dsimp only
-    have hhead_eq : natMax ((dpArrN q r d a m).headD 0) (dpRawN q r d a m) = dpMonotone q r d a m := by
-      rw [natMax_eq_max, dpRawN_eq]
-      cases m with
-      | zero => simp [dpArrN, dpMonotone]
-      | succ m0 =>
-        rw [hhead (by omega)]
-        simp [dpMonotone]
-    refine ⟨by simp [hlen], ?_, fun _ => by simpa [List.headD] using hhead_eq⟩
-    intro t ht
-    by_cases htm : t = m
-    · subst htm
-      simpa [List.getD, List.headD] using hhead_eq
-    · have hsub : m + 1 - 1 - t = (m - 1 - t) + 1 := by omega
-      rw [hsub]
-      simpa [List.getD] using hget t (by omega)
+    cases hm : dpArrN q r d a m with
+    | nil =>
+      have hm0 : m = 0 := by rw [hm] at hlen; simpa using hlen.symm
+      subst hm0
+      simp only [forceNat_eq, dpRawN_eq, List.length_singleton, List.headD_cons]
+      refine ⟨rfl, ?_, fun _ => by simp [dpMonotone]⟩
+      intro t ht
+      have : t = 0 := by omega
+      subst this
+      simp [dpMonotone]
+    | cons hd tl =>
+      have hm_pos : 1 ≤ m := by rw [hm] at hlen; simp at hlen; omega
+      have hhd_eq : hd = dpMonotone q r d a (m - 1) := by
+        have := hhead hm_pos
+        rw [hm] at this
+        simpa [List.headD] using this
+      have hval : natMax hd (dpRawN q r d a m) = dpMonotone q r d a m := by
+        rw [natMax_eq_max, hhd_eq, dpRawN_eq]
+        cases m with
+        | zero => omega
+        | succ m0 => simp [dpMonotone]
+      simp only [forceNat_eq, hval, List.length_cons, List.headD_cons]
+      refine ⟨by rw [hm] at hlen; simpa using hlen, ?_, fun _ => rfl⟩
+      intro t ht
+      by_cases htm : t = m
+      · subst htm; simp
+      · have hidx : m + 1 - 1 - t = (m - 1 - t) + 1 := by omega
+        rw [hidx, List.getD_cons_succ, ← hm]
+        exact hget t (by omega)
 
 private theorem dpArrN_eq_reverse_map (q r d a : ℕ) :
     ∀ m, dpArrN q r d a m = (List.range m).reverse.map (dpMonotone q r d a) := by
@@ -1388,6 +1470,7 @@ private theorem fastESumN_go_spec (r billMax : ℕ) (F : ℕ → ℕ) :
     rw [List.range_succ, List.reverse_append, List.reverse_cons, List.reverse_nil,
         List.nil_append, List.singleton_append, List.map_cons]
     unfold fastESumN.go
+    simp only [forceNat_eq]
     have hm_sub : m + 1 - 1 = m := by omega
     rw [hm_sub]
     have hnext := ih (acc + (F m - (billMax + r * m))) (F m - (billMax + r * m))
@@ -1653,7 +1736,7 @@ private theorem checkFastEBk_sound {D : CH.Digraph} {V : Finset ℕ} {q r u k e 
     hd2 hdr hwin hbill low prev term short
   unfold checkFastEBk at hok
   dsimp only at hok
-  have hlt := of_decide_eq_true hok
+  have hlt := Nat.blt_eq.mp hok
   have hltZ : (4 : ℤ) * r * (k * ((r : ℤ) - 1 + 2 * eHi)) +
       ((2 * eHi - (1 + (fastESumN r (natMax (d * d - eLo * eLo) (d + r)) k (dpArrN q r d (q - k) k)).2) : ℕ) : ℤ) *
       ((2 * eHi - (1 + (fastESumN r (natMax (d * d - eLo * eLo) (d + r)) k (dpArrN q r d (q - k) k)).2) : ℕ) : ℤ) <
@@ -1693,7 +1776,7 @@ private theorem checkFastEDrop_sound {D : CH.Digraph} {V : Finset ℕ} {q r u k 
     hd2 hdr hwin hbill low prev term short
   unfold checkFastEDrop at hok
   dsimp only at hok
-  have hlt := of_decide_eq_true hok
+  have hlt := Nat.blt_eq.mp hok
   have hltZ : (4 : ℤ) * r * (k * ((r : ℤ) - 1 + 2 * A)) +
       ((2 * A - (1 + (fastESumN r (natMax (d * d + d + A - A * A) (d + r)) k (dpArrN q r d (q - k) k)).2) : ℕ) : ℤ) *
       ((2 * A - (1 + (fastESumN r (natMax (d * d + d + A - A * A) (d + r)) k (dpArrN q r d (q - k) k)).2) : ℕ) : ℤ) <
@@ -1733,13 +1816,13 @@ private theorem checkFastESplit_sound {D : CH.Digraph} {V : Finset ℕ} {q r u k
   set billLo := natMax ((d - 1) * (d - eLo) + 1) (d + r - 1)
   set resA := fastESumN r billLo k (dpArrN q r d (q - k) k)
   set xTermA := if 2 ≤ eHi then (eHi + 1) * (eHi - (2 + resA.2)) else 0
-  by_cases hAok : decide (r * (k * (r - 1 + 2 * eHi)) + xTermA < r * resA.1) = true
+  by_cases hAok : (r * (k * (r - 1 + 2 * eHi)) + xTermA).blt (r * resA.1) = true
   swap
   · rw [Bool.eq_false_iff.mpr hAok] at hok; simp at hok
   rw [hAok] at hok
   simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte] at hok
-  have hAlt := of_decide_eq_true hAok
-  have hBlt := of_decide_eq_true hok
+  have hAlt := Nat.blt_eq.mp hAok
+  have hBlt := Nat.blt_eq.mp hok
   have hrel := LeanCH.BR.ExtFloorDepth.next_card (D := D) (V := V) (u := u) (k := k)
   change (puncture D V u (k + 1)).card = (puncture D V u k).card + (bfs D V u (k + 1)).card at hrel
   rw [prev, term, width, Nat.mul_succ] at hrel
@@ -1783,88 +1866,127 @@ private theorem checkFastESplit_sound {D : CH.Digraph} {V : Finset ℕ} {q r u k
       push_cast at h'; rw [h1] at h'; exact h'
     linarith only [hcore, hq4, hBltZ, hmono_e]
 
-private theorem checkIntervalOne_sound {D : CH.Digraph} {V : Finset ℕ} {q r u k e x N loss eLo eHi : ℕ}
+private theorem collectHardEs2_sound {D : CH.Digraph} {V : Finset ℕ} {q r u k e x N loss d1 d2 : ℕ}
+    {a10 a20 : List ℕ} {ok1 ok2 : Bool}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (rq : r ≤ q) (half : 2 * k ≤ q) (kq : k + 2 ≤ q) (hk1 : 1 ≤ k)
     (width : (bfs D V u (k + 1)).card = N) (np : 0 < N) (nq : N ≤ 2 * q)
     (er : e < r) (eloss : e ≤ loss) (safe : 1 ≤ loss ∨ N ≤ q)
-    (heLo : eLo ≤ e) (heHi : e ≤ eHi)
     (low : ∀ v ∈ V, ∀ j, j < k + 2 → r * j ≤ (puncture D V v j).card)
     (prev : (puncture D V u k).card = r * k + x)
     (term : (puncture D V u (k + 1)).card = r * (k + 1) + e)
-    (hok : checkIntervalOne q r k eLo eHi = true) :
-    r ≤ (bfs D V u (k + 2)).card + loss := by
-  unfold checkIntervalOne at hok
-  dsimp only at hok
-  set dm := (q + 1) / 2
-  by_cases hdm : (decide (2 ≤ dm) && decide (dm ≤ natMin r ((q + 5) / 2)) && decide (2 * dm - 5 ≤ q)) = true
-  swap
-  · rw [Bool.eq_false_iff.mpr hdm] at hok; simp at hok
-  rw [hdm] at hok; simp only [↓reduceIte] at hok
-  simp only [Bool.and_eq_true, decide_eq_true_eq, natMin_eq_min] at hdm
-  have hd2 : 2 ≤ dm := hdm.1.1
-  have hdr : dm ≤ r := by omega
-  have hwin : 2 * dm - 5 ≤ q := hdm.2
-  by_cases hbk : checkFastEBk r k dm eLo eHi (dpArrN q r dm (q - k) k) = true
-  · exact checkFastEBk_sound free hu deg rq half kq hk1 width np nq er eloss safe hd2 hdr hwin heLo heHi low prev term hbk
-  rw [Bool.eq_false_iff.mpr hbk] at hok; simp only [Bool.false_eq_true, ↓reduceIte] at hok
-  by_cases hsp : (decide (3 ≤ k) && checkFastESplit r k dm eLo eHi (dpArrN q r dm (q - k) k) (dpArrN q r dm (q - (k - 1)) k)) = true
-  · obtain ⟨_, hsp'⟩ := Bool.and_eq_true_iff.mp hsp
-    exact checkFastESplit_sound free hu deg rq half kq width np nq er eloss safe hd2 hdr hwin heLo heHi low prev term hsp'
-  · rw [Bool.eq_false_iff.mpr hsp] at hok; simp at hok
-
-private theorem checkIntervalFast_sound {D : CH.Digraph} {V : Finset ℕ} {q r u k e x N loss eLo eHi : ℕ}
-    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (rq : r ≤ q) (half : 2 * k ≤ q) (kq : k + 2 ≤ q) (hk1 : 1 ≤ k)
-    (width : (bfs D V u (k + 1)).card = N) (np : 0 < N) (nq : N ≤ 2 * q)
-    (er : e < r) (eloss : e ≤ loss) (safe : 1 ≤ loss ∨ N ≤ q)
-    (heLo : eLo ≤ e) (heHi : e ≤ eHi)
-    (low : ∀ v ∈ V, ∀ j, j < k + 2 → r * j ≤ (puncture D V v j).card)
-    (prev : (puncture D V u k).card = r * k + x)
-    (term : (puncture D V u (k + 1)).card = r * (k + 1) + e)
-    (hok : checkIntervalFast q r k eLo eHi = true) :
-    r ≤ (bfs D V u (k + 2)).card + loss := by
-  unfold checkIntervalFast at hok
-  dsimp only at hok
-  by_cases h1 : checkIntervalOne q r k eLo eHi = true
-  · exact checkIntervalOne_sound free hu deg rq half kq hk1 width np nq er eloss safe heLo heHi low prev term h1
-  rw [Bool.eq_false_iff.mpr h1] at hok; simp only [Bool.false_eq_true, ↓reduceIte] at hok
-  rcases Bool.or_eq_true_iff.mp hok with hbk | hsp
-  · obtain ⟨d, hd, hok'⟩ := List.any_eq_true.mp hbk
-    obtain ⟨h1', h2', h3'⟩ := candDsFast_ok hd
-    exact checkFastEBk_sound free hu deg rq half kq hk1 width np nq er eloss safe h1' h2' h3' heLo heHi low prev term hok'
-  · obtain ⟨_, hany⟩ := Bool.and_eq_true_iff.mp hsp
-    obtain ⟨d, hd, hok'⟩ := List.any_eq_true.mp hany
-    obtain ⟨h1', h2', h3'⟩ := candDsFast_ok hd
-    exact checkFastESplit_sound free hu deg rq half kq width np nq er eloss safe h1' h2' h3' heLo heHi low prev term hok'
-
-private theorem collectHardEsN_sound {D : CH.Digraph} {V : Finset ℕ} {q r u k e x N loss : ℕ}
-    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (rq : r ≤ q) (half : 2 * k ≤ q) (kq : k + 2 ≤ q) (hk1 : 1 ≤ k)
-    (width : (bfs D V u (k + 1)).card = N) (np : 0 < N) (nq : N ≤ 2 * q)
-    (er : e < r) (eloss : e ≤ loss) (safe : 1 ≤ loss ∨ N ≤ q)
-    (low : ∀ v ∈ V, ∀ j, j < k + 2 → r * j ≤ (puncture D V v j).card)
-    (prev : (puncture D V u k).card = r * k + x)
-    (term : (puncture D V u (k + 1)).card = r * (k + 1) + e) :
+    (h1_ok : ok1 = true → 2 ≤ d1 ∧ d1 ≤ r ∧ 2 * d1 - 5 ≤ q ∧ a10 = dpArrN q r d1 (q - k) k)
+    (h2_ok : ok2 = true → 2 ≤ d2 ∧ d2 ≤ r ∧ 2 * d2 - 5 ≤ q ∧ a20 = dpArrN q r d2 (q - k) k) :
     ∀ (fuel eLo eHi : ℕ), eLo ≤ e → e ≤ eHi →
-      e ∈ collectHardEsN q r k fuel eLo eHi ∨ r ≤ (bfs D V u (k + 2)).card + loss := by
+      e ∈ collectHardEs2 r k d1 d2 a10 a20 ok1 ok2 fuel eLo eHi ∨
+        r ≤ (bfs D V u (k + 2)).card + loss := by
+  have hcheck : ∀ eLo eHi, eLo ≤ e → e ≤ eHi →
+      ((ok1 && checkFastEBk r k d1 eLo eHi a10) || (ok2 && checkFastEBk r k d2 eLo eHi a20)) = true →
+      r ≤ (bfs D V u (k + 2)).card + loss := by
+    intro eLo eHi hlo hhi hcond
+    rcases Bool.or_eq_true_iff.mp hcond with h1 | h2
+    · obtain ⟨h1t, hfast⟩ := Bool.and_eq_true_iff.mp h1
+      obtain ⟨hd2, hdr, hwin, ha⟩ := h1_ok h1t
+      rw [ha] at hfast
+      exact checkFastEBk_sound free hu deg rq half kq hk1 width np nq er eloss safe hd2 hdr hwin hlo hhi low prev term hfast
+    · obtain ⟨h2t, hfast⟩ := Bool.and_eq_true_iff.mp h2
+      obtain ⟨hd2, hdr, hwin, ha⟩ := h2_ok h2t
+      rw [ha] at hfast
+      exact checkFastEBk_sound free hu deg rq half kq hk1 width np nq er eloss safe hd2 hdr hwin hlo hhi low prev term hfast
   intro fuel
   induction fuel with
   | zero =>
     intro eLo eHi hlo hhi
-    unfold collectHardEsN
+    unfold collectHardEs2
     rw [ite_eq_right (by omega : ¬ eHi < eLo)]
-    by_cases h1 : checkIntervalFast q r k eLo eHi = true
-    · exact Or.inr (checkIntervalFast_sound free hu deg rq half kq hk1 width np nq er eloss safe hlo hhi low prev term h1)
-    rw [Bool.eq_false_iff.mpr h1]; simp only [Bool.false_eq_true, ↓reduceIte]
+    by_cases hc : ((ok1 && checkFastEBk r k d1 eLo eHi a10) || (ok2 && checkFastEBk r k d2 eLo eHi a20)) = true
+    · exact Or.inr (hcheck eLo eHi hlo hhi hc)
+    rw [Bool.eq_false_iff.mpr hc]; simp only [Bool.false_eq_true, ↓reduceIte]
     left; exact List.mem_map.mpr ⟨e - eLo, List.mem_range.mpr (by omega), by omega⟩
   | succ fuel' ih =>
     intro eLo eHi hlo hhi
-    unfold collectHardEsN
+    unfold collectHardEs2
     rw [ite_eq_right (by omega : ¬ eHi < eLo)]
-    by_cases h1 : checkIntervalFast q r k eLo eHi = true
-    · exact Or.inr (checkIntervalFast_sound free hu deg rq half kq hk1 width np nq er eloss safe hlo hhi low prev term h1)
-    rw [Bool.eq_false_iff.mpr h1]; simp only [Bool.false_eq_true, ↓reduceIte]
+    by_cases hc : ((ok1 && checkFastEBk r k d1 eLo eHi a10) || (ok2 && checkFastEBk r k d2 eLo eHi a20)) = true
+    · exact Or.inr (hcheck eLo eHi hlo hhi hc)
+    rw [Bool.eq_false_iff.mpr hc]; simp only [Bool.false_eq_true, ↓reduceIte]
+    by_cases heq : eLo = eHi
+    · rw [show (eLo == eHi) = true from beq_iff_eq.mpr heq]
+      simp only [↓reduceIte, List.mem_singleton]
+      left; omega
+    · rw [show (eLo == eHi) = false from beq_false_of_ne heq]
+      simp only [Bool.false_eq_true, ↓reduceIte, List.mem_append]
+      by_cases hle : e ≤ (eLo + eHi) / 2
+      · rcases ih eLo ((eLo + eHi) / 2) hlo hle with hm | hg
+        · exact Or.inl (Or.inl hm)
+        · exact Or.inr hg
+      · rcases ih ((eLo + eHi) / 2 + 1) eHi (by omega) hhi with hm | hg
+        · exact Or.inl (Or.inr hm)
+        · exact Or.inr hg
+
+private theorem mem_zip_map_dp {q r k : ℕ} {ds : List ℕ} {p1 p2 : ℕ × List ℕ}
+    (h : (p1, p2) ∈ (ds.map fun d => (d, dpArrN q r d (q - k) k)).zip
+                    (ds.map fun d => (d, dpArrN q r d (q - (k - 1)) k))) :
+    p1.1 ∈ ds ∧ p1.2 = dpArrN q r p1.1 (q - k) k ∧ p2.2 = dpArrN q r p1.1 (q - (k - 1)) k := by
+  induction ds with
+  | nil => simp at h
+  | cons d rest ih =>
+    simp only [List.map_cons, List.zip_cons_cons, List.mem_cons] at h
+    rcases h with heq | hrest
+    · cases heq; exact ⟨by simp, rfl, rfl⟩
+    · obtain ⟨hm, h1, h2⟩ := ih hrest
+      exact ⟨by simp [hm], h1, h2⟩
+
+private theorem collectHardEsPre_sound {D : CH.Digraph} {V : Finset ℕ} {q r u k e x N loss : ℕ}
+    {ds : List ℕ}
+    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (rq : r ≤ q) (half : 2 * k ≤ q) (kq : k + 2 ≤ q) (hk1 : 1 ≤ k)
+    (width : (bfs D V u (k + 1)).card = N) (np : 0 < N) (nq : N ≤ 2 * q)
+    (er : e < r) (eloss : e ≤ loss) (safe : 1 ≤ loss ∨ N ≤ q)
+    (hds : ∀ d ∈ ds, 2 ≤ d ∧ d ≤ r ∧ 2 * d - 5 ≤ q)
+    (low : ∀ v ∈ V, ∀ j, j < k + 2 → r * j ≤ (puncture D V v j).card)
+    (prev : (puncture D V u k).card = r * k + x)
+    (term : (puncture D V u (k + 1)).card = r * (k + 1) + e) :
+    let tbl0 := ds.map fun d => (d, dpArrN q r d (q - k) k)
+    let tbl1 := ds.map fun d => (d, dpArrN q r d (q - (k - 1)) k)
+    ∀ (fuel eLo eHi : ℕ), eLo ≤ e → e ≤ eHi →
+      e ∈ collectHardEsPre r k tbl0 tbl1 fuel eLo eHi ∨ r ≤ (bfs D V u (k + 2)).card + loss := by
+  intro tbl0 tbl1
+  have hcheck : ∀ eLo eHi, eLo ≤ e → e ≤ eHi →
+      ((tbl0.any fun p => checkFastEBk r k p.1 eLo eHi p.2) ||
+       (decide (3 ≤ k) && (tbl0.zip tbl1).any fun pq => checkFastESplit r k pq.1.1 eLo eHi pq.1.2 pq.2.2)) = true →
+      r ≤ (bfs D V u (k + 2)).card + loss := by
+    intro eLo eHi hlo hhi hcond
+    rcases Bool.or_eq_true_iff.mp hcond with hbk | hsp
+    · obtain ⟨p, hp, hfast⟩ := List.any_eq_true.mp hbk
+      obtain ⟨d, hd, rfl⟩ := List.mem_map.mp hp
+      obtain ⟨h1', h2', h3'⟩ := hds d hd
+      exact checkFastEBk_sound free hu deg rq half kq hk1 width np nq er eloss safe h1' h2' h3' hlo hhi low prev term hfast
+    · obtain ⟨_, hany⟩ := Bool.and_eq_true_iff.mp hsp
+      obtain ⟨⟨p1, p2⟩, hp, hfast⟩ := List.any_eq_true.mp hany
+      obtain ⟨hd, hp1, hp2⟩ := mem_zip_map_dp hp
+      obtain ⟨h1', h2', h3'⟩ := hds p1.1 hd
+      rw [hp1, hp2] at hfast
+      exact checkFastESplit_sound free hu deg rq half kq width np nq er eloss safe h1' h2' h3' hlo hhi low prev term hfast
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro eLo eHi hlo hhi
+    unfold collectHardEsPre
+    rw [ite_eq_right (by omega : ¬ eHi < eLo)]
+    by_cases hc : ((tbl0.any fun p => checkFastEBk r k p.1 eLo eHi p.2) ||
+       (decide (3 ≤ k) && (tbl0.zip tbl1).any fun pq => checkFastESplit r k pq.1.1 eLo eHi pq.1.2 pq.2.2)) = true
+    · exact Or.inr (hcheck eLo eHi hlo hhi hc)
+    rw [Bool.eq_false_iff.mpr hc]; simp only [Bool.false_eq_true, ↓reduceIte]
+    left; exact List.mem_map.mpr ⟨e - eLo, List.mem_range.mpr (by omega), by omega⟩
+  | succ fuel' ih =>
+    intro eLo eHi hlo hhi
+    unfold collectHardEsPre
+    rw [ite_eq_right (by omega : ¬ eHi < eLo)]
+    by_cases hc : ((tbl0.any fun p => checkFastEBk r k p.1 eLo eHi p.2) ||
+       (decide (3 ≤ k) && (tbl0.zip tbl1).any fun pq => checkFastESplit r k pq.1.1 eLo eHi pq.1.2 pq.2.2)) = true
+    · exact Or.inr (hcheck eLo eHi hlo hhi hc)
+    rw [Bool.eq_false_iff.mpr hc]; simp only [Bool.false_eq_true, ↓reduceIte]
     by_cases heq : eLo = eHi
     · rw [show (eLo == eHi) = true from beq_iff_eq.mpr heq]
       simp only [↓reduceIte, List.mem_singleton]
@@ -2027,10 +2149,11 @@ private theorem checkRampFastN_go_eq (q r k b e N loss : ℕ) (ds' : List ℕ)
     intro hsk prevF sumF ok hprev
     unfold checkRampFastN.go
     dsimp only
+    simp only [forceNat_eq]
     have htail : (ds'.map (fun d => (billN q r loss N d, dpArrN q r d (q - b) (step + 1)))).map
         (fun pr => (pr.1, pr.2.tail)) =
         ds'.map (fun d => (billN q r loss N d, dpArrN q r d (q - b) step)) := by
-      rw [List.map_map]; apply List.map_congr_left; intro d _; simp [Function.comp, dpArrN]
+      rw [List.map_map]; apply List.map_congr_left; intro d _; simp [Function.comp, dpArrN_tail]
     set fv : ℕ :=
       if b ≤ step then
         ((ds'.map (fun d => (billN q r loss N d, dpArrN q r d (q - b) (step + 1)))).foldl
@@ -2196,6 +2319,151 @@ theorem checkPairLazyN_sound {D : CH.Digraph} {V : Finset ℕ} {q r u k e x N lo
     exact checkRampFastN_sound (ds := candDsFull q r) free hu deg rq half kq width np nq er safe
       (fun _ hd => candDsFull_ok hd) low prev term hc_ok
 
+private theorem checkTableLazy_sound {D : CH.Digraph} {V : Finset ℕ} {q r u k b e x N loss : ℕ}
+    {ds : List ℕ}
+    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (rq : r ≤ q) (half : 2 * k ≤ q) (kq : k + 2 ≤ q)
+    (width : (bfs D V u (k + 1)).card = N) (np : 0 < N) (nq : N ≤ 2 * q)
+    (er : e < r) (safe : 1 ≤ loss ∨ N ≤ q)
+    (hds : ∀ d ∈ ds, 2 ≤ d ∧ d ≤ r ∧ 2 * d - 5 ≤ q)
+    (low : ∀ v ∈ V, ∀ j, j < k + 2 → r * j ≤ (puncture D V v j).card)
+    (prev : (puncture D V u k).card = r * k + x)
+    (term : (puncture D V u (k + 1)).card = r * (k + 1) + e)
+    (hok : checkTableLazy q r k b e N loss (ds.map fun d => (d, dpArrN q r d (q - b) k)) = true) :
+    r ≤ (bfs D V u (k + 2)).card + loss := by
+  unfold checkTableLazy at hok
+  rcases Bool.or_eq_true_iff.mp hok with h1 | h2
+  · obtain ⟨p, hp, hchk⟩ := List.any_eq_true.mp h1
+    have hmem := List.mem_of_mem_take hp
+    obtain ⟨d, hd, rfl⟩ := List.mem_map.mp hmem
+    exact checkRampFastN_sound (ds := [d]) free hu deg rq half kq width np nq er safe
+      (fun d' hd' => by rw [List.mem_singleton.mp hd']; exact hds d hd) low prev term hchk
+  · exact checkRampFastN_sound (ds := ds) free hu deg rq half kq width np nq er safe
+      hds low prev term h2
+
+private theorem checkDirectK_sound {D : CH.Digraph} {V : Finset ℕ} {q r u k e x N eMax allow : ℕ}
+    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (rq : r ≤ q) (half : 2 * k ≤ q) (kq : k + 2 ≤ q)
+    (width : (bfs D V u (k + 1)).card = N) (np : 0 < N) (nq : N ≤ 2 * q)
+    (er : e < r) (heMax : e ≤ eMax) (hN_lo : (if k ≤ 1 then r + e else 1) ≤ N)
+    (low : ∀ v ∈ V, ∀ j, j < k + 2 → r * j ≤ (puncture D V v j).card)
+    (prev : (puncture D V u k).card = r * k + x)
+    (term : (puncture D V u (k + 1)).card = r * (k + 1) + e)
+    (hok : checkDirectK q r k eMax allow = true) :
+    r ≤ (bfs D V u (k + 2)).card + (e + allow) := by
+  have safe : 1 ≤ e + allow ∨ N ≤ q := by
+    have hrel := LeanCH.BR.ExtFloorDepth.next_card (D := D) (V := V) (u := u) (k := k)
+    change (puncture D V u (k + 1)).card = (puncture D V u k).card + (bfs D V u (k + 1)).card at hrel
+    rw [prev, term, width, Nat.mul_succ] at hrel
+    omega
+  have hNr : N ≤ r + e := by
+    have hrel := LeanCH.BR.ExtFloorDepth.next_card (D := D) (V := V) (u := u) (k := k)
+    change (puncture D V u (k + 1)).card = (puncture D V u k).card + (bfs D V u (k + 1)).card at hrel
+    rw [prev, term, width, Nat.mul_succ] at hrel
+    omega
+  unfold checkDirectK at hok
+  by_cases hk0 : k = 0
+  · subst hk0
+    simp only [beq_self_eq_true, ↓reduceIte] at hok
+    have he_ok := List.all_eq_true.mp hok e (List.mem_range.mpr (by omega))
+    have hNeq : N = r + e := by simp at hN_lo; omega
+    subst hNeq
+    exact checkRampFastN_sound (ds := candDsFull q r) free hu deg rq half kq width np nq er safe
+      (fun _ hd => candDsFull_ok hd) low prev term he_ok
+  rw [show (k == 0) = false from beq_false_of_ne hk0] at hok
+  simp only [Bool.false_eq_true, ↓reduceIte, forceList_eq, forceTbl_eq] at hok
+  have hk1 : 1 ≤ k := by omega
+  set dc := (q + 2) / 4
+  set dm := (q + 1) / 2
+  set dmax := natMin r ((q + 5) / 2)
+  set okc := decide (2 ≤ dc && dc ≤ dmax && 2 * dc - 5 ≤ q)
+  set okm := decide (2 ≤ dm && dm ≤ dmax && 2 * dm - 5 ≤ q)
+  have h1_ok : okc = true → 2 ≤ dc ∧ dc ≤ r ∧ 2 * dc - 5 ≤ q ∧
+      (if okc then dpArrN q r dc (q - k) k else []) = dpArrN q r dc (q - k) k := by
+    intro h
+    have h' := h
+    dsimp only [okc] at h'
+    simp only [decide_eq_true_eq, Bool.and_eq_true, natMin_eq_min, dmax] at h'
+    exact ⟨h'.1.1, by omega, h'.2, by simp [h]⟩
+  have h2_ok : okm = true → 2 ≤ dm ∧ dm ≤ r ∧ 2 * dm - 5 ≤ q ∧
+      (if okm then dpArrN q r dm (q - k) k else []) = dpArrN q r dm (q - k) k := by
+    intro h
+    have h' := h
+    dsimp only [okm] at h'
+    simp only [decide_eq_true_eq, Bool.and_eq_true, natMin_eq_min, dmax] at h'
+    exact ⟨h'.1.1, by omega, h'.2, by simp [h]⟩
+  rcases collectHardEs2_sound (loss := e + allow) free hu deg rq half kq hk1 width np nq er
+      (by omega) safe low prev term h1_ok h2_ok 3 0 eMax (Nat.zero_le _) heMax with he2 | hgood
+  swap; · exact hgood
+  have hne2 : (collectHardEs2 r k dc dm (if okc then dpArrN q r dc (q - k) k else [])
+      (if okm then dpArrN q r dm (q - k) k else []) okc okm 3 0 eMax).isEmpty = false := by
+    cases h : collectHardEs2 r k dc dm (if okc then dpArrN q r dc (q - k) k else [])
+        (if okm then dpArrN q r dm (q - k) k else []) okc okm 3 0 eMax with
+    | nil => rw [h] at he2; simp at he2
+    | cons _ _ => rfl
+  rw [hne2] at hok; simp only [Bool.false_eq_true, ↓reduceIte] at hok
+  rcases collectHardEsPre_sound (ds := candDsFast q r) (loss := e + allow) free hu deg rq half kq hk1
+      width np nq er (by omega) safe (fun _ hd => candDsFast_ok hd) low prev term 3 0 eMax
+      (Nat.zero_le _) heMax with he_hard | hgood
+  swap; · exact hgood
+  set hardEs := collectHardEsPre r k ((candDsFast q r).map fun d => (d, dpArrN q r d (q - k) k))
+      ((candDsFast q r).map fun d => (d, dpArrN q r d (q - (k - 1)) k)) 3 0 eMax
+  have hne_hard : hardEs.isEmpty = false := by
+    cases h : hardEs with
+    | nil => rw [h] at he_hard; simp at he_hard
+    | cons _ _ => rfl
+  rw [hne_hard] at hok; simp only [Bool.false_eq_true, ↓reduceIte] at hok
+  set ds := candDsFull q r
+  set full0 := ds.map fun d => (d, dpArrN q r d (q - k) k)
+  set full1 := if 1 < k then ds.map fun d => (d, dpArrN q r d (q - (k - 1)) k) else []
+  by_cases hkill1 : ((full0.any fun p => checkFastEBk r k p.1 e e p.2) ||
+      (decide (3 ≤ k) && (full0.zip full1).any fun pq => checkFastESplit r k pq.1.1 e e pq.1.2 pq.2.2)) = true
+  · rcases Bool.or_eq_true_iff.mp hkill1 with hbk | hsp
+    · obtain ⟨p, hp, hfast⟩ := List.any_eq_true.mp hbk
+      obtain ⟨d, hd, rfl⟩ := List.mem_map.mp hp
+      obtain ⟨h1', h2', h3'⟩ := candDsFull_ok hd
+      exact checkFastEBk_sound free hu deg rq half kq hk1 width np nq er (by omega) safe h1' h2' h3' le_rfl le_rfl low prev term hfast
+    · obtain ⟨hk3b, hany⟩ := Bool.and_eq_true_iff.mp hsp
+      have hk3 : 3 ≤ k := of_decide_eq_true hk3b
+      have hfull1_eq : full1 = ds.map fun d => (d, dpArrN q r d (q - (k - 1)) k) := by
+        dsimp only [full1]; exact ite_eq_left (by omega)
+      rw [hfull1_eq] at hany
+      obtain ⟨⟨p1, p2⟩, hp, hfast⟩ := List.any_eq_true.mp hany
+      obtain ⟨hd, hp1, hp2⟩ := mem_zip_map_dp hp
+      obtain ⟨h1', h2', h3'⟩ := candDsFull_ok hd
+      rw [hp1, hp2] at hfast
+      exact checkFastESplit_sound free hu deg rq half kq width np nq er (by omega) safe h1' h2' h3' le_rfl le_rfl low prev term hfast
+  have he_hard2 : e ∈ hardEs.filter fun e' =>
+      !((full0.any fun p => checkFastEBk r k p.1 e' e' p.2) ||
+        (decide (3 ≤ k) && (full0.zip full1).any fun pq => checkFastESplit r k pq.1.1 e' e' pq.1.2 pq.2.2)) := by
+    rw [List.mem_filter]
+    exact ⟨he_hard, by rw [Bool.eq_false_iff.mpr hkill1]; rfl⟩
+  set hardEs2 := hardEs.filter fun e' =>
+      !((full0.any fun p => checkFastEBk r k p.1 e' e' p.2) ||
+        (decide (3 ≤ k) && (full0.zip full1).any fun pq => checkFastESplit r k pq.1.1 e' e' pq.1.2 pq.2.2))
+  have hne_hard2 : hardEs2.isEmpty = false := by
+    cases h : hardEs2 with
+    | nil => rw [h] at he_hard2; simp at he_hard2
+    | cons _ _ => rfl
+  rw [hne_hard2] at hok; simp only [Bool.false_eq_true, ↓reduceIte] at hok
+  have he_ok := List.all_eq_true.mp hok e he_hard2
+  have hN_ok := List.all_eq_true.mp he_ok (N - (if k ≤ 1 then r + e else 1))
+    (List.mem_range.mpr (by omega))
+  rw [show (if k ≤ 1 then r + e else 1) + (N - (if k ≤ 1 then r + e else 1)) = N by omega] at hN_ok
+  rcases Bool.or_eq_true_iff.mp hN_ok with h12 | h0
+  · rcases Bool.or_eq_true_iff.mp h12 with h1 | h2
+    · obtain ⟨hk1b, hchk⟩ := Bool.and_eq_true_iff.mp h1
+      have hk1' : 1 < k := of_decide_eq_true hk1b
+      have hfull1_eq : full1 = ds.map fun d => (d, dpArrN q r d (q - (k - 1)) k) := by
+        dsimp only [full1]; exact ite_eq_left hk1'
+      rw [hfull1_eq] at hchk
+      exact checkTableLazy_sound free hu deg rq half kq width np nq er safe (fun _ hd => candDsFull_ok hd) low prev term hchk
+    · obtain ⟨hk2b, hchk⟩ := Bool.and_eq_true_iff.mp h2
+      have hk2' : 2 < k := of_decide_eq_true hk2b
+      rw [ite_eq_left hk2'] at hchk
+      exact checkTableLazy_sound free hu deg rq half kq width np nq er safe (fun _ hd => candDsFull_ok hd) low prev term hchk
+  · exact checkTableLazy_sound free hu deg rq half kq width np nq er safe (fun _ hd => candDsFull_ok hd) low prev term h0
+
 theorem ch_of_checkDirectCellN {q r : ℕ} (r2 : 2 ≤ r) (rq : r ≤ q) (strip : q ≤ 2 * r - 6)
     (hok : checkDirectCellN q r = true) : CHdegAt q r := by
   apply ch_of_successors r2 rq
@@ -2237,27 +2505,8 @@ theorem ch_of_checkDirectCellN {q r : ℕ} (r2 : 2 ≤ r) (rq : r ≤ q) (strip 
   rw [show (if K q r ≤ 1 then 0 else K q r - 1) + (k - (if K q r ≤ 1 then 0 else K q r - 1)) = k by omega] at hk_ok
   rw [allowanceN_eq] at hk_ok
   rw [ite_eq_right (by omega : ¬ r ≤ allowance q (k + 2))] at hk_ok
-  set eMax := r - 1 - allowance q (k + 2)
-  have he_le_max : e ≤ eMax := by dsimp only [eMax]; omega
-  set hardEs := if k == 0 then List.range (eMax + 1) else collectHardEsN q r k 3 0 eMax
-  have he_hard : e ∈ hardEs := by
-    dsimp only [hardEs]
-    by_cases hk0 : k = 0
-    · rw [show (k == 0) = true from beq_iff_eq.mpr hk0]
-      simp only [↓reduceIte, List.mem_range]; omega
-    · rw [show (k == 0) = false from beq_false_of_ne hk0]
-      simp only [Bool.false_eq_true, ↓reduceIte]
-      rcases collectHardEsN_sound (loss := e + allowance q (k + 2)) free hu deg rq
-        (by omega) (by omega) (by omega) rfl np (by omega) er (by omega) (by omega)
-        low prev term 3 0 eMax (Nat.zero_le _) he_le_max with hm | hg
-      · exact hm
-      · omega
-  have he_ok := List.all_eq_true.mp hk_ok e he_hard
-  have hN_ok := List.all_eq_true.mp he_ok (N - (if k ≤ 1 then r + e else 1))
-    (List.mem_range.mpr (by omega))
-  rw [show (if k ≤ 1 then r + e else 1) + (N - (if k ≤ 1 then r + e else 1)) = N by omega] at hN_ok
-  have hgood := checkPairLazyN_sound free hu deg rq (by omega) (by omega) rfl np (by omega)
-    er (by omega) low prev term hN_ok
+  have hgood := checkDirectK_sound free hu deg rq (by omega) (by omega) rfl np (by omega)
+    er (by omega) hN_lo low prev term hk_ok
   omega
 
 /-! ### 4. Zero-DP `b = 0` drop exclusion soundness (for the 16 remaining `j ≥ 1` cells) -/
@@ -2404,7 +2653,7 @@ private theorem rampShiftListN_go_spec (q r k b loss N : ℕ) (ds' : List ℕ)
     have htail : (ds'.map (fun d => (billN q r loss N d, dpArrN q r d (q - b) (step + 1)))).map
         (fun pr => (pr.1, pr.2.tail)) =
         ds'.map (fun d => (billN q r loss N d, dpArrN q r d (q - b) step)) := by
-      rw [List.map_map]; apply List.map_congr_left; intro d _; simp [Function.comp, dpArrN]
+      rw [List.map_map]; apply List.map_congr_left; intro d _; simp [Function.comp, dpArrN_tail]
     set fv : ℕ :=
       if b ≤ step then
         ((ds'.map (fun d => (billN q r loss N d, dpArrN q r d (q - b) (step + 1)))).foldl
@@ -2543,7 +2792,7 @@ theorem checkDropZeroN_sound {D : CH.Digraph} {V : Finset ℕ} {q r u k e x N lo
   set ds := (candDsFull q r).filter (fun d => decide (natMax 1 (N + d - r) ≤ N))
   by_cases hemp : ds.isEmpty = true
   · rw [hemp] at hok; simp at hok
-  rw [Bool.eq_false_iff.mpr hemp] at hok; simp only [Bool.false_eq_true, ↓reduceIte] at hok
+  rw [Bool.eq_false_iff.mpr hemp] at hok; simp only [Bool.false_eq_true, ↓reduceIte, forceTbl_eq] at hok
   set fList := rampShiftListN q r k b N loss (ds.map (fun d => (d, dpArrN q r d (q - b) k)))
   have ⟨hfLen, hfGet⟩ := rampShiftListN_spec q r k b loss N ds (by omega) np (by omega)
   change fList.length = k at hfLen
@@ -2752,17 +3001,19 @@ theorem checkDropZeroN_sound {D : CH.Digraph} {V : Finset ℕ} {q r u k e x N lo
     cases h : survAs with
     | nil => rw [h] at hA_surv; simp at hA_surv
     | cons _ _ => rfl
-  rw [hsurv_ne] at hm'_ok; simp only [Bool.false_eq_true, ↓reduceIte] at hm'_ok
+  rw [hsurv_ne] at hm'_ok; simp only [Bool.false_eq_true, ↓reduceIte, forceTbl_eq] at hm'_ok
+  set tblDrop := (candDsFast q r).map fun d => (d, dpArrN q r d (q - m') m')
   have hA_hard : A ∈ survAs.filter fun A =>
-      !((candDsFast q r).any fun d => checkFastEDrop r m' d A (dpArrN q r d (q - m') m')) := by
+      !(tblDrop.any fun p => checkFastEDrop r m' p.1 A p.2) := by
     rw [List.mem_filter]
     refine ⟨hA_surv, ?_⟩
     by_contra hkill
-    have hkill' : ((candDsFast q r).any fun d => checkFastEDrop r m' d A (dpArrN q r d (q - m') m')) = true := by
-      cases h : ((candDsFast q r).any fun d => checkFastEDrop r m' d A (dpArrN q r d (q - m') m')) with
+    have hkill' : (tblDrop.any fun p => checkFastEDrop r m' p.1 A p.2) = true := by
+      cases h : (tblDrop.any fun p => checkFastEDrop r m' p.1 A p.2) with
       | true => rfl
       | false => exfalso; exact hkill (by dsimp only; rw [h]; rfl)
-    obtain ⟨d, hd, hfast⟩ := List.any_eq_true.mp hkill'
+    obtain ⟨p, hp, hfast⟩ := List.any_eq_true.mp hkill'
+    obtain ⟨d, hd, rfl⟩ := List.mem_map.mp hp
     obtain ⟨h1, h2, h3⟩ := candDsFast_ok hd
     have hgood := checkFastEDrop_sound free hu deg (by omega) (by omega) (by omega) hm'1
       hNm_eq hNm_pos (by omega) hA_lt_r hA1 hsafe_m h1 h2 h3
@@ -2896,28 +3147,119 @@ theorem ch_of_checkExcursionCellN {q r : ℕ} (r10 : 10 ≤ r) (rq1 : r + 1 ≤ 
   rw [allowanceN_eq] at hk_ok
   rw [ite_eq_right (by omega : ¬ r ≤ allowance q (k + 2))] at hk_ok
   set eMax := r - 1 - allowance q (k + 2)
-  have he_le_max : e ≤ eMax := by dsimp only [eMax]; omega
-  set hardEs := if k == 0 then List.range (eMax + 1) else collectHardEsN q r k 3 0 eMax
-  have he_hard : e ∈ hardEs := by
-    dsimp only [hardEs]
-    by_cases hk0 : k = 0
-    · rw [show (k == 0) = true from beq_iff_eq.mpr hk0]
-      simp only [↓reduceIte, List.mem_range]; omega
-    · rw [show (k == 0) = false from beq_false_of_ne hk0]
-      simp only [Bool.false_eq_true, ↓reduceIte]
-      rcases collectHardEsN_sound (loss := e + allowance q (k + 2)) free hu deg (by omega)
-        (by omega) (by omega) (by omega) rfl np (by omega) er (by omega) (by omega)
-        low prev term 3 0 eMax (Nat.zero_le _) he_le_max with hm | hg
-      · exact hm
-      · omega
-  have he_ok := List.all_eq_true.mp hk_ok e he_hard
+  have heMax : e ≤ eMax := by dsimp only [eMax]; omega
+  have safe : 1 ≤ e + allowance q (k + 2) ∨ N ≤ q := by omega
+  unfold checkExcursionK at hk_ok
+  by_cases hk0 : k = 0
+  · subst hk0
+    simp only [beq_self_eq_true, ↓reduceIte] at hk_ok
+    have he_ok := List.all_eq_true.mp hk_ok e (List.mem_range.mpr (by omega))
+    have hNeq : N = r + e := by simp at hN_lo; omega
+    rcases Bool.or_eq_true_iff.mp he_ok with hdir | hdrop
+    · have hgood := checkRampFastN_sound (ds := candDsFull q r) free hu deg (by omega) (by omega)
+        (by omega) (by rw [← hNeq]) np (by omega) er safe (fun _ hd => candDsFull_ok hd) low prev term hdir
+      omega
+    · have hgood := checkDropZeroN_sound free hu deg r10 rq1 strip hhalf root (by rw [← hNeq])
+        np (by omega) er (by omega) low prev term hdrop
+      omega
+  rw [show (k == 0) = false from beq_false_of_ne hk0] at hk_ok
+  simp only [Bool.false_eq_true, ↓reduceIte, forceList_eq, forceTbl_eq] at hk_ok
+  have hk1 : 1 ≤ k := by omega
+  set dc := (q + 2) / 4
+  set dm := (q + 1) / 2
+  set dmax := natMin r ((q + 5) / 2)
+  set okc := decide (2 ≤ dc && dc ≤ dmax && 2 * dc - 5 ≤ q)
+  set okm := decide (2 ≤ dm && dm ≤ dmax && 2 * dm - 5 ≤ q)
+  have h1_ok : okc = true → 2 ≤ dc ∧ dc ≤ r ∧ 2 * dc - 5 ≤ q ∧
+      (if okc then dpArrN q r dc (q - k) k else []) = dpArrN q r dc (q - k) k := by
+    intro h
+    have h' := h; dsimp only [okc] at h'
+    simp only [decide_eq_true_eq, Bool.and_eq_true, natMin_eq_min, dmax] at h'
+    exact ⟨h'.1.1, by omega, h'.2, by simp [h]⟩
+  have h2_ok : okm = true → 2 ≤ dm ∧ dm ≤ r ∧ 2 * dm - 5 ≤ q ∧
+      (if okm then dpArrN q r dm (q - k) k else []) = dpArrN q r dm (q - k) k := by
+    intro h
+    have h' := h; dsimp only [okm] at h'
+    simp only [decide_eq_true_eq, Bool.and_eq_true, natMin_eq_min, dmax] at h'
+    exact ⟨h'.1.1, by omega, h'.2, by simp [h]⟩
+  rcases collectHardEs2_sound (loss := e + allowance q (k + 2)) free hu deg (by omega) (by omega)
+      (by omega) hk1 rfl np (by omega) er (by omega) safe low prev term h1_ok h2_ok 3 0 eMax
+      (Nat.zero_le _) heMax with he2 | hgood
+  swap; · omega
+  have hne2 : (collectHardEs2 r k dc dm (if okc then dpArrN q r dc (q - k) k else [])
+      (if okm then dpArrN q r dm (q - k) k else []) okc okm 3 0 eMax).isEmpty = false := by
+    cases h : collectHardEs2 r k dc dm (if okc then dpArrN q r dc (q - k) k else [])
+        (if okm then dpArrN q r dm (q - k) k else []) okc okm 3 0 eMax with
+    | nil => rw [h] at he2; simp at he2
+    | cons _ _ => rfl
+  rw [hne2] at hk_ok; simp only [Bool.false_eq_true, ↓reduceIte] at hk_ok
+  rcases collectHardEsPre_sound (ds := candDsFast q r) (loss := e + allowance q (k + 2)) free hu deg
+      (by omega) (by omega) (by omega) hk1 rfl np (by omega) er (by omega) safe
+      (fun _ hd => candDsFast_ok hd) low prev term 3 0 eMax (Nat.zero_le _) heMax with he_hard | hgood
+  swap; · omega
+  set hardEs := collectHardEsPre r k ((candDsFast q r).map fun d => (d, dpArrN q r d (q - k) k))
+      ((candDsFast q r).map fun d => (d, dpArrN q r d (q - (k - 1)) k)) 3 0 eMax
+  have hne_hard : hardEs.isEmpty = false := by
+    cases h : hardEs with
+    | nil => rw [h] at he_hard; simp at he_hard
+    | cons _ _ => rfl
+  rw [hne_hard] at hk_ok; simp only [Bool.false_eq_true, ↓reduceIte] at hk_ok
+  set ds := candDsFull q r
+  set full0 := ds.map fun d => (d, dpArrN q r d (q - k) k)
+  set full1 := if 1 < k then ds.map fun d => (d, dpArrN q r d (q - (k - 1)) k) else []
+  by_cases hkill1 : ((full0.any fun p => checkFastEBk r k p.1 e e p.2) ||
+      (decide (3 ≤ k) && (full0.zip full1).any fun pq => checkFastESplit r k pq.1.1 e e pq.1.2 pq.2.2)) = true
+  · rcases Bool.or_eq_true_iff.mp hkill1 with hbk | hsp
+    · obtain ⟨p, hp, hfast⟩ := List.any_eq_true.mp hbk
+      obtain ⟨d, hd, rfl⟩ := List.mem_map.mp hp
+      obtain ⟨h1', h2', h3'⟩ := candDsFull_ok hd
+      have := checkFastEBk_sound free hu deg (by omega) (by omega) (by omega) hk1 rfl np (by omega) er (by omega) safe h1' h2' h3' le_rfl le_rfl low prev term hfast
+      omega
+    · obtain ⟨hk3b, hany⟩ := Bool.and_eq_true_iff.mp hsp
+      have hk3 : 3 ≤ k := of_decide_eq_true hk3b
+      have hfull1_eq : full1 = ds.map fun d => (d, dpArrN q r d (q - (k - 1)) k) := by
+        dsimp only [full1]; exact ite_eq_left (by omega)
+      rw [hfull1_eq] at hany
+      obtain ⟨⟨p1, p2⟩, hp, hfast⟩ := List.any_eq_true.mp hany
+      obtain ⟨hd, hp1, hp2⟩ := mem_zip_map_dp hp
+      obtain ⟨h1', h2', h3'⟩ := candDsFull_ok hd
+      rw [hp1, hp2] at hfast
+      have := checkFastESplit_sound free hu deg (by omega) (by omega) (by omega) rfl np (by omega) er (by omega) safe h1' h2' h3' le_rfl le_rfl low prev term hfast
+      omega
+  have he_hard2 : e ∈ hardEs.filter fun e' =>
+      !((full0.any fun p => checkFastEBk r k p.1 e' e' p.2) ||
+        (decide (3 ≤ k) && (full0.zip full1).any fun pq => checkFastESplit r k pq.1.1 e' e' pq.1.2 pq.2.2)) := by
+    rw [List.mem_filter]
+    exact ⟨he_hard, by rw [Bool.eq_false_iff.mpr hkill1]; rfl⟩
+  set hardEs2 := hardEs.filter fun e' =>
+      !((full0.any fun p => checkFastEBk r k p.1 e' e' p.2) ||
+        (decide (3 ≤ k) && (full0.zip full1).any fun pq => checkFastESplit r k pq.1.1 e' e' pq.1.2 pq.2.2))
+  have hne_hard2 : hardEs2.isEmpty = false := by
+    cases h : hardEs2 with
+    | nil => rw [h] at he_hard2; simp at he_hard2
+    | cons _ _ => rfl
+  rw [hne_hard2] at hk_ok; simp only [Bool.false_eq_true, ↓reduceIte] at hk_ok
+  have he_ok := List.all_eq_true.mp hk_ok e he_hard2
   have hN_ok := List.all_eq_true.mp he_ok (N - (if k ≤ 1 then r + e else 1))
     (List.mem_range.mpr (by omega))
   rw [show (if k ≤ 1 then r + e else 1) + (N - (if k ≤ 1 then r + e else 1)) = N by omega] at hN_ok
   rcases Bool.or_eq_true_iff.mp hN_ok with hdir | hdrop
-  · have hgood := checkPairLazyN_sound free hu deg (by omega) (by omega) (by omega) rfl np (by omega)
-      er (by omega) low prev term hdir
-    omega
+  · rcases Bool.or_eq_true_iff.mp hdir with h12 | h0
+    · rcases Bool.or_eq_true_iff.mp h12 with h1 | h2
+      · obtain ⟨hk1b, hchk⟩ := Bool.and_eq_true_iff.mp h1
+        have hk1' : 1 < k := of_decide_eq_true hk1b
+        have hfull1_eq : full1 = ds.map fun d => (d, dpArrN q r d (q - (k - 1)) k) := by
+          dsimp only [full1]; exact ite_eq_left hk1'
+        rw [hfull1_eq] at hchk
+        have := checkTableLazy_sound free hu deg (by omega) (by omega) (by omega) rfl np (by omega) er safe (fun _ hd => candDsFull_ok hd) low prev term hchk
+        omega
+      · obtain ⟨hk2b, hchk⟩ := Bool.and_eq_true_iff.mp h2
+        have hk2' : 2 < k := of_decide_eq_true hk2b
+        rw [ite_eq_left hk2'] at hchk
+        have := checkTableLazy_sound free hu deg (by omega) (by omega) (by omega) rfl np (by omega) er safe (fun _ hd => candDsFull_ok hd) low prev term hchk
+        omega
+    · have := checkTableLazy_sound free hu deg (by omega) (by omega) (by omega) rfl np (by omega) er safe (fun _ hd => candDsFull_ok hd) low prev term h0
+      omega
   · have hgood := checkDropZeroN_sound free hu deg r10 rq1 strip hhalf root rfl np (by omega)
       er (by omega) low prev term hdrop
     omega
