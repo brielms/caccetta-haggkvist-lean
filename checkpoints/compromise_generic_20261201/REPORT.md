@@ -1,5 +1,28 @@
 # Generic compromise payment
 
+## 2 December — uniform maximum-indegree bound at n = 3d
+
+[Lean proved](cg_NineSevenths.lean) that every indegree h satisfies 7h+5 < 9d, for d ≥ 2 at order 3d, under the same regularity, forbidden-cycle and small-set assumptions as [10h+9 < 13d](cg_ThirteenTenths.lean). A violation lies in the integer sector starting at (d,h) = (13,16) between directions (7,9) and (3,4). The 141-square certificate has minimum 9,288,785,096 across 4,287 patterns in the three checks. [Durable Colab verified the base and both directions](tri15-nineseven-receipt.log). The [rational interpolation lemma](cg_RationalSectors.lean) also permits directions whose positive multiple lies between previously checked steps.
+
+A separate [limiting-direction search](direction_sdp.py) omitted the finite base point. The rounded SDP search found zero slack for [(1,1)](tri15-limit-1.log), [(4,5)](tri15-limit-4.log) and the combined [(11,14),(3,4)](tri15-limit-11.log). These numerical outcomes supply no obstruction to a graph and no universal certificate at those slopes.
+
+## 2 December — a structural family at all cutoffs
+
+[The parent-chain packing proof](cg_ParentPacking.lean) works for every cutoff q and minimum outdegree d. Suppose every vertex y has a parent p whose other out-neighbours all point to y. With no closed walk of length 1 through q, the out-neighbourhoods of q successive vertices on a backwards chain are disjoint and omit the last vertex of the chain. Even the sum of their actual degrees is strictly less than the order.
+
+[Lean also proved](cg_CompleteParents.lean) that this parent property holds in every out-regular graph of positive degree with semicomplete in-neighbourhoods and no cycle of length at most q, for q ≥ 3. In each nonempty in-neighbourhood a dominant parent sends to every other member and to its common head, so its size is at most d. The sum of indegrees makes all these bounds equalities. Only the step finding a dominant parent uses the forbidden triangle. The finite-tournament observation also occurs in the indexed corpus as CH.Side.sc_no_triangle_tournament_has_dominant.
+
+[The local counting consequence](cg_ReturningParents.lean) applies with just an upper degree bound d, looplessness and triangle-freeness. At every vertex of indegree h > d at least h−d+1 distinct parents must each have a returning neutral at their own root. Any remaining parents have a common head and are pairwise adjacent. Adjoining one arbitrary returning parent still gives a semicomplete subset, whose dominant member must send to every other member and to the head. All three files passed the standard Lean axiom guard.
+
+[The path inequality](cg_ChainDeficit.lean) applies even when a parent has other heads. Count only those heads that coincide with, or send an arc to, the next vertex on the path. At the terminal vertex count all its heads. The selected sets still pack. For q = 3 and n ≤ 3d, every path a → b → c must contain an edge u → v on which another head of u is outside the in-neighbourhood of v.
+
+The full minimum-outdegree theorem for locally in-tournament graphs appears as Theorem 3.6 in [Decomposing and colouring some locally semicomplete digraphs](https://arxiv.org/pdf/2103.07886). Its proof uses a decomposition into strong vertex sets and a weighted cyclic ordering on the quotient. The Lean proof above needs only a parent chain once regularity is available. Neither theorem covers a general digraph with nonadjacent parents.
+## A tighter indegree bound and exact sampling of neighbourhood counts
+
+[Lean verified the bound](cg_ThirteenTenths.lean) (10h+9<13d) for every vertex of indegree h in an out-regular, loopless digraph of order 3d with no digon or triangle. The assumptions are d ≥ 2 and the lower-degree small-set test. An upward-closed exclusion for maximum indegrees applies to every vertex. The [integer certificate](tri14-ratio-10-13.dual.json) covers the base (d,h) = (13,16) and directions (10,13) and (3,4). The [kernel receipt](tri15-sector-receipt.log) verifies all three tests. For any natural k the directions (3k+1,4k+1) and (3,4) have determinant one. The [coordinate lemma](cg_SectorCoordinates.lean) covers every lattice point in the intervening sector.
+
+For any finite set and any list of colours, [Lean verified the number of occurrences in uniform subsets](cg_StarSampling.lean). The signed [neighbourhood polynomial transfer](cg_StarPopulation.lean) leaves the population, sample size, colours, vertex weights and polynomial free. These identities let the degree-fifteen calculation use the exact integer incidence counts of each vertex. The [consecutive-integer product](cg_IntegerMoments.lean) also applies to any integer threshold and any signed integer statistic on a finite population.
+
 ## Recovering an exact row from asymptotic single-order theorems
 
 [Lean verified the asymptotic transfer](cg_AsymptoticOrders.lean) with the cutoff q free. Suppose that for each precision L and lower degree bound B there is a verified cycle theorem at one order N and degree D ≥ B with L·max(qD−N,0) ≤ D. Then the exact q-row holds at every degree. Thus an unbounded sequence of single orders with relative shortfall tending to zero suffices. A sequence satisfying the premise for the triangle row is still open.

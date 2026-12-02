@@ -19,12 +19,13 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1] / "compromise_eleven_2
 from order33_flags import COLUMN, PARENT, RETURN, ROW, rooted_flag, sample_types
 
 
-def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=False, pivot=None):
+def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=False, pivot=None, deletion=False,
+           no_rich_return=False):
     z = n-1-d-h
     pooled = rho is None
     sizes = [d, z if pooled else rho, 0 if pooled else z-rho, h]
     groups = [ROW,RETURN,COLUMN,PARENT]
-    special = {"low-row":ROW,"high-row":ROW,"low-neutral":COLUMN}.get(pivot)
+    special = {"low-row":ROW,"high-row":ROW,"low-neutral":RETURN if pooled else COLUMN}.get(pivot)
     block_size = sizes[special] if special is not None else 0
     if special is not None:
         if block_size < 1 or block_size > d:
@@ -57,6 +58,16 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                                                     for j,b in enumerate(marked)))
                 def extended(f):
                     return sum(f(i) for i in marked) + extension*f(v)
+                if deletion:
+                    assert k == 4 and 3 < n <= 3*d
+                    # A previous degree-(d-1) rung forces a survivor that hits
+                    # at least two of the three deleted vertices.
+                    if sum(colours[i]==ROW for i in marked)<2:
+                        ub[flag,"bank_three"] += 1-extension*int(sum(arc(v,i) for i in marked)>=2)
+                    others=[i for i in marked if i!=u]
+                    def root_hit(i):
+                        return int((colours[i]==PARENT)+sum(arc(i,j) for j in others)>=2)
+                    ub[flag,"bank_root"] += 1-root_hit(u)-extension*root_hit(v)
                 for colour in range(len(sizes)):
                     if colour!=PARENT:
                         eq[flag,colour] += extended(lambda i: raw[i]==colour)-sizes[colour]
@@ -68,6 +79,18 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                         ub[flag,"small_head"] += extended(lambda i: (colours[i]==special)*arc(u,i))-(block_size-1)//3
                 eq[flag,"out"] += extended(lambda i: arc(u,i)) + (a==PARENT)-d
                 ub[flag,"in"] += extended(lambda i: arc(i,u)) + (a==ROW)-h
+                if no_rich_return:
+                    # The extra index k is the original root outside the sample.
+                    # A vertex with no returning neutral cannot share a successor
+                    # with a vertex to which it is nonadjacent.
+                    def seen_arc(i,j):
+                        if i==k:return j!=k and colours[j]==ROW
+                        if j==k:return colours[i]==PARENT
+                        return arc(i,j)
+                    frame=(*marked,k)
+                    if any(i!=u and not seen_arc(i,u) and not seen_arc(u,i) and
+                           any(seen_arc(u,j) and seen_arc(i,j) for j in frame) for i in frame):
+                        ub[flag,"nonrich"] += extended(lambda i: arc(i,u))+(a==ROW)-d
                 non_return_hit = (a==ROW and rho==0) or (not simple and any(
                     colours[i]==COLUMN and arc(u,i) for i in marked))
                 if (rho == 0 or (second_group and rho is not None)) and a == ROW and non_return_hit:

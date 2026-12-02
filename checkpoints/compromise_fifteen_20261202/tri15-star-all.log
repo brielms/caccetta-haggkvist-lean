@@ -1,0 +1,35 @@
+n=45 d=15 h=16 sample=953 integer states=11269 moment rows=90 peeling rows=0
+round=0 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+new square cuts=50
+round=1 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+new square cuts=45
+round=2 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+new square cuts=44
+round=3 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+new square cuts=43
+round=4 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+new square cuts=42
+round=5 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+new square cuts=47
+round=6 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+new square cuts=44
+round=7 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+new square cuts=37
+round=8 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+new square cuts=37
+round=9 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+new square cuts=34
+round=10 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+new square cuts=35
+round=11 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+new square cuts=36
+round=12 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+new square cuts=31
+round=13 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+new square cuts=29
+round=14 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+new square cuts=30
+round=15 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+new square cuts=27
+round=16 status=2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+exact minimum=9989609560 samples=12222 squares=105 file=/content/tri15-star-all.dual.json

@@ -11,7 +11,7 @@ from pair_moments import export_dual,moments
 from root_budget_flags import system
 
 
-def separate(eq,ub,rhs,mat,count_scale,seconds,solver):
+def separate(eq,ub,rhs,mat,count_scale,seconds,solver,state=None,grids=(8,32,128)):
     sample=cp.Variable(eq.shape[1],nonneg=True)
     slack=cp.Variable(nonneg=True)
     er=np.maximum(1,abs(eq).max(axis=1).toarray().ravel())
@@ -20,11 +20,13 @@ def separate(eq,ub,rhs,mat,count_scale,seconds,solver):
                  ub.multiply((1/ur)[:,None])@sample<=slack]
     psd={}
     for pair,M in mat.items():
-        alive=np.flatnonzero(np.any(M.getnnz(axis=1).reshape(36,36)>0,axis=1))
-        indices=(36*alive[:,None]+alive[None,:]).ravel()
+        side=int(np.sqrt(M.shape[0]))
+        assert side*side==M.shape[0]
+        alive=np.flatnonzero(np.any(M.getnnz(axis=1).reshape(side,side)>0,axis=1))
+        indices=(side*alive[:,None]+alive[None,:]).ravel()
         block=cp.reshape(M[indices]@sample,(len(alive),len(alive)),order="C")/count_scale
         cone=(block+slack*np.eye(len(alive)) >> 0)
-        psd[pair]=alive,cone
+        psd[pair]=side,alive,cone
         constraints.append(cone)
     problem=cp.Problem(cp.Minimize(slack),constraints)
     if solver=="SCS":
@@ -32,18 +34,20 @@ def separate(eq,ub,rhs,mat,count_scale,seconds,solver):
     else:
         problem.solve(solver=solver,max_iter=90,time_limit=seconds,max_threads=1)
     print(f"solver={solver} status={problem.status} slack={slack.value}",flush=True)
+    if state is not None:
+        state["sample"]=sample.value
     record=[]
     raw=[]
     normed=[]
     seen=set()
-    for pair,(alive,cone) in psd.items():
+    for pair,(side,alive,cone) in psd.items():
         if cone.dual_value is None:
             continue
         eig,Q=np.linalg.eigh(cone.dual_value)
         for j in np.flatnonzero(eig>max(1e-8,float(eig[-1])*1e-4)):
             unit=Q[:,j]
-            for grid in (8,32,128):
-                w=np.zeros(36,dtype=np.int64)
+            for grid in grids:
+                w=np.zeros(side,dtype=np.int64)
                 w[alive]=np.rint(grid*unit/max(abs(unit))).astype(np.int64)
                 key=(pair,tuple(map(int,w)))
                 if key in seen:
@@ -59,20 +63,22 @@ def separate(eq,ub,rhs,mat,count_scale,seconds,solver):
     return record,raw,normed,slack.value
 
 
-def run(n,d,h,rho,seconds,solver,paid,out,witness=False,growth=False,second=False):
-    eq,ub,rows=system(n,d,h,rho,4,not witness,paid,second,growth)
+def run(n,d,h,rho,seconds,solver,paid,out,witness=False,growth=False,second=False,pivot=None,deletion=False,
+        no_rich_return=False):
+    eq,ub,rows=system(n,d,h,rho,4,not witness,paid,second,growth,pivot,deletion,no_rich_return)
     keep=[(key,i) for key,i in rows[1].items() if second or key[1] not in ("neutral_budget","row_ceiling")]
     ub=ub[[i for _,i in keep]]
     rows[1]={key:j for j,(key,_) in enumerate(keep)}
     rhs=np.zeros(eq.shape[0]); rhs[rows[0]["mass"]]=1
     print(f"n={n} d={d} h={h} rho={rho}",flush=True)
-    record,raw,normed,slack=separate(eq,ub,rhs,moments(n,d,h,rho),n-4,seconds,solver)
+    record,raw,normed,slack=separate(eq,ub,rhs,moments(n,d,h,rho,pivot),n-4,seconds,solver)
     out.write_text(json.dumps(dict(n=n,d=d,h=h,rho=rho,solver=solver,slack=slack,
                                    cuts=record),separators=(",",":"))+"\n")
     if record and slack is not None and slack>1e-9:
         export_dual(eq,vstack([ub,*normed],format="csr"),rows,ub.shape[0],record,raw,seconds,
                     out.with_suffix(".dual.json"),dict(n=n,d=d,h=h,rho=rho,k=4,simple=not witness,
-                    underpaid=paid,edge_growth=growth,second_group=second))
+                    underpaid=paid,edge_growth=growth,second_group=second,pivot=pivot,deletion=deletion,
+                    no_rich_return=no_rich_return))
 
 
 if __name__=="__main__":
@@ -84,7 +90,10 @@ if __name__=="__main__":
     p.add_argument("--underpaid",action="store_true")
     p.add_argument("--witness",action="store_true",help="Use a witnessed row hit in each rooted triple")
     p.add_argument("--growth",action="store_true",help="Apply the confined edge bound at witnessed arcs")
+    p.add_argument("--pivot",choices=("low-row","high-row","low-neutral"))
+    p.add_argument("--deletion",action="store_true",help="Require every triple to overload a surviving row")
+    p.add_argument("--no-rich-return",action="store_true",help="Assume every vertex above degree d has zero returning neutrals")
     p.add_argument("--second-group",action="store_true",help="Use nonreturner budgets in split populations")
     p.add_argument("--out",type=Path,required=True)
     a=p.parse_args(); run(a.n,a.d,a.h,a.rho,a.seconds,a.solver,a.underpaid,a.out,
-                          a.witness,a.growth,a.second_group)
+                          a.witness,a.growth,a.second_group,a.pivot,a.deletion,a.no_rich_return)

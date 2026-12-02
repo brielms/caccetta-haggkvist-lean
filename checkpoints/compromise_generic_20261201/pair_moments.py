@@ -16,13 +16,20 @@ from scipy.sparse import coo_matrix, csr_matrix, hstack, vstack
 from root_budget_flags import sample_types, system
 
 
-def moments(n,d,h,rho):
+def moments(n,d,h,rho,pivot=None):
     z = n-1-d-h
-    sizes = (d,z if rho is None else rho,0 if rho is None else z-rho,h)
-    side = 36
+    sizes = [d,z if rho is None else rho,0 if rho is None else z-rho,h]
+    groups = list(range(4))
+    if pivot:
+        special = 0 if pivot in ("low-row","high-row") else (1 if rho is None else 2)
+        assert sizes[special] > 0
+        sizes[special] -= 1
+        sizes.append(1)
+        groups.append(special)
+    side = 9*len(sizes)
     data = defaultdict(lambda: ([],[],[]))
     count = 0
-    for col,arcs in sample_types(4,sizes):
+    for col,arcs in sample_types(4,sizes,groups):
         def mode(i,j):
             return ((arcs>>(4*i+j))&1)+2*((arcs>>(4*j+i))&1)
         for u in range(4):
@@ -47,8 +54,9 @@ def export_dual(eq,ub,rows,base,record,raw_cuts,seconds,path,parameters):
     equalities = eq[[i for _,i in terms]]
     matrix = hstack([equalities.T,-equalities.T,ub.T],format="csr")
     options={"time_limit":seconds}
+    method="highs-ipm" if eq.shape[1]>3000 else "highs-ds"
     dual = linprog(np.ones(matrix.shape[1]),A_ub=-matrix,b_ub=-np.ones(matrix.shape[0]),
-                   bounds=(0,None),method="highs-ds",options=options)
+                   bounds=(0,None),method=method,options=options)
     if dual.success:
         m=len(terms)
         signed=dual.x[:m]-dual.x[m:2*m]
@@ -64,7 +72,7 @@ def export_dual(eq,ub,rows,base,record,raw_cuts,seconds,path,parameters):
         objective[-1]=1
         phase=linprog(objective,A_eq=hstack([eq,csr_matrix((eq.shape[0],1))]),b_eq=rhs,
             A_ub=hstack([ub,-np.ones((ub.shape[0],1))]),b_ub=np.zeros(ub.shape[0]),
-            method="highs-ds",options=dict(options,primal_feasibility_tolerance=1e-9,
+            method=method,options=dict(options,primal_feasibility_tolerance=1e-9,
                                             dual_feasibility_tolerance=1e-9))
         print(f"phase status={phase.status} margin={phase.fun}",flush=True)
         if not phase.success or phase.fun<=0:

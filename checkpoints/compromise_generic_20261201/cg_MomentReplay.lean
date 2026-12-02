@@ -27,8 +27,11 @@ theorem affine_nonpos (B : Finset V) (s : Shape) (forms : Forms) (col : V → �
 
 /-- Every local flag score exceeds its observed squares, whereas the sum of affine
 scores is nonpositive and the sum of those squares is nonnegative. -/
-theorem excludes (s : Shape) (weights : ℕ → Row) (factors : ℕ → Factors)
-    (checked : ∀ p : Fin 256, FullFour.checkPalette (netScore s weights (fun p => dot (factors p)))
+theorem excludes_adjusted (s : Shape) (weights : ℕ → Row) (factors : ℕ → Factors)
+    (extra : Finset V → ℤ) (correction : FullFour.Score)
+    (checked : ∀ p : Fin 256, FullFour.checkPalette
+      (fun a b c d ab ac ad bc bd cd => netScore s weights (fun p => dot (factors p)) a b c d ab ac ad bc bd cd +
+        correction a b c d ab ac ad bc bd cd)
       (admit s) p.val = true)
     (B : Finset V) (col : V → ℕ) (count : B.card = s.degree+s.neutrals+s.maxIn) (room : 4 ≤ B.card)
     (bounded : ∀ u ∈ B, col u < 4) (capacity : ∀ i < 4, (B.filter (fun x => col x = i)).card = size s i)
@@ -36,7 +39,11 @@ theorem excludes (s : Shape) (weights : ℕ → Row) (factors : ℕ → Factors)
     (tri : ∀ u v w, adj u v → adj v w → ¬ adj w u)
     (arcs : ∀ u ∈ B, ∀ v ∈ B, adj u v → allowedArc (col u) (col v) = true)
     (valid : ∀ u ∈ B, ∀ w : Row, bias s (col u) w +
-      (∑ x ∈ B, rate s (col u) (col x) (mode adj u x) w) ≤ 0) : False := by
+      (∑ x ∈ B, rate s (col u) (col x) (mode adj u x) w) ≤ 0)
+    (nonpositive : (∑ T ∈ B.powersetCard 4, extra T) ≤ 0)
+    (on_four : ∀ a b c d : V, a≠b → a≠c → a≠d → b≠c → b≠d → c≠d →
+      extra {a,b,c,d} = correction (col a) (col b) (col c) (col d) (mode adj a b) (mode adj a c)
+        (mode adj a d) (mode adj b c) (mode adj b d) (mode adj c d)) : False := by
   classical
   let gram : Gram := fun p => dot (factors p)
   let forms : Forms := ⟨fun k a => bias s a (weights k),fun k a b m => rate s a b m (weights k)⟩
@@ -50,9 +57,9 @@ theorem excludes (s : Shape) (weights : ℕ → Row) (factors : ℕ → Factors)
     simpa only [sq,k,gram] using observed_nonneg (adj := adj) B factors col
   obtain ⟨T0,ht0⟩ := exists_subset_card_eq room
   have live : (B.powersetCard 4).Nonempty := ⟨T0,mem_powersetCard.mpr ht0⟩
-  suffices pos : ∀ T ∈ B.powersetCard 4, 0 < affine T - sq T by
+  suffices pos : ∀ T ∈ B.powersetCard 4, 0 < affine T - sq T + extra T by
     have both := sum_pos pos live
-    rw [sum_sub_distrib] at both
+    rw [sum_add_distrib,sum_sub_distrib] at both
     omega
   intro T ht
   obtain ⟨sub,s4⟩ := mem_powersetCard.mp ht
@@ -81,13 +88,28 @@ theorem excludes (s : Shape) (weights : ℕ → Row) (factors : ℕ → Factors)
   have trit (u v : V) : mode adj u v < 3 := by unfold mode; split_ifs <;> decide
   rw [shape]
   rw [score_on_four lo di (extensions s) forms col a b c d ab ac ad bc bd cd,
-    observed_four di (extensions s) gram col a b c d ab ac ad bc bd cd]
-  change 0 < netScore s weights gram _ _ _ _ _ _ _ _ _ _
+    observed_four di (extensions s) gram col a b c d ab ac ad bc bd cd,on_four a b c d ab ac ad bc bd cd]
+  change 0 < netScore s weights gram _ _ _ _ _ _ _ _ _ _ + correction _ _ _ _ _ _ _ _ _ _
   apply FullFour.positive_of_checks _ _ checked _ _ _ _ _ _ _ _ _ _ ⟨s₁,s₂,s₃,bounded _ md⟩
     (by simp [admit,bound _ (by decide : 0<4),bound _ (by decide : 1<4),bound _ (by decide : 2<4),
       bound _ (by decide : 3<4)])
     ⟨trit _ _,trit _ _,trit _ _,trit _ _,trit _ _,trit _ _⟩
   simp only [permitted,pair _ _ ma mb,pair _ _ ma mc,pair _ _ ma md,pair _ _ mb mc,pair _ _ mb md,
     pair _ _ mc md,triangle_modes di tri,Bool.true_and]
+
+/-- The unadjusted two-anchor certificate. -/
+theorem excludes (s : Shape) (weights : ℕ → Row) (factors : ℕ → Factors)
+    (checked : ∀ p : Fin 256, FullFour.checkPalette (netScore s weights (fun p => dot (factors p)))
+      (admit s) p.val = true)
+    (B : Finset V) (col : V → ℕ) (count : B.card = s.degree+s.neutrals+s.maxIn) (room : 4 ≤ B.card)
+    (bounded : ∀ u ∈ B, col u < 4) (capacity : ∀ i < 4, (B.filter (fun x => col x = i)).card = size s i)
+    (lo : ∀ u, ¬ adj u u) (di : ∀ u v, adj u v → ¬ adj v u)
+    (tri : ∀ u v w, adj u v → adj v w → ¬ adj w u)
+    (arcs : ∀ u ∈ B, ∀ v ∈ B, adj u v → allowedArc (col u) (col v) = true)
+    (valid : ∀ u ∈ B, ∀ w : Row, bias s (col u) w +
+      (∑ x ∈ B, rate s (col u) (col x) (mode adj u x) w) ≤ 0) : False := by
+  apply excludes_adjusted s weights factors (fun _ => 0) (fun _ _ _ _ _ _ _ _ _ _ => 0) _ B col count room
+    bounded capacity lo di tri arcs valid (by simp) (fun _ _ _ _ _ _ _ _ _ _ => rfl)
+  simpa only [add_zero] using checked
 
 end CH.CompromiseGeneric.PairMoment

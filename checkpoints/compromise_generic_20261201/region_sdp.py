@@ -11,7 +11,7 @@ from ray_flags import materialize
 from sdp_factors import separate
 
 
-def run(d,h,points,directions,strict,seconds,solver,out):
+def run(d,h,points,directions,strict,seconds,solver,out,grids=(8,32,128)):
     points=[(d,h),*map(tuple,points)]
     parameters=points+[(d+a,h+b) for a,b in directions]
     assert all(a>=4 and b>=a and 2*a-1-b>=4 for a,b in parameters)
@@ -33,7 +33,7 @@ def run(d,h,points,directions,strict,seconds,solver,out):
     gram={p:along([m[p] for m in parts]) for p in parts[0]}
     rhs=np.zeros(eq.shape[0]); rhs[0]=1
     print(f"points={points} forward={directions} strict={strict} columns={eq.shape[1]}",flush=True)
-    record,raw,normed,slack=separate(eq,ub,rhs,gram,3*d-4,seconds,solver)
+    record,raw,normed,slack=separate(eq,ub,rhs,gram,3*d-4,seconds,solver,grids=grids)
     params=dict(n=3*d,d=d,h=h,rho=None,k=4,simple=True,points=points,directions=directions)
     out.write_text(json.dumps(dict(params,cuts=record,slack=slack),separators=(",",":"))+"\n")
     if slack is not None and slack>1e-9 and (strict or not directions):
@@ -49,5 +49,6 @@ if __name__=="__main__":
     p.add_argument("--strict-slope",action="store_true")
     p.add_argument("--solver",choices=("CLARABEL","SCS"),default="CLARABEL")
     p.add_argument("--seconds",type=int,default=180)
+    p.add_argument("--grids",type=int,nargs="+",default=[8,32,128])
     p.add_argument("--out",type=Path,required=True)
-    a=p.parse_args(); run(a.d,a.h,a.point,a.direction,a.strict_slope,a.seconds,a.solver,a.out)
+    a=p.parse_args(); run(a.d,a.h,a.point,a.direction,a.strict_slope,a.seconds,a.solver,a.out,a.grids)

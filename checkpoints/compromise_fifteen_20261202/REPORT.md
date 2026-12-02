@@ -1,7 +1,13 @@
 # Degree fifteen on the triangle row
 
-[Lean verified every positive order through 43](ff_Order.lean) with zero warnings and the standard axiom guard. Both cases at order 44 have exact linear certificates. At order 45, seventeen parents admit an exact 39-square certificate and eighteen admit a linear certificate. Their finite kernel replays are running. The unresolved case has sixteen parents at order 45. The pooled semidefinite search gave zero separation margin, including when the root satisfies the sharp underpayment condition. Splitting by the number of returning neutrals gives a linear certificate when all thirteen return. A zero margin describes the relaxation and supplies no graph.
+## Closed through order 45
 
-The [degree-fourteen theorem](../compromise_fourteen_20261202/ft_Triangle.lean) has passed Lean through order 42. Restriction from 43 to 42 costs at most one outgoing neighbour. At 44 and 45 vertices the maximum-indegree packing inequality is respectively (3h+79\le132) and (3h+79\le135), and a failing graph would have (h>15). The top-order obligation consists of maximum indegrees 16, 17 and 18.
+Lean verified the [unconditional theorem](ff_Triangle.lean) for every loopless digraph on 1 through 45 vertices with minimum outdegree at least 15. It gives a directed cycle of length at most three. The graph theorem exited zero, printed no warnings and passed its exact axiom guard for propext, Classical.choice and Quot.sound.
 
-The durable Colab session is `tri13-maxroot`. Discovery logs use `/content/tri15-{44,45}-{h}.{log,rc}` and exact certificates use the suffix `.dual.json`. A replayed graph-level proof at 45 vertices is required to close the rung.
+At 45 vertices the maximum indegree is 16, 17 or 18 in a reduced counterexample. [The two higher cases](tri15-n45-partial-receipt.log) use a 39-square certificate and a linear certificate. At maximum indegree sixteen, thirteen neutral vertices remain. [Lean replayed all thirteen positive return counts](tri15-positive-receipt.log). Counts 1 and 13 have certificates named tri15-split, and counts 2 through 12 have certificates named tri15-separate.
+
+[The zero-return replay](tri15-star-receipt.log) checked 953 four-vertex patterns and 11,269 integer neighbourhood states. The [exact certificate](tri15-star-all.dual.json) combines 105 squares with polynomials of degree at most three in the incidence counts around a single vertex. Its minimum integer score is 9,989,609,560. The [graph identity](../compromise_generic_20261201/cg_StarRoot.lean) and [order reduction](ff_TopReduction.lean) connect the finite inequalities to the cycle theorem.
+
+The graph proof uses the order-specific partition 1+15+13+16=45. Sample-to-population transfer and [case assembly](../compromise_generic_20261201/cg_ReturnProfiles.lean) retain free parameters. Durable Colab session tri13-maxroot produced both finite receipts using Lean 4.35.0. The next active rung is [degree sixteen](../compromise_sixteen_20261202/REPORT.md).
+
+Earlier certificates remain available for [orders through 43](ff_Order.lean) and [orders through 44](ff_Order44.lean).

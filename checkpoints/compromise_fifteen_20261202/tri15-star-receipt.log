@@ -1,0 +1,23 @@
+leanprover/lean4:v4.35.0
+/content/tri15-replay-checks.rc:0
+/content/tri15-replay-data.rc:0
+/content/tri15-replay-states0.rc:0
+/content/tri15-replay-states2.rc:0
+/content/tri15-replay-states3.rc:0
+/content/tri15-replay-table.rc:0
+/content/tri15-replay-weights.rc:0
+0 /content/tri15-replay-checks.log
+0 /content/tri15-replay-data.log
+0 /content/tri15-replay-states0.log
+0 /content/tri15-replay-states2.log
+0 /content/tri15-replay-states3.log
+0 /content/tri15-replay-table.log
+0 /content/tri15-replay-weights.log
+0 total
+18c1289124273e106e9b189d2611157f8c171c0289d40ca5a388a21a4afd5459  checkpoints/compromise_fifteen_20261202/star/n45_d15_h16_r0_checks.lean
+f9ea0c48723c8f33252925d374139eed6bdc7f4a90317bf3bc336d931f149592  checkpoints/compromise_fifteen_20261202/star/n45_d15_h16_r0_data.lean
+228a5b7b6d845327c06835c2f7290be14c9036fd2dd1aa851e1913c4358b8d0e  checkpoints/compromise_fifteen_20261202/star/n45_d15_h16_r0_states0.lean
+48741a2f47dd689626070bbd27a4bda9c66f425960c96a111c7056d5ef1e921b  checkpoints/compromise_fifteen_20261202/star/n45_d15_h16_r0_states2.lean
+57a638cc561fa8742904f96522b2ddd3055467ac14ae1a408285dbc661f45786  checkpoints/compromise_fifteen_20261202/star/n45_d15_h16_r0_states3.lean
+34fe41d4c86b991f2b8a3f2080517941e08e206a37881eef480a14ffb253e516  checkpoints/compromise_fifteen_20261202/star/n45_d15_h16_r0_table.lean
+224ebef3d5937175dbd2d3490ba36b785ff70c4e776d2b7e96a1d42a9f82f34f  checkpoints/compromise_fifteen_20261202/star/n45_d15_h16_r0_weights.lean

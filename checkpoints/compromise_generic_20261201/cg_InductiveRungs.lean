@@ -37,9 +37,14 @@ theorem noHost_of_rung {q d : ℕ} (qp : 0 < q) (rung : Rung q d) : NoHost q d :
 
 /-- One induction step with no fixed projection floor. Only rungs through
 floor((d−1)/3)+1 are consumed by the small-set test. -/
-theorem rung_of_pooled_prefix {d : ℕ} (two : 2 ≤ d)
+theorem rung_of_exclusion_prefix {d : ℕ} (two : 2 ≤ d)
     (previous : ∀ k, 0 < k → k ≤ (d-1)/3+1 → Rung 3 k)
-    (tables : ∀ h z, d<h → 3*h+5*d+4 ≤ 3*(3*d) → 1+d+z+h=3*d → Pooled d h z) : Rung 3 d := by
+    (exclude : ∀ {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] (A : V → V → Prop) [DecidableRel A],
+      Fintype.card V=3*d → (∀ u, ¬A u u) → (∀ u v, A u v → ¬A v u) →
+      (∀ u v w, A u v → A v w → ¬A w u) → (∀ u, (CH.CompromiseSeven.outN A u).card=d) → SmallUpTo A d →
+      ∀ y, (∀ u, (CH.CompromiseSeven.inN A u).card≤(CH.CompromiseSeven.inN A y).card) →
+        d<(CH.CompromiseSeven.inN A y).card → 3*(CH.CompromiseSeven.inN A y).card+5*d+4≤3*(3*d) →
+        1+d+(MaxRoot.neutral A y).card+(CH.CompromiseSeven.inN A y).card=3*d → False) : Rung 3 d := by
   intro n np nd G lo degree
   apply OrderExtension.of_top_order np nd _ G lo degree
   intro D loops deg
@@ -61,9 +66,16 @@ theorem rung_of_pooled_prefix {d : ℕ} (two : 2 ≤ d)
   have parts := MaxRoot.partition_sizes l di y
   have count := regular y
   have size : Fintype.card (↥(range N)) = 3*d := by simp [N]
-  rcases tables (CH.CompromiseSeven.inN A y).card (MaxRoot.neutral A y).card
-    (by dsimp only [A]; omega) (by dsimp only [A]; omega) (by dsimp only [A]; omega)
-    with ⟨w,checked⟩ | ⟨w,f,checked⟩
+  exact exclude A size l di tri regular small y largest (by dsimp only [A]; omega)
+    (by dsimp only [A]; omega) (by dsimp only [A]; omega)
+
+/-- The all-pooled specialization of the degree induction step. -/
+theorem rung_of_pooled_prefix {d : ℕ} (two : 2 ≤ d)
+    (previous : ∀ k, 0 < k → k ≤ (d-1)/3+1 → Rung 3 k)
+    (tables : ∀ h z, d<h → 3*h+5*d+4 ≤ 3*(3*d) → 1+d+z+h=3*d → Pooled d h z) : Rung 3 d := by
+  apply rung_of_exclusion_prefix two previous
+  intro V _ _ _ A _ size l di tri regular small y largest rich upper parts
+  rcases tables _ _ rich upper parts with ⟨w,checked⟩ | ⟨w,f,checked⟩
   · apply MaxRoot.excludes_root l di tri d regular small y largest (by omega) false w
     simpa only [MaxRoot.rootShape,MaxRoot.mark_pooled,regular] using checked
   · apply MaxRoot.excludes_root_squares l di tri d regular small y largest (by omega) false w f
