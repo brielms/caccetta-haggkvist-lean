@@ -93,8 +93,8 @@ def export_dual(eq,ub,rows,base,record,raw_cuts,seconds,path,parameters):
     raise ArithmeticError("No positive exact margin after rounding")
 
 
-def solve(n,d,h,rho,rounds,seconds,out,plain,precision):
-    eq,ub,rows = system(n,d,h,rho,4,plain,not plain,not plain,not plain)
+def solve(n,d,h,rho,rounds,seconds,out,plain,precision,underpaid=False):
+    eq,ub,rows = system(n,d,h,rho,4,plain,underpaid or not plain,not plain,not plain)
     if plain:
         keep=[(key,i) for key,i in rows[1].items() if key[1] not in ("neutral_budget","row_ceiling")]
         ub=ub[[i for _,i in keep]]
@@ -125,7 +125,7 @@ def solve(n,d,h,rho,rounds,seconds,out,plain,precision):
                 print(f"resumed {out}",flush=True)
             if result.status==2:
                 export_dual(eq,ub,rows,base,record,raw_cuts,seconds,out.with_suffix(".dual.json"),
-                            dict(n=n,d=d,h=h,rho=rho,k=4,simple=plain))
+                            dict(n=n,d=d,h=h,rho=rho,k=4,simple=plain,underpaid=underpaid or not plain))
             break
         new = []
         worst = 0.
@@ -170,5 +170,6 @@ if __name__=="__main__":
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--plain",action="store_true",help="Use only inequalities with the basic Lean replay")
     p.add_argument("--precision",type=int,default=8)
+    p.add_argument("--underpaid",action="store_true",help="Include the global lower bound on row indegrees")
     a=p.parse_args()
-    solve(a.n,a.degree,a.parents,a.returns,a.rounds,a.seconds,a.out,a.plain,a.precision)
+    solve(a.n,a.degree,a.parents,a.returns,a.rounds,a.seconds,a.out,a.plain,a.precision,a.underpaid)

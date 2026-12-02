@@ -1,5 +1,23 @@
 # Generic compromise payment
 
+## Recovering an exact row from asymptotic single-order theorems
+
+[Lean verified the asymptotic transfer](cg_AsymptoticOrders.lean) with the cutoff q free. Suppose that for each precision L and lower degree bound B there is a verified cycle theorem at one order N and degree D ≥ B with L·max(qD−N,0) ≤ D. Then the exact q-row holds at every degree. Thus an unbounded sequence of single orders with relative shortfall tending to zero suffices. A sequence satisfying the premise for the triangle row is still open.
+
+For a putative failure at degree d, set a = dq+1 and t = floor((D−d)/a). Replace each vertex by the boundary circulant of order q(t+1)+1. At precision L = 2a and D ≥ d+a(2a+4), the amplified graph fits inside the proposed order N and has minimum outdegree at least D. Adding sources fills any remaining labels and reflects every short cycle back to the original graph. The [single-block transfer](cg_AsymptoticOrders.lean) states exactly the two size and degree inequalities used here.
+
+## 2 December — a uniform indegree improvement at all top orders
+
+[Lean verified the uniform bound](cg_UpperCone.lean) with zero warnings and the standard axiom guard. Let d ≥ 13, n = 3d, and let A be a loopless digraph of outdegree d at every vertex, with no digon or directed triangle. Assume every nonempty set S of at most d vertices has a member with at most floor((|S|−1)/3) outgoing neighbours in S. Then every indegree h satisfies
+
+\[
+3001h+3997 < 4001d.
+\]
+
+The preceding packing bound was 3h+4 ≤ 4d. Writing s = 4d−3h−4 and t = h−d−3−1000s, a maximum-indegree violation forces s,t ≥ 0 and its three colour sizes are exactly (13,9,16) + s(3001,2001,4001) + t(3,2,4), in row, neutral, parent order. The kernel checked positivity at (13,9,16) and in both directions. [The free two-direction theorem](cg_ParallelRays.lean) then excludes every such shape. The finite replays for [the first direction and base](../compromise_thirteen_20261202/tri13-exact-ray-receipt.log) and [the second direction](../compromise_thirteen_20261202/tri13-wedge-receipt.log) ran on durable Colab. The [original single-ray theorem](cg_UpperRay.lean) is also verified.
+
+The bound leaves maximum indegrees closer to d. A two-direction search extending all the way to equal growth in degree and maximum indegree gave no positive exact common certificate. The weaker maximum-indegree range 1 < h/d < 4001/3001 remains the general obstruction at large degree.
+
 ## 2 December — a certificate on an infinite family of maximum-indegree cases
 
 At n = 39+9t, d = 13+3t and maximum indegree h = 16+4t, the [integer table](../compromise_thirteen_20261202/tri13-sq-ray16strict.json) has minimum base score 9,148 and minimum forward difference 9,551 across 1,429 four-label patterns. The [Colab receipt](../compromise_thirteen_20261202/tri13-sq-ray16strict.log) records both exact minima. The 57 square factors come from ordered pairs of anchors. The [slope interval](../compromise_thirteen_20261202/tri13-cone.log) gives the exact range of ratios of parent growth to degree growth allowed by this particular table.

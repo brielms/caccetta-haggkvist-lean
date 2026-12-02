@@ -7,7 +7,7 @@ from pathlib import Path
 from emit_budget_case import emit
 
 
-def emit_moment(source, folder, module):
+def emit_moment(source, folder, module, cache=False):
     cert = json.loads(source.read_text())
     assert cert["simple"] and cert["k"] == 4
     emit(source, folder, module)
@@ -29,11 +29,19 @@ def emit_moment(source, folder, module):
         lines.append(f"  | {p} => [" + ",".join(terms) + "]")
     lines += ["  | _ => []", "", "def gram : Gram := fun p => dot (factors p)",
               "", "def score := netScore shape weights gram", "", end]
+    if cache:
+        from emit_gram_cache import cache_source
+        lines.insert(-1,cache_source(cert))
     table.write_text(text.replace(end, "\n".join(lines)))
     checks = folder / f"{name}_checks.lean"
     text = checks.read_text().replace("(term shape weights)", "score")
     for key in ("checkBlock", "checkPalette", "palette_of_full", "coverOrientations"):
         text = text.replace(key, "FullFour." + key)
+    if cache:
+        text=text.replace(" score ", " cachedScore ").replace("theorem checked :", "private theorem checkedCached :")
+        final=("theorem checked : ∀ p : Fin 256, FullFour.checkPalette score (admit shape) p.val = true := by\n"
+               "  simpa only [cachedScore_eq] using checkedCached\n\n")
+        text=text.replace(end,final+end)
     checks.write_text(text)
 
 
@@ -42,7 +50,8 @@ if __name__ == "__main__":
     p.add_argument("directory", type=Path)
     p.add_argument("module")
     p.add_argument("certificates", type=Path, nargs="+")
+    p.add_argument("--cache", action="store_true",help="Verify a sparse dot-product cache before checking orientations")
     args = p.parse_args()
     args.directory.mkdir(parents=True, exist_ok=True)
     for src in args.certificates:
-        emit_moment(src, args.directory, args.module)
+        emit_moment(src, args.directory, args.module,args.cache)

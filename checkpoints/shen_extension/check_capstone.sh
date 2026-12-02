@@ -831,6 +831,28 @@ compile "checkpoints/compromise_thirteen_20261202/moment/n39_d13_h15_rpooled_che
 compile "checkpoints/compromise_thirteen_20261202/th_Triangle.lean"
 compile "checkpoints/compromise_fourteen_20261202/ft_Order.lean"
 
+compile "checkpoints/compromise_fourteen_20261202/cases/n41_d14_h15_rpooled_table.lean"
+compile "checkpoints/compromise_fourteen_20261202/cases/n41_d14_h16_rpooled_table.lean"
+compile "checkpoints/compromise_fourteen_20261202/cases/n42_d14_h15_rpooled_table.lean"
+compile "checkpoints/compromise_fourteen_20261202/cases/n42_d14_h16_rpooled_table.lean"
+compile "checkpoints/compromise_fourteen_20261202/cases/n42_d14_h17_rpooled_table.lean"
+compile "checkpoints/compromise_generic_20261201/cg_AsymptoticOrders.lean"
+compile "checkpoints/compromise_generic_20261201/rays/n39_d13_h16_rpooled_table.lean"
+compile "checkpoints/compromise_fourteen_20261202/cases/n41_d14_h15_rpooled_checks.lean"
+compile "checkpoints/compromise_fourteen_20261202/cases/n41_d14_h16_rpooled_checks.lean"
+compile "checkpoints/compromise_fourteen_20261202/cases/n42_d14_h15_rpooled_checks.lean"
+compile "checkpoints/compromise_fourteen_20261202/cases/n42_d14_h16_rpooled_checks.lean"
+compile "checkpoints/compromise_fourteen_20261202/cases/n42_d14_h17_rpooled_checks.lean"
+compile "checkpoints/compromise_generic_20261201/rays/n39_d13_h16_rpooled_checks.lean"
+compile "checkpoints/compromise_generic_20261201/rays/n39_d13_h16_rpooled_gram.lean"
+compile "checkpoints/compromise_generic_20261201/rays/n39_d13_h16_rpooled_slope.lean"
+compile "checkpoints/compromise_fourteen_20261202/ft_Order41.lean"
+compile "checkpoints/compromise_generic_20261201/cg_UpperRay.lean"
+compile "checkpoints/compromise_generic_20261201/rays/n39_d13_h16_rpooled_direction_3001_2001_4001.lean"
+compile "checkpoints/compromise_fourteen_20261202/ft_Triangle.lean"
+compile "checkpoints/compromise_generic_20261201/cg_UpperCone.lean"
+compile "checkpoints/compromise_fifteen_20261202/ff_Order.lean"
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 
