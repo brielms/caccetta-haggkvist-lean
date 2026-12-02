@@ -163,6 +163,12 @@ private theorem mixed_failure_cost {D : CH.Digraph} {V : Finset ℕ} {u q r k d 
   let U := puncture D V u k
   let N := bfs D V u (k + 1)
   let T := bfs D V u (k + 2)
+  change N.card ≤ 2 * q at nq
+  change h ≤ N.card at hsize
+  change N.card + d ≤ r + h at width
+  change 1 ≤ e ∨ N.card ≤ q at safe
+  change T.card + e < d at short
+  change q * d < U.card + h + h * (d - (e + 1)) + (N.card - q)
   have uv : U ⊆ V := puncture_sub_V hu
   have nv : N ⊆ V := bfs_sub hu _
   have un : Disjoint U N := by
@@ -248,7 +254,6 @@ then `t_eff * (r - d) + a * d ≤ (puncture F U z0 a).card`. -/
 theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_eff : ℕ}
     (free : QFree F U q) (hz0 : z0 ∈ U)
     (degD : ∀ x ∈ U, d ≤ (outN F U x).card)
-    (degR0 : 1 ≤ t_eff → r ≤ (outN F U z0).card)
     (degR : ∀ x ∈ puncture F U z0 (t_eff - 1), r ≤ (outN F U x).card)
     (pref : ∀ s ≤ t_eff, r * s ≤ (puncture F U z0 s).card)
     (d2 : 2 ≤ d) (dr : d ≤ r) (rq : r ≤ q) (win : 2 * d - 5 ≤ q)
@@ -301,18 +306,11 @@ theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_e
       by_cases hteq1 : t_eff = 1
       · -- t_eff = 1, j = 2
         subst hteq1
-        have hN1 : bfs F U z0 1 = outN F U z0 := by
-          rw [bfs_pos one_ne_zero]
-          ext x; simp only [mem_outN, mem_filter]
-          constructor
-          · rintro ⟨⟨hxU, h1, h2⟩⟩; exact ⟨hxU, h1⟩
-          · rintro ⟨hxU, h1⟩
-            exact ⟨hxU, h1, fun h => by
-              subst h; exact free z0 1 le_rfl (by omega) (.step hz0 h1 (.refl z0))⟩
-        have hrN : r ≤ (bfs F U z0 1).card := by rw [hN1]; exact degR0 le_rfl
         have hnext := LeanCH.BR.ExtFloorDepth.next_card (D := F) (V := U) (u := z0) (k := 1)
         have hp1 : (puncture F U z0 1).card = (bfs F U z0 1).card := by
           rw [puncture_card]; simp
+        have hrN : r ≤ (bfs F U z0 1).card := by
+          have := pref 1 le_rfl; omega
         by_contra hlt
         let e0 := (bfs F U z0 1).card - r
         have he0_eq : (bfs F U z0 1).card = r + e0 := by omega
@@ -411,6 +409,7 @@ theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_e
                 = (h0 + p) * (a' + 1) + e0 * e0 := by ring
               _ = (d + e0) * (a' + 1) + e0 * e0 := by rw [hhp]
               _ = d * d := by conv_lhs => rw [ha']; conv_rhs => rw [ha']; ring
+          have hcard : (puncture F U z0 k0).card = k0 * r + p := by dsimp only [p]; omega
           have hbound : (puncture F U z0 k0).card + h0 + h0 * (d - (e0 + 1)) +
               ((bfs F U z0 t_eff).card - q) ≤ k0 * r + d * d := by
             by_cases hNq : (bfs F U z0 t_eff).card ≤ q
@@ -504,6 +503,7 @@ theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_e
             = (hs + p) * (a' + 1) + es * es := by ring
           _ = (d + es) * (a' + 1) + es * es := by rw [hhp]
           _ = d * d := by conv_lhs => rw [ha']; conv_rhs => rw [ha']; ring
+      have hcard : (puncture F U z0 s).card = P0 + s * d + p := by dsimp only [p]; omega
       have hbound : (puncture F U z0 s).card + hs + hs * (d - (es + 1)) +
           ((bfs F U z0 (s + 1)).card - q) ≤ P0 + s * d + d * d := by
         by_cases hNq : (bfs F U z0 (s + 1)).card ≤ q
@@ -591,10 +591,6 @@ theorem pair_column_cap_boost {D : CH.Digraph} {V Pred : Finset ℕ} {u q r k h 
     have h2 := card_le_card hsub
     rw [card_image_of_injective _ hinj] at h2
     omega
-  have degR0 : 1 ≤ t_eff → r ≤ (outN F Uc (eMap z)).card := by
-    intro ht1
-    refine hdeg_proj (eMap z) (hmem z (uw zu)) ?_
-    rw [hp0]; exact puncture_mono_radius (by omega : j ≤ k - 1) zjP
   have degR : ∀ x ∈ puncture F Uc (eMap z) (t_eff - 1), r ≤ (outN F Uc x).card := by
     intro x hx
     have hxUc : x ∈ Uc := puncture_sub_V (hmem z (uw zu)) hx
@@ -621,7 +617,7 @@ theorem pair_column_cap_boost {D : CH.Digraph} {V Pred : Finset ℕ} {u q r k h 
         ball_card_bfs (hmem z (uw zu)), ← puncture_card, ← puncture_card] at hc
     have hlow := low z (bfs_sub hu j zj) s (by omega)
     omega
-  have hgrowth := boosted_puncture_floor hf (hmem z (uw zu)) degUc degR0 degR pref
+  have hgrowth := boosted_puncture_floor hf (hmem z (uw zu)) degUc degR pref
     d2 dr rq win hta (by omega) hreach
   have hincoming : (insert z Pred).image eMap ⊆ inBall F Uc (eMap z) k := by
     intro v hv
@@ -708,7 +704,7 @@ theorem excess_coefficient_boost (H : ℤ) {r d : ℕ} (dr : d ≤ r) (tcap k i 
   have hdiff :
       (H + ((min (k - (i + 1)) tcap : ℕ) : ℤ) * ((r : ℤ) - d) - (r : ℤ) * ((k : ℤ) - (i + 1 : ℕ))) -
       (H + ((min (k - i) tcap : ℕ) : ℤ) * ((r : ℤ) - d) - (r : ℤ) * ((k : ℤ) - i)) ≤ r := by
-    have hmin_le : min (k - (i + 1)) tcap ≤ min (k - i) tcap := Nat.min_le_min_right tcap (by omega)
+    have hmin_le : min (k - (i + 1)) tcap ≤ min (k - i) tcap := by omega
     have hmul : (((min (k - (i + 1)) tcap : ℕ) : ℤ) - ((min (k - i) tcap : ℕ) : ℤ)) * ((r : ℤ) - d) ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg (by omega) (by omega)
     rw [Nat.cast_succ]
@@ -955,16 +951,17 @@ theorem last_layers_boost (H : ℤ) {r d R tcap k t m1 : ℕ}
     ring
   have htm : ((t - m1 : ℕ) : ℤ) + (m1 : ℤ) = (t : ℤ) := by
     push_cast [Nat.cast_sub hm1t]; ring
+  have hHsplit : 2 * (m1 : ℤ) * H + 2 * ((t - m1 : ℕ) : ℤ) * (H - (d : ℤ) * ((m1 - 1 : ℕ) : ℤ)) =
+      2 * (t : ℤ) * H - 2 * ((t - m1 : ℕ) : ℤ) * ((d : ℤ) * ((m1 - 1 : ℕ) : ℤ)) := by
+    rw [← htm]; ring
   linarith
 
 /-- Boosted `level_margin`: certifies `(k, e, N, x)` simultaneously for ALL `r ≤ R` and ALL `(e, N, x)`
 from two pure-`ℕ` inequalities. -/
 theorem level_margin_boost {q r k e N x R d t z tcap : ℕ}
-    (rq : r ≤ q) (rR : r ≤ R) (r1 : 1 ≤ r) (d2 : 2 ≤ d) (dr : d ≤ r) (dk : d ≤ k + 2)
-    (kq : k + 2 ≤ q) (da : d < q - k)
+    (rq : r ≤ q) (rR : r ≤ R) (r1 : 1 ≤ r) (d2 : 2 ≤ d) (dr : d ≤ r)
+    (da : d < q - k)
     (tk : t ≤ k) (zk : z ≤ k) (t1 : 1 ≤ t) (z1 : 1 ≤ z)
-    (htcap_a : tcap + 1 ≤ q - k)
-    (htcap_R : tcap * (R - d) ≤ d * (k + 2 - d))
     (np : 0 < N) (nr : N ≤ r + e) (er : e < r) (endEq : (x : ℤ) + ((N : ℤ) - r) = e)
     (hB2 : 2 * R ≤ d * (q - k - d))
     (hC0 : d + R ≤ d * (q - k))
@@ -984,11 +981,11 @@ theorem level_margin_boost {q r k e N x R d t z tcap : ℕ}
   let S := ∑ i ∈ range k, f (i + 1)
   have casesH : B + (e : ℤ) ^ 2 ≤ H ∨ C ≤ H := height_cases rq rR le_rfl d2 np nr er
   have hB_eq : ((d * (a - d) : ℕ) : ℤ) = B := by
-    dsimp only [B]; push_cast [Nat.cast_sub (by omega : d ≤ a)]; rfl
+    dsimp only [B, a]; push_cast [Nat.cast_sub (by omega : d ≤ q - k)]; rfl
   have hC_eq : ((d * a - d - R : ℕ) : ℤ) = C := by
-    dsimp only [C]
-    have h1 : d ≤ d * a := by omega
-    have h2 : R ≤ d * a - d := by omega
+    dsimp only [C, a]
+    have h1 : d ≤ d * (q - k) := by omega
+    have h2 : R ≤ d * (q - k) - d := by omega
     push_cast [Nat.cast_sub h2, Nat.cast_sub h1]; ring
   have hB_ge : 2 * (R : ℤ) ≤ B := by rw [← hB_eq]; exact_mod_cast hB2
   have hC_ge : 2 * (R : ℤ) ≤ C := by rw [← hC_eq]; exact_mod_cast hC2
@@ -1006,13 +1003,13 @@ theorem level_margin_boost {q r k e N x R d t z tcap : ℕ}
     rcases casesH with low | big
     · let m1 := min t (tcap + 1)
       have hm1 : 1 ≤ m1 := Nat.le_min.mpr ⟨t1, by omega⟩
-      have layers := last_layers_boost H dr rR hm1 (Nat.min_le_left _ _) tk (by dsimp only [m1]; omega)
+      have layers : 2 * (t : ℤ) * H - (twoPiecePenalty d R t m1 : ℤ) ≤ 2 * S :=
+        last_layers_boost (tcap := tcap) H dr rR hm1 (Nat.min_le_left _ _) tk (by dsimp only [m1]; omega)
       have hp1Z : (t : ℤ) * (twoPiecePenalty d R t m1 : ℤ) + 2 * (t : ℤ) * k * ((R : ℤ) - 1) + 2 * (k : ℤ) ^ 2 <
           2 * (t : ℤ) ^ 2 * B := by
-        rw [← hB_eq]
-        have : (t * twoPiecePenalty d R t m1 + 2 * t * k * (R - 1) + 2 * k * k : ℤ) <
-            (2 * t * t * (d * (a - d)) : ℤ) := by exact_mod_cast hp1
-        push_cast [Nat.cast_sub (by omega : 1 ≤ R)] at this
+        have hcast : ((t * twoPiecePenalty d R t m1 + 2 * t * k * (R - 1) + 2 * k * k : ℕ) : ℤ) <
+            ((2 * t * t * (d * (a - d)) : ℕ) : ℤ) := Nat.cast_lt.mpr hp1
+        push_cast [Nat.cast_sub (by omega : 1 ≤ R), hB_eq] at hcast
         linarith
       have debt := mul_le_mul_of_nonneg_left fB (show 0 ≤ 2 * (t : ℤ) by omega)
       have area := mul_le_mul_of_nonneg_left layers (Int.natCast_nonneg t)
@@ -1020,12 +1017,12 @@ theorem level_margin_boost {q r k e N x R d t z tcap : ℕ}
       linarith only [debt, area, up, hp1Z, sq_nonneg ((t : ℤ) * e - k)]
     · let m1 := min z (tcap + 1)
       have hm1 : 1 ≤ m1 := Nat.le_min.mpr ⟨z1, by omega⟩
-      have layers := last_layers_boost H dr rR hm1 (Nat.min_le_left _ _) zk (by dsimp only [m1]; omega)
+      have layers : 2 * (z : ℤ) * H - (twoPiecePenalty d R z m1 : ℤ) ≤ 2 * S :=
+        last_layers_boost (tcap := tcap) H dr rR hm1 (Nat.min_le_left _ _) zk (by dsimp only [m1]; omega)
       have hp2Z : (twoPiecePenalty d R z m1 : ℤ) + 2 * (k : ℤ) * (3 * (R : ℤ) - 3) < 2 * (z : ℤ) * C := by
-        rw [← hC_eq]
-        have : (twoPiecePenalty d R z m1 + 2 * k * (3 * R - 3) : ℤ) < (2 * z * (d * a - d - R) : ℤ) := by
-          exact_mod_cast hp2
-        push_cast [Nat.cast_sub (by omega : 3 ≤ 3 * R)] at this
+        have hcast : ((twoPiecePenalty d R z m1 + 2 * k * (3 * R - 3) : ℕ) : ℤ) <
+            ((2 * z * (d * a - d - R) : ℕ) : ℤ) := Nat.cast_lt.mpr hp2
+        push_cast [Nat.cast_sub (by omega : 3 ≤ 3 * R), hC_eq] at hcast
         linarith
       have up := mul_le_mul_of_nonneg_left big (show 0 ≤ 2 * (z : ℤ) by omega)
       have ecap := mul_le_mul_of_nonneg_left (show (R : ℤ) - 1 + 2 * e ≤ 3 * (R : ℤ) - 3 by omega)
@@ -1180,9 +1177,60 @@ private theorem boost_certificates_232 :
     (List.range 232).all (fun q => checkCutoff q (degreeCapBoost q)) = true := by
   decide +kernel
 
+private theorem checkDTZ_sound {q r R k d t z : ℕ} (rq : r ≤ q) (rR : r ≤ R)
+    (hno : ¬ (r ≤ 3 ∨ q ≤ 6 ∨ 2 * r - 2 ≤ q)) (half : k + 2 ≤ q - q / 2)
+    (hok : checkDTZ q R k d t z = true) :
+    ∀ e N : ℕ, ∀ x : ℤ, e < r → 0 < N → 0 ≤ x → x + ((N : ℤ) - r) = e →
+      ∃ d' tcap : ℕ, 2 ≤ d' ∧ d' ≤ r ∧ 2 * d' - 5 ≤ q ∧ d' ≤ k + 2 ∧
+        tcap + 1 ≤ q - k ∧ tcap * (r - d') + (q - k - 2) * d' + d' * d' ≤ q * d' ∧
+        let f := rampBoost (height q r k e N d') r d' tcap k
+        (r : ℤ) * k * ((r : ℤ) - 1) + 2 * r * k * e + x ^ 2 - x + 2 * ((N : ℤ) - r) * x <
+          (r : ℤ) * (∑ i ∈ range k, f (i + 1)) + x * f k := by
+  unfold checkDTZ at hok
+  dsimp only at hok
+  split_ifs at hok with hc1 hc2
+  · obtain ⟨hd2, hdq, hwin, hdk, hda, ht1, htk, hz1, hzk⟩ := hc1
+    obtain ⟨hB2, hC0, hC2⟩ := hc2
+    obtain ⟨hp1b, hp2b⟩ := Bool.and_eq_true_iff.mp hok
+    have hp1 := of_decide_eq_true hp1b
+    have hp2 := of_decide_eq_true hp2b
+    let a := q - k
+    let head := d * (k + 2 - d)
+    let tcap := if R ≤ d then min (k - 1) (a - 1) else min (k - 1) (min (a - 1) (head / (R - d)))
+    have dr : d ≤ r := by omega
+    have htcap_a : tcap + 1 ≤ q - k := by
+      dsimp only [tcap, a]; split_ifs <;> omega
+    have htcap_R : tcap * (R - d) ≤ d * (k + 2 - d) := by
+      dsimp only [tcap, head]
+      split_ifs with hRd
+      · have : R - d = 0 := by omega
+        rw [this, mul_zero]; exact Nat.zero_le _
+      · have hle : min (k - 1) (min (a - 1) (d * (k + 2 - d) / (R - d))) ≤ d * (k + 2 - d) / (R - d) :=
+          (Nat.min_le_right _ _).trans (Nat.min_le_right _ _)
+        exact (Nat.mul_le_mul_right (R - d) hle).trans (Nat.div_mul_le_self _ _)
+    have htcap_reach : tcap * (r - d) + (q - k - 2) * d + d * d ≤ q * d := by
+      have h1' : tcap * (r - d) ≤ tcap * (R - d) := Nat.mul_le_mul_left tcap (by omega)
+      have h2' : d * (k + 2 - d) + (q - k - 2) * d + d * d = q * d := by
+        have : (k + 2 - d) + (q - k - 2) + d = q := by omega
+        calc d * (k + 2 - d) + (q - k - 2) * d + d * d
+            = d * ((k + 2 - d) + (q - k - 2) + d) := by ring
+          _ = d * q := by rw [this]
+          _ = q * d := by ring
+      omega
+    intro e N x er np hx0 hend
+    have hxN : (x.toNat : ℤ) = x := by omega
+    have hNr : N ≤ r + e := by omega
+    have hmargin := level_margin_boost (q := q) (r := r) (k := k) (e := e) (N := N) (x := x.toNat)
+      (R := R) (d := d) (t := t) (z := z) (tcap := tcap)
+      rq rR (by omega) hd2 dr hda htk hzk ht1 hz1
+      np hNr er (by rw [hxN]; exact hend) hB2 hC0 hC2 hp1 hp2
+    refine ⟨d, tcap, hd2, dr, hwin, hdk, htcap_a, htcap_reach, ?_⟩
+    simpa only [hxN] using hmargin
+  · simp at hok
+  · simp at hok
+
 private theorem checkLevel_sound {q r R k : ℕ} (rq : r ≤ q) (rR : r ≤ R)
-    (h16 : 16 ≤ q) (hno : ¬ (r ≤ 3 ∨ q ≤ 6 ∨ 2 * r - 2 ≤ q))
-    (half : k + 2 ≤ q - q / 2)
+    (hno : ¬ (r ≤ 3 ∨ q ≤ 6 ∨ 2 * r - 2 ≤ q)) (half : k + 2 ≤ q - q / 2)
     (hok : checkLevel q R k = true) :
     ∀ e N : ℕ, ∀ x : ℤ, e < r → 0 < N → 0 ≤ x → x + ((N : ℤ) - r) = e →
       ∃ d tcap : ℕ, 2 ≤ d ∧ d ≤ r ∧ 2 * d - 5 ≤ q ∧ d ≤ k + 2 ∧
@@ -1195,51 +1243,11 @@ private theorem checkLevel_sound {q r R k : ℕ} (rq : r ≤ q) (rR : r ≤ R)
   rw [List.any_eq_true] at hok
   obtain ⟨d, _, hd_ok⟩ := hok
   split_ifs at hd_ok with h1 h2
-  rw [List.any_eq_true] at hd_ok
-  obtain ⟨t, _, hdtz⟩ := hd_ok
-  unfold checkDTZ at hdtz
-  dsimp only at hdtz
-  split_ifs at hdtz with hc1 hc2
-  obtain ⟨hp1b, hp2b⟩ := Bool.and_eq_true_iff.mp hdtz
-  have hp1 := of_decide_eq_true hp1b
-  have hp2 := of_decide_eq_true hp2b
-  let a := q - k
-  let C := d * a - d - R
-  let head := d * (k + 2 - d)
-  let tcap := if R ≤ d then min (k - 1) (a - 1) else min (k - 1) (min (a - 1) (head / (R - d)))
-  let z0 := if C ≤ d * tcap then C / d + 1 else (C + tcap * (R - d)) / R + 1
-  let z := min k (max 1 z0)
-  have dr : d ≤ r := by omega
-  have htcap_a : tcap + 1 ≤ q - k := by
-    dsimp only [tcap, a]; split_ifs <;> omega
-  have htcap_R : tcap * (R - d) ≤ d * (k + 2 - d) := by
-    dsimp only [tcap, head]
-    split_ifs with hRd
-    · have : R - d = 0 := by omega
-      rw [this, mul_zero]; exact Nat.zero_le _
-    · have hle : min (k - 1) (min (a - 1) (d * (k + 2 - d) / (R - d))) ≤ d * (k + 2 - d) / (R - d) :=
-        (Nat.min_le_right _ _).trans (Nat.min_le_right _ _)
-      exact (Nat.mul_le_mul_right (R - d) hle).trans (Nat.div_mul_le_self _ _)
-  have htcap_reach : tcap * (r - d) + (q - k - 2) * d + d * d ≤ q * d := by
-    have h1' : tcap * (r - d) ≤ tcap * (R - d) := Nat.mul_le_mul_left tcap (by omega)
-    have h2' : d * (k + 2 - d) + (q - k - 2) * d + d * d = q * d := by
-      have : (k + 2 - d) + (q - k - 2) + d = q := by omega
-      calc d * (k + 2 - d) + (q - k - 2) * d + d * d
-          = d * ((k + 2 - d) + (q - k - 2) + d) := by ring
-        _ = d * q := by rw [this]
-        _ = q * d := by ring
-    omega
-  intro e N x er np hx0 hend
-  have hxN : (x.toNat : ℤ) = x := by omega
-  have hNr : N ≤ r + e := by omega
-  have hmargin := level_margin_boost (q := q) (r := r) (k := k) (e := e) (N := N) (x := x.toNat)
-    (R := R) (d := d) (t := t) (z := z) (tcap := tcap)
-    rq rR (by omega) hc1.1 dr hc1.2.2.2.1 (by omega) hc1.2.2.2.2.1
-    hc1.2.2.2.2.2.2.1 hc1.2.2.2.2.2.2.2.2 hc1.2.2.2.2.2.1 hc1.2.2.2.2.2.2.2.1
-    htcap_a htcap_R np hNr er (by rw [hxN]; exact hend)
-    hc2.1 hc2.2.1 hc2.2.2 hp1 hp2
-  refine ⟨d, tcap, hc1.1, dr, hc1.2.2.1, hc1.2.2.2.1, htcap_a, htcap_reach, ?_⟩
-  simpa only [hxN] using hmargin
+  · rw [List.any_eq_true] at hd_ok
+    obtain ⟨t, _, hdtz⟩ := hd_ok
+    exact checkDTZ_sound rq rR hno half hdtz
+  · simp at hd_ok
+  · simp at hd_ok
 
 private theorem no_high_boost {q r k : ℕ} (deep : K q r < k + 2) (half : k + 2 ≤ q - q / 2) :
     ¬ (r ≤ 3 ∨ q ≤ 6 ∨ 2 * r - 2 ≤ q) := by
@@ -1285,7 +1293,8 @@ theorem pair_cut_boost_of_checkCutoff {q r R : ℕ} (rq : r ≤ q) (rR : r ≤ R
       List.mem_range.mpr (by omega)
     have hk_ok := hok (k - firstDepth q R) hk_in
     rw [show firstDepth q R + (k - firstDepth q R) = k by omega] at hk_ok
-    exact checkLevel_sound rq rR h16 core half hk_ok e N x er np hx0 hend
+    exact checkLevel_sound rq rR core half hk_ok e N x er np hx0 hend
+  · simp at hok
 
 /-- Main CH theorem for every `(q, r)` with `r ≤ q` and either `232 ≤ q` or `r ≤ degreeCapBoost q`. -/
 theorem ch_of_degreeCapBoost {q r : ℕ} (rq : r ≤ q) (rc : 232 ≤ q ∨ r ≤ degreeCapBoost q) :
@@ -1311,9 +1320,9 @@ theorem ch_cubic_89 {q r : ℕ} (rq : r ≤ q) (cube : 89 * r ^ 2 < q ^ 3) : CHd
   right
   apply le_trans (b := cubeDegree89 q) _ (le_max_left _ _)
   apply le_min rq
-  apply Nat.le_sqrt'.mpr
+  apply Nat.le_sqrt.mpr
   apply (Nat.le_div_iff_mul_le (by decide : 0 < 89)).mpr
-  rw [Nat.mul_comm]
+  rw [Nat.mul_comm, ← sq]
   omega
 
 /-- **Degree at least 90 (slashing `232 → 90`):**
