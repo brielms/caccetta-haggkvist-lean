@@ -4,13 +4,13 @@ import checkpoints.compromise_generic_20261201.cg_InductiveRungs
 namespace LeanCH.BR.MaximumExclusion
 open Finset BRq2 BypassRepair CH.CompromiseGeneric CH.CompromiseSeven
 
-/-- Lower rungs supply the induced-set test for every orientation on every
-finite label type, including orientations produced by changing outgoing rows. -/
-theorem universal_small {V : Type*} [Fintype V] [DecidableEq V] (A : V → V → Prop) [DecidableRel A]
-    (di : ∀ u v, A u v → ¬A v u) (tri : ∀ u v w, A u v → A v w → ¬A w u) {k : ℕ}
-    (lower : ∀ t, 0<t → t≤(k-1)/3+1 → NoHost 3 t) : SmallUpTo A k := by
+/-- One lower rung suffices to find a light row in an induced set of
+the appropriate size on an arbitrary finite vertex type. -/
+theorem light_on_induced {V : Type*} [Fintype V] [DecidableEq V] (A : V → V → Prop) [DecidableRel A]
+    (di : ∀ u v, A u v → ¬A v u) (tri : ∀ u v w, A u v → A v w → ¬A w u) {d : ℕ}
+    (lower : NoHost 3 d) (S : Finset V) (nonempty : S.Nonempty) (width : S.card≤3*d) :
+    ∃ u∈S, (outN A u∩S).card<d := by
   classical
-  intro S nonempty width
   by_contra! large
   obtain ⟨a,ha⟩ := nonempty
   let e := Fintype.equivFin V
@@ -31,9 +31,8 @@ theorem universal_small {V : Type*} [Fintype V] [DecidableEq V] (A : V → V →
         cases rest with | step _ e2 next =>
           cases next with | step _ e3 last =>
             cases last; exact tri _ _ _ (of_decide_eq_true e1) (of_decide_eq_true e2) (of_decide_eq_true e3)
-  have room : 0<S.card := card_pos.mpr ⟨a,ha⟩
   have size : U.card=S.card := card_image_of_injective _ inj
-  apply lower ((S.card-1)/3+1) (by omega) (by omega) D U
+  apply lower D U
     ⟨label a,mem_image.mpr ⟨a,ha,rfl⟩⟩ (by omega) free
   intro i hi
   obtain ⟨v,hv,rfl⟩ := mem_image.mp hi
@@ -46,6 +45,17 @@ theorem universal_small {V : Type*} [Fintype V] [DecidableEq V] (A : V → V →
   rw [card_image_of_injective _ inj] at le
   have := large v hv
   omega
+
+/-- Lower rungs supply the induced-set test for every orientation on every
+finite label type, including orientations produced by changing outgoing rows. -/
+theorem universal_small {V : Type*} [Fintype V] [DecidableEq V] (A : V → V → Prop) [DecidableRel A]
+    (di : ∀ u v, A u v → ¬A v u) (tri : ∀ u v w, A u v → A v w → ¬A w u) {k : ℕ}
+    (lower : ∀ t, 0<t → t≤(k-1)/3+1 → NoHost 3 t) : SmallUpTo A k := by
+  intro S nonempty width
+  have live := card_pos.mpr nonempty
+  obtain ⟨u,hu,light⟩ := light_on_induced A di tri (lower ((S.card-1)/3+1) (by omega) (by omega))
+    S nonempty (by omega)
+  exact ⟨u,hu,by omega⟩
 
 theorem second_bound_of_prefix {V : Type*} [Fintype V] [DecidableEq V] {A : V → V → Prop}
     [DecidableRel A] {d : ℕ} (g : RowReplacement.Regular A d) (two : 2≤d) (room : Fintype.card V≤3*d)

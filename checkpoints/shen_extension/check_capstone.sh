@@ -3313,6 +3313,19 @@ compile "checkpoints/compromise_seventeen_20261202/sv_Cover.lean"
 compile "checkpoints/compromise_seventeen_20261202/sv_Triangle.lean"
 compile "checkpoints/compromise_eighteen_20261202/et_Order.lean"
 
+compile "checkpoints/compromise_generic_20261201/cg_DeletionWitness.lean"
+compile "checkpoints/triangle_arbitrary_20261202/cofinal/LexPower.lean"
+compile "checkpoints/triangle_arbitrary_20261202/cofinal/WeightedGrid.lean"
+compile "checkpoints/triangle_arbitrary_20261202/cofinal/RegularQuotients.lean"
+compile "checkpoints/triangle_arbitrary_20261202/cofinal/Seventeen.lean"
+compile "checkpoints/triangle_arbitrary_20261202/cofinal/RationalEquivalence.lean"
+compile "checkpoints/triangle_arbitrary_20261202/payment/ThreeSupport.lean"
+compile "checkpoints/triangle_arbitrary_20261202/payment/SupportClosure.lean"
+compile "checkpoints/triangle_arbitrary_20261202/payment/PortCapacity.lean"
+compile "checkpoints/triangle_arbitrary_20261202/extremal/BundleSwitch.lean"
+compile "checkpoints/triangle_arbitrary_20261202/extremal/RankSaturation.lean"
+compile "checkpoints/triangle_arbitrary_20261202/deletion/ParentCover.lean"
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 
