@@ -758,11 +758,14 @@ compile "checkpoints/compromise_generic_20261201/cg_CyclicPotential.lean"
 # Plan A strip kernel (graded ball laws, ABCZ harmonic potential, blow-up transfer)
 # and core-surplus boosted pair-count frontiers (V1: r >= 80, q >= r + 10; V2: r >= 43, q >= r + 2, 37 open cells).
 lake build LeanCH.BR.BRq3Base LeanCH.BR.BRWideFirstFunnel LeanCH.BR.BR66Cycle
-kernel_files=(
-  checkpoints/kernel_20261201/kn_GradedKernelBase.lean
-  checkpoints/kernel_20261201/PublicGradedKernel.lean
-  checkpoints/kernel_20261201/kn_PairBoost.lean
-  checkpoints/kernel_20261201/v2certs/Defs.lean
+for src in \
+  checkpoints/kernel_20261201/kn_GradedKernelBase.lean \
+  checkpoints/kernel_20261201/PublicGradedKernel.lean \
+  checkpoints/kernel_20261201/kn_PairBoost.lean \
+  checkpoints/kernel_20261201/v2certs/Defs.lean; do
+  compile "$src"
+done
+v2_shards=(
   checkpoints/kernel_20261201/v2certs/Exc01.lean
   checkpoints/kernel_20261201/v2certs/Exc02.lean
   checkpoints/kernel_20261201/v2certs/Exc03.lean
@@ -796,11 +799,23 @@ kernel_files=(
   checkpoints/kernel_20261201/v2certs/Direct27.lean
   checkpoints/kernel_20261201/v2certs/Direct28.lean
   checkpoints/kernel_20261201/v2certs/Direct29.lean
-  checkpoints/kernel_20261201/kn_PairBoostV2Certs.lean
-  checkpoints/kernel_20261201/kn_PairBoostV2.lean
-  checkpoints/kernel_20261201/PublicPairBoost.lean
 )
-for src in "${kernel_files[@]}"; do
+for ((i = 0; i < ${#v2_shards[@]}; i += 2)); do
+  compile "${v2_shards[i]}" &
+  p1=$!
+  if (( i + 1 < ${#v2_shards[@]} )); then
+    compile "${v2_shards[i+1]}" &
+    p2=$!
+    wait "$p1"
+    wait "$p2"
+  else
+    wait "$p1"
+  fi
+done
+for src in \
+  checkpoints/kernel_20261201/kn_PairBoostV2Certs.lean \
+  checkpoints/kernel_20261201/kn_PairBoostV2.lean \
+  checkpoints/kernel_20261201/PublicPairBoost.lean; do
   compile "$src"
 done
 
