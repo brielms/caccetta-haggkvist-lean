@@ -1,0 +1,12 @@
+source=tri16-split-14.dual.json n=54 d=18 h=19 returns=16 samples=1429 minimum=1969462695
+source=tri16-split-14.dual.json n=72 d=24 h=25 returns=22 samples=1429 minimum=-22122148995
+source=tri16-split-14.dual.json n=144 d=48 h=49 returns=46 samples=1429 minimum=-118488595755
+source=tri16-split-13.dual.json n=54 d=18 h=19 returns=15 samples=3003 minimum=448985119
+source=tri16-split-13.dual.json n=72 d=24 h=25 returns=21 samples=3003 minimum=-28204059287
+source=tri16-split-13.dual.json n=144 d=48 h=49 returns=45 samples=3003 minimum=-142816236911
+source=tri16-split-12.dual.json n=54 d=18 h=19 returns=14 samples=3872 minimum=-2683010620
+source=tri16-split-12.dual.json n=72 d=24 h=25 returns=20 samples=3872 minimum=-40732042498
+source=tri16-split-12.dual.json n=144 d=48 h=49 returns=44 samples=3872 minimum=-199997729006
+source=tri16-split-11.dual.json n=54 d=18 h=19 returns=13 samples=4122 minimum=-6124612176
+source=tri16-split-11.dual.json n=72 d=24 h=25 returns=19 samples=4122 minimum=-54498448830
+source=tri16-split-11.dual.json n=144 d=48 h=49 returns=43 samples=4122 minimum=-247993795446

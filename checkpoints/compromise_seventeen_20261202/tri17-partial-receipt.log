@@ -1,0 +1,5 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+high-20 exit=0 diagnostics=0 source=tri17-high-20.dual.json
+high-21 exit=0 diagnostics=0 source=tri17-high-21.dual.json
+pos-14 exit=0 diagnostics=0 source=tri17-pos-14.dual.json
+pos-15 exit=0 diagnostics=0 source=tri17-pos-15.dual.json

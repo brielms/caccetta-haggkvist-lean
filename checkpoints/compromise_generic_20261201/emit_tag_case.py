@@ -5,7 +5,7 @@ from collections import defaultdict
 from itertools import combinations_with_replacement
 from pathlib import Path
 from emit_budget_case import lookup_tree
-from emit_gram_cache import fin_cases
+from emit_gram_cache import emit_blocks, fin_cases
 
 
 def triple_key(flag):
@@ -62,34 +62,7 @@ def emit(source,folder,module):
     lines.append("def weights (code : Nat) : Weights := "+expr)
     generic="checkpoints.compromise_generic_20261201.cg_TagChecks"
     write("weights",[generic],lines)
-    families=defaultdict(list)
-    for (a,b,m),vec,k in cert["squares"]:
-        assert k>=0 and len(vec)==54
-        families[(6*a+b)*3+m].append((k,vec))
-    for p,fs in sorted(families.items()):
-        active=[i for i in range(54) if any(w[i] for _,w in fs)]
-        K=len(active)+1
-        idx=lookup_tree([(i,f"⟨{j},by decide⟩") for j,i in enumerate(active,1)])
-        gram=[[sum(k*w[i]*w[j] for k,w in fs) for j in active] for i in active]
-        dat=[f"def idx (code : Nat) : Fin {K} := {idx}"]
-        for i,row in enumerate(gram,1):
-            es=[(j,f"({val}:Int)") for j,val in enumerate(row,1) if val]
-            dat.append(f"private def g{i} (code : Nat) : Int := "+lookup_tree(es))
-        dat += ["def table (x y : Nat) : Int := match x with",
-                *[f"  | {i} => g{i} y" for i in range(1,K)],"  | _ => 0",
-                "def value (x y : Nat) := table (idx x).val (idx y).val"]
-        write(f"g{p}",[generic],dat,f".G{p}")
-        proof=[]
-        for j,(_,w) in enumerate(fs):
-            es=[(t,f"({w[i]}:Int)") for t,i in enumerate(active,1) if w[i]]
-            proof.append(f"private def f{j} (code : Nat) : Int := "+lookup_tree(es))
-        proof+=["def factors : Factors := ["+",".join(f"({k},f{j})" for j,(k,_) in enumerate(fs))+"]"]
-        for x in range(K):
-            proof.append(f"private theorem row{x} : ∀ y : Fin {K}, table {x} y.val = dot factors {x} y.val := by decide +kernel")
-        proof+=fin_cases(K,lambda i:f"row{i}",f"private theorem rows : ∀ x y : Fin {K}, table x.val y.val=dot factors x.val y.val")
-        proof+=["theorem exactValue (x y : Nat) : value x y = dot factors (idx x).val (idx y).val := rows (idx x) (idx y)"]
-        write(f"proof{p}",[f"{module}.g{p}"],proof,f".G{p}")
-    pair_ids=sorted(families)
+    pair_ids=emit_blocks(cert,6,write,generic,module)
     dat=["def gram (p x y : Nat) : Int := match p with",
          *[f"  | {p} => G{p}.value x y" for p in pair_ids],"  | _ => 0",
          "def value := score frame weights gram fee",
@@ -98,7 +71,7 @@ def emit(source,folder,module):
     proof=["def factors (p : Nat) : Factors := match p with",*[f"  | {p} => G{p}.factors" for p in pair_ids],"  | _ => []",
            "def index (p x : Nat) : Nat := match p with",*[f"  | {p} => (G{p}.idx x).val" for p in pair_ids],
            "  | _ => 0","theorem gram_correct : ∀ p x y, gram p x y=dot (factors p) (index p x) (index p y)",
-           *[(f"  | {p},x,y => G{p}.exactValue x y" if p in families else f"  | {p},_,_ => rfl") for p in range(max(pair_ids)+1)],
+           *[(f"  | {p},x,y => G{p}.exactValue x y" if p in pair_ids else f"  | {p},_,_ => rfl") for p in range(max(pair_ids)+1)],
            f"  | _+{max(pair_ids)+1},_,_ => rfl"]
     write("factors",[f"{module}.data",*[f"{module}.proof{p}" for p in pair_ids]],proof)
     tuples=list(combinations_with_replacement(range(6),4))

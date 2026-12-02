@@ -29,20 +29,20 @@ theorem eligible_size (g : Regular A d) (y : V) :
   change (eligible A y).card+_= _ at count
   omega
 
-/-- Every individually admissible parent can be installed simultaneously.
-The outgoing rows on the original first and strict second neighbourhoods are preserved. -/
-theorem complete_into (g : Regular A d) (pos : 0<d) (y : V) :
+/-- Install any chosen set of fresh eligible parents simultaneously. Every
+row outside the chosen set is preserved, including rows reserved as witnesses. -/
+theorem install_parents (g : Regular A d) (pos : 0<d) (y : V) (T : Finset V)
+    (subT : T⊆eligible A y \ inN A y) :
     ∃ (E : V → V → Prop) (_dec : DecidableRel E), Regular E d ∧
-      inN E y=eligible A y ∧ ∀ u, u∉eligible A y → ∀ v, (E u v ↔ A u v) := by
+      inN E y=T∪inN A y ∧ ∀ u, u∉T → ∀ v, (E u v ↔ A u v) := by
   classical
   have live (x : V) : (outN A x).Nonempty := card_pos.mp (by rw [g.degree]; exact pos)
   choose b hb using live
-  let T := eligible A y \ inN A y
   let E := fun u v => if u∈T then replace A u (b u) y u v else A u v
   have off (u v : V) (hu : u∉T) : E u v ↔ A u v := by simp [E,hu]
   have on (u v : V) (hu : u∈T) : E u v ↔ v=y ∨ (v≠b u ∧ A u v) := by simp [E,hu,replace]
-  have fresh (u : V) (hu : u∈T) : ¬A u y := fun e => (mem_sdiff.mp hu).2 ((mem_inN ..).mpr e)
-  have safe (u : V) (hu : u∈T) := (eligible_iff y u).mp (mem_sdiff.mp hu).1
+  have fresh (u : V) (hu : u∈T) : ¬A u y := fun e => (mem_sdiff.mp (subT hu)).2 ((mem_inN ..).mpr e)
+  have safe (u : V) (hu : u∈T) := (eligible_iff y u).mp (mem_sdiff.mp (subT hu)).1
   have sub (u v : V) (e : E u v) : A u v ∨ (u∈T ∧ v=y) := by
     by_cases h : u∈T
     · rcases (on u v h).mp e with hit|hit
@@ -68,19 +68,28 @@ theorem complete_into (g : Regular A d) (pos : 0<d) (y : V) :
           (safe u h).2.1 (safe u h).2.2).degree u
       · have eq : outN E u=outN A u := by ext v; simp [E,h]
         rw [eq,g.degree]
-  refine ⟨E,inferInstance,clean,?_,fun u hu v => off u v (fun e => hu (mem_sdiff.mp e).1)⟩
+  refine ⟨E,inferInstance,clean,?_,fun u hu v => off u v hu⟩
   ext u
-  rw [mem_inN]
-  by_cases h : u∈T
-  · exact iff_of_true ((on u y h).mpr (Or.inl rfl)) (mem_sdiff.mp h).1
-  · rw [off u y h]
-    constructor
-    · intro e
-      apply (eligible_iff ..).mpr
-      exact ⟨by rintro rfl; exact g.digon _ _ e e,g.digon _ _ e,fun m ym mu => g.triangle _ _ _ ym mu e⟩
-    · intro e
-      by_contra no
-      exact h (mem_sdiff.mpr ⟨e,fun hit => no ((mem_inN ..).mp hit)⟩)
+  rw [mem_inN,mem_union,mem_inN]
+  by_cases hu : u∈T
+  · exact iff_of_true ((on u y hu).mpr (Or.inl rfl)) (Or.inl hu)
+  · simp only [off u y hu,hu,false_or]
+
+/-- Every individually admissible parent can be installed simultaneously.
+The outgoing rows on the original first and strict second neighbourhoods are preserved. -/
+theorem complete_into (g : Regular A d) (pos : 0<d) (y : V) :
+    ∃ (E : V → V → Prop) (_dec : DecidableRel E), Regular E d ∧
+      inN E y=eligible A y ∧ ∀ u, u∉eligible A y → ∀ v, (E u v ↔ A u v) := by
+  let T := eligible A y \ inN A y
+  obtain ⟨E,dec,clean,inc,off⟩ := install_parents g pos y T (fun _ h => h)
+  refine ⟨E,dec,clean,?_,fun u hu v => off u (fun h => hu (mem_sdiff.mp h).1) v⟩
+  rw [inc]
+  ext u
+  have already (h : u∈inN A y) : u∈eligible A y := by
+    have e := (mem_inN ..).mp h
+    exact (eligible_iff ..).mpr ⟨by rintro rfl; exact g.digon _ _ e e,g.digon _ _ e,fun m ym mu => g.triangle _ _ _ ym mu e⟩
+  simp only [T,mem_union,mem_sdiff]
+  tauto
 
 theorem second_of_indegree (g : Regular A d) (pos : 0<d) {h : ℕ}
     (upper : ∀ (E : V → V → Prop) [DecidableRel E], Regular E d → ∀ u, (inN E u).card≤h)

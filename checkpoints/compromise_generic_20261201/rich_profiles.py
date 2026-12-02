@@ -11,7 +11,7 @@ from pair_moments import export_dual
 from direct_moments import export
 
 
-def profile(n,d,h,charge,colored,tiers=False,reverse=False,no_reach=False,static=False,plain_tags=False,rank_bounds=False):
+def profile(n,d,h,charge,colored,tiers=False,reverse=False,no_reach=False,static=False,plain_tags=False,rank_bounds=False,head_range=None,completion=False):
     if h<=d or ((charge or tiers) and h!=d+1):
         raise ValueError("The maximum must exceed d; charge and three-tier profiles require h=d+1")
     N=n-1; z=N-d-h; sizes={0:d,2:z,3:h}
@@ -26,6 +26,11 @@ def profile(n,d,h,charge,colored,tiers=False,reverse=False,no_reach=False,static
         cols=tuple(groups[c] for c in raw)
         grades=tuple(c%levels for c in raw)
         rich=tuple(c==levels-1 for c in grades)+(True,)
+        if head_range:
+            lower,upper=head_range
+            high_heads=sum(c==0 and full for c,full in zip(cols,rich))
+            low_heads=sum(c==0 and not full for c,full in zip(cols,rich))
+            if high_heads>upper or low_heads>d-lower:continue
         at_least=tuple(h if rich[i] else (d if tiers and grades[i]==1 else 0) for i in range(4))
         def arc(i,j):
             if i==4:return int(j!=4 and cols[j]==0)
@@ -54,6 +59,32 @@ def profile(n,d,h,charge,colored,tiers=False,reverse=False,no_reach=False,static
                     sum(arc(s,t)<<(3*i+j) for i,s in enumerate(kept) for j,t in enumerate(kept)))
                 def ext(f):
                     return sum(f(t) for t in kept)+(N-3)*f(v)
+                if completion:
+                    anchors=(*kept,4)
+                    def known_pair(i,j):
+                        dense=(i!=4 and j!=4 and cols[i]==cols[j] and
+                               (cols[i]==3 or 2*d>(n-h-1 if cols[i]==0 else n-d-1)))
+                        return dense or any(arc(i,t) and arc(j,t) for t in anchors)
+                    strangers_here=[t for t in anchors if t!=u and not mode(u,t)]
+                    conflict=[t for t in strangers_here if known_pair(u,t)]
+                    unseen=[t for t in strangers_here if not any(arc(u,x) and arc(x,t) for x in anchors)]
+                    indeg=arc(4,u)+ext(lambda t:arc(t,u))
+                    miss={t:1-arc(u,4)*arc(4,t)-ext(lambda x:arc(u,x)*arc(x,t)) for t in unseen}
+                    for keep in [None,*conflict]:
+                        candidates=[t for t in unseen if t!=keep]
+                        for mask in range(1<<len(candidates)):
+                            targets=[t for j,t in enumerate(candidates) if mask>>j&1]
+                            if keep is None and not targets:continue
+                            kind=("complete",keep is not None,tuple(sorted(len(groups) if t==4 else raw[t] for t in targets)))
+                            ub[flag,kind]+=indeg-h+int(keep is not None)+sum(miss[t] for t in targets)
+                if head_range:
+                    lower,upper=head_range
+                    rich_heads=ext(lambda t:int(rich[t] and cols[t]==0))
+                    ub[flag,"head_lower"]+=lower-rich_heads
+                    ub[flag,"head_upper"]+=rich_heads-upper
+                    if rich[u]:
+                        own=arc(u,4)+ext(lambda t:arc(u,t)*rich[t])
+                        ub[flag,"all_head_lower"]+=lower-own
                 if rank_bounds:
                     # The root minimizes its number of maximum-indegree heads.
                     # All maxima have zero returns and the same neutral count.
@@ -135,14 +166,19 @@ if __name__=="__main__":
     p.add_argument("--static",action="store_true",help="Use only degree budgets activated by the root colour")
     p.add_argument("--plain-tags",action="store_true",help="Omit extra restrictions beyond shared heads and root bans")
     p.add_argument("--rank-bounds",action="store_true",help="Use the indegree shortfall, rich-row ranks and a sparsest rich root")
+    p.add_argument("--completion",action="store_true",help="Complete safe parents simultaneously while preserving a witnessed return")
+    p.add_argument("--head-range",type=int,nargs=2,metavar=("LOW","HIGH"),
+                   help="Choose a maximum minimizing the number of maximum heads and condition on an integer interval")
     p.add_argument("--ranges",nargs="+",help="Probe fixed intervals for the number of rich vertices, e.g. 1-6 7-15")
     p.add_argument("--lp",action="store_true",help="Check the color equations before imposing square inequalities")
     p.add_argument("--cert",type=Path,help="Round a dual and check each tagged sample in integer arithmetic")
     p.add_argument("--solver",choices=("CLARABEL","SCS"),default="CLARABEL")
     a=p.parse_args()
+    if a.head_range and (a.charge or not 0<=a.head_range[0]<=a.head_range[1]<=a.d):
+        p.error("A minimum-head root requires 0≤LOW≤HIGH≤d and cannot also be chosen for its charge")
     if a.ranges and a.h!=a.d+1:
         p.error("The deficit inequality for a fixed rich-count interval requires h=d+1")
-    eq,ub,rhs,blocks,rows,counts,_=profile(a.n,a.d,a.h,a.charge,a.colored,a.tiers,a.reverse,a.no_reach,a.static,a.plain_tags,a.rank_bounds)
+    eq,ub,rhs,blocks,rows,counts,_=profile(a.n,a.d,a.h,a.charge,a.colored,a.tiers,a.reverse,a.no_reach,a.static,a.plain_tags,a.rank_bounds,a.head_range,a.completion)
     print(f"columns={eq.shape[1]} equations={eq.shape[0]} inequalities={ub.shape[0]} cones={len(blocks)}",flush=True)
     for interval in a.ranges or [f"1-{a.n-1}"]:
         lo,hi=map(int,interval.split("-"))
@@ -161,7 +197,7 @@ if __name__=="__main__":
         extra=vstack(parts,format="csr");keys=(rows[0],named)
         params=dict(n=a.n,d=a.d,h=a.h,rho=0,k=4,simple=False,charge=a.charge,colored=a.colored,tiers=a.tiers,
                     reverse=a.reverse,no_reach=a.no_reach,static=a.static,plain_tags=a.plain_tags,
-                    rich_interval=(lo,hi) if a.ranges else None,rank_bounds=a.rank_bounds)
+                    rich_interval=(lo,hi) if a.ranges else None,rank_bounds=a.rank_bounds,head_range=a.head_range,completion=a.completion)
         out=a.cert.with_name(a.cert.stem+"-"+interval+".json") if a.cert and a.ranges else a.cert
         print(f"rich={interval}",flush=True)
         if a.lp:

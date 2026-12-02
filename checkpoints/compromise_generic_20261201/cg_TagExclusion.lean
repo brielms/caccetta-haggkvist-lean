@@ -22,16 +22,24 @@ theorem Context.reindex (H : Context A s y) (F : ℕ → V) (col : V → ℕ)
 
 private def labels (a b c d y : V) : ℕ → V | 0=>a | 1=>b | 2=>c | 3=>d | _=>y
 
+set_option maxHeartbeats 700000 in
 /-- A positive coefficient on every legal tagged sample excludes a zero-return
 regular frame. All frame sizes, the affine forms and the Gram factors are free. -/
-theorem Context.excludes (H : Context A s y) (room : 4≤s.pop) (w : ℕ → Weights)
+theorem Context.excludes_with (H : Context A s y) (room : 4≤s.pop) (plain : Bool) (fee : ℕ)
+    (legal_sample : ∀ (F : ℕ → V), F 4=y → (∀ i<5, ∀ j<5, F i=F j → i=j) →
+      let c := tagCol A s y
+      let m := mode A
+      legal s plain (c (F 0)) (c (F 1)) (c (F 2)) (c (F 3))
+        (m (F 0) (F 1)) (m (F 0) (F 2)) (m (F 0) (F 3)) (m (F 1) (F 2)) (m (F 1) (F 3)) (m (F 2) (F 3))=true)
+    (paid : (∑ T∈(univ.erase y).powersetCard 4,ordered T
+      (fun v u _ _ => (fee:ℤ)*charge s (tagCol A s y) (mode A) v u))≤0) (w : ℕ → Weights)
     (g : PairMoment.Gram) (fs : ℕ → PairMoment.Factors) (idx : ℕ → ℕ → ℕ)
     (gram_ok : ∀ p x z, g p x z=PairMoment.dot (fs p) (idx p x) (idx p z))
-    (checks : ∀ a b c d, a≤b → b≤c → c≤d → d<6 → palette s true (score s w g 0) a b c d=true) : False := by
+    (checks : ∀ a b c d, a≤b → b≤c → c≤d → d<6 → palette s plain (score s w g fee) a b c d=true) : False := by
   let B : Finset V := univ.erase y
   let col := tagCol A s y
   let m := mode A
-  let f := point s w g 0 col m
+  let f := point s w g fee col m
   have pop : B.card=s.pop := H.size
   have pos (T : Finset V) (ht : T∈B.powersetCard 4) : 0<ordered T f := by
     obtain ⟨sub,sz⟩ := mem_powersetCard.mp ht
@@ -43,13 +51,15 @@ theorem Context.excludes (H : Context A s y) (room : 4≤s.pop) (w : ℕ → Wei
     have dy := avoid d (shape ▸ by simp)
     let F := labels a b c d y
     have inj : ∀ i<5, ∀ j<5, F i=F j → i=j := by
-      intro i hi j hj; interval_cases i <;> interval_cases j <;> simp_all [F,labels] <;> exact Ne.symm (by assumption)
-    have legal_ := H.legal_sample F rfl inj
+      intro i hi j hj; interval_cases i <;> interval_cases j <;>
+        simp [F,labels,ab,ac,ad,bc,bd,cd,ay,by_,cy,dy,Ne.symm ab,Ne.symm ac,Ne.symm ad,Ne.symm bc,
+          Ne.symm bd,Ne.symm cd,Ne.symm ay,Ne.symm by_,Ne.symm cy,Ne.symm dy]
+    have legal_ := legal_sample F rfl inj
     have digit (u v : V) : mode A u v<3 := by unfold mode; split_ifs <;> decide
-    have positive_ := positive s true (score s w g 0) _ _ _ _ _ _ _ _ _ _
+    have positive_ := positive s plain (score s w g fee) _ _ _ _ _ _ _ _ _ _
       (checks _ _ _ _ c1 c2 c3 (tag_lt d)) ⟨digit _ _,digit _ _,digit _ _,digit _ _,digit _ _,digit _ _⟩ legal_
     rw [shape,ordered_four _ _ _ _ _ ab ac ad bc bd cd]
-    exact (H.reindex F col w g 0) ▸ positive_
+    exact (H.reindex F col w g fee) ▸ positive_
   have weight := Finset.sum_pos pos (powersetCard_nonempty.mpr (show 4≤B.card by omega))
   let tr := triple col m
   have le := triple_nonpos B (fun u b c => bias s (tr u b c) (w (key (tr u b c))))
@@ -60,9 +70,18 @@ theorem Context.excludes (H : Context A s y) (room : 4≤s.pop) (w : ℕ → Wei
   have sq := square_nonneg B fs idx col m
   have ident : g=(fun p x z => PairMoment.dot (fs p) (idx p x) (idx p z)) := funext fun p => funext fun x => funext (gram_ok p x)
   rw [←ident,pop] at sq
-  simp only [f,point,ordered,Nat.cast_zero,zero_mul,add_zero,sum_sub_distrib,←mul_sum] at weight
+  change (∑ T∈B.powersetCard 4,ordered T (fun v u _ _ => (fee:ℤ)*charge s col m v u))≤0 at paid
+  simp only [f,point,ordered,sum_add_distrib,sum_sub_distrib,←mul_sum] at weight
+  simp only [ordered,←mul_sum] at paid
   unfold ordered at le sq
-  linarith only [le,sq,weight]
+  linarith only [le,sq,paid,weight]
+
+/-- With zero charge the ordinary maximum-root budgets suffice. -/
+theorem Context.excludes (H : Context A s y) (room : 4≤s.pop) (w : ℕ → Weights)
+    (g : PairMoment.Gram) (fs : ℕ → PairMoment.Factors) (idx : ℕ → ℕ → ℕ)
+    (gram_ok : ∀ p x z, g p x z=PairMoment.dot (fs p) (idx p x) (idx p z))
+    (checks : ∀ a b c d, a≤b → b≤c → c≤d → d<6 → palette s true (score s w g 0) a b c d=true) : False := by
+  exact H.excludes_with room true 0 H.legal_sample (by simp [ordered]) w g fs idx gram_ok checks
 
 end CH.CompromiseGeneric.Tagged
 

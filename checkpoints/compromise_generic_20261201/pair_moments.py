@@ -13,7 +13,7 @@ import numpy as np
 from scipy.optimize import linprog
 from scipy.sparse import coo_matrix, csr_matrix, hstack, vstack
 
-from root_budget_flags import sample_types, system
+from root_budget_flags import pivot_samples, system
 
 
 def moments(n,d,h,rho,pivot=None):
@@ -21,7 +21,7 @@ def moments(n,d,h,rho,pivot=None):
     sizes = [d,z if rho is None else rho,0 if rho is None else z-rho,h]
     groups = list(range(4))
     if pivot:
-        special = 0 if pivot in ("low-row","high-row") else (1 if rho is None else 2)
+        special = 0 if pivot in ("low-row","high-row","shared-row") else (1 if rho is None else 2)
         assert sizes[special] > 0
         sizes[special] -= 1
         sizes.append(1)
@@ -29,7 +29,7 @@ def moments(n,d,h,rho,pivot=None):
     side = 9*len(sizes)
     data = defaultdict(lambda: ([],[],[]))
     count = 0
-    for col,arcs in sample_types(4,sizes,groups):
+    for col,arcs in pivot_samples(4,sizes,groups,pivot):
         def mode(i,j):
             return ((arcs>>(4*i+j))&1)+2*((arcs>>(4*j+i))&1)
         for u in range(4):

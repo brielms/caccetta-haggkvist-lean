@@ -35,6 +35,35 @@ theorem noHost_of_rung {q d : ℕ} (qp : 0 < q) (rung : Rung q d) : NoHost q d :
     obtain ⟨jv,hit⟩ := BRq3.mem_outN.mp (ts (mem_toList.mp hj))
     exact ⟨mem_range.mp jv,hit⟩
 
+/-- Degree induction at any prescribed order up to the triangle boundary. -/
+theorem order_of_exclusion_prefix {d N : ℕ} (two : 2≤d) (pos : 0<N) (room : N≤3*d)
+    (previous : ∀ k, 0 < k → k ≤ (d-1)/3+1 → Rung 3 k)
+    (exclude : ∀ {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] (A : V → V → Prop) [DecidableRel A],
+      Fintype.card V=N → (∀ u, ¬A u u) → (∀ u v, A u v → ¬A v u) →
+      (∀ u v w, A u v → A v w → ¬A w u) → (∀ u, (CH.CompromiseSeven.outN A u).card=d) → SmallUpTo A d →
+      ∀ y, (∀ u, (CH.CompromiseSeven.inN A u).card≤(CH.CompromiseSeven.inN A y).card) →
+        d<(CH.CompromiseSeven.inN A y).card → 3*(CH.CompromiseSeven.inN A y).card+5*d+4≤3*N →
+        1+d+(MaxRoot.neutral A y).card+(CH.CompromiseSeven.inN A y).card=N → False)
+    (D : CH.Digraph) (loops : CH.Loopless D N) (deg : CH.MinOutdegreeAtLeast D N d) : CH.HasDirectedCycleAtMost D N 3 := by
+  by_contra missing
+  obtain ⟨E,sub,reg⟩ := exists_outEq (fun v (hv : v ∈ range N) =>
+    Compose.FloorSix.out_card deg (mem_range.mp hv))
+  let _ : Nonempty (↥(range N)) := ⟨⟨0,mem_range.mpr pos⟩⟩
+  apply run_with_lower (D := E) (U := range N) (q := 3) (l := (d-1)/3+2) (d := d) (b := 2*d-1)
+    (P := False) ?_ (qfree_sub sub (qfree_of_noShort loops missing)) ⟨0,mem_range.mpr pos⟩ (by decide) reg
+    (fun k hp hk => noHost_of_rung (by decide) (previous k hp (by omega))) (by simp; omega)
+  intro l di tri lower _ regular cap good
+  let A := CompromiseQuotaTransfer.adjacency E (range N)
+  have small : SmallUpTo A d := fun S hn hs => CompromiseElevenOrder.small_head_of_test _ lower S hn (by omega)
+  obtain ⟨y,largest,_,upper⟩ := MaxRoot.exists_max_root l di tri d (by omega) regular small
+  obtain ⟨u,large,_⟩ := CH.CompromiseEleven.exists_underpaid d two di regular cap (by simpa only [regular] using good)
+  have rich := largest u
+  have parts := MaxRoot.partition_sizes l di y
+  have count := regular y
+  have size : Fintype.card (↥(range N)) = N := by simp
+  exact exclude A size l di tri regular small y largest (by dsimp only [A]; omega)
+    (by dsimp only [A]; omega) (by dsimp only [A]; omega)
+
 /-- One induction step with no fixed projection floor. Only rungs through
 floor((d−1)/3)+1 are consumed by the small-set test. -/
 theorem rung_of_exclusion_prefix {d : ℕ} (two : 2 ≤ d)
@@ -45,29 +74,9 @@ theorem rung_of_exclusion_prefix {d : ℕ} (two : 2 ≤ d)
       ∀ y, (∀ u, (CH.CompromiseSeven.inN A u).card≤(CH.CompromiseSeven.inN A y).card) →
         d<(CH.CompromiseSeven.inN A y).card → 3*(CH.CompromiseSeven.inN A y).card+5*d+4≤3*(3*d) →
         1+d+(MaxRoot.neutral A y).card+(CH.CompromiseSeven.inN A y).card=3*d → False) : Rung 3 d := by
-  intro n np nd G lo degree
-  apply OrderExtension.of_top_order np nd _ G lo degree
-  intro D loops deg
-  by_contra missing
-  let N := 3*d
-  have pos : 0 < N := by dsimp [N]; omega
-  obtain ⟨E,sub,reg⟩ := exists_outEq (fun v (hv : v ∈ range N) =>
-    Compose.FloorSix.out_card deg (mem_range.mp hv))
-  let _ : Nonempty (↥(range N)) := ⟨⟨0,mem_range.mpr pos⟩⟩
-  apply run_with_lower (D := E) (U := range N) (q := 3) (l := (d-1)/3+2) (d := d) (b := 2*d-1)
-    (P := False) ?_ (qfree_sub sub (qfree_of_noShort loops missing)) ⟨0,mem_range.mpr pos⟩ (by decide) reg
-    (fun k hp hk => noHost_of_rung (by decide) (previous k hp (by omega))) (by simp [N]; omega)
-  intro l di tri lower _ regular cap good
-  let A := CompromiseQuotaTransfer.adjacency E (range N)
-  have small : SmallUpTo A d := fun S hn hs => CompromiseElevenOrder.small_head_of_test _ lower S hn (by omega)
-  obtain ⟨y,largest,_,upper⟩ := MaxRoot.exists_max_root l di tri d (by omega) regular small
-  obtain ⟨u,large,_⟩ := CH.CompromiseEleven.exists_underpaid d two di regular cap (by simpa only [regular] using good)
-  have rich := largest u
-  have parts := MaxRoot.partition_sizes l di y
-  have count := regular y
-  have size : Fintype.card (↥(range N)) = 3*d := by simp [N]
-  exact exclude A size l di tri regular small y largest (by dsimp only [A]; omega)
-    (by dsimp only [A]; omega) (by dsimp only [A]; omega)
+  intro n np nd D loops degree
+  apply OrderExtension.of_top_order np nd _ D loops degree
+  exact order_of_exclusion_prefix two (by omega) (by omega) previous exclude
 
 /-- The all-pooled specialization of the degree induction step. -/
 theorem rung_of_pooled_prefix {d : ℕ} (two : 2 ≤ d)

@@ -15,8 +15,8 @@ def immutable(value):
 
 def transfer(cert,n,d,h,rho):
     unsupported=("underpaid","second_group","edge_growth","pivot","deletion","no_rich_return",
-                 "common_heads","saturated_zero","completion","colored")
-    if not cert["simple"] or cert["k"]!=4 or any(cert.get(key) for key in unsupported):
+                 "common_heads","max_reach","saturated_zero","completion","colored")
+    if cert.get("max_returns") is not None or not cert["simple"] or cert["k"]!=4 or any(cert.get(key) for key in unsupported):
         raise ValueError("Expected a pooled or split four-label certificate with the standard row budgets")
     if (rho is None)!=(cert["rho"] is None):
         raise ValueError("Pooled and split certificates use different colour meanings")

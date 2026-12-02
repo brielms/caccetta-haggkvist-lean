@@ -42,8 +42,8 @@ def rational_face(matrix, values):
         yield extended
 
 
-def materialize(d,h,cuts=()):
-    eq,ub,labels = system(3*d,d,h,None,4,True,False)
+def materialize(d,h,cuts=(),rho=None):
+    eq,ub,labels = system(3*d,d,h,rho,4,True,False)
     records = {}
     for key,i in labels[0].items():
         if key != "mass":
@@ -52,7 +52,7 @@ def materialize(d,h,cuts=()):
         records["ub",key] = ub.getrow(i)
     if cuts:
         from pair_moments import moments
-        moments_by_pair=moments(3*d,d,h,None)
+        moments_by_pair=moments(3*d,d,h,rho)
         for p,w in cuts:
             v=np.array(w,dtype=np.int64)
             coefficient=-np.asarray(np.outer(v,v).ravel()@moments_by_pair[tuple(p)]).ravel()
@@ -60,21 +60,25 @@ def materialize(d,h,cuts=()):
     return records,eq.shape[1]
 
 
-def run(d,h,dd,dh,seconds,output,method,certificates=(),strict=False,also=None,normalized=False):
+def run(d,h,dd,dh,seconds,output,method,certificates=(),strict=False,also=None,normalized=False,nonreturners=None):
     if not (d>=4 and h>=4 and 3*d-1-d-h>=4 and 0<=dh<=2*dd and h>=d and dh>=dd):
         raise ValueError("The ray must preserve all four-sample capacities and the maximum-root range")
+    def marked(degree,parents):
+        return None if nonreturners is None else 2*degree-1-parents-nonreturners
+    if nonreturners is not None and (nonreturners<0 or marked(d,h)<4):
+        raise ValueError("Split rays require a fixed nonnegative nonreturning class and at least four returns")
     cuts=set()
     for path in certificates:
         record=json.loads(path.read_text())
-        if record["rho"] is not None:
-            raise ValueError("A pooled certificate supplies the anchor colours for the ray")
+        if (record["rho"] is None)!=(nonreturners is None):
+            raise ValueError("The anchor colours must use the same pooled or split convention")
         cuts.update((tuple(p),tuple(w)) for p,w,_ in record.get("squares",record.get("cuts",[])))
-    first,n = materialize(d,h,cuts)
+    first,n = materialize(d,h,cuts,marked(d,h))
     directions=[(dd,dh)]+([tuple(also)] if also else [])
     later=[]
     for dx,hx in directions:
         assert dx>0 and dx<=hx<=2*dx
-        future,m=materialize(d+dx,h+hx,cuts)
+        future,m=materialize(d+dx,h+hx,cuts,marked(d+dx,h+hx))
         assert n==m
         later.append(future)
     keys = sorted(set(first).union(*later),key=repr)
@@ -124,6 +128,7 @@ def run(d,h,dd,dh,seconds,output,method,certificates=(),strict=False,also=None,n
         print(f"  exact_base={base_min} exact_slope={slope_min} valid_signs={nonnegative}",flush=True)
         if base_min>0 and slope_min>=0 and nonnegative:
             output.write_text(json.dumps(dict(d=d,h=h,dd=dd,dh=dh,directions=directions,base_min=base_min,slope_min=slope_min,
+                **({"nonreturners":nonreturners} if nonreturners is not None else {}),
                 weights=[[k,w] for k,w in zip(keys,weights) if w]),separators=(",",":"))+"\n")
             break
 
@@ -138,7 +143,8 @@ if __name__=="__main__":
     p.add_argument("--squares",type=Path,nargs="*",default=[])
     p.add_argument("--strict-slope",action="store_true")
     p.add_argument("--normalized",action="store_true")
+    p.add_argument("--nonreturners",type=int,help="Split the neutrals and fix the size of the nonreturning class along the ray")
     p.add_argument("--also",nargs=2,type=int)
     args=p.parse_args()
     run(args.d,args.h,args.dd,args.dh,args.seconds,args.output,args.method,args.squares,args.strict_slope,
-        args.also,args.normalized)
+        args.also,args.normalized,args.nonreturners)

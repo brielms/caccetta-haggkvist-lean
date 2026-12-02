@@ -9,7 +9,9 @@ from emit_budget_case import emit
 
 def emit_moment(source, folder, module, cache=False):
     cert = json.loads(source.read_text())
-    assert cert["simple"] and cert["k"] == 4
+    assert cert["k"] == 4 and (cert["simple"] or cert["rho"] != 0)
+    witness = not cert["simple"]
+    net = "WitnessBudget.score" if witness else "netScore"
     emit(source, folder, module)
     n, d, h, rho = (cert[k] for k in ("n", "d", "h", "rho"))
     name = f"n{n}_d{d}_h{h}_r{rho if rho is not None else 'pooled'}"
@@ -28,13 +30,14 @@ def emit_moment(source, folder, module, cache=False):
     for p, terms in sorted(groups.items()):
         lines.append(f"  | {p} => [" + ",".join(terms) + "]")
     lines += ["  | _ => []", "", "def gram : Gram := fun p => dot (factors p)",
-              "", "def score := netScore shape weights gram", "", end]
+              "", f"def score := {net} shape weights gram", "", end]
     if cache:
         from emit_gram_cache import cache_source
-        lines.insert(-1,cache_source(cert))
+        lines.insert(-1,cache_source(cert).replace("netScore shape weights cachedGram",f"{net} shape weights cachedGram"))
     table.write_text(text.replace(end, "\n".join(lines)))
     checks = folder / f"{name}_checks.lean"
-    text = checks.read_text().replace("(term shape weights)", "score")
+    term = "WitnessBudget.witnessTerm shape weights" if witness else "term shape weights"
+    text = checks.read_text().replace(f"({term})", "score")
     for key in ("checkBlock", "checkPalette", "palette_of_full", "coverOrientations"):
         text = text.replace(key, "FullFour." + key)
     if cache:

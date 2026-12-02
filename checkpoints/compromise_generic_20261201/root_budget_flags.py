@@ -19,14 +19,25 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1] / "compromise_eleven_2
 from order33_flags import COLUMN, PARENT, RETURN, ROW, rooted_flag, sample_types
 
 
+def pivot_samples(k,sizes,groups,pivot):
+    for colours,arcs in sample_types(k,sizes,groups):
+        if pivot=="shared-row" and RETURN in colours and 4 in colours:
+            tail,head=colours.index(RETURN),colours.index(4)
+            if not ((arcs>>(k*tail+head))&1):
+                continue
+        yield colours,arcs
+
+
 def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=False, pivot=None, deletion=False,
-           no_rich_return=False,common_heads=False,saturated_zero=False,completion=False):
+           no_rich_return=False,common_heads=False,saturated_zero=False,completion=False,max_returns=None,max_reach=False):
     z = n-1-d-h
     pooled = rho is None
     sizes = [d, z if pooled else rho, 0 if pooled else z-rho, h]
     groups = [ROW,RETURN,COLUMN,PARENT]
-    special = {"low-row":ROW,"high-row":ROW,"low-neutral":RETURN if pooled else COLUMN}.get(pivot)
+    special = {"low-row":ROW,"high-row":ROW,"shared-row":ROW,"low-neutral":RETURN if pooled else COLUMN}.get(pivot)
     block_size = sizes[special] if special is not None else 0
+    if pivot=="shared-row" and rho!=1:
+        raise ValueError("The distinguished row is a head of the unique returning neutral")
     if special is not None:
         if block_size < 1 or block_size > d:
             raise ValueError("The distinguished block must be nonempty and admit its small-set test")
@@ -42,7 +53,7 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
     population = n-1
     extension = population-(k-1)
     count = 0
-    for raw, graph in sample_types(k,sizes,groups):
+    for raw, graph in pivot_samples(k,sizes,groups,pivot):
         colours = tuple(groups[i] for i in raw)
         eq, ub = Counter(), Counter()
         eq["mass"] = 1
@@ -58,6 +69,35 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                                                     for j,b in enumerate(marked)))
                 def extended(f):
                     return sum(f(i) for i in marked) + extension*f(v)
+                if max_reach:
+                    if rho is None:
+                        raise ValueError("Maximum-return replacement needs a split frame")
+                    if colours[u] in (RETURN,COLUMN):
+                        ub[flag,"root_reach"]+=1-extended(lambda t:(colours[t]==ROW)*arc(t,u))
+                    if colours[u]==ROW:
+                        for target in marked[1:]:
+                            if colours[target]==COLUMN and not arc(u,target):
+                                ub[flag,"new_return"]+=1-extended(lambda t:arc(u,t)*arc(t,target))
+                if max_returns is not None:
+                    if rho is None or not 0<=rho<=max_returns<=z:
+                        raise ValueError("A split root and a uniform ceiling on returns at every maximum are required")
+                    witnesses=(*marked,k)
+                    def edge(i,j):
+                        if i==k:return j!=k and colours[j]==ROW
+                        if j==k:return colours[i]==PARENT
+                        return arc(i,j)
+                    def visible_return(t):
+                        if t==u or edge(u,t) or edge(t,u):return 0
+                        if t==k:return int(colours[u]==RETURN)
+                        dense=(colours[t]==colours[u] and (colours[u]==PARENT or
+                            (colours[u]==ROW and 2*d>n-h-1) or (colours[u]==COLUMN and 2*d>n-d-1)))
+                        return int(dense or any(edge(u,j) and edge(t,j) for j in witnesses))
+                    counted=visible_return(k)+extended(visible_return)
+                    indeg=int(colours[u]==ROW)
+                    indeg+=extended(lambda t:arc(t,u))
+                    ub[flag,"return_penalty"]+=counted-max_returns+(z-max_returns+1)*(indeg-h)
+                    if sum(visible_return(t) for t in witnesses)>max_returns:
+                        ub[flag,"excess_returns"]+=indeg-h+1
                 if completion:
                     if rho!=0 or k!=4:raise ValueError("The two-step completion probe uses a four-label zero frame")
                     frame=(*marked,k)
@@ -121,7 +161,7 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                     if colour!=PARENT:
                         eq[flag,colour] += extended(lambda i: raw[i]==colour)-sizes[colour]
                 a = colours[u]
-                if raw[u]==4:
+                if raw[u]==4 and pivot!="shared-row":
                     if pivot=="high-row":
                         ub[flag,"high_row"] += d-1-extended(lambda i: arc(i,u))
                     else:

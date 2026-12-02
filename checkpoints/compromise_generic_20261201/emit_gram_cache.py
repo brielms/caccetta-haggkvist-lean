@@ -49,3 +49,35 @@ def cache_source(cert):
         "def cachedScore := netScore shape weights cachedGram","",
         "theorem cachedScore_eq : cachedScore = score := by rw [cachedScore,cachedGram_eq]; rfl",""]
     return "\n".join(lines)
+
+
+def emit_blocks(cert,colors,write,generic,module):
+    families=defaultdict(list)
+    for (a,b,m),vec,k in cert["squares"]:
+        assert k>=0 and len(vec)==9*colors
+        families[(colors*a+b)*3+m].append((k,vec))
+    for p,fs in sorted(families.items()):
+        active=[i for i in range(9*colors) if any(w[i] for _,w in fs)]
+        K=len(active)+1
+        idx=lookup_tree([(i,f"⟨{j},by decide⟩") for j,i in enumerate(active,1)])
+        gram=[[sum(k*w[i]*w[j] for k,w in fs) for j in active] for i in active]
+        dat=[f"def idx (code : Nat) : Fin {K} := {idx}"]
+        for i,row in enumerate(gram,1):
+            es=[(j,f"({val}:Int)") for j,val in enumerate(row,1) if val]
+            dat.append(f"private def g{i} (code : Nat) : Int := "+lookup_tree(es))
+        dat += ["def table (x y : Nat) : Int := match x with",
+                *[f"  | {i} => g{i} y" for i in range(1,K)],"  | _ => 0",
+                "def value (x y : Nat) := table (idx x).val (idx y).val"]
+        write(f"g{p}",[generic],dat,f".G{p}")
+        proof=[]
+        for j,(_,w) in enumerate(fs):
+            es=[(t,f"({w[i]}:Int)") for t,i in enumerate(active,1) if w[i]]
+            proof.append(f"private def f{j} (code : Nat) : Int := "+lookup_tree(es))
+        proof+=["def factors : Factors := ["+",".join(f"({k},f{j})" for j,(k,_) in enumerate(fs))+"]"]
+        for x in range(K):
+            proof.append(f"private theorem row{x} : ∀ y : Fin {K}, table {x} y.val = dot factors {x} y.val := by decide +kernel")
+        proof+=fin_cases(K,lambda i:f"row{i}",f"private theorem rows : ∀ x y : Fin {K}, table x.val y.val=dot factors x.val y.val")
+        proof+=["theorem exactValue (x y : Nat) : value x y = dot factors (idx x).val (idx y).val := rows (idx x) (idx y)"]
+        write(f"proof{p}",[f"{module}.g{p}"],proof,f".G{p}")
+    pair_ids=sorted(families)
+    return pair_ids
