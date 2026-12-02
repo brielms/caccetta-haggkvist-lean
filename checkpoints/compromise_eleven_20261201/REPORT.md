@@ -2,6 +2,12 @@
 
 Written by the coordinator from the climber's status message (the harness does not let the subagent write report files). Newest first.
 
+## 2 December — full degree-eleven triangle rung verified
+
+[The unconditional Lean theorem](el_Triangle.lean) proves a directed cycle of length at most three for every loopless directed graph on **23 through 33 vertices** with minimum outdegree at least eleven. The three kernel replays for one, two and three returning columns all exited zero with empty diagnostic logs on a durable Colab runtime. The final wrapper then compiled with zero warnings and its axiom guard certified exactly `propext`, `Classical.choice`, and `Quot.sound`. The [public branch build](https://github.com/brielms/caccetta-haggkvist-lean/actions/runs/46828626468) passed the unconditional theorem. The [kernel receipt](order33_kernel.log) contains the pinned toolchain, three exit codes, diagnostic sizes and the source hashes.
+
+The degree-specific top-order proof uses a population of 32 nonroot labels split into 11 rows, nine columns and twelve parents. The graph can have no additional labels at order 33. The separate score-22 supplier on arbitrarily large carriers still has one through three returning columns to exclude. The [degree-twelve report](../compromise_twelve_20261202/REPORT.md) continues the triangle row.
+
 ## Joint row budget and lighter certificate replay
 
 The [joint budget](../compromise_generic_20261201/cg_NeighbourhoodBudget.lean) now counts incoming arcs from columns as well as rows. At nine columns the right-hand side of the inequality is 27. A [four-label experiment](supplier_joint4.log) using this stronger constraint still admits fractional solutions on the twenty frame labels for each of one, two and three returns. This leaves the arbitrary-order supplier open.

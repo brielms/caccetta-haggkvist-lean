@@ -1,5 +1,11 @@
 # Generic compromise payment
 
+## 2 December — max-indegree reduction and transfer of the top order
+
+Lean checked [the maximum-root lemmas](cg_MaxRoot.lean). For every positive outdegree d, a vertex of maximum indegree h satisfies d ≤ h and 3h + 5d + 4 ≤ 3n under the small-set triangle test. If the root has d rows and h parents, all row heads belong to the remaining n−1−h labels. The free [budget theorem](cg_MaxRoot.lean) bounds parents there jointly with outgoing row arcs wherever a vertex hits a row, including parents outside this set. All ten return counts at order 33 and h=12 gave infeasible numerical four-label models in the [complete split log](maxroot11_split.log). The independent degree-eleven route now passed [branch CI](https://github.com/brielms/caccetta-haggkvist-lean/actions/runs/46828626468).
+
+[Order extension](cg_OrderExtension.lean) also passed Lean. Adjoining sources with the same outgoing neighbours as label zero preserves the minimum outdegree and reflects every cycle into the original graph. Thus a cycle theorem at any one order implies its conclusion for all smaller positive orders, with degree and cycle-length bound free.
+
 ## Joint budget for parents in both root layers
 
 Lean checked [row_parent_budget and frame_parent_budget](cg_NeighbourhoodBudget.lean). Let A be the rows of a root and B its rows and second neighbours together. Write t for the number of rows hit by a vertex u and p for its number of parents in B. At every vertex in B with t positive, 3p + 2t + 4 ≤ 3|B ∖ A|. This strengthens the previous row inequality by counting column parents too. The underlying packing statement applies to arbitrary sets, minimum degrees and small-set divisors. Choose a low-degree member of the rows hit by u. Its other heads, the parents of u, and the rows hit by u occupy disjoint parts of B with u removed.

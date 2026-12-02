@@ -6,19 +6,20 @@ they point to a row. No bound or structural hypothesis on the second neighbourho
 is used. HiGHS status 2 is exploratory until the integer dual has been checked.
 """
 import argparse
+import json
 import sys
 from collections import Counter
 from pathlib import Path
 
 import numpy as np
 from scipy.optimize import linprog
-from scipy.sparse import coo_matrix
+from scipy.sparse import coo_matrix, hstack
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1] / "compromise_eleven_20261201"))
 from order33_flags import COLUMN, PARENT, RETURN, ROW, rooted_flag, sample_types
 
 
-def test(n, d, h, rho, k, seconds):
+def system(n, d, h, rho, k, simple, underpaid):
     z = n-1-d-h
     pooled = rho is None
     sizes = (d, z if pooled else rho, 0 if pooled else z-rho, h)
@@ -49,13 +50,29 @@ def test(n, d, h, rho, k, seconds):
                 a = colours[u]
                 eq[flag,"out"] += extended(lambda i: arc(u,i)) + (a==PARENT)-d
                 ub[flag,"in"] += extended(lambda i: arc(i,u)) + (a==ROW)-h
+                if rho == 0 and a == ROW:
+                    # Add the two budgets on a row, cancel its d heads, and round.
+                    row_ceiling = (6*z+3*h-5*d-2)//3
+                    ub[flag,"row_ceiling"] += extended(lambda i: arc(i,u))+1-row_ceiling
                 known = any(colours[i]==ROW and arc(u,i) for i in marked)
-                must_hit = known or (a==ROW and d>z) or (a==RETURN and not pooled)
+                must_hit = (known and not simple) or (a==ROW and d>z) or (a==RETURN and not pooled)
                 if must_hit:
                     heads = extended(lambda i: (colours[i]==ROW)*arc(u,i))
                     parents = extended(lambda i: (colours[i]!=PARENT)*arc(i,u))
                     ub[flag,"budget"] += 3*parents + 2*heads + (1 if a==PARENT else 4) - 3*z
                     ub[flag,"hit"] += 1-heads
+                if rho == 0 and (a==ROW or (not simple and any(
+                        colours[i]==COLUMN and arc(u,i) for i in marked))):
+                    # All neutrals have their d heads among the neutrals and parents.
+                    # Every row must hit a neutral since it cannot hit itself or a parent.
+                    heads = extended(lambda i: (colours[i]==COLUMN)*arc(u,i))
+                    parents = extended(lambda i: (colours[i] in (COLUMN,PARENT))*arc(i,u))
+                    ub[flag,"neutral_budget"] += 3*parents+2*heads+(1 if a==ROW else 4)-3*(z+h-d)
+        if underpaid:
+            cap = (d-1)*(h-d)-1
+            target = d*(d-1)-cap  # the root itself supplies one arc into each row
+            row_in = sum(arc(i,j) for i in range(k) for j in range(k) if colours[j]==ROW)
+            ub["row_total"] = target*k*(k-1)-population*(population-1)*row_in
         for side,values in enumerate((eq,ub)):
             rr,cc,vv = data[side]
             for key,val in values.items():
@@ -66,12 +83,57 @@ def test(n, d, h, rho, k, seconds):
         count += 1
     (eq,ub) = [coo_matrix((vv,(rr,cc)),shape=(len(rows[s]),count)).tocsr()
                for s,(rr,cc,vv) in enumerate(data)]
+    return eq,ub,rows
+
+
+def certificate(eq,ub,rows,seconds,target,parameters):
+    # Removing the mass row leaves homogeneous inequalities. Strict positivity of
+    # every column excludes any nonempty graph population. Split signed equalities.
+    terms = [(key,i) for key,i in rows[0].items() if key!="mass"]
+    equality = eq[[i for _,i in terms]].T
+    matrix = hstack((equality,-equality,ub.T),format="csr")
+    dual = linprog(np.ones(matrix.shape[1]),A_ub=-matrix,b_ub=-np.ones(matrix.shape[0]),
+                   bounds=(0,None),method="highs-ipm",options={"time_limit":seconds})
+    if not dual.success:
+        print(f"  dual status={dual.status}",flush=True)
+        return
+    m = len(terms)
+    signed = dual.x[:m]-dual.x[m:2*m]
+    unsigned = dual.x[2*m:]
+    for scale in (10**5,10**7,10**9,10**11):
+        yi = [round(float(x)*scale) for x in signed]
+        zi = [max(0,round(float(x)*scale)) for x in unsigned]
+        exact = [0]*eq.shape[1]
+        for mat,indices,values in ((eq,[i for _,i in terms],yi),(ub,range(len(zi)),zi)):
+            for i,w in zip(indices,values):
+                if w:
+                    for pos in range(mat.indptr[i],mat.indptr[i+1]):
+                        exact[mat.indices[pos]] += w*int(mat.data[pos])
+        minimum = min(exact)
+        if minimum > 0:
+            record = dict(parameters,minimum=minimum,
+                equalities=[[key,w] for (key,_),w in zip(terms,yi) if w],
+                inequalities=[[key,zi[i]] for key,i in rows[1].items() if zi[i]])
+            target.write_text(json.dumps(record,separators=(",",":"))+"\n")
+            print(f"  exact integer minimum={minimum} certificate={target}",flush=True)
+            return
+    raise ArithmeticError("Rounded dual has no strict exact margin")
+
+
+def test(n, d, h, rho, k, seconds, simple, certificates, underpaid):
+    eq,ub,rows = system(n,d,h,rho,k,simple,underpaid)
+    count = eq.shape[1]
     rhs = np.zeros(eq.shape[0])
     rhs[rows[0]["mass"]] = 1
     result = linprog(np.zeros(count), A_eq=eq,b_eq=rhs,A_ub=ub,b_ub=np.zeros(ub.shape[0]),
                      method="highs-ipm",options={"time_limit":seconds})
-    print(f"n={n} d={d} h={h} neutral={z} returns={rho} k={k} types={count} "
-          f"status={result.status} seconds_limit={seconds}",flush=True)
+    print(f"n={n} d={d} h={h} neutral={n-1-d-h} returns={rho} k={k} types={count} simple={simple} "
+          f"underpaid={underpaid} status={result.status} seconds_limit={seconds}",flush=True)
+    if certificates and result.status==2:
+        certificates.mkdir(parents=True,exist_ok=True)
+        tag = "pooled" if rho is None else str(rho)
+        target = certificates/f"n{n}_d{d}_h{h}_r{tag}.json"
+        certificate(eq,ub,rows,seconds,target,dict(n=n,d=d,h=h,rho=rho,k=k,simple=simple,underpaid=underpaid))
 
 
 if __name__ == "__main__":
@@ -80,6 +142,10 @@ if __name__ == "__main__":
     parser.add_argument("--order",type=int)
     parser.add_argument("--parents",nargs="+",type=int)
     parser.add_argument("--split",action="store_true")
+    parser.add_argument("--returns",nargs="+",type=int)
+    parser.add_argument("--underpaid",action="store_true",help="Assume the chosen root pays below the sharp transport threshold")
+    parser.add_argument("--simple",action="store_true",help="Use only budgets certain from the vertex colour")
+    parser.add_argument("--certificates",type=Path)
     parser.add_argument("--k",type=int,default=4)
     parser.add_argument("--seconds",type=int,default=80)
     args = parser.parse_args()
@@ -87,5 +153,8 @@ if __name__ == "__main__":
     # Applying the neighbourhood budget with A=B=the entire graph bounds h above.
     upper = (3*n - 5*args.d - 4)//3
     for h in args.parents or range(args.d,upper+1):
-        for rho in range(n-args.d-h) if args.split else (None,):
-            test(n,args.d,h,rho,args.k,args.seconds)
+        if args.underpaid and h <= args.d:
+            continue
+        cases = args.returns if args.returns is not None else (range(n-args.d-h) if args.split else (None,))
+        for rho in cases:
+            test(n,args.d,h,rho,args.k,args.seconds,args.simple,args.certificates,args.underpaid)

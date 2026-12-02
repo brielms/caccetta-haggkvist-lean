@@ -756,6 +756,10 @@ for module in el_Frame el_SharpTransport el_FourCore el_Eight el_NineNoReturn el
   compile "checkpoints/compromise_eleven_20261201/$module.lean"
 done
 compile "checkpoints/compromise_generic_20261201/cg_CyclicPotential.lean"
+compile "checkpoints/compromise_generic_20261201/cg_MaxRoot.lean"
+compile "checkpoints/compromise_generic_20261201/cg_OrderExtension.lean"
+compile "checkpoints/compromise_generic_20261201/cg_FourChecks.lean"
+compile "checkpoints/compromise_twelve_20261202/tw_Order.lean"
 
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
