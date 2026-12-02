@@ -296,6 +296,49 @@ theorem graded_boundary_bleed_bound {D : CH.Digraph} {H : Finset ℕ} {q a K m :
   LeanCH.Kernel.GradedLinear.graded_boundary_bleed_bound
     hf_anti hf_lip hf0 hmq hG hquad ha hfree hdeg hA_lb
 
+/-- **Unconditional `3/4 q r` open constant-degree ball growth (`2 + (R + T) * r ≤ 2 * |B_T(a)|`).**
+At `T = 2 * R ≈ q - 1`, beats the `(1 - e⁻¹) ≈ 0.6321 q r` full-`CHAt` open-ball ODE by `+11.8` pp. -/
+theorem graded_const_ge_mid {D : CH.Digraph} {H : Finset ℕ} {q r a R T : ℕ}
+    (hr : r ≤ q) (hRT : R ≤ T) (hT2R : T ≤ 2 * R) (hTq : T ≤ q - 1)
+    (hG : 2 * R + 5 ≤ q)
+    (hquad : 16 * (q + 3) < (q + 5 - 2 * R) * (q + 5 - 2 * R))
+    (ha : a ∈ H) (hfree : QFree D H q)
+    (deg : ∀ t < T, ∀ x ∈ ball D H a t, r ≤ (outN D H x).card) :
+    2 + (R + T) * r ≤ 2 * (ball D H a T).card :=
+  LeanCH.Kernel.GradedLinear.graded_const_ge_mid hr hRT hT2R hTq hG hquad ha hfree deg
+
+/-- **Unconditional `19/24 q r ≈ 0.7917 q r` open constant-degree ball bound (`T = q - 1`).**
+Exact closed-form polynomial bound achieving `19/24 q r - O(r √q)` at `K = 2 * R / 3`. -/
+theorem graded_const_full_ge_19_24 {D : CH.Digraph} {H : Finset ℕ} {q r a R K : ℕ}
+    (hr : r ≤ q) (hKR : 3 * K ≤ 2 * R)
+    (hG : 2 * R + 5 ≤ q)
+    (hquad : 16 * (q + 3) < (q + 5 - 2 * R) * (q + 5 - 2 * R))
+    (ha : a ∈ H) (hfree : QFree D H q)
+    (deg : ∀ t < q - 1, ∀ x ∈ ball D H a t, r ≤ (outN D H x).card) :
+    let N1 := 1 + ((2 * R + K) * r) / 2
+    r * (2 * K + r * (4 * R * K + K * (K - 1))) +
+        2 * N1 * (2 * (1 + (R - K) * r) + (N1 - 1)) ≤
+      4 * N1 * (ball D H a (q - 1)).card :=
+  LeanCH.Kernel.GradedLinear.graded_const_full_ge_19_24 hr hKR hG hquad ha hfree deg
+
+/-- **Complete non-increasing `T ≤ 2` ball law (`f 0 ≤ q`, including `f 0 = f 1 = q`).** -/
+theorem graded_noninc_T_le_2_complete {D : CH.Digraph} {H : Finset ℕ} {q a T : ℕ} {f : ℕ → ℕ}
+    (hf_anti : ∀ i, i + 1 < T → f (i + 1) ≤ f i)
+    (hf0 : f 0 ≤ q) (hTq : T ≤ q - 1) (hT2 : T ≤ 2)
+    (ha : a ∈ H) (hfree : QFree D H q)
+    (deg : ∀ t < T, ∀ x ∈ ball D H a t, f t ≤ (outN D H x).card) :
+    1 + ∑ i ∈ range T, f i ≤ (ball D H a T).card :=
+  LeanCH.Kernel.GradedLinear.graded_noninc_T_le_2_complete hf_anti hf0 hTq hT2 ha hfree deg
+
+/-- **Diagonal `f 0 = f 1 = q`, `f 2 ≤ 1` closure at `T = 3` (`4 ≤ q`).** -/
+theorem graded_noninc_T_le_3_diag_f2_le_1 {D : CH.Digraph} {H : Finset ℕ} {q a f2 : ℕ}
+    (hq : 4 ≤ q) (hf2 : f2 ≤ 1) (ha : a ∈ H) (hfree : QFree D H q)
+    (deg0 : q ≤ (outN D H a).card)
+    (deg1 : ∀ x ∈ ball D H a 1, q ≤ (outN D H x).card)
+    (deg2 : ∀ x ∈ ball D H a 2, f2 ≤ (outN D H x).card) :
+    1 + q + q + f2 ≤ (ball D H a 3).card :=
+  LeanCH.Kernel.GradedLinear.graded_noninc_T_le_3_diag_f2_le_1 hq hf2 ha hfree deg0 deg1 deg2
+
 end LeanCH.Results
 
 /-- info: 'LeanCH.Results.abcz_harmonic_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -376,3 +419,15 @@ end LeanCH.Results
 /-- info: 'LeanCH.Results.graded_boundary_bleed_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Results.graded_boundary_bleed_bound
+/-- info: 'LeanCH.Results.graded_const_ge_mid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.graded_const_ge_mid
+/-- info: 'LeanCH.Results.graded_const_full_ge_19_24' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.graded_const_full_ge_19_24
+/-- info: 'LeanCH.Results.graded_noninc_T_le_2_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.graded_noninc_T_le_2_complete
+/-- info: 'LeanCH.Results.graded_noninc_T_le_3_diag_f2_le_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.graded_noninc_T_le_3_diag_f2_le_1

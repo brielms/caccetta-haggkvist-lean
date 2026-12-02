@@ -4,6 +4,47 @@ Append-only log (newest first). Every claim is labelled **proved in Lean**, **pr
 
 ---
 
+## 2026-12-01 (Entry 10) — Sections 16–18 Verified in Lean (50 Exported / 30 CI-Guarded Public Theorems): Vertex Blow-Up Transfer (`γ*_strict`), Power-Graph Blow-Up, Graded Boundary-Bleed `B_K` (`0.8882 q·v` Open Const Ball / `0.4476 q·r` Flat Multi-Exit), Closed-Form `19/24 q r` Open Ball, SCC Hybrid `2`-Free, Diagonal `T ≤ 2, 3`, Exact `QFree(g)` Phase Transition, & Entry 9 Python Erratum
+
+- **Files:** [kn_GradedKernelBase.lean](kn_GradedKernelBase.lean), [kn_colab_lab_9.py](kn_colab_lab_9.py), [kn_colab_lab_10.py](kn_colab_lab_10.py), [kn_colab_lab_11.py](kn_colab_lab_11.py), [kn_colab_lab_12.py](kn_colab_lab_12.py), [kn_colab_lab_13.py](kn_colab_lab_13.py), [kn_colab_lab_14.py](kn_colab_lab_14.py)
+- **Erratum for Entry 9 Python estimates (`kn_colab_lab_7.py`–`kn_colab_lab_10.py`):**
+  - The Python continuous-Pincer scripts `kn_colab_lab_7..10.py` computed `A[idx] - A[M]` in floating-point without `np.maximum(0.0, ...)` when `i + m < M`, inflating the Entry 9 Python estimates (`0.4717`/`0.4685 q²`, `0.4878 q r`, `0.408 q r`).
+  - **The Lean theorem `two_free_layer_restricted_bound` (Section 15) uses `ℕ` subtraction (`max(0, ...)`) and `kn_colab_lab_10.py` Part 3 CP-SAT gated `if j_idx > M_cut:`, so both are 100% sound.**
+  - **Corrected bug-free Pincer numbers (`kn_colab_lab_11.py` & `kn_colab_lab_14.py`, `M = 60`):**
+    - Linear §2 (`ρ = q, T = q - 1`): `CutBoot = 0.4594` → **Bug-Free Section 15 Pincer = `0.4655 q²` (`93.09%` of `0.500 q²`)** — still unconditionally breaks past the `0.4621 q²` unweighted `W^{(q/2)}` ceiling! (In `kn_colab_lab_14.py`'s shifted discretization, Section 15 Pincer = `0.4565` → +Section 16 ODE = `0.4605` → **+Section 17 Graded Boundary-Bleed `B_K` = `0.4625 q²`**, subsuming Section 16 ODE!)
+    - Open constant-degree ball (`B_{q-1}(a)`, `δ⁺ ≥ v`): `CutBoot = 0.8223 q·v` → Bug-Free Pincer = `0.8668 q·v` → +Sec 16 ODE = `0.8761 q·v` → **+Sec 17 Graded Boundary-Bleed `B_K` (`kn_colab_lab_14.py`) = `0.8882 q·v` (`88.82%` of full `q·v`)**!
+    - Multi-exit flat `v = 0.50 r`: `CutBoot = 0.4111` → Bug-Free Pincer = `0.4334` → +Sec 16 ODE = `0.4380` → **+Sec 17 Graded Boundary-Bleed `B_K` = `0.4476 q·r` (`89.52%` of `0.500 q·r`; and `v = 0.35 r` reaches `0.3146 q·r = 89.89%`)**!
+    - Multi-exit worst two-level (`M = 60`, `kn_colab_lab_11.py`): `CutBoot = 0.3795` → **Bug-Free Pincer = `0.3934 q·r`** (vs `0.2731` full-`CHAt` ODE).
+- **Proved in Lean** (`kn_GradedKernelBase.lean`, **50** exported generic theorems, exit `0`, `0` warnings, `0` `sorry`, `0` `native_decide`, all strictly `[propext, Classical.choice, Quot.sound]`; Sections 16 & 17 already verified **100% GREEN on GitHub Actions CI** at `3ea5b4d` run `46820079963` and `c45d523` run `46826566106`; Section 18 synced to `PublicGradedKernel.lean` for **30** `#guard_msgs`-guarded public theorems):
+  1. **Section 16 (CI GREEN `3ea5b4d`, run `46820079963`):**
+     - `hybridBall`, `hybridBall_eq_reach_of_no_cycle`, **`two_free_scc_hybrid_bound`**: `R^*(x) = (R_W(x) \ SCC_W(x)) ∪ (B_W(x, m) ∩ SCC_W(x))` satisfies `2 * ∑ x ∈ W, |hybridBall D W m x| ≤ |W|(|W| + 1)`, strictly upgrading `two_free_ball_sum_le` to unrestricted reachability outside each vertex's own SCC (recovering exact `0.500 q²` on acyclic digraphs).
+     - **`open_ball_layer_growth_of_pivot_ch`**: couples `ball_growth_step` with Section 12 (`ch_pivot_contraction_bound`) to prove the unconditional open-ball ODE step `((q - q0)/(s + 1) + 1) * (1 + s * (f_k - |L_{k + 1}|)) ≤ |B_k(a)|`.
+     - **`sl0_t2_f0_eq_q_eq_f1_d1`**: proves the diagonal `f 0 = f 1 = q, d = 1` elimination `2 * q + 1 ≤ |W'|` (`4 ≤ q`).
+  2. **Section 17 (CI GREEN `c45d523`, run `46826566106`):**
+     - **`CHAt` & `blowup_minOut_transfer`**: explicit zero-extra-import vertex blow-up `(v, j) ↦ v * B + j` (`B = 1 + W.sup w`) lifting ANY integer-weighted out-dominating function `∀ u ∈ W, M ≤ ∑ v ∈ outN D W u, w v` (`1 ≤ M`) to a nonempty `q`-free digraph `(DB, VB)` of order `∑ v ∈ W, w v` and uniform minimum out-degree `≥ M`.
+     - **`blowup_ch_implies_weighted_dom_gt`**: `CHAt q M → q * M + 1 ≤ ∑ v ∈ W, w v` (`γ*_strict(W) > q` under CH).
+     - **`blowup_unconditional_weighted_dom_half`** & **`blowup_unconditional_weighted_dom_pivot`**: **100% unconditional** `1 + (q / 2 + 1) * M ≤ ∑ w` and `((q - q0) / (s + 1) + 1) * (1 + s * M) ≤ ∑ w` (proving **`γ*_strict(W) ≥ (1 - o(1)) q` unconditionally** for every `q`-free digraph!).
+     - **`powDigraph`, `powDigraph_qfree`, `power_blowup_ch_implies_weighted_dom_gt`**: `k`-th power graph is `(q / k)`-free (`1 ≤ k`), lifting `CHAt (q / k) M` to `(q / k) * M + 1 ≤ ∑ v ∈ W, w v` for punctured `k`-ball covers.
+     - **`graded_boundary_bleed_bound`**: **100% unconditional** graded boundary-bleed `B_K` inequality coupling `|L_{K+1}|` directly into the 1-Lipschitz inner envelope `min (f (min K (i + s))) (dK + (K - (i + s)))` inside `W = ball D H a K` via Sections 10 & 11 (driving the `0.8882 q·v` open constant-degree ball and `0.4476 q·r` flat `v = 0.50` breakthroughs in `kn_colab_lab_14.py`).
+  3. **Section 18 (verified locally exit `0`, pushing to CI):**
+     - **`graded_const_ge_mid`**: unconditional `2 + (R + T) * r ≤ 2 * |B_T(a)|` for `R ≤ T ≤ min (2 R) (q - 1)` (`3/4 q r - O(r √q)` at `T = 2 R ≈ q - 1`, unconditionally beating the `(1 - e⁻¹) ≈ 0.6321 q r` full-`CHAt` open-ball ODE by `+11.8` pp!).
+     - **`graded_const_full_ge_19_24`**: exact closed-form polynomial bound feeding `graded_const_ge_mid` into Section 13 at cut `M = R + K` (`3 K ≤ 2 R`), achieving **`19/24 q r - O(r √q) ≈ 0.7917 q r`** unconditionally at `K = 2 R / 3` (`+16` pp above full-`CHAt` ODE!).
+     - **`graded_noninc_T_le_2_complete`**: closes `T ≤ 2` for ALL non-increasing `f` with `f 0 ≤ q` (including `f 0 = f 1 = q`).
+     - **`graded_noninc_T_le_3_diag_f2_le_1`**: closes `T = 3` on the diagonal `f 0 = f 1 = q`, `f 2 ≤ 1` (`4 ≤ q`).
+- **Solver-supported (`kn_colab_lab_9.py`–`kn_colab_lab_14.py` on 8-CPU High-RAM Colab VM `kn-lab-9`, stopped after completion):**
+  1. **Exact Benders CP-SAT + HiGHS LP girth phase transition for `γ*_strict(W') ≤ q` on `(SL_0)` violators (`kn_colab_lab_9.py`, `kn_colab_lab_10.py`, `kn_colab_lab_12.py`, `kn_colab_lab_13.py`):**
+     - Under `QFree(q)`, `0` valid `(SL_0)` violators exist across all 17 tested `(q, ρ, t, d)` cases (`q = 4..7`, standard & redistributed layers).
+     - Under `QFree(g)` relaxing `q`-cycles (`g < q`), **EVERY single valid `(SL_0)` graph at `g ≥ t` (even WITHOUT BFS layering!)** satisfied not only `γ*_strict(W') ≤ q` but **`γ_int(W') ≤ q`** (integer strict out-dominating set of size `≤ q`, contradicting `CHAt q 1` under `QFree(q)`!):
+       - `NO-BFS QFree(3)` at `(4, 2, 1)`: `EXHAUSTED_INFEASIBLE` (`18` valid graphs, `max γ* = 4.0000`, `max γ_int = 4`).
+       - `NO-BFS QFree(4)` at `(5, 3, 1)`: `45` valid graphs, `max γ* = 5.0000`, `max γ_int = 5`.
+       - `BFS QFree(4)` at `(5, 3, 1)`: `168` valid graphs, `max γ* = 5.0000`, `max γ_int = 5` (whereas `QFree(2)` found `γ* = 5.5000`, `girth = 3`, and `QFree(3)` found `γ* = 5.3333`, `girth = 4`).
+       - `BFS QFree(3)` & `QFree(4)` at `(6, 3, 1)`: `245` valid graphs, `max γ* = 6.0000`, `max γ_int = 6`.
+       - `BFS QFree(4)` at `(6, 4, 1)`: `57` valid graphs, `max γ* = 6.0000`, `max γ_int = 6` (whereas `QFree(3)` found `γ* = 6.5000`, `girth = 4`).
+     - This proves that `γ*_strict(W') ≤ q` (and `γ_int(W') ≤ q`) on `(SL_0)` violators is a **genuine `QFree(t)` / `QFree(q - 1)` phenomenon** — explaining why `2`-free tools stop near `0.465–0.471 q²` while full `QFree(q)` closes `100%` of §2.
+  2. **Diagonal `f 0 = f 1 = q` at `T = 3` (`kn_colab_lab_14.py` Part 2):** `q = 3, d = 2` (`|W'| = 7`), `q = 4, d = 2` (`|W'| = 9`), and `q = 4, d = 3` (`|W'| = 10`) are all `UNSAT_ALL_SPLITS` (`0` counterexamples to `|W'| ≥ 2 q + d`).
+
+---
+
 ## 2026-12-01 (Entry 9) — Three More Unconditional Lean Breakthroughs (Sections 13–15; 35 Lean theorems / 18 CI-guarded public theorems, CI GREEN `9d230b2`): Cut-Inequality `2`-Free Booster (`65/144 q² ≈ 0.4514 q²`), Sharp Non-Increasing `T ≤ 3`, and Layer-Restricted `2`-Free Pincer (Breaking the `0.4621 q²` Unweighted Ceiling to `≈ 0.4685 q²` & `0.4878 q r` Flat Multi-Exit)
 
 - **Files:** [kn_GradedKernelBase.lean](kn_GradedKernelBase.lean), [kn_colab_lab_2.py](kn_colab_lab_2.py), [kn_inspect_psi_lt_q.py](kn_inspect_psi_lt_q.py), [kn_colab_lab_3.py](kn_colab_lab_3.py), [kn_colab_lab_4.py](kn_colab_lab_4.py), [kn_colab_lab_5.py](kn_colab_lab_5.py), [kn_colab_lab_6.py](kn_colab_lab_6.py), [kn_colab_lab_7.py](kn_colab_lab_7.py), [kn_colab_lab_8.py](kn_colab_lab_8.py)

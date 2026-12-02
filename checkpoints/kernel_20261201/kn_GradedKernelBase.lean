@@ -6878,4 +6878,483 @@ theorem graded_boundary_bleed_bound {D : CH.Digraph} {H : Finset ℕ} {q a K m :
       (hfree.mono_set ball_subset) hdeg_x
   exact two_free_layered_lower_bound h2m le_rfl ha hfree hA_lb hg_anti hg_lb
 
+/-! ### Section 18: Unconditional `3/4 q r` & `19/24 q r` Open Constant-Degree Balls and `T ≤ 2, 3` Diagonal Closure
+
+1. **`graded_const_ge_mid`**: Unconditional `2 + (R + T) * r ≤ 2 * |ball D H a T|` for any
+   `R ≤ T ≤ min (2 * R) (q - 1)` with `R ≤ q / 2 - O(√q)`! At `T = 2 * R ≈ q - 1`, this gives
+   `3 / 4 * q * r - O(r √q) = 0.7500 q r`, unconditionally beating the `(1 - e⁻¹) ≈ 0.6321 q r`
+   full-`CHAt` open-ball ODE ceiling by `+11.8` percentage points in 25 lines!
+2. **`graded_const_full_ge_19_24`**: Feeds `graded_const_ge_mid` into Section 13's
+   `two_free_cut_lower_bound_of_ge_sqrt` at cut `M = R + K` (`3 * K ≤ 2 * R`), proving the exact
+   polynomial bound achieving **`19 / 24 * q * r - O(r √q) ≈ 0.7917 q r`** at `K = 2 * R / 3`
+   unconditionally (beating the full-`CHAt` ODE by `+16` percentage points!).
+3. **`graded_noninc_T_le_2_complete` & `graded_noninc_T_le_3_diag_f2_le_1`**:
+   Closes `T ≤ 2` for ALL non-increasing `f` with `f 0 ≤ q` (including `f 0 = f 1 = q`), and
+   closes `T = 3` on the diagonal `f 0 = f 1 = q`, `f 2 ≤ 1` (`4 ≤ q`) via Section 16's
+   `sl0_t2_f0_eq_q_eq_f1_d1`. -/
+
+/-- **Unconditional `3/4 q r` Open Constant-Degree Ball Growth (`graded_const_ge_mid`):**
+For `R ≤ T ≤ min (2 * R) (q - 1)` with `2 * R + 5 ≤ q` and `16 * (q + 3) < (q + 5 - 2 * R)²`,
+if every `x ∈ ball D H a t` (`t < T`) has `outdeg_H(x) ≥ r` (`r ≤ q`), then
+`2 + (R + T) * r ≤ 2 * (ball D H a T).card`.
+At `T = 2 * R ≈ q - 1`, this yields `|ball D H a (q - 1)| ≥ 3/4 q r - O(r √q)` unconditionally! -/
+theorem graded_const_ge_mid {D : CH.Digraph} {H : Finset ℕ} {q r a R T : ℕ}
+    (hr : r ≤ q) (hRT : R ≤ T) (hT2R : T ≤ 2 * R) (hTq : T ≤ q - 1)
+    (hG : 2 * R + 5 ≤ q)
+    (hquad : 16 * (q + 3) < (q + 5 - 2 * R) * (q + 5 - 2 * R))
+    (ha : a ∈ H) (hfree : QFree D H q)
+    (deg : ∀ t < T, ∀ x ∈ ball D H a t, r ≤ (outN D H x).card) :
+    2 + (R + T) * r ≤ 2 * (ball D H a T).card := by
+  classical
+  set W := ball D H a T
+  set P := ball D H a (T - R)
+  have hPW : P ⊆ W := ball_mono_radius (by omega)
+  have hPne : P.Nonempty := ⟨a, self_mem_ball ha⟩
+  have hPpos : 0 < P.card := card_pos.mpr hPne
+  have hcut := two_free_cut_ball_sum_le (q := q) (m := R) (by omega) (hfree.mono_set ball_subset) hPW
+  change 2 * ∑ x ∈ P, (ball D W x R).card + P.card * (P.card - 1) ≤ 2 * P.card * W.card at hcut
+  have hP_lb : 1 + (T - R) * r ≤ P.card := by
+    have hTR_le : T - R ≤ R := by omega
+    have hquad' : 16 * (q + 3) < (q + 5 - 2 * (T - R)) * (q + 5 - 2 * (T - R)) := by
+      have : q + 5 - 2 * R ≤ q + 5 - 2 * (T - R) := by omega
+      exact lt_of_lt_of_le hquad (Nat.mul_le_mul this this)
+    exact graded_const_of_T_le_half_q_sub_sqrt hr (by omega) (by omega) hquad' ha hfree
+      (fun t ht x hx => deg t (by omega) x hx)
+  have hball_lb : ∀ x ∈ P, 1 + R * r ≤ (ball D W x R).card := by
+    intro x hx
+    have hsub : ball D H x R ⊆ ball D W x R := ball_subset_ball_in_ball hx (by omega)
+    have hxH : x ∈ H := ball_subset hx
+    have hdeg_x : ∀ t < R, ∀ y ∈ ball D H x t, r ≤ (outN D H y).card := by
+      intro t ht y hy
+      obtain ⟨hyH, j, hjt, wy⟩ := mem_ball.mp hy
+      obtain ⟨_, j0, hj0, w0⟩ := mem_ball.mp hx
+      have hyB : y ∈ ball D H a (T - R + t) :=
+        mem_ball.mpr ⟨hyH, j0 + j, by omega, w0.append wy⟩
+      exact deg (T - R + t) (by omega) y hyB
+    have hgx := graded_const_of_T_le_half_q_sub_sqrt hr (by omega) hG hquad hxH hfree hdeg_x
+    exact hgx.trans (card_le_card hsub)
+  have hsum_lb : P.card * (1 + R * r) ≤ ∑ x ∈ P, (ball D W x R).card := by
+    calc P.card * (1 + R * r) = ∑ _x ∈ P, (1 + R * r) := by simp [Finset.sum_const]
+      _ ≤ ∑ x ∈ P, (ball D W x R).card := Finset.sum_le_sum hball_lb
+  have hmul : P.card * (2 * (1 + R * r) + (P.card - 1)) ≤ P.card * (2 * W.card) := by
+    have h1 : P.card * (2 * (1 + R * r) + (P.card - 1)) =
+        2 * (P.card * (1 + R * r)) + P.card * (P.card - 1) := by ring
+    have h2 : P.card * (2 * W.card) = 2 * P.card * W.card := by ring
+    omega
+  have hdiv : 2 * (1 + R * r) + (P.card - 1) ≤ 2 * W.card := Nat.le_of_mul_le_mul_left hmul hPpos
+  have hRT_eq : 2 * R + (T - R) = R + T := by omega
+  have hadd : (R + T) * r = 2 * (R * r) + (T - R) * r := by
+    rw [← hRT_eq]; ring
+  omega
+
+/-- **Unconditional `19/24 q r ≈ 0.7917 q r` Open Constant-Degree Ball Bound (`graded_const_full_ge_19_24`):**
+Feeds `graded_const_ge_mid` into Section 13's `two_free_cut_lower_bound_of_ge_sqrt` at cut
+`M = R + K` (for any free `K` with `3 * K ≤ 2 * R`), proving the exact closed-form inequality
+yielding **`19/24 q r - O(r √q)`** at `K = 2 * R / 3` (beating the `(1 - e⁻¹) ≈ 0.6321 q r`
+full-`CHAt` open-ball ODE ceiling by `+16` percentage points unconditionally!). -/
+theorem graded_const_full_ge_19_24 {D : CH.Digraph} {H : Finset ℕ} {q r a R K : ℕ}
+    (hr : r ≤ q) (hKR : 3 * K ≤ 2 * R)
+    (hG : 2 * R + 5 ≤ q)
+    (hquad : 16 * (q + 3) < (q + 5 - 2 * R) * (q + 5 - 2 * R))
+    (ha : a ∈ H) (hfree : QFree D H q)
+    (deg : ∀ t < q - 1, ∀ x ∈ ball D H a t, r ≤ (outN D H x).card) :
+    let N1 := 1 + ((2 * R + K) * r) / 2
+    r * (2 * K + r * (4 * R * K + K * (K - 1))) +
+        2 * N1 * (2 * (1 + (R - K) * r) + (N1 - 1)) ≤
+      4 * N1 * (ball D H a (q - 1)).card := by
+  classical
+  intro N1
+  let M := R + K
+  let A_lb : ℕ → ℕ := fun k => if k < R then 0 else 1 + ((R + k) * r) / 2
+  let g : ℕ → ℕ := fun i => if i ≤ R then 1 + R * r else 1 + (2 * R - i) * r
+  have hA_lb : ∀ k ≤ M, A_lb k ≤ (ball D H a k).card := by
+    intro k hk
+    dsimp only [A_lb]
+    split_ifs with hkR
+    · exact Nat.zero_le _
+    · have hmid := graded_const_ge_mid hr (by omega : R ≤ k) (by omega : k ≤ 2 * R) (by omega : k ≤ q - 1)
+        hG hquad ha hfree (fun t ht x hx => deg t (by omega) x hx)
+      omega
+  have hg_anti : ∀ k < M, g (k + 1) ≤ g k := by
+    intro k hk
+    dsimp only [g]
+    split_ifs with h1 h2 h3
+    · exact le_rfl
+    · omega
+    · have : (2 * R - (k + 1)) * r ≤ R * r := Nat.mul_le_mul_right r (by omega)
+      omega
+    · have : (2 * R - (k + 1)) * r ≤ (2 * R - k) * r := Nat.mul_le_mul_right r (by omega)
+      omega
+  have hg_lb : ∀ i ≤ M, ∀ x ∈ ball D H a i, g i ≤ (ball D (ball D H a (q - 1)) x R).card := by
+    intro i hiM x hx
+    dsimp only [g]
+    split_ifs with hiR
+    · have hsub : ball D H x R ⊆ ball D (ball D H a (q - 1)) x R :=
+        ball_subset_ball_in_ball hx (by omega)
+      have hdeg_x : ∀ t < R, ∀ y ∈ ball D H x t, r ≤ (outN D H y).card := by
+        intro t ht y hy
+        obtain ⟨hyH, j, hjt, wy⟩ := mem_ball.mp hy
+        obtain ⟨_, j0, hj0, w0⟩ := mem_ball.mp hx
+        exact deg (i + t) (by omega) y (mem_ball.mpr ⟨hyH, j0 + j, by omega, w0.append wy⟩)
+      exact (graded_const_of_T_le_half_q_sub_sqrt hr (by omega) hG hquad (ball_subset hx) hfree hdeg_x).trans
+        (card_le_card hsub)
+    · let m_i := 2 * R - i
+      have hm_le : m_i ≤ R := by omega
+      have hsub1 : ball D H x m_i ⊆ ball D (ball D H a (q - 1)) x m_i :=
+        ball_subset_ball_in_ball hx (by omega)
+      have hsub2 : ball D (ball D H a (q - 1)) x m_i ⊆ ball D (ball D H a (q - 1)) x R :=
+        ball_mono_radius hm_le
+      have hquad' : 16 * (q + 3) < (q + 5 - 2 * m_i) * (q + 5 - 2 * m_i) := by
+        have : q + 5 - 2 * R ≤ q + 5 - 2 * m_i := by omega
+        exact lt_of_lt_of_le hquad (Nat.mul_le_mul this this)
+      have hdeg_x : ∀ t < m_i, ∀ y ∈ ball D H x t, r ≤ (outN D H y).card := by
+        intro t ht y hy
+        obtain ⟨hyH, j, hjt, wy⟩ := mem_ball.mp hy
+        obtain ⟨_, j0, hj0, w0⟩ := mem_ball.mp hx
+        exact deg (i + t) (by omega) y (mem_ball.mpr ⟨hyH, j0 + j, by omega, w0.append wy⟩)
+      exact (graded_const_of_T_le_half_q_sub_sqrt hr (by omega) (by omega) hquad'
+        (ball_subset hx) hfree hdeg_x).trans (card_le_card (hsub1.trans hsub2))
+  have hS_eq : ∑ k ∈ range M, A_lb k * (g k - g (k + 1)) =
+      r * ∑ j ∈ range K, (1 + ((2 * R + j) * r) / 2) := by
+    have hsplit : ∑ k ∈ range (R + K), A_lb k * (g k - g (k + 1)) =
+        (∑ k ∈ range R, A_lb k * (g k - g (k + 1))) +
+        (∑ j ∈ range K, A_lb (R + j) * (g (R + j) - g (R + j + 1))) := Finset.sum_range_add _ R K
+    have hz : ∑ k ∈ range R, A_lb k * (g k - g (k + 1)) = 0 :=
+      Finset.sum_eq_zero fun k hk => by
+        have hkR : k < R := mem_range.mp hk
+        simp [A_lb, hkR]
+    rw [show M = R + K from rfl, hsplit, hz, zero_add, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    have hjK : j < K := mem_range.mp hj
+    have hA : A_lb (R + j) = 1 + ((2 * R + j) * r) / 2 := by
+      simp only [A_lb, show ¬ (R + j < R) by omega, ite_false]
+      have : R + (R + j) = 2 * R + j := by omega
+      rw [this]
+    have hdiff : g (R + j) - g (R + j + 1) = r := by
+      dsimp only [g]
+      by_cases hj0 : j = 0
+      · subst hj0
+        simp only [add_zero, le_rfl, ite_true, show ¬ (R + 1 ≤ R) by omega, ite_false]
+        have : (2 * R - (R + 1)) * r + r = R * r := by
+          have : 2 * R - (R + 1) + 1 = R := by omega
+          calc (2 * R - (R + 1)) * r + r = (2 * R - (R + 1) + 1) * r := by ring
+            _ = R * r := by rw [this]
+        omega
+      · simp only [show ¬ (R + j ≤ R) by omega, show ¬ (R + j + 1 ≤ R) by omega, ite_false]
+        have : (2 * R - (R + j + 1)) * r + r = (2 * R - (R + j)) * r := by
+          have : 2 * R - (R + j + 1) + 1 = 2 * R - (R + j) := by omega
+          calc (2 * R - (R + j + 1)) * r + r = (2 * R - (R + j + 1) + 1) * r := by ring
+            _ = (2 * R - (R + j)) * r := by rw [this]
+        omega
+    rw [hA, hdiff, mul_comm]
+  have hsum_j_all : ∀ n, 2 * ∑ j ∈ range n, j = n * (n - 1) := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ k ih =>
+      rw [sum_range_succ]
+      have hmul2 : 2 * ((∑ j ∈ range k, j) + k) = 2 * (∑ j ∈ range k, j) + 2 * k := by ring
+      have : (k + 1) * (k + 1 - 1) = k * (k - 1) + 2 * k := by
+        cases k with
+        | zero => simp
+        | succ m =>
+          have h1 : m + 1 + 1 - 1 = m + 1 := by omega
+          have h2 : m + 1 - 1 = m := by omega
+          rw [h1, h2]; ring
+      omega
+  have hsum_c : ∀ (n c : ℕ), ∑ _j ∈ range n, c = n * c := by
+    intro n c; induction n with
+    | zero => simp
+    | succ k ih => rw [sum_range_succ, ih]; ring
+  have hsum_j : 2 * ∑ j ∈ range K, j = K * (K - 1) := hsum_j_all K
+  have hsum_lin : 2 * ∑ j ∈ range K, (2 * R + j) = 4 * R * K + K * (K - 1) := by
+    have h1 : ∑ j ∈ range K, (2 * R + j) = K * (2 * R) + ∑ j ∈ range K, j := by
+      rw [Finset.sum_add_distrib, hsum_c]
+    have h2 : 2 * (K * (2 * R)) = 4 * R * K := by ring
+    omega
+  have h2sum_bounds :
+      K + r * (∑ j ∈ range K, (2 * R + j)) ≤ 2 * ∑ j ∈ range K, (1 + ((2 * R + j) * r) / 2) ∧
+      2 * ∑ j ∈ range K, (1 + ((2 * R + j) * r) / 2) ≤ 2 * K + r * (∑ j ∈ range K, (2 * R + j)) := by
+    have h1 : ∑ j ∈ range K, (1 + (2 * R + j) * r) ≤
+        ∑ j ∈ range K, (2 * (1 + ((2 * R + j) * r) / 2)) :=
+      Finset.sum_le_sum fun j _ => by omega
+    have h2 : ∑ j ∈ range K, (2 * (1 + ((2 * R + j) * r) / 2)) ≤
+        ∑ j ∈ range K, (2 + (2 * R + j) * r) :=
+      Finset.sum_le_sum fun j _ => by omega
+    rw [← Finset.mul_sum] at h1 h2
+    have e1 : ∑ j ∈ range K, (1 + (2 * R + j) * r) = K + r * ∑ j ∈ range K, (2 * R + j) := by
+      rw [Finset.sum_add_distrib, hsum_c, mul_one, Finset.mul_sum]
+      congr 1; exact Finset.sum_congr rfl fun j _ => mul_comm _ _
+    have e2 : ∑ j ∈ range K, (2 + (2 * R + j) * r) = 2 * K + r * ∑ j ∈ range K, (2 * R + j) := by
+      rw [Finset.sum_add_distrib, hsum_c, Finset.mul_sum]
+      have : K * 2 = 2 * K := by ring
+      rw [this]; congr 1; exact Finset.sum_congr rfl fun j _ => mul_comm _ _
+    exact ⟨e1 ▸ h1, e2 ▸ h2⟩
+  have hAM_eq : A_lb M = N1 := by
+    simp only [A_lb, M, N1, show ¬ (R + K < R) by omega, ite_false]
+    have : R + (R + K) = 2 * R + K := by omega
+    rw [this]
+  have hS_le_sq : 2 * (∑ k ∈ range M, A_lb k * (g k - g (k + 1))) ≤ A_lb M * A_lb M := by
+    rw [hS_eq, hAM_eq]
+    have h4S : 4 * (2 * (r * ∑ j ∈ range K, (1 + ((2 * R + j) * r) / 2))) ≤
+        8 * r * K + r * r * (8 * R * K + 2 * K * (K - 1)) := by
+      have hup := h2sum_bounds.2
+      have hstep1 : 4 * (2 * (r * ∑ j ∈ range K, (1 + ((2 * R + j) * r) / 2))) =
+          4 * r * (2 * ∑ j ∈ range K, (1 + ((2 * R + j) * r) / 2)) := by ring
+      rw [hstep1]
+      calc 4 * r * (2 * ∑ j ∈ range K, (1 + ((2 * R + j) * r) / 2))
+          ≤ 4 * r * (2 * K + r * ∑ j ∈ range K, (2 * R + j)) := Nat.mul_le_mul_left _ hup
+        _ = 8 * r * K + 2 * (r * r) * (2 * ∑ j ∈ range K, (2 * R + j)) := by ring
+        _ = 8 * r * K + r * r * (8 * R * K + 2 * K * (K - 1)) := by rw [hsum_lin]; ring
+    have h4N1 : (1 + (2 * R + K) * r) * (1 + (2 * R + K) * r) ≤ 4 * (N1 * N1) := by
+      have h2N1 : 1 + (2 * R + K) * r ≤ 2 * N1 := by dsimp only [N1]; omega
+      have hsq := Nat.mul_le_mul h2N1 h2N1
+      have : (2 * N1) * (2 * N1) = 4 * (N1 * N1) := by ring
+      omega
+    have hpoly : 8 * r * K + r * r * (8 * R * K + 2 * K * (K - 1)) ≤
+        (1 + (2 * R + K) * r) * (1 + (2 * R + K) * r) := by
+      have hlin : 8 * r * K ≤ 2 * (2 * R + K) * r := by
+        have : 8 * K ≤ 2 * (2 * R + K) := by omega
+        calc 8 * r * K = 8 * K * r := by ring
+          _ ≤ 2 * (2 * R + K) * r := Nat.mul_le_mul_right r this
+      have hquad_K : 8 * R * K + 2 * K * (K - 1) ≤ (2 * R + K) * (2 * R + K) := by
+        have hKK : 2 * K * (K - 1) ≤ 2 * K * K := by
+          have := Nat.mul_le_mul_left (2 * K) (Nat.sub_le K 1)
+          exact this
+        obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hKR
+        have h2R : 2 * R = 3 * K + d := by omega
+        have hexp : (2 * R + K) * (2 * R + K) =
+            8 * R * K + 2 * K * K + (2 * K * K + 4 * K * d + d * d) := by
+          calc (2 * R + K) * (2 * R + K) = (3 * K + d + K) * (3 * K + d + K) := by rw [h2R]
+            _ = 4 * (3 * K + d) * K + 2 * K * K + (2 * K * K + 4 * K * d + d * d) := by ring
+            _ = 8 * R * K + 2 * K * K + (2 * K * K + 4 * K * d + d * d) := by rw [← h2R]; ring
+        omega
+      have hquad_r := Nat.mul_le_mul_left (r * r) hquad_K
+      have hexp2 : (1 + (2 * R + K) * r) * (1 + (2 * R + K) * r) =
+          1 + 2 * (2 * R + K) * r + r * r * ((2 * R + K) * (2 * R + K)) := by ring
+      omega
+    omega
+  have hcut := two_free_cut_lower_bound_of_ge_sqrt (h2m := by omega) (hMT := by omega)
+    ha hfree hA_lb hg_anti hg_lb hS_le_sq
+  rw [hS_eq, hAM_eq] at hcut
+  have hgM : g M = 1 + (R - K) * r := by
+    dsimp only [g, M]
+    by_cases hK0 : K = 0
+    · subst hK0; simp
+    · simp only [show ¬ (R + K ≤ R) by omega, ite_false]
+      congr 2; omega
+  rw [hgM] at hcut
+  have h4S_lb : r * (2 * K + r * (4 * R * K + K * (K - 1))) ≤
+      2 * (2 * (r * ∑ j ∈ range K, (1 + ((2 * R + j) * r) / 2))) := by
+    have hlo := h2sum_bounds.1
+    calc r * (2 * K + r * (4 * R * K + K * (K - 1)))
+        = 2 * r * (K + r * ∑ j ∈ range K, (2 * R + j)) := by rw [← hsum_lin]; ring
+      _ ≤ 2 * r * (2 * ∑ j ∈ range K, (1 + ((2 * R + j) * r) / 2)) := Nat.mul_le_mul_left _ hlo
+      _ = 2 * (2 * (r * ∑ j ∈ range K, (1 + ((2 * R + j) * r) / 2))) := by ring
+  have hcut2 := Nat.mul_le_mul_left 2 hcut
+  have hL : 2 * (2 * (r * ∑ j ∈ range K, (1 + ((2 * R + j) * r) / 2)) +
+      N1 * (2 * (1 + (R - K) * r) + (N1 - 1))) =
+      2 * (2 * (r * ∑ j ∈ range K, (1 + ((2 * R + j) * r) / 2))) +
+      2 * N1 * (2 * (1 + (R - K) * r) + (N1 - 1)) := by ring
+  have hR : 2 * (2 * N1 * (ball D H a (q - 1)).card) = 4 * N1 * (ball D H a (q - 1)).card := by ring
+  omega
+
+/-- **Complete Non-Increasing `T ≤ 2` Ball Law (`graded_noninc_T_le_2_complete`):**
+For ANY `q`-free digraph `H` (`2 ≤ q`), ANY non-increasing `f` with `f 0 ≤ q` (including `f 0 = f 1 = q`),
+if `T ≤ 2`, `T ≤ q - 1`, and `∀ t < T, ∀ x ∈ ball D H a t, f t ≤ (outN D H x).card`, then
+`1 + ∑ i ∈ range T, f i ≤ (ball D H a T).card`. -/
+theorem graded_noninc_T_le_2_complete {D : CH.Digraph} {H : Finset ℕ} {q a T : ℕ} {f : ℕ → ℕ}
+    (hf_anti : ∀ i, i + 1 < T → f (i + 1) ≤ f i)
+    (hf0 : f 0 ≤ q) (hTq : T ≤ q - 1) (hT2 : T ≤ 2)
+    (ha : a ∈ H) (hfree : QFree D H q)
+    (deg : ∀ t < T, ∀ x ∈ ball D H a t, f t ≤ (outN D H x).card) :
+    1 + ∑ i ∈ range T, f i ≤ (ball D H a T).card := by
+  classical
+  have hT_cases : T = 0 ∨ T = 1 ∨ T = 2 := by omega
+  rcases hT_cases with rfl | rfl | rfl
+  · simp only [Finset.range_zero, Finset.sum_empty, add_zero]
+    exact card_pos.mpr ⟨a, self_mem_ball ha⟩
+  · simp only [Finset.sum_range_one]
+    have hsub : insert a (outN D H a) ⊆ ball D H a 1 := by
+      intro v hv
+      rcases mem_insert.mp hv with rfl | hv'
+      · exact self_mem_ball ha
+      · exact ball_step (self_mem_ball ha) (mem_outN.mp hv').1 (mem_outN.mp hv').2
+    have hnot : a ∉ outN D H a := fun h => hfree a 1 le_rfl (by omega) (.step ha (mem_outN.mp h).2 (.refl a))
+    have hc := card_le_card hsub
+    rw [card_insert_of_notMem hnot] at hc
+    have h0 := deg 0 (by omega) a (self_mem_ball ha)
+    omega
+  · simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+    have hq3 : 3 ≤ q := by omega
+    have hf1_le : f 1 ≤ f 0 := hf_anti 0 (by omega)
+    let L1 := outN D H a
+    let W' := (ball D H a 2).erase a
+    have ha_in_B2 : a ∈ ball D H a 2 := self_mem_ball ha
+    have hW'card : W'.card + 1 = (ball D H a 2).card := by
+      have he : W'.card = (ball D H a 2).card - 1 := card_erase_of_mem (s := ball D H a 2) ha_in_B2
+      have hpos : 1 ≤ (ball D H a 2).card := card_pos.mpr ⟨a, ha_in_B2⟩
+      omega
+    have hL1_sub : L1 ⊆ W' := by
+      intro x hx
+      refine mem_erase.mpr ⟨?_, ball_mono_radius (by omega : 1 ≤ 2) (ball_step (self_mem_ball ha) (mem_outN.mp hx).1 (mem_outN.mp hx).2)⟩
+      rintro rfl
+      exact hfree x 1 le_rfl (by omega) (.step ha (mem_outN.mp hx).2 (.refl x))
+    have hL1_card : f 0 ≤ L1.card := deg 0 (by omega) a (self_mem_ball ha)
+    have hL1_deg : ∀ x ∈ L1, f 1 ≤ (outN D W' x).card := by
+      intro x hx
+      have hx1 : x ∈ ball D H a 1 := ball_step (self_mem_ball ha) (mem_outN.mp hx).1 (mem_outN.mp hx).2
+      have hsub : outN D H x ⊆ outN D W' x := by
+        intro v hv
+        obtain ⟨hvH, hxv⟩ := mem_outN.mp hv
+        have hva : v ≠ a := by
+          rintro rfl
+          exact hfree v 2 (by omega) (by omega) (.step (mem_outN.mp hx).1 (mem_outN.mp hx).2 (.step ha hxv (.refl v)))
+        exact mem_outN.mpr ⟨mem_erase.mpr ⟨hva, ball_step hx1 hvH hxv⟩, hxv⟩
+      exact (deg 1 (by omega) x hx1).trans (card_le_card hsub)
+    -- Suffices to show f 0 + f 1 ≤ W'.card!
+    suffices hW' : f 0 + f 1 ≤ W'.card by omega
+    by_cases hL1_e : L1 = ∅
+    · rw [hL1_e, card_empty] at hL1_card; omega
+    have hL1ne : L1.Nonempty := nonempty_iff_ne_empty.mpr hL1_e
+    by_cases hcyc : ∃ x ∈ L1, (outN D L1 x).card = 0
+    · obtain ⟨x, hxL1, hx0⟩ := hcyc
+      have hdisj : Disjoint L1 (outN D W' x) := by
+        rw [Finset.disjoint_left]
+        intro v hv1 hv2
+        have : v ∈ outN D L1 x := mem_outN.mpr ⟨hv1, (mem_outN.mp hv2).2⟩
+        have := card_pos.mpr ⟨v, this⟩; omega
+      have hsub : L1 ∪ outN D W' x ⊆ W' := union_subset hL1_sub outN_subset
+      have hc := card_le_card hsub
+      rw [card_union_of_disjoint hdisj] at hc
+      have := hL1_deg x hxL1; omega
+    · -- Every x ∈ L1 has outdeg_{L1}(x) ≥ 1 ⇒ L1 contains a simple cycle C of length L ≥ q + 1!
+      have hminL1 : ∀ x ∈ L1, 1 ≤ (outN D L1 x).card := by
+        intro x hx; by_contra h; exact hcyc ⟨x, hx, by omega⟩
+      have hL1_free : QFree D L1 q :=
+        (hfree.mono_set ((erase_subset _ _).trans ball_subset)).mono_set hL1_sub
+      obtain ⟨L, c, hLq, hcmem, hcinj, hcarc⟩ := exists_simple_cycle hL1_free hL1ne hminL1
+      have hLpos : 1 ≤ L := by omega
+      let C := (range L).image c
+      have hCsub : C ⊆ W' := by
+        intro z hz; obtain ⟨i, hi, rfl⟩ := mem_image.mp hz
+        exact hL1_sub (hcmem i (mem_range.mp hi))
+      have hCcard : C.card = L := by
+        rw [card_image_of_injOn (fun i hi j hj h => hcinj i (mem_range.mp hi) j (mem_range.mp hj) h), card_range]
+      have hc0L1 : c 0 ∈ L1 := hcmem 0 (by omega)
+      have hCout : (outN D C (c 0)).card ≤ L - q := by
+        have hsub : outN D C (c 0) ⊆ (Ico 1 (L - q + 1)).image (fun s => c (s % L)) := by
+          intro v hv
+          obtain ⟨hvC, h0v⟩ := mem_outN.mp hv
+          obtain ⟨j, hjr, rfl⟩ := mem_image.mp hvC
+          have hj : j < L := mem_range.mp hjr
+          have hj0 : j ≠ 0 := fun h => hL1_free (c 0) 1 le_rfl (by omega)
+            (.step hc0L1 (h ▸ h0v) (.refl (c 0)))
+          have hj_le : j ≤ L - q := by
+            by_contra hgt
+            have hw := cycle_walk hLpos hcmem hcarc (L - j) j hj
+            have hmod : (j + (L - j)) % L = 0 := by
+              have : j + (L - j) = L := by omega
+              rw [this, Nat.mod_self]
+            rw [hmod] at hw
+            exact hL1_free (c 0) (L - j + 1) (by omega) (by omega)
+              (.step (hcmem j hj) h0v hw)
+          exact mem_image.mpr ⟨j, mem_Ico.mpr ⟨by omega, by omega⟩, by rw [Nat.mod_eq_of_lt hj]⟩
+        exact (card_le_card hsub).trans (card_image_le.trans (by simp [Nat.card_Ico]))
+      have hsplit : outN D W' (c 0) ⊆ outN D C (c 0) ∪ (W' \ C) := by
+        intro v hv
+        by_cases hvC : v ∈ C
+        · exact mem_union_left _ (mem_outN.mpr ⟨hvC, (mem_outN.mp hv).2⟩)
+        · exact mem_union_right _ (mem_sdiff.mpr ⟨(mem_outN.mp hv).1, hvC⟩)
+      have h1 := (hL1_deg (c 0) hc0L1).trans ((card_le_card hsplit).trans (card_union_le _ _))
+      have h2 := card_sdiff_add_card_eq_card hCsub
+      omega
+
+/-- **Diagonal `f 0 = f 1 = q`, `f 2 ≤ 1` Closure at `T = 3` (`graded_noninc_T_le_3_diag_f2_le_1`):**
+Combines `graded_noninc_T_le_2_complete` and Section 16's `sl0_t2_f0_eq_q_eq_f1_d1` to prove
+`1 + q + q + f 2 ≤ (ball D H a 3).card` for `4 ≤ q`, `f 0 = q`, `f 1 = q`, `f 2 ≤ 1`. -/
+theorem graded_noninc_T_le_3_diag_f2_le_1 {D : CH.Digraph} {H : Finset ℕ} {q a f2 : ℕ}
+    (hq : 4 ≤ q) (hf2 : f2 ≤ 1) (ha : a ∈ H) (hfree : QFree D H q)
+    (deg0 : q ≤ (outN D H a).card)
+    (deg1 : ∀ x ∈ ball D H a 1, q ≤ (outN D H x).card)
+    (deg2 : ∀ x ∈ ball D H a 2, f2 ≤ (outN D H x).card) :
+    1 + q + q + f2 ≤ (ball D H a 3).card := by
+  classical
+  have hB2 : 1 + q + q ≤ (ball D H a 2).card := by
+    have h := graded_noninc_T_le_2_complete (f := fun _ => q) (fun _ _ => le_rfl) le_rfl (by omega) le_rfl ha hfree
+      (fun t ht x hx => by
+        by_cases h0 : t = 0
+        · subst h0
+          obtain ⟨_, j, hj, w⟩ := mem_ball.mp hx
+          have hj0 : j = 0 := by omega
+          subst hj0; cases w; exact deg0
+        · have h1 : t = 1 := by omega
+          subst h1; exact deg1 x hx)
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add] at h
+    omega
+  by_cases hf20 : f2 = 0
+  · subst hf20
+    have := card_le_card (ball_mono_radius (D := D) (W := H) (u := a) (by omega : 2 ≤ 3))
+    omega
+  have hf21 : f2 = 1 := by omega
+  subst hf21
+  have hsub23 : ball D H a 2 ⊆ ball D H a 3 := ball_mono_radius (by omega)
+  have hsplit := card_sdiff_add_card_eq_card hsub23
+  by_cases hL3 : 1 ≤ (ball D H a 3 \ ball D H a 2).card
+  · omega
+  -- |L_3| = 0 ⇒ B_2 is closed ⇒ W' = B_2 \ {a} has δ⁺(W') ≥ 1, |L_1| ≥ q, outdeg_{W'}(L_1) ≥ q!
+  have hL3_0 : (ball D H a 3 \ ball D H a 2).card = 0 := by omega
+  let W' := (ball D H a 2).erase a
+  let X := outN D H a
+  have ha2 : a ∈ ball D H a 2 := self_mem_ball ha
+  have hW'c : W'.card + 1 = (ball D H a 2).card := by
+    have he : W'.card = (ball D H a 2).card - 1 := card_erase_of_mem (s := ball D H a 2) ha2
+    have := card_pos.mpr ⟨a, ha2⟩
+    omega
+  have hXsub : X ⊆ W' := by
+    intro x hx
+    refine mem_erase.mpr ⟨fun h => hfree a 1 le_rfl (by omega) (.step ha (h ▸ (mem_outN.mp hx).2) (.refl a)),
+      ball_mono_radius (by omega : 1 ≤ 2) (ball_step (self_mem_ball ha) (mem_outN.mp hx).1 (mem_outN.mp hx).2)⟩
+  have hno_a : ∀ y ∈ W', D y a = false := by
+    intro y hy
+    by_contra hya
+    have hya' : D y a = true := by revert hya; cases D y a <;> simp
+    obtain ⟨hyne, hyB2⟩ := mem_erase.mp hy
+    obtain ⟨hyH, j, hj2, wy⟩ := mem_ball.mp hyB2
+    have hj1 : 1 ≤ j := by
+      cases j with
+      | zero => cases wy; exact absurd rfl hyne
+      | succ _ => omega
+    exact hfree a (j + 1) (by omega) (by omega) (wy.snoc ha hya')
+  have hXdeg : ∀ x ∈ X, q ≤ (outN D W' x).card := by
+    intro x hx
+    have hx1 : x ∈ ball D H a 1 := ball_step (self_mem_ball ha) (mem_outN.mp hx).1 (mem_outN.mp hx).2
+    have hsub : outN D H x ⊆ outN D W' x := by
+      intro v hv
+      obtain ⟨hvH, hxv⟩ := mem_outN.mp hv
+      have hva : v ≠ a := fun h => by
+        have := hno_a x (hXsub hx); rw [h] at hxv; simp [this] at hxv
+      exact mem_outN.mpr ⟨mem_erase.mpr ⟨hva, ball_step hx1 hvH hxv⟩, hxv⟩
+    exact (deg1 x hx1).trans (card_le_card hsub)
+  have hmin : ∀ y ∈ W', 1 ≤ (outN D W' y).card := by
+    intro y hy
+    have hy2 : y ∈ ball D H a 2 := mem_of_mem_erase hy
+    have hsub : outN D H y ⊆ outN D W' y := by
+      intro v hv
+      obtain ⟨hvH, hyv⟩ := mem_outN.mp hv
+      have hv3 : v ∈ ball D H a 3 := ball_step hy2 hvH hyv
+      have hv2 : v ∈ ball D H a 2 := by
+        by_contra hvnot
+        have : 0 < (ball D H a 3 \ ball D H a 2).card := card_pos.mpr ⟨v, mem_sdiff.mpr ⟨hv3, hvnot⟩⟩
+        omega
+      have hva : v ≠ a := fun h => by
+        have := hno_a y hy; rw [h] at hyv; simp [this] at hyv
+      exact mem_outN.mpr ⟨mem_erase.mpr ⟨hva, hv2⟩, hyv⟩
+    exact (deg2 y hy2).trans (card_le_card hsub)
+  have hW'ge : 2 * q + 1 ≤ W'.card :=
+    sl0_t2_f0_eq_q_eq_f1_d1 hq (hfree.mono_set ((erase_subset _ _).trans ball_subset))
+      hXsub deg0 hXdeg hmin
+  have hB23 := card_le_card hsub23
+  omega
+
 end LeanCH.Kernel.GradedLinear
