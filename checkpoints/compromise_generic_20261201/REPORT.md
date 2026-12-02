@@ -1,0 +1,29 @@
+# Generic compromise payment
+
+## 1 December — verification and free-degree counting
+
+Two further free-parameter identities are now checked. The [cut identity](../compromise_eleven_20261201/el_FourReturns.lean) cancels crossing arcs between arbitrary disjoint sides and retains the internal arcs on each side. Equality of summed pointwise payments forces each individual payment to be exact. In the degree-eleven application these facts eliminate four returning columns even in an arbitrarily large graph.
+
+The [parent threshold](../compromise_eleven_20261201/el_ParentThreshold.lean) also passed local Lean with the standard axioms. Every column entering a parent is missed by every row that parent hits. Counting the heads of a low-internal-degree parent gives a threshold bound for arbitrary row, column, parent and reserve sets, with the degree and all sizes free. Order 33 in the degree-eleven problem is the case where the reserve contains only the root.
+
+The cyclic composition theorem passed the [public Lean build](https://github.com/brielms/caccetta-haggkvist-lean/actions/runs/46818075652). The degree-eleven work also produced three lemmas with the degree and induced sets free. The [counting file](../compromise_eleven_20261201/el_NineReturns.lean) bounds induced arcs by summing the local triangle inequality, bounds oriented arcs by unordered pairs, and counts row-column omissions from either end. The [transport consequence](../compromise_eleven_20261201/el_Remaining.lean) finds a root below the sharp payment for any outdegree at least two under global failure and a Seymour witness. Both files passed local guarded Lean checks. The arbitrary-graph payment law is open.
+
+## 1 December 2026 — cyclic potential and the radius needed for payment
+
+**Proved in Lean.** In a cyclic composition, let `Lᵢ` be the nonempty layers, with all arcs from each layer to the next and arbitrary arcs inside each layer. The successor may be any permutation with no orbit of length one or two. Write `sᵢ = |Lᵢ|` and `Pᵢ = sᵢ₊₁ − sᵢ − sᵢ₋₁`. For every vertex in layer i, its ambient compromise slack equals its internal slack plus `Pᵢ₊₁ − Pᵢ`. Here slack means `|N⁺⁺| + in − 2·out` in the indicated graph. If every layer contains a vertex with nonnegative internal slack, a layer minimizing P supplies an ambient witness. The proof identifies the actual first, second and incoming neighbourhoods. It allows unequal layers and unequal internal degrees. See [slack_step and exists_nonnegative](cg_CyclicPotential.lean).
+
+**Refuted on paper.** No fixed radius R ≥ 1 suffices, uniformly in d, to pay a rich root from in-degree deficits in that radius under the assumption that the compromise fails throughout the radius. This holds for the underlying undirected ball, so it includes both directions of payment.
+
+Take `m = 2R + 4` cyclic layers, `d = 1 + 7·2^(m−2)`, and `sᵢ = d − 2^i` for representatives `0 ≤ i < m`. Join layer i completely to layer i+1. Within i use the interval circulant with steps 1 through `tᵢ = d − sᵢ₊₁`, reading the next index cyclically. For i < m−1 we have `sᵢ ≥ 3tᵢ + 1` because `d ≥ 7·2^i + 1`. At the wrap, `tᵢ = 1`. Each circulant has internal in-degree, out-degree and strict second degree tᵢ. A walk of at most three steps that leaves a layer cannot return. The whole graph is loopless, has no digon or directed triangle, and has constant out-degree d.
+
+For `1 ≤ i ≤ m−3`, every vertex has surplus `sᵢ₋₁ − sᵢ₊₁ = 3·2^(i−1)` and slack `sᵢ₋₁ + sᵢ₊₂ − 2sᵢ₊₁ = −2^(i−1)`. Center the ball in layer R+1. Each undirected step changes the layer index by at most one, so the whole ball lies in these layers. Its total available deficit is zero and the root has positive demand even at the sharp rate d−1. The compensation occurs outside the ball. This refutes a bounded-radius premise for payment. The global failure premise of the original payment law remains open.
+
+**Direct graph checks on Colab.** At radius one the graph has order 615 and degree 113. At radius two it has order 3337 and degree 449. Bitset adjacency and two-step reach verified the stated surplus and slack on each layer orbit, and an undirected breadth-first search found zero deficit throughout each ball. See [probe](radius_tower.py) and [output](radius_tower.log).
+
+**Next proof obligation.** For a general out-regular counterexample, identify a finite family of induced subgraphs, each with an internal witness, and a successor map with an integer potential P such that each state i supplies a vertex x with ambient slack at least its internal slack plus `P(successor i) − P(i)`. A minimum of P closes the argument. Cyclic compositions give such states and an explicit P. Constructing them, or a substitute for them, in an arbitrary digraph is open.
+
+## Earlier checkpoints
+
+**Proved in Lean according to the saved checks.** The mixed transport theorem turns a pointwise payment law on heads and parents into in-regularity. Its extension allows second in-neighbours. The frame capture and return-cost inequalities bound how deficits can be paid. See [mixed transport](cg_MixedTransport.lean), [its check](cg_MixedTransport.out), [frame inequalities](cg_Frame.lean) and [their check](cg_Frame.out).
+
+**Solver status.** The earlier degree-11 real-graph search returned UNKNOWN at its 1505-second limit. See [log](rf_11_45_yAZ.log).

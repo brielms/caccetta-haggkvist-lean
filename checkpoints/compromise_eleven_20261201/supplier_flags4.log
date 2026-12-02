@@ -1,0 +1,8 @@
+k=4 rho=1 n=20 method=highs-ipm types=685 eq=532 inequalities=590
+  status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+k=4 rho=2 n=20 method=highs-ipm types=1187 eq=831 inequalities=867
+  status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+k=4 rho=3 n=20 method=highs-ipm types=1397 eq=937 inequalities=923
+  status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+k=4 rho=4 n=20 method=highs-ipm types=1429 eq=951 inequalities=923
+  status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
