@@ -9,7 +9,7 @@ from emit_order33_weights import lookup_tree
 from verify_order33 import triple_code
 
 
-def emit(src,folder,module):
+def emit(src,folder,module,table_only=False):
     cert = json.loads(src.read_text())
     assert cert["k"]==4
     n,d,h,rho = (cert[key] for key in ("n","d","h","rho"))
@@ -17,7 +17,11 @@ def emit(src,folder,module):
     marked = z if rho is None else rho
     sizes = (d,marked,z-marked,h)
     table = {}
-    double = not cert["simple"] or any(
+    witness = not cert["simple"] and rho != 0
+    if witness and (any(cert.get(k) for k in ("second_group","underpaid","edge_growth","deletion","common_heads","completion","pivot"))
+                    or cert.get("max_returns") is not None):
+        raise ValueError("The witnessed replay supports the ordinary row budgets")
+    double = (not witness and not cert["simple"]) or any(
         tag in ("neutral_budget", "row_ceiling") for (_,tag),_ in cert["inequalities"])
     if double:
         assert rho == 0
@@ -38,6 +42,9 @@ def emit(src,folder,module):
     proof_type = "TwoGroup.Weights" if double else "Row"
     proof_term = "affineTerm (extensions shape) (TwoGroup.forms shape weights)" if double else "term shape weights"
     imports = "cg_TwoGroupTable" if double else "cg_BudgetTable"
+    if witness:
+        proof_term = "WitnessBudget.witnessTerm shape weights"
+        imports = "cg_WitnessScore"
     start = [f"import checkpoints.compromise_generic_20261201.{imports}","",
              f"namespace CH.CompromiseGeneric.Cases.{case}","open BudgetTable Four","",
              f"def shape : Shape := ⟨{d},{h},{z},{marked},{str(rho is not None).lower()}⟩",""]
@@ -63,6 +70,8 @@ def emit(src,folder,module):
     table_lines += ["",f"def weights (code : Nat) : {proof_type} :=","  "+tree(chunks),"",
                     f"end CH.CompromiseGeneric.Cases.{case}",""]
     (folder/f"{case}_table.lean").write_text("\n".join(table_lines))
+    if table_only:
+        return
     lines = [f"import {module}.{case}_table","",f"namespace CH.CompromiseGeneric.Cases.{case}",
              "open BudgetTable Four","","set_option maxHeartbeats 0","set_option maxRecDepth 16384",""]
     for p in range(256):

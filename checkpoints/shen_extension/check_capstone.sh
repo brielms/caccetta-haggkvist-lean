@@ -3442,13 +3442,13 @@ r18=checkpoints/compromise_eighteen_20261202
 compile "$r18/max20/Palette.lean"
 compile "$r18/max20/Window.lean"
 compile "$r18/max20/PackedReplay.lean"
-for folder in "$r18"/compact/r{3..8} "$r18"/max20/packed; do
+for folder in "$r18"/compact/r{3..8} "$r18"/max20/packed "$r18"/compact/h20r{1..5}; do
   for src in "$folder"/g[0-9]*.lean "$folder"/weights.lean "$folder"/data.lean \
       "$folder"/proof[0-9]*.lean "$folder"/factors.lean "$folder"/p[0-9]*.lean "$folder"/checks.lean; do
     compile "$src"
   done
 done
-for sub in r{9..16}; do
+for sub in r{9..16} h20r{6..15}; do
   folder="$r18/affine/$sub"
   for src in "$folder"/*_table.lean "$folder"/*_checks.lean; do
     compile "$src"
@@ -3456,6 +3456,8 @@ for sub in r{9..16}; do
 done
 compile "$r18/max20/PackedCase.lean"
 compile "$r18/et_Return19.lean"
+compile "$r18/et_Return20.lean"
+compile "$r18/max20/Exclude20.lean"
 compile "checkpoints/compromise_generic_20261201/cg_SimultaneousReturns.lean"
 compile "checkpoints/triangle_arbitrary_20261202/ShellSegment.lean"
 compile "checkpoints/triangle_arbitrary_20261202/ShellReturns.lean"

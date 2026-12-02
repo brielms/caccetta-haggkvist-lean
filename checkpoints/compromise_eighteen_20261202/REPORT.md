@@ -1,5 +1,8 @@
 # Degree eighteen on the triangle row
 
+The [order-53 proof](et_Order53.lean) covers all positive orders through 53. At the remaining order 54, every putative 18-outregular counterexample has maximum indegree exactly 19. The lower bound comes from the earlier exclusion of an indegree-regular counterexample. The upper bound now includes the final unconditional [ceiling theorem](max20/Exclude20.lean) and its [Lean receipt](max20/ceiling19-receipt.log). At a root of indegree 19, the [checked return bound](et_Return19.lean) permits only zero, one or two returns. Order 54 is open.
+
+
 ## Return counts and deletion at 21:00 UTC
 
 Lean verified that order 54 cannot have maximum indegree 20 if all such maxima have zero returns. The proof uses the 76-entry packed replay and the general packing argument. Counts 1 through 7 have since finished separate positive-return replays. The other positive cases are being replayed on the named verification and maximum-20 runtimes. The unconditional ceiling still awaits the theorem combining all fifteen positive counts. [Conditional ceiling](max20/PackedCase.lean), [packed receipts](max20/receipt.log), [case report](max20/REPORT.md)
