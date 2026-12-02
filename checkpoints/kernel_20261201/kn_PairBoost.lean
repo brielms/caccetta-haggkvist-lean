@@ -262,16 +262,9 @@ theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_e
     t_eff * (r - d) + a * d ≤ (puncture F U z0 a).card := by
   classical
   have ch_d : CHdegAt q d := LeanCH.BR.ExtCapstoneDegree.capstone_degree d2 (dr.trans rq) win
-  have hqd_ge : t_eff * (r - d) + a * d ≤ q * d := by
-    have h2d : 2 * d ≤ d * d := Nat.mul_le_mul_right d d2
-    have ha2 : a * d = (a - 2) * d + 2 * d := by
-      rcases (show a = 1 ∨ 2 ≤ a by omega) with rfl | ha2'
-      · omega
-      · rw [← Nat.add_mul, Nat.sub_add_cancel ha2']
-    omega
   by_cases ht0 : t_eff = 0
   · subst ht0
-    simp only [zero_mul, zero_add]
+    simp only [zero_mul, zero_add] at reach ⊢
     have hdep : a ≤ LeanCH.BR.ExtFloorDepth.depth q d d := by
       unfold LeanCH.BR.ExtFloorDepth.depth
       apply le_min aq
@@ -286,9 +279,15 @@ theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_e
     have hf := LeanCH.BR.ExtFloorDepth.floor_to_depth free hz0 degD d2 le_rfl (dr.trans rq) win hsq hdep
     rw [← puncture_card] at hf
     rw [Nat.mul_comm]; exact hf
-  -- Now 1 ≤ t_eff! Prove for all j with t_eff ≤ j ≤ a by strong induction on j.
+  -- Now 1 ≤ t_eff (hence 2 ≤ a)! Prove for all j with t_eff ≤ j ≤ a by strong induction on j.
   have ht1 : 1 ≤ t_eff := by omega
   let P0 := t_eff * (r - d)
+  change P0 + (a - 2) * d + d * d ≤ q * d at reach
+  have hqd_ge : P0 + a * d ≤ q * d := by
+    have h2d : 2 * d ≤ d * d := Nat.mul_le_mul_right d d2
+    have ha2 : a * d = (a - 2) * d + 2 * d := by
+      rw [← Nat.add_mul, Nat.sub_add_cancel (by omega : 2 ≤ a)]
+    omega
   have hbase_eq : P0 + t_eff * d = r * t_eff := by
     dsimp only [P0]
     rw [← Nat.mul_add, Nat.sub_add_cancel dr, Nat.mul_comm]
@@ -369,7 +368,7 @@ theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_e
           omega
         have hshort : (bfs F U z0 (t_eff + 1)).card + e0 < d := by
           have : P0 + (t_eff + 1) * d = t_eff * r + d := by
-            rw [Nat.add_mul, one_mul, ← add_assoc, hbase_eq, Nat.mul_comm]
+            rw [Nat.add_mul, one_mul, ← add_assoc, hbase_eq, Nat.mul_comm r t_eff]
           omega
         by_cases hpbig : d + e0 ≤ p
         · -- Every v ∈ U0 has outdeg_{U0}(v) ≥ d ⇒ U0 is closed with minOut ≥ d ⇒ q*d < |U0|!
@@ -423,8 +422,8 @@ theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_e
             have h1 : k0 * r + r = t_eff * r := by rw [← hk0_eq, Nat.add_mul, one_mul]
             have h2 : (t_eff - 1) * d ≤ (a - 2) * d := Nat.mul_le_mul_right d (by omega)
             have h3 : (t_eff - 1) * d + d = t_eff * d := by
-              rw [← Nat.add_mul, Nat.sub_add_cancel ht1]
-            have h4 : P0 + t_eff * d = t_eff * r := by rw [hbase_eq, Nat.mul_comm]
+              rw [show (t_eff - 1) * d + d = ((t_eff - 1) + 1) * d by ring, Nat.sub_add_cancel ht1]
+            have h4 : P0 + t_eff * d = t_eff * r := by rw [hbase_eq, Nat.mul_comm r t_eff]
             omega
           omega
     · -- Inductive step: j = s + 2 with t_eff ≤ s and s + 2 ≤ a!
@@ -632,6 +631,7 @@ theorem pair_column_cap_boost {D : CH.Digraph} {V Pred : Finset ℕ} {u q r k h 
   rw [card_image_of_injective _ hinj, card_insert_of_notMem hfresh] at hold
   have hballs := single_vertex_two_balls (i := q - k) (j := k) hf (by omega) (hmem z (uw zu))
   rw [ball_card_bfs (hmem z (uw zu)), ← puncture_card, sz] at hballs
+  rw [Nat.mul_comm (q - k) d] at hgrowth
   omega
 
 /-! ### 4. Variable-`Δ` cap count and boosted pair-count budget -/
@@ -777,9 +777,19 @@ theorem graph_budget_boost {D : CH.Digraph} {V : Finset ℕ} {q r u k e d h tcap
     rw [hdep]
     have hmulZ : ((teff * (r - d) : ℕ) : ℤ) = ((teff : ℕ) : ℤ) * ((r : ℤ) - d) := by
       push_cast [Nat.cast_sub dr]; rfl
-    change (LeanCH.BR.ClaudePair.inR U R x).card + 1 + teff * (r - d) + d * (q - k) ≤
-      U.card + h + h * (d - (e + 1)) + ((bfs D V u (k + 1)).card - q) at cut
-    omega
+    have hcutZ : ((LeanCH.BR.ClaudePair.inR U R x).card : ℤ) + 1 +
+        ((teff * (r - d) : ℕ) : ℤ) + ((d * (q - k) : ℕ) : ℤ) ≤
+        (U.card : ℤ) + ((h + h * (d - (e + 1)) + ((bfs D V u (k + 1)).card - q) : ℕ) : ℤ) := by
+      have hcut' : (LeanCH.BR.ClaudePair.inR U R x).card + 1 + teff * (r - d) + d * (q - k) ≤
+          U.card + (h + h * (d - (e + 1)) + ((bfs D V u (k + 1)).card - q)) := by
+        change _ ≤ U.card + h + h * (d - (e + 1)) + ((bfs D V u (k + 1)).card - q) at cut
+        omega
+      exact_mod_cast hcut'
+    rw [hmulZ] at hcutZ
+    change ((LeanCH.BR.ClaudePair.inR U R x).card : ℤ) +
+      (((d * (q - k) : ℕ) : ℤ) - ((h + h * (d - (e + 1)) + ((bfs D V u (k + 1)).card - q) : ℕ) : ℤ) +
+        ((teff : ℕ) : ℤ) * ((r : ℤ) - d)) ≤ (U.card : ℤ) - 1
+    linarith
   have cap := cap_count_var (U := U) (R := R)
     (fun x _ h => h.1 rfl) (fun _ _ _ _ h => LeanCH.BR.ExtPairPaths.asymm free hu half h)
     ell Δ lower upper
