@@ -1,0 +1,17 @@
+# Deletion, bounded indegrees and the exact remaining cases
+
+## Reducing the order and degree conditions
+
+If a digraph of order $n$ and minimum outdegree $d$ violates a fixed positive cycle cutoff $q$, keep exactly $d$ edges in each outgoing row. Make $qk+1$ copies in a circle and join each vertex to every vertex of the next $k$ copies. Projection of a short closed walk to the circle either stays in one fibre or contradicts the forbidden modular step length. Each row now has exactly $D=kn+d$ edges. Each indegree lies between $kn$ and $(k+1)n$, irrespective of the old indegrees. The new order $N=(qk+1)n$ satisfies $qD-N=qd-n$ exactly. Taking large $k$ preserves the order shortfall and keeps the additive indegree error bounded independently of $D$. [Construction and counting proof](NearRegular.lean)
+
+The previous substitution in the opposite direction, with a circulant inside each vertex, provides enough slack to prescribe any shortfall $t$ before doing this. For each fixed band width $C$ it suffices to settle all sufficiently high $D$ at just $N=qD-t$, with each outgoing row exactly $D$ and every indegree within $C$ of $D$. The threshold may grow with $C$. [Fixed-shortfall theorem](FixedShortfall.lean)
+
+For $q=3$ choose $t=1$. Maximizing the descending indegrees among regular triangle-free orientations that stay in the same band gives the two alternatives in the [combined theorem](../Frontier.lean). The outstanding proof must exclude both the many endpoint indegrees and the large second neighbourhoods. A concentration argument requiring fewer than $D+1-2C$ endpoint vertices, or an upper bound on one second neighbourhood, would need additional evidence from the graph.
+
+The independent deletion argument uses the previous full rung. At $n\le3d-1$ every pair has a common parent. For a root $y$ and a parent $p$, write $k$ for the number of heads of $p$ that are neutral to $y$ and have no common outgoing head with $y$. If $k>0$, their outgoing rows fit inside the set left after removing the incoming neighbours of $p$, the outgoing neighbours of $y$, and both distinguished vertices. The induced-set bound on those $k$ vertices yields $3I(p)+2k+6d+7\le3n$. Their union over parents covers all such neutrals. Applying this cover at the larger degrees in the exact-shortfall reduction would itself require the predecessor rung. [Capacity and cover](ParentCover.lean)
+
+## A failed way to choose weights
+
+For a weight distribution $p$, write $i(x)$, $o(x)$, and $z(x)$ for the total weight of the parents, heads and neutral vertices of $x$. A common distribution with $i(x)\le z(x)$ and $i(x)\le o(x)$ in every column would give $p(x)+3i(x)\le1$. The Colab search found a strongly connected, triangle-free 2-outregular graph of order eight for which no such distribution exists. A nonnegative integer combination of the proposed inequalities gives $\sum p\le0$ with coefficient exactly one in every column. Lean checks the graph and the exact separating certificate. This excludes that proposed sufficient condition on unrestricted regular hosts. [Lean certificate](IncompatibleWeights.lean)
+
+Both probes detached from the named Colab CLI session `tri17-paired-kernel`. The first, PID 86806, used strict second neighbours and found a six-vertex example. The regular search, PID 88027, relaxed that term to all neutral vertices. Both exit records were zero. The script accepts `--regular --neutral` for the second run. [Script](measure_intersection.py), [first log](measure.log) and [regular graph log](regular_measure.log)

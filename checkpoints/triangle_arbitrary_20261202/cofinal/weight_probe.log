@@ -1,0 +1,4 @@
+n steps maxWeight assignments equalityCases
+4 (1,) 8 2186 10
+7 (1, 2) 4 26041 15
+10 (1, 2, 3) 2 19682 0

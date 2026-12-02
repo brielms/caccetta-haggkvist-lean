@@ -1,5 +1,7 @@
 # Generic compromise payment
 
+The unrestricted proof search now has a [combined restart report](../triangle_arbitrary_20261202/REPORT.md). The [fixed-shortfall reduction and Hall alternatives](../triangle_arbitrary_20261202/Frontier.lean) isolate the remaining problem at exactly $n=3r-1$ in graphs with bounded additive indegree error. The full triangle remains open. The degree-18 result now covers every positive order through [53](../compromise_eighteen_20261202/et_Order53.lean).
+
 ## Verified triangle rungs
 
 Degree seventeen is closed at every positive order through 51. The final unconditional theorem passed Lean 4.35.0 with zero diagnostics and the three standard axioms. Degree eighteen is now active, with target order 54. [Degree-17 theorem](../compromise_seventeen_20261202/sv_Triangle.lean) and [degree-18 report](../compromise_eighteen_20261202/REPORT.md).

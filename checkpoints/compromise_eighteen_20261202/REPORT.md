@@ -1,5 +1,11 @@
 # Degree eighteen on the triangle row
 
+## 2 December, through order 53
+
+Lean checked the unconditional degree-18 theorem for every positive order at most 53, with zero diagnostics and the standard axioms. The maximum-indegree-19 case uses a direct table at order 53. The other possible maxima at that order are excluded by adding a source and using the degree-18 tables for maximum indegrees 21 and 22 at order 54. [Theorem](et_Order53.lean) and [mixed padding argument](et_Padding.lean)
+
+**Order 54 alone remains.** The high-indegree tables already exclude maxima 21 and 22 there. The frontier comprises maxima 19 and 20. Some return-count cases have fitted weights or verified individual tables, but a complete Lean cover for those two maxima is missing. In particular, the five two-root trials at overlaps 7 through 11 produced no certificate for the zero-return configuration at maximum 19. The order-53 and two high-indegree proof bundles, sources and receipts are preserved. The arbitrary-degree work now has a separate [report](../triangle_arbitrary_20261202/REPORT.md).
+
 ## 15:21 UTC on 2 December
 
 Lean verified the unconditional [degree-18 theorem through order 52](et_Order.lean) with zero diagnostics and the three standard axioms. It deletes one vertex at order 52, applies the [degree-17 theorem](../compromise_seventeen_20261202/sv_Triangle.lean), and pads smaller positive orders. The remaining orders are 53 and 54.
