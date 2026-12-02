@@ -3,17 +3,17 @@
 <style>.t{fill:#57606a}.g{stroke:#d0d7de;stroke-width:.6}.ax{stroke:#8c959f;stroke-width:1}.sub{fill:#f6f8fa}@media (prefers-color-scheme:dark){.t{fill:#9198a1}.g{stroke:#30363d}.ax{stroke:#6e7681}.sub{fill:#161b22}}</style>
 <rect x="56" y="72" width="675.0" height="600.0" class="sub"/>
 <rect x="56" y="8" width="11" height="11" rx="2" fill="#397aba"/>
-<text class="t" x="72" y="18">Small degrees (1 <= r <= 9, all n)</text>
+<text class="t" x="72" y="18">Small degrees (1 ≤ r ≤ 9, all n)</text>
 <rect x="396" y="8" width="11" height="11" rx="2" fill="#3fa9b5"/>
-<text class="t" x="412" y="18">Shen (2000): q >= 2r - 2</text>
+<text class="t" x="412" y="18">Shen (2000): q ≥ 2r − 2</text>
 <rect x="56" y="26" width="11" height="11" rx="2" fill="#64b5a0"/>
-<text class="t" x="72" y="36">Strip extensions: q > 2r - 6</text>
+<text class="t" x="72" y="36">Strip extensions: q &gt; 2r − 6</text>
 <rect x="396" y="26" width="11" height="11" rx="2" fill="#8158ac"/>
-<text class="t" x="412" y="36">Base pair-count: r >= 232, q >= r + 32, or 231 r^2 < q^3</text>
+<text class="t" x="412" y="36">Base pair-count: r ≥ 232, q ≥ r + 32, or 231 r² &lt; q³</text>
 <rect x="56" y="44" width="11" height="11" rx="2" fill="#188256"/>
-<text class="t" x="72" y="54">Core-surplus boost (NEW): r >= 80, q >= r + 10, or 80 r^2 < q^3</text>
+<text class="t" x="72" y="54">Core-surplus boost (NEW): r ≥ 80, q ≥ r + 10, or 80 r² &lt; q³</text>
 <rect x="396" y="44" width="11" height="11" rx="2" fill="#d9534f"/>
-<text class="t" x="412" y="54">Remaining open (538 cells: r <= 79, q <= r + 9, q^3 <= 80 r^2)</text>
+<text class="t" x="412" y="54">Remaining open (538 cells: r ≤ 79, q ≤ r + 9, q³ ≤ 80 r²)</text>
 <rect x="56.0" y="669.5" width="675.15" height="2.65" fill="#397aba"/>
 <rect x="58.5" y="667.0" width="672.65" height="2.65" fill="#397aba"/>
 <rect x="61.0" y="664.5" width="670.15" height="2.65" fill="#397aba"/>
