@@ -3458,6 +3458,7 @@ done
 compile "checkpoints/triangle_arbitrary_20261202/extremal/OppositePaths.lean"
 compile "checkpoints/triangle_arbitrary_20261202/NeutralRectangle.lean"
 compile "checkpoints/triangle_arbitrary_20261202/extremal/OppositeCut.lean"
+compile "checkpoints/triangle_arbitrary_20261202/extremal/RankClass.lean"
 compile "checkpoints/triangle_arbitrary_20261202/payment/HarmonicSupport.lean"
 compile "checkpoints/triangle_arbitrary_20261202/payment/ModularSupport.lean"
 compile "checkpoints/triangle_arbitrary_20261202/payment/FivePrices.lean"

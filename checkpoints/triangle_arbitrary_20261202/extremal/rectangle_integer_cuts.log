@@ -1,0 +1,17 @@
+n=7 d=2 h=2 pop=(0, 0, 2, 0, 1, 0, 1, 1, 0) peel=0 variables=96
+/content/flag-integer-deps/pandas/core/arrays/masked.py:63: UserWarning: Pandas requires version '1.5.0' or newer of 'bottleneck' (version '1.4.2' currently installed).
+  from pandas.core import (
+  integer multiplicities OPTIMAL iteration=0 seconds=0.00 branches=0
+  separating integer-neighbour inequalities=0
+n=54 d=18 h=19 pop=(1, 0, 11, 7, 11, 1, 7, 7, 7) peel=0 variables=1956
+  integer multiplicities OPTIMAL iteration=0 seconds=6.01 branches=953
+  separating integer-neighbour inequalities=89
+  integer multiplicities UNKNOWN iteration=1 seconds=128.73 branches=56893
+n=54 d=18 h=20 pop=(1, 0, 11, 7, 11, 1, 8, 7, 6) peel=0 variables=1956
+  integer multiplicities OPTIMAL iteration=0 seconds=2.42 branches=524
+  separating integer-neighbour inequalities=82
+  integer multiplicities UNKNOWN iteration=1 seconds=132.19 branches=68182
+n=53 d=18 h=19 pop=(2, 0, 12, 6, 12, 1, 6, 6, 6) peel=0 variables=2134
+  integer multiplicities OPTIMAL iteration=0 seconds=5.31 branches=752
+  separating integer-neighbour inequalities=96
+  integer multiplicities INFEASIBLE iteration=1 seconds=102.78 branches=1967

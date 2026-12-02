@@ -117,7 +117,7 @@ def semidefinite(eq, ub, bounds, models):
     info = problem.solver_stats.extra_stats['info']
     print(f'  SDP status={problem.status} iterations={info["iter"]} '
           f'primal_residual={info["res_pri"]} dual_residual={info["res_dual"]}', flush=True)
-    return problem.status
+    return problem.status, weights.value
 
 
 def lattice_candidates(cells, pop, models, witness):
@@ -157,6 +157,17 @@ def lattice_candidates(cells, pop, models, witness):
             rhs = -k*(k+1)
             if sum(v*witness[c] for c, v in terms.items()) < rhs:
                 yield terms, rhs
+
+
+def add_lattice_inequalities(cells, pop, models, values, ub, seen):
+    added = 0
+    for row, rhs in lattice_candidates(cells, pop, models, values):
+        key = ('integer', tuple(sorted(row.items())), rhs)
+        if key not in seen:
+            seen.add(key)
+            ub.add({c: -v for c, v in row.items()}, -rhs)
+            added += 1
+    return added
 
 
 def integer_counts(eq, ub, bounds, pop, pair, triples, seconds, cells, models, rounds):
@@ -218,7 +229,8 @@ def integer_counts(eq, ub, bounds, pop, pair, triples, seconds, cells, models, r
     return outcome
 
 
-def test(n, degree, ceiling, pop, rounds=0, use_sdp=False, peel=0, integer_seconds=0):
+def test(n, degree, ceiling, pop, rounds=0, use_sdp=False, peel=0, integer_seconds=0,
+         rank_bounds=False, lattice_lp=False, sdp_cuts=0):
     start = monotonic()
     assert sum(pop) + 2 == n
     for i in range(2):
@@ -247,6 +259,18 @@ def test(n, degree, ceiling, pop, rounds=0, use_sdp=False, peel=0, integer_secon
     cells = [i for i, size in enumerate(pop) if size]
     out = {i: degree - kinds[i].count(-1) for i in cells}
     income = {i: ceiling - kinds[i].count(1) for i in cells}
+    rank_cap = {}
+    if rank_bounds:
+        # RankClass.rectangle_row_of_rung gives 2*m + 3*indegree < 3*base
+        # when the vertex has a nonneighbor outside the opposite path set.
+        # With no such nonneighbor head_floor_local forces m=0.
+        for g, opp in ((2, 4), (4, 2)):
+            base = n - 1 - degree - original[opp]
+            min_holes = max(0, base - ceiling)
+            assert original[g] - 1 - min_holes <= 17
+            for i in cells:
+                if kinds[i] == TYPES[g]:
+                    rank_cap[i] = 3*base - int(min_holes > 0)
     eq, ub = Constraints(), Constraints()
     bounds = []
     pair = {}
@@ -315,6 +339,11 @@ def test(n, degree, ceiling, pop, rounds=0, use_sdp=False, peel=0, integer_secon
             direction_to_other = s if side == 0 else -s
             outgoing = defaultdict(int, {idx: int(direction_to_other == 1) - out[root]})
             incoming = defaultdict(int, {idx: int(direction_to_other == -1) - income[root]})
+            if root in rank_cap:
+                other = (i, j)[1-side]
+                initial = (2 * int(kinds[other] == kinds[root] and direction_to_other == 1)
+                           + 3 * (kinds[root].count(1) + int(direction_to_other == -1)))
+                rank = defaultdict(int, {idx: initial - rank_cap[root]})
             if root in light:
                 group, cap = light[root]
                 other = (i, j)[1-side]
@@ -330,6 +359,11 @@ def test(n, degree, ceiling, pop, rounds=0, use_sdp=False, peel=0, integer_secon
                     if status(pat, pos[0], pos[1]) != s:
                         continue
                     arc = status(pat, pos[side], pos[2])
+                    if root in rank_cap:
+                        if arc == -1:
+                            rank[col] += 3*count
+                        elif arc == 1 and kinds[k] == kinds[root]:
+                            rank[col] += 2*count
                     if arc == 1:
                         outgoing[col] += count
                         if root in light and k in group:
@@ -340,6 +374,8 @@ def test(n, degree, ceiling, pop, rounds=0, use_sdp=False, peel=0, integer_secon
             ub.add(incoming, 0)
             if root in light:
                 ub.add(restricted, 0)
+            if root in rank_cap:
+                ub.add(rank, 0)
 
     if integer_seconds:
         print(f'n={n} d={degree} h={ceiling} pop={original} peel={peel} variables={len(bounds)}', flush=True)
@@ -350,7 +386,7 @@ def test(n, degree, ceiling, pop, rounds=0, use_sdp=False, peel=0, integer_secon
         return 0 if result in (cp_model.OPTIMAL, cp_model.FEASIBLE) else 1
 
     equality_matrix = eq.matrix(len(bounds))
-    models = moment_maps(cells, pop, triples, pair_index) if rounds or use_sdp else []
+    models = moment_maps(cells, pop, triples, pair_index) if rounds or use_sdp or sdp_cuts else []
     seen = set()
     for iteration in range(rounds + 1):
         result = linprog(np.zeros(len(bounds)), A_ub=ub.matrix(len(bounds)), b_ub=ub.rhs,
@@ -359,6 +395,8 @@ def test(n, degree, ceiling, pop, rounds=0, use_sdp=False, peel=0, integer_secon
         if not result.success or iteration == rounds:
             break
         added, lowest = add_square_cuts(models, result.x, ub, seen)
+        if lattice_lp:
+            added += add_lattice_inequalities(cells, pop, models, result.x, ub, seen)
         print(f'  n={n} h={ceiling} iteration={iteration} added={added} min_eigenvalue={lowest:.6g}', flush=True)
         if not added:
             break
@@ -366,8 +404,15 @@ def test(n, degree, ceiling, pop, rounds=0, use_sdp=False, peel=0, integer_secon
           f'status={result.status} seconds={monotonic()-start:.2f}', flush=True)
     if result.success:
         print(f'  max equality residual {np.abs(result.eqlin.residual).max():.2g}', flush=True)
-    if use_sdp and result.status in (0, 1):
-        semidefinite(eq, ub, bounds, models)
+    if (use_sdp or sdp_cuts) and result.status in (0, 1):
+        for step in range(sdp_cuts + 1):
+            outcome, values = semidefinite(eq, ub, bounds, models)
+            if outcome != 'optimal' or step == sdp_cuts:
+                break
+            added = add_lattice_inequalities(cells, pop, models, values, ub, seen)
+            print(f'  SDP integer-neighbour inequalities={added}', flush=True)
+            if not added:
+                break
     return result.status
 
 
@@ -378,6 +423,9 @@ if __name__ == '__main__':
     parser.add_argument('--peel', type=int, default=0)
     parser.add_argument('--limit', type=int, default=12)
     parser.add_argument('--integer-seconds', type=int, default=0)
+    parser.add_argument('--rank-bounds', action='store_true')
+    parser.add_argument('--lattice-lp', action='store_true')
+    parser.add_argument('--sdp-cuts', type=int, default=0)
     parser.add_argument('--profiles', type=Path, default=Path(__file__).with_name('rectangle_densities.log'))
     args = parser.parse_args()
     # A real triangle-free cyclic orientation at n=7 is a positive control.
@@ -386,10 +434,10 @@ if __name__ == '__main__':
         return int((x-root) % 7 in steps) - int((root-x) % 7 in steps)
     control = Counter((kind(0,x), kind(3,x)) for x in range(7) if x not in (0,3))
     assert test(7, 2, 2, [control[t] for t in TYPES], args.rounds, args.sdp,
-                args.peel, args.integer_seconds) == 0
+                args.peel, args.integer_seconds, args.rank_bounds, args.lattice_lp, args.sdp_cuts) == 0
     for line in args.profiles.read_text().splitlines()[:args.limit]:
         record = re.fullmatch(r'exact feasible (\d+) (\d+) (\d+) .*populations (\[.*\])', line)
         n, degree, ceiling = map(int, record.groups()[:3])
         populations = ast.literal_eval(record[4])
         test(n, degree, ceiling, populations[:1]+populations[3:], args.rounds, args.sdp,
-             args.peel, args.integer_seconds)
+             args.peel, args.integer_seconds, args.rank_bounds, args.lattice_lp, args.sdp_cuts)
