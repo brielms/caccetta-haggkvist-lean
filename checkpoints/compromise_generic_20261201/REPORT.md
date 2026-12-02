@@ -1,5 +1,9 @@
 # Generic compromise payment
 
+## Verified triangle rungs
+
+The branch has unconditional triangle theorems at degrees [eleven](../compromise_eleven_20261201/el_Triangle.lean), [twelve](../compromise_twelve_20261202/tw_Triangle.lean), [thirteen](../compromise_thirteen_20261202/th_Triangle.lean), [fourteen](../compromise_fourteen_20261202/ft_Triangle.lean), [fifteen](../compromise_fifteen_20261202/ff_Triangle.lean) and [sixteen](../compromise_sixteen_20261202/sx_Triangle.lean). The degree-sixteen kernel checked the entire triangle range through 48. [The current rung](../compromise_seventeen_20261202/REPORT.md) is degree seventeen through 51.
+
 ## 2 December — indegree shortfall at every degree
 
 Let d be a positive lower bound on the outdegrees of a triangle-free oriented graph of order n ≤ 3d. Lean proves that the sum of max(d − indegree(v), 0) over all vertices is strictly greater than 2(3d + 1 − n). This also covers nonregular outdegrees. Equality in the two-vertex second-neighbourhood product would concentrate the entire shortfall on two vertices. The [three-row lemma](cg_SeymourThree.lean) rules this out using a balanced probability measure on the equality rows. In particular, an outregular graph on 3d vertices with indegree ceiling d+1 must have at least three vertices at that ceiling. [Indegree shortfall](cg_SeymourDeficit.lean) · [Maximum count and induced-subset root](cg_MaximumCount.lean)
@@ -10,7 +14,7 @@ A maximum root can be chosen to send fewer than one third of all maximum-indegre
 
 ## 2 December — sampling vertices by their indegrees
 
-The [four-label population identities](cg_TagPopulation.lean) turn arbitrary affine inequalities on three fixed labels and a fourth sampled vertex into a sum over unordered four-sets. Positive semidefinite terms may use any finite integer factor list and any indexing map. The [graph frame](cg_TagFrame.lean) retains the degree, indegree ceiling and neutral count as parameters. It records which of the three root classes a vertex belongs to and whether it attains the indegree ceiling. The order-48 comparison now has an exact integer certificate without the root-charge or reverse-neighbourhood inequalities. [Degree-sixteen replay and remaining obligation](../compromise_sixteen_20261202/REPORT.md)
+The [four-label population identities](cg_TagPopulation.lean) turn arbitrary affine inequalities on three fixed labels and a fourth sampled vertex into a sum over unordered four-sets. Positive semidefinite terms may use any finite integer factor list and any indexing map. The [graph frame](cg_TagFrame.lean) retains the degree, indegree ceiling and neutral count as parameters. It records which of the three root classes a vertex belongs to and whether it attains the indegree ceiling. The [affine score identity](cg_TagBlend.lean) proves that for fixed weights and factors the exact uncharged score varies linearly on every line of frame sizes preserving the row-budget threshold. It applies once the indegree ceiling is positive and at least three nonroot labels are present. The order-48 comparison now has an exact integer certificate without the root-charge or reverse-neighbourhood inequalities. [Degree-sixteen replay and remaining obligation](../compromise_sixteen_20261202/REPORT.md)
 
 ## 2 December — weighted witnesses and the strict second neighbourhood
 

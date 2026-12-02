@@ -1,0 +1,5 @@
+# Degree seventeen on the triangle row
+
+[Degree seventeen through 49](sv_Order.lean) compiled with exit zero, zero warnings and the standard axiom guard. It follows by deleting one vertex at the top order and applying [degree sixteen through 48](../compromise_sixteen_20261202/sx_Triangle.lean). Orders 50 and 51 remain. At order 51, regularization and the maximum-root argument force h > 17. The uniform bound 7h + 5 < 153 leaves h = 18, 19, 20 or 21. At h = 18 the number of neutral vertices is 15.
+
+The durable runtime is tri13-maxroot. Its /content/tri17-first.sh starts the pooled high-indegree search, a tagged zero-return search, and the comparison of the fourteen prior positive-return certificates at the new parameters. After those transfers finish, the remaining positive cases run through the affine and semidefinite searches. Each case records its log and exit code under /content/tri17-{high-H,pos-R,zero}. No new degree-seventeen finite case is certified yet. The final obligation is an unconditional graph theorem through order 51.

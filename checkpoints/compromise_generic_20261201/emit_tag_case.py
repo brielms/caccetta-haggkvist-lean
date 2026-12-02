@@ -98,7 +98,7 @@ def emit(source,folder,module):
     proof=["def factors (p : Nat) : Factors := match p with",*[f"  | {p} => G{p}.factors" for p in pair_ids],"  | _ => []",
            "def index (p x : Nat) : Nat := match p with",*[f"  | {p} => (G{p}.idx x).val" for p in pair_ids],
            "  | _ => 0","theorem gram_correct : ∀ p x y, gram p x y=dot (factors p) (index p x) (index p y)",
-           *[f"  | {p},x,y => "+(f"G{p}.exactValue x y" if p in families else "rfl") for p in range(max(pair_ids)+1)],
+           *[(f"  | {p},x,y => G{p}.exactValue x y" if p in families else f"  | {p},_,_ => rfl") for p in range(max(pair_ids)+1)],
            f"  | _+{max(pair_ids)+1},_,_ => rfl"]
     write("factors",[f"{module}.data",*[f"{module}.proof{p}" for p in pair_ids]],proof)
     tuples=list(combinations_with_replacement(range(6),4))
@@ -108,12 +108,15 @@ def emit(source,folder,module):
         check+=fin_cases(27,lambda i:f"b{i}",f"private theorem blocks : ∀ i : Fin 27, block frame plain value {args} (27*i.val) 27=true")
         check.append(f"theorem checked{tag} : palette frame plain value {args}=true := parts _ _ _ _ _ _ _ blocks")
         write("p"+tag,[f"{module}.data"],check)
-    checks=[]
+    checks=["private theorem of_palette {a b c d : Nat} (good : palette frame plain value a b c d=true) :",
+            "    pass a b c d=true := by simp [pass,good]"]
     def rec(values):
         args=" ".join(map(str,values));tag="".join(map(str,values))
+        if values!=sorted(values):
+            binders=" ".join("_" for _ in range(4-len(values)))
+            return f"(fun {binders} => rfl)" if binders else "rfl"
         if len(values)==4:
-            if tuple(sorted(values))==values:return f"checked{tag}"
-            return "by decide +kernel"
+            return f"of_palette checked{tag}"
         names=[rec([*values,i]) for i in range(6)]
         rest=["abcd"[j] for j in range(len(values),4)]
         goal=f"∀ {' '.join(rest)} : Fin 6, pass {args} "+" ".join(x+".val" for x in rest)+"=true"
