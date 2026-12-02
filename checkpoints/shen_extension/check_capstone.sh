@@ -748,6 +748,17 @@ for src in "${assembly_files[@]}"; do
   compile "$src"
 done
 
+# Plan A strip kernel: ABCZ harmonic potential, graded ball laws (linear & 1-Lipschitz),
+# 2-free ball-sum booster (sqrt(19/96) q^2), and depth-k pivot-contraction CH.
+lake build LeanCH.BR.BRq3Base LeanCH.BR.BRWideFirstFunnel
+kernel_files=(
+  checkpoints/kernel_20261201/kn_GradedKernelBase.lean
+  checkpoints/kernel_20261201/PublicGradedKernel.lean
+)
+for src in "${kernel_files[@]}"; do
+  compile "$src"
+done
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 
