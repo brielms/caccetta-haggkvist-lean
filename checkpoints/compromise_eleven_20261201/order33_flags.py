@@ -19,7 +19,7 @@ from scipy.sparse import coo_matrix, csr_matrix, hstack
 ROW, RETURN, COLUMN, PARENT = range(4)
 
 
-def sample_types(k, sizes):
+def sample_types(k, sizes, groups=None):
     pairs = list(combinations(range(k), 2))
     palette = [c for c,size in enumerate(sizes) if size]
     for colours in combinations_with_replacement(palette, k):
@@ -29,6 +29,8 @@ def sample_types(k, sizes):
         options = []
         for i, j in pairs:
             def allowed(a, b):
+                if groups is not None:
+                    a,b = groups[a],groups[b]
                 return (a, b) not in ((ROW, PARENT), (COLUMN, ROW))
             options.append([0] + ([1] if allowed(colours[i], colours[j]) else [])
                            + ([2] if allowed(colours[j], colours[i]) else []))

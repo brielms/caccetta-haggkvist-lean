@@ -1,0 +1,22 @@
+n=39 d=13 h=15 neutral=10 returns=0 k=4 types=953 simple=True underpaid=False status=2 seconds_limit=80
+  exact integer minimum=99780 certificate=/content/tri13-duals/n39_d13_h15_r0.json
+n=39 d=13 h=15 neutral=10 returns=1 k=4 types=2668 simple=True underpaid=False status=2 seconds_limit=80
+  exact integer minimum=99836 certificate=/content/tri13-duals/n39_d13_h15_r1.json
+n=39 d=13 h=15 neutral=10 returns=2 k=4 types=3807 simple=True underpaid=False status=2 seconds_limit=80
+  exact integer minimum=99854 certificate=/content/tri13-duals/n39_d13_h15_r2.json
+n=39 d=13 h=15 neutral=10 returns=3 k=4 types=4122 simple=True underpaid=False status=2 seconds_limit=80
+  exact integer minimum=99816 certificate=/content/tri13-duals/n39_d13_h15_r3.json
+n=39 d=13 h=15 neutral=10 returns=4 k=4 types=4154 simple=True underpaid=False status=2 seconds_limit=80
+  exact integer minimum=99791 certificate=/content/tri13-duals/n39_d13_h15_r4.json
+n=39 d=13 h=15 neutral=10 returns=5 k=4 types=4154 simple=True underpaid=False status=2 seconds_limit=80
+  exact integer minimum=99850 certificate=/content/tri13-duals/n39_d13_h15_r5.json
+n=39 d=13 h=15 neutral=10 returns=6 k=4 types=4154 simple=True underpaid=False status=2 seconds_limit=80
+  exact integer minimum=99814 certificate=/content/tri13-duals/n39_d13_h15_r6.json
+n=39 d=13 h=15 neutral=10 returns=7 k=4 types=4122 simple=True underpaid=False status=2 seconds_limit=80
+  exact integer minimum=99812 certificate=/content/tri13-duals/n39_d13_h15_r7.json
+n=39 d=13 h=15 neutral=10 returns=8 k=4 types=3872 simple=True underpaid=False status=2 seconds_limit=80
+  exact integer minimum=99784 certificate=/content/tri13-duals/n39_d13_h15_r8.json
+n=39 d=13 h=15 neutral=10 returns=9 k=4 types=3003 simple=True underpaid=False status=2 seconds_limit=80
+  exact integer minimum=99810 certificate=/content/tri13-duals/n39_d13_h15_r9.json
+n=39 d=13 h=15 neutral=10 returns=10 k=4 types=1429 simple=True underpaid=False status=2 seconds_limit=80
+  exact integer minimum=99842 certificate=/content/tri13-duals/n39_d13_h15_r10.json

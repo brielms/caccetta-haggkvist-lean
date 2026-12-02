@@ -17,7 +17,8 @@ def emit(src,folder,module):
     marked = z if rho is None else rho
     sizes = (d,marked,z-marked,h)
     table = {}
-    double = not cert["simple"]
+    double = not cert["simple"] or any(
+        tag in ("neutral_budget", "row_ceiling") for (_,tag),_ in cert["inequalities"])
     if double:
         assert rho == 0
     tags = {0:0,1:1,2:2,"out":3,"in":4,"budget":7 if double else 5,"hit":6}

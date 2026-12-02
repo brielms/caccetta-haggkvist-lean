@@ -1,0 +1,48 @@
+"""Emit a grouped sum of nonnegative rank-one forms and a full four-set Lean check."""
+import argparse
+import json
+from collections import defaultdict
+from pathlib import Path
+
+from emit_budget_case import emit
+
+
+def emit_moment(source, folder, module):
+    cert = json.loads(source.read_text())
+    assert cert["simple"] and cert["k"] == 4
+    emit(source, folder, module)
+    n, d, h, rho = (cert[k] for k in ("n", "d", "h", "rho"))
+    name = f"n{n}_d{d}_h{h}_r{rho if rho is not None else 'pooled'}"
+    table = folder / f"{name}_table.lean"
+    text = table.read_text().replace("cg_BudgetTable", "cg_MomentScore")
+    end = f"end CH.CompromiseGeneric.Cases.{name}"
+    lines = ["open PairMoment", ""]
+    groups = defaultdict(list)
+    for j, (pair, w, weight) in enumerate(cert["squares"]):
+        assert len(w) == 36 and weight > 0
+        entries = ",".join(str(x) for x in w)
+        lines.append(f"private def v{j} : Array Int := #[{entries}]")
+        code = 12 * pair[0] + 3 * pair[1] + pair[2]
+        groups[code].append(f"({weight}, fun x => v{j}[x]?.getD 0)")
+    lines += ["", "def factors : Nat → Factors"]
+    for p, terms in sorted(groups.items()):
+        lines.append(f"  | {p} => [" + ",".join(terms) + "]")
+    lines += ["  | _ => []", "", "def gram : Gram := fun p => dot (factors p)",
+              "", "def score := netScore shape weights gram", "", end]
+    table.write_text(text.replace(end, "\n".join(lines)))
+    checks = folder / f"{name}_checks.lean"
+    text = checks.read_text().replace("(term shape weights)", "score")
+    for key in ("checkBlock", "checkPalette", "palette_of_full", "coverOrientations"):
+        text = text.replace(key, "FullFour." + key)
+    checks.write_text(text)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("directory", type=Path)
+    p.add_argument("module")
+    p.add_argument("certificates", type=Path, nargs="+")
+    args = p.parse_args()
+    args.directory.mkdir(parents=True, exist_ok=True)
+    for src in args.certificates:
+        emit_moment(src, args.directory, args.module)

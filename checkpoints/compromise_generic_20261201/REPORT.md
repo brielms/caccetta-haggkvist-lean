@@ -1,5 +1,11 @@
 # Generic compromise payment
 
+## 2 December — order restriction, growth and exact finite-population squares
+
+[Order restriction](cg_OrderRestriction.lean) transfers a triangle theorem on smaller induced graphs after losing at most one outgoing neighbour per deleted vertex. [Confined growth](cg_ConfinedGrowth.lean) bounds incoming degree at the source of an arc using the number of target heads in the confining set. Both arguments keep the degree and the order free.
+
+[The square identity](cg_PairMoment.lean) recovers the square of a signed sum by sampling two distinct members of an arbitrary finite set. The theorem `lift_two` sums any valid pair-of-extensions inequality over all four-subsets and all ordered choices of their two anchors. These are guarded Lean results. Used with coloured adjacency classes, they give an exact [pooled certificate for fourteen parents at order 39](../compromise_thirteen_20261202/tri13-plainpooled.dual.json). The order-specific certificate still requires its finite kernel check and graph bridge.
+
 ## 2 December — second group and witnessed inequalities
 
 The [two-group budget](cg_SecondBudget.lean) applies at any degree d whenever all z neutral vertices have their heads among the neutrals and h parents and z < d. Every row then hits both the rows and the neutrals. Adding the two packing inequalities cancels its d outgoing arcs, giving 3 in(a) + 5d + 2 ≤ 6z + 3h. This permits integer rounding of individual row indegrees before summing. For d=12, z=10 and h=13 the row ceiling is twelve.

@@ -19,10 +19,21 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1] / "compromise_eleven_2
 from order33_flags import COLUMN, PARENT, RETURN, ROW, rooted_flag, sample_types
 
 
-def system(n, d, h, rho, k, simple, underpaid):
+def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=False, pivot=None):
     z = n-1-d-h
     pooled = rho is None
-    sizes = (d, z if pooled else rho, 0 if pooled else z-rho, h)
+    sizes = [d, z if pooled else rho, 0 if pooled else z-rho, h]
+    groups = [ROW,RETURN,COLUMN,PARENT]
+    special = {"low-row":ROW,"high-row":ROW,"low-neutral":COLUMN}.get(pivot)
+    block_size = sizes[special] if special is not None else 0
+    if special is not None:
+        if block_size < 1 or block_size > d:
+            raise ValueError("The distinguished block must be nonempty and admit its small-set test")
+        if pivot=="high-row" and (not underpaid or (d-1)*(h-d)-1>=d):
+            raise ValueError("This frame does not force a row of indegree at least d")
+        sizes[special] -= 1
+        sizes.append(1)
+        groups.append(special)
     if min(sizes) < 0:
         raise ValueError("Incompatible population sizes")
     rows = [{}, {}]
@@ -30,7 +41,8 @@ def system(n, d, h, rho, k, simple, underpaid):
     population = n-1
     extension = population-(k-1)
     count = 0
-    for colours, graph in sample_types(k,sizes):
+    for raw, graph in sample_types(k,sizes,groups):
+        colours = tuple(groups[i] for i in raw)
         eq, ub = Counter(), Counter()
         eq["mass"] = 1
         def arc(i,j):
@@ -40,19 +52,27 @@ def system(n, d, h, rho, k, simple, underpaid):
                 if v == u:
                     continue
                 marked = (u,) + tuple(i for i in range(k) if i not in (u,v))
-                flag = rooted_flag(tuple(colours[i] for i in marked),
+                flag = rooted_flag(tuple(raw[i] for i in marked),
                     sum(arc(a,b) << (i*(k-1)+j) for i,a in enumerate(marked)
                                                     for j,b in enumerate(marked)))
                 def extended(f):
                     return sum(f(i) for i in marked) + extension*f(v)
-                for colour in (ROW,RETURN,COLUMN):
-                    eq[flag,colour] += extended(lambda i: colours[i]==colour)-sizes[colour]
+                for colour in range(len(sizes)):
+                    if colour!=PARENT:
+                        eq[flag,colour] += extended(lambda i: raw[i]==colour)-sizes[colour]
                 a = colours[u]
+                if raw[u]==4:
+                    if pivot=="high-row":
+                        ub[flag,"high_row"] += d-1-extended(lambda i: arc(i,u))
+                    else:
+                        ub[flag,"small_head"] += extended(lambda i: (colours[i]==special)*arc(u,i))-(block_size-1)//3
                 eq[flag,"out"] += extended(lambda i: arc(u,i)) + (a==PARENT)-d
                 ub[flag,"in"] += extended(lambda i: arc(i,u)) + (a==ROW)-h
-                if rho == 0 and a == ROW:
+                non_return_hit = (a==ROW and rho==0) or (not simple and any(
+                    colours[i]==COLUMN and arc(u,i) for i in marked))
+                if (rho == 0 or (second_group and rho is not None)) and a == ROW and non_return_hit:
                     # Add the two budgets on a row, cancel its d heads, and round.
-                    row_ceiling = (6*z+3*h-5*d-2)//3
+                    row_ceiling = (6*z+3*h+2*rho-5*d-2)//3
                     ub[flag,"row_ceiling"] += extended(lambda i: arc(i,u))+1-row_ceiling
                 known = any(colours[i]==ROW and arc(u,i) for i in marked)
                 must_hit = (known and not simple) or (a==ROW and d>z) or (a==RETURN and not pooled)
@@ -61,13 +81,29 @@ def system(n, d, h, rho, k, simple, underpaid):
                     parents = extended(lambda i: (colours[i]!=PARENT)*arc(i,u))
                     ub[flag,"budget"] += 3*parents + 2*heads + (1 if a==PARENT else 4) - 3*z
                     ub[flag,"hit"] += 1-heads
-                if rho == 0 and (a==ROW or (not simple and any(
-                        colours[i]==COLUMN and arc(u,i) for i in marked))):
-                    # All neutrals have their d heads among the neutrals and parents.
-                    # Every row must hit a neutral since it cannot hit itself or a parent.
+                if (rho == 0 or (second_group and rho is not None)) and non_return_hit:
+                    # The nonreturning neutrals all have d heads among neutrals and parents.
                     heads = extended(lambda i: (colours[i]==COLUMN)*arc(u,i))
                     parents = extended(lambda i: (colours[i] in (COLUMN,PARENT))*arc(i,u))
                     ub[flag,"neutral_budget"] += 3*parents+2*heads+(1 if a==ROW else 4)-3*(z+h-d)
+                if edge_growth:
+                    indeg = extended(lambda i: arc(i,u))+(a==ROW)
+                    for group,hit in ((ROW,must_hit),(COLUMN,non_return_hit and rho is not None)):
+                        if not hit:
+                            continue
+                        heads = extended(lambda i: (colours[i]==group)*arc(u,i))
+                        for target_colour in range(4):
+                            targets = [t for t in marked if colours[t]==target_colour and arc(u,t)]
+                            if not targets:
+                                continue
+                            value = len(targets)*(3*indeg+2*heads+4-3*d)
+                            for t in targets:
+                                if group==ROW:
+                                    inside = extended(lambda i: (colours[i]!=PARENT)*arc(t,i))
+                                else:
+                                    inside = extended(lambda i: (colours[i]!=ROW)*arc(t,i))
+                                value -= 3*inside
+                            ub[flag,("edge_growth",group,target_colour)] += value
         if underpaid:
             cap = (d-1)*(h-d)-1
             target = d*(d-1)-cap  # the root itself supplies one arc into each row
@@ -120,20 +156,21 @@ def certificate(eq,ub,rows,seconds,target,parameters):
     raise ArithmeticError("Rounded dual has no strict exact margin")
 
 
-def test(n, d, h, rho, k, seconds, simple, certificates, underpaid):
-    eq,ub,rows = system(n,d,h,rho,k,simple,underpaid)
+def test(n, d, h, rho, k, seconds, simple, certificates, underpaid, second_group=False, edge_growth=False, pivot=None):
+    eq,ub,rows = system(n,d,h,rho,k,simple,underpaid,second_group,edge_growth,pivot)
     count = eq.shape[1]
     rhs = np.zeros(eq.shape[0])
     rhs[rows[0]["mass"]] = 1
     result = linprog(np.zeros(count), A_eq=eq,b_eq=rhs,A_ub=ub,b_ub=np.zeros(ub.shape[0]),
                      method="highs-ipm",options={"time_limit":seconds})
     print(f"n={n} d={d} h={h} neutral={n-1-d-h} returns={rho} k={k} types={count} simple={simple} "
-          f"underpaid={underpaid} status={result.status} seconds_limit={seconds}",flush=True)
+          f"underpaid={underpaid} second_group={second_group} edge_growth={edge_growth} pivot={pivot} status={result.status} seconds_limit={seconds}",flush=True)
     if certificates and result.status==2:
         certificates.mkdir(parents=True,exist_ok=True)
         tag = "pooled" if rho is None else str(rho)
         target = certificates/f"n{n}_d{d}_h{h}_r{tag}.json"
-        certificate(eq,ub,rows,seconds,target,dict(n=n,d=d,h=h,rho=rho,k=k,simple=simple,underpaid=underpaid))
+        certificate(eq,ub,rows,seconds,target,dict(n=n,d=d,h=h,rho=rho,k=k,simple=simple,
+                    underpaid=underpaid,second_group=second_group,edge_growth=edge_growth,pivot=pivot))
 
 
 if __name__ == "__main__":
@@ -144,6 +181,9 @@ if __name__ == "__main__":
     parser.add_argument("--split",action="store_true")
     parser.add_argument("--returns",nargs="+",type=int)
     parser.add_argument("--underpaid",action="store_true",help="Assume the chosen root pays below the sharp transport threshold")
+    parser.add_argument("--second-group",action="store_true",help="Apply confinement to the nonreturning neutrals even when some other neutrals return")
+    parser.add_argument("--edge-growth",action="store_true",help="Test the confined-head growth inequality at every retained outgoing arc")
+    parser.add_argument("--pivot",choices=("low-row","low-neutral","high-row"))
     parser.add_argument("--simple",action="store_true",help="Use only budgets certain from the vertex colour")
     parser.add_argument("--certificates",type=Path)
     parser.add_argument("--k",type=int,default=4)
@@ -157,4 +197,4 @@ if __name__ == "__main__":
             continue
         cases = args.returns if args.returns is not None else (range(n-args.d-h) if args.split else (None,))
         for rho in cases:
-            test(n,args.d,h,rho,args.k,args.seconds,args.simple,args.certificates,args.underpaid)
+            test(n,args.d,h,rho,args.k,args.seconds,args.simple,args.certificates,args.underpaid,args.second_group,args.edge_growth,args.pivot)
