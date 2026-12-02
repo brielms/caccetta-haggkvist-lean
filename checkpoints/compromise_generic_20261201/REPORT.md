@@ -1,5 +1,17 @@
 # Generic compromise payment
 
+## 2 December — weighted witnesses and the strict second neighbourhood
+
+Lean proves that every finite oriented graph of positive minimum outdegree d has two distinct vertices a and v with |N²(a)|·|N²(v)| ≥ d². Here N² is the strict second neighbourhood. The proof allows arbitrary integral weights and arbitrary finite set systems. Reweight the first neighbourhood of a good vertex. If every other row violated the product bound, the new weighting would have no good vertex. [Product theorem and general partner lemma](cg_SeymourPartner.lean)
+
+The [weighted witness](cg_WeightedSeymour.lean) retains positive support and extends from natural to nonnegative real weights. The natural-weight proof adapts NaturalWeightedSupport from the indexed CH corpus to the vendored Seymour theorem. The real-weight proof takes uniformly fine integer approximations on the finite support. This discharges the Seymour premise of the repository's minimax order estimate. Its deleted-graph and equalization hypotheses still apply. [The weighted tail theorem](cg_SeymourTails.lean) gives more than M−m mass to the vertices satisfying μ(v)+2 Oμ(v)+Iμ(v) ≤ M+(M−m), for every integer m from 1 through total mass M.
+
+[The dual form](cg_SeymourDual.lean) supplies a single probability measure under which the incoming first-neighbour mass is bounded by the incoming strict-second-neighbour mass at every vertex. When all second-neighbourhood sizes are at most the first-neighbourhood sizes, every column has equality and the measure is supported on vertices with equal first and second sizes.
+
+[Parent completion](cg_CompleteIndegree.lean) promotes every vertex outside the root and its first two neighbourhoods to a parent simultaneously. All outdegrees and every outgoing row in the first two neighbourhoods are preserved. Consequently an indegree ceiling h valid for the whole regular class implies |N²(v)| ≥ n−1−d−h at every vertex. Applying the existing indegree bound gives 5d < 7|N²(v)|+2 for 2≤d and n≤3d, assuming the triangle prefix through floor((d−1)/3)+1. [Relabelling the lower rungs](cg_UniversalSmall.lean) supplies the small-set test after each graph change.
+
+[Single-row replacement](cg_RowReplacement.lean) forces each head of a universally zero-return maximum to reach every neutral in at most two steps. [Pair overlap](cg_DensePairs.lean) shows that any two neutral vertices at such a root share a head when n≤3d. A neutral which also has zero returns at its own root must therefore be adjacent to all other neutral vertices. The corresponding head-pair bound is |N⁺(u)∩N⁺(v)| ≥ 2d+1+h−n.
+
 ## 2 December — local inequalities from the degree-sixteen proof
 
 [Source extension](cg_ParentExtension.lean) increases the order and the indegree of a prescribed vertex by k. Each of the k new sources sends to that vertex and d−1 other old vertices. A small induced set meeting the old vertices retains its old low-degree witness. Consequently the [top-order bound extends to every n ≤ 3d](cg_OrderIndegrees.lean) as 7h+12d+5 < 7n. At degree sixteen the same transfer raises an order-47 maximum from at least 17 to at least 18 and lets the verified order-48 upper cases close order 47.

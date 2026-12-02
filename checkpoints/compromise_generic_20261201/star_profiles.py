@@ -82,7 +82,29 @@ def reverse_state(sizes,a,out,inc):
     return {0:3,2:2,3:0}[a],(out[0],neutral[0],inc[0]),(out[2],neutral[2],inc[2])
 
 
-def star_constraints(n,d,h,peel,focus,charge=False,threshold=False,weighted=False,rich_zero=False,balance=False):
+def seymour_rows(sizes,kinds,outs,ins):
+    """Apply weighted second-neighbourhood witnesses after deleting j units of mass."""
+    colors=list(sizes)
+    for palette in product(range(3),repeat=4):
+        if 1 not in palette:continue
+        weights=np.array(palette[:3]); root=palette[3]
+        owners=np.choose(np.searchsorted(colors,kinds),weights)
+        total=sum(sizes[c]*w for c,w in zip(colors,weights))+root
+        out=outs@weights+root*(kinds==3)
+        inc=ins@weights+root*(kinds==0)
+        root_out=sizes[0]*weights[0]; root_in=sizes[3]*weights[2]
+        for rev in (False,True):
+            score=owners+out+inc+(inc if rev else out)
+            root_score=root+root_out+root_in+(root_in if rev else root_out)
+            for j in sorted({min(total-1,int(v)-total-1) for v in np.append(score[owners>0],root_score) if v>total}):
+                low=score<=total+j
+                rhs=j+1-root*int(root_score<=total+j)
+                unavoidable=sum(sizes[c]*w for c,w in zip(colors,weights) if np.all(low[kinds==c]))
+                if rhs>unavoidable:
+                    yield csr_matrix(-owners*low),-rhs,("seymour_tail",palette,rev,j)
+
+
+def star_constraints(n,d,h,peel,focus,charge=False,threshold=False,weighted=False,rich_zero=False,balance=False,seymour=False,completion=False):
     z=n-1-d-h; b=n-1; m=b-1
     sizes={0:d,2:z,3:h}
     # The remaining outdegree goes into Z for a row, and P for the other colours.
@@ -107,6 +129,13 @@ def star_constraints(n,d,h,peel,focus,charge=False,threshold=False,weighted=Fals
     sample=csr_matrix(np.asarray(cols).T)
     points=[]; kinds=[]; outs=[]; ins=[]; deficits=[]; reverses={}
     admissible={a:set(states(d,h,z,a)) for a in sizes}
+    if completion:
+        for a in sizes:
+            j=list(sizes).index(a)
+            dense=a==3 or (a==0 and n-h-1<2*d) or (a==2 and n-d-1<2*d)
+            admissible[a]={(o,i) for o,i in admissible[a] if
+                (a!=2 or i[0]>0) and
+                (not dense or sum(i)+int(a==0)<h or i[j]+o[j]==sizes[a]-1)}
     for a in sizes:
         if a not in active:continue
         for out,inc in sorted(admissible[a]):
@@ -134,6 +163,10 @@ def star_constraints(n,d,h,peel,focus,charge=False,threshold=False,weighted=Fals
             for sign in (1,-1):
                 row=csr_matrix(([sign,-sign],([0,0],[i,j])),shape=(1,len(points)))
                 minor.append(row);targets.append(0);labels.append(("root_swap",key,sign))
+    if seymour:
+        if active!=set(sizes):raise ValueError("Seymour witnesses require all populations")
+        for row,rhs,key in seymour_rows(sizes,kinds,outs,np.array(ins)):
+            minor.append(row);targets.append(rhs);labels.append(key)
     if weighted:
         if active!=set(sizes):raise ValueError("Weighted tails require all three populations")
         for row,rhs,key in weighted_rows(sizes,kinds,outs,n,d):
@@ -171,15 +204,15 @@ def star_constraints(n,d,h,peel,focus,charge=False,threshold=False,weighted=Fals
 
 
 def run(n,d,h,rounds,seconds,paid,peel,out,plain,focus,certificate,solver=None,charge=False,threshold=False,weighted=False,
-        common_heads=False,rich_zero=False,balance=False):
+        common_heads=False,rich_zero=False,balance=False,seymour=False,completion=False):
     if balance and paid:raise ValueError("An underpaid root does not permit averaging over all maximum roots")
     eq,ub,rows=system(n,d,h,0,4,plain,paid,not plain,not plain,common_heads=common_heads,
-                      no_rich_return=rich_zero and h==d+1)
+                      no_rich_return=rich_zero and h==d+1,saturated_zero=completion,completion=completion)
     if plain:
         keep=[(key,i) for key,i in rows[1].items() if key[1] not in ("neutral_budget","row_ceiling")]
         ub=ub[[i for _,i in keep]]; rows[1]={key:j for j,(key,_) in enumerate(keep)}
     rhs=np.zeros(eq.shape[0]); rhs[rows[0]["mass"]]=1
-    sample,state,extra,targets,feats,labels=star_constraints(n,d,h,peel,focus,charge,threshold,weighted,rich_zero,balance)
+    sample,state,extra,targets,feats,labels=star_constraints(n,d,h,peel,focus,charge,threshold,weighted,rich_zero,balance,seymour,completion)
     eqoffset=eq.shape[0]; uboffset=ub.shape[0]
     rows[0].update({("star",a,p):eqoffset+i for i,(a,p) in enumerate(feats)})
     rows[1].update({key:uboffset+i for i,key in enumerate(labels)})
@@ -246,4 +279,6 @@ if __name__=="__main__":
     p.add_argument("--common-heads",action="store_true",help="Apply the closed-parent packing bound to witnessed groups")
     p.add_argument("--rich-zero",action="store_true",help="Require every maximum-indegree vertex to have the same zero-return bans")
     p.add_argument("--balance",action="store_true",help="Average over all maximum roots and exchange ordered pairs of them")
-    a=p.parse_args();run(a.n,a.d,a.h,a.rounds,a.seconds,a.underpaid,a.peel,a.out,a.plain,a.focus,a.certificate,a.solver,a.charge,a.threshold,a.weighted,a.common_heads,a.rich_zero,a.balance)
+    p.add_argument("--seymour",action="store_true",help="Apply weighted Seymour in both orientations after removing mass")
+    p.add_argument("--completion",action="store_true",help="Complete parents subject to the universal maximum and zero-return laws")
+    a=p.parse_args();run(a.n,a.d,a.h,a.rounds,a.seconds,a.underpaid,a.peel,a.out,a.plain,a.focus,a.certificate,a.solver,a.charge,a.threshold,a.weighted,a.common_heads,a.rich_zero,a.balance,a.seymour,a.completion)

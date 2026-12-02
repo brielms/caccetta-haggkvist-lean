@@ -19,10 +19,12 @@ from scipy.sparse import coo_matrix, csr_matrix, hstack
 ROW, RETURN, COLUMN, PARENT = range(4)
 
 
-def sample_types(k, sizes, groups=None):
+def sample_types(k, sizes, groups=None, palettes=None):
     pairs = list(combinations(range(k), 2))
     palette = [c for c,size in enumerate(sizes) if size]
     for colours in combinations_with_replacement(palette, k):
+        if palettes is not None and colours not in palettes:
+            continue
         if any(colours.count(c)>size for c,size in enumerate(sizes)):
             continue
         perms = [p for p in permutations(range(k)) if tuple(colours[i] for i in p) == colours]

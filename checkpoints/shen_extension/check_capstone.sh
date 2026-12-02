@@ -946,6 +946,18 @@ compile "checkpoints/compromise_sixteen_20261202/sx_Order47.lean"
 
 compile "checkpoints/compromise_generic_20261201/cg_MaximumReturns.lean"
 
+compile "checkpoints/compromise_generic_20261201/cg_RowReplacement.lean"
+compile "checkpoints/compromise_generic_20261201/cg_TagScore.lean"
+compile "checkpoints/compromise_generic_20261201/cg_WeightedSeymour.lean"
+compile "checkpoints/compromise_generic_20261201/cg_CompleteIndegree.lean"
+compile "checkpoints/compromise_generic_20261201/cg_DensePairs.lean"
+compile "checkpoints/compromise_generic_20261201/cg_SeymourDual.lean"
+compile "checkpoints/compromise_generic_20261201/cg_SeymourPartner.lean"
+compile "checkpoints/compromise_generic_20261201/cg_SeymourTails.lean"
+compile "checkpoints/compromise_generic_20261201/cg_TagChecks.lean"
+compile "checkpoints/compromise_generic_20261201/cg_UniversalSmall.lean"
+compile "checkpoints/compromise_sixteen_20261202/sx_TopReduction.lean"
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 

@@ -67,8 +67,8 @@ def separate(eq,ub,rhs,mat,count_scale,seconds,solver,state=None,grids=(8,32,128
 
 
 def run(n,d,h,rho,seconds,solver,paid,out,witness=False,growth=False,second=False,pivot=None,deletion=False,
-        no_rich_return=False,direct=False,common_heads=False):
-    eq,ub,rows=system(n,d,h,rho,4,not witness,paid,second,growth,pivot,deletion,no_rich_return,common_heads)
+        no_rich_return=False,direct=False,common_heads=False,saturated_zero=False,completion=False):
+    eq,ub,rows=system(n,d,h,rho,4,not witness,paid,second,growth,pivot,deletion,no_rich_return,common_heads,saturated_zero,completion)
     keep=[(key,i) for key,i in rows[1].items() if second or key[1] not in ("neutral_budget","row_ceiling")]
     ub=ub[[i for _,i in keep]]
     rows[1]={key:j for j,(key,_) in enumerate(keep)}
@@ -76,7 +76,7 @@ def run(n,d,h,rho,seconds,solver,paid,out,witness=False,growth=False,second=Fals
     print(f"n={n} d={d} h={h} rho={rho}",flush=True)
     mat=moments(n,d,h,rho,pivot)
     params=dict(n=n,d=d,h=h,rho=rho,k=4,simple=not witness,underpaid=paid,edge_growth=growth,
-                second_group=second,pivot=pivot,deletion=deletion,no_rich_return=no_rich_return,common_heads=common_heads)
+                second_group=second,pivot=pivot,deletion=deletion,no_rich_return=no_rich_return,common_heads=common_heads,saturated_zero=saturated_zero,completion=completion)
     emit=None
     if direct:
         from direct_moments import export
@@ -88,7 +88,7 @@ def run(n,d,h,rho,seconds,solver,paid,out,witness=False,growth=False,second=Fals
         export_dual(eq,vstack([ub,*normed],format="csr"),rows,ub.shape[0],record,raw,seconds,
                     out.with_suffix(".dual.json"),dict(n=n,d=d,h=h,rho=rho,k=4,simple=not witness,
                     underpaid=paid,edge_growth=growth,second_group=second,pivot=pivot,deletion=deletion,
-                    no_rich_return=no_rich_return,common_heads=common_heads))
+                    no_rich_return=no_rich_return,common_heads=common_heads,saturated_zero=saturated_zero,completion=completion))
 
 
 if __name__=="__main__":
@@ -105,7 +105,9 @@ if __name__=="__main__":
     p.add_argument("--no-rich-return",action="store_true",help="Assume every vertex above degree d has zero returning neutrals")
     p.add_argument("--direct",action="store_true",help="Recheck the rounded full semidefinite dual before fitting a second linear dual")
     p.add_argument("--common-heads",action="store_true",help="Pack every witnessed pair or triple of sources and its common heads")
+    p.add_argument("--saturated-zero",action="store_true",help="Use safe one-arc replacements at a universally zero-return maximum")
+    p.add_argument("--completion",action="store_true",help="Simultaneously add every safe parent and preserve a witnessed return")
     p.add_argument("--second-group",action="store_true",help="Use nonreturner budgets in split populations")
     p.add_argument("--out",type=Path,required=True)
     a=p.parse_args(); run(a.n,a.d,a.h,a.rho,a.seconds,a.solver,a.underpaid,a.out,
-                          a.witness,a.growth,a.second_group,a.pivot,a.deletion,a.no_rich_return,a.direct,a.common_heads)
+                          a.witness,a.growth,a.second_group,a.pivot,a.deletion,a.no_rich_return,a.direct,a.common_heads,a.saturated_zero,a.completion)

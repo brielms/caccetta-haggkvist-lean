@@ -20,7 +20,7 @@ from order33_flags import COLUMN, PARENT, RETURN, ROW, rooted_flag, sample_types
 
 
 def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=False, pivot=None, deletion=False,
-           no_rich_return=False,common_heads=False):
+           no_rich_return=False,common_heads=False,saturated_zero=False,completion=False):
     z = n-1-d-h
     pooled = rho is None
     sizes = [d, z if pooled else rho, 0 if pooled else z-rho, h]
@@ -58,6 +58,40 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                                                     for j,b in enumerate(marked)))
                 def extended(f):
                     return sum(f(i) for i in marked) + extension*f(v)
+                if completion:
+                    if rho!=0 or k!=4:raise ValueError("The two-step completion probe uses a four-label zero frame")
+                    frame=(*marked,k)
+                    def link(i,j):
+                        if i==k:return j!=k and colours[j]==ROW
+                        if j==k:return colours[i]==PARENT
+                        return arc(i,j)
+                    def observed(f):
+                        return extended(f)+f(k)
+                    def dense(i,j):
+                        if k in (i,j) or colours[i]!=colours[j]:return False
+                        return (colours[i]==PARENT or
+                                (colours[i]==ROW and n-h-1<2*d) or
+                                (colours[i]==COLUMN and n-d-1<2*d))
+                    indeg=observed(lambda i:link(i,u))
+                    strangers=[x for x in frame if x!=u and not link(x,u) and not link(u,x)]
+                    conflict=[x for x in strangers if dense(u,x) or any(link(u,i) and link(x,i) for i in frame)]
+                    unseen=[x for x in strangers if not any(link(u,i) and link(i,x) for i in frame)]
+                    miss={x:1-observed(lambda i:link(u,i)*link(i,x)) for x in unseen}
+                    for witness in [None,*conflict]:
+                        cand=[x for x in unseen if x!=witness]
+                        for mask in range(1<<len(cand)):
+                            group=[x for j,x in enumerate(cand) if mask>>j&1]
+                            if not group and witness is None:continue
+                            key=("complete",witness is not None,tuple(sorted(4 if x==k else colours[x] for x in group)))
+                            ub[flag,key]+=indeg-h+int(witness is not None)+sum(miss[x] for x in group)
+                if saturated_zero:
+                    if rho!=0:raise ValueError("Row replacement requires the zero-return maximum frame")
+                    if colours[u]==COLUMN:
+                        ub[flag,"rich_reach"]+=1-extended(lambda i: (colours[i]==ROW)*arc(i,u))
+                    if colours[u]==ROW:
+                        for target in marked[1:]:
+                            if colours[target]!=COLUMN or arc(u,target):continue
+                            ub[flag,"row_reach"]+=1-extended(lambda i: arc(u,i)*arc(i,target))
                 if common_heads:
                     # The distinguished root is the additional label k.
                     def edge(i,j):
@@ -68,7 +102,8 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                     for name,S in (("pair",(i,j)),("root_pair",(u,k)),("triple",marked),
                                    ("root_triple",(i,j,k))):
                         common=lambda x: all(edge(s,x) for s in S)
-                        if not any(common(x) for x in (*marked,k)):continue
+                        forced=completion and len(S)==2 and dense(*S)
+                        if not forced and not any(common(x) for x in (*marked,k)):continue
                         def contribution(x):
                             return 3*int(x in S or any(edge(x,s) for s in S))+2*int(common(x))
                         ub[flag,"common_"+name]+=extended(contribution)+contribution(k)+1+3*d-3*n
