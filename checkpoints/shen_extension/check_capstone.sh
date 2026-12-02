@@ -3434,6 +3434,26 @@ compile "checkpoints/triangle_arbitrary_20261202/Frontier.lean"
 compile "checkpoints/triangle_arbitrary_20261202/payment/FourSupport.lean"
 compile "checkpoints/compromise_eighteen_20261202/et_Order53.lean"
 
+# Degree-18 maximum-indegree and return-count bounds at order 54.
+compile "checkpoints/compromise_generic_20261201/cg_CompletedReturns.lean"
+compile "checkpoints/compromise_eighteen_20261202/et_Ceiling.lean"
+compile "checkpoints/compromise_eighteen_20261202/max20/ZeroMaxima.lean"
+r18=checkpoints/compromise_eighteen_20261202
+for sub in r{3..8}; do
+  folder="$r18/compact/$sub"
+  for src in "$folder"/g[0-9]*.lean "$folder"/weights.lean "$folder"/data.lean \
+      "$folder"/proof[0-9]*.lean "$folder"/factors.lean "$folder"/p[0-9]*.lean "$folder"/checks.lean; do
+    compile "$src"
+  done
+done
+for sub in r{9..16}; do
+  folder="$r18/affine/$sub"
+  for src in "$folder"/*_table.lean "$folder"/*_checks.lean; do
+    compile "$src"
+  done
+done
+compile "checkpoints/compromise_eighteen_20261202/et_Return19.lean"
+
 compile "checkpoints/triangle_arbitrary_20261202/payment/SquareInduction.lean"
 compile "checkpoints/triangle_arbitrary_20261202/deletion/SquareObstruction.lean"
 compile "checkpoints/triangle_arbitrary_20261202/deletion/PrimeSupport.lean"

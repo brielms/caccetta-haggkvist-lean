@@ -1,5 +1,13 @@
 # Degree eighteen on the triangle row
 
+## Order 54 on 2 December, 20:30 UTC
+
+Lean verified that every vertex of a triangle-free, digon-free 18-outregular candidate has indegree at most 20 and at least 15 strict second neighbors. When the maximum indegree is 19, every maximum shares an out-neighbor with at most two neutral vertices. The latter theorem joins the 14 individual checked return counts from 3 through 16. At maximum indegree 20, if all maxima have zero returns, their closed outgoing neighborhoods pack disjointly, so at most two maxima exist. The three theorem files passed targeted Lean 4.35.0 replay with zero diagnostics and guarded axiom checks. [Ceiling and second neighborhood](et_Ceiling.lean), [return bound](et_Return19.lean), [packing theorem](max20/ZeroMaxima.lean), [individual table receipts](return19/receipts)
+
+The maximum-19 obligation now consists of return counts 0, 1 and 2. For zero returns, integer certificates have been found for five possible overlaps of an adjacent pair of zero-return maxima. The graph-to-certificate bridge is in progress. At maximum 20 the replay covers 15 positive return counts, and an independent packed certificate handles the conditional zero-return case. Both still require completed Lean assembly. The entire degree is verified through order 53. [Maximum 19](low19/REPORT.md), [maximum 20](max20/REPORT.md)
+
+Reattach to `tri18-ladder-verification` for the positive-return tables. The job has PID and exit markers at `/content/positive20-tables.{pid,rc}` and separate `/content/table-*.{log,rc}` for every target. The five compact families are `compact/h20r1` through `compact/h20r5`. The ten affine families are `affine/h20r6` through `affine/h20r15`. The table inputs are indexed by SHA-256 in [the register](max20/positive-tables.jsonl).
+
 ## 2 December, through order 53
 
 Lean checked the unconditional degree-18 theorem for every positive order at most 53, with zero diagnostics and the standard axioms. The maximum-indegree-19 case uses a direct table at order 53. The other possible maxima at that order are excluded by adding a source and using the degree-18 tables for maximum indegrees 21 and 22 at order 54. [Theorem](et_Order53.lean) and [mixed padding argument](et_Padding.lean)
