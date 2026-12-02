@@ -1,5 +1,11 @@
 # Generic compromise payment
 
+## 2 December — second group and witnessed inequalities
+
+The [two-group budget](cg_SecondBudget.lean) applies at any degree d whenever all z neutral vertices have their heads among the neutrals and h parents and z < d. Every row then hits both the rows and the neutrals. Adding the two packing inequalities cancels its d outgoing arcs, giving 3 in(a) + 5d + 2 ≤ 6z + 3h. This permits integer rounding of individual row indegrees before summing. For d=12, z=10 and h=13 the row ceiling is twelve.
+
+[Triple witnesses](cg_TripleWitness.lean) turn a canonical rooted pattern into an actual arc. The [generic affine exclusion](cg_BudgetReplay.lean) allows the signed test to depend on which arcs occur in that triple. The [two-group replay](cg_TwoGroupReplay.lean) uses these facts to verify the last degree-twelve certificate. The [unconditional degree-twelve theorem](../compromise_twelve_20261202/tw_Triangle.lean) passed local Lean with the standard axiom guard. A general certificate for every degree is still open.
+
 ## 2 December — max-indegree reduction and transfer of the top order
 
 Lean checked [the maximum-root lemmas](cg_MaxRoot.lean). For every positive outdegree d, a vertex of maximum indegree h satisfies d ≤ h and 3h + 5d + 4 ≤ 3n under the small-set triangle test. If the root has d rows and h parents, all row heads belong to the remaining n−1−h labels. The free [budget theorem](cg_MaxRoot.lean) bounds parents there jointly with outgoing row arcs wherever a vertex hits a row, including parents outside this set. All ten return counts at order 33 and h=12 gave infeasible numerical four-label models in the [complete split log](maxroot11_split.log). The independent degree-eleven route now passed [branch CI](https://github.com/brielms/caccetta-haggkvist-lean/actions/runs/46828626468).

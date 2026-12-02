@@ -1,5 +1,13 @@
 # Degree twelve on the triangle row
 
+## 2 December — full degree-twelve triangle rung verified
+
+[The unconditional theorem](tw_Triangle.lean) proves a directed cycle of length at most three in every loopless digraph of minimum outdegree at least twelve on **all positive orders through 36**. This covers the complete cutoff-three range 25–36. The final file compiled with exit zero, zero warnings, and a guarded axiom list of exactly `propext`, `Classical.choice`, and `Quot.sound`. Every finite replay used the pinned Lean kernel on the durable Colab CLI session. The [kernel receipt](kernel_replay.log) lists all return codes, diagnostic sizes and source hashes. Branch CI replays the same sources.
+
+At order 36 the sharp-transport theorem supplies a vertex of indegree above twelve, so a maximum-indegree root has thirteen or fourteen parents. Fourteen uses one pooled certificate. Thirteen uses one certificate for each of the eleven possible numbers of returning neutral vertices. In the zero-return case the second group is the entire neutral class. The [joint counting theorem](../compromise_generic_20261201/cg_SecondBudget.lean) proves the degree-free row ceiling. The [conditional certificate bridge](../compromise_generic_20261201/cg_TwoGroupReplay.lean) discharges a budget only upon a guaranteed row hit or an actual labelled arc. It requires no underpayment bound on the row total.
+
+The degree-specific inputs are the exact two population shapes and their integer weights. Neighbourhood confinement, signed extension counting, the two-group row ceiling, and order extension all keep the degree and sizes free. The cyclic composition and unrestricted degree-eleven supplier investigations remain separate. The next triangle rung is degree thirteen, with top order 39.
+
 ## 2 December — Lean verifies order 35
 
 [The unconditional theorem](tw_Order35.lean) compiled with zero warnings and the standard axiom guard. Every positive order through 35 with minimum outdegree at least twelve has a directed cycle of length at most three. At order 35 the maximum indegree is twelve or thirteen. For each value a pooled four-label certificate passed the Lean kernel. The [graph bridge](../compromise_generic_20261201/cg_RootReplay.lean) proves that its population inequalities hold in the actual graph. Source extension gives all smaller orders. The [previous branch build](https://github.com/brielms/caccetta-haggkvist-lean/actions/runs/46830373625) passed the theorem through order 34 and the general maximum-root lemmas.
