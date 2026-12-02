@@ -8,6 +8,7 @@ pos-12 exit=0 diagnostics=0 source=tri17-pos-12.dual.json
 pos-13 exit=0 diagnostics=0 source=tri17-pos-13.dual.json
 pos-14 exit=0 diagnostics=0 source=tri17-pos-14.dual.json
 pos-15 exit=0 diagnostics=0 source=tri17-pos-15.dual.json
+pos-5 exit=0 diagnostics=0 source=tri17-pos-5.dual.json
 pos-6 exit=0 diagnostics=0 source=tri17-pos-6.dual.json
 pos-7 exit=0 diagnostics=0 source=tri17-pos-7.dual.json
 pos-8 exit=0 diagnostics=0 source=tri17-pos-8.dual.json

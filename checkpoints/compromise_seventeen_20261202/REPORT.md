@@ -2,6 +2,12 @@
 
 [Degree seventeen through 49](sv_Order.lean) compiled with exit zero, zero warnings and the standard axiom guard. It follows by deleting one vertex at the top order and applying [degree sixteen through 48](../compromise_sixteen_20261202/sx_Triangle.lean). [Degree seventeen through 50](sv_Order50.lean) has since passed the same checks. Order 51 remains. At order 51, regularization and the maximum-root argument force h > 17. The uniform bound 7h + 5 < 153 leaves h = 18, 19, 20 or 21. At h = 18 the number of neutral vertices is 15.
 
+## 14:36 UTC checkpoint
+
+Lean proves that some indegree-18 vertex has a unique returning neutral and that their outgoing rows share exactly one or two heads. Every maximum has at most one return. Indeed, the return-count replay for five finished, and three interval certificates exclude all shared counts from 3 to 16. Each interval passed 22 Gram blocks, 25 palettes and its final assembly. [Return theorem](sv_Positive.lean), [common-head alternatives](sv_SharedTwo.lean), [3–4 receipt](tri17-compact-band3_4-receipt.log), [5–8 receipt](tri17-compact-band5_8-receipt.log) and [9–16 receipt](tri17-compact-band9_16-receipt.log).
+
+The remaining obligation is to exclude those two alternatives at order 51. At two shared heads, ordinary four-colour certificates cover both possible partner-indegree intervals, 0–13 and 14–18. Their finite Lean jobs are two0_13 on tri17-paired-roots and two14_18 on tri13-maxroot. At one shared head the complete numerical proof still uses the larger model. The compact interval search covers partner indegrees 16–18, and a separate search is subdividing the middle indegrees by the number of parents coming from the root's outgoing row. [Search](tri17-refine.sh), [replay](tri17-ports-resume.sh) and [graph interpretation of partner degree](sv_PartnerDegree.lean).
+
 ## 14:10 UTC checkpoint
 
 All four zero-return overlaps have now passed the pinned kernel. Lean proves that at most two vertices of indegree 18 can have zero returns at order 51. There are at least three vertices of indegree 18, so some maximum has a positive return. This theorem allows any number of returns at the other vertices. [Graph theorem](sv_Zero.lean) and [last overlap receipt](tri17-t10-receipt.log).

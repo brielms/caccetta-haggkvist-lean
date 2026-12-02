@@ -21,6 +21,9 @@ from order33_flags import COLUMN, PARENT, RETURN, ROW, rooted_flag, sample_types
 
 def pivot_samples(k,sizes,groups,pivot):
     for colours,arcs in sample_types(k,sizes,groups):
+        if pivot=="incoming-row" and RETURN in colours and 4 in colours:
+            if not ((arcs>>(k*colours.index(4)+colours.index(RETURN)))&1):
+                continue
         if pivot=="only-shared-row" and RETURN in colours:
             tail=colours.index(RETURN)
             if any(bool((arcs>>(k*tail+i))&1)!=(c==4) for i,c in enumerate(colours) if c in (ROW,4)):
@@ -38,16 +41,17 @@ def pivot_samples(k,sizes,groups,pivot):
 
 def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=False, pivot=None, deletion=False,
            no_rich_return=False,common_heads=False,saturated_zero=False,completion=False,max_returns=None,max_reach=False,maximum_count=None,reverse_spare=False,row_case=None,protected=False,
-           shared=None,partner_bounds=None,extremal=False,partner_center=False,partner_ports=None):
+           shared=None,partner_bounds=None,extremal=False,partner_center=False,partner_ports=None,
+           shared_ceiling=None,partner_reach=False,parent_cap=False,uniform_shared=None,aggregate=False):
     z = n-1-d-h
     pooled = rho is None
     sizes = [d, z if pooled else rho, 0 if pooled else z-rho, h]
     groups = [ROW,RETURN,COLUMN,PARENT]
-    special = {"low-row":ROW,"high-row":ROW,"shared-row":ROW,"only-shared-row":ROW,"miss-neutral":ROW,"low-neutral":RETURN if pooled else COLUMN}.get(pivot)
+    special = {"low-row":ROW,"high-row":ROW,"shared-row":ROW,"only-shared-row":ROW,"incoming-row":ROW,"miss-neutral":ROW,"low-neutral":RETURN if pooled else COLUMN}.get(pivot)
     block_size = sizes[special] if special is not None else 0
     if row_case and (rho!=1 or row_case not in ("all","exception") or (row_case=="exception")!=(pivot=="miss-neutral")):
         raise ValueError("The row split applies to a single returning neutral")
-    if pivot in ("shared-row","only-shared-row") and rho!=1:
+    if pivot in ("shared-row","only-shared-row","incoming-row") and rho!=1:
         raise ValueError("The distinguished row is a head of the unique returning neutral")
     if special is not None:
         if block_size < 1 or block_size > d:
@@ -80,6 +84,46 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                                                     for j,b in enumerate(marked)))
                 def extended(f):
                     return sum(f(i) for i in marked) + extension*f(v)
+                if uniform_shared is not None:
+                    if rho!=1:raise ValueError("The uniform overlap cut needs a single returning partner")
+                    C=uniform_shared
+                    for w in marked[1:]:
+                        if arc(u,w) or arc(w,u):continue
+                        same=colours[u]==colours[w]
+                        forced=(same and ((colours[u]==ROW and 2*d+3+h>n+C) or
+                                          (colours[u]==COLUMN and 3*d+3>n+C)))
+                        forced|=(colours[u]==COLUMN and colours[w]==RETURN and shared is not None
+                                 and 3*d+3>n+C+shared)
+                        if forced:ub[flag,("uniform_hole",raw[w])]+=int(colours[u]==ROW)+extended(lambda i:arc(i,u))-h+1
+                    if aggregate:
+                        degree=int(colours[u]==ROW)+extended(lambda i:arc(i,u))
+                        same=(colours[u]==ROW and 2*d+3+h>n+C) or (colours[u]==COLUMN and 3*d+3>n+C)
+                        if same:
+                            group_size=d if colours[u]==ROW else z-1
+                            holes=extended(lambda i:colours[i]==colours[u] and i!=u and not arc(u,i) and not arc(i,u))
+                            ub[flag,"group_holes"]+=holes-(group_size-1)*(h-degree)
+                        if colours[u]==PARENT:
+                            for group,overlap,pop in ((COLUMN,0,z-1),(RETURN,shared,1)):
+                                gap=h+2*d+3-n-overlap
+                                if gap<=0:continue
+                                heads=extended(lambda i:colours[i]==group and arc(u,i))
+                                ub[flag,("parent_count",group)]+=gap*heads-pop*(h-degree)
+                                if any(colours[i]==group and arc(u,i) for i in marked):
+                                    ub[flag,("parent_seen",group)]+=degree-h+gap
+                if parent_cap and colours[u]==PARENT and any(colours[i]==RETURN and arc(u,i) for i in marked):
+                    if rho!=1 or shared is None:raise ValueError("A common-parent cap requires a fixed common-head count")
+                    ub[flag,"common_parent"]+=extended(lambda i:arc(i,u))-(n-2*d-3+shared)
+                if shared_ceiling is not None or partner_reach:
+                    if rho!=1:raise ValueError("The fixed partner must be unique")
+                    for other in marked[1:]:
+                        if arc(u,other) or arc(other,u):continue
+                        if shared_ceiling is not None:
+                            common=extended(lambda i:arc(u,i)*arc(other,i))+int(colours[u]==PARENT and colours[other]==PARENT)
+                            indeg0=int(colours[u]==ROW)+extended(lambda i:arc(i,u))
+                            ub[flag,("overlap_cap",raw[other])]+=common-shared_ceiling+(d-shared_ceiling)*(indeg0-h)
+                        if partner_reach and (colours[u]==RETURN or (colours[u]==ROW and colours[other]==RETURN)):
+                            paths=extended(lambda i:arc(u,i)*arc(i,other))+int(colours[u]==PARENT and colours[other]==ROW)
+                            ub[flag,("partner_reach",raw[other])]+=1-paths
                 if shared is not None or partner_bounds is not None or partner_ports:
                     if rho!=1:raise ValueError("The partner needs to be unique")
                     for p in ((u,) if partner_center else marked):
@@ -216,7 +260,7 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                     if colour!=PARENT:
                         eq[flag,colour] += extended(lambda i: raw[i]==colour)-sizes[colour]
                 a = colours[u]
-                if raw[u]==4 and pivot not in ("shared-row","only-shared-row","miss-neutral"):
+                if raw[u]==4 and pivot not in ("shared-row","only-shared-row","incoming-row","miss-neutral"):
                     if pivot=="high-row":
                         ub[flag,"high_row"] += d-1-extended(lambda i: arc(i,u))
                     else:

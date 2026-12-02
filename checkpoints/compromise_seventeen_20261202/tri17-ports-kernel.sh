@@ -2,7 +2,7 @@
 set -eu
 cd /content
 
-cd /content/tri17-pair-work
+if [[ -d /content/tri17-pair-work ]]; then cd /content/tri17-pair-work; else cd /content/tri13-work; fi
 export PATH="$HOME/.elan/bin:$PATH" LEAN_PATH="$PWD"
 g=checkpoints/compromise_generic_20261201
 lane=checkpoints/compromise_seventeen_20261202
@@ -45,6 +45,7 @@ build_case() (
 )
 while [[ $# -ge 2 ]]; do
   label=$1; name=$2; shift 2
-  build_case "$label" "/content/tri17-bands-$name.json"
+  if [[ $name == /content/*.json ]]; then cert=$name; else cert="/content/tri17-bands-$name.json"; fi
+  build_case "$label" "$cert"
   echo 0 >"/content/tri17-compact-$label.rc"
 done

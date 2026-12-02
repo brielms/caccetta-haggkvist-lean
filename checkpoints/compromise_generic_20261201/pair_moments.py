@@ -21,7 +21,7 @@ def moments(n,d,h,rho,pivot=None):
     sizes = [d,z if rho is None else rho,0 if rho is None else z-rho,h]
     groups = list(range(4))
     if pivot:
-        special = 0 if pivot in ("low-row","high-row","shared-row","only-shared-row","miss-neutral") else (1 if rho is None else 2)
+        special = 0 if pivot in ("low-row","high-row","shared-row","only-shared-row","incoming-row","miss-neutral") else (1 if rho is None else 2)
         assert sizes[special] > 0
         sizes[special] -= 1
         sizes.append(1)

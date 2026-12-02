@@ -6,6 +6,14 @@ The branch has unconditional triangle theorems at degrees [eleven](../compromise
 
 At degree seventeen, [the unconditional order theorem](../compromise_seventeen_20261202/sv_Order50.lean) now covers every positive order through 50. The remaining order is 51. In the zero-return case the two-root partition gives six class sizes, and the number t of common heads satisfies 3(d−z) < t < d−3(d−z). At degree seventeen and maximum indegree eighteen this reduces the problem to four overlap sizes. [Partition](cg_PairedRoots.lean) and [general interval proof](cg_PairedInterval.lean).
 
+## 2 December — common heads at two neutral vertices
+
+In a regular triangle- and digon-free graph of degree d on n vertices, suppose a parent p points to two incomparable vertices u and v. Their rows fit in the available part at p after omitting u and v. Thus 2d+3+indeg(p) ≤ n+|out(u)∩out(v)|. Two incomparable nonreturning neutral vertices of a root satisfy 3d+3 ≤ n+|out(u)∩out(v)|. On any independent triple, if the first member has at most one return and its neutral overlaps are bounded by s, the total of all three outdegrees plus three is at most n+s+t, where t is the overlap of the other two rows. [Carrier and triple bounds](cg_CommonParentBound.lean) and [return-sensitive triple bound](cg_IndependentOverlap.lean).
+
+One can choose a regular orientation, a root of prescribed indegree and a returning partner to maximize first their common-head count and then the partner's indegree. At degree at least two this partner reaches every neutral of its own other than the root in two steps. When the shared count is below d, every head of the root neutral to the partner reaches the partner in two steps. Both conclusions follow from single outgoing-edge replacements. [Extremal choice and both reach statements](cg_ExtremalPartner.lean).
+
+The interval-certificate replay accepts any source colour, target colour, arc direction and population bounds. Its graph interpretation covers the partner's total indegree, parents among the root's heads and common outgoing heads. The degree-17 application now proves the one-or-two common-head alternative. [Population soundness](cg_PortCounts.lean) and [degree-17 theorem](../compromise_seventeen_20261202/sv_SharedTwo.lean).
+
 ## 2 December — local restrictions on maximum vertices
 
 Lean proved a rank bound for any class S in a digon- and triangle-free graph. Among vertices with at most one incomparable vertex in S, at most four can have the same number of heads in S. Along an arc between equal ranks, the target must point to every other head of the source in S. [Rank proof](cg_RankHoles.lean).
