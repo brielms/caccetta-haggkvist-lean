@@ -13,14 +13,25 @@ def immutable(value):
     return tuple(map(immutable,value)) if isinstance(value,list) else value
 
 
-def transfer(cert,n,d,h,rho):
+def scores(cert,n,d,h,rho):
     unsupported=("underpaid","second_group","edge_growth","pivot","deletion","no_rich_return",
-                 "common_heads","max_reach","saturated_zero","completion","colored")
+                 "common_heads","max_reach","saturated_zero","completion","colored","limit","reach",
+                 "parents","root_reach","returns","uniform","aggregate","rank","head_floor","floors")
     if cert.get("max_returns") is not None or not cert["simple"] or cert["k"]!=4 or any(cert.get(key) for key in unsupported):
         raise ValueError("Expected a pooled or split four-label certificate with the standard row budgets")
     if (rho is None)!=(cert["rho"] is None):
         raise ValueError("Pooled and split certificates use different colour meanings")
-    eq,ub,keys=system(n,d,h,rho,4,True,False)
+    fixed=cert.get("model")=="fixed-partner"
+    if cert.get("model")=="carrier-mask":
+        raise ValueError("Carrier-restricted samples require their graph-side predicate")
+    if fixed and (rho!=1 or cert["layer"]!="plain"):
+        raise ValueError("Fixed-partner transfer needs the single-return ordinary model")
+    options={}
+    if fixed:
+        options=dict(shared=cert["shared"] if cert["shared"]>=0 else None,partner_center=True,
+                     partner_bounds=(cert["low"],cert["high"]) if cert["low"] is not None else None,
+                     partner_ports=cert["ports"])
+    eq,ub,keys=system(n,d,h,rho,4,True,False,**options)
     score=[0]*eq.shape[1]
     for mat,labels,entries in zip((eq,ub),keys,(cert["equalities"],cert["inequalities"])):
         weights=[0]*len(labels)
@@ -41,6 +52,11 @@ def transfer(cert,n,d,h,rho):
         for anchor,entries in values.items():
             if anchor in grams:
                 accumulate(score,grams[anchor],entries)
+    return score
+
+
+def transfer(cert,n,d,h,rho):
+    score=scores(cert,n,d,h,rho)
     return min(score),len(score)
 
 
@@ -52,8 +68,25 @@ def main():
     p.add_argument("h",type=int)
     p.add_argument("rho",type=lambda s:None if s=="pooled" else int(s))
     p.add_argument("--out",type=Path)
+    p.add_argument("--shared",type=int)
+    p.add_argument("--indegree",nargs=2,type=int)
+    p.add_argument("--port",nargs=4,action="append")
     a=p.parse_args()
     cert=json.loads(a.certificate.read_text())
+    if a.shared is not None or a.indegree is not None or a.port is not None:
+        if cert.get("model")!="fixed-partner":
+            raise ValueError("The source certificate has no partner intervals")
+        if a.shared is not None:
+            if cert["shared"]<0 or a.shared<0:raise ValueError("Preserve the shared-count equation")
+            cert["shared"]=a.shared
+        if a.indegree is not None:
+            if cert["low"] is None:raise ValueError("The source certificate has no partner-indegree interval")
+            cert["low"],cert["high"]=a.indegree
+        if a.port is not None:
+            new=[[direction,int(c),int(l),int(h)] for direction,c,l,h in a.port]
+            if sorted(p[:2] for p in new)!=sorted(p[:2] for p in cert["ports"]):
+                raise ValueError("Preserve the direction and class of every partner interval")
+            cert["ports"]=new
     target=(a.n,a.d,a.h,a.rho)
     val,count=transfer(cert,*target)
     print(f"source={a.certificate.name} n={a.n} d={a.d} h={a.h} returns={a.rho} samples={count} minimum={val}",flush=True)

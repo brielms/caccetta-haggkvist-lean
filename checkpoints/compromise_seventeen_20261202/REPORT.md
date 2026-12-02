@@ -1,6 +1,32 @@
 # Degree seventeen on the triangle row
 
+## Closed at 15:21 UTC on 2 December
+
+[The unconditional graph theorem](sv_Triangle.lean) covers every positive order through 51. Its hypotheses are looplessness and minimum outdegree at least 17. Its conclusion is a directed cycle of length at most three. The final check with Lean 4.35.0 exited zero with zero diagnostics. Its transitive axiom guard lists only `propext`, `Classical.choice` and `Quot.sound`.
+
+The last ten tables passed on the three named Colab sessions. The five path intervals cover [1–4](tri17-compact-paths1_4-receipt.log), [5–6](tri17-compact-paths5_6-receipt.log), [7–8](tri17-compact-paths7_8-receipt.log), [9–10](tri17-compact-paths9_10-receipt.log) and [11](tri17-compact-paths11_11-receipt.log). At twelve paths the [zero](tri17-compact-paths12z0-receipt.log) and [one](tri17-compact-paths12z1-receipt.log) neutral-parent tables cover both possibilities. The last indegree cases are [14](tri17-compact-end14-receipt.log), [15](tri17-compact-end15-receipt.log) and [16–18](tri17-compact-one16_18-receipt.log). Lean combined them with the graph counting contradiction and the smaller-order reduction. [Graph assembly](sv_Cover.lean).
+
+The exact degree-17 specialization at the surviving maximum is thirteen or more paths and partner indegree at most thirteen. At most two maxima have zero returns, and there are at least three maxima. Each distinct partner would consume at least four units of indegree deficit. [General proof](../compromise_generic_20261201/cg_FirstCeilingPartners.lean). The climb continues at [degree eighteen](../compromise_eighteen_20261202/REPORT.md).
+
+## Earlier order bounds
+
 [Degree seventeen through 49](sv_Order.lean) compiled with exit zero, zero warnings and the standard axiom guard. It follows by deleting one vertex at the top order and applying [degree sixteen through 48](../compromise_sixteen_20261202/sx_Triangle.lean). [Degree seventeen through 50](sv_Order50.lean) has since passed the same checks. Order 51 remains. At order 51, regularization and the maximum-root argument force h > 17. The uniform bound 7h + 5 < 153 leaves h = 18, 19, 20 or 21. At h = 18 the number of neutral vertices is 15.
+
+## 15:13 UTC checkpoint
+
+Lean checked the complete graph implication from ten ordinary finite tables to the degree-17 theorem for all positive orders through 51. Seven tables have finished the kernel replay, including all cases on the two paired-root runtimes. The remaining three are paths 5–6, twelve paths with zero neutral parents, and thirteen paths with indegree fourteen. All three are running on the durable session `tri13-maxroot`. [Ten-table implication](sv_Cover.lean).
+
+The indegree counting argument and the bounds on the observed counts now have proofs with degree and order free. At the first indegree ceiling and order at most 3d, a lone partner has at most d−4 parents among the root's outgoing and neutral vertices. Equality requires order exactly 3d and a unique common head. If d−4 of those parents lie in the outgoing row, the common head points to every nonreturning neutral and its entire row is forced. [Counting contradiction](../compromise_generic_20261201/cg_FirstCeilingPartners.lean), [degree-free bounds](../compromise_generic_20261201/cg_PartnerEnvelope.lean) and [forced outgoing row](../compromise_generic_20261201/cg_SaturatedPartner.lean).
+
+## 14:58 UTC checkpoint
+
+The two partner-indegree intervals at two shared heads have both passed Lean, as has their graph assembly. Every neutral vertex shares at most one head with an indegree-18 root. Some such root has exactly one returning partner and one common head. [Sole-head theorem](sv_SoleHead.lean), [indegrees 0–13](tri17-compact-two0_13-receipt.log) and [indegrees 14–18](tri17-compact-two14_18-receipt.log).
+
+Let k count two-step paths from that root to its partner. Lean gives 1 ≤ k ≤ 13. The ordinary four-colour certificates now cover k=1–4, 5–6, 7–8, 9–10 and 11, and both possibilities for the number of neutral parents at k=12. At k=13 there are exact certificates for partner indegrees 14, 15 and 16–18. Those tables are replaying on the three durable runtimes. [Bound on k](sv_RowParents.lean), [interval probes](tri17-pathband.sh), [index of numerical subcases](../compromise_generic_20261201/partner_cover.py) and [last subdivisions](tri17-fill.sh).
+
+Lean has separately proved that the remaining local condition, k ≥ 13 and partner indegree ≤ 13 at every positive maximum, contradicts the graph's total indegree deficit. Two maxima pointing by that many paths to the same partner would share at least 13 heads. They share at most one when nonadjacent, and at most ten when adjacent and returning to the same partner. Thus the partners are distinct. Each costs at least four deficit units, the total deficit equals the number of maxima, and at most two maxima have zero returns. There must be at least three maxima. [Counting contradiction](sv_PathCounting.lean), [general path-count injection](../compromise_generic_20261201/cg_PartnerInjection.lean) and [general deficit bound](../compromise_generic_20261201/cg_PartnerDeficit.lean).
+
+The exact remaining obligation is to replay the ordinary intervals above, then combine their graph exclusions with the counting contradiction and pad the order-51 theorem downwards. The order-51 graph theorem remains open until that assembly passes.
 
 ## 14:36 UTC checkpoint
 

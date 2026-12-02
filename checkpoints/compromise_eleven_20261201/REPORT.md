@@ -2,6 +2,10 @@
 
 Written by the coordinator from the climber's status message (the harness does not let the subagent write report files). Newest first.
 
+## 2 December — continuation through degree seventeen
+
+The triangle statements for degrees 11 through 17 have passed Lean at every positive order through three times the corresponding degree. The final case at degree 17 uses an indegree-deficit argument with degree free and ten local tables checked on Colab. The next open degree is 18. [Degree-17 theorem](../compromise_seventeen_20261202/sv_Triangle.lean), [general lemmas](../compromise_generic_20261201/REPORT.md) and [degree-18 report](../compromise_eighteen_20261202/REPORT.md).
+
 ## 2 December — all positive orders through 33
 
 The [all-order theorem](el_AllOrders.lean) now states the result for every positive order through 33. It applies the general source-padding proof to the checked order-33 case. The wrapper passed Lean 4.35.0 with zero diagnostics and the standard axiom guard.

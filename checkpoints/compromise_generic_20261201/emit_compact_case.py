@@ -16,6 +16,11 @@ def generate(source,folder,module):
     sizes=(d,marked,z-marked,h)
     name=f"n{n}_d{d}_h{h}_r{r if r is not None else 'pooled'}"
     fixed=cert.get("model")=="fixed-partner"
+    if cert.get("model")=="carrier-mask":
+        raise ValueError("The carrier restriction needs a masked sample replay")
+    if fixed and any(cert.get(key) for key in ("pivot","limit","reach","parents","root_reach","returns",
+                                               "uniform","aggregate","rank","head_floor","floors")):
+        raise ValueError("The compact port replay covers unconditional four-colour intervals")
     intervals=fixed and (cert["low"] is not None or bool(cert["ports"]))
     ns=f"CH.CompromiseGeneric.Compact.{name}"
     if intervals:

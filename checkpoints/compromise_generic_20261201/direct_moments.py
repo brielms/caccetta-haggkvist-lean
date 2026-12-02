@@ -12,7 +12,7 @@ def accumulate(scoring, matrix, weights):
             scoring[matrix.indices[offset]] += weight*int(matrix.data[offset])
 
 
-def export(eq, ub, rows, matrices, equalities, inequalities, psd, count_scale, path, parameters):
+def export(eq, ub, rows, matrices, equalities, inequalities, psd, count_scale, path, parameters, lift=None):
     # The numerical factorization proposes integers. Only the exact column check accepts them.
     scale = 10**32
     yi = [round(float(x)*scale) for x in equalities]
@@ -44,12 +44,16 @@ def export(eq, ub, rows, matrices, equalities, inequalities, psd, count_scale, p
                         gram[side*i+k] -= coefficient*v*u
                 squares.append([list(pair),w,coefficient])
             accumulate(score,matrices[pair],gram)
+        eq_weights, in_weights = yi, zi
+        if lift is not None:
+            eq_weights, in_weights = yi.copy(), zi.copy()
+            lift(score, eq_weights, in_weights)
         minimum = min(score)
         print(f"full dual grid={grid} exact minimum={minimum} scale={scale}", flush=True)
         if minimum > 0:
             cert = dict(parameters,minimum=minimum,
-                        equalities=[[key,yi[i]] for key,i in rows[0].items() if yi[i]],
-                        inequalities=[[key,zi[i]] for key,i in rows[1].items() if zi[i]],squares=squares)
+                        equalities=[[key,eq_weights[i]] for key,i in rows[0].items() if eq_weights[i]],
+                        inequalities=[[key,in_weights[i]] for key,i in rows[1].items() if in_weights[i]],squares=squares)
             path.write_text(json.dumps(cert,separators=(",",":"))+"\n")
             print(f"exact certificate samples={len(score)} squares={len(squares)} file={path}", flush=True)
             return True

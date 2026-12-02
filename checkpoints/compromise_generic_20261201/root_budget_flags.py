@@ -42,7 +42,8 @@ def pivot_samples(k,sizes,groups,pivot):
 def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=False, pivot=None, deletion=False,
            no_rich_return=False,common_heads=False,saturated_zero=False,completion=False,max_returns=None,max_reach=False,maximum_count=None,reverse_spare=False,row_case=None,protected=False,
            shared=None,partner_bounds=None,extremal=False,partner_center=False,partner_ports=None,
-           shared_ceiling=None,partner_reach=False,parent_cap=False,uniform_shared=None,aggregate=False):
+           shared_ceiling=None,partner_reach=False,parent_cap=False,uniform_shared=None,aggregate=False,partner_rank=None,
+           shared_row_floor=None,class_floors=None):
     z = n-1-d-h
     pooled = rho is None
     sizes = [d, z if pooled else rho, 0 if pooled else z-rho, h]
@@ -84,6 +85,26 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                                                     for j,b in enumerate(marked)))
                 def extended(f):
                     return sum(f(i) for i in marked) + extension*f(v)
+                if class_floors is not None:
+                    a=colours[u]
+                    ub[flag,("floor",a)]+=class_floors[a]-int(a==ROW)-extended(lambda i:arc(i,u))
+                if shared_row_floor is not None and colours[u]==ROW:
+                    visible=(raw[u]==4 and pivot in ("only-shared-row","shared-row")) or any(
+                        colours[i]==RETURN and arc(i,u) for i in marked)
+                    if visible:
+                        if rho!=1:raise ValueError("This head bound uses the unique returning partner")
+                        heads=extended(lambda i:colours[i]==COLUMN and arc(u,i))
+                        ub[flag,"many_neutrals"]+=shared_row_floor+1-heads
+                if partner_rank is not None:
+                    if rho!=1:raise ValueError("The partner ceiling needs a single-return frame")
+                    def rank(i):return int(colours[i]==ROW)+extended(lambda z:arc(z,i))
+                    def shared_in_frame(i,j):
+                        return (colours[i]==colours[j] and (colours[i]==PARENT or
+                            (colours[i]==ROW and 2*d+3+h>n) or (colours[i]==COLUMN and 3*d+3>n))
+                            or any(arc(i,z) and arc(j,z) for z in marked))
+                    for w in marked[1:]:
+                        if not arc(u,w) and not arc(w,u) and shared_in_frame(u,w):
+                            ub[flag,("partner_rank",raw[w])]+=rank(w)-partner_rank+(h-partner_rank)*(rank(u)-h)
                 if uniform_shared is not None:
                     if rho!=1:raise ValueError("The uniform overlap cut needs a single returning partner")
                     C=uniform_shared
