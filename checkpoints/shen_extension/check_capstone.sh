@@ -768,6 +768,19 @@ for src in "${kernel_files[@]}"; do
   compile "$src"
 done
 
+# Exact finite-n flag-algebra sum-of-squares proofs (q = 3 triangle bound 1721/5000 = 0.3442).
+lake build LeanCH.BR.CH.Conjecture
+flag_sos_files=(
+  checkpoints/flag_sos_20261202/FlagSOSBase.lean
+  checkpoints/flag_sos_20261202/CanonBase.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon5.lean
+  checkpoints/flag_sos_20261202/FlagSOSN5.lean
+  checkpoints/flag_sos_20261202/PublicFlagSOS.lean
+)
+for src in "${flag_sos_files[@]}"; do
+  compile "$src"
+done
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 
