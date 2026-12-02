@@ -67,3 +67,9 @@ The enumeration found 6, 32 and 317 triangle-free orientations up to relabelling
 ## Remaining obligation
 
 The same-vertex target is $∃ v,\ |N^{++}(v)| + I(v) ≥ 2d$. When the support has at least six marks, an induced square inside it need not itself balance at external targets or supply a parent to every external vertex. Extending the double-hit obstruction to that case requires bounding the contributions of the remaining marks, or a different estimate that uses the four full tight rows directly. When some indegree lies below $n-1-2d$, the dual distribution may have strict column slack. A proof must also handle those graphs. No additional degree or order has been closed by this lane.
+
+## Removing a vertex and its parents
+
+Let $P$ be the parents of $b$. If $n+t=3d$, $|P|+t\ge2$, and all lower-degree rungs hold, some neutral vertex $z$ satisfies $3|N^+(z)\cap P|\ge |P|+t+2$. The estimate holds for every $b$ in a $d$-outregular counterexample. Choosing a minimum-indegree $b$ with the checked replacement property strengthens the alternatives for these lost heads. [Minimum-indegree choice](MinimumReceiver.lean) and [forced loss](ReceiverFork.lean)
+
+For a specific survivor $x$ satisfying the stated two-step coverage assumption, its ordinary payment transfers from the induced graph when $3|N^+(x)\cap P|\le |P|+1$. The exact identity includes paths through removed intermediates. Selecting a paying survivor that meets the bound is open. [Transfer identity](OrdinaryTransfer.lean)

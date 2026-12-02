@@ -2,7 +2,13 @@
 
 The target is a directed cycle of length at most three in every finite loopless digraph with minimum outdegree at least $r$ and positive order at most $3r$. All degrees through 17 are closed. The unrestricted statement is open in this branch.
 
-Degree 18 is verified through order 53. At order 54, maximum indegrees 19 and 20 remain. This branch includes main through `dac8e1b`. All 15 Lean modules changed between the strip merge and `e502c7c` passed a single targeted replay with zero diagnostics, including the axiom guards. The subsequent rank-class module passed a separate replay with both axiom guards. [Degree-18 status](../compromise_eighteen_20261202/REPORT.md), [first 15 modules](lean_e502c7c.log), [rank-class replay](extremal/rank_lean.log)
+Degree 18 is verified through order 53. At order 54 the maximum indegree must be 19, and some maximum has one or two returning neutral vertices. This branch includes main through `dac8e1b`. All 15 Lean modules changed between the strip merge and `e502c7c` passed a single targeted replay with zero diagnostics, including the axiom guards. The subsequent rank-class module passed a separate replay with both axiom guards. [Degree-18 status](../compromise_eighteen_20261202/REPORT.md), [first 15 modules](lean_e502c7c.log), [rank-class replay](extremal/rank_lean.log)
+
+## What degree descent requires
+
+At order $n=3r$, deleting three vertices preserves the lower degree $r-1$ in an $r$-outregular graph precisely when each surviving row hits at most one of them. Lean proves that any such triple has total indegree **strictly below $n$**, so it contains a vertex of indegree below $r$. The result holds at every degree and requires only positive outdegree on the three vertices. Choose a sink of the induced triple. It has a head outside the triple. Each arc from that head back into the triple rules out an incoming arc to the sink, by the triangle and digon exclusions. Counting that outside row alongside the three inside rows gives the strict bound. For a triple meeting both sides of an anticomplete rectangle, the stronger necessary bound is $I(a)+I(b)+I(c)\le n-2$. [Proof](deletion/CopyCut.lean) and [Lean checks](deletion/dec2-descent.log)
+
+The missing existence step is to find a triple containing a low-indegree vertex whose three parent sets are pairwise disjoint outside the triple, or a different reduction preserving the lower-degree hypothesis. The general count for deleting a set and copying surviving vertices is in the same file. A second approach deletes all the parents of a minimum-indegree vertex together with the vertex itself. The lower-degree theorem forces a neutral survivor to lose many heads into that set. [Receiver theorem](payment/ReceiverFork.lean)
 
 ## Applying PairBoostV2 to the triangle row
 

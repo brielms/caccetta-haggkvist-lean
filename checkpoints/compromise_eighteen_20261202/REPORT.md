@@ -1,6 +1,6 @@
 # Degree eighteen on the triangle row
 
-The [order-53 proof](et_Order53.lean) covers all positive orders through 53. At the remaining order 54, every putative 18-outregular counterexample has maximum indegree exactly 19. The lower bound comes from the earlier exclusion of an indegree-regular counterexample. The upper bound now includes the final unconditional [ceiling theorem](max20/Exclude20.lean) and its [Lean receipt](max20/ceiling19-receipt.log). At a root of indegree 19, the [checked return bound](et_Return19.lean) permits only zero, one or two returns. Order 54 is open.
+The [order-53 proof](et_Order53.lean) covers all positive orders through 53. At the remaining order 54, every putative 18-outregular counterexample has maximum indegree exactly 19. The lower bound comes from the earlier exclusion of an indegree-regular counterexample. The upper bound now includes the final unconditional [ceiling theorem](max20/Exclude20.lean) and its [Lean receipt](max20/ceiling19-receipt.log). At a root of indegree 19, the [checked return bound](et_Return19.lean) permits only zero, one or two returns. The [paired maximum theorem](low19/Zero.lean) guarantees that at least one maximum has one or two returns. The [path-count theorem](low19/PathIncomeLaw.lean) then gives a nonreturning neutral vertex joined to that maximum by at least 22 two-step paths counting both directions. Excluding these positive-return configurations remains open.
 
 
 ## Return counts and deletion at 21:00 UTC

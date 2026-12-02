@@ -3509,6 +3509,15 @@ for src in AlternatingSupport MarkedPayment TightPayment FloorDescent AmbientPay
   compile "checkpoints/triangle_arbitrary_20261202/payment/$src.lean"
 done
 
+compile "checkpoints/triangle_arbitrary_20261202/deletion/CopyCut.lean"
+compile "checkpoints/triangle_arbitrary_20261202/extremal/CommonHeadRows.lean"
+for src in MinimumReceiver ReceiverFork OrdinaryTransfer; do
+  compile "checkpoints/triangle_arbitrary_20261202/payment/$src.lean"
+done
+for src in PathIncomeLaw CellBudget PortBalance PortRow CellSpec PairedColor Profile TripleCount Overlap{7..11} Zero; do
+  compile "$r18/low19/$src.lean"
+done
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 

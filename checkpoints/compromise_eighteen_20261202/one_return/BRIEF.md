@@ -1,0 +1,5 @@
+# One returning neutral at maximum indegree 19
+
+At degree 18 and order 54, close the case of a maximum of indegree 19 having exactly one neutral vertex with a common outgoing head. Use the degree-17 single-return proof and the general switching and paired-path results already on this branch. Seek sharp structural inequalities or exact port certificates, and prove reusable lemmas with their parameters free. In particular, inspect whether the shared-head count or partner indegree permits a small interval decomposition. Coordinate with the low19 agent, who handles the five zero-return overlaps and the nonreturning neutral with at least 22 two-step paths.
+
+Use a fresh named, durable Colab CLI connection for all mathematical probes. Preserve plain script sources, job IDs, logs, exact certificate data and the distinction between exploration and Lean verification in REPORT.md. Keep changes in this folder, ask the coordinator to replay candidate Lean against the shared cache, and leave main untouched. Continue into the next structural reduction after each result.
