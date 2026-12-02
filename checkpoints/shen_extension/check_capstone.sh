@@ -754,6 +754,8 @@ lake build LeanCH.BR.BRq3Base LeanCH.BR.BRWideFirstFunnel
 kernel_files=(
   checkpoints/kernel_20261201/kn_GradedKernelBase.lean
   checkpoints/kernel_20261201/PublicGradedKernel.lean
+  checkpoints/kernel_20261201/kn_PairBoost.lean
+  checkpoints/kernel_20261201/PublicPairBoost.lean
 )
 for src in "${kernel_files[@]}"; do
   compile "$src"
