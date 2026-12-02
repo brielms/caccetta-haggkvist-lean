@@ -54,7 +54,8 @@ theorem degree_eleven_triangle_through_32 {n : ℕ} (D : CH.Digraph) (low : 22 <
   have q : CH.ceilDiv n 11 = 3 := by unfold CH.ceilDiv; omega
   by_contra missing
   have bad : Bad ⟨n, 11, D⟩ :=
-    ⟨by change 0 < n; omega, by decide, loopless, degree, by simpa [cutoff, q] using missing⟩
+    ⟨by change 0 < n; omega, by change 0 < 11; decide, loopless, degree,
+      by simpa [cutoff, q] using missing⟩
   have cut : cutoff ⟨n, 11, D⟩ = 3 := q
   have bound := eleven_bound_32 cut.ge (fun k _ hk =>
     triangle_prefix bad cut k (hk.trans_le (by decide : 5 ≤ projectionFloor + 1)))
@@ -64,6 +65,10 @@ theorem degree_eleven_triangle_through_32 {n : ℕ} (D : CH.Digraph) (low : 22 <
 
 end LeanCH.BR.CompromiseElevenOrder
 
-/-- info: 'LeanCH.BR.CompromiseElevenOrder.degree_eleven_triangle_through_32' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/--
+info: 'LeanCH.BR.CompromiseElevenOrder.degree_eleven_triangle_through_32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
 #guard_msgs in
 #print axioms LeanCH.BR.CompromiseElevenOrder.degree_eleven_triangle_through_32

@@ -5,6 +5,7 @@ Goal: every loopless digraph on n vertices with minimum outdegree r has a direct
 ## Results ([Lean](checkpoints/shen_extension/PublicResults.lean))
 
 - CH is proved for all orders n for 1 ≤ r ≤ 9 (`degree_one_to_nine`; degree nine alone is `degree_nine`).
+- A loopless digraph of order 23 through 32 and minimum outdegree eleven has a directed cycle of length at most three. Order 33 remains open in this proof. [Order theorem](checkpoints/compromise_eleven_20261201/el_Order.lean).
 - Under compromise failure at degree eleven, an eight-column frame pays at least twenty and a nine-column frame with no returning column pays at least eleven. [Eight columns](checkpoints/compromise_eleven_20261201/el_Eight.lean), [nine columns](checkpoints/compromise_eleven_20261201/el_NineNoReturn.lean).
 - Cyclic compositions inherit the compromise inequality from their layers, with arbitrary layer sizes and internal degrees. [Lean](checkpoints/compromise_generic_20261201/cg_CyclicPotential.lean).
 - Extension of the [Shen](https://www.sciencedirect.com/science/article/pii/S0012365X99003234) bound (`beyond_shen`; the last two rows are `from_degree_232` and `above_diagonal_32`, and `cubic_region` covers r ≤ ⌈n/r⌉ with 231·r² < ⌈n/r⌉³; [Lean](checkpoints/pair_count_20261130/PublicPairCount.lean)):
