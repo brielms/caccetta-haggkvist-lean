@@ -6,7 +6,7 @@
 > - **Proved for all $r \ge 80$ and $n \ge r^2 - r + 1$** ($q \ge r$, [`from_degree_80`](checkpoints/kernel_20261201/PublicPairBoost.lean)).
 > - **Proved for every $r$ with $n \ge r^2 + 9r + 1$** ($q \ge r + 10$, [`above_diagonal_10`](checkpoints/kernel_20261201/PublicPairBoost.lean)).
 > - **Proved for every $r \le q$ with $80\,r^2 < q^3$** ([`cubic_region_80`](checkpoints/kernel_20261201/PublicPairBoost.lean)).
-> - **What remains above the diagonal ($q \ge r$):** only the tiny finite triangle $r \le 79$, $r \le q \le r + 9$, $q + 6 \le 2r$, $q^3 \le 80\,r^2$ ([`strip_frontier_80`](checkpoints/kernel_20261201/PublicPairBoost.lean)) — **538** $(q, r)$ cells (**20,878** orders for $r \ge 10$), down from **4,988** cells (**513,574** orders) under the earlier `r ≥ 232` / `q ≥ r + 32` bound (closing **89.2%** of the open triangle / **492,696** orders).
+> - **What remains above the diagonal ($q \ge r$):** only the tiny finite triangle $r \le 79$, $r \le q \le r + 9$, $q + 6 \le 2r$, $q^3 \le 80\,r^2$ ([`strip_frontier_80`](checkpoints/kernel_20261201/PublicPairBoost.lean), proof in [kn_PairBoost.lean](checkpoints/kernel_20261201/kn_PairBoost.lean)) — **538** $(q, r)$ cells (**20,878** orders for $r \ge 10$), down from **4,988** cells (**513,574** orders) under the earlier `r ≥ 232` / `q ≥ r + 32` bound (closing **89.2%** of the open triangle / **492,696** orders).
 
 Also proved unconditionally (all Lean-verified with standard axioms only: `[propext, Classical.choice, Quot.sound]`, pinned by `#guard_msgs`):
 - **All orders $n$ for degrees $1 \le r \le 9$** ([`degree_one_to_nine`](checkpoints/shen_extension/PublicResults.lean)).
