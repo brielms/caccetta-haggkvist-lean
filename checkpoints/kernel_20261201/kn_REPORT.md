@@ -4,9 +4,39 @@ Append-only log (newest first). Every claim is labelled **proved in Lean**, **pr
 
 ---
 
+## 2026-12-01 (Entry 9) — Three More Unconditional Lean Breakthroughs (Sections 13–15; 35 Lean theorems / 18 CI-guarded public theorems, CI GREEN `9d230b2`): Cut-Inequality `2`-Free Booster (`65/144 q² ≈ 0.4514 q²`), Sharp Non-Increasing `T ≤ 3`, and Layer-Restricted `2`-Free Pincer (Breaking the `0.4621 q²` Unweighted Ceiling to `≈ 0.4685 q²` & `0.4878 q r` Flat Multi-Exit)
+
+- **Files:** [kn_GradedKernelBase.lean](kn_GradedKernelBase.lean), [kn_colab_lab_2.py](kn_colab_lab_2.py), [kn_inspect_psi_lt_q.py](kn_inspect_psi_lt_q.py), [kn_colab_lab_3.py](kn_colab_lab_3.py), [kn_colab_lab_4.py](kn_colab_lab_4.py), [kn_colab_lab_5.py](kn_colab_lab_5.py), [kn_colab_lab_6.py](kn_colab_lab_6.py), [kn_colab_lab_7.py](kn_colab_lab_7.py), [kn_colab_lab_8.py](kn_colab_lab_8.py)
+- **Proved in Lean & Verified on GitHub Actions CI** (`verify/plan-a-strip-kernel`, commit `9d230b2`, run `46816202866`: `build` **completed success**, `2 new files in 62s (1488 up to date)`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`, all **18** `#guard_msgs`-guarded theorems in `LeanCH.Results` strictly `[propext, Classical.choice, Quot.sound]`, all **35** exported theorems in `kn_GradedKernelBase.lean` generic in free `q, ρ, r, T, R, M, m, k`, zero `CHAt`):
+  1. **Section 13 — Cut-Inequality `2`-Free Booster & Unconditional `65/144 q² ≈ 0.4514 q²` (`two_free_cut_ball_sum_le`, `two_free_cut_lower_bound`, `two_free_cut_lower_bound_of_ge_sqrt`, `graded_linear_full_ge_65_144`):**
+     - `two_free_cut_ball_sum_le`: For any `2 * m ≤ q`, `QFree D W q`, and cut `P ⊆ W`, splitting internal pairs `P × P` (`≤ |P|(|P| + 1)/2`) and cross-cut pairs `P × (W \ P)` (`≤ |P|(|W| - |P|)`) proves `2 * ∑ x ∈ P, |ball D W x m| + |P|(|P| - 1) ≤ 2 * |P| * |W|`.
+     - `two_free_cut_lower_bound` & `two_free_cut_lower_bound_of_ge_sqrt`: Pure-`ℕ` Abel-summation booster eliminating the unknown cut size `N₁ = |B_M|` via the exact identity `A (N₁ (N₁ - 1) + 2 S) - N₁ (A (A - 1) + 2 S) = (N₁ - A)(A N₁ - 2 S) ≥ 0` when `2 S ≤ A²`, strictly dominating unweighted `two_free_layered_lower_bound` for every cut `M`.
+     - **`graded_linear_full_ge_65_144`:** Single closed-form polynomial bound `R² (36 q² + 17 R² - 48 q R) ≤ 24 (1 + ∑_{j < R} (q - j)) |ball D H a (q - 1)|` for `2 R + 5 ≤ q`, `8 (q + 3) < (q + 5 - 2 R)²`, advancing unconditional §2 from `√(19/96) q² ≈ 0.4449 q²` to **`65/144 q² ≈ 0.4514 q²`** in one step (bootstrapping to **`0.4568 q²`** and worst two-level multi-exit **`0.3863 q r`** in `kn_colab_lab_4.py`).
+  2. **Section 14 — Sharp Un-Chopped Non-Increasing Graded Ball Law at `T ≤ 3` (`sl0_t2_noninc_lt_q`, `graded_noninc_T_le_3_lt_q`, `sl0_t2_f0_eq_q_core`, `graded_noninc_T_le_3_sharp`):**
+     - **Refuted sharp boundary:** `f = (q, 1, 1)` FAILS at `T = 3` on `H = {a} ∪ C_{q + 1}` (`a → {0, ..., q - 1}`): `QFree D H q`, `|B_3(a)| = q + 2 < q + 3 = 1 + q + 1 + 1` (also confirmed by CP-SAT in `kn_colab_lab_6.py` for `q = 4, 5, 6`).
+     - **`graded_noninc_T_le_3_lt_q`:** For ANY non-increasing `f` with `f 0 ≤ q - 1` (NO 1-Lipschitz hypothesis!) and `T ≤ min 3 (q - 1)`, `1 + ∑_{i < T} f i ≤ |B_T(a)|`.
+     - **`graded_noninc_T_le_3_sharp`:** Extends to `f 0 = q, 2 ≤ f 1 ≤ q - 1` via `sl0_t2_f0_eq_q_core` (deterministic step-walk on `ℤ_L` + exact identity `(q - f₁)(f₁ - 1) - f₁ = (q - f₁ - 2)(f₁ - 2) + (q - 4) ≥ 0`, with `U ≠ ∅` eliminated in 5 lines by `q ≤ |X| ≤ f₁ + 1`).
+     - Combined with Section 13's `two_free_cut_lower_bound`, clears **100% of ALL multi-exit flat-shell profiles** at **`(q = 7, r = 7)` (`1,177` profiles, `worst = 15 ≥ 15`)** and **`(q = 10, r = 9)` (`30,863` profiles, `worst = 28 ≥ 28`)** unconditionally (`kn_colab_lab_5.py`, `kn_colab_lab_6.py`); `(q = 10, r = 10)` (`59,136` profiles) is gap 1 (`30 vs 31`, `worst_f = (10, 10, 3, ...)`) and clears 100% (`31 ≥ 31`) once `f 0 = f 1 = q` is added.
+  3. **Section 15 — Layer-Restricted `2`-Free Pincer (`two_free_layer_restricted_bound`):**
+     - Uses the BFS triangle inequality `ball D W x m ⊆ ball D H a (min T (i + m))` for `x ∈ L_i` to prove:
+       `2 * ∑ x ∈ B_M, |B_W(x, m)| ≤ |B_M|(|B_M| + 1) + 2 * ∑_{i=1}^M (|B_i| - |B_{i-1}|) (|B_{min(T, i + m)}| - |B_M|)` for `2 m ≤ q`, `m ≤ M ≤ T`.
+     - On `Core(q, q, q - 1)` at `M = m = q / 2`, closes the `7/384` unweighted `W^{(q/2)}` gap to **exact equality** (`27/384 + 11/384 = 38/384`), shattering the `0.4621 q²` unweighted ceiling!
+- **Computed from verified Lean theorems (`kn_colab_lab_7.py`, `kn_colab_lab_8.py` on 8-CPU Colab VM `kn-lab-2`, stopped after completion):**
+  - Coupling Section 15 (`two_free_layer_restricted_bound` on prefixes `B_M`) with Section 11 (`two_free_layered_lower_bound` keeping actual `A(k)` on `W` and suffixes) creates a **pincer** (early mass dump penalized by `S = W`; delayed expansion penalized by `B_W(x, m) ⊆ B_{i + m}`):
+    - **Linear §2 (`ρ = q, T = q - 1`):** Jumps from `0.4568 q²` (Cut-Bootstrap) to **`0.4717 q²`** at `M = 40` (**`≈ 0.4685 q²` continuum, `93.7%` of exact §2** — breaking past the `0.4621 q²` unweighted ceiling unconditionally!).
+    - **Multi-exit flat `v = 0.50 r`:** Jumps from `0.4127 q r` → **`0.4878 q r` (`97.6%` of `0.500 q r`)**!
+    - **Multi-exit worst two-level profile:** Jumps from `0.3715` → **`0.3929 q r`** at `M = 40` (**`≈ 0.408 q r` continuum** vs `0.3863` Cut-Bootstrap, `0.3758` Section 11, `0.2731` full-`CHAt` ODE!).
+- **Refuted (Colab Labs 2–6 on `kn-lab-2`):**
+  1. **`∑ 1 / d⁺(x) ≥ q` for sinkless `q`-free digraphs (`kn_colab_lab_2.py`, `kn_inspect_psi_lt_q.py`):** **REFUTED** by a Floyd–Warshall-verified, strongly connected, `27`-vertex, girth-`10` (`9`-free) digraph (`out-degrees = [2×3, 3×10, 4×8, 5×6]`) with **`∑ 1 / d⁺(x) = 8.0333 < 9 = q`**, while CH's LP fractional domination held tight at `γ*_out = 10.0000 = girth`.
+  2. **Un-restricted non-Lipschitz `T = 3` at `f = (q, 1, 1)`:** **REFUTED** by `H = {a} ∪ C_{q + 1}` (`|B_3| = q + 2 < q + 3`).
+  3. **Pointwise `|B^{w_{1/2}}_q(x)| ≥ core_reach(q, i)` on large acyclic graphs (`w = 2 + Δlayer ≤ q`):** **REFUTED** starting at `q = 5, i = 1` on a two-branch acyclic graph (`L_{i+k}^A → L_1^B` with `2 k + i ≥ q` exceeds `w ≤ q`), though `kn_colab_lab_5.py` confirmed exact tightness `min_sum = 45 = Core_sum` at `q = 4, N = 10`.
+  4. **Single-power `γ*_strict(W') > q` alone on `QFree(q - 1)` killing `(SL_0)` (`kn_colab_lab_6.py`):** At `q = 4, t = 3, d = 1, QFree(3), |B| = 10`, achieved `γ*_strict = 4.3333 > 4` (though `W'^{(2)}` violated `γ*_strict > 2` with `g₂ = 2.0000`); at `(4, 2, 1)`, `(5, 3, 1)`, `(6, 4, 1)` on `QFree(q - 1)`, `max γ*_strict = q` (`SURVIVES_CH = False`).
+
+---
+
 ## 2026-12-01 (Entry 8) — Three Major Lean Breakthroughs (Sections 10–12; 27 Lean theorems, 0 warnings): General 1-Lipschitz Graded Ball Law, `2`-Free Ball-Sum `√(19/96) q² ≈ 0.4449 q²` (Bootstrapping to `0.4551 q²` & `≥ 0.362 q r` Multi-Exit), and Depth-`k` Pivot-Contraction Asymptotic CH `(1 - o(1)) q r`
 
-- **Files:** [kn_GradedKernelBase.lean](./kn_GradedKernelBase.lean), [kn_gm_bootstrap_probe.py](./kn_gm_bootstrap_probe.py), [kn_multiexit_band_probe.py](./kn_multiexit_band_probe.py), [kn_worst_profile_search.py](./kn_worst_profile_search.py), [kn_exact_band_coverage.py](./kn_exact_band_coverage.py), [kn_pivot_probe.py](./kn_pivot_probe.py), [kn_pivot_stress.py](./kn_pivot_stress.py), [kn_ell_ball_probe.py](./kn_ell_ball_probe.py)
+- **Files:** [kn_GradedKernelBase.lean](kn_GradedKernelBase.lean), [kn_gm_bootstrap_probe.py](kn_gm_bootstrap_probe.py), [kn_multiexit_band_probe.py](kn_multiexit_band_probe.py), [kn_worst_profile_search.py](kn_worst_profile_search.py), [kn_exact_band_coverage.py](kn_exact_band_coverage.py), [kn_pivot_probe.py](kn_pivot_probe.py), [kn_pivot_stress.py](kn_pivot_stress.py), [kn_ell_ball_probe.py](kn_ell_ball_probe.py)
 - **Proved in Lean** (`lake env lean checkpoints/kernel_20261201/kn_GradedKernelBase.lean`: exit `0`, `0` warnings, `0` `sorry`, `0` `native_decide`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]` on all **27** exported theorems; generic in free `q, ρ, r, T, R, k`, zero `CHAt`):
   1. **Section 10 — General 1-Lipschitz Non-Increasing Graded Ball Law (`surplus_potential_general`, `graded_lipschitz_of_T_le_half_q_sub_sqrt`, `graded_const_of_T_le_half_q_sub_sqrt`):**
      Lifts Section 9 from linear `ρ - t` to **arbitrary non-increasing 1-Lipschitz profiles** `f : ℕ → ℕ` (`f (i + 1) ≤ f i`, `f i ≤ f (i + 1) + 1`, `f 0 ≤ q`, `2 * T + 5 ≤ q`, `16 * (q + 3) < (q + 5 - 2 * T)²`), with **zero extra cap** on `f 0 ≤ q` (handling `|L_t| ≥ q + 1` unconditionally via `exists_prefix_or_cycle_core` + `outN_card_le_of_mem_simple_cycle` chord-gap counting).
@@ -37,7 +67,7 @@ Append-only log (newest first). Every claim is labelled **proved in Lean**, **pr
 
 ## 2026-12-01 (Entry 7) — Major Breakthrough: ABCZ Harmonic Potential + Topological-Source Deletion breaks BOTH `ρ` and `T` barriers to linear in `q` (17 Lean theorems, 0 warnings); Johnson Reweighting, `SDGL`, and Warm-Started LNS at `q = 6, 7`
 
-- **Files:** [kn_GradedKernelBase.lean](./kn_GradedKernelBase.lean), [kn_big_ideas_probe.py](./kn_big_ideas_probe.py), [kn_test_primal_dual_lp.py](./kn_test_primal_dual_lp.py), [kn_test_jump_down_and_t3.py](./kn_test_jump_down_and_t3.py), [kn_bootstrap_and_lns.py](./kn_bootstrap_and_lns.py), [kn_verify_abcz_source_del.py](./kn_verify_abcz_source_del.py), [kn_lns_q6_q7.py](./kn_lns_q6_q7.py)
+- **Files:** [kn_GradedKernelBase.lean](kn_GradedKernelBase.lean), [kn_big_ideas_probe.py](kn_big_ideas_probe.py), [kn_test_primal_dual_lp.py](kn_test_primal_dual_lp.py), [kn_test_jump_down_and_t3.py](kn_test_jump_down_and_t3.py), [kn_bootstrap_and_lns.py](kn_bootstrap_and_lns.py), [kn_verify_abcz_source_del.py](kn_verify_abcz_source_del.py), [kn_lns_q6_q7.py](kn_lns_q6_q7.py)
 - **Proved in Lean** (`lake env lean checkpoints/kernel_20261201/kn_GradedKernelBase.lean`: exit `0`, `0` warnings, `0` `sorry`, `0` `native_decide`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]` on all **17** exported theorems; generic in free `q, ρ, T, d`, zero `CHAt`):
   1. `abcz_harmonic_bound` (Section 9): Self-contained proof of Aharoni–Berger–Chudnovsky–Guo–Zerbib (2021) Theorem 2.2: every nonempty sinkless `q`-free digraph `W` (`1 ≤ q`) satisfies
      `((q + 1 : ℕ) : ℚ) / 2 ≤ ∑ x ∈ W, 1 / ((outN D W x).card + 1 : ℚ)`.
@@ -62,7 +92,7 @@ Append-only log (newest first). Every claim is labelled **proved in Lean**, **pr
 
 ## 2026-12-01 (Entry 6) — `sl0_of_terminal_scc_deep` & `graded_linear_of_rho_cube_le` (`ρ = Ω(q^{2/3})`) proved in Lean; Colab `q = 6, 7` CP-SAT + SA sweep (0 counterexamples)
 
-- **Files:** [kn_GradedKernelBase.lean](./kn_GradedKernelBase.lean), [kn_colab_q6_search.py](./kn_colab_q6_search.py)
+- **Files:** [kn_GradedKernelBase.lean](kn_GradedKernelBase.lean), [kn_colab_q6_search.py](kn_colab_q6_search.py)
 - **Proved in Lean** (`lake env lean checkpoints/kernel_20261201/kn_GradedKernelBase.lean`: exit `0`, `0` warnings, `0` `sorry`, `0` `native_decide`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]` on all **13** exported theorems; generic in free `q, ρ, T, d`, zero `CHAt`):
   1. `sl0_of_terminal_scc_deep` (Section 7): For any `q`-free digraph `H`, `ρ ≤ q`, `1 ≤ m ≤ t`, `1 ≤ d ≤ ρ - t`, and nontrivial strongly connected `K ⊆ ball D H a t` disjoint from `ball D H a (m - 1)` with entry `u ∈ K` and cycle witness `w ∈ K, D w u, Walk D K u w L`, given `(SL_0)` on `ball D H a (m - 1)` at `c` and the radius-`(t - m)` graded ball bound in `K` from `u`, whenever `t + d ≤ 2 * m + (q - ρ) + c`, `(SL_0)` holds at `(t, d)`:
      `(1 + ∑ i ∈ range t, (ρ - i)) + min d (ρ - t) ≤ (ball D H a t).card`.
@@ -74,7 +104,7 @@ Append-only log (newest first). Every claim is labelled **proved in Lean**, **pr
      - Low radius: `graded_linear_T_le_2`, `sl0_t2`, **`graded_linear_T_le_3`** (all `T ≤ 3`)
      - SCC + tail & deep SCC: `graded_linear_of_scc_tail_mT`, `graded_linear_of_scc_tail_exit`, **`sl0_of_terminal_scc_deep`**
      - Low-to-intermediate `ρ`: **`graded_linear_rho_le_4`** (all `ρ ≤ 4`), **`graded_linear_of_rho_sq_le_four_q`** (`ρ(ρ + 1) ≤ 4q`), **`graded_linear_of_rho_cube_le`** (`64 * ρ^3 ≤ q^2`)
-- **Solver-supported** ([kn_colab_q6_search.py](./kn_colab_q6_search.py), executed on 8-CPU Colab High-RAM VM `remote-sweep`, cleanly stopped after completion — **0 counterexamples found**):
+- **Solver-supported** ([kn_colab_q6_search.py](kn_colab_q6_search.py), executed on 8-CPU Colab High-RAM VM `kn-q6-sweep`, cleanly stopped after completion — **0 counterexamples found**):
   - **Batch 1a — `(q=6, ρ=5, t=3, d=1, n=13)`** (15 shapes, 20s/shape, 29.6s total): **12 UNSAT, 0 SAT, 3 TIMEOUT** (`(5,6,1)`, `(6,5,1)`, `(7,4,1)`).
     - *Proved on paper (conditional on `CH(d = 3): |U| ≥ 3q + 1`):* All 3 remaining shapes have `|L_3| = 1` and `|L_1 ∪ L_2| = 11` with `outdeg_{W'} ≥ 3`; `k = 3` deficiency completion on `W' = B \ {v}` (`|W'| = 12`) yields a `6`-free `δ⁺ ≥ 3` digraph `U` of order `|U| ≤ 12 + 2 = 14 < 19 = 3·6 + 1`, ruling out all 3 shapes.
   - **Batch 1b — `(q=6, ρ=5, t=3, d=2, n=14)`** (22 shapes, 20s/shape, 81.1s total): **11 UNSAT, 0 SAT, 11 TIMEOUT**.
@@ -92,7 +122,7 @@ Append-only log (newest first). Every claim is labelled **proved in Lean**, **pr
 
 ## 2026-12-01 (Entry 5) — Exact `(SL_0)` slack measurements (`kn_check_sl0_slack.py`) & vertex-bypassing / deficiency-completion analysis
 
-- **Files:** [kn_check_sl0_slack.py](./kn_check_sl0_slack.py), [kn_GradedKernelBase.lean](./kn_GradedKernelBase.lean)
+- **Files:** [kn_check_sl0_slack.py](kn_check_sl0_slack.py), [kn_GradedKernelBase.lean](kn_GradedKernelBase.lean)
 - **Solver-supported (`kn_check_sl0_slack.py`, exact CP-SAT, 15s limit per instance):**
   - `(4, 4, t=2, d=1)`: `n=9` (`slack=0`) **UNSAT** (`0.26s`); `n=10` (`slack=+1`) **SAT** (`layers=[1,4,5]`, `0.09s`).
   - `(5, 4, t=2, d=1)`: `n=9` (`slack=0`) **UNSAT** (`0.22s`); `n=10` (`slack=+1`) **UNSAT** (`1.40s`) (needs `1 + ρ + (q + 1) = 11`).
@@ -111,7 +141,7 @@ Append-only log (newest first). Every claim is labelled **proved in Lean**, **pr
 
 ## 2026-12-01 (Entry 4) — `graded_linear_of_rho_sq_le_four_q` & `graded_linear_rho_le_4` proved in Lean; barrier classification & refutation of 4 further candidate routes
 
-- **Files:** [kn_GradedKernelBase.lean](./kn_GradedKernelBase.lean), [kn_test_ex_head_credit.py](./kn_test_ex_head_credit.py), [kn_test_vgl0_and_dual.py](./kn_test_vgl0_and_dual.py), [kn_test_lp_dual.py](./kn_test_lp_dual.py)
+- **Files:** [kn_GradedKernelBase.lean](kn_GradedKernelBase.lean), [kn_test_ex_head_credit.py](kn_test_ex_head_credit.py), [kn_test_vgl0_and_dual.py](kn_test_vgl0_and_dual.py), [kn_test_lp_dual.py](kn_test_lp_dual.py)
 - **Proved in Lean** (`lake env lean checkpoints/kernel_20261201/kn_GradedKernelBase.lean`: exit 0, 0 warnings, 0 `sorry`, 0 `native_decide`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]` on all 11 exported theorems; generic in free `q, ρ, T`, zero `CHAt`):
   1. `graded_linear_of_rho_sq_le_four_q`: **Full §2 for ALL `(q, ρ, T)` with `ρ * (ρ + 1) ≤ 4 * q`** (`ρ ≤ q`, `T ≤ q - 1`, cycles allowed, completely unconditional), combining `surplus_potential_linear`, `graded_linear_T_le_3`, `corB`, and `LeanCH.BR.BRsGen.small_one_core_high_count`.
   2. `graded_linear_rho_le_4`: **Full §2 for ALL `ρ ≤ 4`, ALL `q`, ALL `T ≤ q - 1`** (cycles allowed, completely unconditional).
@@ -139,7 +169,7 @@ Append-only log (newest first). Every claim is labelled **proved in Lean**, **pr
 
 ## 2026-12-01 (Entry 3) — `kn_GradedKernelBase.lean` compiled cleanly (0 warnings, 0 sorry, standard axioms) + SCC core extremal probe
 
-- **Files:** [kn_GradedKernelBase.lean](./kn_GradedKernelBase.lean), [kn_probe_sc.py](./kn_probe_sc.py)
+- **Files:** [kn_GradedKernelBase.lean](kn_GradedKernelBase.lean), [kn_probe_sc.py](kn_probe_sc.py)
 - **Proved in Lean** (`lake env lean checkpoints/kernel_20261201/kn_GradedKernelBase.lean`: exit 0, 0 warnings, 0 `sorry`, 0 `native_decide`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]` on all exported theorems; all generic in free `q, ρ, T, d`, zero `CHAt` assumptions):
   1. `ch_half_floor` & `ch_triangular_floor`: unconditional Chvátal–Szemerédi floors `1 + (q / 2 + 1) * d ≤ W.card` (`2 ≤ q`) and `1 + d * (d + 1) / 2 ≤ W.card` (`2 ≤ q, d ≤ q`).
   2. `ch_deg3_ge_two_q_add_two`: `δ⁺ ≥ 3` in a `q`-free digraph (`4 ≤ q`) implies `2 * q + 2 ≤ W.card`.
@@ -156,7 +186,7 @@ Append-only log (newest first). Every claim is labelled **proved in Lean**, **pr
 
 ## 2026-12-01 (Entry 2) — Step 1/2 equivalence `§2 ⇔ (SL_0)`, strengthened candidates (`VGL`, `SGL_q`, `CLGL`), and full control-family + CP-SAT verification
 
-- **Files:** [kn_sl0_solver.py](./kn_sl0_solver.py), [kn_test_candidates.py](./kn_test_candidates.py), [kn_test_clgl.py](./kn_test_clgl.py), [kn_sl0_layered.py](./kn_sl0_layered.py), [kn_test_controls.py](./kn_test_controls.py)
+- **Files:** [kn_sl0_solver.py](kn_sl0_solver.py), [kn_test_candidates.py](kn_test_candidates.py), [kn_test_clgl.py](kn_test_clgl.py), [kn_sl0_layered.py](kn_sl0_layered.py), [kn_test_controls.py](kn_test_controls.py)
 - **Proved on paper:**
   1. **Exact equivalence `§2 ⇔ (SL_0)`:** The linear graded ball law §2 (all `q, ρ ≤ q, T ≤ q - 1`) is logically equivalent to the closed-ball surplus law `(SL_0)`: for every `q`-free closed ball `W = ball_W(v, t)` (`1 ≤ t ≤ q - 2`, `t < ρ ≤ q`, `1 ≤ d ≤ ρ - t`) with `dist(v, y) = i < t ⇒ outdeg_W(y) ≥ ρ - i` and `dist(v, y) = t ⇒ outdeg_W(y) ≥ d`, `|W| ≥ 1 + ∑_{i < t} (ρ - i) + d`. (`⇐` is `fa_SurplusPotential.surplus_potential`; `⇒` attaches `(ρ - t) - d` sinks to `L_t` without creating cycles, giving a `§2` instance at `T = t + 1 ≤ q - 1`.)
   2. **`(SL_0)` at `t = 1` (all `q, ρ ≤ q, d ≥ 1`)** and **`SGL_q` at `T = 1` (all `q, ρ ≤ q, S ≠ ∅`)**: `d = 1` gives `≥ q + 1`; `d ≥ 2` gives `≥ 2q + 1` via `BRq3.corB`.
@@ -176,7 +206,7 @@ Append-only log (newest first). Every claim is labelled **proved in Lean**, **pr
 ## 2026-12-01 (Entry 1) — Step 1 Case 2 CP-SAT sweep (`q = 3..6`)
 
 - **Status:** **solver-supported**
-- **File:** [kn_case2_solver.py](./kn_case2_solver.py)
+- **File:** [kn_case2_solver.py](kn_case2_solver.py)
 - **Statement checked:** Target statement of `PLAN_A_strip_kernel.md` §2 restricted to **Case 2** (every `x ∈ X = N⁺(v)` reaches some `x' ∈ X \ {x}` within `T - 1` steps):
   for a `q`-free digraph `H = ball(v, T)` with `ρ ≤ q`, `T ≤ q - 1`, and `dist(v, y) = i < T ⇒ outdeg_H(y) ≥ (ρ - i)_+`, check `|ball(v, T)| ≥ bound(ρ, T) := 1 + ∑_{i < T} (ρ - i)_+` and find the minimum feasible order `n_min` in Case 2.
 - **Results (15s timeout per `(q, ρ, T, n)`):**
