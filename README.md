@@ -2,34 +2,35 @@
 
 **Conjecture (open):** every loopless digraph on $n \ge 1$ vertices with minimum outdegree $r \ge 1$ has a directed cycle of length at most $q = \lceil n/r \rceil$.
 
-Every theorem below is verified in Lean 4 with standard axioms only (`[propext, Classical.choice, Quot.sound]`, pinned by `#guard_msgs`). The full [capstone](checkpoints/shen_extension/Capstone.lean) replay currently leaves [16 open Lean contexts](evidence/README.md).
+> **Main breakthrough — the infinite region above the diagonal ($q \ge r$, i.e. $n \ge r^2 - r + 1$) is now reduced to 538 finite $(q, r)$ cells:**
+> - **Proved for all $r \ge 80$ and $n \ge r^2 - r + 1$** ($q \ge r$, [`from_degree_80`](checkpoints/kernel_20261201/PublicPairBoost.lean)).
+> - **Proved for every $r$ with $n \ge r^2 + 9r + 1$** ($q \ge r + 10$, [`above_diagonal_10`](checkpoints/kernel_20261201/PublicPairBoost.lean)).
+> - **Proved for every $r \le q$ with $80\,r^2 < q^3$** ([`cubic_region_80`](checkpoints/kernel_20261201/PublicPairBoost.lean)).
+> - **What remains above the diagonal ($q \ge r$):** only the tiny finite triangle $r \le 79$, $r \le q \le r + 9$, $q + 6 \le 2r$, $q^3 \le 80\,r^2$ ([`strip_frontier_80`](checkpoints/kernel_20261201/PublicPairBoost.lean)) — **538** $(q, r)$ cells (**20,878** orders for $r \ge 10$), down from **4,988** cells (**513,574** orders) under the earlier `r ≥ 232` / `q ≥ r + 32` bound (closing **89.2%** of the open triangle / **492,696** orders).
+
+Also proved unconditionally (all Lean-verified with standard axioms only: `[propext, Classical.choice, Quot.sound]`, pinned by `#guard_msgs`):
+- **All orders $n$ for degrees $1 \le r \le 9$** ([`degree_one_to_nine`](checkpoints/shen_extension/PublicResults.lean)).
+- **Degree $r = 11$, triangle case ($q = 3$) for orders $23 \le n \le 32$** (`33` remains open; [el_Order.lean](checkpoints/compromise_eleven_20261201/el_Order.lean)).
+- **Full conjecture:** the [capstone](checkpoints/shen_extension/Capstone.lean) replay leaves [16 open Lean contexts](evidence/README.md).
 
 ---
 
-## Headline results
+## Extending Shen (2000) above the diagonal ($q = \lceil n/r \rceil \ge r$)
 
-### 1. Small degrees
-- **$1 \le r \le 9$ (all orders $n$):** proved unconditionally (`degree_one_to_nine`, `degree_nine`; [PublicResults.lean](checkpoints/shen_extension/PublicResults.lean)).
-- **$r = 11$, $q = 3$ (orders $23 \le n \le 32$):** proved (`33` remains open; [el_Order.lean](checkpoints/compromise_eleven_20261201/el_Order.lean)).
-
-### 2. Above the diagonal ($q = \lceil n/r \rceil \ge r$) — extending Shen (2000)
-
-Using core-surplus boosted pair counting ([PublicPairBoost.lean](checkpoints/kernel_20261201/PublicPairBoost.lean)) together with our strip extensions ([PublicResults.lean](checkpoints/shen_extension/PublicResults.lean)):
+![Above-the-diagonal (q ≥ r) coverage map: 4,450 newly closed cells in green, 538 open in red](docs/above-diagonal-q-r.svg)
 
 | Source | Degrees | CH holds for | Lean theorem |
 |---|---|---|---|
+| **briel (core-surplus pair boost)** | **$r \ge 80$** | **$n \ge r^2 - r + 1$** ($q \ge r$) | [`from_degree_80`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
+| **briel (core-surplus pair boost)** | **every $r$** | **$n \ge r^2 + 9r + 1$** ($q \ge r + 10$) | [`above_diagonal_10`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
+| **briel (core-surplus pair boost)** | **every $r$** | **$r \le q$ and $80\,r^2 < q^3$** | [`cubic_region_80`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
+| briel (base pair count) | $r \ge 232$ / every $r$ | $n \ge r^2 - r + 1$ / $n \ge r^2 + 31r + 1$ | [`PublicPairCount.lean`](checkpoints/pair_count_20261130/PublicPairCount.lean) |
+| briel (strip extensions) | every $r$ / $r \ge 13$ / $r \ge 6276$ / $r \ge 424\,G^2$ | $n \ge 2r^2 - \{7,8,9,G\}r + 1$ | [`beyond_shen`](checkpoints/shen_extension/PublicResults.lean) |
 | [Shen (2000)](https://www.sciencedirect.com/science/article/pii/S0012365X99003234) | every $r$ | $n \ge 2r^2 - 3r + 1$ | — |
-| briel | every $r$ | $n \ge 2r^2 - 7r + 1$ | `beyond_shen` |
-| briel | $r \ge 13$ | $n \ge 2r^2 - 8r + 1$ | `beyond_shen` |
-| briel | $r \ge 6276$ | $n \ge 2r^2 - 9r + 1$ | `beyond_shen` |
-| briel | $r \ge 424\,G^2$ | $n \ge 2r^2 - G r + 1$ | `beyond_shen` |
-| **briel** | **$r \ge 80$** | **$n \ge r^2 - r + 1$** ($q \ge r$) | `from_degree_80` |
-| **briel** | **every $r$** | **$n \ge r^2 + 9r + 1$** ($q \ge r + 10$) | `above_diagonal_10` |
-| **briel** | **every $r$** | **$r \le q$ and $80\,r^2 < q^3$** | `cubic_region_80` |
 
-**Only a tiny finite triangle remains above the diagonal ($q \ge r$):** every open case satisfies $r \le 79$, $r \le q \le r + 9$, $q + 6 \le 2r$, and $q^3 \le 80\,r^2$ (`strip_frontier_80`, `strip_frontier_80_finite` in [PublicPairBoost.lean](checkpoints/kernel_20261201/PublicPairBoost.lean)). For $r \ge 10$, this leaves **538** $(q, r)$ cells (**20,878** orders), closing **4,450 / 4,988 cells (89.2%) / 492,696 orders** compared to the earlier `r ≥ 232` / `q ≥ r + 32` / `231·r² < q³` pair-count bound ([PublicPairCount.lean](checkpoints/pair_count_20261130/PublicPairCount.lean)).
+---
 
-### 3. Coverage map (small degrees)
+## Coverage map (small degrees)
 
 ![Who closes each order n, by cutoff q = ⌈n/r⌉ and degree r](docs/coverage-q-r.svg)
 
@@ -37,12 +38,12 @@ Each order is credited to the first matching source among [Caccetta–Häggkvist
 
 ---
 
-## Digraph classes & unconditional structural theorems
+## Digraph classes & structural theorems
 
 Let $D$ be a nonempty digraph with minimum outdegree $r$ and no directed cycle of length at most $q$.
 
 - **Special digraph classes:**
-  - *Out-fork-free ($q \ge 3$):* if every two distinct out-neighbours of a vertex are joined by an arc, then $|V(D)| > qr$ (plus a small weighted row for every nonnegative rational weighting; [NoOutFork.lean](checkpoints/graph_classes_20261130/NoOutFork.lean)).
+  - *Out-fork-free ($q \ge 3$):* if every two distinct out-neighbours of a vertex are joined by an arc, then $|V(D)| > qr$ (with a small weighted row for every nonnegative rational weighting; [NoOutFork.lean](checkpoints/graph_classes_20261130/NoOutFork.lean)).
   - *Binary voltage covers ($q \ge r - 2$):* $|V(D)| > qr$ whenever arcs carry $\mathbb{F}_2$-labels summing to $1$ on every cycle of length $\le 2q$ ([GraphCover.lean](checkpoints/graph_classes_20261130/GraphCover.lean)).
   - *Cyclic compositions:* cyclic compositions inherit the compromise inequality from their layers for arbitrary layer sizes and internal degrees ([cg_CyclicPotential.lean](checkpoints/compromise_generic_20261201/cg_CyclicPotential.lean)).
 - **Graded ball laws, ABCZ harmonic potential & blow-up transfer** ([PublicGradedKernel.lean](checkpoints/kernel_20261201/PublicGradedKernel.lean), 30 public theorems):

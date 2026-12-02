@@ -4,6 +4,25 @@ Append-only log (newest first). Every claim is labelled **proved in Lean**, **pr
 
 ---
 
+## 2026-12-02 (Entry 11) — Core-Surplus Boosted Pair-Count Frontier Verified 100% GREEN on CI: `r ≥ 80`, `q ≥ r + 10`, `80·r² < q³` (Closing 4,450 / 4,988 Open Strip Cells = 89.2% / 492,696 Orders)
+
+- **Files:** `checkpoints/kernel_20261201/kn_PairBoost.lean`, `checkpoints/kernel_20261201/PublicPairBoost.lean`, `docs/above_diagonal_qr.py`, `docs/above-diagonal-q-r.svg`, `README.md`, `checkpoints/shen_extension/check_capstone.sh`
+- **CI Verification:** **100% GREEN** on GitHub Actions run [46935519147](https://github.com/brielms/caccetta-haggkvist-lean/actions/runs/46935519147) (`verify/plan-a-strip-kernel` commit `44f6fad`: `4 new files in 133s`, `0` errors, `0` warnings, `38` `#guard_msgs`-guarded theorems strictly `[propext, Classical.choice, Quot.sound]`, including all `30` from `PublicGradedKernel.lean` and all `8` from `PublicPairBoost.lean`).
+- **Key Structural Upgrade (`kn_PairBoost.lean`, 1,835 lines, proved in Lean):**
+  - Inside the retained puncture `W = U ∪ S` (`ExtWideSegment.failure_retained_budget_of_budget`), every vertex in the inner prefix `puncture D V u (k - 1)` retains full out-degree `r` (not just `d`), and in its `d`-deficiency completion `(F, U_comp)` (`exists_deficiency_completion_proj`, exposing the projection `p : ℕ → ℕ`), every vertex — including dummy clones — whose projection lies in `puncture D V u (k - 1)` also retains out-degree `≥ r`.
+  - Shifting `ExtFloorDepth.floor_step` by the preserved core surplus (`mixed_failure_cost`, `boosted_puncture_floor`) upgrades the column cap (`pair_column_cap_boost`) for every `z ∈ bfs D V u j` (`1 ≤ j ≤ k`) and every `t_eff ≤ min (k - j) (q - k - 1)` with `t_eff * (r - d) + (q - k - 2) * d + d * d ≤ q * d`:
+    `Pred.card + 1 + t_eff * (r - d) + d * (q - k) ≤ |U| + h + h * (d - (e + 1)) + (|N| - q)`.
+  - Generalizing `ClaudePair.cap_count` to vertex-dependent `Δ : α → ℤ` (`cap_count_var`) replaces the uniform ramp slope `-r` by the two-piece slope `-d` on the top `tcap + 1` layers and `-r` below (`rampBoost`, `excess_coefficient_boost`, `graph_budget_boost`, `last_layers_boost`, `best2S_le_twice_sum`).
+- **Public CH Theorems Exported & Axiom-Guarded (`PublicPairBoost.lean`, proved in Lean):**
+  1. **`from_degree_80`**: CH holds for every `r ≥ 80` and `n ≥ r² - r + 1` (`q ≥ r`) — slashing `from_degree_232` from `232 → 80`.
+  2. **`above_diagonal_10`**: CH holds for every `r ≥ 1` and `n ≥ r² + 9r + 1` (`q ≥ r + 10`) — slashing `above_diagonal_32` from `32 → 10`.
+  3. **`cubic_region_80`**: CH holds for every `r ≤ q` with `80 * r² < q³` — slashing `cubic_region` from `231 → 80`.
+  4. **`strip_frontier_80` & `strip_frontier_80_finite`**: every open case above the diagonal (`r ≤ q`) satisfies `r ≤ 79 ∧ q ≤ r + 9 ∧ q + 6 ≤ 2 * r ∧ q³ ≤ 80 * r²` (contained in `Set.Iio 89 ×ˢ Set.Iio 80`), shrinking the open strip (`r ≥ 10`) from **`4,988` cells (`513,574` orders)** to **`538` cells (`20,878` orders)** — closing **`4,450` `(q, r)` cells (`89.2%`) / `492,696` `(n, r)` orders**!
+  5. Pure 2-piece polynomial sub-certificates also exported: `from_degree_90`, `above_diagonal_13`, `cubic_region_89`, `strip_frontier_90`, `strip_frontier_90_finite` (`4,266` cells / `483,355` orders).
+  6. Verified via three fast kernel checks (`boost_certificates_232` + `boost_1var_gap_80` + `boost_5_cells_80` on `[(31,21), (39,29), (45,35), (47,37), (73,69)]`; total ~28s in Lean 4.35 kernel).
+
+---
+
 ## 2026-12-01 (Entry 10) — Sections 16–18 Verified in Lean (50 Exported / 30 CI-Guarded Public Theorems): Vertex Blow-Up Transfer (`γ*_strict`), Power-Graph Blow-Up, Graded Boundary-Bleed `B_K` (`0.8882 q·v` Open Const Ball / `0.4476 q·r` Flat Multi-Exit), Closed-Form `19/24 q r` Open Ball, SCC Hybrid `2`-Free, Diagonal `T ≤ 2, 3`, Exact `QFree(g)` Phase Transition, & Entry 9 Python Erratum
 
 - **Files:** [kn_GradedKernelBase.lean](kn_GradedKernelBase.lean), [kn_colab_lab_9.py](kn_colab_lab_9.py), [kn_colab_lab_10.py](kn_colab_lab_10.py), [kn_colab_lab_11.py](kn_colab_lab_11.py), [kn_colab_lab_12.py](kn_colab_lab_12.py), [kn_colab_lab_13.py](kn_colab_lab_13.py), [kn_colab_lab_14.py](kn_colab_lab_14.py)
