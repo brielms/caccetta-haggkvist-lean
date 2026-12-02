@@ -6,7 +6,9 @@ The [pooled certificate](tri13-plainpooled.dual.json) at fourteen parents covers
 
 The [finite-population square identity and its four-set lifting theorem](../compromise_generic_20261201/cg_PairMoment.lean) have passed guarded Lean checks. The [discovery script](../compromise_generic_20261201/pair_moments.py) chooses signed integer weights on extension classes of an ordered pair, then checks positivity by exact integer arithmetic. The graph-level replay of the new pooled certificate and the assembly at order 39 are pending. Degree thirteen remains verified through 38.
 
-Durable session `tri13-maxroot` holds the finite Lean replays of the earlier split certificates in `/content/tri13-splits-kernel.{pid,log,rc}` with individual `/content/tri13-n39_*.{log,rc}`. The smaller pooled alternative at fifteen parents is in `/content/tri13-h15pooled.{pid,log,rc}`. An independent five-label test at zero returns reached its six-minute solver limit, which settles no case.
+At fifteen parents, a [pooled ten-square certificate](tri13-h15pooled.dual.json) has exact minimum 9,999,998,345 over 1,429 samples. See the [receipt](tri13-h15pooled.log). Lean has now checked the [graph-level replay theorem](../compromise_generic_20261201/cg_RootSquares.lean) for arbitrary order, degree, and signed extension weights. At sixteen parents the original pooled linear table already passed. The two square table replays are in durable session `tri13-maxroot` under `/content/tri13-sq-n39_d13_h{14,15}_rpooled.{log,rc}`, with the parent in `/content/tri13-square-kernel.{pid,log,rc}`. The final wrapper is `th_Triangle.lean`.
+
+The fifteen-parent square replay passed on Colab. The fourteen-parent replay is still running. The independent split replays are in `/content/tri13-splits-kernel.{pid,log,rc}` with individual `/content/tri13-n39_*.{log,rc}`. An independent five-label test at zero returns reached its six-minute solver limit. The five-label one-return run was stopped once its case had an exact four-label certificate. Neither five-label job settles a case.
 
 ## 2 December — verified through order 38
 

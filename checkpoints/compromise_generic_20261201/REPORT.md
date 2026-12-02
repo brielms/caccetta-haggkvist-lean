@@ -1,5 +1,19 @@
 # Generic compromise payment
 
+## 2 December — a certificate on an infinite family of maximum-indegree cases
+
+At n = 39+9t, d = 13+3t and maximum indegree h = 16+4t, the [integer table](../compromise_thirteen_20261202/tri13-sq-ray16strict.json) has minimum base score 9,148 and minimum forward difference 9,551 across 1,429 four-label patterns. The [Colab receipt](../compromise_thirteen_20261202/tri13-sq-ray16strict.log) records both exact minima. The 57 square factors come from ordered pairs of anchors. The [slope interval](../compromise_thirteen_20261202/tri13-cone.log) gives the exact range of ratios of parent growth to degree growth allowed by this particular table.
+
+Lean has verified [affine interpolation of the complete score and its finite checks](cg_ScoreInterpolation.lean). It applies to arbitrary nondecreasing pooled colour sizes with at least four of each populated colour, initially more rows than neutrals, and row growth at least neutral growth. The two endpoint kernel replays for this table are running in `tri13-maxroot`, under `/content/tri13-ray-{checks,slope}.{log,rc}`. The graph-level upper-ray wrapper is `cg_UpperRay.lean`. Covering every admissible maximum indegree remains necessary for any whole rung.
+
+[The inductive reduction](cg_InductiveRungs.lean) has passed Lean. For any degree d ≥ 2, the graph bridge needs the prior triangle results only through floor((d−1)/3)+1. Pooled certificates at order 3d for all h with d < h and 3h+5d+4 ≤ 9d suffice to close the full degree. This form has no numerical projection-floor restriction.
+
+## 2 December — arbitrarily large degrees suffice at each fixed cutoff
+
+[The cofinal-degree theorem](cg_CofinalDegrees.lean) passed the Lean kernel with no warnings and the standard axiom guard. Fix any positive cutoff q. If the full cycle statement holds for an unbounded set of degrees D, then it holds for every positive degree d. The premise concerns the entire order interval through qD at each selected degree.
+
+For any s, replace each vertex by a copy of the boundary circulant of order k = qs+1, with all arcs between two blocks whenever their quotient vertices have an arc. A graph of order n and minimum degree d then yields a graph of order nk and minimum degree at least dk+s. Every short closed walk would project to a short closed walk in the quotient or stay in one circulant. Thus a failure at degree d propagates to each integer D between dk and dk+s. With s = floor((D−d)/(dq)), these intervals cover every D ≥ d+(dq)². This supplies the reduction to unbounded degrees. A proof that an unbounded set of full rungs actually closes remains open.
+
 ## 2 December — order restriction, growth and exact finite-population squares
 
 [Order restriction](cg_OrderRestriction.lean) transfers a triangle theorem on smaller induced graphs after losing at most one outgoing neighbour per deleted vertex. [Confined growth](cg_ConfinedGrowth.lean) bounds incoming degree at the source of an arc using the number of target heads in the confining set. Both arguments keep the degree and the order free.

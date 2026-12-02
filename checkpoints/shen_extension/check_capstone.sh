@@ -815,6 +815,13 @@ compile "checkpoints/compromise_thirteen_20261202/cases/n38_d13_h15_rpooled_chec
 compile "checkpoints/compromise_thirteen_20261202/cases/n39_d13_h16_rpooled_table.lean"
 compile "checkpoints/compromise_thirteen_20261202/cases/n39_d13_h16_rpooled_checks.lean"
 compile "checkpoints/compromise_thirteen_20261202/th_Order38.lean"
+compile "checkpoints/compromise_generic_20261201/cg_MomentPopulation.lean"
+compile "checkpoints/compromise_generic_20261201/cg_MomentReplay.lean"
+compile "checkpoints/compromise_generic_20261201/cg_RootSquares.lean"
+compile "checkpoints/compromise_generic_20261201/cg_CofinalDegrees.lean"
+compile "checkpoints/compromise_generic_20261201/cg_MaximumExclusion.lean"
+compile "checkpoints/compromise_generic_20261201/cg_InductiveRungs.lean"
+compile "checkpoints/compromise_generic_20261201/cg_ScoreInterpolation.lean"
 
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
