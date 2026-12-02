@@ -1129,7 +1129,7 @@ private theorem dpStepN_eq (q d M_prev M_curr : ℕ) (isT0 : Bool) :
         · have ha := Nat.ble_eq.mp h1
           have hb := Nat.ble_eq.mp h2
           simp [ha, hb]
-    rw [hs2, hs3]
+    exact congrArg (max _) (congrArg₂ max hs2 hs3)
 
 private theorem dpStep_eq_zero_of_gt {q d M_prev M_curr : ℕ} {isT0 : Bool}
     (hqpos : 0 < q) (hgt : q * d < M_curr) : dpStep q d M_prev M_curr isT0 = 0 := by
