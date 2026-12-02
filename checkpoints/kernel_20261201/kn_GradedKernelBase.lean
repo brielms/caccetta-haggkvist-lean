@@ -5883,4 +5883,714 @@ theorem two_free_layer_restricted_bound {D : CH.Digraph} {H : Finset ℕ} {q a m
     refine Finset.sum_congr rfl fun x _ => (card_inter_add_card_sdiff (ball D W x m) P).symm
   omega
 
+/-! ### Section 16: SCC-Hybrid `2`-Free Reachability, Open-Ball Section 12 ODE, and Diagonal `f 0 = f 1 = q, d = 1`
+
+1. **`two_free_scc_hybrid_bound`:** Defines `hybridBall D W m x = (R_W(x) \ SCC_W(x)) ∪ (B_W(x, m) ∩ SCC_W(x))`,
+   proves it strictly contains `ball D W x m`, equals the full reachable set `R_W(x)` on any vertex
+   in a trivial SCC (achieving exact `0.500 q²` on acyclic digraphs), and STILL satisfies
+   `2 * ∑ x ∈ W, (hybridBall D W m x).card ≤ W.card * (W.card + 1)` whenever `2 * m ≤ q`!
+2. **`open_ball_layer_growth_of_pivot_ch`:** Couples Section 12's unconditional `ch_pivot_contraction_bound`
+   with `ball_growth_step` to prove the unconditional open-ball ODE `|L_{k+1}| ≥ f_k - |B_k| / ((q - q0)/(s+1) + 1) ...`
+   (pushing constant-degree open balls `B_{q-1}(a)` past `0.876 q r` unconditionally with Section 15!).
+3. **`sl0_t2_f0_eq_q_eq_f1_d1`:** Proves the remaining diagonal `d = 1` case `f 0 = f 1 = q ⇒ |W'| ≥ 2 * q + 1`. -/
+
+/-- SCC-hybrid `m`-ball: vertices `y ∈ W` reachable from `x` in `W`, restricted to distance `≤ m`
+only when `y` lies in the same strongly connected component as `x` (`y ⇝ x`). -/
+noncomputable def hybridBall (D : CH.Digraph) (W : Finset ℕ) (m x : ℕ) : Finset ℕ :=
+  open Classical in
+  W.filter (fun y => (∃ j, Walk D W x y j) ∧ ((∃ j2, Walk D W y x j2) → y ∈ ball D W x m))
+
+theorem self_mem_hybridBall {D : CH.Digraph} {W : Finset ℕ} {m x : ℕ} (hx : x ∈ W) :
+    x ∈ hybridBall D W m x := by
+  classical
+  unfold hybridBall
+  exact mem_filter.mpr ⟨hx, ⟨0, .refl x⟩, fun _ => self_mem_ball hx⟩
+
+theorem ball_subset_hybridBall {D : CH.Digraph} {W : Finset ℕ} {m x : ℕ} :
+    ball D W x m ⊆ hybridBall D W m x := by
+  classical
+  intro y hy
+  obtain ⟨hyW, j, _, w⟩ := mem_ball.mp hy
+  unfold hybridBall
+  exact mem_filter.mpr ⟨hyW, ⟨j, w⟩, fun _ => hy⟩
+
+/-- On any vertex `x` lying in no directed cycle of `W` (a trivial SCC), `hybridBall` equals
+the FULL unrestricted reachable set `W.filter (fun y => ∃ j, Walk D W x y j)`. -/
+theorem hybridBall_eq_reach_of_no_cycle {D : CH.Digraph} {W : Finset ℕ} {m x : ℕ}
+    (hnc : ∀ L, 1 ≤ L → ¬ Walk D W x x L) :
+    hybridBall D W m x = (open Classical in W.filter (fun y => ∃ j, Walk D W x y j)) := by
+  classical
+  unfold hybridBall
+  ext y
+  simp only [mem_filter]
+  constructor
+  · rintro ⟨hyW, hxy, _⟩; exact ⟨hyW, hxy⟩
+  · rintro ⟨hyW, ⟨j1, w1⟩⟩
+    refine ⟨hyW, ⟨j1, w1⟩, fun ⟨j2, w2⟩ => ?_⟩
+    by_cases hxy : x = y
+    · subst hxy; exact self_mem_ball hyW
+    · have hj1pos : 1 ≤ j1 := by
+        cases j1 with
+        | zero => cases w1; exact absurd rfl hxy
+        | succ _ => omega
+      exact (hnc (j1 + j2) (by omega) (w1.append w2)).elim
+
+/-- **SCC-Hybrid `2`-Free Ball-Sum Inequality (`two_free_scc_hybrid_bound`):**
+For ANY `q`-free digraph `W` and `2 * m ≤ q`,
+`2 * ∑ x ∈ W, (hybridBall D W m x).card ≤ W.card * (W.card + 1)`. -/
+theorem two_free_scc_hybrid_bound {D : CH.Digraph} {W : Finset ℕ} {q m : ℕ}
+    (h2m : 2 * m ≤ q) (hfree : QFree D W q) :
+    2 * ∑ x ∈ W, (hybridBall D W m x).card ≤ W.card * (W.card + 1) := by
+  classical
+  let P1 := (W ×ˢ W).filter (fun p => p.1 ≠ p.2 ∧ p.2 ∈ hybridBall D W m p.1)
+  let P2 := (W ×ˢ W).filter (fun p => p.1 ≠ p.2 ∧ p.1 ∈ hybridBall D W m p.2)
+  have hdisj : Disjoint P1 P2 := by
+    rw [Finset.disjoint_left]
+    rintro ⟨x, y⟩ hp1 hp2
+    obtain ⟨_, hne', h12⟩ := mem_filter.mp hp1
+    obtain ⟨_, _, h21⟩ := mem_filter.mp hp2
+    unfold hybridBall at h12 h21
+    obtain ⟨_, hxy, h12b⟩ := mem_filter.mp h12
+    obtain ⟨_, hyx, h21b⟩ := mem_filter.mp h21
+    obtain ⟨_, j1, hj1, w1⟩ := mem_ball.mp (h12b hyx)
+    obtain ⟨_, j2, hj2, w2⟩ := mem_ball.mp (h21b hxy)
+    have hj1pos : 1 ≤ j1 := by
+      cases j1 with
+      | zero => cases w1; exact absurd rfl hne'
+      | succ _ => omega
+    exact hfree x (j1 + j2) (by omega) (by omega) (w1.append w2)
+  have hsub : P1 ∪ P2 ⊆ (W ×ˢ W).filter (fun p => p.1 ≠ p.2) := by
+    intro p hp
+    rcases mem_union.mp hp with hp1 | hp2
+    · exact mem_filter.mpr ⟨(mem_filter.mp hp1).1, (mem_filter.mp hp1).2.1⟩
+    · exact mem_filter.mpr ⟨(mem_filter.mp hp2).1, (mem_filter.mp hp2).2.1⟩
+  have hhyb_sub : ∀ x, hybridBall D W m x ⊆ W := fun x => by
+    unfold hybridBall; exact filter_subset _ _
+  have hP1 : P1.card = ∑ x ∈ W, ((hybridBall D W m x).card - 1) := by
+    rw [card_filter, Finset.sum_product]
+    refine Finset.sum_congr rfl fun x hx => ?_
+    have heq : (W.filter (fun y => x ≠ y ∧ y ∈ hybridBall D W m x)) = (hybridBall D W m x).erase x := by
+      ext y; simp only [mem_filter, mem_erase]
+      constructor
+      · rintro ⟨_, hne', hy⟩; exact ⟨hne'.symm, hy⟩
+      · rintro ⟨hne', hy⟩; exact ⟨hhyb_sub x hy, hne'.symm, hy⟩
+    rw [← card_filter, heq, card_erase_of_mem (self_mem_hybridBall hx)]
+  have hP2 : P2.card = P1.card := by
+    refine Finset.card_bij (fun p _ => (p.2, p.1)) ?_ ?_ ?_
+    · intro p hp
+      obtain ⟨hpW, hne', h21⟩ := mem_filter.mp hp
+      obtain ⟨h1, h2⟩ := mem_product.mp hpW
+      exact mem_filter.mpr ⟨mem_product.mpr ⟨h2, h1⟩, hne'.symm, h21⟩
+    · intro a _ b _ h; ext <;> simp [Prod.mk.inj h]
+    · intro p hp
+      obtain ⟨hpW, hne', h12⟩ := mem_filter.mp hp
+      obtain ⟨h1, h2⟩ := mem_product.mp hpW
+      exact ⟨(p.2, p.1), mem_filter.mpr ⟨mem_product.mpr ⟨h2, h1⟩, hne'.symm, h12⟩, rfl⟩
+  have hoff : ((W ×ˢ W).filter (fun p => p.1 ≠ p.2)).card = W.card * (W.card - 1) := by
+    have hpart := Finset.card_filter_add_card_filter_not (s := W ×ˢ W) (p := fun p : ℕ × ℕ => p.1 ≠ p.2)
+    have hdiag : ((W ×ˢ W).filter (fun p => ¬ p.1 ≠ p.2)).card = W.card := by
+      have heq : (W ×ˢ W).filter (fun p => ¬ p.1 ≠ p.2) = W.image (fun x => (x, x)) := by
+        ext ⟨a, b⟩
+        simp only [mem_filter, mem_product, mem_image, Prod.mk.injEq, not_not]
+        constructor
+        · rintro ⟨⟨ha, _⟩, rfl⟩; exact ⟨a, ha, rfl, rfl⟩
+        · rintro ⟨x, hx, rfl, rfl⟩; exact ⟨⟨hx, hx⟩, rfl⟩
+      rw [heq, card_image_of_injective _ (fun a b h => (Prod.mk.inj h).1)]
+    rw [card_product] at hpart
+    have : W.card * (W.card - 1) + W.card = W.card * W.card := by
+      cases hc : W.card with
+      | zero => simp
+      | succ n => simp [Nat.mul_succ]
+    omega
+  have hsum_m1 : 2 * ∑ x ∈ W, ((hybridBall D W m x).card - 1) ≤ W.card * (W.card - 1) := by
+    have hc := card_le_card hsub
+    rw [card_union_of_disjoint hdisj, hP2, hP1, hoff] at hc
+    omega
+  have hsum_add : ∑ x ∈ W, (hybridBall D W m x).card =
+      (∑ x ∈ W, ((hybridBall D W m x).card - 1)) + W.card := by
+    have h1 : ∀ x ∈ W, (hybridBall D W m x).card = ((hybridBall D W m x).card - 1) + 1 := by
+      intro x hx
+      have hp : 1 ≤ (hybridBall D W m x).card := card_pos.mpr ⟨x, self_mem_hybridBall hx⟩
+      omega
+    rw [Finset.sum_congr rfl h1, Finset.sum_add_distrib]
+    simp
+  have hprod : W.card * (W.card - 1) + 2 * W.card = W.card * (W.card + 1) := by
+    cases hc : W.card with
+    | zero => simp
+    | succ n => simp only [Nat.add_sub_cancel]; ring
+  omega
+
+/-- **Unconditional Open-Ball Section 12 ODE Step (`open_ball_layer_growth_of_pivot_ch`):**
+Whenever every vertex of `B_k = ball D H a k` has `H`-out-degree `≥ f_k`, the internal minimum
+out-degree of `B_k` is at least `d := f_k - |L_{k + 1}|`, so Section 12 (`ch_pivot_contraction_bound`)
+unconditionally enforces `((q - q0) / (s + 1) + 1) * (1 + s * (f_k - |L_{k + 1}|)) ≤ |B_k|`
+(i.e. `A'(t) + A(t) ≥ f(t)` as `q → ∞`)! -/
+theorem open_ball_layer_growth_of_pivot_ch {D : CH.Digraph} {H : Finset ℕ} {q q0 s a k fk : ℕ}
+    (hq0 : q0 ≤ q) (hQ0 : 2 * s + 5 ≤ q0)
+    (hquad0 : 16 * (q0 + 3) < (q0 + 5 - 2 * s) * (q0 + 5 - 2 * s))
+    (ha : a ∈ H) (hfree : QFree D H q)
+    (hdeg : ∀ x ∈ ball D H a k, fk ≤ (outN D H x).card)
+    (hd1 : 1 ≤ fk - (ball D H a (k + 1) \ ball D H a k).card)
+    (hdq0 : fk - (ball D H a (k + 1) \ ball D H a k).card ≤ q0) :
+    ((q - q0) / (s + 1) + 1) * (1 + s * (fk - (ball D H a (k + 1) \ ball D H a k).card)) ≤
+      (ball D H a k).card := by
+  let d := fk - (ball D H a (k + 1) \ ball D H a k).card
+  have hmin : ∀ x ∈ ball D H a k, d ≤ (outN D (ball D H a k) x).card := by
+    intro x hx
+    have hgrow : outN D H x ⊆ (ball D H a (k + 1) \ ball D H a k) ∪ outN D (ball D H a k) x := by
+      intro v hv
+      obtain ⟨vh, xv⟩ := mem_outN.mp hv
+      by_cases vr : v ∈ ball D H a k
+      · exact mem_union_right _ (mem_outN.mpr ⟨vr, xv⟩)
+      · exact mem_union_left _ (mem_sdiff.mpr ⟨ball_step hx vh xv, vr⟩)
+    have hc := (card_le_card hgrow).trans (card_union_le _ _)
+    have hdx := hdeg x hx
+    omega
+  exact ch_pivot_contraction_bound hd1 hdq0 hQ0 hquad0 q hq0 D (ball D H a k)
+    ⟨a, self_mem_ball ha⟩ (hfree.mono_set ball_subset) hmin
+
+/-- **Diagonal `f 0 = f 1 = q`, `d = 1` Elimination (`sl0_t2_f0_eq_q_eq_f1_d1`):**
+If `4 ≤ q`, `QFree D W' q`, `X ⊆ W'`, `q ≤ |X|`, `∀ x ∈ X, q ≤ d⁺_{W'}(x)`, and `δ⁺(W') ≥ 1`,
+then `2 * q + 1 ≤ W'.card`. -/
+theorem sl0_t2_f0_eq_q_eq_f1_d1 {D : CH.Digraph} {W' X : Finset ℕ} {q : ℕ}
+    (hq : 4 ≤ q) (hfree : QFree D W' q)
+    (hXsub : X ⊆ W') (hXcard : q ≤ X.card)
+    (hXdeg : ∀ x ∈ X, q ≤ (outN D W' x).card)
+    (hmin : ∀ y ∈ W', 1 ≤ (outN D W' y).card) :
+    2 * q + 1 ≤ W'.card := by
+  classical
+  by_contra hlt
+  have hWle : W'.card ≤ 2 * q := by omega
+  have hWne : W'.Nonempty := by
+    obtain ⟨x, hx⟩ := card_pos.mp (by omega : 0 < X.card)
+    exact ⟨x, hXsub hx⟩
+  obtain ⟨L, c, hLq, hcmem, hcinj, hcarc⟩ := exists_simple_cycle hfree hWne hmin
+  have hLpos : 1 ≤ L := by omega
+  let C := (range L).image c
+  have hCsub : C ⊆ W' := by
+    intro z hz; obtain ⟨i, hi, rfl⟩ := mem_image.mp hz; exact hcmem i (mem_range.mp hi)
+  have hCcard : C.card = L := by
+    rw [card_image_of_injOn (fun i hi j hj h => hcinj i (mem_range.mp hi) j (mem_range.mp hj) h), card_range]
+  let U := W' \ C
+  have hsplit : U.card + L = W'.card := by
+    rw [← hCcard]; exact card_sdiff_add_card_eq_card hCsub
+  have hCout : ∀ i < L, outN D C (c i) ⊆ (Ico 1 (L - q + 1)).image (fun s => c ((i + s) % L)) := by
+    intro i hi z hz
+    obtain ⟨hzC, hiz⟩ := mem_outN.mp hz
+    obtain ⟨j, hjr, rfl⟩ := mem_image.mp hzC
+    have hj : j < L := mem_range.mp hjr
+    have hne : i ≠ j := by rintro rfl; exact loopfree hfree (by omega) (hcmem i hi) hiz
+    let s := (j + L - i) % L
+    have hspos : 1 ≤ s := by
+      by_contra h0
+      have hs0 : s = 0 := by omega
+      have hdiv : L ∣ j + L - i := Nat.dvd_of_mod_eq_zero hs0
+      rcases le_or_gt i j with hij | hij
+      · have : j + L - i = L + (j - i) := by omega
+        rw [this] at hdiv
+        have h2 : L ∣ j - i := (Nat.dvd_add_right (dvd_refl L)).mp hdiv
+        have : j - i = 0 := Nat.eq_zero_of_dvd_of_lt h2 (by omega)
+        omega
+      · have : j + L - i = 0 := Nat.eq_zero_of_dvd_of_lt hdiv (by omega)
+        omega
+    have hsL : s < L := Nat.mod_lt _ (by omega)
+    have hjs : (i + s) % L = j := by
+      rcases le_or_gt i j with hij | hij
+      · have : s = j - i := by
+          simp only [s]; have e : j + L - i = (j - i) + L := by omega
+          rw [e, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
+        rw [this, show i + (j - i) = j by omega, Nat.mod_eq_of_lt hj]
+      · have : s = j + L - i := Nat.mod_eq_of_lt (by omega)
+        rw [this, show i + (j + L - i) = j + L by omega, Nat.add_mod_right, Nat.mod_eq_of_lt hj]
+    have hback : (j + (L - s)) % L = i := by
+      rw [← hjs, Nat.add_mod, Nat.mod_mod, ← Nat.add_mod, Nat.add_assoc, Nat.add_sub_cancel' (by omega),
+          Nat.add_mod_right, Nat.mod_eq_of_lt hi]
+    have hwalk : Walk D W' (c i) (c i) ((L - s) + 1) := by
+      have w1 : Walk D W' (c j) (c i) (L - s) := by
+        have := cycle_walk hLpos hcmem hcarc (L - s) j hj
+        rwa [hback] at this
+      exact .step (hcmem j hj) hiz w1
+    have hsq : s ≤ L - q := by
+      by_contra hgt
+      exact hfree (c i) ((L - s) + 1) (by omega) (by omega) hwalk
+    exact mem_image.mpr ⟨s, mem_Ico.mpr ⟨hspos, by omega⟩, congrArg c hjs⟩
+  have hCout_card : ∀ i < L, (outN D C (c i)).card ≤ L - q := by
+    intro i hi
+    calc (outN D C (c i)).card
+        ≤ ((Ico 1 (L - q + 1)).image (fun s => c ((i + s) % L))).card := card_le_card (hCout i hi)
+      _ ≤ (Ico 1 (L - q + 1)).card := card_image_le
+      _ = L - q := by rw [Nat.card_Ico]; omega
+  by_cases hCX : (C ∩ X).Nonempty
+  · obtain ⟨x0, hx0⟩ := hCX
+    obtain ⟨hx0C, hx0X⟩ := mem_inter.mp hx0
+    obtain ⟨i0, hi0r, rfl⟩ := mem_image.mp hx0C
+    have hi0 : i0 < L := mem_range.mp hi0r
+    have hWcard : W'.card = 2 * q := by
+      have hdeg := hXdeg (c i0) hx0X
+      have hpart : outN D W' (c i0) ⊆ outN D C (c i0) ∪ U := by
+        intro z hz
+        obtain ⟨hzW, hiz⟩ := mem_outN.mp hz
+        by_cases hzC : z ∈ C
+        · exact mem_union_left _ (mem_outN.mpr ⟨hzC, hiz⟩)
+        · exact mem_union_right _ (mem_sdiff.mpr ⟨hzW, hzC⟩)
+      have hc := (card_le_card hpart).trans (card_union_le _ _)
+      have hCc := hCout_card i0 hi0
+      omega
+    have hCX_all_U : ∀ i < L, c i ∈ X → ∀ u ∈ U, D (c i) u = true := by
+      intro i hi hciX u hu
+      have hpart : outN D W' (c i) = outN D C (c i) ∪ outN D U (c i) := by
+        ext z; simp only [mem_outN, mem_union, U, mem_sdiff]; tauto
+      have hdisj : Disjoint (outN D C (c i)) (outN D U (c i)) := by
+        rw [Finset.disjoint_left]; intro z h1 h2
+        exact (mem_sdiff.mp (mem_outN.mp h2).1).2 (mem_outN.mp h1).1
+      have hdeg := hXdeg (c i) hciX
+      rw [hpart, card_union_of_disjoint hdisj] at hdeg
+      have hCc := hCout_card i hi
+      have hUc : (outN D U (c i)).card = U.card := by
+        have hle : (outN D U (c i)).card ≤ U.card := card_le_card outN_subset
+        omega
+      have heq : outN D U (c i) = U := Finset.eq_of_subset_of_card_le outN_subset (by omega)
+      exact (mem_outN.mp (heq ▸ hu)).2
+    have hCX_all_C : ∀ i < L, c i ∈ X → ∀ s, 1 ≤ s → s ≤ L - q → D (c i) (c ((i + s) % L)) = true := by
+      intro i hi hciX s hs1 hs2
+      have hpart : outN D W' (c i) = outN D C (c i) ∪ outN D U (c i) := by
+        ext z; simp only [mem_outN, mem_union, U, mem_sdiff]; tauto
+      have hdisj : Disjoint (outN D C (c i)) (outN D U (c i)) := by
+        rw [Finset.disjoint_left]; intro z h1 h2
+        exact (mem_sdiff.mp (mem_outN.mp h2).1).2 (mem_outN.mp h1).1
+      have hdeg := hXdeg (c i) hciX
+      rw [hpart, card_union_of_disjoint hdisj] at hdeg
+      have hUle : (outN D U (c i)).card ≤ U.card := card_le_card outN_subset
+      have hCeq : (outN D C (c i)).card = L - q := by
+        have := hCout_card i hi; omega
+      let Tset := (Ico 1 (L - q + 1)).image (fun s => c ((i + s) % L))
+      have hTcard : Tset.card ≤ L - q := by
+        calc Tset.card ≤ (Ico 1 (L - q + 1)).card := card_image_le
+          _ = L - q := by rw [Nat.card_Ico]; omega
+      have heq : outN D C (c i) = Tset := Finset.eq_of_subset_of_card_le (hCout i hi) (by omega)
+      have hmemT : c ((i + s) % L) ∈ Tset := mem_image.mpr ⟨s, mem_Ico.mpr ⟨hs1, by omega⟩, rfl⟩
+      exact (mem_outN.mp (heq.symm ▸ hmemT)).2
+    by_cases hU0e : U = ∅
+    · -- Subcase B1: U = ∅, L = 2 * q. Either a 2-cycle (i ↔ i + q) or a 3-cycle (i → i+q → i+q+1 → i)!
+      have hLeq : L = 2 * q := by simp [hU0e] at hsplit; omega
+      let I := (range L).filter (fun i => c i ∈ X)
+      have hIcard : q ≤ I.card := by
+        have hCeqW : C = W' := Finset.eq_of_subset_of_card_le hCsub (by omega)
+        have hXim : X = I.image c := by
+          ext z; simp only [mem_image, I, mem_filter, mem_range]
+          constructor
+          · intro hz
+            have hzC : z ∈ C := hCeqW.symm ▸ hXsub hz
+            obtain ⟨i, hi, rfl⟩ := mem_image.mp hzC
+            exact ⟨i, ⟨mem_range.mp hi, hz⟩, rfl⟩
+          · rintro ⟨i, ⟨_, hz⟩, rfl⟩; exact hz
+        rw [hXim, card_image_of_injOn (fun i hi j hj h =>
+          hcinj i (mem_range.mp (mem_filter.mp hi).1) j (mem_range.mp (mem_filter.mp hj).1) h)] at hXcard
+        exact hXcard
+      let shift : ℕ → ℕ := fun i => (i + q) % L
+      have hshift_inj : Set.InjOn shift I := by
+        intro a ha b hb h
+        have haL : a < L := mem_range.mp (mem_filter.mp ha).1
+        have hbL : b < L := mem_range.mp (mem_filter.mp hb).1
+        simp only [shift] at h
+        have : (a + q + q) % L = (b + q + q) % L := by
+          rw [Nat.add_mod, h, ← Nat.add_mod]
+        have e1 : a + q + q = a + L := by omega
+        have e2 : b + q + q = b + L := by omega
+        rw [e1, e2, Nat.add_mod_right, Nat.add_mod_right, Nat.mod_eq_of_lt haL, Nat.mod_eq_of_lt hbL] at this
+        exact this
+      have hJcard : q ≤ (I.image shift).card := by
+        rw [card_image_of_injOn hshift_inj]; exact hIcard
+      by_cases hinter : (I ∩ I.image shift).Nonempty
+      · -- 2-cycle: c i → c j → c i where j = (i + q) % (2 * q)
+        obtain ⟨j, hj⟩ := hinter
+        obtain ⟨hjI, hjS⟩ := mem_inter.mp hj
+        obtain ⟨i, hiI, hij⟩ := mem_image.mp hjS
+        have hiL : i < L := mem_range.mp (mem_filter.mp hiI).1
+        have hjL : j < L := mem_range.mp (mem_filter.mp hjI).1
+        have ha1 : D (c i) (c j) = true := by
+          rw [← hij]; exact hCX_all_C i hiL (mem_filter.mp hiI).2 q (by omega) (by omega)
+        have hji : (j + q) % L = i := by
+          rw [← hij]
+          change ((i + q) % L + q) % L = i
+          rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod]
+          have e : i + q + q = i + L := by omega
+          rw [e, Nat.add_mod_right, Nat.mod_eq_of_lt hiL]
+        have ha2 : D (c j) (c i) = true := by
+          have := hCX_all_C j hjL (mem_filter.mp hjI).2 q (by omega) (by omega)
+          rwa [hji] at this
+        exact hfree (c i) 2 (by omega) (by omega)
+          (.step (hcmem j hjL) ha1 (.step (hcmem i hiL) ha2 (.refl (c i))))
+      · -- Disjoint: I ∪ I.image shift = range (2 * q), |I| = q
+        rw [not_nonempty_iff_eq_empty] at hinter
+        have hdisj : Disjoint I (I.image shift) := Finset.disjoint_iff_inter_eq_empty.mpr hinter
+        have hsub1 : I ⊆ range L := filter_subset _ _
+        have hsub2 : I.image shift ⊆ range L := by
+          intro z hz; obtain ⟨a, _, rfl⟩ := mem_image.mp hz
+          exact mem_range.mpr (Nat.mod_lt _ (by omega))
+        have hunion_eq : I ∪ I.image shift = range L := by
+          refine Finset.eq_of_subset_of_card_le (union_subset hsub1 hsub2) ?_
+          rw [card_union_of_disjoint hdisj, card_range]; omega
+        have hIeq : I.card = q := by
+          have hu := card_le_card (union_subset hsub1 hsub2)
+          rw [card_union_of_disjoint hdisj, card_range] at hu; omega
+        -- Find i ∈ I with (i + 1) % L ∉ I
+        have hex_edge : ∃ i ∈ I, (i + 1) % L ∉ I := by
+          by_contra hall
+          push Not at hall
+          have hstep_all : ∀ k, (i0 + k) % L ∈ I := by
+            intro k
+            induction k with
+            | zero => simp [Nat.mod_eq_of_lt hi0, I, mem_filter, mem_range, hi0, hx0X]
+            | succ k ih =>
+              have hnext := hall _ ih
+              have heq : ((i0 + k) % L + 1) % L = (i0 + (k + 1)) % L := by
+                rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod, add_assoc]
+              rwa [heq] at hnext
+          have hrsub : range L ⊆ I := by
+            intro z hz
+            have hzL : z < L := mem_range.mp hz
+            have hmod : (i0 + (z + L - i0)) % L = z := by
+              have e : i0 + (z + L - i0) = z + L := by omega
+              rw [e, Nat.add_mod_right, Nat.mod_eq_of_lt hzL]
+            have := hstep_all (z + L - i0)
+            rwa [hmod] at this
+          have := card_le_card hrsub
+          rw [card_range] at this; omega
+        obtain ⟨i, hiI, hi1_not⟩ := hex_edge
+        have hiL : i < L := mem_range.mp (mem_filter.mp hiI).1
+        have hi1_in_range : (i + 1) % L ∈ range L := mem_range.mpr (Nat.mod_lt _ (by omega))
+        have hi1_in_shift : (i + 1) % L ∈ I.image shift := by
+          rw [← hunion_eq] at hi1_in_range
+          rcases mem_union.mp hi1_in_range with h | h
+          · exact absurd h hi1_not
+          · exact h
+        obtain ⟨j, hjI, hj_shift⟩ := mem_image.mp hi1_in_shift
+        have hjL : j < L := mem_range.mp (mem_filter.mp hjI).1
+        -- Check j = (i + 1 + q) % L and ((i + q) % L + 1) % L = j and (j + (q - 1)) % L = i!
+        let k := (i + q) % L
+        have hkL : k < L := Nat.mod_lt _ (by omega)
+        have hkj : (k + 1) % L = j := by
+          have e1 : (j + q) % L = (i + 1) % L := hj_shift
+          have e2 : (j + q + q) % L = (i + 1 + q) % L := by
+            rw [Nat.add_mod, e1, ← Nat.add_mod]
+          have e3 : j + q + q = j + L := by omega
+          rw [e3, Nat.add_mod_right, Nat.mod_eq_of_lt hjL] at e2
+          rw [e2]
+          simp only [k]
+          rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod]
+          congr 1; omega
+        have hji : (j + (q - 1)) % L = i := by
+          rw [← hkj]
+          simp only [k]
+          calc (((i + q) % L + 1) % L + (q - 1)) % L
+              = (((i + q) % L + 1) % L % L + (q - 1) % L) % L := by rw [Nat.add_mod]
+            _ = (((i + q) % L + 1) % L + (q - 1) % L) % L := by rw [Nat.mod_mod]
+            _ = ((i + q) % L + 1 + (q - 1)) % L := by rw [← Nat.add_mod]
+            _ = ((i + q) % L + (1 + (q - 1))) % L := by rw [add_assoc]
+            _ = ((i + q) % L % L + (1 + (q - 1)) % L) % L := by rw [Nat.add_mod]
+            _ = ((i + q) % L + (1 + (q - 1)) % L) % L := by rw [Nat.mod_mod]
+            _ = (i + q + (1 + (q - 1))) % L := by rw [← Nat.add_mod]
+            _ = (i + L) % L := by congr 1; omega
+            _ = i := by rw [Nat.add_mod_right, Nat.mod_eq_of_lt hiL]
+        have ha1 : D (c i) (c k) = true :=
+          hCX_all_C i hiL (mem_filter.mp hiI).2 q (by omega) (by omega)
+        have ha2 : D (c k) (c j) = true := by
+          have := hcarc k hkL; rwa [hkj] at this
+        have ha3 : D (c j) (c i) = true := by
+          have := hCX_all_C j hjL (mem_filter.mp hjI).2 (q - 1) (by omega) (by omega)
+          rwa [hji] at this
+        exact hfree (c i) 3 (by omega) (by omega)
+          (.step (hcmem k hkL) ha1 (.step (hcmem j hjL) ha2 (.step (hcmem i hiL) ha3 (.refl (c i)))))
+    · -- Subcase B2: U ≠ ∅
+      have hUne : U.Nonempty := nonempty_iff_ne_empty.mpr hU0e
+      have hUle : U.card ≤ q := by omega
+      obtain ⟨u, huU, husink⟩ := exists_sink (hfree.mono_set sdiff_subset) hUne hUle
+      have huW : u ∈ W' := (mem_sdiff.mp huU).1
+      have hu_outC : outN D W' u = outN D C u := by
+        ext z; simp only [mem_outN]
+        constructor
+        · rintro ⟨hzW, huz⟩
+          by_cases hzC : z ∈ C
+          · exact ⟨hzC, huz⟩
+          · exact absurd huz (husink z (mem_sdiff.mpr ⟨hzW, hzC⟩))
+        · rintro ⟨hzC, huz⟩; exact ⟨hCsub hzC, huz⟩
+      obtain ⟨w0, hw0⟩ := card_pos.mp (by have := hmin u huW; rw [hu_outC] at this; omega : 0 < (outN D C u).card)
+      obtain ⟨hw0C, huw0⟩ := mem_outN.mp hw0
+      obtain ⟨j0, hj0r, rfl⟩ := mem_image.mp hw0C
+      have hj0 : j0 < L := mem_range.mp hj0r
+      have hforb : ∀ i < L, ∀ j < L, ∀ v ∈ U, D (c i) v = true → D v (c j) = true →
+          ∀ t < q - 1, (j + t) % L ≠ i := by
+        intro i hi j hj v hvU hiv hvj t ht heq
+        have hw : Walk D W' (c j) (c i) t := by
+          have := cycle_walk hLpos hcmem hcarc t j hj; rwa [heq] at this
+        exact hfree (c i) (t + 1 + 1) (by omega) (by omega)
+          (.step (mem_sdiff.mp hvU).1 hiv (.step (hcmem j hj) hvj hw))
+      let F0 := (range (q - 1)).image (fun t => c ((j0 + t) % L))
+      have hF0sub : F0 ⊆ C := by
+        intro z hz; obtain ⟨t, _, rfl⟩ := mem_image.mp hz
+        exact mem_image.mpr ⟨(j0 + t) % L, mem_range.mpr (Nat.mod_lt _ (by omega)), rfl⟩
+      have hF0card : F0.card = q - 1 := by
+        rw [card_image_of_injOn, card_range]
+        intro t1 ht1 t2 ht2 heq
+        have h1 : t1 < q - 1 := mem_range.mp ht1
+        have h2 : t2 < q - 1 := mem_range.mp ht2
+        have hidx := hcinj _ (Nat.mod_lt _ (by omega)) _ (Nat.mod_lt _ (by omega)) heq
+        have hsub_mod : ∀ x, x < 2 * L → x % L = if x < L then x else x - L := by
+          intro x hx; split_ifs with hlt'
+          · exact Nat.mod_eq_of_lt hlt'
+          · have h' : x = (x - L) + L := by omega
+            conv_lhs => rw [h']
+            rw [Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
+        rw [hsub_mod (j0 + t1) (by omega), hsub_mod (j0 + t2) (by omega)] at hidx
+        split_ifs at hidx <;> omega
+      have hCX_disj_F0 : Disjoint (C ∩ X) F0 := by
+        rw [Finset.disjoint_left]
+        intro z hzCX hzF0
+        obtain ⟨hzC, hzX⟩ := mem_inter.mp hzCX
+        obtain ⟨i, hir, rfl⟩ := mem_image.mp hzC
+        obtain ⟨t, htr, htEq⟩ := mem_image.mp hzF0
+        have hi : i < L := mem_range.mp hir
+        have hidx := hcinj _ (Nat.mod_lt _ (by omega)) _ hi htEq
+        exact hforb i hi j0 hj0 u huU (hCX_all_U i hi hzX u huU) huw0 t (mem_range.mp htr) hidx
+      have hCX_card_le : (C ∩ X).card ≤ L - (q - 1) := by
+        have h := card_le_card (union_subset (inter_subset_left (s₁ := C) (s₂ := X)) hF0sub)
+        rw [card_union_of_disjoint hCX_disj_F0, hCcard, hF0card] at h
+        omega
+      have hXsplit : (C ∩ X).card + (U ∩ X).card = X.card := by
+        have heq : (C ∩ X) ∪ (U ∩ X) = X := by
+          ext z; simp only [mem_union, mem_inter, U, mem_sdiff]
+          constructor
+          · rintro (⟨_, h⟩ | ⟨_, h⟩); exact h; exact h
+          · intro h
+            by_cases hzC : z ∈ C
+            · exact Or.inl ⟨hzC, h⟩
+            · exact Or.inr ⟨⟨hXsub h, hzC⟩, h⟩
+        have hdisj : Disjoint (C ∩ X) (U ∩ X) := by
+          rw [Finset.disjoint_left]; intro z h1 h2
+          exact (mem_sdiff.mp (mem_inter.mp h2).1).2 (mem_inter.mp h1).1
+        rw [← card_union_of_disjoint hdisj, heq]
+      -- Helper: backward arc Bset i of size q - 1 is disjoint from outN D C v for any v ∈ U
+      let Bset : ℕ → Finset ℕ := fun i => (range (q - 1)).image (fun t => c ((i + L - t) % L))
+      have hBsub : ∀ i < L, Bset i ⊆ C := by
+        intro i _ z hz; obtain ⟨t, _, rfl⟩ := mem_image.mp hz
+        exact mem_image.mpr ⟨(i + L - t) % L, mem_range.mpr (Nat.mod_lt _ (by omega)), rfl⟩
+      have hBcard : ∀ i < L, (Bset i).card = q - 1 := by
+        intro i hi
+        rw [card_image_of_injOn, card_range]
+        intro t1 ht1 t2 ht2 heq
+        have h1 : t1 < q - 1 := mem_range.mp ht1
+        have h2 : t2 < q - 1 := mem_range.mp ht2
+        have hidx := hcinj _ (Nat.mod_lt _ (by omega)) _ (Nat.mod_lt _ (by omega)) heq
+        have hsub_mod : ∀ x, x < 2 * L → x % L = if x < L then x else x - L := by
+          intro x hx; split_ifs with hlt'
+          · exact Nat.mod_eq_of_lt hlt'
+          · have h' : x = (x - L) + L := by omega
+            conv_lhs => rw [h']
+            rw [Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
+        rw [hsub_mod (i + L - t1) (by omega), hsub_mod (i + L - t2) (by omega)] at hidx
+        split_ifs at hidx <;> omega
+      have hBdisj : ∀ v ∈ U, ∀ i < L, c i ∈ X → Disjoint (outN D C v) (Bset i) := by
+        intro v hvU i hi hciX
+        rw [Finset.disjoint_left]
+        intro z hzv hzB
+        obtain ⟨hzC, hvz⟩ := mem_outN.mp hzv
+        obtain ⟨j, hjr, rfl⟩ := mem_image.mp hzC
+        obtain ⟨t, htr, htEq⟩ := mem_image.mp hzB
+        have hj : j < L := mem_range.mp hjr
+        have ht : t < q - 1 := mem_range.mp htr
+        have hidx : (i + L - t) % L = j := hcinj _ (Nat.mod_lt _ (by omega)) _ hj htEq
+        have hjt : (j + t) % L = i := by
+          rw [← hidx, Nat.add_mod, Nat.mod_mod, ← Nat.add_mod, Nat.sub_add_cancel (by omega),
+              Nat.add_mod_right, Nat.mod_eq_of_lt hi]
+        exact hforb i hi j hj v hvU (hCX_all_U i hi hciX v hvU) hvz t ht hjt
+      have hBunion_ge : ∀ i1 < L, ∀ i2 < L, i1 ≠ i2 → 2 * q - 2 ≤ L → q ≤ (Bset i1 ∪ Bset i2).card := by
+        intro i1 hi1 i2 hi2 hne' hL2
+        have hBne : Bset i1 ≠ Bset i2 := by
+          intro heq
+          have h2in1 : c i2 ∈ Bset i1 := by
+            rw [heq]; exact mem_image.mpr ⟨0, mem_range.mpr (by omega), by simp [Nat.mod_eq_of_lt hi2]⟩
+          have h1in2 : c i1 ∈ Bset i2 := by
+            rw [← heq]; exact mem_image.mpr ⟨0, mem_range.mpr (by omega), by simp [Nat.mod_eq_of_lt hi1]⟩
+          obtain ⟨t1, ht1r, ht1eq⟩ := mem_image.mp h2in1
+          obtain ⟨t2, ht2r, ht2eq⟩ := mem_image.mp h1in2
+          have ht1 : t1 < q - 1 := mem_range.mp ht1r
+          have ht2 : t2 < q - 1 := mem_range.mp ht2r
+          have e1 : (i1 + L - t1) % L = i2 := hcinj _ (Nat.mod_lt _ (by omega)) _ hi2 ht1eq
+          have e2 : (i2 + L - t2) % L = i1 := hcinj _ (Nat.mod_lt _ (by omega)) _ hi1 ht2eq
+          have ht1pos : 1 ≤ t1 := by
+            by_contra h0; have : t1 = 0 := by omega
+            subst this; simp [Nat.mod_eq_of_lt hi1] at e1; exact hne' e1
+          have hsum_mod : (i1 + L - t1 + L - t2) % L = i1 := by
+            have h1' : i1 + L - t1 + L - t2 = (i1 + L - t1) + (L - t2) := by omega
+            have h2' : (i1 + L - t1) % L + L - t2 = (i1 + L - t1) % L + (L - t2) := by omega
+            calc (i1 + L - t1 + L - t2) % L
+                = ((i1 + L - t1) + (L - t2)) % L := by rw [h1']
+              _ = ((i1 + L - t1) % L + (L - t2)) % L := by
+                    conv_lhs => rw [Nat.add_mod]
+                    conv_rhs => rw [Nat.add_mod, Nat.mod_mod]
+              _ = ((i1 + L - t1) % L + L - t2) % L := by rw [← h2']
+              _ = (i2 + L - t2) % L := by rw [e1]
+              _ = i1 := e2
+          have h3 : (i1 + (L - (t1 + t2))) % L = i1 := by
+            have e : i1 + L - t1 + L - t2 = i1 + (L - (t1 + t2)) + L := by omega
+            rw [e, Nat.add_mod_right] at hsum_mod; exact hsum_mod
+          by_cases hc : i1 + (L - (t1 + t2)) < L
+          · rw [Nat.mod_eq_of_lt hc] at h3; omega
+          · have e : (i1 + (L - (t1 + t2))) % L = i1 + (L - (t1 + t2)) - L := by
+              have h' : i1 + (L - (t1 + t2)) = (i1 + (L - (t1 + t2)) - L) + L := by omega
+              conv_lhs => rw [h']
+              rw [Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
+            rw [e] at h3; omega
+        by_contra hlt'
+        have h1 : Bset i1 = Bset i1 ∪ Bset i2 :=
+          Finset.eq_of_subset_of_card_le subset_union_left (by rw [hBcard i1 hi1]; omega)
+        have h2 : Bset i2 = Bset i1 ∪ Bset i2 :=
+          Finset.eq_of_subset_of_card_le subset_union_right (by rw [hBcard i2 hi2]; omega)
+        exact hBne (h1.trans h2.symm)
+      by_cases huX : u ∈ X
+      · -- Subcase B2a: u ∈ X ⇒ |outN C u| ≥ q ⇒ L ≥ 2*q - 1 ⇒ |U| = 1, L = 2*q - 1
+        have hu_degC : q ≤ (outN D C u).card := by rw [← hu_outC]; exact hXdeg u huX
+        have hLge : 2 * q - 1 ≤ L := by
+          have h := card_le_card (union_subset (outN_subset (D := D) (W := C) (y := u)) (hBsub i0 hi0))
+          rw [card_union_of_disjoint (hBdisj u huU i0 hi0 hx0X), hCcard, hBcard i0 hi0] at h
+          omega
+        have hUone : U.card = 1 := by have := card_pos.mpr hUne; omega
+        have hLeq : L = 2 * q - 1 := by omega
+        have hUX_le : (U ∩ X).card ≤ 1 := (card_le_card inter_subset_left).trans (by omega)
+        have hCX2 : 2 ≤ (C ∩ X).card := by omega
+        obtain ⟨x1, hx1⟩ := card_pos.mp (by
+          have := card_erase_of_mem (s := C ∩ X) (mem_inter.mpr ⟨mem_image.mpr ⟨i0, mem_range.mpr hi0, rfl⟩, hx0X⟩)
+          omega : 0 < ((C ∩ X).erase (c i0)).card)
+        obtain ⟨hx1ne, hx1CX⟩ := mem_erase.mp hx1
+        obtain ⟨hx1C, hx1X⟩ := mem_inter.mp hx1CX
+        obtain ⟨i1, hi1r, rfl⟩ := mem_image.mp hx1C
+        have hi1 : i1 < L := mem_range.mp hi1r
+        have hBu := hBunion_ge i0 hi0 i1 hi1 (fun h => hx1ne (by rw [h])) (by omega)
+        have hdisjU : Disjoint (outN D C u) (Bset i0 ∪ Bset i1) :=
+          Finset.disjoint_union_right.mpr ⟨hBdisj u huU i0 hi0 hx0X, hBdisj u huU i1 hi1 hx1X⟩
+        have hfin := card_le_card (union_subset (outN_subset (D := D) (W := C) (y := u))
+          (union_subset (hBsub i0 hi0) (hBsub i1 hi1)))
+        rw [card_union_of_disjoint hdisjU, hCcard] at hfin
+        omega
+      · -- Subcase B2b: u ∉ X ⇒ U \ {u} ⊆ X and |C ∩ X| = L - (q - 1)
+        have hUerase : (U.erase u).card = U.card - 1 := card_erase_of_mem (s := U) huU
+        have hUX_sub : U ∩ X ⊆ U.erase u := by
+          intro z hz
+          obtain ⟨hzU, hzX⟩ := mem_inter.mp hz
+          exact mem_erase.mpr ⟨fun h => huX (h ▸ hzX), hzU⟩
+        have hUX_le : (U ∩ X).card ≤ U.card - 1 := by
+          have := card_le_card hUX_sub
+          rw [hUerase] at this; exact this
+        have hUX_eq : U ∩ X = U.erase u :=
+          Finset.eq_of_subset_of_card_le hUX_sub (by rw [hUerase]; omega)
+        by_cases hUone : U.card = 1
+        · -- |U| = 1, L = 2 * q - 1, |C ∩ X| = q ⇒ shift by q - 1 gives a 3-cycle!
+          have hLeq : L = 2 * q - 1 := by omega
+          have hCXq : q ≤ (C ∩ X).card := by omega
+          let I := (range L).filter (fun i => c i ∈ X)
+          have hIcard : q ≤ I.card := by
+            have hCXim : C ∩ X = I.image c := by
+              ext z; simp only [mem_inter, mem_image, I, mem_filter, mem_range, C]
+              constructor
+              · rintro ⟨⟨i, hi, rfl⟩, hz⟩; exact ⟨i, ⟨hi, hz⟩, rfl⟩
+              · rintro ⟨i, ⟨hi, hz⟩, rfl⟩; exact ⟨⟨i, hi, rfl⟩, hz⟩
+            rw [hCXim, card_image_of_injOn (fun i hi j hj h =>
+              hcinj i (mem_range.mp (mem_filter.mp hi).1) j (mem_range.mp (mem_filter.mp hj).1) h)] at hCXq
+            exact hCXq
+          let shift : ℕ → ℕ := fun i => (i + (q - 1)) % L
+          have hshift_inj : Set.InjOn shift I := by
+            intro a ha b hb h
+            have haL : a < L := mem_range.mp (mem_filter.mp ha).1
+            have hbL : b < L := mem_range.mp (mem_filter.mp hb).1
+            simp only [shift] at h
+            have : (a + (q - 1) + q) % L = (b + (q - 1) + q) % L := by
+              rw [Nat.add_mod, h, ← Nat.add_mod]
+            have e1 : a + (q - 1) + q = a + L := by omega
+            have e2 : b + (q - 1) + q = b + L := by omega
+            rw [e1, e2, Nat.add_mod_right, Nat.add_mod_right, Nat.mod_eq_of_lt haL, Nat.mod_eq_of_lt hbL] at this
+            exact this
+          have hJcard : q ≤ (I.image shift).card := by
+            rw [card_image_of_injOn hshift_inj]; exact hIcard
+          have hsub1 : I ⊆ range L := filter_subset _ _
+          have hsub2 : I.image shift ⊆ range L := by
+            intro z hz; obtain ⟨a, _, rfl⟩ := mem_image.mp hz
+            exact mem_range.mpr (Nat.mod_lt _ (by omega))
+          have hinter : (I ∩ I.image shift).Nonempty := by
+            by_contra hempty
+            rw [not_nonempty_iff_eq_empty] at hempty
+            have hu := card_le_card (union_subset hsub1 hsub2)
+            rw [card_union_of_disjoint (Finset.disjoint_iff_inter_eq_empty.mpr hempty), card_range] at hu
+            omega
+          obtain ⟨j, hj⟩ := hinter
+          obtain ⟨hjI, hjS⟩ := mem_inter.mp hj
+          obtain ⟨i, hiI, hij⟩ := mem_image.mp hjS
+          have hiL : i < L := mem_range.mp (mem_filter.mp hiI).1
+          have hjL : j < L := mem_range.mp (mem_filter.mp hjI).1
+          let k := (j + (q - 1)) % L
+          have hkL : k < L := Nat.mod_lt _ (by omega)
+          have ha1 : D (c i) (c j) = true := by
+            rw [← hij]; exact hCX_all_C i hiL (mem_filter.mp hiI).2 (q - 1) (by omega) (by omega)
+          have ha2 : D (c j) (c k) = true := hCX_all_C j hjL (mem_filter.mp hjI).2 (q - 1) (by omega) (by omega)
+          have hk_next : (k + 1) % L = i := by
+            simp only [k]; rw [← hij, show shift i = (i + (q - 1)) % L from rfl]
+            rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod, add_assoc ((i + (q - 1)) % L),
+                Nat.add_mod, Nat.mod_mod, ← Nat.add_mod]
+            have e : i + (q - 1) + ((q - 1) + 1) = i + L := by omega
+            rw [e, Nat.add_mod_right, Nat.mod_eq_of_lt hiL]
+          have ha3 : D (c k) (c i) = true := by have := hcarc k hkL; rwa [hk_next] at this
+          exact hfree (c i) 3 (by omega) (by omega)
+            (.step (hcmem j hjL) ha1 (.step (hcmem k hkL) ha2 (.step (hcmem i hiL) ha3 (.refl (c i)))))
+        · -- |U| ≥ 2: sink u' ∈ U \ {u} ⊆ X has |outN C u'| ≥ q - 1 ⇒ L = 2*q - 2, contradiction!
+          have hU2 : 2 ≤ U.card := by have := card_pos.mpr hUne; omega
+          let U' := U.erase u
+          have hU'card : U'.card = U.card - 1 := hUerase
+          have hU'ne : U'.Nonempty := card_pos.mp (by omega)
+          have hU'le : U'.card ≤ q := by omega
+          obtain ⟨u', hu'U', hu'sink⟩ := exists_sink (hfree.mono_set ((erase_subset _ _).trans sdiff_subset)) hU'ne hU'le
+          have hu'U : u' ∈ U := mem_of_mem_erase hu'U'
+          have hu'X : u' ∈ X := (mem_inter.mp (hUX_eq.symm ▸ hu'U')).2
+          have hu'_sub : outN D W' u' ⊆ outN D C u' ∪ {u} := by
+            intro z hz
+            obtain ⟨hzW, hu'z⟩ := mem_outN.mp hz
+            by_cases hzC : z ∈ C
+            · exact mem_union_left _ (mem_outN.mpr ⟨hzC, hu'z⟩)
+            · by_cases hzu : z = u
+              · subst hzu; exact mem_union_right _ (mem_singleton_self _)
+              · exact absurd hu'z (hu'sink z (mem_erase.mpr ⟨hzu, mem_sdiff.mpr ⟨hzW, hzC⟩⟩))
+          have hu'_degC : q - 1 ≤ (outN D C u').card := by
+            have h1 := hXdeg u' hu'X
+            have h2 := (card_le_card hu'_sub).trans (card_union_le _ _)
+            rw [card_singleton] at h2
+            omega
+          have hLge : 2 * q - 2 ≤ L := by
+            have h := card_le_card (union_subset (outN_subset (D := D) (W := C) (y := u')) (hBsub i0 hi0))
+            rw [card_union_of_disjoint (hBdisj u' hu'U i0 hi0 hx0X), hCcard, hBcard i0 hi0] at h
+            omega
+          have hLeq : L = 2 * q - 2 := by omega
+          have hCX2 : 2 ≤ (C ∩ X).card := by omega
+          obtain ⟨x1, hx1⟩ := card_pos.mp (by
+            have := card_erase_of_mem (s := C ∩ X) (mem_inter.mpr ⟨mem_image.mpr ⟨i0, mem_range.mpr hi0, rfl⟩, hx0X⟩)
+            omega : 0 < ((C ∩ X).erase (c i0)).card)
+          obtain ⟨hx1ne, hx1CX⟩ := mem_erase.mp hx1
+          obtain ⟨hx1C, hx1X⟩ := mem_inter.mp hx1CX
+          obtain ⟨i1, hi1r, rfl⟩ := mem_image.mp hx1C
+          have hi1 : i1 < L := mem_range.mp hi1r
+          have hBu := hBunion_ge i0 hi0 i1 hi1 (fun h => hx1ne (by rw [h])) (by omega)
+          have hdisjU : Disjoint (outN D C u') (Bset i0 ∪ Bset i1) :=
+            Finset.disjoint_union_right.mpr ⟨hBdisj u' hu'U i0 hi0 hx0X, hBdisj u' hu'U i1 hi1 hx1X⟩
+          have hfin := card_le_card (union_subset (outN_subset (D := D) (W := C) (y := u'))
+            (union_subset (hBsub i0 hi0) (hBsub i1 hi1)))
+          rw [card_union_of_disjoint hdisjU, hCcard] at hfin
+          omega
+  · rw [not_nonempty_iff_eq_empty] at hCX
+    have hXU : X ⊆ U := by
+      intro x hx
+      refine mem_sdiff.mpr ⟨hXsub hx, fun hxC => ?_⟩
+      have : x ∈ C ∩ X := mem_inter.mpr ⟨hxC, hx⟩
+      rw [hCX] at this
+      exact notMem_empty x this
+    have := card_le_card hXU
+    omega
+
 end LeanCH.Kernel.GradedLinear

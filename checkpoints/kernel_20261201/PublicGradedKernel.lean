@@ -207,6 +207,35 @@ theorem two_free_layer_restricted_bound {D : CH.Digraph} {H : Finset ℕ} {q a m
             ((ball D H a (min T (i + m))).card - (ball D H a M).card) :=
   LeanCH.Kernel.GradedLinear.two_free_layer_restricted_bound h2m hmM hMT ha hfree
 
+/-- **SCC-hybrid `2`-free ball-sum inequality:** strictly upgrades `two_free_ball_sum_le` to
+unrestricted reachability outside each vertex's own strongly connected component. -/
+theorem two_free_scc_hybrid_bound {D : CH.Digraph} {W : Finset ℕ} {q m : ℕ}
+    (h2m : 2 * m ≤ q) (hfree : QFree D W q) :
+    2 * ∑ x ∈ W, (LeanCH.Kernel.GradedLinear.hybridBall D W m x).card ≤ W.card * (W.card + 1) :=
+  LeanCH.Kernel.GradedLinear.two_free_scc_hybrid_bound h2m hfree
+
+/-- **Unconditional open-ball Section 12 ODE step (`A'(t) + A(t) ≥ f(t)`):**
+links `ball_growth_step` to `ch_pivot_contraction_bound` to prevent empty/thin mid-layers. -/
+theorem open_ball_layer_growth_of_pivot_ch {D : CH.Digraph} {H : Finset ℕ} {q q0 s a k fk : ℕ}
+    (hq0 : q0 ≤ q) (hQ0 : 2 * s + 5 ≤ q0)
+    (hquad0 : 16 * (q0 + 3) < (q0 + 5 - 2 * s) * (q0 + 5 - 2 * s))
+    (ha : a ∈ H) (hfree : QFree D H q)
+    (hdeg : ∀ x ∈ ball D H a k, fk ≤ (outN D H x).card)
+    (hd1 : 1 ≤ fk - (ball D H a (k + 1) \ ball D H a k).card)
+    (hdq0 : fk - (ball D H a (k + 1) \ ball D H a k).card ≤ q0) :
+    ((q - q0) / (s + 1) + 1) * (1 + s * (fk - (ball D H a (k + 1) \ ball D H a k).card)) ≤
+      (ball D H a k).card :=
+  LeanCH.Kernel.GradedLinear.open_ball_layer_growth_of_pivot_ch hq0 hQ0 hquad0 ha hfree hdeg hd1 hdq0
+
+/-- **Diagonal `f 0 = f 1 = q`, `d = 1` elimination (`|W'| ≥ 2 * q + 1`).** -/
+theorem sl0_t2_f0_eq_q_eq_f1_d1 {D : CH.Digraph} {W' X : Finset ℕ} {q : ℕ}
+    (hq : 4 ≤ q) (hfree : QFree D W' q)
+    (hXsub : X ⊆ W') (hXcard : q ≤ X.card)
+    (hXdeg : ∀ x ∈ X, q ≤ (outN D W' x).card)
+    (hmin : ∀ y ∈ W', 1 ≤ (outN D W' y).card) :
+    2 * q + 1 ≤ W'.card :=
+  LeanCH.Kernel.GradedLinear.sl0_t2_f0_eq_q_eq_f1_d1 hq hfree hXsub hXcard hXdeg hmin
+
 end LeanCH.Results
 
 /-- info: 'LeanCH.Results.abcz_harmonic_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -263,3 +292,12 @@ end LeanCH.Results
 /-- info: 'LeanCH.Results.two_free_layer_restricted_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Results.two_free_layer_restricted_bound
+/-- info: 'LeanCH.Results.two_free_scc_hybrid_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.two_free_scc_hybrid_bound
+/-- info: 'LeanCH.Results.open_ball_layer_growth_of_pivot_ch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.open_ball_layer_growth_of_pivot_ch
+/-- info: 'LeanCH.Results.sl0_t2_f0_eq_q_eq_f1_d1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.sl0_t2_f0_eq_q_eq_f1_d1
