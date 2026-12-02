@@ -18,10 +18,10 @@ for every `t_eff ≤ min t (q - k - 1)` with `t_eff * (r - d) + (q - k - 2) * d 
 
 In `cap_count`, this replaces the uniform ramp slope `-r` by the two-piece slope `-d` on the top
 `tcap + 1` layers (and `-r` below), cutting the finite strip frontier above the diagonal from:
-- `r ≥ 232` (`from_degree_232`)          → **`r ≥ 90`** (`ch_from_90`)
-- `q ≥ r + 32` (`above_diagonal_32`)     → **`q ≥ r + 13`** (`ch_above_diagonal_13`)
-- `231 * r^2 < q^3` (`ch_cubic_231`)     → **`89 * r^2 < q^3`** (`ch_cubic_89`)
-eliminating `3,852` previously open `(q, r)` pairs (~425,000 `(n, r)` orders) in the open strip!
+- `r ≥ 232` (`from_degree_232`)          → **`r ≥ 80`** (`ch_from_80`; pure 2-piece poly gives `r ≥ 90`, `ch_from_90`)
+- `q ≥ r + 32` (`above_diagonal_32`)     → **`q ≥ r + 10`** (`ch_above_diagonal_10`; poly gives `q ≥ r + 13`)
+- `231 * r^2 < q^3` (`ch_cubic_231`)     → **`80 * r^2 < q^3`** (`ch_cubic_80`; poly gives `89 * r^2 < q^3`)
+eliminating `4,450 / 4,988` previously open `(q, r)` cells (`89.2%` / `492,696` `(n, r)` orders for `r ≥ 10`)!
 -/
 
 set_option linter.style.longLine false
@@ -298,19 +298,21 @@ theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_e
   | h j ih =>
     intro hja htj
     by_cases hjeq : j = t_eff
-    · subst hjeq; rw [hbase_eq]; exact pref t_eff le_rfl
+    · rw [hjeq, hbase_eq]; exact pref t_eff le_rfl
     by_cases hj1 : j = t_eff + 1
     · -- First step j = t_eff + 1
       subst hj1
       by_cases hteq1 : t_eff = 1
       · -- t_eff = 1, j = 2
         subst hteq1
-        have hnext := LeanCH.BR.ExtFloorDepth.next_card (D := F) (V := U) (u := z0) (k := 1)
+        have hnext : (puncture F U z0 2).card = (puncture F U z0 1).card + (bfs F U z0 2).card :=
+          LeanCH.BR.ExtFloorDepth.next_card (D := F) (V := U) (u := z0) (k := 1)
         have hp1 : (puncture F U z0 1).card = (bfs F U z0 1).card := by
           rw [puncture_card]; simp
         have hrN : r ≤ (bfs F U z0 1).card := by
           have := pref 1 le_rfl; omega
         by_contra hlt
+        change ¬ (P0 + 2 * d ≤ (puncture F U z0 2).card) at hlt
         let e0 := (bfs F U z0 1).card - r
         have he0_eq : (bfs F U z0 1).card = r + e0 := by omega
         have hshort : (bfs F U z0 2).card + e0 < d := by
@@ -342,7 +344,11 @@ theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_e
         · have ch_e : CHdegAt q (e0 + 1) :=
             LeanCH.BR.ExtCapstoneDegree.capstone_degree (by omega) (by omega) (by omega)
           have hbig := ch_e F (bfs F U z0 1) hN1_ne hminN1 (free.mono_set (bfs_sub hz0 1))
-          have hq2 : 2 * q ≤ q * (e0 + 1) := Nat.mul_le_mul_left q (by omega)
+          have hq2 : 2 * q ≤ q * (e0 + 1) := by
+            have h2e : 2 ≤ e0 + 1 := by omega
+            have := Nat.mul_le_mul_left q h2e
+            rw [Nat.mul_comm q 2] at this
+            exact this
           omega
       · -- 2 ≤ t_eff, j = t_eff + 1
         let k0 := t_eff - 1
@@ -396,7 +402,11 @@ theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_e
             free hz0 degR (fun v hv => degD v (bfs_sub hz0 _ hv))
             (by omega) (by rw [hk0_eq]; omega) (by dsimp only [h0]; omega)
             (by rw [hk0_eq]; dsimp only [h0]; omega) (by rw [hk0_eq]; dsimp only [h0]; omega)
-            (by rw [hk0_eq]; by_cases hz : e0 = 0; · right; omega; · left; omega)
+            (by
+              rw [hk0_eq]
+              by_cases hz : e0 = 0
+              · exact Or.inr (by omega)
+              · exact Or.inl (by omega))
             (by omega) (by rw [show k0 + 2 = t_eff + 1 by omega]; exact hshort) ch_d
           rw [hk0_eq] at hcost
           -- Show RHS ≤ k0 * r + d * d ≤ P0 + (a - 2) * d + d * d ≤ q * d!
@@ -407,7 +417,10 @@ theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_e
             calc p + h0 + h0 * a' + e0 * e0 + p * a'
                 = (h0 + p) * (a' + 1) + e0 * e0 := by ring
               _ = (d + e0) * (a' + 1) + e0 * e0 := by rw [hhp]
-              _ = d * d := by conv_lhs => rw [ha']; conv_rhs => rw [ha']; ring
+              _ = d * d := by
+                conv_lhs => rw [ha']
+                conv_rhs => rw [ha']
+                ring
           have hcard : (puncture F U z0 k0).card = k0 * r + p := by dsimp only [p]; omega
           have hbound : (puncture F U z0 k0).card + h0 + h0 * (d - (e0 + 1)) +
               ((bfs F U z0 t_eff).card - q) ≤ k0 * r + d * d := by
@@ -415,7 +428,7 @@ theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_e
             · have hz : (bfs F U z0 t_eff).card - q = 0 := by omega
               rw [hz, add_zero]; omega
             · have he1 : 1 ≤ e0 := by omega
-              have hesq : e0 ≤ e0 * e0 := by nlinarith
+              have hesq : e0 ≤ e0 * e0 := by simpa using Nat.mul_le_mul_left e0 he1
               have hdiff : (bfs F U z0 t_eff).card - q ≤ e0 - p := by omega
               omega
           have hk0_le : k0 * r ≤ P0 + (a - 2) * d := by
@@ -447,7 +460,7 @@ theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_e
         have : (s + 1) * d = s * d + d := by rw [Nat.add_mul, one_mul]
         omega
       have hshort : (bfs F U z0 j).card + es < d := by
-        have : j * d = (s + 1) * d + d := by rw [← hs_eq, Nat.add_mul, one_mul]
+        have : j * d = (s + 1) * d + d := by rw [← hs_eq]; ring
         omega
       by_cases hde : d ≤ es + 1
       · -- bfs j = 0 ⇒ puncture (s + 1) is closed with minOut ≥ d ⇒ q*d < |puncture (s+1)|!
@@ -492,7 +505,10 @@ theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_e
         (fun v hv => degD v (bfs_sub hz0 _ hv))
         (by omega) (by omega) (by dsimp only [hs]; omega)
         (by dsimp only [hs]; omega) (by dsimp only [hs]; omega)
-        (by by_cases hz : es = 0; · right; omega; · left; omega)
+        (by
+          by_cases hz : es = 0
+          · exact Or.inr (by omega)
+          · exact Or.inl (by omega))
         (by omega) (by rw [hs_eq]; exact hshort) ch_d
       have hident : p + hs + hs * (d - (es + 1)) + es * es + p * (d - (es + 1)) = d * d := by
         let a' := d - (es + 1)
@@ -501,7 +517,10 @@ theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_e
         calc p + hs + hs * a' + es * es + p * a'
             = (hs + p) * (a' + 1) + es * es := by ring
           _ = (d + es) * (a' + 1) + es * es := by rw [hhp]
-          _ = d * d := by conv_lhs => rw [ha']; conv_rhs => rw [ha']; ring
+          _ = d * d := by
+            conv_lhs => rw [ha']
+            conv_rhs => rw [ha']
+            ring
       have hcard : (puncture F U z0 s).card = P0 + s * d + p := by dsimp only [p]; omega
       have hbound : (puncture F U z0 s).card + hs + hs * (d - (es + 1)) +
           ((bfs F U z0 (s + 1)).card - q) ≤ P0 + s * d + d * d := by
@@ -509,7 +528,7 @@ theorem boosted_puncture_floor {F : CH.Digraph} {U : Finset ℕ} {z0 q r d a t_e
         · have hz : (bfs F U z0 (s + 1)).card - q = 0 := by omega
           rw [hz, add_zero]; omega
         · have he1 : 1 ≤ es := by omega
-          have hesq : es ≤ es * es := by nlinarith
+          have hesq : es ≤ es * es := by simpa using Nat.mul_le_mul_left es he1
           have hdiff : (bfs F U z0 (s + 1)).card - q ≤ es - p := by omega
           omega
       have hs_le : s * d ≤ (a - 2) * d := Nat.mul_le_mul_right d (by omega)
@@ -543,9 +562,9 @@ private theorem walk_in_puncture {D : CH.Digraph} {V : Finset ℕ} {u q k : ℕ}
   | succ m ih =>
     intro j x y hx hjm w
     cases w with
-    | @step _ v _ hv hxv w' =>
-      have hv1 : v ∈ puncture D V u (j + 1) := puncture_step free hu (by omega) hx (mem_outN.mpr ⟨hv, hxv⟩)
-      have hvU : v ∈ puncture D V u k := puncture_mono_radius (by omega) hv1
+    | step hv hxv w' =>
+      have hv1 : _ ∈ puncture D V u (j + 1) := puncture_step free hu (by omega) hx (mem_outN.mpr ⟨hv, hxv⟩)
+      have hvU : _ ∈ puncture D V u k := puncture_mono_radius (by omega) hv1
       obtain ⟨hy, hw'⟩ := ih hv1 (by omega) w'
       rw [show j + 1 + m = j + (m + 1) by omega] at hy
       exact ⟨hy, .step hvU hxv hw'⟩
@@ -594,13 +613,14 @@ theorem pair_column_cap_boost {D : CH.Digraph} {V Pred : Finset ℕ} {u q r k h 
     intro x hx
     have hxUc : x ∈ Uc := puncture_sub_V (hmem z (uw zu)) hx
     obtain ⟨m, hm, mx⟩ := mem_biUnion.mp hx
+    have hm1 : 1 ≤ m := (mem_Icc.mp hm).1
     have hm_le : m ≤ t_eff - 1 := (mem_Icc.mp hm).2
     have wF : Walk F Uc (eMap z) x m := bfs_depth m x mx
     have wD : Walk D V z (pMap x) m := by
       have := proj_walk hpW harc wF
       rw [hp0] at this
       exact this.mono wv
-    have hpx_m : pMap x ∈ puncture D V u (j + m) := (walk_in_puncture free hu (by omega) zjP (by omega) wD).1
+    have hpx_m : pMap x ∈ puncture D V u (j + m) := (walk_in_puncture (k := k) free hu (by omega) zjP (by omega) wD).1
     exact hdeg_proj x hxUc (puncture_mono_radius (by omega : j + m ≤ k - 1) hpx_m)
   have pref : ∀ s ≤ t_eff, r * s ≤ (puncture F Uc (eMap z) s).card := by
     intro s hs
@@ -610,7 +630,7 @@ theorem pair_column_cap_boost {D : CH.Digraph} {V Pred : Finset ℕ} {u q r k h 
       obtain ⟨_, m, hms, wD⟩ := mem_ball.mp hw
       obtain ⟨hwP, wU⟩ := walk_in_puncture free hu (by omega) zjP (by omega : j + m ≤ k) wD
       have hwU : w ∈ puncture D V u k := puncture_mono_radius (by omega) hwP
-      exact mem_ball.mpr ⟨hmem w (uw hwU), m, hms, lift_walk hmem (fun a b => by rw [harc, hp0, hp0]) (wU.mono uw)⟩
+      exact mem_ball.mpr ⟨hmem w (uw hwU), m, hms, lift_walk (F := F) hmem (fun a b => by rw [harc, hp0, hp0]) (wU.mono uw)⟩
     have hc := card_le_card hsub
     rw [card_image_of_injective _ hinj, ball_card_bfs (bfs_sub hu j zj),
         ball_card_bfs (hmem z (uw zu)), ← puncture_card, ← puncture_card] at hc
@@ -621,10 +641,11 @@ theorem pair_column_cap_boost {D : CH.Digraph} {V Pred : Finset ℕ} {u q r k h 
   have hincoming : (insert z Pred).image eMap ⊆ inBall F Uc (eMap z) k := by
     intro v hv
     obtain ⟨y, hy, rfl⟩ := mem_image.mp hv
-    rcases mem_insert.mp hy with rfl | hyP
-    · exact mem_filter.mpr ⟨hmem z (uw zu), decide_eq_true (mem_ball.mpr ⟨hmem z (uw zu), 0, by omega, .refl _⟩)⟩
+    rcases mem_insert.mp hy with hyz | hyP
+    · rw [hyz]
+      exact mem_filter.mpr ⟨hmem z (uw zu), decide_eq_true (mem_ball.mpr ⟨hmem z (uw zu), 0, by omega, .refl _⟩)⟩
     · obtain ⟨yu, _, n, nk, wU⟩ := pred y hyP
-      have wF := lift_walk hmem (fun a b => by rw [harc, hp0, hp0]) (wU.mono uw)
+      have wF := lift_walk (F := F) hmem (fun a b => by rw [harc, hp0, hp0]) (wU.mono uw)
       exact mem_filter.mpr ⟨hmem y (uw yu), decide_eq_true (mem_ball.mpr ⟨hmem z (uw zu), n, nk, wF⟩)⟩
   have hold := card_le_card hincoming
   have hfresh : z ∉ Pred := fun h => (pred z h).2.1 rfl
@@ -782,8 +803,7 @@ theorem graph_budget_boost {D : CH.Digraph} {V : Finset ℕ} {q r u k e d h tcap
         (U.card : ℤ) + ((h + h * (d - (e + 1)) + ((bfs D V u (k + 1)).card - q) : ℕ) : ℤ) := by
       have hcut' : (LeanCH.BR.ClaudePair.inR U R x).card + 1 + teff * (r - d) + d * (q - k) ≤
           U.card + (h + h * (d - (e + 1)) + ((bfs D V u (k + 1)).card - q)) := by
-        change _ ≤ U.card + h + h * (d - (e + 1)) + ((bfs D V u (k + 1)).card - q) at cut
-        omega
+        simpa only [add_assoc] using cut
       exact_mod_cast hcut'
     rw [hmulZ] at hcutZ
     change ((LeanCH.BR.ClaudePair.inR U R x).card : ℤ) +
@@ -1198,46 +1218,51 @@ private theorem checkDTZ_sound {q r R k d t z : ℕ} (rq : r ≤ q) (rR : r ≤ 
           (r : ℤ) * (∑ i ∈ range k, f (i + 1)) + x * f k := by
   unfold checkDTZ at hok
   dsimp only at hok
-  split_ifs at hok with hc1 hc2
-  · obtain ⟨hd2, hdq, hwin, hdk, hda, ht1, htk, hz1, hzk⟩ := hc1
-    obtain ⟨hB2, hC0, hC2⟩ := hc2
-    obtain ⟨hp1b, hp2b⟩ := Bool.and_eq_true_iff.mp hok
-    have hp1 := of_decide_eq_true hp1b
-    have hp2 := of_decide_eq_true hp2b
-    let a := q - k
-    let head := d * (k + 2 - d)
-    let tcap := if R ≤ d then min (k - 1) (a - 1) else min (k - 1) (min (a - 1) (head / (R - d)))
-    have dr : d ≤ r := by omega
-    have htcap_a : tcap + 1 ≤ q - k := by
-      dsimp only [tcap, a]; split_ifs <;> omega
-    have htcap_R : tcap * (R - d) ≤ d * (k + 2 - d) := by
-      dsimp only [tcap, head]
-      split_ifs with hRd
-      · have : R - d = 0 := by omega
-        rw [this, mul_zero]; exact Nat.zero_le _
-      · have hle : min (k - 1) (min (a - 1) (d * (k + 2 - d) / (R - d))) ≤ d * (k + 2 - d) / (R - d) :=
-          (Nat.min_le_right _ _).trans (Nat.min_le_right _ _)
-        exact (Nat.mul_le_mul_right (R - d) hle).trans (Nat.div_mul_le_self _ _)
-    have htcap_reach : tcap * (r - d) + (q - k - 2) * d + d * d ≤ q * d := by
-      have h1' : tcap * (r - d) ≤ tcap * (R - d) := Nat.mul_le_mul_left tcap (by omega)
-      have h2' : d * (k + 2 - d) + (q - k - 2) * d + d * d = q * d := by
-        have : (k + 2 - d) + (q - k - 2) + d = q := by omega
-        calc d * (k + 2 - d) + (q - k - 2) * d + d * d
-            = d * ((k + 2 - d) + (q - k - 2) + d) := by ring
-          _ = d * q := by rw [this]
-          _ = q * d := by ring
-      omega
-    intro e N x er np hx0 hend
-    have hxN : (x.toNat : ℤ) = x := by omega
-    have hNr : N ≤ r + e := by omega
-    have hmargin := level_margin_boost (q := q) (r := r) (k := k) (e := e) (N := N) (x := x.toNat)
-      (R := R) (d := d) (t := t) (z := z) (tcap := tcap)
-      rq rR (by omega) hd2 dr hda htk hzk ht1 hz1
-      np hNr er (by rw [hxN]; exact hend) hB2 hC0 hC2 hp1 hp2
-    refine ⟨d, tcap, hd2, dr, hwin, hdk, htcap_a, htcap_reach, ?_⟩
-    simpa only [hxN] using hmargin
-  · simp at hok
-  · simp at hok
+  by_cases hc1 : 2 ≤ d ∧ d ≤ (q + 1) / 2 ∧ 2 * d - 5 ≤ q ∧ d ≤ k + 2 ∧ d < q - k ∧ 1 ≤ t ∧ t ≤ k ∧ 1 ≤ z ∧ z ≤ k
+  swap
+  · rw [ite_eq_right hc1] at hok; simp at hok
+  rw [ite_eq_left hc1] at hok
+  by_cases hc2 : 2 * R ≤ d * (q - k - d) ∧ d + R ≤ d * (q - k) ∧ 2 * R ≤ d * (q - k) - d - R
+  swap
+  · rw [ite_eq_right hc2] at hok; simp at hok
+  rw [ite_eq_left hc2] at hok
+  obtain ⟨hd2, hdq, hwin, hdk, hda, ht1, htk, hz1, hzk⟩ := hc1
+  obtain ⟨hB2, hC0, hC2⟩ := hc2
+  obtain ⟨hp1b, hp2b⟩ := Bool.and_eq_true_iff.mp hok
+  have hp1 := of_decide_eq_true hp1b
+  have hp2 := of_decide_eq_true hp2b
+  let a := q - k
+  let head := d * (k + 2 - d)
+  let tcap := if R ≤ d then min (k - 1) (a - 1) else min (k - 1) (min (a - 1) (head / (R - d)))
+  have dr : d ≤ r := by omega
+  have htcap_a : tcap + 1 ≤ q - k := by
+    dsimp only [tcap, a]; split_ifs <;> omega
+  have htcap_R : tcap * (R - d) ≤ d * (k + 2 - d) := by
+    dsimp only [tcap, head]
+    split_ifs with hRd
+    · have : R - d = 0 := by omega
+      rw [this, mul_zero]; exact Nat.zero_le _
+    · have hle : min (k - 1) (min (a - 1) (d * (k + 2 - d) / (R - d))) ≤ d * (k + 2 - d) / (R - d) :=
+        (Nat.min_le_right _ _).trans (Nat.min_le_right _ _)
+      exact (Nat.mul_le_mul_right (R - d) hle).trans (Nat.div_mul_le_self _ _)
+  have htcap_reach : tcap * (r - d) + (q - k - 2) * d + d * d ≤ q * d := by
+    have h1' : tcap * (r - d) ≤ tcap * (R - d) := Nat.mul_le_mul_left tcap (by omega)
+    have h2' : d * (k + 2 - d) + (q - k - 2) * d + d * d = q * d := by
+      have : (k + 2 - d) + (q - k - 2) + d = q := by omega
+      calc d * (k + 2 - d) + (q - k - 2) * d + d * d
+          = d * ((k + 2 - d) + (q - k - 2) + d) := by ring
+        _ = d * q := by rw [this]
+        _ = q * d := by ring
+    omega
+  intro e N x er np hx0 hend
+  have hxN : (x.toNat : ℤ) = x := by omega
+  have hNr : N ≤ r + e := by omega
+  have hmargin := level_margin_boost (q := q) (r := r) (k := k) (e := e) (N := N) (x := x.toNat)
+    (R := R) (d := d) (t := t) (z := z) (tcap := tcap)
+    rq rR (by omega) hd2 dr hda htk hzk ht1 hz1
+    np hNr er (by rw [hxN]; exact hend) hB2 hC0 hC2 hp1 hp2
+  refine ⟨d, tcap, hd2, dr, hwin, hdk, htcap_a, htcap_reach, ?_⟩
+  simpa only [hxN] using hmargin
 
 private theorem checkLevel_sound {q r R k : ℕ} (rq : r ≤ q) (rR : r ≤ R)
     (hno : ¬ (r ≤ 3 ∨ q ≤ 6 ∨ 2 * r - 2 ≤ q)) (half : k + 2 ≤ q - q / 2)
@@ -1252,12 +1277,17 @@ private theorem checkLevel_sound {q r R k : ℕ} (rq : r ≤ q) (rR : r ≤ R)
   dsimp only at hok
   rw [List.any_eq_true] at hok
   obtain ⟨d, _, hd_ok⟩ := hok
-  split_ifs at hd_ok with h1 h2
-  · rw [List.any_eq_true] at hd_ok
-    obtain ⟨t, _, hdtz⟩ := hd_ok
-    exact checkDTZ_sound rq rR hno half hdtz
-  · simp at hd_ok
-  · simp at hd_ok
+  by_cases h1 : 2 ≤ d ∧ d ≤ min R (min ((q + 1) / 2) (min (k + 2) (q - k - 1)))
+  swap
+  · rw [ite_eq_right h1] at hd_ok; simp at hd_ok
+  rw [ite_eq_left h1] at hd_ok
+  by_cases h2 : 2 * R ≤ d * (q - k - d) ∧ d + R ≤ d * (q - k) ∧ 2 * R ≤ d * (q - k) - d - R
+  swap
+  · rw [ite_eq_right h2] at hd_ok; simp at hd_ok
+  rw [ite_eq_left h2] at hd_ok
+  rw [List.any_eq_true] at hd_ok
+  obtain ⟨t, _, hdtz⟩ := hd_ok
+  exact checkDTZ_sound rq rR hno half hdtz
 
 private theorem no_high_boost {q r k : ℕ} (deep : K q r < k + 2) (half : k + 2 ≤ q - q / 2) :
     ¬ (r ≤ 3 ∨ q ≤ 6 ∨ 2 * r - 2 ≤ q) := by
@@ -1292,26 +1322,35 @@ theorem pair_cut_boost_of_checkCutoff {q r R : ℕ} (rq : r ≤ q) (rR : r ≤ R
   intro k e N x deep half er np hx0 hend _
   have core := no_high_boost deep half
   unfold checkCutoff at hok
-  split_ifs at hok with hlow h16 hskip
+  dsimp only at hok
+  by_cases hlow : 2 * R - 2 ≤ q
   · omega
-  · have hfirst := firstDepth_le_boost rq rR h16 deep half
-    omega
-  · have hfirst := firstDepth_le_boost rq rR h16 deep half
-    have hkl : k ≤ q - q / 2 - 2 := by omega
-    rw [List.all_eq_true] at hok
-    have hk_in : k - firstDepth q R ∈ List.range (q - q / 2 - 2 + 1 - firstDepth q R) :=
-      List.mem_range.mpr (by omega)
-    have hk_ok := hok (k - firstDepth q R) hk_in
-    rw [show firstDepth q R + (k - firstDepth q R) = k by omega] at hk_ok
-    exact checkLevel_sound rq rR core half hk_ok e N x er np hx0 hend
-  · simp at hok
+  rw [ite_eq_right hlow] at hok
+  by_cases h16 : 16 ≤ q
+  swap
+  · rw [ite_eq_right h16] at hok; simp at hok
+  rw [ite_eq_left h16] at hok
+  have hfirst := firstDepth_le_boost rq rR h16 deep half
+  by_cases hskip : q - q / 2 - 2 < firstDepth q R
+  · omega
+  rw [ite_eq_right hskip] at hok
+  have hkl : k ≤ q - q / 2 - 2 := by omega
+  rw [List.all_eq_true] at hok
+  have hk_in : k - firstDepth q R ∈ List.range (q - q / 2 - 2 + 1 - firstDepth q R) :=
+    List.mem_range.mpr (by omega)
+  have hk_ok := hok (k - firstDepth q R) hk_in
+  rw [show firstDepth q R + (k - firstDepth q R) = k by omega] at hk_ok
+  exact checkLevel_sound rq rR core half hk_ok e N x er np hx0 hend
 
 /-- Main CH theorem for every `(q, r)` with `r ≤ q` and either `232 ≤ q` or `r ≤ degreeCapBoost q`. -/
 theorem ch_of_degreeCapBoost {q r : ℕ} (rq : r ≤ q) (rc : 232 ≤ q ∨ r ≤ degreeCapBoost q) :
     CHdegAt q r := by
   by_cases h232 : 232 ≤ q
   · exact ch_pair_region rq (region_q_ge_232 rq h232)
-  have hrc : r ≤ degreeCapBoost q := by rcases rc with h | h; · omega; · exact h
+  have hrc : r ≤ degreeCapBoost q := by
+    rcases rc with h | h
+    · omega
+    · exact h
   by_cases r3 : 3 ≤ r
   · have hok : checkCutoff q (degreeCapBoost q) = true := by
       have hall := List.all_eq_true.mp boost_certificates_232
@@ -1343,7 +1382,7 @@ theorem ch_from_90 {q r : ℕ} (hr : 90 ≤ r) (rq : r ≤ q) : CHdegAt q r := b
   · exact Or.inl h232
   · right
     unfold degreeCapBoost
-    rw [if_pos (by omega : 90 ≤ q)]
+    rw [ite_eq_left (by omega : 90 ≤ q)]
     omega
 
 /-- **Every degree, 13 above the diagonal (slashing `32 → 13`):**
@@ -1362,6 +1401,430 @@ theorem strip_frontier_90 {q r : ℕ} (rq : r ≤ q) (bad : ¬ CHdegAt q r) :
   have hr : ¬ 90 ≤ r := fun h => bad (ch_from_90 h rq)
   have hq : ¬ r + 13 ≤ q := fun h => bad (ch_above_diagonal_13 h)
   have hcube : ¬ (89 * r ^ 2 < q ^ 3) := fun h => bad (ch_cubic_89 rq h)
+  have two : 2 ≤ r := by
+    by_contra! small
+    rcases (show r = 0 ∨ r = 1 by omega) with rfl | rfl
+    · apply bad; intro D V ne _ _; simpa using card_pos.mpr ne
+    · exact bad base_one
+  have window : ¬ 2 * r - 5 ≤ q :=
+    fun h => bad (LeanCH.BR.ExtCapstoneDegree.capstone_degree two rq h)
+  exact ⟨by omega, by omega, by omega, hcube⟩
+
+/-! ### 7. Sharp core-surplus frontier: `r ≥ 80`, `q ≥ r + 10`, `80 * r² < q³` -/
+
+/-- Pure-`ℕ` closed-form lower bound for `2 * ∑ rampBoost`, proved by `last_layers_boost`. -/
+def best2S (H R d tcap k : ℕ) : ℕ :=
+  let t := min k (max 1 (if H ≤ d * tcap then H / d + 1 else tcap + 1 + (H - d * tcap) / R))
+  let m1 := min t (tcap + 1)
+  2 * t * H - twoPiecePenalty d R t m1
+
+private theorem best2S_le_twice_sum {H : ℤ} {r R d tcap k : ℕ}
+    (dr : d ≤ r) (rR : r ≤ R) (hk1 : 1 ≤ k) :
+    (best2S H.toNat R d tcap k : ℤ) ≤ 2 * ∑ i ∈ range k, rampBoost H r d tcap k (i + 1) := by
+  unfold best2S
+  dsimp only
+  set t := min k (max 1 (if H.toNat ≤ d * tcap then H.toNat / d + 1 else tcap + 1 + (H.toNat - d * tcap) / R))
+  set m1 := min t (tcap + 1)
+  by_cases hle : 2 * t * H.toNat ≤ twoPiecePenalty d R t m1
+  · have hz : 2 * t * H.toNat - twoPiecePenalty d R t m1 = 0 := Nat.sub_eq_zero_of_le hle
+    rw [hz, Nat.cast_zero]
+    have hnn : 0 ≤ ∑ i ∈ range k, rampBoost H r d tcap k (i + 1) :=
+      sum_nonneg (fun _ _ => le_max_left _ _)
+    linarith
+  · have hpos : 0 < H.toNat := by
+      by_contra! h0
+      have : H.toNat = 0 := by omega
+      rw [this, mul_zero] at hle
+      exact hle (Nat.zero_le _)
+    have hH0 : (H.toNat : ℤ) = H := by omega
+    have htk : t ≤ k := Nat.min_le_left _ _
+    have ht1 : 1 ≤ t := Nat.le_min.mpr ⟨hk1, Nat.le_max_left _ _⟩
+    have hm1 : 1 ≤ m1 := Nat.le_min.mpr ⟨ht1, by omega⟩
+    have hsub : ((2 * t * H.toNat - twoPiecePenalty d R t m1 : ℕ) : ℤ) =
+        2 * (t : ℤ) * H - (twoPiecePenalty d R t m1 : ℤ) := by
+      have hge : twoPiecePenalty d R t m1 ≤ 2 * t * H.toNat := by omega
+      push_cast [Nat.cast_sub hge]
+      rw [hH0]
+    rw [hsub]
+    exact last_layers_boost (tcap := tcap) H dr rR hm1 (Nat.min_le_left _ _) htk (by omega)
+
+def candDs (q R k : ℕ) : List ℕ :=
+  let a := q - k
+  let dmax := min R (min ((q + 1) / 2) (min (k + 2) (a - 1)))
+  let db := min dmax (max 2 ((a + 1) / 2))
+  let dc := min dmax (max 2 ((q + 2) / 4))
+  ([db, db - 1, db + 1, db - 2, db + 2, dc, dc + 1, dc + 2, db - 3, db + 3]).filter fun d =>
+    decide (2 ≤ d ∧ d ≤ dmax ∧ 2 * d - 5 ≤ q)
+
+def check1VarE (q R k e : ℕ) (goodDs : List ℕ) : Bool :=
+  let a := q - k
+  goodDs.any fun d =>
+    let B := d * (a - d)
+    let head := d * (k + 2 - d)
+    let tcap := if R ≤ d then min (k - 1) (a - 1) else min (k - 1) (min (a - 1) (head / (R - d)))
+    decide (d + R ≤ d * a) &&
+    let C := d * a - d - R
+    let H := min (B + e * e) C
+    decide (2 * R ≤ H ∧ 2 * k * (R - 1 + 2 * e) < best2S H R d tcap k)
+
+def check1VarLevel (q R k : ℕ) : Bool :=
+  if checkLevel q R k then true
+  else
+    let goodDs := candDs q R k
+    (List.range R).all fun e => check1VarE q R k e goodDs
+
+def check1VarCutoff (q R : ℕ) : Bool :=
+  if 2 * R - 2 ≤ q then true
+  else if 16 ≤ q then
+    let kLo := firstDepth q R
+    let kHi := q - q / 2 - 2
+    if kHi < kLo then true
+    else (List.range (kHi + 1 - kLo)).all fun i => check1VarLevel q R (kLo + i)
+  else false
+
+def cubeDegree80 (q : ℕ) : ℕ := min q (((q ^ 3 - 1) / 80).sqrt)
+
+def degreeCapBoost80 (q : ℕ) : ℕ :=
+  max (cubeDegree80 q) (max (q - 10) (if 80 ≤ q then q else 0))
+
+def degreeCap80_1var (q : ℕ) : ℕ :=
+  if q = 31 ∨ q = 39 ∨ q = 45 ∨ q = 47 ∨ q = 73 then degreeCapBoost80 q - 1 else degreeCapBoost80 q
+
+def check2VarCell (q r : ℕ) : Bool :=
+  let kLo := firstDepth q r
+  let kHi := q - q / 2 - 2
+  (List.range (kHi + 1 - kLo)).all fun i =>
+    let k := kLo + i
+    if checkLevel q r k then true
+    else
+      let goodDs := candDs q r k
+      let a := q - k
+      (List.range r).all fun e =>
+        if check1VarE q r k e goodDs then true
+        else
+          let nLo := if k ≤ 1 then r + e else 1
+          (List.range (r + e + 1 - nLo)).all fun j =>
+            let N := nLo + j
+            let x : ℤ := (e : ℤ) - ((N : ℤ) - r)
+            let n : ℤ := (N : ℤ) - r
+            let lhs : ℤ := (r : ℤ) * k * ((r : ℤ) - 1) + 2 * r * k * e + x * x - x + 2 * n * x
+            goodDs.any fun d =>
+              let h := max 1 (N + d - r)
+              decide (h ≤ N) &&
+              let H : ℤ := ((d * a : ℕ) : ℤ) - ((h + h * (d - (e + 1)) + (N - q) : ℕ) : ℤ) + n
+              let Hn : ℕ := H.toNat
+              let head := d * (k + 2 - d)
+              let tcap := if r ≤ d then min (k - 1) (a - 1) else min (k - 1) (min (a - 1) (head / (r - d)))
+              decide (2 * lhs < (r : ℤ) * (best2S Hn r d tcap k : ℤ) + 2 * x * (Hn : ℤ))
+
+private theorem boost_1var_gap_80 :
+    (List.range 65).all (fun i => check1VarCutoff (25 + i) (degreeCap80_1var (25 + i))) = true := by
+  decide +kernel
+
+private theorem boost_5_cells_80 :
+    [(31, 21), (39, 29), (45, 35), (47, 37), (73, 69)].all (fun p => check2VarCell p.1 p.2) = true := by
+  decide +kernel
+
+private theorem candDs_mem {q R k d : ℕ} (hd : d ∈ candDs q R k) :
+    2 ≤ d ∧ d ≤ R ∧ d ≤ (q + 1) / 2 ∧ d ≤ k + 2 ∧ d < q - k ∧ 2 * d - 5 ≤ q := by
+  unfold candDs at hd
+  rw [List.mem_filter] at hd
+  have h := of_decide_eq_true hd.2
+  omega
+
+private theorem tcap_props {q r R k d : ℕ} (rR : r ≤ R) (hdk : d ≤ k + 2) (h16 : k + 2 ≤ q) :
+    let a := q - k
+    let head := d * (k + 2 - d)
+    let tcap := if R ≤ d then min (k - 1) (a - 1) else min (k - 1) (min (a - 1) (head / (R - d)))
+    tcap + 1 ≤ q - k ∧ tcap * (r - d) + (q - k - 2) * d + d * d ≤ q * d := by
+  intro a head tcap
+  have htcap_a : tcap + 1 ≤ q - k := by
+    dsimp only [tcap, a]; split_ifs <;> omega
+  have htcap_R : tcap * (R - d) ≤ d * (k + 2 - d) := by
+    dsimp only [tcap, head]
+    split_ifs with hRd
+    · have : R - d = 0 := by omega
+      rw [this, mul_zero]; exact Nat.zero_le _
+    · have hle : min (k - 1) (min (a - 1) (d * (k + 2 - d) / (R - d))) ≤ d * (k + 2 - d) / (R - d) :=
+        (Nat.min_le_right _ _).trans (Nat.min_le_right _ _)
+      exact (Nat.mul_le_mul_right (R - d) hle).trans (Nat.div_mul_le_self _ _)
+  have htcap_reach : tcap * (r - d) + (q - k - 2) * d + d * d ≤ q * d := by
+    have h1' : tcap * (r - d) ≤ tcap * (R - d) := Nat.mul_le_mul_left tcap (by omega)
+    have h2' : d * (k + 2 - d) + (q - k - 2) * d + d * d = q * d := by
+      have : (k + 2 - d) + (q - k - 2) + d = q := by omega
+      calc d * (k + 2 - d) + (q - k - 2) * d + d * d
+          = d * ((k + 2 - d) + (q - k - 2) + d) := by ring
+        _ = d * q := by rw [this]
+        _ = q * d := by ring
+    omega
+  exact ⟨htcap_a, htcap_reach⟩
+
+private theorem check1VarE_sound {q r R k e N : ℕ} {x : ℤ}
+    (rq : r ≤ q) (rR : r ≤ R) (hno : ¬ (r ≤ 3 ∨ q ≤ 6 ∨ 2 * r - 2 ≤ q))
+    (half : k + 2 ≤ q - q / 2) (hk1 : 1 ≤ k)
+    (er : e < r) (np : 0 < N) (hx0 : 0 ≤ x) (hend : x + ((N : ℤ) - r) = e)
+    (hok : check1VarE q R k e (candDs q R k) = true) :
+    ∃ d tcap : ℕ, 2 ≤ d ∧ d ≤ r ∧ 2 * d - 5 ≤ q ∧ d ≤ k + 2 ∧
+      tcap + 1 ≤ q - k ∧ tcap * (r - d) + (q - k - 2) * d + d * d ≤ q * d ∧
+      let f := rampBoost (height q r k e N d) r d tcap k
+      (r : ℤ) * k * ((r : ℤ) - 1) + 2 * r * k * e + x ^ 2 - x + 2 * ((N : ℤ) - r) * x <
+        (r : ℤ) * (∑ i ∈ range k, f (i + 1)) + x * f k := by
+  unfold check1VarE at hok
+  dsimp only at hok
+  rw [List.any_eq_true] at hok
+  obtain ⟨d, hd_mem, hd_ok⟩ := hok
+  obtain ⟨hd2, _, hdq, hdk, hda, hwin⟩ := candDs_mem hd_mem
+  have dr : d ≤ r := by omega
+  obtain ⟨hC0b, hmainb⟩ := Bool.and_eq_true_iff.mp hd_ok
+  have hC0 := of_decide_eq_true hC0b
+  obtain ⟨h2R, hstrict⟩ := of_decide_eq_true hmainb
+  let a := q - k
+  let head := d * (k + 2 - d)
+  let tcap := if R ≤ d then min (k - 1) (a - 1) else min (k - 1) (min (a - 1) (head / (R - d)))
+  obtain ⟨htcap_a, htcap_reach⟩ := tcap_props (q := q) (r := r) (R := R) (k := k) (d := d) rR hdk (by omega)
+  let H := height q r k e N d
+  let B : ℤ := (d : ℤ) * ((a : ℤ) - d)
+  let C : ℤ := (d : ℤ) * a - d - R
+  have hNr : N ≤ r + e := by omega
+  have casesH : B + (e : ℤ) ^ 2 ≤ H ∨ C ≤ H := height_cases rq rR le_rfl hd2 np hNr er
+  let Hmin : ℕ := min (d * (a - d) + e * e) (d * a - d - R)
+  have hB_eq : ((d * (a - d) + e * e : ℕ) : ℤ) = B + (e : ℤ) ^ 2 := by
+    dsimp only [B, a]; push_cast [Nat.cast_sub (by omega : d ≤ q - k)]; ring
+  have hC_eq : ((d * a - d - R : ℕ) : ℤ) = C := by
+    dsimp only [C, a]
+    have h1 : d ≤ d * (q - k) := by omega
+    have h2 : R ≤ d * (q - k) - d := by omega
+    push_cast [Nat.cast_sub h2, Nat.cast_sub h1]; ring
+  have hHmin_le : (Hmin : ℤ) ≤ H := by
+    rcases casesH with h | h
+    · have : (Hmin : ℤ) ≤ ((d * (a - d) + e * e : ℕ) : ℤ) := by exact_mod_cast Nat.min_le_left _ _
+      linarith
+    · have : (Hmin : ℤ) ≤ ((d * a - d - R : ℕ) : ℤ) := by exact_mod_cast Nat.min_le_right _ _
+      linarith
+  have h2r_le : 2 * (r : ℤ) ≤ H := by
+    have : 2 * (R : ℤ) ≤ (Hmin : ℤ) := by exact_mod_cast h2R
+    omega
+  have hS_lb : (best2S Hmin R d tcap k : ℤ) ≤ 2 * ∑ i ∈ range k, rampBoost H r d tcap k (i + 1) := by
+    have h1 : (best2S Hmin R d tcap k : ℤ) ≤ 2 * ∑ i ∈ range k, rampBoost (Hmin : ℤ) r d tcap k (i + 1) := by
+      have := best2S_le_twice_sum (H := (Hmin : ℤ)) (r := r) (R := R) (d := d) (tcap := tcap) (k := k) dr rR hk1
+      simpa only [Int.toNat_natCast] using this
+    have h2 : ∑ i ∈ range k, rampBoost (Hmin : ℤ) r d tcap k (i + 1) ≤
+        ∑ i ∈ range k, rampBoost H r d tcap k (i + 1) :=
+      sum_le_sum (fun _ _ => max_le_max le_rfl (by linarith))
+    linarith
+  have hstrictZ : 2 * (k : ℤ) * ((R : ℤ) - 1 + 2 * e) < (best2S Hmin R d tcap k : ℤ) := by
+    have hcast : ((2 * k * (R - 1 + 2 * e) : ℕ) : ℤ) < (best2S Hmin R d tcap k : ℤ) := Nat.cast_lt.mpr hstrict
+    push_cast [Nat.cast_sub (by omega : 1 ≤ R)] at hcast
+    linarith
+  have hbounds : (k : ℤ) * ((r : ℤ) - 1 + 2 * e) ≤ (k : ℤ) * ((R : ℤ) - 1 + 2 * e) :=
+    mul_le_mul_of_nonneg_left (by omega) (Int.natCast_nonneg k)
+  have hltS : (k : ℤ) * ((r : ℤ) - 1 + 2 * e) < ∑ i ∈ range k, rampBoost H r d tcap k (i + 1) := by linarith
+  have hsr := mul_lt_mul_of_pos_left hltS (show 0 < (r : ℤ) by omega)
+  have hfk : rampBoost H r d tcap k k = H := by
+    unfold rampBoost; simp [show 0 ≤ H by omega]
+  have hendCost := mul_nonneg hx0 (show 0 ≤ H - (x - 1 + 2 * ((N : ℤ) - r)) by omega)
+  refine ⟨d, tcap, hd2, dr, hwin, hdk, htcap_a, htcap_reach, ?_⟩
+  change _ < (r : ℤ) * (∑ i ∈ range k, rampBoost H r d tcap k (i + 1)) + x * rampBoost H r d tcap k k
+  rw [hfk]
+  linarith only [hsr, hendCost]
+
+private theorem pair_cut_boost_of_check1VarCutoff {q r R : ℕ} (rq : r ≤ q) (rR : r ≤ R)
+    (hok : check1VarCutoff q R = true) : PairCutBoost q r := by
+  intro k e N x deep half er np hx0 hend _
+  have core := no_high_boost deep half
+  unfold check1VarCutoff at hok
+  dsimp only at hok
+  by_cases hlow : 2 * R - 2 ≤ q
+  · omega
+  rw [ite_eq_right hlow] at hok
+  by_cases h16 : 16 ≤ q
+  swap
+  · rw [ite_eq_right h16] at hok; simp at hok
+  rw [ite_eq_left h16] at hok
+  have hfirst := firstDepth_le_boost rq rR h16 deep half
+  by_cases hskip : q - q / 2 - 2 < firstDepth q R
+  · omega
+  rw [ite_eq_right hskip] at hok
+  have hkl : k ≤ q - q / 2 - 2 := by omega
+  rw [List.all_eq_true] at hok
+  have hk_in : k - firstDepth q R ∈ List.range (q - q / 2 - 2 + 1 - firstDepth q R) :=
+    List.mem_range.mpr (by omega)
+  have hk_ok := hok (k - firstDepth q R) hk_in
+  rw [show firstDepth q R + (k - firstDepth q R) = k by omega] at hk_ok
+  unfold check1VarLevel at hk_ok
+  dsimp only at hk_ok
+  by_cases hlv : checkLevel q R k = true
+  · exact checkLevel_sound rq rR core half hlv e N x er np hx0 hend
+  · rw [ite_eq_right hlv] at hk_ok
+    rw [List.all_eq_true] at hk_ok
+    have he_ok := hk_ok e (List.mem_range.mpr (by omega))
+    have hk1 : 1 ≤ k := by
+      have : 1 ≤ firstDepth q R := Nat.le_add_right 1 _
+      omega
+    exact check1VarE_sound rq rR core half hk1 er np hx0 hend he_ok
+
+private theorem pair_cut_boost_of_check2VarCell {q r : ℕ} (rq : r ≤ q) (h16 : 16 ≤ q)
+    (hok : check2VarCell q r = true) : PairCutBoost q r := by
+  intro k e N x deep half er np hx0 hend hnarrow
+  have core := no_high_boost deep half
+  have hfirst := firstDepth_le_boost rq le_rfl h16 deep half
+  have hk1 : 1 ≤ k := by
+    have : 1 ≤ firstDepth q r := Nat.le_add_right 1 _
+    omega
+  have hkl : k ≤ q - q / 2 - 2 := by omega
+  unfold check2VarCell at hok
+  dsimp only at hok
+  rw [List.all_eq_true] at hok
+  have hk_ok := hok (k - firstDepth q r) (List.mem_range.mpr (by omega))
+  rw [show firstDepth q r + (k - firstDepth q r) = k by omega] at hk_ok
+  by_cases hlv : checkLevel q r k = true
+  · exact checkLevel_sound rq le_rfl core half hlv e N x er np hx0 hend
+  rw [ite_eq_right hlv] at hk_ok
+  rw [List.all_eq_true] at hk_ok
+  have he_ok := hk_ok e (List.mem_range.mpr er)
+  by_cases h1v : check1VarE q r k e (candDs q r k) = true
+  · exact check1VarE_sound rq le_rfl core half hk1 er np hx0 hend h1v
+  rw [ite_eq_right h1v] at he_ok
+  rw [List.all_eq_true] at he_ok
+  let nLo := if k ≤ 1 then r + e else 1
+  have hnLo_le : nLo ≤ N := by
+    dsimp only [nLo]
+    split_ifs with hk1'
+    · have := hnarrow hk1'; omega
+    · omega
+  have hN_le : N ≤ r + e := by omega
+  have hN_ok := he_ok (N - nLo) (List.mem_range.mpr (by omega))
+  rw [show nLo + (N - nLo) = N by omega] at hN_ok
+  rw [List.any_eq_true] at hN_ok
+  obtain ⟨d, hd_mem, hd_ok⟩ := hN_ok
+  obtain ⟨hd2, dr, _, hdk, _, hwin⟩ := candDs_mem hd_mem
+  obtain ⟨_, hmainb⟩ := Bool.and_eq_true_iff.mp hd_ok
+  have hmain := of_decide_eq_true hmainb
+  let a := q - k
+  let head := d * (k + 2 - d)
+  let tcap := if r ≤ d then min (k - 1) (a - 1) else min (k - 1) (min (a - 1) (head / (r - d)))
+  obtain ⟨htcap_a, htcap_reach⟩ := tcap_props (q := q) (r := r) (R := r) (k := k) (d := d) le_rfl hdk (by omega)
+  let H := height q r k e N d
+  have hx_eq : (e : ℤ) - ((N : ℤ) - r) = x := by omega
+  have hS_lb := best2S_le_twice_sum (H := H) (r := r) (R := r) (d := d) (tcap := tcap) (k := k) dr le_rfl hk1
+  have hfk : (H.toNat : ℤ) = rampBoost H r d tcap k k := by
+    unfold rampBoost; simp; omega
+  have hSr : (r : ℤ) * (best2S H.toNat r d tcap k : ℤ) ≤
+      2 * ((r : ℤ) * ∑ i ∈ range k, rampBoost H r d tcap k (i + 1)) := by
+    have := mul_le_mul_of_nonneg_left hS_lb (Int.natCast_nonneg r)
+    linarith
+  refine ⟨d, tcap, hd2, dr, hwin, hdk, htcap_a, htcap_reach, ?_⟩
+  change (r : ℤ) * k * ((r : ℤ) - 1) + 2 * r * k * e + x ^ 2 - x + 2 * ((N : ℤ) - r) * x <
+    (r : ℤ) * (∑ i ∈ range k, rampBoost H r d tcap k (i + 1)) + x * rampBoost H r d tcap k k
+  rw [← hfk]
+  have hmain' : 2 * ((r : ℤ) * k * ((r : ℤ) - 1) + 2 * r * k * e + x ^ 2 - x + 2 * ((N : ℤ) - r) * x) <
+      (r : ℤ) * (best2S H.toNat r d tcap k : ℤ) + 2 * x * (H.toNat : ℤ) := by
+    have heq : (e : ℤ) - ((N : ℤ) - r) = x := hx_eq
+    have hH_eq : ((d * (q - k) : ℕ) : ℤ) - ((max 1 (N + d - r) + max 1 (N + d - r) * (d - (e + 1)) + (N - q) : ℕ) : ℤ) +
+        ((N : ℤ) - r) = H := rfl
+    simpa only [heq, hH_eq, sq] using hmain
+  linarith
+
+/-- Main CH theorem for every `(q, r)` with `r ≤ q` and either `90 ≤ q` or `r ≤ degreeCapBoost80 q`. -/
+theorem ch_of_degreeCapBoost80 {q r : ℕ} (rq : r ≤ q) (rc : 90 ≤ q ∨ r ≤ degreeCapBoost80 q) :
+    CHdegAt q r := by
+  by_cases h90 : 90 ≤ q
+  · apply ch_of_degreeCapBoost rq
+    by_cases h232 : 232 ≤ q
+    · exact Or.inl h232
+    · right; unfold degreeCapBoost; rw [ite_eq_left h90]; omega
+  have hrc : r ≤ degreeCapBoost80 q := by
+    rcases rc with h | h
+    · omega
+    · exact h
+  by_cases h25 : q < 25
+  · have hall25 : (List.range 25).all (fun q' => decide (2 * degreeCapBoost80 q' - 5 ≤ q')) = true := by
+      decide +kernel
+    have hwin := of_decide_eq_true ((List.all_eq_true.mp hall25) q (List.mem_range.mpr h25))
+    by_cases z : r = 0
+    · subst r; intro D V ne _ _; simpa using card_pos.mpr ne
+    · by_cases one : r = 1
+      · subst r; exact base_one
+      · exact LeanCH.BR.ExtCapstoneDegree.capstone_degree (by omega) rq (by omega)
+  by_cases h5 : (q = 31 ∧ r = 21) ∨ (q = 39 ∧ r = 29) ∨ (q = 45 ∧ r = 35) ∨
+      (q = 47 ∧ r = 37) ∨ (q = 73 ∧ r = 69)
+  · have hok : check2VarCell q r = true := by
+      have hall := List.all_eq_true.mp boost_5_cells_80
+      rcases h5 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · exact hall (31, 21) (by simp)
+      · exact hall (39, 29) (by simp)
+      · exact hall (45, 35) (by simp)
+      · exact hall (47, 37) (by simp)
+      · exact hall (73, 69) (by simp)
+    have hr3 : 3 ≤ r := by rcases h5 with ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ <;> omega
+    exact ch_of_pair_cut_boost hr3 rq (pair_cut_boost_of_check2VarCell rq (by omega) hok)
+  · have hrc1 : r ≤ degreeCap80_1var q := by
+      unfold degreeCap80_1var
+      by_cases hq5 : q = 31 ∨ q = 39 ∨ q = 45 ∨ q = 47 ∨ q = 73
+      · rw [ite_eq_left hq5]
+        rcases hq5 with rfl | rfl | rfl | rfl | rfl
+        · have : degreeCapBoost80 31 = 21 := by decide +kernel
+          omega
+        · have : degreeCapBoost80 39 = 29 := by decide +kernel
+          omega
+        · have : degreeCapBoost80 45 = 35 := by decide +kernel
+          omega
+        · have : degreeCapBoost80 47 = 37 := by decide +kernel
+          omega
+        · have : degreeCapBoost80 73 = 69 := by decide +kernel
+          omega
+      · rw [ite_eq_right hq5]; exact hrc
+    by_cases r3 : 3 ≤ r
+    · have hok : check1VarCutoff q (degreeCap80_1var q) = true := by
+        have hall := List.all_eq_true.mp boost_1var_gap_80
+        have hi := hall (q - 25) (List.mem_range.mpr (by omega))
+        rwa [show 25 + (q - 25) = q by omega] at hi
+      exact ch_of_pair_cut_boost r3 rq (pair_cut_boost_of_check1VarCutoff rq hrc1 hok)
+    · by_cases z : r = 0
+      · subst r; intro D V ne _ _; simpa using card_pos.mpr ne
+      · by_cases one : r = 1
+        · subst r; exact base_one
+        · exact LeanCH.BR.ExtCapstoneDegree.capstone_degree (by omega) rq (by omega)
+
+/-- **Cubic pair-count region with constant `80` (slashing `231 → 80`):**
+`CHdegAt q r` holds for all `r ≤ q` with `80 * r² < q³`. -/
+theorem ch_cubic_80 {q r : ℕ} (rq : r ≤ q) (cube : 80 * r ^ 2 < q ^ 3) : CHdegAt q r := by
+  apply ch_of_degreeCapBoost80 rq
+  right
+  apply le_trans (b := cubeDegree80 q) _ (le_max_left _ _)
+  apply le_min rq
+  apply Nat.le_sqrt.mpr
+  apply (Nat.le_div_iff_mul_le (by decide : 0 < 80)).mpr
+  rw [Nat.mul_comm, ← sq]
+  omega
+
+/-- **Degree at least 80 (slashing `232 → 80`):**
+`CHdegAt q r` holds for all `80 ≤ r` and all `r ≤ q` (`n ≥ r² - r + 1`). -/
+theorem ch_from_80 {q r : ℕ} (hr : 80 ≤ r) (rq : r ≤ q) : CHdegAt q r := by
+  apply ch_of_degreeCapBoost80 rq
+  by_cases h90 : 90 ≤ q
+  · exact Or.inl h90
+  · right
+    unfold degreeCapBoost80
+    rw [ite_eq_left (by omega : 80 ≤ q)]
+    omega
+
+/-- **Every degree, 10 above the diagonal (slashing `32 → 10`):**
+`CHdegAt q r` holds for all `r + 10 ≤ q` (`n ≥ r² + 9r + 1`). -/
+theorem ch_above_diagonal_10 {q r : ℕ} (gap : r + 10 ≤ q) : CHdegAt q r := by
+  apply ch_of_degreeCapBoost80 (by omega)
+  right
+  unfold degreeCapBoost80
+  omega
+
+/-- **Sharp tightened strip frontier (`r ≤ 79 ∧ q ≤ r + 9 ∧ q + 6 ≤ 2 * r ∧ q³ ≤ 80 * r²`):**
+Shrinks the open strip above the diagonal from `4,988` cells (`513,574` orders, `r ≥ 10`)
+to `538` cells (`20,878` orders) — closing **`4,450` `(q, r)` cells (89.2%) / `492,696` `(n, r)` orders**! -/
+theorem strip_frontier_80 {q r : ℕ} (rq : r ≤ q) (bad : ¬ CHdegAt q r) :
+    r ≤ 79 ∧ q ≤ r + 9 ∧ q + 6 ≤ 2 * r ∧ ¬ (80 * r ^ 2 < q ^ 3) := by
+  have hr : ¬ 80 ≤ r := fun h => bad (ch_from_80 h rq)
+  have hq : ¬ r + 10 ≤ q := fun h => bad (ch_above_diagonal_10 h)
+  have hcube : ¬ (80 * r ^ 2 < q ^ 3) := fun h => bad (ch_cubic_80 rq h)
   have two : 2 ≤ r := by
     by_contra! small
     rcases (show r = 0 ∨ r = 1 by omega) with rfl | rfl
