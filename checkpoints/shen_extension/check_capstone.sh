@@ -3441,6 +3441,19 @@ compile "checkpoints/triangle_arbitrary_20261202/deletion/PrimeColumns.lean"
 compile "checkpoints/triangle_arbitrary_20261202/deletion/ColumnBalance.lean"
 compile "checkpoints/triangle_arbitrary_20261202/StrongFrontier.lean"
 
+# Plan A strip kernel (graded ball laws, ABCZ harmonic potential, blow-up transfer)
+# and core-surplus boosted pair-count frontier (r >= 80, q >= r + 10, 80 r^2 < q^3).
+lake build LeanCH.BR.BRq3Base LeanCH.BR.BRWideFirstFunnel
+kernel_files=(
+  checkpoints/kernel_20261201/kn_GradedKernelBase.lean
+  checkpoints/kernel_20261201/PublicGradedKernel.lean
+  checkpoints/kernel_20261201/kn_PairBoost.lean
+  checkpoints/kernel_20261201/PublicPairBoost.lean
+)
+for src in "${kernel_files[@]}"; do
+  compile "$src"
+done
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 
