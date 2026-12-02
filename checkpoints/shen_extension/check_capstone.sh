@@ -3434,6 +3434,13 @@ compile "checkpoints/triangle_arbitrary_20261202/Frontier.lean"
 compile "checkpoints/triangle_arbitrary_20261202/payment/FourSupport.lean"
 compile "checkpoints/compromise_eighteen_20261202/et_Order53.lean"
 
+compile "checkpoints/triangle_arbitrary_20261202/payment/SquareInduction.lean"
+compile "checkpoints/triangle_arbitrary_20261202/deletion/SquareObstruction.lean"
+compile "checkpoints/triangle_arbitrary_20261202/deletion/PrimeSupport.lean"
+compile "checkpoints/triangle_arbitrary_20261202/deletion/PrimeColumns.lean"
+compile "checkpoints/triangle_arbitrary_20261202/deletion/ColumnBalance.lean"
+compile "checkpoints/triangle_arbitrary_20261202/StrongFrontier.lean"
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 

@@ -18,15 +18,18 @@ private theorem no_back : ∀ (t : Port) (i : Fin 4), double t=true → role t i
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {A : V → V → Prop} [DecidableRel A]
 
-/-- Four marked roots on an induced directed cycle cannot dominate an
-out-regular triangle-free graph at the critical order while balancing every
-column and attaining the tight indegree floor. -/
-theorem exclude_balanced_square {d : ℕ} (pos : 0<d) (order : Fintype.card V=3*d)
+/-- The finite port description of an actual balanced four-cycle, before imposing an order bound. -/
+theorem balanced_square_profile {d t : ℕ}
     (g : RowReplacement.Regular A d) (m : Fin 4 → V) (inj : Function.Injective m)
-    (cycle : ∀ i j, A (m i) (m j) ↔ i+1=j) (floor : ∀ i, (inN A (m i)).card+1=d)
+    (cycle : ∀ i j, A (m i) (m j) ↔ i+1=j) (floor : ∀ i, (inN A (m i)).card+t+1=d)
     (cover : ∀ x, ∃ i, A (m i) x)
     (balance : ∀ x, (∑ i, if A (m i) x then (1:ℕ) else 0)=
-      ∑ i, if x∈neutral A (m i) then (1:ℕ) else 0) : False := by
+      ∑ i, if x∈neutral A (m i) then (1:ℕ) else 0) : ∃ f : V → Port,
+    (∀ i, (∑ x, if role (f x) i=0 then (1:ℕ) else 0)=d) ∧
+    (∀ i, (∑ x,external 0 (f x) i)=(d:ℤ)-1) ∧
+    (∀ i, (∑ x,external 1 (f x) i)=(d:ℤ)-t-2) ∧
+    (∀ x y, double (f x)=true → root (f y)=true → ¬A x y) ∧
+    (∀ x y, A x y → ∀ j, role (f x) j=0 → role (f y) j≠1) := by
   classical
   let w := fun (x : V) (i : Fin 4) =>
     if x=m i then (3:Fin 4) else if A (m i) x then 0 else if A x (m i) then 1 else 2
@@ -59,11 +62,11 @@ theorem exclude_balanced_square {d : ℕ} (pos : 0<d) (order : Fintype.card V=3*
   choose f fit using valid
   have heads (i : Fin 4) : (∑ x, if role (f x) i=0 then (1:ℕ) else 0)=d := by
     simpa only [fit,head,sum_boole,Nat.cast_id,outN] using (g.degree (m i) : (outN A (m i)).card=d)
-  have backs (i : Fin 4) : (∑ x, if role (f x) i=1 then (1:ℕ) else 0)+1=d := by
+  have backs (i : Fin 4) : (∑ x, if role (f x) i=1 then (1:ℕ) else 0)+t+1=d := by
     simpa only [fit,back,sum_boole,Nat.cast_id,inN] using floor i
   have singles (i : Fin 4) : (∑ x, if role (f x) i=3 then (1:ℤ) else 0)=1 := by
     simp only [fit,self]; simp
-  apply exclude_profile pos order g.digon g.degree f heads
+  refine ⟨f,heads,?_,?_,?_,?_⟩
   · intro i
     have split := sum_congr (s₁:=(univ:Finset V)) rfl (fun x _ => head_split (f x) i)
     rw [sum_add_distrib,singles] at split
@@ -72,7 +75,7 @@ theorem exclude_balanced_square {d : ℕ} (pos : 0<d) (order : Fintype.card V=3*
   · intro i
     have split := sum_congr (s₁:=(univ:Finset V)) rfl (fun x _ => back_split (f x) i)
     rw [sum_add_distrib,singles] at split
-    have h : (∑ x, if role (f x) i=1 then (1:ℤ) else 0)+1=d := by exact_mod_cast backs i
+    have h : (∑ x, if role (f x) i=1 then (1:ℤ) else 0)+t+1=d := by exact_mod_cast backs i
     linarith
   · intro x y dx ry xy
     obtain ⟨i,hi⟩ := root_role _ ry
@@ -83,6 +86,30 @@ theorem exclude_balanced_square {d : ℕ} (pos : 0<d) (order : Fintype.card V=3*
     rw [fit,head] at hx
     rw [fit,back] at hy
     exact g.triangle _ _ _ hx xy hy
+
+/-- Four marked roots on an induced directed cycle dominating an out-regular
+triangle-free graph and balancing its columns impose a quadratic bound on the
+degree and the deficit from critical order. -/
+theorem balanced_square_bound {d t : ℕ} (pos : 0<d) (order : Fintype.card V+t=3*d)
+    (g : RowReplacement.Regular A d) (m : Fin 4 → V) (inj : Function.Injective m)
+    (cycle : ∀ i j, A (m i) (m j) ↔ i+1=j) (floor : ∀ i, (inN A (m i)).card+t+1=d)
+    (cover : ∀ x, ∃ i, A (m i) x)
+    (balance : ∀ x, (∑ i, if A (m i) x then (1:ℕ) else 0)=
+      ∑ i, if x∈neutral A (m i) then (1:ℕ) else 0) : 3*(d+t)≤(t+1)^2 := by
+  obtain ⟨f,heads,h,b,noRoot,noTri⟩ := balanced_square_profile g m inj cycle floor cover balance
+  exact square_envelope (profile_opposite_bound pos order g.digon g.degree f heads h b noRoot noTri)
+
+/-- Four marked roots on an induced directed cycle cannot dominate an
+out-regular triangle-free graph at the critical order while balancing every
+column and attaining the tight indegree floor. -/
+theorem exclude_balanced_square {d : ℕ} (pos : 0<d) (order : Fintype.card V=3*d)
+    (g : RowReplacement.Regular A d) (m : Fin 4 → V) (inj : Function.Injective m)
+    (cycle : ∀ i j, A (m i) (m j) ↔ i+1=j) (floor : ∀ i, (inN A (m i)).card+1=d)
+    (cover : ∀ x, ∃ i, A (m i) x)
+    (balance : ∀ x, (∑ i, if A (m i) x then (1:ℕ) else 0)=
+      ∑ i, if x∈neutral A (m i) then (1:ℕ) else 0) : False := by
+  have h := balanced_square_bound (t:=0) pos (by simpa using order) g m inj cycle (by simpa using floor) cover balance
+  omega
 
 end CH.TrianglePayment.Square
 
