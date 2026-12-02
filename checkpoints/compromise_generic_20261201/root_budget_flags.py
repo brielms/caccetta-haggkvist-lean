@@ -20,7 +20,7 @@ from order33_flags import COLUMN, PARENT, RETURN, ROW, rooted_flag, sample_types
 
 
 def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=False, pivot=None, deletion=False,
-           no_rich_return=False):
+           no_rich_return=False,common_heads=False):
     z = n-1-d-h
     pooled = rho is None
     sizes = [d, z if pooled else rho, 0 if pooled else z-rho, h]
@@ -58,6 +58,20 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                                                     for j,b in enumerate(marked)))
                 def extended(f):
                     return sum(f(i) for i in marked) + extension*f(v)
+                if common_heads:
+                    # The distinguished root is the additional label k.
+                    def edge(i,j):
+                        if i==k:return j!=k and colours[j]==ROW
+                        if j==k:return colours[i]==PARENT
+                        return arc(i,j)
+                    _,i,j=marked
+                    for name,S in (("pair",(i,j)),("root_pair",(u,k)),("triple",marked),
+                                   ("root_triple",(i,j,k))):
+                        common=lambda x: all(edge(s,x) for s in S)
+                        if not any(common(x) for x in (*marked,k)):continue
+                        def contribution(x):
+                            return 3*int(x in S or any(edge(x,s) for s in S))+2*int(common(x))
+                        ub[flag,"common_"+name]+=extended(contribution)+contribution(k)+1+3*d-3*n
                 if deletion:
                     assert k == 4 and 3 < n <= 3*d
                     # A previous degree-(d-1) rung forces a survivor that hits

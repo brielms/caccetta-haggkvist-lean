@@ -11,7 +11,7 @@ from pair_moments import export_dual,moments
 from root_budget_flags import system
 
 
-def separate(eq,ub,rhs,mat,count_scale,seconds,solver,state=None,grids=(8,32,128)):
+def separate(eq,ub,rhs,mat,count_scale,seconds,solver,state=None,grids=(8,32,128),direct=None):
     sample=cp.Variable(eq.shape[1],nonneg=True)
     slack=cp.Variable(nonneg=True)
     er=np.maximum(1,abs(eq).max(axis=1).toarray().ravel())
@@ -36,6 +36,9 @@ def separate(eq,ub,rhs,mat,count_scale,seconds,solver,state=None,grids=(8,32,128
     print(f"solver={solver} status={problem.status} slack={slack.value}",flush=True)
     if state is not None:
         state["sample"]=sample.value
+    if direct and slack.value is not None and slack.value>1e-10:
+        if direct(constraints[0].dual_value/er,constraints[1].dual_value/ur,psd,count_scale):
+            return [],[],[],slack.value
     record=[]
     raw=[]
     normed=[]
@@ -64,21 +67,28 @@ def separate(eq,ub,rhs,mat,count_scale,seconds,solver,state=None,grids=(8,32,128
 
 
 def run(n,d,h,rho,seconds,solver,paid,out,witness=False,growth=False,second=False,pivot=None,deletion=False,
-        no_rich_return=False):
-    eq,ub,rows=system(n,d,h,rho,4,not witness,paid,second,growth,pivot,deletion,no_rich_return)
+        no_rich_return=False,direct=False,common_heads=False):
+    eq,ub,rows=system(n,d,h,rho,4,not witness,paid,second,growth,pivot,deletion,no_rich_return,common_heads)
     keep=[(key,i) for key,i in rows[1].items() if second or key[1] not in ("neutral_budget","row_ceiling")]
     ub=ub[[i for _,i in keep]]
     rows[1]={key:j for j,(key,_) in enumerate(keep)}
     rhs=np.zeros(eq.shape[0]); rhs[rows[0]["mass"]]=1
     print(f"n={n} d={d} h={h} rho={rho}",flush=True)
-    record,raw,normed,slack=separate(eq,ub,rhs,moments(n,d,h,rho,pivot),n-4,seconds,solver)
+    mat=moments(n,d,h,rho,pivot)
+    params=dict(n=n,d=d,h=h,rho=rho,k=4,simple=not witness,underpaid=paid,edge_growth=growth,
+                second_group=second,pivot=pivot,deletion=deletion,no_rich_return=no_rich_return,common_heads=common_heads)
+    emit=None
+    if direct:
+        from direct_moments import export
+        emit=lambda y,z,psd,count: export(eq,ub,rows,mat,y,z,psd,count,out.with_suffix(".dual.json"),params)
+    record,raw,normed,slack=separate(eq,ub,rhs,mat,n-4,seconds,solver,direct=emit)
     out.write_text(json.dumps(dict(n=n,d=d,h=h,rho=rho,solver=solver,slack=slack,
                                    cuts=record),separators=(",",":"))+"\n")
     if record and slack is not None and slack>1e-9:
         export_dual(eq,vstack([ub,*normed],format="csr"),rows,ub.shape[0],record,raw,seconds,
                     out.with_suffix(".dual.json"),dict(n=n,d=d,h=h,rho=rho,k=4,simple=not witness,
                     underpaid=paid,edge_growth=growth,second_group=second,pivot=pivot,deletion=deletion,
-                    no_rich_return=no_rich_return))
+                    no_rich_return=no_rich_return,common_heads=common_heads))
 
 
 if __name__=="__main__":
@@ -93,7 +103,9 @@ if __name__=="__main__":
     p.add_argument("--pivot",choices=("low-row","high-row","low-neutral"))
     p.add_argument("--deletion",action="store_true",help="Require every triple to overload a surviving row")
     p.add_argument("--no-rich-return",action="store_true",help="Assume every vertex above degree d has zero returning neutrals")
+    p.add_argument("--direct",action="store_true",help="Recheck the rounded full semidefinite dual before fitting a second linear dual")
+    p.add_argument("--common-heads",action="store_true",help="Pack every witnessed pair or triple of sources and its common heads")
     p.add_argument("--second-group",action="store_true",help="Use nonreturner budgets in split populations")
     p.add_argument("--out",type=Path,required=True)
     a=p.parse_args(); run(a.n,a.d,a.h,a.rho,a.seconds,a.solver,a.underpaid,a.out,
-                          a.witness,a.growth,a.second_group,a.pivot,a.deletion,a.no_rich_return)
+                          a.witness,a.growth,a.second_group,a.pivot,a.deletion,a.no_rich_return,a.direct,a.common_heads)

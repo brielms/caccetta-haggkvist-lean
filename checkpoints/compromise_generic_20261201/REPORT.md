@@ -1,5 +1,15 @@
 # Generic compromise payment
 
+## 2 December — local inequalities from the degree-sixteen proof
+
+[Source extension](cg_ParentExtension.lean) increases the order and the indegree of a prescribed vertex by k. Each of the k new sources sends to that vertex and d−1 other old vertices. A small induced set meeting the old vertices retains its old low-degree witness. Consequently the [top-order bound extends to every n ≤ 3d](cg_OrderIndegrees.lean) as 7h+12d+5 < 7n. At degree sixteen the same transfer raises an order-47 maximum from at least 17 to at least 18 and lets the verified order-48 upper cases close order 47.
+
+[The common-head inequality](cg_CommonHeads.lean) applies to any source set S and any nonempty set Q of common heads of S. Let P consist of S and all parents of members of S. No head of a member of Q belongs to P, and P and Q are disjoint. A vertex with fewer than |Q|/q heads in Q gives q(|P|+d)+(q−1)|Q|+1 ≤ qn, provided the members of Q each have at least d outgoing arcs. The triangle-row small-set test supplies this witness for every |Q| ≤ d. No maximum root or prescribed number of sources is needed.
+
+[The arc threshold inequality](cg_ArcThreshold.lean) counts actual arcs into a chosen class of heads. Along u → v, parents of u and heads of v inside any set C are disjoint and omit both endpoints. Thresholding the two counts bounds the number of arcs into high-count heads by those available from low-count tails. [The weighted tail inequality](cg_WeightedTails.lean) allows arbitrary nonnegative multiplicities. If m ≤ qt is covered at degree t, a weighting of mass M ≥ m puts at least M−m+1 units on vertices of weighted outdegree at most t−1+M−m. Both proofs passed Lean with the standard axioms.
+
+[Root exchange](cg_RootExchange.lean) transposes the complete three-by-three neighbourhood incidence table when the two distinguished vertices exchange roles. The sum of any signed difference between the two orders vanishes across all ordered pairs of roots. At least one root has nonpositive total difference. Both statements hold for an arbitrary finite root set.
+
 ## 2 December — uniform maximum-indegree bound at n = 3d
 
 [Lean proved](cg_NineSevenths.lean) that every indegree h satisfies 7h+5 < 9d, for d ≥ 2 at order 3d, under the same regularity, forbidden-cycle and small-set assumptions as [10h+9 < 13d](cg_ThirteenTenths.lean). A violation lies in the integer sector starting at (d,h) = (13,16) between directions (7,9) and (3,4). The 141-square certificate has minimum 9,288,785,096 across 4,287 patterns in the three checks. [Durable Colab verified the base and both directions](tri15-nineseven-receipt.log). The [rational interpolation lemma](cg_RationalSectors.lean) also permits directions whose positive multiple lies between previously checked steps.

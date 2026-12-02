@@ -36,7 +36,53 @@ def states(d,h,z,a):
                 yield out,(ia,iz,ip)
 
 
-def star_constraints(n,d,h,peel,focus):
+def threshold_rows(sizes,active,kinds,outs,ins):
+    """Across an arc u->v, parents of u and heads of v avoid each other and both endpoints."""
+    colors=list(sizes)
+    for width in (1,2):
+        for group in combinations(colors,width):
+            indices=[colors.index(a) for a in group]
+            inside=sum(sizes[c] for c in group)
+            internal_out=outs[:,indices].sum(axis=1)
+            internal_in=ins[:,indices].sum(axis=1)
+            for a,b in product(active,repeat=2):
+                received=(kinds==b)*ins[:,colors.index(a)]
+                sent=(kinds==a)*outs[:,colors.index(b)]
+                if not received.any() or not sent.any():continue
+                space=inside-int(a in group)-int(b in group)
+                for k in range(1,int(internal_out[kinds==b].max())+1):
+                    high=received*(internal_out>=k)
+                    limited=sent*(internal_in<=space-k)
+                    if not high.any() or np.array_equal(limited,sent):continue
+                    yield csr_matrix(high-limited),("arc_threshold",group,a,b,k)
+
+
+def weighted_rows(sizes,kinds,outs,n,d):
+    colors=list(sizes)
+    for weights in product(range(4),repeat=len(colors)):
+        if max(weights)<2:continue
+        counts=np.array(weights)
+        owners=np.array([weights[colors.index(a)] for a in kinds])
+        for root in (0,1):
+            mass=sum(sizes[c]*w for c,w in zip(colors,weights))+root
+            if mass>3*d+3:continue
+            heads=outs@counts+root*(kinds==3)
+            for t in range(1,d):
+                kept=min(mass,3*t)
+                dropped=mass-kept
+                low=heads<=t-1+dropped
+                paid=owners*low
+                required=dropped+1-root*int(sizes[0]*weights[0]<=t-1+dropped)
+                if required>0 and np.any(owners>paid):
+                    yield csr_matrix(-paid),-required,("weighted_tail",weights,root,t)
+
+
+def reverse_state(sizes,a,out,inc):
+    neutral=[sizes[j]-int(a==j)-o-i for j,o,i in zip(sizes,out,inc)]
+    return {0:3,2:2,3:0}[a],(out[0],neutral[0],inc[0]),(out[2],neutral[2],inc[2])
+
+
+def star_constraints(n,d,h,peel,focus,charge=False,threshold=False,weighted=False,rich_zero=False,balance=False):
     z=n-1-d-h; b=n-1; m=b-1
     sizes={0:d,2:z,3:h}
     # The remaining outdegree goes into Z for a row, and P for the other colours.
@@ -59,18 +105,48 @@ def star_constraints(n,d,h,peel,focus):
                 v[idx[a,p]]+=b*falling(m,len(p))*prod(falling(counts[i],p.count(i)) for i in set(p))
         cols.append(v)
     sample=csr_matrix(np.asarray(cols).T)
-    points=[]; kinds=[]; outs=[]
+    points=[]; kinds=[]; outs=[]; ins=[]; deficits=[]; reverses={}
+    admissible={a:set(states(d,h,z,a)) for a in sizes}
     for a in sizes:
         if a not in active:continue
-        for out,inc in states(d,h,z,a):
+        for out,inc in sorted(admissible[a]):
+            rich=sum(inc)+int(a==0)==h
+            if rich and rich_zero:
+                b,ro,ri=reverse_state(sizes,a,out,inc)
+                if (ro,ri) not in admissible[b]:continue
+                if balance:reverses[a,out,inc]=len(points)
             counts={3*j+1:o for j,o in zip(sizes,out)}
             counts.update({3*j+2:i for j,i in zip(sizes,inc)})
             v=np.zeros(len(feats),dtype=np.int64)
             for p in patterns[a]:
                 v[idx[a,p]]=4*falling(3,len(p))*prod(falling(counts[i],p.count(i)) for i in set(p))
-            points.append(v); kinds.append(a); outs.append(out)
+            points.append(v); kinds.append(a); outs.append(out); ins.append(inc)
+            deficits.append(max(0,d-1-sum(inc)) if a==0 else 0)
     state=csr_matrix(np.asarray(points).T); kinds=np.array(kinds); outs=np.array(outs)
     minor=[]; targets=[]; labels=[]
+    if balance:
+        if not rich_zero or active!=set(sizes) or charge:
+            raise ValueError("Root exchange uses all maximum roots and all colours")
+        for key,i in reverses.items():
+            reverse=reverse_state(sizes,*key)
+            j=reverses[reverse]
+            if i>=j:continue
+            for sign in (1,-1):
+                row=csr_matrix(([sign,-sign],([0,0],[i,j])),shape=(1,len(points)))
+                minor.append(row);targets.append(0);labels.append(("root_swap",key,sign))
+    if weighted:
+        if active!=set(sizes):raise ValueError("Weighted tails require all three populations")
+        for row,rhs,key in weighted_rows(sizes,kinds,outs,n,d):
+            minor.append(row); targets.append(rhs); labels.append(key)
+    if threshold:
+        for row,key in threshold_rows(sizes,active,kinds,outs,np.array(ins)):
+            minor.append(row); targets.append(0); labels.append(key)
+    if charge:
+        if 0 not in active or h<=d:
+            raise ValueError("The sharp charge needs the full row population and a rich root")
+        minor.append(csr_matrix(np.array(deficits,dtype=np.int64)))
+        targets.append((d-1)*(h-d)-1)
+        labels.append(("charge",))
     if peel:
         # The lower triangle rungs supply the small-head bound at every size through n-3.
         for k in range(1,4):
@@ -94,13 +170,16 @@ def star_constraints(n,d,h,peel,focus):
     return sample,state,upper,np.array(targets),feats,labels
 
 
-def run(n,d,h,rounds,seconds,paid,peel,out,plain,focus,certificate):
-    eq,ub,rows=system(n,d,h,0,4,plain,paid,not plain,not plain)
+def run(n,d,h,rounds,seconds,paid,peel,out,plain,focus,certificate,solver=None,charge=False,threshold=False,weighted=False,
+        common_heads=False,rich_zero=False,balance=False):
+    if balance and paid:raise ValueError("An underpaid root does not permit averaging over all maximum roots")
+    eq,ub,rows=system(n,d,h,0,4,plain,paid,not plain,not plain,common_heads=common_heads,
+                      no_rich_return=rich_zero and h==d+1)
     if plain:
         keep=[(key,i) for key,i in rows[1].items() if key[1] not in ("neutral_budget","row_ceiling")]
         ub=ub[[i for _,i in keep]]; rows[1]={key:j for j,(key,_) in enumerate(keep)}
     rhs=np.zeros(eq.shape[0]); rhs[rows[0]["mass"]]=1
-    sample,state,extra,targets,feats,labels=star_constraints(n,d,h,peel,focus)
+    sample,state,extra,targets,feats,labels=star_constraints(n,d,h,peel,focus,charge,threshold,weighted,rich_zero,balance)
     eqoffset=eq.shape[0]; uboffset=ub.shape[0]
     rows[0].update({("star",a,p):eqoffset+i for i,(a,p) in enumerate(feats)})
     rows[1].update({key:uboffset+i for i,key in enumerate(labels)})
@@ -112,6 +191,16 @@ def run(n,d,h,rounds,seconds,paid,peel,out,plain,focus,certificate):
     base=ub.shape[0]; record=[]; raw_cuts=[]
     matrices=moments(n,d,h,0)
     print(f"n={n} d={d} h={h} sample={N} integer states={states_n} moment rows={sample.shape[0]} peeling rows={len(targets)}",flush=True)
+    if solver:
+        from sdp_factors import separate
+        extended={key:hstack([matrix,csr_matrix((matrix.shape[0],states_n),dtype=np.int64)],format="csr")
+                  for key,matrix in matrices.items()}
+        record,raw,normed,slack=separate(eq,ub,rhs,extended,n-4,seconds,solver,grids=(8,32,128,512))
+        if certificate and slack is not None and slack>1e-9:
+            export_dual(eq,vstack([ub,*normed],format="csr"),rows,base,record,raw,seconds,certificate,
+                        dict(n=n,d=d,h=h,rho=0,k=4,simple=plain,underpaid=paid,peel=peel,charge=charge,threshold=threshold,weighted=weighted,common_heads=common_heads,rich_zero=rich_zero,balance=balance,focus=focus,
+                             states=states_n,sample_columns=N))
+        return
     for it in range(rounds+1):
         res=linprog(np.zeros(eq.shape[1]),A_eq=eq,b_eq=rhs,A_ub=ub,b_ub=cap,
             method="highs-ipm",options={"time_limit":seconds})
@@ -119,7 +208,7 @@ def run(n,d,h,rounds,seconds,paid,peel,out,plain,focus,certificate):
         if not res.success:
             if res.status==2 and certificate:
                 export_dual(eq,ub,rows,base,record,raw_cuts,seconds,certificate,
-                    dict(n=n,d=d,h=h,rho=0,k=4,simple=plain,underpaid=paid,peel=peel,focus=focus,
+                    dict(n=n,d=d,h=h,rho=0,k=4,simple=plain,underpaid=paid,peel=peel,charge=charge,threshold=threshold,weighted=weighted,common_heads=common_heads,rich_zero=rich_zero,balance=balance,focus=focus,
                          states=states_n,sample_columns=N))
             break
         profile=res.x[:N]
@@ -150,4 +239,11 @@ if __name__=="__main__":
     p.add_argument("--out",type=Path)
     p.add_argument("--plain",action="store_true"); p.add_argument("--focus",default="all")
     p.add_argument("--certificate",type=Path)
-    a=p.parse_args();run(a.n,a.d,a.h,a.rounds,a.seconds,a.underpaid,a.peel,a.out,a.plain,a.focus,a.certificate)
+    p.add_argument("--solver",choices=("CLARABEL","SCS"),help="Fit positive semidefinite factors with whole-vertex states in the same solve")
+    p.add_argument("--charge",action="store_true",help="Bound the sum of actual nonnegative row deficits of an underpaid root")
+    p.add_argument("--threshold",action="store_true",help="Match the endpoint counts above and below each arc capacity threshold")
+    p.add_argument("--weighted",action="store_true",help="Apply smaller rungs to retained copies of differently weighted vertices")
+    p.add_argument("--common-heads",action="store_true",help="Apply the closed-parent packing bound to witnessed groups")
+    p.add_argument("--rich-zero",action="store_true",help="Require every maximum-indegree vertex to have the same zero-return bans")
+    p.add_argument("--balance",action="store_true",help="Average over all maximum roots and exchange ordered pairs of them")
+    a=p.parse_args();run(a.n,a.d,a.h,a.rounds,a.seconds,a.underpaid,a.peel,a.out,a.plain,a.focus,a.certificate,a.solver,a.charge,a.threshold,a.weighted,a.common_heads,a.rich_zero,a.balance)

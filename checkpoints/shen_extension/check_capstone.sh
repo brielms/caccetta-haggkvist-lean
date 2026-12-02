@@ -925,6 +925,27 @@ compile "checkpoints/compromise_generic_20261201/cones/c7_9/n39_d13_h16_rpooled_
 compile "checkpoints/compromise_generic_20261201/cones/c7_9/n39_d13_h16_rpooled_direction_7_5_9.lean"
 compile "checkpoints/compromise_generic_20261201/cg_NineSevenths.lean"
 
+compile "checkpoints/compromise_generic_20261201/cg_ArcThreshold.lean"
+compile "checkpoints/compromise_generic_20261201/cg_CommonHeads.lean"
+compile "checkpoints/compromise_generic_20261201/cg_ParentExtension.lean"
+compile "checkpoints/compromise_generic_20261201/cg_RootExchange.lean"
+compile "checkpoints/compromise_generic_20261201/cg_UnderpaidOne.lean"
+compile "checkpoints/compromise_generic_20261201/cg_WeightedTails.lean"
+compile "checkpoints/compromise_sixteen_20261202/cases/n47_d16_h17_rpooled_table.lean"
+compile "checkpoints/compromise_sixteen_20261202/cases/n47_d16_h18_rpooled_table.lean"
+compile "checkpoints/compromise_sixteen_20261202/cases/n47_d16_h19_rpooled_table.lean"
+compile "checkpoints/compromise_sixteen_20261202/cases/n48_d16_h18_rpooled_table.lean"
+compile "checkpoints/compromise_sixteen_20261202/cases/n48_d16_h19_rpooled_table.lean"
+compile "checkpoints/compromise_generic_20261201/cg_OrderIndegrees.lean"
+compile "checkpoints/compromise_sixteen_20261202/cases/n47_d16_h17_rpooled_checks.lean"
+compile "checkpoints/compromise_sixteen_20261202/cases/n47_d16_h18_rpooled_checks.lean"
+compile "checkpoints/compromise_sixteen_20261202/cases/n47_d16_h19_rpooled_checks.lean"
+compile "checkpoints/compromise_sixteen_20261202/cases/n48_d16_h18_rpooled_checks.lean"
+compile "checkpoints/compromise_sixteen_20261202/cases/n48_d16_h19_rpooled_checks.lean"
+compile "checkpoints/compromise_sixteen_20261202/sx_Order47.lean"
+
+compile "checkpoints/compromise_generic_20261201/cg_MaximumReturns.lean"
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 

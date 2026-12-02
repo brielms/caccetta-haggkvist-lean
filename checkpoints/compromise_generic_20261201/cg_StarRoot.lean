@@ -211,6 +211,30 @@ theorem eval_of_tables {d h z a N : ℕ} (bd : d<N) (bh : h<N) (bz : z<N) (s : C
     apply get ⟨oa,by omega⟩ ⟨oz,by omega⟩ ⟨iz,by omega⟩ ⟨ip,by omega⟩
     simp [decode,val]; omega
 
+/-- A signed polynomial may be tested on the sum over the whole population.
+This permits additional constraints across vertices at any return count. -/
+theorem excludes_state_sum (lo : ∀ u, ¬adj u u) (di : ∀ u v, adj u v → ¬adj v u)
+    (tri : ∀ a b c, adj a b → adj b c → ¬adj c a) (d : ℕ)
+    (reg : ∀ u, (outN adj u).card=d) (small : SmallUpTo adj d) (y : V)
+    (largest : ∀ v, (inN adj v).card ≤ (inN adj y).card) (room : 5≤Fintype.card V) (split : Bool)
+    (w : ℕ → BudgetTable.Row) (f : ℕ → PairMoment.Factors) (ws : List Weight)
+    (fit : ∀ t ∈ ws, t.pattern.length≤3)
+    (valid : ∑ u ∈ univ.erase y, eval (stateScale 3) (tag adj y split u)
+      (frequencies ((univ.erase y).erase u) (fun x => code (tag adj y split x) (mode adj u x))) ws ≤ 0)
+    (checked : ∀ p : Fin 256, FullFour.checkPalette (fun a b c e ab ac ae bc be ce =>
+      PairMoment.netScore (rootShape adj y split) w (fun i => PairMoment.dot (f i)) a b c e ab ac ae bc be ce +
+      sampleScore (Fintype.card V-1) ws a b c e ab ac ae bc be ce)
+      (BudgetTable.admit (rootShape adj y split)) p.val=true) : False := by
+  let B : Finset V := univ.erase y
+  let col := tag adj y split
+  let typ := fun u x => code (col x) (mode adj u x)
+  have size : B.card=Fintype.card V-1 := by simp [B]
+  apply excludes_root_adjusted lo di tri d reg small y largest room split w f
+    (observed (sampleScale (Fintype.card V-1)) col typ ws) (sampleScore (Fintype.card V-1) ws) checked
+  · rw [←size,transfer B col typ 3 ws fit]
+    exact mul_nonpos_of_nonneg_of_nonpos (by positivity) valid
+  · exact observed_on_four di _ col ws
+
 /-- An integer state polynomial and a pair-square certificate checked on
 four-label samples exclude the root. The order and degree are free. -/
 theorem excludes_zero (lo : ∀ u, ¬adj u u) (di : ∀ u v, adj u v → ¬adj v u)
@@ -226,20 +250,12 @@ theorem excludes_zero (lo : ∀ u, ¬adj u u) (di : ∀ u v, adj u v → ¬adj v
       PairMoment.netScore (rootShape adj y true) w (fun i => PairMoment.dot (f i)) a b c e ab ac ae bc be ce +
       sampleScore (Fintype.card V-1) ws a b c e ab ac ae bc be ce)
       (BudgetTable.admit (rootShape adj y true)) p.val=true) : False := by
-  let B : Finset V := univ.erase y
-  let col := tag adj y true
-  let typ := fun u x => code (col x) (mode adj u x)
-  have size : B.card=Fintype.card V-1 := by simp [B]
-  apply excludes_root_adjusted lo di tri d reg small y largest room true w f
-    (observed (sampleScale (Fintype.card V-1)) col typ ws) (sampleScore (Fintype.card V-1) ws) checked
-  · rw [←size,transfer B col typ 3 ws fit]
-    apply mul_nonpos_of_nonneg_of_nonpos (by positivity)
-    apply sum_nonpos
-    intro u hu
-    have agree := arc_frequencies lo di y u none
-    rw [eval_on _ _ _ (actual adj y u).entry _ (fun t ht i hi => agree i (support t ht i hi))]
-    exact valid _ _ (valid_actual lo di tri d reg small y u (mem_erase.mp hu).1 largest none width)
-  · exact observed_on_four di _ col ws
+  apply excludes_state_sum lo di tri d reg small y largest room true w f ws fit _ checked
+  apply sum_nonpos
+  intro u hu
+  have agree := arc_frequencies lo di y u none
+  rw [eval_on _ _ _ (actual adj y u).entry _ (fun t ht i hi => agree i (support t ht i hi))]
+  exact valid _ _ (valid_actual lo di tri d reg small y u (mem_erase.mp hu).1 largest none width)
 
 end CH.CompromiseGeneric.StarSampling
 
