@@ -19,16 +19,21 @@ def constant (rho a : Nat) (w : Weights) : Int :=
 
 /-- Contribution of one label. The pair mode is zero for a nonedge, one for
 a head of the distinguished vertex and two for a parent of that vertex. -/
-def effect (w : Weights) (a colour mode : Nat) : Int :=
+def colourRate (w : Weights) (colour : Nat) : Int :=
   (if colour == 0 then w.rowEq else if colour == 1 then w.returnEq
-    else if colour == 2 then w.columnEq else 0) +
-  (if mode == 1 then w.outEq
+    else if colour == 2 then w.columnEq else 0)
+
+def headRate (w : Weights) (a colour : Nat) : Int := w.outEq
     + (if a == 1 && colour == 0 then 2*(w.returnCost : Int) - (w.positiveReturn : Int) else 0)
     - (if a == 0 && (colour == 1 || colour == 2) then 2*(w.rowGrowth : Int) else 0)
-   else if mode == 2 then (w.inCap : Int)
+
+def parentRate (w : Weights) (a colour : Nat) : Int := (w.inCap : Int)
     + (if a == 1 && colour != 3 then 3*(w.returnCost : Int) else 0)
     + (if a == 0 && colour == 0 then 3*(w.rowGrowth : Int) else 0)
-   else 0)
+
+def effect (w : Weights) (a colour mode : Nat) : Int :=
+  colourRate w colour +
+    (if mode == 1 then headRate w a colour else if mode == 2 then parentRate w a colour else 0)
 
 def rootedTerm (rho a b c v ab ac bc av : Nat) : Int :=
   let w := weights rho (canonicalKey a b c ab ac bc)
@@ -87,5 +92,17 @@ def checkPalette (rho p : Nat) : Bool :=
 
 def checkPaletteBlock (rho block : Nat) : Bool :=
   (List.range 16).all (fun i => checkPalette rho (16*block+i))
+
+theorem coverOrientations (rho a b c d : Nat)
+    (blocks : ∀ i : Fin 27, checkBlock rho a b c d (27*i.val) 27 = true) :
+    checkBlock rho a b c d 0 729 = true := by
+  apply List.all_eq_true.mpr
+  intro j hj
+  have bound := List.mem_range.mp hj
+  have chosen := blocks ⟨j/27, by omega⟩
+  have localCheck := List.all_eq_true.mp chosen (j%27) (List.mem_range.mpr (Nat.mod_lt _ (by decide)))
+  change checkOrientation rho a b c d (27*(j/27)+j%27) = true at localCheck
+  change checkOrientation rho a b c d (0+j) = true
+  rwa [show 27*(j/27)+j%27 = 0+j by omega] at localCheck
 
 end CH.CompromiseEleven.Flags

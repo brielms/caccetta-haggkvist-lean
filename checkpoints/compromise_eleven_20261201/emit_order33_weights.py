@@ -4,8 +4,16 @@ from pathlib import Path
 from verify_order33 import read_weights, ZERO
 
 
-def array(values):
-    return "#[" + ",".join(str(x) for x in values) + "]"
+def lookup_tree(entries):
+    """Emit comparisons on literal naturals so the Lean kernel only opens one branch."""
+    if not entries:
+        return "default"
+    if len(entries)==1:
+        key,value=entries[0]
+        return f"if code == {key} then {value} else default"
+    center = len(entries)//2
+    pivot = entries[center][0]
+    return f"if code < {pivot} then ({lookup_tree(entries[:center])}) else ({lookup_tree(entries[center:])})"
 
 
 def emit(paths,output):
@@ -19,15 +27,26 @@ def emit(paths,output):
         items,_,rho = read_weights(path)
         distinct = list(dict.fromkeys([ZERO]+[items[key] for key in sorted(items)]))
         positions = {v:i for i,v in enumerate(distinct)}
-        lines.extend([f"private def values{rho} : Array Weights := #[",
-            ",\n".join("  ⟨"+",".join(str(x) for x in v)+"⟩" for v in distinct), "]","",
-            f"private def indices{rho} : Array Nat := " + array(
-                positions[items.get(key,ZERO)] for key in range(4**3*27)),""])
+        lines.extend(f"private def w{rho}_{i} : Weights := ⟨"+",".join(str(x) for x in v)+"⟩"
+                     for i,v in enumerate(distinct) if v != ZERO)
+        entries = sorted((key,f"w{rho}_{positions[value]}") for key,value in items.items() if value!=ZERO)
+        blocks = []
+        for first in range(0,len(entries),24):
+            chunk = entries[first:first+24]
+            name = f"w{rho}b{first//24}"
+            lines.extend([f"private def {name} (code : Nat) : Weights :=", "  "+lookup_tree(chunk),""])
+            blocks.append((chunk[0][0],name))
+        def choose(blocks):
+            if len(blocks)==1:
+                return blocks[0][1]+" code"
+            mid=len(blocks)//2
+            return f"if code < {blocks[mid][0]} then ({choose(blocks[:mid])}) else ({choose(blocks[mid:])})"
+        lines.extend([f"private def lookup{rho} (code : Nat) : Weights :=", "  "+choose(blocks),""])
     lines.extend(["/-- Index a rooted triple by its three colours and three oriented pair states. -/",
         "def weights (rho code : Nat) : Weights :=",
-        "  match rho with","  | 1 => values1[indices1[code]?.getD 0]?.getD default",
-        "  | 2 => values2[indices2[code]?.getD 0]?.getD default",
-        "  | 3 => values3[indices3[code]?.getD 0]?.getD default",
+        "  match rho with","  | 1 => lookup1 code",
+        "  | 2 => lookup2 code",
+        "  | 3 => lookup3 code",
         "  | _ => default","","end CH.CompromiseEleven.Flags",""])
     output.write_text("\n".join(lines))
     print(f"wrote {output} ({output.stat().st_size} bytes)",flush=True)

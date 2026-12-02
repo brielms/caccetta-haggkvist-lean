@@ -90,6 +90,24 @@ theorem excludes_population {J : Type*} [Fintype J] (B : Finset V) (k : ℕ)
   have live : (B.powersetCard (k+1)).Nonempty := ⟨T, mem_powersetCard.mpr hT⟩
   exact (not_lt_of_ge nonpos) (sum_pos positive live)
 
+/-- Affine form for a lookup table that has already combined its multipliers. -/
+theorem excludes_affine (B : Finset V) (k : ℕ) (room : k+1 ≤ B.card)
+    (bias : Finset V → V → ℤ) (effect : Finset V → V → V → ℤ)
+    (valid : ∀ S ∈ B.powersetCard k, ∀ u ∈ S, bias S u + ∑ a ∈ B, effect S u a ≤ 0)
+    (positive : ∀ T ∈ B.powersetCard (k+1),
+      0 < ∑ v ∈ T, ∑ u ∈ T.erase v, (bias (T.erase v) u +
+        ((∑ a ∈ T.erase v, effect (T.erase v) u a) + ((B \ T.erase v).card : ℤ)*effect (T.erase v) u v))) :
+    False := by
+  let f := fun (S : Finset V) (u v : V) => bias S u +
+    ((∑ a ∈ S, effect S u a) + ((B \ S).card : ℤ)*effect S u v)
+  have nonpos := rooted_extension_nonpos B k f (by
+    intro S hs u hu
+    dsimp [f]
+    rw [sum_add_distrib, sum_const, nsmul_eq_mul, extension_sum B S (mem_powersetCard.mp hs).1, ← mul_add]
+    exact mul_nonpos_of_nonneg_of_nonpos (by positivity) (valid S hs u hu))
+  obtain ⟨T, hT⟩ := exists_subset_card_eq room
+  exact (not_lt_of_ge nonpos) (sum_pos positive ⟨T, mem_powersetCard.mpr hT⟩)
+
 end CH.CompromiseGeneric.FlagExtension
 
 /-- info: 'CH.CompromiseGeneric.FlagExtension.rooted_extension_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound] -/

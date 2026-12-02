@@ -1,5 +1,11 @@
 # Generic compromise payment
 
+## 1 December — signed extension counting for any finite population
+
+Lean checked [excludes_affine](cg_FlagExtension.lean). Let B be any finite population, k < |B|, and assign each rooted k-subset S a signed bias and one signed integer contribution per population member. If each rooted bias plus the full population contribution is nonpositive, the corresponding extensions cannot sum to a strictly positive score on every (k+1)-subset. Deleting a member of an enlarged sample and adjoining a fresh member to the smaller sample give inverse enumerations. The proof has no hypothesis about degree, cutoff, colours or graph structure. The multiplicity of each extension is |B| − k.
+
+At degree eleven this specializes to a population of 32 and triples with 29 extensions. The [graph-to-certificate theorem](../compromise_eleven_20261201/el_FlagBridge.lean) checked locally. The finite certificate replay for each of the three remaining return counts and the unconditional axiom guard are still in progress. Applying the same identity at other degrees requires genuine incidence bounds and verified weights for their populations.
+
 ## 1 December — verification and free-degree counting
 
 Two further free-parameter identities are now checked. The [cut identity](../compromise_eleven_20261201/el_FourReturns.lean) cancels crossing arcs between arbitrary disjoint sides and retains the internal arcs on each side. Equality of summed pointwise payments forces each individual payment to be exact. In the degree-eleven application these facts eliminate four returning columns even in an arbitrarily large graph.

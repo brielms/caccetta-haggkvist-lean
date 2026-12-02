@@ -69,10 +69,10 @@ open CompromiseQuotaTransfer LabelledCompromiseRecipe CH.CompromiseEleven
 
 /-- A missing triangle at the remaining order gives a saturated unpaid root on an actual
 spanning degree-eleven subgraph of the input, on its original labels. -/
-theorem order_33_frame (D : CH.Digraph) (lo : CH.Loopless D 33)
+theorem order_33_ambient (D : CH.Digraph) (lo : CH.Loopless D 33)
     (degree : CH.MinOutdegreeAtLeast D 33 11) (missing : ¬ CH.HasDirectedCycleAtMost D 33 3) :
     ∃ E : CH.Digraph, (∀ a b, E a b = true → D a b = true) ∧ OutEq 11 E (range 33) ∧
-      ∃ y, TopFrame (adjacency E (range 33)) y := by
+      Amb11 (adjacency E (range 33)) ∧ ∃ y, TopFrame (adjacency E (range 33)) y := by
   have bad : Bad ⟨33,11,D⟩ := ⟨by change 0 < 33; decide, by change 0 < 11; decide,
     lo, degree, by simpa [cutoff, CH.ceilDiv] using missing⟩
   have cut : cutoff ⟨33,11,D⟩ = 3 := by change CH.ceilDiv 33 11 = 3; decide
@@ -87,7 +87,14 @@ theorem order_33_frame (D : CH.Digraph) (lo : CH.Loopless D 33)
   have H : Amb11 (adjacency E (range 33)) := ⟨loopless, digon, triangle,
     fun S live hs => small_head_of_test _ lower S live (by omega),
     fun S live minimum => lower S 4 live (by decide) (by decide) minimum, regular, cap⟩
-  exact top_frame_of_failure H lower (by simp) (by simpa only [regular] using good)
+  exact ⟨H, top_frame_of_failure H lower (by simp) (by simpa only [regular] using good)⟩
+
+theorem order_33_frame (D : CH.Digraph) (lo : CH.Loopless D 33)
+    (degree : CH.MinOutdegreeAtLeast D 33 11) (missing : ¬ CH.HasDirectedCycleAtMost D 33 3) :
+    ∃ E : CH.Digraph, (∀ a b, E a b = true → D a b = true) ∧ OutEq 11 E (range 33) ∧
+      ∃ y, TopFrame (adjacency E (range 33)) y := by
+  obtain ⟨E, sub, reg, _, frame⟩ := order_33_ambient D lo degree missing
+  exact ⟨E, sub, reg, frame⟩
 
 end LeanCH.BR.CompromiseElevenOrder
 
