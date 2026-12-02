@@ -6,7 +6,7 @@ open Finset BRq2 LexPower ClosedNeighborhoodRepair CofinalDegrees
 /-- The incoming row uses the original bounded labels. -/
 def parents (G : CH.Digraph) (n a : ℕ) := (range n).filter fun b => G b a=true
 
-private theorem circulant_parents {q s a : ℕ} (qp : 0<q) (ha : a<q*s+1) :
+theorem circulant_parents {q s a : ℕ} (qp : 0<q) (ha : a<q*s+1) :
     (parents (ClosedNeighborhoodRepair.graph q s) (q*s+1) a).card=s := by
   let N := q*s+1
   have large : s<N := by dsimp [N]; nlinarith
@@ -121,7 +121,7 @@ private theorem regular_fibre {q n d : ℕ} (bad : Bad q n d) :
     exact ⟨(R a).toList,by simp [size a ha],nodup_toList _,fun b hb =>
       ⟨(sub (decide_eq_true (mem_toList.mp hb))).1,decide_eq_true (mem_toList.mp hb)⟩⟩
 
-private theorem product_row_upper {G H : CH.Digraph} {K n a : ℕ} (np : 0<n) :
+theorem product_row_upper {G H : CH.Digraph} {K n a : ℕ} (np : 0<n) :
     (BRq3.outN (product G H n) (range (K*n)) a).card ≤
       (BRq3.outN G (range K) (a/n)).card*n + (BRq3.outN H (range n) (a%n)).card := by
   let S := BRq3.outN G (range K) (a/n)
