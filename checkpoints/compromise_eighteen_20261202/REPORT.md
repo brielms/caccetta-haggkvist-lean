@@ -1,5 +1,13 @@
 # Degree eighteen on the triangle row
 
+## Return counts and deletion at 21:00 UTC
+
+Lean verified that order 54 cannot have maximum indegree 20 if all such maxima have zero returns. The proof uses the 76-entry packed replay and the general packing argument. Counts 1 through 7 have since finished separate positive-return replays. The other positive cases are being replayed on the named verification and maximum-20 runtimes. The unconditional ceiling still awaits the theorem combining all fifteen positive counts. [Conditional ceiling](max20/PackedCase.lean), [packed receipts](max20/receipt.log), [case report](max20/REPORT.md)
+
+At maximum 19, all three low return counts remain open. Lean verified an exterior-neighbor bound and a nonreturning neutral whose two directions together carry at least 22 two-step paths when the return count is 1 or 2. A simultaneous switching argument, valid at every degree, forces fourteen nonreturning vertices that every first neighbor can reach in at most two steps once the maximum-19 ceiling holds throughout the family of regular graphs. The three- and four-label linear relaxations with that condition were feasible at all three return counts. A feasible relaxation does not construct a graph. [Exterior neighbor](et_Shell.lean), [path counts](low19/PositiveIncome.lean), [simultaneous switching](../compromise_generic_20261201/cg_SimultaneousReturns.lean), [relaxation](forced_reach.py)
+
+There is also a new unconditional restriction on each four-vertex deletion at degree 18 and order 54. The surviving rows must lose at least two heads in total after each surviving row is allowed one lost head. The proof uses degree 17 on the deficiency completion. Its general form holds for arbitrary cutoff and degrees. [Order 54](et_FourDeletion.lean), [general deletion cost](../triangle_arbitrary_20261202/deletion/DeletionCost.lean)
+
 ## Order 54 on 2 December, 20:30 UTC
 
 Lean verified that every vertex of a triangle-free, digon-free 18-outregular candidate has indegree at most 20 and at least 15 strict second neighbors. When the maximum indegree is 19, every maximum shares an out-neighbor with at most two neutral vertices. The latter theorem joins the 14 individual checked return counts from 3 through 16. At maximum indegree 20, if all maxima have zero returns, their closed outgoing neighborhoods pack disjointly, so at most two maxima exist. The three theorem files passed targeted Lean 4.35.0 replay with zero diagnostics and guarded axiom checks. [Ceiling and second neighborhood](et_Ceiling.lean), [return bound](et_Return19.lean), [packing theorem](max20/ZeroMaxima.lean), [individual table receipts](return19/receipts)

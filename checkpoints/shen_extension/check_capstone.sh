@@ -3439,8 +3439,10 @@ compile "checkpoints/compromise_generic_20261201/cg_CompletedReturns.lean"
 compile "checkpoints/compromise_eighteen_20261202/et_Ceiling.lean"
 compile "checkpoints/compromise_eighteen_20261202/max20/ZeroMaxima.lean"
 r18=checkpoints/compromise_eighteen_20261202
-for sub in r{3..8}; do
-  folder="$r18/compact/$sub"
+compile "$r18/max20/Palette.lean"
+compile "$r18/max20/Window.lean"
+compile "$r18/max20/PackedReplay.lean"
+for folder in "$r18"/compact/r{3..8} "$r18"/max20/packed; do
   for src in "$folder"/g[0-9]*.lean "$folder"/weights.lean "$folder"/data.lean \
       "$folder"/proof[0-9]*.lean "$folder"/factors.lean "$folder"/p[0-9]*.lean "$folder"/checks.lean; do
     compile "$src"
@@ -3452,7 +3454,12 @@ for sub in r{9..16}; do
     compile "$src"
   done
 done
-compile "checkpoints/compromise_eighteen_20261202/et_Return19.lean"
+compile "$r18/max20/PackedCase.lean"
+compile "$r18/et_Return19.lean"
+compile "checkpoints/compromise_generic_20261201/cg_SimultaneousReturns.lean"
+compile "checkpoints/triangle_arbitrary_20261202/ShellSegment.lean"
+compile "checkpoints/triangle_arbitrary_20261202/ShellReturns.lean"
+compile "checkpoints/compromise_eighteen_20261202/et_Shell.lean"
 
 compile "checkpoints/triangle_arbitrary_20261202/payment/SquareInduction.lean"
 compile "checkpoints/triangle_arbitrary_20261202/deletion/SquareObstruction.lean"
@@ -3490,6 +3497,15 @@ compile "checkpoints/triangle_arbitrary_20261202/cofinal/VoltageObstruction.lean
 compile "checkpoints/triangle_arbitrary_20261202/cofinal/ForcedPattern.lean"
 compile "checkpoints/triangle_arbitrary_20261202/cofinal/ProjectionBudget.lean"
 compile "checkpoints/triangle_arbitrary_20261202/RectangleFrontier.lean"
+
+compile "checkpoints/triangle_arbitrary_20261202/deletion/DeletionCost.lean"
+compile "checkpoints/compromise_eighteen_20261202/et_FourDeletion.lean"
+compile "checkpoints/triangle_arbitrary_20261202/deletion/CopiedHeads.lean"
+compile "checkpoints/compromise_eighteen_20261202/low19/PositiveMass.lean"
+compile "checkpoints/compromise_eighteen_20261202/low19/PositiveIncome.lean"
+for src in AlternatingSupport MarkedPayment TightPayment FloorDescent AmbientPayment; do
+  compile "checkpoints/triangle_arbitrary_20261202/payment/$src.lean"
+done
 
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report

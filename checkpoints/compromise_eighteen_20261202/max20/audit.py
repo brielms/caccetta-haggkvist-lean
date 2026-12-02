@@ -1,8 +1,6 @@
 """Re-evaluate the fifteen archived positive-return tables using Python integers."""
 import hashlib
-import io
 import json
-import pathlib
 import tarfile
 from collections import defaultdict
 

@@ -39,11 +39,22 @@ def pivot_samples(k,sizes,groups,pivot):
         yield colours,arcs
 
 
+def split_forced_columns(sizes, groups, pivot, rho, forced_columns):
+    if forced_columns is not None:
+        if pivot is not None or rho is None or not 0 <= forced_columns <= sizes[COLUMN]:
+            raise ValueError("The reach split requires a nonpooled frame and its own column class")
+        spare = sizes[COLUMN] - forced_columns
+        if spare:
+            sizes[COLUMN] = forced_columns
+            sizes.append(spare)
+            groups.append(COLUMN)
+
+
 def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=False, pivot=None, deletion=False,
            no_rich_return=False,common_heads=False,saturated_zero=False,completion=False,max_returns=None,max_reach=False,maximum_count=None,reverse_spare=False,row_case=None,protected=False,
            shared=None,partner_bounds=None,extremal=False,partner_center=False,partner_ports=None,
            shared_ceiling=None,partner_reach=False,parent_cap=False,uniform_shared=None,aggregate=False,partner_rank=None,
-           shared_row_floor=None,class_floors=None):
+           shared_row_floor=None,class_floors=None,forced_columns=None,deletion_cost=False):
     z = n-1-d-h
     pooled = rho is None
     sizes = [d, z if pooled else rho, 0 if pooled else z-rho, h]
@@ -62,6 +73,7 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
         sizes[special] -= 1
         sizes.append(1)
         groups.append(special)
+    split_forced_columns(sizes, groups, pivot, rho, forced_columns)
     if min(sizes) < 0:
         raise ValueError("Incompatible population sizes")
     rows = [{}, {}]
@@ -85,6 +97,11 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                                                     for j,b in enumerate(marked)))
                 def extended(f):
                     return sum(f(i) for i in marked) + extension*f(v)
+                if forced_columns is not None and colours[u] == ROW:
+                    for other in marked[1:]:
+                        if raw[other] == COLUMN and not arc(u, other):
+                            paths = extended(lambda i: arc(u, i) * arc(i, other))
+                            ub[flag, ("forced_reach", raw[other])] += 1 - paths
                 if class_floors is not None:
                     a=colours[u]
                     ub[flag,("floor",a)]+=class_floors[a]-int(a==ROW)-extended(lambda i:arc(i,u))
@@ -267,6 +284,13 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                         def contribution(x):
                             return 3*int(x in S or any(edge(x,s) for s in S))+2*int(common(x))
                         ub[flag,"common_"+name]+=extended(contribution)+contribution(k)+1+3*d-3*n
+                if deletion_cost:
+                    if k != 4 or d < 5 or not 4 < n <= 3*d:
+                        raise ValueError("Four deletions require the previous triangle rung and at least five heads")
+                    # Delete the root and the three fixed labels. Every survivor
+                    # pays once for each deleted head after the first.
+                    hits = int(colours[v] == PARENT) + sum(arc(v, i) for i in marked)
+                    ub[flag, "four_deletion_cost"] += 3*d + 2 - n - extension * max(0, hits - 1)
                 if deletion:
                     assert k == 4 and 3 < n <= 3*d
                     # A previous degree-(d-1) rung forces a survivor that hits
@@ -281,7 +305,7 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                     if colour!=PARENT:
                         eq[flag,colour] += extended(lambda i: raw[i]==colour)-sizes[colour]
                 a = colours[u]
-                if raw[u]==4 and pivot not in ("shared-row","only-shared-row","incoming-row","miss-neutral"):
+                if raw[u]==4 and special is not None and pivot not in ("shared-row","only-shared-row","incoming-row","miss-neutral"):
                     if pivot=="high-row":
                         ub[flag,"high_row"] += d-1-extended(lambda i: arc(i,u))
                     else:

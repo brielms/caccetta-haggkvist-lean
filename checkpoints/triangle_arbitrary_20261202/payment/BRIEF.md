@@ -13,3 +13,10 @@ Generalize the four-cycle support obstruction to orders `n=3*d−t`. Keep the op
 Use the merged harmonic inequality and induced-subset arguments on tight supporting vertices and column classes. Aim to exclude all supports at the exact frontier. Look for an arbitrary-support counting law. Formalize a genuine strengthening or a decisive obstruction.
 
 Work in this lane in the verify/compromise-nine-tower Git worktree. Record the exact remaining implication. For any computational probe read the current colab-cli skill and use a dedicated named durable job with PID, log and exit record. The previously assigned runtimes have expired. The coordinator handles branch publication and CI.
+## Continue from the induced square
+
+Pursue the unrestricted triangle through equality distributions. Try a genuine descent on tight support or a uniform contradiction combining an induced support square with the other positive marks. Check whether the maximum and minimum weighted rows can be made to occur at the same vertex; use the existing primed-column and incompatible-weight obstructions as controls. Read the earlier briefs and reports and corpus. Write only in this lane, use a dedicated named durable Colab CLI session for any probe and maintain the report. Coordinator handles Lean checking and publication.
+
+## Next descent after the ambient theorem
+
+Use the verified original-support surplus to advance the ordinary inequality. In the lower-floor branch, minimize the floor over all regular candidates on the same carrier and derive a terminal structural property. In the surplus branch, seek a degree-independent way to transfer the positive weight to an ordinary tight or low-indegree row, or a finite obstruction to such a transfer. Preserve any genuine theorem at free degree and write the exact missing step. Run computational probes only through a detached, named Colab CLI job and coordinate any shared runtime with the verifier. Continue until the general case has closed or there is a precise new obstruction and a next reduction.
