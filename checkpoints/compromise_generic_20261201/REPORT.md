@@ -1,5 +1,11 @@
 # Generic compromise payment
 
+## Joint budget for parents in both root layers
+
+Lean checked [row_parent_budget and frame_parent_budget](cg_NeighbourhoodBudget.lean). Let A be the rows of a root and B its rows and second neighbours together. Write t for the number of rows hit by a vertex u and p for its number of parents in B. At every vertex in B with t positive, 3p + 2t + 4 ≤ 3|B ∖ A|. This strengthens the previous row inequality by counting column parents too. The underlying packing statement applies to arbitrary sets, minimum degrees and small-set divisors. Choose a low-degree member of the rows hit by u. Its other heads, the parents of u, and the rows hit by u occupy disjoint parts of B with u removed.
+
+Taking B to be the entire carrier gives 3 in(u) + 5d + 4 ≤ 3n. The Lean axiom guards passed. The [maximum-indegree experiment](root_budget_flags.py) applies the joint budget at a root of largest indegree h. A neutral label may be any label outside the root, its heads and its parents. At degree eleven and order 33 only h = 11, 12, 13 are possible. Four-label numerical relaxations without splitting the neutral class are infeasible at 11 and 13, and feasible at 12. See the [detached Colab log](maxroot11_four.log). These three solver statuses establish no new order theorem.
+
 ## 1 December — signed extension counting for any finite population
 
 Lean checked [excludes_affine](cg_FlagExtension.lean). Let B be any finite population, k < |B|, and assign each rooted k-subset S a signed bias and one signed integer contribution per population member. If each rooted bias plus the full population contribution is nonpositive, the corresponding extensions cannot sum to a strictly positive score on every (k+1)-subset. Deleting a member of an enlarged sample and adjoining a fresh member to the smaller sample give inverse enumerations. The proof has no hypothesis about degree, cutoff, colours or graph structure. The multiplicity of each extension is |B| − k.

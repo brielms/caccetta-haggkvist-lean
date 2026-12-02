@@ -2,6 +2,12 @@
 
 Written by the coordinator from the climber's status message (the harness does not let the subagent write report files). Newest first.
 
+## Joint row budget and lighter certificate replay
+
+The [joint budget](../compromise_generic_20261201/cg_NeighbourhoodBudget.lean) now counts incoming arcs from columns as well as rows. At nine columns the right-hand side of the inequality is 27. A [four-label experiment](supplier_joint4.log) using this stronger constraint still admits fractional solutions on the twenty frame labels for each of one, two and three returns. This leaves the arbitrary-order supplier open.
+
+The order-33 proof and its order wrapper compiled locally with the three finite return-case tables supplied as explicit hypotheses, and only the standard axioms appeared. The first split replay uncovered an elaboration recursion limit when joining each group of orientations. The [replacement](el_FlagLocal.lean) proves the join once with the palette index free. A full pilot palette passed on Colab. All three complete case files are being checked by the pinned kernel under the detached wrapper `/content/flag-kcheck-run.sh` in the session `tri11-flag-kernel`; the PID, log and exit status use the matching prefix. Individual logs and exit codes are `/content/flag-kcheck-{1,2,3}.{log,rc}`. The full range 23–33 awaits those three checks and the unconditional theorem.
+
 ## 1 December — Lean connects the certificates to the order-33 graph
 
 Lean checked the [population bound](el_FlagFrame.lean), the [four-label score identity](el_FlagSample.lean) and the [contradiction from checked blocks](el_FlagBridge.lean). The last theorem accepts precisely sixteen Boolean block checks for the actual number of returning columns. It bounds the extension sum on the 32 nonroot vertices from above by zero, while the certificate forces strict positivity on every four-subset. All three files completed with exit zero and no warnings. The exact return cases still needed are 1, 2 and 3.

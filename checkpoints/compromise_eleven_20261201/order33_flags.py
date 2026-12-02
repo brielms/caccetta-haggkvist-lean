@@ -55,7 +55,8 @@ def rooted_flag(colours, arcs):
                for tail in permutations(range(1,k)) for p in [(0,)+tail])
 
 
-def solve(k, rho, method, seconds, certificate=None, ablate=False, frame_only=False, pooled=False, families=None):
+def solve(k, rho, method, seconds, certificate=None, ablate=False, frame_only=False, pooled=False,
+          families=None, joint_parents=False):
     sizes = (11, 9 if pooled else rho, 0 if pooled else 9-rho, 0 if frame_only else 12)
     n = sum(sizes)
     extensions = n-k+1
@@ -106,7 +107,7 @@ def solve(k, rho, method, seconds, certificate=None, ablate=False, frame_only=Fa
                     ub[flag,"cost"] += 10+3*p+2*ret-3*delta
                 if col == ROW:
                     e = 9 - extended(lambda a: (colours[a] in (COLUMN,RETURN))*edge(u,a))
-                    pin = extended(lambda a: (colours[a]==ROW)*edge(a,u))
+                    pin = extended(lambda a: (colours[a]==ROW or (joint_parents and colours[a]!=PARENT))*edge(a,u))
                     ub[flag,"rowgrowth"] += 3*pin+2*e-19
                     ub[flag,"sees_return"] += 1-extended(lambda a:(colours[a]==RETURN)*edge(u,a))
                     bounds = charge_bounds.setdefault(flag, {"sees_return":1})
@@ -234,8 +235,10 @@ if __name__ == "__main__":
     args.add_argument("--ablate", action="store_true")
     args.add_argument("--frame-only", action="store_true")
     args.add_argument("--pooled-columns", action="store_true")
+    args.add_argument("--joint-parents", action="store_true",
+                      help="Count row and column predecessors together in the row growth inequality")
     args.add_argument("--families", help="Comma-separated inequality families to retain")
     spec = args.parse_args()
     for rho in spec.rho:
         solve(spec.k,rho,spec.method,spec.seconds,spec.certificate,spec.ablate,spec.frame_only,
-              spec.pooled_columns,spec.families.split(",") if spec.families else None)
+              spec.pooled_columns,spec.families.split(",") if spec.families else None,spec.joint_parents)

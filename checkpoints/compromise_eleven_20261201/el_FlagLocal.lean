@@ -93,6 +93,18 @@ def checkPalette (rho p : Nat) : Bool :=
 def checkPaletteBlock (rho block : Nat) : Bool :=
   (List.range 16).all (fun i => checkPalette rho (16*block+i))
 
+theorem checkPalette_of_full (rho p : Nat)
+    (full : checkBlock rho (p/64%4) (p/16%4) (p/4%4) (p%4) 0 729 = true) :
+    checkPalette rho p = true := by
+  simp only [checkPalette, full, Bool.or_true]
+
+theorem coverPalettes (rho : Nat) (all : ∀ p : Fin 256, checkPalette rho p.val = true)
+    (b : Fin 16) : checkPaletteBlock rho b.val = true := by
+  apply List.all_eq_true.mpr
+  intro i hi
+  have bound := List.mem_range.mp hi
+  exact all ⟨16*b.val+i,by omega⟩
+
 theorem coverOrientations (rho a b c d : Nat)
     (blocks : ∀ i : Fin 27, checkBlock rho a b c d (27*i.val) 27 = true) :
     checkBlock rho a b c d 0 729 = true := by

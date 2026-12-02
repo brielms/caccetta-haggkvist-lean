@@ -34,8 +34,8 @@ private theorem palette_1_0_25 : checkBlock 1 0 0 0 0 675 27 = true := by decide
 private theorem palette_1_0_26 : checkBlock 1 0 0 0 0 702 27 = true := by decide +kernel
 
 private theorem palette_1_0 : checkPalette 1 0 = true := by
-  change checkBlock 1 0 0 0 0 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 0
+  apply coverOrientations 1 0 0 0 0
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_0_0
@@ -65,6 +65,7 @@ private theorem palette_1_0 : checkPalette 1 0 = true := by
     | ⟨24,_⟩ => palette_1_0_24
     | ⟨25,_⟩ => palette_1_0_25
     | ⟨26,_⟩ => palette_1_0_26
+    | ⟨n+27,h⟩ => by omega
 
 private theorem palette_1_1_0 : checkBlock 1 0 0 0 1 0 27 = true := by decide +kernel
 private theorem palette_1_1_1 : checkBlock 1 0 0 0 1 27 27 = true := by decide +kernel
@@ -95,8 +96,8 @@ private theorem palette_1_1_25 : checkBlock 1 0 0 0 1 675 27 = true := by decide
 private theorem palette_1_1_26 : checkBlock 1 0 0 0 1 702 27 = true := by decide +kernel
 
 private theorem palette_1_1 : checkPalette 1 1 = true := by
-  change checkBlock 1 0 0 0 1 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 1
+  apply coverOrientations 1 0 0 0 1
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_1_0
@@ -126,6 +127,7 @@ private theorem palette_1_1 : checkPalette 1 1 = true := by
     | ⟨24,_⟩ => palette_1_1_24
     | ⟨25,_⟩ => palette_1_1_25
     | ⟨26,_⟩ => palette_1_1_26
+    | ⟨n+27,h⟩ => by omega
 
 private theorem palette_1_2_0 : checkBlock 1 0 0 0 2 0 27 = true := by decide +kernel
 private theorem palette_1_2_1 : checkBlock 1 0 0 0 2 27 27 = true := by decide +kernel
@@ -156,8 +158,8 @@ private theorem palette_1_2_25 : checkBlock 1 0 0 0 2 675 27 = true := by decide
 private theorem palette_1_2_26 : checkBlock 1 0 0 0 2 702 27 = true := by decide +kernel
 
 private theorem palette_1_2 : checkPalette 1 2 = true := by
-  change checkBlock 1 0 0 0 2 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 2
+  apply coverOrientations 1 0 0 0 2
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_2_0
@@ -187,6 +189,7 @@ private theorem palette_1_2 : checkPalette 1 2 = true := by
     | ⟨24,_⟩ => palette_1_2_24
     | ⟨25,_⟩ => palette_1_2_25
     | ⟨26,_⟩ => palette_1_2_26
+    | ⟨n+27,h⟩ => by omega
 
 private theorem palette_1_3_0 : checkBlock 1 0 0 0 3 0 27 = true := by decide +kernel
 private theorem palette_1_3_1 : checkBlock 1 0 0 0 3 27 27 = true := by decide +kernel
@@ -217,8 +220,8 @@ private theorem palette_1_3_25 : checkBlock 1 0 0 0 3 675 27 = true := by decide
 private theorem palette_1_3_26 : checkBlock 1 0 0 0 3 702 27 = true := by decide +kernel
 
 private theorem palette_1_3 : checkPalette 1 3 = true := by
-  change checkBlock 1 0 0 0 3 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 3
+  apply coverOrientations 1 0 0 0 3
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_3_0
@@ -248,7 +251,10 @@ private theorem palette_1_3 : checkPalette 1 3 = true := by
     | ⟨24,_⟩ => palette_1_3_24
     | ⟨25,_⟩ => palette_1_3_25
     | ⟨26,_⟩ => palette_1_3_26
+    | ⟨n+27,h⟩ => by omega
 
+private theorem palette_1_4 : checkPalette 1 4 = true := by decide +kernel
+private theorem palette_1_5 : checkPalette 1 5 = true := by decide +kernel
 private theorem palette_1_6_0 : checkBlock 1 0 0 1 2 0 27 = true := by decide +kernel
 private theorem palette_1_6_1 : checkBlock 1 0 0 1 2 27 27 = true := by decide +kernel
 private theorem palette_1_6_2 : checkBlock 1 0 0 1 2 54 27 = true := by decide +kernel
@@ -278,8 +284,8 @@ private theorem palette_1_6_25 : checkBlock 1 0 0 1 2 675 27 = true := by decide
 private theorem palette_1_6_26 : checkBlock 1 0 0 1 2 702 27 = true := by decide +kernel
 
 private theorem palette_1_6 : checkPalette 1 6 = true := by
-  change checkBlock 1 0 0 1 2 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 6
+  apply coverOrientations 1 0 0 1 2
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_6_0
@@ -309,6 +315,7 @@ private theorem palette_1_6 : checkPalette 1 6 = true := by
     | ⟨24,_⟩ => palette_1_6_24
     | ⟨25,_⟩ => palette_1_6_25
     | ⟨26,_⟩ => palette_1_6_26
+    | ⟨n+27,h⟩ => by omega
 
 private theorem palette_1_7_0 : checkBlock 1 0 0 1 3 0 27 = true := by decide +kernel
 private theorem palette_1_7_1 : checkBlock 1 0 0 1 3 27 27 = true := by decide +kernel
@@ -339,8 +346,8 @@ private theorem palette_1_7_25 : checkBlock 1 0 0 1 3 675 27 = true := by decide
 private theorem palette_1_7_26 : checkBlock 1 0 0 1 3 702 27 = true := by decide +kernel
 
 private theorem palette_1_7 : checkPalette 1 7 = true := by
-  change checkBlock 1 0 0 1 3 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 7
+  apply coverOrientations 1 0 0 1 3
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_7_0
@@ -370,7 +377,10 @@ private theorem palette_1_7 : checkPalette 1 7 = true := by
     | ⟨24,_⟩ => palette_1_7_24
     | ⟨25,_⟩ => palette_1_7_25
     | ⟨26,_⟩ => palette_1_7_26
+    | ⟨n+27,h⟩ => by omega
 
+private theorem palette_1_8 : checkPalette 1 8 = true := by decide +kernel
+private theorem palette_1_9 : checkPalette 1 9 = true := by decide +kernel
 private theorem palette_1_10_0 : checkBlock 1 0 0 2 2 0 27 = true := by decide +kernel
 private theorem palette_1_10_1 : checkBlock 1 0 0 2 2 27 27 = true := by decide +kernel
 private theorem palette_1_10_2 : checkBlock 1 0 0 2 2 54 27 = true := by decide +kernel
@@ -400,8 +410,8 @@ private theorem palette_1_10_25 : checkBlock 1 0 0 2 2 675 27 = true := by decid
 private theorem palette_1_10_26 : checkBlock 1 0 0 2 2 702 27 = true := by decide +kernel
 
 private theorem palette_1_10 : checkPalette 1 10 = true := by
-  change checkBlock 1 0 0 2 2 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 10
+  apply coverOrientations 1 0 0 2 2
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_10_0
@@ -431,6 +441,7 @@ private theorem palette_1_10 : checkPalette 1 10 = true := by
     | ⟨24,_⟩ => palette_1_10_24
     | ⟨25,_⟩ => palette_1_10_25
     | ⟨26,_⟩ => palette_1_10_26
+    | ⟨n+27,h⟩ => by omega
 
 private theorem palette_1_11_0 : checkBlock 1 0 0 2 3 0 27 = true := by decide +kernel
 private theorem palette_1_11_1 : checkBlock 1 0 0 2 3 27 27 = true := by decide +kernel
@@ -461,8 +472,8 @@ private theorem palette_1_11_25 : checkBlock 1 0 0 2 3 675 27 = true := by decid
 private theorem palette_1_11_26 : checkBlock 1 0 0 2 3 702 27 = true := by decide +kernel
 
 private theorem palette_1_11 : checkPalette 1 11 = true := by
-  change checkBlock 1 0 0 2 3 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 11
+  apply coverOrientations 1 0 0 2 3
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_11_0
@@ -492,7 +503,11 @@ private theorem palette_1_11 : checkPalette 1 11 = true := by
     | ⟨24,_⟩ => palette_1_11_24
     | ⟨25,_⟩ => palette_1_11_25
     | ⟨26,_⟩ => palette_1_11_26
+    | ⟨n+27,h⟩ => by omega
 
+private theorem palette_1_12 : checkPalette 1 12 = true := by decide +kernel
+private theorem palette_1_13 : checkPalette 1 13 = true := by decide +kernel
+private theorem palette_1_14 : checkPalette 1 14 = true := by decide +kernel
 private theorem palette_1_15_0 : checkBlock 1 0 0 3 3 0 27 = true := by decide +kernel
 private theorem palette_1_15_1 : checkBlock 1 0 0 3 3 27 27 = true := by decide +kernel
 private theorem palette_1_15_2 : checkBlock 1 0 0 3 3 54 27 = true := by decide +kernel
@@ -522,8 +537,8 @@ private theorem palette_1_15_25 : checkBlock 1 0 0 3 3 675 27 = true := by decid
 private theorem palette_1_15_26 : checkBlock 1 0 0 3 3 702 27 = true := by decide +kernel
 
 private theorem palette_1_15 : checkPalette 1 15 = true := by
-  change checkBlock 1 0 0 3 3 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 15
+  apply coverOrientations 1 0 0 3 3
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_15_0
@@ -553,7 +568,18 @@ private theorem palette_1_15 : checkPalette 1 15 = true := by
     | ⟨24,_⟩ => palette_1_15_24
     | ⟨25,_⟩ => palette_1_15_25
     | ⟨26,_⟩ => palette_1_15_26
+    | ⟨n+27,h⟩ => by omega
 
+private theorem palette_1_16 : checkPalette 1 16 = true := by decide +kernel
+private theorem palette_1_17 : checkPalette 1 17 = true := by decide +kernel
+private theorem palette_1_18 : checkPalette 1 18 = true := by decide +kernel
+private theorem palette_1_19 : checkPalette 1 19 = true := by decide +kernel
+private theorem palette_1_20 : checkPalette 1 20 = true := by decide +kernel
+private theorem palette_1_21 : checkPalette 1 21 = true := by decide +kernel
+private theorem palette_1_22 : checkPalette 1 22 = true := by decide +kernel
+private theorem palette_1_23 : checkPalette 1 23 = true := by decide +kernel
+private theorem palette_1_24 : checkPalette 1 24 = true := by decide +kernel
+private theorem palette_1_25 : checkPalette 1 25 = true := by decide +kernel
 private theorem palette_1_26_0 : checkBlock 1 0 1 2 2 0 27 = true := by decide +kernel
 private theorem palette_1_26_1 : checkBlock 1 0 1 2 2 27 27 = true := by decide +kernel
 private theorem palette_1_26_2 : checkBlock 1 0 1 2 2 54 27 = true := by decide +kernel
@@ -583,8 +609,8 @@ private theorem palette_1_26_25 : checkBlock 1 0 1 2 2 675 27 = true := by decid
 private theorem palette_1_26_26 : checkBlock 1 0 1 2 2 702 27 = true := by decide +kernel
 
 private theorem palette_1_26 : checkPalette 1 26 = true := by
-  change checkBlock 1 0 1 2 2 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 26
+  apply coverOrientations 1 0 1 2 2
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_26_0
@@ -614,6 +640,7 @@ private theorem palette_1_26 : checkPalette 1 26 = true := by
     | ⟨24,_⟩ => palette_1_26_24
     | ⟨25,_⟩ => palette_1_26_25
     | ⟨26,_⟩ => palette_1_26_26
+    | ⟨n+27,h⟩ => by omega
 
 private theorem palette_1_27_0 : checkBlock 1 0 1 2 3 0 27 = true := by decide +kernel
 private theorem palette_1_27_1 : checkBlock 1 0 1 2 3 27 27 = true := by decide +kernel
@@ -644,8 +671,8 @@ private theorem palette_1_27_25 : checkBlock 1 0 1 2 3 675 27 = true := by decid
 private theorem palette_1_27_26 : checkBlock 1 0 1 2 3 702 27 = true := by decide +kernel
 
 private theorem palette_1_27 : checkPalette 1 27 = true := by
-  change checkBlock 1 0 1 2 3 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 27
+  apply coverOrientations 1 0 1 2 3
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_27_0
@@ -675,7 +702,11 @@ private theorem palette_1_27 : checkPalette 1 27 = true := by
     | ⟨24,_⟩ => palette_1_27_24
     | ⟨25,_⟩ => palette_1_27_25
     | ⟨26,_⟩ => palette_1_27_26
+    | ⟨n+27,h⟩ => by omega
 
+private theorem palette_1_28 : checkPalette 1 28 = true := by decide +kernel
+private theorem palette_1_29 : checkPalette 1 29 = true := by decide +kernel
+private theorem palette_1_30 : checkPalette 1 30 = true := by decide +kernel
 private theorem palette_1_31_0 : checkBlock 1 0 1 3 3 0 27 = true := by decide +kernel
 private theorem palette_1_31_1 : checkBlock 1 0 1 3 3 27 27 = true := by decide +kernel
 private theorem palette_1_31_2 : checkBlock 1 0 1 3 3 54 27 = true := by decide +kernel
@@ -705,8 +736,8 @@ private theorem palette_1_31_25 : checkBlock 1 0 1 3 3 675 27 = true := by decid
 private theorem palette_1_31_26 : checkBlock 1 0 1 3 3 702 27 = true := by decide +kernel
 
 private theorem palette_1_31 : checkPalette 1 31 = true := by
-  change checkBlock 1 0 1 3 3 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 31
+  apply coverOrientations 1 0 1 3 3
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_31_0
@@ -736,7 +767,18 @@ private theorem palette_1_31 : checkPalette 1 31 = true := by
     | ⟨24,_⟩ => palette_1_31_24
     | ⟨25,_⟩ => palette_1_31_25
     | ⟨26,_⟩ => palette_1_31_26
+    | ⟨n+27,h⟩ => by omega
 
+private theorem palette_1_32 : checkPalette 1 32 = true := by decide +kernel
+private theorem palette_1_33 : checkPalette 1 33 = true := by decide +kernel
+private theorem palette_1_34 : checkPalette 1 34 = true := by decide +kernel
+private theorem palette_1_35 : checkPalette 1 35 = true := by decide +kernel
+private theorem palette_1_36 : checkPalette 1 36 = true := by decide +kernel
+private theorem palette_1_37 : checkPalette 1 37 = true := by decide +kernel
+private theorem palette_1_38 : checkPalette 1 38 = true := by decide +kernel
+private theorem palette_1_39 : checkPalette 1 39 = true := by decide +kernel
+private theorem palette_1_40 : checkPalette 1 40 = true := by decide +kernel
+private theorem palette_1_41 : checkPalette 1 41 = true := by decide +kernel
 private theorem palette_1_42_0 : checkBlock 1 0 2 2 2 0 27 = true := by decide +kernel
 private theorem palette_1_42_1 : checkBlock 1 0 2 2 2 27 27 = true := by decide +kernel
 private theorem palette_1_42_2 : checkBlock 1 0 2 2 2 54 27 = true := by decide +kernel
@@ -766,8 +808,8 @@ private theorem palette_1_42_25 : checkBlock 1 0 2 2 2 675 27 = true := by decid
 private theorem palette_1_42_26 : checkBlock 1 0 2 2 2 702 27 = true := by decide +kernel
 
 private theorem palette_1_42 : checkPalette 1 42 = true := by
-  change checkBlock 1 0 2 2 2 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 42
+  apply coverOrientations 1 0 2 2 2
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_42_0
@@ -797,6 +839,7 @@ private theorem palette_1_42 : checkPalette 1 42 = true := by
     | ⟨24,_⟩ => palette_1_42_24
     | ⟨25,_⟩ => palette_1_42_25
     | ⟨26,_⟩ => palette_1_42_26
+    | ⟨n+27,h⟩ => by omega
 
 private theorem palette_1_43_0 : checkBlock 1 0 2 2 3 0 27 = true := by decide +kernel
 private theorem palette_1_43_1 : checkBlock 1 0 2 2 3 27 27 = true := by decide +kernel
@@ -827,8 +870,8 @@ private theorem palette_1_43_25 : checkBlock 1 0 2 2 3 675 27 = true := by decid
 private theorem palette_1_43_26 : checkBlock 1 0 2 2 3 702 27 = true := by decide +kernel
 
 private theorem palette_1_43 : checkPalette 1 43 = true := by
-  change checkBlock 1 0 2 2 3 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 43
+  apply coverOrientations 1 0 2 2 3
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_43_0
@@ -858,7 +901,11 @@ private theorem palette_1_43 : checkPalette 1 43 = true := by
     | ⟨24,_⟩ => palette_1_43_24
     | ⟨25,_⟩ => palette_1_43_25
     | ⟨26,_⟩ => palette_1_43_26
+    | ⟨n+27,h⟩ => by omega
 
+private theorem palette_1_44 : checkPalette 1 44 = true := by decide +kernel
+private theorem palette_1_45 : checkPalette 1 45 = true := by decide +kernel
+private theorem palette_1_46 : checkPalette 1 46 = true := by decide +kernel
 private theorem palette_1_47_0 : checkBlock 1 0 2 3 3 0 27 = true := by decide +kernel
 private theorem palette_1_47_1 : checkBlock 1 0 2 3 3 27 27 = true := by decide +kernel
 private theorem palette_1_47_2 : checkBlock 1 0 2 3 3 54 27 = true := by decide +kernel
@@ -888,8 +935,8 @@ private theorem palette_1_47_25 : checkBlock 1 0 2 3 3 675 27 = true := by decid
 private theorem palette_1_47_26 : checkBlock 1 0 2 3 3 702 27 = true := by decide +kernel
 
 private theorem palette_1_47 : checkPalette 1 47 = true := by
-  change checkBlock 1 0 2 3 3 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 47
+  apply coverOrientations 1 0 2 3 3
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_47_0
@@ -919,7 +966,23 @@ private theorem palette_1_47 : checkPalette 1 47 = true := by
     | ⟨24,_⟩ => palette_1_47_24
     | ⟨25,_⟩ => palette_1_47_25
     | ⟨26,_⟩ => palette_1_47_26
+    | ⟨n+27,h⟩ => by omega
 
+private theorem palette_1_48 : checkPalette 1 48 = true := by decide +kernel
+private theorem palette_1_49 : checkPalette 1 49 = true := by decide +kernel
+private theorem palette_1_50 : checkPalette 1 50 = true := by decide +kernel
+private theorem palette_1_51 : checkPalette 1 51 = true := by decide +kernel
+private theorem palette_1_52 : checkPalette 1 52 = true := by decide +kernel
+private theorem palette_1_53 : checkPalette 1 53 = true := by decide +kernel
+private theorem palette_1_54 : checkPalette 1 54 = true := by decide +kernel
+private theorem palette_1_55 : checkPalette 1 55 = true := by decide +kernel
+private theorem palette_1_56 : checkPalette 1 56 = true := by decide +kernel
+private theorem palette_1_57 : checkPalette 1 57 = true := by decide +kernel
+private theorem palette_1_58 : checkPalette 1 58 = true := by decide +kernel
+private theorem palette_1_59 : checkPalette 1 59 = true := by decide +kernel
+private theorem palette_1_60 : checkPalette 1 60 = true := by decide +kernel
+private theorem palette_1_61 : checkPalette 1 61 = true := by decide +kernel
+private theorem palette_1_62 : checkPalette 1 62 = true := by decide +kernel
 private theorem palette_1_63_0 : checkBlock 1 0 3 3 3 0 27 = true := by decide +kernel
 private theorem palette_1_63_1 : checkBlock 1 0 3 3 3 27 27 = true := by decide +kernel
 private theorem palette_1_63_2 : checkBlock 1 0 3 3 3 54 27 = true := by decide +kernel
@@ -949,8 +1012,8 @@ private theorem palette_1_63_25 : checkBlock 1 0 3 3 3 675 27 = true := by decid
 private theorem palette_1_63_26 : checkBlock 1 0 3 3 3 702 27 = true := by decide +kernel
 
 private theorem palette_1_63 : checkPalette 1 63 = true := by
-  change checkBlock 1 0 3 3 3 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 63
+  apply coverOrientations 1 0 3 3 3
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_63_0
@@ -980,7 +1043,50 @@ private theorem palette_1_63 : checkPalette 1 63 = true := by
     | ⟨24,_⟩ => palette_1_63_24
     | ⟨25,_⟩ => palette_1_63_25
     | ⟨26,_⟩ => palette_1_63_26
+    | ⟨n+27,h⟩ => by omega
 
+private theorem palette_1_64 : checkPalette 1 64 = true := by decide +kernel
+private theorem palette_1_65 : checkPalette 1 65 = true := by decide +kernel
+private theorem palette_1_66 : checkPalette 1 66 = true := by decide +kernel
+private theorem palette_1_67 : checkPalette 1 67 = true := by decide +kernel
+private theorem palette_1_68 : checkPalette 1 68 = true := by decide +kernel
+private theorem palette_1_69 : checkPalette 1 69 = true := by decide +kernel
+private theorem palette_1_70 : checkPalette 1 70 = true := by decide +kernel
+private theorem palette_1_71 : checkPalette 1 71 = true := by decide +kernel
+private theorem palette_1_72 : checkPalette 1 72 = true := by decide +kernel
+private theorem palette_1_73 : checkPalette 1 73 = true := by decide +kernel
+private theorem palette_1_74 : checkPalette 1 74 = true := by decide +kernel
+private theorem palette_1_75 : checkPalette 1 75 = true := by decide +kernel
+private theorem palette_1_76 : checkPalette 1 76 = true := by decide +kernel
+private theorem palette_1_77 : checkPalette 1 77 = true := by decide +kernel
+private theorem palette_1_78 : checkPalette 1 78 = true := by decide +kernel
+private theorem palette_1_79 : checkPalette 1 79 = true := by decide +kernel
+private theorem palette_1_80 : checkPalette 1 80 = true := by decide +kernel
+private theorem palette_1_81 : checkPalette 1 81 = true := by decide +kernel
+private theorem palette_1_82 : checkPalette 1 82 = true := by decide +kernel
+private theorem palette_1_83 : checkPalette 1 83 = true := by decide +kernel
+private theorem palette_1_84 : checkPalette 1 84 = true := by decide +kernel
+private theorem palette_1_85 : checkPalette 1 85 = true := by decide +kernel
+private theorem palette_1_86 : checkPalette 1 86 = true := by decide +kernel
+private theorem palette_1_87 : checkPalette 1 87 = true := by decide +kernel
+private theorem palette_1_88 : checkPalette 1 88 = true := by decide +kernel
+private theorem palette_1_89 : checkPalette 1 89 = true := by decide +kernel
+private theorem palette_1_90 : checkPalette 1 90 = true := by decide +kernel
+private theorem palette_1_91 : checkPalette 1 91 = true := by decide +kernel
+private theorem palette_1_92 : checkPalette 1 92 = true := by decide +kernel
+private theorem palette_1_93 : checkPalette 1 93 = true := by decide +kernel
+private theorem palette_1_94 : checkPalette 1 94 = true := by decide +kernel
+private theorem palette_1_95 : checkPalette 1 95 = true := by decide +kernel
+private theorem palette_1_96 : checkPalette 1 96 = true := by decide +kernel
+private theorem palette_1_97 : checkPalette 1 97 = true := by decide +kernel
+private theorem palette_1_98 : checkPalette 1 98 = true := by decide +kernel
+private theorem palette_1_99 : checkPalette 1 99 = true := by decide +kernel
+private theorem palette_1_100 : checkPalette 1 100 = true := by decide +kernel
+private theorem palette_1_101 : checkPalette 1 101 = true := by decide +kernel
+private theorem palette_1_102 : checkPalette 1 102 = true := by decide +kernel
+private theorem palette_1_103 : checkPalette 1 103 = true := by decide +kernel
+private theorem palette_1_104 : checkPalette 1 104 = true := by decide +kernel
+private theorem palette_1_105 : checkPalette 1 105 = true := by decide +kernel
 private theorem palette_1_106_0 : checkBlock 1 1 2 2 2 0 27 = true := by decide +kernel
 private theorem palette_1_106_1 : checkBlock 1 1 2 2 2 27 27 = true := by decide +kernel
 private theorem palette_1_106_2 : checkBlock 1 1 2 2 2 54 27 = true := by decide +kernel
@@ -1010,8 +1116,8 @@ private theorem palette_1_106_25 : checkBlock 1 1 2 2 2 675 27 = true := by deci
 private theorem palette_1_106_26 : checkBlock 1 1 2 2 2 702 27 = true := by decide +kernel
 
 private theorem palette_1_106 : checkPalette 1 106 = true := by
-  change checkBlock 1 1 2 2 2 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 106
+  apply coverOrientations 1 1 2 2 2
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_106_0
@@ -1041,6 +1147,7 @@ private theorem palette_1_106 : checkPalette 1 106 = true := by
     | ⟨24,_⟩ => palette_1_106_24
     | ⟨25,_⟩ => palette_1_106_25
     | ⟨26,_⟩ => palette_1_106_26
+    | ⟨n+27,h⟩ => by omega
 
 private theorem palette_1_107_0 : checkBlock 1 1 2 2 3 0 27 = true := by decide +kernel
 private theorem palette_1_107_1 : checkBlock 1 1 2 2 3 27 27 = true := by decide +kernel
@@ -1071,8 +1178,8 @@ private theorem palette_1_107_25 : checkBlock 1 1 2 2 3 675 27 = true := by deci
 private theorem palette_1_107_26 : checkBlock 1 1 2 2 3 702 27 = true := by decide +kernel
 
 private theorem palette_1_107 : checkPalette 1 107 = true := by
-  change checkBlock 1 1 2 2 3 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 107
+  apply coverOrientations 1 1 2 2 3
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_107_0
@@ -1102,7 +1209,11 @@ private theorem palette_1_107 : checkPalette 1 107 = true := by
     | ⟨24,_⟩ => palette_1_107_24
     | ⟨25,_⟩ => palette_1_107_25
     | ⟨26,_⟩ => palette_1_107_26
+    | ⟨n+27,h⟩ => by omega
 
+private theorem palette_1_108 : checkPalette 1 108 = true := by decide +kernel
+private theorem palette_1_109 : checkPalette 1 109 = true := by decide +kernel
+private theorem palette_1_110 : checkPalette 1 110 = true := by decide +kernel
 private theorem palette_1_111_0 : checkBlock 1 1 2 3 3 0 27 = true := by decide +kernel
 private theorem palette_1_111_1 : checkBlock 1 1 2 3 3 27 27 = true := by decide +kernel
 private theorem palette_1_111_2 : checkBlock 1 1 2 3 3 54 27 = true := by decide +kernel
@@ -1132,8 +1243,8 @@ private theorem palette_1_111_25 : checkBlock 1 1 2 3 3 675 27 = true := by deci
 private theorem palette_1_111_26 : checkBlock 1 1 2 3 3 702 27 = true := by decide +kernel
 
 private theorem palette_1_111 : checkPalette 1 111 = true := by
-  change checkBlock 1 1 2 3 3 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 111
+  apply coverOrientations 1 1 2 3 3
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_111_0
@@ -1163,7 +1274,23 @@ private theorem palette_1_111 : checkPalette 1 111 = true := by
     | ⟨24,_⟩ => palette_1_111_24
     | ⟨25,_⟩ => palette_1_111_25
     | ⟨26,_⟩ => palette_1_111_26
+    | ⟨n+27,h⟩ => by omega
 
+private theorem palette_1_112 : checkPalette 1 112 = true := by decide +kernel
+private theorem palette_1_113 : checkPalette 1 113 = true := by decide +kernel
+private theorem palette_1_114 : checkPalette 1 114 = true := by decide +kernel
+private theorem palette_1_115 : checkPalette 1 115 = true := by decide +kernel
+private theorem palette_1_116 : checkPalette 1 116 = true := by decide +kernel
+private theorem palette_1_117 : checkPalette 1 117 = true := by decide +kernel
+private theorem palette_1_118 : checkPalette 1 118 = true := by decide +kernel
+private theorem palette_1_119 : checkPalette 1 119 = true := by decide +kernel
+private theorem palette_1_120 : checkPalette 1 120 = true := by decide +kernel
+private theorem palette_1_121 : checkPalette 1 121 = true := by decide +kernel
+private theorem palette_1_122 : checkPalette 1 122 = true := by decide +kernel
+private theorem palette_1_123 : checkPalette 1 123 = true := by decide +kernel
+private theorem palette_1_124 : checkPalette 1 124 = true := by decide +kernel
+private theorem palette_1_125 : checkPalette 1 125 = true := by decide +kernel
+private theorem palette_1_126 : checkPalette 1 126 = true := by decide +kernel
 private theorem palette_1_127_0 : checkBlock 1 1 3 3 3 0 27 = true := by decide +kernel
 private theorem palette_1_127_1 : checkBlock 1 1 3 3 3 27 27 = true := by decide +kernel
 private theorem palette_1_127_2 : checkBlock 1 1 3 3 3 54 27 = true := by decide +kernel
@@ -1193,8 +1320,8 @@ private theorem palette_1_127_25 : checkBlock 1 1 3 3 3 675 27 = true := by deci
 private theorem palette_1_127_26 : checkBlock 1 1 3 3 3 702 27 = true := by decide +kernel
 
 private theorem palette_1_127 : checkPalette 1 127 = true := by
-  change checkBlock 1 1 3 3 3 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 127
+  apply coverOrientations 1 1 3 3 3
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_127_0
@@ -1224,7 +1351,50 @@ private theorem palette_1_127 : checkPalette 1 127 = true := by
     | ⟨24,_⟩ => palette_1_127_24
     | ⟨25,_⟩ => palette_1_127_25
     | ⟨26,_⟩ => palette_1_127_26
+    | ⟨n+27,h⟩ => by omega
 
+private theorem palette_1_128 : checkPalette 1 128 = true := by decide +kernel
+private theorem palette_1_129 : checkPalette 1 129 = true := by decide +kernel
+private theorem palette_1_130 : checkPalette 1 130 = true := by decide +kernel
+private theorem palette_1_131 : checkPalette 1 131 = true := by decide +kernel
+private theorem palette_1_132 : checkPalette 1 132 = true := by decide +kernel
+private theorem palette_1_133 : checkPalette 1 133 = true := by decide +kernel
+private theorem palette_1_134 : checkPalette 1 134 = true := by decide +kernel
+private theorem palette_1_135 : checkPalette 1 135 = true := by decide +kernel
+private theorem palette_1_136 : checkPalette 1 136 = true := by decide +kernel
+private theorem palette_1_137 : checkPalette 1 137 = true := by decide +kernel
+private theorem palette_1_138 : checkPalette 1 138 = true := by decide +kernel
+private theorem palette_1_139 : checkPalette 1 139 = true := by decide +kernel
+private theorem palette_1_140 : checkPalette 1 140 = true := by decide +kernel
+private theorem palette_1_141 : checkPalette 1 141 = true := by decide +kernel
+private theorem palette_1_142 : checkPalette 1 142 = true := by decide +kernel
+private theorem palette_1_143 : checkPalette 1 143 = true := by decide +kernel
+private theorem palette_1_144 : checkPalette 1 144 = true := by decide +kernel
+private theorem palette_1_145 : checkPalette 1 145 = true := by decide +kernel
+private theorem palette_1_146 : checkPalette 1 146 = true := by decide +kernel
+private theorem palette_1_147 : checkPalette 1 147 = true := by decide +kernel
+private theorem palette_1_148 : checkPalette 1 148 = true := by decide +kernel
+private theorem palette_1_149 : checkPalette 1 149 = true := by decide +kernel
+private theorem palette_1_150 : checkPalette 1 150 = true := by decide +kernel
+private theorem palette_1_151 : checkPalette 1 151 = true := by decide +kernel
+private theorem palette_1_152 : checkPalette 1 152 = true := by decide +kernel
+private theorem palette_1_153 : checkPalette 1 153 = true := by decide +kernel
+private theorem palette_1_154 : checkPalette 1 154 = true := by decide +kernel
+private theorem palette_1_155 : checkPalette 1 155 = true := by decide +kernel
+private theorem palette_1_156 : checkPalette 1 156 = true := by decide +kernel
+private theorem palette_1_157 : checkPalette 1 157 = true := by decide +kernel
+private theorem palette_1_158 : checkPalette 1 158 = true := by decide +kernel
+private theorem palette_1_159 : checkPalette 1 159 = true := by decide +kernel
+private theorem palette_1_160 : checkPalette 1 160 = true := by decide +kernel
+private theorem palette_1_161 : checkPalette 1 161 = true := by decide +kernel
+private theorem palette_1_162 : checkPalette 1 162 = true := by decide +kernel
+private theorem palette_1_163 : checkPalette 1 163 = true := by decide +kernel
+private theorem palette_1_164 : checkPalette 1 164 = true := by decide +kernel
+private theorem palette_1_165 : checkPalette 1 165 = true := by decide +kernel
+private theorem palette_1_166 : checkPalette 1 166 = true := by decide +kernel
+private theorem palette_1_167 : checkPalette 1 167 = true := by decide +kernel
+private theorem palette_1_168 : checkPalette 1 168 = true := by decide +kernel
+private theorem palette_1_169 : checkPalette 1 169 = true := by decide +kernel
 private theorem palette_1_170_0 : checkBlock 1 2 2 2 2 0 27 = true := by decide +kernel
 private theorem palette_1_170_1 : checkBlock 1 2 2 2 2 27 27 = true := by decide +kernel
 private theorem palette_1_170_2 : checkBlock 1 2 2 2 2 54 27 = true := by decide +kernel
@@ -1254,8 +1424,8 @@ private theorem palette_1_170_25 : checkBlock 1 2 2 2 2 675 27 = true := by deci
 private theorem palette_1_170_26 : checkBlock 1 2 2 2 2 702 27 = true := by decide +kernel
 
 private theorem palette_1_170 : checkPalette 1 170 = true := by
-  change checkBlock 1 2 2 2 2 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 170
+  apply coverOrientations 1 2 2 2 2
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_170_0
@@ -1285,6 +1455,7 @@ private theorem palette_1_170 : checkPalette 1 170 = true := by
     | ⟨24,_⟩ => palette_1_170_24
     | ⟨25,_⟩ => palette_1_170_25
     | ⟨26,_⟩ => palette_1_170_26
+    | ⟨n+27,h⟩ => by omega
 
 private theorem palette_1_171_0 : checkBlock 1 2 2 2 3 0 27 = true := by decide +kernel
 private theorem palette_1_171_1 : checkBlock 1 2 2 2 3 27 27 = true := by decide +kernel
@@ -1315,8 +1486,8 @@ private theorem palette_1_171_25 : checkBlock 1 2 2 2 3 675 27 = true := by deci
 private theorem palette_1_171_26 : checkBlock 1 2 2 2 3 702 27 = true := by decide +kernel
 
 private theorem palette_1_171 : checkPalette 1 171 = true := by
-  change checkBlock 1 2 2 2 3 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 171
+  apply coverOrientations 1 2 2 2 3
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_171_0
@@ -1346,7 +1517,11 @@ private theorem palette_1_171 : checkPalette 1 171 = true := by
     | ⟨24,_⟩ => palette_1_171_24
     | ⟨25,_⟩ => palette_1_171_25
     | ⟨26,_⟩ => palette_1_171_26
+    | ⟨n+27,h⟩ => by omega
 
+private theorem palette_1_172 : checkPalette 1 172 = true := by decide +kernel
+private theorem palette_1_173 : checkPalette 1 173 = true := by decide +kernel
+private theorem palette_1_174 : checkPalette 1 174 = true := by decide +kernel
 private theorem palette_1_175_0 : checkBlock 1 2 2 3 3 0 27 = true := by decide +kernel
 private theorem palette_1_175_1 : checkBlock 1 2 2 3 3 27 27 = true := by decide +kernel
 private theorem palette_1_175_2 : checkBlock 1 2 2 3 3 54 27 = true := by decide +kernel
@@ -1376,8 +1551,8 @@ private theorem palette_1_175_25 : checkBlock 1 2 2 3 3 675 27 = true := by deci
 private theorem palette_1_175_26 : checkBlock 1 2 2 3 3 702 27 = true := by decide +kernel
 
 private theorem palette_1_175 : checkPalette 1 175 = true := by
-  change checkBlock 1 2 2 3 3 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 175
+  apply coverOrientations 1 2 2 3 3
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_175_0
@@ -1407,7 +1582,23 @@ private theorem palette_1_175 : checkPalette 1 175 = true := by
     | ⟨24,_⟩ => palette_1_175_24
     | ⟨25,_⟩ => palette_1_175_25
     | ⟨26,_⟩ => palette_1_175_26
+    | ⟨n+27,h⟩ => by omega
 
+private theorem palette_1_176 : checkPalette 1 176 = true := by decide +kernel
+private theorem palette_1_177 : checkPalette 1 177 = true := by decide +kernel
+private theorem palette_1_178 : checkPalette 1 178 = true := by decide +kernel
+private theorem palette_1_179 : checkPalette 1 179 = true := by decide +kernel
+private theorem palette_1_180 : checkPalette 1 180 = true := by decide +kernel
+private theorem palette_1_181 : checkPalette 1 181 = true := by decide +kernel
+private theorem palette_1_182 : checkPalette 1 182 = true := by decide +kernel
+private theorem palette_1_183 : checkPalette 1 183 = true := by decide +kernel
+private theorem palette_1_184 : checkPalette 1 184 = true := by decide +kernel
+private theorem palette_1_185 : checkPalette 1 185 = true := by decide +kernel
+private theorem palette_1_186 : checkPalette 1 186 = true := by decide +kernel
+private theorem palette_1_187 : checkPalette 1 187 = true := by decide +kernel
+private theorem palette_1_188 : checkPalette 1 188 = true := by decide +kernel
+private theorem palette_1_189 : checkPalette 1 189 = true := by decide +kernel
+private theorem palette_1_190 : checkPalette 1 190 = true := by decide +kernel
 private theorem palette_1_191_0 : checkBlock 1 2 3 3 3 0 27 = true := by decide +kernel
 private theorem palette_1_191_1 : checkBlock 1 2 3 3 3 27 27 = true := by decide +kernel
 private theorem palette_1_191_2 : checkBlock 1 2 3 3 3 54 27 = true := by decide +kernel
@@ -1437,8 +1628,8 @@ private theorem palette_1_191_25 : checkBlock 1 2 3 3 3 675 27 = true := by deci
 private theorem palette_1_191_26 : checkBlock 1 2 3 3 3 702 27 = true := by decide +kernel
 
 private theorem palette_1_191 : checkPalette 1 191 = true := by
-  change checkBlock 1 2 3 3 3 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 191
+  apply coverOrientations 1 2 3 3 3
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_191_0
@@ -1468,7 +1659,71 @@ private theorem palette_1_191 : checkPalette 1 191 = true := by
     | ⟨24,_⟩ => palette_1_191_24
     | ⟨25,_⟩ => palette_1_191_25
     | ⟨26,_⟩ => palette_1_191_26
+    | ⟨n+27,h⟩ => by omega
 
+private theorem palette_1_192 : checkPalette 1 192 = true := by decide +kernel
+private theorem palette_1_193 : checkPalette 1 193 = true := by decide +kernel
+private theorem palette_1_194 : checkPalette 1 194 = true := by decide +kernel
+private theorem palette_1_195 : checkPalette 1 195 = true := by decide +kernel
+private theorem palette_1_196 : checkPalette 1 196 = true := by decide +kernel
+private theorem palette_1_197 : checkPalette 1 197 = true := by decide +kernel
+private theorem palette_1_198 : checkPalette 1 198 = true := by decide +kernel
+private theorem palette_1_199 : checkPalette 1 199 = true := by decide +kernel
+private theorem palette_1_200 : checkPalette 1 200 = true := by decide +kernel
+private theorem palette_1_201 : checkPalette 1 201 = true := by decide +kernel
+private theorem palette_1_202 : checkPalette 1 202 = true := by decide +kernel
+private theorem palette_1_203 : checkPalette 1 203 = true := by decide +kernel
+private theorem palette_1_204 : checkPalette 1 204 = true := by decide +kernel
+private theorem palette_1_205 : checkPalette 1 205 = true := by decide +kernel
+private theorem palette_1_206 : checkPalette 1 206 = true := by decide +kernel
+private theorem palette_1_207 : checkPalette 1 207 = true := by decide +kernel
+private theorem palette_1_208 : checkPalette 1 208 = true := by decide +kernel
+private theorem palette_1_209 : checkPalette 1 209 = true := by decide +kernel
+private theorem palette_1_210 : checkPalette 1 210 = true := by decide +kernel
+private theorem palette_1_211 : checkPalette 1 211 = true := by decide +kernel
+private theorem palette_1_212 : checkPalette 1 212 = true := by decide +kernel
+private theorem palette_1_213 : checkPalette 1 213 = true := by decide +kernel
+private theorem palette_1_214 : checkPalette 1 214 = true := by decide +kernel
+private theorem palette_1_215 : checkPalette 1 215 = true := by decide +kernel
+private theorem palette_1_216 : checkPalette 1 216 = true := by decide +kernel
+private theorem palette_1_217 : checkPalette 1 217 = true := by decide +kernel
+private theorem palette_1_218 : checkPalette 1 218 = true := by decide +kernel
+private theorem palette_1_219 : checkPalette 1 219 = true := by decide +kernel
+private theorem palette_1_220 : checkPalette 1 220 = true := by decide +kernel
+private theorem palette_1_221 : checkPalette 1 221 = true := by decide +kernel
+private theorem palette_1_222 : checkPalette 1 222 = true := by decide +kernel
+private theorem palette_1_223 : checkPalette 1 223 = true := by decide +kernel
+private theorem palette_1_224 : checkPalette 1 224 = true := by decide +kernel
+private theorem palette_1_225 : checkPalette 1 225 = true := by decide +kernel
+private theorem palette_1_226 : checkPalette 1 226 = true := by decide +kernel
+private theorem palette_1_227 : checkPalette 1 227 = true := by decide +kernel
+private theorem palette_1_228 : checkPalette 1 228 = true := by decide +kernel
+private theorem palette_1_229 : checkPalette 1 229 = true := by decide +kernel
+private theorem palette_1_230 : checkPalette 1 230 = true := by decide +kernel
+private theorem palette_1_231 : checkPalette 1 231 = true := by decide +kernel
+private theorem palette_1_232 : checkPalette 1 232 = true := by decide +kernel
+private theorem palette_1_233 : checkPalette 1 233 = true := by decide +kernel
+private theorem palette_1_234 : checkPalette 1 234 = true := by decide +kernel
+private theorem palette_1_235 : checkPalette 1 235 = true := by decide +kernel
+private theorem palette_1_236 : checkPalette 1 236 = true := by decide +kernel
+private theorem palette_1_237 : checkPalette 1 237 = true := by decide +kernel
+private theorem palette_1_238 : checkPalette 1 238 = true := by decide +kernel
+private theorem palette_1_239 : checkPalette 1 239 = true := by decide +kernel
+private theorem palette_1_240 : checkPalette 1 240 = true := by decide +kernel
+private theorem palette_1_241 : checkPalette 1 241 = true := by decide +kernel
+private theorem palette_1_242 : checkPalette 1 242 = true := by decide +kernel
+private theorem palette_1_243 : checkPalette 1 243 = true := by decide +kernel
+private theorem palette_1_244 : checkPalette 1 244 = true := by decide +kernel
+private theorem palette_1_245 : checkPalette 1 245 = true := by decide +kernel
+private theorem palette_1_246 : checkPalette 1 246 = true := by decide +kernel
+private theorem palette_1_247 : checkPalette 1 247 = true := by decide +kernel
+private theorem palette_1_248 : checkPalette 1 248 = true := by decide +kernel
+private theorem palette_1_249 : checkPalette 1 249 = true := by decide +kernel
+private theorem palette_1_250 : checkPalette 1 250 = true := by decide +kernel
+private theorem palette_1_251 : checkPalette 1 251 = true := by decide +kernel
+private theorem palette_1_252 : checkPalette 1 252 = true := by decide +kernel
+private theorem palette_1_253 : checkPalette 1 253 = true := by decide +kernel
+private theorem palette_1_254 : checkPalette 1 254 = true := by decide +kernel
 private theorem palette_1_255_0 : checkBlock 1 3 3 3 3 0 27 = true := by decide +kernel
 private theorem palette_1_255_1 : checkBlock 1 3 3 3 3 27 27 = true := by decide +kernel
 private theorem palette_1_255_2 : checkBlock 1 3 3 3 3 54 27 = true := by decide +kernel
@@ -1498,8 +1753,8 @@ private theorem palette_1_255_25 : checkBlock 1 3 3 3 3 675 27 = true := by deci
 private theorem palette_1_255_26 : checkBlock 1 3 3 3 3 702 27 = true := by decide +kernel
 
 private theorem palette_1_255 : checkPalette 1 255 = true := by
-  change checkBlock 1 3 3 3 3 0 729 = true
-  apply coverOrientations
+  apply checkPalette_of_full 1 255
+  apply coverOrientations 1 3 3 3 3
   intro i
   exact match i with
     | ⟨0,_⟩ => palette_1_255_0
@@ -1529,269 +1784,268 @@ private theorem palette_1_255 : checkPalette 1 255 = true := by
     | ⟨24,_⟩ => palette_1_255_24
     | ⟨25,_⟩ => palette_1_255_25
     | ⟨26,_⟩ => palette_1_255_26
+    | ⟨n+27,h⟩ => by omega
 
 private theorem paletteAll1 : ∀ p : Fin 256, checkPalette 1 p.val = true
   | ⟨0,_⟩ => palette_1_0
   | ⟨1,_⟩ => palette_1_1
   | ⟨2,_⟩ => palette_1_2
   | ⟨3,_⟩ => palette_1_3
-  | ⟨4,_⟩ => by decide +kernel
-  | ⟨5,_⟩ => by decide +kernel
+  | ⟨4,_⟩ => palette_1_4
+  | ⟨5,_⟩ => palette_1_5
   | ⟨6,_⟩ => palette_1_6
   | ⟨7,_⟩ => palette_1_7
-  | ⟨8,_⟩ => by decide +kernel
-  | ⟨9,_⟩ => by decide +kernel
+  | ⟨8,_⟩ => palette_1_8
+  | ⟨9,_⟩ => palette_1_9
   | ⟨10,_⟩ => palette_1_10
   | ⟨11,_⟩ => palette_1_11
-  | ⟨12,_⟩ => by decide +kernel
-  | ⟨13,_⟩ => by decide +kernel
-  | ⟨14,_⟩ => by decide +kernel
+  | ⟨12,_⟩ => palette_1_12
+  | ⟨13,_⟩ => palette_1_13
+  | ⟨14,_⟩ => palette_1_14
   | ⟨15,_⟩ => palette_1_15
-  | ⟨16,_⟩ => by decide +kernel
-  | ⟨17,_⟩ => by decide +kernel
-  | ⟨18,_⟩ => by decide +kernel
-  | ⟨19,_⟩ => by decide +kernel
-  | ⟨20,_⟩ => by decide +kernel
-  | ⟨21,_⟩ => by decide +kernel
-  | ⟨22,_⟩ => by decide +kernel
-  | ⟨23,_⟩ => by decide +kernel
-  | ⟨24,_⟩ => by decide +kernel
-  | ⟨25,_⟩ => by decide +kernel
+  | ⟨16,_⟩ => palette_1_16
+  | ⟨17,_⟩ => palette_1_17
+  | ⟨18,_⟩ => palette_1_18
+  | ⟨19,_⟩ => palette_1_19
+  | ⟨20,_⟩ => palette_1_20
+  | ⟨21,_⟩ => palette_1_21
+  | ⟨22,_⟩ => palette_1_22
+  | ⟨23,_⟩ => palette_1_23
+  | ⟨24,_⟩ => palette_1_24
+  | ⟨25,_⟩ => palette_1_25
   | ⟨26,_⟩ => palette_1_26
   | ⟨27,_⟩ => palette_1_27
-  | ⟨28,_⟩ => by decide +kernel
-  | ⟨29,_⟩ => by decide +kernel
-  | ⟨30,_⟩ => by decide +kernel
+  | ⟨28,_⟩ => palette_1_28
+  | ⟨29,_⟩ => palette_1_29
+  | ⟨30,_⟩ => palette_1_30
   | ⟨31,_⟩ => palette_1_31
-  | ⟨32,_⟩ => by decide +kernel
-  | ⟨33,_⟩ => by decide +kernel
-  | ⟨34,_⟩ => by decide +kernel
-  | ⟨35,_⟩ => by decide +kernel
-  | ⟨36,_⟩ => by decide +kernel
-  | ⟨37,_⟩ => by decide +kernel
-  | ⟨38,_⟩ => by decide +kernel
-  | ⟨39,_⟩ => by decide +kernel
-  | ⟨40,_⟩ => by decide +kernel
-  | ⟨41,_⟩ => by decide +kernel
+  | ⟨32,_⟩ => palette_1_32
+  | ⟨33,_⟩ => palette_1_33
+  | ⟨34,_⟩ => palette_1_34
+  | ⟨35,_⟩ => palette_1_35
+  | ⟨36,_⟩ => palette_1_36
+  | ⟨37,_⟩ => palette_1_37
+  | ⟨38,_⟩ => palette_1_38
+  | ⟨39,_⟩ => palette_1_39
+  | ⟨40,_⟩ => palette_1_40
+  | ⟨41,_⟩ => palette_1_41
   | ⟨42,_⟩ => palette_1_42
   | ⟨43,_⟩ => palette_1_43
-  | ⟨44,_⟩ => by decide +kernel
-  | ⟨45,_⟩ => by decide +kernel
-  | ⟨46,_⟩ => by decide +kernel
+  | ⟨44,_⟩ => palette_1_44
+  | ⟨45,_⟩ => palette_1_45
+  | ⟨46,_⟩ => palette_1_46
   | ⟨47,_⟩ => palette_1_47
-  | ⟨48,_⟩ => by decide +kernel
-  | ⟨49,_⟩ => by decide +kernel
-  | ⟨50,_⟩ => by decide +kernel
-  | ⟨51,_⟩ => by decide +kernel
-  | ⟨52,_⟩ => by decide +kernel
-  | ⟨53,_⟩ => by decide +kernel
-  | ⟨54,_⟩ => by decide +kernel
-  | ⟨55,_⟩ => by decide +kernel
-  | ⟨56,_⟩ => by decide +kernel
-  | ⟨57,_⟩ => by decide +kernel
-  | ⟨58,_⟩ => by decide +kernel
-  | ⟨59,_⟩ => by decide +kernel
-  | ⟨60,_⟩ => by decide +kernel
-  | ⟨61,_⟩ => by decide +kernel
-  | ⟨62,_⟩ => by decide +kernel
+  | ⟨48,_⟩ => palette_1_48
+  | ⟨49,_⟩ => palette_1_49
+  | ⟨50,_⟩ => palette_1_50
+  | ⟨51,_⟩ => palette_1_51
+  | ⟨52,_⟩ => palette_1_52
+  | ⟨53,_⟩ => palette_1_53
+  | ⟨54,_⟩ => palette_1_54
+  | ⟨55,_⟩ => palette_1_55
+  | ⟨56,_⟩ => palette_1_56
+  | ⟨57,_⟩ => palette_1_57
+  | ⟨58,_⟩ => palette_1_58
+  | ⟨59,_⟩ => palette_1_59
+  | ⟨60,_⟩ => palette_1_60
+  | ⟨61,_⟩ => palette_1_61
+  | ⟨62,_⟩ => palette_1_62
   | ⟨63,_⟩ => palette_1_63
-  | ⟨64,_⟩ => by decide +kernel
-  | ⟨65,_⟩ => by decide +kernel
-  | ⟨66,_⟩ => by decide +kernel
-  | ⟨67,_⟩ => by decide +kernel
-  | ⟨68,_⟩ => by decide +kernel
-  | ⟨69,_⟩ => by decide +kernel
-  | ⟨70,_⟩ => by decide +kernel
-  | ⟨71,_⟩ => by decide +kernel
-  | ⟨72,_⟩ => by decide +kernel
-  | ⟨73,_⟩ => by decide +kernel
-  | ⟨74,_⟩ => by decide +kernel
-  | ⟨75,_⟩ => by decide +kernel
-  | ⟨76,_⟩ => by decide +kernel
-  | ⟨77,_⟩ => by decide +kernel
-  | ⟨78,_⟩ => by decide +kernel
-  | ⟨79,_⟩ => by decide +kernel
-  | ⟨80,_⟩ => by decide +kernel
-  | ⟨81,_⟩ => by decide +kernel
-  | ⟨82,_⟩ => by decide +kernel
-  | ⟨83,_⟩ => by decide +kernel
-  | ⟨84,_⟩ => by decide +kernel
-  | ⟨85,_⟩ => by decide +kernel
-  | ⟨86,_⟩ => by decide +kernel
-  | ⟨87,_⟩ => by decide +kernel
-  | ⟨88,_⟩ => by decide +kernel
-  | ⟨89,_⟩ => by decide +kernel
-  | ⟨90,_⟩ => by decide +kernel
-  | ⟨91,_⟩ => by decide +kernel
-  | ⟨92,_⟩ => by decide +kernel
-  | ⟨93,_⟩ => by decide +kernel
-  | ⟨94,_⟩ => by decide +kernel
-  | ⟨95,_⟩ => by decide +kernel
-  | ⟨96,_⟩ => by decide +kernel
-  | ⟨97,_⟩ => by decide +kernel
-  | ⟨98,_⟩ => by decide +kernel
-  | ⟨99,_⟩ => by decide +kernel
-  | ⟨100,_⟩ => by decide +kernel
-  | ⟨101,_⟩ => by decide +kernel
-  | ⟨102,_⟩ => by decide +kernel
-  | ⟨103,_⟩ => by decide +kernel
-  | ⟨104,_⟩ => by decide +kernel
-  | ⟨105,_⟩ => by decide +kernel
+  | ⟨64,_⟩ => palette_1_64
+  | ⟨65,_⟩ => palette_1_65
+  | ⟨66,_⟩ => palette_1_66
+  | ⟨67,_⟩ => palette_1_67
+  | ⟨68,_⟩ => palette_1_68
+  | ⟨69,_⟩ => palette_1_69
+  | ⟨70,_⟩ => palette_1_70
+  | ⟨71,_⟩ => palette_1_71
+  | ⟨72,_⟩ => palette_1_72
+  | ⟨73,_⟩ => palette_1_73
+  | ⟨74,_⟩ => palette_1_74
+  | ⟨75,_⟩ => palette_1_75
+  | ⟨76,_⟩ => palette_1_76
+  | ⟨77,_⟩ => palette_1_77
+  | ⟨78,_⟩ => palette_1_78
+  | ⟨79,_⟩ => palette_1_79
+  | ⟨80,_⟩ => palette_1_80
+  | ⟨81,_⟩ => palette_1_81
+  | ⟨82,_⟩ => palette_1_82
+  | ⟨83,_⟩ => palette_1_83
+  | ⟨84,_⟩ => palette_1_84
+  | ⟨85,_⟩ => palette_1_85
+  | ⟨86,_⟩ => palette_1_86
+  | ⟨87,_⟩ => palette_1_87
+  | ⟨88,_⟩ => palette_1_88
+  | ⟨89,_⟩ => palette_1_89
+  | ⟨90,_⟩ => palette_1_90
+  | ⟨91,_⟩ => palette_1_91
+  | ⟨92,_⟩ => palette_1_92
+  | ⟨93,_⟩ => palette_1_93
+  | ⟨94,_⟩ => palette_1_94
+  | ⟨95,_⟩ => palette_1_95
+  | ⟨96,_⟩ => palette_1_96
+  | ⟨97,_⟩ => palette_1_97
+  | ⟨98,_⟩ => palette_1_98
+  | ⟨99,_⟩ => palette_1_99
+  | ⟨100,_⟩ => palette_1_100
+  | ⟨101,_⟩ => palette_1_101
+  | ⟨102,_⟩ => palette_1_102
+  | ⟨103,_⟩ => palette_1_103
+  | ⟨104,_⟩ => palette_1_104
+  | ⟨105,_⟩ => palette_1_105
   | ⟨106,_⟩ => palette_1_106
   | ⟨107,_⟩ => palette_1_107
-  | ⟨108,_⟩ => by decide +kernel
-  | ⟨109,_⟩ => by decide +kernel
-  | ⟨110,_⟩ => by decide +kernel
+  | ⟨108,_⟩ => palette_1_108
+  | ⟨109,_⟩ => palette_1_109
+  | ⟨110,_⟩ => palette_1_110
   | ⟨111,_⟩ => palette_1_111
-  | ⟨112,_⟩ => by decide +kernel
-  | ⟨113,_⟩ => by decide +kernel
-  | ⟨114,_⟩ => by decide +kernel
-  | ⟨115,_⟩ => by decide +kernel
-  | ⟨116,_⟩ => by decide +kernel
-  | ⟨117,_⟩ => by decide +kernel
-  | ⟨118,_⟩ => by decide +kernel
-  | ⟨119,_⟩ => by decide +kernel
-  | ⟨120,_⟩ => by decide +kernel
-  | ⟨121,_⟩ => by decide +kernel
-  | ⟨122,_⟩ => by decide +kernel
-  | ⟨123,_⟩ => by decide +kernel
-  | ⟨124,_⟩ => by decide +kernel
-  | ⟨125,_⟩ => by decide +kernel
-  | ⟨126,_⟩ => by decide +kernel
+  | ⟨112,_⟩ => palette_1_112
+  | ⟨113,_⟩ => palette_1_113
+  | ⟨114,_⟩ => palette_1_114
+  | ⟨115,_⟩ => palette_1_115
+  | ⟨116,_⟩ => palette_1_116
+  | ⟨117,_⟩ => palette_1_117
+  | ⟨118,_⟩ => palette_1_118
+  | ⟨119,_⟩ => palette_1_119
+  | ⟨120,_⟩ => palette_1_120
+  | ⟨121,_⟩ => palette_1_121
+  | ⟨122,_⟩ => palette_1_122
+  | ⟨123,_⟩ => palette_1_123
+  | ⟨124,_⟩ => palette_1_124
+  | ⟨125,_⟩ => palette_1_125
+  | ⟨126,_⟩ => palette_1_126
   | ⟨127,_⟩ => palette_1_127
-  | ⟨128,_⟩ => by decide +kernel
-  | ⟨129,_⟩ => by decide +kernel
-  | ⟨130,_⟩ => by decide +kernel
-  | ⟨131,_⟩ => by decide +kernel
-  | ⟨132,_⟩ => by decide +kernel
-  | ⟨133,_⟩ => by decide +kernel
-  | ⟨134,_⟩ => by decide +kernel
-  | ⟨135,_⟩ => by decide +kernel
-  | ⟨136,_⟩ => by decide +kernel
-  | ⟨137,_⟩ => by decide +kernel
-  | ⟨138,_⟩ => by decide +kernel
-  | ⟨139,_⟩ => by decide +kernel
-  | ⟨140,_⟩ => by decide +kernel
-  | ⟨141,_⟩ => by decide +kernel
-  | ⟨142,_⟩ => by decide +kernel
-  | ⟨143,_⟩ => by decide +kernel
-  | ⟨144,_⟩ => by decide +kernel
-  | ⟨145,_⟩ => by decide +kernel
-  | ⟨146,_⟩ => by decide +kernel
-  | ⟨147,_⟩ => by decide +kernel
-  | ⟨148,_⟩ => by decide +kernel
-  | ⟨149,_⟩ => by decide +kernel
-  | ⟨150,_⟩ => by decide +kernel
-  | ⟨151,_⟩ => by decide +kernel
-  | ⟨152,_⟩ => by decide +kernel
-  | ⟨153,_⟩ => by decide +kernel
-  | ⟨154,_⟩ => by decide +kernel
-  | ⟨155,_⟩ => by decide +kernel
-  | ⟨156,_⟩ => by decide +kernel
-  | ⟨157,_⟩ => by decide +kernel
-  | ⟨158,_⟩ => by decide +kernel
-  | ⟨159,_⟩ => by decide +kernel
-  | ⟨160,_⟩ => by decide +kernel
-  | ⟨161,_⟩ => by decide +kernel
-  | ⟨162,_⟩ => by decide +kernel
-  | ⟨163,_⟩ => by decide +kernel
-  | ⟨164,_⟩ => by decide +kernel
-  | ⟨165,_⟩ => by decide +kernel
-  | ⟨166,_⟩ => by decide +kernel
-  | ⟨167,_⟩ => by decide +kernel
-  | ⟨168,_⟩ => by decide +kernel
-  | ⟨169,_⟩ => by decide +kernel
+  | ⟨128,_⟩ => palette_1_128
+  | ⟨129,_⟩ => palette_1_129
+  | ⟨130,_⟩ => palette_1_130
+  | ⟨131,_⟩ => palette_1_131
+  | ⟨132,_⟩ => palette_1_132
+  | ⟨133,_⟩ => palette_1_133
+  | ⟨134,_⟩ => palette_1_134
+  | ⟨135,_⟩ => palette_1_135
+  | ⟨136,_⟩ => palette_1_136
+  | ⟨137,_⟩ => palette_1_137
+  | ⟨138,_⟩ => palette_1_138
+  | ⟨139,_⟩ => palette_1_139
+  | ⟨140,_⟩ => palette_1_140
+  | ⟨141,_⟩ => palette_1_141
+  | ⟨142,_⟩ => palette_1_142
+  | ⟨143,_⟩ => palette_1_143
+  | ⟨144,_⟩ => palette_1_144
+  | ⟨145,_⟩ => palette_1_145
+  | ⟨146,_⟩ => palette_1_146
+  | ⟨147,_⟩ => palette_1_147
+  | ⟨148,_⟩ => palette_1_148
+  | ⟨149,_⟩ => palette_1_149
+  | ⟨150,_⟩ => palette_1_150
+  | ⟨151,_⟩ => palette_1_151
+  | ⟨152,_⟩ => palette_1_152
+  | ⟨153,_⟩ => palette_1_153
+  | ⟨154,_⟩ => palette_1_154
+  | ⟨155,_⟩ => palette_1_155
+  | ⟨156,_⟩ => palette_1_156
+  | ⟨157,_⟩ => palette_1_157
+  | ⟨158,_⟩ => palette_1_158
+  | ⟨159,_⟩ => palette_1_159
+  | ⟨160,_⟩ => palette_1_160
+  | ⟨161,_⟩ => palette_1_161
+  | ⟨162,_⟩ => palette_1_162
+  | ⟨163,_⟩ => palette_1_163
+  | ⟨164,_⟩ => palette_1_164
+  | ⟨165,_⟩ => palette_1_165
+  | ⟨166,_⟩ => palette_1_166
+  | ⟨167,_⟩ => palette_1_167
+  | ⟨168,_⟩ => palette_1_168
+  | ⟨169,_⟩ => palette_1_169
   | ⟨170,_⟩ => palette_1_170
   | ⟨171,_⟩ => palette_1_171
-  | ⟨172,_⟩ => by decide +kernel
-  | ⟨173,_⟩ => by decide +kernel
-  | ⟨174,_⟩ => by decide +kernel
+  | ⟨172,_⟩ => palette_1_172
+  | ⟨173,_⟩ => palette_1_173
+  | ⟨174,_⟩ => palette_1_174
   | ⟨175,_⟩ => palette_1_175
-  | ⟨176,_⟩ => by decide +kernel
-  | ⟨177,_⟩ => by decide +kernel
-  | ⟨178,_⟩ => by decide +kernel
-  | ⟨179,_⟩ => by decide +kernel
-  | ⟨180,_⟩ => by decide +kernel
-  | ⟨181,_⟩ => by decide +kernel
-  | ⟨182,_⟩ => by decide +kernel
-  | ⟨183,_⟩ => by decide +kernel
-  | ⟨184,_⟩ => by decide +kernel
-  | ⟨185,_⟩ => by decide +kernel
-  | ⟨186,_⟩ => by decide +kernel
-  | ⟨187,_⟩ => by decide +kernel
-  | ⟨188,_⟩ => by decide +kernel
-  | ⟨189,_⟩ => by decide +kernel
-  | ⟨190,_⟩ => by decide +kernel
+  | ⟨176,_⟩ => palette_1_176
+  | ⟨177,_⟩ => palette_1_177
+  | ⟨178,_⟩ => palette_1_178
+  | ⟨179,_⟩ => palette_1_179
+  | ⟨180,_⟩ => palette_1_180
+  | ⟨181,_⟩ => palette_1_181
+  | ⟨182,_⟩ => palette_1_182
+  | ⟨183,_⟩ => palette_1_183
+  | ⟨184,_⟩ => palette_1_184
+  | ⟨185,_⟩ => palette_1_185
+  | ⟨186,_⟩ => palette_1_186
+  | ⟨187,_⟩ => palette_1_187
+  | ⟨188,_⟩ => palette_1_188
+  | ⟨189,_⟩ => palette_1_189
+  | ⟨190,_⟩ => palette_1_190
   | ⟨191,_⟩ => palette_1_191
-  | ⟨192,_⟩ => by decide +kernel
-  | ⟨193,_⟩ => by decide +kernel
-  | ⟨194,_⟩ => by decide +kernel
-  | ⟨195,_⟩ => by decide +kernel
-  | ⟨196,_⟩ => by decide +kernel
-  | ⟨197,_⟩ => by decide +kernel
-  | ⟨198,_⟩ => by decide +kernel
-  | ⟨199,_⟩ => by decide +kernel
-  | ⟨200,_⟩ => by decide +kernel
-  | ⟨201,_⟩ => by decide +kernel
-  | ⟨202,_⟩ => by decide +kernel
-  | ⟨203,_⟩ => by decide +kernel
-  | ⟨204,_⟩ => by decide +kernel
-  | ⟨205,_⟩ => by decide +kernel
-  | ⟨206,_⟩ => by decide +kernel
-  | ⟨207,_⟩ => by decide +kernel
-  | ⟨208,_⟩ => by decide +kernel
-  | ⟨209,_⟩ => by decide +kernel
-  | ⟨210,_⟩ => by decide +kernel
-  | ⟨211,_⟩ => by decide +kernel
-  | ⟨212,_⟩ => by decide +kernel
-  | ⟨213,_⟩ => by decide +kernel
-  | ⟨214,_⟩ => by decide +kernel
-  | ⟨215,_⟩ => by decide +kernel
-  | ⟨216,_⟩ => by decide +kernel
-  | ⟨217,_⟩ => by decide +kernel
-  | ⟨218,_⟩ => by decide +kernel
-  | ⟨219,_⟩ => by decide +kernel
-  | ⟨220,_⟩ => by decide +kernel
-  | ⟨221,_⟩ => by decide +kernel
-  | ⟨222,_⟩ => by decide +kernel
-  | ⟨223,_⟩ => by decide +kernel
-  | ⟨224,_⟩ => by decide +kernel
-  | ⟨225,_⟩ => by decide +kernel
-  | ⟨226,_⟩ => by decide +kernel
-  | ⟨227,_⟩ => by decide +kernel
-  | ⟨228,_⟩ => by decide +kernel
-  | ⟨229,_⟩ => by decide +kernel
-  | ⟨230,_⟩ => by decide +kernel
-  | ⟨231,_⟩ => by decide +kernel
-  | ⟨232,_⟩ => by decide +kernel
-  | ⟨233,_⟩ => by decide +kernel
-  | ⟨234,_⟩ => by decide +kernel
-  | ⟨235,_⟩ => by decide +kernel
-  | ⟨236,_⟩ => by decide +kernel
-  | ⟨237,_⟩ => by decide +kernel
-  | ⟨238,_⟩ => by decide +kernel
-  | ⟨239,_⟩ => by decide +kernel
-  | ⟨240,_⟩ => by decide +kernel
-  | ⟨241,_⟩ => by decide +kernel
-  | ⟨242,_⟩ => by decide +kernel
-  | ⟨243,_⟩ => by decide +kernel
-  | ⟨244,_⟩ => by decide +kernel
-  | ⟨245,_⟩ => by decide +kernel
-  | ⟨246,_⟩ => by decide +kernel
-  | ⟨247,_⟩ => by decide +kernel
-  | ⟨248,_⟩ => by decide +kernel
-  | ⟨249,_⟩ => by decide +kernel
-  | ⟨250,_⟩ => by decide +kernel
-  | ⟨251,_⟩ => by decide +kernel
-  | ⟨252,_⟩ => by decide +kernel
-  | ⟨253,_⟩ => by decide +kernel
-  | ⟨254,_⟩ => by decide +kernel
+  | ⟨192,_⟩ => palette_1_192
+  | ⟨193,_⟩ => palette_1_193
+  | ⟨194,_⟩ => palette_1_194
+  | ⟨195,_⟩ => palette_1_195
+  | ⟨196,_⟩ => palette_1_196
+  | ⟨197,_⟩ => palette_1_197
+  | ⟨198,_⟩ => palette_1_198
+  | ⟨199,_⟩ => palette_1_199
+  | ⟨200,_⟩ => palette_1_200
+  | ⟨201,_⟩ => palette_1_201
+  | ⟨202,_⟩ => palette_1_202
+  | ⟨203,_⟩ => palette_1_203
+  | ⟨204,_⟩ => palette_1_204
+  | ⟨205,_⟩ => palette_1_205
+  | ⟨206,_⟩ => palette_1_206
+  | ⟨207,_⟩ => palette_1_207
+  | ⟨208,_⟩ => palette_1_208
+  | ⟨209,_⟩ => palette_1_209
+  | ⟨210,_⟩ => palette_1_210
+  | ⟨211,_⟩ => palette_1_211
+  | ⟨212,_⟩ => palette_1_212
+  | ⟨213,_⟩ => palette_1_213
+  | ⟨214,_⟩ => palette_1_214
+  | ⟨215,_⟩ => palette_1_215
+  | ⟨216,_⟩ => palette_1_216
+  | ⟨217,_⟩ => palette_1_217
+  | ⟨218,_⟩ => palette_1_218
+  | ⟨219,_⟩ => palette_1_219
+  | ⟨220,_⟩ => palette_1_220
+  | ⟨221,_⟩ => palette_1_221
+  | ⟨222,_⟩ => palette_1_222
+  | ⟨223,_⟩ => palette_1_223
+  | ⟨224,_⟩ => palette_1_224
+  | ⟨225,_⟩ => palette_1_225
+  | ⟨226,_⟩ => palette_1_226
+  | ⟨227,_⟩ => palette_1_227
+  | ⟨228,_⟩ => palette_1_228
+  | ⟨229,_⟩ => palette_1_229
+  | ⟨230,_⟩ => palette_1_230
+  | ⟨231,_⟩ => palette_1_231
+  | ⟨232,_⟩ => palette_1_232
+  | ⟨233,_⟩ => palette_1_233
+  | ⟨234,_⟩ => palette_1_234
+  | ⟨235,_⟩ => palette_1_235
+  | ⟨236,_⟩ => palette_1_236
+  | ⟨237,_⟩ => palette_1_237
+  | ⟨238,_⟩ => palette_1_238
+  | ⟨239,_⟩ => palette_1_239
+  | ⟨240,_⟩ => palette_1_240
+  | ⟨241,_⟩ => palette_1_241
+  | ⟨242,_⟩ => palette_1_242
+  | ⟨243,_⟩ => palette_1_243
+  | ⟨244,_⟩ => palette_1_244
+  | ⟨245,_⟩ => palette_1_245
+  | ⟨246,_⟩ => palette_1_246
+  | ⟨247,_⟩ => palette_1_247
+  | ⟨248,_⟩ => palette_1_248
+  | ⟨249,_⟩ => palette_1_249
+  | ⟨250,_⟩ => palette_1_250
+  | ⟨251,_⟩ => palette_1_251
+  | ⟨252,_⟩ => palette_1_252
+  | ⟨253,_⟩ => palette_1_253
+  | ⟨254,_⟩ => palette_1_254
   | ⟨255,_⟩ => palette_1_255
+  | ⟨n+256,h⟩ => by omega
 
-theorem pass_1 (b : Fin 16) : checkPaletteBlock 1 b.val = true := by
-  apply List.all_eq_true.mpr
-  intro i hi
-  have h := List.mem_range.mp hi
-  exact paletteAll1 ⟨16*b.val+i,by omega⟩
+theorem pass_1 (b : Fin 16) : checkPaletteBlock 1 b.val = true :=
+  coverPalettes 1 paletteAll1 b
 
 end CH.CompromiseEleven.Flags
