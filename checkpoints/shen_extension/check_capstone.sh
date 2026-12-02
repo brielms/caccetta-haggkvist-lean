@@ -756,12 +756,13 @@ done
 compile "checkpoints/compromise_generic_20261201/cg_CyclicPotential.lean"
 
 # Plan A strip kernel (graded ball laws, ABCZ harmonic potential, blow-up transfer)
-# and core-surplus boosted pair-count frontier (r >= 80, q >= r + 10, 80 r^2 < q^3).
-lake build LeanCH.BR.BRq3Base LeanCH.BR.BRWideFirstFunnel
+# and core-surplus boosted pair-count frontiers (V1: r >= 80, q >= r + 10; V2: r >= 43, q >= r + 2, 37 open cells).
+lake build LeanCH.BR.BRq3Base LeanCH.BR.BRWideFirstFunnel LeanCH.BR.BR66Cycle
 kernel_files=(
   checkpoints/kernel_20261201/kn_GradedKernelBase.lean
   checkpoints/kernel_20261201/PublicGradedKernel.lean
   checkpoints/kernel_20261201/kn_PairBoost.lean
+  checkpoints/kernel_20261201/kn_PairBoostV2.lean
   checkpoints/kernel_20261201/PublicPairBoost.lean
 )
 for src in "${kernel_files[@]}"; do
