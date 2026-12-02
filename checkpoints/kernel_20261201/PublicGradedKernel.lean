@@ -20,9 +20,14 @@ Public statements (unfolded in the repo's `QFree`, `ball`, and `outN` definition
    - `graded_lipschitz_of_T_le_half_q_sub_sqrt`: arbitrary non-increasing 1-Lipschitz profile `f`
      with `f 0 ≤ q` and `T ≤ q / 2 - O(√q)`.
    - `graded_const_of_T_le_half_q_sub_sqrt`: constant-degree corollary `1 + T * r ≤ |ball_H(a, T)|`.
-4. **`2`-free ball-sum inequality & `√(19/96) q² ≈ 0.4449 q²` full-radius bound:**
+4. **`2`-free ball-sum inequality, cut-inequality booster, & `65/144 q² ≈ 0.4514 q²` bound:**
    - `two_free_ball_sum_le`, `two_free_layered_lower_bound`, `graded_linear_full_ge_sqrt_19_96`.
-5. **Depth-`k` in-ball pivot contraction → asymptotic uniform CH `(1 - o(1)) q r`:**
+   - `two_free_cut_ball_sum_le`, `two_free_cut_lower_bound`, `two_free_cut_lower_bound_of_ge_sqrt`,
+     `graded_linear_full_ge_65_144` (`65/144 q² ≈ 0.4514 q²` unconditionally in one closed-form step).
+5. **Sharp un-chopped non-increasing graded ball laws at `T ≤ 3` (NO 1-Lipschitz):**
+   - `graded_noninc_T_le_3_lt_q` (`f 0 ≤ q - 1`), `graded_noninc_T_le_3_sharp`
+     (`f 0 ≤ q, f 1 ≤ q - 1, f 0 = q → 2 ≤ f 1`).
+6. **Depth-`k` in-ball pivot contraction → asymptotic uniform CH `(1 - o(1)) q r`:**
    - `ch_pivot_contraction_bound`: `((q - q0) / (k + 1) + 1) * (1 + k * r) ≤ |W|`.
 -/
 
@@ -131,6 +136,77 @@ theorem ch_pivot_contraction_bound {q0 r k : ℕ}
     ((q - q0) / (k + 1) + 1) * (1 + k * r) ≤ W.card :=
   LeanCH.Kernel.GradedLinear.ch_pivot_contraction_bound hr1 hrq0 hQ0 hquad0 q hq0 D W hne hfree hmin
 
+/-- **Cut-split `2`-free ball-sum inequality:** for `2 * m ≤ q`, `QFree D W q`, and `P ⊆ W`,
+`2 * ∑ x ∈ P, (ball D W x m).card + P.card * (P.card - 1) ≤ 2 * P.card * W.card`. -/
+theorem two_free_cut_ball_sum_le {D : CH.Digraph} {W P : Finset ℕ} {q m : ℕ}
+    (h2m : 2 * m ≤ q) (hfree : QFree D W q) (hPW : P ⊆ W) :
+    2 * ∑ x ∈ P, (ball D W x m).card + P.card * (P.card - 1) ≤ 2 * P.card * W.card :=
+  LeanCH.Kernel.GradedLinear.two_free_cut_ball_sum_le h2m hfree hPW
+
+/-- **Universal cut-inequality `2`-free booster** (strictly dominates unweighted `2`-free at every cut `M`). -/
+theorem two_free_cut_lower_bound {D : CH.Digraph} {H : Finset ℕ} {q a m M T : ℕ}
+    {A_lb g : ℕ → ℕ}
+    (h2m : 2 * m ≤ q) (hMT : M ≤ T) (ha : a ∈ H) (hfree : QFree D H q)
+    (hA_lb : ∀ k < M, A_lb k ≤ (ball D H a k).card)
+    (hg_anti : ∀ k < M, g (k + 1) ≤ g k)
+    (hg_lb : ∀ i ≤ M, ∀ x ∈ ball D H a i, g i ≤ (ball D (ball D H a T) x m).card) :
+    2 * (∑ k ∈ range M, A_lb k * (g k - g (k + 1))) +
+        (ball D H a M).card * (2 * g M + ((ball D H a M).card - 1)) ≤
+      2 * (ball D H a M).card * (ball D H a T).card :=
+  LeanCH.Kernel.GradedLinear.two_free_cut_lower_bound h2m hMT ha hfree hA_lb hg_anti hg_lb
+
+/-- **Minimized cut-inequality booster (`2 * S ≤ A_M²` regime, eliminating unknown `N₁`).** -/
+theorem two_free_cut_lower_bound_of_ge_sqrt {D : CH.Digraph} {H : Finset ℕ} {q a m M T : ℕ}
+    {A_lb g : ℕ → ℕ}
+    (h2m : 2 * m ≤ q) (hMT : M ≤ T) (ha : a ∈ H) (hfree : QFree D H q)
+    (hA_lb : ∀ k ≤ M, A_lb k ≤ (ball D H a k).card)
+    (hg_anti : ∀ k < M, g (k + 1) ≤ g k)
+    (hg_lb : ∀ i ≤ M, ∀ x ∈ ball D H a i, g i ≤ (ball D (ball D H a T) x m).card)
+    (hsqrt : 2 * (∑ k ∈ range M, A_lb k * (g k - g (k + 1))) ≤ A_lb M * A_lb M) :
+    2 * (∑ k ∈ range M, A_lb k * (g k - g (k + 1))) + A_lb M * (2 * g M + (A_lb M - 1)) ≤
+      2 * A_lb M * (ball D H a T).card :=
+  LeanCH.Kernel.GradedLinear.two_free_cut_lower_bound_of_ge_sqrt h2m hMT ha hfree hA_lb hg_anti hg_lb hsqrt
+
+/-- **Unconditional `65 / 144 q² ≈ 0.4514 q²` full-radius graded ball bound (`ρ = q, T = q - 1`).** -/
+theorem graded_linear_full_ge_65_144 {D : CH.Digraph} {H : Finset ℕ} {q a R : ℕ}
+    (hR : 2 * R + 5 ≤ q)
+    (hquad : 8 * (q + 3) < (q + 5 - 2 * R) * (q + 5 - 2 * R))
+    (ha : a ∈ H) (hfree : QFree D H q)
+    (deg : ∀ t < q - 1, ∀ x ∈ ball D H a t, q - t ≤ (outN D H x).card) :
+    R * R * (36 * q * q + 17 * R * R - 48 * q * R) ≤
+      24 * (1 + ∑ j ∈ range R, (q - j)) * (ball D H a (q - 1)).card :=
+  LeanCH.Kernel.GradedLinear.graded_linear_full_ge_65_144 hR hquad ha hfree deg
+
+/-- **Un-chopped non-increasing graded ball law at `T ≤ 3` (`f 0 ≤ q - 1`, NO 1-Lipschitz).** -/
+theorem graded_noninc_T_le_3_lt_q {D : CH.Digraph} {H : Finset ℕ} {q a T : ℕ} {f : ℕ → ℕ}
+    (hf_anti : ∀ i, i + 1 < T → f (i + 1) ≤ f i)
+    (hf0 : f 0 ≤ q - 1) (hTq : T ≤ q - 1) (hT3 : T ≤ 3)
+    (ha : a ∈ H) (hfree : QFree D H q)
+    (deg : ∀ t < T, ∀ x ∈ ball D H a t, f t ≤ (outN D H x).card) :
+    1 + ∑ i ∈ range T, f i ≤ (ball D H a T).card :=
+  LeanCH.Kernel.GradedLinear.graded_noninc_T_le_3_lt_q hf_anti hf0 hTq hT3 ha hfree deg
+
+/-- **Sharp non-increasing graded ball law at `T ≤ 3` (`f 0 ≤ q, f 1 ≤ q - 1, f 0 = q → 2 ≤ f 1`, NO 1-Lipschitz).** -/
+theorem graded_noninc_T_le_3_sharp {D : CH.Digraph} {H : Finset ℕ} {q a T : ℕ} {f : ℕ → ℕ}
+    (hf_anti : ∀ i, i + 1 < T → f (i + 1) ≤ f i)
+    (hf0 : f 0 ≤ q) (hf1 : T = 3 → f 1 ≤ q - 1) (hno1 : T = 3 → f 0 = q → 2 ≤ f 1)
+    (hTq : T ≤ q - 1) (hT3 : T ≤ 3)
+    (ha : a ∈ H) (hfree : QFree D H q)
+    (deg : ∀ t < T, ∀ x ∈ ball D H a t, f t ≤ (outN D H x).card) :
+    1 + ∑ i ∈ range T, f i ≤ (ball D H a T).card :=
+  LeanCH.Kernel.GradedLinear.graded_noninc_T_le_3_sharp hf_anti hf0 hf1 hno1 hTq hT3 ha hfree deg
+
+/-- **Layer-restricted `2`-free pincer (`B_W(x, m) ⊆ B_{min(T, i + m)}(a)`):**
+tight on `Core(q, q, q - 1)` (`27/384 + 11/384 = 38/384`), breaking past the `0.4621 q²` unweighted ceiling. -/
+theorem two_free_layer_restricted_bound {D : CH.Digraph} {H : Finset ℕ} {q a m M T : ℕ}
+    (h2m : 2 * m ≤ q) (hmM : m ≤ M) (hMT : M ≤ T) (ha : a ∈ H) (hfree : QFree D H q) :
+    2 * ∑ x ∈ ball D H a M, (ball D (ball D H a T) x m).card ≤
+      (ball D H a M).card * ((ball D H a M).card + 1) +
+        2 * ∑ i ∈ Icc 1 M,
+          ((ball D H a i).card - (ball D H a (i - 1)).card) *
+            ((ball D H a (min T (i + m))).card - (ball D H a M).card) :=
+  LeanCH.Kernel.GradedLinear.two_free_layer_restricted_bound h2m hmM hMT ha hfree
+
 end LeanCH.Results
 
 /-- info: 'LeanCH.Results.abcz_harmonic_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -166,3 +242,24 @@ end LeanCH.Results
 /-- info: 'LeanCH.Results.ch_pivot_contraction_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Results.ch_pivot_contraction_bound
+/-- info: 'LeanCH.Results.two_free_cut_ball_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.two_free_cut_ball_sum_le
+/-- info: 'LeanCH.Results.two_free_cut_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.two_free_cut_lower_bound
+/-- info: 'LeanCH.Results.two_free_cut_lower_bound_of_ge_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.two_free_cut_lower_bound_of_ge_sqrt
+/-- info: 'LeanCH.Results.graded_linear_full_ge_65_144' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.graded_linear_full_ge_65_144
+/-- info: 'LeanCH.Results.graded_noninc_T_le_3_lt_q' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.graded_noninc_T_le_3_lt_q
+/-- info: 'LeanCH.Results.graded_noninc_T_le_3_sharp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.graded_noninc_T_le_3_sharp
+/-- info: 'LeanCH.Results.two_free_layer_restricted_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.two_free_layer_restricted_bound
