@@ -21,22 +21,33 @@ from order33_flags import COLUMN, PARENT, RETURN, ROW, rooted_flag, sample_types
 
 def pivot_samples(k,sizes,groups,pivot):
     for colours,arcs in sample_types(k,sizes,groups):
+        if pivot=="only-shared-row" and RETURN in colours:
+            tail=colours.index(RETURN)
+            if any(bool((arcs>>(k*tail+i))&1)!=(c==4) for i,c in enumerate(colours) if c in (ROW,4)):
+                continue
         if pivot=="shared-row" and RETURN in colours and 4 in colours:
             tail,head=colours.index(RETURN),colours.index(4)
             if not ((arcs>>(k*tail+head))&1):
+                continue
+        if pivot=="miss-neutral" and 4 in colours:
+            a=colours.index(4)
+            if any(i!=a and bool((arcs>>(k*a+i))&1)!=(c in (ROW,RETURN)) for i,c in enumerate(colours)):
                 continue
         yield colours,arcs
 
 
 def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=False, pivot=None, deletion=False,
-           no_rich_return=False,common_heads=False,saturated_zero=False,completion=False,max_returns=None,max_reach=False):
+           no_rich_return=False,common_heads=False,saturated_zero=False,completion=False,max_returns=None,max_reach=False,maximum_count=None,reverse_spare=False,row_case=None,protected=False,
+           shared=None,partner_bounds=None,extremal=False,partner_center=False,partner_ports=None):
     z = n-1-d-h
     pooled = rho is None
     sizes = [d, z if pooled else rho, 0 if pooled else z-rho, h]
     groups = [ROW,RETURN,COLUMN,PARENT]
-    special = {"low-row":ROW,"high-row":ROW,"shared-row":ROW,"low-neutral":RETURN if pooled else COLUMN}.get(pivot)
+    special = {"low-row":ROW,"high-row":ROW,"shared-row":ROW,"only-shared-row":ROW,"miss-neutral":ROW,"low-neutral":RETURN if pooled else COLUMN}.get(pivot)
     block_size = sizes[special] if special is not None else 0
-    if pivot=="shared-row" and rho!=1:
+    if row_case and (rho!=1 or row_case not in ("all","exception") or (row_case=="exception")!=(pivot=="miss-neutral")):
+        raise ValueError("The row split applies to a single returning neutral")
+    if pivot in ("shared-row","only-shared-row") and rho!=1:
         raise ValueError("The distinguished row is a head of the unique returning neutral")
     if special is not None:
         if block_size < 1 or block_size > d:
@@ -69,6 +80,47 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                                                     for j,b in enumerate(marked)))
                 def extended(f):
                     return sum(f(i) for i in marked) + extension*f(v)
+                if shared is not None or partner_bounds is not None or partner_ports:
+                    if rho!=1:raise ValueError("The partner needs to be unique")
+                    for p in ((u,) if partner_center else marked):
+                        if colours[p]!=RETURN:continue
+                        if shared is not None:
+                            eq[flag,"shared"]+=extended(lambda i:colours[i]==ROW and arc(p,i))-shared
+                        if partner_bounds is not None:
+                            low,high=partner_bounds
+                            pi=extended(lambda i:arc(i,p))
+                            ub[flag,"partner_lower"]+=low-pi
+                            ub[flag,"partner_upper"]+=pi-high
+                        for direction,colour,low,high in partner_ports or ():
+                            observed=extended(lambda i:colours[i]==colour and (arc(p,i) if direction=="out" else arc(i,p)))
+                            ub[flag,("port_lower",direction,colour)]+=low-observed
+                            ub[flag,("port_upper",direction,colour)]+=observed-high
+                if extremal:
+                    frame=(*marked,k)
+                    def edge(i,j):
+                        if i==k:return j!=k and colours[j]==ROW
+                        if j==k:return colours[i]==PARENT
+                        return arc(i,j)
+                    def indeg(i):return h if i==k else int(colours[i]==ROW)+extended(lambda j:arc(j,i))
+                    for t in frame:
+                        if t==u or edge(t,u) or edge(u,t):continue
+                        paths=extended(lambda i:edge(t,i)*edge(i,u))+edge(t,k)*edge(k,u)
+                        for b in frame:
+                            if not edge(u,b):continue
+                            key=("switch",4 if b==k else raw[b],4 if t==k else raw[t])
+                            ub[flag,key]+=indeg(t)-indeg(b)+1-(h+1)*paths
+                if maximum_count is not None:
+                    if h!=d+1:raise ValueError("The maximum count equals the total deficit at ceiling d+1")
+                    def indegree(a):return int(colours[a]==ROW)+extended(lambda i:arc(i,a))
+                    for mask in range(1,1<<len(marked)):
+                        selected=[a for j,a in enumerate(marked) if mask>>j&1]
+                        key=tuple(sorted(raw[a] for a in selected))
+                        ub[flag,("deficit",key)]+=sum(d-indegree(a) for a in selected)-maximum_count
+                    for mask in range(1,(1<<4)-1):
+                        ub["class_deficit",mask]+=population*int(mask>>colours[u]&1)*(d-indegree(u))-maximum_count
+                if reverse_spare and colours[u]==COLUMN:
+                    if rho is None or rho>=d or z>=d:raise ValueError("The spare-row hypotheses are required")
+                    ub[flag,"reverse_spare"]+=1-extended(lambda i:colours[i]==PARENT and arc(u,i))
                 if max_reach:
                     if rho is None:
                         raise ValueError("Maximum-return replacement needs a split frame")
@@ -98,8 +150,9 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                     ub[flag,"return_penalty"]+=counted-max_returns+(z-max_returns+1)*(indeg-h)
                     if sum(visible_return(t) for t in witnesses)>max_returns:
                         ub[flag,"excess_returns"]+=indeg-h+1
-                if completion:
-                    if rho!=0 or k!=4:raise ValueError("The two-step completion probe uses a four-label zero frame")
+                if completion or protected:
+                    if k!=4 or (completion and rho!=0):raise ValueError("Completion requires four labels and the legacy setting requires zero returns")
+                    if protected and max_returns is None:raise ValueError("Protected parents require the return ceiling")
                     frame=(*marked,k)
                     def link(i,j):
                         if i==k:return j!=k and colours[j]==ROW
@@ -117,13 +170,15 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                     conflict=[x for x in strangers if dense(u,x) or any(link(u,i) and link(x,i) for i in frame)]
                     unseen=[x for x in strangers if not any(link(u,i) and link(i,x) for i in frame)]
                     miss={x:1-observed(lambda i:link(u,i)*link(i,x)) for x in unseen}
-                    for witness in [None,*conflict]:
-                        cand=[x for x in unseen if x!=witness]
+                    from itertools import combinations
+                    sets=[(),*combinations(conflict,1 if completion else max_returns+1)]
+                    for saved in sets:
+                        cand=[x for x in unseen if x not in saved]
                         for mask in range(1<<len(cand)):
                             group=[x for j,x in enumerate(cand) if mask>>j&1]
-                            if not group and witness is None:continue
-                            key=("complete",witness is not None,tuple(sorted(4 if x==k else colours[x] for x in group)))
-                            ub[flag,key]+=indeg-h+int(witness is not None)+sum(miss[x] for x in group)
+                            if not group and not saved:continue
+                            key=("complete",bool(saved),tuple(sorted(4 if x==k else colours[x] for x in group)))
+                            ub[flag,key]+=indeg-h+int(bool(saved))+sum(miss[x] for x in group)
                 if saturated_zero:
                     if rho!=0:raise ValueError("Row replacement requires the zero-return maximum frame")
                     if colours[u]==COLUMN:
@@ -142,7 +197,7 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                     for name,S in (("pair",(i,j)),("root_pair",(u,k)),("triple",marked),
                                    ("root_triple",(i,j,k))):
                         common=lambda x: all(edge(s,x) for s in S)
-                        forced=completion and len(S)==2 and dense(*S)
+                        forced=(completion or protected) and len(S)==2 and dense(*S)
                         if not forced and not any(common(x) for x in (*marked,k)):continue
                         def contribution(x):
                             return 3*int(x in S or any(edge(x,s) for s in S))+2*int(common(x))
@@ -161,7 +216,7 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                     if colour!=PARENT:
                         eq[flag,colour] += extended(lambda i: raw[i]==colour)-sizes[colour]
                 a = colours[u]
-                if raw[u]==4 and pivot!="shared-row":
+                if raw[u]==4 and pivot not in ("shared-row","only-shared-row","miss-neutral"):
                     if pivot=="high-row":
                         ub[flag,"high_row"] += d-1-extended(lambda i: arc(i,u))
                     else:
@@ -180,7 +235,7 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                     if any(i!=u and not seen_arc(i,u) and not seen_arc(u,i) and
                            any(seen_arc(u,j) and seen_arc(i,j) for j in frame) for i in frame):
                         ub[flag,"nonrich"] += extended(lambda i: arc(i,u))+(a==ROW)-d
-                non_return_hit = (a==ROW and rho==0) or (not simple and any(
+                non_return_hit = (a==ROW and (rho==0 or row_case=="all" or (row_case=="exception" and raw[u]!=4))) or (not simple and any(
                     colours[i]==COLUMN and arc(u,i) for i in marked))
                 if (rho == 0 or (second_group and rho is not None)) and a == ROW and non_return_hit:
                     # Add the two budgets on a row, cancel its d heads, and round.
@@ -196,7 +251,7 @@ def system(n, d, h, rho, k, simple, underpaid, second_group=False, edge_growth=F
                 if (rho == 0 or (second_group and rho is not None)) and non_return_hit:
                     # The nonreturning neutrals all have d heads among neutrals and parents.
                     heads = extended(lambda i: (colours[i]==COLUMN)*arc(u,i))
-                    parents = extended(lambda i: (colours[i] in (COLUMN,PARENT))*arc(i,u))
+                    parents = extended(lambda i: (colours[i] in ((RETURN,COLUMN,PARENT) if row_case else (COLUMN,PARENT)))*arc(i,u))
                     ub[flag,"neutral_budget"] += 3*parents+2*heads+(1 if a==ROW else 4)-3*(z+h-d)
                 if edge_growth:
                     indeg = extended(lambda i: arc(i,u))+(a==ROW)

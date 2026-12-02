@@ -6,6 +6,24 @@ The branch has unconditional triangle theorems at degrees [eleven](../compromise
 
 At degree seventeen, [the unconditional order theorem](../compromise_seventeen_20261202/sv_Order50.lean) now covers every positive order through 50. The remaining order is 51. In the zero-return case the two-root partition gives six class sizes, and the number t of common heads satisfies 3(d−z) < t < d−3(d−z). At degree seventeen and maximum indegree eighteen this reduces the problem to four overlap sizes. [Partition](cg_PairedRoots.lean) and [general interval proof](cg_PairedInterval.lean).
 
+## 2 December — local restrictions on maximum vertices
+
+Lean proved a rank bound for any class S in a digon- and triangle-free graph. Among vertices with at most one incomparable vertex in S, at most four can have the same number of heads in S. Along an arc between equal ranks, the target must point to every other head of the source in S. [Rank proof](cg_RankHoles.lean).
+
+Among finite graphs of a fixed regular outdegree, choose one maximizing the sum of squared indegrees. If x points to b and t is neutral to x with indegree at least that of b, then t reaches x in two steps. Otherwise replacing x → b by x → t increases the potential. No order or degree is fixed. Colab found single-return certificates at degree 17 using this rule. [Extremal graph and exchange](cg_IndegreeSwitch.lean).
+
+A regular subgraph can preserve all parents of a root and up to d chosen returning witnesses there. Thus a uniform bound of r < d on the number of returns transfers from every d-regular orientation to graphs of minimum outdegree d, at the same indegree. At ceiling d+1 the number of maximum vertices equals total indegree deficit below d plus total outdegree excess above d. Combining this with the deficit bound yields more than 2(3d+1−n) maxima of outdegree exactly d at n ≤ 3d. [Thinning proof](cg_ThinPreserving.lean) and [excess identity and graph bound](cg_ExcessMaxima.lean).
+
+The paired-root exclusion allows other maxima in the graph to have positive returns. If a certificate covers the whole local overlap interval, zero-return maxima form an independent set whose closed outgoing neighbourhoods pack into the graph. [Local soundness](cg_PairedReplay.lean) and [packing for individual maxima](cg_PairedLocalInterval.lean).
+
+## 2 December — bounded returns on independent sets and arcs
+
+For an independent vertex family S with minimum outdegree d and at most r returning neutrals per member, order below (k+1)(d+1) forces |S| ≤ k(r+1). A greedy choice discards only a chosen vertex and its returns before packing its closed outgoing neighbourhood. In particular, four is the maximum size of an independent family at order 3d with at most one return per member. [General packing proof](cg_ReturnPacking.lean).
+
+For any arc y → a with zero returns at its endpoints and fewer than d neutrals at y, Lean proves 5d+2 ≤ 3(z_y+z_a). The endpoints may have different indegrees. Thus vertices with zero returns and at most z neutrals, where 6z < 5d+2 and z < d, form an independent family whose closed outgoing neighbourhoods fit disjointly in the graph. For an arbitrary arc, the exact rank inequalities charge its missing comparisons and returning heads. [Arc inequalities](cg_ArcRanks.lean) and [zero-return density bound](cg_ZeroArcOrder.lean).
+
+For a root with r returning neutrals, let B be its outgoing neighbours that have no head in the nonreturning neutrals. If B is nonempty, 2|B| < 3r. The counting lemma behind this keeps the cutoff q free. At r=1 a member of B has its entire outgoing set determined. The packing bound for a single witnessed nonreturning head counts its parents on the whole far side, including returning neutrals. [Row count](cg_MissingRows.lean) and [partial budget](cg_PartialBudget.lean).
+
 ## 2 December — asymptotic orders and independent closed neighbourhoods
 
 Lean verified a reduction for every positive cycle cutoff q. Suppose for every positive integer K there is a degree D and an order shortfall e such that K(e+1) ≤ D, and the short-cycle theorem holds at the single order qD−e. Then it holds at every degree and every positive order up to qd. In particular, a proof at unbounded degrees may lose a sublinear number of vertices at their top orders. For one target degree d it suffices that (qd+1)(e+qd(q+1)) ≤ qD. The proof substitutes boundary circulants and pads to the verified order. Finding an unbounded sequence of sufficiently accurate order theorems remains open. [Quantitative bound](cg_SublinearOrders.lean) and [earlier asymptotic theorem](cg_AsymptoticOrders.lean)

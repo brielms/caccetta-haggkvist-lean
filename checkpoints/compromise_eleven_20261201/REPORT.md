@@ -2,6 +2,10 @@
 
 Written by the coordinator from the climber's status message (the harness does not let the subagent write report files). Newest first.
 
+## 2 December — all positive orders through 33
+
+The [all-order theorem](el_AllOrders.lean) now states the result for every positive order through 33. It applies the general source-padding proof to the checked order-33 case. The wrapper passed Lean 4.35.0 with zero diagnostics and the standard axiom guard.
+
 ## 2 December — full degree-eleven triangle rung verified
 
 [The unconditional Lean theorem](el_Triangle.lean) proves a directed cycle of length at most three for every loopless directed graph on **23 through 33 vertices** with minimum outdegree at least eleven. The three kernel replays for one, two and three returning columns all exited zero with empty diagnostic logs on a durable Colab runtime. The final wrapper then compiled with zero warnings and its axiom guard certified exactly `propext`, `Classical.choice`, and `Quot.sound`. The [public branch build](https://github.com/brielms/caccetta-haggkvist-lean/actions/runs/46828626468) passed the unconditional theorem. The [kernel receipt](order33_kernel.log) contains the pinned toolchain, three exit codes, diagnostic sizes and the source hashes.
