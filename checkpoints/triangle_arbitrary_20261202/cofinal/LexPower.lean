@@ -35,7 +35,7 @@ theorem product_free {G H : CH.Digraph} {q n m : ℕ} (mp : 0<m)
       have ha := (walk.unsnoc).choose_spec.2.1
       exact inner _ _ pos limit (project walk (mem_filter.mp ha).2)
 
-private theorem cell {m : ℕ} (mp : 0<m) (u j : ℕ) (hj : j<m) :
+theorem cell {m : ℕ} (mp : 0<m) (u j : ℕ) (hj : j<m) :
     (u*m+j)/m=u ∧ (u*m+j)%m=j := by
   constructor
   · rw [Nat.add_comm,Nat.add_mul_div_right _ _ mp,Nat.div_eq_of_lt hj,zero_add]
