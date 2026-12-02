@@ -748,6 +748,12 @@ for src in "${assembly_files[@]}"; do
   compile "$src"
 done
 
+lake build LeanCH.CompromiseFrameGrowth LeanCH.CompromiseTenLocal LeanCH.CompromiseSurplus
+for module in el_Frame el_SharpTransport el_FourCore el_Eight el_NineNoReturn; do
+  compile "checkpoints/compromise_eleven_20261201/$module.lean"
+done
+compile "checkpoints/compromise_generic_20261201/cg_CyclicPotential.lean"
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 
