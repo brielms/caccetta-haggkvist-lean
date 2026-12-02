@@ -1,5 +1,13 @@
 # Degree thirteen on the triangle row
 
+## 2 December — full degree closed
+
+[The unconditional theorem](th_Triangle.lean) proves a directed cycle of length at most three for every loopless digraph of positive order n ≤ 39 and minimum outdegree at least 13. The triangle-row orders are 27 through 39. Lean 4.35.0 compiled the final theorem with exit code zero, zero warnings and the guarded axioms `[propext, Classical.choice, Quot.sound]`.
+
+At order 39 an underpaid root and the neighbourhood bound restrict the maximum indegree to fourteen, fifteen or sixteen. The first two cases use pooled square certificates, the last uses a pooled linear certificate. Both new finite checks completed on the durable Colab VM with empty diagnostic logs. See the [square receipt](tri13-square-receipt.log) and the [linear receipt](tri13-kernel-receipt.log). The [generic assembly theorem](../compromise_generic_20261201/cg_MaximumExclusion.lean) keeps order and degree free. The previous degree-twelve checkpoint also passed [GitHub CI](https://github.com/brielms/caccetta-haggkvist-lean/actions/runs/46833647970).
+
+The next rung is degree fourteen. Results below record the stages leading to the completed degree-thirteen proof.
+
 ## 2 December — exact square certificates at order 39
 
 The [pooled certificate](tri13-plainpooled.dual.json) at fourteen parents covers every neutral return count using only the basic maximum-root inequalities and 76 nonnegative multiples of integer squares. The minimum exact integer score over its 1,429 four-label patterns is 9,999,996,479. See the [solver and integer replay receipt](tri13-dualpooled.log). Separate certificates also exist for [zero returns](tri13-plain0.dual.json) and [one return](tri13-plain1.dual.json). Marking a single guaranteed [low row](tri13-low-row.log), [low neutral](tri13-low-neutral.log) or [high row](tri13-high-row.log) had left fractional solutions in both cases.
