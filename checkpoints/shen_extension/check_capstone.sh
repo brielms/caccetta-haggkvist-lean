@@ -762,6 +762,7 @@ kernel_files=(
   checkpoints/kernel_20261201/kn_GradedKernelBase.lean
   checkpoints/kernel_20261201/PublicGradedKernel.lean
   checkpoints/kernel_20261201/kn_PairBoost.lean
+  checkpoints/kernel_20261201/kn_PairBoostV2Certs.lean
   checkpoints/kernel_20261201/kn_PairBoostV2.lean
   checkpoints/kernel_20261201/PublicPairBoost.lean
 )

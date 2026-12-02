@@ -98,7 +98,7 @@ theorem strip_frontier_43 {q r : ℕ} (row : r ≤ q)
       have := closed D W ne degree free
       omega)
   refine ⟨h37, ?_⟩
-  unfold LeanCH.Kernel.PairBoostV2.isOpen37 at h37
+  unfold LeanCH.Kernel.PairBoostV2.isOpen37 LeanCH.Kernel.PairBoostV2Certs.isOpen37 at h37
   simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at h37
   omega
 
@@ -109,7 +109,7 @@ theorem strip_frontier_43_finite :
       Set.Iio 43 ×ˢ Set.Iio 43 := by
   intro p ⟨row, open_case⟩
   obtain ⟨h37, _, _, _⟩ := strip_frontier_43 row open_case
-  unfold LeanCH.Kernel.PairBoostV2.isOpen37 at h37
+  unfold LeanCH.Kernel.PairBoostV2.isOpen37 LeanCH.Kernel.PairBoostV2Certs.isOpen37 at h37
   simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at h37
   exact ⟨show p.1 < 43 by omega, show p.2 < 43 by omega⟩
 
