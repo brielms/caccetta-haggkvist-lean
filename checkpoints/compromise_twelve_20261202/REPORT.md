@@ -1,5 +1,19 @@
 # Degree twelve on the triangle row
 
+## 2 December — Lean verifies order 35
+
+[The unconditional theorem](tw_Order35.lean) compiled with zero warnings and the standard axiom guard. Every positive order through 35 with minimum outdegree at least twelve has a directed cycle of length at most three. At order 35 the maximum indegree is twelve or thirteen. For each value a pooled four-label certificate passed the Lean kernel. The [graph bridge](../compromise_generic_20261201/cg_RootReplay.lean) proves that its population inequalities hold in the actual graph. Source extension gives all smaller orders. The [previous branch build](https://github.com/brielms/caccetta-haggkvist-lean/actions/runs/46830373625) passed the theorem through order 34 and the general maximum-root lemmas.
+
+The only outstanding order on this rung is 36. The positive-return tables and the zero-return table are checked separately on the durable Colab session. The zero-return certificate uses a budget conditional on a labelled arc into each group. Its arithmetic and its connection to the real graph are the remaining additional proof obligations.
+
+## 2 December — integer certificate for the last numerical case at order 36
+
+The remaining maximum-indegree-13, zero-return case has a positive integer certificate. Here every neutral vertex has all twelve heads among the neutral vertices and parents. Apply the same joint budget first to the rows and then to the neutrals. A row must hit a neutral since it cannot point to itself or a parent. Adding the two inequalities and rounding gives an upper bound of twelve on each row indegree. For a parent with a labelled head in one of the two groups, the corresponding budget also applies.
+
+The [certificate](duals/n36_d12_h13_r0_underpaid.json) has minimum matrix column 99,866. The search allowed a global underpayment constraint, but its multiplier is zero. All 83 nonzero inequality weights are of four kinds: 34 indegree caps, 19 row-group budgets, 20 neutral-group budgets and 10 rounded row ceilings. The other weights multiply signed equalities. See the [Colab log](order36_double_budget.log). Thus there are integer data for every mathematically necessary maximum-root case at both outstanding orders. These data still need kernel verification against the actual graph.
+
+The three pooled tables for order 35 and for order 36 with maximum indegree 14 have already passed their finite Lean orientation checks on Colab. The ten split tables for maximum indegree 13 and positive returns are running under `/content/tri12-ten.{pid,log,rc}` in the same named session. The [generic checker](../compromise_generic_20261201/cg_FourChecks.lean) permits arbitrary four-label scores and colour limits. The [arithmetic definitions](../compromise_generic_20261201/cg_BudgetTable.lean) leave all population sizes free.
+
 ## 2 December — verified through order 34
 
 [The Lean replay](tw_Order.lean) proves the triangle theorem for minimum outdegree twelve at **every order 25 through 34**, with exit zero, no warnings and exactly the standard three axioms. Its general theorem takes any d ≥ 11 with ceiling n/d equal to three and n ≤ d + 22. It uses the degree-eleven order bound inside the existing labelled deletion rule.
