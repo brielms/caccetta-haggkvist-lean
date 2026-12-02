@@ -1,0 +1,3 @@
+rho=1 tested=8926 local_minimum=9999898 required=9999898 colour_multisets=25
+rho=2 tested=11880 local_minimum=9999868 required=9999868 colour_multisets=31
+rho=3 tested=13527 local_minimum=9999855 required=9999855 colour_multisets=34
