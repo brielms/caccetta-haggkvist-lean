@@ -748,8 +748,15 @@ for src in "${assembly_files[@]}"; do
   compile "$src"
 done
 
-# Plan A strip kernel: ABCZ harmonic potential, graded ball laws (linear & 1-Lipschitz),
-# 2-free ball-sum booster (sqrt(19/96) q^2), and depth-k pivot-contraction CH.
+lake build LeanCH.CompromiseFrameGrowth LeanCH.CompromiseTenLocal LeanCH.CompromiseSurplus
+compile "checkpoints/compromise_generic_20261201/cg_Frame.lean"
+for module in el_Frame el_SharpTransport el_FourCore el_Eight el_NineNoReturn el_NineReturns el_Remaining el_Order el_ParentThreshold; do
+  compile "checkpoints/compromise_eleven_20261201/$module.lean"
+done
+compile "checkpoints/compromise_generic_20261201/cg_CyclicPotential.lean"
+
+# Plan A strip kernel (graded ball laws, ABCZ harmonic potential, blow-up transfer)
+# and core-surplus boosted pair-count frontier (r >= 80, q >= r + 10, 80 r^2 < q^3).
 lake build LeanCH.BR.BRq3Base LeanCH.BR.BRWideFirstFunnel
 kernel_files=(
   checkpoints/kernel_20261201/kn_GradedKernelBase.lean
