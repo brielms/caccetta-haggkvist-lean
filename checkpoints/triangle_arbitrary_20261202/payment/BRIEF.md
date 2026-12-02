@@ -7,3 +7,9 @@ Read the two compromise briefs and reports, the corpus index and relevant prior 
 ## Extension on 2 December
 
 Generalize the four-cycle support obstruction to orders `n=3*d−t`. Keep the opposite double-hit columns and their exit restriction, prove the symbolic capacity bound `3*(d+t) ≤ (t+1)^2`, and connect it to five tight-floor vertices whenever the strict reverse inequality holds. In particular cover `n=3*d−1` in arbitrary degree. Reuse the established column classification and local verification queue. Algebraic proof development needs no computational probe.
+
+## After merging the strip kernel
+
+Use the merged harmonic inequality and induced-subset arguments on tight supporting vertices and column classes. Aim to exclude all supports at the exact frontier. Look for an arbitrary-support counting law. Formalize a genuine strengthening or a decisive obstruction.
+
+Work in this lane in the verify/compromise-nine-tower Git worktree. Record the exact remaining implication. For any computational probe read the current colab-cli skill and use a dedicated named durable job with PID, log and exit record. The previously assigned runtimes have expired. The coordinator handles branch publication and CI.

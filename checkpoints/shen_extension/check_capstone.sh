@@ -3454,6 +3454,17 @@ for src in "${kernel_files[@]}"; do
   compile "$src"
 done
 
+# Triangle row, including results using the strip kernel above.
+compile "checkpoints/triangle_arbitrary_20261202/extremal/OppositePaths.lean"
+compile "checkpoints/triangle_arbitrary_20261202/NeutralRectangle.lean"
+compile "checkpoints/triangle_arbitrary_20261202/extremal/OppositeCut.lean"
+compile "checkpoints/triangle_arbitrary_20261202/payment/HarmonicSupport.lean"
+compile "checkpoints/triangle_arbitrary_20261202/payment/ModularSupport.lean"
+compile "checkpoints/triangle_arbitrary_20261202/payment/FivePrices.lean"
+compile "checkpoints/triangle_arbitrary_20261202/payment/SixSupport.lean"
+compile "checkpoints/triangle_arbitrary_20261202/payment/SkewVariance.lean"
+compile "checkpoints/triangle_arbitrary_20261202/RectangleFrontier.lean"
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 
