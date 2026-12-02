@@ -7,13 +7,17 @@ open Finset BRq2 BRq3 BR45 BypassRepair CHRuleCatalog CompromiseQuotaTransfer
 
 /-- Consume any conclusion about exactly this labelled finite adjacency.
 All induction and witness premises are supplied on that same adjacency. -/
-def Recipe {V : Type} [Fintype V] [DecidableEq V] (A : V→V→Prop) [DecidableRel A]
-    (d b : ℕ) (P : Prop) : Prop :=
+def RecipeWithLower {V : Type} [Fintype V] [DecidableEq V] (A : V→V→Prop) [DecidableRel A]
+    (lowerDegree d b : ℕ) (P : Prop) : Prop :=
     (∀v,¬A v v) → (∀u v,A u v → ¬A v u) → (∀u v w,A u v → A v w → ¬A w u) →
-    LowerTest (CH.CompromiseSeven.outN A) d → LowerTest (CH.CompromiseSeven.inN A) d →
+    LowerTest (CH.CompromiseSeven.outN A) lowerDegree →
+    LowerTest (CH.CompromiseSeven.inN A) lowerDegree →
     (∀v,(CH.CompromiseSeven.outN A v).card=d) →
     (∀v,(CH.CompromiseSeven.second A v).card+(CH.CompromiseSeven.inN A v).card≤b) →
     (∃v,(CH.CompromiseSeven.outN A v).card≤(CH.CompromiseSeven.second A v).card) → P
+
+abbrev Recipe {V : Type} [Fintype V] [DecidableEq V] (A : V→V→Prop) [DecidableRel A]
+    (d b : ℕ) (P : Prop) : Prop := RecipeWithLower A d d b P
 
 theorem image_heads {D : CH.Digraph} {U : Finset ℕ} (v : ↥U) :
     (CH.CompromiseSeven.outN (adjacency D U) v).image Subtype.val=outN D U v := by
@@ -45,9 +49,9 @@ theorem image_shell {D : CH.Digraph} {U : Finset ℕ} (v : ↥U) :
     · intro eq; apply off; change a.val∈ball D U v.val 1; rw [show a.val=v.val from congrArg Subtype.val eq]; exact self_mem_ball v.property
     · intro arc; exact off (ball_of_adj a.property arc)
 
-theorem run {D U q d b} {P : Prop} (rule : Recipe (adjacency D U) d b P)
+theorem run_with_lower {D U q l d b} {P : Prop} (rule : RecipeWithLower (adjacency D U) l d b P)
     (free : QFree D U q) (live : U.Nonempty) (cut : 3≤q) (reg : OutEq d D U)
-    (lower : ∀k,0<k → k<d → NoHost q k) (room : U.card≤d+b+1) : P := by
+    (lower : ∀k,0<k → k<l → NoHost q k) (room : U.card≤d+b+1) : P := by
   classical
   let A := adjacency D U
   have hs (v : ↥U) := image_heads (D:=D) v
@@ -79,6 +83,11 @@ theorem run {D U q d b} {P : Prop} (rule : Recipe (adjacency D U) d b P)
   change (OAI.SeymourSecondNeighborhood.firstNeighbors A y).card≤(OAI.SeymourSecondNeighborhood.secondNeighbors A y).card at good
   rw [first,second] at good
   exact rule lo di tri (test_subsets free cut lower) (test_subsets free.reverse cut lower) counts score ⟨y,good⟩
+
+theorem run {D U q d b} {P : Prop} (rule : Recipe (adjacency D U) d b P)
+    (free : QFree D U q) (live : U.Nonempty) (cut : 3≤q) (reg : OutEq d D U)
+    (lower : ∀k,0<k → k<d → NoHost q k) (room : U.card≤d+b+1) : P :=
+  run_with_lower rule free live cut reg lower room
 
 #print axioms image_heads
 #print axioms image_shell

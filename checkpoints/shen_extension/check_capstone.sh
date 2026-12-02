@@ -749,7 +749,8 @@ for src in "${assembly_files[@]}"; do
 done
 
 lake build LeanCH.CompromiseFrameGrowth LeanCH.CompromiseTenLocal LeanCH.CompromiseSurplus
-for module in el_Frame el_SharpTransport el_FourCore el_Eight el_NineNoReturn; do
+compile "checkpoints/compromise_generic_20261201/cg_Frame.lean"
+for module in el_Frame el_SharpTransport el_FourCore el_Eight el_NineNoReturn el_NineReturns el_Remaining el_Order; do
   compile "checkpoints/compromise_eleven_20261201/$module.lean"
 done
 compile "checkpoints/compromise_generic_20261201/cg_CyclicPotential.lean"
