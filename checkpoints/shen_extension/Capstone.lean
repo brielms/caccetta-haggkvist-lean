@@ -66,7 +66,7 @@ import checkpoints.shen_extension.CHRuleCatalog
 import checkpoints.shen_extension.CHExitSuppliers
 import checkpoints.shen_extension.CommonParentEndpointReplay
 import checkpoints.shen_extension.CHContextCatalog
-import checkpoints.shen_extension.CutoffCapstoneEntry
+import checkpoints.subdiagonal.CapstoneEntry
 import checkpoints.shen_extension.TwoHeadAncestorReplay
 import checkpoints.shen_extension.TwoParentOpposedBanks
 import checkpoints.shen_extension.TwoParentOldWeight
@@ -2106,7 +2106,8 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
     all_goals have hTightCoverBudget := degreeFrontier.coverBudget
     all_goals have hNo38DegreeNine := degreeFrontier.excludes_nine_38
     all_goals have hReducedOrder := cutoffReduction.upper
-    all_goals have hReducedParity := cutoffReduction.parity
+    all_goals have hPackingOrder : CHRuleCatalog.SubdiagonalOrders n s q := CHRuleCatalog.subdiagonal_orders inputBad
+    all_goals have hBelowDiagonal : q < s := hPackingOrder.below
     all_goals have hOneLossOrder (degreeBand : s≤2*q) : (q/2)*(2*s-1)<n := lt_of_not_ge (fun fit=>hNoOneLossChild ⟨degreeBand,fit⟩)
     all_goals drain_ch_witnesses
     all_goals obtain ⟨nativeReverse,hNativeReversePos,hNativeReverseMass,hNativeReverseCols⟩ := Closure.NativeReturnAccounts.recover dualSource hDualSmaller hSeedMass hSeedRows

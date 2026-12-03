@@ -33,7 +33,7 @@ def published_bounds(lines, leaf):
         gap hgap hgapPos hremainingScale hceilSlack hremainingGap hremainingPaid
         hfifthRemaining hfifthHigherRemaining hfifthTensorRemaining
         hInputAtLeastEight hAboveDegreeSeven hDegreeSevenGone hEightOrder hTightCoverBudget
-        hNo38DegreeNine hReducedOrder hReducedParity hOneLossOrder
+        hNo38DegreeNine hReducedOrder hReducedParity hOneLossOrder hBelowDiagonal hPackingOrder
     """.split())
     projected = ("GuardedDegreeFrontier.Direct", "GuardedDegreeFrontier.Terminal",
                  "GuardedFamilyRules.Fits", "GuardedProfileBudget.Window", "InheritedProfileWindow.Fits", "OneSpareGrowth.BelowFour",
