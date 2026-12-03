@@ -843,6 +843,10 @@ for module in RowPacking Order Winding CapstoneEntry; do
   compile "checkpoints/subdiagonal/$module.lean"
 done
 
+# Fisher tournament theorem, missing-pair bound and q-free Sullivan bridge.
+compile "checkpoints/fisher_ssnc/Fisher.lean"
+compile "checkpoints/fisher_ssnc/SullivanBridge.lean"
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 
