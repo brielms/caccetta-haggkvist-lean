@@ -399,7 +399,7 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
       by_contra hnoCycle
       obtain ⟨source,horder,hCycleRegular,seed,hSeed,hCycleReach⟩ := hcycleSource hnoCycle
       have hNativeExteriorExcursion := FanRing.source_excursion source (by omega : 2 ≤ q) hs
-        (horder.trans hcover) hNoLowerQuotaHost hSeed
+        (horder.trans (by simpa only [Finset.card_range] using hcover)) hNoLowerQuotaHost hSeed
       have hNativeWindowCore : LayerWindowPayment.Core q source.V.card := LayerWindowPayment.native_core hMinimalChild (by omega : 1 ≤ q) source
       have hNativeFourthBallFloor (u : ℕ) (hu : u ∈ source.V) :=
         LayerFourthFloor.fourth source hCycleRegular hNativeWindowCore degreeFrontier.floor u hu
@@ -1326,7 +1326,7 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
       exact ShenSharedHead.large_arc_of_survival hn hs hcover hloop hdegree hnoCycle
     obtain ⟨source,horder,hCycleRegular,seed,hSeed,hCycleReach⟩ := hcycleSource hnoCycle
     have hNativeExteriorExcursion := FanRing.source_excursion source (by omega : 2 ≤ q) hs
-      (horder.trans hcover) hNoLowerQuotaHost hSeed
+      (horder.trans (by simpa only [Finset.card_range] using hcover)) hNoLowerQuotaHost hSeed
     have hNativeWindowCore : LayerWindowPayment.Core q source.V.card := LayerWindowPayment.native_core hMinimalChild (by omega : 1 ≤ q) source
     have hNativeFourthBallFloor (u : ℕ) (hu : u ∈ source.V) :=
       LayerFourthFloor.fourth source hCycleRegular hNativeWindowCore degreeFrontier.floor u hu
