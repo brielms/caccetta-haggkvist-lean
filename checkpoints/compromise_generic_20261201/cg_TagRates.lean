@@ -93,7 +93,7 @@ theorem Context.rates_le (H : Context A s y) {u b c : V} (uy : u≠y) (by_ : b�
     · simp [ri,eq]
     · have ub := H.cap u
       have count : ((inN A u).card:ℤ)≤((s.h-1:ℕ):ℤ) := by omega
-      simp only [ri,eq,decide_false,Bool.false_eq_true,ite_false,iw,inWeight] 
+      simp only [ri,eq,decide_false,Bool.false_eq_true,ite_false,iw,inWeight]
       apply mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr count) (by positivity)
   have ab := H.budget_counts uy by_ cy
   have bounds := ab.1
@@ -114,7 +114,7 @@ theorem Context.rates_le (H : Context A s y) {u b c : V} (uy : u≠y) (by_ : b�
   change ((k.outA:ℤ)+k.outZ+k.outP+ind (group t.u==2))*w.outEq=(s.d:ℤ)*w.outEq at om
   simp only [bias,headWeight,parentWeight]
   dsimp only [ba,bz,iw] at *
-  simp (config := { decide := true }) only [ite_true,ite_false,add_zero] 
+  simp (config := { decide := true }) only [ite_true,ite_false,add_zero]
   linarith only [im,am,zm,om]
 
 end CH.CompromiseGeneric.Tagged

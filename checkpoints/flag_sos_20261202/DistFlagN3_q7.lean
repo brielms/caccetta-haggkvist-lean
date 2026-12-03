@@ -4,7 +4,7 @@ import checkpoints.flag_sos_20261202.DistFlagN3Base
 # Exact Finite-`n` Zero-Blowup Layered-Ball Distance Certificate for `q = 7` (`α = 161/1000 = 0.16100`)
 
 Proves that EVERY finite loopless digraph on `n ≥ 1` vertices with minimum out-degree `r`
-satisfying `161 * n ≤ 1000 * r` (`n / r ≥ 6.2112`) contains a directed cycle of length
+satisfying `161 * n ≤ 1000 * r` (`n/r ≤ 1000/161`) contains a directed cycle of length
 at most `7` — with zero blow-up, zero edge deletion, zero `o(1)` error, and zero `native_decide`.
 Certificate stats: rank `R = 20`, `72` expansion cuts + `13` exclusion cuts, worst triple `-981176 < 0`.
 -/
@@ -258,7 +258,7 @@ private theorem checkTriples_q7_161_1000 : checkAllTriples cert_q7_161_1000 = tr
   · exact checkPair_q7_161_1000_15
   · exact checkPair_q7_161_1000_16
 
-/-- **Exact finite-`n` general `(n, r)` bound for `q = 7` (`α = 161/1000 = 0.16100`, `n/r ≥ 6.2112`).** -/
+/-- **Exact finite-`n` general `(n, r)` bound for `q = 7` (`α = 161/1000 = 0.16100`, `n/r ≤ 1000/161`).** -/
 theorem dist_flag_q7_161_1000 {n r : ℕ} (G : CH.Digraph)
     (hn : 0 < n) (hloop : CH.Loopless G n) (hdeg : CH.MinOutdegreeAtLeast G n r)
     (hbound : 161 * n ≤ 1000 * r) :

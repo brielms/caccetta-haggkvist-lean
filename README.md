@@ -16,7 +16,7 @@ Also proved unconditionally (all Lean-verified with standard axioms only: `[prop
 - For full CH, it suffices to construct the block family in `ch_of_confined_minimal_children` on each surviving minimal child. Such a family has $q+1$ disjoint source blocks and disjoint receiver sets. The existence of this family remains open. [Reduction and precise escape bound](checkpoints/subdiagonal/BlockExits.lean)
 - Exact finite-order flag-algebra bounds cover cutoffs $3 \le q \le 8$. At $q=3$, a directed cycle of length at most three exists whenever $17n \le 50r$. [Triangle bounds](checkpoints/flag_sos_20261202/PublicFlagSOS.lean) · [Distance bounds](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean)
 - **All orders $n$ for degrees $1 \le r \le 9$** ([`degree_one_to_nine`](checkpoints/shen_extension/PublicResults.lean)).
-- **Degree $r = 11$, triangle case ($q = 3$) for orders $23 \le n \le 32$** (`33` remains open; [el_Order.lean](checkpoints/compromise_eleven_20261201/el_Order.lean)).
+- At cutoff $q=3$, the degree-11 proof covers $23\le n\le 33$, the degree-17 proof covers $1\le n\le 51$, and the degree-18 proof covers $1\le n\le 53$. [Degree 11](checkpoints/compromise_eleven_20261201/el_Triangle.lean) · [Degree 17](checkpoints/compromise_seventeen_20261202/sv_Triangle.lean) · [Degree 18](checkpoints/compromise_eighteen_20261202/et_Order53.lean)
 - **Full conjecture:** the [capstone](checkpoints/shen_extension/Capstone.lean) replay leaves [16 open Lean contexts](evidence/README.md).
 
 ---

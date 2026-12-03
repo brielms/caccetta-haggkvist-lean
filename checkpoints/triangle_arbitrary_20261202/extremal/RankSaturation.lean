@@ -62,7 +62,7 @@ theorem high_row_in_fresh_capped (g : Regular A d) {H : ℕ} (cap : ∀ u, (inN 
   have lift : inN E y=T ∪ inN A y := by ext x; by_cases h : x∈T <;> simp [E,h]
   have apart : Disjoint T (inN A y) :=
     disjoint_left.mpr (fun _ hx inc => (mem_sdiff.mp (safe hx)).2 inc)
-  have gain : (inN E y).card=L := by rw [lift,card_union_of_disjoint apart]; exact Nat.add_comm .. 
+  have gain : (inN E y).card=L := by rw [lift,card_union_of_disjoint apart]; exact Nat.add_comm ..
   let S := univ.filter (fun b => (inN A b).card<L)
   have countPos := card_pos.mpr live
   have yin : y∈S := mem_filter.mpr ⟨mem_univ _,by dsimp [L]; omega⟩
