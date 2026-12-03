@@ -870,6 +870,12 @@ flag_sos_files=(
   checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_3.lean
   checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean
   checkpoints/flag_sos_20261202/PublicFlagSOS.lean
+  checkpoints/flag_sos_20261202/DistFlagN3Base.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q4.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q5.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q6.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q7.lean
+  checkpoints/flag_sos_20261202/PublicDistFlagN3.lean
 )
 for src in "${flag_sos_files[@]}"; do
   compile "$src"
