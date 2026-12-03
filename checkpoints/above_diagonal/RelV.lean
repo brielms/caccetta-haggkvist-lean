@@ -1,4 +1,4 @@
-import checkpoints.above_diagonal.DPFloor
+import checkpoints.subdiagonal.RetainedJump
 
 /-!
 # Unified `RelV` + `t + 1` Free-Jump Budget Engine (`checkpoints/above_diagonal/RelV.lean`)
@@ -213,9 +213,9 @@ private theorem walk_into_US {D : CH.Digraph} {V U S : Finset ℕ} {L : ℕ → 
 
 /-- **Master `RelV` Layer Budget Theorem:** holds uniformly for BOTH `puncture D V u k` AND
 the shaved suffix `U_tail`! -/
-theorem closed_layer_relV_sum {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ}
+theorem closed_layer_relV_sum_of_auxiliary_degrees {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ}
     {q r k b loss : ℕ} {ds : List ℕ}
-    (free : QFree D V q) (rq : r ≤ q) (hk1 : 1 ≤ k)
+    (free : QFree D V q) (hk1 : 1 ≤ k)
     (hb1 : 1 ≤ b) (hbk : b ≤ k) (h2b : 2 * b ≤ q)
     (sub : ∀ i, 1 ≤ i → i ≤ k + 2 → L i ⊆ V)
     (disj : ∀ i j, 1 ≤ i → i ≤ k + 2 → 1 ≤ j → j ≤ k + 2 → i ≠ j → Disjoint (L i) (L j))
@@ -226,7 +226,7 @@ theorem closed_layer_relV_sum {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Fin
     (nq : (L (k + 1)).card ≤ 2 * q)
     (safe : 1 ≤ loss ∨ (L (k + 1)).card ≤ q)
     (hds : ∀ d ∈ ds, 2 ≤ d ∧ d < r ∧ max 1 ((L (k + 1)).card + d - r) ≤ (L (k + 1)).card)
-    (hInd : ∀ m, 1 ≤ m → m < r → CHdegAt q m) :
+    (known : RetainedDegrees q ds) :
     let U := (Icc 1 k).biUnion L
     let N := L (k + 1)
     ∑ j ∈ Icc 1 k, ((L j).card : ℤ) *
@@ -410,30 +410,7 @@ theorem closed_layer_relV_sum {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Fin
       have hc := card_le_card hsub
       rw [card_image_of_injective _ heInj] at hc
       exact (low z (hUV hzU) s (by omega)).trans hc
-    -- (b) `degR`: for `x ∈ puncture F Uc (eMap z) (min t a - 1)`, `r ≤ |outN F Uc x|`
-    have hdegR : ∀ x ∈ puncture F Uc (eMap z) (min t a - 1), r ≤ (outN F Uc x).card := by
-      intro x hx
-      obtain ⟨m, hm, hxm⟩ := mem_biUnion.mp hx
-      obtain ⟨hm1, hms⟩ := mem_Icc.mp hm
-      have hwF := bfs_depth m x hxm
-      have hwD : Walk D V z (pMap x) m := by
-        have := proj_walk hpV hFarc hwF; rwa [hpe] at this
-      have hpx_in := (walk_in_layers stepL m j z (pMap x) hj1 (by omega) hz_in hwD).1
-      have hsub : (outN D V (pMap x)).image eMap ⊆ outN F Uc x := by
-        intro y hy
-        obtain ⟨w, hw, rfl⟩ := mem_image.mp hy
-        obtain ⟨c, hc, hpxc⟩ := mem_biUnion.mp hpx_in
-        have hw_in := stepL c (mem_Icc.mp hc).1 (by have := (mem_Icc.mp hc).2; omega) (pMap x) hpxc hw
-        have hwU : w ∈ U := by
-          obtain ⟨c', hc', hwc'⟩ := mem_biUnion.mp hw_in
-          exact mem_biUnion.mpr ⟨c', mem_Icc.mpr ⟨(mem_Icc.mp hc').1,
-            by have := (mem_Icc.mp hc').2; have := (mem_Icc.mp hc).2; omega⟩, hwc'⟩
-        refine mem_outN.mpr ⟨heMem w (mem_union_left _ hwU), ?_⟩
-        rw [hFarc, hpe]; exact (mem_outN.mp hw).2
-      have hc := card_le_card hsub
-      rw [card_image_of_injective _ heInj] at hc
-      exact (deg (pMap x) (hpV x (puncture_sub hez hx))).trans hc
-    -- (c) `hjump`: `t + 1 ≤ a → t * r + jg ≤ |puncture F Uc (eMap z) (t + 1)|`
+    -- (b) `hjump`: `t + 1 ≤ a → t * r + jg ≤ |puncture F Uc (eMap z) (t + 1)|`
     have hjump : t + 1 ≤ a → t * r + jg ≤ (puncture F Uc (eMap z) (t + 1)).card := by
       intro hta
       have hsub : (puncture D V z (t + 1) \ (N \ S)).image eMap ⊆ puncture F Uc (eMap z) (t + 1) := by
@@ -468,9 +445,9 @@ theorem closed_layer_relV_sum {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Fin
       have hmul : r * (t + 1) = t * r + r := by rw [Nat.mul_succ, Nat.mul_comm]
       have hge_d : d ≤ r + h - N.card := by dsimp only [h]; omega
       dsimp only [jg]; omega
-    have hdp := dpMonotoneT1_sound hFfree hez hFdeg hdegR hpref hjump
-      (by dsimp only [jg]; omega) hd2 hdr rq hInd (by dsimp only [a]; omega)
-    -- (d) Disjointness of `inR.image eMap`, `{eMap z}`, and `puncture F Uc (eMap z) a` inside `Uc`
+    have hdp := dpMonotone_of_retained_jump hFfree hez hFdeg hpref hjump hd2 hdr.le
+      (known d hd).1 (known d hd).2 (by dsimp only [a]; omega)
+    -- (c) Disjointness of `inR.image eMap`, `{eMap z}`, and `puncture F Uc (eMap z) a` inside `Uc`
     let inR := U.filter (fun y => RelV D V b y z)
     let P := puncture F Uc (eMap z) a
     have hdisj_inP : Disjoint (inR.image eMap) P := by
@@ -587,6 +564,31 @@ theorem closed_layer_relV_sum {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Fin
     exact sum_le_sum fun z hz => hpoint j hj z hz
   linarith
 
+theorem closed_layer_relV_sum {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ}
+    {q r k b loss : ℕ} {ds : List ℕ}
+    (free : QFree D V q) (rq : r ≤ q) (hk1 : 1 ≤ k)
+    (hb1 : 1 ≤ b) (hbk : b ≤ k) (h2b : 2 * b ≤ q)
+    (sub : ∀ i, 1 ≤ i → i ≤ k + 2 → L i ⊆ V)
+    (disj : ∀ i j, 1 ≤ i → i ≤ k + 2 → 1 ≤ j → j ≤ k + 2 → i ≠ j → Disjoint (L i) (L j))
+    (stepL : ∀ i, 1 ≤ i → i ≤ k + 1 → ∀ v ∈ L i, outN D V v ⊆ (Icc 1 (i + 1)).biUnion L)
+    (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (low : ∀ v ∈ V, ∀ s, s ≤ k + 1 → r * s ≤ (puncture D V v s).card)
+    (short : (L (k + 2)).card + loss < r)
+    (nq : (L (k + 1)).card ≤ 2 * q)
+    (safe : 1 ≤ loss ∨ (L (k + 1)).card ≤ q)
+    (hds : ∀ d ∈ ds, 2 ≤ d ∧ d < r ∧ max 1 ((L (k + 1)).card + d - r) ≤ (L (k + 1)).card)
+    (hInd : ∀ m, 1 ≤ m → m < r → CHdegAt q m) :
+    let U := (Icc 1 k).biUnion L
+    let N := L (k + 1)
+    ∑ j ∈ Icc 1 k, ((L j).card : ℤ) *
+      ((max (ellRelV r k b N.card loss j) (deltaMaxList q r k b N.card loss ds j) +
+        ellRelV r k b N.card loss j : ℕ) : ℤ) ≤
+      (U.card : ℤ) * ((U.card : ℤ) - 1) := by
+  apply closed_layer_relV_sum_of_auxiliary_degrees free hk1 hb1 hbk h2b sub disj stepL deg low short nq safe hds
+  intro d hd
+  have dr := (hds d hd).2.1
+  exact ⟨dr.trans_le rq, fun m hm md => hInd m hm (md.trans_lt dr)⟩
+
 /-! ### 4. Exact Abel-Summation Identities (`c = 0` Standard & `c = 1` Shaved Suffix) -/
 
 /-- Exact Abel summation on `Icc 1 k` for arbitrary `a g : ℕ → ℤ` with prefix sums `P j = ∑_{i=1}^j a i`:
@@ -640,9 +642,9 @@ private theorem sum_Icc_sub_succ (g : ℕ → ℤ) (k : ℕ) (hk : 1 ≤ k) :
 
 /-- **Corollary 1 (`rampV3_budget`, `c = 0`):** Exact Abel-summation inequality for any standard
 layer prefix `L 1..L k` with `r * j ≤ ∑_{i=1}^j |L i|` and `|U| = r*k + x`, `|U| + |N| = r*(k+1) + e`. -/
-theorem rampV3_budget {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ}
+theorem rampV3_budget_of_auxiliary_degrees {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ}
     {q r k b e x loss : ℕ} {ds : List ℕ}
-    (free : QFree D V q) (rq : r ≤ q) (hk1 : 1 ≤ k)
+    (free : QFree D V q) (hk1 : 1 ≤ k)
     (hb1 : 1 ≤ b) (hbk : b ≤ k) (h2b : 2 * b ≤ q)
     (sub : ∀ i, 1 ≤ i → i ≤ k + 2 → L i ⊆ V)
     (disj : ∀ i j, 1 ≤ i → i ≤ k + 2 → 1 ≤ j → j ≤ k + 2 → i ≠ j → Disjoint (L i) (L j))
@@ -656,7 +658,7 @@ theorem rampV3_budget {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ}
     (nq : (L (k + 1)).card ≤ 2 * q)
     (safe : 1 ≤ loss ∨ (L (k + 1)).card ≤ q)
     (hds : ∀ d ∈ ds, 2 ≤ d ∧ d < r ∧ max 1 ((L (k + 1)).card + d - r) ≤ (L (k + 1)).card)
-    (hInd : ∀ m, 1 ≤ m → m < r → CHdegAt q m) :
+    (known : RetainedDegrees q ds) :
     let N := L (k + 1)
     let f := fRelVZ q r k b N.card loss ds
     let X : ℕ → ℕ := fun j => ((Icc 1 j).biUnion L).card - r * j
@@ -666,8 +668,8 @@ theorem rampV3_budget {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ}
         2 * ((N.card : ℤ) - r) * x := by
   classical
   intro N f X
-  have hmain := closed_layer_relV_sum free rq hk1 hb1 hbk h2b sub disj stepL deg low
-    short nq safe hds hInd
+  have hmain := closed_layer_relV_sum_of_auxiliary_degrees free hk1 hb1 hbk h2b sub disj stepL deg low
+    short nq safe hds known
   dsimp only at hmain
   let U := (Icc 1 k).biUnion L
   have hpair (m : ℕ) (hm : m ≤ k) : Set.PairwiseDisjoint (Icc 1 m : Set ℕ) L :=
@@ -761,7 +763,72 @@ theorem rampV3_budget {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ}
   rw [hXsum]
   nlinarith
 
+theorem rampV3_budget {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ}
+    {q r k b e x loss : ℕ} {ds : List ℕ}
+    (free : QFree D V q) (rq : r ≤ q) (hk1 : 1 ≤ k)
+    (hb1 : 1 ≤ b) (hbk : b ≤ k) (h2b : 2 * b ≤ q)
+    (sub : ∀ i, 1 ≤ i → i ≤ k + 2 → L i ⊆ V)
+    (disj : ∀ i j, 1 ≤ i → i ≤ k + 2 → 1 ≤ j → j ≤ k + 2 → i ≠ j → Disjoint (L i) (L j))
+    (stepL : ∀ i, 1 ≤ i → i ≤ k + 1 → ∀ v ∈ L i, outN D V v ⊆ (Icc 1 (i + 1)).biUnion L)
+    (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (low : ∀ v ∈ V, ∀ s, s ≤ k + 1 → r * s ≤ (puncture D V v s).card)
+    (hpref : ∀ j, 1 ≤ j → j ≤ k → r * j ≤ ((Icc 1 j).biUnion L).card)
+    (hUcard : ((Icc 1 k).biUnion L).card = r * k + x)
+    (hNcard : (L (k + 1)).card + x = r + e)
+    (short : (L (k + 2)).card + loss < r)
+    (nq : (L (k + 1)).card ≤ 2 * q)
+    (safe : 1 ≤ loss ∨ (L (k + 1)).card ≤ q)
+    (hds : ∀ d ∈ ds, 2 ≤ d ∧ d < r ∧ max 1 ((L (k + 1)).card + d - r) ≤ (L (k + 1)).card)
+    (hInd : ∀ m, 1 ≤ m → m < r → CHdegAt q m) :
+    let N := L (k + 1)
+    let f := fRelVZ q r k b N.card loss ds
+    let X : ℕ → ℕ := fun j => ((Icc 1 j).biUnion L).card - r * j
+    (r : ℤ) * (∑ j ∈ Icc 1 k, f j) + (x : ℤ) * f k +
+      ∑ j ∈ Icc 1 (k - 1), (X j : ℤ) * (2 * (r : ℤ) + f j - f (j + 1)) ≤
+      (r : ℤ) * k * ((r : ℤ) - 1 + 2 * e) + (x : ℤ) * ((x : ℤ) - 1) +
+        2 * ((N.card : ℤ) - r) * x := by
+  apply rampV3_budget_of_auxiliary_degrees free hk1 hb1 hbk h2b sub disj stepL deg low hpref hUcard hNcard short nq safe hds
+  intro d hd
+  have dr := (hds d hd).2.1
+  exact ⟨dr.trans_le rq, fun m hm md => hInd m hm (md.trans_lt dr)⟩
+
 /-- Dropping the nonnegative `∑ X_j * fee_j` term from `rampV3_budget` using `fRelVZ_step_le`! -/
+theorem rampV3_close_of_auxiliary_degrees {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ}
+    {q r k b e x loss : ℕ} {ds : List ℕ}
+    (free : QFree D V q) (hk1 : 1 ≤ k)
+    (hb1 : 1 ≤ b) (hbk : b ≤ k) (h2b : 2 * b ≤ q)
+    (sub : ∀ i, 1 ≤ i → i ≤ k + 2 → L i ⊆ V)
+    (disj : ∀ i j, 1 ≤ i → i ≤ k + 2 → 1 ≤ j → j ≤ k + 2 → i ≠ j → Disjoint (L i) (L j))
+    (stepL : ∀ i, 1 ≤ i → i ≤ k + 1 → ∀ v ∈ L i, outN D V v ⊆ (Icc 1 (i + 1)).biUnion L)
+    (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (low : ∀ v ∈ V, ∀ s, s ≤ k + 1 → r * s ≤ (puncture D V v s).card)
+    (hpref : ∀ j, 1 ≤ j → j ≤ k → r * j ≤ ((Icc 1 j).biUnion L).card)
+    (hUcard : ((Icc 1 k).biUnion L).card = r * k + x)
+    (hNcard : (L (k + 1)).card + x = r + e)
+    (short : (L (k + 2)).card + loss < r)
+    (nq : (L (k + 1)).card ≤ 2 * q)
+    (safe : 1 ≤ loss ∨ (L (k + 1)).card ≤ q)
+    (hds : ∀ d ∈ ds, 2 ≤ d ∧ d < r ∧ max 1 ((L (k + 1)).card + d - r) ≤ (L (k + 1)).card)
+    (known : RetainedDegrees q ds) :
+    let N := L (k + 1)
+    let f := fRelVZ q r k b N.card loss ds
+    (r : ℤ) * (∑ j ∈ Icc 1 k, f j) + (x : ℤ) * f k ≤
+      (r : ℤ) * k * ((r : ℤ) - 1 + 2 * e) + (x : ℤ) * ((x : ℤ) - 1) +
+        2 * ((N.card : ℤ) - r) * x := by
+  have hb := rampV3_budget_of_auxiliary_degrees free hk1 hb1 hbk h2b sub disj stepL deg low hpref hUcard hNcard
+    short nq safe hds known
+  dsimp only at hb ⊢
+  have hnonneg : (0 : ℤ) ≤ ∑ j ∈ Icc 1 (k - 1),
+      ((((Icc 1 j).biUnion L).card - r * j : ℕ) : ℤ) *
+        (2 * (r : ℤ) + fRelVZ q r k b (L (k + 1)).card loss ds j -
+          fRelVZ q r k b (L (k + 1)).card loss ds (j + 1)) := by
+    refine sum_nonneg fun j hj => mul_nonneg (Nat.cast_nonneg _) ?_
+    have hstep := fRelVZ_step_le (q := q) (r := r) (k := k) (b := b)
+      (nCard := (L (k + 1)).card) (loss := loss) (ds := ds) (j := j)
+      (by omega) (by have := (mem_Icc.mp hj).2; omega)
+    linarith
+  linarith
+
 theorem rampV3_close {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ}
     {q r k b e x loss : ℕ} {ds : List ℕ}
     (free : QFree D V q) (rq : r ≤ q) (hk1 : 1 ≤ k)
@@ -784,19 +851,10 @@ theorem rampV3_close {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ}
     (r : ℤ) * (∑ j ∈ Icc 1 k, f j) + (x : ℤ) * f k ≤
       (r : ℤ) * k * ((r : ℤ) - 1 + 2 * e) + (x : ℤ) * ((x : ℤ) - 1) +
         2 * ((N.card : ℤ) - r) * x := by
-  have hb := rampV3_budget free rq hk1 hb1 hbk h2b sub disj stepL deg low hpref hUcard hNcard
-    short nq safe hds hInd
-  dsimp only at hb ⊢
-  have hnonneg : (0 : ℤ) ≤ ∑ j ∈ Icc 1 (k - 1),
-      ((((Icc 1 j).biUnion L).card - r * j : ℕ) : ℤ) *
-        (2 * (r : ℤ) + fRelVZ q r k b (L (k + 1)).card loss ds j -
-          fRelVZ q r k b (L (k + 1)).card loss ds (j + 1)) := by
-    refine sum_nonneg fun j hj => mul_nonneg (Nat.cast_nonneg _) ?_
-    have hstep := fRelVZ_step_le (q := q) (r := r) (k := k) (b := b)
-      (nCard := (L (k + 1)).card) (loss := loss) (ds := ds) (j := j)
-      (by omega) (by have := (mem_Icc.mp hj).2; omega)
-    linarith
-  linarith
+  apply rampV3_close_of_auxiliary_degrees free hk1 hb1 hbk h2b sub disj stepL deg low hpref hUcard hNcard short nq safe hds
+  intro d hd
+  have dr := (hds d hd).2.1
+  exact ⟨dr.trans_le rq, fun m hm md => hInd m hm (md.trans_lt dr)⟩
 
 /-- **Corollary 2 (`utail_rampV3_close`, `c = 1` Shaved Suffix):** Exact Abel-summation inequality
 for the shaved suffix `U_tail = L' 1 ∪ … ∪ L' k'` (`|L' 1| = r - 1`, `|U_tail| = r * k' - 1`,
@@ -1649,5 +1707,9 @@ theorem checkFastEBkRelV_sound {D : CH.Digraph} {V : Finset ℕ} {u q r k d e eL
          4 * (((2 * (e : ℤ) - 1 - f k) * x) - (x : ℤ) * x) by ring,
     show 4 * (r : ℤ) * ((k : ℤ) * ((r : ℤ) - 1 + 2 * eHi)) =
          4 * (r : ℤ) * ((k : ℤ) * ((r : ℤ) - 1)) + 4 * ((r : ℤ) * (k : ℤ) * (2 * (eHi : ℤ))) by ring]
+
+/-- info: 'LeanCH.AboveDiagonal.rampV3_close_of_auxiliary_degrees' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rampV3_close_of_auxiliary_degrees
 
 end LeanCH.AboveDiagonal

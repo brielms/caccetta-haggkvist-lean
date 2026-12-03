@@ -813,6 +813,7 @@ lake build LeanCH.BR.BRq2 LeanCH.BR.BRq3Base
 for src in \
   checkpoints/above_diagonal/Core.lean \
   checkpoints/above_diagonal/DPFloor.lean \
+  checkpoints/subdiagonal/RetainedJump.lean \
   checkpoints/above_diagonal/RelV.lean \
   checkpoints/above_diagonal/WideTopExcursion.lean \
   checkpoints/above_diagonal/AnalyticTail.lean \
@@ -836,6 +837,10 @@ for src in \
   checkpoints/above_diagonal/FiniteCerts.lean \
   checkpoints/above_diagonal/AboveDiagonalAll.lean; do
   compile "$src"
+done
+
+for module in RowPacking Order Winding CapstoneEntry; do
+  compile "checkpoints/subdiagonal/$module.lean"
 done
 
 # Exact finite-n flag-algebra sum-of-squares proofs (q = 3 triangle bounds:
