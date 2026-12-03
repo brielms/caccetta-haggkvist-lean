@@ -768,13 +768,28 @@ for src in "${kernel_files[@]}"; do
   compile "$src"
 done
 
-# Exact finite-n flag-algebra sum-of-squares proofs (q = 3 triangle bound 1721/5000 = 0.3442).
+# Exact finite-n flag-algebra sum-of-squares proofs (q = 3 triangle bounds:
+# N = 5 gives 1721/5000 = 0.3442; N = 6 gives 171/500 = 0.3420, improving HKN 0.3465).
 lake build LeanCH.BR.CH.Conjecture
 flag_sos_files=(
   checkpoints/flag_sos_20261202/FlagSOSBase.lean
   checkpoints/flag_sos_20261202/CanonBase.lean
   checkpoints/flag_sos_20261202/TriFreeCanon5.lean
   checkpoints/flag_sos_20261202/FlagSOSN5.lean
+  checkpoints/flag_sos_20261202/Canon6Base.lean
+  checkpoints/flag_sos_20261202/Canon6Data.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6_0.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6_1.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6_2.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6_3.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Base.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Data.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Eval_0.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Eval_1.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Eval_2.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Eval_3.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6.lean
   checkpoints/flag_sos_20261202/PublicFlagSOS.lean
 )
 for src in "${flag_sos_files[@]}"; do
