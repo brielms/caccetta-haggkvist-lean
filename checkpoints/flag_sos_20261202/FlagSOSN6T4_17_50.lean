@@ -13,6 +13,7 @@ of length at most `3`.
 -/
 
 set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
 
 namespace LeanCH.FlagSOS
 
