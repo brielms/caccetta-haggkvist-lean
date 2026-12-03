@@ -3,6 +3,7 @@ import checkpoints.flag_sos_20261202.FlagSOSN6T4_17_50Data
 /-! Pure-kernel `evalFast6_T4_17_50_Mask < 0` verification, part 2 (`idx ∈ [3300, 4950)`). -/
 
 set_option maxRecDepth 4096
+set_option maxHeartbeats 2000000
 
 namespace LeanCH.FlagSOS
 

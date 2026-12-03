@@ -12,6 +12,8 @@ out-degree `r` satisfying `17 * n ≤ 50 * r` contains a directed cycle
 of length at most `3`.
 -/
 
+set_option maxHeartbeats 2000000
+
 namespace LeanCH.FlagSOS
 
 open Finset
