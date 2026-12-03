@@ -67,7 +67,7 @@ import checkpoints.shen_extension.CHExitSuppliers
 import checkpoints.shen_extension.CommonParentEndpointReplay
 import checkpoints.shen_extension.CHContextCatalog
 import checkpoints.subdiagonal.CapstoneEntry
-import checkpoints.subdiagonal.ExteriorExcursion
+import checkpoints.subdiagonal.CycleSpliceDescent
 import checkpoints.shen_extension.TwoHeadAncestorReplay
 import checkpoints.shen_extension.TwoParentOpposedBanks
 import checkpoints.shen_extension.TwoParentOldWeight
@@ -400,6 +400,18 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
       obtain ⟨source,horder,hCycleRegular,seed,hSeed,hCycleReach⟩ := hcycleSource hnoCycle
       have hNativeExteriorExcursion := FanRing.source_excursion source (by omega : 2 ≤ q) hs
         (horder.trans (by simpa only [Finset.card_range] using hcover)) hNoLowerQuotaHost hSeed
+      obtain ⟨ingress,hIngressOutside,hIngressParents,⟨successor,hSuccessorStep,hIngressOnSuccessor⟩,
+        hExteriorReturn⟩ := hNativeExteriorExcursion
+      have hSuccessorCycle := FanRing.CycleSplice.of_native_step hSuccessorStep
+      have hSpliceDescent := FanRing.CycleSplice.two_exchanges source hNativeCutoff hdegreeSix
+        (horder.trans (by simpa only [Finset.card_range] using hcover)) hNoLowerQuotaHost hSecondQuotaHost hSuccessorCycle
+      have hPairTripleReturn (budget : 2*source.V.card+q ≤ 2*(q*s)+4) :=
+        FanRing.CycleSplice.pair_forces_triple source hNativeCutoff hdegreeSix
+          (horder.trans (by simpa only [Finset.card_range] using hcover)) budget hNoLowerQuotaHost hSecondQuotaHost hSuccessorCycle
+      have hSpliceAnchor {N : Finset ℕ} {a : ℕ} (cycleN : ShenCycleSuccessor.Cycle source.D source.V q N)
+          (one : successor ∩ N = {a}) :=
+        FanRing.CycleSplice.single_anchor source.free source.degree hNativeDegree (horder.trans (by simpa only [Finset.card_range] using hcover))
+          hSecondQuotaHost hSuccessorCycle cycleN one
       have hNativeWindowCore : LayerWindowPayment.Core q source.V.card := LayerWindowPayment.native_core hMinimalChild (by omega : 1 ≤ q) source
       have hNativeFourthBallFloor (u : ℕ) (hu : u ∈ source.V) :=
         LayerFourthFloor.fourth source hCycleRegular hNativeWindowCore degreeFrontier.floor u hu
@@ -1327,6 +1339,18 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
     obtain ⟨source,horder,hCycleRegular,seed,hSeed,hCycleReach⟩ := hcycleSource hnoCycle
     have hNativeExteriorExcursion := FanRing.source_excursion source (by omega : 2 ≤ q) hs
       (horder.trans (by simpa only [Finset.card_range] using hcover)) hNoLowerQuotaHost hSeed
+    obtain ⟨ingress,hIngressOutside,hIngressParents,⟨successor,hSuccessorStep,hIngressOnSuccessor⟩,
+      hExteriorReturn⟩ := hNativeExteriorExcursion
+    have hSuccessorCycle := FanRing.CycleSplice.of_native_step hSuccessorStep
+    have hSpliceDescent := FanRing.CycleSplice.two_exchanges source hNativeCutoff hdegreeSix
+      (horder.trans (by simpa only [Finset.card_range] using hcover)) hNoLowerQuotaHost hSecondQuotaHost hSuccessorCycle
+    have hPairTripleReturn (budget : 2*source.V.card+q ≤ 2*(q*s)+4) :=
+      FanRing.CycleSplice.pair_forces_triple source hNativeCutoff hdegreeSix
+        (horder.trans (by simpa only [Finset.card_range] using hcover)) budget hNoLowerQuotaHost hSecondQuotaHost hSuccessorCycle
+    have hSpliceAnchor {N : Finset ℕ} {a : ℕ} (cycleN : ShenCycleSuccessor.Cycle source.D source.V q N)
+        (one : successor ∩ N = {a}) :=
+      FanRing.CycleSplice.single_anchor source.free source.degree hNativeDegree (horder.trans (by simpa only [Finset.card_range] using hcover))
+        hSecondQuotaHost hSuccessorCycle cycleN one
     have hNativeWindowCore : LayerWindowPayment.Core q source.V.card := LayerWindowPayment.native_core hMinimalChild (by omega : 1 ≤ q) source
     have hNativeFourthBallFloor (u : ℕ) (hu : u ∈ source.V) :=
       LayerFourthFloor.fourth source hCycleRegular hNativeWindowCore degreeFrontier.floor u hu
