@@ -352,7 +352,7 @@ with `b = 2` needs `r + 4 ≤ q`.
 Generic in `q`, `r`, `g`.
 -/
 
-namespace LeanCH.BR.WideTwoFlat
+namespace LeanCH.BR.R10BaseWideTwoFlat
 open Finset BRq2 BRq3 BR45 BRsGen SinkReturnAncestors SinkDepthReturn FlatPersist DipCost DelayedDip
 
 /-- **After a unit-wide layer, the next flat layer keeps its heads**, at `q ≥ r + 2`. -/
@@ -905,7 +905,7 @@ theorem wideTwoFlat_sound (q r : ℕ) : SoundX q r (wideTwoFlat q r) := by
       exact ⟨p, by rwa [Nat.sub_add_cancel g1], px⟩)
 
 
-end LeanCH.BR.WideTwoFlat
+end LeanCH.BR.R10BaseWideTwoFlat
 
 
 
@@ -1798,7 +1798,7 @@ Generic in `q`, `r`.
 -/
 
 set_option linter.style.longLine false
-namespace LeanCH.BR.UnitWideWide
+namespace LeanCH.BR.R10BaseUnitWideWide
 open Finset BRq2 BRq3 BR45 BRsGen SinkReturnAncestors SinkDepthReturn FlatPersist DipCost DelayedDip
 
 /-- Layers of widths `r`, `r + 1`, `r + 1`, `≤ r - 1` at cutoff `q ≥ r + 2`. -/
@@ -2502,7 +2502,7 @@ theorem unitWideWide_sound (q r : ℕ) : SoundX q r (unitWideWide q r) := by
 
 #print axioms unitWideWide_sound
 
-end LeanCH.BR.UnitWideWide
+end LeanCH.BR.R10BaseUnitWideWide
 
 
 /-!
@@ -2527,7 +2527,7 @@ No parent hypotheses are needed. Generic in `q`, `r`.
 -/
 
 set_option linter.style.longLine false
-namespace LeanCH.BR.DoubleWideFlat
+namespace LeanCH.BR.R10BaseDoubleWideFlat
 open Finset BRq2 BRq3 SinkReturnAncestors SinkDepthReturn WideLayerReturn TightWideBanks
   Wide2Cycle Wide2Ring
 
@@ -3088,16 +3088,16 @@ theorem doubleWideFlat_sound (q r : ℕ) : SoundX q r (doubleWideFlat q r) := by
 
 #print axioms doubleWideFlat_sound
 
-end LeanCH.BR.DoubleWideFlat
+end LeanCH.BR.R10BaseDoubleWideFlat
 
 namespace LeanCH.BR.Probe4
 open LeanCH.BR RecursivePrefixBudget MixedRadiusCompletion ShapeClimbDead3 ShapeClimb ShapeClimbX
 open ShapeClimbAt4 ShapeClimbFast BypassRepair
 
 def pat (q r : ℕ) (ws : List ℕ) (l : ℕ) : Bool :=
-  UnitWideFlat.unitWideFlat q r ws l || WideTwoFlat.wideTwoFlat q r ws l ||
+  UnitWideFlat.unitWideFlat q r ws l || R10BaseWideTwoFlat.wideTwoFlat q r ws l ||
     DoubleWideDip.doubleWideDip q r ws l || TripleWide.tripleWide q r ws l ||
-    UnitWideWide.unitWideWide q r ws l || DoubleWideFlat.doubleWideFlat q r ws l
+    R10BaseUnitWideWide.unitWideWide q r ws l || R10BaseDoubleWideFlat.doubleWideFlat q r ws l
 
 theorem pat_sound (q r : ℕ) : SoundX q r (pat q r) := by
   intro D V u ws last free deg hu root exact bound h
@@ -3107,11 +3107,11 @@ theorem pat_sound (q r : ℕ) : SoundX q r (pat q r) := by
       · rcases Bool.or_eq_true_iff.mp h with h | h
         · rcases Bool.or_eq_true_iff.mp h with h | h
           · exact UnitWideFlat.unitWideFlat_sound q r D V u ws last free deg hu root exact bound h
-          · exact WideTwoFlat.wideTwoFlat_sound q r D V u ws last free deg hu root exact bound h
+          · exact R10BaseWideTwoFlat.wideTwoFlat_sound q r D V u ws last free deg hu root exact bound h
         · exact DoubleWideDip.doubleWideDip_sound q r D V u ws last free deg hu root exact bound h
       · exact TripleWide.tripleWide_sound q r D V u ws last free deg hu root exact bound h
-    · exact UnitWideWide.unitWideWide_sound q r D V u ws last free deg hu root exact bound h
-  · exact DoubleWideFlat.doubleWideFlat_sound q r D V u ws last free deg hu root exact bound h
+    · exact R10BaseUnitWideWide.unitWideWide_sound q r D V u ws last free deg hu root exact bound h
+  · exact R10BaseDoubleWideFlat.doubleWideFlat_sound q r D V u ws last free deg hu root exact bound h
 
 def failsX (q r k : ℕ) (fs : List ℕ) (F : ℕ) (bank : List Comparison) : List (ℕ × ℕ × List (List ℕ)) :=
   ((List.range (F + 1)).filter (fun x => fs.getD (k+1) 0 ≤ x)).flatMap fun x =>

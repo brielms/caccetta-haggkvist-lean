@@ -2,11 +2,11 @@
 
 **Conjecture (open):** every loopless digraph on $n \ge 1$ vertices with minimum outdegree $r \ge 1$ has a directed cycle of length at most $q = \lceil n/r \rceil$.
 
-> **Main breakthrough — the infinite region above the diagonal ($q \ge r$, i.e. $n \ge r^2 - r + 1$) is now reduced to 538 finite $(q, r)$ cells:**
-> - **Proved for all $r \ge 80$ and $n \ge r^2 - r + 1$** ($q \ge r$, [`from_degree_80`](checkpoints/kernel_20261201/PublicPairBoost.lean)).
-> - **Proved for every $r$ with $n \ge r^2 + 9r + 1$** ($q \ge r + 10$, [`above_diagonal_10`](checkpoints/kernel_20261201/PublicPairBoost.lean)).
-> - **Proved for every $r \le q$ with $80\,r^2 < q^3$** ([`cubic_region_80`](checkpoints/kernel_20261201/PublicPairBoost.lean)).
-> - **What remains above the diagonal ($q \ge r$):** only the tiny finite triangle $r \le 79$, $r \le q \le r + 9$, $q + 6 \le 2r$, $q^3 \le 80\,r^2$ ([`strip_frontier_80`](checkpoints/kernel_20261201/PublicPairBoost.lean), proof in [kn_PairBoost.lean](checkpoints/kernel_20261201/kn_PairBoost.lean)) — **538** $(q, r)$ cells (**20,878** orders for $r \ge 10$), down from **4,988** cells (**513,574** orders) under the earlier `r ≥ 232` / `q ≥ r + 32` bound (closing **89.2%** of the open triangle / **492,696** orders).
+> **Main breakthrough — the infinite region above the diagonal ($q \ge r$, i.e. $n \ge r^2 - r + 1$) is now reduced to just 37 finite $(q, r)$ cells (99.26% of cells / 99.81% of orders closed):**
+> - **Proved for all $r \ge 43$ and $n \ge r^2 - r + 1$** ($q \ge r$, slashing `232 → 80 → 43`; [`from_degree_43`](checkpoints/kernel_20261201/PublicPairBoost.lean)).
+> - **Proved for every $r \ge 1$ with $n \ge r^2 + r + 1$** ($q \ge r + 2$, slashing `32 → 10 → 2` — **100% of $q \ge r + 2$ closed**; [`above_diagonal_2`](checkpoints/kernel_20261201/PublicPairBoost.lean)).
+> - **Proved for every $r \le q$ with $43\,r^2 < q^3$** ([`cubic_region_43`](checkpoints/kernel_20261201/PublicPairBoost.lean)).
+> - **What remains above the diagonal ($q \ge r$):** only **37** exact $(q, r)$ cells — **28** on the diagonal $q = r$ ($r \in \{12..36, 38, 40, 42\}$) and **9** on $q = r + 1$ ($r \in \{19, 21, 23, 25, 27, 29, 31, 33, 35\}$) — only **963** $(n, r)$ orders left out of **513,574** for $r \ge 10$ ([`strip_frontier_43`](checkpoints/kernel_20261201/PublicPairBoost.lean), proof in [kn_PairBoostV2.lean](checkpoints/kernel_20261201/kn_PairBoostV2.lean), closing **4,951 / 4,988** cells = **99.26%** / **512,611** orders = **99.81%**).
 
 Also proved unconditionally (all Lean-verified with standard axioms only: `[propext, Classical.choice, Quot.sound]`, pinned by `#guard_msgs`):
 - **All orders $n$ for degrees $1 \le r \le 9$** ([`degree_one_to_nine`](checkpoints/shen_extension/PublicResults.lean)).
@@ -17,13 +17,14 @@ Also proved unconditionally (all Lean-verified with standard axioms only: `[prop
 
 ## Extending Shen (2000) above the diagonal ($q = \lceil n/r \rceil \ge r$)
 
-![Above-the-diagonal (q ≥ r) coverage map: 4,450 newly closed cells in green, 538 open in red](docs/above-diagonal-q-r.svg)
+![Above-the-diagonal (q ≥ r) coverage map: 4,951 / 4,988 cells closed (99.26%), only 37 open in red](docs/above-diagonal-q-r.svg)
 
 | Source | Degrees | CH holds for | Lean theorem |
 |---|---|---|---|
-| **briel (core-surplus pair boost)** | **$r \ge 80$** | **$n \ge r^2 - r + 1$** ($q \ge r$) | [`from_degree_80`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
-| **briel (core-surplus pair boost)** | **every $r$** | **$n \ge r^2 + 9r + 1$** ($q \ge r + 10$) | [`above_diagonal_10`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
-| **briel (core-surplus pair boost)** | **every $r$** | **$r \le q$ and $80\,r^2 < q^3$** | [`cubic_region_80`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
+| **briel (PairBoost v2: DP + var $b$ + drop)** | **$r \ge 43$** | **$n \ge r^2 - r + 1$** ($q \ge r$) | [`from_degree_43`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
+| **briel (PairBoost v2: DP + var $b$ + drop)** | **every $r \ge 1$** | **$n \ge r^2 + r + 1$** ($q \ge r + 2$, **100% closed**) | [`above_diagonal_2`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
+| **briel (PairBoost v2: DP + var $b$ + drop)** | **every $r \ge 1$** | **$r \le q$ and $43\,r^2 < q^3$** | [`cubic_region_43`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
+| briel (PairBoost v1) | $r \ge 80$ / every $r$ | $n \ge r^2 - r + 1$ / $n \ge r^2 + 9r + 1$ / $80\,r^2 < q^3$ | [`PublicPairBoost.lean`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
 | briel (base pair count) | $r \ge 232$ / every $r$ | $n \ge r^2 - r + 1$ / $n \ge r^2 + 31r + 1$ | [`PublicPairCount.lean`](checkpoints/pair_count_20261130/PublicPairCount.lean) |
 | briel (strip extensions) | every $r$ / $r \ge 13$ / $r \ge 6276$ / $r \ge 424\,G^2$ | $n \ge 2r^2 - \{7,8,9,G\}r + 1$ | [`beyond_shen`](checkpoints/shen_extension/PublicResults.lean) |
 | [Shen (2000)](https://www.sciencedirect.com/science/article/pii/S0012365X99003234) | every $r$ | $n \ge 2r^2 - 3r + 1$ | — |
