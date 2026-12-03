@@ -1,4 +1,5 @@
 import checkpoints.triangle_arbitrary_20261202.deletion.MergedDonor
+import checkpoints.triangle_arbitrary_20261202.deletion.DirectedTransfer
 import LeanCH.BR.BRWeightedPressureFrontier
 import LeanCH.BR.BRSubstitutionWalk
 import checkpoints.shen_extension.BoundaryDebtColumns
@@ -238,6 +239,36 @@ theorem funded_blockers {D : CH.Digraph} {T C : Finset ℕ} {q d : ℕ}
     omega
   · exact (arrivals x xc).trans (Nat.le_add_right ..)
 
+
+/-- A transfer which repairs every old shortage forces a different return
+batch. Two of its labels are old blockers, and the first may be required
+to miss any specified head. At most one arrival belongs to the return batch. -/
+theorem funded_return {D : CH.Digraph} {T C : Finset ℕ} {d : ℕ}
+    (pos : 0<d) (safe : QFree D (T∪C) 3) (dis : Disjoint T C)
+    (size : (T∪C).card=3*(d+1)) (boundary : Compose.Boundary.BoundaryRegular 3 (d+1))
+    (arrivals : ∀ x∈C, d+1≤(outN D (T∪C) x).card)
+    (repair : ∀ x∈T, (outN D T x).card<d → d+1≤(outN D (T∪C) x).card) :
+    ∀ h∈T∪C, ∃ a∈T, ∃ b∈T, a≠b ∧ D a h≠true ∧
+      (outN D (T∪C) a).card=d ∧ (outN D (T∪C) b).card=d ∧
+      ∃ x∈((T∪C).erase a).erase b, (outN D (T∪C) x).card≤d+1 ∧
+        (outN D (((T∪C).erase a).erase b) x).card<d+1 := by
+  have blockers := (funded_blockers (by decide) safe dis size boundary arrivals).resolve_left (by
+    rintro ⟨x,xt,weak,low⟩
+    exact (not_lt_of_ge (repair x xt weak)) low)
+  intro h hh
+  obtain ⟨a,atT,wa,offa,miss⟩ := blockers h hh
+  obtain ⟨k,ak⟩ := card_pos.mp (show 0<(outN D T a).card from wa ▸ pos)
+  obtain ⟨b,bt,wb,offb,mb⟩ := blockers k (mem_union_left C (outN_subset ak))
+  have ab : a≠b := fun eq => mb (eq ▸ (mem_outN.mp ak).2)
+  have count (x) (low : (outN D T x).card=d) (none : outN D C x=∅) :
+      (outN D (T∪C) x).card=d := by rw [card_outN_union (D:=D) dis,low,none,card_empty,Nat.add_zero]
+  have pa := count a wa offa
+  have pb := count b wb offb
+  have prior : BypassRepair.NoHost 3 (d+1) := RetainedShortfall.host_of_regular
+    (RootRegularBridge.inRegular_of_boundaryRegular (by decide) boundary) (by omega)
+  exact ⟨a,atT,b,bt,ab,miss,pa,pb,return_two_blockers safe (by decide) pos size.le prior
+    (mem_union_left _ atT) (mem_union_left _ bt) ab pa pb⟩
+
 end LeanCH.BR.TriangleDeletion.BlockerExchange
 
 /-- info: 'LeanCH.BR.TriangleDeletion.BlockerExchange.ordered_copy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -263,3 +294,7 @@ end LeanCH.BR.TriangleDeletion.BlockerExchange
 /-- info: 'LeanCH.BR.TriangleDeletion.BlockerExchange.funded_blockers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LeanCH.BR.TriangleDeletion.BlockerExchange.funded_blockers
+
+/-- info: 'LeanCH.BR.TriangleDeletion.BlockerExchange.funded_return' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LeanCH.BR.TriangleDeletion.BlockerExchange.funded_return

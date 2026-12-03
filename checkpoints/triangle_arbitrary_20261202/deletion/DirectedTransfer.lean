@@ -97,6 +97,61 @@ theorem at_directed_split {D : CH.Digraph} {W T : Finset ℕ} {d e b z : ℕ}
     rw [card_insert_of_notMem zs,card_erase_of_mem (show b∈U from bu),size]
     omega
 
+
+/-- If erasing b leaves a short by exactly one, copying any surviving head
+of a into the freed slot would pay it. Some distinct survivor must then
+be short as well, and it began at or below the original quota. -/
+theorem second_after_erasure {D : CH.Digraph} {U : Finset ℕ} {q t a b : ℕ}
+    (safe : QFree D U q) (pos : 0<t) (small : U.card≤q*(t+1))
+    (prior : BypassRepair.NoHost q (t+1)) (bu : b∈U)
+    (short : (outN D (U.erase b) a).card=t) :
+    ∃ x∈(U.erase b).erase a, (outN D U x).card≤t+1 ∧ (outN D (U.erase b) x).card<t+1 := by
+  classical
+  let V := U.erase b
+  obtain ⟨h,ah⟩ := card_pos.mp (show 0<(outN D V a).card from short ▸ pos)
+  by_contra! stuck
+  have cost (x) (xv : x∈V) : t+1≤(outN D V x).card+(if D x h=true then 1 else 0) := by
+    by_cases eq : x=a
+    · subst x
+      change (outN D V a).card=t at short
+      simp [short,(mem_outN.mp ah).2]
+    · apply (Nat.le_add_right ..).trans'
+      by_contra! low
+      have cut := delete_count (D:=D) bu x
+      change (outN D V x).card+_=_ at cut
+      have old : (outN D U x).card≤t+1 := by split_ifs at cut <;> omega
+      exact (not_lt_of_ge (stuck x (mem_erase.mpr ⟨eq,xv⟩) old)) low
+  obtain ⟨E,clean,rows⟩ := copy_one_head (safe.mono_set (erase_subset ..)) (notMem_erase b U)
+    (mem_outN.mp ah).1 cost
+  rw [show insert b V=U from insert_erase bu] at clean rows
+  exact prior E U ⟨b,bu⟩ small clean rows
+
+/-- Prescribe any two rows that are each one below quota. Induction forces
+a third initially low or tight row so the two selected labels can leave
+together. This applies in particular to the old blockers after a transfer. -/
+theorem return_two_blockers {D : CH.Digraph} {S : Finset ℕ} {q t a b : ℕ}
+    (safe : QFree D S q) (cut : 2≤q) (pos : 0<t) (small : S.card≤q*(t+1))
+    (prior : BypassRepair.NoHost q (t+1)) (aa : a∈S) (bb : b∈S) (ne : a≠b)
+    (wa : (outN D S a).card=t) (wb : (outN D S b).card=t) :
+    ∃ x∈(S.erase a).erase b, (outN D S x).card≤t+1 ∧
+      (outN D ((S.erase a).erase b) x).card<t+1 := by
+  have ab : a∈S.erase b := mem_erase.mpr ⟨ne,aa⟩
+  have ba : b∈S.erase a := mem_erase.mpr ⟨ne.symm,bb⟩
+  by_cases edge : D a b=true
+  · have miss : D b a≠true := digonfree safe cut aa bb edge
+    have kept := delete_count (D:=D) aa b
+    rw [ite_eq_right miss,Nat.add_zero,wb] at kept
+    obtain ⟨x,xs,old,low⟩ := second_after_erasure safe pos small prior aa kept
+    have rem := delete_count (D:=D) ba x
+    exact ⟨x,xs,old,by omega⟩
+  · have kept := delete_count (D:=D) bb a
+    simp [edge,wa] at kept
+    obtain ⟨x,xs,old,low⟩ := second_after_erasure safe pos small prior bb kept
+    have rem := delete_count (D:=D) ab x
+    have swap : (S.erase b).erase a=(S.erase a).erase b := erase_right_comm ..
+    rw [swap] at xs rem
+    exact ⟨x,xs,old,by omega⟩
+
 end LeanCH.BR.TriangleDeletion.BlockerExchange
 
 /-- info: 'LeanCH.BR.TriangleDeletion.BlockerExchange.directed_exchange' depends on axioms: [propext,
@@ -110,3 +165,9 @@ end LeanCH.BR.TriangleDeletion.BlockerExchange
  Quot.sound] -/
 #guard_msgs in
 #print axioms LeanCH.BR.TriangleDeletion.BlockerExchange.at_directed_split
+
+/-- info: 'LeanCH.BR.TriangleDeletion.BlockerExchange.return_two_blockers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms LeanCH.BR.TriangleDeletion.BlockerExchange.return_two_blockers
