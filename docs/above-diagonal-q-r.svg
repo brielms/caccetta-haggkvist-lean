@@ -3,15 +3,15 @@
 <style>.t{fill:#57606a}.tb{fill:#24292f}.g{stroke:#d0d7de;stroke-width:.6}.ax{stroke:#8c959f;stroke-width:1}.sub{fill:#f6f8fa}.box{fill:#ffffff;stroke:#8c959f;stroke-width:1}.zbox{fill:none;stroke:#24292f;stroke-width:1.1;stroke-dasharray:3,2}@media (prefers-color-scheme:dark){.t{fill:#9198a1}.tb{fill:#e6edf3}.g{stroke:#30363d}.ax{stroke:#6e7681}.sub{fill:#161b22}.box{fill:#0d1117;stroke:#6e7681}.zbox{stroke:#e6edf3}}</style>
 <rect x="56" y="86" width="675.0" height="600.0" class="sub"/>
 <rect x="56" y="6.5" width="10.5" height="10.5" rx="2" fill="#397aba"/>
-<text class="t" x="71" y="16.0">Small degrees (1 <= r <= 9, all n)</text>
+<text class="t" x="71" y="16.0">Small degrees (1 &lt;= r &lt;= 9, all n)</text>
 <rect x="396" y="6.5" width="10.5" height="10.5" rx="2" fill="#3fa9b5"/>
-<text class="t" x="411" y="16.0">Shen (2000): q >= 2r - 2</text>
+<text class="t" x="411" y="16.0">Shen (2000): q &gt;= 2r - 2</text>
 <rect x="56" y="23.0" width="10.5" height="10.5" rx="2" fill="#64b5a0"/>
-<text class="t" x="71" y="32.5">Strip extensions: q > 2r - 6</text>
+<text class="t" x="71" y="32.5">Strip extensions: q &gt; 2r - 6</text>
 <rect x="396" y="23.0" width="10.5" height="10.5" rx="2" fill="#8158ac"/>
-<text class="t" x="411" y="32.5">Base pair-count: r >= 232, q >= r + 32, 231 r^2 < q^3</text>
+<text class="t" x="411" y="32.5">Base pair-count: r &gt;= 232, q &gt;= r + 32, 231 r^2 &lt; q^3</text>
 <rect x="56" y="39.5" width="10.5" height="10.5" rx="2" fill="#188256"/>
-<text class="t" x="71" y="49.0">PairBoost v1: r >= 80, q >= r + 10, 80 r^2 < q^3</text>
+<text class="t" x="71" y="49.0">PairBoost v1: r &gt;= 80, q &gt;= r + 10, 80 r^2 &lt; q^3</text>
 <rect x="396" y="39.5" width="10.5" height="10.5" rx="2" fill="#e69f00"/>
 <text class="t" x="411" y="49.0">PairBoost v2 direct (485): DP + var b + max_d</text>
 <rect x="56" y="56.0" width="10.5" height="10.5" rx="2" fill="#00b4d8"/>

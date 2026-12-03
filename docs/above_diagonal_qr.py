@@ -10,6 +10,7 @@ between the diagonal q = r and the top strip q = 2r - 6, contrasting:
 Includes a zoomed inset of the r = 10..80, q = 10..88 frontier inside the empty
 below-diagonal space so the v2 wedge and all 37 remaining open cells are clearly visible.
 """
+from html import escape
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
@@ -97,7 +98,7 @@ for idx, k in enumerate(keys):
     lx = X0 + (idx % 2) * 340
     ly = 16 + (idx // 2) * 16.5
     out.append(f'<rect x="{lx}" y="{ly - 9.5}" width="10.5" height="10.5" rx="2" fill="{fill}"/>')
-    out.append(f'<text class="t" x="{lx + 15}" y="{ly}">{label}</text>')
+    out.append(f'<text class="t" x="{lx + 15}" y="{ly}">{escape(label)}</text>')
 
 # Compress each row into horizontal runs of identical category for tiny, crisp SVG
 counts = {k: 0 for k in COLORS}
