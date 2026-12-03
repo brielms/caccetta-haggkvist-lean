@@ -1,5 +1,6 @@
 import checkpoints.flag_sos_20261202.FlagSOSN5
 import checkpoints.flag_sos_20261202.FlagSOSN6
+import checkpoints.flag_sos_20261202.FlagSOSN6T4_17_50
 
 /-!
 # Public Flag-SOS Results for the Caccetta–Häggkvist Triangle Case (`q = 3`)
@@ -9,10 +10,13 @@ pure-kernel integer sum-of-squares flag-algebra certificates (zero `o(1)` error,
 zero `native_decide`, standard axioms only):
 
 - `ch_triangle_1721_5000`: `1721 * n ≤ 5000 * r` (`α = 0.3442`, `N = 5`, rank 27).
-- `ch_triangle_171_500`:   `171 * n ≤ 500 * r`   (`α = 0.3420`, `N = 6`, rank 51),
+- `ch_triangle_171_500`:   `171 * n ≤ 500 * r`   (`α = 0.3420`, `N = 6`, `t = 2`, rank 51),
   strictly improving Hladký–Král'–Norin (`0.3465`) by `0.0045` (`34.2%` of the
-  remaining gap to `1/3`), and immediately implying the Caccetta–Häggkvist triangle
-  bound for `(r = 11, n = 32)`, `(r = 12, n = 35)`, and `(r = 13, n = 38)`.
+  remaining gap to `1/3`), and closing `(r = 11, n = 32)` through `(r = 13, n = 38)`.
+- `ch_triangle_17_50`:     `17 * n ≤ 50 * r`     (`α = 0.3400`, `N = 6`, `t = 0, 2, 4`, rank 144),
+  strictly improving Hladký–Král'–Norin (`0.3465`) by `0.0065` (`49.4%` of the
+  remaining gap to `1/3`), and closing all finite triangle cases through
+  `(r = 16, n = 47)` and `(r = 17, n = 50)`.
 -/
 
 namespace LeanCH.Results
@@ -26,7 +30,7 @@ theorem ch_triangle_1721_5000 {n r : Nat} (G : CH.Digraph)
     CH.HasDirectedCycleAtMost G n 3 :=
   LeanCH.FlagSOS.triangle_1721_5000 G hn hloop hdeg hbound
 
-/-- **Exact finite-`n` triangle bound (`α = 171/500 = 0.3420`, `N = 6`).**
+/-- **Exact finite-`n` triangle bound (`α = 171/500 = 0.3420`, `N = 6`, `t = 2`).**
 Every loopless digraph on `n ≥ 1` vertices with minimum out-degree `r` satisfying
 `171 * n ≤ 500 * r` has a directed cycle of length at most `3`. -/
 theorem ch_triangle_171_500 {n r : Nat} (G : CH.Digraph)
@@ -35,10 +39,19 @@ theorem ch_triangle_171_500 {n r : Nat} (G : CH.Digraph)
     CH.HasDirectedCycleAtMost G n 3 :=
   LeanCH.FlagSOS.triangle_171_500 G hn hloop hdeg hbound
 
+/-- **Exact finite-`n` triangle bound (`α = 17/50 = 0.3400`, `N = 6`, `t = 0, 2, 4`).**
+Every loopless digraph on `n ≥ 1` vertices with minimum out-degree `r` satisfying
+`17 * n ≤ 50 * r` has a directed cycle of length at most `3`. -/
+theorem ch_triangle_17_50 {n r : Nat} (G : CH.Digraph)
+    (hn : 0 < n) (hloop : CH.Loopless G n) (hdeg : CH.MinOutdegreeAtLeast G n r)
+    (hbound : 17 * n ≤ 50 * r) :
+    CH.HasDirectedCycleAtMost G n 3 :=
+  LeanCH.FlagSOS.triangle_17_50 G hn hloop hdeg hbound
+
 /-- Non-vacuity witness: the complete loopless digraph on `n = 2, r = 1` satisfies
-all hypotheses of both `ch_triangle_1721_5000` and `ch_triangle_171_500`. -/
+all hypotheses of `ch_triangle_1721_5000`, `ch_triangle_171_500`, and `ch_triangle_17_50`. -/
 example : CH.HasDirectedCycleAtMost (fun u v => decide (u ≠ v)) 2 3 := by
-  refine ch_triangle_171_500 (n := 2) (r := 1) (fun u v => decide (u ≠ v)) (by omega) ?_ ?_ (by omega)
+  refine ch_triangle_17_50 (n := 2) (r := 1) (fun u v => decide (u ≠ v)) (by omega) ?_ ?_ (by omega)
   · intro v _; simp
   · intro v _
     by_cases h0 : v = 0
@@ -56,3 +69,7 @@ end LeanCH.Results
 /-- info: 'LeanCH.Results.ch_triangle_171_500' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Results.ch_triangle_171_500
+
+/-- info: 'LeanCH.Results.ch_triangle_17_50' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.ch_triangle_17_50
