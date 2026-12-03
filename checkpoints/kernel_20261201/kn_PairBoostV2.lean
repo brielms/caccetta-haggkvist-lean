@@ -40,6 +40,7 @@ Result (zero `sorry`, zero `native_decide`, standard axioms only):
 -/
 
 set_option linter.style.longLine false
+set_option maxHeartbeats 800000
 
 namespace LeanCH.Kernel.PairBoostV2
 
@@ -2773,7 +2774,6 @@ private theorem decide_and_false {P Q : Prop} [Decidable P] [Decidable Q] (h : �
     (decide P && decide Q) = false := by
   by_cases hp : P <;> by_cases hq : Q <;> simp_all
 
-set_option maxHeartbeats 400000 in
 theorem checkDropZeroN_sound {D : CH.Digraph} {V : Finset ℕ} {q r u k e x N loss : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (r10 : 10 ≤ r) (rq1 : r + 1 ≤ q) (strip : q ≤ 2 * r - 6)
