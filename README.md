@@ -9,6 +9,7 @@
 
 Also proved unconditionally (all Lean-verified with standard axioms only: `[propext, Classical.choice, Quot.sound]`, pinned by `#guard_msgs`):
 - For $2\le q\le r$, sparse row deletions give CH through $n\le q^2+(a+1)(r-q)$ whenever $a(h+1)\le q$ and $n<a+2^h$. At $q=100$, $r=101$ this reaches $n=10{,}007$. [Packing theorem](checkpoints/subdiagonal/Order.lean)
+- The RelV layer sum accepts auxiliary degrees below $q$ even for $r>q$. It still requires the all-root prefix floors. Alternating complete fans lose $\lfloor j/2\rfloor$ vertices at radius $j$ on a graph above the critical order. [Layer sum](checkpoints/above_diagonal/RelV.lean) · [Reproducible example](checkpoints/subdiagonal/collar_control.py)
 - **All orders $n$ for degrees $1 \le r \le 9$** ([`degree_one_to_nine`](checkpoints/shen_extension/PublicResults.lean)).
 - **Degree $r = 11$, triangle case ($q = 3$) for orders $23 \le n \le 32$** (`33` remains open; [el_Order.lean](checkpoints/compromise_eleven_20261201/el_Order.lean)).
 - **Full conjecture:** the [capstone](checkpoints/shen_extension/Capstone.lean) replay leaves [16 open Lean contexts](evidence/README.md).

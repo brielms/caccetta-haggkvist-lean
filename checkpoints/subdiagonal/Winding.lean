@@ -3,7 +3,7 @@ import checkpoints.graph_classes_20261130.GraphCover
 import checkpoints.laws_external_20261130.results.ext_cover
 
 namespace LeanCH.Results
-open Finset LeanCH.BR LeanCH.BR.BRq2
+open Finset LeanCH.BR LeanCH.BR.BRq2 LeanCH.BR.BRq3
 
 /-- Voltage lifts into the proved diagonal range exclude a counterexample on the base. -/
 theorem order_of_diagonal_winding {D : CH.Digraph} {V : Finset ℕ} {M q r : ℕ}
