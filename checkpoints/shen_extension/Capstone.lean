@@ -67,6 +67,7 @@ import checkpoints.shen_extension.CHExitSuppliers
 import checkpoints.shen_extension.CommonParentEndpointReplay
 import checkpoints.shen_extension.CHContextCatalog
 import checkpoints.subdiagonal.CapstoneEntry
+import checkpoints.subdiagonal.ExteriorExcursion
 import checkpoints.shen_extension.TwoHeadAncestorReplay
 import checkpoints.shen_extension.TwoParentOpposedBanks
 import checkpoints.shen_extension.TwoParentOldWeight
@@ -397,6 +398,8 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
         exact registeredExclusion no .fourthBelow ⟨hfourth,hbelowTop⟩
       by_contra hnoCycle
       obtain ⟨source,horder,hCycleRegular,seed,hSeed,hCycleReach⟩ := hcycleSource hnoCycle
+      have hNativeExteriorExcursion := FanRing.source_excursion source (by omega : 2 ≤ q) hs
+        (horder.trans hcover) hNoLowerQuotaHost hSeed
       have hNativeWindowCore : LayerWindowPayment.Core q source.V.card := LayerWindowPayment.native_core hMinimalChild (by omega : 1 ≤ q) source
       have hNativeFourthBallFloor (u : ℕ) (hu : u ∈ source.V) :=
         LayerFourthFloor.fourth source hCycleRegular hNativeWindowCore degreeFrontier.floor u hu
@@ -1322,6 +1325,8 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
       rw [h3] at hcover hnoCycle
       exact ShenSharedHead.large_arc_of_survival hn hs hcover hloop hdegree hnoCycle
     obtain ⟨source,horder,hCycleRegular,seed,hSeed,hCycleReach⟩ := hcycleSource hnoCycle
+    have hNativeExteriorExcursion := FanRing.source_excursion source (by omega : 2 ≤ q) hs
+      (horder.trans hcover) hNoLowerQuotaHost hSeed
     have hNativeWindowCore : LayerWindowPayment.Core q source.V.card := LayerWindowPayment.native_core hMinimalChild (by omega : 1 ≤ q) source
     have hNativeFourthBallFloor (u : ℕ) (hu : u ∈ source.V) :=
       LayerFourthFloor.fourth source hCycleRegular hNativeWindowCore degreeFrontier.floor u hu
