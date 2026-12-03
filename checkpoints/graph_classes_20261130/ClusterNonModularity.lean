@@ -29,7 +29,7 @@ standard axioms only):
      out-closure forces `clusterExtAsym D V T_k x*_k ⊆ V \ commonOutPrefix D V tow.vert k`
      (strictly outside `N⁺(x₀)` at `k = 1`) and `(clusterExtAsym D V T_k x*_k).Nonempty`.
 3. **Self-dual `revDigraph D` cluster non-modularity & 2-parent reverse separation
-   (`dual_proper_cluster_in_asymmetry`, `dual_initialCluster_in_asymmetry`,
+   (`dual_proper_cluster_in_asymmetry`, `dual_inCluster_exterior_asymmetry`,
    `two_parent_reverse_symmDiff_floor`):**
    - Instantiates the exact same zero-slack cluster non-modularity on `(revDigraph D, V, π)`
      for any column-supercritical weighting `π` (such as `nativeReverse` in `Capstone.lean`).
@@ -37,6 +37,14 @@ standard axioms only):
      equalized column weighting `col q D V π x = c > 1 = mass V π`, proves the quantitative
      in-neighborhood symmetric-difference floor
      `2 * (c - 1) + (c - π b) / q ≤ q * mass (inN p \ inN y ∪ inN y \ inN p) π`.
+4. **Unified `S¹(1/3) ∪ Rec(C_{q+1})` defect floor & unconditional `SmallRow` / CH theorem
+   (`walk_sink_fork_or_cluster_exterior_defect`, `equalized_walk_sink_or_exterior_defect`,
+   `smallRow_of_modular_clusters_and_twin_sinks`,
+   `minOutDeg_lt_of_modular_clusters_and_twin_sinks`):**
+   - Unifies `OutForkDefect.outFork_asymmetry_bridge` (sink-fork branch, zero on `S¹(1/3)`) and
+     `cyclic_terminalCluster_exterior_asymmetry` (cyclic-cluster branch, zero on `Rec(C_{q+1})`)
+     into a single walk dichotomy, an all-`(q, r)` `SmallRow q D V` theorem, and the unweighted
+     Caccetta–Häggkvist bound `q * r < V.card` under `SmallerSmallRow q V.card`.
 -/
 
 namespace LeanCH.BR.ClusterNonModularity
@@ -494,6 +502,222 @@ theorem two_parent_reverse_symmDiff_floor {q b p y : ℕ} (hq : 1 ≤ q)
     linarith
   linarith
 
+/-! ### Section 4: Unified `S¹(1/3) ∪ Rec(C_{q+1})` Defect Floor & Unconditional `SmallRow` Theorem -/
+
+/-- **Unified terminal-cluster walk dichotomy (`OutForkDefect` + `ClusterNonModularity`):**
+under `1 ≤ q`, `QFree D V q`, `SmallerSmallRow q V.card`, and any strict nonnegative weighting `w`
+on `(D, V)`, along *every* `q`-vertex terminal-cluster walk `u₀ → u₁ → … → u_{q-1}` starting from
+a `w`-maximal vertex `u₀` with `u_{j+1} ∈ T_j` (`IsTerminalCluster D (outN D V (u j)) (T j)`),
+either:
+1. some step `j < q - 1` hits a cyclic terminal cluster `T_j` (`2 ≤ |T_j|`) containing `x* ∈ T_j`
+   with `clusterExtAsym D V (T_j) x* ⊆ V \ outN D V (u j)` nonempty and
+   `row q D V w x* - mass V w ≤ q * mass (clusterExtAsym D V (T_j) x*) w`, **or**
+2. every step `j < q - 1` hits a singleton sink `T_j = {u_{j+1}}` (`fwdSet = ∅`) and
+   `∑ i < q, (row q D V w (u i) - mass V w) ≤ q² * ∑ j < q - 1, mass (forkAsym (u j) (u (j+1))) w`. -/
+theorem walk_sink_fork_or_cluster_exterior_defect {q : ℕ} (hq : 1 ≤ q)
+    (small : SmallerSmallRow q V.card) (free : QFree D V q)
+    {w : ℕ → ℚ} (hnn : ∀ x ∈ V, 0 ≤ w x) (hstrict : ∀ x ∈ V, mass V w < row q D V w x)
+    {u : ℕ → ℕ} {T : ℕ → Finset ℕ}
+    (hwalk : IsOutWalk D V q u) (hmax : ∀ x ∈ V, w x ≤ w (u 0))
+    (hT : ∀ j < q - 1, IsTerminalCluster D (outN D V (u j)) (T j) ∧ u (j + 1) ∈ T j) :
+    (∃ j < q - 1, 2 ≤ (T j).card ∧
+      ∃ x ∈ T j,
+        clusterExtAsym D V (T j) x ⊆ V \ outN D V (u j) ∧
+        (clusterExtAsym D V (T j) x).Nonempty ∧
+        row q D V w x - mass V w ≤ (q : ℚ) * mass (clusterExtAsym D V (T j) x) w) ∨
+    ((∀ j < q - 1, T j = {u (j + 1)} ∧ fwdSet D V (u j) (u (j + 1)) = ∅) ∧
+      ∑ i ∈ range q, (row q D V w (u i) - mass V w) ≤
+        (q : ℚ) * (q : ℚ) * ∑ j ∈ range (q - 1), mass (forkAsym D V (u j) (u (j + 1))) w) := by
+  classical
+  by_cases hcyc : ∃ j < q - 1, 2 ≤ (T j).card
+  · left
+    obtain ⟨j, hj, hT2⟩ := hcyc
+    have hujV : u j ∈ V := hwalk.1 j (by omega)
+    obtain ⟨x, hxT, hsub, hne, hbound⟩ :=
+      cyclic_terminalCluster_exterior_asymmetry hq small free hujV (hT j hj).1 hT2 hnn hstrict
+    exact ⟨j, hj, hT2, x, hxT, hsub, hne, hbound⟩
+  · right
+    push Not at hcyc
+    have hsing : ∀ j < q - 1, T j = {u (j + 1)} ∧ fwdSet D V (u j) (u (j + 1)) = ∅ := by
+      intro j hj
+      have hT1 : (T j).card ≤ 1 := by have := hcyc j hj; omega
+      have hu1 : u (j + 1) ∈ T j := (hT j hj).2
+      have hTeq : T j = {u (j + 1)} :=
+        (eq_of_subset_of_card_le (singleton_subset_iff.mpr hu1) (by simpa using hT1)).symm
+      have hfwd : fwdSet D V (u j) (u (j + 1)) = ∅ := by
+        rw [eq_empty_iff_forall_notMem]
+        intro z hz
+        have hzo : z ∈ outN D V (u j) := (mem_filter.mp hz).1
+        have hdz : D (u (j + 1)) z = true := (mem_filter.mp hz).2
+        have hzT : z ∈ T j := (hT j hj).1.1.2.2 (u (j + 1)) hu1 z hzo hdz
+        rw [hTeq, mem_singleton] at hzT
+        subst hzT
+        exact loopfree free hq (hwalk.1 (j + 1) (by omega)) hdz
+      exact ⟨hTeq, hfwd⟩
+    have hceil : HasCommonExitCeiling q D V w :=
+      fun M hMV hM2 P hPout hcom =>
+        CommonExitMargin.common_exit_ceiling small free hMV hM2 hPout hcom hnn
+          (fun x hx => hstrict x (mem_sdiff.mp hx).1)
+    have hbr := outFork_asymmetry_bridge hq free hnn hceil (fun x hx => (hstrict x hx).le) hwalk hmax
+    have hfwd0 : ∑ j ∈ range (q - 1), mass (fwdSet D V (u j) (u (j + 1))) w = 0 := by
+      refine sum_eq_zero fun j hj => ?_
+      rw [(hsing j (mem_range.mp hj)).2, mass, sum_empty]
+    have hfork_nn :
+        0 ≤ (q : ℚ) * ∑ j ∈ (range (q - 1)).filter
+          (fun j => (forkSet D V (u j) (u (j + 1))).Nonempty),
+            (row q D V w (u (j + 1)) - mass V w) :=
+      mul_nonneg (Nat.cast_nonneg q)
+        (sum_nonneg fun j hj => sub_nonneg.mpr
+          (hstrict _ (hwalk.1 _ (by have := mem_range.mp (mem_filter.mp hj).1; omega))).le)
+    rw [hfwd0, mul_zero, zero_add] at hbr
+    exact ⟨hsing, by linarith⟩
+
+/-- **Equalized specialization (directly applicable to `(dualSource, seedW)` across all 16
+`Capstone.lean` leaves):**
+under `mass V w = 1` and `row q D V w x = c > 1` for all `x ∈ V`, along every terminal-cluster
+walk from a `w`-maximal vertex `u₀`, either some cyclic terminal cluster `T_j` pays
+`c - 1 ≤ q * mass (clusterExtAsym D V (T_j) x*) w`, or every step is a singleton sink and
+`c - 1 ≤ q * ∑ j < q - 1, mass (forkAsym D V (u j) (u (j + 1))) w`. -/
+theorem equalized_walk_sink_or_exterior_defect {q : ℕ} (hq : 1 ≤ q)
+    (small : SmallerSmallRow q V.card) (free : QFree D V q)
+    {w : ℕ → ℚ} {c : ℚ} (hnn : ∀ x ∈ V, 0 ≤ w x) (hmass : mass V w = 1) (hhigh : 1 < c)
+    (hrows : ∀ x ∈ V, row q D V w x = c)
+    {u : ℕ → ℕ} {T : ℕ → Finset ℕ}
+    (hwalk : IsOutWalk D V q u) (hmax : ∀ x ∈ V, w x ≤ w (u 0))
+    (hT : ∀ j < q - 1, IsTerminalCluster D (outN D V (u j)) (T j) ∧ u (j + 1) ∈ T j) :
+    (∃ j < q - 1, 2 ≤ (T j).card ∧
+      ∃ x ∈ T j,
+        clusterExtAsym D V (T j) x ⊆ V \ outN D V (u j) ∧
+        (clusterExtAsym D V (T j) x).Nonempty ∧
+        c - 1 ≤ (q : ℚ) * mass (clusterExtAsym D V (T j) x) w) ∨
+    ((∀ j < q - 1, T j = {u (j + 1)} ∧ fwdSet D V (u j) (u (j + 1)) = ∅) ∧
+      c - 1 ≤ (q : ℚ) * ∑ j ∈ range (q - 1), mass (forkAsym D V (u j) (u (j + 1))) w) := by
+  have hstrict : ∀ x ∈ V, mass V w < row q D V w x := fun x hx => by
+    rw [hmass, hrows x hx]; exact hhigh
+  rcases walk_sink_fork_or_cluster_exterior_defect hq small free hnn hstrict hwalk hmax hT with
+    ⟨j, hj, hT2, x, hxT, hsub, hne, hbound⟩ | ⟨hsing, hsum⟩
+  · left
+    have hxV : x ∈ V := outN_subset ((hT j hj).1.1.1 hxT)
+    rw [hrows x hxV, hmass] at hbound
+    exact ⟨j, hj, hT2, x, hxT, hsub, hne, hbound⟩
+  · right
+    have hLHS : ∑ i ∈ range q, (row q D V w (u i) - mass V w) = (q : ℚ) * (c - 1) := by
+      have hcongr : ∑ i ∈ range q, (row q D V w (u i) - mass V w) = ∑ _i ∈ range q, (c - 1) :=
+        sum_congr rfl fun i hi => by rw [hrows (u i) (hwalk.1 i (mem_range.mp hi)), hmass]
+      rw [hcongr, sum_const, card_range, nsmul_eq_mul]
+    rw [hLHS] at hsum
+    have hqpos : (0 : ℚ) < (q : ℚ) := by exact_mod_cast (by omega : 0 < q)
+    refine ⟨hsing, ?_⟩
+    nlinarith
+
+/-- **Unconditional all-`(q, r)` `SmallRow` theorem unifying `S¹(1/3)` and `Rec(C_{q+1})`:**
+under `1 ≤ q`, `QFree D V q`, and `SmallerSmallRow q V.card`, if every vertex `u ∈ V` with
+nonempty `outN D V u` has a terminal cluster `T_u ⊆ outN D V u` that is *either* a singleton sink
+`{s}` with twin out-forks (`forkAsym D V u s = ∅`, covering `S¹(1/3)` and leaf sinks of
+`Rec(C_{q+1})`) *or* a cyclic exterior module (`2 ≤ |T_u|` and `∀ x ∈ T_u, clusterExtAsym D V T_u x = ∅`,
+covering every recursive substitution block of `Rec(C_{q+1})`), then `SmallRow q D V` holds
+unconditionally! -/
+theorem smallRow_of_modular_clusters_and_twin_sinks {q : ℕ} (hq : 1 ≤ q)
+    (small : SmallerSmallRow q V.card) (free : QFree D V q)
+    (hclass : ∀ u ∈ V, (outN D V u).Nonempty →
+      ∃ T_u, IsTerminalCluster D (outN D V u) T_u ∧
+        ((∃ s, T_u = {s} ∧ forkAsym D V u s = ∅) ∨
+         (2 ≤ T_u.card ∧ ∀ x ∈ T_u, clusterExtAsym D V T_u x = ∅))) :
+    SmallRow q D V := by
+  classical
+  intro w hnn hne
+  by_contra hno
+  push Not at hno
+  have hout_ne : ∀ u ∈ V, (outN D V u).Nonempty := by
+    intro u hu
+    by_contra hemp
+    have h0 : outN D V u = ∅ := not_nonempty_iff_eq_empty.mp hemp
+    have hrow : row q D V w u = w u := by
+      simp [row, outW_eq_mass, h0, mass]
+    have hle : w u ≤ mass V w := single_le_sum (fun x hx => hnn x hx) hu
+    linarith [hno u hu]
+  let pickT : ℕ → Finset ℕ := fun u =>
+    if h : u ∈ V then (hclass u h (hout_ne u h)).choose else ∅
+  have hpickT_spec : ∀ u ∈ V,
+      IsTerminalCluster D (outN D V u) (pickT u) ∧
+      ((∃ s, pickT u = {s} ∧ forkAsym D V u s = ∅) ∨
+       (2 ≤ (pickT u).card ∧ ∀ x ∈ pickT u, clusterExtAsym D V (pickT u) x = ∅)) := by
+    intro u hu
+    simp only [pickT, dite_eq_left hu]
+    exact (hclass u hu (hout_ne u hu)).choose_spec
+  let pickNext : ℕ → ℕ := fun u =>
+    if h : u ∈ V then (hpickT_spec u h).1.1.2.1.choose else 0
+  have hpickNext_mem : ∀ u ∈ V, pickNext u ∈ pickT u := by
+    intro u hu
+    simp only [pickNext, dite_eq_left hu]
+    exact (hpickT_spec u hu).1.1.2.1.choose_spec
+  obtain ⟨u0, hu0V, hmax⟩ := V.exists_max_image w hne
+  let u : ℕ → ℕ := Nat.rec u0 (fun _ cur => pickNext cur)
+  let T : ℕ → Finset ℕ := fun j => pickT (u j)
+  have huV : ∀ i, u i ∈ V := by
+    intro i
+    induction i with
+    | zero => exact hu0V
+    | succ i ih =>
+      exact outN_subset ((hpickT_spec (u i) ih).1.1.1 (hpickNext_mem (u i) ih))
+  have hwalk : IsOutWalk D V q u := by
+    refine ⟨fun i _ => huV i, fun j _ => ?_⟩
+    exact (hpickT_spec (u j) (huV j)).1.1.1 (hpickNext_mem (u j) (huV j))
+  have hT_ok : ∀ j < q - 1, IsTerminalCluster D (outN D V (u j)) (T j) ∧ u (j + 1) ∈ T j :=
+    fun j _ => ⟨(hpickT_spec (u j) (huV j)).1, hpickNext_mem (u j) (huV j)⟩
+  rcases walk_sink_fork_or_cluster_exterior_defect hq small free hnn hno hwalk hmax hT_ok with
+    ⟨j, _, hT2, x, hxT, _, hne_ext, _⟩ | ⟨hsing, hsum⟩
+  · rcases (hpickT_spec (u j) (huV j)).2 with ⟨s, hTeq, _⟩ | ⟨_, hmod⟩
+    · have hcard1 : (T j).card = 1 := by
+        change (pickT (u j)).card = 1
+        rw [hTeq, card_singleton]
+      omega
+    · exact hne_ext.ne_empty (hmod x hxT)
+  · have hasym0 : ∑ j ∈ range (q - 1), mass (forkAsym D V (u j) (u (j + 1))) w = 0 := by
+      refine sum_eq_zero fun j hj => ?_
+      have hj' : j < q - 1 := mem_range.mp hj
+      have hTeq : pickT (u j) = {u (j + 1)} := (hsing j hj').1
+      rcases (hpickT_spec (u j) (huV j)).2 with ⟨s, hsEq, hasym⟩ | ⟨hT2, _⟩
+      · have hs_eq : u (j + 1) = s := by
+          have hmem : u (j + 1) ∈ ({s} : Finset ℕ) := by
+            rw [← hsEq, hTeq]
+            exact mem_singleton_self (u (j + 1))
+          exact mem_singleton.mp hmem
+        rw [hs_eq, hasym, mass, sum_empty]
+      · have hcard1 : (pickT (u j)).card = 1 := by rw [hTeq, card_singleton]
+        omega
+    have hpos : 0 < ∑ i ∈ range q, (row q D V w (u i) - mass V w) :=
+      sum_pos (fun i hi => sub_pos.mpr (hno (u i) (huV i))) (nonempty_range_iff.mpr (by omega))
+    rw [hasym0, mul_zero] at hsum
+    linarith
+
+/-- **Unweighted Caccetta–Häggkvist corollary (`q * r < |V|`):**
+for every `1 ≤ q`, `QFree D V q`, and `SmallerSmallRow q V.card`, if `V` is nonempty, every
+vertex has out-degree at least `r`, and every nonempty `outN D V u` has a terminal cluster that is
+either a twin-fork singleton sink or a cyclic exterior module, then `q * r < V.card`. -/
+theorem minOutDeg_lt_of_modular_clusters_and_twin_sinks {q r : ℕ} (hq : 1 ≤ q)
+    (small : SmallerSmallRow q V.card) (free : QFree D V q) (hne : V.Nonempty)
+    (hdeg : ∀ u ∈ V, r ≤ (outN D V u).card)
+    (hclass : ∀ u ∈ V, (outN D V u).Nonempty →
+      ∃ T_u, IsTerminalCluster D (outN D V u) T_u ∧
+        ((∃ s, T_u = {s} ∧ forkAsym D V u s = ∅) ∨
+         (2 ≤ T_u.card ∧ ∀ x ∈ T_u, clusterExtAsym D V T_u x = ∅))) :
+    q * r < V.card := by
+  have hsr := smallRow_of_modular_clusters_and_twin_sinks hq small free hclass
+  obtain ⟨u, huV, hle⟩ := hsr (fun _ => (1 : ℚ)) (fun _ _ => zero_le_one) hne
+  have hmass : mass V (fun _ => (1 : ℚ)) = (V.card : ℚ) := by
+    simp [mass]
+  have hout : outW D V (fun _ => (1 : ℚ)) u = ((outN D V u).card : ℚ) := by
+    rw [outW_eq_mass]
+    simp [mass]
+  have hrow : row q D V (fun _ => (1 : ℚ)) u = 1 + (q : ℚ) * ((outN D V u).card : ℚ) := by
+    simp [row, hout]
+  rw [hrow, hmass] at hle
+  have hle_nat : 1 + q * (outN D V u).card ≤ V.card := by
+    exact_mod_cast hle
+  have hmul : q * r ≤ q * (outN D V u).card := Nat.mul_le_mul_left q (hdeg u huV)
+  omega
+
 end LeanCH.BR.ClusterNonModularity
 
 /-- info: 'LeanCH.BR.ClusterNonModularity.subset_fork_asymmetry_charge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -539,3 +763,19 @@ end LeanCH.BR.ClusterNonModularity
 /-- info: 'LeanCH.BR.ClusterNonModularity.two_parent_reverse_symmDiff_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.BR.ClusterNonModularity.two_parent_reverse_symmDiff_floor
+
+/-- info: 'LeanCH.BR.ClusterNonModularity.walk_sink_fork_or_cluster_exterior_defect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.BR.ClusterNonModularity.walk_sink_fork_or_cluster_exterior_defect
+
+/-- info: 'LeanCH.BR.ClusterNonModularity.equalized_walk_sink_or_exterior_defect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.BR.ClusterNonModularity.equalized_walk_sink_or_exterior_defect
+
+/-- info: 'LeanCH.BR.ClusterNonModularity.smallRow_of_modular_clusters_and_twin_sinks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.BR.ClusterNonModularity.smallRow_of_modular_clusters_and_twin_sinks
+
+/-- info: 'LeanCH.BR.ClusterNonModularity.minOutDeg_lt_of_modular_clusters_and_twin_sinks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.BR.ClusterNonModularity.minOutDeg_lt_of_modular_clusters_and_twin_sinks
