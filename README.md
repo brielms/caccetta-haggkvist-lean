@@ -8,6 +8,10 @@
 > - **Standard axioms only:** `[propext, Classical.choice, Quot.sound]`, pinned by `#guard_msgs` (zero `sorry`, zero `native_decide`).
 
 Also proved unconditionally (all Lean-verified with standard axioms only: `[propext, Classical.choice, Quot.sound]`, pinned by `#guard_msgs`):
+- **General `(n, r)` exact finite-$n$ flag-algebra triangle bounds ($q = 3$, zero $o(1)$ error, zero `native_decide`):**
+  - `17 * n ≤ 50 * r` ($\alpha = 0.3400$, $N = 6$, $t = 0, 2, 4$, rank 144 — improves Hladký–Král'–Norin `0.3465` by `0.0065`, closing `49.4%` of the remaining gap to $1/3$ and all finite triangle cases through $(r = 16, n = 47)$ and $(r = 17, n = 50)$; [`ch_triangle_17_50`](checkpoints/flag_sos_20261202/PublicFlagSOS.lean)), alongside `171 * n ≤ 500 * r` ($\alpha = 0.3420$, [`ch_triangle_171_500`](checkpoints/flag_sos_20261202/PublicFlagSOS.lean)) and `1721 * n ≤ 5000 * r` ($\alpha = 0.3442$, [`ch_triangle_1721_5000`](checkpoints/flag_sos_20261202/PublicFlagSOS.lean)).
+- **General `(n, r)` exact finite-$n$ layered-ball distance flag-algebra bounds ($q = 4, 5, 6, 7, 8$, zero blow-up, zero $o(1)$ error):**
+  - `q = 4`: `269 * n ≤ 1000 * r` ($\alpha = 0.2690$, $n/r \ge 3.7175$; [`ch_q4_269_1000`](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean)); `q = 5`: `217 * n ≤ 1000 * r` ($\alpha = 0.2170$, $n/r \ge 4.6083$; [`ch_q5_217_1000`](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean)); `q = 6`: `23 * n ≤ 125 * r` ($\alpha = 0.1840 < 1/5$, $n/r \ge 5.4348$; [`ch_q6_23_125`](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean)); `q = 7`: `161 * n ≤ 1000 * r` ($\alpha = 0.1610 < 1/6$, $n/r \ge 6.2112$; [`ch_q7_161_1000`](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean)); `q = 8`: `29 * n ≤ 200 * r` ($\alpha = 0.1450$, $n/r \ge 6.8966$, `86.2%` of $1/8$; [`ch_q8_29_200`](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean)).
 - **All orders $n$ for degrees $1 \le r \le 9$** ([`degree_one_to_nine`](checkpoints/shen_extension/PublicResults.lean)).
 - **Degree $r = 11$, triangle case ($q = 3$) for orders $23 \le n \le 32$** (`33` remains open; [el_Order.lean](checkpoints/compromise_eleven_20261201/el_Order.lean)).
 - **Full conjecture:** the [capstone](checkpoints/shen_extension/Capstone.lean) replay leaves [16 open Lean contexts](evidence/README.md).
@@ -26,6 +30,23 @@ Also proved unconditionally (all Lean-verified with standard axioms only: `[prop
 | briel (base pair count) | $r \ge 232$ / every $r$ | $n \ge r^2 - r + 1$ / $n \ge r^2 + 31r + 1$ | [`PublicPairCount.lean`](checkpoints/pair_count_20261130/PublicPairCount.lean) |
 | briel (strip extensions) | every $r$ / $r \ge 13$ / $r \ge 6276$ / $r \ge 424\,G^2$ | $n \ge 2r^2 - \{7,8,9,G\}r + 1$ | [`beyond_shen`](checkpoints/shen_extension/PublicResults.lean) |
 | [Shen (2000)](https://www.sciencedirect.com/science/article/pii/S0012365X99003234) | every $r$ | $n \ge 2r^2 - 3r + 1$ | — |
+
+---
+
+## General `(n, r)` exact finite-$n$ flag-algebra bounds ($q = 3..8$)
+
+Every theorem below holds for **every finite loopless digraph on $n \ge 1$ vertices with minimum outdegree $r \ge 0$** (zero $o(1)$ error, zero `sorry`, zero `native_decide`, axioms pinned to `[propext, Classical.choice, Quot.sound]`):
+
+| Cutoff $q$ | Exact finite-$n$ inequality | $\alpha = p/q$ | Ratio $n/r$ | Method | Lean theorem |
+|---|---|---|---|---|---|
+| **$q = 3$** | **$17\,n \le 50\,r$** | **$0.3400$** | **$2.9412$** | $N = 6$ Flag SOS ($t = 0, 2, 4$, rank 144) | [`ch_triangle_17_50`](checkpoints/flag_sos_20261202/PublicFlagSOS.lean) |
+| $q = 3$ | $171\,n \le 500\,r$ | $0.3420$ | $2.9240$ | $N = 6$ Flag SOS ($t = 2$, rank 51) | [`ch_triangle_171_500`](checkpoints/flag_sos_20261202/PublicFlagSOS.lean) |
+| $q = 3$ | $1721\,n \le 5000\,r$ | $0.3442$ | $2.9053$ | $N = 5$ Flag SOS (rank 27) | [`ch_triangle_1721_5000`](checkpoints/flag_sos_20261202/PublicFlagSOS.lean) |
+| **$q = 4$** | **$269\,n \le 1000\,r$** | **$0.2690$** | **$3.7175$** | Zero-blowup $N = 3$ layered-ball distance flag LP | [`ch_q4_269_1000`](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean) |
+| **$q = 5$** | **$217\,n \le 1000\,r$** | **$0.2170$** | **$4.6083$** | Zero-blowup $N = 3$ layered-ball distance flag LP | [`ch_q5_217_1000`](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean) |
+| **$q = 6$** | **$23\,n \le 125\,r$** | **$0.1840 < 1/5$** | **$5.4348$** | Zero-blowup $N = 3$ layered-ball distance flag LP | [`ch_q6_23_125`](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean) |
+| **$q = 7$** | **$161\,n \le 1000\,r$** | **$0.1610 < 1/6$** | **$6.2112$** | Zero-blowup $N = 3$ layered-ball distance flag LP | [`ch_q7_161_1000`](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean) |
+| **$q = 8$** | **$29\,n \le 200\,r$** | **$0.1450$** | **$6.8966$** | Zero-blowup $N = 3$ layered-ball distance flag LP | [`ch_q8_29_200`](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean) |
 
 ---
 
@@ -114,6 +135,8 @@ Every theorem in the first two tables is in [PublicResults.lean](checkpoints/she
 lake exe cache get
 bash checkpoints/shen_extension/check_capstone.sh --build-only
 lake env lean checkpoints/above_diagonal/AboveDiagonalAll.lean
+lake env lean checkpoints/flag_sos_20261202/PublicFlagSOS.lean
+lake env lean checkpoints/flag_sos_20261202/PublicDistFlagN3.lean
 lake env lean checkpoints/shen_extension/PublicResults.lean
 lake env lean checkpoints/kernel_20261201/PublicPairBoost.lean
 lake env lean checkpoints/kernel_20261201/PublicGradedKernel.lean

@@ -246,37 +246,37 @@ private lemma F6_sos4_eq (H : FinDigraph 6) :
     match m with
     | 0 =>
       have hce : c6 = 674 := (hsp.1).1 htid
-      rw [hce]; dsimp only; unfold dotT4_T4_17_50_0; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
+      rw [hce]; unfold dotT4_T4_17_50_0; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
     | 1 =>
       have hce : c6 = 263 := (hsp.2.1).1 htid
-      rw [hce]; dsimp only; unfold dotT4_T4_17_50_1; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
+      rw [hce]; unfold dotT4_T4_17_50_1; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
     | 2 =>
       have hce : c6 = 537 := (hsp.2.2.1).1 htid
-      rw [hce]; dsimp only; unfold dotT4_T4_17_50_2; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
+      rw [hce]; unfold dotT4_T4_17_50_2; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
     | 3 =>
       have hce : c6 = 654 := (hsp.2.2.2.1).1 htid
-      rw [hce]; dsimp only; unfold dotT4_T4_17_50_3; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
+      rw [hce]; unfold dotT4_T4_17_50_3; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
     | 4 =>
       have hce : c6 = 168 := (hsp.2.2.2.2.1).1 htid
-      rw [hce]; dsimp only; unfold dotT4_T4_17_50_4; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
+      rw [hce]; unfold dotT4_T4_17_50_4; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
     | 5 =>
       have hce : c6 = 573 := (hsp.2.2.2.2.2.1).1 htid
-      rw [hce]; dsimp only; unfold dotT4_T4_17_50_5; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
+      rw [hce]; unfold dotT4_T4_17_50_5; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
     | 6 =>
       have hce : c6 = 477 := (hsp.2.2.2.2.2.2.1).1 htid
-      rw [hce]; dsimp only; unfold dotT4_T4_17_50_6; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
+      rw [hce]; unfold dotT4_T4_17_50_6; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
     | 7 =>
       have hce : c6 = 423 := (hsp.2.2.2.2.2.2.2.1).1 htid
-      rw [hce]; dsimp only; unfold dotT4_T4_17_50_7; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
+      rw [hce]; unfold dotT4_T4_17_50_7; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
     | 8 =>
       have hce : c6 = 648 := (hsp.2.2.2.2.2.2.2.2.1).1 htid
-      rw [hce]; dsimp only; unfold dotT4_T4_17_50_8; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
+      rw [hce]; unfold dotT4_T4_17_50_8; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
     | 9 =>
       have hce : c6 = 486 := (hsp.2.2.2.2.2.2.2.2.2.1).1 htid
-      rw [hce]; dsimp only; unfold dotT4_T4_17_50_9; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
+      rw [hce]; unfold dotT4_T4_17_50_9; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
     | 10 =>
       have hce : c6 = 0 := (hsp.2.2.2.2.2.2.2.2.2.2).1 htid
-      rw [hce]; dsimp only; unfold dotT4_T4_17_50_10; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
+      rw [hce]; unfold dotT4_T4_17_50_10; simp only [beq_self_eq_true, Nat.reduceBEq, ↓reduceIte, Bool.false_eq_true, mul_zero, add_zero, zero_add]
     | m' + 11 =>
       have hne0 : c6 ≠ 674 := fun heq => by have := (hsp.1).2 heq; rw [htid] at this; omega
       have hne1 : c6 ≠ 263 := fun heq => by have := (hsp.2.1).2 heq; rw [htid] at this; omega
@@ -289,14 +289,12 @@ private lemma F6_sos4_eq (H : FinDigraph 6) :
       have hne8 : c6 ≠ 648 := fun heq => by have := (hsp.2.2.2.2.2.2.2.2.1).2 heq; rw [htid] at this; omega
       have hne9 : c6 ≠ 486 := fun heq => by have := (hsp.2.2.2.2.2.2.2.2.2.1).2 heq; rw [htid] at this; omega
       have hne10 : c6 ≠ 0 := fun heq => by have := (hsp.2.2.2.2.2.2.2.2.2.2).2 heq; rw [htid] at this; omega
-      dsimp only
       simp only [beq_iff_eq, hne0, hne1, hne2, hne3, hne4, hne5, hne6, hne7, hne8, hne9, hne10, ↓reduceIte, mul_zero, add_zero]
 
 private lemma sum_F6_sos0_nonneg {n : Nat} (G : CH.Digraph) :
     0 ≤ ∑ τ : Fin 6 → Fin n, F6_sos0 (induced G τ) := by
-  unfold F6_sos0; simp only [Finset.sum_add_distrib]
-  have h0_0 := sum_sos_nonneg (n := n) hN6_t0 G (w0Fun V0_T4_17_50_0)
-  linarith
+  unfold F6_sos0
+  exact sum_sos_nonneg (n := n) hN6_t0 G (w0Fun V0_T4_17_50_0)
 
 private lemma sum_F6_sos2_nonneg {n : Nat} (G : CH.Digraph) :
     0 ≤ ∑ τ : Fin 6 → Fin n, F6_sos2 (induced G τ) := by
@@ -526,8 +524,9 @@ private lemma symmetrize_F6_sos0 (H : FinDigraph 6) (h : H.TriFree) : symmetrize
       rcases splits10 i with ⟨a, b, c, d, e, f⟩
       have hp1 := dotV0_T4_17_50_perm3 H h a b c s1
       have hp2 := dotV0_T4_17_50_perm3 H h d e f s2
-      rcases perm3Tup a b c s1 with ⟨x0, x1, x2⟩
-      rcases perm3Tup d e f s2 with ⟨y0, y1, y2⟩
+      rcases h1 : perm3Tup a b c s1 with ⟨x0, x1, x2⟩
+      rcases h2 : perm3Tup d e f s2 with ⟨y0, y1, y2⟩
+      rw [h1] at hp1; rw [h2] at hp2
       dsimp only at hp1 hp2 ⊢
       cases sw <;> simp only [↓reduceIte, Bool.false_eq_true]
       · change V0_T4_17_50_0.get (code3T0H H x0 x1 x2) * V0_T4_17_50_0.get (code3T0H H y0 y1 y2) = _; rw [hp1, hp2]
@@ -596,22 +595,34 @@ private lemma symmetrize_F6_total (H : FinDigraph 6) (h : H.TriFree) : symmetriz
 private lemma evalFast6_ofMask (m : Nat) : evalFast6 (ofMask 6 m) = evalFast6_T4_17_50_Mask m := by
   unfold evalFast6 evalFast6_T4_17_50_Mask sumFast0 sumFast2 sumFast4 sumFastY splits10 parts90 quads360 pairs120
   rw [sumNatAux6_eq_fin, sumNatAux6_eq_fin, sum360_eq, sumNatAux6_eq_fin]
-  congr 1
-  · congr 1
-    · congr 1
-      · congr 1; refine Finset.sum_congr rfl (fun i _ => ?_)
-        rcases splits10Tree.get i.val with ⟨a, b, c, d, e, f⟩; rfl
-      · congr 1; refine Finset.sum_congr rfl (fun i _ => ?_)
-        rcases parts90Tree.get i.val with ⟨r0, r1, a, b, c, d⟩; dsimp only
-        by_cases h1 : maskEdgeTrit6 m r0.val r1.val = 1
-        · simp only [h1, beq_self_eq_true, ↓reduceIte]; change evalQ2_T4_17_50 (maskEdgeTrit6 m r0.val r1.val) _ _ = 0; simp [evalQ2_T4_17_50, h1]
-        · simp [h1]; rfl
-    · congr 1; refine Finset.sum_congr rfl (fun i _ => ?_)
-      rcases quads360Tree.get i.val with ⟨r0, r1, r2, r3, u, w⟩; dsimp only
-      rw [code6T4H_ofMask, trit4H_ofMask, trit4H_ofMask]
-      by_cases h0 : t4Id_T4_17_50_Tree.get (code6T4Mask m r0 r1 r2 r3) = 0
-      · simp only [h0, beq_self_eq_true, ↓reduceIte, evalT4_T4_17_50]
-      · simp [h0]
+  have hs0 : (∑ i : Fin 10, let (a, b, c, d, e, f) := splits10Tree.get i.val;
+        dotV0_T4_17_50 (code3T0H (ofMask 6 m) a b c) (code3T0H (ofMask 6 m) d e f)) =
+      ∑ i : Fin 10, let (a, b, c, d, e, f) := splits10Tree.get i.val;
+        dotV0_T4_17_50 (code3T0Mask m a b c) (code3T0Mask m d e f) := by
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    rcases splits10Tree.get i.val with ⟨a, b, c, d, e, f⟩; rfl
+  have hs2 : (∑ i : Fin 90, let (r0, r1, a, b, c, d) := parts90Tree.get i.val;
+        evalQ2_T4_17_50 (edgeTritH (ofMask 6 m) r0 r1) (code5T2H (ofMask 6 m) r0 r1 a b) (code5T2H (ofMask 6 m) r0 r1 c d)) =
+      ∑ i : Fin 90, let (r0, r1, a, b, c, d) := parts90Tree.get i.val;
+        let et := maskEdgeTrit6 m r0.val r1.val;
+        if et == 1 then 0 else evalQ2_T4_17_50 et (maskCode5T2 m r0.val r1.val a.val b.val) (maskCode5T2 m r0.val r1.val c.val d.val) := by
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    rcases parts90Tree.get i.val with ⟨r0, r1, a, b, c, d⟩; dsimp only
+    by_cases h1 : maskEdgeTrit6 m r0.val r1.val = 1
+    · simp only [h1, beq_self_eq_true, ↓reduceIte]; change evalQ2_T4_17_50 (maskEdgeTrit6 m r0.val r1.val) _ _ = 0; simp [evalQ2_T4_17_50, h1]
+    · simp [h1]; rfl
+  have hs4 : (∑ i : Fin 360, let (r0, r1, r2, r3, u, w) := quads360Tree.get i.val;
+        evalT4_T4_17_50 (code6T4H (ofMask 6 m) r0 r1 r2 r3) (trit4H (ofMask 6 m) r0 r1 r2 r3 u) (trit4H (ofMask 6 m) r0 r1 r2 r3 w)) =
+      ∑ i : Fin 360, let (r0, r1, r2, r3, u, w) := quads360Tree.get i.val;
+        let c6 := code6T4Mask m r0 r1 r2 r3;
+        if t4Id_T4_17_50_Tree.get c6 == 0 then 0 else evalT4_T4_17_50 c6 (trit4Mask m r0 r1 r2 r3 u) (trit4Mask m r0 r1 r2 r3 w) := by
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    rcases quads360Tree.get i.val with ⟨r0, r1, r2, r3, u, w⟩; dsimp only
+    rw [code6T4H_ofMask, trit4H_ofMask, trit4H_ofMask]
+    by_cases h0 : t4Id_T4_17_50_Tree.get (code6T4Mask m r0 r1 r2 r3) = 0
+    · simp only [h0, beq_self_eq_true, ↓reduceIte, evalT4_T4_17_50]
+    · simp [h0]
+  rw [hs0, hs2, hs4]; rfl
 
 private lemma evalFast6_canon6_neg (idx : Nat) (hidx : idx < 6583) :
     evalFast6 (ofMask 6 (canon6Tree.get idx)) < 0 := by
