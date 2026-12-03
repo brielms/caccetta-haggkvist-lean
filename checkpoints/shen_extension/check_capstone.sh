@@ -393,23 +393,7 @@ lake build LeanCH.BR.BRWeightedRealDual LeanCH.BR.BRWeightedSmallRow LeanCH.BR.B
   LeanCH.BR.BRDeficiencyCompletion LeanCH.BR.BRDeficiencyEmbedding LeanCH.BR.BRHalfBallWindowCap \
   LeanCH.BR.BRq2Ball LeanCH.BR.BRq3BallAll LeanCH.BR.BRq4All LeanCH.BR.BRq5All
 compile "checkpoints/shen_extension/ShapeClimbDead4.lean"
-pair_count_dir=checkpoints/pair_count_20261130
-mkdir -p ".lake/build/lib/lean/$pair_count_dir"
-for module in claude_Pair1 claude_LawS2 ext_uniform_far_engine claude_LawS5 claude_LawS6 claude_LawS8 \
-    claude_LawS9 claude_LawS10 claude_LawS11 claude_LawS12 claude_LawS13 claude_LawS14 claude_LawS15 \
-    claude_LawS16 claude_LawS17 claude_LawS18 ext_lawS_f2_diag_return ext_tight_dip_and_window \
-    ext_flat_incoming ext_diagonal_incoming ext_boundary_fan ext_three_shell_fan ext_fourth_dip \
-    ext_marked_puncture ext_row_induction ext_retained_segment ext_depth_region ext_wide_segment \
-    ext_capstone_degree ext_floor_depth ext_completed_inball ext_recentered_floor ext_pair_cap \
-    ext_pair_paths ext_pair_uniform claude_Deep1 ext_tail_completion ext_tail_vector ext_flat_top_tail \
-    ext_layer_tail_bounds ext_interior_centre ext_ch_q_le_6 ext_small_region ext_deep_floor \
-    ext_residual_floor claude_Pair2 ext_pair_theorem ext_pair_sharp ext_pair_closed ext_pair_moments \
-    ext_pair_boundary ext_pair_order ext_pair_constant ext_strip_frontier PublicPairCount; do
-  compile "$pair_count_dir/$module.lean"
-done
-
 mkdir -p .lake/build/lib/lean/checkpoints/graph_classes_20261130
-compile "checkpoints/graph_classes_20261130/GraphCover.lean"
 compile "checkpoints/graph_classes_20261130/NoOutFork.lean"
 compile "checkpoints/graph_classes_20261130/DominanceCycle.lean"
 compile "checkpoints/graph_classes_20261130/CommonExitMargin.lean"
@@ -420,6 +404,7 @@ ext_files=(
   checkpoints/laws_external_20261130/results/ext_tight_dip_and_window.lean
   checkpoints/laws_external_20261130/results/ext_row_induction.lean
   checkpoints/laws_external_20261130/results/ext_capstone_degree.lean
+  checkpoints/graph_classes_20261130/GraphCover.lean
   checkpoints/laws_external_20261130/results/ext_boundary_fan.lean
   checkpoints/laws_external_20261130/results/ext_three_shell_fan.lean
   checkpoints/laws_external_20261130/results/ext_fourth_dip.lean
@@ -600,6 +585,9 @@ frontier_files=(
   checkpoints/laws_external_20261130/results/ext_pair_moments.lean
   checkpoints/laws_external_20261130/results/ext_pair_boundary.lean
   checkpoints/laws_external_20261130/results/ext_pair_constant.lean
+  checkpoints/pair_count_20261130/ext_pair_order.lean
+  checkpoints/pair_count_20261130/ext_strip_frontier.lean
+  checkpoints/pair_count_20261130/PublicPairCount.lean
   checkpoints/laws_external_20261130/results/ext_cover_pair_region.lean
   checkpoints/laws_external_20261130/results/ext_even_terminal_region.lean
   checkpoints/laws_external_20261130/results/ext_excess_area.lean
@@ -799,6 +787,7 @@ kernel_files=(
   checkpoints/kernel_20261201/kn_PairBoostV2Certs.lean
   checkpoints/kernel_20261201/kn_PairBoostV2.lean
   checkpoints/kernel_20261201/PublicPairBoost.lean
+  checkpoints/PublicFrontier.lean
 )
 for src in "${kernel_files[@]}"; do
   compile "$src"

@@ -1,4 +1,4 @@
-import checkpoints.pair_count_20261130.ext_pair_boundary
+import checkpoints.laws_external_20261130.results.ext_pair_boundary
 
 namespace LeanCH.BR.ExtPairOrder
 

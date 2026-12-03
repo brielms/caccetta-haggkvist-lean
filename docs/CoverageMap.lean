@@ -4,6 +4,7 @@ import checkpoints.shen_extension.CollarRule
 import checkpoints.shen_extension.FlatRule
 import checkpoints.shen_extension.TightRule2
 import checkpoints.shen_extension.ThinRule
+import checkpoints.kernel_20261201.kn_PairBoostV2
 
 namespace LeanCH.BR.CoverageMapPreview
 open CoverageRules ProjectedQuotaTransfer
@@ -129,7 +130,42 @@ theorem cell_eq (n r q : ℕ) (hn : n ≤ q*r) :
     rw [thin]
   · exact firstNZ_cons_of_ne (base_ne_zero n r q hn w) _ _
 
+/-- Above-the-diagonal PairBoost V2 region (`q ≥ r`, `¬ isOpen37 q r`, rule 43). -/
+def pairBoostV2Cell (n r q : ℕ) : Nat :=
+  if r ≤ q ∧ 0 < n ∧ n ≤ q * r ∧ LeanCH.Kernel.PairBoostV2.isOpen37 q r = false then 43 else 0
+
+/-- Full map rule: `CoverageRules.rule` first, else `pairBoostV2Cell`. -/
+def mapRule (n r q : ℕ) : Nat :=
+  let c := rule n r q
+  if c ≠ 0 then c else pairBoostV2Cell n r q
+
+theorem mapRule_zero_on_bad (p : CHRuleCatalog.Input) (bad : CHRuleCatalog.Bad p) :
+    mapRule p.n p.s (CHRuleCatalog.cutoff p) = 0 := by
+  unfold mapRule
+  rw [zero_on_bad p bad]
+  simp only [ne_eq, not_true_eq_false, ↓reduceIte]
+  unfold pairBoostV2Cell
+  split_ifs with h
+  · obtain ⟨hrq, hpos, hle, hnot⟩ := h
+    have hdeg : ∀ v ∈ Finset.range p.n, p.s ≤ (BRq2.outN p.D (Finset.range p.n) v).card := by
+      intro v hv
+      obtain ⟨l, length, nodup, inside⟩ := bad.degree v (Finset.mem_range.mp hv)
+      have sub : l.toFinset ⊆ BRq2.outN p.D (Finset.range p.n) v := by
+        intro w hw
+        obtain ⟨lt, edge⟩ := inside w (List.mem_toFinset.mp hw)
+        simp only [BRq2.outN, Finset.mem_filter, Finset.mem_range]
+        exact ⟨lt, edge⟩
+      calc p.s = l.toFinset.card := by rw [List.toFinset_card_of_nodup nodup, length]
+        _ ≤ _ := Finset.card_le_card sub
+    have hbig := LeanCH.Kernel.PairBoostV2.ch_of_not_open37 hrq hnot p.D (Finset.range p.n)
+      (Finset.nonempty_range_iff.mpr (by omega)) hdeg
+      (BRq3.qfree_of_noShort bad.loopless bad.missing)
+    rw [Finset.card_range] at hbig
+    omega
+  · rfl
+
 #print axioms zero_on_bad
+#print axioms mapRule_zero_on_bad
 #print axioms cell_eq
 #eval do
   for r in [1:13] do
@@ -138,7 +174,8 @@ theorem cell_eq (n r q : ℕ) (hn : n ≤ q*r) :
     let cells := (List.range 275).map fun i =>
       let q := CH.ceilDiv (i+1) r
       let ((b3, b, b3'), bc, bf, bt, bh) := bounds.getD q ((0, 0, 0), 0, 0, 0, 0)
-      let id := cellWith b3 b b3' bc bf bt bh (i+1) r q
+      let id0 := cellWith b3 b b3' bc bf bt bh (i+1) r q
+      let id := if id0 ≠ 0 then id0 else pairBoostV2Cell (i+1) r q
       Char.ofNat (if id < 10 then 48 + id else if id < 36 then 55 + id else 61 + id)
     IO.println s!"ROW {r} {String.ofList cells}"
 end LeanCH.BR.CoverageMapPreview

@@ -1,5 +1,5 @@
 import checkpoints.pair_count_20261130.ext_pair_order
-import checkpoints.pair_count_20261130.ext_pair_constant
+import checkpoints.laws_external_20261130.results.ext_pair_constant
 import checkpoints.pair_count_20261130.ext_strip_frontier
 
 /-!

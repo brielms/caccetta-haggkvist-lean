@@ -1,4 +1,4 @@
-import checkpoints.pair_count_20261130.ext_capstone_degree
+import checkpoints.laws_external_20261130.results.ext_capstone_degree
 import Mathlib.Data.ZMod.Basic
 
 namespace LeanCH.BR.GraphCover
