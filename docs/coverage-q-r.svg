@@ -1403,11 +1403,11 @@
 <rect x="453.00" y="79" width="2.25" height="26" fill="#188256"><title>r = 12, q = 12, n = 137: briel (Lean)</title></rect>
 <rect x="455.75" y="79" width="2.25" height="26" fill="#188256"><title>r = 12, q = 12, n = 138: briel (Lean)</title></rect>
 <rect x="458.50" y="79" width="2.25" height="26" fill="#188256"><title>r = 12, q = 12, n = 139: briel (Lean)</title></rect>
-<rect x="461.25" y="79" width="2.25" height="26" class="o"><title>r = 12, q = 12, n = 140: Open</title></rect>
-<rect x="464.00" y="79" width="2.25" height="26" class="o"><title>r = 12, q = 12, n = 141: Open</title></rect>
-<rect x="466.75" y="79" width="2.25" height="26" class="o"><title>r = 12, q = 12, n = 142: Open</title></rect>
-<rect x="469.50" y="79" width="2.25" height="26" class="o"><title>r = 12, q = 12, n = 143: Open</title></rect>
-<rect x="472.25" y="79" width="2.25" height="26" class="o"><title>r = 12, q = 12, n = 144: Open</title></rect>
+<rect x="461.25" y="79" width="2.25" height="26" fill="#188256"><title>r = 12, q = 12, n = 140: briel (Lean)</title></rect>
+<rect x="464.00" y="79" width="2.25" height="26" fill="#188256"><title>r = 12, q = 12, n = 141: briel (Lean)</title></rect>
+<rect x="466.75" y="79" width="2.25" height="26" fill="#188256"><title>r = 12, q = 12, n = 142: briel (Lean)</title></rect>
+<rect x="469.50" y="79" width="2.25" height="26" fill="#188256"><title>r = 12, q = 12, n = 143: briel (Lean)</title></rect>
+<rect x="472.25" y="79" width="2.25" height="26" fill="#188256"><title>r = 12, q = 12, n = 144: briel (Lean)</title></rect>
 <rect x="478.00" y="79" width="2.25" height="26" fill="#188256"><title>r = 12, q = 13, n = 145: briel (Lean)</title></rect>
 <rect x="480.75" y="79" width="2.25" height="26" fill="#188256"><title>r = 12, q = 13, n = 146: briel (Lean)</title></rect>
 <rect x="483.50" y="79" width="2.25" height="26" fill="#188256"><title>r = 12, q = 13, n = 147: briel (Lean)</title></rect>
