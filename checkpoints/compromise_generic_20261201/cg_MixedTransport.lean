@@ -199,5 +199,9 @@ theorem mixed_transport_second (R p m q : ℕ) (hR : 1 ≤ R) (hp : 1 ≤ p) (hm
 
 end CH.CompromiseGeneric
 
+/-- info: 'CH.CompromiseGeneric.mixed_transport' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
 #print axioms CH.CompromiseGeneric.mixed_transport
+/-- info: 'CH.CompromiseGeneric.mixed_transport_second' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
 #print axioms CH.CompromiseGeneric.mixed_transport_second

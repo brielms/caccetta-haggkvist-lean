@@ -747,6 +747,7 @@ done
 
 lake build LeanCH.CompromiseFrameGrowth LeanCH.CompromiseTenLocal LeanCH.CompromiseSurplus
 compile "checkpoints/compromise_generic_20261201/cg_Frame.lean"
+compile "checkpoints/compromise_generic_20261201/cg_MixedTransport.lean"
 compile "checkpoints/compromise_generic_20261201/cg_FlagExtension.lean"
 compile "checkpoints/compromise_generic_20261201/cg_NeighbourhoodBudget.lean"
 for module in el_Frame el_SharpTransport el_FourCore el_Eight el_NineNoReturn el_NineReturns el_Remaining el_Order el_ParentThreshold el_FourReturns el_Top el_FlagWeights el_FlagLocal el_FlagPopulation el_FlagFrame el_FlagPattern el_FlagSample el_FlagBridge el_FlagCount1 el_FlagCount2 el_FlagCount3 el_Triangle; do
