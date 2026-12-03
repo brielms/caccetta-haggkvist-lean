@@ -819,6 +819,7 @@ compile "checkpoints/compromise_generic_20261201/cg_MomentPopulation.lean"
 compile "checkpoints/compromise_generic_20261201/cg_MomentReplay.lean"
 compile "checkpoints/compromise_generic_20261201/cg_RootSquares.lean"
 compile "checkpoints/compromise_generic_20261201/cg_CofinalDegrees.lean"
+compile "checkpoints/compromise_generic_20261201/cg_RungHost.lean"
 compile "checkpoints/compromise_generic_20261201/cg_MaximumExclusion.lean"
 compile "checkpoints/compromise_generic_20261201/cg_InductiveRungs.lean"
 compile "checkpoints/compromise_generic_20261201/cg_ScoreInterpolation.lean"
@@ -3510,7 +3511,7 @@ for src in AlternatingSupport MarkedPayment TightPayment FloorDescent AmbientPay
 done
 
 compile "checkpoints/triangle_arbitrary_20261202/deletion/CopyCut.lean"
-for src in RootedTriple MinimumAnchor BlockerRepair ParentCycle BlockedLayers FourCopies BranchingParents ParentSetBudget BlockerClosure BlockerExchange BlockerLayers BlockerTriples ParentRestore; do
+for src in RootedTriple MinimumAnchor BlockerRepair ParentCycle BlockedLayers FourCopies BranchingParents ParentSetBudget BlockerClosure BlockerExchange BlockerLayers BlockerTriples ParentRestore CloneTransfer MergedDonor DonorCover WeightedDefect DirectedTransfer BoundaryDefect; do
   compile "checkpoints/triangle_arbitrary_20261202/deletion/$src.lean"
 done
 compile "checkpoints/triangle_arbitrary_20261202/extremal/CommonHeadRows.lean"

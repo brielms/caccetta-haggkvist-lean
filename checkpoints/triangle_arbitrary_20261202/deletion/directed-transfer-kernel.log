@@ -1,0 +1,24 @@
+CHECK checkpoints.compromise_generic_20261201.cg_RungHost
+PASS checkpoints.compromise_generic_20261201.cg_RungHost
+CHECK checkpoints.triangle_arbitrary_20261202.cofinal.WeightedGrid
+PASS checkpoints.triangle_arbitrary_20261202.cofinal.WeightedGrid
+CHECK checkpoints.triangle_arbitrary_20261202.cofinal.RationalEquivalence
+PASS checkpoints.triangle_arbitrary_20261202.cofinal.RationalEquivalence
+CHECK checkpoints.triangle_arbitrary_20261202.deletion.CopiedHeads
+PASS checkpoints.triangle_arbitrary_20261202.deletion.CopiedHeads
+CHECK checkpoints.triangle_arbitrary_20261202.deletion.CloneTransfer
+PASS checkpoints.triangle_arbitrary_20261202.deletion.CloneTransfer
+CHECK checkpoints.triangle_arbitrary_20261202.deletion.MergedDonor
+PASS checkpoints.triangle_arbitrary_20261202.deletion.MergedDonor
+CHECK checkpoints.triangle_arbitrary_20261202.deletion.DonorCover
+PASS checkpoints.triangle_arbitrary_20261202.deletion.DonorCover
+CHECK checkpoints.triangle_arbitrary_20261202.deletion.DirectedTransfer
+PASS checkpoints.triangle_arbitrary_20261202.deletion.DirectedTransfer
+CHECK checkpoints.triangle_arbitrary_20261202.deletion.BoundaryDefect
+PASS checkpoints.triangle_arbitrary_20261202.deletion.BoundaryDefect
+CHECK checkpoints.triangle_arbitrary_20261202.deletion.WeightedDefect
+PASS checkpoints.triangle_arbitrary_20261202.deletion.WeightedDefect
+FAILURES []
+EXIT
+0
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
