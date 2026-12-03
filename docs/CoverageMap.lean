@@ -147,19 +147,19 @@ theorem mapRule_zero_on_bad (p : CHRuleCatalog.Input) (bad : CHRuleCatalog.Bad p
   unfold pairBoostV2Cell
   split_ifs with h
   · obtain ⟨hrq, hpos, hle, hnot⟩ := h
-    have hdeg : ∀ v ∈ Finset.range p.n, p.s ≤ (BRq2.outN p.D (Finset.range p.n) v).card := by
+    have hdeg : ∀ v ∈ Finset.range p.n, p.s ≤ (LeanCH.BR.BRq2.outN p.D (Finset.range p.n) v).card := by
       intro v hv
       obtain ⟨l, length, nodup, inside⟩ := bad.degree v (Finset.mem_range.mp hv)
-      have sub : l.toFinset ⊆ BRq2.outN p.D (Finset.range p.n) v := by
+      have sub : l.toFinset ⊆ LeanCH.BR.BRq2.outN p.D (Finset.range p.n) v := by
         intro w hw
         obtain ⟨lt, edge⟩ := inside w (List.mem_toFinset.mp hw)
-        simp only [BRq2.outN, Finset.mem_filter, Finset.mem_range]
+        simp only [LeanCH.BR.BRq2.outN, Finset.mem_filter, Finset.mem_range]
         exact ⟨lt, edge⟩
       calc p.s = l.toFinset.card := by rw [List.toFinset_card_of_nodup nodup, length]
         _ ≤ _ := Finset.card_le_card sub
     have hbig := LeanCH.Kernel.PairBoostV2.ch_of_not_open37 hrq hnot p.D (Finset.range p.n)
       (Finset.nonempty_range_iff.mpr (by omega)) hdeg
-      (BRq3.qfree_of_noShort bad.loopless bad.missing)
+      (LeanCH.BR.BRq3.qfree_of_noShort bad.loopless bad.missing)
     rw [Finset.card_range] at hbig
     omega
   · rfl
