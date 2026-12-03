@@ -1,0 +1,4 @@
+rho=None round=0 cuts=0 worst=-0.72198 added=56
+rho=None round=1 cuts=56 worst=-0.27929 added=53
+rho=None round=2 cuts=109 status=2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+exact minimum=9999986541 samples=1429 squares=34 file=/content/tri17-high-20.dual.json

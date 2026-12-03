@@ -1,0 +1,5 @@
+/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+n=42 d=14 h=15 rho=None solver=CLARABEL status=optimal_inaccurate slack=4.185666334148008e-05
+integer square factors=153
+exact minimum=9998279364 samples=1429 squares=69 file=/content/tri14-sdp.dual.json

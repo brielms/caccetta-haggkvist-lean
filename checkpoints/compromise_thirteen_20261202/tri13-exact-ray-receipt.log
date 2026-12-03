@@ -1,0 +1,9 @@
+leanprover/lean4:v4.35.0
+/content/tri13-ray-checks.rc:0
+/content/tri13-ray-slope.rc:0
+0 /content/tri13-ray-checks.log
+0 /content/tri13-ray-slope.log
+0 total
+b723af93cc7545769994af113bf55273b300be661b09aaf4108042f4baf2460f  checkpoints/compromise_generic_20261201/rays/n39_d13_h16_rpooled_table.lean
+5da467a49ea6e170f44b7b7fba2816717594c21f15f4479967b003919def37b6  checkpoints/compromise_generic_20261201/rays/n39_d13_h16_rpooled_checks.lean
+e283b33689c351ae592d6e8490531c316c814c434b12fd669ed81fdc11bf6d13  checkpoints/compromise_generic_20261201/rays/n39_d13_h16_rpooled_slope.lean

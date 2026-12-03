@@ -1,0 +1,41 @@
+import checkpoints.compromise_seventeen_20261202.compact.h19.weights
+import checkpoints.compromise_seventeen_20261202.compact.h19.g0
+import checkpoints.compromise_seventeen_20261202.compact.h19.g1
+import checkpoints.compromise_seventeen_20261202.compact.h19.g3
+import checkpoints.compromise_seventeen_20261202.compact.h19.g4
+import checkpoints.compromise_seventeen_20261202.compact.h19.g5
+import checkpoints.compromise_seventeen_20261202.compact.h19.g9
+import checkpoints.compromise_seventeen_20261202.compact.h19.g11
+import checkpoints.compromise_seventeen_20261202.compact.h19.g15
+import checkpoints.compromise_seventeen_20261202.compact.h19.g16
+import checkpoints.compromise_seventeen_20261202.compact.h19.g21
+import checkpoints.compromise_seventeen_20261202.compact.h19.g22
+import checkpoints.compromise_seventeen_20261202.compact.h19.g23
+import checkpoints.compromise_seventeen_20261202.compact.h19.g45
+import checkpoints.compromise_seventeen_20261202.compact.h19.g46
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+namespace CH.CompromiseGeneric.Compact.n51_d17_h19_rpooled
+open CH.CompromiseGeneric CH.CompromiseGeneric.PairMoment CH.CompromiseGeneric.BudgetTable
+
+def gram (p x y : Nat) : Int := match p with
+  | 0 => G0.value x y
+  | 1 => G1.value x y
+  | 3 => G3.value x y
+  | 4 => G4.value x y
+  | 5 => G5.value x y
+  | 9 => G9.value x y
+  | 11 => G11.value x y
+  | 15 => G15.value x y
+  | 16 => G16.value x y
+  | 21 => G21.value x y
+  | 22 => G22.value x y
+  | 23 => G23.value x y
+  | 45 => G45.value x y
+  | 46 => G46.value x y
+  | _ => 0
+def value := PairMoment.netScore shape weights gram
+
+end CH.CompromiseGeneric.Compact.n51_d17_h19_rpooled

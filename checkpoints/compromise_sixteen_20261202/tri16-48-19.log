@@ -1,0 +1,6 @@
+n=48 d=16 h=19 rho=None
+/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+solver=CLARABEL status=optimal_inaccurate slack=0.0018408334688888037
+integer square factors=105
+exact minimum=9999088900 samples=1429 squares=15 file=/content/tri16-48-19.dual.json

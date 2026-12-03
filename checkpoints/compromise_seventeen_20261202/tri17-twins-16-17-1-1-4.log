@@ -1,0 +1,2 @@
+n=51 d=17 h=18 t=16 rich=True k=4 columns=2320
+LP status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)

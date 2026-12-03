@@ -57,6 +57,25 @@ theorem missing_arcs (A Z : Finset V) :
   simp_rw [row, col]
   exact double_count nonedge A Z
 
+/-- Count outgoing arcs on one side of a cut and incoming arcs on the other.
+The two occurrences of each crossing arc cancel. -/
+theorem cut_degree_budget {N R Z : Finset V} (dis : Disjoint N R) (part : N ∪ R = Z)
+    (w : V → ℕ) (c h : ℕ)
+    (price : ∀ v ∈ N, c ≤ (outN adj v ∩ Z).card + w v)
+    (cost : ∀ v ∈ R, h + (inN adj v ∩ Z).card ≤ w v) :
+    c*N.card + h*R.card + (∑ v ∈ R, (inN adj v ∩ R).card) ≤
+      (∑ v ∈ Z, w v) + ∑ v ∈ N, (outN adj v ∩ N).card := by
+  have split (S : Finset V) : (S ∩ Z).card = (S ∩ N).card + (S ∩ R).card := by
+    rw [← part, inter_union_distrib_left, card_union_of_disjoint (dis.mono inter_subset_right inter_subset_right)]
+  have p := sum_le_sum price
+  have t := sum_le_sum cost
+  simp_rw [split] at p t
+  simp only [sum_add_distrib, sum_const, smul_eq_mul] at p t
+  rw [double_count adj N R] at p
+  rw [← part, sum_union dis]
+  rw [Nat.mul_comm c, Nat.mul_comm h]
+  omega
+
 section Nine
 
 variable (H : Amb11 adj) (y : V) (h9 : (second adj y).card = 9)
@@ -85,8 +104,8 @@ theorem nine_omission_bound : ∑ c ∈ second adj y, dl adj y c ≤ 28 := by
   omega
 
 include H h9 in
-theorem nine_return_omissions (c : V) (hc : c ∈ second adj y) (hu : 0 < uu adj y c) :
-    4 + pp adj y c ≤ dl adj y c := by
+theorem nine_return_cost (c : V) (hc : c ∈ second adj y) (hu : 0 < uu adj y c) :
+    3 + pp adj y c + uu adj y c ≤ dl adj y c + (uu adj y c - 1)/3 := by
   have small : CH.CompromiseGeneric.SmallUpTo adj 11 := by
     intro T hn ht
     by_cases ten : T.card ≤ 10
@@ -102,6 +121,48 @@ theorem nine_return_omissions (c : V) (hc : c ∈ second adj y) (hu : 0 < uu adj
   omega
 
 include H h9 in
+theorem nine_return_omissions (c : V) (hc : c ∈ second adj y) (hu : 0 < uu adj y c) :
+    4 + pp adj y c ≤ dl adj y c := by
+  have := nine_return_cost H y h9 c hc hu
+  omega
+
+include H h9 in
+theorem hit_column_charge (a : V) (ha : a ∈ outN adj y) (c : V) (hit : adj a c) :
+    3 + ex adj y a ≤ (11 - (inN adj a).card) + uu adj y c + qq adj y c + (1 + ex adj y a)/3 := by
+  have row := row_nine H y h9 a ha
+  have g := inside_growth H y a ha (by omega)
+  rw [row] at g
+  have h := capture adj H.noDigon 11 H.regular H.bad y a ha c hit
+  change (inN adj a).card + _ ≤ 10 + uu adj y c + qq adj y c at h
+  omega
+
+include H h9 in
+theorem nonreturn_price_three (under : ∑ a ∈ outN adj y, (11 - (inN adj a).card) ≤ 9)
+    (c : V) (nc : uu adj y c = 0) : 3 ≤ qq adj y c + dl adj y c := by
+  classical
+  let A := outN adj y
+  let q := qq adj y c
+  let t := dl adj y c
+  let D := fun a => 11 - (inN adj a).card
+  have h := sum_le_sum (s := A ∩ inN adj c) (fun a ha => (show 3-q ≤ D a by
+    have price := hit_column_charge H y h9 a (mem_inter.mp ha).1 c ((mem_inN _ _ _).mp (mem_inter.mp ha).2)
+    rw [nc] at price
+    dsimp [q,D]
+    omega))
+  rw [sum_const, smul_eq_mul] at h
+  have cap : ∑ a ∈ A ∩ inN adj c, D a ≤ 9 :=
+    (sum_le_sum_of_subset inter_subset_left).trans under
+  have card := card_sdiff_add_card_inter A (inN adj c)
+  change t + (A ∩ inN adj c).card = A.card at card
+  have nA : A.card = 11 := H.regular y
+  rw [nA] at card
+  change 3 ≤ q+t
+  by_contra! low
+  have nine : 9 ≤ (A ∩ inN adj c).card := by omega
+  have two : q ≤ 2 := by omega
+  interval_cases q <;> omega
+
+include H h9 in
 theorem nonreturn_price (under : ∑ a ∈ outN adj y, (11 - (inN adj a).card) ≤ 9)
     (many : 20 ≤ ∑ c ∈ second adj y, dl adj y c)
     (c : V) (nc : uu adj y c = 0) : 4 ≤ qq adj y c + dl adj y c := by
@@ -112,14 +173,7 @@ theorem nonreturn_price (under : ∑ a ∈ outN adj y, (11 - (inN adj a).card) �
   let D := fun a => 11 - (inN adj a).card
   have pay (a : V) (ha : a ∈ A) (hit : adj a c) :
       3 + ex adj y a ≤ D a + q + (1 + ex adj y a)/3 := by
-    have row := row_nine H y h9 a ha
-    have g := inside_growth H y a ha (by omega)
-    rw [row] at g
-    have h := capture adj H.noDigon 11 H.regular H.bad y a ha c hit
-    change (inN adj a).card + _ ≤ 10 + uu adj y c + q at h
-    rw [nc] at h
-    dsimp [D]
-    omega
+    simpa [D,q,nc] using hit_column_charge H y h9 a ha c hit
   change 4 ≤ q+t
   by_contra! low
   have nA : A.card = 11 := H.regular y
@@ -195,6 +249,47 @@ theorem nine_at_most_four_returns (under : ∑ a ∈ outN adj y, (11 - (inN adj 
   have inner := twice_internal_arcs H.noDigon N
   have ns : N.card ≤ 4 := by omega
   have a := Nat.mul_le_mul ns (show N.card - 1 ≤ 3 by omega)
+  omega
+
+include H h9 in
+/-- Four returning columns require 26 of the 28 possible omissions. The five
+remaining columns induce at least eight arcs, and every arc among the four
+returning columns consumes one further unit of this same budget. -/
+theorem four_returns_tight (under : ∑ a ∈ outN adj y, (11 - (inN adj a).card) ≤ 9)
+    (four : ((second adj y).filter (fun c => 0 < uu adj y c)).card = 4) :
+    let Z := second adj y
+    let R := Z.filter (fun c => 0 < uu adj y c)
+    let N := Z \ R
+    26 + (∑ v ∈ R, (inN adj v ∩ R).card) ≤ ∑ c ∈ Z, dl adj y c ∧
+      8 + (∑ v ∈ R, (inN adj v ∩ R).card) ≤ ∑ v ∈ N, (outN adj v ∩ N).card := by
+  dsimp only
+  let Z := second adj y
+  let R := Z.filter (fun c => 0 < uu adj y c)
+  let N := Z \ R
+  have rsub : R ⊆ Z := filter_subset _ _
+  have part : N ∪ R = Z := sdiff_union_of_subset rsub
+  have dis : Disjoint N R := sdiff_disjoint
+  have split := card_union_of_disjoint dis
+  rw [part, h9] at split
+  change R.card = 4 at four
+  have size : N.card = 5 := by omega
+  have non (v : V) (hv : v ∈ N) : uu adj y v = 0 := by
+    by_contra! pos
+    exact (mem_sdiff.mp hv).2 (mem_filter.mpr ⟨(mem_sdiff.mp hv).1, by omega⟩)
+  have cost (v : V) (hv : v ∈ R) := nine_return_omissions H y h9 v (mem_filter.mp hv).1 (mem_filter.mp hv).2
+  have small := twice_internal_arcs H.noDigon N
+  rw [size] at small
+  have enough := cut_degree_budget dis part (dl adj y) 3 4
+    (fun v hv => nonreturn_price_three H y h9 under v (non v hv)) cost
+  rw [size, four] at enough
+  have many : 20 ≤ ∑ c ∈ Z, dl adj y c := by omega
+  have tight := cut_degree_budget dis part (dl adj y) 4 4
+    (fun v hv => nonreturn_price H y h9 under many v (non v hv)) cost
+  rw [size, four] at tight
+  have upper := nine_omission_bound H y h9
+  change (∑ c ∈ Z, dl adj y c) ≤ 28 at upper
+  change 26 + (∑ v ∈ R, (inN adj v ∩ R).card) ≤ (∑ c ∈ Z, dl adj y c) ∧
+    8 + (∑ v ∈ R, (inN adj v ∩ R).card) ≤ (∑ v ∈ N, (outN adj v ∩ N).card)
   omega
 
 end Nine

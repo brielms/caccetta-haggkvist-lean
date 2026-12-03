@@ -1,0 +1,6 @@
+base=16 minimum=86086656289205312394498965 minimum_slope=-60427700794458129194050542042 exact_degree_interval=16..16 endpoint=24 margin=-477400818715262837988925826049
+search first=16 last=24 ray=False samples=10884
+/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+solver=CLARABEL status=user_limit slack=0.0
+integer square factors=1216

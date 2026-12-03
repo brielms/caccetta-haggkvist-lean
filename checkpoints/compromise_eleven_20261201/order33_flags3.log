@@ -1,0 +1,8 @@
+k=3 rho=1 types=186 eq=147 inequalities=94
+  status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+k=3 rho=2 types=228 eq=174 inequalities=103
+  status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+k=3 rho=3 types=234 eq=177 inequalities=103
+  status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+k=3 rho=4 types=234 eq=177 inequalities=103
+  status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)

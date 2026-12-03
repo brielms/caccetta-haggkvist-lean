@@ -1,0 +1,10 @@
+leanprover/lean4:v4.35.0
+/content/tri13-sq-n39_d13_h14_rpooled.rc:0
+/content/tri13-sq-n39_d13_h15_rpooled.rc:0
+0 /content/tri13-sq-n39_d13_h14_rpooled.log
+0 /content/tri13-sq-n39_d13_h15_rpooled.log
+0 total
+1bc1ccc2d2dda0819866bfdc752eca76e1c39532620f6f7811181ee992d4a47d  checkpoints/compromise_thirteen_20261202/moment/n39_d13_h14_rpooled_checks.lean
+529ead2c1a6d1c73ba8a9c342699f7d9eda5976bf6e2d9ab92d91fd9ab87a4d8  checkpoints/compromise_thirteen_20261202/moment/n39_d13_h14_rpooled_table.lean
+bcb010393b517a3a63f7dc73cac594794cd130787514450702cfa013bccd3692  checkpoints/compromise_thirteen_20261202/moment/n39_d13_h15_rpooled_checks.lean
+0449233d2ece3dd363f5013d9905f3df3d89981109411f7ebd763334be53dae9  checkpoints/compromise_thirteen_20261202/moment/n39_d13_h15_rpooled_table.lean

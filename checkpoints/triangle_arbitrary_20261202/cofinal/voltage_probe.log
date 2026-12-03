@@ -1,0 +1,2 @@
+M=2 covers=512 subdivision_cycle_lengths={4: 504, 6: 8}
+M=3 covers=19683 subdivision_cycle_lengths={4: 17955, 6: 1674, 8: 54}

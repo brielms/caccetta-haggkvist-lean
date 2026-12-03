@@ -1,0 +1,6 @@
+n=51 d=17 h=18 r=1 max_count=4 samples=2668
+/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+solver=CLARABEL status=optimal_inaccurate slack=4.092862400007585e-06
+full dual grid=16384 exact minimum=8680122971816554402717724 scale=100000000000000000000000000000000
+exact certificate samples=2668 squares=551 file=/content/tri17-row-all-4-4-cone.json

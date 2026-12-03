@@ -55,6 +55,8 @@ For a finite loopless digraph on $n \ge 1$ vertices with minimum outdegree at le
 
 ## Coverage map (small degrees)
 
+On the triangle row, every positive order $n\le 3r$ is covered at arbitrary degree when the graph of nonadjacent pairs contains no $K_{3,3}$. [Lean theorem](checkpoints/triangle_arbitrary_20261202/NeutralRectangle.lean) · [Unrestricted triangle work](checkpoints/triangle_arbitrary_20261202/REPORT.md)
+
 ![Who closes each order n, by cutoff q = ⌈n/r⌉ and degree r](docs/coverage-q-r.svg)
 
 Each order is credited to the first matching source among [Caccetta–Häggkvist](https://www.sciencedirect.com/science/article/pii/0095895687900098), Hamidoune, [Hoàng–Reed](https://www.sciencedirect.com/science/article/pii/0012365X87901221), [Shen](https://www.sciencedirect.com/science/article/pii/S0012365X99003234), [Hladký–Král’–Norin](https://arxiv.org/abs/0908.2791), [Josh P. (unpublished)](https://github.com/joshp123/solve-a-maths-problem-dont-care-which-make-no-mistakes/blob/main/paper/manuscript.md), and this repo (`of_covered_cell`, certified by [CoverageMap.lean](docs/CoverageMap.lean); [Interactive map](docs/coverage.html)).

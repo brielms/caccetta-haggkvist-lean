@@ -1,0 +1,5 @@
+CHECK checkpoints.compromise_eighteen_20261202.et_Return20
+PASS checkpoints.compromise_eighteen_20261202.et_Return20
+CHECK checkpoints.compromise_eighteen_20261202.max20.Exclude20
+PASS checkpoints.compromise_eighteen_20261202.max20.Exclude20
+FAILURES []

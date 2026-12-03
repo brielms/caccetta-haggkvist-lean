@@ -1,0 +1,15 @@
+CHECK checkpoints.triangle_arbitrary_20261202.cofinal.LexPower
+PASS checkpoints.triangle_arbitrary_20261202.cofinal.LexPower
+CHECK checkpoints.triangle_arbitrary_20261202.deletion.RootedTriple
+PASS checkpoints.triangle_arbitrary_20261202.deletion.RootedTriple
+CHECK checkpoints.triangle_arbitrary_20261202.deletion.MinimumAnchor
+PASS checkpoints.triangle_arbitrary_20261202.deletion.MinimumAnchor
+CHECK checkpoints.triangle_arbitrary_20261202.deletion.BlockerRepair
+PASS checkpoints.triangle_arbitrary_20261202.deletion.BlockerRepair
+CHECK checkpoints.triangle_arbitrary_20261202.deletion.ParentCycle
+PASS checkpoints.triangle_arbitrary_20261202.deletion.ParentCycle
+CHECK checkpoints.triangle_arbitrary_20261202.deletion.BlockedLayers
+PASS checkpoints.triangle_arbitrary_20261202.deletion.BlockedLayers
+CHECK checkpoints.triangle_arbitrary_20261202.deletion.FourCopies
+PASS checkpoints.triangle_arbitrary_20261202.deletion.FourCopies
+FAILURES []

@@ -1,0 +1,5 @@
+order 4 {'candidates': 1, 'saturated': 1, 'positive_out': 1, 'both_positive': 1}
+order 5 {'candidates': 47, 'saturated': 10}
+order 6 {'candidates': 2825, 'saturated': 79}
+nonuniform compatible 7 (34, 36, 40, 33, 64, 16, 15) ('1', '1', '1', '1', '4', '4', '4')
+order 7 {'candidates': 281264, 'saturated': 753, 'positive_out': 11, 'both_positive': 9, 'nonuniform_common': 5}

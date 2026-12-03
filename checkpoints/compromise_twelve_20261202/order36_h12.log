@@ -1,0 +1,24 @@
+n=36 d=12 h=12 neutral=11 returns=0 k=4 types=953 simple=True status=2 seconds_limit=80
+  exact integer minimum=99913 certificate=/content/tri12-duals/n36_d12_h12_r0.json
+n=36 d=12 h=12 neutral=11 returns=1 k=4 types=2668 simple=True status=2 seconds_limit=80
+  exact integer minimum=99876 certificate=/content/tri12-duals/n36_d12_h12_r1.json
+n=36 d=12 h=12 neutral=11 returns=2 k=4 types=3807 simple=True status=2 seconds_limit=80
+  exact integer minimum=99860 certificate=/content/tri12-duals/n36_d12_h12_r2.json
+n=36 d=12 h=12 neutral=11 returns=3 k=4 types=4122 simple=True status=2 seconds_limit=80
+  exact integer minimum=99839 certificate=/content/tri12-duals/n36_d12_h12_r3.json
+n=36 d=12 h=12 neutral=11 returns=4 k=4 types=4154 simple=True status=2 seconds_limit=80
+  exact integer minimum=99870 certificate=/content/tri12-duals/n36_d12_h12_r4.json
+n=36 d=12 h=12 neutral=11 returns=5 k=4 types=4154 simple=True status=2 seconds_limit=80
+  exact integer minimum=99848 certificate=/content/tri12-duals/n36_d12_h12_r5.json
+n=36 d=12 h=12 neutral=11 returns=6 k=4 types=4154 simple=True status=2 seconds_limit=80
+  exact integer minimum=99792 certificate=/content/tri12-duals/n36_d12_h12_r6.json
+n=36 d=12 h=12 neutral=11 returns=7 k=4 types=4154 simple=True status=2 seconds_limit=80
+  exact integer minimum=99858 certificate=/content/tri12-duals/n36_d12_h12_r7.json
+n=36 d=12 h=12 neutral=11 returns=8 k=4 types=4122 simple=True status=2 seconds_limit=80
+  exact integer minimum=99789 certificate=/content/tri12-duals/n36_d12_h12_r8.json
+n=36 d=12 h=12 neutral=11 returns=9 k=4 types=3872 simple=True status=2 seconds_limit=80
+  exact integer minimum=99886 certificate=/content/tri12-duals/n36_d12_h12_r9.json
+n=36 d=12 h=12 neutral=11 returns=10 k=4 types=3003 simple=True status=2 seconds_limit=80
+  exact integer minimum=99838 certificate=/content/tri12-duals/n36_d12_h12_r10.json
+n=36 d=12 h=12 neutral=11 returns=11 k=4 types=1429 simple=True status=2 seconds_limit=80
+  exact integer minimum=99780 certificate=/content/tri12-duals/n36_d12_h12_r11.json

@@ -1,0 +1,1 @@
+base=(16,17) steps=[(1, 1)] flags=1544 types=1429 method=highs-ipm status=2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
