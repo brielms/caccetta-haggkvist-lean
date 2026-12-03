@@ -16,6 +16,31 @@ def distance(rows, start, targets, allowed):
     raise AssertionError("Expected a reachable target")
 
 
+def check_critical_endpoints(q, r):
+    # At exact order every closed walk of length at most q must make q
+    # maximum jumps. The four marked attachment arcs are all smaller.
+    n = q * r
+    vertices = set(range(n))
+    rows = [{(x + jump) % n for jump in range(1, r + 1)} for x in range(n)]
+    cycle = [0] + [j * r - 1 for j in range(1, q)] + [n - 2]
+    marked = set(cycle)
+    exterior = vertices - marked
+    path = [1 + j * r for j in range(q)]
+    z, y = path[0], path[-1]
+    for x, successor in zip(cycle, cycle[1:] + cycle[:1]):
+        assert rows[x] & marked == {successor}
+    assert set(path) <= exterior
+    assert all(len(row) == r for row in rows)
+    assert distance(rows, z, {y}, exterior) == q - 1
+    assert all(v in rows[u] for u, v in zip(path, path[1:] + path[:1]))
+    parents = {x for x in cycle if z in rows[x]}
+    heads = rows[y] & marked
+    assert parents == heads == {0, n - 2}
+    for u, v in [(i, z) for i in parents] + [(y, j) for j in heads]:
+        assert 0 < (v - u) % n < r
+        assert 1 + distance(rows, v, {u}, vertices) == q + 1
+
+
 def check(q, r):
     # Every positive closed walk in this circulant advances at least n.
     n = q * r + 1
@@ -59,3 +84,7 @@ if __name__ == "__main__":
         for degree in (cutoff + 1, cutoff + 2):
             check(cutoff, degree)
     print("46 sharp circulants checked, including 42 critical-order degree relaxations.")
+    for cutoff in range(3, 25):
+        for degree in (cutoff + 1, cutoff + 3):
+            check_critical_endpoints(cutoff, degree)
+    print("44 exact-order, full-degree controls checked on all four marked arcs.")
