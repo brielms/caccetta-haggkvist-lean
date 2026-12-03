@@ -14,6 +14,7 @@ Also proved unconditionally (all Lean-verified with standard axioms only: `[prop
 - Every putative counterexample on $r=q+1$, $q\ge3$, contains an actual $(q+1)$-cycle with two distinct vertices sending arcs to a common vertex outside the cycle. That vertex sends arcs back to at most two cycle vertices. The same local pattern occurs one vertex above the critical order in the circulant with steps $1,\ldots,r$ on $qr+1$ labels. On the cycle $0,r,\ldots,qr$, the two vertices $qr$ and $0$ reach $1$, whose sole cycle head is $r$. [Labelled receiver theorem](checkpoints/subdiagonal/FanRingOne.lean)
 - At every degree and cutoff $q\ge2$, the minimal-source descent gives an exterior walk of length at most $q$ on each native $(q+1)$-cycle. Two cycle vertices send arcs to its start, and its end sends arcs to two distinct vertices of that same cycle. The start also selects a successor cycle in the same graph. [Bounded excursion](checkpoints/subdiagonal/ExteriorExcursion.lean)
 - For full CH, it suffices to construct the block family in `ch_of_confined_minimal_children` on each surviving minimal child. Such a family has $q+1$ disjoint source blocks and disjoint receiver sets. The existence of this family remains open. [Reduction and precise escape bound](checkpoints/subdiagonal/BlockExits.lean)
+- Exact finite-order flag-algebra bounds cover cutoffs $3 \le q \le 8$. At $q=3$, a directed cycle of length at most three exists whenever $17n \le 50r$. [Triangle bounds](checkpoints/flag_sos_20261202/PublicFlagSOS.lean) · [Distance bounds](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean)
 - **All orders $n$ for degrees $1 \le r \le 9$** ([`degree_one_to_nine`](checkpoints/shen_extension/PublicResults.lean)).
 - **Degree $r = 11$, triangle case ($q = 3$) for orders $23 \le n \le 32$** (`33` remains open; [el_Order.lean](checkpoints/compromise_eleven_20261201/el_Order.lean)).
 - **Full conjecture:** the [capstone](checkpoints/shen_extension/Capstone.lean) replay leaves [16 open Lean contexts](evidence/README.md).
@@ -32,6 +33,23 @@ Also proved unconditionally (all Lean-verified with standard axioms only: `[prop
 | briel (base pair count) | $r \ge 232$ / every $r$ | $n \ge r^2 - r + 1$ / $n \ge r^2 + 31r + 1$ | [`PublicPairCount.lean`](checkpoints/pair_count_20261130/PublicPairCount.lean) |
 | briel (strip extensions) | every $r$ / $r \ge 13$ / $r \ge 6276$ / $r \ge 424\,G^2$ | $n \ge 2r^2 - \{7,8,9,G\}r + 1$ | [`beyond_shen`](checkpoints/shen_extension/PublicResults.lean) |
 | [Shen (2000)](https://www.sciencedirect.com/science/article/pii/S0012365X99003234) | every $r$ | $n \ge 2r^2 - 3r + 1$ | — |
+
+---
+
+## General `(n, r)` exact finite-$n$ flag-algebra bounds ($q = 3..8$)
+
+For a finite loopless digraph on $n \ge 1$ vertices with minimum outdegree at least $r$, each displayed inequality guarantees a directed cycle of length at most $q$.
+
+| Cutoff $q$ | Exact finite-$n$ inequality | $\alpha = p/q$ | Maximum $n/r$ (approx.) | Method | Lean theorem |
+|---|---|---|---|---|---|
+| **$q = 3$** | **$17\,n \le 50\,r$** | **$0.3400$** | **$2.9412$** | $N = 6$ Flag SOS ($t = 0, 2, 4$, rank 144) | [`ch_triangle_17_50`](checkpoints/flag_sos_20261202/PublicFlagSOS.lean) |
+| $q = 3$ | $171\,n \le 500\,r$ | $0.3420$ | $2.9240$ | $N = 6$ Flag SOS ($t = 2$, rank 51) | [`ch_triangle_171_500`](checkpoints/flag_sos_20261202/PublicFlagSOS.lean) |
+| $q = 3$ | $1721\,n \le 5000\,r$ | $0.3442$ | $2.9053$ | $N = 5$ Flag SOS (rank 27) | [`ch_triangle_1721_5000`](checkpoints/flag_sos_20261202/PublicFlagSOS.lean) |
+| **$q = 4$** | **$269\,n \le 1000\,r$** | **$0.2690$** | **$3.7175$** | Zero-blowup $N = 3$ layered-ball distance flag LP | [`ch_q4_269_1000`](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean) |
+| **$q = 5$** | **$217\,n \le 1000\,r$** | **$0.2170$** | **$4.6083$** | Zero-blowup $N = 3$ layered-ball distance flag LP | [`ch_q5_217_1000`](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean) |
+| **$q = 6$** | **$23\,n \le 125\,r$** | **$0.1840 < 1/5$** | **$5.4348$** | Zero-blowup $N = 3$ layered-ball distance flag LP | [`ch_q6_23_125`](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean) |
+| **$q = 7$** | **$161\,n \le 1000\,r$** | **$0.1610 < 1/6$** | **$6.2112$** | Zero-blowup $N = 3$ layered-ball distance flag LP | [`ch_q7_161_1000`](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean) |
+| **$q = 8$** | **$29\,n \le 200\,r$** | **$0.1450$** | **$6.8966$** | Zero-blowup $N = 3$ layered-ball distance flag LP | [`ch_q8_29_200`](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean) |
 
 ---
 
@@ -121,6 +139,8 @@ Every theorem in the first two tables is in [PublicResults.lean](checkpoints/she
 lake exe cache get
 bash checkpoints/shen_extension/check_capstone.sh --build-only
 lake env lean checkpoints/above_diagonal/AboveDiagonalAll.lean
+lake env lean checkpoints/flag_sos_20261202/PublicFlagSOS.lean
+lake env lean checkpoints/flag_sos_20261202/PublicDistFlagN3.lean
 lake env lean checkpoints/shen_extension/PublicResults.lean
 lake env lean checkpoints/kernel_20261201/PublicPairBoost.lean
 lake env lean checkpoints/kernel_20261201/PublicGradedKernel.lean
