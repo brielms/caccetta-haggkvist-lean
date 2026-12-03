@@ -875,6 +875,7 @@ flag_sos_files=(
   checkpoints/flag_sos_20261202/DistFlagN3_q5.lean
   checkpoints/flag_sos_20261202/DistFlagN3_q6.lean
   checkpoints/flag_sos_20261202/DistFlagN3_q7.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q8.lean
   checkpoints/flag_sos_20261202/PublicDistFlagN3.lean
 )
 for src in "${flag_sos_files[@]}"; do
