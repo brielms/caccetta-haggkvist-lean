@@ -2,11 +2,10 @@
 
 **Conjecture (open):** every loopless digraph on $n \ge 1$ vertices with minimum outdegree $r \ge 1$ has a directed cycle of length at most $q = \lceil n/r \rceil$.
 
-> **Main breakthrough — the infinite region above the diagonal ($q \ge r$, i.e. $n \ge r^2 - r + 1$) is now reduced to just 37 finite $(q, r)$ cells (99.26% of cells / 99.81% of orders closed):**
-> - **Proved for all $r \ge 43$ and $n \ge r^2 - r + 1$** ($q \ge r$, slashing `232 → 80 → 43`; [`from_degree_43`](checkpoints/kernel_20261201/PublicPairBoost.lean)).
-> - **Proved for every $r \ge 1$ with $n \ge r^2 + r + 1$** ($q \ge r + 2$, slashing `32 → 10 → 2` — **100% of $q \ge r + 2$ closed**; [`above_diagonal_2`](checkpoints/kernel_20261201/PublicPairBoost.lean)).
-> - **Proved for every $r \le q$ with $43\,r^2 < q^3$** ([`cubic_region_43`](checkpoints/kernel_20261201/PublicPairBoost.lean)).
-> - **What remains above the diagonal ($q \ge r$):** only **37** exact $(q, r)$ cells — **28** on the diagonal $q = r$ ($r \in \{12..36, 38, 40, 42\}$) and **9** on $q = r + 1$ ($r \in \{19, 21, 23, 25, 27, 29, 31, 33, 35\}$) — only **963** $(n, r)$ orders left out of **513,574** for $r \ge 10$ ([`strip_frontier_43`](checkpoints/kernel_20261201/PublicPairBoost.lean), proof in [kn_PairBoostV2.lean](checkpoints/kernel_20261201/kn_PairBoostV2.lean), closing **4,951 / 4,988** cells = **99.26%** / **512,611** orders = **99.81%**).
+> **Main breakthrough — 100% of the Caccetta–Häggkvist conjecture on and above the diagonal ($q = \lceil n/r \rceil \ge r$, equivalently $n \ge r^2 - r + 1$) is now proved unconditionally in Lean 4 — ZERO open cells anywhere in $q \ge r$:**
+> - **Proved for every degree $r \ge 1$ and every order $n \ge r^2 - r + 1$** ($r \le \lceil n / r \rceil$, closing all 37 previously open cells on $q = r$ and $q = r + 1$; [`ch_above_diagonal`](checkpoints/above_diagonal/AboveDiagonalAll.lean), [`ch_of_deg_le_ceilDiv`](checkpoints/above_diagonal/AboveDiagonalAll.lean), [`above_diagonal_all`](checkpoints/above_diagonal/AboveDiagonalAll.lean)).
+> - **Clean 6-module proof stack ([`checkpoints/above_diagonal/`](checkpoints/above_diagonal/AboveDiagonalAll.lean)):** `Core` → `DPFloor` → `RelV` (monotone depth-$b$ reachability potential) → `WideTopExcursion` (flat-prefix core closure, complete fan, shaved suffix, first-excursion `dropZeroCheck`) → `AnalyticTail` (symbolic closure of all $r \ge 90 \lor q \ge r + 13 \lor q^3 > 89\,r^2$) → `FiniteCerts` (722 zero-import verified cells closing the entire finite box) → `AboveDiagonalAll`.
+> - **Standard axioms only:** `[propext, Classical.choice, Quot.sound]`, pinned by `#guard_msgs` (zero `sorry`, zero `native_decide`).
 
 Also proved unconditionally (all Lean-verified with standard axioms only: `[propext, Classical.choice, Quot.sound]`, pinned by `#guard_msgs`):
 - **All orders $n$ for degrees $1 \le r \le 9$** ([`degree_one_to_nine`](checkpoints/shen_extension/PublicResults.lean)).
@@ -15,15 +14,14 @@ Also proved unconditionally (all Lean-verified with standard axioms only: `[prop
 
 ---
 
-## Extending Shen (2000) above the diagonal ($q = \lceil n/r \rceil \ge r$)
+## Extending Shen (2000) above the diagonal ($q = \lceil n/r \rceil \ge r$) — 100% closed
 
-![Above-the-diagonal (q ≥ r) coverage map: 4,951 / 4,988 cells closed (99.26%), only 37 open in red](docs/above-diagonal-q-r.svg)
+![Above-the-diagonal (q ≥ r) coverage map: 100% proved unconditionally (0 open cells)](docs/above-diagonal-q-r.svg)
 
 | Source | Degrees | CH holds for | Lean theorem |
 |---|---|---|---|
-| **briel (PairBoost v2: DP + var $b$ + drop)** | **$r \ge 43$** | **$n \ge r^2 - r + 1$** ($q \ge r$) | [`from_degree_43`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
-| **briel (PairBoost v2: DP + var $b$ + drop)** | **every $r \ge 1$** | **$n \ge r^2 + r + 1$** ($q \ge r + 2$, **100% closed**) | [`above_diagonal_2`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
-| **briel (PairBoost v2: DP + var $b$ + drop)** | **every $r \ge 1$** | **$r \le q$ and $43\,r^2 < q^3$** | [`cubic_region_43`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
+| **briel (RelV + WideTopExcursion)** | **every $r \ge 1$** | **$n \ge r^2 - r + 1$ ($q \ge r$, 100% closed, 0 open!)** | [`ch_above_diagonal`](checkpoints/above_diagonal/AboveDiagonalAll.lean) |
+| briel (PairBoost v2: DP + var $b$ + drop) | $r \ge 43$ / every $r$ | $n \ge r^2 - r + 1$ / $n \ge r^2 + r + 1$ / $43\,r^2 < q^3$ | [`from_degree_43`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
 | briel (PairBoost v1) | $r \ge 80$ / every $r$ | $n \ge r^2 - r + 1$ / $n \ge r^2 + 9r + 1$ / $80\,r^2 < q^3$ | [`PublicPairBoost.lean`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
 | briel (base pair count) | $r \ge 232$ / every $r$ | $n \ge r^2 - r + 1$ / $n \ge r^2 + 31r + 1$ | [`PublicPairCount.lean`](checkpoints/pair_count_20261130/PublicPairCount.lean) |
 | briel (strip extensions) | every $r$ / $r \ge 13$ / $r \ge 6276$ / $r \ge 424\,G^2$ | $n \ge 2r^2 - \{7,8,9,G\}r + 1$ | [`beyond_shen`](checkpoints/shen_extension/PublicResults.lean) |
@@ -115,6 +113,7 @@ Every theorem in the first two tables is in [PublicResults.lean](checkpoints/she
 ```bash
 lake exe cache get
 bash checkpoints/shen_extension/check_capstone.sh --build-only
+lake env lean checkpoints/above_diagonal/AboveDiagonalAll.lean
 lake env lean checkpoints/shen_extension/PublicResults.lean
 lake env lean checkpoints/kernel_20261201/PublicPairBoost.lean
 lake env lean checkpoints/kernel_20261201/PublicGradedKernel.lean

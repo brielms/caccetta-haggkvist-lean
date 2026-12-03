@@ -808,6 +808,36 @@ for src in \
   compile "$src"
 done
 
+# Complete above-the-diagonal Caccetta-Haggkvist theorem (all q >= r, zero open cells).
+lake build LeanCH.BR.BRq2 LeanCH.BR.BRq3Base
+for src in \
+  checkpoints/above_diagonal/Core.lean \
+  checkpoints/above_diagonal/DPFloor.lean \
+  checkpoints/above_diagonal/RelV.lean \
+  checkpoints/above_diagonal/WideTopExcursion.lean \
+  checkpoints/above_diagonal/AnalyticTail.lean \
+  checkpoints/above_diagonal/CertsDefs.lean; do
+  compile "$src"
+done
+above_diag_shards=(
+  checkpoints/above_diagonal/certs/Shard01.lean
+  checkpoints/above_diagonal/certs/Shard02.lean
+  checkpoints/above_diagonal/certs/Shard03.lean
+  checkpoints/above_diagonal/certs/Shard04.lean
+  checkpoints/above_diagonal/certs/Shard05.lean
+  checkpoints/above_diagonal/certs/Shard06.lean
+  checkpoints/above_diagonal/certs/Shard07.lean
+  checkpoints/above_diagonal/certs/Shard08.lean
+)
+for src in "${above_diag_shards[@]}"; do
+  compile "$src"
+done
+for src in \
+  checkpoints/above_diagonal/FiniteCerts.lean \
+  checkpoints/above_diagonal/AboveDiagonalAll.lean; do
+  compile "$src"
+done
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 
