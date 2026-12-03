@@ -109,6 +109,7 @@ Every theorem in the first two tables is in [PublicResults.lean](checkpoints/she
 - Signed layer-payment arithmetic obstruction and recovery condition: [LayerPaymentAssembly.lean](checkpoints/shen_extension/LayerPaymentAssembly.lean).
 - Counterexample to the joint in-degree and second out-neighbourhood bound (GD): [docs/gd-counterexample.md](docs/gd-counterexample.md).
 - Plan A strip-kernel research log (graded ball laws, Colab discovery labs, core-surplus pair boost): [checkpoints/kernel_20261201/kn_REPORT.md](checkpoints/kernel_20261201/kn_REPORT.md).
+- [Euclidean tensor pricing for the triangle case](docs/tensor_spectrum_feasibility.md). The Lean comparison recovers a classical neighborhood bound and computes the alternating-cut rank of a four-site walk when adjacency is invertible.
 
 </details>
 

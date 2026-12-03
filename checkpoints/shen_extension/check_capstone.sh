@@ -404,6 +404,9 @@ compile "checkpoints/graph_classes_20261130/ClusterNonModularity.lean"
 compile "checkpoints/graph_classes_20261130/FlatDefectCollapse.lean"
 compile "checkpoints/graph_classes_20261130/EntryAndSlackDefect.lean"
 
+compile "checkpoints/tensor_pricing/NeighbourBudget.lean"
+compile "checkpoints/tensor_pricing/SpectralPrice.lean"
+
 # Layer-profile laws for near-flat BFS profiles and the climb registry built on them,
 # in import order, then the public statement.
 ext_files=(
