@@ -397,6 +397,12 @@ mkdir -p .lake/build/lib/lean/checkpoints/graph_classes_20261130
 compile "checkpoints/graph_classes_20261130/NoOutFork.lean"
 compile "checkpoints/graph_classes_20261130/DominanceCycle.lean"
 compile "checkpoints/graph_classes_20261130/CommonExitMargin.lean"
+compile "checkpoints/graph_classes_20261130/OutForkDefect.lean"
+compile "checkpoints/graph_classes_20261130/TerminalClusterDefect.lean"
+compile "checkpoints/graph_classes_20261130/RecursiveClusterTower.lean"
+compile "checkpoints/graph_classes_20261130/ClusterNonModularity.lean"
+compile "checkpoints/graph_classes_20261130/FlatDefectCollapse.lean"
+compile "checkpoints/graph_classes_20261130/EntryAndSlackDefect.lean"
 
 # Layer-profile laws for near-flat BFS profiles and the climb registry built on them,
 # in import order, then the public statement.
