@@ -4,6 +4,24 @@ Append-only log (newest first). Every claim is labelled **proved in Lean**, **pr
 
 ---
 
+## 2026-12-02 (Entry 12) — PairBoost V2 Verified 100% GREEN on CI: `r ≥ 43`, `q ≥ r + 2` (100% Closed), `43·r² < q³`, Only 37 Open Cells Left Above the Diagonal (`99.26%` Cells / `99.81%` Orders Closed)
+
+- **Files:** `checkpoints/kernel_20261201/kn_PairBoostV2.lean`, `checkpoints/kernel_20261201/kn_PairBoostV2Certs.lean`, `checkpoints/kernel_20261201/v2certs/{Defs,Exc01..04,Direct01..29}.lean`, `checkpoints/kernel_20261201/PublicPairBoost.lean`, `checkpoints/kernel_20261201/kn_PairBoost.lean`, `docs/above_diagonal_qr.py`, `docs/above-diagonal-q-r.svg`, `README.md`, `checkpoints/shen_extension/check_capstone.sh`
+- **CI Verification:** **100% GREEN** on GitHub Actions run [46998079517](https://github.com/brielms/caccetta-haggkvist-lean/actions/runs/46998079517) (`verify/strip-boost-v2` commit `0f0fe1c`: `build` passed in `510s` = `8m 30s`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`, all `13` `#guard_msgs`-guarded theorems in `PublicPairBoost.lean` strictly `[propext, Classical.choice, Quot.sound]`).
+- **Four Structural Upgrades (`kn_PairBoostV2.lean`, 3,406 lines, proved in Lean):**
+  1. **Multi-step DP puncture floor (`dpStep` / `dpIter` / `dpMonotone`):** Replaces the single-radius `tcap` clamp inside the `d`-deficiency completion `(F, U_comp)` with a step-by-step lower bound combining `puncture_deficit`, full-puncture `deficiency_bound_of_size` at `m = d`, and `mixed_failure_cost` at the transition shell `j = t`.
+  2. **Variable in-ball radius `b ≤ k` (`RelB`):** Replaces fixed walk-length cutoff `k` with any `1 ≤ b ≤ k`, enlarging the disjoint out-ball radius from `q - k` to `q - b` while keeping `|outR_b(y)| ≥ r * b` on `j ≤ k - b` (gaining `+n` on `L_1` at `b = k - 1` when `N > r`).
+  3. **Pointwise `max_d` envelope + `clamp_top` (`ell_b(k) = 0`) + odd-`q` allowance:** Feeds `Δ*(t) = max_{d ∈ ds} (dpMonotone - bill(d))` directly into `ExtInboxDegreeAssembly.ch_of_successors`.
+  4. **Zero-DP `b = 0` drop exclusion (`checkDropZeroN`, closing all 16 remaining excursion cells):** All 29 excursion tuples across all 16 cells satisfy `x = 0` (`N = r + e`) and `k = q - q / 2 - 2`, where `one_positive_no_dip` + `one_top` + `two_excess_fans` force an interior peak `X_i ≥ 2` and a last positive drop `jMax = m' + 1 < k` with `A = X_{m'+1} ≥ 1, X_{m'+2} = 0`, closed completely by `order_at_v2` + `checkFastEDrop` + `checkPairLazyN` without any DP table.
+- **Zero-Import Sharded Kernel Architecture (`v2certs/`):** Pure-`Nat` strict-forcing (`forceNat`/`forceList`/`forceTbl`, `Nat.ble`/`Nat.blt`), `dc + dm` 2-call fast-path interval screening, and single-`e` filtering sharded into `33` zero-Mathlib-import files (`Exc01..04` + `Direct01..29`, compiled 2-way in parallel in `check_capstone.sh`), keeping peak RSS at `~1.8–3.6 GB` per shard (freed between processes) and total CI wall time at `8m 30s`.
+- **Public CH Theorems Exported & Axiom-Guarded (`PublicPairBoost.lean`, proved in Lean):**
+  1. **`from_degree_43`**: CH holds for every `r ≥ 43` and `n ≥ r² - r + 1` (`q ≥ r`) — slashing `232 → 80 → 43`.
+  2. **`above_diagonal_2`**: CH holds for every `r ≥ 1` and `n ≥ r² + r + 1` (`q ≥ r + 2`) — slashing `32 → 10 → 2` (**100% of `q ≥ r + 2` closed for ALL `r ≥ 1`!**).
+  3. **`cubic_region_43`**: CH holds for every `r ≤ q` with `43 * r² < q³` — slashing `231 → 80 → 43`.
+  4. **`strip_frontier_43` & `strip_frontier_43_finite`**: Across ALL `r ≥ 1, q ≥ r`, only **37** exact `(q, r)` cells remain open (`28` on `q = r` with `r ∈ {12..36, 38, 40, 42}` and `9` on `q = r + 1` with `r ∈ {19, 21, ..., 35}`), inside `Set.Iio 43 ×ˢ Set.Iio 43` — closing **`4,951 / 4,988` cells (`99.26%`)** and **`512,611 / 513,574` orders (`99.81%`, only `963` orders left)** for `r ≥ 10`!
+
+---
+
 ## 2026-12-02 (Entry 11) — Core-Surplus Boosted Pair-Count Frontier Verified 100% GREEN on CI: `r ≥ 80`, `q ≥ r + 10`, `80·r² < q³` (Closing 4,450 / 4,988 Open Strip Cells = 89.2% / 492,696 Orders)
 
 - **Files:** `checkpoints/kernel_20261201/kn_PairBoost.lean`, `checkpoints/kernel_20261201/PublicPairBoost.lean`, `docs/above_diagonal_qr.py`, `docs/above-diagonal-q-r.svg`, `README.md`, `checkpoints/shen_extension/check_capstone.sh`
