@@ -1,0 +1,39 @@
+{
+  "counts": {
+    "with_sink": 2081,
+    "terminal_four_cycle": 519,
+    "distinct_matching": 2600,
+    "one_missing": 2200,
+    "completion_plus_endpoints_fails_Sullivan": 58
+  },
+  "example": {
+    "rows": [
+      60,
+      73,
+      104,
+      80,
+      6,
+      26,
+      49
+    ],
+    "hole": [
+      1,
+      2
+    ],
+    "separator": [
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "slacks": [
+      "-1/27",
+      "-1/27",
+      "-1/3",
+      "-1/3"
+    ]
+  }
+}

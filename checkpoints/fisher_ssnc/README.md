@@ -2,6 +2,8 @@
 
 On 2,821 benchmark entries, the exact optimal Seymour and Sullivan margins were all nonnegative. In 493 entries, every losing strategy of Fisher's game failed at least one Seymour column. The directed six-cycle with the extra arc from 5 to 2 already exhibits this incompatibility. The general weighted conjectures remain open.
 
+The follow-up establishes substitution closure and several non-tournament classes, gives a smallest obstruction for the two-hop skew family, and audits saturated one-hop equilibria. [Follow-up results and theorem names](Followup.md)
+
 ## A single missing edge
 
 Take the cyclic tournament on vertices 0 through 4 with steps 1 and 2 modulo 5. Each deletion below starts from that same tournament. The numerator vectors are in vertex order. The last column gives the exact minimum L¹ distance from the displayed Fisher strategy to the entire Seymour optimal face.

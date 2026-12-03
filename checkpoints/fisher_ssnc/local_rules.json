@@ -1,0 +1,40 @@
+{
+  "counts": {
+    "one_missing": 3600,
+    "no_safe_Sullivan": 602,
+    "neither_completion_S": 0,
+    "neither_completion_L": 387,
+    "no_original_equilibrium_S": 109,
+    "no_original_equilibrium_L": 75,
+    "forkfree": 2200,
+    "no_forkfree_equilibrium_S": 0,
+    "no_forkfree_equilibrium_L": 0,
+    "local_sink_orbit": 774
+  },
+  "examples": {
+    "S": {
+      "rows": [
+        110,
+        8,
+        16,
+        36,
+        107,
+        70,
+        14
+      ],
+      "t": "-1/28"
+    },
+    "L": {
+      "rows": [
+        110,
+        8,
+        16,
+        36,
+        107,
+        70,
+        14
+      ],
+      "t": "-2/89"
+    }
+  }
+}

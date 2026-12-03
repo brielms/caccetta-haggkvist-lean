@@ -26,12 +26,12 @@ def Second (A : V → V → Prop) (u z : V) : Prop :=
 def Missing (A : V → V → Prop) (u v : V) : Prop :=
   u ≠ v ∧ ¬ A u v ∧ ¬ A v u
 
-private def bit (P : Prop) : ℝ := if P then 1 else 0
+def bit (P : Prop) : ℝ := if P then 1 else 0
 
 /-- The weight of vertices satisfying a predicate. -/
 def weight (p : V → ℝ) (P : V → Prop) : ℝ := ∑ v, p v * bit (P v)
 
-private def skew (A : V → V → Prop) (u v : V) : ℝ :=
+def skew (A : V → V → Prop) (u v : V) : ℝ :=
   bit (A u v) - bit (A v u)
 
 /-- With rows pointing out, Fisher's losing density has at least as much mass
@@ -40,7 +40,7 @@ def Losing (A : V → V → Prop) (p : V → ℝ) : Prop :=
   ∀ v, weight p (fun u => A u v) ≤ weight p (A v)
 
 omit [Fintype V] in
-private theorem self_skew (A : V → V → Prop) (p : V → ℝ) (U : Finset V) :
+theorem self_skew (A : V → V → Prop) (p : V → ℝ) (U : Finset V) :
     (∑ u ∈ U, p u * (∑ v ∈ U, p v * skew A u v)) = 0 := by
   have h : (∑ u ∈ U, ∑ v ∈ U, p u * (p v * skew A u v)) =
       -(∑ u ∈ U, ∑ v ∈ U, p u * (p v * skew A u v)) := by
@@ -211,7 +211,7 @@ theorem pointwise_iff_dual [Nonempty V] (M : V → V → ℝ) :
     rw [← payoff_transpose] at hnon
     exact (not_lt_of_ge hnon) (by simpa only [sum_const_zero, payoff] using hneg)
 
-private theorem col_entry (A : V → V → Prop) (c : ℝ) (p : V → ℝ) (z : V) :
+theorem col_entry (A : V → V → Prop) (c : ℝ) (p : V → ℝ) (z : V) :
     col (payoffEntry A c) p z = weight p (fun u => Second A u z) -
       weight p (fun u => A u z) + c * (weight p (A z) - weight p (fun u => A u z)) := by
   calc
@@ -223,7 +223,7 @@ private theorem col_entry (A : V → V → Prop) (c : ℝ) (p : V → ℝ) (z : 
       ring
     _ = _ := by simp only [weight, sum_add_distrib, ← mul_sum, sum_sub_distrib]
 
-private theorem row_entry (A : V → V → Prop) (c : ℝ) (w : V → ℝ) (v : V) :
+theorem row_entry (A : V → V → Prop) (c : ℝ) (w : V → ℝ) (v : V) :
     row (payoffEntry A c) w v = weight w (Second A v) - weight w (A v) +
       c * (weight w (fun z => A z v) - weight w (A v)) := by
   calc

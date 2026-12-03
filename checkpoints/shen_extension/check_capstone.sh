@@ -843,9 +843,10 @@ for module in RowPacking Order Winding CapstoneEntry; do
   compile "checkpoints/subdiagonal/$module.lean"
 done
 
-# Fisher tournament theorem, missing-pair bound and q-free Sullivan bridge.
-compile "checkpoints/fisher_ssnc/Fisher.lean"
-compile "checkpoints/fisher_ssnc/SullivanBridge.lean"
+# Weighted second neighborhoods. Later modules use the earlier Fisher lifts.
+for module in Fisher SullivanBridge Substitution Saturation SafeCompletion LocalHeads Circle NearMatching; do
+  compile "checkpoints/fisher_ssnc/$module.lean"
+done
 
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
