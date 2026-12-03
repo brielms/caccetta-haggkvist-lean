@@ -84,12 +84,12 @@ def experiment(r, d, layered=False):
         print(f'  {mode} stationary={stationary} cannot_reach_paid_side={trapped}', flush=True)
 
 
-def across_budgets(rows):
+def across_budgets(rows, *, transfers=None, allow_squares=True, monotone_squares=False):
     n = len(rows)
     r = rows[0].bit_count()
     all_rows = (1 << n)-1
     squares = []
-    for four in combinations(range(n), 4):
+    for four in (combinations(range(n), 4) if allow_squares else ()):
         group = sum(1 << x for x in four)
         if all(rows[x] & group for x in four):
             squares.append(group)
@@ -104,6 +104,7 @@ def across_budgets(rows):
     reverse = defaultdict(list)
     exits = set()
     square_moves = 0
+    triple_moves = 0
     for t,(d,wa,wb) in states.items():
         u = all_rows ^ t
         if not wa or not wb:
@@ -129,8 +130,36 @@ def across_budgets(rows):
                     forbidden |= rows[y]
                 for x in labels(weak & ~forbidden):
                     dest = t ^ group ^ (1 << x)
+                    _, va, vb = states[dest]
+                    if monotone_squares and (va|vb).bit_count() > (wa|wb).bit_count():
+                        continue
                     reverse[dest].append(t)
                     square_moves += 1
+        if transfers:
+            for source, quota in [(t, d), (u, r-d)]:
+                if quota <= 1:
+                    continue
+                candidates = list(labels(source))
+                if transfers in ('low', 'low-nondecreasing'):
+                    candidates = [x for x in candidates if (rows[x] & source).bit_count() <= quota]
+                for vertices in combinations(candidates, 3):
+                    triple = sum(1 << x for x in vertices)
+                    remaining = source
+                    pending = triple
+                    while pending:
+                        eligible = sum(1 << x for x in labels(pending)
+                                       if (rows[x] & remaining).bit_count() < quota)
+                        if not eligible:
+                            break
+                        pending ^= eligible
+                        remaining ^= eligible
+                    if not pending:
+                        dest = t ^ triple
+                        _, va, vb = states[dest]
+                        if transfers == 'low-nondecreasing' and (va|vb).bit_count() > (wa|wb).bit_count():
+                            continue
+                        reverse[dest].append(t)
+                        triple_moves += 1
     queue = deque(exits)
     reachable = set(exits)
     while queue:
@@ -139,7 +168,7 @@ def across_budgets(rows):
                 reachable.add(prev)
                 queue.append(prev)
     print(f'pooled budgets, n={n}, partitions={len(states)}, paid={len(exits)}, '
-          f'square_moves={square_moves}, trapped={len(states)-len(reachable)}',flush=True)
+          f'square_moves={square_moves}, triple_moves={triple_moves}, trapped={len(states)-len(reachable)}',flush=True)
     if len(states)>len(reachable):
         stuck = set(states)-reachable
         t = min(stuck)
@@ -249,3 +278,12 @@ if __name__ == '__main__':
     across_budgets(ring)
     print('four-layer',flush=True)
     across_budgets(layers)
+    for rule in ('all', 'low', 'low-nondecreasing'):
+        print(f'four-layer with {rule} three-vertex transfers', flush=True)
+        across_budgets(layers, transfers=rule)
+    print('four-layer, nondecreasing swaps and low triples only', flush=True)
+    across_budgets(layers, transfers='low-nondecreasing', allow_squares=False)
+    print('four-layer, swaps and low triples allowing score loss on triples', flush=True)
+    across_budgets(layers, transfers='low', allow_squares=False)
+    print('four-layer, all three move types with nondecreasing score', flush=True)
+    across_budgets(layers, transfers='low-nondecreasing', monotone_squares=True)
