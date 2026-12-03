@@ -839,8 +839,63 @@ for src in \
   compile "$src"
 done
 
-for module in RowPacking Order Winding CapstoneEntry; do
+for module in RowPacking Order Winding CapstoneEntry BlockExits FanRing FanRingOne TightTen; do
   compile "checkpoints/subdiagonal/$module.lean"
+done
+
+# Count opposite two-step paths and exclude graphs with no neutral K3,3.
+compile "checkpoints/compromise_generic_20261201/cg_NeighbourhoodBudget.lean"
+compile "checkpoints/compromise_generic_20261201/cg_MaxRoot.lean"
+compile "checkpoints/compromise_eleven_20261201/el_FlagWeights.lean"
+compile "checkpoints/compromise_eleven_20261201/el_FlagLocal.lean"
+compile "checkpoints/compromise_generic_20261201/cg_FourChecks.lean"
+compile "checkpoints/compromise_generic_20261201/cg_BudgetTable.lean"
+compile "checkpoints/compromise_generic_20261201/cg_RootColours.lean"
+compile "checkpoints/compromise_generic_20261201/cg_RowReplacement.lean"
+compile "checkpoints/triangle_arbitrary_20261202/extremal/OppositePaths.lean"
+compile "checkpoints/triangle_arbitrary_20261202/NeutralRectangle.lean"
+
+# Finite flag bounds and their lexicographic strengthening.
+lake build LeanCH.BR.CH.Conjecture
+flag_sos_files=(
+  checkpoints/flag_sos_20261202/FlagSOSBase.lean
+  checkpoints/flag_sos_20261202/TriangleAmplification.lean
+  checkpoints/flag_sos_20261202/CanonBase.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon5.lean
+  checkpoints/flag_sos_20261202/FlagSOSN5.lean
+  checkpoints/flag_sos_20261202/Canon6Base.lean
+  checkpoints/flag_sos_20261202/Canon6Data.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6_0.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6_1.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6_2.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6_3.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Base.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Data.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Eval_0.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Eval_1.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Eval_2.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Eval_3.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4Base.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T0Base.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Data.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_0.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_1.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_2.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_3.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean
+  checkpoints/flag_sos_20261202/PublicFlagSOS.lean
+  checkpoints/flag_sos_20261202/DistFlagN3Base.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q4.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q5.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q6.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q7.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q8.lean
+  checkpoints/flag_sos_20261202/PublicDistFlagN3.lean
+)
+for src in "${flag_sos_files[@]}"; do
+  compile "$src"
 done
 
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
