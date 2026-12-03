@@ -839,7 +839,7 @@ for src in \
   compile "$src"
 done
 
-for module in RowPacking Order Winding CapstoneEntry; do
+for module in RowPacking Order Winding CapstoneEntry BlockExits FanRing FanRingOne TightTen; do
   compile "checkpoints/subdiagonal/$module.lean"
 done
 
