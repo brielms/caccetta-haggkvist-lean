@@ -1,5 +1,6 @@
-import checkpoints.subdiagonal.ExteriorExcursion
+import checkpoints.shen_extension.TightCycleSuccessor
 import LeanCH.BR.BRSubstitutionWalk
+import LeanCH.BR.BRClosedNeighborhoodRepair
 
 namespace LeanCH.BR.FanRing.EndpointChoiceControl
 open Finset BRq2 BRq3 ShenCycleSuccessor
@@ -73,5 +74,119 @@ theorem critical_four_choices :
 /-- info: 'LeanCH.BR.FanRing.EndpointChoiceControl.critical_four_choices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms critical_four_choices
+
+namespace MinimumTriple
+
+def first : Finset ℕ := {0,4,8,14}
+def second : Finset ℕ := {0,5,11,16}
+def replacement : Finset ℕ := {0,3,8,14}
+private def marked := insert 3 (first ∪ second)
+
+private instance (G : CH.Digraph) (V C : Finset ℕ) : Decidable (Cycle G V 3 C) :=
+  decidable_of_iff (C ⊆ V ∧ C.card = 4 ∧ (∀ x ∈ C, (outN G C x).card = 1) ∧
+    ∀ x ∈ C, (ShenKernelHead.parents G C x).card = 1)
+    ⟨fun h => ⟨h.1,h.2.1,h.2.2.1,h.2.2.2⟩,fun c => ⟨c.sub,c.size,c.heads,c.incoming⟩⟩
+
+/-- Exact incidences of the proposed move. The unaltered second cycle also
+supplies the exterior branch 0→5→11→16→0 relative to the first cycle. -/
+def Witness (G : CH.Digraph) (V : Finset ℕ) : Prop :=
+  Cycle G V 3 first ∧ Cycle G V 3 second ∧ first ∩ second = {0} ∧
+  G 0 5 = true ∧ G 5 11 = true ∧ G 11 16 = true ∧ G 16 0 = true ∧
+  3 ∈ V \ (first ∪ second) ∧ G 0 3 = true ∧
+  outN G ((first ∪ second) \ {0}) 3 = {4,5,8} ∧
+  Cycle G V 3 replacement ∧ replacement ∩ second = {0} ∧
+  3 ∈ replacement ∧ 4 ∈ V \ (replacement ∪ second) ∧ G 0 4 = true ∧
+  outN G ((replacement ∪ second) \ {0}) 4 = {5,8} ∧
+  (outN G (V \ ((first ∪ second) \ {0})) 3).card = 3
+
+/-- Both walks use the fixed original labels required by the single-anchor branch. -/
+theorem in_minimization {G V} (data : Witness G V) :
+    (∃ z ∈ V \ first, ∃ p ∈ V \ first, G 0 z = true ∧ G p 0 = true ∧
+      Walk G (V \ first) z p (3-1) ∧ z ∈ second ∧ p ∈ second) ∧
+    Walk G (V \ (first ∪ second)) 0 3 1 ∧ 3 ≤ (outN G ((first ∪ second) \ {0}) 3).card := by
+  obtain ⟨_,B,_,start,e₁,e₂,finish,yv,arc,targets,_⟩ := data
+  have outside (x : ℕ) (hx : x ∈ second) (off : x ∉ first) : x ∈ V \ first :=
+    mem_sdiff.mpr ⟨B.sub hx,off⟩
+  have path : Walk G (V \ (first ∪ second)) 0 3 1 := .step yv arc (.refl _)
+  refine ⟨⟨5,outside 5 (by decide) (by decide),
+    16,outside 16 (by decide) (by decide),start,finish,?_,by decide,by decide⟩,path,?_⟩
+  · exact .step (outside 11 (by decide) (by decide)) e₁
+      (.step (outside 16 (by decide) (by decide)) e₂ (.refl _))
+  · rw [targets]
+    decide
+
+/-- The lower bound ranges over all anchors, pairs and endpoints. Even
+allowing arbitrary cycle sets cannot produce a zero-length replacement. -/
+theorem no_shorter {G : CH.Digraph} {V A B : Finset ℕ} {a y h : ℕ}
+    (single : A ∩ B = {a}) (ext : y ∈ V \ (A ∪ B))
+    (path : Walk G (V \ (A ∪ B)) a y h) : 1 ≤ h := by
+  cases path with
+  | refl =>
+    have both : a ∈ A ∩ B := single ▸ mem_singleton_self a
+    exact False.elim ((mem_sdiff.mp ext).2 (mem_union_left _ (mem_inter.mp both).1))
+  | step => omega
+
+private theorem marked_free : QFree D marked 3 := by
+  let phase (x : ℕ) := if x ≤ 14 then x else x+1
+  apply qfree_of_bounded_modular_steps (N:=19) (d:=6) (by decide) phase
+  have checks : ∀ u ∈ marked, ∀ v ∈ marked, D u v = true →
+      ∃ j ∈ Icc 1 6, Nat.ModEq 19 (phase u+j) (phase v) := by decide
+  intro u hu v hv e
+  obtain ⟨j,hj,step⟩ := checks u hu v hv e
+  exact ⟨j,(mem_Icc.mp hj).1,(mem_Icc.mp hj).2,step⟩
+
+/-- At order 18 and degree 6, even the entire marked configuration is
+triangle-free, and no walk using 0→3 or any of the three target arcs can close in three.
+The graph has a triangle elsewhere. Deleting the six private vertices
+leaves the right order for degree four but only three heads at row 3. -/
+theorem critical_stall :
+    ∃ G, Witness G (range 18) ∧ OutEq 6 G (range 18) ∧ QFree G (insert 3 (first ∪ second)) 3 ∧
+      (∀ h, Walk G (range 18) 3 0 h → 3 < h+1) ∧
+      (∀ t ∈ ({4,5,8} : Finset ℕ), ∀ h, Walk G (range 18) t 3 h → 3 < h+1) ∧
+      ((range 18) \ ((first ∪ second) \ {0})).card = 3*4 ∧ Walk G (range 18) 0 0 3 := by
+  refine ⟨D,?_,?_,marked_free,?_,?_,?_,?_⟩
+  · unfold Witness
+    decide
+  · change ∀ x ∈ range 18, (outN D (range 18) x).card = 6
+    decide
+  · intro h back
+    exact slow_arc (q:=3) (r:=6) (k:=3) id steps (by decide) (by decide) (by decide) (by decide) back
+  · intro t ht h back
+    have offsets : ∀ x ∈ ({4,5,8} : Finset ℕ), ∃ j ∈ Icc 1 5, Nat.ModEq 18 (3+j) x := by decide
+    obtain ⟨j,hj,shift⟩ := offsets t ht
+    exact slow_arc (q:=3) (r:=6) id steps (by simpa only [mem_range] using
+      (show ∀ x ∈ ({4,5,8} : Finset ℕ), x < 18 by decide) t ht) (mem_Icc.mp hj).1
+      (by have := (mem_Icc.mp hj).2; omega) shift back
+  · decide
+  · exact .step (b:=6) (by decide) (by decide) (.step (b:=12) (by decide) (by decide)
+      (.step (by decide) (by decide) (.refl 0)))
+
+/-- The same minimum and failed replacement occur in a globally triangle-free
+graph of degree six on 19 vertices, and on 18 vertices after one row-degree
+unit is lost. These retain the labels of the exact-order control. -/
+theorem free_stall :
+    ∃ G, Witness G (range 19) ∧ OutEq 6 G (range 19) ∧ QFree G (range 19) 3 ∧
+      Witness G (range 18) ∧ QFree G (range 18) 3 ∧
+      (∀ x ∈ range 18, 5 ≤ (outN G (range 18) x).card) ∧ (outN G (range 18) 12).card = 5 := by
+  let G := ClosedNeighborhoodRepair.graph 3 6
+  have free : QFree G (range 19) 3 := ClosedNeighborhoodRepair.free 3 6
+  refine ⟨G,?_,?_,free,?_,free.mono_set (by decide),?_,?_⟩
+  · unfold Witness
+    decide
+  · change ∀ x ∈ range 19, (outN G (range 19) x).card = 6
+    decide
+  · unfold Witness
+    decide
+  · decide
+  · decide
+
+/-- info: 'LeanCH.BR.FanRing.EndpointChoiceControl.MinimumTriple.critical_stall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms critical_stall
+/-- info: 'LeanCH.BR.FanRing.EndpointChoiceControl.MinimumTriple.free_stall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms free_stall
+
+end MinimumTriple
 
 end LeanCH.BR.FanRing.EndpointChoiceControl
