@@ -1,3 +1,4 @@
+import checkpoints.shen_extension.CHLinearClosure
 import checkpoints.shen_extension.CHForwardCatalog
 import checkpoints.shen_extension.RecursivePackingRules
 import checkpoints.shen_extension.ParentCutFrontier
@@ -266,6 +267,8 @@ elab "close_ch_family" : tactic => withMainContext do
           logInfo m!"CH-FORWARD closed at {t}"
           replaceMainGoal []
           return
+
+  CHLinearClosure.closeLinear g
 
 /-- Existing witness construction and typed rule matching share a fixed
 point. Each round can feed new evidence produced by the other registry. -/

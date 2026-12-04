@@ -282,6 +282,7 @@ for module in "${prefix_modules[@]}"; do
 done
 compile "checkpoints/shen_extension/PrefixOrderFrontier.lean"
 compile "$degree_dir/PhysicalBankRouting.lean"
+compile "checkpoints/shen_extension/CHLinearClosure.lean"
 for module in CycleExteriorPacking ParentCutPacking PrefixDegreeGrowth RecursivePackingRules CHForwardCatalog; do
   compile "checkpoints/shen_extension/$module.lean"
 done

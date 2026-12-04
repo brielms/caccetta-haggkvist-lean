@@ -83,12 +83,35 @@ jobs:
           key: ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ hashFiles('**/*.lean') }}
           restore-keys: |
             ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      - name: Export baseline Linux objects for the Colab comparison
+        if: github.ref == 'refs/heads/verify/recursive-catalog-sync'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: catalog-replay-baseline
+          path: .lake/build/lib/lean
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 2
       - name: Verify archived evidence
         run: python3 evidence/check_snapshot.py
       # A failing file is reported as a check-run annotation, which the public
       # API shows without signing in (job logs need credentials).
       - name: Build proof dependencies
         run: bash checkpoints/shen_extension/check_capstone.sh --build-only
+      - name: Run catalog regressions before the Colab replay
+        if: github.ref == 'refs/heads/verify/recursive-catalog-sync'
+        run: bash checkpoints/shen_extension/check_regressions.sh
+      - name: Export verified Linux objects for the Colab comparison
+        if: github.ref == 'refs/heads/verify/recursive-catalog-sync'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: catalog-replay-verified
+          path: .lake/build/lib/lean
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 2
       # Each compile is keyed by its source and imports, so the partial build of
       # a failed run is safe to reuse; saving it lets a fix-forward commit start
       # where the failure stopped. Only main writes the cache.
