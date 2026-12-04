@@ -120,7 +120,7 @@ theorem base_zero_at {F : ℕ} (hF : 9 ≤ F) (cert : ClosedQuota (F - 1))
     · rcases top with eq|⟨deg,eq⟩ <;> omega
     · omega
   have fifth : ¬(7 ≤ p.s ∧ cutoff p = 2*p.s-7 ∧ p.n+4 ≤ cutoff p*p.s) :=
-    exclusion_from_run p bad .fifthLow
+    base_exclusion p bad .fifthLow
   have reach : ¬ShapeClimbAt3.WindowGWith (ShapeClimbMono.guardedBoundM (cutoff p) p.s F 1)
       p.n p.s (cutoff p) F := ShapeClimbMono.excludedGM bad (hosts_every floorLaw)
   have climb : ¬ShapeClimbAt.WindowGWith (ShapeClimbAt.guardedBoundAt (cutoff p) p.s F 2)

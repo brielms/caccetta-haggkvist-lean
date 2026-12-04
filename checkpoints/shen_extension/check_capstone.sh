@@ -160,7 +160,20 @@ mkdir -p ".lake/build/lib/lean/$pair_dir"
 for module in PairTilt DeadExitInterval TwoExitBlockers; do
   compile "$pair_dir/$module.lean"
 done
-for module in PortParentInvariant LabelledLeakageCapacity LabelledLeakageControl SoleExitWeightGap TwoExitOverlapCap TwoHeadRepairLanes TwoHeadRepairReplay TwoHeadRepairReroot OneParentReroot RerootTerminalRows TwoHeadForcedMiss ParentReturnDeposit TwoParentWithdrawalDual TwoParentReturnPivot TwoParentOpposedBanks TwoParentOldWeight TwoParentReturnCapacity SparseParentDual NativeReturnAccounts TwoParentReverseCharge ReturnSponsorMass MissedFreshCut LateTargetReach ReturnTargetReach ReturnTargetCycles CrossValueOmissions ReturnCycleOmissions ReturnSuffixCover OmittedCycleProgress RestorationAtGate SharedExitReturn MenuEscapeGrowth LastArcGatePayment LastArcPriceTransport LastArcCompetitor LastArcDistanceConflict LastArcSeparatorSink LastArcMergePayment LastArcReturnMenu LastArcHeadDeposit LastArcMenuPayment CycleSpread EndpointBills ThirdPrice DepositTrace AttachmentLaws BoundaryReceiverWitness ReceiverMixture ReceiverRetry ReceiverRetryMerge ReceiverTwoLoss ReceiverBank CorridorOriginalBills ReceiverBankPrice ReceiverSharedBank IndependentReturnGeometry ReturnIncidenceAntichain CHRootExclusions CHRuleCatalog CHExitSuppliers CHContextCatalog; do
+for module in PortParentInvariant LabelledLeakageCapacity LabelledLeakageControl SoleExitWeightGap TwoExitOverlapCap TwoHeadRepairLanes TwoHeadRepairReplay TwoHeadRepairReroot OneParentReroot RerootTerminalRows TwoHeadForcedMiss ParentReturnDeposit TwoParentWithdrawalDual TwoParentReturnPivot TwoParentOpposedBanks TwoParentOldWeight TwoParentReturnCapacity SparseParentDual NativeReturnAccounts TwoParentReverseCharge ReturnSponsorMass MissedFreshCut LateTargetReach ReturnTargetReach ReturnTargetCycles CrossValueOmissions ReturnCycleOmissions ReturnSuffixCover OmittedCycleProgress RestorationAtGate SharedExitReturn MenuEscapeGrowth LastArcGatePayment LastArcPriceTransport LastArcCompetitor LastArcDistanceConflict LastArcSeparatorSink LastArcMergePayment LastArcReturnMenu LastArcHeadDeposit LastArcMenuPayment CycleSpread EndpointBills ThirdPrice DepositTrace AttachmentLaws BoundaryReceiverWitness ReceiverMixture ReceiverRetry ReceiverRetryMerge ReceiverTwoLoss ReceiverBank CorridorOriginalBills ReceiverBankPrice ReceiverSharedBank IndependentReturnGeometry ReturnIncidenceAntichain; do
+  compile "checkpoints/shen_extension/$module.lean"
+done
+mkdir -p .lake/build/lib/lean/checkpoints/graph_classes_20261130
+compile "checkpoints/graph_classes_20261130/NoOutFork.lean"
+compile "checkpoints/graph_classes_20261130/DominanceCycle.lean"
+compile "checkpoints/graph_classes_20261130/CommonExitMargin.lean"
+compile "checkpoints/graph_classes_20261130/OutForkDefect.lean"
+compile "checkpoints/graph_classes_20261130/TerminalClusterDefect.lean"
+compile "checkpoints/graph_classes_20261130/RecursiveClusterTower.lean"
+compile "checkpoints/graph_classes_20261130/ClusterNonModularity.lean"
+compile "checkpoints/fisher_ssnc/GrowthRecurrence.lean"
+compile "checkpoints/fisher_ssnc/GrowthCoefficient.lean"
+for module in CHRootExclusionsCore CHRuleCatalogCore CHExitSuppliers CHContextCatalog; do
   compile "checkpoints/shen_extension/$module.lean"
 done
 compile "$pair_dir/SwappedParentRoom.lean"
@@ -393,14 +406,6 @@ lake build LeanCH.BR.BRWeightedRealDual LeanCH.BR.BRWeightedSmallRow LeanCH.BR.B
   LeanCH.BR.BRDeficiencyCompletion LeanCH.BR.BRDeficiencyEmbedding LeanCH.BR.BRHalfBallWindowCap \
   LeanCH.BR.BRq2Ball LeanCH.BR.BRq3BallAll LeanCH.BR.BRq4All LeanCH.BR.BRq5All
 compile "checkpoints/shen_extension/ShapeClimbDead4.lean"
-mkdir -p .lake/build/lib/lean/checkpoints/graph_classes_20261130
-compile "checkpoints/graph_classes_20261130/NoOutFork.lean"
-compile "checkpoints/graph_classes_20261130/DominanceCycle.lean"
-compile "checkpoints/graph_classes_20261130/CommonExitMargin.lean"
-compile "checkpoints/graph_classes_20261130/OutForkDefect.lean"
-compile "checkpoints/graph_classes_20261130/TerminalClusterDefect.lean"
-compile "checkpoints/graph_classes_20261130/RecursiveClusterTower.lean"
-compile "checkpoints/graph_classes_20261130/ClusterNonModularity.lean"
 compile "checkpoints/graph_classes_20261130/FlatDefectCollapse.lean"
 compile "checkpoints/graph_classes_20261130/EntryAndSlackDefect.lean"
 compile "checkpoints/graph_classes_20261130/CleanParentIdentities.lean"
@@ -910,7 +915,7 @@ for module in Fisher SullivanBridge Substitution Saturation SafeCompletion Local
 done
 
 # Weighted generalized Seymour and the all-q minimax bound.
-for module in GrowthBalls GrowthDeletion GrowthRecurrence GrowthCoefficient GeneralizedSeymour AllQGrowth OutdegreeGrowth EndpointCone EndpointCuts PruningSeeds EndpointDistributions EndpointLocalCuts EndpointMixtures EndpointArithmetic; do
+for module in GrowthBalls GrowthDeletion GeneralizedSeymour AllQGrowth OutdegreeGrowth EndpointCone EndpointCuts PruningSeeds EndpointDistributions EndpointLocalCuts EndpointMixtures EndpointArithmetic; do
   compile "checkpoints/fisher_ssnc/$module.lean"
 done
 
@@ -934,6 +939,10 @@ for i in 0 2 4 6; do
   wait "$p2"
 done
 compile "checkpoints/fisher_ssnc/FiveTriangle.lean"
+
+for module in CHRootExclusions CHRuleCatalog; do
+  compile "checkpoints/shen_extension/$module.lean"
+done
 
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report

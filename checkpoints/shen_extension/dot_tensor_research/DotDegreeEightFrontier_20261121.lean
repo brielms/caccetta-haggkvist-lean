@@ -26,7 +26,7 @@ theorem remaining_eight {n : ℕ} {D : CH.Digraph} (bad : Bad ⟨n,8,D⟩) :
   have qmin : 4≤q := by
     by_contra! c
     have q3 : q=3 := by omega
-    exact exclusion_from_run p bad .triangle24 ⟨q3,by change n≤24; omega⟩
+    exact base_exclusion p bad .triangle24 ⟨q3,by change n≤24; omega⟩
   have room : 7*q+1<n := by
     by_contra! w
     exact bad.missing (SevenDegreeCapstoneEntry.seven_window bad.order
@@ -46,7 +46,7 @@ theorem remaining_eight {n : ℕ} {D : CH.Digraph} (bad : Bad ⟨n,8,D⟩) :
   have ninth : q=9 → 69≤n := by
     intro e
     by_contra! lt
-    apply exclusion_from_run p bad .fifthLow
+    apply base_exclusion p bad .fifthLow
     change 7≤(8:ℕ) ∧ q=2*8-7 ∧ n+4≤q*8
     omega
   unfold Remaining

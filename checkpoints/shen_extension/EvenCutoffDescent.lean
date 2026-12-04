@@ -1,4 +1,4 @@
-import checkpoints.shen_extension.CHRuleCatalog
+import checkpoints.shen_extension.CHRuleCatalogCore
 import LeanCH.BR.BRFiveCutoff
 
 namespace LeanCH.BR.SATBoundaryPilot
