@@ -19,6 +19,8 @@ for module in PackingForwardReplay FamilyWorklistReplay HeadSlotReplay MarkedRep
   printf '\nChecking %s\n' "$module"
   lake env lean "$src/$module.lean"
 done
+printf '\nChecking the Gate 6 missed-target rules on labelled graphs\n'
+lake env lean -DwarningAsError=true checkpoints/gate6/MissedTargetReplayTest.lean
 for check in --list --checks --audit-guards --shen-window; do
   printf '\nRunning root catalog %s\n' "$check"
   lake env lean --run "$src/RunCHRuleCatalog.lean" "$check"

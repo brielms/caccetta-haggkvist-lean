@@ -947,6 +947,11 @@ for i in 0 2 4 6; do
 done
 compile "checkpoints/fisher_ssnc/FiveTriangle.lean"
 
+for module in CatalogSyncStructuralBounds CHRootExclusions CHRuleCatalog CatalogRuleRegistration CatalogSyncBridges CatalogSyncEndpoint \
+  CatalogSyncNative CatalogSyncFisher CatalogSyncGraphClasses CatalogSyncOrderLaws CatalogSyncFisherLaws CatalogSyncFisherCarriers CatalogSyncFisherGeometry CatalogSyncStructure CatalogLinearReplayTest CatalogSyncReplayTest; do
+  compile "checkpoints/shen_extension/$module.lean"
+done
+
 compile "checkpoints/gate6/InverseSignCritical.lean"
 compile "checkpoints/gate6/InverseSignCofactor.lean"
 compile "checkpoints/gate6/LabelledEqualizer.lean"
@@ -955,12 +960,10 @@ compile "checkpoints/gate6/DegreeSevenShell.lean"
 compile "checkpoints/gate6/DegreeSevenSixHost.lean"
 compile "checkpoints/gate6/DegreeSevenExceptional.lean"
 compile "checkpoints/gate6/MissedTargetCounting.lean"
+compile "checkpoints/gate6/MissedTargetReplay.lean"
+compile "checkpoints/gate6/MissedTargetReplayTest.lean"
 compile "checkpoints/gate6/ReplayCatalog.lean"
 compile "checkpoints/gate6/ReplayCatalogTest.lean"
-for module in CatalogSyncStructuralBounds CHRootExclusions CHRuleCatalog CatalogRuleRegistration CatalogSyncBridges CatalogSyncEndpoint \
-  CatalogSyncNative CatalogSyncFisher CatalogSyncGraphClasses CatalogSyncOrderLaws CatalogSyncFisherLaws CatalogSyncFisherCarriers CatalogSyncFisherGeometry CatalogSyncStructure CatalogLinearReplayTest CatalogSyncReplayTest; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
 
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report

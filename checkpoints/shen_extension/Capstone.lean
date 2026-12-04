@@ -138,6 +138,7 @@ import checkpoints.shen_extension.BankRefinementReplay
 import checkpoints.shen_extension.CommonHeadCutReplay
 import checkpoints.shen_extension.CyclicLayerReplay
 import checkpoints.shen_extension.CommonCoreReplay
+import checkpoints.gate6.MissedTargetReplay
 import checkpoints.gate6.ReplayCatalog
 /-!
 # Full CH capstone for the Shen extension path
