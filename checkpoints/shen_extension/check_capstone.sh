@@ -849,6 +849,42 @@ for module in RowPacking Order Winding CapstoneEntry; do
   compile "checkpoints/subdiagonal/$module.lean"
 done
 
+# Exact finite-n zero-blowup N = 4 layered-ball + co-in-ball distance flag-algebra bound
+# (q = 4: 21 * n <= 80 * r, alpha = 0.26250, n / r >= 3.8095).
+lake build LeanCH.BR.CH.Conjecture
+for src in \
+  checkpoints/dist_flag_n4_20261203/DistFlagN4Base.lean \
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Data.lean; do
+  compile "$src"
+done
+dist_flag_n4_shards=(
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_0.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_1.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_2.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_3.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_4.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_5.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_6.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_7.lean
+)
+for ((i = 0; i < ${#dist_flag_n4_shards[@]}; i += 2)); do
+  compile "${dist_flag_n4_shards[i]}" &
+  p1=$!
+  if (( i + 1 < ${#dist_flag_n4_shards[@]} )); then
+    compile "${dist_flag_n4_shards[i+1]}" &
+    p2=$!
+    wait "$p1"
+    wait "$p2"
+  else
+    wait "$p1"
+  fi
+done
+for src in \
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4.lean \
+  checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean; do
+  compile "$src"
+done
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 
