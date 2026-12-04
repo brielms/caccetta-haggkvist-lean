@@ -35,7 +35,8 @@ private theorem skew_quadratic {K : I → I → ℝ} (sk : ∀ i j, K i j = -K j
     ring
   linarith only [he]
 
-private theorem zero_on_losing_support {K : I → I → ℝ} (sk : ∀ i j, K i j = -K j i)
+/-- Every occupied row of a losing strategy in a skew game has zero payoff. -/
+theorem zero_on_losing_support {K : I → I → ℝ} (sk : ∀ i j, K i j = -K j i)
     {p : I → ℝ} (nn : ∀ i, 0 ≤ p i) (ok : ∀ i, 0 ≤ row K p i) (i : I) (hi : 0 < p i) :
     row K p i = 0 := by
   have bound := single_le_sum (s := univ) (fun j _ => mul_nonneg (nn j) (ok j)) (mem_univ i)
@@ -108,3 +109,7 @@ end LeanCH.Fisher
 /-- info: 'LeanCH.Fisher.starPrice_zero_center' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Fisher.starPrice_zero_center
+
+/-- info: 'LeanCH.Fisher.zero_on_losing_support' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Fisher.zero_on_losing_support
