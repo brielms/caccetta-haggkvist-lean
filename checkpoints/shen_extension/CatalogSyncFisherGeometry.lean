@@ -124,3 +124,45 @@ ch_catalog_forward LeanCH.Fisher.Five.triangle_of_catalog [gt, gs, reps, scans]
 
 end
 end LeanCH.Fisher.CatalogGeometry
+
+namespace LeanCH.Fisher.CatalogFlags
+open Five
+
+theorem finite_oriented {n : ℕ} {G : CH.Digraph} (loop : CH.Loopless G n)
+    (free : ¬CH.HasDirectedCycleAtMost G n 3) : Oriented (n := n) G := (noShort_laws loop free).1
+
+theorem finite_triangle_free {n : ℕ} {G : CH.Digraph} (loop : CH.Loopless G n)
+    (free : ¬CH.HasDirectedCycleAtMost G n 3) : NoTriangle (n := n) G := (noShort_laws loop free).2
+
+theorem diagonal_relation {n : ℕ} {G : CH.Digraph} (_oriented : Oriented (n := n) G) (u : Fin n) :
+    rel G u u = R.same := rel_diag G u
+
+-- Interpret certificate sums on the vertex type of their current finite host.
+theorem gram_on_graph {n : ℕ} {G : CH.Digraph} (_oriented : Oriented (n := n) G)
+    {g : Gram} (valid : g.ok = true) (f : Fin n → ℕ) :
+    0 ≤ ∑ a, ∑ b, g.eval (f a) (f b) := gram_sum g valid f
+
+theorem factors_on_graph {n : ℕ} {G : CH.Digraph} (_oriented : Oriented (n := n) G)
+    {g : Gram} (_valid : g.ok = true) (f : Fin n → ℕ) :
+    0 ≤ ∑ a, ∑ b, cross g.factors (f a) (f b) := cross_sum g.factors f
+
+ch_catalog_forward finite_oriented [loop, free]
+ch_catalog_forward finite_triangle_free [loop, free]
+ch_catalog_forward diagonal_relation [_oriented]
+ch_catalog_forward gram_on_graph [_oriented, valid]
+ch_catalog_forward factors_on_graph [_oriented, _valid]
+ch_catalog_forward LeanCH.Fisher.Five.rel_rev [ho]
+ch_catalog_forward LeanCH.Fisher.Five.rel_edge [ho]
+ch_catalog_forward LeanCH.Fisher.Five.graph_tri [ho, ht]
+ch_catalog_forward LeanCH.Fisher.Five.mem_allQ [h]
+ch_catalog_forward LeanCH.Fisher.Five.mem_allE [h]
+ch_catalog_forward LeanCH.Fisher.Five.graphQ_valid [ho, ht]
+ch_catalog_forward LeanCH.Fisher.Five.graphE_valid [ho, ht]
+ch_catalog_forward LeanCH.Fisher.Five.action_sum [hl, hd, hr, hf, ih, ok]
+ch_catalog_forward LeanCH.Fisher.Five.atoms_sum [hl, hd, hr, hf, ih, ok]
+ch_catalog_forward LeanCH.Fisher.Five.get_flag [ho]
+ch_catalog_forward LeanCH.Fisher.Five.turn_flag [ho]
+ch_catalog_forward LeanCH.Fisher.Five.total_negative [hn, ho, ht, h]
+ch_catalog_forward LeanCH.Fisher.Five.local_of_cover [hrep, hc, hs]
+
+end LeanCH.Fisher.CatalogFlags

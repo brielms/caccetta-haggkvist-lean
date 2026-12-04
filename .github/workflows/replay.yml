@@ -44,14 +44,15 @@ on:
         description: Also run the full capstone replay
         type: boolean
         default: false
-# A newer push to the same branch or pull request cancels the older run. The
+# By default, newer pushes cancel older runs on the same ref. The
 # group is per ref, so a `verify/**` push never cancels a main run or the other
 # way round. A cancelled main run cannot hide a capstone change: the replay
 # decision diffs against the last main commit whose replay passed, not against
 # the previous push.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # The catalog verification run saves its checked objects for the next revision.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/verify/recursive-catalog-sync' }}
 permissions:
   contents: read
 # The project build cache: only main saves it (see the save step). Other refs

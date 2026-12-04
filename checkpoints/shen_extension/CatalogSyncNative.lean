@@ -121,3 +121,86 @@ theorem strict_vertex_scores {q D V w} (strict : Strict q D V w) :
 
 ch_catalog_forward strict_vertex_scores [strict]
 end LeanCH.BR.CatalogSync
+
+namespace LeanCH.BR.CatalogSync
+open Finset BRq2 BRq3
+
+-- Literal cutoff certificates also apply when no separate numeric comparison is in scope.
+theorem cutoff_from_equality {D V q k} (_free : QFree D V q) (pin : q = k) : k ≤ q := pin.ge
+
+theorem source_positive {q r} (X : ShenMinimumOrder.Source q r) (cap : X.V.card ≤ q*r) : 0 < r := by
+  by_contra! h
+  have zero : r = 0 := by omega
+  have product : q*r = 0 := by rw [zero, Nat.mul_zero]
+  exact (card_pos.mpr X.nonempty).not_ge (cap.trans product.le)
+
+ch_catalog_forward cutoff_from_equality [_free, pin]
+ch_catalog_forward source_positive [X, cap]
+
+theorem cutoff_3_of_4 {D V q} (_free : QFree D V q) (bound : 4 ≤ q) : 3 ≤ q :=
+  (by decide : 3 ≤ 4).trans bound
+
+theorem free_3_of_4 {D V} (free : QFree D V 4) : QFree D V 3 := free.mono_bound (by decide)
+
+ch_catalog_forward cutoff_3_of_4 [_free, bound]
+ch_catalog_forward free_3_of_4 [free]
+
+theorem cutoff_4_of_5 {D V q} (_free : QFree D V q) (bound : 5 ≤ q) : 4 ≤ q :=
+  (by decide : 4 ≤ 5).trans bound
+
+theorem free_4_of_5 {D V} (free : QFree D V 5) : QFree D V 4 := free.mono_bound (by decide)
+
+ch_catalog_forward cutoff_4_of_5 [_free, bound]
+ch_catalog_forward free_4_of_5 [free]
+
+theorem cutoff_5_of_6 {D V q} (_free : QFree D V q) (bound : 6 ≤ q) : 5 ≤ q :=
+  (by decide : 5 ≤ 6).trans bound
+
+theorem free_5_of_6 {D V} (free : QFree D V 6) : QFree D V 5 := free.mono_bound (by decide)
+
+ch_catalog_forward cutoff_5_of_6 [_free, bound]
+ch_catalog_forward free_5_of_6 [free]
+
+theorem density_three_exact {D V r} (free : QFree D V 3) (ne : V.Nonempty)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 49*r < 17*V.card :=
+  carrier_density_three (le_refl 3) free ne degree
+
+ch_catalog_forward density_three_exact [free, ne, degree]
+
+theorem density_five_flag_exact {D V r} (free : QFree D V 3) (ne : V.Nonempty)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 500*r < 171*V.card :=
+  carrier_density_five_flag (le_refl 3) free ne degree
+
+ch_catalog_forward density_five_flag_exact [free, ne, degree]
+
+theorem density_cdf_exact {D V r} (free : QFree D V 3) (ne : V.Nonempty)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 100000000*r < 34665421*V.card :=
+  carrier_density_cdf (le_refl 3) free ne degree
+
+ch_catalog_forward density_cdf_exact [free, ne, degree]
+
+theorem density_cdf_variance_exact {D V r} (free : QFree D V 3) (ne : V.Nonempty)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 250000*r < 86659*V.card :=
+  carrier_density_cdf_variance (le_refl 3) free ne degree
+
+ch_catalog_forward density_cdf_variance_exact [free, ne, degree]
+
+theorem density_four_exact {D V r} (free : QFree D V 4) (ne : V.Nonempty)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 80*r < 21*V.card :=
+  carrier_density_four (le_refl 4) free ne degree
+
+ch_catalog_forward density_four_exact [free, ne, degree]
+
+theorem density_five_exact {D V r} (free : QFree D V 5) (ne : V.Nonempty)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 200*r < 43*V.card :=
+  carrier_density_five (le_refl 5) free ne degree
+
+ch_catalog_forward density_five_exact [free, ne, degree]
+
+theorem density_six_exact {D V r} (free : QFree D V 6) (ne : V.Nonempty)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 50*r < 9*V.card :=
+  carrier_density_six (le_refl 6) free ne degree
+
+ch_catalog_forward density_six_exact [free, ne, degree]
+
+end LeanCH.BR.CatalogSync
