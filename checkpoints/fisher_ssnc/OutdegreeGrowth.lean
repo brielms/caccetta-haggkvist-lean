@@ -78,6 +78,14 @@ theorem log_lt_full_radius_coefficient (m : ℕ) (hm : 0 < m) :
 open LeanCH.BR.BRq2 (QFree)
 open LeanCH.BR.BRq3 (outN)
 
+/-- Outdegree-only weighted minimax in the project's original QFree notation. -/
+theorem qfree_outdegree_matrix {D : CH.Digraph} {W : Finset ℕ} {q : ℕ}
+    (hq : 2 ≤ q) (hn : W.Nonempty) (free : QFree D W q) :
+    ∃ p : W → ℝ, p ∈ simplex ∧ ∀ z : W,
+      p z + coefficient (2*(q/2)+1)*weight p (fun i : W => D i z = true) ≤ 1 := by
+  let : Nonempty W := ⟨⟨hn.choose,hn.choose_spec⟩⟩
+  exact full_radius_matrix (m := q/2) (by omega) (by omega) (shortFree_of_qfree free)
+
 /-- The exact coefficient and its elementary strict lower bound for positive
 minimum outdegree, with no indegree hypothesis. -/
 theorem qfree_outdegree_only {D : CH.Digraph} {W : Finset ℕ} {q r : ℕ}
@@ -139,3 +147,7 @@ end LeanCH.Fisher.Growth
 /-- info: 'LeanCH.Fisher.Growth.qfree_outdegree_only' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Fisher.Growth.qfree_outdegree_only
+
+/-- info: 'LeanCH.Fisher.Growth.qfree_outdegree_matrix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Fisher.Growth.qfree_outdegree_matrix
