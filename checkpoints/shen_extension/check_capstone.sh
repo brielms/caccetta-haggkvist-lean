@@ -914,6 +914,10 @@ for module in GrowthBalls GrowthDeletion GrowthRecurrence GrowthCoefficient Gene
   compile "checkpoints/fisher_ssnc/$module.lean"
 done
 
+# Four-vertex triangle certificate with all three-root subset cuts available.
+compile "checkpoints/fisher_ssnc/CdfDistFlagData.lean"
+compile "checkpoints/fisher_ssnc/CdfDistFlag.lean"
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 
