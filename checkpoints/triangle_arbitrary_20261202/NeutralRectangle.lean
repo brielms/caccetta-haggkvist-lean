@@ -1,4 +1,4 @@
-import checkpoints.triangle_arbitrary_20261202.extremal.OppositePaths
+import checkpoints.triangle_arbitrary_20261202.extremal.OppositePathsCore
 import checkpoints.shen_extension.LabelledCompromiseRecipe
 
 namespace LeanCH.BR.TriangleRectangle

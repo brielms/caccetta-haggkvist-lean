@@ -9,6 +9,10 @@ Exposes exact finite-`n` triangle bounds directly on `CH.Digraph`, proved via
 pure-kernel integer sum-of-squares flag-algebra certificates (zero `o(1)` error,
 zero `native_decide`, standard axioms only):
 
+The lexicographic transfer gives the stronger sufficient condition `17 * (n - 1) ≤ 50 * r`
+for positive minimum degree. Its public corollaries cover the triangle row through degree 17
+and all positive orders through 53 at degree 18.
+
 - `ch_triangle_1721_5000`: `1721 * n ≤ 5000 * r` (`α = 0.3442`, `N = 5`, rank 27).
 - `ch_triangle_171_500`:   `171 * n ≤ 500 * r`   (`α = 0.3420`, `N = 6`, `t = 2`, rank 51),
   strictly improving Hladký–Král'–Norin (`0.3465`) by `0.0045` (`34.2%` of the
@@ -60,6 +64,19 @@ example : CH.HasDirectedCycleAtMost (fun u v => decide (u ≠ v)) 2 3 := by
     · refine ⟨[0], rfl, by simp, fun w hw => ?_⟩
       simp at hw; subst hw; refine ⟨by omega, by simp [h0]⟩
 
+/-- The triangle case of CH holds for all degrees from one through seventeen. -/
+theorem ch_triangle_through_seventeen {n r : ℕ} (G : CH.Digraph)
+    (hn : 0 < n) (hr : 0 < r) (upper : r ≤ 17) (order : n ≤ 3*r)
+    (loops : CH.Loopless G n) (degree : CH.MinOutdegreeAtLeast G n r) :
+    CH.HasDirectedCycleAtMost G n 3 :=
+  LeanCH.FlagSOS.triangle_17_50_pred G hn hr loops degree (by omega)
+
+/-- At minimum outdegree eighteen, all positive orders through 53 force a short cycle. -/
+theorem ch_triangle_eighteen_through_53 {n : ℕ} (G : CH.Digraph)
+    (hn : 0 < n) (order : n ≤ 53) (loops : CH.Loopless G n)
+    (degree : CH.MinOutdegreeAtLeast G n 18) : CH.HasDirectedCycleAtMost G n 3 :=
+  LeanCH.FlagSOS.triangle_17_50_pred G hn (by decide) loops degree (by omega)
+
 end LeanCH.Results
 
 /-- info: 'LeanCH.Results.ch_triangle_1721_5000' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -73,3 +90,11 @@ end LeanCH.Results
 /-- info: 'LeanCH.Results.ch_triangle_17_50' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Results.ch_triangle_17_50
+
+/-- info: 'LeanCH.Results.ch_triangle_through_seventeen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.ch_triangle_through_seventeen
+
+/-- info: 'LeanCH.Results.ch_triangle_eighteen_through_53' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Results.ch_triangle_eighteen_through_53

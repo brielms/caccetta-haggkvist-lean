@@ -1,3 +1,4 @@
+import checkpoints.flag_sos_20261202.TriangleAmplification
 import checkpoints.flag_sos_20261202.FlagSOSN6T4_17_50Eval_0
 import checkpoints.flag_sos_20261202.FlagSOSN6T4_17_50Eval_1
 import checkpoints.flag_sos_20261202.FlagSOSN6T4_17_50Eval_2
@@ -657,4 +658,25 @@ theorem triangle_17_50 {n r : Nat} (G : CH.Digraph)
   exact false_of_sum_nonneg_of_symmetrize_neg hn' hloop' hno3' F6_total
     (sum_F6_total_nonneg G' hreg') symmetrize_F6_t4_neg
 
+/-- The strict six-vertex certificate also bounds the order minus one. -/
+theorem triangle_17_50_pred {n r : ℕ} (G : CH.Digraph) (hn : 0 < n) (hr : 0 < r)
+    (loops : CH.Loopless G n) (degree : CH.MinOutdegreeAtLeast G n r)
+    (ratio : 17*(n-1) ≤ 50*r) : CH.HasDirectedCycleAtMost G n 3 := by
+  by_cases h : 1 < n
+  · apply triangle_pred_of_flag (p := 17) (q := 50) (by decide) (by decide)
+      (fun H => 50 * F6_sos0 H + 50 * F6_sos2 H + 50 * F6_sos4 H)
+      (fun H => y6Fun (sub4of6 H)) (fun H => if H.adj 0 4 = true then 1 else 0)
+      ?_ ?_ symmetrize_F6_t4_neg G h loops degree ratio
+    · intro v D
+      simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
+      linarith [sum_F6_sos0_nonneg (n := v) D, sum_F6_sos2_nonneg (n := v) D,
+        sum_F6_sos4_nonneg (n := v) D]
+    · intro v D a b reg
+      exact sum_out6_eq_zero_of_regular D a b y6Fun reg
+  · exact triangle_17_50 G hn loops degree (by omega)
+
 end LeanCH.FlagSOS
+
+/-- info: 'LeanCH.FlagSOS.triangle_17_50_pred' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.FlagSOS.triangle_17_50_pred

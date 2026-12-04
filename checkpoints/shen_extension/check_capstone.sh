@@ -931,7 +931,7 @@ compile "checkpoints/compromise_generic_20261201/cg_FourChecks.lean"
 compile "checkpoints/compromise_generic_20261201/cg_BudgetTable.lean"
 compile "checkpoints/compromise_generic_20261201/cg_RootColours.lean"
 compile "checkpoints/compromise_generic_20261201/cg_RowReplacement.lean"
-compile "checkpoints/triangle_arbitrary_20261202/extremal/OppositePaths.lean"
+compile "checkpoints/triangle_arbitrary_20261202/extremal/OppositePathsCore.lean"
 compile "checkpoints/triangle_arbitrary_20261202/NeutralRectangle.lean"
 
 # Finite flag bounds and their lexicographic strengthening.
