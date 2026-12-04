@@ -129,6 +129,8 @@ def check_grid(rows,group,tests,entropy_cases,interval_cases,stats):
         elif method=="deletion":
             child,cost=deleted(g,cert["vertex"])
             price_check(child,cost,cert["prices"])
+            point_weights(child,cert["p"])
+            assert sum(x*y for x,y in zip(cert["p"],cost,strict=True))>=0
         else:
             assert len(cert["failures"])==len(g)
             for v,p in enumerate(cert["failures"]):

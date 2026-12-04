@@ -55,6 +55,20 @@ def supported(g):
         return False,w
 
 
+def child_density(g):
+    """Certify the feasible set of a universally safe child is nonempty."""
+    n=len(g)
+    result=linprog([0]*n,A_ub=-g.T,b_ub=np.zeros(n),A_eq=[np.ones(n)],b_eq=[1],
+                   method="highs-ds")
+    assert result.success
+    p=vector(result.x)
+    if min(p)<0 or sum(p)<=0 or min(p@g)<0:
+        ok,p=supported(g)
+        assert ok
+    assert min(p)>=0 and sum(p)>0 and min(p@g)>=0
+    return p.tolist()
+
+
 def universal(gains, cost):
     # All nonnegative child certificates satisfy the new gain column iff it
     # dominates a nonnegative combination of the child columns.
@@ -99,8 +113,10 @@ def analyze(rows,t):
     failures=[]
     for v in range(len(a)):
         keep=[i for i in range(len(a)) if i!=v]
-        ok, proof=universal(g[np.ix_(keep,keep)],g[keep,v])
-        if ok:return "deletion",dict(core=ids,vertex=v,prices=proof)
+        child=g[np.ix_(keep,keep)]
+        ok,proof=universal(child,g[keep,v])
+        if ok:
+            return "deletion",dict(core=ids,vertex=v,prices=proof,p=child_density(child))
         failures.append(proof)
     # Can any selector on any proper child extend? A certificate supported
     # on that child must satisfy all columns on the full terminal component.
