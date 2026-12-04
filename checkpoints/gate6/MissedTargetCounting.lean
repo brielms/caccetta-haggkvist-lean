@@ -721,4 +721,3 @@ theorem singleton_two_ball_sum_lt {A : V → V → Prop} (ori : IsOriented A)
 
 end
 end LeanCH.Fisher.Growth.MissedTargets
-

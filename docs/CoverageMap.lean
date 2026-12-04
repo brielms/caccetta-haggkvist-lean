@@ -164,8 +164,8 @@ theorem finiteDensityCell_zero_on_bad (p : CHRuleCatalog.Input) (bad : CHRuleCat
     fun h => (IntegratedGraphRules.bad_density_seven bad h.1).not_ge h.2
   have eight : ¬(8 ≤ CHRuleCatalog.cutoff p ∧ 29*p.n ≤ 200*p.s) :=
     fun h => (IntegratedGraphRules.bad_density_eight bad h.1).not_ge h.2
-  simp only [finiteDensityCell, if_pos bad.order, if_neg three, if_neg four, if_neg five,
-    if_neg six, if_neg seven, if_neg eight]
+  simp only [finiteDensityCell, ite_eq_left bad.order, ite_eq_right three, ite_eq_right four,
+    ite_eq_right five, ite_eq_right six, ite_eq_right seven, ite_eq_right eight]
 
 /-- Keep the earlier coverage and above-diagonal attributions before testing finite density. -/
 def finishCell (previous n r q : ℕ) : ℕ :=
