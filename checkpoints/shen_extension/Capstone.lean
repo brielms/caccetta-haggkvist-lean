@@ -346,7 +346,7 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
     exact registeredExclusion no .nonedgeRatio htri
   have htriangleResidual : q=3 → 6*(n-1)*s+7*s*s<3*(n-1)*(n-1) := by omega
   by_cases hpressure : q=3 ∧ ∃ m ≤ s,(2*m-s)*(s-1)<2*m*(3*s+1-n) ∧
-      ∀ u∈Finset.range n,∀ v∈outN D (Finset.range n) u,(ShenSharedHead.commonOut D (Finset.range n) u v).card≤m
+      ∀ u∈Finset.range n,∀ v∈outN D (Finset.range n) u,(ShenSharedHead.commonOut D (Finset.range n) u v).card ≤ m
   · by_contra no
     exact registeredExclusion no .pressure hpressure
   by_cases hpairTest : q=3 ∧ ∃ (F : CH.Digraph) (k : ℕ),(∀ x y,F x y=true → D x y=true) ∧
@@ -1305,7 +1305,7 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
     have hpairedPaths := @ShenParentIntersection.paired_itinerary _ _ _ _ primeSupport hrigid
     have hcompatible := ShenParentIntersection.compatible_all_rounds hrigid
     have hlayerHoles := ShenCenterTable.layer_holes (by omega : 2≤q) hfree hminDegree
-    have htransversalSquare (m : ℕ) (hm : m+1≤q) (h3 : 3≤m+1) (layer : ℕ → Fin (m+1)) :=
+    have htransversalSquare (m : ℕ) (hm : m+1≤q) (h3 : 3 ≤ m+1) (layer : ℕ → Fin (m+1)) :=
       ShenTransversal.square_bound (by omega : 0<q) hfree
         (show Fintype.card (Fin (m+1))≤q by simpa using hm)
         (show 3≤Fintype.card (Fin (m+1)) by simpa using h3) hminDegree hs layer
