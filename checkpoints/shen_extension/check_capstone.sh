@@ -921,6 +921,20 @@ for module in CdfLaw CdfMoment CdfRoot CdfVarianceFlagData CdfVarianceFlag; do
   compile "checkpoints/fisher_ssnc/$module.lean"
 done
 
+# Five-vertex triangle certificate. Each shard checks its orbit sums and rooted cuts.
+for module in FiveTypes FiveCuts FiveSym FiveBound FiveData FiveGram FiveCheck FiveOrbit FiveCatalog; do
+  compile "checkpoints/fisher_ssnc/$module.lean"
+done
+for i in 0 2 4 6; do
+  compile "checkpoints/fisher_ssnc/FiveEval$i.lean" &
+  p1=$!
+  compile "checkpoints/fisher_ssnc/FiveEval$((i+1)).lean" &
+  p2=$!
+  wait "$p1"
+  wait "$p2"
+done
+compile "checkpoints/fisher_ssnc/FiveTriangle.lean"
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 

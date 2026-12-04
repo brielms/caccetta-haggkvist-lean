@@ -13,7 +13,7 @@ All verified theorems below compile in Lean 4 with **zero `sorry`**, **zero `nat
 > - **Clean 6-module stack ([`checkpoints/above_diagonal/`](checkpoints/above_diagonal/AboveDiagonalAll.lean)):** `Core` → `DPFloor` → `RelV` (monotone depth-$b$ reachability potential) → `WideTopExcursion` → `AnalyticTail` ($r \ge 90 \lor q \ge r + 13 \lor q^3 > 89\,r^2$) → `FiniteCerts` (722 zero-import verified cells) → `AboveDiagonalAll`.
 
 > ### 2. Exact finite-$n$ zero-blowup bounds for $q = 3, 4, 5, 6$ (pure-kernel verified for all $n \ge 1$)
-> - **$q = 3$.** Minimum outdegree $r$ with $86659n\le250000r$ forces a directed cycle of length at most three at every finite order. The four-vertex proof uses the weighted indegree CDF and its second moment. [Lean theorem](checkpoints/fisher_ssnc/CdfVarianceFlag.lean) · [Four-mark rational certificate at $0.346554$](checkpoints/fisher_ssnc/CdfResults.md)
+> - **$q = 3$.** Minimum outdegree $r$ with $171n\le500r$ forces a directed cycle of length at most three at every finite order. The five-vertex proof checks 457 adjacency types, including repeated vertices. [Lean theorem](checkpoints/fisher_ssnc/FiveTriangle.lean) · [Five-vertex certificate](checkpoints/fisher_ssnc/FiveResults.md) · [Four-vertex CDF bounds](checkpoints/fisher_ssnc/CdfResults.md)
 > - **$q = 4$ ($C_4$-free):** $21n \le 80r$ ($\alpha = 0.26250$, $n/r \ge 3.8095$; [`LeanCH.Results.ch_q4_21_80`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean)) — improves Liang–Xu (2012, $0.28724$) by **$0.02474$** (closing $66.4\%$ of the gap to $1/4$).
 > - **$q = 5$ ($C_5$-free):** $43n \le 200r$ ($\alpha = 0.21500$, $n/r \ge 4.6512$; [`LeanCH.Results.ch_q5_43_200`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)) — improves Liang–Xu (2012, $0.24817$) by **$0.03317$** (closing $68.9\%$ of the gap to $1/5$).
 > - **$q = 6$ ($C_6$-free):** $9n \le 50r$ ($\alpha = 0.18000$, $n/r \ge 5.5556$; [`LeanCH.Results.ch_q6_9_50`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)) — within $0.01333$ of $1/6 = 0.16667$ for every finite $n \ge 1$.
@@ -36,7 +36,7 @@ All verified theorems below compile in Lean 4 with **zero `sorry`**, **zero `nat
 
 | Girth $q$ | This repo (exact finite-$n$, zero $o(1)$) | Ratio $n/r$ | Prior published bound | CH target $1/q$ | Lean theorem |
 |---|---|---|---|---|---|
-| **$q = 3$** | **$86659/250000 = 0.346636$** ($N=4$, indegree CDF) | **$2.88487$** | Shen $0.35425$, HHK $0.35312$, HKN $0.34650$ | $1/3$ | [Finite triangle theorem](checkpoints/fisher_ssnc/CdfVarianceFlag.lean) |
+| **$q = 3$** | **$171/500 = 0.342$** ($N=5$, rooted cuts and squares) | **$2.92398$** | HKN $0.34650$, [Xiang preprint](https://hexagonmath.org/2612.00396v1) $0.3385$ | $1/3$ | [Finite triangle theorem](checkpoints/fisher_ssnc/FiveTriangle.lean) |
 | **$q = 4$** | **$21/80 = 0.26250$** ($N = 4$ + $C_k^-$) | **$3.8095$** | Liang–Xu (2012) $0.28724$ (asymp.) | $0.25000$ | [`ch_q4_21_80`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean) |
 | **$q = 5$** | **$43/200 = 0.21500$** ($N = 3$ universal) | **$4.6512$** | Liang–Xu (2012) $0.24817$ (asymp.) | $0.20000$ | [`ch_q5_43_200`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean) |
 | **$q = 6$** | **$9/50 = 0.18000$** ($N = 3$ universal) | **$5.5556$** | — (elementary $1/5 = 0.20000$) | $0.16667$ | [`ch_q6_9_50`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean) |
