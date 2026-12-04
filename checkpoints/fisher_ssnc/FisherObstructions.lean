@@ -82,6 +82,19 @@ theorem path_entropy_fails :
     funext i
     fin_cases i <;> norm_num [threePathEntropyDensity,h₁,h₂,z]
 
+/-- On the same path, even allowing a free choice of losing density cannot
+make the literal outgoing Seymour inequalities true at every vertex. -/
+theorem path_no_losing_outgoing_seymour :
+    ¬ ∃ p ∈ simplex, Losing threePathArc p ∧
+      ∀ u, weight p (threePathArc u) ≤ weight p (Second threePathArc u) := by
+  rintro ⟨p,hp,lose,all⟩
+  have middle := all 1
+  have game := lose 1
+  have face := path_face hp lose
+  simp only [weight,Fin.sum_univ_succ,path_second] at middle
+  norm_num [threePathArc,bit,weight,Fin.sum_univ_succ] at middle game
+  linarith only [middle,game,face.2]
+
 def fourCycleArc (i j : Fin 4) : Prop := j = i + 1
 def fourAlternatingDensity : Fin 4 → ℝ := ![3/8,1/8,3/8,1/8]
 
@@ -118,3 +131,7 @@ end LeanCH.Fisher
 /-- info: 'LeanCH.Fisher.four_forkless_defect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Fisher.four_forkless_defect
+
+/-- info: 'LeanCH.Fisher.path_no_losing_outgoing_seymour' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Fisher.path_no_losing_outgoing_seymour

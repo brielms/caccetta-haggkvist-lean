@@ -1,0 +1,26 @@
+{
+  "0": {
+    "sink": 1560,
+    "full_support_required": 58,
+    "entropy_extends": 189,
+    "deletion": 2752
+  },
+  "1/4": {
+    "sink": 1560,
+    "full_support_required": 58,
+    "entropy_extends": 197,
+    "deletion": 2744
+  },
+  "9/10": {
+    "sink": 1560,
+    "full_support_required": 58,
+    "entropy_extends": 107,
+    "deletion": 2834
+  },
+  "1": {
+    "sink": 1560,
+    "full_support_required": 58,
+    "entropy_extends": 27,
+    "deletion": 2914
+  }
+}

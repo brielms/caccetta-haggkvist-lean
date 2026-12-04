@@ -1,5 +1,7 @@
 # Weighted Seymour, the CH homotopy and locally out-tournament graphs
 
+The order-nine local-tournament census, the missing-matching theorem and the full-interval deletion certificates are in the [subsequent reduction results](ReductionResults.md).
+
 ## The degree theorem
 
 Every nonempty finite triangle-free oriented graph has a vertex $u$ with $1+2d^+(u)+d^-(u)\le n$. Thus $2\delta^++\delta^-<n$. If $n\le3r$ and every outdegree is at least $r$, some vertex has indegree below $r$. At unit weights the project's weighted Seymour theorem gives a vertex with at least as many exact second out-neighbors as first out-neighbors. Triangle-freeness makes both sets disjoint from its in-neighborhood. The Lean adapter returns the same vertex in the original CH finset. [Degree theorems](SeymourHomotopy.lean)

@@ -1,0 +1,20 @@
+{
+  "8": {
+    "counts": {
+      "parents_entered": 300,
+      "labelled_extensions": 61158,
+      "prime_pending_deletion": 12000,
+      "universal_deletion": 12000
+    },
+    "witnesses": []
+  },
+  "9": {
+    "counts": {
+      "parents_entered": 45,
+      "labelled_extensions": 14291,
+      "prime_pending_deletion": 12000,
+      "universal_deletion": 12000
+    },
+    "witnesses": []
+  }
+}

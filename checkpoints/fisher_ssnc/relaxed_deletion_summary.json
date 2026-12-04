@@ -1,0 +1,553 @@
+{
+  "counts": {
+    "all": {
+      "0": {
+        "sink": 1560,
+        "full_support_required": 58,
+        "selective": 189,
+        "deletion": 2752
+      },
+      "1/4": {
+        "sink": 1560,
+        "full_support_required": 58,
+        "selective": 197,
+        "deletion": 2744
+      },
+      "9/10": {
+        "sink": 1560,
+        "full_support_required": 58,
+        "selective": 107,
+        "deletion": 2834
+      },
+      "1": {
+        "sink": 1560,
+        "full_support_required": 58,
+        "selective": 27,
+        "deletion": 2914
+      }
+    },
+    "saturated_q3": {
+      "0": {
+        "sink": 571,
+        "full_support_required": 19,
+        "deletion": 1325,
+        "selective": 21
+      },
+      "1/4": {
+        "sink": 571,
+        "full_support_required": 19,
+        "deletion": 1323,
+        "selective": 23
+      },
+      "9/10": {
+        "sink": 571,
+        "full_support_required": 19,
+        "deletion": 1338,
+        "selective": 8
+      },
+      "1": {
+        "sink": 571,
+        "full_support_required": 19,
+        "deletion": 1343,
+        "selective": 3
+      }
+    },
+    "nonsaturated_q3": {
+      "0": {
+        "sink": 989,
+        "full_support_required": 34,
+        "selective": 168,
+        "deletion": 1409
+      },
+      "1/4": {
+        "sink": 989,
+        "full_support_required": 34,
+        "selective": 174,
+        "deletion": 1403
+      },
+      "9/10": {
+        "sink": 989,
+        "full_support_required": 34,
+        "selective": 99,
+        "deletion": 1478
+      },
+      "1": {
+        "sink": 989,
+        "full_support_required": 34,
+        "selective": 24,
+        "deletion": 1553
+      }
+    },
+    "constructed": {
+      "0": {
+        "deletion": 10,
+        "full_support_required": 5
+      },
+      "1/4": {
+        "deletion": 10,
+        "full_support_required": 5
+      },
+      "9/10": {
+        "deletion": 10,
+        "full_support_required": 5
+      },
+      "1": {
+        "deletion": 10,
+        "full_support_required": 5
+      }
+    },
+    "one_parent": {
+      "0": {
+        "deletion": 8
+      },
+      "1/4": {
+        "deletion": 8
+      },
+      "9/10": {
+        "deletion": 8
+      },
+      "1": {
+        "deletion": 8
+      }
+    }
+  },
+  "first": {
+    "all 0 sink": [
+      0,
+      1,
+      3,
+      7
+    ],
+    "saturated_q3 0 sink": [
+      0,
+      1,
+      3,
+      7
+    ],
+    "all 1/4 sink": [
+      0,
+      1,
+      3,
+      7
+    ],
+    "saturated_q3 1/4 sink": [
+      0,
+      1,
+      3,
+      7
+    ],
+    "all 9/10 sink": [
+      0,
+      1,
+      3,
+      7
+    ],
+    "saturated_q3 9/10 sink": [
+      0,
+      1,
+      3,
+      7
+    ],
+    "all 1 sink": [
+      0,
+      1,
+      3,
+      7
+    ],
+    "saturated_q3 1 sink": [
+      0,
+      1,
+      3,
+      7
+    ],
+    "all 0 full_support_required": [
+      2,
+      4,
+      8,
+      1
+    ],
+    "saturated_q3 0 full_support_required": [
+      2,
+      4,
+      8,
+      1
+    ],
+    "all 1/4 full_support_required": [
+      2,
+      4,
+      8,
+      1
+    ],
+    "saturated_q3 1/4 full_support_required": [
+      2,
+      4,
+      8,
+      1
+    ],
+    "all 9/10 full_support_required": [
+      2,
+      4,
+      8,
+      1
+    ],
+    "saturated_q3 9/10 full_support_required": [
+      2,
+      4,
+      8,
+      1
+    ],
+    "all 1 full_support_required": [
+      2,
+      4,
+      8,
+      1
+    ],
+    "saturated_q3 1 full_support_required": [
+      2,
+      4,
+      8,
+      1
+    ],
+    "nonsaturated_q3 0 sink": [
+      0,
+      0,
+      0,
+      0,
+      12
+    ],
+    "nonsaturated_q3 1/4 sink": [
+      0,
+      0,
+      0,
+      0,
+      12
+    ],
+    "nonsaturated_q3 9/10 sink": [
+      0,
+      0,
+      0,
+      0,
+      12
+    ],
+    "nonsaturated_q3 1 sink": [
+      0,
+      0,
+      0,
+      0,
+      12
+    ],
+    "nonsaturated_q3 0 full_support_required": [
+      2,
+      4,
+      8,
+      1,
+      1
+    ],
+    "nonsaturated_q3 1/4 full_support_required": [
+      2,
+      4,
+      8,
+      1,
+      1
+    ],
+    "nonsaturated_q3 9/10 full_support_required": [
+      2,
+      4,
+      8,
+      1,
+      1
+    ],
+    "nonsaturated_q3 1 full_support_required": [
+      2,
+      4,
+      8,
+      1,
+      1
+    ],
+    "all 0 selective": [
+      2,
+      4,
+      8,
+      16,
+      1
+    ],
+    "nonsaturated_q3 0 selective": [
+      2,
+      4,
+      8,
+      16,
+      1
+    ],
+    "all 1/4 selective": [
+      2,
+      4,
+      8,
+      16,
+      1
+    ],
+    "nonsaturated_q3 1/4 selective": [
+      2,
+      4,
+      8,
+      16,
+      1
+    ],
+    "all 9/10 selective": [
+      2,
+      4,
+      8,
+      16,
+      1
+    ],
+    "nonsaturated_q3 9/10 selective": [
+      2,
+      4,
+      8,
+      16,
+      1
+    ],
+    "all 1 selective": [
+      2,
+      4,
+      8,
+      16,
+      1
+    ],
+    "nonsaturated_q3 1 selective": [
+      2,
+      4,
+      8,
+      16,
+      1
+    ],
+    "all 0 deletion": [
+      2,
+      4,
+      8,
+      16,
+      3
+    ],
+    "nonsaturated_q3 0 deletion": [
+      2,
+      4,
+      8,
+      16,
+      3
+    ],
+    "all 1/4 deletion": [
+      2,
+      4,
+      8,
+      16,
+      3
+    ],
+    "nonsaturated_q3 1/4 deletion": [
+      2,
+      4,
+      8,
+      16,
+      3
+    ],
+    "all 9/10 deletion": [
+      2,
+      4,
+      8,
+      16,
+      3
+    ],
+    "nonsaturated_q3 9/10 deletion": [
+      2,
+      4,
+      8,
+      16,
+      3
+    ],
+    "all 1 deletion": [
+      2,
+      4,
+      8,
+      16,
+      3
+    ],
+    "nonsaturated_q3 1 deletion": [
+      2,
+      4,
+      8,
+      16,
+      3
+    ],
+    "saturated_q3 0 deletion": [
+      2,
+      4,
+      8,
+      17,
+      3
+    ],
+    "saturated_q3 1/4 deletion": [
+      2,
+      4,
+      8,
+      17,
+      3
+    ],
+    "saturated_q3 9/10 deletion": [
+      2,
+      4,
+      8,
+      17,
+      3
+    ],
+    "saturated_q3 1 deletion": [
+      2,
+      4,
+      8,
+      17,
+      3
+    ],
+    "saturated_q3 1/4 selective": [
+      10,
+      4,
+      40,
+      16,
+      34,
+      1
+    ],
+    "saturated_q3 9/10 selective": [
+      10,
+      4,
+      40,
+      16,
+      34,
+      1
+    ],
+    "saturated_q3 1 selective": [
+      10,
+      4,
+      40,
+      16,
+      34,
+      1
+    ],
+    "saturated_q3 0 selective": [
+      2,
+      12,
+      1608,
+      16,
+      97,
+      1095,
+      1153,
+      1803,
+      1599,
+      1049,
+      9
+    ],
+    "constructed 0 deletion": [
+      134,
+      12,
+      24,
+      48,
+      96,
+      65,
+      3,
+      6
+    ],
+    "constructed 1/4 deletion": [
+      134,
+      12,
+      24,
+      48,
+      96,
+      65,
+      3,
+      6
+    ],
+    "constructed 9/10 deletion": [
+      134,
+      12,
+      24,
+      48,
+      96,
+      65,
+      3,
+      6
+    ],
+    "constructed 1 deletion": [
+      134,
+      12,
+      24,
+      48,
+      96,
+      65,
+      3,
+      6
+    ],
+    "constructed 0 full_support_required": [
+      6,
+      12,
+      24,
+      48,
+      96,
+      65,
+      3,
+      6
+    ],
+    "constructed 1/4 full_support_required": [
+      6,
+      12,
+      24,
+      48,
+      96,
+      65,
+      3,
+      6
+    ],
+    "constructed 9/10 full_support_required": [
+      6,
+      12,
+      24,
+      48,
+      96,
+      65,
+      3,
+      6
+    ],
+    "constructed 1 full_support_required": [
+      6,
+      12,
+      24,
+      48,
+      96,
+      65,
+      3,
+      6
+    ],
+    "one_parent 0 deletion": [
+      18,
+      4,
+      8,
+      1,
+      6
+    ],
+    "one_parent 1/4 deletion": [
+      18,
+      4,
+      8,
+      1,
+      6
+    ],
+    "one_parent 9/10 deletion": [
+      18,
+      4,
+      8,
+      1,
+      6
+    ],
+    "one_parent 1 deletion": [
+      18,
+      4,
+      8,
+      1,
+      6
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "counts": {
+    "3": {
+      "all": 3
+    },
+    "4": {
+      "all": 12,
+      "strong_prime": 2,
+      "elementary": 2
+    },
+    "5": {
+      "all": 46,
+      "strong_prime": 6,
+      "elementary": 6
+    },
+    "6": {
+      "all": 205,
+      "strong_prime": 26,
+      "elementary": 26
+    },
+    "7": {
+      "all": 993,
+      "strong_prime": 129,
+      "elementary": 105,
+      "universal_deletion": 24
+    },
+    "8": {
+      "all": 6040,
+      "strong_prime": 1184,
+      "elementary": 720,
+      "universal_deletion": 464
+    },
+    "9": {
+      "all": 59600,
+      "strong_prime": 21476,
+      "elementary": 9085,
+      "universal_deletion": 12391
+    }
+  },
+  "obstructions": []
+}
