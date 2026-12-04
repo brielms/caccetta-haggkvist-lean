@@ -41,3 +41,53 @@ For the three-coordinate test, each candidate advances one coordinate through an
 These three-digit strings are coordinate triples. Exactly the consecutive cells share a candidate. The maximum integral packing is 4, the minimum integral cover is 5, and the fractional packing and cover both have value \(9/2\). All three axis flattenings have rank 6. Two coordinates' candidate lines determine at most one joint head, so the flattening pivots persist for any nonzero coefficients. The construction is realized on strong digraphs of girths 4 and 5 by substituting three independent heads for the second vertex of a directed cycle. This rules out the direct three-way packing/cover equality. More general tensor-rank or polymatroid approaches remain open. [Exact tensor certificate](endpoint_probes.json) · [Graph realization and rank checks](endpoint_probes.py)
 
 The Colab probe also tested 253 distinct labelled strongly connected triangle-free hosts of orders 4–9. Fourteen had two strictly positive endpoint inverses, with minimum common sum 1 and zero sums below 1. For the one-sided seed, \(H\) equaled the uncovered set on 28 hosts, including 21 irregular hosts. These are seeded samples. Full triangle CH remains open. [Sample definition](endpoint_probes.py) · [Recorded counts](endpoint_probes.json)
+
+## What the individual inverse rows detect
+
+Set \(\alpha=1-s\), \(E=\alpha B+xy^\top\), \(w^i_j=E_{ij}/x_i\), and \(z^j_i=E_{ij}/y_j\). Under the minimal-counterexample hypotheses above all of these vectors are probabilities. Their loads are exactly
+\[
+ M^\top w^i=\mathbf1+(\alpha/x_i)e_i,\qquad Mz^j=\mathbf1+(\alpha/y_j)e_j .
+\]
+Every probability \(w\) with \(M^\top w\ge\mathbf1\) is a mixture of the \(w^i\). Its coefficients are uniquely determined by \(a_i=x_i((M^\top w)_i-1)/\alpha\). [Distributions and reconstruction](EndpointDistributions.lean) · [Mixture loads](EndpointMixtures.lean)
+
+For \(w=\sum_i a_i w^i\) let \(r_i=\alpha a_i/x_i\). A proper nonempty child \(S\) supplies a **single vertex** \(v\in S\) with \(3w(N^+(v)\setminus S)\ge1+r_v-w(S)\). For \(S=N^+(u)\), this same \(v\) satisfies
+\[
+9w(N^+(v)\setminus N^+(u))\ge 2+w_u-r_u+3r_v,\qquad
+9w(N^+(u)\cap N^+(v))+w_u+3w_v\le1+r_u .
+\]
+Triangle-freeness places every head in the first difference among the nonneighbors of \(u\). The resulting missing-neighbor cut holds even when \(u\) sends an arc to the exceptional vertex. The first two positive distance layers also form a proper child whose outgoing heads avoid the root. The proof retains the vertex paying the third-layer mass. [Vertex and layer proofs](EndpointLocalCuts.lean)
+
+Summing the missing-neighbor inequality against \(w\) gives \(4\|w\|_2^2+5\sum_i w_i r_i\le1\). With \(N\) the symmetric Boolean matrix of distinct nonneighbors, the specialized row cuts give \(9EN\ge2x\mathbf1^\top+E-\alpha I\) entrywise. Testing all mixtures makes
+\[
+ xx^\top-4EE^\top-\tfrac52\alpha(E+E^\top)
+\]
+copositive, meaning its quadratic form is nonnegative on all nonnegative vectors. To see this, take any nonzero \(t\ge0\), use \(a_i=t_ix_i/(t^\top x)\) and multiply the mixture inequality by \((t^\top x)^2\). Applying the result to the reversed graph under its proper-child hypothesis gives \(9NE\ge2\mathbf1y^\top+E-\alpha I\) and the corresponding form with \(yy^\top-4E^\top E\). [All-mixtures theorem](EndpointMixtures.lean)
+
+### An exact separation on ten vertices
+
+Replace vertex 0 of the seven-vertex circulant with steps 1 and 2 by the four-vertex fractional matrix above. Keep every inter-block arc of the circulant. Substitution in each of the three triangle-free summands gives the same triangle-free convex decomposition for this ten-vertex matrix. Its **averaged** endpoint value is \(4161331/4161073>1\).
+
+| Exact test on the ten-vertex matrix | Result |
+|---|---|
+| Both mixed Seymour directions on all 1,023 nonempty induced sets | 2,046 feasible games |
+| Both endpoint directions on each vertex deletion | 20 feasible games |
+| Smallest entry of \(E\) | \(559/4161331>0\) |
+| Smallest slack in the two Boolean missing-neighbor matrix cuts | \(18705/4161331\) and \(28767/4161331\) |
+| Smallest entries of the two quadratic-form matrices | \(924779199/4161331^2\) and \(2184702591/4161331^2\), both positive |
+| Endpoint feasibility on the first two positive layers combined | All ten roots in both directions |
+| Inclusion-minimal endpoint failure in either direction | The four substituted vertices, uniquely |
+
+The strict matrix margins certify the inequalities for the **entire** mixture simplex. Restriction to the four-vertex child exposes the failure directly. For each of the six exterior marked vertices, in both directions, normalize its inverse distribution on that child. Every child load is then exactly \(1981/1975\). With the numbering in the probe, the outgoing one-hop child at vertex 8 and incoming one-hop child at vertex 5 also fail their respective pointwise laws. Directed triangles in the averaged positive support allow returns to the root from the first two layers at the four inserted vertices. On the genuine directed four-cycle, both matrix cuts and both quadratic forms attain equality. [Exact replay](endpoint_distribution_probes.py) · [Rational outputs](endpoint_distribution_probes.json)
+
+### Arithmetic of the child slack
+
+For the integral matrix \(T=I+qA^\top\), \(q\ge2\), put \(d=\det T\), \(K=d^2E\). Reducing the adjugate modulo \(q\) gives
+\[
+ K_{ij}\equiv 1+(1-|V|)\mathbf1_{i=j}\pmod q .
+\]
+Together with inverse nonnegativity this forces every off-diagonal entry to be strictly positive. Diagonal entries are also positive when \(|V|\not\equiv2\bmod q\). For any proper nonempty \(S\) avoiding the marked vertex \(i\), some \(v\in S\) satisfies
+\[
+ d^2\!\left(E_i(S)-E_{iv}-qE_i(N^+(v)\cap S)\right)
+ \ \ge\ (|S|-1)\bmod q .
+\]
+Here the right side is the least nonnegative residue. Thus at \(q=3\) child slack is strictly positive whenever \(|S|\equiv0,2\bmod3\). The scale \(d^2\) depends on the host. The denominator-five fractional model also admits reduction of its entries modulo three. The real lower bound at this particular scale uses integrality of \(K\). The remaining full-CH problem is to force a violating proper child, or derive \(s\ge1\), on every genuine triangle-free endpoint obstruction with \(s<1\). [Congruence and strict-child theorems](EndpointArithmetic.lean)

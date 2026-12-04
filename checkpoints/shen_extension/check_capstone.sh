@@ -910,7 +910,7 @@ for module in Fisher SullivanBridge Substitution Saturation SafeCompletion Local
 done
 
 # Weighted generalized Seymour and the all-q minimax bound.
-for module in GrowthBalls GrowthDeletion GrowthRecurrence GrowthCoefficient GeneralizedSeymour AllQGrowth OutdegreeGrowth EndpointCone EndpointCuts PruningSeeds; do
+for module in GrowthBalls GrowthDeletion GrowthRecurrence GrowthCoefficient GeneralizedSeymour AllQGrowth OutdegreeGrowth EndpointCone EndpointCuts PruningSeeds EndpointDistributions EndpointLocalCuts EndpointMixtures EndpointArithmetic; do
   compile "checkpoints/fisher_ssnc/$module.lean"
 done
 

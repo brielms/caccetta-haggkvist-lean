@@ -1,0 +1,140 @@
+{
+  "directed_four_cycle": {
+    "boolean_missing_matrix_minima": [
+      "0",
+      "0"
+    ],
+    "mass": "1",
+    "min_E": "1/16",
+    "quadratic_form_entry_minima": [
+      "0",
+      "0"
+    ],
+    "raw_moment_slack": [
+      "0",
+      "0"
+    ],
+    "value": "1"
+  },
+  "four_vertex_fractional": {
+    "boolean_missing_matrix_minima": [
+      "-255/283",
+      "-1845/1981"
+    ],
+    "mass": "1975/1981",
+    "min_E": "13/1981",
+    "quadratic_form_entry_minima": [
+      "-106275/3924361",
+      "-139575/3924361"
+    ],
+    "raw_moment_slack": [
+      "-928875/3924361",
+      "-780699/3924361"
+    ],
+    "value": "1981/1975"
+  },
+  "substitution_order_10": {
+    "boolean_missing_matrix_minima": [
+      "18705/4161331",
+      "28767/4161331"
+    ],
+    "endpoint_failures_by_order": [
+      [
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        4,
+        4,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        4,
+        4,
+        0,
+        1
+      ]
+    ],
+    "exterior_spikes_failing_on_bag_per_direction": 6,
+    "inclusion_minimal_endpoint_failures": [
+      [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    ],
+    "mass": "4161073/4161331",
+    "min_E": "559/4161331",
+    "neighborhood_children": {
+      "in": {
+        "first_failed_at": [
+          5
+        ],
+        "first_two_avoid_root_and_return": 6,
+        "first_two_failed_at": []
+      },
+      "out": {
+        "first_failed_at": [
+          8
+        ],
+        "first_two_avoid_root_and_return": 6,
+        "first_two_failed_at": []
+      }
+    },
+    "normalized_bag_excess": "6/1975",
+    "quadratic_form_entry_minima": [
+      "924779199/17316675691561",
+      "2184702591/17316675691561"
+    ],
+    "raw_moment_slack": [
+      "8396553411309/17316675691561",
+      "8409978305085/17316675691561"
+    ],
+    "tests": {
+      "endpoint": 2046,
+      "mixed": 2046
+    },
+    "value": "4161331/4161073",
+    "vertex_deletions_feasible": [
+      10,
+      10
+    ]
+  },
+  "substitution_order_7": {
+    "boolean_missing_matrix_minima": [
+      "-45/78997",
+      "-45/78997"
+    ],
+    "mass": "78982/78997",
+    "min_E": "65/157994",
+    "quadratic_form_entry_minima": [
+      "732825/12481052018",
+      "1715625/12481052018"
+    ],
+    "raw_moment_slack": [
+      "1077300540/6240526009",
+      "1092118140/6240526009"
+    ],
+    "value": "78997/78982"
+  }
+}
