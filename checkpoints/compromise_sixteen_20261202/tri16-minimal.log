@@ -1,0 +1,7 @@
+columns=5442 equations=5267 inequalities=1306 cones=43
+rich=1-47
+/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+solver=CLARABEL status=optimal_inaccurate slack=2.517917927376751e-06
+full dual grid=16384 exact minimum=86086656289205312394498965 scale=100000000000000000000000000000000
+exact certificate samples=5442 squares=1216 file=/content/tri16-minimal.json

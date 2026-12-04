@@ -1,0 +1,5 @@
+rho=3 round=0 cuts=96 status=2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+resumed /content/tri15-separate-3.json
+direct dual status=2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+phase status=0 margin=4.4107937420562395e-05
+exact minimum=9999993098 samples=4122 squares=50 file=/content/tri15-separate-3.dual.json

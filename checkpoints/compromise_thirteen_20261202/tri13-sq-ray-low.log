@@ -1,0 +1,1 @@
+base=(13,14) step=(1,1) flags=1575 types=1429 method=highs-ds status=1 Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)

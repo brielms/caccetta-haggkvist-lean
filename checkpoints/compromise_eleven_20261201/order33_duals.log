@@ -1,0 +1,16 @@
+k=4 rho=1 method=highs types=2668 eq=1799 inequalities=1137
+  dual status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  exact minimum coefficient=0 rhs=-9999898 eq support=739 inequality support=179
+  written /content/order33-dual-1.json
+k=4 rho=2 method=highs types=3807 eq=2444 inequalities=1453
+  dual status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  exact minimum coefficient=0 rhs=-9999868 eq support=791 inequality support=250
+  written /content/order33-dual-2.json
+k=4 rho=3 method=highs types=4122 eq=2603 inequalities=1495
+  dual status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  exact minimum coefficient=0 rhs=-9999855 eq support=774 inequality support=261
+  written /content/order33-dual-3.json
+k=4 rho=4 method=highs types=4154 eq=2617 inequalities=1495
+  dual status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  exact minimum coefficient=0 rhs=-9999607 eq support=620 inequality support=252
+  written /content/order33-dual-4.json

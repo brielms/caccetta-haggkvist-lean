@@ -1,0 +1,10 @@
+n=33 d=11 h=12 neutral=9 returns=0 k=4 types=953 status=2 seconds_limit=80
+n=33 d=11 h=12 neutral=9 returns=1 k=4 types=2668 status=2 seconds_limit=80
+n=33 d=11 h=12 neutral=9 returns=2 k=4 types=3807 status=2 seconds_limit=80
+n=33 d=11 h=12 neutral=9 returns=3 k=4 types=4122 status=2 seconds_limit=80
+n=33 d=11 h=12 neutral=9 returns=4 k=4 types=4154 status=2 seconds_limit=80
+n=33 d=11 h=12 neutral=9 returns=5 k=4 types=4154 status=2 seconds_limit=80
+n=33 d=11 h=12 neutral=9 returns=6 k=4 types=4122 status=2 seconds_limit=80
+n=33 d=11 h=12 neutral=9 returns=7 k=4 types=3872 status=2 seconds_limit=80
+n=33 d=11 h=12 neutral=9 returns=8 k=4 types=3003 status=2 seconds_limit=80
+n=33 d=11 h=12 neutral=9 returns=9 k=4 types=1429 status=2 seconds_limit=80

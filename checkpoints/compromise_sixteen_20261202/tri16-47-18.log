@@ -1,0 +1,4 @@
+n=47 d=16 h=18 rho=None
+solver=CLARABEL status=optimal slack=0.011257940287729024
+integer square factors=18
+exact minimum=9999124525 samples=1429 squares=4 file=/content/tri16-47-18.dual.json

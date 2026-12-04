@@ -1,0 +1,4 @@
+n=36 d=12 h=13 neutral=10 returns=0 k=4 types=953 simple=True underpaid=False status=0 seconds_limit=80
+n=36 d=12 h=13 neutral=10 returns=0 k=4 types=953 simple=False underpaid=True status=2 seconds_limit=80
+  exact integer minimum=99866 certificate=/content/tri12-rounded/n36_d12_h13_r0.json
+n=36 d=12 h=13 neutral=10 returns=0 k=4 types=953 simple=True underpaid=True status=0 seconds_limit=80

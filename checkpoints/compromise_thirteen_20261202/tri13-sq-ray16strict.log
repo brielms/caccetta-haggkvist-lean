@@ -1,0 +1,2 @@
+base=(13,16) step=(3,4) flags=1575 types=1429 method=highs-ds status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  scale=10000 exact_base=9148 exact_slope=9551

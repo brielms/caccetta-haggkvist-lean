@@ -309,6 +309,9 @@ for module in SinkDepthReturn WideLayerReturn LayerExcess TightLayerShapes Tight
   compile "checkpoints/shen_extension/$module.lean"
 done
 
+compile "checkpoints/shen_extension/BankGain.lean"
+compile "checkpoints/shen_extension/TopOrder.lean"
+
 for module in SharedBankOrderTransfer DistinctReceiverBudget RecursivePrefixBudget SingleExitProfile RenewedPrefixWitness WideQuotaWindow Wide2Cycle Wide2Ring Wide2Acyclic TightPeel ShapeClimbRoot ShapeClimbDead ShapeClimb WindowSchedule WindowBreakpoint CumulativeDeficitSharp SixthStripSharp ExcessStepFront ExcessStepPeel FrontLayers ExcessDrop ShapeClimbDead2 ReachCapacity ShapeClimbDead3 ShapeClimbAt ShapeClimbAt3 FourthStripTopAll FifthStripAllCore FifthStripAllTop FifthStripAllDense FifthStripAllCell FifthStripAllCellsA FifthStripAllCellsB FifthStripAllCellsC FifthStripAllCellsD FifthStripAllCellsE FifthStripAllCellsF FifthStripAllCellsG FifthStripAllCellsH FifthStripAll FifthStripAllParity RigidHost RigidNext RigidSecondCap FlatPersist RigidFalse FifthStripAllEven TightPair DipCost RigidDip ShapeClimbFast TightWindow ShapeClimbTight ShapeClimbMono LoopCollar HostTwo CollarLedger CollarBound ShapeClimbFat ShapeClimbX FlatAtCutoff TubeAtCutoff FlatRule BankCount ShapeClimbAvoid CollarTwo TightBound TightRule CollarRowDips CollarRowDips2 CollarRowDips3 CollarRule ThinSuppliers FatShort ThinBound ThinRule NineFive LawA ThirtySix ThirtySixClose EqualLayers FourR TopRow TopRowFat TopRowFloors6 Profile54 FragmentBudget OneHead Supplier54 Supplier54Close Close54 SupplierFat54 SupplierRow AncestorRow RowBanks Close54Final FullRow BankPrice Floors7Row Close62 Profiles72 Profiles72II Close72 Close72Final BankPriceRow Close63Laws Close63 TightFloors TightRule2 DegreeNineReach CoverageRules PublicResults PrefixPromotion; do
   compile "checkpoints/shen_extension/$module.lean"
 done
@@ -755,8 +758,10 @@ for src in "${assembly_files[@]}"; do
   compile "$src"
 done
 
-lake build LeanCH.CompromiseFrameGrowth LeanCH.CompromiseTenLocal LeanCH.CompromiseSurplus
+lake build LeanCH.CompromiseFrameGrowth LeanCH.CompromiseTenLocal LeanCH.CompromiseSurplus \
+  LeanCH.CHWeightSeparation LeanCH.CompromiseWeighted
 compile "checkpoints/compromise_generic_20261201/cg_Frame.lean"
+compile "checkpoints/compromise_generic_20261201/cg_MixedTransport.lean"
 for module in el_Frame el_SharpTransport el_FourCore el_Eight el_NineNoReturn el_NineReturns el_Remaining el_Order el_ParentThreshold; do
   compile "checkpoints/compromise_eleven_20261201/$module.lean"
 done
@@ -858,7 +863,8 @@ for src in \
   compile "$src"
 done
 
-for module in RowPacking Order Winding CapstoneEntry; do
+for module in RowPacking Order Winding CapstoneEntry BlockExits FanRing FanRingOne ExteriorExcursion \
+  CycleSpliceDescent CycleAnchorWindow EndpointChoiceControl TightTen; do
   compile "checkpoints/subdiagonal/$module.lean"
 done
 
@@ -899,9 +905,9 @@ for src in \
 done
 
 # Universal zero-blowup distance flag-algebra bounds (q = 3, 5, 6):
-#   q = 3 (N = 4): 17 * n <= 49 * r (alpha = 0.34694, n / r >= 2.8824)
-#   q = 5 (N = 3): 43 * n <= 200 * r (alpha = 0.21500, n / r >= 4.6512)
-#   q = 6 (N = 3):  9 * n <= 50 * r (alpha = 0.18000, n / r >= 5.5556)
+#   q = 3 (N = 4): 17 * n <= 49 * r (alpha = 0.34694, n / r <= 2.8824)
+#   q = 5 (N = 3): 43 * n <= 200 * r (alpha = 0.21500, n / r <= 4.6512)
+#   q = 6 (N = 3):  9 * n <= 50 * r (alpha = 0.18000, n / r <= 5.5556)
 compile "checkpoints/dist_flag_univ_20261203/DistFlagUnivBase.lean"
 compile "checkpoints/dist_flag_univ_20261203/DistFlagUniv_q5.lean" &
 p1=$!
@@ -915,6 +921,63 @@ for src in \
   checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean; do
   compile "$src"
 done
+
+# Count opposite two-step paths and exclude graphs with no neutral K3,3.
+compile "checkpoints/compromise_generic_20261201/cg_NeighbourhoodBudget.lean"
+compile "checkpoints/compromise_generic_20261201/cg_MaxRoot.lean"
+compile "checkpoints/compromise_eleven_20261201/el_FlagWeights.lean"
+compile "checkpoints/compromise_eleven_20261201/el_FlagLocal.lean"
+compile "checkpoints/compromise_generic_20261201/cg_FourChecks.lean"
+compile "checkpoints/compromise_generic_20261201/cg_BudgetTable.lean"
+compile "checkpoints/compromise_generic_20261201/cg_RootColours.lean"
+compile "checkpoints/compromise_generic_20261201/cg_RowReplacement.lean"
+compile "checkpoints/triangle_arbitrary_20261202/extremal/OppositePaths.lean"
+compile "checkpoints/triangle_arbitrary_20261202/NeutralRectangle.lean"
+
+# Finite flag bounds and their lexicographic strengthening.
+flag_sos_files=(
+  checkpoints/flag_sos_20261202/FlagSOSBase.lean
+  checkpoints/flag_sos_20261202/TriangleAmplification.lean
+  checkpoints/flag_sos_20261202/CanonBase.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon5.lean
+  checkpoints/flag_sos_20261202/FlagSOSN5.lean
+  checkpoints/flag_sos_20261202/Canon6Base.lean
+  checkpoints/flag_sos_20261202/Canon6Data.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6_0.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6_1.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6_2.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6_3.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Base.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Data.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Eval_0.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Eval_1.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Eval_2.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Eval_3.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4Base.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T0Base.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Data.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_0.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_1.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_2.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_3.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean
+  checkpoints/flag_sos_20261202/PublicFlagSOS.lean
+  checkpoints/flag_sos_20261202/DistFlagN3Base.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q4.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q5.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q6.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q7.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q8.lean
+  checkpoints/flag_sos_20261202/PublicDistFlagN3.lean
+)
+for src in "${flag_sos_files[@]}"; do
+  compile "$src"
+done
+
+compile "checkpoints/tensor_pricing/NeighbourBudget.lean"
+compile "checkpoints/tensor_pricing/SpectralPrice.lean"
 
 # Weighted second neighborhoods. Later modules use the earlier Fisher lifts.
 for module in Fisher SullivanBridge Substitution Saturation SafeCompletion LocalHeads Circle NearMatching Nash PrincipalNash NashClasses NashQClasses ArcDeletion FourWay FractionalStar TerminalTournament ForkSupport SeymourCompatibility SevenHole SeymourHomotopy ImbalancedCore MixedCertificates FisherInduction ForkMissingStar ForkQuantitative FisherObstructions ForkMatching MatchingCancellation InRound RelaxedDeletion MixedRigidity EndpointInverse; do

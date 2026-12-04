@@ -1,0 +1,5 @@
+# Degree seventeen on the triangle row
+
+Prove that every loopless directed graph on a positive number of at most 51 vertices with minimum outdegree at least 17 has a directed cycle of length at most three. The degree-sixteen theorem supplies the first order extension through 49. At order 51 the nine-sevenths bound leaves maximum indegrees 18 through 21. Try pooled certificates for 19 through 21 and split the maximum-18 case by its fifteen neutral vertices. Compare the existing degree-sixteen integer scores before fitting new ones. Use the tagged maximum-indegree frame for zero returns when the positive cases have been excluded.
+
+Keep graph parameters free in any reusable proof. Record numerical candidates, kernel replays and the guarded graph theorem separately. Run every computational probe and finite replay via durable colab-cli. Keep the work on verify/compromise-nine-tower and advance when Lean checks the whole rung.

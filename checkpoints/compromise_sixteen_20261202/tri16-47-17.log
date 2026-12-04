@@ -1,0 +1,6 @@
+n=47 d=16 h=17 rho=None
+/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+solver=CLARABEL status=optimal_inaccurate slack=0.002833708868601597
+integer square factors=195
+exact minimum=9999595080 samples=1429 squares=10 file=/content/tri16-47-17.dual.json

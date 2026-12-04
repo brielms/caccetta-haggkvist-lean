@@ -1,0 +1,2 @@
+radius=1 order=615 degree=113 ball=233 layers=[1, 2, 3] minimum_surplus=1*3 maximum_slack=-1 total_deficit_in_ball=0
+radius=2 order=3337 degree=449 ball=2183 layers=[1, 2, 3, 4, 5] minimum_surplus=1*3 maximum_slack=-1 total_deficit_in_ball=0

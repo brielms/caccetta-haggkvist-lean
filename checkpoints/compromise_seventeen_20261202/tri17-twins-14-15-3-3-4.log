@@ -1,0 +1,3 @@
+n=51 d=17 h=18 t=14 rich=True k=4 columns=3260
+LP status=2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+  dual status=2

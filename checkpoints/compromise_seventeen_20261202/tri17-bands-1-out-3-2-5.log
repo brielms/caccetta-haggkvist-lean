@@ -1,0 +1,1 @@
+{'model': 'fixed-partner', 'n': 51, 'd': 17, 'h': 18, 'rho': 1, 'k': 4, 'shared': 1, 'simple': True, 'layer': 'plain', 'low': None, 'high': None, 'ports': [('out', 3, 2, 5)]} samples=2668

@@ -1,0 +1,4 @@
+n=36 d=12 h=12 neutral=11 returns=None k=4 types=1429 simple=True status=0 seconds_limit=80
+n=36 d=12 h=13 neutral=10 returns=None k=4 types=1429 simple=True status=0 seconds_limit=80
+n=36 d=12 h=14 neutral=9 returns=None k=4 types=1429 simple=True status=2 seconds_limit=80
+  exact integer minimum=99778 certificate=/content/tri12-duals/n36_d12_h14_rpooled.json

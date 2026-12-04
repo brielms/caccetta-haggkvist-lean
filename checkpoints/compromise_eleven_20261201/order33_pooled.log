@@ -1,0 +1,12 @@
+k=4 rho=0 n=32 pooled=True method=highs-ipm types=1429 eq=862 inequalities=619
+  () status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  ('unreturned', 'cost') status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  ('unreturned', 'cost', 'row_omissions') status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  ('unreturned', 'cost', 'total_row_in') status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  ('unreturned', 'cost', 'in') status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  ('unreturned', 'cost', 'rowgrowth') status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  ('total_row_in', 'row_omissions') status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  ('total_row_in', 'row_omissions', 'rowgrowth', 'in') status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  ('total_row_in', 'row_omissions', 'rowgrowth', 'in', 'unreturned', 'cost') status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  ('deficit', 'charge_cap') status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  ('hit', 'deficit', 'charge_cap') status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)

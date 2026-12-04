@@ -12,11 +12,13 @@ All verified theorems below compile in Lean 4 with **zero `sorry`**, **zero `nat
 > - **Proved unconditionally for every degree $r \ge 1$ and every order $n \ge r^2 - r + 1$** ($r \le \lceil n / r \rceil$, closing all 37 previously open cells on $q = r$ and $q = r + 1$; [`ch_above_diagonal`](checkpoints/above_diagonal/AboveDiagonalAll.lean), [`ch_of_deg_le_ceilDiv`](checkpoints/above_diagonal/AboveDiagonalAll.lean), [`above_diagonal_all`](checkpoints/above_diagonal/AboveDiagonalAll.lean)).
 > - **Clean 6-module stack ([`checkpoints/above_diagonal/`](checkpoints/above_diagonal/AboveDiagonalAll.lean)):** `Core` → `DPFloor` → `RelV` (monotone depth-$b$ reachability potential) → `WideTopExcursion` → `AnalyticTail` ($r \ge 90 \lor q \ge r + 13 \lor q^3 > 89\,r^2$) → `FiniteCerts` (722 zero-import verified cells) → `AboveDiagonalAll`.
 
-> ### 2. Exact finite-$n$ zero-blowup bounds for $q = 3, 4, 5, 6$ (pure-kernel verified for all $n \ge 1$)
-> - **$q = 3$.** Minimum outdegree $r$ with $171n\le500r$ forces a directed cycle of length at most three at every finite order. The five-vertex proof checks 457 adjacency types, including repeated vertices. [Lean theorem](checkpoints/fisher_ssnc/FiveTriangle.lean) · [Five-vertex certificate](checkpoints/fisher_ssnc/FiveResults.md) · [Four-vertex CDF bounds](checkpoints/fisher_ssnc/CdfResults.md)
+> ### 2. Exact finite-$n$ zero-blowup bounds for $3 \le q \le 8$ (pure-kernel verified for all $n \ge 1$)
+> - **$q = 3$.** Every nonempty loopless digraph with minimum outdegree $r\ge1$ has a directed cycle of length at most three if $17(n-1)\le50r$. This covers $n\le3r$ through degree 17 and all $n\le53$ at degree 18. [Six-vertex certificate and finite-order transfer](checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean)
+> - Minimum outdegree $r$ with $171n\le500r$ forces a directed cycle of length at most three at every finite order. The five-vertex proof checks 457 adjacency types, including repeated vertices. [Lean theorem](checkpoints/fisher_ssnc/FiveTriangle.lean) · [Five-vertex certificate](checkpoints/fisher_ssnc/FiveResults.md) · [Four-vertex CDF bounds](checkpoints/fisher_ssnc/CdfResults.md)
 > - **$q = 4$.** If $21n \le 80r$ (equivalently $n/r \le 80/21$), there is a directed cycle of length at most four. The threshold $0.26250$ improves Liang–Xu’s $0.28724$ by $0.02474$, closing $66.4\%$ of the gap to $1/4$. [`ch_q4_21_80`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean)
 > - **$q = 5$.** If $43n \le 200r$ (equivalently $n/r \le 200/43$), there is a directed cycle of length at most five. The threshold $0.21500$ improves Liang–Xu’s $0.24817$ by $0.03317$, closing $68.9\%$ of the gap to $1/5$. [`ch_q5_43_200`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)
 > - **$q = 6$.** If $9n \le 50r$ (equivalently $n/r \le 50/9$), there is a directed cycle of length at most six. The threshold $9/50$ is $1/75$ above the conjectured $1/6$. [`ch_q6_9_50`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)
+> - **$q = 7,8$.** The sufficient inequalities are $161n\le1000r$ and $29n\le200r$, respectively. [Distance flag theorems](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean)
 > - The proofs for $q=4,5,6$ use distance layers and one-step subset expansion cuts. [Four-vertex distance flags](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean) · [Universal distance flags](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)
 
 > ### 3. All-$q$ weighted generalized Seymour and outdegree bounds
@@ -25,21 +27,27 @@ All verified theorems below compile in Lean 4 with **zero `sorry`**, **zero `nat
 
 ### Additional unconditional results
 - **All orders $n$ for degrees $1 \le r \le 9$** ([`degree_one_to_nine`](checkpoints/shen_extension/PublicResults.lean)).
-- **Degree $r = 11$, triangle case ($q = 3$) for orders $23 \le n \le 32$** (`33` remains open; [el_Order.lean](checkpoints/compromise_eleven_20261201/el_Order.lean)).
+- At cutoff three, the independent local-counting proofs reach $r=17,\ n\le51$ and $r=18,\ n\le53$. At the remaining order 54 for degree 18, a counterexample has maximum indegree 19 and satisfies the positive-return path constraint. [Degree 17](checkpoints/compromise_seventeen_20261202/sv_Triangle.lean) · [Degree 18](checkpoints/compromise_eighteen_20261202/et_Order53.lean) · [Maximum indegree](checkpoints/compromise_eighteen_20261202/max20/Exclude20.lean) · [Path count](checkpoints/compromise_eighteen_20261202/low19/PathIncomeLaw.lean)
 - **Subdiagonal sparse-deletion packing ($2 \le q \le r$):** CH holds through $n \le q^2 + (a + 1)(r - q)$ whenever $a(h + 1) \le q$ and $n < a + 2^h$ (e.g. $q = 100, r = 101 \Rightarrow n \le 10{,}007$; [Order.lean](checkpoints/subdiagonal/Order.lean)). The `RelV` layer sum also accepts auxiliary degrees below $q$ for $r > q$, subject to all-root prefix floors ([RelV.lean](checkpoints/above_diagonal/RelV.lean) · [collar_control.py](checkpoints/subdiagonal/collar_control.py)).
 - **Unified `S¹(1/3) ∪ Rec(C_{q+1})` all-`(q, r)` closure:** CH and `SmallRow` hold for every $(q, r)$ on all digraphs with modular terminal cyclic clusters and twin-closed walk-sink out-forks, subsuming both classic CH extremal families ([`minOutDeg_lt_of_modular_clusters_and_twin_sinks`](checkpoints/graph_classes_20261130/ClusterNonModularity.lean)).
+- At $r=q+1$, a spanning ring of $q+1$ nonempty blocks with all arcs into the next block forces the CH bound. For $q\ge3$ the result also holds with one exterior vertex. On a minimal source, each native $(q+1)$-cycle has a bounded exterior excursion and a successor cycle. [Block theorem](checkpoints/subdiagonal/FanRing.lean) · [One exterior vertex](checkpoints/subdiagonal/FanRingOne.lean) · [Excursion](checkpoints/subdiagonal/ExteriorExcursion.lean) · [Successor exchanges](checkpoints/subdiagonal/CycleSpliceDescent.lean)
+- The triangle bound holds at every degree on graphs whose nonadjacency graph contains no $K_{3,3}$. [Neutral rectangle theorem](checkpoints/triangle_arbitrary_20261202/NeutralRectangle.lean)
+- At order $3d+1$, a triangle-free oriented graph of minimum outdegree $d$ in which every vertex has $|B_3^+(v)|+3\le3d^+(v)$ satisfies $\sum_v|B_2^+(v)|<n(2d-1)$. [Counting and equality](checkpoints/gate6/MissedTargetCounting.lean) · [Recursive catalog rule](checkpoints/gate6/MissedTargetReplay.lean)
 - **Full conjecture status:** the [capstone](checkpoints/shen_extension/Capstone.lean) replay leaves [16 open Lean contexts](evidence/README.md).
 
 ---
 
-## Exact finite-$n$ bounds for $q = 3, 4, 5, 6$
+## Exact finite-$n$ bounds for $3 \le q \le 8$
 
 | Cycle length cutoff $q$ | Sufficient $r/n$ (exact finite-$n$) | Upper cutoff for $n/r$ (rounded) | Literature comparison | CH target $1/q$ | Lean theorem |
 |---|---|---|---|---|---|
+| **$q = 3$** | **$17(n-1)\le50r$** ($N=6$, with $r\ge1$) | $n\le1+50r/17$ | Six-vertex flag bound and lexicographic products | $1/3$ | [Finite-order theorem](checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean) |
 | **$q = 3$** | **$171/500 = 0.342$** ($N=5$, rooted cuts and squares) | **$2.92398$** | HKN $0.34650$, [Xiang preprint](https://hexagonmath.org/2612.00396v1) $0.3385$ | $1/3$ | [Finite triangle theorem](checkpoints/fisher_ssnc/FiveTriangle.lean) |
 | **$q = 4$** | **$21/80 = 0.26250$** ($N = 4$ + $C_k^-$) | **$3.8095$** | Liang–Xu (2012) $0.28724$ (asymp.) | $0.25000$ | [`ch_q4_21_80`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean) |
 | **$q = 5$** | **$43/200 = 0.21500$** ($N = 3$ universal) | **$4.6512$** | Liang–Xu (2012) $0.24817$ (asymp.) | $0.20000$ | [`ch_q5_43_200`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean) |
 | **$q = 6$** | **$9/50 = 0.18000$** ($N = 3$ universal) | **$5.5556$** | — (elementary $1/5 = 0.20000$) | $0.16667$ | [`ch_q6_9_50`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean) |
+| **$q = 7$** | **$161/1000$** | $6.2112$ | Three-vertex distance flags | $1/7$ | [Cutoff seven](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean) |
+| **$q = 8$** | **$29/200$** | $6.8966$ | Three-vertex distance flags | $1/8$ | [Cutoff eight](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean) |
 
 ---
 
