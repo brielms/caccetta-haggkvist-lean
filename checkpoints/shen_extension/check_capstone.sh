@@ -909,6 +909,11 @@ for module in Fisher SullivanBridge Substitution Saturation SafeCompletion Local
   compile "checkpoints/fisher_ssnc/$module.lean"
 done
 
+# Weighted generalized Seymour and the all-q minimax bound.
+for module in GrowthBalls GrowthDeletion GrowthRecurrence GrowthCoefficient GeneralizedSeymour AllQGrowth; do
+  compile "checkpoints/fisher_ssnc/$module.lean"
+done
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 
