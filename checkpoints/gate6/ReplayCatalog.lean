@@ -2,6 +2,7 @@ import checkpoints.fisher_ssnc.EndpointInverse
 import checkpoints.gate6.InverseSignCofactor
 import checkpoints.gate6.LabelledEqualizer
 import checkpoints.shen_extension.CHForwardCatalog
+import checkpoints.shen_extension.OmittedCycleProgress
 import LeanCH.BR.BRWeightedInverseComparison
 
 namespace LeanCH.GateSixReplay
@@ -65,6 +66,17 @@ theorem incoming_changed_arc_bound {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
   rw [incoming_inverse_labelled cutoff inv unit high rows cols a b] at h
   linarith
 
+/-- Transport the changed-arc inequality through the flat state used at an
+actual attachment of the recursive capstone. -/
+theorem flat_changed_arc_bound {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
+    {H : Matrix V V ℝ} {p x : ℕ → ℚ} {c : ℚ} (cutoff : 2 ≤ q)
+    (inv : CommonInverse (realMatrix q D V) H) (flat : Closure.OmittedCycleProgress.Flat q D V x p c)
+    (a b : V) (charge : 1 ≤ (q : ℝ) * H b a) :
+    1 / (q : ℝ) - (p a : ℝ) * (x b : ℝ) / ((c : ℝ) * ((c : ℝ) - 1)) ≤
+      (Fisher.qCostMatrix q (fun i j : V => D i j = true))⁻¹ a b := by
+  obtain ⟨high, _, _, _, unit, rows, cols⟩ := flat
+  exact incoming_changed_arc_bound cutoff inv unit high rows cols a b charge
+
 /-- Every off-diagonal charge of the particular inverse already carried by
 a replay state is positive. -/
 theorem common_inverse_off_diagonal {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
@@ -103,6 +115,10 @@ attribute [aesop safe forward (immediate := [cutoff, inv])
 /-- info: 'LeanCH.GateSixReplay.incoming_changed_arc_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms incoming_changed_arc_bound
+
+/-- info: 'LeanCH.GateSixReplay.flat_changed_arc_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms flat_changed_arc_bound
 
 /-- info: 'LeanCH.GateSixReplay.common_inverse_off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

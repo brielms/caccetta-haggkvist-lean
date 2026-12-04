@@ -2173,6 +2173,11 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
           dualSource.V gateStart.x terminalPrices terminalValue := by
         have law := gateStart.flat
         rwa [hGateStartGraph,hGateStartPrices,hGateStartValue] at law
+      have hTerminalIncomingArc (a b : dualSource.V) (ha : (a : ℕ) ∈ outsideCycle)
+          (hb : (b : ℕ) ∈ outsideCycle) (edge : dualSource.D a b = true)
+          (omitted : Closure.FirstPacketBarrier.graph dualSource.D attachFamily a b = false) :=
+        LeanCH.GateSixReplay.flat_changed_arc_bound (by omega : 2 ≤ q) hPacketInverse
+          hFeederActualGateFlat a b (hPacketCharges a b ha hb edge omitted)
       have hFeederReplayOnAttachment := Closure.FeederStrictReplay.at_original
         (by omega : 2 ≤ q) (Closure.PrivateArcEndpoints.graph_free dualSource _) hDualSmaller
         hFeederActualGateFlat hPrivateFeederVertices.1 hPrivateFeederVertices.2 hBoundaryReceiver
