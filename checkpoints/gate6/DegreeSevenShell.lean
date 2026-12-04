@@ -195,7 +195,7 @@ theorem no_six_five_host {A B : Finset ℕ} (free : QFree D (A ∪ B) 3) (dis : 
 
 /-- Retain exactly the low-class quota on each low row, preserving all high
 rows and the exclusion of short cycles. -/
-private theorem trim_low {A B : Finset ℕ} {d l : ℕ} (free : QFree D (A ∪ B) 3)
+theorem trim_low {A B : Finset ℕ} {d l : ℕ} (free : QFree D (A ∪ B) 3)
     (dis : Disjoint A B) (high : ∀ x ∈ A, d ≤ (outN D (A ∪ B) x).card)
     (low : ∀ x ∈ B, l ≤ (outN D (A ∪ B) x).card) :
     ∃ E, QFree E (A ∪ B) 3 ∧ (∀ x ∈ A, d ≤ (outN E (A ∪ B) x).card) ∧
@@ -461,5 +461,9 @@ theorem exists_six_ball (free : QFree D W 3) (small : ∃ w ∈ W, (outN D W w).
 /-- info: 'LeanCH.BR.DegreeSevenShell.exists_six_ball' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms exists_six_ball
+
+/-- info: 'LeanCH.BR.DegreeSevenShell.trim_low' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms trim_low
 
 end LeanCH.BR.DegreeSevenShell

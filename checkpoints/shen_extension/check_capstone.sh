@@ -952,6 +952,8 @@ compile "checkpoints/gate6/InverseSignCofactor.lean"
 compile "checkpoints/gate6/LabelledEqualizer.lean"
 compile "checkpoints/gate6/ShellConnectivity.lean"
 compile "checkpoints/gate6/DegreeSevenShell.lean"
+compile "checkpoints/gate6/DegreeSevenSixHost.lean"
+compile "checkpoints/gate6/DegreeSevenExceptional.lean"
 compile "checkpoints/gate6/ReplayCatalog.lean"
 compile "checkpoints/gate6/ReplayCatalogTest.lean"
 for module in CatalogSyncStructuralBounds CHRootExclusions CHRuleCatalog CatalogRuleRegistration CatalogSyncBridges CatalogSyncEndpoint \
