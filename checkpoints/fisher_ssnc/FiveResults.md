@@ -6,10 +6,10 @@ For a vertex-minimal coefficient-three obstruction write \(\nu=y/s\), \(\rho=1/(
 
 | Four-vertex test | Certified feasible | Certified infeasible |
 |---|---:|---:|
-| Minimum outdegree, justified coefficient-three cuts | 1951/5639 | 8351/24137 |
-| Exact outdegree, all 130 ordinary and 347 marked cuts strengthened | 1951/5639 | 8351/24137 |
+| Minimum outdegree, justified coefficient-three cuts | 1951/5639 | 18808/54361 |
+| Exact outdegree, all 130 ordinary and 347 marked cuts strengthened | 1951/5639 | 18808/54361 |
 
-The polynomial witnesses cover the entire interval from \(1/3\) through **1951/5639** in both systems. The uniform minimum-degree dual proves **\(\rho<8351/24137\)** for a genuine minimal coefficient-three obstruction. Its improvement over \(5414/15625=0.346496\) is **0.000512654928**. The first excluded point on the grid of millionths is exactly **0.345984**. The normalized flag variables range over a compact set and the constraint matrices depend continuously on the threshold here. The real transition is the infimum of the excluded thresholds. The certificates enclose it to within \(2/136108543\) and leave its algebraic value open. [Integer witnesses and separators](endpoint_bonus_data.json.gz)
+The polynomial witnesses cover the entire interval from \(1/3\) through **1951/5639** in both systems. The uniform minimum-degree dual proves **\(\rho<18808/54361\)** for a genuine minimal coefficient-three obstruction. Its improvement over \(5414/15625=0.346496\) is **0.000512666360**. The first excluded point on the grid of millionths is exactly **0.345984**. The two endpoints are Farey neighbors. Their difference is exactly \(1/306541679\), and every rational strictly between them has denominator at least \(5639+54361=60000\). Thus \(18808/54361\) is exactly the lowest excluded rational above one third of reduced denominator at most 59,999 in each test. For real thresholds the normalized laws range over a compact set and the constraints vary continuously here. The transition is an infimum. Its exact algebraic value remains open. [Integer witnesses and separators](endpoint_bonus_data.json.gz)
 
 ### Which cuts transfer
 

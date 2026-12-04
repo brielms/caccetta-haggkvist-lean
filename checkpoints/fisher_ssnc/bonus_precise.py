@@ -42,14 +42,20 @@ def solve_precise(r, mode):
     dual = np.zeros(len(g))
     dual[start[4]] = start[3][1].dual_value
     active = np.union1d(np.argsort(slack)[:280], np.flatnonzero(dual > 1e-7))
-    for j in range(3):
+    # Every ordinary and marked law has fixed mass. Keeping its coordinate
+    # lower bounds makes every reduced auxiliary problem bounded in the laws.
+    coordinates = (np.count_nonzero(g, axis=1) == 1) & (g.max(axis=1) > 0)
+    active = np.union1d(active, np.flatnonzero(coordinates))
+    for _ in range(3):
         sy2 = a, b, g[active], bs
         ans = solve(sy2, "SDPA")
         try:
             return finish(ans, sy2, active)
         except (ValueError, AssertionError) as e:
             print("retry", mode, r, ans[2], str(e)[:90], flush=True)
-        active = np.union1d(active, np.argsort(g @ ans[1] / norm)[:450])
+        slack = g @ ans[1] / norm
+        missing = np.setdiff1d(np.flatnonzero(slack < max(ans[2], 0)), active)
+        active = np.union1d(active, missing[np.argsort(slack[missing])[:450]])
     raise ValueError("interval precision exhausted")
 
 

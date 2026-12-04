@@ -43,6 +43,16 @@ def main():
         result = certify(piece["law"], position)
         position = Fraction(piece["hi"])
         print("feasible interval", result, flush=True)
+    for key in ("uniform_upper", "all_upper"):
+        upper = Fraction(endpoint[key]["rho"])
+        assert position < upper < Fraction(5414, 15625)
+        assert upper - position < Fraction(1, 10**8)
+        assert (
+            upper.numerator * position.denominator
+            - position.numerator * upper.denominator
+            == 1
+        )
+        assert upper.denominator + position.denominator == 60000
     five = read("five_best.json.gz")
     maximum = pointwise(export(five))
     assert maximum == Fraction(five["max"]) and maximum < 0
