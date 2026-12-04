@@ -411,4 +411,8 @@ theorem excludes_base {n s q D} (hn : 0<n) (hs : 0<s) (hq2 : 2â‰¤q) (hcover : nâ
 #guard_msgs (whitespace := lax) in
 #print axioms excludes_base
 
+/-- info: 'LeanCH.BR.CHRootExclusions.cutoff_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms cutoff_two
+
 end LeanCH.BR.CHRootExclusions

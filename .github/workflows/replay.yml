@@ -93,12 +93,25 @@ jobs:
           if-no-files-found: error
           compression-level: 1
           retention-days: 2
+      - name: Restore prior catalog compiles on this verification branch
+        if: github.ref == 'refs/heads/verify/recursive-catalog-sync'
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake/build
+          key: catalog-replay-${{ runner.os }}-${{ github.sha }}
+          restore-keys: catalog-replay-${{ runner.os }}-
       - name: Verify archived evidence
         run: python3 evidence/check_snapshot.py
       # A failing file is reported as a check-run annotation, which the public
       # API shows without signing in (job logs need credentials).
       - name: Build proof dependencies
         run: bash checkpoints/shen_extension/check_capstone.sh --build-only
+      - name: Retain checked catalog objects for fix-forward verification
+        if: ${{ !cancelled() && github.ref == 'refs/heads/verify/recursive-catalog-sync' }}
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake/build
+          key: catalog-replay-${{ runner.os }}-${{ github.sha }}
       - name: Run catalog regressions before the Colab replay
         if: github.ref == 'refs/heads/verify/recursive-catalog-sync'
         run: bash checkpoints/shen_extension/check_regressions.sh

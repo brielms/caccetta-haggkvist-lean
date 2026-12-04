@@ -184,7 +184,7 @@ theorem base_zero_on_bad (p : Input) (bad : Bad p) : ruleBase p.n p.s (cutoff p)
     · rcases top with eq|⟨deg,eq⟩ <;> omega
     · omega
   have fifth : ¬(7 ≤ p.s ∧ cutoff p = 2*p.s-7 ∧ p.n+4 ≤ cutoff p*p.s) :=
-    base_exclusion p bad .fifthLow
+    base_exclusion p bad .fifthLow (by decide)
   have reach : ¬ShapeClimbAt3.WindowGWith (ShapeClimbMono.guardedBoundM (cutoff p) p.s
       projectionFloor 1) p.n p.s (cutoff p) projectionFloor := ShapeClimbMono.at_completedGM bad 1
   have climb : ¬ShapeClimbAt.WindowGWith (ShapeClimbAt.guardedBoundAt (cutoff p) p.s

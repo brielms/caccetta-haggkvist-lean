@@ -66,7 +66,10 @@ import checkpoints.shen_extension.CHRuleCatalog
 import checkpoints.shen_extension.CHExitSuppliers
 import checkpoints.shen_extension.CommonParentEndpointReplay
 import checkpoints.shen_extension.CHContextCatalog
-import checkpoints.subdiagonal.CapstoneEntry
+import checkpoints.shen_extension.CatalogSyncNative
+import checkpoints.shen_extension.CatalogSyncFisher
+import checkpoints.shen_extension.CatalogSyncGraphClasses
+import checkpoints.shen_extension.CatalogSyncOrderLaws
 import checkpoints.shen_extension.TwoHeadAncestorReplay
 import checkpoints.shen_extension.TwoParentOpposedBanks
 import checkpoints.shen_extension.TwoParentOldWeight

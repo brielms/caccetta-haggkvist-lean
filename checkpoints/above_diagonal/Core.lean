@@ -955,16 +955,13 @@ theorem noShort_of_qfree {G : CH.Digraph} {n q : ℕ}
       hw_open.snoc (mem_range.mpr hv) hclose
     exact free v (t.length + 1) (by omega) (by simpa using hlen) hw_closed
 
-/-- Bridge from `CH.HasDirectedCycleAtMost` on `Finset.range n` to vertex-set `CHdegAt q r`. -/
-theorem chdegAt_of_range {q r : ℕ} (hq : 1 ≤ q)
-    (h : ∀ (n : ℕ) (D : CH.Digraph), 0 < n → n ≤ q * r → CH.Loopless D n →
-      CH.MinOutdegreeAtLeast D n r → CH.HasDirectedCycleAtMost D n q) :
-    CHdegAt q r := by
+/-- Relabel a finite host by its ranks. Short walks and the minimum degree use the same labelling. -/
+theorem range_host_of_qfree {q r : ℕ} {D : CH.Digraph} {W : Finset ℕ} (hq : 1 ≤ q)
+    (free : QFree D W q) (deg : ∀ v ∈ W, r ≤ (outN D W v).card) :
+    ∃ G : CH.Digraph, CH.Loopless G W.card ∧ CH.MinOutdegreeAtLeast G W.card r ∧
+      QFree G (range W.card) q := by
   classical
-  intro D W ne deg free
-  by_contra! hle
   let n := W.card
-  have hn : 0 < n := card_pos.mpr ne
   let e : ℕ → ℕ := fun i => if hi : i < n then (W.equivFin.symm ⟨i, hi⟩).val else 0
   have he_mem : ∀ i < n, e i ∈ W := fun i hi => by
     simp only [e, hi, ↓reduceDIte]; exact (W.equivFin.symm ⟨i, hi⟩).property
@@ -998,7 +995,6 @@ theorem chdegAt_of_range {q r : ℕ} (hq : 1 ≤ q)
       simp only [e, hfi, ↓reduceDIte, hfin]
       simp
     exact ⟨hfi, decide_eq_true ⟨hi, hfi, hefx.symm ▸ (mem_outN.mp hx).2⟩⟩
-  have hcyc := h n G hn hle hloop hdegG
   have hfreeG : QFree G (range n) q := by
     intro a m hm1 hmq w
     have hwD : Walk D W (e a) (e a) m := by
@@ -1011,7 +1007,21 @@ theorem chdegAt_of_range {q r : ℕ} (hq : 1 ≤ q)
           exact .step (he_mem _ hj) hde ih
       exact aux w
     exact free (e a) m hm1 hmq hwD
-  exact noShort_of_qfree hfreeG hcyc
+  exact ⟨G, hloop, hdegG, hfreeG⟩
+
+/-- info: 'LeanCH.AboveDiagonal.range_host_of_qfree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms range_host_of_qfree
+
+/-- Bridge from `CH.HasDirectedCycleAtMost` on `Finset.range n` to vertex-set `CHdegAt q r`. -/
+theorem chdegAt_of_range {q r : ℕ} (hq : 1 ≤ q)
+    (h : ∀ (n : ℕ) (D : CH.Digraph), 0 < n → n ≤ q * r → CH.Loopless D n →
+      CH.MinOutdegreeAtLeast D n r → CH.HasDirectedCycleAtMost D n q) :
+    CHdegAt q r := by
+  intro D W ne deg free
+  by_contra! cap
+  obtain ⟨G, loopless, degree, hf⟩ := range_host_of_qfree hq free deg
+  exact noShort_of_qfree hf (h W.card G (card_pos.mpr ne) cap loopless degree)
 
 theorem ch_base_zero (q : ℕ) : CHdegAt q 0 := fun _ _ ne _ _ => by
   simpa using card_pos.mpr ne

@@ -73,6 +73,11 @@ fi
 
 compile() {
   local src=$1
+  local lean_options=()
+  case "$src" in
+    */CHRootExclusions*.lean|*/CHRuleCatalog*.lean|*/CHLinearClosure.lean|*/CHForwardCatalog.lean|*/PackingForwardRules.lean|*/CatalogRuleRegistration.lean|*/CatalogSync*.lean|checkpoints/above_diagonal/Core.lean)
+      lean_options=(-DwarningAsError=true) ;;
+  esac
   local out=".lake/build/lib/lean/${src%.lean}.olean"
   local key=${ch_key[$src]:-}
   if [[ -z $key ]]; then
@@ -88,14 +93,14 @@ compile() {
   if [[ -n ${GITHUB_ACTIONS:-} ]]; then
     local log status=0
     log=$(mktemp)
-    lake env lean -o "$out" "$src" > "$log" 2>&1 || status=$?
+    lake env lean "${lean_options[@]}" -o "$out" "$src" > "$log" 2>&1 || status=$?
     cat "$log"
     if ((status != 0)); then
       ci_lean_error "$src" "$log"
       return "$status"
     fi
   else
-    lake env lean -o "$out" "$src"
+    lake env lean "${lean_options[@]}" -o "$out" "$src"
   fi
   printf '%s' "$key" > "$out.key"
   compiled=$((compiled + 1))
@@ -941,7 +946,8 @@ for i in 0 2 4 6; do
 done
 compile "checkpoints/fisher_ssnc/FiveTriangle.lean"
 
-for module in CHRootExclusions CHRuleCatalog; do
+for module in CHRootExclusions CHRuleCatalog CatalogRuleRegistration CatalogSyncBridges CatalogSyncEndpoint \
+  CatalogSyncNative CatalogSyncFisher CatalogSyncGraphClasses CatalogSyncOrderLaws CatalogSyncReplayTest; do
   compile "checkpoints/shen_extension/$module.lean"
 done
 

@@ -1,0 +1,73 @@
+import checkpoints.shen_extension.CatalogRuleRegistration
+import checkpoints.shen_extension.CatalogSyncBridges
+import checkpoints.shen_extension.CHRootExclusions
+import checkpoints.graph_classes_20261130.NoOutFork
+import checkpoints.shen_extension.TightCycleSuccessor
+import checkpoints.shen_extension.CHFamilyDeclarations
+
+-- CatalogSyncBridges
+ch_catalog_forward LeanCH.BR.CatalogSync.source_free [X]
+ch_catalog_forward LeanCH.BR.CatalogSync.source_live [X]
+ch_catalog_forward LeanCH.BR.CatalogSync.source_degree [X]
+ch_catalog_forward LeanCH.BR.CatalogSync.model_free [X]
+ch_catalog_forward LeanCH.BR.CatalogSync.model_live [X]
+ch_catalog_forward LeanCH.BR.CatalogSync.bad_degree [bad]
+ch_catalog_forward LeanCH.BR.CatalogSync.bad_live [bad]
+ch_catalog_forward LeanCH.BR.CatalogSync.bad_cutoff_three [bad]
+ch_catalog_forward LeanCH.BR.CatalogSync.two_of_three [cut]
+ch_catalog_forward LeanCH.BR.CatalogSync.one_of_two [cut]
+ch_catalog_forward LeanCH.BR.CatalogSync.bad_free [bad]
+ch_catalog_forward LeanCH.BR.CatalogSync.bad_cover [bad]
+ch_catalog_forward LeanCH.BR.CatalogSync.bad_below [bad]
+ch_catalog_forward LeanCH.BR.CatalogSync.unpack_below [orders]
+ch_catalog_forward LeanCH.BR.CatalogSync.unpack_packing [orders, hq, time, size]
+ch_catalog_forward LeanCH.BR.CatalogSync.source_below [X, cap]
+ch_catalog_forward LeanCH.BR.CatalogSync.source_cover [X, order, cap]
+ch_catalog_forward LeanCH.BR.CatalogSync.model_below [X, deg, cap]
+ch_catalog_forward LeanCH.BR.CatalogSync.regular_lower [reg]
+ch_catalog_forward LeanCH.BR.CatalogSync.source_packing [X, hq, below, time, size]
+ch_catalog_forward LeanCH.BR.CatalogSync.bad_outdegree [bad]
+ch_catalog_forward LeanCH.BR.CatalogSync.carrier_outdegree [hq, hr, ne, free, degree]
+ch_catalog_forward LeanCH.BR.CatalogSync.oriented [free, hq]
+ch_catalog_forward LeanCH.BR.CatalogSync.triangle_free [free, hq]
+ch_catalog_forward LeanCH.BR.CatalogSync.fisher_equalizer [cols]
+ch_catalog_forward LeanCH.BR.CatalogSync.fisher_simplex [pos, unit]
+ch_catalog_forward LeanCH.BR.CatalogSync.carrier_weighted_growth [hq, ne, free, pos]
+ch_catalog_forward LeanCH.BR.CatalogSync.model_weighted_growth [X, hq]
+ch_catalog_forward LeanCH.BR.CatalogSync.model_modular_false [X, hq, small, clusters]
+ch_catalog_forward LeanCH.BR.CatalogSync.strict_smallRow_false [small, live, pos, high]
+ch_catalog_forward LeanCH.BR.CatalogSync.semidegree_false [hq, ne, free, outgoing, incoming, tooSmall]
+ch_catalog_forward LeanCH.BR.CatalogSync.noOutFork_of_inRound [hq, free, ord]
+ch_catalog_forward LeanCH.BR.CatalogSync.bad_noOutFork_false [bad, fork]
+ch_catalog_forward LeanCH.BR.CatalogSync.bad_noInFork_false [bad, fork]
+ch_catalog_forward LeanCH.BR.CatalogSync.bad_cubic_false [bad, wide, cube]
+ch_catalog_forward LeanCH.BR.CatalogSync.regular_degree_vertex [reg, hu, bound]
+ch_catalog_forward LeanCH.BR.CatalogSync.bad_density_three [bad, cut]
+ch_catalog_forward LeanCH.BR.CatalogSync.carrier_density_three [cut, free, ne, degree]
+ch_catalog_forward LeanCH.BR.CatalogSync.bad_density_five_flag [bad, cut]
+ch_catalog_forward LeanCH.BR.CatalogSync.carrier_density_five_flag [cut, free, ne, degree]
+ch_catalog_forward LeanCH.BR.CatalogSync.bad_density_four [bad, cut]
+ch_catalog_forward LeanCH.BR.CatalogSync.carrier_density_four [cut, free, ne, degree]
+ch_catalog_forward LeanCH.BR.CatalogSync.bad_density_five [bad, cut]
+ch_catalog_forward LeanCH.BR.CatalogSync.carrier_density_five [cut, free, ne, degree]
+ch_catalog_forward LeanCH.BR.CatalogSync.bad_density_six [bad, cut]
+ch_catalog_forward LeanCH.BR.CatalogSync.carrier_density_six [cut, free, ne, degree]
+ch_catalog_forward LeanCH.BR.CatalogSync.repair_join [marks]
+ch_catalog_forward LeanCH.BR.CatalogSync.orbit_sat [geometry]
+ch_catalog_forward LeanCH.BR.CatalogSync.flat_defect_omissions [X, hq, join, sat]
+ch_catalog_forward LeanCH.BR.CatalogSync.repair_slack_row [X, cycles, children, pos, unit, rows, mem, slack]
+
+-- CHRootExclusions
+ch_catalog_forward LeanCH.BR.CHRootExclusions.smallRow_of_noInFork [hq, free, fork]
+ch_catalog_forward LeanCH.BR.CHRootExclusions.order_of_smallRow [small, ne, degree]
+ch_catalog_forward LeanCH.BR.CHRootExclusions.growth_order [hq, ne, free, degree, incoming]
+
+-- NoOutFork
+ch_catalog_forward LeanCH.BR.OutFork.smallRow_of_noOutFork [q3, free, noFork]
+ch_catalog_forward LeanCH.BR.OutFork.order_of_noOutFork [q3, free, noFork, ne, deg]
+ch_catalog_forward LeanCH.BR.OutFork.strict_model_has_outFork [model, q3]
+
+-- TightCycleSuccessor
+ch_catalog_forward LeanCH.BR.ShenCycleSuccessor.regular_source [X]
+
+ch_catalog_axioms LeanCH.BR.CatalogSync.density_order

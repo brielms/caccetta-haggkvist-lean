@@ -93,7 +93,7 @@ theorem cutoff_six {p : Input} (q6 : cutoff p=6) (win : Window p.n p.s (cutoff p
   obtain ⟨c,_,bc,cn,cs,cc⟩ := descends bad (by omega) win
   have low := (remaining_from_run c bc).1
   have three : cutoff c=3 := by omega
-  exact base_exclusion c bc .nonedgeRatio ⟨three,by simpa only [cn,cs] using ratio⟩
+  exact base_exclusion c bc .nonedgeRatio (by decide) ⟨three,by simpa only [cn,cs] using ratio⟩
 
 /-- In the previously reduced region this step removes exactly an even
 cutoff and a minimum amount of order slack. -/

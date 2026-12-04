@@ -6,6 +6,10 @@ namespace LeanCH.BR.CHForwardCatalog
 open Lean Meta Elab Tactic Aesop
 open Batteries (BinomialHeap)
 
+/-- Select rules whose individual matches are reported by a timed comparison. -/
+initialize catalogTraceRule : TagAttribute ←
+  registerTagAttribute `ch_catalog_trace "report this rule's applications in a timed CH replay"
+
 private abbrev Queue := BinomialHeap ForwardRuleMatch ForwardRuleMatch.le
 
 /-- Work done by one saturation, reported with CH_REPLAY_TIMING. -/
@@ -129,7 +133,15 @@ where
       let some (m,queue) := queue.deleteMin | return (goal,tally)
       if m.rule.name.phase == .unsafe || m.anyHyp erasedHyps.contains then
         return ← go fs queue erasedHyps known goal tally
+      let old := tally
       let (result,tally) ← applyMatch goal m known tally
+      if catalogTraceRule.hasTag (← getEnv) m.rule.name.name && (← IO.getEnv "CH_REPLAY_TIMING").isSome then
+        let status := if result.isSome then "added" else if tally.remembered > old.remembered then "remembered"
+          else if tally.verbatim > old.verbatim then "verbatim" else if tally.reducible > old.reducible then "reducible"
+          else "unproved"
+        logInfo m!"CH-RULE {← goal.getTag} {m.rule.name.name} {status}"
+        if let some (_,_,_,statement) := result then
+          logInfo m!"CH-RULE-FACT {← goal.getTag} {m.rule.name.name} {statement}"
       let some (goal,hyp,removedHyps,statement) := result
         | return ← go fs queue erasedHyps known goal tally
       goal.withContext do
