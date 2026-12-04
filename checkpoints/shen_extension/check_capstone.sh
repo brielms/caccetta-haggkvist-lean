@@ -935,6 +935,9 @@ for i in 0 2 4 6; do
 done
 compile "checkpoints/fisher_ssnc/FiveTriangle.lean"
 
+compile "checkpoints/gate6/InverseSignCritical.lean"
+compile "checkpoints/gate6/ShellConnectivity.lean"
+
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report
 
