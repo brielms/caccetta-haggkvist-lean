@@ -917,6 +917,9 @@ done
 # Four-vertex triangle certificate with all three-root subset cuts available.
 compile "checkpoints/fisher_ssnc/CdfDistFlagData.lean"
 compile "checkpoints/fisher_ssnc/CdfDistFlag.lean"
+for module in CdfLaw CdfMoment CdfRoot CdfVarianceFlagData CdfVarianceFlag; do
+  compile "checkpoints/fisher_ssnc/$module.lean"
+done
 
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report

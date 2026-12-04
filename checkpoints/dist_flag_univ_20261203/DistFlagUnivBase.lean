@@ -135,7 +135,7 @@ private lemma binTree_get_of_all {α : Type*} {P : α → Bool} :
 private lemma lt_zero_of_isNegZ {z : ℤ} (h : isNegZ z = true) : z < 0 :=
   of_decide_eq_true h
 
-private lemma sum_psd_nonneg {n nf rk : ℕ} {psdL psdQ : BinTree (BinTree ℤ)}
+lemma sum_psd_nonneg {n nf rk : ℕ} {psdL psdQ : BinTree (BinTree ℤ)}
     (hchk : checkPsdBlock nf rk psdL psdQ = true)
     (f : Fin n → ℕ) (hf : ∀ w : Fin n, f w ≤ nf) :
     (0 : ℤ) ≤ ∑ w : Fin n, ∑ z : Fin n, (psdQ.get (f w)).get (f z) := by
@@ -1138,9 +1138,15 @@ private lemma symVal4Q3_perm_eq {p qden n : ℕ} (cert : DistCert4Q3 p qden)
   rw [h1, hsum t]
   exact Fintype.sum_equiv (Equiv.mulLeft σ) (fun τ => F (σ * τ)) F (fun τ => by simp [F])
 
-/-- **Master Exact Finite-`n` Zero-Blowup `N = 4` Universal Soundness Theorem (`q = 3`).** -/
-theorem dist_flag_univ_n4_q3 {p qden : ℕ} (cert : DistCert4Q3 p qden)
-    (hpsd : checkAllPsdQ3 cert = true)
+/-- A certificate may add a globally nonnegative indegree moment to its one-root Gram block. -/
+theorem dist_flag_univ_n4_q3_of_root {p qden : ℕ} (cert : DistCert4Q3 p qden)
+    (gram : BinTree (BinTree ℤ))
+    (hpsd : checkAllPsdQ3 (p := p) (qden := qden) { cert with psdQ1 := gram } = true)
+    (hroot : ∀ {n r : ℕ} (G : CH.Digraph), 0 < n → CH.Loopless G n →
+      CH.MinOutdegreeAtLeast G n r → p * n ≤ qden * r → ¬CH.HasDirectedCycleAtMost G n 3 →
+      let f := fun u w : Fin n => pairId3 (distCap G n 3 u w, distCap G n 3 w u)
+      (0 : ℤ) ≤ ∑ u : Fin n, ∑ _v : Fin n, ∑ w : Fin n, ∑ z : Fin n,
+        (cert.psdQ1.get (f u w)).get (f u z))
     (hcuts : checkAllCuts3Q3 cert = true)
     (hquads : checkAllQuadsQ3 cert = true) :
     ∀ (n r : ℕ) (G : CH.Digraph),
@@ -1177,10 +1183,7 @@ theorem dist_flag_univ_n4_q3 {p qden : ℕ} (cert : DistCert4Q3 p qden)
       simp only [Finset.sum_add_distrib]
       refine add_nonneg (add_nonneg (add_nonneg ?_ ?_) (add_nonneg (add_nonneg ?_ ?_) ?_))
         (add_nonneg (add_nonneg (add_nonneg ?_ ?_) ?_) ?_)
-      · -- t1 PSD block
-        refine Finset.sum_nonneg fun u _ => Finset.sum_nonneg fun _ _ => ?_
-        exact sum_psd_nonneg hP1 (fun x => pairId3 (P u x))
-          (fun x => Nat.le_of_lt (spec3.hpairId_lt _ (hP_mem u x)))
+      · exact hroot G hn hloop hdeg hbound hnoq
       · -- four t2 PSD blocks
         refine Finset.sum_nonneg fun u _ => Finset.sum_nonneg fun v _ => ?_
         split_ifs
@@ -1384,7 +1387,29 @@ theorem dist_flag_univ_n4_q3 {p qden : ℕ} (cert : DistCert4Q3 p qden)
       simpa using this
     linarith
 
+/-- **Master Exact Finite-`n` Zero-Blowup `N = 4` Universal Soundness Theorem (`q = 3`).** -/
+theorem dist_flag_univ_n4_q3 {p qden : ℕ} (cert : DistCert4Q3 p qden)
+    (hpsd : checkAllPsdQ3 cert = true)
+    (hcuts : checkAllCuts3Q3 cert = true)
+    (hquads : checkAllQuadsQ3 cert = true) :
+    ∀ (n r : ℕ) (G : CH.Digraph),
+      0 < n → CH.Loopless G n → CH.MinOutdegreeAtLeast G n r → p * n ≤ qden * r →
+      CH.HasDirectedCycleAtMost G n 3 := by
+  apply dist_flag_univ_n4_q3_of_root cert cert.psdQ1 hpsd _ hcuts hquads
+  intro n r G _ _ _ _ _
+  dsimp only
+  simp only [checkAllPsdQ3, Bool.and_eq_true] at hpsd
+  refine Finset.sum_nonneg fun u _ => Finset.sum_nonneg fun _ _ => ?_
+  apply sum_psd_nonneg hpsd.1.1.1.1.1.1.1.1
+  intro w
+  unfold pairId3
+  split <;> decide
+
 /-! ### 6. Guarded Axiom Verification -/
+
+/-- info: 'LeanCH.DistFlagUniv.dist_flag_univ_n4_q3_of_root' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms dist_flag_univ_n4_q3_of_root
 
 /-- info: 'LeanCH.DistFlagUniv.dist_flag_univ_n3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
