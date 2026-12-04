@@ -397,6 +397,13 @@ mkdir -p .lake/build/lib/lean/checkpoints/graph_classes_20261130
 compile "checkpoints/graph_classes_20261130/NoOutFork.lean"
 compile "checkpoints/graph_classes_20261130/DominanceCycle.lean"
 compile "checkpoints/graph_classes_20261130/CommonExitMargin.lean"
+compile "checkpoints/graph_classes_20261130/OutForkDefect.lean"
+compile "checkpoints/graph_classes_20261130/TerminalClusterDefect.lean"
+compile "checkpoints/graph_classes_20261130/RecursiveClusterTower.lean"
+compile "checkpoints/graph_classes_20261130/ClusterNonModularity.lean"
+compile "checkpoints/graph_classes_20261130/FlatDefectCollapse.lean"
+compile "checkpoints/graph_classes_20261130/EntryAndSlackDefect.lean"
+compile "checkpoints/graph_classes_20261130/CleanParentIdentities.lean"
 
 # Layer-profile laws for near-flat BFS profiles and the climb registry built on them,
 # in import order, then the public statement.
@@ -841,6 +848,60 @@ done
 
 for module in RowPacking Order Winding CapstoneEntry; do
   compile "checkpoints/subdiagonal/$module.lean"
+done
+
+# Exact finite-n zero-blowup N = 4 layered-ball + co-in-ball distance flag-algebra bound
+# (q = 4: 21 * n <= 80 * r, alpha = 0.26250, n / r >= 3.8095).
+lake build LeanCH.BR.CH.Conjecture
+for src in \
+  checkpoints/dist_flag_n4_20261203/DistFlagN4Base.lean \
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Data.lean; do
+  compile "$src"
+done
+dist_flag_n4_shards=(
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_0.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_1.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_2.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_3.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_4.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_5.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_6.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_7.lean
+)
+for ((i = 0; i < ${#dist_flag_n4_shards[@]}; i += 2)); do
+  compile "${dist_flag_n4_shards[i]}" &
+  p1=$!
+  if (( i + 1 < ${#dist_flag_n4_shards[@]} )); then
+    compile "${dist_flag_n4_shards[i+1]}" &
+    p2=$!
+    wait "$p1"
+    wait "$p2"
+  else
+    wait "$p1"
+  fi
+done
+for src in \
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4.lean \
+  checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean; do
+  compile "$src"
+done
+
+# Universal zero-blowup distance flag-algebra bounds (q = 3, 5, 6):
+#   q = 3 (N = 4): 17 * n <= 49 * r (alpha = 0.34694, n / r >= 2.8824)
+#   q = 5 (N = 3): 43 * n <= 200 * r (alpha = 0.21500, n / r >= 4.6512)
+#   q = 6 (N = 3):  9 * n <= 50 * r (alpha = 0.18000, n / r >= 5.5556)
+compile "checkpoints/dist_flag_univ_20261203/DistFlagUnivBase.lean"
+compile "checkpoints/dist_flag_univ_20261203/DistFlagUniv_q5.lean" &
+p1=$!
+compile "checkpoints/dist_flag_univ_20261203/DistFlagUniv_q6.lean" &
+p2=$!
+wait "$p1"
+wait "$p2"
+for src in \
+  checkpoints/dist_flag_univ_20261203/DistFlagUniv_q3Data.lean \
+  checkpoints/dist_flag_univ_20261203/DistFlagUniv_q3.lean \
+  checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean; do
+  compile "$src"
 done
 
 # Weighted second neighborhoods. Later modules use the earlier Fisher lifts.
