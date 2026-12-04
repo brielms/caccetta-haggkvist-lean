@@ -5,10 +5,10 @@ open Lean Meta Elab Tactic
 
 private def integerType (t : Expr) : Bool := t.isConstOf ``Nat || t.isConstOf ``Int
 
-/-- Only these projections and the cutoff may act as opaque integer variables. -/
+/-- Treat named order parameters and finite cardinalities as variables without opening their arguments. -/
 private def parameter (e : Expr) : Bool :=
   e.isFVar || [`LeanCH.BR.CHRuleCatalog.Input.n, `LeanCH.BR.CHRuleCatalog.Input.s,
-    `LeanCH.BR.CHRuleCatalog.cutoff, `CH.ceilDiv].contains (e.getAppFn.constName?.getD Name.anonymous)
+    `LeanCH.BR.CHRuleCatalog.cutoff, `CH.ceilDiv, `Finset.card, `Fintype.card].contains (e.getAppFn.constName?.getD Name.anonymous)
 
 private partial def atoms (e : Expr) : Option (Array Expr) := do
   let e := e.consumeMData
@@ -21,7 +21,7 @@ private partial def atoms (e : Expr) : Option (Array Expr) := do
   let b ← args.back?
   let a ← args[args.size-2]?
   unless [``HAdd.hAdd, ``HSub.hSub, ``Nat.add, ``Nat.sub, ``Int.add, ``Int.sub].contains fn ||
-      ([``HMul.hMul, ``Nat.mul, ``Int.mul].contains fn && (a.nat?.isSome || b.nat?.isSome)) do failure
+      ([``HMul.hMul, ``Nat.mul, ``Int.mul].contains fn && (a.int?.isSome || b.int?.isSome || a.isRawNatLit || b.isRawNatLit)) do failure
   return (← atoms a) ++ (← atoms b)
 
 private def sides (p : Expr) : Option (Expr × Expr) := do
@@ -30,11 +30,13 @@ private def sides (p : Expr) : Option (Expr × Expr) := do
     return (a,b)
   let fn ← p.getAppFn.constName?
   let args := p.getAppArgs
-  if [``LT.lt, ``LE.le].contains fn then
+  if [``LT.lt, ``LE.le, ``GT.gt, ``GE.ge].contains fn then
     guard (args.size == 4 && integerType args[0]!)
   else
     guard ([``Nat.lt, ``Nat.le, ``Int.lt, ``Int.le].contains fn && args.size == 2)
-  return (args[args.size-2]!, args.back!)
+  let a := args[args.size-2]!
+  let b := args.back!
+  return if fn == ``GT.gt || fn == ``GE.ge then (b,a) else (a,b)
 
 /-- Run omega on a closed implication. Numeric parameters are bound afresh, so
 the solver has no access to graph definitions, local instances, or other hypotheses. -/
@@ -50,7 +52,7 @@ def closeLinear (g : MVarId) : TacticM Unit := do
       let some left := atoms a | continue
       let some right := atoms b | continue
       seen := seen.insert t
-      let strict := [``LT.lt, ``Nat.lt, ``Int.lt].contains (t.getAppFn.constName?.getD .anonymous)
+      let strict := [``LT.lt, ``GT.gt, ``Nat.lt, ``Int.lt].contains (t.getAppFn.constName?.getD .anonymous)
       let entry := (t, d.toExpr, left ++ right)
       if let some (other,idx) := orders[(b,a)]? then
         if strict || other then

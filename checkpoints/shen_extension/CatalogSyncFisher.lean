@@ -26,6 +26,8 @@ ch_catalog_forward LeanCH.Fisher.Growth.qfree_degree_vertex [hq, hn, free]
 ch_catalog_forward LeanCH.Fisher.Growth.qfree_semidegree [hq, hn, free, lo, li]
 
 -- OutdegreeGrowth
+ch_catalog_forward LeanCH.Fisher.Growth.full_radius_coefficient [hm]
+ch_catalog_forward LeanCH.Fisher.Growth.log_lt_full_radius_coefficient [hm]
 ch_catalog_forward LeanCH.Fisher.Growth.full_radius_row [hm, limit, free, hw]
 ch_catalog_forward LeanCH.Fisher.Growth.full_radius_matrix [hm, limit, free]
 ch_catalog_forward LeanCH.Fisher.Growth.qfree_outdegree_matrix [hq, hn, free]
@@ -47,6 +49,9 @@ ch_catalog_forward LeanCH.Fisher.commonFisher_inRound_substitution [ori, ord, bl
 ch_catalog_forward LeanCH.Fisher.law_inRound_tournament_substitution [ori, ord, orient, complete, hc]
 
 -- SeymourHomotopy
+ch_catalog_forward LeanCH.Fisher.mixed_column_identity [ori, hp]
+ch_catalog_forward LeanCH.Fisher.mixedLoad_interval [sey, ch, lo, hi]
+ch_catalog_forward LeanCH.Fisher.mixed_deletion_budget [bad, good, first, second, potential]
 ch_catalog_forward LeanCH.Fisher.mixedLoad_of_losing_seymour [ori, tri, hp, lose, good, ht]
 ch_catalog_forward LeanCH.Fisher.mixed_row_of_law [ori, tri, law, hw]
 ch_catalog_forward LeanCH.Fisher.degree_of_mixed_columns [lo, hi, hp, bound, outD, inD]
@@ -89,6 +94,23 @@ ch_catalog_forward LeanCH.Fisher.Growth.endpoint_cut_moment [ori, tri, hw, eq, p
 
 -- TwoSeymourVertices
 ch_catalog_forward LeanCH.BR.TwoSeymour.exists_two_goodVertices [hr, hsl]
+
+namespace LeanCH.Fisher.CatalogHomotopy
+variable {I : Type*} [Fintype I]
+
+theorem equalized_at_one {A : I → I → Prop} {p : I → ℝ} {c : ℝ}
+    (eq : Equalized (qLoad 3 A) p c) : Equalized (mixedLoad A 1) p c :=
+  fun z positive => (mixedLoad_one A p z).trans (eq z positive)
+
+theorem supported_skew {A : I → I → Prop} {t c : ℝ} {p : I → ℝ}
+    (eq : Equalized (mixedLoad A t) p c) :
+    ∀ z, 0 < p z → seyLoad A p z + t*(weight p (fun i => A i z)-weight p (A z)) = c :=
+  fun z positive => (mixedLoad_skew A t p z).symm.trans (eq z positive)
+
+ch_catalog_forward equalized_at_one [eq]
+ch_catalog_forward supported_skew [eq]
+
+end LeanCH.Fisher.CatalogHomotopy
 
 -- A single attaining vertex creates no graph or smaller carrier.
 ch_family_split_result LeanCH.Fisher.Growth.qfree_degree_vertex

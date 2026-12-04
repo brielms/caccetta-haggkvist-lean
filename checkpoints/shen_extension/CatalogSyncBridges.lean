@@ -93,13 +93,21 @@ theorem carrier_outdegree {q r D V} (hq : 2 ≤ q) (hr : 0 < r) (ne : Finset.Non
     1 + Fisher.Growth.coefficient (2*(q/2)+1)*r ≤ (V.card : ℝ) :=
   (Fisher.Growth.qfree_outdegree_only hq hr ne free degree).1
 
-theorem oriented {D V q} (free : QFree D V q) (hq : 2 ≤ q) :
-    ∀ i j : V, D i j = true → ¬ D j i = true :=
-  fun i j => digonfree free hq i.2 j.2
+/-- Restrict the cutoff to three on the existing carrier. -/
+theorem three_free {D V q} (free : QFree D V q) (hq : 3 ≤ q) : QFree D V 3 :=
+  free.mono_bound hq
 
-theorem triangle_free {D V q} (free : QFree D V q) (hq : 3 ≤ q) :
-    ∀ i j k : V, D i j = true → D j k = true → ¬ D k i = true :=
-  fun i j k ij jk ki => free i 3 (by decide) hq (.step j.2 ij (.step k.2 jk (.step i.2 ki (.refl _))))
+theorem carrier_three_semidegree {D V q r t} (free : QFree D V q) (hq : 3 ≤ q)
+    (ne : Finset.Nonempty V) (degree : ∀ u ∈ V, r ≤ (outN D V u).card)
+    (incoming : ∀ u ∈ V, t ≤ (inN D V u).card) : 2*r+t < V.card := by
+  obtain ⟨u,hu,h⟩ := Fisher.qfree_three_degree_vertex ne (free.mono_bound hq)
+  have lo := degree u hu
+  have li := incoming u hu
+  omega
+
+theorem subtype_noOutFork {D V} (fork : OutFork.NoOutFork D V) :
+    ∀ i a b : V, D i a = true → D i b = true → a ≠ b → D a b = true ∨ D b a = true :=
+  fun i a b ia ib ne => fork i i.2 a a.2 b b.2 (fun e => ne (Subtype.ext e)) ia ib
 
 /-- Restrict the actual column price to this carrier, preserving its value. -/
 theorem fisher_equalizer {D : CH.Digraph} {V : Finset ℕ} {q} {p : ℕ → ℚ} {c : ℚ}
@@ -122,6 +130,32 @@ theorem fisher_simplex {V : Finset ℕ} {p : ℕ → ℚ} (pos : ∀ i ∈ V, 0 
   · apply (Finset.sum_coe_sort V (fun i => (p i : ℝ))).trans
     unfold mass at unit
     exact_mod_cast unit
+
+theorem fisher_positive {V : Finset ℕ} {p : ℕ → ℚ} (pos : ∀ i ∈ V, 0 < p i) :
+    ∀ i : V, (0 : ℝ) < p i := fun i => by exact_mod_cast pos i i.2
+
+/-- The cone inequalities use the actual full-support price and its value, on this carrier. -/
+private theorem inverse_bounds {q D V} {p : ℕ → ℚ} {c : ℚ} (hq : 2 ≤ q) (ne : Finset.Nonempty V)
+    (cols : ∀ i ∈ V, col q D V p i = c) (high : 1 < c)
+    (pos : ∀ i ∈ V, 0 < p i) (unit : mass V p = 1) :
+    let x := (Fisher.qCostMatrix q (fun i j : V => D i j = true))⁻¹.mulVec (fun _ => 1)
+    (∀ i, 0 < x i) ∧ ∑ i, x i < 1 := by
+  let _ : Nonempty V := ⟨⟨ne.choose,ne.choose_spec⟩⟩
+  apply (Fisher.q_bad_equalizer_iff_inverse q hq _).mp
+  exact ⟨_, fisher_simplex pos unit, fisher_positive pos, (c : ℝ), by exact_mod_cast high,
+    fun i => fisher_equalizer cols i (fisher_positive pos i)⟩
+
+theorem inverse_row_positive {q D V} {p : ℕ → ℚ} {c : ℚ} (hq : 2 ≤ q) (ne : Finset.Nonempty V)
+    (cols : ∀ i ∈ V, col q D V p i = c) (high : 1 < c)
+    (pos : ∀ i ∈ V, 0 < p i) (unit : mass V p = 1) :
+    ∀ i, 0 < (Fisher.qCostMatrix q (fun i j : V => D i j = true))⁻¹.mulVec (fun _ => 1) i :=
+  (inverse_bounds hq ne cols high pos unit).1
+
+theorem inverse_mass_lt_one {q D V} {p : ℕ → ℚ} {c : ℚ} (hq : 2 ≤ q) (ne : Finset.Nonempty V)
+    (cols : ∀ i ∈ V, col q D V p i = c) (high : 1 < c)
+    (pos : ∀ i ∈ V, 0 < p i) (unit : mass V p = 1) :
+    ∑ i, (Fisher.qCostMatrix q (fun i j : V => D i j = true))⁻¹.mulVec (fun _ => 1) i < 1 :=
+  (inverse_bounds hq ne cols high pos unit).2
 
 theorem carrier_weighted_growth {q D V} {w : ℕ → ℚ} (hq : 3 ≤ q) (ne : Finset.Nonempty V)
     (free : QFree D V q) (pos : ∀ i ∈ V, 0 < w i) :
@@ -148,23 +182,6 @@ theorem semidegree_false {q r D V} (hq : 3 ≤ q) (ne : Finset.Nonempty V) (free
     (tooSmall : (V.card : ℝ) < 1 + (Fisher.Growth.coefficient q + 1)*r) : False := by
   have bound := CHRootExclusions.growth_order hq ne free outgoing incoming
   linarith only [bound,tooSmall]
-
-
-/-- Cyclic distances order the two heads of every out-fork on these original labels. -/
-theorem noOutFork_of_inRound {D : CH.Digraph} {n q : ℕ} (hq : 1 ≤ q)
-    (free : QFree D (range n) q) (ord : Fisher.InRoundOrder (fun i j : Fin n => D i j = true)) :
-    OutFork.NoOutFork D (range n) := by
-  intro i hi a ha b hb ne ia ib
-  let I : Fin n := ⟨i, mem_range.mp hi⟩
-  let A : Fin n := ⟨a, mem_range.mp ha⟩
-  let B : Fin n := ⟨b, mem_range.mp hb⟩
-  let _ : NeZero n := ⟨(lt_of_le_of_lt (Nat.zero_le i) (mem_range.mp hi)).ne'⟩
-  have ai : A ≠ I := fun e => loopfree free hq hi (show D i i = true by rwa [show a = i from congrArg Fin.val e] at ia)
-  have bi : B ≠ I := fun e => loopfree free hq hi (show D i i = true by rwa [show b = i from congrArg Fin.val e] at ib)
-  have distinct : (A-I).val ≠ (B-I).val := fun e => ne (congrArg Fin.val (sub_left_inj.mp (Fin.ext e)))
-  rcases lt_or_gt_of_ne distinct with h | h
-  · exact Or.inl (ord I B A ib ai h)
-  · exact Or.inr (ord I A B ia bi h)
 
 theorem bad_noOutFork_false {p : Input} (bad : Bad p) (fork : OutFork.NoOutFork p.D (range p.n)) : False :=
   exclusion_from_run p bad .noOutFork fork
@@ -228,6 +245,20 @@ theorem bad_density_six {p : Input} (bad : Bad p) (cut : 6 ≤ cutoff p) :
 theorem carrier_density_six {q r D V} (cut : 6 ≤ q) (free : QFree D V q) (ne : V.Nonempty)
     (degree : ∀ i ∈ V, r ≤ (outN D V i).card) : 50*r < 9*V.card :=
   density_order (@Results.ch_q6_9_50) (by decide) cut free ne degree
+
+theorem bad_density_cdf {p : Input} (bad : Bad p) (cut : 3 ≤ cutoff p) :
+    100000000*p.s < 34665421*p.n := lt_of_not_ge fun fit => exclusion_from_run p bad .densityCdf ⟨cut,fit⟩
+
+theorem carrier_density_cdf {q r D V} (cut : 3 ≤ q) (free : QFree D V q) (ne : V.Nonempty)
+    (degree : ∀ i ∈ V, r ≤ (outN D V i).card) : 100000000*r < 34665421*V.card :=
+  density_order (@Fisher.CdfFlags.ch_q3_34665421_100000000) (by decide) cut free ne degree
+
+theorem bad_density_cdf_variance {p : Input} (bad : Bad p) (cut : 3 ≤ cutoff p) :
+    250000*p.s < 86659*p.n := lt_of_not_ge fun fit => exclusion_from_run p bad .densityCdfVariance ⟨cut,fit⟩
+
+theorem carrier_density_cdf_variance {q r D V} (cut : 3 ≤ q) (free : QFree D V q) (ne : V.Nonempty)
+    (degree : ∀ i ∈ V, r ≤ (outN D V i).card) : 250000*r < 86659*V.card :=
+  density_order (@Fisher.CdfFlags.Variance.ch_q3_86659_250000) (by decide) cut free ne degree
 
 open Function Closure Closure.PairedFamilyLoop Closure.RawRepairAlternative
   Closure.FirstPacketBarrier Closure.MarkedCyclePeeling

@@ -5,6 +5,9 @@ import checkpoints.above_diagonal.AboveDiagonalAll
 import checkpoints.kernel_20261201.PublicPairBoost
 import checkpoints.fisher_ssnc.OutdegreeGrowth
 import checkpoints.fisher_ssnc.FiveTriangle
+import checkpoints.fisher_ssnc.CdfDistFlag
+import checkpoints.fisher_ssnc.CdfVarianceFlag
+import checkpoints.shen_extension.CatalogSyncStructuralBounds
 import LeanCH.BR.BRWeightedArcCore
 
 namespace LeanCH.BR.CHRootExclusions
@@ -72,6 +75,13 @@ theorem excludes {n s q D} (hn : 0<n) (hs : 0<s) (hq2 : 2≤q) (hcover : n≤q*s
     obtain ⟨vs, cycle, length⟩ := hit
     exact missing ⟨vs, cycle, length.trans le⟩
   cases g with
+  | densityCdf => exact fun ⟨le,fit⟩ => short le (Fisher.CdfFlags.ch_q3_34665421_100000000 D hn hloop hdegree fit)
+  | densityCdfVariance => exact fun ⟨le,fit⟩ => short le (Fisher.CdfFlags.Variance.ch_q3_86659_250000 D hn hloop hdegree fit)
+  | missingStar => exact fun ⟨_,star⟩ => CatalogSync.missing_star_false free hq hs deg star
+  | missingMatchingThree =>
+    rintro ⟨rfl,matching⟩
+    exact cap.not_gt (order_of_smallRow (CatalogSync.smallRow_three_of_law free
+      (CatalogSync.missing_matching_law free (by decide) ne matching)) ne deg)
   | densityThree => exact fun ⟨le, fit⟩ => short le (Results.ch_q3_17_49 D hn hloop hdegree fit)
   | fiveTriangle => exact fun ⟨le, fit⟩ => short le (Fisher.Five.ch_q3_171_500 D hn hloop hdegree fit)
   | densityFour => exact fun ⟨le, fit⟩ => short le (Results.ch_q4_21_80 D hn hloop hdegree fit)

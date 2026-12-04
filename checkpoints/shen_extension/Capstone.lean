@@ -70,6 +70,8 @@ import checkpoints.shen_extension.CatalogSyncNative
 import checkpoints.shen_extension.CatalogSyncFisher
 import checkpoints.shen_extension.CatalogSyncGraphClasses
 import checkpoints.shen_extension.CatalogSyncOrderLaws
+import checkpoints.shen_extension.CatalogSyncFisherLaws
+import checkpoints.shen_extension.CatalogSyncStructure
 import checkpoints.shen_extension.TwoHeadAncestorReplay
 import checkpoints.shen_extension.TwoParentOpposedBanks
 import checkpoints.shen_extension.TwoParentOldWeight

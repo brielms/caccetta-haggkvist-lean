@@ -178,6 +178,7 @@ compile "checkpoints/graph_classes_20261130/RecursiveClusterTower.lean"
 compile "checkpoints/graph_classes_20261130/ClusterNonModularity.lean"
 compile "checkpoints/fisher_ssnc/GrowthRecurrence.lean"
 compile "checkpoints/fisher_ssnc/GrowthCoefficient.lean"
+compile "checkpoints/fisher_ssnc/Fisher.lean"
 for module in CHRootExclusionsCore CHRuleCatalogCore CHExitSuppliers CHContextCatalog; do
   compile "checkpoints/shen_extension/$module.lean"
 done
@@ -946,8 +947,8 @@ for i in 0 2 4 6; do
 done
 compile "checkpoints/fisher_ssnc/FiveTriangle.lean"
 
-for module in CHRootExclusions CHRuleCatalog CatalogRuleRegistration CatalogSyncBridges CatalogSyncEndpoint \
-  CatalogSyncNative CatalogSyncFisher CatalogSyncGraphClasses CatalogSyncOrderLaws CatalogLinearReplayTest CatalogSyncReplayTest; do
+for module in CatalogSyncStructuralBounds CHRootExclusions CHRuleCatalog CatalogRuleRegistration CatalogSyncBridges CatalogSyncEndpoint \
+  CatalogSyncNative CatalogSyncFisher CatalogSyncGraphClasses CatalogSyncOrderLaws CatalogSyncFisherLaws CatalogSyncStructure CatalogLinearReplayTest CatalogSyncReplayTest; do
   compile "checkpoints/shen_extension/$module.lean"
 done
 

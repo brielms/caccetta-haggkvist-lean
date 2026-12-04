@@ -105,3 +105,53 @@ ch_catalog_forward LeanCH.Results.retained_suffix_flat_until_last_two [free, hu,
 ch_catalog_forward LeanCH.Results.joint_level_successor_floor [sound, cert, free, hu, reg, r3, rq, strip, k1, half, time, ind, tri, fit, slack, prices, clock, low, terminal]
 ch_catalog_forward LeanCH.Results.all_prefix_level_floor [cert, free, hu, reg, r3, rq, strip, k1, half, time, ind, tri, fit, slack, prices, clock, low, terminal]
 
+
+namespace LeanCH.BR.CatalogOrderLaws
+open Finset BRq2 BRq3
+
+theorem tight_three_ball {D V r u j} (boundary : Compose.Boundary.BoundaryRegular 3 r)
+    (free : QFree D V 3) (size : V.card = 3*r+1) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (hu : u ∈ V) (time : j ≤ 3) : (ball D V u j).card = 1+j*r :=
+  Results.tight_boundary_iff_exact_growth_three.mp boundary D V free size degree u hu j time
+
+theorem fast_prefix_accepts {q r last : ℕ} {ws : List ℕ} (fast : ExtInboxPrefixFast.fast q r ws last = true) :
+    ExtInboxPrefixC2.rule q r ws last = true := by
+  simpa only [Results.all_prefix_fast_eq] using fast
+
+theorem prefix_contradiction {q r u last : ℕ} {D : CH.Digraph} {V : Finset ℕ} {ws : List ℕ}
+    (ind : ∀ d, 1 ≤ d → d < r → ∀ (G : CH.Digraph) (W : Finset ℕ), W.Nonempty →
+      (∀ v ∈ W, d ≤ (outN G W v).card) → QFree G W q → q*d < W.card)
+    (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (hu : u ∈ V)
+    (tight : (outN D V u).card = r)
+    (layers : ∀ i < ws.length, (DotTwoPassShellTransport.layer D V (i+1) u).card = ws.getD i 0)
+    (lastSize : (DotTwoPassShellTransport.layer D V (ws.length+1) u).card ≤ last)
+    (accepted : ExtInboxPrefixC2.rule q r ws last = true) : False :=
+  Results.all_prefix_rule_sound ind D V u ws last free degree hu tight layers lastSize accepted
+
+theorem suffix_contradiction {q r u last : ℕ} {D : CH.Digraph} {V : Finset ℕ} {ws : List ℕ}
+    (ind : ∀ d, 1 ≤ d → d < r → ∀ (G : CH.Digraph) (W : Finset ℕ), W.Nonempty →
+      (∀ v ∈ W, d ≤ (outN G W v).card) → QFree G W q → q*d < W.card)
+    (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (hu : u ∈ V)
+    (tight : (outN D V u).card = r)
+    (layers : ∀ i < ws.length, (DotTwoPassShellTransport.layer D V (i+1) u).card = ws.getD i 0)
+    (lastSize : (DotTwoPassShellTransport.layer D V (ws.length+1) u).card ≤ last)
+    (accepted : ExtInboxFlatSuffixPattern.suffixPat q r ws last = true) : False :=
+  Results.retained_suffix_pattern_sound ind D V u ws last free degree hu tight layers lastSize accepted
+
+
+theorem strip_degree_bound {D V q r} (row : r ≤ q) (ne : Finset.Nonempty V)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) (free : QFree D V q) (cap : V.card ≤ q*r) : r < 43 :=
+  (Results.strip_frontier_43_finite (show (q,r) ∈ _ from ⟨row,D,V,ne,degree,free,cap⟩)).2
+
+theorem strip_cutoff_bound {D V q r} (row : r ≤ q) (ne : Finset.Nonempty V)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) (free : QFree D V q) (cap : V.card ≤ q*r) : q < 43 :=
+  (Results.strip_frontier_43_finite (show (q,r) ∈ _ from ⟨row,D,V,ne,degree,free,cap⟩)).1
+
+ch_catalog_forward tight_three_ball [boundary, free, size, degree, hu, time]
+ch_catalog_forward fast_prefix_accepts [fast]
+ch_catalog_forward prefix_contradiction [ind, free, degree, hu, tight, layers, lastSize, accepted]
+ch_catalog_forward suffix_contradiction [ind, free, degree, hu, tight, layers, lastSize, accepted]
+ch_catalog_forward strip_degree_bound [row, ne, degree, free, cap]
+ch_catalog_forward strip_cutoff_bound [row, ne, degree, free, cap]
+
+end LeanCH.BR.CatalogOrderLaws

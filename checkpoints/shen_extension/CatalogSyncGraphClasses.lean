@@ -85,7 +85,7 @@ ch_catalog_forward LeanCH.BR.RecursiveClusterTower.model_exists_terminalTower [X
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.exists_optimal_initial_nat_step [hq, free, hne, hpos]
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.initialCluster_source_or_asymmetry_bound [hq, free, hpos, hceil, hu, hne]
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.terminalTower_level_mass [hq, free, w', hk1, hkd]
-ch_catalog_forward LeanCH.BR.RecursiveClusterTower.terminalTower_outN_partition [hq, free, w']
+ch_catalog_forward LeanCH.BR.RecursiveClusterTower.terminalTower_outN_partition [hq, free, tow, w']
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.terminalTower_level_asymmetry_charge [hq, free, hceil, hkd, hne]
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.terminalTower_total_asymmetry_bound [hq, free, hceil]
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.terminalTower_total_asymmetry_bound_cyclic [hq, free, hceil, hex]

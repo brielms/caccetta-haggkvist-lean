@@ -25,6 +25,18 @@ example {n d : ℕ} (hi : Upper n d) (lo : Lower n d) : False := by
 example (a b : ℤ) (pin : a = 4) (first : a + 2 ≤ b) (last : b ≤ 5) : False := by
   close_ch_family
 
+-- The set is opaque to arithmetic, even when both bounds mention its cardinality.
+example (S : Finset ℕ) (d : ℕ) (lo : 500*d < 171*S.card) (hi : 171*S.card ≤ 500*d) : False := by
+  close_ch_family
+
+example (x : ℤ) (lo : 3 ≤ x) (hi : -2*x ≥ -5) : False := by
+  close_ch_family
+
+-- A graph-dependent nonlinear product stays outside the affine solver.
+example (a b : ℕ) (_h : a*b < a*b) : True := by
+  fail_if_success solve | close_ch_family
+  trivial
+
 -- Closing the arithmetic goal must leave its sibling in the tactic state.
 example (q r : ℕ) (a : q < r) (b : r ≤ q) : False ∧ True := by
   constructor

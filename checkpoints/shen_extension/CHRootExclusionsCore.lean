@@ -19,6 +19,7 @@ import LeanCH.BR.Triangle24
 
 import checkpoints.graph_classes_20261130.ClusterNonModularity
 import checkpoints.fisher_ssnc.GrowthCoefficient
+import checkpoints.fisher_ssnc.Fisher
 
 namespace LeanCH.BR.CHRootExclusions
 open BRq2 BRq3 BR45 ShenFirstStrip
@@ -67,13 +68,18 @@ inductive Gate where
   | modularClusters
   | outGrowth
   | balancedGrowth
+  | densityCdf
+  | densityCdfVariance
+  | missingStar
+  | missingMatchingThree
   deriving DecidableEq, Repr, Inhabited
 
 def baseGates : List Gate := [.regularCore, .bankLaw, .reachTree, .circle, .splitTree, .oneUnmatched, .centerTable, .buffer, .halfBall, .triangle24, .nonedgeRatio, .pressure, .pairTest, .markedFan, .sharedHeads, .bankCap, .localBank, .lowDegree, .degreeSix, .thirdStrip, .fourthLow, .fourthFull, .fourthBelow, .fifthFull, .sixthFull, .fifthLow, .fifthHigher, .fifthTensor, .cumulative, .variableWindow, .paidWindow]
 
 def gates : List Gate := baseGates ++ [
   .densityThree, .fiveTriangle, .densityFour, .densityFive, .densitySix, .diagonal, .pairCubic,
-  .noOutFork, .noInFork, .modularClusters, .outGrowth, .balancedGrowth]
+  .noOutFork, .noInFork, .modularClusters, .outGrowth, .balancedGrowth,
+  .densityCdf, .densityCdfVariance, .missingStar, .missingMatchingThree]
 
 /-- The cluster hypothesis on the actual carrier of a root or child. -/
 abbrev ModularClusters (D : CH.Digraph) (V : Finset ℕ) : Prop :=
@@ -82,6 +88,13 @@ abbrev ModularClusters (D : CH.Digraph) (V : Finset ℕ) : Prop :=
       (2 ≤ T.card ∧ ∀ x ∈ T, ClusterNonModularity.clusterExtAsym D V T x = ∅))
 
 def Holds (n s q : ℕ) (D : CH.Digraph) : Gate → Prop
+  | .densityCdf => 3 ≤ q ∧ 34665421*n ≤ 100000000*s
+  | .densityCdfVariance => 3 ≤ q ∧ 86659*n ≤ 250000*s
+  | .missingStar => ∃ a : Finset.range n, ∀ u v : Finset.range n,
+      Fisher.Missing (fun i j : Finset.range n => D i j = true) u v → u = a ∨ v = a
+  | .missingMatchingThree => q = 3 ∧ ∀ u v w : Finset.range n,
+      Fisher.Missing (fun i j : Finset.range n => D i j = true) u v →
+      Fisher.Missing (fun i j : Finset.range n => D i j = true) u w → v = w
   | .densityThree => 3 ≤ q ∧ 17*n ≤ 49*s
   | .fiveTriangle => 3 ≤ q ∧ 171*n ≤ 500*s
   | .densityFour => 4 ≤ q ∧ 21*n ≤ 80*s
