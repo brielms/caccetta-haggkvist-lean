@@ -14,10 +14,10 @@ All verified theorems below compile in Lean 4 with **zero `sorry`**, **zero `nat
 
 > ### 2. Exact finite-$n$ zero-blowup bounds for $q = 3, 4, 5, 6$ (pure-kernel verified for all $n \ge 1$)
 > - **$q = 3$.** Minimum outdegree $r$ with $171n\le500r$ forces a directed cycle of length at most three at every finite order. The five-vertex proof checks 457 adjacency types, including repeated vertices. [Lean theorem](checkpoints/fisher_ssnc/FiveTriangle.lean) · [Five-vertex certificate](checkpoints/fisher_ssnc/FiveResults.md) · [Four-vertex CDF bounds](checkpoints/fisher_ssnc/CdfResults.md)
-> - **$q = 4$ ($C_4$-free):** $21n \le 80r$ ($\alpha = 0.26250$, $n/r \ge 3.8095$; [`LeanCH.Results.ch_q4_21_80`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean)) — improves Liang–Xu (2012, $0.28724$) by **$0.02474$** (closing $66.4\%$ of the gap to $1/4$).
-> - **$q = 5$ ($C_5$-free):** $43n \le 200r$ ($\alpha = 0.21500$, $n/r \ge 4.6512$; [`LeanCH.Results.ch_q5_43_200`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)) — improves Liang–Xu (2012, $0.24817$) by **$0.03317$** (closing $68.9\%$ of the gap to $1/5$).
-> - **$q = 6$ ($C_6$-free):** $9n \le 50r$ ($\alpha = 0.18000$, $n/r \ge 5.5556$; [`LeanCH.Results.ch_q6_9_50`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)) — within $0.01333$ of $1/6 = 0.16667$ for every finite $n \ge 1$.
-> - **Zero blowup, zero $o(1)$ error, pure-kernel verified** via layered-ball + co-in-ball + universal 1-step type-subset expansion cuts ([`checkpoints/dist_flag_n4_20261203/`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean), [`checkpoints/dist_flag_univ_20261203/`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)).
+> - **$q = 4$.** If $21n \le 80r$ (equivalently $n/r \le 80/21$), there is a directed cycle of length at most four. The threshold $0.26250$ improves Liang–Xu’s $0.28724$ by $0.02474$, closing $66.4\%$ of the gap to $1/4$. [`ch_q4_21_80`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean)
+> - **$q = 5$.** If $43n \le 200r$ (equivalently $n/r \le 200/43$), there is a directed cycle of length at most five. The threshold $0.21500$ improves Liang–Xu’s $0.24817$ by $0.03317$, closing $68.9\%$ of the gap to $1/5$. [`ch_q5_43_200`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)
+> - **$q = 6$.** If $9n \le 50r$ (equivalently $n/r \le 50/9$), there is a directed cycle of length at most six. The threshold $9/50$ is $1/75$ above the conjectured $1/6$. [`ch_q6_9_50`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)
+> - The proofs for $q=4,5,6$ use distance layers and one-step subset expansion cuts. [Four-vertex distance flags](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean) · [Universal distance flags](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)
 
 > ### 3. All-$q$ weighted generalized Seymour and outdegree bounds
 >
@@ -34,7 +34,7 @@ All verified theorems below compile in Lean 4 with **zero `sorry`**, **zero `nat
 
 ## Exact finite-$n$ bounds for $q = 3, 4, 5, 6$
 
-| Girth $q$ | This repo (exact finite-$n$, zero $o(1)$) | Ratio $n/r$ | Prior published bound | CH target $1/q$ | Lean theorem |
+| Cycle length cutoff $q$ | Sufficient $r/n$ (exact finite-$n$) | Upper cutoff for $n/r$ (rounded) | Literature comparison | CH target $1/q$ | Lean theorem |
 |---|---|---|---|---|---|
 | **$q = 3$** | **$171/500 = 0.342$** ($N=5$, rooted cuts and squares) | **$2.92398$** | HKN $0.34650$, [Xiang preprint](https://hexagonmath.org/2612.00396v1) $0.3385$ | $1/3$ | [Finite triangle theorem](checkpoints/fisher_ssnc/FiveTriangle.lean) |
 | **$q = 4$** | **$21/80 = 0.26250$** ($N = 4$ + $C_k^-$) | **$3.8095$** | Liang–Xu (2012) $0.28724$ (asymp.) | $0.25000$ | [`ch_q4_21_80`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean) |
@@ -146,6 +146,7 @@ Every theorem in the first two tables is in [PublicResults.lean](checkpoints/she
 ```bash
 lake exe cache get
 bash checkpoints/shen_extension/check_capstone.sh --build-only
+lake env lean checkpoints/fisher_ssnc/FiveTriangle.lean
 lake env lean checkpoints/above_diagonal/AboveDiagonalAll.lean
 lake env lean checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean
 lake env lean checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean
