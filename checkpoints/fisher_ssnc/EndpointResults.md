@@ -63,6 +63,12 @@ Summing the missing-neighbor inequality against \(w\) gives \(4\|w\|_2^2+5\sum_i
 \]
 copositive, meaning its quadratic form is nonnegative on all nonnegative vectors. To see this, take any nonzero \(t\ge0\), use \(a_i=t_ix_i/(t^\top x)\) and multiply the mixture inequality by \((t^\top x)^2\). Applying the result to the reversed graph under its proper-child hypothesis gives \(9NE\ge2\mathbf1y^\top+E-\alpha I\) and the corresponding form with \(yy^\top-4E^\top E\). [All-mixtures theorem](EndpointMixtures.lean)
 
+The child certificate on \(N^+(u)\) also gives a **single probability distribution \(P_{u\cdot}\) on its heads** that works for every marked row. With \(P_{ui}=0\) outside \(N^+(u)\), the entrywise bound becomes
+\[
+ 9EN\ge 2x\mathbf1^\top+E-\alpha I+3\alpha P^\top.
+\]
+Before replacing the external heads by all missing neighbors, the certificate pays the boundary using the individual sets \(N^+(v)\setminus N^+(u)\) averaged against this same \(P_{uv}\). This keeps the choice of head coupled across rows. [Shared-child and shared-neighbor theorems](EndpointLocalCuts.lean)
+
 ### An exact separation on ten vertices
 
 Replace vertex 0 of the seven-vertex circulant with steps 1 and 2 by the four-vertex fractional matrix above. Keep every inter-block arc of the circulant. Substitution in each of the three triangle-free summands gives the same triangle-free convex decomposition for this ten-vertex matrix. Its **averaged** endpoint value is \(4161331/4161073>1\).
@@ -77,7 +83,7 @@ Replace vertex 0 of the seven-vertex circulant with steps 1 and 2 by the four-ve
 | Endpoint feasibility on the first two positive layers combined | All ten roots in both directions |
 | Inclusion-minimal endpoint failure in either direction | The four substituted vertices, uniquely |
 
-The strict matrix margins certify the inequalities for the **entire** mixture simplex. Restriction to the four-vertex child exposes the failure directly. For each of the six exterior marked vertices, in both directions, normalize its inverse distribution on that child. Every child load is then exactly \(1981/1975\). With the numbering in the probe, the outgoing one-hop child at vertex 8 and incoming one-hop child at vertex 5 also fail their respective pointwise laws. Directed triangles in the averaged positive support allow returns to the root from the first two layers at the four inserted vertices. On the genuine directed four-cycle, both matrix cuts and both quadratic forms attain equality. [Exact replay](endpoint_distribution_probes.py) · [Rational outputs](endpoint_distribution_probes.json)
+The strict matrix margins certify the inequalities for the **entire** mixture simplex. Both missing-neighbor minima even exceed \(3\alpha=774/4161331\), so the strengthened missing-neighbor estimate holds for every stochastic choice of \(P\) on the heads. Restriction to the four-vertex child exposes the failure directly. For each of the six exterior marked vertices, in both directions, normalize its inverse distribution on that child. Every child load is then exactly \(1981/1975\). With the numbering in the probe, the outgoing one-hop child at vertex 8 and incoming one-hop child at vertex 5 also fail their respective pointwise laws. Directed triangles in the averaged positive support allow returns to the root from the first two layers at the four inserted vertices. On the genuine directed four-cycle, both matrix cuts and both quadratic forms attain equality. [Exact replay](endpoint_distribution_probes.py) · [Rational outputs](endpoint_distribution_probes.json)
 
 ### Arithmetic of the child slack
 

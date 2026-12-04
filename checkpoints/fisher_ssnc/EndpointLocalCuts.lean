@@ -116,6 +116,81 @@ theorem endpoint_third_layer {A : V → V → Prop} (ori : ∀ u v, A u v → ¬
   obtain ⟨v,hv,_,cut⟩ := endpoint_escape_vertex eq proper S ne (fun h => root (h ▸ Finset.mem_univ u))
   exact ⟨root,miss,v,hv,cut⟩
 
+/-- A child supplies a single probability distribution that pays the external
+boundary for every marked row simultaneously. The surplus and the individual
+external neighborhoods remain inside the same average. -/
+theorem endpoint_shared_child {I : Type*} {A : V → V → Prop} {c : ℝ}
+    (S : Finset V) (child : ∃ p : S → ℝ, p ∈ simplex ∧
+      ∀ v : S, p v+c*weight p (fun j : S => A j v) ≤ 1)
+    {W : I → V → ℝ} {b : I → ℝ} {r : I → V → ℝ} (nn : ∀ i j,0 ≤ W i j)
+    (load : ∀ i v,W i v+c*weight (W i) (A v) = b i+r i v) :
+    ∃ p : S → ℝ, p ∈ simplex ∧
+      ∀ i, b i + ∑ v : S,p v*r i v ≤
+        mass (W i) S + c*∑ v : S,p v*mass (W i) ((Finset.univ.filter (A v)) \ S) := by
+  obtain ⟨p,hp,cols⟩ := child
+  refine ⟨p,hp,fun i => ?_⟩
+  let w (v : S) := W i v
+  let extMass (v : S) := mass (W i) ((Finset.univ.filter (A v)) \ S)
+  have first (v : S) : weight w (fun j : S => A v j) = mass (W i) (S.filter (A v)) := by
+    simp [weight,mass,w,bit,Finset.sum_filter,mul_ite]
+    exact Finset.sum_attach S (fun j => if A v j then W i j else 0)
+  have split (v : S) : weight (W i) (A v) = weight w (fun j : S => A v j)+extMass v := by
+    have sub : S.filter (A v) ⊆ Finset.univ.filter (A v) :=
+      fun j hj => Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hj).2⟩
+    have diff : (Finset.univ.filter (A v)) \ S =
+        (Finset.univ.filter (A v)) \ (S.filter (A v)) := by ext j; simp; tauto
+    dsimp only [extMass]
+    rw [first,diff,mass_diff _ sub,← mass_weight]
+    ring
+  have trans := payoff_transpose (fun u v : S => bit (A u v)) w p
+  simp only [payoff,row,col,mul_comm (bit _) _] at trans
+  change (∑ v,p v*weight w (fun j : S => A v j)) = ∑ v,w v*weight p (fun j : S => A j v) at trans
+  have paid := Finset.sum_le_sum (s := Finset.univ) (fun v _ => mul_le_mul_of_nonneg_left (cols v) (nn i v))
+  change (∑ v,w v*(p v+c*weight p (fun j : S => A j v))) ≤ ∑ v,w v*1 at paid
+  have eq v : w v+c*(weight w (fun j : S => A v j)+extMass v) = b i+r i v := by
+    rw [← split]; exact load i v
+  have total := Finset.sum_congr (s₁ := Finset.univ) rfl (fun v _ => congrArg (p v * ·) (eq v))
+  have pull (a z : ℝ) : a*(c*z)=c*(a*z) := by ring
+  simp only [mul_add,pull,mul_one,Finset.sum_add_distrib,← Finset.mul_sum] at paid total
+  have norm : (∑ v,p v*b i) = b i := by rw [← Finset.sum_mul,hp.2,one_mul]
+  have massS : (∑ v : S,w v) = mass (W i) S := Finset.sum_coe_sort S _
+  have comm : (∑ v,p v*w v) = ∑ v,w v*p v := Finset.sum_congr rfl (fun _ _ => mul_comm ..)
+  rw [norm,comm,trans] at total
+  rw [massS] at paid
+  change _ ≤ _ + c*∑ v,p v*extMass v
+  linarith only [paid,total]
+
+/-- A fixed distribution on the heads of u preserves the surplus term in the
+missing-neighbor cut simultaneously for all marked rows. -/
+theorem endpoint_shared_neighbor {I : Type*} {A : V → V → Prop}
+    (ori : ∀ u v, A u v → ¬ A v u) (tri : ∀ u v z, A u v → A v z → ¬ A z u)
+    (u : V) {W : I → V → ℝ} {b : I → ℝ} {r : I → V → ℝ}
+    (nn : ∀ i j,0 ≤ W i j) (load : ∀ i v,W i v+3*weight (W i) (A v)=b i+r i v) :
+    let S := Finset.univ.filter (A u)
+    (∃ p : S → ℝ, p ∈ simplex ∧ ∀ v : S,p v+3*weight p (fun j : S => A j v) ≤ 1) →
+    ∃ p : S → ℝ, p ∈ simplex ∧ ∀ i,
+      2*b i+W i u-r i u+3*∑ v : S,p v*r i v ≤ 9*weight (W i) (fun j => Missing A j u) := by
+  let S := Finset.univ.filter (A u)
+  change (∃ p : S → ℝ, _) → _
+  intro child
+  obtain ⟨p,hp,escape⟩ := endpoint_shared_child S child nn load
+  refine ⟨p,hp,fun i => ?_⟩
+  have bound (v : S) : mass (W i) ((Finset.univ.filter (A v)) \ S) ≤
+      weight (W i) (fun j => Missing A j u) := by
+    rw [mass_weight]
+    apply mass_mono (nn i)
+    intro j hj
+    obtain ⟨hit,outside⟩ := Finset.mem_sdiff.mp hj
+    have uv := (Finset.mem_filter.mp v.2).2
+    have vj := (Finset.mem_filter.mp hit).2
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,fun eq => ori u v uv (eq ▸ vj),
+      tri u v j uv vj,fun uj => outside (Finset.mem_filter.mpr ⟨Finset.mem_univ _,uj⟩)⟩
+  have upper := Finset.sum_le_sum (s := Finset.univ) (fun v _ => mul_le_mul_of_nonneg_left (bound v) (hp.1 v))
+  rw [← Finset.sum_mul,hp.2,one_mul] at upper
+  have e := escape i
+  rw [show mass (W i) S = weight (W i) (A u) from (mass_weight ..).symm] at e
+  linarith only [e,upper,load i u]
+
 end
 end LeanCH.Fisher.Growth
 
@@ -138,3 +213,11 @@ end LeanCH.Fisher.Growth
 /-- info: 'LeanCH.Fisher.Growth.endpoint_third_layer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Fisher.Growth.endpoint_third_layer
+
+/-- info: 'LeanCH.Fisher.Growth.endpoint_shared_child' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Fisher.Growth.endpoint_shared_child
+
+/-- info: 'LeanCH.Fisher.Growth.endpoint_shared_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Fisher.Growth.endpoint_shared_neighbor
