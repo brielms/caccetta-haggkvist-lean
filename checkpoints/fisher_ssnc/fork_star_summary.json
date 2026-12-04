@@ -1,0 +1,25 @@
+{
+  "1": {
+    "omit_center": 688,
+    "omit_leaves": 536
+  },
+  "2": {
+    "omit_center": 1605,
+    "omit_leaves": 296
+  },
+  "3": {
+    "omit_center": 1318,
+    "omit_leaves": 144
+  },
+  "4": {
+    "omit_center": 804,
+    "omit_leaves": 56
+  },
+  "5": {
+    "omit_center": 308,
+    "omit_leaves": 12
+  },
+  "6": {
+    "omit_center": 56
+  }
+}

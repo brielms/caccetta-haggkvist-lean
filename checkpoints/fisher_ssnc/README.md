@@ -6,6 +6,8 @@ The follow-up establishes substitution closure and several non-tournament classe
 
 The Nash follow-up proves the four-way weighted CH equivalence and records a smallest obstruction to fractional one-hole Fisher pricing. It also connects weighted Seymour on all oriented graphs to the project’s earlier positive-weight theorem. [Nash, one-hole Sullivan, and NoOutFork](Pivot.md)
 
+The CH homotopy gives a same-vertex semidegree theorem and sharp one-parent extensions. The locally out-tournament results include unrestricted-in-order weighted Sullivan for missing stars. [Theorems, interval certificates and census](Homotopy.md)
+
 ## A single missing edge
 
 Take the cyclic tournament on vertices 0 through 4 with steps 1 and 2 modulo 5. Each deletion below starts from that same tournament. The numerator vectors are in vertex order. The last column gives the exact minimum L¹ distance from the displayed Fisher strategy to the entire Seymour optimal face.

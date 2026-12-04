@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "sink": 12557,
+    "tournament": 455,
+    "dominated_cycle": 30923,
+    "triangle_covered": 11,
+    "universal_deletion": 1623,
+    "irreducible": 2
+  },
+  "irreducible": [
+    [
+      20,
+      32,
+      24,
+      17,
+      2,
+      13
+    ],
+    [
+      36,
+      8,
+      48,
+      64,
+      33,
+      2,
+      21
+    ]
+  ]
+}

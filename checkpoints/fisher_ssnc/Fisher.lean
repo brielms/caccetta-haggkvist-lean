@@ -294,7 +294,7 @@ variable {W : Type*} [Fintype W]
 /-- Sum the weights of all vertices in each fiber. For an injection this is extension by zero. -/
 def pushWeight (f : V → W) (p : V → ℝ) (z : W) : ℝ := ∑ u, if f u = z then p u else 0
 
-private theorem sum_push (f : V → W) (p : V → ℝ) (g : W → ℝ) :
+theorem sum_push (f : V → W) (p : V → ℝ) (g : W → ℝ) :
     (∑ y, pushWeight f p y * g y) = ∑ x, p x * g (f x) := by
   simp only [pushWeight, sum_mul]
   rw [sum_comm]
@@ -490,3 +490,7 @@ end LeanCH.Fisher
 /-- info: 'LeanCH.Fisher.six_oriented_triangle_free' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Fisher.six_oriented_triangle_free
+
+/-- info: 'LeanCH.Fisher.sum_push' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Fisher.sum_push

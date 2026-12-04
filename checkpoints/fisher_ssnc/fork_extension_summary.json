@@ -1,0 +1,12 @@
+{
+  "seed": 107035,
+  "graphs": 6256,
+  "counts": {
+    "dominated_cycle": 2519,
+    "universal_deletion": 3397,
+    "sink": 228,
+    "tournament": 48,
+    "triangle_covered": 64
+  },
+  "shortest": {}
+}

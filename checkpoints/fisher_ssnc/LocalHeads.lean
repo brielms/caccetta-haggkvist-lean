@@ -33,43 +33,53 @@ private theorem invariant_density (f : I → I) :
     simp [ite_mul]
   simpa only [fixed] using changeVar.symm
 
+omit [Nonempty I] in
+/-- It suffices to select dominated successors on one nonempty invariant set.
+The resulting density certifies even the columns outside that set. -/
+theorem dual_of_dominated_orbit {J : Type*} [Fintype J] [Nonempty J]
+    {A : I → I → Prop} (ori : ∀ x y, A x y → ¬ A y x) (v : J → I) (f : J → J)
+    (edge : ∀ u, A (v u) (v (f u)))
+    (last : ∀ u z, A (v u) z → z ≠ v (f u) → A z (v (f u))) :
+    ∃ p ∈ simplex, Losing A p ∧ ∀ z, weight p (fun u => A u z) ≤ weight p (fun u => Second A u z) := by
+  obtain ⟨d,hd,stationary⟩ := invariant_density f
+  have changeVar (P : I → Prop) : weight (pushWeight v d) P = ∑ i, d i * bit (P (v i)) :=
+    sum_push v d _
+  have loop (x : I) : ¬ A x x := fun e => ori _ _ e e
+  have second (i : J) (z : I) (e : A (v (f i)) z) : Second A (v i) z := by
+    refine ⟨fun h => ori _ _ (edge i) (h ▸ e), ?_, v (f i), edge i, e⟩
+    intro h
+    exact ori _ _ e (last i z h (fun eq => loop _ (eq ▸ e)))
+  refine ⟨pushWeight v d,pushWeight_mem_simplex v hd,fun z => ?_,fun z => ?_⟩
+  · have bound (i : J) : bit (A (v i) z) ≤
+        bit (A z (v (f i))) + bit (v (f i) = z) - bit (v i = z) := by
+      by_cases hu : v i = z
+      · subst z
+        have hn : v (f i) ≠ v i := fun h => loop _ (by simpa only [h] using edge i)
+        simp [bit,loop,edge,hn]
+      · by_cases e : A (v i) z
+        · by_cases h : v (f i) = z
+          · simp [bit,e,hu,h,loop]
+          · simp [bit,e,hu,h,last i z e (Ne.symm h)]
+        · by_cases h : v (f i) = z <;> by_cases a : A z (v (f i)) <;> norm_num [bit,e,hu,h,a,loop]
+    have h := sum_le_sum (s := univ) (fun i _ => mul_le_mul_of_nonneg_left (bound i) (hd.1 i))
+    simp only [mul_sub,mul_add,sum_sub_distrib,sum_add_distrib] at h
+    rw [changeVar,changeVar]
+    linarith only [h,stationary (fun i => bit (A z (v i))),stationary (fun i => bit (v i = z))]
+  · rw [changeVar,changeVar,← stationary (fun i => bit (A (v i) z))]
+    apply sum_le_sum
+    intro i _
+    apply mul_le_mul_of_nonneg_left _ (hd.1 i)
+    by_cases h : A (v (f i)) z
+    · simp [bit,h,second i z h]
+    · by_cases h' : Second A (v i) z <;> simp [bit,h,h']
+
 /-- A deterministic choice of an out-neighbor beaten by every other out-neighbor
 gives a stationary distribution satisfying both column inequalities. -/
 theorem dual_of_dominated_successors {A : I → I → Prop} (ori : ∀ x y, A x y → ¬ A y x)
     (f : I → I) (edge : ∀ u, A u (f u))
     (last : ∀ u z, A u z → z ≠ f u → A z (f u)) :
-    ∃ p ∈ simplex, Losing A p ∧ ∀ z, weight p (fun u => A u z) ≤ weight p (fun u => Second A u z) := by
-  obtain ⟨p,hp,stationary⟩ := invariant_density f
-  have loop (u : I) : ¬ A u u := fun e => ori _ _ e e
-  have second (u z : I) (e : A (f u) z) : Second A u z := by
-    refine ⟨fun h => ori _ _ (edge u) (h ▸ e), ?_, f u, edge u, e⟩
-    intro h
-    exact ori _ _ e (last u z h (fun eq => loop _ (eq ▸ e)))
-  refine ⟨p,hp,fun z => ?_,fun z => ?_⟩
-  · have bound (u : I) : bit (A u z) ≤ bit (A z (f u)) + bit (f u = z) - bit (u = z) := by
-      by_cases hu : u = z
-      · subst u
-        have hn : f z ≠ z := fun h => loop z (by simpa only [h] using edge z)
-        simp [bit, loop, edge, hn]
-      · by_cases e : A u z
-        · by_cases h : f u = z
-          · simp [bit, e, hu, h, loop]
-          · simp [bit, e, hu, h, last u z e (Ne.symm h)]
-        · by_cases h : f u = z <;> by_cases a : A z (f u) <;> norm_num [bit, e, hu, h, a, loop]
-    have h := sum_le_sum (s := univ) (fun u _ => mul_le_mul_of_nonneg_left (bound u) (hp.1 u))
-    simp only [mul_sub, mul_add, sum_sub_distrib, sum_add_distrib] at h
-    have h1 := stationary (fun u => bit (A z u))
-    have h2 := stationary (fun u => bit (u = z))
-    unfold weight
-    linarith only [h,h1,h2]
-  · unfold weight
-    rw [← stationary (fun u => bit (A u z))]
-    apply sum_le_sum
-    intro u _
-    apply mul_le_mul_of_nonneg_left _ (hp.1 u)
-    by_cases h : A (f u) z
-    · simp [bit,h,second u z h]
-    · by_cases h' : Second A u z <;> simp [bit,h,h']
+    ∃ p ∈ simplex, Losing A p ∧ ∀ z, weight p (fun u => A u z) ≤ weight p (fun u => Second A u z) :=
+  dual_of_dominated_orbit ori id f edge last
 
 theorem law_of_dominated_head {A : I → I → Prop} (ori : ∀ x y, A x y → ¬ A y x)
     (heads : ∀ u, (∃ z, A u z) → ∃ t, A u t ∧ ∀ z, A u z → z ≠ t → A z t)
@@ -124,3 +134,7 @@ end LeanCH.Fisher
 /-- info: 'LeanCH.Fisher.law_of_noOutFork_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Fisher.law_of_noOutFork_three
+
+/-- info: 'LeanCH.Fisher.dual_of_dominated_orbit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Fisher.dual_of_dominated_orbit
