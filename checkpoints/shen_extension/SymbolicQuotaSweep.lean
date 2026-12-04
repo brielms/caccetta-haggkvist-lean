@@ -69,7 +69,7 @@ theorem certify {m r}
 /-- The existing triangle exclusion supplies one certified input bound. -/
 def trianglePrefix : {m : ℕ // TriangleBound m} :=
   ⟨24, fun p bad h => Nat.lt_of_not_ge
-    (fun small => exclusion_from_run p bad .triangle24 ⟨h, small⟩)⟩
+    (fun small => base_exclusion p bad .triangle24 ⟨h, small⟩)⟩
 
 theorem replay_outside {p : Input} (bad : Bad p) :
     ¬ Covers trianglePrefix.val p.s (cutoff p) := outside bad (trianglePrefix.property p bad)

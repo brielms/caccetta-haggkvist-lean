@@ -1,5 +1,5 @@
 import checkpoints.shen_extension.ReachLedgerCatalog
-import checkpoints.shen_extension.CHRuleCatalog
+import checkpoints.shen_extension.CHRuleCatalogCore
 import checkpoints.shen_extension.CHFamilyWorklist
 
 namespace LeanCH.BR.BankExitRanks
