@@ -844,7 +844,7 @@ for module in RowPacking Order Winding CapstoneEntry; do
 done
 
 # Weighted second neighborhoods. Later modules use the earlier Fisher lifts.
-for module in Fisher SullivanBridge Substitution Saturation SafeCompletion LocalHeads Circle NearMatching; do
+for module in Fisher SullivanBridge Substitution Saturation SafeCompletion LocalHeads Circle NearMatching Nash PrincipalNash NashClasses NashQClasses ArcDeletion; do
   compile "checkpoints/fisher_ssnc/$module.lean"
 done
 
