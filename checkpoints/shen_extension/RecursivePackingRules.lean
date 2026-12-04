@@ -1,4 +1,4 @@
-import checkpoints.shen_extension.CHRuleCatalog
+import checkpoints.shen_extension.CHRuleCatalogCore
 import checkpoints.shen_extension.CycleExteriorPacking
 import checkpoints.shen_extension.ParentCutPacking
 import checkpoints.shen_extension.PrefixDegreeGrowth

@@ -3,8 +3,19 @@
 set -euo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
 src=checkpoints/shen_extension
+# Parse the live entry under its complete import vocabulary before replaying the individual fixtures.
+# A new imported notation can otherwise change the tokenization of the existing proof.
+parse_check=$(mktemp --suffix=.lean)
+trap 'rm -f -- "$parse_check"' EXIT
+sed -n '/^import /p' "$src/Capstone.lean" > "$parse_check"
+cat >> "$parse_check" <<'EOF'
+run_cmd do
+  discard <| Lean.Parser.testParseFile (← Lean.getEnv) "checkpoints/shen_extension/Capstone.lean"
+EOF
+printf '\nChecking capstone syntax with all imports\n'
+lake env lean -DwarningAsError=true "$parse_check"
 for module in PackingForwardReplay FamilyWorklistReplay HeadSlotReplay MarkedRepairReplayTest \
-  RankedContractionReplayTest WakeAfterPremiseTest RootLowerQuotasTest ReceiverMarkedRootTest DistinctReceiverReplayTest RecursivePrefixReplayTest; do
+  RankedContractionReplayTest WakeAfterPremiseTest RootLowerQuotasTest ReceiverMarkedRootTest DistinctReceiverReplayTest RecursivePrefixReplayTest CatalogLinearReplayTest CatalogSyncReplayTest; do
   printf '\nChecking %s\n' "$module"
   lake env lean "$src/$module.lean"
 done

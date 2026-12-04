@@ -6,6 +6,17 @@ namespace LeanCH.BR.CHForwardCatalog
 open Lean Meta Elab Tactic Aesop
 open Batteries (BinomialHeap)
 
+/-- Select rules whose individual matches are reported by a timed comparison. -/
+initialize catalogTraceRules : SimplePersistentEnvExtension Name NameSet ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn := fun names n => names.insert n
+    addImportedFn := fun modules => Id.run do
+      let mut names := {}
+      for entries in modules do
+        for n in entries do names := names.insert n
+      return names
+  }
+
 private abbrev Queue := BinomialHeap ForwardRuleMatch ForwardRuleMatch.le
 
 /-- Work done by one saturation, reported with CH_REPLAY_TIMING. -/
@@ -70,6 +81,9 @@ private partial def saturateIndexed (rs : LocalRuleSet) (goal : MVarId) : Script
   goal.withContext do
     goal.checkNotAssigned `saturate
     let t0 ← IO.monoMsNow
+    let timed := (← IO.getEnv "CH_REPLAY_TIMING").isSome
+    let env ← getEnv
+    let traced := if timed then catalogTraceRules.getState env else {}
     let mut known : Std.HashSet Expr := {}
     for d in ← getLCtx do
       unless d.isImplementationDetail do known := known.insert (← instantiateMVars d.type)
@@ -105,6 +119,10 @@ private partial def saturateIndexed (rs : LocalRuleSet) (goal : MVarId) : Script
     let c ← IO.monoMsNow
     let mut ruleStates : PHashMap RuleName RuleState := {}
     for (r,items) in groups do
+      if traced.contains r.name.name then
+        let required := r.slotClusters.flatten.map (·.premiseIndex.toNat)
+        let seen := (items.map (·.2.toNat)).toList.eraseDups
+        logInfo m!"CH-RULE-SLOTS {← goal.getTag} {r.name.name} required={required} indexed={seen}"
       let mut state := r.initialRuleState
       for (h,i) in items do state := state.enqueueRawHyp (.fvarId h) i
       ruleStates := ruleStates.insert r.name state
@@ -118,20 +136,28 @@ private partial def saturateIndexed (rs : LocalRuleSet) (goal : MVarId) : Script
     let (ready,ruleMatches) ← fs.update goal (phase? := none)
     let updateMs := (← IO.monoMsNow)-u
     for m in ruleMatches do queue := queue.insert m
-    if (← IO.getEnv "CH_REPLAY_TIMING").isSome then
+    if timed then
       logInfo m!"CH-TYPED-STATE {← goal.getTag} indexMs={indexMs} patternMs={patternMs} enqueueMs={enqueueMs} updateMs={updateMs} initialMatches={ruleMatches.size}"
-    go ready queue ∅ known goal { stateMs := (← IO.monoMsNow)-t0 }
+    go traced ready queue ∅ known goal { stateMs := (← IO.monoMsNow)-t0 }
 where
-  go (fs : ForwardState) (queue : Queue) (erasedHyps : Std.HashSet FVarId)
+  go (traced : NameSet) (fs : ForwardState) (queue : Queue) (erasedHyps : Std.HashSet FVarId)
       (known : Std.HashSet Expr) (goal : MVarId) (tally : Tally) : ScriptT BaseM (MVarId × Tally) := do
     checkSystem "saturate"
     goal.withContext do
       let some (m,queue) := queue.deleteMin | return (goal,tally)
       if m.rule.name.phase == .unsafe || m.anyHyp erasedHyps.contains then
-        return ← go fs queue erasedHyps known goal tally
+        return ← go traced fs queue erasedHyps known goal tally
+      let old := tally
       let (result,tally) ← applyMatch goal m known tally
+      if traced.contains m.rule.name.name then
+        let status := if result.isSome then "added" else if tally.remembered > old.remembered then "remembered"
+          else if tally.verbatim > old.verbatim then "verbatim" else if tally.reducible > old.reducible then "reducible"
+          else "unproved"
+        logInfo m!"CH-RULE {← goal.getTag} {m.rule.name.name} {status}"
+        if let some (_,_,_,statement) := result then
+          logInfo m!"CH-RULE-FACT {← goal.getTag} {m.rule.name.name} {statement}"
       let some (goal,hyp,removedHyps,statement) := result
-        | return ← go fs queue erasedHyps known goal tally
+        | return ← go traced fs queue erasedHyps known goal tally
       goal.withContext do
         let t0 ← IO.monoMsNow
         let fs := removedHyps.foldl (init := fs) fun fs h => fs.eraseHyp h
@@ -142,7 +168,7 @@ where
         let fs := fs.enqueueHypWithPatSubsts hyp rules patInsts
         let (fs,ruleMatches) ← fs.update goal (phase? := none)
         let queue := ruleMatches.foldl (init := queue) fun queue m => queue.insert m
-        go fs queue erasedHyps (known.insert statement) goal
+        go traced fs queue erasedHyps (known.insert statement) goal
           { tally with stateMs := tally.stateMs+((← IO.monoMsNow)-t0) }
 
 /-- Saturate precisely the registered graph rules. The Aesop forward index

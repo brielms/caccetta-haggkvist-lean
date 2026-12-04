@@ -1,4 +1,4 @@
-import checkpoints.shen_extension.CHRuleCatalog
+import checkpoints.shen_extension.CHRuleCatalogCore
 import checkpoints.shen_extension.dot_tensor_research.DotDegreeSixQ4EscortTransfer_20261121
 namespace LeanCH.BR.DotDegreeSix
 open LeanCH.BR.CHRuleCatalog
@@ -22,7 +22,7 @@ theorem ch_six_of_endpoint_five (h5 : DotDegreeSeven.Endpoint 5 6) (n : ℕ) (hn
       exact DotDegreeSeven.from_endpoint endpoint_four_six hn (by omega) hloop hdeg
   · by_cases h13 : 13 ≤ n
     · by_contra no
-      exact exclusion_from_run ⟨n, 6, G⟩ ⟨hn, (show 0 < 6 by decide), hloop, hdeg, no⟩ .triangle24
+      exact base_exclusion ⟨n, 6, G⟩ ⟨hn, (show 0 < 6 by decide), hloop, hdeg, no⟩ .triangle24 (by decide)
         ⟨by simp only [cutoff, CH.ceilDiv]; omega, by show n ≤ 24; omega⟩
     · by_contra no
       have h := remaining_from_run ⟨n, 6, G⟩ ⟨hn, (show 0 < 6 by decide), hloop, hdeg, no⟩

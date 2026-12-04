@@ -1,6 +1,6 @@
 import checkpoints.shen_extension.CHForwardCatalog
 import checkpoints.shen_extension.OneSpareTurns
-import checkpoints.shen_extension.CHRuleCatalog
+import checkpoints.shen_extension.CHRuleCatalogCore
 
 namespace LeanCH.BR.OneSpareGrowth
 open Finset BRq2 BRq3 BR45 CHRuleCatalog

@@ -2,7 +2,7 @@ import checkpoints.shen_extension.dot_tensor_research.DotDegreeSevenQ5Order33_20
 import checkpoints.shen_extension.dot_tensor_research.DotDegreeSevenQ6Growth_20261121
 import checkpoints.shen_extension.dot_tensor_research.DotDegreeSevenQ7Mixed_20261121
 import checkpoints.shen_extension.dot_tensor_research.DotDegreeSevenQ8_20261121
-import checkpoints.shen_extension.CHRuleCatalog
+import checkpoints.shen_extension.CHRuleCatalogCore
 import checkpoints.shen_extension.dot_tensor_research.DotDegreeSeven_20261121
 import LeanCH.BR.Triangle24
 
