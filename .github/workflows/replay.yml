@@ -1,6 +1,5 @@
 name: Replay the CH research frontier
-# Two jobs.
-#   build   compiles every checkpoint file, including the `#guard_msgs` axiom
+#   build   compiles the capstone and its supporting checkpoints, including the `#guard_msgs` axiom
 #           checks of the public theorems. It runs on every push to main, on
 #           pushes to `verify/**` branches, on pull requests and by hand.
 #   replay  runs the regression replays, the coverage-map check and the full
@@ -9,6 +8,8 @@ name: Replay the CH research frontier
 #           when a file the replay reads changed since the last main commit
 #           whose replay passed (checkpoints/shen_extension/replay_inputs.py);
 #           and by hand with `full: true`. It never runs for `verify/**` pushes.
+#   compromise-certificates and compromise-join check the independent finite
+#   certificates and their assembled structural theorems.
 # To check a branch without touching main: git push origin HEAD:verify/<name>
 on:
   # Run only when something the checks read has changed. README, images and
@@ -26,6 +27,7 @@ on:
       - docs/check_map.py
       - docs/coverage.html
       - .github/workflows/replay.yml
+      - .github/workflows/compromise.yml
   pull_request:
     paths:
       - "**/*.lean"
@@ -38,6 +40,7 @@ on:
       - docs/check_map.py
       - docs/coverage.html
       - .github/workflows/replay.yml
+      - .github/workflows/compromise.yml
   workflow_dispatch:
     inputs:
       full:
@@ -59,6 +62,21 @@ permissions:
 # restore main's newest entry through the prefix in restore-keys; a branch can
 # read the default branch's caches but cannot write to them.
 jobs:
+  compromise-certificates:
+    uses: ./.github/workflows/compromise.yml
+    permissions:
+      contents: read
+      actions: read
+    with:
+      phase: certificates
+  compromise-join:
+    needs: [build, compromise-certificates]
+    uses: ./.github/workflows/compromise.yml
+    permissions:
+      contents: read
+      actions: read
+    with:
+      phase: join
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 350
@@ -102,19 +120,32 @@ jobs:
           key: catalog-replay-${{ runner.os }}-${{ github.sha }}
           restore-keys: catalog-replay-${{ runner.os }}-
       - name: Verify archived evidence
-        run: python3 evidence/check_snapshot.py
+        run: |
+          python3 evidence/check_snapshot.py
+          python3 checkpoints/shen_extension/test_export_replay_evidence.py
       # A failing file is reported as a check-run annotation, which the public
       # API shows without signing in (job logs need credentials).
       - name: Build proof dependencies
         run: bash checkpoints/shen_extension/check_capstone.sh --build-only
+      - name: Package checked imports for the compromise theorems
+        run: python3 checkpoints/shen_extension/compromise_ci.py pack-base "$RUNNER_TEMP/join-base.tar.gz"
+      - name: Share the checked imports with the theorem assembly
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compromise-join-base
+          path: ${{ runner.temp }}/join-base.tar.gz
+          compression-level: 0
+          retention-days: 4
+          if-no-files-found: error
+          overwrite: true
       - name: Retain checked catalog objects for fix-forward verification
         if: ${{ !cancelled() && github.ref == 'refs/heads/verify/recursive-catalog-sync' }}
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: .lake/build
           key: catalog-replay-${{ runner.os }}-${{ github.sha }}
-      - name: Run catalog regressions before the Colab replay
-        if: github.ref == 'refs/heads/verify/recursive-catalog-sync'
+      - name: Check the capstone entry and catalog regressions on the verification branch
+        if: startsWith(github.ref, 'refs/heads/verify/')
         run: bash checkpoints/shen_extension/check_regressions.sh
       - name: Export verified Linux objects for the Colab comparison
         if: github.ref == 'refs/heads/verify/recursive-catalog-sync'
@@ -207,6 +238,9 @@ jobs:
           lake env lean docs/CoverageMap.lean > "$RUNNER_TEMP/map.log"
           python3 docs/check_map.py "$RUNNER_TEMP/map.log"
       - name: Replay the full capstone and compare the open frontier
+        id: capstone_run
+        env:
+          CH_REPLAY_TIMING: '1'
         run: |
           export CH_FRONTIER_DIR="$RUNNER_TEMP/ch-frontier"
           status=0
@@ -217,6 +251,17 @@ jobs:
             exit 1
           fi
           python3 evidence/compare_frontier.py "$CH_FRONTIER_DIR"/replay.*/frontier.json
+      - name: Index the live leaves and catalog rule events from this replay
+        if: ${{ !cancelled() && (steps.capstone_run.outcome == 'success' || steps.capstone_run.outcome == 'failure') }}
+        run: |
+          shopt -s nullglob
+          logs=("$RUNNER_TEMP"/ch-frontier/replay.*/Capstone.log)
+          if (( ${#logs[@]} != 1 )); then
+            echo "Expected exactly one capstone log, found ${#logs[@]}."
+            exit 1
+          fi
+          python3 checkpoints/shen_extension/export_replay_evidence.py \
+            "$(dirname "${logs[0]}")" --summary-file "$GITHUB_STEP_SUMMARY"
       - name: Save the live Lean evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()

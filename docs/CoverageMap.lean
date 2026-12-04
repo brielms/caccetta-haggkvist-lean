@@ -4,6 +4,7 @@ import checkpoints.shen_extension.CollarRule
 import checkpoints.shen_extension.FlatRule
 import checkpoints.shen_extension.TightRule2
 import checkpoints.shen_extension.ThinRule
+import checkpoints.shen_extension.IntegratedGraphRules
 import checkpoints.above_diagonal.AboveDiagonalAll
 import checkpoints.kernel_20261201.v2certs.Defs
 
@@ -137,16 +138,49 @@ def aboveDiagonalCell (n r q : ℕ) : Nat :=
     if LeanCH.Kernel.PairBoostV2Certs.isOpen37 q r then 44 else 43
   else 0
 
-/-- Use the first matching coverage rule, then check the above-diagonal theorem. -/
-def mapRule (n r q : ℕ) : Nat :=
-  let c := rule n r q
-  if c ≠ 0 then c else aboveDiagonalCell n r q
+/-- The finite density certificates apply at their certified cutoff and every larger cutoff. -/
+def finiteDensityCell (n r q : ℕ) : ℕ :=
+  if 0 < n then
+    if 3 ≤ q ∧ 0 < r ∧ 17*(n-1) ≤ 50*r then 45
+    else if 4 ≤ q ∧ 21*n ≤ 80*r then 46
+    else if 5 ≤ q ∧ 43*n ≤ 200*r then 47
+    else if 6 ≤ q ∧ 9*n ≤ 50*r then 48
+    else if 7 ≤ q ∧ 161*n ≤ 1000*r then 49
+    else if 8 ≤ q ∧ 29*n ≤ 200*r then 50
+    else 0
+  else 0
+
+theorem finiteDensityCell_zero_on_bad (p : CHRuleCatalog.Input) (bad : CHRuleCatalog.Bad p) :
+    finiteDensityCell p.n p.s (CHRuleCatalog.cutoff p) = 0 := by
+  have three : ¬(3 ≤ CHRuleCatalog.cutoff p ∧ 0 < p.s ∧ 17*(p.n-1) ≤ 50*p.s) :=
+    fun h => (IntegratedGraphRules.bad_triangle_predecessor bad).not_ge h.2.2
+  have four : ¬(4 ≤ CHRuleCatalog.cutoff p ∧ 21*p.n ≤ 80*p.s) :=
+    fun h => (CatalogSync.bad_density_four bad h.1).not_ge h.2
+  have five : ¬(5 ≤ CHRuleCatalog.cutoff p ∧ 43*p.n ≤ 200*p.s) :=
+    fun h => (CatalogSync.bad_density_five bad h.1).not_ge h.2
+  have six : ¬(6 ≤ CHRuleCatalog.cutoff p ∧ 9*p.n ≤ 50*p.s) :=
+    fun h => (CatalogSync.bad_density_six bad h.1).not_ge h.2
+  have seven : ¬(7 ≤ CHRuleCatalog.cutoff p ∧ 161*p.n ≤ 1000*p.s) :=
+    fun h => (IntegratedGraphRules.bad_density_seven bad h.1).not_ge h.2
+  have eight : ¬(8 ≤ CHRuleCatalog.cutoff p ∧ 29*p.n ≤ 200*p.s) :=
+    fun h => (IntegratedGraphRules.bad_density_eight bad h.1).not_ge h.2
+  simp only [finiteDensityCell, if_pos bad.order, if_neg three, if_neg four, if_neg five,
+    if_neg six, if_neg seven, if_neg eight]
+
+/-- Keep the earlier coverage and above-diagonal attributions before testing finite density. -/
+def finishCell (previous n r q : ℕ) : ℕ :=
+  if previous ≠ 0 then previous
+  else
+    let diagonal := aboveDiagonalCell n r q
+    if diagonal ≠ 0 then diagonal else finiteDensityCell n r q
+
+def mapRule (n r q : ℕ) : ℕ := finishCell (rule n r q) n r q
 
 theorem mapRule_zero_on_bad (p : CHRuleCatalog.Input) (bad : CHRuleCatalog.Bad p) :
     mapRule p.n p.s (CHRuleCatalog.cutoff p) = 0 := by
   have below : ¬ p.s ≤ CHRuleCatalog.cutoff p := fun diag =>
     bad.missing (LeanCH.Results.ch_of_deg_le_ceilDiv p.D bad.order bad.degree_pos diag bad.loopless bad.degree)
-  simp [mapRule, zero_on_bad p bad, aboveDiagonalCell, below]
+  simp [mapRule, finishCell, zero_on_bad p bad, aboveDiagonalCell, below, finiteDensityCell_zero_on_bad p bad]
 
 #print axioms zero_on_bad
 /-- info: 'LeanCH.BR.CoverageMapPreview.mapRule_zero_on_bad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -161,7 +195,7 @@ theorem mapRule_zero_on_bad (p : CHRuleCatalog.Input) (bad : CHRuleCatalog.Bad p
       let q := CH.ceilDiv (i+1) r
       let ((b3, b, b3'), bc, bf, bt, bh) := bounds.getD q ((0, 0, 0), 0, 0, 0, 0)
       let id0 := cellWith b3 b b3' bc bf bt bh (i+1) r q
-      let id := if id0 ≠ 0 then id0 else aboveDiagonalCell (i+1) r q
+      let id := finishCell id0 (i+1) r q
       Char.ofNat (if id < 10 then 48 + id else if id < 36 then 55 + id else 61 + id)
     IO.println s!"ROW {r} {String.ofList cells}"
 end LeanCH.BR.CoverageMapPreview

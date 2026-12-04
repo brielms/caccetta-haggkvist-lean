@@ -15,7 +15,8 @@ EOF
 printf '\nChecking capstone syntax with all imports\n'
 lake env lean -DwarningAsError=true "$parse_check"
 for module in PackingForwardReplay FamilyWorklistReplay HeadSlotReplay MarkedRepairReplayTest \
-  RankedContractionReplayTest WakeAfterPremiseTest RootLowerQuotasTest ReceiverMarkedRootTest DistinctReceiverReplayTest RecursivePrefixReplayTest CatalogLinearReplayTest CatalogSyncReplayTest; do
+  RankedContractionReplayTest WakeAfterPremiseTest RootLowerQuotasTest ReceiverMarkedRootTest DistinctReceiverReplayTest RecursivePrefixReplayTest CatalogLinearReplayTest CatalogSyncReplayTest \
+  CatalogFamilyPaymentsTest IntegratedGraphRulesTest; do
   printf '\nChecking %s\n' "$module"
   lake env lean "$src/$module.lean"
 done

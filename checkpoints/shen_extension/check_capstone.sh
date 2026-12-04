@@ -75,7 +75,7 @@ compile() {
   local src=$1
   local lean_options=()
   case "$src" in
-    */CHRootExclusions*.lean|*/CHRuleCatalog*.lean|*/CHLinearClosure.lean|*/CHForwardCatalog.lean|*/PackingForwardRules.lean|*/CatalogRuleRegistration.lean|*/CatalogSync*.lean|*/CatalogLinearReplayTest.lean|checkpoints/above_diagonal/Core.lean)
+    */CHRootExclusions*.lean|*/CHRuleCatalog*.lean|*/CHLinearClosure.lean|*/CHForwardCatalog.lean|*/PackingForwardRules.lean|*/CatalogRuleRegistration.lean|*/CatalogSync*.lean|*/CatalogLinearReplayTest.lean|*/CatalogFamilyPayments*.lean|*/IntegratedGraphRules*.lean|*/BankGain.lean|*/TopOrder.lean|checkpoints/gate6/*.lean|checkpoints/above_diagonal/Core.lean)
       lean_options=(-DwarningAsError=true) ;;
   esac
   local out=".lake/build/lib/lean/${src%.lean}.olean"
@@ -1013,6 +1013,10 @@ compile "checkpoints/fisher_ssnc/FiveTriangle.lean"
 
 for module in CatalogSyncStructuralBounds CHRootExclusions CHRuleCatalog CatalogRuleRegistration CatalogSyncBridges CatalogSyncEndpoint \
   CatalogSyncNative CatalogSyncFisher CatalogSyncGraphClasses CatalogSyncOrderLaws CatalogSyncFisherLaws CatalogSyncFisherCarriers CatalogSyncFisherGeometry CatalogSyncStructure CatalogLinearReplayTest CatalogSyncReplayTest; do
+  compile "checkpoints/shen_extension/$module.lean"
+done
+
+for module in CatalogFamilyPayments CatalogFamilyPaymentsTest IntegratedGraphRules IntegratedGraphRulesTest; do
   compile "checkpoints/shen_extension/$module.lean"
 done
 

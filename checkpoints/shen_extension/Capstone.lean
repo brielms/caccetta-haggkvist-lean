@@ -139,8 +139,19 @@ import checkpoints.shen_extension.BankRefinementReplay
 import checkpoints.shen_extension.CommonHeadCutReplay
 import checkpoints.shen_extension.CyclicLayerReplay
 import checkpoints.shen_extension.CommonCoreReplay
+import checkpoints.shen_extension.IntegratedGraphRules
+import checkpoints.shen_extension.CatalogFamilyPayments
 import checkpoints.gate6.MissedTargetReplay
 import checkpoints.gate6.ReplayCatalog
+
+-- Report the tracked forward rules once, from the same invocation that produces the frontier.
+run_cmd do
+  if (← IO.getEnv "CH_REPLAY_TIMING").isSome then
+    let names := (LeanCH.BR.CHForwardCatalog.catalogTraceRules.getState (← Lean.getEnv)).toList
+    Lean.logInfo s!"CH-RULE-REGISTERED-COUNT {names.length}"
+    for name in names do
+      Lean.logInfo s!"CH-RULE-REGISTERED {name}"
+
 /-!
 # Full CH capstone for the Shen extension path
 
@@ -1092,6 +1103,10 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
         slackSeed hForcedPairSlack
       rcases (id hRawFrontier) with ⟨hEveryChildFlat,hConstantOmissionSize⟩ |
         ⟨rawOccurrence,rawPeriod,⟨rawColumn,hRawColumnRetained,hRawColumnSlack⟩,hRawPeriod,hRawReturn,hPositiveRawDebit⟩
+      case' inr =>
+        have hRawRepairSlackRow := CatalogSync.repair_slack_row (s := rawOccurrence.fst.val) dualSource
+          (fun {M} hm => (hCompleteFamily M).mp hm) hRepairChild hDualXPos hDualXMass hDualRows
+          hRawColumnRetained hRawColumnSlack
       case' inl =>
         obtain ⟨hSeedTransient,slackSteps,hSeedSlackPrefix,hFirstFlatChild⟩ :=
           hSeedOrbit.resolve_left (by
@@ -2007,6 +2022,10 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
       slackSeed hForcedPairSlack
     rcases (id hRawFrontier) with ⟨hEveryChildFlat,hConstantOmissionSize⟩ |
       ⟨rawOccurrence,rawPeriod,⟨rawColumn,hRawColumnRetained,hRawColumnSlack⟩,hRawPeriod,hRawReturn,hPositiveRawDebit⟩
+    case' inr =>
+      have hRawRepairSlackRow := CatalogSync.repair_slack_row (s := rawOccurrence.fst.val) dualSource
+        (fun {M} hm => (hCompleteFamily M).mp hm) hRepairChild hDualXPos hDualXMass hDualRows
+        hRawColumnRetained hRawColumnSlack
     case' inl =>
       obtain ⟨hSeedTransient,slackSteps,hSeedSlackPrefix,hFirstFlatChild⟩ :=
         hSeedOrbit.resolve_left (by

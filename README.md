@@ -12,7 +12,7 @@ All verified theorems below compile in Lean 4 with **zero `sorry`**, **zero `nat
 > - **Proved unconditionally for every degree $r \ge 1$ and every order $n \ge r^2 - r + 1$** ($r \le \lceil n / r \rceil$, closing all 37 previously open cells on $q = r$ and $q = r + 1$; [`ch_above_diagonal`](checkpoints/above_diagonal/AboveDiagonalAll.lean), [`ch_of_deg_le_ceilDiv`](checkpoints/above_diagonal/AboveDiagonalAll.lean), [`above_diagonal_all`](checkpoints/above_diagonal/AboveDiagonalAll.lean)).
 > - **Clean 6-module stack ([`checkpoints/above_diagonal/`](checkpoints/above_diagonal/AboveDiagonalAll.lean)):** `Core` → `DPFloor` → `RelV` (monotone depth-$b$ reachability potential) → `WideTopExcursion` → `AnalyticTail` ($r \ge 90 \lor q \ge r + 13 \lor q^3 > 89\,r^2$) → `FiniteCerts` (722 zero-import verified cells) → `AboveDiagonalAll`.
 
-> ### 2. Exact finite-$n$ zero-blowup bounds for $3 \le q \le 8$ (pure-kernel verified for all $n \ge 1$)
+> ### 2. Exact finite-order bounds for $3 \le q \le 8$
 > - **$q = 3$.** Every nonempty loopless digraph with minimum outdegree $r\ge1$ has a directed cycle of length at most three if $17(n-1)\le50r$. This covers $n\le3r$ through degree 17 and all $n\le53$ at degree 18. [Six-vertex certificate and finite-order transfer](checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean)
 > - Minimum outdegree $r$ with $171n\le500r$ forces a directed cycle of length at most three at every finite order. The five-vertex proof checks 457 adjacency types, including repeated vertices. [Lean theorem](checkpoints/fisher_ssnc/FiveTriangle.lean) · [Five-vertex certificate](checkpoints/fisher_ssnc/FiveResults.md) · [Four-vertex CDF bounds](checkpoints/fisher_ssnc/CdfResults.md)
 > - **$q = 4$.** If $21n \le 80r$ (equivalently $n/r \le 80/21$), there is a directed cycle of length at most four. The threshold $0.26250$ improves Liang–Xu’s $0.28724$ by $0.02474$, closing $66.4\%$ of the gap to $1/4$. [`ch_q4_21_80`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean)
@@ -39,9 +39,9 @@ All verified theorems below compile in Lean 4 with **zero `sorry`**, **zero `nat
 
 ## Exact finite-$n$ bounds for $3 \le q \le 8$
 
-| Cycle length cutoff $q$ | Sufficient $r/n$ (exact finite-$n$) | Upper cutoff for $n/r$ (rounded) | Literature comparison | CH target $1/q$ | Lean theorem |
+| Cycle length cutoff $q$ | Sufficient lower bound on $r/n$ | Upper cutoff for $n/r$ | Method or literature comparison | CH target $1/q$ | Lean theorem |
 |---|---|---|---|---|---|
-| **$q = 3$** | **$17(n-1)\le50r$** ($N=6$, with $r\ge1$) | $n\le1+50r/17$ | Six-vertex flag bound and lexicographic products | $1/3$ | [Finite-order theorem](checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean) |
+| **$q = 3$** | **$(17/50)(1-1/n)$** ($r\ge1$) | $50/17 + 1/r$ | Six-vertex flag bound and lexicographic products | $1/3$ | [Finite-order theorem](checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean) |
 | **$q = 3$** | **$171/500 = 0.342$** ($N=5$, rooted cuts and squares) | **$2.92398$** | HKN $0.34650$, [Xiang preprint](https://hexagonmath.org/2612.00396v1) $0.3385$ | $1/3$ | [Finite triangle theorem](checkpoints/fisher_ssnc/FiveTriangle.lean) |
 | **$q = 4$** | **$21/80 = 0.26250$** ($N = 4$ + $C_k^-$) | **$3.8095$** | Liang–Xu (2012) $0.28724$ (asymp.) | $0.25000$ | [`ch_q4_21_80`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean) |
 | **$q = 5$** | **$43/200 = 0.21500$** ($N = 3$ universal) | **$4.6512$** | Liang–Xu (2012) $0.24817$ (asymp.) | $0.20000$ | [`ch_q5_43_200`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean) |
@@ -144,6 +144,7 @@ Every theorem in the first two tables is in [PublicResults.lean](checkpoints/she
 <summary><strong>Research notes & counterexamples</strong></summary>
 
 - Signed layer-payment arithmetic obstruction and recovery condition: [LayerPaymentAssembly.lean](checkpoints/shen_extension/LayerPaymentAssembly.lean).
+- The Euclidean tensor-pricing comparison bounds a shared label on disjoint vertex sets and computes the alternating-cut rank for a four-site walk. [Tensor pricing](docs/tensor_spectrum_feasibility.md)
 - Counterexample to the joint in-degree and second out-neighbourhood bound (GD): [docs/gd-counterexample.md](docs/gd-counterexample.md).
 - Plan A strip-kernel research log (graded ball laws, discovery labs, core-surplus pair boost): [checkpoints/kernel_20261201/kn_REPORT.md](checkpoints/kernel_20261201/kn_REPORT.md).
 
@@ -157,6 +158,8 @@ Every theorem in the first two tables is in [PublicResults.lean](checkpoints/she
 lake exe cache get
 bash checkpoints/shen_extension/check_capstone.sh --build-only
 lake env lean checkpoints/fisher_ssnc/FiveTriangle.lean
+lake env lean checkpoints/flag_sos_20261202/PublicFlagSOS.lean
+lake env lean checkpoints/flag_sos_20261202/PublicDistFlagN3.lean
 lake env lean checkpoints/above_diagonal/AboveDiagonalAll.lean
 lake env lean checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean
 lake env lean checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean
@@ -169,5 +172,7 @@ bash checkpoints/shen_extension/check_capstone.sh --replay   # exits 1: the 16 o
 ```
 
 CI checks branches without touching `main` via `git push origin HEAD:verify/<name>` (errors and `#guard_msgs` notices appear as public check-run annotations). On `main`, the full capstone replay runs only when a file in its import closure changed since the last passing replay ([replay_inputs.py](checkpoints/shen_extension/replay_inputs.py)); pass `full: true` via workflow dispatch to force it.
+
+The `capstone-replay` CI artifact contains the exact named leaves, their goals and hypotheses, and a per-rule table of indexed inputs, complete matches and emitted propositions. Open `inspection/index.html` in the replay directory. CI also checks the finite compromise certificates in parallel and verifies their assembled theorems against the corresponding checked objects. [Replay workflow](.github/workflows/replay.yml) · [Certificate workflow](.github/workflows/compromise.yml)
 
 Vendored Apache-2.0 proof: [notice](checkpoints/shen_extension/vendor/seymour/README.md).
