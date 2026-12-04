@@ -68,6 +68,9 @@ theorem two_ball_of_successor_subset (A : V → V → Prop) (v z : V) (T : Finse
   have size := Finset.card_le_card reach
   omega
 
+private theorem small_layer_arithmetic {d f s : ℕ} (df : d ≤ f) (fs : f ≤ s)
+    (hs : s + 3 ≤ 3 * d) : f - d + 2 ≤ d ∨ s - f + 2 ≤ d := by omega
+
 /-- A strict radius-three singleton cut exposes one of two particular
 successive boundaries of size at most the vertex outdegree minus two. -/
 theorem strict_three_ball_small_layer (A : V → V → Prop) (v : V)
@@ -77,9 +80,7 @@ theorem strict_three_ball_small_layer (A : V → V → Prop) (v : V)
   have h₁ := start_mem A 1 (image A {v})
   have h₂ := ball_step A 1 (image A {v})
   rw [Finset.card_sdiff_of_subset h₁, Finset.card_sdiff_of_subset h₂]
-  have b₁ := Finset.card_le_card h₁
-  have b₂ := Finset.card_le_card h₂
-  omega
+  exact small_layer_arithmetic (Finset.card_le_card h₁) (Finset.card_le_card h₂) strict
 
 /-- An open-image expansion constant, attained on U, forces its third
 image to fill the graph whenever the radius-three strict cut holds on U. -/

@@ -131,6 +131,7 @@ import checkpoints.shen_extension.BankRefinementReplay
 import checkpoints.shen_extension.CommonHeadCutReplay
 import checkpoints.shen_extension.CyclicLayerReplay
 import checkpoints.shen_extension.CommonCoreReplay
+import checkpoints.gate6.ReplayCatalog
 /-!
 # Full CH capstone for the Shen extension path
 
@@ -187,8 +188,8 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
   -- Expose the same minimality proof under the native source's parameters.
   have hSecondQuotaHost : BypassRepair.NoHost q (s-2) :=
     ShortfallBankReplay.next_lower_host inputBad hMinimalChild
-  have hThreeDegree : 3≤s := (ShortfallBankReplay.applicable_quota inputBad).2
-  have hNativeDegree : 2≤s := (by decide : 2≤6).trans (CHRuleCatalog.remaining_from_run _ inputBad).2.1
+  have hThreeDegree : 3 ≤ s := (ShortfallBankReplay.applicable_quota inputBad).2
+  have hNativeDegree : 2 ≤ s := (by decide : 2≤6).trans (CHRuleCatalog.remaining_from_run _ inputBad).2.1
   have hcover : n≤q*s := by
     have hmod := Nat.mod_lt (n+s-1) hs
     have hdiv := Nat.mod_add_div (n+s-1) s
@@ -318,7 +319,7 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
   · by_contra no
     exact registeredExclusion no .centerTable htable
   by_cases hbuffer : ∃ (P : ShenCenterTable.Table q (Finset.range n)) (p : ℕ),
-      (∀ i<q, (P.pool i).card≤s) ∧ (P.misses D).card=2 ∧ p∈P.misses D ∧
+      (∀ i<q, (P.pool i).card ≤ s) ∧ (P.misses D).card=2 ∧ p∈P.misses D ∧
       (∀ i<q, P.center i≠p) ∧ ∀ a<q, P.center a∈P.misses D →
         P.center a∈DotFullReturnCut.donors D (Finset.range n) q p (P.center (P.label p)) →
         s<(outN D (Finset.range n) (P.center a)).card ∨ (P.pool ((a+1)%q)).card<s
@@ -338,7 +339,7 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
   · by_contra no
     exact registeredExclusion no .nonedgeRatio htri
   have htriangleResidual : q=3 → 6*(n-1)*s+7*s*s<3*(n-1)*(n-1) := by omega
-  by_cases hpressure : q=3 ∧ ∃ m≤s,(2*m-s)*(s-1)<2*m*(3*s+1-n) ∧
+  by_cases hpressure : q=3 ∧ ∃ m ≤ s,(2*m-s)*(s-1)<2*m*(3*s+1-n) ∧
       ∀ u∈Finset.range n,∀ v∈outN D (Finset.range n) u,(ShenSharedHead.commonOut D (Finset.range n) u v).card≤m
   · by_contra no
     exact registeredExclusion no .pressure hpressure
@@ -373,7 +374,7 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
     exact registeredExclusion no .lowDegree hsmall
   by_cases hCertifiedPrefix : PrefixFrontier.Gate n s q
   · exact PrefixFrontier.close hn hs hloop hdegree hCertifiedPrefix
-  have hdegreeSix : 6≤s := by omega
+  have hdegreeSix : 6 ≤ s := by omega
   have hDegreeTransition := VerifiedDegreeFrontier.cycle_or_remaining D hn hdegreeSix hloop hdegree
   rcases hDegreeTransition with closedDegree | degreeFrontier
   · exact closedDegree
@@ -387,12 +388,12 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
       exact registeredExclusion no .fourthLow hfourthLow
     by_cases hfourth : q=2*s-6
     · prefer_ch_descent False.elim (cutoffReduction.no_boundary hdegreeSix hfourth) retaining {
-      by_cases high : 12≤s
+      by_cases high : 12 ≤ s
       · by_contra no
         exact registeredExclusion no .fourthFull ⟨hfourth,high⟩
       have hfourthSmall : s≤11 := by
         first | assumption | exact Nat.le_of_lt_succ (Nat.lt_of_not_ge high)
-      by_cases hbelowTop : 8≤s ∧ n<q*s
+      by_cases hbelowTop : 8 ≤ s ∧ n<q*s
       · by_contra no
         exact registeredExclusion no .fourthBelow ⟨hfourth,hbelowTop⟩
       by_contra hnoCycle
@@ -445,13 +446,13 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
         refine ShenFourthStrip.capped_R1_growth hf hmin hv ?_
         rw [Finset.card_range,← hq',← ha]
         exact hthird.le
-      have hTopR : 8≤s → n=q*s → ∀ v ∈ Finset.range n,
+      have hTopR : 8 ≤ s → n=q*s → ∀ v ∈ Finset.range n,
           (a+7)*(a+4)≤(ball D (Finset.range n) v (a+4)).card := by
         intro h8 htop v hv
         have hcard : (Finset.range n).card=(2*a+8)*(a+7) := by
           rw [Finset.card_range,htop,hq',ha]
         exact ShenFourthStrip.top_R_growth hf hmin hv hcard.le (by omega)
-      have hTopR1 : 8≤s → ∀ v ∈ Finset.range n,
+      have hTopR1 : 8 ≤ s → ∀ v ∈ Finset.range n,
           (a+7)*(a+5)≤(ball D (Finset.range n) v (a+5)).card+2 :=
         fun h8 v hv => ShenFourthStrip.top_R1_growth hf hmin hv (by omega)
       obtain ⟨weightedSource, hWeightedSource⟩ := hPunctureModel hnoCycle
@@ -1201,16 +1202,16 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
       all_goals check_ch_exits hnoCycle
       }
     have hbelowFourth : q≤2*s-7 := cutoffReduction.upper
-    by_cases hfifthClosed : 59≤s ∧ q=2*s-7
+    by_cases hfifthClosed : 59 ≤ s ∧ q=2*s-7
     · by_contra no
       exact registeredExclusion no .fifthFull hfifthClosed
-    have hremainingCutoff : 59≤s → q≤2*s-8 := by
+    have hremainingCutoff : 59 ≤ s → q≤2*s-8 := by
       clear * - hfifthClosed hbelowFourth
       omega
-    by_cases hsixthClosed : 8192≤s ∧ q=2*s-8
+    by_cases hsixthClosed : 8192 ≤ s ∧ q=2*s-8
     · by_contra no
       exact registeredExclusion no .sixthFull hsixthClosed
-    have hsixthRemaining : 8192≤s → q≤2*s-9 := by
+    have hsixthRemaining : 8192 ≤ s → q≤2*s-9 := by
       clear * - hfifthClosed hbelowFourth hsixthClosed
       omega
     let gap := 2*s-q
@@ -1221,7 +1222,7 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
     have hgapPos : 1≤gap := by
       clear * - hgap hbelowFourth hq3
       omega
-    by_cases hwindow : 35840*(gap+1)^2≤s
+    by_cases hwindow : 35840*(gap+1)^2 ≤ s
     · by_contra no
       exact registeredExclusion no .cumulative ⟨gap,hgap,by omega,hwindow⟩
     have hremainingScale : s<35840*(gap+1)^2 := Nat.lt_of_not_ge hwindow
@@ -1230,34 +1231,34 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
       change q*s≤n+s-1 at h
       omega
     by_cases hbulk : n+3*gap*gap≤q*s
-    · have hsGap : 3*gap≤s := by
+    · have hsGap : 3*gap ≤ s := by
         have prod := Nat.mul_le_mul_left (3*gap) hgapPos
         clear * - hbulk hceilSlack prod
         omega
       by_contra no
       exact registeredExclusion no .variableWindow ⟨gap,hgap,hgapPos,hsGap,hbulk⟩
     have hremainingGap : q*s<n+3*gap*gap := Nat.lt_of_not_ge hbulk
-    by_cases hpaid : 64*(gap*gap)≤s ∧ n+((gap+3)/4)*gap≤q*s
+    by_cases hpaid : 64*(gap*gap) ≤ s ∧ n+((gap+3)/4)*gap≤q*s
     · by_contra no
       exact registeredExclusion no .paidWindow ⟨gap,hgap,by omega,hpaid⟩
-    have hremainingPaid : 64*(gap*gap)≤s → q*s<n+((gap+3)/4)*gap := fun bound =>
+    have hremainingPaid : 64*(gap*gap) ≤ s → q*s<n+((gap+3)/4)*gap := fun bound =>
       Nat.lt_of_not_ge (fun covers => hpaid ⟨bound,covers⟩)
-    by_cases hfifthLow : 7≤s ∧ q=2*s-7 ∧ n+4≤q*s
+    by_cases hfifthLow : 7 ≤ s ∧ q=2*s-7 ∧ n+4≤q*s
     · by_contra no
       exact registeredExclusion no .fifthLow hfifthLow
-    have hfifthRemaining : 7≤s → q=2*s-7 → q*s≤n+3 := by
+    have hfifthRemaining : 7 ≤ s → q=2*s-7 → q*s≤n+3 := by
       clear * - hfifthLow
       omega
-    by_cases hfifthHigher : 21≤s ∧ q=2*s-7 ∧ n+3≤q*s
+    by_cases hfifthHigher : 21 ≤ s ∧ q=2*s-7 ∧ n+3≤q*s
     · by_contra no
       exact registeredExclusion no .fifthHigher hfifthHigher
-    have hfifthHigherRemaining : 21≤s → q=2*s-7 → q*s≤n+2 := by
+    have hfifthHigherRemaining : 21 ≤ s → q=2*s-7 → q*s≤n+2 := by
       clear * - hfifthHigher
       omega
-    by_cases hfifthTensor : 32≤s ∧ q=2*s-7 ∧ n+2≤q*s
+    by_cases hfifthTensor : 32 ≤ s ∧ q=2*s-7 ∧ n+2≤q*s
     · by_contra no
       exact registeredExclusion no .fifthTensor hfifthTensor
-    have hfifthTensorRemaining : 32≤s → q=2*s-7 → q*s≤n+1 := by
+    have hfifthTensorRemaining : 32 ≤ s → q=2*s-7 → q*s≤n+1 := by
       clear * - hfifthTensor
       omega
     -- hremainingGap bounds the order deficit simultaneously at every remaining cutoff.
@@ -2099,7 +2100,7 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
         (fun a => (hRepairMark a).1) (fun a => Closure.FlatExchangeTriangle.marked_of_mark (hRepairMark a))
 
     all_goals apply (not_or.mpr ⟨hGateExit,not_or.mpr ⟨hForwardNoMerge,hNoPair⟩⟩)
-    all_goals have hInputAtLeastEight : 8≤s := degreeFrontier.floor
+    all_goals have hInputAtLeastEight : 8 ≤ s := degreeFrontier.floor
     all_goals have hAboveDegreeSeven : 7*q+s<n+7 := degreeFrontier.pastSeven
     all_goals have hDegreeSevenGone : s≠7 := Nat.ne_of_gt hInputAtLeastEight
     all_goals have hEightOrder := degreeFrontier.eightOrder
