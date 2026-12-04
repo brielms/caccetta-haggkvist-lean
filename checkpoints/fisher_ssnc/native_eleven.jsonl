@@ -1,0 +1,4 @@
+{"n": 11, "pos": [1, 1, -1, 0], "neg": [-1, -1, 0, 1], "status": "timeout", "types": 47, "profiles": 763840, "nodes": 1869312, "uniform_prunes": 556251, "leaves": 2184, "det_prunes": 2184}
+{"n": 11, "pos": [1, 1, -1, 0], "neg": [-1, 0, 1, -1], "status": "timeout", "types": 47, "profiles": 1045250, "nodes": 2075136, "uniform_prunes": 549908, "leaves": 5634, "det_prunes": 5634}
+{"n": 11, "pos": [1, 1, -1, 0], "neg": [0, 1, -1, -1], "status": "timeout", "types": 47, "profiles": 606010, "nodes": 1734144, "uniform_prunes": 529525, "leaves": 3970, "det_prunes": 3970}
+{"n": 11, "pos": [1, 1, -1, 0], "neg": [1, -1, -1, 0], "status": "timeout", "types": 47, "profiles": 537622, "nodes": 1554944, "uniform_prunes": 468632, "leaves": 4740, "det_prunes": 4740}

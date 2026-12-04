@@ -1,0 +1,89 @@
+{
+  "counts": {
+    "sat": 5196,
+    "original Fisher": 5106,
+    "unsat": 4,
+    "exact disjunctive linear system": 94,
+    "both cuts fail": 4
+  },
+  "first": {
+    "smallest": {
+      "rows": [
+        72,
+        25,
+        82,
+        36,
+        105,
+        7,
+        42
+      ],
+      "status": "unsat",
+      "method": "exact disjunctive linear system",
+      "cut": [
+        {
+          "direction": [
+            0,
+            2
+          ],
+          "block": [
+            5
+          ],
+          "result": {
+            "status": "unsat",
+            "method": "exact disjunctive linear system"
+          }
+        },
+        {
+          "direction": [
+            2,
+            0
+          ],
+          "block": [],
+          "result": {
+            "status": "unsat",
+            "method": "exact disjunctive linear system"
+          }
+        }
+      ]
+    },
+    "cuts": {
+      "rows": [
+        72,
+        25,
+        82,
+        36,
+        105,
+        7,
+        42
+      ],
+      "status": "unsat",
+      "method": "exact disjunctive linear system",
+      "cut": [
+        {
+          "direction": [
+            0,
+            2
+          ],
+          "block": [
+            5
+          ],
+          "result": {
+            "status": "unsat",
+            "method": "exact disjunctive linear system"
+          }
+        },
+        {
+          "direction": [
+            2,
+            0
+          ],
+          "block": [],
+          "result": {
+            "status": "unsat",
+            "method": "exact disjunctive linear system"
+          }
+        }
+      ]
+    }
+  }
+}

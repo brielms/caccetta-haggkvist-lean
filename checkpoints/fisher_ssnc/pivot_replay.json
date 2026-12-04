@@ -1,0 +1,29 @@
+{
+  "fork": {
+    "1": 1,
+    "2": 2,
+    "3": 6,
+    "4": 26,
+    "5": 182,
+    "6": 2194,
+    "7": 43160
+  },
+  "hole": {
+    "2": 1,
+    "3": 3,
+    "4": 10,
+    "5": 50,
+    "6": 376,
+    "7": 4604,
+    "8": 95664
+  },
+  "nash": {
+    "groups": {
+      "saturated_q3": 1936,
+      "nonsaturated_q3": 2600,
+      "literal_no_directed_four_cycle": 1,
+      "qfree4": 2400
+    },
+    "saturated_alpha_at_most_two": 1124
+  }
+}

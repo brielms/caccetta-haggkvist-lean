@@ -1,8 +1,10 @@
 # Fisher duals for weighted second neighborhoods
 
-On 2,821 benchmark entries, the exact optimal Seymour and Sullivan margins were all nonnegative. In 493 entries, every losing strategy of Fisher's game failed at least one Seymour column. The directed six-cycle with the extra arc from 5 to 2 already exhibits this incompatibility. The general weighted conjectures remain open.
+On 2,821 benchmark entries, the exact optimal Seymour and Sullivan margins were all nonnegative. In 493 entries, every losing strategy of Fisher's game failed at least one Seymour column. The directed six-cycle with the extra arc from 5 to 2 already exhibits this incompatibility. The general weighted Sullivan law remains open.
 
 The follow-up establishes substitution closure and several non-tournament classes, gives a smallest obstruction for the two-hop skew family, and audits saturated one-hop equilibria. [Follow-up results and theorem names](Followup.md)
+
+The Nash follow-up proves the four-way weighted CH equivalence and records a smallest obstruction to fractional one-hole Fisher pricing. It also connects weighted Seymour on all oriented graphs to the project’s earlier positive-weight theorem. [Nash, one-hole Sullivan, and NoOutFork](Pivot.md)
 
 ## A single missing edge
 

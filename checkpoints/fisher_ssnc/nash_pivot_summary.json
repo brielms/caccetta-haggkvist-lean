@@ -1,0 +1,18 @@
+{
+  "saturated_q3": {
+    "out_unsat": 1936,
+    "in_unsat": 1936
+  },
+  "nonsaturated_q3": {
+    "out_unsat": 2600,
+    "in_unsat": 2600
+  },
+  "qfree4": {
+    "out_unsat": 2400,
+    "in_unsat": 2400
+  },
+  "literal_no_directed_four_cycle": {
+    "out_sat": 1,
+    "in_sat": 1
+  }
+}

@@ -11,9 +11,9 @@ from pathlib import Path
 import z3
 
 
-def search(n):
+def cycle_problem(n, timeout=180000):
     solver = z3.SolverFor("QF_LRA")
-    solver.set(timeout=180000)
+    solver.set(timeout=timeout)
     w = [z3.Real(f"w{i}") for i in range(n)]
     p = [z3.Real(f"p{i}") for i in range(n)]
     arcs = [[z3.BoolVal(False) if i == j else z3.Bool(f"a{i}_{j}")
@@ -55,6 +55,11 @@ def search(n):
         return z3.Sum([3**i*z3.If(arcs[i][j],1,z3.If(arcs[j][i],2,0)) for i in range(4)])
     for j in range(6,n-1):
         solver.add(z3.Or(key(j)<key(j+1),z3.And(key(j)==key(j+1),w[j]>=w[j+1])))
+    return solver,w,p,arcs
+
+
+def search(n):
+    solver,w,p,arcs=cycle_problem(n)
     status = solver.check()
     record = dict(n=n,status=str(status))
     if status == z3.sat:

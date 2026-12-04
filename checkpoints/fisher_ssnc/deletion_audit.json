@@ -1,0 +1,65 @@
+{
+  "rank": {
+    "histogram": {
+      "c0_rank1": 2069,
+      "c1_rank2": 2069,
+      "c0_rank2": 131,
+      "c1_rank3": 131
+    },
+    "rank_three": {
+      "rows": [
+        0,
+        25,
+        19,
+        21,
+        1
+      ],
+      "removed": [
+        1,
+        3
+      ],
+      "row_indices": [
+        1,
+        2,
+        3
+      ],
+      "col_indices": [
+        1,
+        2,
+        3
+      ],
+      "minor": [
+        [
+          0,
+          -1,
+          2
+        ],
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "det": -1
+    }
+  },
+  "fork": {
+    "graphs": 45571,
+    "S_column_lift": 43582,
+    "L_column_lift": 30881,
+    "S_outside_these_four_tests": 1392,
+    "L_outside_these_four_tests": 6855
+  },
+  "hole": {
+    "graphs": 5044,
+    "S_column_lift": 4706,
+    "L_column_lift": 4449,
+    "S_outside_these_four_tests": 241,
+    "L_outside_these_four_tests": 489
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "2": {
+    "graphs": 1,
+    "S_fail": 0,
+    "L_fail": 0
+  },
+  "3": {
+    "graphs": 3,
+    "S_fail": 0,
+    "L_fail": 0
+  },
+  "4": {
+    "graphs": 10,
+    "S_fail": 0,
+    "L_fail": 0
+  },
+  "5": {
+    "graphs": 50,
+    "S_fail": 0,
+    "L_fail": 0
+  },
+  "6": {
+    "graphs": 376,
+    "S_fail": 0,
+    "L_fail": 0
+  },
+  "7": {
+    "graphs": 4604,
+    "S_fail": 0,
+    "L_fail": 0
+  },
+  "8": {
+    "graphs": 95664,
+    "S_fail": 0,
+    "L_fail": 0
+  }
+}

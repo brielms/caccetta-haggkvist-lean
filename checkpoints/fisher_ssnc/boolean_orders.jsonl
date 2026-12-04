@@ -1,0 +1,7 @@
+{"n": 10, "pos": [1, 1, -1, 0], "neg": [-1, -1, 0, 1], "status": "unknown", "rounds": 6, "cuts": 782, "candidate": null}
+{"n": 10, "pos": [1, 1, -1, 0], "neg": [1, -1, -1, 0], "status": "unknown", "rounds": 6, "cuts": 782, "candidate": null}
+{"n": 10, "pos": [1, 1, 1, 0], "neg": [-1, -1, 0, 1], "status": "unknown", "rounds": 8, "cuts": 786, "candidate": null}
+{"n": 10, "pos": [1, 1, 1, 0], "neg": [0, 1, -1, -1], "status": "unknown", "rounds": 7, "cuts": 784, "candidate": null}
+{"n": 10, "pos": [1, 1, 1, 1], "neg": [-1, -1, -1, -1], "status": "unknown", "rounds": 10, "cuts": 790, "candidate": null}
+{"n": 10, "pos": [1, 1, 1, 1], "neg": [0, -1, -1, -1], "status": "unknown", "rounds": 10, "cuts": 790, "candidate": null}
+{"n": 10, "pos": [1, 1, 1, 1], "neg": [1, -1, -1, 0], "status": "unknown", "rounds": 12, "cuts": 794, "candidate": null}

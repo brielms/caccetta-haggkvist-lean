@@ -1,0 +1,14 @@
+{
+  "seven theta feasible sat": 1,
+  "seven theta optimal unsat": 1,
+  "seven cut_xy feasible sat": 1,
+  "seven cut_xy optimal unsat": 1,
+  "seven cut_yx feasible sat": 1,
+  "seven cut_yx optimal unsat": 1,
+  "201 theta feasible sat": 201,
+  "201 theta optimal unsat": 201,
+  "201 cut_xy feasible sat": 201,
+  "201 cut_xy optimal unsat": 201,
+  "201 cut_yx feasible sat": 201,
+  "201 cut_yx optimal unsat": 201
+}
