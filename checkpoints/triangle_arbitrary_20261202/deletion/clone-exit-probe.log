@@ -1,0 +1,7 @@
+n=16 r=5 divisions=21828 paid=260 additional_clone_exits=0
+nondecreasing swaps and low triples: trapped_before=416 trapped_after=416
+residual by degree: [(1, 256), (3, 96), (4, 64)]
+new clone exits within original trapped states: 0
+two-receiver exits in residual=64 trapped_after_relays=352
+EXIT
+0
