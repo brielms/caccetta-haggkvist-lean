@@ -12,10 +12,12 @@ All verified theorems below compile in Lean 4 with **zero `sorry`**, **zero `nat
 > - **Proved unconditionally for every degree $r \ge 1$ and every order $n \ge r^2 - r + 1$** ($r \le \lceil n / r \rceil$, closing all 37 previously open cells on $q = r$ and $q = r + 1$; [`ch_above_diagonal`](checkpoints/above_diagonal/AboveDiagonalAll.lean), [`ch_of_deg_le_ceilDiv`](checkpoints/above_diagonal/AboveDiagonalAll.lean), [`above_diagonal_all`](checkpoints/above_diagonal/AboveDiagonalAll.lean)).
 > - **Clean 6-module stack ([`checkpoints/above_diagonal/`](checkpoints/above_diagonal/AboveDiagonalAll.lean)):** `Core` → `DPFloor` → `RelV` (monotone depth-$b$ reachability potential) → `WideTopExcursion` → `AnalyticTail` ($r \ge 90 \lor q \ge r + 13 \lor q^3 > 89\,r^2$) → `FiniteCerts` (722 zero-import verified cells) → `AboveDiagonalAll`.
 
-> ### 2. Exact finite-$n$ $q = 4$ ($C_4$-free) bound: $21n \le 80r$ ($\alpha = 0.26250$, $n/r \ge 3.8095$)
-> - **Proved unconditionally for every finite loopless digraph** on $n \ge 1$ vertices with minimum outdegree $r$ satisfying $21n \le 80r$ — zero blowup, zero $o(1)$ error, pure-kernel verified ([`LeanCH.Results.ch_q4_21_80`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean)).
-> - Improves the published Liang–Xu (2012) asymptotic bound ($\approx 0.28724$) by **$0.02474$** (closing $66.4\%$ of the gap from Liang–Xu to $1/4 = 0.25000$) and immediately closes the finite $q = 4$ cases $(r = 4, n = 15)$ and $(r = 5, n = 19)$.
-> - **Zero-blowup $N = 4$ layered-ball + co-in-ball distance flag-algebra stack ([`checkpoints/dist_flag_n4_20261203/`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean)):** 3 PSD blocks (`t1`, `t2_(1,4)`, `t2_(2,3)`), 44 pair cuts ($B_k^+$ out-balls & $C_k^-$ co-in-balls), and 706 triple cuts checked across all 29,130 zero-blowup $N = 4$ distance configurations (`475` diagonal repeats included) via `S₄`-collapsed `BinTree` kernel evaluation.
+> ### 2. Exact finite-$n$ zero-blowup bounds for $q = 3, 4, 5, 6$ (pure-kernel verified for all $n \ge 1$)
+> - **$q = 3$ ($C_3$-free):** $17n \le 49r$ ($\alpha = 0.34694$, $n/r \ge 2.8824$; [`LeanCH.Results.ch_q3_17_49`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)) — improves Shen (1998, $0.35425$) and Hamburger–Haxell–Kostochka (2007, $0.35312$), within $0.00044$ of Hladký–Král'–Norin (2017, asymptotic $N = 6$, $0.34650$), using only 3 rank-2/3 PSD blocks and 4 universal 3-root subset cuts.
+> - **$q = 4$ ($C_4$-free):** $21n \le 80r$ ($\alpha = 0.26250$, $n/r \ge 3.8095$; [`LeanCH.Results.ch_q4_21_80`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean)) — improves Liang–Xu (2012, $0.28724$) by **$0.02474$** (closing $66.4\%$ of the gap to $1/4$).
+> - **$q = 5$ ($C_5$-free):** $43n \le 200r$ ($\alpha = 0.21500$, $n/r \ge 4.6512$; [`LeanCH.Results.ch_q5_43_200`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)) — improves Liang–Xu (2012, $0.24817$) by **$0.03317$** (closing $68.9\%$ of the gap to $1/5$).
+> - **$q = 6$ ($C_6$-free):** $9n \le 50r$ ($\alpha = 0.18000$, $n/r \ge 5.5556$; [`LeanCH.Results.ch_q6_9_50`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)) — within $0.01333$ of $1/6 = 0.16667$ for every finite $n \ge 1$.
+> - **Zero blowup, zero $o(1)$ error, pure-kernel verified** via layered-ball + co-in-ball + universal 1-step type-subset expansion cuts ([`checkpoints/dist_flag_n4_20261203/`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean), [`checkpoints/dist_flag_univ_20261203/`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)).
 
 ### Additional unconditional results
 - **All orders $n$ for degrees $1 \le r \le 9$** ([`degree_one_to_nine`](checkpoints/shen_extension/PublicResults.lean)).
@@ -26,13 +28,14 @@ All verified theorems below compile in Lean 4 with **zero `sorry`**, **zero `nat
 
 ---
 
-## Exact finite-$n$ bound for $q = 4$ ($C_4$-free digraphs)
+## Exact finite-$n$ bounds for $q = 3, 4, 5, 6$
 
-| Source | Threshold $\alpha = r/n$ | Ratio $n/r$ | Finite-$n$ / zero $o(1)$ | Lean theorem |
-|---|---|---|---|---|
-| **This repo ($N = 4$ distance flags + $C_k^-$)** | **$21/80 = 0.26250$** | **$3.8095$** | **Yes (exact for all $n \ge 1$)** | [`ch_q4_21_80`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean) |
-| Liang–Xu (2012) | $0.28724$ | $3.4814$ | Asymptotic ($+o(1)$) | — |
-| Caccetta–Häggkvist conjecture | $1/4 = 0.25000$ | $4.0000$ | Open | — |
+| Girth $q$ | This repo (exact finite-$n$, zero $o(1)$) | Ratio $n/r$ | Prior published bound | CH target $1/q$ | Lean theorem |
+|---|---|---|---|---|---|
+| **$q = 3$** | **$17/49 = 0.34694$** ($N = 4$ universal) | **$2.8824$** | Shen $0.35425$, HHK $0.35312$, HKN $0.34650$ (asymp.) | $0.33333$ | [`ch_q3_17_49`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean) |
+| **$q = 4$** | **$21/80 = 0.26250$** ($N = 4$ + $C_k^-$) | **$3.8095$** | Liang–Xu (2012) $0.28724$ (asymp.) | $0.25000$ | [`ch_q4_21_80`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean) |
+| **$q = 5$** | **$43/200 = 0.21500$** ($N = 3$ universal) | **$4.6512$** | Liang–Xu (2012) $0.24817$ (asymp.) | $0.20000$ | [`ch_q5_43_200`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean) |
+| **$q = 6$** | **$9/50 = 0.18000$** ($N = 3$ universal) | **$5.5556$** | — (elementary $1/5 = 0.20000$) | $0.16667$ | [`ch_q6_9_50`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean) |
 
 ---
 
@@ -66,7 +69,7 @@ Let $D$ be a nonempty digraph with minimum outdegree $r$ and no directed cycle o
 - **Special digraph classes & cluster-tower obstructions:**
   - *Out-fork-free ($q \ge 3$):* if every two distinct out-neighbours of a vertex are joined by an arc, then $|V(D)| > qr$ (with a small weighted row for every nonnegative rational weighting; [NoOutFork.lean](checkpoints/graph_classes_20261130/NoOutFork.lean)).
   - *Modular clusters & twin sinks (all $q, r$, unifying `S¹(1/3) ∪ Rec(C_{q+1})`)* ([ClusterNonModularity.lean](checkpoints/graph_classes_20261130/ClusterNonModularity.lean), [OutForkDefect.lean](checkpoints/graph_classes_20261130/OutForkDefect.lean), [TerminalClusterDefect.lean](checkpoints/graph_classes_20261130/TerminalClusterDefect.lean), [RecursiveClusterTower.lean](checkpoints/graph_classes_20261130/RecursiveClusterTower.lean)): every non-trivial minimal counterexample exhibits either a non-twin walk-sink out-fork or an exterior-non-modular cyclic terminal cluster at every level of its `TerminalTower`, with explicit quadratic `N⁺(u)` and 2-parent reverse symmetric-difference floors.
-  - *Capstone Factor 2 (`hRawFrontier`) defect transfer & slack-branch bounds* ([FlatDefectCollapse.lean](checkpoints/graph_classes_20261130/FlatDefectCollapse.lean), [EntryAndSlackDefect.lean](checkpoints/graph_classes_20261130/EntryAndSlackDefect.lean)): eliminates `m = 1` dropped-arc defects (`(gone a).card ≥ 2` unconditionally for all $2 \le m \le q$), proves flat/slack non-isomorphism, and establishes quantitative heavy-row and strict transfer-bill floors on the 8 `RawRepairAlternative` leaves.
+  - *Capstone Factor 2 (`hRawFrontier`) & single-pivot clean-parent identities* ([FlatDefectCollapse.lean](checkpoints/graph_classes_20261130/FlatDefectCollapse.lean), [EntryAndSlackDefect.lean](checkpoints/graph_classes_20261130/EntryAndSlackDefect.lean), [CleanParentIdentities.lean](checkpoints/graph_classes_20261130/CleanParentIdentities.lean)): eliminates `m = 1` dropped-arc defects (`(gone a).card ≥ 2` unconditionally for all $2 \le m \le q$), proves flat/slack non-isomorphism and quantitative heavy-row / strict transfer-bill floors on the 8 `RawRepairAlternative` leaves, and establishes rank-1-canceled inverse-matrix difference identities, unconditional doubly-clean elimination, bipartite subset-merge bounds, and exact $H_1 \to Y$ distance $q - 2$ at clean fresh parents in `SharedArcPivotMerge`.
   - *Binary voltage covers ($q \ge r - 2$):* $|V(D)| > qr$ whenever arcs carry $\mathbb{F}_2$-labels summing to $1$ on every cycle of length $\le 2q$ ([GraphCover.lean](checkpoints/graph_classes_20261130/GraphCover.lean)).
   - *Cyclic compositions:* cyclic compositions inherit the compromise inequality from their layers for arbitrary layer sizes and internal degrees ([cg_CyclicPotential.lean](checkpoints/compromise_generic_20261201/cg_CyclicPotential.lean)).
 - **Graded ball laws, ABCZ harmonic potential & blow-up transfer** ([PublicGradedKernel.lean](checkpoints/kernel_20261201/PublicGradedKernel.lean), 30 public theorems):
@@ -139,6 +142,7 @@ lake exe cache get
 bash checkpoints/shen_extension/check_capstone.sh --build-only
 lake env lean checkpoints/above_diagonal/AboveDiagonalAll.lean
 lake env lean checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean
+lake env lean checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean
 lake env lean checkpoints/graph_classes_20261130/ClusterNonModularity.lean
 lake env lean checkpoints/shen_extension/PublicResults.lean
 lake env lean checkpoints/kernel_20261201/PublicPairBoost.lean
