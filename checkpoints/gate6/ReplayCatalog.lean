@@ -14,8 +14,13 @@ theorem incoming_eq_transpose (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) :
     Fisher.qCostMatrix q (fun a b : V => D a b = true) = (realMatrix q D V).transpose := by
   ext i j
   rw [Matrix.transpose_apply, realMatrix_entry]
-  by_cases e : D j i = true <;> by_cases h : i = j <;>
-    simp [Fisher.qCostMatrix, Fisher.qCostIntegral, e, h, eq_comm]
+  by_cases h : i = j
+  · subst j
+    by_cases e : D i i = true <;>
+      simp [Fisher.qCostMatrix, Fisher.qCostIntegral, e]
+  · have h' := Ne.symm h
+    by_cases e : D j i = true <;>
+      simp [Fisher.qCostMatrix, Fisher.qCostIntegral, h, h', e]
 
 /-- The labelled outgoing inverse of the excess and Fisher's uncentered
 incoming inverse differ by the rank-one term with the column price first. -/
@@ -46,6 +51,20 @@ theorem incoming_inverse_labelled {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
   rw [centered] at entry
   exact entry
 
+/-- An arc charged in the outgoing inverse gives a labelled lower bound
+on the incoming payoff inverse at that same arc. -/
+theorem incoming_changed_arc_bound {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
+    {H : Matrix V V ℝ} {p x : ℕ → ℚ} {c : ℚ} (cutoff : 2 ≤ q)
+    (inv : CommonInverse (realMatrix q D V) H) (unit : mass V p = 1) (high : 1 < c)
+    (rows : ∀ i ∈ V, row q D V x i = c) (cols : ∀ i ∈ V, col q D V p i = c)
+    (a b : V) (charge : 1 ≤ (q : ℝ) * H b a) :
+    1 / (q : ℝ) - (p a : ℝ) * (x b : ℝ) / ((c : ℝ) * ((c : ℝ) - 1)) ≤
+      (Fisher.qCostMatrix q (fun i j : V => D i j = true))⁻¹ a b := by
+  have hq : (0 : ℝ) < q := by exact_mod_cast (by omega : 0 < q)
+  have h : 1 / (q : ℝ) ≤ H b a := (div_le_iff₀ hq).mpr (by rwa [mul_comm])
+  rw [incoming_inverse_labelled cutoff inv unit high rows cols a b] at h
+  linarith
+
 /-- Every off-diagonal charge of the particular inverse already carried by
 a replay state is positive. -/
 theorem common_inverse_off_diagonal {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
@@ -59,12 +78,14 @@ theorem common_inverse_off_diagonal {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     change (((1 : Matrix V V ℤ) i j + (q : ℤ) * A i j - 1 : ℤ) : ℝ) = realMatrix q D V i j - 1
     rw [realMatrix_entry]
     by_cases e : D i j = true <;> by_cases h : i = j <;> simp [A, adjacencyMatrix, Matrix.one_apply, e, h]
-  have prod : K * H = 1 := k_eq ▸ inv.right
+  have prod : K * H = 1 := by rw [k_eq]; exact inv.right
   have hu : IsUnit K := K.isUnit_iff_isUnit_det.mpr (Matrix.isUnit_det_of_right_inverse prod)
   have eq := Matrix.inv_eq_right_inv prod
   intro i j hij
   rw [← eq]
-  exact InverseSignCofactor.inverse_offDiag_pos q cutoff A hu (eq ▸ inv.nonneg) hij
+  apply InverseSignCofactor.inverse_offDiag_pos q cutoff A hu _ hij
+  rw [eq]
+  exact inv.nonneg
 
 attribute [aesop safe forward (immediate := [cutoff, inv, unit, high, rows, cols])
   (rule_sets := [CHGraphFamilies])] incoming_inverse_labelled
@@ -78,6 +99,10 @@ attribute [aesop safe forward (immediate := [cutoff, inv])
 /-- info: 'LeanCH.GateSixReplay.incoming_inverse_labelled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms incoming_inverse_labelled
+
+/-- info: 'LeanCH.GateSixReplay.incoming_changed_arc_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms incoming_changed_arc_bound
 
 /-- info: 'LeanCH.GateSixReplay.common_inverse_off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

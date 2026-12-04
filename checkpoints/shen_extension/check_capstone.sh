@@ -939,6 +939,7 @@ compile "checkpoints/gate6/InverseSignCritical.lean"
 compile "checkpoints/gate6/InverseSignCofactor.lean"
 compile "checkpoints/gate6/LabelledEqualizer.lean"
 compile "checkpoints/gate6/ShellConnectivity.lean"
+compile "checkpoints/gate6/DegreeSevenShell.lean"
 compile "checkpoints/gate6/ReplayCatalog.lean"
 compile "checkpoints/gate6/ReplayCatalogTest.lean"
 
