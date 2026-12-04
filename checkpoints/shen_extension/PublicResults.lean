@@ -34,6 +34,38 @@ theorem degree_nine_at_34_or_35 {n : ℕ} (D : CH.Digraph) (size : n = 34 ∨ n 
   rw [q]
   rcases size with h | h <;> subst n <;> decide
 
+/-- One order above the quota window. At a degree `r` whose lower degrees are all closed, with
+cutoff `q = ⌈n/r⌉` at least `r`, every order `n ≤ q (r - 1) + 2` has a cycle of length at most `q`.
+On `q (r - 1) + 2` vertices every two would need a common parent, and the rows hold too few pairs
+of heads. The projection certificate supplies all degrees below `projectionFloor`. -/
+theorem cutoff_at_least_degree {n r : ℕ} (D : CH.Digraph) (order : 0 < n) (two : 2 ≤ r)
+    (closed : r ≤ projectionFloor) (wide : r ≤ CH.ceilDiv n r)
+    (size : n ≤ CH.ceilDiv n r * (r - 1) + 2) (loopless : CH.Loopless D n)
+    (degree : CH.MinOutdegreeAtLeast D n r) :
+    CH.HasDirectedCycleAtMost D n (CH.ceilDiv n r) := by
+  by_contra missing
+  have bad : Bad ⟨n, r, D⟩ := ⟨order, by change 0 < r; omega, loopless, degree, missing⟩
+  apply WideQuotaWindow.from_prefix bad
+  change WideQuotaWindow.Window n r (CH.ceilDiv n r) projectionFloor
+  refine ⟨r, Finset.mem_Icc.mpr ⟨two, le_min wide le_rfl⟩, closed, le_rfl, le_rfl, ?_⟩
+  omega
+
+/-- The two wide orders supplied by the projection certificate at degree `projectionFloor`. -/
+theorem first_open_degree_at_wide_orders {n : ℕ} (D : CH.Digraph)
+    (size : n = projectionFloor * (projectionFloor - 1) + 2 ∨ n = projectionFloor * projectionFloor + 1)
+    (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n projectionFloor) :
+    CH.HasDirectedCycleAtMost D n (CH.ceilDiv n projectionFloor) := by
+  rcases size with h | h <;> subst n <;>
+    exact cutoff_at_least_degree D (by decide) (by decide) le_rfl (by decide) (by decide)
+      loopless degree
+
+/-- info: 'LeanCH.Results.cutoff_at_least_degree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms cutoff_at_least_degree
+/-- info: 'LeanCH.Results.first_open_degree_at_wide_orders' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms first_open_degree_at_wide_orders
+
 /-- Every order and degree whose coverage-map cell is nonzero satisfies the
 bound. The cell is a decidable condition in free `n` and `r`: it names the
 first generic window (deletion transfer, strip, bank, fragment or prefix

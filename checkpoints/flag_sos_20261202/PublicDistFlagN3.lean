@@ -16,7 +16,7 @@ zero `sorry`, zero `native_decide`, standard axioms only):
 - `ch_q5_217_1000`: `217 * n ≤ 1000 * r` (`α = 0.2170`, `n/r ≤ 1000/217`, `q = 5`).
 - `ch_q6_23_125`:   `23 * n ≤ 125 * r`   (`α = 0.1840`, `n/r ≤ 125/23`, `q = 6` — shatters `1/5 = 0.2000`).
 - `ch_q7_161_1000`: `161 * n ≤ 1000 * r` (`α = 0.1610`, `n/r ≤ 1000/161`, `q = 7` — shatters `1/6 = 0.1667`).
-- `ch_q8_29_200`:   `29 * n ≤ 200 * r`   (`α = 0.1450`, `n/r ≤ 200/29`, `q = 8` — 86.2% of `1/8`).
+- `ch_q8_29_200`:   `29 * n ≤ 200 * r`   (`α = 0.1450`, `n/r ≤ 200/29`, `q = 8`).
 -/
 
 namespace LeanCH.Results
@@ -60,7 +60,7 @@ theorem ch_q7_161_1000 {n r : Nat} (G : CH.Digraph)
   LeanCH.DistFlagN3.dist_flag_q7_161_1000 G hn hloop hdeg hbound
 
 /-- **Exact finite-`n` `q = 8` bound (`α = 29/200 = 0.1450`, `n/r ≤ 200/29`).**
-Reaches `86.2%` of the `1/8` Caccetta–Häggkvist target for every finite `n ≥ 1` and general `(n, r)`:
+The density threshold exceeds `1/8` by `1/50`. For every finite `n ≥ 1`,
 every finite loopless digraph on `n ≥ 1` vertices with minimum out-degree `r`
 satisfying `29 * n ≤ 200 * r` has a directed cycle of length at most `8`. -/
 theorem ch_q8_29_200 {n r : Nat} (G : CH.Digraph)
