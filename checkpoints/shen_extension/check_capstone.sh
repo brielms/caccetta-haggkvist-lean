@@ -936,6 +936,8 @@ done
 compile "checkpoints/fisher_ssnc/FiveTriangle.lean"
 
 compile "checkpoints/gate6/InverseSignCritical.lean"
+compile "checkpoints/gate6/InverseSignCofactor.lean"
+compile "checkpoints/gate6/LabelledEqualizer.lean"
 compile "checkpoints/gate6/ShellConnectivity.lean"
 
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
