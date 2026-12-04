@@ -70,6 +70,8 @@ Each order is credited to the first matching source among [Caccetta–Häggkvist
 
 Let $D$ be a nonempty digraph with minimum outdegree $r$ and no directed cycle of length at most $q$.
 
+- At cutoff three, a two-sided equitable partition with at most two cells gives the weighted CH inequality for every nonnegative real weighting and the degree bound $3r<|V(D)|$. Its rational small-row form applies to substitution quotients and fibers. [Two-cell theorem](checkpoints/fisher_ssnc/TwoCellSmallRow.lean)
+
 - **Weighted neighborhood laws.** Fisher's weighted tournament theorem extends to arbitrary nonnegative vertex weights. Both weighted neighborhood laws are closed under nonempty substitution and hold on finite circle digraphs of radius one third, and on triangle-free hosts with tournament out-neighborhoods or maximum missing degree one. Weighted Sullivan also holds on locally out-tournament graphs with a missing matching and on round-decomposable local tournaments. The two-sided local-tournament census covers every order through nine. [Fisher proofs and certificates](checkpoints/fisher_ssnc/README.md) · [Weighted CH equivalence](checkpoints/fisher_ssnc/Pivot.md) · [New classes and deletion certificates](checkpoints/fisher_ssnc/ReductionResults.md)
 
 - **Special digraph classes & cluster-tower obstructions:**

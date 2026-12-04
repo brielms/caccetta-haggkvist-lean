@@ -920,6 +920,7 @@ done
 for module in Fisher SullivanBridge Substitution Saturation SafeCompletion LocalHeads Circle NearMatching Nash PrincipalNash NashClasses NashQClasses ArcDeletion FourWay FractionalStar TerminalTournament ForkSupport SeymourCompatibility SevenHole SeymourHomotopy ImbalancedCore MixedCertificates FisherInduction ForkMissingStar ForkQuantitative FisherObstructions ForkMatching MatchingCancellation InRound RelaxedDeletion MixedRigidity EndpointInverse; do
   compile "checkpoints/fisher_ssnc/$module.lean"
 done
+compile "checkpoints/fisher_ssnc/TwoCellSmallRow.lean"
 
 # Weighted generalized Seymour and the all-q minimax bound.
 for module in GrowthBalls GrowthDeletion GeneralizedSeymour AllQGrowth OutdegreeGrowth EndpointCone EndpointCuts PruningSeeds EndpointDistributions EndpointLocalCuts EndpointMixtures EndpointArithmetic; do
