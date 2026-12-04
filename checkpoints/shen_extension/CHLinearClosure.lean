@@ -39,10 +39,9 @@ private def sides (p : Expr) : Option (Expr × Expr) := do
 /-- Run omega on a closed implication. Numeric parameters are bound afresh, so
 the solver has no access to graph definitions, local instances, or other hypotheses. -/
 def closeLinear (g : MVarId) : TacticM Unit := do
-  let mut types := #[]
-  let mut proofs := #[]
-  let mut params := #[]
+  let mut candidates : Array (Expr × Expr × Array Expr) := #[]
   let mut seen : Std.HashSet Expr := {}
+  let mut orders : Std.HashMap (Expr × Expr) (Bool × Nat) := {}
   for d in ← getLCtx do
     unless d.isImplementationDetail do
       let t := d.type.consumeMData
@@ -51,15 +50,25 @@ def closeLinear (g : MVarId) : TacticM Unit := do
       let some left := atoms a | continue
       let some right := atoms b | continue
       seen := seen.insert t
-      types := types.push t
-      proofs := proofs.push d.toExpr
-      params := params ++ left ++ right
-  if types.isEmpty then return
-  -- Prefer the recent forward conclusions on very large families.
-  let start := types.size - 64
-  types := types.extract start types.size
-  proofs := proofs.extract start proofs.size
-  params := params.foldl (fun acc p => if acc.contains p then acc else acc.push p) (#[] : Array Expr)
+      let strict := [``LT.lt, ``Nat.lt, ``Int.lt].contains (t.getAppFn.constName?.getD .anonymous)
+      let entry := (t, d.toExpr, left ++ right)
+      if let some (other,idx) := orders[(b,a)]? then
+        if strict || other then
+          candidates := #[candidates[idx]!, entry]
+          break
+      let idx := candidates.size
+      let remember (key : Expr × Expr) (table : Std.HashMap (Expr × Expr) (Bool × Nat)) :=
+        if table[key]?.any Prod.fst then table else table.insert key (strict,idx)
+      orders := remember (a,b) orders
+      if t.isAppOfArity ``Eq 3 then orders := remember (b,a) orders
+      candidates := candidates.push entry
+  if candidates.isEmpty then return
+  -- Simple clashes are found over the entire context. Bound the general affine solve.
+  let selected := candidates.extract (candidates.size - 64) candidates.size
+  let types := selected.map Prod.fst
+  let proofs := selected.map (·.2.1)
+  let params := (selected.flatMap (·.2.2)).foldl
+    (fun acc p => if acc.contains p then acc else acc.push p) (#[] : Array Expr)
   let mut names : Std.HashMap Expr Expr := {}
   let mut vars := #[]
   let mut sorts := #[]
@@ -74,6 +83,7 @@ def closeLinear (g : MVarId) : TacticM Unit := do
   target := target.abstract vars
   for sort in sorts.reverse do target := .forallE `x sort target .default
   if target.hasFVar || target.hasMVar then return
+  let goals ← getGoals
   let saved ← saveState
   try
     let prf ← withLCtx {} #[] do
@@ -84,6 +94,7 @@ def closeLinear (g : MVarId) : TacticM Unit := do
       unless (← getGoals).isEmpty do throwError "arithmetic remains open"
       instantiateMVars test
     let contradiction := (mkAppN (mkAppN prf params) proofs).headBeta
+    setGoals goals
     g.assign (← mkFalseElim (← g.getType) contradiction)
     replaceMainGoal []
     let used := (collectFVars {} contradiction).fvarSet

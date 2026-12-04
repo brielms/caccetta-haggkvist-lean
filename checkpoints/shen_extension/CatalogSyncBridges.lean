@@ -1,5 +1,6 @@
 import checkpoints.shen_extension.CHRuleCatalog
 import checkpoints.subdiagonal.CapstoneEntry
+import checkpoints.shen_extension.TightCycleSuccessor
 import checkpoints.fisher_ssnc.NashQClasses
 import checkpoints.fisher_ssnc.InRound
 import checkpoints.fisher_ssnc.EndpointArithmetic
@@ -16,6 +17,22 @@ theorem source_live {q r} (X : ShenMinimumOrder.Source q r) : X.V.Nonempty := X.
 theorem source_degree {q r} (X : ShenMinimumOrder.Source q r) :
     ∀ i ∈ X.V, r ≤ (outN X.D X.V i).card := X.degree
 
+/-- Name the spanning regular subgraph picked by the existing minimum-source theorem. -/
+noncomputable def thinnedGraph {q r} (X : ShenMinimumOrder.Source q r) : CH.Digraph :=
+  (ShenCycleSuccessor.regular_source X).choose.D
+
+theorem source_thinned_sub {q r} (X : ShenMinimumOrder.Source q r) :
+    ∀ a b, thinnedGraph X a b = true → X.D a b = true :=
+  (ShenCycleSuccessor.regular_source X).choose_spec.2.2
+
+theorem source_thinned_regular {q r} (X : ShenMinimumOrder.Source q r) :
+    OutEq r (thinnedGraph X) X.V := by
+  have cert := (ShenCycleSuccessor.regular_source X).choose_spec
+  exact cert.1 ▸ cert.2.1
+
+theorem source_thinned_free {q r} (X : ShenMinimumOrder.Source q r) : QFree (thinnedGraph X) X.V q :=
+  qfree_sub (source_thinned_sub X) X.free
+
 theorem model_free {q m} (X : Model q m) : QFree X.D X.V q := X.free
 
 theorem model_live {q m} (X : Model q m) : X.V.Nonempty := X.live
@@ -23,6 +40,8 @@ theorem model_live {q m} (X : Model q m) : X.V.Nonempty := X.live
 theorem bad_degree {p : Input} (bad : Bad p) :
     ∀ i ∈ range p.n, p.s ≤ (outN p.D (range p.n) i).card :=
   fun _ hi => Compose.FloorSix.out_card bad.degree (mem_range.mp hi)
+
+theorem bad_degree_pos {p : Input} (bad : Bad p) : 0 < p.s := bad.degree_pos
 
 theorem bad_live {p : Input} (bad : Bad p) : (range p.n).Nonempty := ⟨0, mem_range.mpr bad.order⟩
 
@@ -90,14 +109,19 @@ theorem fisher_equalizer {D : CH.Digraph} {V : Finset ℕ} {q} {p : ℕ → ℚ}
   intro z _
   have hz : realCol q D V (fun i => (p i : ℝ)) z = (c : ℝ) := by
     rw [realCol_rat, cols z z.2]
-  simpa only [Fisher.qLoad, Fisher.weight, Fisher.bit, sum_coe_sort, mul_ite,
-    mul_one, mul_zero, realCol, realInW] using hz
+  unfold realCol realInW at hz
+  rw [← Finset.sum_coe_sort V (fun i => if D i z = true then (p i : ℝ) else 0)] at hz
+  simpa only [Fisher.qLoad, Fisher.weight, Fisher.bit, mul_ite, mul_one, mul_zero] using hz
 
 theorem fisher_simplex {V : Finset ℕ} {p : ℕ → ℚ} (pos : ∀ i ∈ V, 0 < p i)
     (unit : mass V p = 1) : (fun i : V => (p i : ℝ)) ∈ FiniteDual.simplex := by
-  refine ⟨fun i => by exact_mod_cast (pos i i.2).le, ?_⟩
-  rw [Finset.sum_coe_sort]
-  exact_mod_cast unit
+  constructor
+  · intro i
+    change 0 ≤ (p i : ℝ)
+    exact_mod_cast (pos i i.2).le
+  · apply (Finset.sum_coe_sort V (fun i => (p i : ℝ))).trans
+    unfold mass at unit
+    exact_mod_cast unit
 
 theorem carrier_weighted_growth {q D V} {w : ℕ → ℚ} (hq : 3 ≤ q) (ne : Finset.Nonempty V)
     (free : QFree D V q) (pos : ∀ i ∈ V, 0 < w i) :
@@ -134,7 +158,7 @@ theorem noOutFork_of_inRound {D : CH.Digraph} {n q : ℕ} (hq : 1 ≤ q)
   let I : Fin n := ⟨i, mem_range.mp hi⟩
   let A : Fin n := ⟨a, mem_range.mp ha⟩
   let B : Fin n := ⟨b, mem_range.mp hb⟩
-  letI : NeZero n := ⟨(lt_of_le_of_lt (Nat.zero_le i) (mem_range.mp hi)).ne'⟩
+  let _ : NeZero n := ⟨(lt_of_le_of_lt (Nat.zero_le i) (mem_range.mp hi)).ne'⟩
   have ai : A ≠ I := fun e => loopfree free hq hi (show D i i = true by rwa [show a = i from congrArg Fin.val e] at ia)
   have bi : B ≠ I := fun e => loopfree free hq hi (show D i i = true by rwa [show b = i from congrArg Fin.val e] at ib)
   have distinct : (A-I).val ≠ (B-I).val := fun e => ne (congrArg Fin.val (sub_left_inj.mp (Fin.ext e)))

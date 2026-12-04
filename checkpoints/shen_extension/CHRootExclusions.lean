@@ -16,7 +16,7 @@ theorem smallRow_of_noInFork {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} (hq : 3
   by_contra bad
   obtain ⟨z, hz, ne, strict⟩ := strict_witness_of_not_smallRow bad
   have proper (U : Finset ℕ) (sub : U ⊆ V) (lt : U ≠ V) : SmallRow q D U := by
-    have smaller : U.card < V.card := card_lt_card (ssubset_iff_subset_ne.mpr ⟨sub, lt⟩)
+    have smaller : U.card < V.card := card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨sub, lt⟩)
     exact smallRow_of_noInFork hq (free.mono_set sub)
       (fun i hi j hj k hk => fork i (sub hi) j (sub hj) k (sub hk))
   obtain ⟨_, p, c, high, _, pos, _, unit, _, cols⟩ := strict_pair_of_proper_smallRow proper ne z hz strict
@@ -47,10 +47,11 @@ theorem growth_order {q r t : ℕ} {D : CH.Digraph} {V : Finset ℕ} (hq : 3 ≤
   have pos : 0 ≤ Fisher.Growth.coefficient q := by
     unfold Fisher.Growth.coefficient
     exact div_nonneg (by linarith) (by linarith)
+  have lo : (r : ℝ) ≤ (outN D V u).card := by exact_mod_cast degree u hu
+  have li : (t : ℝ) ≤ (inN D V u).card := by exact_mod_cast incoming u hu
   calc
     _ ≤ 1 + Fisher.Growth.coefficient q * (outN D V u).card + (inN D V u).card := by
-      exact add_le_add (add_le_add_left (mul_le_mul_of_nonneg_left
-        (by exact_mod_cast degree u hu) pos) 1) (by exact_mod_cast incoming u hu)
+      exact add_le_add (add_le_add (le_refl (1 : ℝ)) (mul_le_mul_of_nonneg_left lo pos)) li
     _ ≤ _ := bound
 
 theorem excludes {n s q D} (hn : 0<n) (hs : 0<s) (hq2 : 2≤q) (hcover : n≤q*s)

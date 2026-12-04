@@ -78,7 +78,7 @@ ch_catalog_forward LeanCH.BR.OutForkDefect.model_exists_fwd_or_asym_step [hq, hw
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.strongly_connected_nonadj_card [free, hT2, hsc, hs]
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.cyclic_terminalCluster_forkSet_card [free, hT, hT2, hs]
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.cyclic_terminalCluster_forkSet_nonempty [hq, free, hT, hT2, hs]
-ch_catalog_forward LeanCH.BR.RecursiveClusterTower.model_terminal_cluster_walk_bridge_forced_fork [hq]
+ch_catalog_forward LeanCH.BR.RecursiveClusterTower.model_terminal_cluster_walk_bridge_forced_fork [X, hq]
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.exists_terminalTower [hq, free, hpos, hx0, hne0]
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.terminalTower_clique_ceiling [hq, free, hceil, hk1, hkd]
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.model_exists_terminalTower [X, hq, hx0]
