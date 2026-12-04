@@ -1,4 +1,5 @@
 import checkpoints.shen_extension.CatalogRuleRegistration
+import checkpoints.shen_extension.ShortestCycleWeights
 import checkpoints.fisher_ssnc.FourWay
 import checkpoints.fisher_ssnc.TerminalTournament
 import checkpoints.fisher_ssnc.ForkQuantitative
@@ -135,4 +136,31 @@ ch_catalog_forward coefficient_at_four [_free, cut]
 ch_catalog_forward coefficient_at_five [_free, cut]
 
 end
+end LeanCH.Fisher.CatalogCarriers
+
+namespace LeanCH.Fisher.CatalogCarriers
+open BR.BRq2 BR.FiniteDual BR.Closure.ShortestCycleWeights
+
+/-- Select a losing distribution on the actual weighted model's vertex set. -/
+noncomputable def modelLosingWeight {q m} (X : Model q m) : X.V → ℝ :=
+  (losing_density X.free X.live).choose
+
+theorem model_losing_simplex {q m} (X : Model q m) : modelLosingWeight X ∈ simplex :=
+  (losing_density X.free X.live).choose_spec.1
+
+theorem model_losing {q m} (X : Model q m) :
+    Losing (fun i j : X.V => X.D i j = true) (modelLosingWeight X) :=
+  (losing_density X.free X.live).choose_spec.2
+
+theorem simplex_nonnegative {I : Type*} [Fintype I] {p : I → ℝ} (hp : p ∈ simplex) :
+    ∀ i, 0 ≤ p i := hp.1
+
+theorem simplex_total {I : Type*} [Fintype I] {p : I → ℝ} (hp : p ∈ simplex) : ∑ i, p i = 1 := hp.2
+
+ch_catalog_axioms modelLosingWeight
+ch_catalog_forward model_losing_simplex [X]
+ch_catalog_forward model_losing [X]
+ch_catalog_forward simplex_nonnegative [hp]
+ch_catalog_forward simplex_total [hp]
+
 end LeanCH.Fisher.CatalogCarriers
