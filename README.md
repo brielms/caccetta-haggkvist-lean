@@ -2,20 +2,40 @@
 
 **Conjecture (open):** every loopless digraph on $n \ge 1$ vertices with minimum outdegree $r \ge 1$ has a directed cycle of length at most $q = \lceil n/r \rceil$.
 
-> **Main breakthrough — 100% of the Caccetta–Häggkvist conjecture on and above the diagonal ($q = \lceil n/r \rceil \ge r$, equivalently $n \ge r^2 - r + 1$) is now proved unconditionally in Lean 4 — ZERO open cells anywhere in $q \ge r$:**
-> - **Proved for every degree $r \ge 1$ and every order $n \ge r^2 - r + 1$** ($r \le \lceil n / r \rceil$, closing all 37 previously open cells on $q = r$ and $q = r + 1$; [`ch_above_diagonal`](checkpoints/above_diagonal/AboveDiagonalAll.lean), [`ch_of_deg_le_ceilDiv`](checkpoints/above_diagonal/AboveDiagonalAll.lean), [`above_diagonal_all`](checkpoints/above_diagonal/AboveDiagonalAll.lean)).
-> - **Clean 6-module proof stack ([`checkpoints/above_diagonal/`](checkpoints/above_diagonal/AboveDiagonalAll.lean)):** `Core` → `DPFloor` → `RelV` (monotone depth-$b$ reachability potential) → `WideTopExcursion` (flat-prefix core closure, complete fan, shaved suffix, first-excursion `dropZeroCheck`) → `AnalyticTail` (symbolic closure of all $r \ge 90 \lor q \ge r + 13 \lor q^3 > 89\,r^2$) → `FiniteCerts` (722 zero-import verified cells closing the entire finite box) → `AboveDiagonalAll`.
-> - **Standard axioms only:** `[propext, Classical.choice, Quot.sound]`, pinned by `#guard_msgs` (zero `sorry`, zero `native_decide`).
+All verified theorems below compile in Lean 4 with **zero `sorry`**, **zero `native_decide`**, and standard axioms strictly within `[propext, Classical.choice, Quot.sound]`, pinned by `#guard_msgs`.
 
-Also proved unconditionally (all Lean-verified with standard axioms only: `[propext, Classical.choice, Quot.sound]`, pinned by `#guard_msgs`):
-- For $2\le q\le r$, sparse row deletions give CH through $n\le q^2+(a+1)(r-q)$ whenever $a(h+1)\le q$ and $n<a+2^h$. At $q=100$, $r=101$ this reaches $n=10{,}007$. [Packing theorem](checkpoints/subdiagonal/Order.lean)
-- The RelV layer sum accepts auxiliary degrees below $q$ even for $r>q$. It still requires the all-root prefix floors. Alternating complete fans lose $\lfloor j/2\rfloor$ vertices at radius $j$ on a graph above the critical order. [Layer sum](checkpoints/above_diagonal/RelV.lean) · [Reproducible example](checkpoints/subdiagonal/collar_control.py)
+---
+
+## Headline results
+
+> ### 1. 100% of Caccetta–Häggkvist on and above the diagonal ($q = \lceil n/r \rceil \ge r$, zero open cells)
+> - **Proved unconditionally for every degree $r \ge 1$ and every order $n \ge r^2 - r + 1$** ($r \le \lceil n / r \rceil$, closing all 37 previously open cells on $q = r$ and $q = r + 1$; [`ch_above_diagonal`](checkpoints/above_diagonal/AboveDiagonalAll.lean), [`ch_of_deg_le_ceilDiv`](checkpoints/above_diagonal/AboveDiagonalAll.lean), [`above_diagonal_all`](checkpoints/above_diagonal/AboveDiagonalAll.lean)).
+> - **Clean 6-module stack ([`checkpoints/above_diagonal/`](checkpoints/above_diagonal/AboveDiagonalAll.lean)):** `Core` → `DPFloor` → `RelV` (monotone depth-$b$ reachability potential) → `WideTopExcursion` → `AnalyticTail` ($r \ge 90 \lor q \ge r + 13 \lor q^3 > 89\,r^2$) → `FiniteCerts` (722 zero-import verified cells) → `AboveDiagonalAll`.
+
+> ### 2. Exact finite-$n$ $q = 4$ ($C_4$-free) bound: $21n \le 80r$ ($\alpha = 0.26250$, $n/r \le 80/21$)
+> - **Proved unconditionally for every finite loopless digraph** on $n \ge 1$ vertices with minimum outdegree $r$ satisfying $21n \le 80r$ — zero blowup, zero $o(1)$ error, pure-kernel verified ([`LeanCH.Results.ch_q4_21_80`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean)).
+> - Improves the published Liang–Xu (2012) asymptotic bound ($\approx 0.28724$) by **$0.02474$** (closing $66.4\%$ of the gap from Liang–Xu to $1/4 = 0.25000$) and immediately closes the finite $q = 4$ cases $(r = 4, n = 15)$ and $(r = 5, n = 19)$.
+> - **Zero-blowup $N = 4$ layered-ball + co-in-ball distance flag-algebra stack ([`checkpoints/dist_flag_n4_20261203/`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean)):** 3 PSD blocks (`t1`, `t2_(1,4)`, `t2_(2,3)`), 44 pair cuts ($B_k^+$ out-balls & $C_k^-$ co-in-balls), and 706 triple cuts checked across all 29,130 zero-blowup $N = 4$ distance configurations (`475` diagonal repeats included) via `S₄`-collapsed `BinTree` kernel evaluation.
+
+### Additional unconditional results
 - **All orders $n$ for degrees $1 \le r \le 9$** ([`degree_one_to_nine`](checkpoints/shen_extension/PublicResults.lean)).
 - A loopless digraph on $n\ge 1$ vertices with minimum outdegree at least $r\ge 1$ has a directed cycle of length at most three whenever $17(n-1)\le 50r$. This covers the entire triangle row $2r<n\le 3r$ through degree 17, and all positive orders through 53 at degree 18. The proof combines a strict six-vertex flag certificate with lexicographic products. [Triangle theorems](checkpoints/flag_sos_20261202/PublicFlagSOS.lean) · [Finite-order transfer](checkpoints/flag_sos_20261202/TriangleAmplification.lean)
-- For cutoffs $q=4,5,6,7,8$, respectively, a directed cycle of length at most $q$ exists when $269n\le1000r$, $217n\le1000r$, $23n\le125r$, $161n\le1000r$, or $29n\le200r$. [Distance flag theorems](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean)
+- For cutoffs $q=5,6,7,8$, respectively, a directed cycle of length at most $q$ exists when $217n\le1000r$, $23n\le125r$, $161n\le1000r$, or $29n\le200r$. [Distance flag theorems](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean)
 - For every positive order $n\le3r$, the triangle conclusion holds if the undirected graph of nonadjacent vertex pairs contains no $K_{3,3}$. [Neutral rectangle theorem](checkpoints/triangle_arbitrary_20261202/NeutralRectangle.lean)
 - At $r=q+1$, a ring of $q+1$ nonempty blocks with all arcs to the next block forces the CH bound if the ring spans all vertices, or if $q\ge3$ and it misses exactly one vertex. At degree 12 and orders 111 and 112, a directed cycle of length at most ten exists without a block hypothesis. [Spanning rings](checkpoints/subdiagonal/FanRing.lean) · [One exterior vertex](checkpoints/subdiagonal/FanRingOne.lean) · [Degree 12](checkpoints/subdiagonal/TightTen.lean)
-- **Full conjecture:** the [capstone](checkpoints/shen_extension/Capstone.lean) replay leaves [16 open Lean contexts](evidence/README.md).
+- **Subdiagonal sparse-deletion packing ($2 \le q \le r$):** CH holds through $n \le q^2 + (a + 1)(r - q)$ whenever $a(h + 1) \le q$ and $n < a + 2^h$ (e.g. $q = 100, r = 101 \Rightarrow n \le 10{,}007$; [Order.lean](checkpoints/subdiagonal/Order.lean)). The `RelV` layer sum also accepts auxiliary degrees below $q$ for $r > q$, subject to all-root prefix floors ([RelV.lean](checkpoints/above_diagonal/RelV.lean) · [collar_control.py](checkpoints/subdiagonal/collar_control.py)).
+- **Unified `S¹(1/3) ∪ Rec(C_{q+1})` all-`(q, r)` closure:** CH and `SmallRow` hold for every $(q, r)$ on all digraphs with modular terminal cyclic clusters and twin-closed walk-sink out-forks, subsuming both classic CH extremal families ([`minOutDeg_lt_of_modular_clusters_and_twin_sinks`](checkpoints/graph_classes_20261130/ClusterNonModularity.lean)).
+- **Full conjecture status:** the [capstone](checkpoints/shen_extension/Capstone.lean) replay leaves [16 open Lean contexts](evidence/README.md).
+
+---
+
+## Exact finite-$n$ bound for $q = 4$ ($C_4$-free digraphs)
+
+| Source | Threshold $\alpha = r/n$ | Ratio $n/r$ | Finite-$n$ / zero $o(1)$ | Lean theorem |
+|---|---|---|---|---|
+| **This repo ($N = 4$ distance flags + $C_k^-$)** | **$21/80 = 0.26250$** | **$3.8095$** | **Yes (exact for all $n \ge 1$)** | [`ch_q4_21_80`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean) |
+| Liang–Xu (2012) | $0.28724$ | $3.4814$ | Asymptotic ($+o(1)$) | — |
+| Caccetta–Häggkvist conjecture | $1/4 = 0.25000$ | $4.0000$ | Open | — |
 
 ---
 
@@ -25,11 +45,11 @@ Also proved unconditionally (all Lean-verified with standard axioms only: `[prop
 
 | Source | Degrees | CH holds for | Lean theorem |
 |---|---|---|---|
-| **briel (RelV + WideTopExcursion)** | **every $r \ge 1$** | **$n \ge r^2 - r + 1$ ($q \ge r$, 100% closed, 0 open!)** | [`ch_above_diagonal`](checkpoints/above_diagonal/AboveDiagonalAll.lean) |
-| briel (PairBoost v2: DP + var $b$ + drop) | $r \ge 43$ / every $r$ | $n \ge r^2 - r + 1$ / $n \ge r^2 + r + 1$ / $43\,r^2 < q^3$ | [`from_degree_43`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
-| briel (PairBoost v1) | $r \ge 80$ / every $r$ | $n \ge r^2 - r + 1$ / $n \ge r^2 + 9r + 1$ / $80\,r^2 < q^3$ | [`PublicPairBoost.lean`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
-| briel (base pair count) | $r \ge 232$ / every $r$ | $n \ge r^2 - r + 1$ / $n \ge r^2 + 31r + 1$ | [`PublicPairCount.lean`](checkpoints/pair_count_20261130/PublicPairCount.lean) |
-| briel (strip extensions) | every $r$ / $r \ge 13$ / $r \ge 6276$ / $r \ge 424\,G^2$ | $n \ge 2r^2 - \{7,8,9,G\}r + 1$ | [`beyond_shen`](checkpoints/shen_extension/PublicResults.lean) |
+| **This repo (`RelV` + `WideTopExcursion`)** | **every $r \ge 1$** | **$n \ge r^2 - r + 1$ ($q \ge r$, 100% closed, 0 open)** | [`ch_above_diagonal`](checkpoints/above_diagonal/AboveDiagonalAll.lean) |
+| PairBoost v2 (DP + variable $b$ + drop) | $r \ge 43$ / every $r$ | $n \ge r^2 - r + 1$ / $n \ge r^2 + r + 1$ / $43\,r^2 < q^3$ | [`from_degree_43`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
+| PairBoost v1 | $r \ge 80$ / every $r$ | $n \ge r^2 - r + 1$ / $n \ge r^2 + 9r + 1$ / $80\,r^2 < q^3$ | [`PublicPairBoost.lean`](checkpoints/kernel_20261201/PublicPairBoost.lean) |
+| Base pair count | $r \ge 232$ / every $r$ | $n \ge r^2 - r + 1$ / $n \ge r^2 + 31r + 1$ | [`PublicPairCount.lean`](checkpoints/pair_count_20261130/PublicPairCount.lean) |
+| Strip extensions | every $r$ / $r \ge 13$ / $r \ge 6276$ / $r \ge 424\,G^2$ | $n \ge 2r^2 - \{7,8,9,G\}r + 1$ | [`beyond_shen`](checkpoints/shen_extension/PublicResults.lean) |
 | [Shen (2000)](https://www.sciencedirect.com/science/article/pii/S0012365X99003234) | every $r$ | $n \ge 2r^2 - 3r + 1$ | — |
 
 ---
@@ -46,8 +66,10 @@ Each order is credited to the first matching source among [Caccetta–Häggkvist
 
 Let $D$ be a nonempty digraph with minimum outdegree $r$ and no directed cycle of length at most $q$.
 
-- **Special digraph classes:**
+- **Special digraph classes & cluster-tower obstructions:**
   - *Out-fork-free ($q \ge 3$):* if every two distinct out-neighbours of a vertex are joined by an arc, then $|V(D)| > qr$ (with a small weighted row for every nonnegative rational weighting; [NoOutFork.lean](checkpoints/graph_classes_20261130/NoOutFork.lean)).
+  - *Modular clusters & twin sinks (all $q, r$, unifying `S¹(1/3) ∪ Rec(C_{q+1})`)* ([ClusterNonModularity.lean](checkpoints/graph_classes_20261130/ClusterNonModularity.lean), [OutForkDefect.lean](checkpoints/graph_classes_20261130/OutForkDefect.lean), [TerminalClusterDefect.lean](checkpoints/graph_classes_20261130/TerminalClusterDefect.lean), [RecursiveClusterTower.lean](checkpoints/graph_classes_20261130/RecursiveClusterTower.lean)): every non-trivial minimal counterexample exhibits either a non-twin walk-sink out-fork or an exterior-non-modular cyclic terminal cluster at every level of its `TerminalTower`, with explicit quadratic `N⁺(u)` and 2-parent reverse symmetric-difference floors.
+  - *Capstone Factor 2 (`hRawFrontier`) defect transfer & slack-branch bounds* ([FlatDefectCollapse.lean](checkpoints/graph_classes_20261130/FlatDefectCollapse.lean), [EntryAndSlackDefect.lean](checkpoints/graph_classes_20261130/EntryAndSlackDefect.lean)): eliminates `m = 1` dropped-arc defects (`(gone a).card ≥ 2` unconditionally for all $2 \le m \le q$), proves flat/slack non-isomorphism, and establishes quantitative heavy-row and strict transfer-bill floors on the 8 `RawRepairAlternative` leaves.
   - *Binary voltage covers ($q \ge r - 2$):* $|V(D)| > qr$ whenever arcs carry $\mathbb{F}_2$-labels summing to $1$ on every cycle of length $\le 2q$ ([GraphCover.lean](checkpoints/graph_classes_20261130/GraphCover.lean)).
   - *Cyclic compositions:* cyclic compositions inherit the compromise inequality from their layers for arbitrary layer sizes and internal degrees ([cg_CyclicPotential.lean](checkpoints/compromise_generic_20261201/cg_CyclicPotential.lean)).
 - **Graded ball laws, ABCZ harmonic potential & blow-up transfer** ([PublicGradedKernel.lean](checkpoints/kernel_20261201/PublicGradedKernel.lean), 30 public theorems):
@@ -107,7 +129,7 @@ Every theorem in the first two tables is in [PublicResults.lean](checkpoints/she
 
 - Signed layer-payment arithmetic obstruction and recovery condition: [LayerPaymentAssembly.lean](checkpoints/shen_extension/LayerPaymentAssembly.lean).
 - Counterexample to the joint in-degree and second out-neighbourhood bound (GD): [docs/gd-counterexample.md](docs/gd-counterexample.md).
-- Plan A strip-kernel research log (graded ball laws, Colab discovery labs, core-surplus pair boost): [checkpoints/kernel_20261201/kn_REPORT.md](checkpoints/kernel_20261201/kn_REPORT.md).
+- Plan A strip-kernel research log (graded ball laws, discovery labs, core-surplus pair boost): [checkpoints/kernel_20261201/kn_REPORT.md](checkpoints/kernel_20261201/kn_REPORT.md).
 
 </details>
 
@@ -119,6 +141,8 @@ Every theorem in the first two tables is in [PublicResults.lean](checkpoints/she
 lake exe cache get
 bash checkpoints/shen_extension/check_capstone.sh --build-only
 lake env lean checkpoints/above_diagonal/AboveDiagonalAll.lean
+lake env lean checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean
+lake env lean checkpoints/graph_classes_20261130/ClusterNonModularity.lean
 lake env lean checkpoints/shen_extension/PublicResults.lean
 lake env lean checkpoints/kernel_20261201/PublicPairBoost.lean
 lake env lean checkpoints/kernel_20261201/PublicGradedKernel.lean
