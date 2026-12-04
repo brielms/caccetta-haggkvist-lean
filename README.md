@@ -19,6 +19,10 @@ All verified theorems below compile in Lean 4 with **zero `sorry`**, **zero `nat
 > - **$q = 6$ ($C_6$-free):** $9n \le 50r$ ($\alpha = 0.18000$, $n/r \ge 5.5556$; [`LeanCH.Results.ch_q6_9_50`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)) — within $0.01333$ of $1/6 = 0.16667$ for every finite $n \ge 1$.
 > - **Zero blowup, zero $o(1)$ error, pure-kernel verified** via layered-ball + co-in-ball + universal 1-step type-subset expansion cuts ([`checkpoints/dist_flag_n4_20261203/`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean), [`checkpoints/dist_flag_univ_20261203/`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)).
 
+> ### 3. All-$q$ weighted generalized Seymour and outdegree bounds
+>
+> On every digraph of directed girth greater than $q\ge3$, some vertex has at least $R(q)$ times its first-neighborhood weight in its positive out-ball of radius $q-1$. For $m=\lfloor q/2\rfloor\ge1$, the full radius $2m$ gives a single density bounding every column of $I+R(2m+1)A$ by one. In particular $1+R(2m+1)\delta^+\le n$, with $R(2m+1)=2^{1/m}/(2^{1/m}-1)$. [Weighted growth](checkpoints/fisher_ssnc/AllQGrowth.lean) · [Outdegree theorem](checkpoints/fisher_ssnc/OutdegreeGrowth.lean)
+
 ### Additional unconditional results
 - **All orders $n$ for degrees $1 \le r \le 9$** ([`degree_one_to_nine`](checkpoints/shen_extension/PublicResults.lean)).
 - **Degree $r = 11$, triangle case ($q = 3$) for orders $23 \le n \le 32$** (`33` remains open; [el_Order.lean](checkpoints/compromise_eleven_20261201/el_Order.lean)).
