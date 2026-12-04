@@ -11,13 +11,13 @@ import checkpoints.graph_classes_20261130.TerminalClusterDefect
 import checkpoints.graph_classes_20261130.GraphCover
 
 -- AboveDiagonalAll
-ch_catalog_forward LeanCH.Results.above_diagonal_all [rq]
 ch_catalog_forward LeanCH.Results.ch_of_deg_le_ceilDiv [order, positive, diag, loopless, degree]
 ch_catalog_forward LeanCH.Results.ch_above_diagonal [order, positive, above, loopless, degree]
 
+ch_catalog_forward LeanCH.AboveDiagonal.cCheckCell_sound [r10, rq, hstrip, hok, hInd]
+
 -- Order
 ch_catalog_forward LeanCH.BR.RowPacking.iterated_order [hq, hd, base, time, free, live, deg, size]
-ch_catalog_forward LeanCH.Results.noHost_of_le_cutoff [low]
 ch_catalog_forward LeanCH.Results.retained_degrees_of_lt_cutoff [limit]
 ch_catalog_forward LeanCH.Results.ch_of_packing_window [hn, hq, below, time, size, window, loopless, degree]
 
@@ -75,6 +75,17 @@ ch_catalog_forward LeanCH.BR.GraphCover.windable_of_odd_cycles [free, odd]
 
 namespace LeanCH.BR.CatalogStructure
 open Finset BRq2 BRq3
+
+theorem diagonal_order {D V q r} (free : QFree D V q) (ne : V.Nonempty)
+    (degree : ∀ i ∈ V, r ≤ (outN D V i).card) (row : r ≤ q) : q*r < V.card :=
+  Results.above_diagonal_all row D V ne degree free
+
+theorem diagonal_host_false {D V q r} (free : QFree D V q) (ne : V.Nonempty)
+    (degree : ∀ i ∈ V, r ≤ (outN D V i).card) (row : r ≤ q) (cap : V.card ≤ q*r) : False :=
+  Results.noHost_of_le_cutoff row D V ne cap free degree
+
+ch_catalog_forward diagonal_order [free, ne, degree, row]
+ch_catalog_forward diagonal_host_false [free, ne, degree, row, cap]
 
 theorem terminal_cluster {D V q} (_free : QFree D V q) (ne : V.Nonempty) :
     ∃ T, TerminalClusterDefect.IsTerminalCluster D V T :=

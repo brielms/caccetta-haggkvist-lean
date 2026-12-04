@@ -118,9 +118,6 @@ ch_catalog_forward LeanCH.Fisher.Growth.power_seymour [free, bound, hw]
 
 -- GrowthCoefficient
 ch_catalog_forward LeanCH.Fisher.Growth.root_unique [hx, hy, ex, ey]
-ch_catalog_forward LeanCH.Fisher.Growth.shellRoot_spec [hq]
-ch_catalog_forward LeanCH.Fisher.Growth.coefficient_scale [hq]
-ch_catalog_forward LeanCH.Fisher.Growth.shellRoot_odd [hm]
 
 -- GrowthDeletion
 ch_catalog_forward LeanCH.Fisher.Growth.minimal_subgraph [bad]
@@ -218,7 +215,7 @@ ch_catalog_forward LeanCH.Fisher.smallRow_three_of_weighted_sullivan [hf, hs]
 ch_catalog_forward LeanCH.Fisher.law_of_separated_missing_pairs [ori, sep, hc]
 
 namespace LeanCH.Fisher.CatalogDeletion
-variable {I : Type*} [Fintype I]
+variable {I : Type*} [Fintype I] [DecidableEq I]
 open Finset Classical
 noncomputable section
 
@@ -239,8 +236,8 @@ theorem host_drop_payoff_outer_products {A : I → I → Prop} {q : ℕ} (_free 
     payoffEntry (dropArc A a b) c u z - payoffEntry A c u z =
       bit (u=a) * arcCorrection A a b c a z +
       (if u=a then 0 else arcCorrection A a b c u b) * bit (z=b) -
-      c * bit (u=b) * bit (z=a) :=
-  drop_payoff_outer_products ab c u z
+      c * bit (u=b) * bit (z=a) := by
+  by_cases eq : u = a <;> simpa [eq] using drop_payoff_outer_products ab c u z
 
 ch_catalog_forward host_drop_payoff_outer_products [_free, ab]
 

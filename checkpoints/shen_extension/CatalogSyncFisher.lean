@@ -26,8 +26,6 @@ ch_catalog_forward LeanCH.Fisher.Growth.qfree_degree_vertex [hq, hn, free]
 ch_catalog_forward LeanCH.Fisher.Growth.qfree_semidegree [hq, hn, free, lo, li]
 
 -- OutdegreeGrowth
-ch_catalog_forward LeanCH.Fisher.Growth.full_radius_coefficient [hm]
-ch_catalog_forward LeanCH.Fisher.Growth.log_lt_full_radius_coefficient [hm]
 ch_catalog_forward LeanCH.Fisher.Growth.full_radius_row [hm, limit, free, hw]
 ch_catalog_forward LeanCH.Fisher.Growth.full_radius_matrix [hm, limit, free]
 ch_catalog_forward LeanCH.Fisher.Growth.qfree_outdegree_matrix [hq, hn, free]

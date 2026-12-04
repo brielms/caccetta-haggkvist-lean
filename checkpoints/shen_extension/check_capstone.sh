@@ -948,7 +948,7 @@ done
 compile "checkpoints/fisher_ssnc/FiveTriangle.lean"
 
 for module in CatalogSyncStructuralBounds CHRootExclusions CHRuleCatalog CatalogRuleRegistration CatalogSyncBridges CatalogSyncEndpoint \
-  CatalogSyncNative CatalogSyncFisher CatalogSyncGraphClasses CatalogSyncOrderLaws CatalogSyncFisherLaws CatalogSyncStructure CatalogLinearReplayTest CatalogSyncReplayTest; do
+  CatalogSyncNative CatalogSyncFisher CatalogSyncGraphClasses CatalogSyncOrderLaws CatalogSyncFisherLaws CatalogSyncFisherCarriers CatalogSyncFisherGeometry CatalogSyncStructure CatalogLinearReplayTest CatalogSyncReplayTest; do
   compile "checkpoints/shen_extension/$module.lean"
 done
 

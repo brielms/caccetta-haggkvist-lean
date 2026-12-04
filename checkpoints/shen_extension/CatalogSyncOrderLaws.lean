@@ -147,11 +147,44 @@ theorem strip_cutoff_bound {D V q r} (row : r ≤ q) (ne : Finset.Nonempty V)
     (degree : ∀ u ∈ V, r ≤ (outN D V u).card) (free : QFree D V q) (cap : V.card ≤ q*r) : q < 43 :=
   (Results.strip_frontier_43_finite (show (q,r) ∈ _ from ⟨row,D,V,ne,degree,free,cap⟩)).1
 
+theorem strip_degree_pairCount {D V q r} (row : r ≤ q) (ne : Finset.Nonempty V)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) (free : QFree D V q) (cap : V.card ≤ q*r) : r < 232 :=
+  (Results.strip_frontier_finite (show (q,r) ∈ _ from ⟨row,D,V,ne,degree,free,cap⟩)).2
+
+theorem strip_cutoff_pairCount {D V q r} (row : r ≤ q) (ne : Finset.Nonempty V)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) (free : QFree D V q) (cap : V.card ≤ q*r) : q < 263 :=
+  (Results.strip_frontier_finite (show (q,r) ∈ _ from ⟨row,D,V,ne,degree,free,cap⟩)).1
+
+theorem strip_degree_pairBoost80 {D V q r} (row : r ≤ q) (ne : Finset.Nonempty V)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) (free : QFree D V q) (cap : V.card ≤ q*r) : r < 80 :=
+  (Results.strip_frontier_80_finite (show (q,r) ∈ _ from ⟨row,D,V,ne,degree,free,cap⟩)).2
+
+theorem strip_cutoff_pairBoost80 {D V q r} (row : r ≤ q) (ne : Finset.Nonempty V)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) (free : QFree D V q) (cap : V.card ≤ q*r) : q < 89 :=
+  (Results.strip_frontier_80_finite (show (q,r) ∈ _ from ⟨row,D,V,ne,degree,free,cap⟩)).1
+
+theorem strip_degree_pairBoost90 {D V q r} (row : r ≤ q) (ne : Finset.Nonempty V)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) (free : QFree D V q) (cap : V.card ≤ q*r) : r < 90 :=
+  (Results.strip_frontier_90_finite (show (q,r) ∈ _ from ⟨row,D,V,ne,degree,free,cap⟩)).2
+
+theorem strip_cutoff_pairBoost90 {D V q r} (row : r ≤ q) (ne : Finset.Nonempty V)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) (free : QFree D V q) (cap : V.card ≤ q*r) : q < 102 :=
+  (Results.strip_frontier_90_finite (show (q,r) ∈ _ from ⟨row,D,V,ne,degree,free,cap⟩)).1
+
 ch_catalog_forward tight_three_ball [boundary, free, size, degree, hu, time]
 ch_catalog_forward fast_prefix_accepts [fast]
 ch_catalog_forward prefix_contradiction [ind, free, degree, hu, tight, layers, lastSize, accepted]
 ch_catalog_forward suffix_contradiction [ind, free, degree, hu, tight, layers, lastSize, accepted]
 ch_catalog_forward strip_degree_bound [row, ne, degree, free, cap]
 ch_catalog_forward strip_cutoff_bound [row, ne, degree, free, cap]
+
+ch_catalog_forward strip_degree_pairCount [row, ne, degree, free, cap]
+ch_catalog_forward strip_cutoff_pairCount [row, ne, degree, free, cap]
+
+ch_catalog_forward strip_degree_pairBoost80 [row, ne, degree, free, cap]
+ch_catalog_forward strip_cutoff_pairBoost80 [row, ne, degree, free, cap]
+
+ch_catalog_forward strip_degree_pairBoost90 [row, ne, degree, free, cap]
+ch_catalog_forward strip_cutoff_pairBoost90 [row, ne, degree, free, cap]
 
 end LeanCH.BR.CatalogOrderLaws

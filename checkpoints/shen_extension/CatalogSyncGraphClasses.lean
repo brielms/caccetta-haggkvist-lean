@@ -90,3 +90,105 @@ ch_catalog_forward LeanCH.BR.RecursiveClusterTower.terminalTower_level_asymmetry
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.terminalTower_total_asymmetry_bound [hq, free, hceil]
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.terminalTower_total_asymmetry_bound_cyclic [hq, free, hceil, hex]
 
+ch_catalog_forward LeanCH.BR.ClusterNonModularity.subForkAsym_subset_forkAsym [hF]
+ch_catalog_forward LeanCH.BR.ClusterNonModularity.single_fork_pair_charge [hq, free, hceil, hs, hy]
+ch_catalog_forward LeanCH.BR.FlatDefectCollapse.defectVert_switches [hq, join, sat, hw]
+ch_catalog_forward LeanCH.BR.FlatDefectCollapse.defectVerts_nonempty_sides [hq, join, sat, hu, hv, harc, hmiss]
+ch_catalog_forward LeanCH.BR.OutForkDefect.forkSet_eq_empty_of_noOutFork [hout, hu, hs]
+ch_catalog_forward LeanCH.BR.OutForkDefect.forkAsym_eq_empty_of_forkSet_empty [he]
+ch_catalog_forward LeanCH.BR.OutForkDefect.outWalk_start_notMem_outN [free, hw, hi]
+ch_catalog_forward LeanCH.BR.OutForkDefect.outWalk_overlap_mem [free, hw, hjm, hmq, hyj, hym]
+ch_catalog_forward LeanCH.BR.OutForkDefect.hasCommonExitCeiling_of_smaller [small, free, w0, hstrict]
+ch_catalog_forward LeanCH.BR.RecursiveClusterTower.bwdSet_eq_rev_outN_of_initial [hI, hs]
+ch_catalog_forward LeanCH.BR.RecursiveClusterTower.terminalTower_level_fork_card [hk1, hkd]
+ch_catalog_forward LeanCH.BR.RecursiveClusterTower.terminalTower_level_fork_nonempty [hq, hk1, hkd]
+ch_catalog_forward LeanCH.BR.TerminalClusterDefect.fwdSet_eq_outN_of_outClosed [hT, hs]
+ch_catalog_forward LeanCH.BR.TerminalClusterDefect.fwdSet_subset_erase_of_outClosed [hq, free, hT, hs]
+
+namespace LeanCH.BR.CatalogGraphSets
+open Finset BRq2 BRq3 BR45 WeightedSD OutFork CommonExitMargin
+open OutForkDefect TerminalClusterDefect RecursiveClusterTower ClusterNonModularity
+
+variable {D : CH.Digraph} {V : Finset ℕ} {q : ℕ}
+
+theorem strict_rows {w : ℕ → ℚ} {c : ℚ} (unit : mass V w = 1)
+    (rows : ∀ u ∈ V, row q D V w u = c) (hi : 1 < c) :
+    ∀ u ∈ V, mass V w < row q D V w u := fun u hu => by rwa [unit, rows u hu]
+
+theorem weight_nonneg {w : ℕ → ℚ} (pos : ∀ u ∈ V, 0 < w u) :
+    ∀ u ∈ V, 0 ≤ w u := fun u hu => (pos u hu).le
+
+theorem native_row_cast (_free : QFree D V q) {w : ℕ → ℚ} (_unit : mass V w = 1) (v : ℕ) :
+    ((row q D V w v : ℚ) : ℝ) = realRow q D V (fun i => (w i : ℝ)) v := OutFork.row_cast q D V w v
+
+theorem native_mass_cast {w : ℕ → ℚ} (_unit : mass V w = 1) :
+    ((mass V w : ℚ) : ℝ) = realMass V (fun i => (w i : ℝ)) := OutFork.mass_cast V w
+
+-- Only an independently supplied orientation can introduce its reverse.
+theorem reverse_regular {r} (free : QFree D V q) (_regular : OutEq r D V) :
+    QFree (revDigraph D) V q := qfree_rev free
+
+theorem reverse_walk (_free : QFree D V q) {a b L} (ha : a ∈ V) (p : Walk (revDigraph D) V a b L) :
+    Walk D V b a L := walk_rev ha p
+
+theorem closed_cluster_asym (_free : QFree D V q) {A T : Finset ℕ} (closed : IsOutClosed D A T)
+    {x} (hx : x ∈ T) : clusterExtAsym D V T x ⊆ V \ A := clusterExtAsym_subset_sdiff_ambient closed hx
+
+theorem partial_fork_mono {u s} (_arc : s ∈ outN D V u) {S T : Finset ℕ}
+    (_first : S.Nonempty) (_last : T ⊆ forkSet D V u s) (sub : S ⊆ T) :
+    subForkAsym D V s S ⊆ subForkAsym D V s T := subForkAsym_mono sub
+
+theorem singleton_fork {u s y} (_fork : y ∈ forkSet D V u s) :
+    subForkAsym D V s {y} = outN D V s \ outN D V y := subForkAsym_singleton
+
+theorem fwdSet_on_arc {u s} (_arc : s ∈ outN D V u) :
+    fwdSet D V u s ⊆ outN D V u := fwdSet_subset D V u s
+
+theorem forkSet_on_arc {u s} (_arc : s ∈ outN D V u) :
+    forkSet D V u s ⊆ outN D V u := forkSet_subset D V u s
+
+theorem forkAsym_on_arc {u s} (_arc : s ∈ outN D V u) :
+    forkAsym D V u s ⊆ outN D V s := forkAsym_subset D V u s
+
+theorem bwdSet_on_arc {u s} (_arc : s ∈ outN D V u) :
+    bwdSet D V u s ⊆ outN D V u := bwdSet_subset D V u s
+
+theorem fork_disjoint_on_arc {u s} (_arc : s ∈ outN D V u) :
+    Disjoint (fwdSet D V u s) (forkSet D V u s) := disjoint_fwdSet_forkSet D V u s
+
+theorem prefix_at_one {u} (_walk : IsOutWalk D V q u) :
+    commonOutPrefix D V u 1 = outN D V (u 0) := commonOutPrefix_one D V u
+
+theorem prefix_at_next {u} (_walk : IsOutWalk D V q u) {k} (_hk : k < q) :
+    commonOutPrefix D V u (k+1) = outN D (commonOutPrefix D V u k) (u k) := commonOutPrefix_succ D V u k
+
+theorem towerBwd_on_walk {u} (_walk : IsOutWalk D V q u) {i k} (hi : i < k) (_hk : k < q) :
+    towerBwd D V u k ⊆ bwdSet D V (u i) (u k) := towerBwd_subset_bwdSet hi
+
+theorem towerFork_on_walk {u} (_walk : IsOutWalk D V q u) {i k} (hi : i < k) (_hk : k < q) :
+    towerFork D V u k ⊆ forkSet D V (u i) (u k) := towerFork_subset_forkSet hi
+
+theorem towerForkAsym_on_walk {u} (_walk : IsOutWalk D V q u) {i k} (hi : i < k) (_hk : k < q) :
+    towerForkAsym D V u k ⊆ forkAsym D V (u i) (u k) := towerForkAsym_subset_forkAsym hi
+
+ch_catalog_forward strict_rows [unit, rows, hi]
+ch_catalog_forward weight_nonneg [pos]
+ch_catalog_forward native_row_cast [_free, _unit]
+ch_catalog_forward native_mass_cast [_unit]
+ch_catalog_forward reverse_regular [free, _regular]
+ch_catalog_forward reverse_walk [_free, ha, p]
+ch_catalog_forward closed_cluster_asym [_free, closed, hx]
+ch_catalog_forward partial_fork_mono [_arc, _first, _last, sub]
+ch_catalog_forward singleton_fork [_fork]
+ch_catalog_forward fwdSet_on_arc [_arc]
+ch_catalog_forward forkSet_on_arc [_arc]
+ch_catalog_forward forkAsym_on_arc [_arc]
+ch_catalog_forward bwdSet_on_arc [_arc]
+ch_catalog_forward fork_disjoint_on_arc [_arc]
+ch_catalog_forward prefix_at_one [_walk]
+ch_catalog_forward prefix_at_next [_walk, _hk]
+ch_catalog_forward towerBwd_on_walk [_walk, hi, _hk]
+ch_catalog_forward towerFork_on_walk [_walk, hi, _hk]
+ch_catalog_forward towerForkAsym_on_walk [_walk, hi, _hk]
+
+end LeanCH.BR.CatalogGraphSets

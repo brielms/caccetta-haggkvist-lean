@@ -98,3 +98,26 @@ ch_catalog_axioms LeanCH.BR.CHRuleCatalog.remaining_from_run
 ch_catalog_axioms LeanCH.BR.CHRuleCatalog.default_finished
 ch_catalog_axioms LeanCH.BR.CHRuleCatalog.attachment_laws_reached
 ch_catalog_axioms LeanCH.BR.CHRuleCatalog.shen_window_closes
+
+-- Project native certificates carried by the labelled source and model.
+ch_catalog_forward LeanCH.BR.CHRuleCatalog.Bad.order [self]
+ch_catalog_forward LeanCH.BR.CHRuleCatalog.Bad.loopless [self]
+ch_catalog_forward LeanCH.BR.CHRuleCatalog.Bad.degree [self]
+ch_catalog_forward LeanCH.BR.CHRuleCatalog.Bad.missing [self]
+ch_catalog_forward LeanCH.BR.ShenMinimumOrder.Source.least [self]
+ch_catalog_forward LeanCH.BR.Closure.ShortestCycleWeights.Model.sat [self]
+ch_catalog_forward LeanCH.BR.Closure.ShortestCycleWeights.Model.positive [self]
+ch_catalog_forward LeanCH.BR.Closure.ShortestCycleWeights.Model.bounded [self]
+ch_catalog_forward LeanCH.BR.Closure.ShortestCycleWeights.Model.strict [self]
+ch_catalog_forward LeanCH.BR.Closure.ShortestCycleWeights.Model.minimal [self]
+ch_catalog_forward LeanCH.BR.Closure.ShortestCycleWeights.Model.prime [self]
+ch_catalog_forward LeanCH.BR.Closure.ShortestCycleWeights.Model.separated [self]
+
+namespace LeanCH.BR.CatalogSync
+open Finset ShenPrimeTransition
+
+theorem strict_vertex_scores {q D V w} (strict : Strict q D V w) :
+    ∀ i ∈ V, (∑ v ∈ V, w v) < score q D V w i := nat_strict.mp strict
+
+ch_catalog_forward strict_vertex_scores [strict]
+end LeanCH.BR.CatalogSync
