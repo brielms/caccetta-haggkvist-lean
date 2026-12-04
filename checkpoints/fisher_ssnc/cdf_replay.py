@@ -97,19 +97,35 @@ def replay():
     )
     with gzip.open(ROOT / "cdf_evidence.json.gz", "rt") as f:
         saved = json.load(f)
+    slices = {693: F(693, 2000), 34651: F(34651, 100000)}
+    required = {"cdf_endpoint_share", "cdf_finite_marks_best"}
+    for n, rho in slices.items():
+        for stem, suffix in (
+            ("bracket", ""),
+            ("vertex", ""),
+            ("continuum", ""),
+            ("chain", "_requested"),
+        ):
+            key = f"cdf_{stem}_{n}{suffix}"
+            required.add(key)
+            records = saved[key].values() if stem == "bracket" else [saved[key]]
+            assert all(F(record["rho"]) == rho for record in records)
+    assert set(saved) == required
     for cap in (3, 4):
         print("Distances", distance_audit(cap), flush=True)
     for key, data in saved.items():
         if key.startswith("cdf_bracket_"):
             rho = F(data["lower"]["rho"])
             lower, upper = [F(data[tag]["share"]) for tag in ("lower", "upper")]
-            assert lower < upper
+            assert 0 < upper - lower <= F(1, 10**12)
             for tag, e in (("lower", lower), ("upper", upper)):
                 verify_pencil(rho, e)
                 system = original(rho, e)
                 if tag == "lower":
                     result = check(original(rho, e, full=True), data[tag])
                     assert result["zero_rows"] == 0
+                    reduced = check(system, data[tag])
+                    assert reduced["ranks"] == [len(block) for block in system[3]]
                 else:
                     assert check_dual(system, data[tag]) < 0
             print(
@@ -129,14 +145,23 @@ def replay():
                 key, verify_layers(data, key.startswith("cdf_continuum_")), flush=True
             )
             if key.startswith("cdf_continuum_"):
-                print(
-                    "Minimum-outdegree collision-face lift",
-                    key,
-                    finite_lift(data, thresholds(F(data["rho"]))),
-                    flush=True,
-                )
+                r = F(data["rho"])
+                step = (3 * r - 1) / 5
+                fifths = [(1 - 2 * r + i * step, step) for i in range(1, 5)]
+                for name, grid in (
+                    ("requested", thresholds(r)),
+                    ("four fifths", fifths),
+                ):
+                    print(
+                        "Minimum-outdegree collision-face lift",
+                        key,
+                        name,
+                        finite_lift(data, grid),
+                        flush=True,
+                    )
         elif key == "cdf_endpoint_share":
             r = F(data["rho"])
+            assert r == F(5414, 15625)
             m = F(data["marked_share"])
             assert m == (3 * r - 1) / 2
             print(
@@ -147,6 +172,7 @@ def replay():
             )
         elif key == "cdf_finite_marks_best":
             r = F(data["rho"])
+            assert r == F(173277, 500000)
             layers = [(F(t), F(m)) for t, m in data["strata"]]
             cumulative = F(0)
             last = None
