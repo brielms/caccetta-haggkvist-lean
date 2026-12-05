@@ -34,6 +34,26 @@ ROOT = Path(".").resolve()
 SKIP_DIRS = {".lake", ".git"}
 IMPORT_RE = re.compile(r"^\s*(?:public\s+|private\s+|meta\s+)*import\s+(?:all\s+)?(.+)$", re.M)
 
+# High-RAM decide+kernel / heavy files that must run solo on 16 GB CI runners to prevent OOM.
+HEAVY_MEM_PATTERNS = (
+    "FlagSOSN6T4_17_50Eval_",
+    "FlagSOSN6T4_17_50Data.lean",
+    "FlagSOSN6T4_17_50.lean",
+    "FlagSOSN6Data.lean",
+    "FlagSOSN5.lean",
+    "TriFreeCanon6_",
+    "DistFlagN3_q7.lean",
+    "DistFlagN3_q8.lean",
+    "DistFlagN4_q4",
+    "DegreeNineReach.lean",
+    "PublicResults.lean",
+)
+
+
+def is_heavy_mem(rel: str) -> bool:
+    return any(pat in rel for pat in HEAVY_MEM_PATTERNS)
+
+
 # Modules that have always been built with -DwarningAsError=true.
 STRICT_CATALOG_PATTERNS = (
     "/CHRootExclusions",
@@ -436,10 +456,26 @@ def run_build(args: argparse.Namespace) -> int:
 
         def submit_ready() -> None:
             while ready and len(in_flight) < args.jobs and not failed:
-                f = ready.pop(0)
+                # Never overlap heavy-memory files with any other compile (prevents 16 GB CI runner OOM).
+                if any(is_heavy_mem(x) for x in in_flight.values()):
+                    return
+                # Prefer a non-heavy file if workers are already running; run heavy files solo when idle.
+                pick_idx = None
+                for idx, cand in enumerate(ready):
+                    if not is_heavy_mem(cand):
+                        pick_idx = idx
+                        break
+                if pick_idx is None:
+                    if in_flight:
+                        return
+                    pick_idx = 0
+                f = ready.pop(pick_idx)
                 opts = flags_for(f, args.strict, args.warning_as_error)
                 fut = pool.submit(compile_checkpoint, f, keys[f], opts, rebuild, lean_env)
                 in_flight[fut] = f
+                if is_heavy_mem(f):
+                    print(f"[build] Running heavy module solo: {f}", flush=True)
+                    return
 
         submit_ready()
         while in_flight:
