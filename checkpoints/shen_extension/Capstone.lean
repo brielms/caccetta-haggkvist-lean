@@ -3,7 +3,6 @@ import checkpoints.shen_extension.RankedThinning
 import checkpoints.shen_extension.PivotPriceBarrier
 import checkpoints.shen_extension.ReturnRectangleDensity
 import checkpoints.shen_extension.RankedReachPrice
-import checkpoints.shen_extension.CompromiseTenTransfer
 import checkpoints.graph_classes_20261130.DominanceCycle
 import checkpoints.graph_classes_20261130.CommonExitMargin
 import checkpoints.shen_extension.CommonTensorClosure
@@ -75,7 +74,6 @@ import checkpoints.shen_extension.CHContextCatalog
 import checkpoints.shen_extension.CatalogSyncNative
 import checkpoints.shen_extension.CatalogSyncFisher
 import checkpoints.shen_extension.CatalogSyncGraphClasses
-import checkpoints.shen_extension.CatalogSyncOrderLaws
 import checkpoints.shen_extension.CatalogSyncFisherLaws
 import checkpoints.shen_extension.CatalogSyncFisherCarriers
 import checkpoints.shen_extension.CatalogSyncFisherGeometry
@@ -106,7 +104,6 @@ import checkpoints.shen_extension.ThresholdReturn
 import checkpoints.shen_extension.IrregularBlockPacking
 import LeanCH.BR.BRq5All
 import LeanCH.BR.BR96
-import LeanCH.BR.Triangle24
 import checkpoints.shen_extension.ReceiverSharedBank
 import checkpoints.shen_extension.FeederStrictReplay
 import checkpoints.shen_extension.VerifiedDegreeFrontier
@@ -246,7 +243,11 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
     exact Compose.Boundary.ch_of_boundaryRegular hs (cutoff_two s) hn hcover hloop hdegree
   have hq3 : 3 ≤ q := by omega
   have hNativeCutoff : 2 ≤ q := by omega
-  have hTriangleDegreeTen : q = 3 → 11 ≤ s := CompromiseQuotaTransfer.triangle_degree_ten inputBad
+  have hTriangleDegreeTen : q = 3 → 11 ≤ s := fun hq3' => by
+    have h17 := IntegratedGraphRules.bad_triangle_predecessor inputBad
+    dsimp at h17
+    rw [hq3'] at hcover
+    omega
   have hMinimalClimb := CompletedDegreeClimb.minimal_order inputBad hMinimalChild
   change ShapeClimbFast.boundAt3F q s (s - 1) < n at hMinimalClimb
   have hCompletedClimb := CompletedDegreeClimb.order_of_bad inputBad

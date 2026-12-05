@@ -1,10 +1,19 @@
 import checkpoints.shen_extension.FiveParentPayment
 import LeanCH.BR.BRNearBoundaryRows
 import LeanCH.BR.BRWeightedPressureFrontier
-import LeanCH.BR.Triangle24
+import LeanCH.BR.BR34
+import LeanCH.BR.SmallBR
 
 namespace LeanCH.BR.ShenPuncture.FiveParent
 open BRq2 BRq3 Finset
+
+private theorem br_le_four {r : ℕ} (h1 : 1 ≤ r) (h4 : r ≤ 4) :
+    Compose.Boundary.BoundaryRegular 3 r := by
+  rcases (by omega : r = 1 ∨ r = 2 ∨ r = 3 ∨ r = 4) with rfl | rfl | rfl | rfl
+  · exact LeanCH.BR.SmallBR.br_one
+  · exact LeanCH.BR.SmallBR.br_two
+  · exact LeanCH.BR.SmallBR.br_three
+  · exact LeanCH.BR.BR34.br_four
 
 private theorem tri {D W a b c} (free : QFree D W 3) (ha : a ∈ W) (hb : b ∈ W) (hc : c ∈ W)
     (ab : D a b = true) (bc : D b c = true) : D c a ≠ true := fun ca =>
@@ -246,7 +255,7 @@ theorem five_dominating_false {D : CH.Digraph} {W H : Finset ℕ} {d : ℕ}
   have qsize := gc qh
   have smallDegree : d ≤ 4 := by omega
   exact WeightedSD.boundary_regular_no_excess (by decide : 1 ≤ 3)
-    (Triangle24.br_le_seven (by omega) (by omega)) free size deg yW (by omega)
+    (br_le_four (by omega) (by omega)) free size deg yW (by omega)
 
 #print axioms five_dominating_false
 
@@ -351,7 +360,7 @@ theorem least_degree_source {D V s} (free : QFree D V 3) (live : V.Nonempty)
       obtain ⟨hz,_,edge⟩ := BRsGen35.resD_eq.mp e
       exact loopfree free' (by decide) hz edge
     have minSz := ModuleSize.module_size (G:=BRsGen35.resD G L) (by omega : 0<d)
-      (Triangle24.br_le_seven (by omega) (by omega)) subl live'.card_pos loops
+      (br_le_four (by omega) (by omega)) subl live'.card_pos loops
       (WeightedSD.qfree_restriction_no_short free' N) (by
         intro z hz
         have row : (L.filter (fun j => BRsGen35.resD G L z j=true))=outN G L z := by

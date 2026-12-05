@@ -1,4 +1,5 @@
 import checkpoints.shen_extension.dot_tensor_research.DegreeSevenVerified_20261121
+import LeanCH.BR.SmallBR
 
 namespace LeanCH.BR.SevenDegreeCapstoneEntry
 open Finset BRq3
@@ -6,7 +7,7 @@ open Finset BRq3
 theorem at_cutoff {n r q} {D : CH.Digraph} (hn : 0 < n) (degree : 7 ≤ r)
     (order : n ≤ 7 * q) (loop : CH.Loopless D n) (minimum : CH.MinOutdegreeAtLeast D n r) :
     CH.HasDirectedCycleAtMost D n q := by
-  obtain ⟨cycle,hc,length⟩ := DotDegreeSeven.ch_degree_seven n D hn loop (Triangle24.minOut_mono degree minimum)
+  obtain ⟨cycle, hc, length⟩ := DotDegreeSeven.ch_degree_seven n D hn loop (SmallBR.minOut_mono degree minimum)
   exact ⟨cycle,hc,length.trans (by unfold CH.ceilDiv; omega)⟩
 
 /-- Deleting k labels loses at most k distinct heads per retained vertex. -/

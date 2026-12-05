@@ -15,7 +15,7 @@ import checkpoints.shen_extension.CenterTableTransition
 import checkpoints.shen_extension.WeightedColumnEscape
 import LeanCH.BR.BRq5All
 import LeanCH.BR.BR96
-import LeanCH.BR.Triangle24
+import checkpoints.flag_sos_20261202.FlagSOSN6T4_17_50
 
 import checkpoints.graph_classes_20261130.ClusterNonModularity
 import checkpoints.fisher_ssnc.GrowthCoefficient
@@ -265,21 +265,20 @@ theorem excludes_base {n s q D} (hn : 0 < n) (hs : 0 < s) (hq2 : 2 ≤ q) (hcove
     intro h24
     apply missing
     rw [h24.1] at hcover ⊢
-    exact Triangle24.triangle_le_24 n s hn h24.2 hcover D hloop hdegree
+    exact FlagSOS.triangle_17_50_pred D hn hs hloop hdegree (by omega)
   | nonedgeRatio =>
     simp only [Holds]
     intro htri
     apply missing
     rw [htri.1] at hcover ⊢
-    have order : s*n ≤ (n-1)*s+s := by
-      rw [← Nat.succ_mul,show (n-1).succ=n by omega,Nat.mul_comm s n]
-    let a := n-1
-    let h := 3*s-a
-    have coeff : a+h=3*s := by dsimp only [h,a]; omega
-    have poly := congrArg (fun z : ℕ => z*z+2*a*z) coeff
-    have given : 3*a*a ≤ 6*a*s+7*s*s := htri.2
-    have quadratic : 2*s*s ≤ 4*a*h+h*h := by nlinarith only [given,poly]
-    exact ShenSharedHead.cycle_of_nonedge_ratio hs coeff quadratic hn hs order hloop hdegree
+    have h17 : 17 * (n - 1) ≤ 50 * s := by
+      by_contra! hgt
+      have h1 : (17 * ((n - 1 : ℕ) : ℤ) - 50 * (s : ℤ)) ≥ 1 := by omega
+      have h2 : (17 * ((n - 1 : ℕ) : ℤ) + 16 * (s : ℤ)) ≥ 0 := by positivity
+      have h3 : 3 * ((n - 1 : ℕ) : ℤ) * ((n - 1 : ℕ) : ℤ) ≤
+          6 * ((n - 1 : ℕ) : ℤ) * (s : ℤ) + 7 * (s : ℤ) * (s : ℤ) := by exact_mod_cast htri.2
+      nlinarith only [h1, h2, h3, sq_nonneg (s : ℤ)]
+    exact FlagSOS.triangle_17_50_pred D hn hs hloop hdegree h17
   | pressure =>
     simp only [Holds]
     intro hpressure

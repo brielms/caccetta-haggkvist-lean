@@ -160,13 +160,32 @@ theorem tied_dual [Nonempty V] (r : V → V → Prop) (hr : IsOriented r)
   have hZconvex : Convex ℝ Z := by
     intro p hp q hq c d _ _ _ v hv
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hp v hv, hq v hv, mul_zero, add_zero]
-  have hcompact : IsCompact (stdSimplex ℝ V ∩ Z) :=
-    (IsCompact.of_isClosed_subset isCompact_Icc (isClosed_stdSimplex ℝ V)
-      (stdSimplex_subset_Icc ℝ)).inter_right hZclosed
-  have hKclosed : IsClosed (L '' (stdSimplex ℝ V ∩ Z)) := (hcompact.image hLcont).isClosed
-  have hKconvex : Convex ℝ (L '' (stdSimplex ℝ V ∩ Z)) :=
-    ((convex_stdSimplex ℝ V).inter hZconvex).is_linear_image hLlin
-  by_cases h0 : (0 : V → ℝ) ∈ L '' (stdSimplex ℝ V ∩ Z)
+  let S : Set (V → ℝ) := {p | (∀ v, 0 ≤ p v) ∧ ∑ v, p v = 1}
+  have hSclosed : IsClosed S := by
+    have hSeq : S = (⋂ v, {p : V → ℝ | 0 ≤ p v}) ∩ {p : V → ℝ | ∑ v, p v = 1} := by
+      ext p
+      simp only [S, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter]
+    rw [hSeq]
+    exact (isClosed_iInter (fun v => isClosed_le continuous_const (continuous_apply v))).inter
+      (isClosed_eq (continuous_finsetSum _ (fun v _ => continuous_apply v)) continuous_const)
+  have hSsub : S ⊆ Set.Icc (0 : V → ℝ) (fun _ => 1) := by
+    intro p ⟨hnn, hsum⟩
+    refine ⟨hnn, fun v => ?_⟩
+    have hle : p v ≤ ∑ u, p u := Finset.single_le_sum (fun u _ => hnn u) (Finset.mem_univ v)
+    linarith
+  have hSconvex : Convex ℝ S := by
+    intro p ⟨hp1, hp2⟩ q ⟨hq1, hq2⟩ c d hc hd hcd
+    refine ⟨fun v => by
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      exact add_nonneg (mul_nonneg hc (hp1 v)) (mul_nonneg hd (hq1 v)), ?_⟩
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_add_distrib, ← Finset.mul_sum,
+      hp2, hq2, mul_one, hcd]
+  have hcompact : IsCompact (S ∩ Z) :=
+    (IsCompact.of_isClosed_subset isCompact_Icc hSclosed hSsub).inter_right hZclosed
+  have hKclosed : IsClosed (L '' (S ∩ Z)) := (hcompact.image hLcont).isClosed
+  have hKconvex : Convex ℝ (L '' (S ∩ Z)) :=
+    (hSconvex.inter hZconvex).is_linear_image hLlin
+  by_cases h0 : (0 : V → ℝ) ∈ L '' (S ∩ Z)
   · obtain ⟨p, ⟨hps, hpZ⟩, hLp⟩ := h0
     refine ⟨p, hps.1, hps.2, ?_, ?_⟩
     · intro v hv
@@ -210,7 +229,7 @@ theorem tied_dual [Nonempty V] (r : V → V → Prop) (hr : IsOriented r)
     -- tied vertices lie on the positive side
     have htied : ∀ v, tied v → 0 < f (a v) := by
       intro v hv
-      have hmem : a v ∈ L '' (stdSimplex ℝ V ∩ Z) := by
+      have hmem : a v ∈ L '' (S ∩ Z) := by
         refine ⟨Pi.single v 1, ⟨⟨?_, ?_⟩, ?_⟩, ?_⟩
         · intro x
           by_cases hx : x = v

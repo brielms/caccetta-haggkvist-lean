@@ -1,10 +1,5 @@
 import checkpoints.shen_extension.CoverageRules
 import checkpoints.shen_extension.DegreeNineReach
-import checkpoints.shen_extension.FifthStripAllEven
-import checkpoints.shen_extension.WindowSchedule
-import checkpoints.shen_extension.TightWindow
-import checkpoints.shen_extension.CumulativeDeficitSharp
-import checkpoints.shen_extension.SixthStripSharp
 
 namespace LeanCH.Results
 
@@ -86,89 +81,6 @@ theorem above_top_strip {n r : ℕ} (D : CH.Digraph) (order : 0 < n) (positive :
   change 2*r-6 < cutoff ⟨n, r, D⟩ at strip
   dsimp only at region
   rcases region with ⟨_,_,_,_⟩ | ⟨_,_,_⟩ <;> omega
-
-private theorem le_cut {n r : ℕ} (hr : 0 < r) : n ≤ CH.ceilDiv n r * r := by
-  unfold CH.ceilDiv
-  have := Nat.lt_div_mul_add (a := n + r - 1) hr
-  omega
-
-/-- **Beyond Shen's range at every degree.** Shen proved the bound for
-`n ≥ 2r² - 3r + 1`. Here it holds for `n ≥ 2r² - G·r + 1` with `G = 7` at every
-degree, `G = 8` from degree 13, `G = 9` from degree 6276, and every `G` with
-`424·G² ≤ r`. The range is written without subtraction. -/
-theorem beyond_shen {n r G : ℕ} (D : CH.Digraph) (order : 0 < n) (positive : 0 < r)
-    (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n r)
-    (wide : G ≤ 7 ∨ (G = 8 ∧ 13 ≤ r) ∨ (G = 9 ∧ 6276 ≤ r) ∨ 424 * (G * G) ≤ r)
-    (range : 2 * (r * r) + 1 ≤ n + G * r) :
-    CH.HasDirectedCycleAtMost D n (CH.ceilDiv n r) := by
-  by_contra missing
-  have bad : Bad ⟨n, r, D⟩ := ⟨order, positive, loopless, degree, missing⟩
-  obtain ⟨_, six, region⟩ := remaining_from_run ⟨n, r, D⟩ bad
-  have cover : n ≤ cutoff ⟨n, r, D⟩ * r := le_cut positive
-  have big : 2*r+1 ≤ cutoff ⟨n, r, D⟩ + G := by
-    by_contra small
-    have less : cutoff ⟨n, r, D⟩ + G ≤ 2*r := by omega
-    have scaled := Nat.mul_le_mul_right r less
-    rw [Nat.add_mul, Nat.mul_assoc] at scaled
-    omega
-  have deg : (⟨n, r, D⟩ : Input).s = r := rfl
-  have ord : (⟨n, r, D⟩ : Input).n = n := rfl
-  dsimp only at six region
-  rcases region with ⟨top, low, high, _⟩ | ⟨fifth, sixth, seventh⟩
-  · exact missing (FourthStripTopAll.cycle_fourth_strip_closed_all
-      (replay_completed_floor bad : 9 ≤ r) top order cover loopless degree)
-  · rcases wide with w | ⟨w,d⟩ | ⟨w,d⟩ | w
-    · omega
-    · exact missing (FifthStripAll.cycle_fifth_strip_closed_every d
-        (by omega : cutoff ⟨n, r, D⟩ = 2*r-7) order cover loopless degree)
-    · have := sixth (by omega : 59 ≤ r)
-      exact missing (SixthStripSharp.cycle_sixth_strip_closed d
-        (by omega : cutoff ⟨n, r, D⟩ = 2*r-8) order cover loopless degree)
-    · have gap : 2*r - cutoff ⟨n, r, D⟩ + 1 ≤ G := by omega
-      have square : (2*r - cutoff ⟨n, r, D⟩ + 1)^2 ≤ G*G := by
-        rw [pow_two]
-        exact Nat.mul_le_mul gap gap
-      exact missing (CumulativeDeficitSharp.cycle_in_window
-        (q := cutoff ⟨n, r, D⟩) (h := 2*r - cutoff ⟨n, r, D⟩) (by omega) (by omega)
-        ((Nat.mul_le_mul_left _ square).trans w) order cover loopless degree)
-
-/-- Below that range, most of each strip. For any gap `g` with `3g ≤ 2r`, a
-digraph of order at most `(2r - g)·r - (g-1)²/2` has a cycle of length at most
-`2r - g`. The earlier window needed `3g ≤ r` and `3g²`. -/
-theorem strip_window {n r q g : ℕ} (D : CH.Digraph) (order : 0 < n)
-    (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n r)
-    (gap : q + g = 2 * r) (one : 1 ≤ g) (small : 3 * g ≤ 2 * r)
-    (room : 2 * n + (g - 1) * (g - 1) ≤ 2 * (q * r)) :
-    CH.HasDirectedCycleAtMost D n q :=
-  Window.variable_window' gap one small order room loopless degree
-
-/-- The same with slack about `g²/8`, for gaps with `2g + 2 ≤ r` and `g² ≤ 8r`.
-Ball counting cannot go below `⌊g²/8⌋`: see `WindowBreakpoint.prof_two_balls`. -/
-theorem strip_window_eighth {n r q g : ℕ} (D : CH.Digraph) (order : 0 < n)
-    (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n r)
-    (gap : q + g = 2 * r) (small : 2 * g + 2 ≤ r) (square : g * g ≤ 8 * r)
-    (room : 8 * n + ((g + 2) * (g + 2) + 1) ≤ 8 * (q * r)) :
-    CH.HasDirectedCycleAtMost D n q :=
-  Window.variable_window_rec gap small square order room loopless degree
-
-/-- Strip windows with the tight pair. For any gap `g` with `3g ≤ 2r`, a digraph of
-order at most `(2r - g)·r - g(g-3)/2` has a cycle of length at most `2r - g`; for even
-`g ≥ 4` order `(2r - g)·r + 1 - (g-2)²/2` suffices. -/
-theorem strip_window_tight {n r q g : ℕ} (D : CH.Digraph) (order : 0 < n)
-    (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n r)
-    (gap : q + g = 2 * r) (one : 1 ≤ g) (small : 3 * g ≤ 2 * r)
-    (room : 2 * n + g*(g - 3) ≤ 2 * (q * r) ∨ (g % 2 = 0 ∧ 4 ≤ g ∧ 2 * n + (g - 2) * (g - 2) ≤ 2 * (q * r) + 2)) :
-    CH.HasDirectedCycleAtMost D n q :=
-  TightWindow.variable_window_tight gap one small order room loopless degree
-
-/-- The recursive window with the tight pair: slack `g(g+4)/8`, for gaps with
-`2g + 2 ≤ r` and `g² ≤ 8r`. -/
-theorem strip_window_eighth_tight {n r q g : ℕ} (D : CH.Digraph) (order : 0 < n)
-    (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n r)
-    (gap : q + g = 2 * r) (small : 2 * g + 2 ≤ r) (square : g * g ≤ 8 * r)
-    (room : 8 * n + g*(g + 4) ≤ 8 * (q * r) + 7) :
-    CH.HasDirectedCycleAtMost D n q :=
-  TightWindow.variable_window_rec_tight gap small square order room loopless degree
 
 /-- The collar rule on the row `r = q + 1`: a directed cycle of length at most `q` whenever
 `n ≤ CollarRule.collarBound q` (loop collar, collar dip and the thin-root ledger). -/
@@ -355,21 +267,6 @@ end Laws
 /-- info: 'LeanCH.Results.layer_profile_row' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms layer_profile_row
-/-- info: 'LeanCH.Results.beyond_shen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms beyond_shen
-/-- info: 'LeanCH.Results.strip_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms strip_window
-/-- info: 'LeanCH.Results.strip_window_eighth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms strip_window_eighth
-/-- info: 'LeanCH.Results.strip_window_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms strip_window_tight
-/-- info: 'LeanCH.Results.strip_window_eighth_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms strip_window_eighth_tight
 /-- info: 'LeanCH.Results.above_top_strip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms above_top_strip

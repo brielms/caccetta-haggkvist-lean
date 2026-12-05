@@ -32,7 +32,7 @@ theorem cycle_or_remaining {n r : ℕ} (D : CH.Digraph) (hn : 0 < n) (six : 6 �
   · left
     rw [eight.1]
     exact DiagonalEight.cycle_at_most_eight D hn eight.2 loopless
-      (Triangle24.minOut_mono floor minimum)
+      (SmallBR.minOut_mono floor minimum)
   by_cases banks : ∃ d k, DotDegreeSeven.Endpoint q d ∧ 0<q*d ∧ n=q*d+k ∧
       d+k=r+1 ∧ n*r.choose k<n.choose k
   · obtain ⟨d,k,endpoint,positive,size,cost,bill⟩ := banks

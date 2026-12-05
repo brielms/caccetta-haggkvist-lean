@@ -4,7 +4,7 @@ import checkpoints.shen_extension.dot_tensor_research.DotDegreeSevenQ7Mixed_2026
 import checkpoints.shen_extension.dot_tensor_research.DotDegreeSevenQ8_20261121
 import checkpoints.shen_extension.CHRuleCatalogCore
 import checkpoints.shen_extension.dot_tensor_research.DotDegreeSeven_20261121
-import LeanCH.BR.Triangle24
+import checkpoints.flag_sos_20261202.FlagSOSN6T4_17_50
 
 namespace LeanCH.BR.DotDegreeSeven
 open Finset BRq2 BRq3 CHRuleCatalog
@@ -65,7 +65,7 @@ theorem ch_seven_of_four_endpoints (E : FourOpenEndpoints) (n : ℕ) (D : CH.Dig
   change ¬CH.HasDirectedCycleAtMost D n q at no
   rcases (by omega : q=3 ∨ q=4 ∨ q=5 ∨ q=6 ∨ q=7 ∨ q=8) with h3|h4|h5|h6|h7|h8
   · rw [h3] at no cover
-    exact no (Triangle24.triangle_le_24 n 7 hn (by omega) cover D loop degree)
+    exact no (FlagSOS.triangle_17_50_pred D hn (by decide) loop degree (by omega))
   · rw [h4] at no cover
     exact no (from_endpoint E.four hn cover loop degree)
   · rw [h5] at no cover

@@ -51,4 +51,14 @@ theorem br_three : BoundaryRegular 3 3 :=
     · exact br_one
     · exact br_two)
 
+/-- Minimum out-degree is monotone: `r' ≥ r` distinct heads give `r` distinct heads. -/
+theorem minOut_mono {G : CH.Digraph} {n r r' : Nat} (h : r ≤ r') (deg : CH.MinOutdegreeAtLeast G n r') :
+    CH.MinOutdegreeAtLeast G n r := by
+  intro v hv
+  obtain ⟨nbrs, hlen, hnd, hmem⟩ := deg v hv
+  refine ⟨nbrs.take r, ?_, hnd.sublist (List.take_sublist _ _), ?_⟩
+  · rw [List.length_take, hlen]; omega
+  · intro w hw
+    exact hmem w (List.mem_of_mem_take hw)
+
 end LeanCH.BR.SmallBR

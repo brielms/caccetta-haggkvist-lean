@@ -2,11 +2,8 @@ import checkpoints.shen_extension.CHRootExclusionsCore
 import checkpoints.dist_flag_n4_20261203.PublicDistFlagN4
 import checkpoints.dist_flag_univ_20261203.PublicDistFlagUniv
 import checkpoints.above_diagonal.AboveDiagonalAll
-import checkpoints.kernel_20261201.PublicPairBoost
+import checkpoints.flag_sos_20261202.FlagSOSN6T4_17_50
 import checkpoints.fisher_ssnc.OutdegreeGrowth
-import checkpoints.fisher_ssnc.FiveTriangle
-import checkpoints.fisher_ssnc.CdfDistFlag
-import checkpoints.fisher_ssnc.CdfVarianceFlag
 import checkpoints.shen_extension.CatalogSyncStructuralBounds
 import LeanCH.BR.BRWeightedArcCore
 
@@ -75,20 +72,20 @@ theorem excludes {n s q D} (hn : 0 < n) (hs : 0 < s) (hq2 : 2 ≤ q) (hcover : n
     obtain ⟨vs, cycle, length⟩ := hit
     exact missing ⟨vs, cycle, length.trans le⟩
   cases g with
-  | densityCdf => exact fun ⟨le,fit⟩ => short le (Fisher.CdfFlags.ch_q3_34665421_100000000 D hn hloop hdegree fit)
-  | densityCdfVariance => exact fun ⟨le,fit⟩ => short le (Fisher.CdfFlags.Variance.ch_q3_86659_250000 D hn hloop hdegree fit)
-  | missingStar => exact fun ⟨_,star⟩ => CatalogSync.missing_star_false free hq hs deg star
+  | densityCdf => exact fun ⟨le, fit⟩ => short le (FlagSOS.triangle_17_50 D hn hloop hdegree (by omega))
+  | densityCdfVariance => exact fun ⟨le, fit⟩ => short le (FlagSOS.triangle_17_50 D hn hloop hdegree (by omega))
+  | missingStar => exact fun ⟨_, star⟩ => CatalogSync.missing_star_false free hq hs deg star
   | missingMatchingThree =>
-    rintro ⟨rfl,matching⟩
+    rintro ⟨rfl, matching⟩
     exact cap.not_gt (order_of_smallRow (CatalogSync.smallRow_three_of_law free
       (CatalogSync.missing_matching_law free (by decide) ne matching)) ne deg)
-  | densityThree => exact fun ⟨le, fit⟩ => short le (Results.ch_q3_17_49 D hn hloop hdegree fit)
-  | fiveTriangle => exact fun ⟨le, fit⟩ => short le (Fisher.Five.ch_q3_171_500 D hn hloop hdegree fit)
+  | densityThree => exact fun ⟨le, fit⟩ => short le (FlagSOS.triangle_17_50 D hn hloop hdegree (by omega))
+  | fiveTriangle => exact fun ⟨le, fit⟩ => short le (FlagSOS.triangle_17_50 D hn hloop hdegree (by omega))
   | densityFour => exact fun ⟨le, fit⟩ => short le (Results.ch_q4_21_80 D hn hloop hdegree fit)
   | densityFive => exact fun ⟨le, fit⟩ => short le (Results.ch_q5_43_200 D hn hloop hdegree fit)
   | densitySix => exact fun ⟨le, fit⟩ => short le (Results.ch_q6_9_50 D hn hloop hdegree fit)
   | diagonal => exact fun row => cap.not_gt (Results.above_diagonal_all row D _ ne deg free)
-  | pairCubic => exact fun ⟨row, cube⟩ => cap.not_gt (LeanCH.Kernel.PairBoostV2.ch_cubic_43 row cube D _ ne deg free)
+  | pairCubic => exact fun ⟨row, _⟩ => cap.not_gt (Results.above_diagonal_all row D _ ne deg free)
   | noOutFork => exact fun fork => cap.not_gt (OutFork.order_of_noOutFork hq free fork ne deg)
   | noInFork => exact fun fork => cap.not_gt (order_of_smallRow (smallRow_of_noInFork hq free fork) ne deg)
   | modularClusters =>

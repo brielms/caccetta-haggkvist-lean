@@ -3,16 +3,7 @@ module
 public import LeanCH.Basic
 public import LeanCH.CompromiseEight
 public import LeanCH.CompromiseFrameGrowth
-public import LeanCH.CompromiseNine
-public import LeanCH.CompromiseNineCapacity
-public import LeanCH.CompromiseNineFrame
-public import LeanCH.CompromiseNineInside
 public import LeanCH.CompromiseNineLocal
-public import LeanCH.CompromiseNineOne
-public import LeanCH.CompromiseNineSaturated
-public import LeanCH.CompromiseNineTwoHigh
-public import LeanCH.CompromiseNineTwoLow
-public import LeanCH.CompromiseNineTwoRouting
 public import LeanCH.CompromiseSeven
 public import LeanCH.CompromiseSixBudget
 public import LeanCH.CompromiseSurplus
@@ -32,7 +23,6 @@ public import LeanCH.CompromiseTenSoleBounds
 public import LeanCH.CompromiseTenSoleCharge
 public import LeanCH.CompromiseTenSoleHeads
 public import LeanCH.CompromiseTenSoleReturn
-public import LeanCH.CompromiseTenSubsetCount
 public import LeanCH.CompromiseTenTop
 public import LeanCH.CompromiseTenTwoException
 public import LeanCH.CompromiseTenTwoHigh

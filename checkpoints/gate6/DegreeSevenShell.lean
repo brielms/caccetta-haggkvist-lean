@@ -1,4 +1,4 @@
-import checkpoints.shen_extension.PublicResults
+import checkpoints.flag_sos_20261202.FlagSOSN6T4_17_50
 import checkpoints.shen_extension.ReachTransition
 import LeanCH.BR.CH.Side.ScFinsetEnumeration
 import LeanCH.BR.BRPrefixRetention
@@ -41,9 +41,8 @@ theorem induced_size {T : Finset ℕ} {r : ℕ} (free : QFree D T 3) (live : T.N
     intro j hj
     obtain ⟨hv, hit⟩ := mem_outN.mp (keep (mem_toList.mp hj))
     exact ⟨mem_range.mp hv, hit⟩
-  obtain ⟨l, cycle, time⟩ := LeanCH.Results.degree_one_to_nine E (card_pos.mpr live) pos small loopless degree
-  have bound : CH.ceilDiv T.card r ≤ 3 := Nat.le_of_lt_succ ((Nat.div_lt_iff_lt_mul pos).mpr (by omega))
-  exact ShenReachTransition.no_cycle_of_free clean ⟨l, cycle, time.trans bound⟩
+  exact ShenReachTransition.no_cycle_of_free clean
+    (FlagSOS.triangle_17_50_pred E (card_pos.mpr live) pos loopless degree (by omega))
 
 /-- A small induced triangle-free graph contains a row below one third of its order. -/
 theorem low_induced_row {T : Finset ℕ} (free : QFree D T 3) (live : T.Nonempty)

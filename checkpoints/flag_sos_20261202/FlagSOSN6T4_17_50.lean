@@ -661,7 +661,7 @@ theorem triangle_17_50 {n r : Nat} (G : CH.Digraph)
 /-- The strict six-vertex certificate also bounds the order minus one. -/
 theorem triangle_17_50_pred {n r : ℕ} (G : CH.Digraph) (hn : 0 < n) (hr : 0 < r)
     (loops : CH.Loopless G n) (degree : CH.MinOutdegreeAtLeast G n r)
-    (ratio : 17*(n-1) ≤ 50*r) : CH.HasDirectedCycleAtMost G n 3 := by
+    (ratio : 17 * (n - 1) ≤ 50 * r) : CH.HasDirectedCycleAtMost G n 3 := by
   by_cases h : 1 < n
   · apply triangle_pred_of_flag (p := 17) (q := 50) (by decide) (by decide)
       (fun H => 50 * F6_sos0 H + 50 * F6_sos2 H + 50 * F6_sos4 H)

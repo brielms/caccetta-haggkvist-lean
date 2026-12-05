@@ -3,8 +3,6 @@ import checkpoints.fisher_ssnc.ArcDeletion
 import checkpoints.fisher_ssnc.CdfLaw
 import checkpoints.fisher_ssnc.CdfMoment
 import checkpoints.fisher_ssnc.CdfRoot
-import checkpoints.fisher_ssnc.CdfDistFlag
-import checkpoints.fisher_ssnc.CdfVarianceFlag
 import checkpoints.fisher_ssnc.EndpointDistributions
 import checkpoints.fisher_ssnc.EndpointInverse
 import checkpoints.fisher_ssnc.EndpointLocalCuts
@@ -49,12 +47,6 @@ ch_catalog_forward LeanCH.Fisher.CdfFlags.finite_indegree_moment [hn, hl, hd, hr
 
 -- CdfRoot
 ch_catalog_forward LeanCH.Fisher.CdfFlags.root_with_moment [hn, hl, hd, hr, hf, hc, entries, psd]
-
--- CdfDistFlag
-ch_catalog_forward LeanCH.Fisher.CdfFlags.ch_q3_34665421_100000000 [hn, hl, hd, hr]
-
--- CdfVarianceFlag
-ch_catalog_forward LeanCH.Fisher.CdfFlags.Variance.ch_q3_86659_250000 [hn, hl, hd, hr]
 
 -- EndpointDistributions
 ch_catalog_forward LeanCH.Fisher.endpoint_kernel_distributions [unit, hx, hy, xp, yp, sums, low, child]

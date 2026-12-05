@@ -240,21 +240,128 @@ def compile_checkpoint(
     return {"file": rel, "status": "compiled", "sec": dt, "warnings": count_warnings(combined), "output": combined}
 
 
+# Retired / subsumed paths that must never be reintroduced into main.
+RETIRED_PREFIXES = (
+    "checkpoints/r10_20261128/",
+    "checkpoints/pair_count_20261130/",
+    "checkpoints/compromise_",
+    "checkpoints/fisher_ssnc/FiveTriangle.lean",
+    "checkpoints/fisher_ssnc/CdfDistFlag.lean",
+    "checkpoints/fisher_ssnc/CdfVarianceFlag.lean",
+    "checkpoints/dist_flag_univ_20261203/DistFlagUniv_q3.lean",
+    "checkpoints/kernel_20261201/PublicPairBoost.lean",
+    "checkpoints/kernel_20261201/PublicGradedKernel.lean",
+    "checkpoints/shen_extension/CompromiseTenTransfer.lean",
+    "checkpoints/shen_extension/CatalogSyncOrderLaws.lean",
+    "LeanCH/CompromiseNine.lean",
+    "LeanCH/BR/Triangle24.lean",
+    "LeanCH/BR/CH8.lean",
+    ".github/workflows/compromise.yml",
+)
+
+FORBIDDEN_CODE_PATTERNS = (
+    ("sorry/admit/native_decide", re.compile(r"(?<!\.)\b(?:sorry|admit|native_decide)\b")),
+    ("axiom declaration", re.compile(r"^\s*(?:private\s+|protected\s+)?axiom\b", re.M)),
+    ("autoImplicit escape", re.compile(r"^\s*set_option\s+(?:weak\.)?(?:autoImplicit|relaxedAutoImplicit)\s+true\b", re.M)),
+    ("linter escape", re.compile(r"^\s*set_option\s+(?:weak\.)?(?:linter\.style\.whitespace|linter\.deprecated)\s+false\b", re.M)),
+    ("warningAsError escape", re.compile(r"^\s*set_option\s+warningAsError\s+false\b", re.M)),
+)
+
+
+def strip_lean_comments(src: str) -> str:
+    """Remove Lean block comments (`/- ... -/`, supporting one level of nesting) and `--` line comments."""
+    out: list[str] = []
+    i = 0
+    n = len(src)
+    depth = 0
+    in_str = False
+    while i < n:
+        ch = src[i]
+        nxt = src[i + 1] if i + 1 < n else ""
+        if depth > 0:
+            if ch == "/" and nxt == "-":
+                depth += 1
+                i += 2
+            elif ch == "-" and nxt == "/":
+                depth -= 1
+                i += 2
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+        elif in_str:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(nxt)
+                i += 2
+            else:
+                if ch == '"':
+                    in_str = False
+                i += 1
+        else:
+            if ch == "/" and nxt == "-":
+                depth += 1
+                i += 2
+            elif ch == "-" and nxt == "-":
+                while i < n and src[i] != "\n":
+                    i += 1
+            elif ch == '"':
+                in_str = True
+                out.append(ch)
+                i += 1
+            else:
+                out.append(ch)
+                i += 1
+    return "".join(out)
+
+
+def check_hygiene(all_lean: list[str], closure: set[str]) -> int:
+    errors: list[str] = []
+    allowed = closure | {"LeanCH.lean", "LeanCH/Basic.lean"}
+    orphans = sorted(set(all_lean) - allowed)
+    if orphans:
+        errors.append(f"Found {len(orphans)} orphan .lean file(s) outside the capstone closure:")
+        errors.extend(f"  {f}" for f in orphans[:40])
+
+    # Check retired/subsumed sprawl paths
+    retired_hits = [
+        f for f in all_lean
+        if any(f.startswith(p) if p.endswith("/") or p.endswith("_") else f == p for p in RETIRED_PREFIXES)
+    ]
+    if (ROOT / ".github/workflows/compromise.yml").exists():
+        retired_hits.append(".github/workflows/compromise.yml")
+    if retired_hits:
+        errors.append(f"Found {len(retired_hits)} retired/subsumed file(s) that must not be reintroduced:")
+        errors.extend(f"  {f}" for f in retired_hits[:20])
+
+    # Check soundness & linter-escape traps across every Lean file
+    code_hits: list[str] = []
+    for rel in all_lean:
+        clean = strip_lean_comments((ROOT / rel).read_text(encoding="utf-8", errors="replace"))
+        for label, pat in FORBIDDEN_CODE_PATTERNS:
+            for m in pat.finditer(clean):
+                ln = clean.count("\n", 0, m.start()) + 1
+                code_hits.append(f"  {rel}:{ln}: forbidden {label} ({m.group(0).strip()})")
+                if os.environ.get("GITHUB_ACTIONS"):
+                    print(f"::error file={rel},line={ln},title=Lean Hygiene::{ci_escape(label)}")
+    if code_hits:
+        errors.append(f"Found {len(code_hits)} soundness/hygiene violation(s):")
+        errors.extend(code_hits[:30])
+
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        return 1
+    print(f"Clean: all {len(all_lean)} .lean files belong to the capstone + regression closure, with 0 soundness/linter escapes and 0 retired files.")
+    return 0
+
+
 def run_build(args: argparse.Namespace) -> int:
     mod_to_path, all_lean, vendor_dirs = discover_modules()
     entries = entry_files()
     closure, deps = build_graph(mod_to_path, entries)
 
     if args.check_clean:
-        allowed = closure | {"LeanCH.lean", "LeanCH/Basic.lean"}
-        orphans = sorted(set(all_lean) - allowed)
-        if orphans:
-            print(f"Found {len(orphans)} orphan .lean files outside the capstone closure:", file=sys.stderr)
-            for f in orphans[:40]:
-                print(f"  {f}", file=sys.stderr)
-            return 1
-        print(f"Clean: all {len(all_lean)} .lean files belong to the capstone + regression closure.")
-        return 0
+        return check_hygiene(all_lean, closure)
 
     env = os.environ.copy()
     env["PATH"] = os.path.expanduser("~/.elan/bin") + os.pathsep + env.get("PATH", "")
@@ -375,6 +482,16 @@ def run_build(args: argparse.Namespace) -> int:
         print(f"[build] FAILED ({len(failed)} file(s) errored) after {elapsed}s.", file=sys.stderr)
         return 1
 
+    fail_cats = {c.strip() for c in args.fail_on_warnings.split(",") if c.strip()}
+    bad_warns = {c: total_warns[c] for c in sorted(fail_cats) if total_warns[c] > 0}
+    if bad_warns:
+        w_str = ", ".join(f"{k}={v}" for k, v in bad_warns.items())
+        print(f"[build] FAILED due to disallowed warnings in compiled checkpoints: {w_str}", file=sys.stderr)
+        if os.environ.get("GITHUB_ACTIONS"):
+            print(f"::error title=Disallowed Lean Warnings::{ci_escape(w_str)}")
+            ci_summary(f"**Failed on disallowed warnings:** {w_str}")
+        return 1
+
     print(f"Checkpoint files: {len(compiled_files)} compiled, {skipped} up to date ({elapsed}s).")
     if os.environ.get("GITHUB_ACTIONS"):
         print(f"::notice title=Compiled::{len(compiled_files)} new files in {elapsed}s ({skipped} up to date)")
@@ -408,7 +525,8 @@ def main() -> int:
     ap.add_argument("--jobs", type=int, default=max(1, min(os.cpu_count() or 2, 3)))
     ap.add_argument("--strict", action="store_true", help="Enable autoImplicit=false and whitespace/unused linters on all files")
     ap.add_argument("--warning-as-error", action="store_true", help="Treat all Lean warnings as errors globally")
-    ap.add_argument("--check-clean", action="store_true", help="Fail if orphan .lean files exist outside capstone closure")
+    ap.add_argument("--fail-on-warnings", default="deprecated", help="Comma-separated warning categories that fail the build (default: deprecated)")
+    ap.add_argument("--check-clean", action="store_true", help="Fail if orphan/retired .lean files or soundness/linter escapes exist")
     args = ap.parse_args()
     return run_build(args)
 

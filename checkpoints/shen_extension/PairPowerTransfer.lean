@@ -1,5 +1,4 @@
 import checkpoints.shen_extension.PairPowerDomination
-import checkpoints.shen_extension.PublicResults
 
 namespace LeanCH.BR.PairPowerTransfer
 open Finset BRq2 BRq3 BR45 BypassRepair BypassBankReplay PairPowerDomination CHRuleCatalog
@@ -66,23 +65,6 @@ theorem cycle_of_previous {n s q : ℕ} (D : CH.Digraph) (hn : 0 < n) (hs : 2 �
   obtain ⟨ex,pw⟩ := two_label_floor hq hs free ⟨0,mem_range.mpr hn⟩ min none (by simpa using cap)
   rcases gap with small | small <;> omega
 
-/-- An unconditional degree-ten consequence at all cutoffs ≥4, using the
-project's previously checked degree-nine theorem as the induction input. -/
-theorem degree_ten_window {n : ℕ} (D : CH.Digraph) (hn : 0 < n)
-    (hq : 4 ≤ CH.ceilDiv n 10) (window : n ≤ 9 * (CH.ceilDiv n 10) + 2)
-    (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n 10) :
-    CH.HasDirectedCycleAtMost D n (CH.ceilDiv n 10) := by
-  apply cycle_of_previous D hn (by decide : 2 ≤ 10) rfl (by omega) (by simpa [Nat.mul_comm] using window)
-    _ (fun m E h l d => LeanCH.Results.degree_nine E h l d) loopless degree
-  by_cases four : CH.ceilDiv n 10=4
-  · right
-    rw [four]
-    decide
-  · left
-    have exp := Nat.pow_le_pow_right (show 1 ≤ 2 by decide) (show 4 ≤ CH.ceilDiv n 10-1 by omega)
-    omega
-
 #print axioms two_label_floor
 #print axioms cycle_of_previous
-#print axioms degree_ten_window
 end LeanCH.BR.PairPowerTransfer

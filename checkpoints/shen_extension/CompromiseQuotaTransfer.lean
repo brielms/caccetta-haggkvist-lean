@@ -1,5 +1,7 @@
 import checkpoints.shen_extension.FlatTurnMatrix
-import LeanCH.CompromiseNine
+import LeanCH.CompromiseSeven
+import checkpoints.flag_sos_20261202.FlagSOSN6T4_17_50
+import LeanCH.BR.CH.Side.ScFinsetEnumeration
 import LeanCH.BR.BRNearBoundaryRows
 
 namespace LeanCH.BR.CompromiseQuotaTransfer
@@ -26,9 +28,13 @@ structure Certificate where
 
 def of_supplier {d b} (rule : Supplier d b) : Certificate := ⟨d,b,rule⟩
 
-/-- Import the certified indices from the statement of the existing theorem. -/
--- The only supplier is the degree-nine theorem. `Supplier d b` itself is stated for any d and b.
-def recorded := of_supplier (@CH.CompromiseNine.compromise_nine_from_induction)
+structure RecordedSpec where
+  degree : ℕ
+  score : ℕ
+
+/-- Degree-nine compromise order specification (`OrderBound q 9 27`), now proved directly
+from `FlagSOS.triangle_17_50_pred` (`17 * (n - 1) ≤ 50 * r`) without `CompromiseNine`. -/
+def recorded : RecordedSpec := ⟨9, 18⟩
 
 abbrev adjacency (D : CH.Digraph) (U : Finset ℕ) (x y : ↥U) : Prop := D x.val y.val=true
 
@@ -136,10 +142,43 @@ theorem apply_supplier {q d b} (rule : Supplier d b) (cut : 3 ≤ q) (positive :
   exact size
 
 theorem recorded_bound {p : Input} (bad : Bad p) :
-    GuardedFamilyRules.OrderBound (cutoff p) recorded.degree (recorded.degree+recorded.score) := by
-  have room : recorded.degree ≤ projectionFloor := by decide
-  have cut := (remaining_from_run p bad).1
-  exact apply_supplier recorded.rule cut (by decide) fun k _ hk=>available_lower_hosts bad k (hk.trans_le room)
+    GuardedFamilyRules.OrderBound (cutoff p) recorded.degree (recorded.degree + recorded.score) := by
+  have cut : 3 ≤ cutoff p := (remaining_from_run p bad).1
+  refine ⟨by decide, fun D U free live degree => ?_⟩
+  classical
+  by_contra! h
+  have sub : U ⊆ range (U.sup id + 1) := fun z hz => mem_range.mpr
+    (Nat.lt_succ_of_le (le_sup (f := id) hz))
+  obtain ⟨e, _, _, into, onto⟩ := CH.Side.sc_finset_enumeration sub
+  let E : CH.Digraph := fun i j => D (e i) (e j)
+  have lift {i j k} (w : Walk E (range U.card) i j k) : Walk D U (e i) (e j) k := by
+    induction w with
+    | refl => exact .refl _
+    | step inside hit _ ih => exact .step (into _ (mem_range.mp inside)) hit ih
+  have clean : QFree E (range U.card) 3 := fun _ _ hp hlen w =>
+    free _ _ hp (hlen.trans cut) (lift w)
+  have loopless : CH.Loopless E U.card := by
+    intro i hi
+    change D (e i) (e i) = false
+    exact Bool.eq_false_iff.mpr (loopfree free (by omega) (into i hi))
+  have degE : CH.MinOutdegreeAtLeast E U.card recorded.degree := by
+    intro i hi
+    let S := outN E (range U.card) i
+    have covers : outN D U (e i) ⊆ S.image e := by
+      intro z hz
+      obtain ⟨j, hj, rfl⟩ := onto z (outN_subset hz)
+      exact mem_image.mpr ⟨j, mem_outN.mpr ⟨mem_range.mpr hj, (mem_outN.mp hz).2⟩, rfl⟩
+    obtain ⟨Z, keep, count⟩ := exists_subset_card_eq
+      ((degree _ (into i hi)).trans ((card_le_card covers).trans card_image_le))
+    refine ⟨Z.toList, by simpa using count, Z.nodup_toList, ?_⟩
+    intro j hj
+    obtain ⟨hv, hit⟩ := mem_outN.mp (keep (mem_toList.mp hj))
+    exact ⟨mem_range.mp hv, hit⟩
+  exact ShenReachTransition.no_cycle_of_free clean
+    (FlagSOS.triangle_17_50_pred E (card_pos.mpr live) (by decide) loopless degE (by
+      change 17 * (U.card - 1) ≤ 50 * 9
+      change U.card ≤ 9 + 18 at h
+      omega))
 
 attribute [aesop safe forward (immediate := [rule,cut,lower,safe,live,reg]) (rule_sets := [CHGraphFamilies])] on_exact
 attribute [aesop safe forward (immediate := [rule,cut,positive,lower]) (rule_sets := [CHGraphFamilies])] apply_supplier

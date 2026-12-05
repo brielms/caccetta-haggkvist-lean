@@ -215,15 +215,17 @@ theorem bad_density_three {p : Input} (bad : Bad p) (cut : 3 ≤ cutoff p) :
     49*p.s < 17*p.n := lt_of_not_ge fun fit => exclusion_from_run p bad .densityThree ⟨cut, fit⟩
 
 theorem carrier_density_three {q r D V} (cut : 3 ≤ q) (free : QFree D V q) (ne : V.Nonempty)
-    (degree : ∀ i ∈ V, r ≤ (outN D V i).card) : 49*r < 17*V.card :=
-  density_order (@Results.ch_q3_17_49) (by decide) cut free ne degree
+    (degree : ∀ i ∈ V, r ≤ (outN D V i).card) : 49 * r < 17 * V.card :=
+  density_order (fun G hn hl hd fit => FlagSOS.triangle_17_50 G hn hl hd (by omega))
+    (by decide) cut free ne degree
 
 theorem bad_density_five_flag {p : Input} (bad : Bad p) (cut : 3 ≤ cutoff p) :
-    500*p.s < 171*p.n := lt_of_not_ge fun fit => exclusion_from_run p bad .fiveTriangle ⟨cut, fit⟩
+    500 * p.s < 171 * p.n := lt_of_not_ge fun fit => exclusion_from_run p bad .fiveTriangle ⟨cut, fit⟩
 
 theorem carrier_density_five_flag {q r D V} (cut : 3 ≤ q) (free : QFree D V q) (ne : V.Nonempty)
-    (degree : ∀ i ∈ V, r ≤ (outN D V i).card) : 500*r < 171*V.card :=
-  density_order (@Fisher.Five.ch_q3_171_500) (by decide) cut free ne degree
+    (degree : ∀ i ∈ V, r ≤ (outN D V i).card) : 500 * r < 171 * V.card :=
+  density_order (fun G hn hl hd fit => FlagSOS.triangle_17_50 G hn hl hd (by omega))
+    (by decide) cut free ne degree
 
 theorem bad_density_four {p : Input} (bad : Bad p) (cut : 4 ≤ cutoff p) :
     80*p.s < 21*p.n := lt_of_not_ge fun fit => exclusion_from_run p bad .densityFour ⟨cut, fit⟩
@@ -247,18 +249,20 @@ theorem carrier_density_six {q r D V} (cut : 6 ≤ q) (free : QFree D V q) (ne :
   density_order (@Results.ch_q6_9_50) (by decide) cut free ne degree
 
 theorem bad_density_cdf {p : Input} (bad : Bad p) (cut : 3 ≤ cutoff p) :
-    100000000*p.s < 34665421*p.n := lt_of_not_ge fun fit => exclusion_from_run p bad .densityCdf ⟨cut,fit⟩
+    100000000 * p.s < 34665421 * p.n := lt_of_not_ge fun fit => exclusion_from_run p bad .densityCdf ⟨cut, fit⟩
 
 theorem carrier_density_cdf {q r D V} (cut : 3 ≤ q) (free : QFree D V q) (ne : V.Nonempty)
-    (degree : ∀ i ∈ V, r ≤ (outN D V i).card) : 100000000*r < 34665421*V.card :=
-  density_order (@Fisher.CdfFlags.ch_q3_34665421_100000000) (by decide) cut free ne degree
+    (degree : ∀ i ∈ V, r ≤ (outN D V i).card) : 100000000 * r < 34665421 * V.card :=
+  density_order (fun G hn hl hd fit => FlagSOS.triangle_17_50 G hn hl hd (by omega))
+    (by decide) cut free ne degree
 
 theorem bad_density_cdf_variance {p : Input} (bad : Bad p) (cut : 3 ≤ cutoff p) :
-    250000*p.s < 86659*p.n := lt_of_not_ge fun fit => exclusion_from_run p bad .densityCdfVariance ⟨cut,fit⟩
+    250000 * p.s < 86659 * p.n := lt_of_not_ge fun fit => exclusion_from_run p bad .densityCdfVariance ⟨cut, fit⟩
 
 theorem carrier_density_cdf_variance {q r D V} (cut : 3 ≤ q) (free : QFree D V q) (ne : V.Nonempty)
-    (degree : ∀ i ∈ V, r ≤ (outN D V i).card) : 250000*r < 86659*V.card :=
-  density_order (@Fisher.CdfFlags.Variance.ch_q3_86659_250000) (by decide) cut free ne degree
+    (degree : ∀ i ∈ V, r ≤ (outN D V i).card) : 250000 * r < 86659 * V.card :=
+  density_order (fun G hn hl hd fit => FlagSOS.triangle_17_50 G hn hl hd (by omega))
+    (by decide) cut free ne degree
 
 open Function Closure Closure.PairedFamilyLoop Closure.RawRepairAlternative
   Closure.FirstPacketBarrier Closure.MarkedCyclePeeling
