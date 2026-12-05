@@ -36,17 +36,20 @@ IMPORT_RE = re.compile(r"^\s*(?:public\s+|private\s+|meta\s+)*import\s+(?:all\s+
 
 # High-RAM decide+kernel / heavy files that must run solo on 16 GB CI runners to prevent OOM.
 HEAVY_MEM_PATTERNS = (
-    "FlagSOSN6T4_17_50Eval_",
-    "FlagSOSN6T4_17_50Data.lean",
-    "FlagSOSN6T4_17_50.lean",
-    "FlagSOSN6Data.lean",
+    "above_diagonal/certs/Shard",
+    "above_diagonal/AnalyticTail.lean",
+    "FlagSOSN6",
     "FlagSOSN5.lean",
     "TriFreeCanon6_",
-    "DistFlagN3_q7.lean",
-    "DistFlagN3_q8.lean",
+    "TriFreeCanon5.lean",
+    "Canon6Data.lean",
+    "DistFlagN3_q",
     "DistFlagN4_q4",
+    "DistFlagUniv_q",
+    "FifthStripAllCells",
     "DegreeNineReach.lean",
     "PublicResults.lean",
+    "ThirtySix.lean",
     "CatalogSyncNative.lean",
     "CatalogSyncGraphClasses.lean",
     "CatalogSyncFisherLaws.lean",
@@ -546,18 +549,20 @@ def run_build(args: argparse.Namespace) -> int:
     failed: list[dict] = []
 
     print(f"[build] Scheduling {len(ckpt_files)} checkpoint modules with jobs={args.jobs}...", flush=True)
+    dynamic_heavy: set[str] = {f for f in ckpt_files if is_heavy_mem(f)}
+    retried_solo: set[str] = set()
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         in_flight: dict[concurrent.futures.Future, str] = {}
 
         def submit_ready() -> None:
             while ready and len(in_flight) < args.jobs and not failed:
                 # Never overlap heavy-memory files with any other compile (prevents 16 GB CI runner OOM).
-                if any(is_heavy_mem(x) for x in in_flight.values()):
+                if any(x in dynamic_heavy for x in in_flight.values()):
                     return
                 # Prefer a non-heavy file if workers are already running; run heavy files solo when idle.
                 pick_idx = None
                 for idx, cand in enumerate(ready):
-                    if not is_heavy_mem(cand):
+                    if cand not in dynamic_heavy:
                         pick_idx = idx
                         break
                 if pick_idx is None:
@@ -566,13 +571,13 @@ def run_build(args: argparse.Namespace) -> int:
                     pick_idx = 0
                 f = ready.pop(pick_idx)
                 opts = flags_for(f, args.strict, args.warning_as_error)
-                heavy = is_heavy_mem(f)
-                mem_mb = (12288 if heavy else 6144) if os.environ.get("GITHUB_ACTIONS") else None
+                heavy = f in dynamic_heavy
+                mem_mb = (14000 if heavy else 6144) if os.environ.get("GITHUB_ACTIONS") else None
                 threads = 2 if os.environ.get("GITHUB_ACTIONS") else None
                 fut = pool.submit(compile_checkpoint, f, keys[f], opts, rebuild, lean_env, mem_mb, threads)
                 in_flight[fut] = f
                 if heavy:
-                    print(f"[build] Running heavy module solo: {f}", flush=True)
+                    print(f"[build] Running heavy module solo (-M {mem_mb}): {f}", flush=True)
                     return
 
         submit_ready()
@@ -595,6 +600,19 @@ def run_build(args: argparse.Namespace) -> int:
                     if os.environ.get("GITHUB_ACTIONS") and len(compiled_files) % 300 == 0:
                         print(f"::notice title=Stage 2 progress::{len(compiled_files)}/{len(ckpt_files)} checkpoints compiled in {int(time.time()-t_start)}s (avail={mem_avail_mb()})")
                 else:
+                    # If a parallel file hit the 6 GB -M cap, automatically promote it to solo (-M 14000) once!
+                    if (
+                        f not in dynamic_heavy
+                        and f not in retried_solo
+                        and "excessive memory consumption" in res["output"]
+                    ):
+                        dynamic_heavy.add(f)
+                        retried_solo.add(f)
+                        ready.append(f)
+                        print(f"[build] Promoting {f} to solo (-M 14000) after 6 GB parallel memory cap", flush=True)
+                        if os.environ.get("GITHUB_ACTIONS"):
+                            print(f"::warning file={f},line=1,title=Auto-solo retry::Exceeded 6 GB parallel cap; re-queued solo with -M 14000")
+                        continue
                     failed.append(res)
                     print(res["output"], file=sys.stderr, flush=True)
                     if os.environ.get("GITHUB_ACTIONS"):
