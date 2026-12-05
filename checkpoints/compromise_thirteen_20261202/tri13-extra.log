@@ -1,5 +1,0 @@
-n=39 d=13 h=14 neutral=11 returns=0 k=4 types=953 simple=False underpaid=True second_group=True status=0 seconds_limit=80
-n=39 d=13 h=14 neutral=11 returns=1 k=4 types=2668 simple=False underpaid=True second_group=True status=0 seconds_limit=80
-n=39 d=13 h=15 neutral=10 returns=0 k=4 types=953 simple=False underpaid=False second_group=True status=2 seconds_limit=80
-  exact integer minimum=99868 certificate=/content/tri13-extra/n39_d13_h15_r0.json
-base=(13,16) step=(3,4) flags=1326 types=1429 method=highs-ds status=4 (HiGHS Status 0: Not Set)

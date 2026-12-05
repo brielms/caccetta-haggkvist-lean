@@ -1,7 +1,0 @@
-{'model': 'fixed-partner', 'n': 51, 'd': 17, 'h': 18, 'rho': 1, 'k': 4, 'shared': 1, 'simple': True, 'layer': 'plain', 'low': None, 'high': None, 'ports': [('in', 0, 10, 10)]} samples=2668
-/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
-  warnings.warn(
-solver=CLARABEL status=optimal_inaccurate slack=4.330908357869226e-06
-full dual grid=16384 exact minimum=-143999306272658805925405120 scale=100000000000000000000000000000000
-full dual grid=2097152 exact minimum=431533273714462878522219348 scale=100000000000000000000000000000000
-exact certificate samples=2668 squares=551 file=/content/tri17-refine-1-any-any-10-10-any-any.json

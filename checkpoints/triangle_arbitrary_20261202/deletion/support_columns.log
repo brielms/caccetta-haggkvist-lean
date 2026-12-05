@@ -1,3 +1,0 @@
-port capacity False signatures 24 degree bound 10000 status INFEASIBLE
-port capacity True signatures 24 degree bound 10000 status INFEASIBLE
-all-degree certificate [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0] column bounds [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0] rhs -1

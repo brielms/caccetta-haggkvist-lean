@@ -1,6 +1,0 @@
-points=[(14, 15), (14, 17)] forward=[] strict=False columns=2858
-/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
-  warnings.warn(
-solver=CLARABEL status=optimal_inaccurate slack=4.1410940266686477e-05
-integer square factors=144
-exact minimum=9995494152 samples=2858 squares=80 file=/content/tri14-region-h.dual.json

@@ -1,3 +1,0 @@
-# Order 54, maximum indegree 19
-
-Close the remaining return counts 0, 1 and 2 for r=18 by testing genuine graph structure beyond the existing two-root table. Read both compromise briefs and reports, the degree-18 report, and the archive index. Inspect whether the degree-17 zero-return and single-witness reductions can be transported or sharpened. Seek a certificate or formal deduction, tracking exactly which counts it closes. Work only in this folder in the Git worktree, keep REPORT.md current, and send Lean candidates to the coordinator for checking. All mathematical probes run as detached jobs with logs, PIDs and exit markers in a dedicated named Colab CLI session. No pushes or edits to shared infrastructure. The coordinator covers counts 3–16.

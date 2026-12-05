@@ -1,3 +1,0 @@
-# Order 54, maximum indegree 20
-
-Close every surviving return count for r=18, h=20. Inventory the existing archives and determine which fitted or witnessed tables actually suffice. Start with the missing counts rather than repeating fits already done. Derive a reusable lemma or exact certificates, and write the genuine remaining obligation if it cannot yet be resolved. Read the two compromise briefs and reports, the degree-18 report and the corpus index. Use only this folder in the Git worktree for edits and keep REPORT.md current. Use your own named durable Colab CLI session for every mathematical probe, with logs, PIDs and exit markers. Coordinator handles Lean checking and Git publication. Coordinate before importing large generated tables.

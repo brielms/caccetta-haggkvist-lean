@@ -1,2 +1,0 @@
-n=51 d=17 h=18 t=15 rich=True k=4 columns=10043
-LP status=1 Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)

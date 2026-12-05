@@ -1,6 +1,0 @@
-points=[(13, 16)] forward=[[3, 4], [7, 9]] strict=True columns=4287
-/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
-  warnings.warn(
-solver=CLARABEL status=optimal_inaccurate slack=1.0570748185338727e-06
-integer square factors=365
-exact minimum=9288785096 samples=4287 squares=141 file=/content/tri15-finer-sector.dual.json

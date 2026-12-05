@@ -1,6 +1,0 @@
-k=4 rho=1 method=highs-ipm types=2668 eq=1799 inequalities=1137
-  status=2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
-k=4 rho=2 method=highs-ipm types=3807 eq=2444 inequalities=1453
-  status=2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
-k=4 rho=3 method=highs-ipm types=4122 eq=2603 inequalities=1495
-  status=2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)

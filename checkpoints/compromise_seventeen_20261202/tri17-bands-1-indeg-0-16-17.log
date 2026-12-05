@@ -1,7 +1,0 @@
-{'model': 'fixed-partner', 'n': 51, 'd': 17, 'h': 18, 'rho': 1, 'k': 4, 'shared': 1, 'simple': True, 'layer': 'plain', 'low': 16, 'high': 17, 'ports': []} samples=2668
-/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
-  warnings.warn(
-solver=CLARABEL status=optimal_inaccurate slack=2.547450760124835e-06
-full dual grid=16384 exact minimum=-184000389264875349107849906 scale=100000000000000000000000000000000
-full dual grid=2097152 exact minimum=252177442084886313018677854 scale=100000000000000000000000000000000
-exact certificate samples=2668 squares=551 file=/content/tri17-bands-1-indeg-0-16-17.json

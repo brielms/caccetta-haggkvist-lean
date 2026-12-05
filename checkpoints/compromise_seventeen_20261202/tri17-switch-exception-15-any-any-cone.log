@@ -1,4 +1,0 @@
-n=51 d=17 h=18 r=1 max_count=-1 samples=3031
-solver=CLARABEL status=optimal slack=7.812305362155392e-05
-full dual grid=16384 exact minimum=6067479790235906354385284988 scale=100000000000000000000000000000000
-exact certificate samples=3031 squares=650 file=/content/tri17-switch-exception-15-any-any-cone.json

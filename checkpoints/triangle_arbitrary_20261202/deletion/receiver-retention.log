@@ -1,8 +1,0 @@
-circulant receiver_degree 1 initial 544 direct 96 swap_only 0 fail 448 first_failure_(receiver,paid) ([0, 1, 2], [0, 1])
-circulant receiver_degree 2 initial 7920 direct 1168 swap_only 0 fail 6752 first_failure_(receiver,paid) ([0, 1, 2, 3, 4, 5], [0, 1, 2, 3])
-circulant receiver_degree 3 initial 11248 direct 912 swap_only 0 fail 10336 first_failure_(receiver,paid) ([0, 1, 2, 3, 4, 5, 6, 7, 8], [0, 1, 2, 3, 4, 5])
-four_layers receiver_degree 1 initial 560 direct 480 swap_only 0 fail 80 first_failure_(receiver,paid) ([0, 1, 2], [0, 1])
-four_layers receiver_degree 2 initial 8008 direct 4552 swap_only 0 fail 3456 first_failure_(receiver,paid) ([0, 1, 2, 3, 4, 8], [0, 1, 2, 3])
-four_layers receiver_degree 3 initial 11440 direct 5104 swap_only 0 fail 6336 first_failure_(receiver,paid) ([0, 1, 2, 3, 4, 5, 6, 8, 9], [0, 1, 2, 3, 4, 5])
-EXIT
-0

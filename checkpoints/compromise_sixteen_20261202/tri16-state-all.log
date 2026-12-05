@@ -1,3 +1,0 @@
-n=48 d=16 h=17 sample=953 integer states=14487 moment rows=90 peeling rows=387
-solver=CLARABEL status=optimal slack=6.161330301774444e-10
-integer square factors=228

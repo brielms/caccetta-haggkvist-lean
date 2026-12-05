@@ -1,5 +1,0 @@
-n=48 d=16 h=17 sample=953 integer states=13529 moment rows=90 peeling rows=1
-/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
-  warnings.warn(
-solver=CLARABEL status=optimal_inaccurate slack=3.0916244852781586e-11
-integer square factors=252

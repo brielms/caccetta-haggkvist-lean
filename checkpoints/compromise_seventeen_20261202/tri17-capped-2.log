@@ -1,6 +1,0 @@
-n=51 d=17 h=18 rho=2
-/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
-  warnings.warn(
-solver=CLARABEL status=optimal_inaccurate slack=3.5600869900787737e-06
-full dual grid=16384 exact minimum=144475919878298524795938312 scale=100000000000000000000000000000000
-exact certificate samples=3807 squares=677 file=/content/tri17-capped-2.dual.json

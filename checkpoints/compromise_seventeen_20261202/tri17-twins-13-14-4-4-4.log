@@ -1,3 +1,0 @@
-n=51 d=17 h=18 t=13 rich=True k=4 columns=3324
-LP status=2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
-  exact integer minimum=99239 certificate=/content/tri17-twins-13-14-4-4-4.json

@@ -1,3 +1,0 @@
-rho=None round=0 cuts=199 status=2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
-resumed /content/tri13-plainpooled.json
-exact minimum=9999996479 samples=1429 squares=76 file=/content/tri13-plainpooled.dual.json

@@ -1,9 +1,0 @@
-base=16 minimum=86086656289205312394498965 minimum_slope=-60427700794458129194050542042 exact_degree_interval=16..16 endpoint=24 margin=-477400818715262837988925826049
-search first=16 last=24 ray=False samples=10884
-/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
-  warnings.warn(
-solver=CLARABEL status=user_limit slack=0.0002058447068039742
-full dual grid=16384 exact minimum=-532785534883100411782218452608 scale=100000000000000000000000000000000
-full dual grid=2097152 exact minimum=-532779109513153907786548911790 scale=100000000000000000000000000000000
-full dual grid=134217728 exact minimum=-532779150574961407353149374400 scale=100000000000000000000000000000000
-integer square factors=1216

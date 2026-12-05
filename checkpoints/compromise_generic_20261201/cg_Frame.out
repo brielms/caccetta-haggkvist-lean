@@ -1,4 +1,0 @@
-'CH.CompromiseGeneric.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CH.CompromiseGeneric.capture_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CH.CompromiseGeneric.return_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
-EXIT 0

@@ -1,6 +1,0 @@
-/content/triangle-ext-rank-libs/pandas/core/arrays/masked.py:63: UserWarning: Pandas requires version '1.5.0' or newer of 'bottleneck' (version '1.4.2' currently installed).
-  from pandas.core import (
-{"degree": 1, "order": 5, "cap": 2, "status": "OPTIMAL", "score": 71, "indegrees": [2, 1, 0, 1, 1], "rows": [[1], [4], [0], [0], [3]], "misses": [[1, 1, 1, 1], [2, 2, 2, 1], [3, 1, 1, 1], [4, 1, 1, 1]]}
-{"degree": 2, "order": 8, "cap": 3, "status": "OPTIMAL", "score": 4040, "indegrees": [3, 3, 1, 1, 1, 3, 3, 1], "rows": [[1, 2], [3, 5], [1, 5], [5, 6], [0, 6], [4, 6], [0, 7], [0, 1]], "misses": [[2, 1, 1, 4], [3, 1, 1, 4], [4, 1, 1, 4], [7, 1, 1, 4]]}
-{"degree": 2, "order": 9, "cap": 4, "status": "OPTIMAL", "score": 43989, "indegrees": [4, 1, 1, 1, 1, 1, 1, 4, 4], "rows": [[1, 2], [7, 8], [7, 8], [0, 8], [0, 7], [0, 8], [0, 7], [3, 5], [4, 6]], "misses": [[1, 1, 1, 3], [2, 1, 1, 3], [3, 1, 1, 3], [4, 1, 1, 3], [5, 1, 1, 3], [6, 1, 1, 3]]}
-{"degree": 3, "order": 11, "cap": 4, "status": "FEASIBLE", "score": 147719, "indegrees": [4, 3, 2, 4, 1, 4, 3, 4, 2, 4, 2], "rows": [[1, 2, 3], [5, 6, 8], [1, 3, 5], [1, 5, 8], [0, 7, 9], [4, 6, 9], [7, 9, 10], [0, 2, 3], [5, 6, 9], [0, 7, 10], [0, 3, 7]], "misses": [[2, 1, 1, 7], [4, 2, 2, 7], [6, 1, 1, 5], [8, 1, 1, 7], [10, 1, 1, 7]]}

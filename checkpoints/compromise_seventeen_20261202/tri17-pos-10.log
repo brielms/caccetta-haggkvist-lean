@@ -1,2 +1,0 @@
-rho=10 round=0 cuts=0 status=2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
-exact minimum=9999999735 samples=4154 squares=0 file=/content/tri17-pos-10.dual.json

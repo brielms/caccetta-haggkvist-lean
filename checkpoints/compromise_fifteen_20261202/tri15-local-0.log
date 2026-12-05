@@ -1,5 +1,0 @@
-/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
-  warnings.warn(
-solver=CLARABEL status=optimal_inaccurate slack=3.267315128260468e-11
-integer square factors=282
-n=45 d=15 h=16 rho=0 margin=3.267315128260468e-11

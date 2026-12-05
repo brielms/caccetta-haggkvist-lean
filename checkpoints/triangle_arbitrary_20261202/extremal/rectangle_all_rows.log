@@ -1,7 +1,0 @@
-n=7 d=2 h=2 pop=(0, 0, 2, 0, 1, 0, 1, 1, 0) peel=11 variables=128 status=0 seconds=0.01
-  max equality residual 0
-  SDP status=optimal iterations=75 primal_residual=2.4530125272573825e-09 dual_residual=1.8744805765631076e-09
-n=54 d=18 h=19 pop=(1, 0, 11, 7, 11, 1, 7, 7, 7) peel=11 variables=37612 status=1 seconds=61.42
-  SDP status=optimal iterations=275 primal_residual=6.954393978497977e-09 dual_residual=1.7060771415498422e-06
-n=54 d=18 h=20 pop=(1, 0, 11, 7, 11, 1, 8, 7, 6) peel=11 variables=37612 status=1 seconds=61.31
-  SDP status=optimal iterations=225 primal_residual=7.475375345515405e-08 dual_residual=2.334507560347445e-06

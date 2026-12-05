@@ -1,3 +1,0 @@
-n=51 d=17 h=18 common=14 labels=3 columns=459 eq=490 upper=215
-LP status=2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
-  exact integer minimum=99942 certificate=/content/tri17-pair-14-three.json

@@ -1,6 +1,0 @@
-n=48 d=16 h=17 rho=2
-/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
-  warnings.warn(
-solver=CLARABEL status=optimal_inaccurate slack=4.395223473299199e-05
-integer square factors=1236
-exact minimum=9997749805 samples=3807 squares=105 file=/content/tri16-cone-2.dual.json

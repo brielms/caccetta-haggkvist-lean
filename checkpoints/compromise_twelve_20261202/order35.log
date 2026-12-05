@@ -1,4 +1,0 @@
-n=35 d=12 h=12 neutral=10 returns=None k=4 types=1429 simple=True status=2 seconds_limit=80
-  exact integer minimum=99900 certificate=/content/tri12-duals/n35_d12_h12_rpooled.json
-n=35 d=12 h=13 neutral=9 returns=None k=4 types=1429 simple=True status=2 seconds_limit=80
-  exact integer minimum=99804 certificate=/content/tri12-duals/n35_d12_h13_rpooled.json

@@ -1,7 +1,0 @@
-n=51 d=17 h=18 r=1 max_count=-1 samples=3462
-/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
-  warnings.warn(
-solver=CLARABEL status=optimal_inaccurate slack=3.583361741411204e-07
-full dual grid=16384 exact minimum=-331647140816334191445220224 scale=100000000000000000000000000000000
-full dual grid=2097152 exact minimum=33565294418193507693976180 scale=100000000000000000000000000000000
-exact certificate samples=3462 squares=731 file=/content/tri17-sole-sole-any-any.json

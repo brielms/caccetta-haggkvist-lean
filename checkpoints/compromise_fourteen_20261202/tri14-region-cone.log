@@ -1,3 +1,0 @@
-points=[(13, 14)] forward=[[3, 4], [1, 1]] strict=False columns=4287
-solver=CLARABEL status=optimal slack=2.677798500707419e-12
-integer square factors=84

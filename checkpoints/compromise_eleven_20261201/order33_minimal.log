@@ -1,6 +1,0 @@
-k=4 rho=1 n=32 pooled=False method=highs-ipm types=2668 eq=1799 inequalities=204
-  status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
-k=4 rho=2 n=32 pooled=False method=highs-ipm types=3807 eq=2444 inequalities=354
-  status=2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
-k=4 rho=3 n=32 pooled=False method=highs-ipm types=4122 eq=2603 inequalities=382
-  status=2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)

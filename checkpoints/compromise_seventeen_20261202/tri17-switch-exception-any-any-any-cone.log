@@ -1,5 +1,0 @@
-n=51 d=17 h=18 r=1 max_count=-1 samples=3031
-/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
-  warnings.warn(
-solver=CLARABEL status=optimal_inaccurate slack=0.0
-integer square factors=465

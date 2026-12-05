@@ -1,2 +1,0 @@
-n=48 d=16 h=17 sample=953 integer states=14435 moment rows=90 peeling rows=1495
-round=0 status=1 Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)

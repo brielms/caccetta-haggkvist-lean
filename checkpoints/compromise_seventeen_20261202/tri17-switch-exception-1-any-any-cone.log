@@ -1,7 +1,0 @@
-n=51 d=17 h=18 r=1 max_count=-1 samples=3031
-/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
-  warnings.warn(
-solver=CLARABEL status=optimal_inaccurate slack=6.522110957783815e-06
-full dual grid=16384 exact minimum=-652994479614386674722031380 scale=100000000000000000000000000000000
-full dual grid=2097152 exact minimum=647185212457056556316450436 scale=100000000000000000000000000000000
-exact certificate samples=3031 squares=650 file=/content/tri17-switch-exception-1-any-any-cone.json

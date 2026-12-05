@@ -130,303 +130,1034 @@ ci_report() {
   fi
 }
 
-lake build LeanCH.BR.BRWeightedInverseTransport LeanCH.BR.BRWeightedBallExit LeanCH.BR.BRFiniteWalk LeanCH.BR.BRFiveCutoff OAI.Combinatorics.SecondNeighborhood.Main LeanCH.BR.BRWeightedUnitCoreExtension LeanCH.BR.BRWeightedFoldBoundary LeanCH.BR.BRWeightedCycleStructure LeanCH.BR.BRWeightedExtremalCompetitors LeanCH.BR.BRDeficiencyRigidity LeanCH.BR.BRWeightedOutUniformSaturation LeanCH.BR.BRWeightedRetainedHeadTransfer LeanCH.BR.BRDonorWalks LeanCH.BR.BRRegionCycle LeanCH.BR.BRCirculantReturnCapacity
-# LeanCH modules used by the script-compiled checkpoints.
-# Building them here makes the checkpoint sequence work on a fresh checkout.
+# Build all LeanCH and vendored OAI modules required by the capstone closure.
 lake build \
-  LeanCH.BR.BRHalfBallWindow LeanCH.BR.BRTwoBallEquality \
-  LeanCH.BR.BRWeightedThirdExterior LeanCH.BR.BRWeightedPressureFrontier \
-  LeanCH.BR.Triangle24 LeanCH.BR.BRRichMissGeometry LeanCH.BR.BRTightCycleReversal \
-  LeanCH.BR.BRWeightedStrictAtomFloor LeanCH.BR.BRUnitCoreExtensionGeometry \
-  LeanCH.BR.BRWeightedExtremalExchange LeanCH.BR.BRWeightedNativePressureRepair \
-  LeanCH.BR.BRFiniteSimplexAlternative LeanCH.BR.BRWeightedSplitTransfer \
-  LeanCH.BR.BRq5All LeanCH.BR.BR96 LeanCH.BR.BR37Z LeanCH.BR.BR37 \
-  LeanCH.BR.BRq3FSE4 LeanCH.CompromiseNine LeanCH.CompromiseTenTwoException \
-  LeanCH.BR.BRCompletionConflict LeanCH.BR.BRWeightedExactRepairProfile
-mkdir -p .lake/build/lib/lean/checkpoints/shen_extension/dot_tensor_research
-for module in CommonTensorClosure ThirdStrip PrefixTensor ThirdStripEndpoints DotTwoPassShellTransport_20261117 FourthStrip FourthStripFlat FourthStripTop DotClonePairCompletion_20261118 DotFourthSourceAdapters_20261118 DotFourthPrefixQuadratic_20261118 DotFourthStripClosure_20261118 StripTransfer ContainerTransfer RectangleTransfer LabelledReachTensor CommonSuccessorTensor NearTotalTensor FifthStrip FifthStripEndpoints FifthStripIteration FifthStripCommonSuccessors MixedCloneTensor FifthStripMixedClone VariableCutoff VariablePaidTensor ShellTrafficTensor SixthStripTraffic FirstDeficientTensor CumulativeDeficitTensor SharedHeadTriangle SharedHeadEndpoints MinimalCutReturns RecursiveCutTransitions TerminalTransport CutReturnIncidence SharedHeadFeedback SharedHeadNonedges SharedHeadPairTransfer TransitionGraph InducedPrimeTransition CircularPhaseTransition CenterTableTransition DeleteRepairUnlock dot_tensor_research/DotFullReturnCut_20261118 CenterTablePaidReturn TransversalExchange ParentIntersection RootedKernelTransition SeymourTransition ReachTransition MinimumOrderProfile dot_tensor_research/DotKernelSharedHead_20261118 TightCycleSuccessor TightRowLink TightRowCapstone HalfRowsSink SecondNeighbourTransport UnitRowPacking PuncturedSeymourBank BankReturnRectangles FiveParentDeletion FiveParentPayment FiveParentEndpoint WeightedHost TransitionClosure TransitionClosureStatic RecursiveDeficitLevels RecursivePackingFrontier RecursivePrivateCompletion BlockSlack IrregularBlockPacking HalfRowsThree HalfLawSupply TightProfileGeneral UnitStateBoundary PrivateCompletionOrder dot_tensor_research/DotOriginalStarReturn_20261118 OneHeadHeavyRows OneHeadPivotLoops UnitBatchComponents PivotLoopNativeOrder PivotTriangleContraction TwoReplacementContraction TwoReplacementNearMiss ClosedHeadIntersection RecursiveHeadTransition FourLabelRecursiveHost SponsoredHeadPool FreeSecondHeadGap UnitLoopCapstone DenseArcRectangle DenseArcPayment RecursiveFourReturns ColumnBlockerEscape DistinctUnmatchedRows ColumnRecurrence RadiusColumnRecurrence ThresholdReturn WeightedColumnEscape FourReturnEscape PaidLayerDescent CommonExitReplacement RootFourCyclePacking TwoBankDescent CoverBankRecurrence RemoteBankDeletion SeparatedReturnBank ReturnBankOrder RootFirstArcReturns FirstArcRecurrence DisjointRootFourCycles PuncturedRootReturns BankDescentFrontier ReturnArcRecurrence CutoffDegreeRank ShortestCyclePacking ShortestCycleClasses ShortestCyclePeeling ShortestCycleDescent RootedCycleLayers CoreExchange CycleClassFrontier ClassParentBanks SaturatedCycleClasses ShortestCycleWeights WeightedOneVertexSplit WeightedSplitInduction TrianglePunctureClass TriangleMinimumPuncture MinimumPunctureIncidence PunctureDualExtension PunctureCycleLoop PunctureFrontier CycleSquareTensor CycleSquareBalance SquareFiberPressure MarkedSquareFrontier AnchoredShiftFlow ShortestCycleFiberModule AnchoredExteriorColumn MinimumRootColumn AllCutoffPacketEscape RootedSplice PunctureBypass PunctureWeightCoverage PuncturedDistance PunctureReceiverFrontier MandatoryTwoStep ComparableColumnCut LightColumnPacking TwoSidedPuncture LayeredPathCertificate ShortestReturnCertificate EqualColumnRepair JointBlockerCycle MultiPivotRepair MandatoryExcursion BlockerHeadRouting ConsecutiveBlockerPool RoutedPoolEscape MinimumPairEscape PairEscapeTransition PairWithdrawal ClassPunctureRecurrence MarkedCyclePeeling FirstPacketBarrier CriticalCycleFamily PrivateArcEndpoints TwoCycleTransfer JointCycleFamilyBarrier PaidCycleFamilyOrbit TransferHeadChoices CyclePhaseFork ProtectedHeadPayment CycleWithdrawal NativePaidHeadFork GlobalFamilyDual RecipientBalance CycleFanDistance CycleSlotOrbit EqualizerTransfer PairedFamilyLoop FullCycleTransfer FullFamilySchedule RecurrentRecipient ShortSplitExterior PairingPressure OpposedPairPrices ChargedLabelOrbit PunctureLawMixture PunctureParentFlow PunctureDiscrepancy DisjointCutCapacity OpposedExteriorCapacity PunctureFlowCapstone CanonicalCycleLaw ResidualRepairOrbit ClosedArcDrift PaidArcTrajectory TwoCutReplacement TwoCutParentBanks TwoCutVariation RawTransferBill ChargedRepairFiber RawRepairAlternative CoupledArcTrajectory FlatChildClosure FlatChildExchange FlatExchangeCycle FlatExchangeIntervals FlatExchangeChain FlatExchangeOverlap FlatExchangeTriangle FlatOrbitSaturation FlatPairedExcursion FlatReturnLayers FlatMinimumExterior FlatBankRectangle FlatTightTraffic FlatTransientReturn FlatOverlapDescent FlatCycleFamilyCompletion FlatPairCover CycleCoverWeights UniversalSlackPair SlackPairOrbit SlackBoundaryBanks StoppedParentHall FiniteHorizonHall CyclePortMatching CyclePortCollision CyclePortNative NativeSharedSegment PinnedReturn CoupledSegmentPorts SharedArcExpansion SharedArcGrid NativeCycleConnectivity SharedArcBarrier SharedArcInduction SharedArcBudget SharedArcAffordablePaths SharedArcMinimalPacket SharedArcPacketPrices SharedArcPacketReturns SharedArcPacketDescent SharedArcTailExchange SharedArcComponentExchange SharedArcFlatResponse SharedArcFlatCut SharedArcFlatChain SharedArcCover SharedArcFlatArithmetic InverseOffDiagonal InversePacketDeletion SharedArcStrictParent PacketDeletionProfile SharedArcReachMargin SharedArcSingleCorridor PacketCompression SharedArcCompression PacketReturnMass OneExchange SharedArcExchangeReturn PacketLoopElimination PacketLoopTest SharedArcLoopTest SharedArcLoopClosure SharedArcPivot SharedArcPivotPaths SharedArcPunctureExpansion SharedArcIntervalPuncture SharedArcProductReach SharedArcPivotLoopSums SharedArcPivotChoice SharedArcPivotDetour SharedArcPivotSpread StrictSubgraphInverse SharedArcFlatBudget SharedArcPivotGate SharedArcPivotFold SharedArcCleanRecurrence StrictReturnLayers PairedReturnCuts ForwardShortcutLayers ForwardMerge RankedMerge TwoReceiverIntersection SharedArcFlatTransport IntervalArcRecurrence TriangleIntervalResponse SingleArcReturnProfile SingleArcNeighbourWitness SingleArcAlternative PuncturedSquareRoles MinimumOrbitEscape TriangleReachableRoles MarkedRolePayment; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-exchange_dir=checkpoints/puncture_law_20261119
-mkdir -p ".lake/build/lib/lean/$exchange_dir"
-compile "$exchange_dir/FlatExchange.lean"
-compile "checkpoints/shen_extension/SingleArcDoubleExchange.lean"
-for module in PunctureLaw DeckFactorization HeirExit HeirRound HeirLaw RehomeExits ClosedSetExit; do
-  compile "$exchange_dir/$module.lean"
-done
-for module in SingleArcModuleBoundary SingleArcSwitchSign SingleArcPunctureSign SingleArcLocalSignExample SharedArcPivotMerge StrictFlatSubsetMerge StrictMergeSignControl SingleArcTensorMerge FlatPeelReach ReachInversePrices PunctureWalkCertificate OneStepColumnMerge EndpointLayerWitness ReturnRowPrices EndpointLayerControl SingleArcResidualSource SingleArcHeirMidpoint SingleArcMidpointSign SingleArcCycleParents SingleArcCycleControl SingleArcCyclePrices SingleArcCyclePivot SingleArcCycleHead SingleArcCycleBalance BalancedSecondNeighborhood SingletonSecondNeighbors SingleArcCycleSlope SingleArcCycleSparse CycleHitMass SingleArcCommonTilt SingleArcCommonParent CommonParentRepair CornerResidualJoint CornerHeadRecurrence CornerBlockPayment CornerBlockExchange CornerBlockSubstitution CornerBlockInterval CornerBlockRegular CornerBlockTower CornerTowerPayment; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-for module in PairedArcAudit CommonParentHeadRepair CommonParentReplay CommonParentEndpointPath CommonParentEndpointReplay EndpointPrivateRows; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-pair_dir=checkpoints/pair_tilt_20261119
-mkdir -p ".lake/build/lib/lean/$pair_dir"
-for module in PairTilt DeadExitInterval TwoExitBlockers; do
-  compile "$pair_dir/$module.lean"
-done
-for module in PortParentInvariant LabelledLeakageCapacity LabelledLeakageControl SoleExitWeightGap TwoExitOverlapCap TwoHeadRepairLanes TwoHeadRepairReplay TwoHeadRepairReroot OneParentReroot RerootTerminalRows TwoHeadForcedMiss ParentReturnDeposit TwoParentWithdrawalDual TwoParentReturnPivot TwoParentOpposedBanks TwoParentOldWeight TwoParentReturnCapacity SparseParentDual NativeReturnAccounts TwoParentReverseCharge ReturnSponsorMass MissedFreshCut LateTargetReach ReturnTargetReach ReturnTargetCycles CrossValueOmissions ReturnCycleOmissions ReturnSuffixCover OmittedCycleProgress RestorationAtGate SharedExitReturn MenuEscapeGrowth LastArcGatePayment LastArcPriceTransport LastArcCompetitor LastArcDistanceConflict LastArcSeparatorSink LastArcMergePayment LastArcReturnMenu LastArcHeadDeposit LastArcMenuPayment CycleSpread EndpointBills ThirdPrice DepositTrace AttachmentLaws BoundaryReceiverWitness ReceiverMixture ReceiverRetry ReceiverRetryMerge ReceiverTwoLoss ReceiverBank CorridorOriginalBills ReceiverBankPrice ReceiverSharedBank IndependentReturnGeometry ReturnIncidenceAntichain; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-mkdir -p .lake/build/lib/lean/checkpoints/graph_classes_20261130
-compile "checkpoints/graph_classes_20261130/NoOutFork.lean"
-compile "checkpoints/graph_classes_20261130/DominanceCycle.lean"
-compile "checkpoints/graph_classes_20261130/CommonExitMargin.lean"
-compile "checkpoints/graph_classes_20261130/OutForkDefect.lean"
-compile "checkpoints/graph_classes_20261130/TerminalClusterDefect.lean"
-compile "checkpoints/graph_classes_20261130/RecursiveClusterTower.lean"
-compile "checkpoints/graph_classes_20261130/ClusterNonModularity.lean"
-compile "checkpoints/fisher_ssnc/GrowthRecurrence.lean"
-compile "checkpoints/fisher_ssnc/GrowthCoefficient.lean"
-compile "checkpoints/fisher_ssnc/Fisher.lean"
-for module in CHRootExclusionsCore CHRuleCatalogCore CHExitSuppliers CHContextCatalog; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-compile "$pair_dir/SwappedParentRoom.lean"
-for module in EvenCutoffDescent OneLossCutoffDescent LastArcParameterControls CutoffCapstoneEntry TwoHeadAncestorReplay FeederPrivateHeadDescent FeederPrivateHeadRepair FeederProtectedReceiver FeederDegreeSignature FeederComparisonClosure FeederCyclePeriod FeederReceiverMultiplicity FeederCycleSpill FeederJoinedComparisons FeederNativeDirections FeederRetainedIncidence FeederStrictReplay; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-# Fixed-degree endpoint files, in dependency order.
-lake build LeanCH.BR.BRHighPairGrowth LeanCH.BR.BRHighTwoPredecessor LeanCH.BR.BRNearBoundaryRows LeanCH.BR.BRsubTripleLayers LeanCH.BR.BR96 LeanCH.BR.BR45KillC LeanCH.BR.BRAcyclicPair
-degree_dir=checkpoints/shen_extension/dot_tensor_research
-degree_modules=(
-  DotDegreeSevenQ8_20261121
-  DotDegreeSevenQ7Mixed_20261121
-  DotDegreeSevenQ7EndpointProfile_20261121
-  DotDegreeSevenQ7EndpointProfileUnique_20261121
-  DotDegreeSevenQ7PrefixTwinBudget_20261121
-  DotDegreeSevenQ7RecipientPacking_20261121
-  DotDegreeSevenQ6Growth_20261121
-  DotDegreeSevenLowCutoffs_20261121
-  DotDegreeSevenQ5Order33_20261121
-  DotTightParentCarrier_20261118
-  DotDegreeSeven_20261121
-  DotDegreeSevenFourEndpoints_20261121
-  DotDegreeSevenQ4LocalGuarded_20261121
-  DotDegreeSevenQ5Prefix_20261121
-  DotDegreeSevenQ5BankGeometry_20261121
-  DotDegreeSevenQ5SpillGeometry_20261121
-  DotDegreeSevenQ5Charges_20261121
-  DotDegreeSevenQ5SameBank_20261121
-  DotDegreeSevenQ5EscortMultiplicity_20261121
-  DotDegreeSevenQ4Multiplicity_20261121
-  DotDegreeSevenQ5EscortFrames_20261121
-  DotDegreeSevenQ4GuardPayment_20261121
-  DotDegreeSevenQ4LocalTransport_20261121
-  DotDegreeSevenQ6Order41Profile_20261121
-  DotDegreeSevenQ6Order42Budget_20261121
-  DotDegreeSevenQ4Order28Budget_20261121
-  DotDegreeSevenQ4SameBank_20261121
-  DotDegreeSevenQ4Order28Assembly_20261121
-  DotDegreeSevenQ4EndpointVerified_20261121
-  DotDegreeSevenThreeEndpoints_20261121
-  DotDegreeSevenQ6SpillBanks_20261121
-  DotDegreeSevenQ6EndpointConstructors_20261121
-  DotDegreeSevenQ6EndpointAssembly_20261121
-  DotDegreeSevenQ6EndpointCyclic_20261121
-  DotDegreeSevenQ6EndpointAcyclic_20261121
-  DotDegreeSevenQ6EndpointNative_20261121
-  DotDegreeSevenQ6EndpointFinal_20261121
-  DotDegreeSevenTwoEndpoints_20261121
-  DotDegreeSevenQ7PackedEndpoint_20261121
-  DotDegreeSevenQ5BankPacking_20261121
-  DotDegreeSevenQ5Order34_20261121
-  DotDegreeSevenQ5EscortBudget_20261121
-  DotDegreeSevenQ5EscortMultiplicityFull_20261121
-  DotDegreeSevenQ5EndpointAssemblyFrames_20261121
-  DotDegreeSevenQ5EndpointAssembly_20261121
-  DotDegreeSevenQ5BankPropagation_20261121
-  DotDegreeSevenQ5EndpointSeam_20261121
-  DotDegreeSevenQ5ExactSupport_20261121
-  DotDegreeSevenQ5ExactCarriers_20261121
-  DotDegreeSevenQ5ExactReturnBank_20261121
-  DotDegreeSevenQ5ExactLayers_20261121
-  DotDegreeSevenQ5ExactSeven_20261121
-  DotDegreeSevenQ5ExactGoodSpill_20261121
-  DotDegreeSevenQ5ExactGoodReturn_20261121
-  DotDegreeSevenQ5ExactSixShape_20261121
-  DotDegreeSevenQ5EndpointAssemblyAcyclic_20261121
-  DotDegreeSevenQ5EndpointAssemblyNoSink_20261121
-  DotDegreeSevenQ5ExactEndpoint_20261121
-  DotDegreeSevenQ5EndpointAssemblyFinal_20261121
-  DegreeSevenVerified_20261121
-  DotDegreeSixQ4EscortTransfer_20261121
-  DotDegreeSixQ5Local_20261121
-  DotDegreeSixQ5Floors_20261121
-  DotDegreeSixQ5Bank_20261121
-  DotDegreeSixQ5Budget_20261121
-  DotDegreeSixCapstone_20261121
-  DotDegreeSixVerified_20261121
-  SingleOmissionPacking
-  DiagonalEight
-)
-for module in "${degree_modules[@]}"; do
-  compile "$degree_dir/$module.lean"
-done
-compile "checkpoints/shen_extension/SevenDegreeCapstoneEntry.lean"
-compile "checkpoints/shen_extension/TightBankDegreeTransfer.lean"
-compile "checkpoints/shen_extension/VerifiedDegreeFrontier.lean"
-prefix_modules=(
-  DotDegreeEightFrontier_20261121
-  DotDegreeSevenQ7EndpointProfileTraits_20261121
-  DotDegreeSevenQ7EndpointProfileBasins_20261121
-  DotDegreeSevenQ7EndpointProfileBudget_20261121
-  DotDegreeSevenQ7EndpointProfileOmissions_20261121
-  DotDegreeSevenQ7EndpointProfileActive_20261121
-  DotDegreeSevenQ7EndpointProfileClose_20261121
-  DotDegreeSevenQ7GrowthProof_20261121
-  DotDegreeSevenQ7GrowthProofSingleton_20261121
-  DotDegreeSevenQ7EndpointProfileCapstone_20261121
-  DotDegreeEightPairCover_20261121
-  DotDegreeEightMoments_20261121
-  DotDegreeEightGram_20261121
-  DotDegreeEightOrder51_20261121
-  DotDegreeEightNarrowed_20261121
-)
-for module in "${prefix_modules[@]}"; do
-  compile "$degree_dir/$module.lean"
-done
-compile "checkpoints/shen_extension/PrefixOrderFrontier.lean"
-compile "$degree_dir/PhysicalBankRouting.lean"
-compile "checkpoints/shen_extension/CHLinearClosure.lean"
-for module in CycleExteriorPacking ParentCutPacking PrefixDegreeGrowth RecursivePackingRules CHForwardCatalog; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-compile "$degree_dir/DegreeEightParentCuts.lean"
-compile "checkpoints/shen_extension/ParentCutFrontier.lean"
-compile "checkpoints/shen_extension/PackingForwardRules.lean"
-compile "$degree_dir/DegreeEightPaperInterface.lean"
-lake build LeanCH.BR.CH.Side.ScFinsetEnumeration
-for module in OneSpareGrowth OneSpareTurns OneSpareBankPacking SharedSuccessorEquality PrivateHeadClone OneSpareTightRow OneSpareBoundary OneSpareForwardRules OneSpareBoundaryForward LocalBallTransfer GuardedLayerGrowth GuardedMixedOrder LightRowRadius SharedLayerBarrier BankReachTransfer SharedBankLedger ChildAncestorPairs GuardedFamilyRules GuardedDegreeFrontier CHFamilyDeclarations CHFamilyWorklist FamilyLoopLedger MixedFragmentEscape HeadSlotRules PeriodicDebit RootFamilyEntry FreshMenuExitRules RankedExteriorParents RankedCommonBank RankedHeadChoices RankedArcMenus RankedUnitWindow RankedMenuThreshold RankedNativeContraction RankedContractionEntry RankedUnitDescent RemoteHeadRectangle RankedLiveSources RankedContractionReplayTest MarkedRepairReplayTest WakeAfterPremiseTest; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-for module in RemoteParentPacking FundedCascade NativeCascade BypassRepair BypassDegreeDescent BypassBankReplay BypassCloneCover BypassTwoStepRow JointShortcut JointShortcutReplay SharedParentFirstHops BackwardBallBank LoneRow LoneRowCatalog WeightedJoint InsertionTests WeightedJointCatalog InsertionTestCatalog RetainedMixedCapacity RetainedRadiusLayers MinimalPowerDescent MinimumDegreeFrontier TopOvershootProfiles BoundaryHub NativeDistance AnchoredDebt ShortfallBridge RootRegularBridge ShortfallBankReplay ReachLedger ReachLedgerCatalog StrictCount ParentBankPeel SignatureRestoration BankExitRanks ReachDescentCatalog RegularFirstLayer MixedRadiusCompletion SharedHeadSuppliers StrictPairBanks FifthStripLedger ReachCompletionCatalog ReverseReachPayment ReachSlotMatching PricedReachAssignments ParentReachCapacity ReservedReachDebt OldCorridorCapacity GuardedProfileBudget InheritedProfileWindow RetainedLayerCapacity RetainedLayerOrders ConsecutiveShellBanks FullRowEscape ShellBankOrders EqualShellEscape SecondShellClasses CycleRowMultiplicity ShellCycleSupply EqualShellRows ShortCycleBalance ShellProfileCapacity BalancedShellOrder SinkReturnAncestors SinkLayerWindow SinkTransit EqualLayerTransit RootLayerTransit FullRowsOnShortestCycle CyclePrefixGrowth OneOmissionSinkBank OneOmissionTransit OneOmissionExpansion RetainedShellScores WidePrefixCapacity WideShellOrder ExpandedBankRows MixedBankSupply MixedShellUniform ClosedHeadBank ReturnBankEscape SinkBankReturn UniformSinkExclusion ThinRowTurn CommonBankPath UniformShellTurn UniformProfileCapacity SymmetricUniformProfile PhysicalCycleStock PhysicalCycleStockShells PhysicalCycleStockOrigins PhysicalCycleStockReplay PhysicalCycleStockDag PhysicalCycleStockFullLayers PhysicalCycleStockOverlap PhysicalCycleStockClassLedger PhysicalCycleStockMiddle PhysicalCycleStockPrimary PhysicalCycleStockChain PhysicalCycleStockAnchors PhysicalCycleStockWitnessReplay SecondaryCycleCohort MixedBankPayments CycleLayerTransport MixedBankScore MixedBankProfile WideBankEscape EqualMixedShells TallBankTransfer TallBankTransferBudget TallBankTransferReplay TallBankTransferFibre TallBankTransferStrong TallBankTransferWitness TallBankTransferStrongReplay TallBankTransferWitnessReplay RecipientUnionAudit RecipientUnionReplay SparseCycleReturns OneSpareCycleBudget OneSpareShellEscape ExtremalSinkReturn SingleOmissionOrigin SingleOmissionPartition BoundaryOneOmission BoundaryPrefixRank MixedRadiusPrefix OddBoundaryLayers OddShellOrder DiagonalShellTransfer TerminalLayerReturns ShellTransferCatalog ShellBankFrontier CyclicFirstLayer ProfileSinkReturns UniqueSinkReturnCapacity SinkDepthCover LowShellCycleSelection LowShellWholeCycle LowShellRecovery CycleClaimLedger AcyclicClaimPayment SharedCycleContacts UnpaidCycleClaims MarkedCycleDeficit WeakBankCompression CycleDeficitReplay CommonBankCapacity ExclusiveRouteCapacity RoutedCycleLedger GlobalCycleDeficit WidePrimaryReceipt CyclePaymentSchedule ReturningSinkBudget WideShortCycleExit WideMiddleBank WidePrimaryPayment NarrowPrimaryFrontier FullPrimaryPayment FullPrimaryComplete MeasuredCycleBudget ProperPrimaryFrontier ShortShellPayer CompleteBankScore SecondShellTransfer ShortShellSwitchReplay SwitchFamilyEntry ResidualShellDebt SwitchBooking SecondaryBookingBill SecondaryBookingPayment RoutedAccountBalance BookedSecondaryRoute BookedPrimaryArrivals SparseBankGate MixedPayerMark MixedPayerEntry CohortBalance MixedContactBill ContactBallShrink SharedExceptionGuard MixedOmissionPayment OmissionFamilyEntry MixedClaimTransfer MixedResidualDebt RecoverRoutedStock RecoveredCyclePayment TransferFamilyEntry PartialRouteSupply SimultaneousShellPayments RemainingPayerEntry FirstCyclePrefixPrice ShortFirstStock ShortFirstRecovery ExceptionalFirstBill BookedShortPrice ShortFirstFrontier TwoLayerParentCapacity ShortLargeSecondEscape MarkedMiddlePrice PureMiddleFrontier PureMiddleEntry FedMiddleTiers UniqueMiddleClaim MiddleReturnBudgets SameExteriorMiddle SameExteriorPayment CompleteWidthFrontier CompleteAccount CompleteAccountEntry ArrivalParentReserve CompleteArrivalBill PayIncomingAccounts DirectAccountEntry SecondHeadReturnGate ExteriorSinkContacts ExteriorSinkClaims ExteriorSinkPayment CyclicExteriorEntry PrefixReturnSize StrongDirectBudget OneExtraSecondShell PrimaryShellEntry SharedShellSuccessor PrimaryContactBudget FullSuccessorContact PrimaryContactClosure PrimaryContactSearch ProjectedQuotaTransfer SymbolicQuotaSweep QuotaProjectionReplay QuotaBankPromotion MixedDeletionCover QuotaLibraryPromotion FragmentScoreEquality PuncturedFragmentBudget FlatFragmentReplay FragmentHeadTransfer InheritedHeadBudget UniformFragmentFamily UniformPowerReplay PowerReceiverBudget LastShellRetention RenewedFragmentBudget RenewedShellExit FragmentTransitionCatalog OpposedPowerRows NativePowerBank NativeBankDescent ErasedPowerWitness LoneReturnedHeadReplay ShellDeficitTransfer FlatDeletionBank ShortRowHeadExit ErasedQuotaFrontier FlatTurnMatrix CompromiseQuotaTransfer CompromiseQuotaReplay AvoidedHeadQuota BoundaryRectangleReplay RectangleShellFloor BoundaryQuotaLift RectangleMissingHeads MarkedRectangleRows LabelledCompromiseRecipe CompromiseReceiverReplay PhysicalReceiverRows ReceiverColumnBudget ReceiverFullHead ReceiverSourceFrontier BoundaryShortRowReturn ReceiverReturnFork ReceiverBankReplay ReceiverReadyReplay ReceiverReturnCapacity ReceiverTightReturns ReceiverTurnCounts RetainedShortfall BoundaryDebtColumns ReceiverParentDebt ReceiverLastArcCut ReceiverShortcutPrice ReceiverCommonRepair ReceiverFullBankCover ReceiverCoveredColumns ReceiverCoverCatalog ReceiverMenuRepair ReceiverOneCover ReceiverOneCoverReplay CoverageContradictions ReceiverProtectedMenu BoundaryTightParentReach BoundaryParentQuota ReceiverRemoteBalance ReceiverPrivateReturn ReceiverPrivateReturnReplay ReceiverPrivatePacking ReceiverAlignedReplay ReceiverNeutralQuota ReceiverPrivateExits ReceiverMarkedRoot ShellExcessFork RootLowerQuotas RootLowerQuotasTest ReceiverMarkedRootTest BankAverage WideCutoffOrder FloorInduction; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
+  LeanCH.BR.BRCirculantReturnCapacity LeanCH.BR.BRCompletionConflict LeanCH.BR.BRFiniteSimplexAlternative LeanCH.BR.BRRegionCycle \
+  LeanCH.BR.BRRichMissGeometry LeanCH.BR.BRTightCycleReversal LeanCH.BR.BRUnitCoreExtensionGeometry LeanCH.BR.BRWeightedBallExit \
+  LeanCH.BR.BRWeightedFoldBoundary LeanCH.BR.BRWeightedUnitCoreExtension LeanCH.BR.BRq3FSE4 LeanCH.BR.Triangle24 \
+  LeanCH.CompromiseNine LeanCH.CompromiseTenSubsetCount OAI.Combinatorics.SecondNeighborhood.Main
 
-# Layer-shape laws for balls after the root, free in r and q.
-for module in SinkDepthReturn WideLayerReturn LayerExcess TightLayerShapes TightWideBanks TightWideCases; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-compile "checkpoints/shen_extension/BankGain.lean"
-compile "checkpoints/shen_extension/TopOrder.lean"
-
-for module in SharedBankOrderTransfer DistinctReceiverBudget RecursivePrefixBudget SingleExitProfile RenewedPrefixWitness WideQuotaWindow Wide2Cycle Wide2Ring Wide2Acyclic TightPeel ShapeClimbRoot ShapeClimbDead ShapeClimb WindowSchedule WindowBreakpoint CumulativeDeficitSharp SixthStripSharp ExcessStepFront ExcessStepPeel FrontLayers ExcessDrop ShapeClimbDead2 ReachCapacity ShapeClimbDead3 ShapeClimbAt ShapeClimbAt3 FourthStripTopAll FifthStripAllCore FifthStripAllTop FifthStripAllDense FifthStripAllCell FifthStripAllCellsA FifthStripAllCellsB FifthStripAllCellsC FifthStripAllCellsD FifthStripAllCellsE FifthStripAllCellsF FifthStripAllCellsG FifthStripAllCellsH FifthStripAll FifthStripAllParity RigidHost RigidNext RigidSecondCap FlatPersist RigidFalse FifthStripAllEven TightPair DipCost RigidDip ShapeClimbFast TightWindow ShapeClimbTight ShapeClimbMono LoopCollar HostTwo CollarLedger CollarBound ShapeClimbFat ShapeClimbX FlatAtCutoff TubeAtCutoff FlatRule BankCount ShapeClimbAvoid CollarTwo TightBound TightRule CollarRowDips CollarRowDips2 CollarRowDips3 CollarRule ThinSuppliers FatShort ThinBound ThinRule NineFive LawA ThirtySix ThirtySixClose EqualLayers FourR TopRow TopRowFat TopRowFloors6 Profile54 FragmentBudget OneHead Supplier54 Supplier54Close Close54 SupplierFat54 SupplierRow AncestorRow RowBanks Close54Final FullRow BankPrice Floors7Row Close62 Profiles72 Profiles72II Close72 Close72Final BankPriceRow Close63Laws Close63 TightFloors TightRule2 DegreeNineReach CoverageRules PublicResults PrefixPromotion; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-# Two Seymour vertices in every sinkless oriented graph, the flat bank, and
-# the two-deficit results built on them.
-for module in FlatSeymourVertex TwoSeymourDeficit TwoSeymourEndgame TwoSeymourVertices FlatTwoWitnesses TiedDual TwoDeficitBasics TwoDeficits LoneSelection TwoMarks; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-for module in JointPairCounting JointBankGeometry JointBankConstruction JointBankChoice \
-    JointBankPrivateHeads JointBankParentChoice JointBankBinaryReturn JointBankOrderReplay PairPowerOrder PairPowerDomination PairPowerTransfer PairPowerDeletion PairPowerReservoir PairPowerGrowth PairPowerBank \
-    JointBankPairLoad PairCoverMixing BankAncestorCover CutDeficit PairBankSpare; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-for module in JointBankFreshDiamond JointBankFreshRepair JointBankFreeTargets JointBankLockedPair JointBankTargetablePair; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-for module in TripleBankFreeRepair OneArcReturnBudget ReturnSignature CriticalReturnPool PairReturnOverlap TripleBankSelection \
-    TripleBankMenu GlobalTripleChoice TripleMomentArithmetic TripleBankCuts; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-for module in LoneRowBudget SharedRepairHead RotatedBank ThreeTightParents \
-    TightParentNeutral ThreeParentOverlap RotatedNeutral ThreeParentFreePromotion; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-for module in TripleMomentCount TripleColumnTangent SelectedMenuGrowth SelectedMenuMoment; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-for module in CloneTargetPayment FiveCommonHeads BankFiveCommonHeads FiveReturnIncidence; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-for module in VacantTargetPayment ThreeParentVacantPayment VacantPoolBudget \
-    RotatedPaymentCore RotatedPairPayment BankRotatedPayment; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-for module in ExactFiveInternalHead ExactFiveTriple UnitBankHall; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-for module in BankKernelSAT CleanSwapKernel CleanSwapTransport CleanBankTransition SelectedCleanBank; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-for module in TwoPathReturnBudget FourCycleMarkedReturns FourCycleReturnSlack BankWalkReturnBudget WitnessTargetChoice ReverseTargetBudget ReverseDonors TwoRowSharedBlockers MaximalBankTwoRows RotatedLockedRows RotatedThreeRows FourLayerReversal LabelledTrianglePatch FourLayerSharedSource FourTargetPayment FourTargetChoice TwoSinkPayer; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-compile "checkpoints/shen_extension/BankRefinementReplay.lean"
-compile "checkpoints/shen_extension/BankRefinementReplayTest.lean"
-
-for module in CommonHeadLastCut CommonHeadTwoLayerCut CommonHeadCutCore CommonHeadCutDepth CommonHeadCutReplay CommonHeadCutReplayTest; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-for module in CyclicLayerCount CyclicLayerReplay CyclicLayerReplayTest; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-for module in CommonCoreCompression CommonCoreGrowth CommonCoreReplay CommonCoreReplayTest; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-compile "checkpoints/shen_extension/ReplacementRowTypes.lean"
-compile "checkpoints/shen_extension/NearRowTriangleCount.lean"
-
-compile "checkpoints/shen_extension/LayerWindowReach.lean"
-compile "checkpoints/shen_extension/LayerWindowReturn.lean"
-compile "checkpoints/shen_extension/LayerWindowPayment.lean"
-compile "checkpoints/shen_extension/LayerNativePrefix.lean"
-compile "checkpoints/shen_extension/LayerQuotaPrefix.lean"
-compile "checkpoints/shen_extension/R10WideTail.lean"
-compile "checkpoints/shen_extension/LayerTwoSourcePayment.lean"
-compile "checkpoints/shen_extension/LayerClosedTop.lean"
-compile "checkpoints/shen_extension/LayerTwoEnded.lean"
-compile "checkpoints/shen_extension/LayerThirdPayment.lean"
-compile "checkpoints/shen_extension/LayerThirdCircle.lean"
-compile "checkpoints/shen_extension/R10FlatClean.lean"
-compile "checkpoints/shen_extension/LayerInitialPayment.lean"
-compile "checkpoints/shen_extension/LayerBoundaryDistance.lean"
-compile "checkpoints/shen_extension/LayerPrefixDegreeSum.lean"
-compile "checkpoints/shen_extension/R10FlatDiagonal.lean"
-compile "checkpoints/shen_extension/LayerDiagonalPayment.lean"
-compile "checkpoints/shen_extension/LayerFourthFloor.lean"
-compile "checkpoints/shen_extension/LayerWindowManyTails.lean"
-compile "checkpoints/shen_extension/LayerUnitWidePayment.lean"
-compile "checkpoints/shen_extension/DelayedDip.lean"
-compile "checkpoints/shen_extension/R10FifthPatterns.lean"
-compile "checkpoints/shen_extension/LayerFifthFloor.lean"
-compile "checkpoints/shen_extension/LayerPaymentAssembly.lean"
-
-# Cubic pair-count region: CH at degree r when r <= q and 1024 r^2 < q^3.
-lake build LeanCH.BR.BRWeightedRealDual LeanCH.BR.BRWeightedSmallRow LeanCH.BR.BRWeightedOutUniformContraction \
-  LeanCH.BR.BR45Base LeanCH.BR.BR76Residual LeanCH.BR.BRBoundaryDeficiency \
-  LeanCH.BR.BRDeficiencyCompletion LeanCH.BR.BRDeficiencyEmbedding LeanCH.BR.BRHalfBallWindowCap \
-  LeanCH.BR.BRq2Ball LeanCH.BR.BRq3BallAll LeanCH.BR.BRq4All LeanCH.BR.BRq5All
-compile "checkpoints/shen_extension/ShapeClimbDead4.lean"
-compile "checkpoints/graph_classes_20261130/FlatDefectCollapse.lean"
-compile "checkpoints/graph_classes_20261130/EntryAndSlackDefect.lean"
-compile "checkpoints/graph_classes_20261130/CleanParentIdentities.lean"
-
-# Layer-profile laws for near-flat BFS profiles and the climb registry built on them,
-# in import order, then the public statement.
-ext_files=(
+# Compile every checkpoint module in the capstone + regression closure in topological order.
+capstone_files=(
+  checkpoints/shen_extension/OneExchange.lean
+  checkpoints/shen_extension/PacketCompression.lean
+  checkpoints/shen_extension/PacketReturnMass.lean
+  checkpoints/shen_extension/InducedPrimeTransition.lean
+  checkpoints/shen_extension/CircularPhaseTransition.lean
+  checkpoints/shen_extension/CenterTableTransition.lean
+  checkpoints/shen_extension/DeleteRepairUnlock.lean
+  checkpoints/shen_extension/dot_tensor_research/DotFullReturnCut_20261118.lean
+  checkpoints/shen_extension/CenterTablePaidReturn.lean
+  checkpoints/shen_extension/TransversalExchange.lean
+  checkpoints/shen_extension/ParentIntersection.lean
+  checkpoints/shen_extension/ColumnBlockerEscape.lean
+  checkpoints/shen_extension/DistinctUnmatchedRows.lean
+  checkpoints/shen_extension/TransitionClosure.lean
+  checkpoints/shen_extension/WeightedHost.lean
+  checkpoints/shen_extension/RecursiveDeficitLevels.lean
+  checkpoints/shen_extension/dot_tensor_research/DotOriginalStarReturn_20261118.lean
+  checkpoints/shen_extension/PivotTriangleContraction.lean
+  checkpoints/shen_extension/TwoReplacementContraction.lean
+  checkpoints/shen_extension/ClosedHeadIntersection.lean
+  checkpoints/shen_extension/RecursiveHeadTransition.lean
+  checkpoints/shen_extension/DenseArcRectangle.lean
+  checkpoints/shen_extension/TwoReplacementNearMiss.lean
+  checkpoints/shen_extension/FourLabelRecursiveHost.lean
+  checkpoints/shen_extension/SponsoredHeadPool.lean
+  checkpoints/shen_extension/FreeSecondHeadGap.lean
+  checkpoints/shen_extension/CommonTensorClosure.lean
+  checkpoints/shen_extension/PrefixTensor.lean
+  checkpoints/shen_extension/ThirdStrip.lean
+  checkpoints/shen_extension/ThirdStripEndpoints.lean
+  checkpoints/shen_extension/DotTwoPassShellTransport_20261117.lean
+  checkpoints/shen_extension/ContainerTransfer.lean
+  checkpoints/shen_extension/FourthStrip.lean
+  checkpoints/shen_extension/RectangleTransfer.lean
+  checkpoints/shen_extension/MinimumOrderProfile.lean
+  checkpoints/shen_extension/TransitionClosureStatic.lean
+  checkpoints/shen_extension/RecursivePackingFrontier.lean
+  checkpoints/shen_extension/RecursivePrivateCompletion.lean
+  checkpoints/shen_extension/OneHeadHeavyRows.lean
+  checkpoints/shen_extension/TightRowLink.lean
+  checkpoints/shen_extension/TightRowCapstone.lean
+  checkpoints/shen_extension/HalfRowsSink.lean
+  checkpoints/shen_extension/HalfRowsThree.lean
+  checkpoints/shen_extension/HalfLawSupply.lean
+  checkpoints/shen_extension/SeymourTransition.lean
+  checkpoints/shen_extension/PuncturedSeymourBank.lean
+  checkpoints/shen_extension/BankReturnRectangles.lean
+  checkpoints/shen_extension/FiveParentDeletion.lean
+  checkpoints/shen_extension/FiveParentPayment.lean
+  checkpoints/shen_extension/FiveParentEndpoint.lean
+  checkpoints/shen_extension/TightProfileGeneral.lean
+  checkpoints/shen_extension/UnitStateBoundary.lean
+  checkpoints/shen_extension/OneHeadPivotLoops.lean
+  checkpoints/shen_extension/PivotLoopNativeOrder.lean
+  checkpoints/shen_extension/PrivateCompletionOrder.lean
+  checkpoints/shen_extension/UnitBatchComponents.lean
+  checkpoints/shen_extension/UnitLoopCapstone.lean
+  checkpoints/shen_extension/DenseArcPayment.lean
+  checkpoints/shen_extension/RecursiveFourReturns.lean
+  checkpoints/shen_extension/FourReturnEscape.lean
+  checkpoints/shen_extension/ColumnRecurrence.lean
+  checkpoints/shen_extension/RadiusColumnRecurrence.lean
+  checkpoints/shen_extension/ThresholdReturn.lean
+  checkpoints/shen_extension/PaidLayerDescent.lean
+  checkpoints/shen_extension/RootFourCyclePacking.lean
+  checkpoints/shen_extension/DisjointRootFourCycles.lean
+  checkpoints/shen_extension/CommonExitReplacement.lean
+  checkpoints/shen_extension/TwoBankDescent.lean
+  checkpoints/shen_extension/CoverBankRecurrence.lean
+  checkpoints/shen_extension/RemoteBankDeletion.lean
+  checkpoints/shen_extension/SeparatedReturnBank.lean
+  checkpoints/shen_extension/ReturnBankOrder.lean
+  checkpoints/shen_extension/RootFirstArcReturns.lean
+  checkpoints/shen_extension/FirstArcRecurrence.lean
+  checkpoints/shen_extension/PuncturedRootReturns.lean
+  checkpoints/shen_extension/BankDescentFrontier.lean
+  checkpoints/shen_extension/LabelledReachTensor.lean
+  checkpoints/shen_extension/CommonSuccessorTensor.lean
+  checkpoints/shen_extension/NearTotalTensor.lean
+  checkpoints/shen_extension/ShellTrafficTensor.lean
+  checkpoints/shen_extension/DotClonePairCompletion_20261118.lean
+  checkpoints/shen_extension/FourthStripFlat.lean
+  checkpoints/shen_extension/DotFourthPrefixQuadratic_20261118.lean
+  checkpoints/shen_extension/MixedCloneTensor.lean
+  checkpoints/shen_extension/StripTransfer.lean
+  checkpoints/shen_extension/VariableCutoff.lean
+  checkpoints/shen_extension/VariablePaidTensor.lean
+  checkpoints/shen_extension/FirstDeficientTensor.lean
+  checkpoints/shen_extension/SharedHeadTriangle.lean
+  checkpoints/shen_extension/SharedHeadEndpoints.lean
+  checkpoints/shen_extension/MinimalCutReturns.lean
+  checkpoints/shen_extension/RecursiveCutTransitions.lean
+  checkpoints/shen_extension/TerminalTransport.lean
+  checkpoints/shen_extension/RootedKernelTransition.lean
+  checkpoints/shen_extension/dot_tensor_research/DotKernelSharedHead_20261118.lean
+  checkpoints/shen_extension/TightCycleSuccessor.lean
+  checkpoints/shen_extension/ReturnArcRecurrence.lean
+  checkpoints/shen_extension/CutoffDegreeRank.lean
+  checkpoints/shen_extension/CoreExchange.lean
+  checkpoints/shen_extension/ShortestCycleClasses.lean
+  checkpoints/shen_extension/ShortestCyclePeeling.lean
+  checkpoints/shen_extension/ShortestCycleDescent.lean
+  checkpoints/shen_extension/RootedCycleLayers.lean
+  checkpoints/shen_extension/ShortestCyclePacking.lean
+  checkpoints/shen_extension/CycleClassFrontier.lean
+  checkpoints/shen_extension/ClassParentBanks.lean
+  checkpoints/shen_extension/SaturatedCycleClasses.lean
+  checkpoints/shen_extension/ShortestCycleWeights.lean
+  checkpoints/shen_extension/WeightedOneVertexSplit.lean
+  checkpoints/shen_extension/TrianglePunctureClass.lean
+  checkpoints/shen_extension/TriangleMinimumPuncture.lean
+  checkpoints/shen_extension/MinimumPunctureIncidence.lean
+  checkpoints/shen_extension/WeightedSplitInduction.lean
+  checkpoints/shen_extension/PunctureDualExtension.lean
+  checkpoints/shen_extension/PunctureCycleLoop.lean
+  checkpoints/shen_extension/PunctureFrontier.lean
+  checkpoints/shen_extension/CycleSquareTensor.lean
+  checkpoints/shen_extension/CycleSquareBalance.lean
+  checkpoints/shen_extension/SquareFiberPressure.lean
+  checkpoints/shen_extension/MarkedSquareFrontier.lean
+  checkpoints/shen_extension/AnchoredShiftFlow.lean
+  checkpoints/shen_extension/ShortestCycleFiberModule.lean
+  checkpoints/shen_extension/AnchoredExteriorColumn.lean
+  checkpoints/shen_extension/MinimumRootColumn.lean
+  checkpoints/shen_extension/AllCutoffPacketEscape.lean
+  checkpoints/shen_extension/PunctureBypass.lean
+  checkpoints/shen_extension/RootedSplice.lean
+  checkpoints/shen_extension/PunctureWeightCoverage.lean
+  checkpoints/shen_extension/PuncturedDistance.lean
+  checkpoints/shen_extension/PunctureReceiverFrontier.lean
+  checkpoints/shen_extension/MandatoryTwoStep.lean
+  checkpoints/shen_extension/ComparableColumnCut.lean
+  checkpoints/shen_extension/LightColumnPacking.lean
+  checkpoints/shen_extension/EqualColumnRepair.lean
+  checkpoints/shen_extension/LayeredPathCertificate.lean
+  checkpoints/shen_extension/ShortestReturnCertificate.lean
+  checkpoints/shen_extension/JointBlockerCycle.lean
+  checkpoints/shen_extension/MultiPivotRepair.lean
+  checkpoints/shen_extension/BlockerHeadRouting.lean
+  checkpoints/shen_extension/MandatoryExcursion.lean
+  checkpoints/shen_extension/ConsecutiveBlockerPool.lean
+  checkpoints/shen_extension/RoutedPoolEscape.lean
+  checkpoints/shen_extension/MinimumPairEscape.lean
+  checkpoints/shen_extension/PairEscapeTransition.lean
+  checkpoints/shen_extension/PairWithdrawal.lean
+  checkpoints/shen_extension/ClassPunctureRecurrence.lean
+  checkpoints/shen_extension/MarkedCyclePeeling.lean
+  checkpoints/shen_extension/FirstPacketBarrier.lean
+  checkpoints/shen_extension/CriticalCycleFamily.lean
+  checkpoints/shen_extension/PrivateArcEndpoints.lean
+  checkpoints/shen_extension/TwoCycleTransfer.lean
+  checkpoints/shen_extension/JointCycleFamilyBarrier.lean
+  checkpoints/shen_extension/FullCycleTransfer.lean
+  checkpoints/shen_extension/PaidCycleFamilyOrbit.lean
+  checkpoints/shen_extension/TransferHeadChoices.lean
+  checkpoints/shen_extension/CyclePhaseFork.lean
+  checkpoints/shen_extension/CycleFanDistance.lean
+  checkpoints/shen_extension/CycleWithdrawal.lean
+  checkpoints/shen_extension/ProtectedHeadPayment.lean
+  checkpoints/shen_extension/NativePaidHeadFork.lean
+  checkpoints/shen_extension/GlobalFamilyDual.lean
+  checkpoints/shen_extension/RecipientBalance.lean
+  checkpoints/shen_extension/CycleSlotOrbit.lean
+  checkpoints/shen_extension/EqualizerTransfer.lean
+  checkpoints/shen_extension/PairedFamilyLoop.lean
+  checkpoints/shen_extension/FullFamilySchedule.lean
+  checkpoints/shen_extension/PairingPressure.lean
+  checkpoints/shen_extension/OpposedPairPrices.lean
+  checkpoints/shen_extension/CanonicalCycleLaw.lean
+  checkpoints/shen_extension/RawTransferBill.lean
+  checkpoints/shen_extension/FlatChildClosure.lean
+  checkpoints/shen_extension/ClosedArcDrift.lean
+  checkpoints/shen_extension/RecurrentRecipient.lean
+  checkpoints/shen_extension/ChargedLabelOrbit.lean
+  checkpoints/shen_extension/ResidualRepairOrbit.lean
+  checkpoints/shen_extension/PaidArcTrajectory.lean
+  checkpoints/shen_extension/ChargedRepairFiber.lean
+  checkpoints/shen_extension/RawRepairAlternative.lean
+  checkpoints/shen_extension/PunctureLawMixture.lean
+  checkpoints/shen_extension/PunctureParentFlow.lean
+  checkpoints/shen_extension/TwoCutReplacement.lean
+  checkpoints/shen_extension/TwoCutParentBanks.lean
+  checkpoints/shen_extension/TwoCutVariation.lean
+  checkpoints/shen_extension/CoupledArcTrajectory.lean
+  checkpoints/shen_extension/FlatChildExchange.lean
+  checkpoints/shen_extension/FlatExchangeCycle.lean
+  checkpoints/shen_extension/FlatExchangeIntervals.lean
+  checkpoints/shen_extension/FlatExchangeChain.lean
+  checkpoints/shen_extension/FlatExchangeOverlap.lean
+  checkpoints/shen_extension/FlatExchangeTriangle.lean
+  checkpoints/shen_extension/FlatOrbitSaturation.lean
+  checkpoints/shen_extension/FlatPairedExcursion.lean
+  checkpoints/shen_extension/FlatReturnLayers.lean
+  checkpoints/shen_extension/FlatMinimumExterior.lean
+  checkpoints/shen_extension/FlatBankRectangle.lean
+  checkpoints/shen_extension/FlatTightTraffic.lean
+  checkpoints/shen_extension/FlatTransientReturn.lean
+  checkpoints/shen_extension/FlatOverlapDescent.lean
+  checkpoints/shen_extension/CycleCoverWeights.lean
+  checkpoints/shen_extension/FlatCycleFamilyCompletion.lean
+  checkpoints/shen_extension/FlatPairCover.lean
+  checkpoints/shen_extension/UniversalSlackPair.lean
+  checkpoints/shen_extension/SlackPairOrbit.lean
+  checkpoints/shen_extension/SlackBoundaryBanks.lean
+  checkpoints/shen_extension/StoppedParentHall.lean
+  checkpoints/shen_extension/FiniteHorizonHall.lean
+  checkpoints/shen_extension/CyclePortMatching.lean
+  checkpoints/shen_extension/CyclePortCollision.lean
+  checkpoints/shen_extension/CyclePortNative.lean
+  checkpoints/shen_extension/NativeSharedSegment.lean
+  checkpoints/shen_extension/PinnedReturn.lean
+  checkpoints/shen_extension/CoupledSegmentPorts.lean
+  checkpoints/shen_extension/SharedArcExpansion.lean
+  checkpoints/shen_extension/SharedArcGrid.lean
+  checkpoints/shen_extension/NativeCycleConnectivity.lean
+  checkpoints/shen_extension/SharedArcBarrier.lean
+  checkpoints/shen_extension/SharedArcInduction.lean
+  checkpoints/shen_extension/SharedArcBudget.lean
+  checkpoints/shen_extension/SharedArcAffordablePaths.lean
+  checkpoints/shen_extension/SharedArcMinimalPacket.lean
+  checkpoints/shen_extension/SharedArcPacketPrices.lean
+  checkpoints/shen_extension/SharedArcPacketReturns.lean
+  checkpoints/shen_extension/SharedArcPacketDescent.lean
+  checkpoints/shen_extension/SharedArcTailExchange.lean
+  checkpoints/shen_extension/SharedArcComponentExchange.lean
+  checkpoints/shen_extension/SharedArcCompression.lean
+  checkpoints/shen_extension/InverseOffDiagonal.lean
+  checkpoints/shen_extension/InversePacketDeletion.lean
+  checkpoints/shen_extension/SharedArcStrictParent.lean
+  checkpoints/shen_extension/PacketDeletionProfile.lean
+  checkpoints/shen_extension/SharedArcFlatResponse.lean
+  checkpoints/shen_extension/SharedArcFlatCut.lean
+  checkpoints/shen_extension/SharedArcFlatChain.lean
+  checkpoints/shen_extension/SharedArcCover.lean
+  checkpoints/shen_extension/SharedArcFlatArithmetic.lean
+  checkpoints/shen_extension/SharedArcReachMargin.lean
+  checkpoints/shen_extension/SharedArcSingleCorridor.lean
+  checkpoints/shen_extension/SharedArcExchangeReturn.lean
+  checkpoints/shen_extension/PacketLoopElimination.lean
+  checkpoints/shen_extension/PacketLoopTest.lean
+  checkpoints/shen_extension/SharedArcLoopTest.lean
+  checkpoints/shen_extension/SharedArcLoopClosure.lean
+  checkpoints/shen_extension/SharedArcPivot.lean
+  checkpoints/shen_extension/SharedArcPivotPaths.lean
+  checkpoints/shen_extension/SharedArcPunctureExpansion.lean
+  checkpoints/shen_extension/SharedArcIntervalPuncture.lean
+  checkpoints/shen_extension/SharedArcProductReach.lean
+  checkpoints/shen_extension/SharedArcPivotLoopSums.lean
+  checkpoints/shen_extension/SharedArcPivotChoice.lean
+  checkpoints/shen_extension/StrictSubgraphInverse.lean
+  checkpoints/shen_extension/SharedArcFlatBudget.lean
+  checkpoints/shen_extension/SharedArcPivotDetour.lean
+  checkpoints/shen_extension/SharedArcPivotSpread.lean
+  checkpoints/shen_extension/SharedArcPivotGate.lean
+  checkpoints/shen_extension/SharedArcFlatTransport.lean
+  checkpoints/shen_extension/SingleArcReturnProfile.lean
+  checkpoints/shen_extension/SingleArcAlternative.lean
+  checkpoints/shen_extension/SingleArcModuleBoundary.lean
+  checkpoints/puncture_law_20261119/FlatExchange.lean
+  checkpoints/shen_extension/SingleArcDoubleExchange.lean
+  checkpoints/shen_extension/SingleArcSwitchSign.lean
+  checkpoints/shen_extension/SingleArcPunctureSign.lean
+  checkpoints/shen_extension/SharedArcPivotMerge.lean
+  checkpoints/shen_extension/StrictFlatSubsetMerge.lean
+  checkpoints/shen_extension/SingleArcTensorMerge.lean
+  checkpoints/shen_extension/PunctureWalkCertificate.lean
+  checkpoints/shen_extension/OneStepColumnMerge.lean
+  checkpoints/shen_extension/EndpointLayerWitness.lean
+  checkpoints/shen_extension/FundedCascade.lean
+  checkpoints/shen_extension/NativeCascade.lean
+  checkpoints/shen_extension/SharedExitReturn.lean
+  checkpoints/shen_extension/MenuEscapeGrowth.lean
+  checkpoints/shen_extension/SparseParentDual.lean
+  checkpoints/shen_extension/BalancedSecondNeighborhood.lean
+  checkpoints/puncture_law_20261119/PunctureLaw.lean
+  checkpoints/puncture_law_20261119/DeckFactorization.lean
+  checkpoints/puncture_law_20261119/HeirExit.lean
+  checkpoints/puncture_law_20261119/HeirRound.lean
+  checkpoints/puncture_law_20261119/HeirLaw.lean
+  checkpoints/shen_extension/SingleArcResidualSource.lean
+  checkpoints/shen_extension/SingleArcHeirMidpoint.lean
+  checkpoints/shen_extension/SingleArcMidpointSign.lean
+  checkpoints/shen_extension/SingleArcCycleParents.lean
+  checkpoints/shen_extension/SingletonSecondNeighbors.lean
+  checkpoints/shen_extension/SharedArcPivotFold.lean
+  checkpoints/shen_extension/SharedArcCleanRecurrence.lean
+  checkpoints/shen_extension/StrictReturnLayers.lean
+  checkpoints/shen_extension/PairedReturnCuts.lean
+  checkpoints/shen_extension/ForwardShortcutLayers.lean
+  checkpoints/shen_extension/ForwardMerge.lean
+  checkpoints/shen_extension/RankedMerge.lean
+  checkpoints/shen_extension/PairedArcAudit.lean
+  checkpoints/shen_extension/CommonParentHeadRepair.lean
+  checkpoints/shen_extension/CommonParentReplay.lean
+  checkpoints/shen_extension/CommonParentEndpointPath.lean
+  checkpoints/shen_extension/CommonParentEndpointReplay.lean
+  checkpoints/shen_extension/EndpointPrivateRows.lean
+  checkpoints/pair_tilt_20261119/PairTilt.lean
+  checkpoints/pair_tilt_20261119/DeadExitInterval.lean
+  checkpoints/shen_extension/PortParentInvariant.lean
+  checkpoints/shen_extension/LabelledLeakageCapacity.lean
+  checkpoints/shen_extension/LabelledLeakageControl.lean
+  checkpoints/shen_extension/SoleExitWeightGap.lean
+  checkpoints/pair_tilt_20261119/TwoExitBlockers.lean
+  checkpoints/shen_extension/TwoExitOverlapCap.lean
+  checkpoints/shen_extension/TwoHeadRepairLanes.lean
+  checkpoints/shen_extension/TwoHeadRepairReplay.lean
+  checkpoints/shen_extension/TwoHeadRepairReroot.lean
+  checkpoints/shen_extension/OneParentReroot.lean
+  checkpoints/shen_extension/ParentReturnDeposit.lean
+  checkpoints/shen_extension/TwoParentReturnPivot.lean
+  checkpoints/shen_extension/TwoParentOpposedBanks.lean
+  checkpoints/shen_extension/TwoParentReturnCapacity.lean
+  checkpoints/shen_extension/NativeReturnAccounts.lean
+  checkpoints/shen_extension/CrossValueOmissions.lean
+  checkpoints/shen_extension/LateTargetReach.lean
+  checkpoints/shen_extension/RerootTerminalRows.lean
+  checkpoints/shen_extension/TwoHeadForcedMiss.lean
+  checkpoints/shen_extension/TwoParentWithdrawalDual.lean
+  checkpoints/shen_extension/MissedFreshCut.lean
+  checkpoints/shen_extension/TwoParentOldWeight.lean
+  checkpoints/shen_extension/TwoParentReverseCharge.lean
+  checkpoints/shen_extension/ReturnSponsorMass.lean
+  checkpoints/shen_extension/ReturnTargetReach.lean
+  checkpoints/shen_extension/ReturnTargetCycles.lean
+  checkpoints/shen_extension/OmittedCycleProgress.lean
+  checkpoints/shen_extension/RestorationAtGate.lean
+  checkpoints/shen_extension/LastArcGatePayment.lean
+  checkpoints/shen_extension/LastArcPriceTransport.lean
+  checkpoints/shen_extension/LastArcCompetitor.lean
+  checkpoints/shen_extension/LastArcDistanceConflict.lean
+  checkpoints/shen_extension/LastArcSeparatorSink.lean
+  checkpoints/shen_extension/LastArcMergePayment.lean
+  checkpoints/shen_extension/LastArcReturnMenu.lean
+  checkpoints/shen_extension/LastArcHeadDeposit.lean
+  checkpoints/shen_extension/CycleSpread.lean
+  checkpoints/shen_extension/EndpointBills.lean
+  checkpoints/shen_extension/FlatPeelReach.lean
+  checkpoints/shen_extension/CHFamilyDeclarations.lean
+  checkpoints/shen_extension/CHContextCatalog.lean
+  checkpoints/shen_extension/CHForwardCatalog.lean
+  checkpoints/shen_extension/CHLinearClosure.lean
+  checkpoints/shen_extension/DepositTrace.lean
+  checkpoints/shen_extension/ThirdPrice.lean
+  checkpoints/shen_extension/AttachmentLaws.lean
+  checkpoints/fisher_ssnc/Fisher.lean
+  checkpoints/fisher_ssnc/GrowthRecurrence.lean
+  checkpoints/fisher_ssnc/GrowthCoefficient.lean
+  checkpoints/graph_classes_20261130/NoOutFork.lean
+  checkpoints/graph_classes_20261130/DominanceCycle.lean
+  checkpoints/graph_classes_20261130/CommonExitMargin.lean
+  checkpoints/graph_classes_20261130/OutForkDefect.lean
+  checkpoints/graph_classes_20261130/TerminalClusterDefect.lean
+  checkpoints/graph_classes_20261130/RecursiveClusterTower.lean
+  checkpoints/graph_classes_20261130/ClusterNonModularity.lean
+  checkpoints/shen_extension/CumulativeDeficitTensor.lean
+  checkpoints/shen_extension/CutReturnIncidence.lean
+  checkpoints/shen_extension/FourthStripTop.lean
+  checkpoints/shen_extension/DotFourthSourceAdapters_20261118.lean
+  checkpoints/shen_extension/DotFourthStripClosure_20261118.lean
+  checkpoints/shen_extension/FifthStrip.lean
+  checkpoints/shen_extension/FifthStripEndpoints.lean
+  checkpoints/shen_extension/FifthStripIteration.lean
+  checkpoints/shen_extension/FifthStripCommonSuccessors.lean
+  checkpoints/shen_extension/FifthStripMixedClone.lean
+  checkpoints/shen_extension/ReachTransition.lean
+  checkpoints/shen_extension/SixthStripTraffic.lean
+  checkpoints/shen_extension/SharedHeadFeedback.lean
+  checkpoints/shen_extension/SharedHeadNonedges.lean
+  checkpoints/shen_extension/SharedHeadPairTransfer.lean
+  checkpoints/shen_extension/TransitionGraph.lean
+  checkpoints/shen_extension/WeightedColumnEscape.lean
+  checkpoints/shen_extension/CHRootExclusionsCore.lean
+  checkpoints/shen_extension/LastArcMenuPayment.lean
+  checkpoints/shen_extension/CHRuleCatalogCore.lean
+  checkpoints/shen_extension/EvenCutoffDescent.lean
+  checkpoints/shen_extension/OneLossCutoffDescent.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ6Growth_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ8_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ7Mixed_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenLowCutoffs_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5Prefix_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5BankPacking_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5BankGeometry_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5SpillGeometry_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5Charges_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5Order33_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5Order34_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5EscortBudget_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5SameBank_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5EscortMultiplicity_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5EscortFrames_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5EscortMultiplicityFull_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5EndpointAssemblyFrames_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5EndpointAssembly_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5BankPropagation_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5EndpointSeam_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5EndpointAssemblyAcyclic_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5ExactSupport_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5ExactLayers_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5ExactCarriers_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5ExactReturnBank_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5EndpointAssemblyNoSink_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5ExactSeven_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5ExactGoodSpill_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5ExactGoodReturn_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5ExactSixShape_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5ExactEndpoint_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotTightParentCarrier_20261118.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSeven_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ5EndpointAssemblyFinal_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ7EndpointProfile_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ7EndpointProfileUnique_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ7PrefixTwinBudget_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ7RecipientPacking_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ4SameBank_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ6Order41Profile_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ6SpillBanks_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ6EndpointConstructors_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ6Order42Budget_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ6EndpointAssembly_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ6EndpointAcyclic_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ6EndpointCyclic_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ6EndpointNative_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ6EndpointFinal_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenFourEndpoints_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ4LocalGuarded_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ4Multiplicity_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ4GuardPayment_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ4LocalTransport_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ4Order28Budget_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ4Order28Assembly_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ4EndpointVerified_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenThreeEndpoints_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenTwoEndpoints_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ7PackedEndpoint_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DegreeSevenVerified_20261121.lean
+  checkpoints/shen_extension/SevenDegreeCapstoneEntry.lean
+  checkpoints/shen_extension/dot_tensor_research/SingleOmissionPacking.lean
+  checkpoints/shen_extension/dot_tensor_research/DiagonalEight.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeEightFrontier_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeEightMoments_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeEightGram_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ7EndpointProfileTraits_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ7EndpointProfileBasins_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ7EndpointProfileBudget_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ7EndpointProfileOmissions_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ7EndpointProfileActive_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ7EndpointProfileClose_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ7GrowthProof_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ7GrowthProofSingleton_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSevenQ7EndpointProfileCapstone_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeEightPairCover_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeEightOrder51_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeEightNarrowed_20261121.lean
+  checkpoints/shen_extension/PrefixOrderFrontier.lean
+  checkpoints/shen_extension/ParentCutPacking.lean
+  checkpoints/shen_extension/PrefixDegreeGrowth.lean
+  checkpoints/shen_extension/dot_tensor_research/DegreeEightParentCuts.lean
+  checkpoints/shen_extension/ParentCutFrontier.lean
+  checkpoints/shen_extension/dot_tensor_research/PhysicalBankRouting.lean
+  checkpoints/shen_extension/CycleExteriorPacking.lean
+  checkpoints/shen_extension/RecursivePackingRules.lean
+  checkpoints/shen_extension/PackingForwardRules.lean
+  checkpoints/shen_extension/CHFamilyWorklist.lean
+  checkpoints/shen_extension/FamilyLoopLedger.lean
+  checkpoints/shen_extension/OneSpareGrowth.lean
+  checkpoints/shen_extension/OneSpareTurns.lean
+  checkpoints/shen_extension/OneSpareBankPacking.lean
+  checkpoints/shen_extension/SharedLayerBarrier.lean
+  checkpoints/shen_extension/ChildAncestorPairs.lean
+  checkpoints/shen_extension/CutoffCapstoneEntry.lean
+  checkpoints/shen_extension/PrivateHeadClone.lean
+  checkpoints/shen_extension/LocalBallTransfer.lean
+  checkpoints/shen_extension/LightRowRadius.lean
+  checkpoints/shen_extension/BankReachTransfer.lean
+  checkpoints/shen_extension/OneSpareTightRow.lean
+  checkpoints/shen_extension/GuardedLayerGrowth.lean
+  checkpoints/shen_extension/GuardedMixedOrder.lean
+  checkpoints/shen_extension/SharedSuccessorEquality.lean
+  checkpoints/shen_extension/OneSpareBoundary.lean
+  checkpoints/shen_extension/OneSpareForwardRules.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSixQ4EscortTransfer_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSixCapstone_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSixQ5Local_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSixQ5Floors_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSixQ5Bank_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSixQ5Budget_20261121.lean
+  checkpoints/shen_extension/dot_tensor_research/DotDegreeSixVerified_20261121.lean
+  checkpoints/shen_extension/TightBankDegreeTransfer.lean
+  checkpoints/shen_extension/VerifiedDegreeFrontier.lean
+  checkpoints/shen_extension/dot_tensor_research/DegreeEightPaperInterface.lean
+  checkpoints/shen_extension/OneSpareBoundaryForward.lean
+  checkpoints/shen_extension/SharedBankLedger.lean
+  checkpoints/shen_extension/GuardedFamilyRules.lean
+  checkpoints/shen_extension/GuardedDegreeFrontier.lean
+  checkpoints/shen_extension/HeadSlotRules.lean
+  checkpoints/shen_extension/MixedFragmentEscape.lean
+  checkpoints/shen_extension/PeriodicDebit.lean
+  checkpoints/shen_extension/RootFamilyEntry.lean
+  checkpoints/shen_extension/FreshMenuExitRules.lean
+  checkpoints/shen_extension/RankedExteriorParents.lean
+  checkpoints/shen_extension/RankedCommonBank.lean
+  checkpoints/shen_extension/RankedHeadChoices.lean
+  checkpoints/shen_extension/RankedArcMenus.lean
+  checkpoints/shen_extension/RankedUnitWindow.lean
+  checkpoints/shen_extension/RankedMenuThreshold.lean
+  checkpoints/shen_extension/RankedNativeContraction.lean
+  checkpoints/shen_extension/RankedContractionEntry.lean
+  checkpoints/shen_extension/RankedUnitDescent.lean
+  checkpoints/shen_extension/RemoteHeadRectangle.lean
+  checkpoints/shen_extension/RankedLiveSources.lean
+  checkpoints/shen_extension/RemoteParentPacking.lean
+  checkpoints/shen_extension/BypassRepair.lean
+  checkpoints/shen_extension/BypassDegreeDescent.lean
+  checkpoints/shen_extension/MinimalPowerDescent.lean
+  checkpoints/shen_extension/BypassBankReplay.lean
+  checkpoints/shen_extension/BypassCloneCover.lean
+  checkpoints/shen_extension/BypassTwoStepRow.lean
+  checkpoints/shen_extension/JointShortcut.lean
+  checkpoints/shen_extension/JointShortcutReplay.lean
+  checkpoints/shen_extension/BackwardBallBank.lean
+  checkpoints/shen_extension/LoneRow.lean
+  checkpoints/shen_extension/SharedParentFirstHops.lean
+  checkpoints/shen_extension/LoneRowCatalog.lean
+  checkpoints/shen_extension/ReachLedger.lean
+  checkpoints/shen_extension/ReachLedgerCatalog.lean
+  checkpoints/shen_extension/BankExitRanks.lean
+  checkpoints/shen_extension/ParentBankPeel.lean
+  checkpoints/shen_extension/WeightedJoint.lean
+  checkpoints/shen_extension/SignatureRestoration.lean
+  checkpoints/shen_extension/StrictCount.lean
+  checkpoints/shen_extension/ReachDescentCatalog.lean
+  checkpoints/shen_extension/GuardedProfileBudget.lean
+  checkpoints/shen_extension/InheritedProfileWindow.lean
+  checkpoints/shen_extension/RetainedMixedCapacity.lean
+  checkpoints/shen_extension/RetainedRadiusLayers.lean
+  checkpoints/shen_extension/MinimumDegreeFrontier.lean
+  checkpoints/shen_extension/RetainedLayerCapacity.lean
+  checkpoints/shen_extension/RetainedLayerOrders.lean
+  checkpoints/shen_extension/ConsecutiveShellBanks.lean
+  checkpoints/shen_extension/SecondShellClasses.lean
+  checkpoints/shen_extension/CycleRowMultiplicity.lean
+  checkpoints/shen_extension/EqualShellEscape.lean
+  checkpoints/shen_extension/ShellCycleSupply.lean
+  checkpoints/shen_extension/PrefixReturnSize.lean
+  checkpoints/shen_extension/EqualShellRows.lean
+  checkpoints/shen_extension/ShellProfileCapacity.lean
+  checkpoints/shen_extension/FullRowsOnShortestCycle.lean
+  checkpoints/shen_extension/CyclePrefixGrowth.lean
+  checkpoints/shen_extension/FullRowEscape.lean
+  checkpoints/shen_extension/RetainedShellScores.lean
+  checkpoints/shen_extension/ShortCycleBalance.lean
+  checkpoints/shen_extension/PhysicalCycleStock.lean
+  checkpoints/shen_extension/PhysicalCycleStockOrigins.lean
+  checkpoints/shen_extension/PhysicalCycleStockShells.lean
+  checkpoints/shen_extension/PhysicalCycleStockReplay.lean
+  checkpoints/shen_extension/PhysicalCycleStockAnchors.lean
+  checkpoints/shen_extension/PhysicalCycleStockChain.lean
+  checkpoints/shen_extension/PhysicalCycleStockClassLedger.lean
+  checkpoints/shen_extension/PhysicalCycleStockDag.lean
+  checkpoints/shen_extension/PhysicalCycleStockFullLayers.lean
+  checkpoints/shen_extension/PhysicalCycleStockMiddle.lean
+  checkpoints/shen_extension/PhysicalCycleStockOverlap.lean
+  checkpoints/shen_extension/PhysicalCycleStockPrimary.lean
+  checkpoints/shen_extension/PhysicalCycleStockWitnessReplay.lean
+  checkpoints/shen_extension/SinkReturnAncestors.lean
+  checkpoints/shen_extension/SinkLayerWindow.lean
+  checkpoints/shen_extension/SinkTransit.lean
+  checkpoints/shen_extension/OneOmissionSinkBank.lean
+  checkpoints/shen_extension/RecipientUnionAudit.lean
+  checkpoints/shen_extension/RecipientUnionReplay.lean
+  checkpoints/shen_extension/SecondaryCycleCohort.lean
+  checkpoints/shen_extension/CycleLayerTransport.lean
+  checkpoints/shen_extension/MixedBankPayments.lean
+  checkpoints/shen_extension/MixedBankScore.lean
+  checkpoints/shen_extension/MixedBankProfile.lean
+  checkpoints/shen_extension/WideBankEscape.lean
+  checkpoints/shen_extension/EqualMixedShells.lean
+  checkpoints/shen_extension/SparseCycleReturns.lean
+  checkpoints/shen_extension/OneSpareCycleBudget.lean
+  checkpoints/shen_extension/OneSpareShellEscape.lean
+  checkpoints/shen_extension/CyclicFirstLayer.lean
+  checkpoints/shen_extension/ProfileSinkReturns.lean
+  checkpoints/shen_extension/UniqueSinkReturnCapacity.lean
+  checkpoints/shen_extension/SinkDepthCover.lean
+  checkpoints/shen_extension/LowShellCycleSelection.lean
+  checkpoints/shen_extension/LowShellRecovery.lean
+  checkpoints/shen_extension/ShellBankOrders.lean
+  checkpoints/shen_extension/LowShellWholeCycle.lean
+  checkpoints/shen_extension/CycleClaimLedger.lean
+  checkpoints/shen_extension/AcyclicClaimPayment.lean
+  checkpoints/shen_extension/SharedCycleContacts.lean
+  checkpoints/shen_extension/UnpaidCycleClaims.lean
+  checkpoints/shen_extension/MarkedCycleDeficit.lean
+  checkpoints/shen_extension/WeakBankCompression.lean
+  checkpoints/shen_extension/CycleDeficitReplay.lean
+  checkpoints/shen_extension/CommonBankCapacity.lean
+  checkpoints/shen_extension/ExclusiveRouteCapacity.lean
+  checkpoints/shen_extension/RoutedCycleLedger.lean
+  checkpoints/shen_extension/GlobalCycleDeficit.lean
+  checkpoints/shen_extension/WidePrimaryReceipt.lean
+  checkpoints/shen_extension/CyclePaymentSchedule.lean
+  checkpoints/shen_extension/ReturningSinkBudget.lean
+  checkpoints/shen_extension/WideShortCycleExit.lean
+  checkpoints/shen_extension/WideMiddleBank.lean
+  checkpoints/shen_extension/WidePrimaryPayment.lean
+  checkpoints/shen_extension/NarrowPrimaryFrontier.lean
+  checkpoints/shen_extension/FullPrimaryPayment.lean
+  checkpoints/shen_extension/FullPrimaryComplete.lean
+  checkpoints/shen_extension/ShortShellPayer.lean
+  checkpoints/shen_extension/CompleteBankScore.lean
+  checkpoints/shen_extension/MeasuredCycleBudget.lean
+  checkpoints/shen_extension/SecondShellTransfer.lean
+  checkpoints/shen_extension/ShortShellSwitchReplay.lean
+  checkpoints/shen_extension/ResidualShellDebt.lean
+  checkpoints/shen_extension/SwitchBooking.lean
+  checkpoints/shen_extension/SecondaryBookingBill.lean
+  checkpoints/shen_extension/SecondaryBookingPayment.lean
+  checkpoints/shen_extension/BookedSecondaryRoute.lean
+  checkpoints/shen_extension/ProperPrimaryFrontier.lean
+  checkpoints/shen_extension/RoutedAccountBalance.lean
+  checkpoints/shen_extension/BookedPrimaryArrivals.lean
+  checkpoints/shen_extension/SparseBankGate.lean
+  checkpoints/shen_extension/MixedPayerMark.lean
+  checkpoints/shen_extension/SwitchFamilyEntry.lean
+  checkpoints/shen_extension/MixedPayerEntry.lean
+  checkpoints/shen_extension/CohortBalance.lean
+  checkpoints/shen_extension/MixedContactBill.lean
+  checkpoints/shen_extension/ContactBallShrink.lean
+  checkpoints/shen_extension/SharedExceptionGuard.lean
+  checkpoints/shen_extension/MixedOmissionPayment.lean
+  checkpoints/shen_extension/OmissionFamilyEntry.lean
+  checkpoints/shen_extension/MixedClaimTransfer.lean
+  checkpoints/shen_extension/MixedResidualDebt.lean
+  checkpoints/shen_extension/RecoverRoutedStock.lean
+  checkpoints/shen_extension/RecoveredCyclePayment.lean
+  checkpoints/shen_extension/TransferFamilyEntry.lean
+  checkpoints/shen_extension/PartialRouteSupply.lean
+  checkpoints/shen_extension/SimultaneousShellPayments.lean
+  checkpoints/shen_extension/RemainingPayerEntry.lean
+  checkpoints/shen_extension/FirstCyclePrefixPrice.lean
+  checkpoints/shen_extension/ShortFirstStock.lean
+  checkpoints/shen_extension/ShortFirstRecovery.lean
+  checkpoints/shen_extension/ExceptionalFirstBill.lean
+  checkpoints/shen_extension/BookedShortPrice.lean
+  checkpoints/shen_extension/ShortFirstFrontier.lean
+  checkpoints/shen_extension/TwoLayerParentCapacity.lean
+  checkpoints/shen_extension/ShortLargeSecondEscape.lean
+  checkpoints/shen_extension/MarkedMiddlePrice.lean
+  checkpoints/shen_extension/PureMiddleFrontier.lean
+  checkpoints/shen_extension/PureMiddleEntry.lean
+  checkpoints/shen_extension/FedMiddleTiers.lean
+  checkpoints/shen_extension/UniqueMiddleClaim.lean
+  checkpoints/shen_extension/MiddleReturnBudgets.lean
+  checkpoints/shen_extension/SameExteriorMiddle.lean
+  checkpoints/shen_extension/SameExteriorPayment.lean
+  checkpoints/shen_extension/CompleteWidthFrontier.lean
+  checkpoints/shen_extension/CompleteAccount.lean
+  checkpoints/shen_extension/CompleteAccountEntry.lean
+  checkpoints/shen_extension/ArrivalParentReserve.lean
+  checkpoints/shen_extension/CompleteArrivalBill.lean
+  checkpoints/shen_extension/PayIncomingAccounts.lean
+  checkpoints/shen_extension/DirectAccountEntry.lean
+  checkpoints/shen_extension/SecondHeadReturnGate.lean
+  checkpoints/shen_extension/ExteriorSinkContacts.lean
+  checkpoints/shen_extension/ExteriorSinkClaims.lean
+  checkpoints/shen_extension/ExteriorSinkPayment.lean
+  checkpoints/shen_extension/CyclicExteriorEntry.lean
+  checkpoints/shen_extension/StrongDirectBudget.lean
+  checkpoints/shen_extension/OneExtraSecondShell.lean
+  checkpoints/shen_extension/PrimaryShellEntry.lean
+  checkpoints/shen_extension/SharedShellSuccessor.lean
+  checkpoints/shen_extension/PrimaryContactBudget.lean
+  checkpoints/shen_extension/FullSuccessorContact.lean
+  checkpoints/shen_extension/PrimaryContactClosure.lean
+  checkpoints/shen_extension/PrimaryContactSearch.lean
+  checkpoints/shen_extension/ProjectedQuotaTransfer.lean
+  checkpoints/shen_extension/BalancedShellOrder.lean
+  checkpoints/shen_extension/DiagonalShellTransfer.lean
+  checkpoints/shen_extension/WidePrefixCapacity.lean
+  checkpoints/shen_extension/MixedRadiusPrefix.lean
+  checkpoints/shen_extension/ExtremalSinkReturn.lean
+  checkpoints/shen_extension/OneOmissionTransit.lean
+  checkpoints/shen_extension/SingleOmissionOrigin.lean
+  checkpoints/shen_extension/SingleOmissionPartition.lean
+  checkpoints/shen_extension/BoundaryOneOmission.lean
+  checkpoints/shen_extension/WeightedJointCatalog.lean
+  checkpoints/shen_extension/NativeDistance.lean
+  checkpoints/shen_extension/AnchoredDebt.lean
+  checkpoints/shen_extension/TopOvershootProfiles.lean
+  checkpoints/shen_extension/BoundaryHub.lean
+  checkpoints/shen_extension/ShortfallBridge.lean
+  checkpoints/shen_extension/BoundaryPrefixRank.lean
+  checkpoints/shen_extension/EqualLayerTransit.lean
+  checkpoints/shen_extension/RootLayerTransit.lean
+  checkpoints/shen_extension/OddBoundaryLayers.lean
+  checkpoints/shen_extension/OddShellOrder.lean
+  checkpoints/shen_extension/ExpandedBankRows.lean
+  checkpoints/shen_extension/MixedBankSupply.lean
+  checkpoints/shen_extension/MixedShellUniform.lean
+  checkpoints/shen_extension/ThinRowTurn.lean
+  checkpoints/shen_extension/CommonBankPath.lean
+  checkpoints/shen_extension/ClosedHeadBank.lean
+  checkpoints/shen_extension/ReturnBankEscape.lean
+  checkpoints/shen_extension/SinkBankReturn.lean
+  checkpoints/shen_extension/UniformSinkExclusion.lean
+  checkpoints/shen_extension/UniformShellTurn.lean
+  checkpoints/shen_extension/UniformProfileCapacity.lean
+  checkpoints/shen_extension/SymmetricUniformProfile.lean
+  checkpoints/shen_extension/OneOmissionExpansion.lean
+  checkpoints/shen_extension/WideShellOrder.lean
+  checkpoints/shen_extension/ShellBankFrontier.lean
+  checkpoints/shen_extension/SymbolicQuotaSweep.lean
+  checkpoints/shen_extension/QuotaProjectionReplay.lean
+  checkpoints/shen_extension/QuotaBankPromotion.lean
+  checkpoints/shen_extension/MixedDeletionCover.lean
+  checkpoints/shen_extension/QuotaLibraryPromotion.lean
+  checkpoints/shen_extension/FragmentScoreEquality.lean
+  checkpoints/shen_extension/PuncturedFragmentBudget.lean
+  checkpoints/shen_extension/FlatFragmentReplay.lean
+  checkpoints/shen_extension/FragmentHeadTransfer.lean
+  checkpoints/shen_extension/InheritedHeadBudget.lean
+  checkpoints/shen_extension/UniformFragmentFamily.lean
+  checkpoints/shen_extension/UniformPowerReplay.lean
+  checkpoints/shen_extension/PowerReceiverBudget.lean
+  checkpoints/shen_extension/LastShellRetention.lean
+  checkpoints/shen_extension/RenewedFragmentBudget.lean
+  checkpoints/shen_extension/RenewedShellExit.lean
+  checkpoints/shen_extension/FragmentTransitionCatalog.lean
+  checkpoints/shen_extension/OpposedPowerRows.lean
+  checkpoints/shen_extension/NativePowerBank.lean
+  checkpoints/shen_extension/NativeBankDescent.lean
+  checkpoints/shen_extension/ErasedPowerWitness.lean
+  checkpoints/shen_extension/RootRegularBridge.lean
+  checkpoints/shen_extension/ShortfallBankReplay.lean
+  checkpoints/shen_extension/LoneReturnedHeadReplay.lean
+  checkpoints/shen_extension/ShellDeficitTransfer.lean
+  checkpoints/shen_extension/FlatDeletionBank.lean
+  checkpoints/shen_extension/ShortRowHeadExit.lean
+  checkpoints/shen_extension/ErasedQuotaFrontier.lean
+  checkpoints/shen_extension/FlatTurnMatrix.lean
+  checkpoints/shen_extension/CompromiseQuotaTransfer.lean
+  checkpoints/shen_extension/CompromiseQuotaReplay.lean
+  checkpoints/shen_extension/SharedHeadSuppliers.lean
+  checkpoints/shen_extension/AvoidedHeadQuota.lean
+  checkpoints/shen_extension/BoundaryRectangleReplay.lean
+  checkpoints/shen_extension/RectangleShellFloor.lean
+  checkpoints/shen_extension/BoundaryQuotaLift.lean
+  checkpoints/shen_extension/MixedRadiusCompletion.lean
+  checkpoints/shen_extension/FifthStripLedger.lean
+  checkpoints/shen_extension/RegularFirstLayer.lean
+  checkpoints/shen_extension/StrictPairBanks.lean
+  checkpoints/shen_extension/ReachCompletionCatalog.lean
+  checkpoints/shen_extension/SharedBankOrderTransfer.lean
+  checkpoints/shen_extension/RecursivePrefixBudget.lean
+  checkpoints/shen_extension/SinkDepthReturn.lean
+  checkpoints/shen_extension/WideLayerReturn.lean
+  checkpoints/shen_extension/LayerExcess.lean
+  checkpoints/shen_extension/ShapeClimbRoot.lean
+  checkpoints/shen_extension/TightLayerShapes.lean
+  checkpoints/shen_extension/TightPeel.lean
+  checkpoints/shen_extension/TightWideBanks.lean
+  checkpoints/shen_extension/TightWideCases.lean
+  checkpoints/shen_extension/Wide2Cycle.lean
+  checkpoints/shen_extension/Wide2Ring.lean
+  checkpoints/shen_extension/Wide2Acyclic.lean
+  checkpoints/shen_extension/ShapeClimbDead.lean
+  checkpoints/shen_extension/ShapeClimb.lean
+  checkpoints/shen_extension/ShapeClimbAt.lean
+  checkpoints/shen_extension/ReachCapacity.lean
+  checkpoints/shen_extension/ExcessStepFront.lean
+  checkpoints/shen_extension/ExcessStepPeel.lean
+  checkpoints/shen_extension/ShapeClimbDead2.lean
+  checkpoints/shen_extension/ShapeClimbDead3.lean
+  checkpoints/shen_extension/ShapeClimbAt3.lean
+  checkpoints/shen_extension/ShapeClimbFast.lean
+  checkpoints/shen_extension/FifthStripAllCore.lean
+  checkpoints/shen_extension/FifthStripAllTop.lean
+  checkpoints/shen_extension/FifthStripAllParity.lean
+  checkpoints/shen_extension/TightPair.lean
+  checkpoints/shen_extension/ShapeClimbTight.lean
+  checkpoints/shen_extension/ShapeClimbMono.lean
+  checkpoints/shen_extension/FlatPersist.lean
+  checkpoints/shen_extension/DipCost.lean
+  checkpoints/shen_extension/RigidHost.lean
+  checkpoints/shen_extension/LoopCollar.lean
+  checkpoints/shen_extension/CollarLedger.lean
+  checkpoints/shen_extension/BankCount.lean
+  checkpoints/shen_extension/ShapeClimbX.lean
+  checkpoints/shen_extension/FlatAtCutoff.lean
+  checkpoints/shen_extension/TubeAtCutoff.lean
+  checkpoints/shen_extension/CollarTwo.lean
+  checkpoints/shen_extension/ThinSuppliers.lean
+  checkpoints/shen_extension/Profile54.lean
+  checkpoints/shen_extension/OneHead.lean
+  checkpoints/shen_extension/Supplier54.lean
+  checkpoints/shen_extension/SupplierFat54.lean
+  checkpoints/shen_extension/FatShort.lean
+  checkpoints/shen_extension/HostTwo.lean
+  checkpoints/shen_extension/LawA.lean
+  checkpoints/shen_extension/CollarBound.lean
+  checkpoints/shen_extension/ShapeClimbFat.lean
+  checkpoints/shen_extension/ShapeClimbAvoid.lean
+  checkpoints/shen_extension/ThinBound.lean
+  checkpoints/shen_extension/ThinRule.lean
+  checkpoints/shen_extension/ThirtySix.lean
+  checkpoints/shen_extension/ThirtySixClose.lean
+  checkpoints/shen_extension/EqualLayers.lean
+  checkpoints/shen_extension/TopRow.lean
+  checkpoints/shen_extension/TopRowFat.lean
+  checkpoints/shen_extension/TopRowFloors6.lean
+  checkpoints/shen_extension/Close54.lean
+  checkpoints/shen_extension/FragmentBudget.lean
+  checkpoints/shen_extension/SupplierRow.lean
+  checkpoints/shen_extension/Close54Final.lean
+  checkpoints/shen_extension/AncestorRow.lean
+  checkpoints/shen_extension/FullRow.lean
+  checkpoints/shen_extension/RowBanks.lean
+  checkpoints/shen_extension/BankPrice.lean
+  checkpoints/shen_extension/Floors7Row.lean
+  checkpoints/shen_extension/Close62.lean
+  checkpoints/shen_extension/Close63Laws.lean
+  checkpoints/shen_extension/Close63.lean
+  checkpoints/shen_extension/Close72.lean
+  checkpoints/shen_extension/Profiles72.lean
+  checkpoints/shen_extension/Profiles72II.lean
+  checkpoints/shen_extension/Close72Final.lean
+  checkpoints/shen_extension/CollarRowDips.lean
+  checkpoints/shen_extension/CollarRowDips2.lean
+  checkpoints/shen_extension/CollarRowDips3.lean
+  checkpoints/shen_extension/CollarRule.lean
+  checkpoints/shen_extension/DistinctReceiverBudget.lean
+  checkpoints/shen_extension/FifthStripAllDense.lean
+  checkpoints/shen_extension/FifthStripAllCell.lean
+  checkpoints/shen_extension/FifthStripAllCellsA.lean
+  checkpoints/shen_extension/FifthStripAllCellsB.lean
+  checkpoints/shen_extension/FifthStripAllCellsC.lean
+  checkpoints/shen_extension/FifthStripAllCellsD.lean
+  checkpoints/shen_extension/FifthStripAllCellsE.lean
+  checkpoints/shen_extension/FifthStripAllCellsF.lean
+  checkpoints/shen_extension/FifthStripAllCellsG.lean
+  checkpoints/shen_extension/FifthStripAllCellsH.lean
+  checkpoints/shen_extension/FifthStripAll.lean
+  checkpoints/shen_extension/FlatRule.lean
+  checkpoints/shen_extension/FourthStripTopAll.lean
+  checkpoints/shen_extension/NineFive.lean
+  checkpoints/shen_extension/RenewedPrefixWitness.lean
+  checkpoints/shen_extension/SingleExitProfile.lean
+  checkpoints/shen_extension/TightFloors.lean
+  checkpoints/shen_extension/TightBound.lean
+  checkpoints/shen_extension/TightRule.lean
+  checkpoints/shen_extension/TightRule2.lean
+  checkpoints/shen_extension/RetainedShortfall.lean
+  checkpoints/shen_extension/BankAverage.lean
+  checkpoints/shen_extension/WideQuotaWindow.lean
+  checkpoints/shen_extension/CoverageRules.lean
+  checkpoints/shen_extension/CumulativeDeficitSharp.lean
+  checkpoints/shen_extension/DegreeNineReach.lean
+  checkpoints/shen_extension/RigidFalse.lean
+  checkpoints/shen_extension/FifthStripAllEven.lean
+  checkpoints/shen_extension/SixthStripSharp.lean
+  checkpoints/shen_extension/WindowSchedule.lean
+  checkpoints/shen_extension/TightWindow.lean
+  checkpoints/shen_extension/PublicResults.lean
+  checkpoints/above_diagonal/Core.lean
+  checkpoints/above_diagonal/DPFloor.lean
+  checkpoints/subdiagonal/RetainedJump.lean
+  checkpoints/above_diagonal/RelV.lean
+  checkpoints/above_diagonal/AnalyticTail.lean
+  checkpoints/above_diagonal/CertsDefs.lean
+  checkpoints/above_diagonal/certs/Shard01.lean
+  checkpoints/above_diagonal/certs/Shard02.lean
+  checkpoints/above_diagonal/certs/Shard03.lean
+  checkpoints/above_diagonal/certs/Shard04.lean
+  checkpoints/above_diagonal/certs/Shard05.lean
+  checkpoints/above_diagonal/certs/Shard06.lean
+  checkpoints/above_diagonal/certs/Shard07.lean
+  checkpoints/above_diagonal/certs/Shard08.lean
+  checkpoints/above_diagonal/FiniteCerts.lean
+  checkpoints/shen_extension/R10FlatClean.lean
+  checkpoints/shen_extension/R10FlatDiagonal.lean
+  checkpoints/above_diagonal/WideTopExcursion.lean
+  checkpoints/above_diagonal/AboveDiagonalAll.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4Base.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Data.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_0.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_1.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_2.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_3.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_4.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_5.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_6.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_7.lean
+  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4.lean
+  checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean
+  checkpoints/dist_flag_univ_20261203/DistFlagUnivBase.lean
+  checkpoints/dist_flag_univ_20261203/DistFlagUniv_q3Data.lean
+  checkpoints/dist_flag_univ_20261203/DistFlagUniv_q3.lean
+  checkpoints/dist_flag_univ_20261203/DistFlagUniv_q5.lean
+  checkpoints/dist_flag_univ_20261203/DistFlagUniv_q6.lean
+  checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean
+  checkpoints/fisher_ssnc/Substitution.lean
+  checkpoints/fisher_ssnc/LocalHeads.lean
+  checkpoints/fisher_ssnc/NearMatching.lean
+  checkpoints/fisher_ssnc/SafeCompletion.lean
+  checkpoints/fisher_ssnc/SullivanBridge.lean
+  checkpoints/fisher_ssnc/Saturation.lean
+  checkpoints/fisher_ssnc/Nash.lean
+  checkpoints/fisher_ssnc/PrincipalNash.lean
+  checkpoints/fisher_ssnc/NashClasses.lean
+  checkpoints/shen_extension/TwoSeymourDeficit.lean
+  checkpoints/shen_extension/TwoSeymourEndgame.lean
+  checkpoints/shen_extension/TwoSeymourVertices.lean
+  checkpoints/shen_extension/TiedDual.lean
+  checkpoints/fisher_ssnc/SeymourCompatibility.lean
+  checkpoints/fisher_ssnc/GrowthBalls.lean
+  checkpoints/fisher_ssnc/GrowthDeletion.lean
+  checkpoints/fisher_ssnc/GeneralizedSeymour.lean
+  checkpoints/fisher_ssnc/AllQGrowth.lean
+  checkpoints/fisher_ssnc/ArcDeletion.lean
+  checkpoints/fisher_ssnc/CdfDistFlagData.lean
+  checkpoints/fisher_ssnc/CdfDistFlag.lean
+  checkpoints/fisher_ssnc/ForkSupport.lean
+  checkpoints/fisher_ssnc/SeymourHomotopy.lean
+  checkpoints/fisher_ssnc/CdfLaw.lean
+  checkpoints/fisher_ssnc/CdfMoment.lean
+  checkpoints/fisher_ssnc/CdfRoot.lean
+  checkpoints/fisher_ssnc/CdfVarianceFlagData.lean
+  checkpoints/fisher_ssnc/CdfVarianceFlag.lean
+  checkpoints/fisher_ssnc/Circle.lean
+  checkpoints/fisher_ssnc/EndpointInverse.lean
+  checkpoints/fisher_ssnc/EndpointCone.lean
+  checkpoints/fisher_ssnc/EndpointDistributions.lean
+  checkpoints/fisher_ssnc/EndpointCuts.lean
+  checkpoints/fisher_ssnc/EndpointLocalCuts.lean
+  checkpoints/fisher_ssnc/EndpointArithmetic.lean
+  checkpoints/fisher_ssnc/EndpointMixtures.lean
+  checkpoints/fisher_ssnc/FisherInduction.lean
+  checkpoints/fisher_ssnc/ForkQuantitative.lean
+  checkpoints/fisher_ssnc/FisherObstructions.lean
+  checkpoints/fisher_ssnc/FiveTypes.lean
+  checkpoints/fisher_ssnc/FiveCuts.lean
+  checkpoints/fisher_ssnc/FiveSym.lean
+  checkpoints/fisher_ssnc/FiveBound.lean
+  checkpoints/fisher_ssnc/FiveCheck.lean
+  checkpoints/fisher_ssnc/FiveOrbit.lean
+  checkpoints/fisher_ssnc/FiveCatalog.lean
+  checkpoints/fisher_ssnc/FiveData.lean
+  checkpoints/fisher_ssnc/FiveEval0.lean
+  checkpoints/fisher_ssnc/FiveEval1.lean
+  checkpoints/fisher_ssnc/FiveEval2.lean
+  checkpoints/fisher_ssnc/FiveEval3.lean
+  checkpoints/fisher_ssnc/FiveEval4.lean
+  checkpoints/fisher_ssnc/FiveEval5.lean
+  checkpoints/fisher_ssnc/FiveEval6.lean
+  checkpoints/fisher_ssnc/FiveEval7.lean
+  checkpoints/fisher_ssnc/FiveGram.lean
+  checkpoints/fisher_ssnc/FiveTriangle.lean
+  checkpoints/fisher_ssnc/ForkMatching.lean
+  checkpoints/fisher_ssnc/ForkMissingStar.lean
+  checkpoints/fisher_ssnc/NashQClasses.lean
+  checkpoints/fisher_ssnc/FourWay.lean
+  checkpoints/fisher_ssnc/FractionalStar.lean
+  checkpoints/fisher_ssnc/ImbalancedCore.lean
+  checkpoints/fisher_ssnc/InRound.lean
+  checkpoints/fisher_ssnc/MatchingCancellation.lean
+  checkpoints/fisher_ssnc/MixedCertificates.lean
+  checkpoints/fisher_ssnc/MixedRigidity.lean
+  checkpoints/fisher_ssnc/OutdegreeGrowth.lean
+  checkpoints/fisher_ssnc/PruningSeeds.lean
+  checkpoints/fisher_ssnc/RelaxedDeletion.lean
+  checkpoints/fisher_ssnc/TerminalTournament.lean
+  checkpoints/flag_sos_20261202/FlagSOSBase.lean
+  checkpoints/flag_sos_20261202/CanonBase.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon5.lean
+  checkpoints/flag_sos_20261202/Canon6Base.lean
+  checkpoints/flag_sos_20261202/Canon6Data.lean
+  checkpoints/flag_sos_20261202/DistFlagN3Base.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q7.lean
+  checkpoints/flag_sos_20261202/DistFlagN3_q8.lean
+  checkpoints/flag_sos_20261202/FlagSOSN5.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6_0.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6_1.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6_2.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6_3.lean
+  checkpoints/flag_sos_20261202/TriFreeCanon6.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Base.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6Data.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4Base.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T0Base.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Data.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_0.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_1.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_2.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_3.lean
+  checkpoints/flag_sos_20261202/TriangleAmplification.lean
+  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean
+  checkpoints/gate6/DegreeSevenShell.lean
+  checkpoints/gate6/DegreeSevenSixHost.lean
+  checkpoints/gate6/DegreeSevenExceptional.lean
+  checkpoints/gate6/InverseSignCofactor.lean
+  checkpoints/gate6/LabelledEqualizer.lean
+  checkpoints/gate6/MissedTargetCounting.lean
+  checkpoints/shen_extension/CatalogRuleRegistration.lean
+  checkpoints/gate6/MissedTargetReplay.lean
+  checkpoints/gate6/MissedTargetReplayTest.lean
+  checkpoints/gate6/ReplayCatalog.lean
+  checkpoints/graph_classes_20261130/CleanParentIdentities.lean
+  checkpoints/graph_classes_20261130/FlatDefectCollapse.lean
+  checkpoints/graph_classes_20261130/EntryAndSlackDefect.lean
+  checkpoints/shen_extension/DelayedDip.lean
+  checkpoints/shen_extension/ShapeClimbDead4.lean
   checkpoints/laws_external_20261130/results/ext_tight_dip_and_window.lean
   checkpoints/laws_external_20261130/results/ext_row_induction.lean
   checkpoints/laws_external_20261130/results/ext_capstone_degree.lean
   checkpoints/graph_classes_20261130/GraphCover.lean
+  checkpoints/kernel_20261201/kn_GradedKernelBase.lean
+  checkpoints/kernel_20261201/PublicGradedKernel.lean
   checkpoints/laws_external_20261130/results/ext_boundary_fan.lean
   checkpoints/laws_external_20261130/results/ext_three_shell_fan.lean
   checkpoints/laws_external_20261130/results/ext_fourth_dip.lean
@@ -435,6 +1166,7 @@ ext_files=(
   checkpoints/laws_external_20261130/results/ext_depth_region.lean
   checkpoints/laws_external_20261130/results/ext_wide_segment.lean
   checkpoints/laws_external_20261130/results/ext_floor_depth.lean
+  checkpoints/laws_external_20261130/results/ext_completed_inball.lean
   checkpoints/laws_external_20261130/results/ext_lawS_f2_diag_return.lean
   checkpoints/laws_external_20261130/results/ext_uniform_far_engine.lean
   checkpoints/r10_20261128/claude_LawS5m.lean
@@ -453,21 +1185,131 @@ ext_files=(
   checkpoints/laws_external_20261130/results/ext_flat_incoming.lean
   checkpoints/r10_20261128/claude_LawS2.lean
   checkpoints/laws_external_20261130/results/ext_diagonal_incoming.lean
+  checkpoints/laws_external_20261130/results/ext_recentered_floor.lean
+  checkpoints/laws_external_20261130/results/ext_pair_cap.lean
+  checkpoints/laws_external_20261130/results/ext_pair_paths.lean
+  checkpoints/laws_external_20261130/results/ext_pair_uniform.lean
+  checkpoints/laws_external_20261130/results/ext_ch_q_le_6.lean
+  checkpoints/laws_external_20261130/results/ext_small_region.lean
+  checkpoints/laws_external_20261130/results/ext_deep_floor.lean
   checkpoints/laws_external_20261130/results/ext_flat_top_tail.lean
   checkpoints/laws_external_20261130/results/ext_tail_completion.lean
   checkpoints/laws_external_20261130/results/ext_tail_vector.lean
   checkpoints/laws_external_20261130/results/ext_layer_tail_bounds.lean
-  checkpoints/laws_external_20261130/results/ext_padded_suffix.lean
-  checkpoints/laws_external_20261130/results/ext_return_shield.lean
+  checkpoints/r10_20261128/claude_Deep1m.lean
+  checkpoints/laws_external_20261130/results/ext_interior_centre.lean
+  checkpoints/laws_external_20261130/results/ext_residual_floor.lean
+  checkpoints/r10_20261128/claude_Pair1.lean
+  checkpoints/laws_external_20261130/results/ext_pair_theorem.lean
+  checkpoints/laws_external_20261130/results/ext_pair_sharp.lean
+  checkpoints/laws_external_20261130/results/ext_pair_closed.lean
+  checkpoints/laws_external_20261130/results/ext_pair_moments.lean
+  checkpoints/laws_external_20261130/results/ext_pair_boundary.lean
+  checkpoints/laws_external_20261130/results/ext_pair_constant.lean
+  checkpoints/kernel_20261201/kn_PairBoost.lean
+  checkpoints/kernel_20261201/v2certs/Defs.lean
+  checkpoints/kernel_20261201/v2certs/Direct01.lean
+  checkpoints/kernel_20261201/v2certs/Direct02.lean
+  checkpoints/kernel_20261201/v2certs/Direct03.lean
+  checkpoints/kernel_20261201/v2certs/Direct04.lean
+  checkpoints/kernel_20261201/v2certs/Direct05.lean
+  checkpoints/kernel_20261201/v2certs/Direct06.lean
+  checkpoints/kernel_20261201/v2certs/Direct07.lean
+  checkpoints/kernel_20261201/v2certs/Direct08.lean
+  checkpoints/kernel_20261201/v2certs/Direct09.lean
+  checkpoints/kernel_20261201/v2certs/Direct10.lean
+  checkpoints/kernel_20261201/v2certs/Direct11.lean
+  checkpoints/kernel_20261201/v2certs/Direct12.lean
+  checkpoints/kernel_20261201/v2certs/Direct13.lean
+  checkpoints/kernel_20261201/v2certs/Direct14.lean
+  checkpoints/kernel_20261201/v2certs/Direct15.lean
+  checkpoints/kernel_20261201/v2certs/Direct16.lean
+  checkpoints/kernel_20261201/v2certs/Direct17.lean
+  checkpoints/kernel_20261201/v2certs/Direct18.lean
+  checkpoints/kernel_20261201/v2certs/Direct19.lean
+  checkpoints/kernel_20261201/v2certs/Direct20.lean
+  checkpoints/kernel_20261201/v2certs/Direct21.lean
+  checkpoints/kernel_20261201/v2certs/Direct22.lean
+  checkpoints/kernel_20261201/v2certs/Direct23.lean
+  checkpoints/kernel_20261201/v2certs/Direct24.lean
+  checkpoints/kernel_20261201/v2certs/Direct25.lean
+  checkpoints/kernel_20261201/v2certs/Direct26.lean
+  checkpoints/kernel_20261201/v2certs/Direct27.lean
+  checkpoints/kernel_20261201/v2certs/Direct28.lean
+  checkpoints/kernel_20261201/v2certs/Direct29.lean
+  checkpoints/kernel_20261201/v2certs/Exc01.lean
+  checkpoints/kernel_20261201/v2certs/Exc02.lean
+  checkpoints/kernel_20261201/v2certs/Exc03.lean
+  checkpoints/kernel_20261201/v2certs/Exc04.lean
+  checkpoints/kernel_20261201/kn_PairBoostV2Certs.lean
+  checkpoints/laws_external_20261130/results/ext_strict_core_donors.lean
+  checkpoints/laws_external_20261130/results/ext_cycle_excursion.lean
   checkpoints/laws_external_20261130/results/ext_diagonal_flat_core.lean
-  checkpoints/laws_external_20261130/results/ext_ch_q_le_6.lean
-  checkpoints/laws_external_20261130/results/ext_small_region.lean
-  checkpoints/laws_external_20261130/results/ext_deep_floor.lean
   checkpoints/laws_external_20261130/results/ext_reach_power.lean
   checkpoints/laws_external_20261130/results/ext_wide_top_core.lean
+  checkpoints/laws_external_20261130/results/ext_diag_two_fans.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_pair_credit.lean
+  checkpoints/r10_20261128/claude_LawS20.lean
+  checkpoints/laws_external_20261130/results/ext_l1_cycle_frame.lean
+  checkpoints/r10_20261128/claude_LawS22.lean
+  checkpoints/laws_external_20261130/results/ext_l1_cycle_geometry.lean
+  checkpoints/laws_external_20261130/results/ext_l1_window_cases.lean
+  checkpoints/laws_external_20261130/results/ext_l1_window_raised.lean
+  checkpoints/laws_external_20261130/results/ext_l1_height_three.lean
+  checkpoints/laws_external_20261130/results/ext_l1_two_source_holes.lean
+  checkpoints/laws_external_20261130/results/ext_l1_spill_bank.lean
+  checkpoints/laws_external_20261130/results/ext_l1_exact_packets.lean
+  checkpoints/laws_external_20261130/results/ext_l1_height_frontier.lean
+  checkpoints/laws_external_20261130/results/ext_l1_shifted_window.lean
+  checkpoints/laws_external_20261130/results/ext_l1_height_four_raised.lean
+  checkpoints/laws_external_20261130/results/ext_l1_height_four.lean
+  checkpoints/laws_external_20261130/results/ext_lawS_b3_wide_flat.lean
+  checkpoints/laws_external_20261130/results/ext_slack_one_carrier.lean
+  checkpoints/laws_external_20261130/results/ext_separated_slack_one.lean
+  checkpoints/laws_external_20261130/results/ext_p1_reach_clock.lean
+  checkpoints/laws_external_20261130/results/ext_p1_source_charge.lean
+  checkpoints/r10_20261128/claude_LawS19.lean
+  checkpoints/laws_external_20261130/results/ext_p1_wide_window.lean
+  checkpoints/laws_external_20261130/results/ext_p1_wide_step.lean
+  checkpoints/laws_external_20261130/results/ext_tail_escape.lean
+  checkpoints/laws_external_20261130/results/ext_tail_mass.lean
+  checkpoints/laws_external_20261130/results/ext_p1_local_window.lean
+  checkpoints/laws_external_20261130/results/ext_l1_four_registered.lean
+  checkpoints/laws_external_20261130/results/ext_p1_bounded_mass.lean
+  checkpoints/laws_external_20261130/results/ext_p1_peak_floor.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_window_peak.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_graph_window.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_window_level.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_excursion_trace.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_excursion_price.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_geometric_trace.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_geometric_floor.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_geometric_level.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_joint_level.lean
+  checkpoints/laws_external_20261130/results/ext_odd_allowance.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_degree_assembly.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_flat_suffix_order.lean
+  checkpoints/laws_external_20261130/results/ext_padded_suffix.lean
+  checkpoints/laws_external_20261130/results/ext_return_shield.lean
   checkpoints/laws_external_20261130/results/ext_adjacent_dip.lean
-  checkpoints/laws_external_20261130/results/ext_adjacent_dip_pattern.lean
+  checkpoints/laws_external_20261130/results/ext_p1_one_rise.lean
+  checkpoints/laws_external_20261130/results/ext_p1_one_unit.lean
+  checkpoints/kernel_20261201/kn_PairBoostV2.lean
+  checkpoints/kernel_20261201/PublicPairBoost.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_acyclic_discount.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_flat_suffix_cases.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_flat_suffix_pattern.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_paired_induction.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_graph_trace.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_prefix_window.lean
+  checkpoints/laws_external_20261130/results/ext_l2_far_incidence.lean
+  checkpoints/laws_external_20261130/results/ext_l2_raw_multiplicity.lean
   checkpoints/laws_external_20261130/results/ext_internal_dip.lean
+  checkpoints/laws_external_20261130/results/ext_positive_return.lean
+  checkpoints/laws_external_20261130/results/ext_l1_terminal_tail_price.lean
+  checkpoints/laws_external_20261130/results/ext_l1_tail_forest.lean
+  checkpoints/laws_external_20261130/results/ext_returning_target.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_prefix_returns.lean
   checkpoints/laws_external_20261130/results/ext_first_shell_discount.lean
   checkpoints/laws_external_20261130/results/ext_one_rise_gap.lean
   checkpoints/laws_external_20261130/results/ext_near_cycle.lean
@@ -481,16 +1323,10 @@ ext_files=(
   checkpoints/laws_external_20261130/results/ext_shell_packing_bfs.lean
   checkpoints/laws_external_20261130/results/ext_paired_depth.lean
   checkpoints/laws_external_20261130/results/ext_paired_cumulative.lean
-  checkpoints/laws_external_20261130/results/ext_strict_core_donors.lean
   checkpoints/laws_external_20261130/results/ext_early_donor_discount.lean
-  checkpoints/laws_external_20261130/results/ext_reverse_donor_bank.lean
-  checkpoints/laws_external_20261130/results/ext_boundary_donor_bank.lean
-  checkpoints/laws_external_20261130/results/ext_completed_inball.lean
-  checkpoints/laws_external_20261130/results/ext_return_wide.lean
-  checkpoints/laws_external_20261130/results/ext_last_width_keys.lean
+  checkpoints/laws_external_20261130/results/ext_flat_wide_banks.lean
+  checkpoints/laws_external_20261130/results/ext_flat_wide_bank_pattern.lean
   checkpoints/laws_external_20261130/results/ext_separated_cycle.lean
-  checkpoints/laws_external_20261130/results/ext_second_rise_discount.lean
-  checkpoints/laws_external_20261130/results/ext_discount_pattern.lean
   checkpoints/laws_external_20261130/results/ext_one_rise_gap_cycle.lean
   checkpoints/laws_external_20261130/results/ext_one_rise_gap_pattern.lean
   checkpoints/laws_external_20261130/results/ext_next_return_cycle.lean
@@ -500,17 +1336,15 @@ ext_files=(
   checkpoints/laws_external_20261130/results/ext_first_two_discount.lean
   checkpoints/laws_external_20261130/results/ext_first_two_pattern.lean
   checkpoints/laws_external_20261130/results/ext_next_return_pattern.lean
+  checkpoints/laws_external_20261130/results/ext_adjacent_dip_pattern.lean
+  checkpoints/laws_external_20261130/results/ext_return_wide.lean
+  checkpoints/laws_external_20261130/results/ext_last_width_keys.lean
+  checkpoints/laws_external_20261130/results/ext_second_rise_discount.lean
+  checkpoints/laws_external_20261130/results/ext_discount_pattern.lean
   checkpoints/laws_external_20261130/results/ext_restart_transfer.lean
   checkpoints/laws_external_20261130/results/ext_restart_pattern.lean
   checkpoints/laws_external_20261130/results/ext_plain_completion.lean
   checkpoints/laws_external_20261130/results/ext_measured_excursions.lean
-  checkpoints/laws_external_20261130/results/ext_positive_return.lean
-  checkpoints/laws_external_20261130/results/ext_lawS_b3_wide_flat.lean
-  checkpoints/laws_external_20261130/results/ext_slack_one_carrier.lean
-  checkpoints/laws_external_20261130/results/ext_separated_slack_one.lean
-  checkpoints/laws_external_20261130/results/ext_recentered_floor.lean
-  checkpoints/r10_20261128/claude_Deep1m.lean
-  checkpoints/laws_external_20261130/results/ext_interior_centre.lean
   checkpoints/laws_external_20261130/results/ext_spine_floor.lean
   checkpoints/laws_external_20261130/results/ext_two_wide_half.lean
   checkpoints/laws_external_20261130/results/ext_wide_after_return.lean
@@ -568,507 +1402,306 @@ ext_files=(
   checkpoints/laws_external_20261130/results/ext_triangular_discount.lean
   checkpoints/laws_external_20261130/results/ext_triangular_pattern.lean
   checkpoints/laws_external_20261130/results/ext_registered_donor_window.lean
-  checkpoints/laws_external_20261130/results/ext_donor_window_receipt.lean
-  checkpoints/laws_external_20261130/results/ext_flat_terminal_donors.lean
-  checkpoints/laws_external_20261130/results/ext_flat_wide_banks.lean
-  checkpoints/laws_external_20261130/results/ext_flat_wide_bank_pattern.lean
-  checkpoints/laws_external_20261130/results/ext_paired_obstruction.lean
   checkpoints/laws_external_20261130/results/ext_registered_wide_banks.lean
+  checkpoints/laws_external_20261130/results/ext_reverse_donor_bank.lean
   checkpoints/laws_external_20261130/results/ext_reverse_donor_pattern.lean
   checkpoints/laws_external_20261130/results/ext_registered_reverse_bank.lean
+  checkpoints/laws_external_20261130/results/ext_boundary_donor_bank.lean
+  checkpoints/laws_external_20261130/results/ext_flat_terminal_donors.lean
   checkpoints/laws_external_20261130/results/ext_terminal_donor_pattern.lean
   checkpoints/laws_external_20261130/results/ext_two_speed_bank.lean
   checkpoints/laws_external_20261130/results/ext_two_speed_pattern.lean
   checkpoints/laws_external_20261130/results/ext_registered_terminal.lean
-  checkpoints/laws_external_20261130/results/ext_return_ancestry.lean
-  checkpoints/laws_external_20261130/results/ext_return_group.lean
-  checkpoints/laws_external_20261130/results/ext_reverse_bank_receipt.lean
-  checkpoints/laws_external_20261130/results/ext_terminal_full.lean
-  checkpoints/laws_external_20261130/results/ext_terminal_receipt.lean
-  checkpoints/laws_external_20261130/results/ext_wide_bank_receipt.lean
-  checkpoints/laws_external_20261130/PublicShapeRegistry.lean
-)
-for src in "${ext_files[@]}"; do
-  compile "$src"
-done
-
-# Half-depth layer laws, the residual test, covers and the odd allowance, in
-# import order, then the public statements.
-frontier_files=(
-  checkpoints/laws_external_20261130/results/ext_cover.lean
-  checkpoints/laws_external_20261130/results/ext_pair_cap.lean
-  checkpoints/laws_external_20261130/results/ext_pair_paths.lean
-  checkpoints/laws_external_20261130/results/ext_pair_uniform.lean
-  checkpoints/laws_external_20261130/results/ext_residual_floor.lean
-  checkpoints/r10_20261128/claude_Pair1.lean
-  checkpoints/laws_external_20261130/results/ext_pair_theorem.lean
-  checkpoints/laws_external_20261130/results/ext_pair_sharp.lean
-  checkpoints/laws_external_20261130/results/ext_pair_closed.lean
-  checkpoints/laws_external_20261130/results/ext_pair_moments.lean
-  checkpoints/laws_external_20261130/results/ext_pair_boundary.lean
-  checkpoints/laws_external_20261130/results/ext_pair_constant.lean
-  checkpoints/pair_count_20261130/ext_pair_order.lean
-  checkpoints/pair_count_20261130/ext_strip_frontier.lean
-  checkpoints/pair_count_20261130/PublicPairCount.lean
-  checkpoints/laws_external_20261130/results/ext_cover_pair_region.lean
-  checkpoints/laws_external_20261130/results/ext_even_terminal_region.lean
-  checkpoints/laws_external_20261130/results/ext_excess_area.lean
-  checkpoints/laws_external_20261130/results/ext_odd_allowance.lean
-  checkpoints/laws_external_20261130/results/ext_p1_reach_clock.lean
-  checkpoints/laws_external_20261130/results/ext_p1_source_charge.lean
-  checkpoints/r10_20261128/claude_LawS19.lean
-  checkpoints/r10_20261128/claude_LawS20.lean
-  checkpoints/laws_external_20261130/results/ext_p1_wide_window.lean
-  checkpoints/laws_external_20261130/results/ext_p1_wide_step.lean
-  checkpoints/laws_external_20261130/results/ext_tail_escape.lean
-  checkpoints/laws_external_20261130/results/ext_tail_mass.lean
-  checkpoints/laws_external_20261130/results/ext_p1_bounded_mass.lean
-  checkpoints/laws_external_20261130/results/ext_p1_one_rise.lean
-  checkpoints/laws_external_20261130/results/ext_p1_one_unit.lean
-  checkpoints/laws_external_20261130/results/ext_p1_peak_floor.lean
-  checkpoints/laws_external_20261130/results/ext_residual_core.lean
-  checkpoints/laws_external_20261130/results/ext_residual_order_pair.lean
-  checkpoints/laws_external_20261130/results/ext_residual.lean
-  checkpoints/laws_external_20261130/results/ext_residual_finite.lean
-  checkpoints/laws_external_20261130/PublicFrontier.lean
-)
-for src in "${frontier_files[@]}"; do
-  compile "$src"
-done
-
-# Excursion payment, diagonal fans, donor columns and Law (D) under exact growth,
-# in import order, then the public statements.
-excursion_files=(
-  checkpoints/laws_external_20261130/results/ext_cycle_excursion.lean
-  checkpoints/laws_external_20261130/results/ext_d3_exact_dominance.lean
-  checkpoints/laws_external_20261130/results/ext_dense_private_children.lean
-  checkpoints/laws_external_20261130/results/ext_diag_two_fans.lean
-  checkpoints/laws_external_20261130/results/ext_donor_columns.lean
-  checkpoints/r10_20261128/claude_LawS22.lean
-  checkpoints/laws_external_20261130/results/ext_l1_cycle_frame.lean
-  checkpoints/laws_external_20261130/results/ext_l1_cycle_geometry.lean
-  checkpoints/laws_external_20261130/results/ext_l1_window_cases.lean
-  checkpoints/laws_external_20261130/results/ext_l1_window_raised.lean
-  checkpoints/laws_external_20261130/results/ext_l1_height_three.lean
-  checkpoints/laws_external_20261130/results/ext_p1_local_window.lean
-  checkpoints/laws_external_20261130/results/ext_p1_dominant_run.lean
-  checkpoints/laws_external_20261130/results/ext_p2_donor_completion.lean
-  checkpoints/laws_external_20261130/results/ext_p2_weighted_count.lean
-  checkpoints/laws_external_20261130/results/ext_d3_first_subdiagonal.lean
-  checkpoints/laws_external_20261130/results/ext_l2_signed.lean
-  checkpoints/laws_external_20261130/results/ext_l2_return_cover.lean
-  checkpoints/laws_external_20261130/results/ext_l2_triangular_return.lean
-  checkpoints/laws_external_20261130/results/ext_l2_deficit_order.lean
-  checkpoints/laws_external_20261130/PublicExcursion.lean
-)
-for src in "${excursion_files[@]}"; do
-  compile "$src"
-done
-
-# Signed-excess levels, local windows of height three and four, returning rows and
-# dense tight boundaries, in import order, then the public statements.
-lake build LeanCH.BR.BRWeightedCycleInterface LeanCH.BR.BRForcedOutSaturation LeanCH.BR.BRCyclicRowCap
-levels_files=(
-  checkpoints/laws_external_20261130/results/ext_dense_binary_control.lean
-  checkpoints/laws_external_20261130/results/ext_dense_tight_boundary.lean
-  checkpoints/laws_external_20261130/results/ext_dense_first_second.lean
-  checkpoints/laws_external_20261130/results/ext_diagonal_carrier.lean
-  checkpoints/laws_external_20261130/results/ext_l2_far_incidence.lean
-  checkpoints/laws_external_20261130/results/ext_l2_cut_degree.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_atd_cut.lean
-  checkpoints/laws_external_20261130/results/ext_l1_terminal_window.lean
-  checkpoints/laws_external_20261130/results/ext_l1_landing_cone.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_atd_predecessor.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_pair_credit.lean
-  checkpoints/laws_external_20261130/results/ext_l1_two_source_holes.lean
-  checkpoints/laws_external_20261130/results/ext_l1_spill_bank.lean
-  checkpoints/laws_external_20261130/results/ext_l1_exact_packets.lean
-  checkpoints/laws_external_20261130/results/ext_l1_height_frontier.lean
-  checkpoints/laws_external_20261130/results/ext_l1_shifted_window.lean
-  checkpoints/laws_external_20261130/results/ext_l1_height_four_raised.lean
-  checkpoints/laws_external_20261130/results/ext_l1_height_four.lean
-  checkpoints/laws_external_20261130/results/ext_l1_four_registered.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_window_peak.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_graph_window.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_window_level.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_excursion_trace.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_excursion_floor.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_excursion_price.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_excursion_level.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_geometric_trace.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_geometric_floor.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_geometric_level.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_saturation.lean
-  checkpoints/laws_external_20261130/results/ext_l1_landing_integral.lean
-  checkpoints/laws_external_20261130/results/ext_l1_ancestor_price.lean
-  checkpoints/laws_external_20261130/results/ext_l1_terminal_ancestors.lean
-  checkpoints/laws_external_20261130/results/ext_l1_adjacent_shadow.lean
-  checkpoints/laws_external_20261130/results/ext_l1_long_spill.lean
-  checkpoints/laws_external_20261130/results/ext_l1_packet_chain.lean
-  checkpoints/laws_external_20261130/results/ext_l1_interior_packet.lean
-  checkpoints/laws_external_20261130/results/ext_l1_paid_plateau.lean
-  checkpoints/laws_external_20261130/results/ext_l1_displaced_packet.lean
-  checkpoints/laws_external_20261130/results/ext_l1_four_terminal.lean
-  checkpoints/laws_external_20261130/results/ext_l1_terminal_tail_price.lean
-  checkpoints/laws_external_20261130/results/ext_l1_tail_forest.lean
-  checkpoints/laws_external_20261130/results/ext_l2_core_capacity.lean
-  checkpoints/laws_external_20261130/results/ext_l2_paid_words.lean
-  checkpoints/laws_external_20261130/results/ext_l2_zero_restart.lean
-  checkpoints/laws_external_20261130/results/ext_l2_last_exception.lean
-  checkpoints/laws_external_20261130/results/ext_l2_parent_profile.lean
-  checkpoints/laws_external_20261130/results/ext_l2_raw_multiplicity.lean
-  checkpoints/laws_external_20261130/results/ext_l2_signed_forward.lean
-  checkpoints/laws_external_20261130/results/ext_l2_reciprocal_return.lean
-  checkpoints/laws_external_20261130/results/ext_l2_shadow_sink.lean
-  checkpoints/laws_external_20261130/results/ext_returning_target.lean
-  checkpoints/laws_external_20261130/PublicLevels.lean
-)
-for src in "${levels_files[@]}"; do
-  compile "$src"
-done
-
-# Joint levels, the position-dependent pair price, acyclic terminal shells, the retained
-# suffix, the all-prefix rule and the successor assembly to CH, in import order, then the
-# public statements.
-assembly_files=(
-  checkpoints/laws_external_20261130/results/ext_inbox_joint_level.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_joint_enumerator.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_joint_registered.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_graph_trace.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_ramp_credit.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_ramp_joint.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_acyclic_discount.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_flat_suffix_order.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_flat_suffix_cases.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_flat_suffix_pattern.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_flat_suffix_receipt.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_prefix_window.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_prefix_returns.lean
   checkpoints/laws_external_20261130/results/ext_inbox_prefix_c2.lean
   checkpoints/laws_external_20261130/results/ext_inbox_prefix_level.lean
   checkpoints/laws_external_20261130/results/ext_inbox_prefix_fast.lean
   checkpoints/laws_external_20261130/results/ext_inbox_prefix_realization.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_degree_assembly.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_degree_residual.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_paired_induction.lean
-  checkpoints/laws_external_20261130/results/ext_inbox_paired_tests.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_ramp_credit.lean
   checkpoints/laws_external_20261130/PublicAssembly.lean
+  checkpoints/laws_external_20261130/results/ext_d3_exact_dominance.lean
+  checkpoints/laws_external_20261130/results/ext_dense_private_children.lean
+  checkpoints/laws_external_20261130/results/ext_d3_first_subdiagonal.lean
+  checkpoints/laws_external_20261130/results/ext_l2_return_cover.lean
+  checkpoints/laws_external_20261130/results/ext_l2_deficit_order.lean
+  checkpoints/laws_external_20261130/results/ext_l2_signed.lean
+  checkpoints/laws_external_20261130/results/ext_l2_triangular_return.lean
+  checkpoints/laws_external_20261130/PublicExcursion.lean
+  checkpoints/laws_external_20261130/results/ext_cover.lean
+  checkpoints/laws_external_20261130/results/ext_cover_pair_region.lean
+  checkpoints/laws_external_20261130/results/ext_excess_area.lean
+  checkpoints/laws_external_20261130/results/ext_residual_core.lean
+  checkpoints/laws_external_20261130/results/ext_residual_order_pair.lean
+  checkpoints/laws_external_20261130/results/ext_residual.lean
+  checkpoints/laws_external_20261130/PublicFrontier.lean
+  checkpoints/laws_external_20261130/results/ext_dense_tight_boundary.lean
+  checkpoints/laws_external_20261130/results/ext_dense_first_second.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_excursion_floor.lean
+  checkpoints/laws_external_20261130/results/ext_inbox_excursion_level.lean
+  checkpoints/laws_external_20261130/PublicLevels.lean
+  checkpoints/laws_external_20261130/PublicShapeRegistry.lean
+  checkpoints/pair_count_20261130/ext_pair_order.lean
+  checkpoints/pair_count_20261130/ext_strip_frontier.lean
+  checkpoints/pair_count_20261130/PublicPairCount.lean
+  checkpoints/pair_tilt_20261119/SwappedParentRoom.lean
+  checkpoints/puncture_law_20261119/RehomeExits.lean
+  checkpoints/puncture_law_20261119/ClosedSetExit.lean
+  checkpoints/shen_extension/JointBankGeometry.lean
+  checkpoints/shen_extension/JointBankFreshDiamond.lean
+  checkpoints/shen_extension/JointBankConstruction.lean
+  checkpoints/shen_extension/JointPairCounting.lean
+  checkpoints/shen_extension/JointBankChoice.lean
+  checkpoints/shen_extension/JointBankPrivateHeads.lean
+  checkpoints/shen_extension/JointBankParentChoice.lean
+  checkpoints/shen_extension/JointBankBinaryReturn.lean
+  checkpoints/shen_extension/JointBankPairLoad.lean
+  checkpoints/shen_extension/JointBankFreshRepair.lean
+  checkpoints/shen_extension/JointBankFreeTargets.lean
+  checkpoints/shen_extension/JointBankLockedPair.lean
+  checkpoints/shen_extension/JointBankTargetablePair.lean
+  checkpoints/shen_extension/TripleBankFreeRepair.lean
+  checkpoints/shen_extension/OneArcReturnBudget.lean
+  checkpoints/shen_extension/ReturnSignature.lean
+  checkpoints/shen_extension/CriticalReturnPool.lean
+  checkpoints/shen_extension/FourCycleMarkedReturns.lean
+  checkpoints/shen_extension/TwoPathReturnBudget.lean
+  checkpoints/shen_extension/FourCycleReturnSlack.lean
+  checkpoints/shen_extension/BankWalkReturnBudget.lean
+  checkpoints/shen_extension/WitnessTargetChoice.lean
+  checkpoints/shen_extension/ReverseTargetBudget.lean
+  checkpoints/shen_extension/TwoRowSharedBlockers.lean
+  checkpoints/shen_extension/MaximalBankTwoRows.lean
+  checkpoints/shen_extension/RotatedLockedRows.lean
+  checkpoints/shen_extension/RotatedThreeRows.lean
+  checkpoints/shen_extension/FourLayerReversal.lean
+  checkpoints/shen_extension/LabelledTrianglePatch.lean
+  checkpoints/shen_extension/FourLayerSharedSource.lean
+  checkpoints/shen_extension/FourTargetPayment.lean
+  checkpoints/shen_extension/FourTargetChoice.lean
+  checkpoints/shen_extension/JointBankOrderReplay.lean
+  checkpoints/shen_extension/PairPowerOrder.lean
+  checkpoints/shen_extension/PairPowerDomination.lean
+  checkpoints/shen_extension/PairPowerTransfer.lean
+  checkpoints/shen_extension/PairPowerDeletion.lean
+  checkpoints/shen_extension/FloorInduction.lean
+  checkpoints/shen_extension/TripleBankSelection.lean
+  checkpoints/shen_extension/TripleBankMenu.lean
+  checkpoints/shen_extension/TwoSinkPayer.lean
+  checkpoints/shen_extension/BankRefinementReplay.lean
+  checkpoints/shen_extension/BlockSlack.lean
+  checkpoints/shen_extension/BoundaryDebtColumns.lean
+  checkpoints/shen_extension/RectangleMissingHeads.lean
+  checkpoints/shen_extension/MarkedRectangleRows.lean
+  checkpoints/shen_extension/LabelledCompromiseRecipe.lean
+  checkpoints/shen_extension/CompromiseReceiverReplay.lean
+  checkpoints/shen_extension/PhysicalReceiverRows.lean
+  checkpoints/shen_extension/ReceiverColumnBudget.lean
+  checkpoints/shen_extension/ReceiverFullHead.lean
+  checkpoints/shen_extension/ReceiverSourceFrontier.lean
+  checkpoints/shen_extension/BoundaryShortRowReturn.lean
+  checkpoints/shen_extension/ReceiverReturnFork.lean
+  checkpoints/shen_extension/ReceiverBankReplay.lean
+  checkpoints/shen_extension/ReceiverReadyReplay.lean
+  checkpoints/shen_extension/ReceiverReturnCapacity.lean
+  checkpoints/shen_extension/ReceiverTightReturns.lean
+  checkpoints/shen_extension/ReceiverTurnCounts.lean
+  checkpoints/shen_extension/ReceiverParentDebt.lean
+  checkpoints/shen_extension/ReceiverLastArcCut.lean
+  checkpoints/shen_extension/ReceiverShortcutPrice.lean
+  checkpoints/shen_extension/ReceiverCommonRepair.lean
+  checkpoints/shen_extension/ReceiverFullBankCover.lean
+  checkpoints/shen_extension/ReceiverCoveredColumns.lean
+  checkpoints/shen_extension/ReceiverCoverCatalog.lean
+  checkpoints/shen_extension/ReceiverMenuRepair.lean
+  checkpoints/shen_extension/ReceiverOneCover.lean
+  checkpoints/shen_extension/ReceiverOneCoverReplay.lean
+  checkpoints/shen_extension/CoverageContradictions.lean
+  checkpoints/shen_extension/ReceiverProtectedMenu.lean
+  checkpoints/shen_extension/BoundaryTightParentReach.lean
+  checkpoints/shen_extension/BoundaryParentQuota.lean
+  checkpoints/shen_extension/BoundaryReceiverWitness.lean
+  checkpoints/shen_extension/CHExitSuppliers.lean
+  checkpoints/shen_extension/CatalogSyncStructuralBounds.lean
+  checkpoints/shen_extension/CHRootExclusions.lean
+  checkpoints/shen_extension/CHRuleCatalog.lean
+  checkpoints/shen_extension/CatalogFamilyPayments.lean
+  checkpoints/shen_extension/CatalogFamilyPaymentsTest.lean
+  checkpoints/shen_extension/CatalogLinearReplayTest.lean
+  checkpoints/subdiagonal/RowPacking.lean
+  checkpoints/subdiagonal/Order.lean
+  checkpoints/subdiagonal/CapstoneEntry.lean
+  checkpoints/shen_extension/CatalogSyncBridges.lean
+  checkpoints/shen_extension/CatalogSyncEndpoint.lean
+  checkpoints/shen_extension/CatalogSyncFisher.lean
+  checkpoints/shen_extension/CatalogSyncFisherCarriers.lean
+  checkpoints/shen_extension/CatalogSyncFisherGeometry.lean
+  checkpoints/shen_extension/CatalogSyncFisherLaws.lean
+  checkpoints/shen_extension/CatalogSyncGraphClasses.lean
+  checkpoints/shen_extension/CatalogSyncNative.lean
+  checkpoints/shen_extension/CatalogSyncOrderLaws.lean
+  checkpoints/shen_extension/CatalogSyncReplayTest.lean
+  checkpoints/subdiagonal/Winding.lean
+  checkpoints/shen_extension/CatalogSyncStructure.lean
+  checkpoints/shen_extension/CommonCoreCompression.lean
+  checkpoints/shen_extension/CommonCoreGrowth.lean
+  checkpoints/shen_extension/CommonHeadLastCut.lean
+  checkpoints/shen_extension/CommonHeadTwoLayerCut.lean
+  checkpoints/shen_extension/CommonHeadCutCore.lean
+  checkpoints/shen_extension/CommonHeadCutDepth.lean
+  checkpoints/shen_extension/CommonHeadCutReplay.lean
+  checkpoints/shen_extension/CommonCoreReplay.lean
+  checkpoints/shen_extension/SingleArcCyclePrices.lean
+  checkpoints/shen_extension/SingleArcCycleHead.lean
+  checkpoints/shen_extension/SingleArcCycleBalance.lean
+  checkpoints/shen_extension/CycleHitMass.lean
+  checkpoints/shen_extension/SingleArcCycleSlope.lean
+  checkpoints/shen_extension/SingleArcCycleSparse.lean
+  checkpoints/shen_extension/SingleArcCommonTilt.lean
+  checkpoints/shen_extension/SingleArcCommonParent.lean
+  checkpoints/shen_extension/CommonParentRepair.lean
+  checkpoints/shen_extension/PrefixPromotion.lean
+  checkpoints/shen_extension/CompletedDegreeClimb.lean
+  checkpoints/shen_extension/CompromiseTenTransfer.lean
+  checkpoints/shen_extension/TwoReceiverIntersection.lean
+  checkpoints/shen_extension/CornerResidualJoint.lean
+  checkpoints/shen_extension/CornerHeadRecurrence.lean
+  checkpoints/shen_extension/CornerBlockPayment.lean
+  checkpoints/shen_extension/CornerBlockExchange.lean
+  checkpoints/shen_extension/CornerBlockSubstitution.lean
+  checkpoints/shen_extension/CornerBlockInterval.lean
+  checkpoints/shen_extension/CornerBlockRegular.lean
+  checkpoints/shen_extension/CornerBlockTower.lean
+  checkpoints/shen_extension/CornerTowerPayment.lean
+  checkpoints/shen_extension/ReceiverMixture.lean
+  checkpoints/shen_extension/ReceiverRetry.lean
+  checkpoints/shen_extension/ReceiverRetryMerge.lean
+  checkpoints/shen_extension/CorridorOriginalBills.lean
+  checkpoints/shen_extension/WeightedSeymourWitness.lean
+  checkpoints/shen_extension/FlatParentColumns.lean
+  checkpoints/shen_extension/CrossedReturnRepair.lean
+  checkpoints/shen_extension/CyclicLayerCount.lean
+  checkpoints/shen_extension/CyclicLayerReplay.lean
+  checkpoints/shen_extension/DisjointCutCapacity.lean
+  checkpoints/shen_extension/DistinctReceiverReplayTest.lean
+  checkpoints/shen_extension/EndpointLayerControl.lean
+  checkpoints/shen_extension/FamilyWorklistReplay.lean
+  checkpoints/shen_extension/FeederPrivateHeadDescent.lean
+  checkpoints/shen_extension/FeederPrivateHeadRepair.lean
+  checkpoints/shen_extension/FeederProtectedReceiver.lean
+  checkpoints/shen_extension/FeederDegreeSignature.lean
+  checkpoints/shen_extension/FeederComparisonClosure.lean
+  checkpoints/shen_extension/FeederCyclePeriod.lean
+  checkpoints/shen_extension/FeederReceiverMultiplicity.lean
+  checkpoints/shen_extension/FeederCycleSpill.lean
+  checkpoints/shen_extension/FeederJoinedComparisons.lean
+  checkpoints/shen_extension/FeederNativeDirections.lean
+  checkpoints/shen_extension/FeederRetainedIncidence.lean
+  checkpoints/shen_extension/FeederStrictReplay.lean
+  checkpoints/shen_extension/FlatSeymourVertex.lean
+  checkpoints/shen_extension/FlatTwoWitnesses.lean
+  checkpoints/shen_extension/HeadSlotReplay.lean
+  checkpoints/shen_extension/IndependentReturnGeometry.lean
+  checkpoints/shen_extension/InsertionTests.lean
+  checkpoints/shen_extension/InsertionTestCatalog.lean
+  checkpoints/shen_extension/IntegratedGraphRules.lean
+  checkpoints/shen_extension/IntegratedGraphRulesTest.lean
+  checkpoints/shen_extension/IntervalArcRecurrence.lean
+  checkpoints/shen_extension/IrregularBlockPacking.lean
+  checkpoints/shen_extension/LayerWindowReach.lean
+  checkpoints/shen_extension/LayerWindowReturn.lean
+  checkpoints/shen_extension/LayerWindowPayment.lean
+  checkpoints/shen_extension/LayerNativePrefix.lean
+  checkpoints/shen_extension/LayerQuotaPrefix.lean
+  checkpoints/shen_extension/R10WideTail.lean
+  checkpoints/shen_extension/LayerTwoSourcePayment.lean
+  checkpoints/shen_extension/LayerClosedTop.lean
+  checkpoints/shen_extension/LayerTwoEnded.lean
+  checkpoints/shen_extension/LayerThirdPayment.lean
+  checkpoints/shen_extension/LayerThirdCircle.lean
+  checkpoints/shen_extension/LayerBoundaryDistance.lean
+  checkpoints/shen_extension/LayerInitialPayment.lean
+  checkpoints/shen_extension/LayerPrefixDegreeSum.lean
+  checkpoints/shen_extension/LayerDiagonalPayment.lean
+  checkpoints/shen_extension/LayerFourthFloor.lean
+  checkpoints/shen_extension/LayerWindowManyTails.lean
+  checkpoints/shen_extension/LayerUnitWidePayment.lean
+  checkpoints/shen_extension/R10FifthPatterns.lean
+  checkpoints/shen_extension/LayerFifthFloor.lean
+  checkpoints/shen_extension/MarkedRepairReplayTest.lean
+  checkpoints/shen_extension/PuncturedSquareRoles.lean
+  checkpoints/shen_extension/MinimumOrbitEscape.lean
+  checkpoints/shen_extension/TriangleReachableRoles.lean
+  checkpoints/shen_extension/MarkedRolePayment.lean
+  checkpoints/shen_extension/ReverseReachPayment.lean
+  checkpoints/shen_extension/ReachSlotMatching.lean
+  checkpoints/shen_extension/PricedReachAssignments.lean
+  checkpoints/shen_extension/ParentReachCapacity.lean
+  checkpoints/shen_extension/ReservedReachDebt.lean
+  checkpoints/shen_extension/OldCorridorCapacity.lean
+  checkpoints/shen_extension/OpposedExteriorCapacity.lean
+  checkpoints/shen_extension/PackingForwardReplay.lean
+  checkpoints/shen_extension/PivotPriceBarrier.lean
+  checkpoints/shen_extension/PunctureDiscrepancy.lean
+  checkpoints/shen_extension/PunctureFlowCapstone.lean
+  checkpoints/shen_extension/RankedContractionReplayTest.lean
+  checkpoints/shen_extension/RankedThinning.lean
+  checkpoints/shen_extension/RankedReachPrice.lean
+  checkpoints/shen_extension/ReachInversePrices.lean
+  checkpoints/shen_extension/ReceiverRemoteBalance.lean
+  checkpoints/shen_extension/ReceiverPrivateReturn.lean
+  checkpoints/shen_extension/ReceiverPrivateReturnReplay.lean
+  checkpoints/shen_extension/ReceiverPrivatePacking.lean
+  checkpoints/shen_extension/ReceiverAlignedReplay.lean
+  checkpoints/shen_extension/ReceiverTwoLoss.lean
+  checkpoints/shen_extension/ReceiverBank.lean
+  checkpoints/shen_extension/ReceiverBankPrice.lean
+  checkpoints/shen_extension/ReceiverNeutralQuota.lean
+  checkpoints/shen_extension/ReceiverPrivateExits.lean
+  checkpoints/shen_extension/ReceiverMarkedRoot.lean
+  checkpoints/shen_extension/ReceiverMarkedRootTest.lean
+  checkpoints/shen_extension/ReceiverSharedBank.lean
+  checkpoints/shen_extension/RecursivePrefixReplayTest.lean
+  checkpoints/shen_extension/ReturnCycleOmissions.lean
+  checkpoints/shen_extension/ReturnIncidenceAntichain.lean
+  checkpoints/shen_extension/ReturnPruning.lean
+  checkpoints/shen_extension/ReturnParentCounting.lean
+  checkpoints/shen_extension/ReturnParentWidth.lean
+  checkpoints/shen_extension/ReturnRectangleDensity.lean
+  checkpoints/shen_extension/ReturnRowPrices.lean
+  checkpoints/shen_extension/ReturnSuffixCover.lean
+  checkpoints/shen_extension/RootLowerQuotas.lean
+  checkpoints/shen_extension/RootLowerQuotasTest.lean
+  checkpoints/shen_extension/SecondNeighbourTransport.lean
+  checkpoints/shen_extension/ShellExcessFork.lean
+  checkpoints/shen_extension/ShellTransferCatalog.lean
+  checkpoints/shen_extension/ShortSplitExterior.lean
+  checkpoints/shen_extension/SingleArcCyclePivot.lean
+  checkpoints/shen_extension/SingleArcLocalSignExample.lean
+  checkpoints/shen_extension/TriangleIntervalResponse.lean
+  checkpoints/shen_extension/SingleArcNeighbourWitness.lean
+  checkpoints/shen_extension/StrictMergeSignControl.lean
+  checkpoints/shen_extension/TallBankTransfer.lean
+  checkpoints/shen_extension/TallBankTransferBudget.lean
+  checkpoints/shen_extension/TallBankTransferFibre.lean
+  checkpoints/shen_extension/TallBankTransferReplay.lean
+  checkpoints/shen_extension/TallBankTransferStrong.lean
+  checkpoints/shen_extension/TallBankTransferStrongReplay.lean
+  checkpoints/shen_extension/TallBankTransferWitness.lean
+  checkpoints/shen_extension/TallBankTransferWitnessReplay.lean
+  checkpoints/shen_extension/TerminalLayerReturns.lean
+  checkpoints/shen_extension/TwoHeadAncestorReplay.lean
+  checkpoints/shen_extension/TwoSidedPuncture.lean
+  checkpoints/shen_extension/UnitRowPacking.lean
+  checkpoints/shen_extension/WakeAfterPremiseTest.lean
+  checkpoints/shen_extension/WideCutoffOrder.lean
+  checkpoints/subdiagonal/BlockExits.lean
+  checkpoints/subdiagonal/FanRing.lean
+  checkpoints/subdiagonal/FanRingOne.lean
+  checkpoints/subdiagonal/ExteriorExcursion.lean
+  checkpoints/subdiagonal/CycleSpliceDescent.lean
 )
-for src in "${assembly_files[@]}"; do
+for src in "${capstone_files[@]}"; do
   compile "$src"
 done
-
-lake build LeanCH.CompromiseFrameGrowth LeanCH.CompromiseTenLocal LeanCH.CompromiseSurplus \
-  LeanCH.CHWeightSeparation LeanCH.CompromiseWeighted
-compile "checkpoints/compromise_generic_20261201/cg_Frame.lean"
-compile "checkpoints/compromise_generic_20261201/cg_MixedTransport.lean"
-for module in el_Frame el_SharpTransport el_FourCore el_Eight el_NineNoReturn el_NineReturns el_Remaining el_Order el_ParentThreshold; do
-  compile "checkpoints/compromise_eleven_20261201/$module.lean"
-done
-compile "checkpoints/compromise_generic_20261201/cg_CyclicPotential.lean"
-
-# Plan A strip kernel (graded ball laws, ABCZ harmonic potential, blow-up transfer)
-# and core-surplus boosted pair-count frontiers (V1: r >= 80, q >= r + 10; V2: r >= 43, q >= r + 2, 37 open cells).
-lake build LeanCH.BR.BRq3Base LeanCH.BR.BRWideFirstFunnel LeanCH.BR.BR66Cycle
-for src in \
-  checkpoints/kernel_20261201/kn_GradedKernelBase.lean \
-  checkpoints/kernel_20261201/PublicGradedKernel.lean \
-  checkpoints/kernel_20261201/kn_PairBoost.lean \
-  checkpoints/kernel_20261201/v2certs/Defs.lean; do
-  compile "$src"
-done
-v2_shards=(
-  checkpoints/kernel_20261201/v2certs/Exc01.lean
-  checkpoints/kernel_20261201/v2certs/Exc02.lean
-  checkpoints/kernel_20261201/v2certs/Exc03.lean
-  checkpoints/kernel_20261201/v2certs/Exc04.lean
-  checkpoints/kernel_20261201/v2certs/Direct01.lean
-  checkpoints/kernel_20261201/v2certs/Direct02.lean
-  checkpoints/kernel_20261201/v2certs/Direct03.lean
-  checkpoints/kernel_20261201/v2certs/Direct04.lean
-  checkpoints/kernel_20261201/v2certs/Direct05.lean
-  checkpoints/kernel_20261201/v2certs/Direct06.lean
-  checkpoints/kernel_20261201/v2certs/Direct07.lean
-  checkpoints/kernel_20261201/v2certs/Direct08.lean
-  checkpoints/kernel_20261201/v2certs/Direct09.lean
-  checkpoints/kernel_20261201/v2certs/Direct10.lean
-  checkpoints/kernel_20261201/v2certs/Direct11.lean
-  checkpoints/kernel_20261201/v2certs/Direct12.lean
-  checkpoints/kernel_20261201/v2certs/Direct13.lean
-  checkpoints/kernel_20261201/v2certs/Direct14.lean
-  checkpoints/kernel_20261201/v2certs/Direct15.lean
-  checkpoints/kernel_20261201/v2certs/Direct16.lean
-  checkpoints/kernel_20261201/v2certs/Direct17.lean
-  checkpoints/kernel_20261201/v2certs/Direct18.lean
-  checkpoints/kernel_20261201/v2certs/Direct19.lean
-  checkpoints/kernel_20261201/v2certs/Direct20.lean
-  checkpoints/kernel_20261201/v2certs/Direct21.lean
-  checkpoints/kernel_20261201/v2certs/Direct22.lean
-  checkpoints/kernel_20261201/v2certs/Direct23.lean
-  checkpoints/kernel_20261201/v2certs/Direct24.lean
-  checkpoints/kernel_20261201/v2certs/Direct25.lean
-  checkpoints/kernel_20261201/v2certs/Direct26.lean
-  checkpoints/kernel_20261201/v2certs/Direct27.lean
-  checkpoints/kernel_20261201/v2certs/Direct28.lean
-  checkpoints/kernel_20261201/v2certs/Direct29.lean
-)
-for ((i = 0; i < ${#v2_shards[@]}; i += 2)); do
-  compile "${v2_shards[i]}" &
-  p1=$!
-  if (( i + 1 < ${#v2_shards[@]} )); then
-    compile "${v2_shards[i+1]}" &
-    p2=$!
-    wait "$p1"
-    wait "$p2"
-  else
-    wait "$p1"
-  fi
-done
-for src in \
-  checkpoints/kernel_20261201/kn_PairBoostV2Certs.lean \
-  checkpoints/kernel_20261201/kn_PairBoostV2.lean \
-  checkpoints/kernel_20261201/PublicPairBoost.lean \
-  checkpoints/PublicFrontier.lean; do
-  compile "$src"
-done
-
-# Complete above-the-diagonal Caccetta-Haggkvist theorem (all q >= r, zero open cells).
-lake build LeanCH.BR.BRq2 LeanCH.BR.BRq3Base
-for src in \
-  checkpoints/above_diagonal/Core.lean \
-  checkpoints/above_diagonal/DPFloor.lean \
-  checkpoints/subdiagonal/RetainedJump.lean \
-  checkpoints/above_diagonal/RelV.lean \
-  checkpoints/above_diagonal/WideTopExcursion.lean \
-  checkpoints/above_diagonal/AnalyticTail.lean \
-  checkpoints/above_diagonal/CertsDefs.lean; do
-  compile "$src"
-done
-above_diag_shards=(
-  checkpoints/above_diagonal/certs/Shard01.lean
-  checkpoints/above_diagonal/certs/Shard02.lean
-  checkpoints/above_diagonal/certs/Shard03.lean
-  checkpoints/above_diagonal/certs/Shard04.lean
-  checkpoints/above_diagonal/certs/Shard05.lean
-  checkpoints/above_diagonal/certs/Shard06.lean
-  checkpoints/above_diagonal/certs/Shard07.lean
-  checkpoints/above_diagonal/certs/Shard08.lean
-)
-for src in "${above_diag_shards[@]}"; do
-  compile "$src"
-done
-for src in \
-  checkpoints/above_diagonal/FiniteCerts.lean \
-  checkpoints/above_diagonal/AboveDiagonalAll.lean; do
-  compile "$src"
-done
-
-for module in RowPacking Order Winding CapstoneEntry BlockExits FanRing FanRingOne ExteriorExcursion \
-  CycleSpliceDescent CycleAnchorWindow EndpointChoiceControl TightTen; do
-  compile "checkpoints/subdiagonal/$module.lean"
-done
-
-# Exact finite-n zero-blowup N = 4 layered-ball + co-in-ball distance flag-algebra bound
-# (q = 4: 21 * n <= 80 * r, alpha = 0.26250, n / r >= 3.8095).
-lake build LeanCH.BR.CH.Conjecture
-for src in \
-  checkpoints/dist_flag_n4_20261203/DistFlagN4Base.lean \
-  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Data.lean; do
-  compile "$src"
-done
-dist_flag_n4_shards=(
-  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_0.lean
-  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_1.lean
-  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_2.lean
-  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_3.lean
-  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_4.lean
-  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_5.lean
-  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_6.lean
-  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4Eval_7.lean
-)
-for ((i = 0; i < ${#dist_flag_n4_shards[@]}; i += 2)); do
-  compile "${dist_flag_n4_shards[i]}" &
-  p1=$!
-  if (( i + 1 < ${#dist_flag_n4_shards[@]} )); then
-    compile "${dist_flag_n4_shards[i+1]}" &
-    p2=$!
-    wait "$p1"
-    wait "$p2"
-  else
-    wait "$p1"
-  fi
-done
-for src in \
-  checkpoints/dist_flag_n4_20261203/DistFlagN4_q4.lean \
-  checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean; do
-  compile "$src"
-done
-
-# Universal zero-blowup distance flag-algebra bounds (q = 3, 5, 6):
-#   q = 3 (N = 4): 17 * n <= 49 * r (alpha = 0.34694, n / r <= 2.8824)
-#   q = 5 (N = 3): 43 * n <= 200 * r (alpha = 0.21500, n / r <= 4.6512)
-#   q = 6 (N = 3):  9 * n <= 50 * r (alpha = 0.18000, n / r <= 5.5556)
-compile "checkpoints/dist_flag_univ_20261203/DistFlagUnivBase.lean"
-compile "checkpoints/dist_flag_univ_20261203/DistFlagUniv_q5.lean" &
-p1=$!
-compile "checkpoints/dist_flag_univ_20261203/DistFlagUniv_q6.lean" &
-p2=$!
-wait "$p1"
-wait "$p2"
-for src in \
-  checkpoints/dist_flag_univ_20261203/DistFlagUniv_q3Data.lean \
-  checkpoints/dist_flag_univ_20261203/DistFlagUniv_q3.lean \
-  checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean; do
-  compile "$src"
-done
-
-# Count opposite two-step paths and exclude graphs with no neutral K3,3.
-compile "checkpoints/compromise_generic_20261201/cg_NeighbourhoodBudget.lean"
-compile "checkpoints/compromise_generic_20261201/cg_MaxRoot.lean"
-compile "checkpoints/compromise_eleven_20261201/el_FlagWeights.lean"
-compile "checkpoints/compromise_eleven_20261201/el_FlagLocal.lean"
-compile "checkpoints/compromise_generic_20261201/cg_FourChecks.lean"
-compile "checkpoints/compromise_generic_20261201/cg_BudgetTable.lean"
-compile "checkpoints/compromise_generic_20261201/cg_RootColours.lean"
-compile "checkpoints/compromise_generic_20261201/cg_RowReplacement.lean"
-compile "checkpoints/triangle_arbitrary_20261202/extremal/OppositePathsCore.lean"
-compile "checkpoints/triangle_arbitrary_20261202/NeutralRectangle.lean"
-
-# Finite flag bounds and their lexicographic strengthening.
-flag_sos_files=(
-  checkpoints/flag_sos_20261202/FlagSOSBase.lean
-  checkpoints/flag_sos_20261202/TriangleAmplification.lean
-  checkpoints/flag_sos_20261202/CanonBase.lean
-  checkpoints/flag_sos_20261202/TriFreeCanon5.lean
-  checkpoints/flag_sos_20261202/FlagSOSN5.lean
-  checkpoints/flag_sos_20261202/Canon6Base.lean
-  checkpoints/flag_sos_20261202/Canon6Data.lean
-  checkpoints/flag_sos_20261202/TriFreeCanon6_0.lean
-  checkpoints/flag_sos_20261202/TriFreeCanon6_1.lean
-  checkpoints/flag_sos_20261202/TriFreeCanon6_2.lean
-  checkpoints/flag_sos_20261202/TriFreeCanon6_3.lean
-  checkpoints/flag_sos_20261202/TriFreeCanon6.lean
-  checkpoints/flag_sos_20261202/FlagSOSN6Base.lean
-  checkpoints/flag_sos_20261202/FlagSOSN6Data.lean
-  checkpoints/flag_sos_20261202/FlagSOSN6Eval_0.lean
-  checkpoints/flag_sos_20261202/FlagSOSN6Eval_1.lean
-  checkpoints/flag_sos_20261202/FlagSOSN6Eval_2.lean
-  checkpoints/flag_sos_20261202/FlagSOSN6Eval_3.lean
-  checkpoints/flag_sos_20261202/FlagSOSN6.lean
-  checkpoints/flag_sos_20261202/FlagSOSN6T4Base.lean
-  checkpoints/flag_sos_20261202/FlagSOSN6T0Base.lean
-  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Data.lean
-  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_0.lean
-  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_1.lean
-  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_2.lean
-  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50Eval_3.lean
-  checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean
-  checkpoints/flag_sos_20261202/PublicFlagSOS.lean
-  checkpoints/flag_sos_20261202/DistFlagN3Base.lean
-  checkpoints/flag_sos_20261202/DistFlagN3_q4.lean
-  checkpoints/flag_sos_20261202/DistFlagN3_q5.lean
-  checkpoints/flag_sos_20261202/DistFlagN3_q6.lean
-  checkpoints/flag_sos_20261202/DistFlagN3_q7.lean
-  checkpoints/flag_sos_20261202/DistFlagN3_q8.lean
-  checkpoints/flag_sos_20261202/PublicDistFlagN3.lean
-)
-for src in "${flag_sos_files[@]}"; do
-  compile "$src"
-done
-
-compile "checkpoints/tensor_pricing/NeighbourBudget.lean"
-compile "checkpoints/tensor_pricing/SpectralPrice.lean"
-
-# Weighted second neighborhoods. Later modules use the earlier Fisher lifts.
-for module in Fisher SullivanBridge Substitution Saturation SafeCompletion LocalHeads Circle NearMatching Nash PrincipalNash NashClasses NashQClasses ArcDeletion FourWay FractionalStar TerminalTournament ForkSupport SeymourCompatibility SevenHole SeymourHomotopy ImbalancedCore MixedCertificates FisherInduction ForkMissingStar ForkQuantitative FisherObstructions ForkMatching MatchingCancellation InRound RelaxedDeletion MixedRigidity EndpointInverse; do
-  compile "checkpoints/fisher_ssnc/$module.lean"
-done
-compile "checkpoints/fisher_ssnc/TwoCellSmallRow.lean"
-
-# Weighted generalized Seymour and the all-q minimax bound.
-for module in GrowthBalls GrowthDeletion GeneralizedSeymour AllQGrowth OutdegreeGrowth EndpointCone EndpointCuts PruningSeeds EndpointDistributions EndpointLocalCuts EndpointMixtures EndpointArithmetic; do
-  compile "checkpoints/fisher_ssnc/$module.lean"
-done
-
-# Four-vertex triangle certificate with all three-root subset cuts available.
-compile "checkpoints/fisher_ssnc/CdfDistFlagData.lean"
-compile "checkpoints/fisher_ssnc/CdfDistFlag.lean"
-for module in CdfLaw CdfMoment CdfRoot CdfVarianceFlagData CdfVarianceFlag; do
-  compile "checkpoints/fisher_ssnc/$module.lean"
-done
-
-# Five-vertex triangle certificate. Each shard checks its orbit sums and rooted cuts.
-for module in FiveTypes FiveCuts FiveSym FiveBound FiveData FiveGram FiveCheck FiveOrbit FiveCatalog; do
-  compile "checkpoints/fisher_ssnc/$module.lean"
-done
-for i in 0 2 4 6; do
-  compile "checkpoints/fisher_ssnc/FiveEval$i.lean" &
-  p1=$!
-  compile "checkpoints/fisher_ssnc/FiveEval$((i+1)).lean" &
-  p2=$!
-  wait "$p1"
-  wait "$p2"
-done
-compile "checkpoints/fisher_ssnc/FiveTriangle.lean"
-
-for module in CatalogSyncStructuralBounds CHRootExclusions CHRuleCatalog CatalogRuleRegistration CatalogSyncBridges CatalogSyncEndpoint \
-  CatalogSyncNative CatalogSyncFisher CatalogSyncGraphClasses CatalogSyncOrderLaws CatalogSyncFisherLaws CatalogSyncFisherCarriers CatalogSyncFisherGeometry CatalogSyncStructure CatalogLinearReplayTest CatalogSyncReplayTest; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-for module in CatalogFamilyPayments CatalogFamilyPaymentsTest IntegratedGraphRules IntegratedGraphRulesTest; do
-  compile "checkpoints/shen_extension/$module.lean"
-done
-
-compile "checkpoints/gate6/InverseSignCritical.lean"
-compile "checkpoints/gate6/InverseSignCofactor.lean"
-compile "checkpoints/gate6/LabelledEqualizer.lean"
-compile "checkpoints/gate6/ShellConnectivity.lean"
-compile "checkpoints/gate6/DegreeSevenShell.lean"
-compile "checkpoints/gate6/DegreeSevenSixHost.lean"
-compile "checkpoints/gate6/DegreeSevenExceptional.lean"
-compile "checkpoints/gate6/MissedTargetCounting.lean"
-compile "checkpoints/gate6/MissedTargetReplay.lean"
-compile "checkpoints/gate6/MissedTargetReplayTest.lean"
-compile "checkpoints/gate6/ReplayCatalog.lean"
-compile "checkpoints/gate6/ReplayCatalogTest.lean"
-
-# Additional graph-family proofs checked before the capstone replay.
-lake build LeanCH.CompromiseTenSubsetCount
-compile "checkpoints/shen_extension/BankRule.lean"
-compile "checkpoints/shen_extension/CompletedDegreeClimb.lean"
-compile "checkpoints/shen_extension/ExcessDelay.lean"
-compile "checkpoints/shen_extension/FragmentPattern.lean"
-compile "checkpoints/shen_extension/InDegreeFloor.lean"
-compile "checkpoints/shen_extension/LawL2.lean"
-compile "checkpoints/shen_extension/PivotPriceBarrier.lean"
-compile "checkpoints/shen_extension/RankedThinning.lean"
-compile "checkpoints/shen_extension/ShapeClimbMono4.lean"
-compile "checkpoints/shen_extension/TopRowFloors.lean"
-compile "checkpoints/shen_extension/WeightedSeymourWitness.lean"
-compile "checkpoints/flag_sos_20261202/WitnessedFlagBase.lean"
-compile "checkpoints/shen_extension/CompromiseTenTransfer.lean"
-compile "checkpoints/shen_extension/FlatParentColumns.lean"
-compile "checkpoints/shen_extension/LawL2Proof.lean"
-compile "checkpoints/shen_extension/RankedReachPrice.lean"
-compile "checkpoints/shen_extension/CrossedReturnRepair.lean"
-compile "checkpoints/shen_extension/FlatBalanceTest.lean"
-compile "checkpoints/shen_extension/RankedThinningReplayTest.lean"
-compile "checkpoints/shen_extension/FlatBackward.lean"
-compile "checkpoints/shen_extension/FlatParentColumnsReplayTest.lean"
-compile "checkpoints/shen_extension/ReturnPruning.lean"
-compile "checkpoints/shen_extension/FlatOutside.lean"
-compile "checkpoints/shen_extension/ReturnParentCounting.lean"
-compile "checkpoints/shen_extension/FlatDefective.lean"
-compile "checkpoints/shen_extension/ReturnParentWidth.lean"
-compile "checkpoints/shen_extension/FlatAllDefective.lean"
-compile "checkpoints/shen_extension/ReturnRectangleDensity.lean"
-compile "checkpoints/shen_extension/CrossedReturnRepairBoundaryTest.lean"
-compile "checkpoints/shen_extension/FlatFloor.lean"
-compile "checkpoints/shen_extension/ReturnPruningReplayTest.lean"
-compile "checkpoints/shen_extension/FlatLevels.lean"
-compile "checkpoints/shen_extension/FlatSecondLayer.lean"
-compile "checkpoints/shen_extension/FlatGrowth.lean"
 
 echo "Checkpoint files: $compiled compiled, $skipped up to date."
 ci_report

@@ -1,5 +1,0 @@
-/content/tri-general-support-deps/pandas/core/arrays/masked.py:63: UserWarning: Pandas requires version '1.5.0' or newer of 'bottleneck' (version '1.4.2' currently installed).
-  from pandas.core import (
-size 5 mass at most 36 status INFEASIBLE
-size 6 mass at most 36 status OPTIMAL
-rows [[], [0, 2, 5], [0, 4, 5], [0, 1, 5], [0, 3, 5], []] weights [4, 1, 1, 1, 1, 4] in [4, 1, 1, 1, 1, 4] out [0, 9, 9, 9, 9, 0]

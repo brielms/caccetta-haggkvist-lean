@@ -1,6 +1,0 @@
-points=[(13, 16)] forward=[[3, 4], [10, 13]] strict=True columns=4287
-/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
-  warnings.warn(
-solver=CLARABEL status=optimal_inaccurate slack=7.386749256516902e-05
-integer square factors=138
-exact minimum=9997669552 samples=4287 squares=45 file=/content/tri14-ratio-10-13.dual.json

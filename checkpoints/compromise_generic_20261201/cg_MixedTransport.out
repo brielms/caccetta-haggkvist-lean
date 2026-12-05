@@ -1,3 +1,0 @@
-'CH.CompromiseGeneric.mixed_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CH.CompromiseGeneric.mixed_transport_second' depends on axioms: [propext, Classical.choice, Quot.sound]
-EXIT 0

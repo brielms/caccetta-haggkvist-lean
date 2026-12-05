@@ -1,3 +1,0 @@
-base=16 minimum=86086656289205312394498965 minimum_slope=-60427700794458129194050542042 exact_degree_interval=16..16 endpoint=18 margin=-114834613948514062824622573797
-search first=16 last=18 ray=False samples=10884
-seed squares=1216 status=1 Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)

@@ -1,5 +1,0 @@
-n=39 d=13 h=13 neutral=12 returns=None k=4 types=1429 simple=True underpaid=False status=0 seconds_limit=80
-n=39 d=13 h=14 neutral=11 returns=None k=4 types=1429 simple=True underpaid=False status=0 seconds_limit=80
-n=39 d=13 h=15 neutral=10 returns=None k=4 types=1429 simple=True underpaid=False status=0 seconds_limit=80
-n=39 d=13 h=16 neutral=9 returns=None k=4 types=1429 simple=True underpaid=False status=2 seconds_limit=80
-  exact integer minimum=99892 certificate=/content/tri13-duals/n39_d13_h16_rpooled.json

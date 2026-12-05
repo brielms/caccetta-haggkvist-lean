@@ -1,5 +1,0 @@
-columns=5261 equations=5210 inequalities=2427 cones=43
-/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
-  warnings.warn(
-solver=CLARABEL status=optimal_inaccurate slack=2.8848705930976515e-06
-integer square factors=0

@@ -1,4 +1,0 @@
-n=51 d=17 h=18 r=1 max_count=-1 samples=2668
-solver=CLARABEL status=optimal slack=3.468159112676613e-05
-full dual grid=16384 exact minimum=2257554969420245651321332168 scale=100000000000000000000000000000000
-exact certificate samples=2668 squares=551 file=/content/tri17-switch-all-14-any-any-cone.json

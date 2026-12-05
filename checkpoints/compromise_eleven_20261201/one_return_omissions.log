@@ -1,7 +1,0 @@
-returns=1 targets=True largest_return_omissions=4 status=UNKNOWN time=35.0
-returns=1 targets=True largest_return_omissions=5 status=UNKNOWN time=35.0
-returns=1 targets=True largest_return_omissions=6 status=UNKNOWN time=35.0
-returns=1 targets=True largest_return_omissions=7 status=UNKNOWN time=35.0
-returns=1 targets=True largest_return_omissions=8 status=UNKNOWN time=35.0
-returns=1 targets=True largest_return_omissions=9 status=UNKNOWN time=35.0
-returns=1 targets=True largest_return_omissions=10 status=INFEASIBLE time=0.0

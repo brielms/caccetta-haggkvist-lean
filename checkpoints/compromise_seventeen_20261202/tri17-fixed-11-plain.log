@@ -1,6 +1,0 @@
-{'model': 'fixed-partner', 'n': 51, 'd': 17, 'h': 18, 'rho': 1, 'k': 4, 'shared': 11, 'simple': True, 'layer': 'plain', 'low': None, 'high': None, 'ports': []} samples=2668
-/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
-  warnings.warn(
-solver=CLARABEL status=optimal_inaccurate slack=2.1173427472274313e-05
-full dual grid=16384 exact minimum=1582311066368082030437310262 scale=100000000000000000000000000000000
-exact certificate samples=2668 squares=551 file=/content/tri17-fixed-11-plain.json
