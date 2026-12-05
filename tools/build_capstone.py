@@ -24,6 +24,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -47,6 +48,9 @@ HEAVY_MEM_PATTERNS = (
     "DistFlagN4_q4",
     "DegreeNineReach.lean",
     "PublicResults.lean",
+    "CatalogSyncNative.lean",
+    "CatalogSyncGraphClasses.lean",
+    "CatalogSyncFisherLaws.lean",
 )
 
 
@@ -402,10 +406,32 @@ def run_build(args: argparse.Namespace) -> int:
             lake_mods.append(f[:-5].replace("/", "."))
 
     t_start = time.time()
-    print(f"[build] Running lake build on {len(lake_mods)} roots (covering {len(lake_files)} LeanCH/OAI modules)...", flush=True)
-    lb = subprocess.run(["lake", "build", *lake_mods], cwd=str(ROOT), env=env)
-    if lb.returncode != 0:
-        return lb.returncode
+    lake_cmd = ["lake", "build", *lake_mods]
+    if sys.platform.startswith("linux") and shutil.which("taskset") and args.jobs <= 2:
+        # Cap Lake's internal parallelism on 16 GB Linux CI runners so 4 parallel Lean jobs never OOM.
+        lake_cmd = ["taskset", "-c", ",".join(str(i) for i in range(max(1, args.jobs))), *lake_cmd]
+    print(f"[build] Running {' '.join(lake_cmd[:6])} ... ({len(lake_mods)} roots covering {len(lake_files)} LeanCH/OAI modules)", flush=True)
+    tail_lines: list[str] = []
+    proc = subprocess.Popen(
+        lake_cmd, cwd=str(ROOT), env=env,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1,
+    )
+    assert proc.stdout is not None
+    for line in proc.stdout:
+        print(line, end="", flush=True)
+        tail_lines.append(line.rstrip("\r\n"))
+        if len(tail_lines) > 40:
+            tail_lines.pop(0)
+    lb_rc = proc.wait()
+    if lb_rc != 0:
+        if os.environ.get("GITHUB_ACTIONS"):
+            err_tail = " | ".join(l for l in tail_lines[-8:] if l.strip())[:800]
+            print(f"::error title=lake build failed (rc={lb_rc})::{ci_escape(err_tail or 'lake build exited non-zero')}")
+            ci_summary(f"**lake build failed** (exit code {lb_rc}): `{err_tail[:400]}`")
+        return lb_rc
+    lake_dt = int(time.time() - t_start)
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::notice title=Stage 1 (lake build)::Succeeded in {lake_dt}s ({len(lake_mods)} roots, {len(lake_files)} modules)")
 
     # Resolve Lake's LEAN_PATH/PATH once so parallel checkpoint compiles invoke `lean` directly.
     lean_env_out = subprocess.check_output(

@@ -80,7 +80,7 @@ jobs:
           python3 tools/build_capstone.py --check-clean
       - name: Build proof dependencies (parallel DAG)
         env:
-          CH_BUILD_JOBS: "3"
+          CH_BUILD_JOBS: "2"
         run: bash checkpoints/shen_extension/check_capstone.sh --build-only
       - name: Check capstone syntax and catalog regressions
         run: bash checkpoints/shen_extension/check_regressions.sh
@@ -152,7 +152,7 @@ jobs:
             ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
       - name: Verify proof dependencies are current
         env:
-          CH_BUILD_JOBS: "3"
+          CH_BUILD_JOBS: "2"
         run: bash checkpoints/shen_extension/check_capstone.sh --build-only
       - name: Check coverage map against Lean
         run: |
