@@ -1,3 +1,9 @@
+import checkpoints.shen_extension.CompletedDegreeClimb
+import checkpoints.shen_extension.RankedThinning
+import checkpoints.shen_extension.PivotPriceBarrier
+import checkpoints.shen_extension.ReturnRectangleDensity
+import checkpoints.shen_extension.RankedReachPrice
+import checkpoints.shen_extension.CompromiseTenTransfer
 import checkpoints.graph_classes_20261130.DominanceCycle
 import checkpoints.graph_classes_20261130.CommonExitMargin
 import checkpoints.shen_extension.CommonTensorClosure
@@ -240,6 +246,11 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
     exact Compose.Boundary.ch_of_boundaryRegular hs (cutoff_two s) hn hcover hloop hdegree
   have hq3 : 3≤q := by omega
   have hNativeCutoff : 2≤q := by omega
+  have hTriangleDegreeTen : q = 3 → 11 ≤ s := CompromiseQuotaTransfer.triangle_degree_ten inputBad
+  have hMinimalClimb := CompletedDegreeClimb.minimal_order inputBad hMinimalChild
+  change ShapeClimbFast.boundAt3F q s (s - 1) < n at hMinimalClimb
+  have hCompletedClimb := CompletedDegreeClimb.order_of_bad inputBad
+  change ShapeClimbMono.boundMF q s 9 < n at hCompletedClimb
   by_cases hSmallRegularCore : ∃U⊆Finset.range n,U.Nonempty ∧ ∃d : ℕ,(d=3 ∨ d=4 ∨ d=5) ∧
       U.card≤3*d ∧ (∀i∈U,(outN D U i).card=d) ∧ (∀i∈U,(inN D U i).card=d)
   · by_contra no
@@ -920,6 +931,8 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
       have hPivotCleanParent := fun (three : 3≤q) => @Closure.SharedArcPivotGate.clean_parent_only q _ dualSource three
         hDualSmaller attachFamily outsideCycle hAttachBoundary hMinimumNewHeads (fun M bm => (hEveryAttachment M bm).1)
       have hGateClosedPayment := fun (three : 3≤q) => @Closure.SharedArcPivotGate.paid_of_closed q _ dualSource three
+      have hStoppedFlatFailure := @Closure.PivotPriceBarrier.stopped q _ dualSource hq3
+        hDualSmaller attachFamily outsideCycle hAttachBoundary hMinimumNewHeads
       have hPivotRectangleChild := @Closure.SharedArcPivotGate.rectangle_child q _ dualSource (by omega : 2≤q)
         hDualSmaller attachFamily outsideCycle hAttachBoundary hMinimumNewHeads (fun M bm => (hEveryAttachment M bm).1)
       have hPivotEveryPair := fun (three : 3≤q) => @Closure.SharedArcPivotSpread.every_pair q _ dualSource three
@@ -1823,6 +1836,8 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
     have hPivotCleanParent := fun (three : 3≤q) => @Closure.SharedArcPivotGate.clean_parent_only q _ dualSource three
       hDualSmaller attachFamily outsideCycle hAttachBoundary hMinimumNewHeads (fun M bm => (hEveryAttachment M bm).1)
     have hGateClosedPayment := fun (three : 3≤q) => @Closure.SharedArcPivotGate.paid_of_closed q _ dualSource three
+    have hStoppedFlatFailure := @Closure.PivotPriceBarrier.stopped q _ dualSource hq3
+      hDualSmaller attachFamily outsideCycle hAttachBoundary hMinimumNewHeads
     have hPivotRectangleChild := @Closure.SharedArcPivotGate.rectangle_child q _ dualSource (by omega : 2≤q)
       hDualSmaller attachFamily outsideCycle hAttachBoundary hMinimumNewHeads (fun M bm => (hEveryAttachment M bm).1)
     have hPivotEveryPair := fun (three : 3≤q) => @Closure.SharedArcPivotSpread.every_pair q _ dualSource three

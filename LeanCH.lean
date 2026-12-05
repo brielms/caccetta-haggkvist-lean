@@ -39,3 +39,4 @@ public import LeanCH.CompromiseTenResidual
 public import LeanCH.CompromiseTenUndercharged
 public import LeanCH.CompromiseTenOneException
 public import LeanCH.CompromiseTenTwoException
+public import LeanCH.CompromiseTenSubsetCount
