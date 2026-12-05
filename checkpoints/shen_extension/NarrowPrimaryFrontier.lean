@@ -5,7 +5,7 @@ namespace LeanCH.BR.LowShellCycleSelection
 open Finset BRq2 BRq3 BR45 BRsGen ExteriorPacking PhysicalCycleStock
 
 theorem primary_widths {D V q r target cap C} (free : QFree D V q) (reg : OutEq r D V)
-    {sel : Selection D V q r 3 (3*r)} (short : PrimaryShort sel cap C)
+    {sel : Selection D V q r 3 (3 * r)} (short : PrimaryShort sel cap C)
     (ready : RoutingRoom q r V.card target) :
     (exterior D V C).card=r-1 ∨ (exterior D V C).card=r := by
   have hi := paid_wide free reg short ready
@@ -15,11 +15,11 @@ theorem primary_widths {D V q r target cap C} (free : QFree D V q) (reg : OutEq 
   rw [same] at n roots
   obtain ⟨x,xm⟩ := card_pos.mp (by omega : 0<C.card)
   have cx := roots x xm
-  have row := card_le_card (inter_subset_left : exterior D V C∩outN D V x⊆exterior D V C)
+  have row := card_le_card (inter_subset_left : exterior D V C∩outN D V x ⊆ exterior D V C)
   rw [←row_exterior cx,card_erase_of_mem (outN_mono cx.sub x (successor_mem cx)),reg x (cx.sub xm)] at row
   omega
 
-structure NarrowMark {D V q r} (sel : Selection D V q r 3 (3*r)) (cap : ℕ) (C : Finset ℕ) : Prop where
+structure NarrowMark {D V q r} (sel : Selection D V q r 3 (3 * r)) (cap : ℕ) (C : Finset ℕ) : Prop where
   short : PrimaryShort sel cap C
   widths : (exterior D V C).card=r-1 ∨ (exterior D V C).card=r
 

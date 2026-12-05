@@ -11,8 +11,8 @@ variable {I : Type*} [Fintype I] [DecidableEq I]
 their union. If the mixed product vanished, the flat matrix itself would
 factor into three invertible matrices. -/
 theorem mixed_ne_zero {A C B D K HC HB : Matrix I I ℝ}
-    (dk : D*K=1) (ch : C*HC=1) (bh : B*HB=1) (split : C+B=D+A)
-    {w : I→ℝ} (live : w≠0) (flat : A *ᵥ w=0) : (D-C)*K*(D-B)≠0 := by
+    (dk : D * K = 1) (ch : C * HC = 1) (bh : B * HB = 1) (split : C + B = D+A)
+    {w : I → ℝ} (live : w ≠ 0) (flat : A *ᵥ w = 0) : (D-C)*K*(D-B) ≠ 0 := by
   intro zero
   have kd := mul_eq_one_comm.mp dk
   have expand : (D-C)*K*(D-B) = D-C-B+C*K*B := by
@@ -30,7 +30,7 @@ theorem mixed_ne_zero {A C B D K HC HB : Matrix I I ℝ}
   rw [Matrix.mulVec_mulVec,mul_eq_one_comm.mp right,Matrix.one_mulVec,Matrix.mulVec_zero] at e
   exact live e
 
-private theorem positive_perm {D K : Matrix I I ℝ} (dk : D*K=1) (pos : ∀i j,0≤K i j) :
+private theorem positive_perm {D K : Matrix I I ℝ} (dk : D * K = 1) (pos : ∀ i j, 0 ≤ K i j) :
     ∃σ : Equiv.Perm I,∀i,0<K (σ i) i := by
   classical
   by_contra! no
@@ -45,28 +45,28 @@ private theorem positive_perm {D K : Matrix I I ℝ} (dk : D*K=1) (pos : ∀i j,
   exact zero_ne_one one
 end Algebra
 
-private def selectArcs (E D : CH.Digraph) (pick : ℕ→ℕ→Bool) : CH.Digraph :=
+private def selectArcs (E D : CH.Digraph) (pick : ℕ → ℕ → Bool) : CH.Digraph :=
   fun i j => E i j || (D i j && pick i j)
 
-private theorem splitEntry (e d c : Bool) (x t : ℝ) (ed : e=true → d=true) :
+private theorem splitEntry (e d c : Bool) (x t : ℝ) (ed : e = true → d = true) :
     (x+(if (e || (d && !c)) then t else 0)-1)+(x+(if (e || (d && c)) then t else 0)-1)
       =(x+(if d then t else 0)-1)+(x+(if e then t else 0)-1) := by
   cases e <;> cases d <;> cases c <;> simp_all
   ring
 
-private theorem keep (e d c : Bool) (ed : e=true → d=true) (no : ¬(d=true ∧ e=false ∧ c=false)) :
+private theorem keep (e d c : Bool) (ed : e = true → d = true) (no : ¬(d=true ∧ e=false ∧ c=false)) :
     (e || (d && c))=d := by cases e <;> cases d <;> cases c <;> simp_all
 
-private theorem keepOther (e d c : Bool) (ed : e=true → d=true) (no : ¬(d=true ∧ e=false ∧ c=true)) :
+private theorem keepOther (e d c : Bool) (ed : e = true → d = true) (no : ¬(d=true ∧ e=false ∧ c=true)) :
     (e || (d && !c))=d := by cases e <;> cases d <;> cases c <;> simp_all
 
 private theorem old_native {q n} (X : Model q n) (F : Family) {i j}
-    (h : graph X.D F i j=true) : X.D i j=true := by
+    (h : graph X.D F i j = true) : X.D i j=true := by
   obtain ⟨A,hit⟩ := active.mp h
   exact (mem_col.mp hit).2.2.2
 
 private theorem insert_native {q n} (X : Model q n) (F : Family) (a b : X.V)
-    (ab : X.D a b=true) {i j} (ed : insertArc (graph X.D F) a b i j=true) : X.D i j=true := by
+    (ab : X.D a b = true) {i j} (ed : insertArc (graph X.D F) a b i j = true) : X.D i j=true := by
   by_cases pair : i=(a:ℕ) ∧ j=(b:ℕ)
   · exact pair.1 ▸ pair.2 ▸ ab
   exact old_native X F (by simpa [insertArc,pair] using ed)
@@ -74,13 +74,13 @@ private theorem insert_native {q n} (X : Model q n) (F : Family) (a b : X.V)
 /-- Every partition into two nonempty classes of new arcs has a positive
 transition from the head of the first class to the tail of the second in
 one fixed native inverse. The partition may depend on the labelled graph. -/
-theorem crosses {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
-    (F : Family) {w : ℕ→ℚ} (wp : ∀i∈X.V,0<w i) (wm : mass X.V w=1)
-    (wr : ∀i∈X.V,WeightedSD.row q (graph X.D F) X.V w i=1)
+theorem crosses {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
+    (F : Family) {w : ℕ → ℚ} (wp : ∀ i ∈ X.V, 0 < w i) (wm : mass X.V w = 1)
+    (wr : ∀ i ∈ X.V, WeightedSD.row q (graph X.D F) X.V w i = 1)
     {K : Matrix X.V X.V ℝ} (native : CommonInverse (realMatrix q X.D X.V) K)
-    (pick : ℕ→ℕ→Bool)
-    (yes : ∃a b : X.V,X.D a b=true ∧ graph X.D F a b=false ∧ pick a b=true)
-    (no : ∃a b : X.V,X.D a b=true ∧ graph X.D F a b=false ∧ pick a b=false) :
+    (pick : ℕ → ℕ → Bool)
+    (yes : ∃ a b : X.V, X.D a b = true ∧ graph X.D F a b = false ∧ pick a b = true)
+    (no : ∃ a b : X.V, X.D a b = true ∧ graph X.D F a b = false ∧ pick a b = false) :
     ∃a b u v : X.V,(X.D a b=true ∧ graph X.D F a b=false ∧ pick a b=true) ∧
       (X.D u v=true ∧ graph X.D F u v=false ∧ pick u v=false) ∧ 0<K b u := by
   classical
@@ -117,7 +117,7 @@ theorem crosses {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.
     rw [show m E=excess (realMatrix q E X.V) from rfl,mulVec_excess,real_mass_of_rational_probability w wm,
       realMatrix_rational_rows w 1 wr]
     simp
-  have live : (fun i : X.V => (w i:ℝ))≠0 := by
+  have live : (fun i : X.V => (w i:ℝ)) ≠ 0 := by
     obtain ⟨i,iv⟩ := X.live
     intro eq
     have e := congrFun eq ⟨i,iv⟩
@@ -151,9 +151,9 @@ abbrev Missing {q n} (X : Model q n) (F : Family) :=
 def PositiveStep {q n} {X : Model q n} {F : Family} (K : Matrix X.V X.V ℝ)
     (e f : Missing X F) : Prop := 0<K e.val.2 f.val.1
 
-theorem communicates {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
-    (F : Family) {w : ℕ→ℚ} (wp : ∀i∈X.V,0<w i) (wm : mass X.V w=1)
-    (wr : ∀i∈X.V,WeightedSD.row q (graph X.D F) X.V w i=1)
+theorem communicates {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
+    (F : Family) {w : ℕ → ℚ} (wp : ∀ i ∈ X.V, 0 < w i) (wm : mass X.V w = 1)
+    (wr : ∀ i ∈ X.V, WeightedSD.row q (graph X.D F) X.V w i = 1)
     {K : Matrix X.V X.V ℝ} (native : CommonInverse (realMatrix q X.D X.V) K)
     (s t : Missing X F) : Relation.ReflTransGen (PositiveStep K) s t := by
   classical
@@ -179,17 +179,17 @@ theorem communicates {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow
 
 /-- The native inverse supplies a common lower bound on every candidate's
 four-index test, including on a single permutation independent of the edit. -/
-def Conditions {q n} (X : Model q n) (F : Family) (w p : ℕ→ℚ) : Prop :=
+def Conditions {q n} (X : Model q n) (F : Family) (w p : ℕ → ℚ) : Prop :=
     let T := fun (h : Missing X F) (v k : X.V) =>
       SharedArcFlatResponse.test (realMatrix q (graph X.D F) X.V)⁻¹
         (fun i : X.V => (w i : ℝ)) (fun i : X.V => (p i : ℝ)) q h.val.1 h.val.2 v k
     (∃σ : Equiv.Perm X.V,∀k,∀h,0<T h (σ k) k) ∧
     ∀s t : Missing X F,Relation.ReflTransGen (fun e f => ∀h,0<T h e.val.2 f.val.1) s t
 
-theorem global {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
-    (F : Family) {w p : ℕ→ℚ} (wp : ∀i∈X.V,0<w i ∧ 0<p i) (wm : mass X.V w=1)
-    (wr : ∀i∈X.V,WeightedSD.row q (graph X.D F) X.V w i=1)
-    (pc : ∀i∈X.V,WeightedSD.col q (graph X.D F) X.V p i=1) :
+theorem global {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
+    (F : Family) {w p : ℕ → ℚ} (wp : ∀ i ∈ X.V, 0 < w i ∧ 0 < p i) (wm : mass X.V w = 1)
+    (wr : ∀ i ∈ X.V, WeightedSD.row q (graph X.D F) X.V w i = 1)
+    (pc : ∀ i ∈ X.V, WeightedSD.col q (graph X.D F) X.V p i = 1) :
     Conditions X F w p := by
   unfold Conditions
   intro T
@@ -220,15 +220,15 @@ theorem global {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V
 /-- A failed matching or a failed return between fresh arcs is a sufficient
 obstruction expressed entirely in the old tensor and the native arc set. -/
 def Obstruction {q n} (X : Model q n) (F : Family) : Prop :=
-  ∃w p : ℕ→ℚ,(∀i∈X.V,0<w i ∧ 0<p i) ∧ mass X.V w=1 ∧
-    (∀i∈X.V,WeightedSD.row q (graph X.D F) X.V w i=1) ∧
-    (∀i∈X.V,WeightedSD.col q (graph X.D F) X.V p i=1) ∧ ¬Conditions X F w p
+  ∃w p : ℕ→ℚ,(∀i ∈ X.V,0<w i ∧ 0<p i) ∧ mass X.V w=1 ∧
+    (∀i ∈ X.V,WeightedSD.row q (graph X.D F) X.V w i=1) ∧
+    (∀i ∈ X.V,WeightedSD.col q (graph X.D F) X.V p i=1) ∧ ¬Conditions X F w p
 
 def ProgressAt {q n} (X : Model q n) (F : Family) (B : Finset ℕ)
-    (H : Matrix X.V X.V ℝ) (p : ℕ→ℚ) (c : ℚ) : Prop :=
+    (H : Matrix X.V X.V ℝ) (p : ℕ → ℚ) (c : ℚ) : Prop :=
   SharedArcPacketDescent.ProgressAt X F B H p c ∨ Obstruction X F
 
-theorem blocks {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
+theorem blocks {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
     {F B H p c} (prior : ¬SharedArcPacketDescent.ProgressAt X F B H p c) :
     ¬ProgressAt X F B H p c := by
   rintro (done|⟨w,r,wp,wm,wr,pc,fail⟩)
@@ -237,19 +237,19 @@ theorem blocks {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V
 
 /-- All components see the same terminal floor. Each candidate value is
 determined by the uncentered inverse of the old graph. -/
-theorem competitors {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
-    (F : Family) (c : ℚ) (lower : ∀M,SharedArcBarrier.Boundary X F M →
-      (targets X.D X.V F M).card=1 → ∃x : ℕ→ℚ,∃d : ℚ,
-      c≤d ∧ mass X.V x=1 ∧ ∀v∈X.V,WeightedSD.row q (graph X.D (insert M F)) X.V x v=d)
-    {w p : ℕ→ℚ} (wp : ∀i∈X.V,0<w i ∧ 0<p i) (wm : mass X.V w=1)
-    (wr : ∀i∈X.V,WeightedSD.row q (graph X.D F) X.V w i=1)
-    (pc : ∀i∈X.V,WeightedSD.col q (graph X.D F) X.V p i=1) (f : Missing X F) :
+theorem competitors {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
+    (F : Family) (c : ℚ) (lower : ∀ M, SharedArcBarrier.Boundary X F M →
+      (targets X.D X.V F M).card = 1 → ∃ x : ℕ → ℚ, ∃d : ℚ,
+      c ≤ d ∧ mass X.V x = 1 ∧ ∀ v ∈ X.V, WeightedSD.row q (graph X.D (insert M F)) X.V x v = d)
+    {w p : ℕ → ℚ} (wp : ∀ i ∈ X.V, 0 < w i ∧ 0 < p i) (wm : mass X.V w = 1)
+    (wr : ∀ i ∈ X.V, WeightedSD.row q (graph X.D F) X.V w i = 1)
+    (pc : ∀ i ∈ X.V, WeightedSD.col q (graph X.D F) X.V p i = 1) (f : Missing X F) :
     let a := f.val.1
     let b := f.val.2
     let L := (realMatrix q (graph X.D F) X.V)⁻¹
     ∃M,SharedArcBarrier.Boundary X F M ∧ SharedArcComponentExchange.added X.D F M={(a.val,b.val)} ∧
-      ∃x : ℕ→ℚ,∃d : ℚ,c≤d ∧ mass X.V x=1 ∧
-      (∀v∈X.V,WeightedSD.row q (graph X.D (insert M F)) X.V x v=d) ∧
+      ∃x : ℕ→ℚ,∃d : ℚ,c ≤ d ∧ mass X.V x=1 ∧
+      (∀v ∈ X.V,WeightedSD.row q (graph X.D (insert M F)) X.V x v=d) ∧
       ((d:ℝ)-1)*(1+(q:ℝ)*L b a)=(q:ℝ)*d*(p a:ℝ)*(w b:ℝ) := by
   classical
   intro a b L
@@ -266,7 +266,7 @@ theorem competitors {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow 
   obtain ⟨x,d,le,xm,rows⟩ := lower M bm count
   refine ⟨M,bm,only,x,d,le,xm,rows,?_⟩
   have same : graph X.D (insert M F)=J := eq
-  have edited : ∀v∈X.V,WeightedSD.row q J X.V x v=d := by rwa [←same]
+  have edited : ∀v ∈ X.V,WeightedSD.row q J X.V x v=d := by rwa [←same]
   exact SharedArcFlatResponse.response (Matrix.mul_nonsing_inv _ (SharedArcFlatResponse.matrix_unit hq E X.V))
     (realMatrix_insert_difference (q:=q) a b (Bool.eq_false_iff.mp f.property.2))
     (by simpa using funext (realMatrix_rational_rows w 1 wr)) (by simpa using funext (realMatrix_rational_columns p 1 pc))

@@ -95,7 +95,7 @@ decreasing_by
   · exact fiber_lt i hi
   · exact Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨isub,iprop⟩)
 
-theorem of_input {q n s D} (hn : 0<n) (order : n≤q*s) (loop : CH.Loopless D n)
+theorem of_input {q n s D} (hn : 0 < n) (order : n ≤ q * s) (loop : CH.Loopless D n)
     (degree : CH.MinOutdegreeAtLeast D n s) :
     Nonempty (Witness q D (Finset.range n) n) := by
   have h : Strict q D (Finset.range n) (fun _ => 1) := by
@@ -109,7 +109,7 @@ theorem of_input {q n s D} (hn : 0<n) (order : n≤q*s) (loop : CH.Loopless D n)
       nsmul_eq_mul,mul_one]
     exact_mod_cast hi
   simpa using prime_descent (fun v hv => loop v (Finset.mem_range.mp hv))
-    (Finset.nonempty_range_iff.mpr (by omega : n≠0)) (fun _ _ => Nat.zero_lt_one) h
+    (Finset.nonempty_range_iff.mpr (by omega : n ≠ 0)) (fun _ _ => Nat.zero_lt_one) h
 
 /-- All competing weights stay on induced subsets of the same input. -/
 def Realized (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) (b : ℕ) : Prop :=
@@ -119,7 +119,7 @@ def Realized (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) (b : ℕ) : Prop :=
 def Witness.Minimal {q D V b} (X : Witness q D V b) : Prop :=
   ∀ a, Realized q D V a → (∑ v ∈ X.carrier, X.weights v) ≤ a
 
-theorem minimum_of_input {q n s D} (hn : 0<n) (order : n≤q*s) (loop : CH.Loopless D n)
+theorem minimum_of_input {q n s D} (hn : 0 < n) (order : n ≤ q * s) (loop : CH.Loopless D n)
     (degree : CH.MinOutdegreeAtLeast D n s) :
     ∃ X : Witness q D (Finset.range n) n, X.Minimal := by
   classical
@@ -369,7 +369,7 @@ theorem opposite_parity_rows {q D V b} {X : Witness q D V b} (least : X.Minimal)
   have strict := nat_strict.mp X.strict u hu
   omega
 
-theorem prime_frontier {q n s D} (hq : 0<q) (hn : 0<n) (order : n≤q*s)
+theorem prime_frontier {q n s D} (hq : 0 < q) (hn : 0 < n) (order : n ≤ q * s)
     (loop : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n s)
     (no : ¬CH.HasDirectedCycleAtMost D n q) :
     ∃ X : Witness q D (Finset.range n) n,
@@ -382,9 +382,9 @@ theorem prime_frontier {q n s D} (hq : 0<q) (hn : 0<n) (order : n≤q*s)
   exact low.no_strict X.nonempty _ (fun _ _ => Nat.cast_nonneg _) X.strict
 
 /-- A structural branch for arbitrarily large inputs at every cutoff. -/
-theorem cycle_of_small_prime {q n s D} (hq : 0<q) (hn : 0<n) (order : n≤q*s)
+theorem cycle_of_small_prime {q n s D} (hq : 0 < q) (hn : 0 < n) (order : n ≤ q * s)
     (loop : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n s)
-    (small : ∀ U ⊆ Finset.range n, Prime D U → U.card ≤ q+1) :
+    (small : ∀ U ⊆ Finset.range n, Prime D U → U.card ≤ q + 1) :
     CH.HasDirectedCycleAtMost D n q := by
   by_contra no
   obtain ⟨X,_,_,large⟩ := prime_frontier hq hn order loop degree no

@@ -8,7 +8,7 @@ of a bank. The rows in the bank may have any scores. -/
 theorem common_exit_ceiling {q : ℕ} {D : CH.Digraph} {V M P : Finset ℕ} {w : ℕ → ℚ}
     (small : SmallerSmallRow q V.card) (free : QFree D V q)
     (mv : M ⊆ V) (two : 2 ≤ M.card) (outside : P ⊆ V \ M)
-    (common : ∀ x ∈ M, ∀ y ∈ P, D x y=true) (nn : ∀ x ∈ V, 0 ≤ w x)
+    (common : ∀ x ∈ M, ∀ y ∈ P, D x y = true) (nn : ∀ x ∈ V, 0 ≤ w x)
     (strict : ∀ x ∈ V \ M, mass V w < row q D V w x) :
     mass M w + q * mass P w ≤ mass V w := by
   classical
@@ -46,7 +46,7 @@ from outgoing mass beyond the common exterior heads. -/
 theorem some_row_pays {q : ℕ} {D : CH.Digraph} {V M P : Finset ℕ} {w : ℕ → ℚ}
     (small : SmallerSmallRow q V.card) (free : QFree D V q)
     (mv : M ⊆ V) (two : 2 ≤ M.card) (proper : M ≠ V)
-    (outside : P ⊆ V \ M) (common : ∀ x ∈ M, ∀ y ∈ P, D x y=true)
+    (outside : P ⊆ V \ M) (common : ∀ x ∈ M, ∀ y ∈ P, D x y = true)
     (nn : ∀ x ∈ V, 0 ≤ w x) (strict : ∀ x ∈ V \ M, mass V w < row q D V w x) :
     ∃ x ∈ M, row q D V w x - mass V w ≤ q * (outW D (V \ M) w x - mass P w) := by
   have cap := common_exit_ceiling small free mv two outside common nn strict
@@ -119,7 +119,7 @@ theorem connected_loss_floor {q : ℕ} {D : CH.Digraph} {V M : Finset ℕ}
 comparison bound to its actual excess over the total mass. -/
 theorem equalized_connected_loss {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} {w : ℕ → ℚ} {c : ℚ}
     (small : SmallerSmallRow q V.card) (free : QFree D V q)
-    (nn : ∀ x ∈ V, 0 ≤ w x) (high : mass V w < c) (equal : ∀ x ∈ V, row q D V w x=c)
+    (nn : ∀ x ∈ V, 0 ≤ w x) (high : mass V w < c) (equal : ∀ x ∈ V, row q D V w x = c)
     {M : Finset ℕ} {A : Finset (ℕ × ℕ)} (mv : M ⊆ V) (two : 2 ≤ M.card)
     (proper : M ≠ V) (targets : ∀ e ∈ A, e.2 ∈ M)
     (connected : ∀ x ∈ M, ∀ y ∈ M, ∃ k, Walk (link A) M x y k) :

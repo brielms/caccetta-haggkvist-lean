@@ -16,7 +16,7 @@ theorem endpoint_seven_seven : Endpoint 7 7 := by
   omega
 
 /-- Literal Caccetta–Häggkvist for minimum outdegree seven, at all orders. -/
-theorem ch_seven (n : ℕ) (D : CH.Digraph) (hn : 0<n)
+theorem ch_seven (n : ℕ) (D : CH.Digraph) (hn : 0 < n)
     (loop : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n 7) :
     CH.HasDirectedCycleAtMost D n (CH.ceilDiv n 7) :=
   ch_seven_of_two_endpoints DotDegreeSevenLow.endpoint_five_seven endpoint_seven_seven n D hn loop degree

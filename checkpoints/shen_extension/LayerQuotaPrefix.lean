@@ -9,7 +9,7 @@ labels to invoke the public fixed-degree order theorem. -/
 theorem order {D : CH.Digraph} {V U F : Finset ℕ} {q r d : ℕ}
     (free : QFree D U q) (live : U.Nonempty) (hq : 5 ≤ q) (low : 2 ≤ d) (high : d < 6)
     (degree : ∀ v ∈ U, r ≤ (outN D V v).card)
-    (keep : ∀ v ∈ U, outN D V v ⊆ U ∪ F) (retained : d+F.card ≤ r) :
+    (keep : ∀ v ∈ U, outN D V v ⊆ U ∪ F) (retained : d + F.card ≤ r) :
     q*d+1 ≤ U.card := by
   apply BRq6.lower_order hq low high free _ live
   intro v vu
@@ -24,7 +24,7 @@ theorem order {D : CH.Digraph} {V U F : Finset ℕ} {q r d : ℕ}
 theorem on_ball {D : CH.Digraph} {V : Finset ℕ} {q r d u : ℕ}
     (free : QFree D V q) (root : u ∈ V) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (hq : 5 ≤ q) (low : 2 ≤ d) (high : d < 6) (k : ℕ)
-    (retained : d+(DotTwoPassShellTransport.layer D V (k+1) u).card ≤ r) :
+    (retained : d + (DotTwoPassShellTransport.layer D V (k + 1) u).card ≤ r) :
     q*d+1 ≤ (ball D V u k).card := by
   apply order (free.mono_set ball_subset) ⟨u,self_mem_ball root⟩ hq low high
     (fun v hv => degree v (ball_subset hv)) _ retained
@@ -47,8 +47,8 @@ private theorem sizes : ∀ p ∈ pending, 5 ≤ p.1 ∧ 1+p.2.sum ≤ p.1*4 := 
 have the SAT model's degree, head containment and girth. Covers the original
 BFS with its root included, and the smaller root-free SAT prefix. -/
 theorem exclude_eleven {D : CH.Digraph} {V U F : Finset ℕ} {q : ℕ} {widths : List ℕ}
-    (listed : (q,widths) ∈ pending) (free : QFree D U q) (live : U.Nonempty)
-    (size : U.card ≤ 1+widths.sum) (degree : ∀ v ∈ U, 5 ≤ (outN D V v).card)
+    (listed : (q, widths) ∈ pending) (free : QFree D U q) (live : U.Nonempty)
+    (size : U.card ≤ 1 + widths.sum) (degree : ∀ v ∈ U, 5 ≤ (outN D V v).card)
     (keep : ∀ v ∈ U, outN D V v ⊆ U ∪ F) (pool : F.card ≤ 1) : False := by
   obtain ⟨hq,hs⟩ := sizes _ listed
   change 5 ≤ q at hq

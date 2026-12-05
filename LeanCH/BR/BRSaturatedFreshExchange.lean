@@ -6,7 +6,7 @@ open Finset BRq2 BRq3 BR45 BRsub
 /-- A single same-tail or same-head exchange is an instance of the existing
 cross-incidence union geometry. No actualness or distinctness assumptions. -/
 theorem exchange_cross_incidence_of_shared_endpoint (D : CH.Digraph) (V : Finset ℕ)
-    (h w i j : ℕ) (hshare : i=h ∨ j=w) :
+    (h w i j : ℕ) (hshare : i = h ∨ j = w) :
     CrossIncidence D (insertArc (eraseArc D h w) i j) V := by
   intro a ha b hb c hc d hd hab hnab hcd hncd
   have hold : a=h ∧ b=w := by
@@ -24,10 +24,10 @@ theorem exchange_cross_incidence_of_shared_endpoint (D : CH.Digraph) (V : Finset
 /-- Original saturation excludes shared endpoints for any genuinely fresh safe
 one-cut completion. Only the new endpoints need membership hypotheses here;
 the deleted edge need not be separately assumed present. -/
-theorem saturated_fresh_exchange_endpoints {q : ℕ} (hq : 1≤q)
+theorem saturated_fresh_exchange_endpoints {q : ℕ} (hq : 1 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} (hf : QFree D V q) (hsat : Sat q D V)
-    (h w i j : ℕ) (hi : i∈V) (hj : j∈V) (hnew : ¬D i j=true)
-    (hK : QFree (insertArc (eraseArc D h w) i j) V q) : i≠h ∧ j≠w := by
+    (h w i j : ℕ) (hi : i ∈ V) (hj : j ∈ V) (hnew : ¬D i j=true)
+    (hK : QFree (insertArc (eraseArc D h w) i j) V q) : i ≠ h ∧ j ≠ w := by
   have hno : ¬(i=h ∨ j=w) := by
     intro hh
     have hu := qfree_union_cross_incidence hf hK

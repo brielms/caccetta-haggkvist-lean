@@ -7,55 +7,55 @@ open Finset BRq2 BRq3 BR45 DeficitLevels BankDescentFrontier
 /-- Actual counterexample parameters, with graph and carrier as witnesses. -/
 def Realized (q s n : ℕ) : Prop :=
   ∃ (D : CH.Digraph) (V : Finset ℕ), V.Nonempty ∧ V.card=n ∧ QFree D V q ∧
-    n≤q*s ∧ ∀x∈V,s≤(outN D V x).card
+    n ≤ q*s ∧ ∀x ∈ V,s ≤ (outN D V x).card
 
 /-- Compare degree first, order second, and at fixed degree and order
 prefer the larger cutoff. Every realized positive-degree cutoff is < n. -/
 def Ranked (base q s n : ℕ) : Prop :=
-  base≤q ∧ ∀ r j m, base≤r → Realized r j m →
-    s≤j ∧ (j=s → n≤m ∧ (m=n → r≤q))
+  base ≤ q ∧ ∀ r j m, base ≤ r → Realized r j m →
+    s ≤ j ∧ (j=s → n ≤ m ∧ (m=n → r ≤ q))
 
-private theorem cutoff_lt {q s n} (hq : 1≤q) (ex : Realized q s n) : q<n := by
+private theorem cutoff_lt {q s n} (hq : 1 ≤ q) (ex : Realized q s n) : q<n := by
   obtain ⟨D,V,live,sz,safe,ord,deg⟩ := ex
   have pos := card_pos.mpr live
-  have sp : s≠0 := by intro eq; rw [eq,Nat.mul_zero] at ord; omega
-  have one (x) (xv : x∈V) : 1≤(outN D V x).card := by have := deg x xv; omega
+  have sp : s ≠ 0 := by intro eq; rw [eq,Nat.mul_zero] at ord; omega
+  have one (x) (xv : x ∈ V) : 1 ≤ (outN D V x).card := by have := deg x xv; omega
   have lower := dt_size hq (ball_q_one q hq) safe one live
   simp only [Nat.mul_one] at lower
   omega
 
-private theorem choose_rank {base s n} (hb : 2≤base) (start : Realized base s n) :
-    ∃q j m, j≤s ∧ Realized q j m ∧ Ranked base q j m := by
+private theorem choose_rank {base s n} (hb : 2 ≤ base) (start : Realized base s n) :
+    ∃q j m, j ≤ s ∧ Realized q j m ∧ Ranked base q j m := by
   classical
-  let P (j : ℕ) := ∃r m,base≤r ∧ Realized r j m
+  let P (j : ℕ) := ∃r m,base ≤ r ∧ Realized r j m
   have any : ∃j,P j := ⟨s,base,n,le_rfl,start⟩
   let j := Nat.find any
   have jm : ∀i,P i → j ≤ i := fun _ => Nat.find_min' any
   obtain ⟨r₀,m₀,br₀,ex₀⟩ := Nat.find_spec any
-  let N (m : ℕ) := ∃r,base≤r ∧ Realized r j m
+  let N (m : ℕ) := ∃r,base ≤ r ∧ Realized r j m
   have someN : ∃m,N m := ⟨m₀,r₀,br₀,ex₀⟩
   let m := Nat.find someN
   have mm : ∀i,N i → m ≤ i := fun _ => Nat.find_min' someN
   obtain ⟨r₁,br₁,ex₁⟩ := Nat.find_spec someN
-  let K (k : ℕ) := ∃r,base≤r ∧ Realized r j m ∧ m-r=k
+  let K (k : ℕ) := ∃r,base ≤ r ∧ Realized r j m ∧ m-r=k
   have someK : ∃k,K k := ⟨m-r₁,r₁,br₁,ex₁,rfl⟩
   obtain ⟨q,bq,exq,gap⟩ := Nat.find_spec someK
-  have mx := cutoff_lt (by omega : 1≤q) exq
+  have mx := cutoff_lt (by omega : 1 ≤ q) exq
   refine ⟨q,j,m,jm s ⟨base,n,le_rfl,start⟩,exq,bq,?_⟩
   intro r i u br realized
   refine ⟨jm i ⟨r,u,br,realized⟩,?_⟩
   rintro rfl
   refine ⟨mm u ⟨r,br,realized⟩,?_⟩
   rintro rfl
-  have rx := cutoff_lt (by omega : 1≤r) realized
+  have rx := cutoff_lt (by omega : 1 ≤ r) realized
   have cmp := Nat.find_min' someK (show K (m-r) from ⟨r,br,realized,rfl⟩)
   omega
 
 /-- A bad graph supplies a single source with all native transition rules
 and the full rank against edits that also change cutoff. -/
-theorem from_input {D V base s} (hb : 2≤base) (free : QFree D V base) (live : V.Nonempty)
-    (ord : V.card≤base*s) (deg : ∀x∈V,s≤(outN D V x).card) :
-    ∃ q d, d+1≤s ∧ ∃ (O : Origin q (d+1)) (st : State), Ranked base q (d+1) O.V.card ∧
+theorem from_input {D V base s} (hb : 2 ≤ base) (free : QFree D V base) (live : V.Nonempty)
+    (ord : V.card ≤ base * s) (deg : ∀ x ∈ V, s ≤ (outN D V x).card) :
+    ∃ q d, d+1 ≤ s ∧ ∃ (O : Origin q (d+1)) (st : State), Ranked base q (d+1) O.V.card ∧
       PackingFrontier.Frontier O st ∧ UnitLoopCapstone.AlternativesWithLoops O st ∧ BankRules O ∧
       ((h : q=3) → DenseArc.FanReturns O.G O.V d ∧ DenseArc.FourEscape (h ▸ O) ∧
                      PackedEscape (h ▸ O) ∧ TriangleRules (h ▸ O)) := by
@@ -72,10 +72,10 @@ theorem from_input {D V base s} (hb : 2≤base) (free : QFree D V base) (live : 
 /-- Deleting T or editing rows may raise the cutoff to q+1 on the next
 induction step. At least one original (q+1)-cycle survives on W whenever
 the real retained degrees and order pay for the step. -/
-theorem surviving_edit {base q s} (O : Origin q s) (hb : 2≤base)
-    (rank : Ranked base q s O.V.card) {E : CH.Digraph} {W : Finset ℕ} {d} (size : W.card≤O.V.card) (safe : QFree E W q) (live : W.Nonempty)
-    (below : d≤s) (budget : W.card≤(q+1)*d) (paid : ∀x∈W,d≤(outN E W x).card) :
-    ∃M⊆W, M.card=q+1 ∧ OutEq 1 E M := by
+theorem surviving_edit {base q s} (O : Origin q s) (hb : 2 ≤ base)
+    (rank : Ranked base q s O.V.card) {E : CH.Digraph} {W : Finset ℕ} {d} (size : W.card ≤ O.V.card) (safe : QFree E W q) (live : W.Nonempty)
+    (below : d ≤ s) (budget : W.card ≤ (q + 1) * d) (paid : ∀ x ∈ W, d ≤ (outN E W x).card) :
+    ∃M ⊆ W, M.card=q+1 ∧ OutEq 1 E M := by
   have fail : ¬QFree E W (q+1) := by
     intro f
     have compare := rank.2 (q+1) d W.card (by have := rank.1; omega)
@@ -88,26 +88,26 @@ theorem surviving_edit {base q s} (O : Origin q s) (hb : 2≤base)
   push Not at fail
   obtain ⟨x,k,pos,upper,walk⟩ := fail
   have kq : k=q+1 := by
-    have no : ¬k≤q := fun le => safe x k pos le walk
+    have no : ¬k ≤ q := fun le => safe x k pos le walk
     omega
   subst k
   obtain ⟨M,sub,sz,mdeg⟩ := boundary_closed_walk_support safe walk
   have hq := hb.trans rank.1
-  have reg := dt_reg (by omega : 1≤q) (ball_q_one q (by omega)) (safe.mono_set sub) mdeg (by simpa using sz)
+  have reg := dt_reg (by omega : 1 ≤ q) (ball_q_one q (by omega)) (safe.mono_set sub) mdeg (by simpa using sz)
   exact ⟨M,sub,sz,reg.1⟩
 
-theorem surviving_cycle {base q s} (O : Origin q s) (hb : 2≤base)
-    (rank : Ranked base q s O.V.card) {W : Finset ℕ} {d} (wv : W⊆O.V) (live : W.Nonempty)
-    (below : d≤s) (budget : W.card≤(q+1)*d) (paid : ∀x∈W,d≤(outN O.G W x).card) :
-    ∃M⊆W, M.card=q+1 ∧ OutEq 1 O.G M :=
+theorem surviving_cycle {base q s} (O : Origin q s) (hb : 2 ≤ base)
+    (rank : Ranked base q s O.V.card) {W : Finset ℕ} {d} (wv : W ⊆ O.V) (live : W.Nonempty)
+    (below : d ≤ s) (budget : W.card ≤ (q + 1) * d) (paid : ∀ x ∈ W, d ≤ (outN O.G W x).card) :
+    ∃M ⊆ W, M.card=q+1 ∧ OutEq 1 O.G M :=
   surviving_edit O hb rank (card_le_card wv) (O.free.mono_set wv) live below budget paid
 
 /-- On every proper carrier use the *actual* certified girth, even when
 its cutoff is larger than the original one. -/
 theorem light_at_cutoff {base q s r} (O : Origin q s) (rank : Ranked base q s O.V.card)
-    {W : Finset ℕ} (wv : W⊆O.V) (proper : W.card<O.V.card) (live : W.Nonempty)
-    (br : base≤r) (safe : QFree O.G W r) :
-    ∃x∈W, r*(outN O.G W x).card+1≤W.card := by
+    {W : Finset ℕ} (wv : W ⊆ O.V) (proper : W.card < O.V.card) (live : W.Nonempty)
+    (br : base ≤ r) (safe : QFree O.G W r) :
+    ∃x ∈ W, r*(outN O.G W x).card+1 ≤ W.card := by
   obtain ⟨x,xw,minimum⟩ := W.exists_min_image (fun x => (outN O.G W x).card) live
   have small : (outN O.G W x).card<s := by
     by_contra! ge
@@ -121,27 +121,27 @@ theorem light_at_cutoff {base q s r} (O : Origin q s) (rank : Ranked base q s O.
 
 /-- A vertex set within the exact numerical budget cannot hit all original
 shortest cycles. The unused labels support an actual induced cycle. -/
-theorem avoid_set {base q s} (O : Origin q s) (hb : 2≤base) (rank : Ranked base q s O.V.card)
-    {T : Finset ℕ} (tv : T⊆O.V) (cost : q*T.card+O.V.card≤(q+1)*s) :
-    ∃M⊆O.V\T, M.card=q+1 ∧ OutEq 1 O.G M := by
+theorem avoid_set {base q s} (O : Origin q s) (hb : 2 ≤ base) (rank : Ranked base q s O.V.card)
+    {T : Finset ℕ} (tv : T ⊆ O.V) (cost : q * T.card + O.V.card ≤ (q + 1) * s) :
+    ∃M ⊆ O.V\T, M.card=q+1 ∧ OutEq 1 O.G M := by
   have total := card_sdiff_add_card_eq_card tv
   have ge : s<O.V.card := by
     obtain ⟨a,av⟩ := O.ne
-    have inc : insert a (outN O.G O.V a)⊆O.V := insert_subset av outN_subset
-    have ne : a∉outN O.G O.V a := fun ha => loopfree O.free (by have := rank.1; omega) av (mem_outN.mp ha).2
+    have inc : insert a (outN O.G O.V a) ⊆ O.V := insert_subset av outN_subset
+    have ne : a ∉ outN O.G O.V a := fun ha => loopfree O.free (by have := rank.1; omega) av (mem_outN.mp ha).2
     have cmp := card_le_card inc
     rw [card_insert_of_notMem ne] at cmp
     have dg := O.deg a av
     omega
-  have width : T.card≤s := by
+  have width : T.card ≤ s := by
     by_contra! big
     have mul := Nat.mul_le_mul_left q big.le
     rw [Nat.add_mul,Nat.one_mul] at cost
     omega
-  have pay (x) (hx : x∈O.V\T) : s-T.card≤(outN O.G (O.V\T) x).card := by
-    have sub : outN O.G O.V x⊆outN O.G (O.V\T) x∪T := by
+  have pay (x) (hx : x ∈ O.V\T) : s-T.card ≤ (outN O.G (O.V\T) x).card := by
+    have sub : outN O.G O.V x ⊆ outN O.G (O.V\T) x∪T := by
       intro z hz
-      by_cases zt : z∈T
+      by_cases zt : z ∈ T
       · exact mem_union_right _ zt
       · exact mem_union_left _ (mem_outN.mpr ⟨mem_sdiff.mpr ⟨(mem_outN.mp hz).1,zt⟩,(mem_outN.mp hz).2⟩)
     have cap := (card_le_card sub).trans (card_union_le _ _)

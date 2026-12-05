@@ -7,20 +7,20 @@ open Finset BRq2 BRq3 BR45 BRsGen
 /-- A mixed endpoint cannot contain two labels separated by an
 internal three-step walk but unable to use the complementary reach. -/
 theorem exact_mixed_forbids_asymmetric_three {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V 5) (ho : OutEq 7 D V) (n : V.card=35)
-    (noLow : ∀ v∈V, 15≤(ball D V v 2).card) {x y : ℕ}
-    (xV : x∈V) (yV : y∈V) (not2 : y∉ball D V x 2)
-    (not3back : x∉ball D V y 3) : False := by
+    (hf : QFree D V 5) (ho : OutEq 7 D V) (n : V.card = 35)
+    (noLow : ∀ v ∈ V, 15 ≤ (ball D V v 2).card) {x y : ℕ}
+    (xV : x ∈ V) (yV : y ∈ V) (not2 : y ∉ ball D V x 2)
+    (not3back : x ∉ ball D V y 3) : False := by
   apply not3back
-  have h : y∈reverseBall D V x 3 := by
+  have h : y ∈ reverseBall D V x 3 := by
     rw [(saturated_mixed_endpoint hf ho n noLow x xV).1]
     exact mem_union_left _ (mem_sdiff.mpr ⟨yV,not2⟩)
   exact (mem_filter.mp h).2
 
 theorem exact_short_walk_stays {D : CH.Digraph} {V A B : Finset ℕ}
-    (keep : ∀ a∈A, outN D V a⊆A∪B)
-    (noret : ∀ b∈B, ∀ a∈A, ∀ j≤2, ¬ Walk D V b a j)
-    {x y k : ℕ} (hx : x∈A) (hy : y∈A) (hk : k≤3)
+    (keep : ∀ a ∈ A, outN D V a ⊆ A ∪ B)
+    (noret : ∀ b ∈ B, ∀ a ∈ A, ∀ j ≤ 2, ¬ Walk D V b a j)
+    {x y k : ℕ} (hx : x ∈ A) (hy : y ∈ A) (hk : k ≤ 3)
     (w : Walk D V x y k) : Walk D A x y k := by
   induction w with
   | refl x => exact .refl x
@@ -31,11 +31,11 @@ theorem exact_short_walk_stays {D : CH.Digraph} {V A B : Finset ℕ}
 
 /-- A degree-one host cannot reach more than three labels in two steps. -/
 theorem exact_one_two_ball_cap {D : CH.Digraph} {A : Finset ℕ} {x : ℕ}
-    (one : OutEq 1 D A) (hx : x∈A) : (ball D A x 2).card≤3 := by
+    (one : OutEq 1 D A) (hx : x ∈ A) : (ball D A x 2).card ≤ 3 := by
   obtain ⟨a,ha⟩ := card_eq_one.mp (one x hx)
-  have aN : a∈outN D A x := by rw [ha]; simp
+  have aN : a ∈ outN D A x := by rw [ha]; simp
   obtain ⟨b,hb⟩ := card_eq_one.mp (one a (mem_outN.mp aN).1)
-  have H : ball D A x 2⊆{x,a,b} := by
+  have H : ball D A x 2 ⊆ {x,a,b} := by
     intro y hy
     obtain ⟨_,k,hk,w⟩ := mem_ball.mp hy
     cases k with
@@ -43,7 +43,7 @@ theorem exact_one_two_ball_cap {D : CH.Digraph} {A : Finset ℕ} {x : ℕ}
     | succ k =>
       cases w with
       | @step _ c _ _ cv e w =>
-        have hc : c∈outN D A x := mem_outN.mpr ⟨cv,e⟩
+        have hc : c ∈ outN D A x := mem_outN.mpr ⟨cv,e⟩
         rw [ha,mem_singleton] at hc
         subst c
         cases k with
@@ -53,7 +53,7 @@ theorem exact_one_two_ball_cap {D : CH.Digraph} {A : Finset ℕ} {x : ℕ}
           | @step _ c _ _ cv' e' w =>
             have eq : k=0 := by omega
             subst k
-            have hc : c∈outN D A a := mem_outN.mpr ⟨cv',e'⟩
+            have hc : c ∈ outN D A a := mem_outN.mpr ⟨cv',e'⟩
             rw [hb,mem_singleton] at hc
             subst c
             cases w
@@ -67,18 +67,18 @@ theorem exact_one_two_ball_cap {D : CH.Digraph} {A : Finset ℕ} {x : ℕ}
 /-- Contradiction for a retained seven-cycle provided its mixed reach
 tensor does not admit any external short return. -/
 theorem exact_mixed_forbids_retained_seven_cycle {D : CH.Digraph} {V A B : Finset ℕ}
-    (hf : QFree D V 5) (ho : OutEq 7 D V) (n : V.card=35)
-    (noLow : ∀ v∈V, 15≤(ball D V v 2).card)
-    (aV : A⊆V) (aNe : A.Nonempty) (h6 : QFree D A 6) (one : OutEq 1 D A)
-    (keep : ∀ a∈A, outN D V a⊆A∪B)
-    (noret : ∀ b∈B, ∀ a∈A, ∀ j≤2, ¬ Walk D V b a j) : False := by
+    (hf : QFree D V 5) (ho : OutEq 7 D V) (n : V.card = 35)
+    (noLow : ∀ v ∈ V, 15 ≤ (ball D V v 2).card)
+    (aV : A ⊆ V) (aNe : A.Nonempty) (h6 : QFree D A 6) (one : OutEq 1 D A)
+    (keep : ∀ a ∈ A, outN D V a ⊆ A ∪ B)
+    (noret : ∀ b ∈ B, ∀ a ∈ A, ∀ j ≤ 2, ¬ Walk D V b a j) : False := by
   classical
   obtain ⟨x,hx⟩ := aNe
   have lo := ball_one_growth h6 (fun x hx => (one x hx).ge) hx 3 (by decide)
   have up := exact_one_two_ball_cap one hx
   have ne : (ball D A x 3 \ ball D A x 2).Nonempty := by
     apply card_pos.mp
-    rw [card_sdiff_of_subset (ball_mono_radius (by decide : 2≤3))]
+    rw [card_sdiff_of_subset (ball_mono_radius (by decide : 2 ≤ 3))]
     omega
   obtain ⟨y,hy⟩ := ne
   obtain ⟨ya,k,hk,w⟩ := mem_ball.mp (mem_sdiff.mp hy).1
@@ -98,16 +98,16 @@ theorem exact_mixed_forbids_retained_seven_cycle {D : CH.Digraph} {V A B : Finse
 /-- The chordless length-seven possibility for an exact endpoint first
 layer is impossible. -/
 theorem exact_endpoint_no_seven_layer {D : CH.Digraph} {V : Finset ℕ} {u : ℕ}
-    (hf : QFree D V 5) (ho : OutEq 7 D V) (n : V.card=35)
-    (noLow : ∀ v∈V, 15≤(ball D V v 2).card) (hu : u∈V)
+    (hf : QFree D V 5) (ho : OutEq 7 D V) (n : V.card = 35)
+    (noLow : ∀ v ∈ V, 15 ≤ (ball D V v 2).card) (hu : u ∈ V)
     (h6 : QFree D (EndpointLayer1 D V u) 6)
     (one : OutEq 1 D (EndpointLayer1 D V u)) : False := by
   let A := EndpointLayer1 D V u
   let B := EndpointLayer2 D V u
   let T := EndpointLayer3 D V u
-  have aV : A⊆V := outN_subset
-  have bV : B⊆V := sdiff_subset.trans ball_subset
-  have tV : T⊆V := sdiff_subset.trans ball_subset
+  have aV : A ⊆ V := outN_subset
+  have bV : B ⊆ V := sdiff_subset.trans ball_subset
+  have tV : T ⊆ V := sdiff_subset.trans ball_subset
   have ab : Disjoint A B := disjoint_left.mpr (by
     intro x ax bx
     exact (mem_sdiff.mp bx).2 ((mem_ball_one hu).mpr (Or.inr ax)))
@@ -118,8 +118,8 @@ theorem exact_endpoint_no_seven_layer {D : CH.Digraph} {V : Finset ℕ} {u : ℕ
   obtain ⟨ca,cb,ct⟩ := exact_endpoint_layer_cards hf ho hu (c u hu)
   obtain ⟨ka,kb⟩ := exact_endpoint_layer_out hf hu
   have aNe : A.Nonempty := card_pos.mp (by change 0<A.card; rw [show A.card=7 from ca]; decide)
-  have cap (v) (hv : v∈V) := (c v hv).1.le
-  have miss (x) (ax : x∈A) : (B \ outN D V x).card≤1 := by
+  have cap (v) (hv : v ∈ V) := (c v hv).1.le
+  have miss (x) (ax : x ∈ A) : (B \ outN D V x).card ≤ 1 := by
     have em : outN D V x=outN D (A∪B) x := by
       ext y
       simp only [mem_outN]
@@ -136,10 +136,10 @@ theorem exact_endpoint_no_seven_layer {D : CH.Digraph} {V : Finset ℕ} {u : ℕ
     change B.card - (outN D B x).card ≤ 1
     change B.card=7 at cb
     omega
-  have succA (x) (ax : x∈A) : ∃ y∈A, D x y=true := by
+  have succA (x) (ax : x ∈ A) : ∃ y ∈ A, D x y=true := by
     obtain ⟨y,hy⟩ := card_pos.mp (show 0<(outN D A x).card by rw [one x ax]; decide)
     exact ⟨y,(mem_outN.mp hy).1,(mem_outN.mp hy).2⟩
-  have nr (b) (bb : b∈B) (a) (aa : a∈A) (j) (hj : j≤2) :
+  have nr (b) (bb : b ∈ B) (a) (aa : a ∈ A) (j) (hj : j ≤ 2) :
       ¬ Walk D V b a j := by
     intro w
     by_cases jp : 0<j

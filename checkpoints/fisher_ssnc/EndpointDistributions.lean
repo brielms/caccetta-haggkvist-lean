@@ -36,7 +36,7 @@ private theorem kernel_row {M : Matrix V V ℝ} (unit : IsUnit M.det)
 omit [DecidableEq V] in
 private theorem normalized_spike {M : Matrix V V ℝ} {e : V → ℝ} {d h : ℝ} (i : V)
     (positive : 0 < d) (nonneg : ∀ j, 0 ≤ e j) (mass : ∑ j, e j = d)
-    (load : ∀ k, col M e k = d + h * bit (i=k)) :
+    (load : ∀ k, col M e k = d + h * bit (i = k)) :
     (fun j => e j / d) ∈ simplex ∧
     ∀ k, col M (fun j => e j / d) k = 1 + (h/d)*bit (i=k) := by
   refine ⟨⟨fun j => div_nonneg (nonneg j) positive.le, by
@@ -50,7 +50,7 @@ one exceptional load. The row-deletion witnesses suffice for both families. -/
 theorem endpoint_kernel_distributions [Nonempty V] {M : Matrix V V ℝ} (unit : IsUnit M.det)
     {x y : V → ℝ} (hx : ∀ j, row M x j = 1) (hy : ∀ j, col M y j = 1)
     (xp : ∀ j, 0 < x j) (yp : ∀ j, 0 < y j) (sums : ∑ j, x j = ∑ j, y j)
-    (low : ∑ j, x j < 1) (child : DeletionFeasible (fun i j => M i j-1)) :
+    (low : ∑ j, x j < 1) (child : DeletionFeasible (fun i j => M i j - 1)) :
     let E := endpointKernel M x y
     (∀ i, (fun j => E i j / x i) ∈ simplex ∧
       ∀ k, col M (fun j => E i j / x i) k = 1 + ((1-∑ j,x j)/x i)*bit (i=k)) ∧

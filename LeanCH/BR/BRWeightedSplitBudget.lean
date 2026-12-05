@@ -18,9 +18,9 @@ theorem splitTransfer_row {q : ℕ} (hq : 2 ≤ q) {D : CH.Digraph}
     row q (splitTransferGraph q D V v C) (V.erase v) (fun z => a z + α z) x =
       row q D V a x + splitGain q D V v C a α x := by
   by_cases hp : x ∈ inN D V v
-  · rw [splitGain, if_pos hp, splitTransfer_parent_row hq hf hv hC hp a α hs hm]
+  · rw [splitGain, ite_eq_left hp, splitTransfer_parent_row hq hf hv hC hp a α hs hm]
     ring
-  · rw [splitGain, if_neg hp, splitTransfer_other_row hC hx hp a α hs]
+  · rw [splitGain, ite_eq_right hp, splitTransfer_other_row hC hx hp a α hs]
     ring
 
 /-- The exact budgets cannot all produce strict rows on a nonempty child. -/
@@ -68,9 +68,9 @@ theorem split_uniform_strict_budgets_impossible {q : ℕ} (hq : 2 ≤ q) {D : CH
   intro x hx
   have hrow := hr x hx
   by_cases hp : x ∈ inN D V v
-  · rw [splitGain, if_pos hp]
+  · rw [splitGain, ite_eq_left hp]
     linarith [hparents x hp]
-  · rw [splitGain, if_neg hp]
+  · rw [splitGain, ite_eq_right hp]
     linarith [hothers x hx hp]
 
 /-- At every positive child coordinate, feasibility forces equality. The

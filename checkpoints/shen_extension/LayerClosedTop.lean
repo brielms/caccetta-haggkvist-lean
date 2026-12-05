@@ -12,7 +12,7 @@ heads. A retained top row can also lose heads in the following shell and among
 the top labels beyond the cutoff. -/
 theorem cut_at {D : CH.Digraph} {V B Z F : Finset ℕ} {q r d : ℕ}
     (free : QFree D Z q) (bv : B ⊆ V) (zv : Z ⊆ V)
-    (unpaid : d+F.card+(Z.card-q) ≤ r)
+    (unpaid : d + F.card + (Z.card - q) ≤ r)
     (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
     (early : ∀ x ∈ B, outN D V x ⊆ B ∪ Z)
     (top : ∀ x ∈ Z, outN D V x ⊆ (B ∪ Z) ∪ F) :
@@ -56,7 +56,7 @@ theorem cut_at {D : CH.Digraph} {V B Z F : Finset ℕ} {q r d : ℕ}
 /-- Use the cutoff inherited from the full graph. -/
 theorem cut {D : CH.Digraph} {V B Z F : Finset ℕ} {q r d : ℕ}
     (free : QFree D V q) (bv : B ⊆ V) (zv : Z ⊆ V)
-    (unpaid : d+F.card+(Z.card-q) ≤ r)
+    (unpaid : d + F.card + (Z.card - q) ≤ r)
     (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
     (early : ∀ x ∈ B, outN D V x ⊆ B ∪ Z)
     (top : ∀ x ∈ Z, outN D V x ⊆ (B ∪ Z) ∪ F) :
@@ -66,7 +66,7 @@ theorem cut {D : CH.Digraph} {V B Z F : Finset ℕ} {q r d : ℕ}
 /-- The resulting host is nonempty whenever the earlier prefix is. -/
 theorem retained {D : CH.Digraph} {V B Z F : Finset ℕ} {q r d : ℕ}
     (free : QFree D V q) (bv : B ⊆ V) (zv : Z ⊆ V) (live : B.Nonempty)
-    (unpaid : d+F.card+(Z.card-q) ≤ r)
+    (unpaid : d + F.card + (Z.card - q) ≤ r)
     (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
     (early : ∀ x ∈ B, outN D V x ⊆ B ∪ Z)
     (top : ∀ x ∈ Z, outN D V x ⊆ (B ∪ Z) ∪ F) :
@@ -80,7 +80,7 @@ theorem retained {D : CH.Digraph} {V B Z F : Finset ℕ} {q r d : ℕ}
 theorem payment {D : CH.Digraph} {V B Z F : Finset ℕ} {q r d : ℕ}
     (core : Core q V.card) (free : QFree D V q) (bv : B ⊆ V) (zv : Z ⊆ V)
     (proper : (B ∪ Z).card < V.card) (live : B.Nonempty)
-    (room : B.card + (Z.card-(r-d)) ≤ q*d)
+    (room : B.card + (Z.card - (r - d)) ≤ q * d)
     (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
     (early : ∀ x ∈ B, outN D V x ⊆ B ∪ Z)
     (top : ∀ x ∈ Z, outN D V x ⊆ (B ∪ Z) ∪ F) : r < F.card+d+(Z.card-q) := by
@@ -95,7 +95,7 @@ on an arbitrary graph without minimality. -/
 theorem fixed {D : CH.Digraph} {V B Z F : Finset ℕ} {q r d : ℕ}
     (free : QFree D V q) (bv : B ⊆ V) (zv : Z ⊆ V) (live : B.Nonempty)
     (q5 : 5 ≤ q) (lo : 2 ≤ d) (hi : d < 6)
-    (room : B.card + (Z.card-(r-d)) ≤ q*d)
+    (room : B.card + (Z.card - (r - d)) ≤ q * d)
     (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
     (early : ∀ x ∈ B, outN D V x ⊆ B ∪ Z)
     (top : ∀ x ∈ Z, outN D V x ⊆ (B ∪ Z) ∪ F) : r < F.card+d+(Z.card-q) := by
@@ -109,7 +109,7 @@ have any width. Its excess above q appears in the permitted deficit. -/
 theorem on_ball {D : CH.Digraph} {V : Finset ℕ} {q r d k u : ℕ}
     (core : Core q V.card) (free : QFree D V q) (root : u ∈ V)
     (positive : 0 < r) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (depth : 1 ≤ k) (time : k+2 ≤ q) :
+    (depth : 1 ≤ k) (time : k + 2 ≤ q) :
     let L := fun i => DotTwoPassShellTransport.layer D V i u
     (∑ i ∈ range k, (L (i+1)).card) + ((L (k+1)).card-(r-d)) ≤ q*d →
     r < (L (k+2)).card+d+((L (k+1)).card-q) := by
@@ -159,7 +159,7 @@ vertices after trimming, so this criterion is independent of its width. -/
 theorem any_top {D : CH.Digraph} {V : Finset ℕ} {q r e k u : ℕ}
     (core : Core q V.card) (free : QFree D V q) (root : u ∈ V)
     (positive : 0 < r) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (depth : 1 ≤ k) (time : k+2 ≤ q) :
+    (depth : 1 ≤ k) (time : k + 2 ≤ q) :
     let L := fun i => DotTwoPassShellTransport.layer D V i u
     (∑ i ∈ range k, (L (i+1)).card) ≤ q*e →
     r ≤ (L (k+2)).card+e+((L (k+1)).card-q) := by
@@ -175,7 +175,7 @@ theorem any_top {D : CH.Digraph} {V : Finset ℕ} {q r e k u : ℕ}
 /-- Complete depth-three payment when the second layer exceeds the
 degree by at least two, at every cutoff above the degree and every top width. -/
 theorem second_excess {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X.V)
-    (core : Core q X.V.card) (large : 3 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r+1 ≤ q) :
+    (core : Core q X.V.card) (large : 3 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r + 1 ≤ q) :
     let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
     r+2 ≤ (L 2).card →
     r ≤ (L 4).card + ((L 2).card-r) + ((L 3).card-q) := by
@@ -196,9 +196,9 @@ theorem second_excess {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq
 /-- Two adjacent unit-wide layers at depth three. The early layer may
 send edges back, and the top may have many deep and shallow returns. -/
 theorem adjacent {D : CH.Digraph} {V P W Z F : Finset ℕ} {q r : ℕ}
-    (free : QFree D V q) (large : 3 ≤ r) (slack : r+2 ≤ q)
+    (free : QFree D V q) (large : 3 ≤ r) (slack : r + 2 ≤ q)
     (ps : P ⊆ V) (ws : W ⊆ V) (zs : Z ⊆ V) (live : P.Nonempty)
-    (pw : P.card ≤ r) (ww : W.card ≤ r+1) (zw : Z.card ≤ r+1)
+    (pw : P.card ≤ r) (ww : W.card ≤ r + 1) (zw : Z.card ≤ r + 1)
     (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (pk : ∀ v ∈ P, outN D V v ⊆ P ∪ W) (wk : ∀ v ∈ W, outN D V v ⊆ P ∪ (W ∪ Z))
     (zk : ∀ v ∈ Z, outN D V v ⊆ (P ∪ W) ∪ (Z ∪ F)) : r ≤ F.card+1 := by
@@ -215,7 +215,7 @@ theorem adjacent {D : CH.Digraph} {V P W Z F : Finset ℕ} {q r : ℕ}
   omega
 
 theorem on_source {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X.V)
-    (large : 3 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r+2 ≤ q) :
+    (large : 3 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r + 2 ≤ q) :
     let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
     (L 2).card ≤ r+1 → (L 3).card ≤ r+1 → r ≤ (L 4).card+1 := by
   intro L ww zw

@@ -35,7 +35,7 @@ theorem Zp_disj (H : Setting D W u j) (hnk : (ball D W u (j + 3) \ ball D W u (j
     (ball_subset (Finset.mem_sdiff.mp hzN).1) hzK hpz hp'z)
 
 theorem outN_mono {S S' : Finset ℕ} (h : S ⊆ S') (v : ℕ) : outN D S v ⊆ outN D S' v :=
-  fun b hb => mem_outN.mpr ⟨h (mem_outN.mp hb).1, (mem_outN.mp hb).2⟩
+  fun _b hb => mem_outN.mpr ⟨h (mem_outN.mp hb).1, (mem_outN.mp hb).2⟩
 
 theorem out3 {U S1 S2 : Finset ℕ} {v : ℕ} (h : ∀ b ∈ W, D v b = true → b ∈ U ∨ b ∈ S1 ∨ b ∈ S2) :
     (outN D W v).card ≤ (outN D U v).card + (outN D S1 v).card + (outN D S2 v).card := by

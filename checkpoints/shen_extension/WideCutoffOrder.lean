@@ -15,7 +15,7 @@ open Finset BRq2 BRq3 BypassRepair
 
 /-- The order bound on the source, guarded by the two numerical conditions. -/
 theorem source_order {q r} {X : ShenMinimumOrder.Source q r} (_free : QFree X.D X.V q)
-    (lower : ∀t,t<r → NoHost q t) : 2≤r → r≤q → q*(r-1)+3≤X.V.card :=
+    (lower : ∀ t, t < r → NoHost q t) : 2 ≤ r → r ≤ q → q*(r-1)+3 ≤ X.V.card :=
   fun two wide => BankAverage.wide_cutoff_order X.free X.degree X.nonempty two wide
     (lower (r-1) (by omega))
 

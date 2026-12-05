@@ -27,7 +27,7 @@ theorem Tl_one (H : GP D V L q r k u) : Tl D V L 1 = ∅ := by
 /-- **Closure bound on every layer** under shallow tails: `|Tl ℓ| + r ≤ |L ℓ|`. -/
 theorem Tl_le_excess (H : GP D V L q r k u)
     (shallow : ∀ P, 2 ≤ P → P ≤ k - 1 → ∀ c ∈ L P, ¬ outN D V c ⊆ L P ∪ L (P+1) →
-      ∃ w ∈ Yc D V L (P-1), D c w = true) :
+      ∃ w ∈ Yc D V L (P - 1), D c w = true) :
     ∀ ℓ, 1 ≤ ℓ → ℓ ≤ k - 1 → (Tl D V L ℓ).card + r ≤ (L ℓ).card := by
   intro ℓ
   induction ℓ with
@@ -73,7 +73,7 @@ theorem cvS_shallow {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {
     (rng : (C : ℤ) + ((k - 2 : ℕ) : ℤ) + suffixExcess L r 0 k ≤ r)
     (big : ∀ ℓ, 1 ≤ ℓ → ℓ ≤ k - 1 → 2 * (L ℓ).card ≤ C * (C + 1))
     (shallow : ∀ P, 2 ≤ P → P ≤ k - 1 → ∀ c ∈ L P, ¬ outN D V c ⊆ L P ∪ L (P+1) →
-      ∃ w ∈ Yc D V L (P-1), D c w = true)
+      ∃ w ∈ Yc D V L (P - 1), D c w = true)
     (ne : (L k).Nonempty) :
     ∃ z ∈ L k, outN D V z ⊆ L (k + 1) ∧ r ≤ (L (k + 1)).card := by
   have hT := H.Tl_le_excess shallow

@@ -116,14 +116,14 @@ theorem pad_regime {m : ℕ} (top : Excluded q r n) (free : QFree D V q)
   exact top E W card efree edeg
 
 /-- An exclusion at order `q t` and degree `t` is the lower quota. -/
-theorem noHost_of_excluded {t : ℕ} (top : Excluded q t (q*t)) : NoHost q t :=
+theorem noHost_of_excluded {t : ℕ} (top : Excluded q t (q * t)) : NoHost q t :=
   fun _ _ live small free paid => pad_regime top free paid rfl ⟨card_pos.mpr live, small⟩
 
 /-! ### One deletion -/
 
 /-- **Deletion regime.** `0 < n ≤ q (r-1) + 1` closes from the quota one degree down. -/
 theorem deletion_regime (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (size : V.card = n) (lower : NoHost q (r-1)) (hr : 2 ≤ r) (arith : 0 < n ∧ n ≤ q*(r-1)+1) :
+    (size : V.card = n) (lower : NoHost q (r - 1)) (hr : 2 ≤ r) (arith : 0 < n ∧ n ≤ q * (r - 1) + 1) :
     False := by
   have h := BypassBankReplay.order_floor lower hr free (card_pos.mp (by omega)) degree
   omega
@@ -235,9 +235,9 @@ theorem parent_outside {a p c : ℕ} (free : QFree D V q) (hq : 2 ≤ q) (av : a
 
 /-- **Cross cover.** At the band order, every pair of a bank label and an outside label has a
 common exact parent, and that parent lies outside the `(q-2)`-ball of the root. -/
-theorem cross_cover {a : ℕ} {S : Finset ℕ} (lower : NoHost q (r-1)) (free : QFree D V q)
+theorem cross_cover {a : ℕ} {S : Finset ℕ} (lower : NoHost q (r - 1)) (free : QFree D V q)
     (hq : 2 ≤ q) (hr : 2 ≤ r) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (band : V.card = q*(r-1)+2) (av : a ∈ V) (sa : S ⊆ inN D V a) :
+    (band : V.card = q * (r - 1) + 2) (av : a ∈ V) (sa : S ⊆ inN D V a) :
     S.card * (V.card - S.card) ≤
       ∑ c ∈ (V \ ball D V a (q-2)).filter (fun c => (outN D V c).card = r),
         (outN D S c).card * (r - (outN D S c).card) := by
@@ -345,9 +345,9 @@ theorem peel_sum (free : QFree D V q) (hq : 1 ≤ q) :
 
 /-- **Bank capacity.** Demand of the cross pairs against the peeled capacity of the reverse region
 `R = V \ ball a (q-2)`. -/
-theorem bank_capacity {a : ℕ} {S : Finset ℕ} (lower : NoHost q (r-1)) (free : QFree D V q)
+theorem bank_capacity {a : ℕ} {S : Finset ℕ} (lower : NoHost q (r - 1)) (free : QFree D V q)
     (hq : 2 ≤ q) (hr : 2 ≤ r) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (band : V.card = q*(r-1)+2) (av : a ∈ V) (sa : S ⊆ inN D V a)
+    (band : V.card = q * (r - 1) + 2) (av : a ∈ V) (sa : S ⊆ inN D V a)
     (ranks : ∀ t, q * t < S.card + q → NoHost q t) :
     S.card * (V.card - S.card) ≤
       ((V \ ball D V a (q-2)).card - S.card) * (r * r / 4) + peelCap q r S.card := by
@@ -389,8 +389,8 @@ theorem root_indegree (live : V.Nonempty) (degree : ∀ v ∈ V, r ≤ (outN D V
 exceeds the peeled capacity forbids every root of indegree at least `s`. -/
 theorem bank_indegree {s : ℕ} (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (size : V.card = n) (lower : ∀ t, t < r → NoHost q t) (hq : 2 ≤ q) (hr : 2 ≤ r)
-    (band : n = q*(r-1)+2) (fit : s ≤ q*(r-1))
-    (arith : (n - (floorTable q r (q-2) + 1) - s) * (r * r / 4) + peelCap q r s < s * (n - s))
+    (band : n = q * (r - 1) + 2) (fit : s ≤ q * (r - 1))
+    (arith : (n - (floorTable q r (q - 2) + 1) - s) * (r * r / 4) + peelCap q r s < s * (n - s))
     {a : ℕ} (av : a ∈ V) : (inN D V a).card < s := by
   by_contra! many
   obtain ⟨S, sa, card⟩ := exists_subset_card_eq many
@@ -414,8 +414,8 @@ theorem bank_indegree {s : ℕ} (free : QFree D V q) (degree : ∀ v ∈ V, r �
 peeled capacity closes outright. -/
 theorem bank_regime {s : ℕ} (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (size : V.card = n) (lower : ∀ t, t < r → NoHost q t) (hq : 2 ≤ q) (hr : 2 ≤ r)
-    (band : n = q*(r-1)+2) (hs : s ≤ r)
-    (arith : (n - (floorTable q r (q-2) + 1) - s) * (r * r / 4) + peelCap q r s < s * (n - s)) :
+    (band : n = q * (r - 1) + 2) (hs : s ≤ r)
+    (arith : (n - (floorTable q r (q - 2) + 1) - s) * (r * r / 4) + peelCap q r s < s * (n - s)) :
     False := by
   obtain ⟨a, av, big⟩ := root_indegree (card_pos.mp (by omega)) degree
   have fit : s ≤ q * (r - 1) := by
@@ -430,7 +430,7 @@ theorem bank_regime {s : ℕ} (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ 
 structure Floors (D : CH.Digraph) (V : Finset ℕ) (q r : ℕ) : Prop where
   table : ∀ v ∈ V, ∀ k, k ≤ q → floorTable q r k + 1 ≤ (ball D V v k).card
 
-@[aesop safe forward (immediate := [free,degree,lower,hq,hr]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [free, degree, lower, hq, hr]) (rule_sets := [CHGraphFamilies])]
 theorem floors_packet (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (lower : ∀ t, t < r → NoHost q t) (hq : 1 ≤ q) (hr : 1 ≤ r) : Floors D V q r :=
   ⟨fun _ vv => floor_table free degree lower hq hr vv⟩

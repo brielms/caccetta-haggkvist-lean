@@ -27,7 +27,7 @@ def suffixPat (q r : ℕ) (ws : List ℕ) (last : ℕ) := decide (Fits q r ws la
 
 /-- Each finite word rejected by suffixPat contradicts its graph realization,
 including when the final slot is only an upper bound for the successor. -/
-theorem suffixPat_sound {q r : ℕ} (ind : ∀ d, 1 ≤ d → d<r → CHdegAt q d) :
+theorem suffixPat_sound {q r : ℕ} (ind : ∀ d, 1 ≤ d → d < r → CHdegAt q d) :
     SoundX q r (suffixPat q r) := by
   intro D V u ws last free degree hu _ observed bound hit
   let w := fun i => slot ws last (i-1)

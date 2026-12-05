@@ -9,25 +9,25 @@ rows misses its returning vertex. No other vertex can reach it inside the
 flat shell, since a row with only one omission must hit one of the two. -/
 private theorem charge_tail {D : CH.Digraph} {V W : Finset ℕ} {L : ℕ → Finset ℕ} {k q m : ℕ}
     (free : QFree D V q) (sub : L k ⊆ V) (wv : W ⊆ V)
-    (block : ∀ p ∈ W, ∃ Z ⊆ W, Z.card=m ∧ ∀ v ∈ Z, ∃ l, l<m ∧ Walk D W p v l)
-    (sparse : ∀ p ∈ W, ((L k).filter (fun b => D p b≠true)).card ≤ 1)
+    (block : ∀ p ∈ W, ∃ Z ⊆ W, Z.card = m ∧ ∀ v ∈ Z, ∃ l, l < m ∧ Walk D W p v l)
+    (sparse : ∀ p ∈ W, ((L k).filter (fun b => D p b ≠ true)).card ≤ 1)
     (access : ∀ b ∈ L k, ¬ClaudeLawS2.NT D V L k b →
-      ∃ p ∈ W, ∃ n, 0<n ∧ n+2 ≤ q ∧ n+m ≤ q ∧ Walk D V b p n) :
+      ∃ p ∈ W, ∃ n, 0 < n ∧ n + 2 ≤ q ∧ n + m ≤ q ∧ Walk D V b p n) :
     m*(Tl D V L k).card ≤ W.card := by
   classical
   let T := Tl D V L k
-  let miss := fun (p b : ℕ) => D p b≠true
+  let miss := fun (p b : ℕ) => D p b ≠ true
   have two (z : ℕ) (zt : z ∈ T) : m ≤ (W.bipartiteBelow miss z).card := by
     obtain ⟨zm,b,bm,n,path,bad⟩ := mem_Tl.mp zt
     obtain ⟨p,pm,s,sp,budget,more,bp⟩ := access b bm bad
-    have pb : D p b≠true := fun e => free b _ (by omega) (by omega) (bp.snoc (sub bm) e)
+    have pb : D p b ≠ true := fun e => free b _ (by omega) (by omega) (bp.snoc (sub bm) e)
     have equal : z=b := by
       cases n with
       | zero => exact ExtTightDipAndWindow.walk_zero path
       | succ n =>
         obtain ⟨v,zv,bm',vb⟩ := path.unsnoc
         have vm : v ∈ L k := zv.end_mem_or.elim (fun e => e ▸ zm) id
-        have pv : D p v≠true := fun e => free b _ (by omega) (by omega)
+        have pv : D p v ≠ true := fun e => free b _ (by omega) (by omega)
           ((bp.snoc (sub vm) e).snoc (sub bm) vb)
         have single := card_le_one.mp (sparse p pm) v (mem_filter.mpr ⟨vm,pv⟩)
           b (mem_filter.mpr ⟨bm,pb⟩)
@@ -53,9 +53,9 @@ private theorem charge_tail {D : CH.Digraph} {V W : Finset ℕ} {L : ℕ → Fin
 
 private theorem flat_return_access {D : CH.Digraph} {V : Finset ℕ} {u q r w : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (w2 : 2 ≤ w) (half : w ≤ (r+1)/2)
-    (flat : ∀ i, 1 ≤ i → i<w → (bfs D V u i).card=r)
-    {b : ℕ} (bm : b ∈ bfs D V u (w+1)) (bad : ¬ClaudeLawS2.NT D V (bfs D V u) (w+1) b) :
+    (r10 : 10 ≤ r) (rq : r ≤ q) (w2 : 2 ≤ w) (half : w ≤ (r + 1) / 2)
+    (flat : ∀ i, 1 ≤ i → i < w → (bfs D V u i).card = r)
+    {b : ℕ} (bm : b ∈ bfs D V u (w + 1)) (bad : ¬ClaudeLawS2.NT D V (bfs D V u) (w+1) b) :
     ∃ p ∈ bfs D V u w, ∃ n, 0<n ∧ n+2 ≤ q ∧ n ≤ w+2 ∧ Walk D V b p n := by
   classical
   obtain ⟨x,xo,old⟩ := not_subset.mp bad
@@ -82,9 +82,9 @@ private theorem flat_return_access {D : CH.Digraph} {V : Finset ℕ} {u q r w : 
 the dip itself. The intervening tail closure occupies at most (r+1)/2. -/
 theorem cyclic_interval_bound {D : CH.Digraph} {V : Finset ℕ} {u q r w : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (w2 : 2 ≤ w) (half : w ≤ (r+1)/2)
-    (flat : ∀ i, 1 ≤ i → i<w → (bfs D V u i).card=r)
-    (wide : (bfs D V u w).card=r+1) (middle : (bfs D V u (w+1)).card=r)
+    (r10 : 10 ≤ r) (rq : r ≤ q) (w2 : 2 ≤ w) (half : w ≤ (r + 1) / 2)
+    (flat : ∀ i, 1 ≤ i → i < w → (bfs D V u i).card = r)
+    (wide : (bfs D V u w).card = r + 1) (middle : (bfs D V u (w + 1)).card = r)
     (cyclic : ¬QFree D (bfs D V u w) (r+1)) :
     (q-w-2)*(Tl D V (bfs D V u) (w+1)).card ≤ r+1 := by
   classical
@@ -151,7 +151,7 @@ theorem cyclic_interval_bound {D : CH.Digraph} {V : Finset ℕ} {u q r w : ℕ}
     · intro x xm
       obtain ⟨j,jm,rfl⟩ := mem_image.mp xm
       exact ⟨j,mem_range.mp jm,F_walk arc i j⟩
-  have sparse (p : ℕ) (pm : p ∈ W) : (A.filter (fun b => D p b≠true)).card ≤ 1 := by
+  have sparse (p : ℕ) (pm : p ∈ W) : (A.filter (fun b => D p b ≠ true)).card ≤ 1 := by
     obtain ⟨i,ig,rfl⟩ := index p pm
     let M := A.filter (fun b => D (F i) b=true)
     have contain : outN D V (F i) ⊆ insert (F (i+1)) M := by
@@ -163,7 +163,7 @@ theorem cyclic_interval_bound {D : CH.Digraph} {V : Finset ℕ} {u q r w : ℕ}
         exact mem_insert.mpr (Or.inl e.symm)
       · exact mem_insert_of_mem (mem_filter.mpr ⟨za,(mem_outN.mp zo).2⟩)
     have cap := (deg _ (wv pm)).trans ((card_le_card contain).trans (card_insert_le _ _))
-    have parts : M.card+(A.filter (fun b => D (F i) b≠true)).card=A.card :=
+    have parts : M.card+(A.filter (fun b => D (F i) b ≠ true)).card=A.card :=
       card_filter_add_card_filter_not _
     have size : A.card=r := middle
     omega
@@ -176,9 +176,9 @@ theorem cyclic_interval_bound {D : CH.Digraph} {V : Finset ℕ} {u q r w : ℕ}
 /-- The cyclic interval bound forces the full successor after an intervening flat. -/
 theorem cyclic_wide_separated_floor {D : CH.Digraph} {V : Finset ℕ} {u q r w : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (w2 : 2 ≤ w) (half : w ≤ (r+1)/2)
-    (flat : ∀ i, 1 ≤ i → i<w → (bfs D V u i).card=r)
-    (wide : (bfs D V u w).card=r+1) (middle : (bfs D V u (w+1)).card=r)
+    (r10 : 10 ≤ r) (rq : r ≤ q) (w2 : 2 ≤ w) (half : w ≤ (r + 1) / 2)
+    (flat : ∀ i, 1 ≤ i → i < w → (bfs D V u i).card = r)
+    (wide : (bfs D V u w).card = r + 1) (middle : (bfs D V u (w + 1)).card = r)
     (cyclic : ¬QFree D (bfs D V u w) (r+1)) :
     2*(Tl D V (bfs D V u) (w+1)).card ≤ r+1 ∧ r ≤ (bfs D V u (w+2)).card := by
   have bound := cyclic_interval_bound free hu deg r10 rq w2 half flat wide middle cyclic
@@ -190,10 +190,10 @@ theorem cyclic_wide_separated_floor {D : CH.Digraph} {V : Finset ℕ} {u q r w :
 /-- A separated dip at gap two forces an acyclic wide layer. -/
 theorem separated_two_requires_rank {D : CH.Digraph} {V : Finset ℕ} {u q r w : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (w2 : 2 ≤ w) (half : w ≤ (r+1)/2)
-    (flat : ∀ i, 1 ≤ i → i<w → (bfs D V u i).card=r)
-    (wide : (bfs D V u w).card=r+1) (middle : (bfs D V u (w+1)).card=r)
-    (dip : (bfs D V u (w+2)).card<r) :
+    (r10 : 10 ≤ r) (rq : r ≤ q) (w2 : 2 ≤ w) (half : w ≤ (r + 1) / 2)
+    (flat : ∀ i, 1 ≤ i → i < w → (bfs D V u i).card = r)
+    (wide : (bfs D V u w).card = r + 1) (middle : (bfs D V u (w + 1)).card = r)
+    (dip : (bfs D V u (w + 2)).card < r) :
     ∃ rank : ℕ → ℕ, ∀ x ∈ bfs D V u w, ∀ y ∈ bfs D V u w, D x y=true → rank x<rank y := by
   apply ExtTightDipAndWindow.exists_rank _ (q := r+1) ?_ wide.le
   by_contra cyclic

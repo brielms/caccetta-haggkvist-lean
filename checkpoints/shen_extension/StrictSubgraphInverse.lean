@@ -82,15 +82,15 @@ theorem inherits {D G H : Matrix I I ℝ} (native : CommonInverse D H)
 tensor from below, on every pair of labels and for every native insertion. -/
 theorem common_floor {q : ℕ} (hq : 2 ≤ q) {D E : CH.Digraph} {V : Finset ℕ}
     {H : Matrix V V ℝ} (native : CommonInverse (realMatrix q D V) H)
-    (sub : ∀ i∈V, ∀ j∈V, E i j=true → D i j=true)
-    (a b : V) (fresh : E a b=false) (present : D a b=true)
-    {w p : ℕ→ℚ} (wp : ∀ i∈V, 0<w i ∧ 0<p i) (wm : mass V w=1)
-    (wr : ∀ i∈V, WeightedSD.row q E V w i=1) (pc : ∀ i∈V, WeightedSD.col q E V p i=1)
+    (sub : ∀ i ∈ V, ∀ j ∈ V, E i j = true → D i j = true)
+    (a b : V) (fresh : E a b = false) (present : D a b = true)
+    {w p : ℕ → ℚ} (wp : ∀ i ∈ V, 0 < w i ∧ 0 < p i) (wm : mass V w = 1)
+    (wr : ∀ i ∈ V, WeightedSD.row q E V w i = 1) (pc : ∀ i ∈ V, WeightedSD.col q E V p i = 1)
     (v k : V) :
     ((q:ℝ)*(p a:ℝ)*(w b:ℝ))*H v k ≤
       SharedArcFlatResponse.test (realMatrix q E V)⁻¹ (fun i : V => (w i:ℝ)) (fun i : V => (p i:ℝ)) q a b v k := by
   let G := insertArc E a b
-  have add (i) (hi : i∈V) (j) (hj : j∈V) (ed : G i j=true) : D i j=true := by
+  have add (i) (hi : i ∈ V) (j) (hj : j ∈ V) (ed : G i j=true) : D i j=true := by
     by_cases here : i=(a:ℕ) ∧ j=(b:ℕ)
     · exact here.1 ▸ here.2 ▸ present
     · exact sub i hi j hj (by simpa [G,insertArc,here] using ed)
@@ -119,10 +119,10 @@ theorem common_floor {q : ℕ} (hq : 2 ≤ q) {D E : CH.Digraph} {V : Finset ℕ
 tail i one can use a different fresh arc to bound the cost at (v,i). -/
 theorem row_budget {q : ℕ} (hq : 2 ≤ q) {D E : CH.Digraph} {V : Finset ℕ}
     {H : Matrix V V ℝ} (native : CommonInverse (realMatrix q D V) H)
-    (sub : ∀ i∈V, ∀ j∈V, E i j=true → D i j=true)
-    (a b : V → V) (fresh : ∀ i, E (a i) (b i)=false) (present : ∀ i, D (a i) (b i)=true)
-    {w p : ℕ→ℚ} (wp : ∀ i∈V, 0<w i ∧ 0<p i) (wm : mass V w=1)
-    (wr : ∀ i∈V, WeightedSD.row q E V w i=1) (pc : ∀ i∈V, WeightedSD.col q E V p i=1)
+    (sub : ∀ i ∈ V, ∀ j ∈ V, E i j = true → D i j = true)
+    (a b : V → V) (fresh : ∀ i, E (a i) (b i) = false) (present : ∀ i, D (a i) (b i) = true)
+    {w p : ℕ → ℚ} (wp : ∀ i ∈ V, 0 < w i ∧ 0 < p i) (wm : mass V w = 1)
+    (wr : ∀ i ∈ V, WeightedSD.row q E V w i = 1) (pc : ∀ i ∈ V, WeightedSD.col q E V p i = 1)
     (v : V) :
     let W := fun i : V => (w i:ℝ)
     let P := fun i : V => (p i:ℝ)

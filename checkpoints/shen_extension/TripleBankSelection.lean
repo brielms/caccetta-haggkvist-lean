@@ -244,7 +244,7 @@ theorem maximal_triple {D : CH.Digraph} {V P₀ : Finset ℕ}
   exact ⟨P,pv,inc,B,bv,three,common,miss⟩
 
 private theorem seed_pair {D : CH.Digraph} {V : Finset ℕ} {s : ℕ}
-    (live : V.Nonempty) (reg : OutEq s D V) (dense : 2*(V.card-1) < s*(s-1)) :
+    (live : V.Nonempty) (reg : OutEq s D V) (dense : 2 * (V.card - 1) < s * (s - 1)) :
     ∃ P₀ ⊆ V, P₀.card = 2 ∧ 3 ≤ (V.filter (fun a => P₀ ⊆ outN D V a)).card := by
   classical
   have high : ∃ p ∈ V, s ≤ (inN D V p).card := by
@@ -282,7 +282,7 @@ private theorem seed_pair {D : CH.Digraph} {V : Finset ℕ} {s : ℕ}
     ⟨mem_outN.mpr ⟨pv,(mem_inN.mp ap).2⟩,singleton_subset_iff.mpr (mem_outN.mpr ⟨hv,ah⟩)⟩⟩
 
 theorem top_triple_maximum {D : CH.Digraph} {V : Finset ℕ} {s : ℕ}
-    (safe : QFree D V 3) (reg : OutEq s D V) (hs : 7 ≤ s) (order : V.card = 3*s) :
+    (safe : QFree D V 3) (reg : OutEq s D V) (hs : 7 ≤ s) (order : V.card = 3 * s) :
     ∃ P ⊆ V, 2 ≤ P.card ∧
       (∀ Q ⊆ V, 3 ≤ (V.filter (fun a => Q ⊆ outN D V a)).card → Q.card ≤ P.card) ∧
       ∃ B ⊆ V, B.card = 3 ∧ (∀ a ∈ B, P ⊆ outN D V a) ∧
@@ -301,7 +301,7 @@ theorem top_triple_maximum {D : CH.Digraph} {V : Finset ℕ} {s : ℕ}
     B,sub,bc,allHeads,miss⟩
 
 theorem top_triple {D : CH.Digraph} {V : Finset ℕ} {s : ℕ}
-    (safe : QFree D V 3) (reg : OutEq s D V) (hs : 7 ≤ s) (order : V.card = 3*s) :
+    (safe : QFree D V 3) (reg : OutEq s D V) (hs : 7 ≤ s) (order : V.card = 3 * s) :
     ∃ P ⊆ V, 2 ≤ P.card ∧ ∃ B ⊆ V, B.card = 3 ∧ (∀ a ∈ B, P ⊆ outN D V a) ∧
       ∀ c ∈ V \ B, 2 ≤ (outN D B c).card → ∃ z ∈ P, D c z ≠ true := by
   obtain ⟨P,pv,large,_,B,bv,three,common,miss⟩ := top_triple_maximum safe reg hs order

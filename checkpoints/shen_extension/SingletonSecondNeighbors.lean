@@ -7,16 +7,16 @@ open ShortestCycleWeights FirstPacketBarrier MarkedCyclePeeling
 
 abbrev adj (E : CH.Digraph) (V : Finset ℕ) (i j : V) := E i j=true
 
-theorem three_free {q E V} (hq : 3≤q) (free : QFree E V q) : BalancedSecondNeighborhood.IsThreeFree (adj E V) := by
+theorem three_free {q E V} (hq : 3 ≤ q) (free : QFree E V q) : BalancedSecondNeighborhood.IsThreeFree (adj E V) := by
   refine ⟨⟨fun i=>loopfree free (by omega) i.property,fun i j ij ji=>?_⟩,fun i j k ij jk ki=>?_⟩
   · exact free i 2 (by omega) (by omega) (.step j.property ij (.step i.property ji (.refl _)))
   · exact free i 3 (by omega) hq (.step j.property ij (.step k.property jk (.step i.property ki (.refl _))))
 
 /-- The regular order exits apply to an induced support inside the
 original input, without a regularity hypothesis on the remaining rows. -/
-theorem regular_order {q E V} (hq : 3≤q) (free : QFree E V q)
-    {U : Finset ℕ} (sub : U⊆V) (live : U.Nonempty) {d : ℕ} (small : d=3 ∨ d=4 ∨ d=5)
-    (outD : ∀i∈U,(outN E U i).card=d) (inD : ∀i∈U,(inN E U i).card=d) : 3*d+1≤U.card := by
+theorem regular_order {q E V} (hq : 3 ≤ q) (free : QFree E V q)
+    {U : Finset ℕ} (sub : U ⊆ V) (live : U.Nonempty) {d : ℕ} (small : d = 3 ∨ d = 4 ∨ d = 5)
+    (outD : ∀ i ∈ U, (outN E U i).card = d) (inD : ∀ i ∈ U, (inN E U i).card = d) : 3*d+1 ≤ U.card := by
   have counts (P : ℕ→Prop) [DecidablePred P] :
       (univ.filter (fun i : U=>P i)).card=(U.filter P).card := by
     change (U.attach.filter (fun i=>P i.val)).card=_
@@ -31,36 +31,36 @@ theorem regular_order {q E V} (hq : 3≤q) (free : QFree E V q)
   · simpa using BalancedSecondNeighborhood.regular_threeFree_four_order_ge_13 _ f reg ne
   · simpa using BalancedSecondNeighborhood.regular_threeFree_five_order_ge_16 _ f reg ne
 
-private theorem ent {q E V} (hq : 3≤q) (free : QFree E V q) (a v : V) (av : E a v=true) :
+private theorem ent {q E V} (hq : 3 ≤ q) (free : QFree E V q) (a v : V) (av : E a v = true) :
     BalancedSecondNeighborhood.isEnt (adj E V) a v := ⟨av,fun ⟨j,vj,ja⟩=>(three_free hq free).2 a v j av vj ja⟩
 
 /-- At the marked old arc the side theorem applies to any single
 balanced weight. Flat row and column weights may differ. -/
-theorem balanced_ports {q E V} (hq : 3≤q) (free : QFree E V q) (a v : V) (av : E a v=true)
-    (k : V→ℝ) (pos : ∀i,0≤k i) (bal : BalancedSecondNeighborhood.IsBalanced (adj E V) k) :
+theorem balanced_ports {q E V} (hq : 3 ≤ q) (free : QFree E V q) (a v : V) (av : E a v = true)
+    (k : V → ℝ) (pos : ∀ i, 0 ≤ k i) (bal : BalancedSecondNeighborhood.IsBalanced (adj E V) k) :
     let A := adj E V
-    k v+k a≤(∑i∈BalancedSecondNeighborhood.outN A v ∩ BalancedSecondNeighborhood.nonAdj A a,k i)+(∑i∈BalancedSecondNeighborhood.inN A a ∩ BalancedSecondNeighborhood.nonAdj A v,k i) :=
+    k v+k a ≤ (∑i ∈ BalancedSecondNeighborhood.outN A v ∩ BalancedSecondNeighborhood.nonAdj A a,k i)+(∑i ∈ BalancedSecondNeighborhood.inN A a ∩ BalancedSecondNeighborhood.nonAdj A v,k i) :=
   (BalancedSecondNeighborhood.nonTriangle_arc_P2_bound _ (three_free hq free).1 pos bal (ent hq free a v av)).1
 
 /-- On an arbitrary heavy midpoint with the heir and first-child laws,
 the two old flat weights give separate exact budgets on distance-two
 pairs. Balance of either weight is unnecessary. -/
-theorem flat_ports {q E V} (hq : 3≤q) (free : QFree E V q) (a v : V) (av : E a v=true)
-    (first : ∀i∈V,i≠v.val → E a i=true → E v i=true)
-    (heir : ∀i∈V,i≠a.val → E i v=true → E i a=true)
-    {w p : ℕ→ℚ} (wr : ∀i∈V,WeightedSD.row q E V w i=1) (pc : ∀i∈V,WeightedSD.col q E V p i=1) :
+theorem flat_ports {q E V} (hq : 3 ≤ q) (free : QFree E V q) (a v : V) (av : E a v = true)
+    (first : ∀ i ∈ V, i ≠ v.val → E a i = true → E v i = true)
+    (heir : ∀ i ∈ V, i ≠ a.val → E i v = true → E i a = true)
+    {w p : ℕ → ℚ} (wr : ∀ i ∈ V, WeightedSD.row q E V w i = 1) (pc : ∀ i ∈ V, WeightedSD.col q E V p i = 1) :
     let B := outN E V v \ outN E V a
     let P := inN E V a \ inN E V v
     (q:ℚ)*mass B w=((q:ℚ)-1)*w v+w a ∧ (q:ℚ)*mass P p=((q:ℚ)-1)*p a+p v ∧
-      (∀i : V,i.val∈B → BalancedSecondNeighborhood.isP2 (adj E V) a i) ∧
-      (∀i : V,i.val∈P → BalancedSecondNeighborhood.isP2 (adj E V) i v) := by
+      (∀i : V,i.val ∈ B → BalancedSecondNeighborhood.isP2 (adj E V) a i) ∧
+      (∀i : V,i.val ∈ P → BalancedSecondNeighborhood.isP2 (adj E V) i v) := by
   intro B P
   have law {S K : Finset ℕ} {j : ℕ} (u : ℕ→ℚ) (com : S \ K={j}) :
       mass (K \ S) u=mass K u-mass S u+u j := by
     have split (A B : Finset ℕ) : mass (A \ B) u + mass (A ∩ B) u=mass A u := by
       unfold mass
       rw [←sum_union (disjoint_left.mpr (fun _ h h' => (mem_sdiff.mp h).2 (mem_inter.mp h').2))]
-      congr 1; ext i; by_cases h : i∈B <;> simp [h]
+      congr 1; ext i; by_cases h : i ∈ B <;> simp [h]
     have ss := split S K
     rw [com,inter_comm] at ss
     simp only [mass,sum_singleton] at ss

@@ -17,7 +17,7 @@ private structure Core (D : CH.Digraph) (V : Finset ℕ) (L : ℕ → Finset ℕ
     ∃ y ∈ safe D V L j, D v y = true
 
 private theorem flat_core {D V L r i} (width : (L i).card = r)
-    (cl : ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1)) : Core D V L r i := by
+    (cl : ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1)) : Core D V L r i := by
   have eq : safe D V L i = L i := Subset.antisymm (filter_subset _ _)
     (fun v vm => mem_safe.mpr ⟨vm,cl v vm⟩)
   constructor
@@ -27,10 +27,10 @@ private theorem flat_core {D V L r i} (width : (L i).card = r)
 
 private theorem far_return {D V L q r w i j b y s} (free : QFree D V q)
     (sub : ∀ n, L n ⊆ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (slack : r+1 ≤ q) (w2 : 2 ≤ w) (half : i ≤ (r+2)/2)
-    (width : ∀ n, 1 ≤ n → n < i → (L n).card = if n = w then r+1 else r)
+    (r10 : 10 ≤ r) (slack : r + 1 ≤ q) (w2 : 2 ≤ w) (half : i ≤ (r + 2) / 2)
+    (width : ∀ n, 1 ≤ n → n < i → (L n).card = if n = w then r + 1 else r)
     (core : ∀ n, 1 ≤ n → n < i → Core D V L r n)
-    (N : (L i).card ≤ r) (bm : b ∈ L i) (j1 : 1 ≤ j) (ji : j+2 ≤ i)
+    (N : (L i).card ≤ r) (bm : b ∈ L i) (j1 : 1 ≤ j) (ji : j + 2 ≤ i)
     (ym : y ∈ safe D V L j) (walk : Walk D V b y s) (sp : 0 < s) (s2 : s ≤ 2) : False := by
   classical
   let Y := safe D V L
@@ -90,11 +90,11 @@ private theorem far_return {D V L q r w i j b y s} (free : QFree D V q)
       _ ≤ C*(C+1) := Nat.mul_le_mul_left _ (by omega)
 
 private theorem propagate {D V L q r w i} (free : QFree D V q) (sub : ∀ n, L n ⊆ V)
-    (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (r10 : 10 ≤ r) (slack : r+1 ≤ q) (w2 : 2 ≤ w)
-    (i2 : 2 ≤ i) (half : i ≤ (r+2)/2)
-    (width : ∀ n, 1 ≤ n → n < i → (L n).card = if n = w then r+1 else r)
+    (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (r10 : 10 ≤ r) (slack : r + 1 ≤ q) (w2 : 2 ≤ w)
+    (i2 : 2 ≤ i) (half : i ≤ (r + 2) / 2)
+    (width : ∀ n, 1 ≤ n → n < i → (L n).card = if n = w then r + 1 else r)
     (core : ∀ n, 1 ≤ n → n < i → Core D V L r n) (full : (L i).card = r)
-    (step : ∀ b ∈ L i, ∀ x ∈ outN D V b, ∃ j, 1 ≤ j ∧ j ≤ i+1 ∧ x ∈ L j) :
+    (step : ∀ b ∈ L i, ∀ x ∈ outN D V b, ∃ j, 1 ≤ j ∧ j ≤ i + 1 ∧ x ∈ L j) :
     Core D V L r i := by
   classical
   let Y := safe D V L (i-1)
@@ -136,7 +136,7 @@ private theorem propagate {D V L q r w i} (free : QFree D V q) (sub : ∀ n, L n
   have yd : ∀ v ∈ Y, r ≤ (outN D V v).card := fun v vm => deg v (YV vm)
   obtain ⟨_,_,_,fan⟩ := ExtSlackOneCarrier.carrier_row free YV (sub i) order rows yd
     (by omega) slack size full bm ym byEdge
-  have others (z : ℕ) (zm : z ∈ L i) (ne : z≠b) : z ∈ safe D V L i := by
+  have others (z : ℕ) (zm : z ∈ L i) (ne : z ≠ b) : z ∈ safe D V L i := by
     by_contra nz
     obtain ⟨v,vm,zv⟩ := shallow zm nz
     exact ne (ExtSlackOneCarrier.unique_return free YV (sub i) order rows yd
@@ -152,7 +152,7 @@ private theorem propagate {D V L q r w i} (free : QFree D V q) (sub : ∀ n, L n
     rcases mem_union.mp ((mem_safe.mp zs).2 xo) with xm | xn
     · refine mem_union_left _ (others x xm ?_)
       rintro rfl
-      have ne : z≠x := fun eq => bad (eq ▸ zs)
+      have ne : z ≠ x := fun eq => bad (eq ▸ zs)
       exact free x 3 (by decide) (by omega)
         (.step (YV ym) byEdge (.step (sub i (mem_safe.mp zs).1)
           (fan z (mem_safe.mp zs).1 ne) (.step (sub i xm) (mem_outN.mp xo).2 (.refl _))))
@@ -165,9 +165,9 @@ private theorem propagate {D V L q r w i} (free : QFree D V q) (sub : ∀ n, L n
 nonempty flat run cannot be followed by a dip within the half-depth range. -/
 theorem separated_slack_floor {D : CH.Digraph} {V : Finset ℕ} {u q r w k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (slack : r+1 ≤ q) (w2 : 2 ≤ w) (wk : w < k)
-    (half : k ≤ (r+2)/2)
-    (width : ∀ n, 1 ≤ n → n ≤ k → (bfs D V u n).card = if n=w then r+1 else r) :
+    (r10 : 10 ≤ r) (slack : r + 1 ≤ q) (w2 : 2 ≤ w) (wk : w < k)
+    (half : k ≤ (r + 2) / 2)
+    (width : ∀ n, 1 ≤ n → n ≤ k → (bfs D V u n).card = if n = w then r + 1 else r) :
     r ≤ (bfs D V u (k+1)).card := by
   classical
   let L := bfs D V u

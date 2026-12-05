@@ -16,23 +16,23 @@ open Finset BRq2 BRq3 BR45 BypassRepair ParentBankPeel ReachDescentCatalog Fragm
 
 /-- Growth floors at every root and radius of a minimum-order source. -/
 theorem source_floors {q r} {X : ShenMinimumOrder.Source q r} (_free : QFree X.D X.V q)
-    (lower : ∀t,t<r → NoHost q t) (hq : 0<q) (hr : 0<r) : Floors X.D X.V q r :=
+    (lower : ∀ t, t < r → NoHost q t) (hq : 0 < q) (hr : 0 < r) : Floors X.D X.V q r :=
   (ReachDescentCatalog.source_floors (X:=X) lower hq hr X.nonempty).1
 
 /-- The radius, pair and bank bounds at the source's own order. -/
 theorem source_bounds {q r} {X : ShenMinimumOrder.Source q r} (_free : QFree X.D X.V q)
-    (lower : ∀t,t<r → NoHost q t) (hq : 0<q) (hr : 0<r) : Bounds q r X.V.card :=
+    (lower : ∀ t, t < r → NoHost q t) (hq : 0 < q) (hr : 0 < r) : Bounds q r X.V.card :=
   (ReachDescentCatalog.source_floors (X:=X) lower hq hr X.nonempty).2
 
 /-- A cheap row's head bank is tested at every positive quota below `r`,
 on the same graph, carrier, short row and cheap row. -/
 theorem ceiling_of_quotas {D : CH.Digraph} {U : Finset ℕ} {q r x v : ℕ}
-    (packet : ShortBankLimit D U q (r-1) x v) (lower : ∀t,t<r → NoHost q t) :
+    (packet : ShortBankLimit D U q (r - 1) x v) (lower : ∀ t, t < r → NoHost q t) :
     ParentBankCeiling D U q (r-1) x v :=
   bank_ceiling packet fun d _ dt=>lower d (by omega)
 
 /-- The two-quota form used by rules that fix one lower degree. -/
-theorem quota_at {q r t : ℕ} (lower : ∀t,t<r → NoHost q t) (below : t<r) : NoHost q t :=
+theorem quota_at {q r t : ℕ} (lower : ∀ t, t < r → NoHost q t) (below : t < r) : NoHost q t :=
   lower t below
 
 attribute [aesop safe forward (immediate := [_free,lower,hq,hr]) (rule_sets := [CHGraphFamilies])]

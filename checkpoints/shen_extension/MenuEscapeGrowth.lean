@@ -100,7 +100,7 @@ theorem menu_escape_growth_any_set {D : CH.Digraph} {V X T : Finset ℕ} {x q k 
 theorem hits_targets_by_radius {D : CH.Digraph} {V X T : Finset ℕ} {x q k r : ℕ}
     (free : QFree D V q) (xs : X ⊆ V) (ts : T ⊆ V) (size : X.card ≤ q)
     (start : x ∈ X) (budget : ∀ z ∈ X, k ≤ (outN D (X ∪ T) z).card)
-    (room : X.card + k ≤ (r+1) + (outN D (X ∪ T) x).card) :
+    (room : X.card + k ≤ (r + 1) + (outN D (X ∪ T) x).card) :
     k ≤ (T ∩ ball D V x (r+1)).card := by
   by_contra! miss
   have growth := menu_escape_growth (r:=r) free xs ts size start budget
@@ -118,7 +118,7 @@ theorem hits_targets_by_radius {D : CH.Digraph} {V X T : Finset ℕ} {x q k r : 
 of X must absorb the whole row budget at each layer up to q-t. -/
 theorem short_returns_force_growth {D : CH.Digraph} {V X T : Finset ℕ} {x q k r t : ℕ}
     (free : QFree D V q) (xs : X ⊆ V) (ts : T ⊆ V) (size : X.card ≤ q)
-    (start : x ∈ X) (outside : x ∉ T) (room : r+1+t ≤ q)
+    (start : x ∈ X) (outside : x ∉ T) (room : r + 1 + t ≤ q)
     (budget : ∀ z ∈ X, k ≤ (outN D (X ∪ T) z).card)
     (returns : ∀ y ∈ T, x ∈ ball D V y t) :
     1 + (outN D (X ∪ T) x).card + r*k ≤ (X ∩ ball D V x (r+1)).card := by

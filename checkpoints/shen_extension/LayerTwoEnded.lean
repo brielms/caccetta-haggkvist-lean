@@ -6,8 +6,8 @@ open Finset BRq2 BRq3 R10WideTail
 /-- Two distinct returning rows partition P into their two reaches. Each
 has a unique head there, and every other middle row stays out of P. -/
 theorem pair_heads {D : CH.Digraph} {V P W : Finset ℕ} {q r a b x y : ℕ}
-    (free : QFree D V q) (slack : r+1 ≤ q) (ps : P ⊆ V) (ws : W ⊆ V)
-    (pw : P.card ≤ r) (ww : W.card ≤ r+1) (pd : ∀ v ∈ P, r ≤ (outN D V v).card)
+    (free : QFree D V q) (slack : r + 1 ≤ q) (ps : P ⊆ V) (ws : W ⊆ V)
+    (pw : P.card ≤ r) (ww : W.card ≤ r + 1) (pd : ∀ v ∈ P, r ≤ (outN D V v).card)
     (pk : ∀ v ∈ P, outN D V v ⊆ P ∪ W)
     (aw : a ∈ W) (bw : b ∈ W) (xp : x ∈ P) (yp : y ∈ P)
     (ax : D a x = true) (by' : D b y = true) (ne : a ≠ b) :
@@ -48,8 +48,8 @@ theorem pair_heads {D : CH.Digraph} {V P W : Finset ℕ} {q r a b x y : ℕ}
 row of quota two, including when there is just one returning row with
 many possible first-layer heads. -/
 theorem protect_middle {D : CH.Digraph} {V P W S : Finset ℕ} {q r : ℕ}
-    (free : QFree D V q) (slack : r+1 ≤ q) (ps : P ⊆ V) (ws : W ⊆ V)
-    (pw : P.card ≤ r) (ww : W.card ≤ r+1) (pd : ∀ v ∈ P, r ≤ (outN D V v).card)
+    (free : QFree D V q) (slack : r + 1 ≤ q) (ps : P ⊆ V) (ws : W ⊆ V)
+    (pw : P.card ≤ r) (ww : W.card ≤ r + 1) (pd : ∀ v ∈ P, r ≤ (outN D V v).card)
     (pk : ∀ v ∈ P, outN D V v ⊆ P ∪ W) (high : ∀ w ∈ W, 2 ≤ (outN D (P ∪ S) w).card) :
     ∃ A ⊆ P, A.card ≤ 2 ∧ ∀ w ∈ W, 2 ≤ (outN D (A ∪ S) w).card := by
   classical
@@ -98,7 +98,7 @@ theorem protect_top {D : CH.Digraph} {P S C : Finset ℕ}
   let A := (C.biUnion Y) ∩ P
   refine ⟨A,inter_subset_right,?_,?_⟩
   · exact (card_le_card inter_subset_left).trans (card_biUnion_le.trans
-      ((sum_le_sum (fun c (_ : c∈C) => size c)).trans (by simp)))
+      ((sum_le_sum (fun c (_ : c ∈ C) => size c)).trans (by simp)))
   · intro c cc
     rw [←full c cc]
     apply card_le_card
@@ -110,9 +110,9 @@ theorem protect_top {D : CH.Digraph} {P S C : Finset ℕ}
 /-- A degree-two obstruction after simultaneous trimming of the first
 and third layers. The middle may return into the first layer. -/
 theorem payment {D : CH.Digraph} {V P W Z F : Finset ℕ} {q r : ℕ}
-    (free : QFree D V q) (large : 2 ≤ r) (slack : r+1 ≤ q)
-    (ps : P ⊆ V) (ws : W ⊆ V) (zs : Z ⊆ V) (pw : P.card = r) (ww : W.card ≤ r+1)
-    (room : W.card + 3*(Z.card-(r-2)) + 2 ≤ 2*q)
+    (free : QFree D V q) (large : 2 ≤ r) (slack : r + 1 ≤ q)
+    (ps : P ⊆ V) (ws : W ⊆ V) (zs : Z ⊆ V) (pw : P.card = r) (ww : W.card ≤ r + 1)
+    (room : W.card + 3 * (Z.card - (r - 2)) + 2 ≤ 2 * q)
     (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (pk : ∀ v ∈ P, outN D V v ⊆ P ∪ W) (wk : ∀ v ∈ W, outN D V v ⊆ P ∪ (W ∪ Z))
     (zk : ∀ v ∈ Z, outN D V v ⊆ (P ∪ W) ∪ (Z ∪ F)) : r ≤ F.card+1+(Z.card-q) := by
@@ -162,7 +162,7 @@ theorem payment {D : CH.Digraph} {V P W Z F : Finset ℕ} {q r : ℕ}
     · rcases mem_union.mp xs with xw | xc
       · exact enlarge (subset_union_left.trans mk) (keepW x xw)
       · exact enlarge (subset_union_right.trans mk) (keepC x xc)
-  have lower := corB (by omega : 1≤q) (free.mono_set sub) minTwo live
+  have lower := corB (by omega : 1 ≤ q) (free.mono_set sub) minTwo live
   have hc : H.card ≤ K.card+S.card := card_union_le ..
   have sc : S.card ≤ W.card+C.card := card_union_le ..
   omega
@@ -170,7 +170,7 @@ theorem payment {D : CH.Digraph} {V P W Z F : Finset ℕ} {q r : ℕ}
 /-- All third-layer widths on the source satisfying the compressed order
 bound. In particular r≥10 suffices for two adjacent unit-wide layers at q=r+1. -/
 theorem on_source {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X.V)
-    (large : 3 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r+1 ≤ q) :
+    (large : 3 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r + 1 ≤ q) :
     let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
     (L 2).card ≤ r+1 → (L 2).card+3*((L 3).card-(r-2))+2 ≤ 2*q →
     r ≤ (L 4).card+1+((L 3).card-q) := by

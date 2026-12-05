@@ -9,7 +9,7 @@ open Finset BRq2 BRq3 BR45 BRsub
 theorem unit_core_extension_column_le {q : ℕ} {D : CH.Digraph} {S : Finset ℕ} {v : ℕ}
     (hv : v ∉ S) (hSD : SelfDual q D (insert v S)) (z : ℕ → ℚ)
     (hz : ∀ x ∈ S, 0 ≤ z x) (hm : mass S z = 1)
-    (hr : ∀ x ∈ S, row q D S z x = 1) (hout : 1 ≤ (q : ℚ)*outW D S z v) :
+    (hr : ∀ x ∈ S, row q D S z x = 1) (hout : 1 ≤ (q : ℚ) * outW D S z v) :
     (q : ℚ)*inW D S z v ≤ 1 := by
   let z0 : ℕ → ℚ := fun x => if x ∈ S then z x else 0
   have hzero : ∀ x ∈ insert v S, x ∉ S → z0 x = 0 := by
@@ -30,16 +30,16 @@ theorem unit_core_extension_column_le {q : ℕ} {D : CH.Digraph} {S : Finset ℕ
   have hn : ∀ x ∈ insert v S, 0 ≤ z0 x := by
     intro x _
     by_cases hx : x ∈ S
-    · simpa only [z0,if_pos hx] using hz x hx
+    · simpa only [z0,ite_eq_left hx] using hz x hx
     · simp [z0,hx]
   have hr0 : ∀ x ∈ insert v S, mass (insert v S) z0 ≤ row q D (insert v S) z0 x := by
     intro x hx
     rw [hmass,row,ho]
     rcases mem_insert.mp hx with rfl | hx
-    · simpa only [z0,if_neg hv,zero_add] using hout
-    · simpa only [z0,if_pos hx,row] using (hr x hx).ge
+    · simpa only [z0,ite_eq_right hv,zero_add] using hout
+    · simpa only [z0,ite_eq_left hx,row] using (hr x hx).ge
   have hc := hSD z0 hn hr0 v (mem_insert_self _ _)
-  simpa only [hmass,col,hi,z0,if_neg hv,zero_add] using hc
+  simpa only [hmass,col,hi,z0,ite_eq_right hv,zero_add] using hc
 
 theorem unit_core_contact_nontight {q : ℕ} (hq : 2 ≤ q) {D : CH.Digraph} {S : Finset ℕ}
     (z : ℕ → ℚ) (hr : ∀ x ∈ S, row q D S z x = 1) (v : ℕ) :
@@ -56,7 +56,7 @@ theorem unit_core_extension_heavy_light {q : ℕ} (hq : 2 ≤ q)
     {D : CH.Digraph} {S : Finset ℕ} {v : ℕ} (hv : v ∉ S)
     (hSD : SelfDual q D (insert v S)) (z : ℕ → ℚ) (hz : ∀ x ∈ S, 0 ≤ z x)
     (hm : mass S z = 1) (hr : ∀ x ∈ S, row q D S z x = 1)
-    (hout : 1 < (q : ℚ)*outW D S z v) : (q : ℚ)*inW D S z v < 1 :=
+    (hout : 1 < (q : ℚ) * outW D S z v) : (q : ℚ)*inW D S z v < 1 :=
   lt_of_le_of_ne (unit_core_extension_column_le hv hSD z hz hm hr hout.le)
     (unit_core_contact_nontight hq z hr v).2
 

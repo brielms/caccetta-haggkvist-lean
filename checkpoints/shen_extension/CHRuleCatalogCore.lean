@@ -23,9 +23,9 @@ def RemainingOrders (c : Input) : Prop :=
   let n := c.n
   let s := c.s
   let q := cutoff c
-  3≤q ∧ 6≤s ∧
-    ((q=2*s-6 ∧ 7≤s ∧ s≤11 ∧ (n=q*s ∨ s=7 ∧ n+1=q*s)) ∨
-      (q≤2*s-7 ∧ (59≤s → q≤2*s-8) ∧ (8192≤s → q≤2*s-9)))
+  3 ≤ q ∧ 6 ≤ s ∧
+    ((q=2*s-6 ∧ 7 ≤ s ∧ s ≤ 11 ∧ (n=q*s ∨ s=7 ∧ n+1=q*s)) ∨
+      (q ≤ 2*s-7 ∧ (59 ≤ s → q ≤ 2*s-8) ∧ (8192 ≤ s → q ≤ 2*s-9)))
 
 structure Bad (c : Input) : Prop where
   order : 0<c.n
@@ -54,8 +54,8 @@ theorem bad_descendant {p c} (b : Bad p) (path : Relation.ReflTransGen Child p c
 
 /-- An existing reach transformation is an entry to the full root catalog again
 whenever the transformed graph meets its own CH degree bound. -/
-theorem reach_child {p : Input} (b : Bad p) (s k : ℕ) (radius potential : ℕ→ℕ)
-    (hs : 0<s) (hk : 0<k) (eq : CH.ceilDiv p.n s=k) (bounds : ∀x∈range p.n,radius x≤cutoff p)
+theorem reach_child {p : Input} (b : Bad p) (s k : ℕ) (radius potential : ℕ → ℕ)
+    (hs : 0 < s) (hk : 0 < k) (eq : CH.ceilDiv p.n s = k) (bounds : ∀ x ∈ range p.n, radius x ≤ cutoff p)
     (degree : CH.MinOutdegreeAtLeast (ShenReachTransition.nextGraph p.D (range p.n)
       (cutoff p) k radius potential) p.n s) :
     Child p ⟨p.n,s,ShenReachTransition.nextGraph p.D (range p.n) (cutoff p) k radius potential⟩ := by
@@ -69,12 +69,12 @@ theorem reach_child {p : Input} (b : Bad p) (s k : ℕ) (radius potential : ℕ�
 of the selected least source. All weights and head labels remain arguments. -/
 def EndpointRuns {q m} (X : Model q m) : Prop :=
   ∀E : CH.Digraph,(∀i j,E i j=true → X.D i j=true) →
-  ∀U⊆X.V,U.card+1<X.V.card → ∀H⊆U,H.Nonempty →
-  ∀w : ℕ→ℚ,(∀x∈X.V,0<w x) → mass U w<q*mass H w →
-  ∀i∈BRsub.ballSet E U H (q-2),∀k∈outN E U i,∀l z T v,
+  ∀U ⊆ X.V,U.card+1<X.V.card → ∀H ⊆ U,H.Nonempty →
+  ∀w : ℕ→ℚ,(∀x ∈ X.V,0<w x) → mass U w<q*mass H w →
+  ∀i ∈ BRsub.ballSet E U H (q-2),∀k ∈ outN E U i,∀l z T v,
     Closure.CommonParentHeadRepair.Step q E U H ({k},w) (insert l {k},z) →
     Relation.ReflTransGen (Closure.CommonParentHeadRepair.Step q E U H) (insert l {k},z) (T,v) →
-    T.card+1=q → (∀r∈BRsub.ballSet E U H (q-2),(outN E U r).Nonempty) →
+    T.card+1=q → (∀r ∈ BRsub.ballSet E U H (q-2),(outN E U r).Nonempty) →
     Closure.CommonParentEndpointReplay.Fork q E X.V U H (BRsub.ballSet E U H (q-2)) T w v ∧
       Closure.EndpointPrivateRows.Tests q E U H (BRsub.ballSet E U H (q-2)) T v
 
@@ -97,20 +97,20 @@ private def collisionLaws {q n : ℕ} (X : Model q n) : Prop :=
 
 def Meaning (c : Input) : Family → Prop
   | .counterexample => Bad c
-  | .inputBounds => Bad c ∧ 2≤cutoff c ∧ c.n≤cutoff c*c.s
+  | .inputBounds => Bad c ∧ 2 ≤ cutoff c ∧ c.n ≤ cutoff c*c.s
   | .forwardFree => QFree c.D (range c.n) (cutoff c)
   | .reverseFree => QFree (fun i j => c.D j i) (range c.n) (cutoff c)
-  | .forwardInduced => ∀U⊆range c.n,QFree c.D U (cutoff c)
-  | .reverseInduced => ∀U⊆range c.n,QFree (fun i j => c.D j i) U (cutoff c)
-  | .shenWindow => 2*c.s-4≤cutoff c
-  | .shenExcluded => ¬2*c.s-4≤cutoff c
-  | .punctureSource => 2≤cutoff c ∧ ∃X : Model (cutoff c) c.n,Closure.PunctureFrontier.Conditions X
-  | .leastSource => 2≤cutoff c ∧ ∃ m, ∃ X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card
+  | .forwardInduced => ∀U ⊆ range c.n,QFree c.D U (cutoff c)
+  | .reverseInduced => ∀U ⊆ range c.n,QFree (fun i j => c.D j i) U (cutoff c)
+  | .shenWindow => 2*c.s-4 ≤ cutoff c
+  | .shenExcluded => ¬2*c.s-4 ≤ cutoff c
+  | .punctureSource => 2 ≤ cutoff c ∧ ∃X : Model (cutoff c) c.n,Closure.PunctureFrontier.Conditions X
+  | .leastSource => 2 ≤ cutoff c ∧ ∃ m, ∃ X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card
   | .pairExcluded => ∃ m, ∃ X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧
       ¬Closure.RankedMerge.PairPays (cutoff c) X.D X.V
-  | .smallInduced => ∀U⊆range c.n,U.card≤cutoff c+2 →
+  | .smallInduced => ∀U ⊆ range c.n,U.card ≤ cutoff c+2 →
       SmallRow (cutoff c) c.D U ∧ SmallRow (cutoff c) (fun i j=>c.D j i) U
-  | .replayChildren => ∃ m,∃ X : Model (cutoff c) m, ∀U⊆X.V,U.card+1<X.V.card →
+  | .replayChildren => ∃ m,∃ X : Model (cutoff c) m, ∀U ⊆ X.V,U.card+1<X.V.card →
       ∀H : Finset ℕ,H.Nonempty → ∀R s t,Closure.CommonParentReplay.Valid (cutoff c) X.D H R U s →
       Relation.ReflTransGen (Closure.CommonParentReplay.Edge (cutoff c) X.D H) s t →
       Closure.CommonParentReplay.Checks (cutoff c) X.D H R U t
@@ -120,26 +120,26 @@ def Meaning (c : Input) : Family → Prop
   | .descendantExclusions => ∀d,Relation.ReflTransGen Child c d → ∀g,
       ¬CHRootExclusions.Holds d.n d.s (cutoff d) d.D g
   | .endpointChildren => ∃m,∃X : Model (cutoff c) m,EndpointRuns X
-  | .nativeSeedLanes => 3≤cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧ Closure.TwoHeadRepairLanes.NativeResult X
-  | .nativeSeedFrontier => 3≤cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧ Closure.TwoHeadRepairReplay.Outcome X
-  | .nativeSeedReroot => 3≤cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧ Closure.TwoHeadRepairReroot.Result X
-  | .nativeForcedMiss => 3≤cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧ Closure.TwoHeadForcedMiss.Outcome X
-  | .nativeFreshCuts => 3≤cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧
+  | .nativeSeedLanes => 3 ≤ cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧ Closure.TwoHeadRepairLanes.NativeResult X
+  | .nativeSeedFrontier => 3 ≤ cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧ Closure.TwoHeadRepairReplay.Outcome X
+  | .nativeSeedReroot => 3 ≤ cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧ Closure.TwoHeadRepairReroot.Result X
+  | .nativeForcedMiss => 3 ≤ cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧ Closure.TwoHeadForcedMiss.Outcome X
+  | .nativeFreshCuts => 3 ≤ cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧
       Closure.TwoHeadForcedMiss.Outcome X ∧ Closure.MissedFreshCut.OnModel X
-  | .nativeTargetReach => 3≤cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧
+  | .nativeTargetReach => 3 ≤ cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧
       Closure.TwoHeadForcedMiss.Outcome X ∧ Closure.MissedFreshCut.OnModel X ∧ Closure.ReturnTargetReach.OnModel X
-  | .cycleRestorations => 3≤cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧
+  | .cycleRestorations => 3 ≤ cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧
       Closure.TwoHeadForcedMiss.Outcome X ∧ Closure.MissedFreshCut.OnModel X ∧ Closure.ReturnTargetReach.OnModel X ∧
       Closure.OmittedCycleProgress.OnModel X
-  | .lastArcExchange => 3≤cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧
+  | .lastArcExchange => 3 ≤ cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧
       Closure.TwoHeadForcedMiss.Outcome X ∧ Closure.MissedFreshCut.OnModel X ∧ Closure.ReturnTargetReach.OnModel X ∧
       Closure.OmittedCycleProgress.OnModel X ∧ Closure.LastArcGatePayment.OnModel X
-  | .originalPacketCompetitor => 3≤cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧
+  | .originalPacketCompetitor => 3 ≤ cutoff c ∧ ∃m,∃X : Model (cutoff c) m,SmallerSmallRow (cutoff c) X.V.card ∧
       Closure.TwoHeadForcedMiss.Outcome X ∧ Closure.MissedFreshCut.OnModel X ∧ Closure.ReturnTargetReach.OnModel X ∧
       Closure.OmittedCycleProgress.OnModel X ∧ Closure.LastArcGatePayment.OnModel X ∧ Closure.LastArcCompetitor.OnModel X
-  | .collisionPayment => 3≤cutoff c ∧ ∃m,∃X : Model (cutoff c) m,
+  | .collisionPayment => 3 ≤ cutoff c ∧ ∃m,∃X : Model (cutoff c) m,
       SmallerSmallRow (cutoff c) X.V.card ∧ collisionLaws X
-  | .attachmentLaws => 3≤cutoff c ∧ ∃m,∃X : Model (cutoff c) m,
+  | .attachmentLaws => 3 ≤ cutoff c ∧ ∃m,∃X : Model (cutoff c) m,
       SmallerSmallRow (cutoff c) X.V.card ∧ collisionLaws X ∧ Closure.AttachmentLaws.OnModel X
   | .remainingOrders => RemainingOrders c
 
@@ -148,9 +148,9 @@ structure Rule where
   source : Family
   target : Family
   extra : List Family
-  sound : ∀ c,Meaning c source → (∀p∈extra,Meaning c p) → Meaning c target
+  sound : ∀ c,Meaning c source → (∀p ∈ extra,Meaning c p) → Meaning c target
 
-private def unary (label : String) (a b : Family) (f : ∀c,Meaning c a → Meaning c b) : Rule :=
+private def unary (label : String) (a b : Family) (f : ∀ c, Meaning c a → Meaning c b) : Rule :=
   ⟨label,a,b,[],fun c h _=>f c h⟩
 
 private def ordersRule : Rule :=
@@ -160,10 +160,10 @@ private def ordersRule : Rule :=
     .excluded .sixthFull],fun c ⟨b,hq,ord⟩ extra=>by
     obtain ⟨n,s,D⟩ := c
     let q := cutoff (Input.mk n s D)
-    have get (g) (mem : Family.excluded g∈[.shenExcluded,.excluded .lowDegree,.excluded .degreeSix,
+    have get (g) (mem : Family.excluded g ∈ [.shenExcluded,.excluded .lowDegree,.excluded .degreeSix,
         .excluded .thirdStrip,.excluded .fourthLow,.excluded .fourthFull,.excluded .fourthBelow,
         .excluded .fifthFull,.excluded .sixthFull]) : ¬CHRootExclusions.Holds n s q D g := extra (.excluded g) mem
-    have win : ¬2*s-4≤q := extra .shenExcluded (by decide)
+    have win : ¬2*s-4 ≤ q := extra .shenExcluded (by decide)
     have low := get .lowDegree (by decide)
     have six := get .degreeSix (by decide)
     have third := get .thirdStrip (by decide)
@@ -173,9 +173,9 @@ private def ordersRule : Rule :=
     have fifth := get .fifthFull (by decide)
     have sixth := get .sixthFull (by decide)
     simp only [CHRootExclusions.Holds] at low six third fl ff fb fifth sixth
-    have h3 : 3≤q := by
+    have h3 : 3 ≤ q := by
       by_contra! h
-      obtain eq : q=2 := by change 2≤q at hq; omega
+      obtain eq : q=2 := by change 2 ≤ q at hq; omega
       have br : Compose.Boundary.BoundaryRegular 2 s := by
         apply br_of_ball (by decide)
         intro E V free reg u uv
@@ -183,14 +183,14 @@ private def ordersRule : Rule :=
         have B : ball E V u 1=insert u (outN E V u) := by
           ext v; simp only [mem_ball_one uv,outN,Finset.mem_insert,Finset.mem_filter]
         rw [B,Finset.card_insert_of_notMem (fun hit => loopfree free (by decide) uv (mem_outN.mp hit).2),reg u uv]
-      change n≤q*s at ord
+      change n ≤ q*s at ord
       apply b.missing
       change CH.HasDirectedCycleAtMost D n q
       rw [eq] at ord ⊢
       exact Compose.Boundary.ch_of_boundaryRegular b.degree_pos br b.order ord b.loopless b.degree
-    change n≤q*s at ord
-    change 3≤q ∧ 6≤s ∧ ((q=2*s-6 ∧ 7≤s ∧ s≤11 ∧ (n=q*s ∨ s=7 ∧ n+1=q*s)) ∨
-      (q≤2*s-7 ∧ (59≤s → q≤2*s-8) ∧ (8192≤s → q≤2*s-9)))
+    change n ≤ q*s at ord
+    change 3 ≤ q ∧ 6 ≤ s ∧ ((q=2*s-6 ∧ 7 ≤ s ∧ s ≤ 11 ∧ (n=q*s ∨ s=7 ∧ n+1=q*s)) ∨
+      (q ≤ 2*s-7 ∧ (59 ≤ s → q ≤ 2*s-8) ∧ (8192 ≤ s → q ≤ 2*s-9)))
     refine ⟨h3,by omega,?_⟩
     by_cases four : q=2*s-6
     · exact Or.inl ⟨four,by omega,by omega,by omega⟩
@@ -199,7 +199,7 @@ private def ordersRule : Rule :=
 theorem input_bounds (c : Input) (b : Bad c) : Meaning c .inputBounds := by
   have hs := b.degree_pos
   have hn := b.order
-  have ord : c.n≤cutoff c*c.s := by
+  have ord : c.n ≤ cutoff c*c.s := by
     have hmod := Nat.mod_lt (c.n+c.s-1) hs
     have hdiv := Nat.mod_add_div (c.n+c.s-1) c.s
     rw [Nat.mul_comm c.s] at hdiv
@@ -214,7 +214,7 @@ theorem input_bounds (c : Input) (b : Bad c) : Meaning c .inputBounds := by
   have br : Compose.Boundary.BoundaryRegular 1 c.s := by
     apply br_of_ball (by decide)
     intro D V hf ho u hu
-    change 1≤(ball D V u 0).card
+    change 1 ≤ (ball D V u 0).card
     exact card_pos.mpr ⟨u,self_mem_ball hu⟩
   apply b.missing
   rw [eq] at ord ⊢
@@ -312,9 +312,9 @@ structure Report where
 
 private def visit (catalog : List Rule) (f : Family) (r : Report) : Report :=
   catalog.foldl (fun acc entry =>
-    if ¬(f∈entry.source::entry.extra ∧ entry.source∈acc.seen ∧ ∀p∈entry.extra,p∈acc.seen) then
+    if ¬(f ∈ entry.source::entry.extra ∧ entry.source ∈ acc.seen ∧ ∀p ∈ entry.extra,p ∈ acc.seen) then
       { acc with log := ⟨f,entry.name,"premise absent or other input family",entry.target⟩::acc.log }
-    else if entry.target∈acc.seen then
+    else if entry.target ∈ acc.seen then
       { acc with log := ⟨f,entry.name,"already reached",entry.target⟩::acc.log }
     else
       ⟨entry.target::acc.seen,acc.pending++[entry.target],⟨f,entry.name,"reached",entry.target⟩::acc.log⟩) r
@@ -332,7 +332,7 @@ def run (catalog : List Rule) (fuel : ℕ := catalog.length + 1) : Report :=
   runFrom catalog [.counterexample] fuel
 
 private def Holds (c : Input) (r : Report) : Prop :=
-  (∀f∈r.seen,Meaning c f) ∧ ∀f∈r.pending,Meaning c f
+  (∀f ∈ r.seen,Meaning c f) ∧ ∀f ∈ r.pending,Meaning c f
 
 private theorem visit_sound {c r f} (cat : List Rule) (h : Holds c r) :
     Holds c (visit cat f r) := by
@@ -373,13 +373,13 @@ private theorem drain_sound {c} (cat : List Rule) (fuel) (r) (h : Holds c r) :
       · exact ⟨h.1,fun y hy=>h.2 y (pq ▸ List.mem_cons_of_mem _ hy)⟩
 
 /-- Every supplied fact must hold on the same original input. -/
-theorem runFrom_sound (c : Input) (seeds : List Family) (start : ∀f∈seeds,Meaning c f)
-    (cat : List Rule) (fuel : ℕ) : ∀f∈(runFrom cat seeds fuel).seen,Meaning c f :=
+theorem runFrom_sound (c : Input) (seeds : List Family) (start : ∀ f ∈ seeds, Meaning c f)
+    (cat : List Rule) (fuel : ℕ) : ∀f ∈ (runFrom cat seeds fuel).seen,Meaning c f :=
   (drain_sound cat fuel _ ⟨start,start⟩).1
 
 /-- Machine-produced discoveries are sound for the actual hypothetical CH input. -/
 theorem run_sound (c : Input) (bad : Bad c) (cat : List Rule) (fuel : ℕ) :
-    ∀f∈(run cat fuel).seen,Meaning c f := by
+    ∀f ∈ (run cat fuel).seen,Meaning c f := by
   apply runFrom_sound
   intro f hf
   obtain rfl := List.mem_singleton.mp hf
@@ -391,7 +391,7 @@ def Report.closed (r : Report) (catalog : List Rule) : Bool :=
     !(r.seen.contains e.source && e.extra.all r.seen.contains) || r.seen.contains e.target)
 
 theorem replay_at_descendant {p c} (b : Bad p) (path : Relation.ReflTransGen Child p c)
-    (catalog : List Rule) : ∀f∈(run catalog).seen,Meaning c f :=
+    (catalog : List Rule) : ∀f ∈ (run catalog).seen,Meaning c f :=
   run_sound c (bad_descendant b path) catalog _
 
 /-- Earlier numerical theorems use these exclusions to prove the later gates. -/

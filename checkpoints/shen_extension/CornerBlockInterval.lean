@@ -5,9 +5,9 @@ import Mathlib.Order.Interval.Finset.Nat
 namespace LeanCH.BR.Closure.CornerBlockInterval
 open Finset BRq2 BRq3 BR45 WeightedSD CornerBlockSubstitution
 
-private theorem count {N : ℕ} {L : Finset ℕ} (f : ℕ→Fin N) (e : L≃Fin N)
-    (onL : ∀i (il : i∈L),f i=e ⟨i,il⟩) (T : Finset ℕ) (sub : T⊆range N) :
-    (L.filter (fun i=>(f i).val∈T)).card=T.card := by
+private theorem count {N : ℕ} {L : Finset ℕ} (f : ℕ → Fin N) (e : L ≃ Fin N)
+    (onL : ∀ i (il : i ∈ L), f i = e ⟨i, il⟩) (T : Finset ℕ) (sub : T ⊆ range N) :
+    (L.filter (fun i=>(f i).val ∈ T)).card=T.card := by
   apply card_bij (fun i _=>(f i).val) (fun _ h=>(mem_filter.mp h).2)
   · intro i ih j jh eq
     have ik := (mem_filter.mp ih).1
@@ -22,27 +22,27 @@ private theorem count {N : ℕ} {L : Finset ℕ} (f : ℕ→Fin N) (e : L≃Fin 
     heads. They occupy consecutive disjoint intervals of a flat circulant.
     The largest forward displacement in q-2 steps cannot wrap around
     from the head interval to the parent interval. -/
-theorem interval {q d k : ℕ} (hq : 2≤q) (_hd : 1≤d) (_hk : 1≤k) (bound : k≤2*d)
-    (L : Finset ℕ) (size : L.card=q*d+1) :
-    ∃(A : CH.Digraph) (I O : Finset ℕ),I⊆L ∧ O⊆L ∧ I.card=k ∧ O.card=2*d+1-k ∧
-      QFree A L q ∧ (∀i∈L,(outN A L i).card=d ∧ (inN A L i).card=d) ∧
-      ∀v∈O,∀t∈I,∀l,l≤q-2 → ¬ Walk A L v t l := by
+theorem interval {q d k : ℕ} (hq : 2 ≤ q) (_hd : 1 ≤ d) (_hk : 1 ≤ k) (bound : k ≤ 2 * d)
+    (L : Finset ℕ) (size : L.card = q * d+1) :
+    ∃(A : CH.Digraph) (I O : Finset ℕ),I ⊆ L ∧ O ⊆ L ∧ I.card=k ∧ O.card=2*d+1-k ∧
+      QFree A L q ∧ (∀i ∈ L,(outN A L i).card=d ∧ (inN A L i).card=d) ∧
+      ∀v ∈ O,∀t ∈ I,∀l,l ≤ q-2 → ¬ Walk A L v t l := by
   classical
   let N := q*d+1
   let _ : NeZero N := ⟨Nat.succ_ne_zero _⟩
   have room : 2*d<N := Nat.lt_succ_of_le (Nat.mul_le_mul_right d hq)
   let e := Fintype.equivFinOfCardEq (α:=↥L) (n:=N) (by simpa using size)
-  let f (i : ℕ) : Fin N := if il : i∈L then e ⟨i,il⟩ else 0
-  have fe (i) (il : i∈L) : f i=e ⟨i,il⟩ := dite_eq_left il
+  let f (i : ℕ) : Fin N := if il : i ∈ L then e ⟨i,il⟩ else 0
+  have fe (i) (il : i ∈ L) : f i=e ⟨i,il⟩ := dite_eq_left il
   let T := Icc 1 d
-  let A : CH.Digraph := fun i j=>decide ((f j-f i).val∈T)
-  let I := L.filter (fun i=>(f i).val∈range k)
-  let O := L.filter (fun i=>(f i).val∈Icc k (2*d))
-  have tr : T⊆range N := fun _ h=>mem_range.mpr (by have := (mem_Icc.mp h).2; omega)
-  have ic : I.card=k := (count f e fe _ (range_mono (by omega : k≤N))).trans (card_range k)
+  let A : CH.Digraph := fun i j=>decide ((f j-f i).val ∈ T)
+  let I := L.filter (fun i=>(f i).val ∈ range k)
+  let O := L.filter (fun i=>(f i).val ∈ Icc k (2*d))
+  have tr : T ⊆ range N := fun _ h=>mem_range.mpr (by have := (mem_Icc.mp h).2; omega)
+  have ic : I.card=k := (count f e fe _ (range_mono (by omega : k ≤ N))).trans (card_range k)
   have oc : O.card=2*d+1-k := (count f e fe _ (fun _ h=>mem_range.mpr ((mem_Icc.mp h).2.trans_lt room))).trans (Nat.card_Icc ..)
-  have step (i) (_ : i∈L) (j) (_ : j∈L) (ed : A i j=true) :
-      ∃s,1≤s ∧ s≤d ∧ Nat.ModEq N ((f i).val+s) (f j).val := by
+  have step (i) (_ : i ∈ L) (j) (_ : j ∈ L) (ed : A i j=true) :
+      ∃s,1 ≤ s ∧ s ≤ d ∧ Nat.ModEq N ((f i).val+s) (f j).val := by
     have valid := mem_Icc.mp (of_decide_eq_true ed)
     refine ⟨(f j-f i).val,valid.1,valid.2,?_⟩
     have eq : f i+(f j-f i)=f j := by abel
@@ -60,7 +60,7 @@ theorem interval {q d k : ℕ} (hq : 2≤q) (_hd : 1≤d) (_hk : 1≤k) (bound :
     · have eq := count (fun j=>f i-f j) (e.trans s) (fun j jl=>congrArg s (fe j jl)) T tr
       simpa [inN,A,decide_eq_true_eq] using eq.trans tc
   · intro v vo t ti l short path
-    obtain ⟨vl,vk,vb⟩ := (show v∈L ∧ k≤(f v).val ∧ (f v).val≤2*d by simpa only [O,mem_filter,mem_Icc] using vo)
+    obtain ⟨vl,vk,vb⟩ := (show v ∈ L ∧ k ≤ (f v).val ∧ (f v).val ≤ 2*d by simpa only [O,mem_filter,mem_Icc] using vo)
     have tk := mem_range.mp (mem_filter.mp ti).2
     obtain ⟨m,_,md,modulo⟩ := path.bounded_modular_steps (fun i=>(f i).val) step vl
     have mulBound := Nat.mul_le_mul_right d short
@@ -70,16 +70,16 @@ theorem interval {q d k : ℕ} (hq : 2≤q) (_hd : 1≤d) (_hk : 1≤k) (bound :
     omega
 
 /-- Numeric capstone test for all available smaller degrees at once. -/
-theorem threshold {q : ℕ} {D : CH.Digraph} {V S : Finset ℕ} {y : ℕ} {z p : ℕ→ℚ}
-    (hq : 2≤q) (mz : 0<mass S z) (mp : 0<mass S p) (stop : CannotReplace q D V S y z p)
-    {d k : ℕ} (hd : 1≤d) (room : q*d+1<S.card) (hk : 1≤k) (kb : k≤2*d) :
+theorem threshold {q : ℕ} {D : CH.Digraph} {V S : Finset ℕ} {y : ℕ} {z p : ℕ → ℚ}
+    (hq : 2 ≤ q) (mz : 0 < mass S z) (mp : 0 < mass S p) (stop : CannotReplace q D V S y z p)
+    {d k : ℕ} (hd : 1 ≤ d) (room : q * d + 1<S.card) (hk : 1 ≤ k) (kb : k ≤ 2 * d) :
     let W := (V.erase y)\S
     let N : ℚ := (q*d+1 : ℕ)
     (q:ℚ)*(outW D W z y+(2*d+1-k:ℕ)*(mass S z/N))<1 ∨
       (q:ℚ)*(inW D W p y+k*(mass S p/N))<1 := by
   intro W N
   obtain ⟨L,ls,size⟩ := exists_subset_card_eq room.le
-  have less : L⊂S := Finset.ssubset_iff_subset_ne.mpr ⟨ls,fun eq=>by rw [←eq,size] at room; omega⟩
+  have less : L ⊂ S := Finset.ssubset_iff_subset_ne.mpr ⟨ls,fun eq=>by rw [←eq,size] at room; omega⟩
   obtain ⟨A,I,O,il,ol,ic,oc,safe,degrees,apart⟩ := interval hq hd hk kb L size
   have npos : (0:ℚ)<N := by change (0:ℚ)<((q*d+1:ℕ):ℚ); positivity
   let uniform (m : ℚ) := fun _ : ℕ=>m/N
@@ -104,24 +104,24 @@ open scoped Matrix
 /-- The puncture distribution and the native inverse row are the same ray.
     Its scale is exactly the excess at the missing pivot. -/
 private theorem ray {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} (y : V)
-    {H : Matrix V V ℝ} (inv : CommonInverse (realMatrix q D V) H) {p : ℕ→ℚ}
-    (pm : mass (V.erase y.val) p=1) (pc : ∀i∈V.erase y.val,WeightedSD.col q D (V.erase y.val) p i=1) :
+    {H : Matrix V V ℝ} (inv : CommonInverse (realMatrix q D V) H) {p : ℕ → ℚ}
+    (pm : mass (V.erase y.val) p = 1) (pc : ∀ i ∈ V.erase y.val, WeightedSD.col q D (V.erase y.val) p i = 1) :
     let U := V.erase y.val
     let g : ℝ := ((q:ℚ)*inW D U p y-1:ℚ)
-    ∀i∈U,(p i:ℝ)=g*realExtendWeight V (H y) i := by
+    ∀i ∈ U,(p i:ℝ)=g*realExtendWeight V (H y) i := by
   intro U g
   let r := maskReal U (fun i=>(p i:ℝ))
   let v := fun i : V=>r i
   let R := realMatrix q D V
   let h := v ᵥ* excess R
-  have sub : U⊆V := erase_subset .. 
+  have sub : U ⊆ V := erase_subset .. 
   have norm : (∑i,v i)=1 := by
     rw [show (∑i,v i)=realMass V r from sum_coe_sort V r,maskReal_mass sub,realMass_rat,pm]; norm_num
   have atLabel (i : V) : h i=realCol q D V r i-1 := by
     change (v ᵥ* excess R) i=_
     rw [vecMul_excess,norm,realMatrix_col q D V r]
-  have vanish (i : V) (ne : i≠y) : h i=0 := by
-    have iu : i.val∈U := mem_erase.mpr ⟨fun eq=>ne (Subtype.ext eq),i.property⟩
+  have vanish (i : V) (ne : i ≠ y) : h i=0 := by
+    have iu : i.val ∈ U := mem_erase.mpr ⟨fun eq=>ne (Subtype.ext eq),i.property⟩
     rw [atLabel,maskReal_col sub _ iu,realCol_rat,pc i iu]; norm_num
   have root : h y=g := by
     rw [atLabel,realCol,maskReal_inW sub,show r y=0 from ite_eq_right (notMem_erase y.val V),zero_add]
@@ -141,10 +141,10 @@ private theorem ray {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} (y : V)
 /-- A loss below the pivot threshold is more than one unit of the native
     inverse, measured entirely inside the block. The exterior cancels. -/
 private theorem gap {q : ℕ} {D : CH.Digraph} {V S : Finset ℕ} (y : V)
-    {H : Matrix V V ℝ} (inv : CommonInverse (realMatrix q D V) H) {p : ℕ→ℚ}
-    (pm : mass (V.erase y.val) p=1) (pc : ∀i∈V.erase y.val,WeightedSD.col q D (V.erase y.val) p i=1)
-    (sub : S⊆V.erase y.val) (heavy : 1<(q:ℚ)*inW D (V.erase y.val) p y) {a : ℚ}
-    (light : (q:ℚ)*(inW D ((V.erase y.val)\S) p y+a*mass S p)<1) :
+    {H : Matrix V V ℝ} (inv : CommonInverse (realMatrix q D V) H) {p : ℕ → ℚ}
+    (pm : mass (V.erase y.val) p = 1) (pc : ∀ i ∈ V.erase y.val, WeightedSD.col q D (V.erase y.val) p i = 1)
+    (sub : S ⊆ V.erase y.val) (heavy : 1 < (q : ℚ) * inW D (V.erase y.val) p y) {a : ℚ}
+    (light : (q : ℚ) * (inW D ((V.erase y.val) \ S) p y + a * mass S p) < 1) :
     let f := realExtendWeight V (H y)
     1<(q:ℝ)*(realInW D S f y-(a:ℝ)*realMass S f) := by
   intro f
@@ -155,7 +155,7 @@ private theorem gap {q : ℕ} {D : CH.Digraph} {V S : Finset ℕ} (y : V)
   have parts : inW D U p y=inW D S p y+inW D (U\S) p y := outW_split (D:=fun i j=>D j i) sub p y
   have bound : (q:ℚ)*inW D U p y-1 < (q:ℚ)*(inW D S p y-a*mass S p) := by
     rw [parts]; linarith only [light]
-  have price (T : Finset ℕ) (tu : T⊆U) : (mass T p:ℝ)=g*realMass T f := by
+  have price (T : Finset ℕ) (tu : T ⊆ U) : (mass T p:ℝ)=g*realMass T f := by
     simp only [mass,realMass,Rat.cast_sum,mul_sum]
     exact sum_congr rfl fun i it=>id i (tu it)
   have si : (inW D S p y:ℝ)=g*realInW D S f y := by
@@ -173,19 +173,19 @@ open ShortestCycleWeights FirstPacketBarrier MarkedCyclePeeling SharedArcBarrier
 /-- The same native inverse tests the actual boundary attachments and all
     abstract interval replacements. For each legal interval one of the two
     internal contact sums must beat its interval price by over one unit. -/
-theorem joint {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
-    {J : Family} {r : ℕ→ℚ} (rp : ∀i∈X.V,0<r i)
-    (back : ∀i∈X.V,mass X.V r<WeightedSD.col q (graph X.D J) X.V r i)
+theorem joint {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
+    {J : Family} {r : ℕ → ℚ} (rp : ∀ i ∈ X.V, 0 < r i)
+    (back : ∀ i ∈ X.V, mass X.V r < WeightedSD.col q (graph X.D J) X.V r i)
     {F B} (step : Boundary X F B)
-    (least : ∀M,Boundary X F M → (targets X.D X.V F B).card≤(targets X.D X.V F M).card)
-    (many : 1<(targets X.D X.V F B).card) {y h : X.V} (fresh : Fresh X F (y,h))
+    (least : ∀ M, Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card)
+    (many : 1 < (targets X.D X.V F B).card) {y h : X.V} (fresh : Fresh X F (y, h))
     (stuck : ¬SharedArcReachMargin.StrictColumns q (insertArc (graph X.D F) y h) X.V)
     {S} (block : CornerHeadRecurrence.OldBlockAt X.D (graph X.D F) X.V y S) :
     ∃H : Matrix X.V X.V ℝ,CommonInverse (realMatrix q X.D X.V) H ∧
       (∀M : Finset ℕ,let E := graph X.D (insert M F)
         let loss := realMatrix q X.D X.V-realMatrix q E X.V
-        SmallRow q E X.V ↔ 1≤∑j,loss y j*H j y ∨ 1≤∑i,H y i*loss i y) ∧
-      ∀d k : ℕ,1≤d → q*d+1<S.card → 1≤k → k≤2*d →
+        SmallRow q E X.V ↔ 1 ≤∑j,loss y j*H j y ∨ 1 ≤∑i,H y i*loss i y) ∧
+      ∀d k : ℕ,1 ≤ d → q*d+1<S.card → 1 ≤ k → k ≤ 2*d →
         let N : ℝ := (q*d+1:ℕ)
         let u := realExtendWeight X.V (fun i=>H i y)
         let v := realExtendWeight X.V (H y)
@@ -214,18 +214,18 @@ def Fits {q n} (X : Model q n) (F : Family) (B : Finset ℕ) : Prop :=
     ¬SharedArcReachMargin.StrictColumns q (insertArc (graph X.D F) y h) X.V ∧
     ∃S,CornerHeadRecurrence.OldBlockAt X.D (graph X.D F) X.V y S ∧
     ∃H : Matrix X.V X.V ℝ,CommonInverse (realMatrix q X.D X.V) H ∧
-    ∃d k : ℕ,1≤d ∧ q*d+1<S.card ∧ 1≤k ∧ k≤2*d ∧
+    ∃d k : ℕ,1 ≤ d ∧ q*d+1<S.card ∧ 1 ≤ k ∧ k ≤ 2*d ∧
       let N : ℝ := (q*d+1:ℕ)
       let u := realExtendWeight X.V (fun i=>H i y)
       let v := realExtendWeight X.V (H y)
-      (q:ℝ)*(realOutW X.D S u y-((2*d+1-k:ℕ):ℝ)/N*realMass S u)≤1 ∧
-      (q:ℝ)*(realInW X.D S v y-(k:ℝ)/N*realMass S v)≤1
+      (q:ℝ)*(realOutW X.D S u y-((2*d+1-k:ℕ):ℝ)/N*realMass S u) ≤ 1 ∧
+      (q:ℝ)*(realInW X.D S v y-(k:ℝ)/N*realMass S v) ≤ 1
 
-theorem excludes {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
-    {J : Family} {r : ℕ→ℚ} (rp : ∀i∈X.V,0<r i)
-    (back : ∀i∈X.V,mass X.V r<WeightedSD.col q (graph X.D J) X.V r i)
+theorem excludes {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
+    {J : Family} {r : ℕ → ℚ} (rp : ∀ i ∈ X.V, 0 < r i)
+    (back : ∀ i ∈ X.V, mass X.V r < WeightedSD.col q (graph X.D J) X.V r i)
     {F B} (step : Boundary X F B)
-    (least : ∀M,Boundary X F M → (targets X.D X.V F B).card≤(targets X.D X.V F M).card) :
+    (least : ∀ M, Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card) :
     ¬Fits X F B := by
   rintro ⟨many,y,h,fresh,stuck,S,block,K,ki,d,k,hd,room,hk,kb,outB,inB⟩
   obtain ⟨H,inv,_,test⟩ := joint X hq small rp back step least many fresh stuck block

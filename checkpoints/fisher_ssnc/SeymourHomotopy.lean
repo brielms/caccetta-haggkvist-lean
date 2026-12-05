@@ -136,7 +136,7 @@ theorem ch_three_of_semidegree [Nonempty I] {A : I → I → Prop} [DecidableRel
 
 theorem ch_three_counterexample_low_indegree [Nonempty I] {A : I → I → Prop} [DecidableRel A]
     (ori : ∀ i j, A i j → ¬ A j i) (tri : ∀ i j k, A i j → A j k → ¬ A k i) {r : ℕ}
-    (outD : ∀ i, r ≤ (univ.filter (A i)).card) (bad : Fintype.card I ≤ 3*r) :
+    (outD : ∀ i, r ≤ (univ.filter (A i)).card) (bad : Fintype.card I ≤ 3 * r) :
     ∃ i, (univ.filter (fun j => A j i)).card < r := by
   by_contra! h
   have b := ch_three_of_semidegree ori tri outD h
@@ -192,8 +192,8 @@ theorem qfree_three_degree_vertex {D : CH.Digraph} {V : Finset ℕ}
 /-- The altered coefficient in the arc-deletion step of the Seymour proof.
 The incoming mass of the affected tail is unchanged. -/
 theorem mixed_deletion_budget {t s₀ s₁ o₀ o₁ i q b c f₀ f₁ : ℝ}
-    (bad : s₀+t*i < (1+t)*o₀) (good : (1+t)*o₁ ≤ s₁+t*i)
-    (first : o₁+q=o₀) (second : s₁+c ≤ s₀+b) (potential : f₁+b=f₀+c) :
+    (bad : s₀ + t * i < (1 + t) * o₀) (good : (1 + t) * o₁ ≤ s₁ + t * i)
+    (first : o₁ + q = o₀) (second : s₁ + c ≤ s₀ + b) (potential : f₁ + b = f₀ + c) :
     f₁ < f₀ + (1+t)*q := by
   rw [← first] at bad
   linarith only [bad,good,second,potential]

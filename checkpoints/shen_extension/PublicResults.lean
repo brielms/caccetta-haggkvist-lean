@@ -79,7 +79,7 @@ theorem of_covered_cell {n r : ℕ} (D : CH.Digraph) (order : 0 < n) (positive :
 /-- Above the top strip `⌈n/r⌉ > 2r - 6` the bound holds at every degree `r`. -/
 theorem above_top_strip {n r : ℕ} (D : CH.Digraph) (order : 0 < n) (positive : 0 < r)
     (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n r)
-    (strip : 2*r-6 < CH.ceilDiv n r) :
+    (strip : 2 * r - 6 < CH.ceilDiv n r) :
     CH.HasDirectedCycleAtMost D n (CH.ceilDiv n r) := by
   by_contra missing
   have region := (remaining_from_run ⟨n, r, D⟩ ⟨order, positive, loopless, degree, missing⟩).2.2
@@ -98,8 +98,8 @@ degree, `G = 8` from degree 13, `G = 9` from degree 6276, and every `G` with
 `424·G² ≤ r`. The range is written without subtraction. -/
 theorem beyond_shen {n r G : ℕ} (D : CH.Digraph) (order : 0 < n) (positive : 0 < r)
     (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n r)
-    (wide : G ≤ 7 ∨ (G = 8 ∧ 13 ≤ r) ∨ (G = 9 ∧ 6276 ≤ r) ∨ 424*(G*G) ≤ r)
-    (range : 2*(r*r)+1 ≤ n+G*r) :
+    (wide : G ≤ 7 ∨ (G = 8 ∧ 13 ≤ r) ∨ (G = 9 ∧ 6276 ≤ r) ∨ 424 * (G * G) ≤ r)
+    (range : 2 * (r * r) + 1 ≤ n + G * r) :
     CH.HasDirectedCycleAtMost D n (CH.ceilDiv n r) := by
   by_contra missing
   have bad : Bad ⟨n, r, D⟩ := ⟨order, positive, loopless, degree, missing⟩
@@ -137,8 +137,8 @@ digraph of order at most `(2r - g)·r - (g-1)²/2` has a cycle of length at most
 `2r - g`. The earlier window needed `3g ≤ r` and `3g²`. -/
 theorem strip_window {n r q g : ℕ} (D : CH.Digraph) (order : 0 < n)
     (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n r)
-    (gap : q+g = 2*r) (one : 1 ≤ g) (small : 3*g ≤ 2*r)
-    (room : 2*n+(g-1)*(g-1) ≤ 2*(q*r)) :
+    (gap : q + g = 2 * r) (one : 1 ≤ g) (small : 3 * g ≤ 2 * r)
+    (room : 2 * n + (g - 1) * (g - 1) ≤ 2 * (q * r)) :
     CH.HasDirectedCycleAtMost D n q :=
   Window.variable_window' gap one small order room loopless degree
 
@@ -146,8 +146,8 @@ theorem strip_window {n r q g : ℕ} (D : CH.Digraph) (order : 0 < n)
 Ball counting cannot go below `⌊g²/8⌋`: see `WindowBreakpoint.prof_two_balls`. -/
 theorem strip_window_eighth {n r q g : ℕ} (D : CH.Digraph) (order : 0 < n)
     (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n r)
-    (gap : q+g = 2*r) (small : 2*g+2 ≤ r) (square : g*g ≤ 8*r)
-    (room : 8*n+((g+2)*(g+2)+1) ≤ 8*(q*r)) :
+    (gap : q + g = 2 * r) (small : 2 * g + 2 ≤ r) (square : g * g ≤ 8 * r)
+    (room : 8 * n + ((g + 2) * (g + 2) + 1) ≤ 8 * (q * r)) :
     CH.HasDirectedCycleAtMost D n q :=
   Window.variable_window_rec gap small square order room loopless degree
 
@@ -156,8 +156,8 @@ order at most `(2r - g)·r - g(g-3)/2` has a cycle of length at most `2r - g`; f
 `g ≥ 4` order `(2r - g)·r + 1 - (g-2)²/2` suffices. -/
 theorem strip_window_tight {n r q g : ℕ} (D : CH.Digraph) (order : 0 < n)
     (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n r)
-    (gap : q+g = 2*r) (one : 1 ≤ g) (small : 3*g ≤ 2*r)
-    (room : 2*n+g*(g-3) ≤ 2*(q*r) ∨ (g%2 = 0 ∧ 4 ≤ g ∧ 2*n+(g-2)*(g-2) ≤ 2*(q*r)+2)) :
+    (gap : q + g = 2 * r) (one : 1 ≤ g) (small : 3 * g ≤ 2 * r)
+    (room : 2 * n + g*(g - 3) ≤ 2 * (q * r) ∨ (g % 2 = 0 ∧ 4 ≤ g ∧ 2 * n + (g - 2) * (g - 2) ≤ 2 * (q * r) + 2)) :
     CH.HasDirectedCycleAtMost D n q :=
   TightWindow.variable_window_tight gap one small order room loopless degree
 
@@ -165,15 +165,15 @@ theorem strip_window_tight {n r q g : ℕ} (D : CH.Digraph) (order : 0 < n)
 `2g + 2 ≤ r` and `g² ≤ 8r`. -/
 theorem strip_window_eighth_tight {n r q g : ℕ} (D : CH.Digraph) (order : 0 < n)
     (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n r)
-    (gap : q+g = 2*r) (small : 2*g+2 ≤ r) (square : g*g ≤ 8*r)
-    (room : 8*n+g*(g+4) ≤ 8*(q*r)+7) :
+    (gap : q + g = 2 * r) (small : 2 * g + 2 ≤ r) (square : g * g ≤ 8 * r)
+    (room : 8 * n + g*(g + 4) ≤ 8 * (q * r) + 7) :
     CH.HasDirectedCycleAtMost D n q :=
   TightWindow.variable_window_rec_tight gap small square order room loopless degree
 
 /-- The collar rule on the row `r = q + 1`: a directed cycle of length at most `q` whenever
 `n ≤ CollarRule.collarBound q` (loop collar, collar dip and the thin-root ledger). -/
 theorem collar_row {n q : ℕ} (D : CH.Digraph) (order : 0 < n) (loopless : CH.Loopless D n)
-    (degree : CH.MinOutdegreeAtLeast D n (q+1)) (small : n ≤ CollarRule.collarBound q) :
+    (degree : CH.MinOutdegreeAtLeast D n (q + 1)) (small : n ≤ CollarRule.collarBound q) :
     CH.HasDirectedCycleAtMost D n q := by
   by_contra missing
   have free : BRq2.QFree D (Finset.range n) q := BRq2.qfree_of_noShort loopless missing
@@ -199,7 +199,7 @@ theorem flat_row {n q : ℕ} (D : CH.Digraph) (order : 0 < n) (loopless : CH.Loo
 /-- The tight rule on the row `r = q + 2`: a directed cycle of length at most `q` whenever
 `n ≤ TightRule2.tightBound2 q` (the second collar with the floors of tight and loose roots). -/
 theorem tight_row {n q : ℕ} (D : CH.Digraph) (order : 0 < n) (loopless : CH.Loopless D n)
-    (degree : CH.MinOutdegreeAtLeast D n (q+2)) (small : n ≤ TightRule2.tightBound2 q) :
+    (degree : CH.MinOutdegreeAtLeast D n (q + 2)) (small : n ≤ TightRule2.tightBound2 q) :
     CH.HasDirectedCycleAtMost D n q := by
   by_contra missing
   have free : BRq2.QFree D (Finset.range n) q := BRq2.qfree_of_noShort loopless missing

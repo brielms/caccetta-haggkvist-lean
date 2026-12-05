@@ -21,7 +21,7 @@ private theorem middle_sum (D : CH.Digraph) (V : Finset ℕ) (u y) :
 
 /-- Count each transitive triangle at each of its three edges. The selected
 arc maximizes the actual middle set over every labelled arc in the graph. -/
-theorem dense_arc {D V} (safe : QFree D V 3) (someArc : ∃ u ∈ V, ∃ y ∈ V, D u y=true) :
+theorem dense_arc {D V} (safe : QFree D V 3) (someArc : ∃ u ∈ V, ∃ y ∈ V, D u y = true) :
     ∃ u ∈ V, ∃ y ∈ V, D u y=true ∧
       (∀ v ∈ V, ∀ z ∈ V, D v z=true → (middle D V v z).card ≤ (middle D V u y).card) ∧
       4*(∑ v ∈ V, (outN D V v).card) ≤ V.card*(V.card+3*(middle D V u y).card) := by
@@ -44,8 +44,8 @@ theorem dense_arc {D V} (safe : QFree D V 3) (someArc : ∃ u ∈ V, ∃ y ∈ V
   let total := ∑ v ∈ V, ∑ z ∈ V, ∑ x ∈ V, f v z x
   have localCount (v) (vv : v ∈ V) (z) (zv : z ∈ V) (x) (xv : x ∈ V) :
       a v z * ((a v x+a x v)+(a z x+a x z)) ≤ a v z + f v z x + f v x z + f x z v := by
-    have nd := digonfree safe (by decide : 2≤3) vv xv
-    have nd' := digonfree safe (by decide : 2≤3) zv xv
+    have nd := digonfree safe (by decide : 2 ≤ 3) vv xv
+    have nd' := digonfree safe (by decide : 2 ≤ 3) zv xv
     have nt (vz : D v z=true) (zx : D z x=true) (xv' : D x v=true) : False :=
       safe v 3 (by decide) (by decide) (.step zv vz (.step xv zx (.step vv xv' (.refl v))))
     cases h : D v z <;> cases i : D v x <;> cases j : D x v <;>
@@ -105,19 +105,19 @@ theorem dense_arc {D V} (safe : QFree D V 3) (someArc : ∃ u ∈ V, ∃ y ∈ V
 
 #print axioms dense_arc
 
-theorem supply {D V s} (safe : QFree D V 3) (live : V.Nonempty) (pos : 0<s)
-    (degree : ∀ v∈V, s ≤ (outN D V v).card) :
+theorem supply {D V s} (safe : QFree D V 3) (live : V.Nonempty) (pos : 0 < s)
+    (degree : ∀ v ∈ V, s ≤ (outN D V v).card) :
     ∃ u ∈ V, ∃ y ∈ V, D u y=true ∧
       (∀ v ∈ V, ∀ z ∈ V, D v z=true → (middle D V v z).card ≤ (middle D V u y).card) ∧
       4*s ≤ V.card+3*(middle D V u y).card := by
   obtain ⟨v,vv⟩ := live
   obtain ⟨z,zh⟩ := card_pos.mp (pos.trans_le (degree v vv))
   obtain ⟨u,uv,y,yv,e,top,bound⟩ := dense_arc safe ⟨v,vv,z,(mem_outN.mp zh).1,(mem_outN.mp zh).2⟩
-  have sumDeg : V.card*s ≤ ∑ x∈V, (outN D V x).card := by
+  have sumDeg : V.card*s ≤ ∑ x ∈ V, (outN D V x).card := by
     simpa only [sum_const_nat] using (sum_le_sum degree)
   refine ⟨u,uv,y,yv,e,top,Nat.le_of_mul_le_mul_left ?_ (card_pos.mpr ⟨v,vv⟩)⟩
   calc V.card*(4*s) = 4*(V.card*s) := by ring
-       _ ≤ 4*(∑ x∈V, (outN D V x).card) := Nat.mul_le_mul_left _ sumDeg
+       _ ≤ 4*(∑ x ∈ V, (outN D V x).card) := Nat.mul_le_mul_left _ sumDeg
        _ ≤ _ := bound
 
 #print axioms supply

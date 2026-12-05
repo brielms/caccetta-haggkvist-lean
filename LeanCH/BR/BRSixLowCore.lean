@@ -159,7 +159,7 @@ theorem two_core_nineteen_fourteen_two_low_rows {D : CH.Digraph} {V H : Finset �
     have hh := hmin v hv
     by_cases ht : (outN D V v).card = 2
     · simp [ht]
-    · simp only [if_neg ht]
+    · simp only [ite_eq_right ht]
       omega
   omega
 

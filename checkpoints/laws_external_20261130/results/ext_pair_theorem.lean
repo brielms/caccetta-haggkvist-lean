@@ -10,7 +10,7 @@ open ExtDeepFloor ExtPairPaths ExtRowInduction
 /-- Sum a function of the BFS shell over the punctured ball. The argument
 of g counts from zero, so g i corresponds to the positive shell i+1. -/
 private theorem sum_shell {D : CH.Digraph} {V : Finset ℕ} {u k : ℕ} {F g : ℕ → ℤ}
-    (constant : ∀ i, i<k → ∀ v ∈ bfs D V u (i+1), F v=g i) :
+    (constant : ∀ i, i < k → ∀ v ∈ bfs D V u (i + 1), F v = g i) :
     ∑ v ∈ puncture D V u k, F v =
       ∑ i ∈ range k, ((bfs D V u (i+1)).card : ℤ)*g i := by
   classical
@@ -29,8 +29,8 @@ private theorem sum_shell {D : CH.Digraph} {V : Finset ℕ} {u k : ℕ} {F g : �
       _ = _ := by simp
 
 /-- Exchange the order of the two sums in the pair budget. -/
-private theorem weighted_prefix (w P : ℕ → ℤ) (h0 : P 0=0)
-    (step : ∀ i, P (i+1)=P i+w i) (k : ℕ) :
+private theorem weighted_prefix (w P : ℕ → ℤ) (h0 : P 0 = 0)
+    (step : ∀ i, P (i + 1) = P i + w i) (k : ℕ) :
     ∑ i ∈ range k, w i*((k : ℤ)-1-i) = ∑ i ∈ range k, P i := by
   have mass (m : ℕ) : ∑ i ∈ range m, w i = P m := by
     induction m with
@@ -45,7 +45,7 @@ private theorem weighted_prefix (w P : ℕ → ℤ) (h0 : P 0=0)
     rw [sum_add_distrib,ih,mass]
     ring
 
-private theorem twice_prefix (P X : ℕ → ℤ) (r : ℤ) (bal : ∀ i, P i=r*i+X i) (k : ℕ) :
+private theorem twice_prefix (P X : ℕ → ℤ) (r : ℤ) (bal : ∀ i, P i = r * i+X i) (k : ℕ) :
     2*(∑ i ∈ range k, P i)=r*k*((k:ℤ)-1)+2*(∑ i ∈ range k, X i) := by
   induction k with
   | zero => simp
@@ -57,14 +57,14 @@ private theorem twice_prefix (P X : ℕ → ℤ) (r : ℤ) (bal : ∀ i, P i=r*i
 n and H are signed; the width, degree and completion charges are natural. -/
 theorem graph_budget {D : CH.Digraph} {V : Finset ℕ} {q r u k e d h : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (half : 2*k ≤ q) (kq : k+2 ≤ q) (nq : (bfs D V u (k+1)).card ≤ 2*q)
-    (hp : 1 ≤ h) (hn : h ≤ (bfs D V u (k+1)).card) (width : (bfs D V u (k+1)).card+d ≤ r+h)
-    (safe : 1 ≤ e ∨ (bfs D V u (k+1)).card ≤ q) (d2 : 2 ≤ d) (dq : d ≤ q) (win : 2*d-5 ≤ q) (dk : d ≤ k+2)
-    (short : (bfs D V u (k+2)).card+e<r)
-    (low : ∀ v ∈ V, ∀ j, j<k+2 → r*j ≤ (puncture D V v j).card)
+    (half : 2 * k ≤ q) (kq : k + 2 ≤ q) (nq : (bfs D V u (k + 1)).card ≤ 2 * q)
+    (hp : 1 ≤ h) (hn : h ≤ (bfs D V u (k + 1)).card) (width : (bfs D V u (k + 1)).card + d ≤ r + h)
+    (safe : 1 ≤ e ∨ (bfs D V u (k + 1)).card ≤ q) (d2 : 2 ≤ d) (dq : d ≤ q) (win : 2 * d - 5 ≤ q) (dk : d ≤ k + 2)
+    (short : (bfs D V u (k + 2)).card + e < r)
+    (low : ∀ v ∈ V, ∀ j, j < k + 2 → r * j ≤ (puncture D V v j).card)
     (L : ℤ)
-    (height : L ≤ (d*(q-k) : ℕ) - ((h+h*(d-(e+1))+((bfs D V u (k+1)).card-q) : ℕ) : ℤ) +
-      ((bfs D V u (k+1)).card : ℤ)-r) :
+    (height : L ≤ (d * (q - k) : ℕ) - ((h + h * (d - (e + 1)) + ((bfs D V u (k + 1)).card - q) : ℕ) : ℤ) +
+      ((bfs D V u (k + 1)).card : ℤ) - r) :
     let w := fun i => ((bfs D V u (i+1)).card : ℤ)
     let P := fun i => ((puncture D V u i).card : ℤ)
     let X := fun i => P i-(r:ℤ)*i
@@ -161,8 +161,8 @@ theorem graph_budget {D : CH.Digraph} {V : Finset ℕ} {q r u k e d h : ℕ}
 
 /-- Integer parameters of the cubic estimate. K excludes the shallow levels
 where d=q/4 would exceed the allowed outgoing-ball degree. -/
-theorem cubic_parameters {q r k : ℕ} (rq : r ≤ q) (two : q ≤ 2*r)
-    (cube : 1024*r^2 < q^3) (deep : K q r<k+2) (half : k+2 ≤ q-q/2) :
+theorem cubic_parameters {q r k : ℕ} (rq : r ≤ q) (two : q ≤ 2 * r)
+    (cube : 1024 * r ^ 2 < q ^ 3) (deep : K q r < k + 2) (half : k + 2 ≤ q - q / 2) :
     let d := q/4
     64 ≤ d ∧ d ≤ r ∧ d ≤ k ∧ 2*d ≤ q-k ∧ d+2*r ≤ d^2 ∧ 6*r^2*k < d^4 := by
   let d := q/4
@@ -216,9 +216,9 @@ theorem cubic_parameters {q r k : ℕ} (rq : r ≤ q) (two : q ≤ 2*r)
 
 theorem empty_top {D : CH.Digraph} {V : Finset ℕ} {u q r k e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r2 : 2 ≤ r) (rq : r ≤ q) (strip : q ≤ 2*r-6) (half : k+2 ≤ q-q/2)
-    (prev : (puncture D V u (k+1)).card=r*(k+1)+e) (er : e<r)
-    (empty : (bfs D V u (k+1)).card=0) : False := by
+    (r2 : 2 ≤ r) (rq : r ≤ q) (strip : q ≤ 2 * r - 6) (half : k + 2 ≤ q - q / 2)
+    (prev : (puncture D V u (k + 1)).card = r * (k + 1) + e) (er : e < r)
+    (empty : (bfs D V u (k + 1)).card = 0) : False := by
   let U := puncture D V u k
   let m := q-q/2
   have last : puncture D V u (k+1)=U := by rw [puncture_succ,card_eq_zero.mp empty,union_empty]
@@ -241,8 +241,8 @@ theorem empty_top {D : CH.Digraph} {V : Finset ℕ} {u q r k e : ℕ}
 
 /-- The remaining half-depth level in the cubic region. For example
 r=q=1025 satisfies both strip inequalities and the strict cubic hypothesis. -/
-theorem pair_remaining_all {q r : ℕ} (rq : r ≤ q) (strip : q ≤ 2*r-6)
-    (cube : 1024*r^2 < q^3) : RemainingAll q r := by
+theorem pair_remaining_all {q r : ℕ} (rq : r ≤ q) (strip : q ≤ 2 * r - 6)
+    (cube : 1024 * r ^ 2 < q ^ 3) : RemainingAll q r := by
   classical
   intro D V u k e free reg hu _ deep half low prev er _
   let d := q/4
@@ -325,16 +325,16 @@ theorem pair_remaining_all {q r : ℕ} (rq : r ≤ q) (strip : q ≤ 2*r-6)
   have contradiction : (6:ℤ)*r^2*k < (d:ℤ)^4 := by exact_mod_cast power
   nlinarith only [bound,contradiction]
 
-theorem deep_floor_cubic {q r : ℕ} (rq : r ≤ q) (strip : q ≤ 2*r-6)
-    (cube : 1024*r^2 < q^3) : DeepFloor q r := by
+theorem deep_floor_cubic {q r : ℕ} (rq : r ≤ q) (strip : q ≤ 2 * r - 6)
+    (cube : 1024 * r ^ 2 < q ^ 3) : DeepFloor q r := by
   have r3 : 3 ≤ r := by
     by_contra! small
     have z : q=0 := by omega
     simp [z] at cube
   exact deep_from_remaining_all r3 rq (pair_remaining_all rq strip cube)
 
-theorem ch_cubic {q r : ℕ} (rq : r ≤ q) (strip : q ≤ 2*r-6)
-    (cube : 1024*r^2 < q^3) : CHdegAt q r := by
+theorem ch_cubic {q r : ℕ} (rq : r ≤ q) (strip : q ≤ 2 * r - 6)
+    (cube : 1024 * r ^ 2 < q ^ 3) : CHdegAt q r := by
   have r3 : 3 ≤ r := by
     by_contra! small
     have z : q=0 := by omega
@@ -342,7 +342,7 @@ theorem ch_cubic {q r : ℕ} (rq : r ≤ q) (strip : q ≤ 2*r-6)
   exact ch_of_deep (by omega) (by omega) rq (deep_floor_cubic rq strip cube)
 
 theorem ch_cubic_without_upper {q r : ℕ} (rq : r ≤ q)
-    (cube : 1024*r^2 < q^3) : CHdegAt q r := by
+    (cube : 1024 * r ^ 2 < q ^ 3) : CHdegAt q r := by
   by_cases strip : q ≤ 2*r-6
   · exact ch_cubic rq strip cube
   by_cases zr : r=0

@@ -57,7 +57,7 @@ theorem growth_order {q r t : ℕ} {D : CH.Digraph} {V : Finset ℕ} (hq : 3 ≤
       exact add_le_add (add_le_add (le_refl (1 : ℝ)) (mul_le_mul_of_nonneg_left lo pos)) li
     _ ≤ _ := bound
 
-theorem excludes {n s q D} (hn : 0<n) (hs : 0<s) (hq2 : 2≤q) (hcover : n≤q*s)
+theorem excludes {n s q D} (hn : 0 < n) (hs : 0 < s) (hq2 : 2 ≤ q) (hcover : n ≤ q * s)
     (hloop : CH.Loopless D n) (hdegree : CH.MinOutdegreeAtLeast D n s)
     (missing : ¬CH.HasDirectedCycleAtMost D n q) (g : Gate) : ¬Holds n s q D g := by
   by_cases base : g ∈ baseGates

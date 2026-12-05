@@ -42,7 +42,7 @@ theorem strict_atom_floor_of_support_smallRow {q : ℕ} (hq : 2 ≤ q)
   have he := positive_coordinate_tight_of_support_smallRow hq a
     (fun x hx => ha x (mem_erase.mp hx).2) hsmall hfeas hzK hpos
   have hrow := hr z hzV
-  rw [hrows, if_neg hnot, mul_zero, add_zero, he] at hrow
+  rw [hrows, ite_eq_right hnot, mul_zero, add_zero, he] at hrow
   linarith [ha v hv]
 
 theorem strict_atom_floor_of_proper {q : ℕ} (hq : 2 ≤ q)

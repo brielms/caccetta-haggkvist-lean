@@ -65,9 +65,9 @@ theorem outN_erase (D : CH.Digraph) (U : Finset ℕ) (u x : ℕ) :
 
 /-- (A1) A unit graph with the lower law has at least `q*d+2` vertices. -/
 theorem unit_order_lower {D : CH.Digraph} {U : Finset ℕ} {q d u : ℕ}
-    (free : QFree D U q) (lower : OrderLaw q d (q*d+1)) (hq : 1 ≤ q) (hd : 1 ≤ d)
+    (free : QFree D U q) (lower : OrderLaw q d (q * d + 1)) (hq : 1 ≤ q) (hd : 1 ≤ d)
     (hu : u ∈ U) (short : (outN D U u).card = d)
-    (full : ∀ x ∈ U, x ≠ u → d+1 ≤ (outN D U x).card) :
+    (full : ∀ x ∈ U, x ≠ u → d + 1 ≤ (outN D U x).card) :
     q*d+2 ≤ U.card := by
   obtain ⟨h, hh⟩ := card_pos.mp (show 0 < (outN D U u).card by omega)
   have hne : h ≠ u := by
@@ -88,9 +88,9 @@ theorem unit_order_lower {D : CH.Digraph} {U : Finset ℕ} {q d u : ℕ}
 
 /-- (A2) A low row outside `Z`: either the short row hits `Z`, or another row has two heads in `Z`. -/
 theorem unit_low_row {D : CH.Digraph} {U Z : Finset ℕ} {q d u : ℕ}
-    (free : QFree D U q) (lower : OrderLaw q d (q*d+1))
-    (short : (outN D U u).card = d) (full : ∀ x ∈ U, x ≠ u → d+1 ≤ (outN D U x).card)
-    (live : (U \ Z).Nonempty) (small : (U \ Z).card ≤ q*d) :
+    (free : QFree D U q) (lower : OrderLaw q d (q * d + 1))
+    (short : (outN D U u).card = d) (full : ∀ x ∈ U, x ≠ u → d + 1 ≤ (outN D U x).card)
+    (live : (U \ Z).Nonempty) (small : (U \ Z).card ≤ q * d) :
     (u ∉ Z ∧ ∃ z ∈ Z, D u z = true) ∨ ∃ x ∈ U \ Z, x ≠ u ∧ 2 ≤ (outN D Z x).card := by
   obtain ⟨x, hx, low⟩ : ∃ x ∈ U \ Z, (outN D (U \ Z) x).card < d := by
     by_contra! h
@@ -128,9 +128,9 @@ private theorem both_of_two {D : CH.Digraph} {z w x : ℕ} (ne : z ≠ w)
 
 /-- (A3) Any two distinct vertices are hit by `u` or have a common parent. -/
 theorem unit_pair {D : CH.Digraph} {U : Finset ℕ} {q d u : ℕ}
-    (free : QFree D U q) (lower : OrderLaw q d (q*d+1)) (hq : 1 ≤ q) (hd : 1 ≤ d)
+    (free : QFree D U q) (lower : OrderLaw q d (q * d + 1)) (hq : 1 ≤ q) (hd : 1 ≤ d)
     (hu : u ∈ U) (short : (outN D U u).card = d)
-    (full : ∀ x ∈ U, x ≠ u → d+1 ≤ (outN D U x).card) (size : U.card ≤ q*d+2)
+    (full : ∀ x ∈ U, x ≠ u → d + 1 ≤ (outN D U x).card) (size : U.card ≤ q * d + 2)
     {z w : ℕ} (hz : z ∈ U) (hw : w ∈ U) (ne : z ≠ w) :
     D u z = true ∨ D u w = true ∨ ∃ x ∈ U, D x z = true ∧ D x w = true := by
   have big := unit_order_lower free lower hq hd hu short full
@@ -154,9 +154,9 @@ theorem unit_pair {D : CH.Digraph} {U : Finset ℕ} {q d u : ℕ}
 
 /-- (A3) The parents of the short row dominate every other vertex. -/
 theorem unit_parents_dominate {D : CH.Digraph} {U : Finset ℕ} {q d u : ℕ}
-    (free : QFree D U q) (lower : OrderLaw q d (q*d+1)) (hq : 1 ≤ q) (hd : 1 ≤ d)
+    (free : QFree D U q) (lower : OrderLaw q d (q * d + 1)) (hq : 1 ≤ q) (hd : 1 ≤ d)
     (hu : u ∈ U) (short : (outN D U u).card = d)
-    (full : ∀ x ∈ U, x ≠ u → d+1 ≤ (outN D U x).card) (size : U.card ≤ q*d+2)
+    (full : ∀ x ∈ U, x ≠ u → d + 1 ≤ (outN D U x).card) (size : U.card ≤ q * d + 2)
     {z : ℕ} (hz : z ∈ U) (ne : z ≠ u) :
     ∃ x ∈ U, D x u = true ∧ D x z = true := by
   have big := unit_order_lower free lower hq hd hu short full
@@ -178,14 +178,14 @@ theorem unit_parents_dominate {D : CH.Digraph} {U : Finset ℕ} {q d u : ℕ}
 
 /-- (A1) from one unit. -/
 theorem unit_order_of_total {D : CH.Digraph} {U : Finset ℕ} {q d : ℕ}
-    (free : QFree D U q) (lower : OrderLaw q d (q*d+1)) (hq : 1 ≤ q) (hd : 1 ≤ d)
-    (unit : total (d+1) D U = 1) : q*d+2 ≤ U.card := by
+    (free : QFree D U q) (lower : OrderLaw q d (q * d + 1)) (hq : 1 ≤ q) (hd : 1 ≤ d)
+    (unit : total (d + 1) D U = 1) : q*d+2 ≤ U.card := by
   obtain ⟨u, hu, short, full⟩ := unit_profile unit
   exact unit_order_lower free lower hq hd hu (by omega) full
 
 /-- (A2) from one unit. -/
 theorem unit_low_row_of_total {D : CH.Digraph} {U : Finset ℕ} {q d : ℕ}
-    (free : QFree D U q) (lower : OrderLaw q d (q*d+1)) (unit : total (d+1) D U = 1) :
+    (free : QFree D U q) (lower : OrderLaw q d (q * d + 1)) (unit : total (d + 1) D U = 1) :
     ∃ u ∈ U, (outN D U u).card = d ∧ (∀ x ∈ U, x ≠ u → d+1 ≤ (outN D U x).card) ∧
       ∀ Z : Finset ℕ, (U \ Z).Nonempty → (U \ Z).card ≤ q*d →
         (u ∉ Z ∧ ∃ z ∈ Z, D u z = true) ∨ ∃ x ∈ U \ Z, x ≠ u ∧ 2 ≤ (outN D Z x).card := by
@@ -194,8 +194,8 @@ theorem unit_low_row_of_total {D : CH.Digraph} {U : Finset ℕ} {q d : ℕ}
 
 /-- (A3) pair form from one unit. -/
 theorem unit_pair_of_total {D : CH.Digraph} {U : Finset ℕ} {q d : ℕ}
-    (free : QFree D U q) (lower : OrderLaw q d (q*d+1)) (hq : 1 ≤ q) (hd : 1 ≤ d)
-    (unit : total (d+1) D U = 1) (size : U.card ≤ q*d+2) :
+    (free : QFree D U q) (lower : OrderLaw q d (q * d + 1)) (hq : 1 ≤ q) (hd : 1 ≤ d)
+    (unit : total (d + 1) D U = 1) (size : U.card ≤ q * d + 2) :
     ∃ u ∈ U, (outN D U u).card = d ∧ (∀ x ∈ U, x ≠ u → d+1 ≤ (outN D U x).card) ∧
       ∀ z ∈ U, ∀ w ∈ U, z ≠ w →
         D u z = true ∨ D u w = true ∨ ∃ x ∈ U, D x z = true ∧ D x w = true := by
@@ -205,8 +205,8 @@ theorem unit_pair_of_total {D : CH.Digraph} {U : Finset ℕ} {q d : ℕ}
 
 /-- (A3) domination form from one unit. -/
 theorem unit_parents_dominate_of_total {D : CH.Digraph} {U : Finset ℕ} {q d : ℕ}
-    (free : QFree D U q) (lower : OrderLaw q d (q*d+1)) (hq : 1 ≤ q) (hd : 1 ≤ d)
-    (unit : total (d+1) D U = 1) (size : U.card ≤ q*d+2) :
+    (free : QFree D U q) (lower : OrderLaw q d (q * d + 1)) (hq : 1 ≤ q) (hd : 1 ≤ d)
+    (unit : total (d + 1) D U = 1) (size : U.card ≤ q * d + 2) :
     ∃ u ∈ U, (outN D U u).card = d ∧ (∀ x ∈ U, x ≠ u → d+1 ≤ (outN D U x).card) ∧
       ∀ z ∈ U, z ≠ u → ∃ x ∈ U, D x u = true ∧ D x z = true := by
   obtain ⟨u, hu, short, full⟩ := unit_profile unit
@@ -225,7 +225,7 @@ theorem origin_cutoff_pos {q s : ℕ} (O : Origin q s) : 1 ≤ q := by
   · exact h
 
 /-- (D4) Degree one never fails: an origin at degree `d+1` has `1 ≤ d`, at every cutoff. -/
-theorem origin_degree_pos {q d : ℕ} (O : Origin q (d+1)) : 1 ≤ d := by
+theorem origin_degree_pos {q d : ℕ} (O : Origin q (d + 1)) : 1 ≤ d := by
   by_contra h
   have e : q * (d+1) = q := by rw [show d = 0 by omega]; ring
   have small : O.V.card ≤ q := by have := O.order; omega
@@ -235,27 +235,27 @@ theorem origin_degree_pos {q d : ℕ} (O : Origin q (d+1)) : 1 ≤ d := by
   exact sink z (mem_outN.mp hz).1 (mem_outN.mp hz).2
 
 /-- (B1) A valid proper unit state has `q*d+2 ≤ |U|`, and its origin has `q*d+3 ≤ |V|`. -/
-theorem unit_state_card {q d : ℕ} (O : Origin q (d+1)) {st : State} (valid : Valid O st)
-    (proper : st.U.card < O.V.card) (unit : total (d+1) st.H st.U = 1)
-    (lower : OrderLaw q d (q*d+1)) :
+theorem unit_state_card {q d : ℕ} (O : Origin q (d + 1)) {st : State} (valid : Valid O st)
+    (proper : st.U.card < O.V.card) (unit : total (d + 1) st.H st.U = 1)
+    (lower : OrderLaw q d (q * d + 1)) :
     q*d+2 ≤ st.U.card ∧ q*d+3 ≤ O.V.card := by
   have := unit_order_of_total valid.2.2 lower (origin_cutoff_pos O) (origin_degree_pos O) unit
   omega
 
 /-- (B1) At cutoff 3 the orders are forced: `|U| = 3d+2`, `|V| = 3(d+1)`. -/
-theorem unit_state_three {d : ℕ} (O : Origin 3 (d+1)) {st : State} (valid : Valid O st)
-    (proper : st.U.card < O.V.card) (unit : total (d+1) st.H st.U = 1)
-    (lower : OrderLaw 3 d (3*d+1)) :
+theorem unit_state_three {d : ℕ} (O : Origin 3 (d + 1)) {st : State} (valid : Valid O st)
+    (proper : st.U.card < O.V.card) (unit : total (d + 1) st.H st.U = 1)
+    (lower : OrderLaw 3 d (3 * d + 1)) :
     st.U.card = 3*d+2 ∧ O.V.card = 3*(d+1) := by
   have := unit_state_card O valid proper unit lower
   have := O.order
   omega
 
 /-- (B2) The exact-cost alternative at cutoff 3 is a unit graph on `3d+2` vertices. -/
-theorem middle_three {d : ℕ} {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
-    (P : Origin 3 (d+1)) (v : ℕ) (t : State) (same : P.V.card = O.V.card) (hv : v ∈ P.V)
-    (ht : t.U = P.V.erase v) (reach : Reach (RStep 3 (d+1)) P.init t)
-    (unit : total (d+1) t.H t.U = 1) :
+theorem middle_three {d : ℕ} {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
+    (P : Origin 3 (d + 1)) (v : ℕ) (t : State) (same : P.V.card = O.V.card) (hv : v ∈ P.V)
+    (ht : t.U = P.V.erase v) (reach : Reach (RStep 3 (d + 1)) P.init t)
+    (unit : total (d + 1) t.H t.U = 1) :
     O.V.card = 3*(d+1) ∧ t.U.card = 3*d+2 ∧ QFree t.H t.U 3 ∧ total (d+1) t.H t.U = 1 := by
   have valid := rreach_valid P reach
   have proper : t.U.card < P.V.card := by rw [ht]; exact card_lt_card (erase_ssubset hv)
@@ -283,8 +283,8 @@ abbrev HeavyTightHead (d : ℕ) : Prop := QHeavyTightHead 3 d
 
 /-- (C1) row form: only `u` is tight, so `QTwoTight` fails. -/
 theorem unit_false_of_twoTight_row {D : CH.Digraph} {U : Finset ℕ} {q d u : ℕ}
-    (law : QTwoTight q d) (free : QFree D U q) (size : U.card = q*d+2)
-    (short : (outN D U u).card = d) (full : ∀ x ∈ U, x ≠ u → d+1 ≤ (outN D U x).card) : False := by
+    (law : QTwoTight q d) (free : QFree D U q) (size : U.card = q * d + 2)
+    (short : (outN D U u).card = d) (full : ∀ x ∈ U, x ≠ u → d + 1 ≤ (outN D U x).card) : False := by
   have two := law D U free size (fun x hx => by
     by_cases e : x = u
     · rw [e]; omega
@@ -302,8 +302,8 @@ theorem unit_false_of_twoTight_row {D : CH.Digraph} {U : Finset ℕ} {q d u : �
 
 /-- (C1) A unit graph on `q*d+2` vertices contradicts `QTwoTight q d`. -/
 theorem unit_false_of_twoTight {D : CH.Digraph} {U : Finset ℕ} {q d : ℕ}
-    (law : QTwoTight q d) (free : QFree D U q) (size : U.card = q*d+2)
-    (unit : total (d+1) D U = 1) : False := by
+    (law : QTwoTight q d) (free : QFree D U q) (size : U.card = q * d + 2)
+    (unit : total (d + 1) D U = 1) : False := by
   obtain ⟨u, _, short, full⟩ := unit_profile unit
   exact unit_false_of_twoTight_row law free size (by omega) full
 
@@ -334,8 +334,8 @@ theorem twoTight_small {d : ℕ} (h1 : 1 ≤ d) (h3 : d ≤ 3) : TwoTight d := b
 /-- (C3) row form: for `3 ≤ q`, `1 ≤ d` a unit graph on `q*d+2` vertices contradicts `QHeavyTightHead q d`. -/
 theorem unit_false_of_heavyTightHead_row {D : CH.Digraph} {U : Finset ℕ} {q d u : ℕ}
     (hq : 3 ≤ q) (hd : 1 ≤ d) (law : QHeavyTightHead q d) (free : QFree D U q)
-    (size : U.card = q*d+2) (hu : u ∈ U) (short : (outN D U u).card = d)
-    (full : ∀ x ∈ U, x ≠ u → d+1 ≤ (outN D U x).card) : False := by
+    (size : U.card = q * d + 2) (hu : u ∈ U) (short : (outN D U u).card = d)
+    (full : ∀ x ∈ U, x ≠ u → d + 1 ≤ (outN D U x).card) : False := by
   have wsize : (U.erase u).card = q*d+1 := by rw [card_erase_of_mem hu]; omega
   have deg : ∀ x ∈ U.erase u, d ≤ (outN D (U.erase u) x).card := by
     intro x hx
@@ -369,7 +369,7 @@ theorem unit_false_of_heavyTightHead_row {D : CH.Digraph} {U : Finset ℕ} {q d 
 /-- (C3) A unit graph on `q*d+2` vertices contradicts `QHeavyTightHead q d` (`3 ≤ q`, `1 ≤ d`). -/
 theorem unit_false_of_heavyTightHead {D : CH.Digraph} {U : Finset ℕ} {q d : ℕ}
     (hq : 3 ≤ q) (hd : 1 ≤ d) (law : QHeavyTightHead q d) (free : QFree D U q)
-    (size : U.card = q*d+2) (unit : total (d+1) D U = 1) : False := by
+    (size : U.card = q * d + 2) (unit : total (d + 1) D U = 1) : False := by
   obtain ⟨u, hu, short, full⟩ := unit_profile unit
   exact unit_false_of_heavyTightHead_row hq hd law free size hu (by omega) full
 
@@ -436,85 +436,85 @@ theorem heavyTightHead_of_boundaryRegular {d : ℕ} (reg : BoundaryRegular d) : 
 /-- (C4) A unit graph on `3d+2` vertices contradicts boundary out-regularity. -/
 theorem unit_false_of_boundaryRegular {D : CH.Digraph} {U : Finset ℕ} {d : ℕ}
     (hd : 1 ≤ d) (reg : BoundaryRegular d) (free : QFree D U 3)
-    (size : U.card = 3*d+2) (unit : total (d+1) D U = 1) : False :=
+    (size : U.card = 3 * d + 2) (unit : total (d + 1) D U = 1) : False :=
   unit_false_of_heavyTightHead le_rfl hd (heavyTightHead_of_boundaryRegular reg) free size unit
 
 /-- (C4) A unit graph on `3d+2` vertices contradicts the absence of the top profile. -/
 theorem unit_false_of_no_top_profile {D : CH.Digraph} {U : Finset ℕ} {d : ℕ}
     (hd : 1 ≤ d) (none : ¬ QProfile 3 (3*d) d) (free : QFree D U 3)
-    (size : U.card = 3*d+2) (unit : total (d+1) D U = 1) : False :=
+    (size : U.card = 3 * d + 2) (unit : total (d + 1) D U = 1) : False :=
   unit_false_of_boundaryRegular hd (regular_of_not_profile_top none) free size unit
 
 /-! ## Part D -/
 
 /-- (D1) Under `TwoTight d` the exact-cost disjunct of `Alternatives` is impossible. -/
-theorem middle_false_of_twoTight {d : ℕ} {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
+theorem middle_false_of_twoTight {d : ℕ} {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
     (law : TwoTight d) :
     ¬ ∃ (P : Origin 3 (d+1)) (v : ℕ) (t : State), P.V.card=O.V.card ∧
-      MaximalReturns 3 P.G P.V ∧ v∈P.V ∧ t.U=P.V.erase v ∧
+      MaximalReturns 3 P.G P.V ∧ v ∈ P.V ∧ t.U=P.V.erase v ∧
       Reach (RStep 3 (d+1)) P.init t ∧ total (d+1) t.H t.U=1 := by
   rintro ⟨P, v, t, same, _, hv, ht, reach, unit⟩
   obtain ⟨_, size, free, _⟩ := middle_three fr P v t same hv ht reach unit
   exact unit_false_of_twoTight law free size unit
 
 /-- (D1) The same under `HeavyTightHead d`. -/
-theorem middle_false_of_heavyTightHead {d : ℕ} {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
+theorem middle_false_of_heavyTightHead {d : ℕ} {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
     (law : HeavyTightHead d) :
     ¬ ∃ (P : Origin 3 (d+1)) (v : ℕ) (t : State), P.V.card=O.V.card ∧
-      MaximalReturns 3 P.G P.V ∧ v∈P.V ∧ t.U=P.V.erase v ∧
+      MaximalReturns 3 P.G P.V ∧ v ∈ P.V ∧ t.U=P.V.erase v ∧
       Reach (RStep 3 (d+1)) P.init t ∧ total (d+1) t.H t.U=1 :=
   middle_false_of_twoTight fr (twoTight_of_heavyTightHead le_rfl (origin_degree_pos O) law)
 
 /-- (D1) The same under `BoundaryRegular d`. -/
-theorem middle_false_of_boundaryRegular {d : ℕ} {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
+theorem middle_false_of_boundaryRegular {d : ℕ} {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
     (reg : BoundaryRegular d) :
     ¬ ∃ (P : Origin 3 (d+1)) (v : ℕ) (t : State), P.V.card=O.V.card ∧
-      MaximalReturns 3 P.G P.V ∧ v∈P.V ∧ t.U=P.V.erase v ∧
+      MaximalReturns 3 P.G P.V ∧ v ∈ P.V ∧ t.U=P.V.erase v ∧
       Reach (RStep 3 (d+1)) P.init t ∧ total (d+1) t.H t.U=1 :=
   middle_false_of_heavyTightHead fr (heavyTightHead_of_boundaryRegular reg)
 
 /-- (D1) The same under `HalfLaw d`. -/
-theorem middle_false_of_halfLaw {d : ℕ} {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
+theorem middle_false_of_halfLaw {d : ℕ} {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
     (H : HalfLaw d) :
     ¬ ∃ (P : Origin 3 (d+1)) (v : ℕ) (t : State), P.V.card=O.V.card ∧
-      MaximalReturns 3 P.G P.V ∧ v∈P.V ∧ t.U=P.V.erase v ∧
+      MaximalReturns 3 P.G P.V ∧ v ∈ P.V ∧ t.U=P.V.erase v ∧
       Reach (RStep 3 (d+1)) P.init t ∧ total (d+1) t.H t.U=1 :=
   middle_false_of_twoTight fr (twoTight_of_halfLaw (origin_degree_pos O) H)
 
 /-- (D2) Under `TwoTight d` the alternatives at cutoff 3 reduce to the first or the third. -/
-theorem alternatives_three {d : ℕ} {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
+theorem alternatives_three {d : ℕ} {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
     (alt : Alternatives O st) (law : TwoTight d) :
     (total (d+1) st.H st.U=d+1 ∧
-      ∀ v∈O.V, (outN O.G O.V v).card=d+1 ∧ (BR45.inN O.G O.V v).card=d+1) ∨
+      ∀ v ∈ O.V, (outN O.G O.V v).card=d+1 ∧ (BR45.inN O.G O.V v).card=d+1) ∨
     (total (d+1) st.H st.U<d+1 ∧ ∃ g e, 0<g ∧
       O.V.card+e=3*(d+1) ∧ O.V.card+g=st.U.card+total (d+1) st.H st.U ∧
       let t := (st.U.filter (fun u => 0<cost (d+1) st.H st.U u)).card
-      total (d+1) st.H st.U+t*t+t*e≤t*(3+2*g)) := by
+      total (d+1) st.H st.U+t*t+t*e ≤ t*(3+2*g)) := by
   rcases alt with first | middle | third
   · exact Or.inl first
   · exact absurd middle (middle_false_of_twoTight fr law)
   · exact Or.inr third
 
 /-- (D2) The same under `HalfLaw d`. -/
-theorem alternatives_three_of_halfLaw {d : ℕ} {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
+theorem alternatives_three_of_halfLaw {d : ℕ} {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
     (alt : Alternatives O st) (H : HalfLaw d) :
     (total (d+1) st.H st.U=d+1 ∧
-      ∀ v∈O.V, (outN O.G O.V v).card=d+1 ∧ (BR45.inN O.G O.V v).card=d+1) ∨
+      ∀ v ∈ O.V, (outN O.G O.V v).card=d+1 ∧ (BR45.inN O.G O.V v).card=d+1) ∨
     (total (d+1) st.H st.U<d+1 ∧ ∃ g e, 0<g ∧
       O.V.card+e=3*(d+1) ∧ O.V.card+g=st.U.card+total (d+1) st.H st.U ∧
       let t := (st.U.filter (fun u => 0<cost (d+1) st.H st.U u)).card
-      total (d+1) st.H st.U+t*t+t*e≤t*(3+2*g)) :=
+      total (d+1) st.H st.U+t*t+t*e ≤ t*(3+2*g)) :=
   alternatives_three fr alt (twoTight_of_halfLaw (origin_degree_pos O) H)
 
 /-- (D3) For `d ≤ 3` no law is needed. -/
-theorem alternatives_three_small {d : ℕ} {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
+theorem alternatives_three_small {d : ℕ} {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
     (alt : Alternatives O st) (hd3 : d ≤ 3) :
     (total (d+1) st.H st.U=d+1 ∧
-      ∀ v∈O.V, (outN O.G O.V v).card=d+1 ∧ (BR45.inN O.G O.V v).card=d+1) ∨
+      ∀ v ∈ O.V, (outN O.G O.V v).card=d+1 ∧ (BR45.inN O.G O.V v).card=d+1) ∨
     (total (d+1) st.H st.U<d+1 ∧ ∃ g e, 0<g ∧
       O.V.card+e=3*(d+1) ∧ O.V.card+g=st.U.card+total (d+1) st.H st.U ∧
       let t := (st.U.filter (fun u => 0<cost (d+1) st.H st.U u)).card
-      total (d+1) st.H st.U+t*t+t*e≤t*(3+2*g)) :=
+      total (d+1) st.H st.U+t*t+t*e ≤ t*(3+2*g)) :=
   alternatives_three fr alt (twoTight_small (origin_degree_pos O) hd3)
 
 end LeanCH.BR.Closure.UnitState

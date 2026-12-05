@@ -8,10 +8,10 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ExtMarkedPuncture ExtP1BoundedMass
 positive rises therefore sum to the signed excess at the preceding radius. -/
 theorem no_dip_of_running_excess {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (r3 : 3 ≤ r) (root : (bfs D V u 1).card = r) (time : K+1 ≤ q)
-    (peak : ∀ j, j < K → (puncture D V u j).card ≤ r*j+X)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r)
-    (slack : r+X+1 ≤ q) (long : r+2*X ≤ q+1) (clock : K-2+C+2*X ≤ q) :
+    (r3 : 3 ≤ r) (root : (bfs D V u 1).card = r) (time : K + 1 ≤ q)
+    (peak : ∀ j, j < K → (puncture D V u j).card ≤ r * j + X)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r)
+    (slack : r + X + 1 ≤ q) (long : r + 2 * X ≤ q + 1) (clock : K - 2 + C+2*X ≤ q) :
     ∀ i, 1 ≤ i → i ≤ K → r ≤ (bfs D V u i).card := by
   classical
   intro i
@@ -38,10 +38,10 @@ theorem no_dip_of_running_excess {D : CH.Digraph} {V : Finset ℕ} {u q r K X C 
 larger than the budget. -/
 theorem peak_at_failure {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (r3 : 3 ≤ r) (root : (bfs D V u 1).card = r) (time : K+1 ≤ q)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r)
-    (slack : r+X+1 ≤ q) (long : r+2*X ≤ q+1) (clock : K-2+C+2*X ≤ q)
-    (miss : (puncture D V u K).card < r*K) :
+    (r3 : 3 ≤ r) (root : (bfs D V u 1).card = r) (time : K + 1 ≤ q)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r)
+    (slack : r + X + 1 ≤ q) (long : r + 2 * X ≤ q + 1) (clock : K - 2 + C+2*X ≤ q)
+    (miss : (puncture D V u K).card < r * K) :
     ∃ j, j < K ∧ r*j+X < (puncture D V u j).card := by
   classical
   by_contra! small
@@ -53,7 +53,7 @@ theorem peak_at_failure {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
   omega
 
 private theorem half_parameters {r q X K : ℕ} (hr : 32 ≤ r) (x2 : 2 ≤ X)
-    (size : 4*X ≤ r) (long : r+2*X ≤ q+1) (half : K ≤ q-q/2) :
+    (size : 4 * X ≤ r) (long : r + 2 * X ≤ q + 1) (half : K ≤ q - q / 2) :
     ∃ C, 2*r ≤ C*(C+1) ∧ C+X ≤ r ∧ r+X+1 ≤ q ∧ K-2+C+2*X ≤ q ∧ K+1 ≤ q := by
   let n := r/4
   have n8 : 8 ≤ n := by dsimp [n]; omega
@@ -69,18 +69,18 @@ private theorem half_parameters {r q X K : ℕ} (hr : 32 ≤ r) (x2 : 2 ≤ X)
 the degree. Individual widths and the positions of their rises are free. -/
 theorem no_dip_half_quarter_budget {D : CH.Digraph} {V : Finset ℕ} {u q r K X : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (hr : 32 ≤ r) (x2 : 2 ≤ X) (size : 4*X ≤ r) (long : r+2*X ≤ q+1)
-    (half : K ≤ q-q/2) (root : (bfs D V u 1).card = r)
-    (mass : (∑ i ∈ Icc 1 (K-1), ((bfs D V u i).card-r)) ≤ X) :
+    (hr : 32 ≤ r) (x2 : 2 ≤ X) (size : 4 * X ≤ r) (long : r + 2 * X ≤ q + 1)
+    (half : K ≤ q - q / 2) (root : (bfs D V u 1).card = r)
+    (mass : (∑ i ∈ Icc 1 (K - 1), ((bfs D V u i).card - r)) ≤ X) :
     ∀ i, 1 ≤ i → i ≤ K → r ≤ (bfs D V u i).card := by
   obtain ⟨C,tri,fit,slack,clock,time⟩ := half_parameters hr x2 size long half
   exact no_dip_of_source_mass free hu degree (by omega) root time mass tri fit slack long clock
 
 theorem peak_at_failure_half {D : CH.Digraph} {V : Finset ℕ} {u q r K X : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (hr : 32 ≤ r) (x2 : 2 ≤ X) (size : 4*X ≤ r) (long : r+2*X ≤ q+1)
-    (half : K ≤ q-q/2) (root : (bfs D V u 1).card = r)
-    (miss : (puncture D V u K).card < r*K) :
+    (hr : 32 ≤ r) (x2 : 2 ≤ X) (size : 4 * X ≤ r) (long : r + 2 * X ≤ q + 1)
+    (half : K ≤ q - q / 2) (root : (bfs D V u 1).card = r)
+    (miss : (puncture D V u K).card < r * K) :
     ∃ j, j < K ∧ r*j+X < (puncture D V u j).card := by
   obtain ⟨C,tri,fit,slack,clock,time⟩ := half_parameters hr x2 size long half
   exact peak_at_failure free hu degree (by omega) root time tri fit slack long clock miss

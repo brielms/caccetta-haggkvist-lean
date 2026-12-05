@@ -13,7 +13,7 @@ theorem parent {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X
     {F B} (step : Boundary X F B)
     (least : ∀ M, Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card)
     {H : Matrix X.V X.V ℝ} (inv : CommonInverse (realMatrix q (graph X.D (insert B F)) X.V) H)
-    (charge : ∀ a b : X.V, (a:ℕ)∈B → (b:ℕ)∈B → X.D a b=true → graph X.D F a b=false →
+    (charge : ∀ a b : X.V, (a:ℕ) ∈ B → (b:ℕ) ∈ B → X.D a b=true → graph X.D F a b=false →
       1 ≤ (q:ℝ)*H b a)
     (multi : 1 < (targets X.D X.V F B).card) :
     ∃ p : X.V → ℝ, (∀ i, 0 ≤ p i) ∧ (∑ i, p i) = 1 ∧
@@ -56,10 +56,10 @@ theorem parent {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X
 columns strictly below one under a single distribution. -/
 theorem separated {q : ℕ} (hq : 2 ≤ q) {D E : CH.Digraph} {V : Finset ℕ}
     {H : Matrix V V ℝ} (inv : CommonInverse (realMatrix q D V) H)
-    (sub : ∀ u∈V, ∀ v∈V, E u v=true → D u v=true)
+    (sub : ∀ u ∈ V, ∀ v ∈ V, E u v = true → D u v = true)
     (free : QFree E V q) (small : SmallerSmallRow q V.card)
-    (a b : V) (edge : D a b=true) (off : E a b=false) (strong : 1 < (q:ℝ)*H b a)
-    (i j : V) (different : i ≠ b) (blocked : (i:ℕ) ∉ ball E V j q) :
+    (a b : V) (edge : D a b = true) (off : E a b = false) (strong : 1 < (q : ℝ) * H b a)
+    (i j : V) (different : i ≠ b) (blocked : (i : ℕ) ∉ ball E V j q) :
     ∃ p : V → ℝ, (∀ k, 0 ≤ p k) ∧ (∑ k, p k) = 1 ∧ ∀ k, (p ᵥ* realMatrix q E V) k < 1 := by
   classical
   let : Nonempty V := ⟨a⟩
@@ -102,10 +102,10 @@ theorem punctured {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow 
     {F B} (step : Boundary X F B)
     (least : ∀ M, Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card)
     {H : Matrix X.V X.V ℝ} (inv : CommonInverse (realMatrix q (graph X.D (insert B F)) X.V) H)
-    (charge : ∀ a b : X.V, (a:ℕ)∈B → (b:ℕ)∈B → X.D a b=true → graph X.D F a b=false →
+    (charge : ∀ a b : X.V, (a:ℕ) ∈ B → (b:ℕ) ∈ B → X.D a b=true → graph X.D F a b=false →
       1 ≤ (q:ℝ)*H b a)
-    (a b i j : X.V) (ab : (a:ℕ)∈B) (bb : (b:ℕ)∈B) (ed : X.D a b=true) (off : graph X.D F a b=false)
-    (ib : (i:ℕ)∈B) (jb : (j:ℕ)∈B) (ij : X.D i j=true) (miss : graph X.D F i j=false)
+    (a b i j : X.V) (ab : (a:ℕ) ∈ B) (bb : (b:ℕ) ∈ B) (ed : X.D a b=true) (off : graph X.D F a b=false)
+    (ib : (i:ℕ) ∈ B) (jb : (j:ℕ) ∈ B) (ij : X.D i j=true) (miss : graph X.D F i j=false)
     (diff : (j:ℕ) ≠ b) (cross : i ≠ b) :
     ∃ p : X.V → ℝ, (∀ k, 0 ≤ p k) ∧ (∑ k, p k) = 1 ∧
       ∀ k, (p ᵥ* realMatrix q (eraseArc (graph X.D (insert B F)) a b) X.V) k < 1 := by

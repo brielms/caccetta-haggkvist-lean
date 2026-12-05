@@ -15,11 +15,11 @@ noncomputable def layers (q : ℕ) (D : CH.Digraph) (V : Finset ℕ)
 private theorem grows {q D V w T} (i : ℕ) :
     layers q D V w T i ⊆ layers q D V w T (i+1) := subset_union_left
 
-private theorem nested {q D V w T i j} (le : i≤j) :
+private theorem nested {q D V w T i j} (le : i ≤ j) :
     layers q D V w T i ⊆ layers q D V w T j := (monotone_nat_of_le_succ (grows (q:=q) (D:=D)
       (V:=V) (w:=w) (T:=T))) le
 
-theorem bounded {q D V w T} (ts : T⊆V) (k) : layers q D V w T k⊆V := by
+theorem bounded {q D V w T} (ts : T ⊆ V) (k) : layers q D V w T k ⊆ V := by
   induction k with
   | zero => exact ts
   | succ k ih => exact union_subset ih (filter_subset _ _)
@@ -27,13 +27,13 @@ theorem bounded {q D V w T} (ts : T⊆V) (k) : layers q D V w T k⊆V := by
 def Returns (E : CH.Digraph) (V T : Finset ℕ) (k v : ℕ) : Prop :=
   ∃ t ∈ T, ∃ l ≤ k, Walk E V v t l
 
-def Keeps {q : ℕ} (D E : CH.Digraph) (V : Finset ℕ) (w : ℕ→ℚ) : Prop :=
-  (∀i j,E i j=true → D i j=true) ∧ ∀i∈V,mass V w < WeightedSD.row q E V w i
+def Keeps {q : ℕ} (D E : CH.Digraph) (V : Finset ℕ) (w : ℕ → ℚ) : Prop :=
+  (∀i j,E i j=true → D i j=true) ∧ ∀i ∈ V,mass V w < WeightedSD.row q E V w i
 
 /-- Every subgraph keeping the original strict row scores above total mass
 has a return of length at most k from each member of the kth layer. -/
-theorem forced {q D E V w T} (keep : Keeps (q:=q) D E V w) (ts : T⊆V)
-    (nn : ∀i∈V,0≤w i) (k : ℕ) {v} (hit : v∈layers q D V w T k) : Returns E V T k v := by
+theorem forced {q D E V w T} (keep : Keeps (q := q) D E V w) (ts : T ⊆ V)
+    (nn : ∀ i ∈ V, 0 ≤ w i) (k : ℕ) {v} (hit : v ∈ layers q D V w T k) : Returns E V T k v := by
   classical
   induction k generalizing v with
   | zero => exact ⟨v,hit,0,by omega,.refl _⟩
@@ -43,7 +43,7 @@ theorem forced {q D E V w T} (keep : Keeps (q:=q) D E V w) (ts : T⊆V)
     · obtain ⟨t,tm,l,bound,path⟩ := ih old
       exact ⟨t,tm,l,by omega,path⟩
     obtain ⟨vv,low⟩ := mem_filter.mp admitRow
-    have someEdge : ∃j∈S,E v j=true := by
+    have someEdge : ∃j ∈ S,E v j=true := by
       by_contra none
       have zero : outW E S w v=0 := sum_eq_zero fun j jm => by
         simp [show E v j=false from Bool.eq_false_iff.mpr (fun e => none ⟨j,jm,e⟩)]
@@ -62,12 +62,12 @@ theorem forced {q D E V w T} (keep : Keeps (q:=q) D E V w) (ts : T⊆V)
 
 /-- One simultaneous deletion attains the forced layers for all starting
 vertices and all horizons up to k. All target rows are retained. -/
-theorem realize {q D V w T} (ts : T⊆V)
-    (strict : ∀i∈V,mass V w < WeightedSD.row q D V w i) (k : ℕ) :
+theorem realize {q D V w T} (ts : T ⊆ V)
+    (strict : ∀ i ∈ V, mass V w < WeightedSD.row q D V w i) (k : ℕ) :
     ∃ E, Keeps (q:=q) D E V w ∧
-      (∀i∈T,∀j,E i j=D i j) ∧
-      (∀i j,j∉layers q D V w T k → E i j=D i j) ∧
-      ∀ l≤k,∀v∈V,Returns E V T l v → v∈layers q D V w T l := by
+      (∀i ∈ T,∀j,E i j=D i j) ∧
+      (∀i j,j ∉ layers q D V w T k → E i j=D i j) ∧
+      ∀ l ≤ k,∀v ∈ V,Returns E V T l v → v ∈ layers q D V w T l := by
   classical
   induction k with
   | zero =>
@@ -81,12 +81,12 @@ theorem realize {q D V w T} (ts : T⊆V)
     obtain ⟨E,keep,targets,outside,detect⟩ := ih
     let S := layers q D V w T k
     let N := layers q D V w T (k+1)
-    let J : CH.Digraph := fun i j => if i∉N ∧ j∈S then false else E i j
+    let J : CH.Digraph := fun i j => if i ∉ N ∧ j ∈ S then false else E i j
     have sub {i j} (ed : J i j=true) : E i j=true := by
       unfold J at ed; split at ed <;> simp_all
-    have inside (i) (hi : i∈N) (j) : J i j=E i j := by simp [J,hi]
-    have score (i) (iv : i∈V) : mass V w < WeightedSD.row q J V w i := by
-      by_cases hi : i∈N
+    have inside (i) (hi : i ∈ N) (j) : J i j=E i j := by simp [J,hi]
+    have score (i) (iv : i ∈ V) : mass V w < WeightedSD.row q J V w i := by
+      by_cases hi : i ∈ N
       · simpa only [WeightedSD.row,outW,inside i hi] using keep.2 i iv
       · have off : outW J S w i=0 := sum_eq_zero fun j jm => by simp [J,hi,jm]
         have same : outW J (V \ S) w i=outW D (V \ S) w i := by
@@ -99,25 +99,25 @@ theorem realize {q D V w T} (ts : T⊆V)
     · intro i it j
       exact (inside i (nested (Nat.zero_le (k+1)) it) j).trans (targets i it j)
     · intro i j out
-      have old : j∉S := fun hj => out (grows k hj)
+      have old : j ∉ S := fun hj => out (grows k hj)
       simp [J,old,outside i j old]
     · rintro l bound v vv ⟨t,tm,d,dl,path⟩
-      by_cases earlier : l≤k
+      by_cases earlier : l ≤ k
       · exact detect l earlier v vv ⟨t,tm,d,dl,walk_sub (fun _ _ e => sub e) path⟩
       obtain rfl : l=k+1 := by omega
       by_contra absent
       cases path with
       | refl => exact absent (nested (Nat.zero_le (k+1)) tm)
       | @step _ j _ m jv ed tail =>
-        have jm : j∈S := detect k le_rfl j jv ⟨t,tm,m,by omega,walk_sub (fun _ _ e => sub e) tail⟩
-        have out : v∉N := absent
+        have jm : j ∈ S := detect k le_rfl j jv ⟨t,tm,m,by omega,walk_sub (fun _ _ e => sub e) tail⟩
+        have out : v ∉ N := absent
         simp [J,out,jm] at ed
 
 /-- The smaller-host hypothesis forces robust reach in at most q steps,
 with the adversary allowed to discard a different set of arcs in every row. -/
-theorem covers {q D V w T} (hq : 2≤q) (small : SmallerSmallRow q V.card) (free : QFree D V q)
-    (ts : T⊆V) (live : T.Nonempty) (pos : ∀i∈V,0<w i)
-    (strict : ∀i∈V,mass V w < WeightedSD.row q D V w i) : layers q D V w T q=V := by
+theorem covers {q D V w T} (hq : 2 ≤ q) (small : SmallerSmallRow q V.card) (free : QFree D V q)
+    (ts : T ⊆ V) (live : T.Nonempty) (pos : ∀ i ∈ V, 0 < w i)
+    (strict : ∀ i ∈ V, mass V w < WeightedSD.row q D V w i) : layers q D V w T q=V := by
   obtain ⟨E,keep,_,_,detect⟩ := realize ts strict q
   apply Subset.antisymm (bounded ts q)
   intro v vv
@@ -133,10 +133,10 @@ theorem covers {q D V w T} (hq : 2≤q) (small : SmallerSmallRow q V.card) (free
 /-- The fold onto a receiver charges only heads that return robustly.
 The charge includes both the entire transferred mass and the receiver's
 own strict surplus. The target may be an arbitrary nonempty bank. -/
-theorem bank_bound {q D V w T} (hq : 2≤q) (small : SmallerSmallRow q V.card) (free : QFree D V q)
-    (ts : T⊆V) (live : T.Nonempty) (nn : ∀i∈V,0≤w i)
-    (strict : ∀i∈V,mass V w < WeightedSD.row q D V w i) {a} (retained : a∈V \ T)
-    (no : ∀t∈T,¬D a t=true) :
+theorem bank_bound {q D V w T} (hq : 2 ≤ q) (small : SmallerSmallRow q V.card) (free : QFree D V q)
+    (ts : T ⊆ V) (live : T.Nonempty) (nn : ∀ i ∈ V, 0 ≤ w i)
+    (strict : ∀ i ∈ V, mass V w < WeightedSD.row q D V w i) {a} (retained : a ∈ V \ T)
+    (no : ∀ t ∈ T,¬D a t=true) :
     mass T w + (WeightedSD.row q D V w a - mass V w) ≤
       q * mass (outN D V a ∩ layers q D V w T (q-1)) w := by
   classical
@@ -149,19 +149,19 @@ theorem bank_bound {q D V w T} (hq : 2≤q) (small : SmallerSmallRow q V.card) (
     · exact keep.1 i j e
   have rowA : WeightedSD.row q J V w a = WeightedSD.row q D V w a := by
     simp [WeightedSD.row,outW,J]
-  have high (i) (iv : i∈V) : mass V w < WeightedSD.row q J V w i := by
+  have high (i) (iv : i ∈ V) : mass V w < WeightedSD.row q J V w i := by
     by_cases eq : i=a
     · exact eq ▸ (rowA ▸ strict a (mem_sdiff.mp retained).1)
     · simpa only [WeightedSD.row,outW,J,eq,ite_false] using keep.2 i iv
   have safe := qfree_sub sub free
-  have miss (t) (tm : t∈T) : ¬J a t=true := fun e => no t tm (sub a t e)
+  have miss (t) (tm : t ∈ T) : ¬J a t=true := fun e => no t tm (sub a t e)
   let B := foldBank q J V T a
   have cover : B ⊆ outN D V a ∩ layers q D V w T (q-1) := by
     intro h hh
     obtain ⟨head,t,tm,hit⟩ := mem_filter.mp hh
     obtain ⟨hv,ah⟩ := mem_outN.mp head
     obtain ⟨_,l,le,path⟩ := mem_ball.mp hit
-    have away : h≠a := fun eq => loopfree safe (by omega) (mem_sdiff.mp retained).1 (eq ▸ ah)
+    have away : h ≠ a := fun eq => loopfree safe (by omega) (mem_sdiff.mp retained).1 (eq ▸ ah)
     have cut : Walk J (V.erase a) h t l := by
       rcases path.lastVisit a with clear|⟨d,j,_,len,back,_⟩
       · exact clear
@@ -192,16 +192,16 @@ theorem bank_bound {q D V w T} (hq : 2≤q) (small : SmallerSmallRow q V.card) (
 
 /-- Cut the specified first arcs of a return and its remaining last arcs. -/
 def endCut (D : CH.Digraph) (h t : ℕ) (L R : Finset ℕ) : CH.Digraph := fun i j =>
-  if (i=h ∧ j∈L) ∨ (j=t ∧ i∈R) then false else D i j
+  if (i=h ∧ j ∈ L) ∨ (j=t ∧ i ∈ R) then false else D i j
 
 open Classical in
 noncomputable def lastParents (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) (h t : ℕ) (L : Finset ℕ) :=
-  (inN D V t).filter (fun y => ∃z∈outN D V h \ L,y∈ball D V z (q-3))
+  (inN D V t).filter (fun y => ∃z ∈ outN D V h \ L,y ∈ ball D V z (q-3))
 
-theorem cut_sub {D h t L R i j} (e : endCut D h t L R i j=true) : D i j=true := by
+theorem cut_sub {D h t L R i j} (e : endCut D h t L R i j = true) : D i j=true := by
   unfold endCut at e; split at e <;> simp_all
 
-theorem cut_blocks {q D V h t} (hq : 3≤q) (ne : h≠t) (ht : D h t=false) (L : Finset ℕ) :
+theorem cut_blocks {q D V h t} (hq : 3 ≤ q) (ne : h ≠ t) (ht : D h t = false) (L : Finset ℕ) :
     ¬Returns (endCut D h t L (lastParents q D V h t L)) V {t} (q-1) h := by
   classical
   let R := lastParents q D V h t L
@@ -211,14 +211,14 @@ theorem cut_blocks {q D V h t} (hq : 3≤q) (ne : h≠t) (ht : D h t=false) (L :
   cases p with
   | refl => exact ne rfl
   | @step _ z _ m zv hz tail =>
-    have clear : z∉L := fun hit => by simp [endCut,hit] at hz
+    have clear : z ∉ L := fun hit => by simp [endCut,hit] at hz
     have head := cut_sub hz
     cases m with
     | zero => cases tail; exact Bool.noConfusion (ht.symm.trans head)
     | succ k =>
       obtain ⟨y,body,tv,yt⟩ := tail.unsnoc
-      have yv : y∈V := body.end_mem_or.elim (fun eq => eq ▸ zv) id
-      have yes : y∈R := mem_filter.mpr ⟨mem_inN.mpr ⟨yv,cut_sub yt⟩,z,
+      have yv : y ∈ V := body.end_mem_or.elim (fun eq => eq ▸ zv) id
+      have yes : y ∈ R := mem_filter.mpr ⟨mem_inN.mpr ⟨yv,cut_sub yt⟩,z,
         mem_sdiff.mpr ⟨mem_outN.mpr ⟨zv,head⟩,clear⟩,
         mem_ball.mpr ⟨yv,k,by omega,walk_sub (fun _ _ e => cut_sub e) body⟩⟩
       change K y t=true at yt

@@ -107,8 +107,8 @@ theorem root_order (a : State) (cap : 6 ≤ a.q) {u} (hu : u ∈ a.V) :
 /-- A digon in the child costs four old edges at the triangle cutoff. Both
 intermediate vertices are actual labels and must be distinct. -/
 theorem digon_lift {D V x y} (safe : QFree D V 3) (xv : x ∈ V) (yv : y ∈ V)
-    (xy : shortcut D V x y=true) (yx : shortcut D V y x=true) :
-    D x y≠true ∧ D y x≠true ∧ ∃ i ∈ V, ∃ j ∈ V, i≠j ∧
+    (xy : shortcut D V x y = true) (yx : shortcut D V y x = true) :
+    D x y ≠ true ∧ D y x ≠ true ∧ ∃ i ∈ V, ∃ j ∈ V, i ≠ j ∧
       D x i=true ∧ D i y=true ∧ D y j=true ∧ D j x=true := by
   have no {r t} (hr : r ∈ V) (ht : t ∈ V) (rt : D r t=true) (tr : shortcut D V t r=true) : False := by
     rcases edge.mp tr with old | ⟨i,hi,ti,ir⟩
@@ -127,13 +127,13 @@ def Bad (a : State) : Prop :=
 def HeadRectangle (D : CH.Digraph) (V : Finset ℕ) (u : ℕ) : Prop :=
   let A := outN D V u
   ∃ x ∈ A, ∃ M ⊆ A, A.card < 2*M.card ∧ x ∈ M ∧
-    (∀ z ∈ M, D x z≠true) ∧ ∀ h ∈ outN D V x, ∀ z ∈ M, D h z≠true
+    (∀ z ∈ M, D x z ≠ true) ∧ ∀ h ∈ outN D V x, ∀ z ∈ M, D h z ≠ true
 
 /-- At a root of a triangle-free graph, an opposite pair on a real four-cycle
 or an old empty rectangle wider than half of the root's out-neighborhood. -/
 def RootAlternative (D : CH.Digraph) (V : Finset ℕ) (u : ℕ) : Prop :=
   let A := outN D V u
-  (∃ x ∈ A, ∃ y ∈ A, x≠y ∧ ∃ i ∈ V, ∃ j ∈ V, i≠j ∧
+  (∃ x ∈ A, ∃ y ∈ A, x ≠ y ∧ ∃ i ∈ V, ∃ j ∈ V, i ≠ j ∧
     D x i=true ∧ D i y=true ∧ D y j=true ∧ D j x=true) ∨ HeadRectangle D V u
 
 theorem root_alternative {D V u} (safe : QFree D V 3) (live : (outN D V u).Nonempty) :
@@ -184,13 +184,13 @@ theorem root_alternative {D V u} (safe : QFree D V 3) (live : (outN D V u).Nonem
 
 theorem rectangle_four {D V u} (safe : QFree D V 4) (live : (outN D V u).Nonempty) :
     HeadRectangle D V u := by
-  rcases root_alternative (safe.mono_bound (by decide : 3≤4)) live with cycle | rect
+  rcases root_alternative (safe.mono_bound (by decide : 3 ≤ 4)) live with cycle | rect
   · obtain ⟨x,hx,y,hy,_,i,hi,j,hj,_,xi,iy,yj,jx⟩ := cycle
     exact False.elim (safe x 4 (by decide) (by decide) (.step hi xi (.step (outN_subset hy) iy
       (.step hj yj (.step (outN_subset hx) jx (.refl x))))))
   · exact rect
 
-private theorem terminal_clear (a : State) (cap : a.q<3) : ¬ Bad a := by
+private theorem terminal_clear (a : State) (cap : a.q < 3) : ¬ Bad a := by
   rintro ⟨s,ord,deg⟩
   have live := card_pos.mpr a.live
   by_cases zero : a.q=0
@@ -214,13 +214,13 @@ def Underpaid (a : State) : Prop :=
     ∃ x ∈ outN a.D a.V u, (outN (shortcut a.D a.V) (outN a.D a.V u) x).card < j
 
 theorem last_bad (a : State) (bad : Bad a) :
-    ∃ b, Reach Step a b ∧ Bad b ∧ 3≤b.q ∧ Underpaid b := by
+    ∃ b, Reach Step a b ∧ Bad b ∧ 3 ≤ b.q ∧ Underpaid b := by
   classical
   by_cases next : ∃ b, Step a b ∧ Bad b
   · obtain ⟨b,edge,bb⟩ := next
     obtain ⟨c,path,bc,cap,stuck⟩ := last_bad b bb
     exact ⟨c,(Relation.ReflTransGen.single edge).trans path,bc,cap,stuck⟩
-  · have cap : 3≤a.q := by by_contra! small; exact terminal_clear a small bad
+  · have cap : 3 ≤ a.q := by by_contra! small; exact terminal_clear a small bad
     refine ⟨a,.refl,bad,cap,?_⟩
     intro u hu j ord
     obtain ⟨b,edge,labels⟩ := take_step a cap hu
@@ -234,7 +234,7 @@ decreasing_by exact edge.2.2.2
 
 def Frontier (D : CH.Digraph) (V : Finset ℕ) (q : ℕ) : Prop :=
   (∃ u ∈ V, ∃ v ∈ V, Disjoint (insert u (outN D V u)) (insert v (outN D V v))) ∨
-    ∃ a b : State, a.D=D ∧ a.V=V ∧ a.q=q ∧ Reach Step a b ∧ Bad b ∧ 3≤b.q ∧ Underpaid b
+    ∃ a b : State, a.D=D ∧ a.V=V ∧ a.q=q ∧ Reach Step a b ∧ Bad b ∧ 3 ≤ b.q ∧ Underpaid b
 
 private theorem disjoint_rows {D V} (meet : ¬ Intersects D V) :
     ∃ u ∈ V, ∃ v ∈ V, Disjoint (insert u (outN D V u)) (insert v (outN D V v)) := by
@@ -252,8 +252,8 @@ private theorem disjoint_rows {D V} (meet : ¬ Intersects D V) :
 
 /-- At these cutoffs, every exact-degree thinning has a separated pair.
 The original graph may have extra arcs. -/
-theorem separated_exact {D V q s} (safe : QFree D V q) (live : V.Nonempty) (pos : 0<s)
-    (degree : OutEq s D V) (cap : 6≤q) (small : s<10 ∨ s<4*(q/2-1)+1) :
+theorem separated_exact {D V q s} (safe : QFree D V q) (live : V.Nonempty) (pos : 0 < s)
+    (degree : OutEq s D V) (cap : 6 ≤ q) (small : s < 10 ∨ s < 4 * (q / 2 - 1) + 1) :
     ∃ u ∈ V, ∃ v ∈ V, Disjoint (insert u (outN D V u)) (insert v (outN D V v)) := by
   apply disjoint_rows
   intro pairs
@@ -264,8 +264,8 @@ theorem separated_exact {D V q s} (safe : QFree D V q) (live : V.Nonempty) (pos 
   rw [degree u hu] at ten many
   omega
 
-theorem separated_thinning {D V q s} (safe : QFree D V q) (live : V.Nonempty) (pos : 0<s)
-    (degree : ∀ x ∈ V, s ≤ (outN D V x).card) (cap : 6≤q) (small : s<10 ∨ s<4*(q/2-1)+1) :
+theorem separated_thinning {D V q s} (safe : QFree D V q) (live : V.Nonempty) (pos : 0 < s)
+    (degree : ∀ x ∈ V, s ≤ (outN D V x).card) (cap : 6 ≤ q) (small : s < 10 ∨ s < 4 * (q / 2 - 1) + 1) :
     ∃ F, (∀ x y, F x y=true → D x y=true) ∧ OutEq s F V ∧ QFree F V q ∧
       ∃ u ∈ V, ∃ v ∈ V, Disjoint (insert u (outN F V u)) (insert v (outN F V v)) := by
   obtain ⟨F,sub,rows⟩ := exists_outEq degree
@@ -274,8 +274,8 @@ theorem separated_thinning {D V q s} (safe : QFree D V q) (live : V.Nonempty) (p
 
 /-- A live literal candidate at any cutoff either has disjoint closed rows or
 reaches a smaller-order obstruction to paying for this recursive shortcut rule. -/
-theorem from_candidate {D V q s} (safe : QFree D V q) (live : V.Nonempty) (pos : 0<s)
-    (bound : V.card ≤ q*s) (degree : ∀ x ∈ V, s ≤ (outN D V x).card) : Frontier D V q := by
+theorem from_candidate {D V q s} (safe : QFree D V q) (live : V.Nonempty) (pos : 0 < s)
+    (bound : V.card ≤ q * s) (degree : ∀ x ∈ V, s ≤ (outN D V x).card) : Frontier D V q := by
   classical
   by_cases meet : Intersects D V
   · right

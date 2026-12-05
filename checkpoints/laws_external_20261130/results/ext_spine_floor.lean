@@ -8,9 +8,9 @@ This includes a first shell of width r followed entirely by shells wider
 than q. The individual widths within the earlier prefix are unrestricted. -/
 theorem wide_high_prefix_floor {D : CH.Digraph} {V : Finset ℕ} {u r q k p j : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (rq : r ≤ q) (k1 : 1 ≤ k) (deep : k+2 ≤ q-q/2)
-    (core : (puncture D V u k).card=k*r+p) (paid : k ≤ p+1)
-    (top : (bfs D V u (k+1)).card=r+j) (j1 : 1 ≤ j) :
+    (rq : r ≤ q) (k1 : 1 ≤ k) (deep : k + 2 ≤ q - q / 2)
+    (core : (puncture D V u k).card = k * r+p) (paid : k ≤ p + 1)
+    (top : (bfs D V u (k + 1)).card = r + j) (j1 : 1 ≤ j) :
     r ≤ (bfs D V u (k+2)).card+(p+j) := by
   by_contra! short
   have scaled := Nat.mul_le_mul_left k rq

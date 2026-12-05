@@ -13,7 +13,7 @@ private theorem keep_suffix {D V U q p} {C : ℕ → Finset ℕ}
     (free : QFree D V q) (uv : U ⊆ V) (pv : p ∈ V)
     (support : ∀ a, D p a ≠ true → C a = ∅)
     {a u k} (path : Walk D U a u k) (au : a ∈ U) (up : D u p = true)
-    (short : k+2 ≤ q) : Walk (cut D C) U a u k := by
+    (short : k + 2 ≤ q) : Walk (cut D C) U a u k := by
   induction path with
   | refl => exact .refl _
   | @step a b u k bu ab tail ih =>
@@ -23,7 +23,7 @@ private theorem keep_suffix {D V U q p} {C : ℕ → Finset ℕ}
         (.step (uv au) pa (((Walk.step (D:=D) bu ab tail).mono uv).snoc pv up))
     exact .step bu (by simp [cut,ab,support a off]) (ih bu up (by omega))
 
-private theorem first_step {K U a u k} (path : Walk K U a u (k+1)) :
+private theorem first_step {K U a u k} (path : Walk K U a u (k + 1)) :
     ∃ b ∈ U, K a b = true ∧ Walk K U b u k := by
   cases path with
   | step bu edge rest => exact ⟨_,bu,edge,rest⟩
@@ -96,7 +96,7 @@ private theorem keep_middle {D V U q p u} {C : ℕ → Finset ℕ}
     (free : QFree D V q) (uv : U ⊆ V) (pv : p ∈ V) (us : u ∈ V) (up : D u p = true)
     (support : ∀ a b, b ∈ C a → D p a = true ∨ D b p = true)
     {a y k i} (middle : Walk D U a y k) (au : a ∈ U) (prefixWalk : Walk D V p a i)
-    (yu : D y u = true) (remaining : k+3 ≤ q) (used : i+k+1 ≤ q) :
+    (yu : D y u = true) (remaining : k + 3 ≤ q) (used : i + k + 1 ≤ q) :
     Walk (cut D C) U a y k := by
   induction middle generalizing i with
   | refl => exact .refl _
@@ -160,7 +160,7 @@ theorem paid_end_cover {D V B q t p} {C : ℕ → Finset ℕ} {F : Finset Arc}
       t ≤ (outN D (V \ B) u).card + (newHeads F u).card)
     (support : ∀ a b, b ∈ C a → D p a = true ∨ D b p = true)
     (hits : ∀ j ∈ F, ∀ b ∈ V \ B, ∀ y ∈ V \ B, D j.2 b = true →
-      Walk D (V \ B) b y (q-3) → D y j.1 = true → b ∈ C j.2 ∨ j.1 ∈ C y) : False :=
+      Walk D (V \ B) b y (q - 3) → D y j.1 = true → b ∈ C j.2 ∨ j.1 ∈ C y) : False :=
   bank_exit none bank (fun j hj => (heads j hj).1) fresh (pays_of_spare budget cover)
     ((safe_iff_covers_ends free hq sdiff_subset pv heads tails support).mpr hits)
 
@@ -223,7 +223,7 @@ theorem pressure {D U q t p} (debt : OwnReturnDebt D U q t p) (hq : 2 ≤ q)
   have kept := of_decide_eq_true (Bool.and_eq_true_iff.mp edge).2
   exact kept (by simpa [C,pz,fits] using charged)
 
-@[aesop safe forward (immediate := [debt,hq]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [debt, hq]) (rule_sets := [CHGraphFamilies])]
 theorem native_pressure {D U q t p} (debt : OwnReturnDebt D U q t p) (hq : 2 ≤ q) :
     ∃ u ∈ U, (outN D U u).card < t ∧
       ((outN D U p \ outN D U u) \ crowded D D U q t p u).card + (outN D U u).card < t := by
@@ -250,9 +250,9 @@ theorem unit_pressure {D U q t p} (debt : OwnReturnDebt D U q t p) (hq : 2 ≤ q
 /-- On the smallest surviving order band, the actual labelled source supplies
 both premises of the unit-deficit result, also after a chosen affordable pre-cut. -/
 theorem floor_pressure {q r} {X : ShenMinimumOrder.Source q r} {m : Cell}
-    (hq : 2 ≤ q) (none : NoHost q (r-1)) (cell : Marked X m)
-    (band : X.V.card = q*(r-1)+2) (L : ℕ → Finset ℕ)
-    (budget : ∀ a ∈ X.V \ m.bank, (L a).card ≤ spare X.D (X.V \ m.bank) (r-1) a)
+    (hq : 2 ≤ q) (none : NoHost q (r - 1)) (cell : Marked X m)
+    (band : X.V.card = q * (r - 1) + 2) (L : ℕ → Finset ℕ)
+    (budget : ∀ a ∈ X.V \ m.bank, (L a).card ≤ spare X.D (X.V \ m.bank) (r - 1) a)
     (untouched : ∀ a, X.D m.parent a = true → L a = ∅) :
     let U := X.V \ m.bank
     ∃ u ∈ U, (outN X.D U u).card + 1 = r-1 ∧ (outN X.D U m.parent \ outN X.D U u).Nonempty ∧
@@ -301,8 +301,8 @@ theorem both_ends {D V U q t p u z} (free : QFree D V q) (hq : 3 ≤ q)
   exact (of_decide_eq_true (Bool.and_eq_true_iff.mp last).2) (by simp [trimLast,off,fits,hit])
 
 theorem floor_two_ends {q r} {X : ShenMinimumOrder.Source q r} {m : Cell}
-    (hq : 3 ≤ q) (none : NoHost q (r-1)) (cell : Marked X m)
-    (band : X.V.card = q*(r-1)+2) :
+    (hq : 3 ≤ q) (none : NoHost q (r - 1)) (cell : Marked X m)
+    (band : X.V.card = q * (r - 1) + 2) :
     let U := X.V \ m.bank
     ∃ u ∈ U, (outN X.D U u).card + 1 = r-1 ∧ (outN X.D U m.parent \ outN X.D U u).Nonempty ∧
       ∀ z ∈ outN X.D U m.parent \ outN X.D U u, BothEnds X.D U q (r-1) m.parent u z := by

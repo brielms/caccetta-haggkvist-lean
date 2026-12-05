@@ -107,7 +107,7 @@ theorem parent_cover_card {D : CH.Digraph} {V T : Finset ℕ} {q : ℕ}
 
 /-- In a q+1 parent-covered bank, every internal row has at most one head. -/
 theorem parent_bank_internal_cap {D : CH.Digraph} {V T : Finset ℕ} {q z : ℕ}
-    (hq : 1 ≤ q) (hf : QFree D V q) (hTV : T ⊆ V) (hT : T.card = q+1)
+    (hq : 1 ≤ q) (hf : QFree D V q) (hTV : T ⊆ V) (hT : T.card = q + 1)
     (hcover : ∀ v ∈ V, ∃ a ∈ T, D a v = true) (hz : z ∈ T) :
     (outN D T z).card ≤ 1 := by
   let R := ball (fun x y => D y x) T z (q-1)
@@ -129,7 +129,7 @@ theorem parent_bank_internal_cap {D : CH.Digraph} {V T : Finset ℕ} {q z : ℕ}
 
 /-- One actual parent a→z excludes a whole reverse ball from z's return heads. -/
 theorem parent_bank_return_cap {D : CH.Digraph} {V T : Finset ℕ} {q z : ℕ}
-    (hq : 2 ≤ q) (hf : QFree D V q) (hTV : T ⊆ V) (hT : T.card = q+1)
+    (hq : 2 ≤ q) (hf : QFree D V q) (hTV : T ⊆ V) (hT : T.card = q + 1)
     (hcover : ∀ v ∈ V, ∃ a ∈ T, D a v = true) (hz : z ∈ V) :
     (outN D T z).card ≤ 2 := by
   obtain ⟨a,ha,haz⟩ := hcover z hz
@@ -153,10 +153,10 @@ theorem parent_bank_return_cap {D : CH.Digraph} {V T : Finset ℕ} {q z : ℕ}
 /-- An actual exterior carrier. No IH or order bound is used in its construction. -/
 theorem covered_bank_exterior_carrier {D : CH.Digraph} {V T : Finset ℕ} {q s : ℕ}
     (hq : 2 ≤ q) (hs : 2 ≤ s) (hf : QFree D V q)
-    (hTV : T ⊆ V) (hT : T.card = q+1)
+    (hTV : T ⊆ V) (hT : T.card = q + 1)
     (hcover : ∀ v ∈ V, ∃ a ∈ T, D a v = true)
     (hm : ∀ v ∈ V, s ≤ (outN D V v).card)
-    (hhigh : ∀ v ∈ V \ T, s+1 ≤ (outN D V v).card) :
+    (hhigh : ∀ v ∈ V \ T, s + 1 ≤ (outN D V v).card) :
     (V \ T).Nonempty ∧ ∀ v ∈ V \ T, s-1 ≤ (outN D (V \ T) v).card := by
   have split (v : ℕ) : (outN D V v).card =
       (outN D T v).card + (outN D (V \ T) v).card := by
@@ -181,7 +181,7 @@ theorem tight_rows_eq_order_lower {D : CH.Digraph} {V : Finset ℕ} {q s : ℕ}
     (hq : 2 ≤ q) (hs : 2 ≤ s) (hf : QFree D V q)
     (hm : ∀ v ∈ V, s ≤ (outN D V v).card)
     (hminimal : VertexMinimal D V s) (ih : PredDegreeOrder q s)
-    (he : (tightRows D V s).card = q+1) :
+    (he : (tightRows D V s).card = q + 1) :
     q*s+2 ≤ V.card := by
   let T := tightRows D V s
   have hTV : T ⊆ V := tightRows_subset
@@ -206,7 +206,7 @@ theorem tight_rows_eq_order_lower {D : CH.Digraph} {V : Finset ℕ} {q s : ℕ}
 theorem tight_rows_ne_cutoff_succ {D : CH.Digraph} {V : Finset ℕ} {q s : ℕ}
     (hq : 2 ≤ q) (hs : 2 ≤ s) (hf : QFree D V q)
     (hm : ∀ v ∈ V, s ≤ (outN D V v).card)
-    (hminimal : VertexMinimal D V s) (hn : V.card ≤ q*s+1)
+    (hminimal : VertexMinimal D V s) (hn : V.card ≤ q * s + 1)
     (ih : PredDegreeOrder q s) :
     (tightRows D V s).card ≠ q+1 := by
   intro he
@@ -217,7 +217,7 @@ theorem tight_rows_ne_cutoff_succ {D : CH.Digraph} {V : Finset ℕ} {q s : ℕ}
 theorem tight_rows_card_ge {D : CH.Digraph} {V : Finset ℕ} {q s : ℕ}
     (hq : 2 ≤ q) (hs : 2 ≤ s) (hf : QFree D V q) (hne : V.Nonempty)
     (hm : ∀ v ∈ V, s ≤ (outN D V v).card)
-    (hminimal : VertexMinimal D V s) (hn : V.card ≤ q*s)
+    (hminimal : VertexMinimal D V s) (hn : V.card ≤ q * s)
     (ih : PredDegreeOrder q s) :
     q+2 ≤ (tightRows D V s).card := by
   have lo := parent_cover_card (by omega) hf hne tightRows_subset

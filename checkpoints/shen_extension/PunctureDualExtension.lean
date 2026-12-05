@@ -6,23 +6,23 @@ open Finset WeightedSD
 
 /-- Capacities after eliminating one row weight. Columns of non-heads can
 exceed their retained budget if every head has room to cover the excess. -/
-def PairBudget (q : ℕ) (D : CH.Digraph) (W : Finset ℕ) (h : ℕ) (y : ℕ→ℚ) : Prop :=
+def PairBudget (q : ℕ) (D : CH.Digraph) (W : Finset ℕ) (h : ℕ) (y : ℕ → ℚ) : Prop :=
   q*inW D W y h ≤ mass W y ∧
-  (∀a∈W,D h a=true → col q D W y a ≤ mass W y) ∧
-  ∀a∈W,D h a=true → ∀b∈W,D h b=false →
+  (∀a ∈ W,D h a=true → col q D W y a ≤ mass W y) ∧
+  ∀a ∈ W,D h a=true → ∀b ∈ W,D h b=false →
     col q D W y a + (q-1:ℚ)*col q D W y b ≤ q*mass W y
 
-private theorem interval {q D W h y} (hq : 2≤q) :
+private theorem interval {q D W h y} (hq : 2 ≤ q) :
     PairBudget q D W h y ↔
-    q*inW D W y h≤mass W y ∧ ∃t:ℚ, 0≤t ∧
-      ∀z∈W, col q D W y z+(if D h z=true then (q:ℚ)*t else 0)≤mass W y+t := by
+    q*inW D W y h ≤ mass W y ∧ ∃t:ℚ, 0 ≤ t ∧
+      ∀z ∈ W, col q D W y z+(if D h z=true then (q:ℚ)*t else 0) ≤ mass W y+t := by
   classical
-  have qp : (0:ℚ)≤q-1 := sub_nonneg.mpr (by exact_mod_cast (show 1≤q by omega))
+  have qp : (0:ℚ) ≤ q-1 := sub_nonneg.mpr (by exact_mod_cast (show 1 ≤ q by omega))
   constructor
   · rintro ⟨parents,heads,pairs⟩
     let debts := insert 0 ((W.filter (fun z => D h z=false)).image (fun z => col q D W y z-mass W y))
     let t := debts.max' ⟨0,mem_insert_self _ _⟩
-    have top (x) (hx : x∈debts) : x≤t := le_max' _ _ hx
+    have top (x) (hx : x ∈ debts) : x ≤ t := le_max' _ _ hx
     refine ⟨parents,t,top 0 (mem_insert_self _ _),?_⟩
     intro z zw
     cases e : D h z with
@@ -30,7 +30,7 @@ private theorem interval {q D W h y} (hq : 2≤q) :
       have b := top _ (mem_insert_of_mem (mem_image_of_mem _ (mem_filter.mpr ⟨zw,e⟩)))
       simp; linarith
     | true =>
-      have hit : t∈debts := max'_mem _ _
+      have hit : t ∈ debts := max'_mem _ _
       rcases mem_insert.mp hit with zero | ex
       · have head := heads z zw e
         simp [zero,head]
@@ -55,21 +55,21 @@ private theorem interval {q D W h y} (hq : 2≤q) :
 
 /-- The pair conditions are necessary and sufficient for extending these
 specific retained multipliers by a nonnegative multiplier at h. -/
-theorem iff_extend {q D W h y} (hq : 2≤q) (away : h∉W) (loop : D h h=false) :
-    PairBudget q D W h y ↔ ∃t:ℚ, 0≤t ∧
+theorem iff_extend {q D W h y} (hq : 2 ≤ q) (away : h ∉ W) (loop : D h h = false) :
+    PairBudget q D W h y ↔ ∃t:ℚ, 0 ≤ t ∧
       let p := fun x => if x=h then t else y x
-      ∀z∈insert h W,col q D (insert h W) p z≤mass (insert h W) p := by
+      ∀z ∈ insert h W,col q D (insert h W) p z ≤ mass (insert h W) p := by
   classical
   rw [interval hq]
   have eqs (t : ℚ) :
       let p := fun x => if x=h then t else y x
       mass (insert h W) p=t+mass W y ∧
       col q D (insert h W) p h=t+q*inW D W y h ∧
-      ∀z∈W, col q D (insert h W) p z=col q D W y z+(if D h z=true then (q:ℚ)*t else 0) := by
+      ∀z ∈ W, col q D (insert h W) p z=col q D W y z+(if D h z=true then (q:ℚ)*t else 0) := by
     intro p
-    have eq (x) (xw : x∈W) : p x=y x := by simp [p,show x≠h from fun e => away (e ▸ xw)]
+    have eq (x) (xw : x ∈ W) : p x=y x := by simp [p,show x ≠ h from fun e => away (e ▸ xw)]
     have ys := sum_congr (s₁:=W) rfl eq
-    have ins (z) : (∑x∈W,if D x z=true then p x else 0)=inW D W y z :=
+    have ins (z) : (∑x ∈ W,if D x z=true then p x else 0)=inW D W y z :=
       sum_congr rfl (fun x xw => by rw [eq x xw])
     have ph : p h=t := by simp [p]
     refine ⟨by simp only [mass,sum_insert away,ph,ys],?_,?_⟩
@@ -98,20 +98,20 @@ theorem iff_extend {q D W h y} (hq : 2≤q) (away : h∉W) (loop : D h h=false) 
 
 /-- A nonzero admissible retained assignment contradicts strict rows on
 the original graph, including the nonparents of the removed vertex. -/
-theorem excludes {q D W h y} (hq : 2≤q) (away : h∉W) (loop : D h h=false)
-    (yn : ∀x∈W,0≤y x) (pos : ∃x∈W,0<y x) (pay : PairBudget q D W h y)
-    (w : ℕ→ℚ) (wn : ∀x∈insert h W,0≤w x) :
-    ¬(∀x∈insert h W,mass (insert h W) w<WeightedSD.row q D (insert h W) w x) := by
+theorem excludes {q D W h y} (hq : 2 ≤ q) (away : h ∉ W) (loop : D h h = false)
+    (yn : ∀ x ∈ W, 0 ≤ y x) (pos : ∃ x ∈ W, 0 < y x) (pay : PairBudget q D W h y)
+    (w : ℕ → ℚ) (wn : ∀ x ∈ insert h W, 0 ≤ w x) :
+    ¬(∀x ∈ insert h W,mass (insert h W) w<WeightedSD.row q D (insert h W) w x) := by
   classical
   obtain ⟨t,tn,fair⟩ := (iff_extend hq away loop).mp pay
   let V := insert h W
   let p := fun x => if x=h then t else y x
-  have pn (x) (xv : x∈V) : 0≤p x := by
+  have pn (x) (xv : x ∈ V) : 0 ≤ p x := by
     rcases mem_insert.mp xv with rfl | xw
     · simpa [p] using tn
-    · simpa [p,show x≠h from fun e => away (e ▸ xw)] using yn x xw
+    · simpa [p,show x ≠ h from fun e => away (e ▸ xw)] using yn x xw
   obtain ⟨a,aw,ap⟩ := pos
-  have pa : 0<p a := by simpa [p,show a≠h from fun e => away (e ▸ aw)] using ap
+  have pa : 0<p a := by simpa [p,show a ≠ h from fun e => away (e ▸ aw)] using ap
   intro high
   have lo := sum_lt_sum (s:=V) (f:=fun i => p i*mass V w) (g:=fun i => p i*WeightedSD.row q D V w i)
     (fun x xv => mul_le_mul_of_nonneg_left (high x xv).le (pn x xv))

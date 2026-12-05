@@ -21,8 +21,8 @@ elab "read_derived_fact" : tactic => withMainContext do
 /-- Two labels and two successive family edits. Registering each rule once
 must price both arcs at all three states, independent of local proof names. -/
 theorem two_edits {q n} (X : Model q n) {F : Closure.MarkedCyclePeeling.Family}
-    {A B : Finset ℕ} {x y u v : ℕ} (start : F⊆family X)
-    (left : graph X.D F x y=true) (right : graph X.D F u v=true)
+    {A B : Finset ℕ} {x y u v : ℕ} (start : F ⊆ family X)
+    (left : graph X.D F x y = true) (right : graph X.D F u v = true)
     (first : Boundary X F A) (next : Boundary X (insert A F) B) :
     ColumnBudget X F x y ∧ ColumnBudget X F u v ∧
     ColumnBudget X (insert A F) x y ∧ ColumnBudget X (insert A F) u v ∧
@@ -41,7 +41,7 @@ theorem child_loop {p c d : CHRuleCatalog.Input} (start : CHRuleCatalog.Bad p)
 /-- A degree-eight discovery discharges a degree-nine descendant. Both
 the bounded-order theorem and its transport are retrieved from the catalog. -/
 theorem degree_nine_child {p : CHRuleCatalog.Input} {D : CH.Digraph}
-    (start : CHRuleCatalog.Bad p) (down : CHRuleCatalog.Child p ⟨33,9,D⟩) : False := by
+    (start : CHRuleCatalog.Bad p) (down : CHRuleCatalog.Child p ⟨33, 9, D⟩) : False := by
   saturate_ch_families
   close_ch_family
 

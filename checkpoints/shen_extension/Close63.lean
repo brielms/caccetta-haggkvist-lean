@@ -349,17 +349,17 @@ theorem bill63 {K : ℕ × Finset ℕ} (hK : K ∈ (R63 D V).image (key63 D V)) 
     · have hb := class_bill63 free 4 6 (by norm_num) (by norm_num) CV lay cb
         (fun v hv => by obtain ⟨-, e4, e3, e5⟩ := mem v hv; omega)
         (tri (fun m hm => by interval_cases m <;> omega))
-      rw [if_neg (by omega), if_pos w]
+      rw [ite_eq_right (by omega), ite_eq_left w]
       omega
     · have hb := class_bill63 free 3 4 (by norm_num) (by norm_num) CV lay cb
         (fun v hv => by obtain ⟨-, e4, e3, e5⟩ := mem v hv; omega)
         (tri (fun m hm => by interval_cases m <;> omega))
-      rw [if_neg (by omega), if_neg (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega)]
       omega
     · have hb := class_bill63 free 2 2 (by norm_num) (by norm_num) CV lay cb
         (fun v hv => by obtain ⟨-, e4, e3, e5⟩ := mem v hv; omega)
         (tri (fun m hm => by interval_cases m <;> omega))
-      rw [if_pos w, if_neg (by omega)]
+      rw [ite_eq_left w, ite_eq_right (by omega)]
       omega
   · -- H
     obtain ⟨-, -, -, -, -, cc⟩ := class1 free reg hK h
@@ -559,7 +559,7 @@ theorem cap63 {x : ℕ} (hx : x ∈ V) :
       have xr := (t0 K hK).1
       refine Or.inr ⟨?_, ?_⟩
       · unfold rslack63
-        rw [if_neg (fun h => h.2 ⟨rep63 D V K, rR, r26, w8, xr⟩)]
+        rw [ite_eq_right (fun h => h.2 ⟨rep63 D V K, rR, r26, w8, xr⟩)]
       · by_contra hne
         obtain ⟨K', hK'⟩ := card_pos.mp (by omega : 0 < F3.card)
         obtain ⟨KC', -, h3'⟩ := e3 K' hK'
@@ -578,7 +578,7 @@ theorem cap63 {x : ℕ} (hx : x ∈ V) :
     · push Not at hT
       refine Or.inl ?_
       have := sum_le_card_nsmul F0 (rate63 D V) 30 (fun K hK => by
-        rw [rate_0 (e0 K hK).2.2, if_neg (hT K hK)])
+        rw [rate_0 (e0 K hK).2.2, ite_eq_right (hT K hK)])
       rw [smul_eq_mul, mul_comm] at this
       exact this
   -- H-classes: the supplier score
@@ -690,7 +690,7 @@ theorem fat63 (n : V.card = 63) :
     have t8 : T8 D V x := by
       by_contra nt
       unfold rslack63 at r0
-      rw [if_pos ⟨⟨K, A, b, hK, hA, hx⟩, nt⟩] at r0
+      rw [ite_eq_left ⟨⟨K, A, b, hK, hA, hx⟩, nt⟩] at r0
       exact absurd r0 one_ne_zero
     obtain ⟨u, uR, u26, w8, xu⟩ := t8
     have uV := R_V uR

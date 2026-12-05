@@ -83,7 +83,7 @@ theorem unique_pair_order {V : Finset ℕ} (K : ℕ → Finset ℕ)
 shared-head sets, so both rows are locked for the same deletion. -/
 theorem exists_two_locked {D : CH.Digraph} {V : Finset ℕ} {s : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s)
-    (room : V.card = 3*(s-1)+2) (none : BypassRepair.NoHost 3 (s-1)) :
+    (room : V.card = 3 * (s - 1) + 2) (none : BypassRepair.NoHost 3 (s - 1)) :
     ∃ p ∈ V, ∃ h ∈ V, p ≠ h ∧
       2 ≤ (lockedRows D V (inN D V p ∩ inN D V h)).card := by
   classical
@@ -119,8 +119,8 @@ theorem exists_two_locked {D : CH.Digraph} {V : Finset ℕ} {s : ℕ}
 /-- The two locked rows can be kept on one actual marked deletion. The
 fresh marked target is chosen from the successors of the first deleted label. -/
 theorem exists_marked_locked_pair {s : ℕ} (X : ShenMinimumOrder.Source 3 s)
-    (reg : OutEq s X.D X.V) (hs : 2 ≤ s) (room : X.V.card = 3*(s-1)+2)
-    (none : BypassRepair.NoHost 3 (s-1)) :
+    (reg : OutEq s X.D X.V) (hs : 2 ≤ s) (room : X.V.card = 3 * (s - 1) + 2)
+    (none : BypassRepair.NoHost 3 (s - 1)) :
     ∃ m : BypassBankReplay.Cell, BypassBankReplay.Marked X m ∧ BypassBankReplay.JointShort X m ∧
       ∃ h ∈ X.V, m.parent ≠ h ∧ m.bank = {m.parent,h} ∧
         let L := lockedRows X.D X.V (inN X.D X.V m.parent ∩ inN X.D X.V h)

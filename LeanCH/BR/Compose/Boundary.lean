@@ -110,7 +110,7 @@ theorem ch_of_boundaryRegular {q s n : Nat} (hs : 0 < s) (br : BoundaryRegular q
       refine ⟨restNe, nodup, allLt, edges_transfer first rest firstLt restLt edges, ?_⟩
       have c2 : pad G n s (rest.getLastD first) first = true := closing
       unfold pad at c2
-      rw [if_pos lastLt, if_pos firstLt] at c2
+      rw [ite_eq_left lastLt, ite_eq_left firstLt] at c2
       exact c2
   -- the new label n has in-degree 0, contradicting regularity
   have hreg := br (pad G n s) ploop pdeg pshort n hnN

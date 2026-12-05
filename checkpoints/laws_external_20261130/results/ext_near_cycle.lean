@@ -6,7 +6,7 @@ open Finset BRq2 BRq3 ExtLawSF2Diag
 /-- In a positive-outdegree q-free graph on at most q+2 vertices every
 vertex reaches an internal outdegree-one vertex in at most three steps. -/
 theorem reach_one {D : CH.Digraph} {C : Finset ℕ} {q : ℕ}
-    (free : QFree D C q) (q4 : 4 ≤ q) (size : C.card ≤ q+2)
+    (free : QFree D C q) (q4 : 4 ≤ q) (size : C.card ≤ q + 2)
     (pos : ∀ v ∈ C, 1 ≤ (outN D C v).card) {v : ℕ} (vc : v ∈ C) :
     ∃ z ∈ C, (outN D C z).card=1 ∧ ∃ n ≤ 3, Walk D C v z n := by
   classical
@@ -41,7 +41,7 @@ theorem reach_one {D : CH.Digraph} {C : Finset ℕ} {q : ℕ}
   have fh (i : ℕ) : F i ∈ H := by
     refine mem_image.mpr ⟨i%g,mem_range.mpr (Nat.mod_lt _ (by omega)),?_⟩
     simpa using shift i 0
-  have window {i n z} (zh : z∈H) (road : Walk D C (F i) z n) (n1 : 1≤n) :
+  have window {i n z} (zh : z ∈ H) (road : Walk D C (F i) z n) (n1 : 1 ≤ n) :
       ∃ d, 1 ≤ d ∧ d ≤ n ∧ F (i+d)=z := by
     obtain ⟨j,hj,rep⟩ := mem_image.mp zh
     have same : F (i%g)=F i := by simpa using shift i 0
@@ -56,7 +56,7 @@ theorem reach_one {D : CH.Digraph} {C : Finset ℕ} {q : ℕ}
       exact mem_singleton.mpr (id ▸ eq.symm)
     have upper := (card_le_card sub).trans (card_singleton _).le
     exact Nat.le_antisymm upper (pos _ (hc (fh _)))
-  have finish (y) (yh : y∈H) : ∃ z ∈ C, (outN D C z).card=1 ∧ ∃ n ≤ 2, Walk D C y z n := by
+  have finish (y) (yh : y ∈ H) : ∃ z ∈ C, (outN D C z).card=1 ∧ ∃ n ≤ 2, Walk D C y z n := by
     obtain ⟨i,_,rfl⟩ := mem_image.mp yh
     by_cases good : outN D C (F i) ⊆ H
     · exact ⟨F i,hc (fh i),single i good,0,by decide,.refl _⟩
@@ -68,7 +68,7 @@ theorem reach_one {D : CH.Digraph} {C : Finset ℕ} {q : ℕ}
       rw [card_sdiff_of_subset hc,card_singleton,hcard]
       omega
     obtain ⟨x,hx⟩ := card_pos.mp (pos t tc)
-    have xh : x∈H := by
+    have xh : x ∈ H := by
       by_contra no
       have mem : x ∈ C \ H := mem_sdiff.mpr ⟨(mem_outN.mp hx).1,no⟩
       rw [rest,mem_singleton] at mem
@@ -77,7 +77,7 @@ theorem reach_one {D : CH.Digraph} {C : Finset ℕ} {q : ℕ}
     have good2 : outN D C (F (i+2)) ⊆ H := by
       intro z hz
       by_contra no
-      have mem : z∈C \ H := mem_sdiff.mpr ⟨(mem_outN.mp hz).1,no⟩
+      have mem : z ∈ C \ H := mem_sdiff.mpr ⟨(mem_outN.mp hz).1,no⟩
       rw [rest,mem_singleton] at mem
       subst z
       obtain ⟨d,d1,dl,dx⟩ := window xh (.step tc (mem_outN.mp ti).2
@@ -90,14 +90,14 @@ theorem reach_one {D : CH.Digraph} {C : Finset ℕ} {q : ℕ}
   · obtain ⟨z,zc,one,n,nb,walk⟩ := finish v vh
     exact ⟨z,zc,one,n,by omega,walk⟩
   obtain ⟨x,hx⟩ := card_pos.mp (pos v vc)
-  have xh : x∈H := by
+  have xh : x ∈ H := by
     by_contra no
     have rest : C \ H = {v} := by
       symm
       apply eq_of_subset_of_card_le (singleton_subset_iff.mpr (mem_sdiff.mpr ⟨vc,vh⟩))
       rw [card_sdiff_of_subset hc,card_singleton,hcard]
       omega
-    have mem : x∈C \ H := mem_sdiff.mpr ⟨(mem_outN.mp hx).1,no⟩
+    have mem : x ∈ C \ H := mem_sdiff.mpr ⟨(mem_outN.mp hx).1,no⟩
     rw [rest,mem_singleton] at mem
     subst x
     exact free v 1 (by decide) (by omega) (.step vc (mem_outN.mp hx).2 (.refl _))

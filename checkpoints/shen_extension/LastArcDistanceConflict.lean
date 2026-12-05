@@ -118,7 +118,7 @@ theorem named_price {q n F B} (X : Model q n) (hq : 2 ≤ q)
     (old : OmittedCycleProgress.Flat q (graph X.D (insert B F)) X.V x ρ d)
     (inv : CommonInverse (realMatrix q (graph X.D (insert B F)) X.V) H)
     (u v a b : X.V) (uv : X.D u v = true) (off : graph X.D (insert B F) u v = false)
-    (mark : (a.val,b.val) ∈ added X.D F B) (conflict : ¬ Fits X (u.val,v.val) (a.val,b.val)) :
+    (mark : (a.val, b.val) ∈ added X.D F B) (conflict : ¬ Fits X (u.val,v.val) (a.val,b.val)) :
     ∃ w π c, OmittedCycleProgress.Flat q (insertArc (graph X.D (insert B F)) u v) X.V w π c ∧
       (q:ℚ)*ρ u*w v = c-d ∧ (q:ℚ)*π u*x v = c-d ∧ 0 < c-d ∧
       ∃ M, Boundary X F M ∧
@@ -245,7 +245,7 @@ private theorem endpoint_unique {D V q M} (cm : Cycle D V q M)
         exact ih ym tail rest
 
 private theorem walk_at_depth {q n M h a} (X : Model q n) (hq : 2 ≤ q) (cm : Cycle X.D X.V q M)
-    (hm : h∈M) (am : a∈M) : Walk X.D M h a (PuncturedDistance.depth X.D X.V h a) := by
+    (hm : h ∈ M) (am : a ∈ M) : Walk X.D M h a (PuncturedDistance.depth X.D X.V h a) := by
   by_cases sameVertex : h=a
   · subst a
     have zero := Nat.eq_zero_of_le_zero (PuncturedDistance.depth_le_walk (Walk.refl (D:=X.D) (W:=X.V) h))
@@ -262,12 +262,12 @@ def Positions {q n} (X : Model q n) (u v : ℕ) (S : Finset Arc) : Prop :=
     Set.InjOn outPos (S : Set Arc) ∧ Set.InjOn backPos (S : Set Arc)
 
 private theorem positions_of_carried {q n F M S u v} (X : Model q n) (hq : 2 ≤ q)
-    (cm : Cycle X.D X.V q M) (em : (u,v) ∈ added X.D F M)
-    (no : (u,v) ∉ S) (kept : S ⊆ added X.D F M) : Positions X u v S := by
+    (cm : Cycle X.D X.V q M) (em : (u, v) ∈ added X.D F M)
+    (no : (u, v) ∉ S) (kept : S ⊆ added X.D F M) : Positions X u v S := by
   classical
   let outPos := fun f : Arc => PuncturedDistance.depth X.D X.V v f.1
   let backPos := fun f : Arc => PuncturedDistance.depth X.D X.V f.2 u
-  have sumPos (f) (hf : f∈S) : outPos f + backPos f = q-1 := by
+  have sumPos (f) (hf : f ∈ S) : outPos f + backPos f = q-1 := by
     rcases fits_on_cycle X hq cm em (kept hf) with eq | compatible
     · exact (no (eq ▸ hf)).elim
     · exact compatible.2.2
@@ -290,7 +290,7 @@ private theorem positions_of_carried {q n F M S u v} (X : Model q n) (hq : 2 ≤
 theorem return_positions {q n F B} (X : Model q n) (hq : 2 ≤ q)
     (small : SmallerSmallRow q X.V.card) (step : Boundary X F B) (least : Minimum X F B)
     (bad : ¬SmallRow q (graph X.D (insert B F)) X.V)
-    (u v : X.V) (uv : X.D u v=true) (off : graph X.D (insert B F) u v=false) :
+    (u v : X.V) (uv : X.D u v = true) (off : graph X.D (insert B F) u v = false) :
     let P := added X.D F B
     ∃ S ⊆ P, P.card ≤ S.card+1 ∧ Positions X u v S := by
   classical
@@ -309,7 +309,7 @@ among other arcs count against the same one available deletion. -/
 theorem position_count {q n F B} (X : Model q n) (hq : 2 ≤ q)
     (small : SmallerSmallRow q X.V.card) (step : Boundary X F B) (least : Minimum X F B)
     (bad : ¬SmallRow q (graph X.D (insert B F)) X.V)
-    (u v : X.V) (uv : X.D u v=true) (off : graph X.D (insert B F) u v=false) :
+    (u v : X.V) (uv : X.D u v = true) (off : graph X.D (insert B F) u v = false) :
     let P := added X.D F B
     let pos := fun f : Arc => PuncturedDistance.depth X.D X.V v.val f.1
     let eligible := P.filter (fun f => pos f + PuncturedDistance.depth X.D X.V f.2 u.val = q-1)
@@ -330,7 +330,7 @@ theorem price_on_position_failure {q n F B} (X : Model q n) (hq : 2 ≤ q)
     (stop : ∀ M, Boundary X F M → ¬SmallRow q (graph X.D (insert M F)) X.V)
     {x ρ d} {H : Matrix X.V X.V ℝ} (old : OmittedCycleProgress.Flat q (graph X.D (insert B F)) X.V x ρ d)
     (inv : CommonInverse (realMatrix q (graph X.D (insert B F)) X.V) H)
-    (u v : X.V) (uv : X.D u v=true) (off : graph X.D (insert B F) u v=false)
+    (u v : X.V) (uv : X.D u v = true) (off : graph X.D (insert B F) u v = false)
     (fail : ¬Positions X u v (added X.D F B)) :
     ∃ w π c, OmittedCycleProgress.Flat q (insertArc (graph X.D (insert B F)) u v) X.V w π c ∧
       (q:ℚ)*ρ u*w v=c-d ∧ (q:ℚ)*π u*x v=c-d ∧
@@ -379,7 +379,7 @@ theorem common_head_distances {q n F B} (X : Model q n) (hq : 2 ≤ q)
     omega
 
 private theorem depth_one_iff {q n} (X : Model q n) (hq : 2 ≤ q) {a b : ℕ}
-    (bv : b∈X.V) : PuncturedDistance.depth X.D X.V a b = 1 ↔ X.D a b=true := by
+    (bv : b ∈ X.V) : PuncturedDistance.depth X.D X.V a b = 1 ↔ X.D a b=true := by
   classical
   constructor
   · intro eq
@@ -406,15 +406,15 @@ theorem separating_rows {q n F B} (X : Model q n) (hq : 2 ≤ q)
     (small : SmallerSmallRow q X.V.card) (step : Boundary X F B) (least : Minimum X F B)
     (bad : ¬SmallRow q (graph X.D (insert B F)) X.V)
     (v u₁ u₂ : X.V) (ne : u₁ ≠ u₂)
-    (uv₁ : X.D u₁ v=true) (off₁ : graph X.D (insert B F) u₁ v=false)
-    (uv₂ : X.D u₂ v=true) (off₂ : graph X.D (insert B F) u₂ v=false)
+    (uv₁ : X.D u₁ v = true) (off₁ : graph X.D (insert B F) u₁ v = false)
+    (uv₂ : X.D u₂ v = true) (off₂ : graph X.D (insert B F) u₂ v = false)
     {f g : Arc} (fm : f ∈ added X.D F B) (gm : g ∈ added X.D F B) (distinct : f ≠ g)
     (collision : PuncturedDistance.depth X.D X.V v.val f.1 = PuncturedDistance.depth X.D X.V v.val g.1) :
-    ∃ y∈X.V, ∃ z∈X.V, y≠z ∧ X.D y u₁=true ∧ X.D y u₂=false ∧
+    ∃ y ∈ X.V, ∃ z ∈ X.V, y ≠ z ∧ X.D y u₁=true ∧ X.D y u₂=false ∧
       X.D z u₂=true ∧ X.D z u₁=false ∧
-      ∀ h∈added X.D F B, h≠f → h≠g → y≠h.2 ∧ z≠h.2 := by
+      ∀ h ∈ added X.D F B, h ≠ f → h ≠ g → y ≠ h.2 ∧ z ≠ h.2 := by
   classical
-  have diff : u₁.val≠u₂.val := fun eq => ne (Subtype.ext eq)
+  have diff : u₁.val ≠ u₂.val := fun eq => ne (Subtype.ext eq)
   obtain ⟨y,yv,y1,y2⟩ := X.separated u₁ u₁.property u₂ u₂.property (Ne.symm diff)
   obtain ⟨z,zv,z2,z1⟩ := X.separated u₂ u₂.property u₁ u₁.property diff
   refine ⟨y,yv,z,zv,(fun eq => Bool.noConfusion (y1.symm.trans (eq ▸ z1))),y1,y2,z2,z1,?_⟩

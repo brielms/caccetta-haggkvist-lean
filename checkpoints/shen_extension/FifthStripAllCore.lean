@@ -124,7 +124,7 @@ completion tests or the column test, every root of `V` has `|ball (k+2)| ≥ F +
 theorem local_advance {q r k p β F d L i j a b L' i' j' a' b' n M Lr : ℕ}
     {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V q)
     (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (size : V.card = n)
-    (inner : ∀ v ∈ V, p ≤ (ball D V v k).card) (outer : ∀ v ∈ V, β ≤ (ball D V v (k+1)).card)
+    (inner : ∀ v ∈ V, p ≤ (ball D V v k).card) (outer : ∀ v ∈ V, β ≤ (ball D V v (k + 1)).card)
     (wide : ∀ v ∈ V, M ≤ (ball D V v Lr).card) (fit : k + 1 + Lr ≤ q)
     (hk : k + 2 ≤ q) (narrow : F < β + r)
     (hd : d ≤ r) (hij : i + j ≤ q) (order : Order q d L) (fi : Floor q d i a) (fj : Floor q d j b)

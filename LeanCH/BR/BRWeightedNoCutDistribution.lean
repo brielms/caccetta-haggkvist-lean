@@ -49,8 +49,8 @@ theorem split_parent_row_surplus {q : ℕ} (hq : 2 ≤ q) {D : CH.Digraph}
     apply sum_congr rfl
     intro z hz
     exact hsame z ((root_interfaces_retained hq1 hf hv).2 (mem_filter.mp (mem_sdiff.mp hz).1).1)
-  rw [hchild, hnew, row_addWeightAt hv, if_neg (mem_erase.mp hxK).1,
-    if_pos (mem_inN.mp hx).2, add_zero] at he
+  rw [hchild, hnew, row_addWeightAt hv, ite_eq_right (mem_erase.mp hxK).1,
+    ite_eq_left (mem_inN.mp hx).2, add_zero] at he
   exact he
 
 theorem no_cut_other_row {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} {v x : ℕ}
@@ -72,7 +72,7 @@ theorem no_cut_transfer_obstruction {q : ℕ} (hq : 2 ≤ q) {D : CH.Digraph}
     ∃ x ∈ inN D V v, δ + mass (splitNew q D V v ∅ x) a <
       mass (splitBlocked q D V v ∅ x) α := by
   by_contra hn
-  push_neg at hn
+  push Not at hn
   have hq1 : 1 ≤ q := by omega
   have hC : RootCuts D V v ∅ := by intro r s h; simp at h
   let E := splitTransferGraph q D V v ∅

@@ -164,7 +164,7 @@ theorem bank_sum {D : CH.Digraph} {V : Finset ℕ} {r : ℕ} (reg : OutEq r D V)
 /-- A common floor on the shortfall of every survivor graph bounds it by the average. -/
 theorem floor_bound {D : CH.Digraph} {V : Finset ℕ} {r lam : ℕ} (reg : OutEq r D V)
     (loop : ∀ v ∈ V, D v v ≠ true)
-    (floor : ∀ B ∈ V.powersetCard 3, lam ≤ total (r-1) D (V \ B)) :
+    (floor : ∀ B ∈ V.powersetCard 3, lam ≤ total (r - 1) D (V \ B)) :
     lam * V.card.choose 3 + V.card * r.choose 3 ≤ V.card * (r.choose 2 * (V.card - 3)) := by
   rw [← bank_sum reg loop]
   apply Nat.add_le_add_right
@@ -182,7 +182,7 @@ def ShortfallFloor (q t lam : ℕ) : Prop :=
 
 /-- The floor on every bank of a host with `3 r` labels. -/
 theorem floor_on_banks {D : CH.Digraph} {V : Finset ℕ} {r lam : ℕ} (free : QFree D V 3)
-    (size : V.card = 3 * r) (two : 2 ≤ r) (law : ShortfallFloor 3 (r-1) lam) :
+    (size : V.card = 3 * r) (two : 2 ≤ r) (law : ShortfallFloor 3 (r - 1) lam) :
     ∀ B ∈ V.powersetCard 3, lam ≤ total (r-1) D (V \ B) := by
   intro B bm
   obtain ⟨bv, three⟩ := mem_powersetCard.mp bm
@@ -221,8 +221,8 @@ quota `r - 1` that exceeds the average over all banks excludes a host of
 exact degree `r` on `3 r` labels. The floor `r - 1` qualifies for every
 `r ≥ 2`, and from `r = 11` on a smaller floor does. -/
 theorem triangle_order {D : CH.Digraph} {V : Finset ℕ} {r lam : ℕ} (free : QFree D V 3)
-    (reg : OutEq r D V) (two : 2 ≤ r) (size : V.card = 3 * r) (law : ShortfallFloor 3 (r-1) lam)
-    (strong : r * (r-1) * (8*r-7) < lam * ((3*r-1) * (3*r-2))) : False := by
+    (reg : OutEq r D V) (two : 2 ≤ r) (size : V.card = 3 * r) (law : ShortfallFloor 3 (r - 1) lam)
+    (strong : r * (r - 1) * (8 * r - 7) < lam * ((3 * r - 1) * (3 * r - 2))) : False := by
   have loop : ∀ v ∈ V, D v v ≠ true := fun v vm => loopfree free (by decide) vm
   have bound := floor_bound reg loop (floor_on_banks free size two law)
   rw [size] at bound
@@ -322,7 +322,7 @@ theorem pair_bank_sum {D : CH.Digraph} {V : Finset ℕ} {r : ℕ} (reg : OutEq r
 /-- A common floor on the shortfall left by every pair bank bounds the order. -/
 theorem pair_floor_order {D : CH.Digraph} {V : Finset ℕ} {r lam : ℕ} (reg : OutEq r D V)
     (loop : ∀ v ∈ V, D v v ≠ true) (hr : 1 ≤ r) (live : 1 ≤ V.card)
-    (floor : ∀ B ∈ V.powersetCard 2, lam ≤ total (r-1) D (V \ B)) :
+    (floor : ∀ B ∈ V.powersetCard 2, lam ≤ total (r - 1) D (V \ B)) :
     lam * (V.card - 1) ≤ r * (r - 1) := by
   have bound : lam * V.card.choose 2 ≤ V.card * r.choose 2 := by
     rw [← pair_bank_sum reg loop]
@@ -343,7 +343,7 @@ theorem pair_floor_order {D : CH.Digraph} {V : Finset ℕ} {r lam : ℕ} (reg : 
 /-- At or below the unit-deficit band a shortfall floor bounds the order. -/
 theorem band_floor_order {D : CH.Digraph} {V : Finset ℕ} {q r lam : ℕ} (free : QFree D V q)
     (hq : 1 ≤ q) (reg : OutEq r D V) (hr : 1 ≤ r) (three : 3 ≤ V.card)
-    (order : V.card ≤ q * (r-1) + 2) (law : ShortfallFloor q (r-1) lam) :
+    (order : V.card ≤ q * (r - 1) + 2) (law : ShortfallFloor q (r - 1) lam) :
     lam * (V.card - 1) ≤ r * (r - 1) := by
   refine pair_floor_order reg (fun v vm => loopfree free hq vm) hr (by omega) ?_
   intro B bm
@@ -356,8 +356,8 @@ theorem band_floor_order {D : CH.Digraph} {V : Finset ℕ} {q r lam : ℕ} (free
 this fails as soon as `2 q ≥ r`. -/
 theorem near_band_order {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (free : QFree D V q)
     (hq : 1 ≤ q) (reg : OutEq r D V) (hr : 1 ≤ r) (three : 3 ≤ V.card)
-    (order : V.card ≤ q * (r-1) + 2) (none : BypassRepair.NoHost q (r-1))
-    (near : LoneRow.NoNearHost q (r-1)) : 2 * (V.card - 1) ≤ r * (r - 1) := by
+    (order : V.card ≤ q * (r - 1) + 2) (none : BypassRepair.NoHost q (r - 1))
+    (near : LoneRow.NoNearHost q (r - 1)) : 2 * (V.card - 1) ≤ r * (r - 1) := by
   refine pair_floor_order reg (fun v vm => loopfree free hq vm) hr (by omega) ?_
   intro B bm
   obtain ⟨bv, two⟩ := mem_powersetCard.mp bm
@@ -371,7 +371,7 @@ degree down, a carrier of at most `q (r-1) + 2` labels with
 shortfall one. At the band this holds whenever `2 q ≥ r`. -/
 theorem lone_bank {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (free : QFree D V q)
     (hq : 1 ≤ q) (reg : OutEq r D V) (hr : 1 ≤ r) (three : 3 ≤ V.card)
-    (order : V.card ≤ q * (r-1) + 2) (none : BypassRepair.NoHost q (r-1))
+    (order : V.card ≤ q * (r - 1) + 2) (none : BypassRepair.NoHost q (r - 1))
     (wide : r * (r - 1) < 2 * (V.card - 1)) :
     ∃ B ∈ V.powersetCard 2, total (r-1) D (V \ B) = 1 := by
   by_contra absent
@@ -397,7 +397,7 @@ is below `q (r-1) + 1`, and the order is at least `q (r-1) + 3`. -/
 /-- Every pair has a common parent, so the pairs of heads cover all pairs. -/
 theorem host_band_order {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (free : QFree D V q)
     (hq : 1 ≤ q) (reg : OutEq r D V) (hr : 1 ≤ r) (three : 3 ≤ V.card)
-    (order : V.card ≤ q * (r-1) + 2) (none : BypassRepair.NoHost q (r-1)) :
+    (order : V.card ≤ q * (r - 1) + 2) (none : BypassRepair.NoHost q (r - 1)) :
     V.card - 1 ≤ r * (r - 1) := by
   have bound := pair_floor_order (lam := 1) reg (fun v vm => loopfree free hq vm) hr (by omega) (by
     intro B bm
@@ -412,7 +412,7 @@ theorem host_band_order {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (free : QF
 labels. -/
 theorem wide_cutoff_order {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (free : QFree D V q)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (live : V.Nonempty) (hr : 2 ≤ r) (wide : r ≤ q)
-    (none : BypassRepair.NoHost q (r-1)) : q * (r-1) + 3 ≤ V.card := by
+    (none : BypassRepair.NoHost q (r - 1)) : q * (r-1) + 3 ≤ V.card := by
   classical
   by_contra small
   obtain ⟨F, sub, reg⟩ := exists_outEq deg
@@ -476,7 +476,7 @@ theorem lone_of_floor {D : CH.Digraph} {U : Finset ℕ} {q t lam : ℕ} (two : 2
 /-- One deletion: with no host one degree down the order is at least `q (r-1) + 2`. -/
 theorem above_lower_order {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (free : QFree D V q)
     (hq : 1 ≤ q) (reg : OutEq r D V) (hr : 2 ≤ r) (live : V.Nonempty)
-    (none : BypassRepair.NoHost q (r-1)) : q * (r-1) + 2 ≤ V.card := by
+    (none : BypassRepair.NoHost q (r - 1)) : q * (r-1) + 2 ≤ V.card := by
   classical
   by_contra small
   obtain ⟨v, vm⟩ := live
@@ -506,8 +506,8 @@ theorem above_lower_order {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (free : 
 /-- **The pair band, every cutoff.** Under the natural floor one degree down
 no host of degree `r` has between `r + 2` and `q (r-1) + 2` labels. -/
 theorem floor_band {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (free : QFree D V q) (hq : 1 ≤ q)
-    (reg : OutEq r D V) (hr : 2 ≤ r) (lo : r + 2 ≤ V.card) (order : V.card ≤ q * (r-1) + 2)
-    (law : ShortfallFloor q (r-1) (r-1)) : False := by
+    (reg : OutEq r D V) (hr : 2 ≤ r) (lo : r + 2 ≤ V.card) (order : V.card ≤ q * (r - 1) + 2)
+    (law : ShortfallFloor q (r - 1) (r - 1)) : False := by
   have bound := band_floor_order free hq reg (by omega) (by omega) order law
   obtain ⟨k, rfl⟩ : ∃ k, r = k + 2 := ⟨r - 2, by omega⟩
   have e : k + 2 - 1 = k + 1 := by omega
@@ -518,8 +518,8 @@ theorem floor_band {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (free : QFree D
 /-- **Triple banks, cutoff at least four.** Under the natural floor one degree
 down no host of degree `r` has between `4 (r-1) + 3` and `q (r-1) + 3` labels. -/
 theorem floor_third {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (free : QFree D V q) (hq : 1 ≤ q)
-    (reg : OutEq r D V) (hr : 2 ≤ r) (lo : 4 * (r-1) + 3 ≤ V.card)
-    (order : V.card ≤ q * (r-1) + 3) (law : ShortfallFloor q (r-1) (r-1)) : False := by
+    (reg : OutEq r D V) (hr : 2 ≤ r) (lo : 4 * (r - 1) + 3 ≤ V.card)
+    (order : V.card ≤ q * (r - 1) + 3) (law : ShortfallFloor q (r - 1) (r - 1)) : False := by
   have loop : ∀ v ∈ V, D v v ≠ true := fun v vm => loopfree free hq vm
   have bound := floor_bound (lam := r - 1) reg loop (by
     intro B bm
@@ -563,7 +563,7 @@ theorem floor_third {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (free : QFree 
 /-- The diagonal of the triangle case under the natural floor. -/
 theorem floor_triangle {D : CH.Digraph} {V : Finset ℕ} {r : ℕ} (free : QFree D V 3)
     (reg : OutEq r D V) (two : 2 ≤ r) (size : V.card = 3 * r)
-    (law : ShortfallFloor 3 (r-1) (r-1)) : False := by
+    (law : ShortfallFloor 3 (r - 1) (r - 1)) : False := by
   refine triangle_order free reg two size law ?_
   obtain ⟨k, rfl⟩ : ∃ k, r = k + 2 := ⟨r - 2, by omega⟩
   have e1 : k + 2 - 1 = k + 1 := by omega
@@ -582,7 +582,7 @@ at least `3 r + 1` labels, provided every such graph on at most `3 (r-1)`
 labels has shortfall at least `r - 1` at quota `r - 1`. -/
 theorem triangle_of_floor {D : CH.Digraph} {V : Finset ℕ} {r : ℕ} (free : QFree D V 3)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (live : V.Nonempty) (two : 2 ≤ r)
-    (law : ShortfallFloor 3 (r-1) (r-1)) : 3 * r + 1 ≤ V.card := by
+    (law : ShortfallFloor 3 (r - 1) (r - 1)) : 3 * r + 1 ≤ V.card := by
   by_contra small
   obtain ⟨F, sub, reg⟩ := exists_outEq deg
   have ff : QFree F V 3 := qfree_sub sub free
@@ -616,8 +616,8 @@ theorem cost_erase_le {E : CH.Digraph} {U : Finset ℕ} {t b u : ℕ} :
   omega
 
 /-- **The floor on carriers of at most `q (t-1) + 1` labels.** -/
-theorem floor_low {q t : ℕ} (hq : 1 ≤ q) (ht : 2 ≤ t) (law : ShortfallFloor q (t-1) (t-1))
-    (E : CH.Digraph) (U : Finset ℕ) (live : U.Nonempty) (small : U.card ≤ q * (t-1) + 1)
+theorem floor_low {q t : ℕ} (hq : 1 ≤ q) (ht : 2 ≤ t) (law : ShortfallFloor q (t - 1) (t - 1))
+    (E : CH.Digraph) (U : Finset ℕ) (live : U.Nonempty) (small : U.card ≤ q * (t - 1) + 1)
     (free : QFree E U q) : t ≤ total t E U := by
   classical
   by_cases low : U.card ≤ q * (t-1)

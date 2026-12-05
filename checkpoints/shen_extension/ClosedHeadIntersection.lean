@@ -94,8 +94,8 @@ theorem order_ten {D : CH.Digraph} {T : Finset ℕ} (safe : QFree D T 3)
 common head off the cycle, and that head has no arc back into the cycle. -/
 theorem cycle_head {D : CH.Digraph} {T M : Finset ℕ} {q u v w : ℕ}
     (pairs : Intersects D T) (hq : 3 ≤ q) (safe : QFree D T q) (sub : M ⊆ T)
-    (size : M.card=q+1) (one : OutEq 1 D M)
-    (um : u ∈ M) (vm : v ∈ M) (wm : w ∈ M) (uv : D u v=true) (vw : D v w=true) :
+    (size : M.card = q + 1) (one : OutEq 1 D M)
+    (um : u ∈ M) (vm : v ∈ M) (wm : w ∈ M) (uv : D u v = true) (vw : D v w = true) :
     ∃ h ∈ T \ M, D u h=true ∧ D w h=true ∧ outN D M h=∅ := by
   have only : outN D M u = {v} := eq_of_subset_of_card_le
     (singleton_subset_iff.mpr (mem_outN.mpr ⟨vm,uv⟩)) (by simp [one u um]) |>.symm
@@ -118,7 +118,7 @@ theorem cycle_head {D : CH.Digraph} {T M : Finset ℕ} {q u v w : ℕ}
     exact digonfree safe (by omega) (sub vm) (sub wm) vw (hv ▸ wh)
   refine ⟨h,mem_sdiff.mpr ⟨ht,outside⟩,uh,wh,eq_empty_iff_forall_notMem.mpr ?_⟩
   intro t hit
-  have few := WeightedSD.cycle_two_step_detour_heads (by omega : 2≤q) safe sub size one um vm wm ht uv vw uh hit
+  have few := WeightedSD.cycle_two_step_detour_heads (by omega : 2 ≤ q) safe sub size one um vm wm ht uv vw uh hit
   have edge := (mem_outN.mp hit).2
   rcases mem_insert.mp few with r | r
   · rw [r] at edge
@@ -129,9 +129,9 @@ theorem cycle_head {D : CH.Digraph} {T M : Finset ℕ} {q u v w : ℕ}
 /-- Intersecting closed rows turn a radius-(q-1) ball bound at degree m
 into one extra copy of q-1 in the order bound, for every m and q. -/
 theorem order_from_ball {D : CH.Digraph} {T : Finset ℕ} {q m u : ℕ}
-    (pairs : Intersects D T) (hq : 1≤q) (hm : 0<m) (safe : QFree D T q)
+    (pairs : Intersects D T) (hq : 1 ≤ q) (hm : 0 < m) (safe : QFree D T q)
     (balls : Ball q m) (degree : ∀ x ∈ T, m ≤ (outN D T x).card)
-    (ut : u ∈ T) (exactRow : (outN D T u).card=m) :
+    (ut : u ∈ T) (exactRow : (outN D T u).card = m) :
     (m+1)*(q-1)+1 ≤ T.card := by
   classical
   let Z := insert u (outN D T u)
@@ -178,7 +178,7 @@ theorem order_from_ball {D : CH.Digraph} {T : Finset ℕ} {q m u : ℕ}
   rw [Nat.add_mul,Nat.one_mul]; omega
 
 theorem order_at_girth {D : CH.Digraph} {T : Finset ℕ} {q : ℕ}
-    (hq : 3≤q) (free : QFree D T q) (heads : ∀ u ∈ T, (outN D T u).Nonempty)
+    (hq : 3 ≤ q) (free : QFree D T q) (heads : ∀ u ∈ T, (outN D T u).Nonempty)
     (pairs : Intersects D T) (live : T.Nonempty) : 4*(q-1)+1 ≤ T.card := by
   have deg := internal_degree (free.mono_bound hq) heads pairs
   by_cases row : ∃ x ∈ T, (outN D T x).card=3
@@ -188,7 +188,7 @@ theorem order_at_girth {D : CH.Digraph} {T : Finset ℕ} {q : ℕ}
       have := deg x xt
       have ne : (outN D T x).card ≠ 3 := fun eq => row ⟨_,xt,eq⟩
       omega
-    by_cases h : 4≤q
+    by_cases h : 4 ≤ q
     · have := BR45.dt_size (by omega) (BRq4.ball_all4 q h) free four live
       omega
     · have := order_ten (free.mono_bound hq) heads pairs live
@@ -202,7 +202,7 @@ def HasCycleHeads (D : CH.Digraph) (T : Finset ℕ) : Prop :=
 theorem shortest_cycle_heads {D : CH.Digraph} {T : Finset ℕ} (safe : QFree D T 3)
     (heads : ∀ u ∈ T, (outN D T u).Nonempty) (pairs : Intersects D T) (live : T.Nonempty) :
     HasCycleHeads D T := by
-  obtain ⟨q,M,hq,free,sub,size,one⟩ := BRsGen.exists_minimal_cycle_support (by decide : 1≤3)
+  obtain ⟨q,M,hq,free,sub,size,one⟩ := BRsGen.exists_minimal_cycle_support (by decide : 1 ≤ 3)
     safe (fun x hx => card_pos.mpr (heads x hx)) live
   exact ⟨q,M,hq,order_at_girth hq free heads pairs live,free,sub,size,one,fun u hu v hv w hw => cycle_head pairs hq free sub size one
     hu (outN_subset hv) (outN_subset hw) (mem_outN.mp hv).2 (mem_outN.mp hw).2⟩

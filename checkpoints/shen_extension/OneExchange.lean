@@ -9,7 +9,7 @@ inverse. The incoming arc can change both endpoints. -/
 theorem one_exchange {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     (small : SmallerSmallRow q V.card) (strong : StrictPositiveRows q D V)
     {H : Matrix V V ℝ} (inv : CommonInverse (realMatrix q D V) H)
-    (a b u v : V) (old : D a b=true) (fresh : ¬ D u v=true)
+    (a b u v : V) (old : D a b = true) (fresh : ¬ D u v=true)
     (safe : QFree (insertArc D u v) V q) :
     SmallRow q (eraseArc (insertArc D u v) a b) V ↔
       (q:ℝ)^2 * H b u * H v a ≤ ((q:ℝ)*H b a-1)*(1+(q:ℝ)*H v u) := by

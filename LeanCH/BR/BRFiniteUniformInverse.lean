@@ -11,7 +11,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 theorem diagonal_degree_charge {q : ℕ} (E : ι → ι → Bool)
     {C H : Matrix ι ι ℝ} (hH : CommonInverse C H)
     (hC : ∀ i j, C i j = (if i = j then 1 else 0) + if E i j = true then q else 0)
-    (hcharge : ∀ i j, E i j = true → 1 ≤ (q : ℝ)*H j i) (i : ι) :
+    (hcharge : ∀ i j, E i j = true → 1 ≤ (q : ℝ) * H j i) (i : ι) :
     (((univ.filter (fun j => E i j = true)).card : ℝ)-1) + H i i ≤ ∑ j, H j i := by
   have hs : ((univ.filter (fun j => E i j = true)).card : ℝ) ≤
       (q : ℝ)*∑ j ∈ univ.filter (fun j => E i j = true), H j i := by
@@ -52,8 +52,8 @@ looplessness, girth, or induction hypothesis is used. -/
 theorem degree_floor_one {q : ℕ} (hq : 3 ≤ q) [Nonempty ι]
     (E : ι → ι → Bool) {C H : Matrix ι ι ℝ} (hH : CommonInverse C H)
     (hC : ∀ i j, C i j = (if i = j then 1 else 0) + if E i j = true then q else 0)
-    (hcharge : ∀ i j, E i j = true → 1 ≤ (q : ℝ)*H j i)
-    (hfloor : ∀ i, Fintype.card ι ≤ q*(univ.filter (fun j => E i j = true)).card) :
+    (hcharge : ∀ i j, E i j = true → 1 ≤ (q : ℝ) * H j i)
+    (hfloor : ∀ i, Fintype.card ι ≤ q * (univ.filter (fun j => E i j = true)).card) :
     (∀ i, (univ.filter (fun j => E i j = true)).card = 1) ∧ Fintype.card ι ≤ q := by
   let n := Fintype.card ι
   let d := fun i => (univ.filter (fun j => E i j = true)).card
@@ -165,9 +165,9 @@ theorem degree_floor_one {q : ℕ} (hq : 3 ≤ q) [Nonempty ι]
 theorem uniform_degree_one {q : ℕ} (hq : 3 ≤ q) [Nonempty ι]
     (E : ι → ι → Bool) {C H : Matrix ι ι ℝ} (hH : CommonInverse C H)
     (hC : ∀ i j, C i j = (if i = j then 1 else 0) + if E i j = true then q else 0)
-    (hcharge : ∀ i j, E i j = true → 1 ≤ (q : ℝ)*H j i)
+    (hcharge : ∀ i j, E i j = true → 1 ≤ (q : ℝ) * H j i)
     (c : ℝ) (hc : 1 < c)
-    (hr : ∀ i, (C *ᵥ (fun _ => 1/(Fintype.card ι : ℝ))) i = c) :
+    (hr : ∀ i, (C *ᵥ (fun _ => 1 / (Fintype.card ι : ℝ))) i = c) :
     (∀ i, (univ.filter (fun j => E i j = true)).card = 1) ∧ Fintype.card ι ≤ q := by
   apply degree_floor_one hq E hH hC hcharge
   intro i

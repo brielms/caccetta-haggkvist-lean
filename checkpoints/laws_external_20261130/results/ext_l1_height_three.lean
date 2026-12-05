@@ -5,7 +5,7 @@ open Finset BRq2 BRq3 ExtUniformFar ClaudeLawS6 ExtL1Cases ExtL1Geometry
 
 /-- The first three rows of any closed window of height at least three. -/
 theorem base_rows {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r B P : ℕ}
-    (H : ExtL1Cycle.Window D V L q r B P) (length : B+2 ≤ P) :
+    (H : ExtL1Cycle.Window D V L q r B P) (length : B + 2 ≤ P) :
     Rows D V (L B) (L (B+1)) (L (B+2)) (L (B+3)) r := by
     refine ⟨H.sub _,H.sub _,H.sub _,H.lo _ (by omega) (by omega),H.lo _ (by omega) (by omega),
       H.lo _ (by omega) (by omega),?_,?_,?_⟩
@@ -37,8 +37,8 @@ theorem base_rows {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q 
 /-- The four-layer window at height three uses only one unit in addition to
 its positive excess. Every row stays above its starting level B. -/
 theorem window_three_local {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r B P : ℕ}
-    (H : ExtL1Cycle.Window D V L q r B P) (r5 : 5 ≤ r) (b1 : 1 ≤ B) (height : P=B+3)
-    (price : (∑ j ∈ Icc B P, (((L j).card : ℤ)-r))+r+1 ≤ q) :
+    (H : ExtL1Cycle.Window D V L q r B P) (r5 : 5 ≤ r) (b1 : 1 ≤ B) (height : P = B + 3)
+    (price : (∑ j ∈ Icc B P, (((L j).card : ℤ) - r)) + r + 1 ≤ q) :
     ∃ s ∈ Yc D V L (P-1), outN D V s ⊆ L P \ Tl D V L P := by
   classical
   have slack : r+1 ≤ q := by
@@ -96,15 +96,15 @@ theorem window_three_local {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset
   exact cycle_starts_second circ rows r5 slack (by omega) (by omega) onB (by omega) (by omega)
 
 theorem window_three {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r k u B P : ℕ}
-    (H : GP D V L q r k u) (r5 : 5 ≤ r) (b1 : 1 ≤ B) (height : P=B+3) (pk : P ≤ k-1)
+    (H : GP D V L q r k u) (r5 : 5 ≤ r) (b1 : 1 ≤ B) (height : P = B + 3) (pk : P ≤ k - 1)
     (closed : ∀ i, B ≤ i → i ≤ P → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∀ j, j < B → x ∉ L j)
-    (price : (∑ j ∈ Icc B P, (((L j).card : ℤ)-r))+r+1 ≤ q) :
+    (price : (∑ j ∈ Icc B P, (((L j).card : ℤ) - r)) + r + 1 ≤ q) :
     ∃ s ∈ Yc D V L (P-1), outN D V s ⊆ L P \ Tl D V L P :=
   window_three_local (ExtL1Cycle.Window.of_gp H b1 pk closed) r5 b1 height price
 
 theorem local_tail_floor {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r B P : ℕ}
-    (H : ExtL1Cycle.Window D V L q r B P) (r5 : 5 ≤ r) (b1 : 1 ≤ B) (height : P=B+3)
-    (price : (∑ j ∈ Icc B P, (((L j).card : ℤ)-r))+r+1 ≤ q) :
+    (H : ExtL1Cycle.Window D V L q r B P) (r5 : 5 ≤ r) (b1 : 1 ≤ B) (height : P = B + 3)
+    (price : (∑ j ∈ Icc B P, (((L j).card : ℤ) - r)) + r + 1 ≤ q) :
     r+(Tl D V L P).card ≤ (L P).card := by
   obtain ⟨s,sm,only⟩ := window_three_local H r5 b1 height price
   have enough := (H.quota (P-1) (by omega) (by omega) s (mem_sdiff.mp sm).1).trans (card_le_card only)

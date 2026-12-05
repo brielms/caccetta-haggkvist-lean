@@ -7,7 +7,7 @@ open ExtTightDipAndWindow (bfs bfs_sub bfs_disj)
 /-- Across the boundary of a partially retained shell, each retained row loses
 at most one head. At most |N|−q such heads are lost in total. -/
 theorem cheap_segment {D : CH.Digraph} {N : Finset ℕ} {q : ℕ}
-    (hq : 1 ≤ q) (free : QFree D N q) (cap : N.card ≤ 2*q) :
+    (hq : 1 ≤ q) (free : QFree D N q) (cap : N.card ≤ 2 * q) :
     ∀ h, h ≤ N.card → ∃ S ⊆ N, S.card = h ∧
       (∀ z ∈ S, (outN D (N \ S) z).card ≤ 1) ∧
       (∑ z ∈ S, (outN D (N \ S) z).card) ≤ N.card-q := by
@@ -23,7 +23,7 @@ theorem cheap_segment {D : CH.Digraph} {N : Finset ℕ} {q : ℕ}
     change R.card+S.card=N.card at rc
     have ne : R.Nonempty := card_pos.mp (by omega)
     have rs : R ⊆ N := sdiff_subset
-    obtain ⟨x,xr,lx⟩ : ∃ x ∈ R, (outN D R x).card ≤ (if R.card≤q then 0 else 1) := by
+    obtain ⟨x,xr,lx⟩ : ∃ x ∈ R, (outN D R x).card ≤ (if R.card ≤ q then 0 else 1) := by
       split
       next le =>
         obtain ⟨x,hx,sink⟩ := exists_sink (free.mono_set rs) ne le
@@ -65,10 +65,10 @@ theorem cheap_segment {D : CH.Digraph} {N : Finset ℕ} {q : ℕ}
 cost. The explicit vertex set also supports bounds centered in the prefix. -/
 theorem failure_retained_budget_of_budget {D : CH.Digraph} {V : Finset ℕ} {u q r k d h e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (kq : k+2 ≤ q) (nq : (bfs D V u (k+1)).card ≤ 2*q)
-    (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k+1)).card)
-    (width : (bfs D V u (k+1)).card+d ≤ r+h) (safe : 1 ≤ e ∨ (bfs D V u (k+1)).card ≤ q) (d1 : 1 ≤ d)
-    (short : (bfs D V u (k+2)).card+e < r) :
+    (kq : k + 2 ≤ q) (nq : (bfs D V u (k + 1)).card ≤ 2 * q)
+    (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k + 1)).card)
+    (width : (bfs D V u (k + 1)).card + d ≤ r + h) (safe : 1 ≤ e ∨ (bfs D V u (k + 1)).card ≤ q) (d1 : 1 ≤ d)
+    (short : (bfs D V u (k + 2)).card + e < r) :
     ∃ W, puncture D V u k ⊆ W ∧ W ⊆ V ∧ W.Nonempty ∧
       (∀ v ∈ W, 1 ≤ (outN D W v).card) ∧
       W.card + ∑ v ∈ W, (d-(outN D W v).card) ≤
@@ -167,10 +167,10 @@ theorem failure_retained_budget_of_budget {D : CH.Digraph} {V : Finset ℕ} {u q
 
 theorem failure_retained_budget {D : CH.Digraph} {V : Finset ℕ} {u q r k d h e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (kq : k+2 ≤ q) (nq : (bfs D V u (k+1)).card ≤ 2*q)
-    (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k+1)).card)
-    (width : (bfs D V u (k+1)).card+d ≤ r+h) (e1 : 1 ≤ e) (d1 : 1 ≤ d)
-    (short : (bfs D V u (k+2)).card+e < r) :
+    (kq : k + 2 ≤ q) (nq : (bfs D V u (k + 1)).card ≤ 2 * q)
+    (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k + 1)).card)
+    (width : (bfs D V u (k + 1)).card + d ≤ r + h) (e1 : 1 ≤ e) (d1 : 1 ≤ d)
+    (short : (bfs D V u (k + 2)).card + e < r) :
     ∃ W, puncture D V u k ⊆ W ∧ W ⊆ V ∧ W.Nonempty ∧
       (∀ v ∈ W, 1 ≤ (outN D W v).card) ∧
       W.card + ∑ v ∈ W, (d-(outN D W v).card) ≤
@@ -181,10 +181,10 @@ theorem failure_retained_budget {D : CH.Digraph} {V : Finset ℕ} {u q r k d h e
 The extra term |N|−q counts all the potential losses in the retained segment. -/
 theorem failure_cost {D : CH.Digraph} {V : Finset ℕ} {u q r k d h e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (kq : k+2 ≤ q) (nq : (bfs D V u (k+1)).card ≤ 2*q)
-    (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k+1)).card)
-    (width : (bfs D V u (k+1)).card+d ≤ r+h) (e1 : 1 ≤ e) (ed : e < d)
-    (short : (bfs D V u (k+2)).card+e < r) (ch : ExtRowInduction.CHdegAt q d) :
+    (kq : k + 2 ≤ q) (nq : (bfs D V u (k + 1)).card ≤ 2 * q)
+    (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k + 1)).card)
+    (width : (bfs D V u (k + 1)).card + d ≤ r + h) (e1 : 1 ≤ e) (ed : e < d)
+    (short : (bfs D V u (k + 2)).card + e < r) (ch : ExtRowInduction.CHdegAt q d) :
     q*d < (puncture D V u k).card+h+h*(d-(e+1))+((bfs D V u (k+1)).card-q) := by
   obtain ⟨W,_,wv,ne,pos,cost⟩ :=
     failure_retained_budget free hu deg kq nq hpos hsize width e1 (by omega) short

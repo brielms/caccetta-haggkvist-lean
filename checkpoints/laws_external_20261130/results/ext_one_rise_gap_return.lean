@@ -6,8 +6,8 @@ open Finset BRq2 BRq3 ExtMarkedPuncture ExtTightDipAndWindow ExtReturnShield Cla
 open ShapeClimbDead ShapeClimbX
 
 private theorem donor {D : CH.Digraph} {V C N : Finset ℕ} {r y : ℕ}
-    (deg : r ≤ (outN D V y).card) (keep : outN D V y ⊆ C∪N)
-    (one : (outN D C y).card=1) (narrow : N.card+1≤r) :
+    (deg : r ≤ (outN D V y).card) (keep : outN D V y ⊆ C ∪ N)
+    (one : (outN D C y).card = 1) (narrow : N.card + 1 ≤ r) :
     ∀ z ∈ N, D y z=true := by
   classical
   intro z zn
@@ -26,11 +26,11 @@ private theorem donor {D : CH.Digraph} {V C N : Finset ℕ} {r y : ℕ}
 This is the access part of the q+2 flat-suffix argument, before imposing
 any conditions on the later layers. -/
 theorem plus_two_access {D : CH.Digraph} {V : Finset ℕ} {u q r a : ℕ}
-    (free : QFree D V q) (hu : u∈V) (deg : ∀ v∈V, r≤(outN D V v).card)
-    (r12 : 12≤r) (rq : r≤q) (aq : a+3≤q)
-    (early : (puncture D V u (a+1)).card≤2*r) (wide : (bfs D V u (a+2)).card=q+2)
-    (narrow : (bfs D V u (a+3)).card+1≤r) :
-    ∀ x∈puncture D V u (a+2), ∀ z∈bfs D V u (a+3), ∃ n≤6, Walk D V x z n := by
+    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (r12 : 12 ≤ r) (rq : r ≤ q) (aq : a + 3 ≤ q)
+    (early : (puncture D V u (a + 1)).card ≤ 2 * r) (wide : (bfs D V u (a + 2)).card = q + 2)
+    (narrow : (bfs D V u (a + 3)).card + 1 ≤ r) :
+    ∀ x ∈ puncture D V u (a+2), ∀ z ∈ bfs D V u (a+3), ∃ n ≤ 6, Walk D V x z n := by
   classical
   let L := bfs D V u
   let A := puncture D V u (a+1)
@@ -64,19 +64,19 @@ theorem plus_two_access {D : CH.Digraph} {V : Finset ℕ} {u q r a : ℕ}
       · exact mem_union_right _ xn
     have cnt := (card_le_card cover).trans (card_union_le _ _)
     have := deg c (cv hc)
-    change N.card+1≤r at narrow
+    change N.card+1 ≤ r at narrow
     omega
-  have one (v : ℕ) (vc : v∈C) := ExtNearCycle.reach_one (free.mono_set cv)
+  have one (v : ℕ) (vc : v ∈ C) := ExtNearCycle.reach_one (free.mono_set cv)
     (by omega : 4 ≤ q) (by omega : C.card ≤ q+2) pos vc
   have out : ∀ x ∈ A, outN D V x ⊆ A∪W := by
     intro x xa y hy
     exact puncture_succ ▸ puncture_step (k := a+1) free hu (by omega) xa hy
   intro x hx z zn
   rw [puncture_succ (k := a+1)] at hx
-  change x∈A∪W at hx
+  change x ∈ A∪W at hx
   by_cases empty : T=∅
   · have eq : C=W := by change W \ T = W; rw [empty,sdiff_empty]
-    obtain ⟨w,ww,i,i2,walk⟩ : ∃ w∈W, ∃ i ≤ 2, Walk D V x w i := by
+    obtain ⟨w,ww,i,i2,walk⟩ : ∃ w ∈ W, ∃ i ≤ 2, Walk D V x w i := by
       rcases mem_union.mp hx with xa | xw
       · exact escape_two free (by omega : 1 ≤ r) (by omega) rq av deg early out xa
       · exact ⟨x,xw,0,by decide,.refl _⟩
@@ -98,30 +98,30 @@ theorem plus_two_access {D : CH.Digraph} {V : Finset ℕ} {u q r a : ℕ}
         intro v hv
         rcases mem_union.mp (out y ya hv) with va | vw
         · exact mem_union_left _ (mem_outN.mpr ⟨mem_union_left _ va,(mem_outN.mp hv).2⟩)
-        · by_cases vt : v∈T
+        · by_cases vt : v ∈ T
           · exact mem_union_right _ vt
-          · exact mem_union_left _ (mem_outN.mpr ⟨mem_union_right _ (show v∈C from mem_sdiff.mpr ⟨vw,vt⟩),(mem_outN.mp hv).2⟩)
+          · exact mem_union_left _ (mem_outN.mpr ⟨mem_union_right _ (show v ∈ C from mem_sdiff.mpr ⟨vw,vt⟩),(mem_outN.mp hv).2⟩)
       have cnt := (card_le_card cover).trans (card_union_le _ _)
       have := deg y (av ya)
       omega
-    have earlyReach {y} (ya : y∈A) : ∃ n ≤ 4, Walk D V y z n := by
+    have earlyReach {y} (ya : y ∈ A) : ∃ n ≤ 4, Walk D V y z n := by
       obtain ⟨v,vc,n,n3,road⟩ := escape_three free (by omega) rq (union_subset av cv) early corr ya
       exact ⟨n+1,by omega,road.snoc (nv zn) (mem_outN.mp (fans v vc zn)).2⟩
     rcases mem_union.mp hx with xa | xw
     · obtain ⟨n,n4,road⟩ := earlyReach xa
       exact ⟨n,by omega,road⟩
-    · by_cases xc : x∈C
+    · by_cases xc : x ∈ C
       · exact ⟨1,by decide,.step (nv zn) (mem_outN.mp (fans x xc zn)).2 (.refl _)⟩
-      have xt : x∈T := by by_contra nt; exact xc (mem_sdiff.mpr ⟨xw,nt⟩)
+      have xt : x ∈ T := by by_contra nt; exact xc (mem_sdiff.mpr ⟨xw,nt⟩)
       obtain ⟨_,v,vw,_,_,bad⟩ := mem_Tl.mp xt
-      have vt : v∈T := mem_Tl.mpr ⟨vw,v,vw,0,.refl _,bad⟩
+      have vt : v ∈ T := mem_Tl.mpr ⟨vw,v,vw,0,.refl _,bad⟩
       have eq := Finset.card_le_one.mp tc x xt v vt
       subst v
       obtain ⟨y,yh,off⟩ := Finset.not_subset.mp bad
       have extend := puncture_step (k := a+2) free hu (by omega)
         (show x ∈ puncture D V u (a+2) by rw [puncture_succ (k := a+1)]; exact mem_union_right _ xw) yh
       rw [puncture_succ (k := a+2),puncture_succ (k := a+1)] at extend
-      have ya : y∈A := by
+      have ya : y ∈ A := by
         rcases mem_union.mp extend with low | yn
         · exact (mem_union.mp low).resolve_right (fun yw => off (mem_union_left _ yw))
         · exact (off (mem_union_right _ yn)).elim
@@ -131,8 +131,8 @@ theorem plus_two_access {D : CH.Digraph} {V : Finset ℕ} {u q r a : ℕ}
 /-- A uniform access time excludes all suffix rows pointing back across
 the restart, for any later shell widths. -/
 theorem access_heads {D : CH.Digraph} {V : Finset ℕ} {u q a k t : ℕ}
-    (free : QFree D V q) (hu : u∈V) (room : a+2+k+1≤q) (budget : k+t≤q)
-    (access : ∀ x∈puncture D V u (a+2), ∀ z∈bfs D V u (a+3), ∃ n≤t, Walk D V x z n) :
+    (free : QFree D V q) (hu : u ∈ V) (room : a + 2 + k+1 ≤ q) (budget : k + t ≤ q)
+    (access : ∀ x ∈ puncture D V u (a + 2), ∀ z ∈ bfs D V u (a + 3), ∃ n ≤ t, Walk D V x z n) :
     ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ bfs D V u (a+2+i), ∀ x ∈ outN D V v,
       ∃ j, 1 ≤ j ∧ j ≤ i+1 ∧ x ∈ bfs D V u (a+2+j) := by
   have path : ∀ i, 1 ≤ i → ∀ v ∈ bfs D V u (a+2+i),
@@ -161,7 +161,7 @@ theorem access_heads {D : CH.Digraph} {V : Finset ℕ} {u q a k t : ℕ}
 private theorem segment_budget {D : CH.Digraph} {V A B N : Finset ℕ} {q r e : ℕ}
     (free : QFree D V q) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (r10 : 10 ≤ r) (rq : r ≤ q) (av : A ⊆ V) (bv : B ⊆ V) (dis : Disjoint A B)
-    (small : A.card+20 ≤ 4*q) (lo : 5 ≤ B.card) (hi : B.card ≤ r+1)
+    (small : A.card + 20 ≤ 4 * q) (lo : 5 ≤ B.card) (hi : B.card ≤ r + 1)
     (allowance : 1 ≤ e ∨ B.card ≤ q)
     (core : ∀ v ∈ A, outN D V v ⊆ A ∪ B)
     (row : ∀ v ∈ B, outN D V v ⊆ (A ∪ B) ∪ N) : r ≤ N.card+e := by
@@ -204,7 +204,7 @@ private theorem segment_budget {D : CH.Digraph} {V A B N : Finset ℕ} {q r e : 
   have pos : ∀ v ∈ U, 1 ≤ (outN D U v).card := by
     intro v vu
     rcases mem_union.mp vu with va | vs
-    · exact (by decide : 1≤4).trans (high v va)
+    · exact (by decide : 1 ≤ 4).trans (high v va)
     · exact low v vs
   have sn : S.Nonempty := card_pos.mp (by omega)
   have ch := ExtCapstoneDegree.capstone_degree (d := 4) (q := q) (by decide) (by omega) (by omega)
@@ -224,12 +224,12 @@ private theorem segment_budget {D : CH.Digraph} {V A B N : Finset ℕ} {q r e : 
 /-- A packed suffix following the q+2 restart forces the next layer floor. -/
 theorem plus_two_segment_floor {D : CH.Digraph} {V : Finset ℕ} {u q r a k e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r12 : 12 ≤ r) (rq : r ≤ q) (k1 : 1 ≤ k) (budget : a+2+k+1 ≤ q) (length : k+6≤q)
-    (early : (puncture D V u (a+1)).card ≤ 2*r)
-    (wide : (bfs D V u (a+2)).card=q+2) (narrow : (bfs D V u (a+3)).card+1 ≤ r)
-    (segment : (∑ i ∈ Icc 1 (k-1), (bfs D V u (a+2+i)).card)+20 ≤ 4*q)
-    (lo : 5 ≤ (bfs D V u (a+2+k)).card) (hi : (bfs D V u (a+2+k)).card ≤ r+1)
-    (allowance : 1 ≤ e ∨ (bfs D V u (a+2+k)).card ≤ q) :
+    (r12 : 12 ≤ r) (rq : r ≤ q) (k1 : 1 ≤ k) (budget : a + 2 + k+1 ≤ q) (length : k + 6 ≤ q)
+    (early : (puncture D V u (a + 1)).card ≤ 2 * r)
+    (wide : (bfs D V u (a + 2)).card = q + 2) (narrow : (bfs D V u (a + 3)).card + 1 ≤ r)
+    (segment : (∑ i ∈ Icc 1 (k - 1), (bfs D V u (a + 2 + i)).card) + 20 ≤ 4 * q)
+    (lo : 5 ≤ (bfs D V u (a + 2 + k)).card) (hi : (bfs D V u (a + 2 + k)).card ≤ r + 1)
+    (allowance : 1 ≤ e ∨ (bfs D V u (a + 2 + k)).card ≤ q) :
     r ≤ (bfs D V u (a+2+k+1)).card+e := by
   classical
   let P := fun i => bfs D V u (a+2+i)

@@ -73,13 +73,13 @@ theorem cycle_rich_receiver_mass {q : ℕ} {D : CH.Digraph} {V M : Finset ℕ}
     intro z hz
     have hwn := hw z (Finset.mem_sdiff.mp hz).1
     by_cases hrich : 2 ≤ (inN D M z).card
-    · rw [if_pos hrich]
+    · rw [ite_eq_left hrich]
       have hle : ((inN D M z).card : ℚ) ≤ q + 1 := by
         exact_mod_cast (show (inN D M z).card ≤ q + 1 from
           (Finset.card_le_card (Finset.filter_subset _ _)).trans_eq hM)
       have hq : (0 : ℚ) ≤ q := Nat.cast_nonneg q
       nlinarith [mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hle hq) hwn]
-    · rw [if_neg hrich, mul_zero, zero_sub]
+    · rw [ite_eq_right hrich, mul_zero, zero_sub]
       have hle : ((inN D M z).card : ℚ) ≤ 1 := by
         exact_mod_cast (show (inN D M z).card ≤ 1 by omega)
       have hq : (0 : ℚ) ≤ q := Nat.cast_nonneg q

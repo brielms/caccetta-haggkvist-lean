@@ -17,7 +17,7 @@ theorem complete_of_small_leak {A N : Finset ℕ} {r e : ℕ}
 theorem boundary_fan_of_shortCycle {D : CH.Digraph} {U N : Finset ℕ} {q r e : ℕ}
     (ne : U.Nonempty) (free : QFree D U q) (width : N.card + e ≤ r)
     (deg : ∀ u ∈ U, r ≤ (outN D (U ∪ N) u).card)
-    (sc : ShortCycle U.card (e+1) q) :
+    (sc : ShortCycle U.card (e + 1) q) :
     ∃ u ∈ U, N ⊆ outN D (U ∪ N) u := by
   classical
   by_contra fail
@@ -36,16 +36,16 @@ theorem boundary_fan_of_shortCycle {D : CH.Digraph} {U N : Finset ℕ} {q r e : 
 theorem boundary_fan_of_size {D : CH.Digraph} {U N : Finset ℕ} {q r e : ℕ}
     (ne : U.Nonempty) (free : QFree D U q) (width : N.card + e ≤ r)
     (deg : ∀ u ∈ U, r ≤ (outN D (U ∪ N) u).card)
-    (small : 2*U.card < (q+1)*(e+2)) :
+    (small : 2 * U.card < (q + 1) * (e + 2)) :
     ∃ u ∈ U, N ⊆ outN D (U ∪ N) u :=
   boundary_fan_of_shortCycle ne free width deg (shortCycle_of_cs (by omega) small)
 
 /-- The fan lies in the penultimate shell: earlier shells cannot reach N in one step. -/
 theorem bfs_tight_fan_of_size {D : CH.Digraph} {V : Finset ℕ} {u q r k e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (kq : k+1 ≤ q) (neP : (bfs D V u k).Nonempty) (hk : 1 ≤ k)
-    (neN : (bfs D V u (k+1)).Nonempty) (width : (bfs D V u (k+1)).card+e ≤ r)
-    (small : 2*(∑ i ∈ Icc 1 k, (bfs D V u i).card) < (q+1)*(e+2)) :
+    (kq : k + 1 ≤ q) (neP : (bfs D V u k).Nonempty) (hk : 1 ≤ k)
+    (neN : (bfs D V u (k + 1)).Nonempty) (width : (bfs D V u (k + 1)).card + e ≤ r)
+    (small : 2 * (∑ i ∈ Icc 1 k, (bfs D V u i).card) < (q + 1) * (e + 2)) :
     ∃ p ∈ bfs D V u k, bfs D V u (k+1) ⊆ outN D V p := by
   classical
   let U := (Icc 1 k).biUnion (bfs D V u)

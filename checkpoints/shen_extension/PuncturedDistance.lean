@@ -27,7 +27,7 @@ theorem depth_step_le {D V h u v} (reach : ∃ n, Walk D V h u n)
 
 private theorem geodesic {D V q h x d j} (free : QFree D V q)
     (forward : Walk D V h x d) (back : Walk D V x h j)
-    (positive : 0 < j) (total : d+j=q+1) : depth D V h x = d := by
+    (positive : 0 < j) (total : d + j = q+1) : depth D V h x = d := by
   classical
   have path : ∃ k, Walk D V h x k := ⟨d,forward⟩
   rw [depth,dite_eq_left path]

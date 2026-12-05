@@ -19,7 +19,7 @@ elab "expect_fact " c:ident n:num : tactic => withMainContext do
   unless k==n.getNat do throwError "expected {n.getNat} facts headed {name}, found {k}"
 
 theorem capstone_spelling {n s : ℕ} {D E : CH.Digraph} {U : Finset ℕ} {x v : ℕ}
-    (inputBad : Bad ⟨n,s,D⟩) (hMinimalChild : MinimalChild ⟨n,s,D⟩) (hs : 0<s) :
+    (inputBad : Bad ⟨n, s, D⟩) (hMinimalChild : MinimalChild ⟨n, s, D⟩) (hs : 0 < s) :
     let q := CH.ceilDiv n s
     0<q → ∀ source : ShenMinimumOrder.Source q s, BRq2.QFree source.D source.V q →
       ShortBankLimit E U q (s-1) x v → True := by

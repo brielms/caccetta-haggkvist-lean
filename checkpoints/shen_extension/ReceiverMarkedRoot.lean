@@ -21,14 +21,14 @@ open Finset BRq2 BRq3 BR45 CHRuleCatalog AvoidedHeadQuota BoundaryTightParentRea
 /-- Open the packet once. The root, the heavy head, the exceptional shell
 column and the head it returns to are all named here. -/
 theorem receiver_root {D : CH.Digraph} {U : Finset ℕ} {law : ReceiverLaw} (witness : law.on D U) :
-    ∃v∈U,∃h∈outN D U v,∃z∈ball D U v 2 \ ball D U v 1,∃b∈outN D U v,
+    ∃v ∈ U,∃h ∈ outN D U v,∃z ∈ ball D U v 2 \ ball D U v 1,∃b ∈ outN D U v,
       (inN D U v).card=law.parents ∧ (ball D U v 2 \ ball D U v 1).card=law.shell ∧
-      (∑a∈outN D U v,(law.degree-(inN D U a).card))≤law.charge ∧
-      law.lowerCount≤((ball D U v 2 \ ball D U v 1).filter
-        fun z=>law.missing≤(outN D U v\inN D U z).card).card ∧
+      (∑a ∈ outN D U v,(law.degree-(inN D U a).card)) ≤ law.charge ∧
+      law.lowerCount ≤ ((ball D U v 2 \ ball D U v 1).filter
+        fun z=>law.missing ≤ (outN D U v\inN D U z).card).card ∧
       ((ball D U v 2 \ ball D U v 1).filter
-        fun z=>law.missing≤(outN D U v\inN D U z).card).card≤law.upperCount ∧
-      law.degree≤(inN D U h).card ∧ law.missing≤(outN D U v\inN D U z).card ∧
+        fun z=>law.missing ≤ (outN D U v\inN D U z).card).card ≤ law.upperCount ∧
+      law.degree ≤ (inN D U h).card ∧ law.missing ≤ (outN D U v\inN D U z).card ∧
       D h z=true ∧ D z b=true := by
   obtain ⟨y,ym,parents,sz,charge,low,high,h,hm,heavy,z,zm,hz,b,bm,zb⟩ := physical witness
   obtain ⟨zy,miss⟩ := mem_filter.mp zm
@@ -36,19 +36,19 @@ theorem receiver_root {D : CH.Digraph} {U : Finset ℕ} {law : ReceiverLaw} (wit
 
 /-- At a root that carries the count, an actual head covers the whole shell. -/
 theorem marked_full_head {D : CH.Digraph} {V : Finset ℕ} {q v : ℕ} {law : ReceiverLaw}
-    (free : QFree D V q) (vm : v∈V) (reg : OutEq law.degree D V)
+    (free : QFree D V q) (vm : v ∈ V) (reg : OutEq law.degree D V)
     (fit : FullWindow q law.degree law.shell law.missing law.lowerCount)
-    (size : (ball D V v 2\ball D V v 1).card=law.shell)
-    (many : law.lowerCount≤((ball D V v 2\ball D V v 1).filter
-      fun z=>law.missing≤(outN D V v\inN D V z).card).card) :
-    ∃g∈outN D V v,(ball D V v 2\ball D V v 1)⊆outN D V g ∧
+    (size : (ball D V v 2 \ ball D V v 1).card = law.shell)
+    (many : law.lowerCount ≤ ((ball D V v 2 \ ball D V v 1).filter
+      fun z => law.missing ≤ (outN D V v \ inN D V z).card).card) :
+    ∃g ∈ outN D V v,(ball D V v 2\ball D V v 1) ⊆ outN D V g ∧
       (outN D (outN D V v) g).card+(ball D V v 2\ball D V v 1).card=law.degree := by
   classical
   obtain ⟨cut,two,region,mult,cost,cover⟩ := fit
   have br := WeightedSD.boundary_regular_outside_pressure_region cut two region
   let H:=outN D V v
   let Y:=ball D V v 2\ball D V v 1
-  let X:=Y.filter fun z=>law.missing≤(H\inN D V z).card
+  let X:=Y.filter fun z=>law.missing ≤ (H\inN D V z).card
   have cap : law.degree*(Y.card+(law.degree-1)/q-law.degree)<X.card*law.missing := by
     change Y.card=law.shell at size
     rw [size]
@@ -65,8 +65,8 @@ theorem marked_full_head {D : CH.Digraph} {V : Finset ℕ} {q v : ℕ} {law : Re
 
 /-- A shell vertex seen by `g` never returns to `g` itself. -/
 theorem return_avoids_full {D : CH.Digraph} {V : Finset ℕ} {q v g z b : ℕ} (free : QFree D V q)
-    (cut : 3≤q) (gm : g∈outN D V v) (full : (ball D V v 2\ball D V v 1)⊆outN D V g)
-    (zm : z∈ball D V v 2\ball D V v 1) (zb : D z b=true) : b≠g := by
+    (cut : 3 ≤ q) (gm : g ∈ outN D V v) (full : (ball D V v 2 \ ball D V v 1) ⊆ outN D V g)
+    (zm : z ∈ ball D V v 2 \ ball D V v 1) (zb : D z b = true) : b ≠ g := by
   intro same
   subst b
   exact digonfree free (by omega) (mem_outN.mp gm).1 (ball_subset (mem_sdiff.mp zm).1)
@@ -74,8 +74,8 @@ theorem return_avoids_full {D : CH.Digraph} {V : Finset ℕ} {q v g z b : ℕ} (
 
 /-- The head it returns to does not point back to `g`. -/
 theorem return_not_back {D : CH.Digraph} {V : Finset ℕ} {q v g z b : ℕ} (free : QFree D V q)
-    (cut : 3≤q) (gm : g∈outN D V v) (full : (ball D V v 2\ball D V v 1)⊆outN D V g)
-    (zm : z∈ball D V v 2\ball D V v 1) (bm : b∈outN D V v) (zb : D z b=true) : D b g≠true := by
+    (cut : 3 ≤ q) (gm : g ∈ outN D V v) (full : (ball D V v 2 \ ball D V v 1) ⊆ outN D V g)
+    (zm : z ∈ ball D V v 2 \ ball D V v 1) (bm : b ∈ outN D V v) (zb : D z b = true) : D b g ≠ true := by
   intro bg
   have gv := (mem_outN.mp gm).1
   exact free g 3 (by decide) cut (.step (ball_subset (mem_sdiff.mp zm).1) (mem_outN.mp (full zm)).2
@@ -90,25 +90,25 @@ row count is on record. The first alternative names a further full head with
 no proof that it is new, so applying the rule to that head again would
 produce the same alternative without end. -/
 theorem marked_fork {D : CH.Digraph} {V : Finset ℕ} {q v g : ℕ} {law : ReceiverLaw}
-    (free : QFree D V q) (vm : v∈V) (reg : OutEq law.degree D V)
+    (free : QFree D V q) (vm : v ∈ V) (reg : OutEq law.degree D V)
     (fit : FullWindow q law.degree law.shell law.missing law.lowerCount)
-    (one : law.shell+(law.degree-1)/q=law.degree+1)
-    (size : (ball D V v 2\ball D V v 1).card=law.shell)
-    (many : law.lowerCount≤((ball D V v 2\ball D V v 1).filter
-      fun z=>law.missing≤(outN D V v\inN D V z).card).card)
-    (gm : g∈outN D V v) (full : (ball D V v 2\ball D V v 1)⊆outN D V g)
-    (_row : (outN D (outN D V v) g).card+(ball D V v 2\ball D V v 1).card=law.degree) :
-    (1<((outN D V v).filter fun a=>(ball D V v 2\ball D V v 1)⊆outN D V a).card ∧
-        ∃a∈outN D V v,a≠g ∧ (ball D V v 2\ball D V v 1)⊆outN D V a) ∨
-      (((outN D V v).filter fun a=>(ball D V v 2\ball D V v 1)⊆outN D V a)={g} ∧
-        ∀z∈ball D V v 2\ball D V v 1,∀b∈outN D V v,D z b=true → D g b≠true →
+    (one : law.shell + (law.degree - 1) / q = law.degree + 1)
+    (size : (ball D V v 2 \ ball D V v 1).card = law.shell)
+    (many : law.lowerCount ≤ ((ball D V v 2 \ ball D V v 1).filter
+      fun z => law.missing ≤ (outN D V v \ inN D V z).card).card)
+    (gm : g ∈ outN D V v) (full : (ball D V v 2 \ ball D V v 1) ⊆ outN D V g)
+    (_row : (outN D (outN D V v) g).card + (ball D V v 2 \ ball D V v 1).card = law.degree) :
+    (1<((outN D V v).filter fun a=>(ball D V v 2\ball D V v 1) ⊆ outN D V a).card ∧
+        ∃a ∈ outN D V v,a ≠ g ∧ (ball D V v 2\ball D V v 1) ⊆ outN D V a) ∨
+      (((outN D V v).filter fun a=>(ball D V v 2\ball D V v 1) ⊆ outN D V a)={g} ∧
+        ∀z ∈ ball D V v 2\ball D V v 1,∀b ∈ outN D V v,D z b=true → D g b ≠ true →
           Walk D (outN D V v) b g (q-1)) := by
   classical
   obtain ⟨cut,two,region,mult,cost,cover⟩ := fit
   have br := WeightedSD.boundary_regular_outside_pressure_region cut two region
   let H:=outN D V v
   let Y:=ball D V v 2\ball D V v 1
-  let X:=Y.filter fun z=>law.missing≤(H\inN D V z).card
+  let X:=Y.filter fun z=>law.missing ≤ (H\inN D V z).card
   have cap : law.degree*(Y.card+(law.degree-1)/q-law.degree)<X.card*law.missing := by
     change Y.card=law.shell at size
     rw [size]
@@ -116,7 +116,7 @@ theorem marked_fork {D : CH.Digraph} {V : Finset ℕ} {q v g : ℕ} {law : Recei
   have excess := high_head free (by omega) vm reg (X:=X) (filter_subset ..)
     (fun s sm=>(mem_filter.mp sm).2) cap
   have fork := full_or_returns free (by omega) vm reg gm mult br (by rw [size]; exact one) full excess
-  by_cases more : ∃a∈H,a≠g ∧ Y⊆outN D V a
+  by_cases more : ∃a ∈ H,a ≠ g ∧ Y ⊆ outN D V a
   · obtain ⟨a,ah,ne,af⟩ := more
     exact Or.inl ⟨one_lt_card.mpr ⟨a,mem_filter.mpr ⟨ah,af⟩,g,mem_filter.mpr ⟨gm,full⟩,ne⟩,a,ah,ne,af⟩
   · refine Or.inr ⟨?_,fork.resolve_left more⟩

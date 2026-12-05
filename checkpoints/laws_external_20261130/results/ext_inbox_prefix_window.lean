@@ -41,7 +41,7 @@ instance (q r : ℕ) (ws : List ℕ) (last : ℕ) : Decidable (RunBlock q r ws l
   unfold RunBlock; infer_instance
 
 theorem observed_width {D : CH.Digraph} {V : Finset ℕ} {u : ℕ} {ws : List ℕ}
-    (obs : ∀ i < ws.length, (layer D V (i+1) u).card=ws.getD i 0)
+    (obs : ∀ i < ws.length, (layer D V (i + 1) u).card = ws.getD i 0)
     {j : ℕ} (j1 : 1 ≤ j) (jl : j ≤ ws.length) : (bfs D V u j).card=width ws j := by
   have h := obs (j-1) (by omega)
   rw [show j-1+1=j by omega] at h
@@ -49,7 +49,7 @@ theorem observed_width {D : CH.Digraph} {V : Finset ℕ} {u : ℕ} {ws : List �
   exact h
 
 theorem observed_mass {D : CH.Digraph} {V : Finset ℕ} {u : ℕ} {ws : List ℕ}
-    (obs : ∀ i < ws.length, (layer D V (i+1) u).card=ws.getD i 0)
+    (obs : ∀ i < ws.length, (layer D V (i + 1) u).card = ws.getD i 0)
     {j : ℕ} (jl : j ≤ ws.length) : (puncture D V u j).card=mass ws j := by
   induction j with
   | zero => simp [mass,puncture]

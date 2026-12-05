@@ -206,13 +206,13 @@ root with the same heads, and the bank of a class is its heads. -/
 theorem no_thin_of_bank_count {i j a b A B a' b' π δ : ℕ} (free : QFree D V q) (hq : 2 ≤ q)
     (reg : ∀ v ∈ V, (outN D V v).card = q + 1) (hij : i + j ≤ q)
     (fa : ∀ v ∈ V, a ≤ (ball D V v i).card) (fb : ∀ v ∈ V, b ≤ (ball D V v j).card)
-    (fa' : ∀ v ∈ V, a' ≤ (ball D V v (i+1)).card) (fb' : ∀ v ∈ V, b' ≤ (ball D V v (j+1)).card)
+    (fa' : ∀ v ∈ V, a' ≤ (ball D V v (i + 1)).card) (fb' : ∀ v ∈ V, b' ≤ (ball D V v (j + 1)).card)
     (fat : ∀ v ∈ V, q + 1 ≤ (layer D V 2 v).card →
       A + B ≤ (ball D V v i).card + (ball D V v j).card)
     (fatpay : V.card + 1 ≤ A + B)
-    (heads : V.card + 1 + π + 2*(q+1) ≤ a' + b' + i + j)
+    (heads : V.card + 1 + π + 2 * (q + 1) ≤ a' + b' + i + j)
     (thinpay : V.card + 1 ≤ a + b + δ)
-    (pay : ∀ m, m * (δ + 1) < m * m + (q+1) * π) :
+    (pay : ∀ m, m * (δ + 1) < m * m + (q + 1) * π) :
     ∀ v ∈ V, q + 1 ≤ (layer D V 2 v).card := by
   set S := V.filter (fun v => (layer D V 2 v).card ≤ q) with hS
   set cls : ℕ → ℕ := fun u => (S.filter (fun w => outN D V w = outN D V u)).sup id with hcls

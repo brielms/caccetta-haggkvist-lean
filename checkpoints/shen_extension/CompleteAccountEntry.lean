@@ -18,7 +18,7 @@ def CompleteAccountInput (p : Input) (δ cap : ℕ) : Prop :=
 
 theorem complete_from_bad {p : Input} {target g mid top cap} (bad : Bad p)
     (room : PrimaryRoom (cutoff p) p.s p.n target g mid top cap)
-    (reserve : cap+5<3*(p.s-1)) (afford : 4*(p.s-cutoff p+1)<3*fullRowFloor (cutoff p) p.s)
+    (reserve : cap + 5 < 3*(p.s - 1)) (afford : 4 * (p.s - cutoff p + 1) < 3 * fullRowFloor (cutoff p) p.s)
     (prices : CompletePriceRoom (cutoff p) p.s) : CompleteAccountInput p (p.n-((p.s-1)+top)) cap := by
   obtain ⟨F,sub,reg,t,policy,C,A,mark,len,degree⟩ := remaining_from_input bad room reserve afford
   have free := qfree_sub sub (qfree_of_noShort bad.loopless bad.missing)

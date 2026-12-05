@@ -171,8 +171,8 @@ theorem shift_WB {G : CH.Digraph} {n q s : Nat} {ω : Nat → Nat} {a b : Nat} (
     have := outW_shift (G := G) (ω := ω) ha hb hab x
     by_cases hGb : G x b = true
     · have hGa := nest x hx hpx hGb
-      simp only [hGa, hGb, if_true, Nat.one_mul] at this; omega
-    · rw [if_neg hGb] at this
+      simp only [hGa, hGb, ite_true, Nat.one_mul] at this; omega
+    · rw [ite_eq_right hGb] at this
       split_ifs at this <;> omega
 
 /-- **Merge lemma.** Non-adjacent present `a, b` with `I(b) ⊆ I(a)`: if every weighted boundary graph on `G`
@@ -198,7 +198,7 @@ theorem merge_regular {G : CH.Digraph} {n q s : Nat} {ω : Nat → Nat} {a b : N
     have e := E1 x hx hpos1
     have o := outW_shift (G := G) (ω := ω) ha hb hab x
     have h0 := hW.out x hx hpx
-    rw [if_pos hGa, if_neg hGb] at o
+    rw [ite_eq_left hGa, ite_eq_right hGb] at o
     omega
   have W2 := shift_WB hW hb ha (Ne.symm hab) pb nest'
   have R2 := IH _ W2 (shift_supp ha (Ne.symm hab) pb pa)

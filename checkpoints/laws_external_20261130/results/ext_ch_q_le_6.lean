@@ -402,7 +402,7 @@ section Cycle
 variable {D : CH.Digraph} {W : Finset ℕ} {F : ℕ → ℕ} {g : ℕ}
 
 /-- Along a periodic arc sequence `F`, a walk of length `d` from `F n` to `F (n + d)`. -/
-theorem F_walk (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true) :
+theorem F_walk (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true) :
     ∀ n d, Walk D W (F n) (F (n + d)) d := by
   intro n d
   induction d with
@@ -412,7 +412,7 @@ theorem F_walk (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true) :
     simpa [Nat.add_assoc] using this
 
 /-- `F` is injective on windows shorter than the minimal closed-walk length `g`. -/
-theorem F_inj (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
+theorem F_inj (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true)
     (minw : ∀ c ℓ, 1 ≤ ℓ → ℓ < g → ¬ Walk D W c c ℓ) {x y : ℕ} (xy : x < y) (yx : y < x + g) :
     F x ≠ F y := by
   intro e
@@ -421,7 +421,7 @@ theorem F_inj (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
   exact minw _ _ (by omega) (by omega) w
 
 /-- Equal values of `F` at indices `≤ g + 1` differ by `0` or `g`. -/
-theorem F_eq (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
+theorem F_eq (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true)
     (minw : ∀ c ℓ, 1 ≤ ℓ → ℓ < g → ¬ Walk D W c c ℓ) (per : ∀ n, F (n + g) = F n) (g2 : 2 ≤ g)
     {x y : ℕ} (e : F x = F y) (hx : x ≤ g + 1) (hy : y ≤ g + 1) :
     x = y ∨ x = y + g ∨ y = x + g := by
@@ -443,7 +443,7 @@ theorem F_eq (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
 
 /-- **Reach along the cycle.** If `F i` reaches a cycle vertex `w` by a walk of length `ℓ ≥ 1`,
 then `w = F (i + d)` for some `1 ≤ d ≤ ℓ`. -/
-theorem F_reach (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
+theorem F_reach (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true)
     (minw : ∀ c ℓ, 1 ≤ ℓ → ℓ < g → ¬ Walk D W c c ℓ) (per : ∀ n, F (n + g) = F n)
     {i ℓ w : ℕ} (ig : i < g) (wc : ∃ j, j < g ∧ F j = w) (wk : Walk D W (F i) w ℓ) (l1 : 1 ≤ ℓ) :
     ∃ d, 1 ≤ d ∧ d ≤ ℓ ∧ F (i + d) = w := by
@@ -756,7 +756,7 @@ theorem periodic_of_closed {D : CH.Digraph} {X : Finset ℕ} {c g : ℕ} (g2 : 2
 
 /-- A periodic arc sequence with no shorter closed walk: its first `g` values are distinct. -/
 theorem cycle_card {D : CH.Digraph} {W : Finset ℕ} {F : ℕ → ℕ} {g : ℕ}
-    (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
+    (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true)
     (minw : ∀ c ℓ, 1 ≤ ℓ → ℓ < g → ¬ Walk D W c c ℓ) (per : ∀ n, F (n + g) = F n)
     (g2 : 2 ≤ g) : ((range g).image F).card = g := by
   rw [card_image_of_injOn, card_range]

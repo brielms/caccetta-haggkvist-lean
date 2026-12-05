@@ -9,11 +9,11 @@ positive area before the last two endpoint indices. The two endpoint excesses
 x,e and the allowance a are free. Only degree-three and degree-four CH enter. -/
 theorem flat_until_last_two {D : CH.Digraph} {V : Finset ℕ} {u q r k x e a : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (hr : 5 ≤ r) (slack : r+3 ≤ q) (k2 : 2 ≤ k) (time : k+2 ≤ q)
+    (hr : 5 ≤ r) (slack : r + 3 ≤ q) (k2 : 2 ≤ k) (time : k + 2 ≤ q)
     (flat : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card = r)
-    (pen : (bfs D V u k).card = r+x) (top : (bfs D V u (k+1)).card+x = r+e)
-    (prev : (puncture D V u k).card = r*k+x)
-    (terminal : (puncture D V u (k+1)).card = r*(k+1)+e)
+    (pen : (bfs D V u k).card = r + x) (top : (bfs D V u (k + 1)).card + x = r + e)
+    (prev : (puncture D V u k).card = r * k + x)
+    (terminal : (puncture D V u (k + 1)).card = r * (k + 1) + e)
     (three : CHdegAt q 3) (four : CHdegAt q 4) :
     r ≤ (bfs D V u (k+2)).card+e+a := by
   classical
@@ -80,9 +80,9 @@ theorem flat_until_last_two {D : CH.Digraph} {V : Finset ℕ} {u q r k x e a : �
 unit before k. Its smaller-degree inputs are the closed degree 3 and 4 laws. -/
 theorem positive_charged_area {D : CH.Digraph} {V : Finset ℕ} {u q r k a : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (hr : 5 ≤ r) (slack : r+3 ≤ q) (k2 : 2 ≤ k) (time : k+2 ≤ q)
-    (X : ℕ → ℕ) (count : ∀ i, i ≤ k+1 → (puncture D V u i).card = r*i+X i)
-    (fail : (bfs D V u (k+2)).card+X (k+1)+a < r) :
+    (hr : 5 ≤ r) (slack : r + 3 ≤ q) (k2 : 2 ≤ k) (time : k + 2 ≤ q)
+    (X : ℕ → ℕ) (count : ∀ i, i ≤ k + 1 → (puncture D V u i).card = r * i + X i)
+    (fail : (bfs D V u (k + 2)).card + X (k + 1) + a < r) :
     0 < ∑ i ∈ range k, X i := by
   classical
   by_contra! empty

@@ -4,14 +4,14 @@ namespace LeanCH.BR.SevenDegreeCapstoneEntry
 open Finset BRq3
 
 theorem at_cutoff {n r q} {D : CH.Digraph} (hn : 0 < n) (degree : 7 ≤ r)
-    (order : n ≤ 7*q) (loop : CH.Loopless D n) (minimum : CH.MinOutdegreeAtLeast D n r) :
+    (order : n ≤ 7 * q) (loop : CH.Loopless D n) (minimum : CH.MinOutdegreeAtLeast D n r) :
     CH.HasDirectedCycleAtMost D n q := by
   obtain ⟨cycle,hc,length⟩ := DotDegreeSeven.ch_degree_seven n D hn loop (Triangle24.minOut_mono degree minimum)
   exact ⟨cycle,hc,length.trans (by unfold CH.ceilDiv; omega)⟩
 
 /-- Deleting k labels loses at most k distinct heads per retained vertex. -/
 private theorem restrict_degree {D : CH.Digraph} {m n d r : ℕ}
-    (sub : m ≤ n) (room : d+(n-m) ≤ r) (deg : CH.MinOutdegreeAtLeast D n r) :
+    (sub : m ≤ n) (room : d + (n - m) ≤ r) (deg : CH.MinOutdegreeAtLeast D n r) :
     CH.MinOutdegreeAtLeast D m d := by
   classical
   intro v hv
@@ -37,9 +37,9 @@ private theorem restrict_degree {D : CH.Digraph} {m n d r : ℕ}
 /-- A proof at degree d and cutoff q transfers to every r ≥ d whose excess
 degree can cover all vertices beyond the solved order d*q. -/
 theorem transfer {n r d q} (hd : 0 < d) (hq : 0 < q)
-    (solved : ∀ m (G : CH.Digraph), 0 < m → m ≤ d*q → CH.Loopless G m →
+    (solved : ∀ m (G : CH.Digraph), 0 < m → m ≤ d * q → CH.Loopless G m →
       CH.MinOutdegreeAtLeast G m d → CH.HasDirectedCycleAtMost G m q)
-    (D : CH.Digraph) (hn : 0 < n) (degree : d ≤ r) (room : n+d ≤ d*q+r)
+    (D : CH.Digraph) (hn : 0 < n) (degree : d ≤ r) (room : n + d ≤ d * q + r)
     (loop : CH.Loopless D n) (minimum : CH.MinOutdegreeAtLeast D n r) :
     CH.HasDirectedCycleAtMost D n q := by
   let m := min n (d*q)
@@ -55,7 +55,7 @@ theorem transfer {n r d q} (hd : 0 < d) (hq : 0 < q)
       cycle.2.2.2⟩,length⟩
 
 theorem seven_window {n r q} {D : CH.Digraph} (hn : 0 < n) (hq : 0 < q)
-    (degree : 7 ≤ r) (room : n+7 ≤ 7*q+r)
+    (degree : 7 ≤ r) (room : n + 7 ≤ 7 * q + r)
     (loop : CH.Loopless D n) (minimum : CH.MinOutdegreeAtLeast D n r) :
     CH.HasDirectedCycleAtMost D n q :=
   transfer (by decide : 0<7) hq (fun _ _ hm bound => at_cutoff hm le_rfl bound)

@@ -159,7 +159,7 @@ theorem singleton_covered {s : ℕ} (X : ShenMinimumOrder.Source 3 s) (hs : 0 < 
 deletion are included, and a deleted label is never counted as a target. -/
 theorem triple_obstruction {D : CH.Digraph} {V B : Finset ℕ} {s : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s)
-    (room : V.card = 3*s) (none : BypassRepair.NoHost 3 (s-1))
+    (room : V.card = 3 * s) (none : BypassRepair.NoHost 3 (s - 1))
     (bv : B ⊆ V) (three : B.card = 3) :
     let U := V \ B
     let S := U.filter (fun c => 2 ≤ (outN D B c).card)

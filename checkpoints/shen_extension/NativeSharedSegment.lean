@@ -3,44 +3,44 @@ import checkpoints.shen_extension.CyclePortNative
 namespace LeanCH.BR.Closure.NativeSharedSegment
 open Finset BRq2 BRq3 BR45 BRsub ShenCycleSuccessor ShortestCycleWeights
 
-private theorem backwards {D C z} (closed : ∀i∈C,∀j∈C,D i j=true → D j z=true → D i z=true)
-    {a b len} (path : Walk D C a b len) (ac : a∈C) (ed : D b z=true) : D a z=true := by
+private theorem backwards {D C z} (closed : ∀ i ∈ C, ∀ j ∈ C, D i j = true → D j z = true → D i z = true)
+    {a b len} (path : Walk D C a b len) (ac : a ∈ C) (ed : D b z = true) : D a z=true := by
   induction path with
   | refl => exact ed
   | step j e _ ih => exact closed _ ac _ j e (ih j ed)
 
 /-- On each native shortest cycle there is an edge which admits an exterior
 continuation as well as the original one. -/
-theorem leaves {q n} (X : Model q n) (hq : 2≤q) {C} (c : Cycle X.D X.V q C) :
-    ∃u∈C,∃v∈C,∃z∈X.V\C,X.D u v=true ∧ X.D v z=true ∧ X.D u z=false ∧
-      ∃N,Cycle X.D X.V q N ∧ u∈N ∧ v∈N ∧ z∈N := by
+theorem leaves {q n} (X : Model q n) (hq : 2 ≤ q) {C} (c : Cycle X.D X.V q C) :
+    ∃u ∈ C,∃v ∈ C,∃z ∈ X.V\C,X.D u v=true ∧ X.D v z=true ∧ X.D u z=false ∧
+      ∃N,Cycle X.D X.V q N ∧ u ∈ N ∧ v ∈ N ∧ z ∈ N := by
   classical
   by_contra! no
   have uniform : OutUniform X.D X.V C := by
     intro a ac b bc z zv nz
-    have closed (i) (ic : i∈C) (j) (jc : j∈C) (ij : X.D i j=true) (jz : X.D j z=true) : X.D i z=true := by
+    have closed (i) (ic : i ∈ C) (j) (jc : j ∈ C) (ij : X.D i j=true) (jz : X.D j z=true) : X.D i z=true := by
       cases ez : X.D i z
       · obtain ⟨N,cn,inn,jn,zn⟩ := SaturatedCycleClasses.missing hq X.free X.sat
           (c.sub ic) (c.sub jc) zv ij jz (by simp [ez])
         exact (no i ic j jc z (mem_sdiff.mpr ⟨zv,nz⟩) ij jz ez N cn inn jn zn).elim
       · rfl
-    obtain ⟨_,_,ab,ba⟩ := MandatoryExcursion.segments (by omega : 1≤q) X.free c ac bc
+    obtain ⟨_,_,ab,ba⟩ := MandatoryExcursion.segments (by omega : 1 ≤ q) X.free c ac bc
     exact Bool.eq_iff_iff.mpr ⟨backwards closed ba bc,backwards closed ab ac⟩
   have sz := c.size
   have other := CyclePhaseFork.support_bound X hq
-  have proper : C≠X.V := fun eq => by rw [eq] at sz; omega
+  have proper : C ≠ X.V := fun eq => by rw [eq] at sz; omega
   exact X.prime C c.sub (by omega) proper ⟨uniform,outUniform_inUniform X.free X.sat c.sub uniform⟩
 
 /-- The last entrance into the second cycle leaves a suffix lying in both. -/
-private theorem last_entrance {D C N i j n} (p : Walk D C i j n) (ic : i∈C) (jn : j∈N) :
-    (i∈N ∧ Walk D (C∩N) i j n) ∨
-    ∃a∈C∩N,∃k∈C\N,D k a=true ∧ ∃l,l<n ∧ Walk D (C∩N) a j l := by
+private theorem last_entrance {D C N i j n} (p : Walk D C i j n) (ic : i ∈ C) (jn : j ∈ N) :
+    (i ∈ N ∧ Walk D (C∩N) i j n) ∨
+    ∃a ∈ C∩N,∃k ∈ C\N,D k a=true ∧ ∃l,l<n ∧ Walk D (C∩N) a j l := by
   classical
   induction p with
   | refl => exact Or.inl ⟨jn,.refl _⟩
   | @step i h j n hc ed _ ih =>
     rcases ih hc jn with ⟨hn,rest⟩ | ⟨a,an,k,kc,ka,l,le,walk⟩
-    · by_cases inm : i∈N
+    · by_cases inm : i ∈ N
       · exact Or.inl ⟨inm,.step (mem_inter.mpr ⟨hc,hn⟩) ed rest⟩
       · exact Or.inr ⟨h,mem_inter.mpr ⟨hc,hn⟩,i,mem_sdiff.mpr ⟨ic,inm⟩,ed,n,by omega,rest⟩
     · exact Or.inr ⟨a,an,k,kc,ka,l,by omega,walk⟩
@@ -52,27 +52,27 @@ structure Segment (D : CH.Digraph) (V : Finset ℕ) (q : ℕ) (C N : Finset ℕ)
     (a v k l s z d : ℕ) : Prop where
   cycle₁ : Cycle D V q C
   cycle₂ : Cycle D V q N
-  start : a∈C∩N
-  finish : v∈C∩N
-  parent₁ : k∈C\N
-  parent₂ : l∈N\C
-  head₁ : s∈C\N
-  head₂ : z∈N\C
+  start : a ∈ C∩N
+  finish : v ∈ C∩N
+  parent₁ : k ∈ C\N
+  parent₂ : l ∈ N\C
+  head₁ : s ∈ C\N
+  head₂ : z ∈ N\C
   edge₁ : D k a=true
   edge₂ : D l a=true
   exit₁ : D v s=true
   exit₂ : D v z=true
-  positive : 1≤d
-  bound : d≤q-1
+  positive : 1 ≤ d
+  bound : d ≤ q-1
   shared : Walk D (C∩N) a v d
 
-theorem on_cycle {q n} (X : Model q n) (hq : 2≤q) {C} (c : Cycle X.D X.V q C) :
+theorem on_cycle {q n} (X : Model q n) (hq : 2 ≤ q) {C} (c : Cycle X.D X.V q C) :
     ∃N a v k l s z d,Segment X.D X.V q C N a v k l s z d := by
   classical
   obtain ⟨u,uc,v,vc,z,zout,uv,vz,_,N,cn,un,vn,zn⟩ := leaves X hq c
   obtain ⟨s,sh⟩ := card_pos.mp (show 0<(outN X.D C v).card by rw [c.heads v vc]; decide)
   obtain ⟨sc,vs⟩ := mem_outN.mp sh
-  have sn : s∉N := by
+  have sn : s ∉ N := by
     intro h
     have eq := card_le_one.mp (cn.heads v vn).le _ (mem_outN.mpr ⟨h,vs⟩) _ (mem_outN.mpr ⟨zn,vz⟩)
     exact (mem_sdiff.mp zout).2 (eq ▸ sc)
@@ -83,17 +83,17 @@ theorem on_cycle {q n} (X : Model q n) (hq : 2≤q) {C} (c : Cycle X.D X.V q C) 
   · exact (sn bad).elim
   obtain ⟨l,lh⟩ := card_pos.mp (show 0<(inN X.D N a).card by rw [show (inN X.D N a).card=1 from cn.incoming a (mem_inter.mp aa).2]; decide)
   obtain ⟨ln,la⟩ := mem_inN.mp lh
-  have lc : l∉C := by
+  have lc : l ∉ C := by
     intro mem
-    have one : (inN X.D C a).card≤1 := (c.incoming a (mem_inter.mp aa).1).le
+    have one : (inN X.D C a).card ≤ 1 := (c.incoming a (mem_inter.mp aa).1).le
     have eq := card_le_one.mp one _ (mem_inN.mpr ⟨mem,la⟩) _ (mem_inN.mpr ⟨(mem_sdiff.mp kc).1,ka⟩)
     exact (mem_sdiff.mp kc).2 (eq ▸ ln)
-  have ap : a≠v := by
+  have ap : a ≠ v := by
     intro eq
-    have one : (inN X.D C v).card≤1 := (c.incoming v vc).le
+    have one : (inN X.D C v).card ≤ 1 := (c.incoming v vc).le
     have eq' := card_le_one.mp one _ (mem_inN.mpr ⟨(mem_sdiff.mp kc).1,eq ▸ ka⟩) _ (mem_inN.mpr ⟨uc,uv⟩)
     exact (mem_sdiff.mp kc).2 (eq'.symm ▸ un)
-  have dp : 1≤d := by
+  have dp : 1 ≤ d := by
     by_contra! zero
     have e : d=0 := by omega
     rw [e] at walk
@@ -104,8 +104,8 @@ theorem on_cycle {q n} (X : Model q n) (hq : 2≤q) {C} (c : Cycle X.D X.V q C) 
 
 #print axioms leaves
 #print axioms on_cycle
-private theorem suffix {D C i j m} (one : ∀i∈C,(outN D C i).card=1)
-    (path : Walk D C i j m) (ic : i∈C) {k n} (long : Walk D C i k n) (le : m≤n) :
+private theorem suffix {D C i j m} (one : ∀ i ∈ C, (outN D C i).card = 1)
+    (path : Walk D C i j m) (ic : i ∈ C) {k n} (long : Walk D C i k n) (le : m ≤ n) :
     Walk D C j k (n-m) := by
   induction path generalizing n with
   | refl => simpa using long
@@ -119,17 +119,17 @@ private theorem suffix {D C i j m} (one : ∀i∈C,(outN D C i).card=1)
         subst_vars
         simpa using ih hc tail (by omega)
 
-theorem complement {D V C q i j m} (hq : 1≤q) (free : QFree D V q) (c : Cycle D V q C)
-    (ic : i∈C) (path : Walk D C i j m) (le : m≤q+1) : Walk D C j i (q+1-m) := by
+theorem complement {D V C q i j m} (hq : 1 ≤ q) (free : QFree D V q) (c : Cycle D V q C)
+    (ic : i ∈ C) (path : Walk D C i j m) (le : m ≤ q + 1) : Walk D C j i (q+1-m) := by
   have full := (MandatoryExcursion.segments hq free c ic ic).2.2.1
   simp [MandatoryExcursion.span] at full
   exact suffix c.heads path ic full le
 
 theorem Segment.table {D V q C N a v k l s z d} (g : Segment D V q C N a v k l s z d)
-    (hq : 2≤q) (free : QFree D V q) :
+    (hq : 2 ≤ q) (free : QFree D V q) :
     let L := q-1-d
     Walk D C s k L ∧ Walk D N z l L ∧
-      ∀o∈({s,z} : Finset ℕ),∀p∈({k,l} : Finset ℕ),∀m<L,¬Walk D V o p m := by
+      ∀o ∈ ({s,z} : Finset ℕ),∀p ∈ ({k,l} : Finset ℕ),∀m<L,¬Walk D V o p m := by
   intro L
   have av := g.cycle₁.sub (mem_inter.mp g.start).1
   have vv := g.cycle₁.sub (mem_inter.mp g.finish).1
@@ -147,7 +147,7 @@ theorem Segment.table {D V q C N a v k l s z d} (g : Segment D V q C N a v k l s
     rcases hp with rfl|rfl
     · exact g.edge₁
     · exact g.edge₂
-  have vo : o∈V ∧ D v o=true := by
+  have vo : o ∈ V ∧ D v o=true := by
     simp only [mem_insert,mem_singleton] at ho
     rcases ho with rfl|rfl
     · exact ⟨g.cycle₁.sub (mem_sdiff.mp g.head₁).1,g.exit₁⟩
@@ -159,18 +159,18 @@ theorem Segment.table {D V q C N a v k l s z d} (g : Segment D V q C N a v k l s
 /-- Replacing the whole shared segment by one arc is safe at the indicated
 smaller cutoff. Both private returns survive and still have minimum length. -/
 theorem Segment.shortcut {D V q C N a v k l s z d} (g : Segment D V q C N a v k l s z d)
-    (hq : 2≤q) (free : QFree D V q) :
+    (hq : 2 ≤ q) (free : QFree D V q) :
     let Q := q+1-d
     let F := WeightedSD.insertArc D a v
-    2≤Q ∧ Q≤q ∧ (1<d → Q<q) ∧ QFree F V Q ∧ F a v=true ∧
+    2 ≤ Q ∧ Q ≤ q ∧ (1<d → Q<q) ∧ QFree F V Q ∧ F a v=true ∧
       Walk F V s k (Q-2) ∧ Walk F V z l (Q-2) := by
   intro Q F
   have dp := g.positive
   have le := g.bound
   have av := g.cycle₁.sub (mem_inter.mp g.start).1
   have vv := g.cycle₁.sub (mem_inter.mp g.finish).1
-  have range : 2≤Q ∧ Q≤q ∧ (1<d → Q<q) := by dsimp [Q]; omega
-  have safe : a∉ball D V v (Q-1) := by
+  have range : 2 ≤ Q ∧ Q ≤ q ∧ (1<d → Q<q) := by dsimp [Q]; omega
+  have safe : a ∉ ball D V v (Q-1) := by
     rintro hit
     obtain ⟨_,n,nq,path⟩ := mem_ball.mp hit
     dsimp [Q] at nq

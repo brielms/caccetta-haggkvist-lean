@@ -7,12 +7,12 @@ open Finset BRq2 BRq3 ExtMarkedPuncture ExtTightDipAndWindow
 entire column of the variable-radius reach relation, or any subset of it. -/
 theorem pair_column_cap {D : CH.Digraph} {V Pred : Finset ℕ} {u q r k h e d x : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (kq : k+2 ≤ q) (nq : (bfs D V u (k+1)).card ≤ 2*q)
-    (hp : 1 ≤ h) (hn : h ≤ (bfs D V u (k+1)).card)
-    (width : (bfs D V u (k+1)).card+d ≤ r+h)
-    (safe : 1 ≤ e ∨ (bfs D V u (k+1)).card ≤ q)
-    (d2 : 2 ≤ d) (dq : d ≤ q) (win : 2*d-5 ≤ q) (dk : d ≤ k+2)
-    (short : (bfs D V u (k+2)).card+e < r) (xu : x ∈ puncture D V u k)
+    (kq : k + 2 ≤ q) (nq : (bfs D V u (k + 1)).card ≤ 2 * q)
+    (hp : 1 ≤ h) (hn : h ≤ (bfs D V u (k + 1)).card)
+    (width : (bfs D V u (k + 1)).card + d ≤ r + h)
+    (safe : 1 ≤ e ∨ (bfs D V u (k + 1)).card ≤ q)
+    (d2 : 2 ≤ d) (dq : d ≤ q) (win : 2 * d - 5 ≤ q) (dk : d ≤ k + 2)
+    (short : (bfs D V u (k + 2)).card + e < r) (xu : x ∈ puncture D V u k)
     (pred : ∀ y ∈ Pred, y ∈ puncture D V u k ∧ y ≠ x ∧
       ∃ n ≤ k, Walk D (puncture D V u k) y x n) :
     Pred.card+1+d*(q-k) ≤ (puncture D V u k).card+h+h*(d-(e+1))+((bfs D V u (k+1)).card-q) := by

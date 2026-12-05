@@ -14,14 +14,15 @@ run_cmd do
 EOF
 printf '\nChecking capstone syntax with all imports\n'
 lake env lean -DwarningAsError=true "$parse_check"
+strict_opts=(-DautoImplicit=false -DrelaxedAutoImplicit=false -Dweak.linter.style.whitespace=true -Dlinter.deprecated=true)
 for module in PackingForwardReplay FamilyWorklistReplay HeadSlotReplay MarkedRepairReplayTest \
   RankedContractionReplayTest WakeAfterPremiseTest RootLowerQuotasTest ReceiverMarkedRootTest DistinctReceiverReplayTest RecursivePrefixReplayTest CatalogLinearReplayTest CatalogSyncReplayTest \
   CatalogFamilyPaymentsTest IntegratedGraphRulesTest; do
   printf '\nChecking %s\n' "$module"
-  lake env lean "$src/$module.lean"
+  lake env lean "${strict_opts[@]}" "$src/$module.lean"
 done
 printf '\nChecking the Gate 6 missed-target rules on labelled graphs\n'
-lake env lean -DwarningAsError=true checkpoints/gate6/MissedTargetReplayTest.lean
+lake env lean "${strict_opts[@]}" -DwarningAsError=true checkpoints/gate6/MissedTargetReplayTest.lean
 for check in --list --checks --audit-guards --shen-window; do
   printf '\nRunning root catalog %s\n' "$check"
   lake env lean --run "$src/RunCHRuleCatalog.lean" "$check"

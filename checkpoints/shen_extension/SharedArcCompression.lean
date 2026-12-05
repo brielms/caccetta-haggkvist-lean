@@ -6,7 +6,7 @@ open Finset Matrix BRq2 BRq3 BR45 WeightedSD ShenCycleSuccessor ShortestCycleWei
 open MarkedCyclePeeling SharedArcExpansion SharedArcBarrier SharedArcComponentExchange FiniteCutInverse
 open scoped Matrix
 
-private theorem mono {D F J} (incl : F ⊆ J) {i j : ℕ} (old : graph D F i j=true) :
+private theorem mono {D F J} (incl : F ⊆ J) {i j : ℕ} (old : graph D F i j = true) :
     graph D J i j=true := by
   obtain ⟨A,h⟩ := active.mp old
   obtain ⟨af,ia,ja,ij⟩ := mem_col.mp h
@@ -31,7 +31,7 @@ theorem competitor {q n} (X : Model q n) (small : SmallerSmallRow q X.V.card)
   have subB {u v} (e : graph X.D (insert B F) u v=true) : G u v=true :=
     mono (insert_subset_insert B (subset_insert M F)) e
   obtain ⟨w,wn,_,strong⟩ := strict_witness_of_not_smallRow bad
-  have strongG (i) (iv : i∈X.V) : mass X.V w < WeightedSD.row q G X.V w i := by
+  have strongG (i) (iv : i ∈ X.V) : mass X.V w < WeightedSD.row q G X.V w i := by
     apply (strong i iv).trans_le
     exact add_le_add le_rfl (mul_le_mul_of_nonneg_left
       (outW_mono_graph (fun _ _ _ _ h => subB h) wn iv) (Nat.cast_nonneg q))

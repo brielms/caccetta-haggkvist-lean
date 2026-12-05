@@ -8,7 +8,7 @@ open Finset BRq2 BRq3 BR45 BypassRepair
 two to the k labels at exactly k steps. Split the target set into two halves. -/
 theorem binary_ancestor {D : CH.Digraph} {V : Finset ℕ} (live : V.Nonempty)
     (pair : ∀ u ∈ V, ∀ v ∈ V, ∃ w ∈ V, D w u = true ∧ D w v = true)
-    (k : ℕ) {S : Finset ℕ} (sub : S ⊆ V) (small : S.card ≤ 2^k) :
+    (k : ℕ) {S : Finset ℕ} (sub : S ⊆ V) (small : S.card ≤ 2 ^ k) :
     ∃ w ∈ V, ∀ a ∈ S, Walk D V w a k := by
   classical
   induction k generalizing S with
@@ -31,7 +31,7 @@ theorem binary_ancestor {D : CH.Digraph} {V : Finset ℕ} (live : V.Nonempty)
     obtain ⟨y,yv,wy⟩ := ih (sdiff_subset.trans sub) smallB
     obtain ⟨w,wv,ex,ey⟩ := pair x xv y yv
     refine ⟨w,wv,fun a ha => ?_⟩
-    by_cases inA : a∈A
+    by_cases inA : a ∈ A
     · exact .step xv ex (wx a inA)
     · exact .step yv ey (wy a (mem_sdiff.mpr ⟨ha,inA⟩))
 
@@ -40,7 +40,7 @@ ancestor reaching a whole predecessor set would consequently return to itself. -
 theorem indegree_of_binary_return {D V q} (free : QFree D V q) (live : V.Nonempty)
     (hq : 1 ≤ q)
     (pair : ∀ u ∈ V, ∀ v ∈ V, ∃ w ∈ V, D w u = true ∧ D w v = true)
-    {p} (pv : p∈V) : 2^(q-1) < (inN D V p).card := by
+    {p} (pv : p ∈ V) : 2^(q-1) < (inN D V p).card := by
   by_contra! small
   obtain ⟨w,wv,walk⟩ := binary_ancestor live pair (q-1) (show inN D V p ⊆ V from fun _ h => (mem_inN.mp h).1) small
   obtain ⟨u,uv,up,uw⟩ := pair p pv w wv
@@ -50,24 +50,24 @@ theorem indegree_of_binary_return {D V q} (free : QFree D V q) (live : V.Nonempt
 /-- In the two-label bank band, every indegree and hence the regular
 outdegree exceed 2^(q-1). -/
 theorem exponential_at_two {q s} (X : ShenMinimumOrder.Source q s) (reg : OutEq s X.D X.V)
-    (hq : 2 ≤ q) (hs : 2 ≤ s) (order : X.V.card=q*(s-1)+2) (none : NoHost q (s-1)) :
+    (hq : 2 ≤ q) (hs : 2 ≤ s) (order : X.V.card = q * (s - 1) + 2) (none : NoHost q (s - 1)) :
     (∀ p ∈ X.V, 2^(q-1) < (inN X.D X.V p).card) ∧ 2^(q-1) < s := by
   have ep : DotDegreeSeven.Endpoint q (s-1) :=
     fun D V free live size deg => none D V live size.le free deg
   have cover := DotDegreeEight.pair_cover_of_endpoint ep (by omega) (by omega) X.free order
     (by simpa only [show s-1+1=s by omega] using reg)
-  have pair (u) (uv : u∈X.V) (v) (vv : v∈X.V) :
-      ∃ w∈X.V,X.D w u=true ∧ X.D w v=true := by
+  have pair (u) (uv : u ∈ X.V) (v) (vv : v ∈ X.V) :
+      ∃ w ∈ X.V,X.D w u=true ∧ X.D w v=true := by
     by_cases eq : u=v
     · subst v
       obtain ⟨w,wv,e,_⟩ := ShenCycleSuccessor.fixed_parent X hq (by omega) uv
       exact ⟨w,wv,e,e⟩
     · exact cover _ uv _ vv eq
-  have low (u) (uv : u∈X.V) := indegree_of_binary_return X.free X.nonempty (by omega) pair uv
+  have low (u) (uv : u ∈ X.V) := indegree_of_binary_return X.free X.nonempty (by omega) pair uv
   refine ⟨low,?_⟩
-  have count : (∑ v∈X.V, (outN X.D X.V v).card) = ∑ v∈X.V,(inN X.D X.V v).card :=
+  have count : (∑ v ∈ X.V, (outN X.D X.V v).card) = ∑ v ∈ X.V,(inN X.D X.V v).card :=
     Compose.ThinRigid.sum_out_eq_sum_in X.D X.V
-  have bound : (∑ _v∈X.V,(2^(q-1)+1)) ≤ ∑ v∈X.V,(inN X.D X.V v).card :=
+  have bound : (∑ _v ∈ X.V,(2^(q-1)+1)) ≤ ∑ v ∈ X.V,(inN X.D X.V v).card :=
     sum_le_sum (fun v vv => low v vv)
   rw [← count,sum_congr rfl (fun u uv => reg u uv)] at bound
   simp only [sum_const,smul_eq_mul] at bound

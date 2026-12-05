@@ -69,13 +69,13 @@ theorem funnel_false {D : CH.Digraph} {V : Finset ℕ} {q r c j n x y : ℕ} (X 
     (small : ∀ m, j ≤ m → m ≤ n → (X m).card ≤ q)
     (width : ∀ m, j ≤ m → m ≤ n → (X m).card ≤ r + ex m)
     (quota : ∀ m, j ≤ m → m < n → ∀ v ∈ X m, r ≤ (outN D V v).card)
-    (keep : ∀ m, j ≤ m → m < n → ∀ v ∈ X m, outN D V v ⊆ X m ∪ X (m+1))
+    (keep : ∀ m, j ≤ m → m < n → ∀ v ∈ X m, outN D V v ⊆ X m ∪ X (m + 1))
     (reach : ∀ m, j ≤ m → m ≤ n → ∀ σ ∈ X m, Sink D (X m) σ →
       ∃ k, k ≤ n - m + c ∧ Walk D V σ x k)
     (arc : D x y = true) (ym : y ∈ X j)
     (deepEnough : 2 + (n - j) + c ≤ q)
     (exEnough : ∀ m, j ≤ m → m < n → ex m + 1 + (n - j) + c ≤ q)
-    (budget : r + c + ∑ m ∈ Ico j (n+1), ex m ≤ q) : False := by
+    (budget : r + c + ∑ m ∈ Ico j (n + 1), ex m ≤ q) : False := by
   classical
   set a := q - (n - j) - c with ha
   let G : ℕ → Finset ℕ := fun m => (X m).filter (fun z => Walk D V y z (m - j))
@@ -127,13 +127,13 @@ theorem funnel_false {D : CH.Digraph} {V : Finset ℕ} {q r c j n x y : ℕ} (X 
 /-- **Reach through a unit-wide layer.** Flat `L 0 … L (g-1)` (`1 ≤ g`), `|L g| = r + 1`,
 `|L (g+1)| = r`, `r + 2 ≤ q`, `g + 2 ≤ q`. Every sink of `A = L (g-1)` reaches every row of
 `L (g+1)` within `3` steps, and every row of `B = L g` within `r + 2` steps. -/
-theorem wide_reach {D V q r g} (L : ℕ→Finset ℕ) (free : QFree D V q)
+theorem wide_reach {D V q r g} (L : ℕ → Finset ℕ) (free : QFree D V q)
     (hr : 0 < r) (hq : r + 2 ≤ q) (time : g + 2 ≤ q) (g1 : 1 ≤ g)
-    (sub : ∀ (i : ℕ), L i⊆V) (size : ∀ (i : ℕ), i < g → (L i).card=r)
-    (wide : (L g).card = r + 1) (flat1 : (L (g+1)).card = r)
-    (quota : ∀ (i : ℕ), i ≤ g → ∀v∈L i,r ≤ (outN D V v).card)
-    (step : ∀ (i : ℕ), i ≤ g → ∀v∈L i, ∀x∈outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x∈L j)
-    (par : 1 ≤ g → ∀ x ∈ L g, ∃ p ∈ L (g-1), D p x = true) :
+    (sub : ∀ (i : ℕ), L i ⊆ V) (size : ∀ (i : ℕ), i < g → (L i).card = r)
+    (wide : (L g).card = r + 1) (flat1 : (L (g + 1)).card = r)
+    (quota : ∀ (i : ℕ), i ≤ g → ∀ v ∈ L i, r ≤ (outN D V v).card)
+    (step : ∀ (i : ℕ), i ≤ g → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x ∈ L j)
+    (par : 1 ≤ g → ∀ x ∈ L g, ∃ p ∈ L (g - 1), D p x = true) :
     (∀ σ ∈ L (g-1), Sink D (L (g-1)) σ → ∀ w ∈ L (g+1), ∃ k, k ≤ 3 ∧ Walk D V σ w k) ∧
     (∀ z ∈ L g, ∀ w ∈ L (g+1), ∃ k, k ≤ r + 2 ∧ Walk D V z w k) := by
   classical
@@ -313,7 +313,7 @@ theorem funnel_flat {D : CH.Digraph} {V : Finset ℕ} {q r c j n x y : ℕ} (X :
     (small : ∀ m, j ≤ m → m ≤ n → (X m).card ≤ q)
     (width : ∀ m, j ≤ m → m ≤ n → (X m).card ≤ r)
     (quota : ∀ m, j ≤ m → m < n → ∀ v ∈ X m, r ≤ (outN D V v).card)
-    (keep : ∀ m, j ≤ m → m < n → ∀ v ∈ X m, outN D V v ⊆ X m ∪ X (m+1))
+    (keep : ∀ m, j ≤ m → m < n → ∀ v ∈ X m, outN D V v ⊆ X m ∪ X (m + 1))
     (reach : ∀ m, j ≤ m → m ≤ n → ∀ σ ∈ X m, Sink D (X m) σ →
       ∃ k, k ≤ n - m + c ∧ Walk D V σ x k)
     (arc : D x y = true) (ym : y ∈ X j)
@@ -324,14 +324,14 @@ theorem funnel_flat {D : CH.Digraph} {V : Finset ℕ} {q r c j n x y : ℕ} (X :
 /-- **The delayed unit dip.** True BFS layers (`par`, `step`), `q`-free: `L 0 … L (g-1)` of width
 `r` (`1 ≤ g`), `|L g| = r + 1`, `|L (g+t)| = r` for `1 ≤ t ≤ b` (`1 ≤ b`), `|L (g+b+1)| ≤ r - 1`.
 Impossible when `r + b + 2 ≤ q` and `g + b + 3 ≤ q`. -/
-theorem delayed_dip_false {D V q r g b} (L : ℕ→Finset ℕ) (free : QFree D V q)
+theorem delayed_dip_false {D V q r g b} (L : ℕ → Finset ℕ) (free : QFree D V q)
     (hr : 0 < r) (hq : r + b + 2 ≤ q) (time : g + b + 3 ≤ q) (g1 : 1 ≤ g) (b1 : 1 ≤ b)
-    (sub : ∀ (i : ℕ), L i⊆V) (size : ∀ (i : ℕ), i < g → (L i).card=r)
-    (wide : (L g).card = r + 1) (flat : ∀ t, 1 ≤ t → t ≤ b → (L (g+t)).card = r)
-    (dip : (L (g+b+1)).card + 1 ≤ r)
-    (quota : ∀ (i : ℕ), i ≤ g + b → ∀v∈L i,r ≤ (outN D V v).card)
-    (step : ∀ (i : ℕ), i ≤ g + b → ∀v∈L i, ∀x∈outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x∈L j)
-    (par : ∀ x ∈ L g, ∃ p ∈ L (g-1), D p x = true) : False := by
+    (sub : ∀ (i : ℕ), L i ⊆ V) (size : ∀ (i : ℕ), i < g → (L i).card = r)
+    (wide : (L g).card = r + 1) (flat : ∀ t, 1 ≤ t → t ≤ b → (L (g + t)).card = r)
+    (dip : (L (g + b + 1)).card + 1 ≤ r)
+    (quota : ∀ (i : ℕ), i ≤ g + b → ∀ v ∈ L i, r ≤ (outN D V v).card)
+    (step : ∀ (i : ℕ), i ≤ g + b → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x ∈ L j)
+    (par : ∀ x ∈ L g, ∃ p ∈ L (g - 1), D p x = true) : False := by
   classical
   obtain ⟨reachA, reachB⟩ := wide_reach L free hr (by omega) (by omega) g1 sub size wide
     (flat 1 le_rfl b1) (fun i hi => quota i (by omega)) (fun i hi => step i (by omega)) (fun _ => par)
@@ -472,16 +472,16 @@ theorem funnel_leak {D : CH.Digraph} {V : Finset ℕ} {q r c j n y : ℕ} (X Z :
     (ex : ℕ → ℕ) (free : QFree D V q) (jn : j ≤ n) (sub : ∀ m, X m ⊆ V)
     (small : ∀ m, j ≤ m → m ≤ n → (X m).card ≤ q)
     (widthJ : (X j).card ≤ r + ex j)
-    (widthUp : ∀ m, j ≤ m → m < n → (X (m+1)).card + (Z m).card ≤ r + ex (m+1))
+    (widthUp : ∀ m, j ≤ m → m < n → (X (m + 1)).card + (Z m).card ≤ r + ex (m + 1))
     (quota : ∀ m, j ≤ m → m < n → ∀ v ∈ X m, r ≤ (outN D V v).card)
-    (keep : ∀ m, j ≤ m → m < n → ∀ v ∈ X m, outN D V v ⊆ X m ∪ X (m+1) ∪ Z m)
+    (keep : ∀ m, j ≤ m → m < n → ∀ v ∈ X m, outN D V v ⊆ X m ∪ X (m + 1) ∪ Z m)
     (reach : ∀ m, j ≤ m → m ≤ n → ∀ σ ∈ X m, Sink D (X m) σ →
       ∃ k, 1 ≤ k ∧ k ≤ n - m + c ∧ Walk D V σ y k)
     (ym : y ∈ X j) (deepEnough : 1 + (n - j) + c ≤ q)
     (leak : ∀ m, j ≤ m → m < n → ∀ G ⊆ X m, G.Nonempty →
       (∀ z ∈ G, Deep D (X m) (q + 1 - (n - j) - c) z) →
       (X m).card + (Z m).card < G.card + (q - (n - j) - c) + r)
-    (budget : r + c + ∑ m ∈ Ico j (n+1), ex m ≤ q + 1) : False := by
+    (budget : r + c + ∑ m ∈ Ico j (n + 1), ex m ≤ q + 1) : False := by
   classical
   set a := q + 1 - (n - j) - c with ha
   let G : ℕ → Finset ℕ := fun m => (X m).filter (fun z => Walk D V y z (m - j))
@@ -578,14 +578,14 @@ theorem sink_count {D : CH.Digraph} {X : Finset ℕ} {q a : ℕ} (free : QFree D
 open scoped Classical in
 /-- **The split of a unit-wide layer.** `Z` = rows of `B = L g` with a head in `A = L (g-1)`. Then
 `|Z| ≤ #sinks(A)` and `B \ Z` keeps its heads in `(B \ Z) ∪ L (g+1)`. -/
-theorem wide_split {D V q r g} (L : ℕ→Finset ℕ) (Z : Finset ℕ) (free : QFree D V q)
+theorem wide_split {D V q r g} (L : ℕ → Finset ℕ) (Z : Finset ℕ) (free : QFree D V q)
     (hr : 0 < r) (hq : r + 2 ≤ q) (time : g + 2 ≤ q) (g1 : 1 ≤ g)
-    (sub : ∀ (i : ℕ), L i⊆V) (size : ∀ (i : ℕ), i < g → (L i).card=r)
+    (sub : ∀ (i : ℕ), L i ⊆ V) (size : ∀ (i : ℕ), i < g → (L i).card = r)
     (wide : (L g).card = r + 1)
-    (quota : ∀ (i : ℕ), i ≤ g → ∀v∈L i,r ≤ (outN D V v).card)
-    (step : ∀ (i : ℕ), i ≤ g → ∀v∈L i, ∀x∈outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x∈L j)
-    (par : 1 ≤ g → ∀ x ∈ L g, ∃ p ∈ L (g-1), D p x = true)
-    (hZ : ∀ z, z ∈ Z ↔ z ∈ L g ∧ ∃ y ∈ L (g-1), D z y = true) :
+    (quota : ∀ (i : ℕ), i ≤ g → ∀ v ∈ L i, r ≤ (outN D V v).card)
+    (step : ∀ (i : ℕ), i ≤ g → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x ∈ L j)
+    (par : 1 ≤ g → ∀ x ∈ L g, ∃ p ∈ L (g - 1), D p x = true)
+    (hZ : ∀ z, z ∈ Z ↔ z ∈ L g ∧ ∃ y ∈ L (g - 1), D z y = true) :
     Z.card ≤ ((L (g-1)).filter (Sink D (L (g-1)))).card ∧
     (∀ v ∈ L g \ Z, outN D V v ⊆ (L g \ Z) ∪ L (g+1)) := by
   classical
@@ -676,23 +676,23 @@ open scoped Classical in
 `A = L (g-1)`, `|Z| ≤ #sinks(A)`, and every `A`-sink reaching every row of `L (g+1)` within `K` steps;
 then `C_t = L (g+t)` flat for `1 ≤ t ≤ b`, `|L (g+b+1)| ≤ r - 1`. Impossible under the displayed
 inequalities. For `g = 0` take `Z = ∅` (the `A`-hypotheses are then vacuous). -/
-theorem delayed_core {D V q r g b E K} (L : ℕ→Finset ℕ) (B0 Z : Finset ℕ) (free : QFree D V q)
+theorem delayed_core {D V q r g b E K} (L : ℕ → Finset ℕ) (B0 Z : Finset ℕ) (free : QFree D V q)
     (hr : 0 < r) (b1 : 1 ≤ b) (hK : 2 ≤ K)
     (hqE : r + K + E ≤ q) (deepF : g + b + K + E ≤ q) (deepZ : b + K + E + 2 ≤ q)
     (leakF : r + 2 * (g + b + K) ≤ 2 * q + 3) (leakZ : r + 2 * (b + K) + 1 ≤ 2 * q)
     (sub : ∀ i, L i ⊆ V) (size : ∀ i, i < g → (L i).card = r)
-    (flat : ∀ t, 1 ≤ t → t ≤ b → (L (g+t)).card = r)
-    (dip : (L (g+b+1)).card + 1 ≤ r)
+    (flat : ∀ t, 1 ≤ t → t ≤ b → (L (g + t)).card = r)
+    (dip : (L (g + b + 1)).card + 1 ≤ r)
     (quota : ∀ i, i ≤ g + b → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, i ≤ g + b → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
     (b0sub : B0 ⊆ L g) (split : ∀ v ∈ L g, v ∈ B0 ∨ v ∈ Z)
     (width : B0.card + Z.card ≤ r + E)
-    (keepF : ∀ m, m + 1 < g → ∀ v ∈ L m, outN D V v ⊆ L m ∪ L (m+1))
-    (keepA : 1 ≤ g → ∀ v ∈ L (g-1), outN D V v ⊆ L (g-1) ∪ B0 ∪ Z)
-    (keepB : ∀ v ∈ B0, outN D V v ⊆ B0 ∪ L (g+1))
-    (zret : ∀ z ∈ Z, 1 ≤ g ∧ ∃ y ∈ L (g-1), D z y = true)
-    (zsinks : Z.card ≤ ((L (g-1)).filter (Sink D (L (g-1)))).card)
-    (reachA : 1 ≤ g → ∀ σ ∈ L (g-1), Sink D (L (g-1)) σ → ∀ w ∈ L (g+1),
+    (keepF : ∀ m, m + 1 < g → ∀ v ∈ L m, outN D V v ⊆ L m ∪ L (m + 1))
+    (keepA : 1 ≤ g → ∀ v ∈ L (g - 1), outN D V v ⊆ L (g - 1) ∪ B0 ∪ Z)
+    (keepB : ∀ v ∈ B0, outN D V v ⊆ B0 ∪ L (g + 1))
+    (zret : ∀ z ∈ Z, 1 ≤ g ∧ ∃ y ∈ L (g - 1), D z y = true)
+    (zsinks : Z.card ≤ ((L (g - 1)).filter (Sink D (L (g - 1)))).card)
+    (reachA : 1 ≤ g → ∀ σ ∈ L (g - 1), Sink D (L (g - 1)) σ → ∀ w ∈ L (g + 1),
       ∃ k, k ≤ K ∧ Walk D V σ w k) : False := by
   classical
   have cardC : ∀ i, g + 1 ≤ i → i ≤ g + b → (L i).card = r := fun i i1 i2 => by

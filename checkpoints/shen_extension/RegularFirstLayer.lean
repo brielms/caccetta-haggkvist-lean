@@ -61,13 +61,13 @@ variable {D : CH.Digraph} {V : Finset ℕ} {q : ℕ}
 
 /-- A boundary host is in-regular, by the supplied boundary law. -/
 theorem host_in {t : ℕ} (law : Closure.BoundaryHub.QBoundaryInRegular q t) {S : Finset ℕ}
-    (free : QFree D S q) (size : S.card = q*t + 1) (paid : ∀ x ∈ S, t ≤ (outN D S x).card) :
+    (free : QFree D S q) (size : S.card = q * t + 1) (paid : ∀ x ∈ S, t ≤ (outN D S x).card) :
     ∀ x ∈ S, (inN D S x).card = t :=
   law D S free size paid
 
 /-- **Host regularity.** A boundary host keeps exactly `t` heads inside on every row. -/
 theorem host_out {t : ℕ} (law : Closure.BoundaryHub.QBoundaryInRegular q t) {S : Finset ℕ}
-    (free : QFree D S q) (size : S.card = q*t + 1) (paid : ∀ x ∈ S, t ≤ (outN D S x).card) :
+    (free : QFree D S q) (size : S.card = q * t + 1) (paid : ∀ x ∈ S, t ≤ (outN D S x).card) :
     ∀ x ∈ S, (outN D S x).card = t := by
   have inn := host_in law free size paid
   have sum := BR45.sum_out_in D S
@@ -138,7 +138,7 @@ theorem second_ball_floor {d y : ℕ} (free : QFree D V q) (hq : 2 ≤ q) (hd : 
 
 /-- A label of shell `k + 2` has a parent in shell `k + 1`. -/
 theorem layer_parent {v w k : ℕ} (vv : v ∈ V)
-    (hw : w ∈ ball D V v (k+2) \ ball D V v (k+1)) :
+    (hw : w ∈ ball D V v (k + 2) \ ball D V v (k + 1)) :
     ∃ p ∈ ball D V v (k+1) \ ball D V v k, D p w = true := by
   obtain ⟨wb, off⟩ := mem_sdiff.mp hw
   obtain ⟨wv, j, hj, walk⟩ := mem_ball.mp wb
@@ -231,7 +231,7 @@ theorem lack_card {v x : ℕ} (free : QFree D V q) (hq : 2 ≤ q) (vv : v ∈ V)
 having at most `q t + 1` labels. If some first-layer row misses the second-layer label `y`, some
 row that misses `y` has a first-layer head that heads `y`. -/
 theorem transition {t v y : ℕ} (none : NoHost q t) (free : QFree D V q) (vv : v ∈ V)
-    (host : ((ball D V v 1).erase v).card ≤ q*t + 1)
+    (host : ((ball D V v 1).erase v).card ≤ q * t + 1)
     (paid : ∀ x ∈ (ball D V v 1).erase v, t ≤ (outN D ((ball D V v 1).erase v) x).card)
     (hy : y ∈ ball D V v 2 \ ball D V v 1)
     (miss : ∃ x ∈ (ball D V v 1).erase v, y ∈ lack D V v x) :
@@ -323,7 +323,7 @@ theorem ordinary_bound {t' r v : ℕ} (none : NoHost q t') (free : QFree D V q) 
     (degree : ∀ x ∈ V, r ≤ (outN D V x).card) (vv : v ∈ V) {K : Finset ℕ}
     (hK : ∀ x ∈ (ball D V v 1).erase v, lack D V v x ⊆ K)
     (live : ((ball D V v 2 \ ball D V v 1) \ K).Nonempty)
-    (small : ((ball D V v 2 \ ball D V v 1) \ K).card ≤ q*t') :
+    (small : ((ball D V v 2 \ ball D V v 1) \ K).card ≤ q * t') :
     r + 1 + (priv D V v K).card ≤ t' + K.card + (ball D V v 3 \ ball D V v 2).card := by
   classical
   have ov : (ball D V v 2 \ ball D V v 1) \ K ⊆ V :=
@@ -392,12 +392,12 @@ theorem regular_witness {t t' r s z σ v : ℕ} (free : QFree D V q) (hq : 3 ≤
     (exact : ∀ x ∈ V, (outN D V x).card = r)
     (law : Closure.BoundaryHub.QBoundaryInRegular q t) (ht : t ≤ q) (t1 : 1 ≤ t)
     (none : NoHost q t) (none' : NoHost q t') (vv : v ∈ V)
-    (host : ((ball D V v 1).erase v).card = q*t + 1)
+    (host : ((ball D V v 1).erase v).card = q * t + 1)
     (paid : ∀ x ∈ (ball D V v 1).erase v, t ≤ (outN D ((ball D V v 1).erase v) x).card)
     (hs : (ball D V v 2 \ ball D V v 1).card = s) (hz : (ball D V v 3 \ ball D V v 2).card = z)
-    (shell : s + t = r + 1) (quota : s ≤ q*t' + 2)
-    (pos : σ < 2*t + 1 + s + z) (wide : z < s * (2*t + 1 + s + z - σ))
-    (deep : z + t' + 1 < 2 * (2*t + 1 + s + z - σ) + r) :
+    (shell : s + t = r + 1) (quota : s ≤ q * t' + 2)
+    (pos : σ < 2 * t + 1 + s + z) (wide : z < s * (2 * t + 1 + s + z - σ))
+    (deep : z + t' + 1 < 2 * (2 * t + 1 + s + z - σ) + r) :
     ∃ x ∈ (ball D V v 1).erase v, σ < (ball D V x 2).card := by
   classical
   obtain ⟨A, hA⟩ : ∃ A, A = 2*t + 1 + s + z - σ := ⟨_, rfl⟩
@@ -487,12 +487,12 @@ at least `z` labels, lower quotas `t`, `t'` with `r + 1 - t ≤ q t' + 2`, the b
 `(q, t)`. Writing `A = r + t + 2 + z - σ`: if `σ < r + t + 2 + z`, `z < (r + 1 - t) A` and
 `z + t' + 1 < 2 A + r`, then not every first head has a two-ball of at most `σ` labels. -/
 theorem regular_regime {t t' r σ z v : ℕ} (free : QFree D V q) (hq : 3 ≤ q)
-    (exact : ∀ x ∈ V, (outN D V x).card = r) (hr : r = q*t + 1)
+    (exact : ∀ x ∈ V, (outN D V x).card = r) (hr : r = q * t + 1)
     (law : Closure.BoundaryHub.QBoundaryInRegular q t) (ht : t ≤ q) (t1 : 1 ≤ t)
     (none : NoHost q t) (none' : NoHost q t') (vv : v ∈ V)
-    (two : (ball D V v 2).card = 2*r + 2 - t)
+    (two : (ball D V v 2).card = 2 * r + 2 - t)
     (paid : ∀ x ∈ (ball D V v 1).erase v, t ≤ (outN D ((ball D V v 1).erase v) x).card)
-    (third : z ≤ (ball D V v 3 \ ball D V v 2).card) (quota : r + 1 - t ≤ q*t' + 2)
+    (third : z ≤ (ball D V v 3 \ ball D V v 2).card) (quota : r + 1 - t ≤ q * t' + 2)
     (pos : σ < r + t + 2 + z) (wide : z < (r + 1 - t) * (r + t + 2 + z - σ))
     (deep : z + t' + 1 < 2 * (r + t + 2 + z - σ) + r)
     (cap : ∀ x ∈ (ball D V v 1).erase v, (ball D V x 2).card ≤ σ) : False := by
@@ -735,7 +735,7 @@ theorem third_floor {r a b d z v : ℕ} (free : QFree D V q) (hq : 4 ≤ q)
     (degree : ∀ x ∈ V, r ≤ (outN D V x).card) (floor : ∀ x ∈ V, a ≤ (ball D V x 2).card)
     (vv : v ∈ V) (one : (ball D V v 1).card = r + 1) (two : (ball D V v 2).card = b)
     (hd : d ≤ q) (d1 : 1 ≤ d) (low : d + z ≤ r)
-    (arith : (b - 1) * b < 2 * (r * (a - z) + (b - r - 1) * (2*d + 1))) :
+    (arith : (b - 1) * b < 2 * (r * (a - z) + (b - r - 1) * (2 * d + 1))) :
     b + z + 1 ≤ (ball D V v 3).card := by
   classical
   by_contra! few
@@ -768,7 +768,7 @@ row of the second layer heads the first layer. -/
 theorem returner_exists {r d' v : ℕ} (none : NoHost q d') (free : QFree D V q) (hq : 3 ≤ q)
     (degree : ∀ x ∈ V, r ≤ (outN D V x).card) (vv : v ∈ V)
     (live : (ball D V v 2 \ ball D V v 1).Nonempty)
-    (small : (ball D V v 2 \ ball D V v 1).card ≤ q*d')
+    (small : (ball D V v 2 \ ball D V v 1).card ≤ q * d')
     (low : d' + (ball D V v 3 \ ball D V v 2).card ≤ r) :
     ∃ y ∈ ball D V v 2 \ ball D V v 1, ∃ x ∈ (ball D V v 1).erase v, D y x = true := by
   classical

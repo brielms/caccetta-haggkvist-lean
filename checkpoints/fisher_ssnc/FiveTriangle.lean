@@ -119,8 +119,8 @@ private theorem rep_ok : catalog.reps.all (fun l => l.all (symNeg (cert.raw 171 
   simp only [catalog,repTable,BinTree.all,List.all_nil,reps0Ok, reps80Ok, reps112Ok, reps84Ok, reps340Ok, reps148Ok, reps420Ok, reps88Ok, reps344Ok, reps360Ok, reps1Ok, reps81Ok, reps5Ok, reps21Ok, reps69Ok, reps85Ok, reps341Ok, reps1365Ok, reps117Ok, reps149Ok, reps181Ok, reps361Ok, reps681Ok, reps6Ok, reps70Ok, reps86Ok, reps150Ok, reps10Ok, reps74Ok, reps90Ok, reps346Ok, reps122Ok, reps138Ok, reps154Ok, reps410Ok, reps426Ok, reps186Ok, reps1498Ok, reps1530Ok, reps30Ok, reps1374Ok, reps3Ok, reps23Ok, reps343Ok, reps1367Ok, reps363Ok, reps683Ok, reps2027Ok, reps63Ok, reps1407Ok, reps4095Ok,Bool.and_self]
 
 /-- Exact finite triangle bound from five-vertex flags, including repeated vertices. -/
-theorem ch_q3_171_500 {n r : ℕ} (G : CH.Digraph) (hn : 0<n) (hl : CH.Loopless G n)
-    (hd : CH.MinOutdegreeAtLeast G n r) (hr : 171*n ≤ 500*r) : CH.HasDirectedCycleAtMost G n 3 := by
+theorem ch_q3_171_500 {n r : ℕ} (G : CH.Digraph) (hn : 0 < n) (hl : CH.Loopless G n)
+    (hd : CH.MinOutdegreeAtLeast G n r) (hr : 171 * n ≤ 500 * r) : CH.HasDirectedCycleAtMost G n 3 := by
   apply triangle_of_catalog cert catalog tripleGram singleGram rep_ok _ n r G hn hl hd hr
   intro a b c
   cases a <;> cases b <;> cases c

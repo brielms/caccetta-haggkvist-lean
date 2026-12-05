@@ -12,8 +12,8 @@ theorem far_level_clock {D : CH.Digraph} {V : Finset ℕ} {L Y : ℕ → Finset 
     (YL : ∀ ℓ, j ≤ ℓ → ℓ ≤ k - 1 → Y ℓ ⊆ L ℓ)
     (Ycl : ∀ ℓ, j ≤ ℓ → ℓ ≤ k - 1 → ∀ v ∈ Y ℓ, outN D V v ⊆ Y ℓ ∪ L (ℓ + 1))
     (qY : ∀ ℓ, j ≤ ℓ → ℓ ≤ k - 1 → ∀ v ∈ Y ℓ, r ≤ (outN D V v).card)
-    (coreFloor : ∀ ℓ, j ≤ ℓ → ℓ+1 ≤ k-1 → ∀ v ∈ Y ℓ, ∀ n, Near D V y n v →
-      (β : ℤ) - n - ((k-(ℓ+1) : ℕ) : ℤ) - suffixExcess L r (ℓ+1) k ≤ ((Y (ℓ+1)).card : ℤ))
+    (coreFloor : ∀ ℓ, j ≤ ℓ → ℓ + 1 ≤ k - 1 → ∀ v ∈ Y ℓ, ∀ n, Near D V y n v →
+      (β : ℤ) - n - ((k - (ℓ + 1) : ℕ) : ℤ) - suffixExcess L r (ℓ + 1) k ≤ ((Y (ℓ + 1)).card : ℤ))
     (hN : (L k).card ≤ r) (xN : x ∈ L k) (far : ¬ Near D V y β x) :
     ∀ i ℓ, ℓ + i = k - 1 → j ≤ ℓ → ∀ v ∈ Y ℓ, ∀ n, Near D V y n v →
       ((β : ℤ) - (n : ℤ) - (i : ℤ) - suffixExcess L r ℓ k ≤ ((above (h ℓ) (Y ℓ) v).card : ℤ)) ∧
@@ -97,8 +97,8 @@ theorem far_contra_clock {D : CH.Digraph} {V : Finset ℕ} {L Y : ℕ → Finset
     (YL : ∀ ℓ, j ≤ ℓ → ℓ ≤ k - 1 → Y ℓ ⊆ L ℓ)
     (Ycl : ∀ ℓ, j ≤ ℓ → ℓ ≤ k - 1 → ∀ v ∈ Y ℓ, outN D V v ⊆ Y ℓ ∪ L (ℓ + 1))
     (qY : ∀ ℓ, j ≤ ℓ → ℓ ≤ k - 1 → ∀ v ∈ Y ℓ, r ≤ (outN D V v).card)
-    (coreFloor : ∀ ℓ, j ≤ ℓ → ℓ+1 ≤ k-1 → ∀ v ∈ Y ℓ, ∀ n, Near D V y n v →
-      (β : ℤ) - n - ((k-(ℓ+1) : ℕ) : ℤ) - suffixExcess L r (ℓ+1) k ≤ ((Y (ℓ+1)).card : ℤ))
+    (coreFloor : ∀ ℓ, j ≤ ℓ → ℓ + 1 ≤ k - 1 → ∀ v ∈ Y ℓ, ∀ n, Near D V y n v →
+      (β : ℤ) - n - ((k - (ℓ + 1) : ℕ) : ℤ) - suffixExcess L r (ℓ + 1) k ≤ ((Y (ℓ + 1)).card : ℤ))
     (hN : (L k).card ≤ r) (xN : x ∈ L k) (far : ¬ Near D V y β x) (yj : y ∈ Y j)
     (hC : (C : ℤ) ≤ (β : ℤ) - ((k - 1 - j : ℕ) : ℤ) - suffixExcess L r j k)
     (big : 2 * (Y j).card ≤ C * (C + 1)) : False := by
@@ -128,18 +128,18 @@ theorem layer_time {D : CH.Digraph} {V : Finset ℕ} {u j m y v n : ℕ}
 of the remaining suffix and the extra time g, independent of depth. -/
 theorem bfs_reach {D : CH.Digraph} {V : Finset ℕ} {u q r k j g C x y : ℕ}
     {Y : ℕ → Finset ℕ}
-    (free : QFree D V q) (hu : u∈V) (deg : ∀ v∈V, r ≤ (outN D V v).card)
-    (gap : j+2≤k) (sub : ∀ m, j ≤ m → m<k → Y m ⊆ bfs D V u m)
-    (acyc : ∀ m, j ≤ m → m<k → (Y m).card≤q)
-    (closed : ∀ m, j ≤ m → m<k → ∀ v∈Y m, outN D V v ⊆ Y m ∪ bfs D V u (m+1))
-    (room : ∀ m, j<m → m<k → (g:ℤ)-suffixExcess (bfs D V u) r m k ≤ ((Y m).card:ℤ))
-    (start : (C:ℤ) ≤ (g:ℤ)-suffixExcess (bfs D V u) r j k)
-    (tri : 2*(Y j).card ≤ C*(C+1))
-    (top : (bfs D V u k).card≤r) (xt : x ∈ bfs D V u k) (ys : y∈Y j) :
+    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (gap : j + 2 ≤ k) (sub : ∀ m, j ≤ m → m < k → Y m ⊆ bfs D V u m)
+    (acyc : ∀ m, j ≤ m → m < k → (Y m).card ≤ q)
+    (closed : ∀ m, j ≤ m → m < k → ∀ v ∈ Y m, outN D V v ⊆ Y m ∪ bfs D V u (m + 1))
+    (room : ∀ m, j < m → m < k → (g : ℤ) - suffixExcess (bfs D V u) r m k ≤ ((Y m).card : ℤ))
+    (start : (C : ℤ) ≤ (g : ℤ) - suffixExcess (bfs D V u) r j k)
+    (tri : 2 * (Y j).card ≤ C * (C + 1))
+    (top : (bfs D V u k).card ≤ r) (xt : x ∈ bfs D V u k) (ys : y ∈ Y j) :
     Near D V y (k-1-j+g) x := by
   classical
-  have ranks (m : ℕ) : ∃ h : ℕ → ℕ, j ≤ m → m≤k-1 →
-      ∀ a∈Y m, ∀ b∈Y m, D a b=true → h a<h b := by
+  have ranks (m : ℕ) : ∃ h : ℕ → ℕ, j ≤ m → m ≤ k-1 →
+      ∀ a ∈ Y m, ∀ b ∈ Y m, D a b=true → h a<h b := by
     by_cases ok : j ≤ m ∧ m<k
     · obtain ⟨h,up⟩ := ExtTightDipAndWindow.exists_rank (Y m)
         (free.mono_set ((sub m ok.1 ok.2).trans (bfs_sub hu m))) (acyc m ok.1 ok.2)

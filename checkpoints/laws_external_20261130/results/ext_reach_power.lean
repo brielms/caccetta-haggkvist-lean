@@ -5,39 +5,39 @@ open Finset BRq2 BRq3 ExtRowInduction
 
 /-- Positive bounded walks inside W, with distinct endpoints. -/
 noncomputable def power (D : CH.Digraph) (W : Finset ℕ) (t : ℕ) : CH.Digraph := by
-  classical exact fun x y => decide (x≠y ∧ ∃ m, 1≤m ∧ m≤t ∧ Walk D W x y m)
+  classical exact fun x y => decide (x ≠ y ∧ ∃ m, 1 ≤ m ∧ m ≤ t ∧ Walk D W x y m)
 
 theorem lift_walk {D : CH.Digraph} {W T : Finset ℕ} {t a b n : ℕ}
     (w : Walk (power D W t) T a b n) :
-    ∃ l, n≤l ∧ l≤n*t ∧ Walk D W a b l := by
+    ∃ l, n ≤ l ∧ l ≤ n*t ∧ Walk D W a b l := by
   classical
   induction w with
   | refl a => exact ⟨0,by omega,by simp,.refl a⟩
   | @step a b z n _ edge _ ih =>
-    obtain ⟨_,m,hm,mt,ab⟩ : a≠b ∧ ∃ m, 1≤m ∧ m≤t ∧ Walk D W a b m := by
+    obtain ⟨_,m,hm,mt,ab⟩ : a ≠ b ∧ ∃ m, 1 ≤ m ∧ m ≤ t ∧ Walk D W a b m := by
       simpa [power] using edge
     obtain ⟨l,nl,lt,bz⟩ := ih
     exact ⟨m+l,by omega,by rw [Nat.add_mul,one_mul]; omega,ab.append bz⟩
 
 theorem free_power {D : CH.Digraph} {W T : Finset ℕ} {q c t : ℕ}
-    (free : QFree D W q) (budget : c*t≤q) : QFree (power D W t) T c := by
+    (free : QFree D W q) (budget : c * t ≤ q) : QFree (power D W t) T c := by
   intro u m m1 mc w
   obtain ⟨l,ml,lt,ww⟩ := lift_walk w
   have := Nat.mul_le_mul_right t mc
   exact free u l (by omega) (by omega) ww
 
 theorem power_order {D : CH.Digraph} {W T : Finset ℕ} {q c t b : ℕ}
-    (free : QFree D W q) (budget : c*t≤q) (ne : T.Nonempty)
-    (reached : ∀ z ∈ T, b≤(outN (power D W t) T z).card) (ch : CHdegAt c b) :
+    (free : QFree D W q) (budget : c * t ≤ q) (ne : T.Nonempty)
+    (reached : ∀ z ∈ T, b ≤ (outN (power D W t) T z).card) (ch : CHdegAt c b) :
     c*b<T.card := ch _ T ne reached (free_power free budget)
 
 theorem power_order_region {D : CH.Digraph} {W T : Finset ℕ} {q c t b : ℕ}
-    (free : QFree D W q) (budget : c*t≤q) (ne : T.Nonempty)
-    (reached : ∀ z ∈ T, b≤(outN (power D W t) T z).card) (b5 : 5≤b) (cut : 2*b-4≤c) :
+    (free : QFree D W q) (budget : c * t ≤ q) (ne : T.Nonempty)
+    (reached : ∀ z ∈ T, b ≤ (outN (power D W t) T z).card) (b5 : 5 ≤ b) (cut : 2 * b - 4 ≤ c) :
     c*b<T.card := power_order free budget ne reached (ExtDeepFloor.ch_two_more b5 cut)
 
 theorem power_two_traversals {D : CH.Digraph} {W T : Finset ℕ} {q t : ℕ}
-    (free : QFree D W q) (budget : 2*t≤q) (ne : T.Nonempty) :
+    (free : QFree D W q) (budget : 2 * t ≤ q) (ne : T.Nonempty) :
     ∃ z ∈ T, 2*(outN (power D W t) T z).card < T.card := by
   classical
   let F := power D W t

@@ -19,7 +19,7 @@ theorem receiverMass_nonneg {M : ℚ} (hM : 0 ≤ M) (y z : ℕ) : 0 ≤ receive
 theorem receiverMass_supported {T : Finset ℕ} {y : ℕ} (hy : y ∈ T) (M : ℚ)
     {z : ℕ} (hz : z ∉ T) : receiverMass y M z = 0 := by
   have hn : z ≠ y := fun he => hz (he ▸ hy)
-  simp only [receiverMass, if_neg hn]
+  simp only [receiverMass, ite_eq_right hn]
 
 theorem single_receiver_parent_credit {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     {v y x : ℕ} {C : Finset (ℕ × ℕ)} (hy : y ∈ outN D V v)
@@ -30,7 +30,7 @@ theorem single_receiver_parent_credit {q : ℕ} {D : CH.Digraph} {V : Finset ℕ
       q * mass (splitNew q D V v C x) a := by
   rcases hcover with hsafe | hnew
   · have hn : y ∉ splitBlocked q D V v C x := fun h => (mem_sdiff.mp h).2 hsafe
-    rw [mass_receiverMass, if_neg hn, mul_zero]
+    rw [mass_receiverMass, ite_eq_right hn, mul_zero]
     apply mul_nonneg (Nat.cast_nonneg _)
     exact mass_nonneg (fun z hz => ha z (outN_subset (mem_filter.mp (mem_sdiff.mp hz).1).1))
   · exact minimum_new_head_pays a (receiverMass y (a v)) ha hmin
@@ -44,7 +44,7 @@ theorem single_receiver_parent_credit_of_mass {q : ℕ} {D : CH.Digraph} {V : Fi
       q * mass (splitNew q D V v C x) a := by
   rcases hcover with hsafe | hmass
   · have hn : y ∉ splitBlocked q D V v C x := fun h => (mem_sdiff.mp h).2 hsafe
-    rw [mass_receiverMass, if_neg hn, mul_zero]
+    rw [mass_receiverMass, ite_eq_right hn, mul_zero]
     apply mul_nonneg (Nat.cast_nonneg _)
     exact mass_nonneg (fun z hz => ha z (outN_subset (mem_filter.mp (mem_sdiff.mp hz).1).1))
   · have hB : mass (splitBlocked q D V v C x) (receiverMass y (a v)) ≤ a v := by
@@ -76,16 +76,16 @@ theorem single_receiver_strict_child_rows {q : ℕ} (hq : 2 ≤ q)
   have hrow := hr x hxV
   rw [splitTransfer_row hq hf hv hC a (receiverMass y (a v)) hs hm hx]
   by_cases hp : x ∈ inN D V v
-  · rw [splitGain, if_pos hp]
+  · rw [splitGain, ite_eq_left hp]
     have hcredit := single_receiver_parent_credit_of_mass a ha hM (hcover x hp)
     linarith
-  · rw [splitGain, if_neg hp]
+  · rw [splitGain, ite_eq_right hp]
     by_cases hne : (cutHeads V C x).Nonempty
     · obtain ⟨s, hsC⟩ := hne
       have hxy := hfunded x s (mem_filter.mp hsC).2
       have hyH : y ∈ outN D V x ∩ outN D V v :=
         mem_inter.mpr ⟨mem_outN.mpr ⟨outN_subset hy, hxy⟩, hy⟩
-      rw [mass_receiverMass, if_pos hyH]
+      rw [mass_receiverMass, ite_eq_left hyH]
       have hcut := hpaid x hxV ⟨s, hsC⟩
       linarith [hα x]
     · have he := not_nonempty_iff_eq_empty.mp hne
@@ -198,16 +198,16 @@ theorem single_receiver_child_rows_nondecreasing {q : ℕ} (hq : 2 ≤ q)
   intro x hx
   rw [splitTransfer_row hq hf hv hC a (receiverMass y (a v)) hs hm hx]
   by_cases hp : x ∈ inN D V v
-  · rw [splitGain, if_pos hp]
+  · rw [splitGain, ite_eq_left hp]
     have hcredit := single_receiver_parent_credit_of_mass a ha (ha v hv) (hcover x hp)
     linarith
-  · rw [splitGain, if_neg hp]
+  · rw [splitGain, ite_eq_right hp]
     by_cases hne : (cutHeads V C x).Nonempty
     · obtain ⟨s, hsC⟩ := hne
       have hxy := hfunded x s (mem_filter.mp hsC).2
       have hyH : y ∈ outN D V x ∩ outN D V v :=
         mem_inter.mpr ⟨mem_outN.mpr ⟨outN_subset hy, hxy⟩, hy⟩
-      rw [mass_receiverMass, if_pos hyH]
+      rw [mass_receiverMass, ite_eq_left hyH]
       have hcut := mul_le_mul_of_nonneg_left
         (hpaid x (mem_erase.mp hx).2 ⟨s, hsC⟩) (Nat.cast_nonneg q : (0 : ℚ) ≤ q)
       linarith [hα x]
@@ -259,7 +259,7 @@ theorem single_receiver_boundary_cover_impossible {q : ℕ} (hq : 2 ≤ q)
   have hnotH : y ∉ outN D V y ∩ outN D V v := by
     intro h
     exact loopfree hf hq1 hyV (mem_outN.mp (mem_inter.mp h).1).2
-  rw [splitGain, if_neg hnotP, hcuts, mass_receiverMass, if_neg hnotH] at he
+  rw [splitGain, ite_eq_right hnotP, hcuts, mass_receiverMass, ite_eq_right hnotH] at he
   simp only [receiverMass, ite_true, mass, sum_empty, mul_zero, add_zero, sub_zero] at he
   change row q D V a y + a v = mass V a at he
   linarith [hr y hyV]

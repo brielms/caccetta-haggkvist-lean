@@ -6,22 +6,22 @@ open Finset BRq2 BRq3 BR45 BRsGen ExteriorPacking ShellCycleSupply ConsecutiveSh
 
 /-- Count distinct physical supports once, with an independent charge for
 ordered pairs of source vertices using the same support. -/
-theorem count {D V q r c} {S T : Finset ℕ} (free : QFree D V q) (cut : c+2≤q)
-    (reg : OutEq r D V) (sv : S⊆V) (tv : T⊆V)
-    (rows : ∀u∈S, ∀x∈outN D V u, Rooted D V x (outN D V u) ∧ x∈T)
-    (width : ∀u∈S,(N2 D V u).card≤r-1+c) :
-    ∃g,g≤S.card ∧ (S.Nonempty → 0<g) ∧ g*r≤T.card*((c+1)*2^c) ∧
-      2*(S.card-g)≤(DotClonePairCompletion.orderedIncomparable D V q).card := by
+theorem count {D V q r c} {S T : Finset ℕ} (free : QFree D V q) (cut : c + 2 ≤ q)
+    (reg : OutEq r D V) (sv : S ⊆ V) (tv : T ⊆ V)
+    (rows : ∀ u ∈ S, ∀ x ∈ outN D V u, Rooted D V x (outN D V u) ∧ x ∈ T)
+    (width : ∀ u ∈ S, (N2 D V u).card ≤ r - 1+c) :
+    ∃g,g ≤ S.card ∧ (S.Nonempty → 0<g) ∧ g*r ≤ T.card*((c+1)*2^c) ∧
+      2*(S.card-g) ≤ (DotClonePairCompletion.orderedIncomparable D V q).card := by
   classical
   let F := S.image (outN D V)
-  let rel := fun (C : Finset ℕ) (x : ℕ)=> x∈C
-  have frows C (cm : C∈F) : C⊆T ∧ C.card=r := by
+  let rel := fun (C : Finset ℕ) (x : ℕ)=> x ∈ C
+  have frows C (cm : C ∈ F) : C ⊆ T ∧ C.card=r := by
     obtain ⟨u,um,rfl⟩ := mem_image.mp cm
     exact ⟨fun a am=>(rows u um a am).2,reg u (sv um)⟩
-  have left C (cm : C∈F) : r≤(T.bipartiteAbove rel C).card := by
+  have left C (cm : C ∈ F) : r ≤ (T.bipartiteAbove rel C).card := by
     rw [←(frows C cm).2]
     exact card_le_card (fun a am=>(mem_bipartiteAbove _).mpr ⟨(frows C cm).1 am,am⟩)
-  have right x (xm : x∈T) : (F.bipartiteBelow rel x).card≤(c+1)*2^c := by
+  have right x (xm : x ∈ T) : (F.bipartiteBelow rel x).card ≤ (c+1)*2^c := by
     apply CycleRowMultiplicity.physical_multiplicity free cut (d:=r)
     · intro C cm
       obtain ⟨inF,xc⟩ := (mem_bipartiteBelow _).mp cm
@@ -35,7 +35,7 @@ theorem count {D V q r c} {S T : Finset ℕ} (free : QFree D V q) (cut : c+2≤q
       obtain ⟨u,us,rfl⟩ := mem_image.mp ((mem_bipartiteBelow _).mp cm).1
       rw [head_exterior free (by omega) (sv us)]
       exact width u us
-  have bound : F.card*r≤T.card*((c+1)*2^c) := by
+  have bound : F.card*r ≤ T.card*((c+1)*2^c) := by
     have lo := sum_le_sum left
     have hi := sum_le_sum right
     have eq := sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow (s:=F) (t:=T) rel
@@ -58,12 +58,12 @@ theorem count {D V q r c} {S T : Finset ℕ} (free : QFree D V q) (cut : c+2≤q
 
 /-- A low row owes one slot. A high row owns one extra slot. Distinct
 cycle supports cost more rows than their maximum shared multiplicity. -/
-theorem positive_balance {V S T : Finset ℕ} {score : ℕ→ℕ} {base missed r m : ℕ}
-    (sv : S⊆V) (tv : T⊆V) (apart : Disjoint S T)
-    (short : ∀x∈S,base≤score x+1) (ordinary : ∀x∈V\S,base≤score x)
-    (high : ∀x∈T,base+1≤score x) (cap : missed+(∑x∈V,score x)≤V.card*base)
-    (supply : ∃g,g≤S.card ∧ (S.Nonempty → 0<g) ∧ g*r≤T.card*m ∧ 2*(S.card-g)≤missed)
-    (gain : m<r) : S=∅ := by
+theorem positive_balance {V S T : Finset ℕ} {score : ℕ → ℕ} {base missed r m : ℕ}
+    (sv : S ⊆ V) (tv : T ⊆ V) (apart : Disjoint S T)
+    (short : ∀ x ∈ S, base ≤ score x + 1) (ordinary : ∀ x ∈ V \ S, base ≤ score x)
+    (high : ∀ x ∈ T, base + 1 ≤ score x) (cap : missed + (∑ x ∈ V, score x) ≤ V.card * base)
+    (supply : ∃ g, g ≤ S.card ∧ (S.Nonempty → 0 < g) ∧ g * r ≤ T.card * m ∧ 2 * (S.card - g) ≤ missed)
+    (gain : m < r) : S=∅ := by
   by_contra ne
   obtain ⟨g,gs,pos,rows,holes⟩ := supply
   have gp := pos (nonempty_iff_ne_empty.mpr ne)
@@ -71,7 +71,7 @@ theorem positive_balance {V S T : Finset ℕ} {score : ℕ→ℕ} {base missed r
     by_contra! contrary
     exact (Nat.not_lt_of_ge (rows.trans (Nat.mul_le_mul_right m contrary)))
       (Nat.mul_lt_mul_of_pos_left gain gp)
-  have off : T⊆V\S := fun x xm=>mem_sdiff.mpr ⟨tv xm,fun xs=>disjoint_left.mp apart xs xm⟩
+  have off : T ⊆ V\S := fun x xm=>mem_sdiff.mpr ⟨tv xm,fun xs=>disjoint_left.mp apart xs xm⟩
   have paidS := sum_le_sum short
   have paidT := RetainedRadiusLayers.add_layer (f:=fun _=>base) (g:=score) off ordinary high
   rw [sum_const_nat (fun _ _=>rfl),sum_add_distrib,sum_const_nat (fun _ _=>rfl)] at paidS

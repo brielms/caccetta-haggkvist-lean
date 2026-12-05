@@ -6,22 +6,22 @@ open Finset BRq2 BRq3 BR45 BypassRepair CHRuleCatalog AvoidedHeadQuota Compromis
 /-- Class counts yield a physical head covering the whole shell at the
 same marked root as the undercharge and the exceptional return. -/
 theorem full_at {D U q t} {law : ReceiverLaw} (witness : law.on D U) (free : QFree D U q)
-    (cut : 3≤q) (reg : OutEq law.degree D U) (mult : law.degree=q*t+1)
+    (cut : 3 ≤ q) (reg : OutEq law.degree D U) (mult : law.degree = q * t+1)
     (boundary : Compose.Boundary.BoundaryRegular q t)
-    (cost : law.degree*(law.shell+t-law.degree)<law.lowerCount*law.missing)
-    (cover : law.shell+t≤law.degree+1) :
-    ∃v∈U, let H:=outN D U v
+    (cost : law.degree * (law.shell + t - law.degree) < law.lowerCount * law.missing)
+    (cover : law.shell + t ≤ law.degree + 1) :
+    ∃v ∈ U, let H:=outN D U v
            let Y:=ball D U v 2 \ ball D U v 1
-           let X:=Y.filter fun z=>law.missing≤(H\inN D U z).card
+           let X:=Y.filter fun z=>law.missing ≤ (H\inN D U z).card
            (inN D U v).card=law.parents ∧ Y.card=law.shell ∧
-           (∑h∈H,(law.degree-(inN D U h).card))≤law.charge ∧
-           law.lowerCount≤X.card ∧ X.card≤law.upperCount ∧
-           ∃h∈H,law.degree≤(inN D U h).card ∧ ∃z∈X,D h z=true ∧ ∃b∈H,D z b=true ∧
-           ∃g∈H, Y⊆outN D U g ∧ (outN D H g).card+Y.card=law.degree ∧ b≠g ∧ D b g≠true := by
+           (∑h ∈ H,(law.degree-(inN D U h).card)) ≤ law.charge ∧
+           law.lowerCount ≤ X.card ∧ X.card ≤ law.upperCount ∧
+           ∃h ∈ H,law.degree ≤ (inN D U h).card ∧ ∃z ∈ X,D h z=true ∧ ∃b ∈ H,D z b=true ∧
+           ∃g ∈ H, Y ⊆ outN D U g ∧ (outN D H g).card+Y.card=law.degree ∧ b ≠ g ∧ D b g ≠ true := by
   obtain ⟨v,vm,parents,sz,price,low,high,h,hm,heavy,z,zm,hz,b,bm,zb⟩ := physical witness
   let H:=outN D U v
   let Y:=ball D U v 2 \ ball D U v 1
-  let X:=Y.filter fun z=>law.missing≤(H\inN D U z).card
+  let X:=Y.filter fun z=>law.missing ≤ (H\inN D U z).card
   have cap : law.degree*(Y.card+t-law.degree)<X.card*law.missing := by
     change Y.card=law.shell at sz
     rw [sz]

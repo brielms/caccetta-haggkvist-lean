@@ -6,12 +6,12 @@ open Finset BRq2 BRq3 BR45 BRsGen SinkReturnAncestors
 
 /-- A physical target with more returning parents than a sink can omits
 cannot drain to any sink before the final allowable step. -/
-theorem return_depth {D V X Y q c x t k} (free : QFree D V q) (xv : X⊆V) (yv : Y⊆V)
-    (xm : x∈X) (tm : t∈X) (stop : Sink D X t) (route : Walk D X x t k)
-    (omissions : ∀s∈X,Sink D X s → (Y \ outN D V s).card≤c)
-    (many : c < (inN D Y x).card) : q≤k+1 := by
+theorem return_depth {D V X Y q c x t k} (free : QFree D V q) (xv : X ⊆ V) (yv : Y ⊆ V)
+    (xm : x ∈ X) (tm : t ∈ X) (stop : Sink D X t) (route : Walk D X x t k)
+    (omissions : ∀ s ∈ X, Sink D X s → (Y \ outN D V s).card ≤ c)
+    (many : c < (inN D Y x).card) : q ≤ k+1 := by
   by_contra! early
-  have sub : inN D Y x⊆Y \ outN D V t := by
+  have sub : inN D Y x ⊆ Y \ outN D V t := by
     intro y ym
     obtain ⟨yy,back⟩ := mem_inN.mp ym
     refine mem_sdiff.mpr ⟨yy,fun head => ?_⟩
@@ -22,11 +22,11 @@ theorem return_depth {D V X Y q c x t k} (free : QFree D V q) (xv : X⊆V) (yv :
 /-- Across the two banks there is at most one target above the common
 omission allowance. If it exists, its shortest sink path uses every
 vertex, and it has exactly the depth forced by the cutoff. -/
-theorem exceptional_target {D V X Y q c x} (free : QFree D V q) (xv : X⊆V) (yv : Y⊆V)
-    (room : X.card≤q) (xm : x∈X)
-    (omits : ∀s∈X,Sink D X s → (Y \ outN D V s).card≤c) (many : c<(inN D Y x).card) :
+theorem exceptional_target {D V X Y q c x} (free : QFree D V q) (xv : X ⊆ V) (yv : Y ⊆ V)
+    (room : X.card ≤ q) (xm : x ∈ X)
+    (omits : ∀ s ∈ X, Sink D X s → (Y \ outN D V s).card ≤ c) (many : c < (inN D Y x).card) :
     ∃p : ShortestSinkPath D X x, p.len+1=q ∧ (range (p.len+1)).image p.vertex=X ∧
-      (outN D X x).card≤1 ∧ ∀v∈X,c<(inN D Y v).card → v=x := by
+      (outN D X x).card ≤ 1 ∧ ∀v ∈ X,c<(inN D Y v).card → v=x := by
   classical
   obtain ⟨p⟩ := exists_shortest_sink_path (free.mono_set xv) room xm
   have walk := p.walk (Nat.zero_le _) le_rfl
@@ -44,17 +44,17 @@ theorem exceptional_target {D V X Y q c x} (free : QFree D V q) (xv : X⊆V) (yv
   refine ⟨p,eq,full,by omega,?_⟩
   intro v vm manyV
   obtain ⟨i,im,rfl⟩ := mem_image.mp (full.symm ▸ vm)
-  have limit : i≤p.len := Nat.le_of_lt_succ (mem_range.mp im)
+  have limit : i ≤ p.len := Nat.le_of_lt_succ (mem_range.mp im)
   have length := return_depth free xv yv vm (p.mem _ le_rfl) p.sink (p.walk limit le_rfl) omits manyV
   have start : i=0 := by omega
   rw [start,p.start]
 
 /-- Even the exceptional target pays for its incoming arcs with its own
 missing opposite-bank heads, leaving one internal successor at most. -/
-theorem parent_capacity {D V X Y q c r x} (free : QFree D V q) (xv : X⊆V) (yv : Y⊆V)
-    (time : 2≤q) (room : X.card≤q) (apart : Disjoint X Y) (xm : x∈X)
-    (degree : r≤(outN D (X∪Y) x).card) (omits : ∀s∈X,Sink D X s → (Y \ outN D V s).card≤c)
-    (many : c<(inN D Y x).card) : (inN D Y x).card+r≤Y.card+1 := by
+theorem parent_capacity {D V X Y q c r x} (free : QFree D V q) (xv : X ⊆ V) (yv : Y ⊆ V)
+    (time : 2 ≤ q) (room : X.card ≤ q) (apart : Disjoint X Y) (xm : x ∈ X)
+    (degree : r ≤ (outN D (X ∪ Y) x).card) (omits : ∀ s ∈ X, Sink D X s → (Y \ outN D V s).card ≤ c)
+    (many : c < (inN D Y x).card) : (inN D Y x).card+r ≤ Y.card+1 := by
   obtain ⟨_,_,_,one,_⟩ := exceptional_target free xv yv room xm omits many
   have disjoint : Disjoint (outN D Y x) (inN D Y x) := by
     apply disjoint_left.mpr
@@ -76,14 +76,14 @@ open Finset BRq2 BRq3 BR45 BRsGen SinkReturnAncestors
 /-- The same physical rows hit every proposed recipient. Once their
 number exceeds the omissions they can hit at most one. A larger bank
 cannot hit even that recipient. -/
-theorem common_recipients {D V X Y H W q c r} (free : QFree D V q) (xv : X⊆V) (yv : Y⊆V)
-    (time : 2≤q) (room : X.card≤q) (apart : Disjoint X Y)
-    (degree : ∀x∈X,r≤(outN D (X∪Y) x).card)
-    (omits : ∀s∈X,Sink D X s → (Y \ outN D V s).card≤c)
-    (parents : H⊆Y) (targets : W⊆X) (paid : ∀y∈H,∀x∈W,D y x=true) :
-    (c<H.card → W.card≤1) ∧ (c<H.card → Y.card+1<H.card+r → W=∅) := by
+theorem common_recipients {D V X Y H W q c r} (free : QFree D V q) (xv : X ⊆ V) (yv : Y ⊆ V)
+    (time : 2 ≤ q) (room : X.card ≤ q) (apart : Disjoint X Y)
+    (degree : ∀ x ∈ X, r ≤ (outN D (X ∪ Y) x).card)
+    (omits : ∀ s ∈ X, Sink D X s → (Y \ outN D V s).card ≤ c)
+    (parents : H ⊆ Y) (targets : W ⊆ X) (paid : ∀ y ∈ H, ∀ x ∈ W, D y x = true) :
+    (c<H.card → W.card ≤ 1) ∧ (c<H.card → Y.card+1<H.card+r → W=∅) := by
   classical
-  have covers (x) (wx : x∈W) : H⊆inN D Y x := fun y hy=>mem_inN.mpr ⟨parents hy,paid y hy x wx⟩
+  have covers (x) (wx : x ∈ W) : H ⊆ inN D Y x := fun y hy=>mem_inN.mpr ⟨parents hy,paid y hy x wx⟩
   constructor
   · intro large
     apply card_le_one.mpr

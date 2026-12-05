@@ -9,15 +9,15 @@ This version keeps both adjacent width constraints, including at the peak. -/
 theorem width_floor {D : CH.Digraph} {V : Finset ℕ} {u q r k e x N d loss T C fuel : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ z ∈ V, r ≤ (outN D V z).card)
     (r3 : 3 ≤ r) (rq : r ≤ q) (k1 : 1 ≤ k) (root : (bfs D V u 1).card = r)
-    (half : 2*k ≤ q) (time : k+3 ≤ q) (ind : ∀ m, 1 ≤ m → m < r → CHdegAt q m)
-    (width : (bfs D V u (k+1)).card = N) (np : 0 < N) (size : N ≤ 2*q)
-    (safe : 1 ≤ loss ∨ N ≤ q) (d2 : 2 ≤ d) (dr : d ≤ r) (win : 2*d-5 ≤ q) (dk : d ≤ k+2)
-    (low : ∀ v ∈ V, ∀ i, i < k+2 → r*i ≤ (puncture D V v i).card)
-    (previous : (puncture D V u k).card = r*k+x)
-    (terminal : (puncture D V u (k+1)).card = r*(k+1)+e)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+T ≤ r)
-    (slack : r+T+1 ≤ q) (prices : Prices q r T) (clock : k+C+2*T ≤ q)
-    (bounded : budget r k e x N < demand q r k loss N d x+(r:ℤ)*(fuel+1))
+    (half : 2 * k ≤ q) (time : k + 3 ≤ q) (ind : ∀ m, 1 ≤ m → m < r → CHdegAt q m)
+    (width : (bfs D V u (k + 1)).card = N) (np : 0 < N) (size : N ≤ 2 * q)
+    (safe : 1 ≤ loss ∨ N ≤ q) (d2 : 2 ≤ d) (dr : d ≤ r) (win : 2 * d - 5 ≤ q) (dk : d ≤ k + 2)
+    (low : ∀ v ∈ V, ∀ i, i < k + 2 → r * i ≤ (puncture D V v i).card)
+    (previous : (puncture D V u k).card = r * k + x)
+    (terminal : (puncture D V u (k + 1)).card = r * (k + 1) + e)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + T ≤ r)
+    (slack : r + T + 1 ≤ q) (prices : Prices q r T) (clock : k + C + 2*T ≤ q)
+    (bounded : budget r k e x N < demand q r k loss N d x + (r : ℤ) * (fuel + 1))
     (blocked : ¬ Reach q r T k x e fuel) :
     r ≤ (bfs D V u (k+2)).card+loss := by
   classical

@@ -143,12 +143,12 @@ theorem recPat_sound (q r : ℕ) : SoundX q r (recPat q r) := by
 (at most `q` vertices) sends all its `≥ r` heads into `L(a+3)`. -/
 theorem flat_top_next {D : CH.Digraph} {V : Finset ℕ} {u q r a : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (r3 : 3 ≤ r) (a1 : 1 ≤ a)
-    (budget : a+3 ≤ q) (slack : r+2 ≤ q) (deep : a=1 ∨ r+3 ≤ q)
+    (budget : a + 3 ≤ q) (slack : r + 2 ≤ q) (deep : a = 1 ∨ r + 3 ≤ q)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (flat : ∀ i, 1 ≤ i → i ≤ a → (ExtTightDipAndWindow.bfs D V u i).card = r)
-    (wide : (ExtTightDipAndWindow.bfs D V u (a+1)).card + 1 ≤ q)
-    (top : (ExtTightDipAndWindow.bfs D V u (a+2)).card ≤ r)
-    (ne : 1 ≤ (ExtTightDipAndWindow.bfs D V u (a+2)).card) :
+    (wide : (ExtTightDipAndWindow.bfs D V u (a + 1)).card + 1 ≤ q)
+    (top : (ExtTightDipAndWindow.bfs D V u (a + 2)).card ≤ r)
+    (ne : 1 ≤ (ExtTightDipAndWindow.bfs D V u (a + 2)).card) :
     r ≤ (ExtTightDipAndWindow.bfs D V u (a+3)).card := by
   classical
   have noBack := ExtFlatTopTail.flat_top_after_wide free hu r3 a1 budget slack deep deg flat wide top

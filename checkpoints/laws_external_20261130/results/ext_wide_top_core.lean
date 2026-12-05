@@ -84,7 +84,7 @@ private theorem return_cap_width {D : CH.Digraph} {V A B : Finset ℕ} {b q r m 
     (order : ∀ x ∈ A, ∀ y ∈ A, D x y = true → rank x < rank y)
     (rows : ∀ x ∈ A, outN D V x ⊆ A ∪ B) (deg : ∀ x ∈ A, r ≤ (outN D V x).card)
     (am : a ∈ A) {s : ℕ} (ba : Walk D V b a s) (sp : 0 < s)
-    (budget : s+t+j ≤ q) (capacity : A.card ≤ m*t) (mpos : 0<m) (priceBound : B.card+m ≤ r+(j+1)) :
+    (budget : s + t + j ≤ q) (capacity : A.card ≤ m * t) (mpos : 0 < m) (priceBound : B.card + m ≤ r + (j + 1)) :
     (ancestors D B b).card ≤ j := by
   classical
   by_contra! large
@@ -104,8 +104,8 @@ private theorem return_cap {D : CH.Digraph} {V A B : Finset ℕ} {b q r m t j a 
     {rank : ℕ → ℕ} (free : QFree D V q) (bv : B ⊆ V) (hb : b ∈ B)
     (order : ∀ x ∈ A, ∀ y ∈ A, D x y = true → rank x < rank y)
     (rows : ∀ x ∈ A, outN D V x ⊆ A ∪ B) (deg : ∀ x ∈ A, r ≤ (outN D V x).card)
-    (width : B.card ≤ r+1) (am : a ∈ A) {s : ℕ} (ba : Walk D V b a s) (sp : 0 < s)
-    (budget : s+t+j ≤ q) (capacity : A.card ≤ m*t) (mpos : 0<m) (mj : m ≤ j) :
+    (width : B.card ≤ r + 1) (am : a ∈ A) {s : ℕ} (ba : Walk D V b a s) (sp : 0 < s)
+    (budget : s + t + j ≤ q) (capacity : A.card ≤ m * t) (mpos : 0 < m) (mj : m ≤ j) :
     (ancestors D B b).card ≤ j := by
   exact return_cap_width free bv hb order rows deg am ba sp budget capacity mpos (by omega)
 
@@ -140,7 +140,7 @@ private theorem safe_rows {i x : ℕ} (i1 : 1 ≤ i) (ik : i < k) (hx : x ∈ sa
     exact blind x xm (fun e => bad (e ▸ nt)) (mem_outN.mp hz).2
   · exact mem_union_right _ zn
 
-private theorem safe_step {i x : ℕ} (i1 : 1 ≤ i) (ik : i+1 < k) (hx : x ∈ safe D V L i) :
+private theorem safe_step {i x : ℕ} (i1 : 1 ≤ i) (ik : i + 1 < k) (hx : x ∈ safe D V L i) :
     ∃ z ∈ safe D V L (i+1), D x z = true := by
   classical
   obtain ⟨xm,nt⟩ := mem_filter.mp hx
@@ -177,7 +177,7 @@ private theorem safe_march {i j x : ℕ} (i1 : 1 ≤ i) (ij : i ≤ j) (jk : j <
 /-- Every raw return can reach the safe part of the previous flat layer.
 The bound counts the initial backward arc. -/
 private theorem return_access
-    (pred : ∀ i, 1 ≤ i → i < k → ∀ z ∈ L (i+1), ∃ p ∈ L i, D p z = true)
+    (pred : ∀ i, 1 ≤ i → i < k → ∀ z ∈ L (i + 1), ∃ p ∈ L i, D p z = true)
     (k2 : 2 ≤ k) (q4 : 4 ≤ q) {b : ℕ} (bm : b ∈ L k) (bad : ¬ClaudeLawS2.NT D V L k b) :
     ∃ a ∈ safe D V L (k-1), ∃ s, 0 < s ∧ s ≤ k-1 ∧ Walk D V b a s := by
   classical
@@ -240,7 +240,7 @@ end Prefix
 section BFS
 variable {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
 variable (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-variable (r3 : 3 ≤ r) (rq : r ≤ q) (kr : k+1 ≤ r)
+variable (r3 : 3 ≤ r) (rq : r ≤ q) (kr : k + 1 ≤ r)
 variable (flat : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card = r)
 include free hu deg r3 rq kr flat
 
@@ -251,8 +251,8 @@ private theorem bfs_diag : ClaudeLawS2.DiagH D V (bfs D V u) q r k u :=
 /-- A numerical budget for the number of ancestors in the top layer of an
 individual backward vertex. Both the depth and the target count are free. -/
 theorem wide_top_ancestor_budget (k2 : 2 ≤ k) (q4 : 4 ≤ q)
-    (top : (bfs D V u k).card ≤ r+1) {m t : ℕ} (mpos : 0 < m)
-    (capacity : r ≤ m*t) (budget : k-1+t+m ≤ q)
+    (top : (bfs D V u k).card ≤ r + 1) {m t : ℕ} (mpos : 0 < m)
+    (capacity : r ≤ m * t) (budget : k - 1 + t+m ≤ q)
     {b : ℕ} (bm : b ∈ bfs D V u k) (back : ¬ ClaudeLawS2.NT D V (bfs D V u) k b) :
     (ancestors D (bfs D V u k) b).card ≤ m := by
   classical
@@ -276,9 +276,9 @@ end BFS
 /-- At most three in-layer ancestors per raw top tail throughout half depth. -/
 theorem wide_top_ancestors_half {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r14 : 14 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (half : k ≤ (r+1)/2)
+    (r14 : 14 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (half : k ≤ (r + 1) / 2)
     (flat : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card = r)
-    (top : (bfs D V u k).card ≤ r+1) {b : ℕ} (bm : b ∈ bfs D V u k)
+    (top : (bfs D V u k).card ≤ r + 1) {b : ℕ} (bm : b ∈ bfs D V u k)
     (back : ¬ ClaudeLawS2.NT D V (bfs D V u) k b) :
     (ancestors D (bfs D V u k) b).card ≤ 3 :=
   wide_top_ancestor_budget free hu deg (by omega) rq (by omega) flat k2 (by omega) top
@@ -286,12 +286,12 @@ theorem wide_top_ancestors_half {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ
 
 private theorem floor_from_access {D : CH.Digraph} {V : Finset ℕ} {u q r k e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r3 : 3 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (kr : k+1 ≤ r)
-    (budget : 2*(e+3) ≤ q) (ancestorBudget : e+(r+1)/2+2 ≤ q)
+    (r3 : 3 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (kr : k + 1 ≤ r)
+    (budget : 2 * (e + 3) ≤ q) (ancestorBudget : e + (r + 1) / 2 + 2 ≤ q)
     (flat : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card = r)
-    (top : (bfs D V u k).card = r+1)
+    (top : (bfs D V u k).card = r + 1)
     (access : ∀ b ∈ bfs D V u k, ¬ClaudeLawS2.NT D V (bfs D V u) k b →
-      ∃ a ∈ safe D V (bfs D V u) (k-1), ∃ s, 0 < s ∧ s ≤ e ∧ Walk D V b a s) :
+      ∃ a ∈ safe D V (bfs D V u) (k - 1), ∃ s, 0 < s ∧ s ≤ e ∧ Walk D V b a s) :
     (Tl D V (bfs D V u) k).card < (bfs D V u k).card ∧ r ≤ (bfs D V u (k+1)).card+1 := by
   classical
   let L := bfs D V u
@@ -342,7 +342,7 @@ private theorem floor_from_access {D : CH.Digraph} {V : Finset ℕ} {u q r k e :
       exact free z _ pos (by omega) zx
     have edge : ExtReachPower.power D V (e+3) z x = true := by
       simpa only [ExtReachPower.power,decide_eq_true_eq] using
-        (show z ≠ x ∧ ∃ t, 1≤t ∧ t≤e+3 ∧ Walk D V z x t from ⟨ne,_,pos,len,zx⟩)
+        (show z ≠ x ∧ ∃ t, 1 ≤ t ∧ t ≤ e+3 ∧ Walk D V z x t from ⟨ne,_,pos,len,zx⟩)
     exact (mem_sdiff.mp xP).2 (mem_outN.mpr ⟨(mem_sdiff.mp xP).1,edge⟩)
   refine ⟨proper,?_⟩
   by_contra! narrow
@@ -354,9 +354,9 @@ private theorem floor_from_access {D : CH.Digraph} {V : Finset ℕ} {u q r k e :
 of next-layer width. No conditions are imposed on destinations of back arcs. -/
 theorem wide_top_core_floor {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (rq : r ≤ q) (k2 : 2 ≤ k) (budget : 2*k+4 ≤ r)
+    (rq : r ≤ q) (k2 : 2 ≤ k) (budget : 2 * k + 4 ≤ r)
     (flat : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card = r)
-    (top : (bfs D V u k).card = r+1) :
+    (top : (bfs D V u k).card = r + 1) :
     (Tl D V (bfs D V u) k).card < (bfs D V u k).card ∧ r ≤ (bfs D V u (k+1)).card+1 := by
   have H := bfs_diag free hu deg (by omega) rq (by omega) flat
   exact floor_from_access free hu deg (by omega) rq k2 (by omega) (e := k-1) (by omega)
@@ -394,8 +394,8 @@ private theorem safe_size {D V L q r k u} (H : ClaudeLawS2.DiagH D V L q r k u)
     omega
 
 private theorem flat_far_parent {D V L q r k u} (H : ClaudeLawS2.DiagH D V L q r k u)
-    (r10 : 10 ≤ r) (half : k ≤ (r+1)/2) {j y p : ℕ} (j1 : 1 ≤ j)
-    (deep : j+3 ≤ k) (ys : y ∈ safe D V L j) (pm : p ∈ L (k-1)) :
+    (r10 : 10 ≤ r) (half : k ≤ (r + 1) / 2) {j y p : ℕ} (j1 : 1 ≤ j)
+    (deep : j + 3 ≤ k) (ys : y ∈ safe D V L j) (pm : p ∈ L (k - 1)) :
     Near D V y (r-2) p := by
   classical
   by_contra far
@@ -433,7 +433,7 @@ private theorem flat_far_parent {D V L q r k u} (H : ClaudeLawS2.DiagH D V L q r
 
 private theorem short_access {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (half : k ≤ (r+1)/2)
+    (r10 : 10 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (half : k ≤ (r + 1) / 2)
     (flat : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card = r)
     {b : ℕ} (bm : b ∈ bfs D V u k) (bad : ¬ClaudeLawS2.NT D V (bfs D V u) k b) :
     ∃ a ∈ safe D V (bfs D V u) (k-1), ∃ s, 0 < s ∧ s ≤ 2 ∧ Walk D V b a s := by
@@ -466,9 +466,9 @@ private theorem short_access {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
 floor, including the last two or three depths on the diagonal. -/
 theorem wide_top_half_floor {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (half : k ≤ (r+1)/2)
+    (r10 : 10 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (half : k ≤ (r + 1) / 2)
     (flat : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card = r)
-    (top : (bfs D V u k).card = r+1) :
+    (top : (bfs D V u k).card = r + 1) :
     (Tl D V (bfs D V u) k).card < (bfs D V u k).card ∧ r ≤ (bfs D V u (k+1)).card+1 :=
   floor_from_access free hu deg (by omega) rq k2 (by omega) (e := 2) (by omega) (by omega)
     flat top (fun _ bm back => short_access free hu deg r10 rq k2 half flat bm back)
@@ -476,9 +476,9 @@ theorem wide_top_half_floor {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
 /-- At every half-depth a raw tail has at most two ancestors inside the top. -/
 theorem wide_top_two_ancestors {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (half : k ≤ (r+1)/2)
+    (r10 : 10 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (half : k ≤ (r + 1) / 2)
     (flat : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card = r)
-    (top : (bfs D V u k).card ≤ r+1) {b : ℕ} (bm : b ∈ bfs D V u k)
+    (top : (bfs D V u k).card ≤ r + 1) {b : ℕ} (bm : b ∈ bfs D V u k)
     (back : ¬ ClaudeLawS2.NT D V (bfs D V u) k b) :
     (ancestors D (bfs D V u k) b).card ≤ 2 := by
   classical
@@ -499,7 +499,7 @@ theorem wide_top_two_ancestors {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
 in the layer difference plus at most two steps. -/
 theorem flat_prefix_exit {D : CH.Digraph} {V : Finset ℕ} {u q r k j x : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r3 : 3 ≤ r) (rq : r ≤ q) (kr : k+1 ≤ r)
+    (r3 : 3 ≤ r) (rq : r ≤ q) (kr : k + 1 ≤ r)
     (flat : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card = r)
     (j1 : 1 ≤ j) (jk : j < k) (xm : x ∈ bfs D V u j) :
     ∃ w ∈ bfs D V u k, ∃ n ≤ k-j+2, Walk D V x w n := by
@@ -514,7 +514,7 @@ theorem flat_prefix_exit {D : CH.Digraph} {V : Finset ℕ} {u q r k j x : ℕ}
     exact ⟨z,mem_filter.mpr ⟨zm,others z zm ne⟩,2,le_rfl,
       .step (H.sub _ pm) xp (.step (H.sub _ zm) (fan p pm z zm ne) (.refl _))⟩
   obtain ⟨z,zm,n,nt,xz⟩ := start
-  obtain ⟨a,am,za⟩ := safe_march H j1 (show j≤k-1 by omega) (by omega) zm
+  obtain ⟨a,am,za⟩ := safe_march H j1 (show j ≤ k-1 by omega) (by omega) zm
   have am' := (mem_filter.mp am).1
   have exit : ∃ w ∈ L k, D a w=true := by
     by_contra! none
@@ -536,8 +536,8 @@ four vertices. The five-step reach graph on its complement controls the
 number of vertices which can return to the first shell. -/
 theorem second_wide_core_four {D : CH.Digraph} {V : Finset ℕ} {u q r : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r11 : 11 ≤ r) (rq : r ≤ q) (one : (bfs D V u 1).card=r)
-    (two : (bfs D V u 2).card=r+1) : 4 ≤ (Yc D V (bfs D V u) 2).card := by
+    (r11 : 11 ≤ r) (rq : r ≤ q) (one : (bfs D V u 1).card = r)
+    (two : (bfs D V u 2).card = r + 1) : 4 ≤ (Yc D V (bfs D V u) 2).card := by
   classical
   let L := bfs D V u
   let T := Tl D V L 2
@@ -584,19 +584,19 @@ theorem second_wide_core_four {D : CH.Digraph} {V : Finset ℕ} {u q r : ℕ}
   have zx := ((zb.mono bv).append ba).append ax
   have pos : 1 ≤ j+s+l := by omega
   have len : j+s+l ≤ 5 := by omega
-  have ne : z≠x := by rintro rfl; exact free z _ pos (by omega) zx
+  have ne : z ≠ x := by rintro rfl; exact free z _ pos (by omega) zx
   have edge : ExtReachPower.power D V 5 z x=true := by
     simpa only [ExtReachPower.power,decide_eq_true_eq] using
-      (show z≠x ∧ ∃ k, 1≤k ∧ k≤5 ∧ Walk D V z x k from ⟨ne,_,pos,len,zx⟩)
+      (show z ≠ x ∧ ∃ k, 1 ≤ k ∧ k ≤ 5 ∧ Walk D V z x k from ⟨ne,_,pos,len,zx⟩)
   exact (mem_sdiff.mp xp).2 (mem_outN.mpr ⟨pt xp,edge⟩)
 
 /-- Each missed target forces m rank positions inside the previous flat.
 A sparse reach row on the tail closure bounds its total size at any half depth. -/
 theorem wide_tail_count {D : CH.Digraph} {V : Finset ℕ} {u q r k m t : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (half : k ≤ (r+1)/2)
-    (flat : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card=r)
-    (top : (bfs D V u k).card=r+1) (mpos : 0<m) (capacity : r ≤ m*t) (budget : 2*(t+3) ≤ q) :
+    (r10 : 10 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (half : k ≤ (r + 1) / 2)
+    (flat : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card = r)
+    (top : (bfs D V u k).card = r + 1) (mpos : 0 < m) (capacity : r ≤ m * t) (budget : 2 * (t + 3) ≤ q) :
     (Tl D V (bfs D V u) k).card < 2*m := by
   classical
   let L := bfs D V u
@@ -640,10 +640,10 @@ theorem wide_tail_count {D : CH.Digraph} {V : Finset ℕ} {u q r k m t : ℕ}
   have zx := ((zb.mono bv).append ba).append ax
   have pos : 1 ≤ j+s+l := by omega
   have len : j+s+l ≤ t+3 := by omega
-  have ne : z≠x := by rintro rfl; exact free z _ pos (by omega) zx
+  have ne : z ≠ x := by rintro rfl; exact free z _ pos (by omega) zx
   have edge : ExtReachPower.power D V (t+3) z x=true := by
     simpa only [ExtReachPower.power,decide_eq_true_eq] using
-      (show z≠x ∧ ∃ j, 1≤j ∧ j≤t+3 ∧ Walk D V z x j from ⟨ne,_,pos,len,zx⟩)
+      (show z ≠ x ∧ ∃ j, 1 ≤ j ∧ j ≤ t+3 ∧ Walk D V z x j from ⟨ne,_,pos,len,zx⟩)
   exact (mem_sdiff.mp xp).2 (mem_outN.mpr ⟨pt xp,edge⟩)
 
 #print axioms wide_tail_count
@@ -658,11 +658,11 @@ theorem wide_tail_count {D : CH.Digraph} {V : Finset ℕ} {u q r k m t : ℕ}
 tail closure. The two explicit clocks separate the return and power bounds. -/
 theorem two_excess_proper {D : CH.Digraph} {V : Finset ℕ} {u q r k t : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (half : k ≤ (r+1)/2)
+    (r10 : 10 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (half : k ≤ (r + 1) / 2)
     (flat : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card = r)
-    (top : (bfs D V u k).card = r+2)
-    (returnClock : 2+(r+1)/2+3 ≤ q) (powerClock : 2*(4+t) ≤ q)
-    (capacity : r ≤ (r/2)*t) : (Tl D V (bfs D V u) k).card < (bfs D V u k).card := by
+    (top : (bfs D V u k).card = r + 2)
+    (returnClock : 2 + (r + 1) / 2 + 3 ≤ q) (powerClock : 2 * (4 + t) ≤ q)
+    (capacity : r ≤ (r / 2) * t) : (Tl D V (bfs D V u) k).card < (bfs D V u k).card := by
   classical
   let L := bfs D V u
   let A := safe D V L (k-1)
@@ -712,7 +712,7 @@ theorem two_excess_proper {D : CH.Digraph} {V : Finset ℕ} {u q r k t : ℕ}
     exact free z _ pos (by omega) zx
   have edge : ExtReachPower.power D V (4+t) z x = true := by
     simpa only [ExtReachPower.power,decide_eq_true_eq] using
-      (show z ≠ x ∧ ∃ a, 1≤a ∧ a≤4+t ∧ Walk D V z x a from ⟨ne,_,pos,len,zx⟩)
+      (show z ≠ x ∧ ∃ a, 1 ≤ a ∧ a ≤ 4+t ∧ Walk D V z x a from ⟨ne,_,pos,len,zx⟩)
   exact (mem_sdiff.mp xP).2 (mem_outN.mpr ⟨(mem_sdiff.mp xP).1,edge⟩)
 
 #print axioms two_excess_proper

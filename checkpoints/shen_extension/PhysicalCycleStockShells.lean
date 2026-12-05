@@ -8,10 +8,10 @@ open Finset BRq2 BRq3 BR45 BRsGen RetainedMixedCapacity RetainedLayerCapacity Ex
 size where the rank-three growth table stops, their third-ball demand
 excludes that fragment under the displayed strict pair-capacity inequality. -/
 theorem low_third_second {D V q r v} (free : QFree D V q) (hq : 6 ≤ q)
-    (reg : OutEq r D V) (root : v ∈ V) (room : r + 2 ≤ 2*q)
-    (late : 2*r+3 ≤ 3*q+1) (ceiling : 3*r ≤ 4*q+1)
-    (capacity : (2*r+1)*(2*r+2) < r*(2*(r+4))+(r+1)*14)
-    (low : (ball D V v 3).card ≤ 3*r) :
+    (reg : OutEq r D V) (root : v ∈ V) (room : r + 2 ≤ 2 * q)
+    (late : 2 * r + 3 ≤ 3 * q + 1) (ceiling : 3 * r ≤ 4 * q + 1)
+    (capacity : (2 * r + 1) * (2 * r + 2) < r * (2 * (r + 4)) + (r + 1) * 14)
+    (low : (ball D V v 3).card ≤ 3 * r) :
     (ball D V v 2).card ≤ 2*r+1 := by
   by_contra! excess
   have degree x (hx : x ∈ V) := (reg x hx).ge
@@ -51,8 +51,8 @@ shortest cycle even when the first layer has one extra label. Its actual
 second layer is a complete bank to the third layer. Every cycle row reaches
 that whole portion of the third ball and all fourth-shell labels in time. -/
 theorem narrow_cycle {D V q r u} (free : QFree D V q) (hq : 4 ≤ q) (reg : OutEq r D V)
-    (hu : u ∈ V) (fit : r ≤ q+2) (hr : 4 ≤ r)
-    (second : (N2 D V u).card = r-1) (third : (N3 D V u).card = r-1) :
+    (hu : u ∈ V) (fit : r ≤ q + 2) (hr : 4 ≤ r)
+    (second : (N2 D V u).card = r - 1) (third : (N3 D V u).card = r - 1) :
     ∃ C ⊆ outN D V u, q+1 ≤ C.card ∧ C.card ≤ r ∧
       (∀ v ∈ C, Rooted D V v C) ∧
       (exterior D V C).card ≤ r ∧ N2 D V u ⊆ exterior D V C ∧
@@ -112,7 +112,7 @@ theorem narrow_cycle {D V q r u} (free : QFree D V q) (hq : 4 ≤ q) (reg : OutE
       obtain ⟨a, ha, sink⟩ := exists_sink (free.mono_set yv) ⟨y, hm⟩ small
       obtain ⟨w, hw⟩ := card_pos.mp (ydegree a ha)
       exact sink w (outN_subset hw) (mem_outN.mp hw).2
-    have rules := dt_reg (by omega : 1≤q) (ball_q_one q (by omega)) (free.mono_set yv)
+    have rules := dt_reg (by omega : 1 ≤ q) (ball_q_one q (by omega)) (free.mono_set yv)
       ydegree (show Y.card=q*1+1 by omega)
     exact card_pos.mp (by rw [rules.2 y hm]; decide)
   have coverage v (hm : v ∈ C) : r-2 ≤ (outN D Y v).card := by
@@ -200,14 +200,14 @@ third-ball demands. Larger sizes use the lower-degree theorem on the actual
 punctured third ball. All size cutoffs are arithmetic conditions on the
 parameters and the retained second prefix size. -/
 theorem anchored_fourth {D V q r u b target} (free : QFree D V q) (hq : 6 ≤ q)
-    (reg : OutEq r D V) (hu : u ∈ V) (near : q+1 ≤ r) (room : r+2 ≤ 2*q)
+    (reg : OutEq r D V) (hu : u ∈ V) (near : q + 1 ≤ r) (room : r + 2 ≤ 2 * q)
     (third : b ≤ (ball D V u 3).card)
-    (loss : target+2 ≤ b+r+1)
-    (fit4 : b+2 ≤ 4*q+1) (fit5 : target ≤ 5*q+2)
-    (cap2 : ∀ a, 2*r-1 ≤ a → a ≤ b-1 →
-      (b-1)*b < (b-1-a)*14+(a-r)*(2*(r+4))+r*(4*r))
-    (cap3 : ∀ a, 2*r-1 ≤ a → a ≤ b →
-      b*(b+1) < (b-a)*20+(a-r)*(2*(q+7))+r*(4*r)) :
+    (loss : target + 2 ≤ b + r + 1)
+    (fit4 : b + 2 ≤ 4 * q + 1) (fit5 : target ≤ 5 * q + 2)
+    (cap2 : ∀ a, 2 * r - 1 ≤ a → a ≤ b - 1 →
+      (b - 1) * b < (b - 1 - a) * 14 + (a - r) * (2 * (r + 4)) + r * (4 * r))
+    (cap3 : ∀ a, 2 * r - 1 ≤ a → a ≤ b →
+      b * (b + 1) < (b - a) * 20 + (a - r) * (2 * (q + 7)) + r * (4 * r)) :
     target ≤ (ball D V u 4).card := by
   by_contra! small
   have degree x (hx : x ∈ V) := (reg x hx).ge
@@ -218,7 +218,7 @@ theorem anchored_fourth {D V q r u b target} (free : QFree D V q) (hq : 6 ≤ q)
   have next := card_sdiff_add_card_eq_card
     (ball_mono_radius (D := D) (W := V) (u := u) (by decide : 3 ≤ 4))
   have first : ((ball D V u 1).erase u).card = r := by
-    rw [card_erase_of_mem (self_mem_ball hu), card_B1 (free.mono_bound (by omega : 4≤q)) hu, reg u hu]
+    rw [card_erase_of_mem (self_mem_ball hu), card_B1 (free.mono_bound (by omega : 4 ≤ q)) hu, reg u hu]
     omega
   have second : ((ball D V u 2).erase u).card = (ball D V u 2).card-1 :=
     card_erase_of_mem (self_mem_ball hu)

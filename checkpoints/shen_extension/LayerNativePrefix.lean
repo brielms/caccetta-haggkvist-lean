@@ -9,8 +9,8 @@ pays for every arrangement of shell widths satisfying the volume bound. -/
 theorem payment {D : CH.Digraph} {V : Finset ℕ} {q r u k e : ℕ}
     (core : Core q V.card) (free : QFree D V q) (root : u ∈ V)
     (positive : 0 < r) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (depth : 1 ≤ k) (time : k+1 ≤ q)
-    (fits : (∑ i ∈ range k, (DotTwoPassShellTransport.layer D V (i+1) u).card) ≤ q*(e+1)) :
+    (depth : 1 ≤ k) (time : k + 1 ≤ q)
+    (fits : (∑ i ∈ range k, (DotTwoPassShellTransport.layer D V (i + 1) u).card) ≤ q * (e + 1)) :
     r ≤ (DotTwoPassShellTransport.layer D V (k+1) u).card+e := by
   classical
   let U := (ball D V u k).erase u
@@ -45,8 +45,8 @@ the remaining volume budget; all back arcs compatible with BFS are allowed. -/
 theorem unit_run {D : CH.Digraph} {V : Finset ℕ} {q r u h w δ : ℕ}
     (core : Core q V.card) (free : QFree D V q) (root : u ∈ V)
     (positive : 0 < r) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (rq : r ≤ q) (time : h+w+2 ≤ q)
-    (budget : h*r+w+δ ≤ (q-r)*(w+1)) :
+    (rq : r ≤ q) (time : h + w + 2 ≤ q)
+    (budget : h * r + w+δ ≤ (q - r) * (w + 1)) :
     let L := fun i => DotTwoPassShellTransport.layer D V i u
     (∀ i < h, (L (i+1)).card ≤ r) → (∀ i < w, (L (h+i+1)).card ≤ r+1) →
     (L (h+w+1)).card ≤ r+δ → r ≤ (L (h+w+2)).card+w := by

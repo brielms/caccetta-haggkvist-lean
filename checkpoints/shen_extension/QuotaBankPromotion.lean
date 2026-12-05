@@ -6,7 +6,7 @@ open Finset BRq2 BRq3 BR45 CHRuleCatalog BypassRepair ParentBankPeel
 
 /-- A graph obtained at a lower quota is enumerated on its own labels
 before invoking the certified numerical floor. -/
-theorem lower_hosts {p : Input} {floor} (bad : Bad p) (floorLaw : ∀c : Input,Bad c → floor≤c.s) :
+theorem lower_hosts {p : Input} {floor} (bad : Bad p) (floorLaw : ∀ c : Input,Bad c → floor ≤ c.s) :
     ∀t,t<floor → NoHost (cutoff p) t := by
   intro t low
   exact GuardedProfileBudget.quotas_from_exclusions (K:=range floor) bad
@@ -16,15 +16,15 @@ theorem lower_hosts {p : Input} {floor} (bad : Bad p) (floorLaw : ∀c : Input,B
 intermediate degree and bank size. Each integer in the test comes from
 a measured quota, the two-step deletion, or the earlier peeling theorem. -/
 @[ch_numeric_guard] def PeelWindow (n r q floor : ℕ) : Prop :=
-  2≤q ∧ ∃d∈Icc 2 (min r floor),
+  2 ≤ q ∧ ∃d ∈ Icc 2 (min r floor),
     let m := q*(d-1)+2
-    n+d≤m+r ∧ ∃s∈Icc 1 d,
+    n+d ≤ m+r ∧ ∃s ∈ Icc 1 d,
       (m-(floorTable q d (q-2)+1)-s)*(d*d/4)+peelCap q d s<s*(m-s)
 
 instance {n r q floor} : Decidable (PeelWindow n r q floor) := by unfold PeelWindow; infer_instance
 
 theorem peel_after_prefix {p : Input} {floor} (bad : Bad p)
-    (lower : ∀t,t<floor → NoHost (cutoff p) t) : ¬PeelWindow p.n p.s (cutoff p) floor := by
+    (lower : ∀ t, t < floor → NoHost (cutoff p) t) : ¬PeelWindow p.n p.s (cutoff p) floor := by
   rintro ⟨hq,d,dm,fit,s,sm,bill⟩
   obtain ⟨two,lim⟩ := mem_Icc.mp dm
   have hs := (mem_Icc.mp sm).2

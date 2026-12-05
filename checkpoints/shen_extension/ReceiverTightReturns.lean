@@ -6,14 +6,14 @@ open Finset BRq2 BRq3 BR45 BypassRepair CHRuleCatalog
 /-- A column with the minimum omission budget can support only a single
 return pair in any complete subrectangle containing it. -/
 theorem tight_rectangle {D V q r v z} {Z B : Finset ℕ} (free : QFree D V q)
-    (cut : 3≤q) (vm : v∈V) (reg : OutEq r D V) (zm : z∈Z)
-    (zs : Z⊆ball D V v 2 \ ball D V v 1) (bh : B⊆outN D V v)
-    (live : B.Nonempty) (size : B.card≤q)
-    (turns : ∀w∈Z,∀b∈B,D w b=true)
+    (cut : 3 ≤ q) (vm : v ∈ V) (reg : OutEq r D V) (zm : z ∈ Z)
+    (zs : Z ⊆ ball D V v 2 \ ball D V v 1) (bh : B ⊆ outN D V v)
+    (live : B.Nonempty) (size : B.card ≤ q)
+    (turns : ∀ w ∈ Z, ∀ b ∈ B, D w b = true)
     (tight : (ball D V v 2 \ ball D V v 1).card+
-      (outN D V v \ inN D V z).card≤r+2) : Z.card+B.card≤2 := by
+      (outN D V v \ inN D V z).card ≤ r + 2) : Z.card+B.card ≤ 2 := by
   classical
-  have sub : missedBy (D:=D) (outN D V v) Z⊆outN D V v\inN D V z := by
+  have sub : missedBy (D:=D) (outN D V v) Z ⊆ outN D V v\inN D V z := by
     intro h hm
     obtain ⟨hh,off⟩ := mem_filter.mp hm
     exact mem_sdiff.mpr ⟨hh,fun hit=>off z zm (mem_inN.mp hit).2⟩
@@ -25,12 +25,12 @@ theorem tight_rectangle {D V q r v z} {Z B : Finset ℕ} (free : QFree D V q)
 /-- On a tight returning column the physical pair z→b is private on
 both sides: changing either endpoint while retaining the other is impossible. -/
 theorem tight_return {D V q r v z b} (free : QFree D V q)
-    (cut : 3≤q) (vm : v∈V) (reg : OutEq r D V)
-    (zy : z∈ball D V v 2 \ ball D V v 1) (bh : b∈outN D V v)
-    (zb : D z b=true) (tight : (ball D V v 2 \ ball D V v 1).card+
-      (outN D V v \ inN D V z).card≤r+2) :
-    (∀h∈outN D V v,D z h=true → h=b) ∧
-    (∀w∈ball D V v 2 \ ball D V v 1,D w b=true → w=z) := by
+    (cut : 3 ≤ q) (vm : v ∈ V) (reg : OutEq r D V)
+    (zy : z ∈ ball D V v 2 \ ball D V v 1) (bh : b ∈ outN D V v)
+    (zb : D z b = true) (tight : (ball D V v 2 \ ball D V v 1).card+
+      (outN D V v \ inN D V z).card ≤ r + 2) :
+    (∀h ∈ outN D V v,D z h=true → h=b) ∧
+    (∀w ∈ ball D V v 2 \ ball D V v 1,D w b=true → w=z) := by
   classical
   constructor
   · intro h hm zh

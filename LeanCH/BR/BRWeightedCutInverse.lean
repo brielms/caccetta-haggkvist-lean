@@ -48,7 +48,7 @@ theorem maskReal_inW {D : CH.Digraph} {V M : Finset ℕ}
 theorem maskReal_col {q : ℕ} {D : CH.Digraph} {V M : Finset ℕ}
     (hMV : M ⊆ V) (p : ℕ → ℝ) {z : ℕ} (hz : z ∈ M) :
     realCol q D V (maskReal M p) z = realCol q D M p z := by
-  simp only [realCol, maskReal_inW hMV, maskReal, if_pos hz]
+  simp only [realCol, maskReal_inW hMV, maskReal, ite_eq_left hz]
 
 theorem cutCertificate_of_realDual {q : ℕ} {D : CH.Digraph} {V M : Finset ℕ}
     (hMV : M ⊆ V) {p : ℕ → ℝ} (hp : RealDual q D M 1 p) :
@@ -107,7 +107,7 @@ theorem positive_inverse_exterior {q : ℕ} {D : CH.Digraph} {V M : Finset ℕ}
   obtain ⟨z, hz, hc, hh⟩ := positive_source hH (cutCertificate_of_realDual hMV hp) hk
   have hzn : z.val ∉ M := by simpa [hostCut] using hz
   rw [realMatrix_col, realCol, maskReal_inW hMV, maskReal,
-    if_neg hzn, zero_add] at hc
+    ite_eq_right hzn, zero_add] at hc
   refine ⟨z, ?_, hc, hh⟩
   by_contra hn
   have hzero := coverage_zero_outside p (Finset.mem_sdiff.mpr ⟨z.property, hzn⟩) hn

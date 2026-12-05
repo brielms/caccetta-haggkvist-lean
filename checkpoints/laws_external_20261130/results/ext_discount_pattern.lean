@@ -9,13 +9,13 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ExtMarkedPuncture ClaudeLawS6 ShapeCl
 The shield may be used at any later depth within its return budget. -/
 theorem second_shell_floor {D : CH.Digraph} {V : Finset ℕ} {u q r k d p h e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r11 : 11 ≤ r) (rq : r ≤ q) (k4 : 4 ≤ k) (kq : k+2 ≤ q)
-    (p4 : p ≤ 4) (protect : p+k ≤ q+1) (room : d+p ≤ r) (d1 : 1 ≤ d) (h1 : 1 ≤ h)
-    (one : (bfs D V u 1).card=r) (wide : (bfs D V u 2).card=r+1)
-    (mid : (bfs D V u 3).card=r) (afterMid : (bfs D V u 4).card ≤ r)
-    (ns : (bfs D V u (k+1)).card ≤ q) (hs : h ≤ (bfs D V u (k+1)).card)
-    (fit : (bfs D V u (k+1)).card+d ≤ r+h) (ch : ExtRowInduction.CHdegAt q d)
-    (bill : (puncture D V u k).card-p+h+h*(d-(e+1)) ≤ q*d) :
+    (r11 : 11 ≤ r) (rq : r ≤ q) (k4 : 4 ≤ k) (kq : k + 2 ≤ q)
+    (p4 : p ≤ 4) (protect : p + k ≤ q + 1) (room : d + p ≤ r) (d1 : 1 ≤ d) (h1 : 1 ≤ h)
+    (one : (bfs D V u 1).card = r) (wide : (bfs D V u 2).card = r + 1)
+    (mid : (bfs D V u 3).card = r) (afterMid : (bfs D V u 4).card ≤ r)
+    (ns : (bfs D V u (k + 1)).card ≤ q) (hs : h ≤ (bfs D V u (k + 1)).card)
+    (fit : (bfs D V u (k + 1)).card + d ≤ r + h) (ch : ExtRowInduction.CHdegAt q d)
+    (bill : (puncture D V u k).card - p + h+h*(d - (e + 1)) ≤ q * d) :
     r ≤ (bfs D V u (k+2)).card+e := by
   classical
   let L := bfs D V u
@@ -72,7 +72,7 @@ theorem discountPat_sound (q r : ℕ) : SoundX q r (discountPat q r) := by
   let p := if r < W 2 then min 4 (min (r-d) (q+1-k)) else min (r-d) (q-k)
   let h := max 1 (W (k+1)+d-r)
   let e := r-1-W (k+2)
-  change (r<W 2 → 11≤r ∧ 4≤k ∧ W 2=r+1 ∧ W 3=r ∧ W 4≤r) at side
+  change (r<W 2 → 11 ≤ r ∧ 4 ≤ k ∧ W 2=r+1 ∧ W 3=r ∧ W 4 ≤ r) at side
   change h ≤ W (k+1) at keep
   change (∑ i ∈ Icc 1 k, W i)-p+h+h*(d-(e+1)) ≤ q*d at bill
   have exactWidth {i : ℕ} (i1 : 1 ≤ i) (il : i ≤ ws.length) :
@@ -83,7 +83,7 @@ theorem discountPat_sound (q r : ℕ) : SoundX q r (discountPat q r) := by
     rw [bfs_pos (by omega),row]
     simp [W,width,slot,List.getD_eq_getElem?_getD,List.getElem?_eq_getElem inside]
   have upper {i : ℕ} (i1 : 1 ≤ i) (il : i ≤ ws.length+1) :
-      (bfs D V u i).card≤W i := by
+      (bfs D V u i).card ≤ W i := by
     by_cases full : i ≤ ws.length
     · exact (exactWidth i1 full).le
     have eq : i=ws.length+1 := by omega

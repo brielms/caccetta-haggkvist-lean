@@ -8,10 +8,10 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- The same codegree slack is used in both directions. -/
 theorem contract_of_codegrees {P E : Matrix ι ι ℝ} {a b c : ℝ}
-    (b0 : 0≤b) (e0 : ∀ i j, 0≤E i j) (sym : ∀ i j, E i j=E j i)
-    (rows : ∀ i,(∑ j,E i j)=c)
-    (gram : ∀ i j,(Pᵀ*P) i j=(if i=j then a else 0)+E i j-b)
-    (x : ι→ℝ) : (∑ i,(P *ᵥ x) i ^ 2)≤(a+c)*(∑ i,x i ^ 2) := by
+    (b0 : 0 ≤ b) (e0 : ∀ i j, 0 ≤ E i j) (sym : ∀ i j, E i j = E j i)
+    (rows : ∀ i, (∑ j, E i j) = c)
+    (gram : ∀ i j, (Pᵀ * P) i j = (if i = j then a else 0) + E i j - b)
+    (x : ι → ℝ) : (∑ i,(P *ᵥ x) i ^ 2) ≤ (a+c)*(∑ i,x i ^ 2) := by
   classical
   have eq1 : (∑ i,(P *ᵥ x) i ^ 2)=x ⬝ᵥ ((Pᵀ*P)*ᵥ x) := by
     rw [←mulVec_mulVec,dotProduct_transpose_mulVec]
@@ -38,10 +38,10 @@ theorem contract_of_codegrees {P E : Matrix ι ι ℝ} {a b c : ℝ}
       rw [←sum_mul]
       ring
     rw [sum_sub_distrib,sum_add_distrib,h1,h2,h3]
-  have elem (i j : ι) : 2*(E i j*x i*x j)≤E i j*(x i^2+x j^2) := by
+  have elem (i j : ι) : 2*(E i j*x i*x j) ≤ E i j*(x i^2+x j^2) := by
     nlinarith only [mul_nonneg (e0 i j) (sq_nonneg (x i-x j))]
-  have es := sum_le_sum (fun i (_ : i∈univ) =>
-    sum_le_sum (fun j (_ : j∈univ) => elem i j))
+  have es := sum_le_sum (fun i (_ : i ∈ univ) =>
+    sum_le_sum (fun j (_ : j ∈ univ) => elem i j))
   have eq2 : (∑ i,∑ j,E i j*(x i^2+x j^2))=2*c*(∑ i,x i^2) := by
     simp_rw [mul_add, sum_add_distrib]
     rw [show (∑ i, ∑ j, E i j * x j^2) = (∑ i, ∑ j, E i j * x i^2) by

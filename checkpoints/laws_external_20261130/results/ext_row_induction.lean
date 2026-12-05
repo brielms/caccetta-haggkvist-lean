@@ -10,7 +10,7 @@ def CHdegAt (q d : ℕ) : Prop :=
   ∀ (D : CH.Digraph) (W : Finset ℕ), W.Nonempty →
     (∀ v ∈ W, d ≤ (outN D W v).card) → QFree D W q → q*d < W.card
 
-theorem shortCycle_of_CHdegAt {N d q : ℕ} (hch : CHdegAt q d) (hN : N ≤ q*d) :
+theorem shortCycle_of_CHdegAt {N d q : ℕ} (hch : CHdegAt q d) (hN : N ≤ q * d) :
     ShortCycle N d q := fun D W ne hW deg free => by
   have := hch D W ne deg free
   omega

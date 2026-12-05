@@ -7,16 +7,16 @@ open Finset BRq2 BRq3 BR45 BypassRepair CHRuleCatalog CompromiseQuotaTransfer
 
 /-- Consume any conclusion about exactly this labelled finite adjacency.
 All induction and witness premises are supplied on that same adjacency. -/
-def RecipeWithLower {V : Type} [Fintype V] [DecidableEq V] (A : V→V→Prop) [DecidableRel A]
+def RecipeWithLower {V : Type} [Fintype V] [DecidableEq V] (A : V → V → Prop) [DecidableRel A]
     (lowerDegree d b : ℕ) (P : Prop) : Prop :=
     (∀v,¬A v v) → (∀u v,A u v → ¬A v u) → (∀u v w,A u v → A v w → ¬A w u) →
     LowerTest (CH.CompromiseSeven.outN A) lowerDegree →
     LowerTest (CH.CompromiseSeven.inN A) lowerDegree →
     (∀v,(CH.CompromiseSeven.outN A v).card=d) →
-    (∀v,(CH.CompromiseSeven.second A v).card+(CH.CompromiseSeven.inN A v).card≤b) →
-    (∃v,(CH.CompromiseSeven.outN A v).card≤(CH.CompromiseSeven.second A v).card) → P
+    (∀v,(CH.CompromiseSeven.second A v).card+(CH.CompromiseSeven.inN A v).card ≤ b) →
+    (∃v,(CH.CompromiseSeven.outN A v).card ≤ (CH.CompromiseSeven.second A v).card) → P
 
-abbrev Recipe {V : Type} [Fintype V] [DecidableEq V] (A : V→V→Prop) [DecidableRel A]
+abbrev Recipe {V : Type} [Fintype V] [DecidableEq V] (A : V → V → Prop) [DecidableRel A]
     (d b : ℕ) (P : Prop) : Prop := RecipeWithLower A d d b P
 
 theorem image_heads {D : CH.Digraph} {U : Finset ℕ} (v : ↥U) :
@@ -46,19 +46,19 @@ theorem image_shell {D : CH.Digraph} {U : Finset ℕ} (v : ↥U) :
     have hh := ((mem_ball_one v.property).mp (mem_erase.mp h1).2).resolve_left (mem_erase.mp h1).1
     obtain ⟨hm,vh⟩ := mem_outN.mp hh
     refine mem_image.mpr ⟨a,(CH.CompromiseSeven.mem_second _ _ _).mpr ⟨?_,?_,⟨⟨h,hm⟩,vh,hz⟩⟩,rfl⟩
-    · intro eq; apply off; change a.val∈ball D U v.val 1; rw [show a.val=v.val from congrArg Subtype.val eq]; exact self_mem_ball v.property
+    · intro eq; apply off; change a.val ∈ ball D U v.val 1; rw [show a.val=v.val from congrArg Subtype.val eq]; exact self_mem_ball v.property
     · intro arc; exact off (ball_of_adj a.property arc)
 
 theorem run_with_lower {D U q l d b} {P : Prop} (rule : RecipeWithLower (adjacency D U) l d b P)
-    (free : QFree D U q) (live : U.Nonempty) (cut : 3≤q) (reg : OutEq d D U)
-    (lower : ∀k,0<k → k<l → NoHost q k) (room : U.card≤d+b+1) : P := by
+    (free : QFree D U q) (live : U.Nonempty) (cut : 3 ≤ q) (reg : OutEq d D U)
+    (lower : ∀ k, 0 < k → k < l → NoHost q k) (room : U.card ≤ d + b+1) : P := by
   classical
   let A := adjacency D U
   have hs (v : ↥U) := image_heads (D:=D) v
   have counts (v : ↥U) : (CH.CompromiseSeven.outN A v).card=d := by
     have eq := congrArg card (hs v)
     rwa [card_image_of_injective _ Subtype.val_injective,reg v v.property] at eq
-  have score (v : ↥U) : (CH.CompromiseSeven.second A v).card+(CH.CompromiseSeven.inN A v).card≤b := by
+  have score (v : ↥U) : (CH.CompromiseSeven.second A v).card+(CH.CompromiseSeven.inN A v).card ≤ b := by
     have shell := congrArg card (image_shell (D:=D) v)
     have inn := congrArg card (image_heads (D:=fun x y=>D y x) v)
     have rev : CH.CompromiseSeven.inN A v=CH.CompromiseSeven.outN (adjacency (fun x y=>D y x) U) v := by ext; simp [A,adjacency]
@@ -69,7 +69,7 @@ theorem run_with_lower {D U q l d b} {P : Prop} (rule : RecipeWithLower (adjacen
     change _=(inN D U v).card at inn
     change (CH.CompromiseSeven.second A v).card=_ at shell
     have cap := ReachLedger.parent_cap (i:=2) free cut v.property
-    have grow := card_le_card (ball_mono_radius (D:=D) (W:=U) (u:=v.val) (by decide : 1≤2))
+    have grow := card_le_card (ball_mono_radius (D:=D) (W:=U) (u:=v.val) (by decide : 1 ≤ 2))
     rw [ReachLedger.ball_one free (by omega) v.property,reg v v.property] at grow
     omega
   have lo (x : ↥U) : ¬A x x := loopfree free (by omega) x.property
@@ -80,13 +80,13 @@ theorem run_with_lower {D U q l d b} {P : Prop} (rule : RecipeWithLower (adjacen
   obtain ⟨y,good⟩ := OAI.SeymourSecondNeighborhood.exists_goodVertex A ⟨lo,fun {x y}=>di x y⟩
   have first : OAI.SeymourSecondNeighborhood.firstNeighbors A y=CH.CompromiseSeven.outN A y := by ext; simp
   have second : OAI.SeymourSecondNeighborhood.secondNeighbors A y=CH.CompromiseSeven.second A y := by ext; simp
-  change (OAI.SeymourSecondNeighborhood.firstNeighbors A y).card≤(OAI.SeymourSecondNeighborhood.secondNeighbors A y).card at good
+  change (OAI.SeymourSecondNeighborhood.firstNeighbors A y).card ≤ (OAI.SeymourSecondNeighborhood.secondNeighbors A y).card at good
   rw [first,second] at good
   exact rule lo di tri (test_subsets free cut lower) (test_subsets free.reverse cut lower) counts score ⟨y,good⟩
 
 theorem run {D U q d b} {P : Prop} (rule : Recipe (adjacency D U) d b P)
-    (free : QFree D U q) (live : U.Nonempty) (cut : 3≤q) (reg : OutEq d D U)
-    (lower : ∀k,0<k → k<d → NoHost q k) (room : U.card≤d+b+1) : P :=
+    (free : QFree D U q) (live : U.Nonempty) (cut : 3 ≤ q) (reg : OutEq d D U)
+    (lower : ∀ k, 0 < k → k < d → NoHost q k) (room : U.card ≤ d + b+1) : P :=
   run_with_lower rule free live cut reg lower room
 
 #print axioms image_heads

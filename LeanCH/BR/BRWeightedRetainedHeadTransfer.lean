@@ -57,7 +57,7 @@ theorem common_parent_bank_strict_of_retained_head {q : ℕ} (hq : 2 ≤ q)
     rw [hm, row_addWeightAt hzK]
     by_cases hxy : x = y
     · subst x
-      rw [if_neg (Ne.symm hz_ne_y), if_pos hyz, add_zero]
+      rw [ite_eq_right (Ne.symm hz_ne_y), ite_eq_left hyz, add_zero]
       change c ≤ row q (parentTransferGraph q D V S y) (V \ S)
         (addWeightAt a y (mass S a)) y + q * δ
       rw [parentTransfer_receiver_row hq hf hy hS a]
@@ -80,7 +80,7 @@ theorem common_parent_bank_strict_of_retained_head {q : ℕ} (hq : 2 ≤ q)
     linarith [hb z hzK]
   have he := positive_coordinate_tight_of_support_smallRow hq
     (addWeightAt b z δ) hnn hsup hfeas hzK hzpos
-  rw [hm, row_addWeightAt hzK, if_pos rfl] at he
+  rw [hm, row_addWeightAt hzK, ite_eq_left rfl] at he
   have hrow := (hr z (mem_sdiff.mp hzK).1).trans
     (parentTransfer_other_row hq1 hf hy hS a ha hzK hz_ne_y)
   change c ≤ row q E (V \ S) b z at hrow

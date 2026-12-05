@@ -9,7 +9,7 @@ open ExtRowInduction (CHdegAt)
 has minimum degree d. This includes an empty next layer. -/
 theorem prefix_order {D : CH.Digraph} {V : Finset ℕ} {u q r d k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (kq : k+1 ≤ q) (small : (bfs D V u (k+1)).card+d ≤ r)
+    (kq : k + 1 ≤ q) (small : (bfs D V u (k + 1)).card + d ≤ r)
     (ne : (puncture D V u k).Nonempty) (ch : CHdegAt q d) :
     q*d < (puncture D V u k).card := by
   let U := puncture D V u k
@@ -36,10 +36,10 @@ theorem prefix_order {D : CH.Digraph} {V : Finset ℕ} {u q r d k : ℕ}
 excess e, including the clipped h=0 case. k is the depth before the top. -/
 theorem surplus_payment_of_order {D : CH.Digraph} {V : Finset ℕ} {u q r k d p e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (k1 : 1 ≤ k) (kq : k+2 ≤ q) (d2 : 2 ≤ d) (dr : d ≤ r) (ed : e < d)
-    (ch : CHdegAt q d) (nq : (bfs D V u (k+1)).card ≤ q)
-    (core : (puncture D V u k).card=k*r+p) (width : (bfs D V u (k+1)).card+p=r+e)
-    (budget : if p < d+e then k*r+d*d ≤ q*d+e*e+p*(d-(e+1)) else k*r+p ≤ q*d) :
+    (k1 : 1 ≤ k) (kq : k + 2 ≤ q) (d2 : 2 ≤ d) (dr : d ≤ r) (ed : e < d)
+    (ch : CHdegAt q d) (nq : (bfs D V u (k + 1)).card ≤ q)
+    (core : (puncture D V u k).card = k * r+p) (width : (bfs D V u (k + 1)).card + p = r+e)
+    (budget : if p < d + e then k * r + d*d ≤ q * d + e*e+p*(d - (e + 1)) else k * r + p ≤ q * d) :
     ∃ z ∈ bfs D V u (k+1), (outN D V z \ bfs D V u (k+2)).card ≤ e ∧
       r ≤ (bfs D V u (k+2)).card+e := by
   by_cases hp : p < d+e
@@ -64,16 +64,16 @@ theorem surplus_payment_of_order {D : CH.Digraph} {V : Finset ℕ} {u q r k d p 
     exact ⟨z,hz,by omega,by omega⟩
   · simp only [hp, ↓reduceIte] at budget
     have kr := Nat.mul_pos (by omega : 0<k) (by omega : 0<r)
-    have lb := prefix_order free hu deg (by omega : k+1≤q) (by omega : (bfs D V u (k+1)).card+d≤r)
+    have lb := prefix_order free hu deg (by omega : k+1 ≤ q) (by omega : (bfs D V u (k+1)).card+d ≤ r)
       (card_pos.mp (by omega)) ch
     omega
 
 theorem surplus_payment {D : CH.Digraph} {V : Finset ℕ} {u q r k d p e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (k1 : 1 ≤ k) (kq : k+2 ≤ q) (d2 : 2 ≤ d) (dr : d ≤ r) (ed : e < d)
-    (window : 2*d-2 ≤ q) (nq : (bfs D V u (k+1)).card ≤ q)
-    (core : (puncture D V u k).card=k*r+p) (width : (bfs D V u (k+1)).card+p=r+e)
-    (budget : if p < d+e then k*r+d*d ≤ q*d+e*e+p*(d-(e+1)) else k*r+p ≤ q*d) :
+    (k1 : 1 ≤ k) (kq : k + 2 ≤ q) (d2 : 2 ≤ d) (dr : d ≤ r) (ed : e < d)
+    (window : 2 * d - 2 ≤ q) (nq : (bfs D V u (k + 1)).card ≤ q)
+    (core : (puncture D V u k).card = k * r+p) (width : (bfs D V u (k + 1)).card + p = r+e)
+    (budget : if p < d + e then k * r + d*d ≤ q * d + e*e+p*(d - (e + 1)) else k * r + p ≤ q * d) :
     ∃ z ∈ bfs D V u (k+1), (outN D V z \ bfs D V u (k+2)).card ≤ e ∧
       r ≤ (bfs D V u (k+2)).card+e := by
   exact surplus_payment_of_order free hu deg k1 kq d2 dr ed (shen_degree d2 window) nq core width budget
@@ -82,9 +82,9 @@ theorem surplus_payment {D : CH.Digraph} {V : Finset ℕ} {u q r k d p e : ℕ}
 arbitrary nonnegative earlier excess p and arbitrary earlier widths. -/
 theorem zero_return_at_depth {D : CH.Digraph} {V : Finset ℕ} {u q r k d p : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (k1 : 1 ≤ k) (kq : k+2 ≤ q) (d2 : 2 ≤ d) (dr : d ≤ r) (rq : r ≤ q)
-    (window : 2*d-2 ≤ q) (sq : r ≤ d*d) (reach : k*r+d*d ≤ q*d)
-    (core : (puncture D V u k).card=k*r+p) (width : (bfs D V u (k+1)).card+p=r) :
+    (k1 : 1 ≤ k) (kq : k + 2 ≤ q) (d2 : 2 ≤ d) (dr : d ≤ r) (rq : r ≤ q)
+    (window : 2 * d - 2 ≤ q) (sq : r ≤ d * d) (reach : k * r + d*d ≤ q * d)
+    (core : (puncture D V u k).card = k * r+p) (width : (bfs D V u (k + 1)).card + p = r) :
     ∃ z ∈ bfs D V u (k+1), outN D V z ⊆ bfs D V u (k+2) ∧ r ≤ (bfs D V u (k+2)).card := by
   obtain ⟨z,hz,hl,hw⟩ := surplus_payment (e := 0) free hu deg k1 kq d2 dr (by omega)
     window (by omega) core (by simpa using width) (by split <;> omega)

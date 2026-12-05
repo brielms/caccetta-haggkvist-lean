@@ -120,7 +120,7 @@ theorem pay_of_early_parents {q n r e t u j : ℕ} {D : CH.Digraph} {V U F : Fin
     (core : Core q n) (free : QFree D U q) (order : U.card < n) (live : U.Nonempty)
     (fits : U.card ≤ q * (e + 1)) (degree : ∀ v ∈ U, r ≤ (outN D V v).card)
     (heads : ∀ v ∈ U, outN D V v ⊆ (U ∪ {t}) ∪ F)
-    (newHead : ∃ y ∈ F, y ∈ V ∧ y ∉ ball D V u (j+1))
+    (newHead : ∃ y ∈ F, y ∈ V ∧ y ∉ ball D V u (j + 1))
     (parents : ∀ v ∈ U, D v t = true → v ∈ ball D V u j) : r ≤ e + F.card := by
   by_contra! short
   obtain ⟨_,v,hv,_,vt,fan⟩ := single_tail core free order live fits degree heads short
@@ -131,7 +131,7 @@ theorem pay_of_early_parents {q n r e t u j : ℕ} {D : CH.Digraph} {V U F : Fin
 the non-future heads at those rows whose retained degree is below d. -/
 theorem pay_of_low_rows {q n r d e : ℕ} {D : CH.Digraph} {V U F : Finset ℕ}
     (core : Core q n) (free : QFree D U q) (order : U.card < n) (live : U.Nonempty)
-    (fits : U.card ≤ q*d) (degree : ∀ v ∈ U, r ≤ (outN D V v).card)
+    (fits : U.card ≤ q * d) (degree : ∀ v ∈ U, r ≤ (outN D V v).card)
     (cost : ∀ v ∈ U, (outN D U v).card < d → (outN D (V \ F) v).card ≤ e) :
     r ≤ e + F.card := by
   classical

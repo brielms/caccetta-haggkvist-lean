@@ -7,18 +7,18 @@ open Finset BRq2 BRq3 BR45 BRsGen
 to a second missed row, if each receiver has an internal successor.
 Consequently any nonempty return bank produces the excluded spill. -/
 theorem exact_no_cycle_bank_returns {D : CH.Digraph} {V A B T : Finset ℕ}
-    (hf : QFree D V 5) (ho : OutEq 7 D V) (n : V.card≤35)
-    (cap : ∀ v∈V, (ball D V v 2).card≤15)
-    (aV : A⊆V) (bV : B⊆V) (tV : T⊆V) (disj : Disjoint B T)
-    (a7 : A.card≤7) (b7 : B.card=7) (t6 : T.card≤6)
-    (hmiss : ∀ x∈A, (B \ outN D V x).card≤1)
-    (succA : ∀ x∈A, ∃ y∈A, D x y=true)
-    (keep : ∀ b∈B, outN D V b⊆A∪(B∪T)) :
-    ∀ w∈B, ∀ x∈A, ∀ k, 0<k → k≤2 → ¬ Walk D V w x k := by
+    (hf : QFree D V 5) (ho : OutEq 7 D V) (n : V.card ≤ 35)
+    (cap : ∀ v ∈ V, (ball D V v 2).card ≤ 15)
+    (aV : A ⊆ V) (bV : B ⊆ V) (tV : T ⊆ V) (disj : Disjoint B T)
+    (a7 : A.card ≤ 7) (b7 : B.card = 7) (t6 : T.card ≤ 6)
+    (hmiss : ∀ x ∈ A, (B \ outN D V x).card ≤ 1)
+    (succA : ∀ x ∈ A, ∃ y ∈ A, D x y = true)
+    (keep : ∀ b ∈ B, outN D V b ⊆ A ∪ (B ∪ T)) :
+    ∀ w ∈ B, ∀ x ∈ A, ∀ k, 0<k → k ≤ 2 → ¬ Walk D V w x k := by
   classical
-  let R := B.filter (fun w => ∃ x∈A, ∃ k, 0<k ∧ k≤2 ∧ Walk D V w x k)
-  have witness (w) (hw : w∈R) : ∃ x∈A, ∃ y∈A, x≠y ∧ w∈B ∧
-      w∉outN D V x ∧ w∉outN D V y := by
+  let R := B.filter (fun w => ∃ x ∈ A, ∃ k, 0<k ∧ k ≤ 2 ∧ Walk D V w x k)
+  have witness (w) (hw : w ∈ R) : ∃ x ∈ A, ∃ y ∈ A, x ≠ y ∧ w ∈ B ∧
+      w ∉ outN D V x ∧ w ∉ outN D V y := by
     obtain ⟨wb,x,xa,k,hk,hk2,wr⟩ := mem_filter.mp hw
     obtain ⟨y,ya,e⟩ := succA x xa
     refine ⟨x,xa,y,ya,fun h => ?_,wb,fun h => ?_,fun h => ?_⟩

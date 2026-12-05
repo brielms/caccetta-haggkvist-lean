@@ -7,9 +7,9 @@ open Finset BRq2 BRq3 ExtMarkedPuncture ExtTightDipAndWindow
 The widths of the individual earlier shells can be arbitrary. -/
 theorem no_large_paid_return {D : CH.Digraph} {V : Finset ℕ} {u q r k x : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (room : 12 ≤ r ∨ r<q) (kq : k+2 ≤ q)
-    (early : (puncture D V u k).card ≤ 2*r) (x2 : 2 ≤ x) (xr : x<r)
-    (wide : (bfs D V u (k+1)).card=r+1+x) :
+    (r10 : 10 ≤ r) (rq : r ≤ q) (room : 12 ≤ r ∨ r < q) (kq : k + 2 ≤ q)
+    (early : (puncture D V u k).card ≤ 2 * r) (x2 : 2 ≤ x) (xr : x < r)
+    (wide : (bfs D V u (k + 1)).card = r + 1+x) :
     r < (bfs D V u (k+2)).card+x := by
   have cut : ∀ d e : ℕ, 1 ≤ e → e < d → d ≤ r → 2*d-5 ≤ q →
       2*r+(d+1+x)+(d+1+x)*(d-(e+1))+(r+1+x-q) ≤ q*d →
@@ -35,9 +35,9 @@ theorem no_large_paid_return {D : CH.Digraph} {V : Finset ℕ} {u q r k x : ℕ}
 narrow layer at all. Includes both the one-unit and larger returns. -/
 theorem no_positive_return_above {D : CH.Digraph} {V : Finset ℕ} {u q r k x : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (slack : r+2 ≤ q) (kq : k+2 ≤ q)
-    (early : (puncture D V u k).card ≤ 2*r) (x1 : 1 ≤ x) (xr : x<r)
-    (wide : (bfs D V u (k+1)).card=r+1+x) :
+    (r10 : 10 ≤ r) (slack : r + 2 ≤ q) (kq : k + 2 ≤ q)
+    (early : (puncture D V u k).card ≤ 2 * r) (x1 : 1 ≤ x) (xr : x < r)
+    (wide : (bfs D V u (k + 1)).card = r + 1+x) :
     r < (bfs D V u (k+2)).card+x := by
   by_cases eq : x=1
   · subst x

@@ -193,8 +193,8 @@ theorem Tl_step {ℓ t : ℕ} (tT : t ∈ Tl D V L ℓ) :
 /-- **Closure bound for shallow tails.** If the core `Yc (P-1)` is nonempty and every tail of `L P` has a head in
 it, a clean core vertex of `L (P-1)` misses all of `Tl P`, so `|Tl P| + r ≤ |L P|` (i.e. `|Tl P| ≤ e_P`). -/
 theorem Tl_shallow (H : GP D V L q r k u) {P : ℕ} (P2 : 2 ≤ P) (Pk : P ≤ k - 1)
-    (Yne : (Yc D V L (P-1)).Nonempty)
-    (shallow : ∀ c ∈ L P, ¬ outN D V c ⊆ L P ∪ L (P+1) → ∃ w ∈ Yc D V L (P-1), D c w = true) :
+    (Yne : (Yc D V L (P - 1)).Nonempty)
+    (shallow : ∀ c ∈ L P, ¬ outN D V c ⊆ L P ∪ L (P+1) → ∃ w ∈ Yc D V L (P - 1), D c w = true) :
     ∃ σ ∈ Yc D V L (P-1), outN D V σ ⊆ L P \ Tl D V L P := by
   classical
   have bud := H.budget
@@ -227,8 +227,8 @@ theorem Tl_shallow (H : GP D V L q r k u) {P : ℕ} (P2 : 2 ≤ P) (Pk : P ≤ k
 
 /-- Count form: `|Tl P| + r ≤ |L P|`. -/
 theorem Tl_shallow_card (H : GP D V L q r k u) {P : ℕ} (P2 : 2 ≤ P) (Pk : P ≤ k - 1)
-    (Yne : (Yc D V L (P-1)).Nonempty)
-    (shallow : ∀ c ∈ L P, ¬ outN D V c ⊆ L P ∪ L (P+1) → ∃ w ∈ Yc D V L (P-1), D c w = true) :
+    (Yne : (Yc D V L (P - 1)).Nonempty)
+    (shallow : ∀ c ∈ L P, ¬ outN D V c ⊆ L P ∪ L (P+1) → ∃ w ∈ Yc D V L (P - 1), D c w = true) :
     (Tl D V L P).card + r ≤ (L P).card := by
   obtain ⟨σ, σY, hσ⟩ := H.Tl_shallow P2 Pk Yne shallow
   have := (H.quota (P-1) (by omega) (by omega) σ (Yc_sub σY)).trans (card_le_card hσ)

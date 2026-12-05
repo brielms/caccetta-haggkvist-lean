@@ -328,12 +328,12 @@ theorem gaps_inside {R : Finset ℕ} (zero : ∑ v ∈ V \ R, (gap D V 2 2 v).ca
 theorem class_count_slack {k r c : ℕ} {R H : Finset ℕ} (free : QFree D V q) (hq : 2 ≤ q)
     (degree : ∀ y ∈ V, r ≤ (outN D V y).card) (exact : ∀ y ∈ H, (outN D V y).card ≤ r)
     (cap : ∀ y ∈ H, (ball D V y 2).card ≤ c)
-    (size : ∀ v ∈ R, (ball D V v (k+1) \ ball D V v k).card + 1 = r)
-    (tight : ∀ v ∈ R, (ball D V v (k+1) \ ball D V v k).card + c + (ball D V v k).card
-      ≤ r + (ball D V v (k+2)).card + 2)
-    (live : ∀ v ∈ R, ∃ x ∈ ball D V v k, ball D V v (k+1) \ ball D V v k ⊆ outN D V x)
+    (size : ∀ v ∈ R, (ball D V v (k + 1) \ ball D V v k).card + 1 = r)
+    (tight : ∀ v ∈ R, (ball D V v (k + 1) \ ball D V v k).card + c + (ball D V v k).card
+      ≤ r + (ball D V v (k + 2)).card + 2)
+    (live : ∀ v ∈ R, ∃ x ∈ ball D V v k, ball D V v (k + 1) \ ball D V v k ⊆ outN D V x)
     (high : ∀ v ∈ R, ∀ x ∈ ball D V v k,
-      ball D V v (k+1) \ ball D V v k ⊆ outN D V x → x ∈ H) :
+      ball D V v (k + 1) \ ball D V v k ⊆ outN D V x → x ∈ H) :
     (q + 1) * (R.image (fun v => ball D V v (k+1) \ ball D V v k)).card
       + (H \ R.biUnion (fun v => (ball D V v k).filter
           (fun x => ball D V v (k+1) \ ball D V v k ⊆ outN D V x))).card ≤ H.card := by

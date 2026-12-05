@@ -22,7 +22,7 @@ theorem ballGrowth_iff {q d : ℕ} : BallGrowth q d ↔ Ball q d := by
     have := BR45.ball_of_min g hf deg u hu
     omega
 
-theorem shen_degree {q d : ℕ} (hd : 2 ≤ d) (hq : 2*d-2 ≤ q) : CHdegAt q d := by
+theorem shen_degree {q d : ℕ} (hd : 2 ≤ d) (hq : 2 * d - 2 ≤ q) : CHdegAt q d := by
   intro D V ne deg hf
   exact BRsGen.order_in_window d hd q hq hf deg ne
 
@@ -53,13 +53,13 @@ theorem last_segment {D : CH.Digraph} {N : Finset ℕ} {q : ℕ}
 the number of retained vertices are free. -/
 private theorem segment_from_deficiency {D : CH.Digraph} {V : Finset ℕ} {u q r k h d t : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (kq : k+2 ≤ q) (nq : (bfs D V u (k+1)).card ≤ q)
-    (hd : 1 ≤ d) (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k+1)).card)
-    (width : (bfs D V u (k+1)).card+d ≤ r+h) (tpos : 1 ≤ t)
-    (bill : ℕ) (order : (puncture D V u k).card+h+h*(d-t) < bill)
+    (kq : k + 2 ≤ q) (nq : (bfs D V u (k + 1)).card ≤ q)
+    (hd : 1 ≤ d) (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k + 1)).card)
+    (width : (bfs D V u (k + 1)).card + d ≤ r + h) (tpos : 1 ≤ t)
+    (bill : ℕ) (order : (puncture D V u k).card + h + h*(d - t) < bill)
     (size : ∀ (F : CH.Digraph) (W : Finset ℕ), QFree F W q →
       (∀ v ∈ W, 1 ≤ (outN F W v).card) → W.Nonempty →
-      W.card = (puncture D V u k).card+h →
+      W.card = (puncture D V u k).card + h →
       bill ≤ W.card + ∑ v ∈ W, (d - (outN F W v).card)) :
     ∃ z ∈ bfs D V u (k+1), (outN D V z \ bfs D V u (k+2)).card < t ∧
       r < (bfs D V u (k+2)).card+t := by
@@ -148,10 +148,10 @@ private theorem segment_from_deficiency {D : CH.Digraph} {V : Finset ℕ} {u q r
 
 theorem retained_segment {D : CH.Digraph} {V : Finset ℕ} {u q r k h d t : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (kq : k+2 ≤ q) (nq : (bfs D V u (k+1)).card ≤ q)
-    (hd : 1 ≤ d) (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k+1)).card)
-    (width : (bfs D V u (k+1)).card+d ≤ r+h) (tpos : 1 ≤ t)
-    (order : (puncture D V u k).card+h+h*(d-t) ≤ q*d) (ch : CHdegAt q d) :
+    (kq : k + 2 ≤ q) (nq : (bfs D V u (k + 1)).card ≤ q)
+    (hd : 1 ≤ d) (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k + 1)).card)
+    (width : (bfs D V u (k + 1)).card + d ≤ r + h) (tpos : 1 ≤ t)
+    (order : (puncture D V u k).card + h + h*(d - t) ≤ q * d) (ch : CHdegAt q d) :
     ∃ z ∈ bfs D V u (k+1), (outN D V z \ bfs D V u (k+2)).card < t ∧
       r < (bfs D V u (k+2)).card+t := by
   apply segment_from_deficiency free hu deg kq nq hd hpos hsize width tpos (q*d+1) (by omega)
@@ -161,11 +161,11 @@ theorem retained_segment {D : CH.Digraph} {V : Finset ℕ} {u q r k h d t : ℕ}
 /-- On the regular boundary a proper induced core pays one extra unit of deficiency. -/
 theorem retained_segment_strict {D : CH.Digraph} {V : Finset ℕ} {u q r k h d t : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (kq : k+2 ≤ q) (nq : (bfs D V u (k+1)).card ≤ q)
-    (hd : 1 ≤ d) (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k+1)).card)
-    (width : (bfs D V u (k+1)).card+d ≤ r+h) (tpos : 1 ≤ t)
-    (order : (puncture D V u k).card+h+h*(d-t) ≤ q*d+1)
-    (small : (puncture D V u k).card+h < q*d+1) (d3 : 3 ≤ d) (window : 2*d-1 ≤ q) :
+    (kq : k + 2 ≤ q) (nq : (bfs D V u (k + 1)).card ≤ q)
+    (hd : 1 ≤ d) (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k + 1)).card)
+    (width : (bfs D V u (k + 1)).card + d ≤ r + h) (tpos : 1 ≤ t)
+    (order : (puncture D V u k).card + h + h*(d - t) ≤ q * d + 1)
+    (small : (puncture D V u k).card + h < q * d + 1) (d3 : 3 ≤ d) (window : 2 * d - 1 ≤ q) :
     ∃ z ∈ bfs D V u (k+1), (outN D V z \ bfs D V u (k+2)).card < t ∧
       r < (bfs D V u (k+2)).card+t := by
   apply segment_from_deficiency free hu deg kq nq hd hpos hsize width tpos (q*d+2) (by omega)
@@ -179,10 +179,10 @@ theorem retained_segment_strict {D : CH.Digraph} {V : Finset ℕ} {u q r k h d t
 
 /-- Family 2: a clean fifth shell on the full slack-one row, including (12,11). -/
 theorem fifth_dip_clean {D : CH.Digraph} {V : Finset ℕ} {u q r : ℕ}
-    (hr : 10 ≤ r) (rq : r+1 ≤ q) (free : QFree D V q) (hu : u ∈ V)
+    (hr : 10 ≤ r) (rq : r + 1 ≤ q) (free : QFree D V q) (hu : u ∈ V)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (coreSize : (puncture D V u 4).card ≤ 4*r+2)
-    (width : (bfs D V u 5).card+2 = r) :
+    (coreSize : (puncture D V u 4).card ≤ 4 * r + 2)
+    (width : (bfs D V u 5).card + 2 = r) :
     ∃ z ∈ bfs D V u 5, outN D V z ⊆ bfs D V u 6 ∧ r ≤ (bfs D V u 6).card := by
   change (bfs D V u (4+1)).card+2 = r at width
   obtain ⟨z,zn,h,w⟩ := retained_segment (k := 4) (h := 4) (d := 6) (t := 1)
@@ -197,8 +197,8 @@ theorem fifth_dip_clean {D : CH.Digraph} {V : Finset ℕ} {u q r : ℕ}
 theorem fourth_unit_clean {D : CH.Digraph} {V : Finset ℕ} {u q r : ℕ}
     (hr : 10 ≤ r) (rq : r ≤ q) (free : QFree D V q) (hu : u ∈ V)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (coreSize : (puncture D V u 3).card ≤ 3*r+1)
-    (width : (bfs D V u 4).card+1 = r) :
+    (coreSize : (puncture D V u 3).card ≤ 3 * r + 1)
+    (width : (bfs D V u 4).card + 1 = r) :
     ∃ z ∈ bfs D V u 4, outN D V z ⊆ bfs D V u 5 ∧ r ≤ (bfs D V u 5).card := by
   change (bfs D V u (3+1)).card+1 = r at width
   obtain ⟨z,zn,h,w⟩ := retained_segment_strict (k := 3) (h := 4) (d := 5) (t := 1)
@@ -211,10 +211,10 @@ theorem fourth_unit_clean {D : CH.Digraph} {V : Finset ℕ} {u q r : ℕ}
 
 /-- The sixth-shell zero returns with a two-unit dip on the slack-two row. -/
 theorem sixth_dip_clean {D : CH.Digraph} {V : Finset ℕ} {u q r : ℕ}
-    (hr : 11 ≤ r) (rq : r+2 ≤ q) (free : QFree D V q) (hu : u ∈ V)
+    (hr : 11 ≤ r) (rq : r + 2 ≤ q) (free : QFree D V q) (hu : u ∈ V)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (coreSize : (puncture D V u 5).card ≤ 5*r+2)
-    (width : (bfs D V u 6).card+2 = r) :
+    (coreSize : (puncture D V u 5).card ≤ 5 * r + 2)
+    (width : (bfs D V u 6).card + 2 = r) :
     ∃ z ∈ bfs D V u 6, outN D V z ⊆ bfs D V u 7 ∧ r ≤ (bfs D V u 7).card := by
   change (bfs D V u (5+1)).card+2 = r at width
   obtain ⟨z,zn,h,w⟩ := retained_segment_strict (k := 5) (h := 5) (d := 7) (t := 1)

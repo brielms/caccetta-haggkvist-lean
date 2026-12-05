@@ -30,7 +30,7 @@ private theorem reverse_ball {D : CH.Digraph} {V : Finset ℕ} {v k : ℕ} (hv :
     exact mem_ball.mpr ⟨xv,n,nk,w.reverse_of_mem xv⟩
 
 theorem ExactGrowth.reverse {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
-    (gr : ExactGrowth D V q r) (free : QFree D V q) (order : V.card=q*r+1) :
+    (gr : ExactGrowth D V q r) (free : QFree D V q) (order : V.card = q * r+1) :
     ExactGrowth (rev D) V q r := by
   intro v hv i iq
   rw [reverse_ball hv]
@@ -70,7 +70,7 @@ theorem width {D : CH.Digraph} {V : Finset ℕ} {q r v i : ℕ}
   omega
 
 theorem far {D : CH.Digraph} {V : Finset ℕ} {q r v : ℕ}
-    (gr : ExactGrowth D V q r) (free : QFree D V q) (order : V.card=q*r+1) (q1 : 1 ≤ q) (hv : v ∈ V) :
+    (gr : ExactGrowth D V q r) (free : QFree D V q) (order : V.card = q * r+1) (q1 : 1 ≤ q) (hv : v ∈ V) :
     bfs D V v q = outN (rev D) V v := by
   have full : ball D V v q = V := eq_of_subset_of_card_le ball_subset (by rw [gr v hv q le_rfl,order]; omega)
   have eq := congrArg (fun i : ℕ => i*r) (show q-1+1=q by omega)
@@ -155,7 +155,7 @@ private theorem ball_layer {D : CH.Digraph} {V : Finset ℕ} {v x n : ℕ} (xm :
 /-- Choose a sink in a first shell. All its nonzero shells up to q−1
 coincide with the next shells of the original root. -/
 theorem incoming_of_sink_rows {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
-    (gr : ExactGrowth D V q r) (free : QFree D V q) (order : V.card=q*r+1)
+    (gr : ExactGrowth D V q r) (free : QFree D V q) (order : V.card = q * r+1)
     (q2 : 2 ≤ q) (sinks : SinkRows D V) : DominatingRows (rev D) V := by
   have rep : ∀ i, 1 ≤ i → i ≤ q → ∀ v ∈ V, ∃ y ∈ V, bfs D V v i=outN D V y := by
     intro i i1
@@ -189,7 +189,7 @@ theorem incoming_of_sink_rows {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
 
 /-- At tight order, exact growth gives Law (D) on the full strip 1 ≤ r ≤ q. -/
 theorem law_D_strip {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
-    (gr : ExactGrowth D V q r) (free : QFree D V q) (order : V.card=q*r+1)
+    (gr : ExactGrowth D V q r) (free : QFree D V q) (order : V.card = q * r+1)
     (q2 : 2 ≤ q) (r1 : 1 ≤ r) (rq : r ≤ q) : DominatingRows D V ∧ DominatingRows (rev D) V := by
   have back := gr.reverse free order
   exact ⟨incoming_of_sink_rows (D := rev D) back free.reverse order q2 (sink_rows_of_small back free.reverse r1 rq),

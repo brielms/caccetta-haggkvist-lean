@@ -8,12 +8,12 @@ open ShortestCycleWeights FirstPacketBarrier MarkedCyclePeeling
 /-- Every proper nontrivial set whose old rows agree outside it has a
 missing native arc leaving it. The incoming version holds separately. -/
 theorem crossing {q n} (X : Model q n) (F : Family) {M : Finset ℕ}
-    (sub : M⊆X.V) (size : 2≤M.card) (proper : M≠X.V) :
-    (OutUniform (graph X.D F) X.V M → ∃g : SharedArcFlatCut.Missing X F, g.val.1.val∈M ∧ g.val.2.val∉M) ∧
-    (InUniform (graph X.D F) X.V M → ∃g : SharedArcFlatCut.Missing X F, g.val.2.val∈M ∧ g.val.1.val∉M) := by
+    (sub : M ⊆ X.V) (size : 2 ≤ M.card) (proper : M ≠ X.V) :
+    (OutUniform (graph X.D F) X.V M → ∃g : SharedArcFlatCut.Missing X F, g.val.1.val ∈ M ∧ g.val.2.val ∉ M) ∧
+    (InUniform (graph X.D F) X.V M → ∃g : SharedArcFlatCut.Missing X F, g.val.2.val ∈ M ∧ g.val.1.val ∉ M) := by
   classical
   let E := graph X.D F
-  have agree (i j : X.V) (no : ∀g : SharedArcFlatCut.Missing X F,g.val≠(i,j)) :
+  have agree (i j : X.V) (no : ∀g : SharedArcFlatCut.Missing X F,g.val ≠ (i,j)) :
       X.D i j = E i j := by
     apply Bool.eq_iff_iff.mpr
     constructor
@@ -26,7 +26,7 @@ theorem crossing {q n} (X : Model q n) (F : Family) {M : Finset ℕ}
   constructor
   · intro old
     by_contra! none
-    have edge (i) (im : i∈M) (j) (jv : j∈X.V) (jm : j∉M) : X.D i j = E i j := by
+    have edge (i) (im : i ∈ M) (j) (jv : j ∈ X.V) (jm : j ∉ M) : X.D i j = E i j := by
       apply agree ⟨i,sub im⟩ ⟨j,jv⟩
       intro g eq
       have fact := none g
@@ -37,7 +37,7 @@ theorem crossing {q n} (X : Model q n) (F : Family) {M : Finset ℕ}
     exact prime ⟨out,outUniform_inUniform X.free X.sat sub out⟩
   · intro old
     by_contra! none
-    have edge (i) (iv : i∈X.V) (im : i∉M) (j) (jm : j∈M) : X.D i j = E i j := by
+    have edge (i) (iv : i ∈ X.V) (im : i ∉ M) (j) (jm : j ∈ M) : X.D i j = E i j := by
       apply agree ⟨i,iv⟩ ⟨j,sub jm⟩
       intro g eq
       have fact := none g
@@ -49,11 +49,11 @@ theorem crossing {q n} (X : Model q n) (F : Family) {M : Finset ℕ}
       (SerialChain.sat_reverse X.sat) sub inc,inc⟩
 
 theorem at_singleton {q n} (X : Model q n) (F : Family) (f : SharedArcFlatCut.Missing X F)
-    (single : ∀g : SharedArcFlatCut.Missing X F,g=f) :
-    Prime (graph X.D F) X.V ∧ ∀M⊆X.V,2≤M.card → M≠X.V →
-      (OutUniform (graph X.D F) X.V M → f.val.1.val∈M ∧ f.val.2.val∉M) ∧
-      (InUniform (graph X.D F) X.V M → f.val.2.val∈M ∧ f.val.1.val∉M) := by
-  have sides (M) (sub : M⊆X.V) (size : 2≤M.card) (proper : M≠X.V) := crossing X F sub size proper
+    (single : ∀ g : SharedArcFlatCut.Missing X F,g=f) :
+    Prime (graph X.D F) X.V ∧ ∀M ⊆ X.V,2 ≤ M.card → M ≠ X.V →
+      (OutUniform (graph X.D F) X.V M → f.val.1.val ∈ M ∧ f.val.2.val ∉ M) ∧
+      (InUniform (graph X.D F) X.V M → f.val.2.val ∈ M ∧ f.val.1.val ∉ M) := by
+  have sides (M) (sub : M ⊆ X.V) (size : 2 ≤ M.card) (proper : M ≠ X.V) := crossing X F sub size proper
   constructor
   · intro M sub size proper modl
     obtain ⟨g,_,head⟩ := (sides M sub size proper).1 modl.1
@@ -66,12 +66,12 @@ theorem at_singleton {q n} (X : Model q n) (F : Family) (f : SharedArcFlatCut.Mi
 
 /-- In the flat branch the existing positive-feasible saturation theorem
 excludes even one-sided modules, without global uniqueness of the insertion. -/
-theorem on_flat {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
-    (F : Family) (f : SharedArcFlatCut.Missing X F) {w p : ℕ→ℚ}
-    (pos : ∀i∈X.V,0<w i ∧ 0<p i)
-    (rows : ∀i∈X.V,mass X.V w≤WeightedSD.row q (graph X.D F) X.V w i)
-    (cols : ∀i∈X.V,mass X.V p≤WeightedSD.col q (graph X.D F) X.V p i) :
-    ∀M⊆X.V,2≤M.card → M≠X.V →
+theorem on_flat {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
+    (F : Family) (f : SharedArcFlatCut.Missing X F) {w p : ℕ → ℚ}
+    (pos : ∀ i ∈ X.V, 0 < w i ∧ 0 < p i)
+    (rows : ∀ i ∈ X.V, mass X.V w ≤ WeightedSD.row q (graph X.D F) X.V w i)
+    (cols : ∀ i ∈ X.V, mass X.V p ≤ WeightedSD.col q (graph X.D F) X.V p i) :
+    ∀M ⊆ X.V,2 ≤ M.card → M ≠ X.V →
       ¬OutUniform (graph X.D F) X.V M ∧ ¬InUniform (graph X.D F) X.V M := by
   let E := graph X.D F
   let a := f.val.1

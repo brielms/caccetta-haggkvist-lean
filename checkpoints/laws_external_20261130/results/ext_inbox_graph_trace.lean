@@ -6,7 +6,7 @@ open DotTwoPassShellTransport (layer)
 open ExtInboxWindowPeak ExtInboxPairCredit ExtInboxGeometricTrace ExtInboxJointLevel
 
 private theorem earlier_positive {D : CH.Digraph} {V : Finset ℕ} {u i k : ℕ}
-    (hu : u∈V) (ik : i≤k) (top : 0<(layer D V (k+1) u).card) :
+    (hu : u ∈ V) (ik : i ≤ k) (top : 0 < (layer D V (k + 1) u).card) :
     0<(layer D V (i+1) u).card := by
   by_contra! bad
   have empty : layer D V (i+1) u=∅ := card_eq_zero.mp (by omega)
@@ -24,14 +24,14 @@ theorem failed_trace {D : CH.Digraph} {V : Finset ℕ} {u q r k e a T C : ℕ}
     (rule : List ℕ → ℕ → Bool)
     (sound : ShapeClimbX.SoundX q r rule)
     (free : QFree D V q) (hu : u ∈ V)
-    (reg : ∀ z ∈ V, (outN D V z).card=r)
-    (r3 : 3 ≤ r) (rq : r ≤ q) (strip : q ≤ 2*r-6)
-    (k1 : 1 ≤ k) (half : k+2 ≤ q-q/2) (time : k+3 ≤ q)
-    (ind : ∀ d, 1 ≤ d → d<r → CHdegAt q d)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+T ≤ r)
-    (slack : r+T+1 ≤ q) (prices : Prices q r T) (clock : k+C+2*T ≤ q)
-    (low : ∀ v ∈ V, ∀ j, j<k+2 → r*j ≤ (puncture D V v j).card)
-    (terminal : (puncture D V u (k+1)).card=r*(k+1)+e) :
+    (reg : ∀ z ∈ V, (outN D V z).card = r)
+    (r3 : 3 ≤ r) (rq : r ≤ q) (strip : q ≤ 2 * r - 6)
+    (k1 : 1 ≤ k) (half : k + 2 ≤ q - q / 2) (time : k + 3 ≤ q)
+    (ind : ∀ d, 1 ≤ d → d < r → CHdegAt q d)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + T ≤ r)
+    (slack : r + T + 1 ≤ q) (prices : Prices q r T) (clock : k + C + 2*T ≤ q)
+    (low : ∀ v ∈ V, ∀ j, j < k + 2 → r * j ≤ (puncture D V v j).card)
+    (terminal : (puncture D V u (k + 1)).card = r * (k + 1) + e) :
     (bfs D V u (k+2)).card+(e+a)<r →
     ∃ s : Trace r k, (∀ i, i<k+2 → (puncture D V u i).card=r*i+value s i) ∧
       Survives rule q r k a T s := by
@@ -72,7 +72,7 @@ theorem failed_trace {D : CH.Digraph} {V : Finset ℕ} {u q r k e a T C : ℕ}
     omega
   have lastE : X (k+1)=e := by have h := rep (k+1) (by omega); omega
   let N := (bfs D V u (k+1)).card
-  have deg (z : ℕ) (hz : z∈V) := (reg z hz).ge
+  have deg (z : ℕ) (hz : z ∈ V) := (reg z hz).ge
   have np : 0<N := by
     by_contra! no
     exact ExtPairTheorem.empty_top free hu deg (by omega) rq strip half terminal
@@ -100,7 +100,7 @@ theorem failed_trace {D : CH.Digraph} {V : Finset ℕ} {u q r k e a T C : ℕ}
   rw [lastE]
   refine ⟨zero,one,by omega,?_,?_,?_,?_,?_,?_⟩
   · intro i
-    have h := earlier_positive hu (show i.val≤k by omega) top
+    have h := earlier_positive hu (show i.val ≤ k by omega) top
     rw [widths _ i.isLt] at h
     omega
   · by_contra! cheap
@@ -112,9 +112,9 @@ theorem failed_trace {D : CH.Digraph} {V : Finset ℕ} {u q r k e a T C : ℕ}
       (fun v hv i hi => low v hv i (by omega)) (rep _ (by omega)) (rep _ (by omega))
       (rep _ (by omega))
   · by_contra! absent
-    have bounded (j : ℕ) (hj : j<k+2) : (puncture D V u j).card≤r*j+T := by
+    have bounded (j : ℕ) (hj : j<k+2) : (puncture D V u j).card ≤ r*j+T := by
       have b := absent ⟨j,hj⟩
-      change X j≤T at b
+      change X j ≤ T at b
       rw [rep j hj]
       omega
     have floor := no_dip (K := k+2) free hu deg r3 root time bounded tri fit slack prices
@@ -122,8 +122,8 @@ theorem failed_trace {D : CH.Digraph} {V : Finset ℕ} {u q r k e a T C : ℕ}
     omega
   · intro d d2 dk win
     have dr : d.val ≤ r := by omega
-    have bill := area_cost free hu deg (by omega : 2*k≤q) (by omega) (show (bfs D V u (k+1)).card=N from rfl)
-      np (by omega) (by omega : 1≤e+a ∨ N≤q) d2 dr (dr.trans rq) win dk short low
+    have bill := area_cost free hu deg (by omega : 2*k ≤ q) (by omega) (show (bfs D V u (k+1)).card=N from rfl)
+      np (by omega) (by omega : 1 ≤ e+a ∨ N ≤ q) d2 dr (dr.trans rq) win dk short low
       (rep k (by omega)) terminal
     have area : (∑ i ∈ range k, (X i:ℤ)) =
         ∑ i ∈ range k, (((puncture D V u i).card:ℤ)-(r:ℤ)*i) := by
@@ -143,7 +143,7 @@ theorem failed_trace {D : CH.Digraph} {V : Finset ℕ} {u q r k e a T C : ℕ}
       rw [widths i hi]
       simp [widthWord,List.getD_eq_getElem?_getD,hi]
     · simp only [widthWord,List.length_map,List.length_range]
-      rw [← bfs_pos (by omega : k+1+1≠0)]
+      rw [← bfs_pos (by omega : k+1+1 ≠ 0)]
       change (bfs D V u (k+2)).card ≤ r-1-e-a
       omega
 

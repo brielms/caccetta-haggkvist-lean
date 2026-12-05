@@ -11,7 +11,7 @@ def ShellCertificate (m L : ℕ) (d : ℝ) : Prop :=
   2 * d^(m-1) + (if 2*m ≤ L then 0 else d-1) ≤ d^m * d^(m-1)
 
 private theorem chain {d : ℝ} (hd : 0 ≤ d) (E : ℕ → ℝ) (i h : ℕ)
-    (step : ∀ k, i ≤ k → k < i+h → d * E (k+1) ≤ E k) :
+    (step : ∀ k, i ≤ k → k < i + h → d * E (k + 1) ≤ E k) :
     d^h * E (i+h) ≤ E i := by
   induction h with
   | zero => simp
@@ -22,12 +22,12 @@ private theorem chain {d : ℝ} (hd : 0 ≤ d) (E : ℕ → ℝ) (i h : ℕ)
 
 /-- A strictly failing first window and the weak deletion windows force the
 outer m layers to be smaller than the inner m layers. -/
-theorem shell_contradiction {m L : ℕ} {d R : ℝ} (hm : 0 < m) (hL : 2*m ≤ L+1)
-    (hd : 1 < d) (scale : (d-1)*R = d) (cert : ShellCertificate m L d)
+theorem shell_contradiction {m L : ℕ} {d R : ℝ} (hm : 0 < m) (hL : 2 * m ≤ L + 1)
+    (hd : 1 < d) (scale : (d - 1) * R = d) (cert : ShellCertificate m L d)
     (F : ℕ → ℝ) (mono : Monotone F)
-    (first : F L - F 0 < R*(F 1-F 0))
-    (windows : ∀ k, F (k+L)-F k ≤ R*(F (k+1)-F k))
-    (doubling : F m-F 0 ≤ F (2*m)-F m) : False := by
+    (first : F L - F 0 < R * (F 1 - F 0))
+    (windows : ∀ k, F (k + L) - F k ≤ R * (F (k + 1) - F k))
+    (doubling : F m - F 0 ≤ F (2 * m) - F m) : False := by
   let E k := F (2*m)-F k
   let δ : ℝ := if 2*m ≤ L then 0 else d-1
   have hd0 := (lt_trans zero_lt_one hd).le

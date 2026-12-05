@@ -226,15 +226,15 @@ theorem far_exit_general {q : ℕ} (hq : 2 ≤ q) {E J : CH.Digraph} {V : Finset
   by_cases hia : i = a
   · have hJiv : J i v = true := by rw [hia]; exact hJav
     have rowJi : mass V w + (q : ℚ) * S ≤ WeightedSD.row q J V w i := by rw [hia]; exact rowJa
-    rw [if_pos hJiv]
+    rw [ite_eq_left hJiv]
     split_ifs <;> linarith
   · have hw0 := rowJ i hiV
     rw [hJi i hia v, hJi i hia z]
     by_cases hEv : E i v = true
     · have hEz := dom i hiV hia hEv
-      rw [if_pos hEv, if_pos hEz]
+      rw [ite_eq_left hEv, ite_eq_left hEz]
       split_ifs <;> linarith
-    · rw [if_neg hEv]
+    · rw [ite_eq_right hEv]
       split_ifs <;> linarith
 
 /-! ### Item 3. Flat-branch corollaries -/
@@ -333,7 +333,7 @@ theorem qfree_insertTailStar {q : ℕ} {E : CH.Digraph} {V : Finset ℕ} (hf : Q
       · exact Or.inr ⟨e.2, e.1⟩
       · have h' : insertTailStar E a B y x = true := h
         unfold insertTailStar at h'
-        rw [if_neg e] at h'
+        rw [ite_eq_right e] at h'
         exact Or.inl h'
     · intro x hx hball
       obtain ⟨_, j, hj, wk⟩ := mem_ball.mp hball

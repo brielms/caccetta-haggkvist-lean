@@ -122,7 +122,7 @@ and the mixed pair bound. -/
 theorem prefix_completion {q r d i j a b L k u : ℕ} (hij : i + j ≤ q) (order : Order q d L)
     (fi : Floor q d i a) (fj : Floor q d j b) (hd : d ≤ r) {D : CH.Digraph} {V : Finset ℕ}
     (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (hu : u ∈ V)
-    (hk : k + 2 ≤ q) (ht : (shell D V (k+1) u).card < r) :
+    (hk : k + 2 ≤ q) (ht : (shell D V (k + 1) u).card < r) :
     ∃ G Q : ℕ,
       G ≤ (layer D V (k+1) u).card * (d + (shell D V (k+1) u).card - r) ∧
       G + holes D V (k+1) u ≤ (layer D V (k+1) u).card * (shell D V (k+1) u).card ∧
@@ -241,7 +241,7 @@ degree of `β`, and two comparison suppliers (degrees `d, d' ≤ r` with orders 
 If every root profile passes one of the two tests, every `q`-free graph of degree `r` has
 `|ball (k + 2)| ≥ F + 1`. -/
 theorem advance {q r k p β F d L i j a b d' L' i' j' a' b' : ℕ}
-    (inner : Floor q r k p) (outer : Floor q r (k+1) β) (hk : k + 2 ≤ q) (narrow : F < β + r)
+    (inner : Floor q r k p) (outer : Floor q r (k + 1) β) (hk : k + 2 ≤ q) (narrow : F < β + r)
     (hd : d ≤ r) (hij : i + j ≤ q) (order : Order q d L) (fi : Floor q d i a) (fj : Floor q d j b)
     (hd' : d' ≤ r) (hij' : i' + j' ≤ q) (order' : Order q d' L') (fi' : Floor q d' i' a')
     (fj' : Floor q d' j' b')
@@ -345,10 +345,10 @@ the punctured prefix. If those balls have at least `M` labels, the complement ha
 closes. -/
 theorem column_exit {D : CH.Digraph} {V : Finset ℕ} {q k L e M u : ℕ} (free : QFree D V q)
     (hu : u ∈ V) (fit : k + 1 + L ≤ q)
-    (hit : ∀ y ∈ (ball D V u (k+1)).erase u, ((ball D V u k).erase u).card < (ball D V y k).card)
+    (hit : ∀ y ∈ (ball D V u (k + 1)).erase u, ((ball D V u k).erase u).card < (ball D V y k).card)
     (wide : ∀ h ∈ V, M ≤ (ball D V h L).card)
-    (room : V.card ≤ ((ball D V u (k+1)).erase u).card + M + e)
-    (many : e + 2 ≤ (fullColumns D V (k+1) u).card) (ret : L + e + 1 ≤ q)
+    (room : V.card ≤ ((ball D V u (k + 1)).erase u).card + M + e)
+    (many : e + 2 ≤ (fullColumns D V (k + 1) u).card) (ret : L + e + 1 ≤ q)
     (cyc : e * (e + 2) ≤ q) : False := by
   classical
   have boxes := full_bank_avoids free hu fit hit
@@ -369,17 +369,17 @@ completion bounds has `e + 2 + c t ≤ t + G`, the full columns close the host. 
 theorem column_regime {D : CH.Digraph} {V : Finset ℕ} {q r k L e M u i j a b Lo : ℕ}
     (hij : i + j ≤ q) (order : Order q r Lo) (fi : Floor q r i a) (fj : Floor q r j b)
     (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (hu : u ∈ V)
-    (hk : k + 2 ≤ q) (ht : (shell D V (k+1) u).card < r) (fit : k + 1 + L ≤ q)
-    (hit : ∀ y ∈ (ball D V u (k+1)).erase u, ((ball D V u k).erase u).card < (ball D V y k).card)
+    (hk : k + 2 ≤ q) (ht : (shell D V (k + 1) u).card < r) (fit : k + 1 + L ≤ q)
+    (hit : ∀ y ∈ (ball D V u (k + 1)).erase u, ((ball D V u k).erase u).card < (ball D V y k).card)
     (wide : ∀ h ∈ V, M ≤ (ball D V h L).card)
-    (room : V.card ≤ ((ball D V u (k+1)).erase u).card + M + e)
+    (room : V.card ≤ ((ball D V u (k + 1)).erase u).card + M + e)
     (ret : L + e + 1 ≤ q) (cyc : e * (e + 2) ≤ q)
-    (arith : ∀ G Q, Lo ≤ ((ball D V u (k+1)).erase u).card + G →
-      G * G + (layer D V (k+1) u).card * G ≤ (layer D V (k+1) u).card * Q →
-      Q + (((ball D V u (k+1)).erase u).card + G) * (a + b) ≤
-        (((ball D V u (k+1)).erase u).card + G) * (((ball D V u (k+1)).erase u).card + G + 1) →
-      G ≤ (layer D V (k+1) u).card * (shell D V (k+1) u).card →
-      e + 2 + (layer D V (k+1) u).card * (shell D V (k+1) u).card ≤ (shell D V (k+1) u).card + G) :
+    (arith : ∀ G Q, Lo ≤ ((ball D V u (k + 1)).erase u).card + G →
+      G * G + (layer D V (k + 1) u).card * G ≤ (layer D V (k + 1) u).card * Q →
+      Q + (((ball D V u (k + 1)).erase u).card + G) * (a + b) ≤
+        (((ball D V u (k + 1)).erase u).card + G) * (((ball D V u (k + 1)).erase u).card + G + 1) →
+      G ≤ (layer D V (k + 1) u).card * (shell D V (k + 1) u).card →
+      e + 2 + (layer D V (k + 1) u).card * (shell D V (k + 1) u).card ≤ (shell D V (k + 1) u).card + G) :
     False := by
   obtain ⟨G, Q, -, hh, hL, cauchy, pairs⟩ :=
     prefix_completion (d := r) hij order fi fj le_rfl free degree hu hk ht
@@ -390,9 +390,9 @@ theorem column_regime {D : CH.Digraph} {V : Finset ℕ} {q r k L e M u i j a b L
 /-- **Two-column cap.** With one omission at most, three full columns are already too many. -/
 theorem columns_le_two {D : CH.Digraph} {V : Finset ℕ} {q k L M u : ℕ} (free : QFree D V q)
     (hu : u ∈ V) (fit : k + 1 + L ≤ q) (hL : L + 2 ≤ q) (h3 : 3 ≤ q)
-    (hit : ∀ y ∈ (ball D V u (k+1)).erase u, ((ball D V u k).erase u).card < (ball D V y k).card)
+    (hit : ∀ y ∈ (ball D V u (k + 1)).erase u, ((ball D V u k).erase u).card < (ball D V y k).card)
     (wide : ∀ h ∈ V, M ≤ (ball D V h L).card)
-    (room : V.card ≤ ((ball D V u (k+1)).erase u).card + M + 1) :
+    (room : V.card ≤ ((ball D V u (k + 1)).erase u).card + M + 1) :
     (fullColumns D V (k+1) u).card ≤ 2 := by
   classical
   by_contra! many
@@ -454,8 +454,8 @@ floor `M` of the `Lr`-balls, the host closes. -/
 theorem column_endpoint {D : CH.Digraph} {V : Finset ℕ}
     {q r n k Lr p β M j b d L' i' j' a' b' a : ℕ}
     (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (size : V.card = n)
-    (pos : 0 < n) (hij : k + 2 + j ≤ q) (fa : Floor q r (k+2) a) (fb : Floor q r j b)
-    (tight : n + 1 = a + b) (inner : Floor q r k p) (outer : Floor q r (k+1) β)
+    (pos : 0 < n) (hij : k + 2 + j ≤ q) (fa : Floor q r (k + 2) a) (fb : Floor q r j b)
+    (tight : n + 1 = a + b) (inner : Floor q r k p) (outer : Floor q r (k + 1) β)
     (wide : Floor q r Lr M) (fit : k + 1 + Lr ≤ q) (narrow : a < β + r)
     (hd' : d ≤ r) (hij' : i' + j' ≤ q) (order' : Order q d L') (fi' : Floor q d i' a')
     (fj' : Floor q d j' b')

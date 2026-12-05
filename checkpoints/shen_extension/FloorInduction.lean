@@ -137,8 +137,8 @@ theorem cost_two_erased {E : CH.Digraph} {U : Finset ℕ} {t x b u : ℕ}
 floor at quota `t - 1`, if every row other than `x` has at least `t` heads,
 then every other label is a parent of `x`, so `x` has no head and the
 shortfall is `t`. -/
-theorem one_short_row {q t : ℕ} (hq : 2 ≤ q) (ht : 2 ≤ t) (law : ShortfallFloor q (t-1) (t-1))
-    {E : CH.Digraph} {U : Finset ℕ} (free : QFree E U q) (size : U.card = q * (t-1) + 2)
+theorem one_short_row {q t : ℕ} (hq : 2 ≤ q) (ht : 2 ≤ t) (law : ShortfallFloor q (t - 1) (t - 1))
+    {E : CH.Digraph} {U : Finset ℕ} (free : QFree E U q) (size : U.card = q * (t - 1) + 2)
     {x : ℕ} (xu : x ∈ U) (others : ∀ u ∈ U, u ≠ x → t ≤ (outN E U u).card) :
     (outN E U x).card = 0 := by
   classical
@@ -308,9 +308,9 @@ theorem delete_average {q t N L : ℕ}
 has shortfall at least `2 t - 1` at quota `t`, then every graph on
 `q (t-1) + 2` labels has shortfall at least `t`. No count of short rows enters. -/
 theorem plateau_first {q t : ℕ} (ht : 2 ≤ t)
-    (below : ∀ (E : CH.Digraph) (W : Finset ℕ), W.card = q * (t-1) + 1 → QFree E W q →
+    (below : ∀ (E : CH.Digraph) (W : Finset ℕ), W.card = q * (t - 1) + 1 → QFree E W q →
       2 * t - 1 ≤ total t E W)
-    {E : CH.Digraph} {U : Finset ℕ} (size : U.card = q * (t-1) + 2) (free : QFree E U q) :
+    {E : CH.Digraph} {U : Finset ℕ} (size : U.card = q * (t - 1) + 2) (free : QFree E U q) :
     t ≤ total t E U := by
   have avg := delete_average below (N := q * (t-1) + 1) size free
   by_contra few

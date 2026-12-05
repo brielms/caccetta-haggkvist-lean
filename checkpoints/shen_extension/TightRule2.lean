@@ -53,9 +53,9 @@ theorem tight_bound2 {q m : ℕ} {t g : List ℕ} {Pt Pl : List ℕ → ℕ → 
     (looseAv : ∀ (D : CH.Digraph) (V : Finset ℕ), QFree D V q →
       (∀ v ∈ V, (outN D V v).card = q + 2) → ∀ u ∈ V, ¬ CollarTwo.Tight D V q u →
         Avoids D V u Pl)
-    (tf : ∀ i, AvoidFloor q (q+2) Pt i (t.getD i 0))
-    (loose : ∀ i, AvoidFloor q (q+2) Pl i (g.getD i 0))
-    (ok : TightOK2 q t g m) (le : m ≤ ShapeClimbMono.boundOf q (q+2) g)
+    (tf : ∀ i, AvoidFloor q (q + 2) Pt i (t.getD i 0))
+    (loose : ∀ i, AvoidFloor q (q + 2) Pl i (g.getD i 0))
+    (ok : TightOK2 q t g m) (le : m ≤ ShapeClimbMono.boundOf q (q + 2) g)
     {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V q) (ne : V.Nonempty)
     (deg : ∀ v ∈ V, q + 2 ≤ (outN D V v).card) : m < V.card := by
   by_contra small
@@ -97,7 +97,7 @@ def tightP (q : ℕ) : List ℕ → ℕ → Bool := orA (notTightA (q+2)) (Tight
 def looseP (q : ℕ) (fs : List ℕ) : List ℕ → ℕ → Bool :=
   orA (tightA (q+2)) (orA (TightFloors.p7aA q fs) (TightFloors.p7bA (q+2)))
 
-theorem loose_avoids {q : ℕ} (hq : 4 ≤ q) {fs : List ℕ} (floors : ∀ i, Floor q (q+2) i (fs.getD i 0))
+theorem loose_avoids {q : ℕ} (hq : 4 ≤ q) {fs : List ℕ} (floors : ∀ i, Floor q (q + 2) i (fs.getD i 0))
     (D : CH.Digraph) (V : Finset ℕ) (free : QFree D V q)
     (reg : ∀ v ∈ V, (outN D V v).card = q + 2) (u : ℕ) (hu : u ∈ V)
     (nt : ¬ CollarTwo.Tight D V q u) : Avoids D V u (looseP q fs) :=

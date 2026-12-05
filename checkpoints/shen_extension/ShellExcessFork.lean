@@ -26,19 +26,19 @@ open Finset BRq2 BRq3 BR45 AvoidedHeadQuota
 /-- Either the head bank is internally `t`-regular and all heads omit the
 same number of shell columns, or an actual head omits fewer. -/
 theorem excess_fork {D : CH.Digraph} {V : Finset ℕ} {q d t v : ℕ} (free : QFree D V q)
-    (cut : 2≤q) (vm : v∈V) (reg : OutEq d D V) (mult : d=q*t+1)
+    (cut : 2 ≤ q) (vm : v ∈ V) (reg : OutEq d D V) (mult : d = q * t+1)
     (boundary : Compose.Boundary.BoundaryRegular q t) :
-    (∀a∈outN D V v,(outN D (outN D V v) a).card=t ∧
+    (∀a ∈ outN D V v,(outN D (outN D V v) a).card=t ∧
         ((ball D V v 2\ball D V v 1)\outN D V a).card+d=(ball D V v 2\ball D V v 1).card+t) ∨
-      (∃a∈outN D V v,(outN D (outN D V v) a).card<t ∧
+      (∃a ∈ outN D V v,(outN D (outN D V v) a).card<t ∧
         ((ball D V v 2\ball D V v 1)\outN D V a).card+d<(ball D V v 2\ball D V v 1).card+t) := by
   classical
   let H:=outN D V v
   let Y:=ball D V v 2\ball D V v 1
-  have hv : H⊆V := outN_subset
-  have rows a (am : a∈H) : (Y\outN D V a).card+d=Y.card+(outN D H a).card :=
+  have hv : H ⊆ V := outN_subset
+  have rows a (am : a ∈ H) : (Y\outN D V a).card+d=Y.card+(outN D H a).card :=
     missing_count free cut vm am (reg a (hv am))
-  by_cases all : ∀a∈H,t≤(outN D H a).card
+  by_cases all : ∀a ∈ H,t ≤ (outN D H a).card
   · have eq := WeightedSD.boundary_regular_out_on_set boundary (free.mono_set hv)
       (fun h hm=>loopfree free (by omega) (hv hm)) ((reg v vm).trans mult) all
     exact Or.inl fun a am=>⟨eq a am,by have := rows a am; rw [eq a am] at this; exact this⟩
@@ -50,14 +50,14 @@ theorem excess_fork {D : CH.Digraph} {V : Finset ℕ} {q d t v : ℕ} (free : QF
 /-- More omitted incidences than the regular alternative allows force a
 head with fewer than `t` arcs inside the head bank. -/
 theorem light_of_omissions {D : CH.Digraph} {V : Finset ℕ} {q d t v : ℕ} (free : QFree D V q)
-    (cut : 2≤q) (vm : v∈V) (reg : OutEq d D V) (mult : d=q*t+1)
+    (cut : 2 ≤ q) (vm : v ∈ V) (reg : OutEq d D V) (mult : d = q * t+1)
     (boundary : Compose.Boundary.BoundaryRegular q t)
-    (excess : d*((ball D V v 2\ball D V v 1).card+t-d) <
-      ∑a∈outN D V v,((ball D V v 2\ball D V v 1)\outN D V a).card) :
-    ∃a∈outN D V v,(outN D (outN D V v) a).card<t := by
+    (excess : d * ((ball D V v 2 \ ball D V v 1).card + t - d) <
+      ∑ a ∈ outN D V v, ((ball D V v 2 \ ball D V v 1) \ outN D V a).card) :
+    ∃a ∈ outN D V v,(outN D (outN D V v) a).card<t := by
   obtain flat|⟨a,am,short,_⟩ := excess_fork free cut vm reg mult boundary
   · exfalso
-    have each a (am : a∈outN D V v) : ((ball D V v 2\ball D V v 1)\outN D V a).card =
+    have each a (am : a ∈ outN D V v) : ((ball D V v 2\ball D V v 1)\outN D V a).card =
         (ball D V v 2\ball D V v 1).card+t-d := by have := (flat a am).2; omega
     rw [sum_const_nat each,reg v vm] at excess
     exact lt_irrefl _ excess
@@ -67,12 +67,12 @@ theorem light_of_omissions {D : CH.Digraph} {V : Finset ℕ} {q d t v : ℕ} (fr
 shell column, or an actual head covers the whole shell. That head keeps
 exactly `t - 1` arcs inside the head bank. -/
 theorem unit_shell_fork {D : CH.Digraph} {V : Finset ℕ} {q d t v : ℕ} (free : QFree D V q)
-    (cut : 2≤q) (vm : v∈V) (reg : OutEq d D V) (mult : d=q*t+1)
+    (cut : 2 ≤ q) (vm : v ∈ V) (reg : OutEq d D V) (mult : d = q * t+1)
     (boundary : Compose.Boundary.BoundaryRegular q t)
-    (one : (ball D V v 2\ball D V v 1).card+t=d+1) :
-    (∀a∈outN D V v,(outN D (outN D V v) a).card=t ∧
+    (one : (ball D V v 2 \ ball D V v 1).card + t = d+1) :
+    (∀a ∈ outN D V v,(outN D (outN D V v) a).card=t ∧
         ((ball D V v 2\ball D V v 1)\outN D V a).card=1) ∨
-      (∃g∈outN D V v,(ball D V v 2\ball D V v 1)⊆outN D V g ∧
+      (∃g ∈ outN D V v,(ball D V v 2\ball D V v 1) ⊆ outN D V g ∧
         (outN D (outN D V v) g).card+1=t) := by
   classical
   obtain flat|⟨g,gm,short,few⟩ := excess_fork free cut vm reg mult boundary

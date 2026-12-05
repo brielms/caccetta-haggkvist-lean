@@ -81,7 +81,7 @@ theorem diagonal_order {D V q r} (free : QFree D V q) (ne : V.Nonempty)
   Results.above_diagonal_all row D V ne degree free
 
 theorem diagonal_host_false {D V q r} (free : QFree D V q) (ne : V.Nonempty)
-    (degree : ∀ i ∈ V, r ≤ (outN D V i).card) (row : r ≤ q) (cap : V.card ≤ q*r) : False :=
+    (degree : ∀ i ∈ V, r ≤ (outN D V i).card) (row : r ≤ q) (cap : V.card ≤ q * r) : False :=
   Results.noHost_of_le_cutoff row D V ne cap free degree
 
 ch_catalog_forward diagonal_order [free, ne, degree, row]
@@ -95,7 +95,7 @@ theorem cover_size {D V M q} (_wind : GraphCover.Windable D V M q) : (GraphCover
   GraphCover.cover_card V M
 
 theorem cover_minimum {D V M q r} {φ : ℕ → ℕ → ZMod M} (positive : 0 < M)
-    (_winding : ∀ f n, GraphCover.Trace D V f n → f n = f 0 → 1 ≤ n → n ≤ M*q → GraphCover.voltage φ f n ≠ 0)
+    (_winding : ∀ f n, GraphCover.Trace D V f n → f n = f 0 → 1 ≤ n → n ≤ M * q → GraphCover.voltage φ f n ≠ 0)
     (degree : ∀ x ∈ V, r ≤ (outN D V x).card) :
     ∀ x ∈ GraphCover.vertices V M, r ≤ (outN (GraphCover.cover D φ) (GraphCover.vertices V M) x).card := by
   let _ : NeZero M := ⟨positive.ne'⟩

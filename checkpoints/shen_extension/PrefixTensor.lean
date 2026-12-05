@@ -8,17 +8,17 @@ open Classical
 /-- An actual prefix rectangle with less than one row's spare budget has
 maximal row count and a bank of common outgoing heads. -/
 theorem rectangle {q s L k u cmax m : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V q) (hm : ∀ v ∈ V, s≤(outN D V v).card) (hu : u ∈ V) (hs : 2≤s)
+    (hf : QFree D V q) (hm : ∀ v ∈ V, s ≤ (outN D V v).card) (hu : u ∈ V) (hs : 2 ≤ s)
     (hlower : ∀ (F : CH.Digraph) (W : Finset ℕ), QFree F W q →
-      (∀ v ∈ W, s-1≤(outN F W v).card) → W.Nonempty → L≤W.card)
-    (hk : k+2≤q) (ht : (ball D V u (k+2) \ ball D V u (k+1)).card<s)
-    (hc : (ball D V u (k+1) \ ball D V u k).card≤cmax)
-    (hbudget : ((ball D V u (k+1)).erase u).card+
-      cmax*((ball D V u (k+2) \ ball D V u (k+1)).card-1)+m≤
-      L+(ball D V u (k+2) \ ball D V u (k+1)).card)
-    (hm2 : 2≤m) :
+      (∀ v ∈ W, s - 1 ≤ (outN F W v).card) → W.Nonempty → L ≤ W.card)
+    (hk : k + 2 ≤ q) (ht : (ball D V u (k + 2) \ ball D V u (k + 1)).card < s)
+    (hc : (ball D V u (k + 1) \ ball D V u k).card ≤ cmax)
+    (hbudget : ((ball D V u (k + 1)).erase u).card+
+      cmax * ((ball D V u (k + 2) \ ball D V u (k + 1)).card - 1) + m ≤
+      L + (ball D V u (k + 2) \ ball D V u (k + 1)).card)
+    (hm2 : 2 ≤ m) :
     (ball D V u (k+1) \ ball D V u k).card=cmax ∧
-    m≤((ball D V u (k+2) \ ball D V u (k+1)).filter
+    m ≤ ((ball D V u (k+2) \ ball D V u (k+1)).filter
       (fun h => ∀ v ∈ ball D V u (k+1) \ ball D V u k, D v h=true)).card := by
   let B := ball D V u (k+1)
   let U := B.erase u
@@ -28,9 +28,9 @@ theorem rectangle {q s L k u cmax m : ℕ} {D : CH.Digraph} {V : Finset ℕ}
   let miss := fun v => T \ outN D T v
   let clip := fun v => min (T.card-1) (miss v).card
   change T.card<s at ht
-  change S.card≤cmax at hc
-  change U.card+cmax*(T.card-1)+m≤L+T.card at hbudget
-  suffices result : S.card=cmax ∧ m≤(T.filter (fun h => ∀ v ∈ S, D v h=true)).card by
+  change S.card ≤ cmax at hc
+  change U.card+cmax*(T.card-1)+m ≤ L+T.card at hbudget
+  suffices result : S.card=cmax ∧ m ≤ (T.filter (fun h => ∀ v ∈ S, D v h=true)).card by
     refine ⟨result.1,?_⟩
     have he : T.filter (fun h => ∀ v ∈ S, D v h=true) =
         (ball D V u (k+2) \ ball D V u (k+1)).filter
@@ -47,17 +47,17 @@ theorem rectangle {q s L k u cmax m : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     intro h; subst v
     exact hn (self_mem_ball hu)
   have hUV : U ⊆ V := (Finset.erase_subset u B).trans ball_subset
-  have hmin : ∀ v ∈ U, 1≤(outN D U v).card :=
-    minOut_prefix_erase hf hu (by omega : (k+1)+1≤q) hm (by change 1+T.card≤s; omega)
+  have hmin : ∀ v ∈ U, 1 ≤ (outN D U v).card :=
+    minOut_prefix_erase hf hu (by omega : (k+1)+1 ≤ q) hm (by change 1+T.card ≤ s; omega)
   have hne : U.Nonempty := by
     obtain ⟨v,hv⟩ := Finset.card_pos.mp (by have := hm u hu; omega : 0<(outN D V u).card)
     obtain ⟨hvV,huv⟩ := mem_outN.mp hv
     refine ⟨v,Finset.mem_erase.mpr ⟨?_,?_⟩⟩
     · intro he; subst v
       exact loopfree hf (by omega) hu huv
-    · exact ball_mono_radius (by omega : 1≤k+1) (mem_ball.mpr ⟨hvV,1,by omega,.step hvV huv (.refl v)⟩)
+    · exact ball_mono_radius (by omega : 1 ≤ k+1) (mem_ball.mpr ⟨hvV,1,by omega,.step hvV huv (.refl v)⟩)
   have low := deficiency_bound_of_size hlower (hf.mono_set hUV) hmin hne
-  change L≤U.card+∑ v ∈ U, gap v at low
+  change L ≤ U.card+∑ v ∈ U, gap v at low
   have hz (v) (hv : v ∈ U \ S) : gap v=0 := by
     obtain ⟨hv,hn⟩ := Finset.mem_sdiff.mp hv
     have hi : v ∈ ball D V u k := by
@@ -65,12 +65,12 @@ theorem rectangle {q s L k u cmax m : ℕ} {D : CH.Digraph} {V : Finset ℕ}
       exact hn (Finset.mem_sdiff.mpr ⟨Finset.mem_of_mem_erase hv,hh⟩)
     have h := (hm v (ball_subset hi)).trans
       (Finset.card_le_card (outN_prefix_erase_root hf hu (by omega) hi))
-    change s≤(outN D U v).card at h
+    change s ≤ (outN D U v).card at h
     dsimp [gap]; omega
   have hzero := Finset.sum_eq_zero hz
   have hsum := Finset.sum_sdiff hSU (f:=gap)
-  have cap (v) (hv : v ∈ S) : gap v+clip v≤T.card-1 := by
-    have hsub := outN_prefix_loss hf hu (by omega : (k+1)+1≤q) (hSU hv)
+  have cap (v) (hv : v ∈ S) : gap v+clip v ≤ T.card-1 := by
+    have hsub := outN_prefix_loss hf hu (by omega : (k+1)+1 ≤ q) (hSU hv)
     have hsub' : outN D V v ⊆ outN D U v ∪ outN D T v := by
       intro w hw
       obtain hh|hh := Finset.mem_union.mp (hsub hw)
@@ -84,11 +84,11 @@ theorem rectangle {q s L k u cmax m : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     omega
   have hcap := Finset.sum_le_sum cap
   rw [Finset.sum_add_distrib,Finset.sum_const_nat (fun _ _ => rfl)] at hcap
-  have hsource : L≤U.card+S.card*(T.card-1) := by omega
-  have hclips : (∑ v ∈ S,clip v)+m≤T.card := by
+  have hsource : L ≤ U.card+S.card*(T.card-1) := by omega
+  have hclips : (∑ v ∈ S,clip v)+m ≤ T.card := by
     have hmul := Nat.mul_le_mul_right (T.card-1) hc
     omega
-  have htp : 1≤T.card := by omega
+  have htp : 1 ≤ T.card := by omega
   have htp' : T.card-1+1=T.card := by omega
   have hmc (v) (hv : v ∈ S) : (miss v).card=clip v := by
     have hle := Finset.single_le_sum (f:=clip) (fun _ _ => Nat.zero_le _) hv
@@ -96,10 +96,10 @@ theorem rectangle {q s L k u cmax m : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     omega
   constructor
   · by_contra hne
-    have hstep : S.card+1≤cmax := by omega
+    have hstep : S.card+1 ≤ cmax := by omega
     have hmul := Nat.mul_le_mul_right (T.card-1) hstep
     nlinarith only [hmul,hbudget,hsource,htp',hm2]
-  · have hmSum : (∑ v ∈ S,(miss v).card)+m≤T.card := by
+  · have hmSum : (∑ v ∈ S,(miss v).card)+m ≤ T.card := by
       rw [Finset.sum_congr rfl hmc]
       exact hclips
     have sub : T \ S.biUnion miss ⊆ T.filter (fun h => ∀ v ∈ S, D v h=true) := by
@@ -119,9 +119,9 @@ theorem rectangle {q s L k u cmax m : ℕ} {D : CH.Digraph} {V : Finset ℕ}
 
 /-- A ball larger than the punctured interior must cross the prefix's last layer. -/
 theorem hits_layer {D : CH.Digraph} {V : Finset ℕ} {u y k q : ℕ}
-    (hf : QFree D V q) (hu : u ∈ V) (hk : k+1≤q)
-    (hy : y ∈ (ball D V u (k+1)).erase u)
-    (hsize : ((ball D V u k).erase u).card<(ball D V y k).card) :
+    (hf : QFree D V q) (hu : u ∈ V) (hk : k + 1 ≤ q)
+    (hy : y ∈ (ball D V u (k + 1)).erase u)
+    (hsize : ((ball D V u k).erase u).card < (ball D V y k).card) :
     ∃ z ∈ ball D V u (k+1) \ ball D V u k, z ∈ ball D V y k := by
   classical
   by_contra h
@@ -131,7 +131,7 @@ theorem hits_layer {D : CH.Digraph} {V : Finset ℕ} {u y k q : ℕ}
     refine Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp hz).1,?_⟩
     by_contra hout
     exact h ⟨z,Finset.mem_sdiff.mpr ⟨Finset.mem_of_mem_erase hz,hout⟩,hr⟩
-  have walks (m) (hm : m≤k) (z) (w : Walk D V y z m) : z ∈ (ball D V u k).erase u := by
+  have walks (m) (hm : m ≤ k) (z) (w : Walk D V y z m) : z ∈ (ball D V u k).erase u := by
     induction m generalizing z with
     | zero =>
       cases w
@@ -158,12 +158,12 @@ open Classical
 /-- Same-degree feedback retains the sum of physical missing cells.
 The actual punctured prefix must have a retained head at every vertex. -/
 theorem same_degree_missing_capacity {q s L k u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V q) (hm : ∀ v ∈ V, s≤(outN D V v).card) (hu : u ∈ V) (hs : 1≤s)
+    (hf : QFree D V q) (hm : ∀ v ∈ V, s ≤ (outN D V v).card) (hu : u ∈ V) (hs : 1 ≤ s)
     (hlower : ∀ (F : CH.Digraph) (W : Finset ℕ), QFree F W q →
-      (∀ v ∈ W, s≤(outN F W v).card) → W.Nonempty → L≤W.card)
-    (hk : k+2≤q)
-    (hretained : ∀ v ∈ (ball D V u (k+1)).erase u,
-      1≤(outN D ((ball D V u (k+1)).erase u) v).card) :
+      (∀ v ∈ W, s ≤ (outN F W v).card) → W.Nonempty → L ≤ W.card)
+    (hk : k + 2 ≤ q)
+    (hretained : ∀ v ∈ (ball D V u (k + 1)).erase u,
+      1 ≤ (outN D ((ball D V u (k + 1)).erase u) v).card) :
     L+(∑ v ∈ ball D V u (k+1) \ ball D V u k,
       ((ball D V u (k+2) \ ball D V u (k+1)) \
         outN D (ball D V u (k+2) \ ball D V u (k+1)) v).card) ≤
@@ -176,7 +176,7 @@ theorem same_degree_missing_capacity {q s L k u : ℕ} {D : CH.Digraph} {V : Fin
   let T := ball D V u (k+2) \ B
   let gap := fun v => s-(outN D U v).card
   let miss := fun v => (T \ outN D T v).card
-  change L+(∑ v ∈ S,miss v)≤U.card+S.card*T.card
+  change L+(∑ v ∈ S,miss v) ≤ U.card+S.card*T.card
   have hSU : S ⊆ U := by
     intro v hv
     obtain ⟨hb,hn⟩ := Finset.mem_sdiff.mp hv
@@ -190,10 +190,10 @@ theorem same_degree_missing_capacity {q s L k u : ℕ} {D : CH.Digraph} {V : Fin
     refine ⟨v,Finset.mem_erase.mpr ⟨?_,?_⟩⟩
     · intro he; subst v
       exact loopfree hf (by omega) hu huv
-    · exact ball_mono_radius (by omega : 1≤k+1)
+    · exact ball_mono_radius (by omega : 1 ≤ k+1)
         (mem_ball.mpr ⟨hvV,1,by omega,.step hvV huv (.refl v)⟩)
   have low := deficiency_bound_of_size hlower (hf.mono_set hUV) hretained hne
-  change L≤U.card+∑ v ∈ U,gap v at low
+  change L ≤ U.card+∑ v ∈ U,gap v at low
   have hz (v) (hv : v ∈ U \ S) : gap v=0 := by
     obtain ⟨hv,hn⟩ := Finset.mem_sdiff.mp hv
     have hi : v ∈ ball D V u k := by
@@ -201,12 +201,12 @@ theorem same_degree_missing_capacity {q s L k u : ℕ} {D : CH.Digraph} {V : Fin
       exact hn (Finset.mem_sdiff.mpr ⟨Finset.mem_of_mem_erase hv,hh⟩)
     have h := (hm v (ball_subset hi)).trans
       (Finset.card_le_card (outN_prefix_erase_root hf hu (by omega) hi))
-    change s≤(outN D U v).card at h
+    change s ≤ (outN D U v).card at h
     dsimp [gap]; omega
   have hzero := Finset.sum_eq_zero hz
   have hsum := Finset.sum_sdiff hSU (f:=gap)
-  have cap (v) (hv : v ∈ S) : gap v+miss v≤T.card := by
-    have hsub := outN_prefix_loss hf hu (by omega : (k+1)+1≤q) (hSU hv)
+  have cap (v) (hv : v ∈ S) : gap v+miss v ≤ T.card := by
+    have hsub := outN_prefix_loss hf hu (by omega : (k+1)+1 ≤ q) (hSU hv)
     have hsub' : outN D V v ⊆ outN D U v ∪ outN D T v := by
       intro w hw
       obtain hh|hh := Finset.mem_union.mp (hsub hw)

@@ -19,10 +19,10 @@ private theorem join_valid {α : Type*} {E : ℕ → α → α → Prop} {L s t 
   · by_cases h : L ≤ k <;> simp [join,h,hp.2.1,hr.2.1]
   · intro i hi
     rcases lt_trichotomy i k with lt|same|gt
-    · simpa [join,lt.le,show i+1≤k by omega] using hp.2.2 i hi
+    · simpa [join,lt.le,show i+1 ≤ k by omega] using hp.2.2 i hi
     · subst i
-      simpa [join,eq,show ¬k+1≤k by omega] using hr.2.2 k hi
-    · simpa [join,show ¬i≤k by omega,show ¬i+1≤k by omega] using hr.2.2 i hi
+      simpa [join,eq,show ¬k+1 ≤ k by omega] using hr.2.2 k hi
+    · simpa [join,show ¬i ≤ k by omega,show ¬i+1 ≤ k by omega] using hr.2.2 i hi
 
 private def SamePair {α : Type*} (p r a b : ℕ → α) : Prop :=
   ∀ i, (p i = a i ∧ r i = b i) ∨ (p i = b i ∧ r i = a i)
@@ -76,12 +76,12 @@ theorem remove_agreement {α : Type*} {E : ℕ → α → α → Prop} {L s t a 
     · simpa [base,other,join,h] using pairR i
   have atLeft : base l = r l := by simpa [base,join,lk.le] using atL.symm
   have atRight : join base r l j = base j := by
-    simpa [join,base,show ¬j≤l by omega,show ¬j≤k by omega] using atJ
+    simpa [join,base,show ¬j ≤ l by omega,show ¬j ≤ k by omega] using atJ
   let fixed := join (join base r l) base j
   have valid := join_valid (join_valid vp hr atLeft) vp atRight
-  have outside (i) (h : i≤l ∨ j≤i) : fixed i = base i := by
+  have outside (i) (h : i ≤ l ∨ j ≤ i) : fixed i = base i := by
     rcases h with h|h
-    · simp [fixed,join,h,show i≤j by omega]
+    · simp [fixed,join,h,show i ≤ j by omega]
     · rcases eq_or_lt_of_le h with e|gt
       · subst i; simpa [fixed,join] using atRight
       · simp [fixed,join,gt.not_ge]
@@ -92,7 +92,7 @@ theorem remove_agreement {α : Type*} {E : ℕ → α → α → Prop} {L s t a 
     exact clear i lo hi ((pair i).elim (fun h => Or.inr (rr.trans h.2)) (fun h => Or.inl (rr.trans h.2)))
   refine ⟨fixed,other,valid,vo,inside k lk kj,?_⟩
   intro i eqi
-  by_cases ext : i≤l ∨ j≤i
+  by_cases ext : i ≤ l ∨ j ≤ i
   · rw [outside i ext] at eqi
     rcases pair i with h|h
     · exact h.1.symm.trans (eqi.trans h.2)

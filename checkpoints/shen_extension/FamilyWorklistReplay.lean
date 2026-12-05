@@ -12,8 +12,8 @@ elab "expect_leaves " n:num : tactic => do
 
 /-- Both exhaustively supplied alternatives must survive until the rules
 that consume each new physical graph have run. -/
-theorem both_children {p : Input} (mark : Input→Prop) (bad : Bad p)
-    (fork : Branch ((∃c,Child p c ∧ Child c p ∧ mark c) ∨ (∃d,mark d ∧ Child p d))) :
+theorem both_children {p : Input} (mark : Input → Prop) (bad : Bad p)
+    (fork : Branch ((∃ c, Child p c ∧ Child c p ∧ mark c) ∨ (∃ d, mark d ∧ Child p d))) :
     ∃c,mark c ∧ Bad c := by
   replay_ch_typed_families
   expect_leaves 2
@@ -21,8 +21,8 @@ theorem both_children {p : Input} (mark : Input→Prop) (bad : Bad p)
 
 /-- One alternative leads back to the root but also leads onward to a
 forbidden child. Only the other alternative is left after the replay. -/
-theorem one_survivor {p a t : Input} (mark : Input→Prop) (bad : Bad p)
-    (fork : Branch ((Child p a ∧ Child a p ∧ Child a t) ∨ ∃d,mark d ∧ Child p d))
+theorem one_survivor {p a t : Input} (mark : Input → Prop) (bad : Bad p)
+    (fork : Branch ((Child p a ∧ Child a p ∧ Child a t) ∨ ∃ d, mark d ∧ Child p d))
     (excluded : ¬Bad t) : ∃c,mark c ∧ Bad c := by
   replay_ch_typed_families
   expect_leaves 1

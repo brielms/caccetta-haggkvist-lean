@@ -8,7 +8,7 @@ open Finset BRq2 BRq3 ClaudeLawS6 ExtL1Cycle ExtL1Geometry ExtL1Cases
 /-- A flat starting shell followed by four strictly wide shells needs
 just one unit beyond the total window excess. Earlier widths are free. -/
 theorem window_four {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r B : ℕ}
-    (H : Window D V L q r B (B+4)) (r11 : 11 ≤ r) (b1 : 1 ≤ B) (flat : (L B).card=r)
+    (H : Window D V L q r B (B + 4)) (r11 : 11 ≤ r) (b1 : 1 ≤ B) (flat : (L B).card = r)
     (wide : ∀ i : ℕ, B < i → i ≤ B+4 → r < (L i).card)
     (budget : (∑ i ∈ Icc B (B+4),(L i).card)+1 ≤ q+4*r) :
     ∃ x ∈ Yc D V L (B+3), outN D V x ⊆ L (B+4) \ Tl D V L (B+4) := by
@@ -71,36 +71,36 @@ theorem window_four {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {
   have zv : Z ⊆ V := sdiff_subset.trans (H.sub _)
   have cut := card_inter_add_card_sdiff (L B) C
   change S.card+(O B).card=(L B).card at cut
-  have widen (i hi : ℕ) (x : ℕ) (xm : x∈ L i) (bi : B ≤ i) (ip : i ≤ B+4) (le : i+1 ≤ hi)
+  have widen (i hi : ℕ) (x : ℕ) (xm : x ∈ L i) (bi : B ≤ i) (ip : i ≤ B+4) (le : i+1 ≤ hi)
       (y : ℕ) (yo : y ∈ outN D V x) (yc : y ∉ C) : ∃ j, B ≤ j ∧ j ≤ hi ∧ y ∈ O j := by
     obtain ⟨j,j1,j2,yj⟩ := H.step i bi ip x xm y yo
     exact ⟨j,j1,j2.trans le,mem_sdiff.mpr ⟨yj,yc⟩⟩
-  have loc2 (j y : ℕ) (lo : B≤j) (hi : j≤B+2) (ym : y∈O j) : y∈X ∪ Y := by
+  have loc2 (j y : ℕ) (lo : B ≤ j) (hi : j ≤ B+2) (ym : y ∈ O j) : y ∈ X ∪ Y := by
     rcases (show j=B ∨ j=B+1 ∨ j=B+2 by omega) with eq | eq | eq
     · subst j; exact mem_union_left _ (mem_union_left _ ym)
     · subst j; exact mem_union_left _ (mem_union_right _ ym)
     · subst j; exact mem_union_right _ ym
-  have loc3 (j y : ℕ) (lo : B≤j) (hi : j≤B+3) (ym : y∈O j) : y∈(X ∪ Y) ∪ Z := by
-    by_cases prev : j≤B+2
+  have loc3 (j y : ℕ) (lo : B ≤ j) (hi : j ≤ B+3) (ym : y ∈ O j) : y ∈ (X ∪ Y) ∪ Z := by
+    by_cases prev : j ≤ B+2
     · exact mem_union_left _ (loc2 j y lo prev ym)
     rw [show j=B+3 by omega] at ym
     exact mem_union_right _ ym
-  have highX (x : ℕ) (xx : x∈X) : r ≤ (outN D V x).card ∧ outN D V x ⊆ (X ∪ Y) ∪ C := by
+  have highX (x : ℕ) (xx : x ∈ X) : r ≤ (outN D V x).card ∧ outN D V x ⊆ (X ∪ Y) ∪ C := by
     obtain ⟨i,bi,iu,xm⟩ : ∃ i, B ≤ i ∧ i ≤ B+1 ∧ x ∈ L i := by
       rcases mem_union.mp xx with x0 | x1
       · exact ⟨B,le_rfl,by omega,(mem_sdiff.mp x0).1⟩
       exact ⟨B+1,by omega,le_rfl,(mem_sdiff.mp x1).1⟩
     refine ⟨H.quota i bi (by omega) x xm,?_⟩
     intro y yo
-    by_cases yc : y∈C
+    by_cases yc : y ∈ C
     · exact mem_union_right _ yc
     obtain ⟨j,l,u,ym⟩ := widen i (B+2) x xm bi (by omega) (by omega) y yo yc
     exact mem_union_left _ (loc2 j y l u ym)
-  have highY (x : ℕ) (xy : x∈Y) : r ≤ (outN D V x).card ∧ outN D V x ⊆ ((X ∪ Y) ∪ Z) ∪ C := by
+  have highY (x : ℕ) (xy : x ∈ Y) : r ≤ (outN D V x).card ∧ outN D V x ⊆ ((X ∪ Y) ∪ Z) ∪ C := by
     have xm := (mem_sdiff.mp xy).1
     refine ⟨H.quota (B+2) (by omega) (by omega) x xm,?_⟩
     intro y yo
-    by_cases yc : y∈C
+    by_cases yc : y ∈ C
     · exact mem_union_right _ yc
     obtain ⟨j,l,u,ym⟩ := widen (B+2) (B+3) x xm (by omega) (by omega) (by omega) y yo yc
     exact mem_union_left _ (loc3 j y l u ym)
@@ -110,7 +110,7 @@ theorem window_four {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {
     have caps := c.out_cap ig (by omega : 0+1 ≤ q) (.refl _)
     have inc : outN D V (F i) ⊆ X ∪ C := by
       intro y yo
-      by_cases yc : y∈C
+      by_cases yc : y ∈ C
       · exact mem_union_right _ yc
       rcases mem_union.mp (row.2 yo) with ym | ym
       · exact mem_union_left _ (mem_union_left _ (mem_sdiff.mpr ⟨ym,yc⟩))
@@ -122,15 +122,15 @@ theorem window_four {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {
   · apply ExtL1SpillBank.mixed_spill (m := 1) (n := 1) (u := 7) c xv yv
       (show S ⊆ C from inter_subset_right) (by omega) (by omega) (by omega) (by omega) (by omega) zl
       (by omega) (fun a am => by have := cost a am; omega) highX highY (by decide) (by omega) (by omega) (by omega)
-  have highZ (x : ℕ) (xz : x∈Z) :
+  have highZ (x : ℕ) (xz : x ∈ Z) :
       r ≤ (outN D V x).card ∧ outN D V x ⊆ (((X ∪ Y) ∪ Z) ∪ N) ∪ C := by
     have xm := (mem_sdiff.mp xz).1
     refine ⟨H.quota (B+3) (by omega) (by omega) x xm,?_⟩
     intro y yo
-    by_cases yc : y∈C
+    by_cases yc : y ∈ C
     · exact mem_union_right _ yc
     obtain ⟨j,l,u,ym⟩ := widen (B+3) (B+4) x xm (by omega) (by omega) (by omega) y yo yc
-    by_cases prev : j≤B+3
+    by_cases prev : j ≤ B+3
     · exact mem_union_left _ (mem_union_left _ (loc3 j y l prev ym))
     rw [show j=B+4 by omega] at ym
     exact mem_union_left _ (mem_union_right _ ym)

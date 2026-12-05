@@ -43,7 +43,7 @@ theorem receiver_not_donor {D : CH.Digraph} {V : Finset ℕ} {q p w : ℕ}
 /-- ALL short returns are cut: the final predecessor of any surviving return
 would itself be in the recomputed donor set, contradicting its retained last arc. -/
 theorem no_short_return_after_cut {D : CH.Digraph} {V : Finset ℕ} {q p w m : ℕ}
-    (hq : 2 ≤ q) (hw : w ∈ V) (hne : p ≠ w) (hm : m+1 ≤ q) :
+    (hq : 2 ≤ q) (hw : w ∈ V) (hne : p ≠ w) (hm : m + 1 ≤ q) :
     ¬ Walk (cut D (donors D V q p w) p) V w p m := by
   intro path
   cases m with

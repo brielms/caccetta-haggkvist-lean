@@ -72,7 +72,7 @@ def Turn {U d} (a b : UnitRowState U d) (y t : ℕ) : Prop :=
   ∀ x ∈ U, ∀ z ∈ U, b.graph x z = true ↔
     (a.graph x z = true ∧ (x ≠ y ∨ z ≠ t)) ∨ (x = a.root ∧ z = y)
 
-theorem rotate {U d} (O : Origin 3 (d+1)) (small : U.card < O.V.card)
+theorem rotate {U d} (O : Origin 3 (d + 1)) (small : U.card < O.V.card)
     (a : UnitRowState U d) (norm : Normal a) {y t} (site : Site a y t) :
     ∃ b : UnitRowState U d, Turn a b y t ∧ Normal b ∧ Site b t a.root := by
   classical
@@ -149,7 +149,7 @@ private theorem turn_pivot {U d} {a b : UnitRowState U d} {y t}
 
 /-- Each allowed normalized border lies on a directed triangle of real pivots.
 The third edge restores every arc on U as well as the initial root. -/
-theorem three_pivots {U d} (O : Origin 3 (d+1)) (small : U.card < O.V.card)
+theorem three_pivots {U d} (O : Origin 3 (d + 1)) (small : U.card < O.V.card)
     (a : UnitRowState U d) (norm : Normal a) {y t} (site : Site a y t) :
     ∃ b c : UnitRowState U d, b.root = y ∧ c.root = t ∧
       Normal b ∧ Normal c ∧ Pivot a b ∧ Pivot b c ∧ Pivot c a ∧
@@ -242,7 +242,7 @@ theorem symmetric_reach {U d} {a b : UnitRowState U d} (path : Reach Rotation a 
 /-- At a maximum over the entire communicating class, the candidate head has
 strictly fewer parents and its unique intervening parent has at most as many.
 The second comparison uses the second, possibly non-improving, rotation. -/
-theorem component_maximum {U d} (O : Origin 3 (d+1)) (small : U.card < O.V.card)
+theorem component_maximum {U d} (O : Origin 3 (d + 1)) (small : U.card < O.V.card)
     (start : UnitRowState U d) (ns : Normal start) :
     ∃ a, Reach Rotation start a ∧ Normal a ∧
       (∀ b, Reach Rotation a b →
@@ -277,8 +277,8 @@ theorem component_maximum {U d} (O : Origin 3 (d+1)) (small : U.card < O.V.card)
 
 /-- A direct output of the one-head case. First choose a degree-exact subgraph,
 then maximize only among states reached by its reversible edits. -/
-theorem unit_component {d} (O : Origin 3 (d+1)) {st : State} (valid : Valid O st)
-    (proper : st.U.card < O.V.card) (unit : DeficitLevels.total (d+1) st.H st.U = 1) :
+theorem unit_component {d} (O : Origin 3 (d + 1)) {st : State} (valid : Valid O st)
+    (proper : st.U.card < O.V.card) (unit : DeficitLevels.total (d + 1) st.H st.U = 1) :
     ∃ a b : UnitRowState st.U d, Normal a ∧ (∀ x z, a.graph x z = true → st.H x z = true) ∧
       Reach Rotation a b ∧ Normal b ∧
       (∀ c, Reach Rotation b c →

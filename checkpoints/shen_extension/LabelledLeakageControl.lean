@@ -13,7 +13,7 @@ private def layer (a : ℕ) : ℕ→Finset ℕ
   | 0 => {a}
   | k+1 => (layer a k).biUnion (outN E V)
 
-private theorem layer_iff (a j k) : j∈layer a k ↔ Walk E V a j k := by
+private theorem layer_iff (a j k) : j ∈ layer a k ↔ Walk E V a j k := by
   induction k generalizing j with
   | zero =>
     constructor
@@ -29,7 +29,7 @@ private theorem layer_iff (a j k) : j∈layer a k ↔ Walk E V a j k := by
       exact mem_biUnion.mpr ⟨i,(ih i).mpr pre,mem_outN.mpr ⟨jv,arc⟩⟩
 
 theorem free : QFree E V 3 := by
-  have check : ∀a∈V,∀k∈Icc 1 3,a∉layer a k := by decide +kernel
+  have check : ∀a ∈ V,∀k ∈ Icc 1 3,a ∉ layer a k := by decide +kernel
   intro a k one three path
   cases k with
   | zero => omega
@@ -38,12 +38,12 @@ theorem free : QFree E V 3 := by
     exact check a av _ (mem_Icc.mpr ⟨one,three⟩) ((layer_iff ..).mpr path)
 
 theorem sat : BRsub.Sat 3 E V := by
-  have check : ∀a∈V,∀j∈V,E j a≠true → ∃k∈range 3,j∈layer a k := by decide +kernel
+  have check : ∀a ∈ V,∀j ∈ V,E j a ≠ true → ∃k ∈ range 3,j ∈ layer a k := by decide +kernel
   intro a av j jv missing
   obtain ⟨k,hk,walk⟩ := check a av j jv missing
   exact mem_ball.mpr ⟨jv,k,by have := mem_range.mp hk; omega,(layer_iff ..).mp walk⟩
 
-theorem flat : mass V w=1 ∧ ∀ i∈V,0<w i ∧ WeightedSD.row 3 E V w i=1 ∧
+theorem flat : mass V w=1 ∧ ∀ i ∈ V,0<w i ∧ WeightedSD.row 3 E V w i=1 ∧
     WeightedSD.col 3 E V w i=1 := by decide +kernel
 
 theorem separated : ShenParentIntersection.Separated E V V ∧
@@ -54,51 +54,51 @@ theorem separated : ShenParentIntersection.Separated E V V ∧
 private def supports : Finset (Finset ℕ) :=
   {{0},{1},{2},{3},{4},{5},{6},{0,1,2,3},{0,2,5},{0,4,5,6},{1,4,5,6},{2,4,5,6},{3,4,5,6}}
 
-private def uniform (K : Finset ℕ) (i : ℕ) : ℚ := if i∈K then 1/(K.card:ℚ) else 0
+private def uniform (K : Finset ℕ) (i : ℕ) : ℚ := if i ∈ K then 1/(K.card:ℚ) else 0
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 16000 in
-private theorem certificates : ∀ U∈V.powerset,U.Nonempty → U≠V → ∃K∈supports,
-    mass U (uniform K)=1 ∧ ∀j∈U,WeightedSD.col 3 E U (uniform K) j≤1 := by decide +kernel
+private theorem certificates : ∀ U ∈ V.powerset,U.Nonempty → U ≠ V → ∃K ∈ supports,
+    mass U (uniform K)=1 ∧ ∀j ∈ U,WeightedSD.col 3 E U (uniform K) j ≤ 1 := by decide +kernel
 
-theorem proper_small {U : Finset ℕ} (sub : U⊆V) (proper : U≠V) : SmallRow 3 E U := by
+theorem proper_small {U : Finset ℕ} (sub : U ⊆ V) (proper : U ≠ V) : SmallRow 3 E U := by
   by_cases live : U.Nonempty
   · obtain ⟨K,_,normalized,cols⟩ := certificates U (mem_powerset.mpr sub) live proper
     apply smallRow_of_realDual (p:=fun i=>(uniform K i : ℝ))
     refine ⟨fun i _=>?_,?_,fun i iv=>?_⟩
-    · have nn : 0≤uniform K i := by unfold uniform; split_ifs <;> positivity
+    · have nn : 0 ≤ uniform K i := by unfold uniform; split_ifs <;> positivity
       exact_mod_cast nn
     · rw [realMass_rat,normalized]; norm_num
     · rw [realCol_rat]; exact_mod_cast cols i iv
   · exact fun _ _ hl=>(live hl).elim
 
-private def carrier (a : ℕ) := V.filter (fun i=>i≠a ∧ E i a≠true)
-private theorem eq_region {a} (av : a∈V) : region 3 E V a=carrier a := by
+private def carrier (a : ℕ) := V.filter (fun i=>i ≠ a ∧ E i a ≠ true)
+private theorem eq_region {a} (av : a ∈ V) : region 3 E V a=carrier a := by
   ext i
-  by_cases iv : i∈V
+  by_cases iv : i ∈ V
   · simpa [carrier,iv] using saturated_region (by decide) free sat av iv
-  · have missing : i∉region 3 E V a := fun h=>iv (BRsub.ballSet_subset h)
+  · have missing : i ∉ region 3 E V a := fun h=>iv (BRsub.ballSet_subset h)
     simp [carrier,iv,missing]
 
 /-- Four different roots each force row 5, with 6 as its only exterior head. -/
-theorem forced : ∀a∈range 4,
+theorem forced : ∀a ∈ range 4,
     let R := region 3 E V a
     1-mass R w=3/8 ∧ ((V\R).filter (fun j=>E 5 j=true))={6} ∧
-    R.filter (fun i=>1-mass R w≤3*mass ((V\R).filter (fun j=>E i j=true)) w)={5} := by
-  have check : ∀a∈range 4,
+    R.filter (fun i=>1-mass R w ≤ 3*mass ((V\R).filter (fun j=>E i j=true)) w)={5} := by
+  have check : ∀a ∈ range 4,
       let R := carrier a
       1-mass R w=3/8 ∧ ((V\R).filter (fun j=>E 5 j=true))={6} ∧
-      R.filter (fun i=>1-mass R w≤3*mass ((V\R).filter (fun j=>E i j=true)) w)={5} := by decide +kernel
+      R.filter (fun i=>1-mass R w ≤ 3*mass ((V\R).filter (fun j=>E i j=true)) w)={5} := by decide +kernel
   intro a ha
   exact eq_region (mem_range.mpr (lt_trans (mem_range.mp ha) (by decide : 4<7))) ▸ check a ha
 
 /-- With unit root coefficients the four forced demands exceed one copy of the physical arc flow. -/
 theorem overloaded :
-    (∑ a∈range 4,w 5*(1-mass (region 3 E V a) w))=3/8 ∧
+    (∑ a ∈ range 4,w 5*(1-mass (region 3 E V a) w))=3/8 ∧
       flow 3 E w w 5 6=3/16 ∧ (3/16:ℚ)<3/8 := by
   constructor
   · calc
-      _ = ∑ _a∈range 4,w 5*(3/8) := sum_congr rfl (fun a ha=>congrArg (w 5 * ·) (forced a ha).1)
+      _ = ∑ _a ∈ range 4,w 5*(3/8) := sum_congr rfl (fun a ha=>congrArg (w 5 * ·) (forced a ha).1)
       _ = _ := by decide +kernel
   · decide +kernel
 

@@ -120,7 +120,7 @@ theorem real_small_of_rational (R : V → V → ℚ)
     ∀ w : V → ℝ, (∀ v, 0 ≤ w v) → ∃ v, row (fun i j => (R i j : ℝ)) w v ≤ ∑ u, w u := by
   intro w hw
   by_contra hn
-  push_neg at hn
+  push Not at hn
   let U : Set (V → ℝ) := {x | ∀ i, (∑ j, (x j)^2) < ∑ j, (R i j : ℝ) * (x j)^2}
   have hopen : IsOpen U := by
     have he : U = ⋂ i, {x : V → ℝ | (∑ j, (x j)^2) < ∑ j, (R i j : ℝ) * (x j)^2} := by

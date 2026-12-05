@@ -6,15 +6,15 @@ namespace LeanCH.BR.ExtLayerTailBounds
 open Finset BRq2 BRq3 ExtMarkedPuncture ExtTightDipAndWindow ClaudeLawS6 ExtTailVector
 
 private theorem zero_of_closed {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {l : ℕ}
-    (closed : ∀ v ∈ L l, outN D V v ⊆ L l ∪ L (l+1)) : Tl D V L l = ∅ := by
+    (closed : ∀ v ∈ L l, outN D V v ⊆ L l ∪ L (l + 1)) : Tl D V L l = ∅ := by
   apply eq_empty_iff_forall_notMem.mpr
   intro v hv
   obtain ⟨_,s,sl,_,_,back⟩ := mem_Tl.mp hv
   exact back (closed s sl)
 
 private theorem flat_one {D : CH.Digraph} {V : Finset ℕ} {u q r l : ℕ}
-    (free : QFree D V q) (hu : u∈V) (deg : ∀ v∈V, r ≤ (outN D V v).card)
-    (r3 : 3≤r) (rq : r≤q) (l1 : 1≤l) (lq : l+2≤q)
+    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (r3 : 3 ≤ r) (rq : r ≤ q) (l1 : 1 ≤ l) (lq : l + 2 ≤ q)
     (flat : ∀ i, 1 ≤ i → i ≤ l → (bfs D V u i).card = r) :
     (Tl D V (bfs D V u) l).card ≤ (if r<q then 0 else 1) := by
   let L := bfs D V u
@@ -34,7 +34,7 @@ private theorem flat_one {D : CH.Digraph} {V : Finset ℕ} {u q r l : ℕ}
   push Not at closed
   obtain ⟨t,tl,back⟩ := closed
   obtain ⟨_,_,_,others,blind,_⟩ := H.tail_facts l l1 (by omega) t tl back
-  have stay {v s n} (w : Walk D (L l) v s n) : v∈L l → v≠t → s≠t := by
+  have stay {v s n} (w : Walk D (L l) v s n) : v ∈ L l → v ≠ t → s ≠ t := by
     induction w with
     | refl => exact fun _ ne => ne
     | step yl arc _ ih => exact fun vl vt => ih yl (fun eq => blind _ vl vt (eq ▸ arc))
@@ -47,25 +47,25 @@ private theorem flat_one {D : CH.Digraph} {V : Finset ℕ} {u q r l : ℕ}
 
 /-- A bound using only widths at or below the specified layer. -/
 def layerBound (q r : ℕ) (w : ℕ → ℕ) (l : ℕ) : ℕ :=
-  if l≤1 then 0 else
+  if l ≤ 1 then 0 else
   let charge := closureCap q r (∑ n ∈ Icc 1 (l-2), w n) (w (l-1)) (w l) (certifiedDegrees q r)
-  if 3≤l ∧ r+2≤q ∧ (l=3 ∨ r+3≤q) ∧ (Icc 1 (l-2)).filter (fun n => w n ≠ r) = ∅ ∧ w (l-1)+1≤q ∧ w l≤r
+  if 3 ≤ l ∧ r+2 ≤ q ∧ (l=3 ∨ r+3 ≤ q) ∧ (Icc 1 (l-2)).filter (fun n => w n ≠ r) = ∅ ∧ w (l-1)+1 ≤ q ∧ w l ≤ r
     then 0
     else if (Icc 1 l).filter (fun n => w n ≠ r) = ∅ then min charge (if r<q then 0 else 1) else charge
 
 /-- Supplies the tail-vector binder of ClaudeDeep.deep_bfs directly, including
 the first layer, the diagonal flat-prefix cap of one, and the zero after one wide layer. -/
 theorem deep_tail_vector {D : CH.Digraph} {V : Finset ℕ} {u q r k M : ℕ}
-    (free : QFree D V q) (hu : u∈V) (deg : ∀ v∈V, r ≤ (outN D V v).card)
-    (r3 : 3≤r) (rq : r≤q) (kq : k+2≤q) (Mk : M≤k) :
-    ∀ m, 1≤m → m≤M → (Tl D V (bfs D V u) (k+1-m)).card ≤
+    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (r3 : 3 ≤ r) (rq : r ≤ q) (kq : k + 2 ≤ q) (Mk : M ≤ k) :
+    ∀ m, 1 ≤ m → m ≤ M → (Tl D V (bfs D V u) (k+1-m)).card ≤
       layerBound q r (fun i => (bfs D V u i).card) (k+1-m) := by
   intro m m1 mM
   let l := k+1-m
   let L := bfs D V u
   change (Tl D V L l).card ≤ layerBound q r (fun n => (L n).card) l
-  have l1 : 1≤l := by dsimp [l]; omega
-  have lq : l+2≤q := by dsimp [l]; omega
+  have l1 : 1 ≤ l := by dsimp [l]; omega
+  have lq : l+2 ≤ q := by dsimp [l]; omega
   unfold layerBound
   split
   · have eq : l=1 := by omega
@@ -108,9 +108,9 @@ theorem deep_tail_vector {D : CH.Digraph} {V : Finset ℕ} {u q r k M : ℕ}
 width ≤q into its backward tail closure. Thus any proper upper bound on that
 closure already proves a width-r successor. -/
 theorem floor_of_proper_tail {D : CH.Digraph} {V : Finset ℕ} {u q r l : ℕ}
-    (free : QFree D V q) (hu : u∈V) (deg : ∀ v∈V, r ≤ (outN D V v).card)
-    (width : (bfs D V u l).card≤q)
-    (proper : (Tl D V (bfs D V u) l).card<(bfs D V u l).card) :
+    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (width : (bfs D V u l).card ≤ q)
+    (proper : (Tl D V (bfs D V u) l).card < (bfs D V u l).card) :
     r ≤ (bfs D V u (l+1)).card := by
   let L := bfs D V u
   let Y := Yc D V L l
@@ -136,9 +136,9 @@ theorem floor_of_proper_tail {D : CH.Digraph} {V : Finset ℕ} {u q r l : ℕ}
 /-- A shortage of d forces the complement of the tail closure, when nonempty,
 to have minimum internal out-degree d. Applies to shells wider than q. -/
 theorem core_order_at_shortage {D : CH.Digraph} {V : Finset ℕ} {u q r l d : ℕ}
-    (free : QFree D V q) (hu : u∈V) (deg : ∀ v∈V, r ≤ (outN D V v).card)
-    (ch : ExtRowInduction.CHdegAt q d) (short : (bfs D V u (l+1)).card+d ≤ r)
-    (proper : (Tl D V (bfs D V u) l).card<(bfs D V u l).card) :
+    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (ch : ExtRowInduction.CHdegAt q d) (short : (bfs D V u (l + 1)).card + d ≤ r)
+    (proper : (Tl D V (bfs D V u) l).card < (bfs D V u l).card) :
     q*d+(Tl D V (bfs D V u) l).card < (bfs D V u l).card := by
   let L := bfs D V u
   let Y := Yc D V L l
@@ -147,7 +147,7 @@ theorem core_order_at_shortage {D : CH.Digraph} {V : Finset ℕ} {u q r l d : �
   have split : Y.card + (Tl D V L l).card=(L l).card := card_sdiff_add_card_eq_card Tl_sub
   change (Tl D V L l).card < (L l).card at proper
   have positive : Y.Nonempty := card_pos.mp (by omega)
-  have degree : ∀ v∈Y, d ≤ (outN D Y v).card := by
+  have degree : ∀ v ∈ Y, d ≤ (outN D Y v).card := by
     intro v vy
     have sub : outN D V v ⊆ outN D Y v ∪ L (l+1) := by
       intro x hx

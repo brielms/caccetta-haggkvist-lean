@@ -7,7 +7,7 @@ open Finset BRq2 BRq3 LayerWindowPayment
 /-- Transport the worker's two flat-prefix laws to the labelled native
 BFS, with every degree, predecessor and disjointness premise supplied. -/
 theorem narrow_flat {q r : ℕ} (X : ShenMinimumOrder.Source q r) (large : 3 ≤ r)
-    (u : ℕ) (root : u ∈ X.V) (slack : r+1 ≤ q) (k : ℕ) (lo : 2 ≤ k) (hi : k < q) :
+    (u : ℕ) (root : u ∈ X.V) (slack : r + 1 ≤ q) (k : ℕ) (lo : 2 ≤ k) (hi : k < q) :
     let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
     (∀ i, 1 ≤ i → i < k → (L i).card = r) → (L k).card ≤ q → r ≤ (L (k+1)).card := by
   intro L flat top
@@ -23,7 +23,7 @@ theorem narrow_flat {q r : ℕ} (X : ShenMinimumOrder.Source q r) (large : 3 ≤
     obtain ⟨j,_,bound,xj⟩ := ShapeClimbRoot.head_mem X.free root i1 (by omega) vi xh
     exact ⟨j,bound,xj⟩
   have pred (z) (zm : z ∈ L k) : ∃ p ∈ L (k-1), X.D p z = true := by
-    exact ShapeClimbRoot.parent_mem root (by omega : 1≤k-1) (by simpa only [Nat.sub_add_cancel (by omega : 1≤k)] using zm)
+    exact ShapeClimbRoot.parent_mem root (by omega : 1 ≤ k-1) (by simpa only [Nat.sub_add_cancel (by omega : 1 ≤ k)] using zm)
   have dis : Disjoint (L (k-1)) (L k) := ShapeClimbRoot.layer_disjoint (by omega)
   have quota (i : ℕ) (_ : 1 ≤ i) (_ : i < k) (x) (xm : x ∈ L i) := X.degree x (sub i xm)
   have clean : ∃ z ∈ L k, outN X.D X.V z ⊆ L (k+1) := by
@@ -36,7 +36,7 @@ theorem narrow_flat {q r : ℕ} (X : ShenMinimumOrder.Source q r) (large : 3 ≤
 
 /-- Depth two with every possible second-layer width. -/
 theorem second {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X.V)
-    (core : Core q X.V.card) (large : 3 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r+1 ≤ q) :
+    (core : Core q X.V.card) (large : 3 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r + 1 ≤ q) :
     let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
     r ≤ (L 3).card+((L 2).card-q) := by
   intro L
@@ -48,7 +48,7 @@ theorem second {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D 
     change r ≤ (L 3).card at paid
     omega
   let m := (L 2).card-q
-  have pos : 1≤m := by dsimp [m]; omega
+  have pos : 1 ≤ m := by dsimp [m]; omega
   have w : (L 2).card=q+m := by dsimp [m]; omega
   have mult := Nat.mul_le_mul_left (q-1) pos
   have qm : q*m=(q-1)*m+m := by rw [←Nat.succ_mul,show (q-1).succ=q by omega]
@@ -61,7 +61,7 @@ theorem second {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D 
 /-- Depth three with every possible second and third layer, including a
 top of width q+1. This is Law U at depth three on the public degree range. -/
 theorem third {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X.V)
-    (core : Core q X.V.card) (large : 8 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r+1 ≤ q) :
+    (core : Core q X.V.card) (large : 8 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r + 1 ≤ q) :
     let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
     r ≤ (L 4).card+((L 2).card-r)+((L 3).card-q) := by
   classical
@@ -89,7 +89,7 @@ theorem third {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X
     change r ≤ (L 4).card+1 at paid
     omega
   let m := (L 3).card-q
-  have two : 2≤m := by dsimp [m]; omega
+  have two : 2 ≤ m := by dsimp [m]; omega
   have w : (L 3).card=q+m := by dsimp [m]; omega
   have mult := Nat.mul_le_mul_left (q-1) two
   have qm : q*m=(q-1)*m+m := by rw [←Nat.succ_mul,show (q-1).succ=q by omega]

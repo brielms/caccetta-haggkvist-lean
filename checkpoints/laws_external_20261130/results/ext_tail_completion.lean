@@ -54,11 +54,11 @@ theorem tail_completion_charge {D : CH.Digraph} {H B S : Finset ℕ} {q d : ℕ}
 
 /-- Actual BFS shells supply all the quotas above. Here k+2 is the top depth. -/
 theorem bfs_tail_quota {D : CH.Digraph} {V S : Finset ℕ} {u q r d k t : ℕ}
-    (free : QFree D V q) (hu : u ∈ V) (kq : k+2 ≤ q) (hd : 1 ≤ d) (dr : d ≤ r)
+    (free : QFree D V q) (hu : u ∈ V) (kq : k + 2 ≤ q) (hd : 1 ≤ d) (dr : d ≤ r)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (ch : CHdegAt q d)
-    (ht : 1 ≤ t) (fit : t + (bfs D V u (k+2)).card ≤ r + S.card)
-    (hs : S.Nonempty) (sub : S ⊆ bfs D V u (k+2))
-    (tail : ∀ z ∈ S, ∃ x ∈ puncture D V u (k+1) ∪ S, D z x = true) :
+    (ht : 1 ≤ t) (fit : t + (bfs D V u (k + 2)).card ≤ r + S.card)
+    (hs : S.Nonempty) (sub : S ⊆ bfs D V u (k + 2))
+    (tail : ∀ z ∈ S, ∃ x ∈ puncture D V u (k + 1) ∪ S, D z x = true) :
     q*d < (puncture D V u k).card + (bfs D V u (k+1)).card*(1+(d-t)) + S.card*d := by
   classical
   let H := puncture D V u k
@@ -109,20 +109,20 @@ theorem bfs_tail_quota {D : CH.Digraph} {V S : Finset ℕ} {u q r d k t : ℕ}
     exact ⟨x,mem_outN.mpr ⟨hx,zx⟩⟩
 
 theorem bfs_tail_charge {D : CH.Digraph} {V S : Finset ℕ} {u q r d k : ℕ}
-    (free : QFree D V q) (hu : u ∈ V) (kq : k+2 ≤ q) (hd : 1 ≤ d) (dr : d ≤ r)
+    (free : QFree D V q) (hu : u ∈ V) (kq : k + 2 ≤ q) (hd : 1 ≤ d) (dr : d ≤ r)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (ch : CHdegAt q d)
-    (top : (bfs D V u (k+2)).card ≤ r) (hs : S.Nonempty) (sub : S ⊆ bfs D V u (k+2))
-    (tail : ∀ z ∈ S, ∃ x ∈ puncture D V u (k+1) ∪ S, D z x = true) :
+    (top : (bfs D V u (k + 2)).card ≤ r) (hs : S.Nonempty) (sub : S ⊆ bfs D V u (k + 2))
+    (tail : ∀ z ∈ S, ∃ x ∈ puncture D V u (k + 1) ∪ S, D z x = true) :
     q*d < (puncture D V u k).card + (bfs D V u (k+1)).card*(1+(d-S.card)) + S.card*d :=
   bfs_tail_quota free hu kq hd dr deg ch (card_pos.mpr hs) (by omega) hs sub tail
 
 /-- Shape-only instance under the known smaller-degree CH window. -/
 theorem no_single_tail_of_order {D : CH.Digraph} {V : Finset ℕ} {u q r d k : ℕ}
-    (free : QFree D V q) (hu : u ∈ V) (kq : k+2 ≤ q) (hd : 2 ≤ d)
-    (dr : d < r) (dq : d ≤ q) (window : 2*d-5 ≤ q)
+    (free : QFree D V q) (hu : u ∈ V) (kq : k + 2 ≤ q) (hd : 2 ≤ d)
+    (dr : d < r) (dq : d ≤ q) (window : 2 * d - 5 ≤ q)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (top : (bfs D V u (k+2)).card ≤ r)
-    (order : (puncture D V u k).card + ((bfs D V u (k+1)).card+1)*d ≤ q*d) :
+    (top : (bfs D V u (k + 2)).card ≤ r)
+    (order : (puncture D V u k).card + ((bfs D V u (k + 1)).card + 1) * d ≤ q * d) :
     ∀ z ∈ bfs D V u (k+2), ∀ x ∈ puncture D V u (k+1), D z x ≠ true := by
   intro z hz x hx arc
   have bound := bfs_tail_charge (S := {z}) free hu kq (by omega) dr.le deg

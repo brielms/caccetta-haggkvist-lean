@@ -9,16 +9,16 @@ private def width (ws : List ℕ) (last i : ℕ) := slot ws last (i-1)
 
 private def Fits (q r : ℕ) (ws : List ℕ) (last : ℕ) : Prop :=
   let w := width ws last
-  5≤r ∧ r≤q ∧ ∃ k∈Ico 3 ws.length, k+2≤q ∧ w (k+1)≤q ∧ w (k+2)<r ∧
-  ∃ a∈range k, a+3≤k ∧ r≤w (a+2) ∧ w (a+3)≤r ∧
-    (∑ i∈Icc 1 (a+1), w i)+(w (a+2)+4-r)*4≤q*4 ∧
-    ((w (a+3)<r ∧ w (a+2)≤2*q+1) ∨ w (a+2)≤q ∨
-      (6≤q ∧ w (a+2)=r+1 ∧ w (a+3)=r ∧ w (a+4)<r ∧ (∑ i∈Icc 1 (a+1), w i)≤2*r+1)) ∧
-  ∃ d∈Icc 2 r, 2*d-5≤q ∧
+  5 ≤ r ∧ r ≤ q ∧ ∃ k ∈ Ico 3 ws.length, k+2 ≤ q ∧ w (k+1) ≤ q ∧ w (k+2)<r ∧
+  ∃ a ∈ range k, a+3 ≤ k ∧ r ≤ w (a+2) ∧ w (a+3) ≤ r ∧
+    (∑ i ∈ Icc 1 (a+1), w i)+(w (a+2)+4-r)*4 ≤ q*4 ∧
+    ((w (a+3)<r ∧ w (a+2) ≤ 2*q+1) ∨ w (a+2) ≤ q ∨
+      (6 ≤ q ∧ w (a+2)=r+1 ∧ w (a+3)=r ∧ w (a+4)<r ∧ (∑ i ∈ Icc 1 (a+1), w i) ≤ 2*r+1)) ∧
+  ∃ d ∈ Icc 2 r, 2*d-5 ≤ q ∧
     let h := max 1 (w (k+1)+d-r)
     let e := r-1-w (k+2)
-    let p := min (r-d) (min (q-1-(k-(a+2))) (if w (a+3)<r ∧ w (a+2)≤2*q+1 then 2*q+1-w (a+2) else r-3))
-    h≤w (k+1) ∧ (∑ i∈Icc 1 k, w i)-p+h+h*(d-(e+1))≤q*d
+    let p := min (r-d) (min (q-1-(k-(a+2))) (if w (a+3)<r ∧ w (a+2) ≤ 2*q+1 then 2*q+1-w (a+2) else r-3))
+    h ≤ w (k+1) ∧ (∑ i ∈ Icc 1 k, w i)-p+h+h*(d-(e+1)) ≤ q*d
 
 private instance (q r : ℕ) (ws : List ℕ) (last : ℕ) : Decidable (Fits q r ws last) := by
   unfold Fits
@@ -36,9 +36,9 @@ theorem corePat_sound (q r : ℕ) : SoundX q r (corePat q r) := by
   let h := max 1 (w (k+1)+d-r)
   let e := r-1-w (k+2)
   let C := Yc D V (bfs D V u) (a+2)
-  let donor := w (a+3)<r ∧ w (a+2)≤2*q+1
+  let donor := w (a+3)<r ∧ w (a+2) ≤ 2*q+1
   let p := min (r-d) (min (q-1-(k-(a+2))) (if donor then 2*q+1-w (a+2) else r-3))
-  change (∑ i∈Icc 1 k, w i)-p+h+h*(d-(e+1))≤q*d at bill
+  change (∑ i ∈ Icc 1 k, w i)-p+h+h*(d-(e+1)) ≤ q*d at bill
   have exactWidth {i : ℕ} (i1 : 1 ≤ i) (il : i ≤ ws.length) :
       (bfs D V u i).card=w i := by
     have inside : i-1 < ws.length := by omega
@@ -47,33 +47,33 @@ theorem corePat_sound (q r : ℕ) : SoundX q r (corePat q r) := by
     rw [bfs_pos (by omega),row]
     simp [w,width,slot,List.getD_eq_getElem?_getD,List.getElem?_eq_getElem inside]
   have upper {i : ℕ} (i1 : 1 ≤ i) (il : i ≤ ws.length+1) :
-      (bfs D V u i).card≤w i := by
+      (bfs D V u i).card ≤ w i := by
     by_cases full : i ≤ ws.length
     · exact (exactWidth i1 full).le
     have eq : i=ws.length+1 := by omega
     subst i
     simpa [bfs_pos (Nat.succ_ne_zero _),w,width,slot,List.getD_eq_default] using bound
-  have order {i : ℕ} (il : i≤k) : (puncture D V u i).card=∑ j∈Icc 1 i, w j := by
+  have order {i : ℕ} (il : i ≤ k) : (puncture D V u i).card=∑ j ∈ Icc 1 i, w j := by
     rw [puncture_card]
     exact sum_congr rfl (fun j hj => exactWidth (mem_Icc.mp hj).1 ((mem_Icc.mp hj).2.trans (by omega)))
   have tw := exactWidth (i := k+1) (by omega) (by omega)
   have ww := exactWidth (i := a+2) (by omega) (by omega)
   have nn := exactWidth (i := a+3) (by omega) (by omega)
-  have wb : (puncture D V u (a+1)).card+((bfs D V u (a+2)).card+4-r)*4≤q*4 := by
+  have wb : (puncture D V u (a+1)).card+((bfs D V u (a+2)).card+4-r)*4 ≤ q*4 := by
     rw [order (by omega),ww]; exact firstBill
   have cw : C ⊆ bfs D V u (a+2) := sdiff_subset
-  have cases : (p≤r-3 ∧ QFree D C (bfs D V u (a+2)).card) ∨
-      ((bfs D V u (a+3)).card+1≤r ∧ p+(bfs D V u (a+2)).card≤2*q+1) := by
+  have cases : (p ≤ r-3 ∧ QFree D C (bfs D V u (a+2)).card) ∨
+      ((bfs D V u (a+3)).card+1 ≤ r ∧ p+(bfs D V u (a+2)).card ≤ 2*q+1) := by
     by_cases enough : donor
     · right
-      have size : p≤2*q+1-w (a+2) := by simp only [p,ite_eq_left enough]; omega
+      have size : p ≤ 2*q+1-w (a+2) := by simp only [p,ite_eq_left enough]; omega
       obtain ⟨low,cap⟩ := enough
       rw [ww,nn]
       omega
     left
-    have limit : p≤r-3 := by simp only [p,ite_eq_right enough]; omega
+    have limit : p ≤ r-3 := by simp only [p,ite_eq_right enough]; omega
     refine ⟨limit,?_⟩
-    change donor ∨ w (a+2)≤q ∨ _ at shape
+    change donor ∨ w (a+2) ≤ q ∨ _ at shape
     rcases shape.resolve_left enough with small | ⟨q6,unit,flat,dip,early⟩
     · exact fun x n n1 hn => free x n n1 (hn.trans (ww.le.trans small)) ∘ (fun road => road.mono (cw.trans (bfs_sub hu _)))
     by_contra cyc
@@ -81,7 +81,7 @@ theorem corePat_sound (q r : ℕ) : SoundX q r (corePat q r) := by
       rw [ww.trans unit]
       exact ac.mono_set cw)
     have proper := ExtReturnShield.proper_at_four free hu deg r5 rq (by omega) (wide.trans ww.ge) wb
-    have met : r≤(bfs D V u (a+4)).card :=
+    have met : r ≤ (bfs D V u (a+4)).card :=
       ExtOneRiseCycle.cycle_flat_floor (w := a+2) free hu deg (by omega) rq q6 (by omega) (by omega)
         (by rw [show a+2-1=a+1 by omega,order (by omega)]; exact early)
         proper (ww.trans unit) (nn.trans flat) whole

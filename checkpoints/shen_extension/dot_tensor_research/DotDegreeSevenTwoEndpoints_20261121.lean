@@ -11,7 +11,7 @@ theorem endpoint_six_seven : Endpoint 6 7 := by
 theorem ch_seven_of_two_endpoints
     (E5 : Endpoint 5 7) (E7 : Endpoint 7 7)
     (n : ℕ) (D : CH.Digraph)
-    (hn : 0<n) (loop : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n 7) :
+    (hn : 0 < n) (loop : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n 7) :
     CH.HasDirectedCycleAtMost D n (CH.ceilDiv n 7) :=
   ch_seven_of_three_endpoints E5 endpoint_six_seven E7 n D hn loop degree
 

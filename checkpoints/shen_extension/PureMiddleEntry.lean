@@ -13,7 +13,7 @@ def PureMiddleInput (p : Input) (δ cap : ℕ) : Prop :=
 
 theorem pure_from_input {p : Input} {target g mid top cap} (bad : Bad p)
     (room : PrimaryRoom (cutoff p) p.s p.n target g mid top cap)
-    (reserve : cap+5<3*(p.s-1)) (afford : 4*(p.s-cutoff p+1)<3*fullRowFloor (cutoff p) p.s) :
+    (reserve : cap + 5 < 3*(p.s - 1)) (afford : 4 * (p.s - cutoff p + 1) < 3 * fullRowFloor (cutoff p) p.s) :
     PureMiddleInput p (p.n-((p.s-1)+top)) cap := by
   obtain ⟨F,sub,reg,t,policy,C,A,mark,len,degree⟩ := remaining_from_input bad room reserve afford
   refine ⟨F,sub,reg,t,policy,C,A,mark,len,degree,?_⟩

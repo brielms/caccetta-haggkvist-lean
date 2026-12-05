@@ -199,7 +199,7 @@ theorem iterate (F : Flat D V L h r t e b) {i x s y : ℕ} (hi : i < t) (xm : x 
 
 /-- From a vertex reached within `i + 1`, with `d + b x ≤ c`, the invariant at `i + 1`. -/
 theorem two (F : Flat D V L h r t e b) {i x y c : ℕ} (hi : i < t) (xm : x ∈ L i)
-    (near : Near D V y (i+1) x) (hc : (outN D V x ∩ L i).card + b x ≤ c) :
+    (near : Near D V y (i + 1) x) (hc : (outN D V x ∩ L i).card + b x ≤ c) :
     Good D V L h r y (i+1) (c + e (i+1)) := by
   rcases F.push hi xm near with g | ⟨z, zm, n, le⟩
   · exact Or.inl (by omega)
@@ -321,7 +321,7 @@ section Cycle
 variable {D : CH.Digraph} {W : Finset ℕ} {F : ℕ → ℕ} {g : ℕ}
 
 /-- Along a periodic arc sequence `F`, a walk of length `d` from `F n` to `F (n + d)`. -/
-theorem F_walk (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true) :
+theorem F_walk (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true) :
     ∀ n d, Walk D W (F n) (F (n + d)) d := by
   intro n d
   induction d with
@@ -331,7 +331,7 @@ theorem F_walk (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true) :
     simpa [Nat.add_assoc] using this
 
 /-- `F` is injective on windows shorter than the minimal closed-walk length `g`. -/
-theorem F_inj (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
+theorem F_inj (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true)
     (minw : ∀ c ℓ, 1 ≤ ℓ → ℓ < g → ¬ Walk D W c c ℓ) {x y : ℕ} (xy : x < y) (yx : y < x + g) :
     F x ≠ F y := by
   intro e
@@ -340,7 +340,7 @@ theorem F_inj (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
   exact minw _ _ (by omega) (by omega) w
 
 /-- Equal values of `F` at indices `≤ g + 1` differ by `0` or `g`. -/
-theorem F_eq (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
+theorem F_eq (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true)
     (minw : ∀ c ℓ, 1 ≤ ℓ → ℓ < g → ¬ Walk D W c c ℓ) (per : ∀ n, F (n + g) = F n) (g2 : 2 ≤ g)
     {x y : ℕ} (e : F x = F y) (hx : x ≤ g + 1) (hy : y ≤ g + 1) :
     x = y ∨ x = y + g ∨ y = x + g := by
@@ -362,7 +362,7 @@ theorem F_eq (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
 
 /-- **Reach along the cycle.** If `F i` reaches a cycle vertex `w` by a walk of length `ℓ ≥ 1`,
 then `w = F (i + d)` for some `1 ≤ d ≤ ℓ`. -/
-theorem F_reach (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
+theorem F_reach (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true)
     (minw : ∀ c ℓ, 1 ≤ ℓ → ℓ < g → ¬ Walk D W c c ℓ) (per : ∀ n, F (n + g) = F n)
     {i ℓ w : ℕ} (ig : i < g) (wc : ∃ j, j < g ∧ F j = w) (wk : Walk D W (F i) w ℓ) (l1 : 1 ≤ ℓ) :
     ∃ d, 1 ≤ d ∧ d ≤ ℓ ∧ F (i + d) = w := by
@@ -598,8 +598,8 @@ theorem rigid_reach {D : CH.Digraph} {V : Finset ℕ} {q r k j : ℕ} (L : ℕ �
     (kj : k - j + 1 ≤ r)
     (size : ∀ i, j ≤ i → i ≤ k - 1 → (L i).card = r)
     (quota : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
-    {x p : ℕ} (xm : x ∈ L j) (pm : p ∈ L (k-1))
+    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
+    {x p : ℕ} (xm : x ∈ L j) (pm : p ∈ L (k - 1))
     (far : ¬ ∃ n, n ≤ r - 1 ∧ Walk D V x p n) :
     ∀ a ∈ L (k-1), a ≠ p → ∃ n, n ≤ k - 1 - j ∧ Walk D V x a n := by
   classical
@@ -811,8 +811,8 @@ theorem climb {D : CH.Digraph} {V : Finset ℕ} {q r k j : ℕ} (L : ℕ → Fin
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r1 : 1 ≤ r) (rq : r ≤ q) (jk : j + 2 ≤ k)
     (size : ∀ i, j ≤ i → i ≤ k - 1 → (L i).card = r)
     (quota : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
-    (h0 : ℕ → ℕ) (hr : ∀ x ∈ L (k-2), ∀ w ∈ L (k-2), D x w = true → h0 x < h0 w)
+    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
+    (h0 : ℕ → ℕ) (hr : ∀ x ∈ L (k - 2), ∀ w ∈ L (k - 2), D x w = true → h0 x < h0 w)
     {x : ℕ} (xm : x ∈ L j) :
     (∃ v ∈ L (k-2), Near D V x (k-2-j) v ∧ (above h0 (L (k-2)) v).card + (k-1-j) ≤ r) ∨
     (∃ v ∈ L (k-2), Near D V x (k-1-j) v ∧ (above h0 (L (k-2)) v).card = 0) := by
@@ -885,9 +885,9 @@ theorem far_low {D : CH.Digraph} {V : Finset ℕ} {q r k j : ℕ} (L : ℕ → F
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r1 : 1 ≤ r) (rq : r ≤ q) (jk : j + 2 ≤ k)
     (size : ∀ i, j ≤ i → i ≤ k - 1 → (L i).card = r)
     (quota : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
-    (h0 : ℕ → ℕ) (hr : ∀ x ∈ L (k-2), ∀ w ∈ L (k-2), D x w = true → h0 x < h0 w)
-    {x p : ℕ} (xm : x ∈ L j) (pm : p ∈ L (k-1)) {N : ℕ} (hN : k - j ≤ N)
+    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
+    (h0 : ℕ → ℕ) (hr : ∀ x ∈ L (k - 2), ∀ w ∈ L (k - 2), D x w = true → h0 x < h0 w)
+    {x p : ℕ} (xm : x ∈ L j) (pm : p ∈ L (k - 1)) {N : ℕ} (hN : k - j ≤ N)
     (far : ¬ ∃ n, n ≤ N ∧ Walk D V x p n) :
     ∃ u ∈ L (k-2), ¬ D u p = true ∧ (above h0 (L (k-2)) u).card + N ≤ r := by
   classical
@@ -972,7 +972,7 @@ theorem periodic_of_closed {D : CH.Digraph} {X : Finset ℕ} {c g : ℕ} (g2 : 2
 
 /-- A periodic arc sequence with no shorter closed walk: its first `g` values are distinct. -/
 theorem cycle_card {D : CH.Digraph} {W : Finset ℕ} {F : ℕ → ℕ} {g : ℕ}
-    (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
+    (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true)
     (minw : ∀ c ℓ, 1 ≤ ℓ → ℓ < g → ¬ Walk D W c c ℓ) (per : ∀ n, F (n + g) = F n)
     (g2 : 2 ≤ g) : ((range g).image F).card = g := by
   rw [card_image_of_injOn, card_range]

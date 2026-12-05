@@ -8,12 +8,12 @@ selected row. A row that misses a successor therefore pays one unit more
 than the width shortfall. -/
 theorem donors {D : CH.Digraph} {V : Finset ℕ} {u q r m b f delta a : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (mq : m+2 ≤ q) (small : (bfs D V u (m+1)).card ≤ q)
-    (width : (bfs D V u (m+2)).card+delta ≤ r) (positive : 1 ≤ delta)
-    (bigger : delta+1 ≤ b) (br : b ≤ r) (f1 : 1 ≤ f)
-    (fw : f ≤ (bfs D V u (m+1)).card) (fit : (bfs D V u (m+1)).card+b ≤ r+f)
+    (mq : m + 2 ≤ q) (small : (bfs D V u (m + 1)).card ≤ q)
+    (width : (bfs D V u (m + 2)).card + delta ≤ r) (positive : 1 ≤ delta)
+    (bigger : delta + 1 ≤ b) (br : b ≤ r) (f1 : 1 ≤ f)
+    (fw : f ≤ (bfs D V u (m + 1)).card) (fit : (bfs D V u (m + 1)).card + b ≤ r + f)
     (ch : ExtRowInduction.CHdegAt q b)
-    (bill : (puncture D V u m).card+f+f*(b-(delta+1))+a ≤ q*b+1) :
+    (bill : (puncture D V u m).card + f + f*(b - (delta + 1)) + a ≤ q * b + 1) :
     ∃ G ⊆ bfs D V u (m+1), a ≤ G.card ∧
       ∀ x ∈ G, ∀ z ∈ bfs D V u (m+2), D x z=true := by
   classical

@@ -5,9 +5,9 @@ open Finset BRq2 BRq3 BR45 ShortestCycleWeights FirstPacketBarrier MarkedCyclePe
 
 /-- A short native walk uses the unique new arc at most once. -/
 private theorem split {D E : CH.Digraph} {V : Finset ℕ} {q a b i j m : ℕ}
-    (free : QFree D V q) (sub : ∀u v,E u v=true → D u v=true)
-    (only : ∀u∈V,∀v∈V,D u v=true → E u v=true ∨ (u=a ∧ v=b))
-    (w : Walk D V i j m) (iv : i∈V) (len : m≤q) :
+    (free : QFree D V q) (sub : ∀ u v, E u v = true → D u v = true)
+    (only : ∀ u ∈ V, ∀ v ∈ V, D u v = true → E u v = true ∨ (u = a ∧ v = b))
+    (w : Walk D V i j m) (iv : i ∈ V) (len : m ≤ q) :
     Walk E V i j m ∨ ∃l r, l+1+r=m ∧ Walk E V i a l ∧ Walk E V b j r := by
   induction w with
   | refl => exact Or.inl (.refl _)
@@ -23,14 +23,14 @@ private theorem split {D E : CH.Digraph} {V : Finset ℕ} {q a b i j m : ℕ}
 /-- For a globally unique missing native arc a→b, every other individually
 legal old nonedge x→y has old paths y⇝a and b⇝x with total length at most q−2.
 Together with the two edits these paths form a prohibited short closed walk. -/
-theorem paths {q n} (X : Model q n) (hq : 2≤q) (F : Family)
-    (f : SharedArcFlatCut.Missing X F) (single : ∀g : SharedArcFlatCut.Missing X F,g=f)
-    (x y : X.V) (different : (x,y)≠f.val) (off : graph X.D F x y=false)
-    (legal : x.val∉ball (graph X.D F) X.V y (q-1)) :
-    ∃l r, l+r+2≤q ∧ Walk (graph X.D F) X.V y f.val.1 l ∧ Walk (graph X.D F) X.V f.val.2 x r := by
+theorem paths {q n} (X : Model q n) (hq : 2 ≤ q) (F : Family)
+    (f : SharedArcFlatCut.Missing X F) (single : ∀ g : SharedArcFlatCut.Missing X F,g=f)
+    (x y : X.V) (different : (x,y) ≠ f.val) (off : graph X.D F x y=false)
+    (legal : x.val ∉ ball (graph X.D F) X.V y (q-1)) :
+    ∃l r, l+r+2 ≤ q ∧ Walk (graph X.D F) X.V y f.val.1 l ∧ Walk (graph X.D F) X.V f.val.2 x r := by
   let E := graph X.D F
   have sub (i j) (ed : E i j=true) : X.D i j=true := (mem_col.mp (active.mp ed).choose_spec).2.2.2
-  have only (i) (iv : i∈X.V) (j) (jv : j∈X.V) (ed : X.D i j=true) :
+  have only (i) (iv : i ∈ X.V) (j) (jv : j ∈ X.V) (ed : X.D i j=true) :
       E i j=true ∨ (i=f.val.1.val ∧ j=f.val.2.val) := by
     by_cases keep : E i j=true
     · exact Or.inl keep
@@ -45,18 +45,18 @@ theorem paths {q n} (X : Model q n) (hq : 2≤q) (F : Family)
 
 /-- With one specified native insertion, whether it is the only one is
 determined entirely by the old graph and this pair of endpoints. -/
-theorem singleton_iff {q n} (X : Model q n) (hq : 2≤q) (F : Family)
+theorem singleton_iff {q n} (X : Model q n) (hq : 2 ≤ q) (F : Family)
     (f : SharedArcFlatCut.Missing X F) :
     (∀g : SharedArcFlatCut.Missing X F,g=f) ↔
-      ∀x y : X.V, (x,y)≠f.val → graph X.D F x y=false →
-        x.val∉ball (graph X.D F) X.V y (q-1) →
-        ∃l r, l+r+2≤q ∧ Walk (graph X.D F) X.V y f.val.1 l ∧ Walk (graph X.D F) X.V f.val.2 x r := by
+      ∀x y : X.V, (x,y) ≠ f.val → graph X.D F x y=false →
+        x.val ∉ ball (graph X.D F) X.V y (q-1) →
+        ∃l r, l+r+2 ≤ q ∧ Walk (graph X.D F) X.V y f.val.1 l ∧ Walk (graph X.D F) X.V f.val.2 x r := by
   refine ⟨paths X hq F f,?_⟩
   intro all g
   by_contra ne
   have sub (i j) (ed : graph X.D F i j=true) : X.D i j=true :=
     (mem_col.mp (active.mp ed).choose_spec).2.2.2
-  have legal : g.val.1.val∉ball (graph X.D F) X.V g.val.2 (q-1) := by
+  have legal : g.val.1.val ∉ ball (graph X.D F) X.V g.val.2 (q-1) := by
     intro mem
     obtain ⟨_,m,bound,path⟩ := mem_ball.mp mem
     exact X.free _ (m+1) (by omega) (by omega) (.step g.val.2.property g.property.1 (walk_sub sub path))
@@ -66,10 +66,10 @@ theorem singleton_iff {q n} (X : Model q n) (hq : 2≤q) (F : Family)
     (walk_sub sub pre).append (.step f.val.2.property f.property.1 (walk_sub sub post))
   exact X.free _ (l+(r+1)+1) (by omega) (by omega) (.step g.val.2.property g.property.1 back)
 
-theorem triangle {q n} (X : Model q n) (three : q=3) (F : Family)
-    (f : SharedArcFlatCut.Missing X F) (single : ∀g : SharedArcFlatCut.Missing X F,g=f)
-    (x y : X.V) (different : (x,y)≠f.val) (off : graph X.D F x y=false)
-    (legal : x.val∉ball (graph X.D F) X.V y (q-1)) :
+theorem triangle {q n} (X : Model q n) (three : q = 3) (F : Family)
+    (f : SharedArcFlatCut.Missing X F) (single : ∀ g : SharedArcFlatCut.Missing X F,g=f)
+    (x y : X.V) (different : (x,y) ≠ f.val) (off : graph X.D F x y=false)
+    (legal : x.val ∉ ball (graph X.D F) X.V y (q-1)) :
     x=f.val.2 ∨ y=f.val.1 := by
   obtain ⟨l,r,short,pre,post⟩ := paths X (by omega) F f single x y different off legal
   rcases (by omega : r=0 ∨ l=0) with hr | hl

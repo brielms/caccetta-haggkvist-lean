@@ -108,31 +108,31 @@ def Holds (n s q : ℕ) (D : CH.Digraph) : Gate → Prop
   | .outGrowth => (n : ℝ) < 1 + Fisher.Growth.coefficient (2*(q/2)+1) * s
   | .balancedGrowth => (∀ u ∈ Finset.range n, s ≤ (inN D (Finset.range n) u).card) ∧
       (n : ℝ) < 1 + (Fisher.Growth.coefficient q + 1) * s
-  | .regularCore => ∃U⊆Finset.range n,U.Nonempty ∧ ∃d : ℕ,(d=3 ∨ d=4 ∨ d=5) ∧
-      U.card≤3*d ∧ (∀i∈U,(outN D U i).card=d) ∧ (∀i∈U,(inN D U i).card=d)
+  | .regularCore => ∃U ⊆ Finset.range n,U.Nonempty ∧ ∃d : ℕ,(d=3 ∨ d=4 ∨ d=5) ∧
+      U.card ≤ 3*d ∧ (∀i ∈ U,(outN D U i).card=d) ∧ (∀i ∈ U,(inN D U i).card=d)
   | .bankLaw => q=3 ∧ ShenPuncture.BankLaw s
   | .reachTree => ShenReachTransition.Closes n q D
   | .circle => ShenCircle.Decomposed q D (Finset.range n)
   | .splitTree => Closure.WeightedSplitInduction.Tree q D (fun _ => 1) (Finset.range n)
-  | .oneUnmatched => q=3 ∧ ¬ ∃ u∈Finset.range n, ∃ v∈Finset.range n,
+  | .oneUnmatched => q=3 ∧ ¬ ∃ u ∈ Finset.range n, ∃ v ∈ Finset.range n,
       Closure.ColumnBlockerEscape.Unmatched D (Finset.range n) u ∧
       Closure.ColumnBlockerEscape.Unmatched D (Finset.range n) v ∧
-      outN D (Finset.range n) u≠outN D (Finset.range n) v
+      outN D (Finset.range n) u ≠ outN D (Finset.range n) v
   | .centerTable => ∃ P : ShenCenterTable.Table q (Finset.range n),
       (∀ i<q, (P.pool i).card ≤ s) ∧ (P.misses D).card ≤ 1
   | .buffer => ∃ (P : ShenCenterTable.Table q (Finset.range n)) (p : ℕ),
-      (∀ i<q, (P.pool i).card≤s) ∧ (P.misses D).card=2 ∧ p∈P.misses D ∧
-      (∀ i<q, P.center i≠p) ∧ ∀ a<q, P.center a∈P.misses D →
-        P.center a∈DotFullReturnCut.donors D (Finset.range n) q p (P.center (P.label p)) →
+      (∀ i<q, (P.pool i).card ≤ s) ∧ (P.misses D).card=2 ∧ p ∈ P.misses D ∧
+      (∀ i<q, P.center i ≠ p) ∧ ∀ a<q, P.center a ∈ P.misses D →
+        P.center a ∈ DotFullReturnCut.donors D (Finset.range n) q p (P.center (P.label p)) →
         s<(outN D (Finset.range n) (P.center a)).card ∨ (P.pool ((a+1)%q)).card<s
-  | .halfBall => ∀ u∈Finset.range n, let V := Finset.range n
+  | .halfBall => ∀ u ∈ Finset.range n, let V := Finset.range n
       let B := (ball D V u ((q-1)/2)).erase u
-      QFree D B B.card ∨ ((B.card≤2*q ∨ QFree D B ((B.card+1)/2)) ∧
-        ∀ x∈B,∀ y∈B,x≠y → (ShenSharedHead.commonOut D V x y).card+1<s)
-  | .triangle24 => q=3 ∧ n≤24
-  | .nonedgeRatio => q=3 ∧ 3*(n-1)*(n-1)≤6*(n-1)*s+7*s*s
-  | .pressure => q=3 ∧ ∃ m≤s,(2*m-s)*(s-1)<2*m*(3*s+1-n) ∧
-      ∀ u∈Finset.range n,∀ v∈outN D (Finset.range n) u,(ShenSharedHead.commonOut D (Finset.range n) u v).card≤m
+      QFree D B B.card ∨ ((B.card ≤ 2*q ∨ QFree D B ((B.card+1)/2)) ∧
+        ∀ x ∈ B,∀ y ∈ B,x ≠ y → (ShenSharedHead.commonOut D V x y).card+1<s)
+  | .triangle24 => q=3 ∧ n ≤ 24
+  | .nonedgeRatio => q=3 ∧ 3*(n-1)*(n-1) ≤ 6*(n-1)*s+7*s*s
+  | .pressure => q=3 ∧ ∃ m ≤ s,(2*m-s)*(s-1)<2*m*(3*s+1-n) ∧
+      ∀ u ∈ Finset.range n,∀ v ∈ outN D (Finset.range n) u,(ShenSharedHead.commonOut D (Finset.range n) u v).card ≤ m
   | .pairTest => q=3 ∧ ∃ (F : CH.Digraph) (k : ℕ),(∀ x y,F x y=true → D x y=true) ∧
       OutEq s F (Finset.range n) ∧ ShenSharedHead.CheapPairOnEachActiveArc F (Finset.range n) k ∧
       (k-2)*(k-3)<2*s*(3*s+1-n)
@@ -144,25 +144,25 @@ def Holds (n s q : ℕ) (D : CH.Digraph) : Gate → Prop
       2*ShenSharedHead.sharedMissing F V<n*s*(g*g+3*g) ∨
         ∃ k,2*ShenSharedHead.sharedMissing F V+k*k*ShenSharedHead.activeCount F V<
           (2*k+3)*ShenSharedHead.edges F V (ShenSharedHead.residual F V))
-  | .bankCap => q=3 ∧ ∃ b≤6,(b-4)*(b-4)+b+1<s ∧
-      ∀ x∈Finset.range n,∀ y∈outN D (Finset.range n) x,(ShenSharedHead.commonOut D (Finset.range n) x y).card≤b
-  | .localBank => q=3 ∧ ∀ u∈Finset.range n,∀ v∈outN D (Finset.range n) u,
+  | .bankCap => q=3 ∧ ∃ b ≤ 6,(b-4)*(b-4)+b+1<s ∧
+      ∀ x ∈ Finset.range n,∀ y ∈ outN D (Finset.range n) x,(ShenSharedHead.commonOut D (Finset.range n) x y).card ≤ b
+  | .localBank => q=3 ∧ ∀ u ∈ Finset.range n,∀ v ∈ outN D (Finset.range n) u,
       let T := ShenSharedHead.commonOut D (Finset.range n) u v
       QFree D T T.card
-  | .lowDegree => s≤5
-  | .degreeSix => s=6 ∧ 6≤q
+  | .lowDegree => s ≤ 5
+  | .degreeSix => s=6 ∧ 6 ≤ q
   | .thirdStrip => q=2*s-5
-  | .fourthLow => q=2*s-6 ∧ n+2≤q*s
-  | .fourthFull => q=2*s-6 ∧ 12≤s
-  | .fourthBelow => q=2*s-6 ∧ 8≤s ∧ n<q*s
-  | .fifthFull => 59≤s ∧ q=2*s-7
-  | .sixthFull => 8192≤s ∧ q=2*s-8
-  | .fifthLow => 7≤s ∧ q=2*s-7 ∧ n+4≤q*s
-  | .fifthHigher => 21≤s ∧ q=2*s-7 ∧ n+3≤q*s
-  | .fifthTensor => 32≤s ∧ q=2*s-7 ∧ n+2≤q*s
-  | .cumulative => ∃g, q+g=2*s ∧ 2≤g ∧ 35840*(g+1)^2≤s
-  | .variableWindow => ∃g, q+g=2*s ∧ 1≤g ∧ 3*g≤s ∧ n+3*g*g≤q*s
-  | .paidWindow => ∃g, q+g=2*s ∧ 2≤g ∧ 64*(g*g)≤s ∧ n+((g+3)/4)*g≤q*s
+  | .fourthLow => q=2*s-6 ∧ n+2 ≤ q*s
+  | .fourthFull => q=2*s-6 ∧ 12 ≤ s
+  | .fourthBelow => q=2*s-6 ∧ 8 ≤ s ∧ n<q*s
+  | .fifthFull => 59 ≤ s ∧ q=2*s-7
+  | .sixthFull => 8192 ≤ s ∧ q=2*s-8
+  | .fifthLow => 7 ≤ s ∧ q=2*s-7 ∧ n+4 ≤ q*s
+  | .fifthHigher => 21 ≤ s ∧ q=2*s-7 ∧ n+3 ≤ q*s
+  | .fifthTensor => 32 ≤ s ∧ q=2*s-7 ∧ n+2 ≤ q*s
+  | .cumulative => ∃g, q+g=2*s ∧ 2 ≤ g ∧ 35840*(g+1)^2 ≤ s
+  | .variableWindow => ∃g, q+g=2*s ∧ 1 ≤ g ∧ 3*g ≤ s ∧ n+3*g*g ≤ q*s
+  | .paidWindow => ∃g, q+g=2*s ∧ 2 ≤ g ∧ 64*(g*g) ≤ s ∧ n+((g+3)/4)*g ≤ q*s
 
 theorem cutoff_two (s : ℕ) : Compose.Boundary.BoundaryRegular 2 s := by
   apply br_of_ball (by decide)
@@ -175,30 +175,30 @@ theorem cutoff_two (s : ℕ) : Compose.Boundary.BoundaryRegular 2 s := by
   have hn : u ∉ outN D V u := fun hh => loopfree hf (by decide) hu (mem_outN.mp hh).2
   rw [he,Finset.card_insert_of_notMem hn,ho u hu]
 
-theorem excludes_base {n s q D} (hn : 0<n) (hs : 0<s) (hq2 : 2≤q) (hcover : n≤q*s)
+theorem excludes_base {n s q D} (hn : 0 < n) (hs : 0 < s) (hq2 : 2 ≤ q) (hcover : n ≤ q * s)
     (hloop : CH.Loopless D n) (hdegree : CH.MinOutdegreeAtLeast D n s)
     (missing : ¬CH.HasDirectedCycleAtMost D n q) (g : Gate) (enabled : g ∈ baseGates) : ¬Holds n s q D g := by
   have hq : 0<q := by omega
-  have hq3 : 3≤q := by
+  have hq3 : 3 ≤ q := by
     by_contra! low
     obtain rfl : q=2 := by omega
     exact missing (Compose.Boundary.ch_of_boundaryRegular hs (cutoff_two s) hn hcover hloop hdegree)
-  have hminDegree (x) (hx : x∈Finset.range n) := Compose.FloorSix.out_card hdegree (Finset.mem_range.mp hx)
-  have lowImpossible : ¬ (s≤5) := by
+  have hminDegree (x) (hx : x ∈ Finset.range n) := Compose.FloorSix.out_card hdegree (Finset.mem_range.mp hx)
+  have lowImpossible : ¬ (s ≤ 5) := by
     intro hsmall
     apply missing
     rcases (by omega : s=1 ∨ s=2 ∨ s=3 ∨ s=4 ∨ s=5) with rfl|rfl|rfl|rfl|rfl
     · exact Compose.Boundary.ch_of_boundaryRegular (by decide) (BR45.br_q_one q hq) hn hcover hloop hdegree
     · exact Compose.Boundary.ch_of_boundaryRegular (by decide) (BRq2.br_q_two q hq) hn hcover hloop hdegree
     · exact Compose.Boundary.ch_of_boundaryRegular (by decide) (BRq3.br_q_three q hq) hn hcover hloop hdegree
-    · by_cases hq4 : 4≤q
+    · by_cases hq4 : 4 ≤ q
       · exact Compose.Boundary.ch_of_boundaryRegular (by decide) (BRq4.br_q_four q hq4) hn hcover hloop hdegree
       · have he : q=3 := by omega
         rw [he] at hcover ⊢
         exact Compose.Boundary.ch_of_boundaryRegular (by decide) BR34.br_four hn hcover hloop hdegree
     · exact Compose.Boundary.ch_of_boundaryRegular (by decide) (BRq5.br_q_five q hq) hn hcover hloop hdegree
-  have hdegreeSix : 6≤s := by omega
-  have hsixLow : s=6 → q≤5 := by
+  have hdegreeSix : 6 ≤ s := by omega
+  have hsixLow : s=6 → q ≤ 5 := by
     rintro rfl
     by_contra! high
     exact missing (BRq6.ch_six_high_cutoff high hn hcover hloop hdegree)
@@ -271,14 +271,14 @@ theorem excludes_base {n s q D} (hn : 0<n) (hs : 0<s) (hq2 : 2≤q) (hcover : n�
     intro htri
     apply missing
     rw [htri.1] at hcover ⊢
-    have order : s*n≤(n-1)*s+s := by
+    have order : s*n ≤ (n-1)*s+s := by
       rw [← Nat.succ_mul,show (n-1).succ=n by omega,Nat.mul_comm s n]
     let a := n-1
     let h := 3*s-a
     have coeff : a+h=3*s := by dsimp only [h,a]; omega
     have poly := congrArg (fun z : ℕ => z*z+2*a*z) coeff
-    have given : 3*a*a≤6*a*s+7*s*s := htri.2
-    have quadratic : 2*s*s≤4*a*h+h*h := by nlinarith only [given,poly]
+    have given : 3*a*a ≤ 6*a*s+7*s*s := htri.2
+    have quadratic : 2*s*s ≤ 4*a*h+h*h := by nlinarith only [given,poly]
     exact ShenSharedHead.cycle_of_nonedge_ratio hs coeff quadratic hn hs order hloop hdegree
   | pressure =>
     simp only [Holds]
@@ -348,15 +348,15 @@ theorem excludes_base {n s q D} (hn : 0<n) (hs : 0<s) (hq2 : 2≤q) (hcover : n�
     have hf : QFree D (Finset.range n) (2*a+7) := by
       rw [← hq']
       exact qfree_of_noShort hloop hnoCycle
-    have hmin : ∀ v ∈ Finset.range n, a+6≤(outN D (Finset.range n) v).card := by
+    have hmin : ∀ v ∈ Finset.range n, a+6 ≤ (outN D (Finset.range n) v).card := by
       intro v hv
       rw [← ha]
       exact Compose.FloorSix.out_card hdegree (Finset.mem_range.mp hv)
     have hnear := ShenThirdStrip.order_to_top hf hmin ⟨0,Finset.mem_range.mpr hn⟩
     rw [Finset.card_range] at hnear
-    have hnearBoundary : q*s≤n := by rw [hq',ha]; exact hnear
+    have hnearBoundary : q*s ≤ n := by rw [hq',ha]; exact hnear
     have htopOrder : n=q*s := by omega
-    have hdegreeSeven : 7≤s := by omega
+    have hdegreeSeven : 7 ≤ s := by omega
     have htop : (Finset.range n).card=(2*a+7)*(a+6) := by
       rw [Finset.card_range,htopOrder,hq',ha]
     exact DotTwoPassShellTransport.third_strip_upper_false (by omega) hf hmin

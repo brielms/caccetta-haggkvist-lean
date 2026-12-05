@@ -87,7 +87,7 @@ private theorem exact_of_approx {A : I → I → Prop}
 omit [Fintype I] in
 private theorem pair_column {A : I → I → Prop} (ori : ∀ i j, A i j → ¬ A j i)
     (fork : ∀ i u v, A i u → A i v → u ≠ v → A u v ∨ A v u)
-    (matching : ∀ i j k, Missing A i j → Missing A i k → j=k) {i j : I}
+    (matching : ∀ i j k, Missing A i j → Missing A i k → j = k) {i j : I}
     (m : Missing A i j) (x : I) : skew A x i + skew A x j ≤ 0 := by
   have loop (z : I) : ¬ A z z := fun h => ori _ _ h h
   by_cases xi : x=i
@@ -111,7 +111,7 @@ unmatched vertex prevents the normalized residual from disappearing. -/
 theorem clique_fisher_noOutFork_matching {A : I → I → Prop}
     (ori : ∀ i j, A i j → ¬ A j i)
     (fork : ∀ i u v, A i u → A i v → u ≠ v → A u v ∨ A v u)
-    (matching : ∀ i j k, Missing A i j → Missing A i k → j=k)
+    (matching : ∀ i j k, Missing A i j → Missing A i k → j = k)
     (a : I) (anchor : ∀ j, ¬ Missing A a j) :
     ∃ p ∈ simplex, Losing A p ∧ ∀ i j, Missing A i j → p i * p j = 0 := by
   classical
@@ -194,7 +194,7 @@ triangles and isolated vertices of the missing-edge graph are allowed. -/
 theorem commonFisher_noOutFork_matching [Nonempty I] {A : I → I → Prop}
     (ori : ∀ i j, A i j → ¬ A j i)
     (fork : ∀ i u v, A i u → A i v → u ≠ v → A u v ∨ A v u)
-    (matching : ∀ i j k, Missing A i j → Missing A i k → j=k) : CommonFisher A := by
+    (matching : ∀ i j k, Missing A i j → Missing A i k → j = k) : CommonFisher A := by
   by_cases m : ∀ i, ∃ j, Missing A i j
   · apply commonFisher_noOutFork_perfect_matching ori fork
     intro i
@@ -214,7 +214,7 @@ theorem commonFisher_noOutFork_matching [Nonempty I] {A : I → I → Prop}
 theorem law_noOutFork_matching [Nonempty I] {A : I → I → Prop}
     (ori : ∀ i j, A i j → ¬ A j i)
     (fork : ∀ i u v, A i u → A i v → u ≠ v → A u v ∨ A v u)
-    (matching : ∀ i j k, Missing A i j → Missing A i k → j=k) {c : ℝ} (hc : 0 ≤ c) : Law A c :=
+    (matching : ∀ i j k, Missing A i j → Missing A i k → j = k) {c : ℝ} (hc : 0 ≤ c) : Law A c :=
   law_of_commonFisher (commonFisher_noOutFork_matching ori fork matching) hc
 
 end

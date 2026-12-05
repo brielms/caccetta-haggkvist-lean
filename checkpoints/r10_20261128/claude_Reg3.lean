@@ -16,7 +16,7 @@ open DotTwoPassShellTransport (layer shell layer_subset)
 /-- **Law S, one unit-wide layer**, profile form. -/
 theorem lawS_one_no_dip {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r k u : ℕ}
     (H : ClaudeLawS.WideH D V L q r k u) (q2 : r + 2 ≤ q) (ne : (L k).Nonempty)
-    (dip : (L (k+1)).card + 1 ≤ r) : False := by
+    (dip : (L (k + 1)).card + 1 ≤ r) : False := by
   obtain ⟨_, _, _, h⟩ := ClaudeLawS.lawS_one H q2 ne
   omega
 

@@ -71,9 +71,9 @@ def Checks (a : ℕ) : Prop :=
 instance (a : ℕ) : Decidable (Checks a) := by unfold Checks; infer_instance
 
 theorem strip_regime (ha : 1 ≤ a) (checks : Checks a)
-    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2*a+7))
-    (degree : ∀ v ∈ V, a+7 ≤ (outN D V v).card) (ne : V.Nonempty)
-    (small : V.card + 2 ≤ (2*a+7)*(a+7)) : False := by
+    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2 * a + 7))
+    (degree : ∀ v ∈ V, a + 7 ≤ (outN D V v).card) (ne : V.Nonempty)
+    (small : V.card + 2 ≤ (2 * a + 7) * (a + 7)) : False := by
   obtain ⟨s1,s2,s3,s4,s5,s6,col⟩ := checks
   have e1 : (a+7)*(a+2) = (a+7)*(a+1) + (a+7) := by ring
   have e2 : (a+7)*(a+3) = (a+7)*(a+2) + (a+7) := by ring
@@ -122,7 +122,7 @@ def orderFloor (q r : ℕ) : ℕ :=
   if 8 ≤ r ∧ q+7 = 2*r ∧ Checks (r-7) then q*r-1 else 0
 
 theorem order_floor {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
-    (free : QFree D V q) (degree : ∀v∈V, r ≤ (outN D V v).card) (live : V.Nonempty) :
+    (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (live : V.Nonempty) :
     orderFloor q r ≤ V.card := by
   unfold orderFloor
   split
@@ -150,18 +150,18 @@ private theorem comparison_window : ∀ a ∈ Icc 2 24, Checks a := by decide +k
 /-- On the fifth strip the two orders just below the diagonal are now
 separated uniformly: every nonempty free graph has at least qr−1 vertices. -/
 theorem fifth_order {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
-    (free : QFree D V q) (degree : ∀v∈V,r≤(outN D V v).card) (live : V.Nonempty)
-    (rank : 9≤r) (strip : q+7=2*r) : q*r≤V.card+1 := by
+    (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (live : V.Nonempty)
+    (rank : 9 ≤ r) (strip : q + 7 = 2*r) : q*r ≤ V.card+1 := by
   let a := r-7
   have er : a+7=r := by dsimp [a]; omega
   have eq : 2*a+7=q := by omega
   have hf : QFree D V (2*a+7) := eq ▸ free
-  have hd : ∀v∈V,a+7≤(outN D V v).card := er ▸ degree
-  by_cases large : 25≤a
+  have hd : ∀v ∈ V,a+7 ≤ (outN D V v).card := er ▸ degree
+  by_cases large : 25 ≤ a
   · simpa only [eq,er] using ShenFifthStrip.order_to_one large hf hd live
   · have tests := comparison_window a (mem_Icc.mpr ⟨by omega,by omega⟩)
     by_contra! small
-    exact strip_regime (by omega : 1≤a) tests hf hd live (by rw [eq,er]; omega)
+    exact strip_regime (by omega : 1 ≤ a) tests hf hd live (by rw [eq,er]; omega)
 
 #print axioms fifth_order
 end LeanCH.BR.FifthStripLedger

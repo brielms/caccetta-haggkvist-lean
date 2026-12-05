@@ -40,7 +40,7 @@ theorem free_second {D : CH.Digraph} {W P J : Finset ℕ} {d : ℕ}
 
 private theorem sponsor_heads {D : CH.Digraph} {W J : Finset ℕ} {q : ℕ}
     (safe : QFree D W 3) (qw : q ∈ W) (jw : J ⊆ W)
-    (point : ∀ t ∈ J, t=q ∨ D t q = true) : outN D W q ⊆ invisible D W J := by
+    (point : ∀ t ∈ J, t = q ∨ D t q = true) : outN D W q ⊆ invisible D W J := by
   intro h hit
   obtain ⟨hw,qh⟩ := mem_outN.mp hit
   have hj : h ∉ J := by
@@ -61,7 +61,7 @@ for the bank {y,r}, where r is one of the two underfull rows. -/
 theorem two_short_heads {D : CH.Digraph} {W : Finset ℕ} {y r t d : ℕ}
     (safe : QFree D W 3) (yw : y ∈ W) (rw' : r ∈ W) (tw : t ∈ W)
     (yr : D y r = true) (yt : D y t = true) (rt : r ≠ t) (no : D t r ≠ true)
-    (dr : (outN D W r).card+1=d) (dt : (outN D W t).card+1=d) :
+    (dr : (outN D W r).card + 1 = d) (dt : (outN D W t).card + 1 = d) :
     d ≤ (invisible D W {y,r}).card := by
   let J : Finset ℕ := {y,r}
   let H := invisible D W J
@@ -105,11 +105,11 @@ private theorem pay_base {D : CH.Digraph} {W R : Finset ℕ} {d : ℕ}
 heads short after removing R still forces an actual two-copy repair. -/
 theorem repair_gap {D : CH.Digraph} {W R : Finset ℕ} {d y : ℕ}
     (safe : QFree D W 3) (sub : R ⊆ W)
-    (low : ∀ r ∈ R, (outN D W r).card+1=d)
+    (low : ∀ r ∈ R, (outN D W r).card + 1 = d)
     (base : ∀ x ∈ W, d ≤ (outN D W x).card + share R ∅ x)
-    (near : d ≤ (commonBank D W R ∅ d).card+1)
+    (near : d ≤ (commonBank D W R ∅ d).card + 1)
     (yw : y ∈ W) (notR : y ∉ R) (notB : y ∉ commonBank D W R ∅ d)
-    (gap : d ≤ (outN D (W \ R) y).card+2) :
+    (gap : d ≤ (outN D (W \ R) y).card + 2) :
     ∃ J ⊆ W, Feasible D W (R \ J) J d := by
   let E := W \ R
   let B := commonBank D W R ∅ d
@@ -172,9 +172,9 @@ theorem repair_gap {D : CH.Digraph} {W R : Finset ℕ} {d y : ℕ}
 bank at most one short of target, surviving rows outside the double-loss set
 have either at least d heads outside that set or at most d-3. -/
 theorem native_gap {D : CH.Digraph} {U S : Finset ℕ} {d : ℕ}
-    (law : OrderLaw 3 d (3*d+1)) (size : U.card=3*d+2)
-    (sub : S ⊆ U) (four : S.card=4) (safe : QFree D (U \ S) 3)
-    (exactRows : ∀ x ∈ U \ S, (outN D U x).card = d+1)
+    (law : OrderLaw 3 d (3 * d + 1)) (size : U.card = 3 * d+2)
+    (sub : S ⊆ U) (four : S.card = 4) (safe : QFree D (U \ S) 3)
+    (exactRows : ∀ x ∈ U \ S, (outN D U x).card = d + 1)
     (two : ∀ x ∈ U \ S, (outN D S x).card ≤ 2) :
     let W := U \ S
     let R := doubleRows D U S

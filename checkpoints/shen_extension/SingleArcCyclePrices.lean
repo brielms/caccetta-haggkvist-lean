@@ -15,8 +15,8 @@ noncomputable def prices {I : Type*} [Fintype I] [DecidableEq I] (R : Matrix I I
   h i + (anchor-h v)
 
 private theorem inside {I : Type*} [Fintype I] [DecidableEq I] (R : Matrix I I ℝ)
-    (unit : IsUnit R.det) (rowSum : ∀i,∑j,R i j=(Fintype.card I:ℝ))
-    (colSum : ∀j,∑i,R i j=(Fintype.card I:ℝ))
+    (unit : IsUnit R.det) (rowSum : ∀ i, ∑ j, R i j = (Fintype.card I : ℝ))
+    (colSum : ∀ j, ∑ i, R i j = (Fintype.card I : ℝ))
     (a v : I) (anchor : ℝ) (i : I) :
     (∑j,(R i j-1)*prices R a v anchor j)=spike v i-spike a i := by
   let h := R⁻¹ *ᵥ (spike v-spike a)
@@ -47,7 +47,7 @@ noncomputable def exterior (q : ℕ) (E : CH.Digraph) {C : Finset ℕ} (a v : C)
   (∑j : C, ((if i=j.val then 1 else 0)+(if E i j=true then (q:ℝ) else 0)-1)*h j)
     -(if i=v.val then 1 else 0)+(if i=a.val then 1 else 0)
 
-theorem exterior_on {q : ℕ} (hq : 2≤q) {E : CH.Digraph} {V C : Finset ℕ}
+theorem exterior_on {q : ℕ} (hq : 2 ≤ q) {E : CH.Digraph} {V C : Finset ℕ}
     (cy : Cycle E V q C) (a v : C) (anchor : ℝ) (i : C) :
     exterior q E a v anchor i=0 := by
   have outs (j : C) : WeightedSD.row q E C (fun _=>1) j=(C.card:ℚ) := by
@@ -69,17 +69,17 @@ theorem exterior_on {q : ℕ} (hq : 2≤q) {E : CH.Digraph} {V C : Finset ℕ}
   linarith only [h]
 
 section Native
-variable {q n : ℕ} (X : Model q n) (hq : 2≤q) (F : Family) {w p : ℕ→ℚ}
-  (wp : ∀i∈X.V,0<w i ∧ 0<p i) (wm : mass X.V w=1)
-  (wr : ∀i∈X.V,WeightedSD.row q (graph X.D F) X.V w i=1)
-  (pc : ∀i∈X.V,WeightedSD.col q (graph X.D F) X.V p i=1)
+variable {q n : ℕ} (X : Model q n) (hq : 2 ≤ q) (F : Family) {w p : ℕ → ℚ}
+  (wp : ∀ i ∈ X.V, 0 < w i ∧ 0 < p i) (wm : mass X.V w = 1)
+  (wr : ∀ i ∈ X.V, WeightedSD.row q (graph X.D F) X.V w i = 1)
+  (pc : ∀ i ∈ X.V, WeightedSD.col q (graph X.D F) X.V p i = 1)
 
 include hq wp wm wr pc in
 /-- Every old cycle probe missing the inserted head gives the *same*
 off-cycle tensor sum. The right side involves only old outgoing incidences,
 the induced cycle matrix and the ratio of two old weights. -/
 theorem account (f : SharedArcFlatCut.Missing X F) (v : X.V) {C : Finset ℕ}
-    (sub : C⊆X.V) (ac : f.val.1.val∈C) (vc : v.val∈C) (bc : f.val.2.val∉C) :
+    (sub : C ⊆ X.V) (ac : f.val.1.val ∈ C) (vc : v.val ∈ C) (bc : f.val.2.val ∉ C) :
     let E := graph X.D F
     let a := f.val.1
     let b := f.val.2
@@ -108,10 +108,10 @@ theorem account (f : SharedArcFlatCut.Missing X F) (v : X.V) {C : Finset ℕ}
     have col := congrFun (congrFun left v) (lift j)
     change (∑i : X.V,(T v i/d)*(J i (lift j)-1))=(1:Matrix X.V X.V ℝ) v (lift j) at col
     have old (i : X.V) : J i (lift j)-1=entry i j := by
-      have jb : j.val≠b.val := fun eq=>bc (eq ▸ j.property)
+      have jb : j.val ≠ b.val := fun eq=>bc (eq ▸ j.property)
       have keep : insertArc E a b i (lift j)=E i j := by
         change (if i.val=a.val ∧ j.val=b.val then true else E i j)=E i j
-        rw [if_neg (fun hh=>jb hh.2)]
+        rw [ite_eq_right (fun hh=>jb hh.2)]
       change realMatrix q (insertArc E a b) X.V i (lift j)-1=_
       rw [realMatrix_entry,keep]
       simp only [entry,Subtype.ext_iff,lift]
@@ -139,11 +139,11 @@ every exterior label closes the actual diagonal. Coefficients may be signed.
 Each column of the finite feasibility test is computed on an old cycle.
 No tensor entry occurs in the cover hypothesis. -/
 theorem cover_progress (small : SmallerSmallRow q X.V.card) (B : Finset ℕ)
-    (J : Matrix X.V X.V ℝ) (prices₀ : ℕ→ℚ) (c : ℚ) (f : SharedArcFlatCut.Missing X F) (v : X.V)
-    {K : Type*} [Fintype K] (C : K→Finset ℕ) (cy : ∀k,Cycle (graph X.D F) X.V q (C k))
-    (ac : ∀k,f.val.1.val∈C k) (vc : ∀k,v.val∈C k) (bc : ∀k,f.val.2.val∉C k)
-    (weights : K→ℝ) (unit : ∑k,weights k=1)
-    (cover : ∀i : X.V,i≠v → 0≤∑k,weights k*exterior q (graph X.D F) ⟨f.val.1,ac k⟩
+    (J : Matrix X.V X.V ℝ) (prices₀ : ℕ → ℚ) (c : ℚ) (f : SharedArcFlatCut.Missing X F) (v : X.V)
+    {K : Type*} [Fintype K] (C : K → Finset ℕ) (cy : ∀ k, Cycle (graph X.D F) X.V q (C k))
+    (ac : ∀ k, f.val.1.val ∈ C k) (vc : ∀ k, v.val ∈ C k) (bc : ∀ k, f.val.2.val ∉ C k)
+    (weights : K → ℝ) (unit : ∑ k, weights k = 1)
+    (cover : ∀ i : X.V,i ≠ v → 0 ≤∑k,weights k*exterior q (graph X.D F) ⟨f.val.1,ac k⟩
       ⟨v,vc k⟩ (-(w v:ℝ)/((q:ℝ)*(w f.val.2:ℝ))) i) :
     SharedArcPivotGate.ProgressAt X F B J prices₀ c := by
   let E := graph X.D F
@@ -159,7 +159,7 @@ theorem cover_progress (small : SmallerSmallRow q X.V.card) (B : Finset ℕ)
     have regroup (k : K) : (∑i : X.V,T v i*(weights k*z k i))=weights k*(∑i : X.V,T v i*z k i) := by
       rw [mul_sum]; exact sum_congr rfl (fun i _=>mul_left_comm ..)
     simp_rw [regroup,eq,←sum_mul,unit,one_mul]
-  have nonneg : 0≤∑i : X.V,T v i*(∑k,weights k*z k i) := by
+  have nonneg : 0 ≤∑i : X.V,T v i*(∑k,weights k*z k i) := by
     apply sum_nonneg
     intro i _
     by_cases same : i=v

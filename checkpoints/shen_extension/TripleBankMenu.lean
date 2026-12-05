@@ -77,8 +77,8 @@ theorem single_menu {D : CH.Digraph} {V B P : Finset ℕ} {s c : ℕ}
 
 /-- Repair menus and the shortage alternative for the same selected triple. -/
 theorem repair_on_triple {D : CH.Digraph} {V P B : Finset ℕ} {s : ℕ}
-    (safe : QFree D V 3) (reg : OutEq s D V) (hs : 7 ≤ s) (room : V.card = 3*s)
-    (none : BypassRepair.NoHost 3 (s-1)) (pv : P ⊆ V) (bv : B ⊆ V) (bc : B.card = 3)
+    (safe : QFree D V 3) (reg : OutEq s D V) (hs : 7 ≤ s) (room : V.card = 3 * s)
+    (none : BypassRepair.NoHost 3 (s - 1)) (pv : P ⊆ V) (bv : B ⊆ V) (bc : B.card = 3)
     (common : ∀ b ∈ B, P ⊆ outN D V b)
     (miss : ∀ c ∈ V \ B, 2 ≤ (outN D B c).card → ∃ z ∈ P, D c z ≠ true) :
       let U := V \ B
@@ -134,8 +134,8 @@ theorem repair_on_triple {D : CH.Digraph} {V P B : Finset ℕ} {s : ℕ}
 /-- On the chosen triple all short rows can recover a degree unit, while a
 lone short row must lose three heads and have a one-element repair menu. -/
 theorem top_repair_frontier {D : CH.Digraph} {V : Finset ℕ} {s : ℕ}
-    (safe : QFree D V 3) (reg : OutEq s D V) (hs : 7 ≤ s) (room : V.card = 3*s)
-    (none : BypassRepair.NoHost 3 (s-1)) :
+    (safe : QFree D V 3) (reg : OutEq s D V) (hs : 7 ≤ s) (room : V.card = 3 * s)
+    (none : BypassRepair.NoHost 3 (s - 1)) :
     ∃ P ⊆ V, 2 ≤ P.card ∧ ∃ B ⊆ V, B.card = 3 ∧ (∀ b ∈ B, P ⊆ outN D V b) ∧
       let U := V \ B
       let S := U.filter (fun c => 2 ≤ (outN D B c).card)

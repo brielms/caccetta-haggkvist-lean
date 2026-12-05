@@ -10,7 +10,7 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ExtBoundaryFan
 theorem low_row_of_ball {D : CH.Digraph} {U H : Finset ℕ} {d q r c : ℕ}
     (hq : 1 ≤ q) (free : QFree D U q) (growth : Ball q d)
     (sub : H ⊆ U) (high : ∀ h ∈ H, r ≤ (outN D U h).card)
-    (cap : U.card ≤ d*(q-1)+1+c) (excess : U.card*c < H.card*r) :
+    (cap : U.card ≤ d * (q - 1) + 1 + c) (excess : U.card * c < H.card * r) :
     ∃ p ∈ U, (outN D U p).card < d := by
   classical
   by_contra! low
@@ -43,7 +43,7 @@ at most 3r+3 already forces a row with at most two internal heads. -/
 theorem low_two_of_three_shells {D : CH.Digraph} {U H : Finset ℕ} {q r : ℕ}
     (hr : 9 ≤ r) (rq : r ≤ q) (free : QFree D U q)
     (sub : H ⊆ U) (high : ∀ h ∈ H, r ≤ (outN D U h).card)
-    (hsize : 2*r ≤ H.card) (usize : U.card ≤ 3*r+3) :
+    (hsize : 2 * r ≤ H.card) (usize : U.card ≤ 3 * r + 3) :
     ∃ p ∈ U, (outN D U p).card ≤ 2 := by
   have hsq := Nat.mul_le_mul_right r hr
   have hprod := Nat.mul_le_mul_right r hsize
@@ -57,8 +57,8 @@ on all third shells of the indicated size, including r+2 and r+3. -/
 theorem third_shell_fan {D : CH.Digraph} {V : Finset ℕ} {u q r : ℕ}
     (hr : 9 ≤ r) (rq : r ≤ q) (free : QFree D V q) (hu : u ∈ V)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (lower : 2*r ≤ (bfs D V u 1).card + (bfs D V u 2).card)
-    (upper : (bfs D V u 1).card + (bfs D V u 2).card + (bfs D V u 3).card ≤ 3*r+3)
+    (lower : 2 * r ≤ (bfs D V u 1).card + (bfs D V u 2).card)
+    (upper : (bfs D V u 1).card + (bfs D V u 2).card + (bfs D V u 3).card ≤ 3 * r + 3)
     (dip : (bfs D V u 4).card + 2 ≤ r) :
     ∃ p ∈ bfs D V u 3, bfs D V u 4 ⊆ outN D V p ∧ (bfs D V u 4).card + 2 = r := by
   classical

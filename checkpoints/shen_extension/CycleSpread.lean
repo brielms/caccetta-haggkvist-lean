@@ -118,7 +118,7 @@ theorem col_bump {D : CH.Digraph} {q : ℕ} {V L : Finset ℕ} {v : ℕ} (vv : v
   have inw : realInW D V (bump v u L a) j =
       (if D v j = true then u else 0) + (inN D L j).card * a := by
     unfold realInW
-    rw [sum_congr rfl pts, sum_add_distrib, sum_ite_eq', if_pos vv, sum_ite_mem,
+    rw [sum_congr rfl pts, sum_add_distrib, sum_ite_eq', ite_eq_left vv, sum_ite_mem,
       inter_eq_right.mpr sub, sum_const, nsmul_eq_mul]
   rw [realCol, inw]
   simp only [bump]
@@ -127,7 +127,7 @@ theorem mass_bump {V L : Finset ℕ} {v : ℕ} (vv : v ∈ V) (ls : L ⊆ V) (u 
     realMass V (bump v u L a) = u + L.card * a := by
   classical
   unfold realMass bump
-  rw [sum_add_distrib, sum_ite_eq', if_pos vv, sum_ite_mem, inter_eq_right.mpr ls, sum_const,
+  rw [sum_add_distrib, sum_ite_eq', ite_eq_left vv, sum_ite_mem, inter_eq_right.mpr ls, sum_const,
     nsmul_eq_mul]
 
 /-! ### The spread over `L ∪ {v}` -/

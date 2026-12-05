@@ -9,8 +9,8 @@ private def PrivateFork.swap {D V} (f : PrivateFork D V) : PrivateFork D V :=
   ⟨f.j,f.x,f.h,f.g,f.p,f.jv,f.xv,f.jh,f.xh,f.jg,f.xg,f.gx,f.xp,f.jp,f.pj⟩
 
 private theorem private_bank {q s} {X : ShenMinimumOrder.Source q s}
-    (reg : OutEq s X.D X.V) (hq : 3 ≤ q) (hs : 4 ≤ s) (room : X.V.card ≤ q*s)
-    {b} (size : b = X.V.card-q*(s-1)) (lower : 3 ≤ b) (space : b+s+1 ≤ X.V.card)
+    (reg : OutEq s X.D X.V) (hq : 3 ≤ q) (hs : 4 ≤ s) (room : X.V.card ≤ q * s)
+    {b} (size : b = X.V.card - q * (s - 1)) (lower : 3 ≤ b) (space : b + s + 1 ≤ X.V.card)
     (f : PrivateFork X.D X.V) (clear : X.D f.p f.g ≠ true) :
     ∃ m, Marked X m ∧ JointShort X m ∧ MissedParent X.D (X.V \ m.bank) (s-1) m.parent := by
   classical
@@ -45,8 +45,8 @@ private theorem private_bank {q s} {X : ShenMinimumOrder.Source q s}
 /-- A bank of size at least three can be marked with a second short row
 which misses the marked parent. -/
 theorem exists_missed_mark {q s} (X : ShenMinimumOrder.Source q s) (reg : OutEq s X.D X.V)
-    (hq : 3 ≤ q) (hs : 4 ≤ s) (room : X.V.card ≤ q*s)
-    (places : 3 ≤ X.V.card-q*(s-1)) :
+    (hq : 3 ≤ q) (hs : 4 ≤ s) (room : X.V.card ≤ q * s)
+    (places : 3 ≤ X.V.card - q * (s - 1)) :
     ∃ m, Marked X m ∧ JointShort X m ∧ MissedParent X.D (X.V \ m.bank) (s-1) m.parent := by
   let b := X.V.card-q*(s-1)
   have exactOrder : X.V.card = q*(s-1)+b := by dsimp [b]; omega
@@ -61,7 +61,7 @@ theorem exists_missed_mark {q s} (X : ShenMinimumOrder.Source q s) (reg : OutEq 
 
 /-- With two erased labels every short row points to the marked parent. -/
 theorem shared_at_two {q s} {X : ShenMinimumOrder.Source q s} {m}
-    (reg : OutEq s X.D X.V) (cell : Marked X m) (two : m.bank.card=2) :
+    (reg : OutEq s X.D X.V) (cell : Marked X m) (two : m.bank.card = 2) :
     SharedParent X.D (X.V \ m.bank) (s-1) m.parent := by
   refine ⟨?_⟩
   intro u uv short
@@ -83,11 +83,11 @@ theorem shared_at_two {q s} {X : ShenMinimumOrder.Source q s} {m}
 parent alternative prescribed by the order. -/
 theorem exists_classified_joint_mark {q s} (X : ShenMinimumOrder.Source q s)
     (reg : OutEq s X.D X.V) (hq : 3 ≤ q) (hs : 4 ≤ s)
-    (room : X.V.card ≤ q*s) (none : NoHost q (s-1)) :
+    (room : X.V.card ≤ q * s) (none : NoHost q (s - 1)) :
     ∃ m, Marked X m ∧ JointShort X m ∧
       (SharedParent X.D (X.V \ m.bank) (s-1) m.parent ↔ X.V.card=q*(s-1)+2) ∧
-      (MissedParent X.D (X.V \ m.bank) (s-1) m.parent ↔ q*(s-1)+3≤X.V.card) := by
-  have lo := order_floor none (by omega : 2≤s) X.free X.nonempty X.degree
+      (MissedParent X.D (X.V \ m.bank) (s-1) m.parent ↔ q*(s-1)+3 ≤ X.V.card) := by
+  have lo := order_floor none (by omega : 2 ≤ s) X.free X.nonempty X.degree
   have clash {m : Cell} (shared : SharedParent X.D (X.V \ m.bank) (s-1) m.parent)
       (miss : MissedParent X.D (X.V \ m.bank) (s-1) m.parent) : False := by
     obtain ⟨u,uv,short,no⟩ := miss.witness

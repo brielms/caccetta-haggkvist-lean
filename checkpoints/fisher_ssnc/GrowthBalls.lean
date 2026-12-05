@@ -81,7 +81,7 @@ def power (A : V → V → Prop) (m : ℕ) (u v : V) : Prop :=
   v ∈ ball A m {u} ∧ v ≠ u
 
 theorem power_oriented {A : V → V → Prop} {m q : ℕ} (free : ShortFree A q)
-    (bound : 2*m ≤ q) : ∀ u v, power A m u v → ¬ power A m v u := by
+    (bound : 2 * m ≤ q) : ∀ u v, power A m u v → ¬ power A m v u := by
   intro u v uv vu
   cases m with
   | zero =>
@@ -115,7 +115,7 @@ theorem mass_weight (w : V → ℝ) (P : V → Prop) :
 /-- OAI pruning applied to the directed m-th power supplies a vertex whose
 outer m layers carry at least as much weight as its inner m layers. -/
 theorem power_seymour [Nonempty V] {A : V → V → Prop} {m q : ℕ}
-    (free : ShortFree A q) (bound : 2*m ≤ q) (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) :
+    (free : ShortFree A q) (bound : 2 * m ≤ q) (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) :
     ∃ v, mass w (ball A m {v}) - mass w {v} ≤
       mass w (ball A (2*m) {v}) - mass w (ball A m {v}) := by
   obtain ⟨v, hv⟩ := weighted_seymour_from_project (power_oriented free bound) w hw

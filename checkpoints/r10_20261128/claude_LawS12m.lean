@@ -25,7 +25,7 @@ theorem uniq (H : GP D V L q r k u) {i j x : ℕ} (xi : x ∈ L i) (xj : x ∈ L
 
 /-- A vertex with all heads in the next layer is not in the tail closure. -/
 theorem clean_notTl (H : GP D V L q r k u) {ℓ v : ℕ} (l1 : 1 ≤ ℓ) (lk : ℓ ≤ k) (vL : v ∈ L ℓ)
-    (c : outN D V v ⊆ L (ℓ+1)) : v ∉ Tl D V L ℓ := by
+    (c : outN D V v ⊆ L (ℓ + 1)) : v ∉ Tl D V L ℓ := by
   intro vT
   have hne : (outN D V v).Nonempty := card_pos.mp (by have := H.quota ℓ l1 lk v vL; have := H.r3; omega)
   rcases Tl_step vT with ⟨x, xT, a⟩ | ⟨-, vt⟩

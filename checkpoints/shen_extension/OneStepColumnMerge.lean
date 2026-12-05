@@ -7,22 +7,22 @@ open SingleArcPunctureSign PunctureWalkCertificate
 open scoped Matrix
 
 /-- Native separation and saturation put every interior launch within horizon one. -/
-theorem launch {q n} (X : Model q n) (hq : 2≤q) {a v : X.V} (va : v≠a) :
-    ∃s,0<s ∧ s+1≤q+1 ∧ Walk X.D X.V a v s := by
+theorem launch {q n} (X : Model q n) (hq : 2 ≤ q) {a v : X.V} (va : v ≠ a) :
+    ∃s,0<s ∧ s+1 ≤ q+1 ∧ Walk X.D X.V a v s := by
   obtain ⟨z,zv,zvEdge,za⟩ := X.separated v v.property a a.property (fun e => va (Subtype.ext e.symm))
   obtain ⟨_,d,len,path⟩ := mem_ball.mp (X.sat a a.property z zv (by simp [za]))
   exact ⟨d+1,by omega,by omega,path.snoc v.property zvEdge⟩
 
 /-- Only horizon one and coefficient zero are tested. -/
-def OneStep {V : Finset ℕ} (q : ℕ) (E : CH.Digraph) (a b : V) (p : ℕ→ℚ)
-    (k : rest a b) (h : rest a b→ℝ) : Prop :=
+def OneStep {V : Finset ℕ} (q : ℕ) (E : CH.Digraph) (a b : V) (p : ℕ → ℚ)
+    (k : rest a b) (h : rest a b → ℝ) : Prop :=
   ∀i : rest a b,(∑j : rest a b,residual q E a b i.val 1 0 j*h j)=
     -walkSum q E V 1 i.val k.val-price q E a b i.val 1 0 p*(p k.val:ℝ)
 
 private theorem start {q : ℕ} {V : Finset ℕ} {E : CH.Digraph} (v b j : V) :
     probe q E 1 0 v b j= -(1:Matrix V V ℝ) v j := by simp [probe,walkSum]
 
-private theorem unit_price {q : ℕ} {V : Finset ℕ} {E : CH.Digraph} (a b v : V) (p : ℕ→ℚ) :
+private theorem unit_price {q : ℕ} {V : Finset ℕ} {E : CH.Digraph} (a b v : V) (p : ℕ → ℚ) :
     price q E a b v 1 0 p= -excess (realMatrix q E V) v b / ((q:ℝ)*(p a:ℝ)) := by
   rw [price,show boundary q E 1 0 v b b= -realMatrix q E V v b by
     simp only [boundary,zero_mul,zero_sub,pow_one,step,Matrix.sub_apply,sub_sub_cancel]]
@@ -31,9 +31,9 @@ private theorem unit_price {q : ℕ} {V : Finset ℕ} {E : CH.Digraph} (a b v : 
 
 /-- The rank-one correction to the negative identity cannot annihilate a
 nonzero vector when its scalar contraction differs from minus one. -/
-private theorem separate {I : Type*} [Fintype I] [DecidableEq I] (P β g : I→ℝ)
-    (det : (∑i,P i*β i)≠ -1)
-    (zero : ∀i : I,(∑j : I,(-(1:Matrix I I ℝ) i j-β i*P j)*g j)=0) : g=0 := by
+private theorem separate {I : Type*} [Fintype I] [DecidableEq I] (P β g : I → ℝ)
+    (det : (∑ i, P i * β i) ≠ -1)
+    (zero : ∀ i : I,(∑j : I,(-(1:Matrix I I ℝ) i j-β i*P j)*g j)=0) : g=0 := by
   let c := ∑j,P j*g j
   have eq (i : I) : g i= -β i*c := by
     have e := zero i
@@ -52,13 +52,13 @@ private theorem separate {I : Type*} [Fintype I] [DecidableEq I] (P β g : I→�
   funext i; simp [eq i,cz]
 
 section Native
-variable {q n : ℕ} (X : Model q n) (hq : 2≤q) (F : Family)
-  {w p : ℕ→ℚ} (pos : ∀i∈X.V,0<w i ∧ 0<p i) (wm : mass X.V w=1)
-  (wr : ∀i∈X.V,WeightedSD.row q (graph X.D F) X.V w i=1)
-  (pc : ∀i∈X.V,WeightedSD.col q (graph X.D F) X.V p i=1)
+variable {q n : ℕ} (X : Model q n) (hq : 2 ≤ q) (F : Family)
+  {w p : ℕ → ℚ} (pos : ∀ i ∈ X.V, 0 < w i ∧ 0 < p i) (wm : mass X.V w = 1)
+  (wr : ∀ i ∈ X.V, WeightedSD.row q (graph X.D F) X.V w i = 1)
+  (pc : ∀ i ∈ X.V, WeightedSD.col q (graph X.D F) X.V p i = 1)
 
 include hq in
-theorem one_of_fits (f : SharedArcFlatCut.Missing X F) (k : rest f.val.1 f.val.2) (h : rest f.val.1 f.val.2→ℝ)
+theorem one_of_fits (f : SharedArcFlatCut.Missing X F) (k : rest f.val.1 f.val.2) (h : rest f.val.1 f.val.2 → ℝ)
     (fit : Fits q X.D (graph X.D F) f.val.1 f.val.2 p k h) :
     OneStep q (graph X.D F) f.val.1 f.val.2 p k h :=
   fun i => fit i.val 1 (by omega) (launch X hq (inside i).1) 0 (Or.inl rfl)
@@ -67,7 +67,7 @@ include hq pos wm wr pc in
 /-- At horizon one the projection rows span the whole puncture. Hence the
 walk equations fix every coordinate, even without assuming positivity. -/
 theorem unique (f : SharedArcFlatCut.Missing X F) (k : rest f.val.1 f.val.2)
-    (u v : rest f.val.1 f.val.2→ℝ)
+    (u v : rest f.val.1 f.val.2 → ℝ)
     (fu : OneStep q (graph X.D F) f.val.1 f.val.2 p k u)
     (fv : OneStep q (graph X.D F) f.val.1 f.val.2 p k v) : u=v := by
   let a := f.val.1
@@ -86,7 +86,7 @@ theorem unique (f : SharedArcFlatCut.Missing X F) (k : rest f.val.1 f.val.2)
     rw [col,row,dotProduct_one,one_dotProduct] at h
     exact h.trans (real_mass_of_rational_probability w wm)
   have pzero : (P ᵥ* C) b=0 := by rw [show C=excess R from rfl,vecMul_excess,col,total]; simp
-  have ab : a≠b := by
+  have ab : a ≠ b := by
     intro eq
     have ed : X.D a b=true := f.property.1
     rw [eq] at ed
@@ -98,8 +98,8 @@ theorem unique (f : SharedArcFlatCut.Missing X F) (k : rest f.val.1 f.val.2)
     show C b b=0 by simp [C,R,excess,realMatrix_entry,bb]] at splitB
   have ppos : 0<P a := by change 0<(p a:ℝ); exact_mod_cast (pos _ a.property).2
   have qpos : (1:ℝ)<q := by exact_mod_cast (by omega : 1<q)
-  have den : (q:ℝ)*P a≠0 := (mul_pos (zero_lt_one.trans qpos) ppos).ne'
-  have det : (∑i : rest a b,P i.val*β i)≠ -1 := by
+  have den : (q:ℝ)*P a ≠ 0 := (mul_pos (zero_lt_one.trans qpos) ppos).ne'
+  have det : (∑i : rest a b,P i.val*β i) ≠ -1 := by
     have term (i : rest a b) : P i.val*β i= -(P i.val*C i.val b)/((q:ℝ)*P a) := by
       simp only [β,unit_price,C,R,P]; ring
     simp_rw [term]
@@ -125,8 +125,8 @@ theorem unique (f : SharedArcFlatCut.Missing X F) (k : rest f.val.1 f.val.2)
   rwa [mulVec_mulVec,mul_eq_one_comm.mp right,one_mulVec,mulVec_zero,sub_eq_zero] at recover
 
 include hq pos wm wr pc in
-theorem one_iff (f : SharedArcFlatCut.Missing X F) (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true)
-    (u : rest f.val.1 f.val.2→ℝ) :
+theorem one_iff (f : SharedArcFlatCut.Missing X F) (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true)
+    (u : rest f.val.1 f.val.2 → ℝ) :
     OneStep q (graph X.D F) f.val.1 f.val.2 p k u ↔ Fits q X.D (graph X.D F) f.val.1 f.val.2 p k u := by
   have fit := column_fits X hq F pos wm wr pc f k kb
   exact ⟨fun one => (unique X hq F pos wm wr pc f k u _ one (one_of_fits X hq F f k _ fit)) ▸ fit,
@@ -135,8 +135,8 @@ theorem one_iff (f : SharedArcFlatCut.Missing X F) (k : rest f.val.1 f.val.2) (k
 
 /-- The b-row pins the missing tail coordinate. Its coefficient there is
 minus one; the separate old-price equation pins the b-coordinate. -/
-def Column {V : Finset ℕ} (q : ℕ) (E : CH.Digraph) (a b : V) (p : ℕ→ℚ)
-    (k : rest a b) (h : V→ℚ) : Prop :=
+def Column {V : Finset ℕ} (q : ℕ) (E : CH.Digraph) (a b : V) (p : ℕ → ℚ)
+    (k : rest a b) (h : V → ℚ) : Prop :=
   OneStep q E a b p k (fun j=> (h j.val:ℝ)) ∧
     (q:ℚ)*p a*h b=p k.val ∧ (SingleArcTensorMerge.center q (insertArc E a b) V *ᵥ h) b=0
 
@@ -146,7 +146,7 @@ private theorem center_entry {q : ℕ} {V : Finset ℕ} {G : CH.Digraph} (i j : 
     simp [SingleArcTensorMerge.center,WeightedArithmetic.rationalMatrix,WeightedArithmetic.closedMatrix,adjacencyMatrix,ed,ij]
 
 include hq pos wm wr pc in
-theorem canonical (f : SharedArcFlatCut.Missing X F) (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true) :
+theorem canonical (f : SharedArcFlatCut.Missing X F) (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true) :
     let E := graph X.D F
     let a := f.val.1
     let b := f.val.2
@@ -184,12 +184,12 @@ theorem canonical (f : SharedArcFlatCut.Missing X F) (k : rest f.val.1 f.val.2) 
   have eq := unique X hq F pos wm wr pc f k _ _ fact.1 first
   have eqb : h b=H b k.val := mul_left_cancel₀
     (mul_pos (by exact_mod_cast (by omega : 0<q)) (pos a a.property).2).ne' (fact.2.1.trans hb.symm)
-  have away (j : X.V) (ja : j≠a) : h j=H j k.val := by
+  have away (j : X.V) (ja : j ≠ a) : h j=H j k.val := by
     by_cases jb : j=b
     · exact jb ▸ eqb
-    · have jmem : j∈rest a b := by simp [rest,ja,jb]
+    · have jmem : j ∈ rest a b := by simp [rest,ja,jb]
       exact_mod_cast congrFun eq (⟨j,jmem⟩ : rest a b)
-  have ab : a≠b := by
+  have ab : a ≠ b := by
     intro same
     have native : X.D a b=true := f.property.1
     rw [same] at native
@@ -198,7 +198,7 @@ theorem canonical (f : SharedArcFlatCut.Missing X F) (k : rest f.val.1 f.val.2) 
   have ba : E b a=false := Bool.eq_false_iff.mpr fun e => digonfree X.free hq a.property b.property f.property.1 (ed _ _ e)
   have unit : A b a= -1 := by
     have no : insertArc E a b b a=false := by
-      simp [insertArc,ba,show (b:ℕ)≠(a:ℕ) from fun e=>ab.symm (Subtype.ext e)]
+      simp [insertArc,ba,show (b:ℕ) ≠ (a:ℕ) from fun e=>ab.symm (Subtype.ext e)]
     simp only [A,center_entry,ite_eq_right ab.symm,no,Bool.false_eq_true,ite_false]; norm_num
   have diff : (∑j : X.V,A b j*(h j-H j k.val))=0 := by
     simp only [mul_sub,sum_sub_distrib]
@@ -214,9 +214,9 @@ include hq pos wm wr pc in
 /-- On the pinned one-step system, a positive solution automatically passes
 all strict native merges. The proof uses only positivity of this column. -/
 theorem cuts_of_column (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Missing X F)
-    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true) (h : X.V→ℚ)
-    (col : Column q (graph X.D F) f.val.1 f.val.2 p k h) (live : ∀i,0<h i) :
-    ∀S⊆X.V,2≤S.card → S≠X.V → SingleArcTensorMerge.cut q X.D X.V S h<0 := by
+    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true) (h : X.V → ℚ)
+    (col : Column q (graph X.D F) f.val.1 f.val.2 p k h) (live : ∀ i, 0 < h i) :
+    ∀S ⊆ X.V,2 ≤ S.card → S ≠ X.V → SingleArcTensorMerge.cut q X.D X.V S h<0 := by
   obtain ⟨_,uniq⟩ := canonical X hq F pos wm wr pc f k kb
   rw [uniq h col] at live ⊢
   have subG (i j) (e : insertArc (graph X.D F) f.val.1 f.val.2 i j=true) : X.D i j=true := by
@@ -232,9 +232,9 @@ include hq pos wm wr pc in
 /-- Excluding a positive solution to the pinned one-step system forces an
 old successor in the specified parent's column. -/
 theorem sign_of_exclusion (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Missing X F)
-    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true)
-    (none : ∀h : X.V→ℚ, Column q (graph X.D F) f.val.1 f.val.2 p k h → (∀i,0<h i) →
-      (∀S⊆X.V,2≤S.card → S≠X.V → SingleArcTensorMerge.cut q X.D X.V S h<0) → False) :
+    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true)
+    (none : ∀ h : X.V→ℚ, Column q (graph X.D F) f.val.1 f.val.2 p k h → (∀i,0<h i) →
+      (∀S ⊆ X.V,2 ≤ S.card → S ≠ X.V → SingleArcTensorMerge.cut q X.D X.V S h<0) → False) :
     let E := graph X.D F
     let T := test (realMatrix q E X.V)⁻¹ (fun i : X.V=>(w i:ℝ)) (fun i : X.V=>(p i:ℝ)) q f.val.1 f.val.2
     ∃v : X.V,E f.val.1 v=true ∧ T v k.val<0 := by
@@ -269,10 +269,10 @@ include hq pos wm wr pc in
 column. The additive one is the column spike, and q*h(b)=p(k)/p(a).
 Both amounts are on the very same column. -/
 theorem expansion (f : SharedArcFlatCut.Missing X F) (k : rest f.val.1 f.val.2)
-    (kb : graph X.D F k.val f.val.2=true) (h : X.V→ℚ)
-    (col : Column q (graph X.D F) f.val.1 f.val.2 p k h) (live : ∀i,0<h i)
-    {L : Finset ℕ} (kl : k.val.val∉L)
-    (cut : SingleArcTensorMerge.cut q X.D X.V (insert k.val.val L) h<0) :
+    (kb : graph X.D F k.val f.val.2 = true) (h : X.V → ℚ)
+    (col : Column q (graph X.D F) f.val.1 f.val.2 p k h) (live : ∀ i, 0 < h i)
+    {L : Finset ℕ} (kl : k.val.val ∉ L)
+    (cut : SingleArcTensorMerge.cut q X.D X.V (insert k.val.val L) h < 0) :
     let W := extendWeight X.V h
     1+mass L W < (q:ℚ)*h f.val.2+(q:ℚ)*mass (missed (graph X.D F) X.D X.V L k.val f.val.2) W := by
   intro W
@@ -296,21 +296,21 @@ theorem expansion (f : SharedArcFlatCut.Missing X F) (k : rest f.val.1 f.val.2)
   simp only [sub_mul,one_mul,sum_sub_distrib] at eq
   change (WeightedArithmetic.rationalMatrix q (adjacencyMatrix G X.V) *ᵥ h) k.val-(∑i,h i)=1 at eq
   rw [←row_extendWeight q G X.V h k.val,WeightedSD.row,outW_eq_mass] at eq
-  have ka : k.val.val≠a.val := fun e=>(inside k).1 (Subtype.ext e)
+  have ka : k.val.val ≠ a.val := fun e=>(inside k).1 (Subtype.ext e)
   have same : outN G X.V k.val=N := by simp [G,N,outN,insertArc,ka]
   rw [same] at eq
-  have bn : b.val∈N := mem_outN.mpr ⟨b.property,kb⟩
+  have bn : b.val ∈ N := mem_outN.mpr ⟨b.property,kb⟩
   have decomp : W b+mass U W=mass N W := by
     exact (add_comm ..).trans (sum_erase_add N W bn)
-  have selected : U∩C⊆C' := by
+  have selected : U∩C ⊆ C' := by
     intro y hy
     obtain ⟨yu,yc⟩ := mem_inter.mp hy
     have old := (mem_outN.mp (mem_of_mem_erase yu)).2
     have ed : X.D k.val y=true := (mem_col.mp (active.mp old).choose_spec).2.2.2
     exact mem_filter.mpr ⟨(mem_filter.mp yc).1,fun s hs => (mem_insert.mp hs).elim
       (fun same => same ▸ ed) (fun sl => (mem_filter.mp yc).2 s sl)⟩
-  have nonneg (y) (yv : y∈X.V) : 0≤W y := by
-    change 0≤extendWeight X.V h y
+  have nonneg (y) (yv : y ∈ X.V) : 0 ≤ W y := by
+    change 0 ≤ extendWeight X.V h y
     rw [extendWeight_on X.V h (⟨y,yv⟩ : X.V)]; exact (live _).le
   have lcm := mass_mono selected (fun y hy => nonneg y (mem_filter.mp hy).1)
   have diff : U \ (U∩C)=U \ C := by ext i; simp
@@ -325,15 +325,15 @@ theorem expansion (f : SharedArcFlatCut.Missing X F) (k : rest f.val.1 f.val.2)
   change 1+mass L W < (q:ℚ)*h b+(q:ℚ)*mass (U \ C) W
   have wb : W b=h b := extendWeight_on X.V h b
   rw [wb] at decomp
-  linarith only [eq,cut,mul_le_mul_of_nonneg_left lcm (Nat.cast_nonneg q : (0:ℚ)≤q),
+  linarith only [eq,cut,mul_le_mul_of_nonneg_left lcm (Nat.cast_nonneg q : (0:ℚ) ≤ q),
     congrArg (fun x : ℚ=>(q:ℚ)*x) decomp,congrArg (fun x : ℚ=>(q:ℚ)*x) split]
 
 /-- Any two labels form a proper subset since the punctured parent k
 is distinct from both endpoints. -/
-private theorem pair_proper {V : Finset ℕ} (a b : V) (ab : a≠b) (k : rest a b) (j : V) :
-    insert k.val.val {j.val}≠V := by
+private theorem pair_proper {V : Finset ℕ} (a b : V) (ab : a ≠ b) (k : rest a b) (j : V) :
+    insert k.val.val {j.val} ≠ V := by
   intro eq
-  have inc : V⊆insert k.val.val {j.val} := eq.ge
+  have inc : V ⊆ insert k.val.val {j.val} := eq.ge
   have am := inc a.property
   have bm := inc b.property
   simp only [mem_insert,mem_singleton] at am bm
@@ -345,9 +345,9 @@ include hq pos wm wr pc in
 than p(a) rules out the column and forces a strictly negative entry at an
 actual old successor. The covering row can be anywhere in the native graph. -/
 theorem cover_sign (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Missing X F)
-    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true) (cheap : p k.val≤p f.val.1)
-    (j : X.V) (jk : j≠k.val)
-    (cover : ∀x∈X.V,x≠f.val.2.val → graph X.D F k.val x=true → X.D j x=true) :
+    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true) (cheap : p k.val ≤ p f.val.1)
+    (j : X.V) (jk : j ≠ k.val)
+    (cover : ∀ x ∈ X.V, x ≠ f.val.2.val → graph X.D F k.val x = true → X.D j x = true) :
     let E := graph X.D F
     let T := test (realMatrix q E X.V)⁻¹ (fun i : X.V=>(w i:ℝ)) (fun i : X.V=>(p i:ℝ)) q f.val.1 f.val.2
     ∃v : X.V,E f.val.1 v=true ∧ T v k.val<0 := by
@@ -355,13 +355,13 @@ theorem cover_sign (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Mi
   intro h col live cuts
   let a := f.val.1
   let b := f.val.2
-  have ab : a≠b := by
+  have ab : a ≠ b := by
     intro eq
     have ed : X.D a b=true := f.property.1
     rw [eq] at ed
     exact loopfree X.free (by omega) b.property ed
-  have kl : k.val.val∉({j.val}:Finset ℕ) := by simpa using (show k.val.val≠j.val from fun e=>jk (Subtype.ext e.symm))
-  have sub : ({j.val}:Finset ℕ)⊆X.V := singleton_subset_iff.mpr j.property
+  have kl : k.val.val ∉ ({j.val}:Finset ℕ) := by simpa using (show k.val.val ≠ j.val from fun e=>jk (Subtype.ext e.symm))
+  have sub : ({j.val}:Finset ℕ) ⊆ X.V := singleton_subset_iff.mpr j.property
   have strict := cuts _ (insert_subset_iff.mpr ⟨k.val.property,sub⟩)
     (by rw [card_insert_of_notMem kl,card_singleton]) (pair_proper a b ab k j)
   have gain := expansion X hq F pos wm wr pc f k kb h col live kl strict
@@ -376,12 +376,12 @@ theorem cover_sign (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Mi
     (q:ℚ)*h b+q*mass (missed (graph X.D F) X.D X.V {j.val} k.val b) (extendWeight X.V h) at gain
   rw [empty] at gain
   simp only [mass,sum_singleton,sum_empty,mul_zero,add_zero,extendWeight_on] at gain
-  have low : (q:ℚ)*h b≤1 := by
+  have low : (q:ℚ)*h b ≤ 1 := by
     apply le_of_mul_le_mul_left _ (pos a a.property).2
     calc
       p a*((q:ℚ)*h b)=(q:ℚ)*p a*h b := by ring
       _=p k.val := col.2.1
-      _≤p a*1 := by simpa using cheap
+      _ ≤ p a*1 := by simpa using cheap
   linarith only [gain,low,live j]
 
 
@@ -389,13 +389,13 @@ include hq pos wm wr pc in
 /-- A cheap old parent must distinguish its reduced head set from every
 other native row. This formulation supplies an actual missing incidence. -/
 theorem distinguishes (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Missing X F)
-    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true) (cheap : p k.val≤p f.val.1)
-    (j : X.V) (jk : j≠k.val) :
-    ∃x : X.V,x≠f.val.2 ∧ graph X.D F k.val x=true ∧ X.D j x=false := by
+    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true) (cheap : p k.val ≤ p f.val.1)
+    (j : X.V) (jk : j ≠ k.val) :
+    ∃x : X.V,x ≠ f.val.2 ∧ graph X.D F k.val x=true ∧ X.D j x=false := by
   by_contra! none
-  have cover (x) (xv : x∈X.V) (xb : x≠f.val.2.val) (ed : graph X.D F k.val x=true) : X.D j x=true := by
+  have cover (x) (xv : x ∈ X.V) (xb : x ≠ f.val.2.val) (ed : graph X.D F k.val x=true) : X.D j x=true := by
     let u : X.V := ⟨x,xv⟩
-    have ne : u≠f.val.2 := fun e=>xb (congrArg Subtype.val e)
+    have ne : u ≠ f.val.2 := fun e=>xb (congrArg Subtype.val e)
     by_contra off
     exact none u ne ed (Bool.eq_false_iff.mpr off)
   obtain ⟨s,_,bad⟩ := cover_sign X hq F pos wm wr pc small f k kb cheap j jk cover
@@ -405,12 +405,12 @@ include hq pos wm wr pc in
 /-- Native separation supplies a second distinct ordinary head. One
 other head alone would be covered by a different parent of that head. -/
 theorem two_other_heads (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Missing X F)
-    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true) (cheap : p k.val≤p f.val.1) :
-    ∃u v : X.V,u≠f.val.2 ∧ v≠f.val.2 ∧ u≠v ∧ graph X.D F k.val u=true ∧ graph X.D F k.val v=true := by
+    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true) (cheap : p k.val ≤ p f.val.1) :
+    ∃u v : X.V,u ≠ f.val.2 ∧ v ≠ f.val.2 ∧ u ≠ v ∧ graph X.D F k.val u=true ∧ graph X.D F k.val v=true := by
   obtain ⟨u,ub,ku,_⟩ := distinguishes X hq F pos wm wr pc small f k kb cheap f.val.2 (inside k).2.symm
   obtain ⟨j,jv,ju,jb⟩ := X.separated u u.property f.val.2 f.val.2.property (fun same=>ub (Subtype.ext same.symm))
   let z : X.V := ⟨j,jv⟩
-  have zk : z≠k.val := by
+  have zk : z ≠ k.val := by
     intro eq
     have ed : X.D z f.val.2=false := jb
     rw [eq] at ed
@@ -421,25 +421,25 @@ theorem two_other_heads (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatC
 
 /-- Coefficient of a native merge on a full label. -/
 def mergeCoefficient (q : ℕ) (D : CH.Digraph) (V S : Finset ℕ) (i : V) : ℚ :=
-  (if i.val∈S then 1 else 0)+(if i.val∈StrictFlatSubsetMerge.common D V S then (q:ℚ) else 0)-1
+  (if i.val ∈ S then 1 else 0)+(if i.val ∈ StrictFlatSubsetMerge.common D V S then (q:ℚ) else 0)-1
 
-private theorem mask_mass {V U : Finset ℕ} (sub : U⊆V) (h : V→ℚ) :
-    (∑i : V,if i.val∈U then h i else 0)=mass U (extendWeight V h) := by
-  have same : V.filter (fun i=>i∈U)=U := by ext i; simp only [mem_filter]; exact and_iff_right_of_imp (fun hi=>sub hi)
-  have eq (i : V) : (if i.val∈U then h i else 0)=(fun x=>if x∈U then extendWeight V h x else 0) i.val := by
+private theorem mask_mass {V U : Finset ℕ} (sub : U ⊆ V) (h : V → ℚ) :
+    (∑i : V,if i.val ∈ U then h i else 0)=mass U (extendWeight V h) := by
+  have same : V.filter (fun i=>i ∈ U)=U := by ext i; simp only [mem_filter]; exact and_iff_right_of_imp (fun hi=>sub hi)
+  have eq (i : V) : (if i.val ∈ U then h i else 0)=(fun x=>if x ∈ U then extendWeight V h x else 0) i.val := by
     rw [←extendWeight_on V h i]
-  rw [sum_congr rfl (fun i _=>eq i),sum_coe_sort V (fun x=>if x∈U then extendWeight V h x else 0),←sum_filter,same]; rfl
+  rw [sum_congr rfl (fun i _=>eq i),sum_coe_sort V (fun x=>if x ∈ U then extendWeight V h x else 0),←sum_filter,same]; rfl
 
-private theorem contract_cut {q : ℕ} {V S : Finset ℕ} (D : CH.Digraph) (sub : S⊆V) (h : V→ℚ) :
+private theorem contract_cut {q : ℕ} {V S : Finset ℕ} (D : CH.Digraph) (sub : S ⊆ V) (h : V → ℚ) :
     (∑i : V,mergeCoefficient q D V S i*h i)=SingleArcTensorMerge.cut q D V S h := by
   let C := StrictFlatSubsetMerge.common D V S
   have term (i : V) : mergeCoefficient q D V S i*h i=
-      (if i.val∈S then h i else 0)+q*(if i.val∈C then h i else 0)-h i := by
-    change ((if i.val∈S then 1 else 0)+(if i.val∈C then (q:ℚ) else 0)-1)*h i=_
-    by_cases si : i.val∈S <;> by_cases ci : i.val∈C <;> simp [si,ci]
+      (if i.val ∈ S then h i else 0)+q*(if i.val ∈ C then h i else 0)-h i := by
+    change ((if i.val ∈ S then 1 else 0)+(if i.val ∈ C then (q:ℚ) else 0)-1)*h i=_
+    by_cases si : i.val ∈ S <;> by_cases ci : i.val ∈ C <;> simp [si,ci]
     ring
   simp_rw [term]
-  rw [sum_sub_distrib,sum_add_distrib,←mul_sum,mask_mass sub,mask_mass (show C⊆V from filter_subset ..)]
+  rw [sum_sub_distrib,sum_add_distrib,←mul_sum,mask_mass sub,mask_mass (show C ⊆ V from filter_subset ..)]
   rfl
 
 include hq pos wm wr pc in
@@ -448,14 +448,14 @@ any nonnegative combination of strict merges and a multiple of the fixed
 head coordinate. One positive merge gives a contradiction even at equality.
 All certificate inputs are graph incidences, rational multipliers and prices. -/
 theorem paid_sign (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Missing X F)
-    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true)
-    {I : Type*} [Fintype I] (sets : I→Finset ℕ) (coeff : I→ℚ)
-    (legal : ∀i,sets i⊆X.V ∧ 2≤(sets i).card ∧ sets i≠X.V)
-    (nn : ∀i,0≤coeff i) (used : ∃i,0<coeff i)
-    (y : X.V→ℚ) (t : ℚ)
-    (paid : ∀j : X.V,(y ᵥ* SingleArcTensorMerge.center q (insertArc (graph X.D F) f.val.1 f.val.2) X.V) j ≤
+    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true)
+    {I : Type*} [Fintype I] (sets : I → Finset ℕ) (coeff : I → ℚ)
+    (legal : ∀ i, sets i ⊆ X.V ∧ 2 ≤ (sets i).card ∧ sets i ≠ X.V)
+    (nn : ∀ i, 0 ≤ coeff i) (used : ∃ i, 0 < coeff i)
+    (y : X.V → ℚ) (t : ℚ)
+    (paid : ∀ j : X.V,(y ᵥ* SingleArcTensorMerge.center q (insertArc (graph X.D F) f.val.1 f.val.2) X.V) j ≤
       (∑i,coeff i*mergeCoefficient q X.D X.V (sets i) j)+(if j=f.val.2 then t else 0))
-    (gain : t*p k.val≤(q:ℚ)*p f.val.1*y k.val) :
+    (gain : t*p k.val ≤ (q:ℚ)*p f.val.1*y k.val) :
     let E := graph X.D F
     let T := test (realMatrix q E X.V)⁻¹ (fun i : X.V=>(w i:ℝ)) (fun i : X.V=>(p i:ℝ)) q f.val.1 f.val.2
     ∃v : X.V,E f.val.1 v=true ∧ T v k.val<0 := by
@@ -472,7 +472,7 @@ theorem paid_sign (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Mis
     rw [←dotProduct_mulVec,spike]
     simp [dotProduct,one_apply,mul_ite]
   have upper := sum_le_sum (s:=univ) fun j _ => mul_le_mul_of_nonneg_right (paid j) (hp j).le
-  change (∑j,(y ᵥ* A) j*h j)≤_ at upper
+  change (∑j,(y ᵥ* A) j*h j) ≤ _ at upper
   rw [left] at upper
   simp only [add_mul,sum_add_distrib,ite_mul,zero_mul,sum_ite_eq',mem_univ,ite_true] at upper
   have bank : (∑j : X.V,(∑i,coeff i*mergeCoefficient q X.D X.V (sets i) j)*h j)=
@@ -487,11 +487,11 @@ theorem paid_sign (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Mis
       exact ⟨i,mem_univ _,mul_neg_of_pos_of_neg hi (bounds _ (legal i).1 (legal i).2.1 (legal i).2.2)⟩
   have rate : 0<(q:ℚ)*p f.val.1 := mul_pos (by exact_mod_cast (by omega : 0<q)) (pos _ f.val.1.property).2
   have anchored := col.2.1
-  have low : t*h f.val.2≤y k.val := by
+  have low : t*h f.val.2 ≤ y k.val := by
     apply le_of_mul_le_mul_left _ rate
     calc
       (q:ℚ)*p f.val.1*(t*h f.val.2)=t*((q:ℚ)*p f.val.1*h f.val.2) := by ring
-      _≤_ := anchored ▸ gain
+      _ ≤ _ := anchored ▸ gain
   linarith only [upper,neg,low]
 
 
@@ -500,8 +500,8 @@ include hq pos wm wr pc in
 one old head besides b. In this lemma the sign is obtained from the cover
 directly, without first invoking positivity on the successor rectangle. -/
 theorem thin_sign (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Missing X F)
-    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true) (cheap : p k.val≤p f.val.1)
-    (thin : ((outN (graph X.D F) X.V k.val).erase f.val.2.val).card≤1) :
+    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true) (cheap : p k.val ≤ p f.val.1)
+    (thin : ((outN (graph X.D F) X.V k.val).erase f.val.2.val).card ≤ 1) :
     let E := graph X.D F
     let T := test (realMatrix q E X.V)⁻¹ (fun i : X.V=>(w i:ℝ)) (fun i : X.V=>(p i:ℝ)) q f.val.1 f.val.2
     ∃v : X.V,E f.val.1 v=true ∧ T v k.val<0 := by
@@ -511,7 +511,7 @@ theorem thin_sign (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Mis
     obtain ⟨ub,ou⟩ := mem_erase.mp hu
     obtain ⟨j,jv,ju,jb⟩ := X.separated u (outN_subset ou) f.val.2 f.val.2.property ub.symm
     let z : X.V := ⟨j,jv⟩
-    have zk : z≠k.val := by
+    have zk : z ≠ k.val := by
       intro eq
       have e : X.D z f.val.2=false := jb
       rw [eq] at e
@@ -528,13 +528,13 @@ include hq pos wm wr pc in
 the sign is equivalent to a rational full-label inequality. The right
 side uses no inverse, prices, or tensor entries. -/
 theorem fixed_merge_iff (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Missing X F)
-    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true)
-    (S : Finset ℕ) (sub : S⊆X.V) (size : 2≤S.card) (proper : S≠X.V) :
+    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true)
+    (S : Finset ℕ) (sub : S ⊆ X.V) (size : 2 ≤ S.card) (proper : S ≠ X.V) :
     let E := graph X.D F
     let A := SingleArcTensorMerge.center q (insertArc E f.val.1 f.val.2) X.V
     let T := test (realMatrix q E X.V)⁻¹ (fun i : X.V=>(w i:ℝ)) (fun i : X.V=>(p i:ℝ)) q f.val.1 f.val.2
     (∃v : X.V,E f.val.1 v=true ∧ T v k.val<0) ↔
-      ∃y : X.V→ℚ,0≤y k.val ∧ ∀j,(y ᵥ* A) j≤mergeCoefficient q X.D X.V S j := by
+      ∃y : X.V→ℚ,0 ≤ y k.val ∧ ∀j,(y ᵥ* A) j ≤ mergeCoefficient q X.D X.V S j := by
   intro E A T
   constructor
   · rintro ⟨v,_,bad⟩
@@ -550,8 +550,8 @@ theorem fixed_merge_iff (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatC
       exact_mod_cast neg_of_mul_neg_right bad scale.le
     let c := (M ᵥ* H) k.val
     let t := max 0 (-c/(-H v k.val))
-    have tpos : 0≤t := le_max_left .. 
-    have pay : -c≤t*(-H v k.val) := (div_le_iff₀ (neg_pos.mpr hv)).mp (le_max_right ..)
+    have tpos : 0 ≤ t := le_max_left .. 
+    have pay : -c ≤ t*(-H v k.val) := (div_le_iff₀ (neg_pos.mpr hv)).mp (le_max_right ..)
     let unit (j : X.V) := (1:Matrix X.V X.V ℚ) v j
     let y := (M-t • unit) ᵥ* H
     have atK : y k.val=c-t*H v k.val := by
@@ -564,36 +564,36 @@ theorem fixed_merge_iff (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatC
     intro j
     have left : H*A=1 := mul_eq_one_comm.mp inv
     simp only [y,vecMul_vecMul,left,vecMul_one,Pi.sub_apply,Pi.smul_apply,smul_eq_mul]
-    have uj : 0≤unit j := by simp only [unit,one_apply]; split <;> norm_num
+    have uj : 0 ≤ unit j := by simp only [unit,one_apply]; split <;> norm_num
     exact sub_le_self _ (mul_nonneg tpos uj)
   · rintro ⟨y,yk,le⟩
     apply paid_sign X hq F pos wm wr pc small f k kb (I:=Unit) (fun _=>S) (fun _=>1)
       (fun _=>⟨sub,size,proper⟩) (by intros; norm_num) ⟨(),by norm_num⟩ y 0
     · intro j; simpa using le j
     · simpa using mul_nonneg
-        (mul_nonneg (Nat.cast_nonneg q : (0:ℚ)≤q) (pos _ f.val.1.property).2.le) yk
+        (mul_nonneg (Nat.cast_nonneg q : (0:ℚ) ≤ q) (pos _ f.val.1.property).2.le) yk
 
 include hq pos wm wr pc in
 /-- If the edited head supplies the cover, the same head also appears on
 the left of the strict merge. This permits parent prices up to q/(q-1)
 times the tail price, including equality. -/
 theorem head_cover_sign (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Missing X F)
-    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true)
-    (cost : ((q:ℚ)-1)*p k.val≤(q:ℚ)*p f.val.1)
-    (cover : ∀x∈X.V,x≠f.val.2.val → graph X.D F k.val x=true → X.D f.val.2 x=true) :
+    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true)
+    (cost : ((q : ℚ) - 1) * p k.val ≤ (q : ℚ) * p f.val.1)
+    (cover : ∀ x ∈ X.V, x ≠ f.val.2.val → graph X.D F k.val x = true → X.D f.val.2 x = true) :
     let E := graph X.D F
     let T := test (realMatrix q E X.V)⁻¹ (fun i : X.V=>(w i:ℝ)) (fun i : X.V=>(p i:ℝ)) q f.val.1 f.val.2
     ∃v : X.V,E f.val.1 v=true ∧ T v k.val<0 := by
   apply sign_of_exclusion X hq F pos wm wr pc small f k kb
   intro h col live cuts
   let b := f.val.2
-  have ab : f.val.1≠b := by
+  have ab : f.val.1 ≠ b := by
     intro same
     have ed : X.D f.val.1 b=true := f.property.1
     rw [same] at ed
     exact loopfree X.free (by omega) b.property ed
-  have outside : k.val.val∉({b.val}:Finset ℕ) := by
-    simpa using (show k.val.val≠b.val from fun e=>(inside k).2 (Subtype.ext e))
+  have outside : k.val.val ∉ ({b.val}:Finset ℕ) := by
+    simpa using (show k.val.val ≠ b.val from fun e=>(inside k).2 (Subtype.ext e))
   have strict := cuts _ (insert_subset_iff.mpr ⟨k.val.property,singleton_subset_iff.mpr b.property⟩)
     (by rw [card_insert_of_notMem outside,card_singleton]) (pair_proper _ b ab k b)
   have gain := expansion X hq F pos wm wr pc f k kb h col live outside strict
@@ -620,40 +620,40 @@ include hq pos wm wr pc in
 large set of parents covered by b supplies both indices of a negative
 entry without specifying a parent of small price. -/
 theorem covered_parents_sign (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Missing X F)
-    (P : Finset ℕ) (live : P.Nonempty) (parents : P⊆inN (graph X.D F) X.V f.val.2)
-    (cover : ∀k∈P,∀x∈X.V,x≠f.val.2.val → graph X.D F k x=true → X.D f.val.2 x=true)
-    (size : ((q:ℚ)-1)*(1-p f.val.2)≤(q:ℚ)^2*P.card*p f.val.1) :
+    (P : Finset ℕ) (live : P.Nonempty) (parents : P ⊆ inN (graph X.D F) X.V f.val.2)
+    (cover : ∀ k ∈ P, ∀ x ∈ X.V, x ≠ f.val.2.val → graph X.D F k x = true → X.D f.val.2 x = true)
+    (size : ((q : ℚ) - 1) * (1 - p f.val.2) ≤ (q : ℚ) ^ 2 * P.card * p f.val.1) :
     let E := graph X.D F
     let T := test (realMatrix q E X.V)⁻¹ (fun i : X.V=>(w i:ℝ)) (fun i : X.V=>(p i:ℝ)) q f.val.1 f.val.2
-    ∃k : X.V,k.val∈P ∧ E k f.val.2=true ∧ ∃v : X.V,E f.val.1 v=true ∧ T v k<0 := by
+    ∃k : X.V,k.val ∈ P ∧ E k f.val.2=true ∧ ∃v : X.V,E f.val.1 v=true ∧ T v k<0 := by
   intro E T
   let a := f.val.1
   let b := f.val.2
   let N := inN E X.V b
-  have inc : mass P p≤mass N p := mass_mono parents (fun i hi=>(pos i (mem_inN.mp hi).1).2.le)
+  have inc : mass P p ≤ mass N p := mass_mono parents (fun i hi=>(pos i (mem_inN.mp hi).1).2.le)
   have balance : p b+(q:ℚ)*mass N p=1 := by
     simpa [N,E,b,WeightedSD.col,inW,inN,mass,sum_filter] using pc f.val.2 f.val.2.property
   have qpos : 0<(q:ℚ) := by exact_mod_cast (by omega : 0<q)
-  have cheap : ∃i∈P,((q:ℚ)-1)*p i≤(q:ℚ)*p a := by
+  have cheap : ∃i ∈ P,((q:ℚ)-1)*p i ≤ (q:ℚ)*p a := by
     by_contra! none
     have total := sum_lt_sum_of_nonempty live none
     simp only [sum_const,nsmul_eq_mul,←mul_sum] at total
     change (P.card:ℚ)*((q:ℚ)*p a)<((q:ℚ)-1)*mass P p at total
-    have one : (1:ℚ)≤q := by exact_mod_cast (by omega : 1≤q)
+    have one : (1:ℚ) ≤ q := by exact_mod_cast (by omega : 1 ≤ q)
     have upper := mul_le_mul_of_nonneg_left inc (sub_nonneg.mpr one)
     have strict := mul_lt_mul_of_pos_left (total.trans_le upper) qpos
-    change ((q:ℚ)-1)*(1-p b)≤(q:ℚ)^2*P.card*p a at size
+    change ((q:ℚ)-1)*(1-p b) ≤ (q:ℚ)^2*P.card*p a at size
     rw [show 1-p b=(q:ℚ)*mass N p by linarith only [balance]] at size
     linarith only [strict,size]
   obtain ⟨i,mem,price⟩ := cheap
   obtain ⟨iv,edge⟩ := mem_inN.mp (parents mem)
   let v : X.V := ⟨i,iv⟩
-  have va : v≠a := by
+  have va : v ≠ a := by
     intro same
     have ed : E v b=true := edge
     rw [same] at ed
     exact Bool.noConfusion (ed.symm.trans f.property.2)
-  have vb : v≠b := by
+  have vb : v ≠ b := by
     intro same
     have ed : X.D v b=true := (mem_col.mp (active.mp edge).choose_spec).2.2.2
     rw [same] at ed
@@ -665,21 +665,21 @@ include hq pos wm wr pc in
 /-- The two endpoints are always an available merge in a parent column.
 A multiplier for this one explicit merge discharges the capstone pivot. -/
 theorem endpoint_progress (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Missing X F)
-    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true)
-    (y : X.V→ℚ) (yk : 0≤y k.val)
-    (bound : ∀j,(y ᵥ* SingleArcTensorMerge.center q (insertArc (graph X.D F) f.val.1 f.val.2) X.V) j≤
+    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true)
+    (y : X.V → ℚ) (yk : 0 ≤ y k.val)
+    (bound : ∀ j, (y ᵥ* SingleArcTensorMerge.center q (insertArc (graph X.D F) f.val.1 f.val.2) X.V) j ≤
       mergeCoefficient q X.D X.V {f.val.1.val,f.val.2.val} j)
-    (B : Finset ℕ) (K : Matrix X.V X.V ℝ) (prices : ℕ→ℚ) (c : ℚ) :
+    (B : Finset ℕ) (K : Matrix X.V X.V ℝ) (prices : ℕ → ℚ) (c : ℚ) :
     SharedArcPivotGate.ProgressAt X F B K prices c := by
   let a := f.val.1
   let b := f.val.2
-  have ab : a.val≠b.val := by
+  have ab : a.val ≠ b.val := by
     intro same
     have ed : X.D a.val b.val=true := f.property.1
     rw [same] at ed
     exact loopfree X.free (by omega) b.property ed
-  have sub : ({a.val,b.val}:Finset ℕ)⊆X.V := insert_subset_iff.mpr ⟨a.property,singleton_subset_iff.mpr b.property⟩
-  have proper : ({a.val,b.val}:Finset ℕ)≠X.V := by
+  have sub : ({a.val,b.val}:Finset ℕ) ⊆ X.V := insert_subset_iff.mpr ⟨a.property,singleton_subset_iff.mpr b.property⟩
+  have proper : ({a.val,b.val}:Finset ℕ) ≠ X.V := by
     intro eq
     have mem := eq.ge k.val.property
     simp only [mem_insert,mem_singleton] at mem

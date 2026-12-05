@@ -8,12 +8,12 @@ open Finset BRq2 BRq3 BR45 LayerWindowReach
 /-- Payment after charging an isolated set of at most one label in the preceding shell. -/
 theorem of_erasure {D : CH.Digraph} {V E P W Z F S : Finset ℕ} {q r d : ℕ}
     (free : QFree D V q) (large : 5 ≤ r) (rq : r ≤ q)
-    (budget : q/2+d+3 ≤ q) (es : E ⊆ V) (ps : P ⊆ V) (ws : W ⊆ V) (zs : Z ⊆ V)
-    (pw : P.card ≤ r) (ww : W.card = r+1) (zw : Z.card ≤ r)
+    (budget : q / 2 + d+3 ≤ q) (es : E ⊆ V) (ps : P ⊆ V) (ws : W ⊆ V) (zs : Z ⊆ V)
+    (pw : P.card ≤ r) (ww : W.card = r + 1) (zw : Z.card ≤ r)
     (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (pk : ∀ v ∈ P, outN D V v ⊆ P ∪ W)
     (sw : S ⊆ W) (one : S.card ≤ 1) (time : (W \ S).card + 1 ≤ q)
-    (fast : (W \ S).card ≤ (q/2-1)*3)
+    (fast : (W \ S).card ≤ (q / 2 - 1) * 3)
     (closed : ∀ v ∈ W \ S, outN D V v ⊆ (W \ S) ∪ Z)
     (zk : ∀ v ∈ Z, outN D V v ⊆ (E ∪ W) ∪ (Z ∪ F))
     (advance : ∀ x ∈ E, ∃ p ∈ P, ∃ n, n ≤ d ∧ Walk D V x p n)
@@ -125,9 +125,9 @@ theorem of_erasure {D : CH.Digraph} {V E P W Z F S : Finset ℕ} {q r d : ℕ}
 /-- In a unit-wide window the extra vertex pays for all back arcs if each deep
 target can advance to the last flat layer within the indicated clock. -/
 theorem window {D : CH.Digraph} {V E P W Z F : Finset ℕ} {q r d : ℕ}
-    (free : QFree D V q) (large : 5 ≤ r) (slack : r+2 ≤ q)
-    (budget : q/2+d+3 ≤ q) (es : E ⊆ V) (ps : P ⊆ V) (ws : W ⊆ V) (zs : Z ⊆ V)
-    (pw : P.card ≤ r) (ww : W.card = r+1) (zw : Z.card ≤ r)
+    (free : QFree D V q) (large : 5 ≤ r) (slack : r + 2 ≤ q)
+    (budget : q / 2 + d+3 ≤ q) (es : E ⊆ V) (ps : P ⊆ V) (ws : W ⊆ V) (zs : Z ⊆ V)
+    (pw : P.card ≤ r) (ww : W.card = r + 1) (zw : Z.card ≤ r)
     (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (pk : ∀ v ∈ P, outN D V v ⊆ P ∪ W)
     (wk : ∀ v ∈ W, outN D V v ⊆ P ∪ (W ∪ Z))
@@ -169,8 +169,8 @@ theorem window {D : CH.Digraph} {V E P W Z F : Finset ℕ} {q r d : ℕ}
 /-- Law U for a flat prefix, one unit-wide shell below the top, and a top
 of width at most the outdegree, at every depth up to the half radius. -/
 theorem on_source {q r : ℕ} (X : ShenMinimumOrder.Source q r)
-    (large : 5 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r+2 ≤ q)
-    (k : ℕ) (height : 3 ≤ k) (half : k ≤ (q+1)/2) :
+    (large : 5 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r + 2 ≤ q)
+    (k : ℕ) (height : 3 ≤ k) (half : k ≤ (q + 1) / 2) :
     let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
     (∀ i, 1 ≤ i → i+1 < k → (L i).card = r) →
     (L (k-1)).card = r+1 → (L k).card ≤ r → r ≤ (L (k+1)).card+1 := by

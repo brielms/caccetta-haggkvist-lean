@@ -11,7 +11,7 @@ open Finset BRq2 BRq3
 can be out of range of every deficient row. Otherwise all deficient rows
 can simultaneously add the same `d` distant heads without a short cycle. -/
 theorem few_far_from_deficiency {D : CH.Digraph} {U F : Finset ℕ} {q d : ℕ}
-    (free : QFree D U q) (live : U.Nonempty) (order : U.card ≤ q*d) (lower : BypassRepair.NoHost q d)
+    (free : QFree D U q) (live : U.Nonempty) (order : U.card ≤ q * d) (lower : BypassRepair.NoHost q d)
     (sub : F ⊆ U) (far : ∀ x ∈ F, ∀ y ∈ U, (outN D U y).card < d →
       ∀ h, h < q → ¬ Walk D U x y h) : F.card < d := by
   classical
@@ -34,8 +34,8 @@ theorem few_far_from_deficiency {D : CH.Digraph} {U F : Finset ℕ} {q d : ℕ}
 /-- After deleting `A`, every remaining starting vertex reaches a row with
 more than `t` heads in `A` in at most `q` arcs, entirely in the complement. -/
 theorem reach_return_row {D : CH.Digraph} {V A : Finset ℕ} {q d t z : ℕ}
-    (free : QFree D V q) (degree : ∀ x ∈ V, d+t ≤ (outN D V x).card)
-    (inside : A ⊆ V) (order : (V \ A).card ≤ q*d) (lower : BypassRepair.NoHost q d)
+    (free : QFree D V q) (degree : ∀ x ∈ V, d + t ≤ (outN D V x).card)
+    (inside : A ⊆ V) (order : (V \ A).card ≤ q * d) (lower : BypassRepair.NoHost q d)
     (start : z ∈ V \ A) :
     ∃ y ∈ V \ A, ∃ h, h ≤ q ∧ Walk D (V \ A) z y h ∧ t < (outN D A y).card := by
   let U := V \ A
@@ -61,8 +61,8 @@ theorem reach_return_row {D : CH.Digraph} {V A : Finset ℕ} {q d t z : ℕ}
 /-- The four attachments are actual arcs on one cycle. The exterior walk may
 have length zero and uses at most the cutoff number of arcs. -/
 theorem first_subdiagonal_excursion {D : CH.Digraph} {V : Finset ℕ} {q : ℕ}
-    (free : QFree D V q) (hq : 3 ≤ q) (ne : V.Nonempty) (deg : ∀ x ∈ V, q+1 ≤ (outN D V x).card)
-    (critical : V.card ≤ q*(q+1)) :
+    (free : QFree D V q) (hq : 3 ≤ q) (ne : V.Nonempty) (deg : ∀ x ∈ V, q + 1 ≤ (outN D V x).card)
+    (critical : V.card ≤ q * (q + 1)) :
     ∃ c : ZMod (q+1) → ℕ, Function.Injective c ∧ (∀ i, c i ∈ V) ∧ (∀ i, D (c i) (c (i+1)) = true) ∧
       ∃ z ∈ V \ univ.image c, ∃ y ∈ V \ univ.image c, ∃ h, h ≤ q ∧ Walk D (V \ univ.image c) z y h ∧
         ∃ i j k l, i ≠ j ∧ k ≠ l ∧ D (c i) z = true ∧ D (c j) z = true ∧
@@ -95,7 +95,7 @@ walk joining two incoming cycle arcs to two outgoing cycle arcs. Its initial
 vertex also selects a genuine successor cycle in the same source graph. The
 quota hypothesis is precisely the one supplied by the capstone descent. -/
 theorem source_excursion {q r : ℕ} (X : ShenMinimumOrder.Source q r) (hq : 2 ≤ q) (hr : 0 < r)
-    (critical : X.V.card ≤ q*r) (lower : BypassRepair.NoHost q (r-1))
+    (critical : X.V.card ≤ q * r) (lower : BypassRepair.NoHost q (r - 1))
     {M : Finset ℕ} (cycle : ShenCycleSuccessor.Cycle X.D X.V q M) :
     ∃ z ∈ X.V \ M, 2 ≤ (ShenKernelHead.parents X.D M z).card ∧
       (∃ N, ShenCycleSuccessor.Step X M N ∧ z ∈ N) ∧

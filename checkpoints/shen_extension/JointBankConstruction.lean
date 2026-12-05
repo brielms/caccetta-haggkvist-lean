@@ -25,8 +25,8 @@ private theorem some_common_head {q s} (X : ShenMinimumOrder.Source q s) (hs : 2
 /-- If two rows share two heads, an exact-size marked bank can keep both rows
 and the fresh target while deleting the two shared heads. -/
 theorem bank_of_shared_heads {q s} {X : ShenMinimumOrder.Source q s}
-    (reg : OutEq s X.D X.V) (hq : 2 ≤ q) (hs : 4 ≤ s) (room : X.V.card ≤ q*s)
-    {b} (size : b = X.V.card-q*(s-1)) (lower : 2 ≤ b) (space : b+s+1 ≤ X.V.card)
+    (reg : OutEq s X.D X.V) (hq : 2 ≤ q) (hs : 4 ≤ s) (room : X.V.card ≤ q * s)
+    {b} (size : b = X.V.card - q * (s - 1)) (lower : 2 ≤ b) (space : b + s + 1 ≤ X.V.card)
     {x j p h} (xv : x ∈ X.V) (jv : j ∈ X.V) (xj : x ≠ j)
     (xp : p ∈ outN X.D X.V x) (jp : p ∈ outN X.D X.V j)
     (xh : h ∈ outN X.D X.V x) (jh : h ∈ outN X.D X.V j) (hp : h ≠ p) :
@@ -54,8 +54,8 @@ private theorem exists_off_small {S F : Finset ℕ} (lt : F.card < S.card) :
 /-- With at least three places in the bank, two rows with a common head
 suffice. In the single-common-head case the third place pays the second row. -/
 theorem bank_of_three_places {q s} {X : ShenMinimumOrder.Source q s}
-    (reg : OutEq s X.D X.V) (hq : 2 ≤ q) (hs : 4 ≤ s) (room : X.V.card ≤ q*s)
-    {b} (size : b = X.V.card-q*(s-1)) (lower : 3 ≤ b) (space : b+s+1 ≤ X.V.card) :
+    (reg : OutEq s X.D X.V) (hq : 2 ≤ q) (hs : 4 ≤ s) (room : X.V.card ≤ q * s)
+    {b} (size : b = X.V.card - q * (s - 1)) (lower : 3 ≤ b) (space : b + s + 1 ≤ X.V.card) :
     ∃ m, Marked X m ∧ JointShort X m := by
   classical
   obtain ⟨p,pv,x,xv,j,jv,xj,axp,ajp⟩ := some_common_head X (by omega)

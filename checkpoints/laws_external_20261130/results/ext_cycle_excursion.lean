@@ -8,7 +8,7 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ClaudeLawS6
 excess above slack, even when earlier shells have arbitrary widths. -/
 theorem proper_core_pays {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (rq : r ≤ q) (short : (bfs D V u (k+1)).card < r)
+    (rq : r ≤ q) (short : (bfs D V u (k + 1)).card < r)
     (proper : (Tl D V (bfs D V u) k).card < (bfs D V u k).card) :
     q+r+(Tl D V (bfs D V u) k).card ≤ (bfs D V u k).card+(bfs D V u (k+1)).card := by
   by_cases one : (bfs D V u (k+1)).card+1=r
@@ -24,7 +24,7 @@ theorem proper_core_pays {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
 full rows to that shell. The lower bound keeps the actual clean order. -/
 theorem proper_core_fans {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (q2 : 2 ≤ q) (short : (bfs D V u (k+1)).card < r) (small : (bfs D V u k).card ≤ 2*q)
+    (q2 : 2 ≤ q) (short : (bfs D V u (k + 1)).card < r) (small : (bfs D V u k).card ≤ 2 * q)
     (proper : (Tl D V (bfs D V u) k).card < (bfs D V u k).card) :
     (bfs D V u (k+1)).card+1=r ∧ ∃ G ⊆ Yc D V (bfs D V u) k,
       2*q+2 ≤ (Yc D V (bfs D V u) k).card+G.card ∧

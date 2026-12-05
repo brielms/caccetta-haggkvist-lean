@@ -7,7 +7,7 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ExtMarkedPuncture
 private theorem local_degree_four {D : CH.Digraph} {V A B N : Finset ℕ} {q r e : ℕ}
     (free : QFree D V q) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (r10 : 10 ≤ r) (rq : r ≤ q) (av : A ⊆ V) (bv : B ⊆ V) (dis : Disjoint A B)
-    (small : A.card ≤ 2*r) (lo : 5 ≤ B.card) (hi : B.card ≤ r+1)
+    (small : A.card ≤ 2 * r) (lo : 5 ≤ B.card) (hi : B.card ≤ r + 1)
     (allowance : 1 ≤ e ∨ B.card ≤ q)
     (core : ∀ v ∈ A, outN D V v ⊆ A ∪ B)
     (row : ∀ v ∈ B, outN D V v ⊆ (A ∪ B) ∪ N) : r ≤ N.card+e := by
@@ -50,7 +50,7 @@ private theorem local_degree_four {D : CH.Digraph} {V A B N : Finset ℕ} {q r e
   have pos : ∀ v ∈ U, 1 ≤ (outN D U v).card := by
     intro v vu
     rcases mem_union.mp vu with va | vs
-    · exact (by decide : 1≤4).trans (high v va)
+    · exact (by decide : 1 ≤ 4).trans (high v va)
     · exact low v vs
   have sn : S.Nonempty := card_pos.mp (by omega)
   have ch := ExtCapstoneDegree.capstone_degree (d := 4) (q := q) (by decide) (by omega) (by omega)
@@ -71,12 +71,12 @@ private theorem local_degree_four {D : CH.Digraph} {V A B N : Finset ℕ} {q r e
 restarted segment may have any widths if together they have at most 2r vertices. -/
 theorem returned_floor_of_loss {D : CH.Digraph} {V : Finset ℕ} {u q r a k e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (k1 : 1 ≤ k) (budget : a+2+k+1 ≤ q)
-    (early : (puncture D V u (a+1)).card ≤ 2*r)
-    (wide : (bfs D V u (a+2)).card=q+1) (narrow : (bfs D V u (a+3)).card+1 ≤ r)
-    (segment : (∑ i ∈ Icc 1 (k-1), (bfs D V u (a+2+i)).card) ≤ 2*r)
-    (lo : 5 ≤ (bfs D V u (a+2+k)).card) (hi : (bfs D V u (a+2+k)).card ≤ r+1)
-    (allowance : 1 ≤ e ∨ (bfs D V u (a+2+k)).card ≤ q) :
+    (r10 : 10 ≤ r) (rq : r ≤ q) (k1 : 1 ≤ k) (budget : a + 2 + k+1 ≤ q)
+    (early : (puncture D V u (a + 1)).card ≤ 2 * r)
+    (wide : (bfs D V u (a + 2)).card = q + 1) (narrow : (bfs D V u (a + 3)).card + 1 ≤ r)
+    (segment : (∑ i ∈ Icc 1 (k - 1), (bfs D V u (a + 2 + i)).card) ≤ 2 * r)
+    (lo : 5 ≤ (bfs D V u (a + 2 + k)).card) (hi : (bfs D V u (a + 2 + k)).card ≤ r + 1)
+    (allowance : 1 ≤ e ∨ (bfs D V u (a + 2 + k)).card ≤ q) :
     r ≤ (bfs D V u (a+2+k+1)).card+e := by
   classical
   let P := fun i => bfs D V u (a+2+i)
@@ -113,11 +113,11 @@ theorem returned_floor_of_loss {D : CH.Digraph} {V : Finset ℕ} {u q r a k e : 
 
 theorem returned_wide_floor {D : CH.Digraph} {V : Finset ℕ} {u q r a k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (k1 : 1 ≤ k) (budget : a+2+k+1 ≤ q)
-    (early : (puncture D V u (a+1)).card ≤ 2*r)
-    (wide : (bfs D V u (a+2)).card=q+1) (narrow : (bfs D V u (a+3)).card+1 ≤ r)
-    (segment : (∑ i ∈ Icc 1 (k-1), (bfs D V u (a+2+i)).card) ≤ 2*r)
-    (lo : 5 ≤ (bfs D V u (a+2+k)).card) (hi : (bfs D V u (a+2+k)).card ≤ r+1) :
+    (r10 : 10 ≤ r) (rq : r ≤ q) (k1 : 1 ≤ k) (budget : a + 2 + k+1 ≤ q)
+    (early : (puncture D V u (a + 1)).card ≤ 2 * r)
+    (wide : (bfs D V u (a + 2)).card = q + 1) (narrow : (bfs D V u (a + 3)).card + 1 ≤ r)
+    (segment : (∑ i ∈ Icc 1 (k - 1), (bfs D V u (a + 2 + i)).card) ≤ 2 * r)
+    (lo : 5 ≤ (bfs D V u (a + 2 + k)).card) (hi : (bfs D V u (a + 2 + k)).card ≤ r + 1) :
     r ≤ (bfs D V u (a+2+k+1)).card+1 :=
   returned_floor_of_loss free hu deg r10 rq k1 budget early wide narrow segment lo hi (Or.inl le_rfl)
 

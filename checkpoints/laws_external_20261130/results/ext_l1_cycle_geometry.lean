@@ -24,7 +24,7 @@ theorem Circuit.on_cycle (c : Circuit D V C q g F) (i : ℕ) : F i ∈ C := by
 
 /-- One walk from a cycle position limits the number of cycle heads
 at its endpoint, including walks of length zero. -/
-theorem Circuit.out_cap (c : Circuit D V C q g F) {i x l : ℕ} (ig : i < g) (fit : l+1 ≤ q)
+theorem Circuit.out_cap (c : Circuit D V C q g F) {i x l : ℕ} (ig : i < g) (fit : l + 1 ≤ q)
     (path : Walk D V (F i) x l) : ((outN D V x) ∩ C).card ≤ l+(g-q) := by
   have subset : (outN D V x) ∩ C ⊆ (Icc 1 (l+(g-q))).image (fun a => F (i+a)) := by
     intro y ym
@@ -41,7 +41,7 @@ theorem Circuit.out_cap (c : Circuit D V C q g F) {i x l : ℕ} (ig : i < g) (fi
 /-- Many cycle positions with the same short distance to a vertex force
 that vertex to have no cycle head. -/
 theorem Circuit.blind (c : Circuit D V C q g F) {S : Finset ℕ} {x l : ℕ}
-    (sub : S ⊆ C) (big : l+(g-q) < S.card) (time : l+1 ≤ q)
+    (sub : S ⊆ C) (big : l + (g - q) < S.card) (time : l + 1 ≤ q)
     (reach : ∀ a ∈ S, Walk D V a x l) : ∀ y ∈ C, D x y ≠ true := by
   intro y yc edge
   obtain ⟨j,jg,rfl⟩ := c.rep yc
@@ -60,7 +60,7 @@ theorem Circuit.blind (c : Circuit D V C q g F) {S : Finset ℕ} {x l : ℕ}
 /-- More than d cycle positions contain a pair at circular gap at least d
 in both directions. Fold the two intervals near their least position. -/
 theorem gap_pair {I : Finset ℕ} {g d : ℕ} (rangeI : I ⊆ range g)
-    (large : d < I.card) (time : 2*d ≤ g) (d1 : 1 ≤ d) :
+    (large : d < I.card) (time : 2 * d ≤ g) (d1 : 1 ≤ d) :
     ∃ i ∈ I, ∃ j ∈ I, i < j ∧ d ≤ j-i ∧ (j-i)+d ≤ g := by
   classical
   by_contra! no
@@ -101,11 +101,11 @@ theorem gap_pair {I : Finset ℕ} {g d : ℕ} (rangeI : I ⊆ range g)
   omega
 
 theorem Circuit.two (c : Circuit D V C q g F) {S X : Finset ℕ} {r : ℕ}
-    (q3 : 3 ≤ q) (spacing : 2*(g-q+2) ≤ g) (sc : S ⊆ C) (large : g-q+2 < S.card)
+    (q3 : 3 ≤ q) (spacing : 2 * (g - q + 2) ≤ g) (sc : S ⊆ C) (large : g - q + 2 < S.card)
     (xv : X ⊆ V) (small : X.card ≤ q) (three : 3 ≤ X.card)
-    (price : X.card+(g-q) ≤ r+1)
+    (price : X.card + (g - q) ≤ r + 1)
     (rows : ∀ a ∈ S, r ≤ (outN D V a).card ∧ outN D V a ⊆ X ∪ C)
-    (head : ∀ x ∈ X, (∀ y ∈ C, D x y ≠ true) → ∃ y ∈ X, D x y=true) : False := by
+    (head : ∀ x ∈ X, (∀ y ∈ C, D x y ≠ true) → ∃ y ∈ X, D x y = true) : False := by
   classical
   let I := (range g).filter (fun i => F i ∈ S)
   have cover : S ⊆ I.image F := by

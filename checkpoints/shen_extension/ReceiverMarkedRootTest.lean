@@ -28,14 +28,14 @@ elab "expect_one_root" : tactic => do
       logInfo m!"PROBE roots={roots.size} in {← g.getTag}"
       unless roots.size==1 do throwError "expected one labelled root, found {roots.size}"
 
-theorem symbolic_family {n s : ℕ} {D : CH.Digraph} (_bad : Bad ⟨n,s,D⟩)
-    (small : n≤30) (deg : 10≤s) (cut : cutoff ⟨n,s,D⟩=3) : True := by
+theorem symbolic_family {n s : ℕ} {D : CH.Digraph} (_bad : Bad ⟨n, s, D⟩)
+    (small : n ≤ 30) (deg : 10 ≤ s) (cut : cutoff ⟨n, s, D⟩ = 3) : True := by
   replay_ch_typed_families
   expect_goals 2
   expect_one_root
   all_goals trivial
 
-theorem numeric_family {D : CH.Digraph} (_bad : Bad ⟨30,10,D⟩) : True := by
+theorem numeric_family {D : CH.Digraph} (_bad : Bad ⟨30, 10, D⟩) : True := by
   replay_ch_typed_families
   expect_goals 2
   expect_one_root

@@ -118,7 +118,7 @@ theorem step_of_trigger {q n} (X : Model q n) (hq : 2 ≤ q) {F L A z x j}
 theorem terminal_column {q n} (X : Model q n) (hq : 2 ≤ q) {F L A}
     (cl : Cycle X.D X.V q L) (ca : Cycle X.D X.V q A)
     (noTrigger : ∀ x j, ¬ Trigger X.D F L A x j) {j}
-    (high : (q:ℝ)+1 < ReceiverMixture.count q (graph X.D (insert L F)) A j) :
+    (high : (q : ℝ) + 1 < ReceiverMixture.count q (graph X.D (insert L F)) A j) :
     2 ≤ (inN (graph X.D F) A j).card ∨
       ((inN (graph X.D F) A j).card = 1 ∧ (∃ x ∈ A, (x,j) ∈ added X.D F L) ∧
         ∀ b ∈ A, graph X.D F j b ≠ true) := by

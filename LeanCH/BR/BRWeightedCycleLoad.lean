@@ -37,13 +37,13 @@ theorem gapLoad_cycle_parent_bound {D : CH.Digraph} {V M T : Finset ℕ}
     intro b hb
     have hpb := hp b (hTV hb)
     by_cases h : z ∈ outGap D V (u b) b
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have hub : u b ∈ inN D M z := mem_inN.mpr ⟨hu b hb, (mem_outGap.mp h).2.1⟩
       have hs := Finset.single_le_sum
         (f := fun v => if D b v = true then p b else 0)
         (fun v _ => by split_ifs <;> positivity) hub
       simpa only [harc b hb, ite_true] using hs
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       exact Finset.sum_nonneg (fun v _ => by split_ifs <;> positivity)
   have hT := Finset.sum_le_sum ht
   have hV : (∑ b ∈ T, ∑ v ∈ inN D M z, if D b v = true then p b else 0) ≤

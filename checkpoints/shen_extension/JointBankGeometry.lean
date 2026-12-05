@@ -6,8 +6,8 @@ open Finset BRq2 BRq3 BR45 BypassRepair RemoteParentPacking
 
 /-- In any backward walk, the missed heads charged at different steps of a
 window are disjoint. The choice of predecessor at each step is unrestricted. -/
-theorem unrestricted_window {D V q s} (reg : OutEq s D V) (room : V.card ≤ q*s)
-    {v : ℕ → ℕ} (live : ∀ i, v i ∈ V) (edge : ∀ i, D (v (i+1)) (v i) = true) (a : ℕ) :
+theorem unrestricted_window {D V q s} (reg : OutEq s D V) (room : V.card ≤ q * s)
+    {v : ℕ → ℕ} (live : ∀ i, v i ∈ V) (edge : ∀ i, D (v (i + 1)) (v i) = true) (a : ℕ) :
     s ≤ ∑ i ∈ range (q+1), (outN D V (v (a+i+1)) \ missed D V q (v (a+i))).card := by
   classical
   let H := fun i => outN D V (v (a+i+1))
@@ -47,7 +47,7 @@ theorem unrestricted_window {D V q s} (reg : OutEq s D V) (room : V.card ≤ q*s
   omega
 
 theorem chain_through_arc {q s} (X : ShenMinimumOrder.Source q s) (hq : 2 ≤ q)
-    (hs : 0 < s) (reg : OutEq s X.D X.V) (room : X.V.card ≤ q*s)
+    (hs : 0 < s) (reg : OutEq s X.D X.V) (room : X.V.card ≤ q * s)
     {x p z} (xv : x ∈ X.V) (pv : p ∈ X.V) (zv : z ∈ X.V)
     (xp : X.D x p = true) (pz : X.D p z = true) :
     ∃ v : ℕ → ℕ, v 2 = x ∧ v 1 = p ∧ (∀ i, X.D (v (i+1)) (v i) = true) ∧
@@ -75,13 +75,13 @@ theorem chain_through_arc {q s} (X : ShenMinimumOrder.Source q s) (hq : 2 ≤ q)
 /-- Extend two designated heads of the marked row together with prescribed
 additional labels while retaining a second row that loses at least two heads. -/
 theorem extend_joint_bank_at {q s} {X : ShenMinimumOrder.Source q s}
-    (hq : 2 ≤ q) (hs : 4 ≤ s) (reg : OutEq s X.D X.V) (room : X.V.card ≤ q*s)
-    {b x j p z : ℕ} (size : b = X.V.card-q*(s-1)) (lower : 2 ≤ b)
-    (space : b+s+1 ≤ X.V.card) (xv : x ∈ X.V) (jv : j ∈ X.V)
+    (hq : 2 ≤ q) (hs : 4 ≤ s) (reg : OutEq s X.D X.V) (room : X.V.card ≤ q * s)
+    {b x j p z : ℕ} (size : b = X.V.card - q * (s - 1)) (lower : 2 ≤ b)
+    (space : b + s + 1 ≤ X.V.card) (xv : x ∈ X.V) (jv : j ∈ X.V)
     (zv : z ∈ X.V) (pz : X.D p z = true) (fresh : X.D x z ≠ true)
     {T K : Finset ℕ} (heads : T ⊆ outN X.D X.V x) (two : T.card = 2)
     (pt : p ∈ T) (jt : j ∉ T)
-    (keep : K ⊆ X.V \ (outN X.D X.V x ∪ {x,z,j})) (fit : K.card ≤ b-2)
+    (keep : K ⊆ X.V \ (outN X.D X.V x ∪ {x,z,j})) (fit : K.card ≤ b - 2)
     (other : 2 ≤ (outN X.D (T ∪ K) j).card) :
     ∃ B, Marked X ⟨B,x,p,z⟩ ∧ j ∈ X.V \ B ∧ (outN X.D (X.V \ B) j).card < s-1 := by
   classical
@@ -153,13 +153,13 @@ theorem extend_joint_bank_at {q s} {X : ShenMinimumOrder.Source q s}
     mem_sdiff.mpr ⟨zv,zB⟩,xp,pz,fresh,dx,chain⟩,mem_sdiff.mpr ⟨jv,jB⟩,dj⟩
 
 theorem extend_joint_bank {q s} {X : ShenMinimumOrder.Source q s}
-    (hq : 2 ≤ q) (hs : 4 ≤ s) (reg : OutEq s X.D X.V) (room : X.V.card ≤ q*s)
-    {b x j p z : ℕ} (size : b = X.V.card-q*(s-1)) (lower : 2 ≤ b)
-    (space : b+s+1 ≤ X.V.card) (xv : x ∈ X.V) (jv : j ∈ X.V) (jne : j ≠ x)
+    (hq : 2 ≤ q) (hs : 4 ≤ s) (reg : OutEq s X.D X.V) (room : X.V.card ≤ q * s)
+    {b x j p z : ℕ} (size : b = X.V.card - q * (s - 1)) (lower : 2 ≤ b)
+    (space : b + s + 1 ≤ X.V.card) (xv : x ∈ X.V) (jv : j ∈ X.V) (jne : j ≠ x)
     (zv : z ∈ X.V) (pz : X.D p z = true) (fresh : X.D x z ≠ true)
     {T K : Finset ℕ} (heads : T ⊆ outN X.D X.V x) (two : T.card = 2)
     (pt : p ∈ T) (jt : j ∉ T)
-    (keep : K ⊆ X.V \ (outN X.D X.V x ∪ {x,z,j})) (fit : K.card ≤ b-2)
+    (keep : K ⊆ X.V \ (outN X.D X.V x ∪ {x,z,j})) (fit : K.card ≤ b - 2)
     (other : 2 ≤ (outN X.D (T ∪ K) j).card) :
     ∃ m, Marked X m ∧ JointShort X m := by
   obtain ⟨B,marked,jb,short⟩ := extend_joint_bank_at hq hs reg room size lower space xv jv

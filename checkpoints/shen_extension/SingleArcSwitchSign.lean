@@ -13,17 +13,17 @@ private def spike (a : I) (c : ℝ) (i : I) := if i=a then c else 0
 /-- Add at (a,b) and (k,v), remove at (a,v) and (k,b), with coefficients
 chosen to preserve the original row and column laws. At uniform weights the
 four changes have the same magnitude. -/
-noncomputable def switch (R : Matrix I I ℝ) (w p : I→ℝ) (t : ℝ) (a b v k : I) :=
+noncomputable def switch (R : Matrix I I ℝ) (w p : I → ℝ) (t : ℝ) (a b v k : I) :=
   R + replicateCol Unit (spike a t - spike k (t*p a/p k)) *
       replicateRow Unit (spike b 1 - spike v (w b/w v))
 
 omit [Fintype I] [DecidableEq I] in
-private theorem outer_entry (u h : I→ℝ) (i j : I) :
+private theorem outer_entry (u h : I → ℝ) (i j : I) :
     (replicateCol Unit u * replicateRow Unit h) i j = u i*h j := by
   simp [Matrix.mul_apply,replicateCol,replicateRow]
 
-theorem balance (R : Matrix I I ℝ) (w p : I→ℝ) (t : ℝ) (a b v k : I)
-    (wv : w v≠0) (pk : p k≠0) :
+theorem balance (R : Matrix I I ℝ) (w p : I → ℝ) (t : ℝ) (a b v k : I)
+    (wv : w v ≠ 0) (pk : p k ≠ 0) :
     switch R w p t a b v k *ᵥ w=R *ᵥ w ∧ p ᵥ* switch R w p t a b v k=p ᵥ* R := by
   let u := spike a t - spike k (t*p a/p k)
   let h := spike b 1 - spike v (w b/w v)
@@ -46,8 +46,8 @@ theorem balance (R : Matrix I I ℝ) (w p : I→ℝ) (t : ℝ) (a b v k : I)
 
 /-- Direct determinant test for the interior entry. No safety, smaller-order
 induction, or sign assumptions about the child are used. -/
-theorem determinant {R : Matrix I I ℝ} (unit : IsUnit R.det) (w p : I→ℝ)
-    (t : ℝ) (a b v k : I) (wv : w v≠0) (pk : p k≠0) :
+theorem determinant {R : Matrix I I ℝ} (unit : IsUnit R.det) (w p : I → ℝ)
+    (t : ℝ) (a b v k : I) (wv : w v ≠ 0) (pk : p k ≠ 0) :
     (switch R w p t a b v k).det * (w v*p k) = R.det * test R⁻¹ w p t a b v k := by
   have det1 (B : Matrix Unit Unit ℝ) : B.det=B () () := Matrix.det_unique B
   rw [switch,det_add_replicateCol_mul_replicateRow unit,det1,Matrix.add_apply,Matrix.one_apply_eq]
@@ -65,10 +65,10 @@ theorem determinant {R : Matrix I I ℝ} (unit : IsUnit R.det) (w p : I→ℝ)
 
 /-- A nonpositive entry occurs precisely when the balanced switch passes
 through a singular matrix by the time the full insertion weight is reached. -/
-theorem sign_iff {R : Matrix I I ℝ} (unit : IsUnit R.det) (w p : I→ℝ)
-    (q : ℝ) (a b v k : I) (wv : 0<w v) (pk : 0<p k) :
+theorem sign_iff {R : Matrix I I ℝ} (unit : IsUnit R.det) (w p : I → ℝ)
+    (q : ℝ) (a b v k : I) (wv : 0 < w v) (pk : 0 < p k) :
     test R⁻¹ w p q a b v k ≤ 0 ↔
-      ∃ s : ℝ, 0<s ∧ s≤1 ∧ (switch R w p (s*q) a b v k).det=0 := by
+      ∃ s : ℝ, 0<s ∧ s ≤ 1 ∧ (switch R w p (s*q) a b v k).det=0 := by
   let A := w v*p k
   let T := test R⁻¹ w p q a b v k
   have pos : 0<A := mul_pos wv pk
@@ -80,7 +80,7 @@ theorem sign_iff {R : Matrix I I ℝ} (unit : IsUnit R.det) (w p : I→ℝ)
     constructor
     · intro h; rw [h,zero_mul] at eq; exact (mul_eq_zero.mp eq.symm).resolve_left unit.ne_zero
     · intro h; rw [h,mul_zero] at eq; exact (mul_eq_zero.mp eq).resolve_right pos.ne'
-  change T≤0 ↔ _
+  change T ≤ 0 ↔ _
   constructor
   · intro ht
     have pd : 0<A-T := by linarith
@@ -88,7 +88,7 @@ theorem sign_iff {R : Matrix I I ℝ} (unit : IsUnit R.det) (w p : I→ℝ)
     field_simp [pd.ne']; ring
   · rintro ⟨s,sp,le,root⟩
     have z := (zero s).mp root
-    exact nonpos_of_mul_nonpos_right (show s*T≤0 by linarith only [z,mul_nonneg (sub_nonneg.mpr le) pos.le]) sp
+    exact nonpos_of_mul_nonpos_right (show s*T ≤ 0 by linarith only [z,mul_nonneg (sub_nonneg.mpr le) pos.le]) sp
 
 end Matrix
 

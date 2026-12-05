@@ -19,7 +19,7 @@ namespace LeanCH.BR.WideQuotaWindow
 open Finset BRq2 BRq3 CHRuleCatalog BypassRepair GuardedFamilyRules ProjectedQuotaTransfer
 
 /-- The order bound at degree `d`, from the host exclusion one degree down. -/
-theorem order_bound {q d : ℕ} (two : 2 ≤ d) (wide : d ≤ q) (lower : NoHost q (d-1)) :
+theorem order_bound {q d : ℕ} (two : 2 ≤ d) (wide : d ≤ q) (lower : NoHost q (d - 1)) :
     OrderBound q d (q*(d-1)+2) :=
   ⟨by omega, fun _ _ free live degree => by
     have := BankAverage.wide_cutoff_order free degree live two wide lower
@@ -35,7 +35,7 @@ instance {n r q quotaLimit} : Decidable (Window n r q quotaLimit) := by
   infer_instance
 
 theorem excluded {p : Input} {quotaLimit} (bad : Bad p)
-    (known : ∀k,k<quotaLimit → NoHost (cutoff p) k) : ¬Window p.n p.s (cutoff p) quotaLimit := by
+    (known : ∀ k, k < quotaLimit → NoHost (cutoff p) k) : ¬Window p.n p.s (cutoff p) quotaLimit := by
   rintro ⟨d,dm,room,fits⟩
   obtain ⟨two,cap⟩ := mem_Icc.mp dm
   exact forbidden bad

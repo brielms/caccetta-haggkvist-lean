@@ -8,9 +8,9 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ClaudeLawS6 ExtWideTopCore
 equality and complete adjacency from the wide layer to the dip. -/
 theorem adjacent_dip_fan {D : CH.Digraph} {V : Finset ℕ} {u q r w : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (w2 : 2 ≤ w) (half : w ≤ (r+1)/2)
-    (flat : ∀ i, 1 ≤ i → i < w → (bfs D V u i).card=r)
-    (wide : (bfs D V u w).card=r+1) (dip : (bfs D V u (w+1)).card+1 ≤ r) :
+    (r10 : 10 ≤ r) (rq : r ≤ q) (w2 : 2 ≤ w) (half : w ≤ (r + 1) / 2)
+    (flat : ∀ i, 1 ≤ i → i < w → (bfs D V u i).card = r)
+    (wide : (bfs D V u w).card = r + 1) (dip : (bfs D V u (w + 1)).card + 1 ≤ r) :
     q=r ∧ (bfs D V u (w+1)).card+1=r ∧
       ∀ v ∈ bfs D V u w, ∀ z ∈ bfs D V u (w+1), D v z=true := by
   classical
@@ -40,12 +40,12 @@ length. Every subsequent flat run ending with a layer of width at most r
 has successor at least r. This includes the dip itself as the final layer. -/
 theorem adjacent_dip_suffix_floor {D : CH.Digraph} {V : Finset ℕ} {u q r a h : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (half : a+2 ≤ (r+1)/2) (h1 : 1 ≤ h)
-    (range : a+2+h+2 ≤ q)
-    (flat : ∀ i, 1 ≤ i → i < a+2 → (bfs D V u i).card=r)
-    (wide : (bfs D V u (a+2)).card=r+1) (dip : (bfs D V u (a+3)).card+1 ≤ r)
-    (afterDip : ∀ i, 2 ≤ i → i < h → (bfs D V u (a+2+i)).card=r)
-    (top : (bfs D V u (a+2+h)).card ≤ r) : r ≤ (bfs D V u (a+2+h+1)).card := by
+    (r10 : 10 ≤ r) (rq : r ≤ q) (half : a + 2 ≤ (r + 1) / 2) (h1 : 1 ≤ h)
+    (range : a + 2 + h+2 ≤ q)
+    (flat : ∀ i, 1 ≤ i → i < a + 2 → (bfs D V u i).card = r)
+    (wide : (bfs D V u (a + 2)).card = r + 1) (dip : (bfs D V u (a + 3)).card + 1 ≤ r)
+    (afterDip : ∀ i, 2 ≤ i → i < h → (bfs D V u (a + 2 + i)).card = r)
+    (top : (bfs D V u (a + 2 + h)).card ≤ r) : r ≤ (bfs D V u (a+2+h+1)).card := by
   classical
   let L := bfs D V u
   obtain ⟨qr,exactDip,fan⟩ := adjacent_dip_fan free hu deg r10 rq (by omega) half flat wide dip

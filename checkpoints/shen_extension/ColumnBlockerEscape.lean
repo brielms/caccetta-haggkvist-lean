@@ -11,7 +11,7 @@ private theorem entry {D : CH.Digraph} {V : Finset ℕ} {p v x : ℕ}
 
 private theorem triangle {D : CH.Digraph} {V : Finset ℕ} (safe : QFree D V 3)
     {x y z} (hx : x ∈ V) (hy : y ∈ V) (hz : z ∈ V)
-    (xy : D x y=true) (yz : D y z=true) (zx : D z x=true) : False :=
+    (xy : D x y = true) (yz : D y z = true) (zx : D z x = true) : False :=
   safe x 3 (by decide) (by decide) (.step hy xy (.step hz yz (.step hx zx (.refl x))))
 
 /-- B is disjoint from both A and C. An extra vertex outside all three
@@ -32,7 +32,7 @@ private theorem overlap {V A B C : Finset ℕ} {b s : ℕ}
 /-- Two successive column matches force many arcs into unmatched columns.
 All neighborhoods and witnesses belong to the original graph. -/
 theorem local_counts {D : CH.Digraph} {V : Finset ℕ} {s a b c : ℕ}
-    (safe : QFree D V 3) (degree : ∀ v ∈ V, s ≤ (outN D V v).card) (pos : 0<s)
+    (safe : QFree D V 3) (degree : ∀ v ∈ V, s ≤ (outN D V v).card) (pos : 0 < s)
     (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V)
     (ab : outN D V b = inN D V a) (bc : outN D V c = inN D V b)
     (manyC : s ≤ (inN D V c).card) :
@@ -79,8 +79,8 @@ theorem local_counts {D : CH.Digraph} {V : Finset ℕ} {s a b c : ℕ}
 
 /-- At critical order there is a particular z→a with unmatched column. -/
 theorem local_unmatched {D : CH.Digraph} {V : Finset ℕ} {s a b c : ℕ}
-    (safe : QFree D V 3) (degree : ∀ v ∈ V, s ≤ (outN D V v).card) (pos : 0<s)
-    (small : V.card ≤ 3*s) (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V)
+    (safe : QFree D V 3) (degree : ∀ v ∈ V, s ≤ (outN D V v).card) (pos : 0 < s)
+    (small : V.card ≤ 3 * s) (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V)
     (ab : outN D V b = inN D V a) (bc : outN D V c = inN D V b)
     (manyC : s ≤ (inN D V c).card) :
     ∃ x ∈ inN D V a ∩ inN D V c, ∃ z ∈ inN D V a ∩ outN D V x,

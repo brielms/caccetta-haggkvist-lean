@@ -55,7 +55,7 @@ private theorem carrier_cycle {D V q t p} (hq : 1 ≤ q) (free : QFree D V q)
 
 private theorem no_earlier {D V q t p r i j} (free : QFree D V q)
     (hp : ReturnPath D V q t p) (hr : ReturnPath D V q t r)
-    (ij : i<j) (jl : j<q+1) (same : p i = r j) : False := by
+    (ij : i < j) (jl : j < q + 1) (same : p i = r j) : False := by
   have pre := walk_between hp.2.2 (Nat.zero_le i) (show i ≤ q+1 by omega)
   have post := walk_between hr.2.2 (show j ≤ q+1 by omega) le_rfl
   rw [hp.1,same] at pre
@@ -144,7 +144,7 @@ theorem on_model {q budget} (X : Model q budget) (hq : 2 ≤ q) {t} (tv : t ∈ 
 
 /-- From arbitrary CH input, pick one normalized model and, for each receiver,
 pick its two cycles before the label to delete is supplied. -/
-theorem from_input {n r q D} (hn : 0 < n) (hq : 2 ≤ q) (order : n ≤ q*r)
+theorem from_input {n r q D} (hn : 0 < n) (hq : 2 ≤ q) (order : n ≤ q * r)
     (loop : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n r)
     (no : ¬CH.HasDirectedCycleAtMost D n q) :
     ∃ X : Model q n, ∀ t ∈ X.V, ∃ A B,

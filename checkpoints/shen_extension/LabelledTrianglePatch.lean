@@ -53,7 +53,7 @@ theorem repair_of_shape {D : CH.Digraph} {U : Finset ℕ} {t : ℕ} (v : ι ↪ 
     (free : QFree D U 3) (inside : ∀ i, v i ∈ U)
     (internal : ∀ i k, D (v i) (v k) = true → allowed i k = true)
     (need : ∀ i ∈ shortRows, t ≤ (outN D U (v i)).card + 1)
-    (spare : ∀ i ∉ shortRows, t+1 ≤ (outN D U (v i)).card)
+    (spare : ∀ i ∉ shortRows, t + 1 ≤ (outN D U (v i)).card)
     (pay : ∀ m ∈ U, (∀ i, m ≠ v i) → t + (chargesOf gains D v m).card ≤ (outN D U m).card) :
     ∃ E : CH.Digraph, QFree E U 3 ∧ (∀ i, ∀ h ∈ gains i, E (v i) (v h) = true) ∧
       ∀ m ∈ U, t ≤ (outN E U m).card := by

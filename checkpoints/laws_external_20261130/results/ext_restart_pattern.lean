@@ -49,7 +49,7 @@ theorem peelPat_sound {q r : ℕ} {X : List ℕ → ℕ → Bool} (hx : SoundX q
   apply hx F U g ys last fq fd gu rootdeg _ _ flag
   · intro i il
     have ih : i<h := by omega
-    rw [← bfs_pos (by omega : i+1≠0)]
+    rw [← bfs_pos (by omega : i+1 ≠ 0)]
     rw [List.getD_eq_getElem?_getD,List.getElem?_eq_getElem il]
     simp only [Option.getD_some]
     by_cases iz : i=0
@@ -57,7 +57,7 @@ theorem peelPat_sound {q r : ℕ} {X : List ℕ → ℕ → Bool} (hx : SoundX q
       simpa [ys,shifted] using first
     · rw [shift (i+1) (by omega) (by omega),exactWidth (by omega) (by change w+(i+1) ≤ ws.length; omega)]
       simp [ys,shifted,iz,Nat.add_assoc,w]
-  · rw [← bfs_pos (by omega : ys.length+1≠0),len,shift (h+1) (by omega) le_rfl]
+  · rw [← bfs_pos (by omega : ys.length+1 ≠ 0),len,shift (h+1) (by omega) le_rfl]
     rw [show a+2+(h+1)=ws.length+1 by change w+(h+1)=_; omega,bfs_pos (by omega)]
     exact bound
 

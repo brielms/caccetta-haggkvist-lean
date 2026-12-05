@@ -58,9 +58,9 @@ theorem near_of_boundaryRegular {q d : ℕ} (br : Compose.Boundary.BoundaryRegul
 variable {q r : ℕ}
 
 /-- **The lone child closes from root boundary regularity one degree down.** -/
-@[aesop safe forward (immediate := [br,hq,hr,cell,lone]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [br, hq, hr, cell, lone]) (rule_sets := [CHGraphFamilies])]
 theorem lone_exit_boundaryRegular {X : ShenMinimumOrder.Source q r} {m : Cell}
-    (br : Compose.Boundary.BoundaryRegular q (r-1)) (hq : 1 ≤ q) (hr : 3 ≤ r)
+    (br : Compose.Boundary.BoundaryRegular q (r - 1)) (hq : 1 ≤ q) (hr : 3 ≤ r)
     (cell : Marked X m) (lone : LoneBlocked X m) : False :=
   lone_exit_inRegular (inRegular_of_boundaryRegular hq br) hq hr cell lone
 

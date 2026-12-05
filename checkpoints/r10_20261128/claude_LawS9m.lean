@@ -130,7 +130,7 @@ theorem fan_chain (H : GP D V L q r k u) {C : ℕ}
     (big : ∀ ℓ, 1 ≤ ℓ → ℓ ≤ k - 1 → 2 * (L ℓ).card ≤ C * (C + 1))
     {P c : ℕ} (P2 : 2 ≤ P) (Pk : P ≤ k - 1)
     (flo : ∀ ℓ, 1 ≤ ℓ → ℓ ≤ P - 1 → r ≤ (Yc D V L ℓ).card + 1)
-    (tqS : TS D V L (P-1) + (L P).card + 1 ≤ q)
+    (tqS : TS D V L (P - 1) + (L P).card + 1 ≤ q)
     (cm : c ∈ L P) (ct : ¬ outN D V c ⊆ L P ∪ L (P+1)) :
     ∃ σ ∈ Yc D V L (P-1), outN D V σ ⊆ L P ∧ ∀ x ∈ L P, ∀ t, Walk D (L P) x c t → ¬ D σ x = true := by
   classical
@@ -148,7 +148,7 @@ theorem fan_chain_card (H : GP D V L q r k u) {C : ℕ}
     (big : ∀ ℓ, 1 ≤ ℓ → ℓ ≤ k - 1 → 2 * (L ℓ).card ≤ C * (C + 1))
     {P c : ℕ} (P2 : 2 ≤ P) (Pk : P ≤ k - 1)
     (flo : ∀ ℓ, 1 ≤ ℓ → ℓ ≤ P - 1 → r ≤ (Yc D V L ℓ).card + 1)
-    (tqS : TS D V L (P-1) + (L P).card + 1 ≤ q)
+    (tqS : TS D V L (P - 1) + (L P).card + 1 ≤ q)
     (cm : c ∈ L P) (ct : ¬ outN D V c ⊆ L P ∪ L (P+1)) :
     (Rm D L P c).card + r ≤ (L P).card := by
   classical

@@ -4,26 +4,26 @@ open Finset BRq2 BRq3 BR45 BRsGen SinkReturnAncestors
 
 /-- Remove the returning labels and their possible second origin, preserving
 access from every first-shell sink and the identities of the return arcs. -/
-theorem partition {D V X Y q r} (free : QFree D V q) (xv : X⊆V) (yv : Y⊆V)
-    (apart : Disjoint X Y) (dx : X.card=r) (dy : Y.card=r+1) (time : r+1≤q) (hr : 7≤r)
-    (budget : ∀s∈X,Sink D X s → (Y\outN D V s).card≤1)
-    (rank : ∀x∈X,r≤(outN D (X∪Y) x).card) :
-    ∃E⊆Y, returning D X Y⊆E ∧ E.card≤max 2 (sinks D X).card ∧
-      (∀a∈Y\E,∀e∈E,D a e≠true) ∧
-      (∀s∈X,Sink D X s → (outN D (Y\E) s).Nonempty) ∧
-      ∀e∈E,(∃x∈X,D e x=true) ∨
-        ∃y∈Y,∃x∈X,D e y=true ∧ D y x=true ∧ Y\E⊆outN D V x := by
+theorem partition {D V X Y q r} (free : QFree D V q) (xv : X ⊆ V) (yv : Y ⊆ V)
+    (apart : Disjoint X Y) (dx : X.card = r) (dy : Y.card = r + 1) (time : r + 1 ≤ q) (hr : 7 ≤ r)
+    (budget : ∀ s ∈ X, Sink D X s → (Y \ outN D V s).card ≤ 1)
+    (rank : ∀ x ∈ X, r ≤ (outN D (X ∪ Y) x).card) :
+    ∃E ⊆ Y, returning D X Y ⊆ E ∧ E.card ≤ max 2 (sinks D X).card ∧
+      (∀a ∈ Y\E,∀e ∈ E,D a e ≠ true) ∧
+      (∀s ∈ X,Sink D X s → (outN D (Y\E) s).Nonempty) ∧
+      ∀e ∈ E,(∃x ∈ X,D e x=true) ∨
+        ∃y ∈ Y,∃x ∈ X,D e y=true ∧ D y x=true ∧ Y\E ⊆ outN D V x := by
   classical
   obtain ⟨size,a,am,head⟩ := shared_entry free xv yv (by omega) (by omega) budget
-  by_cases earlier : ∃b∈Y,∃y∈returning D X Y,D b y=true
+  by_cases earlier : ∃b ∈ Y,∃y ∈ returning D X Y,D b y=true
   · obtain ⟨b,bm,y,ym,byArc⟩ := earlier
     obtain ⟨yy,x,xh⟩ := mem_filter.mp ym
     have xm := outN_subset xh
     have yx := (mem_outN.mp xh).2
     have ⟨only,missing,avoid⟩ := parentful free xv yv apart dx dy time (by omega) budget (rank x xm) xm yy bm yx byArc
-    have ne : b≠y := fun eq=>loopfree free (by omega) (yv yy) (eq ▸ byArc)
+    have ne : b ≠ y := fun eq=>loopfree free (by omega) (yv yy) (eq ▸ byArc)
     have two : ({b,y} : Finset ℕ).card=2 := by simp [ne]
-    have sub : ({b,y} : Finset ℕ)⊆Y := by intro v vm; rcases mem_insert.mp vm with eq | one; exacts [eq ▸ bm, (mem_singleton.mp one) ▸ yy]
+    have sub : ({b,y} : Finset ℕ) ⊆ Y := by intro v vm; rcases mem_insert.mp vm with eq | one; exacts [eq ▸ bm, (mem_singleton.mp one) ▸ yy]
     refine ⟨{b,y},sub,by simp [only],by omega,?_,?_,?_⟩
     · intro v vm e em
       rcases mem_insert.mp em with eq|eq
@@ -31,7 +31,7 @@ theorem partition {D V X Y q r} (free : QFree D V q) (xv : X⊆V) (yv : Y⊆V)
       · exact (mem_singleton.mp eq) ▸ (avoid v vm).2
     · intro s sm stop
       by_contra none
-      have bad : Y\{b,y}⊆Y\outN D V s := by
+      have bad : Y\{b,y} ⊆ Y\outN D V s := by
         intro v vm
         exact mem_sdiff.mpr ⟨(mem_sdiff.mp vm).1,fun hit=>none ⟨v,mem_outN.mpr ⟨vm,(mem_outN.mp hit).2⟩⟩⟩
       have le := (card_le_card bad).trans (budget s sm stop)

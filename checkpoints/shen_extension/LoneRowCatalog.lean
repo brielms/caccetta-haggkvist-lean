@@ -15,7 +15,7 @@ attribute [aesop safe forward (immediate := [hq,none,cell,band,kc]) (rule_sets :
 ch_family_split_result band_column_parent
 
 /-- Reuse the surviving column already marked by the repair. -/
-@[aesop safe forward (immediate := [hq,cell]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [hq, cell]) (rule_sets := [CHGraphFamilies])]
 theorem target_column {q r} {X : ShenMinimumOrder.Source q r} {m : Cell}
     (hq : 2 ≤ q) (cell : Marked X m) : m.target ∈ cols X.D (X.V \ m.bank) m.x := by
   refine mem_cols.mpr ⟨cell.zu, ?_, cell.fresh⟩
@@ -23,18 +23,18 @@ theorem target_column {q r} {X : ShenMinimumOrder.Source q r} {m : Cell}
   exact digonfree X.free hq (cell.sub cell.erased) (mem_sdiff.mp cell.xu).1
     (eq ▸ cell.pz) cell.xp
 
-@[aesop safe forward (immediate := [hq,cell,mark,bill,order]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [hq, cell, mark, bill, order]) (rule_sets := [CHGraphFamilies])]
 theorem order_if_bill {q r n} {X : ShenMinimumOrder.Source q r} {m : Cell} {y h}
-    (hq : 2 ≤ q) (cell : Marked X m) (mark : LostAt X.D (X.V \ m.bank) m.bank (r-1) m.x y h)
+    (hq : 2 ≤ q) (cell : Marked X m) (mark : LostAt X.D (X.V \ m.bank) m.bank (r - 1) m.x y h)
     (bill : 2 ≤ (outN X.D m.bank h).card + (if X.D h m.x = true then 1 else 0))
     (order : X.V.card ≤ n) : q*(r-1)+3 ≤ n :=
   descendant_slots_floor hq cell mark.erased bill order
 
 /-- The complement of the bill forces both debts at the original labels. -/
-@[aesop safe forward (immediate := [hq,none,cell,lone,mark,unpaid]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [hq, none, cell, lone, mark, unpaid]) (rule_sets := [CHGraphFamilies])]
 theorem swapped_column {q r} {X : ShenMinimumOrder.Source q r} {m : Cell} {y h}
-    (hq : 2 ≤ q) (none : NoHost q (r-1)) (cell : Marked X m) (lone : LoneBlocked X m)
-    (mark : LostAt X.D (X.V \ m.bank) m.bank (r-1) m.x y h)
+    (hq : 2 ≤ q) (none : NoHost q (r - 1)) (cell : Marked X m) (lone : LoneBlocked X m)
+    (mark : LostAt X.D (X.V \ m.bank) m.bank (r - 1) m.x y h)
     (unpaid : ¬ 2 ≤ (outN X.D m.bank h).card + (if X.D h m.x = true then 1 else 0)) :
     SwapReturn X.D X.V m.bank q (r-1) m.x h ∧
       ∃ k ∈ cols X.D (X.V \ m.bank) m.x, X.D h k = true ∧

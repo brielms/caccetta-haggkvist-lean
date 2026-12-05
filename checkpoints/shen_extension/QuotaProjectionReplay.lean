@@ -29,7 +29,7 @@ macro "check_quota_ranges" p:ident bad:ident degree:ident region:ident : tactic 
   ))
 
 /-- Older downstream interface types retain this elaborated index. -/
-private abbrev projectionIndex {d : ℕ} {P : Input → Prop} (_ : ∀{p : Input},Bad p → p.s=d → P p) := d
+private abbrev projectionIndex {d : ℕ} {P : Input → Prop} (_ : ∀ {p : Input}, Bad p → p.s = d → P p) := d
 
 private abbrev literalDegree {d : ℕ} (_ : ∀ (n : ℕ) (D : CH.Digraph), 0 < n →
     CH.Loopless D n → CH.MinOutdegreeAtLeast D n d →
@@ -47,12 +47,12 @@ private abbrev quotaIndex {d : ℕ} (_ : ClosedQuota d) := d
 /-- On each actual input, including descendants, use the completed
 projection with the generic quota-transfer rule. -/
 theorem replay_completed_quota {p : Input} (bad : Bad p) :
-    quotaIndex from_recorded_projection≤p.s →
+    quotaIndex from_recorded_projection ≤ p.s →
       quotaIndex from_recorded_projection*cutoff p+p.s<p.n+quotaIndex from_recorded_projection :=
   extend_quota bad from_recorded_projection
 
 theorem replay_completed_floor {p : Input} (bad : Bad p) :
-    quotaIndex from_recorded_projection+1≤p.s := by
+    quotaIndex from_recorded_projection+1 ≤ p.s := by
   have lower := (remaining_from_run p bad).2.1
   rcases VerifiedDegreeFrontier.cycle_or_remaining p.D bad.order lower bad.loopless bad.degree with closed|prior
   · exact (bad.missing closed).elim

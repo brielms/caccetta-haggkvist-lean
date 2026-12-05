@@ -91,11 +91,11 @@ private theorem split_row {D : CH.Digraph} {U S : Finset ℕ} (sub : S ⊆ U) (x
 /-- At order 3d+2, a set containing all short cycles with no common external
 parent contracts to order 3d if its second growth leaves d labels outside. -/
 theorem critical_contraction {D : CH.Digraph} {U S : Finset ℕ} {d : ℕ}
-    (order : U.card = 3*d+2) (sub : S ⊆ U) (three : 3 ≤ S.card)
+    (order : U.card = 3 * d + 2) (sub : S ⊆ U) (three : 3 ≤ S.card)
     (safe : QFree D (U \ S) 3)
-    (degree : ∀ x ∈ U \ S, d+1 ≤ (outN D U x).card)
+    (degree : ∀ x ∈ U \ S, d + 1 ≤ (outN D U x).card)
     (miss : ∀ x ∈ U \ S, (outN D S x).card < S.card)
-    (size : (grow D U (grow D U S)).card ≤ 2*d+2) :
+    (size : (grow D U (grow D U S)).card ≤ 2 * d + 2) :
     ∃ E X, X.Nonempty ∧ X.card = 3*d ∧ QFree E X 3 ∧ ∀ x ∈ X, d ≤ (outN E X x).card := by
   let W := U \ S
   let F := grow D U S
@@ -154,9 +154,9 @@ theorem critical_contraction {D : CH.Digraph} {U S : Finset ℕ} {d : ℕ}
 
 /-- The exact lower-degree law bars the specified small second growth. -/
 theorem growth_obstruction {D : CH.Digraph} {U S : Finset ℕ} {d : ℕ}
-    (law : OrderLaw 3 d (3*d+1)) (order : U.card = 3*d+2)
+    (law : OrderLaw 3 d (3 * d + 1)) (order : U.card = 3 * d + 2)
     (sub : S ⊆ U) (three : 3 ≤ S.card) (safe : QFree D (U \ S) 3)
-    (degree : ∀ x ∈ U \ S, d+1 ≤ (outN D U x).card)
+    (degree : ∀ x ∈ U \ S, d + 1 ≤ (outN D U x).card)
     (miss : ∀ x ∈ U \ S, (outN D S x).card < S.card) :
     2*d+3 ≤ (grow D U (grow D U S)).card := by
   by_contra! small

@@ -40,7 +40,7 @@ theorem out_partition (w : ℕ → ℚ) {i a : ℕ} (hi : i ∈ I) (ha : a ∈ P
         simp only [ite_true, P.loopless i hi, Bool.false_eq_true, ite_false, add_zero]
         rfl
       · have hij : i ≠ j := Ne.symm hji
-        simp only [if_neg hji, zero_add]
+        simp only [ite_eq_right hji, zero_add]
         have heq : (∑ b ∈ P.fiber j, if D a b = true then w b else 0) =
             ∑ b ∈ P.fiber j, if E i j = true then w b else 0 := by
           apply Finset.sum_congr rfl

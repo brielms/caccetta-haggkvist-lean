@@ -8,7 +8,7 @@ open Finset BRq2 BRq3 BR45 BypassRepair
 distinct surviving short rows, including the designated one. -/
 theorem exists_joint_mark {q s} (X : ShenMinimumOrder.Source q s)
     (reg : OutEq s X.D X.V) (hq : 3 ≤ q) (hs : 4 ≤ s)
-    (room : X.V.card ≤ q*s) (none : NoHost q (s-1)) :
+    (room : X.V.card ≤ q * s) (none : NoHost q (s - 1)) :
     ∃ m, Marked X m ∧ JointShort X m := by
   let b := X.V.card-q*(s-1)
   have order := order_floor none (by omega : 2 ≤ s) X.free X.nonempty X.degree

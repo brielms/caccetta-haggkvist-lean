@@ -23,13 +23,13 @@ private theorem map_shell {D U} (x : ↥(U : Finset ℕ)) :
 /-- The exceptional columns, their missing parents and the charged
 heads all refer to one chosen vertex of the same native subgraph. -/
 theorem physical {D U} {law : ReceiverLaw} (witness : law.on D U) :
-    ∃y∈U, let H:=outN D U y
+    ∃y ∈ U, let H:=outN D U y
            let Y:=ball D U y 2 \ ball D U y 1
-           let X:=Y.filter fun z=>law.missing≤(H\inN D U z).card
+           let X:=Y.filter fun z=>law.missing ≤ (H\inN D U z).card
            (inN D U y).card=law.parents ∧ Y.card=law.shell ∧
-           (∑h∈H,(law.degree-(inN D U h).card))≤law.charge ∧
-           law.lowerCount≤X.card ∧ X.card≤law.upperCount ∧
-           ∃h∈H,law.degree≤(inN D U h).card ∧ ∃z∈X,D h z=true ∧ ∃b∈H,D z b=true := by
+           (∑h ∈ H,(law.degree-(inN D U h).card)) ≤ law.charge ∧
+           law.lowerCount ≤ X.card ∧ X.card ≤ law.upperCount ∧
+           ∃h ∈ H,law.degree ≤ (inN D U h).card ∧ ∃z ∈ X,D h z=true ∧ ∃b ∈ H,D z b=true := by
   classical
   obtain ⟨y,parents,sh,charge,low,high,h,hm,heavy,z,zm,hz,bill,b,bm,zb⟩ := witness
   let A := adjacency D U
@@ -39,8 +39,8 @@ theorem physical {D U} {law : ReceiverLaw} (witness : law.on D U) :
     rw [←map_parents x,card_map]
   have missing (x : ↥U) : (H\CH.CompromiseSeven.inN A x).card=(outN D U y\inN D U x).card := by
     rw [←map_heads y,←map_parents x,←Finset.map_sdiff,card_map]
-  have xeq : (Y.filter (fun x=>law.missing≤(H\CH.CompromiseSeven.inN A x).card)).map (lab U)=
-      (ball D U y 2 \ ball D U y 1).filter (fun x=>law.missing≤(outN D U y\inN D U x).card) := by
+  have xeq : (Y.filter (fun x=>law.missing ≤ (H\CH.CompromiseSeven.inN A x).card)).map (lab U)=
+      (ball D U y 2 \ ball D U y 1).filter (fun x=>law.missing ≤ (outN D U y\inN D U x).card) := by
     rw [←map_shell y]
     ext v
     simp only [mem_map,mem_filter]
@@ -53,15 +53,15 @@ theorem physical {D U} {law : ReceiverLaw} (witness : law.on D U) :
   rw [card_map] at xc
   have zm' : z.val ∈ ball D U y 2 \ ball D U y 1 := by
     rw [←map_shell y]; exact mem_map.mpr ⟨z,zm,rfl⟩
-  have head {a : ↥U} (inH : a∈H) : a.val∈outN D U y := by
+  have head {a : ↥U} (inH : a ∈ H) : a.val ∈ outN D U y := by
     rw [←map_heads y]; exact mem_map.mpr ⟨a,inH,rfl⟩
   refine ⟨y.val,y.property,?_,?_,?_,?_,?_,h.val,head hm,?_,z.val,
     mem_filter.mpr ⟨zm',(missing z) ▸ bill⟩,hz,b.val,head bm,zb⟩
   · rw [←pcard]; exact parents
   · rw [←map_shell y,card_map]; exact sh
   · rw [←map_heads y,sum_map]
-    change (∑x∈H,(law.degree-(inN D U x.val).card))≤law.charge
-    change (∑x∈H,(law.degree-(CH.CompromiseSeven.inN A x).card))≤law.charge at charge
+    change (∑x ∈ H,(law.degree-(inN D U x.val).card)) ≤ law.charge
+    change (∑x ∈ H,(law.degree-(CH.CompromiseSeven.inN A x).card)) ≤ law.charge at charge
     simpa only [pcard] using charge
   · exact xc ▸ low
   · exact xc ▸ high

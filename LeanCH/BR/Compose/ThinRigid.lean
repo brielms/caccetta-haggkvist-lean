@@ -91,7 +91,7 @@ theorem thin_rigid
       · rintro ⟨hwK, hG⟩; obtain ⟨j, hj, rfl⟩ := eS w hwK; exact ⟨j, ⟨hj, by rwa [Hval a j ha hj]⟩, rfl⟩
     rw [← himg, Finset.card_image_of_injOn]
     intro i hi j hj hij
-    simp only [Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq] at hi hj
+    simp only [Finset.coe_filter, Finset.mem_range, Set.mem_ofPred_eq] at hi hj
     exact eI i j hi.1 hj.1 hij
   have inT : ∀ a, a < m → ((Finset.range m).filter (fun j => H j a = true)).card =
       (K.filter (fun u => G u (e a) = true)).card := by
@@ -103,7 +103,7 @@ theorem thin_rigid
       · rintro ⟨hwK, hG⟩; obtain ⟨j, hj, rfl⟩ := eS w hwK; exact ⟨j, ⟨hj, by rwa [Hval j a hj ha]⟩, rfl⟩
     rw [← himg, Finset.card_image_of_injOn]
     intro i hi j hj hij
-    simp only [Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq] at hi hj
+    simp only [Finset.coe_filter, Finset.mem_range, Set.mem_ofPred_eq] at hi hj
     exact eI i j hi.1 hj.1 hij
   -- H is a boundary graph for degree s - 1
   have Hloop : CH.Loopless H m := by

@@ -107,7 +107,7 @@ theorem retained_target {D : CH.Digraph} {V : Finset ℕ} {p h c v : ℕ}
     target.2.2.2.1,fun w wu => target.2.2.2.2 w (mem_sdiff.mp wu).1⟩
 
 private theorem survivor_size {V : Finset ℕ} {p h s : ℕ} (pv : p ∈ V) (hv : h ∈ V)
-    (ph : p ≠ h) (room : V.card = 3*(s-1)+2) :
+    (ph : p ≠ h) (room : V.card = 3 * (s - 1) + 2) :
     (V \ {p,h}).card = 3*(s-1) := by
   rw [card_sdiff_of_subset (insert_subset pv (singleton_subset_iff.mpr hv)),card_pair ph,room]
   omega
@@ -116,8 +116,8 @@ private theorem survivor_size {V : Finset ℕ} {p h s : ℕ} (pv : p ∈ V) (hv 
 free row may target a short row on the other side, including a paid row. -/
 theorem remaining_obstruction {D : CH.Digraph} {V R : Finset ℕ} {s p h z : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s) (pv : p ∈ V) (hv : h ∈ V)
-    (ph : p ≠ h) (zv : z ∈ V) (pz : D p z=true) (hz : D h z=true)
-    (room : V.card = 3*(s-1)+2) (none : BypassRepair.NoHost 3 (s-1))
+    (ph : p ≠ h) (zv : z ∈ V) (pz : D p z = true) (hz : D h z = true)
+    (room : V.card = 3 * (s - 1) + 2) (none : BypassRepair.NoHost 3 (s - 1))
     (selected : R ⊆ inN D V p ∩ inN D V h)
     (heads : ∀ c ∈ R, ∃ v, FreeTarget D V c v ∧ v ∉ R) :
     let U := V \ {p,h}
@@ -186,8 +186,8 @@ theorem remaining_obstruction {D : CH.Digraph} {V R : Finset ℕ} {s p h z : ℕ
 the other row to see every common target of the deleted labels. -/
 theorem other_row_hits_target {D : CH.Digraph} {V : Finset ℕ} {s p h z c d : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s) (pv : p ∈ V) (hv : h ∈ V)
-    (ph : p ≠ h) (zv : z ∈ V) (pz : D p z=true) (hz : D h z=true)
-    (room : V.card = 3*(s-1)+2) (none : BypassRepair.NoHost 3 (s-1))
+    (ph : p ≠ h) (zv : z ∈ V) (pz : D p z = true) (hz : D h z = true)
+    (room : V.card = 3 * (s - 1) + 2) (none : BypassRepair.NoHost 3 (s - 1))
     (rows : inN D V p ∩ inN D V h = {c,d}) (cd : c ≠ d)
     (head : ∃ v, FreeTarget D V c v) : D d z = true := by
   classical
@@ -220,8 +220,8 @@ noncomputable def lockedRows (D : CH.Digraph) (V S : Finset ℕ) : Finset ℕ :=
 
 theorem locked_obstruction {D : CH.Digraph} {V : Finset ℕ} {s p h z : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s) (pv : p ∈ V) (hv : h ∈ V)
-    (ph : p ≠ h) (zv : z ∈ V) (pz : D p z=true) (hz : D h z=true)
-    (room : V.card = 3*(s-1)+2) (none : BypassRepair.NoHost 3 (s-1)) :
+    (ph : p ≠ h) (zv : z ∈ V) (pz : D p z = true) (hz : D h z = true)
+    (room : V.card = 3 * (s - 1) + 2) (none : BypassRepair.NoHost 3 (s - 1)) :
     let U := V \ {p,h}
     let L := lockedRows D V (inN D V p ∩ inN D V h)
     (∃ c ∈ L, D c z = true) ∨
@@ -259,7 +259,7 @@ noncomputable def sharedHeads (D : CH.Digraph) (V : Finset ℕ) (c : ℕ) : Fins
 row and all of its free targets point to both labels. No choice of z is needed. -/
 theorem pair_covered {D : CH.Digraph} {V : Finset ℕ} {s p h : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s) (pv : p ∈ V) (hv : h ∈ V)
-    (ph : p ≠ h) (room : V.card = 3*(s-1)+2) (none : BypassRepair.NoHost 3 (s-1)) :
+    (ph : p ≠ h) (room : V.card = 3 * (s - 1) + 2) (none : BypassRepair.NoHost 3 (s - 1)) :
     ∃ c ∈ V, p ∈ sharedHeads D V c ∧ h ∈ sharedHeads D V c := by
   classical
   let U := V \ {p,h}
@@ -297,7 +297,7 @@ theorem pair_covered {D : CH.Digraph} {V : Finset ℕ} {s p h : ℕ}
 anywhere on the original carrier, including when the pair has no common successor. -/
 theorem singleton_saturated {D : CH.Digraph} {V : Finset ℕ} {s p h c : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s) (pv : p ∈ V) (hv : h ∈ V)
-    (ph : p ≠ h) (room : V.card = 3*(s-1)+2) (none : BypassRepair.NoHost 3 (s-1))
+    (ph : p ≠ h) (room : V.card = 3 * (s - 1) + 2) (none : BypassRepair.NoHost 3 (s - 1))
     (single : inN D V p ∩ inN D V h = {c}) : ∀ v, ¬FreeTarget D V c v := by
   classical
   obtain ⟨a,av,ap,ah⟩ := pair_covered free reg hs pv hv ph room none
@@ -315,7 +315,7 @@ theorem singleton_saturated {D : CH.Digraph} {V : Finset ℕ} {s p h c : ℕ}
 gives a necessary bound before any bank is chosen. -/
 theorem pair_count {D : CH.Digraph} {V : Finset ℕ} {s : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s)
-    (room : V.card = 3*(s-1)+2) (none : BypassRepair.NoHost 3 (s-1)) :
+    (room : V.card = 3 * (s - 1) + 2) (none : BypassRepair.NoHost 3 (s - 1)) :
     V.card * (V.card-1) ≤
       ∑ c ∈ V, (sharedHeads D V c).card * ((sharedHeads D V c).card-1) := by
   classical
@@ -331,7 +331,7 @@ theorem pair_count {D : CH.Digraph} {V : Finset ℕ} {s : ℕ}
 one of which is p. Each such row covers at most s-1 partners of p. -/
 theorem four_rows_through {D : CH.Digraph} {V : Finset ℕ} {s p : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s) (pv : p ∈ V)
-    (room : V.card = 3*(s-1)+2) (none : BypassRepair.NoHost 3 (s-1)) :
+    (room : V.card = 3 * (s - 1) + 2) (none : BypassRepair.NoHost 3 (s - 1)) :
     4 ≤ (V.filter (fun c => p ∈ sharedHeads D V c ∧ 2 ≤ (sharedHeads D V c).card)).card := by
   classical
   let K := sharedHeads D V

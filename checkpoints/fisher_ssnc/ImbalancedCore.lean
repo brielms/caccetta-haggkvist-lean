@@ -29,7 +29,7 @@ theorem oneParentExtension_mixed_saddle {I : Type*} [Fintype I] {A : I → I →
     (ori : ∀ i j, A i j → ¬ A j i) (tri : ∀ i j k, A i j → A j k → ¬ A k i)
     {p : I → ℝ} (hp : p ∈ simplex) {m : ℝ}
     (regular : ∀ i, weight p (A i) = m ∧ weight p (fun j => A j i) = m)
-    (tight : ∀ i, p i + 3*m = 1) (u : I) (small : p u ≤ m) {t : ℝ} (lo : 0 ≤ t) :
+    (tight : ∀ i, p i + 3 * m = 1) (u : I) (small : p u ≤ m) {t : ℝ} (lo : 0 ≤ t) :
     let E := oneParentExtension A u
     let d := pushWeight some p
     (∀ i j, E i j → ¬ E j i) ∧ (∀ i j k, E i j → E j k → ¬ E k i) ∧

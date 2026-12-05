@@ -25,7 +25,7 @@ theorem fold_receiver_row {q : ℕ} {D : CH.Digraph} {V S B : Finset ℕ} {y : �
   have hsplit : mass (outN D V y \ B) a + mass B a = outW D V a y := by
     rw [outW_eq_mass]
     exact sum_sdiff hB
-  rw [row, outW_addWeightAt hy, if_neg hloopE, add_zero, outW_eq_mass,
+  rw [row, outW_addWeightAt hy, ite_eq_right hloopE, add_zero, outW_eq_mass,
     foldGraph_receiver_heads hy hno]
   simp only [addWeightAt, ite_true, row]
   rw [← hsplit]
@@ -48,7 +48,7 @@ theorem fold_other_row {q : ℕ} {D : CH.Digraph} {V S B : Finset ℕ} {y x : �
   have hgain : outW D S a x ≤ if foldGraph D V S B y x y = true then mass S a else 0 := by
     by_cases hp : ∃ s ∈ S, D x s = true
     · have he : foldGraph D V S B y x y = true := decide_eq_true ⟨hx, hy, Or.inr ⟨rfl, hp⟩⟩
-      rw [if_pos he, outW_eq_mass]
+      rw [ite_eq_left he, outW_eq_mass]
       exact mass_mono outN_subset (fun s hs => ha s (hSV hs))
     · have hz : outW D S a x = 0 := by
         apply sum_eq_zero
@@ -58,7 +58,7 @@ theorem fold_other_row {q : ℕ} {D : CH.Digraph} {V S B : Finset ℕ} {y x : �
       rw [hz]
       split_ifs <;> linarith
   rw [row, row, outW_split hSV, outW_addWeightAt hy]
-  simp only [addWeightAt, if_neg hxy, add_zero]
+  simp only [addWeightAt, ite_eq_right hxy, add_zero]
   have hqQ : (0 : ℚ) ≤ q := Nat.cast_nonneg q
   nlinarith
 
@@ -82,8 +82,8 @@ theorem fold_new_parent_gain {q : ℕ} {D : CH.Digraph} {V S B : Finset ℕ} {y 
   have hloss : outW D S a x ≤ mass S a := by
     rw [outW_eq_mass]
     exact mass_mono outN_subset (fun s hs => ha s (hSV hs))
-  rw [row, row, outW_split hSV, outW_addWeightAt hy, if_pos he]
-  simp only [addWeightAt, if_neg hxy, add_zero]
+  rw [row, row, outW_split hSV, outW_addWeightAt hy, ite_eq_left he]
+  simp only [addWeightAt, ite_eq_right hxy, add_zero]
   have hqQ : (0 : ℚ) ≤ q := Nat.cast_nonneg q
   nlinarith
 

@@ -52,14 +52,18 @@ STRICT_CATALOG_PATTERNS = (
     "checkpoints/above_diagonal/Core.lean",
 )
 
-STRICT_FLAGS = [
+# Baseline compiler flags enforced on every checkpoint file (mirrors lakefile.toml).
+DEFAULT_FLAGS = [
     "-DautoImplicit=false",
     "-DrelaxedAutoImplicit=false",
     "-Dweak.linter.style.whitespace=true",
+    "-Dlinter.deprecated=true",
+]
+
+# Additional opt-in audit linters enabled via --strict.
+STRICT_FLAGS = [
     "-Dlinter.unusedVariables=true",
     "-Dweak.linter.unusedSectionVars=true",
-    "-Dlinter.deprecated=true",
-    "-Dweak.linter.unusedTactic=true",
     "-Dweak.linter.unusedSimpArgs=true",
     "-Dweak.linter.unnecessarySimpa=true",
     "-Dweak.linter.unnecessarySeqFocus=true",
@@ -176,7 +180,7 @@ def compute_keys(
 
 
 def flags_for(rel: str, strict: bool, warn_as_err: bool) -> list[str]:
-    opts: list[str] = []
+    opts: list[str] = list(DEFAULT_FLAGS)
     if strict:
         opts.extend(STRICT_FLAGS)
     if warn_as_err or any(pat in rel for pat in STRICT_CATALOG_PATTERNS):
@@ -187,7 +191,7 @@ def flags_for(rel: str, strict: bool, warn_as_err: bool) -> list[str]:
 def count_warnings(text: str) -> Counter:
     counts: Counter = Counter()
     for line in text.splitlines():
-        if ": warning:" in line or line.startswith("warning:"):
+        if re.search(r":\s*warning(?:\([^)]*\))?:", line) or line.startswith("warning:"):
             if "missing space in the source" in line:
                 counts["whitespace"] += 1
             elif "has been deprecated" in line:
@@ -222,7 +226,7 @@ def compile_checkpoint(
     out.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     r = subprocess.run(
-        ["lake", "env", "lean", *lean_opts, "-o", str(out), rel],
+        ["lean", *lean_opts, "-o", str(out), rel],
         cwd=str(ROOT),
         env=env,
         capture_output=True,
@@ -276,6 +280,14 @@ def run_build(args: argparse.Namespace) -> int:
     if lb.returncode != 0:
         return lb.returncode
 
+    # Resolve Lake's LEAN_PATH/PATH once so parallel checkpoint compiles invoke `lean` directly.
+    lean_env_out = subprocess.check_output(
+        ["lake", "env", sys.executable, "-c", "import os, json; print('LEAN_ENV_JSON:' + json.dumps(dict(os.environ)))"],
+        cwd=str(ROOT), env=env, text=True,
+    )
+    lean_env_line = next(l for l in reversed(lean_env_out.splitlines()) if l.startswith("LEAN_ENV_JSON:"))
+    lean_env = json.loads(lean_env_line[len("LEAN_ENV_JSON:"):])
+
     # 2. Compute content keys matching module_keys.py (plus strict tag if non-default flags active).
     # Keep default keys 100% compatible with module_keys.py and replay_inputs.py!
     if args.strict or args.warning_as_error:
@@ -319,7 +331,7 @@ def run_build(args: argparse.Namespace) -> int:
             while ready and len(in_flight) < args.jobs and not failed:
                 f = ready.pop(0)
                 opts = flags_for(f, args.strict, args.warning_as_error)
-                fut = pool.submit(compile_checkpoint, f, keys[f], opts, rebuild, env)
+                fut = pool.submit(compile_checkpoint, f, keys[f], opts, rebuild, lean_env)
                 in_flight[fut] = f
 
         submit_ready()
@@ -343,7 +355,7 @@ def run_build(args: argparse.Namespace) -> int:
                     failed.append(res)
                     print(res["output"], file=sys.stderr, flush=True)
                     if os.environ.get("GITHUB_ACTIONS"):
-                        m = re.search(r":(\d+):\d+:\s*error:\s*(.*)", res["output"])
+                        m = re.search(r":(\d+):\d+:\s*error(?:\([^)]*\))?:\s*(.*)", res["output"])
                         ln = m.group(1) if m else "1"
                         msg = m.group(2) if m else "lean exited with an error"
                         print(f"::error file={f},line={ln},title=Lean::{ci_escape(msg)}")

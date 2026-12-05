@@ -9,8 +9,8 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ExtDensePrivateChildren
 head and one missed second-shell vertex. Private third-shell children
 make the required incidence counts impossible. -/
 theorem sink_first_subdiagonal {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
-    (gr : ExactGrowth D V q r) (free : QFree D V q) (order : V.card=q*r+1)
-    (q3 : 3 ≤ q) (eqr : r=q+1) : SinkRows D V := by
+    (gr : ExactGrowth D V q r) (free : QFree D V q) (order : V.card = q * r+1)
+    (q3 : 3 ≤ q) (eqr : r = q + 1) : SinkRows D V := by
   classical
   intro v hv
   let A := bfs D V v 1
@@ -173,7 +173,7 @@ theorem sink_first_subdiagonal {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
     exact mem_union_right _ cy
 
 theorem law_D_first_subdiagonal {D : CH.Digraph} {V : Finset ℕ} {q : ℕ}
-    (gr : ExactGrowth D V q (q+1)) (free : QFree D V q) (order : V.card=q*(q+1)+1)
+    (gr : ExactGrowth D V q (q + 1)) (free : QFree D V q) (order : V.card = q * (q + 1) + 1)
     (q3 : 3 ≤ q) : DominatingRows D V ∧ DominatingRows (rev D) V := by
   have back := gr.reverse free order
   exact ⟨incoming_of_sink_rows (D := rev D) back free.reverse order (by omega)

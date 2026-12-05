@@ -104,7 +104,7 @@ theorem heavy_return {q N v : ℕ} (hq : 2 ≤ q) (small : SmallerSmallRow q N)
     (fresh : v ∉ U) (room : (insert v U).card < N) (ins : I ⊆ U) (outs : O ⊆ U)
     {p z : ℕ → ℝ} (hp : RealDual q E U 1 p) (flat : ∀ i ∈ U, realCol q E U p i = 1)
     (zm : realMass U z = 1) (zp : ∀ i ∈ U, 0 < z i) (rows : ∀ i ∈ U, realRow q E U z i = 1)
-    (outHeavy : 1 < (q:ℝ)*realMass O z) (inHeavy : 1 < (q:ℝ)*realMass I p) :
+    (outHeavy : 1 < (q : ℝ) * realMass O z) (inHeavy : 1 < (q : ℝ) * realMass I p) :
     ∃ o ∈ O, ∃ i ∈ I, ∃ k ≤ q-2, Walk E U o i k := by
   classical
   by_contra no
@@ -198,7 +198,7 @@ has two distinct omitted vertices. Any heavy sender and any heavy receiver
 are linked through the surviving labels. -/
 theorem on_child {q : ℕ} (hq : 2 ≤ q) {E : CH.Digraph} {V U : Finset ℕ}
     (small : SmallerSmallRow q V.card) (free : QFree E V q) (sub : U ⊆ V)
-    (room : U.card+1 < V.card) (live : U.Nonempty)
+    (room : U.card + 1 < V.card) (live : U.Nonempty)
     {x s p : ℕ → ℝ} {c : ℝ} (high : 1 < c)
     (xn : ∀ i ∈ V, 0 ≤ x i) (xm : realMass V x = 1)
     (sn : ∀ i ∈ V, 0 ≤ s i) (sm : realMass V s = 1)

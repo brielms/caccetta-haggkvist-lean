@@ -8,17 +8,17 @@ open Finset BRq2 BRq3 ExtMarkedPuncture ExtTightDipAndWindow ExtInboxWindowPeak 
 at those endpoints. The earlier peak bound is derived inside the proof. -/
 theorem width_floor {D : CH.Digraph} {V : Finset ℕ} {u q r k e x N d loss T C : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ z ∈ V, r ≤ (outN D V z).card)
-    (r3 : 3 ≤ r) (root : (bfs D V u 1).card=r)
-    (half : 2*k ≤ q) (time : k+3 ≤ q)
-    (width : (bfs D V u (k+1)).card=N) (np : 0<N) (size : N ≤ 2*q)
+    (r3 : 3 ≤ r) (root : (bfs D V u 1).card = r)
+    (half : 2 * k ≤ q) (time : k + 3 ≤ q)
+    (width : (bfs D V u (k + 1)).card = N) (np : 0 < N) (size : N ≤ 2 * q)
     (safe : 1 ≤ loss ∨ N ≤ q) (d2 : 2 ≤ d) (dr : d ≤ r) (dq : d ≤ q)
-    (win : 2*d-5 ≤ q) (dk : d ≤ k+2)
-    (low : ∀ v ∈ V, ∀ i, i<k+2 → r*i ≤ (puncture D V v i).card)
-    (previous : (puncture D V u k).card=r*k+x)
-    (terminal : (puncture D V u (k+1)).card=r*(k+1)+e)
-    (ends : max x e ≤ T) (tri : 2*r ≤ C*(C+1)) (fit : C+T ≤ r)
-    (slack : r+T+1 ≤ q) (prices : Prices q r T) (clock : k+C+2*T ≤ q)
-    (credit : budget r k e x N < demand q r k loss N d x+(r:ℤ)*(T+1)) :
+    (win : 2 * d - 5 ≤ q) (dk : d ≤ k + 2)
+    (low : ∀ v ∈ V, ∀ i, i < k + 2 → r * i ≤ (puncture D V v i).card)
+    (previous : (puncture D V u k).card = r * k+x)
+    (terminal : (puncture D V u (k + 1)).card = r * (k + 1) + e)
+    (ends : max x e ≤ T) (tri : 2 * r ≤ C * (C + 1)) (fit : C + T ≤ r)
+    (slack : r + T + 1 ≤ q) (prices : Prices q r T) (clock : k + C + 2*T ≤ q)
+    (credit : budget r k e x N < demand q r k loss N d x + (r : ℤ) * (T + 1)) :
     r ≤ (bfs D V u (k+2)).card+loss := by
   by_contra! short
   have charged := peak_cost free hu deg half (by omega) width np size safe d2 dr dq win dk

@@ -6,25 +6,25 @@ open scoped Classical
 
 /-- In the actual repaired selection every cyclic claimant without a first-layer
 claim must be the literal cycle to which it moved. -/
-theorem secondary_key {D V q r C Y} {s : Selection D V q r 3 (3*r)}
-    (book : ShellBooking s) (no : ¬FirstClaim s C) (claim : Y∈claims s C)
+theorem secondary_key {D V q r C Y} {s : Selection D V q r 3 (3 * r)}
+    (book : ShellBooking s) (no : ¬FirstClaim s C) (claim : Y ∈ claims s C)
     (cy : ¬QFree D (outN D V (s.rep Y)) (outN D V (s.rep Y)).card) :
-    Y∈shortSwitches s ∧ Y=C := by
+    Y ∈ shortSwitches s ∧ Y=C := by
   obtain ⟨key,mark⟩ := mem_filter.mp claim
-  by_cases move : Y∈shortSwitches s
+  by_cases move : Y ∈ shortSwitches s
   · exact ⟨move,(book.secondary Y move).symm.trans mark⟩
   exact (no ⟨Y,claim,mark ▸ book.primary Y key move cy,cy⟩).elim
 
 /-- The excess charge at a secondary account is bounded by its own literal
 class's bill, with every other claimant covered up to one unit. -/
 theorem secondary_bill {D V q r C target} (free : QFree D V q) (reg : OutEq r D V)
-    {s : Selection D V q r 3 (3*r)} (book : ShellBooking s)
+    {s : Selection D V q r 3 (3 * r)} (book : ShellBooking s)
     (room : RoutingRoom q r V.card target) (no : ¬FirstClaim s C) :
-    netDebt s C ≤ 1+(if C∈shortSwitches s then (shellDebt D V 3 (3*r) C:ℚ) else 0) := by
+    netDebt s C ≤ 1+(if C ∈ shortSwitches s then (shellDebt D V 3 (3*r) C:ℚ) else 0) := by
   classical
   have hr := room.growth.2.1
-  by_cases move : C∈shortSwitches s
-  · have cc : C∈claims s C := mem_filter.mpr ⟨(mem_filter.mp move).1,book.secondary C move⟩
+  by_cases move : C ∈ shortSwitches s
+  · have cc : C ∈ claims s C := mem_filter.mpr ⟨(mem_filter.mp move).1,book.secondary C move⟩
     have bound := acyclic_subset_bill free reg (by omega) s room
       (erase_subset C (claims s C)) (by
         intro Y ym
@@ -45,10 +45,10 @@ theorem secondary_bill {D V q r C target} (free : QFree D V q) (reg : OutEq r D 
 /-- One allocation realizes the paper's switched short classes and its first-layer
 charges simultaneously. The bound uses the bill of the actual switched class. -/
 theorem booked_secondary_frontier {D V q r target} (free : QFree D V q) (reg : OutEq r D V)
-    (s : Selection D V q r 3 (3*r)) (room : RoutingRoom q r V.card target) :
+    (s : Selection D V q r 3 (3 * r)) (room : RoutingRoom q r V.card target) :
     ∃t : Selection D V q r 3 (3*r),t.rep=s.rep ∧ ShellBooking t ∧
-      ∀C,¬FirstClaim t C → netDebt t C≤1+
-        (if C∈shortSwitches t then (shellDebt D V 3 (3*r) C:ℚ) else 0) := by
+      ∀C,¬FirstClaim t C → netDebt t C ≤ 1+
+        (if C ∈ shortSwitches t then (shellDebt D V 3 (3*r) C:ℚ) else 0) := by
   obtain ⟨t,eq,book⟩ := book_short_shells free reg s room.cycle room.growth.2.1 room.close
   exact ⟨t,eq,book,fun _ none=>secondary_bill free reg book room none⟩
 

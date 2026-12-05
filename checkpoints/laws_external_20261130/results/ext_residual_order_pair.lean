@@ -92,7 +92,7 @@ theorem remaining_of_scoped_pair_cut {q r : ℕ} (r2 : 2 ≤ r) (rq : r ≤ q)
     omega
   linarith only [good,raw,ident,charged]
 
-def PairWitness (q r : ℕ) (k : Fin (q+1)) (e : Fin r) (x : Fin (r+e.val)) : Prop :=
+def PairWitness (q r : ℕ) (k : Fin (q + 1)) (e : Fin r) (x : Fin (r + e.val)) : Prop :=
   ∃ d : Fin (r+1), 2 ≤ d.val ∧ d.val ≤ k.val+2 ∧ 2*d.val-5 ≤ q ∧
         let N := r+e.val-x.val
         let f := ramp (height q r k.val e.val N d.val) r k.val
@@ -100,12 +100,12 @@ def PairWitness (q r : ℕ) (k : Fin (q+1)) (e : Fin r) (x : Fin (r+e.val)) : Pr
           2*((N:ℤ)-r)*x.val <
           (r:ℤ)*(∑ i ∈ range k.val, f (i+1))+(x.val:ℤ)*f k.val
 
-instance (q r : ℕ) (k : Fin (q+1)) (e : Fin r) (x : Fin (r+e.val)) :
+instance (q r : ℕ) (k : Fin (q + 1)) (e : Fin r) (x : Fin (r + e.val)) :
     Decidable (PairWitness q r k e x) := by unfold PairWitness; infer_instance
 
 theorem cut_at_of_region_at {q r k e : ℕ}
-    (region : ∀ (fk : Fin (q+1)), fk.val=k → K q r < k+2 → k+2 ≤ q-q/2 →
-      ∀ (fe : Fin r), fe.val=e → ∀ x : Fin (r+fe.val), (k ≤ 1 → x.val=0) →
+    (region : ∀ (fk : Fin (q + 1)), fk.val = k → K q r < k + 2 → k + 2 ≤ q - q / 2 →
+      ∀ (fe : Fin r), fe.val = e → ∀ x : Fin (r+fe.val), (k ≤ 1 → x.val=0) →
         PairWitness q r fk fe x) : PairCutAt q r k e := by
   intro N x deep half er np x0 endEq narrow
   have xx : (x.toNat:ℤ)=x := by omega
@@ -120,9 +120,9 @@ theorem cut_at_of_region_at {q r k e : ℕ}
 This rules out large terminal excesses before charging a completion bill. -/
 theorem first_failure_order {D : CH.Digraph} {V : Finset ℕ} {u q r k e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r2 : 2 ≤ r) (rq : r ≤ q) (strip : q ≤ 2*r-6) (half : k+2 ≤ q-q/2)
-    (prev : (puncture D V u (k+1)).card=r*(k+1)+e) (er : e<r)
-    (short : (bfs D V u (k+2)).card+e<r) : q*(e+1)<r*(k+1)+e := by
+    (r2 : 2 ≤ r) (rq : r ≤ q) (strip : q ≤ 2 * r - 6) (half : k + 2 ≤ q - q / 2)
+    (prev : (puncture D V u (k + 1)).card = r * (k + 1) + e) (er : e < r)
+    (short : (bfs D V u (k + 2)).card + e < r) : q*(e+1)<r*(k+1)+e := by
   let m := q-q/2
   let d := min (e+1) m
   have dpos : 1 ≤ d := by dsimp only [d,m]; omega

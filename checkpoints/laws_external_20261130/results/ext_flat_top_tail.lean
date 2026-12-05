@@ -46,7 +46,7 @@ theorem marked_window {D : CH.Digraph} {V A B T : Finset ℕ} {q r z : ℕ}
     (fun e => disjoint_left.mp atop ya (e ▸ zt)) (fun yb => disjoint_left.mp ab ya yb)
 
 theorem bfs_parent {D : CH.Digraph} {V : Finset ℕ} {u i z : ℕ}
-    (hu : u ∈ V) (hi : 1 ≤ i) (hz : z ∈ bfs D V u (i+1)) :
+    (hu : u ∈ V) (hi : 1 ≤ i) (hz : z ∈ bfs D V u (i + 1)) :
     ∃ p ∈ bfs D V u i, D p z = true := by
   obtain ⟨p,walk,zv,pz⟩ := (bfs_depth (i+1) z hz).unsnoc
   have pv : p ∈ V := walk.end_mem_or.elim (fun e => e ▸ hu) id
@@ -63,11 +63,11 @@ theorem bfs_parent {D : CH.Digraph} {V : Finset ℕ} {u i z : ℕ}
 width below q, and the marked top has width at most r. -/
 theorem flat_top_after_wide {D : CH.Digraph} {V : Finset ℕ} {u q r a : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (r3 : 3 ≤ r) (a1 : 1 ≤ a)
-    (budget : a+3 ≤ q) (slack : r+2 ≤ q) (deep : a=1 ∨ r+3 ≤ q)
+    (budget : a + 3 ≤ q) (slack : r + 2 ≤ q) (deep : a = 1 ∨ r + 3 ≤ q)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (flat : ∀ i, 1 ≤ i → i ≤ a → (bfs D V u i).card = r)
-    (wide : (bfs D V u (a+1)).card + 1 ≤ q)
-    (top : (bfs D V u (a+2)).card ≤ r) :
+    (wide : (bfs D V u (a + 1)).card + 1 ≤ q)
+    (top : (bfs D V u (a + 2)).card ≤ r) :
     ∀ z ∈ bfs D V u (a+2), ∀ j, j < a+2 → ∀ x ∈ bfs D V u j, D z x ≠ true := by
   classical
   let L := bfs D V u
@@ -104,7 +104,7 @@ theorem flat_top_after_wide {D : CH.Digraph} {V : Finset ℕ} {u q r a : ℕ}
       have xu : x=u := by simpa [bfs_zero] using hx
       subst x
       exact free u (a+2+1) (by omega) (by omega) ((bfs_depth _ z hz).snoc hu arc)
-    obtain ⟨b,bm,bz⟩ := bfs_parent hu (by omega : 1≤a+1) hz
+    obtain ⟨b,bm,bz⟩ := bfs_parent hu (by omega : 1 ≤ a+1) hz
     obtain ⟨p,pm,pb⟩ := bfs_parent hu a1 bm
     obtain ⟨m,hm,w⟩ := ExtLawSF2Diag.reach_max L free sub (by omega) early
       (fun i hi hi' => flat i (by omega) hi')

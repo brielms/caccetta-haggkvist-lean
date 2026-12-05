@@ -76,12 +76,12 @@ theorem exists_small_row {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
       simp [hzero u hu]
     simp [row, hzero v hv, ho, hz]
   · by_contra hn
-    push_neg at hn
+    push Not at hn
     have hr : ∀ v ∈ V, mass V w ≤ row q D V w v := fun v hv => (hn v hv).le
     have hc := hSD w hw hr
     have hpos : ∃ v ∈ V, 0 < w v := by
       by_contra hp
-      push_neg at hp
+      push Not at hp
       apply hz
       exact Finset.sum_eq_zero (fun v hv => le_antisymm (hp v hv) (hw v hv))
     obtain ⟨v, hv, hvp⟩ := hpos

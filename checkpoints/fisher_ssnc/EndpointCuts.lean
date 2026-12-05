@@ -46,7 +46,7 @@ theorem proper_rows_of_columns {A : V → V → Prop} {w : V → ℝ} (hw : ∀ 
 /-- Every proper set in a minimal outgoing equalizer has an external boundary
 whose mass pays for the entire gap between its mass and one. -/
 theorem endpoint_external_boundary {A : V → V → Prop} {w : V → ℝ} {c : ℝ}
-    (hw : ∀ i, 0 ≤ w i) (hc : 0 ≤ c) (eq : ∀ i, w i+c*weight w (A i)=1)
+    (hw : ∀ i, 0 ≤ w i) (hc : 0 ≤ c) (eq : ∀ i, w i + c * weight w (A i) = 1)
     (proper : ProperEndpointRows A c w) (S : Finset V) (hne : S.Nonempty) (sub : S ≠ Finset.univ) :
     1 ≤ mass w S + c*mass w (image A S \ S) := by
   obtain ⟨u,hu,small⟩ := proper S hne sub
@@ -57,7 +57,7 @@ theorem endpoint_external_boundary {A : V → V → Prop} {w : V → ℝ} {c : �
   have cover : Finset.univ.filter (A u) ⊆ D ∪ E := by
     intro j hj
     have arc := (Finset.mem_filter.mp hj).2
-    by_cases js : j∈S
+    by_cases js : j ∈ S
     · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨js,arc⟩)
     · exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨mem_image.mpr ⟨u,hu,arc⟩,js⟩)
   have bound := mass_mono hw cover
@@ -70,11 +70,11 @@ theorem endpoint_external_boundary {A : V → V → Prop} {w : V → ℝ} {c : �
 among the missing neighbors. This gives a simultaneous bound at every vertex. -/
 theorem endpoint_missing_cut {A : V → V → Prop} (ori : ∀ u v, A u v → ¬ A v u)
     (tri : ∀ u v z, A u v → A v z → ¬ A z u)
-    {w : V → ℝ} (hw : ∀ i, 0 ≤ w i) (eq : ∀ i, w i+3*weight w (A i)=1)
+    {w : V → ℝ} (hw : ∀ i, 0 ≤ w i) (eq : ∀ i, w i + 3 * weight w (A i) = 1)
     (proper : ProperEndpointRows A 3 w) (u : V) (out : ∃ v, A u v) :
     2+w u ≤ 9*weight w (fun j => Missing A j u) := by
   let S := image A {u}
-  have mem {z} : z∈S ↔ A u z := by simp [S]
+  have mem {z} : z ∈ S ↔ A u z := by simp [S]
   have exclude : u ∉ S := fun h => ori u u (mem.mp h) (mem.mp h)
   have ne : S.Nonempty := out.elim (fun z hz => ⟨z,mem.mpr hz⟩)
   have cut := endpoint_external_boundary hw (by norm_num) eq proper S ne
@@ -97,7 +97,7 @@ theorem endpoint_missing_cut {A : V → V → Prop} (ori : ∀ u v, A u v → ¬
 equalizer on a host with feasible proper subgames. -/
 theorem endpoint_cut_moment {A : V → V → Prop} (ori : ∀ u v, A u v → ¬ A v u)
     (tri : ∀ u v z, A u v → A v z → ¬ A z u)
-    {w : V → ℝ} (hw : ∀ i, 0 ≤ w i) (eq : ∀ i, w i+3*weight w (A i)=1)
+    {w : V → ℝ} (hw : ∀ i, 0 ≤ w i) (eq : ∀ i, w i + 3 * weight w (A i) = 1)
     (proper : ProperEndpointRows A 3 w) (out : ∀ u, ∃ v, A u v) :
     8*(∑ i,w i) + 4*(∑ i,w i^2) ≤ 9*(∑ i,w i)^2 := by
   let s := ∑ i,w i

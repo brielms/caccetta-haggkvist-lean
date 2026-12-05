@@ -80,7 +80,7 @@ theorem repair {D : CH.Digraph} {U : Finset ℕ} {t : ℕ} (v : Role ↪ ℕ)
     (free : QFree D U 3) (inside : ∀ i, v i ∈ U)
     (internal : ∀ i k, D (v i) (v k) = true → allowed i k = true)
     (need : ∀ i ∈ shortRows, t ≤ (outN D U (v i)).card + 1)
-    (spare : ∀ i ∉ shortRows, t+1 ≤ (outN D U (v i)).card)
+    (spare : ∀ i ∉ shortRows, t + 1 ≤ (outN D U (v i)).card)
     (pay : ∀ m ∈ U, (∀ i, m ≠ v i) → t + (charges D v m).card ≤ (outN D U m).card) :
     ∃ E : CH.Digraph, QFree E U 3 ∧ (∀ i, ∀ h ∈ gains i, E (v i) (v h) = true) ∧
       ∀ m ∈ U, t ≤ (outN E U m).card := by
@@ -140,16 +140,16 @@ theorem repair {D : CH.Digraph} {U : Finset ℕ} {t : ℕ} (v : Role ↪ ℕ)
 
 
 private theorem forbidden : ∀ i k, allowed i k = false →
-    i=k ∨ (i∈shortRows ∧ k∈middles) ∨ (i∈middles ∧ k∈targets) ∨
-    (i∈shortRows ∧ k∈targets) ∨ (i∈targets ∧ k∈shortRows) ∨
-    (i=j ∧ k=x) ∨ (i=w ∧ k∈targets) := by decide
+    i=k ∨ (i ∈ shortRows ∧ k ∈ middles) ∨ (i ∈ middles ∧ k ∈ targets) ∨
+    (i ∈ shortRows ∧ k ∈ targets) ∨ (i ∈ targets ∧ k ∈ shortRows) ∨
+    (i=j ∧ k=x) ∨ (i=w ∧ k ∈ targets) := by decide
 
 /-- In a source with the complete four layers, every such choice of labels
 forces a double charge outside all four layers. The witness is nonadjacent
 to each bank label in both directions. -/
 theorem exterior_obstruction {D : CH.Digraph} {V : Finset ℕ} {t p y : ℕ} (v : Role ↪ ℕ)
-    (free : QFree D V 3) (reg : OutEq (t+1) D V) (ht : 1 ≤ t)
-    (order : V.card = 3*t+2) (no : BypassRepair.NoHost 3 t)
+    (free : QFree D V 3) (reg : OutEq (t + 1) D V) (ht : 1 ≤ t)
+    (order : V.card = 3 * t + 2) (no : BypassRepair.NoHost 3 t)
     (live : ∀ i, v i ∈ V) (pv : p ∈ V) (yv : y ∈ V) (py : p ≠ y)
     (hit : ∀ i ∈ shortRows, D (v i) p = true ∧ D (v i) y = true)
     (heads : ∀ k ∈ targets, D p (v k) = true ∧ D y (v k) = true)
@@ -167,18 +167,18 @@ theorem exterior_obstruction {D : CH.Digraph} {V : Finset ℕ} {t p y : ℕ} (v 
   let S := inN D V p ∩ inN D V y
   let R := S \ shortRows.map v
   have bv : B ⊆ V := insert_subset pv (singleton_subset_iff.mpr yv)
-  have tri {l m n} (lv : l∈V) (mv : m∈V) (nv : n∈V)
+  have tri {l m n} (lv : l ∈ V) (mv : m ∈ V) (nv : n ∈ V)
       (lm : D l m=true) (mn : D m n=true) : D n l ≠ true := fun nl =>
     free l 3 (by decide) (by decide) (.step mv lm (.step nv mn (.step lv nl (.refl _))))
-  have su {r} (rs : r∈S) : r∈U := by
+  have su {r} (rs : r ∈ S) : r ∈ U := by
     obtain ⟨rp,ry⟩ := mem_inter.mp rs
     obtain ⟨rv,rp⟩ := mem_inN.mp rp
-    have np : r≠p := fun e => loopfree free (by decide) pv (e ▸ rp)
-    have ny : r≠y := fun e => loopfree free (by decide) yv (e ▸ (mem_inN.mp ry).2)
+    have np : r ≠ p := fun e => loopfree free (by decide) pv (e ▸ rp)
+    have ny : r ≠ y := fun e => loopfree free (by decide) yv (e ▸ (mem_inN.mp ry).2)
     exact mem_sdiff.mpr ⟨rv,by simp [B,np,ny]⟩
-  have short {i} (im : i∈shortRows) : v i ∈ S :=
+  have short {i} (im : i ∈ shortRows) : v i ∈ S :=
     mem_inter.mpr ⟨mem_inN.mpr ⟨live i,(hit i im).1⟩,mem_inN.mpr ⟨live i,(hit i im).2⟩⟩
-  have head {k} (km : k∈targets) : v k ∈ U ∧ v k ∉ S ∧ ∀ h ∈ B, D h (v k) = true := by
+  have head {k} (km : k ∈ targets) : v k ∈ U ∧ v k ∉ S ∧ ∀ h ∈ B, D h (v k) = true := by
     obtain ⟨pk,yk⟩ := heads k km
     have np : v k ≠ p := fun e => loopfree free (by decide) pv (e ▸ pk)
     have ny : v k ≠ y := fun e => loopfree free (by decide) yv (e ▸ yk)
@@ -188,10 +188,10 @@ theorem exterior_obstruction {D : CH.Digraph} {V : Finset ℕ} {t p y : ℕ} (v 
     rcases mem_insert.mp hb with rfl | hb
     · exact pk
     · exact mem_singleton.mp hb ▸ yk
-  have bankMiss {k m} (km : k∈targets) (mv : m∈V) (arc : D (v k) m=true) :
+  have bankMiss {k m} (km : k ∈ targets) (mv : m ∈ V) (arc : D (v k) m=true) :
       D m p ≠ true ∧ D m y ≠ true :=
     ⟨tri pv (live k) mv (heads k km).1 arc,tri yv (live k) mv (heads k km).2 arc⟩
-  have middle {i} (im : i∈middles) : v i ∈ U ∧ v i ∉ S := by
+  have middle {i} (im : i ∈ middles) : v i ∈ U ∧ v i ∉ S := by
     have ua : u ∈ targets := by decide
     have ui := back u ua i im
     obtain ⟨pu,yu⟩ := heads u ua
@@ -199,8 +199,8 @@ theorem exterior_obstruction {D : CH.Digraph} {V : Finset ℕ} {t p y : ℕ} (v 
     have ny : v i ≠ y := fun e => digonfree free (by decide) yv (live u) yu (e ▸ ui)
     exact ⟨mem_sdiff.mpr ⟨live i,by simp [B,np,ny]⟩,
       fun is' => (bankMiss ua (live i) ui).1 (mem_inN.mp (mem_inter.mp is').1).2⟩
-  have parts : ∀ i, i∈shortRows ∨ i∈middles ∨ i∈targets := by decide
-  have core (i) : v i∈U ∧ v i∉R := by
+  have parts : ∀ i, i ∈ shortRows ∨ i ∈ middles ∨ i ∈ targets := by decide
+  have core (i) : v i ∈ U ∧ v i ∉ R := by
     rcases parts i with si | mi | hi
     · exact ⟨su (short si),fun r => (mem_sdiff.mp r).2 (mem_map.mpr ⟨i,si,rfl⟩)⟩
     · exact ⟨(middle mi).1,fun r => (middle mi).2 (mem_sdiff.mp r).1⟩
@@ -216,32 +216,32 @@ theorem exterior_obstruction {D : CH.Digraph} {V : Finset ℕ} {t p y : ℕ} (v 
     · exact tri (live k) pv (live i) (hit k ks).1 (heads i ih).1 ik
     · exact orderX ik
     · exact sink k kh ik
-  have exits (r) (rr : r∈R) := others r (mem_sdiff.mp rr).1 (mem_sdiff.mp rr).2
-  let f (r : ℕ) := if rr : r∈R then (exits r rr).choose else p
-  have chosen {r} (rr : r∈R) : FreeTarget D V r (f r) ∧ f r∉S := by
+  have exits (r) (rr : r ∈ R) := others r (mem_sdiff.mp rr).1 (mem_sdiff.mp rr).2
+  let f (r : ℕ) := if rr : r ∈ R then (exits r rr).choose else p
+  have chosen {r} (rr : r ∈ R) : FreeTarget D V r (f r) ∧ f r ∉ S := by
     simpa only [f,dite_eq_left rr] using (exits r rr).choose_spec
   let E := addTargets D R f
-  obtain ⟨safe,deg⟩ := free_repair (f:=f) (free.mono_set (show U⊆V from sdiff_subset))
+  obtain ⟨safe,deg⟩ := free_repair (f:=f) (free.mono_set (show U ⊆ V from sdiff_subset))
     (fun r rr => ⟨retained_target (mem_sdiff.mp rr).1 (chosen rr).1,
       fun e => (chosen rr).2 (mem_sdiff.mp e).1⟩)
-  have unchanged {m n} (mr : m∉R) : E m n = true ↔ D m n = true := by simp [E,addTargets,mr]
+  have unchanged {m n} (mr : m ∉ R) : E m n = true ↔ D m n = true := by simp [E,addTargets,mr]
   have gain (m) : (outN D U m).card ≤ (outN E U m).card := by rw [deg]; omega
-  have base {m} (mu : m∈U) : t ≤ (outN D U m).card+1 := by simpa [U,B] using retained_floor reg (mem_sdiff.mp mu).1 py
-  have rich {k} (kh : k∈targets) := bank_rich free reg bv (head kh).1 (head kh).2.2
-  have floor {m} (mu : m∈U) (ext : ∀ i, m ≠ v i) : t ≤ (outN E U m).card := by
-    by_cases ms : m∈S
-    · have mr : m∈R := mem_sdiff.mpr ⟨ms,fun e => by obtain ⟨i,_,eq⟩ := mem_map.mp e; exact ext i eq.symm⟩
+  have base {m} (mu : m ∈ U) : t ≤ (outN D U m).card+1 := by simpa [U,B] using retained_floor reg (mem_sdiff.mp mu).1 py
+  have rich {k} (kh : k ∈ targets) := bank_rich free reg bv (head kh).1 (head kh).2.2
+  have floor {m} (mu : m ∈ U) (ext : ∀ i, m ≠ v i) : t ≤ (outN E U m).card := by
+    by_cases ms : m ∈ S
+    · have mr : m ∈ R := mem_sdiff.mpr ⟨ms,fun e => by obtain ⟨i,_,eq⟩ := mem_map.mp e; exact ext i eq.symm⟩
       change t ≤ (outN (addTargets D R f) U m).card
       rw [deg,ite_eq_left mr]
       exact base mu
     · apply le_trans _ (gain m)
       by_contra! low
-      have sh : m∈ U.filter (fun k => (outN D U k).card < t+1-1) := mem_filter.mpr ⟨mu,by simpa using low⟩
+      have sh : m ∈ U.filter (fun k => (outN D U k).card < t+1-1) := mem_filter.mpr ⟨mu,by simpa using low⟩
       rw [BypassBankReplay.short_rows_eq_jointParents free (by decide) reg pv yv py (by omega)] at sh
       exact ms (mem_inter.mpr ⟨(mem_inN.mp sh).1,mem_inN.mpr ⟨(mem_sdiff.mp mu).1,(mem_inN.mp sh).2⟩⟩)
-  have menus : ∀ i, ∀ k ∈ gains i, k∈targets := by decide
+  have menus : ∀ i, ∀ k ∈ gains i, k ∈ targets := by decide
   by_contra absent
-  have pay (m) (mu : m∈U) (ext : ∀ i, m ≠ v i) : t+(charges E v m).card ≤ (outN E U m).card := by
+  have pay (m) (mu : m ∈ U) (ext : ∀ i, m ≠ v i) : t+(charges E v m).card ≤ (outN E U m).card := by
     by_cases empty : charges E v m = ∅
     · simpa [empty] using floor mu ext
     obtain ⟨i,im⟩ := nonempty_iff_ne_empty.mpr empty
@@ -249,7 +249,7 @@ theorem exterior_obstruction {D : CH.Digraph} {V : Finset ℕ} {t p y : ℕ} (v 
     have arc := (unchanged (core k).2).mp km
     have mv := (mem_sdiff.mp mu).1
     obtain ⟨mp,my⟩ := bankMiss (menus i k hk) mv arc
-    have mr : m∉R := fun rr => mp (mem_inN.mp (mem_inter.mp (mem_sdiff.mp rr).1).1).2
+    have mr : m ∉ R := fun rr => mp (mem_inN.mp (mem_inter.mp (mem_sdiff.mp rr).1).1).2
     have eq : charges E v m = charges D v m := by
       ext h
       simp only [charges,mem_filter,mem_univ,true_and,unchanged mr,unchanged (core _).2]
@@ -276,7 +276,7 @@ theorem exterior_obstruction {D : CH.Digraph} {V : Finset ℕ} {t p y : ℕ} (v 
     (fun i ns => by
       rcases parts i with si | mi | hi
       · exact False.elim (ns si)
-      · exact ((rich (show u∈targets by decide)).2 _ (core i).1 (back u (by decide) i mi)).ge.trans (gain _)
+      · exact ((rich (show u ∈ targets by decide)).2 _ (core i).1 (back u (by decide) i mi)).ge.trans (gain _)
       · exact (rich hi).1.ge.trans (gain _)) pay
   have size : U.card ≤ 3*t := by
     rw [show U = V \ {p,y} from rfl,card_sdiff_of_subset bv,card_pair py,order]
@@ -294,18 +294,18 @@ theorem classify_charge {D : CH.Digraph} {v : Role ↪ ℕ} {m : ℕ}
     (D (v w) m=true ∧ D m (v x)=true ∧ ∃ i ∈ shortRows, i ∈ charges D v m) := by
   classical
   let M := charges D v m
-  have head {i} (h : i∈M) := (mem_filter.mp h).2.1
-  have dis : ¬(a∈M ∧ b∈M) := fun h => off ⟨head h.1,head h.2⟩
-  have cover {i} (h : i∈M) : i=a ∨ i=b ∨ i=c ∨ i=x := by
+  have head {i} (h : i ∈ M) := (mem_filter.mp h).2.1
+  have dis : ¬(a ∈ M ∧ b ∈ M) := fun h => off ⟨head h.1,head h.2⟩
+  have cover {i} (h : i ∈ M) : i=a ∨ i=b ∨ i=c ∨ i=x := by
     obtain ⟨_,_,k,km,_⟩ := mem_filter.mp h
     exact (show ∀ i, ∀ k ∈ gains i, i=a ∨ i=b ∨ i=c ∨ i=x by decide) i k km
   obtain ⟨r,rm,s,sm,rs⟩ := one_lt_card.mp two
-  by_cases xm : x∈M
+  by_cases xm : x ∈ M
   · right
     obtain ⟨_,mx,k,kg,km⟩ := mem_filter.mp xm
     have kw : k=w := mem_singleton.mp kg
     refine ⟨kw ▸ km,mx,?_⟩
-    have selected {i} (h : i∈M) (ix : i≠x) : ∃ i∈shortRows, i∈M := by
+    have selected {i} (h : i ∈ M) (ix : i ≠ x) : ∃ i ∈ shortRows, i ∈ M := by
       rcases cover h with rfl | rfl | rfl | hx
       · exact ⟨a,by decide,h⟩
       · exact ⟨b,by decide,h⟩
@@ -320,27 +320,27 @@ theorem classify_charge {D : CH.Digraph} {v : Role ↪ ℕ} {m : ℕ}
       rcases cover sm with rfl | rfl | rfl | rfl <;> tauto
 
 private theorem sink_of_three {D : CH.Digraph} {V T : Finset ℕ}
-    (free : QFree D V 3) (tv : T ⊆ V) (three : T.card=3) :
+    (free : QFree D V 3) (tv : T ⊆ V) (three : T.card = 3) :
     ∃ h ∈ T, ∀ k ∈ T, D h k ≠ true := by
   classical
   obtain ⟨h,k,l,hk,hl,kl,eq⟩ := card_eq_three.mp three
   have hv := tv (show h ∈ T by simp [eq])
   have kv := tv (show k ∈ T by simp [eq])
   have lv := tv (show l ∈ T by simp [eq])
-  have loopi {i} (iv : i∈V) := loopfree free (by decide) iv
-  have dig {i j} (iv : i∈V) (jv : j∈V) (ed : D i j=true) := digonfree free (by decide) iv jv ed
-  have tri {i j k} (iv : i∈V) (jv : j∈V) (kv : k∈V) (ij : D i j=true) (jk : D j k=true)
+  have loopi {i} (iv : i ∈ V) := loopfree free (by decide) iv
+  have dig {i j} (iv : i ∈ V) (jv : j ∈ V) (ed : D i j=true) := digonfree free (by decide) iv jv ed
+  have tri {i j k} (iv : i ∈ V) (jv : j ∈ V) (kv : k ∈ V) (ij : D i j=true) (jk : D j k=true)
       (ki : D k i=true) : False :=
     free i 3 (by decide) (by decide) (.step jv ij (.step kv jk (.step iv ki (.refl _))))
   by_contra! fail
-  have step {i} (ii : i∈T) : D i h=true ∨ D i k=true ∨ D i l=true := by
+  have step {i} (ii : i ∈ T) : D i h=true ∨ D i k=true ∨ D i l=true := by
     obtain ⟨m,mt,im⟩ := fail i ii
     rw [eq] at mt
     simp only [mem_insert,mem_singleton] at mt
     rcases mt with rfl | rfl | rfl <;> tauto
-  have sh := step (show h∈T by simp [eq])
-  have sk := step (show k∈T by simp [eq])
-  have sl := step (show l∈T by simp [eq])
+  have sh := step (show h ∈ T by simp [eq])
+  have sk := step (show k ∈ T by simp [eq])
+  have sl := step (show l ∈ T by simp [eq])
   have := loopi hv
   have := loopi kv
   have := loopi lv
@@ -357,12 +357,12 @@ def neutral (D : CH.Digraph) (p y m : ℕ) : Prop :=
   D m p ≠ true ∧ D p m ≠ true ∧ D m y ≠ true ∧ D y m ≠ true
 
 private def replaceTargets (v : Role ↪ ℕ) (g : Role → ℕ)
-    (inject : ∀ i∈targets, ∀ k∈targets, g i = g k → i=k)
-    (away : ∀ i∈targets, ∀ k∉targets, g i ≠ v k) : Role ↪ ℕ where
-  toFun i := if i∈targets then g i else v i
+    (inject : ∀ i ∈ targets, ∀ k ∈ targets, g i = g k → i = k)
+    (away : ∀ i ∈ targets, ∀ k ∉ targets, g i ≠ v k) : Role ↪ ℕ where
+  toFun i := if i ∈ targets then g i else v i
   inj' := by
     intro i k eq
-    by_cases ih : i∈targets <;> by_cases kh : k∈targets <;> simp [ih,kh] at eq
+    by_cases ih : i ∈ targets <;> by_cases kh : k ∈ targets <;> simp [ih,kh] at eq
     · exact inject i ih k kh eq
     · exact False.elim (away i ih k kh eq)
     · exact False.elim (away k kh i ih eq.symm)
@@ -375,28 +375,28 @@ common parent, or all but at most two original blockers have an exterior
 two-step path to the same middle x, via a neutral vertex that hits a short row.
 The x,j order is fixed before quantifying over the blocker set W. -/
 theorem swap_or_returns {D : CH.Digraph} {V W : Finset ℕ} {t p y : ℕ} (v : Role ↪ ℕ)
-    (free : QFree D V 3) (reg : OutEq (t+1) D V) (ht : 1 ≤ t)
-    (order : V.card=3*t+2) (no : BypassRepair.NoHost 3 t)
-    (live : ∀ i∉targets, v i∈V) (pv : p∈V) (yv : y∈V) (py : p≠y) (wv : W⊆V)
+    (free : QFree D V 3) (reg : OutEq (t + 1) D V) (ht : 1 ≤ t)
+    (order : V.card = 3 * t+2) (no : BypassRepair.NoHost 3 t)
+    (live : ∀ i ∉ targets, v i ∈ V) (pv : p ∈ V) (yv : y ∈ V) (py : p ≠ y) (wv : W ⊆ V)
     (exactS : inN D V (v a) ∩ inN D V (v b) = {v x,v j})
-    (hit : ∀ i∈shortRows, D (v i) p=true ∧ D (v i) y=true)
-    (heads : ∀ h∈W, D p h=true ∧ D y h=true)
-    (back : ∀ h∈W, ∀ i∈middles, D h (v i)=true)
-    (legs : ∀ i∈middles, ∀ k∈shortRows, D (v i) (v k)=true)
-    (orderX : D (v j) (v x)≠true)
-    (others : ∀ r∈inN D V p ∩ inN D V y, r∉shortRows.map v →
-      ∃ l, FreeTarget D V r l ∧ l∉inN D V p ∩ inN D V y) :
-    (∃ m∈V, (∀ i∉targets, m ≠ v i) ∧ neutral D p y m ∧ D m (v c)=true ∧
+    (hit : ∀ i ∈ shortRows, D (v i) p = true ∧ D (v i) y = true)
+    (heads : ∀ h ∈ W, D p h = true ∧ D y h = true)
+    (back : ∀ h ∈ W, ∀ i ∈ middles, D h (v i) = true)
+    (legs : ∀ i ∈ middles, ∀ k ∈ shortRows, D (v i) (v k) = true)
+    (orderX : D (v j) (v x) ≠ true)
+    (others : ∀ r ∈ inN D V p ∩ inN D V y, r ∉ shortRows.map v →
+      ∃ l, FreeTarget D V r l ∧ l ∉ inN D V p ∩ inN D V y) :
+    (∃ m ∈ V, (∀ i ∉ targets, m ≠ v i) ∧ neutral D p y m ∧ D m (v c)=true ∧
       (D m (v a)=true ∨ D m (v b)=true)) ∨
-    (W.filter (fun h => ¬∃ m∈V, (∀ i∉targets, m≠v i) ∧ neutral D p y m ∧
-      D h m=true ∧ D m (v x)=true ∧ ∃ i∈shortRows, D m (v i)=true)).card ≤ 2 := by
+    (W.filter (fun h => ¬∃ m ∈ V, (∀ i ∉ targets, m ≠ v i) ∧ neutral D p y m ∧
+      D h m=true ∧ D m (v x)=true ∧ ∃ i ∈ shortRows, D m (v i)=true)).card ≤ 2 := by
   classical
-  by_cases swap : ∃ m∈V, (∀ i∉targets, m≠v i) ∧ neutral D p y m ∧ D m (v c)=true ∧
+  by_cases swap : ∃ m ∈ V, (∀ i ∉ targets, m ≠ v i) ∧ neutral D p y m ∧ D m (v c)=true ∧
       (D m (v a)=true ∨ D m (v b)=true)
   · exact Or.inl swap
   right
-  let Bad := W.filter (fun h => ¬∃ m∈V, (∀ i∉targets, m≠v i) ∧ neutral D p y m ∧
-      D h m=true ∧ D m (v x)=true ∧ ∃ i∈shortRows, D m (v i)=true)
+  let Bad := W.filter (fun h => ¬∃ m ∈ V, (∀ i ∉ targets, m ≠ v i) ∧ neutral D p y m ∧
+      D h m=true ∧ D m (v x)=true ∧ ∃ i ∈ shortRows, D m (v i)=true)
   change Bad.card ≤ 2
   by_contra! big
   obtain ⟨T,tB,tc⟩ := exists_subset_card_eq (show 3 ≤ Bad.card by omega)
@@ -408,26 +408,26 @@ theorem swap_or_returns {D : CH.Digraph} {V W : Finset ℕ} {t p y : ℕ} (v : R
   obtain ⟨ed,et⟩ := mem_erase.mp et
   obtain ⟨fd,ft⟩ := mem_erase.mp ft
   let g : Role → ℕ := fun i => if i=u then e else if i=w then d else f
-  have inT {i} (ih : i∈targets) : g i∈T := by
+  have inT {i} (ih : i ∈ targets) : g i ∈ T := by
     have opts : i=u ∨ i=w ∨ i=z := by simpa [targets] using ih
     rcases opts with rfl | rfl | rfl <;> simp_all [g]
-  have inj : ∀ i∈targets, ∀ k∈targets, g i=g k → i=k := by
+  have inj : ∀ i ∈ targets, ∀ k ∈ targets, g i=g k → i=k := by
     intro i ih k kh eq
     simp only [targets,mem_insert,mem_singleton] at ih kh
     rcases ih with rfl | rfl | rfl <;> rcases kh with rfl | rfl | rfl <;>
       simp_all [g,Ne.symm]
-  have part : ∀ i, i∉targets → i∈shortRows ∨ i∈middles := by decide
-  have away : ∀ i∈targets, ∀ k∉targets, g i≠v k := by
+  have part : ∀ i, i ∉ targets → i ∈ shortRows ∨ i ∈ middles := by decide
+  have away : ∀ i ∈ targets, ∀ k ∉ targets, g i ≠ v k := by
     intro i ih k kh eq
     have gi := tW (inT ih)
     rcases part k kh with rs | mid
     · exact digonfree free (by decide) pv (live k kh) ((eq ▸ (heads _ gi).1) : D p (v k)=true) (hit k rs).1
     · exact loopfree free (by decide) (live k kh) (eq ▸ back _ gi k mid)
   let l := replaceTargets v g inj away
-  have old {i} (non : i∉targets) : l i=v i := ite_eq_right non
-  have new' {i} (ih : i∈targets) : l i=g i := ite_eq_left ih
-  have rsOff : ∀ i∈shortRows, i∉targets := by decide
-  have midOff : ∀ i∈middles, i∉targets := by decide
+  have old {i} (non : i ∉ targets) : l i=v i := ite_eq_right non
+  have new' {i} (ih : i ∈ targets) : l i=g i := ite_eq_left ih
+  have rsOff : ∀ i ∈ shortRows, i ∉ targets := by decide
+  have midOff : ∀ i ∈ middles, i ∉ targets := by decide
   have same : shortRows.map l = shortRows.map v := by
     ext n
     simp only [mem_map]
@@ -435,7 +435,7 @@ theorem swap_or_returns {D : CH.Digraph} {V W : Finset ℕ} {t p y : ℕ} (v : R
     · exact ⟨i,im,(old (rsOff i im)).symm⟩
     · exact ⟨i,im,old (rsOff i im)⟩
   obtain ⟨m,mv,ext,mp,pm,my,ym,two⟩ := exterior_obstruction l free reg ht order no
-    (fun i => by by_cases ih : i∈targets
+    (fun i => by by_cases ih : i ∈ targets
                  · rw [new' ih]; exact wv (tW (inT ih))
                  · rw [old ih]; exact live i ih)
     pv yv py
@@ -443,20 +443,20 @@ theorem swap_or_returns {D : CH.Digraph} {V W : Finset ℕ} {t p y : ℕ} (v : R
     (fun i ih => by rw [new' ih]; exact heads _ (tW (inT ih)))
     (fun k kh i im => by rw [new' kh,old (midOff i im)]; exact back _ (tW (inT kh)) i im)
     (fun i im k ks => by rw [old (midOff i im),old (rsOff k ks)]; exact legs i im k ks)
-    (by simpa only [old (by decide : j∉targets),old (by decide : x∉targets)] using orderX)
-    (fun i ih => by rw [new' (by decide : w∈targets),new' ih]; exact sink _ (inT ih))
+    (by simpa only [old (by decide : j ∉ targets),old (by decide : x ∉ targets)] using orderX)
+    (fun i ih => by rw [new' (by decide : w ∈ targets),new' ih]; exact sink _ (inT ih))
     (fun r rh off => others r rh (same ▸ off))
-  have exterior (i) (ih : i∉targets) : m≠v i := by simpa only [old ih] using ext i
+  have exterior (i) (ih : i ∉ targets) : m ≠ v i := by simpa only [old ih] using ext i
   have neu : neutral D p y m := ⟨mp,pm,my,ym⟩
   have off : ¬(D m (l a)=true ∧ D m (l b)=true) := by
     rintro ⟨ma,mb⟩
-    rw [old (by decide : a∉targets)] at ma
-    rw [old (by decide : b∉targets)] at mb
+    rw [old (by decide : a ∉ targets)] at ma
+    rw [old (by decide : b ∉ targets)] at mb
     have pred : m ∈ inN D V (v a) ∩ inN D V (v b) := mem_inter.mpr
       ⟨mem_inN.mpr ⟨mv,ma⟩,mem_inN.mpr ⟨mv,mb⟩⟩
     rw [exactS] at pred
     simp [exterior x (by decide),exterior j (by decide)] at pred
-  have sees {i} (ih : i∈charges D l m) (it : i∉targets) : D m (v i)=true := by
+  have sees {i} (ih : i ∈ charges D l m) (it : i ∉ targets) : D m (v i)=true := by
     simpa only [old it] using (mem_filter.mp ih).2.1
   rcases classify_charge two off with ⟨cm,ab⟩ | ⟨wm,mx,i,rs,im⟩
   · exact swap ⟨m,mv,exterior,neu,sees cm (by decide),ab.imp
@@ -464,8 +464,8 @@ theorem swap_or_returns {D : CH.Digraph} {V W : Finset ℕ} {t p y : ℕ} (v : R
   · have dh := (mem_filter.mp (tB dt)).2
     apply dh
     refine ⟨m,mv,exterior,neu,?_,?_,i,rs,sees im (rsOff i rs)⟩
-    · simpa [new' (by decide : w∈targets),g] using wm
-    · simpa only [old (by decide : x∉targets)] using mx
+    · simpa [new' (by decide : w ∈ targets),g] using wm
+    · simpa only [old (by decide : x ∉ targets)] using mx
 
 #print axioms classify_charge
 #print axioms swap_or_returns

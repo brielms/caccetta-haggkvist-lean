@@ -15,7 +15,7 @@ def rules : List Rule := rulesFor CHRootExclusions.gates (fun c b g _ =>
       have f := input_bounds d bd
       exact CHRootExclusions.excludes bd.order bd.degree_pos f.2.1 f.2.2 bd.loopless bd.degree bd.missing g⟩]
 
-theorem default_finished : (run rules).closed rules=true ∧ Family.contradiction∉(run rules).seen := by decide
+theorem default_finished : (run rules).closed rules=true ∧ Family.contradiction ∉ (run rules).seen := by decide
 
 theorem attachment_laws_reached : Family.attachmentLaws ∈ (run rules).seen := by decide
 
@@ -25,7 +25,7 @@ private theorem gates_reached : CHRootExclusions.gates.all
 theorem exclusion_from_run (c : Input) (b : Bad c) (g : CHRootExclusions.Gate) :
     ¬CHRootExclusions.Holds c.n c.s (cutoff c) c.D g := by
   apply run_sound c b rules _ (.excluded g)
-  have member : g∈CHRootExclusions.gates := by cases g <;> decide
+  have member : g ∈ CHRootExclusions.gates := by cases g <;> decide
   simpa using List.all_eq_true.mp gates_reached g member
 
 
@@ -33,7 +33,7 @@ theorem exclusion_from_run (c : Input) (b : Bad c) (g : CHRootExclusions.Gate) :
 theorem shen_window_closes (c : Input) (b : Bad c) (win : Meaning c .shenWindow) : False := by
   let seeds : List Family := [.counterexample,.shenWindow]
   apply runFrom_sound c seeds (fun f hf=>by
-    change f∈[Family.counterexample,Family.shenWindow] at hf
+    change f ∈ [Family.counterexample,Family.shenWindow] at hf
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hf
     rcases hf with rfl|rfl
     · exact b
@@ -41,7 +41,7 @@ theorem shen_window_closes (c : Input) (b : Bad c) (win : Meaning c .shenWindow)
   decide
 
 -- Reordering the catalog must still wake the multi-premise rules.
-example : (run rules.reverse).closed rules.reverse=true ∧ Family.smallInduced∈(run rules.reverse).seen := by decide
+example : (run rules.reverse).closed rules.reverse=true ∧ Family.smallInduced ∈ (run rules.reverse).seen := by decide
 
 #print axioms run_sound
 #print axioms shen_window_closes

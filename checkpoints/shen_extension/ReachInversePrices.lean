@@ -8,13 +8,13 @@ open scoped Matrix
 /-- The same geometric cut holds separately for each actual inverse
     column. No constant-row assumption on that column is needed. -/
 theorem column_budget {q : ℕ} {D : CH.Digraph} {V U : Finset ℕ} {H : Matrix V V ℝ}
-    (hq : 2≤q) (free : QFree D V q) (small : SmallerSmallRow q V.card) (bad : ¬SmallRow q D V)
-    (inv : CommonInverse (realMatrix q D V) H) (us : U⊆V) (room : U.card+1<V.card) (k : V) :
+    (hq : 2 ≤ q) (free : QFree D V q) (small : SmallerSmallRow q V.card) (bad : ¬SmallRow q D V)
+    (inv : CommonInverse (realMatrix q D V) H) (us : U ⊆ V) (room : U.card + 1 < V.card) (k : V) :
     let f := realExtendWeight V (fun i=>H i k)
-    (q:ℝ)*realMass (interior D V U (q-1)) f≤realMass U f := by
+    (q:ℝ)*realMass (interior D V U (q-1)) f ≤ realMass U f := by
   intro f
   obtain ⟨u,_,pos,paid,eq⟩ := SingleArcTensorMerge.rational_rays inv k
-  have same {S : Finset ℕ} (sv : S⊆V) : realMass S f=(mass S u:ℝ) := by
+  have same {S : Finset ℕ} (sv : S ⊆ V) : realMass S f=(mass S u:ℝ) := by
     simp only [realMass,mass,Rat.cast_sum]; apply sum_congr rfl
     intro i si
     let v : V := ⟨i,sv si⟩
@@ -43,14 +43,14 @@ private theorem impulse {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} {H : Matrix 
 
 /-- Heads of a that can return to b within the specified radius. -/
 noncomputable def returning (D : CH.Digraph) (V : Finset ℕ) (a b r : ℕ) :=
-  (outN D V a).filter (fun h=>b∈ball D V h r)
+  (outN D V a).filter (fun h=>b ∈ ball D V h r)
 
 /-- For every arc b→a and inverse column k, exact-length returns from
     heads of a must cover b's entry and an extra unit when k=a. -/
 theorem arc_price {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} {H : Matrix V V ℝ}
-    (hq : 2≤q) (free : QFree D V q) (small : SmallerSmallRow q V.card) (bad : ¬SmallRow q D V)
-    (inv : CommonInverse (realMatrix q D V) H) {b a : V} (edge : D b a=true) (k : V) :
-    H b k+(if k=a then 1 else 0)≤
+    (hq : 2 ≤ q) (free : QFree D V q) (small : SmallerSmallRow q V.card) (bad : ¬SmallRow q D V)
+    (inv : CommonInverse (realMatrix q D V) H) {b a : V} (edge : D b a = true) (k : V) :
+    H b k+(if k=a then 1 else 0) ≤
       (q:ℝ)*realMass (returning D V a b (q-1)) (realExtendWeight V (fun i=>H i k)) := by
   classical
   let U := (V.erase a.val).erase b.val
@@ -58,28 +58,28 @@ theorem arc_price {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} {H : Matrix V V �
   let R := interior D V U (q-1)
   let P := returning D V a b (q-1)
   let f := realExtendWeight V (fun i=>H i k)
-  have ba : b.val≠a.val := fun same=>loopfree free (by omega) a.property (same ▸ edge)
-  have bu : b.val∈V.erase a.val := mem_erase.mpr ⟨ba,b.property⟩
+  have ba : b.val ≠ a.val := fun same=>loopfree free (by omega) a.property (same ▸ edge)
+  have bu : b.val ∈ V.erase a.val := mem_erase.mpr ⟨ba,b.property⟩
   have cap := column_budget hq free small bad inv (U:=U)
     ((erase_subset ..).trans (erase_subset ..)) (by
       dsimp [U]; have x := card_erase_add_one a.property; have y := card_erase_add_one bu; omega) k
-  change (q:ℝ)*realMass R f≤realMass U f at cap
+  change (q:ℝ)*realMass R f ≤ realMass U f at cap
   have impulseA : f a+(q:ℝ)*realMass N f=realMass V f+(if k=a then 1 else 0) :=
     impulse (commonInverse_reverse inv) a k
   have massEq : realMass U f+f b+f a=realMass V f := by
-    change (∑i∈(V.erase a.val).erase b.val,f i)+f b+f a=∑i∈V,f i
+    change (∑i ∈ (V.erase a.val).erase b.val,f i)+f b+f a=∑i ∈ V,f i
     rw [sum_erase_add _ _ bu,sum_erase_add _ _ a.property]
-  have sub : N\P⊆R := by
+  have sub : N\P ⊆ R := by
     intro i ih
     have nh := (mem_sdiff.mp ih).1
     exact (head_geometry hq free edge nh).2.mpr (fun hit=>(mem_sdiff.mp ih).2 (mem_filter.mpr ⟨nh,hit⟩))
-  have nn (i) (ir : i∈R) : 0≤f i := by
+  have nn (i) (ir : i ∈ R) : 0 ≤ f i := by
     let t : V := ⟨i,(mem_filter.mp ir).1⟩
-    change 0≤realExtendWeight V (fun j=>H j k) t
+    change 0 ≤ realExtendWeight V (fun j=>H j k) t
     rw [realExtendWeight_on]; exact inv.nonneg t k
-  have subsetMass : realMass (N\P) f≤realMass R f := sum_le_sum_of_subset_of_nonneg sub (fun i ir _=>nn i ir)
+  have subsetMass : realMass (N\P) f ≤ realMass R f := sum_le_sum_of_subset_of_nonneg sub (fun i ir _=>nn i ir)
   have pieces : realMass (N\P) f+realMass P f=realMass N f := sum_sdiff (filter_subset _ _)
-  change H b k+(if k=a then 1 else 0)≤(q:ℝ)*realMass P f
+  change H b k+(if k=a then 1 else 0) ≤ (q:ℝ)*realMass P f
   rw [←show f b=H b k from realExtendWeight_on V _ b]
   linarith only [cap,impulseA,massEq,mul_le_mul_of_nonneg_left subsetMass (Nat.cast_nonneg (α:=ℝ) q),
     congrArg (fun x : ℝ=>(q:ℝ)*x) pieces]
@@ -88,26 +88,26 @@ theorem arc_price {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} {H : Matrix V V �
     continue b→a into a shortest return, the inverse prices contradict
     positivity off the diagonal. -/
 theorem alternate {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} {H : Matrix V V ℝ}
-    (hq : 2≤q) (free : QFree D V q) (small : SmallerSmallRow q V.card) (bad : ¬SmallRow q D V)
-    (inv : CommonInverse (realMatrix q D V) H) {b a : V} (edge : D b a=true)
-    (v : V) (bv : b≠v) (zero : H v v=0) :
-    ∃h∈outN D V a,h≠v.val ∧ Walk D V h b (q-1) := by
+    (hq : 2 ≤ q) (free : QFree D V q) (small : SmallerSmallRow q V.card) (bad : ¬SmallRow q D V)
+    (inv : CommonInverse (realMatrix q D V) H) {b a : V} (edge : D b a = true)
+    (v : V) (bv : b ≠ v) (zero : H v v = 0) :
+    ∃h ∈ outN D V a,h ≠ v.val ∧ Walk D V h b (q-1) := by
   classical
   let P := returning D V a b (q-1)
   let f := realExtendWeight V (fun j=>H j v)
   have enough := arc_price hq free small bad inv edge v
-  change H b v+(if v=a then 1 else 0)≤(q:ℝ)*realMass P f at enough
-  have extra : (0:ℝ)≤(if v=a then 1 else 0) := by split <;> norm_num
+  change H b v+(if v=a then 1 else 0) ≤ (q:ℝ)*realMass P f at enough
+  have extra : (0:ℝ) ≤ (if v=a then 1 else 0) := by split <;> norm_num
   have live : 0<realMass P f := by
     by_contra! low
     linarith only [mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg (α:=ℝ) q) low,
       enough,extra,InverseOffDiagonal.graph_positive hq inv bv]
-  have some : ∃h∈P,0<f h := by
+  have some : ∃h ∈ P,0<f h := by
     by_contra! nonpos
     exact live.not_ge (sum_nonpos nonpos)
   obtain ⟨h,ph,hp⟩ := some
   obtain ⟨ah,reach⟩ := mem_filter.mp ph
-  have ne : h≠v.val := by
+  have ne : h ≠ v.val := by
     intro eq; subst h
     change 0<realExtendWeight V (fun j=>H j v) v at hp
     rw [realExtendWeight_on,zero] at hp; exact (lt_irrefl _ hp)
@@ -125,7 +125,7 @@ def Underpaid {q : ℕ} (D : CH.Digraph) (V : Finset ℕ) (H : Matrix V V ℝ) :
       H b k+(if k=a then 1 else 0)
 
 theorem excludes {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} {H : Matrix V V ℝ}
-    (hq : 2≤q) (free : QFree D V q) (small : SmallerSmallRow q V.card) (bad : ¬SmallRow q D V)
+    (hq : 2 ≤ q) (free : QFree D V q) (small : SmallerSmallRow q V.card) (bad : ¬SmallRow q D V)
     (inv : CommonInverse (realMatrix q D V) H) :
     ¬(Underpaid (q:=q) D V H ∨ Underpaid (q:=q) (fun x y=>D y x) V H.transpose) := by
   rintro (⟨b,a,k,ed,low⟩|⟨b,a,k,ed,low⟩)

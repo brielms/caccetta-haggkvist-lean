@@ -6,15 +6,15 @@ namespace LeanCH.BR.WeightedSD
 open Finset BRq2 BRq3 BR45 BRsub Matrix FiniteCutInverse WeightedArithmetic
 open scoped Matrix
 
-theorem rational_cross_rows (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) (a p : ℕ→ℚ) :
-    (∑ x∈V,p x*row q D V a x)=∑ x∈V,a x*col q D V p x := by
+theorem rational_cross_rows (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) (a p : ℕ → ℚ) :
+    (∑ x ∈ V,p x*row q D V a x)=∑ x ∈ V,a x*col q D V p x := by
   have hh := real_cross_rows q D V (fun x => (a x : ℝ)) (fun x => (p x : ℝ))
   simp only [realRow_rat,realCol_rat] at hh
   exact_mod_cast hh
 
-theorem row_laws_unique_on {q : ℕ} (hq : 2≤q) {D : CH.Digraph} {V : Finset ℕ}
-    {a b : ℕ→ℚ} {c : ℚ} (ha : ∀ x∈V,row q D V a x=c)
-    (hb : ∀ x∈V,row q D V b x=c) : ∀ x∈V,a x=b x := by
+theorem row_laws_unique_on {q : ℕ} (hq : 2 ≤ q) {D : CH.Digraph} {V : Finset ℕ}
+    {a b : ℕ → ℚ} {c : ℚ} (ha : ∀ x ∈ V, row q D V a x = c)
+    (hb : ∀ x ∈ V, row q D V b x = c) : ∀ x ∈ V,a x=b x := by
   have hu : IsUnit (rationalMatrix q (adjacencyMatrix D V)) :=
     (Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr (rational_det_ne_zero hq _))
   have he := (Matrix.mulVec_injective_iff_isUnit.mpr hu) (show
@@ -28,12 +28,12 @@ theorem row_laws_unique_on {q : ℕ} (hq : 2≤q) {D : CH.Digraph} {V : Finset �
 old primal row and has its own positive pair at the same extremal level. -/
 theorem NativeExtremal.competitor_rows {q : ℕ} {D E : CH.Digraph} {V : Finset ℕ} {c : ℚ}
     (h : NativeExtremal q D V c) (hsmall : SmallerSmallRow q V.card)
-    (hc : 1<c) (a : ℕ→ℚ) (ha : ∀ x∈V,0<a x) (hm : mass V a=1)
-    (hE : QFree E V q) (hcount : (arcSet E V).card=(arcSet D V).card)
-    (hgain : ∀ x∈V,c≤row q E V a x) :
-    (∀ x∈V,row q E V a x=c) ∧ ∃ b p' : ℕ→ℚ,
-      (∀ x∈V,0<b x) ∧ (∀ x∈V,0<p' x) ∧ mass V b=1 ∧ mass V p'=1 ∧
-      (∀ x∈V,row q E V b x=c) ∧ (∀ x∈V,col q E V p' x=c) := by
+    (hc : 1 < c) (a : ℕ → ℚ) (ha : ∀ x ∈ V, 0 < a x) (hm : mass V a = 1)
+    (hE : QFree E V q) (hcount : (arcSet E V).card = (arcSet D V).card)
+    (hgain : ∀ x ∈ V, c ≤ row q E V a x) :
+    (∀ x ∈ V,row q E V a x=c) ∧ ∃ b p' : ℕ→ℚ,
+      (∀ x ∈ V,0<b x) ∧ (∀ x ∈ V,0<p' x) ∧ mass V b=1 ∧ mass V p'=1 ∧
+      (∀ x ∈ V,row q E V b x=c) ∧ (∀ x ∈ V,col q E V p' x=c) := by
   obtain ⟨z,hz,hV,hzr⟩ := strict_witness_of_not_smallRow h.bad
   have hbadE : ¬ SmallRow q E V := fun hs => hs.no_strict hV a
     (fun x hx => (ha x hx).le) (fun x hx => by rw [hm]; exact hc.trans_le (hgain x hx))
@@ -41,17 +41,17 @@ theorem NativeExtremal.competitor_rows {q : ℕ} {D E : CH.Digraph} {V : Finset 
   obtain ⟨b,p',d,hd,hb,hp',hbm,hpm,hbr,hpc⟩ :=
     strict_pair_of_proper_smallRow (hsmall.induced hE) hV z' hz' hzr'
   have hmax := h.level_max E hE hbadE hcount b d hbm hbr
-  have hpair : (∑ x∈V,p' x*row q E V a x)=d := by
+  have hpair : (∑ x ∈ V,p' x*row q E V a x)=d := by
     rw [rational_cross_rows]
     rw [sum_congr rfl (fun x hx => by rw [hpc x hx])]
     rw [← sum_mul]
     change mass V a*d=d
     rw [hm,one_mul]
-  have htight : ∀ x∈V,row q E V a x=c := by
+  have htight : ∀ x ∈ V,row q E V a x=c := by
     intro x hx
     apply le_antisymm ?_ (hgain x hx)
     by_contra hh
-    have hl : (∑ y∈V,p' y*c)<∑ y∈V,p' y*row q E V a y := by
+    have hl : (∑ y ∈ V,p' y*c)<∑ y ∈ V,p' y*row q E V a y := by
       apply sum_lt_sum
       · exact fun y hy => mul_le_mul_of_nonneg_left (hgain y hy) (hp' y hy).le
       · exact ⟨x,hx,mul_lt_mul_of_pos_left (lt_of_not_ge hh) (hp' x hx)⟩
@@ -63,15 +63,15 @@ theorem NativeExtremal.competitor_rows {q : ℕ} {D E : CH.Digraph} {V : Finset 
   rw [← hd] at hbr hpc
   exact ⟨htight,b,p',hb,hp',hbm,hpm,hbr,hpc⟩
 
-theorem NativeExtremal.competitor_preserves_primal {q : ℕ} (hq : 2≤q)
+theorem NativeExtremal.competitor_preserves_primal {q : ℕ} (hq : 2 ≤ q)
     {D E : CH.Digraph} {V : Finset ℕ} {c : ℚ}
     (h : NativeExtremal q D V c) (hsmall : SmallerSmallRow q V.card)
-    (hc : 1<c) (a : ℕ→ℚ) (ha : ∀ x∈V,0<a x) (hm : mass V a=1)
-    (hE : QFree E V q) (hcount : (arcSet E V).card=(arcSet D V).card)
-    (hgain : ∀ x∈V,c≤row q E V a x) :
-    (∀ x∈V,row q E V a x=c) ∧ ∃ p' : ℕ→ℚ,
-      (∀ x∈V,0<p' x) ∧ mass V p'=1 ∧ (∀ x∈V,col q E V p' x=c) ∧
-      ∀ b : ℕ→ℚ, (∀ x∈V,row q E V b x=c) → ∀ x∈V,b x=a x := by
+    (hc : 1 < c) (a : ℕ → ℚ) (ha : ∀ x ∈ V, 0 < a x) (hm : mass V a = 1)
+    (hE : QFree E V q) (hcount : (arcSet E V).card = (arcSet D V).card)
+    (hgain : ∀ x ∈ V, c ≤ row q E V a x) :
+    (∀ x ∈ V,row q E V a x=c) ∧ ∃ p' : ℕ→ℚ,
+      (∀ x ∈ V,0<p' x) ∧ mass V p'=1 ∧ (∀ x ∈ V,col q E V p' x=c) ∧
+      ∀ b : ℕ→ℚ, (∀ x ∈ V,row q E V b x=c) → ∀ x ∈ V,b x=a x := by
   obtain ⟨ht,b,p',_,hp',_,hpm,_,hpc⟩ := h.competitor_rows hsmall hc a ha hm hE hcount hgain
   exact ⟨ht,p',hp',hpm,hpc,fun b hb => row_laws_unique_on hq hb ht⟩
 

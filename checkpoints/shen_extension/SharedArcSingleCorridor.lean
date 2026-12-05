@@ -4,7 +4,7 @@ namespace LeanCH.BR.Closure.SharedArcSingleCorridor
 open Finset BRq2 BRq3 BR45 WeightedSD ShortestCycleWeights FirstPacketBarrier MarkedCyclePeeling
 open SharedArcBarrier SharedArcComponentExchange
 
-private theorem liftWalk {D J : CH.Digraph} {V x y k} (incl : ∀i j,D i j=true → J i j=true)
+private theorem liftWalk {D J : CH.Digraph} {V x y k} (incl : ∀ i j, D i j = true → J i j = true)
     (p : Walk D V x y k) : Walk J V x y k := by
   induction p with
   | refl => exact .refl _
@@ -27,13 +27,13 @@ private theorem splitWalk {E V a b x y k} (p : Walk (insertArc E a b) V x y k) :
 minimum, every native fresh arc with a different tail lies on an actual
 length-q geodesic returning from the chosen head to the chosen tail.
 Both pieces on either side of that competing arc are entirely old. -/
-theorem corridor {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
+theorem corridor {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
     {F B} (step : Boundary X F B)
-    (least : ∀M,Boundary X F M → (targets X.D X.V F B).card≤(targets X.D X.V F M).card)
-    (multi : 1<(targets X.D X.V F B).card)
-    {a b : X.V} (first : Fresh X F (a,b))
+    (least : ∀ M, Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card)
+    (multi : 1 < (targets X.D X.V F B).card)
+    {a b : X.V} (first : Fresh X F (a, b))
     (survives : ¬SharedArcReachMargin.StrictColumns q (insertArc (graph X.D F) a b) X.V)
-    {u v : X.V} (second : Fresh X F (u,v)) (diff : a≠u) :
+    {u v : X.V} (second : Fresh X F (u, v)) (diff : a ≠ u) :
     ∃l m,l+1+m=q ∧ Walk (graph X.D F) X.V b u l ∧ Walk (graph X.D F) X.V v a m := by
   classical
   let E := graph X.D F
@@ -47,7 +47,7 @@ theorem corridor {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X
     exact old (by simpa [J,insertArc,same] using ed)
   have oldStar (t : ℕ) {i j} (ed : E i j=true) :
       SharedArcCover.onStars X.D E {t} ∅ i j=true := by simp [SharedArcCover.onStars,ed,old ed]
-  have hole : (a:ℕ)∉ball J X.V b q := by
+  have hole : (a:ℕ) ∉ ball J X.V b q := by
     rintro ret
     obtain ⟨_,k,le,path⟩ := mem_ball.mp ret
     apply SharedArcCover.no_return X hq step least {a.val} ∅ (by simpa using multi) first (by simp)
@@ -57,7 +57,7 @@ theorem corridor {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X
     · obtain ⟨rfl,rfl⟩ := same
       simp [SharedArcCover.onStars,first.2.2.1]
     · exact oldStar a (by simpa [J,insertArc,same] using ed)
-  have ret : (u:ℕ)∈ball J X.V v q := by
+  have ret : (u:ℕ) ∈ ball J X.V v q := by
     by_contra missing
     exact survives (SharedArcReachMargin.two_targets X hq small J (fun _ _ e => native e)
       a u diff ⟨b,hole⟩ ⟨v,missing⟩)

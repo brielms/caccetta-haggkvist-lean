@@ -75,14 +75,14 @@ private theorem paths (v : W) (k : ℕ) (x : W) :
 
 /-- A positive neighborhood on the subtype of actual labels is the native
 root-erased labelled ball, at every radius allowed by triangle-freeness. -/
-theorem positive_mem (free : QFree D W 3) (v x : W) {k : ℕ} (short : k+1 ≤ 3) :
+theorem positive_mem (free : QFree D W 3) (v x : W) {k : ℕ} (short : k + 1 ≤ 3) :
     x ∈ Fisher.Growth.ball (fun a b : W => D a b = true) k
       (OAI.SeymourSecondNeighborhood.image (fun a b : W => D a b = true) {v}) ↔
       (x : ℕ) ∈ positiveBall D W v (k+1) := by
   rw [paths, mem_positiveBall_iff free short]
   exact ⟨fun h => ⟨x.property, h⟩, And.right⟩
 
-private theorem ball_card (free : QFree D W 3) (v : W) {k : ℕ} (short : k+1 ≤ 3) :
+private theorem ball_card (free : QFree D W 3) (v : W) {k : ℕ} (short : k + 1 ≤ 3) :
     (Fisher.Growth.ball (carrierRel D W) k (outImage D W v)).card = (positiveBall D W v (k+1)).card :=
   card_transfer _ _ (fun _ hx => ball_subset (mem_of_mem_erase hx)) (fun x => positive_mem free v x short)
 
@@ -147,9 +147,9 @@ theorem counting_at_lower {d : ℕ} (law : CountingLaw D W) (lower : ∀ x ∈ W
 
 /-- At order `3d+1`, singleton failure on the minimum rows forces the strict
 upper bound on the sum of the positive two-ball sizes. -/
-theorem strict_sum_of_low_rows {d : ℕ} (free : QFree D W 3) (order : W.card = 3*d+1)
+theorem strict_sum_of_low_rows {d : ℕ} (free : QFree D W 3) (order : W.card = 3 * d + 1)
     (lower : ∀ x ∈ W, d ≤ (outN D W x).card) (attained : ∃ x ∈ W, (outN D W x).card = d)
-    (strict : ∀ x ∈ W, (outN D W x).card = d → (positiveBall D W x 3).card + 3 ≤ 3*d) :
+    (strict : ∀ x ∈ W, (outN D W x).card = d → (positiveBall D W x 3).card + 3 ≤ 3 * d) :
     (∑ x ∈ W, (positiveBall D W x 2).card) < W.card * (2*d-1) := by
   classical
   obtain ⟨w, hw, deg⟩ := attained
@@ -178,7 +178,7 @@ theorem strict_sum_of_low_rows {d : ℕ} (free : QFree D W 3) (order : W.card = 
   omega
 
 /-- Raw labelled graph premises suffice for the catalog's strict two-ball bound. -/
-theorem strict_two_ball_sum {d : ℕ} (free : QFree D W 3) (order : W.card = 3*d+1)
+theorem strict_two_ball_sum {d : ℕ} (free : QFree D W 3) (order : W.card = 3 * d + 1)
     (lower : ∀ x ∈ W, d ≤ (outN D W x).card) (attained : ∃ x ∈ W, (outN D W x).card = d)
     (singleton : ∀ x ∈ W, (positiveBall D W x 3).card + 3 ≤ 3 * (outN D W x).card) :
     (∑ x ∈ W, (positiveBall D W x 2).card) < W.card * (2*d-1) :=
@@ -186,14 +186,14 @@ theorem strict_two_ball_sum {d : ℕ} (free : QFree D W 3) (order : W.card = 3*d
 
 /-- The opposite lower bound closes the labelled worklist branch. -/
 theorem opposite_two_ball_sum_closes {d : ℕ}
-    (strict : (∑ x ∈ W, (positiveBall D W x 2).card) < W.card * (2*d-1))
-    (opposite : W.card * (2*d-1) ≤ ∑ x ∈ W, (positiveBall D W x 2).card) : False :=
+    (strict : (∑ x ∈ W, (positiveBall D W x 2).card) < W.card * (2 * d - 1))
+    (opposite : W.card * (2 * d - 1) ≤ ∑ x ∈ W, (positiveBall D W x 2).card) : False :=
   (Nat.not_lt_of_ge opposite) strict
 
 /-- Unit weights turn a degree lower bound into full radius-q balls under
 smaller-order induction at every order at most q*d+1. -/
 theorem full_ball_of_smaller {q d : ℕ} (cutoff : 2 ≤ q) (free : QFree D W q)
-    (smaller : WeightedSD.SmallerSmallRow q W.card) (order : W.card ≤ q*d+1)
+    (smaller : WeightedSD.SmallerSmallRow q W.card) (order : W.card ≤ q * d + 1)
     (lower : ∀ x ∈ W, d ≤ (outN D W x).card) {x} (hx : x ∈ W) : ball D W x q = W := by
   classical
   have rows (z) (hz : z ∈ W) : WeightedSD.mass W (fun _ => 1) ≤
@@ -210,7 +210,7 @@ theorem full_ball_of_smaller {q d : ℕ} (cutoff : 2 ≤ q) (free : QFree D W q)
 /-- With smaller-order induction, unit weights force the minimum row's
 three-ball to cover the carrier. Its singleton inequality is impossible. -/
 theorem singleton_closes_of_smaller {d : ℕ} (free : QFree D W 3)
-    (smaller : WeightedSD.SmallerSmallRow 3 W.card) (order : W.card = 3*d+1)
+    (smaller : WeightedSD.SmallerSmallRow 3 W.card) (order : W.card = 3 * d + 1)
     (lower : ∀ x ∈ W, d ≤ (outN D W x).card)
     (attained : ∃ x ∈ W, (outN D W x).card = d)
     (singleton : ∀ x ∈ W, (positiveBall D W x 3).card + 3 ≤ 3 * (outN D W x).card) :

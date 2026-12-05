@@ -8,10 +8,10 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ClaudeLawS6
 At a dip, at least r rows of the wide layer see the entire next shell. -/
 theorem two_excess_fans {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (range : 14 ≤ q ∨ r=12)
-    (k2 : 2 ≤ k) (half : k ≤ (r+1)/2)
-    (flat : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card=r)
-    (top : (bfs D V u k).card=r+2) (dip : (bfs D V u (k+1)).card<r) :
+    (r10 : 10 ≤ r) (rq : r ≤ q) (range : 14 ≤ q ∨ r = 12)
+    (k2 : 2 ≤ k) (half : k ≤ (r + 1) / 2)
+    (flat : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card = r)
+    (top : (bfs D V u k).card = r + 2) (dip : (bfs D V u (k + 1)).card < r) :
     (bfs D V u (k+1)).card+1=r ∧ ∃ G ⊆ bfs D V u k, r ≤ G.card ∧
       ∀ x ∈ G, ∀ z ∈ bfs D V u (k+1), D x z=true := by
   have proper : (Tl D V (bfs D V u) k).card < (bfs D V u k).card := by

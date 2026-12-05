@@ -85,7 +85,7 @@ theorem top_odd {a : ℕ} (lo : 7 ≤ a) (hi : a ≤ 35) (odd : a % 2 = 1) :
 
 /-- **The whole fifth strip for every degree `s ≥ 13`.** -/
 theorem cycle_fifth_strip_closed_every {s q n : ℕ} {D : CH.Digraph}
-    (hs : 13 ≤ s) (hq : q = 2*s-7) (hn : 0 < n) (hnq : n ≤ q*s)
+    (hs : 13 ≤ s) (hq : q = 2 * s - 7) (hn : 0 < n) (hnq : n ≤ q * s)
     (hl : CH.Loopless D n) (hm : CH.MinOutdegreeAtLeast D n s) :
     CH.HasDirectedCycleAtMost D n q := by
   by_cases old : s % 2 = 1 ∨ 43 ≤ s

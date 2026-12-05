@@ -24,7 +24,7 @@ private theorem heads_or_neutral {D U x h} (free : QFree D U 3) (xm : x ∈ U)
 /-- Balance on the entire set of heads forces outgoing arcs to the neutral
 vertices to pay for the arcs from x and the arcs from parents of x. -/
 private theorem flux {D U x} (free : QFree D U 3) (xm : x ∈ U)
-    (balance : ∀ i ∈ U, (inN D U i).card=(outN D U i).card) :
+    (balance : ∀ i ∈ U, (inN D U i).card = (outN D U i).card) :
     (outN D U x).card + (∑ h ∈ outN D U x, (inN D (inN D U x) h).card) ≤
       ∑ z ∈ turnInterior D U x, (inN D (outN D U x) z).card := by
   let P := inN D U x
@@ -113,8 +113,8 @@ structure Density (D : CH.Digraph) (U : Finset ℕ) (x : ℕ) : Prop where
                      s^3 ≤ (2*s+1)*(∑ z ∈ turnInterior D U x, (rectangle D U x z).card)
 
 theorem density {D U x} (free : QFree D U 3) (xm : x ∈ U)
-    (balance : ∀ i ∈ U, (inN D U i).card=(outN D U i).card) (turns : TurnTable D U x)
-    (room : (turnInterior D U x).card ≤ (outN D U x).card+2) : Density D U x := by
+    (balance : ∀ i ∈ U, (inN D U i).card = (outN D U i).card) (turns : TurnTable D U x)
+    (room : (turnInterior D U x).card ≤ (outN D U x).card + 2) : Density D U x := by
   let s := (outN D U x).card
   let Z := turnInterior D U x
   let b := (holes D U x).card
@@ -171,7 +171,7 @@ theorem density {D U x} (free : QFree D U 3) (xm : x ∈ U)
 /-- The full outdegree floor forces many arcs out of the head bank:
 its internal arcs occupy at most one direction of each unordered pair. -/
 private theorem floor_flux {D U t x} (c : OneShortCarrier D U 3 t x)
-    (short : (outN D U x).card+1=t) :
+    (short : (outN D U x).card + 1 = t) :
     let s := (outN D U x).card
     s*s+3*s ≤ 2*(∑ z ∈ turnInterior D U x, (inN D (outN D U x) z).card) := by
   let H := outN D U x
@@ -211,8 +211,8 @@ private theorem floor_flux {D U t x} (c : OneShortCarrier D U 3 t x)
 /-- Counting both directions of the quota gives at least one labelled
 two-step return per cell of the entire square table, in total. -/
 theorem square_returns {D U t x} (c : OneShortCarrier D U 3 t x)
-    (bal : ∀ i ∈ U, (inN D U i).card=(outN D U i).card)
-    (short : (outN D U x).card+1=t) (room : (turnInterior D U x).card ≤ (outN D U x).card+2) :
+    (bal : ∀ i ∈ U, (inN D U i).card = (outN D U i).card)
+    (short : (outN D U x).card + 1 = t) (room : (turnInterior D U x).card ≤ (outN D U x).card + 2) :
     (outN D U x).card^2 ≤ ∑ z ∈ turnInterior D U x, (rectangle D U x z).card := by
   let E : CH.Digraph := fun i j => D j i
   let Z := turnInterior D U x
@@ -251,7 +251,7 @@ def Repeats (D : CH.Digraph) (U : Finset ℕ) (x : ℕ) : Prop :=
     u ≠ v ∧ ph ∈ rectangle D U x u ∧ ph ∈ rectangle D U x v
 
 theorem repeated_return {D U x} (bound : Density D U x) (turns : TurnTable D U x)
-    (small : (2*(outN D U x).card+1)*(holes D U x).card < (outN D U x).card^3) :
+    (small : (2 * (outN D U x).card + 1) * (holes D U x).card < (outN D U x).card ^ 3) :
     Repeats D U x := by
   classical
   by_contra unique
@@ -267,9 +267,9 @@ theorem repeated_return {D U x} (bound : Density D U x) (turns : TurnTable D U x
 have been paid for, any remaining shortage forces a new large rectangle. -/
 theorem outside_rectangle {D U x} (bound : Density D U x) {K : Finset ℕ}
     (sub : K ⊆ turnInterior D U x) {b : ℕ}
-    (short : (2*(outN D U x).card+1)*
-      ((∑ z ∈ K, (rectangle D U x z).card)+((turnInterior D U x).card-K.card)*b)
-        < (outN D U x).card^3) :
+    (short : (2 * (outN D U x).card + 1)*
+      ((∑ z ∈ K, (rectangle D U x z).card) + ((turnInterior D U x).card - K.card) * b)
+        < (outN D U x).card ^ 3) :
     ∃ z ∈ turnInterior D U x \ K, b < (rectangle D U x z).card := by
   by_contra! low
   have pay := sum_le_sum low
@@ -282,8 +282,8 @@ theorem outside_rectangle {D U x} (bound : Density D U x) {K : Finset ℕ}
 
 /-- One present cell forces a repeated return in some missing cell. -/
 theorem repeat_of_arc {D U x} (turns : TurnTable D U x)
-    (balance : (inN D U x).card=(outN D U x).card)
-    (sq : (outN D U x).card^2 ≤ ∑ z ∈ turnInterior D U x, (rectangle D U x z).card)
+    (balance : (inN D U x).card = (outN D U x).card)
+    (sq : (outN D U x).card ^ 2 ≤ ∑ z ∈ turnInterior D U x, (rectangle D U x z).card)
     {p h} (pm : p ∈ inN D U x) (hm : h ∈ outN D U x) (arc : D p h = true) :
     Repeats D U x := by
   classical
@@ -300,10 +300,10 @@ theorem repeat_of_arc {D U x} (turns : TurnTable D U x)
   rw [covered turns,card_biUnion dis] at holes_lt
   exact (Nat.not_lt_of_ge sq) holes_lt
 
-@[aesop safe forward (immediate := [cell,flat,carrier,turns]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [cell, flat, carrier, turns]) (rule_sets := [CHGraphFamilies])]
 theorem on_bank {q r} {X : ShenMinimumOrder.Source q r} {m : BypassBankReplay.Cell}
-    (cell : BypassBankReplay.Marked X m) (flat : FlatErasure X.D (X.V \ m.bank) q (r-1) m.x)
-    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r-1) m.x)
+    (cell : BypassBankReplay.Marked X m) (flat : FlatErasure X.D (X.V \ m.bank) q (r - 1) m.x)
+    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r - 1) m.x)
     (turns : TurnTable X.D (X.V \ m.bank) m.x) :
     Density X.D (X.V \ m.bank) m.x := by
   have cut := flat.cutoff_eq
@@ -330,11 +330,11 @@ structure Recurrence (D : CH.Digraph) (U : Finset ℕ) (x : ℕ) : Prop where
   square : (outN D U x).card^2 ≤ ∑ z ∈ turnInterior D U x, (rectangle D U x z).card
   repeated : Repeats D U x
 
-@[aesop safe forward (immediate := [cell,flat,carrier,cross,turns]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [cell, flat, carrier, cross, turns]) (rule_sets := [CHGraphFamilies])]
 theorem recurrence_on_bank {q r} {X : ShenMinimumOrder.Source q r} {m : BypassBankReplay.Cell}
-    (cell : BypassBankReplay.Marked X m) (flat : FlatErasure X.D (X.V \ m.bank) q (r-1) m.x)
-    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r-1) m.x)
-    (cross : CrossedTightParents X.D (X.V \ m.bank) (r-1) m.x)
+    (cell : BypassBankReplay.Marked X m) (flat : FlatErasure X.D (X.V \ m.bank) q (r - 1) m.x)
+    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r - 1) m.x)
+    (cross : CrossedTightParents X.D (X.V \ m.bank) (r - 1) m.x)
     (turns : TurnTable X.D (X.V \ m.bank) m.x) :
     Recurrence X.D (X.V \ m.bank) m.x := by
   have cut := flat.cutoff_eq
@@ -385,7 +385,7 @@ theorem repeat_elsewhere {D U t x L} (result : Recurrence D U x) (turns : TurnTa
     exact ne ((second um pu).trans (second vm pv).symm)
 
 theorem large_rectangle {D U x} (result : Recurrence D U x)
-    (room : (turnInterior D U x).card ≤ (outN D U x).card+2) (two : 2 ≤ (outN D U x).card) :
+    (room : (turnInterior D U x).card ≤ (outN D U x).card + 2) (two : 2 ≤ (outN D U x).card) :
     ∃ z ∈ turnInterior D U x, (outN D U x).card-1 ≤ (rectangle D U x z).card := by
   let s := (outN D U x).card
   by_contra! small
@@ -444,7 +444,7 @@ theorem cell_floor {D U t x p h} (c : OneShortCarrier D U 3 t x)
   omega
 
 private theorem small_row {D : CH.Digraph} {S W : Finset ℕ} {k}
-    (free : QFree D S 3) (sub : S ⊆ W) (live : S.Nonempty) (fit : S.card ≤ 3*k)
+    (free : QFree D S 3) (sub : S ⊆ W) (live : S.Nonempty) (fit : S.card ≤ 3 * k)
     (lower : BypassRepair.NoHost 3 k) :
     ∃ v ∈ S, (outN D W v).card + S.card < k + W.card := by
   have contra := lower D S live fit free
@@ -465,7 +465,7 @@ private theorem small_row {D : CH.Digraph} {S W : Finset ℕ} {k}
 cell of large multiplicity within their product, with the original labels. -/
 theorem local_multiplicity {D U t x A B} (c : OneShortCarrier D U 3 t x)
     (bal : ∀ i ∈ U, (inN D U i).card = (outN D U i).card)
-    (short : (outN D U x).card+1=t) (room : (turnInterior D U x).card ≤ (outN D U x).card+2)
+    (short : (outN D U x).card + 1 = t) (room : (turnInterior D U x).card ≤ (outN D U x).card + 2)
     (ap : A ⊆ inN D U x) (bh : B ⊆ outN D U x) (al : A.Nonempty) (bl : B.Nonempty)
     (lower : ∀ k, k ≤ t → BypassRepair.NoHost 3 k) :
     ∃ p ∈ A, ∃ h ∈ B, A.card+B.card+2 ≤
@@ -495,10 +495,10 @@ def Multiplicity (D : CH.Digraph) (U : Finset ℕ) (x : ℕ) : Prop :=
     ∃ p ∈ A, ∃ h ∈ B, A.card+B.card+2 ≤
       (outN D U x).card+(A.card+2)/3+(B.card+2)/3+(intermediates D U x p h).card
 
-@[aesop safe forward (immediate := [cell,flat,carrier,lower]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [cell, flat, carrier, lower]) (rule_sets := [CHGraphFamilies])]
 theorem multiplicity_on_bank {q r} {X : ShenMinimumOrder.Source q r} {m : BypassBankReplay.Cell}
-    (cell : BypassBankReplay.Marked X m) (flat : FlatErasure X.D (X.V \ m.bank) q (r-1) m.x)
-    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r-1) m.x)
+    (cell : BypassBankReplay.Marked X m) (flat : FlatErasure X.D (X.V \ m.bank) q (r - 1) m.x)
+    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r - 1) m.x)
     (lower : ∀ k, k < r → BypassRepair.NoHost q k) : Multiplicity X.D (X.V \ m.bank) m.x := by
   have cut := flat.cutoff_eq
   subst q
@@ -528,7 +528,7 @@ theorem whole_bank_multiplicity {D U x} (law : Multiplicity D U x)
 intermediates on one cell whose endpoints are both eligible. -/
 theorem repeat_within {D U x A B} (law : Multiplicity D U x)
     (ap : A ⊆ inN D U x) (bh : B ⊆ outN D U x) (al : A.Nonempty) (bl : B.Nonempty)
-    (enough : (outN D U x).card+(A.card+2)/3+(B.card+2)/3 ≤ A.card+B.card) :
+    (enough : (outN D U x).card + (A.card + 2) / 3 + (B.card + 2) / 3 ≤ A.card + B.card) :
     ∃ p ∈ A, ∃ h ∈ B, ∃ u ∈ intermediates D U x p h, ∃ v ∈ intermediates D U x p h, u ≠ v := by
   obtain ⟨p,pm,h,hm,bound⟩ := law A ap B bh al bl
   exact ⟨p,pm,h,hm,one_lt_card.mp (by omega)⟩

@@ -106,7 +106,7 @@ theorem coefficient_three : coefficient 3 = 2 := by
   norm_num [coefficient, d]
 
 private theorem coefficient_of_excess {q : ℕ} (hq : 3 ≤ q) {k : ℝ} (hk : 0 < k)
-    (eq : RootEquation q ((1+k)/k)) : coefficient q = 1+k := by
+    (eq : RootEquation q ((1 + k) / k)) : coefficient q = 1+k := by
   have above : 1 < (1+k)/k := (lt_div_iff₀ hk).mpr (by linarith)
   have spec := shellRoot_spec hq
   have d := root_unique spec.1 above spec.2.2 eq

@@ -7,26 +7,26 @@ open scoped Matrix
 
 def pair (a t c : ℕ) : Finset SharedArcComponentExchange.Arc := {(t,a),(a,c)}
 
-private theorem tail_ne {q n} (X : Model q n) (hq : 2≤q) {F} {x y : X.V}
-    (edge : Fresh X F (x,y)) : x.val≠y.val := by
+private theorem tail_ne {q n} (X : Model q n) (hq : 2 ≤ q) {F} {x y : X.V}
+    (edge : Fresh X F (x, y)) : x.val ≠ y.val := by
   intro h
   exact loopfree X.free (by omega) y.property (by simpa [h] using edge.2.2.1)
 
 /-- Every actual boundary at a centered multiple-head minimum adds exactly
 one incoming and one outgoing arc at the center. -/
 theorem boundary_pair {q n} (X : Model q n) {F M} (bm : Boundary X F M)
-    (enough : 1<(targets X.D X.V F M).card) (a : X.V)
-    (center : ∀f : SharedArcFlatCut.Missing X F,f.val.1=a ∨ f.val.2=a) :
+    (enough : 1 < (targets X.D X.V F M).card) (a : X.V)
+    (center : ∀ f : SharedArcFlatCut.Missing X F,f.val.1=a ∨ f.val.2=a) :
     ∃t c : X.V,Fresh X F (t,a) ∧ Fresh X F (a,c) ∧ added X.D F M=pair a t c := by
   classical
   have cyc : ShenCycleSuccessor.Cycle X.D X.V q M := (mem_filter.mp bm.1).2
   let P := added X.D F M
   have many : 1<P.card := (count cyc).symm ▸ enough
-  have touch {e : SharedArcComponentExchange.Arc} (hit : e∈P) : e.1=a.val ∨ e.2=a.val := by
+  have touch {e : SharedArcComponentExchange.Arc} (hit : e ∈ P) : e.1=a.val ∨ e.2=a.val := by
     obtain ⟨i,j,ed,off⟩ := mem_added.mp hit
     let f : SharedArcFlatCut.Missing X F := ⟨(⟨e.1,cyc.sub i⟩,⟨e.2,cyc.sub j⟩),ed,off⟩
     exact (center f).imp (congrArg Subtype.val) (congrArg Subtype.val)
-  have both (left : Bool) : ∃e∈P,(if left then e.1 else e.2)=a.val := by
+  have both (left : Bool) : ∃e ∈ P,(if left then e.1 else e.2)=a.val := by
     by_contra! no
     apply many.not_ge
     apply card_le_one.mpr
@@ -63,8 +63,8 @@ def inCost {V : Type*} [Fintype V] (R S H : Matrix V V ℝ) (a : V) :=
 
 /-- Keeping one pair subtracts exactly its two endpoint entries from
 the two old bills. The inverse used for all comparisons is fixed. -/
-theorem costs {q n} (X : Model q n) (hq : 2≤q) {F M} {a t c : X.V}
-    (ta : Fresh X F (t,a)) (ac : Fresh X F (a,c)) (p : added X.D F M=pair a t c)
+theorem costs {q n} (X : Model q n) (hq : 2 ≤ q) {F M} {a t c : X.V}
+    (ta : Fresh X F (t, a)) (ac : Fresh X F (a, c)) (p : added X.D F M = pair a t c)
     (H : Matrix X.V X.V ℝ) :
     let R := realMatrix q X.D X.V
     let S := realMatrix q (graph X.D F) X.V
@@ -72,11 +72,11 @@ theorem costs {q n} (X : Model q n) (hq : 2≤q) {F M} {a t c : X.V}
     outCost R J H a=outCost R S H a-q*H c a ∧ inCost R J H a=inCost R S H a-q*H a t := by
   classical
   intro R S J
-  have delta (i j : X.V) : J i j-S i j = if (i.val,j.val)∈pair a t c then (q:ℝ) else 0 := by
+  have delta (i j : X.V) : J i j-S i j = if (i.val,j.val) ∈ pair a t c then (q:ℝ) else 0 := by
     rw [←p]
     change realMatrix q _ _ i j-realMatrix q _ _ i j=_
     rw [realMatrix_added_difference (fun _ _ _ _ e => union_arc.mpr (Or.inl e))]
-    by_cases hit : (i.val,j.val)∈added X.D F M
+    by_cases hit : (i.val,j.val) ∈ added X.D F M
     · have off := (mem_added.mp hit).2.2.2
       simp [hit,off,union_arc.mpr (Or.inr hit)]
     · have iff := union_arc (D:=X.D) (F:=F) (B:=M) (i:=i.val) (j:=j.val)
@@ -85,11 +85,11 @@ theorem costs {q n} (X : Model q n) (hq : 2≤q) {F M} {a t c : X.V}
   have outgoing (j : X.V) : J a j-S a j=if j=c then q else 0 := by
     rw [delta]; by_cases h : j=c
     · simp [h,pair]
-    · simp [pair,Ne.symm (tail_ne X hq ta),show j.val≠c.val from fun e => h (Subtype.ext e),h]
+    · simp [pair,Ne.symm (tail_ne X hq ta),show j.val ≠ c.val from fun e => h (Subtype.ext e),h]
   have incoming (i : X.V) : J i a-S i a=if i=t then q else 0 := by
     rw [delta]; by_cases h : i=t
     · simp [h,pair]
-    · simp [pair,tail_ne X hq ac,show i.val≠t.val from fun e => h (Subtype.ext e),h]
+    · simp [pair,tail_ne X hq ac,show i.val ≠ t.val from fun e => h (Subtype.ext e),h]
   constructor
   · have e : outCost R S H a-outCost R J H a=(q:ℝ)*H c a := by
       unfold outCost
@@ -111,17 +111,17 @@ theorem costs {q n} (X : Model q n) (hq : 2≤q) {F M} {a t c : X.V}
 
 /-- Either endpoint of an actual pair can be prescribed by one exchange
 from the initial strict boundary; no other boundary needs to be strict. -/
-theorem singles {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
+theorem singles {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
     {F B} (step : Boundary X F B)
-    (least : ∀M,Boundary X F M → (targets X.D X.V F B).card≤(targets X.D X.V F M).card)
+    (least : ∀ M, Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card)
     (bad : ¬SmallRow q (graph X.D (insert B F)) X.V) {a t c : X.V}
-    (ta : Fresh X F (t,a)) (shape : added X.D F B=pair a t c) :
+    (ta : Fresh X F (t, a)) (shape : added X.D F B = pair a t c) :
     (∀s : X.V,Fresh X F (s,a) → ∃M,Boundary X F M ∧ added X.D F M=pair a s c) ∧
     (∀h : X.V,Fresh X F (a,h) → ∃M,Boundary X F M ∧ added X.D F M=pair a t h) := by
   classical
   let i : SharedArcComponentExchange.Arc := (t.val,a.val)
   let o : SharedArcComponentExchange.Arc := (a.val,c.val)
-  have ne : i≠o := fun eq => tail_ne X hq ta (congrArg Prod.fst eq)
+  have ne : i ≠ o := fun eq => tail_ne X hq ta (congrArg Prod.fst eq)
   have tab : added X.D F B={i,o} := shape
   constructor
   · intro s fresh
@@ -140,15 +140,15 @@ theorem singles {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.
 /-- The optimum is specified by the two least native entries. The
 equivalence keeps the existential graph-level winning boundary on the
 left; each sufficient inequality is realized by a single actual exchange. -/
-theorem minimum_test {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
+theorem minimum_test {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
     {F B} (step : Boundary X F B)
-    (least : ∀M,Boundary X F M → (targets X.D X.V F B).card≤(targets X.D X.V F M).card)
+    (least : ∀ M, Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card)
     (bad : ¬SmallRow q (graph X.D (insert B F)) X.V)
-    (multi : 1<(targets X.D X.V F B).card) {a b : X.V} (edge : Fresh X F (a,b))
+    (multi : 1 < (targets X.D X.V F B).card) {a b : X.V} (edge : Fresh X F (a, b))
     (no : ¬SharedArcReachMargin.StrictColumns q (insertArc (graph X.D F) a b) X.V) :
     ∃ (H : Matrix X.V X.V ℝ) (s h : X.V),CommonInverse (realMatrix q X.D X.V) H ∧
       Fresh X F (s,a) ∧ Fresh X F (a,h) ∧
-      (∀t : X.V,Fresh X F (t,a) → H a s≤H a t) ∧ (∀c : X.V,Fresh X F (a,c) → H h a≤H c a) ∧
+      (∀t : X.V,Fresh X F (t,a) → H a s ≤ H a t) ∧ (∀c : X.V,Fresh X F (a,c) → H h a ≤ H c a) ∧
       let R := realMatrix q X.D X.V
       let S := realMatrix q (graph X.D F) X.V
       ((∃M,Boundary X F M ∧ SharedArcCompression.winning X F B M) ↔
@@ -196,13 +196,13 @@ theorem minimum_test {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow
 
 /-- If all boundaries stop, the two endpoint choices can also be made on
 one cycle. The intermediate exchange is again a minimum boundary. -/
-theorem joint_pair {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
+theorem joint_pair {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
     {F B} (step : Boundary X F B)
-    (least : ∀M,Boundary X F M → (targets X.D X.V F B).card≤(targets X.D X.V F M).card)
-    (stop : ∀M,Boundary X F M → ¬SmallRow q (graph X.D (insert M F)) X.V)
-    (multi : 1<(targets X.D X.V F B).card) {a b : X.V} (edge : Fresh X F (a,b))
+    (least : ∀ M, Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card)
+    (stop : ∀ M, Boundary X F M → ¬SmallRow q (graph X.D (insert M F)) X.V)
+    (multi : 1 < (targets X.D X.V F B).card) {a b : X.V} (edge : Fresh X F (a, b))
     (no : ¬SharedArcReachMargin.StrictColumns q (insertArc (graph X.D F) a b) X.V)
-    {s h : X.V} (fs : Fresh X F (s,a)) (fh : Fresh X F (a,h)) :
+    {s h : X.V} (fs : Fresh X F (s, a)) (fh : Fresh X F (a, h)) :
     ∃M, Boundary X F M ∧ added X.D F M=pair a s h := by
   classical
   have center := SharedArcPivot.single_center X hq small step least multi edge no
@@ -213,26 +213,26 @@ theorem joint_pair {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q
     rw [← count cyc,shape]
     unfold pair
     exact (card_insert_le _ _).trans (by simp)
-  have minM (N) (bn : Boundary X F N) := two.trans ((show 2≤(targets X.D X.V F B).card from multi).trans (least N bn))
+  have minM (N) (bn : Boundary X F N) := two.trans ((show 2 ≤ (targets X.D X.V F B).card from multi).trans (least N bn))
   exact (singles X hq small bm minM (stop M bm) fs shape).2 h fh
 
 #print axioms joint_pair
 
 /-- Fresh parents and fresh heads form a zero rectangle in the native
 adjacency matrix at a stopped pivot. Each entry has a cycle witness. -/
-theorem stopped_rectangle {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
+theorem stopped_rectangle {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
     {F B} (step : Boundary X F B)
-    (least : ∀M,Boundary X F M → (targets X.D X.V F B).card≤(targets X.D X.V F M).card)
-    (stop : ∀M,Boundary X F M → ¬SmallRow q (graph X.D (insert M F)) X.V)
-    (multi : 1<(targets X.D X.V F B).card) {a b : X.V} (edge : Fresh X F (a,b))
+    (least : ∀ M, Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card)
+    (stop : ∀ M, Boundary X F M → ¬SmallRow q (graph X.D (insert M F)) X.V)
+    (multi : 1 < (targets X.D X.V F B).card) {a b : X.V} (edge : Fresh X F (a, b))
     (no : ¬SharedArcReachMargin.StrictColumns q (insertArc (graph X.D F) a b) X.V)
-    {s h : X.V} (fs : Fresh X F (s,a)) (fh : Fresh X F (a,h)) :
+    {s h : X.V} (fs : Fresh X F (s, a)) (fh : Fresh X F (a, h)) :
     X.D s h=false ∧ ∃M, Boundary X F M ∧ added X.D F M=pair a s h := by
   classical
   obtain ⟨M,bm,p⟩ := joint_pair X hq small step least stop multi edge no fs fh
   have cyc : ShenCycleSuccessor.Cycle X.D X.V q M := (mem_filter.mp bm.1).2
-  have i : (s.val,a.val)∈added X.D F M := p ▸ mem_insert_self _ _
-  have o : (a.val,h.val)∈added X.D F M := p ▸ mem_insert_of_mem (mem_singleton_self _)
+  have i : (s.val,a.val) ∈ added X.D F M := p ▸ mem_insert_self _ _
+  have o : (a.val,h.val) ∈ added X.D F M := p ▸ mem_insert_of_mem (mem_singleton_self _)
   obtain ⟨sm,am,sa,_⟩ := mem_added.mp i
   obtain ⟨_,hm,_,_⟩ := mem_added.mp o
   refine ⟨Bool.eq_false_iff.mpr (fun sh => ?_),M,bm,p⟩

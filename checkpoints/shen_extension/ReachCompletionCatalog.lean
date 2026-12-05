@@ -12,7 +12,7 @@ order bound at its own cutoff. It uses no minimality of the input. -/
 theorem bad_order {p : Input} (bad : Bad p) :
     FifthStripLedger.orderFloor (cutoff p) p.s ≤ p.n := by
   have free := qfree_of_noShort bad.loopless bad.missing
-  have rank (v) (vm : v∈range p.n) := Compose.FloorSix.out_card bad.degree (mem_range.mp vm)
+  have rank (v) (vm : v ∈ range p.n) := Compose.FloorSix.out_card bad.degree (mem_range.mp vm)
   have live : (range p.n).Nonempty := card_pos.mp (by simpa only [card_range] using bad.order)
   simpa only [card_range] using FifthStripLedger.order_floor free rank live
 
@@ -25,22 +25,22 @@ theorem order_exit {n q r : ℕ} (bound : FifthStripLedger.orderFloor q r ≤ n)
 
 /-- What a bad input must satisfy on the entire strip. This bundles the
 implication so replay can carry it even before the cutoff is known. -/
-def FifthBudget (n r q : ℕ) : Prop := 9≤r → q+7=2*r → q*r≤n+1
+def FifthBudget (n r q : ℕ) : Prop := 9 ≤ r → q+7=2*r → q*r ≤ n+1
 
 theorem bad_budget {p : Input} (bad : Bad p) : FifthBudget p.n p.s (cutoff p) := by
   intro rank strip
   have free := qfree_of_noShort bad.loopless bad.missing
-  have degree (v) (vm : v∈range p.n) := Compose.FloorSix.out_card bad.degree (mem_range.mp vm)
+  have degree (v) (vm : v ∈ range p.n) := Compose.FloorSix.out_card bad.degree (mem_range.mp vm)
   have live : (range p.n).Nonempty := card_pos.mp (by simpa only [card_range] using bad.order)
   simpa only [card_range] using FifthStripLedger.fifth_order free degree live rank strip
 
-theorem budget_exit {n r q : ℕ} (budget : FifthBudget n r q) (rank : 9≤r)
-    (strip : q+7=2*r) (small : n+2≤q*r) : False := by
+theorem budget_exit {n r q : ℕ} (budget : FifthBudget n r q) (rank : 9 ≤ r)
+    (strip : q + 7 = 2*r) (small : n + 2 ≤ q * r) : False := by
   have bound := budget rank strip
   omega
 
-theorem literal_fifth_strip {n r q} {D : CH.Digraph} (hn : 0<n) (rank : 9≤r)
-    (cut : CH.ceilDiv n r=q) (strip : q+7=2*r) (small : n+2≤q*r)
+theorem literal_fifth_strip {n r q} {D : CH.Digraph} (hn : 0 < n) (rank : 9 ≤ r)
+    (cut : CH.ceilDiv n r = q) (strip : q + 7 = 2*r) (small : n + 2 ≤ q * r)
     (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n r) :
     CH.HasDirectedCycleAtMost D n (CH.ceilDiv n r) := by
   by_contra missing
@@ -49,7 +49,7 @@ theorem literal_fifth_strip {n r q} {D : CH.Digraph} (hn : 0<n) (rank : 9≤r)
   exact budget_exit (cut ▸ budget) rank strip small
 
 /-- A literal CH conclusion when the decidable strip bound exceeds the order. -/
-theorem literal_below {n r : ℕ} {D : CH.Digraph} (hn : 0<n) (hr : 0<r)
+theorem literal_below {n r : ℕ} {D : CH.Digraph} (hn : 0 < n) (hr : 0 < r)
     (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n r)
     (small : n < FifthStripLedger.orderFloor (CH.ceilDiv n r) r) :
     CH.HasDirectedCycleAtMost D n (CH.ceilDiv n r) := by

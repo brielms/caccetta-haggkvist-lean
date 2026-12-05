@@ -6,25 +6,25 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ClaudeLawS6 ExtMarkedPuncture
 
 private theorem charge_tail {D : CH.Digraph} {V W : Finset ℕ} {L : ℕ → Finset ℕ} {k q m : ℕ}
     (free : QFree D V q) (sub : L k ⊆ V) (wv : W ⊆ V)
-    (block : ∀ p ∈ W, ∃ Z ⊆ W, Z.card=m ∧ ∀ v ∈ Z, ∃ l, l<m ∧ Walk D W p v l)
-    (sparse : ∀ p ∈ W, ((L k).filter (fun b => D p b≠true)).card ≤ 1)
+    (block : ∀ p ∈ W, ∃ Z ⊆ W, Z.card = m ∧ ∀ v ∈ Z, ∃ l, l < m ∧ Walk D W p v l)
+    (sparse : ∀ p ∈ W, ((L k).filter (fun b => D p b ≠ true)).card ≤ 1)
     (access : ∀ b ∈ L k, ¬ClaudeLawS2.NT D V L k b →
-      ∃ p ∈ W, ∃ n, 0<n ∧ n+2 ≤ q ∧ n+m ≤ q ∧ Walk D V b p n) :
+      ∃ p ∈ W, ∃ n, 0 < n ∧ n + 2 ≤ q ∧ n + m ≤ q ∧ Walk D V b p n) :
     m*(Tl D V L k).card ≤ W.card := by
   classical
   let T := Tl D V L k
-  let miss := fun (p b : ℕ) => D p b≠true
+  let miss := fun (p b : ℕ) => D p b ≠ true
   have two (z : ℕ) (zt : z ∈ T) : m ≤ (W.bipartiteBelow miss z).card := by
     obtain ⟨zm,b,bm,n,path,bad⟩ := mem_Tl.mp zt
     obtain ⟨p,pm,s,sp,budget,more,bp⟩ := access b bm bad
-    have pb : D p b≠true := fun e => free b _ (by omega) (by omega) (bp.snoc (sub bm) e)
+    have pb : D p b ≠ true := fun e => free b _ (by omega) (by omega) (bp.snoc (sub bm) e)
     have equal : z=b := by
       cases n with
       | zero => exact ExtTightDipAndWindow.walk_zero path
       | succ n =>
         obtain ⟨v,zv,bm',vb⟩ := path.unsnoc
         have vm : v ∈ L k := zv.end_mem_or.elim (fun e => e ▸ zm) id
-        have pv : D p v≠true := fun e => free b _ (by omega) (by omega)
+        have pv : D p v ≠ true := fun e => free b _ (by omega) (by omega)
           ((bp.snoc (sub vm) e).snoc (sub bm) vb)
         have single := card_le_one.mp (sparse p pm) v (mem_filter.mpr ⟨vm,pv⟩)
           b (mem_filter.mpr ⟨bm,pb⟩)
@@ -51,12 +51,12 @@ private theorem charge_tail {D : CH.Digraph} {V W : Finset ℕ} {L : ℕ → Fin
 /-- A cyclic unit rise followed by a flat has a full successor whenever
 its earlier puncture has three-step access and its own tail is proper. -/
 theorem cycle_flat_floor {D : CH.Digraph} {V : Finset ℕ} {u q r w : ℕ}
-    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v∈V, r≤(outN D V v).card)
-    (r4 : 4≤r) (rq : r≤q) (q6 : 6≤q) (w2 : 2≤w) (wq : w+2≤q)
-    (early : (puncture D V u (w-1)).card≤2*r+1)
-    (proper : (Tl D V (bfs D V u) w).card<(bfs D V u w).card)
-    (wide : (bfs D V u w).card=r+1) (middle : (bfs D V u (w+1)).card=r)
-    (cyclic : ¬QFree D (bfs D V u w) (r+1)) : r≤(bfs D V u (w+2)).card := by
+    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (r4 : 4 ≤ r) (rq : r ≤ q) (q6 : 6 ≤ q) (w2 : 2 ≤ w) (wq : w + 2 ≤ q)
+    (early : (puncture D V u (w - 1)).card ≤ 2 * r+1)
+    (proper : (Tl D V (bfs D V u) w).card < (bfs D V u w).card)
+    (wide : (bfs D V u w).card = r + 1) (middle : (bfs D V u (w + 1)).card = r)
+    (cyclic : ¬QFree D (bfs D V u w) (r+1)) : r ≤ (bfs D V u (w+2)).card := by
   classical
   let L := bfs D V u
   let W := L w
@@ -120,7 +120,7 @@ theorem cycle_flat_floor {D : CH.Digraph} {V : Finset ℕ} {u q r w : ℕ}
     · intro x xm
       obtain ⟨j,jm,rfl⟩ := mem_image.mp xm
       exact ⟨j,mem_range.mp jm,F_walk arc i j⟩
-  have sparse (p : ℕ) (pm : p ∈ W) : (A.filter (fun b => D p b≠true)).card ≤ 1 := by
+  have sparse (p : ℕ) (pm : p ∈ W) : (A.filter (fun b => D p b ≠ true)).card ≤ 1 := by
     obtain ⟨i,ig,rfl⟩ := index p pm
     let M := A.filter (fun b => D (F i) b=true)
     have contain : outN D V (F i) ⊆ insert (F (i+1)) M := by
@@ -132,7 +132,7 @@ theorem cycle_flat_floor {D : CH.Digraph} {V : Finset ℕ} {u q r w : ℕ}
         exact mem_insert.mpr (Or.inl e.symm)
       · exact mem_insert_of_mem (mem_filter.mpr ⟨za,(mem_outN.mp zo).2⟩)
     have cap := (deg _ (wv pm)).trans ((card_le_card contain).trans (card_insert_le _ _))
-    have parts : M.card+(A.filter (fun b => D (F i) b≠true)).card=A.card :=
+    have parts : M.card+(A.filter (fun b => D (F i) b ≠ true)).card=A.card :=
       card_filter_add_card_filter_not _
     have size : A.card=r := middle
     omega
@@ -159,13 +159,13 @@ theorem cycle_flat_floor {D : CH.Digraph} {V : Finset ℕ} {u q r w : ℕ}
       intro y hy
       obtain ⟨i,_,h⟩ := mem_biUnion.mp hy
       exact bfs_sub hu i h
-    have stay (v : ℕ) (vu : v∈U) : outN D V v ⊆ U∪W := by
+    have stay (v : ℕ) (vu : v ∈ U) : outN D V v ⊆ U∪W := by
       intro y hy
       have inext := puncture_step (k := w-1) free hu (by omega) vu hy
       rw [puncture_succ] at inext
       simpa only [show w-1+1=w by omega] using inext
     obtain ⟨p,pm,l,ll,xp⟩ := ExtTwoUnitFrontier.escape_one_extra free r4 rq uv wv deg early stay
-      (show x∈U from mem_biUnion.mpr ⟨j,mem_Icc.mpr ⟨by omega,by omega⟩,xj⟩)
+      (show x ∈ U from mem_biUnion.mpr ⟨j,mem_Icc.mpr ⟨by omega,by omega⟩,xj⟩)
     exact ⟨p,pm,1+l,by omega,by omega,by dsimp [m]; omega,bj.append xp⟩)
   change 2*(Tl D V L (w+1)).card ≤ W.card at charge
   have size : (L (w+1)).card=r := middle

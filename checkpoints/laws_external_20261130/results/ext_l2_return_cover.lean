@@ -30,7 +30,7 @@ theorem cover_bound {D : CH.Digraph} {V B C H N : Finset ℕ} {q r : ℕ}
     (free : QFree D V q) (bv : B ⊆ V) (q1 : 1 ≤ q)
     (deg : ∀ x ∈ B, r ≤ (outN D V x).card)
     (covered : ∀ x ∈ B \ C, outN D V x ⊆ B ∪ H ∪ N)
-    (nonempty : (B \ C).Nonempty) (cap : (B \ C).card ≤ 2*q) :
+    (nonempty : (B \ C).Nonempty) (cap : (B \ C).card ≤ 2 * q) :
     r ≤ N.card+C.card+H.card+1 ∧
       ((B \ C).card ≤ q → r ≤ N.card+C.card+H.card) := by
   classical
@@ -62,8 +62,8 @@ theorem cover_equality_fans {D : CH.Digraph} {V B C H N : Finset ℕ} {q r : ℕ
     (free : QFree D V q) (bv : B ⊆ V) (q1 : 1 ≤ q)
     (deg : ∀ x ∈ B, r ≤ (outN D V x).card)
     (covered : ∀ x ∈ B \ C, outN D V x ⊆ B ∪ H ∪ N)
-    (nonempty : (B \ C).Nonempty) (cap : (B \ C).card ≤ 2*q)
-    (tight : N.card+C.card+H.card+1=r) :
+    (nonempty : (B \ C).Nonempty) (cap : (B \ C).card ≤ 2 * q)
+    (tight : N.card + C.card + H.card + 1 = r) :
     ∃ G ⊆ B \ C, 2*q+2 ≤ (B \ C).card+G.card ∧
       ∀ x ∈ G, ∀ y ∈ C ∪ H ∪ N, D x y=true := by
   classical
@@ -102,7 +102,7 @@ theorem cover_order {D : CH.Digraph} {V B C H N : Finset ℕ} {q r l : ℕ}
     (free : QFree D V q) (bv : B ⊆ V) (ch : ExtRowInduction.CHdegAt q l)
     (degree : ∀ x ∈ B, r ≤ (outN D V x).card)
     (rows : ∀ x ∈ B \ C, outN D V x ⊆ B ∪ H ∪ N) (ne : (B \ C).Nonempty)
-    (enough : l+C.card+H.card+N.card ≤ r) : q*l < (B \ C).card := by
+    (enough : l + C.card + H.card + N.card ≤ r) : q*l < (B \ C).card := by
   apply ch D (B \ C) ne _ (free.mono_set (sdiff_subset.trans bv))
   intro x hx
   have bound := (degree x (mem_sdiff.mp hx).1).trans ((card_le_card

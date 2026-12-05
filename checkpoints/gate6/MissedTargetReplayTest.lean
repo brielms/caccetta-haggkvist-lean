@@ -21,7 +21,7 @@ theorem actual_lower_degree (free : QFree D W 3) (lower : ∀ x ∈ W, d ≤ (ou
   assumption
 
 /-- Singleton failures at the specified order produce the strict average. -/
-theorem strict_from_graph (free : QFree D W 3) (order : W.card = 3*d+1)
+theorem strict_from_graph (free : QFree D W 3) (order : W.card = 3 * d + 1)
     (lower : ∀ x ∈ W, d ≤ (outN D W x).card) (attained : ∃ x ∈ W, (outN D W x).card = d)
     (singleton : ∀ x ∈ W, (positiveBall D W x 3).card + 3 ≤ 3 * (outN D W x).card) :
     (∑ x ∈ W, (positiveBall D W x 2).card) < W.card * (2*d-1) := by
@@ -30,17 +30,17 @@ theorem strict_from_graph (free : QFree D W 3) (order : W.card = 3*d+1)
 
 /-- Production family closure eliminates an arbitrary goal after the labelled
 count and its supplied opposite are both present. -/
-theorem opposite_from_graph (goal : Prop) (free : QFree D W 3) (order : W.card = 3*d+1)
+theorem opposite_from_graph (goal : Prop) (free : QFree D W 3) (order : W.card = 3 * d + 1)
     (lower : ∀ x ∈ W, d ≤ (outN D W x).card) (attained : ∃ x ∈ W, (outN D W x).card = d)
     (singleton : ∀ x ∈ W, (positiveBall D W x 3).card + 3 ≤ 3 * (outN D W x).card)
-    (opposite : W.card * (2*d-1) ≤ ∑ x ∈ W, (positiveBall D W x 2).card) : goal := by
+    (opposite : W.card * (2 * d - 1) ≤ ∑ x ∈ W, (positiveBall D W x 2).card) : goal := by
   saturate_ch_families
   close_ch_family
 
 /-- Smaller-order induction closes the singleton branch even before a
 lower bound on the two-ball sum is supplied. -/
 theorem smaller_from_graph {goal : Prop} (free : QFree D W 3)
-    (smaller : WeightedSD.SmallerSmallRow 3 W.card) (order : W.card = 3*d+1)
+    (smaller : WeightedSD.SmallerSmallRow 3 W.card) (order : W.card = 3 * d + 1)
     (lower : ∀ x ∈ W, d ≤ (outN D W x).card)
     (attained : ∃ x ∈ W, (outN D W x).card = d)
     (singleton : ∀ x ∈ W, (positiveBall D W x 3).card + 3 ≤ 3 * (outN D W x).card) : goal := by

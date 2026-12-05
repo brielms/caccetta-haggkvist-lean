@@ -8,7 +8,7 @@ open BRq2 BRq3 BR45 ShenFirstStrip
 open Classical
 
 private theorem segment {D : CH.Digraph} {V : Finset ℕ} {m : ℕ} {f : ℕ → ℕ}
-    (edge : ∀ i, i<m → f (i+1)∈V ∧ D (f i) (f (i+1))=true) (i l : ℕ) (h : i+l≤m) :
+    (edge : ∀ i, i < m → f (i + 1) ∈ V ∧ D (f i) (f (i + 1)) = true) (i l : ℕ) (h : i + l ≤ m) :
     Walk D V (f i) (f (i+l)) l := by
   induction l with
   | zero => simpa using (Walk.refl (D:=D) (W:=V) (f i))
@@ -20,14 +20,14 @@ private theorem segment {D : CH.Digraph} {V : Finset ℕ} {m : ℕ} {f : ℕ →
 source walk of length at most k, provided its final predecessors lie in the
 source container and their return budget fits the cutoff. -/
 theorem walk_length_le_target_omissions {D : CH.Digraph} {V K : Finset ℕ} {q i j x y m e : ℕ}
-    (hf : QFree D V q) (hx : x∈V) (hK : ball D V x i ⊆ K)
-    (hm : m≤i) (hmq : m≤q) (w : Walk D V x y m) (hreturn : j+e+1≤q)
-    (hmiss : (K \ ball D V y j).card≤e) : m≤e := by
+    (hf : QFree D V q) (hx : x ∈ V) (hK : ball D V x i ⊆ K)
+    (hm : m ≤ i) (hmq : m ≤ q) (w : Walk D V x y m) (hreturn : j + e + 1 ≤ q)
+    (hmiss : (K \ ball D V y j).card ≤ e) : m ≤ e := by
   by_contra! hlong
   obtain ⟨f,hx0,hyM,edge⟩ := w.toFun
   let I := Finset.Ico (m-(e+1)) m
-  have bounds {i} (hi : i∈I) : m-(e+1)≤i ∧ i<m := Finset.mem_Ico.mp hi
-  have diff (i j : ℕ) (hlt : i<j) (hj : j≤m) : f i≠f j := by
+  have bounds {i} (hi : i ∈ I) : m-(e+1) ≤ i ∧ i<m := Finset.mem_Ico.mp hi
+  have diff (i j : ℕ) (hlt : i<j) (hj : j ≤ m) : f i ≠ f j := by
     intro he
     have h := segment edge i (j-i) (by omega)
     rw [show i+(j-i)=j by omega,← he] at h
@@ -44,7 +44,7 @@ theorem walk_length_le_target_omissions {D : CH.Digraph} {V K : Finset ℕ} {q i
     obtain ⟨hlo,hhi⟩ := bounds hi
     have wp := segment edge 0 i (by omega)
     simp only [Nat.zero_add,hx0] at wp
-    have hv : f i∈V := wp.end_mem_or.elim (fun he => he ▸ hx) id
+    have hv : f i ∈ V := wp.end_mem_or.elim (fun he => he ▸ hx) id
     refine Finset.mem_sdiff.mpr ⟨hK (mem_ball.mpr ⟨hv,i,by omega,wp⟩),?_⟩
     intro hb
     obtain ⟨_,r,hr,wr⟩ := mem_ball.mp hb
@@ -57,20 +57,20 @@ theorem walk_length_le_target_omissions {D : CH.Digraph} {V K : Finset ℕ} {q i
   omega
 
 theorem walk_length_le_omissions {D : CH.Digraph} {V K : Finset ℕ} {q k x y m e : ℕ}
-    (hf : QFree D V q) (hx : x∈V) (hK : ball D V x k ⊆ K)
-    (hm : m≤k) (w : Walk D V x y m) (hreturn : k+e+1≤q)
-    (hmiss : (K \ ball D V y k).card≤e) : m≤e :=
+    (hf : QFree D V q) (hx : x ∈ V) (hK : ball D V x k ⊆ K)
+    (hm : m ≤ k) (w : Walk D V x y m) (hreturn : k + e + 1 ≤ q)
+    (hmiss : (K \ ball D V y k).card ≤ e) : m ≤ e :=
   walk_length_le_target_omissions hf hx hK hm (by omega) w hreturn hmiss
 
 /-- Select e+2 roots. Each reaches another root, and every such step lifts
 to at most e original arcs. The finite sink theorem gives the contradiction. -/
 theorem container_false {D : CH.Digraph} {V C K : Finset ℕ} {q k e : ℕ}
-    (hf : QFree D V q) (hCV : C⊆V) (hCK : C⊆K)
-    (hballs : ∀ h∈C, ball D V h k⊆K)
-    (hmiss : ∀ h∈C, (K \ ball D V h k).card≤e)
-    (hc : e+2≤C.card) (hreturn : k+e+1≤q) (hcycle : e*(e+2)≤q) : False := by
+    (hf : QFree D V q) (hCV : C ⊆ V) (hCK : C ⊆ K)
+    (hballs : ∀ h ∈ C, ball D V h k ⊆ K)
+    (hmiss : ∀ h ∈ C, (K \ ball D V h k).card ≤ e)
+    (hc : e + 2 ≤ C.card) (hreturn : k + e + 1 ≤ q) (hcycle : e * (e + 2) ≤ q) : False := by
   obtain ⟨A,hAC,hA⟩ := Finset.exists_subset_card_eq hc
-  let E : CH.Digraph := fun x y => decide (x≠y ∧ y∈ball D V x k)
+  let E : CH.Digraph := fun x y => decide (x ≠ y ∧ y ∈ ball D V x k)
   have hfE : QFree E A (e+2) := by
     apply DotTwoPassShellTransport.qfree_of_bounded_arc_lift hf hcycle
     intro x hx y hy hxy
@@ -82,7 +82,7 @@ theorem container_false {D : CH.Digraph} {V C K : Finset ℕ} {q k e : ℕ}
     | zero => cases wm; exact (hne rfl).elim
     | succ m => omega
   obtain ⟨x,hx,hsink⟩ := exists_sink hfE (Finset.card_pos.mp (by omega)) hA.le
-  have sub : A⊆insert x (K \ ball D V x k) := by
+  have sub : A ⊆ insert x (K \ ball D V x k) := by
     intro y hy
     by_cases he : y=x
     · exact Finset.mem_insert.mpr (Or.inl he)
@@ -104,24 +104,24 @@ open BRq2 BRq3 BR45 BRsGen ShenFirstStrip ShenFourthStrip DotTwoPassShellTranspo
 open Classical
 
 theorem prefix_cells {a k u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (ha : 1≤a) (hf : QFree D V (2*a+8))
-    (hm : ∀ v ∈ V, a+7≤(outN D V v).card)
-    (hu : u ∈ V) (hk : k+2≤2*a+8)
-    (ht : (shell D V (k+1) u).card<a+7) :
+    (ha : 1 ≤ a) (hf : QFree D V (2 * a + 8))
+    (hm : ∀ v ∈ V, a + 7 ≤ (outN D V v).card)
+    (hu : u ∈ V) (hk : k + 2 ≤ 2 * a+8)
+    (ht : (shell D V (k + 1) u).card < a + 7) :
     (2*a+8)*(a+7)+holes D V (k+1) u ≤
       ((ball D V u (k+1)).erase u).card+
         (layer D V (k+1) u).card*(shell D V (k+1) u).card := by
-  have hret := minOut_prefix_erase (d:=1) hf hu (by omega : (k+1)+1≤2*a+8) hm
-    (by change 1+(shell D V (k+1) u).card≤a+7; omega)
-  have hh := PrefixTensor.same_degree_missing_capacity hf hm hu (by omega : 1≤a+7)
+  have hret := minOut_prefix_erase (d:=1) hf hu (by omega : (k+1)+1 ≤ 2*a+8) hm
+    (by change 1+(shell D V (k+1) u).card ≤ a+7; omega)
+  have hh := PrefixTensor.same_degree_missing_capacity hf hm hu (by omega : 1 ≤ a+7)
     (fun F W hF hM hN => ShenFourthStrip.order_to_top hF hM hN ha) hk hret
   simpa only [holes,layer,shell,Nat.add_sub_cancel] using hh
 
 theorem top_R2_strong {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (ha : 5≤a) (hf : QFree D V (2*a+8))
-    (hm : ∀ v ∈ V, a+7≤(outN D V v).card)
-    (hn : V.card=(2*a+8)*(a+7)) (hu : u ∈ V) :
-    (a+7)*(a+6)≤(ball D V u (a+6)).card+3 := by
+    (ha : 5 ≤ a) (hf : QFree D V (2 * a + 8))
+    (hm : ∀ v ∈ V, a + 7 ≤ (outN D V v).card)
+    (hn : V.card = (2 * a + 8) * (a + 7)) (hu : u ∈ V) :
+    (a+7)*(a+6) ≤ (ball D V u (a+6)).card+3 := by
   have hR := top_R_growth hf hm hu hn.le (by omega)
   have hR1 := top_R1_growth hf hm hu (by omega)
   let t := (shell D V (a+5) u).card
@@ -138,24 +138,24 @@ theorem top_R2_strong {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     omega
   obtain ⟨e,he⟩ := Nat.exists_eq_add_of_le hR1
   by_contra! hbad
-  have hte : t+e≤a+5 := by nlinarith
-  have hce : c≤a+5+e := by nlinarith
+  have hte : t+e ≤ a+5 := by nlinarith
+  have hce : c ≤ a+5+e := by nlinarith
   have hNe : N+3=(a+7)*(a+5)+e := by omega
   have hp := prefix_cells (k:=a+4) (by omega) hf hm hu (by omega)
     (by change t<a+7; omega)
-  change (2*a+8)*(a+7)+holes D V (a+5) u≤N+c*t at hp
+  change (2*a+8)*(a+7)+holes D V (a+5) u ≤ N+c*t at hp
   have hmul := Nat.mul_le_mul_right t hce
   have hexact : t+e=a+5 := by
     by_contra hne
-    have ht2 : t+e≤a+4 := by omega
+    have ht2 : t+e ≤ a+4 := by omega
     have hp2 := Nat.mul_le_mul_left (a+5+e) ht2
     nlinarith [Nat.zero_le (e*e)]
-  have he01 : e≤1 := by
+  have he01 : e ≤ 1 := by
     have hp2 := congrArg (fun z : ℕ => (a+5+e)*z) hexact
     by_contra! he2
     have hh := Nat.mul_le_mul_left e he2
     nlinarith only [hp,hmul,hNe,hp2,hh,he2]
-  have hH : holes D V (a+5) u≤1 := by
+  have hH : holes D V (a+5) u ≤ 1 := by
     have hp2 := congrArg (fun z : ℕ => (a+5+e)*z) hexact
     have ee : e*e=e := by
       rcases (by omega : e=0 ∨ e=1) with he0|he1
@@ -164,7 +164,7 @@ theorem top_R2_strong {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     nlinarith only [hp,hmul,hNe,hp2,ee]
   have hcE : c=a+5+e := by
     by_contra hne
-    have hc2 : c+1≤a+5+e := by omega
+    have hc2 : c+1 ≤ a+5+e := by omega
     have hp2 := Nat.mul_le_mul_right t hc2
     have hp3 := congrArg (fun z : ℕ => (a+5+e)*z) hexact
     have ee : e*e=e := by
@@ -176,9 +176,9 @@ theorem top_R2_strong {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
   let C := fullColumns D V (a+5) u
   let K := V \ (ball D V u (a+5)).erase u
   have hCV : C ⊆ V := fun _ hh => shell_subset (Finset.mem_filter.mp hh).1
-  have hcard : 5≤C.card := by
+  have hcard : 5 ≤ C.card := by
     have hb := full_columns_bound (D:=D) (V:=V) (R:=a+5) (u:=u)
-    change t≤C.card+holes D V (a+5) u at hb
+    change t ≤ C.card+holes D V (a+5) u at hb
     omega
   have hK : K.card+e=(a+7)*(a+3)+3 := by
     have hh := Finset.card_sdiff_add_card_eq_card
@@ -210,10 +210,10 @@ open BRq2 BRq3 BR45 BRsGen ShenFirstStrip ShenFourthStrip DotTwoPassShellTranspo
 open Classical
 
 theorem top_inner_strong {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (ha : 5≤a) (hf : QFree D V (2*a+8))
-    (hm : ∀ v ∈ V, a+7≤(outN D V v).card)
-    (hn : V.card=(2*a+8)*(a+7)) (hu : u ∈ V) :
-    (a+7)*(a+3)+1≤(ball D V u (a+3)).card := by
+    (ha : 5 ≤ a) (hf : QFree D V (2 * a + 8))
+    (hm : ∀ v ∈ V, a + 7 ≤ (outN D V v).card)
+    (hn : V.card = (2 * a + 8) * (a + 7)) (hu : u ∈ V) :
+    (a+7)*(a+3)+1 ≤ (ball D V u (a+3)).card := by
   have hlow := radius_Rm1_growth hf hm hu
   by_contra! hbad
   have hz : (ball D V u (a+3)).card=(a+7)*(a+3) := by omega
@@ -231,16 +231,16 @@ theorem top_inner_strong {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     omega
   have hi := ShenFourthStrip.inner_growth hf hm hu (a+2) (by omega) (by omega)
   have hi2 := ShenFourthStrip.inner_growth hf hm hu (a+1) (by omega) (by omega)
-  have ht : t≤a+6 := by nlinarith
-  have hc : c+t+1≤2*(a+7) := by nlinarith
+  have ht : t ≤ a+6 := by nlinarith
+  have hc : c+t+1 ≤ 2*(a+7) := by nlinarith
   have hp := prefix_cells (k:=a+1) (by omega) hf hm hu (by omega)
     (by change t<a+7; omega)
-  change (2*a+8)*(a+7)+holes D V (a+2) u≤N+c*t at hp
+  change (2*a+8)*(a+7)+holes D V (a+2) u ≤ N+c*t at hp
   have hmul := Nat.mul_le_mul_right t hc
   have htE : t=a+6 := by
     by_contra hne
-    have htl : t≤a+5 := by omega
-    have hs : 0≤((a:ℤ)+6-t)*((a:ℤ)+5-t) := mul_nonneg (by omega) (by omega)
+    have htl : t ≤ a+5 := by omega
+    have hs : 0 ≤ ((a:ℤ)+6-t)*((a:ℤ)+5-t) := mul_nonneg (by omega) (by omega)
     zify at htadd hc ht hp hmul htl hNadd hz
     nlinarith
   have hcE : c=a+7 := by nlinarith
@@ -250,9 +250,9 @@ theorem top_inner_strong {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
   let C := fullColumns D V (a+2) u
   let K := V \ (ball D V u (a+2)).erase u
   have hCV : C ⊆ V := fun _ hh => shell_subset (Finset.mem_filter.mp hh).1
-  have hcard : 5≤C.card := by
+  have hcard : 5 ≤ C.card := by
     have hb := full_columns_bound (D:=D) (V:=V) (R:=a+2) (u:=u)
-    change t≤C.card+holes D V (a+2) u at hb
+    change t ≤ C.card+holes D V (a+2) u at hb
     omega
   have hK : K.card=(a+7)*(a+6) := by
     have hh := Finset.card_sdiff_add_card_eq_card
@@ -274,24 +274,24 @@ theorem top_inner_strong {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
   omega
 
 theorem top_outer_strong {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (ha : 5≤a) (hf : QFree D V (2*a+8))
-    (hm : ∀ v ∈ V, a+7≤(outN D V v).card)
-    (hn : V.card=(2*a+8)*(a+7)) (hu : u ∈ V) :
-    (a+7)*(a+5)≤(ball D V u (a+5)).card+1 :=
+    (ha : 5 ≤ a) (hf : QFree D V (2 * a + 8))
+    (hm : ∀ v ∈ V, a + 7 ≤ (outN D V v).card)
+    (hn : V.card = (2 * a + 8) * (a + 7)) (hu : u ∈ V) :
+    (a+7)*(a+5) ≤ (ball D V u (a+5)).card+1 :=
   top_R1_of_inner hf hm hu hn.le (by omega) (top_inner_strong ha hf hm hn hu)
 
 theorem exists_minimum_root {a : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (ha : 5≤a) (hf : QFree D V (2*a+8))
-    (hm : ∀ v ∈ V, a+7≤(outN D V v).card)
-    (hne : V.Nonempty) (hn : V.card=(2*a+8)*(a+7)) :
+    (ha : 5 ≤ a) (hf : QFree D V (2 * a + 8))
+    (hm : ∀ v ∈ V, a + 7 ≤ (outN D V v).card)
+    (hne : V.Nonempty) (hn : V.card = (2 * a + 8) * (a + 7)) :
     ∃ u ∈ V, (ball D V u (a+4)).card=(a+7)*(a+4) := by
   by_contra hnone
   push Not at hnone
-  have hballs (u) (hu : u ∈ V) : (a+7)*(a+4)+1≤(ball D V u (a+4)).card := by
+  have hballs (u) (hu : u ∈ V) : (a+7)*(a+4)+1 ≤ (ball D V u (a+4)).card := by
     have hl := top_R_growth hf hm hu hn.le (by omega)
     have he := hnone u hu
     omega
-  have hc := card_ge_of_two_balls hf (by omega : (a+4)+(a+4)≤2*a+8) hballs hballs hne
+  have hc := card_ge_of_two_balls hf (by omega : (a+4)+(a+4) ≤ 2*a+8) hballs hballs hne
   nlinarith
 
 #print axioms top_inner_strong
@@ -305,11 +305,11 @@ open BRq2 BRq3 BR45 BRsGen ShenFirstStrip ShenFourthStrip DotTwoPassShellTranspo
 open Classical
 
 theorem minimum_root_table {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (ha : 5≤a) (hf : QFree D V (2*a+8))
-    (hm : ∀ v ∈ V, a+7≤(outN D V v).card)
-    (hn : V.card=(2*a+8)*(a+7)) (hu : u ∈ V)
-    (hR : (ball D V u (a+4)).card=(a+7)*(a+4)) :
-    ∃ e : ℕ, e≤1 ∧
+    (ha : 5 ≤ a) (hf : QFree D V (2 * a + 8))
+    (hm : ∀ v ∈ V, a + 7 ≤ (outN D V v).card)
+    (hn : V.card = (2 * a + 8) * (a + 7)) (hu : u ∈ V)
+    (hR : (ball D V u (a + 4)).card = (a + 7) * (a + 4)) :
+    ∃ e : ℕ, e ≤ 1 ∧
       (ball D V u (a+3)).card=(a+7)*(a+3)+1+e ∧
       (ball D V u (a+2)).card=(a+7)*(a+2)+1 := by
   have hprev := top_inner_strong ha hf hm hn hu
@@ -329,19 +329,19 @@ theorem minimum_root_table {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     omega
   have hi := ShenFourthStrip.inner_growth hf hm hu (a+2) (by omega) (by omega)
   have ht : t+e=a+6 := by nlinarith only [htadd,hR,he]
-  have hc : c≤a+7+e := by nlinarith only [hcadd,hi,he]
+  have hc : c ≤ a+7+e := by nlinarith only [hcadd,hi,he]
   have hN : N=(a+7)*(a+3)+e := by omega
   have hp := prefix_cells (k:=a+2) (by omega) hf hm hu (by omega)
     (by change t<a+7; omega)
-  change (2*a+8)*(a+7)+H≤N+c*t at hp
+  change (2*a+8)*(a+7)+H ≤ N+c*t at hp
   have hprod := congrArg (fun z : ℕ => (a+7+e)*z) ht
-  have hbudget (d : ℕ) (hd : c+d≤a+7+e) : H+e*e+d*t≤a+7 := by
+  have hbudget (d : ℕ) (hd : c+d ≤ a+7+e) : H+e*e+d*t ≤ a+7 := by
     have hmul := Nat.mul_le_mul_right t hd
     nlinarith only [hp,hN,hprod,hmul]
   have hH := hbudget 0 (by omega)
-  have he01 : e≤1 := by
+  have he01 : e ≤ 1 := by
     by_contra! he2
-    have hsq : e+2≤e*e := by
+    have hsq : e+2 ≤ e*e := by
       have hh := Nat.mul_le_mul_left e he2
       omega
     have hcE : c=a+7+e := by
@@ -355,7 +355,7 @@ theorem minimum_root_table {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     have hCV : C ⊆ V := fun _ hh => shell_subset (Finset.mem_filter.mp hh).1
     have hC : C.Nonempty := by
       have hb := full_columns_bound (D:=D) (V:=V) (R:=a+3) (u:=u)
-      change t≤C.card+H at hb
+      change t ≤ C.card+H at hb
       exact Finset.card_pos.mp (by nlinarith only [hb,hH,hsq,ht])
     have hK : K.card+e=(a+7)*(a+5) := by
       have hh := Finset.card_sdiff_add_card_eq_card
@@ -375,13 +375,13 @@ theorem minimum_root_table {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     omega
   have hcE : c=a+7+e := by
     by_contra hne
-    have hc1 : c+1≤a+7+e := by omega
+    have hc1 : c+1 ≤ a+7+e := by omega
     have hb1 := hbudget 1 hc1
     have hee : e*e=e := by
       rcases (by omega : e=0 ∨ e=1) with he0|he1
       · simp [he0]
       · simp [he1]
-    have hH1 : H≤1 := by nlinarith only [hb1,ht,hee]
+    have hH1 : H ≤ 1 := by nlinarith only [hb1,ht,hee]
     have hc1E : c+1=a+7+e := by
       by_contra hneq
       have hb2 := hbudget 2 (by omega)
@@ -397,9 +397,9 @@ theorem minimum_root_table {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
       have hT := (Finset.mem_filter.mp hh).1
       exact Finset.mem_sdiff.mpr ⟨shell_subset hT,fun hU =>
         (Finset.mem_sdiff.mp hT).2 (Finset.mem_of_mem_erase hU)⟩
-    have hC4 : 4≤C.card := by
+    have hC4 : 4 ≤ C.card := by
       have hb := full_columns_bound (D:=D) (V:=V) (R:=a+3) (u:=u)
-      change t≤C.card+H at hb
+      change t ≤ C.card+H at hb
       omega
     have hA : A.card=(a+7)*(a+2)+1 := by
       have he := Finset.card_erase_of_mem (self_mem_ball hu : u ∈ ball D V u (a+2))
@@ -425,12 +425,12 @@ theorem minimum_root_table {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
   nlinarith only [hcadd,he,hcE]
 
 theorem source_minimum_packet {a : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (ha : 5≤a) (hf : QFree D V (2*a+8))
-    (hm : ∀ v ∈ V, a+7≤(outN D V v).card)
-    (hne : V.Nonempty) (hn : V.card=(2*a+8)*(a+7)) :
-    (∀ v ∈ V, (a+7)*(a+3)+1≤(ball D V v (a+3)).card) ∧
-    (∀ v ∈ V, (a+7)*(a+5)≤(ball D V v (a+5)).card+1) ∧
-    ∃ u ∈ V, ∃ e : ℕ, e≤1 ∧
+    (ha : 5 ≤ a) (hf : QFree D V (2 * a + 8))
+    (hm : ∀ v ∈ V, a + 7 ≤ (outN D V v).card)
+    (hne : V.Nonempty) (hn : V.card = (2 * a + 8) * (a + 7)) :
+    (∀ v ∈ V, (a+7)*(a+3)+1 ≤ (ball D V v (a+3)).card) ∧
+    (∀ v ∈ V, (a+7)*(a+5) ≤ (ball D V v (a+5)).card+1) ∧
+    ∃ u ∈ V, ∃ e : ℕ, e ≤ 1 ∧
       (ball D V u (a+4)).card=(a+7)*(a+4) ∧
       (ball D V u (a+3)).card=(a+7)*(a+3)+1+e ∧
       (ball D V u (a+2)).card=(a+7)*(a+2)+1 := by

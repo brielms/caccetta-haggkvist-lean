@@ -6,8 +6,8 @@ namespace LeanCH.BR.WeightedSD
 open Finset BRq2 BRq3 BR45 BRsub
 
 theorem walk_length_of_internal_heads {D : CH.Digraph} {M : Finset ℕ}
-    (heads : ∀ x∈M, ∃ y∈M, D x y=true) {x : ℕ} (hx : x∈M) (n : ℕ) :
-    ∃ y∈M, Walk D M x y n := by
+    (heads : ∀ x ∈ M, ∃ y ∈ M, D x y = true) {x : ℕ} (hx : x ∈ M) (n : ℕ) :
+    ∃ y ∈ M, Walk D M x y n := by
   induction n with
   | zero => exact ⟨x,hx,.refl _⟩
   | succ n ih =>
@@ -18,13 +18,13 @@ theorem walk_length_of_internal_heads {D : CH.Digraph} {M : Finset ℕ}
 /-- At order q+1, q-freeness and internal heads give complementary walks.
 No ordered labeling or degree-one hypothesis is required. -/
 theorem tight_cycle_complementary_walks {q : ℕ} {D : CH.Digraph} {M : Finset ℕ}
-    (hf : QFree D M q) (hc : M.card=q+1)
-    (heads : ∀ x∈M, ∃ y∈M, D x y=true)
-    {x y : ℕ} (hx : x∈M) (hy : y∈M) (hne : x≠y) :
-    ∃ d, 1≤d ∧ d≤q ∧ Walk D M x y d ∧ Walk D M y x (q+1-d) := by
+    (hf : QFree D M q) (hc : M.card = q + 1)
+    (heads : ∀ x ∈ M, ∃ y ∈ M, D x y = true)
+    {x y : ℕ} (hx : x ∈ M) (hy : y ∈ M) (hne : x ≠ y) :
+    ∃ d, 1 ≤ d ∧ d ≤ q ∧ Walk D M x y d ∧ Walk D M y x (q+1-d) := by
   obtain ⟨z,hz,w⟩ := walk_length_of_internal_heads heads hx (q+1)
   obtain ⟨f,h0,hm,he⟩ := w.toFun
-  have hmem : ∀ i, i≤q+1 → f i∈M := by
+  have hmem : ∀ i, i ≤ q+1 → f i ∈ M := by
     intro i hi
     by_cases hi0 : i=0
     · subst i; simpa [h0] using hx
@@ -34,10 +34,10 @@ theorem tight_cycle_complementary_walks {q : ℕ} {D : CH.Digraph} {M : Finset �
     simp only [Finset.coe_range,Set.mem_Iio] at hi hj
     by_contra hn
     rcases Nat.lt_or_gt_of_ne hn with hij | hji
-    · have wc := walk_between he hij.le (by omega : j≤q+1)
+    · have wc := walk_between he hij.le (by omega : j ≤ q+1)
       rw [←heq] at wc
       exact hf (f i) (j-i) (by omega) (by omega) wc
-    · have wc := walk_between he hji.le (by omega : i≤q+1)
+    · have wc := walk_between he hji.le (by omega : i ≤ q+1)
       rw [heq] at wc
       exact hf (f j) (i-j) (by omega) (by omega) wc
   have hsub : (Finset.range (q+1)).image f ⊆ M := by
@@ -50,7 +50,7 @@ theorem tight_cycle_complementary_walks {q : ℕ} {D : CH.Digraph} {M : Finset �
   have hjq := Finset.mem_range.mp hj
   have hj0 : j=0 := by
     by_contra hn
-    have wc := walk_between he (by omega : j≤q+1) le_rfl
+    have wc := walk_between he (by omega : j ≤ q+1) le_rfl
     rw [←hjz] at wc
     exact hf (f j) (q+1-j) (by omega) (by omega) wc
   have hclose : f (q+1)=x := by simpa [hj0,h0] using hjz.symm
@@ -61,33 +61,33 @@ theorem tight_cycle_complementary_walks {q : ℕ} {D : CH.Digraph} {M : Finset �
     have : i=0 := by omega
     exact hne (by simpa [this,h0] using hiy)
   refine ⟨i,hi0,by omega,?_,?_⟩
-  · simpa [h0,hiy] using walk_between he (Nat.zero_le i) (by omega : i≤q+1)
-  · simpa [hiy,hclose] using walk_between he (by omega : i≤q+1) le_rfl
+  · simpa [h0,hiy] using walk_between he (Nat.zero_le i) (by omega : i ≤ q+1)
+  · simpa [hiy,hclose] using walk_between he (by omega : i ≤ q+1) le_rfl
 
 def cycleRetained (D : CH.Digraph) (M : Finset ℕ) : CH.Digraph :=
-  fun x y => D x y && decide (¬(x∈M ∧ y∈M))
+  fun x y => D x y && decide (¬(x ∈ M ∧ y ∈ M))
 
 def cycleReverseArcs (D : CH.Digraph) (M : Finset ℕ) : CH.Digraph :=
-  fun x y => decide (x∈M ∧ y∈M) && D y x
+  fun x y => decide (x ∈ M ∧ y ∈ M) && D y x
 
 def reverseCycle (D : CH.Digraph) (M : Finset ℕ) : CH.Digraph :=
   arcUnion (cycleRetained D M) (cycleReverseArcs D M)
 
 theorem cycle_reverse_walk {D : CH.Digraph} {M V : Finset ℕ}
-    (hMV : M⊆V) {x y d : ℕ} (hx : x∈M) (w : Walk D M x y d) :
+    (hMV : M ⊆ V) {x y d : ℕ} (hx : x ∈ M) (w : Walk D M x y d) :
     Walk (cycleReverseArcs D M) V y x d := by
-  have hy : y∈M := w.end_mem_or.elim (fun h => h ▸ hx) id
+  have hy : y ∈ M := w.end_mem_or.elim (fun h => h ▸ hx) id
   exact (walk_mono_graph_on (fun a ha b hb hab => by
     simp [cycleReverseArcs,ha,hb,hab]) (w.reverse_of_mem hx) hy).mono hMV
 
 /-- Exact all-cutoff legality test. An internal old x-to-y walk of forward
 distance d forbids a retained x-to-y walk of length at most q-d. -/
 theorem tight_cycle_reversal_iff {q : ℕ} {D : CH.Digraph} {V M : Finset ℕ}
-    (hf : QFree D V q) (hMV : M⊆V) (hc : M.card=q+1)
-    (heads : ∀ x∈M, ∃ y∈M, D x y=true) :
+    (hf : QFree D V q) (hMV : M ⊆ V) (hc : M.card = q + 1)
+    (heads : ∀ x ∈ M, ∃ y ∈ M, D x y = true) :
     QFree (reverseCycle D M) V q ↔
-      ∀ x∈M, ∀ y∈M, x≠y → ∀ d, d≤q → Walk D M x y d →
-        ∀ n, n+d≤q → ¬Walk (cycleRetained D M) V x y n := by
+      ∀ x ∈ M, ∀ y ∈ M, x ≠ y → ∀ d, d ≤ q → Walk D M x y d →
+        ∀ n, n+d ≤ q → ¬Walk (cycleRetained D M) V x y n := by
   constructor
   · intro hK x hx y hy hne d hd wd n hn wn
     have wr := cycle_reverse_walk hMV hx wd

@@ -16,17 +16,17 @@ def Region (q r : ℕ) : Prop :=
           let N := r+e.val-x.val
           let f := ramp (height q r k.val (e.val+allowance q (k.val+2)) N d.val) r k.val
           (r:ℤ)*k.val*((r:ℤ)-1)+2*r*k.val*e.val+(x.val:ℤ)^2-x.val+2*((N:ℤ)-r)*x.val <
-          (r:ℤ)*(∑ i∈range k.val, f (i+1))+(x.val:ℤ)*f k.val
+          (r:ℤ)*(∑ i ∈ range k.val, f (i+1))+(x.val:ℤ)*f k.val
 
 instance (q r : ℕ) : Decidable (Region q r) := by unfold Region; infer_instance
 
 theorem width_floor {D : CH.Digraph} {V : Finset ℕ} {u q r k e : ℕ}
-    (cert : Region q r) (r2 : 2≤r) (rq : r≤q) (strip : q≤2*r-6)
-    (free : QFree D V q) (reg : ∀ v∈V, (outN D V v).card=r) (hu : u∈V)
-    (deep : K q r<k+2) (half : k+2≤q-q/2)
-    (low : ∀ v∈V, ∀ j, j<k+2 → r*j≤(puncture D V v j).card)
-    (prev : (puncture D V u (k+1)).card=r*(k+1)+e) :
-    r≤(bfs D V u (k+2)).card+(e+allowance q (k+2)) := by
+    (cert : Region q r) (r2 : 2 ≤ r) (rq : r ≤ q) (strip : q ≤ 2 * r-6)
+    (free : QFree D V q) (reg : ∀ v ∈ V, (outN D V v).card = r) (hu : u ∈ V)
+    (deep : K q r < k + 2) (half : k + 2 ≤ q - q/2)
+    (low : ∀ v ∈ V, ∀ j, j < k + 2 → r * j ≤ (puncture D V v j).card)
+    (prev : (puncture D V u (k + 1)).card = r * (k + 1) + e) :
+    r ≤ (bfs D V u (k+2)).card+(e+allowance q (k+2)) := by
   classical
   by_contra! short
   have small : e+allowance q (k+2)<r := by omega
@@ -73,10 +73,10 @@ theorem width_floor {D : CH.Digraph} {V : Finset ℕ} {u q r k e : ℕ}
   obtain ⟨df,d2,dK,win,good⟩ := cert ⟨k,by omega⟩ deep half ⟨e,er⟩ small ⟨(X k).toNat,xn⟩
     (fun hk => by change (X k).toNat=0; rw [narrow hk]; rfl)
   let d := df.val
-  have dr : d≤r := by have := df.isLt; dsimp [d]; omega
+  have dr : d ≤ r := by have := df.isLt; dsimp [d]; omega
   change (r:ℤ)*k*((r:ℤ)-1)+2*r*k*e+(((X k).toNat:ℕ):ℤ)^2-(((X k).toNat:ℕ):ℤ)+
     2*((((r+e-(X k).toNat:ℕ):ℤ))-r)*(((X k).toNat:ℕ):ℤ) <
-    (r:ℤ)*(∑ i∈range k,ramp (height q r k (e+allowance q (k+2)) (r+e-(X k).toNat) d) r k (i+1))+
+    (r:ℤ)*(∑ i ∈ range k,ramp (height q r k (e+allowance q (k+2)) (r+e-(X k).toNat) d) r k (i+1))+
     (((X k).toNat:ℕ):ℤ)*ramp (height q r k (e+allowance q (k+2)) (r+e-(X k).toNat) d) r k k at good
   rw [topEq,xcast] at good
   let h := max 1 (N+d-r)
@@ -111,24 +111,24 @@ theorem width_floor {D : CH.Digraph} {V : Finset ℕ} {u q r k e : ℕ}
   linarith only [good,raw,ident,charged]
 
 theorem ball_floors {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
-    (cert : Region q r) (r2 : 2≤r) (rq : r≤q) (strip : q≤2*r-6)
-    (free : QFree D V q) (reg : ∀ v∈V, (outN D V v).card=r) :
-    ∀ j, j≤q-q/2 → ∀ u∈V, r*j≤(puncture D V u j).card+allowance q j := by
+    (cert : Region q r) (r2 : 2 ≤ r) (rq : r ≤ q) (strip : q ≤ 2 * r-6)
+    (free : QFree D V q) (reg : ∀ v ∈ V, (outN D V v).card = r) :
+    ∀ j, j ≤ q-q/2 → ∀ u ∈ V, r*j ≤ (puncture D V u j).card+allowance q j := by
   intro j
   induction j using Nat.strong_induction_on with
   | h j ih =>
     intro half u hu
-    by_cases shallow : j≤K q r
+    by_cases shallow : j ≤ K q r
     · have known := floor_through_K (by omega) (by omega) rq free reg hu shallow
       rw [← puncture_card] at known
       omega
-    by_cases small : j≤1
+    by_cases small : j ≤ 1
     · have known := first_floor (by omega) free reg hu small
       rw [← puncture_card] at known
       omega
     let k := j-2
     have eq : j=k+2 := by dsimp [k]; omega
-    have low : ∀ v∈V, ∀ t, t<k+2 → r*t≤(puncture D V v t).card := by
+    have low : ∀ v ∈ V, ∀ t, t<k+2 → r*t ≤ (puncture D V v t).card := by
       intro v hv t lt
       have known := ih t (by omega) (by omega) v hv
       have a : allowance q t=0 := ite_eq_right (by omega)
@@ -142,34 +142,34 @@ theorem ball_floors {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
 
 /-- At odd q the two middle balls have different radii. Their full lower
 floor and one-short upper floor contradict the tight-pair inequality. -/
-theorem ch_of_odd_region {q r : ℕ} (r2 : 2≤r) (rq : r≤q) (odd : q%2=1)
+theorem ch_of_odd_region {q r : ℕ} (r2 : 2 ≤ r) (rq : r ≤ q) (odd : q % 2 = 1)
     (cert : Region q r) : CHdegAt q r := by
-  by_cases strip : q≤2*r-6
+  by_cases strip : q ≤ 2*r-6
   · intro D V ne deg free
     obtain ⟨F,_,fFree,reg⟩ := exists_out_regular free deg
     have floors := ball_floors cert r2 rq strip fFree reg
     let m := q/2
     have qm : q=2*m+1 := by dsimp [m]; omega
     have rightIndex : q-m=m+1 := by omega
-    have left : ∀ v∈V, r*m+1≤(ball F V v m).card := by
+    have left : ∀ v ∈ V, r*m+1 ≤ (ball F V v m).card := by
       intro v hv
       have f := floors m (by dsimp [m]; omega) v hv
       have al : allowance q m=0 := ite_eq_right (by dsimp [m]; omega)
       rw [al,Nat.add_zero] at f
       rw [ball_card_bfs hv,←puncture_card]
       omega
-    have right : ∀ v∈V, r*(m+1)≤(ball F V v (q-m)).card := by
+    have right : ∀ v ∈ V, r*(m+1) ≤ (ball F V v (q-m)).card := by
       intro v hv
       have f := floors (q-m) (by dsimp [m]; omega) v hv
       have ar : allowance q (q-m)=1 := ite_eq_left ⟨odd,rfl⟩
       rw [ar,rightIndex] at f
       rw [rightIndex,ball_card_bfs hv,←puncture_card]
       omega
-    have small : ∀ v∈V, r+1≤(ball F V v (q-2*m)).card := by
+    have small : ∀ v ∈ V, r+1 ≤ (ball F V v (q-2*m)).card := by
       intro v hv
       rw [show q-2*m=1 by omega,ReachLedger.ball_one fFree (by omega) hv,reg v hv]
     by_contra! fail
-    apply TightPair.tight_pair_false fFree (by omega : 2*m≤q) ne left right small
+    apply TightPair.tight_pair_false fFree (by omega : 2*m ≤ q) ne left right small
     · rw [qm] at fail
       nlinarith
     · rw [qm] at fail

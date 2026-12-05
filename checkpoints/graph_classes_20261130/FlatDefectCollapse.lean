@@ -1195,42 +1195,55 @@ theorem defect_iso_chain_bounds {q n} (X : Model q n) (hq : 2 ≤ q) {F : Family
 /-! ### Section 6: Standard Axiom Verification -/
 
 /-- info: 'LeanCH.BR.FlatDefectCollapse.defectVerts_in_middle_block' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms defectVerts_in_middle_block
+#guard_msgs (whitespace := lax) in
+#print axioms defectVerts_in_middle_block
 
 /-- info: 'LeanCH.BR.FlatDefectCollapse.defect_mark_omission_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms defect_mark_omission_bound
+#guard_msgs (whitespace := lax) in
+#print axioms defect_mark_omission_bound
 
 /-- info: 'LeanCH.BR.FlatDefectCollapse.defect_forces_two_omissions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms defect_forces_two_omissions
+#guard_msgs (whitespace := lax) in
+#print axioms defect_forces_two_omissions
 
 /-- info: 'LeanCH.BR.FlatDefectCollapse.singleton_omission_forces_source_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms singleton_omission_forces_source_eq
+#guard_msgs (whitespace := lax) in
+#print axioms singleton_omission_forces_source_eq
 
 /-- info: 'LeanCH.BR.FlatDefectCollapse.singleton_defect_period_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms singleton_defect_period_two
+#guard_msgs (whitespace := lax) in
+#print axioms singleton_defect_period_two
 
 /-- info: 'LeanCH.BR.FlatDefectCollapse.defect_iso_size_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms defect_iso_size_lower
+#guard_msgs (whitespace := lax) in
+#print axioms defect_iso_size_lower
 
 /-- info: 'LeanCH.BR.FlatDefectCollapse.iso_balanced_forces_source_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms iso_balanced_forces_source_eq
+#guard_msgs (whitespace := lax) in
+#print axioms iso_balanced_forces_source_eq
 
 /-- info: 'LeanCH.BR.FlatDefectCollapse.flat_child_native_D_laws' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms flat_child_native_D_laws
+#guard_msgs (whitespace := lax) in
+#print axioms flat_child_native_D_laws
 
 /-- info: 'LeanCH.BR.FlatDefectCollapse.defect_heavy_in_out_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms defect_heavy_in_out_cap
+#guard_msgs (whitespace := lax) in
+#print axioms defect_heavy_in_out_cap
 
 /-- info: 'LeanCH.BR.FlatDefectCollapse.periodic_defect_on_child' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms periodic_defect_on_child
+#guard_msgs (whitespace := lax) in
+#print axioms periodic_defect_on_child
 
 /-- info: 'LeanCH.BR.FlatDefectCollapse.cycle_chain_bridge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms cycle_chain_bridge
+#guard_msgs (whitespace := lax) in
+#print axioms cycle_chain_bridge
 
 /-- info: 'LeanCH.BR.FlatDefectCollapse.iso_image_cycle_and_index_lock' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms iso_image_cycle_and_index_lock
+#guard_msgs (whitespace := lax) in
+#print axioms iso_image_cycle_and_index_lock
 
 /-- info: 'LeanCH.BR.FlatDefectCollapse.defect_iso_chain_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms defect_iso_chain_bounds
+#guard_msgs (whitespace := lax) in
+#print axioms defect_iso_chain_bounds
 
 end LeanCH.BR.FlatDefectCollapse

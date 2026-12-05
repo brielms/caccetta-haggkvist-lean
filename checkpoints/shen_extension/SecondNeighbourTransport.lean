@@ -124,8 +124,8 @@ theorem descent_or_assign {D V q w u} (hq : 1 ≤ q)
 
 /-- Even after deletions, a used endpoint is either a deleted original
 head of u or originally nonadjacent to u. Both parts use the same labels. -/
-theorem destination_ancestry {G H V u a z} (free : QFree G V 3) (hu : u∈V)
-    (keep : ∀ x∈V, ∀ y∈V, H x y=true → G x y=true)
+theorem destination_ancestry {G H V u a z} (free : QFree G V 3) (hu : u ∈ V)
+    (keep : ∀ x ∈ V, ∀ y ∈ V, H x y = true → G x y = true)
     (ha : a ∈ outN H V u) (hz : z ∈ outN H (V \ outN H V u) a) :
     z ≠ u ∧ G z u ≠ true ∧ (z ∈ outN G V u \ outN H V u ∨ G u z ≠ true) := by
   obtain ⟨av,ua⟩ := mem_outN.mp ha
@@ -172,7 +172,7 @@ theorem minimal_transport {q D V b} {X : Witness q D V b} (least : X.Minimal)
 /-- The no-sink root from the first audit is also a transport root in a
 regular ordinary source. The alternative gives literal smaller bad data. -/
 theorem cyclic_source_fork {D V s} (free : QFree D V 3) (ne : V.Nonempty)
-    (order : V.card ≤ 3*s) (reg : OutEq s D V) :
+    (order : V.card ≤ 3 * s) (reg : OutEq s D V) :
     ∃ u ∈ V, (∀ a ∈ outN D V u, ∃ z ∈ outN D V a, z ∈ outN D V u) ∧
       ((∃ S ⊆ outN D V u, S.Nonempty ∧ S.card < V.card ∧
         ∃ d, 0 < d ∧ S.card ≤ 3*d ∧ QFree D S 3 ∧ ∀ a ∈ S, d ≤ (outN D S a).card) ∨
@@ -204,7 +204,7 @@ def exterior (D : CH.Digraph) (V O S : Finset ℕ) := (O \ S) ∪ exits D V O S
 /-- A single physical rectangle for all rows of S. Each extra internal
 head corresponds in the count to one omitted exterior label in this row. -/
 theorem row_defect {D V u s S k} (hu : u ∈ V) (reg : OutEq s D V)
-    (sub : S ⊆ outN D V u) (deficit : (exits D V (outN D V u) S).card+k=S.card)
+    (sub : S ⊆ outN D V u) (deficit : (exits D V (outN D V u) S).card + k = S.card)
     {a} (ha : a ∈ S) :
     (outN D S a).card = k + (exterior D V (outN D V u) S \ outN D V a).card := by
   let O := outN D V u
@@ -252,8 +252,8 @@ theorem row_defect {D V u s S k} (hu : u ∈ V) (reg : OutEq s D V)
 complete rectangle into a common set of exterior labels. -/
 theorem half_rectangle_of_sinks {D V u s S k} (free : QFree D V 3) (hu : u ∈ V)
     (reg : OutEq s D V) (sub : S ⊆ outN D V u)
-    (deficit : (exits D V (outN D V u) S).card+k=S.card)
-    (second : S.card=3*k+2) (sinks : HalfRows.HasSinks D S) :
+    (deficit : (exits D V (outN D V u) S).card + k = S.card)
+    (second : S.card = 3 * k+2) (sinks : HalfRows.HasSinks D S) :
     S.card ≤ 2*(S.filter (fun a => exterior D V (outN D V u) S ⊆ outN D V a)).card := by
   have row (a) (ha : a ∈ S) := row_defect hu reg sub deficit ha
   have h := HalfRows.half_of_sinks (free.mono_set (sub.trans outN_subset)) second
@@ -273,7 +273,7 @@ theorem half_rectangle_of_sinks {D V u s S k} (free : QFree D V 3) (hu : u ∈ V
 is an actual subgraph on original labels with a cyclic transport root.
 The degree parameter is allowed to change on descent. -/
 theorem triangle_source_supplies {D V s} (free : QFree D V 3) (ne : V.Nonempty)
-    (order : V.card ≤ 3*s) (degree : ∀ a ∈ V, s ≤ (outN D V a).card) :
+    (order : V.card ≤ 3 * s) (degree : ∀ a ∈ V, s ≤ (outN D V a).card) :
     ∃ (F : CH.Digraph) (W : Finset ℕ) (d : ℕ), W ⊆ V ∧
       (∀ a b, F a b = true → D a b = true) ∧ W.Nonempty ∧ W.card ≤ 3*d ∧
       QFree F W 3 ∧ OutEq d F W ∧
@@ -297,7 +297,7 @@ termination_by V.card
 private theorem counted_cover {D V U Y} {q s l : ℕ} (hq : 1 ≤ q)
     (reg : OutEq s D V) (uv : U ⊆ V) (_ne : U.Nonempty)
     (low : ¬Strict q D U (fun _ => 1))
-    (masks : ∀ a ∈ U, ∃ P : Finset ℕ, U ⊆ P ∧ P.card=l ∧ outN D V a ⊆ P ∪ Y) :
+    (masks : ∀ a ∈ U, ∃ P : Finset ℕ, U ⊆ P ∧ P.card = l ∧ outN D V a ⊆ P ∪ Y) :
     q*s + (q-1)*U.card+1 ≤ q*l + q*Y.card := by
   rw [nat_strict] at low
   push Not at low
@@ -324,9 +324,9 @@ private theorem counted_cover {D V U Y} {q s l : ℕ} (hq : 1 ≤ q)
 /-- Joint Hall inequalities for two colours on the common heads. Y is a
 union of actual permitted destinations; a destination label is counted once.
 Failure of the light-row premise on a nonempty subbank is a smaller strict host. -/
-theorem two_root_cut {D V q s u v} (hq : 1 ≤ q) (reg : OutEq s D V) (hu : u∈V) (hv : v∈V)
+theorem two_root_cut {D V q s u v} (hq : 1 ≤ q) (reg : OutEq s D V) (hu : u ∈ V) (hv : v ∈ V)
     (light : ∀ T ⊆ outN D V u ∩ outN D V v, T.Nonempty → ¬Strict q D T (fun _ => 1))
-    (room : (q-1)*(outN D V u ∩ outN D V v).card + q*(outN D V u ∩ outN D V v).card ≤ q*s)
+    (room : (q - 1) * (outN D V u ∩ outN D V v).card + q * (outN D V u ∩ outN D V v).card ≤ q * s)
     {A B : Finset ℕ} (aa : A ⊆ outN D V u ∩ outN D V v) (bb : B ⊆ outN D V u ∩ outN D V v)
     (ne : (A ∪ B).Nonempty) :
     (q-1)*(A.card+B.card)+1 ≤ q*(exits D V (outN D V u) A ∪ exits D V (outN D V v) B).card := by
@@ -334,13 +334,13 @@ theorem two_root_cut {D V q s u v} (hq : 1 ≤ q) (reg : OutEq s D V) (hu : u∈
   let Y := exits D V (outN D V u) A ∪ exits D V (outN D V v) B
   have uk : A ∪ B ⊆ K := union_subset aa bb
   have kv : K ⊆ V := inter_subset_left.trans outN_subset
-  have coverA (a) (ha : a∈A) : outN D V a ⊆ outN D V u ∪ Y := by
+  have coverA (a) (ha : a ∈ A) : outN D V a ⊆ outN D V u ∪ Y := by
     intro z hz
     by_cases h : z ∈ outN D V u
     · exact mem_union_left _ h
     · exact mem_union_right _ (mem_union_left _ (mem_biUnion.mpr
         ⟨a,ha,mem_outN.mpr ⟨mem_sdiff.mpr ⟨outN_subset hz,h⟩,(mem_outN.mp hz).2⟩⟩))
-  have coverB (a) (ha : a∈B) : outN D V a ⊆ outN D V v ∪ Y := by
+  have coverB (a) (ha : a ∈ B) : outN D V a ⊆ outN D V v ∪ Y := by
     intro z hz
     by_cases h : z ∈ outN D V v
     · exact mem_union_left _ h
@@ -410,7 +410,7 @@ def JointAssignment (D : CH.Digraph) (V : Finset ℕ) (u v : ℕ) : Prop :=
 
 theorem joint_of_cuts {D V u v}
     (cut : ∀ A ⊆ outN D V u ∩ outN D V v, ∀ B ⊆ outN D V u ∩ outN D V v, (A ∪ B).Nonempty →
-      2*(A.card+B.card)+1 ≤ 3*(exits D V (outN D V u) A ∪ exits D V (outN D V v) B).card) : JointAssignment D V u v := by
+      2 * (A.card + B.card) + 1 ≤ 3 * (exits D V (outN D V u) A ∪ exits D V (outN D V v) B).card) : JointAssignment D V u v := by
   intro pin
   apply realize_cuts (cap := fun _ => 3)
   intro T sub
@@ -449,7 +449,7 @@ theorem joint_of_cuts {D V u v}
 /-- Both colours draw from the same three copies of each label. The graph,
 the adjacent roots and the nonempty common bank are all source-supplied. -/
 theorem triangle_joint_transport {D V s} (free : QFree D V 3) (ne : V.Nonempty)
-    (order : V.card ≤ 3*s) (degree : ∀ a ∈ V, s ≤ (outN D V a).card) :
+    (order : V.card ≤ 3 * s) (degree : ∀ a ∈ V, s ≤ (outN D V a).card) :
     ∃ (F : CH.Digraph) (W : Finset ℕ) (d : ℕ), W ⊆ V ∧
       (∀ a b, F a b = true → D a b = true) ∧ W.Nonempty ∧ W.card ≤ 3*d ∧
       QFree F W 3 ∧ OutEq d F W ∧ ∃ u ∈ W, ∃ v ∈ outN F W u,
@@ -467,7 +467,7 @@ theorem triangle_joint_transport {D V s} (free : QFree D V 3) (ne : V.Nonempty)
 both fixed-degree leastness (for the cycle rules) and local strict-subbank
 exclusion (for the joint matching) are available. -/
 theorem common_source_terminal {D V s} (free : QFree D V 3) (ne : V.Nonempty)
-    (order : V.card ≤ 3*s) (degree : ∀ a ∈ V, s ≤ (outN D V a).card) :
+    (order : V.card ≤ 3 * s) (degree : ∀ a ∈ V, s ≤ (outN D V a).card) :
     ∃ d, ∃ X : ShenMinimumOrder.Source 3 d, X.V.card ≤ V.card ∧ X.V.card ≤ 3*d ∧
       OutEq d X.D X.V ∧ ShenRootedKernel.Terminal 3 X.D X.V d ∧ ∃ u ∈ X.V, ∃ v ∈ outN X.D X.V u,
       (∀ a ∈ outN X.D X.V u, ∃ z ∈ outN X.D X.V a, z ∈ outN X.D X.V u) ∧
@@ -513,7 +513,7 @@ theorem common_source_terminal {D V s} (free : QFree D V 3) (ne : V.Nonempty)
     ShenCycleSuccessor.cover_head_in_two X (by decide) ds hu hv⟩
 
 theorem common_source {D V s} (free : QFree D V 3) (ne : V.Nonempty)
-    (order : V.card ≤ 3*s) (degree : ∀ a ∈ V, s ≤ (outN D V a).card) :
+    (order : V.card ≤ 3 * s) (degree : ∀ a ∈ V, s ≤ (outN D V a).card) :
     ∃ d, ∃ X : ShenMinimumOrder.Source 3 d, X.V.card ≤ V.card ∧ X.V.card ≤ 3*d ∧
       OutEq d X.D X.V ∧ ∃ u ∈ X.V, ∃ v ∈ outN X.D X.V u,
       (∀ a ∈ outN X.D X.V u, ∃ z ∈ outN X.D X.V a, z ∈ outN X.D X.V u) ∧

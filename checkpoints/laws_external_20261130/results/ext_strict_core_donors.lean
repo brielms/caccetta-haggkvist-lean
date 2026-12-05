@@ -9,7 +9,7 @@ deficiency bound has one unit of strictness. Each unit is a distinct row
 with exactly one internal head. -/
 theorem strict_core_donors {q : ℕ} {D : CH.Digraph} {C : Finset ℕ}
     (hq : 1 ≤ q) (free : QFree D C q) (ne : C.Nonempty)
-    (positive : ∀ x ∈ C, 1 ≤ (outN D C x).card) (order : C.card ≤ 2*q) :
+    (positive : ∀ x ∈ C, 1 ≤ (outN D C x).card) (order : C.card ≤ 2 * q) :
     2*q+2 ≤ C.card + (C.filter fun x => (outN D C x).card=1).card := by
   classical
   have counted : (∑ x ∈ C, (2 - (outN D C x).card)) =

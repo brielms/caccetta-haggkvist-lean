@@ -45,7 +45,7 @@ structure Lone (D : CH.Digraph) (V U : Finset ℕ) (q t x : ℕ) : Prop where
   other : ∀ a ∈ U, a ≠ x → t ≤ (outN D U a).card
 
 theorem on_cell {q r} {X : ShenMinimumOrder.Source q r} {m : Cell}
-    (none : NoHost q (r-1)) (cell : Marked X m) (lone : LoneBlocked X m) :
+    (none : NoHost q (r - 1)) (cell : Marked X m) (lone : LoneBlocked X m) :
     Lone X.D X.V (X.V \ m.bank) q (r-1) m.x := by
   have size := cell.size
   have card := card_sdiff_add_card_eq_card cell.sub
@@ -390,8 +390,8 @@ at least `q(r-1)+3`; or the swapped bank has its own-return debt at tight parent
 a named candidate head `k` of `h` is blocked by a tight parent `v ≠ y` that misses `h`, along a
 walk inside the candidate columns (of exactly `q-2` arcs when `x → h`). -/
 theorem lost_head_deep {q r} {X : ShenMinimumOrder.Source q r} {m : Cell} {y h : ℕ}
-    (hq : 2 ≤ q) (none : NoHost q (r-1)) (cell : Marked X m) (lone : LoneBlocked X m)
-    (mark : LostAt X.D (X.V \ m.bank) m.bank (r-1) m.x y h) :
+    (hq : 2 ≤ q) (none : NoHost q (r - 1)) (cell : Marked X m) (lone : LoneBlocked X m)
+    (mark : LostAt X.D (X.V \ m.bank) m.bank (r - 1) m.x y h) :
     (2 ≤ (outN X.D m.bank h).card + (if X.D h m.x = true then 1 else 0) ∧
       q*(r-1)+3 ≤ X.V.card) ∨
     (SwapReturn X.D X.V m.bank q (r-1) m.x h ∧
@@ -432,9 +432,9 @@ theorem lost_head_deep {q r} {X : ShenMinimumOrder.Source q r} {m : Cell} {y h :
 
 /-- Every erased label of a lone cell whose bank has two labels is in the second alternative. -/
 theorem band_head {q r} {X : ShenMinimumOrder.Source q r} {m : Cell} {y h : ℕ}
-    (hq : 2 ≤ q) (none : NoHost q (r-1)) (cell : Marked X m) (lone : LoneBlocked X m)
-    (mark : LostAt X.D (X.V \ m.bank) m.bank (r-1) m.x y h)
-    (band : X.V.card = q*(r-1)+2) :
+    (hq : 2 ≤ q) (none : NoHost q (r - 1)) (cell : Marked X m) (lone : LoneBlocked X m)
+    (mark : LostAt X.D (X.V \ m.bank) m.bank (r - 1) m.x y h)
+    (band : X.V.card = q * (r - 1) + 2) :
     SwapReturn X.D X.V m.bank q (r-1) m.x h ∧
       ∃ k ∈ cols X.D (X.V \ m.bank) m.x, X.D h k = true ∧
         ∃ v l, Blocks X.D X.V (X.V \ m.bank) q (r-1) m.x v k l ∧ v ≠ y ∧ X.D v h ≠ true ∧
@@ -446,8 +446,8 @@ theorem band_head {q r} {X : ShenMinimumOrder.Source q r} {m : Cell} {y h : ℕ}
 /-! ### Two deleted labels at the floor order -/
 
 /-- At order `q(r-1)+2` every two labels have a common parent of native degree exactly `r`. -/
-theorem pair_parent {r : ℕ} (none : NoHost q (r-1)) (free : QFree D V q) (hq : 1 ≤ q)
-    (hr : 2 ≤ r) (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (band : V.card = q*(r-1)+2)
+theorem pair_parent {r : ℕ} (none : NoHost q (r - 1)) (free : QFree D V q) (hq : 1 ≤ q)
+    (hr : 2 ≤ r) (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (band : V.card = q * (r - 1) + 2)
     {u v : ℕ} (uV : u ∈ V) (vV : v ∈ V) (ne : u ≠ v) :
     ∃ a ∈ V, a ≠ u ∧ a ≠ v ∧ D a u = true ∧ D a v = true ∧ (outN D V a).card = r := by
   have sub : ({u, v} : Finset ℕ) ⊆ V := insert_subset uV (singleton_subset_iff.mpr vV)
@@ -476,7 +476,7 @@ theorem pair_parent {r : ℕ} (none : NoHost q (r-1)) (free : QFree D V q) (hq :
 /-- On a lone cell at the floor order, every candidate column shares with `x` a parent of native
 degree exactly `r`. -/
 theorem band_column_parent {q r} {X : ShenMinimumOrder.Source q r} {m : Cell} (hq : 2 ≤ q)
-    (none : NoHost q (r-1)) (cell : Marked X m) (band : X.V.card = q*(r-1)+2) {k : ℕ}
+    (none : NoHost q (r - 1)) (cell : Marked X m) (band : X.V.card = q * (r - 1) + 2) {k : ℕ}
     (kc : k ∈ cols X.D (X.V \ m.bank) m.x) :
     ∃ a ∈ X.V, a ≠ m.x ∧ a ≠ k ∧ X.D a m.x = true ∧ X.D a k = true ∧
       (outN X.D X.V a).card = r := by
@@ -630,7 +630,7 @@ structure BypassReturn (D : CH.Digraph) (U : Finset ℕ) (q t x : ℕ) : Prop wh
 
 /-- The bypass law on the live cell, with the marked target as the extra head of `x`. -/
 theorem marked_bypass {q r} {X : ShenMinimumOrder.Source q r} {m : Cell} (hq : 2 ≤ q)
-    (none : NoHost q (r-1)) (cell : Marked X m) (lone : LoneBlocked X m) :
+    (none : NoHost q (r - 1)) (cell : Marked X m) (lone : LoneBlocked X m) :
     BypassReturn X.D (X.V \ m.bank) q (r-1) m.x := by
   have zx : m.target ≠ m.x := fun e =>
     digonfree X.free hq (cell.sub cell.erased) (mem_sdiff.mp cell.xu).1
@@ -662,7 +662,7 @@ def NoNearHost (q t : ℕ) : Prop :=
 
 /-- The survivors of a lone cell are such a digraph. -/
 theorem near_exit {q r} {X : ShenMinimumOrder.Source q r} {m : Cell}
-    (near : NoNearHost q (r-1)) (cell : Marked X m) (lone : LoneBlocked X m) : False := by
+    (near : NoNearHost q (r - 1)) (cell : Marked X m) (lone : LoneBlocked X m) : False := by
   have size := cell.size
   have card := card_sdiff_add_card_eq_card cell.sub
   exact near X.D (X.V \ m.bank) m.x cell.xu (by omega) (X.free.mono_set sdiff_subset)

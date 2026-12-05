@@ -23,7 +23,7 @@ structure PrivateFork (D : CH.Digraph) (V : Finset ℕ) where
   gx : g ≠ x
 
 private theorem hit_by_packing {D V q s} (free : QFree D V q) (live : V.Nonempty)
-    (reg : OutEq s D V) (pos : 0 < s) (room : V.card ≤ q*s)
+    (reg : OutEq s D V) (pos : 0 < s) (room : V.card ≤ q * s)
     (hit : ∀ u ∈ V, ∃ a ∈ outN D V u, ∀ v ∈ V,
       (outN D V u ∩ outN D V v).Nonempty → a ∈ outN D V v) : False := by
   classical
@@ -51,16 +51,16 @@ private theorem hit_by_packing {D V q s} (free : QFree D V q) (live : V.Nonempty
     have big := top _ keep
     rw [card_insert_of_notMem vn] at big
     omega
-  let pick (u : ℕ) := if huv : u∈V then (hit u huv).choose else u
-  have picked (u : ℕ) (uv : u∈V) :
-      pick u ∈ H u ∧ ∀v∈V,(H u ∩ H v).Nonempty → pick u ∈ H v := by
+  let pick (u : ℕ) := if huv : u ∈ V then (hit u huv).choose else u
+  have picked (u : ℕ) (uv : u ∈ V) :
+      pick u ∈ H u ∧ ∀v ∈ V,(H u ∩ H v).Nonempty → pick u ∈ H v := by
     simpa [pick,uv,H] using (hit u uv).choose_spec
   let Z := S.image pick
   have zsub : Z ⊆ V := by
     intro a az
     obtain ⟨u,us,rfl⟩ := mem_image.mp az
     exact outN_subset (picked u (sv us)).1
-  have meets (v) (vv : v∈V) : ∃ z∈Z, z∈H v := by
+  have meets (v) (vv : v ∈ V) : ∃ z ∈ Z, z ∈ H v := by
     obtain ⟨u,us,meet⟩ := cover v vv
     exact ⟨pick u,mem_image_of_mem _ us,(picked u (sv us)).2 _ vv meet⟩
   have nonempty : Z.Nonempty := by
@@ -81,32 +81,32 @@ private theorem hit_by_packing {D V q s} (free : QFree D V q) (live : V.Nonempty
 /-- If no private fork exists, overlapping distinct rows are almost equal.
 Three distinct row neighbourhoods cannot overlap pairwise in such a graph. -/
 theorem exists_privateFork {D V q s} (free : QFree D V q) (live : V.Nonempty)
-    (reg : OutEq s D V) (hs : 3 ≤ s) (hq : 3 ≤ q) (room : V.card ≤ q*s) :
+    (reg : OutEq s D V) (hs : 3 ≤ s) (hq : 3 ≤ q) (room : V.card ≤ q * s) :
     Nonempty (PrivateFork D V) := by
   classical
   by_contra none
   let H := outN D V
   let step (a b : ℕ) := D a b = true ∧ ∀ z ∈ H a, z ≠ b → z ∈ H b
-  have decidePair {a b} (av : a∈V) (bv : b∈V) (meet : (H a ∩ H b).Nonempty)
+  have decidePair {a b} (av : a ∈ V) (bv : b ∈ V) (meet : (H a ∩ H b).Nonempty)
       (diff : H a ≠ H b) : step a b ∨ step b a := by
     obtain ⟨h,hm⟩ := meet
-    have lack (u v : ℕ) (uv : u∈V) (vv : v∈V) (ne : H u ≠ H v) : ∃z∈H u, z∉H v := by
+    have lack (u v : ℕ) (uv : u ∈ V) (vv : v ∈ V) (ne : H u ≠ H v) : ∃z ∈ H u, z ∉ H v := by
       by_contra! sub
       exact ne (eq_of_subset_of_card_le sub ((reg v vv).trans (reg u uv).symm).le)
-    by_cases pr : ∃p∈H a, p∉H b ∧ p≠b
+    by_cases pr : ∃p ∈ H a, p ∉ H b ∧ p ≠ b
     · obtain ⟨p,pa,pb,pne⟩ := pr
-      have cover : ∀g∈H b, g≠a → g∈H a := by
+      have cover : ∀g ∈ H b, g ≠ a → g ∈ H a := by
         intro g gb gn
         by_contra ga
         exact none ⟨⟨a,b,h,p,g,av,bv,(mem_inter.mp hm).1,(mem_inter.mp hm).2,pa,pb,pne,gb,ga,gn⟩⟩
       obtain ⟨g,gb,ga⟩ := lack b a bv av diff.symm
       have eq : g=a := by_contra fun ne => ga (cover g gb ne)
       exact Or.inr ⟨eq ▸ (mem_outN.mp gb).2,cover⟩
-    · have cover (p) (pa : p∈H a) (pn : p≠b) : p∈H b := by_contra fun no => pr ⟨p,pa,no,pn⟩
+    · have cover (p) (pa : p ∈ H a) (pn : p ≠ b) : p ∈ H b := by_contra fun no => pr ⟨p,pa,no,pn⟩
       obtain ⟨p,pa,pb⟩ := lack a b av bv diff
       have eq : p=b := by_contra fun ne => pb (cover p pa ne)
       exact Or.inl ⟨eq ▸ (mem_outN.mp pa).2,cover⟩
-  have loss {a b} (av : a∈V) (bv : b∈V) (meet : (H a ∩ H b).Nonempty) :
+  have loss {a b} (av : a ∈ V) (bv : b ∈ V) (meet : (H a ∩ H b).Nonempty) :
       (H a \ H b).card ≤ 1 := by
     by_cases same : H a=H b
     · simp [same]
@@ -124,13 +124,13 @@ theorem exists_privateFork {D V q s} (free : QFree D V q) (live : V.Nonempty)
       rw [show (H a).card=s from reg a av] at e1
       have h := one st
       omega
-  have noThree {a b c} (av : a∈V) (bv : b∈V) (cv : c∈V)
+  have noThree {a b c} (av : a ∈ V) (bv : b ∈ V) (cv : c ∈ V)
       (ab : step a b ∨ step b a) (bc : step b c ∨ step c b) (ac : step a c ∨ step c a) : False := by
-    have cycle {u v w} (uv : u∈V) (vv : v∈V) (wv : w∈V) (f : step u v) (g : step v w)
+    have cycle {u v w} (uv : u ∈ V) (vv : v ∈ V) (wv : w ∈ V) (f : step u v) (g : step v w)
         (h : step w u) : False := free u 3 (by decide) hq
           (.step vv f.1 (.step wv g.1 (.step uv h.1 (.refl _))))
-    have linear {u v w} (vv : v∈V) (wv : w∈V) (f : step u v) (g : step v w) (h : step u w) : False := by
-      have vw : v≠w := fun e => loopfree free (by omega) wv (e ▸ g.1)
+    have linear {u v w} (vv : v ∈ V) (wv : w ∈ V) (f : step u v) (g : step v w) (h : step u w) : False := by
+      have vw : v ≠ w := fun e => loopfree free (by omega) wv (e ▸ g.1)
       have back := h.2 v (mem_outN.mpr ⟨vv,f.1⟩) vw
       exact digonfree free (by omega) vv wv g.1 (mem_outN.mp back).2
     rcases ab with ab|ba <;> rcases bc with bc|cb <;> rcases ac with ac|ca
@@ -145,7 +145,7 @@ theorem exists_privateFork {D V q s} (free : QFree D V q) (live : V.Nonempty)
       | exact linear bv av cb ba ca
   apply hit_by_packing free live reg (by omega) room
   intro a av
-  by_cases distinct : ∃ b∈V,(H a ∩ H b).Nonempty ∧ H a≠H b
+  by_cases distinct : ∃ b ∈ V,(H a ∩ H b).Nonempty ∧ H a ≠ H b
   · obtain ⟨b,bv,ab,abne⟩ := distinct
     obtain ⟨h,hh⟩ := ab
     refine ⟨h,(mem_inter.mp hh).1,?_⟩
@@ -158,7 +158,7 @@ theorem exists_privateFork {D V q s} (free : QFree D V q) (live : V.Nonempty)
       by_contra! empty
       have sub : H a ⊆ (H a \ H b) ∪ (H a \ H c) := by
         intro z za
-        by_cases zb : z∈H b
+        by_cases zb : z ∈ H b
         · apply mem_union_right
           apply mem_sdiff.mpr
           refine ⟨za,fun zc => ?_⟩

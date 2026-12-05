@@ -8,34 +8,34 @@ open Closure.SharedArcBarrier Closure.SharedArcExpansion Closure.SharedArcCompon
 
 /-- Every physical middle vertex of the same two-edge path gives a candidate
 on the original selected family. The two tests use its original price vector. -/
-theorem replacement {q n} (X : Model q n) (hq : 2≤q) {F : Family} {A : Finset ℕ} {y p z r}
-    (ca : Cycle X.D X.V q A) (af : A∈F) (pa : p∈A) (ya : y∈A) (za : z∈A)
-    (yp : X.D y p=true) (pz : X.D p z=true) (rv : r∈X.V) (yr : X.D y r=true) (rz : X.D r z=true) :
+theorem replacement {q n} (X : Model q n) (hq : 2 ≤ q) {F : Family} {A : Finset ℕ} {y p z r}
+    (ca : Cycle X.D X.V q A) (af : A ∈ F) (pa : p ∈ A) (ya : y ∈ A) (za : z ∈ A)
+    (yp : X.D y p = true) (pz : X.D p z = true) (rv : r ∈ X.V) (yr : X.D y r = true) (rz : X.D r z = true) :
     let M := insert r (A.erase p)
     Cycle X.D X.V q M ∧
-    (M∉F → Boundary X F M) ∧
-    (∀u v, (u,v)∈added X.D F M ↔
+    (M ∉ F → Boundary X F M) ∧
+    (∀u v, (u,v) ∈ added X.D F M ↔
       (u=y ∧ v=r ∧ graph X.D F y r=false) ∨ (u=r ∧ v=z ∧ graph X.D F r z=false)) ∧
     (∀π : ℕ→ℝ, RealDual q (graph X.D F) X.V 1 π →
       (RealDual q (graph X.D (insert M F)) X.V 1 π ↔
-        (graph X.D F y r=false → realCol q (graph X.D F) X.V π r + q*π y≤1) ∧
-        (graph X.D F r z=false → realCol q (graph X.D F) X.V π z + q*π r≤1))) := by
+        (graph X.D F y r=false → realCol q (graph X.D F) X.V π r + q*π y ≤ 1) ∧
+        (graph X.D F r z=false → realCol q (graph X.D F) X.V π z + q*π r ≤ 1))) := by
   classical
   let M := insert r (A.erase p)
-  have yn : y≠p := by rintro rfl; exact loopfree X.free (by omega) (ca.sub pa) yp
-  have zn : z≠p := by rintro rfl; exact loopfree X.free (by omega) (ca.sub pa) pz
+  have yn : y ≠ p := by rintro rfl; exact loopfree X.free (by omega) (ca.sub pa) yp
+  have zn : z ≠ p := by rintro rfl; exact loopfree X.free (by omega) (ca.sub pa) pz
   have ys := mem_erase.mpr ⟨yn,ya⟩
   have zs := mem_erase.mpr ⟨zn,za⟩
-  have rm : r∈M := mem_insert_self _ _
-  have ym : y∈M := mem_insert_of_mem ys
-  have zm : z∈M := mem_insert_of_mem zs
-  have rnot : r∉A.erase p := by
+  have rm : r ∈ M := mem_insert_self _ _
+  have ym : y ∈ M := mem_insert_of_mem ys
+  have zm : z ∈ M := mem_insert_of_mem zs
+  have rnot : r ∉ A.erase p := by
     intro rmem
     exact (mem_erase.mp rmem).1 (card_le_one.mp (ca.heads y ya).le r (mem_outN.mpr ⟨mem_of_mem_erase rmem,yr⟩) p (mem_outN.mpr ⟨pa,yp⟩))
-  have sub : M⊆X.V := insert_subset rv ((erase_subset _ _).trans ca.sub)
+  have sub : M ⊆ X.V := insert_subset rv ((erase_subset _ _).trans ca.sub)
   have size : M.card=q+1 := by
     dsimp [M]; rw [card_insert_of_notMem rnot,card_erase_add_one pa,ca.size]
-  have degree i (im : i∈M) : 1≤(outN X.D M i).card := by
+  have degree i (im : i ∈ M) : 1 ≤ (outN X.D M i).card := by
     rcases mem_insert.mp im with rfl|is
     · exact card_pos.mpr ⟨z,mem_outN.mpr ⟨zm,rz⟩⟩
     obtain ⟨j,jm⟩ := card_pos.mp (show 0<(outN X.D A i).card by rw [ca.heads i (mem_of_mem_erase is)]; decide)
@@ -45,15 +45,15 @@ theorem replacement {q n} (X : Model q n) (hq : 2≤q) {F : Family} {A : Finset 
       obtain rfl := card_le_one.mp (ca.incoming p pa).le i (mem_inN.mpr ⟨mem_of_mem_erase is,ij⟩) y (mem_inN.mpr ⟨ya,yp⟩)
       exact card_pos.mpr ⟨r,mem_outN.mpr ⟨rm,yr⟩⟩
     · exact card_pos.mpr ⟨j,mem_outN.mpr ⟨mem_insert_of_mem (mem_erase.mpr ⟨jp,ja⟩),ij⟩⟩
-  have reg := dt_reg (by omega : 1≤q) (ball_q_one q (by omega)) (X.free.mono_set sub) degree (by simpa using size)
+  have reg := dt_reg (by omega : 1 ≤ q) (ball_q_one q (by omega)) (X.free.mono_set sub) degree (by simpa using size)
   have cm : Cycle X.D X.V q M := ⟨sub,size,reg.1,reg.2⟩
-  have bd (off : M∉F) : Boundary X F M := by
+  have bd (off : M ∉ F) : Boundary X F M := by
     obtain ⟨k,km⟩ := card_pos.mp (show 0<(outN X.D A z).card by rw [ca.heads z za]; decide)
     obtain ⟨ka,zk⟩ := mem_outN.mp km
-    have kp : k≠p := by rintro rfl; exact digonfree X.free hq (ca.sub pa) (ca.sub za) pz zk
+    have kp : k ≠ p := by rintro rfl; exact digonfree X.free hq (ca.sub pa) (ca.sub za) pz zk
     exact ⟨mem_filter.mpr ⟨mem_powerset.mpr sub,cm⟩,off,A,af,z,mem_inter.mpr ⟨za,zm⟩,
       k,mem_inter.mpr ⟨ka,mem_insert_of_mem (mem_erase.mpr ⟨kp,ka⟩)⟩,zk⟩
-  have fresh u v : (u,v)∈added X.D F M ↔
+  have fresh u v : (u,v) ∈ added X.D F M ↔
       (u=y ∧ v=r ∧ graph X.D F y r=false) ∨ (u=r ∧ v=z ∧ graph X.D F r z=false) := by
     constructor
     · intro m
@@ -86,20 +86,20 @@ theorem replacement {q n} (X : Model q n) (hq : 2≤q) {F : Family} {A : Finset 
 /-- Either the corridor is already selectable, or its two bills give a
 boundary on the very same F. The number of missing halves bounds the
 minimum number of targets. A failing old allocation names the unpaid half. -/
-theorem original_bills {q n} (X : Model q n) (hq : 2≤q) {F : Family} {A L : Finset ℕ} {y p z r}
-    (ca : Cycle X.D X.V q A) (af : A∈F) (pa : p∈A) (ya : y∈A) (za : z∈A)
-    (yp : X.D y p=true) (pz : X.D p z=true) (rv : r∈X.V) (yr : X.D y r=true) (rz : X.D r z=true)
-    (least : ∀M, Boundary X F M → (targets X.D X.V F L).card ≤ (targets X.D X.V F M).card)
-    (stuck : ∀M, Boundary X F M → ¬SmallRow q (graph X.D (insert M F)) X.V)
-    (π : ℕ→ℝ) (old : RealDual q (graph X.D F) X.V 1 π) :
-    insert r (A.erase p)∈F ∨
+theorem original_bills {q n} (X : Model q n) (hq : 2 ≤ q) {F : Family} {A L : Finset ℕ} {y p z r}
+    (ca : Cycle X.D X.V q A) (af : A ∈ F) (pa : p ∈ A) (ya : y ∈ A) (za : z ∈ A)
+    (yp : X.D y p = true) (pz : X.D p z = true) (rv : r ∈ X.V) (yr : X.D y r = true) (rz : X.D r z = true)
+    (least : ∀ M, Boundary X F M → (targets X.D X.V F L).card ≤ (targets X.D X.V F M).card)
+    (stuck : ∀ M, Boundary X F M → ¬SmallRow q (graph X.D (insert M F)) X.V)
+    (π : ℕ → ℝ) (old : RealDual q (graph X.D F) X.V 1 π) :
+    insert r (A.erase p) ∈ F ∨
       ((targets X.D X.V F L).card ≤
         (if graph X.D F y r=true then 0 else 1)+(if graph X.D F r z=true then 0 else 1) ∧
         ((graph X.D F y r=false ∧ 1<realCol q (graph X.D F) X.V π r + q*π y) ∨
          (graph X.D F r z=false ∧ 1<realCol q (graph X.D F) X.V π z + q*π r))) := by
   classical
   let M := insert r (A.erase p)
-  by_cases mf : M∈F
+  by_cases mf : M ∈ F
   · exact Or.inl mf
   right
   obtain ⟨cm,bd,fresh,bills⟩ := replacement X hq ca af pa ya za yp pz rv yr rz

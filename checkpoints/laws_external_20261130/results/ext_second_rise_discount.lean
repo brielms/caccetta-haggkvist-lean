@@ -8,10 +8,10 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ExtFirstShellDiscount ExtMarkedPunctu
 in either the second or third layer. A cyclic wide layer uses the third. -/
 theorem second_rise_narrow_floor {D : CH.Digraph} {V : Finset ℕ} {u q r : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r11 : 11 ≤ r) (rq : r ≤ q) (one : (bfs D V u 1).card=r)
-    (wide : (bfs D V u 2).card=r+1) (mid : (bfs D V u 3).card=r)
-    (top : (bfs D V u 4).card ≤ r) (dip : (bfs D V u 5).card+1=r) :
-    r ≤ (bfs D V u 6).card+(if 13≤r then 0 else 1) := by
+    (r11 : 11 ≤ r) (rq : r ≤ q) (one : (bfs D V u 1).card = r)
+    (wide : (bfs D V u 2).card = r + 1) (mid : (bfs D V u 3).card = r)
+    (top : (bfs D V u 4).card ≤ r) (dip : (bfs D V u 5).card + 1 = r) :
+    r ≤ (bfs D V u 6).card+(if 13 ≤ r then 0 else 1) := by
   classical
   let L := bfs D V u
   let Y (j : ℕ) := Yc D V L j
@@ -19,14 +19,14 @@ theorem second_rise_narrow_floor {D : CH.Digraph} {V : Finset ℕ} {u q r : ℕ}
   have shield {m g} (m2 : 2 ≤ m) (m3 : m ≤ 3) (g1 : 1 ≤ g) (ac : QFree D (Y m) g)
       (size : (Y m).card ≤ g) (four : 4 ≤ (Y m).card) (next : (L (m+1)).card ≤ r) :
       ∃ H ⊆ puncture D V u 4, H.card=4 ∧ ∀ j, 4 ≤ j → j ≤ 5 →
-        ∀ v ∈ L j, ∀ x ∈ H, D v x≠true := by
+        ∀ v ∈ L j, ∀ x ∈ H, D v x ≠ true := by
     obtain ⟨H,hy,hc,blind⟩ := protected_in_core free hu deg (sub m) ac g1 size four
       (fun _ vm => Yc_closed vm) next
     refine ⟨H,fun x hx => mem_biUnion.mpr ⟨m,mem_Icc.mpr ⟨by omega,by omega⟩,sub m (hy hx)⟩,hc,?_⟩
     intro j j4 j5
     exact blind j (by omega) (by omega)
   have chosen : ∃ H ⊆ puncture D V u 4, H.card=4 ∧ ∀ j, 4 ≤ j → j ≤ 5 →
-      ∀ v ∈ L j, ∀ x ∈ H, D v x≠true := by
+      ∀ v ∈ L j, ∀ x ∈ H, D v x ≠ true := by
     by_cases ac : QFree D (L 2) (r+1)
     · exact shield (m := 2) (by decide) (by decide) (by omega) (ac.mono_set (sub _))
         ((card_le_card (sub _)).trans wide.le) (ExtWideTopCore.second_wide_core_four free hu deg r11 rq one wide) mid.le

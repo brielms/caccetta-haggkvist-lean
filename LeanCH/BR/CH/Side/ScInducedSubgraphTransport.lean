@@ -40,7 +40,7 @@ private theorem sct_edges_map {m : Nat} {G : CH.Digraph} {e : Nat → Nat} :
       have cLt : c < m := bounds c List.mem_cons_self
       have step' : (if prev < m then (if c < m then G (e prev) (e c) else false)
           else false) = true := step
-      rw [if_pos prevLt, if_pos cLt] at step'
+      rw [ite_eq_left prevLt, ite_eq_left cLt] at step'
       exact ⟨step', ih c cLt
         (fun v hv => bounds v (List.mem_cons_of_mem c hv)) rest⟩
 
@@ -116,7 +116,7 @@ theorem sc_induced_subgraph_transport
         have closing' : (if rest.getLastD first < m then
             (if first < m then G (e (rest.getLastD first)) (e first) else false)
             else false) = true := closing
-        rw [if_pos lastLt, if_pos firstLt] at closing'
+        rw [ite_eq_left lastLt, ite_eq_left firstLt] at closing'
         exact closing'
 
 end CH.Side

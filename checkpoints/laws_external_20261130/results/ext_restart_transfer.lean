@@ -6,10 +6,10 @@ open DotTwoPassShellTransport ShapeClimbRoot
 
 private theorem transfer_data {D : CH.Digraph} {V : Finset ℕ} {u q r a h : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (half : a+2 ≤ (r+1)/2) (h1 : 1 ≤ h)
-    (range : a+2+h+2 ≤ q)
-    (flat : ∀ i, 1 ≤ i → i < a+2 → (bfs D V u i).card=r)
-    (wide : (bfs D V u (a+2)).card=r+1) (dip : (bfs D V u (a+3)).card+1 ≤ r)
+    (r10 : 10 ≤ r) (rq : r ≤ q) (half : a + 2 ≤ (r + 1) / 2) (h1 : 1 ≤ h)
+    (range : a + 2 + h+2 ≤ q)
+    (flat : ∀ i, 1 ≤ i → i < a + 2 → (bfs D V u i).card = r)
+    (wide : (bfs D V u (a + 2)).card = r + 1) (dip : (bfs D V u (a + 3)).card + 1 ≤ r)
     : (bfs D V u (a+3)).card+1=r ∧
       (∀ w ∈ bfs D V u (a+2), ∀ z ∈ bfs D V u (a+3), D w z=true) ∧
       (∀ i, 1 ≤ i → i ≤ h → ∀ v ∈ bfs D V u (a+2+i), ∀ x ∈ outN D V v,
@@ -50,10 +50,10 @@ private theorem transfer_data {D : CH.Digraph} {V : Finset ℕ} {u q r a h : ℕ
   exact ⟨exactDip, fan, heads⟩
 
 private theorem layers_unique {F : CH.Digraph} {U : Finset ℕ} {g K : ℕ} {P : ℕ → Finset ℕ}
-    (zero : P 0={g}) (sub : ∀ i, P i ⊆ U)
+    (zero : P 0 = {g}) (sub : ∀ i, P i ⊆ U)
     (dis : ∀ i j, i ≠ j → Disjoint (P i) (P j))
     (attain : ∀ i, i ≤ K → ∀ x ∈ P i, Walk F U g x i)
-    (step : ∀ i, i < K → ∀ v ∈ P i, ∀ x ∈ outN F U v, ∃ j, j ≤ i+1 ∧ x ∈ P j) :
+    (step : ∀ i, i < K → ∀ v ∈ P i, ∀ x ∈ outN F U v, ∃ j, j ≤ i + 1 ∧ x ∈ P j) :
     ∀ i, i ≤ K → bfs F U g i=P i := by
   have lands : ∀ n, n ≤ K → ∀ {x}, Walk F U g x n → ∃ j, j ≤ n ∧ x ∈ P j := by
     intro n
@@ -113,7 +113,7 @@ private theorem embed_size (A : Finset ℕ) : (embed A).card=A.card :=
   card_image_of_injective _ enc_inj
 
 private theorem graft_map {D : CH.Digraph} {A V : Finset ℕ} {g s : ℕ}
-    (gv : g ∈ V) (av : A ⊆ V) (sa : s ∈ A) (fan : ∀ y ∈ A, D g y=true) :
+    (gv : g ∈ V) (av : A ⊆ V) (sa : s ∈ A) (fan : ∀ y ∈ A, D g y = true) :
     ∀ {x y n}, Walk (graft D A s) (host V) x y n → Walk D V (proj g s x) (proj g s y) n := by
   have pv : ∀ y ∈ host V, proj g s y ∈ V := by
     intro y hy
@@ -143,10 +143,10 @@ same minimum degree. Its first layer has width r and every subsequent width
 through the horizon agrees with the original suffix, including a failed floor. -/
 theorem restart_profile {D : CH.Digraph} {V : Finset ℕ} {u q r a h : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (half : a+2 ≤ (r+1)/2) (h1 : 1 ≤ h)
-    (budget : a+2+h+2 ≤ q)
-    (flat : ∀ i, 1 ≤ i → i < a+2 → (bfs D V u i).card=r)
-    (wide : (bfs D V u (a+2)).card=r+1) (dip : (bfs D V u (a+3)).card+1 ≤ r) :
+    (r10 : 10 ≤ r) (rq : r ≤ q) (half : a + 2 ≤ (r + 1) / 2) (h1 : 1 ≤ h)
+    (budget : a + 2 + h+2 ≤ q)
+    (flat : ∀ i, 1 ≤ i → i < a + 2 → (bfs D V u i).card = r)
+    (wide : (bfs D V u (a + 2)).card = r + 1) (dip : (bfs D V u (a + 3)).card + 1 ≤ r) :
     ∃ F U g, QFree F U q ∧ g ∈ U ∧ (∀ x ∈ U, r ≤ (outN F U x).card) ∧
       (bfs F U g 1).card=r ∧ ∀ i, 2 ≤ i → i ≤ h+1 → (bfs F U g i).card=(bfs D V u (a+2+i)).card := by
   classical
@@ -238,7 +238,7 @@ theorem restart_profile {D : CH.Digraph} {V : Finset ℕ} {u q r a h : ℕ}
       · exact mem_outN.mpr ⟨mem_insert_of_mem (mem_insert_self _ _), rfl⟩
       obtain ⟨v, va, rfl⟩ := mem_image.mp ym
       exact mem_outN.mpr ⟨old (bfs_sub hu _ va), decide_eq_true va⟩
-    have fresh : 1∉embed A := by simp [embed, enc]
+    have fresh : 1 ∉ embed A := by simp [embed, enc]
     rcases mem_insert.mp xm with rfl | xm
     · simpa [card_insert_of_notMem fresh, embed_size, size] using card_le_card rootRow
     have liftRow {v z} (vm : v ∈ V) (edges : ∀ y, D v y=true → F z (enc y)=true) :
@@ -252,7 +252,7 @@ theorem restart_profile {D : CH.Digraph} {V : Finset ℕ} {u q r a h : ℕ}
     obtain ⟨v, vm, rfl⟩ := mem_image.mp xm
     exact liftRow vm (fun _ => id)
   · rw [eq 1 (by omega)]
-    have fresh : 1∉embed A := by simp [embed, enc]
+    have fresh : 1 ∉ embed A := by simp [embed, enc]
     simpa [P, A, embed_size, card_insert_of_notMem fresh] using size
   · intro i i2 ih
     rw [eq i ih]
@@ -263,15 +263,15 @@ flat run, a second adjacent unit excursion, and a final flat run. A narrow
 last shell has its full successor floor independently of both rise depths. -/
 theorem two_excursions_floor {D : CH.Digraph} {V : Finset ℕ} {u q r a b j : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (half : a+2 ≤ (r+1)/2)
-    (half2 : b+2 ≤ (r+1)/2) (j1 : 1 ≤ j) (budget : a+2+(b+2+j)+2 ≤ q)
-    (flat : ∀ i, 1 ≤ i → i < a+2 → (bfs D V u i).card=r)
-    (wide : (bfs D V u (a+2)).card=r+1) (dip : (bfs D V u (a+3)).card+1 ≤ r)
-    (middle : ∀ i, 2 ≤ i → i < b+2 → (bfs D V u (a+2+i)).card=r)
-    (wide2 : (bfs D V u (a+2+(b+2))).card=r+1)
-    (dip2 : (bfs D V u (a+2+(b+3))).card+1 ≤ r)
-    (endFlat : ∀ i, 2 ≤ i → i < j → (bfs D V u (a+2+(b+2+i))).card=r)
-    (top : (bfs D V u (a+2+(b+2+j))).card ≤ r) :
+    (r10 : 10 ≤ r) (rq : r ≤ q) (half : a + 2 ≤ (r + 1) / 2)
+    (half2 : b + 2 ≤ (r + 1) / 2) (j1 : 1 ≤ j) (budget : a + 2 + (b + 2 + j) + 2 ≤ q)
+    (flat : ∀ i, 1 ≤ i → i < a + 2 → (bfs D V u i).card = r)
+    (wide : (bfs D V u (a + 2)).card = r + 1) (dip : (bfs D V u (a + 3)).card + 1 ≤ r)
+    (middle : ∀ i, 2 ≤ i → i < b + 2 → (bfs D V u (a + 2 + i)).card = r)
+    (wide2 : (bfs D V u (a + 2 + (b + 2))).card = r + 1)
+    (dip2 : (bfs D V u (a + 2 + (b + 3))).card + 1 ≤ r)
+    (endFlat : ∀ i, 2 ≤ i → i < j → (bfs D V u (a + 2 + (b + 2 + i))).card = r)
+    (top : (bfs D V u (a + 2 + (b + 2 + j))).card ≤ r) :
     r ≤ (bfs D V u (a+2+(b+2+j+1))).card := by
   obtain ⟨F,U,g,fq,gu,fd,first,shift⟩ := restart_profile (h := b+2+j)
     free hu deg r10 rq half (by omega) budget flat wide dip

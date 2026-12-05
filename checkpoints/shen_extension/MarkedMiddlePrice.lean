@@ -7,13 +7,13 @@ open scoped Classical
 /-- The narrow-middle fragment calculation applies to a supplied physical
 cycle. Both its count of one-head rows and the price floor now refer to this
 cycle even when several cycles coexist in the original first layer. -/
-theorem actual_narrow_middle {D V q r u C} (free : QFree D V q) (hq : 6≤q)
-    (reg : OutEq r D V) (hu : u∈V) (fit : r≤q+2) (hr : 4≤r)
-    (room : r+2≤2*q) (second : (N2 D V u).card=r-1) (third : (N3 D V u).card=r)
-    (capacity : (2*r-1)*(2*r)<(r-1)*(2*(r+4))+r*14)
-    (cx : C⊆outN D V u) (ccard : q<C.card) (roots : ∀v∈C,Rooted D V v C) :
-    (3*q+3-2*r≤(C.filter (fun x=>(outN D (outN D V u) x).card=1)).card) ∧
-    ∀x∈C,(outN D (outN D V u) x).card=1 → 3*r+2≤(ball D V x 3).card := by
+theorem actual_narrow_middle {D V q r u C} (free : QFree D V q) (hq : 6 ≤ q)
+    (reg : OutEq r D V) (hu : u ∈ V) (fit : r ≤ q + 2) (hr : 4 ≤ r)
+    (room : r + 2 ≤ 2 * q) (second : (N2 D V u).card = r - 1) (third : (N3 D V u).card = r)
+    (capacity : (2 * r - 1) * (2 * r) < (r - 1) * (2 * (r + 4)) + r * 14)
+    (cx : C ⊆ outN D V u) (ccard : q < C.card) (roots : ∀ v ∈ C, Rooted D V v C) :
+    (3*q+3-2*r ≤ (C.filter (fun x=>(outN D (outN D V u) x).card=1)).card) ∧
+    ∀x ∈ C,(outN D (outN D V u) x).card=1 → 3*r+2 ≤ (ball D V x 3).card := by
   classical
   let X := outN D V u
   let Y := N2 D V u
@@ -105,7 +105,7 @@ theorem actual_narrow_middle {D V q r u C} (free : QFree D V q) (hq : 6≤q)
       · exact mem_union_right _ (mem_sdiff.mpr ⟨(mem_filter.mp hx).1, inc⟩)
     exact (card_le_card sub).trans (card_union_le _ _)
   have cBound := card_le_card cx
-  have gap := card_sdiff_add_card_eq_card (show C⊆X from cx)
+  have gap := card_sdiff_add_card_eq_card (show C ⊆ X from cx)
   have nRows : 3*q+3-2*r ≤ (C.filter (fun x => (outN D X x).card = 1)).card := by omega
   refine ⟨nRows,?_⟩
   intro x hx one

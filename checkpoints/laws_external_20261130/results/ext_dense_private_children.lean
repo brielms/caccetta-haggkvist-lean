@@ -7,10 +7,10 @@ open Finset BRq2 BRq3
 /-- Once each missed second-shell vertex has two private children, there
 is an unmissed row whose available heads cannot meet its degree. -/
 theorem private_children_contradiction {D : CH.Digraph} {V B C M : Finset ℕ} {r : ℕ}
-    (bsize : B.card=r) (csize : C.card=r) (mn : M.Nonempty)
+    (bsize : B.card = r) (csize : C.card = r) (mn : M.Nonempty)
     (G : ℕ → Finset ℕ) (gc : ∀ b ∈ M, G b ⊆ C) (two : ∀ b ∈ M, 2 ≤ (G b).card)
-    (privateRow : ∀ b ∈ M, ∀ c ∈ G b, ∀ y ∈ B, D y c=true → y=b)
-    (parent : ∀ b ∈ M, ∀ c ∈ G b, D b c=true) (mb : M ⊆ B)
+    (privateRow : ∀ b ∈ M, ∀ c ∈ G b, ∀ y ∈ B, D y c = true → y = b)
+    (parent : ∀ b ∈ M, ∀ c ∈ G b, D b c = true) (mb : M ⊆ B)
     (row : ∀ x ∈ B, x ∉ M → outN D V x ⊆ M ∪ C)
     (degree : ∀ x ∈ B, r ≤ (outN D V x).card) : False := by
   classical
@@ -50,7 +50,7 @@ theorem private_children_contradiction {D : CH.Digraph} {V B C M : Finset ℕ} {
 /-- The two crossing rows put all of B and three vertices of A in the same
 radius-two ball. The remaining space forces two private children. -/
 theorem two_children {A3 B C ball P : Finset ℕ} {r : ℕ}
-    (three : A3.card=3) (bs : B.card=r) (cs : C.card=r) (limit : ball.card ≤ 2*r+1)
+    (three : A3.card = 3) (bs : B.card = r) (cs : C.card = r) (limit : ball.card ≤ 2 * r + 1)
     (pc : P ⊆ C) (ab : Disjoint A3 B) (ac : Disjoint A3 C) (bc : Disjoint B C)
     (seenA : A3 ⊆ ball) (seenB : B ⊆ ball) (seenC : C \ P ⊆ ball) : 2 ≤ P.card := by
   have dis : Disjoint (A3 ∪ B) (C \ P) :=

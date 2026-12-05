@@ -191,11 +191,11 @@ theorem split_parents {E : CH.Digraph} {P : Finset ℕ} {x z : ℕ}
       unfold inN
       rw [filter_insert]
     by_cases e : E x z = true
-    · rw [eq, if_pos e, card_insert_of_notMem (fun m => xp (mem_inN.mp m).1)] at two
+    · rw [eq, ite_eq_left e, card_insert_of_notMem (fun m => xp (mem_inN.mp m).1)] at two
       by_cases two' : 2 ≤ (inN E P z).card
       · exact Or.inl two'
       · exact Or.inr ⟨e, by omega⟩
-    · rw [eq, if_neg e] at two
+    · rw [eq, ite_eq_right e] at two
       exact Or.inl two
 
 /-! ### Targets under the swap, and the least-target choice -/

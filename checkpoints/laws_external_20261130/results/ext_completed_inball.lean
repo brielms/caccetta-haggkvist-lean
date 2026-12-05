@@ -17,8 +17,8 @@ private theorem lift_walk {D F : CH.Digraph} {W U : Finset ℕ} {e : ℕ → ℕ
 the common center counted once, is bounded by the exact completion order. -/
 theorem completed_inball_cut {D : CH.Digraph} {W : Finset ℕ} {z q d a b : ℕ}
     (free : QFree D W q) (pos : ∀ x ∈ W, 1 ≤ (outN D W x).card) (zw : z ∈ W)
-    (d2 : 2 ≤ d) (dq : d ≤ q) (window : 2*d-5 ≤ q)
-    (sum : a+b ≤ q) (radius : a ≤ q-d+2) :
+    (d2 : 2 ≤ d) (dq : d ≤ q) (window : 2 * d - 5 ≤ q)
+    (sum : a + b ≤ q) (radius : a ≤ q - d + 2) :
     (inBall D W z b).card + d*a ≤ W.card + ∑ x ∈ W, (d-(outN D W x).card) := by
   classical
   obtain ⟨F,U,e,hf,reg,sz,inj,mem,arc⟩ :=

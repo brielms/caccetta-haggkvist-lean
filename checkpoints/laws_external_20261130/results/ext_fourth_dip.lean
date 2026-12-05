@@ -9,7 +9,7 @@ open ExtTightDipAndWindow (bfs bfs_sub bfs_step bfs_depth)
 private theorem high_capacity {F : CH.Digraph} {W J : Finset ℕ} {q r b : ℕ}
     (hq : 1 ≤ q) (free : QFree F W q) (reg : ∀ v ∈ W, 3 ≤ (outN F W v).card)
     (sub : J ⊆ W) (high : ∀ v ∈ J, r ≤ (outN F W v).card)
-    (size : W.card ≤ 3*(q-1)+1+(b+5)) :
+    (size : W.card ≤ 3 * (q - 1) + 1 + (b + 5)) :
     J.card*(r-3) ≤ W.card*(b+2) := by
   classical
   have incoming : ∀ z ∈ W, (BR45.inN F W z).card ≤ b+5 := by
@@ -45,8 +45,8 @@ theorem one_shortage_budget {D : CH.Digraph} {W H : Finset ℕ} {q r b z : ℕ}
     (hr : 3 ≤ r) (rq : r ≤ q) (free : QFree D W q) (zw : z ∈ W)
     (zpos : 1 ≤ (outN D W z).card) (other : ∀ v ∈ W, v ≠ z → 3 ≤ (outN D W v).card)
     (hs : H ⊆ W) (high : ∀ v ∈ H, r ≤ (outN D W v).card)
-    (hsize : 2*r ≤ H.card) (wsize : W.card + (3-(outN D W z).card) ≤ 3*r+b+3)
-    (threshold : (3*r+b+3)*(b+2) < (2*r)*(r-3)) : False := by
+    (hsize : 2 * r ≤ H.card) (wsize : W.card + (3 - (outN D W z).card) ≤ 3 * r + b+3)
+    (threshold : (3 * r + b+3) * (b + 2) < (2 * r) * (r - 3)) : False := by
   classical
   have hmin : ∀ v ∈ W, 1 ≤ (outN D W v).card := by
     intro v hv
@@ -73,19 +73,19 @@ theorem one_shortage_impossible {D : CH.Digraph} {W H : Finset ℕ} {q r b z : �
     (hr : 3 ≤ r) (rq : r ≤ q) (free : QFree D W q) (zw : z ∈ W)
     (zpos : 1 ≤ (outN D W z).card) (other : ∀ v ∈ W, v ≠ z → 3 ≤ (outN D W v).card)
     (hs : H ⊆ W) (high : ∀ v ∈ H, r ≤ (outN D W v).card)
-    (hsize : 2*r ≤ H.card) (wsize : W.card ≤ 3*r+b+1)
-    (threshold : (3*r+b+3)*(b+2) < (2*r)*(r-3)) : False :=
+    (hsize : 2 * r ≤ H.card) (wsize : W.card ≤ 3 * r + b+1)
+    (threshold : (3 * r + b+3) * (b + 2) < (2 * r) * (r - 3)) : False :=
   one_shortage_budget hr rq free zw zpos other hs high hsize (by omega) threshold
 
 /-- Fourth shell with a two-unit deficit: a back head is impossible. -/
 theorem fourth_dip_leak {D : CH.Digraph} {V : Finset ℕ} {q r b a t u : ℕ}
     (hr : 5 ≤ r) (rq : r ≤ q) (free : QFree D V q) (hu : u ∈ V)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (lower : 2*r ≤ (bfs D V u 1).card + (bfs D V u 2).card)
-    (upper : (bfs D V u 1).card + (bfs D V u 2).card + (bfs D V u 3).card ≤ 3*r+b)
-    (dip : (bfs D V u 4).card+2 ≤ r) (ne : (bfs D V u 4).Nonempty)
-    (tpos : 1 ≤ t) (fit : b+1+(3-t) ≤ a+3)
-    (threshold : (3*r+a+3)*(a+2) < (2*r)*(r-3)) :
+    (lower : 2 * r ≤ (bfs D V u 1).card + (bfs D V u 2).card)
+    (upper : (bfs D V u 1).card + (bfs D V u 2).card + (bfs D V u 3).card ≤ 3 * r + b)
+    (dip : (bfs D V u 4).card + 2 ≤ r) (ne : (bfs D V u 4).Nonempty)
+    (tpos : 1 ≤ t) (fit : b + 1 + (3 - t) ≤ a + 3)
+    (threshold : (3 * r + a+3) * (a + 2) < (2 * r) * (r - 3)) :
     ∃ z ∈ bfs D V u 4, (outN D V z \ bfs D V u 5).card < t ∧ r < (bfs D V u 5).card + t := by
   classical
   let L := bfs D V u
@@ -187,10 +187,10 @@ theorem fourth_dip_leak {D : CH.Digraph} {V : Finset ℕ} {q r b a t u : ℕ}
 theorem fourth_dip_clean {D : CH.Digraph} {V : Finset ℕ} {q r b u : ℕ}
     (hr : 5 ≤ r) (rq : r ≤ q) (free : QFree D V q) (hu : u ∈ V)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (lower : 2*r ≤ (bfs D V u 1).card + (bfs D V u 2).card)
-    (upper : (bfs D V u 1).card + (bfs D V u 2).card + (bfs D V u 3).card ≤ 3*r+b)
-    (dip : (bfs D V u 4).card+2 ≤ r) (ne : (bfs D V u 4).Nonempty)
-    (threshold : (3*r+b+3)*(b+2) < (2*r)*(r-3)) :
+    (lower : 2 * r ≤ (bfs D V u 1).card + (bfs D V u 2).card)
+    (upper : (bfs D V u 1).card + (bfs D V u 2).card + (bfs D V u 3).card ≤ 3 * r + b)
+    (dip : (bfs D V u 4).card + 2 ≤ r) (ne : (bfs D V u 4).Nonempty)
+    (threshold : (3 * r + b+3) * (b + 2) < (2 * r) * (r - 3)) :
     ∃ z ∈ bfs D V u 4, outN D V z ⊆ bfs D V u 5 ∧ r ≤ (bfs D V u 5).card := by
   obtain ⟨z,zn,h,hsize⟩ := fourth_dip_leak (a := b) (t := 1) hr rq free hu deg lower upper dip ne
     (by decide) (by omega) threshold

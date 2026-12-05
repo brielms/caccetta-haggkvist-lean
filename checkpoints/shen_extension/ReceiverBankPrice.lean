@@ -7,7 +7,7 @@ open FirstPacketBarrier MarkedCyclePeeling SharedArcBarrier
 
 /-- At least q+1 old intermediates bill the same original column. -/
 theorem cheap_middle {q : ℕ} {D : CH.Digraph} {V J : Finset ℕ} {π : ℕ → ℝ} {w}
-    (old : RealDual q D V 1 π) (wv : w ∈ V) (many : q+1 ≤ J.card) (sub : J ⊆ inN D V w) :
+    (old : RealDual q D V 1 π) (wv : w ∈ V) (many : q + 1 ≤ J.card) (sub : J ⊆ inN D V w) :
     ∃ r ∈ J, (q:ℝ) * (q+1) * π r ≤ 1 - π w := by
   classical
   obtain ⟨r,rm,low⟩ := J.exists_min_image π (card_pos.mp (by omega))

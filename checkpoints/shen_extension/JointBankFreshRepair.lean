@@ -20,9 +20,9 @@ target. Every other affected successor loses at most one outgoing arc. -/
 theorem repair_rows {D : CH.Digraph} {U J : Finset ℕ} {z e t : ℕ}
     (free : QFree D U 3) (zU : z ∈ U)
     (fresh : ∀ c ∈ J, c ≠ z ∧ D c z ≠ true ∧ D z c ≠ true)
-    (need : ∀ c ∈ J, t ≤ (outN D U c).card+1)
-    (spareZ : t+1 ≤ (outN D U z).card)
-    (spare : ∀ w ∈ outN D U z, t+1 ≤ (outN D U w).card)
+    (need : ∀ c ∈ J, t ≤ (outN D U c).card + 1)
+    (spareZ : t + 1 ≤ (outN D U z).card)
+    (spare : ∀ w ∈ outN D U z, t + 1 ≤ (outN D U w).card)
     (cost : ∀ w ∈ outN D U z, w ≠ e → (outN D U w ∩ J).card ≤ 1) :
     QFree (edit D J z e) U 3 ∧
       U.filter (fun u => (outN (edit D J z e) U u).card < t) =
@@ -100,7 +100,7 @@ theorem repair_rows {D : CH.Digraph} {U J : Finset ℕ} {z e t : ℕ}
           · rw [erase_eq_of_notMem hit]; omega
         change _ ∈ U.filter (fun v => (outN E U v).card < t) ↔ _
         simp [zj,not_lt_of_ge floor,show ¬(outN D U z).card<t by omega]
-      · by_cases active : D z u=true ∧ u≠e
+      · by_cases active : D z u=true ∧ u ≠ e
         · by_cases uU : u ∈ U
           · have hit : u ∈ outN D U z := mem_outN.mpr ⟨uU,active.1⟩
             have paid := spare u hit
@@ -122,7 +122,7 @@ theorem repair_rows {D : CH.Digraph} {U J : Finset ℕ} {z e t : ℕ}
 both deleted labels and so retains the full original degree. -/
 theorem repair_deleted_pair {D : CH.Digraph} {V J : Finset ℕ} {s p h z e : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s) (pv : p ∈ V) (hv : h ∈ V)
-    (ph : p ≠ h) (zv : z ∈ V) (pz : D p z=true) (hz : D h z=true)
+    (ph : p ≠ h) (zv : z ∈ V) (pz : D p z = true) (hz : D h z = true)
     (selected : J ⊆ inN D V p ∩ inN D V h) (missing : ∀ c ∈ J, D c z ≠ true)
     (cost : ∀ w ∈ outN D (V \ {p,h}) z, w ≠ e →
         (outN D (V \ {p,h}) w ∩ J).card ≤ 1) :
@@ -186,7 +186,7 @@ theorem repair_deleted_pair {D : CH.Digraph} {V J : Finset ℕ} {s p h z e : ℕ
 row's previous short status intact. -/
 theorem repair_one {D : CH.Digraph} {V : Finset ℕ} {s p h z c : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s) (pv : p ∈ V) (hv : h ∈ V)
-    (ph : p ≠ h) (zv : z ∈ V) (pz : D p z=true) (hz : D h z=true)
+    (ph : p ≠ h) (zv : z ∈ V) (pz : D p z = true) (hz : D h z = true)
     (row : c ∈ inN D V p ∩ inN D V h) (miss : D c z ≠ true) :
     let U := V \ {p,h}
     QFree (edit D {c} z z) U 3 ∧
@@ -206,8 +206,8 @@ one selected short row already sees the target, or two separate successors
 of the target would each have to lose at least two outgoing arcs. -/
 theorem target_obstruction {D : CH.Digraph} {V : Finset ℕ} {s p h z : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s) (pv : p ∈ V) (hv : h ∈ V)
-    (ph : p ≠ h) (zv : z ∈ V) (pz : D p z=true) (hz : D h z=true)
-    (room : V.card = 3*(s-1)+2) (none : BypassRepair.NoHost 3 (s-1)) :
+    (ph : p ≠ h) (zv : z ∈ V) (pz : D p z = true) (hz : D h z = true)
+    (room : V.card = 3 * (s - 1) + 2) (none : BypassRepair.NoHost 3 (s - 1)) :
     let U := V \ {p,h}
     let S := inN D V p ∩ inN D V h
     (∃ c ∈ S, D c z = true) ∨
@@ -257,7 +257,7 @@ theorem target_obstruction {D : CH.Digraph} {V : Finset ℕ} {s p h z : ℕ}
 than `s/8` marked rows. For every one of those rows, the actual edit
 decreases the set of deficient labels by precisely that singleton. -/
 theorem exists_repairable_bank {s : ℕ} (X : ShenMinimumOrder.Source 3 s)
-    (reg : OutEq s X.D X.V) (hs : 8 ≤ s) (order : X.V.card = 3*(s-1)+2) :
+    (reg : OutEq s X.D X.V) (hs : 8 ≤ s) (order : X.V.card = 3 * (s - 1) + 2) :
     ∃ m : Cell, Marked X m ∧ JointShort X m ∧ ∃ h ∈ X.V,
       m.parent ≠ h ∧ m.bank = {m.parent,h} ∧ X.D h m.target = true ∧
       let U := X.V \ m.bank

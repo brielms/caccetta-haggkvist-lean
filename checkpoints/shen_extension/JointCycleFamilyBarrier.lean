@@ -6,24 +6,24 @@ open Finset BRq2 BRq3 BR45 ShenPrimeTransition ShenCycleSuccessor ShortestCycleW
 
 /-- Keep the row and its used column, the third named cycle containing
 both labels, and the exact quantitative deficit on this same row. -/
-def ExitTo {q n} (X : Model q n) (F : Family) (w : ℕ→ℕ) (A M L : Finset ℕ) : Prop :=
+def ExitTo {q n} (X : Model q n) (F : Family) (w : ℕ → ℕ) (A M L : Finset ℕ) : Prop :=
   let E := graph X.D F
   let Z := A\M
   let U := X.V\Z
   let g := TwoCycleTransfer.deposit E A M w
-  L∈F ∧ L≠A ∧ L≠M ∧ ∃p∈L\A,∃z∈L∩Z,E p z=true ∧
-    score q E U (fun v => w v+g v) p ≤ (∑v∈U,(w v+g v)) ∧
-    score q E X.V w p+TwoCycleTransfer.unused E A M w+g p+q*(∑v∈outN E U p,g v) ≤
-      (∑v∈X.V,w v)+q*(∑v∈outN E Z p,w v)
+  L ∈ F ∧ L ≠ A ∧ L ≠ M ∧ ∃p ∈ L\A,∃z ∈ L∩Z,E p z=true ∧
+    score q E U (fun v => w v+g v) p ≤ (∑v ∈ U,(w v+g v)) ∧
+    score q E X.V w p+TwoCycleTransfer.unused E A M w+g p+q*(∑v ∈ outN E U p,g v) ≤
+      (∑v ∈ X.V,w v)+q*(∑v ∈ outN E Z p,w v)
 
-def Exit {q n} (X : Model q n) (F : Family) (w : ℕ→ℕ) (A M : Finset ℕ) : Prop :=
+def Exit {q n} (X : Model q n) (F : Family) (w : ℕ → ℕ) (A M : Finset ℕ) : Prop :=
   ∃L,ExitTo X F w A M L
 
-theorem exit_any {q n} (X : Model q n) {F w A M} (sub : F⊆family X)
-    (wp : ∀v∈X.V,0<w v) (budget : (∑v∈X.V,w v)≤n) (strict : Strict q (graph X.D F) X.V w)
-    (af : A∈F) (mf : M∈F) (ne : A≠M) : Exit X F w A M := by
+theorem exit_any {q n} (X : Model q n) {F w A M} (sub : F ⊆ family X)
+    (wp : ∀ v ∈ X.V, 0 < w v) (budget : (∑ v ∈ X.V, w v) ≤ n) (strict : Strict q (graph X.D F) X.V w)
+    (af : A ∈ F) (mf : M ∈ F) (ne : A ≠ M) : Exit X F w A M := by
   classical
-  have actual (C) (cf : C∈F) : Cycle (graph X.D F) X.V q C :=
+  have actual (C) (cf : C ∈ F) : Cycle (graph X.D F) X.V q C :=
     retain_cycle (show Cycle X.D X.V q C from (mem_filter.mp (sub cf)).2) cf
   obtain ⟨_,_,p,pa,⟨z,zm,arc⟩,fail,debit⟩ := TwoCycleTransfer.transfer X
     (PrivateArcEndpoints.graph_free X F) wp budget strict (actual A af) (actual M mf) ne
@@ -35,14 +35,14 @@ theorem exit_any {q n} (X : Model q n) {F w A M} (sub : F⊆family X)
 /-- The family is chosen once. For every eligible old weighting and every
 member A, retain either alternate endpoint-cycle of the very same failing
 private arc. Each repair moves the blocker off A, with a named third witness. -/
-theorem joint {q n} (X : Model q n) (hq : 2≤q) :
-    ∃F⊆family X, 2≤F.card ∧ Feasible q n X.D X.V F ∧
+theorem joint {q n} (X : Model q n) (hq : 2 ≤ q) :
+    ∃F ⊆ family X, 2 ≤ F.card ∧ Feasible q n X.D X.V F ∧
       (∀G,G ⊂ F → ¬Feasible q n X.D X.V G) ∧
-      ∀w : ℕ→ℕ,(∀v∈X.V,0<w v) → (∑v∈X.V,w v)≤n → Strict q (graph X.D F) X.V w →
-        ∀A∈F,∃p∈A,∃y∈A,graph X.D F p y=true ∧ graph X.D (F.erase A) p y=false ∧
+      ∀w : ℕ→ℕ,(∀v ∈ X.V,0<w v) → (∑v ∈ X.V,w v) ≤ n → Strict q (graph X.D F) X.V w →
+        ∀A ∈ F,∃p ∈ A,∃y ∈ A,graph X.D F p y=true ∧ graph X.D (F.erase A) p y=false ∧
           score q (graph X.D F) X.V w p=score q (graph X.D (F.erase A)) X.V w p+q*w y ∧
-          score q (graph X.D (F.erase A)) X.V w p≤∑v∈X.V,w v ∧
-          (∃T∈F,∃H∈F,T≠A ∧ H≠A ∧ T≠H ∧ p∈T ∧ y∉T ∧ y∈H ∧ p∉H ∧
+          score q (graph X.D (F.erase A)) X.V w p ≤∑v ∈ X.V,w v ∧
+          (∃T ∈ F,∃H ∈ F,T ≠ A ∧ H ≠ A ∧ T ≠ H ∧ p ∈ T ∧ y ∉ T ∧ y ∈ H ∧ p ∉ H ∧
             Exit X F w A T ∧ Exit X F w A H) := by
   classical
   obtain ⟨F,sub,two,yes,no,cuts⟩ := CriticalCycleFamily.simultaneous X hq

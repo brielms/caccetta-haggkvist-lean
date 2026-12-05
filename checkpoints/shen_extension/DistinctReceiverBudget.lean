@@ -11,15 +11,15 @@ noncomputable def score (D : CH.Digraph) (V : Finset ℕ) (i j x : ℕ) : ℕ :=
 /-- Charge the physical receiving rows once each. The floor can differ on
 full and partial rows, and the receipt retains the actual unused pairs. -/
 theorem distinct_spend {D V q i j} {S : Finset ℕ} {base fee : ℕ → ℕ}
-    (free : QFree D V q) (time : i+j≤q) (inside : S⊆V)
-    (floor : ∀x∈V, base x≤score D V i j x)
-    (charged : ∀x∈S, base x+fee x≤score D V i j x) :
-    (∑ x∈V, base x) + (∑ x∈S, fee x) + (∑ x∈V, (ReachLedger.gap D V i j x).card)
+    (free : QFree D V q) (time : i + j ≤ q) (inside : S ⊆ V)
+    (floor : ∀ x ∈ V, base x ≤ score D V i j x)
+    (charged : ∀ x ∈ S, base x + fee x ≤ score D V i j x) :
+    (∑ x ∈ V, base x) + (∑ x ∈ S, fee x) + (∑ x ∈ V, (ReachLedger.gap D V i j x).card)
       ≤ V.card*(V.card+1) := by
   classical
   let extra x := score D V i j x - base x
-  have fees : (∑ x∈S, fee x) ≤ ∑ x∈V, extra x := by
-    apply le_trans (b := ∑ x∈S, extra x)
+  have fees : (∑ x ∈ S, fee x) ≤ ∑ x ∈ V, extra x := by
+    apply le_trans (b := ∑ x ∈ S, extra x)
     · exact sum_le_sum fun x hx => by dsimp [extra]; have := charged x hx; omega
     · exact sum_le_sum_of_subset_of_nonneg inside fun _ _ _ => Nat.zero_le _
   have rows := sum_congr (s₁:=V) (s₂:=V) (f:=fun x => base x + extra x)
@@ -34,14 +34,14 @@ theorem distinct_spend {D V q i j} {S : Finset ℕ} {base fee : ℕ → ℕ}
 /-- If charging each sender separately would exceed the pair capacity,
 two of its actual arcs end at the same marked receiver. -/
 theorem shared_successor {D V q i j} {A : Finset ℕ} {next base : ℕ → ℕ} {cost : ℕ}
-    (free : QFree D V q) (time : i+j≤q) (senders : A⊆V)
-    (arcs : ∀x∈A, next x∈V ∧ D x (next x)=true)
-    (floor : ∀x∈V, base x≤score D V i j x)
-    (price : ∀x∈A, base (next x)+cost≤score D V i j (next x))
-    (overbooked : V.card*(V.card+1) <
-      (∑ x∈V, base x) + A.card*cost + (∑ x∈V, (ReachLedger.gap D V i j x).card)) :
-    ∃ x∈A, ∃ y∈A, x≠y ∧ next x=next y ∧
-      x∈inN D V (next x) ∧ y∈inN D V (next x) := by
+    (free : QFree D V q) (time : i + j ≤ q) (senders : A ⊆ V)
+    (arcs : ∀ x ∈ A, next x ∈ V ∧ D x (next x) = true)
+    (floor : ∀ x ∈ V, base x ≤ score D V i j x)
+    (price : ∀ x ∈ A, base (next x) + cost ≤ score D V i j (next x))
+    (overbooked : V.card * (V.card + 1) <
+      (∑ x ∈ V, base x) + A.card * cost + (∑ x ∈ V, (ReachLedger.gap D V i j x).card)) :
+    ∃ x ∈ A, ∃ y ∈ A, x ≠ y ∧ next x=next y ∧
+      x ∈ inN D V (next x) ∧ y ∈ inN D V (next x) := by
   have inside : A.image next ⊆ V := by
     intro v hv
     obtain ⟨x,hx,rfl⟩ := mem_image.mp hv
@@ -68,7 +68,7 @@ attribute [aesop safe forward (immediate := [free,time,senders,arcs,floor,price,
 cutoff. Each unit of spare native degree can pay for one deleted label. -/
 @[ch_numeric_guard] def FifthTransfer (n r q : ℕ) : Prop :=
   let d := min r ((q+7)/2)
-  9≤d ∧ n+d+2≤(2*d-7)*d+r
+  9 ≤ d ∧ n+d+2 ≤ (2*d-7)*d+r
 
 instance {n r q} : Decidable (FifthTransfer n r q) := by unfold FifthTransfer; infer_instance
 
@@ -76,12 +76,12 @@ theorem fifth_transfer {p : Input} (bad : Bad p) : ¬FifthTransfer p.n p.s (cuto
   let d := min p.s ((cutoff p+7)/2)
   let t := 2*d-7
   rintro ⟨rank,room⟩
-  change 9≤d at rank
-  change p.n+d+2≤t*d+p.s at room
-  have ds : d≤p.s := min_le_left ..
-  have dq : d≤(cutoff p+7)/2 := min_le_right ..
+  change 9 ≤ d at rank
+  change p.n+d+2 ≤ t*d+p.s at room
+  have ds : d ≤ p.s := min_le_left ..
+  have dq : d ≤ (cutoff p+7)/2 := min_le_right ..
   have strip : t+7=2*d := by dsimp [t]; omega
-  have cut : t≤cutoff p := by omega
+  have cut : t ≤ cutoff p := by omega
   have prod : 2<t*d := lt_of_lt_of_le (by omega : 2<t)
     (Nat.le_mul_of_pos_right t (by omega))
   have bound : GuardedFamilyRules.OrderBound t d (t*d-2) := by

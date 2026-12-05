@@ -8,7 +8,7 @@ open Finset Matrix BRq2 BRq3 BR45 WeightedSD FiniteCutInverse ShenCycleSuccessor
 open MarkedCyclePeeling SharedArcBarrier SharedArcComponentExchange
 open scoped Matrix
 
-private theorem old_arc {D F M B} {i j} (e : graph D (insert M F) i j=true) :
+private theorem old_arc {D F M B} {i j} (e : graph D (insert M F) i j = true) :
     graph D (insert B (insert M F)) i j=true := by
   obtain ⟨A,m⟩ := active.mp e
   obtain ⟨am,im,jm,ij⟩ := mem_col.mp m
@@ -18,21 +18,21 @@ private theorem old_arc {D F M B} {i j} (e : graph D (insert M F) i j=true) :
 return matrix on at most q coordinates. Every positive-time diagonal
 return mass is strictly below one, including sums over branching walks. -/
 theorem bounded_returns {q n} (X : Model q n) (small : SmallerSmallRow q X.V.card)
-    {F B} (step : Boundary X F B) (stop : ∀M,Boundary X F M → ¬SmallRow q (graph X.D (insert M F)) X.V)
+    {F B} (step : Boundary X F B) (stop : ∀ M, Boundary X F M → ¬SmallRow q (graph X.D (insert M F)) X.V)
     (M : Finset ℕ) (bm : Boundary X F M) :
     let G := graph X.D (insert B (insert M F))
     let E := graph X.D (insert M F)
     let T : Finset X.V := univ.filter (fun j : X.V => j.val ∈ targets X.D X.V F B)
-    T.card≤q ∧ ∃H : Matrix X.V X.V ℝ, CommonInverse (realMatrix q G X.V) H ∧
+    T.card ≤ q ∧ ∃H : Matrix X.V X.V ℝ, CommonInverse (realMatrix q G X.V) H ∧
       let K : Matrix T T ℝ := fun a b => ∑i : X.V,H a i*(realMatrix q G X.V i b-realMatrix q E X.V i b)
-      (∀a b,0≤K a b) ∧ (∀t : T→ℝ,PacketCompression.Live t → ∃j,(t ᵥ* K) j<t j) ∧
+      (∀a b,0 ≤ K a b) ∧ (∀t : T→ℝ,PacketCompression.Live t → ∃j,(t ᵥ* K) j<t j) ∧
       ∀b : T,∀m : ℕ,0<m → (K^m) b b<1 := by
   classical
   intro G E T
   obtain ⟨size,H,inv,iff⟩ := SharedArcCompression.competitor X small step (stop B step) M
   refine ⟨size,H,inv,?_⟩
   intro K
-  have kn (a b : T) : 0≤K a b := sum_nonneg (fun i _ => mul_nonneg (inv.nonneg _ _)
+  have kn (a b : T) : 0 ≤ K a b := sum_nonneg (fun i _ => mul_nonneg (inv.nonneg _ _)
     (sub_nonneg.mpr (realMatrix_mono_graph (q:=q) (V:=X.V) (fun _ _ _ _ ed => old_arc ed) i b)))
   have escape (t : T→ℝ) (live : PacketCompression.Live t) : ∃j,(t ᵥ* K) j<t j := by
     by_contra! no
@@ -45,13 +45,13 @@ theorem bounded_returns {q n} (X : Model q n) (small : SmallerSmallRow q X.V.car
 
 /-- A whole incidence component obeys the four-entry inequality in the
 same inverse H. The exchange may move both endpoints through prior swaps. -/
-theorem component {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
+theorem component {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
     {F B} (step : Boundary X F B)
-    (least : ∀M,Boundary X F M → (targets X.D X.V F B).card≤(targets X.D X.V F M).card)
-    (stop : ∀M,Boundary X F M → ¬SmallRow q (graph X.D (insert M F)) X.V)
+    (least : ∀ M, Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card)
+    (stop : ∀ M, Boundary X F M → ¬SmallRow q (graph X.D (insert M F)) X.V)
     {H : Matrix X.V X.V ℝ} (inv : CommonInverse (realMatrix q (graph X.D (insert B F)) X.V) H)
-    {a b u v : X.V} (mark : (a.val,b.val)∈added X.D F B) (fresh : Fresh X F (u.val,v.val))
-    (way : Relation.ReflTransGen (neighbor X F) (a.val,b.val) (u.val,v.val)) :
+    {a b u v : X.V} (mark : (a.val, b.val) ∈ added X.D F B) (fresh : Fresh X F (u.val, v.val))
+    (way : Relation.ReflTransGen (neighbor X F) (a.val, b.val) (u.val, v.val)) :
     ((q:ℝ)*H b a-1)*(1+(q:ℝ)*H v u)<(q:ℝ)^2*H b u*H v a := by
   classical
   by_cases same : (a.val,b.val)=(u.val,v.val)

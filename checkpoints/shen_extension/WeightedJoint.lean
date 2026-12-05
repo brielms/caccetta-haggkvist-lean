@@ -27,7 +27,7 @@ variable {q t : ℕ}
 
 /-- **Weights on any safe digraph.** -/
 theorem weighted_exit (none : NoHost q t) {G : CH.Digraph} {W : Finset ℕ} (μ : ℕ → ℕ)
-    (safe : QFree G W q) (pos : ∃ v ∈ W, 0 < μ v) (mass : ∑ v ∈ W, μ v ≤ q*t)
+    (safe : QFree G W q) (pos : ∃ v ∈ W, 0 < μ v) (mass : ∑ v ∈ W, μ v ≤ q * t)
     (paid : ∀ v ∈ W, 0 < μ v → t ≤ ∑ w ∈ outN G W v, μ w) : False := by
   have order : ∀ (F : CH.Digraph) (U : Finset ℕ), QFree F U q →
       (∀ v ∈ U, t ≤ (outN F U v).card) → U.Nonempty → q*t+1 ≤ U.card := by
@@ -43,7 +43,7 @@ positive weight in the installed graph: the labels of `F` have a closed trail of
 `q`, made of old walks of `K`. -/
 theorem weighted_cycle (none : NoHost q t) {K : CH.Digraph} {W : Finset ℕ} {F : Finset Arc}
     (μ : ℕ → ℕ) (old : QFree K W q) (inW : ∀ j ∈ F, j.2 ∈ W)
-    (pos : ∃ v ∈ W, 0 < μ v) (mass : ∑ v ∈ W, μ v ≤ q*t)
+    (pos : ∃ v ∈ W, 0 < μ v) (mass : ∑ v ∈ W, μ v ≤ q * t)
     (paid : ∀ v ∈ W, 0 < μ v → t ≤ ∑ w ∈ outN (install K F) W v, μ w) :
     ∃ (n : ℕ) (lab : ℕ → Arc) (len : ℕ → ℕ), 0 < n ∧ lab n = lab 0 ∧ (∀ l ≤ n, lab l ∈ F) ∧
       (∀ l < n, Walk K W (lab l).2 (lab (l + 1)).1 (len l)) ∧
@@ -165,10 +165,10 @@ theorem clone_bypass {D : CH.Digraph} {V U : Finset ℕ} {x : ℕ} (L : Lone D V
 /-- The same on the live lone cell. It contains `CopySeparation.every_column` (drop the returns)
 and, with `k` a head of the marked row or any column, sharpens the bypass packet. -/
 theorem marked_clone_bypass {q r} {X : ShenMinimumOrder.Source q r} {m : Cell} (hq : 2 ≤ q)
-    (none : NoHost q (r-1)) (cell : Marked X m) (lone : LoneBlocked X m) {k : ℕ}
+    (none : NoHost q (r - 1)) (cell : Marked X m) (lone : LoneBlocked X m) {k : ℕ}
     (ku : k ∈ X.V \ m.bank) (kx : k ≠ m.x) (C : ℕ → Finset ℕ)
     (budget : ∀ c ∈ (X.V \ m.bank).erase m.x,
-      (C c).card ≤ spare X.D ((X.V \ m.bank).erase m.x) (r-1) c) :
+      (C c).card ≤ spare X.D ((X.V \ m.bank).erase m.x) (r - 1) c) :
     ∃ y, TightParent X.D (X.V \ m.bank) (r-1) m.x y ∧ X.D y k ≠ true ∧
       ∀ a ∈ X.V \ m.bank, X.D m.x a = true → X.D y a ≠ true →
         Walk (cut X.D C) ((X.V \ m.bank).erase m.x) a y (q-1) :=

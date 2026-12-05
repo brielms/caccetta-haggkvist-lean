@@ -21,7 +21,7 @@ exclude the dropped vertex from the carrier, and use the very head supplied
 by the missing row. This packs the conclusion without forgetting its lane. -/
 structure FreshMenu (q : ℕ) (D : CH.Digraph) (V R : Finset ℕ) (a keep drop : ℕ) : Prop where
   witness : ∃ T : Finset ℕ, ∃ row ∈ R, ∃ j ∈ BRq3.outN D (V \ {a,drop}) row,
-    keep∈T ∧ j∉T ∧ (∀b∈T,D row b=false) ∧ (insert j T).card=q ∧ T⊆V \ {a,drop} ∧ row∈V
+    keep ∈ T ∧ j ∉ T ∧ (∀b ∈ T,D row b=false) ∧ (insert j T).card=q ∧ T ⊆ V \ {a,drop} ∧ row ∈ V
 
 @[aesop safe forward (immediate := [lane]) (rule_sets := [CHGraphFamilies])]
 theorem fresh_menu {q D V H R a keep drop price}
@@ -35,13 +35,13 @@ theorem fresh_menu {q D V H R a keep drop price}
 
 /-- Exact final inequality for the native forward merge on the same positive
 row allocation. Each leaf keeps its own graph and price in the conclusion. -/
-def RetainedBill (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) (w : ℕ→ℚ) : Prop :=
-  ∃U⊆V, U.card+1<V.card ∧ U.Nonempty ∧
+def RetainedBill (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) (w : ℕ → ℚ) : Prop :=
+  ∃U ⊆ V, U.card+1<V.card ∧ U.Nonempty ∧
     WeightedSD.mass U w ≤ q*WeightedSD.mass (Closure.ForwardMerge.rounds q D V w U (q-1)) w
 
-@[aesop safe forward (immediate := [pos,unit,high,rows]) (rule_sets := [CHGraphFamilies])]
-theorem merge_at_original_price {q D V w c} (pos : ∀i∈V,0<w i)
-    (unit : WeightedSD.mass V w=1) (high : 1<c) (rows : ∀i∈V,WeightedSD.row q D V w i=c) :
+@[aesop safe forward (immediate := [pos, unit, high, rows]) (rule_sets := [CHGraphFamilies])]
+theorem merge_at_original_price {q D V w c} (pos : ∀ i ∈ V, 0 < w i)
+    (unit : WeightedSD.mass V w = 1) (high : 1 < c) (rows : ∀ i ∈ V, WeightedSD.row q D V w i = c) :
     RetainedBill q D V w → Closure.ForwardMerge.NativeMergePays q D V := by
   rintro ⟨U,sub,room,live,bill⟩
   exact ⟨D,(fun _ _ h=>h),Or.inl ⟨U,sub,room,live,w,pos,(fun i hi=>by rw [unit,rows i hi]; exact high),bill⟩⟩
@@ -68,7 +68,7 @@ theorem reduced_reach {p : Input} (bad : Bad p) : ReducedReach p := by
     · obtain ⟨c,edge,bc,_,_,less⟩ := OneLossCutoffDescent.descends bx (by omega) paid
       exact prepend edge (ih (cutoff c) (by omega) c rfl bc)
     by_cases parity : cutoff x%2=1 ∨ cutoff x<x.s
-    · have low : cutoff x≤2*x.s-7 := by
+    · have low : cutoff x ≤ 2*x.s-7 := by
         obtain ⟨bd,seven,_,_⟩|⟨bd,_⟩ := region <;> omega
       exact ⟨x,.refl,bx,⟨low,parity⟩,paid⟩
     · obtain ⟨c,edge,bc,_,_,_,less⟩ := SATBoundaryPilot.even_bad_descends bx
@@ -78,7 +78,7 @@ theorem reduced_reach {p : Input} (bad : Bad p) : ReducedReach p := by
 /-- Run the typed rules at the arbitrary initial counterexample, before
 any restriction on n, degree or cutoff. Opening the inductive certificate
 then retains both the original graph and the certified descendant. -/
-theorem from_root (remaining : ∀root : Input,Bad root → ∀c : Input,
+theorem from_root (remaining : ∀ root : Input,Bad root → ∀c : Input,
     Relation.ReflTransGen Child root c → Bad c → ReducedCutoff c.n c.s →
     ¬OneLossCutoffDescent.Window c.n c.s (cutoff c) →
     CH.HasDirectedCycleAtMost c.D c.n (cutoff c)) : CH.CaccettaHaggkvistConjecture := by

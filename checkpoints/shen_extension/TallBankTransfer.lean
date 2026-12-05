@@ -443,7 +443,7 @@ theorem successor_outside {D V u a r q} (bank : SinkBank D V u a r)
     have zx : z ∈ X := by
       by_cases z1 : z ∈ ball D V u 1
       · rcases (mem_ball_one hu).mp z1 with rfl | hx
-        · exact (no_back_arc free hu (inc _ (by omega)) (by omega : 1+1≤q) edge).elim
+        · exact (no_back_arc free hu (inc _ (by omega)) (by omega : 1+1 ≤ q) edge).elim
         · exact hx
       · have zy : z ∈ Y := mem_sdiff.mpr ⟨z2,z1⟩
         have za : z ≠ a := fun e => z1 (e ▸ (bank.last ▸ inc p.len le_rfl))

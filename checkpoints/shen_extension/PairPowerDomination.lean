@@ -8,10 +8,10 @@ namespace LeanCH.BR.PairPowerDomination
 open Finset BRq2 BRq3 BR45 BypassRepair BypassBankReplay JointShortcutReplay
 
 private theorem double_low {D : CH.Digraph} {V : Finset ℕ} {a : ℕ} (live : V.Nonempty)
-    (asym : ∀ p∈V, ∀ r∈V, D p r=true → D r p≠true)
-    (low : ∀ p∈V, a ≤ (inN D V p).card+1) : 2*a ≤ V.card+1 := by
+    (asym : ∀ p ∈ V, ∀ r ∈ V, D p r = true → D r p ≠ true)
+    (low : ∀ p ∈ V, a ≤ (inN D V p).card + 1) : 2*a ≤ V.card+1 := by
   classical
-  obtain ⟨p,pv,high⟩ : ∃ p∈V, (inN D V p).card ≤ (outN D V p).card := by
+  obtain ⟨p,pv,high⟩ : ∃ p ∈ V, (inN D V p).card ≤ (outN D V p).card := by
     by_contra! bad
     exact (ne_of_lt (sum_lt_sum_of_nonempty live bad)) (Compose.ThinRigid.sum_out_eq_sum_in D V)
   have noLoop : D p p ≠ true := fun e => asym p pv p pv e e
@@ -30,19 +30,19 @@ private theorem double_low {D : CH.Digraph} {V : Finset ℕ} {a : ℕ} (live : V
   have := card_pos.mpr live
   omega
 
-theorem domination_order {D : CH.Digraph} {V : Finset ℕ} (t : ℕ) (positive : 0<t)
-    (asym : ∀ p∈V, ∀ r∈V, D p r=true → D r p≠true)
-    (cover : ∀ S ⊆ V, S.card ≤ t → ∃ r∈V, ∀ p∈S, D r p=true) :
+theorem domination_order {D : CH.Digraph} {V : Finset ℕ} (t : ℕ) (positive : 0 < t)
+    (asym : ∀ p ∈ V, ∀ r ∈ V, D p r = true → D r p ≠ true)
+    (cover : ∀ S ⊆ V, S.card ≤ t → ∃ r ∈ V, ∀ p ∈ S, D r p = true) :
     (t+2)*2^(t-1) ≤ V.card+1 := by
   classical
-  let C (S : Finset ℕ) := V.filter (fun r => ∀ p∈S, D r p=true)
+  let C (S : Finset ℕ) := V.filter (fun r => ∀ p ∈ S, D r p=true)
   have sub (S) : C S ⊆ V := filter_subset _ _
-  have base (S) (sv : S⊆V) (room : S.card<t) : t < (C S).card := by
+  have base (S) (sv : S ⊆ V) (room : S.card<t) : t < (C S).card := by
     by_contra! small
     obtain ⟨r,rv,all⟩ := cover (C S) (sub _) small
     obtain ⟨w,wv,both⟩ := cover (insert r S) (insert_subset rv sv)
       (show (insert r S).card ≤ t by have := card_insert_le r S; omega)
-    have wc : w∈C S := mem_filter.mpr ⟨wv,fun p hp => both p (mem_insert_of_mem hp)⟩
+    have wc : w ∈ C S := mem_filter.mpr ⟨wv,fun p hp => both p (mem_insert_of_mem hp)⟩
     exact asym w wv r rv (both r (mem_insert_self ..)) (all w wc)
   have expand (i : ℕ) : ∀ S ⊆ V, S.card+i<t → (t+2)*2^i ≤ (C S).card+1 := by
     induction i with
@@ -69,8 +69,8 @@ theorem domination_order {D : CH.Digraph} {V : Finset ℕ} (t : ℕ) (positive :
   simpa only [C,notMem_empty,IsEmpty.forall_iff,implies_true,filter_true_of_mem] using n
 
 theorem power_domination {D : CH.Digraph} {V : Finset ℕ} {q k : ℕ}
-    (free : QFree D V q) (live : V.Nonempty) (hk : 0<k) (room : k+k≤q)
-    (pair : ∀ u∈V, ∀ v∈V, ∃ w∈V, D w u=true ∧ D w v=true) :
+    (free : QFree D V q) (live : V.Nonempty) (hk : 0 < k) (room : k + k ≤ q)
+    (pair : ∀ u ∈ V, ∀ v ∈ V, ∃ w ∈ V, D w u = true ∧ D w v = true) :
     (2^k+2)*2^(2^k-1) ≤ V.card+1 := by
   classical
   let H : CH.Digraph := fun a b => decide (Walk D V a b k)
@@ -83,17 +83,17 @@ theorem power_domination {D : CH.Digraph} {V : Finset ℕ} {q k : ℕ}
     obtain ⟨w,wv,hits⟩ := binary_ancestor live pair k sv small
     exact ⟨w,wv,fun u hu => decide_eq_true (hits u hu)⟩
 
-@[aesop safe forward (immediate := [certificate,common,reg,hq,hs,none]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [certificate, common, reg, hq, hs, none]) (rule_sets := [CHGraphFamilies])]
 theorem selected_shared_domination {q s} {X : ShenMinimumOrder.Source q s} {m : Cell}
-    (certificate : SelectedParentOrder X m) (common : SharedParent X.D (X.V \ m.bank) (s-1) m.parent)
-    (reg : OutEq s X.D X.V) (hq : 3≤q) (hs : 8≤s) (none : NoHost q (s-1)) :
+    (certificate : SelectedParentOrder X m) (common : SharedParent X.D (X.V \ m.bank) (s - 1) m.parent)
+    (reg : OutEq s X.D X.V) (hq : 3 ≤ q) (hs : 8 ≤ s) (none : NoHost q (s - 1)) :
     (2^(q/2)+2)*2^(2^(q/2)-1) ≤ q*(s-1)+3 := by
   have order := certificate.shared.mp common
   have ep : DotDegreeSeven.Endpoint q (s-1) :=
     fun D V free live size deg => none D V live size.le free deg
   have cover := DotDegreeEight.pair_cover_of_endpoint ep (by omega) (by omega) X.free order
     (by simpa only [show s-1+1=s by omega] using reg)
-  have pair (u) (uv : u∈X.V) (v) (vv : v∈X.V) : ∃ w∈X.V, X.D w u=true ∧ X.D w v=true := by
+  have pair (u) (uv : u ∈ X.V) (v) (vv : v ∈ X.V) : ∃ w ∈ X.V, X.D w u=true ∧ X.D w v=true := by
     by_cases eq : u=v
     · subst v
       obtain ⟨w,wv,ed,_⟩ := ShenCycleSuccessor.fixed_parent X (by omega) (by omega) uv

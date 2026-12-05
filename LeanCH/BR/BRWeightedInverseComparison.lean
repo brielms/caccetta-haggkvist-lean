@@ -62,7 +62,7 @@ theorem added_arc_inverse_budget {q : ℕ} {E D : CH.Digraph} {V : Finset ℕ}
     (hd : D a b = true) (he : ¬ E a b = true) :
     (q : ℝ) * H i a * K b j ≤ H i j - K i j := by
   have hh := inverse_increment_budget hH hK (realMatrix_mono_graph hED) i j a b
-  rw [realMatrix_added_difference hED, if_pos ⟨hd, he⟩] at hh
+  rw [realMatrix_added_difference hED, ite_eq_left ⟨hd, he⟩] at hh
   nlinarith
 
 theorem StrictPositiveRows.mono_graph {q : ℕ} {E D : CH.Digraph} {V : Finset ℕ}
@@ -234,7 +234,7 @@ theorem strict_value_gain_of_added_arc {q : ℕ} (hq : 0 < q)
     (a b : V) (hd : D a b = true) (he : ¬ E a b = true) : c < d := by
   have hpos : realMatrix q E V a b < realMatrix q D V a b := by
     have hh := realMatrix_added_difference (q := q) hED a b
-    rw [if_pos ⟨hd, he⟩] at hh
+    rw [ite_eq_left ⟨hd, he⟩] at hh
     have hqR : (0 : ℝ) < q := by exact_mod_cast hq
     linarith
   have hgain := mixed_equalizer_strict_gain

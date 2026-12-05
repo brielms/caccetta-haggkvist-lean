@@ -4,8 +4,8 @@ namespace LeanCH.BR.ExtL1HeightFrontier
 open Finset BRq2 BRq3 ClaudeLawS6 ExtL1Cycle ExtL1Geometry
 
 private theorem base_reserve {O : ℕ → ℕ} {B P g q r : ℕ}
-    (height : B+2 ≤ P) (r1 : 1 ≤ r) (above : ∀ i, B < i → i ≤ P → r ≤ O i+1)
-    (space : g+(∑ i ∈ Icc B P,O i)+1 ≤ q+(P-B)*r) :
+    (height : B + 2 ≤ P) (r1 : 1 ≤ r) (above : ∀ i, B < i → i ≤ P → r ≤ O i + 1)
+    (space : g + (∑ i ∈ Icc B P, O i) + 1 ≤ q + (P - B) * r) :
     g+O B+O (B+1)+2 ≤ q+(P-B)+r := by
   have window : Icc B P = insert B (insert (B+1) (Icc (B+2) P)) := by
     ext i; simp only [mem_Icc,mem_insert]; omega
@@ -17,7 +17,7 @@ private theorem base_reserve {O : ℕ → ℕ} {B P g q r : ℕ}
   have he : P-B=(P+1-(B+2))+1 := by omega
   have balance : (P+1-(B+2))*(r-1)+(P-B)+r=(P-B)*r+1 := by
     rw [he]
-    obtain ⟨v,rv⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : r≠0)
+    obtain ⟨v,rv⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : r ≠ 0)
     rw [rv]
     simp only [Nat.succ_eq_add_one,Nat.add_one_sub_one]
     ring
@@ -47,7 +47,7 @@ theorem raised_limit {O : ℕ → ℕ} {B P b g q r : ℕ}
   have he : P-B=(b-B-1)+1+(P-b) := by omega
   have balance : r+(b-B-1)*(r+1)+(P-b)*(r-1)+(P-b)=(P-B)*r+(b-B-1) := by
     rw [he]
-    obtain ⟨v,rv⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : r≠0)
+    obtain ⟨v,rv⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : r ≠ 0)
     rw [rv]
     simp only [Nat.succ_eq_add_one,Nat.add_one_sub_one]
     ring
@@ -57,10 +57,10 @@ theorem raised_limit {O : ℕ → ℕ} {B P b g q r : ℕ}
 with at least r off-cycle vertices two levels higher, or starts higher at
 an index controlled by the total number of layers and the cycle excess. -/
 theorem failure_frontier {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r B P : ℕ}
-    (H : Window D V L q r B P) (b1 : 1 ≤ B) (height : B+3 ≤ P)
-    (scale : 2*(P-B) ≤ r+1) (slack : r+(P-B)+1 ≤ q)
+    (H : Window D V L q r B P) (b1 : 1 ≤ B) (height : B + 3 ≤ P)
+    (scale : 2 * (P - B) ≤ r + 1) (slack : r + (P - B) + 1 ≤ q)
     (wide : ∀ i, B < i → i ≤ P → r < (L i).card)
-    (budget : (∑ i ∈ Icc B P, (L i).card)+1 ≤ q+(P-B)*r)
+    (budget : (∑ i ∈ Icc B P, (L i).card) + 1 ≤ q + (P - B) * r)
     (fail : ¬∃ x ∈ Yc D V L (P-1), outN D V x ⊆ L P \ Tl D V L P) :
     ∃ g b C, q < g ∧ B ≤ b ∧ b ≤ P ∧
       (b=B → r ≤ (L (B+2) \ C).card) ∧ (B<b → g+2*(b-B) ≤ q+(P-B)) ∧

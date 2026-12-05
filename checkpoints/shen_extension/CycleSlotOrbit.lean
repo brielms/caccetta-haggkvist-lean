@@ -7,7 +7,7 @@ open Function
 theorem recurrent {α : Type*} [Finite α] (go : α → α) (seed : α) :
     ∃ t, go^[t] seed ∈ periodicPts go := by
   classical
-  obtain ⟨i,j,eq,ne⟩ : ∃ i j, go^[i] seed = go^[j] seed ∧ i≠j := by
+  obtain ⟨i,j,eq,ne⟩ : ∃ i j, go^[i] seed = go^[j] seed ∧ i ≠ j := by
     simpa [Injective] using not_injective_infinite_finite (go^[·] seed)
   have loop {a b : ℕ} (lt : a<b) (same : go^[a] seed = go^[b] seed) :
       go^[a] seed ∈ periodicPts go := by

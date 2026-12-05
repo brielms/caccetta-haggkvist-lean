@@ -23,9 +23,9 @@ theorem square_row_sum (C : Matrix V V ℝ) (q : ℝ)
 theorem bayesian_diagonal_constraints (C : Matrix V V ℝ) (q : ℝ)
     (hd : ∀ i, C i i = 1) (he : ∀ i j, i ≠ j → C i j = 0 ∨ C i j = q)
     (a p : V → ℝ) (c : ℝ) (hc : c ≠ 0)
-    (hr : ∀ i, ∑ j, C i j*a j = c) (hp : ∀ j, ∑ i, p i*C i j = c)
-    (hPQ : ∀ i, (forward C a c * backward C p c) i i = ((c-1)+p i)/c)
-    (hQP : ∀ i, (backward C p c * forward C a c) i i = ((c-1)+a i)/c) (i : V) :
+    (hr : ∀ i, ∑ j, C i j * a j = c) (hp : ∀ j, ∑ i, p i * C i j = c)
+    (hPQ : ∀ i, (forward C a c * backward C p c) i i = ((c - 1) + p i) / c)
+    (hQP : ∀ i, (backward C p c * forward C a c) i i = ((c - 1) + a i) / c) (i : V) :
     c*(c-1) = (q-1)*p i*(c-a i) ∧ c*(c-1) = (q-1)*a i*(c-p i) := by
   have hs := square_row_sum C q hd he a c hr i
   have ht := square_row_sum C.transpose q hd
@@ -42,8 +42,8 @@ theorem bayesian_diagonal_constraints (C : Matrix V V ℝ) (q : ℝ)
 
 theorem uniform_of_diagonal_constraints (q c : ℝ) (hq : 1 < q) (hc : 1 < c)
     (a p : V → ℝ) (ha : ∀ i, 0 ≤ a i) (hm : ∑ i, a i = 1)
-    (he : ∀ i, c*(c-1) = (q-1)*p i*(c-a i) ∧
-      c*(c-1) = (q-1)*a i*(c-p i)) :
+    (he : ∀ i, c * (c - 1) = (q - 1) * p i * (c - a i) ∧
+      c * (c - 1) = (q - 1) * a i * (c - p i)) :
     p = a ∧ ∀ i j, a i = a j := by
   have hpa : p = a := by
     funext i
@@ -72,9 +72,9 @@ theorem bayesian_refresh_impossible (q : ℕ) (hq : 2 ≤ q)
     (he : ∀ i j, i ≠ j → C i j = 0 ∨ C i j = (q : ℝ))
     (a p : V → ℝ) (ha : ∀ i, 0 ≤ a i) (hm : ∑ i, a i = 1)
     (c : ℝ) (hc : 1 < c)
-    (hr : ∀ i, ∑ j, C i j*a j = c) (hp : ∀ j, ∑ i, p i*C i j = c)
-    (hPQ : ∀ i, (forward C a c * backward C p c) i i = ((c-1)+p i)/c)
-    (hQP : ∀ i, (backward C p c * forward C a c) i i = ((c-1)+a i)/c) : False := by
+    (hr : ∀ i, ∑ j, C i j * a j = c) (hp : ∀ j, ∑ i, p i * C i j = c)
+    (hPQ : ∀ i, (forward C a c * backward C p c) i i = ((c - 1) + p i) / c)
+    (hQP : ∀ i, (backward C p c * forward C a c) i i = ((c - 1) + a i) / c) : False := by
   have hqr : (1 : ℝ) < q := by exact_mod_cast (show 1 < q by omega)
   have hcon := bayesian_diagonal_constraints C q hd he a p c (by linarith) hr hp hPQ hQP
   obtain ⟨hpa, hua⟩ := uniform_of_diagonal_constraints q c hqr hc a p ha hm hcon
@@ -155,7 +155,7 @@ theorem bayesian_refresh_impossible (q : ℕ) (hq : 2 ≤ q)
 theorem coefficient_two_le_of_strict (q : ℕ) (C : Matrix V V ℝ)
     (hd : ∀ i, C i i = 1) (he : ∀ i j, i ≠ j → C i j = 0 ∨ C i j = (q : ℝ))
     (a : V → ℝ) (ha : ∀ i, 0 ≤ a i) (hm : ∑ i, a i = 1)
-    (c : ℝ) (hc : 1 < c) (hr : ∀ i, ∑ j, C i j*a j = c) : 2 ≤ q := by
+    (c : ℝ) (hc : 1 < c) (hr : ∀ i, ∑ j, C i j * a j = c) : 2 ≤ q := by
   by_contra hq
   have hq1 : (q : ℝ) ≤ 1 := by exact_mod_cast (show q ≤ 1 by omega)
   have hn : Nonempty V := by
@@ -177,7 +177,7 @@ theorem channel_ne_bayesian (q : ℕ)
     (hd : ∀ i, C i i = 1) (he : ∀ i j, i ≠ j → C i j = 0 ∨ C i j = (q : ℝ))
     (a p : V → ℝ) (ha : ∀ i, 0 < a i) (hm : ∑ i, a i = 1)
     (hpm : ∑ i, p i = 1) (c : ℝ) (hc : 1 < c)
-    (hr : ∀ i, ∑ j, C i j*a j = c) (hp : ∀ j, ∑ i, p i*C i j = c) :
+    (hr : ∀ i, ∑ j, C i j * a j = c) (hp : ∀ j, ∑ i, p i * C i j = c) :
     channel H a c ≠ backward C p c := by
   have hq := coefficient_two_le_of_strict q C hd he a (fun i => (ha i).le) hm c hc hr
   intro h

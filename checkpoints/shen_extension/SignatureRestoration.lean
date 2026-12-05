@@ -267,7 +267,7 @@ theorem ordinary_loss {k u : ℕ} {H X C : Finset ℕ} (free : QFree D V q) (hq 
 
 /-- Ports `c i`, deleted rows `x i`, with `c i → x i → c (i+1)`: a walk of `2 m` arcs. -/
 theorem cross_walk (c x : ℕ → ℕ) (cv : ∀ i, c i ∈ V) (xv : ∀ i, x i ∈ V)
-    (out : ∀ i, D (c i) (x i) = true) (back : ∀ i, D (x i) (c (i+1)) = true) (m : ℕ) :
+    (out : ∀ i, D (c i) (x i) = true) (back : ∀ i, D (x i) (c (i + 1)) = true) (m : ℕ) :
     Walk D V (c 0) (c m) (2 * m) := by
   induction m with
   | zero => exact .refl _
@@ -280,7 +280,7 @@ theorem cross_walk (c x : ℕ → ℕ) (cv : ∀ i, c i ∈ V) (xv : ∀ i, x i 
 /-- **Cross-loss cycles.** The projected cross-loss digraph on ports (port `a` loses a head at the
 deleted row `x`, whose own port is `b(x)`) has no cycle of `m` edges with `2 m ≤ q`. -/
 theorem cross_cycle {m : ℕ} (c x : ℕ → ℕ) (free : QFree D V q) (cv : ∀ i, c i ∈ V)
-    (xv : ∀ i, x i ∈ V) (out : ∀ i, D (c i) (x i) = true) (back : ∀ i, D (x i) (c (i+1)) = true)
+    (xv : ∀ i, x i ∈ V) (out : ∀ i, D (c i) (x i) = true) (back : ∀ i, D (x i) (c (i + 1)) = true)
     (close : c m = c 0) (pos : 1 ≤ m) (short : 2 * m ≤ q) : False := by
   have w := cross_walk c x cv xv out back m
   rw [close] at w
@@ -388,9 +388,9 @@ def OneLoss (D : CH.Digraph) (V B : Finset ℕ) : Prop := ∀ u ∈ V \ B, (outN
 
 /-- **Closed exit.** A proper closed set of at least `n - q (r-1)` labels gives a host of degree
 `r - 1`. -/
-theorem closed_exit {r : ℕ} {B : Finset ℕ} (none : NoHost q (r-1)) (free : QFree D V q)
+theorem closed_exit {r : ℕ} {B : Finset ℕ} (none : NoHost q (r - 1)) (free : QFree D V q)
     (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (sub : B ⊆ V) (closed : OneLoss D V B)
-    (live : (V \ B).Nonempty) (big : V.card ≤ q*(r-1) + B.card) : False := by
+    (live : (V \ B).Nonempty) (big : V.card ≤ q * (r - 1) + B.card) : False := by
   refine none D (V \ B) live ?_ (free.mono_set sdiff_subset) (fun u hu => ?_)
   · rw [card_sdiff_of_subset sub]
     omega
@@ -521,7 +521,7 @@ theorem partial_restore {r : ℕ} {B Z R : Finset ℕ} (dis : Disjoint B Z) (bv 
 /-! ### Attachment to a critical cycle -/
 
 /-- Walk along a cycle `z` with arcs `z i → z (i+1)`. -/
-theorem cycle_walk (z : ℕ → ℕ) (zv : ∀ i, z i ∈ V) (cyc : ∀ i, D (z i) (z (i+1)) = true) :
+theorem cycle_walk (z : ℕ → ℕ) (zv : ∀ i, z i ∈ V) (cyc : ∀ i, D (z i) (z (i + 1)) = true) :
     ∀ m i, Walk D V (z i) (z (i+m)) m
   | 0, i => by simpa using Walk.refl (D := D) (W := V) (z i)
   | m+1, i => by
@@ -532,8 +532,8 @@ theorem cycle_walk (z : ℕ → ℕ) (zv : ∀ i, z i ∈ V) (cyc : ∀ i, D (z 
 /-- **Attachment.** On a `(q+1)`-cycle `z` (period `q + 1`), an outside row with a tail `z i` has
 heads only at `z (i+1)` and `z (i+2)`. -/
 theorem attach (z : ℕ → ℕ) (free : QFree D V q) (hq : 2 ≤ q) (zv : ∀ i, z i ∈ V)
-    (cyc : ∀ i, D (z i) (z (i+1)) = true) (period : ∀ i, z (i + (q+1)) = z i)
-    (i m x : ℕ) (xv : x ∈ V) (into : D (z i) x = true) (outof : D x (z (i+m)) = true)
+    (cyc : ∀ i, D (z i) (z (i + 1)) = true) (period : ∀ i, z (i + (q + 1)) = z i)
+    (i m x : ℕ) (xv : x ∈ V) (into : D (z i) x = true) (outof : D x (z (i + m)) = true)
     (hm : m ≤ q) : m = 1 ∨ m = 2 := by
   have w1 : Walk D V (z i) (z (i+m)) 2 := .step xv into (.step (zv (i+m)) outof (.refl _))
   rcases Nat.eq_zero_or_pos m with h0 | hpos
@@ -548,9 +548,9 @@ theorem attach (z : ℕ → ℕ) (free : QFree D V q) (hq : 2 ≤ q) (zv : ∀ i
 /-- **One tail.** At `3 ≤ q`, a row heading two consecutive labels `z (i+1)`, `z (i+2)` of a
 critical `(q+1)`-cycle has no tail on the cycle other than `z i`. -/
 theorem one_tail (z : ℕ → ℕ) (free : QFree D V q) (hq : 3 ≤ q) (zv : ∀ i, z i ∈ V)
-    (cyc : ∀ i, D (z i) (z (i+1)) = true) (period : ∀ i, z (i + (q+1)) = z i)
+    (cyc : ∀ i, D (z i) (z (i + 1)) = true) (period : ∀ i, z (i + (q + 1)) = z i)
     {i c x : ℕ} (xv : x ∈ V) (into : D (z (i + c)) x = true) (hc : 1 ≤ c) (hcq : c ≤ q)
-    (h1 : D x (z (i+1)) = true) (h2 : D x (z (i+2)) = true) : False := by
+    (h1 : D x (z (i + 1)) = true) (h2 : D x (z (i + 2)) = true) : False := by
   rcases Nat.lt_or_ge c 2 with h | h
   · have e : c = 1 := by omega
     subst e
@@ -568,7 +568,7 @@ theorem one_tail (z : ℕ → ℕ) (free : QFree D V q) (hq : 3 ≤ q) (zv : ∀
 
 /-! ### Fresh repair labels -/
 
-theorem uncons {G : CH.Digraph} {U : Finset ℕ} {a c k : ℕ} (w : Walk G U a c (k+1)) :
+theorem uncons {G : CH.Digraph} {U : Finset ℕ} {a c k : ℕ} (w : Walk G U a c (k + 1)) :
     ∃ b, b ∈ U ∧ G a b = true ∧ Walk G U b c k := by
   cases w with
   | step hb hab rest => exact ⟨_, hb, hab, rest⟩

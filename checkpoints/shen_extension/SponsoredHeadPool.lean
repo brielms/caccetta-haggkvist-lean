@@ -10,7 +10,7 @@ all the old heads of z can serve the second copy with no further cuts. -/
 theorem single_test {D : CH.Digraph} {W P Q : Finset ℕ} {z d : ℕ}
     (safe : QFree D W 3) (zw : z ∈ W) (sponsor : d ≤ (outN D W z).card)
     (q : Q ⊆ parents D W z)
-    (base : ∀ x ∈ W, d ≤ (outN D W x).card+credit P Q x) :
+    (base : ∀ x ∈ W, d ≤ (outN D W x).card + credit P Q x) :
     Feasible D W P Q d ↔ d ≤ (pool D W P Q P d).card := by
   constructor
   · exact fun test => test.2.1
@@ -61,9 +61,9 @@ private theorem split_row {D : CH.Digraph} {U S : Finset ℕ} (sub : S ⊆ U) (x
 /-- Native row choices. All parents of z may pay the second copy. A
 double-loss row needs the first copy only if it cannot parent the second. -/
 theorem native_cap {D : CH.Digraph} {U S : Finset ℕ} {d z : ℕ}
-    (law : OrderLaw 3 d (3*d+1)) (size : U.card=3*d+2) (sub : S ⊆ U)
-    (four : S.card=4) (safe : QFree D (U \ S) 3)
-    (exactRows : ∀ x ∈ U \ S, (outN D U x).card=d+1)
+    (law : OrderLaw 3 d (3 * d + 1)) (size : U.card = 3 * d+2) (sub : S ⊆ U)
+    (four : S.card = 4) (safe : QFree D (U \ S) 3)
+    (exactRows : ∀ x ∈ U \ S, (outN D U x).card = d + 1)
     (three : ∀ x ∈ U \ S, (outN D S x).card ≤ 3) (zw : z ∈ U \ S)
     (sponsor : d ≤ (outN D (U \ S) z).card)
     (covers : tripleRows D U S ⊆ parents D (U \ S) z) :
@@ -111,11 +111,11 @@ theorem native_cap {D : CH.Digraph} {U S : Finset ℕ} {d z : ℕ}
 #print axioms native_cap
 
 private theorem outside_pool_eq {D : CH.Digraph} {U S : Finset ℕ} {d : ℕ}
-    (law : OrderLaw 3 d (3*d+1)) (size : U.card=3*d+2) (sub : S ⊆ U)
-    (four : S.card=4) (safe : QFree D (U \ S) 3)
-    (exactRows : ∀ x ∈ U \ S, (outN D U x).card=d+1)
+    (law : OrderLaw 3 d (3 * d + 1)) (size : U.card = 3 * d+2) (sub : S ⊆ U)
+    (four : S.card = 4) (safe : QFree D (U \ S) 3)
+    (exactRows : ∀ x ∈ U \ S, (outN D U x).card = d + 1)
     (two : ∀ x ∈ U \ S, (outN D S x).card ≤ 2)
-    (near : (commonBank D (U \ S) (doubleRows D U S) ∅ d).card+1=d) :
+    (near : (commonBank D (U \ S) (doubleRows D U S) ∅ d).card + 1 = d) :
     let W := U \ S
     let R := doubleRows D U S
     let B := commonBank D W R ∅ d
@@ -143,14 +143,14 @@ private theorem outside_pool_eq {D : CH.Digraph} {U S : Finset ℕ} {d : ℕ}
 /-- The missing head can be tracked across the child. If an exterior vertex
 z is reached by r, some actual double-loss successor of r must miss z. -/
 theorem native_missed_head {D : CH.Digraph} {U S : Finset ℕ} {d : ℕ}
-    (law : OrderLaw 3 d (3*d+1)) (size : U.card=3*d+2) (sub : S ⊆ U)
-    (four : S.card=4) (safe : QFree D (U \ S) 3)
-    (exactRows : ∀ x ∈ U \ S, (outN D U x).card=d+1)
+    (law : OrderLaw 3 d (3 * d + 1)) (size : U.card = 3 * d+2) (sub : S ⊆ U)
+    (four : S.card = 4) (safe : QFree D (U \ S) 3)
+    (exactRows : ∀ x ∈ U \ S, (outN D U x).card = d + 1)
     (two : ∀ x ∈ U \ S, (outN D S x).card ≤ 2)
-    (near : (commonBank D (U \ S) (doubleRows D U S) ∅ d).card+1=d) :
+    (near : (commonBank D (U \ S) (doubleRows D U S) ∅ d).card + 1 = d) :
     let W := U \ S
     let R := doubleRows D U S
-    ∀ z ∈ W \ R, ∀ r ∈ R, D r z=true → ∃ t ∈ outN D R r, D t z≠true := by
+    ∀ z ∈ W \ R, ∀ r ∈ R, D r z=true → ∃ t ∈ outN D R r, D t z ≠ true := by
   intro W R z hz r rr rz
   have rw' : R ⊆ W := filter_subset _ _
   let J := parents D W z
@@ -186,11 +186,11 @@ theorem native_missed_head {D : CH.Digraph} {U S : Finset ℕ} {d : ℕ}
 /-- Keep both exterior labels. The middle labels counted by the intersection
 are exactly the length-two paths from y to z through a double-loss row. -/
 theorem two_step_cap {D : CH.Digraph} {U S : Finset ℕ} {d : ℕ}
-    (law : OrderLaw 3 d (3*d+1)) (size : U.card=3*d+2) (sub : S ⊆ U)
-    (four : S.card=4) (safe : QFree D (U \ S) 3)
-    (exactRows : ∀ x ∈ U \ S, (outN D U x).card=d+1)
+    (law : OrderLaw 3 d (3 * d + 1)) (size : U.card = 3 * d+2) (sub : S ⊆ U)
+    (four : S.card = 4) (safe : QFree D (U \ S) 3)
+    (exactRows : ∀ x ∈ U \ S, (outN D U x).card = d + 1)
     (two : ∀ x ∈ U \ S, (outN D S x).card ≤ 2)
-    (near : (commonBank D (U \ S) (doubleRows D U S) ∅ d).card+1=d) :
+    (near : (commonBank D (U \ S) (doubleRows D U S) ∅ d).card + 1 = d) :
     let W := U \ S
     let R := doubleRows D U S
     let E := W \ R

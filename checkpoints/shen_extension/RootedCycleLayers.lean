@@ -9,8 +9,8 @@ noncomputable def layer (D : CH.Digraph) (V : Finset ℕ) (q h j : ℕ) : Finset
 
 /-- On actual labels the q nonroot positions are disjoint. Thus a root
 with s labels in every position suffices at the critical order. -/
-theorem ledger {D V q h} (free : QFree D V q) (hv : h∈V) :
-    (∑ j∈Icc 1 q, (layer D V q h j).card)+1≤V.card := by
+theorem ledger {D V q h} (free : QFree D V q) (hv : h ∈ V) :
+    (∑ j ∈ Icc 1 q, (layer D V q h j).card)+1 ≤ V.card := by
   classical
   let L := layer D V q h
   have pair : (Icc 1 q : Set ℕ).PairwiseDisjoint L := by
@@ -20,7 +20,7 @@ theorem ledger {D V q h} (free : QFree D V q) (hv : h∈V) :
     obtain ⟨_,a,ar⟩ := mem_filter.mp xi
     obtain ⟨_,b,br⟩ := mem_filter.mp xj
     exact ne (aligned free (mem_Icc.mp hi).2 (mem_Icc.mp hj).2 a ar b br)
-  have cut : (Icc 1 q).biUnion L⊆V.erase h := by
+  have cut : (Icc 1 q).biUnion L ⊆ V.erase h := by
     intro x hx
     obtain ⟨j,hj,xj⟩ := mem_biUnion.mp hx
     obtain ⟨xv,walk,_⟩ := mem_filter.mp xj
@@ -29,11 +29,11 @@ theorem ledger {D V q h} (free : QFree D V q) (hv : h∈V) :
   have le := card_le_card cut
   rw [card_biUnion (show (↑(Icc 1 q) : Set ℕ).PairwiseDisjoint L by simpa using pair)] at le
   have total := card_erase_add_one hv
-  change (∑j∈Icc 1 q,(L j).card)+1≤V.card
+  change (∑j ∈ Icc 1 q,(L j).card)+1 ≤ V.card
   omega
 
-theorem deficient_position {D V q h s} (free : QFree D V q) (hv : h∈V) (critical : V.card≤q*s) :
-    ∃j∈Icc 1 q,(layer D V q h j).card<s := by
+theorem deficient_position {D V q h s} (free : QFree D V q) (hv : h ∈ V) (critical : V.card ≤ q * s) :
+    ∃j ∈ Icc 1 q,(layer D V q h j).card<s := by
   by_contra! all
   have each := sum_le_sum all
   rw [sum_const_nat (fun _ _ => rfl)] at each

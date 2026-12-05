@@ -17,7 +17,7 @@ noncomputable def shellDebt (D : CH.Digraph) (V : Finset ℕ) (k b : ℕ) (Y : F
 Their receipts can be added to a separate payment by cross-class holes
 without counting any physical ordered pair twice. -/
 theorem ledger_from_shell_classes {D V q k b F r} (free : QFree D V q) (hq : 2 ≤ q)
-    (time : k+k ≤ q) (low : ∀ v ∈ V, b ≤ (ball D V v k).card+1) (order : V.card ≤ 2*b)
+    (time : k + k ≤ q) (low : ∀ v ∈ V, b ≤ (ball D V v k).card + 1) (order : V.card ≤ 2 * b)
     (rooted : ∀ C ∈ F, ∀ v ∈ C, Rooted D V v C) (sub : ∀ C ∈ F, C ⊆ V)
     (degree : OutEq r D V)
     {extra : Finset (ℕ × ℕ)}
@@ -84,7 +84,7 @@ be a terminal reached by a proved routing rule. One strict cycle receipt
 then closes the weighted ledger. -/
 theorem ledger_from_cycle_receipts {D V q k b r} {F : Finset (Finset ℕ)}
     (free : QFree D V q) (hq : 2 ≤ q)
-    (time : k+k ≤ q) (low : ∀ v ∈ V, b ≤ (ball D V v k).card+1) (order : V.card ≤ 2*b)
+    (time : k + k ≤ q) (low : ∀ v ∈ V, b ≤ (ball D V v k).card + 1) (order : V.card ≤ 2 * b)
     (rooted : ∀ C ∈ F, ∀ v ∈ C, Rooted D V v C) (sub : ∀ C ∈ F, C ⊆ V)
     (degree : OutEq r D V)
     (pay : Finset ℕ → Finset ℕ) (holes : Finset ℕ → Finset (ℕ × ℕ))

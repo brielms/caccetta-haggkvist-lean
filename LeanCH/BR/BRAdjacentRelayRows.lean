@@ -4,17 +4,17 @@ namespace LeanCH.BR.WeightedSD.AdjacentRelay
 open Finset BRq2 BRq3 BR45 BRsub RelayFold
 
 noncomputable def child (D : CH.Digraph) (V : Finset ℕ) (u h t : ℕ)
-    (K : Finset (ℕ×ℕ)) (Q : ℕ→Finset ℕ) : CH.Digraph :=
+    (K : Finset (ℕ × ℕ)) (Q : ℕ → Finset ℕ) : CH.Digraph :=
   RelayFold.graph (precut D u h t) V u h t K Q
 
 namespace Base
 variable {D : CH.Digraph} {V : Finset ℕ} {u h t : ℕ} (B : Base D V u h t)
 include B
-variable {K : Finset (ℕ×ℕ)} {Q : ℕ→Finset ℕ}
+variable {K : Finset (ℕ × ℕ)} {Q : ℕ → Finset ℕ}
 
 /-- On the actual surviving labels this is the original-bank physical surgery.
 The old u->t edge is restored by the precut fold, not purchased twice. -/
-theorem child_original {a b : ℕ} (hbh : b≠h) :
+theorem child_original {a b : ℕ} (hbh : b ≠ h) :
     child D V u h t K Q a b=RelayFold.graph D V u h t K Q a b := by
   apply Bool.eq_iff_iff.mpr
   by_cases hau : a=u
@@ -31,7 +31,7 @@ theorem child_qfree (hQ : Selected D V u h t K Q) : QFree (child D V u h t K Q) 
   B.toRelay.graph_qfree ((B.selected_iff K Q).mpr hQ)
 
 omit B in
-theorem source_row_other (q : ℕ) {x : ℕ} (hx : x≠u) :
+theorem source_row_other (q : ℕ) {x : ℕ} (hx : x ≠ u) :
     row q (precut D u h t) V (fun _=>1) x=row q D V (fun _=>1) x := by
   simp only [row,outW,precut_row hx]
 
@@ -56,7 +56,7 @@ theorem source_row_u (q : ℕ) :
     simp only [row,precut,he,heps,Nat.cast_zero]
     nlinarith only [ht]
 
-theorem losses_eq {r : ℕ} (hr : r∈R D V u h t) :
+theorem losses_eq {r : ℕ} (hr : r ∈ R D V u h t) :
     losses (precut D u h t) V u h t r=outN D V r∩X1 D V u h t := by
   ext z
   have f:=B.R_facts hr
@@ -65,12 +65,12 @@ theorem losses_eq {r : ℕ} (hr : r∈R D V u h t) :
     simp [losses,mem_outN,precut_row f.2.1,B.R_no_receiver hr]
   · simp only [losses,mem_inter,mem_outN,precut_row f.2.1,B.X1_eq,mem_insert,hz,false_or]
 
-theorem row_X0 (hK : ValidCuts D V u h t K) (q : ℕ) {x : ℕ} (hx : x∈X0 D V u h t) :
+theorem row_X0 (hK : ValidCuts D V u h t K) (q : ℕ) {x : ℕ} (hx : x ∈ X0 D V u h t) :
     row q (child D V u h t K Q) (V.erase h) (boost t) x=row q D V (fun _=>1) x := by
   have hh:=B.toRelay.row_X0 ((B.validCuts_iff K).mpr hK) (Q:=Q) q (B.X0_eq.symm ▸ hx)
   simpa only [child,source_row_other q (B.X_ne (RelayFold.Base.X0_X hx)).1] using hh
 
-theorem row_X1 (hK : ValidCuts D V u h t K) (q : ℕ) {x : ℕ} (hx : x∈X1 D V u h t) :
+theorem row_X1 (hK : ValidCuts D V u h t K) (q : ℕ) {x : ℕ} (hx : x ∈ X1 D V u h t) :
     row q (child D V u h t K Q) (V.erase h) (boost t) x+q*((cutHeads V K x).card:ℚ)=
       row q D V (fun _=>1) x+q := by
   have hh:=B.toRelay.row_X1 ((B.validCuts_iff K).mpr hK) (Q:=Q) q (B.X1_eq.symm ▸ hx)
@@ -86,7 +86,7 @@ theorem row_u (hK : ValidCuts D V u h t K) (q : ℕ) :
   nlinarith only [hh,hl]
 
 theorem row_R (hK : ValidCuts D V u h t K) (hQ : Selected D V u h t K Q)
-    (q : ℕ) {x : ℕ} (hx : x∈R D V u h t) :
+    (q : ℕ) {x : ℕ} (hx : x ∈ R D V u h t) :
     row q (child D V u h t K Q) (V.erase h) (boost t) x+
       q*((outN D V x∩X1 D V u h t).card:ℚ)=row q D V (fun _=>1) x+q*((Q x).card:ℚ) := by
   have hh:=B.toRelay.row_R ((B.validCuts_iff K).mpr hK) ((B.selected_iff K Q).mpr hQ)
@@ -94,7 +94,7 @@ theorem row_R (hK : ValidCuts D V u h t K) (hQ : Selected D V u h t K Q)
   simpa only [child,B.losses_eq hx,source_row_other q (B.R_facts hx).2.1] using hh
 
 theorem row_other (hK : ValidCuts D V u h t K) (q : ℕ) {x : ℕ}
-    (hxu : x≠u) (hx0 : x∉X0 D V u h t) (hx1 : x∉X1 D V u h t) (hxR : x∉R D V u h t) :
+    (hxu : x ≠ u) (hx0 : x ∉ X0 D V u h t) (hx1 : x ∉ X1 D V u h t) (hxR : x ∉ R D V u h t) :
     row q (child D V u h t K Q) (V.erase h) (boost t) x+
       q*(if D x h=true then 1 else 0)=row q D V (fun _=>1) x+
         (if x=t then 1 else 0)+q*(if D x t=true then 1 else 0) := by

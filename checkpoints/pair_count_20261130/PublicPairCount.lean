@@ -25,7 +25,7 @@ open Finset LeanCH.BR.BRq2 LeanCH.BR.BRq3
 
 /-- A set `W` with no closed walk of length `1..q` and every out-degree inside `W` at
 least `r` has more than `q·r` vertices, when `r ≤ q` and `231 r² < q³`. -/
-theorem cubic_region_set {q r : ℕ} (row : r ≤ q) (cube : 231*r^2 < q^3)
+theorem cubic_region_set {q r : ℕ} (row : r ≤ q) (cube : 231 * r ^ 2 < q ^ 3)
     (D : CH.Digraph) (W : Finset ℕ) (ne : W.Nonempty)
     (degree : ∀ v ∈ W, r ≤ (outN D W v).card) (free : QFree D W q) :
     q*r < W.card :=
@@ -64,7 +64,7 @@ vertices with minimum outdegree `r ≥ 1` has a directed cycle of length at most
 whenever `r ≤ q` and `231 r² < q³`. -/
 theorem cubic_region {n r : ℕ} (D : CH.Digraph) (order : 0 < n) (positive : 0 < r)
     (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n r)
-    (row : r ≤ CH.ceilDiv n r) (cube : 231*r^2 < (CH.ceilDiv n r)^3) :
+    (row : r ≤ CH.ceilDiv n r) (cube : 231 * r ^ 2 < (CH.ceilDiv n r) ^ 3) :
     CH.HasDirectedCycleAtMost D n (CH.ceilDiv n r) :=
   cycle_of_degAt D order positive loopless degree
     (LeanCH.BR.ExtPairConstant.ch_cubic_231 row cube D)
@@ -96,7 +96,7 @@ closed walk of length `1..q` and every out-degree inside `W` at least `r` has at
 finite pair-count test `PairRegion`. -/
 theorem strip_frontier {q r : ℕ} (row : r ≤ q)
     (open_case : ∃ (D : CH.Digraph) (W : Finset ℕ), W.Nonempty ∧
-      (∀ v ∈ W, r ≤ (outN D W v).card) ∧ QFree D W q ∧ W.card ≤ q*r) :
+      (∀ v ∈ W, r ≤ (outN D W v).card) ∧ QFree D W q ∧ W.card ≤ q * r) :
     r ≤ 231 ∧ q ≤ r + 31 ∧ q + 6 ≤ 2*r ∧ ¬ LeanCH.BR.ExtPairSharp.PairRegion q r :=
   LeanCH.BR.ExtStripFrontier.strip_frontier row (fun closed => by
     obtain ⟨D, W, ne, degree, free, small⟩ := open_case

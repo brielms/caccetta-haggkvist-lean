@@ -44,7 +44,7 @@ theorem second_layer_heads {D V u a r q} (bank : SinkBank D V u a r)
       have z2 := ball_step x1 zv xz
       by_cases z1 : z ∈ ball D V u 1
       · rcases (mem_ball_one hu).mp z1 with rfl | hh
-        · exact (no_back_arc free hu x1 (by omega : 1+1≤q) xz).elim
+        · exact (no_back_arc free hu x1 (by omega : 1+1 ≤ q) xz).elim
         · exact mem_union_left _ (mem_outN.mpr ⟨hh, xz⟩)
       · exact mem_union_right _ (mem_outN.mpr ⟨mem_sdiff.mpr ⟨z2,z1⟩, xz⟩)
     · intro hz

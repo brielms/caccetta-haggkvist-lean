@@ -6,7 +6,7 @@ open Finset BRq2 BRq3 ExtMarkedPuncture ExtTightDipAndWindow ExtReturnShield Cla
 /-- Losing one head per early row still forces access to C within three steps. -/
 theorem escape_three {D : CH.Digraph} {V A C : Finset ℕ} {q r y : ℕ}
     (free : QFree D V q) (r4 : 4 ≤ r) (rq : r ≤ q) (sub : A ∪ C ⊆ V)
-    (small : A.card ≤ 2*r) (deg : ∀ v ∈ A, r-1 ≤ (outN D (A∪C) v).card)
+    (small : A.card ≤ 2 * r) (deg : ∀ v ∈ A, r - 1 ≤ (outN D (A ∪ C) v).card)
     (ya : y ∈ A) : ∃ c ∈ C, ∃ n ≤ 3, Walk D V y c n := by
   classical
   by_contra! miss
@@ -37,7 +37,7 @@ theorem escape_three {D : CH.Digraph} {V A C : Finset ℕ} {q r y : ℕ}
   have Hcard : H.card ≥ 2*r-1 := by
     dsimp [H]; rw [card_insert_of_notMem fresh,card_union_of_disjoint separate,sc]; omega
   have rem := card_sdiff_add_card_eq_card ha
-  have short {x} (hx : x∈H) : ∃ n ≤ 2, Walk D V y x n := by
+  have short {x} (hx : x ∈ H) : ∃ n ≤ 2, Walk D V y x n := by
     rcases mem_insert.mp hx with rfl | old
     · exact ⟨0,by decide,.refl _⟩
     rcases mem_union.mp old with xs | xt
@@ -47,7 +47,7 @@ theorem escape_three {D : CH.Digraph} {V A C : Finset ℕ} {q r y : ℕ}
     obtain ⟨n,n2,walk⟩ := short hx
     have cover : outN D B x ⊆ outN D H x ∪ (A \ H) := by
       intro z hz
-      by_cases zh : z∈H
+      by_cases zh : z ∈ H
       · exact mem_union_left _ (mem_outN.mpr ⟨zh,(mem_outN.mp hz).2⟩)
       · exact mem_union_right _ (mem_sdiff.mpr ⟨keep walk n2 hz,zh⟩)
     change 2 ≤ (outN D H x).card
@@ -59,8 +59,8 @@ theorem escape_three {D : CH.Digraph} {V A C : Finset ℕ} {q r y : ℕ}
   omega
 
 private theorem donor {D : CH.Digraph} {V C N : Finset ℕ} {r y : ℕ}
-    (deg : r ≤ (outN D V y).card) (keep : outN D V y ⊆ C∪N)
-    (one : (outN D C y).card=1) (narrow : N.card+1≤r) :
+    (deg : r ≤ (outN D V y).card) (keep : outN D V y ⊆ C ∪ N)
+    (one : (outN D C y).card = 1) (narrow : N.card + 1 ≤ r) :
     ∀ z ∈ N, D y z=true := by
   classical
   intro z zn
@@ -78,15 +78,15 @@ private theorem donor {D : CH.Digraph} {V C N : Finset ℕ} {r y : ℕ}
 /-- An early source with complete access to the first shifted shell seeds
 its BFS chains. Six-step access from every older vertex excludes back heads. -/
 private theorem restart_access {D : CH.Digraph} {V : Finset ℕ} {u q r a k g : ℕ}
-    (free : QFree D V q) (hu : u∈V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r3 : 3 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (kr : k+1 ≤ r)
-    (range : a+2+k+1 ≤ q) (length : k+6 ≤ q) (gw : g∈bfs D V u (a+2))
-    (ne : (bfs D V u (a+3)).Nonempty) (narrow : (bfs D V u (a+3)).card+1 ≤ r)
-    (seed : ∀ z ∈ bfs D V u (a+3), D g z=true)
-    (access : ∀ x ∈ puncture D V u (a+2), ∀ z ∈ bfs D V u (a+3),
+    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (r3 : 3 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (kr : k + 1 ≤ r)
+    (range : a + 2 + k+1 ≤ q) (length : k + 6 ≤ q) (gw : g ∈ bfs D V u (a + 2))
+    (ne : (bfs D V u (a + 3)).Nonempty) (narrow : (bfs D V u (a + 3)).card + 1 ≤ r)
+    (seed : ∀ z ∈ bfs D V u (a + 3), D g z = true)
+    (access : ∀ x ∈ puncture D V u (a + 2), ∀ z ∈ bfs D V u (a + 3),
       ∃ n ≤ 6, Walk D V x z n)
-    (flat : ∀ i, 2 ≤ i → i < k → (bfs D V u (a+2+i)).card=r)
-    (top : (bfs D V u (a+2+k)).card ≤ r) : r ≤ (bfs D V u (a+2+k+1)).card := by
+    (flat : ∀ i, 2 ≤ i → i < k → (bfs D V u (a + 2 + i)).card = r)
+    (top : (bfs D V u (a + 2 + k)).card ≤ r) : r ≤ (bfs D V u (a+2+k+1)).card := by
   have path : ∀ i, 1 ≤ i → ∀ v ∈ bfs D V u (a+2+i),
       ∃ z ∈ bfs D V u (a+3), Walk D V z v (i-1) := by
     intro i i1; induction i with
@@ -121,12 +121,12 @@ private theorem restart_access {D : CH.Digraph} {V : Finset ℕ} {u q r a k g : 
 Every later shell may have back arcs inside the restarted suffix. -/
 theorem returned_suffix_plus_two {D : CH.Digraph} {V : Finset ℕ} {u q r a k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r12 : 12 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (kr : k+1 ≤ r)
-    (range : a+2+k+1 ≤ q) (length : k+6 ≤ q)
-    (early : (puncture D V u (a+1)).card ≤ 2*r) (wide : (bfs D V u (a+2)).card=q+2)
-    (ne : (bfs D V u (a+3)).Nonempty) (narrow : (bfs D V u (a+3)).card+1 ≤ r)
-    (flat : ∀ i, 2 ≤ i → i < k → (bfs D V u (a+2+i)).card=r)
-    (top : (bfs D V u (a+2+k)).card ≤ r) : r ≤ (bfs D V u (a+2+k+1)).card := by
+    (r12 : 12 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (kr : k + 1 ≤ r)
+    (range : a + 2 + k+1 ≤ q) (length : k + 6 ≤ q)
+    (early : (puncture D V u (a + 1)).card ≤ 2 * r) (wide : (bfs D V u (a + 2)).card = q + 2)
+    (ne : (bfs D V u (a + 3)).Nonempty) (narrow : (bfs D V u (a + 3)).card + 1 ≤ r)
+    (flat : ∀ i, 2 ≤ i → i < k → (bfs D V u (a + 2 + i)).card = r)
+    (top : (bfs D V u (a + 2 + k)).card ≤ r) : r ≤ (bfs D V u (a+2+k+1)).card := by
   classical
   let L := bfs D V u
   let A := puncture D V u (a+1)
@@ -160,9 +160,9 @@ theorem returned_suffix_plus_two {D : CH.Digraph} {V : Finset ℕ} {u q r a k : 
       · exact mem_union_right _ xn
     have cnt := (card_le_card cover).trans (card_union_le _ _)
     have := deg c (cv hc)
-    change N.card+1≤r at narrow
+    change N.card+1 ≤ r at narrow
     omega
-  have one (v : ℕ) (vc : v∈C) := ExtNearCycle.reach_one (free.mono_set cv)
+  have one (v : ℕ) (vc : v ∈ C) := ExtNearCycle.reach_one (free.mono_set cv)
     (by omega : 4 ≤ q) (by omega : C.card ≤ q+2) pos vc
   obtain ⟨c,hc⟩ := card_pos.mp (by omega : 0<C.card)
   obtain ⟨g,gc,gone,_⟩ := one c hc
@@ -173,10 +173,10 @@ theorem returned_suffix_plus_two {D : CH.Digraph} {V : Finset ℕ} {u q r a k : 
   apply restart_access free hu deg (by omega) rq k2 kr range length (cw gc) ne narrow seed _ flat top
   intro x hx z zn
   rw [puncture_succ (k := a+1)] at hx
-  change x∈A∪W at hx
+  change x ∈ A∪W at hx
   by_cases empty : T=∅
   · have eq : C=W := by change W \ T = W; rw [empty,sdiff_empty]
-    obtain ⟨w,ww,i,i2,walk⟩ : ∃ w∈W, ∃ i ≤ 2, Walk D V x w i := by
+    obtain ⟨w,ww,i,i2,walk⟩ : ∃ w ∈ W, ∃ i ≤ 2, Walk D V x w i := by
       rcases mem_union.mp hx with xa | xw
       · exact escape_two free (by omega : 1 ≤ r) (by omega) rq av deg early out xa
       · exact ⟨x,xw,0,by decide,.refl _⟩
@@ -198,30 +198,30 @@ theorem returned_suffix_plus_two {D : CH.Digraph} {V : Finset ℕ} {u q r a k : 
         intro v hv
         rcases mem_union.mp (out y ya hv) with va | vw
         · exact mem_union_left _ (mem_outN.mpr ⟨mem_union_left _ va,(mem_outN.mp hv).2⟩)
-        · by_cases vt : v∈T
+        · by_cases vt : v ∈ T
           · exact mem_union_right _ vt
-          · exact mem_union_left _ (mem_outN.mpr ⟨mem_union_right _ (show v∈C from mem_sdiff.mpr ⟨vw,vt⟩),(mem_outN.mp hv).2⟩)
+          · exact mem_union_left _ (mem_outN.mpr ⟨mem_union_right _ (show v ∈ C from mem_sdiff.mpr ⟨vw,vt⟩),(mem_outN.mp hv).2⟩)
       have cnt := (card_le_card cover).trans (card_union_le _ _)
       have := deg y (av ya)
       omega
-    have earlyReach {y} (ya : y∈A) : ∃ n ≤ 4, Walk D V y z n := by
+    have earlyReach {y} (ya : y ∈ A) : ∃ n ≤ 4, Walk D V y z n := by
       obtain ⟨v,vc,n,n3,road⟩ := escape_three free (by omega) rq (union_subset av cv) early corr ya
       exact ⟨n+1,by omega,road.snoc (nv zn) (mem_outN.mp (fans v vc zn)).2⟩
     rcases mem_union.mp hx with xa | xw
     · obtain ⟨n,n4,road⟩ := earlyReach xa
       exact ⟨n,by omega,road⟩
-    · by_cases xc : x∈C
+    · by_cases xc : x ∈ C
       · exact ⟨1,by decide,.step (nv zn) (mem_outN.mp (fans x xc zn)).2 (.refl _)⟩
-      have xt : x∈T := by by_contra nt; exact xc (mem_sdiff.mpr ⟨xw,nt⟩)
+      have xt : x ∈ T := by by_contra nt; exact xc (mem_sdiff.mpr ⟨xw,nt⟩)
       obtain ⟨_,v,vw,_,_,bad⟩ := mem_Tl.mp xt
-      have vt : v∈T := mem_Tl.mpr ⟨vw,v,vw,0,.refl _,bad⟩
+      have vt : v ∈ T := mem_Tl.mpr ⟨vw,v,vw,0,.refl _,bad⟩
       have eq := Finset.card_le_one.mp tc x xt v vt
       subst v
       obtain ⟨y,yh,off⟩ := Finset.not_subset.mp bad
       have extend := puncture_step (k := a+2) free hu (by omega)
         (show x ∈ puncture D V u (a+2) by rw [puncture_succ (k := a+1)]; exact mem_union_right _ xw) yh
       rw [puncture_succ (k := a+2),puncture_succ (k := a+1)] at extend
-      have ya : y∈A := by
+      have ya : y ∈ A := by
         rcases mem_union.mp extend with low | yn
         · exact (mem_union.mp low).resolve_right (fun yw => off (mem_union_left _ yw))
         · exact (off (mem_union_right _ yn)).elim

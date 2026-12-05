@@ -161,7 +161,7 @@ theorem row_iff {D U t x u v w} (xm : x ∈ U) (um : u ∈ U.erase x) (vm : v �
 /-- If deletion and the common-parent shortcuts leave no blocker, the edited
 graph itself witnesses the lower-quota host. -/
 theorem repaired_host {D U t x u v} (carrier : OneShortCarrier D U 3 t x)
-    (room : U.card ≤ 3*t) (um : u ∈ U.erase x) (vm : v ∈ U.erase x) (ne : u ≠ v)
+    (room : U.card ≤ 3 * t) (um : u ∈ U.erase x) (vm : v ∈ U.erase x) (ne : u ≠ v)
     (live : (survivors U x u v).Nonempty)
     (clear : ∀ w ∈ survivors U x u v, ¬ BlockedRow D U t x u v w) :
     ¬ NoHost 3 (t-1) := by
@@ -227,7 +227,7 @@ def ExternalOrDetour (D : CH.Digraph) (U : Finset ℕ) (t x : ℕ) (L : Labels) 
   DetourBill D U W x L.a L.u ∨ DetourBill D U W x L.b L.v
 
 theorem routed_obstruction {D U t x L} (carrier : OneShortCarrier D U 3 t x)
-    (room : U.card ≤ 3*t) (lower : NoHost 3 (t-1)) (r : Routed D U t x L) :
+    (room : U.card ≤ 3 * t) (lower : NoHost 3 (t - 1)) (r : Routed D U t x L) :
     ExternalOrDetour D U t x L := by
   classical
   have free := carrier.free
@@ -280,7 +280,7 @@ def LocalCut (D : CH.Digraph) (U : Finset ℕ) (t x : ℕ) : Prop :=
     (D L.b L.v ≠ true ∨ ¬ Walk D W L.h L.b 2)
 
 theorem local_cut_host {D U t x} (carrier : OneShortCarrier D U 3 t x)
-    (room : U.card ≤ 3*t) (site : LocalCut D U t x) : ¬ NoHost 3 (t-1) := by
+    (room : U.card ≤ 3 * t) (site : LocalCut D U t x) : ¬ NoHost 3 (t-1) := by
   obtain ⟨L,rt,paid,left,right⟩ := site
   intro lower
   let W := survivors U x L.u L.v
@@ -367,7 +367,7 @@ def Opposed (D : CH.Digraph) (U : Finset ℕ) (t x : ℕ) (L : Labels) : Prop :=
 
 theorem extra_or_opposed {D U t x L} (carrier : OneShortCarrier D U 3 t x)
     (balance : ∀ w ∈ U, (inN D U w).card = (outN D U w).card)
-    (room : U.card ≤ 3*t) (lower : NoHost 3 (t-1)) (r : Routed D U t x L) :
+    (room : U.card ≤ 3 * t) (lower : NoHost 3 (t - 1)) (r : Routed D U t x L) :
     extraReturn D U x L ∨ Opposed D U t x L := by
   let E : CH.Digraph := fun i j => D j i
   have reverse : OneShortCarrier E U 3 t x :=
@@ -415,12 +415,12 @@ structure Frontier (D : CH.Digraph) (U : Finset ℕ) (t x : ℕ) : Prop where
   attachments : ∀ L, Routed D U t x L → extraReturn D U x L ∨ Opposed D U t x L
   excludes_local : ¬ LocalCut D U t x
 
-@[aesop safe forward (immediate := [cell,flat,carrier,cross,turns,lower]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [cell, flat, carrier, cross, turns, lower]) (rule_sets := [CHGraphFamilies])]
 theorem on_bank {q r} {X : ShenMinimumOrder.Source q r} {m : BypassBankReplay.Cell}
-    (cell : BypassBankReplay.Marked X m) (flat : FlatErasure X.D (X.V \ m.bank) q (r-1) m.x)
-    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r-1) m.x)
-    (cross : CrossedTightParents X.D (X.V \ m.bank) (r-1) m.x)
-    (turns : TurnTable X.D (X.V \ m.bank) m.x) (lower : NoHost q (r-2)) :
+    (cell : BypassBankReplay.Marked X m) (flat : FlatErasure X.D (X.V \ m.bank) q (r - 1) m.x)
+    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r - 1) m.x)
+    (cross : CrossedTightParents X.D (X.V \ m.bank) (r - 1) m.x)
+    (turns : TurnTable X.D (X.V \ m.bank) m.x) (lower : NoHost q (r - 2)) :
     Frontier X.D (X.V \ m.bank) (r-1) m.x := by
   have cut := flat.cutoff_eq
   subst q

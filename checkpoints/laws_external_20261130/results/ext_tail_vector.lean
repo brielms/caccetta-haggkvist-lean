@@ -53,7 +53,7 @@ private theorem select_exits {D : CH.Digraph} {T P : Finset ℕ}
 cardinality at each BFS layer is bounded directly by the profile and the
 chosen set of smaller-degree CH theorems. -/
 theorem bfs_closure_cap {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ} {degrees : Finset ℕ}
-    (free : QFree D V q) (hu : u ∈ V) (kq : k+3 ≤ q)
+    (free : QFree D V q) (hu : u ∈ V) (kq : k + 3 ≤ q)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (valid : ∀ d ∈ degrees, 1 ≤ d ∧ d < r ∧ CHdegAt q d) :
     (Tl D V (bfs D V u) (k+2)).card ≤ closureCap q r (puncture D V u k).card
@@ -101,7 +101,7 @@ def certifiedDegrees (q r : ℕ) : Finset ℕ :=
 
 /-- Unconditional profile function for a raw BFS layer. -/
 theorem certified_closure_cap {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
-    (free : QFree D V q) (hu : u ∈ V) (kq : k+3 ≤ q) (rq : r ≤ q)
+    (free : QFree D V q) (hu : u ∈ V) (kq : k + 3 ≤ q) (rq : r ≤ q)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card) :
     (Tl D V (bfs D V u) (k+2)).card ≤ closureCap q r (puncture D V u k).card
       (bfs D V u (k+1)).card (bfs D V u (k+2)).card (certifiedDegrees q r) := by

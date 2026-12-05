@@ -30,7 +30,7 @@ theorem strict_witness_of_not_smallRow {q : ℕ} {D : CH.Digraph} {V : Finset �
     ∃ w : ℕ → ℚ, (∀ v ∈ V, 0 ≤ w v) ∧ V.Nonempty ∧
       ∀ v ∈ V, mass V w < row q D V w v := by
   unfold SmallRow at h
-  push_neg at h
+  push Not at h
   exact h
 
 /-- Minimize the number of actual host arcs among strict subgraphs of D.

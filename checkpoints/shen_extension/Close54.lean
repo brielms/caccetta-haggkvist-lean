@@ -274,7 +274,7 @@ theorem pick_spec {κ : Type*} [DecidableEq κ] {R : Finset ℕ} {key : ℕ → 
   classical
   have h : ∃ v ∈ R, key v = K := by simpa using hK
   unfold pick
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact h.choose_spec
 
 /-- **Order 54 from the supplier laws.** -/
@@ -339,9 +339,9 @@ theorem no54_of_laws (free : QFree D V 6) (reg : ∀ v ∈ V, (outN D V v).card 
     obtain ⟨vR, kv⟩ := mem_filter.mp hv
     exact ⟨vR, key_false kv⟩
   have keyY : ∀ v ∈ R, (layer D V 3 v).card ≠ 8 → key v = (false, layer D V 2 v) :=
-    fun v _ h => by simp only [hkey, key54, if_neg h]
+    fun v _ h => by simp only [hkey, key54, ite_eq_right h]
   have keyZ : ∀ v ∈ R, (layer D V 3 v).card = 8 → key v = (true, layer D V 3 v) :=
-    fun v _ h => by simp only [hkey, key54, if_pos h]
+    fun v _ h => by simp only [hkey, key54, ite_eq_left h]
   -- the payment data
   refine payment (R := R) (P := P) key (fun v => 110 - 4 * (ball D V v 3).card)
     (fun x => 4 * (ball D V x 3).card - 110)
@@ -364,7 +364,7 @@ theorem no54_of_laws (free : QFree D V 6) (reg : ∀ v ∈ V, (outN D V v).card 
     obtain ⟨t, Z⟩ := K
     cases t with
     | true =>
-      simp only [if_true]
+      simp only [ite_true]
       set C0 := cls (true, Z) with hC0
       change ∑ v ∈ C0, _ < 2 * ∑ w ∈ C0, (C0.filter (fun x => x ∈ gap D V 3 3 w)).card + _
       obtain ⟨u, uR, ku⟩ := mem_image.mp hK
@@ -432,7 +432,7 @@ theorem no54_of_laws (free : QFree D V 6) (reg : ∀ v ∈ V, (outN D V v).card 
         rw [hAe, CcC, card_empty]
         omega
     | false =>
-      simp only [Bool.false_eq_true, if_false]
+      simp only [Bool.false_eq_true, ite_false]
       set C0 := cls (false, Z) with hC0
       change ∑ v ∈ C0, _ < 2 * ∑ w ∈ C0, (C0.filter (fun x => x ∈ gap D V 3 3 w)).card + _
       have Yfacts : ∀ v ∈ C0, v ∈ V ∧ (ball D V v 3).card = 27 ∧ (layer D V 2 v).card = 8 ∧
@@ -467,12 +467,12 @@ theorem no54_of_laws (free : QFree D V 6) (reg : ∀ v ∈ V, (outN D V v).card 
     obtain ⟨t, Z⟩ := K
     cases t with
     | true =>
-      simp only [if_true]
+      simp only [ite_true]
       intro x hx
       obtain ⟨xV, b28, -⟩ := mem_filter.mp hx
       exact mem_filter.mpr ⟨xV, b28⟩
     | false =>
-      simp only [Bool.false_eq_true, if_false]
+      simp only [Bool.false_eq_true, ite_false]
       intro x hx
       obtain ⟨rR, rk⟩ := pick_spec hK
       obtain ⟨-, c8, lz⟩ := memY (mem_filter.mpr ⟨rR, rk⟩ : rep (false, Z) ∈ cls (false, Z))
@@ -492,10 +492,10 @@ theorem no54_of_laws (free : QFree D V 6) (reg : ∀ v ∈ V, (outN D V v).card 
     set FZ := F.filter (fun K => K.1 = true) with hFZ
     set FY := F.filter (fun K => ¬ K.1 = true) with hFY
     have eZ : ∑ K ∈ FZ, (if K.1 then 2 else 1) = 2 * FZ.card := by
-      rw [sum_congr rfl (fun K hK => by rw [if_pos (mem_filter.mp hK).2]), sum_const,
+      rw [sum_congr rfl (fun K hK => by rw [ite_eq_left (mem_filter.mp hK).2]), sum_const,
         smul_eq_mul, mul_comm]
     have eY : ∑ K ∈ FY, (if K.1 then 2 else 1) = FY.card := by
-      rw [sum_congr rfl (fun K hK => by rw [if_neg (mem_filter.mp hK).2]), sum_const,
+      rw [sum_congr rfl (fun K hK => by rw [ite_eq_right (mem_filter.mp hK).2]), sum_const,
         smul_eq_mul, mul_one]
     -- at most one third-layer class
     have zc : FZ.card ≤ 1 := by
@@ -504,8 +504,8 @@ theorem no54_of_laws (free : QFree D V 6) (reg : ∀ v ∈ V, (outN D V v).card 
       obtain ⟨hK'F, t1'⟩ := mem_filter.mp hK'
       obtain ⟨hKi, xK⟩ := mem_filter.mp hKF
       obtain ⟨hK'i, xK'⟩ := mem_filter.mp hK'F
-      rw [if_pos t1] at xK
-      rw [if_pos t1'] at xK'
+      rw [ite_eq_left t1] at xK
+      rw [ite_eq_left t1'] at xK'
       obtain ⟨u, uR, rfl⟩ := mem_image.mp hKi
       obtain ⟨u', uR', rfl⟩ := mem_image.mp hK'i
       have hu : (layer D V 3 u).card = 8 := by
@@ -527,7 +527,7 @@ theorem no54_of_laws (free : QFree D V 6) (reg : ∀ v ∈ V, (outN D V v).card 
         intro K hK
         obtain ⟨hKF, t0⟩ := mem_filter.mp hK
         obtain ⟨hKi, xK⟩ := mem_filter.mp hKF
-        rw [if_neg t0] at xK
+        rw [ite_eq_right t0] at xK
         obtain ⟨rR, rk⟩ := pick_spec hKi
         have c8 : (layer D V 3 (rep K)).card ≠ 8 := by
           intro c; rw [keyZ _ rR c] at rk; rw [← rk] at t0; exact t0 rfl

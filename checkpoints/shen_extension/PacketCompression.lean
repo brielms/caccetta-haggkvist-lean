@@ -21,7 +21,7 @@ private theorem nn_vec {I J : Type*} [Fintype I] (A : Matrix I J ℝ)
 dual feasibility test lives on the intermediate index type K. -/
 theorem paid_iff {R S H : Matrix V V ℝ} (inv : CommonInverse R H)
     (U : Matrix V K ℝ) (T : Matrix K V ℝ) (u0 : ∀ i j, 0 ≤ U i j) (t0 : ∀ i j, 0 ≤ T i j)
-    (edit : excess S = excess R - U*T) :
+    (edit : excess S = excess R - U * T) :
     (∃ p : V → ℝ, Live p ∧ ∀ i, (p ᵥ* excess S) i ≤ 0) ↔
     ∃ t : K → ℝ, Live t ∧ ∀ j, t j ≤ (t ᵥ* (T*H*U)) j := by
   have recover (p : V → ℝ) : (p ᵥ* excess R) ᵥ* H = p := by
@@ -129,7 +129,7 @@ theorem on_heads {R S H : Matrix V V ℝ} (inv : CommonInverse R H)
 /-- The graph-level equivalence uses the project's actual SmallRow predicate. -/
 theorem graph_iff {q : ℕ} {D E : CH.Digraph} {V : Finset ℕ} (live : V.Nonempty)
     {H : Matrix V V ℝ} (inv : CommonInverse (realMatrix q D V) H)
-    (sub : ∀ i∈V, ∀ j∈V, E i j=true → D i j=true) (F : Finset V)
+    (sub : ∀ i ∈ V, ∀ j ∈ V, E i j = true → D i j = true) (F : Finset V)
     (outside : ∀ j : V, j ∉ F → ∀ i : V, E i j = D i j) :
     SmallRow q E V ↔ ∃ t : F → ℝ, Live t ∧ ∀ j : F, t j ≤ ∑ k : F, t k *
       ∑ i : V, H k i * (realMatrix q D V i j - realMatrix q E V i j) := by

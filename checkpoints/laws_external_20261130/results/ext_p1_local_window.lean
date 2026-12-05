@@ -42,8 +42,8 @@ theorem RunSuppliers.mono {D V L q r K k u} (h : RunSuppliers D V L q r K u) (hk
 theorem apply_three_price {D V L q r k u B P} (H : GP D V L q r k u)
     (b1 : 1 ≤ B) (bp : B < P) (pk : P < k)
     (clear : ∀ i, B ≤ i → i ≤ P → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∀ j, j < B → x ∉ L j)
-    (localBill : r+(∑ i ∈ Icc B P, ((L i).card-r))+max 1 (P-B-1) ≤ q ∨
-      5 ≤ r ∧ P=B+3 ∧ r+(∑ i ∈ Icc B P, ((L i).card-r))+1 ≤ q) :
+    (localBill : r + (∑ i ∈ Icc B P, ((L i).card - r)) + max 1 (P - B - 1) ≤ q ∨
+      5 ≤ r ∧ P = B + 3 ∧ r + (∑ i ∈ Icc B P, ((L i).card - r)) + 1 ≤ q) :
     ∃ s ∈ Yc D V L (P-1), outN D V s ⊆ L P \ Tl D V L P := by
   have eq : ((∑ i ∈ Icc B P, ((L i).card-r) : ℕ):ℤ) = ∑ i ∈ Icc B P, (((L i).card:ℤ)-r) := by
     rw [Nat.cast_sum]
@@ -72,15 +72,15 @@ theorem price_iff {r X a h : ℕ} (paid : a ≤ X) :
 
 private theorem wide_step {D : CH.Digraph} {V : Finset ℕ} {u q r K P X C : ℕ}
     (hu : u ∈ V) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card=r)
-    (p1 : 1 ≤ P) (pk : P ≤ K-1) (wide : r < (bfs D V u P).card)
+    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card = r)
+    (p1 : 1 ≤ P) (pk : P ≤ K - 1) (wide : r < (bfs D V u P).card)
     (past : ∀ m, 1 ≤ m → m < P →
-      r+(Tl D V (bfs D V u) m).card ≤ (bfs D V u m).card)
-    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X:ℤ))
+      r + (Tl D V (bfs D V u) m).card ≤ (bfs D V u m).card)
+    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X : ℤ))
     (escape : ∀ B, 1 ≤ B → B < P → ∀ j, 1 ≤ j → j < B → ∀ x ∈ Tl D V (bfs D V u) j,
-      ∃ a, 1 ≤ a ∧ a+2 ≤ B ∧ ∃ y ∈ Yc D V (bfs D V u) a, ∃ n ≤ X, Walk D V x y n)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r) (clock : P-1+C+2*X ≤ q)
-    (slack : r+X+1 ≤ q) (runs : RunSuppliers D V (bfs D V u) q r K u) : r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card := by
+      ∃ a, 1 ≤ a ∧ a + 2 ≤ B ∧ ∃ y ∈ Yc D V (bfs D V u) a, ∃ n ≤ X, Walk D V x y n)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r) (clock : P - 1 + C+2*X ≤ q)
+    (slack : r + X + 1 ≤ q) (runs : RunSuppliers D V (bfs D V u) q r K u) : r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card := by
   classical
   let L := bfs D V u
   let e := fun i => (L i).card-r
@@ -134,7 +134,7 @@ private theorem wide_step {D : CH.Digraph} {V : Finset ℕ} {u q r K P X C : ℕ
       omega) mass (escape B b1 (by omega)) tri fit clock
   · intro j j1 near
     have jall : j ∈ all := mem_Icc.mpr ⟨j1,by omega⟩
-    have jnot : j∉run := fun h => by have := (mem_Icc.mp h).1; omega
+    have jnot : j ∉ run := fun h => by have := (mem_Icc.mp h).1; omega
     have together := price (insert_subset jall runIn)
     rw [sum_insert jnot] at together
     have s1 : 1 ≤ X := by have := price runIn; omega
@@ -151,10 +151,10 @@ private theorem wide_step {D : CH.Digraph} {V : Finset ℕ} {u q r K P X C : ℕ
 
 theorem tail_floor_of_suppliers {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card=r)
-    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X:ℤ))
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r)
-    (slack : r+X+1 ≤ q) (runs : RunSuppliers D V (bfs D V u) q r K u) (clock : K-2+C+2*X ≤ q) :
+    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card = r)
+    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X : ℤ))
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r)
+    (slack : r + X + 1 ≤ q) (runs : RunSuppliers D V (bfs D V u) q r K u) (clock : K - 2 + C+2*X ≤ q) :
     ∀ P, 1 ≤ P → P < K → r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card := by
   classical
   let L := bfs D V u
@@ -199,10 +199,10 @@ theorem tail_floor_of_suppliers {D : CH.Digraph} {V : Finset ℕ} {u q r K X C :
 
 private theorem next_floor {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card=r)
-    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X:ℤ))
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r)
-    (slack : r+X+1 ≤ q) (runs : RunSuppliers D V (bfs D V u) q r K u) (clock : K-2+C+2*X ≤ q) :
+    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card = r)
+    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X : ℤ))
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r)
+    (slack : r + X + 1 ≤ q) (runs : RunSuppliers D V (bfs D V u) q r K u) (clock : K - 2 + C+2*X ≤ q) :
     r ≤ (bfs D V u K).card := by
   let L := bfs D V u
   let Y := Yc D V L (K-1)
@@ -225,10 +225,10 @@ private theorem next_floor {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
 
 theorem no_dip_of_suppliers {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (r3 : 3 ≤ r) (root : (bfs D V u 1).card=r) (time : K+1 ≤ q)
-    (mass : (∑ i ∈ Icc 1 (K-1), ((bfs D V u i).card-r)) ≤ X)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r)
-    (slack : r+X+1 ≤ q) (runs : RunSuppliers D V (bfs D V u) q r K u) (clock : K-2+C+2*X ≤ q) :
+    (r3 : 3 ≤ r) (root : (bfs D V u 1).card = r) (time : K + 1 ≤ q)
+    (mass : (∑ i ∈ Icc 1 (K - 1), ((bfs D V u i).card - r)) ≤ X)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r)
+    (slack : r + X + 1 ≤ q) (runs : RunSuppliers D V (bfs D V u) q r K u) (clock : K - 2 + C+2*X ≤ q) :
     ∀ i, 1 ≤ i → i ≤ K → r ≤ (bfs D V u i).card := by
   classical
   let L := bfs D V u
@@ -257,37 +257,37 @@ theorem no_dip_of_suppliers {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ
 
 theorem tail_floor_of_three_prices {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card=r)
-    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X:ℤ))
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r)
-    (slack : r+X+1 ≤ q) (runs : RunsPay3 (bfs D V u) q r K) (clock : K-2+C+2*X ≤ q) :
+    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card = r)
+    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X : ℤ))
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r)
+    (slack : r + X + 1 ≤ q) (runs : RunsPay3 (bfs D V u) q r K) (clock : K - 2 + C+2*X ≤ q) :
     ∀ P, 1 ≤ P → P < K → r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card :=
   tail_floor_of_suppliers hu degree H root mass tri fit slack runs.supplies clock
 
 theorem no_dip_of_three_prices {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (r3 : 3 ≤ r) (root : (bfs D V u 1).card=r) (time : K+1 ≤ q)
-    (mass : (∑ i ∈ Icc 1 (K-1), ((bfs D V u i).card-r)) ≤ X)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r)
-    (slack : r+X+1 ≤ q) (runs : RunsPay3 (bfs D V u) q r K) (clock : K-2+C+2*X ≤ q) :
+    (r3 : 3 ≤ r) (root : (bfs D V u 1).card = r) (time : K + 1 ≤ q)
+    (mass : (∑ i ∈ Icc 1 (K - 1), ((bfs D V u i).card - r)) ≤ X)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r)
+    (slack : r + X + 1 ≤ q) (runs : RunsPay3 (bfs D V u) q r K) (clock : K - 2 + C+2*X ≤ q) :
     ∀ i, 1 ≤ i → i ≤ K → r ≤ (bfs D V u i).card :=
   no_dip_of_suppliers free hu degree r3 root time mass tri fit slack runs.supplies clock
 
 theorem tail_floor_of_runs {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card=r)
-    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X:ℤ))
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r)
-    (slack : r+X+1 ≤ q) (runs : RunsPay (bfs D V u) q r K) (clock : K-2+C+2*X ≤ q) :
+    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card = r)
+    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X : ℤ))
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r)
+    (slack : r + X + 1 ≤ q) (runs : RunsPay (bfs D V u) q r K) (clock : K - 2 + C+2*X ≤ q) :
     ∀ P, 1 ≤ P → P < K → r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card :=
   tail_floor_of_three_prices hu degree H root mass tri fit slack runs.toThree clock
 
 theorem no_dip_of_runs {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (r3 : 3 ≤ r) (root : (bfs D V u 1).card=r) (time : K+1 ≤ q)
-    (mass : (∑ i ∈ Icc 1 (K-1), ((bfs D V u i).card-r)) ≤ X)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r)
-    (slack : r+X+1 ≤ q) (runs : RunsPay (bfs D V u) q r K) (clock : K-2+C+2*X ≤ q) :
+    (r3 : 3 ≤ r) (root : (bfs D V u 1).card = r) (time : K + 1 ≤ q)
+    (mass : (∑ i ∈ Icc 1 (K - 1), ((bfs D V u i).card - r)) ≤ X)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r)
+    (slack : r + X + 1 ≤ q) (runs : RunsPay (bfs D V u) q r K) (clock : K - 2 + C+2*X ≤ q) :
     ∀ i, 1 ≤ i → i ≤ K → r ≤ (bfs D V u i).card :=
   no_dip_of_three_prices free hu degree r3 root time mass tri fit slack runs.toThree clock
 
@@ -295,12 +295,12 @@ theorem no_dip_of_runs {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
 no three consecutive layers preceding K are strictly wide. -/
 theorem no_dip_no_three {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (r3 : 3 ≤ r) (root : (bfs D V u 1).card=r) (time : K+1 ≤ q)
-    (mass : (∑ i ∈ Icc 1 (K-1), ((bfs D V u i).card-r)) ≤ X)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r) (slack : r+X+1 ≤ q)
-    (separated : ∀ j, 1 ≤ j → j+2 < K → r < (bfs D V u j).card →
-      r < (bfs D V u (j+1)).card → (bfs D V u (j+2)).card ≤ r)
-    (clock : K-2+C+2*X ≤ q) : ∀ i, 1 ≤ i → i ≤ K → r ≤ (bfs D V u i).card := by
+    (r3 : 3 ≤ r) (root : (bfs D V u 1).card = r) (time : K + 1 ≤ q)
+    (mass : (∑ i ∈ Icc 1 (K - 1), ((bfs D V u i).card - r)) ≤ X)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r) (slack : r + X + 1 ≤ q)
+    (separated : ∀ j, 1 ≤ j → j + 2 < K → r < (bfs D V u j).card →
+      r < (bfs D V u (j + 1)).card → (bfs D V u (j + 2)).card ≤ r)
+    (clock : K - 2 + C+2*X ≤ q) : ∀ i, 1 ≤ i → i ≤ K → r ≤ (bfs D V u i).card := by
   apply no_dip_of_runs free hu degree r3 root time mass tri fit slack _ clock
   intro B P b1 bp pk flat run
   have short : P ≤ B+2 := by
@@ -318,10 +318,10 @@ theorem no_dip_no_three {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
 /-- With at most three positive units, every run pays the improved local price. -/
 theorem no_dip_three_units {D : CH.Digraph} {V : Finset ℕ} {u q r K C : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (r5 : 5 ≤ r) (root : (bfs D V u 1).card=r) (time : K+1 ≤ q)
-    (mass : (∑ i ∈ Icc 1 (K-1), ((bfs D V u i).card-r)) ≤ 3)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+3 ≤ r) (slack : r+4 ≤ q)
-    (clock : K-2+C+6 ≤ q) : ∀ i, 1 ≤ i → i ≤ K → r ≤ (bfs D V u i).card := by
+    (r5 : 5 ≤ r) (root : (bfs D V u 1).card = r) (time : K + 1 ≤ q)
+    (mass : (∑ i ∈ Icc 1 (K - 1), ((bfs D V u i).card - r)) ≤ 3)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + 3 ≤ r) (slack : r + 4 ≤ q)
+    (clock : K - 2 + C+6 ≤ q) : ∀ i, 1 ≤ i → i ≤ K → r ≤ (bfs D V u i).card := by
   apply no_dip_of_three_prices (X := 3) free hu degree (by omega) root time mass tri fit slack _ clock
   intro B P b1 bp pk flat positive
   let e := fun i => (bfs D V u i).card-r

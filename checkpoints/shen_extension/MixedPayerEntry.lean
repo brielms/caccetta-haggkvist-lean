@@ -13,8 +13,8 @@ def MixedInput (p : Input) (δ cap : ℕ) : Prop :=
 
 theorem mixed_from_input {p : Input} {target g mid top cap} (bad : Bad p)
     (room : PrimaryRoom (cutoff p) p.s p.n target g mid top cap)
-    (reserve : cap+5<3*(p.s-1)) : MixedInput p (p.n-((p.s-1)+top)) cap := by
-  obtain ⟨F,sub,reg⟩ := exists_outEq (fun v (vm : v∈range p.n)=>Compose.FloorSix.out_card bad.degree (mem_range.mp vm))
+    (reserve : cap + 5 < 3*(p.s - 1)) : MixedInput p (p.n-((p.s-1)+top)) cap := by
+  obtain ⟨F,sub,reg⟩ := exists_outEq (fun v (vm : v ∈ range p.n)=>Compose.FloorSix.out_card bad.degree (mem_range.mp vm))
   have free := qfree_sub sub (qfree_of_noShort bad.loopless bad.missing)
   have onF : PrimaryRoom (cutoff p) p.s (range p.n).card target g mid top cap := by simpa using room
   obtain ⟨hq,a,b,c,d,e,f,h⟩ := room.route.cycle

@@ -16,12 +16,12 @@ instance (q r m p A b : ℕ) : Decidable (Step q r m p A b) := by
 
 theorem graph_step {D : CH.Digraph} {V : Finset ℕ} {u q r m p A b : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ z ∈ V, r ≤ (outN D V z).card)
-    (r3 : 3 ≤ r) (rq : r ≤ q) (m1 : 1 ≤ m) (half : 2*m ≤ q) (time : m+2 ≤ q)
+    (r3 : 3 ≤ r) (rq : r ≤ q) (m1 : 1 ≤ m) (half : 2 * m ≤ q) (time : m + 2 ≤ q)
     (ind : ∀ d, 1 ≤ d → d < r → CHdegAt q d)
-    (low : ∀ v ∈ V, ∀ i, i < m+2 → r*i ≤ (puncture D V v i).card)
-    (prev : (puncture D V u m).card = r*m+p)
-    (curr : (puncture D V u (m+1)).card = r*(m+1)+A)
-    (nextCard : (puncture D V u (m+2)).card = r*(m+2)+b) :
+    (low : ∀ v ∈ V, ∀ i, i < m + 2 → r * i ≤ (puncture D V v i).card)
+    (prev : (puncture D V u m).card = r * m + p)
+    (curr : (puncture D V u (m + 1)).card = r * (m + 1) + A)
+    (nextCard : (puncture D V u (m + 2)).card = r * (m + 2) + b) :
     Step q r m p A b := by
   have allowed := may_step free hu deg r3 rq m1 half time ind low prev curr nextCard
   have e1 := @ExtFloorDepth.next_card D V u m
@@ -68,10 +68,10 @@ instance decidableReach (q r T j A b fuel : ℕ) : Decidable (Reach q r T j A b 
 
 /-- A real peak supplies a feasible finite history for every fuel greater
 than or equal to the sum of earlier excesses. -/
-theorem reachable {q r T : ℕ} {X : ℕ → ℕ} (one : X 1=0) (j : ℕ) (j1 : 1 ≤ j)
-    (loc : ∀ m, 1 ≤ m → m < j → Step q r m (X m) (X (m+1)) (X (m+2)))
-    (peak : ∃ i, 1 ≤ i ∧ i ≤ j+1 ∧ T < X i) (fuel : ℕ)
-    (paid : ∑ i ∈ range j,X i ≤ fuel) : Reach q r T j (X j) (X (j+1)) fuel := by
+theorem reachable {q r T : ℕ} {X : ℕ → ℕ} (one : X 1 = 0) (j : ℕ) (j1 : 1 ≤ j)
+    (loc : ∀ m, 1 ≤ m → m < j → Step q r m (X m) (X (m + 1)) (X (m + 2)))
+    (peak : ∃ i, 1 ≤ i ∧ i ≤ j + 1 ∧ T < X i) (fuel : ℕ)
+    (paid : ∑ i ∈ range j, X i ≤ fuel) : Reach q r T j (X j) (X (j+1)) fuel := by
   induction j generalizing fuel with
   | zero => omega
   | succ m ih =>

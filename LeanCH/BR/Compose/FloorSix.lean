@@ -46,7 +46,7 @@ theorem no3 (loopless : CH.Loopless G n) (noShort : ¬ CH.HasDirectedCycleAtMost
 /-- In-neighbours of `v`. -/
 def par (G : CH.Digraph) (n v : Nat) : Finset Nat := (Finset.range n).filter (fun u => G u v = true)
 
-theorem out_card (deg : CH.MinOutdegreeAtLeast G n R) {x : Nat} (hx : x < n) :
+theorem out_card {R : Nat} (deg : CH.MinOutdegreeAtLeast G n R) {x : Nat} (hx : x < n) :
     R ≤ ((Finset.range n).filter (fun w => G x w = true)).card := by
   classical
   obtain ⟨nbrs, hlen, hnd, hmem⟩ := deg x hx

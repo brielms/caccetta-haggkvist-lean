@@ -73,7 +73,7 @@ theorem copy_quota_iff {D : CH.Digraph} {U S : Finset ℕ} {f : ℕ → ℕ} {t 
 
 /-- At a terminal order every allocation of the freed slots misses a physical row. -/
 theorem uncovered_row {D : CH.Digraph} {U S : Finset ℕ} {f : ℕ → ℕ} {t q : ℕ}
-    (none : NoHost q t) (small : U.card ≤ q*t) (live : U.Nonempty)
+    (none : NoHost q t) (small : U.card ≤ q * t) (live : U.Nonempty)
     (free : QFree D (U \ S) q) (sub : S ⊆ U) (dest : ∀ j ∈ S, f j ∈ U \ S) :
     ∃ y ∈ U \ S, (outN D (U \ S) y).card +
       (S.filter (fun j => D y (f j) = true)).card < t := by
@@ -82,7 +82,7 @@ theorem uncovered_row {D : CH.Digraph} {U S : Finset ℕ} {f : ℕ → ℕ} {t q
 
 /-- Put the freed slot at any specific k. Failure identifies a tight parent of x missing k. -/
 theorem misses_copy {D : CH.Digraph} {U : Finset ℕ} {q t x k : ℕ}
-    (none : NoHost q t) (small : U.card ≤ q*t) (free : QFree D U q)
+    (none : NoHost q t) (small : U.card ≤ q * t) (free : QFree D U q)
     (xu : x ∈ U) (ku : k ∈ U) (kx : k ≠ x)
     (other : ∀ a ∈ U, a ≠ x → t ≤ (outN D U a).card) :
     ∃ y ∈ U, y ≠ x ∧ D y x = true ∧ (outN D U y).card = t ∧ D y k ≠ true := by
@@ -111,7 +111,7 @@ theorem misses_copy {D : CH.Digraph} {U : Finset ℕ} {q t x k : ℕ}
 /-- The earlier unpaid parent can be retained verbatim. Each of its other heads
     separates that parent from another tight parent of the same x. -/
 theorem separate_parent {D : CH.Digraph} {U : Finset ℕ} {q t x y : ℕ}
-    (none : NoHost q t) (small : U.card ≤ q*t) (free : QFree D U q)
+    (none : NoHost q t) (small : U.card ≤ q * t) (free : QFree D U q)
     (xu : x ∈ U) (yx : D y x = true) (exactRow : (outN D U y).card = t)
     (other : ∀ a ∈ U, a ≠ x → t ≤ (outN D U a).card) :
     ((outN D U y).erase x).card + 1 = t ∧
@@ -162,28 +162,28 @@ structure AllocationFailure (D : CH.Digraph) (U : Finset ℕ) (t : ℕ) : Prop w
   at_slots : ∀ S ⊆ U, ∀ f : ℕ → ℕ, (∀ j ∈ S, f j ∈ U \ S) →
     ∃ y ∈ U \ S, (outN D (U \ S) y).card + (S.filter (fun j => D y (f j) = true)).card < t
 
-@[aesop safe forward (immediate := [none,small,free,live]) (rule_sets := [CHGraphFamilies])]
-theorem allocations {D U q t} (none : NoHost q t) (small : U.card ≤ q*t)
+@[aesop safe forward (immediate := [none, small, free, live]) (rule_sets := [CHGraphFamilies])]
+theorem allocations {D U q t} (none : NoHost q t) (small : U.card ≤ q * t)
     (free : QFree D U q) (live : U.Nonempty) : AllocationFailure D U t :=
   ⟨fun _ sub _ dest => uncovered_row none small live (free.mono_set sdiff_subset) sub dest⟩
 
-@[aesop safe forward (immediate := [none,cell]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [none, cell]) (rule_sets := [CHGraphFamilies])]
 theorem marked_allocations {q r} {X : ShenMinimumOrder.Source q r} {m : Cell}
-    (none : NoHost q (r-1)) (cell : Marked X m) :
+    (none : NoHost q (r - 1)) (cell : Marked X m) :
     AllocationFailure X.D (X.V \ m.bank) (r-1) := by
   have size := cell.size
   have card := card_sdiff_add_card_eq_card cell.sub
   exact allocations none (by omega) (X.free.mono_set sdiff_subset) ⟨_,cell.xu⟩
 
-@[aesop safe forward (immediate := [none,small,free,xu,other]) (rule_sets := [CHGraphFamilies])]
-theorem separation {D U q t x} (none : NoHost q t) (small : U.card ≤ q*t)
+@[aesop safe forward (immediate := [none, small, free, xu, other]) (rule_sets := [CHGraphFamilies])]
+theorem separation {D U q t x} (none : NoHost q t) (small : U.card ≤ q * t)
     (free : QFree D U q) (xu : x ∈ U)
     (other : ∀ a ∈ U, a ≠ x → t ≤ (outN D U a).card) : CopySeparation D U t x :=
   ⟨fun _ ku kx => misses_copy none small free xu ku kx other⟩
 
-@[aesop safe forward (immediate := [none,cell,lone]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [none, cell, lone]) (rule_sets := [CHGraphFamilies])]
 theorem on_lone {q r} {X : ShenMinimumOrder.Source q r} {m : Cell}
-    (none : NoHost q (r-1)) (cell : Marked X m) (lone : LoneBlocked X m) :
+    (none : NoHost q (r - 1)) (cell : Marked X m) (lone : LoneBlocked X m) :
     CopySeparation X.D (X.V \ m.bank) (r-1) m.x := by
   have size := cell.size
   have card := card_sdiff_add_card_eq_card cell.sub

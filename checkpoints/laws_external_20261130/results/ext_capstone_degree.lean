@@ -8,11 +8,11 @@ open BRq2 BRq3 ExtRowInduction
 
 /-- The closed strip as an arbitrary finite-set order input. Each finite-set
 endpoint already handles smaller hosts directly. -/
-theorem capstone_degree {q d : ℕ} (d2 : 2≤d) (dq : d≤q) (wide : 2*d-5≤q) : CHdegAt q d := by
+theorem capstone_degree {q d : ℕ} (d2 : 2 ≤ d) (dq : d ≤ q) (wide : 2 * d - 5 ≤ q) : CHdegAt q d := by
   intro D V ne deg free
-  by_cases shen : 2*d-2≤q
+  by_cases shen : 2*d-2 ≤ q
   · exact BRsGen.order_in_window d d2 q shen free deg ne
-  by_cases small : d≤5
+  by_cases small : d ≤ 5
   · rcases (by omega : d=2 ∨ d=3 ∨ d=4 ∨ d=5) with rfl | rfl | rfl | rfl
     · omega
     · exact BR45.dt_size (by omega) (BRq3.ball_all q (by omega)) free deg ne

@@ -8,17 +8,17 @@ def CyclicExteriorInput (p : Input) (δ cap : ℕ) : Prop :=
   ∃F,(∀u v,F u v=true → p.D u v=true) ∧ OutEq p.s F (range p.n) ∧
     ∃t : Selection F (range p.n) (cutoff p) p.s 3 (3*p.s), ShellBooking t ∧ ∃C,
       RemainingPayer t C δ cap ∅ ∧ C.card=cutoff p+1 ∧ p.s=cutoff p+2 ∧
-      CompleteAccount t C ∅ ∧ ∀x∈exterior F (range p.n) C,Rooted F (range p.n) x (exterior F (range p.n) C)
+      CompleteAccount t C ∅ ∧ ∀x ∈ exterior F (range p.n) C,Rooted F (range p.n) x (exterior F (range p.n) C)
 
 theorem rooted_direct_exterior {D V q r C target δ cap} (free : QFree D V q) (reg : OutEq r D V)
-    (t : Selection D V q r 3 (3*r)) (policy : ShellBooking t) (ready : RoutingRoom q r V.card target)
+    (t : Selection D V q r 3 (3 * r)) (policy : ShellBooking t) (ready : RoutingRoom q r V.card target)
     (mark : RemainingPayer t C δ cap ∅) (account : CompleteAccount t C ∅)
-    (length : C.card=q+1) (degree : r=q+2) (prices : CompletePriceRoom q r) :
-    ∀x∈exterior D V C,Rooted D V x (exterior D V C) := by
+    (length : C.card = q + 1) (degree : r = q + 2) (prices : CompletePriceRoom q r) :
+    ∀x ∈ exterior D V C,Rooted D V x (exterior D V C) := by
   obtain ⟨enough,_,capacity,reserve,_⟩ := prices
   have hq := ready.cycle.1
   have width := account.width
-  have sub : exterior D V C⊆V := by
+  have sub : exterior D V C ⊆ V := by
     intro z zm
     obtain ⟨a,_,az⟩ := mem_biUnion.mp (mem_sdiff.mp zm).1
     exact outN_subset az

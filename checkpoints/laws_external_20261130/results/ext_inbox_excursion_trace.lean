@@ -17,12 +17,12 @@ def May (q r m p A b : ℕ) : Prop := A ≤ b ∨
 and every allowed pair inequality, independently of the final endpoint. -/
 theorem may_step {D : CH.Digraph} {V : Finset ℕ} {u q r m p A b : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ z ∈ V, r ≤ (outN D V z).card)
-    (r3 : 3 ≤ r) (rq : r ≤ q) (m1 : 1 ≤ m) (half : 2*m ≤ q) (time : m+2 ≤ q)
+    (r3 : 3 ≤ r) (rq : r ≤ q) (m1 : 1 ≤ m) (half : 2 * m ≤ q) (time : m + 2 ≤ q)
     (ind : ∀ d, 1 ≤ d → d < r → CHdegAt q d)
-    (low : ∀ v ∈ V, ∀ i, i < m+2 → r*i ≤ (puncture D V v i).card)
-    (prev : (puncture D V u m).card = r*m+p)
-    (curr : (puncture D V u (m+1)).card = r*(m+1)+A)
-    (endSize : (puncture D V u (m+2)).card = r*(m+2)+b) :
+    (low : ∀ v ∈ V, ∀ i, i < m + 2 → r * i ≤ (puncture D V v i).card)
+    (prev : (puncture D V u m).card = r * m + p)
+    (curr : (puncture D V u (m + 1)).card = r * (m + 1) + A)
+    (endSize : (puncture D V u (m + 2)).card = r * (m + 2) + b) :
     May q r m p A b := by
   classical
   by_cases rise : A ≤ b
@@ -66,9 +66,9 @@ structure PriceTable (q r T cap : ℕ) (F : ℕ → ℕ → ℕ → ℕ) : Prop 
 
 theorem table_sound {q r T cap : ℕ} {F : ℕ → ℕ → ℕ → ℕ} (table : PriceTable q r T cap F)
     {X : ℕ → ℕ} (one : X 1 = 0) (j : ℕ) (j1 : 1 ≤ j)
-    (small : ∀ i, i ≤ j+1 → X i ≤ cap)
-    (local_ok : ∀ m, 1 ≤ m → m < j → May q r m (X m) (X (m+1)) (X (m+2)))
-    (peak : ∃ i, 1 ≤ i ∧ i ≤ j+1 ∧ T < X i) :
+    (small : ∀ i, i ≤ j + 1 → X i ≤ cap)
+    (local_ok : ∀ m, 1 ≤ m → m < j → May q r m (X m) (X (m + 1)) (X (m + 2)))
+    (peak : ∃ i, 1 ≤ i ∧ i ≤ j + 1 ∧ T < X i) :
     F j (X j) (X (j+1)) ≤ ∑ i ∈ range j, X i := by
   induction j with
   | zero => omega

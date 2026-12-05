@@ -33,7 +33,7 @@ theorem adjacentDipPat_sound (q r : ℕ) : SoundX q r (adjacentDipPat q r) := by
     rw [bfs_pos (by omega),row]
     simp [width,slot,List.getD_eq_getElem?_getD,List.getElem?_eq_getElem inside]
   have upper {i : ℕ} (i1 : 1 ≤ i) (il : i ≤ ws.length+1) :
-      (bfs D V u i).card≤width ws last i := by
+      (bfs D V u i).card ≤ width ws last i := by
     by_cases full : i ≤ ws.length
     · exact (exactWidth i1 full).le
     have eq : i=ws.length+1 := by omega

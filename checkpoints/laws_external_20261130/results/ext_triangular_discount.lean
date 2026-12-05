@@ -39,15 +39,15 @@ theorem tail_to_first {D : CH.Digraph} {V : Finset ℕ} {u q x : ℕ}
 entire first shell, even when the second shell and the top both exceed q. -/
 theorem triangular_floor {D : CH.Digraph} {V : Finset ℕ} {u q r a k b p d h e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r5 : 5 ≤ r) (rq : r ≤ q) (one : (bfs D V u 1).card=r)
-    (two : (bfs D V u 2).card=r+a) (small : r+a ≤ q+1) (three : (bfs D V u 3).card ≤ r)
-    (bill2 : r+(a+2)*2 ≤ q*2) (price : r ≤ ExtTriangularTargets.gain a (r-1) b)
-    (k3 : 3 ≤ k) (kq : k+2 ≤ q) (firstTime : a+1+b+(k+1-3)+1 ≤ q)
-    (coreTime : p+1+(k+1-3)+1 ≤ q) (pd : p+d ≤ r) (d1 : 1 ≤ d) (h1 : 1 ≤ h)
-    (allow : (bfs D V u (k+1)).card ≤ q ∨ 1 ≤ e) (top : (bfs D V u (k+1)).card ≤ 2*q)
-    (keep : h ≤ (bfs D V u (k+1)).card) (fit : (bfs D V u (k+1)).card+d ≤ r+h)
+    (r5 : 5 ≤ r) (rq : r ≤ q) (one : (bfs D V u 1).card = r)
+    (two : (bfs D V u 2).card = r + a) (small : r + a ≤ q + 1) (three : (bfs D V u 3).card ≤ r)
+    (bill2 : r + (a + 2) * 2 ≤ q * 2) (price : r ≤ ExtTriangularTargets.gain a (r - 1) b)
+    (k3 : 3 ≤ k) (kq : k + 2 ≤ q) (firstTime : a + 1 + b+(k + 1 - 3) + 1 ≤ q)
+    (coreTime : p + 1 + (k + 1 - 3) + 1 ≤ q) (pd : p + d ≤ r) (d1 : 1 ≤ d) (h1 : 1 ≤ h)
+    (allow : (bfs D V u (k + 1)).card ≤ q ∨ 1 ≤ e) (top : (bfs D V u (k + 1)).card ≤ 2 * q)
+    (keep : h ≤ (bfs D V u (k + 1)).card) (fit : (bfs D V u (k + 1)).card + d ≤ r + h)
     (ch : ExtRowInduction.CHdegAt q d)
-    (bill : (puncture D V u k).card-(r+p)+h+h*(d-(e+1))+((bfs D V u (k+1)).card-q) ≤ q*d) :
+    (bill : (puncture D V u k).card - (r + p) + h + h*(d - (e + 1)) + ((bfs D V u (k + 1)).card - q) ≤ q * d) :
     r ≤ (bfs D V u (k+2)).card+e := by
   classical
   let L := bfs D V u
@@ -97,7 +97,7 @@ theorem triangular_floor {D : CH.Digraph} {V : Finset ℕ} {u q r a k b p d h e 
       obtain ⟨z,zn,path⟩ := ih w wm
       exact ⟨z,zn,by simpa only [show j+1-3=(j-3)+1 by omega] using path.snoc (bfs_sub hu _ vm) wv'⟩
   obtain ⟨G,gw,gc,gb⟩ : ∃ G ⊆ W, G.card=p ∧
-      ∀ j, 3 ≤ j → j ≤ k+1 → ∀ v ∈ L j, ∀ x ∈ G, D v x≠true := by
+      ∀ j, 3 ≤ j → j ≤ k+1 → ∀ v ∈ L j, ∀ x ∈ G, D v x ≠ true := by
     by_cases acyclic : QFree D C W.card
     · obtain ⟨G,sub,card,blind⟩ := ExtFirstShellDiscount.protected_in_core free hu degree cw acyclic
         (by omega) (card_le_card cw) (by omega : p ≤ C.card) (fun _ yc => Yc_closed yc) three
@@ -123,7 +123,7 @@ theorem triangular_floor {D : CH.Digraph} {V : Finset ℕ} {u q r a k b p d h e 
     change r+p ≤ (A ∪ (T∪G)).card
     rw [card_union_of_disjoint dis,ac]
     omega
-  have later {j v} (lo : 3 ≤ j) (hi : j ≤ k+1) (vj : v ∈ L j) : ∀ x ∈ H, D v x≠true := by
+  have later {j v} (lo : 3 ≤ j) (hi : j ≤ k+1) (vj : v ∈ L j) : ∀ x ∈ H, D v x ≠ true := by
     intro x xh vx
     obtain ⟨z,zn,path⟩ := ancestor j lo v vj
     rcases mem_union.mp xh with xa | rest
@@ -139,7 +139,7 @@ theorem triangular_floor {D : CH.Digraph} {V : Finset ℕ} {u q r a k b p d h e 
     (fun j lo hi v vm => later (by omega) hi vm) top keep fit ch
   · omega
   · intro j j1 jk v vm keepv
-    rcases (show j=1 ∨ j=2 ∨ 3≤j by omega) with rfl | rfl | laterj
+    rcases (show j=1 ∨ j=2 ∨ 3 ≤ j by omega) with rfl | rfl | laterj
     · exact (keepv (mem_union_left _ vm)).elim
     · have vt : v ∉ T := fun vt => keepv (mem_union_right _ (mem_union_left _ vt))
       have vc : v ∈ C := mem_sdiff.mpr ⟨vm,vt⟩

@@ -34,7 +34,7 @@ theorem capped_growth {D W q d} (free : QFree D W q)
 ball. Paths certifying membership may use any vertices of W. -/
 theorem select_bank {D W q d b k} (free : QFree D W q) (live : W.Nonempty)
     (degree : ∀ a ∈ W, d ≤ (outN D W a).card) (pos : 0 < b)
-    (cap : b ≤ q+1) (room : b ≤ 1+k*d) :
+    (cap : b ≤ q + 1) (room : b ≤ 1 + k * d) :
     ∃ h ∈ W, ∃ B ⊆ W, h ∈ B ∧ B.card = b ∧ B ⊆ reverseBall D W h k := by
   classical
   obtain ⟨h,hw,big⟩ : ∃ h ∈ W, b ≤ (reverseBall D W h k).card := by
@@ -53,7 +53,7 @@ structure Site (D : CH.Digraph) (V B : Finset ℕ) (h k : ℕ) : Prop where
   before : ∀ a ∈ B, ∃ l ≤ k, Walk D V a h l
 
 theorem all_heads_survive {D V B h k q} (site : Site D V B h k)
-    (free : QFree D V q) (radius : k+1 ≤ q) :
+    (free : QFree D V q) (radius : k + 1 ≤ q) :
     outN D (V \ B) h = outN D V h := by
   ext z
   simp only [mem_outN,mem_sdiff]
@@ -97,7 +97,7 @@ theorem return_length {D K V U q h u z l i} (free : QFree D V q)
 The equivalence keeps each individual shortcut paired with its own tail. -/
 theorem repair_iff {D K V U P q h a} {S : ℕ → Finset ℕ}
     (free : QFree D V q) (uv : U ⊆ V) (sub : ∀ x y, K x y = true → D x y = true)
-    (near : ∀ u ∈ P, ∃ i ≤ a, Walk D V u h i) (radius : 2*a ≤ q+1)
+    (near : ∀ u ∈ P, ∃ i ≤ a, Walk D V u h i) (radius : 2 * a ≤ q + 1)
     (heads : ∀ u ∈ P, ∀ z ∈ S u, z ∈ U ∧ D h z = true) :
     QFree (DeleteRepair.repair K P S) U q ↔
       ∀ u ∈ P, ∀ z ∈ S u, ∀ l, l+1 ≤ q → ¬ Walk K U z u l := by
@@ -127,7 +127,7 @@ structure ReturnQuota (D : CH.Digraph) (V B : Finset ℕ) (q t h k : ℕ) : Prop
 /-- On one cut install every eligible hub head that does not return to the
 sending row. The row identity counts distinct physical heads exactly. -/
 theorem install_all {D V B q t h k} (site : Site D V B h k) (free : QFree D V q)
-    (degree : ∀ u ∈ V, t ≤ (outN D V u).card) (radius : 2*k+1 ≤ q)
+    (degree : ∀ u ∈ V, t ≤ (outN D V u).card) (radius : 2 * k + 1 ≤ q)
     (C : ℕ → Finset ℕ) (budget : ∀ a ∈ V \ B, (C a).card ≤ spare D (V \ B) t a) :
     let U := V \ B
     let K := cut D C
@@ -192,7 +192,7 @@ theorem install_all {D V B q t h k} (site : Site D V B h k) (free : QFree D V q)
 
 theorem quota {D V B h k q t} (site : Site D V B h k) (bank : Eligible V B q t)
     (free : QFree D V q) (none : NoHost q t) (degree : ∀ u ∈ V, t ≤ (outN D V u).card)
-    (radius : 2*k+1 ≤ q) : ReturnQuota D V B q t h k := by
+    (radius : 2 * k + 1 ≤ q) : ReturnQuota D V B q t h k := by
   classical
   constructor
   intro C budget
@@ -233,8 +233,8 @@ structure Supply (D : CH.Digraph) (V A : Finset ℕ) (q t b k : ℕ) : Prop wher
 theorem protected_supply {D V A q t b k d} (free : QFree D V q) (none : NoHost q t)
     (degree : ∀ u ∈ V, t ≤ (outN D V u).card) (positive : 0 < t)
     (live : (V \ A).Nonempty) (away : ∀ u ∈ V \ A, d ≤ (outN D (V \ A) u).card)
-    (pos : 0 < b) (cap : b ≤ q+1) (room : b ≤ 1+k*d)
-    (size : V.card - q*t ≤ b) (radius : 2*k+1 ≤ q) : Supply D V A q t b k := by
+    (pos : 0 < b) (cap : b ≤ q + 1) (room : b ≤ 1 + k * d)
+    (size : V.card - q * t ≤ b) (radius : 2 * k + 1 ≤ q) : Supply D V A q t b k := by
   obtain ⟨h,hw,B,bw,hb,card,inside⟩ := select_bank (free.mono_set sdiff_subset) live away pos cap room
   have bv : B ⊆ V := bw.trans sdiff_subset
   have site : Site D V B h k := ⟨bv,hb,by
@@ -264,10 +264,10 @@ theorem degree_away {D : CH.Digraph} {V A : Finset ℕ} (u : ℕ) :
 /-- Three available native heads outside the protected labels suffice for
 every cutoff q ≥ 3 and every bank size up to q. Return the smallest radius
 supported by the actual lower degree away from those labels. -/
-theorem quota_drop {D V A q r b} (free : QFree D V q) (none : NoHost q (r-1))
+theorem quota_drop {D V A q r b} (free : QFree D V q) (none : NoHost q (r - 1))
     (live : V.Nonempty) (degree : ∀ u ∈ V, r ≤ (outN D V u).card)
-    (hq : 3 ≤ q) (keep : A.card+3 ≤ r) (pos : 0 < b) (cap : b ≤ q)
-    (size : V.card-q*(r-1) ≤ b) :
+    (hq : 3 ≤ q) (keep : A.card + 3 ≤ r) (pos : 0 < b) (cap : b ≤ q)
+    (size : V.card - q * (r - 1) ≤ b) :
     ∃ k, 2*k+1 ≤ q ∧ b ≤ 1+k*(r-A.card) ∧
       (∀ j < k, 1+j*(r-A.card) < b) ∧ Supply D V A q (r-1) b k := by
   classical
@@ -311,10 +311,10 @@ structure ProtectedBanks (D : CH.Digraph) (V : Finset ℕ) (q r b : ℕ) : Prop 
   choose : ∀ A : Finset ℕ, A.card + 3 ≤ r → ∃ k, 2*k+1 ≤ q ∧
     b ≤ 1+k*(r-A.card) ∧ (∀ j < k, 1+j*(r-A.card) < b) ∧ Supply D V A q (r-1) b k
 
-@[aesop safe forward (immediate := [cell,none,hq,order,cover]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [cell, none, hq, order, cover]) (rule_sets := [CHGraphFamilies])]
 theorem on_marked_source {q r n} {X : ShenMinimumOrder.Source q r} {m : Cell}
-    (cell : Marked X m) (none : NoHost q (r-1)) (hq : 3 ≤ q)
-    (order : X.V.card ≤ n) (cover : n ≤ q*r) :
+    (cell : Marked X m) (none : NoHost q (r - 1)) (hq : 3 ≤ q)
+    (order : X.V.card ≤ n) (cover : n ≤ q * r) :
     ProtectedBanks X.D X.V q r m.bank.card := by
   constructor
   intro A room
@@ -329,7 +329,7 @@ erased label other than the hub. A native route to the very same hub is the
 only new reach premise. Recompute the quota on the new survivors. -/
 theorem exchange {D V B q t h k a v} (site : Site D V B h k)
     (bank : Eligible V B q t) (free : QFree D V q) (none : NoHost q t)
-    (degree : ∀ u ∈ V, t ≤ (outN D V u).card) (radius : 2*k+1 ≤ q)
+    (degree : ∀ u ∈ V, t ≤ (outN D V u).card) (radius : 2 * k + 1 ≤ q)
     (ab : a ∈ B) (ah : a ≠ h) (vs : v ∈ V \ B)
     (near : ∃ l ≤ k, Walk D V v h l) :
     let B' := insert v (B.erase a)
@@ -360,7 +360,7 @@ that debtor outside the hub's radius-k native reverse ball. -/
 theorem shortest_excludes_exchange {D K V B q h k u z l}
     (free : QFree D V q) (sub : ∀ a b, K a b = true → D a b = true)
     (zu : z ∈ V \ B) (hz : D h z = true) (path : Walk K (V \ B) z u l)
-    (tight : l+k+1 = q) : ¬ ∃ i ≤ k, Walk D V u h i := by
+    (tight : l + k + 1 = q) : ¬ ∃ i ≤ k, Walk D V u h i := by
   rintro ⟨i,le,back⟩
   have := return_length free sub sdiff_subset zu hz back path
   omega
@@ -368,7 +368,7 @@ theorem shortest_excludes_exchange {D K V B q h k u z l}
 /-- An early row cannot lose a head to the bank: that head would return
 to the hub soon enough to close a native walk. -/
 theorem early_row {D V B h k q j x} (site : Site D V B h k)
-    (free : QFree D V q) (early : x ∈ ball D V h j) (room : j+k+1 ≤ q) :
+    (free : QFree D V q) (early : x ∈ ball D V h j) (room : j + k + 1 ≤ q) :
     outN D (V \ B) x = outN D V x := by
   obtain ⟨_,i,ij,front⟩ := mem_ball.mp early
   ext y
@@ -380,7 +380,7 @@ theorem early_row {D V B h k q j x} (site : Site D V B h k)
 
 /-- A nonterminal in the cascade has more live next labels than its budget,
 including when it first entered at an earlier stage. -/
-theorem active_heads {D U P e x i} (onPath : x ∈ active D U P e (i+1))
+theorem active_heads {D U P e x i} (onPath : x ∈ active D U P e (i + 1))
     (outside : x ∉ P) : e x < (outN D (active D U P e i) x).card := by
   induction i with
   | zero =>
@@ -402,8 +402,8 @@ the same physical labels, so this implication can be applied at each child
 as long as its radius permits. -/
 theorem early_branches {D V B h k q r t x i j} (site : Site D V B h k)
     (free : QFree D V q) (degree : ∀ a ∈ V, r ≤ (outN D V a).card) (tr : t ≤ r)
-    (early : x ∈ ball D V h j) (room : j+k+1 ≤ q)
-    (onPath : x ∈ active D (V \ B) (shortRows D (V \ B) t) (spare D (V \ B) t) (i+1)) :
+    (early : x ∈ ball D V h j) (room : j + k + 1 ≤ q)
+    (onPath : x ∈ active D (V \ B) (shortRows D (V \ B) t) (spare D (V \ B) t) (i + 1)) :
     let live := active D (V \ B) (shortRows D (V \ B) t) (spare D (V \ B) t) i
     r+1 ≤ t+(outN D live x).card ∧ outN D live x ⊆ ball D V h (j+1) := by
   have lo := degree x (ball_subset early)
@@ -421,7 +421,7 @@ short row. For each such head the live first hops branch, and at least one
 of those very first hops continues to the named row on that cut. -/
 theorem same_row_forks {D V B h k q t r} (site : Site D V B h k) (free : QFree D V q)
     (paid : ReturnQuota D V B q t h k) (degree : ∀ a ∈ V, r ≤ (outN D V a).card)
-    (tr : t ≤ r) (room : k+2 ≤ q) :
+    (tr : t ≤ r) (room : k + 2 ≤ q) :
     let U := V \ B
     let P := shortRows D U t
     let e := spare D U t

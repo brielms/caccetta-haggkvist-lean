@@ -7,15 +7,15 @@ open Finset
 /-- Disjoint representatives with a physical witness wherever a row was
 left out. A representative is selected from the actual source labels. -/
 theorem representatives {α β : Type*} [DecidableEq α] [DecidableEq β]
-    (bank : α→Finset β) (S : Finset α) :
-    ∃I⊆S,(I : Set α).PairwiseDisjoint bank ∧
-      ∀u∈S\I,∃v∈I,∃w∈bank u,w∈bank v := by
+    (bank : α → Finset β) (S : Finset α) :
+    ∃I ⊆ S,(I : Set α).PairwiseDisjoint bank ∧
+      ∀u ∈ S\I,∃v ∈ I,∃w ∈ bank u,w ∈ bank v := by
   classical
   induction S using Finset.induction_on with
   | empty => exact ⟨∅,Subset.rfl,by simp,by simp⟩
   | @insert u S fresh ih =>
     obtain ⟨I,sub,apart,caught⟩ := ih
-    by_cases overlap : ∃v∈I,∃w∈bank u,w∈bank v
+    by_cases overlap : ∃v ∈ I,∃w ∈ bank u,w ∈ bank v
     · refine ⟨I,sub.trans (subset_insert _ _),apart,?_⟩
       intro x xm
       obtain ⟨xs,off⟩ := mem_sdiff.mp xm
@@ -40,16 +40,16 @@ theorem representatives {α β : Type*} [DecidableEq α] [DecidableEq β]
 Each representative accounts for at least d distinct target labels.
 Both bills can be used simultaneously at any degree and cutoff. -/
 theorem witness_budget {α β : Type*} [DecidableEq α] [DecidableEq β]
-    {S : Finset α} {T : Finset β} (B : α→Finset β) {d : ℕ}
-    (paid : ∀u∈S,d≤(B u).card) (inT : ∀u∈S,B u⊆T)
-    {M : Finset (α×α)}
-    (miss : ∀u∈S,∀v∈S,u≠v → ∀w∈B u,w∈B v → (u,v)∈M) :
-    ∃g,g≤S.card ∧ (S.Nonempty → 0<g) ∧ g*d≤T.card ∧ 2*(S.card-g)≤M.card := by
+    {S : Finset α} {T : Finset β} (B : α → Finset β) {d : ℕ}
+    (paid : ∀ u ∈ S, d ≤ (B u).card) (inT : ∀ u ∈ S, B u ⊆ T)
+    {M : Finset (α × α)}
+    (miss : ∀ u ∈ S, ∀ v ∈ S, u ≠ v → ∀ w ∈ B u, w ∈ B v → (u, v) ∈ M) :
+    ∃g,g ≤ S.card ∧ (S.Nonempty → 0<g) ∧ g*d ≤ T.card ∧ 2*(S.card-g) ≤ M.card := by
   classical
   obtain ⟨I,sub,apart,caught⟩ := representatives B S
   have ne (sn : S.Nonempty) : I.Nonempty := by
     obtain ⟨u,us⟩ := sn
-    by_cases ui : u∈I
+    by_cases ui : u ∈ I
     · exact ⟨u,ui⟩
     · obtain ⟨v,vi,_⟩ := caught u (mem_sdiff.mpr ⟨us,ui⟩)
       exact ⟨v,vi⟩
@@ -59,13 +59,13 @@ theorem witness_budget {α β : Type*} [DecidableEq α] [DecidableEq β]
     exact inT u (sub ui) hit
   have cap := card_le_card targets
   rw [card_biUnion apart] at cap
-  have lo := sum_le_sum (fun u (ui : u∈I)=>paid u (sub ui))
+  have lo := sum_le_sum (fun u (ui : u ∈ I)=>paid u (sub ui))
   rw [sum_const_nat (fun _ _=>rfl)] at lo
   refine ⟨I.card,card_le_card sub,fun sn=>card_pos.mpr (ne sn),lo.trans cap,?_⟩
   by_cases sn : S.Nonempty
-  · let f : α→α := fun u=>if h : u∈S\I then (caught u h).choose else sn.choose
-    have hf (u) (um : u∈S\I) : f u∈I ∧ ∃w∈B u,w∈B (f u) := by
-      simpa only [f,dif_pos um] using (caught u um).choose_spec
+  · let f : α→α := fun u=>if h : u ∈ S\I then (caught u h).choose else sn.choose
+    have hf (u) (um : u ∈ S\I) : f u ∈ I ∧ ∃w ∈ B u,w ∈ B (f u) := by
+      simpa only [f,dite_eq_left um] using (caught u um).choose_spec
     let left := (S\I).image (fun u=>(u,f u))
     let right := (S\I).image (fun u=>(f u,u))
     have dis : Disjoint left right := by
@@ -75,12 +75,12 @@ theorem witness_budget {α β : Type*} [DecidableEq α] [DecidableEq β]
       obtain ⟨v,vm,eq⟩ := mem_image.mp rm
       have vu : f v=u := congrArg Prod.fst eq
       exact (mem_sdiff.mp um).2 (vu ▸ (hf v vm).1)
-    have push (u) (um : u∈S\I) : (u,f u)∈M ∧ (f u,u)∈M := by
+    have push (u) (um : u ∈ S\I) : (u,f u) ∈ M ∧ (f u,u) ∈ M := by
       obtain ⟨us,off⟩ := mem_sdiff.mp um
       obtain ⟨fi,w,wu,wf⟩ := hf u um
-      have neq : u≠f u := fun eq=>off (eq.symm ▸ fi)
+      have neq : u ≠ f u := fun eq=>off (eq.symm ▸ fi)
       exact ⟨miss u us _ (sub fi) neq w wu wf,miss _ (sub fi) u us (Ne.symm neq) w wf wu⟩
-    have both : left∪right⊆M := by
+    have both : left∪right ⊆ M := by
       intro e em
       rcases mem_union.mp em with l|r
       · obtain ⟨u,um,rfl⟩ := mem_image.mp l

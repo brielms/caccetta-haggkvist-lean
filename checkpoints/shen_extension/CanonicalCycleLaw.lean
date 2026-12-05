@@ -99,7 +99,7 @@ theorem debit_sub {E A M} (P : Pairing E A M) (x h k : ℕ → ℝ) :
 /-- For any legal completion the canonical price accounts for exactly one gap. -/
 theorem canonical_debit {q E V A M} (a : Cycle E V q A) (m : Cycle E V q M)
     (P : Pairing E A M) {x l : ℕ → ℝ} {gap : ℝ} (positive : 0 < realMass (A \ M) x)
-    (prices : ∀ z ∈ V, price q E V l z = 1 + (if z ∈ A \ M then gap/realMass (A \ M) x else 0)) :
+    (prices : ∀ z ∈ V, price q E V l z = 1 + (if z ∈ A \ M then gap / realMass (A \ M) x else 0)) :
     debit P x (price q E V l) = gap := by
   classical
   let D := A \ M
@@ -136,7 +136,7 @@ the signed debit is exactly the original exterior debit minus its gap. -/
 theorem correction {q E V A M} (a : Cycle E V q A) (m : Cycle E V q M)
     {x l p : ℕ → ℝ} {gap : ℝ} (lx : realMass V l = 1) (pm : realMass (V \ A) p = 1)
     (positive : 0 < realMass (A \ M) x)
-    (prices : ∀ z ∈ V, price q E V l z = 1 + (if z ∈ A \ M then gap/realMass (A \ M) x else 0)) :
+    (prices : ∀ z ∈ V, price q E V l z = 1 + (if z ∈ A \ M then gap / realMass (A \ M) x else 0)) :
     let eta := fun b => maskReal (V \ A) p b - l b
     realMass V eta = 0 ∧ (∀ b ∈ A, eta b = -l b) ∧ ∀ P : Pairing E A M,
       debit P x (price q E V eta) = debit P x (price q E (V \ A) p) - gap := by
@@ -268,7 +268,7 @@ theorem unit_columns {q E U p} (hq : 2 ≤ q)
 
 /-- The actual smaller-host law and its mass before conditioning on the
 exterior. The witness is independent of the subsequent choice of matching. -/
-def FromChild (q : ℕ) (E : CH.Digraph) (V A M : Finset ℕ) (mu : ℕ→ℝ) : Prop :=
+def FromChild (q : ℕ) (E : CH.Digraph) (V A M : Finset ℕ) (mu : ℕ → ℝ) : Prop :=
   ∃ raw : ℕ→ℝ, RealDual q E (V\(A\M)) 1 raw ∧ 0<realMass (V\A) raw ∧
     mu=fun b => raw b/realMass (V\A) raw
 

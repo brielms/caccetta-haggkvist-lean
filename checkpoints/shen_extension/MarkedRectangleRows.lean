@@ -6,17 +6,17 @@ open Finset BRq2 BRq3 BypassRepair CHRuleCatalog
 /-- The missing rows in the cost bound are precisely those spending
 extra degree inside the first head set. Each such row retains an actual
 omitted label of the second shell, usable in later rules. -/
-theorem excess_rows {D V q v r a d m} (free : QFree D V q) (cut : 3≤q) (vm : v∈V)
+theorem excess_rows {D V q v r a d m} (free : QFree D V q) (cut : 3 ≤ q) (vm : v ∈ V)
     (reg : OutEq r D V) (small : NoHost q a) (none : NoHost q d)
     (live : (ball D V v 2 \ ball D V v 1).Nonempty)
-    (size : (ball D V v 2 \ ball D V v 1).card≤q*a)
-    (need : m+a≤(ball D V v 2 \ ball D V v 1).card+r+1) (pos : 0<m) (fit : m≤q*d) :
-    ∃M⊆outN D V v, 2*r+m<V.card+d+M.card ∧
-      ∀h∈outN D V v,(h∈M ↔ r<(outN D (outN D V v) h).card+(ball D V v 2 \ ball D V v 1).card) ∧
-        (h∈M → ∃y∈ball D V v 2 \ ball D V v 1,D h y≠true) := by
+    (size : (ball D V v 2 \ ball D V v 1).card ≤ q * a)
+    (need : m + a ≤ (ball D V v 2 \ ball D V v 1).card + r + 1) (pos : 0 < m) (fit : m ≤ q * d) :
+    ∃M ⊆ outN D V v, 2*r+m<V.card+d+M.card ∧
+      ∀h ∈ outN D V v,(h ∈ M ↔ r<(outN D (outN D V v) h).card+(ball D V v 2 \ ball D V v 1).card) ∧
+        (h ∈ M → ∃y ∈ ball D V v 2 \ ball D V v 1,D h y ≠ true) := by
   classical
   let Y := ball D V v 2 \ ball D V v 1
-  have yv : Y⊆V := sdiff_subset.trans ball_subset
+  have yv : Y ⊆ V := sdiff_subset.trans ball_subset
   obtain ⟨M,sub,wit,cap⟩ := missing_parents (H:=outN D V v) free cut small none
     (fun x xm=>(reg x xm).ge) outN_subset yv live size need pos fit
   rw [reg v vm] at cap

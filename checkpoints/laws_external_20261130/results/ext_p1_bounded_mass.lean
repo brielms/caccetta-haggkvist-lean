@@ -8,10 +8,10 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ExtUniformFar ClaudeLawS6
 induction. The total positive allowance is free. -/
 theorem tail_floor_on_gp_source {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card=r)
-    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X:ℤ))
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r)
-    (slack : r+X+1 ≤ q) (long : r+2*X ≤ q+1) (clock : K-2+C+2*X ≤ q) :
+    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card = r)
+    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X : ℤ))
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r)
+    (slack : r + X + 1 ≤ q) (long : r + 2 * X ≤ q + 1) (clock : K - 2 + C+2*X ≤ q) :
     ∀ P, 1 ≤ P → P < K → r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card := by
   classical
   let L := bfs D V u
@@ -56,10 +56,10 @@ theorem tail_floor_on_gp_source {D : CH.Digraph} {V : Finset ℕ} {u q r K X C :
 
 theorem tail_floor_on_gp {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card=r)
-    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X:ℤ))
-    (tri : 2*(r+X) ≤ C*(C+1)) (fit : C+X ≤ r)
-    (slack : r+X+1 ≤ q) (long : r+2*X ≤ q+1) (clock : K-2+C+2*X ≤ q) :
+    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card = r)
+    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X : ℤ))
+    (tri : 2 * (r + X) ≤ C * (C + 1)) (fit : C + X ≤ r)
+    (slack : r + X + 1 ≤ q) (long : r + 2 * X ≤ q + 1) (clock : K - 2 + C+2*X ≤ q) :
     ∀ P, 1 ≤ P → P < K → r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card :=
   tail_floor_on_gp_source hu degree H root mass ((Nat.mul_le_mul_left 2 (Nat.le_add_right r X)).trans tri) fit slack long clock
 
@@ -67,10 +67,10 @@ theorem tail_floor_on_gp {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
 contains a sink whose full row is in the next shell. -/
 theorem gp_next_floor_source {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card=r)
-    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X:ℤ))
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r)
-    (slack : r+X+1 ≤ q) (long : r+2*X ≤ q+1) (clock : K-2+C+2*X ≤ q) :
+    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card = r)
+    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X : ℤ))
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r)
+    (slack : r + X + 1 ≤ q) (long : r + 2 * X ≤ q + 1) (clock : K - 2 + C+2*X ≤ q) :
     r ≤ (bfs D V u K).card := by
   let L := bfs D V u
   let Y := Yc D V L (K-1)
@@ -93,10 +93,10 @@ theorem gp_next_floor_source {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : �
 
 theorem gp_next_floor {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card=r)
-    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X:ℤ))
-    (tri : 2*(r+X) ≤ C*(C+1)) (fit : C+X ≤ r)
-    (slack : r+X+1 ≤ q) (long : r+2*X ≤ q+1) (clock : K-2+C+2*X ≤ q) :
+    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card = r)
+    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X : ℤ))
+    (tri : 2 * (r + X) ≤ C * (C + 1)) (fit : C + X ≤ r)
+    (slack : r + X + 1 ≤ q) (long : r + 2 * X ≤ q + 1) (clock : K - 2 + C+2*X ≤ q) :
     r ≤ (bfs D V u K).card :=
   gp_next_floor_source hu degree H root mass ((Nat.mul_le_mul_left 2 (Nat.le_add_right r X)).trans tri) fit slack long clock
 
@@ -107,10 +107,10 @@ theorem gp_next_floor {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
 by dropping below degree. The proof tests the first possible short shell. -/
 theorem no_dip_of_source_mass {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (r3 : 3 ≤ r) (root : (bfs D V u 1).card=r) (time : K+1 ≤ q)
-    (mass : (∑ i ∈ Icc 1 (K-1), ((bfs D V u i).card-r)) ≤ X)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r)
-    (slack : r+X+1 ≤ q) (long : r+2*X ≤ q+1) (clock : K-2+C+2*X ≤ q) :
+    (r3 : 3 ≤ r) (root : (bfs D V u 1).card = r) (time : K + 1 ≤ q)
+    (mass : (∑ i ∈ Icc 1 (K - 1), ((bfs D V u i).card - r)) ≤ X)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r)
+    (slack : r + X + 1 ≤ q) (long : r + 2 * X ≤ q + 1) (clock : K - 2 + C+2*X ≤ q) :
     ∀ i, 1 ≤ i → i ≤ K → r ≤ (bfs D V u i).card := by
   classical
   let L := bfs D V u
@@ -139,10 +139,10 @@ theorem no_dip_of_source_mass {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : �
 
 theorem no_dip_of_mass {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (r3 : 3 ≤ r) (root : (bfs D V u 1).card=r) (time : K+1 ≤ q)
-    (mass : (∑ i ∈ Icc 1 (K-1), ((bfs D V u i).card-r)) ≤ X)
-    (tri : 2*(r+X) ≤ C*(C+1)) (fit : C+X ≤ r)
-    (slack : r+X+1 ≤ q) (long : r+2*X ≤ q+1) (clock : K-2+C+2*X ≤ q) :
+    (r3 : 3 ≤ r) (root : (bfs D V u 1).card = r) (time : K + 1 ≤ q)
+    (mass : (∑ i ∈ Icc 1 (K - 1), ((bfs D V u i).card - r)) ≤ X)
+    (tri : 2 * (r + X) ≤ C * (C + 1)) (fit : C + X ≤ r)
+    (slack : r + X + 1 ≤ q) (long : r + 2 * X ≤ q + 1) (clock : K - 2 + C+2*X ≤ q) :
     ∀ i, 1 ≤ i → i ≤ K → r ≤ (bfs D V u i).card :=
   no_dip_of_source_mass free hu degree r3 root time mass ((Nat.mul_le_mul_left 2 (Nat.le_add_right r X)).trans tri) fit slack long clock
 
@@ -150,8 +150,8 @@ theorem no_dip_of_mass {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
 three, degree at least ten and cutoff at least thirteen. -/
 theorem two_units_half_all {D : CH.Digraph} {V : Finset ℕ} {u q r K : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (hr : 10 ≤ r) (slack : r+3 ≤ q) (half : K ≤ q-q/2) (root : (bfs D V u 1).card=r)
-    (mass : (∑ i ∈ Icc 1 (K-1), ((bfs D V u i).card-r)) ≤ 2) :
+    (hr : 10 ≤ r) (slack : r + 3 ≤ q) (half : K ≤ q - q / 2) (root : (bfs D V u 1).card = r)
+    (mass : (∑ i ∈ Icc 1 (K - 1), ((bfs D V u i).card - r)) ≤ 2) :
     ∀ i, 1 ≤ i → i ≤ K → r ≤ (bfs D V u i).card := by
   let t := r/2
   let c := if r=11 then 5 else t-1
@@ -176,8 +176,8 @@ theorem two_units_half_all {D : CH.Digraph} {V : Finset ℕ} {u q r K : ℕ}
 
 theorem two_units_half {D : CH.Digraph} {V : Finset ℕ} {u q r K : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (hr : 10 ≤ r) (_hq : 14 ≤ q) (slack : r+3 ≤ q) (half : K ≤ q-q/2) (root : (bfs D V u 1).card=r)
-    (mass : (∑ i ∈ Icc 1 (K-1), ((bfs D V u i).card-r)) ≤ 2) :
+    (hr : 10 ≤ r) (_hq : 14 ≤ q) (slack : r + 3 ≤ q) (half : K ≤ q - q / 2) (root : (bfs D V u 1).card = r)
+    (mass : (∑ i ∈ Icc 1 (K - 1), ((bfs D V u i).card - r)) ≤ 2) :
     ∀ i, 1 ≤ i → i ≤ K → r ≤ (bfs D V u i).card :=
   two_units_half_all free hu degree hr slack half root mass
 

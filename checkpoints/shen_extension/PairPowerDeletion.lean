@@ -6,12 +6,12 @@ open Finset BRq2 BRq3 BR45 BypassBankReplay BypassRepair PairPowerDomination CHR
 /-- A physical two-vertex deletion valid at any order passing either
 test. Thinning accommodates rows with spare heads in the original graph. -/
 theorem delete_two {D : CH.Digraph} {V : Finset ℕ} {q s : ℕ}
-    (hq : 2≤q) (hs : 2≤s) (live : V.Nonempty) (free : QFree D V q)
-    (deg : ∀ v∈V, s≤(outN D V v).card)
-    (gap : s≤2^(q-1) ∨ V.card+1 < (2^(q/2)+2)*2^(2^(q/2)-1)) :
-    ∃ a∈V, ∃ b∈V, a≠b ∧
+    (hq : 2 ≤ q) (hs : 2 ≤ s) (live : V.Nonempty) (free : QFree D V q)
+    (deg : ∀ v ∈ V, s ≤ (outN D V v).card)
+    (gap : s ≤ 2 ^ (q - 1) ∨ V.card + 1 < (2 ^ (q / 2) + 2) * 2 ^ (2 ^ (q / 2) - 1)) :
+    ∃ a ∈ V, ∃ b ∈ V, a ≠ b ∧
       ((V.erase a).erase b).Nonempty ∧ ((V.erase a).erase b).card+2=V.card ∧
-      ∀ w∈(V.erase a).erase b, s-1 ≤ (outN D ((V.erase a).erase b) w).card := by
+      ∀ w ∈ (V.erase a).erase b, s-1 ≤ (outN D ((V.erase a).erase b) w).card := by
   classical
   obtain ⟨E,sub,reg⟩ := exists_outEq deg
   have safe := qfree_sub sub free
@@ -23,9 +23,9 @@ theorem delete_two {D : CH.Digraph} {V : Finset ℕ} {q s : ℕ}
     have count := card_le_card inc
     rw [reg v vv,card_erase_of_mem vv] at count
     omega
-  by_cases paired : ∀ u∈V, ∀ v∈V, u≠v → ∃ w∈V, E w u=true ∧ E w v=true
+  by_cases paired : ∀ u ∈ V, ∀ v ∈ V, u ≠ v → ∃ w ∈ V, E w u=true ∧ E w v=true
   · exfalso
-    have both (u) (uv : u∈V) (v) (vv : v∈V) : ∃ w∈V, E w u=true ∧ E w v=true := by
+    have both (u) (uv : u ∈ V) (v) (vv : v ∈ V) : ∃ w ∈ V, E w u=true ∧ E w v=true := by
       by_cases eq : u=v
       · subst v
         have non : (V.erase u).Nonempty := card_pos.mp (by rw [card_erase_of_mem uv]; omega)
@@ -34,7 +34,7 @@ theorem delete_two {D : CH.Digraph} {V : Finset ℕ} {q s : ℕ}
         exact ⟨w,wv,wu,wu⟩
       · exact paired _ uv _ vv eq
     rcases gap with small | small
-    · have high (p) (pv : p∈V) : (outN E V p).card < (inN E V p).card := by
+    · have high (p) (pv : p ∈ V) : (outN E V p).card < (inN E V p).card := by
         have := indegree_of_binary_return safe live (by omega) both pv
         rw [reg p pv]
         omega
@@ -53,14 +53,14 @@ theorem delete_two {D : CH.Digraph} {V : Finset ℕ} {q s : ℕ}
       simp only [mem_outN,mem_erase]
       tauto
     have size := reg w wv
-    have survivor : s-1≤(outN E ((V.erase a).erase b) w).card := by
+    have survivor : s-1 ≤ (outN E ((V.erase a).erase b) w).card := by
       rw [row]
-      by_cases wa : a∈outN E V w
-      · have wb : b∉(outN E V w).erase a := fun z =>
+      by_cases wa : a ∈ outN E V w
+      · have wb : b ∉ (outN E V w).erase a := fun z =>
           no w wv (mem_outN.mp wa).2 (mem_outN.mp (mem_of_mem_erase z)).2
         rw [erase_eq_of_notMem wb,card_erase_of_mem wa,size]
       · rw [erase_eq_of_notMem wa]
-        by_cases wb : b∈outN E V w
+        by_cases wb : b ∈ outN E V w
         · rw [card_erase_of_mem wb,size]
         · rw [erase_eq_of_notMem wb,size]
           omega
@@ -69,10 +69,10 @@ theorem delete_two {D : CH.Digraph} {V : Finset ℕ} {q s : ℕ}
 
 /-- Iterate on the original induced digraph. A known base quota d supports
 two additional vertices per additional unit of minimum outdegree. -/
-theorem iterated_window {q d : ℕ} (hq : 2≤q) (hd : 0<d) (base : NoHost q d) (e : ℕ)
+theorem iterated_window {q d : ℕ} (hq : 2 ≤ q) (hd : 0 < d) (base : NoHost q d) (e : ℕ)
     {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V q) (live : V.Nonempty)
-    (deg : ∀ v∈V, d+e ≤ (outN D V v).card) (cap : V.card≤q*d+2*e)
-    (gap : d+e≤2^(q-1) ∨ V.card+1 < (2^(q/2)+2)*2^(2^(q/2)-1)) : False := by
+    (deg : ∀ v ∈ V, d + e ≤ (outN D V v).card) (cap : V.card ≤ q * d+2*e)
+    (gap : d + e ≤ 2 ^ (q - 1) ∨ V.card + 1 < (2 ^ (q / 2) + 2) * 2 ^ (2 ^ (q / 2) - 1)) : False := by
   induction e generalizing V with
   | zero =>
     exact base D V live (by simpa using cap) free (by simpa using deg)
@@ -86,11 +86,11 @@ theorem iterated_window {q d : ℕ} (hq : 2≤q) (hd : 0<d) (base : NoHost q d) 
 
 /-- Uniform public window with the project's global degree-nine theorem as
 a base case. The input order, degree and cutoff are all symbolic. -/
-theorem from_degree_nine {n s : ℕ} (D : CH.Digraph) (hn : 0<n) (hs : 9≤s)
-    (hq : 2≤CH.ceilDiv n s)
-    (cap : n≤CH.ceilDiv n s*9+2*(s-9))
-    (gap : s≤2^(CH.ceilDiv n s-1) ∨
-      n+1 < (2^(CH.ceilDiv n s/2)+2)*2^(2^(CH.ceilDiv n s/2)-1))
+theorem from_degree_nine {n s : ℕ} (D : CH.Digraph) (hn : 0 < n) (hs : 9 ≤ s)
+    (hq : 2 ≤ CH.ceilDiv n s)
+    (cap : n ≤ CH.ceilDiv n s * 9 + 2*(s - 9))
+    (gap : s ≤ 2 ^ (CH.ceilDiv n s - 1) ∨
+      n + 1 < (2 ^ (CH.ceilDiv n s / 2) + 2) * 2 ^ (2 ^ (CH.ceilDiv n s / 2) - 1))
     (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n s) :
     CH.HasDirectedCycleAtMost D n (CH.ceilDiv n s) := by
   classical
@@ -100,7 +100,7 @@ theorem from_degree_nine {n s : ℕ} (D : CH.Digraph) (hn : 0<n) (hs : 9≤s)
   have base : NoHost (cutoff p) 9 := by
     intro E U live size free min
     obtain ⟨c,_,edge,nine,_,_⟩ := BypassDegreeDescent.host_child p (by decide : 0<9)
-      (by exact (by omega : 1≤CH.ceilDiv n s)) live size free min
+      (by exact (by omega : 1 ≤ CH.ceilDiv n s)) live size free min
     have cb := bad_child bad edge
     apply cb.missing
     change CH.HasDirectedCycleAtMost c.D c.n (CH.ceilDiv c.n c.s)

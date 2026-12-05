@@ -34,7 +34,7 @@ theorem last_layers (H : ℤ) (r k t : ℕ) (tk : t ≤ k) :
 /-- A single completion degree gives a quadratic gain for small final
 excess, or a height exceeding the second uniform threshold. -/
 theorem height_cases {q r k e N d a R : ℕ} (rq : r ≤ q) (rr : r ≤ R)
-    (a0 : a ≤ q-k) (d2 : 2 ≤ d) (np : 0<N) (nr : N ≤ r+e) (er : e<r) :
+    (a0 : a ≤ q - k) (d2 : 2 ≤ d) (np : 0 < N) (nr : N ≤ r + e) (er : e < r) :
     (d:ℤ)*((a:ℤ)-d)+(e:ℤ)^2 ≤ height q r k e N d ∨
     (d:ℤ)*a-d-R ≤ height q r k e N d := by
   let n : ℤ := (N:ℤ)-r
@@ -93,9 +93,9 @@ instance (R a b d t z : ℕ) : Decidable (Moments R a b d t z) := by
 /-- The two lower estimates use only a constant number of layers. Completing
 the square in e makes the first polynomial uniform over all endpoints. -/
 theorem level_margin {q r k e N x R a b d t z : ℕ}
-    (rq : r ≤ q) (rr : r ≤ R) (r1 : 1 ≤ r) (kb : k ≤ b) (a0 : a ≤ q-k)
+    (rq : r ≤ q) (rr : r ≤ R) (r1 : 1 ≤ r) (kb : k ≤ b) (a0 : a ≤ q - k)
     (tk : t ≤ k) (zk : z ≤ k) (t1 : 1 ≤ t) (z1 : 1 ≤ z) (d2 : 2 ≤ d)
-    (np : 0<N) (nr : N ≤ r+e) (er : e<r) (endEq : (x:ℤ)+((N:ℤ)-r)=e)
+    (np : 0 < N) (nr : N ≤ r + e) (er : e < r) (endEq : (x : ℤ) + ((N : ℤ) - r) = e)
     (cert : Moments R a b d t z) :
     let f := ramp (height q r k e N d) r k
     (r:ℤ)*k*((r:ℤ)-1)+2*r*k*e+(x:ℤ)^2-x+2*((N:ℤ)-r)*x <

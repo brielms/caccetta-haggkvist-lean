@@ -40,7 +40,7 @@ theorem cell_of {a : ℕ} (lo : 4 ≤ a) (hi : a ≤ 51) : Cell a := by
 
 /-- **Fifth strip below its top order, every degree `s ≥ 11`.** -/
 theorem cycle_fifth_strip_below_top_all {s q n : ℕ} {D : CH.Digraph}
-    (hs : 11 ≤ s) (hq : q = 2*s-7) (hn : 0 < n) (hnq : n+1 ≤ q*s)
+    (hs : 11 ≤ s) (hq : q = 2 * s - 7) (hn : 0 < n) (hnq : n + 1 ≤ q * s)
     (hl : CH.Loopless D n) (hm : CH.MinOutdegreeAtLeast D n s) :
     CH.HasDirectedCycleAtMost D n q := by
   by_cases big : 59 ≤ s
@@ -59,7 +59,7 @@ theorem cycle_fifth_strip_below_top_all {s q n : ℕ} {D : CH.Digraph}
 
 /-- **The whole fifth strip for every odd degree `s ≥ 13` and every degree `s ≥ 43`.** -/
 theorem cycle_fifth_strip_closed_all {s q n : ℕ} {D : CH.Digraph}
-    (hs : 13 ≤ s) (hpar : s % 2 = 1 ∨ 43 ≤ s) (hq : q = 2*s-7) (hn : 0 < n) (hnq : n ≤ q*s)
+    (hs : 13 ≤ s) (hpar : s % 2 = 1 ∨ 43 ≤ s) (hq : q = 2 * s - 7) (hn : 0 < n) (hnq : n ≤ q * s)
     (hl : CH.Loopless D n) (hm : CH.MinOutdegreeAtLeast D n s) :
     CH.HasDirectedCycleAtMost D n q := by
   by_cases big : 59 ≤ s

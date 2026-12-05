@@ -225,7 +225,7 @@ theorem exact_test {D : CH.Digraph} {W P Q : Finset ℕ} {a b d : ℕ}
 /-- At native order, after deleting any four labels that kill the short
 cycles, every pair of parent banks fails the explicit two-copy test. -/
 theorem critical_obstruction {D : CH.Digraph} {U S : Finset ℕ} {d}
-    (law : OrderLaw 3 d (3*d+1)) (size : U.card = 3*d+2)
+    (law : OrderLaw 3 d (3 * d + 1)) (size : U.card = 3 * d + 2)
     (sub : S ⊆ U) (four : S.card = 4) (safe : QFree D (U \ S) 3) :
     ∀ P ⊆ U \ S, ∀ Q ⊆ U \ S, ¬ Feasible D (U \ S) P Q d := by
   classical

@@ -66,7 +66,7 @@ theorem centered_inverse_nonneg {C : Matrix I I ℝ} (unit : IsUnit C.det)
 omit [Nonempty I] in
 private theorem corrected_row {M : Matrix I I ℝ} (unit : IsUnit M.det)
     {x y : I → ℝ} (hx : ∀ j, row M x j = 1) (hy : ∀ j, col M y j = 1)
-    (sums : ∑ j,x j = ∑ j,y j) (i k : I) :
+    (sums : ∑ j, x j = ∑ j, y j) (i k : I) :
     let s := ∑ j,x j
     col (fun a b => M a b-1) (fun a => (1-s)*M⁻¹ i a + x i*y a) k =
       (1-s)*((1:Matrix I I ℝ) i k) := by
@@ -95,7 +95,7 @@ omit [Nonempty I] in
 different from one. -/
 theorem endpoint_centered_inverse {M : Matrix I I ℝ} (unit : IsUnit M.det)
     {x y : I → ℝ} (hx : ∀ j, row M x j = 1) (hy : ∀ j, col M y j = 1)
-    (sums : ∑ j,x j = ∑ j,y j) (gap : ∑ j,x j ≠ 1) :
+    (sums : ∑ j, x j = ∑ j, y j) (gap : ∑ j, x j ≠ 1) :
     let s := ∑ j,x j
     let C : Matrix I I ℝ := fun a b => M a b-1
     C⁻¹ = fun i j => ((1-s)*M⁻¹ i j+x i*y j)/(1-s) := by
@@ -113,7 +113,7 @@ This form also applies at other endpoints with a common all-ones right side. -/
 theorem endpoint_inverse_entry_bound {M : Matrix I I ℝ} (unit : IsUnit M.det)
     {x y : I → ℝ} (hx : ∀ j, row M x j = 1) (hy : ∀ j, col M y j = 1)
     (yp : ∀ j, 0 < y j) (sums : ∑ j, x j = ∑ j, y j) (low : ∑ j, x j < 1)
-    (child : DeletionFeasible (fun i j => M i j-1)) (i j : I) :
+    (child : DeletionFeasible (fun i j => M i j - 1)) (i j : I) :
     0 ≤ (1-∑ k, x k)*M⁻¹ i j + x i*y j := by
   let s := ∑ j, x j
   have strict k : 0 < col (fun a b => M a b-1) y k := by
@@ -130,7 +130,7 @@ omit [Nonempty I] [DecidableEq I] in
 /-- Nonnegative fractional entries with exact Hadamard exclusions have
 oriented triangle-free positive support. -/
 theorem hadamard_support {W : Matrix I I ℝ} (nonneg : ∀ i j, 0 ≤ W i j)
-    (pairs : ∀ i j, W i j * W j i = 0) (triples : ∀ i j, (W*W) i j * W j i = 0) :
+    (pairs : ∀ i j, W i j * W j i = 0) (triples : ∀ i j, (W * W) i j * W j i = 0) :
     (∀ i j, 0 < W i j → ¬ 0 < W j i) ∧
       (∀ i j k, 0 < W i j → 0 < W j k → ¬ 0 < W k i) := by
   refine ⟨fun i j a b => (mul_pos a b).ne' (pairs i j),?_⟩
@@ -144,7 +144,7 @@ omit [Nonempty I] [DecidableEq I] in
 of its arcs in [0,1]. -/
 theorem fractional_of_support {W : Matrix I I ℝ} {q : ℝ} (hq : 0 ≤ q)
     (bounded : ∀ i j, W i j ≤ 1) {p : I → ℝ} (hp : ∀ i, 0 ≤ p i)
-    (bound : ∀ j, p j + q*weight p (fun i => 0 < W i j) ≤ 1) (j : I) :
+    (bound : ∀ j, p j + q * weight p (fun i => 0 < W i j) ≤ 1) (j : I) :
     p j + q*col W p j ≤ 1 := by
   have cmp : col W p j ≤ weight p (fun i => 0 < W i j) := by
     apply sum_le_sum
@@ -185,8 +185,8 @@ omit [Nonempty I] [DecidableEq I] in
 /-- Any fractional endpoint failure satisfying the exact local products
 and hereditary mixed bounds transfers to its triangle-free Boolean support. -/
 theorem fractional_counterexample_support {W : Matrix I I ℝ} {c : ℝ} (hc : 0 ≤ c)
-    (nn : ∀ i j, 0 ≤ W i j) (two : ∀ i j, W i j*W j i = 0)
-    (three : ∀ i j, (W*W) i j * W j i = 0)
+    (nn : ∀ i j, 0 ≤ W i j) (two : ∀ i j, W i j * W j i = 0)
+    (three : ∀ i j, (W * W) i j * W j i = 0)
     (mixed : ∀ S : Finset I, S.Nonempty → ∃ p ∈ simplex,
       (∀ i, i ∉ S → p i=0) ∧ ∀ j ∈ S, p j + 2*row W p j + col W p j ≤ 1)
     (bad : ¬ ∃ p ∈ simplex, ∀ j, p j+c*col W p j ≤ 1) :
@@ -204,8 +204,8 @@ omit [Nonempty I] [DecidableEq I] in
 signs with an explicit margin in terms of the two masses. -/
 theorem endpoint_skew_margins {W : Matrix I I ℝ} {x y p : I → ℝ}
     (hx : ∀ i, 0 ≤ x i) (hy : ∀ i, 0 ≤ y i) (hp : p ∈ simplex)
-    (incoming : ∀ i, x i + 3*col W x i = 1) (outgoing : ∀ i, y i + 3*row W y i = 1)
-    (mixed : ∀ i, p i + 2*col W p i + row W p i ≤ 1) :
+    (incoming : ∀ i, x i + 3 * col W x i = 1) (outgoing : ∀ i, y i + 3 * row W y i = 1)
+    (mixed : ∀ i, p i + 2 * col W p i + row W p i ≤ 1) :
     2*(∑ i, p i*(row W x i-col W x i)) ≤ (∑ i, x i)-1 ∧
       1-(∑ i,y i) ≤ ∑ i, p i*(row W y i-col W y i) := by
   have twice (a b : ℝ) : a*(2*b)=2*(a*b) := by ring

@@ -105,7 +105,7 @@ theorem second_side_pairs {D V q r u v a b C Z} (free : QFree D V q) (hq : 4 ≤
 their common bank. If the extra first head is itself reached from the
 target within budget, that head must be the target label itself. -/
 theorem first_side_contact {D V q k t u v w C} (free : QFree D V q)
-    (time : k+t ≤ q+1) (one : 1 ≤ t) (hv : v ∈ V) (dist : u ≠ v)
+    (time : k + t ≤ q + 1) (one : 1 ≤ t) (hv : v ∈ V) (dist : u ≠ v)
     (first : outN D V u = insert w C)
     (toBank : C ⊆ outN D V v) (near : w ∈ ball D V v t)
     (path : v ∈ ball D V u k) : v = w := by
@@ -129,7 +129,7 @@ theorem first_side_contact {D V q k t u v w C} (free : QFree D V q)
 /-- Every fast representative misses every other representative with the
 same first-layer cycle, even when the other representative is slow. -/
 theorem fast_first_side {D V q k u v w C} (free : QFree D V q)
-    (time : k+1 ≤ q) (hq : 2 ≤ q) (hv : v ∈ V) (dist : u ≠ v)
+    (time : k + 1 ≤ q) (hq : 2 ≤ q) (hv : v ∈ V) (dist : u ≠ v)
     (first : outN D V u = insert w C) (toBank : C ⊆ outN D V v)
     (fast : ∃ x ∈ C, D x w = true) : v ∉ ball D V u k := by
   obtain ⟨x, hx, xw⟩ := fast

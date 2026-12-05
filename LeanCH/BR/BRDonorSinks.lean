@@ -7,11 +7,11 @@ open Finset BRq2 BRq3 BR45 BRsub
 
 theorem donor_sink_bank_outUniform {D : CH.Digraph} {V S : Finset ℕ}
     (hf : QFree D V 3) (hno : DonorAbsent D V)
-    (hcase : Sat 3 D V ∨ QFree D V 4) {r : ℕ} (hr : r∈V)
-    (hSO : S⊆outN D V r) (hst : StrongBank D S)
+    (hcase : Sat 3 D V ∨ QFree D V 4) {r : ℕ} (hr : r ∈ V)
+    (hSO : S ⊆ outN D V r) (hst : StrongBank D S)
     (hclosed : ClosedBank D (outN D V r) S) : OutUniform D V S := by
   intro x hx y hy t ht htn
-  by_cases hto : t∈outN D V r
+  by_cases hto : t ∈ outN D V r
   · have nx : ¬D x t=true := fun e=>htn (hclosed x hx t hto e)
     have ny : ¬D y t=true := fun e=>htn (hclosed y hy t hto e)
     exact (Bool.eq_false_iff.mpr nx).trans (Bool.eq_false_iff.mpr ny).symm
@@ -21,16 +21,16 @@ theorem donor_sink_bank_outUniform {D : CH.Digraph} {V S : Finset ℕ}
 theorem donor_absent_prime_out_sink {D : CH.Digraph} {V : Finset ℕ}
     (hf : QFree D V 3) (hno : DonorAbsent D V)
     (hcase : Sat 3 D V ∨ QFree D V 4)
-    (hprime : ∀ S⊆V,2≤S.card→S≠V→¬OutUniform D V S)
-    {r : ℕ} (hr : r∈V) (hne : (outN D V r).Nonempty) :
-    ∃ h∈outN D V r,∀ z∈outN D V r,¬D h z=true := by
+    (hprime : ∀ S ⊆ V, 2 ≤ S.card → S ≠ V → ¬OutUniform D V S)
+    {r : ℕ} (hr : r ∈ V) (hne : (outN D V r).Nonempty) :
+    ∃ h ∈ outN D V r,∀ z ∈ outN D V r,¬D h z=true := by
   obtain ⟨S,hS,hSO,hclosed,hstrong⟩ := exists_closed_strong_bank D hne
   have hmodule := donor_sink_bank_outUniform hf hno hcase hr hSO hstrong hclosed
-  have hproper : S≠V := by
+  have hproper : S ≠ V := by
     intro e
     have hrr := hSO (e.symm ▸ hr)
     exact loopfree hf (by decide) hr (mem_outN.mp hrr).2
-  have hc : S.card≤1 := by
+  have hc : S.card ≤ 1 := by
     by_contra hn
     exact hprime S (hSO.trans outN_subset) (by omega) hproper hmodule
   obtain ⟨h,hh⟩ := hS
@@ -40,10 +40,10 @@ theorem donor_absent_prime_out_sink {D : CH.Digraph} {V : Finset ℕ}
   have ezh : z=h := Finset.card_le_one.mp hc z hzS h hh
   exact loopfree hf (by decide) (outN_subset (hSO hh)) (ezh ▸ ehz)
 
-theorem donor_absent_out_sinks {q : ℕ} (hq : 3≤q) {D : CH.Digraph} {V : Finset ℕ}
+theorem donor_absent_out_sinks {q : ℕ} (hq : 3 ≤ q) {D : CH.Digraph} {V : Finset ℕ}
     (hf : QFree D V q) (hsat : Sat q D V) (hno : DonorAbsent D V)
-    (hprime : ∀ S⊆V,2≤S.card→S≠V→¬OutUniform D V S) :
-    ∀ r∈V,(outN D V r).Nonempty → ∃ h∈outN D V r,∀ z∈outN D V r,¬D h z=true := by
+    (hprime : ∀ S ⊆ V, 2 ≤ S.card → S ≠ V → ¬OutUniform D V S) :
+    ∀ r ∈ V,(outN D V r).Nonempty → ∃ h ∈ outN D V r,∀ z ∈ outN D V r,¬D h z=true := by
   intro r hr hne
   apply donor_absent_prime_out_sink (hf.mono_bound hq) hno ?_ hprime hr hne
   by_cases he : q=3
@@ -52,15 +52,15 @@ theorem donor_absent_out_sinks {q : ℕ} (hq : 3≤q) {D : CH.Digraph} {V : Fins
 
 theorem donor_absent_out_sinks_no4 {D : CH.Digraph} {V : Finset ℕ}
     (hf : QFree D V 4) (hno : DonorAbsent D V)
-    (hprime : ∀ S⊆V,2≤S.card→S≠V→¬OutUniform D V S) :
-    ∀ r∈V,(outN D V r).Nonempty → ∃ h∈outN D V r,∀ z∈outN D V r,¬D h z=true :=
+    (hprime : ∀ S ⊆ V, 2 ≤ S.card → S ≠ V → ¬OutUniform D V S) :
+    ∀ r ∈ V,(outN D V r).Nonempty → ∃ h ∈ outN D V r,∀ z ∈ outN D V r,¬D h z=true :=
   fun _ hr hne=>donor_absent_prime_out_sink (hf.mono_bound (by decide)) hno (Or.inr hf) hprime hr hne
 
 /-- The three actual head/parent banks are disjoint and avoid the root. -/
 theorem out_sink_degree_sum {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V 3) {r h : ℕ} (hr : r∈V) (hh : h∈outN D V r)
-    (hsink : ∀ z∈outN D V r,¬D h z=true) :
-    (outN D V r).card+(inN D V r).card+(outN D V h).card+1≤V.card := by
+    (hf : QFree D V 3) {r h : ℕ} (hr : r ∈ V) (hh : h ∈ outN D V r)
+    (hsink : ∀ z ∈ outN D V r,¬D h z=true) :
+    (outN D V r).card+(inN D V r).card+(outN D V h).card+1 ≤ V.card := by
   classical
   have hhV := outN_subset hh
   have erh := (mem_outN.mp hh).2
@@ -75,8 +75,8 @@ theorem out_sink_degree_sum {D : CH.Digraph} {V : Finset ℕ}
     · exact hsink z hz (mem_outN.mp hh).2
     · exact donor_no_triangle hf hr hhV (outN_subset hh) erh (mem_outN.mp hh).2 (mem_inN.mp hz).2
   let P := (outN D V r ∪ inN D V r) ∪ outN D V h
-  have hPV : P⊆V := union_subset (union_subset outN_subset (filter_subset _ _)) outN_subset
-  have hrP : r∉P := by
+  have hPV : P ⊆ V := union_subset (union_subset outN_subset (filter_subset _ _)) outN_subset
+  have hrP : r ∉ P := by
     intro hp
     rcases mem_union.mp hp with hp|hp
     · rcases mem_union.mp hp with hp|hp
@@ -90,19 +90,19 @@ theorem out_sink_degree_sum {D : CH.Digraph} {V : Finset ℕ}
 /-- Only the degree floor is assumed. Once sinks are supplied, saturation,
 primality, weights and induction play no role in the count. -/
 theorem boundary_balance_of_out_sinks {d : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V 3) (hn : V.card=3*d+1)
-    (hmin : ∀ v∈V,d≤(outN D V v).card)
-    (hsinks : ∀ r∈V,(outN D V r).Nonempty → ∃ h∈outN D V r,∀ z∈outN D V r,¬D h z=true) :
-    ∀ v∈V,(outN D V v).card=d ∧ (inN D V v).card=d := by
+    (hf : QFree D V 3) (hn : V.card = 3 * d+1)
+    (hmin : ∀ v ∈ V, d ≤ (outN D V v).card)
+    (hsinks : ∀ r ∈ V, (outN D V r).Nonempty → ∃ h ∈ outN D V r, ∀ z ∈ outN D V r,¬D h z=true) :
+    ∀ v ∈ V,(outN D V v).card=d ∧ (inN D V v).card=d := by
   classical
-  have hin : ∀ v∈V,(inN D V v).card≤d := by
+  have hin : ∀ v ∈ V,(inN D V v).card ≤ d := by
     intro v hv
     by_cases hd : d=0
     · subst d
       have he : inN D V v=∅ := by
         apply eq_empty_iff_forall_notMem.mpr
         intro u hu
-        have huv : u=v := Finset.card_le_one.mp (by omega : V.card≤1) u (mem_inN.mp hu).1 v hv
+        have huv : u=v := Finset.card_le_one.mp (by omega : V.card ≤ 1) u (mem_inN.mp hu).1 v hv
         exact loopfree hf (by decide) hv (huv ▸ (mem_inN.mp hu).2)
       simp [he]
     · obtain ⟨h,hh,hs⟩ := hsinks v hv (card_pos.mp (lt_of_lt_of_le (by omega : 0<d) (hmin v hv)))
@@ -110,21 +110,21 @@ theorem boundary_balance_of_out_sinks {d : ℕ} {D : CH.Digraph} {V : Finset ℕ
       have hm := hmin v hv
       have hmh := hmin h (outN_subset hh)
       omega
-  have hsum : ∑ v∈V,(outN D V v).card = ∑ v∈V,(inN D V v).card :=
+  have hsum : ∑ v ∈ V,(outN D V v).card = ∑ v ∈ V,(inN D V v).card :=
     Compose.ThinRigid.sum_out_eq_sum_in D V
   have hlo := sum_le_sum hmin
   have hhi := sum_le_sum hin
-  have hiEq : (∑ v∈V,(inN D V v).card) = ∑ _v∈V,d := le_antisymm hhi (hsum ▸ hlo)
-  have hoEq : (∑ _v∈V,d) = ∑ v∈V,(outN D V v).card := (hsum.trans hiEq).symm
+  have hiEq : (∑ v ∈ V,(inN D V v).card) = ∑ _v ∈ V,d := le_antisymm hhi (hsum ▸ hlo)
+  have hoEq : (∑ _v ∈ V,d) = ∑ v ∈ V,(outN D V v).card := (hsum.trans hiEq).symm
   intro v hv
   exact ⟨((sum_eq_sum_iff_of_le hmin).mp hoEq v hv).symm,
     (sum_eq_sum_iff_of_le hin).mp hiEq v hv⟩
 
 theorem donor_of_prime_boundary_excess {d : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     (hf : QFree D V 3) (hsat : Sat 3 D V)
-    (hprime : ∀ S⊆V,2≤S.card→S≠V→¬OutUniform D V S)
-    (hn : V.card=3*d+1) (hmin : ∀ v∈V,d≤(outN D V v).card)
-    {h : ℕ} (hh : h∈V) (hexcess : d<(outN D V h).card) :
+    (hprime : ∀ S ⊆ V, 2 ≤ S.card → S ≠ V → ¬OutUniform D V S)
+    (hn : V.card = 3 * d+1) (hmin : ∀ v ∈ V, d ≤ (outN D V v).card)
+    {h : ℕ} (hh : h ∈ V) (hexcess : d < (outN D V h).card) :
     ∃ z h t u,OriginalDonor D V z h t u := by
   classical
   by_contra hnone

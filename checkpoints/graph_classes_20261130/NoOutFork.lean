@@ -196,7 +196,7 @@ theorem order_of_noOutFork {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
   exact lt_of_le_of_lt (Nat.mul_le_mul_left q (deg v vm)) (by omega)
 
 open Closure.ShortestCycleWeights in
-theorem strict_model_has_outFork {q b : ℕ} (model : Model q b) (q3 : 3≤q) :
+theorem strict_model_has_outFork {q b : ℕ} (model : Model q b) (q3 : 3 ≤ q) :
     ¬ NoOutFork model.D model.V := fun noFork =>
   (smallRow_of_noOutFork q3 model.free noFork).no_strict model.live _ (fun _ _ => Nat.cast_nonneg _) model.strict
 

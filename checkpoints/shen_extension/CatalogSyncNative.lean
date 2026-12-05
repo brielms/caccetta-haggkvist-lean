@@ -128,7 +128,7 @@ open Finset BRq2 BRq3
 -- Literal cutoff certificates also apply when no separate numeric comparison is in scope.
 theorem cutoff_from_equality {D V q k} (_free : QFree D V q) (pin : q = k) : k ≤ q := pin.ge
 
-theorem source_positive {q r} (X : ShenMinimumOrder.Source q r) (cap : X.V.card ≤ q*r) : 0 < r := by
+theorem source_positive {q r} (X : ShenMinimumOrder.Source q r) (cap : X.V.card ≤ q * r) : 0 < r := by
   by_contra! h
   have zero : r = 0 := by omega
   have product : q*r = 0 := by rw [zero, Nat.mul_zero]

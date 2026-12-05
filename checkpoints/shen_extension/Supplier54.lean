@@ -89,7 +89,7 @@ theorem keep_count {F E : Finset ℕ} {v : ℕ} (cover : outN D V v ⊆ F ∪ E)
   exact (card_le_card this).trans (card_union_le _ _)
 
 theorem out_le {F : Finset ℕ} (FV : F ⊆ V) {v : ℕ} : (outN D F v).card ≤ (outN D V v).card :=
-  card_le_card fun t ht => mem_outN.mpr ⟨FV (mem_outN.mp ht).1, (mem_outN.mp ht).2⟩
+  card_le_card fun _t ht => mem_outN.mpr ⟨FV (mem_outN.mp ht).1, (mem_outN.mp ht).2⟩
 
 /-- Four pairwise disjoint sets inside `T`. -/
 theorem four_pieces {A B C E T : Finset ℕ} (dAB : Disjoint A B) (dAC : Disjoint A C)

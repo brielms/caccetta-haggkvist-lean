@@ -80,7 +80,7 @@ private theorem sum5 {α : Type*} [Fintype α] (f : α → α → α → α → 
 theorem triangle_of_certificate {p d : ℕ} (C : Certificate)
     (gt : C.triple.all Gram.ok = true) (gs : C.single.ok = true)
     (cuts : ∀ q ∈ allQ, (C.actions.get q.code).all (Action.ok q) = true)
-    (negative : ∀ q ∈ allQ, ∀ s ∈ allE q, localTest orders (C.raw p d) ⟨q,s⟩ = true) :
+    (negative : ∀ q ∈ allQ, ∀ s ∈ allE q, localTest orders (C.raw p d) ⟨q, s⟩ = true) :
     ∀ n r (G : CH.Digraph), 0 < n → CH.Loopless G n → CH.MinOutdegreeAtLeast G n r →
       p*n ≤ d*r → CH.HasDirectedCycleAtMost G n 3 := by
   intro n

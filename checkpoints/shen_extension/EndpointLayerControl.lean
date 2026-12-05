@@ -9,14 +9,14 @@ open scoped Matrix
 /-- Remove just 0→1 from the boundary circulant. Every old parent of 1
 hits 0, which 1 misses. At the same time d+1 receives from the entire
 first layer of 0. The child is q-free at every cutoff and degree below. -/
-theorem interval (q d : ℕ) (hq : 2≤q) (hd : 2≤d) :
+theorem interval (q d : ℕ) (hq : 2 ≤ q) (hd : 2 ≤ d) :
     let V := range (q*d+1)
     let D := ClosedNeighborhoodRepair.graph q d
     let E := fun i j=>if i=0 ∧ j=1 then false else D i j
     QFree D V q ∧ D 0 1=true ∧
-      (∃k∈V,E k 1=true) ∧
-      (∀k∈V,E k 1=true → E k 0=true ∧ D 1 0=false) ∧
-      (∃j∈V,j≠0 ∧ D 0 j=false ∧ ∀s∈V,D 0 s=true → D s j=true) := by
+      (∃k ∈ V,E k 1=true) ∧
+      (∀k ∈ V,E k 1=true → E k 0=true ∧ D 1 0=false) ∧
+      (∃j ∈ V,j ≠ 0 ∧ D 0 j=false ∧ ∀s ∈ V,D 0 s=true → D s j=true) := by
   intro V D E
   have room : d+1<q*d+1 := by nlinarith
   have one : 1<q*d+1 := by omega
@@ -28,20 +28,20 @@ theorem interval (q d : ℕ) (hq : 2≤q) (hd : 2≤d) :
     change (1+r)%(q*d+1)=0%(q*d+1) at step
     rw [Nat.mod_eq_of_lt (by omega),Nat.zero_mod] at step
     omega
-  have last : q*d∈V := mem_range.mpr (by omega)
+  have last : q*d ∈ V := mem_range.mpr (by omega)
   have lastEdge := @offset_edge q d (q*d) 2 (by omega) (by omega) hd
   have mod1 : (q*d+2)%(q*d+1)=1 := by
     rw [show q*d+2=1+(q*d+1) by omega,Nat.add_mod_right,Nat.mod_eq_of_lt one]
   rw [mod1] at lastEdge
-  refine ⟨free q d,on,⟨q*d,last,by simpa [E,D,show q*d≠0 by omega] using lastEdge⟩,?_,?_⟩
+  refine ⟨free q d,on,⟨q*d,last,by simpa [E,D,show q*d ≠ 0 by omega] using lastEdge⟩,?_,?_⟩
   · intro k kv ed
-    have kn : k≠0 := by rintro rfl; simp [E] at ed
+    have kn : k ≠ 0 := by rintro rfl; simp [E] at ed
     have old : D k 1=true := by simpa [E,kn] using ed
     obtain ⟨r,rp,rd,step⟩ := edge_step old
     have small := mem_range.mp kv
     change (k+r)%(q*d+1)=1%(q*d+1) at step
     rw [Nat.mod_eq_of_lt one] at step
-    have wrap : q*d+1≤k+r := by
+    have wrap : q*d+1 ≤ k+r := by
       by_contra! lt
       rw [Nat.mod_eq_of_lt lt] at step
       omega
@@ -50,8 +50,8 @@ theorem interval (q d : ℕ) (hq : 2≤q) (hd : 2≤d) :
     have jump := @offset_edge q d k (r-1) small (by omega) (by omega)
     rw [show k+(r-1)=q*d+1 by omega,Nat.mod_self] at jump
     exact ⟨by simpa [E,D] using jump,back⟩
-  · have zero (i : ℕ) : D 0 i=true ↔ i∈Icc 1 d := by
-      change decide (0<q*d+1 ∧ i∈heads q d 0)=true ↔ _
+  · have zero (i : ℕ) : D 0 i=true ↔ i ∈ Icc 1 d := by
+      change decide (0<q*d+1 ∧ i ∈ heads q d 0)=true ↔ _
       rw [decide_eq_true_eq,heads_zero (by omega)]
       simp
     refine ⟨d+1,mem_range.mpr room,by omega,Bool.eq_false_iff.mpr (fun e=>by simpa using (zero _).mp e),?_⟩
@@ -62,12 +62,12 @@ theorem interval (q d : ℕ) (hq : 2≤q) (hd : 2≤d) :
 /-- Q-freeness and the complete absence of covered parents are compatible
 with failure of every one-layer multiplier, even with arbitrary rational
 weights and an arbitrary coefficient at the tail. -/
-theorem fails_one_layer (q d : ℕ) (hq : 2≤q) (hd : 2≤d) :
+theorem fails_one_layer (q d : ℕ) (hq : 2 ≤ q) (hd : 2 ≤ d) :
     let V := range (q*d+1)
     let D := ClosedNeighborhoodRepair.graph q d
-    ∃a b : V,a.val=0 ∧ b.val=1 ∧ ∀z : V→ℚ,(∀s,0≤z s) →
+    ∃a b : V,a.val=0 ∧ b.val=1 ∧ ∀z : V→ℚ,(∀s,0 ≤ z s) →
       (∀s : V,D a s=false → z s=0) → ∀c : ℚ,
-      ¬∀i,(bump z a c ᵥ* SingleArcTensorMerge.center q D V) i≤mergeCoefficient q D V {a.val,b.val} i := by
+      ¬∀i,(bump z a c ᵥ* SingleArcTensorMerge.center q D V) i ≤ mergeCoefficient q D V {a.val,b.val} i := by
   intro V D
   obtain ⟨free,on,_,_,j,jv,nz,off,all⟩ := interval q d hq hd
   let a : V := ⟨0,mem_range.mpr (by nlinarith)⟩
@@ -91,36 +91,36 @@ private theorem entry {V : Finset ℕ} (D : CH.Digraph) (q : ℕ) (i j : V) :
 /-- A nonnegative nullvector of the centered child with positive weight
 at b precludes every signed endpoint witness, even before a parent is
 specified. At column b the merge falls short of row a by q−1. -/
-theorem null_obstruction {V : Finset ℕ} (D : CH.Digraph) (q : ℕ) (hq : 2≤q)
-    (a b : V) (ab : D a b=true) (bb : D b b=false) (x : V→ℚ)
-    (nn : ∀i,0≤x i) (xb : 0<x b) (null : SingleArcTensorMerge.center q D V *ᵥ x=0) :
-    ¬∃y : V→ℚ,∀i,(y ᵥ* SingleArcTensorMerge.center q D V) i≤mergeCoefficient q D V {a.val,b.val} i := by
+theorem null_obstruction {V : Finset ℕ} (D : CH.Digraph) (q : ℕ) (hq : 2 ≤ q)
+    (a b : V) (ab : D a b = true) (bb : D b b = false) (x : V → ℚ)
+    (nn : ∀ i, 0 ≤ x i) (xb : 0 < x b) (null : SingleArcTensorMerge.center q D V *ᵥ x = 0) :
+    ¬∃y : V→ℚ,∀i,(y ᵥ* SingleArcTensorMerge.center q D V) i ≤ mergeCoefficient q D V {a.val,b.val} i := by
   rintro ⟨y,le⟩
   let A := SingleArcTensorMerge.center q D V
   let m := mergeCoefficient q D V {a.val,b.val}
-  have ne : a≠b := by rintro rfl; simp [bb] at ab
-  have nval : b.val≠a.val := fun e=>ne (Subtype.ext e.symm)
+  have ne : a ≠ b := by rintro rfl; simp [bb] at ab
+  have nval : b.val ≠ a.val := fun e=>ne (Subtype.ext e.symm)
   have qpos : (1:ℚ)<q := by exact_mod_cast (by omega : 1<q)
-  have point (i : V) : m i≤A a i := by
+  have point (i : V) : m i ≤ A a i := by
     rw [show A a i=_ from entry D q a i]
-    by_cases common : i.val∈StrictFlatSubsetMerge.common D V {a.val,b.val}
+    by_cases common : i.val ∈ StrictFlatSubsetMerge.common D V {a.val,b.val}
     · have edge := (mem_filter.mp common).2 a.val (by simp)
-      have ib : i≠b := by
+      have ib : i ≠ b := by
         rintro rfl
         have e := (mem_filter.mp common).2 i.val (by simp)
         simp [bb] at e
       by_cases ia : a=i
       · subst i; simp [m,mergeCoefficient,common,edge]
-      · have miss : i.val∉({a.val,b.val}:Finset ℕ) := fun h=>(mem_insert.mp h).elim (fun e=>ia (Subtype.ext e.symm)) (fun e=>ib (Subtype.ext (mem_singleton.mp e)))
+      · have miss : i.val ∉ ({a.val,b.val}:Finset ℕ) := fun h=>(mem_insert.mp h).elim (fun e=>ia (Subtype.ext e.symm)) (fun e=>ib (Subtype.ext (mem_singleton.mp e)))
         simp only [m,mergeCoefficient,common,edge,miss,ia,ite_true,ite_false,zero_add,le_refl]
     · by_cases ia : a=i
       · subst i; simp [m,mergeCoefficient,common]; split <;> linarith
       · by_cases ib : i=b
         · subst i; simp [m,mergeCoefficient,common,ne,ab]; linarith
-        · have miss : i.val∉({a.val,b.val}:Finset ℕ) := fun h=>(mem_insert.mp h).elim (fun e=>ia (Subtype.ext e.symm)) (fun e=>ib (Subtype.ext (mem_singleton.mp e)))
+        · have miss : i.val ∉ ({a.val,b.val}:Finset ℕ) := fun h=>(mem_insert.mp h).elim (fun e=>ia (Subtype.ext e.symm)) (fun e=>ib (Subtype.ext (mem_singleton.mp e)))
           simp only [m,mergeCoefficient,common,ia,miss,ite_false,zero_add]; split <;> linarith
   have strict : m b<A a b := by
-    have absent : b.val∉StrictFlatSubsetMerge.common D V {a.val,b.val} := by
+    have absent : b.val ∉ StrictFlatSubsetMerge.common D V {a.val,b.val} := by
       intro h
       have e := (mem_filter.mp h).2 b.val (by simp)
       simp [bb] at e
@@ -135,11 +135,11 @@ theorem null_obstruction {V : Finset ℕ} (D : CH.Digraph) (q : ℕ) (hq : 2≤q
 
 /-- The interval child has the constant positive nullvector. Summing
 already rules out every multiplier, including arbitrary full-support ones. -/
-theorem no_endpoint (q d : ℕ) (hq : 2≤q) (hd : 2≤d) :
+theorem no_endpoint (q d : ℕ) (hq : 2 ≤ q) (hd : 2 ≤ d) :
     let V := range (q*d+1)
     let D := ClosedNeighborhoodRepair.graph q d
     ∃a b : V,a.val=0 ∧ b.val=1 ∧ ¬∃y : V→ℚ,
-      ∀i,(y ᵥ* SingleArcTensorMerge.center q D V) i≤mergeCoefficient q D V {a.val,b.val} i := by
+      ∀i,(y ᵥ* SingleArcTensorMerge.center q D V) i ≤ mergeCoefficient q D V {a.val,b.val} i := by
   intro V D
   let a : V := ⟨0,mem_range.mpr (by nlinarith)⟩
   let b : V := ⟨1,mem_range.mpr (by nlinarith)⟩
@@ -157,19 +157,19 @@ theorem no_endpoint (q d : ℕ) (hq : 2≤q) (hd : 2≤d) :
   rw [h]; simp [mass]
 
 
-private theorem advance {q d : ℕ} (k : ℕ) {i s : ℕ} (iv : i<q*d+1) (budget : s≤k*d) :
-    ∃l≤k, Walk (ClosedNeighborhoodRepair.graph q d) (range (q*d+1)) i ((i+s)%(q*d+1)) l := by
+private theorem advance {q d : ℕ} (k : ℕ) {i s : ℕ} (iv : i < q * d+1) (budget : s ≤ k * d) :
+    ∃l ≤ k, Walk (ClosedNeighborhoodRepair.graph q d) (range (q*d+1)) i ((i+s)%(q*d+1)) l := by
   induction k generalizing i s with
   | zero =>
     have zero : s=0 := by simpa using budget
     exact ⟨0,le_rfl,by simpa [zero,Nat.mod_eq_of_lt iv] using (Walk.refl (D:=ClosedNeighborhoodRepair.graph q d) (W:=range (q*d+1)) i)⟩
   | succ k ih =>
-    by_cases sk : s≤k*d
+    by_cases sk : s ≤ k*d
     · obtain ⟨l,le,path⟩ := ih iv sk
       exact ⟨l,by omega,path⟩
     let r := s-k*d
-    have rp : 1≤r := by dsimp [r]; omega
-    have rd : r≤d := by rw [Nat.succ_mul] at budget; dsimp [r]; omega
+    have rp : 1 ≤ r := by dsimp [r]; omega
+    have rd : r ≤ d := by rw [Nat.succ_mul] at budget; dsimp [r]; omega
     let v := (i+r)%(q*d+1)
     have vv : v<q*d+1 := Nat.mod_lt _ (by omega)
     obtain ⟨l,le,path⟩ := ih (i:=v) (s:=k*d) vv le_rfl
@@ -179,7 +179,7 @@ private theorem advance {q d : ℕ} (k : ℕ) {i s : ℕ} (iv : i<q*d+1) (budget
     exact ⟨l+1,by omega,.step (mem_range.mpr vv) (offset_edge iv rp rd) path⟩
 
 /-- Every absent arc of the child has a blocking return within q−1. -/
-theorem saturated (q d : ℕ) (hq : 2≤q) :
+theorem saturated (q d : ℕ) (hq : 2 ≤ q) :
     BRsub.Sat q (ClosedNeighborhoodRepair.graph q d) (range (q*d+1)) := by
   intro j jv i iv off
   have il := mem_range.mp iv
@@ -200,7 +200,7 @@ theorem saturated (q d : ℕ) (hq : 2≤q) :
     exact off (modj ▸ edge)
   have prod : (q-1)*d+d=q*d := by
     rw [←Nat.succ_mul,show (q-1).succ=q by omega]
-  have left : N-r≤(q-1)*d := by dsimp [N] at *; omega
+  have left : N-r ≤ (q-1)*d := by dsimp [N] at *; omega
   obtain ⟨l,le,path⟩ := advance (q-1) jl left
   have dest : (j+(N-r))%N=i := by
     rw [←modj,Nat.mod_add_mod,show i+r+(N-r)=i+N by omega,Nat.add_mod_right,Nat.mod_eq_of_lt il]
@@ -210,20 +210,20 @@ theorem saturated (q d : ℕ) (hq : 2≤q) :
 /-- The old graph fails a capstone flat hypothesis: deleting 0→1 spoils
 every positive normalized column law. This distinguishes the control
 from a flat legal singleton. -/
-theorem old_column_not_flat (q d : ℕ) (hq : 2≤q) (hd : 2≤d) :
+theorem old_column_not_flat (q d : ℕ) (hq : 2 ≤ q) (hd : 2 ≤ d) :
     let V := range (q*d+1)
     let D := ClosedNeighborhoodRepair.graph q d
     let E := fun i j=>if i=0 ∧ j=1 then false else D i j
-    ¬∃p : ℕ→ℚ,(∀i∈V,0<p i) ∧ WeightedSD.mass V p=1 ∧ ∀i∈V,WeightedSD.col q E V p i=1 := by
+    ¬∃p : ℕ→ℚ,(∀i ∈ V,0<p i) ∧ WeightedSD.mass V p=1 ∧ ∀i ∈ V,WeightedSD.col q E V p i=1 := by
   intro V D E
   rintro ⟨p,pos,pm,col⟩
   obtain ⟨_,on,_,_,_⟩ := interval q d hq hd
   change D 0 1=true at on
-  have zero : 0∈V := mem_range.mpr (by nlinarith)
-  have one : 1∈V := mem_range.mpr (by nlinarith)
+  have zero : 0 ∈ V := mem_range.mpr (by nlinarith)
+  have one : 1 ∈ V := mem_range.mpr (by nlinarith)
   let unit : ℕ→ℚ := fun _=>1
   let m := WeightedSD.mass V unit
-  have same (i) (iv : i∈V) : WeightedSD.row q E V unit i=m-(if i=0 then (q:ℚ) else 0) := by
+  have same (i) (iv : i ∈ V) : WeightedSD.row q E V unit i=m-(if i=0 then (q:ℚ) else 0) := by
     have full : WeightedSD.row q D V unit i=m := unit_feasible (by omega) i iv
     rw [←full,WeightedSD.row,WeightedSD.row]
     by_cases eq : i=0

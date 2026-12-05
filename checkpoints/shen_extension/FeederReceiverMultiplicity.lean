@@ -3,7 +3,7 @@ import checkpoints.shen_extension.FeederCyclePeriod
 namespace LeanCH.BR.Closure.FeederPrivateHeadDescent
 open Finset Function BRq2 BRq3 BR45 WeightedSD ShenCycleSuccessor ShortestCycleWeights
 
-private theorem sum_periods (f : ℕ → ℕ) {d : ℕ} (per : ∀ i, f (i+d) = f i) (n : ℕ) :
+private theorem sum_periods (f : ℕ → ℕ) {d : ℕ} (per : ∀ i, f (i + d) = f i) (n : ℕ) :
     ∑ i ∈ range (n*d), f i = n * ∑ i ∈ range d, f i := by
   have move (t j : ℕ) : f (t*d+j) = f j := by
     induction t with
@@ -20,7 +20,7 @@ private theorem sum_periods (f : ℕ → ℕ) {d : ℕ} (per : ∀ i, f (i+d) = 
 in complete periods of the shift between the two original marked rows. -/
 theorem receiver_multiplicity {D V q L a b} (hq : 1 ≤ q) (free : QFree D V q)
     (cy : Cycle D V q L) (ha : a ∈ L) (hb : b ∈ L) (ne : a ≠ b) (w : ℕ → ℚ)
-    (tied : ∀ y, Compared D V (a,b) y → w y.1 = w y.2 ∧
+    (tied : ∀ y, Compared D V (a, b) y → w y.1 = w y.2 ∧
       (outN D V y.1).card = (outN D V y.2).card ∧
       ∃ v > (0 : ℚ), ∀ i ∈ exclusive D V y.1 y.2 ∪ exclusive D V y.2 y.1, w i = v)
     {z} (zv : z ∈ V) (other : ∀ x ∈ L, w z ≠ w x) :

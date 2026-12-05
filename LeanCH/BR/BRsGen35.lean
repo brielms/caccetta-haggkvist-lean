@@ -196,7 +196,7 @@ theorem ball_two_ge (hfree : QFree D W 3) (hout : OutEq 5 D W) (hcard : W.card �
   have hRXrow : ∀ x ∈ X, ic D X x + ic D R x = 4 := by
     intro x hx
     have h := icW x
-    rw [hin x (hXW hx), if_pos (mem_outN.mp hx).2] at h
+    rw [hin x (hXW hx), ite_eq_left (mem_outN.mp hx).2] at h
     have h0 : ic D Y x = 0 :=
       Finset.card_eq_zero.mpr (Finset.filter_eq_empty_iff.mpr fun v hv => hYX v hv x hx)
     omega
@@ -209,7 +209,7 @@ theorem ball_two_ge (hfree : QFree D W 3) (hout : OutEq 5 D W) (hcard : W.card �
     have h := icW z
     have hyz : ¬ D y z = true := fun h' =>
       Finset.disjoint_left.mp hdXY (mem_outN.mpr ⟨hYW hz, h'⟩) hz
-    rw [hin z (hYW hz), if_neg hyz] at h
+    rw [hin z (hYW hz), ite_eq_right hyz] at h
     omega
   have hYsum : ∑ z ∈ Y, ic D X z + (∑ z ∈ Y, ic D Y z + ∑ z ∈ Y, ic D R z) = 20 := by
     have h : ∑ z ∈ Y, (ic D X z + (ic D Y z + ic D R z)) = ∑ _z ∈ Y, 5 := Finset.sum_congr rfl hYrow

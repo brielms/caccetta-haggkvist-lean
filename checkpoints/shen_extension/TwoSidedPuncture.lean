@@ -5,9 +5,9 @@ open Finset BRq2 BRq3 BR45 ShenCycleSuccessor ShortestCycleWeights RootedSplice 
 
 /-- An entire two-step ball, in either orientation, keeps the named label
 after a minimum deletion at the indicated support threshold. -/
-theorem both_balls {q n} (X : Model q n) (hq : 2≤q) {h t}
-    (hv : h∈X.V) (tw : t∈X.V.erase h) (minimum : ∀z∈X.V,X.weights h≤X.weights z)
-    (size : q*(q-1)+1≤X.V.card) (near : h∈ball X.D X.V t 2 ∨ t∈ball X.D X.V h 2) :
+theorem both_balls {q n} (X : Model q n) (hq : 2 ≤ q) {h t}
+    (hv : h ∈ X.V) (tw : t ∈ X.V.erase h) (minimum : ∀ z ∈ X.V, X.weights h ≤ X.weights z)
+    (size : q * (q - 1) + 1 ≤ X.V.card) (near : h ∈ ball X.D X.V t 2 ∨ t ∈ ball X.D X.V h 2) :
     Covered X.D X.V q h t := by
   have tv := mem_of_mem_erase tw
   have ne := (mem_erase.mp tw).1
@@ -31,10 +31,10 @@ theorem both_balls {q n} (X : Model q n) (hq : 2≤q) {h t}
 
 /-- At any cutoff, if the marked receiver is lost then the two complementary
 pieces of a shortest cycle through the root both have length at least three. -/
-theorem long_arms {q n} (X : Model q n) (hq : 2≤q) {h t}
-    (hv : h∈X.V) (tw : t∈X.V.erase h) (minimum : ∀z∈X.V,X.weights h≤X.weights z)
-    (size : q*(q-1)+1≤X.V.card) (absent : ¬Covered X.D X.V q h t) :
-    ∃C,Cycle X.D X.V q C ∧ h∈C ∧ t∈C ∧
+theorem long_arms {q n} (X : Model q n) (hq : 2 ≤ q) {h t}
+    (hv : h ∈ X.V) (tw : t ∈ X.V.erase h) (minimum : ∀ z ∈ X.V, X.weights h ≤ X.weights z)
+    (size : q * (q - 1) + 1 ≤ X.V.card) (absent : ¬Covered X.D X.V q h t) :
+    ∃C,Cycle X.D X.V q C ∧ h ∈ C ∧ t ∈ C ∧
       ∃ i j : ℕ, 3 ≤ i ∧ 3 ≤ j ∧ i+j=q+1 ∧ Walk X.D C h t i ∧ Walk X.D C t h j := by
   have tv := mem_of_mem_erase tw
   have hashead : (outN X.D X.V t).Nonempty := by
@@ -46,7 +46,7 @@ theorem long_arms {q n} (X : Model q n) (hq : 2≤q) {h t}
   obtain ⟨z,zh⟩ := hashead
   obtain ⟨C,c,tc,_⟩ := edge_cycle X hq tv (mem_outN.mp zh).1 (mem_outN.mp zh).2
   have hc := forces_iff.mpr absent C c tc
-  have heads (x) (xc : x∈C) : ∃y∈C,X.D x y=true := by
+  have heads (x) (xc : x ∈ C) : ∃y ∈ C,X.D x y=true := by
     obtain ⟨y,yh⟩ := card_pos.mp (show 0<(outN X.D C x).card by rw [c.heads x xc]; decide)
     exact ⟨y,mem_outN.mp yh⟩
   obtain ⟨i,lo,hi,f,g⟩ := WeightedSD.tight_cycle_complementary_walks
@@ -57,9 +57,9 @@ theorem long_arms {q n} (X : Model q n) (hq : 2≤q) {h t}
   · by_contra! short
     exact absent (both_balls X hq hv tw minimum size (Or.inl (mem_ball.mpr ⟨hv,_,by omega,g.mono c.sub⟩)))
 
-theorem all_covered_of_cutoff {q n} (X : Model q n) (hq : 2≤q) (short : q≤4) {h}
-    (hv : h∈X.V) (minimum : ∀z∈X.V,X.weights h≤X.weights z) (size : q*(q-1)+1≤X.V.card) :
-    ∀t∈X.V.erase h,Covered X.D X.V q h t := by
+theorem all_covered_of_cutoff {q n} (X : Model q n) (hq : 2 ≤ q) (short : q ≤ 4) {h}
+    (hv : h ∈ X.V) (minimum : ∀ z ∈ X.V, X.weights h ≤ X.weights z) (size : q * (q - 1) + 1 ≤ X.V.card) :
+    ∀t ∈ X.V.erase h,Covered X.D X.V q h t := by
   intro t tw
   by_contra absent
   obtain ⟨_,_,_,_,_,_,i,j,both,_,_⟩ := long_arms X hq hv tw minimum size absent
@@ -68,17 +68,17 @@ theorem all_covered_of_cutoff {q n} (X : Model q n) (hq : 2≤q) (short : q≤4)
 /-- Apply the receiver classification at the actual exterior mark supplied
 by a closed shift sequence. The first branch is a transition of the existing
 cycle graph on the punctured support, retaining the named exterior vertex. -/
-theorem orbit_destination {q n} (X : Model q n) (hq : 2≤q) {h} (hv : h∈X.V)
-    (minimum : ∀z∈X.V,X.weights h≤X.weights z) (large : (q+1)^2≤X.V.card)
-    (M : ℕ→Finset ℕ) (a u v b : ℕ→ℕ) (closed : M (q+1)=M 0)
-    (cycle : ∀i,Cycle X.D (X.V\{h}) q (M i))
-    (move : ∀i,CycleSquareTensor.Shift X.D (M i) (M (i+1)) (a i) (u i) (v i) (b i)) :
+theorem orbit_destination {q n} (X : Model q n) (hq : 2 ≤ q) {h} (hv : h ∈ X.V)
+    (minimum : ∀ z ∈ X.V, X.weights h ≤ X.weights z) (large : (q + 1) ^ 2 ≤ X.V.card)
+    (M : ℕ → Finset ℕ) (a u v b : ℕ → ℕ) (closed : M (q + 1) = M 0)
+    (cycle : ∀ i, Cycle X.D (X.V \ {h}) q (M i))
+    (move : ∀ i, CycleSquareTensor.Shift X.D (M i) (M (i + 1)) (a i) (u i) (v i) (b i)) :
     let S := (range (q+1)).image u
     let P := (M 0).erase (u 0)
-    ∃z∈(X.V\{h})\(P∪S),∃A,(A=S ∨ ∃x∈S,A=insert x P) ∧
-      Cycle X.D (X.V\{h}) q A ∧ 2≤(inN X.D A z).card ∧
-      ((∃N,Cycle X.D (X.V\{h}) q N ∧ PunctureCycleLoop.Step X.D A N ∧ z∈N\A) ∨
-       (5≤q ∧ X.weights z<(q-1)*X.weights h ∧
+    ∃z ∈ (X.V\{h})\(P∪S),∃A,(A=S ∨ ∃x ∈ S,A=insert x P) ∧
+      Cycle X.D (X.V\{h}) q A ∧ 2 ≤ (inN X.D A z).card ∧
+      ((∃N,Cycle X.D (X.V\{h}) q N ∧ PunctureCycleLoop.Step X.D A N ∧ z ∈ N\A) ∨
+       (5 ≤ q ∧ X.weights z<(q-1)*X.weights h ∧
         Disjoint (LightColumnPacking.closedN X.D X.V h) (LightColumnPacking.closedN X.D X.V z))) := by
   classical
   intro S P
@@ -87,13 +87,13 @@ theorem orbit_destination {q n} (X : Model q n) (hq : 2≤q) {h} (hv : h∈X.V)
   have zw := (mem_sdiff.mp ze).1
   rw [sdiff_singleton_eq_erase] at zw
   have mult := Nat.mul_le_mul_left q (Nat.sub_le q 1)
-  have size : q*(q-1)+1≤X.V.card := by nlinarith only [large,mult]
+  have size : q*(q-1)+1 ≤ X.V.card := by nlinarith only [large,mult]
   refine ⟨z,ze,A,which,ca,rich,?_⟩
   by_cases covered : Covered X.D X.V q h z
   · obtain ⟨N,c,zn⟩ := covered
-    have outside : z∈N\A := mem_sdiff.mpr ⟨zn,(mem_sdiff.mp zf).2⟩
+    have outside : z ∈ N\A := mem_sdiff.mpr ⟨zn,(mem_sdiff.mp zf).2⟩
     exact Or.inl ⟨N,(by simpa only [sdiff_singleton_eq_erase] using c),⟨z,outside,rich⟩,outside⟩
-  · have range : 5≤q := by
+  · have range : 5 ≤ q := by
       by_contra! low
       exact covered (all_covered_of_cutoff X hq (by omega) hv minimum size z zw)
     have cap := ((PunctureReceiverFrontier.classify X hq hv zw minimum size).resolve_left covered).1

@@ -121,12 +121,12 @@ theorem no_short_mixed {r i j δ δF b : ℕ} (free : QFree D V q)
   set cls : ℕ → ℕ := fun u => if u ∈ T then repT u else repF u with hcls
   set bank : ℕ → Finset ℕ := fun c => if c ∈ T then complete D V c else Bk c with hbank
   set d : ℕ → ℕ := fun u => if u ∈ T then δ else δF with hd
-  have clsT : ∀ u ∈ T, cls u = repT u := fun u hu => if_pos hu
-  have clsF : ∀ u ∈ F, cls u = repF u := fun u hu => if_neg (FT u hu)
+  have clsT : ∀ u ∈ T, cls u = repT u := fun u hu => ite_eq_left hu
+  have clsF : ∀ u ∈ F, cls u = repF u := fun u hu => ite_eq_right (FT u hu)
   have SV : S ⊆ V := union_subset TV FV
   have memS : ∀ u ∈ S, u ∈ T ∨ u ∈ F := fun u hu => mem_union.mp hu
-  have bankT : ∀ c ∈ T, bank c = complete D V c := fun c hc => if_pos hc
-  have bankF : ∀ c, c ∉ T → bank c = Bk c := fun c hc => if_neg hc
+  have bankT : ∀ c ∈ T, bank c = complete D V c := fun c hc => ite_eq_left hc
+  have bankF : ∀ c, c ∉ T → bank c = Bk c := fun c hc => ite_eq_right hc
   -- the class of a saver keeps its family
   have fam : ∀ u ∈ S, (cls u ∈ T ↔ u ∈ T) := by
     intro u hu
@@ -150,9 +150,9 @@ theorem no_short_mixed {r i j δ δF b : ℕ} (free : QFree D V q)
       · rw [clsF u h, bankF _ (FT _ (rF u h).1), (rF u h).2]; exact Bkc u h
     · -- short
       rcases memS u hu with h | h
-      · have e : d u = δ := if_pos h
+      · have e : d u = δ := ite_eq_left h
         rw [e]; exact short u (TV h) (ofT u h).2.1
-      · have e : d u = δF := if_neg (FT u h)
+      · have e : d u = δF := ite_eq_right (FT u h)
         rw [e]; exact shortF u h
     · -- rest
       by_cases vt : Thin D V r v
@@ -242,11 +242,11 @@ theorem no_short_mixed {r i j δ δF b : ℕ} (free : QFree D V q)
         simp only [hd, this]
       rw [sum_congr rfl each, sum_const, smul_eq_mul, mul_one]
       rcases memS u hu with h | h
-      · have e : d u = δ := if_pos h
+      · have e : d u = δ := ite_eq_left h
         have := pay (BankCount.fiber S cls (cls u)).card
         rw [e]
         nlinarith
-      · have e : d u = δF := if_neg (FT u h)
+      · have e : d u = δF := ite_eq_right (FT u h)
         have := payFm (BankCount.fiber S cls (cls u)).card
         rw [e]
         nlinarith

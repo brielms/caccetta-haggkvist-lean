@@ -7,9 +7,9 @@ open Finset BRq2 BRq3 ExtMarkedPuncture ExtTightDipAndWindow
 /-- With no landing information the whole punctured ball is still closed
 up to its next shell. This is the position-independent target test. -/
 theorem puncture_deficit {D : CH.Digraph} {V : Finset ℕ} {u q r k m : ℕ}
-    (free : QFree D V q) (hu : u ∈ V) (time : k+1 ≤ q)
+    (free : QFree D V q) (hu : u ∈ V) (time : k + 1 ≤ q)
     (deg : ∀ x ∈ V, r ≤ (outN D V x).card) (ch : ExtRowInduction.CHdegAt q m)
-    (ne : (puncture D V u k).Nonempty) (area : (puncture D V u k).card ≤ q*m) :
+    (ne : (puncture D V u k).Nonempty) (area : (puncture D V u k).card ≤ q * m) :
     r < (bfs D V u (k+1)).card+m := by
   by_contra! shy
   let P := puncture D V u k
@@ -32,12 +32,12 @@ theorem puncture_deficit {D : CH.Digraph} {V : Finset ℕ} {u q r k m : ℕ}
 /-- Scalar part of TARGET-A, with its actual terminal cumulative excess
 and an induction degree strictly below r whenever r is positive. -/
 theorem terminal_area {D : CH.Digraph} {V : Finset ℕ} {u q r k E : ℕ}
-    (free : QFree D V q) (hu : u ∈ V) (time : k+1 ≤ q) (rq : r ≤ q)
+    (free : QFree D V q) (hu : u ∈ V) (time : k + 1 ≤ q) (rq : r ≤ q)
     (deg : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (ch : ExtRowInduction.CHdegAt q (min (r-1) (1+(E-(q-r)))))
+    (ch : ExtRowInduction.CHdegAt q (min (r - 1) (1 + (E - (q - r)))))
     (ne : (puncture D V u k).Nonempty)
-    (total : (puncture D V u k).card=k*r+E)
-    (area : k*r+E ≤ q*(min (r-1) (1+(E-(q-r))))) :
+    (total : (puncture D V u k).card = k * r+E)
+    (area : k * r + E ≤ q * (min (r - 1) (1 + (E - (q - r))))) :
     min r (q-E) ≤ (bfs D V u (k+1)).card := by
   have cap := puncture_deficit free hu time deg ch ne (total.trans_le area)
   omega

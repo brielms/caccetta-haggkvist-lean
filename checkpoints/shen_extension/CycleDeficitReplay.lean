@@ -5,32 +5,32 @@ namespace LeanCH.BR.LowShellCycleSelection
 open Finset BRq2 BRq3 BR45 BRsGen ExteriorPacking PhysicalCycleStock
 
 def FirstClaim {D V q r k b} (sel : Selection D V q r k b) (C : Finset ℕ) : Prop :=
-  ∃Y∈claims sel C,C⊆outN D V (sel.rep Y) ∧ ¬QFree D (outN D V (sel.rep Y)) (outN D V (sel.rep Y)).card
+  ∃Y ∈ claims sel C,C ⊆ outN D V (sel.rep Y) ∧ ¬QFree D (outN D V (sel.rep Y)) (outN D V (sel.rep Y)).card
 
-def RoutedClaim {D V q r} (sel : Selection D V q r 3 (3*r)) (C : Finset ℕ) : Prop :=
-  ∃Y,claims sel C={Y} ∧ QFree D (outN D V (sel.rep Y)) (outN D V (sel.rep Y)).card ∧ sel.pay Y=C ∧ omissions D V C r≤1 ∧
+def RoutedClaim {D V q r} (sel : Selection D V q r 3 (3 * r)) (C : Finset ℕ) : Prop :=
+  ∃Y,claims sel C={Y} ∧ QFree D (outN D V (sel.rep Y)) (outN D V (sel.rep Y)).card ∧ sel.pay Y=C ∧ omissions D V C r ≤ 1 ∧
     let Z := N3 D V (sel.rep Y)
     let B := bankIteration D V Z
-    ∃v∈C,Z⊆outN D V v ∧ (ball D V v 3).card=3*r+1 ∧ ∃k,k+2≤q ∧
-      (∀j≤k+1,(B j).card=r-1 ∧ ∀x∈B j,Rooted D V x (B j)) ∧
-      ∀x∈B k,3*r+2≤(ball D V x 3).card
+    ∃v ∈ C,Z ⊆ outN D V v ∧ (ball D V v 3).card=3*r+1 ∧ ∃k,k+2 ≤ q ∧
+      (∀j ≤ k+1,(B j).card=r-1 ∧ ∀x ∈ B j,Rooted D V x (B j)) ∧
+      ∀x ∈ B k,3*r+2 ≤ (ball D V x 3).card
 
 theorem routed_deficit {D V q r target} (free : QFree D V q) (reg : OutEq r D V)
-    (hr : 2≤r) (live : V.Nonempty) (sel : Selection D V q r 3 (3*r))
-    (regime : Room q r) (mixed : ShellBankOrders.MixedRoom q r) (size : V.card≤2*(3*r))
-    (one : r≤q+2) (fit : r+1<2*(q-1)) (dist : (r-(q+1))*(r-q)+3≤q)
-    (guard : ScoreRoom q r (r-1) target) (pay : 3*r<4+target)
-    (squeeze : CompressionRoom q r (r-1) (2*(r-1)+1) (3*(r-1)))
-    (order : V.card<(q+1)*(r-1)) (margin : 2*(r-q+1)<3*((q+1)-(r-(q+1))*(r-q))) :
-    ∃t : Selection D V q r 3 (3*r),t.rep=sel.rep ∧ ∃C∈booked t,shortfall t C (r-q) ∧
+    (hr : 2 ≤ r) (live : V.Nonempty) (sel : Selection D V q r 3 (3 * r))
+    (regime : Room q r) (mixed : ShellBankOrders.MixedRoom q r) (size : V.card ≤ 2 * (3 * r))
+    (one : r ≤ q + 2) (fit : r + 1 < 2*(q - 1)) (dist : (r - (q + 1)) * (r - q) + 3 ≤ q)
+    (guard : ScoreRoom q r (r - 1) target) (pay : 3 * r < 4+target)
+    (squeeze : CompressionRoom q r (r - 1) (2 * (r - 1) + 1) (3 * (r - 1)))
+    (order : V.card < (q + 1) * (r - 1)) (margin : 2 * (r - q + 1) < 3 * ((q + 1) - (r - (q + 1)) * (r - q))) :
+    ∃t : Selection D V q r 3 (3*r),t.rep=sel.rep ∧ ∃C ∈ booked t,shortfall t C (r-q) ∧
       (FirstClaim t C ∨ RoutedClaim t C) := by
   obtain ⟨t,eq,C,cm,bill,alternatives⟩ := marked_unpaid free reg (by omega) live sel regime mixed size one fit dist guard pay
   refine ⟨t,eq,C,cm,bill,?_⟩
   rcases alternatives with first|⟨Y,only,dag,yc,om,_,tiers⟩
   · exact Or.inl first
-  have yk : Y∈claims t C := only.symm ▸ mem_singleton_self Y
-  have cap : (r-q+1)*2^(omissions D V C r)≤2*(r-q+1) := by
-    have two : 2^(omissions D V C r)≤2^1 := Nat.pow_le_pow_right (by decide) om
+  have yk : Y ∈ claims t C := only.symm ▸ mem_singleton_self Y
+  have cap : (r-q+1)*2^(omissions D V C r) ≤ 2*(r-q+1) := by
+    have two : 2^(omissions D V C r) ≤ 2^1 := Nat.pow_le_pow_right (by decide) om
     have le := Nat.mul_le_mul_left (r-q+1) two
     simpa [Nat.mul_comm] using le
   have bounds := tiers.trans cap
@@ -43,15 +43,15 @@ theorem routed_deficit {D V q r target} (free : QFree D V q) (reg : OutEq r D V)
 /-- Every marked input, before or after descent, can instantiate the deficit
 on an exact thinning while preserving its chosen class representatives. -/
 structure OnRoutedDeficit (p : CHRuleCatalog.Input) : Prop where
-  on_graph : ∀q≤CHRuleCatalog.cutoff p,∀target,
-    Room q p.s → ShellBankOrders.MixedRoom q p.s → p.n≤2*(3*p.s) → p.s≤q+2 →
-    p.s+1<2*(q-1) → (p.s-(q+1))*(p.s-q)+3≤q →
+  on_graph : ∀q ≤ CHRuleCatalog.cutoff p,∀target,
+    Room q p.s → ShellBankOrders.MixedRoom q p.s → p.n ≤ 2*(3*p.s) → p.s ≤ q+2 →
+    p.s+1<2*(q-1) → (p.s-(q+1))*(p.s-q)+3 ≤ q →
     ScoreRoom q p.s (p.s-1) target → 3*p.s<4+target →
     CompressionRoom q p.s (p.s-1) (2*(p.s-1)+1) (3*(p.s-1)) →
     p.n<(q+1)*(p.s-1) → 2*(p.s-q+1)<3*((q+1)-(p.s-(q+1))*(p.s-q)) →
     ∀F,(∀a b,F a b=true → p.D a b=true) → OutEq p.s F (range p.n) →
       ∀sel : Selection F (range p.n) q p.s 3 (3*p.s),∃t : Selection F (range p.n) q p.s 3 (3*p.s),
-        t.rep=sel.rep ∧ ∃C∈booked t,shortfall t C (p.s-q) ∧ (FirstClaim t C ∨ RoutedClaim t C)
+        t.rep=sel.rep ∧ ∃C ∈ booked t,shortfall t C (p.s-q) ∧ (FirstClaim t C ∨ RoutedClaim t C)
 
 theorem routed_on_bad {p : CHRuleCatalog.Input} (bad : CHRuleCatalog.Bad p) : OnRoutedDeficit p := by
   constructor
@@ -67,10 +67,10 @@ attribute [aesop safe forward (immediate := [bad]) (rule_sets := [CHGraphFamilie
 structure RoutingRoom (q r n target : ℕ) : Prop where
   cycle : Room q r
   growth : ShellBankOrders.MixedRoom q r
-  small : n≤2*(3*r)
-  close : r≤q+2
+  small : n ≤ 2*(3*r)
+  close : r ≤ q+2
   space : r+1<2*(q-1)
-  distance : (r-(q+1))*(r-q)+3≤q
+  distance : (r-(q+1))*(r-q)+3 ≤ q
   score : ScoreRoom q r (r-1) target
   high : 3*r<4+target
   squeeze : CompressionRoom q r (r-1) (2*(r-1)+1) (3*(r-1))
@@ -81,7 +81,7 @@ structure RoutingRoom (q r n target : ℕ) : Prop where
 only; creating it cannot retrigger this producer on the same inputs. -/
 theorem native_deficit {D V q r target} (free : QFree D V q) (reg : OutEq r D V)
     (live : V.Nonempty) (ready : RoutingRoom q r V.card target) :
-    ∃t : Selection D V q r 3 (3*r),∃C∈booked t,shortfall t C (r-q) ∧
+    ∃t : Selection D V q r 3 (3*r),∃C ∈ booked t,shortfall t C (r-q) ∧
       (FirstClaim t C ∨ RoutedClaim t C) := by
   obtain ⟨hq,a,b,c,d,e,f,g⟩ := ready.cycle
   obtain ⟨sel⟩ := native_selection free hq reg a b c d e f g

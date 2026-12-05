@@ -8,11 +8,11 @@ arc when h is fixed. If that arc survives, charge their distinct first arcs. -/
 def charges (D G : CH.Digraph) (U : Finset ℕ) (p h : ℕ) : Finset (ℕ×ℕ) :=
   if G h p=true then inN D U h ×ˢ {h} else {(h,p)}
 
-private theorem separated {D G V U p} {i j : ℕ} (no_loop : D p p=false)
-    (ip : i∈inN D V p) (jp : j∈inN D V p) (ne : i≠j) :
+private theorem separated {D G V U p} {i j : ℕ} (no_loop : D p p = false)
+    (ip : i ∈ inN D V p) (jp : j ∈ inN D V p) (ne : i ≠ j) :
     Disjoint (charges D G U p i) (charges D G U p j) := by
-  have ni : i≠p := fun eq=>Bool.noConfusion (no_loop.symm.trans (eq ▸ (mem_inN.mp ip).2))
-  have nj : j≠p := fun eq=>Bool.noConfusion (no_loop.symm.trans (eq ▸ (mem_inN.mp jp).2))
+  have ni : i ≠ p := fun eq=>Bool.noConfusion (no_loop.symm.trans (eq ▸ (mem_inN.mp ip).2))
+  have nj : j ≠ p := fun eq=>Bool.noConfusion (no_loop.symm.trans (eq ▸ (mem_inN.mp jp).2))
   apply disjoint_left.mpr
   rintro ⟨x,y⟩ hi hj
   unfold charges at hi hj
@@ -25,18 +25,18 @@ private theorem separated {D G V U p} {i j : ℕ} (no_loop : D p p=false)
 /-- A lower bound that charges a shared closing arc just once. For each
 parent h of p take the lesser of the price of h→p and the total price of
 all u→h. Add these bounds across h and to the full initial omission set. -/
-theorem last_two {q D G V p U a b c d} (hq : 3≤q) (free : QFree D V q) (pv : p∈V)
-    (sub : U⊆V) (blocked : ∀u∈U,p∉ball G V u 2)
-    (an : ∀i∈V,0≤a i) (bn : ∀i∈V,0≤b i) (gap : cost q a b (lost D G V)=c-d) :
+theorem last_two {q D G V p U a b c d} (hq : 3 ≤ q) (free : QFree D V q) (pv : p ∈ V)
+    (sub : U ⊆ V) (blocked : ∀ u ∈ U, p ∉ ball G V u 2)
+    (an : ∀ i ∈ V, 0 ≤ a i) (bn : ∀ i ∈ V, 0 ≤ b i) (gap : cost q a b (lost D G V) = c - d) :
     cost q a b (initial D G V p) +
-      ∑h∈inN D V p,min ((q:ℚ)*a h*b p) ((q:ℚ)*mass (inN D U h) a*b h) ≤ c-d := by
+      ∑h ∈ inN D V p,min ((q:ℚ)*a h*b p) ((q:ℚ)*mass (inN D U h) a*b h) ≤ c-d := by
   classical
   let P := inN D V p
   let L := charges D G U p
-  have actual (h) (hp : h∈P) : L h⊆lost D G V := by
+  have actual (h) (hp : h ∈ P) : L h ⊆ lost D G V := by
     obtain ⟨hv,hp'⟩ := mem_inN.mp hp
     rintro ⟨i,j⟩ arc
-    change _∈charges D G U p h at arc
+    change _ ∈ charges D G U p h at arc
     unfold charges at arc
     split at arc
     · rename_i kept
@@ -54,8 +54,8 @@ theorem last_two {q D G V p U a b c d} (hq : 3≤q) (free : QFree D V q) (pv : p
     rintro ⟨i,j⟩ e inside
     obtain ⟨h,hp,arc⟩ := mem_biUnion.mp inside
     obtain ⟨hv,hp'⟩ := mem_inN.mp hp
-    have tail : i∈insert p (outN D V p) := (mem_filter.mp e).2
-    change _∈charges D G U p h at arc
+    have tail : i ∈ insert p (outN D V p) := (mem_filter.mp e).2
+    change _ ∈ charges D G U p h at arc
     unfold charges at arc
     split at arc
     · obtain ⟨iu,ih⟩ := mem_inN.mp (mem_product.mp arc).1
@@ -67,7 +67,7 @@ theorem last_two {q D G V p U a b c d} (hq : 3≤q) (free : QFree D V q) (pv : p
       rcases mem_insert.mp tail with rfl|ph
       · exact free _ 1 (by omega) (by omega) (.step pv hp' (.refl _))
       · exact free p 2 (by omega) (by omega) (.step hv (mem_outN.mp ph).2 (.step pv hp' (.refl _)))
-  have lower (h) : min ((q:ℚ)*a h*b p) ((q:ℚ)*mass (inN D U h) a*b h)≤cost q a b (L h) := by
+  have lower (h) : min ((q:ℚ)*a h*b p) ((q:ℚ)*mass (inN D U h) a*b h) ≤ cost q a b (L h) := by
     dsimp only [L,charges]
     split
     · simpa only [rectangle,mass,sum_singleton] using

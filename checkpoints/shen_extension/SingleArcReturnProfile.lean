@@ -5,8 +5,8 @@ namespace LeanCH.BR.Closure.SingleArcReturnProfile
 open Finset BRq2 BRq3 BR45 WeightedSD ShortestCycleWeights FirstPacketBarrier MarkedCyclePeeling
 
 private theorem split_walk {V : Finset ℕ} {D E : CH.Digraph} {a b x y n : ℕ}
-    (only : ∀ i ∈ V, ∀ j ∈ V, D i j=true → E i j=true ∨ (i=a ∧ j=b))
-    (w : Walk D V x y n) (hx : x∈V) :
+    (only : ∀ i ∈ V, ∀ j ∈ V, D i j = true → E i j = true ∨ (i = a ∧ j = b))
+    (w : Walk D V x y n) (hx : x ∈ V) :
     Walk E V x y n ∨ ∃ t<n, Walk D V x a t := by
   induction w with
   | refl x => exact Or.inl (.refl x)
@@ -26,12 +26,12 @@ noncomputable def profile (q : ℕ) (E : CH.Digraph) (V : Finset ℕ) (x : ℕ) 
 through radius q. At radius q-1 its complement is its native in-neighborhood. -/
 theorem balls {D E : CH.Digraph} {V : Finset ℕ} {q a b : ℕ} (hq : 1 ≤ q)
     (free : QFree D V q) (sat : BRsub.Sat q D V)
-    (sub : ∀ i j, E i j=true → D i j=true)
-    (only : ∀ i ∈ V, ∀ j ∈ V, D i j=true → E i j=true ∨ (i=a ∧ j=b))
-    {v : ℕ} (hv : v∈V) (av : D a v=true) :
+    (sub : ∀ i j, E i j = true → D i j = true)
+    (only : ∀ i ∈ V, ∀ j ∈ V, D i j = true → E i j = true ∨ (i = a ∧ j = b))
+    {v : ℕ} (hv : v ∈ V) (av : D a v = true) :
     (∀ t ≤ q, ball E V v t = ball D V v t) ∧
       ball E V v (q-1) = V \ inN D V v := by
-  have same (t : ℕ) (ht : t≤q) : ball E V v t = ball D V v t := by
+  have same (t : ℕ) (ht : t ≤ q) : ball E V v t = ball D V v t := by
     apply Subset.antisymm (ball_sub sub)
     intro k hk
     obtain ⟨kv,l,lo,path⟩ := mem_ball.mp hk
@@ -50,10 +50,10 @@ theorem balls {D E : CH.Digraph} {V : Finset ℕ} {q a b : ℕ} (hq : 1 ≤ q)
     obtain ⟨kv,off⟩ := mem_sdiff.mp h
     exact sat v hv k kv (fun ed => off (mem_inN.mpr ⟨kv,ed⟩))
 
-private theorem jump {D E : CH.Digraph} {V : Finset ℕ} {q : ℕ} (hq : 1≤q)
+private theorem jump {D E : CH.Digraph} {V : Finset ℕ} {q : ℕ} (hq : 1 ≤ q)
     (free : QFree D V q) (sat : BRsub.Sat q D V) (a b : V)
-    (ab : D a b=true) (off : E a b=false) (sub : ∀ i j, E i j=true → D i j=true)
-    (only : ∀ i ∈ V, ∀ j ∈ V, D i j=true → E i j=true ∨ (i=a.val ∧ j=b.val)) :
+    (ab : D a b = true) (off : E a b = false) (sub : ∀ i j, E i j = true → D i j = true)
+    (only : ∀ i ∈ V, ∀ j ∈ V, D i j = true → E i j = true ∨ (i = a.val ∧ j = b.val)) :
     profile q E V b + 1 = V.card ∧ ∀ v : V, E a v=true → profile q E V v = V.card := by
   have cut (v : V) (av : D a v=true) :
       (ball E V v (q-1)).card + (inN D V v).card = V.card := by
@@ -87,7 +87,7 @@ private theorem jump {D E : CH.Digraph} {V : Finset ℕ} {q : ℕ} (hq : 1≤q)
 
 /-- For a singleton native insertion, both orientations have a jump of
 exactly one, at every old successor and every old predecessor respectively. -/
-theorem at_singleton {q n} (X : Model q n) (hq : 1≤q) (F : Family)
+theorem at_singleton {q n} (X : Model q n) (hq : 1 ≤ q) (F : Family)
     (f : SharedArcFlatCut.Missing X F) (single : ∀ g : SharedArcFlatCut.Missing X F, g=f) :
     let E := graph X.D F
     let a := f.val.1
@@ -99,7 +99,7 @@ theorem at_singleton {q n} (X : Model q n) (hq : 1≤q) (F : Family)
   intro E a b
   have sub (i j) (ed : E i j=true) : X.D i j=true := by
     obtain ⟨_,h⟩ := active.mp ed; exact (mem_col.mp h).2.2.2
-  have only (i) (hi : i∈X.V) (j) (hj : j∈X.V) (ed : X.D i j=true) :
+  have only (i) (hi : i ∈ X.V) (j) (hj : j ∈ X.V) (ed : X.D i j=true) :
       E i j=true ∨ (i=a.val ∧ j=b.val) := by
     by_cases old : E i j=true
     · exact Or.inl old
@@ -114,15 +114,15 @@ theorem at_singleton {q n} (X : Model q n) (hq : 1≤q) (F : Family)
 
 /-- Failure of either one-unit jump supplies a second actual native arc
 outside the old family, without knowing the degrees or the flat laws. -/
-theorem second_arc {q n} (X : Model q n) (hq : 1≤q) (F : Family)
+theorem second_arc {q n} (X : Model q n) (hq : 1 ≤ q) (F : Family)
     (f : SharedArcFlatCut.Missing X F)
     (fail : let E := graph X.D F
             let a := f.val.1
             let b := f.val.2
-            (∃ v : X.V, E a v=true ∧ profile q E X.V v ≠ profile q E X.V b + 1) ∨
-            (∃ k : X.V, E k b=true ∧ profile q (fun i j => E j i) X.V k ≠
+            (∃ v : X.V, E a v = true ∧ profile q E X.V v ≠ profile q E X.V b + 1) ∨
+            (∃ k : X.V, E k b = true ∧ profile q (fun i j => E j i) X.V k ≠
               profile q (fun i j => E j i) X.V a + 1)) :
-    ∃ g : SharedArcFlatCut.Missing X F, g≠f := by
+    ∃ g : SharedArcFlatCut.Missing X F, g ≠ f := by
   classical
   by_contra! single
   obtain ⟨⟨head,successors⟩,⟨tail,parents⟩⟩ := at_singleton X hq F f single

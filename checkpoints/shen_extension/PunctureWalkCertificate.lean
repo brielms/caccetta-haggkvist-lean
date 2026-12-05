@@ -8,7 +8,7 @@ open SingleArcPunctureSign
 open scoped Matrix
 
 theorem split_sum {I : Type*} [Fintype I] [DecidableEq I] (a b : I)
-    (ab : a≠b) (g : I→ℝ) : (∑i,g i)=g a+g b+∑i : rest a b,g i.val := by
+    (ab : a ≠ b) (g : I → ℝ) : (∑i,g i)=g a+g b+∑i : rest a b,g i.val := by
   rw [sum_coe_sort]
   have A := sum_erase_add (s:=univ) g (mem_univ a)
   have B := sum_erase_add (s:=univ.erase a) g (mem_erase.mpr ⟨ab.symm,mem_univ b⟩)
@@ -18,9 +18,9 @@ theorem split_sum {I : Type*} [Fintype I] [DecidableEq I] (a b : I)
 centered matrix; the change of size q in its (a,b) entry is accounted for
 by the balance equation on column b. -/
 private theorem restrict_row {I : Type*} [Fintype I] [DecidableEq I]
-    (C : Matrix I I ℝ) (a b : I) (ab : a≠b) (q : ℝ) (qn : q-1≠0)
-    (aa : C a a=0) (bb : C b b=0) (off : C a b= -1) (back : C b a= -1)
-    (x : I→ℝ) (bal : (x ᵥ* C) b= -q*x a) (j : rest a b) :
+    (C : Matrix I I ℝ) (a b : I) (ab : a ≠ b) (q : ℝ) (qn : q - 1 ≠ 0)
+    (aa : C a a = 0) (bb : C b b = 0) (off : C a b = -1) (back : C b a = -1)
+    (x : I → ℝ) (bal : (x ᵥ* C) b = -q * x a) (j : rest a b) :
     ((fun i : rest a b => x i.val) ᵥ* reduced C a b (q-1)) j=
       (x ᵥ* C) j.val+(x ᵥ* C) a*C b j.val := by
   let inner (t : I) := ∑i : rest a b,x i.val*C i.val t
@@ -71,7 +71,7 @@ private theorem no_power (d : ℕ) (i j : V) (no : ¬Walk E V i j d) :
     (step q E V ^ d) i j=0 := by
   induction d generalizing i with
   | zero =>
-    have ne : i≠j := by rintro rfl; exact no (.refl _)
+    have ne : i ≠ j := by rintro rfl; exact no (.refl _)
     simp [ne]
   | succ d ih =>
     rw [pow_succ',mul_apply]
@@ -82,13 +82,13 @@ private theorem no_power (d : ℕ) (i j : V) (no : ¬Walk E V i j d) :
     · simp [step_entry,ed]
 
 noncomputable def walkSum (V : Finset ℕ) (m : ℕ) : Matrix V V ℝ :=
-  ∑d∈range m,step q E V ^ d
+  ∑d ∈ range m,step q E V ^ d
 
 /-- A native approach of length s excludes every old return of length
 less than m as soon as s+m≤q+1. The approach may use other native arcs. -/
 theorem zero_after_path {D : CH.Digraph} (free : QFree D V q)
-    (sub : ∀x y,E x y=true → D x y=true) {x y : V} {s m : ℕ}
-    (path : Walk D V y x s) (sp : 0<s) (budget : s+m≤q+1) : walkSum q E V m x y=0 := by
+    (sub : ∀ x y, E x y = true → D x y = true) {x y : V} {s m : ℕ}
+    (path : Walk D V y x s) (sp : 0 < s) (budget : s + m ≤ q + 1) : walkSum q E V m x y=0 := by
   simp only [walkSum,Matrix.sum_apply]
   apply sum_eq_zero
   intro d hd
@@ -100,8 +100,8 @@ theorem zero_after_path {D : CH.Digraph} (free : QFree D V q)
 /-- A return along an existing host arc would close a globally forbidden
 short walk. This applies to every coefficient before the chosen horizon. -/
 theorem prefix_zero {D : CH.Digraph} (free : QFree D V q)
-    (sub : ∀x y,E x y=true → D x y=true) {x y : V} (edge : D y x=true)
-    {m : ℕ} (short : m≤q) : walkSum q E V m x y=0 := by
+    (sub : ∀ x y, E x y = true → D x y = true) {x y : V} (edge : D y x = true)
+    {m : ℕ} (short : m ≤ q) : walkSum q E V m x y=0 := by
   exact zero_after_path q E free sub (Walk.step x.property edge (.refl _)) (by decide) (by omega)
 
 /-- The full signed row obtained by launching from b with coefficient t
@@ -125,11 +125,11 @@ theorem probe_row (m : ℕ) (t : ℝ) (v b j : V) :
   rw [tel]; rfl
 
 /-- Signed mass to remove in the direction of the flat column law. -/
-noncomputable def price (a b v : V) (m : ℕ) (t : ℝ) (p : ℕ→ℚ) :=
+noncomputable def price (a b v : V) (m : ℕ) (t : ℝ) (p : ℕ → ℚ) :=
   (boundary q E m t v b b-∑i,probe q E m t v b i)/((q:ℝ)*(p a:ℝ))
 
 /-- The projected row on the proper puncture. -/
-noncomputable def candidate (a b v : V) (m : ℕ) (t : ℝ) (p : ℕ→ℚ) (i : rest a b) :=
+noncomputable def candidate (a b v : V) (m : ℕ) (t : ℝ) (p : ℕ → ℚ) (i : rest a b) :=
   probe q E m t v b i.val-price q E a b v m t p*(p i.val:ℝ)
 
 /-- The column residual after eliminating both endpoints. It uses the
@@ -142,14 +142,14 @@ end Walks
 
 /-- Discharge all support equalities using only inverse signs on rows
 outside the permitted source set. The coordinate at k can only increase. -/
-theorem repair {I : Type*} [Fintype I] [DecidableEq I] {B J : Matrix I I ℝ} (right : B*J=1)
-    (S : I→Prop) (k : I) (y : I→ℝ) (live : 0<y k) (le : ∀j,(y ᵥ* B) j≤0)
-    (outside : ∀j,¬S j → 0≤J j k) :
-    ∃z : I→ℝ,0<z k ∧ (∀j,(z ᵥ* B) j≤0) ∧ (∀j,¬S j → (z ᵥ* B) j=0) := by
+theorem repair {I : Type*} [Fintype I] [DecidableEq I] {B J : Matrix I I ℝ} (right : B * J = 1)
+    (S : I → Prop) (k : I) (y : I → ℝ) (live : 0 < y k) (le : ∀ j, (y ᵥ* B) j ≤ 0)
+    (outside : ∀ j, ¬S j → 0 ≤ J j k) :
+    ∃z : I→ℝ,0<z k ∧ (∀j,(z ᵥ* B) j ≤ 0) ∧ (∀j,¬S j → (z ᵥ* B) j=0) := by
   classical
   let h (i : I) := if S i then 0 else (y ᵥ* B) i
   let z := y-h ᵥ* J
-  have hk : (h ᵥ* J) k≤0 := by
+  have hk : (h ᵥ* J) k ≤ 0 := by
     apply sum_nonpos
     intro i _
     by_cases si : S i
@@ -157,22 +157,22 @@ theorem repair {I : Type*} [Fintype I] [DecidableEq I] {B J : Matrix I I ℝ} (r
     · simpa only [h,ite_eq_right si] using mul_nonpos_of_nonpos_of_nonneg (le i) (outside i si)
   have eq : z ᵥ* B=y ᵥ* B-h := by
     rw [show z=y-h ᵥ* J from rfl,sub_vecMul,vecMul_vecMul,mul_eq_one_comm.mp right,vecMul_one]
-  refine ⟨z,lt_of_lt_of_le live (by change y k≤y k-(h ᵥ* J) k; linarith),?_,?_⟩
+  refine ⟨z,lt_of_lt_of_le live (by change y k ≤ y k-(h ᵥ* J) k; linarith),?_,?_⟩
   · intro j; rw [eq]; by_cases sj : S j <;> simp [h,sj,le j]
   · intro j sj; rw [eq]; simp [h,sj]
 
 section Native
-variable {q n : ℕ} (X : Model q n) (hq : 2≤q) (F : Family)
-  {w p : ℕ→ℚ} (pos : ∀i∈X.V,0<w i ∧ 0<p i) (wm : mass X.V w=1)
-  (wr : ∀i∈X.V,WeightedSD.row q (graph X.D F) X.V w i=1)
-  (pc : ∀i∈X.V,WeightedSD.col q (graph X.D F) X.V p i=1)
+variable {q n : ℕ} (X : Model q n) (hq : 2 ≤ q) (F : Family)
+  {w p : ℕ → ℚ} (pos : ∀ i ∈ X.V, 0 < w i ∧ 0 < p i) (wm : mass X.V w = 1)
+  (wr : ∀ i ∈ X.V, WeightedSD.row q (graph X.D F) X.V w i = 1)
+  (pc : ∀ i ∈ X.V, WeightedSD.col q (graph X.D F) X.V p i = 1)
 
 include hq pos wm wr pc in
 /-- Both the coordinate at each old parent and the residual on every
 puncture column are explicit. The projection formula has no terminal
 inequality or vanishing assumption on the last walk layer. -/
-theorem accounts (f : SharedArcFlatCut.Missing X F) (v : X.V) (m : ℕ) (short : m≤q) (t : ℝ)
-    (reach : ∃s,0<s ∧ s+m≤q+1 ∧ Walk X.D X.V f.val.1 v s) :
+theorem accounts (f : SharedArcFlatCut.Missing X F) (v : X.V) (m : ℕ) (short : m ≤ q) (t : ℝ)
+    (reach : ∃ s, 0 < s ∧ s + m ≤ q + 1 ∧ Walk X.D X.V f.val.1 v s) :
     let E := graph X.D F
     let a := f.val.1
     let b := f.val.2
@@ -190,7 +190,7 @@ theorem accounts (f : SharedArcFlatCut.Missing X F) (v : X.V) (m : ℕ) (short :
   let d := price q E a b v m t p
   let x := y-d • P
   have edge (i j) (ed : E i j=true) : X.D i j=true := (mem_col.mp (active.mp ed).choose_spec).2.2.2
-  have ab : a≠b := by
+  have ab : a ≠ b := by
     intro e
     have ed : X.D a b=true := f.property.1
     rw [e] at ed
@@ -227,7 +227,7 @@ theorem accounts (f : SharedArcFlatCut.Missing X F) (v : X.V) (m : ℕ) (short :
       (by simp [C,R,excess,realMatrix_entry,ab.symm,back]) x bal j
     change ((fun i : rest a b => x i.val) ᵥ* reduced C a b ((q:ℝ)-1)) j=_
     rw [h,prod,prod]
-    have bj : b≠j.val := (inside j).2.symm
+    have bj : b ≠ j.val := (inside j).2.symm
     change u j.val-M+(u a-M)*C b j.val=u j.val-u a+(u a-M)*_
     simp only [C,excess,R,realMatrix_entry,ite_eq_right bj,zero_add]
     ring
@@ -245,7 +245,7 @@ theorem native_right (f : SharedArcFlatCut.Missing X F) :
     puncture q E a b * Matrix.of (fun i j : rest a b => T i.val j.val/((q:ℝ)*(p a:ℝ)*(w b:ℝ)))=1 := by
   intro E a b
   have edge (i j) (ed : E i j=true) : X.D i j=true := (mem_col.mp (active.mp ed).choose_spec).2.2.2
-  have ab : a≠b := by
+  have ab : a ≠ b := by
     intro e
     have ed : X.D a b=true := f.property.1
     rw [e] at ed
@@ -261,16 +261,16 @@ include hq pos wm wr pc in
 actual signed puncture certificate. No outside-support equalities need
 to be supplied by the caller. -/
 theorem certificate (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Missing X F)
-    (v : X.V) (m : ℕ) (short : m≤q) (t : ℝ)
-    (reach : ∃s,0<s ∧ s+m≤q+1 ∧ Walk X.D X.V f.val.1 v s)
-    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true)
-    (gain : 0< -walkSum q (graph X.D F) X.V m v k.val-price q (graph X.D F) f.val.1 f.val.2 v m t p*(p k.val:ℝ))
-    (terminal : ∀j,residual q (graph X.D F) f.val.1 f.val.2 v m t j≤0) :
+    (v : X.V) (m : ℕ) (short : m ≤ q) (t : ℝ)
+    (reach : ∃ s, 0 < s ∧ s + m ≤ q + 1 ∧ Walk X.D X.V f.val.1 v s)
+    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true)
+    (gain : 0 < -walkSum q (graph X.D F) X.V m v k.val - price q (graph X.D F) f.val.1 f.val.2 v m t p * (p k.val : ℝ))
+    (terminal : ∀ j, residual q (graph X.D F) f.val.1 f.val.2 v m t j ≤ 0) :
     let E := graph X.D F
     let a := f.val.1
     let b := f.val.2
-    ∃z : rest a b→ℝ,0<z k ∧ (∀i,(z ᵥ* puncture q E a b) i≤0) ∧
-      (∀i,E a i.val≠true → (z ᵥ* puncture q E a b) i=0) := by
+    ∃z : rest a b→ℝ,0<z k ∧ (∀i,(z ᵥ* puncture q E a b) i ≤ 0) ∧
+      (∀i,E a i.val ≠ true → (z ᵥ* puncture q E a b) i=0) := by
   intro E a b
   have acc := accounts X hq F pos wm wr pc f v m short t reach
   apply repair (native_right X hq F pos wm wr pc f) (fun j => E a j.val=true) k (candidate q E a b v m t p)
@@ -284,11 +284,11 @@ include hq pos wm wr pc in
 /-- The resulting negative entry lies in the column of the chosen old
 parent k. Its old-successor row can differ from the launch vertex v. -/
 theorem sign (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Missing X F)
-    (v : X.V) (m : ℕ) (short : m≤q) (t : ℝ)
-    (reach : ∃s,0<s ∧ s+m≤q+1 ∧ Walk X.D X.V f.val.1 v s)
-    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true)
-    (gain : 0< -walkSum q (graph X.D F) X.V m v k.val-price q (graph X.D F) f.val.1 f.val.2 v m t p*(p k.val:ℝ))
-    (terminal : ∀j,residual q (graph X.D F) f.val.1 f.val.2 v m t j≤0) :
+    (v : X.V) (m : ℕ) (short : m ≤ q) (t : ℝ)
+    (reach : ∃ s, 0 < s ∧ s + m ≤ q + 1 ∧ Walk X.D X.V f.val.1 v s)
+    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true)
+    (gain : 0 < -walkSum q (graph X.D F) X.V m v k.val - price q (graph X.D F) f.val.1 f.val.2 v m t p * (p k.val : ℝ))
+    (terminal : ∀ j, residual q (graph X.D F) f.val.1 f.val.2 v m t j ≤ 0) :
     ∃s : X.V, graph X.D F f.val.1 s=true ∧ test (realMatrix q (graph X.D F) X.V)⁻¹
       (fun i : X.V => (w i:ℝ)) (fun i : X.V => (p i:ℝ)) q f.val.1 f.val.2 s k.val<0 := by
   have cert := certificate X hq F pos wm wr pc small f v m short t reach k kb gain terminal
@@ -302,9 +302,9 @@ theorem sign (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Missing 
 
 /-- One vector on the puncture must satisfy every row equation at
 once. The graph data for t=0 and t=1 suffice for this finite test. -/
-def Fits {V : Finset ℕ} (q : ℕ) (D E : CH.Digraph) (a b : V) (p : ℕ→ℚ)
-    (k : rest a b) (μ : rest a b→ℝ) : Prop :=
-  ∀v : V,∀m≤q,(∃s,0<s ∧ s+m≤q+1 ∧ Walk D V a v s) → ∀t : ℝ,t=0 ∨ t=1 →
+def Fits {V : Finset ℕ} (q : ℕ) (D E : CH.Digraph) (a b : V) (p : ℕ → ℚ)
+    (k : rest a b) (μ : rest a b → ℝ) : Prop :=
+  ∀v : V,∀m ≤ q,(∃s,0<s ∧ s+m ≤ q+1 ∧ Walk D V a v s) → ∀t : ℝ,t=0 ∨ t=1 →
     (∑j : rest a b,residual q E a b v m t j*μ j)=
       -walkSum q E V m v k.val-price q E a b v m t p*(p k.val:ℝ)
 
@@ -312,7 +312,7 @@ include hq pos wm wr pc in
 /-- The scaled interior tensor column solves the walk moment system
 identically, without any sign assumption or smaller-order inference. -/
 theorem column_fits (f : SharedArcFlatCut.Missing X F)
-    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true) :
+    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true) :
     let E := graph X.D F
     let a := f.val.1
     let b := f.val.2
@@ -334,7 +334,7 @@ successor, or one strictly positive vector simultaneously fits every
 finite walk equation. Only positivity outside the target rectangle is
 used to localize the first alternative. -/
 theorem sign_or_fit (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Missing X F)
-    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true) :
+    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true) :
     let E := graph X.D F
     let a := f.val.1
     let b := f.val.2
@@ -361,13 +361,13 @@ include hq pos wm wr pc in
 coordinate at the inserted head is fixed by the old flat column law.
 The feasibility statement itself contains no matrix inverse. -/
 theorem common_column (small : SmallerSmallRow q X.V.card) (f : SharedArcFlatCut.Missing X F)
-    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true) :
+    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true) :
     let E := graph X.D F
     let a := f.val.1
     let b := f.val.2
     ∃h : X.V→ℚ, (∀i,0<h i) ∧ (q:ℚ)*p a*h b=p k.val ∧
       Fits q X.D E a b p k (fun j => (h j.val:ℝ)) ∧
-      ∀S⊆X.V,2≤S.card → S≠X.V → SingleArcTensorMerge.cut q X.D X.V S h<0 := by
+      ∀S ⊆ X.V,2 ≤ S.card → S ≠ X.V → SingleArcTensorMerge.cut q X.D X.V S h<0 := by
   intro E a b
   let H := (SingleArcTensorMerge.center q (insertArc E a b) X.V)⁻¹
   let T := test (realMatrix q E X.V)⁻¹ (fun i : X.V => (w i:ℝ)) (fun i : X.V => (p i:ℝ)) q a b
@@ -422,14 +422,14 @@ include pos wm wr pc in
 other than the endpoints either escapes the heads of b, or is reached with
 multiplicity at least the entire out-degree of v. This applies whenever
 the fraction of v's first arcs that route to b is below 1/q. -/
-theorem two_step_escape (three : 3≤q) (small : SmallerSmallRow q X.V.card)
-    (f : SharedArcFlatCut.Missing X F) (v : X.V) (vb : v≠f.val.2)
-    (reach : ∃s,0<s ∧ s+2≤q ∧ Walk X.D X.V f.val.1 v s)
-    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2=true) (vk : v≠k.val)
-    (thin : q*count (graph X.D F) X.V 2 v f.val.2<degree (graph X.D F) v) :
+theorem two_step_escape (three : 3 ≤ q) (small : SmallerSmallRow q X.V.card)
+    (f : SharedArcFlatCut.Missing X F) (v : X.V) (vb : v ≠ f.val.2)
+    (reach : ∃ s, 0 < s ∧ s + 2 ≤ q ∧ Walk X.D X.V f.val.1 v s)
+    (k : rest f.val.1 f.val.2) (kb : graph X.D F k.val f.val.2 = true) (vk : v ≠ k.val)
+    (thin : q * count (graph X.D F) X.V 2 v f.val.2 < degree (graph X.D F) v) :
     let E := graph X.D F
     ∃j : rest f.val.1 f.val.2,0<count E X.V 2 v j.val ∧
-      (E f.val.2 j.val=false ∨ degree E v≤count E X.V 2 v j.val) := by
+      (E f.val.2 j.val=false ∨ degree E v ≤ count E X.V 2 v j.val) := by
   intro E
   let a := f.val.1
   let b := f.val.2
@@ -438,7 +438,7 @@ theorem two_step_escape (three : 3≤q) (small : SmallerSmallRow q X.V.card)
   have q0 : (0:ℝ)<q := zero_lt_one.trans qpos
   have edge (i j) (ed : E i j=true) : X.D i j=true := (mem_col.mp (active.mp ed).choose_spec).2.2.2
   obtain ⟨s,sp,budget,path⟩ := reach
-  have va : v≠a := by
+  have va : v ≠ a := by
     intro e
     have ret : Walk X.D X.V a v s := path
     rw [e] at ret
@@ -450,8 +450,8 @@ theorem two_step_escape (three : 3≤q) (small : SmallerSmallRow q X.V.card)
   have ub := boundary_two q E v b b
   rw [one_apply_ne vb,sub_zero] at ub
   have den : 0<(q:ℝ)*(p a:ℝ) := mul_pos q0 (by exact_mod_cast (pos a a.property).2)
-  have dlt : (q:ℝ)*(count E X.V 2 v b:ℝ)+1≤(d:ℝ) := by
-    exact_mod_cast (show q*count E X.V 2 v b+1≤d from thin)
+  have dlt : (q:ℝ)*(count E X.V 2 v b:ℝ)+1 ≤ (d:ℝ) := by
+    exact_mod_cast (show q*count E X.V 2 v b+1 ≤ d from thin)
   have debit : price q E a b v 2 0 p<0 := by
     apply div_neg_of_neg_of_pos _ den
     rw [ub,mass_two]
@@ -462,9 +462,9 @@ theorem two_step_escape (three : 3≤q) (small : SmallerSmallRow q X.V.card)
     rw [walkSum_two,one_apply_ne vk,zero_add]
     by_cases ed : E v k.val=true <;> simp only [ed,ite_true,Bool.false_eq_true,ite_false] <;> linarith
   by_contra! none
-  have terminal (j : rest a b) : residual q E a b v 2 0 j≤0 := by
+  have terminal (j : rest a b) : residual q E a b v 2 0 j ≤ 0 := by
     let c := count E X.V 2 v j.val
-    have diag : 0≤(1:Matrix X.V X.V ℝ) v j.val := by simp only [one_apply]; split <;> norm_num
+    have diag : 0 ≤ (1:Matrix X.V X.V ℝ) v j.val := by simp only [one_apply]; split <;> norm_num
     rw [residual,ua,boundary_two,mass_two,sub_zero,zero_sub]
     by_cases hit : 0<c
     · have nj := none j hit
@@ -472,14 +472,14 @@ theorem two_step_escape (three : 3≤q) (small : SmallerSmallRow q X.V.card)
         cases h : E b j.val with
         | false => exact (nj.1 h).elim
         | true => rfl
-      have low : (c:ℝ)+1≤(d:ℝ) := by exact_mod_cast (show c+1≤d by simpa [c,d] using nj.2)
+      have low : (c:ℝ)+1 ≤ (d:ℝ) := by exact_mod_cast (show c+1 ≤ d by simpa [c,d] using nj.2)
       rw [ite_eq_left adj]
-      change (q:ℝ)^2*c-_+(-((q:ℝ)*d-1))*(q:ℝ)≤0
+      change (q:ℝ)^2*c-_+(-((q:ℝ)*d-1))*(q:ℝ) ≤ 0
       nlinarith only [mul_le_mul_of_nonneg_left low (sq_nonneg (q:ℝ)),diag,
         mul_nonneg (sub_nonneg.mpr qpos.le) q0.le]
     · have zero : count E X.V 2 v j.val=0 := Nat.eq_zero_of_not_pos hit
-      have dpos : (1:ℝ)≤d := by exact_mod_cast (show 1≤d from Nat.zero_lt_of_lt thin)
-      have masspos : 0≤(q:ℝ)*d-1 := by nlinarith only [mul_le_mul_of_nonneg_left dpos q0.le,qpos]
+      have dpos : (1:ℝ) ≤ d := by exact_mod_cast (show 1 ≤ d from Nat.zero_lt_of_lt thin)
+      have masspos : 0 ≤ (q:ℝ)*d-1 := by nlinarith only [mul_le_mul_of_nonneg_left dpos q0.le,qpos]
       rw [zero,Nat.cast_zero,mul_zero]
       by_cases ed : E b j.val=true <;> simp only [ed,ite_true,Bool.false_eq_true,ite_false] <;>
         nlinarith only [diag,mul_nonneg masspos q0.le]

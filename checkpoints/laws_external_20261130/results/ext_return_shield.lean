@@ -9,7 +9,7 @@ the next shell in at most two steps. A sink among r first heads has r fresh
 second heads, all different from the starting vertex. -/
 theorem escape_two {D : CH.Digraph} {V A W : Finset ℕ} {q r y : ℕ}
     (free : QFree D V q) (r1 : 1 ≤ r) (q2 : 2 ≤ q) (rq : r ≤ q) (av : A ⊆ V)
-    (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (small : A.card ≤ 2*r)
+    (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (small : A.card ≤ 2 * r)
     (stay : ∀ x ∈ A, outN D V x ⊆ A ∪ W) (ya : y ∈ A) :
     ∃ w ∈ W, ∃ n ≤ 2, Walk D V y w n := by
   classical
@@ -42,8 +42,8 @@ theorem escape_two {D : CH.Digraph} {V A W : Finset ℕ} {q r y : ℕ}
 the prefix order and the width of the shell under test. -/
 theorem proper_at_four {D : CH.Digraph} {V : Finset ℕ} {u q r a : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r5 : 5 ≤ r) (rq : r ≤ q) (aq : a+3 ≤ q) (wide : r ≤ (bfs D V u (a+2)).card)
-    (bill : (puncture D V u (a+1)).card + ((bfs D V u (a+2)).card+4-r)*4 ≤ q*4) :
+    (r5 : 5 ≤ r) (rq : r ≤ q) (aq : a + 3 ≤ q) (wide : r ≤ (bfs D V u (a + 2)).card)
+    (bill : (puncture D V u (a + 1)).card + ((bfs D V u (a + 2)).card + 4 - r) * 4 ≤ q * 4) :
     (Tl D V (bfs D V u) (a+2)).card < (bfs D V u (a+2)).card := by
   classical
   let L := bfs D V u
@@ -79,10 +79,10 @@ If the successor is strictly narrow, its complement has order >q, so the
 closure is actually empty and the wide shell points to the entire successor. -/
 theorem short_prefix_fan {D : CH.Digraph} {V : Finset ℕ} {u q r a : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (aq : a+3 ≤ q)
-    (early : (puncture D V u (a+1)).card ≤ 2*r)
-    (wide : (bfs D V u (a+2)).card=q+1)
-    (narrow : (bfs D V u (a+3)).card+1 ≤ r) :
+    (r10 : 10 ≤ r) (rq : r ≤ q) (aq : a + 3 ≤ q)
+    (early : (puncture D V u (a + 1)).card ≤ 2 * r)
+    (wide : (bfs D V u (a + 2)).card = q + 1)
+    (narrow : (bfs D V u (a + 3)).card + 1 ≤ r) :
     ∀ w ∈ bfs D V u (a+2), ∀ z ∈ bfs D V u (a+3), D w z=true := by
   classical
   let L := bfs D V u
@@ -111,7 +111,7 @@ theorem short_prefix_fan {D : CH.Digraph} {V : Finset ℕ} {u q r a : ℕ}
   exact fun w hw z hz => (mem_outN.mp (fan w hw hz)).2
 
 private theorem fan_depth {D : CH.Digraph} {V : Finset ℕ} {u a : ℕ} (hu : u ∈ V)
-    (fan : ∀ w ∈ bfs D V u (a+2), ∀ z ∈ bfs D V u (a+3), D w z=true) :
+    (fan : ∀ w ∈ bfs D V u (a + 2), ∀ z ∈ bfs D V u (a + 3), D w z = true) :
     ∀ i, 1 ≤ i → ∀ w ∈ bfs D V u (a+2), ∀ z ∈ bfs D V u (a+2+i), Walk D V w z i := by
   intro i i1; induction i with
   | zero => omega
@@ -126,9 +126,9 @@ private theorem fan_depth {D : CH.Digraph} {V : Finset ℕ} {u a : ℕ} (hu : u 
 /-- Every head after the complete wide-to-narrow pair stays above the wide layer. -/
 theorem suffix_heads {D : CH.Digraph} {V : Finset ℕ} {u q r a k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (range : a+2+k+1 ≤ q)
-    (early : (puncture D V u (a+1)).card ≤ 2*r)
-    (wide : (bfs D V u (a+2)).card=q+1) (narrow : (bfs D V u (a+3)).card+1 ≤ r) :
+    (r10 : 10 ≤ r) (rq : r ≤ q) (range : a + 2 + k+1 ≤ q)
+    (early : (puncture D V u (a + 1)).card ≤ 2 * r)
+    (wide : (bfs D V u (a + 2)).card = q + 1) (narrow : (bfs D V u (a + 3)).card + 1 ≤ r) :
     ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ bfs D V u (a+2+i), ∀ x ∈ outN D V v,
       ∃ j, 1 ≤ j ∧ j ≤ i+1 ∧ x ∈ bfs D V u (a+2+j) := by
   classical
@@ -166,14 +166,14 @@ theorem suffix_heads {D : CH.Digraph} {V : Finset ℕ} {u q r a k : ℕ}
 that root and the exclusion of heads below the restart. -/
 theorem restart_floor {D : CH.Digraph} {V : Finset ℕ} {u q r a k g : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r3 : 3 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (kr : k+1 ≤ r) (gw : g ∈ bfs D V u (a+2))
-    (ne : (bfs D V u (a+3)).Nonempty) (narrow : (bfs D V u (a+3)).card+1 ≤ r)
-    (seed : ∀ z ∈ bfs D V u (a+3), D g z=true)
-    (depth : ∀ i, 1 ≤ i → ∀ z ∈ bfs D V u (a+2+i), Walk D V g z i)
-    (heads : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ bfs D V u (a+2+i), ∀ x ∈ outN D V v,
-      ∃ j, 1 ≤ j ∧ j ≤ i+1 ∧ x ∈ bfs D V u (a+2+j))
-    (flat : ∀ i, 2 ≤ i → i < k → (bfs D V u (a+2+i)).card=r)
-    (top : (bfs D V u (a+2+k)).card ≤ r) : r ≤ (bfs D V u (a+2+k+1)).card := by
+    (r3 : 3 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (kr : k + 1 ≤ r) (gw : g ∈ bfs D V u (a + 2))
+    (ne : (bfs D V u (a + 3)).Nonempty) (narrow : (bfs D V u (a + 3)).card + 1 ≤ r)
+    (seed : ∀ z ∈ bfs D V u (a + 3), D g z = true)
+    (depth : ∀ i, 1 ≤ i → ∀ z ∈ bfs D V u (a + 2 + i), Walk D V g z i)
+    (heads : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ bfs D V u (a + 2 + i), ∀ x ∈ outN D V v,
+      ∃ j, 1 ≤ j ∧ j ≤ i + 1 ∧ x ∈ bfs D V u (a + 2 + j))
+    (flat : ∀ i, 2 ≤ i → i < k → (bfs D V u (a + 2 + i)).card = r)
+    (top : (bfs D V u (a + 2 + k)).card ≤ r) : r ≤ (bfs D V u (a+2+k+1)).card := by
   classical
   let L := bfs D V u
   let P := fun i => if i=0 then {g} else L (a+2+i)
@@ -214,13 +214,13 @@ wide-to-narrow pair. All old vertices before that pair are forbidden heads
 by two-step access to the wide shell and the exact BFS predecessor walks. -/
 theorem returned_suffix_floor {D : CH.Digraph} {V : Finset ℕ} {u q r a k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (kr : k+1 ≤ r)
-    (range : a+2+k+1 ≤ q)
-    (early : (puncture D V u (a+1)).card ≤ 2*r)
-    (wide : (bfs D V u (a+2)).card=q+1)
-    (ne : (bfs D V u (a+3)).Nonempty) (narrow : (bfs D V u (a+3)).card+1 ≤ r)
-    (flat : ∀ i, 2 ≤ i → i < k → (bfs D V u (a+2+i)).card=r)
-    (top : (bfs D V u (a+2+k)).card ≤ r) : r ≤ (bfs D V u (a+2+k+1)).card := by
+    (r10 : 10 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (kr : k + 1 ≤ r)
+    (range : a + 2 + k+1 ≤ q)
+    (early : (puncture D V u (a + 1)).card ≤ 2 * r)
+    (wide : (bfs D V u (a + 2)).card = q + 1)
+    (ne : (bfs D V u (a + 3)).Nonempty) (narrow : (bfs D V u (a + 3)).card + 1 ≤ r)
+    (flat : ∀ i, 2 ≤ i → i < k → (bfs D V u (a + 2 + i)).card = r)
+    (top : (bfs D V u (a + 2 + k)).card ≤ r) : r ≤ (bfs D V u (a+2+k+1)).card := by
   classical
   let L := bfs D V u
   let W := L (a+2)

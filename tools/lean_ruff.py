@@ -71,15 +71,15 @@ def parse_whitespace_insertions(line: str, col: int, full: str):
     tight operators on the same line (like `((c-1)+p i)/c)`) never conflict!
     """
     m = re.search(
-        r"This part of the code\n'(.*?)'\nshould be written as\n'(.*?)'(?:\n|$)",
+        r"This part of the code\n\s*'(.*?)'\n\s*should be written as\n\s*'(.*?)'(?:\n|$)",
         full,
         re.S,
     )
     if not m:
         return []
     old, new = m.group(1), m.group(2)
-    if '\n' in new:
-        return []
+    # Lean wraps long suggestions with '\n   '; normalize internal/trailing whitespace to single spaces.
+    new = re.sub(r'\s+', ' ', new)
     target_nospace = new.replace(' ', '')
     if not target_nospace:
         return []
@@ -124,6 +124,11 @@ def parse_whitespace_insertions(line: str, col: int, full: str):
                     inserts.append((cur_start, cur_start, ' ', 'whitespace'))
             want_space_before_next = False
             k += 1
+    # If Lean's wrapped suggestion ended with a trailing space (e.g. "'r) <\n '"), ensure a space after the last char.
+    if want_space_before_next and k > 0:
+        after_last = pos_map[k - 1] + 1
+        if after_last < len(line) and line[after_last] not in (' ', '\t'):
+            inserts.append((after_last, after_last, ' ', 'whitespace'))
     return inserts
 
 
@@ -305,7 +310,7 @@ def cmd_fix(diag_path: Path, root: Path, categories: set[str], dry_run: bool):
 
             elif 'simpa' in categories and d['kind'] == 'linter.unnecessarySimpa':
                 span = find_token_near_col(line, col, 'simpa')
-                if span is not None:
+                if span is not None and ' using ' not in line[span[1]:]:
                     edits_by_line[ln].append((span[0], span[1], 'simp', 'simpa'))
 
         changed = False
@@ -325,7 +330,8 @@ def cmd_fix(diag_path: Path, root: Path, categories: set[str], dry_run: bool):
         if changed:
             touched_files += 1
             if not dry_run:
-                p.write_text(nl.join(lines) + (nl if raw.endswith('\n') else ''), encoding='utf-8')
+                with p.open('w', encoding='utf-8', newline='') as fh:
+                    fh.write(nl.join(lines) + (nl if raw.endswith('\n') else ''))
 
     mode = 'DRY-RUN' if dry_run else 'APPLIED'
     print(f'[{mode}] Touched {touched_files} files; edits={dict(stats)}')

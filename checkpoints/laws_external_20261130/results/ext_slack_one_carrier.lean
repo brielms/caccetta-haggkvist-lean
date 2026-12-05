@@ -6,21 +6,21 @@ open Finset BRq2 BRq3
 section Core
 variable {D : CH.Digraph} {V Y A : Finset ℕ} {q r : ℕ} {rank : ℕ → ℕ}
 variable (free : QFree D V q) (yv : Y ⊆ V) (av : A ⊆ V)
-variable (order : ∀ x ∈ Y, ∀ y ∈ Y, D x y=true → rank x<rank y)
+variable (order : ∀ x ∈ Y, ∀ y ∈ Y, D x y = true → rank x < rank y)
 variable (rows : ∀ y ∈ Y, outN D V y ⊆ Y ∪ A)
 variable (deg : ∀ y ∈ Y, r ≤ (outN D V y).card)
-variable (r2 : 2 ≤ r) (slack : r+1 ≤ q) (sizeY : Y.card ≤ r+1) (sizeA : A.card=r)
+variable (r2 : 2 ≤ r) (slack : r + 1 ≤ q) (sizeY : Y.card ≤ r + 1) (sizeA : A.card = r)
 include free yv av order rows deg r2 slack sizeY sizeA
 
 /-- A backward edge into an acyclic closed core saturates its size and
 lands at its unique rank minimum. Its head sends one edge inside the core
 and reaches every other vertex of the flat layer directly. -/
-theorem carrier_row {b y : ℕ} (bm : b ∈ A) (ym : y ∈ Y) (edge : D b y=true) :
-    Y.card=r+1 ∧ (∀ z ∈ Y, z≠y → rank y<rank z) ∧ (outN D V y ∩ Y).card=1 ∧
-      ∀ a ∈ A, a≠b → D y a=true := by
+theorem carrier_row {b y : ℕ} (bm : b ∈ A) (ym : y ∈ Y) (edge : D b y = true) :
+    Y.card=r+1 ∧ (∀ z ∈ Y, z ≠ y → rank y<rank z) ∧ (outN D V y ∩ Y).card=1 ∧
+      ∀ a ∈ A, a ≠ b → D y a=true := by
   classical
   have no (v : ℕ) (_ : v ∈ Y) (n : ℕ) (nv : ClaudeLawS2.Near D V y n v)
-      (hn : n+1 ≤ r) : D v b≠true := by
+      (hn : n+1 ≤ r) : D v b ≠ true := by
     obtain ⟨l,lt,w⟩ := nv
     intro vb
     exact free b _ (by omega) (by omega) (.step (yv ym) edge (w.snoc (av bm) vb))
@@ -45,7 +45,7 @@ theorem carrier_row {b y : ℕ} (bm : b ∈ A) (ym : y ∈ Y) (edge : D b y=true
 
 /-- At most one ordered edge returns from the flat shell to this core. -/
 theorem unique_return {b c y z : ℕ} (bm : b ∈ A) (cm : c ∈ A) (ym : y ∈ Y) (zm : z ∈ Y)
-    (byEdge : D b y=true) (cz : D c z=true) : b=c ∧ y=z := by
+    (byEdge : D b y = true) (cz : D c z = true) : b=c ∧ y=z := by
   obtain ⟨_,bot,_,fan⟩ := carrier_row free yv av order rows deg r2 slack sizeY sizeA bm ym byEdge
   obtain ⟨_,bot',_,_⟩ := carrier_row free yv av order rows deg r2 slack sizeY sizeA cm zm cz
   have eq : y=z := by

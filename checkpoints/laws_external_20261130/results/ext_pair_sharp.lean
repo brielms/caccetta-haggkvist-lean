@@ -24,8 +24,8 @@ def PairCut (q r : ℕ) : Prop :=
 /-- Exact summation by parts. When the endpoint stays fixed, increasing
 one internal excess changes the demand minus budget by 2r minus this
 single ramp increment. -/
-theorem weighted_identity (r : ℤ) (w X f : ℕ → ℤ) (k : ℕ) (zero : X 0=0)
-    (bal : ∀ i, w i=r+X (i+1)-X i) :
+theorem weighted_identity (r : ℤ) (w X f : ℕ → ℤ) (k : ℕ) (zero : X 0 = 0)
+    (bal : ∀ i, w i = r + X (i + 1) - X i) :
     ∑ i ∈ range k, w i*f (i+1) =
       r*(∑ i ∈ range k, f (i+1))+X k*f k-
       ∑ i ∈ range k, X i*(f (i+1)-f i) := by

@@ -8,7 +8,7 @@ open Finset Matrix TwoLawTransport
 open scoped Matrix
 
 theorem rational_le_one_of_quadratic (t : ℚ) (ht : 0 < t) (z m : ℤ)
-    (h : 1 = (z : ℚ)*t+(m : ℚ)*t^2) : t ≤ 1 := by
+    (h : 1 = (z : ℚ) * t + (m : ℚ) * t ^ 2) : t ≤ 1 := by
   have hr : (t.den : ℚ)^2 = (t.num : ℚ)*((z : ℚ)*t.den+(m : ℚ)*t.num) := by
     rw [← t.num_div_den] at h
     field_simp at h
@@ -38,7 +38,7 @@ the common-head incidences. A is an integer matrix; binary adjacency is a
 special case. No orientation or sign condition is needed for this identity. -/
 theorem off_diagonal_integer_gram (C : Matrix V V ℝ) (A : Matrix V V ℤ) (t : ℝ)
     (hA : ∀ i, A i i = 0)
-    (hC : ∀ i j, C i j = (if i = j then 1 else 0)+t*(A i j : ℝ))
+    (hC : ∀ i j, C i j = (if i = j then 1 else 0) + t * (A i j : ℝ))
     (i j : V) (hij : i ≠ j) :
     (∑ k, C i k*C j k) = t*((A i j+A j i : ℤ) : ℝ)+
       t^2*((∑ k, A i k*A j k : ℤ) : ℝ) := by
@@ -64,10 +64,10 @@ theorem rational_bayesian_refresh_impossible (t : ℚ) (C : Matrix V V ℝ)
     (he : ∀ i j, i ≠ j → C i j = 0 ∨ C i j = (t : ℝ))
     (a p : V → ℝ) (ha : ∀ i, 0 ≤ a i) (hm : ∑ i, a i = 1)
     (c : ℝ) (hc : 1 < c)
-    (hr : ∀ i, ∑ j, C i j*a j = c) (hp : ∀ j, ∑ i, p i*C i j = c)
+    (hr : ∀ i, ∑ j, C i j * a j = c) (hp : ∀ j, ∑ i, p i * C i j = c)
     (hPQ : ∀ i j, (forward C a c * backward C p c) i j =
-      ((c-1)*(if i = j then 1 else 0)+p j)/c)
-    (hQP : ∀ i, (backward C p c * forward C a c) i i = ((c-1)+a i)/c) : False := by
+      ((c - 1) * (if i = j then 1 else 0) + p j) / c)
+    (hQP : ∀ i, (backward C p c * forward C a c) i i = ((c - 1) + a i) / c) : False := by
   have hnV : Nonempty V := by
     by_contra hn
     have : IsEmpty V := not_nonempty_iff.mp hn
@@ -161,7 +161,7 @@ theorem rational_channel_ne_bayesian (t : ℚ)
     (hd : ∀ i, C i i = 1) (he : ∀ i j, i ≠ j → C i j = 0 ∨ C i j = (t : ℝ))
     (a p : V → ℝ) (ha : ∀ i, 0 < a i) (hm : ∑ i, a i = 1)
     (hpm : ∑ i, p i = 1) (c : ℝ) (hc : 1 < c)
-    (hr : ∀ i, ∑ j, C i j*a j = c) (hp : ∀ j, ∑ i, p i*C i j = c) :
+    (hr : ∀ i, ∑ j, C i j * a j = c) (hp : ∀ j, ∑ i, p i * C i j = c) :
     channel H a c ≠ backward C p c := by
   intro h
   apply rational_bayesian_refresh_impossible t C hd he a p (fun i => (ha i).le) hm c hc hr hp

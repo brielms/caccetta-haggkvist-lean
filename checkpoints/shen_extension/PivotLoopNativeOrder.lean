@@ -22,7 +22,7 @@ This is sensitive to the order of the original nearly regular completion. -/
 theorem puncture_low_indegree {H : CH.Digraph} {U : Finset ℕ} {s v : ℕ}
     (safe : QFree H U 2) (hv : v ∈ U) (live : (U.erase v).Nonempty)
     (puncture : QFree H (U.erase v) 3) (degree : ∀ x ∈ U, s ≤ (outN H U x).card)
-    (order : U.card+1 ≤ 3*s) :
+    (order : U.card + 1 ≤ 3 * s) :
     ∃ x ∈ U.erase v, (BR45.inN H U x).card < s ∧
       (s ≤ (BR45.inN H U x).card+1 → H x v = true) := by
   obtain ⟨x,hx,_,low⟩ := ShenSeymour.surviving_row puncture (by decide) (Subset.refl _) live
@@ -80,7 +80,7 @@ theorem filled_punctures {U d} (a : UnitRowState U d) (norm : Normal a) {y}
 /-- Fill the missing edge on a normalized three-pivot loop. Every row pays,
 and deleting any one of the loop's three roots kills every short cycle.
 Each such deletion at native order supplies an indegree-deficient witness. -/
-theorem loop_punctures {U d} (O : Origin 3 (d+1)) (small : U.card < O.V.card)
+theorem loop_punctures {U d} (O : Origin 3 (d + 1)) (small : U.card < O.V.card)
     (a : UnitRowState U d) (norm : Normal a) {y t} (site : Site a y t) :
     let H := repair a.graph {a.root} (fun _ => {y})
     (∀ x ∈ U, (outN H U x).card = d+1) ∧ QFree H U 2 ∧
@@ -133,9 +133,9 @@ theorem loop_punctures {U d} (O : Origin 3 (d+1)) (small : U.card < O.V.card)
       · grind
     exact free_of_edges (a.free.mono_set (erase_subset v U)) sub
 
-theorem native_loop_witnesses {U d} (O : Origin 3 (d+1)) (small : U.card < O.V.card)
+theorem native_loop_witnesses {U d} (O : Origin 3 (d + 1)) (small : U.card < O.V.card)
     (a : UnitRowState U d) (norm : Normal a) {y t} (site : Site a y t)
-    (order : U.card+1 ≤ 3*(d+1)) :
+    (order : U.card + 1 ≤ 3 * (d + 1)) :
     let H := repair a.graph {a.root} (fun _ => {y})
     (∀ x ∈ U, (outN H U x).card = d+1) ∧
     ∀ v ∈ ({a.root,y,t} : Finset ℕ), ∃ x ∈ U.erase v,
@@ -149,8 +149,8 @@ theorem native_loop_witnesses {U d} (O : Origin 3 (d+1)) (small : U.card < O.V.c
 /-- At native order, deleting two labels including any triangle label produces
 a common parent outside the pair. This uses the frontier at one lower degree. -/
 theorem native_pair_parent {q d v w} {U : Finset ℕ} {H : CH.Digraph}
-    (lower : DeficitLevels.OrderLaw q d (q*d+1)) (size : U.card = q*d+2) (nd : 0 < q*d)
-    (deg : ∀ x ∈ U, d+1 ≤ (outN H U x).card) (free : QFree H (U.erase v) q)
+    (lower : DeficitLevels.OrderLaw q d (q * d + 1)) (size : U.card = q * d + 2) (nd : 0 < q * d)
+    (deg : ∀ x ∈ U, d + 1 ≤ (outN H U x).card) (free : QFree H (U.erase v) q)
     (hv : v ∈ U) (hw : w ∈ U) (ne : w ≠ v) :
     ∃ x ∈ (U.erase v).erase w, H x v = true ∧ H x w = true := by
   let K := (U.erase v).erase w

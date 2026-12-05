@@ -16,11 +16,11 @@ structure Rows {I : Type*} [Fintype I] (q r : ℕ) (label : ℕ → I)
     x (label i)+(q:ℝ)*∑ s ∈ range r, x (label (i+1+q*s))
 
 theorem of_entries {I : Type*} [Fintype I] [DecidableEq I]
-    {q r : ℕ} {label : ℕ→I} {R : Matrix I I ℝ}
-    (per : ∀ i, label (i+(q*r+1))=label i)
-    (distinct : ∀ i t, label (i+t)=label i ↔ t%(q*r+1)=0)
-    (entries : ∀ i j, R (label i) j = (if label i=j then 1 else 0)+
-      (q:ℝ)*∑ s ∈ range r, (if label (i+1+q*s)=j then 1 else 0)) : Rows q r label R := by
+    {q r : ℕ} {label : ℕ → I} {R : Matrix I I ℝ}
+    (per : ∀ i, label (i + (q * r + 1)) = label i)
+    (distinct : ∀ i t, label (i + t) = label i ↔ t % (q * r + 1) = 0)
+    (entries : ∀ i j, R (label i) j = (if label i = j then 1 else 0)+
+      (q : ℝ) * ∑ s ∈ range r, (if label (i + 1 + q*s) = j then 1 else 0)) : Rows q r label R := by
   refine ⟨per,distinct,fun i x => ?_⟩
   simp only [mulVec,dotProduct,entries,add_mul,sum_add_distrib,mul_assoc,sum_mul,←mul_sum]
   rw [sum_comm (s:=univ) (t:=range r)]
@@ -32,14 +32,14 @@ def Equation (q n : ℕ) (g : ℕ → ℝ) : Prop :=
 
 /-- A periodic solution of the homogeneous recurrence attains its
 maximum. Strict deficit propagates forward one step, so it is constant. -/
-theorem unique {q n : ℕ} (hq : 2≤q) (hn : 0<n) {g h : ℕ→ℝ}
+theorem unique {q n : ℕ} (hq : 2 ≤ q) (hn : 0 < n) {g h : ℕ → ℝ}
     (pg : Function.Periodic g n) (ph : Function.Periodic h n)
     (eg : Equation q n g) (eh : Equation q n h) (i : ℕ) :
     g i-g 0=h i-h 0 := by
   let d := fun i => g i-h i
   have pd : Function.Periodic d n := fun i => by simp only [d,pg i,ph i]
   obtain ⟨m,_,maximal⟩ := exists_max_image (range n) d ⟨0,mem_range.mpr hn⟩
-  have le (j : ℕ) : d j≤d m := pd.map_mod_nat j ▸ maximal _ (mem_range.mpr (Nat.mod_lt _ hn))
+  have le (j : ℕ) : d j ≤ d m := pd.map_mod_nat j ▸ maximal _ (mem_range.mpr (Nat.mod_lt _ hn))
   have eq (i : ℕ) : d i=d m := by
     by_contra diff
     have lt := lt_of_le_of_ne (le i) diff
@@ -67,11 +67,11 @@ theorem unique {q n : ℕ} (hq : 2≤q) (hn : 0<n) {g h : ℕ→ℝ}
   have a := (eq i).trans (eq 0).symm
   dsimp only [d] at a; linarith
 
-noncomputable def column {I : Type*} (q : ℕ) (label : ℕ→I) (L : Matrix I I ℝ) (c i : ℕ) :=
+noncomputable def column {I : Type*} (q : ℕ) (label : ℕ → I) (L : Matrix I I ℝ) (c i : ℕ) :=
   (q:ℝ)*L (label (c+i+1)) (label c)
 
 theorem column_equation {I : Type*} [Fintype I] [DecidableEq I] {q r : ℕ}
-    {label : ℕ→I} {R L : Matrix I I ℝ} (rows : Rows q r label R) (inverse : R*L=1) (c : ℕ) :
+    {label : ℕ → I} {R L : Matrix I I ℝ} (rows : Rows q r label R) (inverse : R * L = 1) (c : ℕ) :
     Function.Periodic (column q label L c) (q*r+1) ∧ Equation q (q*r+1) (column q label L c) := by
   constructor
   · intro i; simp only [column,show c+(i+(q*r+1))+1=(c+i+1)+(q*r+1) by omega,rows.period]
@@ -103,10 +103,10 @@ theorem column_equation {I : Type*} [Fintype I] [DecidableEq I] {q r : ℕ}
 
 /-- Any periodic scalar solution supplies the exact local tensor score
 at every displacement. It uses q and n only; its additive constant drops out. -/
-theorem score_eq {I : Type*} [Fintype I] [DecidableEq I] {q r : ℕ} (hq : 2≤q)
-    {label : ℕ→I} {R L : Matrix I I ℝ} (rows : Rows q r label R) (inv : R*L=1)
-    (g : ℕ→ℝ) (per : Function.Periodic g (q*r+1)) (eqn : Equation q (q*r+1) g)
-    (a t : ℕ) (ht : t≤q*r+1) :
+theorem score_eq {I : Type*} [Fintype I] [DecidableEq I] {q r : ℕ} (hq : 2 ≤ q)
+    {label : ℕ → I} {R L : Matrix I I ℝ} (rows : Rows q r label R) (inv : R * L = 1)
+    (g : ℕ → ℝ) (per : Function.Periodic g (q * r + 1)) (eqn : Equation q (q * r + 1) g)
+    (a t : ℕ) (ht : t ≤ q * r+1) :
     let v := label (a+1)
     let k := label (a+t)
     let b := label (a+t+1)

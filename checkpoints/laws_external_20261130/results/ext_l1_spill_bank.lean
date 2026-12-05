@@ -6,17 +6,17 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ExtL1Geometry
 /-- The path length is paid by non-seed vertices actually reached in the closure. -/
 theorem close_seeds_paid {D : CH.Digraph} {V K S : Finset ℕ} {q : ℕ}
     (free : QFree D V q) (kv : K ⊆ V) (sk : S ⊆ K) (fit : (K \ S).card ≤ q) :
-    ∃ W, S ⊆ W ∧ W ⊆ K ∧ (∀ x ∈ W, ∀ y ∈ K, D x y=true → y∈W) ∧
+    ∃ W, S ⊆ W ∧ W ⊆ K ∧ (∀ x ∈ W, ∀ y ∈ K, D x y=true → y ∈ W) ∧
       ∀ x ∈ W, ∃ z ∈ S, ∃ l ≤ (W \ S).card, Walk D V z x l := by
   classical
   let W := K.filter (fun x => ∃ z ∈ S, ∃ l, Walk D K z x l)
   let M := W \ S
   have wx : W ⊆ K := filter_subset _ _
   have sw : S ⊆ W := fun x xs => mem_filter.mpr ⟨sk xs,x,xs,0,.refl _⟩
-  have closed (x : ℕ) (xm : x∈W) (y : ℕ) (yk : y∈K) (xy : D x y=true) : y∈W := by
+  have closed (x : ℕ) (xm : x ∈ W) (y : ℕ) (yk : y ∈ K) (xy : D x y=true) : y ∈ W := by
     obtain ⟨_,z,zs,n,p⟩ := mem_filter.mp xm
     exact mem_filter.mpr ⟨yk,z,zs,n+1,p.snoc yk xy⟩
-  have internal {x y n : ℕ} (p : Walk D K x y n) (xw : x∈W) : Walk D W x y n := by
+  have internal {x y n : ℕ} (p : Walk D K x y n) (xw : x ∈ W) : Walk D W x y n := by
     induction p with
     | refl x => exact .refl _
     | @step x z y n zk xz _ ih =>
@@ -26,17 +26,17 @@ theorem close_seeds_paid {D : CH.Digraph} {V K S : Finset ℕ} {q : ℕ}
   have room : M.card ≤ q := (card_le_card (show M ⊆ K \ S from fun x h =>
     mem_sdiff.mpr ⟨wx (mem_sdiff.mp h).1,(mem_sdiff.mp h).2⟩)).trans fit
   obtain ⟨rank,order⟩ := exists_rank M (free.mono_set mv) room
-  have dich {x y n : ℕ} (p : Walk D W x y n) (xk : x∈W) :
-      (∃ z ∈ S, ∃ l ≤ (W \ S).card, Walk D V z y l) ∨ (x∈M ∧ ∃ l, Walk D M x y l) := by
+  have dich {x y n : ℕ} (p : Walk D W x y n) (xk : x ∈ W) :
+      (∃ z ∈ S, ∃ l ≤ (W \ S).card, Walk D V z y l) ∨ (x ∈ M ∧ ∃ l, Walk D M x y l) := by
     induction p with
     | refl x =>
-      by_cases xs : x∈S
+      by_cases xs : x ∈ S
       · exact Or.inl ⟨x,xs,0,by omega,.refl _⟩
       exact Or.inr ⟨mem_sdiff.mpr ⟨xk,xs⟩,0,.refl _⟩
     | @step x z y n zk xz _ ih =>
       rcases ih zk with go | ⟨zm,l,path⟩
       · exact Or.inl go
-      by_cases xs : x∈S
+      by_cases xs : x ∈ S
       · have room := ExtUniformFar.walk_rank order path zm
         have short := ExtUniformFar.above_card_lt (h := rank) zm
         exact Or.inl ⟨x,xs,l+1,by change l+1 ≤ M.card; omega,.step (mv zm) xz (path.mono mv)⟩
@@ -50,7 +50,7 @@ theorem close_seeds_paid {D : CH.Digraph} {V K S : Finset ℕ} {q : ℕ}
 part of K. Each reached point has a seed at distance at most m. -/
 theorem close_seeds {D : CH.Digraph} {V K S : Finset ℕ} {q m : ℕ}
     (free : QFree D V q) (kv : K ⊆ V) (sk : S ⊆ K) (holes : (K \ S).card ≤ m) (fit : m ≤ q) :
-    ∃ W, S ⊆ W ∧ W ⊆ K ∧ (∀ x ∈ W, ∀ y ∈ K, D x y=true → y∈W) ∧
+    ∃ W, S ⊆ W ∧ W ⊆ K ∧ (∀ x ∈ W, ∀ y ∈ K, D x y=true → y ∈ W) ∧
       ∀ x ∈ W, ∃ z ∈ S, ∃ l ≤ m, Walk D V z x l := by
   classical
   obtain ⟨W,sw,wk,closed,paths⟩ := close_seeds_paid free kv sk (holes.trans fit)
@@ -64,15 +64,15 @@ theorem close_seeds {D : CH.Digraph} {V K S : Finset ℕ} {q m : ℕ}
 /-- A pair of separated positions forbids a cycle head at any common
 destination of short (possibly unequal) walks. -/
 theorem pair_blind {D : CH.Digraph} {V C : Finset ℕ} {q g d i j x : ℕ} {F : ℕ → ℕ}
-    (c : Circuit D V C q g F) (ig : i<g) (jg : j<g) (ij : i<j)
-    (gap : g-q+d ≤ j-i) (wrap : j-i+(g-q+d) ≤ g) (fit : d+1 ≤ q)
+    (c : Circuit D V C q g F) (ig : i < g) (jg : j < g) (ij : i < j)
+    (gap : g - q + d ≤ j - i) (wrap : j - i + (g - q + d) ≤ g) (fit : d + 1 ≤ q)
     (pi : ∃ l ≤ d, Walk D V (F i) x l) (pj : ∃ l ≤ d, Walk D V (F j) x l) :
-    ∀ y ∈ C, D x y≠true := by
+    ∀ y ∈ C, D x y ≠ true := by
   intro y yc xy
   obtain ⟨k,kg,rfl⟩ := c.rep yc
   obtain ⟨a,ad,pa⟩ := pi
   obtain ⟨b,bd,pb⟩ := pj
-  have on := ClaudeLawS22.memF (by have := c.long; omega : 1≤g) c.per c.arc k
+  have on := ClaudeLawS22.memF (by have := c.long; omega : 1 ≤ g) c.per c.arc k
   obtain ⟨u,u1,ua,ui⟩ := ClaudeLawS22.win c.free c.per c.arc ig kg (by omega) (by omega) (pa.snoc on xy)
   obtain ⟨v,v1,vb,vj⟩ := ClaudeLawS22.win c.free c.per c.arc jg kg (by omega) (by omega) (pb.snoc on xy)
   have gq := c.long
@@ -84,15 +84,15 @@ second closure yields a mixed-degree block and invokes lc_short. -/
 theorem mixed_spill_paid {D : CH.Digraph} {V C X E T S : Finset ℕ}
     {q g r m n u : ℕ} {F : ℕ → ℕ} (c : Circuit D V C q g F)
     (xv : X ⊆ V) (ev : E ⊆ V) (sc : S ⊆ C) (xq : X.card ≤ q) (eq : E.card ≤ q)
-    (order : X.card+E.card+1 ≤ q+r) (r1 : 1 ≤ r) (en : E.card ≤ r+n)
-    (low : T.card < r) (nonempty : 2*m < X.card)
+    (order : X.card + E.card + 1 ≤ q + r) (r1 : 1 ≤ r) (en : E.card ≤ r + n)
+    (low : T.card < r) (nonempty : 2 * m < X.card)
     (holes : ∀ a ∈ S, (X \ outN D X a).card ≤ m)
     (highX : ∀ a ∈ X, r ≤ (outN D V a).card ∧ outN D V a ⊆ (X ∪ E) ∪ C)
     (highE : ∀ a ∈ E, r ≤ (outN D V a).card ∧ outN D V a ⊆ ((X ∪ E) ∪ T) ∪ C)
-    (price : 2+2*m+n ≤ u) (clock : u+1 ≤ q)
-    (many : g-q+u < S.card) (spacing : 2*(g-q+u) ≤ g) : False := by
+    (price : 2 + 2 * m+n ≤ u) (clock : u + 1 ≤ q)
+    (many : g - q + u < S.card) (spacing : 2 * (g - q + u) ≤ g) : False := by
   classical
-  let I := (range g).filter (fun i => F i∈S)
+  let I := (range g).filter (fun i => F i ∈ S)
   have cover : S ⊆ I.image F := by
     intro x xs
     obtain ⟨i,ig,rfl⟩ := c.rep (sc xs)
@@ -111,11 +111,11 @@ theorem mixed_spill_paid {D : CH.Digraph} {V C X E T S : Finset ℕ}
   have s0ne : S0.Nonempty := by
     have parts := card_sdiff_add_card_eq_card nx
     exact card_pos.mp (by omega : 0 < (X \ N).card)
-  have seed (z : ℕ) (zs : z∈S0) : Walk D V (F i) z 1 ∧ Walk D V (F j) z 1 := by
+  have seed (z : ℕ) (zs : z ∈ S0) : Walk D V (F i) z 1 ∧ Walk D V (F j) z 1 := by
     obtain ⟨zx,zn⟩ := mem_sdiff.mp zs
-    have si : z∈outN D X (F i) := by
+    have si : z ∈ outN D X (F i) := by
       by_contra no; exact zn (mem_union_left _ (mem_sdiff.mpr ⟨zx,no⟩))
-    have sj : z∈outN D X (F j) := by
+    have sj : z ∈ outN D X (F j) := by
       by_contra no; exact zn (mem_union_right _ (mem_sdiff.mpr ⟨zx,no⟩))
     exact ⟨.step (xv zx) (mem_outN.mp si).2 (.refl _),.step (xv zx) (mem_outN.mp sj).2 (.refl _)⟩
   obtain ⟨W0,s0w,wx,closedX,reachX⟩ := close_seeds_paid c.free xv sn (by rw [sx]; omega)
@@ -156,7 +156,7 @@ theorem mixed_spill_paid {D : CH.Digraph} {V C X E T S : Finset ℕ}
     omega
   have kv := union_subset xv ev
   obtain ⟨W,sW,wK,closed,reached⟩ := close_seeds c.free kv (union_subset_union wx ee) remaining (by omega)
-  have noC (a : ℕ) (aw : a∈W) : ∀ y∈C, D a y≠true := by
+  have noC (a : ℕ) (aw : a ∈ W) : ∀ y ∈ C, D a y ≠ true := by
     obtain ⟨w,ws,k,kb,go⟩ := reached a aw
     rcases mem_union.mp ws with old | fresh
     · obtain ⟨v,vs,h,hb,step⟩ := reachX w old
@@ -169,14 +169,14 @@ theorem mixed_spill_paid {D : CH.Digraph} {V C X E T S : Finset ℕ}
   let B' := W \ X
   have dis : Disjoint A' B' := disjoint_left.mpr (fun _ a b => (mem_sdiff.mp b).2 (mem_inter.mp a).2)
   have both : A' ∪ B'=W := by ext x; simp [A',B']; tauto
-  have high (a : ℕ) (am : a∈A') : r ≤ (outN D W a).card := by
+  have high (a : ℕ) (am : a ∈ A') : r ≤ (outN D W a).card := by
     apply (highX a (mem_inter.mp am).2).1.trans (card_le_card ?_)
     intro y yo
     have inK := (mem_union.mp ((highX a (mem_inter.mp am).2).2 yo)).resolve_right
       (fun yc => noC a (mem_inter.mp am).1 y yc (mem_outN.mp yo).2)
     exact mem_outN.mpr ⟨closed a (mem_inter.mp am).1 y inK (mem_outN.mp yo).2,(mem_outN.mp yo).2⟩
   have be : B' ⊆ E := fun _ m => (mem_union.mp (wK (mem_sdiff.mp m).1)).resolve_left (mem_sdiff.mp m).2
-  have small (a : ℕ) (am : a∈B') : (outN D W a).Nonempty := by
+  have small (a : ℕ) (am : a ∈ B') : (outN D W a).Nonempty := by
     by_contra! empty
     have inc : outN D V a ⊆ T := by
       intro y yo
@@ -184,7 +184,7 @@ theorem mixed_spill_paid {D : CH.Digraph} {V C X E T S : Finset ℕ}
       have place := (mem_union.mp ((highE a (be am)).2 yo)).resolve_right (fun yc => noC a (mem_sdiff.mp am).1 y yc edge)
       apply (mem_union.mp place).resolve_left
       intro yk
-      have en : y∈outN D W a := mem_outN.mpr ⟨closed a (mem_sdiff.mp am).1 y yk edge,edge⟩
+      have en : y ∈ outN D W a := mem_outN.mpr ⟨closed a (mem_sdiff.mp am).1 y yk edge,edge⟩
       rw [empty] at en
       exact notMem_empty _ en
     exact (Nat.not_le_of_gt low) ((highE a (be am)).1.trans (card_le_card inc))
@@ -199,13 +199,13 @@ theorem mixed_spill_paid {D : CH.Digraph} {V C X E T S : Finset ℕ}
 theorem mixed_spill {D : CH.Digraph} {V C X E T S : Finset ℕ}
     {q g r m n u : ℕ} {F : ℕ → ℕ} (c : Circuit D V C q g F)
     (xv : X ⊆ V) (ev : E ⊆ V) (sc : S ⊆ C) (xq : X.card ≤ q) (eq : E.card ≤ q)
-    (order : X.card+E.card+1 ≤ q+r) (r1 : 1 ≤ r) (en : E.card ≤ r+n)
-    (low : T.card < r) (nonempty : 2*m < X.card)
+    (order : X.card + E.card + 1 ≤ q + r) (r1 : 1 ≤ r) (en : E.card ≤ r + n)
+    (low : T.card < r) (nonempty : 2 * m < X.card)
     (holes : ∀ a ∈ S, (X \ outN D X a).card ≤ m)
     (highX : ∀ a ∈ X, r ≤ (outN D V a).card ∧ outN D V a ⊆ (X ∪ E) ∪ C)
     (highE : ∀ a ∈ E, r ≤ (outN D V a).card ∧ outN D V a ⊆ ((X ∪ E) ∪ T) ∪ C)
-    (price : 2+4*m+n ≤ u) (clock : u+1 ≤ q)
-    (many : g-q+u < S.card) (spacing : 2*(g-q+u) ≤ g) : False := by
+    (price : 2 + 4 * m+n ≤ u) (clock : u + 1 ≤ q)
+    (many : g - q + u < S.card) (spacing : 2 * (g - q + u) ≤ g) : False := by
   exact mixed_spill_paid c xv ev sc xq eq order r1 en low nonempty holes highX highE (by omega) clock many spacing
 
 #print axioms close_seeds_paid

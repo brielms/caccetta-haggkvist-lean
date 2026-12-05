@@ -7,15 +7,15 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ExtUniformFar ClaudeLawS6
 above that flat pay the length of the window, independently of depth. -/
 theorem wide_from_earlier_source {D : CH.Digraph} {V : Finset ℕ} {u q r K P X C : ℕ}
     (hu : u ∈ V) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card=r)
-    (p1 : 1 ≤ P) (pk : P ≤ K-1) (wide : r < (bfs D V u P).card)
+    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card = r)
+    (p1 : 1 ≤ P) (pk : P ≤ K - 1) (wide : r < (bfs D V u P).card)
     (past : ∀ m, 1 ≤ m → m < P →
-      r+(Tl D V (bfs D V u) m).card ≤ (bfs D V u m).card)
-    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X:ℤ))
+      r + (Tl D V (bfs D V u) m).card ≤ (bfs D V u m).card)
+    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X : ℤ))
     (escape : ∀ B, 1 ≤ B → B < P → ∀ j, 1 ≤ j → j < B → ∀ x ∈ Tl D V (bfs D V u) j,
-      ∃ a, 1 ≤ a ∧ a+2 ≤ B ∧ ∃ y ∈ Yc D V (bfs D V u) a, ∃ n ≤ X, Walk D V x y n)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r) (clock : P-1+C+2*X ≤ q)
-    (slack : r+X+1 ≤ q) (long : r+2*X ≤ q+1) : r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card := by
+      ∃ a, 1 ≤ a ∧ a + 2 ≤ B ∧ ∃ y ∈ Yc D V (bfs D V u) a, ∃ n ≤ X, Walk D V x y n)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r) (clock : P - 1 + C+2*X ≤ q)
+    (slack : r + X + 1 ≤ q) (long : r + 2 * X ≤ q + 1) : r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card := by
   classical
   let L := bfs D V u
   let e := fun i => (L i).card-r
@@ -69,7 +69,7 @@ theorem wide_from_earlier_source {D : CH.Digraph} {V : Finset ℕ} {u q r K P X 
       omega) mass (escape B b1 (by omega)) tri fit clock
   · intro j j1 near
     have jall : j ∈ all := mem_Icc.mpr ⟨j1,by omega⟩
-    have jnot : j∉run := fun h => by have := (mem_Icc.mp h).1; omega
+    have jnot : j ∉ run := fun h => by have := (mem_Icc.mp h).1; omega
     have together := price (insert_subset jall runIn)
     rw [sum_insert jnot] at together
     have s1 : 1 ≤ X := by have := price runIn; omega
@@ -93,15 +93,15 @@ theorem wide_from_earlier_source {D : CH.Digraph} {V : Finset ℕ} {u q r K P X 
 
 theorem wide_from_earlier {D : CH.Digraph} {V : Finset ℕ} {u q r K P X C : ℕ}
     (hu : u ∈ V) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card=r)
-    (p1 : 1 ≤ P) (pk : P ≤ K-1) (wide : r < (bfs D V u P).card)
+    (H : GP D V (bfs D V u) q r K u) (root : (bfs D V u 1).card = r)
+    (p1 : 1 ≤ P) (pk : P ≤ K - 1) (wide : r < (bfs D V u P).card)
     (past : ∀ m, 1 ≤ m → m < P →
-      r+(Tl D V (bfs D V u) m).card ≤ (bfs D V u m).card)
-    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X:ℤ))
+      r + (Tl D V (bfs D V u) m).card ≤ (bfs D V u m).card)
+    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X : ℤ))
     (escape : ∀ B, 1 ≤ B → B < P → ∀ j, 1 ≤ j → j < B → ∀ x ∈ Tl D V (bfs D V u) j,
-      ∃ a, 1 ≤ a ∧ a+2 ≤ B ∧ ∃ y ∈ Yc D V (bfs D V u) a, ∃ n ≤ X, Walk D V x y n)
-    (tri : 2*(r+X) ≤ C*(C+1)) (fit : C+X ≤ r) (clock : P-1+C+2*X ≤ q)
-    (slack : r+X+1 ≤ q) (long : r+2*X ≤ q+1) : r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card :=
+      ∃ a, 1 ≤ a ∧ a + 2 ≤ B ∧ ∃ y ∈ Yc D V (bfs D V u) a, ∃ n ≤ X, Walk D V x y n)
+    (tri : 2 * (r + X) ≤ C * (C + 1)) (fit : C + X ≤ r) (clock : P - 1 + C+2*X ≤ q)
+    (slack : r + X + 1 ≤ q) (long : r + 2 * X ≤ q + 1) : r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card :=
   wide_from_earlier_source hu degree H root p1 pk wide past mass escape
     ((Nat.mul_le_mul_left 2 (Nat.le_add_right r X)).trans tri) fit clock slack long
 

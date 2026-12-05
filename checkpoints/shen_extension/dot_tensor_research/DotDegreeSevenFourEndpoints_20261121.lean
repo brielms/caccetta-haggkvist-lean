@@ -48,7 +48,7 @@ theorem degree_seven_closed_strips_at_descendant {p c : Input} (b : Bad p)
 
 /-- Literal r=7 capstone: the four endpoint obligations remain explicit. -/
 theorem ch_seven_of_four_endpoints (E : FourOpenEndpoints) (n : ℕ) (D : CH.Digraph)
-    (hn : 0<n) (loop : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n 7) :
+    (hn : 0 < n) (loop : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n 7) :
     CH.HasDirectedCycleAtMost D n (CH.ceilDiv n 7) := by
   by_contra no
   let q := CH.ceilDiv n 7
@@ -59,9 +59,9 @@ theorem ch_seven_of_four_endpoints (E : FourOpenEndpoints) (n : ℕ) (D : CH.Dig
     dsimp [q,CH.ceilDiv]
     omega
   have h := remaining_from_run ⟨n,7,D⟩ ⟨hn,(by change 0 < (7:ℕ); decide),loop,degree,no⟩
-  change 3≤q ∧ 6≤(7:ℕ) ∧
-    ((q=2*7-6 ∧ 7≤(7:ℕ) ∧ (7:ℕ)≤11 ∧ (n=q*7 ∨ (7:ℕ)=7 ∧ n+1=q*7)) ∨
-      (q≤2*7-7 ∧ (59≤(7:ℕ) → q≤2*7-8) ∧ (8192≤(7:ℕ) → q≤2*7-9))) at h
+  change 3 ≤ q ∧ 6 ≤ (7:ℕ) ∧
+    ((q=2*7-6 ∧ 7 ≤ (7:ℕ) ∧ (7:ℕ) ≤ 11 ∧ (n=q*7 ∨ (7:ℕ)=7 ∧ n+1=q*7)) ∨
+      (q ≤ 2*7-7 ∧ (59 ≤ (7:ℕ) → q ≤ 2*7-8) ∧ (8192 ≤ (7:ℕ) → q ≤ 2*7-9))) at h
   change ¬CH.HasDirectedCycleAtMost D n q at no
   rcases (by omega : q=3 ∨ q=4 ∨ q=5 ∨ q=6 ∨ q=7 ∨ q=8) with h3|h4|h5|h6|h7|h8
   · rw [h3] at no cover

@@ -32,7 +32,7 @@ theorem bank_pays
   have hloop : CH.Loopless H m := by
     intro v hv
     show (if v < m then (if v < m then G (e v) (e v) else false) else false) = false
-    rw [if_pos hv, if_pos hv]
+    rw [ite_eq_left hv, ite_eq_left hv]
     exact loopless (e v) (eBounded v hv)
   have hmin : CH.MinOutdegreeAtLeast H m k := by
     intro a ha
@@ -48,7 +48,7 @@ theorem bank_pays
         exact ⟨i, ⟨hi, hG⟩, rfl⟩
     have hinj : Set.InjOn e T := by
       intro i hi j hj hij
-      simp only [T, Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq] at hi hj
+      simp only [T, Finset.coe_filter, Finset.mem_range, Set.mem_ofPred_eq] at hi hj
       exact eInj i j hi.1 hj.1 hij
     have hTcard : k ≤ T.card := by
       have := Finset.card_image_of_injOn hinj
@@ -63,7 +63,7 @@ theorem bank_pays
       simp only [T, Finset.mem_filter, Finset.mem_range] at hwT
       refine ⟨hwT.1, ?_⟩
       show (if a < m then (if w < m then G (e a) (e w) else false) else false) = true
-      rw [if_pos ha, if_pos hwT.1]
+      rw [ite_eq_left ha, ite_eq_left hwT.1]
       exact hwT.2
   obtain ⟨vs, cyc, len⟩ := ih m H hne hk hloop hmin
   exact CH.Side.sc_induced_subgraph_transport eBounded eInj

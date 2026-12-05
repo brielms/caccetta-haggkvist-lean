@@ -61,24 +61,24 @@ theorem bad_below {p : Input} (bad : Bad p) : cutoff p < p.s := (subdiagonal_ord
 theorem unpack_below {n r q} (orders : SubdiagonalOrders n r q) : q < r := orders.below
 
 theorem unpack_packing {n r q a h} (orders : SubdiagonalOrders n r q) (hq : 2 ≤ q)
-    (time : a*(h+1) ≤ q) (size : n < a + 2^h) : q^2 + (a+1)*(r-q) < n :=
+    (time : a * (h + 1) ≤ q) (size : n < a + 2 ^ h) : q^2 + (a+1)*(r-q) < n :=
   orders.packing a h hq time size
 
-theorem source_below {q r} (X : ShenMinimumOrder.Source q r) (cap : X.V.card ≤ q*r) : q < r :=
+theorem source_below {q r} (X : ShenMinimumOrder.Source q r) (cap : X.V.card ≤ q * r) : q < r :=
   lt_of_not_ge fun diag => cap.not_gt (Results.above_diagonal_all diag X.D X.V X.nonempty X.degree X.free)
 
 theorem source_cover {q r n} (X : ShenMinimumOrder.Source q r) (order : X.V.card ≤ n)
-    (cap : n ≤ q*r) : X.V.card ≤ q*r := order.trans cap
+    (cap : n ≤ q * r) : X.V.card ≤ q*r := order.trans cap
 
 theorem model_below {q m r} (X : Model q m) (deg : ∀ i ∈ X.V, r ≤ (outN X.D X.V i).card)
-    (cap : X.V.card ≤ q*r) : q < r :=
+    (cap : X.V.card ≤ q * r) : q < r :=
   lt_of_not_ge fun diag => cap.not_gt (Results.above_diagonal_all diag X.D X.V X.live deg X.free)
 
 theorem regular_lower {r D V} (reg : OutEq r D V) : ∀ i ∈ V, r ≤ (outN D V i).card :=
   fun i hi => (reg i hi).ge
 
 theorem source_packing {q r a h} (X : ShenMinimumOrder.Source q r) (hq : 2 ≤ q)
-    (below : q < r) (time : a*(h+1) ≤ q) (size : X.V.card < a + 2^h) :
+    (below : q < r) (time : a * (h + 1) ≤ q) (size : X.V.card < a + 2 ^ h) :
     q^2 + (a+1)*(r-q) < X.V.card := by
   simpa [pow_two] using RowPacking.iterated_order hq (by omega : 0 < q)
     (Results.noHost_of_le_cutoff (le_refl q)) time (r-q) X.free X.nonempty
@@ -179,7 +179,7 @@ theorem strict_smallRow_false {q D V} {w : ℕ → ℚ} (small : SmallRow q D V)
 
 theorem semidegree_false {q r D V} (hq : 3 ≤ q) (ne : Finset.Nonempty V) (free : QFree D V q)
     (outgoing : ∀ i ∈ V, r ≤ (outN D V i).card) (incoming : ∀ i ∈ V, r ≤ (inN D V i).card)
-    (tooSmall : (V.card : ℝ) < 1 + (Fisher.Growth.coefficient q + 1)*r) : False := by
+    (tooSmall : (V.card : ℝ) < 1 + (Fisher.Growth.coefficient q + 1) * r) : False := by
   have bound := CHRootExclusions.growth_order hq ne free outgoing incoming
   linarith only [bound,tooSmall]
 
@@ -191,11 +191,11 @@ theorem bad_noInFork_false {p : Input} (bad : Bad p)
   exclusion_from_run p bad .noInFork fork
 
 theorem bad_cubic_false {p : Input} (bad : Bad p) (wide : p.s ≤ cutoff p)
-    (cube : 43*p.s^2 < (cutoff p)^3) : False := exclusion_from_run p bad .pairCubic ⟨wide,cube⟩
+    (cube : 43 * p.s ^ 2 < (cutoff p) ^ 3) : False := exclusion_from_run p bad .pairCubic ⟨wide,cube⟩
 
 /-- Retain the incoming degree at the very vertex supplied by the minimax bound. -/
 theorem regular_degree_vertex {q r D V u} (reg : OutEq r D V) (hu : u ∈ V)
-    (bound : 1 + Fisher.Growth.coefficient q*(outN D V u).card + (inN D V u).card ≤ (V.card : ℝ)) :
+    (bound : 1 + Fisher.Growth.coefficient q * (outN D V u).card + (inN D V u).card ≤ (V.card : ℝ)) :
     1 + Fisher.Growth.coefficient q*r + (inN D V u).card ≤ (V.card : ℝ) := by
   rw [← reg u hu]
   exact bound
@@ -203,7 +203,7 @@ theorem regular_degree_vertex {q r D V u} (reg : OutEq r D V) (hu : u ∈ V)
 /-- Transfer a finite interval density certificate to the same labelled finite carrier. -/
 theorem density_order {k q a b r : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     (certificate : ∀ {n r : ℕ} (G : CH.Digraph), 0 < n → CH.Loopless G n →
-      CH.MinOutdegreeAtLeast G n r → a*n ≤ b*r → CH.HasDirectedCycleAtMost G n k)
+      CH.MinOutdegreeAtLeast G n r → a * n ≤ b * r → CH.HasDirectedCycleAtMost G n k)
     (hk : 1 ≤ k) (cut : k ≤ q) (free : QFree D V q) (ne : V.Nonempty)
     (degree : ∀ i ∈ V, r ≤ (outN D V i).card) : b*r < a*V.card := by
   obtain ⟨G, loopless, minDegree, hf⟩ := LeanCH.AboveDiagonal.range_host_of_qfree

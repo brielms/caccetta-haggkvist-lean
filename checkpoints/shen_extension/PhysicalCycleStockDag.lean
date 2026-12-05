@@ -7,7 +7,7 @@ open Finset BRq2 BRq3 BR45 BRsGen
 reaching the same terminal within the suffix length. -/
 private theorem last_labels {D W q a y n k} (free : QFree D W q) (ha : a ∈ W)
     (road : Walk D W a y n) (kn : k ≤ n) (kq : k ≤ q) :
-    ∃ H ⊆ W, H.card = k+1 ∧ ∀ x∈H, y ∈ ball D W x k := by
+    ∃ H ⊆ W, H.card = k+1 ∧ ∀ x ∈ H, y ∈ ball D W x k := by
   classical
   let R : CH.Digraph := fun s t => D t s
   have back : Walk R W y a n := road.reverse_of_mem ha
@@ -53,13 +53,13 @@ theorem dag_omission {D V q r u} (free : QFree D V q) (hq : 4 ≤ q) (reg : OutE
     (hu : u ∈ V) (second : (N2 D V u).card = r) (escapes : (N3 D V u).card < r)
     (firstDAG : QFree D (outN D V u) (outN D V u).card)
     (secondDAG : QFree D (N2 D V u) (N2 D V u).card)
-    (wide : r-(q-2) ≤ q-1) :
+    (wide : r - (q - 2) ≤ q - 1) :
     2*(r*(r-(N3 D V u).card)) ≤ (r-(q-2))*((r-(q-2))-1) := by
   classical
   let X := outN D V u
   let Y := N2 D V u
   let Z := N3 D V u
-  let late := X.filter (fun x => ∀ s∈X, (∀ z∈X,D s z ≠ true) → s ∉ ball D X x (q-3))
+  let late := X.filter (fun x => ∀ s ∈ X, (∀ z ∈ X,D s z ≠ true) → s ∉ ball D X x (q-3))
   let P := Y.biUnion (fun y => outN D X y)
   have xv : X ⊆ V := outN_subset
   have yv : Y ⊆ V := fun _ h => N2_subV h
@@ -72,7 +72,7 @@ theorem dag_omission {D V q r u} (free : QFree D V q) (hq : 4 ≤ q) (reg : OutE
     intro x hx
     obtain ⟨y, _, yx⟩ := mem_biUnion.mp hx
     exact outN_subset yx
-  have xsends s (hs : s∈X) (sink : ∀ z∈X, D s z ≠ true) : ∀ y∈Y,D s y = true := by
+  have xsends s (hs : s ∈ X) (sink : ∀ z ∈ X, D s z ≠ true) : ∀ y ∈ Y,D s y = true := by
     have degree := reg s (xv hs)
     rw [outN_X_eq (free.mono_bound hq) hu hs, card_outN_union xy] at degree
     have none : outN D X s = ∅ := eq_empty_iff_forall_notMem.mpr
@@ -80,7 +80,7 @@ theorem dag_omission {D V q r u} (free : QFree D V q) (hq : 4 ≤ q) (reg : OutE
     rw [none, card_empty, zero_add] at degree
     have eq : outN D Y s = Y := eq_of_subset_of_card_le outN_subset (by omega)
     exact fun y hy => (mem_outN.mp (eq.symm ▸ hy)).2
-  have lateReturn x (hx : x ∈ P) s (hs : s ∈ X) (sink : ∀ z∈X,D s z ≠ true)
+  have lateReturn x (hx : x ∈ P) s (hs : s ∈ X) (sink : ∀ z ∈ X,D s z ≠ true)
       {n : ℕ} (road : Walk D X x s n) : q-1 ≤ n := by
     obtain ⟨y, hy, edge⟩ := mem_biUnion.mp hx
     by_contra! quick
@@ -92,7 +92,7 @@ theorem dag_omission {D V q r u} (free : QFree D V q) (hq : 4 ≤ q) (reg : OutE
     obtain ⟨_, n, le, road⟩ := mem_ball.mp hit
     have := lateReturn x hx s hs sink road
     omega
-  have keep x (hx : x∈P) : outN D X x = outN D late x := by
+  have keep x (hx : x ∈ P) : outN D X x = outN D late x := by
     refine Subset.antisymm ?_ (outN_mono (filter_subset _ _) _)
     intro w hw
     obtain ⟨wx, arc⟩ := mem_outN.mp hw
@@ -100,7 +100,7 @@ theorem dag_omission {D V q r u} (free : QFree D V q) (hq : 4 ≤ q) (reg : OutE
     obtain ⟨_, n, le, road⟩ := mem_ball.mp hit
     have := lateReturn x hx s hs sink (.step wx arc road)
     omega
-  have returnNeed y (hy : y∈Y) (sink : ∀ z∈Y,D y z ≠ true) :
+  have returnNeed y (hy : y ∈ Y) (sink : ∀ z ∈ Y,D y z ≠ true) :
       r-Z.card ≤ (outN D X y).card := by
     have sub : outN D V y ⊆ outN D X y ∪ Z := by
       intro z hz
@@ -120,7 +120,7 @@ theorem dag_omission {D V q r u} (free : QFree D V q) (hq : 4 ≤ q) (reg : OutE
   obtain ⟨s, hs, ssink, n, _, road⟩ := reach_sink_of_card firstDAG le_rfl (px pP)
   have long := lateReturn p pP s hs ssink road
   obtain ⟨H, hsub, hc, seen⟩ := last_labels (free.mono_set xv) (px pP) road
-    (show q-3≤n by omega) (by omega : q-3 ≤ q)
+    (show q-3 ≤ n by omega) (by omega : q-3 ≤ q)
   have apart : Disjoint H late := by
     refine disjoint_left.mpr (fun x hx hit => ?_)
     exact (mem_filter.mp hit).2 s hs ssink (seen x hx)
@@ -128,7 +128,7 @@ theorem dag_omission {D V q r u} (free : QFree D V q) (hq : 4 ≤ q) (reg : OutE
   have room := card_le_card (union_subset hsub lateSub)
   rw [card_union_of_disjoint apart, hc, xcard] at room
   have size : late.card ≤ r-(q-2) := by omega
-  have omitted x (hx : x∈P) : (Y \ outN D V x).card = (outN D late x).card := by
+  have omitted x (hx : x ∈ P) : (Y \ outN D V x).card = (outN D late x).card := by
     have off : Y \ outN D V x = Y \ outN D Y x := by
       ext z
       simp only [mem_sdiff, mem_outN]
@@ -145,39 +145,39 @@ theorem dag_omission {D V q r u} (free : QFree D V q) (hq : 4 ≤ q) (reg : OutE
       exact mem_erase.mpr ⟨fun eq => loopfree free (by omega) (xv (px hx)) (eq ▸ (mem_outN.mp hz).2),
         outN_subset hz⟩
     exact (card_le_card sub).trans_eq (card_erase_of_mem (inLate x hx))
-  have block {a y x l} (ha : a∈Y) (hy : y∈Y) (xr : x∈outN D X y)
-      (walk : Walk D Y a y l) (fit : l≤q-2) : a ∈ Y \ outN D V x := by
+  have block {a y x l} (ha : a ∈ Y) (hy : y ∈ Y) (xr : x ∈ outN D X y)
+      (walk : Walk D Y a y l) (fit : l ≤ q-2) : a ∈ Y \ outN D V x := by
     refine mem_sdiff.mpr ⟨ha, fun hit => ?_⟩
     have close := ((walk.mono yv).snoc (xv (outN_subset xr)) (mem_outN.mp xr).2).snoc
       (yv ha) (mem_outN.mp hit).2
     exact free a _ (by omega) (by omega) close
-  have sinkOf (a) (ha : a∈Y) : ∃ y∈Y, (∀z∈Y,D y z ≠ true) ∧ ∃l,Walk D Y a y l := by
+  have sinkOf (a) (ha : a ∈ Y) : ∃ y ∈ Y, (∀z ∈ Y,D y z ≠ true) ∧ ∃l,Walk D Y a y l := by
     obtain ⟨y, hy, sink, l, _, path⟩ := reach_sink_of_card secondDAG le_rfl ha
     exact ⟨y, hy, sink, l, path⟩
-  let yOf := fun a => if ha : a∈Y then Classical.choose (sinkOf a ha) else 0
-  have chosen a (ha : a∈Y) : yOf a∈Y ∧ (∀z∈Y,D (yOf a) z ≠ true) ∧ ∃l,Walk D Y a (yOf a) l := by
+  let yOf := fun a => if ha : a ∈ Y then Classical.choose (sinkOf a ha) else 0
+  have chosen a (ha : a ∈ Y) : yOf a ∈ Y ∧ (∀z ∈ Y,D (yOf a) z ≠ true) ∧ ∃l,Walk D Y a (yOf a) l := by
     simpa only [yOf, dite_eq_left ha] using Classical.choose_spec (sinkOf a ha)
-  let R := fun a x => x∈outN D X (yOf a)
-  have demands a (ha : a∈Y) : r-Z.card ≤ (late.bipartiteAbove R a).card := by
+  let R := fun a x => x ∈ outN D X (yOf a)
+  have demands a (ha : a ∈ Y) : r-Z.card ≤ (late.bipartiteAbove R a).card := by
     obtain ⟨hy, sink, _, _⟩ := chosen a ha
     apply (returnNeed _ hy sink).trans (card_le_card ?_)
     intro x hx
     exact (mem_bipartiteAbove _).mpr ⟨inLate x (mem_biUnion.mpr ⟨yOf a, hy, hx⟩), hx⟩
-  have cells x (hx : x∈late) :
+  have cells x (hx : x ∈ late) :
       (Y.bipartiteBelow R x).card ≤ (outN D late x).card := by
     rcases (Y.bipartiteBelow R x).eq_empty_or_nonempty with empty | ⟨a, ha⟩
     · simp [empty]
     have hpair := (mem_bipartiteBelow _).mp ha
-    have xp : x∈P := mem_biUnion.mpr ⟨yOf a, (chosen a hpair.1).1, hpair.2⟩
+    have xp : x ∈ P := mem_biUnion.mpr ⟨yOf a, (chosen a hpair.1).1, hpair.2⟩
     rw [←omitted x xp]
     apply card_le_card
     intro a ha
     obtain ⟨ay, returned⟩ := (mem_bipartiteBelow _).mp ha
     obtain ⟨hy, sink, l, path⟩ := chosen a ay
-    by_cases small : l≤q-2
+    by_cases small : l ≤ q-2
     · exact block ay hy returned path small
     · obtain ⟨M, msub, mc, together⟩ := last_labels (free.mono_set yv) ay path
-        (show q-2≤l by omega) (by omega : q-2≤q)
+        (show q-2 ≤ l by omega) (by omega : q-2 ≤ q)
       have all : M ⊆ Y \ outN D V x := by
         intro m hm
         obtain ⟨_, d, bound, chain⟩ := mem_ball.mp (together m hm)
@@ -190,7 +190,7 @@ theorem dag_omission {D V q r u} (free : QFree D V q) (hq : 4 ≤ q) (reg : OutE
   have same := sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow (s := Y) (t := late) R
   have cost := lower.trans (same.le.trans upper)
   have lv : late ⊆ V := lateSub.trans xv
-  have budget := DotClonePairCompletion.incomparable_reach_identity (free.mono_set lv) (by omega : 1+1≤q)
+  have budget := DotClonePairCompletion.incomparable_reach_identity (free.mono_set lv) (by omega : 1+1 ≤ q)
   have sumEq : (∑ x ∈ late, (ball D late x 1).card) =
       late.card + (∑ x ∈ late, (outN D late x).card) := by
     rw [sum_congr rfl (fun x hx => card_B1 ((free.mono_set lv).mono_bound hq) hx),

@@ -9,7 +9,7 @@ private theorem exterior_sub {D V C} : exterior D V C ⊆ V := by
   exact outN_subset arc
 
 private theorem complete_edge {D V C r x y} (rooted : Rooted D V x C)
-    (degree : (outN D V x).card = r) (size : (exterior D V C).card = r-1)
+    (degree : (outN D V x).card = r) (size : (exterior D V C).card = r - 1)
     (outside : y ∈ exterior D V C) : D x y = true := by
   have head : y ∈ (outN D V x).erase (internalHead D C x) :=
     (complete_row rooted degree size).symm ▸ outside
@@ -19,10 +19,10 @@ private theorem complete_edge {D V C r x y} (rooted : Rooted D V x C)
 strong stock on every row, or the last bank is another complete cycle.
 The new bank is its actual exterior in the original graph. -/
 theorem exclusive_step {D V q r A B C} (free : QFree D V q) (hq : 4 ≤ q)
-    (hr : 2 ≤ r) (fit : r ≤ q+2) (reg : OutEq r D V)
+    (hr : 2 ≤ r) (fit : r ≤ q + 2) (reg : OutEq r D V)
     (rootA : ∀ a ∈ A, Rooted D V a A) (rootB : ∀ b ∈ B, Rooted D V b B)
     (ab : exterior D V A = B) (bc : exterior D V B = C)
-    (bsize : B.card = r-1) (csize : C.card = r-1) :
+    (bsize : B.card = r - 1) (csize : C.card = r - 1) :
     (∀ a ∈ A, 3*r+2 ≤ (ball D V a 3).card) ∨
       ((exterior D V C).card = r-1 ∧ ∀ c ∈ C, Rooted D V c C) := by
   classical
@@ -66,7 +66,7 @@ theorem exclusive_step {D V q r A B C} (free : QFree D V q) (hq : 4 ≤ q)
       have cap := (card_le_card (row x hx)).trans (card_union_le _ _)
       rw [reg x (csub hx)] at cap
       omega
-    have lower := corB (by omega : 1≤q) (free.mono_set csub) min2 cpos
+    have lower := corB (by omega : 1 ≤ q) (free.mono_set csub) min2 cpos
     omega
   by_cases equal : E.card = r-1
   · refine Or.inr ⟨equal, ?_⟩
@@ -111,21 +111,21 @@ def bankIteration (D : CH.Digraph) (V A : Finset ℕ) : ℕ → Finset ℕ
 q+1 banks would exceed the physical carrier. The output retains the actual
 terminal and all of its predecessor banks. -/
 theorem exclusive_terminal {D V q r A} (free : QFree D V q) (hq : 4 ≤ q)
-    (hr : 2 ≤ r) (fit : r ≤ q+2) (reg : OutEq r D V)
-    (order : V.card < (q+1)*(r-1))
-    (s0 : A.card = r-1) (s1 : (exterior D V A).card = r-1)
-    (s2 : (exterior D V (exterior D V A)).card = r-1)
+    (hr : 2 ≤ r) (fit : r ≤ q + 2) (reg : OutEq r D V)
+    (order : V.card < (q + 1) * (r - 1))
+    (s0 : A.card = r - 1) (s1 : (exterior D V A).card = r - 1)
+    (s2 : (exterior D V (exterior D V A)).card = r - 1)
     (rootA : ∀ a ∈ A, Rooted D V a A)
     (rootB : ∀ b ∈ exterior D V A, Rooted D V b (exterior D V A)) :
     let B := bankIteration D V A
-    ∃ k, k+2≤q ∧ (∀ j≤k+1, (B j).card = r-1 ∧ ∀ x ∈ B j, Rooted D V x (B j)) ∧
+    ∃ k, k+2 ≤ q ∧ (∀ j ≤ k+1, (B j).card = r-1 ∧ ∀ x ∈ B j, Rooted D V x (B j)) ∧
       ∀ x ∈ B k, 3*r+2 ≤ (ball D V x 3).card := by
   classical
   let B := bankIteration D V A
   let valid := fun j => (B j).card=r-1 ∧ ∀ x ∈ B j, Rooted D V x (B j)
-  change ∃ k, k+2≤q ∧ (∀ j≤k+1, valid j) ∧ ∀ x ∈ B k, 3*r+2 ≤ (ball D V x 3).card
+  change ∃ k, k+2 ≤ q ∧ (∀ j ≤ k+1, valid j) ∧ ∀ x ∈ B k, 3*r+2 ≤ (ball D V x 3).card
   by_contra no
-  have filled (k) (hk : k+2≤q) : (∀ j≤k+1, valid j) ∧ (B (k+2)).card = r-1 := by
+  have filled (k) (hk : k+2 ≤ q) : (∀ j ≤ k+1, valid j) ∧ (B (k+2)).card = r-1 := by
     induction k with
     | zero =>
       refine ⟨fun j hj => ?_, s2⟩
@@ -141,18 +141,18 @@ theorem exclusive_terminal {D V q r A} (free : QFree D V q) (hq : 4 ≤ q)
           (rfl : exterior D V (B (k+1)) = B (k+2)) m.1 last
       · exact (no ⟨k, by omega, prior, strong⟩).elim
       refine ⟨fun j hj => ?_, next⟩
-      by_cases early : j≤k+1
+      by_cases early : j ≤ k+1
       · exact prior j early
       · obtain rfl : j=k+2 := by omega
         exact ⟨last, rooted⟩
   obtain ⟨upto, last⟩ := filled (q-2) (by omega)
   have eq : q-2+2=q := by omega
   rw [eq] at last
-  have everySize j (hj : j≤q) : (B j).card = r-1 := by
+  have everySize j (hj : j ≤ q) : (B j).card = r-1 := by
     by_cases end' : j=q
     · exact end'.symm ▸ last
     · exact (upto j (by omega)).1
-  have everySub j (hj : j≤q) : B j ⊆ V := by
+  have everySub j (hj : j ≤ q) : B j ⊆ V := by
     cases j with
     | zero =>
       obtain ⟨a, ha⟩ := card_pos.mp (show 0<A.card by omega)
@@ -161,7 +161,7 @@ theorem exclusive_terminal {D V q r A} (free : QFree D V q) (hq : 4 ≤ q)
   have everyEdge i (hi : i<q) x (hx : x ∈ B i) y (hy : y ∈ B (i+1)) : D x y = true :=
     complete_edge ((upto i (by omega)).2 x hx) (reg x (everySub i (by omega) hx))
       (everySize (i+1) (by omega)) hy
-  have everyWalk n i (hi : i+n+1≤q) x (hx : x ∈ B i) y (hy : y ∈ B (i+n+1)) :
+  have everyWalk n i (hi : i+n+1 ≤ q) x (hx : x ∈ B i) y (hy : y ∈ B (i+n+1)) :
       Walk D V x y (n+1) := by
     induction n generalizing y with
     | zero =>
@@ -173,7 +173,7 @@ theorem exclusive_terminal {D V q r A} (free : QFree D V q) (hq : 4 ≤ q)
       rw [loc] at hy
       exact (ih (by omega) z hz).snoc (everySub _ (by omega) hy)
         (everyEdge (i+n+1) (by omega) z hz y hy)
-  have apart {i j} (hi : i<j) (hj : j≤q) : Disjoint (B i) (B j) := by
+  have apart {i j} (hi : i<j) (hj : j ≤ q) : Disjoint (B i) (B j) := by
     refine disjoint_left.mpr (fun x xi xj => ?_)
     have eq : i+(j-i-1)+1=j := by omega
     have walk := everyWalk (j-i-1) i (by omega) x xi x (eq.symm ▸ xj)

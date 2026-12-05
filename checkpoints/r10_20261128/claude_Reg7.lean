@@ -14,8 +14,8 @@ open Finset BRq2 BRq3 ShapeClimbRoot ShapeClimbDead ShapeClimbX ShapeClimbDead4
 open DotTwoPassShellTransport (layer shell layer_subset)
 
 theorem lawS_C_no_dip {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r m u : ℕ}
-    (H : ClaudeLawS2.WideC D V L q r m u) (q3 : r + 3 ≤ q) (ne : (L (m+1)).Nonempty)
-    (dip : (L (m+2)).card + 1 ≤ r) : False := by
+    (H : ClaudeLawS2.WideC D V L q r m u) (q3 : r + 3 ≤ q) (ne : (L (m + 1)).Nonempty)
+    (dip : (L (m + 2)).card + 1 ≤ r) : False := by
   obtain ⟨_, _, _, h⟩ := ClaudeLawS2.lawS_C_slack3 H q3 ne
   omega
 
@@ -77,8 +77,8 @@ theorem wideCPat_sound (q r : ℕ) : SoundX q r (wideCPat q r) := by
 
 
 theorem lawS_C2_no_dip {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r m u : ℕ}
-    (H : ClaudeLawS2.WideC D V L q r m u) (hR : 2 * (r + 1) ≤ (r - m - 1) * (r - m)) (ne : (L (m+1)).Nonempty)
-    (dip : (L (m+2)).card + 1 ≤ r) : False := by
+    (H : ClaudeLawS2.WideC D V L q r m u) (hR : 2 * (r + 1) ≤ (r - m - 1) * (r - m)) (ne : (L (m + 1)).Nonempty)
+    (dip : (L (m + 2)).card + 1 ≤ r) : False := by
   obtain ⟨_, _, _, h⟩ := ClaudeLawS2.lawS_C_slack2 H hR ne
   omega
 

@@ -10,7 +10,7 @@ private theorem choose_first {n t : ℕ} (ht : 1 ≤ t) (tn : t < n) :
 
 /-- At radii well inside the two endpoints, each layer pays its whole
 surviving width. Only the first binomial coefficient is discarded. -/
-private theorem interior {q r m : ℕ} (rq : r ≤ q) (deep : m+4 ≤ q-q/2) :
+private theorem interior {q r m : ℕ} (rq : r ≤ q) (deep : m + 4 ≤ q - q / 2) :
     (m-1)*(r-1) ≤ ∑ j ∈ Icc 1 m, min (if r<q then r else r-1)
       (Nat.choose (q-q/2+2) j) := by
   let n := q-q/2+1
@@ -41,10 +41,10 @@ The next shell pays their total excess through the full half-depth.
 There is no upper bound on an individual excess and no tail hypothesis. -/
 theorem two_wide_half_floor {D : CH.Digraph} {V : Finset ℕ} {u q r m i j : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (q90 : 90 ≤ q) (r12 : 12 ≤ r) (rq : r ≤ q) (deep : m+4 ≤ q-q/2)
-    (flat : ∀ n, 1 ≤ n → n ≤ m+1 → (bfs D V u n).card=r)
-    (last : (bfs D V u (m+2)).card=r+i) (next : (bfs D V u (m+3)).card=r+j)
-    (paid : 1 ≤ i+j) : r ≤ (bfs D V u (m+4)).card+(i+j) := by
+    (q90 : 90 ≤ q) (r12 : 12 ≤ r) (rq : r ≤ q) (deep : m + 4 ≤ q - q / 2)
+    (flat : ∀ n, 1 ≤ n → n ≤ m + 1 → (bfs D V u n).card = r)
+    (last : (bfs D V u (m + 2)).card = r + i) (next : (bfs D V u (m + 3)).card = r + j)
+    (paid : 1 ≤ i + j) : r ≤ (bfs D V u (m+4)).card+(i+j) := by
   by_cases trivial : r ≤ i+j
   · omega
   have core : (puncture D V u (m+2)).card=(m+2)*r+i := by

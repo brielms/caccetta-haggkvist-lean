@@ -7,11 +7,11 @@ open Finset BRq2 BRq3 BR45 BRsGen ExteriorPacking
 of its rows, even in a mixed family with omission two. The single possible
 extra first-layer label cannot be the sink of three candidate turns. -/
 theorem primary_two_turns {D V q r d u v C F} (free : QFree D V q) (hq : 4 ≤ q)
-    (reg : OutEq r D V) (hu : u ∈ V) (fit : r ≤ q+2) (gap : d+4 < r)
-    (chosen : C ∈ F) (vc : v ∈ C) (first : C ⊆ outN D V u) (size : q+1 ≤ C.card)
-    (second : (N2 D V u).card = r-1)
+    (reg : OutEq r D V) (hu : u ∈ V) (fit : r ≤ q + 2) (gap : d + 4 < r)
+    (chosen : C ∈ F) (vc : v ∈ C) (first : C ⊆ outN D V u) (size : q + 1 ≤ C.card)
+    (second : (N2 D V u).card = r - 1)
     (sparse : ∀ y ∈ N2 D V u, (outN D (N2 D V u) y).card ≤ d)
-    (rooted : ∀ A ∈ F,∀ x ∈ A, Rooted D V x A)
+    (rooted : ∀ A ∈ F, ∀ x ∈ A, Rooted D V x A)
     (width : ∀ A ∈ F, omissions D V A r ≤ 2)
     (narrow : omissions D V C r ≤ 1) :
     (turns D F v).card ≤ 2 := by
@@ -20,7 +20,7 @@ theorem primary_two_turns {D V q r d u v C F} (free : QFree D V q) (hq : 4 ≤ q
   let s := internalHead D C v
   let X := outN D V u
   let Y := N2 D V u
-  have crude := turns_bound (v := v) free (by omega : 2+2≤q) rooted reg width
+  have crude := turns_bound (v := v) free (by omega : 2+2 ≤ q) rooted reg width
   change T.card ≤ 3 at crude
   by_contra! more
   change 2 < T.card at more
@@ -112,11 +112,11 @@ theorem primary_two_turns {D V q r d u v C F} (free : QFree D V q) (hq : 4 ≤ q
     omega
   have cv : C ⊆ V := (rooted C chosen v vc).sub
   have cdeg : OutEq 1 D C := fun x hx => (rooted C chosen x hx).one x hx
-  have cmin x (hx : x∈C) : 1 ≤ (outN D C x).card := (cdeg x hx).ge
+  have cmin x (hx : x ∈ C) : 1 ≤ (outN D C x).card := (cdeg x hx).ge
   let R : CH.Digraph := fun a b => D b a
   let S := ball R C v (q-2)
-  have reverseDegree x (hx : x∈C) : 1 ≤ (outN R C x).card := by
-    have deg := (dt_reg (by omega : 1≤q) (ball_q_one q (by omega)) (free.mono_set cv) cmin
+  have reverseDegree x (hx : x ∈ C) : 1 ≤ (outN R C x).card := by
+    have deg := (dt_reg (by omega : 1 ≤ q) (ball_q_one q (by omega)) (free.mono_set cv) cmin
       (show C.card=q*1+1 by omega)).2 x hx
     have eq : outN R C x = inN D C x := by
       ext y

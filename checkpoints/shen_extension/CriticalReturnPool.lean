@@ -13,22 +13,22 @@ def returnOverlap (D : CH.Digraph) (U : Finset ℕ) (p w x : ℕ) : ℕ :=
 /-- The repeated incidences pay exactly for the labels outside all three
 outgoing rows plus two. For a pair of bare arcs only A∩C contributes. -/
 theorem return_pool_count {D : CH.Digraph} {U : Finset ℕ} {p w x t : ℕ}
-    (safe : QFree D U 3) (pu : p∈U) (wu : w∈U) (xu : x∈U)
-    (pw : D p w=true) (wx : D w x=true) (size : U.card=3*t)
-    (np : (outN D U p).card=t+1) (nw : (outN D U w).card=t+1)
-    (nx : (outN D U x).card+1=t)
+    (safe : QFree D U 3) (pu : p ∈ U) (wu : w ∈ U) (xu : x ∈ U)
+    (pw : D p w = true) (wx : D w x = true) (size : U.card = 3 * t)
+    (np : (outN D U p).card = t + 1) (nw : (outN D U w).card = t + 1)
+    (nx : (outN D U x).card + 1 = t)
     :
     let A := outN D U p
     let B := outN D U w
     let C := outN D U x
     let pool := U \ insert p ((A∪C)∪B)
     returnOverlap D U p w x=pool.card+2 ∧
-    ∀ y∈A∩C, ∀ z∈outN D U y ∩ inN D U w, z∉A → z∈pool := by
+    ∀ y ∈ A∩C, ∀ z ∈ outN D U y ∩ inN D U w, z ∉ A → z ∈ pool := by
   classical
   intro A B C pool
-  have guard : D x p≠true := fun xp => safe p 3 (by decide) (by decide)
+  have guard : D x p ≠ true := fun xp => safe p 3 (by decide) (by decide)
     (.step wu pw (.step xu wx (.step pu xp (.refl _))))
-  have pm : p∉(A∪C)∪B := by
+  have pm : p ∉ (A∪C)∪B := by
     intro h
     rcases mem_union.mp h with h | bp
     · rcases mem_union.mp h with ap | cp
@@ -54,37 +54,37 @@ theorem return_pool_count {D : CH.Digraph} {U : Finset ℕ} {p w x t : ℕ}
   obtain ⟨yz,zw⟩ := mem_inter.mp zm
   obtain ⟨zu,yz'⟩ := mem_outN.mp yz
   have yu := outN_subset ay
-  have zp : z≠p := fun eq => digonfree safe (by decide) pu yu
+  have zp : z ≠ p := fun eq => digonfree safe (by decide) pu yu
     (mem_outN.mp ay).2 (eq ▸ yz')
-  have zc : z∉C := fun m => safe w 3 (by decide) (by decide)
+  have zc : z ∉ C := fun m => safe w 3 (by decide) (by decide)
     (.step xu wx (.step zu (mem_outN.mp m).2 (.step wu (mem_inN.mp zw).2 (.refl _))))
-  have zb : z∉B := fun m => digonfree safe (by decide) wu zu (mem_outN.mp m).2 (mem_inN.mp zw).2
+  have zb : z ∉ B := fun m => digonfree safe (by decide) wu zu (mem_outN.mp m).2 (mem_inN.mp zw).2
   exact mem_sdiff.mpr ⟨zu,by simp [zp,off,zc,zb]⟩
 
 /-- D is the retained original graph. H is the partial repair after
 dropping the unpaid w→x leg. The two protected rows ensure all remaining
 returns of y→w use old arcs. Only the exterior positions in the pool can house tight tails outside A. -/
 theorem return_spent_budget {D H : CH.Digraph} {U : Finset ℕ} {p w x y t : ℕ}
-    (safe : QFree D U 3) (pu : p∈U) (wu : w∈U) (xu : x∈U)
-    (pw : D p w=true) (wx : D w x=true) (size : U.card=3*t)
-    (np : (outN D U p).card=t+1) (nw : (outN D U w).card=t+1)
-    (nx : (outN D U x).card+1=t)
-    (ym : y∈outN D U p ∩ outN D U x)
+    (safe : QFree D U 3) (pu : p ∈ U) (wu : w ∈ U) (xu : x ∈ U)
+    (pw : D p w = true) (wx : D w x = true) (size : U.card = 3 * t)
+    (np : (outN D U p).card = t + 1) (nw : (outN D U w).card = t + 1)
+    (nx : (outN D U x).card + 1 = t)
+    (ym : y ∈ outN D U p ∩ outN D U x)
     (clean : QFree H U 3) (no : BypassRepair.NoHost 3 t)
-    (near : t≤(outN H U w).card+1)
-    (floor : ∀ i∈U, i≠w → t≤(outN H U i).card)
+    (near : t ≤ (outN H U w).card + 1)
+    (floor : ∀ i ∈ U, i ≠ w → t ≤ (outN H U i).card)
     (yOld : outN H U y ⊆ outN D U y) (wOld : inN H U w ⊆ inN D U w)
-    (wy : H w y≠true) :
+    (wy : H w y ≠ true) :
     (outN H U y).card+2 <
       t+(((outN H U y ∩ inN H U w) ∩ outN D U p).filter
         (fun z => (outN H U z).card=t)).card + returnOverlap D U p w x := by
   classical
   obtain ⟨n,region⟩ := return_pool_count safe pu wu xu pw wx size np nw nx
   have yu := outN_subset (mem_inter.mp ym).1
-  have back : H y w≠true := fun h => safe w 3 (by decide) (by decide) (.step xu wx
+  have back : H y w ≠ true := fun h => safe w 3 (by decide) (by decide) (.step xu wx
     (.step yu (mem_outN.mp (mem_inter.mp ym).2).2 (.step wu (mem_outN.mp (yOld (mem_outN.mpr ⟨wu,h⟩))).2 (.refl _))))
-  have neq : w≠y := fun eq => digonfree safe (by decide) wu xu wx (eq ▸ (mem_outN.mp (mem_inter.mp ym).2).2)
-  let T := (outN H U y ∩ inN H U w).filter (fun z => (outN H U z).card≤t)
+  have neq : w ≠ y := fun eq => digonfree safe (by decide) wu xu wx (eq ▸ (mem_outN.mp (mem_inter.mp ym).2).2)
+  let T := (outN H U y ∩ inN H U w).filter (fun z => (outN H U z).card ≤ t)
   let A := outN D U p
   have outer := card_le_card (show T \ A ⊆ U \ insert p ((A∪outN D U x)∪outN D U w) by
     intro z zm
@@ -98,7 +98,7 @@ theorem return_spent_budget {D H : CH.Digraph} {U : Finset ℕ} {p w x y t : ℕ
     · intro h
       obtain ⟨tight,ap⟩ := mem_inter.mp h
       obtain ⟨zm,low⟩ := mem_filter.mp tight
-      have off : z≠w := fun eq => back (eq ▸ (mem_outN.mp (mem_inter.mp zm).1).2)
+      have off : z ≠ w := fun eq => back (eq ▸ (mem_outN.mp (mem_inter.mp zm).1).2)
       exact mem_filter.mpr ⟨mem_inter.mpr ⟨zm,ap⟩,
         le_antisymm low (floor z (outN_subset (mem_inter.mp zm).1) off)⟩
     · intro h
@@ -116,32 +116,32 @@ theorem return_spent_budget {D H : CH.Digraph} {U : Finset ℕ} {p w x y t : ℕ
 /-- Specialization on a common-target bank, identifying the original
 degree of every forced payer as exactly one above quota. -/
 theorem bank_return_spent_budget {D H : CH.Digraph} {V B : Finset ℕ} {p w x y t : ℕ}
-    (safe : QFree D V 3) (reg : OutEq (t+1) D V) (bv : B⊆V)
-    (pu : p∈V\B) (wu : w∈V\B) (xu : x∈V\B) (common : ∀ b∈B, D b p=true)
-    (pw : D p w=true) (wx : D w x=true) (size : (V\B).card=3*t) (hits : (outN D B x).card=2)
-    (ym : y∈outN D (V\B) p ∩ outN D (V\B) x)
-    (clean : QFree H (V\B) 3) (no : BypassRepair.NoHost 3 t)
-    (near : t≤(outN H (V\B) w).card+1)
-    (floor : ∀ i∈V\B, i≠w → t≤(outN H (V\B) i).card)
-    (yOld : outN H (V\B) y ⊆ outN D (V\B) y) (wOld : inN H (V\B) w ⊆ inN D (V\B) w)
-    (wy : H w y≠true) :
+    (safe : QFree D V 3) (reg : OutEq (t + 1) D V) (bv : B ⊆ V)
+    (pu : p ∈ V \ B) (wu : w ∈ V \ B) (xu : x ∈ V \ B) (common : ∀ b ∈ B, D b p = true)
+    (pw : D p w = true) (wx : D w x = true) (size : (V \ B).card = 3 * t) (hits : (outN D B x).card = 2)
+    (ym : y ∈ outN D (V \ B) p ∩ outN D (V \ B) x)
+    (clean : QFree H (V \ B) 3) (no : BypassRepair.NoHost 3 t)
+    (near : t ≤ (outN H (V \ B) w).card + 1)
+    (floor : ∀ i ∈ V \ B, i ≠ w → t ≤ (outN H (V \ B) i).card)
+    (yOld : outN H (V \ B) y ⊆ outN D (V \ B) y) (wOld : inN H (V \ B) w ⊆ inN D (V \ B) w)
+    (wy : H w y ≠ true) :
     let U := V\B
     (outN H U y).card+2 < t+(((outN H U y ∩ inN H U w) ∩ outN D U p).filter
         (fun z => (outN H U z).card=t ∧ (outN D U z).card=t+1)).card + returnOverlap D U p w x := by
   classical
   intro U
-  have uv : U⊆V := sdiff_subset
-  have split (i) (iu : i∈U) : (outN D B i).card + (outN D U i).card=t+1 := by
+  have uv : U ⊆ V := sdiff_subset
+  have split (i) (iu : i ∈ U) : (outN D B i).card + (outN D U i).card=t+1 := by
     have h := card_outN_union (D:=D) (show Disjoint B U from disjoint_sdiff) i
     rw [union_sdiff_of_subset bv,reg _ (uv iu)] at h
     omega
-  have none {i} (abs : ∀ b∈B, D i b≠true) : outN D B i=∅ := by
+  have none {i} (abs : ∀ b ∈ B, D i b ≠ true) : outN D B i=∅ := by
     apply eq_empty_iff_forall_notMem.mpr
     intro b h
     exact abs b (outN_subset h) (mem_outN.mp h).2
   have np := split p pu
   rw [none (fun b bb => digonfree safe (by decide) (bv bb) (uv pu) (common b bb)),card_empty,zero_add] at np
-  have full (z) (zm : z∈outN D U p) : (outN D U z).card=t+1 := by
+  have full (z) (zm : z ∈ outN D U p) : (outN D U z).card=t+1 := by
     obtain ⟨zu,pz⟩ := mem_outN.mp zm
     have h := split z zu
     rw [none (fun b bb zb => safe b 3 (by decide) (by decide)
@@ -161,10 +161,10 @@ theorem bank_return_spent_budget {D H : CH.Digraph} {V B : Finset ℕ} {p w x y 
 /-- Every other predecessor of w missed by p consumes one of the exterior
 positions, regardless of any choices of cuts. -/
 theorem return_predecessor_budget {D : CH.Digraph} {U : Finset ℕ} {p w x t : ℕ}
-    (safe : QFree D U 3) (pu : p∈U) (wu : w∈U) (xu : x∈U)
-    (pw : D p w=true) (wx : D w x=true) (size : U.card=3*t)
-    (np : (outN D U p).card=t+1) (nw : (outN D U w).card=t+1)
-    (nx : (outN D U x).card+1=t)
+    (safe : QFree D U 3) (pu : p ∈ U) (wu : w ∈ U) (xu : x ∈ U)
+    (pw : D p w = true) (wx : D w x = true) (size : U.card = 3 * t)
+    (np : (outN D U p).card = t + 1) (nw : (outN D U w).card = t + 1)
+    (nx : (outN D U x).card + 1 = t)
     :
     (((inN D U w).erase p) \ outN D U p).card+2 ≤ returnOverlap D U p w x := by
   classical
@@ -176,20 +176,20 @@ theorem return_predecessor_budget {D : CH.Digraph} {U : Finset ℕ} {p w x t : �
   obtain ⟨er,off⟩ := mem_sdiff.mp qm
   obtain ⟨qp,inc⟩ := mem_erase.mp er
   obtain ⟨qu,qw⟩ := mem_inN.mp inc
-  have b : q∉outN D U w := fun h => digonfree safe (by decide) qu wu qw (mem_outN.mp h).2
-  have c : q∉outN D U x := fun h => safe q 3 (by decide) (by decide)
+  have b : q ∉ outN D U w := fun h => digonfree safe (by decide) qu wu qw (mem_outN.mp h).2
+  have c : q ∉ outN D U x := fun h => safe q 3 (by decide) (by decide)
     (.step wu qw (.step xu wx (.step qu (mem_outN.mp h).2 (.refl _))))
   exact mem_sdiff.mpr ⟨qu,by simp [qp,off,b,c]⟩
 
 /-- On one middle w, minimum overlap two can belong to at most one
 starting vertex, even when the short endpoints differ. -/
 theorem exact_two_owner_unique {D : CH.Digraph} {U : Finset ℕ} {p q w : ℕ}
-    (safe : QFree D U 3) (pu : p∈U) (qu : q∈U) (pw : D p w=true) (qw : D q w=true)
-    (atP : (((inN D U w).erase p) \ outN D U p).card=0)
-    (atQ : (((inN D U w).erase q) \ outN D U q).card=0) : p=q := by
+    (safe : QFree D U 3) (pu : p ∈ U) (qu : q ∈ U) (pw : D p w = true) (qw : D q w = true)
+    (atP : (((inN D U w).erase p) \ outN D U p).card = 0)
+    (atQ : (((inN D U w).erase q) \ outN D U q).card = 0) : p=q := by
   classical
   by_contra ne
-  have hit {a b : ℕ} (ab : a≠b) (bu : b∈U) (bw : D b w=true)
+  have hit {a b : ℕ} (ab : a ≠ b) (bu : b ∈ U) (bw : D b w=true)
       (empty : (((inN D U w).erase a) \ outN D U a).card=0) : D a b=true := by
     by_contra off
     have m : b ∈ ((inN D U w).erase a) \ outN D U a :=

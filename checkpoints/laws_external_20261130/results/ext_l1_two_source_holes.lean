@@ -6,14 +6,14 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ExtL1Geometry ExtL1Cases
 /-- From a source missing at most m vertices in a ranked set, any target
 reachable from a directly hit vertex is reachable within m+1 edges. -/
 theorem short_last_hit {D : CH.Digraph} {V X : Finset ℕ} {s y z n m : ℕ} {rank : ℕ → ℕ}
-    (xv : X ⊆ V) (order : ∀ x ∈ X, ∀ w ∈ X, D x w=true → rank x < rank w)
+    (xv : X ⊆ V) (order : ∀ x ∈ X, ∀ w ∈ X, D x w = true → rank x < rank w)
     (holes : (X \ outN D X s).card ≤ m) (ym : y ∈ X)
-    (direct : D s y=true) (path : Walk D X y z n) :
+    (direct : D s y = true) (path : Walk D X y z n) :
     ∃ l, 1 ≤ l ∧ l ≤ m+1 ∧ Walk D V s z l := by
   classical
   let M := X \ outN D X s
   have mv : M ⊆ V := sdiff_subset.trans xv
-  have orderM (a : ℕ) (am : a∈M) (b : ℕ) (bm : b∈M) := order a (mem_sdiff.mp am).1 b (mem_sdiff.mp bm).1
+  have orderM (a : ℕ) (am : a ∈ M) (b : ℕ) (bm : b ∈ M) := order a (mem_sdiff.mp am).1 b (mem_sdiff.mp bm).1
   have miss {x : ℕ} (xm : x ∈ X) (no : D s x ≠ true) : x ∈ M :=
     mem_sdiff.mpr ⟨xm, fun edge => no (mem_outN.mp edge).2⟩
   have dich {a b k : ℕ} (p : Walk D X a b k) (am : a ∈ X) :
@@ -38,8 +38,8 @@ theorem short_last_hit {D : CH.Digraph} {V X : Finset ℕ} {s y z n m : ℕ} {ra
 cannot both reach a sink in X when every cycle-blind row stays active. -/
 theorem two_source_sink {D : CH.Digraph} {V C X S : Finset ℕ} {q g m : ℕ} {F : ℕ → ℕ}
     (c : Circuit D V C q g F) (sc : S ⊆ C) (xv : X ⊆ V) (size : X.card ≤ q)
-    (common : 2*m < X.card) (holes : ∀ a ∈ S, (X \ outN D X a).card ≤ m)
-    (sources : g-q+m+1 < S.card) (spacing : 2*(g-q+m+1) ≤ g) (clock : m+2 ≤ q)
+    (common : 2 * m < X.card) (holes : ∀ a ∈ S, (X \ outN D X a).card ≤ m)
+    (sources : g - q + m+1 < S.card) (spacing : 2 * (g - q + m+1) ≤ g) (clock : m + 2 ≤ q)
     : ∃ z ∈ X, (∀ w ∈ X, D z w ≠ true) ∧ (∀ y ∈ C, D z y ≠ true) ∧
       ∃ i < g, ∃ l ≤ m+1, Walk D V (F i) z l := by
   classical
@@ -73,7 +73,7 @@ theorem two_source_sink {D : CH.Digraph} {V C X S : Finset ℕ} {q g m : ℕ} {F
   obtain ⟨zx,n,path⟩ := ExtUniformFar.mem_Rch.mp zm
   obtain ⟨a,a1,am,pa⟩ := short_last_hit xv order (holes _ fi) yx iy path
   obtain ⟨b,b1,bm,pb⟩ := short_last_hit xv order (holes _ fj) yx jy path
-  have blind (w : ℕ) (wc : w∈C) (edge : D z w=true) : False := by
+  have blind (w : ℕ) (wc : w ∈ C) (edge : D z w=true) : False := by
     obtain ⟨k,kg,rfl⟩ := c.rep wc
     have on := ClaudeLawS22.memF (by have := c.long; omega : 1 ≤ g) c.per c.arc k
     obtain ⟨d,d1,lb,fromI⟩ := ClaudeLawS22.win c.free c.per c.arc ig kg (by omega) (by omega) (pa.snoc on edge)
@@ -84,9 +84,9 @@ theorem two_source_sink {D : CH.Digraph} {V C X S : Finset ℕ} {q g m : ℕ} {F
 
 theorem two_sources {D : CH.Digraph} {V C X S : Finset ℕ} {q g m : ℕ} {F : ℕ → ℕ}
     (c : Circuit D V C q g F) (sc : S ⊆ C) (xv : X ⊆ V) (size : X.card ≤ q)
-    (common : 2*m < X.card) (holes : ∀ a ∈ S, (X \ outN D X a).card ≤ m)
-    (sources : g-q+m+1 < S.card) (spacing : 2*(g-q+m+1) ≤ g) (clock : m+2 ≤ q)
-    (heads : ∀ x ∈ X, (∀ y ∈ C, D x y ≠ true) → ∃ y ∈ X, D x y=true) : False := by
+    (common : 2 * m < X.card) (holes : ∀ a ∈ S, (X \ outN D X a).card ≤ m)
+    (sources : g - q + m+1 < S.card) (spacing : 2 * (g - q + m+1) ≤ g) (clock : m + 2 ≤ q)
+    (heads : ∀ x ∈ X, (∀ y ∈ C, D x y ≠ true) → ∃ y ∈ X, D x y = true) : False := by
   obtain ⟨z,zx,sink,blind,_⟩ := two_source_sink c sc xv size common holes sources spacing clock
   obtain ⟨w,wx,zw⟩ := heads z zx blind
   exact sink w wx zw
@@ -97,9 +97,9 @@ once r ≥ 2h-1. The stated reserve is supplied by the crossing bounds at
 all higher levels. -/
 theorem bottom_small_third {D : CH.Digraph} {V C A B E T : Finset ℕ} {q g r h : ℕ} {F : ℕ → ℕ}
     (c : Circuit D V C q g F) (rows : Rows D V A B E T r)
-    (h2 : 2 ≤ h) (scale : 2*h ≤ r+1) (slack : r+h+1 ≤ q)
-    (bn : r ≤ (B \ C).card+1) (mid : (E \ C).card < r)
-    (reserve : g+(A \ C).card+(B \ C).card+2 ≤ q+h+r) : False := by
+    (h2 : 2 ≤ h) (scale : 2 * h ≤ r + 1) (slack : r + h + 1 ≤ q)
+    (bn : r ≤ (B \ C).card + 1) (mid : (E \ C).card < r)
+    (reserve : g + (A \ C).card + (B \ C).card + 2 ≤ q + h + r) : False := by
   classical
   let X := (A \ C) ∪ (B \ C)
   let S := A ∩ C

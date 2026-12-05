@@ -8,10 +8,10 @@ open scoped Matrix
 /-- After clearing three copies of the old determinant, every test numerator
 is one modulo q. This works for composite q and for both diagonal and
 off-diagonal label pairs. -/
-theorem nonzero {q : ℕ} (hq : 2≤q) {E : CH.Digraph} {V : Finset ℕ} {w p : V→ℝ}
-    (wr : realMatrix q E V *ᵥ w=fun _=>1) (pc : p ᵥ* realMatrix q E V=fun _=>1)
+theorem nonzero {q : ℕ} (hq : 2 ≤ q) {E : CH.Digraph} {V : Finset ℕ} {w p : V → ℝ}
+    (wr : realMatrix q E V *ᵥ w = fun _ => 1) (pc : p ᵥ* realMatrix q E V = fun _ => 1)
     (a b v k : V) :
-    SharedArcFlatResponse.test (realMatrix q E V)⁻¹ w p q a b v k≠0 := by
+    SharedArcFlatResponse.test (realMatrix q E V)⁻¹ w p q a b v k ≠ 0 := by
   classical
   let _ : Fact (1<q) := ⟨by omega⟩
   let A := closedMatrix q (adjacencyMatrix E V)
@@ -75,15 +75,15 @@ theorem nonzero {q : ℕ} (hq : 2≤q) {E : CH.Digraph} {V : Finset ℕ} {w p : 
   rw [zz,Int.cast_zero] at unitZ
   exact zero_ne_one unitZ
 
-def StrictTests {q n} (X : Model q n) (F : Family) (w p : ℕ→ℚ) : Prop :=
+def StrictTests {q n} (X : Model q n) (F : Family) (w p : ℕ → ℚ) : Prop :=
   ∀h : SharedArcFlatCut.Missing X F,∀v k : X.V,
     0<SharedArcFlatResponse.test (realMatrix q (graph X.D F) X.V)⁻¹
       (fun i : X.V => (w i:ℝ)) (fun i : X.V => (p i:ℝ)) q h.val.1 h.val.2 v k
 
-theorem positive {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
-    (F : Family) {w p : ℕ→ℚ} (wp : ∀i∈X.V,0<w i ∧ 0<p i) (wm : mass X.V w=1)
-    (wr : ∀i∈X.V,WeightedSD.row q (graph X.D F) X.V w i=1)
-    (pc : ∀i∈X.V,WeightedSD.col q (graph X.D F) X.V p i=1) : StrictTests X F w p := by
+theorem positive {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
+    (F : Family) {w p : ℕ → ℚ} (wp : ∀ i ∈ X.V, 0 < w i ∧ 0 < p i) (wm : mass X.V w = 1)
+    (wr : ∀ i ∈ X.V, WeightedSD.row q (graph X.D F) X.V w i = 1)
+    (pc : ∀ i ∈ X.V, WeightedSD.col q (graph X.D F) X.V p i = 1) : StrictTests X F w p := by
   intro f v k
   let a := f.val.1
   let b := f.val.2
@@ -104,11 +104,11 @@ theorem positive {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X
 column of b. The contraction is strict because it includes the (a,b)
 summand with both diagonal coefficients positive. -/
 theorem aggregate {I : Type*} [Fintype I] [DecidableEq I]
-    {R L : Matrix I I ℝ} (inv : R*L=1) {w p : I→ℝ}
-    (wr : R *ᵥ w=fun _=>1) (pc : p ᵥ* R=fun _=>1)
-    {a b : I} (miss : R a b=0) (rn : ∀i j,0≤R i j)
-    (ra : 0<R a a) (rb : 0<R b b) {t : ℝ}
-    (pos : ∀v k,0<SharedArcFlatResponse.test L w p t a b v k) :
+    {R L : Matrix I I ℝ} (inv : R * L = 1) {w p : I → ℝ}
+    (wr : R *ᵥ w = fun _ => 1) (pc : p ᵥ* R = fun _ => 1)
+    {a b : I} (miss : R a b = 0) (rn : ∀ i j, 0 ≤ R i j)
+    (ra : 0 < R a a) (rb : 0 < R b b) {t : ℝ}
+    (pos : ∀ v k, 0 < SharedArcFlatResponse.test L w p t a b v k) :
     t*(w b+p a)<1+t*L b a := by
   let T := SharedArcFlatResponse.test L w p t a b
   have left := mul_eq_one_comm.mp inv
@@ -137,23 +137,23 @@ theorem aggregate {I : Type*} [Fintype I] [DecidableEq I]
   rw [final] at result
   linarith
 
-theorem endpoint {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
-    (F : Family) {w p : ℕ→ℚ} (wp : ∀i∈X.V,0<w i ∧ 0<p i) (wm : mass X.V w=1)
-    (wr : ∀i∈X.V,WeightedSD.row q (graph X.D F) X.V w i=1)
-    (pc : ∀i∈X.V,WeightedSD.col q (graph X.D F) X.V p i=1) (f : SharedArcFlatCut.Missing X F) :
+theorem endpoint {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
+    (F : Family) {w p : ℕ → ℚ} (wp : ∀ i ∈ X.V, 0 < w i ∧ 0 < p i) (wm : mass X.V w = 1)
+    (wr : ∀ i ∈ X.V, WeightedSD.row q (graph X.D F) X.V w i = 1)
+    (pc : ∀ i ∈ X.V, WeightedSD.col q (graph X.D F) X.V p i = 1) (f : SharedArcFlatCut.Missing X F) :
     let a := f.val.1
     let b := f.val.2
     let L := (realMatrix q (graph X.D F) X.V)⁻¹
     (q:ℝ)*((w b:ℝ)+(p a:ℝ))<1+(q:ℝ)*L b a := by
   intro a b L
   let R := realMatrix q (graph X.D F) X.V
-  have distinct : a≠b := by
+  have distinct : a ≠ b := by
     intro same
     have edge : X.D a b=true := f.property.1
     rw [←same] at edge
     exact loopfree X.free (by omega) a.property edge
   have zero : R a b=0 := by simp [R,realMatrix_entry,distinct,show graph X.D F a b=false from f.property.2]
-  have rn (i j : X.V) : 0≤R i j := by dsimp only [R]; rw [realMatrix_entry]; split_ifs <;> positivity
+  have rn (i j : X.V) : 0 ≤ R i j := by dsimp only [R]; rw [realMatrix_entry]; split_ifs <;> positivity
   have diag (i : X.V) : 0<R i i := by
     by_cases e : graph X.D F i i=true <;> simp [R,realMatrix_entry,e]
     positivity
@@ -165,18 +165,18 @@ theorem endpoint {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X
 /-- A negative entry is a concrete exit on the old graph with its actual
 unit laws. Zero entries cannot occur even before testing safety. -/
 def NegativeEntry {q n} (X : Model q n) (F : Family) : Prop :=
-  ∃w p : ℕ→ℚ,(∀i∈X.V,0<w i ∧ 0<p i) ∧ mass X.V w=1 ∧
-    (∀i∈X.V,WeightedSD.row q (graph X.D F) X.V w i=1) ∧
-    (∀i∈X.V,WeightedSD.col q (graph X.D F) X.V p i=1) ∧
+  ∃w p : ℕ→ℚ,(∀i ∈ X.V,0<w i ∧ 0<p i) ∧ mass X.V w=1 ∧
+    (∀i ∈ X.V,WeightedSD.row q (graph X.D F) X.V w i=1) ∧
+    (∀i ∈ X.V,WeightedSD.col q (graph X.D F) X.V p i=1) ∧
     ∃h : SharedArcFlatCut.Missing X F,∃v k : X.V,
       SharedArcFlatResponse.test (realMatrix q (graph X.D F) X.V)⁻¹
         (fun i : X.V => (w i:ℝ)) (fun i : X.V => (p i:ℝ)) q h.val.1 h.val.2 v k<0
 
 def ProgressAt {q n} (X : Model q n) (F : Family) (B : Finset ℕ)
-    (H : Matrix X.V X.V ℝ) (p : ℕ→ℚ) (c : ℚ) : Prop :=
+    (H : Matrix X.V X.V ℝ) (p : ℕ → ℚ) (c : ℚ) : Prop :=
   SharedArcPacketDescent.ProgressAt X F B H p c ∨ NegativeEntry X F
 
-theorem blocks {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
+theorem blocks {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
     {F B H p c} (prior : ¬SharedArcPacketDescent.ProgressAt X F B H p c) : ¬ProgressAt X F B H p c := by
   rintro (done|⟨w,r,wp,wm,wr,pc,f,v,k,neg⟩)
   · exact prior done
@@ -184,7 +184,7 @@ theorem blocks {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V
 
 /-- A strict positive transition between every two missing arcs, and a
 common positive permutation, follow directly if no entry is negative. -/
-theorem of_cut {q n} (X : Model q n) (hq : 2≤q) {F B H p c}
+theorem of_cut {q n} (X : Model q n) (hq : 2 ≤ q) {F B H p c}
     (h : SharedArcFlatCut.ProgressAt X F B H p c) : ProgressAt X F B H p c := by
   classical
   rcases h with prior|⟨w,r,wp,wm,wr,pc,fail⟩
@@ -204,10 +204,10 @@ theorem of_cut {q n} (X : Model q n) (hq : 2≤q) {F B H p c}
 
 /-- Combining the aggregate with the common terminal price bounds both
 endpoint weights for every candidate, including unmarked components. -/
-theorem mass_bound {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
-    {F c} {w p : ℕ→ℚ} (wp : ∀i∈X.V,0<w i ∧ 0<p i) (wm : mass X.V w=1)
-    (wr : ∀i∈X.V,WeightedSD.row q (graph X.D F) X.V w i=1)
-    (pc : ∀i∈X.V,WeightedSD.col q (graph X.D F) X.V p i=1) (high : (1:ℚ)<c)
+theorem mass_bound {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
+    {F c} {w p : ℕ → ℚ} (wp : ∀ i ∈ X.V, 0 < w i ∧ 0 < p i) (wm : mass X.V w = 1)
+    (wr : ∀ i ∈ X.V, WeightedSD.row q (graph X.D F) X.V w i = 1)
+    (pc : ∀ i ∈ X.V, WeightedSD.col q (graph X.D F) X.V p i = 1) (high : (1 : ℚ) < c)
     (budget : SharedArcFlatChain.Budget X F c w p) (f : SharedArcFlatCut.Missing X F) :
     (c-1)*(w f.val.2+p f.val.1)<c*p f.val.1*w f.val.2 := by
   have l := endpoint X hq small F wp wm wr pc f
@@ -224,14 +224,14 @@ theorem mass_bound {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q
 
 /-- A supplier for this single local law gives the literal CH theorem. -/
 def Law {q n} (X : Model q n) : Prop :=
-  ∀C F B,Built X.D C F → F⊆family X → support F=X.V → SmallRow q (graph X.D F) X.V →
-    Boundary X F B → (∀M,Boundary X F M → (targets X.D X.V F B).card≤(targets X.D X.V F M).card) →
+  ∀C F B,Built X.D C F → F ⊆ family X → support F=X.V → SmallRow q (graph X.D F) X.V →
+    Boundary X F B → (∀M,Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card) →
     ∀H : Matrix X.V X.V ℝ,FiniteCutInverse.CommonInverse (realMatrix q (graph X.D (insert B F)) X.V) H →
-    (∀a b : X.V,(a:ℕ)∈B → (b:ℕ)∈B → X.D a b=true → graph X.D F a b=false → 1≤(q:ℝ)*H b a) →
-    ∀p : ℕ→ℚ,∀c : ℚ,1<c → (∀v∈X.V,0<p v) → mass X.V p=1 →
-    (∀v∈X.V,WeightedSD.col q (graph X.D (insert B F)) X.V p v=c) → ProgressAt X F B H p c
+    (∀a b : X.V,(a:ℕ) ∈ B → (b:ℕ) ∈ B → X.D a b=true → graph X.D F a b=false → 1 ≤ (q:ℝ)*H b a) →
+    ∀p : ℕ→ℚ,∀c : ℚ,1<c → (∀v ∈ X.V,0<p v) → mass X.V p=1 →
+    (∀v ∈ X.V,WeightedSD.col q (graph X.D (insert B F)) X.V p v=c) → ProgressAt X F B H p c
 
-theorem ch_of_tensor (law : ∀q n,∀X : Model q n,2≤q → SmallerSmallRow q X.V.card → Law X) :
+theorem ch_of_tensor (law : ∀ q n, ∀ X : Model q n,2 ≤ q → SmallerSmallRow q X.V.card → Law X) :
     CH.CaccettaHaggkvistConjecture := by
   apply SharedArcPacketDescent.ch_of_descent
   intro q n X hq small C F B built sub spans weak boundary least H inverse charge p c high wp mass cols
@@ -268,13 +268,13 @@ private def localCost (i j : Fin 3) : ℤ :=
 neighbourhood marginals has strictly positive cost. Keeping individual
 entries detects the obstruction. Masses here are multiplied by seven. -/
 theorem every_coupling (γ : Fin 3 → Fin 3 → ℝ)
-    (nonneg : ∀i j,0≤γ i j)
-    (row : ∀i,(∑j,γ i j)=if i=0 then 1 else 3)
-    (col : ∀j,(∑i,γ i j)=if j=0 then 1 else 3) :
+    (nonneg : ∀ i j, 0 ≤ γ i j)
+    (row : ∀ i, (∑ j, γ i j) = if i = 0 then 1 else 3)
+    (col : ∀ j, (∑ i, γ i j) = if j = 0 then 1 else 3) :
     7840 ≤ ∑i,∑j,γ i j*(localCost i j:ℝ) := by
-  have costs : ∀i j : Fin 3,localCost i i+localCost j j≤2*localCost i j := by decide
+  have costs : ∀i j : Fin 3,localCost i i+localCost j j ≤ 2*localCost i j := by decide
   have low := sum_le_sum (s:=univ) (fun i _ => sum_le_sum (s:=univ) (fun j _ =>
-    mul_le_mul_of_nonneg_left (show (localCost i i:ℝ)+localCost j j≤2*(localCost i j:ℝ) by exact_mod_cast costs i j) (nonneg i j)))
+    mul_le_mul_of_nonneg_left (show (localCost i i:ℝ)+localCost j j ≤ 2*(localCost i j:ℝ) by exact_mod_cast costs i j) (nonneg i j)))
   have left : (∑i,∑j,γ i j*((localCost i i:ℝ)+localCost j j))=15680 := by
     simp_rw [mul_add,sum_add_distrib]
     rw [sum_comm (f:=fun i j => γ i j*(localCost j j:ℝ))]

@@ -30,7 +30,7 @@ open DotTwoPassShellTransport (layer)
 
 /-- **Seymour with an in-ball cap.** -/
 theorem seymour_inball {D : CH.Digraph} {V : Finset ℕ} {q k r f g : ℕ}
-    (free : QFree D V q) (hq : 2*k + r ≤ q) (ne : V.Nonempty)
+    (free : QFree D V q) (hq : 2 * k + r ≤ q) (ne : V.Nonempty)
     (first : ∀ v ∈ V, f ≤ (ball D V v k).card)
     (inn : ∀ v ∈ V, g ≤ (reverseBall D V v r).card) : 2*f + g ≤ V.card + 2 := by
   obtain ⟨v0, hv0⟩ := ne
@@ -44,22 +44,22 @@ theorem seymour_inball {D : CH.Digraph} {V : Finset ℕ} {q k r f g : ℕ}
   omega
 
 /-- Odd `a = 2m+1 ≥ 5`: an in-floor at radius `a` closes order `qs`. -/
-theorem parity_close_of_infloor {a m : ℕ} (hm : a = 2*m+1) (m2 : 2 ≤ m)
-    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2*a+7))
-    (degree : ∀ v ∈ V, a+7 ≤ (outN D V v).card) (ne : V.Nonempty)
-    (size : V.card = (2*a+7)*(a+7))
-    (inn : ∀ v ∈ V, (a+7)*a+1 ≤ (reverseBall D V v a).card) : False := by
+theorem parity_close_of_infloor {a m : ℕ} (hm : a = 2 * m + 1) (m2 : 2 ≤ m)
+    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2 * a + 7))
+    (degree : ∀ v ∈ V, a + 7 ≤ (outN D V v).card) (ne : V.Nonempty)
+    (size : V.card = (2 * a + 7) * (a + 7))
+    (inn : ∀ v ∈ V, (a + 7) * a + 1 ≤ (reverseBall D V v a).card) : False := by
   have h := seymour_inball (k := m+4) (f := (a+7)*(m+4)+1) free (by omega) ne
     (fun v hv => ShenFifthStrip.inner_growth free degree hv (m+4) (by omega)) inn
   have e : (2*a+7)*(a+7) = 2*((a+7)*(m+4)) + (a+7)*a := by subst hm; ring
   omega
 
 /-- Odd `a = 2m+1 ≥ 3`: an in-floor at radius `a+2` closes order `qs`. -/
-theorem parity_close_of_infloor2 {a m : ℕ} (hm : a = 2*m+1) (m1 : 1 ≤ m)
-    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2*a+7))
-    (degree : ∀ v ∈ V, a+7 ≤ (outN D V v).card) (ne : V.Nonempty)
-    (size : V.card = (2*a+7)*(a+7))
-    (inn : ∀ v ∈ V, (a+7)*(a+2)+1 ≤ (reverseBall D V v (a+2)).card) : False := by
+theorem parity_close_of_infloor2 {a m : ℕ} (hm : a = 2 * m + 1) (m1 : 1 ≤ m)
+    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2 * a + 7))
+    (degree : ∀ v ∈ V, a + 7 ≤ (outN D V v).card) (ne : V.Nonempty)
+    (size : V.card = (2 * a + 7) * (a + 7))
+    (inn : ∀ v ∈ V, (a + 7) * (a + 2) + 1 ≤ (reverseBall D V v (a + 2)).card) : False := by
   have h := seymour_inball (k := m+3) (f := (a+7)*(m+3)+1) free (by omega) ne
     (fun v hv => ShenFifthStrip.inner_growth free degree hv (m+3) (by omega)) inn
   have e : (2*a+7)*(a+7) = 2*((a+7)*(m+3)) + (a+7)*(a+2) := by subst hm; ring
@@ -67,10 +67,10 @@ theorem parity_close_of_infloor2 {a m : ℕ} (hm : a = 2*m+1) (m1 : 1 ≤ m)
 
 /-- The exact obstruction: in a host of order `qs`, odd `a ≥ 5`, some vertex has a deficient
 reverse `a`-ball (and, for `a ≥ 3`, some vertex has a deficient reverse `(a+2)`-ball). -/
-theorem rigid_inball_deficit {a m : ℕ} (hm : a = 2*m+1) (m2 : 2 ≤ m)
-    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2*a+7))
-    (degree : ∀ v ∈ V, a+7 ≤ (outN D V v).card) (ne : V.Nonempty)
-    (size : V.card = (2*a+7)*(a+7)) :
+theorem rigid_inball_deficit {a m : ℕ} (hm : a = 2 * m + 1) (m2 : 2 ≤ m)
+    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2 * a + 7))
+    (degree : ∀ v ∈ V, a + 7 ≤ (outN D V v).card) (ne : V.Nonempty)
+    (size : V.card = (2 * a + 7) * (a + 7)) :
     (∃ y ∈ V, (reverseBall D V y a).card ≤ (a+7)*a) ∧
       ∃ y ∈ V, (reverseBall D V y (a+2)).card ≤ (a+7)*(a+2) := by
   constructor
@@ -119,11 +119,11 @@ theorem outN_tr {D : CH.Digraph} {V : Finset ℕ} {v : ℕ} :
 
 /-- **Even `s`, both degrees `≥ s`.** Odd `a ≥ 5`: no `q`-free host of order `qs` has minimum
 out-degree and minimum in-degree `≥ s`. -/
-theorem parity_close_of_indegree {a m : ℕ} (hm : a = 2*m+1) (m2 : 2 ≤ m)
-    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2*a+7))
-    (degree : ∀ v ∈ V, a+7 ≤ (outN D V v).card)
-    (indegree : ∀ v ∈ V, a+7 ≤ (V.filter (fun w => D w v = true)).card) (ne : V.Nonempty)
-    (size : V.card = (2*a+7)*(a+7)) : False :=
+theorem parity_close_of_indegree {a m : ℕ} (hm : a = 2 * m + 1) (m2 : 2 ≤ m)
+    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2 * a + 7))
+    (degree : ∀ v ∈ V, a + 7 ≤ (outN D V v).card)
+    (indegree : ∀ v ∈ V, a + 7 ≤ (V.filter (fun w => D w v = true)).card) (ne : V.Nonempty)
+    (size : V.card = (2 * a + 7) * (a + 7)) : False :=
   parity_close_of_infloor hm m2 free degree ne size (fun v hv => by
     rw [reverseBall_eq_ball_tr hv]
     exact ShenFifthStrip.inner_growth (qfree_tr free) (fun w hw => by rw [outN_tr]; exact indegree w hw)
@@ -133,10 +133,10 @@ theorem parity_close_of_indegree {a m : ℕ} (hm : a = 2*m+1) (m2 : 2 ≤ m)
 
 /-- `h` layers of width exactly `r` around a root, then a layer of width `< r`: impossible. -/
 theorem flat_root_false {D : CH.Digraph} {V : Finset ℕ} {q r h u : ℕ}
-    (free : QFree D V q) (hr : 0 < r) (hq : r < q) (height : r/2 + h ≤ q) (depth : 0 < h)
+    (free : QFree D V q) (hr : 0 < r) (hq : r < q) (height : r / 2 + h ≤ q) (depth : 0 < h)
     (time : h + 1 ≤ q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (hu : u ∈ V)
-    (flat : ∀ k ≤ h, (ball D V u k).card = r*k + 1)
-    (short : (ball D V u (h+1)).card ≤ r*(h+1)) : False := by
+    (flat : ∀ k ≤ h, (ball D V u k).card = r * k + 1)
+    (short : (ball D V u (h + 1)).card ≤ r * (h + 1)) : False := by
   have lay : ∀ k, k < h → (layer D V (k+1) u).card = r := by
     intro k hk
     have e := ShapeClimbRoot.card_ball_succ (D := D) (V := V) (u := u) k
@@ -159,11 +159,11 @@ theorem flat_root_false {D : CH.Digraph} {V : Finset ℕ} {q r h u : ℕ}
 
 /-- **Fact 4 in the rigid configuration.** At order `qs` (`a ≥ 2`), no root has
 `|ball k| = s k + 1` for every `k ≤ i = a + 3`. -/
-theorem rigid_flat_false {a : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a) (tc : Top a ((2*a+7)*(a+7)))
-    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2*a+7))
-    (degree : ∀ v ∈ V, a+7 ≤ (outN D V v).card)
-    (size : V.card = (2*a+7)*(a+7)) {u : ℕ} (hu : u ∈ V)
-    (flat : ∀ k ≤ a+3, (ball D V u k).card = (a+7)*k + 1) : False := by
+theorem rigid_flat_false {a : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a) (tc : Top a ((2 * a + 7) * (a + 7)))
+    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2 * a + 7))
+    (degree : ∀ v ∈ V, a + 7 ≤ (outN D V v).card)
+    (size : V.card = (2 * a + 7) * (a + 7)) {u : ℕ} (hu : u ∈ V)
+    (flat : ∀ k ≤ a + 3, (ball D V u k).card = (a + 7) * k + 1) : False := by
   have rig := top_rigid ha L tc free degree size u hu
   exact flat_root_false free (by omega) (by omega) (by omega) (by omega) (by omega) degree hu flat
     (by rw [show a+3+1 = a+4 by omega, rig.2])
@@ -180,11 +180,11 @@ theorem rigid_flat_false {a : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a) (tc : Top
 radius `j + 1 = a + 5` has `≥ s(a+5)` labels, the two-ball bound at `(a+5, a+2)`, together with
 `Σ reverse = Σ forward` and the out-floor `L.f2`, makes every reverse `(a+2)`-ball exactly
 `s(a+2)+1`, and `parity_close_of_infloor2` applies. No rigidity is used. -/
-theorem parity_close_of_next_layer {a m : ℕ} (hm : a = 2*m+1) (m1 : 1 ≤ m) (L : LedgerFloors a)
-    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2*a+7))
-    (degree : ∀ v ∈ V, a+7 ≤ (outN D V v).card) (ne : V.Nonempty)
-    (size : V.card = (2*a+7)*(a+7))
-    (next : ∀ v ∈ V, (a+7)*(a+5) ≤ (ball D V v (a+5)).card) : False := by
+theorem parity_close_of_next_layer {a m : ℕ} (hm : a = 2 * m + 1) (m1 : 1 ≤ m) (L : LedgerFloors a)
+    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2 * a + 7))
+    (degree : ∀ v ∈ V, a + 7 ≤ (outN D V v).card) (ne : V.Nonempty)
+    (size : V.card = (2 * a + 7) * (a + 7))
+    (next : ∀ v ∈ V, (a + 7) * (a + 5) ≤ (ball D V v (a + 5)).card) : False := by
   have r := two_balls_boundary_cards (q := 2*a+7) (i := a+5) (j := a+2)
     (a := (a+7)*(a+5)) (b := (a+7)*(a+2)+1) free (by omega) next
     (fun v hv => L.f2 D V free degree v hv) (by

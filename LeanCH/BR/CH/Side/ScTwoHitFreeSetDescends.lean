@@ -88,7 +88,7 @@ theorem sc_two_hit_free_set_descends
     intro v hv
     show (if v < n - S.card then
       (if v < n - S.card then G (e v) (e v) else false) else false) = false
-    rw [if_pos hv, if_pos hv]
+    rw [ite_eq_left hv, ite_eq_left hv]
     exact loopless (e v) (eBounded v hv)
   · -- each survivor keeps r - 1 out-neighbours
     intro a ha
@@ -120,7 +120,7 @@ theorem sc_two_hit_free_set_descends
         refine ⟨hl'lt i hi, ?_⟩
         show (if a < n - S.card then
           (if i < n - S.card then G (e a) (e i) else false) else false) = true
-        rw [if_pos ha, if_pos (hl'lt i hi)]
+        rw [ite_eq_left ha, ite_eq_left (hl'lt i hi)]
         have hei : e i ∈ nbrs.erase b := by
           rw [← hl'map]
           exact List.mem_map_of_mem hi
@@ -147,7 +147,7 @@ theorem sc_two_hit_free_set_descends
         refine ⟨hl'lt i hi, ?_⟩
         show (if a < n - S.card then
           (if i < n - S.card then G (e a) (e i) else false) else false) = true
-        rw [if_pos ha, if_pos (hl'lt i hi)]
+        rw [ite_eq_left ha, ite_eq_left (hl'lt i hi)]
         have hei : e i ∈ nbrs.drop 1 := by
           rw [← hl'map]
           exact List.mem_map_of_mem hi

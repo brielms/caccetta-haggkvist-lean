@@ -8,7 +8,7 @@ open IntervalArcRecurrence
 
 /-- The actual graph table in cyclic coordinates. Multiplication by -q
 modulo qr+1 takes the original steps 1,...,r to 1,1+q,...,1+(r-1)q. -/
-def IntervalTable {V : Finset ℕ} (E : CH.Digraph) (q r : ℕ) (e : ZMod (q*r+1) ≃ V) : Prop :=
+def IntervalTable {V : Finset ℕ} (E : CH.Digraph) (q r : ℕ) (e : ZMod (q * r + 1) ≃ V) : Prop :=
   ∀ (i : ℕ) (j : V), (if E (e i) j then 1 else 0 : ℕ) =
     ((range r).filter (fun s => e ((i+1+q*s : ℕ) : ZMod (q*r+1))=j)).card
 
@@ -18,10 +18,10 @@ def SignLaw (q n : ℕ) : Prop := ∀ g : ℕ→ℝ, Function.Periodic g n → E
 
 /-- The negative entry is in the actual old-successor by old-predecessor
 rectangle. The assertion also covers edits that create a short cycle. -/
-theorem witness_of_sign {V : Finset ℕ} (E : CH.Digraph) {q r : ℕ} (hq : 2≤q) (hr : 0<r)
-    (sign : SignLaw q (q*r+1))
-    (e : ZMod (q*r+1) ≃ V) (table : IntervalTable E q r e)
-    (a b : V) (off : E a b=false) (u : ℝ) (up : 0<u) :
+theorem witness_of_sign {V : Finset ℕ} (E : CH.Digraph) {q r : ℕ} (hq : 2 ≤ q) (hr : 0 < r)
+    (sign : SignLaw q (q * r + 1))
+    (e : ZMod (q * r + 1) ≃ V) (table : IntervalTable E q r e)
+    (a b : V) (off : E a b = false) (u : ℝ) (up : 0 < u) :
     ∃ v k : V, E a v=true ∧ E k b=true ∧
       SharedArcFlatResponse.test (realMatrix q E V)⁻¹ (fun _ => u) (fun _ => u) q a b v k < 0 := by
   classical
@@ -44,7 +44,7 @@ theorem witness_of_sign {V : Finset ℕ} (E : CH.Digraph) {q r : ℕ} (hq : 2≤
       by_cases ed : E (lab i) j=true <;> simp [ed]
   have succEdge (i : ℕ) : E (lab i) (lab (i+1))=true := by
     have h := table i (lab (i+1))
-    have hit : 0∈(range r).filter (fun s => lab (i+1+q*s)=lab (i+1)) :=
+    have hit : 0 ∈ (range r).filter (fun s => lab (i+1+q*s)=lab (i+1)) :=
       mem_filter.mpr ⟨mem_range.mpr hr,by simp⟩
     have positive := card_pos.mpr ⟨_,hit⟩
     by_contra bad
@@ -77,7 +77,7 @@ theorem witness_of_sign {V : Finset ℕ} (E : CH.Digraph) {q r : ℕ} (hq : 2≤
   dsimp [SharedArcFlatResponse.test,R]; ring
 
 private theorem degrees {V : Finset ℕ} {E : CH.Digraph} {q r : ℕ}
-    {e : ZMod (q*r+1) ≃ V} (table : IntervalTable E q r e) (j : V) :
+    {e : ZMod (q * r + 1) ≃ V} (table : IntervalTable E q r e) (j : V) :
     (outN E V j).card=r ∧ (inN E V j).card=r := by
   classical
   have indicator (i : ZMod (q*r+1)) (j : V) :
@@ -101,13 +101,13 @@ private theorem degrees {V : Finset ℕ} {E : CH.Digraph} {q r : ℕ}
       simpa [f,←add_assoc,←e.eq_symm_apply] using trans
     simp [one]
 
-theorem progress_of_sign {q n} (X : Model q n) (hq : 2≤q) (F : Family) (B : Finset ℕ)
-    (H : Matrix X.V X.V ℝ) (p : ℕ→ℚ) (c : ℚ) {r : ℕ} (hr : 0<r)
-    (sign : SignLaw q (q*r+1)) (e : ZMod (q*r+1) ≃ X.V) (table : IntervalTable (graph X.D F) q r e)
+theorem progress_of_sign {q n} (X : Model q n) (hq : 2 ≤ q) (F : Family) (B : Finset ℕ)
+    (H : Matrix X.V X.V ℝ) (p : ℕ → ℚ) (c : ℚ) {r : ℕ} (hr : 0 < r)
+    (sign : SignLaw q (q * r + 1)) (e : ZMod (q * r + 1) ≃ X.V) (table : IntervalTable (graph X.D F) q r e)
     (f : SharedArcFlatCut.Missing X F) : SharedArcPivotGate.ProgressAt X F B H p c := by
   have size : X.V.card=q*r+1 := by simpa only [Fintype.card_coe,ZMod.card] using Fintype.card_congr e.symm
   let u : ℚ := 1/(X.V.card:ℚ)
-  have vn : (X.V.card:ℚ)≠0 := by exact_mod_cast X.live.card_pos.ne'
+  have vn : (X.V.card:ℚ) ≠ 0 := by exact_mod_cast X.live.card_pos.ne'
   have up : 0<u := by change 0<1/(X.V.card:ℚ); positivity
   have unit : (X.V.card:ℚ)*u=1 := by dsimp [u]; field_simp
   have sz : (X.V.card:ℚ)= (q:ℚ)*(r:ℚ)+1 := by exact_mod_cast size
@@ -119,38 +119,38 @@ theorem progress_of_sign {q n} (X : Model q n) (hq : 2≤q) (F : Family) (B : Fi
   refine ⟨fun _ => u,fun _ => u,fun _ _ => ⟨up,up⟩,?_,?_,?_,f,v,k,hit⟩
   · simpa [mass] using unit
   · intro i hi
-    change u+(q:ℚ)*(∑j∈X.V,if graph X.D F i j=true then u else 0)=1
+    change u+(q:ℚ)*(∑j ∈ X.V,if graph X.D F i j=true then u else 0)=1
     rw [←sum_filter,sum_const,nsmul_eq_mul]
     change u+(q:ℚ)*(((outN (graph X.D F) X.V i).card:ℚ)*u)=1
     rw [(degrees table ⟨i,hi⟩).1]; exact law
   · intro i hi
-    change u+(q:ℚ)*(∑j∈X.V,if graph X.D F j i=true then u else 0)=1
+    change u+(q:ℚ)*(∑j ∈ X.V,if graph X.D F j i=true then u else 0)=1
     rw [←sum_filter,sum_const,nsmul_eq_mul]
     change u+(q:ℚ)*(((inN (graph X.D F) X.V i).card:ℚ)*u)=1
     rw [(degrees table ⟨i,hi⟩).2]; exact law
 
 /-- Unconditional triangle-cutoff result on the interval arc table in every degree. -/
-theorem interval_witness {V : Finset ℕ} (E : CH.Digraph) {r : ℕ} (hr : 0<r)
-    (e : ZMod (3*r+1) ≃ V) (table : IntervalTable E 3 r e) (a b : V) (off : E a b=false)
-    (u : ℝ) (up : 0<u) :
+theorem interval_witness {V : Finset ℕ} (E : CH.Digraph) {r : ℕ} (hr : 0 < r)
+    (e : ZMod (3 * r + 1) ≃ V) (table : IntervalTable E 3 r e) (a b : V) (off : E a b = false)
+    (u : ℝ) (up : 0 < u) :
     ∃ v k : V, E a v=true ∧ E k b=true ∧
       SharedArcFlatResponse.test (realMatrix 3 E V)⁻¹ (fun _=>u) (fun _=>u) 3 a b v k < 0 :=
   witness_of_sign E (by decide) hr (TriangleIntervalResponse.sign hr) e table a b off u up
 
-theorem progress {q n} (X : Model q n) (three : q=3) (F : Family) (B : Finset ℕ)
-    (H : Matrix X.V X.V ℝ) (p : ℕ→ℚ) (c : ℚ) {r : ℕ} (hr : 0<r)
-    (e : ZMod (q*r+1) ≃ X.V) (table : IntervalTable (graph X.D F) q r e)
+theorem progress {q n} (X : Model q n) (three : q = 3) (F : Family) (B : Finset ℕ)
+    (H : Matrix X.V X.V ℝ) (p : ℕ → ℚ) (c : ℚ) {r : ℕ} (hr : 0 < r)
+    (e : ZMod (q * r + 1) ≃ X.V) (table : IntervalTable (graph X.D F) q r e)
     (f : SharedArcFlatCut.Missing X F) : SharedArcPivotGate.ProgressAt X F B H p c := by
   subst q
   exact progress_of_sign X (by decide) F B H p c hr (TriangleIntervalResponse.sign hr) e table f
 
 /-- A stopped boundary already supplies a missing native arc. At cutoff
 three this excludes every interval table from the remaining capstone state. -/
-theorem excluded {q n} (X : Model q n) (three : q=3) {F : Family} {B : Finset ℕ}
+theorem excluded {q n} (X : Model q n) (three : q = 3) {F : Family} {B : Finset ℕ}
     (step : SharedArcBarrier.Boundary X F B) (good : SmallRow q (graph X.D F) X.V)
-    (stop : ∀M, SharedArcBarrier.Boundary X F M → ¬SmallRow q (graph X.D (insert M F)) X.V)
-    {H : Matrix X.V X.V ℝ} {p : ℕ→ℚ} {c : ℚ} (blocked : ¬SharedArcPivotGate.ProgressAt X F B H p c)
-    {r : ℕ} (hr : 0<r) (e : ZMod (q*r+1) ≃ X.V) : ¬IntervalTable (graph X.D F) q r e := by
+    (stop : ∀ M, SharedArcBarrier.Boundary X F M → ¬SmallRow q (graph X.D (insert M F)) X.V)
+    {H : Matrix X.V X.V ℝ} {p : ℕ → ℚ} {c : ℚ} (blocked : ¬SharedArcPivotGate.ProgressAt X F B H p c)
+    {r : ℕ} (hr : 0 < r) (e : ZMod (q * r + 1) ≃ X.V) : ¬IntervalTable (graph X.D F) q r e := by
   classical
   intro table
   obtain ⟨_,_,a,aa,b,bb,_,off,_,edge,_⟩ :=

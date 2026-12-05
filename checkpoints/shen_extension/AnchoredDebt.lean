@@ -29,7 +29,7 @@ variable {D : CH.Digraph} {V : Finset ℕ} {q t : ℕ}
 /-- **Anchored weighted debt.** -/
 theorem anchored_debt {p g : ℕ} (free : QFree D V q) (none : NoHost q t) {W : Finset ℕ}
     (wv : W ⊆ V) (pv : p ∈ V) (μ : ℕ → ℕ) (pos : ∃ v ∈ W, 0 < μ v)
-    (mass : ∑ v ∈ W, μ v ≤ q*t) (room : 2 * (g + 1) < q + 4) (C : ℕ → Finset ℕ) :
+    (mass : ∑ v ∈ W, μ v ≤ q * t) (room : 2 * (g + 1) < q + 4) (C : ℕ → Finset ℕ) :
     ∃ u ∈ W, 0 < μ u ∧
       ∑ w ∈ outN D W u \ C u, μ w +
         (if D u p = true then ∑ w ∈ clearBall D (cut D C) V W q g p u, μ w else 0) < t := by
@@ -81,7 +81,7 @@ structure Anchored (D : CH.Digraph) (V : Finset ℕ) (q t : ℕ) : Prop where
       ∑ w ∈ outN D W u \ C u, μ w +
         (if D u p = true then ∑ w ∈ clearBall D (cut D C) V W q g p u, μ w else 0) < t
 
-@[aesop safe forward (immediate := [free,none]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [free, none]) (rule_sets := [CHGraphFamilies])]
 theorem anchored (free : QFree D V q) (none : NoHost q t) : Anchored D V q t :=
   ⟨fun _ wv _ pv μ pos mass _ room C => anchored_debt free none wv pv μ pos mass room C⟩
 
@@ -115,7 +115,7 @@ theorem unit_instance {B : Finset ℕ} {p g : ℕ} {C : ℕ → Finset ℕ} (law
 /-- No anchored row used, weight zero on the slots `S` and one extra unit on each label that a slot
 is assigned to: the copy allocation rule, with an arbitrary cut. -/
 theorem copy_instance {W : Finset ℕ} {p : ℕ} (law : Anchored D V q t) (wv : W ⊆ V) (pv : p ∈ V)
-    (μ : ℕ → ℕ) (pos : ∃ v ∈ W, 0 < μ v) (mass : ∑ v ∈ W, μ v ≤ q*t)
+    (μ : ℕ → ℕ) (pos : ∃ v ∈ W, 0 < μ v) (mass : ∑ v ∈ W, μ v ≤ q * t)
     (off : ∀ u ∈ W, D u p ≠ true) (C : ℕ → Finset ℕ) :
     ∃ u ∈ W, 0 < μ u ∧ ∑ w ∈ outN D W u \ C u, μ w < t := by
   obtain ⟨u, uW, upos, low⟩ := law.debt W wv p pv μ pos mass 0 (by omega) C

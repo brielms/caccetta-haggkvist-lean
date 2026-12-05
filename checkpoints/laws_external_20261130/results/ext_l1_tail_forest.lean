@@ -7,8 +7,8 @@ open Finset BRq2 BRq3 ClaudeLawS6 ExtMarkedPuncture ExtTightDipAndWindow
 /-- When every vertex reaches a returning row, exactly s vertices can be kept
 with one retained head each. The ambient set may itself contain cycles. -/
 theorem select_returning {D : CH.Digraph} {T U : Finset ℕ}
-    (exits : ∀ x ∈ T, ∃ z, ∃ n, Walk D T x z n ∧ ∃ y ∈ U, D z y=true) :
-    ∀ s, s ≤ T.card → ∃ S ⊆ T, S.card=s ∧ ∀ x∈S, ∃ y∈U ∪ S, D x y=true := by
+    (exits : ∀ x ∈ T, ∃ z, ∃ n, Walk D T x z n ∧ ∃ y ∈ U, D z y = true) :
+    ∀ s, s ≤ T.card → ∃ S ⊆ T, S.card=s ∧ ∀ x ∈ S, ∃ y ∈ U ∪ S, D x y=true := by
   classical
   intro s
   induction s with
@@ -21,7 +21,7 @@ theorem select_returning {D : CH.Digraph} {T U : Finset ℕ}
     obtain ⟨z,n,go,y,yu,zy⟩ := exits w wt
     have step : ∃ x ∈ T, x ∉ S ∧ ∃ y ∈ U ∪ S, D x y=true := by
       by_contra! no
-      have stays {a b l : ℕ} (p : Walk D T a b l) (atT : a∈T) (as : a∉S) : b∈T ∧ b∉S := by
+      have stays {a b l : ℕ} (p : Walk D T a b l) (atT : a ∈ T) (as : a ∉ S) : b ∈ T ∧ b ∉ S := by
         induction p with
         | refl a => exact ⟨atT,as⟩
         | @step a z b l zt az _ rec =>
@@ -40,31 +40,31 @@ theorem select_returning {D : CH.Digraph} {T U : Finset ℕ}
 /-- A deficit count for a boundary with an arbitrary proper return relation. -/
 theorem returning_order {D : CH.Digraph} {V U N T : Finset ℕ} {q r s d : ℕ}
     (free : QFree D V q) (uv : U ⊆ V) (nv : N ⊆ V) (tn : T ⊆ N) (apart : Disjoint U N)
-    (old : ∀ x∈U, r ≤ (outN D V x).card ∧ outN D V x ⊆ U ∪ N)
-    (exits : ∀ x ∈ T, ∃ z, ∃ n, Walk D T x z n ∧ ∃ y ∈ U, D z y=true)
+    (old : ∀ x ∈ U, r ≤ (outN D V x).card ∧ outN D V x ⊆ U ∪ N)
+    (exits : ∀ x ∈ T, ∃ z, ∃ n, Walk D T x z n ∧ ∃ y ∈ U, D z y = true)
     (d1 : 1 ≤ d) (s1 : 1 ≤ s) (tails : s ≤ T.card)
-    (fit : N.card+d ≤ r+s) (ch : ExtRowInduction.CHdegAt q d) : q*d+1 ≤ U.card+s*d := by
+    (fit : N.card + d ≤ r + s) (ch : ExtRowInduction.CHdegAt q d) : q*d+1 ≤ U.card+s*d := by
   classical
   obtain ⟨S,st,sc,good⟩ := select_returning exits s tails
   have sn := st.trans tn
   let Z := U ∪ S
   have zv : Z ⊆ V := union_subset uv (sn.trans nv)
   have dis : Disjoint U S := apart.mono_right sn
-  have high (x : ℕ) (xu : x∈U) : d ≤ (outN D Z x).card := by
+  have high (x : ℕ) (xu : x ∈ U) : d ≤ (outN D Z x).card := by
     have split : outN D V x ⊆ outN D Z x ∪ (N \ S) := by
       intro y yo
       rcases mem_union.mp ((old x xu).2 yo) with yu | yn
       · exact mem_union_left _ (mem_outN.mpr ⟨mem_union_left S yu,(mem_outN.mp yo).2⟩)
-      by_cases ys : y∈S
+      by_cases ys : y ∈ S
       · exact mem_union_left _ (mem_outN.mpr ⟨mem_union_right U ys,(mem_outN.mp yo).2⟩)
       exact mem_union_right _ (mem_sdiff.mpr ⟨yn,ys⟩)
     have pay := (old x xu).1.trans ((card_le_card split).trans (card_union_le _ _))
     have cut := card_sdiff_add_card_eq_card sn
     omega
-  have low (x : ℕ) (xs : x∈S) : 1 ≤ (outN D Z x).card := by
+  have low (x : ℕ) (xs : x ∈ S) : 1 ≤ (outN D Z x).card := by
     obtain ⟨y,ym,edge⟩ := good x xs
     exact card_pos.mpr ⟨y,mem_outN.mpr ⟨ym,edge⟩⟩
-  have pos (x : ℕ) (xz : x∈Z) : 1 ≤ (outN D Z x).card :=
+  have pos (x : ℕ) (xz : x ∈ Z) : 1 ≤ (outN D Z x).card :=
     (mem_union.mp xz).elim (fun xu => d1.trans (high x xu)) (low x)
   have ne := (card_pos.mp (by omega : 0<S.card)).mono (show S ⊆ Z from subset_union_right)
   have lower := BRsGen.deficiency_bound_of_size (d := d) (n := q*d+1)
@@ -84,10 +84,10 @@ theorem returning_order {D : CH.Digraph} {V U N T : Finset ℕ} {q r s d : ℕ}
 /-- Widths and signs throughout the history are arbitrary. This applies also to
 a cyclic or wide current shell and permits uniform optimization in d and s. -/
 theorem bfs_tail_order {D : CH.Digraph} {V : Finset ℕ} {u q r k s d : ℕ}
-    (free : QFree D V q) (hu : u∈V) (degree : ∀ x∈V, r ≤ (outN D V x).card)
-    (clock : k+2 ≤ q) (d1 : 1 ≤ d) (s1 : 1 ≤ s)
-    (tails : s ≤ (Tl D V (bfs D V u) (k+1)).card)
-    (fit : (bfs D V u (k+1)).card+d ≤ r+s) (ch : ExtRowInduction.CHdegAt q d) :
+    (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
+    (clock : k + 2 ≤ q) (d1 : 1 ≤ d) (s1 : 1 ≤ s)
+    (tails : s ≤ (Tl D V (bfs D V u) (k + 1)).card)
+    (fit : (bfs D V u (k + 1)).card + d ≤ r + s) (ch : ExtRowInduction.CHdegAt q d) :
     q*d+1 ≤ (puncture D V u k).card+s*d := by
   classical
   let U := puncture D V u k
@@ -113,7 +113,7 @@ theorem bfs_tail_order {D : CH.Digraph} {V : Finset ℕ} {u q r k s d : ℕ}
   have zp : z ∈ puncture D V u (k+1) := by rw [puncture_succ]; exact mem_union_right _ zn
   have yp := puncture_step free hu clock zp yo
   rw [puncture_succ,puncture_succ] at yp
-  have yu : y∈U := by
+  have yu : y ∈ U := by
     rcases mem_union.mp yp with old | next
     · exact (mem_union.mp old).resolve_right (fun yn => off (mem_union_left _ yn))
     exact (off (mem_union_right _ next)).elim
@@ -123,10 +123,10 @@ theorem bfs_tail_order {D : CH.Digraph} {V : Finset ℕ} {u q r k s d : ℕ}
 only the preceding order and current width. It is independent of where the
 individual return edges land. -/
 theorem early_tail_cap {D : CH.Digraph} {V : Finset ℕ} {u q r k X e : ℕ}
-    (free : QFree D V q) (hu : u∈V) (degree : ∀ x∈V, r ≤ (outN D V x).card)
-    (k1 : 1 ≤ k) (clock : k+2 ≤ q) (rq : r ≤ q)
-    (prior : (puncture D V u k).card ≤ k*r+X) (width : (bfs D V u (k+1)).card ≤ r+e)
-    (budget : (k+1)*(k+1)+(k+1)*e+X ≤ r) :
+    (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
+    (k1 : 1 ≤ k) (clock : k + 2 ≤ q) (rq : r ≤ q)
+    (prior : (puncture D V u k).card ≤ k * r + X) (width : (bfs D V u (k + 1)).card ≤ r + e)
+    (budget : (k + 1) * (k + 1) + (k + 1) * e + X ≤ r) :
     (Tl D V (bfs D V u) (k+1)).card ≤ e+k := by
   have linear : 2*(k+1) ≤ r := by nlinarith
   have sq : 2*(k+1)-5 ≤ q := by omega
@@ -139,9 +139,9 @@ theorem early_tail_cap {D : CH.Digraph} {V : Finset ℕ} {u q r k X e : ℕ}
 /-- A linear-depth version. Width and cumulative order may have different
 surplus caps. -/
 theorem quarter_tail_cap {D : CH.Digraph} {V : Finset ℕ} {u q r k X e : ℕ}
-    (free : QFree D V q) (hu : u∈V) (degree : ∀ x∈V, r ≤ (outN D V x).card)
-    (rq : r ≤ q) (prior : (puncture D V u k).card ≤ k*r+X)
-    (width : (bfs D V u (k+1)).card ≤ r+e) (credit : X ≤ r) (budget : 4*(k+1)+2*e ≤ r) :
+    (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
+    (rq : r ≤ q) (prior : (puncture D V u k).card ≤ k * r + X)
+    (width : (bfs D V u (k + 1)).card ≤ r + e) (credit : X ≤ r) (budget : 4 * (k + 1) + 2 * e ≤ r) :
     (Tl D V (bfs D V u) (k+1)).card+1 ≤ e+2*(k+1) := by
   by_contra! big
   have paid := bfs_tail_order (k := k) (s := e+2*(k+1)) free hu degree (by omega)

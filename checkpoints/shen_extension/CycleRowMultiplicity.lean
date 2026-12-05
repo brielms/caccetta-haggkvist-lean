@@ -7,16 +7,16 @@ open Finset BRq2 BRq3 BR45 BRsGen ExteriorPacking
 
 /-- If every row of a set misses at most c other labels, a shortest
 internal cycle would have at most c+2 vertices. -/
-theorem dense_choices {D S q c} (free : QFree D S q) (cut : c+2≤q)
-    (dense : ∀x∈S,S.card≤(outN D S x).card+c+1) : S.card≤c+1 := by
+theorem dense_choices {D S q c} (free : QFree D S q) (cut : c + 2 ≤ q)
+    (dense : ∀ x ∈ S, S.card ≤ (outN D S x).card + c + 1) : S.card ≤ c+1 := by
   by_contra! many
-  have degree x (xs : x∈S) : 1≤(outN D S x).card := by have := dense x xs; omega
+  have degree x (xs : x ∈ S) : 1 ≤ (outN D S x).card := by have := dense x xs; omega
   obtain ⟨p,C,qp,_,sub,size,one⟩ := exists_minimal_cycle_support (by omega) free degree
     (card_pos.mp (by omega))
   obtain ⟨x,xc⟩ := card_pos.mp (show 0<C.card by omega)
-  have head : outN D S x⊆outN D C x ∪ (S \ C) := by
+  have head : outN D S x ⊆ outN D C x ∪ (S \ C) := by
     intro y ym
-    by_cases yc : y∈C
+    by_cases yc : y ∈ C
     · exact mem_union_left _ (mem_outN.mpr ⟨yc,(mem_outN.mp ym).2⟩)
     · exact mem_union_right _ (mem_sdiff.mpr ⟨outN_subset ym,yc⟩)
   have room := (card_le_card head).trans (card_union_le _ _)
@@ -29,38 +29,38 @@ theorem dense_choices {D S q c} (free : QFree D S q) (cut : c+2≤q)
 cycles form a small set. The allowance c counts missed exterior labels
 at the successor itself; it may be measured separately on each support. -/
 theorem successors {D V q c x} {F : Finset (Finset ℕ)}
-    (free : QFree D V q) (cut : c+2≤q) (rooted : ∀C∈F,Rooted D V x C)
-    (omissions : ∀C∈F,(exterior D V C \ outN D V (internalHead D C x)).card≤c) :
-    (F.image (fun C=>internalHead D C x)).card≤c+1 := by
+    (free : QFree D V q) (cut : c + 2 ≤ q) (rooted : ∀ C ∈ F, Rooted D V x C)
+    (omissions : ∀ C ∈ F, (exterior D V C \ outN D V (internalHead D C x)).card ≤ c) :
+    (F.image (fun C=>internalHead D C x)).card ≤ c+1 := by
   classical
   let f := fun C=>internalHead D C x
   let S := F.image f
-  have turn C (cm : C∈F) : f C∈outN D C x := by
+  have turn C (cm : C ∈ F) : f C ∈ outN D C x := by
     have pos := (rooted C cm).one x (rooted C cm).root
     have ne : (outN D C x).Nonempty := card_pos.mp (by omega)
     simpa only [f,internalHead,dite_eq_left ne] using min'_mem (outN D C x) ne
-  have sv : S⊆V := by
+  have sv : S ⊆ V := by
     intro y ym
     obtain ⟨C,cm,rfl⟩ := mem_image.mp ym
     exact (rooted C cm).sub (outN_subset (turn C cm))
   apply dense_choices (free.mono_set sv) cut
   intro y ym
   obtain ⟨C,cm,rfl⟩ := mem_image.mp ym
-  have rest : (S \ outN D S (f C)).erase (f C)⊆ exterior D V C \ outN D V (f C) := by
+  have rest : (S \ outN D S (f C)).erase (f C) ⊆ exterior D V C \ outN D V (f C) := by
     intro a am
     obtain ⟨ne,another⟩ := mem_erase.mp am
     obtain ⟨as,miss⟩ := mem_sdiff.mp another
     obtain ⟨K,km,ak⟩ := mem_image.mp as
     have edge : D x a=true := ak ▸ (mem_outN.mp (turn K km)).2
-    have ac : a∉C := by
+    have ac : a ∉ C := by
       intro hit
       exact ne (card_le_one.mp ((rooted C cm).one x (rooted C cm).root).le a
         (mem_outN.mpr ⟨hit,edge⟩) (f C) (turn C cm))
     exact mem_sdiff.mpr ⟨mem_sdiff.mpr ⟨mem_biUnion.mpr ⟨x,(rooted C cm).root,
       mem_outN.mpr ⟨sv as,edge⟩⟩,ac⟩,fun old=>miss (mem_outN.mpr ⟨as,(mem_outN.mp old).2⟩)⟩
   have size := (card_le_card rest).trans (omissions C cm)
-  have union := card_sdiff_add_card_eq_card (outN_subset : outN D S (f C)⊆S)
-  by_cases self : f C∈S \ outN D S (f C)
+  have union := card_sdiff_add_card_eq_card (outN_subset : outN D S (f C) ⊆ S)
+  by_cases self : f C ∈ S \ outN D S (f C)
   · have := card_erase_add_one self
     omega
   · rw [erase_eq_of_notMem self] at size
@@ -69,24 +69,24 @@ theorem successors {D V q c x} {F : Finset (Finset ℕ)}
 /-- A cycle containing the marked row is counted once, even if several
 source roots selected it. The omission bound and quota stay variable. -/
 theorem physical_multiplicity {D V q c d x} {F : Finset (Finset ℕ)}
-    (free : QFree D V q) (cut : c+2≤q) (rooted : ∀C∈F,Rooted D V x C)
-    (deg : (outN D V x).card=d) (regular : ∀C∈F, ∀y∈C,(outN D V y).card=d)
-    (outer : ∀C∈F,(exterior D V C).card≤d-1+c) :
-    F.card≤(c+1)*2^c := by
+    (free : QFree D V q) (cut : c + 2 ≤ q) (rooted : ∀ C ∈ F, Rooted D V x C)
+    (deg : (outN D V x).card = d) (regular : ∀ C ∈ F, ∀ y ∈ C, (outN D V y).card = d)
+    (outer : ∀ C ∈ F, (exterior D V C).card ≤ d - 1+c) :
+    F.card ≤ (c+1)*2^c := by
   classical
   let f := fun C=>internalHead D C x
   let S := F.image f
-  have chosen C (cm : C∈F) z (zc : z∈C) : internalHead D C z∈outN D C z := by
+  have chosen C (cm : C ∈ F) z (zc : z ∈ C) : internalHead D C z ∈ outN D C z := by
     have one := (rooted C cm).one z zc
     have ne : (outN D C z).Nonempty := card_pos.mp (by omega)
     simpa only [internalHead,dite_eq_left ne] using min'_mem (outN D C z) ne
-  have om C (cm : C∈F) : (exterior D V C \ outN D V (f C)).card≤c := by
+  have om C (cm : C ∈ F) : (exterior D V C \ outN D V (f C)).card ≤ c := by
     let y := f C
-    have yc : y∈C := outN_subset (chosen C cm x (rooted C cm).root)
+    have yc : y ∈ C := outN_subset (chosen C cm x (rooted C cm).root)
     let r := internalHead D C y
-    have rm : r∈outN D C y := chosen C cm y yc
+    have rm : r ∈ outN D C y := chosen C cm y yc
     let P := (outN D V y).erase r
-    have pv : P⊆exterior D V C := by
+    have pv : P ⊆ exterior D V C := by
       intro a am
       obtain ⟨ne,ym⟩ := mem_erase.mp am
       exact mem_sdiff.mpr ⟨mem_biUnion.mpr ⟨y,yc,ym⟩,fun ac=>ne
@@ -102,7 +102,7 @@ theorem physical_multiplicity {D V q c d x} {F : Finset (Finset ℕ)}
     dsimp only [y] at *
     omega
   have mult := successors free cut rooted om
-  have on (u) (_ : u∈S) : (F.filter (fun C=>f C=u)).card≤2^c := by
+  have on (u) (_ : u ∈ S) : (F.filter (fun C=>f C=u)).card ≤ 2^c := by
     apply degree_turn_limit (V:=V) (r:=x) (u:=u) (d:=d)
     · exact fun C cm=>rooted C (mem_filter.mp cm).1
     · intro C cm
@@ -112,7 +112,7 @@ theorem physical_multiplicity {D V q c d x} {F : Finset (Finset ℕ)}
     · exact fun C cm=>outer C (mem_filter.mp cm).1
   have count := sum_le_sum on
   rw [sum_const_nat (fun _ _=>rfl),sum_card_fiberwise_eq_card_filter] at count
-  have all : F.filter (fun a=>f a∈S)=F := filter_eq_self.mpr (fun a am=>mem_image_of_mem f am)
+  have all : F.filter (fun a=>f a ∈ S)=F := filter_eq_self.mpr (fun a am=>mem_image_of_mem f am)
   rw [all] at count
   exact count.trans (Nat.mul_le_mul_right _ mult)
 

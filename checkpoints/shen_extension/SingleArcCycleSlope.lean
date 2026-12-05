@@ -5,13 +5,13 @@ open Finset Matrix BRq2 BRq3 BR45 WeightedSD FiniteCutInverse ShenCycleSuccessor
 open ShortestCycleWeights FirstPacketBarrier MarkedCyclePeeling SharedArcFlatResponse SingleArcCycleBalance
 open scoped Matrix
 
-noncomputable def score {I : Type*} [Fintype I] (q : ℕ) (N : Finset I) (z : I→ℝ) : ℝ :=
-  (q:ℝ)*(∑j∈N,z j)-∑j,z j
+noncomputable def score {I : Type*} [Fintype I] (q : ℕ) (N : Finset I) (z : I → ℝ) : ℝ :=
+  (q:ℝ)*(∑j ∈ N,z j)-∑j,z j
 
 /-- The price change is constant on every cycle label except the
 midpoint. The unique old predecessor of the midpoint makes this exact. -/
-theorem price_change {q : ℕ} (hq : 2≤q) {E : CH.Digraph} {V C : Finset ℕ}
-    (cy : Cycle E V q C) (a v : C) (av : E a v=true) (t x : ℝ) (j : C) :
+theorem price_change {q : ℕ} (hq : 2 ≤ q) {E : CH.Digraph} {V C : Finset ℕ}
+    (cy : Cycle E V q C) (a v : C) (av : E a v = true) (t x : ℝ) (j : C) :
     ((q:ℝ)+1)*tiltedPrices q E a v t x j =
       ((q:ℝ)+t)*tiltedPrices q E a v 1 x j+
         (t-1)*(1-(q:ℝ)*x-(if j=v then 1 else 0)) := by
@@ -41,17 +41,17 @@ theorem price_change {q : ℕ} (hq : 2≤q) {E : CH.Digraph} {V C : Finset ℕ}
   linear_combination raw j - mid
 
 def slope {I : Type*} [Fintype I] [DecidableEq I] (q : ℕ) (N : Finset I) (v : I) (x : ℝ) : ℝ :=
-  1-(if v∈N then (q:ℝ) else 0)+((q:ℝ)*x-1)*((q:ℝ)+1-(q:ℝ)*N.card)
+  1-(if v ∈ N then (q:ℝ) else 0)+((q:ℝ)*x-1)*((q:ℝ)+1-(q:ℝ)*N.card)
 
 /-- With u=(t−1)/(q+t), the outside score after positive rescaling is
 its score at t=1 plus u times a number determined by the hit count. -/
-theorem score_change {q : ℕ} (hq : 2≤q) {E : CH.Digraph} {V C : Finset ℕ}
-    (cy : Cycle E V q C) (a v : C) (av : E a v=true) (t x : ℝ) (N : Finset C) :
+theorem score_change {q : ℕ} (hq : 2 ≤ q) {E : CH.Digraph} {V C : Finset ℕ}
+    (cy : Cycle E V q C) (a v : C) (av : E a v = true) (t x : ℝ) (N : Finset C) :
     ((q:ℝ)+1)*score q N (tiltedPrices q E a v t x)=
       ((q:ℝ)+t)*score q N (tiltedPrices q E a v 1 x)+(t-1)*slope q N v x := by
   let z := fun s=>tiltedPrices q E a v s x
-  have sumChange (S : Finset C) : ((q:ℝ)+1)*(∑j∈S,z t j)-((q:ℝ)+t)*(∑j∈S,z 1 j)=
-      (t-1)*((S.card:ℝ)*(1-(q:ℝ)*x)-(if v∈S then 1 else 0)) := by
+  have sumChange (S : Finset C) : ((q:ℝ)+1)*(∑j ∈ S,z t j)-((q:ℝ)+t)*(∑j ∈ S,z 1 j)=
+      (t-1)*((S.card:ℝ)*(1-(q:ℝ)*x)-(if v ∈ S then 1 else 0)) := by
     rw [mul_sum,mul_sum,←sum_sub_distrib]
     have val (j : C) : ((q:ℝ)+1)*z t j-((q:ℝ)+t)*z 1 j=
         (t-1)*(1-(q:ℝ)*x-(if j=v then 1 else 0)) := by
@@ -60,18 +60,18 @@ theorem score_change {q : ℕ} (hq : 2≤q) {E : CH.Digraph} {V C : Finset ℕ}
     ring
   have allSum := sumChange univ
   simp only [card_univ,Fintype.card_coe,cy.size,Nat.cast_add,Nat.cast_one,mem_univ,ite_true] at allSum
-  change _*((q:ℝ)*(∑j∈N,z t j)-∑j,z t j)=_*((q:ℝ)*(∑j∈N,z 1 j)-∑j,z 1 j)+_
+  change _*((q:ℝ)*(∑j ∈ N,z t j)-∑j,z t j)=_*((q:ℝ)*(∑j ∈ N,z 1 j)-∑j,z 1 j)+_
   unfold slope
   have loc := sumChange N
-  by_cases mem : v∈N <;> simp only [mem,ite_true,ite_false] at loc ⊢ <;>
+  by_cases mem : v ∈ N <;> simp only [mem,ite_true,ite_false] at loc ⊢ <;>
     linear_combination (q:ℝ)*loc-allSum
 
-theorem signs {I : Type*} [Fintype I] [DecidableEq I] {q : ℕ} (hq : 2≤q) {x : ℝ}
-    (heavy : 1<((q:ℝ)-1)*x) (N : Finset I) (v : I) :
+theorem signs {I : Type*} [Fintype I] [DecidableEq I] {q : ℕ} (hq : 2 ≤ q) {x : ℝ}
+    (heavy : 1 < ((q : ℝ) - 1) * x) (N : Finset I) (v : I) :
     (N.card=0 → 0<slope q N v x) ∧
-    (N.card=1 → v∉N → slope q N v x=(q:ℝ)*x) ∧
-    (2≤N.card → slope q N v x<0) := by
-  have two : (2:ℝ)≤q := by exact_mod_cast hq
+    (N.card=1 → v ∉ N → slope q N v x=(q:ℝ)*x) ∧
+    (2 ≤ N.card → slope q N v x<0) := by
+  have two : (2:ℝ) ≤ q := by exact_mod_cast hq
   have xp : 0<x := pos_of_mul_pos_right (by linarith only [heavy] : 0<((q:ℝ)-1)*x) (by linarith)
   have D : 0<(q:ℝ)*x-1 := by linarith only [heavy,xp]
   refine ⟨?_,?_,?_⟩
@@ -81,7 +81,7 @@ theorem signs {I : Type*} [Fintype I] [DecidableEq I] {q : ℕ} (hq : 2≤q) {x 
   · intro one off
     simp [slope,one,off]
   · intro multi
-    have m : (2:ℝ)≤N.card := by exact_mod_cast multi
+    have m : (2:ℝ) ≤ N.card := by exact_mod_cast multi
     have cost : 1<((q:ℝ)*x-1)*((q:ℝ)-1) := by
       nlinarith only [mul_pos (show 0<(q:ℝ) by linarith) (sub_pos.mpr heavy)]
     have more := mul_nonneg D.le (mul_nonneg (Nat.cast_nonneg q) (sub_nonneg.mpr m))

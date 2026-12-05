@@ -262,7 +262,7 @@ theorem SHyp.K_nonempty7 {G : CH.Digraph} (H : SHyp 7 G) {u : Nat} (hr : IsRoot 
       rw [Finset.card_erase_of_mem ha, cO] at this
       exact this
     by_cases hpos : 1 ≤ oc G O m
-    · rw [if_pos hpos]
+    · rw [ite_eq_left hpos]
       have hYZ : Y ⊆ Z := fun y hy => by
         obtain ⟨hyO, hmy⟩ := Finset.mem_filter.mp hy
         exact Finset.mem_filter.mpr ⟨hyO, H.back (H.ltM hm) (H.ltO hyO) hmy⟩
@@ -331,7 +331,7 @@ theorem SHyp.K_nonempty7 {G : CH.Digraph} (H : SHyp 7 G) {u : Nat} (hr : IsRoot 
             _ = Q.card := one_mul _)
         have s7 : ∑ q ∈ Q, ic G Q q = ∑ q ∈ Q, oc G Q q := (swap G Q Q).symm
         rcases hQ12 with h | h <;> rw [h] at s1 s2 s6' <;> omega
-    · rw [if_neg hpos]
+    · rw [ite_eq_right hpos]
       omega
   have hsumZ : ∑ m ∈ M, (O.filter (fun x => G x m = false)).card = 7 := by
     have : ∀ m ∈ M, (O.filter (fun x => G x m = false)).card + ic G O m = 7 := by

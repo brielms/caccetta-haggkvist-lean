@@ -8,7 +8,7 @@ open Finset BRq2 BRq3 BR45 BRsub
 def arcUnion (D E : CH.Digraph) : CH.Digraph := fun x y => D x y || E x y
 
 def CrossIncidence (D E : CH.Digraph) (V : Finset ℕ) : Prop :=
-  ∀ a∈V, ∀ b∈V, ∀ c∈V, ∀ d∈V,
+  ∀ a ∈ V, ∀ b ∈ V, ∀ c ∈ V, ∀ d ∈ V,
     D a b=true → ¬ E a b=true → E c d=true → ¬ D c d=true → a=c ∨ b=d
 
 theorem qfree_union_cross_incidence {q : ℕ} {D E : CH.Digraph} {V : Finset ℕ}
@@ -25,7 +25,7 @@ theorem qfree_union_cross_incidence {q : ℕ} {D E : CH.Digraph} {V : Finset ℕ
       intro x m hm hmk wm
       exact ih m (by omega) (by omega) x hm wm
     obtain ⟨f,h0,hk',he⟩ := w.toFun
-    have hmem : ∀ i, i ≤ k → f i∈V := by
+    have hmem : ∀ i, i ≤ k → f i ∈ V := by
       intro i hi
       by_cases hi0 : i=0
       · subst i

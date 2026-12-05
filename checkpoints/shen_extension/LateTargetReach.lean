@@ -34,16 +34,16 @@ theorem late_13216332 {D : CH.Digraph} {V : Finset ℕ}
   right
   let T : Finset ℕ := {1,4,6}
   have ts : T ⊆ V := (show T ⊆ range 23 by decide).trans vertices
-  have xmem := vertices (by decide : 22∈range 23)
-  have five := vertices (by decide : 5∈range 23)
+  have xmem := vertices (by decide : 22 ∈ range 23)
+  have five := vertices (by decide : 5 ∈ range 23)
   obtain arc|arc := first
   · have zero : D 5 0 ≠ true := fun back=>free 0 2 (by decide) (by decide)
-        (.step five pinned (.step (vertices (by decide : 0∈range 23)) back (.refl 0)))
+        (.step five pinned (.step (vertices (by decide : 0 ∈ range 23)) back (.refl 0)))
     have sub : outN D ((range 7).erase 5) 5 ⊆ outN D (T ∪ {3}) 5 := by
       intro z hz
       obtain ⟨menu,edge⟩ := mem_outN.mp hz
-      have ne0 : z≠0 := fun eq => zero (eq ▸ edge)
-      have ne2 : z≠2 := fun eq => two (eq ▸ edge)
+      have ne0 : z ≠ 0 := fun eq => zero (eq ▸ edge)
+      have ne2 : z ≠ 2 := fun eq => two (eq ▸ edge)
       obtain ⟨ne5,small⟩ := mem_erase.mp menu
       have lt := mem_range.mp small
       apply mem_outN.mpr
@@ -54,11 +54,11 @@ theorem late_13216332 {D : CH.Digraph} {V : Finset ℕ}
     have path := (mem_ball_one xmem).mpr (Or.inr (mem_outN.mpr ⟨five,arc⟩))
     rcases late_target (A:={5}) (T:=T) (E:={3}) (d:=1) path (by decide) ts
         (by intro a ha; obtain rfl := mem_singleton.mp ha; simpa using budget) with h|h
-    · exact False.elim ((by decide : 5∉T) h)
+    · exact False.elim ((by decide : 5 ∉ T) h)
     · exact card_pos.mp h
-  · have six : 6∈T := by decide
+  · have six : 6 ∈ T := by decide
     have path := (mem_ball_one xmem).mpr (Or.inr (mem_outN.mpr ⟨ts six,arc⟩))
-    exact ⟨6,mem_inter.mpr ⟨six,ball_mono_radius (by decide : 1≤2) path⟩⟩
+    exact ⟨6,mem_inter.mpr ⟨six,ball_mono_radius (by decide : 1 ≤ 2) path⟩⟩
 #print axioms late_target
 #print axioms late_13216332
 end LeanCH.BR.SATBoundaryPilot

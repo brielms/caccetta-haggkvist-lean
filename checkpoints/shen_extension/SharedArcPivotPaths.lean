@@ -7,22 +7,22 @@ open SharedArcBarrier SharedArcComponentExchange
 /-- In a stopped pivot, each old parent points to every fresh head and
 each fresh parent points to every old head. The tested head need not be
 the head of either of the two arcs under comparison. -/
-theorem crossed {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
+theorem crossed {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
     {F B} (step : Boundary X F B)
-    (least : ∀M,Boundary X F M → (targets X.D X.V F B).card≤(targets X.D X.V F M).card)
-    (multi : 1<(targets X.D X.V F B).card) {a b : X.V} (tested : Fresh X F (a,b))
+    (least : ∀ M, Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card)
+    (multi : 1 < (targets X.D X.V F B).card) {a b : X.V} (tested : Fresh X F (a, b))
     (no : ¬SharedArcReachMargin.StrictColumns q (insertArc (graph X.D F) a b) X.V)
-    (t c : X.V) (ta : X.D t a=true) (ac : X.D a c=true)
+    (t c : X.V) (ta : X.D t a = true) (ac : X.D a c = true)
     (mixed : graph X.D F t a ≠ graph X.D F a c) : X.D t c=true := by
   classical
   let E := graph X.D F
   let U := X.V.erase a.val
   obtain ⟨_,sat,center,_⟩ :=
     (SharedArcPivot.alternatives X hq small step least multi tested).resolve_left no
-  have tu : t.val∈U := mem_erase.mpr ⟨by
+  have tu : t.val ∈ U := mem_erase.mpr ⟨by
     intro e
     exact loopfree X.free (by omega) a.property (by simpa [e] using ta),t.property⟩
-  have cu : c.val∈U := mem_erase.mpr ⟨by
+  have cu : c.val ∈ U := mem_erase.mpr ⟨by
     intro e
     exact loopfree X.free (by omega) a.property (by simpa [e] using ac),c.property⟩
   by_contra miss
@@ -31,7 +31,7 @@ theorem crossed {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.
       SharedArcCover.onStars X.D E {tail} ∅ i j=true := by
     obtain ⟨C,m⟩ := active.mp ed
     simp [SharedArcCover.onStars,ed,(mem_col.mp m).2.2.2]
-  have lift {i j k} (tail : ℕ) (p : Walk X.D U i j k) (hi : i∈U) :
+  have lift {i j k} (tail : ℕ) (p : Walk X.D U i j k) (hi : i ∈ U) :
       Walk (SharedArcCover.onStars X.D E {tail} ∅) X.V i j k := by
     induction p with
     | refl => exact .refl _
@@ -59,7 +59,7 @@ theorem crossed {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.
 /-- A transfer between two split returns pays at least one step beyond the
 phase difference. No assumption about where the transfer travels is needed. -/
 theorem transfer_length {D V q} (free : QFree D V q) {c t x y i j k l}
-    (cv : c∈V) (cross : D t c=true)
+    (cv : c ∈ V) (cross : D t c = true)
     (firstLeg : Walk D V c x i) (transfer : Walk D V x y k)
     (suffix : Walk D V y t l) (len : j + 1 + l = q) : j + 1 ≤ i + k := by
   by_contra! short
@@ -69,9 +69,9 @@ theorem transfer_length {D V q} (free : QFree D V q) {c t x y i j k l}
 /-- When both cross arcs exist, two shortest returns cannot meet even
 at different positions. A meeting would force both strict phase orders. -/
 theorem separate {D V q} (free : QFree D V q) {c b t u x y i j l m}
-    (cv : c∈V) (bv : b∈V) (uc : D u c=true) (tb : D t b=true)
+    (cv : c ∈ V) (bv : b ∈ V) (uc : D u c = true) (tb : D t b = true)
     (cp : Walk D V c x i) (xt : Walk D V x t l) (bp : Walk D V b y j)
-    (yu : Walk D V y u m) (one : i+1+l=q) (two : j+1+m=q) : x≠y := by
+    (yu : Walk D V y u m) (one : i + 1 + l=q) (two : j + 1 + m=q) : x ≠ y := by
   rintro rfl
   have left := transfer_length free cv uc cp (.refl _) yu two
   have right := transfer_length free bv tb bp (.refl _) xt one
@@ -79,17 +79,17 @@ theorem separate {D V q} (free : QFree D V q) {c b t u x y i j l m}
 
 /-- A meeting on two native shortest returns forces strict separation
 of the tested edit, for every cutoff and every support size. -/
-theorem strict_of_meeting {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
+theorem strict_of_meeting {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
     {F B} (step : Boundary X F B)
-    (least : ∀M,Boundary X F M → (targets X.D X.V F B).card≤(targets X.D X.V F M).card)
-    (multi : 1<(targets X.D X.V F B).card) {a b : X.V} (tested : Fresh X F (a,b))
-    {c h t u : X.V} (ta : X.D t a=true) (ac : X.D a c=true)
-    (ua : X.D u a=true) (ah : X.D a h=true)
+    (least : ∀ M, Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card)
+    (multi : 1 < (targets X.D X.V F B).card) {a b : X.V} (tested : Fresh X F (a, b))
+    {c h t u : X.V} (ta : X.D t a = true) (ac : X.D a c = true)
+    (ua : X.D u a = true) (ah : X.D a h = true)
     (mix₁ : graph X.D F u a ≠ graph X.D F a c)
     (mix₂ : graph X.D F t a ≠ graph X.D F a h)
     {x i j l m} (cp : Walk X.D X.V c x i) (xt : Walk X.D X.V x t l)
     (hp : Walk X.D X.V h x j) (xu : Walk X.D X.V x u m)
-    (one : i+1+l=q) (two : j+1+m=q) :
+    (one : i + 1 + l=q) (two : j + 1 + m=q) :
     SharedArcReachMargin.StrictColumns q (insertArc (graph X.D F) a b) X.V := by
   by_contra no
   have cross := crossed X hq small step least multi tested no
@@ -111,10 +111,10 @@ def Link {q n} (X : Model q n) (a c h : X.V) : Prop :=
 
 /-- Along arbitrarily many overlapping shortest returns, old/fresh status
 is constant whenever the one-arc test fails. -/
-theorem constant_on_chains {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
+theorem constant_on_chains {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
     {F B} (step : Boundary X F B)
-    (least : ∀M,Boundary X F M → (targets X.D X.V F B).card≤(targets X.D X.V F M).card)
-    (multi : 1<(targets X.D X.V F B).card) {a b : X.V} (tested : Fresh X F (a,b))
+    (least : ∀ M, Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card)
+    (multi : 1 < (targets X.D X.V F B).card) {a b : X.V} (tested : Fresh X F (a, b))
     (no : ¬SharedArcReachMargin.StrictColumns q (insertArc (graph X.D F) a b) X.V)
     {c h} (chain : Relation.ReflTransGen (Link X a) c h) : graph X.D F a c = graph X.D F a h := by
   have cross := crossed X hq small step least multi tested no
@@ -136,11 +136,11 @@ theorem constant_on_chains {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSm
 
 /-- A path from the tested fresh head to any old head pays the strict
 one-arc test, independently of the number of returns used in the path. -/
-theorem strict_of_chain {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
+theorem strict_of_chain {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
     {F B} (step : Boundary X F B)
-    (least : ∀M,Boundary X F M → (targets X.D X.V F B).card≤(targets X.D X.V F M).card)
-    (multi : 1<(targets X.D X.V F B).card) {a b : X.V} (tested : Fresh X F (a,b))
-    {h : X.V} (old : graph X.D F a h=true) (chain : Relation.ReflTransGen (Link X a) b h) :
+    (least : ∀ M, Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card)
+    (multi : 1 < (targets X.D X.V F B).card) {a b : X.V} (tested : Fresh X F (a, b))
+    {h : X.V} (old : graph X.D F a h = true) (chain : Relation.ReflTransGen (Link X a) b h) :
     SharedArcReachMargin.StrictColumns q (insertArc (graph X.D F) a b) X.V := by
   by_contra no
   have same := constant_on_chains X hq small step least multi tested no chain
@@ -152,14 +152,14 @@ theorem strict_of_chain {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmall
 
 /-- The selected spanning family supplies an actual old head. Thus a failed
 test requires a disconnected native link at its tail. -/
-theorem disconnected {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
-    {F B} (sub : F⊆family X) (spans : SharedArcExpansion.support F=X.V) (step : Boundary X F B)
-    (least : ∀M,Boundary X F M → (targets X.D X.V F B).card≤(targets X.D X.V F M).card)
-    (multi : 1<(targets X.D X.V F B).card) {a b : X.V} (tested : Fresh X F (a,b))
+theorem disconnected {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
+    {F B} (sub : F ⊆ family X) (spans : SharedArcExpansion.support F = X.V) (step : Boundary X F B)
+    (least : ∀ M, Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card)
+    (multi : 1 < (targets X.D X.V F B).card) {a b : X.V} (tested : Fresh X F (a, b))
     (no : ¬SharedArcReachMargin.StrictColumns q (insertArc (graph X.D F) a b) X.V) :
     ∃h : X.V,X.D a h=true ∧ graph X.D F a h=true ∧ ¬Relation.ReflTransGen (Link X a) b h := by
   classical
-  have ha : a.val∈SharedArcExpansion.support F := by rw [spans]; exact a.property
+  have ha : a.val ∈ SharedArcExpansion.support F := by rw [spans]; exact a.property
   obtain ⟨C,cf,ac⟩ := mem_biUnion.mp ha
   have cyc : ShenCycleSuccessor.Cycle X.D X.V q C := (mem_filter.mp (sub cf)).2
   obtain ⟨h,hh⟩ := card_pos.mp (show 0<(outN X.D C a).card by rw [cyc.heads a ac]; decide)

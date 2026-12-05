@@ -71,37 +71,37 @@ theorem heir_of_source_flat {q : ℕ} {E : CH.Digraph} {V : Finset ℕ}
 
 /-- `FlatLaw` premises, with the conclusion replaced by: every vertex has an heir. -/
 def HeirLaw {q n} (X : Model q n) : Prop :=
-  ∀C F B,Built X.D C F → F⊆family X → support F=X.V → Boundary X F B →
+  ∀C F B,Built X.D C F → F ⊆ family X → support F=X.V → Boundary X F B →
     (targets X.D X.V F B).card=1 →
-    (∃w p : ℕ→ℚ,(∀i∈X.V,0<w i ∧ 0<p i) ∧ mass X.V w=1 ∧ mass X.V p=1 ∧
-      (∀i∈X.V,WeightedSD.row q (graph X.D F) X.V w i=1) ∧ (∀i∈X.V,WeightedSD.col q (graph X.D F) X.V p i=1)) →
-    (∀u∈X.V,∀v∈X.V,v∈ball (graph X.D F) X.V u q) →
-    (∀U⊆X.V,2≤U.card → U≠X.V → ¬BRsub.OutUniform (graph X.D F) X.V U) →
-    (∀U⊆X.V,2≤U.card → U≠X.V → ¬BRsub.InUniform (graph X.D F) X.V U) →
-    ∀a∈X.V,∃v∈X.V,graph X.D F a v=true ∧ ∀i∈X.V,i≠a → graph X.D F i v=true → graph X.D F i a=true
+    (∃w p : ℕ→ℚ,(∀i ∈ X.V,0<w i ∧ 0<p i) ∧ mass X.V w=1 ∧ mass X.V p=1 ∧
+      (∀i ∈ X.V,WeightedSD.row q (graph X.D F) X.V w i=1) ∧ (∀i ∈ X.V,WeightedSD.col q (graph X.D F) X.V p i=1)) →
+    (∀u ∈ X.V,∀v ∈ X.V,v ∈ ball (graph X.D F) X.V u q) →
+    (∀U ⊆ X.V,2 ≤ U.card → U ≠ X.V → ¬BRsub.OutUniform (graph X.D F) X.V U) →
+    (∀U ⊆ X.V,2 ≤ U.card → U ≠ X.V → ¬BRsub.InUniform (graph X.D F) X.V U) →
+    ∀a ∈ X.V,∃v ∈ X.V,graph X.D F a v=true ∧ ∀i ∈ X.V,i ≠ a → graph X.D F i v=true → graph X.D F i a=true
 
 /-- `FlatLaw` premises, with the conclusion replaced by: every vertex has a co-heir. -/
 def CoheirLaw {q n} (X : Model q n) : Prop :=
-  ∀C F B,Built X.D C F → F⊆family X → support F=X.V → Boundary X F B →
+  ∀C F B,Built X.D C F → F ⊆ family X → support F=X.V → Boundary X F B →
     (targets X.D X.V F B).card=1 →
-    (∃w p : ℕ→ℚ,(∀i∈X.V,0<w i ∧ 0<p i) ∧ mass X.V w=1 ∧ mass X.V p=1 ∧
-      (∀i∈X.V,WeightedSD.row q (graph X.D F) X.V w i=1) ∧ (∀i∈X.V,WeightedSD.col q (graph X.D F) X.V p i=1)) →
-    (∀u∈X.V,∀v∈X.V,v∈ball (graph X.D F) X.V u q) →
-    (∀U⊆X.V,2≤U.card → U≠X.V → ¬BRsub.OutUniform (graph X.D F) X.V U) →
-    (∀U⊆X.V,2≤U.card → U≠X.V → ¬BRsub.InUniform (graph X.D F) X.V U) →
-    ∀b∈X.V,∃k∈X.V,graph X.D F k b=true ∧ ∀j∈X.V,j≠b → graph X.D F k j=true → graph X.D F b j=true
+    (∃w p : ℕ→ℚ,(∀i ∈ X.V,0<w i ∧ 0<p i) ∧ mass X.V w=1 ∧ mass X.V p=1 ∧
+      (∀i ∈ X.V,WeightedSD.row q (graph X.D F) X.V w i=1) ∧ (∀i ∈ X.V,WeightedSD.col q (graph X.D F) X.V p i=1)) →
+    (∀u ∈ X.V,∀v ∈ X.V,v ∈ ball (graph X.D F) X.V u q) →
+    (∀U ⊆ X.V,2 ≤ U.card → U ≠ X.V → ¬BRsub.OutUniform (graph X.D F) X.V U) →
+    (∀U ⊆ X.V,2 ≤ U.card → U ≠ X.V → ¬BRsub.InUniform (graph X.D F) X.V U) →
+    ∀b ∈ X.V,∃k ∈ X.V,graph X.D F k b=true ∧ ∀j ∈ X.V,j ≠ b → graph X.D F k j=true → graph X.D F b j=true
 
 /-- `FlatLaw` premises, with the conclusion: all vertices have heirs, or all have co-heirs. -/
 def HeirOrCoheirLaw {q n} (X : Model q n) : Prop :=
-  ∀C F B,Built X.D C F → F⊆family X → support F=X.V → Boundary X F B →
+  ∀C F B,Built X.D C F → F ⊆ family X → support F=X.V → Boundary X F B →
     (targets X.D X.V F B).card=1 →
-    (∃w p : ℕ→ℚ,(∀i∈X.V,0<w i ∧ 0<p i) ∧ mass X.V w=1 ∧ mass X.V p=1 ∧
-      (∀i∈X.V,WeightedSD.row q (graph X.D F) X.V w i=1) ∧ (∀i∈X.V,WeightedSD.col q (graph X.D F) X.V p i=1)) →
-    (∀u∈X.V,∀v∈X.V,v∈ball (graph X.D F) X.V u q) →
-    (∀U⊆X.V,2≤U.card → U≠X.V → ¬BRsub.OutUniform (graph X.D F) X.V U) →
-    (∀U⊆X.V,2≤U.card → U≠X.V → ¬BRsub.InUniform (graph X.D F) X.V U) →
-    (∀a∈X.V,∃v∈X.V,graph X.D F a v=true ∧ ∀i∈X.V,i≠a → graph X.D F i v=true → graph X.D F i a=true) ∨
-    (∀b∈X.V,∃k∈X.V,graph X.D F k b=true ∧ ∀j∈X.V,j≠b → graph X.D F k j=true → graph X.D F b j=true)
+    (∃w p : ℕ→ℚ,(∀i ∈ X.V,0<w i ∧ 0<p i) ∧ mass X.V w=1 ∧ mass X.V p=1 ∧
+      (∀i ∈ X.V,WeightedSD.row q (graph X.D F) X.V w i=1) ∧ (∀i ∈ X.V,WeightedSD.col q (graph X.D F) X.V p i=1)) →
+    (∀u ∈ X.V,∀v ∈ X.V,v ∈ ball (graph X.D F) X.V u q) →
+    (∀U ⊆ X.V,2 ≤ U.card → U ≠ X.V → ¬BRsub.OutUniform (graph X.D F) X.V U) →
+    (∀U ⊆ X.V,2 ≤ U.card → U ≠ X.V → ¬BRsub.InUniform (graph X.D F) X.V U) →
+    (∀a ∈ X.V,∃v ∈ X.V,graph X.D F a v=true ∧ ∀i ∈ X.V,i ≠ a → graph X.D F i v=true → graph X.D F i a=true) ∨
+    (∀b ∈ X.V,∃k ∈ X.V,graph X.D F k b=true ∧ ∀j ∈ X.V,j ≠ b → graph X.D F k j=true → graph X.D F b j=true)
 
 theorem flatLaw_of_heirOrCoheirLaw {q n} (X : Model q n) (hq : 2 ≤ q) (h : HeirOrCoheirLaw X) :
     SharedArcPacketReturns.FlatLaw X := by

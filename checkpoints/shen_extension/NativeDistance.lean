@@ -266,16 +266,16 @@ structure BallDebt (D : CH.Digraph) (V B : Finset ℕ) (q t p g : ℕ) : Prop wh
     ∃ u ∈ V \ B, (outN D (V \ B) u).card < t ∧
       (clearBall D (cut D C) V (V \ B) q g p u).card + (outN D (V \ B) u).card < t
 
-@[aesop safe forward (immediate := [free,none,bank,pv,shared]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [free, none, bank, pv, shared]) (rule_sets := [CHGraphFamilies])]
 theorem shared_ball_debt {B : Finset ℕ} {t p : ℕ} (free : QFree D V q) (none : NoHost q t)
     (bank : Eligible V B q t) (pv : p ∈ V) (shared : SharedParent D (V \ B) t p) :
     BallDebt D V B q t p ((q + 1) / 2) :=
   ⟨fun _ budget => ball_parent_row free none bank pv (half_room q) shared.all_short budget⟩
 
-@[aesop safe forward (immediate := [none,cell,shared]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [none, cell, shared]) (rule_sets := [CHGraphFamilies])]
 theorem marked_ball_debt {q r} {X : ShenMinimumOrder.Source q r} {m : Cell}
-    (none : NoHost q (r-1)) (cell : Marked X m)
-    (shared : SharedParent X.D (X.V \ m.bank) (r-1) m.parent) :
+    (none : NoHost q (r - 1)) (cell : Marked X m)
+    (shared : SharedParent X.D (X.V \ m.bank) (r - 1) m.parent) :
     BallDebt X.D X.V m.bank q (r-1) m.parent ((q + 1) / 2) :=
   shared_ball_debt X.free none (marked_bank cell) (cell.sub cell.erased) shared
 
@@ -285,9 +285,9 @@ structure BallReturn (D : CH.Digraph) (V U : Finset ℕ) (q t x g : ℕ) : Prop 
     ∃ y, TightParent D U t x y ∧ ∀ a ∈ U, after D V x g a → D y a ≠ true →
       ∃ d, d + 1 ≤ q ∧ Walk (cut D (fun c => insert x (C c))) U a y d
 
-@[aesop safe forward (immediate := [hq,none,cell,lone]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [hq, none, cell, lone]) (rule_sets := [CHGraphFamilies])]
 theorem marked_ball_bypass {q r} {X : ShenMinimumOrder.Source q r} {m : Cell} (hq : 2 ≤ q)
-    (none : NoHost q (r-1)) (cell : Marked X m) (lone : LoneBlocked X m) :
+    (none : NoHost q (r - 1)) (cell : Marked X m) (lone : LoneBlocked X m) :
     BallReturn X.D X.V (X.V \ m.bank) q (r-1) m.x ((q + 1) / 2) :=
   ⟨fun C budget => ball_bypass (on_cell none cell lone) (by omega) (half_room q)
     (LoneRowCatalog.target_column hq cell) C budget⟩

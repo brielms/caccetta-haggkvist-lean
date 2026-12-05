@@ -802,30 +802,39 @@ theorem clean_parent_H1_Y_exact_dist {q n} (X : Model q n) (hq : 3 ≤ q)
 /-! ### Section 6: Standard Axiom Verification -/
 
 /-- info: 'LeanCH.BR.CleanParentIdentities.clean_parent_block_structure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms clean_parent_block_structure
+#guard_msgs (whitespace := lax) in
+#print axioms clean_parent_block_structure
 
 /-- info: 'LeanCH.BR.CleanParentIdentities.clean_parent_row_diff_H' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms clean_parent_row_diff_H
+#guard_msgs (whitespace := lax) in
+#print axioms clean_parent_row_diff_H
 
 /-- info: 'LeanCH.BR.CleanParentIdentities.clean_parent_col_diff_H' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms clean_parent_col_diff_H
+#guard_msgs (whitespace := lax) in
+#print axioms clean_parent_col_diff_H
 
 /-- info: 'LeanCH.BR.CleanParentIdentities.clean_parent_H1_col_eq_and_Htt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms clean_parent_H1_col_eq_and_Htt
+#guard_msgs (whitespace := lax) in
+#print axioms clean_parent_H1_col_eq_and_Htt
 
 /-- info: 'LeanCH.BR.CleanParentIdentities.clean_parent_no_clean_head' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms clean_parent_no_clean_head
+#guard_msgs (whitespace := lax) in
+#print axioms clean_parent_no_clean_head
 
 /-- info: 'LeanCH.BR.CleanParentIdentities.clean_parent_bipartite_merge_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms clean_parent_bipartite_merge_bounds
+#guard_msgs (whitespace := lax) in
+#print axioms clean_parent_bipartite_merge_bounds
 
 /-- info: 'LeanCH.BR.CleanParentIdentities.clean_parent_spanning_merge_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms clean_parent_spanning_merge_bounds
+#guard_msgs (whitespace := lax) in
+#print axioms clean_parent_spanning_merge_bounds
 
 /-- info: 'LeanCH.BR.CleanParentIdentities.clean_parent_single_H1_row_dom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms clean_parent_single_H1_row_dom
+#guard_msgs (whitespace := lax) in
+#print axioms clean_parent_single_H1_row_dom
 
 /-- info: 'LeanCH.BR.CleanParentIdentities.clean_parent_H1_Y_exact_dist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms clean_parent_H1_Y_exact_dist
+#guard_msgs (whitespace := lax) in
+#print axioms clean_parent_H1_Y_exact_dist
 
 end LeanCH.BR.CleanParentIdentities

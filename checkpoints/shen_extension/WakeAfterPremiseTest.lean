@@ -19,9 +19,9 @@ structure Late (p : Input) : Prop where
 structure Both (p : Input) : Prop where
   late : Late p
 
-theorem wakes {n r q} {D : CH.Digraph} (_cut : q=CH.ceilDiv n r) {x y : ℕ}
-    (_bad : Bad ⟨n,r,D⟩) (_m : Mark ⟨n,r,D⟩ x y) (_ready : Ready ⟨n,r,D⟩ x y)
-    (en : x=y → Enabled ⟨n,r,D⟩) : Both ⟨n,r,D⟩ := by
+theorem wakes {n r q} {D : CH.Digraph} (_cut : q = CH.ceilDiv n r) {x y : ℕ}
+    (_bad : Bad ⟨n, r, D⟩) (_m : Mark ⟨n, r, D⟩ x y) (_ready : Ready ⟨n, r, D⟩ x y)
+    (en : x = y → Enabled ⟨n, r, D⟩) : Both ⟨n,r,D⟩ := by
   with_ch_root_catalog
     ch_on_fact hit of Mark => have produced := ruleA hit (by assumption)
     by_cases side : x=y

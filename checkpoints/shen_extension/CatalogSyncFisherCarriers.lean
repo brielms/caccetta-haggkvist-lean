@@ -73,12 +73,12 @@ theorem host_self_skew {q : ℕ} {A : I → I → Prop} {p : I → ℝ} (_free :
   self_skew A p U
 
 theorem host_same_saturated_energy {q : ℕ} {A : I → I → Prop} {p : I → ℝ} (_free : Growth.ShortFree A q)
-    (_hp : p ∈ simplex)  :
+    (_hp : p ∈ simplex) :
     (∑ z, p z * (p z + weight p (A z) + 2 * weight p (fun u => A u z))) = ∑ z, p z * (p z + 3 * weight p (fun u => A u z)) :=
   same_saturated_energy A p
 
 theorem host_forkMass_by_pairs {q : ℕ} {A : I → I → Prop} {p : I → ℝ} (_free : Growth.ShortFree A q)
-    (_hp : p ∈ simplex)  :
+    (_hp : p ∈ simplex) :
     forkMass A p = ∑ u, ∑ v, p u*p v*bit (Missing A u v)*commonIn A p u v :=
   forkMass_by_pairs A p
 

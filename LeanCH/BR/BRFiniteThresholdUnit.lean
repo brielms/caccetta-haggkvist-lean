@@ -14,9 +14,9 @@ noncomputable def inverseRowLaw (H : Matrix ι ι ℝ) (v : ι) : ι → ℝ :=
 
 theorem exact_threshold_unit {q : ℕ} (hq : 2 ≤ q) (A : Matrix ι ι ℤ)
     {C S H : Matrix ι ι ℝ} (hH : CommonInverse C H)
-    (hS : ∀ i j, S i j = (if i = j then 1 else 0)+(q : ℝ)*(A i j : ℝ))
-    (u v : ι) (hd : ∀ i j, C i j-S i j = if i=u ∧ j=v then q else 0)
-    (ht : (q : ℝ)*H v u = 1) :
+    (hS : ∀ i j, S i j = (if i = j then 1 else 0) + (q : ℝ) * (A i j : ℝ))
+    (u v : ι) (hd : ∀ i j, C i j - S i j = if i = u ∧ j = v then q else 0)
+    (ht : (q : ℝ) * H v u = 1) :
     (∀ i, 0 < inverseRowLaw H v i) ∧ (∑ i, inverseRowLaw H v i) = 1 ∧
     (∀ j, (inverseRowLaw H v ᵥ* S) j = 1) ∧ (Fintype.card ι : ZMod q) = 1 := by
   let p := inverseRowLaw H v
@@ -63,8 +63,8 @@ theorem exact_threshold_unit {q : ℕ} (hq : 2 ≤ q) (A : Matrix ι ι ℤ)
 The subtracted entry need not originally be a graph arc. -/
 theorem integer_exact_threshold {q : ℕ} (hq : 2 ≤ q) (A : Matrix ι ι ℤ)
     {C H : Matrix ι ι ℝ} (hH : CommonInverse C H)
-    (hC : ∀ i j, C i j = (if i=j then 1 else 0)+(q : ℝ)*(A i j : ℝ))
-    (u v : ι) (ht : (q : ℝ)*H v u = 1) :
+    (hC : ∀ i j, C i j = (if i = j then 1 else 0) + (q : ℝ) * (A i j : ℝ))
+    (u v : ι) (ht : (q : ℝ) * H v u = 1) :
     (∀ i, 0 < H v i) ∧ (Fintype.card ι : ZMod q) = 1 := by
   let A' : Matrix ι ι ℤ := fun i j => A i j - if i=u ∧ j=v then 1 else 0
   let S : Matrix ι ι ℝ := fun i j => C i j - if i=u ∧ j=v then q else 0

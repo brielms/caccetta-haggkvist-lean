@@ -13,7 +13,7 @@ inductive Joined (D : CH.Digraph) (V : Finset ℕ) (a b : ℕ) : ℕ → ℕ →
   | heads {x y i j} : Joined D V a b x y → i ∈ exclusive D V x y → j ∈ exclusive D V y x →
       Joined D V a b i j
 
-theorem joined_of_compared {D V a b y} (p : Compared D V (a,b) y) : Joined D V a b y.1 y.2 := by
+theorem joined_of_compared {D V a b y} (p : Compared D V (a, b) y) : Joined D V a b y.1 y.2 := by
   induction p with
   | refl => exact .seed
   | tail _ step ih => exact ih.heads step.1 step.2
@@ -95,7 +95,7 @@ theorem joined_arc_spans {q n a b r x k} (X : Model q n) (hq : 2 ≤ q)
 shortest cycle when their spacing is coprime to its length. -/
 theorem cycle_join {D V q L a b} (hq : 1 ≤ q) (free : QFree D V q)
     (cy : Cycle D V q L) (ha : a ∈ L) (hb : b ∈ L) (ne : a ≠ b)
-    (cop : Nat.Coprime (MandatoryExcursion.span D V q a b) (q+1)) :
+    (cop : Nat.Coprime (MandatoryExcursion.span D V q a b) (q + 1)) :
     ∀ x ∈ L, Joined D V a b a x := by
   classical
   let s := fun i => (nextOn D L)^[i] a
@@ -172,7 +172,7 @@ theorem marked_spans {q n L a b} (X : Model q n) (hq : 2 ≤ q) (small : Smaller
     {π c} (pos : ∀ i ∈ X.V, 0 < π i) (high : mass X.V π < c)
     (cols : ∀ i ∈ X.V, WeightedSD.col q X.D X.V π i = c)
     (cy : Cycle X.D X.V q L) (ha : a ∈ L) (hb : b ∈ L) (ne : a ≠ b)
-    (cop : Nat.Coprime (MandatoryExcursion.span X.D X.V q a b) (q+1)) :
+    (cop : Nat.Coprime (MandatoryExcursion.span X.D X.V q a b) (q + 1)) :
     ∀ t ∈ X.V, Joined X.D X.V a b a t := by
   obtain ⟨u,hu⟩ := card_pos.mp (show 0 < (outN X.D L a).card by rw [cy.heads a ha]; decide)
   obtain ⟨ul,au⟩ := mem_outN.mp hu

@@ -17,7 +17,7 @@ theorem row_mono_weights {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
 theorem receiver_mass_after_delete {V : Finset ℕ} {v y : ℕ}
     (hv : v ∈ V) (hy : y ∈ V.erase v) (a : ℕ → ℚ) (L : ℚ) :
     mass (V.erase v) (fun z => a z + receiverMass y L z) = mass V a + L - a v := by
-  rw [mass_add_weights, mass_receiverMass, if_pos hy]
+  rw [mass_add_weights, mass_receiverMass, ite_eq_left hy]
   have he : mass (V.erase v) a + a v = mass V a := sum_erase_add _ _ hv
   linarith
 
@@ -40,7 +40,7 @@ theorem amplified_receiver_rows_nondecreasing {q : ℕ} (hq : 2 ≤ q)
         (fun z => a z + receiverMass y (a v) z) x := by
       rw [splitTransfer_row hq hf hv hC a (receiverMass y (a v))
         (fun z _ hz => receiverMass_supported hy (a v) hz)
-        (by simp [mass_receiverMass, hy]) hx, splitGain, if_pos hp]
+        (by simp [mass_receiverMass, hy]) hx, splitGain, ite_eq_left hp]
       have hc := single_receiver_parent_credit_of_mass a ha (ha v hv) (hcover x hp)
       linarith
     apply hbase.trans (row_mono_weights _ _ ?_ hx)
@@ -53,7 +53,7 @@ theorem amplified_receiver_rows_nondecreasing {q : ℕ} (hq : 2 ≤ q)
       have hxy := hfunded x s (mem_filter.mp hsC).2
       have hyH : y ∈ outN D V x ∩ outN D V v :=
         mem_inter.mpr ⟨mem_outN.mpr ⟨outN_subset hy, hxy⟩, hy⟩
-      rw [mass_receiverMass, if_pos hyH]
+      rw [mass_receiverMass, ite_eq_left hyH]
       have hcut := mul_le_mul_of_nonneg_left
         (hpaid x (mem_erase.mp hx).2 ⟨s, hsC⟩) (Nat.cast_nonneg q : (0 : ℚ) ≤ q)
       linarith [receiverMass_nonneg hL0 y x]
@@ -84,7 +84,7 @@ theorem amplified_receiver_exact_gain {q : ℕ} (hq : 2 ≤ q)
     intro h
     exact loopfree hf (by omega : 1 ≤ q) hyV (mem_outN.mp (mem_inter.mp h).1).2
   rw [splitTransfer_other_row hC hyK hnotP a (receiverMass y L)
-    (fun z _ hz => receiverMass_supported hy L hz), hcuts, mass_receiverMass, if_neg hnotH]
+    (fun z _ hz => receiverMass_supported hy L hz), hcuts, mass_receiverMass, ite_eq_right hnotH]
   simp [receiverMass, mass]
 
 /-- Transfer any L>=a(v) whose new child mass does not exceed the old common

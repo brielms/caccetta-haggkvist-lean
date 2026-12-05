@@ -14,7 +14,7 @@ structure MixedParentColumns (D : CH.Digraph) (U : Finset ℕ) (t x : ℕ) : Pro
 
 theorem mixed_parent_columns {D U q t x} (carrier : OneShortCarrier D U q t x)
     (cut : 3 ≤ q) (balanced : ∀ v ∈ U, (inN D U v).card = (outN D U v).card)
-    (room : U.card ≤ 3*t) : MixedParentColumns D U t x := by
+    (room : U.card ≤ 3 * t) : MixedParentColumns D U t x := by
   classical
   let W := U.erase x
   let layer (v : ℕ) := ball D U v 2 \ ball D U v 1
@@ -90,8 +90,8 @@ theorem mixed_parent_columns {D U q t x} (carrier : OneShortCarrier D U q t x)
 
 @[aesop safe forward (immediate := [cell, flat, carrier]) (rule_sets := [CHGraphFamilies])]
 theorem columns_on_bank {q r} {X : ShenMinimumOrder.Source q r} {m : Cell}
-    (cell : Marked X m) (flat : FlatErasure X.D (X.V \ m.bank) q (r-1) m.x)
-    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r-1) m.x) :
+    (cell : Marked X m) (flat : FlatErasure X.D (X.V \ m.bank) q (r - 1) m.x)
+    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r - 1) m.x) :
     MixedParentColumns X.D (X.V \ m.bank) (r-1) m.x :=
   mixed_parent_columns carrier (by rw [flat.cutoff_eq]) flat.balanced (room_of_bank cell flat.cutoff_eq)
 
@@ -108,7 +108,7 @@ def CrossedTightParents (D : CH.Digraph) (U : Finset ℕ) (t x : ℕ) : Prop :=
 
 theorem crossed_tight_parents {D U q t x} (carrier : OneShortCarrier D U q t x)
     (cut : 3 ≤ q) (balanced : ∀ v ∈ U, (inN D U v).card = (outN D U v).card)
-    (room : U.card ≤ 3*t) (live : (outN D U x).Nonempty) : CrossedTightParents D U t x := by
+    (room : U.card ≤ 3 * t) (live : (outN D U x).Nonempty) : CrossedTightParents D U t x := by
   classical
   let E : CH.Digraph := fun i j => D j i
   have reverse : OneShortCarrier E U q t x :=
@@ -139,8 +139,8 @@ theorem crossed_tight_parents {D U q t x} (carrier : OneShortCarrier D U q t x)
 
 @[aesop safe forward (immediate := [cell, flat, carrier, rank]) (rule_sets := [CHGraphFamilies])]
 theorem crossed_on_bank {q r} {X : ShenMinimumOrder.Source q r} {m : Cell}
-    (cell : Marked X m) (flat : FlatErasure X.D (X.V \ m.bank) q (r-1) m.x)
-    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r-1) m.x) (rank : 3 ≤ r) :
+    (cell : Marked X m) (flat : FlatErasure X.D (X.V \ m.bank) q (r - 1) m.x)
+    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r - 1) m.x) (rank : 3 ≤ r) :
     CrossedTightParents X.D (X.V \ m.bank) (r-1) m.x :=
   crossed_tight_parents carrier (by rw [flat.cutoff_eq]) flat.balanced
     (room_of_bank cell flat.cutoff_eq) (card_pos.mp (by have := cell.deficit; omega))

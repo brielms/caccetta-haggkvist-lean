@@ -602,7 +602,7 @@ minimum-degree row on average. Every such row has a clean partner. -/
 theorem averaged_missed_target_equality {A : V → V → Prop} (ori : IsOriented A)
     (tri : ∀ u v w, A u v → A v w → ¬ A w u) {d : ℕ} (min : ∀ p, d ≤ (image A {p}).card)
     (eq : (∑ p, (missed A d p).card) + 2 * (∑ x, (ball A 1 (image A {x})).card) +
-      2 * (Fintype.card V * (d+2)) =
+      2 * (Fintype.card V * (d + 2)) =
       2 * (Fintype.card V * Fintype.card V) + 3 * (low A d).card) :
     (∑ p, (missed A d p).card) = (low A d).card := by
   have ident := charge_identity ori tri min
@@ -633,7 +633,7 @@ theorem low_misses_lt_three_of_two_ball {A : V → V → Prop} (ori : IsOriented
     (tri : ∀ u v w, A u v → A v w → ¬ A w u) {d : ℕ} (min : ∀ p, d ≤ (image A {p}).card)
     (live : (low A d).Nonempty)
     (near : Fintype.card V * Fintype.card V ≤ (∑ x, (ball A 1 (image A {x})).card) +
-      Fintype.card V * (d+2)) :
+      Fintype.card V * (d + 2)) :
     (∑ p, (missed A d p).card) < 3 * (low A d).card := by
   by_contra! tooMany
   have pos := Finset.card_pos.mpr live
@@ -663,8 +663,8 @@ theorem total_misses_eq_row_sum (A : V → V → Prop) (d : ℕ) :
 /-- The strict singleton inequality on minimum-degree rows at an order at
 least 3d+1 gives at least three missed targets per such row. -/
 theorem low_misses_of_strict_three_ball {A : V → V → Prop} {d : ℕ}
-    (size : 3*d+1 ≤ Fintype.card V)
-    (strict : ∀ x ∈ low A d, (ball A 2 (image A {x})).card + 3 ≤ 3*d) :
+    (size : 3 * d + 1 ≤ Fintype.card V)
+    (strict : ∀ x ∈ low A d, (ball A 2 (image A {x})).card + 3 ≤ 3 * d) :
     3*(low A d).card ≤ ∑ p, (missed A d p).card := by
   rw [total_misses_eq_row_sum]
   calc
@@ -683,8 +683,8 @@ theorem low_misses_of_strict_three_ball {A : V → V → Prop} {d : ℕ}
 strict deficit in the global two-ball average. -/
 theorem singleton_two_ball_sum_lt {A : V → V → Prop} (ori : IsOriented A)
     (tri : ∀ u v w, A u v → A v w → ¬ A w u) {d : ℕ} (min : ∀ p, d ≤ (image A {p}).card)
-    (live : (low A d).Nonempty) (size : 3*d+1 ≤ Fintype.card V)
-    (strict : ∀ x ∈ low A d, (ball A 2 (image A {x})).card + 3 ≤ 3*d) :
+    (live : (low A d).Nonempty) (size : 3 * d + 1 ≤ Fintype.card V)
+    (strict : ∀ x ∈ low A d, (ball A 2 (image A {x})).card + 3 ≤ 3 * d) :
     (∑ x, (ball A 1 (image A {x})).card) + Fintype.card V*(d+2) <
       Fintype.card V * Fintype.card V := by
   by_contra! near

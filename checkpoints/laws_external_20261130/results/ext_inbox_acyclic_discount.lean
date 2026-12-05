@@ -8,11 +8,11 @@ open ExtTightDipAndWindow (bfs bfs_disj bfs_sub)
 The earlier rows keep d heads. Only the h retained terminal rows can owe d−t. -/
 theorem retained_order {D : CH.Digraph} {V : Finset ℕ} {u q r k h d t : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (kq : k+2 ≤ q)
-    (acyclic : QFree D (bfs D V u (k+1)) (bfs D V u (k+1)).card)
-    (hd : 1 ≤ d) (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k+1)).card)
-    (width : (bfs D V u (k+1)).card+d ≤ r+h) (tpos : 1 ≤ t)
-    (short : (bfs D V u (k+2)).card+t ≤ r) (ch : CHdegAt q d) :
+    (kq : k + 2 ≤ q)
+    (acyclic : QFree D (bfs D V u (k + 1)) (bfs D V u (k + 1)).card)
+    (hd : 1 ≤ d) (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k + 1)).card)
+    (width : (bfs D V u (k + 1)).card + d ≤ r + h) (tpos : 1 ≤ t)
+    (short : (bfs D V u (k + 2)).card + t ≤ r) (ch : CHdegAt q d) :
     q*d < (puncture D V u k).card+h+h*(d-t) := by
   classical
   let U := puncture D V u k
@@ -100,9 +100,9 @@ forces e to exceed q*d−r−d, for every available smaller-degree CH bound. -/
 theorem second_shell {D : CH.Digraph} {V : Finset ℕ} {u q r d e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (q3 : 3 ≤ q) (d1 : 1 ≤ d) (dr : d ≤ r)
-    (first : (puncture D V u 1).card=r) (second : (bfs D V u 2).card=r+e)
+    (first : (puncture D V u 1).card = r) (second : (bfs D V u 2).card = r + e)
     (acyclic : QFree D (bfs D V u 2) (bfs D V u 2).card)
-    (short : (bfs D V u 3).card+d ≤ r) (ch : CHdegAt q d) :
+    (short : (bfs D V u 3).card + d ≤ r) (ch : CHdegAt q d) :
     q*d < r+e+d := by
   have pay := retained_order (k := 1) (h := e+d) free hu deg q3 acyclic d1
     (by omega) (by rw [second]; omega) (by rw [second]; omega) d1 short ch

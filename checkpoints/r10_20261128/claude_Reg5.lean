@@ -17,7 +17,7 @@ open DotTwoPassShellTransport (layer shell layer_subset)
 /-- **Law S, excess ≤ 2 below the top, slack 3**, profile form. -/
 theorem lawS_a2_no_dip {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r k u a : ℕ}
     (H : ClaudeLawS2.WideA D V L q r k u a) (a2 : a ≤ 2) (q3 : r + 3 ≤ q) (r4 : 4 ≤ r)
-    (ne : (L k).Nonempty) (dip : (L (k+1)).card + 1 ≤ r) : False := by
+    (ne : (L k).Nonempty) (dip : (L (k + 1)).card + 1 ≤ r) : False := by
   obtain ⟨_, _, _, h⟩ := ClaudeLawS2.lawS_a2_slack3 H a2 q3 r4 ne
   omega
 
@@ -67,7 +67,7 @@ theorem wideA2Pat_sound (q r : ℕ) : SoundX q r (wideA2Pat q r) := by
 
 theorem lawS_a2_tight_no_dip {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r k u : ℕ}
     (H : ClaudeLawS2.WideA D V L q r k u 2) (q2 : r + 2 ≤ q) (hk : 3 * k + 3 ≤ 2 * r) (r8 : 8 ≤ r)
-    (ne : (L k).Nonempty) (dip : (L (k+1)).card + 1 ≤ r) : False := by
+    (ne : (L k).Nonempty) (dip : (L (k + 1)).card + 1 ≤ r) : False := by
   obtain ⟨_, _, _, h⟩ := ClaudeLawS2.lawS_a2_tight H q2 hk r8 ne
   omega
 

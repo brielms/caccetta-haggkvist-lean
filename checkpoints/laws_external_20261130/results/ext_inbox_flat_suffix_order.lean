@@ -9,7 +9,7 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ExtMarkedPuncture ExtRowInduction
 Only the layers through J have a prescribed width. -/
 theorem suffix_heads {D : CH.Digraph} {V : Finset ℕ} {u q r J K : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (start : 1 ≤ J) (span : J ≤ K) (time : K+1 ≤ q) (clock : r+(K-J)+1 ≤ q)
+    (start : 1 ≤ J) (span : J ≤ K) (time : K + 1 ≤ q) (clock : r + (K - J) + 1 ≤ q)
     (flat : ∀ i, 1 ≤ i → i ≤ J → (bfs D V u i).card = r) :
     ∀ z ∈ (Icc J K).biUnion (bfs D V u), outN D V z ⊆
       (Icc J K).biUnion (bfs D V u) ∪ bfs D V u (K+1) := by
@@ -55,10 +55,10 @@ theorem suffix_heads {D : CH.Digraph} {V : Finset ℕ} {u q r J K : ℕ}
 /-- Certified smaller-degree CH on the retained suffix. Intermediate widths are free. -/
 theorem suffix_order {D : CH.Digraph} {V : Finset ℕ} {u q r J K d e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (rpos : 0 < r) (start : 1 ≤ J) (span : J ≤ K) (time : K+1 ≤ q)
-    (clock : r+(K-J)+1 ≤ q) (flat : ∀ i, 1 ≤ i → i ≤ J → (bfs D V u i).card = r)
-    (terminal : (puncture D V u K).card = r*K+e)
-    (loss : (bfs D V u (K+1)).card+d ≤ r) (cert : CHdegAt q d) :
+    (rpos : 0 < r) (start : 1 ≤ J) (span : J ≤ K) (time : K + 1 ≤ q)
+    (clock : r + (K - J) + 1 ≤ q) (flat : ∀ i, 1 ≤ i → i ≤ J → (bfs D V u i).card = r)
+    (terminal : (puncture D V u K).card = r * K + e)
+    (loss : (bfs D V u (K + 1)).card + d ≤ r) (cert : CHdegAt q d) :
     q*d < r*(K-J+1)+e := by
   classical
   let L := bfs D V u
@@ -115,12 +115,12 @@ theorem suffix_order {D : CH.Digraph} {V : Finset ℕ} {u q r J K d e : ℕ}
 somewhere through J. X may take arbitrary nonnegative values thereafter. -/
 theorem early_excess {D : CH.Digraph} {V : Finset ℕ} {u q r J K d e a : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (rpos : 0 < r) (start : 1 ≤ J) (span : J ≤ K) (time : K+1 ≤ q)
-    (clock : r+(K-J)+1 ≤ q) (X : ℕ → ℕ) (zero : X 0=0)
-    (width : ∀ i, i < J → X i + (bfs D V u (i+1)).card = X (i+1)+r)
-    (terminal : (puncture D V u K).card = r*K+e)
-    (fail : (bfs D V u (K+1)).card+e+a < r) (aux : d ≤ e+a+1)
-    (cert : CHdegAt q d) (cheap : r*(K-J+1)+e ≤ q*d) :
+    (rpos : 0 < r) (start : 1 ≤ J) (span : J ≤ K) (time : K + 1 ≤ q)
+    (clock : r + (K - J) + 1 ≤ q) (X : ℕ → ℕ) (zero : X 0 = 0)
+    (width : ∀ i, i < J → X i + (bfs D V u (i + 1)).card = X (i + 1) + r)
+    (terminal : (puncture D V u K).card = r * K + e)
+    (fail : (bfs D V u (K + 1)).card + e + a < r) (aux : d ≤ e + a + 1)
+    (cert : CHdegAt q d) (cheap : r * (K - J + 1) + e ≤ q * d) :
     ∃ j, 1 ≤ j ∧ j ≤ J ∧ 0 < X j := by
   by_contra! no
   have old (i : ℕ) (ij : i ≤ J) : X i = 0 := by
@@ -137,9 +137,9 @@ theorem early_excess {D : CH.Digraph} {V : Finset ℕ} {u q r J K d e a : ℕ}
 /-- At a single arbitrary top of width at most q, the clean vertex pays r. -/
 theorem one_top {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r3 : 3 ≤ r) (slack : r+2 ≤ q) (k1 : 1 ≤ k) (time : k+2 ≤ q)
+    (r3 : 3 ≤ r) (slack : r + 2 ≤ q) (k1 : 1 ≤ k) (time : k + 2 ≤ q)
     (flat : ∀ i, 1 ≤ i → i ≤ k → (bfs D V u i).card = r)
-    (top : (bfs D V u (k+1)).card ≤ q) : r ≤ (bfs D V u (k+2)).card := by
+    (top : (bfs D V u (k + 1)).card ≤ q) : r ≤ (bfs D V u (k+2)).card := by
   exact ClaudeLawS2.clean_payment (bfs D V u) free (bfs_sub hu) r3 slack
     (by omega : 2 ≤ k+1) (by omega) (fun i _ => bfs_depth i)
     (fun i ip ik => flat i ip (by omega)) top (bfs_disj _ _ (by omega))

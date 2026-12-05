@@ -7,35 +7,35 @@ open scoped Classical
 /-- The ball grown from the common heads cannot touch the block or its
 common parents in the first q-2 steps. Compression bounds the space in
 which this ball can grow, while the induction on degree forces its growth. -/
-theorem no_near_rectangle {D V T P q t} (free : QFree D V q) (hq : 3≤q) (ht : 2≤t)
-    (reg : OutEq (t+1) D V) (order : V.card=q*t+2) (lower : ∀ k,k<t+1 → NoHost q k)
-    (tv : T⊆V) (pv : P⊆V) (large : t-1≤T.card) (size : t≤P.card)
-    (core : ∀ a∈T,∀ b∈P,D a b=true) : False := by
+theorem no_near_rectangle {D V T P q t} (free : QFree D V q) (hq : 3 ≤ q) (ht : 2 ≤ t)
+    (reg : OutEq (t + 1) D V) (order : V.card = q * t+2) (lower : ∀ k, k < t +1 → NoHost q k)
+    (tv : T ⊆ V) (pv : P ⊆ V) (large : t - 1 ≤ T.card) (size : t ≤ P.card)
+    (core : ∀ a ∈ T, ∀ b ∈ P, D a b = true) : False := by
   classical
   obtain ⟨C,ct,cc⟩ := exists_subset_card_eq large
   obtain ⟨B,bp,bc⟩ := exists_subset_card_eq size
   have cv := ct.trans tv
   have bv := bp.trans pv
-  have hit (a) (ac : a∈C) (p) (pb : p∈B) := core a (ct ac) p (bp pb)
+  have hit (a) (ac : a ∈ C) (p) (pb : p ∈ B) := core a (ct ac) p (bp pb)
   have cl : C.Nonempty := card_pos.mp (by omega)
   obtain ⟨a,ac⟩ := cl
   have bl : B.Nonempty := card_pos.mp (by omega)
   let H := parents D V C
   let A (j : ℕ) := B.biUnion (fun p => ball D V p j)
-  have av (j) : A j⊆V := biUnion_subset.mpr (fun _ _ => ball_subset)
-  have start (j) : B⊆A j := fun p pb => mem_biUnion.mpr ⟨p,pb,self_mem_ball (bv pb)⟩
+  have av (j) : A j ⊆ V := biUnion_subset.mpr (fun _ _ => ball_subset)
+  have start (j) : B ⊆ A j := fun p pb => mem_biUnion.mpr ⟨p,pb,self_mem_ball (bv pb)⟩
   have cap := capacity free (by omega) (by omega) reg order (lower t (by omega)) cv bv
     (show C.Nonempty from ⟨a,ac⟩) bc.ge hit
   have cb : Disjoint C B := disjoint_left.mpr (fun _ xc xb => loopfree free (by omega) (cv xc) (hit _ xc _ xb))
   rw [card_sdiff_of_subset (union_subset cv bv),card_union_of_disjoint cb,cc,bc] at cap
-  change V.card-(t-1+t)≤H.card*(t+1-(t-1)) at cap
+  change V.card-(t-1+t) ≤ H.card*(t+1-(t-1)) at cap
   rw [show t+1-(t-1)=2 by omega] at cap
   have hc : Disjoint C H := by
     apply disjoint_left.mpr
     intro x xc xh
     exact loopfree free (by omega) (cv xc) (mem_outN.mp ((mem_filter.mp xh).2 xc)).2
-  have hs : H⊆V := filter_subset _ _
-  have room (j) (jq : j≤q-2) : 2*(A j).card≤q*t+3 := by
+  have hs : H ⊆ V := filter_subset _ _
+  have room (j) (jq : j ≤ q-2) : 2*(A j).card ≤ q*t+3 := by
     have dis : Disjoint (A j) (C ∪ H) := by
       apply disjoint_left.mpr
       intro x xm ys
@@ -48,8 +48,8 @@ theorem no_near_rectangle {D V T P q t} (free : QFree D V q) (hq : 3≤q) (ht : 
     have bound := card_le_card (union_subset (av j) (union_subset cv hs))
     rw [card_union_of_disjoint dis,card_union_of_disjoint hc,cc] at bound
     omega
-  have qt : 3≤q*t := by nlinarith
-  have step (j) (jq : j<q-2) : ∃ d, q*d+1≤(A j).card ∧ (A j).card+(t+1)≤(A (j+1)).card+d := by
+  have qt : 3 ≤ q*t := by nlinarith
+  have step (j) (jq : j<q-2) : ∃ d, q*d+1 ≤ (A j).card ∧ (A j).card+(t+1) ≤ (A (j+1)).card+d := by
     obtain ⟨x,xm,least⟩ := (A j).exists_min_image (fun v => (outN D (A j) v).card)
       (bl.mono (start j))
     let d := (outN D (A j) x).card
@@ -59,7 +59,7 @@ theorem no_near_rectangle {D V T P q t} (free : QFree D V q) (hq : 3≤q) (ht : 
       by_contra! heavy
       exact lower t (by omega) D (A j) (bl.mono (start j)) (by omega) safe
         (fun v vm => heavy.trans (least v vm))
-    have light : q*d+1≤(A j).card := by
+    have light : q*d+1 ≤ (A j).card := by
       by_contra! heavy
       exact lower d (by omega) D (A j) (bl.mono (start j)) (by omega) safe least
     have oldsub : A j ⊆ A (j+1) := by
@@ -93,14 +93,14 @@ theorem no_near_rectangle {D V T P q t} (free : QFree D V q) (hq : 3≤q) (ht : 
     exact pb
   obtain ⟨d,ld,gd⟩ := step 0 (by omega)
   rw [base,bc] at ld gd
-  change t+(t+1)≤(A 1).card+d at gd
-  have first : 2*d+2≤t := by
+  change t+(t+1) ≤ (A 1).card+d at gd
+  have first : 2*d+2 ≤ t := by
     by_cases dz : d=0
     · omega
     · have mul := Nat.mul_le_mul_right d hq
       omega
-  have grow (j) (pos : 1≤j) (le : j≤q-2) :
-      2*t+j*(t+2)+2≤2*(A j).card := by
+  have grow (j) (pos : 1 ≤ j) (le : j ≤ q-2) :
+      2*t+j*(t+2)+2 ≤ 2*(A j).card := by
     induction j with
     | zero => omega
     | succ j ih =>
@@ -109,9 +109,9 @@ theorem no_near_rectangle {D V T P q t} (free : QFree D V q) (hq : 3≤q) (ht : 
       · have prior := ih (by omega) (by omega)
         obtain ⟨d,ld,gd⟩ := step j (by omega)
         have capj := room j (by omega)
-        have thin : 2*d≤t := by
+        have thin : 2*d ≤ t := by
           by_contra! high
-          have m := Nat.mul_le_mul_left q (show t+1≤2*d by omega)
+          have m := Nat.mul_le_mul_left q (show t+1 ≤ 2*d by omega)
           nlinarith
         rw [Nat.succ_mul j (t+2)]
         omega

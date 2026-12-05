@@ -8,8 +8,8 @@ namespace LeanCH.BR.FanRing
 open Finset BRq2 BRq3
 
 private theorem walk_around {D : CH.Digraph} {V : Finset ℕ} {q : ℕ}
-    {B : ZMod (q+1) → Finset ℕ} (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
-    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i+1), D x y = true) :
+    {B : ZMod (q + 1) → Finset ℕ} (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
+    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i + 1), D x y = true) :
     ∀ k : ℕ, ∀ i : ZMod (q+1), ∀ x ∈ B i, ∀ y ∈ B (i+(k+1 : ℕ)), Walk D V x y (k+1) := by
   intro k
   induction k with
@@ -27,9 +27,9 @@ private theorem walk_around {D : CH.Digraph} {V : Finset ℕ} {q : ℕ}
     exact .step (inside _ hz) (fan _ _ hx _ hz) (ih _ _ hz _ hy')
 
 private theorem walk_between {D : CH.Digraph} {V : Finset ℕ} {q : ℕ}
-    {B : ZMod (q+1) → Finset ℕ} (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
-    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i+1), D x y = true)
-    {i j : ZMod (q+1)} (different : i ≠ j) {x y} (hx : x ∈ B i) (hy : y ∈ B j) :
+    {B : ZMod (q + 1) → Finset ℕ} (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
+    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i + 1), D x y = true)
+    {i j : ZMod (q + 1)} (different : i ≠ j) {x y} (hx : x ∈ B i) (hy : y ∈ B j) :
     Walk D V x y (j-i).val := by
   have cast : ((j-i).val : ZMod (q+1)) = j-i := ZMod.natCast_zmod_val _
   have shift : i + ((j-i).val : ZMod (q+1)) = j := by rw [cast]; abel
@@ -42,9 +42,9 @@ private theorem walk_between {D : CH.Digraph} {V : Finset ℕ} {q : ℕ}
     exact walk_around live inside fan k i x hx y (shift.symm ▸ hy)
 
 theorem blocks_disjoint {D : CH.Digraph} {V : Finset ℕ} {q : ℕ}
-    {B : ZMod (q+1) → Finset ℕ} (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
-    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i+1), D x y = true) (free : QFree D V q)
-    (i j : ZMod (q+1)) (ne : i ≠ j) : Disjoint (B i) (B j) := by
+    {B : ZMod (q + 1) → Finset ℕ} (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
+    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i + 1), D x y = true) (free : QFree D V q)
+    (i j : ZMod (q + 1)) (ne : i ≠ j) : Disjoint (B i) (B j) := by
   apply disjoint_left.mpr
   intro x hx hy
   have path := walk_between live inside fan ne hx hy
@@ -59,9 +59,9 @@ theorem blocks_disjoint {D : CH.Digraph} {V : Finset ℕ} {q : ℕ}
 /-- A short path from block `i` to a different block `j` must advance only
 a short cyclic distance, since the complete fans give a return path. -/
 theorem forward_offset {D : CH.Digraph} {V : Finset ℕ} {q m : ℕ}
-    {B : ZMod (q+1) → Finset ℕ} (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
-    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i+1), D x y = true) (free : QFree D V q)
-    {i j : ZMod (q+1)} {x y} (hx : x ∈ B i) (hy : y ∈ B j)
+    {B : ZMod (q + 1) → Finset ℕ} (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
+    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i + 1), D x y = true) (free : QFree D V q)
+    {i j : ZMod (q + 1)} {x y} (hx : x ∈ B i) (hy : y ∈ B j)
     (path : Walk D V x y m) (hm : 0 < m) :
     ∃ d : ℕ, d ≤ m ∧ i + (d : ZMod (q+1)) = j := by
   by_cases same : i = j
@@ -79,10 +79,10 @@ theorem forward_offset {D : CH.Digraph} {V : Finset ℕ} {q m : ℕ}
   rw [Nat.cast_add, cast, ZMod.natCast_self] at sumZ
   exact ⟨d, by dsimp [d]; omega, by linear_combination (norm := ring) sumZ⟩
 
-theorem ring_edge {D : CH.Digraph} {V : Finset ℕ} {q : ℕ} {B : ZMod (q+1) → Finset ℕ}
+theorem ring_edge {D : CH.Digraph} {V : Finset ℕ} {q : ℕ} {B : ZMod (q + 1) → Finset ℕ}
     (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
-    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i+1), D x y = true) (free : QFree D V q)
-    {i j : ZMod (q+1)} {x y} (hx : x ∈ B i) (hy : y ∈ B j) (edge : D x y = true) :
+    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i + 1), D x y = true) (free : QFree D V q)
+    {i j : ZMod (q + 1)} {x y} (hx : x ∈ B i) (hy : y ∈ B j) (edge : D x y = true) :
     j = i ∨ j = i+1 := by
   obtain ⟨d, le, eq⟩ := forward_offset live inside fan free hx hy
     (.step (inside _ hy) edge (.refl y)) (by decide)
@@ -93,9 +93,9 @@ actual arcs to its complement. This applies to a partial ring, allows
 arbitrary other arcs, and uses the capstone's lower-degree induction. -/
 theorem outside_heads {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
     (free : QFree D V q) (hr : 1 ≤ r) (deg : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (critical : V.card ≤ q*r) (lower : ∀ d, d < r → BypassRepair.NoHost q d)
-    (B : ZMod (q+1) → Finset ℕ) (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
-    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i+1), D x y = true) :
+    (critical : V.card ≤ q * r) (lower : ∀ d, d < r → BypassRepair.NoHost q d)
+    (B : ZMod (q + 1) → Finset ℕ) (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
+    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i + 1), D x y = true) :
     ∃ row : ZMod (q+1) → ℕ, (∀ i, row i ∈ B i) ∧ q*r+2 ≤
       (univ.biUnion B).card + ∑ i, (outN D (V \ univ.biUnion B) (row i)).card := by
   classical
@@ -126,9 +126,9 @@ theorem outside_heads {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
 /-- On the entire first subdiagonal a spanning ring of complete fans has
 order above the CH threshold, including in the presence of extra arcs. -/
 theorem spanning_order {D : CH.Digraph} {V : Finset ℕ} {q : ℕ}
-    (free : QFree D V q) (degree : ∀ x ∈ V, q+1 ≤ (outN D V x).card)
-    (B : ZMod (q+1) → Finset ℕ) (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
-    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i+1), D x y = true) (spans : univ.biUnion B = V) :
+    (free : QFree D V q) (degree : ∀ x ∈ V, q + 1 ≤ (outN D V x).card)
+    (B : ZMod (q + 1) → Finset ℕ) (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
+    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i + 1), D x y = true) (spans : univ.biUnion B = V) :
     q*(q+1) < V.card := by
   by_contra! critical
   obtain ⟨row, _, forced⟩ := outside_heads free (by omega) degree critical

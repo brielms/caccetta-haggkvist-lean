@@ -30,7 +30,7 @@ abbrev Smaller (n p d : ℕ) := ∀ m, m < n → 0 < m → ∀ (H : CH.Digraph) 
   CH.Loopless H m → CH.MinOutdegreeAtLeast H m r → p*m ≤ d*r → CH.HasDirectedCycleAtMost H m 3
 
 theorem action_sum {n r p d : ℕ} {G : CH.Digraph} (hl : CH.Loopless G n)
-    (hd : CH.MinOutdegreeAtLeast G n r) (hr : p*n ≤ d*r) (hf : ¬CH.HasDirectedCycleAtMost G n 3)
+    (hd : CH.MinOutdegreeAtLeast G n r) (hr : p * n ≤ d * r) (hf : ¬CH.HasDirectedCycleAtMost G n 3)
     (ih : Smaller n p d) (a b c e : Fin n) (act : Action) (ok : act.ok (graphQ G a b c e) = true) :
     0 ≤ ∑ v : Fin n, act.atom p d (graphE G a b c e v) := by
   obtain ⟨ho,ht⟩ := noShort_laws hl hf
@@ -81,7 +81,7 @@ theorem action_sum {n r p d : ℕ} {G : CH.Digraph} (hl : CH.Loopless G n)
 def atoms (p d : ℕ) (ls : List Action) (v : E) : ℤ := (ls.map (Action.atom p d v)).sum
 
 theorem atoms_sum {n r p d : ℕ} {G : CH.Digraph} (hl : CH.Loopless G n)
-    (hd : CH.MinOutdegreeAtLeast G n r) (hr : p*n ≤ d*r) (hf : ¬CH.HasDirectedCycleAtMost G n 3)
+    (hd : CH.MinOutdegreeAtLeast G n r) (hr : p * n ≤ d * r) (hf : ¬CH.HasDirectedCycleAtMost G n 3)
     (ih : Smaller n p d) (a b c e : Fin n) (ls : List Action)
     (ok : ls.all (Action.ok (graphQ G a b c e)) = true) :
     0 ≤ ∑ v : Fin n, atoms p d ls (graphE G a b c e v) := by

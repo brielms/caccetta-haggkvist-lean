@@ -5,21 +5,21 @@ No source subgraph restriction or real game-value object is used. -/
 namespace LeanCH.BR.WeightedSD
 open Finset BRq2 BRq3 BR45 BRsub Matrix FiniteCutInverse
 
-def arcMaskGraph (S : Finset (ℕ × ℕ)) : CH.Digraph := fun x y => decide ((x,y)∈S)
+def arcMaskGraph (S : Finset (ℕ × ℕ)) : CH.Digraph := fun x y => decide ((x,y) ∈ S)
 
-theorem arcSet_mask {V : Finset ℕ} {S : Finset (ℕ × ℕ)} (hS : S⊆V×ˢV) :
+theorem arcSet_mask {V : Finset ℕ} {S : Finset (ℕ × ℕ)} (hS : S ⊆ V ×ˢ V) :
     arcSet (arcMaskGraph S) V=S := by
   ext e
   simp only [arcSet,mem_filter,mem_product,arcMaskGraph,decide_eq_true_eq]
   exact ⟨fun h => h.2,fun h => ⟨mem_product.mp (hS h),h⟩⟩
 
 theorem arcMask_sub (D : CH.Digraph) (V : Finset ℕ) (x y : ℕ)
-    (h : arcMaskGraph (arcSet D V) x y=true) : D x y=true := by
-  have hh : (x,y)∈arcSet D V := of_decide_eq_true h
+    (h : arcMaskGraph (arcSet D V) x y = true) : D x y=true := by
+  have hh : (x,y) ∈ arcSet D V := of_decide_eq_true h
   exact (mem_filter.mp hh).2
 
-theorem row_arcMask (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) (a : ℕ→ℚ)
-    {x : ℕ} (hx : x∈V) : row q (arcMaskGraph (arcSet D V)) V a x=row q D V a x := by
+theorem row_arcMask (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) (a : ℕ → ℚ)
+    {x : ℕ} (hx : x ∈ V) : row q (arcMaskGraph (arcSet D V)) V a x=row q D V a x := by
   unfold row outW
   congr 2
   apply sum_congr rfl
@@ -36,8 +36,8 @@ theorem not_smallRow_arcMask {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
 
 /-- Normalized equalizer levels agree, even for signed rational laws. -/
 theorem equalizer_level_eq {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (a p : ℕ→ℚ) (ha : mass V a=1) (hp : mass V p=1) (c d : ℚ)
-    (hr : ∀ x∈V,row q D V a x=c) (hc : ∀ x∈V,col q D V p x=d) : c=d := by
+    (a p : ℕ → ℚ) (ha : mass V a = 1) (hp : mass V p = 1) (c d : ℚ)
+    (hr : ∀ x ∈ V, row q D V a x = c) (hc : ∀ x ∈ V, col q D V p x = d) : c=d := by
   have hh := mixed_equalizer_gain (R := realMatrix q D V) (S := realMatrix q D V)
     (fun i : V => (a i : ℝ)) (fun i : V => (p i : ℝ))
     (real_mass_of_rational_probability a ha) (real_mass_of_rational_probability p hp)
@@ -51,17 +51,17 @@ structure NativeExtremal (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) (c : ℚ) :
   free : QFree D V q
   bad : ¬ SmallRow q D V
   arc_min : ∀ E : CH.Digraph, QFree E V q → ¬ SmallRow q E V →
-    (arcSet D V).card≤(arcSet E V).card
+    (arcSet D V).card ≤ (arcSet E V).card
   level_max : ∀ E : CH.Digraph, QFree E V q → ¬ SmallRow q E V →
     (arcSet E V).card=(arcSet D V).card → ∀ (a : ℕ→ℚ) (d : ℚ),
-    mass V a=1 → (∀ x∈V,row q E V a x=d) → d≤c
+    mass V a=1 → (∀ x ∈ V,row q E V a x=d) → d ≤ c
 
 theorem NativeExtremal.critical {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} {c : ℚ}
     (h : NativeExtremal q D V c) : ArcCritical q D V := by
   intro a ha b hb hab
   by_contra hbad
   have hh := h.arc_min (eraseArc D a b) (qfree_sub (eraseArc_sub D a b) h.free) hbad
-  have hmem : (a,b)∈arcSet D V := mem_filter.mpr ⟨mem_product.mpr ⟨ha,hb⟩,hab⟩
+  have hmem : (a,b) ∈ arcSet D V := mem_filter.mpr ⟨mem_product.mpr ⟨ha,hb⟩,hab⟩
   rw [arcSet_erase,card_erase_of_mem hmem] at hh
   have hp : 0<(arcSet D V).card := card_pos.mpr
     ⟨(a,b),mem_filter.mpr ⟨mem_product.mpr ⟨ha,hb⟩,hab⟩⟩
@@ -71,19 +71,19 @@ theorem exists_native_extremal {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     (hsmall : SmallerSmallRow q V.card) (hf : QFree D V q) (hbad : ¬ SmallRow q D V) :
     ∃ E : CH.Digraph, ∃ a p : ℕ→ℚ, ∃ c : ℚ,
       NativeExtremal q E V c ∧ ArcCritical q E V ∧ 1<c ∧
-      (∀ x∈V,0<a x) ∧ (∀ x∈V,0<p x) ∧ mass V a=1 ∧ mass V p=1 ∧
-      (∀ x∈V,row q E V a x=c) ∧ (∀ x∈V,col q E V p x=c) ∧
+      (∀ x ∈ V,0<a x) ∧ (∀ x ∈ V,0<p x) ∧ mass V a=1 ∧ mass V p=1 ∧
+      (∀ x ∈ V,row q E V a x=c) ∧ (∀ x ∈ V,col q E V p x=c) ∧
       ∃ H : Matrix V V ℝ, CommonInverse (realMatrix q E V) H := by
   classical
   let C := (V×ˢV).powerset.filter (fun S => QFree (arcMaskGraph S) V q ∧ ¬ SmallRow q (arcMaskGraph S) V)
-  have hmem (F : CH.Digraph) (hF : QFree F V q) (hb : ¬ SmallRow q F V) : arcSet F V∈C := by
+  have hmem (F : CH.Digraph) (hF : QFree F V q) (hb : ¬ SmallRow q F V) : arcSet F V ∈ C := by
     apply mem_filter.mpr
     exact ⟨mem_powerset.mpr (filter_subset _ _),qfree_sub (arcMask_sub F V) hF,not_smallRow_arcMask hb⟩
   have hC : C.Nonempty := ⟨arcSet D V,hmem D hf hbad⟩
-  have hpair : ∀ S : {S // S∈C}, ∃ c : ℚ, ∃ a p : ℕ→ℚ,
-      1<c ∧ (∀ x∈V,0<a x) ∧ (∀ x∈V,0<p x) ∧ mass V a=1 ∧ mass V p=1 ∧
-      (∀ x∈V,row q (arcMaskGraph S.val) V a x=c) ∧
-      (∀ x∈V,col q (arcMaskGraph S.val) V p x=c) := by
+  have hpair : ∀ S : {S // S ∈ C}, ∃ c : ℚ, ∃ a p : ℕ→ℚ,
+      1<c ∧ (∀ x ∈ V,0<a x) ∧ (∀ x ∈ V,0<p x) ∧ mass V a=1 ∧ mass V p=1 ∧
+      (∀ x ∈ V,row q (arcMaskGraph S.val) V a x=c) ∧
+      (∀ x ∈ V,col q (arcMaskGraph S.val) V p x=c) := by
     intro S
     have hh := (mem_filter.mp S.property).2
     obtain ⟨z,hz,hV,hzr⟩ := strict_witness_of_not_smallRow hh.2
@@ -94,11 +94,11 @@ theorem exists_native_extremal {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
   obtain ⟨S0,hS0,hmin⟩ := C.exists_min_image Finset.card hC
   let T := C.filter (fun S => S.card=S0.card)
   have hT : T.Nonempty := ⟨S0,mem_filter.mpr ⟨hS0,rfl⟩⟩
-  let f := fun S => if hs : S∈C then level ⟨S,hs⟩ else 0
+  let f := fun S => if hs : S ∈ C then level ⟨S,hs⟩ else 0
   obtain ⟨S,hST,hmax⟩ := T.exists_max_image f hT
   have hSC := (mem_filter.mp hST).1
   have hScard := (mem_filter.mp hST).2
-  have hSsub : S⊆V×ˢV := mem_powerset.mp (mem_filter.mp hSC).1
+  have hSsub : S ⊆ V×ˢV := mem_powerset.mp (mem_filter.mp hSC).1
   have hSF := (mem_filter.mp hSC).2
   obtain ⟨a,p,hc,ha,hp,hm,hpm,hr,hpc⟩ := hlevel ⟨S,hSC⟩
   have hE : NativeExtremal q (arcMaskGraph S) V (level ⟨S,hSC⟩) := by
@@ -108,7 +108,7 @@ theorem exists_native_extremal {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
       exact hmin _ (hmem F hF hb)
     · intro F hF hb hcount b d hbm hbr
       have hFC := hmem F hF hb
-      have hFT : arcSet F V∈T := mem_filter.mpr ⟨hFC,by
+      have hFT : arcSet F V ∈ T := mem_filter.mpr ⟨hFC,by
         rw [arcSet_mask hSsub] at hcount
         exact hcount.trans hScard⟩
       obtain ⟨b',p',_,_,_,_,hpm',_,hpc'⟩ := hlevel ⟨arcSet F V,hFC⟩

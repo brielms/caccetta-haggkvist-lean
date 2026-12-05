@@ -15,7 +15,7 @@ private theorem unit_row (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) (i : ℕ) :
 /-- Unit prices measure the strict native surplus in integer units. -/
 theorem surplus_bound {q D V d} (hq : 2 ≤ q) (free : QFree D V q) (live : V.Nonempty)
     (small : SmallerSmallRow q V.card) (reg : ∀ i ∈ V, (outN D V i).card = d)
-    (size : V.card ≤ q*d) : 1+q*d-V.card ≤ q-2 := by
+    (size : V.card ≤ q * d) : 1+q*d-V.card ≤ q-2 := by
   let c := (1+(q:ℚ)*d)
   have m : mass V (fun _ => (1:ℚ)) = V.card := by simp [mass]
   have h : mass V (fun _ => (1:ℚ)) < c := by
@@ -91,7 +91,7 @@ theorem crossing {q E V} {x p : ℕ → ℚ} {c : ℚ} {A B : Finset ℕ}
     (hq : 0 < q) (live : V.Nonempty) (xp : ∀ i ∈ V, 0 < x i) (pp : ∀ i ∈ V, 0 < p i)
     (pm : mass V p = 1) (high : 1 < c)
     (rows : ∀ i ∈ V, WeightedSD.row q E V x i = c) (cols : ∀ i ∈ V, col q E V p i = c)
-    (av : A ⊆ V) (bv : B ⊆ V) (light : (q:ℚ)*(mass A p+mass B x) ≤ q-1) :
+    (av : A ⊆ V) (bv : B ⊆ V) (light : (q : ℚ) * (mass A p + mass B x) ≤ q - 1) :
     ∃ i ∈ V, i ∉ A ∧ ∃ j ∈ V, j ∉ B ∧ E i j = true := by
   classical
   let g := joint q E p x
@@ -152,7 +152,7 @@ theorem at_attachment {q D E V w π x p c a} (hq : 2 ≤ q) (free : QFree D V q)
     (terminal : OmittedCycleProgress.Flat q E V x p c)
     (reg : FeederPrivateHeadDescent.UniformOn D V w)
     (rev : FeederPrivateHeadDescent.UniformOn (fun i j => D j i) V π)
-    (size : V.card ≤ q*(outN D V a).card) :
+    (size : V.card ≤ q * (outN D V a).card) :
     let d := (outN D V a).card
     let gap := 1+q*d-V.card
     let A := damaged D E V

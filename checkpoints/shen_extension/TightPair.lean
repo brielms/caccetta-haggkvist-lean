@@ -24,11 +24,11 @@ open Finset BRq2 BRq3 FifthStripAll FifthStripAllParity
 /-- **Tight pair.** Floors `a`, `b`, `c` at radii `k`, `q - k`, `q - 2k` with `a + b ≥ n + 1`
 and `2a + c ≥ n + 3` are impossible in a `q`-free digraph on `n` labels. -/
 theorem tight_pair_false {D : CH.Digraph} {V : Finset ℕ} {q k a b c : ℕ}
-    (free : QFree D V q) (hk : 2*k ≤ q) (ne : V.Nonempty)
+    (free : QFree D V q) (hk : 2 * k ≤ q) (ne : V.Nonempty)
     (inner : ∀ v ∈ V, a ≤ (ball D V v k).card)
-    (outer : ∀ v ∈ V, b ≤ (ball D V v (q-k)).card)
-    (small : ∀ v ∈ V, c ≤ (ball D V v (q-2*k)).card)
-    (pair : V.card + 1 ≤ a + b) (gain : V.card + 3 ≤ 2*a + c) : False := by
+    (outer : ∀ v ∈ V, b ≤ (ball D V v (q - k)).card)
+    (small : ∀ v ∈ V, c ≤ (ball D V v (q - 2 * k)).card)
+    (pair : V.card + 1 ≤ a + b) (gain : V.card + 3 ≤ 2 * a + c) : False := by
   obtain ⟨v0, hv0⟩ := ne
   have a_le : a ≤ V.card := (inner v0 hv0).trans (card_le_card ball_subset)
   have c_le : c ≤ V.card := (small v0 hv0).trans (card_le_card ball_subset)
@@ -50,11 +50,11 @@ theorem tight_pair_false {D : CH.Digraph} {V : Finset ℕ} {q k a b c : ℕ}
 `s k + 1` at radius `k` and `s (q - 2k) + 1` at radius `q - 2k`, a floor `b` at radius `q - k`
 with `n ≤ s k + b` is impossible. (The two-ball count needs `n + 1 ≤ s k + b`.) -/
 theorem tight_pair_host {D : CH.Digraph} {V : Finset ℕ} {q s k b : ℕ}
-    (free : QFree D V q) (hk : 2*k ≤ q) (ne : V.Nonempty) (size : V.card ≤ q*s)
-    (inner : ∀ v ∈ V, s*k + 1 ≤ (ball D V v k).card)
-    (outer : ∀ v ∈ V, b ≤ (ball D V v (q-k)).card)
-    (small : ∀ v ∈ V, s*(q-2*k) + 1 ≤ (ball D V v (q-2*k)).card)
-    (pair : V.card ≤ s*k + b) : False := by
+    (free : QFree D V q) (hk : 2 * k ≤ q) (ne : V.Nonempty) (size : V.card ≤ q * s)
+    (inner : ∀ v ∈ V, s * k + 1 ≤ (ball D V v k).card)
+    (outer : ∀ v ∈ V, b ≤ (ball D V v (q - k)).card)
+    (small : ∀ v ∈ V, s * (q - 2 * k) + 1 ≤ (ball D V v (q - 2 * k)).card)
+    (pair : V.card ≤ s * k + b) : False := by
   refine tight_pair_false free hk ne inner outer small (by omega) ?_
   obtain ⟨m, rfl⟩ : ∃ m, q = 2*k + m := ⟨q - 2*k, by omega⟩
   have e : (2*k + m)*s = 2*(s*k) + s*m := by ring

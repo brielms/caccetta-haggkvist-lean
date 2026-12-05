@@ -5,16 +5,16 @@ open Finset CHRuleCatalog GuardedProfileBudget
 
 /-- Every punctured-graph quota used in the proofs has already been supplied
 at this cutoff. The resulting order bound works on any nonempty carrier. -/
-theorem carrier_bound {q d h K} (known : ∀t∈K,BypassRepair.NoHost q t)
-    (cut : 5≤q) (two : 2≤d) (room : d≤2*q) (cover : Covers q d (2*d) h K)
-    (paid : 3*d≤h+2) : GuardedFamilyRules.OrderBound q d (2*d+h-1) := by
+theorem carrier_bound {q d h K} (known : ∀ t ∈ K, BypassRepair.NoHost q t)
+    (cut : 5 ≤ q) (two : 2 ≤ d) (room : d ≤ 2 * q) (cover : Covers q d (2 * d) h K)
+    (paid : 3 * d ≤ h + 2) : GuardedFamilyRules.OrderBound q d (2*d+h-1) := by
   refine ⟨by omega,fun D V free live degree => ?_⟩
   have order := mixed_from_quotas free degree live known cut two room cover paid
   omega
 
 /-- Keeping a smaller quota d allows up to r−d vertices to be discarded. -/
 @[ch_numeric_guard] def Fits (n r q : ℕ) (K : Finset ℕ) : Prop :=
-  ∃d∈Icc 2 r, Window (n-(r-d)) d q K
+  ∃d ∈ Icc 2 r, Window (n-(r-d)) d q K
 
 instance (n r q : ℕ) (K : Finset ℕ) : Decidable (Fits n r q K) := by
   unfold Fits
@@ -35,7 +35,7 @@ theorem verified {p : Input} (bad : Bad p) :
 theorem direct {n r q K} (inside : Window n r q K) : Fits n r q K := by
   exact ⟨r,mem_Icc.mpr ⟨inside.2.1,le_rfl⟩,by simpa using inside⟩
 
-theorem literal {D n r} (hn : 0<n) (hr : 0<r) (loopless : CH.Loopless D n)
+theorem literal {D n r} (hn : 0 < n) (hr : 0 < r) (loopless : CH.Loopless D n)
     (degree : CH.MinOutdegreeAtLeast D n r)
     (inside : Fits n r (CH.ceilDiv n r) verifiedQuotas.ranks) :
     CH.HasDirectedCycleAtMost D n (CH.ceilDiv n r) := by

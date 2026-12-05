@@ -5,9 +5,9 @@ open Finset BRq2 BRq3 BR45 BRsub
 
 /-- No freshness or nonloop assumption is needed: safe old arcs satisfy the
 same return exclusion, while loops fail it. -/
-theorem qfree_insert_iff_no_short_return {q : ℕ} (hq : 1≤q)
+theorem qfree_insert_iff_no_short_return {q : ℕ} (hq : 1 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} (hf : QFree D V q) (i j : V) :
-    QFree (insertArc D i j) V q ↔ i.val∉ball D V j (q-1) := by
+    QFree (insertArc D i j) V q ↔ i.val ∉ ball D V j (q-1) := by
   constructor
   · intro hs hb
     obtain ⟨_,n,hn,w⟩ := mem_ball.mp hb
@@ -16,9 +16,9 @@ theorem qfree_insert_iff_no_short_return {q : ℕ} (hq : 1≤q)
   · exact qfree_insertArc hf i j
 
 /-- Bounded-walk form of exact return distance q, using this host's diameter. -/
-theorem qfree_insert_iff_last_return_layer {q : ℕ} (hq : 1≤q)
+theorem qfree_insert_iff_last_return_layer {q : ℕ} (hq : 1 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} (hf : QFree D V q)
-    (hdiam : ∀x∈V,∀y∈V,y∈ball D V x q) (i j : V) :
+    (hdiam : ∀ x ∈ V, ∀ y ∈ V, y ∈ ball D V x q) (i j : V) :
     QFree (insertArc D i j) V q ↔
       Walk D V j i q ∧ ∀n<q,¬Walk D V j i n := by
   rw [qfree_insert_iff_no_short_return hq hf i j]
@@ -37,11 +37,11 @@ theorem qfree_insert_iff_last_return_layer {q : ℕ} (hq : 1≤q)
 
 /-- Exact conflict test for two individually safe insertions, with possibly
 zero-length crossed segments. No disjointness, diameter, degree or saturation. -/
-theorem two_insertions_unsafe_iff_cross_returns {q : ℕ} (hq : 1≤q)
+theorem two_insertions_unsafe_iff_cross_returns {q : ℕ} (hq : 1 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} (i j k l : V)
     (hs1 : QFree (insertArc D i j) V q) (hs2 : QFree (insertArc D k l) V q) :
     (¬QFree (insertArc (insertArc D i j) k l) V q) ↔
-      ∃m n,m+n+2≤q ∧ Walk D V j k m ∧ Walk D V l i n := by
+      ∃m n,m+n+2 ≤ q ∧ Walk D V j k m ∧ Walk D V l i n := by
   constructor
   · intro hbad
     by_contra hno
@@ -73,11 +73,11 @@ theorem two_insertions_unsafe_iff_cross_returns {q : ℕ} (hq : 1≤q)
 
 /-- Saturation compares any genuinely fresh safe completion with restoration.
 The two actual paths lie in the SAME deletion. No diameter or source laws. -/
-theorem saturated_completion_position {q : ℕ} (hq : 1≤q)
+theorem saturated_completion_position {q : ℕ} (hq : 1 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} (hf : QFree D V q) (hsat : Sat q D V)
-    (B G i j : V) (hBG : D B G=true) (hnew : ¬D i j=true)
+    (B G i j : V) (hBG : D B G = true) (hnew : ¬D i j=true)
     (hs : QFree (insertArc (eraseArc D B G) i j) V q) :
-    ∃a b,a+b+2≤q ∧ Walk (eraseArc D B G) V j B a ∧ Walk (eraseArc D B G) V G i b := by
+    ∃a b,a+b+2 ≤ q ∧ Walk (eraseArc D B G) V j B a ∧ Walk (eraseArc D B G) V G i b := by
   have hrestore : insertArc (eraseArc D B G) B G=D := by
     funext x y
     by_cases he : x=B.val ∧ y=G.val

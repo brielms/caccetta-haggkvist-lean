@@ -27,16 +27,16 @@ open Finset BRq2 BRq3 BR45 BRsGen SinkReturnAncestors SinkDepthReturn FlatPersis
 open MixedRadiusCompletion (Order)
 
 /-- **Flat layers keep their heads** (the inner claim of `flat_persist`). -/
-theorem flat_keep {D V q r h} (L : ℕ→Finset ℕ) (free : QFree D V q)
+theorem flat_keep {D V q r h} (L : ℕ → Finset ℕ) (free : QFree D V q)
     (hr : 0 < r) (hq : r < q) (time : h + 1 ≤ q)
-    (sub : ∀ (i : ℕ), L i⊆V) (size : ∀ (i : ℕ), i < h → (L i).card=r)
-    (quota : ∀ (i : ℕ), i < h → ∀v∈L i,r ≤ (outN D V v).card)
-    (step : ∀ (i : ℕ), i < h → ∀v∈L i, ∀x∈outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x∈L j) :
-    ∀ i, i < h → ∀v∈L i,outN D V v⊆L i∪L (i+1) := by
+    (sub : ∀ (i : ℕ), L i ⊆ V) (size : ∀ (i : ℕ), i < h → (L i).card = r)
+    (quota : ∀ (i : ℕ), i < h → ∀ v ∈ L i, r ≤ (outN D V v).card)
+    (step : ∀ (i : ℕ), i < h → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x ∈ L j) :
+    ∀ i, i < h → ∀v ∈ L i,outN D V v ⊆ L i∪L (i+1) := by
   classical
   have sinks {i} (hi : i < h) (hi' : i+1 < h)
-      (keep : ∀v∈L i,outN D V v⊆L i∪L (i+1)) (s) (sm : s∈L i) (last : Sink D (L i) s) :
-      L (i+1)⊆outN D V s := by
+      (keep : ∀v ∈ L i,outN D V v ⊆ L i∪L (i+1)) (s) (sm : s ∈ L i) (last : Sink D (L i) s) :
+      L (i+1) ⊆ outN D V s := by
     apply (eq_of_subset_of_card_le (s:=outN D V s) (t:=L (i+1)) ?_ ?_).symm.subset
     · exact fun x xm=>(mem_union.mp (keep s sm xm)).resolve_left (fun a=>last x a (mem_outN.mp xm).2)
     · rw [size _ hi']; exact quota i hi s sm
@@ -98,13 +98,13 @@ theorem flat_keep {D V q r h} (L : ℕ→Finset ℕ) (free : QFree D V q)
     omega
 
 /-- Sinks of a flat layer head all of the next flat layer. -/
-theorem flat_sinks {D V q r h} (L : ℕ→Finset ℕ) (free : QFree D V q)
+theorem flat_sinks {D V q r h} (L : ℕ → Finset ℕ) (free : QFree D V q)
     (hr : 0 < r) (hq : r < q) (time : h + 1 ≤ q)
-    (sub : ∀ (i : ℕ), L i⊆V) (size : ∀ (i : ℕ), i < h → (L i).card=r)
-    (quota : ∀ (i : ℕ), i < h → ∀v∈L i,r ≤ (outN D V v).card)
-    (step : ∀ (i : ℕ), i < h → ∀v∈L i, ∀x∈outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x∈L j)
-    {i : ℕ} (hi' : i+1 < h) (s : ℕ) (sm : s∈L i) (last : Sink D (L i) s) :
-    L (i+1)⊆outN D V s := by
+    (sub : ∀ (i : ℕ), L i ⊆ V) (size : ∀ (i : ℕ), i < h → (L i).card = r)
+    (quota : ∀ (i : ℕ), i < h → ∀ v ∈ L i, r ≤ (outN D V v).card)
+    (step : ∀ (i : ℕ), i < h → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x ∈ L j)
+    {i : ℕ} (hi' : i + 1 < h) (s : ℕ) (sm : s ∈ L i) (last : Sink D (L i) s) :
+    L (i+1) ⊆ outN D V s := by
   have keep := flat_keep L free hr hq time sub size quota step i (by omega)
   apply (eq_of_subset_of_card_le (s:=outN D V s) (t:=L (i+1)) ?_ ?_).symm.subset
   · exact fun x xm=>(mem_union.mp (keep s sm xm)).resolve_left (fun a=>last x a (mem_outN.mp xm).2)
@@ -160,12 +160,12 @@ theorem order_of_noHost {q c : ℕ} (none : BypassRepair.NoHost q c) : Order q c
 
 /-- **(P2), corrected.** True BFS layers (`par`): `L 0 … L (g-1)` of width `r`, `L g` arbitrary,
 `r + 2 ≤ q`, `g + 2 ≤ q`. Every head of a row of `L g` lies in `L (g-1) ∪ L g ∪ L (g+1)`. -/
-theorem far_return_free {D V q r g} (L : ℕ→Finset ℕ) (free : QFree D V q)
+theorem far_return_free {D V q r g} (L : ℕ → Finset ℕ) (free : QFree D V q)
     (hr : 0 < r) (hq : r + 2 ≤ q) (time : g + 2 ≤ q)
-    (sub : ∀ (i : ℕ), L i⊆V) (size : ∀ (i : ℕ), i < g → (L i).card=r)
-    (quota : ∀ (i : ℕ), i ≤ g → ∀v∈L i,r ≤ (outN D V v).card)
-    (step : ∀ (i : ℕ), i ≤ g → ∀v∈L i, ∀x∈outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x∈L j)
-    (par : 1 ≤ g → ∀ x ∈ L g, ∃ p ∈ L (g-1), D p x = true) :
+    (sub : ∀ (i : ℕ), L i ⊆ V) (size : ∀ (i : ℕ), i < g → (L i).card = r)
+    (quota : ∀ (i : ℕ), i ≤ g → ∀ v ∈ L i, r ≤ (outN D V v).card)
+    (step : ∀ (i : ℕ), i ≤ g → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x ∈ L j)
+    (par : 1 ≤ g → ∀ x ∈ L g, ∃ p ∈ L (g - 1), D p x = true) :
     ∀ x ∈ L g, ∀ y ∈ outN D V x, y ∈ L (g-1) ∨ y ∈ L g ∨ y ∈ L (g+1) := by
   classical
   intro x xm y ym
@@ -232,14 +232,14 @@ theorem far_return_free {D V q r g} (L : ℕ→Finset ℕ) (free : QFree D V q)
 
 /-- **Dip cost.** (P1) + (P2): flat `L 0 … L (g-1)`, no span-one return from `L g`, and
 `|L (g+1)| + c ≤ r`: then `N ≤ |L g|` for every `Order q c N`. -/
-theorem dip_cost {D V q r g c N} (L : ℕ→Finset ℕ) (free : QFree D V q)
+theorem dip_cost {D V q r g c N} (L : ℕ → Finset ℕ) (free : QFree D V q)
     (hr : 0 < r) (hq : r + 2 ≤ q) (time : g + 2 ≤ q)
-    (sub : ∀ (i : ℕ), L i⊆V) (size : ∀ (i : ℕ), i < g → (L i).card=r)
-    (quota : ∀ (i : ℕ), i ≤ g → ∀v∈L i,r ≤ (outN D V v).card)
-    (step : ∀ (i : ℕ), i ≤ g → ∀v∈L i, ∀x∈outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x∈L j)
-    (par : 1 ≤ g → ∀ x ∈ L g, ∃ p ∈ L (g-1), D p x = true)
-    (unit : 1 ≤ g → ∀ x ∈ L g, ∀ y ∈ outN D V x, y ∉ L (g-1))
-    (ne : (L g).Nonempty) (dip : (L (g+1)).card + c ≤ r) (order : Order q c N) :
+    (sub : ∀ (i : ℕ), L i ⊆ V) (size : ∀ (i : ℕ), i < g → (L i).card = r)
+    (quota : ∀ (i : ℕ), i ≤ g → ∀ v ∈ L i, r ≤ (outN D V v).card)
+    (step : ∀ (i : ℕ), i ≤ g → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x ∈ L j)
+    (par : 1 ≤ g → ∀ x ∈ L g, ∃ p ∈ L (g - 1), D p x = true)
+    (unit : 1 ≤ g → ∀ x ∈ L g, ∀ y ∈ outN D V x, y ∉ L (g - 1))
+    (ne : (L g).Nonempty) (dip : (L (g + 1)).card + c ≤ r) (order : Order q c N) :
     N ≤ (L g).card := by
   have far := far_return_free L free hr hq time sub size quota step par
   refine layer_host_order free (sub g) ne (quota g le_rfl) (fun x xm y ym => ?_) dip order
@@ -258,9 +258,9 @@ theorem flat_root_dip {D : CH.Digraph} {V : Finset ℕ} {q r h c N u : ℕ}
     (free : QFree D V q) (hr : 0 < r) (hq : r + 2 ≤ q) (depth : 2 ≤ h)
     (time : h + 1 ≤ q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (hu : u ∈ V)
     (flat : ∀ k, 1 ≤ k → k < h → (layer D V k u).card = r)
-    (unit : ∀ x ∈ layer D V h u, ∀ y ∈ outN D V x, y ∉ layer D V (h-1) u)
+    (unit : ∀ x ∈ layer D V h u, ∀ y ∈ outN D V x, y ∉ layer D V (h - 1) u)
     (ne : (layer D V h u).Nonempty)
-    (dip : (layer D V (h+1) u).card + c ≤ r) (order : Order q c N) :
+    (dip : (layer D V (h + 1) u).card + c ≤ r) (order : Order q c N) :
     N ≤ (layer D V h u).card := by
   have e : h - 1 + 1 = h := by omega
   have key := dip_cost (D := D) (V := V) (q := q) (r := r) (g := h-1) (c := c) (N := N)
@@ -287,13 +287,13 @@ theorem flat_root_dip {D : CH.Digraph} {V : Finset ℕ} {q r h c N u : ℕ}
 /-- **Two-layer host.** Flat `L 0 … L (g-1)` (`1 ≤ g`), `L g` arbitrary, `|L (g+1)| + c ≤ r`: the set
 `L (g-1) ∪ L g` is a `q`-free digraph of minimum out-degree `≥ c` (span-one returns stay inside it),
 so `N ≤ r + |L g|` for every `Order q c N`. -/
-theorem wide_dip_order {D V q r g c N} (L : ℕ→Finset ℕ) (free : QFree D V q)
+theorem wide_dip_order {D V q r g c N} (L : ℕ → Finset ℕ) (free : QFree D V q)
     (hr : 0 < r) (hq : r + 2 ≤ q) (time : g + 2 ≤ q) (g1 : 1 ≤ g)
-    (sub : ∀ (i : ℕ), L i⊆V) (size : ∀ (i : ℕ), i < g → (L i).card=r)
-    (quota : ∀ (i : ℕ), i ≤ g → ∀v∈L i,r ≤ (outN D V v).card)
-    (step : ∀ (i : ℕ), i ≤ g → ∀v∈L i, ∀x∈outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x∈L j)
-    (par : 1 ≤ g → ∀ x ∈ L g, ∃ p ∈ L (g-1), D p x = true)
-    (dip : (L (g+1)).card + c ≤ r) (order : Order q c N) : N ≤ r + (L g).card := by
+    (sub : ∀ (i : ℕ), L i ⊆ V) (size : ∀ (i : ℕ), i < g → (L i).card = r)
+    (quota : ∀ (i : ℕ), i ≤ g → ∀ v ∈ L i, r ≤ (outN D V v).card)
+    (step : ∀ (i : ℕ), i ≤ g → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x ∈ L j)
+    (par : 1 ≤ g → ∀ x ∈ L g, ∃ p ∈ L (g - 1), D p x = true)
+    (dip : (L (g + 1)).card + c ≤ r) (order : Order q c N) : N ≤ r + (L g).card := by
   classical
   have far := far_return_free L free hr hq time sub size quota step par
   have keepA := flat_keep (h := g) L free hr (by omega) (by omega) sub size
@@ -331,13 +331,13 @@ Proof. `A = L (g-1)`, `B = L g`, `C = L (g+1)`. A sink `σ` of `A` heads `≥ r`
 `k + 3 ≤ q`). A row of `B` with no head in `A` has a head in `B` (`|C| < r`). So the rows of `B`
 headed inside `B` would form a sinkless set: `B` has no inner arc, every row of `B` has a head in `A`,
 and `z ↦ σ_z` is injective from `B` to `A`, `r + 1 ≤ r`. -/
-theorem unit_dip_false {D V q r g} (L : ℕ→Finset ℕ) (free : QFree D V q)
+theorem unit_dip_false {D V q r g} (L : ℕ → Finset ℕ) (free : QFree D V q)
     (hr : 0 < r) (hq : r + 2 ≤ q) (time : g + 2 ≤ q) (g1 : 1 ≤ g)
-    (sub : ∀ (i : ℕ), L i⊆V) (size : ∀ (i : ℕ), i < g → (L i).card=r)
-    (wide : (L g).card = r + 1) (dip : (L (g+1)).card + 1 ≤ r)
-    (quota : ∀ (i : ℕ), i ≤ g → ∀v∈L i,r ≤ (outN D V v).card)
-    (step : ∀ (i : ℕ), i ≤ g → ∀v∈L i, ∀x∈outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x∈L j)
-    (par : 1 ≤ g → ∀ x ∈ L g, ∃ p ∈ L (g-1), D p x = true) : False := by
+    (sub : ∀ (i : ℕ), L i ⊆ V) (size : ∀ (i : ℕ), i < g → (L i).card = r)
+    (wide : (L g).card = r + 1) (dip : (L (g + 1)).card + 1 ≤ r)
+    (quota : ∀ (i : ℕ), i ≤ g → ∀ v ∈ L i, r ≤ (outN D V v).card)
+    (step : ∀ (i : ℕ), i ≤ g → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x ∈ L j)
+    (par : 1 ≤ g → ∀ x ∈ L g, ∃ p ∈ L (g - 1), D p x = true) : False := by
   classical
   have far := far_return_free L free hr hq time sub size quota step par
   have keepA := flat_keep (h := g) L free hr (by omega) (by omega) sub size

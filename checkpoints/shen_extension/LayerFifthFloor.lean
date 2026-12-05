@@ -12,7 +12,7 @@ open Finset BRq2 BRq3 BR45 BRsGen
 shell may occupy either position, or its excess may be split over two.
 Each exclusion uses rows on the same native BFS. -/
 theorem patterns {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X.V)
-    (large : 8 ≤ r) (slack : r+2 ≤ q) (u : ℕ) (root : u ∈ X.V) :
+    (large : 8 ≤ r) (slack : r + 2 ≤ q) (u : ℕ) (root : u ∈ X.V) :
     let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
     ((L 2).card=r ∧ (L 3).card=r+1 ∧ (L 4).card=r ∨
      (L 2).card=r+1 ∧ (L 3).card=r ∧ (L 4).card=r ∨
@@ -51,18 +51,18 @@ theorem patterns {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.
 /-- Presburger arithmetic after the smaller-host and layer exclusions.
 The variables x,a,b are the signed excesses at three consecutive depths. -/
 theorem width_cases {q r W Z F G x a b : ℕ}
-    (slack : r+2 ≤ q) (ex : W=r+x) (ea : W+Z=2*r+a) (eb : W+Z+F=3*r+b)
-    (bad : W+Z+F+G < 4*r) (small : b ≤ 2) (ab : a ≤ b+2) (xb : x ≤ a+2)
-    (p2 : r ≤ Z+(W-q)) (p3 : r ≤ F+(W-r)+(Z-q))
-    (closed : r < G+3+(F-q)) (lowerZ : r < Z+2) (lowerF : r ≤ F+1+(Z-q))
-    (flat : ¬(W=r ∧ Z=r)) (one : W=r+1 → Z ≤ r → r ≤ F)
-    (two : W ≤ q+1 → Z < r → r ≤ F) :
+    (slack : r + 2 ≤ q) (ex : W = r + x) (ea : W + Z = 2*r+a) (eb : W + Z + F=3*r+b)
+    (bad : W + Z + F+G < 4 * r) (small : b ≤ 2) (ab : a ≤ b + 2) (xb : x ≤ a + 2)
+    (p2 : r ≤ Z + (W - q)) (p3 : r ≤ F + (W - r) + (Z - q))
+    (closed : r < G + 3 + (F - q)) (lowerZ : r < Z + 2) (lowerF : r ≤ F + 1 + (Z - q))
+    (flat : ¬(W=r ∧ Z=r)) (one : W = r + 1 → Z ≤ r → r ≤ F)
+    (two : W ≤ q + 1 → Z < r → r ≤ F) :
     (W=r ∧ Z=r+1 ∧ F=r ∨ W=r+1 ∧ Z=r ∧ F=r ∨
       W=r+1 ∧ Z=r+1 ∧ F < r ∨ W=r+2 ∧ Z=r ∧ F < r) ∧ G+1 < r := by
   have fcap : F ≤ q := by omega
   have b1 : b ≤ 1 := by omega
-  have rule1 : W≠r+1 ∨ r<Z ∨ r≤F := by by_contra! h; exact h.2.2.not_ge (one h.1 h.2.1)
-  have rule2 : q+1<W ∨ r≤Z ∨ r≤F := by by_contra! h; exact h.2.2.not_ge (two h.1 h.2.1)
+  have rule1 : W ≠ r+1 ∨ r<Z ∨ r ≤ F := by by_contra! h; exact h.2.2.not_ge (one h.1 h.2.1)
+  have rule2 : q+1<W ∨ r ≤ Z ∨ r ≤ F := by by_contra! h; exact h.2.2.not_ge (two h.1 h.2.1)
   clear one two small closed
   interval_cases b <;> interval_cases a <;> interval_cases x <;> omega
 
@@ -72,7 +72,7 @@ fourth shells. Trimmed quotas three and two reduce the residue to the
 four graph patterns above. -/
 theorem fifth {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X.V)
     (core : LayerWindowPayment.Core q X.V.card) (large : 8 ≤ r) (u : ℕ) (root : u ∈ X.V)
-    (slack : r+2 ≤ q) : 5*r+1 ≤ (ball X.D X.V u 5).card := by
+    (slack : r + 2 ≤ q) : 5*r+1 ≤ (ball X.D X.V u 5).card := by
   classical
   let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
   let P := (L 1).card
@@ -175,7 +175,7 @@ theorem fifth {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X
   exact low.not_ge (patterns X reg large slack u root shapes)
 
 theorem witness {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X.V)
-    (core : LayerWindowPayment.Core q X.V.card) (large : 8 ≤ r) (slack : r+2 ≤ q) :
+    (core : LayerWindowPayment.Core q X.V.card) (large : 8 ≤ r) (slack : r + 2 ≤ q) :
     ∃ v ∈ X.V, (ball X.D X.V v (q-5)).card=X.floor (q-5) ∧
       5*r+(ball X.D X.V v (q-5)).card ≤ X.V.card :=
   LayerFourthFloor.witness_of_floor X (by omega) (fun v vm => fifth X reg core large v vm slack)

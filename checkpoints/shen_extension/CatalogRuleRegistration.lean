@@ -15,7 +15,7 @@ private def audit (decl : Ident) : CommandElabM Unit := do
     else s!"'{name}' depends on axioms: {axioms.qsort Name.lt |>.toList}"
   let cmd := s!"/-- info: {msg} -/\n#guard_msgs (whitespace := lax) in\nset_option pp.fullNames true in\n#print axioms {decl.getId}"
   let stx ← ofExcept (Parser.runParserCategory (← getEnv) `command cmd)
-  elabCommand stx
+  withScope (fun sc => { sc with opts := sc.opts.setBool `linter.style.whitespace false }) <| elabCommand stx
 
 elab "ch_catalog_axioms " decl:ident : command => audit decl
 

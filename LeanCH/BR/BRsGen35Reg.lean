@@ -103,7 +103,7 @@ theorem in_eq_five (hfree : QFree D W 3) (hout : OutEq 5 D W) (hcard : W.card = 
   have hloop : CH.Loopless H m := by
     intro v hv
     change (if v < m then (if v < m then G (e v) (e v) else false) else false) = false
-    rw [if_pos hv, if_pos hv]; exact loopless (e v) (eB v hv)
+    rw [ite_eq_left hv, ite_eq_left hv]; exact loopless (e v) (eB v hv)
   have hmin : CH.MinOutdegreeAtLeast H m 5 := by
     intro a ha
     let T : Finset Nat := (Finset.range m).filter (fun i => G (e a) (e i) = true)
@@ -130,7 +130,7 @@ theorem in_eq_five (hfree : QFree D W 3) (hout : OutEq 5 D W) (hcard : W.card = 
       simp only [T, Finset.mem_filter, Finset.mem_range] at hwT
       refine ⟨hwT.1, ?_⟩
       change (if a < m then (if w < m then G (e a) (e w) else false) else false) = true
-      rw [if_pos ha, if_pos hwT.1]; exact hwT.2
+      rw [ite_eq_left ha, ite_eq_left hwT.1]; exact hwT.2
   have hshort : ¬ CH.HasDirectedCycleAtMost H m 3 := fun h =>
     noShort (CH.Side.sc_induced_subgraph_transport eB eI h)
   rw [hcard] at hloop hmin hshort
@@ -146,13 +146,13 @@ theorem in_eq_five (hfree : QFree D W 3) (hout : OutEq 5 D W) (hcard : W.card = 
     · rintro ⟨i, ⟨hi, hG⟩, rfl⟩
       have hi' : i < m := by omega
       have hG' : (if i < m then (if a < m then G (e i) (e a) else false) else false) = true := hG
-      rw [if_pos hi', if_pos ha] at hG'
+      rw [ite_eq_left hi', ite_eq_left ha] at hG'
       exact ⟨eM i hi', hG'⟩
     · rintro ⟨hwM, hG⟩
       obtain ⟨i, hi, rfl⟩ := eS w hwM
       refine ⟨i, ⟨by omega, ?_⟩, rfl⟩
       change (if i < m then (if a < m then G (e i) (e a) else false) else false) = true
-      rw [if_pos hi, if_pos ha]; exact hG
+      rw [ite_eq_left hi, ite_eq_left ha]; exact hG
   have hinj : Set.InjOn e (par H (3 * 5 + 1) a) := by
     intro i hi j hj hij
     have hi' : i ∈ par H (3 * 5 + 1) a := hi

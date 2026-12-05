@@ -11,56 +11,56 @@ open Closure.SharedArcBarrier
 
 def ColumnBudget {q n} (X : Model q n) (F : MarkedCyclePeeling.Family) (a b : ℕ) : Prop :=
   let E := graph X.D F
-  (∑C∈MarkedCyclePeeling.col E F (a,b),
+  (∑C ∈ MarkedCyclePeeling.col E F (a,b),
     (1:ℚ)/2^((ExteriorPacking.exterior E X.V C\(outN E X.V a).erase b).card)) ≤ 1
 
 @[aesop safe forward (immediate := [native, boundary]) (rule_sets := [CHGraphFamilies])]
-theorem attached_family {q n} {X : Model q n} {F L} (native : F⊆family X)
-    (boundary : Boundary X F L) : insert L F⊆family X := insert_subset boundary.1 native
+theorem attached_family {q n} {X : Model q n} {F L} (native : F ⊆ family X)
+    (boundary : Boundary X F L) : insert L F ⊆ family X := insert_subset boundary.1 native
 
 @[aesop safe forward (immediate := [_boundary, edge]) (rule_sets := [CHGraphFamilies])]
 theorem retained_edge {q n} {X : Model q n} {F L a b} (_boundary : Boundary X F L)
-    (edge : graph X.D F a b=true) : graph X.D (insert L F) a b=true :=
+    (edge : graph X.D F a b = true) : graph X.D (insert L F) a b=true :=
   SharedArcComponentExchange.union_arc.mpr (.inl edge)
 
 @[aesop safe forward (immediate := [native, edge]) (rule_sets := [CHGraphFamilies])]
-theorem selected_budget {q n} {X : Model q n} {F a b} (native : F⊆family X)
-    (edge : graph X.D F a b=true) : ColumnBudget X F a b := by
+theorem selected_budget {q n} {X : Model q n} {F a b} (native : F ⊆ family X)
+    (edge : graph X.D F a b = true) : ColumnBudget X F a b := by
   classical
-  by_cases pos : 1≤q
+  by_cases pos : 1 ≤ q
   · exact ExteriorPacking.selected_arc_budget X pos F native (a,b)
   obtain ⟨C,cm⟩ := active.mp edge
   obtain ⟨cf,ac,bc,ab⟩ := MarkedCyclePeeling.mem_col.mp cm
   have cy := (mem_filter.mp (native cf)).2
-  have one : C.card≤1 := by have := cy.size; omega
+  have one : C.card ≤ 1 := by have := cy.size; omega
   have eq := card_le_one.mp one a ac b bc
   subst b
   -- At cutoff zero every native support is a singleton. The chosen arc
   -- determines that entire support, even when it is a loop.
   let E := graph X.D F
   let A := MarkedCyclePeeling.col E F (a,a)
-  have small : A⊆{ {a} } := by
+  have small : A ⊆ { {a} } := by
     intro B bm
     obtain ⟨bf,ba,_,_⟩ := MarkedCyclePeeling.mem_col.mp bm
     have cyc := (mem_filter.mp (native bf)).2
     have size : B.card=1 := by have := cyc.size; omega
     exact mem_singleton.mpr (eq_of_subset_of_card_le (singleton_subset_iff.mpr ba)
       (by simp [size])).symm
-  change (∑C∈A,(1:ℚ)/2^_) ≤ 1
+  change (∑C ∈ A,(1:ℚ)/2^_) ≤ 1
   calc
-    _ ≤ ∑_C∈A,(1:ℚ) := sum_le_sum (fun _ _=>by
+    _ ≤ ∑_C ∈ A,(1:ℚ) := sum_le_sum (fun _ _=>by
       apply (div_le_one (by positivity)).mpr
       exact one_le_pow₀ (by norm_num))
     _ = (A.card:ℚ) := by simp
-    _ ≤ 1 := by exact_mod_cast (show A.card≤1 by simpa using card_le_card small)
+    _ ≤ 1 := by exact_mod_cast (show A.card ≤ 1 by simpa using card_le_card small)
 
 attribute [aesop safe forward (immediate := [b,e]) (rule_sets := [CHGraphFamilies])]
   CHRuleCatalog.bad_child
 attribute [aesop safe forward (immediate := [b,path]) (rule_sets := [CHGraphFamilies])]
   CHRuleCatalog.bad_descendant
 
-@[aesop safe forward (immediate := [deg,missing,loop,hn,hr]) (rule_sets := [CHGraphFamilies])]
-theorem bad_input {n r D} (hn : 0<n) (hr : 0<r) (loop : CH.Loopless D n)
+@[aesop safe forward (immediate := [deg, missing, loop, hn, hr]) (rule_sets := [CHGraphFamilies])]
+theorem bad_input {n r D} (hn : 0 < n) (hr : 0 < r) (loop : CH.Loopless D n)
     (deg : CH.MinOutdegreeAtLeast D n r) (missing : ¬CH.HasDirectedCycleAtMost D n (CH.ceilDiv n r)) :
     CHRuleCatalog.Bad ⟨n,r,D⟩ := ⟨hn,hr,loop,deg,missing⟩
 
@@ -72,8 +72,8 @@ theorem parent_cut_exclusion {p} (b : CHRuleCatalog.Bad p) :
 @[aesop safe forward (rule_sets := [CHGraphFamilies])]
 theorem packing_on_input {p} (b : CHRuleCatalog.Bad p) :
     RecursivePackingRules.Laws p.D (range p.n) (CHRuleCatalog.cutoff p) := by
-  have hq : 1≤CHRuleCatalog.cutoff p := by
-    change 1≤CH.ceilDiv p.n p.s
+  have hq : 1 ≤ CHRuleCatalog.cutoff p := by
+    change 1 ≤ CH.ceilDiv p.n p.s
     by_contra! no
     have : CH.ceilDiv p.n p.s=0 := by omega
     unfold CH.ceilDiv at this

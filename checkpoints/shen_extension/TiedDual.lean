@@ -153,7 +153,7 @@ theorem tied_dual [Nonempty V] (r : V → V → Prop) (hr : IsOriented r)
   have hZclosed : IsClosed Z := by
     have : Z = ⋂ v, ⋂ (_ : ¬ tied v), {p : V → ℝ | p v = 0} := by
       ext p
-      simp only [Z, Set.mem_setOf_eq, Set.mem_iInter]
+      simp only [Z, Set.mem_ofPred_eq, Set.mem_iInter]
     rw [this]
     exact isClosed_iInter (fun v => isClosed_iInter (fun _ =>
       isClosed_eq (continuous_apply v) continuous_const))
@@ -253,9 +253,9 @@ theorem tied_dual [Nonempty V] (r : V → V → Prop) (hr : IsOriented r)
     have hgappos : ∀ v, 0 < gap v := by
       intro v
       by_cases hv : tied v
-      · simp only [gap, hv, if_true]
+      · simp only [gap, hv, ite_true]
         exact one_pos
-      · simp only [gap, hv, if_false]
+      · simp only [gap, hv, ite_false]
         have hle := hno v
         have hne : ∑ z ∈ secondNeighbors r v, w z ≠ ∑ z ∈ firstNeighbors r v, w z := hv
         have := lt_of_le_of_ne hle hne
@@ -297,7 +297,7 @@ theorem tied_dual [Nonempty V] (r : V → V → Prop) (hr : IsOriented r)
         mul_lt_mul_of_pos_left h1 hδpos
       linarith
     · have hg : gap v = ∑ z ∈ firstNeighbors r v, w z - ∑ z ∈ secondNeighbors r v, w z := by
-        simp only [gap, hvt, if_false]
+        simp only [gap, hvt, ite_false]
       have h1 : min (w z0) (gap v1) ≤ gap v :=
         (min_le_right _ _).trans (hgmin v (Finset.mem_univ v))
       have hS := sum_abs_bound (secondNeighbors r v) u

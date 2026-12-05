@@ -6,19 +6,19 @@ namespace LeanCH.BR.GuardedDegreeFrontier
 open Finset BRq2 BRq3 BR45 CHRuleCatalog GuardedFamilyRules
 
 def Direct (n q : ℕ) : Prop :=
-  (q=5 ∧ 39≤n ∧ n≤40) ∨ (q=6 ∧ 45≤n ∧ n≤48) ∨
-  (q=7 ∧ 52≤n ∧ n≤56) ∨ (q=8 ∧ n=64) ∨
-  (q=9 ∧ 69≤n ∧ n≤72) ∨ (q=10 ∧ n=80)
+  (q=5 ∧ 39 ≤ n ∧ n ≤ 40) ∨ (q=6 ∧ 45 ≤ n ∧ n ≤ 48) ∨
+  (q=7 ∧ 52 ≤ n ∧ n ≤ 56) ∨ (q=8 ∧ n=64) ∨
+  (q=9 ∧ 69 ≤ n ∧ n ≤ 72) ∨ (q=10 ∧ n=80)
 
 def Terminal (n q : ℕ) : Prop :=
-  (q=5 ∧ 39≤n ∧ n≤40) ∨ (q=6 ∧ 46≤n ∧ n≤48) ∨
-  (q=7 ∧ 52≤n ∧ n≤56) ∨ (q=9 ∧ 69≤n ∧ n≤72)
+  (q=5 ∧ 39 ≤ n ∧ n ≤ 40) ∨ (q=6 ∧ 46 ≤ n ∧ n ≤ 48) ∨
+  (q=7 ∧ 52 ≤ n ∧ n ≤ 56) ∨ (q=9 ∧ 69 ≤ n ∧ n ≤ 72)
 
-theorem at_input {n D} (bad : Bad ⟨n,8,D⟩) : Direct n (CH.ceilDiv n 8) := by
+theorem at_input {n D} (bad : Bad ⟨n, 8, D⟩) : Direct n (CH.ceilDiv n 8) := by
   have before := DotDegreeEight.narrowed_eight bad
   have four := forbidden bad guarded_four
   have five := forbidden bad guarded_five
-  have no44 : n≠44 := by
+  have no44 : n ≠ 44 := by
     rintro rfl
     exact ParentCutFrontier.excluded 44 D (Or.inr rfl) bad
   change ¬Fits n 8 (CH.ceilDiv n 8) 4 8 32 at four
@@ -28,7 +28,7 @@ theorem at_input {n D} (bad : Bad ⟨n,8,D⟩) : Direct n (CH.ceilDiv n 8) := by
   unfold Direct
   omega
 
-theorem at_recursive_input {n D} (bad : Bad ⟨n,8,D⟩) (reduced : ReducedCutoff n 8)
+theorem at_recursive_input {n D} (bad : Bad ⟨n, 8, D⟩) (reduced : ReducedCutoff n 8)
     (loss : ¬OneLossCutoffDescent.Window n 8 (CH.ceilDiv n 8)) : Terminal n (CH.ceilDiv n 8) := by
   have before := at_input bad
   have upper := reduced.upper
@@ -38,7 +38,7 @@ theorem at_recursive_input {n D} (bad : Bad ⟨n,8,D⟩) (reduced : ReducedCutof
   unfold Terminal
   rcases before with h|h|h|h|h|h
   · exact .inl h
-  · have excluded : ¬(8≤2*6 ∧ n≤(6/2)*(2*8-1)) := by simpa only [h.1] using loss
+  · have excluded : ¬(8 ≤ 2*6 ∧ n ≤ (6/2)*(2*8-1)) := by simpa only [h.1] using loss
     exact .inr (.inl ⟨h.1,by omega,h.2.2⟩)
   · exact .inr (.inr (.inl h))
   · rw [h.1] at parity
@@ -56,7 +56,7 @@ theorem any_input {p} (source : Bad p) : p.s=8 → Direct p.n (cutoff p) := by
     subst r
     exact at_input source
 
-@[aesop safe forward (immediate := [source,reduced,loss]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [source, reduced, loss]) (rule_sets := [CHGraphFamilies])]
 theorem any_recursive_input {p} (source : Bad p) (reduced : ReducedCutoff p.n p.s)
     (loss : ¬OneLossCutoffDescent.Window p.n p.s (cutoff p)) : p.s=8 → Terminal p.n (cutoff p) := by
   cases p with

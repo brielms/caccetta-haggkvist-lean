@@ -10,7 +10,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 theorem inverse_has_head {q : ℕ} (E : ι → ι → Bool)
     {C H : Matrix ι ι ℝ} (hH : CommonInverse C H)
-    (hC : ∀ i j, C i j = (if i=j then 1 else 0)+if E i j=true then (q : ℝ) else 0)
+    (hC : ∀ i j, C i j = (if i = j then 1 else 0) + if E i j = true then (q : ℝ) else 0)
     (i : ι) : ∃ j, E i j=true := by
   by_contra hn
   push Not at hn
@@ -21,13 +21,13 @@ theorem inverse_has_head {q : ℕ} (E : ι → ι → Bool)
 
 theorem classify {q : ℕ} (hq : 3 ≤ q) [Nonempty ι]
     (E : ι → ι → Bool) {C H : Matrix ι ι ℝ} (hH : CommonInverse C H)
-    (hC : ∀ i j, C i j = (if i=j then 1 else 0)+if E i j=true then (q : ℝ) else 0)
-    (hcharge : ∀ i j, E i j=true → 1 ≤ (q : ℝ)*H j i)
-    (hpressure : ∀ i, Fintype.card ι ≤ 1+q*(univ.filter (fun j => E i j=true)).card) :
+    (hC : ∀ i j, C i j = (if i = j then 1 else 0) + if E i j = true then (q : ℝ) else 0)
+    (hcharge : ∀ i j, E i j = true → 1 ≤ (q : ℝ) * H j i)
+    (hpressure : ∀ i, Fintype.card ι ≤ 1 + q * (univ.filter (fun j => E i j = true)).card) :
     ((∀ i, (univ.filter (fun j => E i j=true)).card=1) ∧ Fintype.card ι ≤ q) ∨
     ∃ r : ℕ, 1 ≤ r ∧ ∃ h : ι, Fintype.card ι=q*r+1 ∧
       (univ.filter (fun j => E h j=true)).card=r+1 ∧
-      (∀ i, i≠h → (univ.filter (fun j => E i j=true)).card=r) ∧
+      (∀ i, i ≠ h → (univ.filter (fun j => E i j=true)).card=r) ∧
       ∀ i, H i h=1/(q : ℝ) := by
   let n := Fintype.card ι
   let d := fun i => (univ.filter (fun j => E i j=true)).card
@@ -111,7 +111,7 @@ theorem classify {q : ℕ} (hq : 3 ≤ q) [Nonempty ι]
     have hsum : (∑ i, if i=h then (1 : ℝ) else 0) = ∑ i, H v i*(k i : ℝ) := by
       rw [hrec' v]
       simp
-    have hother (i : ι) (hi : i≠h) : k i=0 := by
+    have hother (i : ι) (hi : i ≠ h) : k i=0 := by
       have he := (sum_eq_sum_iff_of_le (fun i _ => hpoint i)).mp hsum i (mem_univ i)
       simp only [hi,ite_false] at he
       have hzR : (k i : ℝ)=0 := by nlinarith [hp i]
@@ -138,7 +138,7 @@ theorem classify {q : ℕ} (hq : 3 ≤ q) [Nonempty ι]
         · simp [hj,hother j hj]
       simp_rw [congrFun hfun] at he
       simp only [mul_ite,mul_zero,sum_ite_eq',mem_univ,ite_true] at he
-      have hq0 : (q : ℝ)≠0 := by exact_mod_cast (show q≠0 by omega)
+      have hq0 : (q : ℝ) ≠ 0 := by exact_mod_cast (show q ≠ 0 by omega)
       apply (eq_div_iff hq0).mpr
       exact he
   · left
@@ -146,7 +146,7 @@ theorem classify {q : ℕ} (hq : 3 ≤ q) [Nonempty ι]
       (by intro i j; by_cases h : E i j=true <;> simpa [h] using hC i j) hcharge
     intro i
     have hi := hnn i
-    have hne : k i≠0 := fun he => hzero ⟨i,he⟩
+    have hne : k i ≠ 0 := fun he => hzero ⟨i,he⟩
     have hp : 1 ≤ k i := by omega
     have hh : (n : ℤ) ≤ (q : ℤ)*d i := by dsimp only [k] at hp; omega
     exact_mod_cast hh

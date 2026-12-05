@@ -10,23 +10,23 @@ open Classical
 
 /-- Physical degree gaps and missing cells coexist in ONE punctured prefix. -/
 theorem prefix_gap_budget {q s k u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V q) (hm : ∀ v ∈ V,s≤(outN D V v).card)
-    (hu : u ∈ V) (hs : 1≤s) (hk : k+2≤q)
-    (ht : (shell D V (k+1) u).card<s) :
+    (hf : QFree D V q) (hm : ∀ v ∈ V, s ≤ (outN D V v).card)
+    (hu : u ∈ V) (hs : 1 ≤ s) (hk : k + 2 ≤ q)
+    (ht : (shell D V (k + 1) u).card < s) :
     let U := (ball D V u (k+1)).erase u
     let S := layer D V (k+1) u
     let T := shell D V (k+1) u
     let g := fun v => s-(outN D U v).card
-    U.Nonempty ∧ (∀ v ∈ U,1≤(outN D U v).card) ∧ S ⊆ U ∧
+    U.Nonempty ∧ (∀ v ∈ U,1 ≤ (outN D U v).card) ∧ S ⊆ U ∧
       (∀ v ∈ U \ S,g v=0) ∧
-      (∑ v ∈ U,g v)+holes D V (k+1) u≤S.card*T.card := by
+      (∑ v ∈ U,g v)+holes D V (k+1) u ≤ S.card*T.card := by
   let U := (ball D V u (k+1)).erase u
   let S := layer D V (k+1) u
   let T := shell D V (k+1) u
   let g := fun v => s-(outN D U v).card
   let miss := fun v => (T \ outN D T v).card
-  change U.Nonempty ∧ (∀ v ∈ U,1≤(outN D U v).card) ∧ S ⊆ U ∧
-    (∀ v ∈ U \ S,g v=0) ∧ (∑ v ∈ U,g v)+holes D V (k+1) u≤S.card*T.card
+  change U.Nonempty ∧ (∀ v ∈ U,1 ≤ (outN D U v).card) ∧ S ⊆ U ∧
+    (∀ v ∈ U \ S,g v=0) ∧ (∑ v ∈ U,g v)+holes D V (k+1) u ≤ S.card*T.card
   have hSU : S ⊆ U := by
     intro v hv
     obtain ⟨hb,hn⟩ := Finset.mem_sdiff.mp hv
@@ -35,9 +35,9 @@ theorem prefix_gap_budget {q s k u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     subst v
     exact hn (self_mem_ball hu)
   have hUV : U ⊆ V := (Finset.erase_subset _ _).trans ball_subset
-  have hret : ∀ v ∈ U,1≤(outN D U v).card := by
+  have hret : ∀ v ∈ U,1 ≤ (outN D U v).card := by
     apply minOut_prefix_erase (d:=1) hf hu (by omega) hm
-    change 1+T.card≤s
+    change 1+T.card ≤ s
     change T.card<s at ht
     omega
   have hne : U.Nonempty := by
@@ -48,7 +48,7 @@ theorem prefix_gap_budget {q s k u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     · intro he
       subst v
       exact loopfree hf (by omega) hu huv
-    · exact ball_mono_radius (by omega : 1≤k+1)
+    · exact ball_mono_radius (by omega : 1 ≤ k+1)
         (mem_ball.mpr ⟨hvV,1,by omega,.step hvV huv (.refl v)⟩)
   have hz (v) (hv : v ∈ U \ S) : g v=0 := by
     obtain ⟨hv,hn⟩ := Finset.mem_sdiff.mp hv
@@ -60,13 +60,13 @@ theorem prefix_gap_budget {q s k u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
         Finset.mem_sdiff.mpr ⟨Finset.mem_of_mem_erase hv,hh⟩
     have h := (hm v (ball_subset hi)).trans
       (Finset.card_le_card (outN_prefix_erase_root hf hu (by omega) hi))
-    change s≤(outN D U v).card at h
+    change s ≤ (outN D U v).card at h
     dsimp only [g]
     omega
   have hzero := Finset.sum_eq_zero hz
   have hsum := Finset.sum_sdiff hSU (f:=g)
-  have cap (v) (hv : v ∈ S) : g v+miss v≤T.card := by
-    have hsub := outN_prefix_loss hf hu (by omega : (k+1)+1≤q) (hSU hv)
+  have cap (v) (hv : v ∈ S) : g v+miss v ≤ T.card := by
+    have hsub := outN_prefix_loss hf hu (by omega : (k+1)+1 ≤ q) (hSU hv)
     have hsub' : outN D V v ⊆ outN D U v ∪ outN D T v := by
       intro w hw
       obtain hh|hh := Finset.mem_union.mp (hsub hw)
@@ -81,20 +81,20 @@ theorem prefix_gap_budget {q s k u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
   have hcap := Finset.sum_le_sum cap
   rw [Finset.sum_add_distrib,Finset.sum_const_nat (fun _ _ => rfl)] at hcap
   refine ⟨hne,hret,hSU,hz,?_⟩
-  change (∑ v ∈ U,g v)+(∑ v ∈ S,miss v)≤S.card*T.card
+  change (∑ v ∈ U,g v)+(∑ v ∈ S,miss v) ≤ S.card*T.card
   omega
 
 /-- Full columns impose a lower bound on ACTUAL holes, before completing
 the prefix. Coincident suppliers are not counted as distinct. -/
 theorem minimum_table_holes {a e u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (ha : 5≤a) (he : e≤1) (hf : QFree D V (2*a+8))
-    (hn : V.card=(2*a+8)*(a+7)) (hu : u ∈ V)
-    (hR : (ball D V u (a+4)).card=(a+7)*(a+4))
-    (hprev : (ball D V u (a+3)).card=(a+7)*(a+3)+1+e)
-    (hinner : (ball D V u (a+2)).card=(a+7)*(a+2)+1)
-    (hsmall : ∀ y ∈ V,(a+7)*(a+2)+1≤(ball D V y (a+2)).card)
-    (houter : ∀ y ∈ V,(a+7)*(a+5)≤(ball D V y (a+5)).card+1) :
-    a+7≤holes D V (a+3) u+3 := by
+    (ha : 5 ≤ a) (he : e ≤ 1) (hf : QFree D V (2 * a + 8))
+    (hn : V.card = (2 * a + 8) * (a + 7)) (hu : u ∈ V)
+    (hR : (ball D V u (a + 4)).card = (a + 7) * (a + 4))
+    (hprev : (ball D V u (a + 3)).card = (a + 7) * (a + 3) + 1 + e)
+    (hinner : (ball D V u (a + 2)).card = (a + 7) * (a + 2) + 1)
+    (hsmall : ∀ y ∈ V, (a + 7) * (a + 2) + 1 ≤ (ball D V y (a + 2)).card)
+    (houter : ∀ y ∈ V, (a + 7) * (a + 5) ≤ (ball D V y (a + 5)).card + 1) :
+    a+7 ≤ holes D V (a+3) u+3 := by
   let C := fullColumns D V (a+3) u
   let K := V \ (ball D V u (a+3)).erase u
   have hCV : C ⊆ V := fun _ hh => shell_subset (Finset.mem_filter.mp hh).1
@@ -109,7 +109,7 @@ theorem minimum_table_holes {a e u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     nlinarith
   have hT : (shell D V (a+3) u).card+e=a+6 := by
     have hh := Finset.card_sdiff_add_card_eq_card
-      (ball_mono_radius (D:=D) (W:=V) (u:=u) (by omega : a+3≤a+4))
+      (ball_mono_radius (D:=D) (W:=V) (u:=u) (by omega : a+3 ≤ a+4))
     change (shell D V (a+3) u).card+(ball D V u (a+3)).card =
       (ball D V u (a+4)).card at hh
     nlinarith
@@ -120,20 +120,20 @@ theorem minimum_table_holes {a e u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
       (self_mem_ball hu : u ∈ ball D V u (a+2))
     have hl := hsmall y (ball_subset (Finset.mem_of_mem_erase hy))
     omega
-  have hCbound : C.card+e≤2 := by
+  have hCbound : C.card+e ≤ 2 := by
     rcases (by omega : e=0 ∨ e=1) with rfl|rfl
     · by_contra! hh
-      have hc : 3≤C.card := by omega
+      have hc : 3 ≤ C.card := by omega
       obtain ⟨C3,hsub,h3⟩ := Finset.exists_subset_card_eq hc
       have hC3V : C3 ⊆ V := hsub.trans hCV
       have hC3K : C3 ⊆ K := fun h hh => hballs h (hsub hh) (self_mem_ball (hC3V hh))
-      apply near_full_container_false hf (by omega : (a+5)+2≤2*a+8) hC3V hC3K
+      apply near_full_container_false hf (by omega : (a+5)+2 ≤ 2*a+8) hC3V hC3K
         (fun h hh => hballs h (hsub hh)) ?_ (by omega) (by omega)
       intro h hh
       have hc := Finset.card_sdiff_add_card_eq_card (hballs h (hsub hh))
       have hl := houter h (hC3V hh)
       omega
-    · have hc : C.card≤1 := by
+    · have hc : C.card ≤ 1 := by
         apply Finset.card_le_one.mpr
         intro x hx y hy
         have hxe : ball D V x (a+5)=K :=
@@ -148,7 +148,7 @@ theorem minimum_table_holes {a e u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
           (hxe.trans hye.symm)
       omega
   have hb := full_columns_bound (D:=D) (V:=V) (R:=a+3) (u:=u)
-  change (shell D V (a+3) u).card≤C.card+holes D V (a+3) u at hb
+  change (shell D V (a+3) u).card ≤ C.card+holes D V (a+3) u at hb
   omega
 
 #print axioms prefix_gap_budget
@@ -164,15 +164,15 @@ open Classical
 /-- The actual minimum-root packet is impossible for s>=12. Completion
 uses ONLY the order-independent native radius floor, never capped growth. -/
 theorem minimum_table_false {a e u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (ha : 5≤a) (he : e≤1) (hf : QFree D V (2*a+8))
-    (hm : ∀ v ∈ V,a+7≤(outN D V v).card)
-    (hn : V.card=(2*a+8)*(a+7)) (hu : u ∈ V)
-    (hR : (ball D V u (a+4)).card=(a+7)*(a+4))
-    (hprev : (ball D V u (a+3)).card=(a+7)*(a+3)+1+e)
-    (hinner : (ball D V u (a+2)).card=(a+7)*(a+2)+1)
-    (houter : ∀ y ∈ V,(a+7)*(a+5)≤(ball D V y (a+5)).card+1) : False := by
+    (ha : 5 ≤ a) (he : e ≤ 1) (hf : QFree D V (2 * a + 8))
+    (hm : ∀ v ∈ V, a + 7 ≤ (outN D V v).card)
+    (hn : V.card = (2 * a + 8) * (a + 7)) (hu : u ∈ V)
+    (hR : (ball D V u (a + 4)).card = (a + 7) * (a + 4))
+    (hprev : (ball D V u (a + 3)).card = (a + 7) * (a + 3) + 1 + e)
+    (hinner : (ball D V u (a + 2)).card = (a + 7) * (a + 2) + 1)
+    (houter : ∀ y ∈ V, (a + 7) * (a + 5) ≤ (ball D V y (a + 5)).card + 1) : False := by
   have hsmall (y) (hy : y ∈ V) :
-      (a+7)*(a+2)+1≤(ball D V y (a+2)).card :=
+      (a+7)*(a+2)+1 ≤ (ball D V y (a+2)).card :=
     ShenFourthStrip.inner_growth hf hm hy (a+2) (by omega) (by omega)
   have hH := minimum_table_holes ha he hf hn hu hR hprev hinner hsmall houter
   let U := (ball D V u (a+3)).erase u
@@ -201,10 +201,10 @@ theorem minimum_table_false {a e u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
   obtain ⟨hne,hret,hSU,hzero,hbudget⟩ :=
     prefix_gap_budget (k:=a+2) hf hm hu (by omega) (by omega) ht
   change U.Nonempty at hne
-  change (∀ v ∈ U,1≤(outN D U v).card) at hret
+  change (∀ v ∈ U,1 ≤ (outN D U v).card) at hret
   change S ⊆ U at hSU
   change (∀ v ∈ U \ S,g v=0) at hzero
-  change dsum+holes D V (a+3) u≤S.card*T.card at hbudget
+  change dsum+holes D V (a+3) u ≤ S.card*T.card at hbudget
   have hDsupport : (∑ v ∈ S,g v)=∑ v ∈ U,g v :=
     Finset.sum_subset hSU (fun v hv hn => hzero v (Finset.mem_sdiff.mpr ⟨hv,hn⟩))
   have hQsupport : (∑ v ∈ S,g v*(g v+1))=∑ v ∈ U,g v*(g v+1) :=
@@ -214,20 +214,20 @@ theorem minimum_table_false {a e u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
       simp)
   have hcauchy := gap_cauchy S g
   rw [hDsupport,hQsupport] at hcauchy
-  change dsum^2+S.card*dsum≤S.card*Q at hcauchy
+  change dsum^2+S.card*dsum ≤ S.card*Q at hcauchy
   have horder := deficiency_bound_of_size (d:=a+7)
-    (fun F W hf' hm' hn' => ShenFourthStrip.order_to_top hf' hm' hn' (by omega : 1≤a))
+    (fun F W hf' hm' hn' => ShenFourthStrip.order_to_top hf' hm' hn' (by omega : 1 ≤ a))
     (hf.mono_set hUV) hret hne
-  change (2*a+8)*(a+7)≤K at horder
+  change (2*a+8)*(a+7) ≤ K at horder
   have hquad := deficiency_quadratic_bound (d:=a+7) (r:=a+4)
-    (B:=(a+7)*(a+4)-1) (by omega : (a+4)+(a+4)≤2*a+8)
+    (B:=(a+7)*(a+4)-1) (by omega : (a+4)+(a+4) ≤ 2*a+8)
     (fun F W hf' hm' hn' x hx => by
       have hg := ShenFourthStrip.radius_R_growth hf' hm' hx
       omega)
     (hf.mono_set hUV) hret hne
-  change Q+2*K*((a+7)*(a+4)-1)≤K*(K+1) at hquad
+  change Q+2*K*((a+7)*(a+4)-1) ≤ K*(K+1) at hquad
   have hbpos : 0<(a+7)*(a+4) := by positivity
-  have hpair := quadratic_native_form (by omega : 1≤(a+7)*(a+4)) hquad
+  have hpair := quadratic_native_form (by omega : 1 ≤ (a+7)*(a+4)) hquad
   rcases (by omega : e=0 ∨ e=1) with he0|he1
   · have hc0 : S.card=a+7 := by omega
     have ht0 : T.card=a+6 := by omega

@@ -71,9 +71,9 @@ theorem no_root (hK : ∀ u, IsRoot G s u → (HS G s u).card ≤ 1 → (KS G s 
         intro u _
         unfold Wit
         by_cases h : (HS G s u).card = 0
-        · rw [if_pos h, Finset.card_eq_zero.mp h]
+        · rw [ite_eq_left h, Finset.card_eq_zero.mp h]
           simp
-        · rw [if_neg h]
+        · rw [ite_eq_right h]
           simp [h]
       rw [e1, Finset.filter_or, Finset.card_union_of_disjoint]
       rw [Finset.disjoint_filter]
@@ -120,22 +120,22 @@ theorem no_root (hK : ∀ u, IsRoot G s u → (HS G s u).card ≤ 1 → (KS G s 
     rw [hm]
     by_cases hs : ∃ u ∈ Z, (HS G s u).card ≤ 1 ∧ v ∈ KS G s u
     · obtain ⟨h, hh1, hh2, hh3, hh4⟩ := fstr hs
-      rw [if_pos hs]
+      rw [ite_eq_left hs]
       by_cases hvZ : v ∈ Z
-      · rw [if_pos hvZ]
+      · rw [ite_eq_left hvZ]
         have := hroot.mp hvZ
         omega
-      · rw [if_neg hvZ]
+      · rw [ite_eq_right hvZ]
         have : ¬ (ic G (VS s) v = s + 1 ∧ oc G (VS s) v = s) := fun h => hvZ (hroot.mpr h)
         rcases fRH with h1 | h1 <;> rcases fRK with h2 | h2 <;>
           · have : h = 0 ∨ h = 1 := by omega
             rcases this with rfl | rfl <;> omega
-    · rw [if_neg hs]
+    · rw [ite_eq_right hs]
       by_cases hvZ : v ∈ Z
-      · rw [if_pos hvZ]
+      · rw [ite_eq_left hvZ]
         have := hroot.mp hvZ
         omega
-      · rw [if_neg hvZ]
+      · rw [ite_eq_right hvZ]
         have : ¬ (ic G (VS s) v = s + 1 ∧ oc G (VS s) v = s) := fun h => hvZ (hroot.mpr h)
         omega
   -- summing the claim
@@ -158,7 +158,7 @@ theorem no_root (hK : ∀ u, IsRoot G s u → (HS G s u).card ≤ 1 → (KS G s 
   have hu0Z : u0 ∈ Z := (memZ u0).mpr hu0
   by_cases h2 : 2 ≤ (HS G s u0).card
   · have hlt : 1 + 1 ≤ (Wit G s u0).card := by
-      unfold Wit; rw [if_neg (by omega)]; exact h2
+      unfold Wit; rw [ite_eq_right (by omega)]; exact h2
     have := sum_add_one_le hW1 hu0Z hlt
     rw [Finset.sum_const, smul_eq_mul, mul_one] at this
     omega
@@ -166,7 +166,7 @@ theorem no_root (hK : ∀ u, IsRoot G s u → (HS G s u).card ≤ 1 → (KS G s 
     have hxV : x ∈ VS s := (KS_sub.trans (Finset.filter_subset _ _)) hx
     have hstr := Finset.single_le_sum (f := fun v => if ∃ u ∈ Z, (HS G s u).card ≤ 1 ∧ v ∈ KS G s u then 1 else 0)
       (fun _ _ => Nat.zero_le _) hxV
-    rw [if_pos ⟨u0, hu0Z, by omega, hx⟩] at hstr
+    rw [ite_eq_left ⟨u0, hu0Z, by omega, hx⟩] at hstr
     omega
 
 end SHyp

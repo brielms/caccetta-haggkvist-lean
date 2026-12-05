@@ -55,7 +55,7 @@ theorem coprime_spill {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmall
     (pos : ∀ i ∈ X.V, 0 < π i) (high : mass X.V π < c)
     (cols : ∀ i ∈ X.V, WeightedSD.col q X.D X.V π i = c)
     {L a b} (cy : Cycle X.D X.V q L) (ha : a ∈ L) (hb : b ∈ L) (ne : a ≠ b)
-    (proper : L ≠ X.V) (cop : Nat.Coprime (MandatoryExcursion.span X.D X.V q a b) (q+1)) :
+    (proper : L ≠ X.V) (cop : Nat.Coprime (MandatoryExcursion.span X.D X.V q a b) (q + 1)) :
     (∀ ell, ell.Prime → ell ∣ q → SignatureExit X w π c a b ell) ∨
     ((∀ x ∈ L, w x = w a) ∧
      ∃ x ∈ L, ∃ y ∈ L, ∃ j ∈ X.V \ L, ∃ k ∈ X.V \ L, j ≠ k ∧

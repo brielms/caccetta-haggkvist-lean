@@ -16,8 +16,8 @@ def proposedFloors (n r q : ℕ) : ℕ × ℕ × ℕ × ℕ :=
   (g,mid,top,cap)
 
 private def routeTest (n r q g : ℕ) : Prop :=
-  Room q r ∧ ShellBankOrders.MixedRoom q r ∧ n≤2*(3*r) ∧ r≤q+2 ∧ r+1<2*(q-1) ∧
-  (r-(q+1))*(r-q)+3≤q ∧ ScoreRoom q r (r-1) g ∧ 3*r<4+g ∧
+  Room q r ∧ ShellBankOrders.MixedRoom q r ∧ n ≤ 2*(3*r) ∧ r ≤ q+2 ∧ r+1<2*(q-1) ∧
+  (r-(q+1))*(r-q)+3 ≤ q ∧ ScoreRoom q r (r-1) g ∧ 3*r<4+g ∧
   CompressionRoom q r (r-1) (2*(r-1)+1) (3*(r-1)) ∧
   n<(q+1)*(r-1) ∧ 2*(r-q+1)<3*((q+1)-(r-(q+1))*(r-q))
 

@@ -15,7 +15,7 @@ def circleArc {I : Type*} (x : I → ℝ) (r : ℝ) (i j : I) : Prop :=
 other successor. This includes every finite induced subgraph of S¹(1/3). -/
 theorem law_circleArc {I : Type*} [Fintype I] [Nonempty I] (x : I → ℝ)
     (inj : Function.Injective x) (range : ∀ i, 0 ≤ x i ∧ x i < 1) {r c : ℝ}
-    (radius : r ≤ 1/2) (hc : 0 ≤ c) : Law (circleArc x r) c := by
+    (radius : r ≤ 1 / 2) (hc : 0 ≤ c) : Law (circleArc x r) c := by
   classical
   have ori (i j : I) (e : circleArc x r i j) (f : circleArc x r j i) : False := by
     obtain ⟨h₁,h₂⟩ := e

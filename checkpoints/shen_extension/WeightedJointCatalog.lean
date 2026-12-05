@@ -23,15 +23,15 @@ structure CloneBypass (D : CH.Digraph) (U : Finset ℕ) (q t x : ℕ) : Prop whe
     ∃ y, TightParent D U t x y ∧ D y k ≠ true ∧
       ∀ a ∈ U, D x a = true → D y a ≠ true → Walk (cut D C) (U.erase x) a y (q-1)
 
-@[aesop safe forward (immediate := [hq,none,cell,lone]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [hq, none, cell, lone]) (rule_sets := [CHGraphFamilies])]
 theorem clone_packet {q r} {X : ShenMinimumOrder.Source q r} {m : Cell} (hq : 2 ≤ q)
-    (none : NoHost q (r-1)) (cell : Marked X m) (lone : LoneBlocked X m) :
+    (none : NoHost q (r - 1)) (cell : Marked X m) (lone : LoneBlocked X m) :
     CloneBypass X.D (X.V \ m.bank) q (r-1) m.x :=
   ⟨fun _ ku kx C budget => marked_clone_bypass hq none cell lone ku kx C budget⟩
 
 /-- Copy a named candidate column, with no further cut: one tight parent misses that column and
 has a native return of exactly `q-1` arcs, avoiding `x`, from every head of `x` it misses. -/
-@[aesop safe forward (immediate := [packet,kc]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [packet, kc]) (rule_sets := [CHGraphFamilies])]
 theorem copy_column {D : CH.Digraph} {U : Finset ℕ} {q t x k : ℕ}
     (packet : CloneBypass D U q t x) (kc : k ∈ cols D U x) :
     ∃ y, TightParent D U t x y ∧ D y k ≠ true ∧
@@ -44,9 +44,9 @@ ch_family_split_result copy_column
 
 /-- Each candidate column of the live cell: its table entry and an erased label of the blocking
 parent that misses the column. -/
-@[aesop safe forward (immediate := [none,cell,lone,kc]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [none, cell, lone, kc]) (rule_sets := [CHGraphFamilies])]
 theorem column_bank_entry {q r} {X : ShenMinimumOrder.Source q r} {m : Cell}
-    (none : NoHost q (r-1)) (cell : Marked X m) (lone : LoneBlocked X m) {k : ℕ}
+    (none : NoHost q (r - 1)) (cell : Marked X m) (lone : LoneBlocked X m) {k : ℕ}
     (kc : k ∈ cols X.D (X.V \ m.bank) m.x) :
     ∃ v l, Blocks X.D X.V (X.V \ m.bank) q (r-1) m.x v k l ∧
       ∃ h ∈ m.bank, X.D v h = true ∧ X.D h k ≠ true := by
@@ -64,9 +64,9 @@ ch_family_split_result column_bank_entry
 
 /-- The marked target is a candidate head of the marked erased parent: its entry has depth exactly
 `q-2`, and its blocking parent misses the marked parent. -/
-@[aesop safe forward (immediate := [hq,none,cell,lone]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [hq, none, cell, lone]) (rule_sets := [CHGraphFamilies])]
 theorem target_entry {q r} {X : ShenMinimumOrder.Source q r} {m : Cell} (hq : 2 ≤ q)
-    (none : NoHost q (r-1)) (cell : Marked X m) (lone : LoneBlocked X m) :
+    (none : NoHost q (r - 1)) (cell : Marked X m) (lone : LoneBlocked X m) :
     ∃ v l, Blocks X.D X.V (X.V \ m.bank) q (r-1) m.x v m.target l ∧ l + 2 = q ∧
       X.D v m.parent ≠ true := by
   have L := on_cell none cell lone

@@ -10,8 +10,8 @@ def remainingParents (D : CH.Digraph) (U P : Finset ℕ) (t x : ℕ) :=
 def nearMiddles (D : CH.Digraph) (U : Finset ℕ) (t x : ℕ) :=
   (middles D U x).filter (fun j => t < (outN D U j).card ∧ (outN D U j).card ≤ t+2)
 
-private theorem triple_pairs {p d s : ℕ} (dp : d ≤ p) (noSingle : s=0 → d=0) :
-    capacity p d s 3 ≤ if 0<s ∧ s≤2 then (p-2)*d.choose 2 else 0 := by
+private theorem triple_pairs {p d s : ℕ} (dp : d ≤ p) (noSingle : s = 0 → d = 0) :
+    capacity p d s 3 ≤ if 0<s ∧ s ≤ 2 then (p-2)*d.choose 2 else 0 := by
   by_cases high : 3 ≤ s
   · have empty : (range (3+1)).filter (fun i => s < i)=∅ := by
       apply eq_empty_iff_forall_notMem.mpr
@@ -23,7 +23,7 @@ private theorem triple_pairs {p d s : ℕ} (dp : d ≤ p) (noSingle : s=0 → d=
   have lim : s ≤ 2 := by omega
   have step :=  Nat.choose_succ_right_eq d 2
   change d.choose 3*3=d.choose 2*(d-2) at step
-  have add : d≤1 ∨ p-2=p-d+(d-2) := by omega
+  have add : d ≤ 1 ∨ p-2=p-d+(d-2) := by omega
   rcases add with small | parts
   · interval_cases d <;> interval_cases s <;> norm_num [capacity,sum_filter,sum_range_succ,Nat.choose] at *
   interval_cases s
@@ -51,7 +51,7 @@ theorem pair_budget {D U t x P} (none : ¬ CountExit D U t x)
   change R.card.choose 3 ≤ _
   apply count.trans
   calc
-    _ ≤ ∑ j ∈ middles D U x, (if t<(outN D U j).card ∧ (outN D U j).card≤t+2
+    _ ≤ ∑ j ∈ middles D U x, (if t<(outN D U j).card ∧ (outN D U j).card ≤ t+2
           then (R.card-2)*(outN D R j).card.choose 2 else 0) := by
       apply sum_le_sum
       intro j jm
@@ -66,8 +66,8 @@ theorem pair_budget {D U t x P} (none : ¬ CountExit D U t x)
         exact (mem_sdiff.mp pr).2 (mem_biUnion.mpr ⟨j,mem_filter.mpr ⟨jm,by omega⟩,
           mem_outN.mpr ⟨rp pr,jp⟩⟩)
       have bank := triple_pairs (card_le_card (outN_subset : outN D R j ⊆ R)) noSingle
-      simpa only [show (0<(outN D U j).card-t ∧ (outN D U j).card-t≤2) ↔
-        (t<(outN D U j).card ∧ (outN D U j).card≤t+2) by omega] using bank
+      simpa only [show (0<(outN D U j).card-t ∧ (outN D U j).card-t ≤ 2) ↔
+        (t<(outN D U j).card ∧ (outN D U j).card ≤ t+2) by omega] using bank
     _ = _ := by rw [←sum_filter]; simp [nearMiddles,mul_sum,R]
 
 /-- If p parents have no tight neutral return, the near-quota rows must

@@ -81,7 +81,7 @@ theorem middle {D : CH.Digraph} {V : Finset ℕ} {r u : ℕ} {L : ℕ → Finset
 either of the two flat shells, even when the second flat shell has a tail. -/
 theorem circle_keep {D : CH.Digraph} {V : Finset ℕ} {r u : ℕ} {L : ℕ → Finset ℕ}
     (H : ClaudeTsmall.DiagH D V L r r 3 u) (large : 8 ≤ r)
-    (width : (L 3).card = r+1) (zmin : ∀ z ∈ L 3, 1 ≤ (outN D (L 3) z).card)
+    (width : (L 3).card = r + 1) (zmin : ∀ z ∈ L 3, 1 ≤ (outN D (L 3) z).card)
     (pk : ∀ p ∈ L 1, outN D V p ⊆ L 1 ∪ L 2)
     (zk : ∀ z ∈ L 3, outN D V z ⊆ (L 1 ∪ L 2) ∪ (L 3 ∪ L 4)) :
     ∀ z ∈ L 3, outN D V z ⊆ L 3 ∪ L 4 := by
@@ -101,7 +101,7 @@ theorem circle_keep {D : CH.Digraph} {V : Finset ℕ} {r u : ℕ} {L : ℕ → F
 r+1, a deficit of two would retain a degree-two graph of order 2r+1
 whose first-shell vertices still have their full original degree. -/
 theorem second {r : ℕ} (X : ShenMinimumOrder.Source r r) (reg : OutEq r X.D X.V)
-    (core : LayerWindowPayment.Core r X.V.card) (large : 8 ≤ r) (u : ℕ) (root : u∈X.V) :
+    (core : LayerWindowPayment.Core r X.V.card) (large : 8 ≤ r) (u : ℕ) (root : u ∈ X.V) :
     let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
     r ≤ (L 3).card+((L 2).card-r) := by
   classical

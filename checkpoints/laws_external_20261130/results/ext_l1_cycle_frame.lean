@@ -36,14 +36,14 @@ theorem Window.closed {B P : ℕ} (w : Window D V L q r B P) (i : ℕ) (bi : B �
   omega
 
 theorem Window.clean_notTl {B P i x : ℕ} (w : Window D V L q r B P)
-    (clean : outN D V x ⊆ L (i+1)) : x ∉ Tl D V L i := by
+    (clean : outN D V x ⊆ L (i + 1)) : x ∉ Tl D V L i := by
   intro xt
   rcases Tl_step xt with ⟨y,yt,edge⟩ | ⟨_,bad⟩
   · exact disjoint_left.mp (w.disj i (i+1) (by omega)) (Tl_sub yt)
       (clean (mem_outN.mpr ⟨w.sub _ (Tl_sub yt),edge⟩))
   exact bad (clean.trans subset_union_right)
 
-theorem Window.of_gp {B P : ℕ} (H : GP D V L q r k u) (b1 : 1 ≤ B) (pk : P ≤ k-1)
+theorem Window.of_gp {B P : ℕ} (H : GP D V L q r k u) (b1 : 1 ≤ B) (pk : P ≤ k - 1)
     (closed : ∀ i, B ≤ i → i ≤ P → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∀ j, j < B → x ∉ L j) :
     Window D V L q r B P := by
   refine ⟨H.free,H.sub,H.disj,fun i bi ip => H.lo i (by omega) (by omega),
@@ -55,7 +55,7 @@ theorem Window.of_gp {B P : ℕ} (H : GP D V L q r k u) (b1 : 1 ≤ B) (pk : P �
 /-- The shortest cycle of the window graph has excess length at most two.
 Above its lowest layer there are at least r−1 vertices away from the cycle. -/
 theorem window_cycle_general {bot P : ℕ} (H : Window D V L q r bot P) (r3 : 3 ≤ r) (q1 : 1 ≤ q)
-    (a1 : 1 ≤ bot) (hP : bot+2 ≤ P)
+    (a1 : 1 ≤ bot) (hP : bot + 2 ≤ P)
     (hno : ¬∃ s ∈ Yc D V L (P-1), outN D V s ⊆ L P \ Tl D V L P) :
     ∃ (g b : ℕ) (F : ℕ → ℕ) (C : Finset ℕ), q < g ∧ (∀ n, F (n+g)=F n) ∧
       (∀ n, F (n+1) ∈ V ∧ D (F n) (F (n+1))=true) ∧ C=(range g).image F ∧
@@ -278,8 +278,8 @@ theorem window_cycle_general {bot P : ℕ} (H : Window D V L q r bot P) (r3 : 3 
   omega
 
 theorem window_cycle_local {bot P : ℕ} (H : Window D V L q r bot P) (r3 : 3 ≤ r) (q1 : 1 ≤ q)
-    (a1 : 1 ≤ bot) (height : P=bot+3)
-    (bud : (∑ j ∈ Icc bot P, (((L j).card : ℤ)-r))+r+1 ≤ q)
+    (a1 : 1 ≤ bot) (height : P = bot + 3)
+    (bud : (∑ j ∈ Icc bot P, (((L j).card : ℤ) - r)) + r + 1 ≤ q)
     (hno : ¬∃ s ∈ Yc D V L (P-1), outN D V s ⊆ L P \ Tl D V L P) :
     ∃ (g b : ℕ) (F : ℕ → ℕ) (C : Finset ℕ), q < g ∧ (∀ n, F (n+g)=F n) ∧
       (∀ n, F (n+1) ∈ V ∧ D (F n) (F (n+1))=true) ∧ C=(range g).image F ∧
@@ -296,9 +296,9 @@ theorem window_cycle_local {bot P : ℕ} (H : Window D V L q r bot P) (r3 : 3 �
     sum_Icc_succ_top (by omega : bot ≤ bot+1),Icc_self,sum_singleton,Nat.add_assoc,Nat.reduceAdd] at order
   omega
 
-theorem window_cycle (H : GP D V L q r k u) {bot P : ℕ} (a1 : 1 ≤ bot) (height : P=bot+3) (Pk : P ≤ k-1)
+theorem window_cycle (H : GP D V L q r k u) {bot P : ℕ} (a1 : 1 ≤ bot) (height : P = bot + 3) (Pk : P ≤ k - 1)
     (nolow : ∀ ℓ, bot ≤ ℓ → ℓ ≤ P → ∀ v ∈ L ℓ, ∀ x ∈ outN D V v, ∀ j, j < bot → x ∉ L j)
-    (bud : (∑ j ∈ Icc bot P, (((L j).card : ℤ)-r))+r+1 ≤ q)
+    (bud : (∑ j ∈ Icc bot P, (((L j).card : ℤ) - r)) + r + 1 ≤ q)
     (hno : ¬∃ s ∈ Yc D V L (P-1), outN D V s ⊆ L P \ Tl D V L P) :
     ∃ (g b : ℕ) (F : ℕ → ℕ) (C : Finset ℕ), q < g ∧ (∀ n, F (n+g)=F n) ∧
       (∀ n, F (n+1) ∈ V ∧ D (F n) (F (n+1))=true) ∧ C=(range g).image F ∧

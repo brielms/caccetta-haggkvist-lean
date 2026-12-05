@@ -12,7 +12,7 @@ def indegreeAtom (i j : ℕ) : ℤ :=
 
 private theorem variance_total {n r : ℕ} (G : CH.Digraph) (hn : 0 < n)
     (hl : CH.Loopless G n) (hd : CH.MinOutdegreeAtLeast G n r)
-    (hr : 86659*n ≤ 250000*r) (hf : ¬CH.HasDirectedCycleAtMost G n 3)
+    (hr : 86659 * n ≤ 250000 * r) (hf : ¬CH.HasDirectedCycleAtMost G n 3)
     (f : Fin n → Fin n → ℕ) (inc : ∀ u w, f u w = 4 ↔ G w u = true) :
     (0 : ℤ) ≤ ∑ u : Fin n, ∑ _v : Fin n, ∑ w : Fin n, ∑ z : Fin n, indegreeAtom (f u w) (f u z) := by
   classical
@@ -50,10 +50,10 @@ private theorem variance_total {n r : ℕ} (G : CH.Digraph) (hn : 0 < n)
 /-- Add the OAI moment to a one-root SOS without changing the remaining flag blocks. -/
 theorem root_with_moment {n r : ℕ} (G : CH.Digraph) (hn : 0 < n)
     (hl : CH.Loopless G n) (hd : CH.MinOutdegreeAtLeast G n r)
-    (hr : 86659*n ≤ 250000*r) (hf : ¬CH.HasDirectedCycleAtMost G n 3)
+    (hr : 86659 * n ≤ 250000 * r) (hf : ¬CH.HasDirectedCycleAtMost G n 3)
     (gram adjusted : BinTree (BinTree ℤ)) (c : ℤ) (hc : 0 ≤ c)
     (entries : ∀ i j, i < 8 → j < 8 →
-      (adjusted.get i).get j = (gram.get i).get j + c*indegreeAtom i j)
+      (adjusted.get i).get j = (gram.get i).get j + c * indegreeAtom i j)
     (psd : ∀ f : Fin n → ℕ, (∀ w, f w ≤ 7) →
       (0 : ℤ) ≤ ∑ w : Fin n, ∑ z : Fin n, (gram.get (f w)).get (f z)) :
     let f := fun u w : Fin n => pairId3 (distCap G n 3 u w, distCap G n 3 w u)

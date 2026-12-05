@@ -7,12 +7,12 @@ open Finset BRq2 BRq3 ClaudeLawS6 ExtMarkedPuncture ExtTightDipAndWindow
 /-- The width of the penultimate shell may be narrow, flat or arbitrarily wide.
 The parameter E specifies the actual cumulative order of that shell. -/
 theorem core_at_endpoint {D : CH.Digraph} {V : Finset ℕ} {u q r k E d : ℕ}
-    (free : QFree D V q) (hu : u∈V) (degree : ∀ x∈V, r ≤ (outN D V x).card)
-    (clock : k+2 ≤ q) (d1 : 1 ≤ d) (dr : d ≤ r)
+    (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
+    (clock : k + 2 ≤ q) (d1 : 1 ≤ d) (dr : d ≤ r)
     (ch : ExtRowInduction.CHdegAt q d) (ne : (puncture D V u k).Nonempty)
-    (prior : k*r ≤ (puncture D V u k).card)
-    (total : (puncture D V u (k+1)).card=(k+1)*r+E)
-    (floor : r+E ≤ d*(E+d)) (bill : k*r+d*(E+d) ≤ q*d) :
+    (prior : k * r ≤ (puncture D V u k).card)
+    (total : (puncture D V u (k + 1)).card = (k + 1) * r + E)
+    (floor : r + E ≤ d * (E + d)) (bill : k * r + d*(E + d) ≤ q * d) :
     (Tl D V (bfs D V u) (k+1)).card < (bfs D V u (k+1)).card := by
   classical
   let U := puncture D V u k
@@ -28,7 +28,7 @@ theorem core_at_endpoint {D : CH.Digraph} {V : Finset ℕ} {u q r k E d : ℕ}
   change (Tl D V (bfs D V u) (k+1)).card < N.card
   by_contra! full
   by_cases tiny : N.card+d ≤ r
-  · have minD (x : ℕ) (xu : x∈U) : d ≤ (outN D U x).card := by
+  · have minD (x : ℕ) (xu : x ∈ U) : d ≤ (outN D U x).card := by
       obtain ⟨i,_,xi⟩ := mem_biUnion.mp xu
       have sub : outN D V x ⊆ outN D U x ∪ N := by
         intro y yo
@@ -56,12 +56,12 @@ theorem core_at_endpoint {D : CH.Digraph} {V : Finset ℕ} {u q r k E d : ℕ}
 /-- TARGET-A at the endpoint follows under the same count-only test; earlier
 excess signs and the number of returns are unrestricted. -/
 theorem target_at_endpoint {D : CH.Digraph} {V : Finset ℕ} {u q r k E d : ℕ}
-    (free : QFree D V q) (hu : u∈V) (degree : ∀ x∈V, r ≤ (outN D V x).card)
-    (rq : r ≤ q) (clock : k+2 ≤ q) (d1 : 1 ≤ d) (dr : d ≤ r)
+    (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
+    (rq : r ≤ q) (clock : k + 2 ≤ q) (d1 : 1 ≤ d) (dr : d ≤ r)
     (ch : ExtRowInduction.CHdegAt q d) (ne : (puncture D V u k).Nonempty)
-    (prior : k*r ≤ (puncture D V u k).card)
-    (total : (puncture D V u (k+1)).card=(k+1)*r+E)
-    (floor : r+E ≤ d*(E+d)) (bill : k*r+d*(E+d) ≤ q*d) :
+    (prior : k * r ≤ (puncture D V u k).card)
+    (total : (puncture D V u (k + 1)).card = (k + 1) * r + E)
+    (floor : r + E ≤ d * (E + d)) (bill : k * r + d*(E + d) ≤ q * d) :
     min r (q-E) ≤ (bfs D V u (k+2)).card := by
   by_contra! bad
   have core := core_at_endpoint free hu degree clock d1 dr ch ne prior total floor bill

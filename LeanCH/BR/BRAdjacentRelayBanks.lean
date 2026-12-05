@@ -6,22 +6,22 @@ open Finset BRq2 BRq3 BR45 BRsub RelayFold
 
 structure Base (D : CH.Digraph) (V : Finset ℕ) (u h t : ℕ) : Prop where
   free : QFree D V 3
-  umem : u∈V
-  hmem : h∈V
-  tmem : t∈V
-  uh : u≠h
-  ut : u≠t
-  ht : h≠t
+  umem : u ∈ V
+  hmem : h ∈ V
+  tmem : t ∈ V
+  uh : u ≠ h
+  ut : u ≠ t
+  ht : h ≠ t
   edge : D h t=true
   adjacent : D u t=true
 
 def precut (D : CH.Digraph) (u h t : ℕ) : CH.Digraph := eraseArc (eraseArc D u h) u t
 def epsilon (D : CH.Digraph) (u h : ℕ) : ℕ := if D u h=true then 1 else 0
 
-theorem precut_row {D : CH.Digraph} {u h t x : ℕ} (hx : x≠u) (y : ℕ) :
+theorem precut_row {D : CH.Digraph} {u h t x : ℕ} (hx : x ≠ u) (y : ℕ) :
     precut D u h t x y=D x y := by simp [precut,eraseArc,hx]
 
-theorem precut_head {D : CH.Digraph} {u h t y : ℕ} (hyh : y≠h) (hyt : y≠t) (x : ℕ) :
+theorem precut_head {D : CH.Digraph} {u h t y : ℕ} (hyh : y ≠ h) (hyt : y ≠ t) (x : ℕ) :
     precut D u h t x y=D x y := by simp [precut,eraseArc,hyh,hyt]
 
 theorem precut_sub (D : CH.Digraph) (u h t x y : ℕ) :
@@ -57,17 +57,17 @@ theorem X1_eq : X1 (precut D u h t) V u h t=X1 D V u h t := by
   have hi : precut D u h t x u=D x u := precut_head B.uh B.ut x
   simp only [X1,mem_inter,B.X_eq,mem_inN,hi]
 
-theorem X_ne {x : ℕ} (hx : x∈X D V h t) : x≠u ∧ x≠h ∧ x≠t := by
+theorem X_ne {x : ℕ} (hx : x ∈ X D V h t) : x ≠ u ∧ x ≠ h ∧ x ≠ t := by
   have f:=B.toRelay.X_facts (B.X_eq.symm ▸ hx)
   exact ⟨f.2.1,f.2.2.1,f.2.2.2.1⟩
 
-theorem C_not_h : h∉C D V u h t := by
+theorem C_not_h : h ∉ C D V u h t := by
   intro hh
   rcases (mem_C.mp hh).2.2 with hx|⟨e,he,ehe⟩
   · exact (B.X_ne (RelayFold.Base.X0_X hx)).2.1 rfl
   · exact digonfree B.free (by decide) B.hmem (mem_X0.mp he).1 ehe (mem_X0.mp he).2.1
 
-theorem C_not_t : t∉C D V u h t := by
+theorem C_not_t : t ∉ C D V u h t := by
   intro hh
   rcases (mem_C.mp hh).2.2 with hx|⟨e,he,ete⟩
   · exact (B.X_ne (RelayFold.Base.X0_X hx)).2.2 rfl
@@ -75,9 +75,9 @@ theorem C_not_t : t∉C D V u h t := by
 
 theorem C_eq : C (precut D u h t) V u h t=C D V u h t := by
   ext x
-  have bank : (x∈X0 (precut D u h t) V u h t ∨
-      ∃e∈X0 (precut D u h t) V u h t,precut D u h t x e=true) ↔
-      (x∈X0 D V u h t ∨ ∃e∈X0 D V u h t,D x e=true) := by
+  have bank : (x ∈ X0 (precut D u h t) V u h t ∨
+      ∃e ∈ X0 (precut D u h t) V u h t,precut D u h t x e=true) ↔
+      (x ∈ X0 D V u h t ∨ ∃e ∈ X0 D V u h t,D x e=true) := by
     rw [B.X0_eq]
     apply or_congr Iff.rfl
     constructor
@@ -89,16 +89,16 @@ theorem C_eq : C (precut D u h t) V u h t=C D V u h t := by
   constructor
   · rintro ⟨hx,he,hb⟩; exact ⟨hx,precut_sub D u h t u x he,hb⟩
   · rintro ⟨hx,he,hb⟩
-    have hc : x∈C D V u h t := mem_C.mpr ⟨hx,he,hb⟩
-    have nh : x≠h := fun eq=>B.C_not_h (eq ▸ hc)
-    have nt : x≠t := fun eq=>B.C_not_t (eq ▸ hc)
+    have hc : x ∈ C D V u h t := mem_C.mpr ⟨hx,he,hb⟩
+    have nh : x ≠ h := fun eq=>B.C_not_h (eq ▸ hc)
+    have nt : x ≠ t := fun eq=>B.C_not_t (eq ▸ hc)
     exact ⟨hx,(precut_head nh nt u).symm ▸ he,hb⟩
 
 theorem R_eq : R (precut D u h t) V u h t=R D V u h t := by
   ext x
   have bank : (precut D u h t x u=true ∨
-      ∃z∈X1 (precut D u h t) V u h t,precut D u h t x z=true) ↔
-      (D x u=true ∨ ∃z∈X1 D V u h t,D x z=true) := by
+      ∃z ∈ X1 (precut D u h t) V u h t,precut D u h t x z=true) ↔
+      (D x u=true ∨ ∃z ∈ X1 D V u h t,D x z=true) := by
     rw [precut_head B.uh B.ut,B.X1_eq]
     apply or_congr Iff.rfl
     constructor
@@ -111,17 +111,17 @@ theorem R_eq : R (precut D u h t) V u h t=R D V u h t := by
 theorem W_eq : W (precut D u h t) V u h t=W D V u h t := by
   simp only [W,B.X1_eq,B.R_eq]
 
-theorem R_no_receiver {r : ℕ} (hr : r∈R D V u h t) : ¬D r u=true := by
+theorem R_no_receiver {r : ℕ} (hr : r ∈ R D V u h t) : ¬D r u=true := by
   exact fun eru=>donor_no_triangle B.free B.umem B.tmem (mem_R.mp hr).1
     B.adjacent (mem_R.mp hr).2.1 eru
 
-theorem R_facts {r : ℕ} (hr : r∈R D V u h t) :
-    r∈V ∧ r≠u ∧ r≠h ∧ r≠t ∧ ¬D u r=true := by
+theorem R_facts {r : ℕ} (hr : r ∈ R D V u h t) :
+    r ∈ V ∧ r ≠ u ∧ r ≠ h ∧ r ≠ t ∧ ¬D u r=true := by
   have f:=B.toRelay.R_facts (B.R_eq.symm ▸ hr)
   refine ⟨f.1,f.2.1,f.2.2.1,f.2.2.2.1,?_⟩
   simpa only [precut_head f.2.2.1 f.2.2.2.1] using f.2.2.2.2.2.2.2.2
 
-theorem validCuts_iff (K : Finset (ℕ×ℕ)) :
+theorem validCuts_iff (K : Finset (ℕ × ℕ)) :
     ValidCuts (precut D u h t) V u h t K↔ValidCuts D V u h t K := by
   unfold ValidCuts
   simp only [B.X1_eq,B.R_eq]
@@ -131,7 +131,7 @@ theorem validCuts_iff (K : Finset (ℕ×ℕ)) :
   · obtain ⟨hz,hr,ezr⟩:=hk z r he
     exact ⟨hz,hr,(precut_row (B.X_ne (RelayFold.Base.X1_X hz)).1 r).symm ▸ ezr⟩
 
-theorem eligible_eq (K : Finset (ℕ×ℕ)) {r : ℕ} (hr : r∈R D V u h t) :
+theorem eligible_eq (K : Finset (ℕ × ℕ)) {r : ℕ} (hr : r ∈ R D V u h t) :
     eligible (precut D u h t) V u h t K r=eligible D V u h t K r := by
   ext w
   rw [mem_eligible,B.W_eq,mem_eligible]
@@ -155,7 +155,7 @@ theorem eligible_eq (K : Finset (ℕ×ℕ)) {r : ℕ} (hr : r∈R D V u h t) :
       have hh := hret x hx (precut_sub D u h t w x ewx) (precut_sub D u h t x r exr)
       simpa only [B.X1_eq] using hh
 
-theorem selected_iff (K : Finset (ℕ×ℕ)) (Q : ℕ→Finset ℕ) :
+theorem selected_iff (K : Finset (ℕ × ℕ)) (Q : ℕ → Finset ℕ) :
     Selected (precut D u h t) V u h t K Q↔Selected D V u h t K Q := by
   unfold Selected
   rw [B.R_eq]

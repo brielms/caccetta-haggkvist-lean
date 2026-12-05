@@ -362,7 +362,7 @@ theorem Tl_le_gen (H : GP D V L q r k u) {C : ℕ}
     (rng : (C : ℤ) + ((k - 2 : ℕ) : ℤ) + suffixExcess L r 0 k ≤ r)
     (big : ∀ ℓ, 1 ≤ ℓ → ℓ ≤ k - 1 → 2 * (L ℓ).card ≤ C * (C + 1))
     (wideOK : ∀ P, 2 ≤ P → P ≤ k - 1 → r < (L P).card →
-      ∃ σ ∈ Yc D V L (P-1), outN D V σ ⊆ L P \ Tl D V L P) :
+      ∃ σ ∈ Yc D V L (P - 1), outN D V σ ⊆ L P \ Tl D V L P) :
     ∀ ℓ, 1 ≤ ℓ → ℓ ≤ k - 1 → (Tl D V L ℓ).card + r ≤ (L ℓ).card := by
   classical
   intro ℓ

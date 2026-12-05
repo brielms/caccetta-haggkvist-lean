@@ -14,26 +14,26 @@ namespace LeanCH.BR.Closure.CommonParentEndpointPath
 open Finset BRq2 BRq3 BR45 WeightedSD
 
 /-- Starting in the intersection gives an inner sink of the selected heads. -/
-theorem missed {q : ℕ} (hq : 2≤q) {E : CH.Digraph} {U H T : Finset ℕ}
-    (free : QFree E U q) (ts : T⊆U) (small : T.card<q) {h} (hh : h∈H) (ht : h∈T) :
-    ∃z∈T, z∈BRsub.ballSet E U H (q-2) ∧ ∀v∈T, ¬E z v=true := by
+theorem missed {q : ℕ} (hq : 2 ≤ q) {E : CH.Digraph} {U H T : Finset ℕ}
+    (free : QFree E U q) (ts : T ⊆ U) (small : T.card < q) {h} (hh : h ∈ H) (ht : h ∈ T) :
+    ∃z ∈ T, z ∈ BRsub.ballSet E U H (q-2) ∧ ∀v ∈ T, ¬E z v=true := by
   obtain ⟨z,zt,sink,m,ms,w⟩ := reach_sink_of_card (free.mono_set ts) small.le ht
   exact ⟨z,zt,BRsub.mem_ballSet.mpr ⟨h,hh,mem_ball.mpr ⟨ts zt,m,by omega,w.mono ts⟩⟩,sink⟩
 
 /-- Equality in the size bound forces an induced path with common entrance and dead exit. -/
-theorem full_cover {q : ℕ} (hq : 2≤q) {E : CH.Digraph} {U H T : Finset ℕ}
-    (free : QFree E U q) (hs : H⊆U) (live : H.Nonempty) (ts : T⊆U) (small : T.card<q)
-    (cover : ∀r∈BRsub.ballSet E U H (q-2),∃k∈T,E r k=true) :
-    T.card+1=q ∧ Disjoint H T ∧ ∃a∈T,∃p : ShortestSinkPath E T a,
+theorem full_cover {q : ℕ} (hq : 2 ≤ q) {E : CH.Digraph} {U H T : Finset ℕ}
+    (free : QFree E U q) (hs : H ⊆ U) (live : H.Nonempty) (ts : T ⊆ U) (small : T.card < q)
+    (cover : ∀ r ∈ BRsub.ballSet E U H (q - 2), ∃ k ∈ T, E r k = true) :
+    T.card+1=q ∧ Disjoint H T ∧ ∃a ∈ T,∃p : ShortestSinkPath E T a,
       p.len+2=q ∧ (range (p.len+1)).image p.vertex=T ∧
-      (∀i≤p.len,∀j≤p.len, E (p.vertex i) (p.vertex j)=true ↔ j=i+1) ∧
-      (∀h∈H,∀k∈T,E h k=true ↔ k=a) ∧
+      (∀i ≤ p.len,∀j ≤ p.len, E (p.vertex i) (p.vertex j)=true ↔ j=i+1) ∧
+      (∀h ∈ H,∀k ∈ T,E h k=true ↔ k=a) ∧
       T\BRsub.ballSet E U H (q-2)={p.vertex p.len} ∧
-      p.vertex p.len∉BRsub.ballSet E U H (q-2) ∧
-      (∀h∈H,¬E (p.vertex p.len) h=true) ∧
-      ∀r∈BRsub.ballSet E U H (q-2),¬E (p.vertex p.len) r=true := by
+      p.vertex p.len ∉ BRsub.ballSet E U H (q-2) ∧
+      (∀h ∈ H,¬E (p.vertex p.len) h=true) ∧
+      ∀r ∈ BRsub.ballSet E U H (q-2),¬E (p.vertex p.len) r=true := by
   classical
-  have Hmem {h} (hh : h∈H) : h∈BRsub.ballSet E U H (q-2) :=
+  have Hmem {h} (hh : h ∈ H) : h ∈ BRsub.ballSet E U H (q-2) :=
     BRsub.mem_ballSet.mpr ⟨h,hh,self_mem_ball (hs hh)⟩
   have dis : Disjoint H T := by
     apply Finset.disjoint_left.mpr
@@ -45,11 +45,11 @@ theorem full_cover {q : ℕ} (hq : 2≤q) {E : CH.Digraph} {U H T : Finset ℕ}
   obtain ⟨a,at',ra⟩ := cover r (Hmem hr)
   obtain ⟨p⟩ := exists_shortest_sink_path (free.mono_set ts) small.le at'
   have endT := p.mem p.len le_rfl
-  have far : p.vertex p.len∉BRsub.ballSet E U H (q-2) := by
+  have far : p.vertex p.len ∉ BRsub.ballSet E U H (q-2) := by
     intro near
     obtain ⟨k,kt,e⟩ := cover _ near
     exact p.sink k kt e
-  have long {h i} (hh : h∈H) (hi : i≤p.len) (ei : E h (p.vertex i)=true) :
+  have long {h i} (hh : h ∈ H) (hi : i ≤ p.len) (ei : E h (p.vertex i)=true) :
       q-2 < p.len-i+1 := by
     by_contra! le
     exact far (BRsub.mem_ballSet.mpr ⟨h,hh,mem_ball.mpr ⟨ts endT,_,le,
@@ -66,10 +66,10 @@ theorem full_cover {q : ℕ} (hq : 2≤q) {E : CH.Digraph} {U H T : Finset ℕ}
       exact p.mem i (by have := mem_range.mp hi; omega)
     · rw [card_image_of_injOn (p.injective (free.mono_set ts) small.le),card_range]
       omega
-  have first {h k} (hh : h∈H) (kt : k∈T) (hk : E h k=true) : k=a := by
+  have first {h k} (hh : h ∈ H) (kt : k ∈ T) (hk : E h k=true) : k=a := by
     obtain ⟨i,hi,rfl⟩ := mem_image.mp (onto.symm ▸ kt)
     have ib := mem_range.mp hi
-    have := long hh (by omega : i≤p.len) hk
+    have := long hh (by omega : i ≤ p.len) hk
     obtain rfl : i=0 := by omega
     exact p.start
   refine ⟨cnt,dis,a,at',p,eq,onto,?_,?_,?_,far,?_,?_⟩
@@ -104,19 +104,19 @@ theorem full_cover {q : ℕ} (hq : 2≤q) {E : CH.Digraph} {U H T : Finset ℕ}
     obtain ⟨k,kt,xk⟩ := cover x xr
     obtain ⟨i,idx,rfl⟩ := mem_image.mp (onto.symm ▸ kt)
     have ib := mem_range.mp idx
-    have wu : x∈U := by obtain ⟨_,_,e⟩ := BRsub.mem_ballSet.mp xr; exact (mem_ball.mp e).1
-    have trail := (p.walk (show i≤p.len by omega) le_rfl).mono ts
-    exact free _ _ (by omega) (show p.len-i+1+1≤q by omega)
+    have wu : x ∈ U := by obtain ⟨_,_,e⟩ := BRsub.mem_ballSet.mp xr; exact (mem_ball.mp e).1
+    have trail := (p.walk (show i ≤ p.len by omega) le_rfl).mono ts
+    exact free _ _ (by omega) (show p.len-i+1+1 ≤ q by omega)
       (.step wu sx (.step (ts (p.mem i (by omega))) xk trail))
 open Closure.CommonParentReplay in
 /-- Realize the exterior deletion in the existing replay and retest the paired rows. -/
-theorem replay_one_exterior {q n : ℕ} (hq : 2≤q) {D : CH.Digraph} {U H R : Finset ℕ}
-    (free : QFree D U q) (smallRow : SmallerSmallRow q n) (room : U.card+1<n) (hl : H.Nonempty)
-    {s : CommonParentReplay.State} (v : CommonParentReplay.Valid q D H R U s) (cap : s.heads.card<q)
-    (cover : ∀i∈R,∃k∈s.heads,D i k=true) :
-    ∃z∈s.heads, z∉R ∧ ∃t : CommonParentReplay.State, Relation.ReflTransGen (CommonParentReplay.Edge q D H) s t ∧
+theorem replay_one_exterior {q n : ℕ} (hq : 2 ≤ q) {D : CH.Digraph} {U H R : Finset ℕ}
+    (free : QFree D U q) (smallRow : SmallerSmallRow q n) (room : U.card + 1 < n) (hl : H.Nonempty)
+    {s : CommonParentReplay.State} (v : CommonParentReplay.Valid q D H R U s) (cap : s.heads.card < q)
+    (cover : ∀ i ∈ R, ∃ k ∈ s.heads, D i k = true) :
+    ∃z ∈ s.heads, z ∉ R ∧ ∃t : CommonParentReplay.State, Relation.ReflTransGen (CommonParentReplay.Edge q D H) s t ∧
       t.heads=s.heads ∧ t.weights=s.weights ∧ t.carrier\R={z} ∧ outN D t.carrier z=∅ ∧ CommonParentReplay.Checks q D H R U t ∧
-      ∃i∈R, WeightedSD.row q D t.carrier t.weights i≤WeightedSD.mass t.carrier t.weights ∨
+      ∃i ∈ R, WeightedSD.row q D t.carrier t.weights i ≤ WeightedSD.mass t.carrier t.weights ∨
         Closure.CommonParentHeadRepair.margin q D t.carrier t.weights i z<0 := by
   classical
   have br : BRsub.ballSet D s.carrier H (q-2)=R := v.same
@@ -124,7 +124,7 @@ theorem replay_one_exterior {q n : ℕ} (hq : 2≤q) {D : CH.Digraph} {U H R : F
     v.keeps hl v.selected cap (br ▸ cover)
   rw [br] at one dead
   let z := p.vertex p.len
-  have zt : z∈s.heads\R := by rw [one]; exact mem_singleton_self _
+  have zt : z ∈ s.heads\R := by rw [one]; exact mem_singleton_self _
   let X := (s.carrier\R)\s.heads
   have cut : (s.carrier\X)\R={z} := by
     ext i
@@ -150,7 +150,7 @@ theorem replay_one_exterior {q n : ℕ} (hq : 2≤q) {D : CH.Digraph} {U H R : F
     apply eq_empty_iff_forall_notMem.mpr
     intro x hx
     have ⟨xu,zx⟩ := mem_outN.mp hx
-    by_cases xr : x∈R
+    by_cases xr : x ∈ R
     · exact dead x xr zx
     · have e : x=z := mem_singleton.mp (out ▸ mem_sdiff.mpr ⟨xu,xr⟩)
       exact loopfree free (by omega) (v.inside (v.selected (mem_sdiff.mp zt).1)) (e ▸ zx)
@@ -165,33 +165,33 @@ open CommonParentHeadRepair CommonParentReplay
 /-- The missed-row alternative records independence. The covered alternative records
 the cut and the exact shortfall on its new carrier. -/
 def Outcome (q : ℕ) (D : CH.Digraph) (H R : Finset ℕ) (s : CommonParentReplay.State) : Prop :=
-    (∃r∈R, (∀k∈s.heads,D r k=false) ∧ ∃k∈outN D s.carrier r, k∉s.heads ∧
+    (∃r ∈ R, (∀k ∈ s.heads,D r k=false) ∧ ∃k ∈ outN D s.carrier r, k ∉ s.heads ∧
       (insert k s.heads).card=q ∧ IndependentHeads D R (insert k s.heads)) ∨
-    ∃z∈s.heads, z∉R ∧ ∃t : CommonParentReplay.State, Relation.ReflTransGen (CommonParentReplay.Edge q D H) s t ∧
+    ∃z ∈ s.heads, z ∉ R ∧ ∃t : CommonParentReplay.State, Relation.ReflTransGen (CommonParentReplay.Edge q D H) s t ∧
       t.heads=s.heads ∧ t.weights=s.weights ∧ t.carrier\R={z} ∧ outN D t.carrier z=∅ ∧
-      ∃i∈R, ((q:ℚ)-1)*(WeightedSD.row q D t.carrier t.weights i-mass t.carrier t.weights)
+      ∃i ∈ R, ((q:ℚ)-1)*(WeightedSD.row q D t.carrier t.weights i-mass t.carrier t.weights)
         < mass t.carrier t.weights-t.weights z
 
 /-- Test a terminal repair on its actual weights and selected heads. -/
-theorem endpoint_fork {q n : ℕ} (hq : 2≤q) {D : CH.Digraph} {U H R : Finset ℕ}
-    (free : QFree D U q) (small : SmallerSmallRow q n) (room : U.card+1<n)
+theorem endpoint_fork {q n : ℕ} (hq : 2 ≤ q) {D : CH.Digraph} {U H R : Finset ℕ}
+    (free : QFree D U q) (small : SmallerSmallRow q n) (room : U.card + 1 < n)
     (hl : H.Nonempty) {s : CommonParentReplay.State} (valid : CommonParentReplay.Valid q D H R U s)
-    (count : s.heads.card+1=q) (rank : IndependentHeads D R s.heads)
-    (live : ∀r∈R,(outN D s.carrier r).Nonempty) :
+    (count : s.heads.card + 1 = q) (rank : IndependentHeads D R s.heads)
+    (live : ∀ r ∈ R, (outN D s.carrier r).Nonempty) :
     Outcome q D H R s := by
   classical
-  by_cases cover : ∀r∈R,∃k∈s.heads,D r k=true
+  by_cases cover : ∀r ∈ R,∃k ∈ s.heads,D r k=true
   · right
     obtain ⟨z,zt,zr,t,path,heads,weights,out,dead,facts,i,ir,fail⟩ :=
       replay_one_exterior hq free small room hl valid (by omega) cover
     refine ⟨z,zt,zr,t,path,heads,weights,out,dead,i,ir,?_⟩
     have zu := facts.1.selected (heads.symm ▸ zt)
-    have iu : i∈t.carrier := by
+    have iu : i ∈ t.carrier := by
       have ball := facts.1.same
       rw [←ball] at ir
       obtain ⟨_,_,near⟩ := BRsub.mem_ballSet.mp ir
       exact (mem_ball.mp near).1
-    have iz : i≠z := fun e=>zr (e ▸ ir)
+    have iz : i ≠ z := fun e=>zr (e ▸ ir)
     have sum := sum_erase_add _ t.weights zu
     have rest : 0<mass (t.carrier.erase z) t.weights :=
       (single_le_sum (fun j hj=>(facts.1.positive j (mem_of_mem_erase hj)).le)
@@ -199,7 +199,7 @@ theorem endpoint_fork {q n : ℕ} (hq : 2≤q) {D : CH.Digraph} {U H R : Finset 
     change mass (t.carrier.erase z) t.weights+t.weights z=mass t.carrier t.weights at sum
     rcases fail with low|bill
     · have sign := mul_nonpos_of_nonneg_of_nonpos
-          (sub_nonneg.mpr (show (1:ℚ)≤q by exact_mod_cast (by omega : 1≤q)))
+          (sub_nonneg.mpr (show (1:ℚ) ≤ q by exact_mod_cast (by omega : 1 ≤ q)))
           (sub_nonpos.mpr low)
       linarith
     · unfold margin at bill
@@ -212,14 +212,14 @@ theorem endpoint_fork {q n : ℕ} (hq : 2≤q) {D : CH.Digraph} {U H R : Finset 
     obtain ⟨r,rr,miss⟩ := cover
     obtain ⟨k,kk⟩ := live r rr
     have hit := (mem_outN.mp kk).2
-    have fresh : k∉s.heads := fun tk=>by simpa [hit] using miss k tk
+    have fresh : k ∉ s.heads := fun tk=>by simpa [hit] using miss k tk
     refine ⟨r,rr,fun k hk=>by simpa using miss k hk,k,kk,fresh,?_,?_⟩
     · rw [card_insert_of_notMem fresh,count]
     · intro f zero x xt
       have fk : f k=0 := by
         have e := zero r rr
         rw [sum_insert fresh,ite_eq_left hit] at e
-        have rest : (∑a∈s.heads,if D r a=true then f a else 0)=0 :=
+        have rest : (∑a ∈ s.heads,if D r a=true then f a else 0)=0 :=
           sum_eq_zero fun a ha=>by simp [miss a ha]
         linarith
       have old := rank f (by
@@ -232,21 +232,21 @@ theorem endpoint_fork {q n : ℕ} (hq : 2≤q) {D : CH.Digraph} {U H R : Finset 
       · exact old x inT
 /-- Apply the fork to the terminal weights and labels returned by live_run.
 The common parent j is an explicit hypothesis on the selected arc b → a. -/
-theorem on_common_parent {q D V} (hq : 3≤q) (free : QFree D V q)
-    (small : SmallerSmallRow q V.card) (w : ℕ→ℚ) (pos : ∀x∈V,0<w x)
-    {c : ℚ} (high : mass V w<c) (flat : ∀x∈V,WeightedSD.row q D V w x=c)
-    {a b : V} (ba : D b a=true)
-    (two : ∀r∈V,∀j∈V,r≠j → D r b=true → D j b=true → w r+w j+q*w b<mass V w)
-    {j : ℕ} (ju : j∈(V.erase a.val).erase b.val) (ja : D j a=true) (jb : D j b=true) :
+theorem on_common_parent {q D V} (hq : 3 ≤ q) (free : QFree D V q)
+    (small : SmallerSmallRow q V.card) (w : ℕ → ℚ) (pos : ∀ x ∈ V, 0 < w x)
+    {c : ℚ} (high : mass V w < c) (flat : ∀ x ∈ V, WeightedSD.row q D V w x = c)
+    {a b : V} (ba : D b a = true)
+    (two : ∀ r ∈ V, ∀ j ∈ V, r ≠ j → D r b = true → D j b = true → w r + w j + q * w b < mass V w)
+    {j : ℕ} (ju : j ∈ (V.erase a.val).erase b.val) (ja : D j a = true) (jb : D j b = true) :
     let U := (V.erase a.val).erase b.val
     let H := outN D U a
     let R := BRsub.ballSet D U H (q-2)
-    ∃i∈R, (outN D U i).Nonempty ∧ ∀k∈outN D U i,
-      ∃T v, k∈T ∧ T.card+1=q ∧
+    ∃i ∈ R, (outN D U i).Nonempty ∧ ∀k ∈ outN D U i,
+      ∃T v, k ∈ T ∧ T.card+1=q ∧
         Relation.ReflTransGen (CommonParentHeadRepair.Step q D U H) ({k},w) (T,v) ∧
         Outcome q D H R ⟨U,T,v⟩ := by
   intro U H R
-  have h2 : 2≤q := by omega
+  have h2 : 2 ≤ q := by omega
   obtain ⟨i,ir,_,_,_,repair⟩ := live_run hq free small w pos high flat ba two
   obtain ⟨_,_,budget,live,go⟩ := repair j ju ja jb
   refine ⟨i,ir,live,?_⟩
@@ -256,11 +256,11 @@ theorem on_common_parent {q D V} (hq : 3≤q) (free : QFree D V q)
   have kept := (avoiding_minor first path).1
   have steps := path.head first
   refine ⟨T,v,kept,cnt,steps,?_⟩
-  have us : U⊆V := (erase_subset _ _).trans (erase_subset _ _)
-  have distinct : b.val≠a.val := fun eq=>loopfree free (by omega) a.property (eq ▸ ba)
+  have us : U ⊆ V := (erase_subset _ _).trans (erase_subset _ _)
+  have distinct : b.val ≠ a.val := fun eq=>loopfree free (by omega) a.property (eq ▸ ba)
   have room : U.card+1<V.card := by
     have x := card_erase_add_one a.property
-    have y := card_erase_add_one (mem_erase.mpr ⟨distinct,b.property⟩ : b.val∈V.erase a.val)
+    have y := card_erase_add_one (mem_erase.mpr ⟨distinct,b.property⟩ : b.val ∈ V.erase a.val)
     dsimp [U]; omega
   have heavy := (PairedArcAudit.rows_iff h2 free small w pos high flat ba).1
   obtain ⟨h,hh,_⟩ := BRsub.mem_ballSet.mp ir
@@ -282,14 +282,14 @@ theorem on_common_parent {q D V} (hq : 3≤q) (free : QFree D V q)
 
 /-- On the original carrier with its flat row law, the same exterior label
 carries a heavy bank of vertices missing every selected head. -/
-theorem exterior_bank {q : ℕ} (hq : 2≤q) {D : CH.Digraph} {V U H T : Finset ℕ}
-    (free : QFree D V q) (us : U⊆V) (hs : H⊆U) (hl : H.Nonempty)
-    (ts : T⊆U) (small : T.card<q)
-    (cover : ∀i∈BRsub.ballSet D U H (q-2),∃k∈T,D i k=true)
-    {z : ℕ} (zt : z∈T\BRsub.ballSet D U H (q-2))
-    (w : ℕ→ℚ) (pos : ∀x∈V,0<w x) {c : ℚ} (row : WeightedSD.row q D V w z=c) :
-    let B := V.filter (fun x=>∀k∈T,D x k=false)
-    insert z (outN D V z)⊆B ∧ Disjoint B (BRsub.ballSet D U H (q-2)) ∧
+theorem exterior_bank {q : ℕ} (hq : 2 ≤ q) {D : CH.Digraph} {V U H T : Finset ℕ}
+    (free : QFree D V q) (us : U ⊆ V) (hs : H ⊆ U) (hl : H.Nonempty)
+    (ts : T ⊆ U) (small : T.card < q)
+    (cover : ∀ i ∈ BRsub.ballSet D U H (q - 2), ∃ k ∈ T, D i k = true)
+    {z : ℕ} (zt : z ∈ T \ BRsub.ballSet D U H (q - 2))
+    (w : ℕ → ℚ) (pos : ∀ x ∈ V, 0 < w x) {c : ℚ} (row : WeightedSD.row q D V w z = c) :
+    let B := V.filter (fun x=>∀k ∈ T,D x k=false)
+    insert z (outN D V z) ⊆ B ∧ Disjoint B (BRsub.ballSet D U H (q-2)) ∧
       c+((q:ℚ)-1)*w z ≤ q*mass B w := by
   classical
   intro B
@@ -297,7 +297,7 @@ theorem exterior_bank {q : ℕ} (hq : 2≤q) {D : CH.Digraph} {V U H T : Finset 
     full_cover hq (free.mono_set us) hs hl ts small cover
   obtain rfl := mem_singleton.mp (one ▸ zt)
   have zv := us (ts (p.mem p.len le_rfl))
-  have inBank : insert (p.vertex p.len) (outN D V (p.vertex p.len))⊆B := by
+  have inBank : insert (p.vertex p.len) (outN D V (p.vertex p.len)) ⊆ B := by
     intro x hx
     rcases mem_insert.mp hx with rfl | arc
     · exact mem_filter.mpr ⟨zv,fun k kt=>Bool.eq_false_iff.mpr (p.sink k kt)⟩
@@ -308,15 +308,15 @@ theorem exterior_bank {q : ℕ} (hq : 2≤q) {D : CH.Digraph} {V U H T : Finset 
       intro xk
       obtain ⟨i,idx,rfl⟩ := mem_image.mp (onto.symm ▸ kt)
       have ib := mem_range.mp idx
-      have trail := (p.walk (show i≤p.len by omega) le_rfl).mono (ts.trans us)
-      exact free _ _ (by omega) (show p.len-i+1+1≤q by omega)
+      have trail := (p.walk (show i ≤ p.len by omega) le_rfl).mono (ts.trans us)
+      exact free _ _ (by omega) (show p.len-i+1+1 ≤ q by omega)
         (.step xv zx (.step ((ts.trans us) (p.mem i (by omega))) xk trail))
   refine ⟨inBank,?_,?_⟩
   · apply Finset.disjoint_left.mpr
     intro r rb rr
     obtain ⟨k,kt,rk⟩ := cover r rr
     exact Bool.noConfusion (((mem_filter.mp rb).2 k kt).symm.trans rk)
-  · have diff : p.vertex p.len∉outN D V (p.vertex p.len) :=
+  · have diff : p.vertex p.len ∉ outN D V (p.vertex p.len) :=
       fun e=>loopfree free (by omega) zv (mem_outN.mp e).2
     have bound : mass (insert (p.vertex p.len) (outN D V (p.vertex p.len))) w ≤ mass B w :=
       sum_le_sum_of_subset_of_nonneg inBank (fun i bi _=>(pos i (mem_filter.mp bi).1).le)
@@ -324,7 +324,7 @@ theorem exterior_bank {q : ℕ} (hq : 2≤q) {D : CH.Digraph} {V U H T : Finset 
     unfold mass at bound
     rw [sum_insert diff] at bound
     change w (p.vertex p.len)+mass (outN D V (p.vertex p.len)) w ≤ mass B w at bound
-    linarith only [row,mul_le_mul_of_nonneg_left bound (Nat.cast_nonneg q : (0:ℚ)≤q)]
+    linarith only [row,mul_le_mul_of_nonneg_left bound (Nat.cast_nonneg q : (0:ℚ) ≤ q)]
 
 #print axioms exterior_bank
 #print axioms on_common_parent

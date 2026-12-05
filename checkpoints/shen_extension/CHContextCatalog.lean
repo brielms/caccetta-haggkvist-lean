@@ -21,13 +21,13 @@ private structure LocalStore (α : Type) where
   ext : EnvExtension α
   deriving Inhabited
 
-private def LocalStore.get [Monad m] [MonadEnv m] [Inhabited α] (s : LocalStore α) : m α :=
+private def LocalStore.get {m : Type → Type} {α : Type} [Monad m] [MonadEnv m] [Inhabited α] (s : LocalStore α) : m α :=
   return s.ext.getState (← getEnv)
-private def LocalStore.set [MonadEnv m] [Inhabited α] (s : LocalStore α) (v : α) : m Unit :=
+private def LocalStore.set {m : Type → Type} {α : Type} [MonadEnv m] [Inhabited α] (s : LocalStore α) (v : α) : m Unit :=
   modifyEnv (s.ext.setState · v)
-private def LocalStore.modify [MonadEnv m] [Inhabited α] (s : LocalStore α) (f : α→α) : m Unit :=
+private def LocalStore.modify {m : Type → Type} {α : Type} [MonadEnv m] [Inhabited α] (s : LocalStore α) (f : α → α) : m Unit :=
   modifyEnv (s.ext.modifyState · f)
-private def localStore [Inhabited α] (v : α) : IO (LocalStore α) := do
+private def localStore {α : Type} [Inhabited α] (v : α) : IO (LocalStore α) := do
   return ⟨← registerEnvExtension (pure v) (asyncMode := .local)⟩
 
 private initialize registered : LocalStore (Array Entry) ← localStore #[]
@@ -42,7 +42,7 @@ cases cannot inherit a success that did not take place in their context. -/
 private inductive Fired (key : Nat) : Prop where
   | record
 
-private inductive Binding (role : String) {α : Sort u} (value : α) : Prop where
+private inductive Binding.{u} (role : String) {α : Sort u} (value : α) : Prop where
   | record
 
 private abbrev View := Array (Name × Expr)
@@ -322,7 +322,7 @@ private def isClearExcept (stx : Syntax) : Bool :=
   let atoms := (stx.getArgs.filterMap fun a=>match a with
     | .atom _ v => some v.trimAscii.toString
     | _ => none)
-  atoms.size≥3 && atoms[0]! == "clear" && atoms[1]! == "*" && atoms[2]! == "-"
+  atoms.size ≥ 3 && atoms[0]! == "clear" && atoms[1]! == "*" && atoms[2]! == "-"
 
 /-- Tactics whose effect is determined by the hypotheses they name. -/
 private def namedTactics : List String :=
@@ -562,7 +562,7 @@ private def exitRoutes (goal : Expr) : MetaM (Array (List Bool × Name)) := do
   while let (e,route)::rest := todo do
     todo := rest
     let head := e.getAppFn.constName?.getD .anonymous
-    if head != .anonymous && head != ``Or && head != ``Exists then
+    if head != .anonymous && head != ``And && head != ``Or && head != ``Exists then
       result := result.push (route.reverse,head)
     let v ← whnf e
     if v.isAppOfArity ``Or 2 then

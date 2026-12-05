@@ -6,7 +6,7 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ExtUniformFar
 private theorem sink_fan {D : CH.Digraph} {V Y A : Finset ℕ} {q r y : ℕ}
     (free : QFree D V q) (yv : Y ⊆ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (acyc : Y.card ≤ q) (width : A.card ≤ r) (ym : y ∈ Y)
-    (closed : ∀ v ∈ Y, outN D V v ⊆ Y∪A) :
+    (closed : ∀ v ∈ Y, outN D V v ⊆ Y ∪ A) :
     ∃ s, Near D V y (Y.card-1) s ∧ ∀ a ∈ A, D s a=true := by
   classical
   obtain ⟨h,rank⟩ := ExtTightDipAndWindow.exists_rank Y (free.mono_set yv) acyc
@@ -24,7 +24,7 @@ tail-free. The distance budget grows with q and reaches its full half. -/
 theorem tail_free {D : CH.Digraph} {V : Finset ℕ} {u q r w k : ℕ}
     (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (H : ExtLawSB3.WideFlatH D V (bfs D V u) q r w k u)
-    (r10 : 10 ≤ r) (clock : k+r/2+1 ≤ q) :
+    (r10 : 10 ≤ r) (clock : k + r / 2+1 ≤ q) :
     ∀ i, w < i → i ≤ k → ∀ v ∈ bfs D V u i,
       outN D V v ⊆ bfs D V u i ∪ bfs D V u (i+1) := by
   classical
@@ -82,9 +82,9 @@ theorem tail_free {D : CH.Digraph} {V : Finset ℕ} {u q r w k : ℕ}
         (fun m jm mi => closed m (by omega) mi)
         (fun m jm mi => by
           have h := Ysize m (by omega) (by omega)
-          have s0 : 0≤suffixExcess (bfs D V u) r m i := (suffix m).1
+          have s0 : 0 ≤ suffixExcess (bfs D V u) r m i := (suffix m).1
           dsimp [C]; omega)
-        (by have s1 : suffixExcess (bfs D V u) r j i≤1 := (suffix j).2; omega)
+        (by have s1 : suffixExcess (bfs D V u) r j i ≤ 1 := (suffix j).2; omega)
         ((Nat.mul_le_mul_left 2 ((card_le_card (YL j)).trans (cap j j1 (by omega)))).trans htri)
         atMost bm ys
       exact H.free b _ (by omega) (by dsimp [C] at nb; omega) (back.append path)
@@ -123,7 +123,7 @@ theorem tail_free {D : CH.Digraph} {V : Finset ℕ} {u q r w k : ℕ}
 
 private theorem next_floor {D : CH.Digraph} {V Y N : Finset ℕ} {q r : ℕ}
     (free : QFree D V q) (yv : Y ⊆ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (ne : Y.Nonempty) (small : Y.card ≤ q) (rows : ∀ y ∈ Y, outN D V y ⊆ Y∪N) : r ≤ N.card := by
+    (ne : Y.Nonempty) (small : Y.card ≤ q) (rows : ∀ y ∈ Y, outN D V y ⊆ Y ∪ N) : r ≤ N.card := by
   obtain ⟨s,sm,sink⟩ := BRq3.exists_sink (free.mono_set yv) ne small
   exact (deg s (yv sm)).trans (card_le_card (fun y ym =>
     (mem_union.mp (rows s sm ym)).resolve_left (fun yin => sink y yin (mem_outN.mp ym).2)))
@@ -132,9 +132,9 @@ private theorem next_floor {D : CH.Digraph} {V Y N : Finset ℕ} {q r : ℕ}
 stated clock budget. No pointwise lower bound after the first dip is assumed. -/
 theorem no_repaid_dip {D : CH.Digraph} {V : Finset ℕ} {u q r w k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r+2 ≤ q) (w2 : 2 ≤ w) (wk : w < k) (wr : w+1 ≤ r)
-    (clock : k+r/2+1 ≤ q)
-    (widths : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card=if i=w then r+1 else r) :
+    (r10 : 10 ≤ r) (rq : r + 2 ≤ q) (w2 : 2 ≤ w) (wk : w < k) (wr : w + 1 ≤ r)
+    (clock : k + r / 2+1 ≤ q)
+    (widths : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card = if i = w then r + 1 else r) :
     r ≤ (bfs D V u k).card := by
   classical
   by_contra! narrow
@@ -169,9 +169,9 @@ theorem no_repaid_dip {D : CH.Digraph} {V : Finset ℕ} {u q r w k : ℕ}
 through the full ceiling half-depth are covered. -/
 theorem no_repaid_dip_half {D : CH.Digraph} {V : Finset ℕ} {u q r w k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r+2 ≤ q) (strip : q ≤ 2*r) (w2 : 2 ≤ w) (wk : w < k)
-    (half : k ≤ q-q/2)
-    (widths : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card=if i=w then r+1 else r) :
+    (r10 : 10 ≤ r) (rq : r + 2 ≤ q) (strip : q ≤ 2 * r) (w2 : 2 ≤ w) (wk : w < k)
+    (half : k ≤ q - q / 2)
+    (widths : ∀ i, 1 ≤ i → i < k → (bfs D V u i).card = if i = w then r + 1 else r) :
     r ≤ (bfs D V u k).card :=
   no_repaid_dip free hu degree r10 rq w2 wk (by omega) (by omega) widths
 

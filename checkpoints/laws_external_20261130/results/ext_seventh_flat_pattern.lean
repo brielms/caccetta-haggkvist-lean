@@ -9,22 +9,22 @@ private def width (ws : List ℕ) (last i : ℕ) := slot ws last (i-1)
 
 private def Fits (q r : ℕ) (ws : List ℕ) (last : ℕ) : Prop :=
   let w := width ws last
-  6≤r ∧ r≤q ∧ w 1=r ∧ w 2≤r ∧ ∃ k∈Ico 3 ws.length, k+2≤q ∧ w (k+1)≤q ∧ w (k+2)<r ∧
-    ∃ d∈Icc 2 r, 2*d-5≤q ∧
+  6 ≤ r ∧ r ≤ q ∧ w 1=r ∧ w 2 ≤ r ∧ ∃ k ∈ Ico 3 ws.length, k+2 ≤ q ∧ w (k+1) ≤ q ∧ w (k+2)<r ∧
+    ∃ d ∈ Icc 2 r, 2*d-5 ≤ q ∧
       let h := max 1 (w (k+1)+d-r)
       let e := r-1-w (k+2)
-      let earlier := ∑ j∈Icc 1 k, w j
-      h≤w (k+1) ∧
-      ((w 2=r ∧ w 3≤r ∧ d+1≤r ∧
+      let earlier := ∑ j ∈ Icc 1 k, w j
+      h ≤ w (k+1) ∧
+      ((w 2=r ∧ w 3 ≤ r ∧ d+1 ≤ r ∧
         (let p := (r+1)/2
          let s := r+1-p
-         s≤r-3 ∧ max (p+2) (s+1)+(k+1-3)+1≤q) ∧
-        earlier-r+h+h*(d-(e+1))≤q*d) ∨
-       ∃ a∈Icc 1 k, a+3≤k ∧ w (a+2)=r ∧ w (a+3)≤r ∧ ∃ b∈certifiedDegrees q r,
-         (∑ j∈Icc 1 (a+1), w j)+b*b≤q*b ∧
+         s ≤ r-3 ∧ max (p+2) (s+1)+(k+1-3)+1 ≤ q) ∧
+        earlier-r+h+h*(d-(e+1)) ≤ q*d) ∨
+       ∃ a ∈ Icc 1 k, a+3 ≤ k ∧ w (a+2)=r ∧ w (a+3) ≤ r ∧ ∃ b ∈ certifiedDegrees q r,
+         (∑ j ∈ Icc 1 (a+1), w j)+b*b ≤ q*b ∧
          let p := min (r-d) (q-k)
          let s := min (r-d) (min (r+1-b) (q-((k-(a+2))+1)))
-         earlier-(p+s)+h+h*(d-(e+1))≤q*d)
+         earlier-(p+s)+h+h*(d-(e+1)) ≤ q*d)
 
 private instance (q r : ℕ) (ws : List ℕ) (last : ℕ) : Decidable (Fits q r ws last) := by
   unfold Fits
@@ -48,19 +48,19 @@ theorem flatPat_sound (q r : ℕ) : SoundX q r (flatPat q r) := by
     rw [bfs_pos (by omega),row]
     simp [w,width,slot,List.getD_eq_getElem?_getD,List.getElem?_eq_getElem inside]
   have upper {i : ℕ} (i1 : 1 ≤ i) (il : i ≤ ws.length+1) :
-      (bfs D V u i).card≤w i := by
+      (bfs D V u i).card ≤ w i := by
     by_cases full : i ≤ ws.length
     · exact (exactWidth i1 full).le
     have eq : i=ws.length+1 := by omega
     subst i
     simpa [bfs_pos (Nat.succ_ne_zero _),w,width,slot,List.getD_eq_default] using bound
-  have order {i : ℕ} (il : i≤k) : (puncture D V u i).card=∑ j∈Icc 1 i, w j := by
+  have order {i : ℕ} (il : i ≤ k) : (puncture D V u i).card=∑ j ∈ Icc 1 i, w j := by
     rw [puncture_card]
     exact sum_congr rfl (fun j hj => exactWidth (mem_Icc.mp hj).1 ((mem_Icc.mp hj).2.trans (by omega)))
   have topEq := exactWidth (i := k+1) (by omega) (by omega)
   have first := (exactWidth (i := 1) (by decide) (by omega)).trans o
   have two := exactWidth (i := 2) (by decide) (by omega)
-  have pay : r≤(bfs D V u (k+2)).card+e := by
+  have pay : r ≤ (bfs D V u (k+2)).card+e := by
     rcases cases with ⟨eq,three,dr1,⟨size,time⟩,bill⟩ | ⟨a,am,ak,wide,after,b,bm,bill1,bill⟩
     · let p := (r+1)/2
       let s := r+1-p

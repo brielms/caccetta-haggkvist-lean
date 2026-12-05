@@ -30,7 +30,7 @@ can itself be left as the only paid row. -/
 theorem singleton_locked_target {D : CH.Digraph} {V : Finset ℕ} {s p h c z : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s) (pv : p ∈ V) (hv : h ∈ V)
     (ph : p ≠ h) (zv : z ∈ V) (pz : D p z = true) (hz : D h z = true)
-    (room : V.card = 3*(s-1)+2) (none : BypassRepair.NoHost 3 (s-1))
+    (room : V.card = 3 * (s - 1) + 2) (none : BypassRepair.NoHost 3 (s - 1))
     (single : lockedRows D V (inN D V p ∩ inN D V h) = {c}) :
     z ∈ sharedHeads D V c := by
   classical
@@ -124,7 +124,7 @@ targets. For every locked row, some target in the very same set is missed
 by it or by one of its free targets. -/
 theorem certified_maximal_targetable_locked_pair {D : CH.Digraph} {V : Finset ℕ} {s : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s)
-    (room : V.card = 3*(s-1)+2) (none : BypassRepair.NoHost 3 (s-1)) :
+    (room : V.card = 3 * (s - 1) + 2) (none : BypassRepair.NoHost 3 (s - 1)) :
     ∃ a ∈ V, ∃ b ∈ V, a ≠ b ∧ ∃ P ⊆ sharedHeads D V a ∩ sharedHeads D V b, 2 ≤ P.card ∧
       (∀ Q ⊆ V, ∀ x ∈ V, ∀ j ∈ V, x ≠ j → Q ⊆ sharedHeads D V x →
         Q ⊆ sharedHeads D V j → Q.card ≤ P.card) ∧
@@ -162,7 +162,7 @@ theorem certified_maximal_targetable_locked_pair {D : CH.Digraph} {V : Finset �
 
 theorem maximal_targetable_locked_pair {D : CH.Digraph} {V : Finset ℕ} {s : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s)
-    (room : V.card = 3*(s-1)+2) (none : BypassRepair.NoHost 3 (s-1)) :
+    (room : V.card = 3 * (s - 1) + 2) (none : BypassRepair.NoHost 3 (s - 1)) :
     ∃ a ∈ V, ∃ b ∈ V, a ≠ b ∧ ∃ P ⊆ outN D V a ∩ outN D V b, 2 ≤ P.card ∧
       (∀ Q ⊆ V, ∀ x ∈ V, ∀ j ∈ V, x ≠ j → Q ⊆ sharedHeads D V x →
         Q ⊆ sharedHeads D V j → Q.card ≤ P.card) ∧
@@ -176,7 +176,7 @@ theorem maximal_targetable_locked_pair {D : CH.Digraph} {V : Finset ℕ} {s : �
 
 theorem targetable_locked_pair {D : CH.Digraph} {V : Finset ℕ} {s : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s)
-    (room : V.card = 3*(s-1)+2) (none : BypassRepair.NoHost 3 (s-1)) :
+    (room : V.card = 3 * (s - 1) + 2) (none : BypassRepair.NoHost 3 (s - 1)) :
     ∃ a ∈ V, ∃ b ∈ V, a ≠ b ∧ ∃ P ⊆ outN D V a ∩ outN D V b, 2 ≤ P.card ∧
       let L := lockedRows D V (inN D V a ∩ inN D V b)
       2 ≤ L.card ∧ ∀ c ∈ L, ∃ z ∈ P, z ∉ sharedHeads D V c := by
@@ -186,8 +186,8 @@ theorem targetable_locked_pair {D : CH.Digraph} {V : Finset ℕ} {s : ℕ}
 /-- With the target set and bank held fixed, each locked row supplies a
 capstone mark either at itself or at one of its own free targets. -/
 theorem marked_repair_choices {s : ℕ} (X : ShenMinimumOrder.Source 3 s)
-    (reg : OutEq s X.D X.V) (hs : 2 ≤ s) (room : X.V.card = 3*(s-1)+2)
-    (none : BypassRepair.NoHost 3 (s-1)) :
+    (reg : OutEq s X.D X.V) (hs : 2 ≤ s) (room : X.V.card = 3 * (s - 1) + 2)
+    (none : BypassRepair.NoHost 3 (s - 1)) :
     ∃ p ∈ X.V, ∃ h ∈ X.V, p ≠ h ∧ ∃ P ⊆ outN X.D X.V p ∩ outN X.D X.V h,
       2 ≤ P.card ∧ let L := lockedRows X.D X.V (inN X.D X.V p ∩ inN X.D X.V h)
       2 ≤ L.card ∧ ∀ c ∈ L, ∃ z ∈ P, ∃ x, (x = c ∨ FreeTarget X.D X.V c x) ∧
@@ -245,7 +245,7 @@ theorem marked_repair_choices {s : ℕ} (X : ShenMinimumOrder.Source 3 s)
 
 /-- Add one free arc to a row at most one below the floor. -/
 private theorem add_one {D : CH.Digraph} {U : Finset ℕ} {c v t : ℕ}
-    (safe : QFree D U 3) (fv : FreeTarget D U c v) (need : t ≤ (outN D U c).card+1) :
+    (safe : QFree D U 3) (fv : FreeTarget D U c v) (need : t ≤ (outN D U c).card + 1) :
     let E := addTargets D {c} (fun _ => v)
     QFree E U 3 ∧ U.filter (fun u => (outN E U u).card < t) =
       (U.filter (fun u => (outN D U u).card < t)).erase c := by
@@ -291,7 +291,7 @@ theorem repair_two {D : CH.Digraph} {V : Finset ℕ} {s p h z x c v : ℕ}
 row from the short set. Saturated rows use a target from the same set P. -/
 theorem all_rows_repairable {D : CH.Digraph} {V : Finset ℕ} {s : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s)
-    (room : V.card = 3*(s-1)+2) (none : BypassRepair.NoHost 3 (s-1)) :
+    (room : V.card = 3 * (s - 1) + 2) (none : BypassRepair.NoHost 3 (s - 1)) :
     ∃ p ∈ V, ∃ h ∈ V, p ≠ h ∧ ∃ P ⊆ outN D V p ∩ outN D V h, 2 ≤ P.card ∧
       let U := V \ {p,h}
       let S := inN D V p ∩ inN D V h
@@ -329,7 +329,7 @@ triangle-free edit removes exactly two distinct shortages. On this same bank
 each individual shortage can always be removed on its own. -/
 theorem simultaneous_or_saturated {D : CH.Digraph} {V : Finset ℕ} {s : ℕ}
     (free : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s)
-    (room : V.card = 3*(s-1)+2) (none : BypassRepair.NoHost 3 (s-1)) :
+    (room : V.card = 3 * (s - 1) + 2) (none : BypassRepair.NoHost 3 (s - 1)) :
     ∃ p ∈ V, ∃ h ∈ V, p ≠ h ∧ ∃ P ⊆ outN D V p ∩ outN D V h, 2 ≤ P.card ∧
       let U := V \ {p,h}
       let S := inN D V p ∩ inN D V h

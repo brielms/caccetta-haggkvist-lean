@@ -337,7 +337,7 @@ theorem iterate (F : Flat D V L h r t e b) {i x s y : ℕ} (hi : i < t) (xm : x 
 
 /-- From a vertex reached within `i + 1`, with `d + b x ≤ c`, the invariant at `i + 1`. -/
 theorem two (F : Flat D V L h r t e b) {i x y c : ℕ} (hi : i < t) (xm : x ∈ L i)
-    (near : Near D V y (i+1) x) (hc : (outN D V x ∩ L i).card + b x ≤ c) :
+    (near : Near D V y (i + 1) x) (hc : (outN D V x ∩ L i).card + b x ≤ c) :
     Good D V L h r y (i+1) (c + e (i+1)) := by
   rcases F.push hi xm near with g | ⟨z, zm, n, le⟩
   · exact Or.inl (by omega)
@@ -431,7 +431,7 @@ theorem flat_excess {D : CH.Digraph} {V : Finset ℕ} {r t y : ℕ} (L : ℕ →
     (size : ∀ i, i ≤ t → (L i).card = r + e i)
     (rank : ∀ i, i < t → ∀ x ∈ L i, ∀ w ∈ L i, D x w = true → h i x < h i w)
     (quota : ∀ i, i < t → ∀ v ∈ L i, r ≤ (outN D V v).card + b v)
-    (step : ∀ i, i < t → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
+    (step : ∀ i, i < t → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
     (start : y ∈ L 0) (M : Finset ℕ) (Mt : M ⊆ L t)
     (far : ∀ z ∈ M, ¬ ∃ m, m ≤ max (t+1) r ∧ Walk D V y z m) :
     M.card ≤ (∑ j ∈ range (t+1), e j) + ∑ j ∈ range t, ∑ v ∈ L j, b v := by
@@ -465,7 +465,7 @@ theorem flat_lemma {D : CH.Digraph} {V : Finset ℕ} {r t y : ℕ} (L : ℕ → 
     (size : ∀ i, i ≤ t → (L i).card = r)
     (rank : ∀ i, i < t → ∀ x ∈ L i, ∀ w ∈ L i, D x w = true → h i x < h i w)
     (quota : ∀ i, i < t → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (step : ∀ i, i < t → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
+    (step : ∀ i, i < t → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
     (start : y ∈ L 0) {z : ℕ} (goal : z ∈ L t) :
     ∃ m, m ≤ max (t+1) r ∧ Walk D V y z m := by
   by_contra no
@@ -504,7 +504,7 @@ theorem flat_excess_free {D : CH.Digraph} {V : Finset ℕ} {q r t y : ℕ} (L : 
     (small : ∀ i, i < t → (L i).card ≤ q)
     (size : ∀ i, i ≤ t → (L i).card = r + e i)
     (quota : ∀ i, i < t → ∀ v ∈ L i, r ≤ (outN D V v).card + b v)
-    (step : ∀ i, i < t → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
+    (step : ∀ i, i < t → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
     (start : y ∈ L 0) (M : Finset ℕ) (Mt : M ⊆ L t)
     (far : ∀ z ∈ M, ¬ ∃ m, m ≤ max (t+1) r ∧ Walk D V y z m) :
     M.card ≤ (∑ j ∈ range (t+1), e j) + ∑ j ∈ range t, ∑ v ∈ L j, b v := by
@@ -523,7 +523,7 @@ theorem flat_lemma_free {D : CH.Digraph} {V : Finset ℕ} {q r t y : ℕ} (L : �
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (t1 : 1 ≤ t) (hq : r ≤ q)
     (size : ∀ i, i ≤ t → (L i).card = r)
     (quota : ∀ i, i < t → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (step : ∀ i, i < t → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
+    (step : ∀ i, i < t → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
     (start : y ∈ L 0) {z : ℕ} (goal : z ∈ L t) :
     ∃ m, m ≤ max (t+1) r ∧ Walk D V y z m := by
   by_contra no
@@ -543,7 +543,7 @@ theorem reach_of_keep {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ �
     (size : ∀ i, 1 ≤ i → i ≤ k → (L i).card = r)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     {i j : ℕ} (hj : 1 ≤ j) (ji : j < i) (ik : i ≤ k)
-    (keep : ∀ l, j ≤ l → l < i → ∀ v ∈ L l, outN D V v ⊆ L l ∪ L (l+1))
+    (keep : ∀ l, j ≤ l → l < i → ∀ v ∈ L l, outN D V v ⊆ L l ∪ L (l + 1))
     {y z : ℕ} (hy : y ∈ L j) (hz : z ∈ L i) : ∃ m, m ≤ q - 1 ∧ Walk D V y z m := by
   obtain ⟨m, hm, w⟩ := flat_lemma_free (q := q) (r := r) (t := i - j) (y := y)
     (fun l => L (j + l)) free (fun l => sub _) (by omega) rq.le
@@ -648,7 +648,7 @@ theorem reach_max {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (L : ℕ → Fin
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (rq : r < q) {i j : ℕ} (ji : j < i)
     (size : ∀ l, j ≤ l → l ≤ i → (L l).card = r)
     (quota : ∀ l, j ≤ l → l < i → ∀ v ∈ L l, r ≤ (outN D V v).card)
-    (keep : ∀ l, j ≤ l → l < i → ∀ v ∈ L l, outN D V v ⊆ L l ∪ L (l+1))
+    (keep : ∀ l, j ≤ l → l < i → ∀ v ∈ L l, outN D V v ⊆ L l ∪ L (l + 1))
     {y z : ℕ} (hy : y ∈ L j) (hz : z ∈ L i) : ∃ m, m ≤ max (i - j + 1) r ∧ Walk D V y z m := by
   obtain ⟨m, hm, w⟩ := flat_lemma_free (q := q) (r := r) (t := i - j) (y := y)
     (fun l => L (j + l)) free (fun l => sub _) (by omega) rq.le
@@ -699,7 +699,7 @@ theorem top_back_low {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ 
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true) :
     ∀ s ∈ L k, ∀ j, j + 2 ≤ k → ∀ x ∈ L j, ¬ D s x = true := by
   have keep := noBack_lt L free sub (by omega) kq depth size quota step
   intro s sm j jk x xj arc
@@ -723,7 +723,7 @@ theorem top_far_le {D : CH.Digraph} {V : Finset ℕ} {q r k u e : ℕ} (L : ℕ 
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card = r + e)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    {x : ℕ} (xm : x ∈ L (k-1)) (M : Finset ℕ) (Mk : M ⊆ L k)
+    {x : ℕ} (xm : x ∈ L (k - 1)) (M : Finset ℕ) (Mk : M ⊆ L k)
     (far : ∀ z ∈ M, ¬ ∃ m, m ≤ max (1+1) r ∧ Walk D V x z m) : M.card ≤ e := by
   have keep := noBack_lt L free sub rq kq depth size quota step
   have := flat_excess_free (q := q) (r := r) (t := 1) (y := x) (fun l => L (k - 1 + l))
@@ -760,7 +760,7 @@ theorem top_back_load {D : CH.Digraph} {V : Finset ℕ} {q r k u e : ℕ} (L : �
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card = r + e)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    {x : ℕ} (xm : x ∈ L (k-1)) :
+    {x : ℕ} (xm : x ∈ L (k - 1)) :
     ((L k).filter (fun s => D s x = true ∨ ∃ s' ∈ L k, D s s' = true ∧ D s' x = true)).card ≤ e := by
   classical
   apply top_far_le L free sub (by omega) k2 kq depth size wide quota step xm _ (filter_subset _ _)
@@ -781,7 +781,7 @@ theorem wide_last_clean {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : �
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card = r + 1)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) := by
   classical
   have step' : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j :=
@@ -872,7 +872,7 @@ theorem wide_last_payment {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L :
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card = r + 1)
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true) :
     r ≤ (L (k+1)).card := by
   obtain ⟨z, zm, hz⟩ := wide_last_clean L free sub r2 rq k2 kq depth size wide
     (fun i a b => quota i a b.le) step pred
@@ -921,7 +921,7 @@ theorem top_heads {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ →
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card = r + 1)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true) :
     ∀ z ∈ L k, ∀ y ∈ outN D V z, y ∈ L (k+1) ∨ y ∈ L k ∨ y ∈ L (k-1) := by
   have low := top_back_low L free sub rq kq depth size quota (fun i a b => step i a b.le) pred
   intro z zm x xm
@@ -992,7 +992,7 @@ theorem top_clean_of_in {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : �
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card = r + 1)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true) :
     ∀ s ∈ L k, (∀ w ∈ L k, ¬ D s w = true) → (∃ w ∈ L k, D w s = true) →
       outN D V s ⊆ L (k+1) := by
   intro s sm ss hin y ym
@@ -1012,7 +1012,7 @@ theorem top_clean_of_arc {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : 
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card = r + 1)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
     (hA : ∃ a ∈ L k, ∃ b ∈ L k, D a b = true) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) ∧ ∃ w ∈ L k, D w z = true := by
   classical
@@ -1038,7 +1038,7 @@ theorem top_far {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ → F
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card = r + 1)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    {x : ℕ} (xm : x ∈ L (k-1)) :
+    {x : ℕ} (xm : x ∈ L (k - 1)) :
     ((L k).filter (fun z => ¬ ∃ n, n ≤ r ∧ Walk D V x z n)).card ≤ 1 := by
   classical
   have hmax : max (1+1) r = r := max_eq_right (by omega)
@@ -1049,7 +1049,7 @@ open Classical in
 /-- A tail in `L k` of an arc into `x ∈ L (k-1)` is far from `x`. -/
 theorem top_back_far {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (rq : r + 2 ≤ q)
-    {x z : ℕ} (xm : x ∈ L (k-1)) (zm : z ∈ L k) (arc : D z x = true) :
+    {x z : ℕ} (xm : x ∈ L (k - 1)) (zm : z ∈ L k) (arc : D z x = true) :
     z ∈ (L k).filter (fun z => ¬ ∃ n, n ≤ r ∧ Walk D V x z n) :=
   mem_filter.mpr ⟨zm, fun ⟨n, hn, w⟩ =>
     free x (n+1) (by omega) (by omega) (w.snoc (sub (k-1) xm) arc)⟩
@@ -1063,8 +1063,8 @@ theorem top_cs_prev {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ �
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card = r + 1)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
-    {x : ℕ} (xm : x ∈ L (k-1)) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
+    {x : ℕ} (xm : x ∈ L (k - 1)) :
     ∃ c ∈ L k, outN D V c ⊆ L (k+1) ∧ ∃ n, n ≤ r + 1 ∧ Walk D V x c n := by
   classical
   obtain ⟨c0, c0m, c0c⟩ := wide_last_clean L free sub r2 rq k2 kq depth size wide quota step pred
@@ -1158,7 +1158,7 @@ theorem top_cs_cur {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ �
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card = r + 1)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
     {x : ℕ} (xm : x ∈ L k) :
     ∃ c ∈ L k, outN D V c ⊆ L (k+1) ∧ ∃ n, n ≤ r + 1 ∧ Walk D V x c n := by
   classical
@@ -1191,7 +1191,7 @@ theorem top_cs_cur {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ �
 within `a + d`. -/
 theorem unit_chain {D : CH.Digraph} {V : Finset ℕ} {k : ℕ} (L : ℕ → Finset ℕ)
     (sub : ∀ i, L i ⊆ V)
-    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i-1), D p z = true)
+    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i - 1), D p z = true)
     {x a l : ℕ} (hl : 1 ≤ l) (base : ∀ z ∈ L l, ∃ n, n ≤ a ∧ Walk D V x z n) :
     ∀ d, l + d ≤ k → ∀ z ∈ L (l + d), ∃ n, n ≤ a + d ∧ Walk D V x z n := by
   intro d
@@ -1236,7 +1236,7 @@ theorem unit_reach_next {D : CH.Digraph} {V : Finset ℕ} {q r k m u : ℕ} (L :
     (size : ∀ i, 1 ≤ i → i ≤ k → i ≠ m → (L i).card = r) (wide : (L m).card = r + 1)
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i-1), D p z = true)
+    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i - 1), D p z = true)
     {j x : ℕ} (j1 : 1 ≤ j) (jm : j ≤ m) (xm : x ∈ L j) :
     ∀ z ∈ L (m+1), ∃ n, n ≤ max (m - j) r + 2 ∧ Walk D V x z n := by
   have rq : r + 2 ≤ q := by omega
@@ -1289,7 +1289,7 @@ theorem unit_above {D : CH.Digraph} {V : Finset ℕ} {q r k m u : ℕ} (L : ℕ 
     (size : ∀ i, 1 ≤ i → i ≤ k → i ≠ m → (L i).card = r) (wide : (L m).card = r + 1)
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i-1), D p z = true) :
+    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i - 1), D p z = true) :
     ∀ i, m < i → i ≤ k → ∀ v ∈ L i, ∀ j, j < i → ∀ x ∈ L j, ¬ D v x = true := by
   intro i
   induction i using Nat.strong_induction_on with
@@ -1331,7 +1331,7 @@ theorem unit_back {D : CH.Digraph} {V : Finset ℕ} {q r k m u : ℕ} (L : ℕ �
     (size : ∀ i, 1 ≤ i → i ≤ k → i ≠ m → (L i).card = r) (wide : (L m).card = r + 1)
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i-1), D p z = true) :
+    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i - 1), D p z = true) :
     ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ j, j < i → ∀ x ∈ L j, D v x = true →
       i = m ∧ j = m - 1 := by
   intro i hi ik v vm j ji x xj arc
@@ -1358,7 +1358,7 @@ theorem unit_payment {D : CH.Digraph} {V : Finset ℕ} {q r k m u : ℕ} (L : �
     (size : ∀ i, 1 ≤ i → i ≤ k → i ≠ m → (L i).card = r) (wide : (L m).card = r + 1)
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i-1), D p z = true) :
+    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i - 1), D p z = true) :
     r ≤ (L (k+1)).card := by
   rcases eq_or_lt_of_le mk with e | lt
   · subst e
@@ -1428,8 +1428,8 @@ theorem flat_restart {D : CH.Digraph} {V : Finset ℕ} {r : ℕ} (L : ℕ → Fi
     (size : ∀ l, a ≤ l → l ≤ t → (L l).card ≤ r)
     (rank : ∀ l, a ≤ l → l < t → ∀ x ∈ L l, ∀ w ∈ L l, D x w = true → h l x < h l w)
     (quota : ∀ l, a ≤ l → l < t → ∀ v ∈ L l, r ≤ (outN D V v).card)
-    (step : ∀ l, a ≤ l → l < t → ∀ v ∈ L l, outN D V v ⊆ L l ∪ L (l+1))
-    (start : ∃ z ∈ L a, Near D V y (o+1) z ∧ (above (h a) (L a) z).card = 0)
+    (step : ∀ l, a ≤ l → l < t → ∀ v ∈ L l, outN D V v ⊆ L l ∪ L (l + 1))
+    (start : ∃ z ∈ L a, Near D V y (o + 1) z ∧ (above (h a) (L a) z).card = 0)
     {z : ℕ} (hz : z ∈ L t) : Near D V y (max (o + (t - a) + 1) r) z := by
   classical
   have F : Flat D V (shiftL L a o) (fun l => h (a + (l - o))) r (o + (t - a))
@@ -1472,8 +1472,8 @@ theorem flat_restart_free {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (L : ℕ
     (hat : a < t)
     (size : ∀ l, a ≤ l → l ≤ t → (L l).card = r)
     (quota : ∀ l, a ≤ l → l < t → ∀ v ∈ L l, r ≤ (outN D V v).card)
-    (step : ∀ l, a ≤ l → l < t → ∀ v ∈ L l, outN D V v ⊆ L l ∪ L (l+1))
-    (all : ∀ z ∈ L a, Near D V y (o+1) z)
+    (step : ∀ l, a ≤ l → l < t → ∀ v ∈ L l, outN D V v ⊆ L l ∪ L (l + 1))
+    (all : ∀ z ∈ L a, Near D V y (o + 1) z)
     {z : ℕ} (hz : z ∈ L t) : Near D V y (max (o + (t - a) + 1) r) z := by
   classical
   have ranks : ∀ l, ∃ h : ℕ → ℕ, (a ≤ l ∧ l ≤ t) →
@@ -1507,9 +1507,9 @@ theorem unit_low_band {D : CH.Digraph} {V : Finset ℕ} {q r k m u : ℕ} (L : �
     (size : ∀ i, 1 ≤ i → i ≤ k → i ≠ m → (L i).card = r)
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i-1), D p z = true)
+    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i - 1), D p z = true)
     {i : ℕ} (mi : m < i) (ik : i ≤ k)
-    (clean : ∀ l, m < l → l < i → ∀ w ∈ L l, outN D V w ⊆ L l ∪ L (l+1))
+    (clean : ∀ l, m < l → l < i → ∀ w ∈ L l, outN D V w ⊆ L l ∪ L (l + 1))
     {v j x : ℕ} (vm : v ∈ L i) (j1 : 1 ≤ j) (jr : j + r ≤ m) (xj : x ∈ L j) :
     ¬ D v x = true := by
   intro arc
@@ -1547,10 +1547,10 @@ arcs from `L k` never land in `L 0 … L (k-2)`, and heads of `L k` lie in `L 0 
 
 theorem loc_far_le {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r2 : 2 ≤ r) (rq : r + 2 ≤ q) (k2 : 2 ≤ k)
-    (prev : (L (k-1)).card = r) (wide : (L k).card = r + 1)
-    (qprev : ∀ v ∈ L (k-1), r ≤ (outN D V v).card)
-    (keep : ∀ v ∈ L (k-1), outN D V v ⊆ L (k-1) ∪ L k)
-    {x : ℕ} (xm : x ∈ L (k-1)) (M : Finset ℕ) (Mk : M ⊆ L k)
+    (prev : (L (k - 1)).card = r) (wide : (L k).card = r + 1)
+    (qprev : ∀ v ∈ L (k - 1), r ≤ (outN D V v).card)
+    (keep : ∀ v ∈ L (k - 1), outN D V v ⊆ L (k - 1) ∪ L k)
+    {x : ℕ} (xm : x ∈ L (k - 1)) (M : Finset ℕ) (Mk : M ⊆ L k)
     (far : ∀ z ∈ M, ¬ ∃ m, m ≤ max (1+1) r ∧ Walk D V x z m) : M.card ≤ 1 := by
   have := flat_excess_free (q := q) (r := r) (t := 1) (y := x) (fun l => L (k - 1 + l))
     (fun l => if l = 0 then 0 else 1) (fun _ => 0) free (fun l => sub _) le_rfl
@@ -1579,10 +1579,10 @@ theorem loc_far_le {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → 
 open Classical in
 theorem loc_far {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r2 : 2 ≤ r) (rq : r + 2 ≤ q) (k2 : 2 ≤ k)
-    (prev : (L (k-1)).card = r) (wide : (L k).card = r + 1)
-    (qprev : ∀ v ∈ L (k-1), r ≤ (outN D V v).card)
-    (keep : ∀ v ∈ L (k-1), outN D V v ⊆ L (k-1) ∪ L k)
-    {x : ℕ} (xm : x ∈ L (k-1)) :
+    (prev : (L (k - 1)).card = r) (wide : (L k).card = r + 1)
+    (qprev : ∀ v ∈ L (k - 1), r ≤ (outN D V v).card)
+    (keep : ∀ v ∈ L (k - 1), outN D V v ⊆ L (k - 1) ∪ L k)
+    {x : ℕ} (xm : x ∈ L (k - 1)) :
     ((L k).filter (fun z => ¬ ∃ n, n ≤ r ∧ Walk D V x z n)).card ≤ 1 := by
   have hmax : max (1+1) r = r := max_eq_right (by omega)
   exact loc_far_le L free sub r2 rq k2 prev wide qprev keep xm _ (filter_subset _ _)
@@ -1590,10 +1590,10 @@ theorem loc_far {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Fin
 
 theorem loc_load {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r2 : 2 ≤ r) (rq : r + 2 ≤ q) (k2 : 2 ≤ k)
-    (prev : (L (k-1)).card = r) (wide : (L k).card = r + 1)
-    (qprev : ∀ v ∈ L (k-1), r ≤ (outN D V v).card)
-    (keep : ∀ v ∈ L (k-1), outN D V v ⊆ L (k-1) ∪ L k)
-    {x : ℕ} (xm : x ∈ L (k-1)) :
+    (prev : (L (k - 1)).card = r) (wide : (L k).card = r + 1)
+    (qprev : ∀ v ∈ L (k - 1), r ≤ (outN D V v).card)
+    (keep : ∀ v ∈ L (k - 1), outN D V v ⊆ L (k - 1) ∪ L k)
+    {x : ℕ} (xm : x ∈ L (k - 1)) :
     ((L k).filter (fun s => D s x = true ∨ ∃ s' ∈ L k, D s s' = true ∧ D s' x = true)).card ≤ 1 := by
   classical
   apply loc_far_le L free sub r2 rq k2 prev wide qprev keep xm _ (filter_subset _ _)
@@ -1607,9 +1607,9 @@ theorem loc_load {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Fi
 
 theorem loc_noIn {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r2 : 2 ≤ r) (rq : r + 2 ≤ q) (k2 : 2 ≤ k)
-    (prev : (L (k-1)).card = r) (wide : (L k).card = r + 1)
-    (qprev : ∀ v ∈ L (k-1), r ≤ (outN D V v).card)
-    (keep : ∀ v ∈ L (k-1), outN D V v ⊆ L (k-1) ∪ L k) :
+    (prev : (L (k - 1)).card = r) (wide : (L k).card = r + 1)
+    (qprev : ∀ v ∈ L (k - 1), r ≤ (outN D V v).card)
+    (keep : ∀ v ∈ L (k - 1), outN D V v ⊆ L (k - 1) ∪ L k) :
     ∀ s ∈ L k, ∀ x ∈ L (k-1), D s x = true → ∀ w ∈ L k, ¬ D w s = true := by
   classical
   intro s sm x xm arc w wm ws
@@ -1629,9 +1629,9 @@ theorem loc_noIn {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Fi
 
 theorem loc_inj {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r2 : 2 ≤ r) (rq : r + 2 ≤ q) (k2 : 2 ≤ k)
-    (prev : (L (k-1)).card = r) (wide : (L k).card = r + 1)
-    (qprev : ∀ v ∈ L (k-1), r ≤ (outN D V v).card)
-    (keep : ∀ v ∈ L (k-1), outN D V v ⊆ L (k-1) ∪ L k) :
+    (prev : (L (k - 1)).card = r) (wide : (L k).card = r + 1)
+    (qprev : ∀ v ∈ L (k - 1), r ≤ (outN D V v).card)
+    (keep : ∀ v ∈ L (k - 1), outN D V v ⊆ L (k - 1) ∪ L k) :
     ∀ x ∈ L (k-1), ∀ s₁ ∈ L k, ∀ s₂ ∈ L k, D s₁ x = true → D s₂ x = true → s₁ = s₂ := by
   classical
   intro x xm s₁ m₁ s₂ m₂ a₁ a₂
@@ -1663,9 +1663,9 @@ theorem loc_heads {D : CH.Digraph} {V : Finset ℕ} {k : ℕ} (L : ℕ → Finse
 
 theorem loc_clean_of_in {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r2 : 2 ≤ r) (rq : r + 2 ≤ q) (k2 : 2 ≤ k)
-    (prev : (L (k-1)).card = r) (wide : (L k).card = r + 1)
-    (qprev : ∀ v ∈ L (k-1), r ≤ (outN D V v).card)
-    (keep : ∀ v ∈ L (k-1), outN D V v ⊆ L (k-1) ∪ L k)
+    (prev : (L (k - 1)).card = r) (wide : (L k).card = r + 1)
+    (qprev : ∀ v ∈ L (k - 1), r ≤ (outN D V v).card)
+    (keep : ∀ v ∈ L (k - 1), outN D V v ⊆ L (k - 1) ∪ L k)
     (low : ∀ s ∈ L k, ∀ j, j + 2 ≤ k → ∀ x ∈ L j, ¬ D s x = true)
     (stepk : ∀ v ∈ L k, ∀ x ∈ outN D V v, ∃ j, j ≤ k + 1 ∧ x ∈ L j) :
     ∀ s ∈ L k, (∀ w ∈ L k, ¬ D s w = true) → (∃ w ∈ L k, D w s = true) →
@@ -1680,9 +1680,9 @@ theorem loc_clean_of_in {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ
 
 theorem loc_clean_of_arc {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r2 : 2 ≤ r) (rq : r + 2 ≤ q) (k2 : 2 ≤ k)
-    (prev : (L (k-1)).card = r) (wide : (L k).card = r + 1)
-    (qprev : ∀ v ∈ L (k-1), r ≤ (outN D V v).card)
-    (keep : ∀ v ∈ L (k-1), outN D V v ⊆ L (k-1) ∪ L k)
+    (prev : (L (k - 1)).card = r) (wide : (L k).card = r + 1)
+    (qprev : ∀ v ∈ L (k - 1), r ≤ (outN D V v).card)
+    (keep : ∀ v ∈ L (k - 1), outN D V v ⊆ L (k - 1) ∪ L k)
     (low : ∀ s ∈ L k, ∀ j, j + 2 ≤ k → ∀ x ∈ L j, ¬ D s x = true)
     (stepk : ∀ v ∈ L k, ∀ x ∈ outN D V v, ∃ j, j ≤ k + 1 ∧ x ∈ L j)
     (hA : ∃ a ∈ L k, ∃ b ∈ L k, D a b = true) :
@@ -1704,9 +1704,9 @@ theorem loc_clean_of_arc {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : �
 /-- **Clean vertex in a unit-wide layer** (local hypotheses only). -/
 theorem loc_clean_exists {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r2 : 2 ≤ r) (rq : r + 2 ≤ q) (k2 : 2 ≤ k)
-    (prev : (L (k-1)).card = r) (wide : (L k).card = r + 1)
-    (qprev : ∀ v ∈ L (k-1), r ≤ (outN D V v).card)
-    (keep : ∀ v ∈ L (k-1), outN D V v ⊆ L (k-1) ∪ L k)
+    (prev : (L (k - 1)).card = r) (wide : (L k).card = r + 1)
+    (qprev : ∀ v ∈ L (k - 1), r ≤ (outN D V v).card)
+    (keep : ∀ v ∈ L (k - 1), outN D V v ⊆ L (k - 1) ∪ L k)
     (low : ∀ s ∈ L k, ∀ j, j + 2 ≤ k → ∀ x ∈ L j, ¬ D s x = true)
     (stepk : ∀ v ∈ L k, ∀ x ∈ outN D V v, ∃ j, j ≤ k + 1 ∧ x ∈ L j) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) := by
@@ -1736,12 +1736,12 @@ theorem loc_clean_exists {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : �
 
 theorem loc_cs_prev {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r2 : 2 ≤ r) (rq : r + 2 ≤ q) (k2 : 2 ≤ k)
-    (prev : (L (k-1)).card = r) (wide : (L k).card = r + 1)
-    (qprev : ∀ v ∈ L (k-1), r ≤ (outN D V v).card)
-    (keep : ∀ v ∈ L (k-1), outN D V v ⊆ L (k-1) ∪ L k)
+    (prev : (L (k - 1)).card = r) (wide : (L k).card = r + 1)
+    (qprev : ∀ v ∈ L (k - 1), r ≤ (outN D V v).card)
+    (keep : ∀ v ∈ L (k - 1), outN D V v ⊆ L (k - 1) ∪ L k)
     (low : ∀ s ∈ L k, ∀ j, j + 2 ≤ k → ∀ x ∈ L j, ¬ D s x = true)
     (stepk : ∀ v ∈ L k, ∀ x ∈ outN D V v, ∃ j, j ≤ k + 1 ∧ x ∈ L j)
-    {x : ℕ} (xm : x ∈ L (k-1)) :
+    {x : ℕ} (xm : x ∈ L (k - 1)) :
     ∃ c ∈ L k, outN D V c ⊆ L (k+1) ∧ ∃ n, n ≤ r + 1 ∧ Walk D V x c n := by
   classical
   obtain ⟨c0, c0m, c0c⟩ := loc_clean_exists L free sub r2 rq k2 prev wide qprev keep low stepk
@@ -1797,9 +1797,9 @@ theorem loc_cs_prev {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ →
 
 theorem loc_cs_cur {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r2 : 2 ≤ r) (rq : r + 2 ≤ q) (k2 : 2 ≤ k)
-    (prev : (L (k-1)).card = r) (wide : (L k).card = r + 1)
-    (qprev : ∀ v ∈ L (k-1), r ≤ (outN D V v).card)
-    (keep : ∀ v ∈ L (k-1), outN D V v ⊆ L (k-1) ∪ L k)
+    (prev : (L (k - 1)).card = r) (wide : (L k).card = r + 1)
+    (qprev : ∀ v ∈ L (k - 1), r ≤ (outN D V v).card)
+    (keep : ∀ v ∈ L (k - 1), outN D V v ⊆ L (k - 1) ∪ L k)
     (low : ∀ s ∈ L k, ∀ j, j + 2 ≤ k → ∀ x ∈ L j, ¬ D s x = true)
     (stepk : ∀ v ∈ L k, ∀ x ∈ outN D V v, ∃ j, j ≤ k + 1 ∧ x ∈ L j)
     {x : ℕ} (xm : x ∈ L k) :
@@ -1834,18 +1834,18 @@ block `L j … L (m-1)` flat and forward-closed, reaches all of `L (m+1)` within
 `max (m - j) r + 2`. -/
 theorem loc_reach_next {D : CH.Digraph} {V : Finset ℕ} {q r m : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r2 : 2 ≤ r) (rq : r + 2 ≤ q) (m2 : 2 ≤ m)
-    (prev : (L (m-1)).card = r) (wide : (L m).card = r + 1)
-    (qprev : ∀ v ∈ L (m-1), r ≤ (outN D V v).card)
-    (keep : ∀ v ∈ L (m-1), outN D V v ⊆ L (m-1) ∪ L m)
+    (prev : (L (m - 1)).card = r) (wide : (L m).card = r + 1)
+    (qprev : ∀ v ∈ L (m - 1), r ≤ (outN D V v).card)
+    (keep : ∀ v ∈ L (m - 1), outN D V v ⊆ L (m - 1) ∪ L m)
     (low : ∀ s ∈ L m, ∀ j, j + 2 ≤ m → ∀ x ∈ L j, ¬ D s x = true)
     (stepm : ∀ v ∈ L m, ∀ x ∈ outN D V v, ∃ j, j ≤ m + 1 ∧ x ∈ L j)
-    (qm : ∀ v ∈ L m, r ≤ (outN D V v).card) (next : (L (m+1)).card = r)
-    (predm : ∀ z ∈ L m, ∃ p ∈ L (m-1), D p z = true)
-    (predn : ∀ z ∈ L (m+1), ∃ p ∈ L m, D p z = true)
+    (qm : ∀ v ∈ L m, r ≤ (outN D V v).card) (next : (L (m + 1)).card = r)
+    (predm : ∀ z ∈ L m, ∃ p ∈ L (m - 1), D p z = true)
+    (predn : ∀ z ∈ L (m + 1), ∃ p ∈ L m, D p z = true)
     {j x : ℕ} (j1 : 1 ≤ j) (jm : j ≤ m)
     (blockS : ∀ l, j ≤ l → l < m → (L l).card = r)
     (blockQ : ∀ l, j ≤ l → l < m → ∀ v ∈ L l, r ≤ (outN D V v).card)
-    (blockK : ∀ l, j ≤ l → l < m → ∀ v ∈ L l, outN D V v ⊆ L l ∪ L (l+1))
+    (blockK : ∀ l, j ≤ l → l < m → ∀ v ∈ L l, outN D V v ⊆ L l ∪ L (l + 1))
     (xm : x ∈ L j) :
     ∀ z ∈ L (m+1), ∃ n, n ≤ max (m - j) r + 2 ∧ Walk D V x z n := by
   intro z zm
@@ -1875,13 +1875,13 @@ from a wide layer `L i` to `L (i-1)`. -/
 theorem multi_back {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r2 : 2 ≤ r) (rq : r + 2 ≤ q) (kq : k < q)
     (e : ℕ → ℕ) (unit : ∀ i, e i ≤ 1)
-    (sep : ∀ i, 1 ≤ i → i ≤ k → e i = 1 → 2 ≤ i ∧ e (i-1) = 0)
+    (sep : ∀ i, 1 ≤ i → i ≤ k → e i = 1 → 2 ≤ i ∧ e (i - 1) = 0)
     (slackW : ∀ i, 1 ≤ i → i ≤ k → e i = 1 → r + (k - i) + 2 ≤ q)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i ≤ k → (L i).card = r + e i)
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i-1), D p z = true) :
+    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i - 1), D p z = true) :
     ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ j, j < i → ∀ x ∈ L j, D v x = true →
       e i = 1 ∧ j = i - 1 := by
   classical
@@ -1984,13 +1984,13 @@ theorem multi_payment {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r2 : 2 ≤ r) (rq : r + 2 ≤ q) (k1 : 1 ≤ k)
     (kq : k < q)
     (e : ℕ → ℕ) (unit : ∀ i, e i ≤ 1)
-    (sep : ∀ i, 1 ≤ i → i ≤ k → e i = 1 → 2 ≤ i ∧ e (i-1) = 0)
+    (sep : ∀ i, 1 ≤ i → i ≤ k → e i = 1 → 2 ≤ i ∧ e (i - 1) = 0)
     (slackW : ∀ i, 1 ≤ i → i ≤ k → e i = 1 → r + (k - i) + 2 ≤ q)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i ≤ k → (L i).card = r + e i)
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i-1), D p z = true) :
+    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i - 1), D p z = true) :
     r ≤ (L (k+1)).card := by
   have mb := multi_back L free sub r2 rq kq e unit sep slackW depth size quota step pred
   by_cases ek : e k = 1
@@ -2074,7 +2074,7 @@ theorem top_tail_anc {D : CH.Digraph} {V : Finset ℕ} {q r k u e : ℕ} (L : �
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card = r + e)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    {x s : ℕ} (xm : x ∈ L (k-1)) (arc : D s x = true) :
+    {x s : ℕ} (xm : x ∈ L (k - 1)) (arc : D s x = true) :
     ((L k).filter (fun z => ∃ p', p' ≤ e ∧ Walk D (L k) z s p')).card ≤ e := by
   apply top_far_le L free sub (by omega) k2 kq depth size wide quota step xm _ (filter_subset _ _)
   intro z zm ⟨n, hn, w⟩
@@ -2094,7 +2094,7 @@ theorem top_tail_short {D : CH.Digraph} {V : Finset ℕ} {q r k u e : ℕ} (L : 
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card = r + e)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    {x s : ℕ} (xm : x ∈ L (k-1)) (arc : D s x = true) :
+    {x s : ℕ} (xm : x ∈ L (k - 1)) (arc : D s x = true) :
     ∀ w ∈ L k, ¬ Walk D (L k) w s e := by
   classical
   intro w wm wk
@@ -2138,8 +2138,8 @@ theorem top_clean_close {D : CH.Digraph} {V : Finset ℕ} {q r k u e : ℕ} (L :
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card = r + e)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
-    (close : ∃ σ ∈ L (k-1), ∀ y ∈ L (k-1), (∃ s ∈ L k, D s y = true) →
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
+    (close : ∃ σ ∈ L (k - 1), ∀ y ∈ L (k - 1), (∃ s ∈ L k, D s y = true) →
       ∃ n, n ≤ q - r - e ∧ Walk D V y σ n) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) := by
   classical
@@ -2192,8 +2192,8 @@ theorem top_clean_single {D : CH.Digraph} {V : Finset ℕ} {q r k u e : ℕ} (L 
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card = r + e)
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
-    (one : ∃ y₀ ∈ L (k-1), ∀ s ∈ L k, ∀ y ∈ L (k-1), D s y = true → y = y₀) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
+    (one : ∃ y₀ ∈ L (k - 1), ∀ s ∈ L k, ∀ y ∈ L (k - 1), D s y = true → y = y₀) :
     r ≤ (L (k+1)).card := by
   obtain ⟨y₀, y₀m, hy₀⟩ := one
   obtain ⟨z, zm, hz⟩ := top_clean_close L free sub r2 rq hq k2 kq depth size wide
@@ -2246,7 +2246,7 @@ theorem degree_payment {D : CH.Digraph} {V : Finset ℕ} {q r k u e d : ℕ} (L 
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card = r + e)
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
     (deg : ∀ v ∈ L k, (outN D (L k) v).card ≤ d) :
     r + 1 ≤ (L (k+1)).card + d + e := by
   classical
@@ -2283,7 +2283,7 @@ theorem ham_payment {D : CH.Digraph} {V : Finset ℕ} {q r k u e : ℕ} (L : ℕ
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card = r + e)
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
     (cyc : ∀ v ∈ L k, (outN D (L k) v).card = 1) :
     r ≤ (L (k+1)).card + e := by
   have := degree_payment (d := 1) L free sub r2 rq k2 kq e1 depth size wide quota step pred
@@ -2298,7 +2298,7 @@ section Cycle
 variable {D : CH.Digraph} {W : Finset ℕ} {F : ℕ → ℕ} {g : ℕ}
 
 /-- Along a periodic arc sequence `F`, a walk of length `d` from `F n` to `F (n + d)`. -/
-theorem F_walk (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true) :
+theorem F_walk (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true) :
     ∀ n d, Walk D W (F n) (F (n + d)) d := by
   intro n d
   induction d with
@@ -2308,7 +2308,7 @@ theorem F_walk (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true) :
     simpa [Nat.add_assoc] using this
 
 /-- `F` is injective on windows shorter than the minimal closed-walk length `g`. -/
-theorem F_inj (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
+theorem F_inj (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true)
     (minw : ∀ c ℓ, 1 ≤ ℓ → ℓ < g → ¬ Walk D W c c ℓ) {x y : ℕ} (xy : x < y) (yx : y < x + g) :
     F x ≠ F y := by
   intro e
@@ -2317,7 +2317,7 @@ theorem F_inj (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
   exact minw _ _ (by omega) (by omega) w
 
 /-- Equal values of `F` at indices `≤ g + 1` differ by `0` or `g`. -/
-theorem F_eq (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
+theorem F_eq (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true)
     (minw : ∀ c ℓ, 1 ≤ ℓ → ℓ < g → ¬ Walk D W c c ℓ) (per : ∀ n, F (n + g) = F n) (g2 : 2 ≤ g)
     {x y : ℕ} (e : F x = F y) (hx : x ≤ g + 1) (hy : y ≤ g + 1) :
     x = y ∨ x = y + g ∨ y = x + g := by
@@ -2339,7 +2339,7 @@ theorem F_eq (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
 
 /-- **Reach along the cycle.** If `F i` reaches a cycle vertex `w` by a walk of length `ℓ ≥ 1`,
 then `w = F (i + d)` for some `1 ≤ d ≤ ℓ`. -/
-theorem F_reach (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
+theorem F_reach (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true)
     (minw : ∀ c ℓ, 1 ≤ ℓ → ℓ < g → ¬ Walk D W c c ℓ) (per : ∀ n, F (n + g) = F n)
     {i ℓ w : ℕ} (ig : i < g) (wc : ∃ j, j < g ∧ F j = w) (wk : Walk D W (F i) w ℓ) (l1 : 1 ≤ ℓ) :
     ∃ d, 1 ≤ d ∧ d ≤ ℓ ∧ F (i + d) = w := by
@@ -2574,10 +2574,10 @@ theorem clean_vertex {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ 
     (kq : k < q)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ q)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) := by
   classical
   by_contra hno
@@ -2615,10 +2615,10 @@ theorem clean_payment {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ
     (kq : k < q)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ q)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true) :
     r ≤ (L (k+1)).card := by
   obtain ⟨z, zm, hz⟩ := clean_vertex L free sub r3 rq k2 kq depth size narrow disj
     (fun i a b => quota i a b.le) step pred
@@ -2686,12 +2686,12 @@ theorem local_lcv {D : CH.Digraph} {q r : ℕ} {B : Finset ℕ} (r3 : 3 ≤ r) (
 `L (k-1) ∪ L k ∪ L (k+1)` with out-degree `≥ r`: `r ≤ |L (k+1)| + a`. -/
 theorem wide_below_payment {D : CH.Digraph} {V : Finset ℕ} {q r k a : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r3 : 3 ≤ r) (rq : r ≤ q)
-    (wideP : (L (k-1)).card = r + a) (hAq : (L (k-1)).card ≤ q) (narrow : (L k).card ≤ q)
-    (disj : Disjoint (L (k-1)) (L k))
-    (quotaP : ∀ v ∈ L (k-1), r ≤ (outN D V v).card)
-    (keepP : ∀ v ∈ L (k-1), outN D V v ⊆ L (k-1) ∪ L k)
+    (wideP : (L (k - 1)).card = r + a) (hAq : (L (k - 1)).card ≤ q) (narrow : (L k).card ≤ q)
+    (disj : Disjoint (L (k - 1)) (L k))
+    (quotaP : ∀ v ∈ L (k - 1), r ≤ (outN D V v).card)
+    (keepP : ∀ v ∈ L (k - 1), outN D V v ⊆ L (k - 1) ∪ L k)
     (quotaK : ∀ v ∈ L k, r ≤ (outN D V v).card)
-    (headsK : ∀ v ∈ L k, outN D V v ⊆ (L (k-1) ∪ L k) ∪ L (k+1)) :
+    (headsK : ∀ v ∈ L k, outN D V v ⊆ (L (k - 1) ∪ L k) ∪ L (k + 1)) :
     r ≤ (L (k+1)).card + a := by
   classical
   by_contra hlt
@@ -2810,7 +2810,7 @@ theorem ch_lawU_unit {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ 
     intro i _ _ h
     simp only [he] at h ⊢
     split_ifs at h with h1
-    · subst h1; refine ⟨by omega, ?_⟩; rw [if_neg (by omega)]
+    · subst h1; refine ⟨by omega, ?_⟩; rw [ite_eq_right (by omega)]
   have slackW : ∀ i, 1 ≤ i → i ≤ k → e i = 1 → r + (k - i) + 2 ≤ q := by
     intro i _ _ h
     simp only [he] at h
@@ -2826,13 +2826,13 @@ theorem ch_lawU_unit {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ 
       · exact mem_union_left _ yj
       · exact mem_union_right _ yj
     · have := (mb i i1 ik v vm j (by omega) y yj (mem_outN.mp ym).2).1
-      simp only [he, if_neg ine] at this
+      simp only [he, ite_eq_right ine] at this
       omega
   have sz : ∀ i, 1 ≤ i → i ≤ k → i ≠ k - 1 → (L i).card = r := by
-    intro i a b c; rw [size i a b, if_neg c]; rfl
+    intro i a b c; rw [size i a b, ite_eq_right c]; rfl
   refine ch_lawU (a := 1) L free sub ch k3 (by omega) disj u0
     (sz (k-2) (by omega) (by omega) (by omega))
-    (by rw [size (k-1) (by omega) (by omega), if_pos rfl])
+    (by rw [size (k-1) (by omega) (by omega), ite_eq_left rfl])
     (by rw [sz k (by omega) le_rfl (by omega)]; omega)
     (quota (k-2) (by omega) (by omega)) (quota (k-1) (by omega) (by omega))
     (quota k (by omega) le_rfl) ?_ ?_ ?_
@@ -2865,7 +2865,7 @@ theorem top2_back_low {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ
     (size : ∀ i, 1 ≤ i → i + 1 < k → (L i).card = r)
     (quota : ∀ i, 1 ≤ i → i + 1 < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i + 1 < k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i-1), D p z = true) :
+    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i - 1), D p z = true) :
     ∀ v ∈ L k, ∀ j, j + 3 ≤ k → ∀ x ∈ L j, ¬ D v x = true := by
   have keep := noBack_lt (k := k - 1) L free sub (by omega) (by omega)
     (fun i hi => depth i (by omega)) (fun i a b => size i a (by omega))
@@ -2950,7 +2950,7 @@ theorem ch_lawU_wide {D : CH.Digraph} {V : Finset ℕ} {q r k u a : ℕ} (L : �
 length `d`. -/
 theorem pred_chain {D : CH.Digraph} {V : Finset ℕ} {k : ℕ} (L : ℕ → Finset ℕ)
     (sub : ∀ i, L i ⊆ V)
-    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i-1), D p z = true) (l : ℕ) :
+    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i - 1), D p z = true) (l : ℕ) :
     ∀ d, l + d ≤ k → ∀ z ∈ L (l + d), ∃ p ∈ L l, Walk D V p z d := by
   intro d
   induction d with
@@ -2972,7 +2972,7 @@ theorem run_back_low {D : CH.Digraph} {V : Finset ℕ} {q r k m u : ℕ} (L : �
     (size : ∀ i, 1 ≤ i → i < m → (L i).card = r)
     (quota : ∀ i, 1 ≤ i → i < m → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i < m → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i-1), D p z = true) :
+    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i - 1), D p z = true) :
     ∀ i, m ≤ i → i ≤ k → ∀ v ∈ L i, ∀ j, j + 2 ≤ m → ∀ x ∈ L j, ¬ D v x = true := by
   have keep := noBack_lt (k := m) L free sub (by omega) (by omega)
     (fun i hi => depth i (by omega)) size quota step
@@ -3135,10 +3135,10 @@ theorem cv_no_deep {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ �
     (kq : k < q)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ q)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (nodeep : ∀ b ∈ L k, ¬ outN D V b ⊆ L (k+1) → ∃ y ∈ outN D V b, y ∈ L (k-1) ∪ L k) :
+    (nodeep : ∀ b ∈ L k, ¬ outN D V b ⊆ L (k+1) → ∃ y ∈ outN D V b, y ∈ L (k - 1) ∪ L k) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) := by
   classical
   by_contra hno
@@ -3370,13 +3370,13 @@ theorem cv_deep {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ → F
     (kq : k < q)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ q)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (T : Finset ℕ) (hT : T = (L k).filter (fun z => ∀ y ∈ outN D V z, y ∉ L (k-1) ∪ L k))
-    (hdef : ∑ a ∈ L (k-1), (outN D V a ∩ T).card + 1 ≤ r)
+    (T : Finset ℕ) (hT : T = (L k).filter (fun z => ∀ y ∈ outN D V z, y ∉ L (k - 1) ∪ L k))
+    (hdef : ∑ a ∈ L (k - 1), (outN D V a ∩ T).card + 1 ≤ r)
     (hin : ∀ z ∈ L k \ T, ¬ outN D V z ⊆ L (k+1) →
-      ∃ y ∈ outN D V z, y ∈ L (k-1) ∪ (L k \ T)) :
+      ∃ y ∈ outN D V z, y ∈ L (k - 1) ∪ (L k \ T)) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) := by
   classical
   by_contra hno
@@ -3429,12 +3429,12 @@ theorem cv_closed {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ →
     (kq : k < q)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ q)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
     (H1 : ∀ T ⊆ L k, (∀ t ∈ T, ¬ outN D V t ⊆ L (k+1)) →
-      (∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k-1) ∪ (L k \ T)) →
-      ∑ a ∈ L (k-1), (outN D V a ∩ T).card + 1 ≤ r) :
+      (∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k - 1) ∪ (L k \ T)) →
+      ∑ a ∈ L (k - 1), (outN D V a ∩ T).card + 1 ≤ r) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) := by
   classical
   by_contra hno
@@ -3515,7 +3515,7 @@ theorem forward_walk {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ �
     (free : QFree D V q) (q1 : 1 ≤ q) (r1 : 1 ≤ r)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keep : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
+    (keep : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
     {j : ℕ} (j1 : 1 ≤ j) :
     ∀ d, j + d ≤ k - 1 → ∀ x ∈ L j, ∃ y ∈ L (j + d), Walk D V x y d := by
   classical
@@ -3551,11 +3551,11 @@ theorem cv_s1 {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ → Fin
     (kq : k < q)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ q)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
     (Tsmall : ∀ T ⊆ L k, (∀ t ∈ T, ¬ outN D V t ⊆ L (k+1)) →
-      (∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k-1) ∪ (L k \ T)) → T.card ≤ 1) :
+      (∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k - 1) ∪ (L k \ T)) → T.card ≤ 1) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) := by
   classical
   have step' : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j :=
@@ -3619,9 +3619,9 @@ theorem tclosed_empty {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ q)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
     (T : Finset ℕ) (Tsub : T ⊆ L k) (Tnc : ∀ t ∈ T, ¬ outN D V t ⊆ L (k+1))
-    (Tcl : ∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k-1) ∪ (L k \ T)) : T = ∅ := by
+    (Tcl : ∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k - 1) ∪ (L k \ T)) : T = ∅ := by
   classical
   by_contra hne
   have low := top_back_low L free sub rq kq depth size quota (fun i a b => step i a b.le) pred
@@ -3651,7 +3651,7 @@ theorem tight_set {D : CH.Digraph} {V : Finset ℕ} {q r k j : ℕ} (L : ℕ →
     (kj : k - j + 1 ≤ r)
     (size : ∀ i, j ≤ i → i ≤ k - 1 → (L i).card = r)
     (quota : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
+    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
     {x : ℕ} (xm : x ∈ L j) :
     ∃ M ⊆ L (k-1), M.card ≤ 1 ∧ ∀ p ∈ L (k-1), p ∉ M → ∃ n, n ≤ r - 1 ∧ Walk D V x p n := by
   classical
@@ -3731,8 +3731,8 @@ theorem rigid_reach {D : CH.Digraph} {V : Finset ℕ} {q r k j : ℕ} (L : ℕ �
     (kj : k - j + 1 ≤ r)
     (size : ∀ i, j ≤ i → i ≤ k - 1 → (L i).card = r)
     (quota : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
-    {x p : ℕ} (xm : x ∈ L j) (pm : p ∈ L (k-1))
+    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
+    {x p : ℕ} (xm : x ∈ L j) (pm : p ∈ L (k - 1))
     (far : ¬ ∃ n, n ≤ r - 1 ∧ Walk D V x p n) :
     ∀ a ∈ L (k-1), a ≠ p → ∃ n, n ≤ k - 1 - j ∧ Walk D V x a n := by
   classical
@@ -3885,9 +3885,9 @@ theorem tsmall {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ → Fi
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ r + 1)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
     (T : Finset ℕ) (Tsub : T ⊆ L k) (Tnc : ∀ t ∈ T, ¬ outN D V t ⊆ L (k+1))
-    (Tcl : ∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k-1) ∪ (L k \ T)) : T.card ≤ 1 := by
+    (Tcl : ∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k - 1) ∪ (L k \ T)) : T.card ≤ 1 := by
   classical
   have kq : k < q := by omega
   have step' : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j :=
@@ -4004,10 +4004,10 @@ theorem cv_low {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ → Fi
     (kr : k ≤ r)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ r + 1)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) :=
   cv_s1 L free sub r3 rq k2 (by omega) depth size (by omega) disj quota step
     (fun T Tsub Tnc Tcl =>
@@ -4020,10 +4020,10 @@ theorem cv_slack1 {D : CH.Digraph} {V : Finset ℕ} {r k u : ℕ} (L : ℕ → F
     (kq : k < r + 1)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ r + 1)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) :=
   cv_low L free sub r3 (by omega) k2 (by omega) depth size narrow disj quota step pred
 
@@ -4039,8 +4039,8 @@ theorem rigid_reach2 {D : CH.Digraph} {V : Finset ℕ} {q r k j : ℕ} (L : ℕ 
     (kj : k - j + 2 ≤ r)
     (size : ∀ i, j ≤ i → i ≤ k - 1 → (L i).card = r)
     (quota : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
-    {x p : ℕ} (xm : x ∈ L j) (pm : p ∈ L (k-1))
+    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
+    {x p : ℕ} (xm : x ∈ L j) (pm : p ∈ L (k - 1))
     (far : ¬ ∃ n, n ≤ r - 2 ∧ Walk D V x p n) :
     ∃ p₂, ∀ a ∈ L (k-1), a ≠ p → (∃ n, n ≤ r - 2 ∧ Walk D V x a n) ∧
       (a ≠ p₂ → ∃ n, n ≤ r - 3 ∧ Walk D V x a n) := by
@@ -4245,11 +4245,11 @@ theorem tsmall_diag {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ �
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ r)
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keep : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
+    (keep : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
     (T : Finset ℕ) (Tsub : T ⊆ L k) (Tnc : ∀ t ∈ T, ¬ outN D V t ⊆ L (k+1))
-    (Tcl : ∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k-1) ∪ (L k \ T)) : T.card ≤ 1 := by
+    (Tcl : ∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k - 1) ∪ (L k \ T)) : T.card ≤ 1 := by
   classical
   -- at a sink of `G[T]`
   have pack : ∀ s ∈ T, (∀ z ∈ T, ¬ D s z = true) → ∃ y p p₂, y ∈ V ∧ D s y = true ∧
@@ -4385,12 +4385,12 @@ theorem tsmall_diag {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ �
 theorem cv_closed_k {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r3 : 3 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ q)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keep : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
+    (keep : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
     (H1 : ∀ T ⊆ L k, (∀ t ∈ T, ¬ outN D V t ⊆ L (k+1)) →
-      (∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k-1) ∪ (L k \ T)) →
-      ∑ a ∈ L (k-1), (outN D V a ∩ T).card + 1 ≤ r) :
+      (∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k - 1) ∪ (L k \ T)) →
+      ∑ a ∈ L (k - 1), (outN D V a ∩ T).card + 1 ≤ r) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) := by
   classical
   by_contra hno
@@ -4469,12 +4469,12 @@ theorem cv_s1_k {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ → F
     (kq : k + 1 ≤ q)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ q)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keep : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
+    (keep : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
     (Tsmall : ∀ T ⊆ L k, (∀ t ∈ T, ¬ outN D V t ⊆ L (k+1)) →
-      (∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k-1) ∪ (L k \ T)) → T.card ≤ 1) :
+      (∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k - 1) ∪ (L k \ T)) → T.card ≤ 1) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) := by
   classical
   refine cv_closed_k L free sub r3 rq k2 size narrow disj quota keep ?_
@@ -4530,11 +4530,11 @@ theorem cv_diag {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ → F
     (kr : k + 1 ≤ r)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ r)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keep : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
+    (keep : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) :=
   cv_s1_k L free sub r3 rq k2 (by omega) depth size (by omega) disj quota keep step
     (fun T Tsub Tnc Tcl =>
@@ -4775,8 +4775,8 @@ theorem climb {D : CH.Digraph} {V : Finset ℕ} {q r k j : ℕ} (L : ℕ → Fin
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r1 : 1 ≤ r) (rq : r ≤ q) (jk : j + 2 ≤ k)
     (size : ∀ i, j ≤ i → i ≤ k - 1 → (L i).card = r)
     (quota : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
-    (h0 : ℕ → ℕ) (hr : ∀ x ∈ L (k-2), ∀ w ∈ L (k-2), D x w = true → h0 x < h0 w)
+    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
+    (h0 : ℕ → ℕ) (hr : ∀ x ∈ L (k - 2), ∀ w ∈ L (k - 2), D x w = true → h0 x < h0 w)
     {x : ℕ} (xm : x ∈ L j) :
     (∃ v ∈ L (k-2), Near D V x (k-2-j) v ∧ (above h0 (L (k-2)) v).card + (k-1-j) ≤ r) ∨
     (∃ v ∈ L (k-2), Near D V x (k-1-j) v ∧ (above h0 (L (k-2)) v).card = 0) := by
@@ -4849,9 +4849,9 @@ theorem far_low {D : CH.Digraph} {V : Finset ℕ} {q r k j : ℕ} (L : ℕ → F
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r1 : 1 ≤ r) (rq : r ≤ q) (jk : j + 2 ≤ k)
     (size : ∀ i, j ≤ i → i ≤ k - 1 → (L i).card = r)
     (quota : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
-    (h0 : ℕ → ℕ) (hr : ∀ x ∈ L (k-2), ∀ w ∈ L (k-2), D x w = true → h0 x < h0 w)
-    {x p : ℕ} (xm : x ∈ L j) (pm : p ∈ L (k-1)) {N : ℕ} (hN : k - j ≤ N)
+    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
+    (h0 : ℕ → ℕ) (hr : ∀ x ∈ L (k - 2), ∀ w ∈ L (k - 2), D x w = true → h0 x < h0 w)
+    {x p : ℕ} (xm : x ∈ L j) (pm : p ∈ L (k - 1)) {N : ℕ} (hN : k - j ≤ N)
     (far : ¬ ∃ n, n ≤ N ∧ Walk D V x p n) :
     ∃ u ∈ L (k-2), ¬ D u p = true ∧ (above h0 (L (k-2)) u).card + N ≤ r := by
   classical
@@ -4882,10 +4882,10 @@ theorem fan_set {D : CH.Digraph} {V : Finset ℕ} {q r k j : ℕ} (L : ℕ → F
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r1 : 1 ≤ r) (rq : r ≤ q) (jk : j + 2 ≤ k)
     (size : ∀ i, j ≤ i → i ≤ k - 1 → (L i).card = r)
     (quota : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
-    (h0 : ℕ → ℕ) (hr : ∀ x ∈ L (k-2), ∀ w ∈ L (k-2), D x w = true → h0 x < h0 w)
-    (inj : ∀ x ∈ L (k-2), ∀ w ∈ L (k-2), h0 x = h0 w → x = w)
-    {x s : ℕ} (xm : x ∈ L j) (sA : s ∈ L (k-1)) (kj : k - j + 1 ≤ r)
+    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
+    (h0 : ℕ → ℕ) (hr : ∀ x ∈ L (k - 2), ∀ w ∈ L (k - 2), D x w = true → h0 x < h0 w)
+    (inj : ∀ x ∈ L (k - 2), ∀ w ∈ L (k - 2), h0 x = h0 w → x = w)
+    {x s : ℕ} (xm : x ∈ L j) (sA : s ∈ L (k - 1)) (kj : k - j + 1 ≤ r)
     (far : ¬ ∃ n, n ≤ r - 1 ∧ Walk D V x s n) :
     ∃ v0 ∈ L (k-2), r ≤ (above h0 (L (k-2)) v0).card + (k-1-j) ∧
       ∀ y ∈ L (k-2), h0 v0 ≤ h0 y → ∀ a ∈ L (k-1), a ≠ s → D y a = true := by
@@ -4921,11 +4921,11 @@ theorem cv_diag_tail {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ 
     (kr : k + 1 ≤ r)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ r)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keep : ∀ i, 1 ≤ i → i + 2 ≤ k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
+    (keep : ∀ i, 1 ≤ i → i + 2 ≤ k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) := by
   classical
   by_cases htail : ∃ s ∈ L (k-1), ∃ w ∈ outN D V s, ∃ j, j + 2 ≤ k ∧ w ∈ L j
@@ -5205,8 +5205,8 @@ theorem reach_up {D : CH.Digraph} {V : Finset ℕ} {r y : ℕ} (M : ℕ → Fins
     (ne : ∀ l, a ≤ l → l ≤ m → (M l).Nonempty)
     (sz : ∀ l, a < l → l ≤ m → (M l).card ≤ r)
     (stp : ∀ l, a ≤ l → l < m →
-      (∀ v ∈ M l, r ≤ (outN D V v).card ∧ outN D V v ⊆ M l ∪ M (l+1)) ∨
-      (∀ v ∈ M l, ∀ z ∈ M (l+1), D v z = true))
+      (∀ v ∈ M l, r ≤ (outN D V v).card ∧ outN D V v ⊆ M l ∪ M (l + 1)) ∨
+      (∀ v ∈ M l, ∀ z ∈ M (l + 1), D v z = true))
     (start : RInv D V r y (M a) (h a) d0) (fin : m - a + d0 + 1 ≤ r - 2) :
     ∃ x0 ∈ M m, Near D V y (r-2) x0 ∧ ∀ w ∈ M m, ¬ D x0 w = true := by
   have inv : ∀ t, a + t ≤ m → RInv D V r y (M (a+t)) (h (a+t)) (d0 + t) := by
@@ -5403,7 +5403,7 @@ theorem reach_next (H : DiagH D V L q r k u) {m j y : ℕ} (mk : m + 1 ≤ k)
     (IH : ∀ i, 1 ≤ i → i ≤ m → ∀ s ∈ L i, ¬ NT D V L i s → TF D V L i s)
     (j1 : 1 ≤ j) (jm : j ≤ m) (ym : y ∈ L j)
     (tl : ∃ i1, j ≤ i1 ∧ i1 ≤ m ∧ ∃ s1 ∈ L i1, ¬ NT D V L i1 s1)
-    (hnext : (L (m+1)).card ≤ r) :
+    (hnext : (L (m + 1)).card ≤ r) :
     ∀ z ∈ L (m+1), Near D V y (r-1) z := by
   classical
   have r3 := H.r3; have kr := H.kr; have rq := H.rq
@@ -5652,11 +5652,11 @@ end DiagH
 theorem tsmall_from {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} {L : ℕ → Finset ℕ}
     (H : DiagH D V L q r k u) (k2 : 2 ≤ k) (narrow : (L k).card ≤ r)
     {m0 : ℕ} (m01 : 1 ≤ m0) (m0k : m0 + 1 ≤ k)
-    (keep : ∀ i, m0 ≤ i → i < k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
+    (keep : ∀ i, m0 ≤ i → i < k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
     (noLow : ∀ z ∈ L k, ∀ y ∈ outN D V z, ∀ j, 1 ≤ j → j < m0 → y ∉ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
     (T : Finset ℕ) (Tsub : T ⊆ L k) (Tnc : ∀ t ∈ T, ¬ outN D V t ⊆ L (k+1))
-    (Tcl : ∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k-1) ∪ (L k \ T)) : T.card ≤ 1 := by
+    (Tcl : ∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k - 1) ∪ (L k \ T)) : T.card ≤ 1 := by
   classical
   have free := H.free; have sub := H.sub; have r3 := H.r3; have rq := H.rq; have kr := H.kr
   have depth := H.depth; have size := H.size; have quota := H.quota; have step := H.step
@@ -5797,12 +5797,12 @@ theorem tsmall_from {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} {L : ℕ �
 theorem cv_closed_top {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r3 : 3 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ q)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keepTop : ∀ v ∈ L (k-1), outN D V v ⊆ L (k-1) ∪ L (k-1+1))
+    (keepTop : ∀ v ∈ L (k - 1), outN D V v ⊆ L (k - 1) ∪ L (k - 1 + 1))
     (H1 : ∀ T ⊆ L k, (∀ t ∈ T, ¬ outN D V t ⊆ L (k+1)) →
-      (∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k-1) ∪ (L k \ T)) →
-      ∑ a ∈ L (k-1), (outN D V a ∩ T).card + 1 ≤ r) :
+      (∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k - 1) ∪ (L k \ T)) →
+      ∑ a ∈ L (k - 1), (outN D V a ∩ T).card + 1 ≤ r) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) := by
   classical
   by_contra hno
@@ -5878,12 +5878,12 @@ theorem cv_closed_top {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ �
 /-- **CV, small closed sets, forward-closed above `m0`, low heads excluded.** -/
 theorem cv_s1_from {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} {L : ℕ → Finset ℕ}
     (H : DiagH D V L q r k u) (k2 : 2 ≤ k) (narrow : (L k).card ≤ q)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     {m0 : ℕ} (m01 : 1 ≤ m0) (m0k : m0 + 1 ≤ k)
-    (keep : ∀ i, m0 ≤ i → i < k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
+    (keep : ∀ i, m0 ≤ i → i < k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
     (noLow : ∀ z ∈ L k, ∀ y ∈ outN D V z, ∀ j, 1 ≤ j → j < m0 → y ∉ L j)
     (Tsmall : ∀ T ⊆ L k, (∀ t ∈ T, ¬ outN D V t ⊆ L (k+1)) →
-      (∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k-1) ∪ (L k \ T)) → T.card ≤ 1) :
+      (∀ t ∈ T, ∀ y ∈ outN D V t, y ∉ L (k - 1) ∪ (L k \ T)) → T.card ≤ 1) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) := by
   classical
   have free := H.free; have sub := H.sub; have r3 := H.r3; have rq := H.rq; have kr := H.kr
@@ -5941,11 +5941,11 @@ theorem cv_s1_from {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} {L : ℕ �
 vertex of `L k` has a head in `L 1 … L (m0-1)`, `L k` has a clean vertex. -/
 theorem cv_diag_from {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} {L : ℕ → Finset ℕ}
     (H : DiagH D V L q r k u) (k2 : 2 ≤ k) (narrow : (L k).card ≤ r)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     {m0 : ℕ} (m01 : 1 ≤ m0) (m0k : m0 + 1 ≤ k)
-    (keep : ∀ i, m0 ≤ i → i < k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
+    (keep : ∀ i, m0 ≤ i → i < k → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
     (noLow : ∀ z ∈ L k, ∀ y ∈ outN D V z, ∀ j, 1 ≤ j → j < m0 → y ∉ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) :=
   cv_s1_from H k2 (narrow.trans H.rq) disj m01 m0k keep noLow
     (fun T Tsub Tnc Tcl => tsmall_from H k2 narrow m01 m0k keep noLow pred T Tsub Tnc Tcl)
@@ -5959,10 +5959,10 @@ theorem cv_diag_full {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ 
     (kr : k + 1 ≤ r)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ r)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) := by
   classical
   have H : DiagH D V L q r k u := ⟨free, sub, r3, rq, kr, depth, size, quota, step⟩
@@ -6078,7 +6078,7 @@ theorem periodic_of_closed {D : CH.Digraph} {X : Finset ℕ} {c g : ℕ} (g2 : 2
 
 /-- A periodic arc sequence with no shorter closed walk: its first `g` values are distinct. -/
 theorem cycle_card {D : CH.Digraph} {W : Finset ℕ} {F : ℕ → ℕ} {g : ℕ}
-    (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
+    (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true)
     (minw : ∀ c ℓ, 1 ≤ ℓ → ℓ < g → ¬ Walk D W c c ℓ) (per : ∀ n, F (n + g) = F n)
     (g2 : 2 ≤ g) : ((range g).image F).card = g := by
   rw [card_image_of_injOn, card_range]
@@ -6325,10 +6325,10 @@ theorem lawU_wide_nodeep {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : 
     (kr : k + 1 ≤ r)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card ≤ q + 1)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
     (nodeep : ∀ z ∈ L k, ∀ y ∈ outN D V z, ∀ j, j + 2 ≤ k → y ∉ L j) :
     ∃ z ∈ L k, (outN D V z \ L (k+1)).card ≤ 1 := by
   classical
@@ -6411,10 +6411,10 @@ theorem lawU_wide_nodeep_payment {D : CH.Digraph} {V : Finset ℕ} {q r k u : �
     (kr : k + 1 ≤ r)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card ≤ q + 1)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
     (nodeep : ∀ z ∈ L k, ∀ y ∈ outN D V z, ∀ j, j + 2 ≤ k → y ∉ L j) :
     r ≤ (L (k+1)).card + 1 := by
   classical
@@ -6449,10 +6449,10 @@ theorem lawU_wide_of_tsmall {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L
     (kr : k + 1 ≤ r)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card ≤ q + 1)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
     (Tsmall : ∀ T, WClosed D V L k T → T.card ≤ 1) :
     ∃ z ∈ L k, (outN D V z \ L (k+1)).card ≤ 1 := by
   classical
@@ -6595,10 +6595,10 @@ theorem tsmall_of_nodeep {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : 
     (kr : k + 1 ≤ r)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card ≤ q + 1)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
     (nodeep : ∀ z ∈ L k, ∀ y ∈ outN D V z, ∀ j, j + 2 ≤ k → y ∉ L j)
     (T : Finset ℕ) (TW : WClosed D V L k T) : T.card ≤ 1 := by
   classical
@@ -6648,10 +6648,10 @@ theorem lawU_wide_nodeep' {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L :
     (kr : k + 1 ≤ r)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card ≤ q + 1)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
     (nodeep : ∀ z ∈ L k, ∀ y ∈ outN D V z, ∀ j, j + 2 ≤ k → y ∉ L j) :
     ∃ z ∈ L k, (outN D V z \ L (k+1)).card ≤ 1 :=
   lawU_wide_of_tsmall L free sub r4 rq k2 kr depth size wide disj quota step pred
@@ -7051,8 +7051,8 @@ theorem core_wide {D : CH.Digraph} {q r : ℕ} {A B Z : Finset ℕ} (disj : Disj
               intro x xm
               rcases mem_insert.mp xm with rfl | h
               · simpa using inZ x zZ
-              · rw [mem_singleton.mp h, if_neg tz']; exact inI z zZ t tB tz)
-          rw [sum_insert (by simpa using tz'.symm), sum_singleton, if_pos rfl, if_neg tz']
+              · rw [mem_singleton.mp h, ite_eq_right tz']; exact inI z zZ t tB tz)
+          rw [sum_insert (by simpa using tz'.symm), sum_singleton, ite_eq_left rfl, ite_eq_right tz']
             at this
           omega
         · intro a aA
@@ -7241,10 +7241,10 @@ theorem core_wide {D : CH.Digraph} {q r : ℕ} {A B Z : Finset ℕ} (disj : Disj
 theorem rigid_reach3 {D : CH.Digraph} {V : Finset ℕ} {q r k j : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r1 : 1 ≤ r) (rq : r ≤ q) (jk : j + 2 ≤ k)
     (kj : k - j + 2 ≤ r)
-    (size : ∀ i, j ≤ i → i < k - 1 → (L i).card ≤ r) (hA : (L (k-1)).card = r)
+    (size : ∀ i, j ≤ i → i < k - 1 → (L i).card ≤ r) (hA : (L (k - 1)).card = r)
     (quota : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, r ≤ (outN D V v).card)
-    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i+1))
-    {x p : ℕ} (xm : x ∈ L j) (pm : p ∈ L (k-1))
+    (keep : ∀ i, j ≤ i → i < k - 1 → ∀ v ∈ L i, outN D V v ⊆ L i ∪ L (i + 1))
+    {x p : ℕ} (xm : x ∈ L j) (pm : p ∈ L (k - 1))
     (far : ¬ ∃ n, n ≤ r - 2 ∧ Walk D V x p n) :
     ∃ p₂, ∀ a ∈ L (k-1), a ≠ p → (∃ n, n ≤ r - 2 ∧ Walk D V x a n) ∧
       (a ≠ p₂ → ∃ n, n ≤ r - 3 ∧ Walk D V x a n) := by
@@ -7431,12 +7431,12 @@ theorem core_tail {D : CH.Digraph} {q r : ℕ} {A B Z : Finset ℕ} (disj : Disj
         (fun x => if x = z0 then 0 else r - 1) (KB.trans BW) (by
           intro x xm
           by_cases hx : x = z0
-          · rw [if_pos hx, hx]
+          · rw [ite_eq_left hx, hx]
             refine le_of_eq (card_eq_zero.mpr (filter_eq_empty_iff.mpr ?_))
             intro a aA; exact c1 z0 z0Z a aA
-          · rw [if_neg hx, ← hA]; exact card_filter_le _ _)
-      rw [← add_sum_erase K _ (ZK z0Z), if_pos rfl,
-        sum_congr rfl (fun x xm => if_neg (mem_erase.mp xm).1), sum_const, smul_eq_mul,
+          · rw [ite_eq_right hx, ← hA]; exact card_filter_le _ _)
+      rw [← add_sum_erase K _ (ZK z0Z), ite_eq_left rfl,
+        sum_congr rfl (fun x xm => ite_eq_right (mem_erase.mp xm).1), sum_const, smul_eq_mul,
         card_erase_of_mem (ZK z0Z)] at hs
       have e : K.card * (r - 1) = (K.card - 1) * (r - 1) + (r - 1) := by
         obtain ⟨c, hc⟩ : ∃ c, K.card = c + 1 := ⟨K.card - 1, by omega⟩
@@ -7651,10 +7651,10 @@ theorem lawU_wide_top {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ
     (kr : k + 1 ≤ r)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card ≤ r + 1)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true) :
     ∃ z ∈ L k, (outN D V z \ L (k+1)).card ≤ 1 := by
   classical
   have H : DiagH D V L q r k u := ⟨free, sub, by omega, rq, kr, depth, size, quota, step⟩
@@ -7813,10 +7813,10 @@ theorem lawU_wide_top_payment {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ}
     (kr : k + 1 ≤ r)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card ≤ r + 1)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true) :
     r ≤ (L (k+1)).card + 1 := by
   classical
   obtain ⟨z, zm, hz⟩ := lawU_wide_top L free sub r4 rq k2 kr depth size wide disj
@@ -7836,7 +7836,7 @@ section Win
 variable {D : CH.Digraph} {W B : Finset ℕ} {F : ℕ → ℕ} {g q σ : ℕ}
 
 /-- `F` is injective on `[0, g)`. -/
-theorem Finj2 (arcF : ∀ n, F (n+1) ∈ B ∧ D (F n) (F (n+1)) = true)
+theorem Finj2 (arcF : ∀ n, F (n + 1) ∈ B ∧ D (F n) (F (n + 1)) = true)
     (minw : ∀ c ℓ, 1 ≤ ℓ → ℓ < g → ¬ Walk D B c c ℓ) {x y : ℕ} (e : F x = F y)
     (hx : x < g) (hy : y < g) : x = y := by
   rcases lt_trichotomy x y with h | h | h
@@ -7847,7 +7847,7 @@ theorem Finj2 (arcF : ∀ n, F (n+1) ∈ B ∧ D (F n) (F (n+1)) = true)
 /-- **Reach with slack.** The cycle `F` (arcs in `B ⊆ W`, period `g ≤ q + 1 + σ`) and `W` with no
 closed walk of length `1..q`: a walk of length `ℓ ≥ 1` in `W` from `F i` to `F j` lands
 `d ∈ [1, ℓ + σ]` steps further along the cycle. -/
-theorem reach_slack (BW : B ⊆ W) (arcF : ∀ n, F (n+1) ∈ B ∧ D (F n) (F (n+1)) = true)
+theorem reach_slack (BW : B ⊆ W) (arcF : ∀ n, F (n + 1) ∈ B ∧ D (F n) (F (n + 1)) = true)
     (per : ∀ n, F (n + g) = F n) (free : QFree D W q) (hg : g ≤ q + 1 + σ)
     {i j ℓ : ℕ} (ig : i < g) (jg : j < g) (wk : Walk D W (F i) (F j) ℓ) (l1 : 1 ≤ ℓ) :
     ∃ d, 1 ≤ d ∧ d ≤ ℓ + σ ∧ F (i + d) = F j := by
@@ -7865,7 +7865,7 @@ theorem reach_slack (BW : B ⊆ W) (arcF : ∀ n, F (n+1) ∈ B ∧ D (F n) (F (
 
 /-- **In-window.** If `v` reaches `F t0` by a walk of length `L`, every cycle vertex pointing to
 `v` is `F (t0 + g - d)` for some `d ∈ [1, L + 1 + σ]`. -/
-theorem in_win (BW : B ⊆ W) (arcF : ∀ n, F (n+1) ∈ B ∧ D (F n) (F (n+1)) = true)
+theorem in_win (BW : B ⊆ W) (arcF : ∀ n, F (n + 1) ∈ B ∧ D (F n) (F (n + 1)) = true)
     (per : ∀ n, F (n + g) = F n) (minw : ∀ c ℓ, 1 ≤ ℓ → ℓ < g → ¬ Walk D B c c ℓ)
     (free : QFree D W q) (hg : g ≤ q + 1 + σ) {v t0 L i : ℕ} (vW : v ∈ W) (t0g : t0 < g)
     (wv : Walk D W v (F t0) L) (hL : L + 1 + σ ≤ g) (ig : i < g) (arc : D (F i) v = true) :
@@ -7882,7 +7882,7 @@ theorem in_win (BW : B ⊆ W) (arcF : ∀ n, F (n+1) ∈ B ∧ D (F n) (F (n+1))
     rw [show t0 + g - d = i by omega]
 
 /-- Card form of `in_win`. -/
-theorem in_card (BW : B ⊆ W) (arcF : ∀ n, F (n+1) ∈ B ∧ D (F n) (F (n+1)) = true)
+theorem in_card (BW : B ⊆ W) (arcF : ∀ n, F (n + 1) ∈ B ∧ D (F n) (F (n + 1)) = true)
     (per : ∀ n, F (n + g) = F n) (minw : ∀ c ℓ, 1 ≤ ℓ → ℓ < g → ¬ Walk D B c c ℓ)
     (free : QFree D W q) (hg : g ≤ q + 1 + σ) {v t0 L : ℕ} (vW : v ∈ W) (t0g : t0 < g)
     (wv : Walk D W v (F t0) L) (hL : L + 1 + σ ≤ g) :
@@ -7900,7 +7900,7 @@ theorem in_card (BW : B ⊆ W) (arcF : ∀ n, F (n+1) ∈ B ∧ D (F n) (F (n+1)
 
 /-- **Out-window.** A vertex `v` entered from `F i` has its cycle heads among
 `F (i + 1) … F (i + 2 + σ)`. -/
-theorem out_card (BW : B ⊆ W) (arcF : ∀ n, F (n+1) ∈ B ∧ D (F n) (F (n+1)) = true)
+theorem out_card (BW : B ⊆ W) (arcF : ∀ n, F (n + 1) ∈ B ∧ D (F n) (F (n + 1)) = true)
     (per : ∀ n, F (n + g) = F n) (free : QFree D W q) (hg : g ≤ q + 1 + σ) {v i : ℕ}
     (vW : v ∈ W) (ig : i < g) (arc : D (F i) v = true) :
     (outN D W v ∩ (range g).image F).card ≤ 2 + σ := by
@@ -7917,7 +7917,7 @@ theorem out_card (BW : B ⊆ W) (arcF : ∀ n, F (n+1) ∈ B ∧ D (F n) (F (n+1
   simp
 
 /-- Cycle heads of a cycle vertex: among `F (i + 1) … F (i + 1 + σ)`. -/
-theorem cyc_out (BW : B ⊆ W) (arcF : ∀ n, F (n+1) ∈ B ∧ D (F n) (F (n+1)) = true)
+theorem cyc_out (BW : B ⊆ W) (arcF : ∀ n, F (n + 1) ∈ B ∧ D (F n) (F (n + 1)) = true)
     (per : ∀ n, F (n + g) = F n) (free : QFree D W q) (hg : g ≤ q + 1 + σ) {i w : ℕ}
     (ig : i < g) (wo : w ∈ outN D W (F i)) (wC : w ∈ (range g).image F) :
     ∃ d, 1 ≤ d ∧ d ≤ 1 + σ ∧ F (i + d) = w := by
@@ -8149,7 +8149,7 @@ theorem lcv3_cyc {D : CH.Digraph} {q r : ℕ} {A B : Finset ℕ} (disj : Disjoin
         rcases Bsp w wB with h | rfl
         · exact mem_union_left _ (mem_inter.mpr ⟨wo, h⟩)
         · refine mem_union_right _ ?_
-          rw [if_pos (mem_outN.mp wo).2]; exact mem_singleton_self _
+          rw [ite_eq_left (mem_outN.mp wo).2]; exact mem_singleton_self _
       refine (card_le_card sp).trans ((card_union_le _ _).trans ?_)
       split_ifs <;> simp
     have cyc1 : ∀ i, i < g → (outN D (A ∪ B) (F i) ∩ C).card ≤ 1 := by
@@ -8202,7 +8202,7 @@ theorem lcv3_cyc {D : CH.Digraph} {q r : ℕ} {A B : Finset ℕ} (disj : Disjoin
           have := Ahd y yA
           by_cases hyb : D y bs = true
           · exact no2 _ (BW bsB) _ yW arcy hyb
-          · rw [if_neg hyb] at *; omega
+          · rw [ite_eq_right hyb] at *; omega
     obtain ⟨t1, L1, t1g, L11, L12, wb⟩ := bsreach
     have Ibs : (C.filter (fun c => D c bs = true)).card ≤ 3 := by
       have := in_card (σ := 0) BW arcF per minw freeW hg' (BW bsB) t1g wb (by omega)
@@ -8233,8 +8233,8 @@ theorem lcv3_cyc {D : CH.Digraph} {q r : ℕ} {A B : Finset ℕ} (disj : Disjoin
       have h3 := degA x xA
       have h4 := Ahd x xA
       have hxb : D x bs = true := by
-        by_contra h; rw [if_neg h] at h1; omega
-      rw [if_pos hxb] at h1
+        by_contra h; rw [ite_eq_right h] at h1; omega
+      rw [ite_eq_left hxb] at h1
       refine ⟨hxb, fun x' x'A ne => ?_⟩
       have s : outN D (A ∪ B) x ∩ A ⊆ A.erase x := by
         intro w wm
@@ -8255,11 +8255,11 @@ theorem lcv3_cyc {D : CH.Digraph} {q r : ℕ} {A B : Finset ℕ} (disj : Disjoin
       intro x xm
       have xA := XA xm
       by_cases hx : x ∈ N0
-      · rw [if_pos hx]
+      · rw [ite_eq_left hx]
         have := in_card (σ := 0) BW arcF per minw freeW hg' (AW xA) t1g
           (.step (BW bsB) (N0bs x hx).1 wb) (by omega)
         exact le_trans this (by omega)
-      · rw [if_neg hx]
+      · rw [ite_eq_right hx]
         have : ∃ w ∈ outN D (A ∪ B) x, w ∈ C := by
           by_contra h; push Not at h; exact hx (mem_filter.mpr ⟨xA, h⟩)
         obtain ⟨w, wo, wC⟩ := this
@@ -8436,10 +8436,10 @@ theorem lawU2_nodeep {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ 
     (kr : k + 1 ≤ r)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card ≤ q + 2)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i < k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
     (nodeep : ∀ z ∈ L k, ∀ y ∈ outN D V z, ∀ j, j + 2 ≤ k → y ∉ L j) :
     ∃ z ∈ L k, (outN D V z \ L (k+1)).card ≤ 2 := by
   classical
@@ -8779,12 +8779,12 @@ theorem lcvE_cyc {D : CH.Digraph} {q r e : ℕ} {A B : Finset ℕ} (disj : Disjo
     intro x xm
     have xA := XA xm
     by_cases hx : x ∈ N0A
-    · rw [if_pos hx]
+    · rw [ite_eq_left hx]
       obtain ⟨ℓ, s, l1, l2, sC, wk⟩ := reach x (AW xA)
       obtain ⟨t0, t0m, rfl⟩ := mem_image.mp sC
       have := in_card BW arcF per minw free hg (AW xA) (mem_range.mp t0m) wk (by omega)
       exact le_trans this (by omega)
-    · rw [if_neg hx]
+    · rw [ite_eq_right hx]
       have : ∃ w ∈ outN D (A ∪ B) x, w ∈ C := by
         by_contra h; push Not at h; exact hx (mem_filter.mpr ⟨xA, h⟩)
       obtain ⟨w, wo, wC⟩ := this
@@ -8981,11 +8981,11 @@ disjoint, out-degree `≥ r`, `V` q-free: some `z ∈ L k` has all its heads in 
 `r ≤ |L (k+1)|`. -/
 theorem nw_floor {D : CH.Digraph} {V : Finset ℕ} {q r k : ℕ} (L : ℕ → Finset ℕ)
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (q2 : 2 ≤ q)
-    (hP : (L (k-1)).card = q + 1) (hN : (L k).card + 1 ≤ r) (rq : r ≤ q + 1)
-    (d01 : Disjoint (L (k-1)) (L k))
-    (quota : ∀ v ∈ L (k-1) ∪ L k, r ≤ (outN D V v).card)
-    (keepP : ∀ v ∈ L (k-1), outN D V v ⊆ L (k-1) ∪ L k)
-    (keepN : ∀ v ∈ L k, outN D V v ⊆ L (k-1) ∪ L k ∪ L (k+1))
+    (hP : (L (k - 1)).card = q + 1) (hN : (L k).card + 1 ≤ r) (rq : r ≤ q + 1)
+    (d01 : Disjoint (L (k - 1)) (L k))
+    (quota : ∀ v ∈ L (k - 1) ∪ L k, r ≤ (outN D V v).card)
+    (keepP : ∀ v ∈ L (k - 1), outN D V v ⊆ L (k - 1) ∪ L k)
+    (keepN : ∀ v ∈ L k, outN D V v ⊆ L (k - 1) ∪ L k ∪ L (k + 1))
     (ne : (L k).Nonempty) :
     ∃ z ∈ L k, outN D V z ⊆ L (k+1) ∧ r ≤ (L (k+1)).card := by
   classical
@@ -9014,7 +9014,7 @@ variable {D : CH.Digraph} {W : Finset ℕ} {F : ℕ → ℕ} {g q : ℕ}
 
 /-- Cycle heads of a vertex reached from `F i` by a walk of length `L ≥ 1`: at most `L + 1`
 (`g ≤ q + 1`, `W` q-free). -/
-theorem walk_out_card (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
+theorem walk_out_card (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true)
     (per : ∀ n, F (n + g) = F n) (free : QFree D W q) (hg : g ≤ q + 1) {v i L : ℕ}
     (ig : i < g) (wk : Walk D W (F i) v L) :
     (outN D W v ∩ (range g).image F).card ≤ L + 1 := by
@@ -9031,7 +9031,7 @@ theorem walk_out_card (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
   simp
 
 /-- Index form of the two-step law: `F i → y → F j` forces `j ≡ i + 1` or `i + 2`. -/
-theorem two_rel (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
+theorem two_rel (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true)
     (per : ∀ n, F (n + g) = F n) (free : QFree D W q) (hg : g = q + 1) (g3 : 3 ≤ g)
     {y i j : ℕ} (yW : y ∈ W) (ig : i < g) (jg : j < g) (a1 : D (F i) y = true)
     (a2 : D y (F j) = true) :
@@ -9047,7 +9047,7 @@ theorem two_rel (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
 
 /-- **Hit–head law.** On a cycle `F` of period `g = q + 1` in a q-free `W`, a vertex `y` with
 `h ≥ 1` cycle in-neighbours and `c ≥ 1` cycle heads has `h + c ≤ 3`. -/
-theorem hit_head (arcF : ∀ n, F (n+1) ∈ W ∧ D (F n) (F (n+1)) = true)
+theorem hit_head (arcF : ∀ n, F (n + 1) ∈ W ∧ D (F n) (F (n + 1)) = true)
     (per : ∀ n, F (n + g) = F n) (free : QFree D W q) (hg : g = q + 1) (g3 : 3 ≤ g)
     {y : ℕ} (yW : y ∈ W)
     (h1 : 1 ≤ (((range g).image F).filter (fun c => D c y = true)).card)
@@ -9119,8 +9119,8 @@ Proof: if `F i0 → a0 ∈ A`, then `a0` has `≤ 2` cycle heads, so a set `X` o
 theorem ham_noback {D : CH.Digraph} {q r : ℕ} {A B : Finset ℕ} (disj : Disjoint A B)
     (free : QFree D (A ∪ B) q) (r5 : 5 ≤ r) (rq : r ≤ q) (hA : A.card = r)
     (degA : ∀ a ∈ A, r ≤ (outN D (A ∪ B) a).card)
-    {F : ℕ → ℕ} (arcF : ∀ n, F (n+1) ∈ A ∪ B ∧ D (F n) (F (n+1)) = true)
-    (per : ∀ n, F (n + (q+1)) = F n) (CB : (range (q+1)).image F = B)
+    {F : ℕ → ℕ} (arcF : ∀ n, F (n + 1) ∈ A ∪ B ∧ D (F n) (F (n + 1)) = true)
+    (per : ∀ n, F (n + (q + 1)) = F n) (CB : (range (q + 1)).image F = B)
     {i0 a0 : ℕ} (i0g : i0 < q + 1) (a0A : a0 ∈ A) (arc : D (F i0) a0 = true) : False := by
   classical
   have AW : A ⊆ A ∪ B := subset_union_left
@@ -9198,8 +9198,8 @@ theorem star {D : CH.Digraph} {q r : ℕ} {A B : Finset ℕ} (disj : Disjoint A 
     (free : QFree D (A ∪ B) q) (r5 : 5 ≤ r) (rq : r ≤ q) (hA : A.card = r) (hB : B.card = q + 1)
     (degA : ∀ a ∈ A, r ≤ (outN D (A ∪ B) a).card)
     (degB : ∀ b ∈ B, (outN D (A ∪ B) b).Nonempty)
-    {F : ℕ → ℕ} (arcF : ∀ n, F (n+1) ∈ A ∪ B ∧ D (F n) (F (n+1)) = true)
-    (per : ∀ n, F (n + (q+1)) = F n) {i0 : ℕ} (i0g : i0 < q + 1) (meet : F i0 ∈ A) : False := by
+    {F : ℕ → ℕ} (arcF : ∀ n, F (n + 1) ∈ A ∪ B ∧ D (F n) (F (n + 1)) = true)
+    (per : ∀ n, F (n + (q + 1)) = F n) {i0 : ℕ} (i0g : i0 < q + 1) (meet : F i0 ∈ A) : False := by
   classical
   set W := A ∪ B with hW
   have minw : ∀ c ℓ, 1 ≤ ℓ → ℓ < q + 1 → ¬ Walk D W c c ℓ :=
@@ -9995,9 +9995,9 @@ theorem keep (H : WideH D V L q r k u) :
 `r - 1` points into `E`. Then `|L (k-1) \ E| ≥ r` and `y` reaches all of `L (k-1) \ E` within
 `r - 1`. -/
 theorem rw_reach (H : WideH D V L q r k u) {y j : ℕ} (j1 : 1 ≤ j) (jk : j ≤ k - 2)
-    (ym : y ∈ L j) (E : Finset ℕ) {v' p' : ℕ} (v'm : v' ∈ L (k-2)) (p'E : p' ∈ E)
-    (p'W : p' ∈ L (k-1)) (arc : D v' p' = true)
-    (nop : ∀ v ∈ L (k-2), ∀ n, n ≤ r - 1 → Walk D V y v n → ∀ e ∈ E, ¬ D v e = true) :
+    (ym : y ∈ L j) (E : Finset ℕ) {v' p' : ℕ} (v'm : v' ∈ L (k - 2)) (p'E : p' ∈ E)
+    (p'W : p' ∈ L (k - 1)) (arc : D v' p' = true)
+    (nop : ∀ v ∈ L (k - 2), ∀ n, n ≤ r - 1 → Walk D V y v n → ∀ e ∈ E, ¬ D v e = true) :
     r ≤ (L (k-1) \ E).card ∧ ∀ x ∈ L (k-1), x ∉ E → Near D V y (r-1) x := by
   classical
   have r3 := H.r3; have rq := H.rq; have kr := H.kr; have k3 := H.k3
@@ -10060,7 +10060,7 @@ theorem rw_reach (H : WideH D V L q r k u) {y j : ℕ} (j1 : 1 ≤ j) (jk : j �
   exact ⟨n0 + 1, by omega, wk0.snoc (mem_outN.mp this).1 (mem_outN.mp this).2⟩
 
 /-- A tail of `L (k-1)` has a back head in `L 1 … L (k-2)`. -/
-theorem tail_head (H : WideH D V L q r k u) {c : ℕ} (cm : c ∈ L (k-1))
+theorem tail_head (H : WideH D V L q r k u) {c : ℕ} (cm : c ∈ L (k - 1))
     (ct : ¬ outN D V c ⊆ L (k-1) ∪ L k) :
     ∃ w ∈ outN D V c, ∃ j, 1 ≤ j ∧ j ≤ k - 2 ∧ w ∈ L j := by
   have k3 := H.k3
@@ -10076,8 +10076,8 @@ theorem tail_head (H : WideH D V L q r k u) {c : ℕ} (cm : c ∈ L (k-1))
     · rw [e] at wj; exact wn (mem_union_right _ wj)
 
 /-- **F1 (slack `≥ 2`)**: no arc from `L (k-1) ∪ L k` into a tail of `L (k-1)`. -/
-theorem noIntoTail (H : WideH D V L q r k u) (q2 : r + 2 ≤ q) {c x : ℕ} (cm : c ∈ L (k-1))
-    (ct : ¬ outN D V c ⊆ L (k-1) ∪ L k) (xm : x ∈ L (k-1) ∪ L k) (arc : D x c = true) :
+theorem noIntoTail (H : WideH D V L q r k u) (q2 : r + 2 ≤ q) {c x : ℕ} (cm : c ∈ L (k - 1))
+    (ct : ¬ outN D V c ⊆ L (k-1) ∪ L k) (xm : x ∈ L (k - 1) ∪ L k) (arc : D x c = true) :
     False := by
   classical
   have r3 := H.r3; have kr := H.kr; have k3 := H.k3
@@ -10105,7 +10105,7 @@ theorem noIntoTail (H : WideH D V L q r k u) (q2 : r + 2 ≤ q) {c x : ℕ} (cm 
 
 /-- **Back heads one layer down (slack `≥ 2`)**: every back head of a vertex of `L (k-1)` lies in
 `L (k-2)` (`far_low` with `N = r` reaches every vertex of `L (k-2)`, the predecessor included). -/
-theorem tail_back (H : WideH D V L q r k u) (q2 : r + 2 ≤ q) {c w j : ℕ} (cm : c ∈ L (k-1))
+theorem tail_back (H : WideH D V L q r k u) (q2 : r + 2 ≤ q) {c w j : ℕ} (cm : c ∈ L (k - 1))
     (wo : w ∈ outN D V c) (j1 : 1 ≤ j) (jk : j ≤ k - 2) (wj : w ∈ L j) : j = k - 2 := by
   classical
   have r3 := H.r3; have kr := H.kr; have k3 := H.k3
@@ -10136,7 +10136,7 @@ theorem tail_back (H : WideH D V L q r k u) (q2 : r + 2 ≤ q) {c w j : ℕ} (cm
     (H.size (k-2) (by omega) le_rfl) xm z0 v' v'm)
 
 /-- A tail's back head lies in `L (k-2)` (slack `≥ 2`). -/
-theorem tail_headP (H : WideH D V L q r k u) (q2 : r + 2 ≤ q) {c : ℕ} (cm : c ∈ L (k-1))
+theorem tail_headP (H : WideH D V L q r k u) (q2 : r + 2 ≤ q) {c : ℕ} (cm : c ∈ L (k - 1))
     (ct : ¬ outN D V c ⊆ L (k-1) ∪ L k) : ∃ w ∈ outN D V c, w ∈ L (k-2) := by
   obtain ⟨w, wo, j, j1, jk, wj⟩ := H.tail_head cm ct
   have := H.tail_back q2 cm wo j1 jk wj
@@ -10147,7 +10147,7 @@ theorem tail_headP (H : WideH D V L q r k u) (q2 : r + 2 ≤ q) {c : ℕ} (cm : 
 disjoint (a common sink would miss both tails), so the two sinks are reached within `r - 2`
 together, and each points to the other tail: a closed walk of length `≤ r + 2`. -/
 theorem tail_unique (H : WideH D V L q r k u) (q2 : r + 2 ≤ q) {c1 c2 : ℕ}
-    (c1m : c1 ∈ L (k-1)) (c2m : c2 ∈ L (k-1))
+    (c1m : c1 ∈ L (k - 1)) (c2m : c2 ∈ L (k - 1))
     (t1 : ¬ outN D V c1 ⊆ L (k-1) ∪ L k) (t2 : ¬ outN D V c2 ⊆ L (k-1) ∪ L k) : c1 = c2 := by
   classical
   have r3 := H.r3; have kr := H.kr; have k3 := H.k3

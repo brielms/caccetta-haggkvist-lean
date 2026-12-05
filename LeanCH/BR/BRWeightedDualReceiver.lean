@@ -13,7 +13,7 @@ theorem realInW_receiver {D : CH.Digraph} {M : Finset ℕ} {a : ℕ} (ha : a ∈
   have he : (∑ v ∈ M.erase a, if D v a = true then p v else 0) = realMass (M.erase a) p := by
     apply Finset.sum_congr rfl
     intro v hv
-    rw [hrec v (Finset.mem_erase.mp hv).2 (Finset.mem_erase.mp hv).1, if_pos rfl]
+    rw [hrec v (Finset.mem_erase.mp hv).2 (Finset.mem_erase.mp hv).1, ite_eq_left rfl]
   rw [he, hloop] at hs
   simpa only [realInW, Bool.false_eq_true, ite_false, add_zero] using hs.symm
 

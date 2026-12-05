@@ -8,9 +8,9 @@ open RetainedMixedCapacity
 strong stock on every one-head row of that cycle. The marked rows stay
 identical throughout the fragment calculation. -/
 theorem narrow_middle {D V q r u} (free : QFree D V q) (hq : 6 ≤ q)
-    (reg : OutEq r D V) (hu : u ∈ V) (fit : r ≤ q+2) (hr : 4 ≤ r)
-    (room : r+2 ≤ 2*q) (second : (N2 D V u).card = r-1) (third : (N3 D V u).card = r)
-    (capacity : (2*r-1)*(2*r) < (r-1)*(2*(r+4))+r*14) :
+    (reg : OutEq r D V) (hu : u ∈ V) (fit : r ≤ q + 2) (hr : 4 ≤ r)
+    (room : r + 2 ≤ 2 * q) (second : (N2 D V u).card = r - 1) (third : (N3 D V u).card = r)
+    (capacity : (2 * r - 1) * (2 * r) < (r - 1) * (2 * (r + 4)) + r * 14) :
     ∃ C ⊆ outN D V u, q+1 ≤ C.card ∧ C.card ≤ r ∧
       (∀ x ∈ C, Rooted D V x C) ∧ (exterior D V C).card ≤ r ∧
       (3*q+3-2*r ≤ (C.filter (fun x => (outN D (outN D V u) x).card = 1)).card) ∧

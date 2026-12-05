@@ -136,9 +136,9 @@ theorem two_one_profile {α : Type*} [DecidableEq α] {U : Finset α} {a : α �
 /-! ## Levels and the split -/
 
 /-- At budget `3d+4`: every row owes at most two, at most two rows owe one, at most one owes two. -/
-theorem triangle_levels {d : ℕ} {O : Origin 3 (d+1)} {st : State}
-    (fr : Frontier O st) (small : total (d+1) st.H st.U < d+1)
-    (budget : st.U.card + total (d+1) st.H st.U ≤ 3*d+4) :
+theorem triangle_levels {d : ℕ} {O : Origin 3 (d + 1)} {st : State}
+    (fr : Frontier O st) (small : total (d + 1) st.H st.U < d + 1)
+    (budget : st.U.card + total (d + 1) st.H st.U ≤ 3 * d + 4) :
     (∀ x ∈ st.U, cost (d+1) st.H st.U x ≤ 2) ∧
     (st.U.filter (fun x => 1 ≤ cost (d+1) st.H st.U x)).card ≤ 2 ∧
     (st.U.filter (fun x => 2 ≤ cost (d+1) st.H st.U x)).card ≤ 1 := by
@@ -166,9 +166,9 @@ theorem triangle_levels {d : ℕ} {O : Origin 3 (d+1)} {st : State}
   exact ⟨ceiling, level1, level2⟩
 
 /-- Overshoot one forces the top order. -/
-theorem top_of_overshoot_one {d : ℕ} {O : Origin 3 (d+1)} {st : State}
-    (fr : Frontier O st) (small : total (d+1) st.H st.U < d+1)
-    (excess : O.V.card + 1 = st.U.card + total (d+1) st.H st.U) :
+theorem top_of_overshoot_one {d : ℕ} {O : Origin 3 (d + 1)} {st : State}
+    (fr : Frontier O st) (small : total (d + 1) st.H st.U < d + 1)
+    (excess : O.V.card + 1 = st.U.card + total (d + 1) st.H st.U) :
     O.V.card = 3*(d+1) := by
   have order := O.order
   have := triangle_frontier_overshoot fr small (g := 1) (e := 3*(d+1) - O.V.card)
@@ -176,9 +176,9 @@ theorem top_of_overshoot_one {d : ℕ} {O : Origin 3 (d+1)} {st : State}
   omega
 
 /-- Part 1: one missing vertex with total two, or two missing vertices with total three. -/
-theorem top_overshoot_one_split {d : ℕ} {O : Origin 3 (d+1)} {st : State}
-    (fr : Frontier O st) (small : total (d+1) st.H st.U < d+1)
-    (excess : O.V.card + 1 = st.U.card + total (d+1) st.H st.U) :
+theorem top_overshoot_one_split {d : ℕ} {O : Origin 3 (d + 1)} {st : State}
+    (fr : Frontier O st) (small : total (d + 1) st.H st.U < d + 1)
+    (excess : O.V.card + 1 = st.U.card + total (d + 1) st.H st.U) :
     (st.U.card + 1 = O.V.card ∧ total (d+1) st.H st.U = 2) ∨
     (st.U.card + 2 = O.V.card ∧ total (d+1) st.H st.U = 3) := by
   have order := O.order
@@ -209,9 +209,9 @@ theorem profile_a_rows {q s : ℕ} (O : Origin q s) {st : State}
   one_one_profile (one_hole_layer O reach one two).1 two
 
 /-- (2b) The one-hole state: `q`-free, all rows at least `d`, exactly two rows with `d` heads. -/
-theorem one_hole_graph {q d : ℕ} (O : Origin q (d+1)) {st : State}
-    (reach : Reach (RStep q (d+1)) O.init st) (one : st.U.card + 1 = O.V.card)
-    (two : total (d+1) st.H st.U = 2) :
+theorem one_hole_graph {q d : ℕ} (O : Origin q (d + 1)) {st : State}
+    (reach : Reach (RStep q (d + 1)) O.init st) (one : st.U.card + 1 = O.V.card)
+    (two : total (d + 1) st.H st.U = 2) :
     QFree st.H st.U q ∧ (∀ x ∈ st.U, d ≤ (outN st.H st.U x).card) ∧
       (st.U.filter (fun x => (outN st.H st.U x).card = d)).card = 2 := by
   obtain ⟨le1, c2⟩ := one_hole_layer O reach one two
@@ -227,9 +227,9 @@ theorem one_hole_graph {q d : ℕ} (O : Origin q (d+1)) {st : State}
   constructor <;> intro h <;> omega
 
 /-- (2b) Profile (a) at cutoff 3, with the order `3d+2`. -/
-theorem profile_a_graph {d : ℕ} {O : Origin 3 (d+1)} {st : State}
-    (fr : Frontier O st) (small : total (d+1) st.H st.U < d+1)
-    (excess : O.V.card + 1 = st.U.card + total (d+1) st.H st.U)
+theorem profile_a_graph {d : ℕ} {O : Origin 3 (d + 1)} {st : State}
+    (fr : Frontier O st) (small : total (d + 1) st.H st.U < d + 1)
+    (excess : O.V.card + 1 = st.U.card + total (d + 1) st.H st.U)
     (one : st.U.card + 1 = O.V.card) :
     QFree st.H st.U 3 ∧ st.U.card = 3*d+2 ∧ (∀ x ∈ st.U, d ≤ (outN st.H st.U x).card) ∧
       (st.U.filter (fun x => (outN st.H st.U x).card = d)).card = 2 := by
@@ -246,17 +246,17 @@ def QThreeTight (q d : ℕ) : Prop :=
 abbrev ThreeTight (d : ℕ) : Prop := QThreeTight 3 d
 
 /-- (2c) A one-hole state of total two on `q*d+2` vertices contradicts `QThreeTight q d`. -/
-theorem one_hole_false_of_threeTight {q d : ℕ} (law : QThreeTight q d) (O : Origin q (d+1)) {st : State}
-    (reach : Reach (RStep q (d+1)) O.init st) (one : st.U.card + 1 = O.V.card)
-    (two : total (d+1) st.H st.U = 2) (size : st.U.card = q*d+2) : False := by
+theorem one_hole_false_of_threeTight {q d : ℕ} (law : QThreeTight q d) (O : Origin q (d + 1)) {st : State}
+    (reach : Reach (RStep q (d + 1)) O.init st) (one : st.U.card + 1 = O.V.card)
+    (two : total (d + 1) st.H st.U = 2) (size : st.U.card = q * d + 2) : False := by
   obtain ⟨free, rows, tight⟩ := one_hole_graph O reach one two
   have := law _ _ free size rows
   omega
 
 /-- (2c) Profile (a) contradicts `ThreeTight d`. -/
-theorem profile_a_false_of_threeTight {d : ℕ} {O : Origin 3 (d+1)} {st : State}
-    (fr : Frontier O st) (small : total (d+1) st.H st.U < d+1)
-    (excess : O.V.card + 1 = st.U.card + total (d+1) st.H st.U)
+theorem profile_a_false_of_threeTight {d : ℕ} {O : Origin 3 (d + 1)} {st : State}
+    (fr : Frontier O st) (small : total (d + 1) st.H st.U < d + 1)
+    (excess : O.V.card + 1 = st.U.card + total (d + 1) st.H st.U)
     (one : st.U.card + 1 = O.V.card) (law : ThreeTight d) : False := by
   obtain ⟨free, size, rows, tight⟩ := profile_a_graph fr small excess one
   have := law _ _ free size rows
@@ -288,8 +288,8 @@ theorem threeTight_small {d : ℕ} (h1 : 1 ≤ d) (h3 : d ≤ 3) : ThreeTight d 
 
 /-- (2d) A reachable one-hole state is `V.erase v`, and its shortfall counts the parents of `v`
 with out-degree exactly `d+1` in the (arc-maximal) source. -/
-theorem one_hole_parent_count {q d : ℕ} (O : Origin q (d+1)) {st : State}
-    (maximal : MaximalReturns q O.G O.V) (reach : Reach (RStep q (d+1)) O.init st)
+theorem one_hole_parent_count {q d : ℕ} (O : Origin q (d + 1)) {st : State}
+    (maximal : MaximalReturns q O.G O.V) (reach : Reach (RStep q (d + 1)) O.init st)
     (one : st.U.card + 1 = O.V.card) :
     ∃ v ∈ O.V, st.U = O.V.erase v ∧
       total (d+1) st.H st.U =
@@ -341,8 +341,8 @@ theorem one_hole_parent_count {q d : ℕ} (O : Origin q (d+1)) {st : State}
 
 /-- (2d) In profile (a) the state is the source minus one vertex `v`, and `v` has exactly two
 parents of out-degree exactly `d+1` in the source. -/
-theorem profile_a_source {d : ℕ} {O : Origin 3 (d+1)} {st : State}
-    (fr : Frontier O st) (excess : O.V.card + 1 = st.U.card + total (d+1) st.H st.U)
+theorem profile_a_source {d : ℕ} {O : Origin 3 (d + 1)} {st : State}
+    (fr : Frontier O st) (excess : O.V.card + 1 = st.U.card + total (d + 1) st.H st.U)
     (one : st.U.card + 1 = O.V.card) :
     ∃ v ∈ O.V, st.U = O.V.erase v ∧
       (O.V.filter (fun p => O.G p v = true ∧ (outN O.G O.V p).card = d+1)).card = 2 := by
@@ -352,9 +352,9 @@ theorem profile_a_source {d : ℕ} {O : Origin 3 (d+1)} {st : State}
 /-! ## Profile (b): two missing vertices -/
 
 /-- (3a) One row owes two, one owes one, all others are full. -/
-theorem profile_b_rows {d : ℕ} {O : Origin 3 (d+1)} {st : State}
-    (fr : Frontier O st) (small : total (d+1) st.H st.U < d+1)
-    (excess : O.V.card + 1 = st.U.card + total (d+1) st.H st.U)
+theorem profile_b_rows {d : ℕ} {O : Origin 3 (d + 1)} {st : State}
+    (fr : Frontier O st) (small : total (d + 1) st.H st.U < d + 1)
+    (excess : O.V.card + 1 = st.U.card + total (d + 1) st.H st.U)
     (twoHoles : st.U.card + 2 = O.V.card) :
     ∃ x ∈ st.U, ∃ y ∈ st.U, x ≠ y ∧ cost (d+1) st.H st.U x = 2 ∧ cost (d+1) st.H st.U y = 1 ∧
       ∀ z ∈ st.U, z ≠ x → z ≠ y → cost (d+1) st.H st.U z = 0 := by
@@ -365,9 +365,9 @@ theorem profile_b_rows {d : ℕ} {O : Origin 3 (d+1)} {st : State}
 /-- (3b, any cutoff) On at most `q*d+1` vertices under the lower law, if `y` keeps at least `d` heads
 and every row other than `x, y` has at least `d+1`, then `y` points to `x`. -/
 theorem arc_to_heavy_row {D : CH.Digraph} {U : Finset ℕ} {q d x y : ℕ}
-    (free : QFree D U q) (lower : OrderLaw q d (q*d+1)) (size : U.card ≤ q*d+1)
+    (free : QFree D U q) (lower : OrderLaw q d (q * d + 1)) (size : U.card ≤ q * d + 1)
     (hx : x ∈ U) (hy : y ∈ U) (ne : y ≠ x) (ycard : d ≤ (outN D U y).card)
-    (full : ∀ z ∈ U, z ≠ x → z ≠ y → d+1 ≤ (outN D U z).card) : D y x = true := by
+    (full : ∀ z ∈ U, z ≠ x → z ≠ y → d + 1 ≤ (outN D U z).card) : D y x = true := by
   by_contra no
   have deg : ∀ z ∈ U.erase x, d ≤ (outN D (U.erase x) z).card := by
     intro z hz
@@ -384,10 +384,10 @@ theorem arc_to_heavy_row {D : CH.Digraph} {U : Finset ℕ} {q d x y : ℕ}
   omega
 
 /-- (3b) In profile (b) the one-unit row points to the two-unit row. -/
-theorem profile_b_arc {d : ℕ} {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
+theorem profile_b_arc {d : ℕ} {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
     (twoHoles : st.U.card + 2 = O.V.card) {x y : ℕ} (hx : x ∈ st.U) (hy : y ∈ st.U) (ne : x ≠ y)
-    (cy : cost (d+1) st.H st.U y = 1)
-    (rest : ∀ z ∈ st.U, z ≠ x → z ≠ y → cost (d+1) st.H st.U z = 0) : st.H y x = true := by
+    (cy : cost (d + 1) st.H st.U y = 1)
+    (rest : ∀ z ∈ st.U, z ≠ x → z ≠ y → cost (d + 1) st.H st.U z = 0) : st.H y x = true := by
   have order := O.order
   apply arc_to_heavy_row (rreach_valid O fr.reached).2.2 fr.lower (by omega) hx hy (Ne.symm ne)
   · unfold cost at cy; omega
@@ -396,7 +396,7 @@ theorem profile_b_arc {d : ℕ} {O : Origin 3 (d+1)} {st : State} (fr : Frontier
 /-- (3c, any cutoff) Deleting `x` leaves shortfall one at target `d`: `y` has `d-1` heads, others at least `d`. -/
 theorem unit_below {D : CH.Digraph} {U : Finset ℕ} {d x y : ℕ} (hd : 1 ≤ d)
     (hx : x ∈ U) (hy : y ∈ U) (ne : y ≠ x) (yx : D y x = true) (ycard : (outN D U y).card = d)
-    (full : ∀ z ∈ U, z ≠ x → z ≠ y → d+1 ≤ (outN D U z).card) :
+    (full : ∀ z ∈ U, z ≠ x → z ≠ y → d + 1 ≤ (outN D U z).card) :
     total d D (U.erase x) = 1 ∧ (outN D (U.erase x) y).card + 1 = d ∧
       ∀ z ∈ U.erase x, z ≠ y → d ≤ (outN D (U.erase x) z).card := by
   have yrow : (outN D (U.erase x) y).card + 1 = d := by
@@ -416,12 +416,12 @@ theorem unit_below {D : CH.Digraph} {U : Finset ℕ} {d x y : ℕ} (hd : 1 ≤ d
   · intro no; exact absurd (mem_erase.mpr ⟨ne, hy⟩) no
 
 /-- (3c) In profile (b), deleting `x` leaves a 3-free unit graph one degree down on `3d` vertices. -/
-theorem profile_b_unit_below {d : ℕ} {O : Origin 3 (d+1)} {st : State}
-    (fr : Frontier O st) (small : total (d+1) st.H st.U < d+1)
-    (excess : O.V.card + 1 = st.U.card + total (d+1) st.H st.U)
+theorem profile_b_unit_below {d : ℕ} {O : Origin 3 (d + 1)} {st : State}
+    (fr : Frontier O st) (small : total (d + 1) st.H st.U < d + 1)
+    (excess : O.V.card + 1 = st.U.card + total (d + 1) st.H st.U)
     (twoHoles : st.U.card + 2 = O.V.card) {x y : ℕ} (hx : x ∈ st.U) (hy : y ∈ st.U) (ne : x ≠ y)
-    (cy : cost (d+1) st.H st.U y = 1)
-    (rest : ∀ z ∈ st.U, z ≠ x → z ≠ y → cost (d+1) st.H st.U z = 0) :
+    (cy : cost (d + 1) st.H st.U y = 1)
+    (rest : ∀ z ∈ st.U, z ≠ x → z ≠ y → cost (d + 1) st.H st.U z = 0) :
     total d st.H (st.U.erase x) = 1 ∧ (st.U.erase x).card = 3*d ∧ QFree st.H (st.U.erase x) 3 := by
   have top := top_of_overshoot_one fr small excess
   have arc := profile_b_arc fr twoHoles hx hy ne cy rest
@@ -444,7 +444,7 @@ abbrev BoundaryNoPrivate (d : ℕ) : Prop := QBoundaryNoPrivate 3 d
 contradicts `QBoundaryNoPrivate q d`: one private step builds the forbidden graph. -/
 theorem unit_false_of_boundaryNoPrivate {D : CH.Digraph} {U : Finset ℕ} {q d : ℕ}
     (law : QBoundaryNoPrivate q d) (hq : 1 ≤ q) (hd : 2 ≤ d) (free : QFree D U q)
-    (size : U.card = q*d) (unit : total d D U = 1) : False := by
+    (size : U.card = q * d) (unit : total d D U = 1) : False := by
   obtain ⟨u, hu, short⟩ : ∃ u ∈ U, 0 < cost d D U u := by
     by_contra! none
     have zero : total d D U = 0 := sum_eq_zero (fun x hx => by have := none x hx; omega)
@@ -492,9 +492,9 @@ theorem not_boundaryNoPrivate_one : ¬ BoundaryNoPrivate 1 := by
 
 /-- (3d) Profile (b) contradicts `BoundaryNoPrivate d` for `d ≥ 2`. -/
 theorem profile_b_false_of_boundaryNoPrivate {d : ℕ} (hd : 2 ≤ d) (law : BoundaryNoPrivate d)
-    {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
-    (small : total (d+1) st.H st.U < d+1)
-    (excess : O.V.card + 1 = st.U.card + total (d+1) st.H st.U)
+    {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
+    (small : total (d + 1) st.H st.U < d + 1)
+    (excess : O.V.card + 1 = st.U.card + total (d + 1) st.H st.U)
     (twoHoles : st.U.card + 2 = O.V.card) : False := by
   obtain ⟨x, hx, y, hy, ne, _, cy, rest⟩ := profile_b_rows fr small excess twoHoles
   obtain ⟨unit, size, free⟩ := profile_b_unit_below fr small excess twoHoles hx hy ne cy rest
@@ -504,18 +504,18 @@ theorem profile_b_false_of_boundaryNoPrivate {d : ℕ} (hd : 2 ≤ d) (law : Bou
 
 /-- Part 4: under `ThreeTight d` and `BoundaryNoPrivate d`, `d ≥ 2`, overshoot one is impossible. -/
 theorem top_overshoot_one_false {d : ℕ} (hd : 2 ≤ d) (T : ThreeTight d) (B : BoundaryNoPrivate d)
-    {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
-    (small : total (d+1) st.H st.U < d+1)
-    (excess : O.V.card + 1 = st.U.card + total (d+1) st.H st.U) : False := by
+    {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
+    (small : total (d + 1) st.H st.U < d + 1)
+    (excess : O.V.card + 1 = st.U.card + total (d + 1) st.H st.U) : False := by
   rcases top_overshoot_one_split fr small excess with ⟨one, _⟩ | ⟨two, _⟩
   · exact profile_a_false_of_threeTight fr small excess one T
   · exact profile_b_false_of_boundaryNoPrivate hd B fr small excess two
 
 /-- Part 4: under the same laws every positive overshoot is at least two. -/
 theorem overshoot_ge_two {d : ℕ} (hd : 2 ≤ d) (T : ThreeTight d) (B : BoundaryNoPrivate d)
-    {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
-    (small : total (d+1) st.H st.U < d+1) {g : ℕ} (positive : 0 < g)
-    (gap : O.V.card + g = st.U.card + total (d+1) st.H st.U) : 2 ≤ g := by
+    {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
+    (small : total (d + 1) st.H st.U < d + 1) {g : ℕ} (positive : 0 < g)
+    (gap : O.V.card + g = st.U.card + total (d + 1) st.H st.U) : 2 ≤ g := by
   by_contra! low
   have g1 : g = 1 := by omega
   subst g1
@@ -523,15 +523,15 @@ theorem overshoot_ge_two {d : ℕ} (hd : 2 ≤ d) (T : ThreeTight d) (B : Bounda
 
 /-- Part 4: the third disjunct of `Alternatives` holds with `2 ≤ g`. -/
 theorem third_disjunct_two {d : ℕ} (hd : 2 ≤ d) (T : ThreeTight d) (B : BoundaryNoPrivate d)
-    {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
-    (third : total (d+1) st.H st.U<d+1 ∧ ∃ g e, 0<g ∧
+    {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
+    (third : total (d + 1) st.H st.U < d + 1 ∧ ∃ g e, 0 < g ∧
+      O.V.card + e = 3*(d + 1) ∧ O.V.card + g = st.U.card + total (d + 1) st.H st.U ∧
+      let t := (st.U.filter (fun u => 0 < cost (d + 1) st.H st.U u)).card
+      total (d + 1) st.H st.U + t * t+t*e ≤ t * (3 + 2 * g)) :
+    total (d+1) st.H st.U<d+1 ∧ ∃ g e, 2 ≤ g ∧
       O.V.card+e=3*(d+1) ∧ O.V.card+g=st.U.card+total (d+1) st.H st.U ∧
       let t := (st.U.filter (fun u => 0<cost (d+1) st.H st.U u)).card
-      total (d+1) st.H st.U+t*t+t*e≤t*(3+2*g)) :
-    total (d+1) st.H st.U<d+1 ∧ ∃ g e, 2≤g ∧
-      O.V.card+e=3*(d+1) ∧ O.V.card+g=st.U.card+total (d+1) st.H st.U ∧
-      let t := (st.U.filter (fun u => 0<cost (d+1) st.H st.U u)).card
-      total (d+1) st.H st.U+t*t+t*e≤t*(3+2*g) := by
+      total (d+1) st.H st.U+t*t+t*e ≤ t*(3+2*g) := by
   obtain ⟨small, g, e, positive, size, gap, box⟩ := third
   exact ⟨small, g, e, overshoot_ge_two hd T B fr small positive gap, size, gap, box⟩
 

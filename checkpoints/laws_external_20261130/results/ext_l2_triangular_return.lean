@@ -13,11 +13,11 @@ without paying for a triangular family of distinct rows in that core.
 A parent of b accounts for one additional row outside the reached set. -/
 theorem single_return {D : CH.Digraph} {V A B : Finset ℕ} {a b q r e h : ℕ}
     (free : QFree D V q) (av : A ⊆ V) (bv : B ⊆ V)
-    (rank : ℕ → ℕ) (up : ∀ x ∈ A, ∀ y ∈ A, D x y=true → rank x < rank y)
+    (rank : ℕ → ℕ) (up : ∀ x ∈ A, ∀ y ∈ A, D x y = true → rank x < rank y)
     (closed : ∀ x ∈ A, outN D V x ⊆ A ∪ B) (deg : ∀ x ∈ A, r ≤ (outN D V x).card)
-    (width : B.card ≤ r+e) (allReach : ∀ x ∈ B, ∃ j, Walk D B x b j)
-    (am : a ∈ A) (bm : b ∈ B) (back : D b a=true)
-    (parent : ∃ p ∈ A, D p b=true) (hr : h ≤ r) (time : e+h+1 ≤ q) (room : h+2 ≤ q) :
+    (width : B.card ≤ r + e) (allReach : ∀ x ∈ B, ∃ j, Walk D B x b j)
+    (am : a ∈ A) (bm : b ∈ B) (back : D b a = true)
+    (parent : ∃ p ∈ A, D p b = true) (hr : h ≤ r) (time : e + h + 1 ≤ q) (room : h + 2 ≤ q) :
     triangle h+2 ≤ A.card := by
   classical
   let R := A.filter fun x => Near D A a h x
@@ -70,12 +70,12 @@ theorem single_return {D : CH.Digraph} {V A B : Finset ℕ} {a b q r e h : ℕ}
 is entirely tail closure and has just one raw tail. -/
 theorem second_shell {D : CH.Digraph} {V : Finset ℕ} {u q r e h b : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (rq : r ≤ q) (q3 : 3 ≤ q) (first : (bfs D V u 1).card=r)
-    (width : (bfs D V u 2).card=r+e)
+    (rq : r ≤ q) (q3 : 3 ≤ q) (first : (bfs D V u 1).card = r)
+    (width : (bfs D V u 2).card = r + e)
     (full : bfs D V u 2 ⊆ ClaudeLawS6.Tl D V (bfs D V u) 2)
     (bm : b ∈ bfs D V u 2) (bad : ¬outN D V b ⊆ bfs D V u 2 ∪ bfs D V u 3)
-    (sole : ∀ z ∈ bfs D V u 2, (¬outN D V z ⊆ bfs D V u 2 ∪ bfs D V u 3) → z=b)
-    (hr : h ≤ r) (clock : e+h+1 ≤ q) (room : h+2 ≤ q) :
+    (sole : ∀ z ∈ bfs D V u 2, (¬outN D V z ⊆ bfs D V u 2 ∪ bfs D V u 3) → z = b)
+    (hr : h ≤ r) (clock : e + h + 1 ≤ q) (room : h + 2 ≤ q) :
     triangle h+2 ≤ r := by
   obtain ⟨j,lo,hi,a,am,ba⟩ := ExtTailEscape.raw_head free hu (i := 2) (by decide) q3 bm bad
   have idx : j=1 := by omega
@@ -108,11 +108,11 @@ shell cannot land in a ranked preceding core with a parent of that return.
 The cutoff 31 for a core of size at most r is attained from below at 30. -/
 theorem terminal_22 {D : CH.Digraph} {V A B : Finset ℕ} {a b q r : ℕ}
     (free : QFree D V q) (av : A ⊆ V) (bv : B ⊆ V) (rq : r ≤ q)
-    (rank : ℕ → ℕ) (up : ∀ x ∈ A, ∀ y ∈ A, D x y=true → rank x < rank y)
+    (rank : ℕ → ℕ) (up : ∀ x ∈ A, ∀ y ∈ A, D x y = true → rank x < rank y)
     (closed : ∀ x ∈ A, outN D V x ⊆ A ∪ B) (deg : ∀ x ∈ A, r ≤ (outN D V x).card)
-    (width : B.card ≤ r+22) (allReach : ∀ x ∈ B, ∃ j, Walk D B x b j)
-    (am : a ∈ A) (bm : b ∈ B) (back : D b a=true) (parent : ∃ p ∈ A, D p b=true)
-    (size : (31 ≤ r ∧ A.card ≤ r) ∨ (33 ≤ r ∧ A.card ≤ r+22)) : False := by
+    (width : B.card ≤ r + 22) (allReach : ∀ x ∈ B, ∃ j, Walk D B x b j)
+    (am : a ∈ A) (bm : b ∈ B) (back : D b a = true) (parent : ∃ p ∈ A, D p b = true)
+    (size : (31 ≤ r ∧ A.card ≤ r) ∨ (33 ≤ r ∧ A.card ≤ r + 22)) : False := by
   have r31 : 31 ≤ r := by rcases size with s | s <;> omega
   have need := single_return (e := 22) (h := r-23) free av bv rank up closed deg width
     allReach am bm back parent (by omega) (by omega) (by omega)

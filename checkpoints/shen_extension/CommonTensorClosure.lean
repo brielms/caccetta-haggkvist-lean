@@ -12,9 +12,9 @@ For q = 2*s - 4 the current lower order bound is q*s - 1.
 -/
 namespace LeanCH.BR.ShenFirstStrip
 open LeanCH.BR LeanCH.BR.BRq2 LeanCH.BR.BRq3 LeanCH.BR.BR45 LeanCH.BR.BRsGen
-private theorem budget {a r N c t : ℕ} (hr : r ≤ a+4)
-    (hN : N+t+1 ≤ (a+5)*r) (hc : c+t+1 ≤ 2*(a+5)) (ht : t < a+5)
-    (hw : r ≤ a+3 ∨ c+t+2 ≤ 2*(a+5)) :
+private theorem budget {a r N c t : ℕ} (hr : r ≤ a + 4)
+    (hN : N + t + 1 ≤ (a + 5) * r) (hc : c + t + 1 ≤ 2 * (a + 5)) (ht : t < a + 5)
+    (hw : r ≤ a + 3 ∨ c + t + 2 ≤ 2 * (a + 5)) :
     N+c*(a+4+t-(a+5)) < (2*a+7)*(a+4)+1 := by
   by_cases hz : t=0
   · subst t
@@ -34,11 +34,11 @@ private theorem budget {a r N c t : ℕ} (hr : r ≤ a+4)
       sq_nonneg ((a:ℤ)+3-b)]
 
 private theorem step {a p q k u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hpq : q+p = 2*a+7) (hle : p ≤ 1)
-    (hf : QFree D V q) (hm : ∀ v ∈ V, a+5 ≤ (outN D V v).card) (hu : u ∈ V)
-    (hr : k+2+p ≤ a+4)
-    (hi : (a+5)*k+1 ≤ (ball D V u k).card)
-    (hp : (a+5)*(k+1)+1 ≤ (ball D V u (k+1)).card) :
+    (hpq : q + p = 2 * a + 7) (hle : p ≤ 1)
+    (hf : QFree D V q) (hm : ∀ v ∈ V, a + 5 ≤ (outN D V v).card) (hu : u ∈ V)
+    (hr : k + 2 + p ≤ a + 4)
+    (hi : (a + 5) * k + 1 ≤ (ball D V u k).card)
+    (hp : (a + 5) * (k + 1) + 1 ≤ (ball D V u (k + 1)).card) :
     (a+5)*(k+2) ≤ (ball D V u (k+2)).card ∧
     (k+2+p ≤ a+3 → (a+5)*(k+2)+1 ≤ (ball D V u (k+2)).card) := by
   classical
@@ -77,8 +77,8 @@ private theorem step {a p q k u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     exact aux (by omega) (Or.inl hh)
 
 private theorem inner_ball {a p q u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hpq : q+p = 2*a+7) (hle : p ≤ 1)
-    (hf : QFree D V q) (hm : ∀ v ∈ V, a+5 ≤ (outN D V v).card) (hu : u ∈ V) :
+    (hpq : q + p = 2 * a + 7) (hle : p ≤ 1)
+    (hf : QFree D V q) (hm : ∀ v ∈ V, a + 5 ≤ (outN D V v).card) (hu : u ∈ V) :
     ∀ k, 1 ≤ k → k+p ≤ a+3 → (a+5)*k+1 ≤ (ball D V u k).card := by
   intro k
   induction k using Nat.strong_induction_on with
@@ -97,25 +97,25 @@ private theorem inner_ball {a p q u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
       (ih l (by omega) (by omega) (by omega)) (ih (l+1) (by omega) (by omega) (by omega))).2 hr
 
 theorem inner_ball_growth {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+7)) (hm : ∀ v ∈ V, a+5 ≤ (outN D V v).card) (hu : u ∈ V) :
+    (hf : QFree D V (2 * a + 7)) (hm : ∀ v ∈ V, a + 5 ≤ (outN D V v).card) (hu : u ∈ V) :
     ∀ k, 1 ≤ k → k ≤ a+3 → (a+5)*k+1 ≤ (ball D V u k).card :=
   inner_ball (p:=0) (by omega) (by omega) hf hm hu
 
 theorem outer_ball_growth {a v : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+7)) (hm : ∀ w ∈ V, a+5 ≤ (outN D V w).card) (hv : v ∈ V) :
+    (hf : QFree D V (2 * a + 7)) (hm : ∀ w ∈ V, a + 5 ≤ (outN D V w).card) (hv : v ∈ V) :
     (a+5)*(a+4) ≤ (ball D V v (a+4)).card :=
   (step (p:=0) (by omega) (by omega) hf hm hv (k:=a+2) (by omega) (inner_ball_growth hf hm hv (a+2) (by omega) (by omega))
        (inner_ball_growth hf hm hv ((a+2)+1) (by omega) (by omega))).1
 
 theorem order_first_strip {a : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+7)) (hm : ∀ v ∈ V, a+5 ≤ (outN D V v).card)
+    (hf : QFree D V (2 * a + 7)) (hm : ∀ v ∈ V, a + 5 ≤ (outN D V v).card)
     (hne : V.Nonempty) : (2*a+7)*(a+5) ≤ V.card := by
   have hi := fun v hv => inner_ball_growth hf hm (u:=v) hv (a+3) (by omega) (by omega)
   have hj := fun v hv => outer_ball_growth hf hm (v:=v) hv
   have h := card_ge_of_two_balls hf (by omega : (a+3)+(a+4) ≤ 2*a+7) hi hj hne
   nlinarith
 theorem cycle_first_strip {a n : ℕ} {D : CH.Digraph} (hn : 0 < n)
-    (hnq : n < (2*a+7)*(a+5)) (hl : CH.Loopless D n) (hm : CH.MinOutdegreeAtLeast D n (a+5)) :
+    (hnq : n < (2 * a + 7) * (a + 5)) (hl : CH.Loopless D n) (hm : CH.MinOutdegreeAtLeast D n (a + 5)) :
     CH.HasDirectedCycleAtMost D n (2*a+7) := by
   by_contra hh
   have ho := order_first_strip (qfree_of_noShort hl hh)
@@ -126,8 +126,8 @@ noncomputable def outerLayer (D : CH.Digraph) (V : Finset ℕ) (a v : ℕ) : Fin
   ball D V v (a+4) \ ball D V v (a+3)
 
 theorem endpoint_layer_card {a v : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+7)) (hm : ∀ w ∈ V, a+5 ≤ (outN D V w).card)
-    (he : V.card = (2*a+7)*(a+5)) (hv : v ∈ V) :
+    (hf : QFree D V (2 * a + 7)) (hm : ∀ w ∈ V, a + 5 ≤ (outN D V w).card)
+    (he : V.card = (2 * a + 7) * (a + 5)) (hv : v ∈ V) :
     (outerLayer D V a v).card = a+4 := by
   have hi := fun w hw => inner_ball_growth hf hm (u:=w) hw (a+3) (by omega) (by omega)
   have hj := fun w hw => outer_ball_growth hf hm (v:=w) hw
@@ -138,8 +138,8 @@ theorem endpoint_layer_card {a v : ℕ} {D : CH.Digraph} {V : Finset ℕ}
   nlinarith
 
 theorem endpoint_layer_symmetric {a u v : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+7)) (hm : ∀ w ∈ V, a+5 ≤ (outN D V w).card)
-    (he : V.card = (2*a+7)*(a+5)) (hu : u ∈ V) (hv : v ∈ V) :
+    (hf : QFree D V (2 * a + 7)) (hm : ∀ w ∈ V, a + 5 ≤ (outN D V w).card)
+    (he : V.card = (2 * a + 7) * (a + 5)) (hu : u ∈ V) (hv : v ∈ V) :
     v ∈ outerLayer D V a u ↔ u ∈ outerLayer D V a v := by
   classical
   by_cases h : v=u
@@ -157,7 +157,7 @@ theorem endpoint_layer_symmetric {a u v : ℕ} {D : CH.Digraph} {V : Finset ℕ}
 
 /-- At the next (even) cutoff the two complementary radii coincide. -/
 theorem order_second_strip {a : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+6)) (hm : ∀ v ∈ V, a+5 ≤ (outN D V v).card) (hne : V.Nonempty) :
+    (hf : QFree D V (2 * a + 6)) (hm : ∀ v ∈ V, a + 5 ≤ (outN D V v).card) (hne : V.Nonempty) :
     (2*a+6)*(a+5) ≤ V.card+1 := by
   have hball (v) (hv : v ∈ V) : (a+5)*((a+1)+2) ≤ (ball D V v ((a+1)+2)).card := by
     apply (step (a:=a) (p:=1) (by omega) (by omega) hf hm hv (by omega) ?_ ?_).1
@@ -167,7 +167,7 @@ theorem order_second_strip {a : ℕ} {D : CH.Digraph} {V : Finset ℕ}
   nlinarith
 
 theorem cycle_second_strip {a n : ℕ} {D : CH.Digraph} (hn : 0 < n)
-    (hnq : n+1 < (2*a+6)*(a+5)) (hl : CH.Loopless D n) (hm : CH.MinOutdegreeAtLeast D n (a+5)) :
+    (hnq : n + 1 < (2 * a + 6) * (a + 5)) (hl : CH.Loopless D n) (hm : CH.MinOutdegreeAtLeast D n (a + 5)) :
     CH.HasDirectedCycleAtMost D n (2*a+6) := by
   by_contra hh
   have ho := order_second_strip (qfree_of_noShort hl hh)
@@ -177,8 +177,8 @@ theorem cycle_second_strip {a n : ℕ} {D : CH.Digraph} (hn : 0 < n)
 /-- At the remaining odd-cutoff endpoint, at least three outer vertices receive
 an arc from every vertex in the preceding distance layer, at each root. -/
 theorem endpoint_rectangle {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+7)) (hm : ∀ w ∈ V, a+5 ≤ (outN D V w).card)
-    (he : V.card = (2*a+7)*(a+5)) (hu : u ∈ V) :
+    (hf : QFree D V (2 * a + 7)) (hm : ∀ w ∈ V, a + 5 ≤ (outN D V w).card)
+    (he : V.card = (2 * a + 7) * (a + 5)) (hu : u ∈ V) :
     let S := ball D V u (a+3) \ ball D V u (a+2)
     let T := outerLayer D V a u
     S.card = a+5 ∧ (∑ v ∈ S, (T \ outN D T v).card) ≤ a+1 ∧
@@ -283,7 +283,7 @@ theorem endpoint_rectangle {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
 /-- Literal CH on the two subranges in the usual degree and cutoff parameters. -/
 theorem cycle_below_shen {s q n : ℕ} {D : CH.Digraph} (hs : 5 ≤ s)
     (hn : 0 < n) (hl : CH.Loopless D n) (hm : CH.MinOutdegreeAtLeast D n s)
-    (hrange : (q = 2*s-3 ∧ n < q*s) ∨ (q = 2*s-4 ∧ n+1 < q*s)) :
+    (hrange : (q = 2 * s - 3 ∧ n < q * s) ∨ (q = 2 * s - 4 ∧ n + 1 < q * s)) :
     CH.HasDirectedCycleAtMost D n q := by
   obtain ⟨a, ha⟩ : ∃ a, s = a+5 := ⟨s-5, by omega⟩
   subst s
@@ -306,7 +306,7 @@ theorem cycle_below_shen {s q n : ℕ} {D : CH.Digraph} (hs : 5 ≤ s)
 /-- Equal radius-k balls determine their root when k ≥ 2 and closed walks
 through length 2k-1 are excluded. -/
 private theorem ball_root_injective {D : CH.Digraph} {V : Finset ℕ} {x y k q : ℕ}
-    (hf : QFree D V q) (hk : 2 ≤ k) (hq : 2*k-1 ≤ q)
+    (hf : QFree D V q) (hk : 2 ≤ k) (hq : 2 * k - 1 ≤ q)
     (hx : x ∈ V) (hy : y ∈ V) (heq : ball D V x k = ball D V y k) : x = y := by
   by_contra hxy
   have hforward : y ∈ ball D V x k := heq ▸ self_mem_ball hy
@@ -331,8 +331,8 @@ private theorem ball_root_injective {D : CH.Digraph} {V : Finset ℕ} {x y k q :
 /-- A ball larger than the punctured interior has to meet the last layer
 when its root lies in the punctured prefix. -/
 private theorem prefix_hits_layer {D : CH.Digraph} {V : Finset ℕ} {u y k q : ℕ}
-    (hf : QFree D V q) (hu : u ∈ V) (hk : k+1 ≤ q)
-    (hy : y ∈ (ball D V u (k+1)).erase u)
+    (hf : QFree D V q) (hu : u ∈ V) (hk : k + 1 ≤ q)
+    (hy : y ∈ (ball D V u (k + 1)).erase u)
     (hsize : ((ball D V u k).erase u).card < (ball D V y k).card) :
     ∃ z ∈ ball D V u (k+1) \ ball D V u k, z ∈ ball D V y k := by
   classical
@@ -362,8 +362,8 @@ private theorem prefix_hits_layer {D : CH.Digraph} {V : Finset ℕ} {u y k q : �
 /-- Every full column gives the same outer ball, so there is at most one
 full column at each root. -/
 theorem endpoint_full_column_cap {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+7)) (hm : ∀ v ∈ V, a+5 ≤ (outN D V v).card)
-    (he : V.card = (2*a+7)*(a+5)) (hu : u ∈ V) :
+    (hf : QFree D V (2 * a + 7)) (hm : ∀ v ∈ V, a + 5 ≤ (outN D V v).card)
+    (he : V.card = (2 * a + 7) * (a + 5)) (hu : u ∈ V) :
     let S := ball D V u (a+3) \ ball D V u (a+2)
     ((outerLayer D V a u).filter (fun h => ∀ v ∈ S, D v h = true)).card ≤ 1 := by
   classical
@@ -420,8 +420,8 @@ theorem endpoint_full_column_cap {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
 
 /-- Each non-full column needs its own missing cell. -/
 theorem endpoint_missing_arc_lower {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+7)) (hm : ∀ v ∈ V, a+5 ≤ (outN D V v).card)
-    (he : V.card = (2*a+7)*(a+5)) (hu : u ∈ V) :
+    (hf : QFree D V (2 * a + 7)) (hm : ∀ v ∈ V, a + 5 ≤ (outN D V v).card)
+    (he : V.card = (2 * a + 7) * (a + 5)) (hu : u ∈ V) :
     let S := ball D V u (a+3) \ ball D V u (a+2)
     let T := outerLayer D V a u
     a+3 ≤ ∑ v ∈ S, (T \ outN D T v).card := by
@@ -448,8 +448,8 @@ theorem endpoint_missing_arc_lower {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
   omega
 
 theorem odd_endpoint_false {a : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+7)) (hm : ∀ v ∈ V, a+5 ≤ (outN D V v).card)
-    (he : V.card = (2*a+7)*(a+5)) : False := by
+    (hf : QFree D V (2 * a + 7)) (hm : ∀ v ∈ V, a + 5 ≤ (outN D V v).card)
+    (he : V.card = (2 * a + 7) * (a + 5)) : False := by
   have hne : V.Nonempty := Finset.card_pos.mp (by nlinarith)
   obtain ⟨u,hu⟩ := hne
   have lower := endpoint_missing_arc_lower hf hm he hu
@@ -458,7 +458,7 @@ theorem odd_endpoint_false {a : ℕ} {D : CH.Digraph} {V : Finset ℕ}
   omega
 
 theorem cycle_first_strip_closed {s q n : ℕ} {D : CH.Digraph}
-    (hs : 5 ≤ s) (hq : q = 2*s-3) (hn : 0 < n) (hnq : n ≤ q*s)
+    (hs : 5 ≤ s) (hq : q = 2 * s - 3) (hn : 0 < n) (hnq : n ≤ q * s)
     (hl : CH.Loopless D n) (hm : CH.MinOutdegreeAtLeast D n s) :
     CH.HasDirectedCycleAtMost D n q := by
   obtain ⟨a,ha⟩ : ∃ a, s = a+5 := ⟨s-5, by omega⟩
@@ -473,7 +473,7 @@ theorem cycle_first_strip_closed {s q n : ℕ} {D : CH.Digraph}
 
 /-- The first strip, the existing Shen window, and the small-degree cases. -/
 theorem cycle_in_extended_window {s q n : ℕ} {D : CH.Digraph} (hs : 0 < s)
-    (hq : 0 < q) (hwin : 2*s-3 ≤ q) (hn : 0 < n) (hnq : n ≤ q*s)
+    (hq : 0 < q) (hwin : 2 * s - 3 ≤ q) (hn : 0 < n) (hnq : n ≤ q * s)
     (hl : CH.Loopless D n) (hm : CH.MinOutdegreeAtLeast D n s) :
     CH.HasDirectedCycleAtMost D n q := by
   by_cases hlarge : 5 ≤ s
@@ -488,7 +488,7 @@ theorem cycle_in_extended_window {s q n : ℕ} {D : CH.Digraph} (hs : 0 < s)
 
 /-- Literal CH in terms of graph order and minimum out-degree. -/
 theorem ch_above_first_strip_threshold {s n : ℕ} {D : CH.Digraph} (hs : 0 < s)
-    (hn : 0 < n) (horder : (2*s-4)*s < n)
+    (hn : 0 < n) (horder : (2 * s - 4) * s < n)
     (hl : CH.Loopless D n) (hm : CH.MinOutdegreeAtLeast D n s) :
     CH.HasDirectedCycleAtMost D n (CH.ceilDiv n s) := by
   have hcover : n ≤ CH.ceilDiv n s * s := by
@@ -515,7 +515,7 @@ theorem ch_above_first_strip_threshold {s n : ℕ} {D : CH.Digraph} (hs : 0 < s)
 #print axioms ch_above_first_strip_threshold
 /-- On the even strip the complementary radii both equal s-2. -/
 theorem even_half_ball {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+6)) (hm : ∀ v ∈ V, a+5 ≤ (outN D V v).card) (hu : u ∈ V) :
+    (hf : QFree D V (2 * a + 6)) (hm : ∀ v ∈ V, a + 5 ≤ (outN D V v).card) (hu : u ∈ V) :
     (a+5)*(a+3) ≤ (ball D V u (a+3)).card := by
   exact (step (a:=a) (k:=a+1) (p:=1) (by omega) (by omega) hf hm hu (by omega)
     (inner_ball (p:=1) (by omega) (by omega) hf hm hu (a+1) (by omega) (by omega))
@@ -524,8 +524,8 @@ theorem even_half_ball {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
 /-- At order qs-1 every radius-(s-2) ball has exactly half the order
 rounded up. Among distinct vertices, reaching in this radius orients each pair. -/
 theorem even_lower_endpoint_tournament {a : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+6)) (hm : ∀ v ∈ V, a+5 ≤ (outN D V v).card)
-    (he : V.card+1 = (2*a+6)*(a+5)) :
+    (hf : QFree D V (2 * a + 6)) (hm : ∀ v ∈ V, a + 5 ≤ (outN D V v).card)
+    (he : V.card + 1 = (2 * a + 6) * (a + 5)) :
     (∀ u ∈ V, (ball D V u (a+3)).card = (a+5)*(a+3)) ∧
     (∀ u ∈ V, ∀ v ∈ V, u ≠ v →
       (u ∈ ball D V v (a+3) ↔ v ∉ ball D V u (a+3))) := by
@@ -543,8 +543,8 @@ theorem even_lower_endpoint_tournament {a : ℕ} {D : CH.Digraph} {V : Finset �
 /-- At the upper endpoint the total excess of the forward balls above their
 lower bound is at most half the order. -/
 theorem even_upper_endpoint_excess {a : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+6)) (hm : ∀ v ∈ V, a+5 ≤ (outN D V v).card)
-    (he : V.card = (2*a+6)*(a+5)) :
+    (hf : QFree D V (2 * a + 6)) (hm : ∀ v ∈ V, a + 5 ≤ (outN D V v).card)
+    (he : V.card = (2 * a + 6) * (a + 5)) :
     2*(∑ u ∈ V, ((ball D V u (a+3)).card - (a+5)*(a+3))) ≤ V.card := by
   let b := (a+5)*(a+3)
   have hlow (u) (hu : u ∈ V) : b ≤ (ball D V u (a+3)).card := even_half_ball hf hm hu
@@ -570,8 +570,8 @@ theorem even_upper_endpoint_excess {a : ℕ} {D : CH.Digraph} {V : Finset ℕ}
 /-- At order qs, missing comparabilities and extra reachable vertices share
 one total budget. The first sum counts each incomparable pair twice. -/
 theorem even_upper_endpoint_missing_pairs {a : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+6)) (hm : ∀ v ∈ V, a+5 ≤ (outN D V v).card)
-    (he : V.card = (2*a+6)*(a+5)) :
+    (hf : QFree D V (2 * a + 6)) (hm : ∀ v ∈ V, a + 5 ≤ (outN D V v).card)
+    (he : V.card = (2 * a + 6) * (a + 5)) :
     (∑ u ∈ V, (V \ (ball D V u (a+3) ∪ reverseBall D V u (a+3))).card) +
       2*(∑ u ∈ V, ((ball D V u (a+3)).card - (a+5)*(a+3))) = V.card := by
   classical
@@ -624,7 +624,7 @@ open LeanCH.BR LeanCH.BR.BRq2 LeanCH.BR.BRq3 LeanCH.BR.BR45 LeanCH.BR.BRsGen
 /-- A container with at most one omission per ball compresses all walks
 between distinct bank vertices to actual arcs. -/
 private theorem near_full_walk_is_arc {D : CH.Digraph} {V K C : Finset ℕ} {q k x y : ℕ}
-    (hf : QFree D V q) (hk : k+2 ≤ q) (hCV : C ⊆ V)
+    (hf : QFree D V q) (hk : k + 2 ≤ q) (hCV : C ⊆ V)
     (hballs : ∀ h ∈ C, ball D V h k ⊆ K)
     (hmiss : ∀ h ∈ C, (K \ ball D V h k).card ≤ 1)
     (hx : x ∈ C) (hy : y ∈ C) (hne : x ≠ y) (hyball : y ∈ ball D V x k) :
@@ -674,7 +674,7 @@ private theorem near_full_walk_is_arc {D : CH.Digraph} {V K C : Finset ℕ} {q k
 
 /-- This uniform capacity statement has no degree or prescribed core size. -/
 theorem near_full_container_false {D : CH.Digraph} {V K C : Finset ℕ} {q k : ℕ}
-    (hf : QFree D V q) (hk : k+2 ≤ q) (hCV : C ⊆ V) (hCK : C ⊆ K)
+    (hf : QFree D V q) (hk : k + 2 ≤ q) (hCV : C ⊆ V) (hCK : C ⊆ K)
     (hballs : ∀ h ∈ C, ball D V h k ⊆ K)
     (hmiss : ∀ h ∈ C, (K \ ball D V h k).card ≤ 1)
     (hcard : 3 ≤ C.card) (hsize : C.card ≤ q) : False := by
@@ -695,7 +695,7 @@ theorem near_full_container_false {D : CH.Digraph} {V K C : Finset ℕ} {q k : �
 
 /-- The next-radius bound is independent of the individual half-ball excess. -/
 theorem even_next_ball_growth {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+6)) (hm : ∀ v ∈ V, a+5 ≤ (outN D V v).card) (hu : u ∈ V) :
+    (hf : QFree D V (2 * a + 6)) (hm : ∀ v ∈ V, a + 5 ≤ (outN D V v).card) (hu : u ∈ V) :
     (a+5)*(a+3)+(a+4) ≤ (ball D V u (a+4)).card := by
   classical
   let b := (a+5)*(a+3)
@@ -733,7 +733,7 @@ theorem even_next_ball_growth {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
   have het : e+l ≤ a+2 := by omega
   have hprod := Nat.mul_le_mul_right l hcm
   have hprod2 := Nat.mul_le_mul_left (a+4+e) het
-  have hd : (2*a+6)*(a+4)+2≤b+e+c*l := by omega
+  have hd : (2*a+6)*(a+4)+2 ≤ b+e+c*l := by omega
   dsimp [b] at hd
   nlinarith only [hd,hprod,hprod2,Int.natCast_nonneg e,sq_nonneg (e:ℤ)]
 
@@ -745,16 +745,16 @@ namespace LeanCH.BR.ShenFirstStrip
 
 open LeanCH.BR LeanCH.BR.BRq2 LeanCH.BR.BRq3 LeanCH.BR.BR45 LeanCH.BR.BRsGen
 private theorem even_rectangle_budget {a c t N M : ℕ} (ht : 1 ≤ t)
-    (hN : N+t+1=(a+5)*(a+3)) (hc : c+t≤2*a+9)
-    (hb : (2*a+6)*(a+4)+1+M ≤ N+c*(t-1)) :
-    c+t=2*a+9 ∧ M+4≤t := by
+    (hN : N + t + 1=(a + 5) * (a + 3)) (hc : c + t ≤ 2 * a+9)
+    (hb : (2 * a + 6) * (a + 4) + 1 + M ≤ N + c * (t - 1)) :
+    c+t=2*a+9 ∧ M+4 ≤ t := by
   obtain ⟨l,rfl⟩ : ∃ l, t=l+1 := ⟨t-1,by omega⟩
   simp only [Nat.add_sub_cancel] at hb
   zify at *
   have heq : (c:ℤ)+(l+1)=2*a+9 := by
     by_contra h
-    have hh : (c:ℤ)+(l+1)≤2*a+8 := by omega
-    have hmul := mul_nonneg (show (0:ℤ)≤2*a+8-c-(l+1) by omega) (Int.natCast_nonneg l)
+    have hh : (c:ℤ)+(l+1) ≤ 2*a+8 := by omega
+    have hmul := mul_nonneg (show (0:ℤ) ≤ 2*a+8-c-(l+1) by omega) (Int.natCast_nonneg l)
     nlinarith [sq_nonneg ((a:ℤ)+3-l)]
   constructor
   · exact heq
@@ -762,8 +762,8 @@ private theorem even_rectangle_budget {a c t N M : ℕ} (ht : 1 ≤ t)
 
 /-- Every root of minimum half-ball size supplies four common heads. -/
 theorem even_minimum_root_rectangle {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+6)) (hm : ∀ v ∈ V, a+5 ≤ (outN D V v).card)
-    (hu : u ∈ V) (hroot : (ball D V u (a+3)).card=(a+5)*(a+3)) :
+    (hf : QFree D V (2 * a + 6)) (hm : ∀ v ∈ V, a + 5 ≤ (outN D V v).card)
+    (hu : u ∈ V) (hroot : (ball D V u (a + 3)).card = (a + 5) * (a + 3)) :
     let S := ball D V u (a+2) \ ball D V u (a+1)
     let T := ball D V u (a+3) \ ball D V u (a+2)
     (ball D V u (a+1)).card=(a+5)*(a+1)+1 ∧
@@ -779,7 +779,7 @@ theorem even_minimum_root_rectangle {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ
   change (ball D V u (a+1)).card=(a+5)*(a+1)+1 ∧
     4 ≤ (T.filter (fun h => ∀ v ∈ S, D v h=true)).card
   have hN : U.card+T.card+1=(a+5)*(a+3) := by
-    have h1 := Finset.card_sdiff_add_card_eq_card (ball_mono_radius (D:=D) (W:=V) (u:=u) (by omega : a+2≤a+3))
+    have h1 := Finset.card_sdiff_add_card_eq_card (ball_mono_radius (D:=D) (W:=V) (u:=u) (by omega : a+2 ≤ a+3))
     have h2 := Finset.card_erase_of_mem (s:=B) (self_mem_ball hu)
     change T.card+B.card=_ at h1
     change U.card=B.card-1 at h2
@@ -793,10 +793,10 @@ theorem even_minimum_root_rectangle {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ
     have hpos : 0<B.card := Finset.card_pos.mpr ⟨u,self_mem_ball hu⟩
     change U.card=B.card-1 at h
     omega
-  have hc : S.card+T.card≤2*a+9 := by nlinarith
+  have hc : S.card+T.card ≤ 2*a+9 := by nlinarith
   have htlt : T.card<a+5 := by
     have hb := inner_ball (p:=1) (by omega) (by omega) hf hm hu (a+2) (by omega) (by omega)
-    change (a+5)*(a+2)+1≤B.card at hb
+    change (a+5)*(a+2)+1 ≤ B.card at hb
     nlinarith
   have hSU : S ⊆ U := by
     intro v hv
@@ -805,32 +805,32 @@ theorem even_minimum_root_rectangle {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ
     intro h; subst v
     exact hn (self_mem_ball hu)
   have hUV : U ⊆ V := (Finset.erase_subset u B).trans ball_subset
-  have hmin : ∀ v ∈ U, 1≤(outN D U v).card :=
-    minOut_prefix_erase hf hu (by omega : (a+2)+1≤2*a+6) hm (by
-      change 1+T.card≤a+5
+  have hmin : ∀ v ∈ U, 1 ≤ (outN D U v).card :=
+    minOut_prefix_erase hf hu (by omega : (a+2)+1 ≤ 2*a+6) hm (by
+      change 1+T.card ≤ a+5
       omega)
   have hne : U.Nonempty := by
     apply Finset.card_pos.mp
     have hh := inner_ball (p:=1) (by omega) (by omega) hf hm hu (a+2) (by omega) (by omega)
-    change (a+5)*(a+2)+1≤B.card at hh
+    change (a+5)*(a+2)+1 ≤ B.card at hh
     nlinarith
   have low := deficiency_bound_of_size (fun F W hf' hm' hn' =>
     order_in_window (a+4) (by omega) (2*a+6) (by omega) (D:=F) (V:=W) hf' hm' hn')
     (hf.mono_set hUV) hmin hne
-  change (2*a+6)*(a+4)+1≤U.card+∑ v ∈ U, gap v at low
+  change (2*a+6)*(a+4)+1 ≤ U.card+∑ v ∈ U, gap v at low
   have hz (v) (hv : v ∈ U \ S) : gap v=0 := by
     obtain ⟨hv,hn⟩ := Finset.mem_sdiff.mp hv
     have hi : v ∈ ball D V u (a+1) := by
       by_contra hh
       exact hn (Finset.mem_sdiff.mpr ⟨Finset.mem_of_mem_erase hv,hh⟩)
     have h := (hm v (ball_subset hi)).trans (Finset.card_le_card
-      (outN_prefix_erase_root hf hu (by omega : (a+1)+1≤2*a+6) hi))
-    change a+5≤(outN D U v).card at h
+      (outN_prefix_erase_root hf hu (by omega : (a+1)+1 ≤ 2*a+6) hi))
+    change a+5 ≤ (outN D U v).card at h
     dsimp [gap]; omega
   have hzero := Finset.sum_eq_zero hz
   have hsum := Finset.sum_sdiff hSU (f:=gap)
-  have cap (v) (hv : v ∈ S) : gap v+clip v≤T.card-1 := by
-    have hsub := outN_prefix_loss hf hu (by omega : (a+2)+1≤2*a+6) (hSU hv)
+  have cap (v) (hv : v ∈ S) : gap v+clip v ≤ T.card-1 := by
+    have hsub := outN_prefix_loss hf hu (by omega : (a+2)+1 ≤ 2*a+6) (hSU hv)
     have hsub' : outN D V v ⊆ outN D U v ∪ outN D T v := by
       intro w hw
       obtain hh|hh := Finset.mem_union.mp (hsub hw)
@@ -844,21 +844,21 @@ theorem even_minimum_root_rectangle {a u : ℕ} {D : CH.Digraph} {V : Finset ℕ
     omega
   have hcap := Finset.sum_le_sum cap
   rw [Finset.sum_add_distrib,Finset.sum_const_nat (fun _ _ => rfl)] at hcap
-  have htpos : 1≤T.card := by
+  have htpos : 1 ≤ T.card := by
     by_contra! hh
     have ht0 : T.card=0 := by omega
     rw [ht0] at hcap hN
     simp only [Nat.zero_sub,Nat.mul_zero] at hcap
-    have hd : (2*a+6)*(a+4)+1≤U.card := by omega
+    have hd : (2*a+6)*(a+4)+1 ≤ U.card := by omega
     nlinarith only [hd,hN]
   have budget := even_rectangle_budget htpos hN hc (by omega :
-    (2*a+6)*(a+4)+1+(∑ v ∈ S,clip v)≤U.card+S.card*(T.card-1))
+    (2*a+6)*(a+4)+1+(∑ v ∈ S,clip v) ≤ U.card+S.card*(T.card-1))
   have hmc (v) (hv : v ∈ S) : (miss v).card=clip v := by
     have hle := Finset.single_le_sum (f:=clip) (fun _ _ => Nat.zero_le _) hv
     have hm := budget.2
     dsimp only [clip] at *
     omega
-  have hmSum : (∑ v ∈ S,(miss v).card)+4≤T.card := by
+  have hmSum : (∑ v ∈ S,(miss v).card)+4 ≤ T.card := by
     rw [Finset.sum_congr rfl hmc]
     exact budget.2
   constructor
@@ -886,20 +886,20 @@ open LeanCH.BR LeanCH.BR.BRq2 LeanCH.BR.BRq3 LeanCH.BR.BR45 LeanCH.BR.BRsGen
 
 /-- The common-container argument closes both even endpoint orders together. -/
 theorem even_strip_order {a : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V (2*a+6)) (hm : ∀ v ∈ V, a+5 ≤ (outN D V v).card)
-    (hne : V.Nonempty) : (2*a+6)*(a+5)+1≤V.card := by
+    (hf : QFree D V (2 * a + 6)) (hm : ∀ v ∈ V, a + 5 ≤ (outN D V v).card)
+    (hne : V.Nonempty) : (2*a+6)*(a+5)+1 ≤ V.card := by
   classical
   let b := (a+5)*(a+3)
   by_contra! hbad
-  have hn : V.card≤2*b := by dsimp [b]; nlinarith
+  have hn : V.card ≤ 2*b := by dsimp [b]; nlinarith
   obtain ⟨u,hu,hroot⟩ : ∃ u ∈ V, (ball D V u (a+3)).card=b := by
     by_contra hh
-    have hall (v) (hv : v ∈ V) : b+1≤(ball D V v (a+3)).card := by
+    have hall (v) (hv : v ∈ V) : b+1 ≤ (ball D V v (a+3)).card := by
       have hmin := even_half_ball hf hm hv
-      change b≤(ball D V v (a+3)).card at hmin
+      change b ≤ (ball D V v (a+3)).card at hmin
       by_contra! hb
       exact hh ⟨v,hv,by omega⟩
-    have htwo := card_ge_of_two_balls hf (by omega : (a+3)+(a+3)≤2*a+6) hall hall hne
+    have htwo := card_ge_of_two_balls hf (by omega : (a+3)+(a+3) ≤ 2*a+6) hall hall hne
     omega
   let B := ball D V u (a+2)
   let U := B.erase u
@@ -908,7 +908,7 @@ theorem even_strip_order {a : ℕ} {D : CH.Digraph} {V : Finset ℕ}
   let C := T.filter (fun h => ∀ v ∈ S, D v h=true)
   let K := V \ U
   obtain ⟨hinner,hC⟩ := even_minimum_root_rectangle hf hm hu hroot
-  change 4≤C.card at hC
+  change 4 ≤ C.card at hC
   have hUV : U ⊆ V := (Finset.erase_subset u B).trans ball_subset
   have hSU : S ⊆ U := by
     intro v hv
@@ -922,9 +922,9 @@ theorem even_strip_order {a : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     have hpos : 0<B.card := Finset.card_pos.mpr ⟨u,self_mem_ball hu⟩
     change U.card=B.card-1 at h
     omega
-  have ht : T.card≤a+4 := by
+  have ht : T.card ≤ a+4 := by
     have hprev := inner_ball (p:=1) (by omega) (by omega) hf hm hu (a+2) (by omega) (by omega)
-    change (a+5)*(a+2)+1≤B.card at hprev
+    change (a+5)*(a+2)+1 ≤ B.card at hprev
     dsimp [b] at hT
     nlinarith
   have hCsub : C ⊆ T := Finset.filter_subset _ _
@@ -960,20 +960,20 @@ theorem even_strip_order {a : ℕ} {D : CH.Digraph} {V : Finset ℕ}
       | zero => cases wi; exact (hne rfl).elim
       | succ => omega
     exact hf h (i+j) (by omega) (by omega) (wi.append wj)
-  have hK : K.card≤b+(a+5) := by
+  have hK : K.card ≤ b+(a+5) := by
     have hc := Finset.card_sdiff_add_card_eq_card hUV
     change K.card+U.card=V.card at hc
     omega
-  have hmiss (h) (hh : h ∈ C) : (K \ ball D V h (a+4)).card≤1 := by
+  have hmiss (h) (hh : h ∈ C) : (K \ ball D V h (a+4)).card ≤ 1 := by
     have hg := even_next_ball_growth hf hm (hCV hh)
-    change b+(a+4)≤(ball D V h (a+4)).card at hg
+    change b+(a+4) ≤ (ball D V h (a+4)).card at hg
     have hs := Finset.card_sdiff_add_card_eq_card (hballs h hh)
     omega
-  apply near_full_container_false hf (by omega : (a+4)+2≤2*a+6) hCV hCK hballs hmiss (by omega)
+  apply near_full_container_false hf (by omega : (a+4)+2 ≤ 2*a+6) hCV hCK hballs hmiss (by omega)
   exact (Finset.card_le_card hCsub).trans (by omega)
 
 theorem cycle_even_strip_closed {s q n : ℕ} {D : CH.Digraph}
-    (hs : 5≤s) (hq : q=2*s-4) (hn : 0<n) (hnq : n≤q*s)
+    (hs : 5 ≤ s) (hq : q = 2 * s-4) (hn : 0 < n) (hnq : n ≤ q * s)
     (hl : CH.Loopless D n) (hm : CH.MinOutdegreeAtLeast D n s) :
     CH.HasDirectedCycleAtMost D n q := by
   obtain ⟨a,ha⟩ : ∃ a, s=a+5 := ⟨s-5,by omega⟩
@@ -995,11 +995,11 @@ open LeanCH.BR LeanCH.BR.BRq2 LeanCH.BR.BRq3 LeanCH.BR.BR45 LeanCH.BR.BRsGen
 
 /-- The old window and both newly closed strips. -/
 theorem cycle_in_two_strip_window {s q n : ℕ} {D : CH.Digraph}
-    (hs : 0<s) (hq : 0<q) (hwin : 2*s-4≤q) (hn : 0<n) (hnq : n≤q*s)
+    (hs : 0 < s) (hq : 0 < q) (hwin : 2 * s - 4 ≤ q) (hn : 0 < n) (hnq : n ≤ q * s)
     (hl : CH.Loopless D n) (hm : CH.MinOutdegreeAtLeast D n s) :
     CH.HasDirectedCycleAtMost D n q := by
-  by_cases hlarge : 5≤s
-  · by_cases hold : 2*s-3≤q
+  by_cases hlarge : 5 ≤ s
+  · by_cases hold : 2*s-3 ≤ q
     · exact cycle_in_extended_window hs hq hold hn hnq hl hm
     · exact cycle_even_strip_closed hlarge (by omega) hn hnq hl hm
   rcases (by omega : s=1 ∨ s=2 ∨ s=3 ∨ s=4) with rfl|rfl|rfl|rfl
@@ -1010,10 +1010,10 @@ theorem cycle_in_two_strip_window {s q n : ℕ} {D : CH.Digraph}
 
 /-- Literal CH above the quadratic threshold obtained from the two strips. -/
 theorem ch_above_two_strip_threshold {s n : ℕ} {D : CH.Digraph}
-    (hs : 0<s) (hn : 0<n) (horder : (2*s-5)*s<n)
+    (hs : 0 < s) (hn : 0 < n) (horder : (2 * s - 5) * s < n)
     (hl : CH.Loopless D n) (hm : CH.MinOutdegreeAtLeast D n s) :
     CH.HasDirectedCycleAtMost D n (CH.ceilDiv n s) := by
-  have hcover : n≤CH.ceilDiv n s*s := by
+  have hcover : n ≤ CH.ceilDiv n s*s := by
     have hmod := Nat.mod_lt (n+s-1) hs
     have hdiv := Nat.mod_add_div (n+s-1) s
     rw [Nat.mul_comm s] at hdiv
@@ -1026,7 +1026,7 @@ theorem ch_above_two_strip_threshold {s n : ℕ} {D : CH.Digraph}
     omega
   apply cycle_in_two_strip_window hs hq ?_ hn hcover hl hm
   by_contra! hsmall
-  have hle : CH.ceilDiv n s≤2*s-5 := by omega
+  have hle : CH.ceilDiv n s ≤ 2*s-5 := by omega
   exact (Nat.not_le_of_lt horder) (hcover.trans (Nat.mul_le_mul_right s hle))
 
 /-- Boolean reachability, indexed by radius, starting vertex, and end vertex. -/
@@ -1034,7 +1034,7 @@ noncomputable def reachTensor (D : CH.Digraph) (V : Finset ℕ) (k u v : ℕ) : 
   if v ∈ ball D V u k then 1 else 0
 
 theorem reach_tensor_composition {D : CH.Digraph} {V : Finset ℕ} {i j u v w : ℕ}
-    (huv : reachTensor D V i u v=1) (hvw : reachTensor D V j v w=1) :
+    (huv : reachTensor D V i u v = 1) (hvw : reachTensor D V j v w = 1) :
     reachTensor D V (i+j) u w=1 := by
   classical
   have h1 : v ∈ ball D V u i := by simpa [reachTensor] using huv
@@ -1045,7 +1045,7 @@ theorem reach_tensor_composition {D : CH.Digraph} {V : Finset ℕ} {i j u v w : 
   exact mem_ball.mpr ⟨hw,l+m,by omega,wl.append wm⟩
 
 theorem reach_tensor_return_capacity {D : CH.Digraph} {V : Finset ℕ} {q i j u v : ℕ}
-    (hf : QFree D V q) (hij : i+j≤q) (hu : u ∈ V) (hv : v ∈ V) :
+    (hf : QFree D V q) (hij : i + j ≤ q) (hu : u ∈ V) (hv : v ∈ V) :
     reachTensor D V i u v + reachTensor D V j v u ≤ 1+(if u=v then 1 else 0) := by
   classical
   by_cases he : u=v
@@ -1063,7 +1063,7 @@ theorem reach_tensor_return_capacity {D : CH.Digraph} {V : Finset ℕ} {q i j u 
 
 /-- Contracting the two-root tensor counts omissions exactly. -/
 theorem tensor_capacity_identity {D : CH.Digraph} {V : Finset ℕ} {q i j : ℕ}
-    (hf : QFree D V q) (hij : i+j≤q) :
+    (hf : QFree D V q) (hij : i + j ≤ q) :
     (∑ u ∈ V, (V \ (ball D V u i ∪ reverseBall D V u j)).card) +
     (∑ u ∈ V, (ball D V u i).card) + (∑ u ∈ V, (ball D V u j).card) =
     V.card*(V.card+1) := by
@@ -1099,12 +1099,12 @@ theorem tensor_capacity_identity {D : CH.Digraph} {V : Finset ℕ} {q i j : ℕ}
 /-- The familiar two-ball proof also works from a total tensor lower bound,
 without demanding identical growth at every root. -/
 theorem order_of_tensor_growth {D : CH.Digraph} {V : Finset ℕ} {q s i j : ℕ}
-    (hf : QFree D V q) (hij : i+j≤q) (hne : V.Nonempty)
-    (hgrowth : V.card*(q*s+2) ≤
-      (∑ u ∈ V, (ball D V u i).card)+(∑ u ∈ V, (ball D V u j).card)) :
-    q*s+1≤V.card := by
+    (hf : QFree D V q) (hij : i + j ≤ q) (hne : V.Nonempty)
+    (hgrowth : V.card * (q * s + 2) ≤
+      (∑ u ∈ V, (ball D V u i).card) + (∑ u ∈ V, (ball D V u j).card)) :
+    q*s+1 ≤ V.card := by
   have h := tensor_capacity_identity hf hij
-  have hcap : V.card*(q*s+2)≤V.card*(V.card+1) := by omega
+  have hcap : V.card*(q*s+2) ≤ V.card*(V.card+1) := by omega
   have hp := Finset.card_pos.mpr hne
   by_contra! hsmall
   have hm := Nat.mul_lt_mul_of_pos_left (by omega : V.card+1<q*s+2) hp

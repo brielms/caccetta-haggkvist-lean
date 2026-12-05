@@ -39,7 +39,7 @@ theorem orderLaw_of_noHost (none : NoHost q t) : OrderLaw q t (q*t+1) := by
 
 /-- Without a host the shortfall is positive. -/
 theorem total_pos (none : NoHost q t) (free : QFree D U q) (live : U.Nonempty)
-    (small : U.card ≤ q*t) : 0 < total t D U := by
+    (small : U.card ≤ q * t) : 0 < total t D U := by
   by_contra zero
   have all : ∀ v ∈ U, cost t D U v = 0 :=
     (sum_eq_zero_iff (s := U) (f := cost t D U)).mp (by unfold total at zero; omega)
@@ -75,7 +75,7 @@ theorem total_two {a b : ℕ} (au : a ∈ U) (bu : b ∈ U) (ne : a ≠ b)
 /-- **Carrying shortfall one in the induction.** If neither a host nor a single short row exists
 at quota `t`, every survivor set of at most `q t` labels has shortfall at least two. -/
 theorem total_ge_two (none : NoHost q t) (near : NoNearHost q t) (free : QFree D U q)
-    (live : U.Nonempty) (small : U.card ≤ q*t) : 2 ≤ total t D U := by
+    (live : U.Nonempty) (small : U.card ≤ q * t) : 2 ≤ total t D U := by
   have pos := total_pos none free live small
   by_contra few
   obtain ⟨u, hu, short, full⟩ := unit_profile (show total t D U = 1 by omega)
@@ -121,7 +121,7 @@ radius `q-1`, so at order `q d + 1` every in-degree is at most `d`; the degree s
 equal. This is the argument of `PrivateHeadClone.degree_two_obstruction` at every degree. -/
 theorem inRegular_of_ball {d : ℕ} (hq : 1 ≤ q)
     (grow : ∀ (E : CH.Digraph) (W : Finset ℕ), QFree E W q → (∀ v ∈ W, d ≤ (outN E W v).card) →
-      ∀ v ∈ W, d*(q-1)+1 ≤ (ball E W v (q-1)).card) : QBoundaryInRegular q d := by
+      ∀ v ∈ W, d * (q - 1) + 1 ≤ (ball E W v (q - 1)).card) : QBoundaryInRegular q d := by
   intro E W free size deg v hv
   have arith : d*(q-1) + d = q*d := by
     obtain ⟨k, rfl⟩ : ∃ k, q = k+1 := ⟨q-1, by omega⟩
@@ -154,43 +154,43 @@ theorem survivors_card (cell : Marked X m) : (X.V \ m.bank).card = q*(r-1) := by
   omega
 
 /-- The lone child is a unit graph at target `r-1` on exactly `q(r-1)` labels. -/
-@[aesop safe forward (immediate := [cell,lone]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [cell, lone]) (rule_sets := [CHGraphFamilies])]
 theorem lone_unit (cell : Marked X m) (lone : LoneBlocked X m) :
     total (r-1) X.D (X.V \ m.bank) = 1 :=
   total_unit cell.xu cell.deficit lone.paid_elsewhere
 
 /-- A second short row is shortfall at least two. -/
-@[aesop safe forward (immediate := [cell,joint]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [cell, joint]) (rule_sets := [CHGraphFamilies])]
 theorem joint_total (cell : Marked X m) (joint : JointShort X m) :
     2 ≤ total (r-1) X.D (X.V \ m.bank) := by
   obtain ⟨j, ju, jx, short⟩ := joint
   exact total_two cell.xu ju (Ne.symm jx) (by have := cell.deficit; omega) short
 
 /-- With both exclusions one degree down, every marked bank has a second short row. -/
-@[aesop safe forward (immediate := [hq,none,near,cell]) (rule_sets := [CHGraphFamilies])]
-theorem joint_of_near (hq : 2 ≤ q) (none : NoHost q (r-1)) (near : NoNearHost q (r-1))
+@[aesop safe forward (immediate := [hq, none, near, cell]) (rule_sets := [CHGraphFamilies])]
+theorem joint_of_near (hq : 2 ≤ q) (none : NoHost q (r - 1)) (near : NoNearHost q (r - 1))
     (cell : Marked X m) : JointShort X m :=
   (split_bank hq none cell).resolve_right (fun lone => near_exit near cell lone)
 
 /-- **The lone child closes from the no-private-parent law one degree down.** -/
-@[aesop safe forward (immediate := [law,hq,hr,cell,lone]) (rule_sets := [CHGraphFamilies])]
-theorem lone_exit_noPrivate (law : QBoundaryNoPrivate q (r-1)) (hq : 1 ≤ q) (hr : 3 ≤ r)
+@[aesop safe forward (immediate := [law, hq, hr, cell, lone]) (rule_sets := [CHGraphFamilies])]
+theorem lone_exit_noPrivate (law : QBoundaryNoPrivate q (r - 1)) (hq : 1 ≤ q) (hr : 3 ≤ r)
     (cell : Marked X m) (lone : LoneBlocked X m) : False :=
   unit_false_of_boundaryNoPrivate law hq (by omega) (X.free.mono_set sdiff_subset)
     (survivors_card cell) (lone_unit cell lone)
 
 /-- **The lone child closes from in-regularity at the boundary order one degree down.** -/
-@[aesop safe forward (immediate := [law,hq,hr,cell,lone]) (rule_sets := [CHGraphFamilies])]
-theorem lone_exit_inRegular (law : QBoundaryInRegular q (r-1)) (hq : 1 ≤ q) (hr : 3 ≤ r)
+@[aesop safe forward (immediate := [law, hq, hr, cell, lone]) (rule_sets := [CHGraphFamilies])]
+theorem lone_exit_inRegular (law : QBoundaryInRegular q (r - 1)) (hq : 1 ≤ q) (hr : 3 ≤ r)
     (cell : Marked X m) (lone : LoneBlocked X m) : False :=
   lone_exit_noPrivate (boundaryNoPrivate_of_inRegular (by omega) law) hq hr cell lone
 
 /-- **A second bank inside the lone cell.** With the host exclusion two degrees down, delete any
 `Z` leaving at most `q(r-2)` survivors: either the short row points into `Z`, or another surviving
 row has two heads in `Z`. -/
-theorem lone_second_bank (lower : NoHost q (r-2)) (hr : 2 ≤ r) (cell : Marked X m)
+theorem lone_second_bank (lower : NoHost q (r - 2)) (hr : 2 ≤ r) (cell : Marked X m)
     (lone : LoneBlocked X m) (Z : Finset ℕ) (live : ((X.V \ m.bank) \ Z).Nonempty)
-    (small : ((X.V \ m.bank) \ Z).card ≤ q*(r-2)) :
+    (small : ((X.V \ m.bank) \ Z).card ≤ q * (r - 2)) :
     (m.x ∉ Z ∧ ∃ z ∈ Z, X.D m.x z = true) ∨
       ∃ y ∈ (X.V \ m.bank) \ Z, y ≠ m.x ∧ 2 ≤ (outN X.D Z y).card := by
   have unit : total (r-2+1) X.D (X.V \ m.bank) = 1 := by

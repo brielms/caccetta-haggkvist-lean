@@ -12,14 +12,14 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
 
 def block (V : Finset ℕ) (layer : ℕ → ι) (i : ι) := V.filter (fun x => layer x=i)
 
-abbrev Rep (V : Finset ℕ) (layer : ℕ → ι) (f : ι → ℕ) := ∀ i, f i∈block V layer i
+abbrev Rep (V : Finset ℕ) (layer : ℕ → ι) (f : ι → ℕ) := ∀ i, f i ∈ block V layer i
 
 def misses (D : CH.Digraph) (step : Equiv.Perm ι) (f : ι → ℕ) :=
   univ.filter (fun i => D (f i) (f (step i))=false)
 
 omit [Fintype ι] [Nonempty ι] in
-private theorem rep_update {V layer f} (hf : Rep (ι:=ι) V layer f)
-    {i x} (hx : x∈block V layer i) : Rep V layer (Function.update f i x) := by
+private theorem rep_update {V layer f} (hf : Rep (ι := ι) V layer f)
+    {i x} (hx : x ∈ block V layer i) : Rep V layer (Function.update f i x) := by
   intro j
   by_cases h : j=i
   · simpa [h] using hx
@@ -42,7 +42,7 @@ private theorem sink_index {q D V layer f} (free : QFree D V q)
 def SinkOnReps (D : CH.Digraph) (V : Finset ℕ) (layer : ℕ → ι) : Prop :=
   ∀ f, Rep V layer f → ∃ i, ∀ j, D (f i) (f j) ≠ true
 
-private theorem sink_mark {D V layer} (sinks : SinkOnReps (ι:=ι) D V layer) {f}
+private theorem sink_mark {D V layer} (sinks : SinkOnReps (ι := ι) D V layer) {f}
     (hf : Rep V layer f) (step : Equiv.Perm ι) :
     ∃ i ∈ misses D step f, ∀ j, D (f i) (f j) ≠ true := by
   obtain ⟨i,stop⟩ := sinks f hf
@@ -51,17 +51,17 @@ private theorem sink_mark {D V layer} (sinks : SinkOnReps (ι:=ι) D V layer) {f
 theorem two_on_one_of_sinks {D V} (layer : ℕ → ι) (sinks : SinkOnReps D V layer)
     (inh : ∀ i, (block V layer i).Nonempty)
     (step : Equiv.Perm ι) (move : ∀ i, step i ≠ i) (turn : ∀ i, step (step i) ≠ i)
-    (escape : ∀ x∈V, ∃ y∈outN D V x, layer y ≠ layer x) :
+    (escape : ∀ x ∈ V, ∃ y ∈ outN D V x, layer y ≠ layer x) :
     ∃ f, Rep V layer f ∧ 2 ≤ (misses D step f).card := by
   classical
   by_contra! none
   let base := fun i => (inh i).choose
   have rep : Rep V layer base := fun i => (inh i).choose_spec
-  have unique {f} (hf : Rep V layer f) {i j} (hi : i∈misses D step f) (hj : j∈misses D step f) :
+  have unique {f} (hf : Rep V layer f) {i j} (hi : i ∈ misses D step f) (hj : j ∈ misses D step f) :
       i=j := Finset.card_le_one.mp (by have := none f hf; omega) _ hi _ hj
-  have forward {i x} (hx : x∈block V layer i) : ∃ y∈block V layer (step i), D x y=true := by
+  have forward {i x} (hx : x ∈ block V layer i) : ∃ y ∈ block V layer (step i), D x y=true := by
     obtain ⟨y,hy,other⟩ := escape x (mem_filter.mp hx).1
-    have diff : layer y≠i := (mem_filter.mp hx).2 ▸ other
+    have diff : layer y ≠ i := (mem_filter.mp hx).2 ▸ other
     let f := Function.update (Function.update base i x) (layer y) y
     have hf : Rep V layer f := rep_update (rep_update rep hx) (mem_filter.mpr ⟨(mem_outN.mp hy).1,rfl⟩)
     have fx : f i=x := by simp [f,diff.symm]
@@ -69,7 +69,7 @@ theorem two_on_one_of_sinks {D V} (layer : ℕ → ι) (sinks : SinkOnReps D V l
     obtain ⟨j,hj,sink⟩ := sink_mark sinks hf step
     refine ⟨f (step i),hf _,?_⟩
     by_contra! fail
-    have mi : i∈misses D step f := mem_filter.mpr ⟨mem_univ _,by simpa [fx] using Bool.eq_false_iff.mpr fail⟩
+    have mi : i ∈ misses D step f := mem_filter.mpr ⟨mem_univ _,by simpa [fx] using Bool.eq_false_iff.mpr fail⟩
     have stop := sink (layer y)
     rw [unique hf hj mi,fx,fy] at stop
     exact stop (mem_outN.mp hy).2
@@ -82,7 +82,7 @@ theorem two_on_one_of_sinks {D V} (layer : ℕ → ι) (sinks : SinkOnReps D V l
   have hg : Rep V layer g := rep_update hf hb
   have fi : f i=base i := by simp [f,(turn i).symm]
   have fj : f (step i)=base (step i) := by simp [f,(move (step i)).symm]
-  have mi : i∈misses D step f := mem_filter.mpr ⟨mem_univ _,by rw [fi,fj]; exact (mem_filter.mp hi).2⟩
+  have mi : i ∈ misses D step f := mem_filter.mpr ⟨mem_univ _,by rw [fi,fj]; exact (mem_filter.mp hi).2⟩
   obtain ⟨k,mk,_⟩ := sink_mark sinks hg step
   have broken := (mem_filter.mp mk).2
   by_cases ki : k=i
@@ -91,8 +91,8 @@ theorem two_on_one_of_sinks {D V} (layer : ℕ → ι) (sinks : SinkOnReps D V l
   by_cases kj : k=step i
   · subst k
     simp [g,f,move (step i),bc] at broken
-  have sk : step k≠step i := fun eq => ki (step.injective eq)
-  have mkf : k∈misses D step f :=
+  have sk : step k ≠ step i := fun eq => ki (step.injective eq)
+  have mkf : k ∈ misses D step f :=
     mem_filter.mpr ⟨mem_univ _,by simpa [g,kj,sk] using broken⟩
   exact ki (unique hf mkf mi)
 
@@ -105,10 +105,10 @@ private theorem sinks_of_small_order {q D V} (free : QFree D V q)
 omit [Fintype ι] [Nonempty ι] in
 /-- Loop exclusion supplies an escaping neighbour when a layer is no bigger
 than the minimum out-degree. Equal size is unnecessary for this step. -/
-theorem escape_of_degree {D V q s} (hq : 0<q) (free : QFree D V q)
-    (degree : ∀ x∈V, s≤(outN D V x).card) (layer : ℕ → ι)
-    (caps : ∀ i, (block V layer i).card≤s) :
-    ∀ x∈V, ∃ y∈outN D V x, layer y ≠ layer x := by
+theorem escape_of_degree {D V q s} (hq : 0 < q) (free : QFree D V q)
+    (degree : ∀ x ∈ V, s ≤ (outN D V x).card) (layer : ℕ → ι)
+    (caps : ∀ i, (block V layer i).card ≤ s) :
+    ∀ x ∈ V, ∃ y ∈ outN D V x, layer y ≠ layer x := by
   intro x hx
   by_contra! stuck
   have sub : outN D V x ⊆ (block V layer (layer x)).erase x := by
@@ -116,22 +116,22 @@ theorem escape_of_degree {D V q s} (hq : 0<q) (free : QFree D V q)
     exact mem_erase.mpr ⟨fun eq => loopfree free hq hx (eq ▸ (mem_outN.mp hy).2),
       mem_filter.mpr ⟨(mem_outN.mp hy).1,stuck y hy⟩⟩
   have card := card_le_card sub
-  have gap := card_erase_add_one (show x∈block V layer (layer x) from mem_filter.mpr ⟨hx,rfl⟩)
+  have gap := card_erase_add_one (show x ∈ block V layer (layer x) from mem_filter.mpr ⟨hx,rfl⟩)
   have cap := caps (layer x)
   have lower := degree x hx
   omega
 
 def absentPairs (D : CH.Digraph) (A B : Finset ℕ) :=
-  ∑ a∈A, (B.filter (fun b => D a b=false)).card
+  ∑ a ∈ A, (B.filter (fun b => D a b=false)).card
 
 omit [Nonempty ι] in
-private theorem fixed_pair (B : ι → Finset ℕ) {i j : ι} (ji : j≠i)
-    {a b} (ha : a∈B i) (hb : b∈B j) :
+private theorem fixed_pair (B : ι → Finset ℕ) {i j : ι} (ji : j ≠ i)
+    {a b} (ha : a ∈ B i) (hb : b ∈ B j) :
     (((Fintype.piFinset B).filter (fun f => f i=a)).filter (fun f => f j=b)).card =
-      ∏ k∈(univ.erase j).erase i, (B k).card := by
+      ∏ k ∈ (univ.erase j).erase i, (B k).card := by
   classical
   rw [← Fintype.piFinset_update_singleton_eq_filter_piFinset_eq B i ha]
-  have hb' : b∈Function.update B i {a} j := by simpa [ji] using hb
+  have hb' : b ∈ Function.update B i {a} j := by simpa [ji] using hb
   rw [Fintype.card_filter_piFinset_eq_of_mem _ _ hb']
   have counts (k) : (Function.update B i {a} k).card =
       Function.update (fun l => (B l).card) i 1 k := by
@@ -140,26 +140,26 @@ private theorem fixed_pair (B : ι → Finset ℕ) {i j : ι} (ji : j≠i)
   rw [prod_update_of_mem (mem_erase.mpr ⟨ji.symm,mem_univ i⟩)]
   simp [Finset.erase_eq]
 
-private theorem link_count (B : ι → Finset ℕ) (D : CH.Digraph) {i j : ι} (ji : j≠i) :
-    (∑ f∈Fintype.piFinset B, if D (f i) (f j)=false then 1 else 0) =
-      absentPairs D (B i) (B j) * ∏ k∈(univ.erase j).erase i, (B k).card := by
+private theorem link_count (B : ι → Finset ℕ) (D : CH.Digraph) {i j : ι} (ji : j ≠ i) :
+    (∑ f ∈ Fintype.piFinset B, if D (f i) (f j)=false then 1 else 0) =
+      absentPairs D (B i) (B j) * ∏ k ∈ (univ.erase j).erase i, (B k).card := by
   classical
   let F := Fintype.piFinset B
-  let C := ∏ k∈(univ.erase j).erase i, (B k).card
+  let C := ∏ k ∈ (univ.erase j).erase i, (B k).card
   let value := fun f : ι → ℕ => if D (f i) (f j)=false then 1 else 0
-  have first (f) (hf : f∈F) : f i∈B i := Fintype.mem_piFinset.mp hf i
+  have first (f) (hf : f ∈ F) : f i ∈ B i := Fintype.mem_piFinset.mp hf i
   rw [← sum_fiberwise_of_maps_to first value]
   unfold absentPairs
   rw [sum_mul]
   apply sum_congr rfl
   intro a ha
   let A := F.filter (fun f => f i=a)
-  have second (f) (hf : f∈A) : f j∈B j := Fintype.mem_piFinset.mp (mem_filter.mp hf).1 j
+  have second (f) (hf : f ∈ A) : f j ∈ B j := Fintype.mem_piFinset.mp (mem_filter.mp hf).1 j
   rw [← sum_fiberwise_of_maps_to second value,card_filter,sum_mul]
   apply sum_congr rfl
   intro b hb
   let S := A.filter (fun f => f j=b)
-  have eq (f) (hf : f∈S) : value f = if D a b=false then 1 else 0 := by
+  have eq (f) (hf : f ∈ S) : value f = if D a b=false then 1 else 0 := by
     have data := mem_filter.mp hf
     simp only [value,(mem_filter.mp data.1).2,data.2]
   rw [sum_congr rfl eq,sum_const_nat (fun _ _ => rfl)]
@@ -168,10 +168,10 @@ private theorem link_count (B : ι → Finset ℕ) (D : CH.Digraph) {i j : ι} (
 
 /-- Exact number of incidences between representative choices and broken links. -/
 theorem miss_count (B : ι → Finset ℕ) (D : CH.Digraph) (step : Equiv.Perm ι)
-    (move : ∀ i, step i≠i) :
-    (∑ f∈Fintype.piFinset B, (misses D step f).card) =
+    (move : ∀ i, step i ≠ i) :
+    (∑ f ∈ Fintype.piFinset B, (misses D step f).card) =
       ∑ i, absentPairs D (B i) (B (step i)) *
-        ∏ k∈(univ.erase (step i)).erase i, (B k).card := by
+        ∏ k ∈ (univ.erase (step i)).erase i, (B k).card := by
   simp only [misses,card_filter]
   rw [sum_comm]
   exact sum_congr rfl (fun i _ => link_count B D (move i))
@@ -179,15 +179,15 @@ theorem miss_count (B : ι → Finset ℕ) (D : CH.Digraph) (step : Equiv.Perm �
 theorem product_bound {D V} (layer : ℕ → ι) (sinks : SinkOnReps D V layer)
     (inh : ∀ i, (block V layer i).Nonempty)
     (step : Equiv.Perm ι) (move : ∀ i, step i ≠ i) (turn : ∀ i, step (step i) ≠ i)
-    (escape : ∀ x∈V, ∃ y∈outN D V x, layer y ≠ layer x) :
+    (escape : ∀ x ∈ V, ∃ y ∈ outN D V x, layer y ≠ layer x) :
     let B := block V layer
     (∏ i, (B i).card) < ∑ i, absentPairs D (B i) (B (step i)) *
-      ∏ k∈(univ.erase (step i)).erase i, (B k).card := by
+      ∏ k ∈ (univ.erase (step i)).erase i, (B k).card := by
   classical
   let B := block V layer
   let F := Fintype.piFinset B
   obtain ⟨g,hg,two⟩ := two_on_one_of_sinks layer sinks inh step move turn escape
-  have one (f) (hf : f∈F) : 1 ≤ (misses D step f).card := by
+  have one (f) (hf : f ∈ F) : 1 ≤ (misses D step f).card := by
     obtain ⟨i,hi,_⟩ := sink_mark sinks (Fintype.mem_piFinset.mp hf : Rep V layer f) step
     exact card_pos.mpr ⟨i,hi⟩
   have strict := sum_lt_sum one ⟨g,Fintype.mem_piFinset.mpr hg,two⟩
@@ -195,10 +195,10 @@ theorem product_bound {D V} (layer : ℕ → ι) (sinks : SinkOnReps D V layer)
   rw [← miss_count B D step move]
   simpa [F,B] using strict
 
-theorem square_bound {q s D V} (hq : 0<q) (free : QFree D V q)
-    (size : Fintype.card ι ≤ q) (three : 3≤Fintype.card ι)
-    (degree : ∀ x∈V, s≤(outN D V x).card) (hs : 0<s)
-    (layer : ℕ → ι) (sizes : ∀ i, (block V layer i).card=s)
+theorem square_bound {q s D V} (hq : 0 < q) (free : QFree D V q)
+    (size : Fintype.card ι ≤ q) (three : 3 ≤ Fintype.card ι)
+    (degree : ∀ x ∈ V, s ≤ (outN D V x).card) (hs : 0 < s)
+    (layer : ℕ → ι) (sizes : ∀ i, (block V layer i).card = s)
     (step : Equiv.Perm ι) (move : ∀ i, step i ≠ i) (turn : ∀ i, step (step i) ≠ i) :
     s*s < ∑ i, absentPairs D (block V layer i) (block V layer (step i)) := by
   have h := product_bound layer (sinks_of_small_order free size layer) (fun i => card_pos.mp (by rw [sizes]; exact hs))
@@ -218,18 +218,18 @@ theorem square_bound {q s D V} (hq : 0<q) (free : QFree D V q)
 once. The stored return walks all end at the same current representative. -/
 private theorem grow_until_return {q D V} (free : QFree D V q) (f : ι → ℕ)
     (r : ι → ℕ) (budget : (∑ j, r j) ≤ q)
-    (next : ∀ i, ∃ j l, 0<l ∧ l≤r i ∧ Walk D V (f i) (f j) l)
-    (seen : Finset ι) (i : ι) (fresh : i∉seen)
-    (history : ∀ j∈seen, ∃ l, 0<l ∧ l≤∑ a∈seen, r a ∧ Walk D V (f j) (f i) l) : False := by
+    (next : ∀ i, ∃ j l, 0 < l ∧ l ≤ r i ∧ Walk D V (f i) (f j) l)
+    (seen : Finset ι) (i : ι) (fresh : i ∉ seen)
+    (history : ∀ j ∈ seen, ∃ l, 0 < l ∧ l ≤ ∑ a ∈ seen, r a ∧ Walk D V (f j) (f i) l) : False := by
   classical
   obtain ⟨j,d,pd,cap,edge⟩ := next i
-  have total : r i + (∑ a∈seen, r a) = ∑ a∈insert i seen, r a := (sum_insert fresh).symm
+  have total : r i + (∑ a ∈ seen, r a) = ∑ a ∈ insert i seen, r a := (sum_insert fresh).symm
   have room := (sum_le_sum_of_subset_of_nonneg (f:=r) (subset_univ (insert i seen))
     (fun _ _ _ => Nat.zero_le _)).trans budget
   by_cases same : j=i
   · subst j
     exact free _ d pd (by omega) edge
-  by_cases old : j∈seen
+  by_cases old : j ∈ seen
   · obtain ⟨l,pl,cl,back⟩ := history j old
     exact free _ (l+d) (by omega) (by omega) (back.append edge)
   apply grow_until_return free f r budget next (insert i seen) j (by simp [same,old])
@@ -245,12 +245,12 @@ decreasing_by
   omega
 
 noncomputable def reach (D : CH.Digraph) (V : Finset ℕ) (layer : ℕ → ι) (r : ι → ℕ) :
-    CH.Digraph := fun a b => decide (∃ d, 0<d ∧ d≤r (layer a) ∧ Walk D V a b d)
+    CH.Digraph := fun a b => decide (∃ d, 0<d ∧ d ≤ r (layer a) ∧ Walk D V a b d)
 
 omit [Fintype ι] [Nonempty ι] in
 theorem escape_of_ball {D V} (layer : ℕ → ι) (r : ι → ℕ)
-    (growth : ∀ x∈V, (block V layer (layer x)).card < (ball D V x (r (layer x))).card) :
-    ∀ x∈V, ∃ y∈outN (reach D V layer r) V x, layer y ≠ layer x := by
+    (growth : ∀ x ∈ V, (block V layer (layer x)).card < (ball D V x (r (layer x))).card) :
+    ∀ x ∈ V, ∃ y ∈ outN (reach D V layer r) V x, layer y ≠ layer x := by
   intro x hx
   have outside : ¬ball D V x (r (layer x)) ⊆ block V layer (layer x) :=
     fun sub => (growth x hx).not_ge (card_le_card sub)
@@ -262,7 +262,7 @@ theorem escape_of_ball {D V} (layer : ℕ → ι) (r : ι → ℕ)
     | zero => cases path; exact (diff rfl).elim
     | succ => omega
   refine ⟨y,mem_outN.mpr ⟨yv,?_⟩,diff⟩
-  exact decide_eq_true (show ∃ l, 0<l ∧ l≤r (layer x) ∧ Walk D V x y l from ⟨d,pos,cap,path⟩)
+  exact decide_eq_true (show ∃ l, 0<l ∧ l ≤ r (layer x) ∧ Walk D V x y l from ⟨d,pos,cap,path⟩)
 
 theorem sinks_of_budget {q D V} (free : QFree D V q) (layer : ℕ → ι) (r : ι → ℕ)
     (budget : (∑ i, r i) ≤ q) : SinkOnReps (reach D V layer r) V layer := by
@@ -279,12 +279,12 @@ def layerProduct (V : Finset ℕ) (layer : ℕ → ι) :=
 
 def missingProduct (E : CH.Digraph) (V : Finset ℕ) (layer : ℕ → ι) (step : Equiv.Perm ι) :=
   ∑ i, absentPairs E (block V layer i) (block V layer (step i)) *
-    ∏ k∈(univ.erase (step i)).erase i, (block V layer k).card
+    ∏ k ∈ (univ.erase (step i)).erase i, (block V layer k).card
 
 theorem reach_bound {q D V} (free : QFree D V q) (layer : ℕ → ι) (r : ι → ℕ)
     (budget : (∑ i, r i) ≤ q) (inh : ∀ i, (block V layer i).Nonempty)
     (step : Equiv.Perm ι) (move : ∀ i, step i ≠ i) (turn : ∀ i, step (step i) ≠ i)
-    (escape : ∀ x∈V, ∃ y∈outN (reach D V layer r) V x, layer y ≠ layer x) :
+    (escape : ∀ x ∈ V, ∃ y ∈ outN (reach D V layer r) V x, layer y ≠ layer x) :
     layerProduct V layer < missingProduct (reach D V layer r) V layer step :=
   product_bound layer (sinks_of_budget free layer r budget) inh step move turn escape
 
@@ -293,8 +293,8 @@ allowed its own reach radius. The certificate compares two explicit finite count
 def ExchangeTest (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) : Prop :=
   ∃ m : ℕ, ∃ layer : ℕ → Fin (m+1), ∃ r : Fin (m+1) → ℕ, ∃ step : Equiv.Perm (Fin (m+1)),
     (∑ i, r i) ≤ q ∧ (∀ i, (block V layer i).Nonempty) ∧
-    (∀ i, step i≠i) ∧ (∀ i, step (step i)≠i) ∧
-    (∀ x∈V, ∃ y∈outN (reach D V layer r) V x, layer y≠layer x) ∧
+    (∀ i, step i ≠ i) ∧ (∀ i, step (step i) ≠ i) ∧
+    (∀ x ∈ V, ∃ y ∈ outN (reach D V layer r) V x, layer y ≠ layer x) ∧
     missingProduct (reach D V layer r) V layer step ≤ layerProduct V layer
 
 theorem cycle_of_exchange {q n D} (loop : CH.Loopless D n)

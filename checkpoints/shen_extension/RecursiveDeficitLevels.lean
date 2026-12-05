@@ -20,7 +20,7 @@ def OrderLaw (q j lower : ℕ) : Prop :=
 
 /-- After deleting a set R, retain the links to the individual deleted labels. -/
 theorem set_price {D : CH.Digraph} {U R : Finset ℕ} {s q L : ℕ}
-    (free : QFree D U q) (sub : R ⊆ U) (law : OrderLaw q (s-R.card) L)
+    (free : QFree D U q) (sub : R ⊆ U) (law : OrderLaw q (s - R.card) L)
     (live : (U \ R).Nonempty) (heads : ∀ u ∈ U \ R, 1 ≤ (outN D (U \ R) u).card) :
     L + R.card ≤ U.card + ∑ u ∈ U \ R, (cost s D U u - (R \ outN D U u).card) := by
   have price (u : ℕ) : s-R.card-(outN D (U \ R) u).card =
@@ -42,8 +42,8 @@ theorem set_price {D : CH.Digraph} {U R : Finset ℕ} {s q L : ℕ}
 /-- The removed short row costs its entire deficit, and each other short
 row missing it saves a further unit in a degree-(s-1) completion. -/
 theorem short_row_price {D : CH.Digraph} {U B : Finset ℕ} {s q L v : ℕ}
-    (free : QFree D U q) (law : OrderLaw q (s-1) L) (hq : 1 ≤ q)
-    (small : total s D U < s) (hv : v∈U) (short : 0 < cost s D U v)
+    (free : QFree D U q) (law : OrderLaw q (s - 1) L) (hq : 1 ≤ q)
+    (small : total s D U < s) (hv : v ∈ U) (short : 0 < cost s D U v)
     (sub : B ⊆ U.erase v)
     (miss : ∀ u ∈ B, 0 < cost s D U u ∧ D u v ≠ true) :
     L + 1 + cost s D U v + B.card ≤ U.card + total s D U := by
@@ -54,7 +54,7 @@ theorem short_row_price {D : CH.Digraph} {U B : Finset ℕ} {s q L v : ℕ}
   have av : 0 < a v := short
   have degV (u : ℕ) : outN D V u = (outN D U u).erase v := by
     ext z; simp only [V, mem_outN,mem_erase]; tauto
-  have pos (u) (hu : u∈V) : 1 ≤ (outN D V u).card := by
+  have pos (u) (hu : u ∈ V) : 1 ≤ (outN D V u).card := by
     have le := single_le_sum (f:=a) (fun _ _ => Nat.zero_le _) hu
     have paid : a u + a v ≤ total s D U := by omega
     change s - (outN D U u).card + a v ≤ total s D U at paid
@@ -70,7 +70,7 @@ theorem short_row_price {D : CH.Digraph} {U B : Finset ℕ} {s q L v : ℕ}
     intro e
     exact loopfree free hq hv (e ▸ (mem_outN.mp hu).2)
   have base := BRsGen.deficiency_bound_of_size law (free.mono_set (erase_subset v U)) pos live
-  have row (u) (_hu : u∈V) : s-1-(outN D V u).card + (if u∈B then 1 else 0) ≤ a u := by
+  have row (u) (_hu : u ∈ V) : s-1-(outN D V u).card + (if u ∈ B then 1 else 0) ≤ a u := by
     rw [degV]
     change _ ≤ s-(outN D U u).card
     split_ifs with hit
@@ -82,7 +82,7 @@ theorem short_row_price {D : CH.Digraph} {U B : Finset ℕ} {s q L v : ℕ}
       omega
   have budget := sum_le_sum row
   rw [sum_add_distrib] at budget
-  have num : (∑ u ∈ V, (if u∈B then 1 else 0 : ℕ)) = B.card := by
+  have num : (∑ u ∈ V, (if u ∈ B then 1 else 0 : ℕ)) = B.card := by
     rw [← card_filter]
     congr 1
     ext u
@@ -97,7 +97,7 @@ theorem short_row_price {D : CH.Digraph} {U B : Finset ℕ} {s q L v : ℕ}
 
 /-- Test any nonempty group of at most q rows missing at least j heads each. -/
 theorem level_price {D : CH.Digraph} {U S : Finset ℕ} {s q L j : ℕ}
-    (free : QFree D U q) (law : OrderLaw q (s-1) L) (small : total s D U < s)
+    (free : QFree D U q) (law : OrderLaw q (s - 1) L) (small : total s D U < s)
     (sub : S ⊆ U) (live : S.Nonempty) (few : S.card ≤ q)
     (hj : 0 < j) (level : ∀ v ∈ S, j ≤ cost s D U v) :
     L + j + S.card ≤ U.card + total s D U := by
@@ -112,9 +112,9 @@ theorem level_price {D : CH.Digraph} {U S : Finset ℕ} {s q L j : ℕ}
 
 /-- The same constraint at every node reached by the capstone rules. -/
 theorem reachable_level_price {q s L j : ℕ} (O : Origin q s) {st : State}
-    (reached : Reach (Step q s) O.init st) (law : OrderLaw q (s-1) L)
+    (reached : Reach (Step q s) O.init st) (law : OrderLaw q (s - 1) L)
     (small : total s st.H st.U < s) {S : Finset ℕ} (sub : S ⊆ st.U)
-    (live : S.Nonempty) (few : S.card ≤ q) (hj : 0<j)
+    (live : S.Nonempty) (few : S.card ≤ q) (hj : 0 < j)
     (level : ∀ v ∈ S, j ≤ cost s st.H st.U v) :
     L+j+S.card ≤ st.U.card + total s st.H st.U :=
   level_price (reach_valid O reached).2.2 law small sub live few hj level
@@ -127,31 +127,31 @@ theorem reachable_level_price {q s L j : ℕ} (O : Origin q s) {st : State}
 parent of that head. All residual units can be paid on the same blow-up. -/
 theorem column_price {D : CH.Digraph} {U P : Finset ℕ} {s q N c : ℕ}
     (free : QFree D U q) (law : OrderLaw q s N) (live : U.Nonempty)
-    (small : total s D U < s) (hc : c∈U) (sub : P ⊆ U)
-    (parents : ∀ u∈P, 0 < cost s D U u ∧ D u c=true) :
+    (small : total s D U < s) (hc : c ∈ U) (sub : P ⊆ U)
+    (parents : ∀ u ∈ P, 0 < cost s D U u ∧ D u c = true) :
     N + P.card ≤ U.card + total s D U + 1 := by
   classical
   let a := cost s D U
-  have choices (u : ℕ) : ∃ z, u∈U → z∈outN D U u := by
-    by_cases hu : u∈U
+  have choices (u : ℕ) : ∃ z, u ∈ U → z ∈ outN D U u := by
+    by_cases hu : u ∈ U
     · have le := single_le_sum (s:=U) (f:=a) (fun _ _ => Nat.zero_le _) hu
       change s-(outN D U u).card ≤ total s D U at le
       obtain ⟨z,hz⟩ := card_pos.mp (show 0 < (outN D U u).card by omega)
       exact ⟨z,fun _ => hz⟩
     · exact ⟨0,fun h => (hu h).elim⟩
   choose f hf using choices
-  let rem (u : ℕ) := a u - (if u∈P then 1 else 0)
-  let clones (z : ℕ) := (if z=c then 1 else 0) + ∑ u∈U, (if f u=z then rem u else 0)
-  have paid (u) (hu : u∈U) : s ≤ (outN D U u).card + ∑ z∈outN D U u, clones z := by
+  let rem (u : ℕ) := a u - (if u ∈ P then 1 else 0)
+  let clones (z : ℕ) := (if z=c then 1 else 0) + ∑ u ∈ U, (if f u=z then rem u else 0)
+  have paid (u) (hu : u ∈ U) : s ≤ (outN D U u).card + ∑ z ∈ outN D U u, clones z := by
     have fu := hf u hu
     have costLe : s ≤ (outN D U u).card + a u := by dsimp [a,cost]; omega
     simp only [clones, sum_add_distrib]
-    have own : rem u ≤ ∑ z∈outN D U u, ∑ v∈U, (if f v=z then rem v else 0) := by
-      apply le_trans _ (single_le_sum (f:=fun z => ∑ v∈U, (if f v=z then rem v else 0))
+    have own : rem u ≤ ∑ z ∈ outN D U u, ∑ v ∈ U, (if f v=z then rem v else 0) := by
+      apply le_trans _ (single_le_sum (f:=fun z => ∑ v ∈ U, (if f v=z then rem v else 0))
         (fun _ _ => Nat.zero_le _) fu)
       simpa using single_le_sum (f:=fun v => if f v=f u then rem v else 0)
         (fun _ _ => Nat.zero_le _) hu
-    by_cases up : u∈P
+    by_cases up : u ∈ P
     · have huc := mem_outN.mpr ⟨hc,(parents u up).2⟩
       have contrib := single_le_sum (f:=fun z => if z=c then 1 else (0:ℕ))
         (fun _ _ => Nat.zero_le _) huc
@@ -161,28 +161,28 @@ theorem column_price {D : CH.Digraph} {U P : Finset ℕ} {s q N c : ℕ}
     · have eq : rem u = a u := by simp [rem,up]
       omega
   have out := WeightedHost.cover_bound law clones free live paid
-  have sumClones : (∑ z∈U, clones z) = 1 + ∑ u∈U, rem u := by
+  have sumClones : (∑ z ∈ U, clones z) = 1 + ∑ u ∈ U, rem u := by
     simp only [clones,sum_add_distrib]
     rw [Finset.sum_comm (s:=U) (t:=U)]
-    have first : (∑ z∈U, if z=c then 1 else (0:ℕ))=1 := by simp [hc]
+    have first : (∑ z ∈ U, if z=c then 1 else (0:ℕ))=1 := by simp [hc]
     rw [first]
     congr 1
     apply sum_congr rfl
     intro u hu
     have := outN_subset (hf u hu)
     simp [this]
-  have num : (∑ u ∈ U, (if u∈P then 1 else 0 : ℕ)) = P.card := by
+  have num : (∑ u ∈ U, (if u ∈ P then 1 else 0 : ℕ)) = P.card := by
     rw [← card_filter]
     congr 1
     ext u
     simp only [mem_filter]
     exact ⟨And.right, fun h => ⟨sub h,h⟩⟩
-  have split : (∑ u∈U, rem u) + P.card = total s D U := by
+  have split : (∑ u ∈ U, rem u) + P.card = total s D U := by
     rw [← num, ← sum_add_distrib]
     apply sum_congr rfl
     intro u _
-    change rem u + (if u∈P then 1 else 0) = a u
-    by_cases up : u∈P
+    change rem u + (if u ∈ P then 1 else 0) = a u
+    by_cases up : u ∈ P
     · have pos : 0<a u := (parents u up).1
       simp [rem,up]; omega
     · simp [rem,up]
@@ -192,10 +192,10 @@ theorem column_price {D : CH.Digraph} {U P : Finset ℕ} {s q N c : ℕ}
 /-- The row deletion and shared clone use the same parent incidence in
 opposite directions. Keeping that label gives a bound for every short row. -/
 theorem row_and_column {D : CH.Digraph} {U T : Finset ℕ} {d q n g e v : ℕ}
-    (free : QFree D U q) (native : OrderLaw q (d+1) n)
-    (lower : OrderLaw q d (q*d+1)) (hq : 1≤q) (size : n+e=q*(d+1))
-    (gap : n+g=U.card+total (d+1) D U) (small : total (d+1) D U < d+1)
-    (sub : T ⊆ U) (short : ∀ u∈T, 0<cost (d+1) D U u) (hv : v∈T) :
+    (free : QFree D U q) (native : OrderLaw q (d + 1) n)
+    (lower : OrderLaw q d (q * d + 1)) (hq : 1 ≤ q) (size : n + e = q*(d + 1))
+    (gap : n + g = U.card + total (d + 1) D U) (small : total (d + 1) D U < d + 1)
+    (sub : T ⊆ U) (short : ∀ u ∈ T, 0 < cost (d + 1) D U u) (hv : v ∈ T) :
     cost (d+1) D U v + T.card + e ≤ q+2*g := by
   classical
   let P := (T.erase v).filter (fun u => D u v=true)
@@ -217,10 +217,10 @@ theorem row_and_column {D : CH.Digraph} {U T : Finset ℕ} {d q n g e v : ℕ}
 
 /-- A rectangle bound on the entire shortfall of a valid recursive state.
 It holds for every cutoff and every admissible arc history. -/
-theorem valid_budget {q d g e : ℕ} (O : Origin q (d+1)) {st : State}
-    (valid : Valid O st) (lower : OrderLaw q d (q*d+1)) (hq : 1≤q)
-    (size : O.V.card+e=q*(d+1)) (gap : O.V.card+g=st.U.card+total (d+1) st.H st.U)
-    (small : total (d+1) st.H st.U < d+1) :
+theorem valid_budget {q d g e : ℕ} (O : Origin q (d + 1)) {st : State}
+    (valid : Valid O st) (lower : OrderLaw q d (q * d + 1)) (hq : 1 ≤ q)
+    (size : O.V.card + e = q*(d + 1)) (gap : O.V.card + g = st.U.card + total (d + 1) st.H st.U)
+    (small : total (d + 1) st.H st.U < d + 1) :
     let t := (st.U.filter (fun u => 0<cost (d+1) st.H st.U u)).card
     total (d+1) st.H st.U + t*t + t*e ≤ t*(q+2*g) := by
   classical
@@ -232,7 +232,7 @@ theorem valid_budget {q d g e : ℕ} (O : Origin q (d+1)) {st : State}
     apply sum_congr rfl
     intro u _
     split_ifs <;> omega
-  have atRow (v) (hv : v∈T) := row_and_column valid.2.2 O.least lower hq size gap small
+  have atRow (v) (hv : v ∈ T) := row_and_column valid.2.2 O.least lower hq size gap small
     (filter_subset _ _) (fun _ hu => (mem_filter.mp hu).2) hv
   have sumRows := sum_le_sum atRow
   simp only [sum_add_distrib, sumT, sum_const, Nat.nsmul_eq_mul] at sumRows
@@ -242,23 +242,23 @@ theorem valid_budget {q d g e : ℕ} (O : Origin q (d+1)) {st : State}
 #print axioms valid_budget
 /-- Arc maximality on W, expressed by a short return at every missing arc. -/
 def MaximalReturns (q : ℕ) (D : CH.Digraph) (W : Finset ℕ) : Prop :=
-  ∀ u∈W, ∀ z∈W, D u z ≠ true → ∃ k, k+1≤q ∧ Walk D W z u k
+  ∀ u ∈ W, ∀ z ∈ W, D u z ≠ true → ∃ k, k+1 ≤ q ∧ Walk D W z u k
 
 /-- A short return ending at u cannot pass through any head of u. -/
 theorem return_off_heads {D : CH.Digraph} {W R : Finset ℕ} {q k u z : ℕ}
-    (free : QFree D W q) (sub : R ⊆ outN D W u) (short : k+1≤q)
+    (free : QFree D W q) (sub : R ⊆ outN D W u) (short : k + 1 ≤ q)
     (w : Walk D W z u k) : Walk D (W \ R) z u k := by
   induction w with
   | refl => exact .refl _
   | @step a b c l hb ab tail ih =>
-    have missed : b∉R := by
+    have missed : b ∉ R := by
       intro hit
       exact free c (l+1) (by omega) (by omega) (.step hb (mem_outN.mp (sub hit)).2 tail)
     exact .step (mem_sdiff.mpr ⟨hb,missed⟩) ab (ih sub (by omega))
 
 private theorem lift_kept {D E : CH.Digraph} {V : Finset ℕ} {a b k : ℕ}
-    (keep : ∀ x∈V, ∀ y∈V, D x y=true → E x y=true)
-    (w : Walk D V a b k) (ha : a∈V) : Walk E V a b k := by
+    (keep : ∀ x ∈ V, ∀ y ∈ V, D x y = true → E x y = true)
+    (w : Walk D V a b k) (ha : a ∈ V) : Walk E V a b k := by
   induction w with
   | refl => exact .refl _
   | step hb e _ ih => exact .step hb (keep _ ha _ hb e) (ih hb)
@@ -266,9 +266,9 @@ private theorem lift_kept {D E : CH.Digraph} {V : Finset ℕ} {a b k : ℕ}
 /-- Any valid extension preserving the surviving original arcs has exactly
 the original surviving heads at each common parent of the deleted set. -/
 theorem common_parent_fixed {D E : CH.Digraph} {W R : Finset ℕ} {u q : ℕ}
-    (free : QFree D W q) (maximal : MaximalReturns q D W) (hu : u∈W \ R)
+    (free : QFree D W q) (maximal : MaximalReturns q D W) (hu : u ∈ W \ R)
     (sub : R ⊆ outN D W u) (safe : QFree E (W \ R) q)
-    (keep : ∀ a∈W \ R, ∀ b∈W \ R, D a b=true → E a b=true) :
+    (keep : ∀ a ∈ W \ R, ∀ b ∈ W \ R, D a b = true → E a b = true) :
     outN E (W \ R) u = outN D (W \ R) u := by
   ext z
   constructor
@@ -286,9 +286,9 @@ theorem common_parent_fixed {D E : CH.Digraph} {W R : Finset ℕ} {u q : ℕ}
 /-- On a one-label puncture the entire shortfall is invariant, even for
 valid extensions that need not be reachable by the recursive rules. -/
 theorem one_hole_exact {D E : CH.Digraph} {W : Finset ℕ} {v q s : ℕ}
-    (free : QFree D W q) (maximal : MaximalReturns q D W) (hv : v∈W)
-    (degrees : ∀ u∈W, s≤(outN D W u).card) (safe : QFree E (W \ {v}) q)
-    (keep : ∀ a∈W \ {v}, ∀ b∈W \ {v}, D a b=true → E a b=true) :
+    (free : QFree D W q) (maximal : MaximalReturns q D W) (hv : v ∈ W)
+    (degrees : ∀ u ∈ W, s ≤ (outN D W u).card) (safe : QFree E (W \ {v}) q)
+    (keep : ∀ a ∈ W \ {v}, ∀ b ∈ W \ {v}, D a b = true → E a b = true) :
     total s E (W \ {v}) = total s D (W \ {v}) := by
   apply sum_congr rfl
   intro u hu

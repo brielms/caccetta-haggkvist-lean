@@ -39,7 +39,7 @@ corridor in the retained graph. At a chosen center in its last shell this
 gives a binomial in-ball estimate, even when earlier shells have back arcs. -/
 theorem diagonal_flat_incoming {D : CH.Digraph} {V W : Finset ℕ} {u q r p z : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (wv : W ⊆ V) (r3 : 3 ≤ r)
-    (rq : r ≤ q) (p1 : 1 ≤ p) (pr : p+1 ≤ r) (zp : z ∈ bfs D V u p)
+    (rq : r ≤ q) (p1 : 1 ≤ p) (pr : p + 1 ≤ r) (zp : z ∈ bfs D V u p)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (flat : ∀ i, 1 ≤ i → i ≤ p → (bfs D V u i).card = r)
     (kept : ∀ i, 1 ≤ i → i ≤ p → bfs D V u i ⊆ W) (b : ℕ) :
@@ -56,7 +56,7 @@ theorem diagonal_flat_incoming {D : CH.Digraph} {V W : Finset ℕ} {u q r p z : 
     have c := card_le_card sub
     rw [flat p p1 le_rfl,card_singleton] at c
     omega
-  have choices : ∀ i, ∃ t, (1 ≤ i → i ≤ p → t ∈ L i) ∧ (i=p → t≠z) ∧
+  have choices : ∀ i, ∃ t, (1 ≤ i → i ≤ p → t ∈ L i) ∧ (i=p → t ≠ z) ∧
       (1 ≤ i → i < p → ∀ v ∈ (L i).erase t, outN D V v ⊆ (L i).erase t ∪ L (i+1)) := by
     intro i
     by_cases eq : i=p

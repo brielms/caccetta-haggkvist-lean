@@ -32,10 +32,10 @@ private theorem ancestor_from {D : CH.Digraph} {V : Finset ℕ} {u m j : ℕ} (h
 quickly. No sufficiently shallow later layer can send an edge to the set. -/
 theorem protected_first_vertices {D : CH.Digraph} {V : Finset ℕ} {u q r p : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (rq : r ≤ q) (q2 : 2 ≤ q) (one : (bfs D V u 1).card=r)
+    (rq : r ≤ q) (q2 : 2 ≤ q) (one : (bfs D V u 1).card = r)
     (two : (bfs D V u 2).card ≤ r) (ps : p ≤ r) :
     ∃ H ⊆ bfs D V u 1, H.card=p ∧
-      ∀ j, 2 ≤ j → p+j-1 ≤ q → ∀ v ∈ bfs D V u j, ∀ x ∈ H, D v x≠true := by
+      ∀ j, 2 ≤ j → p+j-1 ≤ q → ∀ v ∈ bfs D V u j, ∀ x ∈ H, D v x ≠ true := by
   classical
   let L := bfs D V u
   obtain ⟨H,h1,hc,closed⟩ := closed_slice (by omega : 1 ≤ q) (free.mono_set (bfs_sub hu 1))
@@ -68,10 +68,10 @@ layers if its next shell has width at most r. -/
 theorem protected_in_core {D : CH.Digraph} {V Y : Finset ℕ} {u q r m p g : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (ys : Y ⊆ bfs D V u m) (rankFree : QFree D Y g) (g1 : 1 ≤ g) (scale : Y.card ≤ g)
-    (ps : p ≤ Y.card) (rows : ∀ y ∈ Y, outN D V y ⊆ Y ∪ bfs D V u (m+1))
-    (nextSize : (bfs D V u (m+1)).card ≤ r) :
+    (ps : p ≤ Y.card) (rows : ∀ y ∈ Y, outN D V y ⊆ Y ∪ bfs D V u (m + 1))
+    (nextSize : (bfs D V u (m + 1)).card ≤ r) :
     ∃ H ⊆ Y, H.card=p ∧ ∀ j, m+1 ≤ j → p+(j-(m+1))+1 ≤ q →
-      ∀ v ∈ bfs D V u j, ∀ x ∈ H, D v x≠true := by
+      ∀ v ∈ bfs D V u j, ∀ x ∈ H, D v x ≠ true := by
   classical
   obtain ⟨H,hy,hc,closed⟩ := closed_slice g1 rankFree scale ps
   have hv := (hy.trans ys).trans (bfs_sub hu _)
@@ -97,14 +97,14 @@ theorem protected_in_core {D : CH.Digraph} {V Y : Finset ℕ} {u q r m p g : ℕ
 Only its last layer and the retained part of the next layer need shields. -/
 theorem row_shielded_floor {D : CH.Digraph} {V H : Finset ℕ} {u q r k p d h e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (kq : k+2 ≤ q)
-    (rowLoss : ∀ j, 1 ≤ j → j < k → ∀ v ∈ bfs D V u j, d+(outN D H v).card ≤ r) (d1 : 1 ≤ d) (h1 : 1 ≤ h)
-    (hu' : H ⊆ puncture D V u k) (hc : H.card=p)
-    (blind : ∀ j, k ≤ j → j ≤ k+1 → ∀ v ∈ bfs D V u j, ∀ x ∈ H, D v x≠true)
-    (ns : (bfs D V u (k+1)).card ≤ q) (hs : h ≤ (bfs D V u (k+1)).card)
-    (fit : (bfs D V u (k+1)).card+d ≤ r+h)
+    (kq : k + 2 ≤ q)
+    (rowLoss : ∀ j, 1 ≤ j → j < k → ∀ v ∈ bfs D V u j, d + (outN D H v).card ≤ r) (d1 : 1 ≤ d) (h1 : 1 ≤ h)
+    (hu' : H ⊆ puncture D V u k) (hc : H.card = p)
+    (blind : ∀ j, k ≤ j → j ≤ k + 1 → ∀ v ∈ bfs D V u j, ∀ x ∈ H, D v x ≠ true)
+    (ns : (bfs D V u (k + 1)).card ≤ q) (hs : h ≤ (bfs D V u (k + 1)).card)
+    (fit : (bfs D V u (k + 1)).card + d ≤ r + h)
     (ch : ExtRowInduction.CHdegAt q d)
-    (bill : (puncture D V u k).card-p+h+h*(d-(e+1)) ≤ q*d) :
+    (bill : (puncture D V u k).card - p + h+h*(d - (e + 1)) ≤ q * d) :
     r ≤ (bfs D V u (k+2)).card+e := by
   classical
   by_contra! short
@@ -205,14 +205,14 @@ theorem row_shielded_floor {D : CH.Digraph} {V H : Finset ℕ} {u q r k p d h e 
 /-- Charging the entire removed set per early row recovers the cardinality version. -/
 theorem shielded_floor {D : CH.Digraph} {V H : Finset ℕ} {u q r k p d h e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (kq : k+2 ≤ q)
-    (room : d+p ≤ r) (d1 : 1 ≤ d) (h1 : 1 ≤ h)
-    (hu' : H ⊆ puncture D V u k) (hc : H.card=p)
-    (blind : ∀ j, k ≤ j → j ≤ k+1 → ∀ v ∈ bfs D V u j, ∀ x ∈ H, D v x≠true)
-    (ns : (bfs D V u (k+1)).card ≤ q) (hs : h ≤ (bfs D V u (k+1)).card)
-    (fit : (bfs D V u (k+1)).card+d ≤ r+h)
+    (kq : k + 2 ≤ q)
+    (room : d + p ≤ r) (d1 : 1 ≤ d) (h1 : 1 ≤ h)
+    (hu' : H ⊆ puncture D V u k) (hc : H.card = p)
+    (blind : ∀ j, k ≤ j → j ≤ k + 1 → ∀ v ∈ bfs D V u j, ∀ x ∈ H, D v x ≠ true)
+    (ns : (bfs D V u (k + 1)).card ≤ q) (hs : h ≤ (bfs D V u (k + 1)).card)
+    (fit : (bfs D V u (k + 1)).card + d ≤ r + h)
     (ch : ExtRowInduction.CHdegAt q d)
-    (bill : (puncture D V u k).card-p+h+h*(d-(e+1)) ≤ q*d) :
+    (bill : (puncture D V u k).card - p + h+h*(d - (e + 1)) ≤ q * d) :
     r ≤ (bfs D V u (k+2)).card+e := by
   apply row_shielded_floor free hu deg kq _ d1 h1 hu' hc blind ns hs fit ch bill
   intro j _ _ v _
@@ -222,13 +222,13 @@ theorem shielded_floor {D : CH.Digraph} {V H : Finset ℕ} {u q r k p d h e : �
 /-- Delete protected first-layer vertices before applying the degree-d deficiency bound. -/
 theorem discounted_floor {D : CH.Digraph} {V : Finset ℕ} {u q r k p d h e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (rq : r ≤ q) (k2 : 2 ≤ k) (kq : k+2 ≤ q) (protect : p+k ≤ q)
-    (room : d+p ≤ r) (d1 : 1 ≤ d) (h1 : 1 ≤ h)
-    (one : (bfs D V u 1).card=r) (two : (bfs D V u 2).card ≤ r)
-    (ns : (bfs D V u (k+1)).card ≤ q) (hs : h ≤ (bfs D V u (k+1)).card)
-    (fit : (bfs D V u (k+1)).card+d ≤ r+h)
+    (rq : r ≤ q) (k2 : 2 ≤ k) (kq : k + 2 ≤ q) (protect : p + k ≤ q)
+    (room : d + p ≤ r) (d1 : 1 ≤ d) (h1 : 1 ≤ h)
+    (one : (bfs D V u 1).card = r) (two : (bfs D V u 2).card ≤ r)
+    (ns : (bfs D V u (k + 1)).card ≤ q) (hs : h ≤ (bfs D V u (k + 1)).card)
+    (fit : (bfs D V u (k + 1)).card + d ≤ r + h)
     (ch : ExtRowInduction.CHdegAt q d)
-    (bill : (puncture D V u k).card-p+h+h*(d-(e+1)) ≤ q*d) :
+    (bill : (puncture D V u k).card - p + h+h*(d - (e + 1)) ≤ q * d) :
     r ≤ (bfs D V u (k+2)).card+e := by
   obtain ⟨H,hl,hc,blind⟩ := protected_first_vertices free hu deg rq (by omega) one two
     (show p ≤ r by omega)
@@ -239,9 +239,9 @@ theorem discounted_floor {D : CH.Digraph} {V : Finset ℕ} {u q r k p d h e : �
 /-- Covers the diagonal (r,r,r+1,r,r-1) survivor at r=11. -/
 theorem third_rise_narrow_floor {D : CH.Digraph} {V : Finset ℕ} {u q r : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r11 : 11 ≤ r) (rq : r ≤ q) (one : (bfs D V u 1).card=r)
-    (two : (bfs D V u 2).card ≤ r) (early : (puncture D V u 4).card ≤ 4*r+1)
-    (dip : (bfs D V u 5).card+1=r) : r ≤ (bfs D V u 6).card+1 := by
+    (r11 : 11 ≤ r) (rq : r ≤ q) (one : (bfs D V u 1).card = r)
+    (two : (bfs D V u 2).card ≤ r) (early : (puncture D V u 4).card ≤ 4 * r + 1)
+    (dip : (bfs D V u 5).card + 1 = r) : r ≤ (bfs D V u 6).card+1 := by
   exact discounted_floor (k := 4) (p := r-6) (d := 6) (h := 5) (e := 1) free hu deg rq
     (by decide) (by omega) (by omega) (by omega) (by decide) (by decide) one two
     (by simp only [Nat.reduceAdd] at *; omega) (by simp only [Nat.reduceAdd] at *; omega) (by simp only [Nat.reduceAdd] at *; omega) (ExtCapstoneDegree.capstone_degree (by decide) (by omega) (by omega))
@@ -250,9 +250,9 @@ theorem third_rise_narrow_floor {D : CH.Digraph} {V : Finset ℕ} {u q r : ℕ}
 /-- With r at least thirteen the same discount pays for the full next layer. -/
 theorem third_rise_full_floor {D : CH.Digraph} {V : Finset ℕ} {u q r : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r13 : 13 ≤ r) (rq : r ≤ q) (one : (bfs D V u 1).card=r)
-    (two : (bfs D V u 2).card ≤ r) (early : (puncture D V u 4).card ≤ 4*r+1)
-    (dip : (bfs D V u 5).card+1=r) : r ≤ (bfs D V u 6).card := by
+    (r13 : 13 ≤ r) (rq : r ≤ q) (one : (bfs D V u 1).card = r)
+    (two : (bfs D V u 2).card ≤ r) (early : (puncture D V u 4).card ≤ 4 * r + 1)
+    (dip : (bfs D V u 5).card + 1 = r) : r ≤ (bfs D V u 6).card := by
   apply discounted_floor (k := 4) (p := r-6) (d := 6) (h := 5) (e := 0) free hu deg rq
     (by decide) (by omega) (by omega) (by omega) (by decide) (by decide) one two
     (by simp only [Nat.reduceAdd] at *; omega) (by simp only [Nat.reduceAdd] at *; omega)

@@ -4,8 +4,8 @@ namespace LeanCH.BR.Closure.CriticalCycleFamily
 open Finset BRq2 BRq3 BR45 ShenPrimeTransition ShenCycleSuccessor ShortestCycleWeights MarkedCyclePeeling FirstPacketBarrier
 
 /-- Dropping one witness removes exactly its private arcs. -/
-theorem private_cut {D V q M C F} (c : Cycle D V q C) (cf : C∈F)
-    (mf : M∈F) (cm : C≠M) {w : ℕ→ℕ}
+theorem private_cut {D V q M C F} (c : Cycle D V q C) (cf : C ∈ F)
+    (mf : M ∈ F) (cm : C ≠ M) {w : ℕ → ℕ}
     (yes : Strict q (graph D F) V w) (no : ¬Strict q (graph D (F.erase C)) V w) :
     Cut D M F (F.erase C) := by
   classical
@@ -31,9 +31,9 @@ theorem private_cut {D V q M C F} (c : Cycle D V q C) (cf : C∈F)
       col D (F.erase C) f=∅ ↔ col D F f={C} := by
     constructor
     · intro none
-      have only (A) (mem : A∈col D F f) : A=C := by
+      have only (A) (mem : A ∈ col D F f) : A=C := by
         by_contra ne
-        have hit : A∈col D (F.erase C) f := mem_col.mpr ⟨mem_erase.mpr ⟨ne,(mem_col.mp mem).1⟩,(mem_col.mp mem).2⟩
+        have hit : A ∈ col D (F.erase C) f := mem_col.mpr ⟨mem_erase.mpr ⟨ne,(mem_col.mp mem).1⟩,(mem_col.mp mem).2⟩
         rw [none] at hit
         exact notMem_empty _ hit
       obtain ⟨A,hit⟩ := live
@@ -42,7 +42,7 @@ theorem private_cut {D V q M C F} (c : Cycle D V q C) (cf : C∈F)
       apply eq_empty_iff_forall_notMem.mpr
       intro A hit
       obtain ⟨am,use⟩ := mem_col.mp hit
-      have af : A∈col D F f := mem_col.mpr ⟨sub am,use⟩
+      have af : A ∈ col D F f := mem_col.mpr ⟨sub am,use⟩
       exact (mem_erase.mp am).1 (mem_singleton.mp (same ▸ af))
   obtain ⟨e,elive,empty⟩ := existsLost
   have ec := (privateCol e elive).mp empty
@@ -50,7 +50,7 @@ theorem private_cut {D V q M C F} (c : Cycle D V q C) (cf : C∈F)
     fun f live => ec.symm ▸ privateCol f live,?_⟩
   intro f g fe ge shared
   have data {a : Arc} (eq : col D F a=col D F e) : Uses D C a :=
-    (mem_col.mp (show C∈col D F a by rw [eq,ec]; exact mem_singleton_self _)).2
+    (mem_col.mp (show C ∈ col D F a by rw [eq,ec]; exact mem_singleton_self _)).2
   obtain ⟨fu,fv,fa⟩ := data fe
   obtain ⟨gu,gv,ga⟩ := data ge
   rcases shared with same|same
@@ -60,19 +60,19 @@ theorem private_cut {D V q M C F} (c : Cycle D V q C) (cf : C∈F)
 /-- Select one feasible family before choosing the protected cycle, the
 discarded cycle, or the allocation. Every deletion is now an unpaid private
 matching cut on the same graph. -/
-theorem simultaneous {q n} (X : Model q n) (hq : 2≤q) :
-    ∃F⊆family X, 2≤F.card ∧ Feasible q n X.D X.V F ∧
+theorem simultaneous {q n} (X : Model q n) (hq : 2 ≤ q) :
+    ∃F ⊆ family X, 2 ≤ F.card ∧ Feasible q n X.D X.V F ∧
       (∀G,G ⊂ F → ¬Feasible q n X.D X.V G) ∧
-      ∀C∈F,∀M∈F,C≠M → Cut X.D M F (F.erase C) := by
+      ∀C ∈ F,∀M ∈ F,C ≠ M → Cut X.D M F (F.erase C) := by
   classical
   let pool := (family X).powerset.filter (Feasible q n X.D X.V)
-  have mem (G) : G∈pool ↔ G⊆family X ∧ Feasible q n X.D X.V G := by simp [pool]
+  have mem (G) : G ∈ pool ↔ G ⊆ family X ∧ Feasible q n X.D X.V G := by simp [pool]
   obtain ⟨F,fp,least⟩ := pool.exists_min_image Finset.card ⟨family X,(mem _).mpr ⟨Subset.rfl,full_feasible X hq⟩⟩
   obtain ⟨sub,yes⟩ := (mem _).mp fp
   have no (G) (lt : G ⊂ F) : ¬Feasible q n X.D X.V G :=
     fun win => (card_lt_card lt).not_ge (least G ((mem _).mpr ⟨lt.subset.trans sub,win⟩))
   obtain ⟨w,wp,budget,strict⟩ := yes
-  have two : 2≤F.card := by
+  have two : 2 ≤ F.card := by
     by_contra! small
     rcases F.eq_empty_or_nonempty with rfl|⟨C,cf⟩
     · obtain ⟨p,pv⟩ := X.live
@@ -80,7 +80,7 @@ theorem simultaneous {q n} (X : Model q n) (hq : 2≤q) :
       have empty (y) : graph X.D ∅ p y=false := by classical simp [graph,col]
       simp [score,empty] at high
       exact (single_le_sum (f:=w) (fun _ _ => Nat.zero_le _) pv).not_gt high
-    · have single : F={C} := eq_of_subset_of_card_le (singleton_subset_iff.mpr cf) (by simpa using (show F.card≤1 by omega)) |>.symm
+    · have single : F={C} := eq_of_subset_of_card_le (singleton_subset_iff.mpr cf) (by simpa using (show F.card ≤ 1 by omega)) |>.symm
       have c : Cycle X.D X.V q C := (mem_filter.mp (sub cf)).2
       rw [single] at strict
       exact singleton_fails c w strict

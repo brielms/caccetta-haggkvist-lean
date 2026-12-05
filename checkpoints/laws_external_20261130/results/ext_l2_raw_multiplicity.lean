@@ -7,8 +7,8 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ExtMarkedPuncture ExtL2FarIncidence
 q+d−l permits cyclic terminal shells strictly above q. -/
 theorem many {D : CH.Digraph} {V B : Finset ℕ} {q d l : ℕ} (back : ℕ → ℕ)
     (free : QFree D V q) (bv : B ⊆ V) (q1 : 1 ≤ q)
-    (bill : ∀ z ∈ B, d ≤ (outN D B z).card+back z)
-    (size : B.card < q+(d-l)) :
+    (bill : ∀ z ∈ B, d ≤ (outN D B z).card + back z)
+    (size : B.card < q + (d - l)) :
     min B.card (d-l) ≤ (B.filter fun z => l<back z).card := by
   classical
   let H := B.filter fun z => l<back z
@@ -37,10 +37,10 @@ theorem many {D : CH.Digraph} {V B : Finset ℕ} {q d l : ℕ} (back : ℕ → �
 /-- Count earlier heads in the actual rooted graph. For example, with l=0,
 a width w<q+d at deficit d forces at least min(w,d) distinct raw rows. -/
 theorem raw_rows {D : CH.Digraph} {V : Finset ℕ} {u q r j d l : ℕ}
-    (free : QFree D V q) (hu : u ∈ V) (time : j+2 ≤ q)
+    (free : QFree D V q) (hu : u ∈ V) (time : j + 2 ≤ q)
     (deg : ∀ z ∈ V, r ≤ (outN D V z).card)
-    (deficit : d+(bfs D V u (j+2)).card ≤ r)
-    (size : (bfs D V u (j+1)).card < q+(d-l)) :
+    (deficit : d + (bfs D V u (j + 2)).card ≤ r)
+    (size : (bfs D V u (j + 1)).card < q + (d - l)) :
     let B := bfs D V u (j+1)
     min B.card (d-l) ≤ (B.filter fun z => l<(outN D (puncture D V u j) z).card).card := by
   classical
@@ -71,10 +71,10 @@ theorem raw_rows {D : CH.Digraph} {V : Finset ℕ} {u q r j d l : ℕ}
 /-- At a failed TARGET-A floor the width constraint for l=0 follows from
 signed accounting, independent of all previous dips and tail closures. -/
 theorem violation_rows {D : CH.Digraph} {V : Finset ℕ} {u q r j E A : ℕ}
-    (free : QFree D V q) (hu : u ∈ V) (time : j+2 ≤ q)
+    (free : QFree D V q) (hu : u ∈ V) (time : j + 2 ≤ q)
     (deg : ∀ z ∈ V, r ≤ (outN D V z).card)
-    (account : A+(bfs D V u (j+1)).card=E+r)
-    (bad : (bfs D V u (j+2)).card < min r (q-E)) :
+    (account : A + (bfs D V u (j + 1)).card = E + r)
+    (bad : (bfs D V u (j + 2)).card < min r (q - E)) :
     let B := bfs D V u (j+1)
     let d := r-(bfs D V u (j+2)).card
     min B.card d ≤ (B.filter fun z => 0<(outN D (puncture D V u j) z).card).card := by

@@ -12,8 +12,8 @@ theorem priced_primary_false {p : Input} {target δ cap} (bad : Bad p)
   have free := qfree_sub sub (qfree_of_noShort bad.loopless bad.missing)
   have room : RoutingRoom (cutoff p) p.s (range p.n).card target := by simpa using ready
   have hq := ready.cycle.1
-  have lookup Y (ym : Y∈primaryKeys t C) := profile Y (mem_filter.mp ym).1 (mem_filter.mp ym).2
-  have residual : shellDebt F (range p.n) 3 (3*p.s) C≤4 := by
+  have lookup Y (ym : Y ∈ primaryKeys t C) := profile Y (mem_filter.mp ym).1 (mem_filter.mp ym).2
+  have residual : shellDebt F (range p.n) 3 (3*p.s) C ≤ 4 := by
     apply (class_residual (m:=3) _).trans (by decide)
     intro v _
     unfold debit

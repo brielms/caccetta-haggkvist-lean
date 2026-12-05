@@ -6,23 +6,23 @@ open BRq2 BRq3 BR45 Finset DeficitLevels RootFourCyclePacking
 /-- The other three vertices of a simple directed four-cycle through h.
 The witness gives their order in the original digraph. -/
 def CycleInterior (D : CH.Digraph) (V : Finset ℕ) (h : ℕ) (C : Finset ℕ) : Prop :=
-  C.card=3 ∧ C⊆V.erase h ∧ ∃ a z b, C={a,z,b} ∧
+  C.card=3 ∧ C ⊆ V.erase h ∧ ∃ a z b, C={a,z,b} ∧
     D h a=true ∧ D a z=true ∧ D z b=true ∧ D b h=true
 
 /-- Different members of the family share only the root of their cycles. -/
 def Packing (D : CH.Digraph) (V : Finset ℕ) (h : ℕ) (P : Finset (Finset ℕ)) : Prop :=
-  (∀ C∈P, CycleInterior D V h C) ∧ (P : Set (Finset ℕ)).PairwiseDisjoint id
+  (∀ C ∈ P, CycleInterior D V h C) ∧ (P : Set (Finset ℕ)).PairwiseDisjoint id
 
 private theorem interior_of_edges {D : CH.Digraph} {V : Finset ℕ} {h a z b : ℕ}
-    (safe : QFree D V 3) (hv : h∈V) (av : a∈V) (zv : z∈V) (bv : b∈V)
-    (ha : D h a=true) (az : D a z=true) (zb : D z b=true) (bh : D b h=true) :
+    (safe : QFree D V 3) (hv : h ∈ V) (av : a ∈ V) (zv : z ∈ V) (bv : b ∈ V)
+    (ha : D h a = true) (az : D a z = true) (zb : D z b = true) (bh : D b h = true) :
     CycleInterior D V h {a,z,b} := by
-  have ah : a≠h := fun e => loopfree safe (by decide) hv (e ▸ ha)
-  have zh : z≠h := fun e => digonfree safe (by decide) hv av ha (e ▸ az)
-  have bne : b≠h := fun e => loopfree safe (by decide) hv (e ▸ bh)
-  have anz : a≠z := fun e => loopfree safe (by decide) zv (e ▸ az)
-  have anb : a≠b := fun e => digonfree safe (by decide) hv bv (e ▸ ha) bh
-  have znb : z≠b := fun e => loopfree safe (by decide) bv (e ▸ zb)
+  have ah : a ≠ h := fun e => loopfree safe (by decide) hv (e ▸ ha)
+  have zh : z ≠ h := fun e => digonfree safe (by decide) hv av ha (e ▸ az)
+  have bne : b ≠ h := fun e => loopfree safe (by decide) hv (e ▸ bh)
+  have anz : a ≠ z := fun e => loopfree safe (by decide) zv (e ▸ az)
+  have anb : a ≠ b := fun e => digonfree safe (by decide) hv bv (e ▸ ha) bh
+  have znb : z ≠ b := fun e => loopfree safe (by decide) bv (e ▸ zb)
   exact ⟨card_triple_eq_three_iff.mpr ⟨anz,anb,znb⟩,
     insert_subset (mem_erase.mpr ⟨ah,av⟩) (insert_subset (mem_erase.mpr ⟨zh,zv⟩)
       (singleton_subset_iff.mpr (mem_erase.mpr ⟨bne,bv⟩))),a,z,b,rfl,ha,az,zb,bh⟩
@@ -30,12 +30,12 @@ private theorem interior_of_edges {D : CH.Digraph} {V : Finset ℕ} {h a z b : �
 /-- A maximum family of disjoint interiors hits every remaining four-cycle
 through h. Its union contains exactly three vertices per cycle. -/
 theorem packing_cut {D : CH.Digraph} {V : Finset ℕ} {h : ℕ}
-    (safe : QFree D V 3) (hv : h∈V) :
+    (safe : QFree D V 3) (hv : h ∈ V) :
     ∃ P, Packing D V h P ∧ CutsFour D V h (P.biUnion id) ∧
       (P.biUnion id).card=3*P.card := by
   classical
   let families := V.powerset.powerset.filter (Packing D V h)
-  have zero : ∅∈families := by simp [families,Packing]
+  have zero : ∅∈ families := by simp [families,Packing]
   obtain ⟨P,ok,largest⟩ := families.exists_max_image Finset.card ⟨∅,zero⟩
   obtain ⟨carrier,valid⟩ := mem_filter.mp ok
   have rows := valid.1
@@ -56,9 +56,9 @@ theorem packing_cut {D : CH.Digraph} {V : Finset ℕ} {h : ℕ}
       rcases mem_insert.mp hc with rfl|hc
       · exact zm
       · exact (mem_singleton.mp hc) ▸ bm)
-    have separates {T} (ht : T∈P) : Disjoint C T :=
+    have separates {T} (ht : T ∈ P) : Disjoint C T :=
       free.mono_right (fun x hx => mem_biUnion.mpr ⟨T,ht,hx⟩)
-    have fresh : C∉P := fun cp => am (mem_biUnion.mpr ⟨C,cp,mem_insert_self _ _⟩)
+    have fresh : C ∉ P := fun cp => am (mem_biUnion.mpr ⟨C,cp,mem_insert_self _ _⟩)
     have more : insert C P ∈ families := by
       apply mem_filter.mpr
       refine ⟨mem_powerset.mpr (insert_subset (mem_powerset.mpr (cycle.2.1.trans (erase_subset _ _)))
@@ -81,7 +81,7 @@ theorem packing_cut {D : CH.Digraph} {V : Finset ℕ} {h : ℕ}
 
 /-- A small cut exists at any original root. If its incoming row is large,
 the middle vertices lie outside the root and both of its open neighborhoods. -/
-private theorem small_cut {s} (S : Origin 3 s) {h : ℕ} (hv : h∈S.V) :
+private theorem small_cut {s} (S : Origin 3 s) {h : ℕ} (hv : h ∈ S.V) :
     ∃ M : Finset ℕ, M.card<s ∧ CutsFour S.G S.V h M := by
   let O := outN S.G S.V h
   let I := inN S.G S.V h
@@ -93,23 +93,23 @@ private theorem small_cut {s} (S : Origin 3 s) {h : ℕ} (hv : h∈S.V) :
   have disj : Disjoint O I := disjoint_left.mpr (by
     intro v vo vi
     exact digonfree S.free (by decide) hv (outN_subset vo) (mem_outN.mp vo).2 (mem_inN.mp vi).2)
-  have miss : h∉O∪I := by
+  have miss : h ∉ O∪I := by
     intro hit
     rcases mem_union.mp hit with g|g
     · exact loopfree S.free (by decide) hv (mem_outN.mp g).2
     · exact loopfree S.free (by decide) hv (mem_inN.mp g).2
   have size : K.card+(O.card+I.card+1)=S.V.card := by
-    have ov : O⊆S.V := outN_subset
-    have iv : I⊆S.V := filter_subset _ _
+    have ov : O ⊆ S.V := outN_subset
+    have iv : I ⊆ S.V := filter_subset _ _
     have eq := card_sdiff_add_card_eq_card (insert_subset hv (union_subset ov iv))
     rwa [card_insert_of_notMem miss,card_union_of_disjoint disj] at eq
-  have out : s≤O.card := S.deg h hv
+  have out : s ≤ O.card := S.deg h hv
   refine ⟨K,by have := S.order; omega,?_⟩
   intro a ha z hz b hb az zb
   have ⟨ao,_⟩ := mem_sdiff.mp ha
   have ⟨zv,zk⟩ := mem_sdiff.mp hz
   have ⟨bi,_⟩ := mem_sdiff.mp hb
-  have notMiddle : z∈insert h (O∪I) := by
+  have notMiddle : z ∈ insert h (O∪I) := by
     by_contra no
     exact zk (mem_sdiff.mpr ⟨zv,no⟩)
   rcases mem_insert.mp notMiddle with rfl|oi
@@ -121,15 +121,15 @@ private theorem small_cut {s} (S : Origin 3 s) {h : ℕ} (hv : h∈S.V) :
       (.step zv az (.step hv (mem_inN.mp zi).2 (.refl h))))
 
 /-- The order-law cut estimates can be read on one actual packing at each root. -/
-theorem native_packing {s} (S : Origin 3 s) (laws : ∀ j<s, OrderLaw 3 j (3*j+1))
-    {h : ℕ} (hv : h∈S.V) :
+theorem native_packing {s} (S : Origin 3 s) (laws : ∀ j < s, OrderLaw 3 j (3 * j + 1))
+    {h : ℕ} (hv : h ∈ S.V) :
     ∃ P, Packing S.G S.V h P ∧
       15*s+9*(inN S.G S.V h).card+4*(outN S.G S.V h).card+14 ≤ 9*S.V.card+30*P.card ∧
-      (s≤(inN S.G S.V h).card → s+14≤30*P.card) ∧
-      (s≤(inN S.G S.V h).card → (∀ b∈inN S.G S.V h, s≤(inN S.G S.V b).card) →
-        s+1≤3*P.card+2*((s-1)/3)) := by
+      (s ≤ (inN S.G S.V h).card → s+14 ≤ 30*P.card) ∧
+      (s ≤ (inN S.G S.V h).card → (∀ b ∈ inN S.G S.V h, s ≤ (inN S.G S.V b).card) →
+        s+1 ≤ 3*P.card+2*((s-1)/3)) := by
   obtain ⟨P,valid,cut,cnt⟩ := packing_cut S.free hv
-  obtain ⟨M,ms,mc,le⟩ : ∃ M : Finset ℕ, M.card<s ∧ CutsFour S.G S.V h M ∧ M.card≤3*P.card := by
+  obtain ⟨M,ms,mc,le⟩ : ∃ M : Finset ℕ, M.card<s ∧ CutsFour S.G S.V h M ∧ M.card ≤ 3*P.card := by
     by_cases small : (P.biUnion id).card<s
     · exact ⟨_,small,cut,cnt.le⟩
     · obtain ⟨K,ks,kc⟩ := small_cut S hv
@@ -146,9 +146,9 @@ theorem native_packing {s} (S : Origin 3 s) (laws : ∀ j<s, OrderLaw 3 j (3*j+1
 
 /-- A high-indegree root supports at least ceiling((s+14)/30) genuine
 internally vertex-disjoint directed four-cycles. -/
-theorem high_root {s} (S : Origin 3 s) (laws : ∀ j<s, OrderLaw 3 j (3*j+1))
-    {h : ℕ} (hv : h∈S.V) (high : s≤(inN S.G S.V h).card) :
-    ∃ P, Packing S.G S.V h P ∧ s+14≤30*P.card := by
+theorem high_root {s} (S : Origin 3 s) (laws : ∀ j < s, OrderLaw 3 j (3 * j + 1))
+    {h : ℕ} (hv : h ∈ S.V) (high : s ≤ (inN S.G S.V h).card) :
+    ∃ P, Packing S.G S.V h P ∧ s+14 ≤ 30*P.card := by
   obtain ⟨P,valid,_,bound,_⟩ := native_packing S laws hv
   exact ⟨P,valid,bound high⟩
 

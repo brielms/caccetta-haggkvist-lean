@@ -7,7 +7,7 @@ open Finset BRq2 BRq3 BR45 BRsGen
 /-- On a balanced one-short carrier of order at most three times the target
 degree, every Seymour witness is the marked vertex. -/
 theorem seymour_iff_marked {D U q t x} (carrier : OneShortCarrier D U q t x)
-    (flat : FlatErasure D U q t x) (room : U.card ≤ 3*t) {v : ℕ} (hv : v ∈ U) :
+    (flat : FlatErasure D U q t x) (room : U.card ≤ 3 * t) {v : ℕ} (hv : v ∈ U) :
     (outN D U v).card ≤ (ShenSeymour.second D U v).card ↔ v = x := by
   have cut := flat.cutoff_eq
   have only (z : ℕ) (hz : z ∈ U)
@@ -39,8 +39,8 @@ theorem seymour_iff_marked {D U q t x} (carrier : OneShortCarrier D U q t x)
 @[aesop safe forward (immediate := [cell, flat, carrier]) (rule_sets := [CHGraphFamilies])]
 theorem seymour_on_bank {q r} {X : ShenMinimumOrder.Source q r} {m : BypassBankReplay.Cell}
     (cell : BypassBankReplay.Marked X m)
-    (flat : FlatErasure X.D (X.V \ m.bank) q (r-1) m.x)
-    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r-1) m.x) :
+    (flat : FlatErasure X.D (X.V \ m.bank) q (r - 1) m.x)
+    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r - 1) m.x) :
     ∀ v ∈ X.V \ m.bank, (outN X.D (X.V \ m.bank) v).card ≤
       (ShenSeymour.second X.D (X.V \ m.bank) v).card ↔ v = m.x :=
   fun _ hv => seymour_iff_marked carrier flat (room_of_bank cell flat.cutoff_eq) hv

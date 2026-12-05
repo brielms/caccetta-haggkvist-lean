@@ -5,7 +5,7 @@ namespace LeanCH.BR.LayerFourthFloor
 open Finset BRq2 BRq3 BR45 BRsGen
 
 theorem second {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X.V)
-    (core : LayerWindowPayment.Core q X.V.card) (large : 8 ≤ r) (u : ℕ) (root : u∈X.V) (rq : r ≤ q) :
+    (core : LayerWindowPayment.Core q X.V.card) (large : 8 ≤ r) (u : ℕ) (root : u ∈ X.V) (rq : r ≤ q) :
     let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
     r ≤ (L 3).card+((L 2).card-q) := by
   rcases rq.eq_or_lt with eq | strict
@@ -13,7 +13,7 @@ theorem second {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D 
   · exact LayerInitialPayment.second X reg core (by omega) u root (by omega)
 
 theorem third {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X.V)
-    (core : LayerWindowPayment.Core q X.V.card) (large : 8 ≤ r) (u : ℕ) (root : u∈X.V) (rq : r ≤ q) :
+    (core : LayerWindowPayment.Core q X.V.card) (large : 8 ≤ r) (u : ℕ) (root : u ∈ X.V) (rq : r ≤ q) :
     let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
     r ≤ (L 4).card+((L 2).card-r)+((L 3).card-q) := by
   rcases rq.eq_or_lt with eq | strict
@@ -24,7 +24,7 @@ theorem third {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X
 shell enters explicitly. The existing two-deficient-shell lemma covers
 the narrow second-shell support at the final boundary. -/
 theorem fourth {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X.V)
-    (core : LayerWindowPayment.Core q X.V.card) (large : 8 ≤ r) (u : ℕ) (root : u∈X.V)
+    (core : LayerWindowPayment.Core q X.V.card) (large : 8 ≤ r) (u : ℕ) (root : u ∈ X.V)
     (rq : r ≤ q) : 4*r+1 ≤ (ball X.D X.V u 4).card := by
   classical
   let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
@@ -104,10 +104,10 @@ theorem fourth {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D 
 /-- A complementary forward ball is deficient on the very same finite
 source. The vertex is selected by the source's attained minimum. -/
 theorem witness_of_floor {q r k : ℕ} (X : ShenMinimumOrder.Source q r) (time : k ≤ q)
-    (floor : ∀ v ∈ X.V, k*r+1 ≤ (ball X.D X.V v k).card) :
+    (floor : ∀ v ∈ X.V, k * r + 1 ≤ (ball X.D X.V v k).card) :
     ∃ v ∈ X.V, (ball X.D X.V v (q-k)).card=X.floor (q-k) ∧
       k*r+(ball X.D X.V v (q-k)).card ≤ X.V.card := by
-  have bound := card_ge_of_two_balls X.free (by omega : k+(q-k)≤q) floor
+  have bound := card_ge_of_two_balls X.free (by omega : k+(q-k) ≤ q) floor
     (fun _ vm => X.floor_le (q-k) vm) X.nonempty
   obtain ⟨v,vm,eq⟩ := X.attains (q-k)
   exact ⟨v,vm,eq,by omega⟩

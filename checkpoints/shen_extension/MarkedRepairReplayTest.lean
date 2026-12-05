@@ -21,7 +21,7 @@ structure Carried (c : Input) (x y : ℕ) : Prop where
 
 theorem consume {c x y} (w : MarkedBad c x y) : Carried c x y := ⟨w⟩
 
-@[aesop safe forward (immediate := [bad,mark]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [bad, mark]) (rule_sets := [CHGraphFamilies])]
 theorem ready_at_child {c x y} (bad : Bad c) (mark : Mark c x y) : Ready c x y := ⟨bad,mark⟩
 
 theorem ruleA {c x y} (mark : Mark c x y) (ready : Ready c x y) : MarkedBad c x y :=
@@ -43,7 +43,7 @@ ch_family_split_result ruleB
 structure TypedOffer (p l r : Input) (a b u v : ℕ) : Prop where
   give : Offer p l r a b u v
 
-@[aesop safe forward (immediate := [offer,go]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [offer, go]) (rule_sets := [CHGraphFamilies])]
 theorem typedB {p l r a b u v} (offer : TypedOffer p l r a b u v) (go : Enabled p) :
     (Child p l ∧ Mark l a b) ∨ (Child p r ∧ Mark r u v) := ruleB offer.give go
 
@@ -67,20 +67,20 @@ macro "finish_marked" : tactic => `(tactic|
    all_goals first | exact Or.inl ⟨by assumption,by assumption⟩
                    | exact Or.inr ⟨by assumption,by assumption⟩))
 
-theorem split_on_entry {n r q} {D : CH.Digraph} (_cut : q=CH.ceilDiv n r)
-    {l t : Input} {x y a b u v : ℕ} (_bad : Bad ⟨n,r,D⟩)
-    (_m : Mark ⟨n,r,D⟩ x y) (_ready : Ready ⟨n,r,D⟩ x y)
-    (_fork : (Child ⟨n,r,D⟩ l ∧ Mark l a b) ∨ (Child ⟨n,r,D⟩ t ∧ Mark t u v)) :
+theorem split_on_entry {n r q} {D : CH.Digraph} (_cut : q = CH.ceilDiv n r)
+    {l t : Input} {x y a b u v : ℕ} (_bad : Bad ⟨n, r, D⟩)
+    (_m : Mark ⟨n, r, D⟩ x y) (_ready : Ready ⟨n, r, D⟩ x y)
+    (_fork : (Child ⟨n, r, D⟩ l ∧ Mark l a b) ∨ (Child ⟨n, r, D⟩ t ∧ Mark t u v)) :
     (Child ⟨n,r,D⟩ l ∧ MarkedBad l a b) ∨ (Child ⟨n,r,D⟩ t ∧ MarkedBad t u v) := by
   with_ch_root_catalog
     ch_on_fact hit of Mark => have produced := ruleA hit (by assumption)
     check_marked_count 1
     finish_marked
 
-theorem split_from_legacy {n r q} {D : CH.Digraph} (_cut : q=CH.ceilDiv n r)
-    {l t : Input} {x y a b u v : ℕ} (_bad : Bad ⟨n,r,D⟩)
-    (_m : Mark ⟨n,r,D⟩ x y) (_ready : Ready ⟨n,r,D⟩ x y)
-    (_offer : Offer ⟨n,r,D⟩ l t a b u v) :
+theorem split_from_legacy {n r q} {D : CH.Digraph} (_cut : q = CH.ceilDiv n r)
+    {l t : Input} {x y a b u v : ℕ} (_bad : Bad ⟨n, r, D⟩)
+    (_m : Mark ⟨n, r, D⟩ x y) (_ready : Ready ⟨n, r, D⟩ x y)
+    (_offer : Offer ⟨n, r, D⟩ l t a b u v) :
     (Child ⟨n,r,D⟩ l ∧ MarkedBad l a b) ∨ (Child ⟨n,r,D⟩ t ∧ MarkedBad t u v) := by
   with_ch_root_catalog
     ch_on_fact hit of Mark => have produced := ruleA hit (by assumption)
@@ -88,10 +88,10 @@ theorem split_from_legacy {n r q} {D : CH.Digraph} (_cut : q=CH.ceilDiv n r)
     check_marked_count 1
     finish_marked
 
-theorem split_from_typed {n r q} {D : CH.Digraph} (_cut : q=CH.ceilDiv n r)
-    {l t : Input} {x y a b u v : ℕ} (_bad : Bad ⟨n,r,D⟩)
-    (_m : Mark ⟨n,r,D⟩ x y) (_ready : Ready ⟨n,r,D⟩ x y)
-    (_offer : TypedOffer ⟨n,r,D⟩ l t a b u v) :
+theorem split_from_typed {n r q} {D : CH.Digraph} (_cut : q = CH.ceilDiv n r)
+    {l t : Input} {x y a b u v : ℕ} (_bad : Bad ⟨n, r, D⟩)
+    (_m : Mark ⟨n, r, D⟩ x y) (_ready : Ready ⟨n, r, D⟩ x y)
+    (_offer : TypedOffer ⟨n, r, D⟩ l t a b u v) :
     (Child ⟨n,r,D⟩ l ∧ MarkedBad l a b) ∨ (Child ⟨n,r,D⟩ t ∧ MarkedBad t u v) := by
   with_ch_root_catalog
     ch_on_fact hit of Mark => have produced := ruleA hit (by assumption)
@@ -100,10 +100,10 @@ theorem split_from_typed {n r q} {D : CH.Digraph} (_cut : q=CH.ceilDiv n r)
 
 /-- A downstream legacy recipe reads the role originally called `produced`.
 Both the parent and the child own such a role in each surviving branch. -/
-theorem retained_output_roles {n r q} {D : CH.Digraph} (_cut : q=CH.ceilDiv n r)
-    {l t : Input} {x y a b u v : ℕ} (_bad : Bad ⟨n,r,D⟩)
-    (_m : Mark ⟨n,r,D⟩ x y) (_ready : Ready ⟨n,r,D⟩ x y)
-    (_fork : (Child ⟨n,r,D⟩ l ∧ Mark l a b) ∨ (Child ⟨n,r,D⟩ t ∧ Mark t u v)) :
+theorem retained_output_roles {n r q} {D : CH.Digraph} (_cut : q = CH.ceilDiv n r)
+    {l t : Input} {x y a b u v : ℕ} (_bad : Bad ⟨n, r, D⟩)
+    (_m : Mark ⟨n, r, D⟩ x y) (_ready : Ready ⟨n, r, D⟩ x y)
+    (_fork : (Child ⟨n, r, D⟩ l ∧ Mark l a b) ∨ (Child ⟨n, r, D⟩ t ∧ Mark t u v)) :
     Carried ⟨n,r,D⟩ x y ∧ ((Child ⟨n,r,D⟩ l ∧ Carried l a b) ∨ (Child ⟨n,r,D⟩ t ∧ Carried t u v)) := by
   with_ch_root_catalog
     ch_on_fact hit of Mark => have produced := ruleA hit (by assumption)
@@ -122,10 +122,10 @@ example (P Q : Prop) (h : P ∨ Q) : P ∨ Q := by
 
 /-- An initially blocked rule stays eligible on another arc of the very
 same graph. Neither a new carrier nor a family split is needed. -/
-theorem second_arc_on_same_graph {n r q} {D : CH.Digraph} (_cut : q=CH.ceilDiv n r)
-    {x y u v : ℕ} (_bad : Bad ⟨n,r,D⟩)
-    (_first : Mark ⟨n,r,D⟩ x y) (_second : Mark ⟨n,r,D⟩ u v)
-    (_ready : Ready ⟨n,r,D⟩ x y) :
+theorem second_arc_on_same_graph {n r q} {D : CH.Digraph} (_cut : q = CH.ceilDiv n r)
+    {x y u v : ℕ} (_bad : Bad ⟨n, r, D⟩)
+    (_first : Mark ⟨n, r, D⟩ x y) (_second : Mark ⟨n, r, D⟩ u v)
+    (_ready : Ready ⟨n, r, D⟩ x y) :
     MarkedBad ⟨n,r,D⟩ x y ∧ MarkedBad ⟨n,r,D⟩ u v := by
   with_ch_root_catalog
     ch_on_fact hit of Mark => have produced := ruleA hit (by assumption)

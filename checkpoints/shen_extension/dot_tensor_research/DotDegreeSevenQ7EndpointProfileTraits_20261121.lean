@@ -24,7 +24,7 @@ theorem paired_profile_two_sinks {D : CH.Digraph} {V : Finset ℕ} {u : ℕ}
       (∀ x ∈ outN D V u, ¬ D a x = true) ∧
       (∀ x ∈ outN D V u, ¬ D b x = true) := by
   classical
-  have b2 x (hx : x∈V) := paired_profile_two hf ho hx (b3 x hx) (b4 x hx)
+  have b2 x (hx : x ∈ V) := paired_profile_two hf ho hx (b3 x hx) (b4 x hx)
   have sub : outN D V u ⊆ V := fun _ hv => (mem_outN.mp hv).1
   have cards := ho u hu
   obtain ⟨a,ha,sa⟩ := exists_sink (hf.mono_set sub)

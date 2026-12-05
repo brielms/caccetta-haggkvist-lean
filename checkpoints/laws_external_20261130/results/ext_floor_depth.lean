@@ -14,9 +14,9 @@ theorem next_card {D : CH.Digraph} {V : Finset ℕ} {u k : ℕ} :
 costs at most its excess over q, which the square of its current excess absorbs. -/
 theorem floor_step {D : CH.Digraph} {V : Finset ℕ} {u q r k d p e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (k1 : 1 ≤ k) (kq : k+2 ≤ q) (d2 : 2 ≤ d) (dr : d ≤ r) (rq : r ≤ q)
-    (window : 2*d-5 ≤ q) (sq : 2*r-1 ≤ d*d) (reach : k*r+d*d ≤ q*d)
-    (core : (puncture D V u k).card=k*r+p) (width : (bfs D V u (k+1)).card+p=r+e) :
+    (k1 : 1 ≤ k) (kq : k + 2 ≤ q) (d2 : 2 ≤ d) (dr : d ≤ r) (rq : r ≤ q)
+    (window : 2 * d - 5 ≤ q) (sq : 2 * r - 1 ≤ d * d) (reach : k * r + d*d ≤ q * d)
+    (core : (puncture D V u k).card = k * r+p) (width : (bfs D V u (k + 1)).card + p = r+e) :
     r ≤ (bfs D V u (k+2)).card+e := by
   by_contra! short
   have er : e<r := by omega
@@ -25,14 +25,14 @@ theorem floor_step {D : CH.Digraph} {V : Finset ℕ} {u q r k d p e : ℕ}
   have next := next_card (D := D) (V := V) (u := u) (k := k)
   have nextSize : (puncture D V u (k+1)).card=(k+1)*r+e := by
     rw [Nat.add_mul,one_mul]; omega
-  by_cases high : d≤e+1
+  by_cases high : d ≤ e+1
   · have ne : (puncture D V u (k+1)).Nonempty := card_pos.mp (by omega)
     have low := prefix_order (k := k+1) free hu deg (by omega)
-      (show (bfs D V u (k+2)).card+d≤r by omega) ne ch
+      (show (bfs D V u (k+2)).card+d ≤ r by omega) ne ch
     rw [nextSize,Nat.add_mul,one_mul] at low
     omega
   by_cases nq : (bfs D V u (k+1)).card ≤ q
-  · have cut : if p<d+e then k*r+d*d≤q*d+e*e+p*(d-(e+1)) else k*r+p≤q*d := by
+  · have cut : if p<d+e then k*r+d*d ≤ q*d+e*e+p*(d-(e+1)) else k*r+p ≤ q*d := by
       split <;> omega
     obtain ⟨_,_,_,hw⟩ := surplus_payment_of_order free hu deg k1 kq d2 dr (by omega) ch nq core width cut
     omega
@@ -51,14 +51,14 @@ theorem floor_step {D : CH.Digraph} {V : Finset ℕ} {u q r k d p e : ℕ}
         conv_lhs => rw [ha]
         conv_rhs => rw [ha]
         ring
-  have es : e ≤ e*e := by nlinarith [Nat.mul_le_mul_left e (show 1≤e by omega)]
+  have es : e ≤ e*e := by nlinarith [Nat.mul_le_mul_left e (show 1 ≤ e by omega)]
   change q*d < (puncture D V u k).card+h+h*a+((bfs D V u (k+1)).card-q) at hcost
   omega
 
 theorem floor_reg {D : CH.Digraph} {V : Finset ℕ} {u q r d : ℕ}
-    (free : QFree D V q) (hu : u ∈ V) (reg : ∀ v ∈ V, (outN D V v).card=r)
-    (d2 : 2 ≤ d) (dr : d ≤ r) (rq : r ≤ q) (window : 2*d-5 ≤ q) (sq : 2*r-1 ≤ d*d) :
-    ∀ j, j≤q → (j-2)*r+d*d ≤ q*d → j*r ≤ (puncture D V u j).card := by
+    (free : QFree D V q) (hu : u ∈ V) (reg : ∀ v ∈ V, (outN D V v).card = r)
+    (d2 : 2 ≤ d) (dr : d ≤ r) (rq : r ≤ q) (window : 2 * d - 5 ≤ q) (sq : 2 * r - 1 ≤ d * d) :
+    ∀ j, j ≤ q → (j-2)*r+d*d ≤ q*d → j*r ≤ (puncture D V u j).card := by
   intro j
   induction j using Nat.strong_induction_on with
   | h j ih =>
@@ -66,19 +66,19 @@ theorem floor_reg {D : CH.Digraph} {V : Finset ℕ} {u q r d : ℕ}
     have w1 : (bfs D V u 1).card=r := by
       rw [ExtTightDipAndWindow.bfs_pos one_ne_zero]
       exact ShapeClimbRoot.layer_one_card free (by omega) hu (reg u hu)
-    by_cases small : j≤2
+    by_cases small : j ≤ 2
     · rcases (by omega : j=0 ∨ j=1 ∨ j=2) with rfl | rfl | rfl
       · simp
       · rw [puncture_card]; simpa using w1.ge
-      · have w2 := ExtTightDipAndWindow.bfs_layer2_ge free (by omega) (by omega : 1≤r) rq reg hu
-        rw [puncture_card,show Icc 1 2 = {1,2} by decide,sum_pair (by decide : (1:ℕ)≠2)]
+      · have w2 := ExtTightDipAndWindow.bfs_layer2_ge free (by omega) (by omega : 1 ≤ r) rq reg hu
+        rw [puncture_card,show Icc 1 2 = {1,2} by decide,sum_pair (by decide : (1:ℕ) ≠ 2)]
         omega
     obtain ⟨k,rfl⟩ : ∃ k, j=k+2 := ⟨j-2,by omega⟩
-    have k1 : 1≤k := by omega
-    have reach' : k*r+d*d≤q*d := by simpa using reach
-    have prev (a : ℕ) (ha : a≤k+1) : a*r ≤ (puncture D V u a).card := by
+    have k1 : 1 ≤ k := by omega
+    have reach' : k*r+d*d ≤ q*d := by simpa using reach
+    have prev (a : ℕ) (ha : a ≤ k+1) : a*r ≤ (puncture D V u a).card := by
       apply ih a (by omega) (by omega)
-      have := Nat.mul_le_mul_right r (show a-2≤k by omega)
+      have := Nat.mul_le_mul_right r (show a-2 ≤ k by omega)
       omega
     let p := (puncture D V u k).card-k*r
     let e := (puncture D V u (k+1)).card-(k+1)*r
@@ -101,7 +101,7 @@ def depth (q r d : ℕ) := min q (2 + d*(q-d)/r)
 minimum-outdegree graph. Thinning preserves inclusion of balls. -/
 theorem floor_to_depth {D : CH.Digraph} {V : Finset ℕ} {u q r d : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (d2 : 2 ≤ d) (dr : d ≤ r) (rq : r ≤ q) (window : 2*d-5 ≤ q) (sq : 2*r-1 ≤ d*d)
+    (d2 : 2 ≤ d) (dr : d ≤ r) (rq : r ≤ q) (window : 2 * d - 5 ≤ q) (sq : 2 * r - 1 ≤ d * d)
     {j : ℕ} (hj : j ≤ depth q r d) :
     r*j ≤ ∑ i ∈ Icc 1 j, (bfs D V u i).card := by
   obtain ⟨E,sub,fe,reg⟩ := ExtTightDipAndWindow.exists_out_regular free deg

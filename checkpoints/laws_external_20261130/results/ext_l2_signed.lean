@@ -8,8 +8,8 @@ Only the induction input at degree three is needed in addition to degree two. -/
 theorem proper_unit {D : CH.Digraph} {V : Finset ℕ} {u q r k A E : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ x ∈ V, r ≤ (outN D V x).card)
     (rq : r ≤ q) (q1 : 1 ≤ q) (three : ExtRowInduction.CHdegAt q 3)
-    (signed : A+(bfs D V u k).card+(bfs D V u (k+1)).card=2*r+E)
-    (small : r+E+2 ≤ 2*q) (dip : (bfs D V u (k+1)).card < r)
+    (signed : A + (bfs D V u k).card + (bfs D V u (k + 1)).card = 2 * r+E)
+    (small : r + E + 2 ≤ 2 * q) (dip : (bfs D V u (k + 1)).card < r)
     (proper : (Tl D V (bfs D V u) k).card < (bfs D V u k).card) :
     (bfs D V u (k+1)).card+1=r := by
   by_contra fail
@@ -26,11 +26,11 @@ theorem first_all_tail_history {D : CH.Digraph} {V : Finset ℕ} {u q r K : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ x ∈ V, r ≤ (outN D V x).card)
     (rq : r ≤ q) (q1 : 1 ≤ q) (three : ExtRowInduction.CHdegAt q 3)
     (E : ℕ → ℕ) (account : ∀ j, j < K →
-      E j+(bfs D V u (j+1)).card = E (j+1)+r)
+      E j + (bfs D V u (j + 1)).card = E (j + 1) + r)
     (root : r ≤ (bfs D V u 1).card)
-    (prior : ∀ j, 1 ≤ j → j+1 ≤ K → (bfs D V u (j+1)).card < r →
+    (prior : ∀ j, 1 ≤ j → j + 1 ≤ K → (bfs D V u (j + 1)).card < r →
       (Tl D V (bfs D V u) j).card < (bfs D V u j).card)
-    (small : r+E K+2 ≤ 2*q) :
+    (small : r + E K + 2 ≤ 2 * q) :
     ∀ j, j ≤ K → E j ≤ E K+1 ∧
       (1 ≤ j → (bfs D V u j).card < r → (bfs D V u j).card+1=r) := by
   let w := fun j => (bfs D V u j).card

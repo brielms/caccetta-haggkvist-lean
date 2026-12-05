@@ -24,14 +24,14 @@ hypothesis on the shape, prior peak, or the terminal excess e's size
 beyond what follows from a supposed failure. -/
 theorem level_floor {D : CH.Digraph} {V : Finset ℕ} {u q r k e a T C : ℕ}
     (cert : Level q r k a T) (free : QFree D V q) (hu : u ∈ V)
-    (reg : ∀ z ∈ V, (outN D V z).card=r)
-    (r3 : 3 ≤ r) (rq : r ≤ q) (strip : q ≤ 2*r-6)
-    (k1 : 1 ≤ k) (half : k+2 ≤ q-q/2) (time : k+3 ≤ q)
-    (ind : ∀ d, 1 ≤ d → d<r → CHdegAt q d)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+T ≤ r)
-    (slack : r+T+1 ≤ q) (prices : Prices q r T) (clock : k+C+2*T ≤ q)
-    (low : ∀ v ∈ V, ∀ j, j<k+2 → r*j ≤ (puncture D V v j).card)
-    (terminal : (puncture D V u (k+1)).card=r*(k+1)+e) :
+    (reg : ∀ z ∈ V, (outN D V z).card = r)
+    (r3 : 3 ≤ r) (rq : r ≤ q) (strip : q ≤ 2 * r - 6)
+    (k1 : 1 ≤ k) (half : k + 2 ≤ q - q / 2) (time : k + 3 ≤ q)
+    (ind : ∀ d, 1 ≤ d → d < r → CHdegAt q d)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + T ≤ r)
+    (slack : r + T + 1 ≤ q) (prices : Prices q r T) (clock : k + C + 2*T ≤ q)
+    (low : ∀ v ∈ V, ∀ j, j < k + 2 → r * j ≤ (puncture D V v j).card)
+    (terminal : (puncture D V u (k + 1)).card = r * (k + 1) + e) :
     r ≤ (bfs D V u (k+2)).card+(e+a) := by
   classical
   by_contra! short
@@ -56,7 +56,7 @@ theorem level_floor {D : CH.Digraph} {V : Finset ℕ} {u q r k e a T C : ℕ}
   let d := df.val
   have dr : d ≤ r := by have := df.isLt; dsimp [d]; omega
   change budget r k e x (r+e-x)<demand q r k (e+a) (r+e-x) d x ∨
-    (max x e≤T ∧ budget r k e x (r+e-x)<demand q r k (e+a) (r+e-x) d x+(r:ℤ)*(T+1)) ∨
+    (max x e ≤ T ∧ budget r k e x (r+e-x)<demand q r k (e+a) (r+e-x) d x+(r:ℤ)*(T+1)) ∨
     (let B := budget r k e x (r+e-x)
      let P := demand q r k (e+a) (r+e-x) d x
      let fuel := (B-P).toNat/r

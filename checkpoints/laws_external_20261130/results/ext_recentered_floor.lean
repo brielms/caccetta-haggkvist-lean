@@ -13,12 +13,12 @@ theorem recentered_next_floor_of_budget {D : CH.Digraph} {V : Finset ℕ} {u q r
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (r3 : 3 ≤ r) (rq : r ≤ q) (p1 : 1 ≤ p) (pk : p ≤ k)
     (flat : ∀ i, 1 ≤ i → i ≤ p → (bfs D V u i).card = r)
-    (kq : k+2 ≤ q) (nq : (bfs D V u (k+1)).card ≤ 2*q)
-    (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k+1)).card)
-    (width : (bfs D V u (k+1)).card+d ≤ r+h) (safe : 1 ≤ e ∨ (bfs D V u (k+1)).card ≤ q)
-    (d2 : 2 ≤ d) (dq : d ≤ q) (win : 2*d-5 ≤ q) (budget : a+b ≤ q) (radius : a ≤ q-d+2)
-    (cut : (puncture D V u k).card+h+h*(d-(e+1))+((bfs D V u (k+1)).card-q) <
-      (1 + ∑ j ∈ Icc 1 (min (p-1) b), min (if r < q then r else r-1) (Nat.choose b j)) + d*a) :
+    (kq : k + 2 ≤ q) (nq : (bfs D V u (k + 1)).card ≤ 2 * q)
+    (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k + 1)).card)
+    (width : (bfs D V u (k + 1)).card + d ≤ r + h) (safe : 1 ≤ e ∨ (bfs D V u (k + 1)).card ≤ q)
+    (d2 : 2 ≤ d) (dq : d ≤ q) (win : 2 * d - 5 ≤ q) (budget : a + b ≤ q) (radius : a ≤ q - d + 2)
+    (cut : (puncture D V u k).card + h + h*(d - (e + 1)) + ((bfs D V u (k + 1)).card - q) <
+      (1 + ∑ j ∈ Icc 1 (min (p - 1) b), min (if r < q then r else r - 1) (Nat.choose b j)) + d * a) :
     r ≤ (bfs D V u (k+2)).card+e := by
   classical
   by_contra! short
@@ -44,12 +44,12 @@ theorem recentered_next_floor {D : CH.Digraph} {V : Finset ℕ} {u q r k p d h e
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (r3 : 3 ≤ r) (rq : r ≤ q) (p1 : 1 ≤ p) (pk : p ≤ k)
     (flat : ∀ i, 1 ≤ i → i ≤ p → (bfs D V u i).card = r)
-    (kq : k+2 ≤ q) (nq : (bfs D V u (k+1)).card ≤ 2*q)
-    (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k+1)).card)
-    (width : (bfs D V u (k+1)).card+d ≤ r+h) (e1 : 1 ≤ e)
-    (d2 : 2 ≤ d) (dq : d ≤ q) (win : 2*d-5 ≤ q) (budget : a+b ≤ q) (radius : a ≤ q-d+2)
-    (cut : (puncture D V u k).card+h+h*(d-(e+1))+((bfs D V u (k+1)).card-q) <
-      (1 + ∑ j ∈ Icc 1 (min (p-1) b), min (if r < q then r else r-1) (Nat.choose b j)) + d*a) :
+    (kq : k + 2 ≤ q) (nq : (bfs D V u (k + 1)).card ≤ 2 * q)
+    (hpos : 1 ≤ h) (hsize : h ≤ (bfs D V u (k + 1)).card)
+    (width : (bfs D V u (k + 1)).card + d ≤ r + h) (e1 : 1 ≤ e)
+    (d2 : 2 ≤ d) (dq : d ≤ q) (win : 2 * d - 5 ≤ q) (budget : a + b ≤ q) (radius : a ≤ q - d + 2)
+    (cut : (puncture D V u k).card + h + h*(d - (e + 1)) + ((bfs D V u (k + 1)).card - q) <
+      (1 + ∑ j ∈ Icc 1 (min (p - 1) b), min (if r < q then r else r - 1) (Nat.choose b j)) + d * a) :
     r ≤ (bfs D V u (k+2)).card+e :=
   recentered_next_floor_of_budget free hu deg r3 rq p1 pk flat kq nq hpos hsize width (Or.inl e1) d2 dq win budget radius cut
 

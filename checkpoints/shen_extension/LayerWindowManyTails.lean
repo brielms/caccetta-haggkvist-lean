@@ -12,7 +12,7 @@ def accumulated (r h loss : ℕ) : ℕ → ℕ
   | i+1 => accumulated r h loss i + min r (h+i-loss)
 
 private theorem grow {D : CH.Digraph} {V W N A B : Finset ℕ} {q r}
-    (free : QFree D W q) (ws : W ⊆ V) (width : W.card ≤ q+1) (reach : A ⊆ B)
+    (free : QFree D W q) (ws : W ⊆ V) (width : W.card ≤ q + 1) (reach : A ⊆ B)
     (back : ∀ {v y}, v ∈ V → D v y = true → y ∈ A → v ∈ B)
     (hit : (W ∩ B).Nonempty) (deg : ∀ v ∈ W, r ≤ (outN D V v).card)
     (keep : ∀ v ∈ W, v ∉ B → outN D V v ⊆ W ∪ N) :
@@ -47,14 +47,14 @@ underpayment is impossible. The return from a given tail may end at a
 different tail. The cycle in the induced successor relation closes the walk. -/
 theorem payment {D : CH.Digraph} {V P W Z F T : Finset ℕ} {q r m loss : ℕ}
     (free : QFree D V q) (hq : 1 ≤ q) (ws : W ⊆ V) (ps : P ⊆ V) (zs : Z ⊆ V)
-    (ts : T ⊆ Z) (live : T.Nonempty) (pw : P.card ≤ r) (ww : W.card ≤ q+1)
-    (zw : Z.card ≤ q+1) (budgetWidth : Z.card ≤ r+loss)
+    (ts : T ⊆ Z) (live : T.Nonempty) (pw : P.card ≤ r) (ww : W.card ≤ q + 1)
+    (zw : Z.card ≤ q + 1) (budgetWidth : Z.card ≤ r + loss)
     (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (pk : ∀ v ∈ P, outN D V v ⊆ P ∪ W) (wk : ∀ v ∈ W, outN D V v ⊆ W ∪ Z)
     (zk : ∀ v ∈ Z, v ∉ T → outN D V v ⊆ Z ∪ F)
     (pred : ∃ w ∈ W, ∃ t ∈ T, D w t = true)
     (returns : ∀ t ∈ T, ∃ b ∈ P ∪ W, D t b = true)
-    (fills : W.card ≤ accumulated r T.card loss m) (clock : (m+2)*T.card ≤ q) : r ≤ F.card := by
+    (fills : W.card ≤ accumulated r T.card loss m) (clock : (m + 2) * T.card ≤ q) : r ≤ F.card := by
   classical
   by_contra! short
   let R := fun i => ballSet (fun a b => D b a) V T i
@@ -205,7 +205,7 @@ payment. There is no assumption on the number of such vertices. -/
 theorem private_payment {D : CH.Digraph} {V P W Z F T : Finset ℕ} {q r : ℕ}
     (free : QFree D V q) (large : 24 ≤ r) (rq : r ≤ q) (ws : W ⊆ V) (ps : P ⊆ V) (zs : Z ⊆ V)
     (ts : T ⊆ Z) (zLive : Z.Nonempty) (pw : P.card ≤ r) (two : 2 ≤ W.card)
-    (ww : W.card ≤ q) (wsWidth : W.card ≤ r+1) (zw : Z.card ≤ q) (zsWidth : Z.card ≤ r+1)
+    (ww : W.card ≤ q) (wsWidth : W.card ≤ r + 1) (zw : Z.card ≤ q) (zsWidth : Z.card ≤ r + 1)
     (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (pk : ∀ v ∈ P, outN D V v ⊆ P ∪ W) (wk : ∀ v ∈ W, outN D V v ⊆ W ∪ Z)
     (zk : ∀ v ∈ Z, v ∉ T → outN D V v ⊆ Z ∪ F)
@@ -230,8 +230,8 @@ theorem private_payment {D : CH.Digraph} {V P W Z F T : Finset ℕ} {q r : ℕ}
 the back head p, a sink of P exposes r reachable labels of W; at most one
 label of W can therefore point back to a vertex with an arc into P. -/
 theorem deep_private {D : CH.Digraph} {V P W : Finset ℕ} {q r z p : ℕ}
-    (free : QFree D V q) (slack : r+2 ≤ q) (ps : P ⊆ V)
-    (pw : P.card ≤ r) (ww : W.card ≤ r+1) (degree : ∀ v ∈ P, r ≤ (outN D V v).card)
+    (free : QFree D V q) (slack : r + 2 ≤ q) (ps : P ⊆ V)
+    (pw : P.card ≤ r) (ww : W.card ≤ r + 1) (degree : ∀ v ∈ P, r ≤ (outN D V v).card)
     (pk : ∀ v ∈ P, outN D V v ⊆ P ∪ W) (zv : z ∈ V) (pp : p ∈ P) (zp : D z p = true)
     {a b} (aw : a ∈ W) (bw : b ∈ W) (az : D a z = true) (bz : D b z = true) : a = b := by
   classical
@@ -251,9 +251,9 @@ theorem deep_private {D : CH.Digraph} {V P W : Finset ℕ} {q r z p : ℕ}
 /-- Full payment on the deep-return side of a unit-wide preceding layer.
 Every returning top row may have many back heads. One head in P suffices. -/
 theorem deep_payment {D : CH.Digraph} {V P W Z F T : Finset ℕ} {q r : ℕ}
-    (free : QFree D V q) (large : 24 ≤ r) (slack : r+2 ≤ q) (ws : W ⊆ V) (ps : P ⊆ V) (zs : Z ⊆ V)
+    (free : QFree D V q) (large : 24 ≤ r) (slack : r + 2 ≤ q) (ws : W ⊆ V) (ps : P ⊆ V) (zs : Z ⊆ V)
     (ts : T ⊆ Z) (zLive : Z.Nonempty) (pw : P.card ≤ r) (two : 2 ≤ W.card)
-    (ww : W.card ≤ r+1) (zw : Z.card ≤ r+1) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (ww : W.card ≤ r + 1) (zw : Z.card ≤ r + 1) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (pk : ∀ v ∈ P, outN D V v ⊆ P ∪ W) (wk : ∀ v ∈ W, outN D V v ⊆ W ∪ Z)
     (zk : ∀ v ∈ Z, v ∉ T → outN D V v ⊆ Z ∪ F)
     (pred : ∀ t ∈ T, ∃ w ∈ W, D w t = true)

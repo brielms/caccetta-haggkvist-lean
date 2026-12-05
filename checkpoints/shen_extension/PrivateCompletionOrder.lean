@@ -8,8 +8,8 @@ open BRq2 BRq3 Finset DeficitLevels PrivateCompletion UnitState PackingFrontier
 /-- The pair and domination rules forbid a vertex with a unique parent.
 Only loops and digons need to be excluded in this argument. -/
 theorem unit_no_private_parent {D : CH.Digraph} {U : Finset ℕ} {q d p v : ℕ}
-    (free : QFree D U q) (lower : OrderLaw q d (q*d+1)) (hq : 2 ≤ q) (hd : 1 ≤ d)
-    (unit : total (d+1) D U = 1) (size : U.card ≤ q*d+2)
+    (free : QFree D U q) (lower : OrderLaw q d (q * d + 1)) (hq : 2 ≤ q) (hd : 1 ≤ d)
+    (unit : total (d + 1) D U = 1) (size : U.card ≤ q * d + 2)
     (hp : p ∈ U) (hv : v ∈ U) (onlyParent : ∀ x ∈ U, D x v = true ↔ x = p) : False := by
   obtain ⟨u,hu,short,full⟩ := unit_profile unit
   have short' : (outN D U u).card = d := by omega
@@ -34,8 +34,8 @@ theorem unit_no_private_parent {D : CH.Digraph} {U : Finset ℕ} {q d p v : ℕ}
 /-- With at least two units to pay, the penultimate graph is itself the result
 of a private step. The sum of current order and shortfall is invariant. -/
 theorem completion_order_lower {D : CH.Digraph} {U : Finset ℕ} {q d : ℕ}
-    (free : QFree D U q) (lower : OrderLaw q d (q*d+1)) (hq : 2 ≤ q)
-    (two : 2 ≤ total (d+1) D U) (small : total (d+1) D U < d+1) :
+    (free : QFree D U q) (lower : OrderLaw q d (q * d + 1)) (hq : 2 ≤ q)
+    (two : 2 ≤ total (d + 1) D U) (small : total (d + 1) D U < d + 1) :
     q*d+4 ≤ U.card + total (d+1) D U := by
   suffices chain : ∀ k, ∀ (G : CH.Digraph) (W : Finset ℕ), QFree G W q →
       total (d+1) G W = k → 2 ≤ k → k < d+1 → q*d+4 ≤ W.card+k from
@@ -65,10 +65,10 @@ theorem completion_order_lower {D : CH.Digraph} {U : Finset ℕ} {q d : ℕ}
 
 /-- At any cutoff the overshoot g exceeds the distance e from the top order
 by the amount imposed by the two-step completion bound. -/
-theorem frontier_overshoot_bound {q d : ℕ} {O : Origin q (d+1)} {st : State}
-    (fr : Frontier O st) (hq : 2 ≤ q) (short : total (d+1) st.H st.U < d+1)
-    {g e : ℕ} (positive : 0 < g) (top : O.V.card + e = q*(d+1))
-    (cost : O.V.card + g = st.U.card + total (d+1) st.H st.U) :
+theorem frontier_overshoot_bound {q d : ℕ} {O : Origin q (d + 1)} {st : State}
+    (fr : Frontier O st) (hq : 2 ≤ q) (short : total (d + 1) st.H st.U < d + 1)
+    {g e : ℕ} (positive : 0 < g) (top : O.V.card + e = q * (d + 1))
+    (cost : O.V.card + g = st.U.card + total (d + 1) st.H st.U) :
     e+4 ≤ q+g := by
   have proper := fr.proper
   have bound := completion_order_lower (rreach_valid O fr.reached).2.2 fr.lower hq
@@ -77,21 +77,21 @@ theorem frontier_overshoot_bound {q d : ℕ} {O : Origin q (d+1)} {st : State}
   omega
 
 /-- At triangle cutoff g ≥ e+1, in particular g ≥ 2 one vertex below the top. -/
-theorem triangle_frontier_overshoot {d : ℕ} {O : Origin 3 (d+1)} {st : State}
-    (fr : Frontier O st) (short : total (d+1) st.H st.U < d+1)
-    {g e : ℕ} (positive : 0 < g) (top : O.V.card + e = 3*(d+1))
-    (cost : O.V.card + g = st.U.card + total (d+1) st.H st.U) :
+theorem triangle_frontier_overshoot {d : ℕ} {O : Origin 3 (d + 1)} {st : State}
+    (fr : Frontier O st) (short : total (d + 1) st.H st.U < d + 1)
+    {g e : ℕ} (positive : 0 < g) (top : O.V.card + e = 3 * (d + 1))
+    (cost : O.V.card + g = st.U.card + total (d + 1) st.H st.U) :
     e < g := by
   have := frontier_overshoot_bound fr (by decide) short positive top cost
   omega
 
 /-- Each deficit level is controlled even when it contains more than q rows.
 Use the lower-degree order law on the reversed digraph of these same rows. -/
-theorem reverse_level_bound {q d : ℕ} {O : Origin q (d+1)} {st : State}
-    (fr : Frontier O st) (hq : 1 ≤ q) (small : total (d+1) st.H st.U < d+1)
-    {j b : ℕ} (pos : 0 < j) (budget : st.U.card + total (d+1) st.H st.U ≤ q*d+1+b)
+theorem reverse_level_bound {q d : ℕ} {O : Origin q (d + 1)} {st : State}
+    (fr : Frontier O st) (hq : 1 ≤ q) (small : total (d + 1) st.H st.U < d + 1)
+    {j b : ℕ} (pos : 0 < j) (budget : st.U.card + total (d + 1) st.H st.U ≤ q * d + 1+b)
     {S : Finset ℕ} (sub : S ⊆ st.U) (live : S.Nonempty)
-    (level : ∀ x ∈ S, j ≤ cost (d+1) st.H st.U x) :
+    (level : ∀ x ∈ S, j ≤ cost (d + 1) st.H st.U x) :
     q*j + q*S.card + 1 ≤ q*b + S.card := by
   classical
   let D := st.H
@@ -150,9 +150,9 @@ theorem cost_le_holes {q s : ℕ} (O : Origin q s) {st : State}
 
 /-- At budget 3 above the lower-degree order the positive levels have at most
 two rows at level 1, one at level 2, and none at level 3. -/
-theorem triangle_second_budget {d : ℕ} {O : Origin 3 (d+1)} {st : State}
-    (fr : Frontier O st) (small : total (d+1) st.H st.U < d+1)
-    (budget : st.U.card + total (d+1) st.H st.U ≤ 3*d+4) :
+theorem triangle_second_budget {d : ℕ} {O : Origin 3 (d + 1)} {st : State}
+    (fr : Frontier O st) (small : total (d + 1) st.H st.U < d + 1)
+    (budget : st.U.card + total (d + 1) st.H st.U ≤ 3 * d + 4) :
     total (d+1) st.H st.U ≤ 3 ∧ total (d+1) st.H st.U ≤ O.V.card - st.U.card + 1 := by
   classical
   let a := cost (d+1) st.H st.U
@@ -200,10 +200,10 @@ theorem triangle_second_budget {d : ℕ} {O : Origin 3 (d+1)} {st : State}
 
 /-- At least three surplus vertices are necessary for any positive overshoot
 one below the triangle top. This uses no tight-row conjecture. -/
-theorem lower_order_overshoot_three {d : ℕ} {O : Origin 3 (d+1)} {st : State}
-    (fr : Frontier O st) (short : total (d+1) st.H st.U < d+1)
-    (order : O.V.card+1 = 3*(d+1)) {g : ℕ} (positive : 0 < g)
-    (cost : O.V.card + g = st.U.card + total (d+1) st.H st.U) :
+theorem lower_order_overshoot_three {d : ℕ} {O : Origin 3 (d + 1)} {st : State}
+    (fr : Frontier O st) (short : total (d + 1) st.H st.U < d + 1)
+    (order : O.V.card + 1 = 3 * (d + 1)) {g : ℕ} (positive : 0 < g)
+    (cost : O.V.card + g = st.U.card + total (d + 1) st.H st.U) :
     3 ≤ g := by
   have first := triangle_frontier_overshoot fr short positive order cost
   by_contra! small
@@ -214,7 +214,7 @@ theorem lower_order_overshoot_three {d : ℕ} {O : Origin 3 (d+1)} {st : State}
 /-- The literal candidate supplies the same recursive frontier, with the two
 small overshoots removed at the lower triangle order. -/
 theorem candidate_alternatives_with_orders {D : CH.Digraph} {V : Finset ℕ} {q s : ℕ}
-    (hq : 1 ≤ q) (free : QFree D V q) (live : V.Nonempty) (bound : V.card ≤ q*s)
+    (hq : 1 ≤ q) (free : QFree D V q) (live : V.Nonempty) (bound : V.card ≤ q * s)
     (degree : ∀ x ∈ V, s ≤ (outN D V x).card) :
     ∃ d, d+1 ≤ s ∧ ∃ (O : Origin q (d+1)) (st : State), Frontier O st ∧
       Alternatives O st ∧

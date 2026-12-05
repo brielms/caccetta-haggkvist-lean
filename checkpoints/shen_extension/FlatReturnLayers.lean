@@ -4,36 +4,36 @@ namespace LeanCH.BR.Closure.FlatReturnLayers
 open Finset BRq2 BRq3 BR45 ShenCycleSuccessor FlatExchangeChain FlatExchangeTriangle FlatPairedExcursion
 
 private def Reach (E : CH.Digraph) (W H : Finset ℕ) (k z : ℕ) :=
-  ∃h∈H, ∃l≤k,Walk E W h z l
+  ∃h ∈ H, ∃l ≤ k,Walk E W h z l
 
 /-- Every exterior segment from a cycle exit to a cycle entrance meets the bank.
 The starting label is tested separately because Walk constrains only later vertices. -/
 def Cuts (E : CH.Digraph) (V T S : Finset ℕ) : Prop :=
-  ∀h∈V\T,(inN E T h).Nonempty → h∉S →
-    ∀z∈V\T,(outN E T z).Nonempty → ∀l,¬ Walk E ((V\T)\S) h z l
+  ∀h ∈ V\T,(inN E T h).Nonempty → h ∉ S →
+    ∀z ∈ V\T,(outN E T z).Nonempty → ∀l,¬ Walk E ((V\T)\S) h z l
 
 /-- Distance from the set of all recipients of exits gives disjoint banks.
 Every bank meets every exterior return, even when the walk is not shortest. -/
-theorem layers {E V T m} (tv : T⊆V)
-    (delay : ∀w∈V\T,(inN E T w).Nonempty → ∀v∈T,∀k,Walk E V w v k → m≤k) :
-    ∃L : ℕ→Finset ℕ, (∀k<m,L k⊆V\T ∧ Cuts E V T (L k)) ∧
-      (range m : Set ℕ).PairwiseDisjoint L ∧ (∑k∈range m,(L k).card)≤(V\T).card := by
+theorem layers {E V T m} (tv : T ⊆ V)
+    (delay : ∀ w ∈ V \ T, (inN E T w).Nonempty → ∀ v ∈ T, ∀ k, Walk E V w v k → m ≤ k) :
+    ∃L : ℕ→Finset ℕ, (∀k<m,L k ⊆ V\T ∧ Cuts E V T (L k)) ∧
+      (range m : Set ℕ).PairwiseDisjoint L ∧ (∑k ∈ range m,(L k).card) ≤ (V\T).card := by
   classical
   let W := V\T
   let H := W.filter (fun h => (inN E T h).Nonempty)
   let L := fun k => W.filter (fun z => Reach E W H k z ∧ ∀j<k,¬Reach E W H j z)
-  have mono {z i j} (ij : i≤j) (a : Reach E W H i z) : Reach E W H j z := by
+  have mono {z i j} (ij : i ≤ j) (a : Reach E W H i z) : Reach E W H j z := by
     obtain ⟨h,hh,l,le,path⟩ := a
     exact ⟨h,hh,l,le.trans ij,path⟩
   have cut (k) (km : k<m) : Cuts E V T (L k) := by
     intro h hw inh hn z zw out l walk
-    have hh : h∈H := mem_filter.mpr ⟨hw,inh⟩
+    have hh : h ∈ H := mem_filter.mpr ⟨hw,inh⟩
     have root : Reach E W H 0 h := ⟨h,hh,0,le_rfl,.refl _⟩
     cases k with
     | zero =>
       exact hn (mem_filter.mpr ⟨hw,root,by omega⟩)
     | succ k =>
-      have closed (i j) (ri : Reach E W H k i) (jc : j∈W\L (k+1)) (arc : E i j=true) : Reach E W H k j := by
+      have closed (i j) (ri : Reach E W H k i) (jc : j ∈ W\L (k+1)) (arc : E i j=true) : Reach E W H k j := by
         obtain ⟨h',ph,t,ts,r⟩ := ri
         have hit := (mem_sdiff.mp jc).1
         have higher : Reach E W H (k+1) j := ⟨h',ph,t+1,by omega,r.snoc hit arc⟩
@@ -58,7 +58,7 @@ theorem layers {E V T m} (tv : T⊆V)
     rcases lt_or_gt_of_ne ne with lt|gt
     · exact two.2 i lt one.1
     · exact one.2 j gt two.1
-  have total := card_le_card (biUnion_subset.mpr (fun k _ => filter_subset _ _) : (range m).biUnion L⊆W)
+  have total := card_le_card (biUnion_subset.mpr (fun k _ => filter_subset _ _) : (range m).biUnion L ⊆ W)
   rw [card_biUnion dis] at total
   exact ⟨L,fun k km => ⟨filter_subset _ _,cut k km⟩,dis,total⟩
 
@@ -66,10 +66,10 @@ theorem thin {q E V A B C} (free : QFree E V q)
     (ca : Cycle E V q A) (cb : Cycle E V q B) (cc : Cycle E V q C)
     (a : Packet E V A B C) (b : Packet E V B C A) (c : Packet E V C A B) :
     let T := A∪B∪C
-    ∃S⊆V\T,(B\C).card*S.card≤(V\T).card ∧ Cuts E V T S := by
+    ∃S ⊆ V\T,(B\C).card*S.card ≤ (V\T).card ∧ Cuts E V T S := by
   classical
   intro T
-  have tv : T⊆V := union_subset (union_subset ca.sub cb.sub) cc.sub
+  have tv : T ⊆ V := union_subset (union_subset ca.sub cb.sub) cc.sub
   obtain ⟨L,good,_,cap⟩ := layers tv (triple_exit free ca cb cc a b c)
   obtain ⟨i,hi,best⟩ := (range (B\C).card).exists_min_image (fun k => (L k).card)
     ⟨0,mem_range.mpr (card_pos.mpr a.live)⟩
@@ -78,11 +78,11 @@ theorem thin {q E V A B C} (free : QFree E V q)
   exact ⟨L i,(good i (mem_range.mp hi)).1,lb.trans cap,(good i (mem_range.mp hi)).2⟩
 
 /-- At the smallest allowed exterior order all returns share one actual exterior label. -/
-theorem single {q E V A B C} (free : QFree E V q) (hq : 1≤q)
+theorem single {q E V A B C} (free : QFree E V q) (hq : 1 ≤ q)
     (ca : Cycle E V q A) (cb : Cycle E V q B) (cc : Cycle E V q C)
     (a : Packet E V A B C) (b : Packet E V B C A) (c : Packet E V C A B)
-    (size : (V\(A∪B∪C)).card=q) :
-    ∃z∈V\(A∪B∪C),Cuts E V (A∪B∪C) {z} := by
+    (size : (V \ (A ∪ B ∪ C)).card = q) :
+    ∃z ∈ V\(A∪B∪C),Cuts E V (A∪B∪C) {z} := by
   classical
   obtain ⟨S,sub,cap,cut⟩ := thin free ca cb cc a b c
   obtain ⟨e⟩ := a.copy
@@ -90,7 +90,7 @@ theorem single {q E V A B C} (free : QFree E V q) (hq : 1≤q)
   have m := card_sdiff_add_card_inter A B
   rw [ca.size,a.overlap,←cnt] at m
   rw [size] at cap
-  have small : S.card≤1 := by
+  have small : S.card ≤ 1 := by
     by_contra! big
     have lo := Nat.mul_le_mul_left (B\C).card big
     omega
@@ -110,36 +110,36 @@ theorem single {q E V A B C} (free : QFree E V q) (hq : 1≤q)
 
 /-- A crossing shortest cycle must contain a label of the return bank. -/
 theorem hits {q E V T S N} (free : QFree E V q) (cn : Cycle E V q N)
-    (cut : Cuts E V T S) (inside : (N∩T).Nonempty) (outside : (N\T).Nonempty) :
+    (cut : Cuts E V T S) (inside : (N ∩ T).Nonempty) (outside : (N \ T).Nonempty) :
     (N∩S).Nonempty := by
   classical
   by_contra! empty
-  have avoids (v) (vn : v∈N) : v∉S := fun vs => notMem_empty v (empty ▸ mem_inter.mpr ⟨vn,vs⟩)
+  have avoids (v) (vn : v ∈ N) : v ∉ S := fun vs => notMem_empty v (empty ▸ mem_inter.mpr ⟨vn,vs⟩)
   let L := N\T
-  have sub : L⊆N := sdiff_subset
+  have sub : L ⊆ N := sdiff_subset
   have lv := sub.trans cn.sub
   have size := card_sdiff_add_card_inter N T
   rw [cn.size] at size
   have ip := card_pos.mpr inside
-  have cap : L.card≤q := by dsimp [L]; omega
+  have cap : L.card ≤ q := by dsimp [L]; omega
   obtain ⟨h,hl,first⟩ := exists_sink ((free.mono_set lv).reverse) outside cap
   obtain ⟨u,uh⟩ := card_pos.mp (show 0<(inN E N h).card by rw [show (inN E N h).card=1 from cn.incoming h (sub hl)]; decide)
   obtain ⟨un,edge⟩ := mem_inN.mp uh
-  have ut : u∈T := by by_contra no; exact first u (mem_sdiff.mpr ⟨un,no⟩) edge
+  have ut : u ∈ T := by by_contra no; exact first u (mem_sdiff.mpr ⟨un,no⟩) edge
   obtain ⟨z,zl,last,k,_,walk⟩ := reach_sink_of_card (free.mono_set lv) cap hl
   obtain ⟨v,vh⟩ := card_pos.mp (show 0<(outN E N z).card by rw [cn.heads z (sub zl)]; decide)
   obtain ⟨vn,back⟩ := mem_outN.mp vh
-  have vt : v∈T := by by_contra no; exact last v (mem_sdiff.mpr ⟨vn,no⟩) back
-  have lift : L⊆(V\T)\S := fun i hi => mem_sdiff.mpr ⟨mem_sdiff.mpr ⟨lv hi,(mem_sdiff.mp hi).2⟩,avoids i (sub hi)⟩
+  have vt : v ∈ T := by by_contra no; exact last v (mem_sdiff.mpr ⟨vn,no⟩) back
+  have lift : L ⊆ (V\T)\S := fun i hi => mem_sdiff.mpr ⟨mem_sdiff.mpr ⟨lv hi,(mem_sdiff.mp hi).2⟩,avoids i (sub hi)⟩
   exact cut h (mem_sdiff.mpr ⟨lv hl,(mem_sdiff.mp hl).2⟩) ⟨u,mem_inN.mpr ⟨ut,edge⟩⟩
     (avoids h (sub hl)) z (mem_sdiff.mpr ⟨lv zl,(mem_sdiff.mp zl).2⟩) ⟨v,mem_outN.mpr ⟨vt,back⟩⟩ k (walk.mono lift)
 
-theorem puncture {q E V A B C} (free : QFree E V q) (hq : 1≤q)
+theorem puncture {q E V A B C} (free : QFree E V q) (hq : 1 ≤ q)
     (ca : Cycle E V q A) (cb : Cycle E V q B) (cc : Cycle E V q C)
     (a : Packet E V A B C) (b : Packet E V B C A) (c : Packet E V C A B)
-    (size : (V\(A∪B∪C)).card=q) :
+    (size : (V \ (A ∪ B ∪ C)).card = q) :
     let T := A∪B∪C
-    ∃z∈V\T,Cuts E V T {z} ∧ ∀N,Cycle E V q N → (z∉N ↔ N=A ∨ N=B ∨ N=C) := by
+    ∃z ∈ V\T,Cuts E V T {z} ∧ ∀N,Cycle E V q N → (z ∉ N ↔ N=A ∨ N=B ∨ N=C) := by
   intro T
   obtain ⟨z,zw,cut⟩ := single free hq ca cb cc a b c size
   refine ⟨z,zw,cut,?_⟩
@@ -149,7 +149,7 @@ theorem puncture {q E V A B C} (free : QFree E V q) (hq : 1≤q)
     by_contra! diff
     have inside : (N∩T).Nonempty := by
       by_contra! empty
-      have sub : N⊆V\T := fun i hi => mem_sdiff.mpr ⟨cn.sub hi,fun it => notMem_empty i (empty ▸ mem_inter.mpr ⟨hi,it⟩)⟩
+      have sub : N ⊆ V\T := fun i hi => mem_sdiff.mpr ⟨cn.sub hi,fun it => notMem_empty i (empty ▸ mem_inter.mpr ⟨hi,it⟩)⟩
       have lim := card_le_card sub
       rw [cn.size,show (V\T).card=q from size] at lim
       omega
@@ -170,7 +170,7 @@ theorem recursive_cut {q E V A B C} (free : QFree E V q)
     (ca : Cycle E V q A) (cb : Cycle E V q B) (cc : Cycle E V q C)
     (a : Packet E V A B C) (b : Packet E V B C A) (c : Packet E V C A B) :
     let T := A∪B∪C
-    ∃S⊆V\T,(B\C).card*S.card≤(V\T).card ∧ Cuts E V T S ∧
+    ∃S ⊆ V\T,(B\C).card*S.card ≤ (V\T).card ∧ Cuts E V T S ∧
       ∀N,Cycle E (V\S) q N → N=A ∨ N=B ∨ N=C ∨ Cycle E ((V\T)\S) q N := by
   intro T
   obtain ⟨S,sub,cap,cut⟩ := thin free ca cb cc a b c
@@ -197,9 +197,9 @@ theorem recursive_cut {q E V A B C} (free : QFree E V q)
 
 open PairedFamilyLoop
 
-theorem on_schedule {F q E V} (hq : 1≤q) (free : QFree E V q)
+theorem on_schedule {F q E V} (hq : 1 ≤ q) (free : QFree E V q)
     (go : PairedFamilyLoop.State F → PairedFamilyLoop.State F)
-    (left : ∀s : PairedFamilyLoop.State F,Cycle E V q (previous s))
+    (left : ∀ s : PairedFamilyLoop.State F,Cycle E V q (previous s))
     (right : ∀s : PairedFamilyLoop.State F,Cycle E V q (current s))
     (join : ∀s,previous (go s)=current s)
     (mark : ∀s,Marked E (previous s) (current s) (current (go s))) (s : PairedFamilyLoop.State F) :
@@ -210,9 +210,9 @@ theorem on_schedule {F q E V} (hq : 1≤q) (free : QFree E V q)
     Packet E V A B C →
     Packet E V (previous (go s)) C (current (go (go s))) →
     Packet E V (previous (go (go s))) (current (go (go s))) (current (go (go (go s)))) →
-    (∃S⊆V\T,(B\C).card*S.card≤(V\T).card ∧ Cuts E V T S ∧
+    (∃S ⊆ V\T,(B\C).card*S.card ≤ (V\T).card ∧ Cuts E V T S ∧
       ∀N,Cycle E (V\S) q N → N=A ∨ N=B ∨ N=C ∨ Cycle E ((V\T)\S) q N) ∧
-    ((V\T).card=q → ∃z∈V\T,Cuts E V T {z} ∧ ∀N,Cycle E V q N → (z∉N ↔ N=A ∨ N=B ∨ N=C)) := by
+    ((V\T).card=q → ∃z ∈ V\T,Cuts E V T {z} ∧ ∀N,Cycle E V q N → (z ∉ N ↔ N=A ∨ N=B ∨ N=C)) := by
   intro A B C T a b c
   have ret (z : PairedFamilyLoop.State F) := scheduled_return free (left z) (right z) (right (go z))
     (right (go (go z))) (join z) (mark z) (mark (go z))

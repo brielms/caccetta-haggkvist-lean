@@ -41,7 +41,7 @@ private theorem trace {D W a b k} (ha : a ∈ W) (w : Walk D W a b k) :
 private theorem make_exchange {D V M U q i j z p k} (hq : 1 ≤ q) (free : QFree D V q)
     (C : Cycle D V q M) (sub : U ⊆ V \ M) (im : i ∈ M) (jm : j ∈ M) (zu : z ∈ U)
     (iz : D i z = true) (pj : D p j = true) (w : Walk D U z p k)
-    (eq : span D V q i j = k+2) : Exchange D V M U q i j z p k := by
+    (eq : span D V q i j = k + 2) : Exchange D V M U q i j z p k := by
   obtain ⟨_, bound, _, back⟩ := segments hq free C im jm
   obtain ⟨A, au, ac, za, pa, front, _⟩ := trace zu w
   obtain ⟨B, bm, bc, jb, ib, ret, reach⟩ := trace jm back
@@ -127,7 +127,7 @@ private theorem mem_segment {D M j l x} :
   classical exact mem_filter
 
 private theorem complementary_disjoint {D V M q a b u v} (free : QFree D V q) (C : Cycle D V q M)
-    (bm : b ∈ M) (total : u+v=q+1) (back : Walk D M b a v) :
+    (bm : b ∈ M) (total : u + v = q+1) (back : Walk D M b a v) :
     Disjoint (segment D M a u) (segment D M b v) := by
   apply disjoint_left.mpr
   intro x hx hy
@@ -170,8 +170,8 @@ private theorem half_port {D V M q p} (hq : 1 ≤ q) (free : QFree D V q)
 
 private theorem overlap_le {D V M S q i j p k L N} (C : Cycle D V q M)
     (cN : Cycle D V q N) (jm : j ∈ M) (jn : j ∈ N) (pn : p ∈ N)
-    (port : Port D M S L j p) (back : Walk D (M ∩ N) j i (q+1-(k+2)))
-    (reach : ∀ x ∈ M ∩ N, ∃ h ≤ q+1-(k+2), Walk D M j x h) : ((M ∩ N) ∩ S).card ≤ L := by
+    (port : Port D M S L j p) (back : Walk D (M ∩ N) j i (q + 1 - (k + 2)))
+    (reach : ∀ x ∈ M ∩ N, ∃ h ≤ q + 1 - (k + 2), Walk D M j x h) : ((M ∩ N) ∩ S).card ≤ L := by
   obtain ⟨pj, a, ha, different, l, toA, short⟩ := port
   have absent : a ∉ N := fun an => different (card_le_one.mp (cN.heads p pn).le _
     (mem_outN.mpr ⟨an,(mem_outN.mp ha).2⟩) _ (mem_outN.mpr ⟨jn,pj⟩))
@@ -243,7 +243,7 @@ structure MarkedStep (D : CH.Digraph) (V : Finset ℕ) (q : ℕ) (A B : Finset �
 For any marks on any native cycle, the other outcome at least halves the
 number of surviving marks on a new shortest cycle. -/
 theorem marked_successor {q r} (X : ShenMinimumOrder.Source q r) (hq : 2 ≤ q) (hr : 0 < r)
-    (critical : X.V.card ≤ q*r) (lower : BypassRepair.NoHost q (r-1))
+    (critical : X.V.card ≤ q * r) (lower : BypassRepair.NoHost q (r - 1))
     {M S} (C : Cycle X.D X.V q M) (sm : S ⊆ M) :
     ∃ N, MarkedStep X.D X.V q (M,S) (N,S ∩ N) := by
   let U := X.V \ M
@@ -259,7 +259,7 @@ theorem marked_successor {q r} (X : ShenMinimumOrder.Source q r) (hq : 2 ≤ q) 
     have split := degree_split (D := X.D) C.sub p
     have quota := X.degree p (mem_sdiff.mp pu).1
     change (outN X.D U p).card + _ = _ at split
-    obtain ⟨j,jh,port⟩ := half_port (by omega : 1≤q) X.free C S Subset.rfl (by omega : 2≤(outN X.D M p).card)
+    obtain ⟨j,jh,port⟩ := half_port (by omega : 1 ≤ q) X.free C S Subset.rfl (by omega : 2 ≤ (outN X.D M p).card)
     have jm := (mem_outN.mp jh).1
     have pays := degree_split (D := X.D) C.sub j
     rw [C.heads j jm] at pays
@@ -287,7 +287,7 @@ theorem of_native_step {q r M N} {X : ShenMinimumOrder.Source q r} (step : Step 
 /-- The same labelled rule iterates. After t exchanges at most the original
 number of marks divided by 2^t remain common to the visited cycles. -/
 theorem successive_halving {q r} (X : ShenMinimumOrder.Source q r) (hq : 2 ≤ q) (hr : 0 < r)
-    (critical : X.V.card ≤ q*r) (lower : BypassRepair.NoHost q (r-1))
+    (critical : X.V.card ≤ q * r) (lower : BypassRepair.NoHost q (r - 1))
     {M S} (C : Cycle X.D X.V q M) (sm : S ⊆ M) :
     ∃ f : ℕ → Finset ℕ × Finset ℕ, f 0 = (M,S) ∧
       (∀ t, MarkedStep X.D X.V q (f t) (f (t+1))) ∧ ∀ t, 2^t*(f t).2.card ≤ S.card := by
@@ -317,7 +317,7 @@ labels. A failed attempt locates one deficient row for which at most one
 of its cycle heads can fund the lower degree on the same complement. -/
 theorem protected_growth {D V M B q d} (hq : 1 ≤ q) (free : QFree D V q)
     (C : Cycle D V q M) (mb : M ⊆ B) (live : (V \ B).Nonempty)
-    (room : (V \ B).card ≤ q*d) (lower : BypassRepair.NoHost q d) :
+    (room : (V \ B).card ≤ q * d) (lower : BypassRepair.NoHost q d) :
     (∃ p ∈ V \ B, (outN D (V \ B) p).card < d ∧ (fundedHeads D M (V \ B) d p).card ≤ 1) ∨
     ∃ N, Cycle D V q N ∧ N ⊆ M ∪ (V \ B) ∧ q+1 ≤ 2*(N \ B).card ∧
       MarkedStep D V q (M,M) (N,M ∩ N) := by
@@ -354,7 +354,7 @@ theorem protected_growth {D V M B q d} (hq : 1 ≤ q) (free : QFree D V q)
 
 
 private theorem room_for_three {q r} (X : ShenMinimumOrder.Source q r) (hq : 2 ≤ q)
-    (hr : 6 ≤ r) (critical : X.V.card ≤ q*r) : 3*(q+1) < X.V.card := by
+    (hr : 6 ≤ r) (critical : X.V.card ≤ q * r) : 3*(q+1) < X.V.card := by
   by_cases small : q ≤ 3
   · have bound := BRsGen.digon_bound (X.free.mono_bound hq) X.degree X.nonempty
     omega
@@ -373,8 +373,8 @@ private theorem two_quota {q r : ℕ} (hr : 2 ≤ r) : q*(r-2)+2*q=q*r := by
 indicated slack. This includes critical order itself at cutoffs three and four.
 The complement is nonempty and all its starting labels have a triple return. -/
 theorem pair_forces_triple {q r} (X : ShenMinimumOrder.Source q r) (hq : 2 ≤ q) (hr : 6 ≤ r)
-    (critical : X.V.card ≤ q*r) (slack : 2*X.V.card+q ≤ 2*(q*r)+4)
-    (lower : BypassRepair.NoHost q (r-1)) (lowerTwo : BypassRepair.NoHost q (r-2))
+    (critical : X.V.card ≤ q * r) (slack : 2 * X.V.card + q ≤ 2 * (q * r) + 4)
+    (lower : BypassRepair.NoHost q (r - 1)) (lowerTwo : BypassRepair.NoHost q (r - 2))
     {M} (C : Cycle X.D X.V q M) :
     ∃ N, MarkedStep X.D X.V q (M,M) (N,M ∩ N) ∧ (X.V \ (M ∪ N)).Nonempty ∧
       ∀ z ∈ X.V \ (M ∪ N), ∃ y ∈ X.V \ (M ∪ N), ∃ h ≤ q,
@@ -387,7 +387,7 @@ theorem pair_forces_triple {q r} (X : ShenMinimumOrder.Source q r) (hq : 2 ≤ q
   rw [C.size,edge.cycle.size] at tally
   rw [C.size] at half
   have total := card_sdiff_add_card_eq_card sub
-  have quota := two_quota (q:=q) (show 2≤r by omega)
+  have quota := two_quota (q:=q) (show 2 ≤ r by omega)
   have other := room_for_three X hq hr critical
   refine ⟨N,edge,sdiff_nonempty_of_card_lt_card (by omega),?_⟩
   intro z hz
@@ -398,8 +398,8 @@ theorem pair_forces_triple {q r} (X : ShenMinimumOrder.Source q r) (hq : 2 ≤ q
 protected replacement, or three named cycles enclose a bank of size at least
 2q. Every exterior vertex then reaches a row with three heads in that bank. -/
 theorem two_exchanges {q r} (X : ShenMinimumOrder.Source q r) (hq : 2 ≤ q) (hr : 6 ≤ r)
-    (critical : X.V.card ≤ q*r) (lower : BypassRepair.NoHost q (r-1))
-    (lowerTwo : BypassRepair.NoHost q (r-2)) {M} (C : Cycle X.D X.V q M) :
+    (critical : X.V.card ≤ q * r) (lower : BypassRepair.NoHost q (r - 1))
+    (lowerTwo : BypassRepair.NoHost q (r - 2)) {M} (C : Cycle X.D X.V q M) :
     ∃ N, MarkedStep X.D X.V q (M,M) (N,M ∩ N) ∧
       let B := M ∪ N
       ((∃ p ∈ X.V \ B, (outN X.D (X.V \ B) p).card < r-1 ∧
@@ -423,7 +423,7 @@ theorem two_exchanges {q r} (X : ShenMinimumOrder.Source q r) (hq : 2 ≤ q) (hr
   have left := card_sdiff_add_card_eq_card bv
   have mul1 : q*(r-1)+q=q*r := by rw [← Nat.mul_succ]; congr 1; omega
   have room : (X.V \ B).card ≤ q*(r-1) := by dsimp [B] at left ⊢; omega
-  rcases protected_growth (by omega : 1≤q) X.free edge.cycle (B := B) subset_union_right live room lower with fail | grow
+  rcases protected_growth (by omega : 1 ≤ q) X.free edge.cycle (B := B) subset_union_right live room lower with fail | grow
   · exact Or.inl fail
   right
   obtain ⟨K,cK,near,fresh,ek⟩ := grow
@@ -441,7 +441,7 @@ theorem two_exchanges {q r} (X : ShenMinimumOrder.Source q r) (hq : 2 ≤ q) (hr
   have capU : (X.V \ (B ∪ K)).card ≤ q*(r-2) := by omega
   intro z hz
   exact reach_return_row (d:=r-2) (t:=2) X.free (fun x hx => by
-    simpa only [Nat.sub_add_cancel (show 2≤r by omega)] using X.degree x hx) av capU lowerTwo hz
+    simpa only [Nat.sub_add_cancel (show 2 ≤ r by omega)] using X.degree x hx) av capU lowerTwo hz
 
 
 private theorem common_head_bound {D V q M N T y} (C : Cycle D V q M) (F : Cycle D V q N)
@@ -457,9 +457,9 @@ private theorem common_head_bound {D V q M N T y} (C : Cycle D V q M) (F : Cycle
 A common vertex has at most two heads in the union, so the row forced to send
 three heads into the deleted set really is outside both cycles. -/
 theorem retained_returns {D V q r} (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (hr : 2 ≤ r)
-    (lower : BypassRepair.NoHost q (r-2)) {M N A : Finset ℕ} (C : Cycle D V q M)
+    (lower : BypassRepair.NoHost q (r - 2)) {M N A : Finset ℕ} (C : Cycle D V q M)
     (F : Cycle D V q N) (keep : A ⊆ M ∩ N)
-    (pay : V.card + (M ∩ N).card + A.card ≤ q*r+2) :
+    (pay : V.card + (M ∩ N).card + A.card ≤ q * r + 2) :
     let T := (M ∪ N) \ A
     ∀ z ∈ V \ T, ∃ y ∈ V \ (M ∪ N), ∃ h ≤ q,
       Walk D (V \ T) z y h ∧ 3 ≤ (outN D T y).card := by
@@ -487,7 +487,7 @@ theorem retained_returns {D V q r} (free : QFree D V q) (degree : ∀ v ∈ V, r
 with a retained. From a itself the walk enters the exterior immediately;
 its three return labels all differ from a. -/
 theorem single_anchor {D V q r} (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (hr : 2 ≤ r)
-    (critical : V.card ≤ q*r) (lower : BypassRepair.NoHost q (r-2))
+    (critical : V.card ≤ q * r) (lower : BypassRepair.NoHost q (r - 2))
     {M N : Finset ℕ} {a} (C : Cycle D V q M) (F : Cycle D V q N)
     (single : M ∩ N = {a}) :
     ∃ y ∈ V \ (M ∪ N), ∃ h, 1 ≤ h ∧ h ≤ q ∧ Walk D (V \ (M ∪ N)) a y h ∧
@@ -517,13 +517,13 @@ theorem single_anchor {D V q r} (free : QFree D V q) (degree : ∀ v ∈ V, r �
 /-- On any original graph up to two degrees below the diagonal, a single-anchor
 pair with at most two private targets per exterior row forces order above qr. -/
 theorem anchored_order {D V q r} (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (hr : 2 ≤ r) (range : r ≤ q+2) {M N : Finset ℕ} {a} (C : Cycle D V q M) (F : Cycle D V q N)
+    (hr : 2 ≤ r) (range : r ≤ q + 2) {M N : Finset ℕ} {a} (C : Cycle D V q M) (F : Cycle D V q N)
     (single : M ∩ N = {a}) (cap : ∀ y ∈ V \ (M ∪ N), (outN D ((M ∪ N) \ {a}) y).card ≤ 2) :
     q*r < V.card := by
   by_contra! critical
   have lower : BypassRepair.NoHost q (r-2) := by
     intro E W live small safe quotas
-    exact small.not_gt (LeanCH.Results.above_diagonal_all (by omega : r-2≤q) E W live quotas safe)
+    exact small.not_gt (LeanCH.Results.above_diagonal_all (by omega : r-2 ≤ q) E W live quotas safe)
   obtain ⟨y,yv,_,_,_,_,many⟩ := single_anchor free degree hr critical lower C F single
   exact (cap y yv).not_gt many
 
@@ -537,12 +537,12 @@ theorem private_arm_child (p : CHRuleCatalog.Input) {D V M N} (hr : 3 ≤ p.s)
     (degree : ∀ y ∈ V, p.s ≤ (outN D V y).card)
     (C : Cycle D V (CHRuleCatalog.cutoff p) M) (F : Cycle D V (CHRuleCatalog.cutoff p) N)
     (common : (M ∩ N).Nonempty)
-    (budget : V.card + 2*(M ∩ N).card ≤ CHRuleCatalog.cutoff p*p.s+2)
+    (budget : V.card + 2 * (M ∩ N).card ≤ CHRuleCatalog.cutoff p * p.s + 2)
     (cap : ∀ y ∈ V \ (M ∪ N), (outN D ((M ∪ N) \ (M ∩ N)) y).card ≤ 2) :
     let W := V \ ((M ∪ N) \ (M ∩ N))
     ∃ c : CHRuleCatalog.Input, CHRuleCatalog.Child p c ∧ c.s+2=p.s ∧ c.n=W.card ∧
       c.n+2*(CHRuleCatalog.cutoff p+1)=V.card+2*(M ∩ N).card ∧ CHRuleCatalog.cutoff c ≤ CHRuleCatalog.cutoff p ∧
-      ∃ e : ℕ → ℕ, (∀ i<c.n, e i ∈ W) ∧ (∀ x∈W, ∃ i<c.n, e i=x) ∧
+      ∃ e : ℕ → ℕ, (∀ i<c.n, e i ∈ W) ∧ (∀ x ∈ W, ∃ i<c.n, e i=x) ∧
         (∀ i<c.n, ∀ j<c.n, e i=e j → i=j) ∧ ∀ i<c.n, ∀ j<c.n, c.D i j=D (e i) (e j) := by
   intro W
   let T := (M ∪ N) \ (M ∩ N)

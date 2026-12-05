@@ -403,21 +403,27 @@ theorem raw_slack_strict_bill_floor {q : â„•} {E : CH.Digraph} {V A M : Finset â
 /-! ### Section 3: Standard Axiom Verification -/
 
 /-- info: 'LeanCH.BR.EntryAndSlackDefect.tight_size_on_family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms tight_size_on_family
+#guard_msgs (whitespace := lax) in
+#print axioms tight_size_on_family
 
 /-- info: 'LeanCH.BR.EntryAndSlackDefect.entry_gate_defect_and_size' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms entry_gate_defect_and_size
+#guard_msgs (whitespace := lax) in
+#print axioms entry_gate_defect_and_size
 
 /-- info: 'LeanCH.BR.EntryAndSlackDefect.flat_slack_non_iso' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms flat_slack_non_iso
+#guard_msgs (whitespace := lax) in
+#print axioms flat_slack_non_iso
 
 /-- info: 'LeanCH.BR.EntryAndSlackDefect.slack_child_E_heavy_row' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms slack_child_E_heavy_row
+#guard_msgs (whitespace := lax) in
+#print axioms slack_child_E_heavy_row
 
 /-- info: 'LeanCH.BR.EntryAndSlackDefect.slack_child_native_heavy_row' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms slack_child_native_heavy_row
+#guard_msgs (whitespace := lax) in
+#print axioms slack_child_native_heavy_row
 
 /-- info: 'LeanCH.BR.EntryAndSlackDefect.raw_slack_strict_bill_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms raw_slack_strict_bill_floor
+#guard_msgs (whitespace := lax) in
+#print axioms raw_slack_strict_bill_floor
 
 end LeanCH.BR.EntryAndSlackDefect

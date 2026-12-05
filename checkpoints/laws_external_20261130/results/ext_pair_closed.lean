@@ -6,7 +6,7 @@ open Finset ExtDeepFloor ExtPairSharp
 /-- The cubic inequality certifies the finite optimized predicate itself.
 This is an assertion about all arithmetic endpoints, including ones that
 may never be realized by an actual digraph. -/
-theorem region_of_cubic {q r : ℕ} (rq : r ≤ q) (cube : 1024*r^2 < q^3) : PairRegion q r := by
+theorem region_of_cubic {q r : ℕ} (rq : r ≤ q) (cube : 1024 * r ^ 2 < q ^ 3) : PairRegion q r := by
   intro kf deep half ef xf _
   let k := kf.val
   let e := ef.val

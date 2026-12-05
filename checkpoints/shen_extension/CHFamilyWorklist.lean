@@ -190,7 +190,7 @@ private def run (legacy : Bool) : TacticM Unit := withCurrHeartbeats do
     i := i+1
     unless ← g.isAssigned do
       if let some limit := (← IO.getEnv "CH_REPLAY_ROUNDS").bind String.toNat? then
-        if (← measuredRounds.get)≥limit then throwError "CH-MEASURE already stopped"
+        if (← measuredRounds.get) ≥ limit then throwError "CH-MEASURE already stopped"
       let (again,children) ← advance g legacy
       -- Measurement only: CH_REPLAY_LINEAGE follows the first case of every split to its end
       -- and gives up the others, so one complete line of descent can be timed and compared.
@@ -201,14 +201,14 @@ private def run (legacy : Bool) : TacticM Unit := withCurrHeartbeats do
       -- Measurement only: CH_REPLAY_ROUNDS=k stops after k rounds and prints the cases reached.
       if let some limit := (← IO.getEnv "CH_REPLAY_ROUNDS").bind String.toNat? then
         let seen ← measuredRounds.modifyGet fun k=>(k+1,k+1)
-        if (← IO.getEnv "CH_REPLAY_DUMP").isSome || seen≥limit then
+        if (← IO.getEnv "CH_REPLAY_DUMP").isSome || seen ≥ limit then
           for c in children do logInfo m!"CH-MEASURE CASE round={seen}
 {MessageData.ofGoal c}"
-        if seen≥limit then throwError "CH-MEASURE stopped after {seen} rounds"
+        if seen ≥ limit then throwError "CH-MEASURE stopped after {seen} rounds"
       if again then
         -- A rule that names a new witness every round never settles. Report
         -- the unfinished queue instead of running out of time.
-        if rounds≥roundLimit || pending.size≥queueLimit then
+        if rounds ≥ roundLimit || pending.size ≥ queueLimit then
           throwError "CH-FAMILY UNFINISHED {← g.getTag}: after {rounds} successive rounds and {pending.size} queued cases, replay still adds facts or cases. Some rule may name a fresh witness on every application."
         pending := pending ++ children.toArray.map fun c=>(c,rounds+1)
       else settled := settled ++ children.toArray

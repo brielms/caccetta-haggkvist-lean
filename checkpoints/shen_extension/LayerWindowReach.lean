@@ -14,9 +14,9 @@ private theorem mono {D V t W} {i j : ℕ} (h : i ≤ j) :
 /-- Once a layer of width at most q+1 has a reached label, the unreached
 part has a sink. Its heads measure the next increase in the reverse ball. -/
 theorem growth {D : CH.Digraph} {V W N : Finset ℕ} {q r t i : ℕ}
-    (free : QFree D W q) (sub : W ⊆ V) (width : W.card ≤ q+1)
-    (seed : (seen D V t W (i+1)).Nonempty) (degree : ∀ v ∈ W, r ≤ (outN D V v).card)
-    (keep : ∀ v ∈ W, v ∉ seen D V t W (i+1) → outN D V v ⊆ W ∪ N) :
+    (free : QFree D W q) (sub : W ⊆ V) (width : W.card ≤ q + 1)
+    (seed : (seen D V t W (i + 1)).Nonempty) (degree : ∀ v ∈ W, r ≤ (outN D V v).card)
+    (keep : ∀ v ∈ W, v ∉ seen D V t W (i + 1) → outN D V v ⊆ W ∪ N) :
     W ⊆ seen D V t W (i+1) ∨
       (seen D V t W i).card + r ≤ (seen D V t W (i+1)).card + (N \ seen D V t N i).card := by
   classical
@@ -54,7 +54,7 @@ theorem growth {D : CH.Digraph} {V W N : Finset ℕ} {q r t i : ℕ}
 /-- In an underpaid top shell, a single exceptional tail is reached by
 at least two shell vertices in one step and three in two steps. -/
 theorem three_near {D : CH.Digraph} {V Z F : Finset ℕ} {q r t : ℕ} (three : 3 ≤ Z.card)
-    (free : QFree D Z q) (sub : Z ⊆ V) (width : Z.card ≤ q+1)
+    (free : QFree D Z q) (sub : Z ⊆ V) (width : Z.card ≤ q + 1)
     (tail : t ∈ Z) (short : F.card < r) (degree : ∀ v ∈ Z, r ≤ (outN D V v).card)
     (keep : ∀ v ∈ Z, v ≠ t → outN D V v ⊆ Z ∪ F) :
     2 ≤ (seen D V t Z 1).card ∧ 3 ≤ (seen D V t Z 2).card := by
@@ -75,8 +75,8 @@ theorem three_near {D : CH.Digraph} {V Z F : Finset ℕ} {q r t : ℕ} (three : 
 /-- Three near labels in the following layer give growth by g per step until
 the preceding layer fills. The two relevant widths may both exceed r. -/
 theorem fill_at {D : CH.Digraph} {V W Z : Finset ℕ} {q r t g m : ℕ} (time : 2 ≤ m)
-    (free : QFree D W q) (sub : W ⊆ V) (width : W.card ≤ q+1)
-    (fits : W.card ≤ (m-1)*g) (price : Z.card + g ≤ r+3) (seed : (seen D V t W 1).Nonempty)
+    (free : QFree D W q) (sub : W ⊆ V) (width : W.card ≤ q + 1)
+    (fits : W.card ≤ (m - 1) * g) (price : Z.card + g ≤ r + 3) (seed : (seen D V t W 1).Nonempty)
     (two : 2 ≤ (seen D V t Z 1).card) (three : 3 ≤ (seen D V t Z 2).card)
     (degree : ∀ v ∈ W, r ≤ (outN D V v).card) (keep : ∀ v ∈ W, outN D V v ⊆ W ∪ Z) :
     W ⊆ seen D V t W m := by
@@ -115,8 +115,8 @@ theorem fill_at {D : CH.Digraph} {V W Z : Finset ℕ} {q r t g m : ℕ} (time : 
 
 /-- The degree-dependent return time for a single exceptional top row. -/
 theorem fill_preceding {D : CH.Digraph} {V W Z : Finset ℕ} {q r t g : ℕ} (r4 : 4 ≤ r)
-    (free : QFree D W q) (sub : W ⊆ V) (width : W.card ≤ q+1)
-    (fits : W.card ≤ (r-3)*g) (price : Z.card + g ≤ r+3) (seed : (seen D V t W 1).Nonempty)
+    (free : QFree D W q) (sub : W ⊆ V) (width : W.card ≤ q + 1)
+    (fits : W.card ≤ (r - 3) * g) (price : Z.card + g ≤ r + 3) (seed : (seen D V t W 1).Nonempty)
     (two : 2 ≤ (seen D V t Z 1).card) (three : 3 ≤ (seen D V t Z 2).card)
     (degree : ∀ v ∈ W, r ≤ (outN D V v).card) (keep : ∀ v ∈ W, outN D V v ⊆ W ∪ Z) :
     W ⊆ seen D V t W (r-2) := by
@@ -135,8 +135,8 @@ holds unless Z has width q+1; in that case the only possible deficit is one
 and every top row stays in Z and F. -/
 theorem top_payment {D : CH.Digraph} {V P W Z F : Finset ℕ} {q r t : ℕ}
     (free : QFree D V q) (rq : r ≤ q) (ps : P ⊆ V) (ws : W ⊆ V) (zs : Z ⊆ V)
-    (pwidth : P.card ≤ r) (wwidth : W.card ≤ r+1) (zlive : 3 ≤ Z.card)
-    (regime : (5 ≤ r ∧ Z.card ≤ r) ∨ (7 ≤ r ∧ Z.card ≤ r+1))
+    (pwidth : P.card ≤ r) (wwidth : W.card ≤ r + 1) (zlive : 3 ≤ Z.card)
+    (regime : (5 ≤ r ∧ Z.card ≤ r) ∨ (7 ≤ r ∧ Z.card ≤ r + 1))
     (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (tz : t ∈ Z)
     (pred : ∃ w ∈ W, D w t = true)
     (pk : ∀ v ∈ P, outN D V v ⊆ P ∪ W) (wk : ∀ v ∈ W, outN D V v ⊆ W ∪ Z)

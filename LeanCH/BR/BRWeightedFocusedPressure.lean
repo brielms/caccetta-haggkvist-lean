@@ -8,12 +8,12 @@ open Finset BRq2 BRq3 BR45 BRsub Matrix FiniteCutInverse
 
 /-- Same-label pressure reduction with no reminimization in the repair branch.
 The positive alternative is literally D. -/
-theorem NativeArcMinimum.negative_or_saturated_single_excess {q : ℕ} (hq : 3≤q)
+theorem NativeArcMinimum.negative_or_saturated_single_excess {q : ℕ} (hq : 3 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} {H : Matrix V V ℝ}
     (hmin : NativeArcMinimum q D V) (hsmall : SmallerSmallRow q V.card)
     (hH : CommonInverse (realMatrix q D V) H) :
     (∃E : CH.Digraph,NativeArcMinimum q E V ∧
-      ∃w∈V,1+q*(outN E V w).card<V.card) ∨
+      ∃w ∈ V,1+q*(outN E V w).card<V.card) ∨
     (Sat q D V ∧ TwoSidedSingleExcess q D V) := by
   obtain ⟨z,hz,hV,hzr⟩ := strict_witness_of_not_smallRow hmin.bad
   rcases arc_core_pressure_dichotomy hq hV hmin.free hmin.critical hH
@@ -38,9 +38,9 @@ theorem NativeExtremal.minimum_normal_form_le {q : ℕ} {D E : CH.Digraph}
     {V : Finset ℕ} {cF : ℚ} (hF : NativeExtremal q D V cF)
     (hsmall : SmallerSmallRow q V.card) (hE : NativeArcMinimum q E V) :
     (arcSet E V).card=(arcSet D V).card ∧ ArcCritical q E V ∧
-    ∃a p : ℕ→ℚ,∃c : ℚ,1<c ∧ c≤cF ∧
-      (∀x∈V,0<a x) ∧ (∀x∈V,0<p x) ∧ mass V a=1 ∧ mass V p=1 ∧
-      (∀x∈V,row q E V a x=c) ∧ (∀x∈V,col q E V p x=c) ∧
+    ∃a p : ℕ→ℚ,∃c : ℚ,1<c ∧ c ≤ cF ∧
+      (∀x ∈ V,0<a x) ∧ (∀x ∈ V,0<p x) ∧ mass V a=1 ∧ mass V p=1 ∧
+      (∀x ∈ V,row q E V a x=c) ∧ (∀x ∈ V,col q E V p x=c) ∧
       ∃H : Matrix V V ℝ,CommonInverse (realMatrix q E V) H := by
   have hc : (arcSet E V).card=(arcSet D V).card :=
     le_antisymm (hE.arc_min D hF.free hF.bad) (hF.arc_min E hE.free hE.bad)
@@ -49,15 +49,15 @@ theorem NativeExtremal.minimum_normal_form_le {q : ℕ} {D E : CH.Digraph}
     ha,hp,hm,hpm,hr,hpc,H,hH⟩
 
 /-- BR narrowing is derived on the SAME selected source in the positive branch. -/
-theorem NativeExtremal.focused_pressure_frontier {q : ℕ} (hq : 3≤q)
+theorem NativeExtremal.focused_pressure_frontier {q : ℕ} (hq : 3 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} {cF : ℚ} {H : Matrix V V ℝ}
     (hF : NativeExtremal q D V cF) (hsmall : SmallerSmallRow q V.card)
     (hH : CommonInverse (realMatrix q D V) H) :
     (∃E : CH.Digraph,NativeArcMinimum q E V ∧
-      ∃w∈V,1+q*(outN E V w).card<V.card) ∨
+      ∃w ∈ V,1+q*(outN E V w).card<V.card) ∨
     (Sat q D V ∧ ∃r : ℕ,NativePressureRegion q r ∧ V.card=q*r+1 ∧ ∃h g : V,
-      (outN D V h).card=r+1 ∧ (∀i:V,i≠h→(outN D V i).card=r) ∧
-      (inN D V g).card=r+1 ∧ (∀i:V,i≠g→(inN D V i).card=r)) := by
+      (outN D V h).card=r+1 ∧ (∀i:V,i ≠ h→(outN D V i).card=r) ∧
+      (inN D V g).card=r+1 ∧ (∀i:V,i ≠ g→(inN D V i).card=r)) := by
   rcases hF.arcMinimum.negative_or_saturated_single_excess hq hsmall hH with
     hneg|⟨hsat,r,hr,hn,h,g,hdh,hout,hdg,hin⟩
   · exact Or.inl hneg

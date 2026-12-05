@@ -39,31 +39,31 @@ private theorem four_table : ∀ a b c d j k l m : Bool,
     simp +decide
 
 def cycleCharge (D : CH.Digraph) (V : Finset ℕ) (a b c d : ℕ) :=
-  ∑ z∈V, labelCharge (D a z) (D b z) (D c z) (D d z) (D z a) (D z b) (D z c) (D z d)
+  ∑ z ∈ V, labelCharge (D a z) (D b z) (D c z) (D d z) (D z a) (D z b) (D z c) (D z d)
 
 private theorem guard {D : CH.Digraph} {V : Finset ℕ} {u v z : ℕ} (safe : QFree D V 3)
-    (uu : u∈V) (vu : v∈V) (zu : z∈V) (uv : D u v=true) (zu' : D z u=true) :
+    (uu : u ∈ V) (vu : v ∈ V) (zu : z ∈ V) (uv : D u v = true) (zu' : D z u = true) :
     D u z=false ∧ D v z=false :=
   ⟨Bool.eq_false_iff.mpr (digonfree safe (by decide) zu uu zu'),
    Bool.eq_false_iff.mpr (fun vz => safe z 3 (by decide) (by decide)
     (.step uu zu' (.step vu uv (.step zu vz (.refl _)))))⟩
 
 private theorem sum_bits (D : CH.Digraph) (V : Finset ℕ) (a : ℕ) :
-    (∑ z∈V, one (D a z))=(outN D V a).card := by
+    (∑ z ∈ V, one (D a z))=(outN D V a).card := by
   simp only [one,Finset.sum_boole,Nat.cast_id]
   congr 1
 
 /-- An exact version of the closed-walk inequality on four corners.
 Each label's charge is its occupancy charge plus its unrealised eligible returns. -/
 theorem four_cycle_exact {D : CH.Digraph} {V : Finset ℕ} {a b c d : ℕ}
-    (safe : QFree D V 3) (av : a∈V) (bv : b∈V) (cv : c∈V) (dv : d∈V)
-    (ab : D a b=true) (bc : D b c=true) (cd : D c d=true) (da : D d a=true) :
+    (safe : QFree D V 3) (av : a ∈ V) (bv : b ∈ V) (cv : c ∈ V) (dv : d ∈ V)
+    (ab : D a b = true) (bc : D b c = true) (cd : D c d = true) (da : D d a = true) :
     3*((outN D V a).card+(outN D V b).card+(outN D V c).card+(outN D V d).card) +
       (middles D V a c+middles D V b d+middles D V c a+middles D V d b) + cycleCharge D V a b c d =
     4*V.card + 3*(overlap D V a b+overlap D V b c+overlap D V c d+overlap D V d a) +
       (witnesses D V a b c+witnesses D V b c d+witnesses D V c d a+witnesses D V d a b) := by
   classical
-  have point (z) (zv : z∈V) := four_table _ _ _ _ _ _ _ _
+  have point (z) (zv : z ∈ V) := four_table _ _ _ _ _ _ _ _
     (guard safe av bv zv ab) (guard safe bv cv zv bc)
     (guard safe cv dv zv cd) (guard safe dv av zv da)
   have h := sum_congr rfl point
@@ -75,17 +75,17 @@ theorem four_cycle_exact {D : CH.Digraph} {V : Finset ℕ} {a b c d : ℕ}
 /-- Common predecessors of either diagonal force a charge of four per
 distinct label, even if the two diagonal pairs have the same predecessor. -/
 theorem common_predecessor_charge {D : CH.Digraph} {V : Finset ℕ} {a b c d : ℕ}
-    (safe : QFree D V 3) (av : a∈V) (bv : b∈V) (cv : c∈V) (dv : d∈V)
-    (ab : D a b=true) (bc : D b c=true) (cd : D c d=true) (da : D d a=true) :
-    4*((inN D V a ∩ inN D V c) ∪ (inN D V b ∩ inN D V d)).card≤cycleCharge D V a b c d := by
+    (safe : QFree D V 3) (av : a ∈ V) (bv : b ∈ V) (cv : c ∈ V) (dv : d ∈ V)
+    (ab : D a b = true) (bc : D b c = true) (cd : D c d = true) (da : D d a = true) :
+    4*((inN D V a ∩ inN D V c) ∪ (inN D V b ∩ inN D V d)).card ≤ cycleCharge D V a b c d := by
   classical
   let P := (inN D V a ∩ inN D V c) ∪ (inN D V b ∩ inN D V d)
-  have sub : P⊆V := by
+  have sub : P ⊆ V := by
     intro z zp
     obtain ac | bd := mem_union.mp zp
     · exact (mem_inN.mp (mem_inter.mp ac).1).1
     · exact (mem_inN.mp (mem_inter.mp bd).1).1
-  have charge (z) (zp : z∈P) :
+  have charge (z) (zp : z ∈ P) :
       labelCharge (D a z) (D b z) (D c z) (D d z) (D z a) (D z b) (D z c) (D z d)=4 := by
     obtain ac | bd := mem_union.mp zp
     · obtain ⟨za,zc⟩ := mem_inter.mp ac
@@ -98,7 +98,7 @@ theorem common_predecessor_charge {D : CH.Digraph} {V : Finset ℕ} {a b c d : �
       simp [a',b',c',d',labelCharge,occupancyCharge,unused,one]
   unfold cycleCharge
   calc
-    4*P.card = ∑ _z∈P, 4 := by simp [Nat.mul_comm]
+    4*P.card = ∑ _z ∈ P, 4 := by simp [Nat.mul_comm]
     _ = _ := sum_congr rfl (fun z zp => (charge z zp).symm)
     _ ≤ _ := sum_le_sum_of_subset_of_nonneg sub (by intros; omega)
 
@@ -106,57 +106,57 @@ theorem common_predecessor_charge {D : CH.Digraph} {V : Finset ℕ} {a b c d : �
 corner rows. In the coincident case the diagonal witness points to
 all four corners, and its predecessors are missed as well. -/
 theorem three_missed_corners {D : CH.Digraph} {V : Finset ℕ} {a b c d : ℕ}
-    (safe : QFree D V 3) (av : a∈V) (bv : b∈V) (cv : c∈V) (dv : d∈V)
-    (ab : D a b=true) (bc : D b c=true) (cd : D c d=true) (da : D d a=true)
-    (pair : ∀ u∈V, ∀ v∈V, u≠v → ∃ r∈V, D r u=true ∧ D r v=true) :
-    3≤(V.filter (fun z => D a z=false ∧ D b z=false ∧ D c z=false ∧ D d z=false)).card := by
+    (safe : QFree D V 3) (av : a ∈ V) (bv : b ∈ V) (cv : c ∈ V) (dv : d ∈ V)
+    (ab : D a b = true) (bc : D b c = true) (cd : D c d = true) (da : D d a = true)
+    (pair : ∀ u ∈ V, ∀ v ∈ V, u ≠ v → ∃ r ∈ V, D r u = true ∧ D r v = true) :
+    3 ≤ (V.filter (fun z => D a z=false ∧ D b z=false ∧ D c z=false ∧ D d z=false)).card := by
   classical
   let Z := V.filter (fun z => D a z=false ∧ D b z=false ∧ D c z=false ∧ D d z=false)
-  have neq {u v} (uv : u∈V) (arc : D u v=true) : u≠v :=
+  have neq {u v} (uv : u ∈ V) (arc : D u v=true) : u ≠ v :=
     fun e => loopfree safe (by decide) uv (e ▸ arc)
-  have block {u v h} (uu : u∈V) (vu : v∈V) (hu : h∈V) (uv : D u v=true) (vh : D v h=true) :
+  have block {u v h} (uu : u ∈ V) (vu : v ∈ V) (hu : h ∈ V) (uv : D u v=true) (vh : D v h=true) :
       D h u=false := (guard safe vu hu uu vh uv).2
-  have three {r f g} (rz : r∈Z) (fz : f∈Z) (gz : g∈Z) (rf : r≠f) (gr : g≠r) (gf : g≠f) : 3≤Z.card := by
-    have inc : ({g,r,f} : Finset ℕ)⊆Z := insert_subset gz (insert_subset rz (singleton_subset_iff.mpr fz))
+  have three {r f g} (rz : r ∈ Z) (fz : f ∈ Z) (gz : g ∈ Z) (rf : r ≠ f) (gr : g ≠ r) (gf : g ≠ f) : 3 ≤ Z.card := by
+    have inc : ({g,r,f} : Finset ℕ) ⊆ Z := insert_subset gz (insert_subset rz (singleton_subset_iff.mpr fz))
     have count := card_le_card inc
     simpa [gr,gf,rf] using count
   obtain ⟨r,rv,ra,rc⟩ := pair a av c cv (fun e => digonfree safe (by decide) av bv ab (e ▸ bc))
   obtain ⟨f,fv,fb,fd⟩ := pair b bv d dv (fun e => digonfree safe (by decide) bv cv bc (e ▸ cd))
   obtain ⟨ar,br⟩ := guard safe av bv rv ab ra
   obtain ⟨cr,dr⟩ := guard safe cv dv rv cd rc
-  have rz : r∈Z := mem_filter.mpr ⟨rv,ar,br,cr,dr⟩
+  have rz : r ∈ Z := mem_filter.mpr ⟨rv,ar,br,cr,dr⟩
   by_cases rf : r=f
   · subst f
-    have behind {h} (hv : h∈V) (hr : D h r=true) : h∈Z :=
+    have behind {h} (hv : h ∈ V) (hr : D h r=true) : h ∈ Z :=
       mem_filter.mpr ⟨hv,block hv rv av hr ra,block hv rv bv hr fb,block hv rv cv hr rc,block hv rv dv hr fd⟩
     obtain ⟨u,uv,ur,_⟩ := pair r rv a av (neq rv ra)
     obtain ⟨g,gv,gr,gu⟩ := pair r rv u uv (neq uv ur).symm
     exact three rz (behind uv ur) (behind gv gr) (neq uv ur).symm (neq gv gr) (neq gv gu)
   · obtain ⟨bf,cf⟩ := guard safe bv cv fv bc fb
     obtain ⟨df,af⟩ := guard safe dv av fv da fd
-    have fz : f∈Z := mem_filter.mpr ⟨fv,af,bf,cf,df⟩
+    have fz : f ∈ Z := mem_filter.mpr ⟨fv,af,bf,cf,df⟩
     obtain ⟨g,gv,gr,gf⟩ := pair r rv f fv rf
-    have gz : g∈Z := mem_filter.mpr
+    have gz : g ∈ Z := mem_filter.mpr
       ⟨gv,block gv rv av gr ra,block gv fv bv gf fb,block gv rv cv gr rc,block gv fv dv gf fd⟩
     exact three rz fz gz rf (neq gv gr) (neq gv gf)
 
 /-- For two-label source order the constant sixteen consists of four
 from the order and twelve from three labels missed by all four rows. -/
 theorem pair_square_budget {D : CH.Digraph} {V : Finset ℕ} {s a b c d : ℕ}
-    (safe : QFree D V 3) (reg : OutEq s D V) (order : V.card+1=3*s)
-    (av : a∈V) (bv : b∈V) (cv : c∈V) (dv : d∈V)
-    (ab : D a b=true) (bc : D b c=true) (cd : D c d=true) (da : D d a=true)
-    (pair : ∀ u∈V, ∀ v∈V, u≠v → ∃ r∈V, D r u=true ∧ D r v=true) :
+    (safe : QFree D V 3) (reg : OutEq s D V) (order : V.card + 1 = 3*s)
+    (av : a ∈ V) (bv : b ∈ V) (cv : c ∈ V) (dv : d ∈ V)
+    (ab : D a b = true) (bc : D b c = true) (cd : D c d = true) (da : D d a = true)
+    (pair : ∀ u ∈ V, ∀ v ∈ V, u ≠ v → ∃ r ∈ V, D r u = true ∧ D r v = true) :
     16+(middles D V a c+middles D V b d+middles D V c a+middles D V d b) ≤
       3*(overlap D V a b+overlap D V b c+overlap D V c d+overlap D V d a) +
       (witnesses D V a b c+witnesses D V b c d+witnesses D V c d a+witnesses D V d a b) := by
   classical
   let Z := V.filter (fun z => D a z=false ∧ D b z=false ∧ D c z=false ∧ D d z=false)
-  have size : 3≤Z.card := three_missed_corners safe av bv cv dv ab bc cd da pair
-  have lower : 4*Z.card≤cycleCharge D V a b c d := by
+  have size : 3 ≤ Z.card := three_missed_corners safe av bv cv dv ab bc cd da pair
+  have lower : 4*Z.card ≤ cycleCharge D V a b c d := by
     unfold cycleCharge
     calc
-      4*Z.card = ∑ _z∈Z, 4 := by simp [Nat.mul_comm]
+      4*Z.card = ∑ _z ∈ Z, 4 := by simp [Nat.mul_comm]
       _ = _ := sum_congr rfl (fun z hz => by
         obtain ⟨_,az,bz,cz,dz⟩ := mem_filter.mp hz
         simp [az,bz,cz,dz,labelCharge,occupancyCharge,unused,one])
@@ -167,7 +167,7 @@ theorem pair_square_budget {D : CH.Digraph} {V : Finset ℕ} {s a b c d : ℕ}
 
 theorem middles_eq_card (D : CH.Digraph) (V : Finset ℕ) (a c : ℕ) :
     middles D V a c=(outN D V a ∩ inN D V c).card := by
-  change (∑ z∈V, one (D a z && D z c))=_
+  change (∑ z ∈ V, one (D a z && D z c))=_
   simp only [one,Finset.sum_boole,Nat.cast_id]
   congr 1
   ext z
@@ -177,19 +177,19 @@ theorem middles_eq_card (D : CH.Digraph) (V : Finset ℕ) (a c : ℕ) :
 /-- The pair-order source supplies pair coverage by the bank induction.
 Both directions across the chosen diagonal have been retained. -/
 theorem two_label_diagonal_budget {D : CH.Digraph} {V : Finset ℕ} {s a b c d : ℕ}
-    (safe : QFree D V 3) (reg : OutEq s D V) (hs : 2≤s)
-    (order : V.card=3*(s-1)+2) (no : BypassRepair.NoHost 3 (s-1))
-    (av : a∈V) (bv : b∈V) (cv : c∈V) (dv : d∈V)
-    (ab : D a b=true) (bc : D b c=true) (cd : D c d=true) (da : D d a=true) :
+    (safe : QFree D V 3) (reg : OutEq s D V) (hs : 2 ≤ s)
+    (order : V.card = 3 * (s - 1) + 2) (no : BypassRepair.NoHost 3 (s - 1))
+    (av : a ∈ V) (bv : b ∈ V) (cv : c ∈ V) (dv : d ∈ V)
+    (ab : D a b = true) (bc : D b c = true) (cd : D c d = true) (da : D d a = true) :
     18+middles D V a c+middles D V c a ≤
       3*(overlap D V a b+overlap D V b c+overlap D V c d+overlap D V d a) +
       (witnesses D V a b c+witnesses D V b c d+witnesses D V c d a+witnesses D V d a b) := by
   classical
-  have cover (u) (uv : u∈V) (v) (vv : v∈V) (neq : u≠v) :
-      ∃ r∈V, D r u=true ∧ D r v=true := by
+  have cover (u) (uv : u ∈ V) (v) (vv : v ∈ V) (neq : u ≠ v) :
+      ∃ r ∈ V, D r u=true ∧ D r v=true := by
     obtain ⟨r,rv,ru,rv'⟩ := JointFreeTargets.pair_covered safe reg hs uv vv neq order no
     exact ⟨r,rv,(mem_outN.mp (mem_filter.mp ru).1).2,(mem_outN.mp (mem_filter.mp rv').1).2⟩
-  have mid {u v h} (hv : h∈V) (uh : D u h=true) (hw : D h v=true) : 1≤middles D V u v := by
+  have mid {u v h} (hv : h ∈ V) (uh : D u h=true) (hw : D h v=true) : 1 ≤ middles D V u v := by
     rw [middles_eq_card]
     exact card_pos.mpr ⟨h,mem_inter.mpr ⟨mem_outN.mpr ⟨hv,uh⟩,mem_inN.mpr ⟨hv,hw⟩⟩⟩
   have sum := pair_square_budget safe reg (by omega) av bv cv dv ab bc cd da cover

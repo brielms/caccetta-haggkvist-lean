@@ -13,7 +13,7 @@ theorem ready_source {p : Input} (bad : Bad p) :
 theorem ready_full {D U q} {law : ReceiverLaw} (witness : law.on D U)
     (free : QFree D U q) (reg : OutEq law.degree D U) :
     FullWindow q law.degree law.shell law.missing law.lowerCount →
-      ∃v∈U,∃g∈outN D U v,(ball D U v 2 \ ball D U v 1)⊆outN D U g := by
+      ∃v ∈ U,∃g ∈ outN D U v,(ball D U v 2 \ ball D U v 1) ⊆ outN D U g := by
   intro fit
   obtain ⟨v,vm,_,_,g,gm,_,_,_,_,_,_,_,_,_,_,_,full,_,_⟩ := full_receiver_source witness free reg fit
   exact ⟨v,vm,g,gm,full⟩

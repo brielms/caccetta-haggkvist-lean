@@ -8,10 +8,10 @@ layer forces r ≤ 2b+2+its excess. The statement retains the actual
 width, including the saving when a returning source has been erased. -/
 theorem necessary {D : CH.Digraph} {V W Z : Finset ℕ} {q r b z w : ℕ}
     (free : QFree D V q) (ws : W ⊆ V) (zs : Z ⊆ V) (wq : W.card ≤ q)
-    (width : Z.card = q+1) (zmin : ∀ v ∈ Z, 1 ≤ (outN D Z v).card)
+    (width : Z.card = q + 1) (zmin : ∀ v ∈ Z, 1 ≤ (outN D Z v).card)
     (degree : ∀ v ∈ W, r ≤ (outN D V v).card)
     (keep : ∀ v ∈ W, outN D V v ⊆ W ∪ Z)
-    (zz : z ∈ Z) (ww : w ∈ W) (walk : Walk D V z w b) (time : b+2 ≤ q) :
+    (zz : z ∈ Z) (ww : w ∈ W) (walk : Walk D V z w b) (time : b + 2 ≤ q) :
     r ≤ b ∨ r-b ≤ W.card-(r-(b+2)) := by
   classical
   by_cases small : r ≤ b
@@ -65,10 +65,10 @@ has a sink. All its W heads are new, and its top heads lie among at
 most b+i+1 labels on the boundary cycle. -/
 theorem clock {D : CH.Digraph} {V W Z : Finset ℕ} {q r b z w h : ℕ}
     (free : QFree D V q) (ws : W ⊆ V) (zs : Z ⊆ V) (wq : W.card ≤ q)
-    (width : Z.card = q+1) (zmin : ∀ v ∈ Z, 1 ≤ (outN D Z v).card)
+    (width : Z.card = q + 1) (zmin : ∀ v ∈ Z, 1 ≤ (outN D Z v).card)
     (degree : ∀ v ∈ W, r ≤ (outN D V v).card)
     (keep : ∀ v ∈ W, outN D V v ⊆ W ∪ Z)
-    (zz : z ∈ Z) (ww : w ∈ W) (walk : Walk D V z w b) (qpos : 1 ≤ q) (time : b+h ≤ q) :
+    (zz : z ∈ Z) (ww : w ∈ W) (walk : Walk D V z w b) (qpos : 1 ≤ q) (time : b + h ≤ q) :
     1 + ∑ i ∈ range h, (r-(b+i+1)) ≤ W.card := by
   classical
   let A := fun i => W ∩ ball D V z (b+i)
@@ -96,7 +96,7 @@ theorem clock {D : CH.Digraph} {V W Z : Finset ℕ} {q r b z w h : ℕ}
     have split := card_sdiff_add_card_eq_card grow
     have mono := card_le_card grow
     omega
-  have steps (i) (ih : i≤h) : 1 + ∑ j ∈ range i, (r-(b+j+1)) ≤ (A i).card := by
+  have steps (i) (ih : i ≤ h) : 1 + ∑ j ∈ range i, (r-(b+j+1)) ≤ (A i).card := by
     induction i with
     | zero => simpa using card_pos.mpr (live 0)
     | succ i rec =>

@@ -6,16 +6,16 @@ open Finset BRq2 BRq3 BR45 BRsub
 /-- Four distinct labels, an induced transitive triangle with top r, and
 the pendant label independent of the triangle's top and bottom. -/
 structure PendantFrame (D : CH.Digraph) (V : Finset ℕ) (r h u t : ℕ) : Prop where
-  root_mem : r∈V
-  middle_mem : h∈V
-  bottom_mem : u∈V
-  pendant_mem : t∈V
-  rh : r≠h
-  ru : r≠u
-  rt : r≠t
-  hu : h≠u
-  ht : h≠t
-  ut : u≠t
+  root_mem : r ∈ V
+  middle_mem : h ∈ V
+  bottom_mem : u ∈ V
+  pendant_mem : t ∈ V
+  rh : r ≠ h
+  ru : r ≠ u
+  rt : r ≠ t
+  hu : h ≠ u
+  ht : h ≠ t
+  ut : u ≠ t
   root_middle : D r h=true
   middle_bottom : D h u=true
   root_bottom : D r u=true
@@ -37,8 +37,8 @@ def RootedPendant (D : CH.Digraph) (V : Finset ℕ) (r : ℕ) : Prop :=
   ∃ h u t,InducedOutPendant D V r h u t ∨ InducedInPendant D V r h u t
 
 theorem pendant_frame_of_pattern {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V 2) {r h u t : ℕ} (hr : r∈V) (hh : h∈V) (hu : u∈V) (ht : t∈V)
-    (erh : D r h=true) (ehu : D h u=true) (eru : D r u=true)
+    (hf : QFree D V 2) {r h u t : ℕ} (hr : r ∈ V) (hh : h ∈ V) (hu : u ∈ V) (ht : t ∈ V)
+    (erh : D r h = true) (ehu : D h u = true) (eru : D r u = true)
     (nrt : ¬D r t=true) (ntr : ¬D t r=true)
     (nut : ¬D u t=true) (ntu : ¬D t u=true) : PendantFrame D V r h u t := by
   refine ⟨hr,hh,hu,ht,?_,?_,?_,?_,?_,?_,erh,ehu,eru,?_,?_,?_,nrt,ntr,nut,ntu⟩
@@ -55,11 +55,11 @@ theorem pendant_frame_of_pattern {D : CH.Digraph} {V : Finset ℕ}
 /-- Rooted absence alone forces the D/U/M closure; no saturation is used. -/
 theorem pendant_absent_strong_heads_all {D : CH.Digraph} {V S : Finset ℕ}
     (hf : QFree D V 3) {r t d : ℕ} (hno : ¬RootedPendant D V r)
-    (hr : r∈V) (ht : t∈V) (hSO : S⊆outN D V r) (hst : StrongBank D S)
-    (nrt : ¬D r t=true) (hd : d∈S) (edt : D d t=true) : ∀ m∈S,D m t=true := by
+    (hr : r ∈ V) (ht : t ∈ V) (hSO : S ⊆ outN D V r) (hst : StrongBank D S)
+    (nrt : ¬D r t=true) (hd : d ∈ S) (edt : D d t = true) : ∀ m ∈ S,D m t=true := by
   classical
-  have hSV : S⊆V := hSO.trans outN_subset
-  have hroot : ∀ s∈S,D r s=true := fun s hs=>(mem_outN.mp (hSO hs)).2
+  have hSV : S ⊆ V := hSO.trans outN_subset
+  have hroot : ∀ s ∈ S,D r s=true := fun s hs=>(mem_outN.mp (hSO hs)).2
   have ntr : ¬D t r=true := fun e=>donor_no_triangle hf hr (hSV hd) ht (hroot d hd) edt e
   let A:=S.filter (fun s=>D s t=true ∨ D t s=true)
   have hclosedA : ClosedBank D S A := by
@@ -76,7 +76,7 @@ theorem pendant_absent_strong_heads_all {D : CH.Digraph} {V S : Finset ℕ}
     rcases hxt with ext|etx
     · exact Or.inl ⟨frame,ext,digonfree hf (by decide) (hSV hxS) ht ext⟩
     · exact Or.inr ⟨frame,etx,digonfree hf (by decide) ht (hSV hxS) etx⟩
-  have hadj : ∀ s∈S,D s t=true ∨ D t s=true := by
+  have hadj : ∀ s ∈ S,D s t=true ∨ D t s=true := by
     intro s hs
     obtain ⟨n,w⟩ := hst d hd s hs
     exact (mem_filter.mp (walk_closed_bank hclosedA (mem_filter.mpr ⟨hd,Or.inl edt⟩) w).1).2
@@ -95,17 +95,17 @@ theorem pendant_absent_strong_heads_all {D : CH.Digraph} {V S : Finset ℕ}
 /-- A genuinely partial outgoing contact with a strong bank supplies a
 pendant whose triangle top is the prescribed original root. -/
 theorem rooted_pendant_of_strong_mixed {D : CH.Digraph} {V S : Finset ℕ}
-    (hf : QFree D V 3) {r t d m : ℕ} (hr : r∈V) (ht : t∈V)
-    (hSO : S⊆outN D V r) (hst : StrongBank D S) (nrt : ¬D r t=true)
-    (hd : d∈S) (edt : D d t=true) (hm : m∈S) (nmt : ¬D m t=true) :
+    (hf : QFree D V 3) {r t d m : ℕ} (hr : r ∈ V) (ht : t ∈ V)
+    (hSO : S ⊆ outN D V r) (hst : StrongBank D S) (nrt : ¬D r t=true)
+    (hd : d ∈ S) (edt : D d t = true) (hm : m ∈ S) (nmt : ¬D m t=true) :
     RootedPendant D V r := by
   by_contra hn
   exact nmt (pendant_absent_strong_heads_all hf hn hr ht hSO hst nrt hd edt m hm)
 
 theorem pendant_absent_strong_external_uniform {D : CH.Digraph} {V S : Finset ℕ}
     (hf : QFree D V 3) {r t : ℕ} (hno : ¬RootedPendant D V r)
-    (hr : r∈V) (ht : t∈V) (hSO : S⊆outN D V r) (hst : StrongBank D S)
-    (nrt : ¬D r t=true) : ∀ x∈S,∀ y∈S,D x t=D y t := by
+    (hr : r ∈ V) (ht : t ∈ V) (hSO : S ⊆ outN D V r) (hst : StrongBank D S)
+    (nrt : ¬D r t=true) : ∀ x ∈ S,∀ y ∈ S,D x t=D y t := by
   intro x hx y hy
   by_cases ex : D x t=true
   · rw [ex,pendant_absent_strong_heads_all hf hno hr ht hSO hst nrt hx ex y hy]

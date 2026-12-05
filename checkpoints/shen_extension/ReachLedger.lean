@@ -280,21 +280,21 @@ theorem tight_supply {i j a : ℕ} (free : QFree D V q) (hi : i + i ≤ q) (hj :
 
 /-- **Fragment row.** A fragment within the lower quota's range has a row short of the quota. -/
 theorem fragment_row {t : ℕ} (none : NoHost q t) (free : QFree D V q) {S : Finset ℕ}
-    (sv : S ⊆ V) (live : S.Nonempty) (small : S.card ≤ q*t) :
+    (sv : S ⊆ V) (live : S.Nonempty) (small : S.card ≤ q * t) :
     ∃ x ∈ S, (outN D S x).card < t := by
   by_contra! paid
   exact none D S live small (free.mono_set sv) paid
 
 /-- **Fragment exit.** No fragment within range keeps the quota on every row. -/
 theorem fragment_exit {t : ℕ} (none : NoHost q t) (free : QFree D V q) {S : Finset ℕ}
-    (sv : S ⊆ V) (live : S.Nonempty) (small : S.card ≤ q*t)
+    (sv : S ⊆ V) (live : S.Nonempty) (small : S.card ≤ q * t)
     (paid : ∀ x ∈ S, t ≤ (outN D S x).card) : False :=
   none D S live small (free.mono_set sv) paid
 
 /-- **Fragment escape.** On a host of degree `r`, the short row has `r + 1 - t` heads outside. -/
 theorem fragment_escape {t r : ℕ} (none : NoHost q t) (free : QFree D V q)
     (degree : ∀ v ∈ V, r ≤ (outN D V v).card) {S : Finset ℕ}
-    (sv : S ⊆ V) (live : S.Nonempty) (small : S.card ≤ q*t) :
+    (sv : S ⊆ V) (live : S.Nonempty) (small : S.card ≤ q * t) :
     ∃ x ∈ S, r + 1 ≤ (outN D (V \ S) x).card + t := by
   obtain ⟨x, xs, short⟩ := fragment_row none free sv live small
   have split := card_outN_union (D := D) (show Disjoint S (V \ S) from disjoint_sdiff) x
@@ -321,7 +321,7 @@ theorem closed_chain (free : QFree D V q) {S : Finset ℕ} (sv : S ⊆ V) (live 
 rows has `r + 1 - t` heads in the shell `k + 1`. -/
 theorem growth_row {t r k v : ℕ} (none : NoHost q t) (free : QFree D V q)
     (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (hr : 1 ≤ r) (vv : v ∈ V)
-    (hk : 1 ≤ k) (kq : k + 1 ≤ q) (small : (ball D V v k).card ≤ q*t + 1) :
+    (hk : 1 ≤ k) (kq : k + 1 ≤ q) (small : (ball D V v k).card ≤ q * t + 1) :
     ∃ x ∈ ball D V v k, ∃ N ⊆ outN D V x,
       N ⊆ ball D V v (k+1) \ ball D V v k ∧ r + 1 ≤ N.card + t := by
   classical
@@ -352,7 +352,7 @@ theorem growth_row {t r k v : ℕ} (none : NoHost q t) (free : QFree D V q)
 radius gains at least `r + 1 - t` labels. -/
 theorem ball_growth {t r k v : ℕ} (none : NoHost q t) (free : QFree D V q)
     (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (hr : 1 ≤ r) (vv : v ∈ V)
-    (hk : 1 ≤ k) (kq : k + 1 ≤ q) (small : (ball D V v k).card ≤ q*t + 1) :
+    (hk : 1 ≤ k) (kq : k + 1 ≤ q) (small : (ball D V v k).card ≤ q * t + 1) :
     (ball D V v k).card + r + 1 ≤ (ball D V v (k+1)).card + t := by
   obtain ⟨x, _, N, _, inShell, many⟩ := growth_row none free degree hr vv hk kq small
   have incl : ball D V v k ⊆ ball D V v (k+1) := ball_mono_radius (by omega)
@@ -365,8 +365,8 @@ theorem ball_growth {t r k v : ℕ} (none : NoHost q t) (free : QFree D V q)
 row in its `k`-ball that heads the whole shell. -/
 theorem first_complete {t r k v : ℕ} (none : NoHost q t) (free : QFree D V q)
     (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (hr : 1 ≤ r) (vv : v ∈ V)
-    (hk : 1 ≤ k) (kq : k + 1 ≤ q) (small : (ball D V v k).card ≤ q*t + 1)
-    (floor : (ball D V v (k+1) \ ball D V v k).card + t ≤ r + 1) :
+    (hk : 1 ≤ k) (kq : k + 1 ≤ q) (small : (ball D V v k).card ≤ q * t + 1)
+    (floor : (ball D V v (k + 1) \ ball D V v k).card + t ≤ r + 1) :
     ∃ x ∈ ball D V v k, ball D V v (k+1) \ ball D V v k ⊆ outN D V x := by
   obtain ⟨x, xB, N, inRow, inShell, many⟩ := growth_row none free degree hr vv hk kq small
   have eq := eq_of_subset_of_card_le inShell (by omega)
@@ -411,7 +411,7 @@ the whole shell `k + 2` within two steps. With a head `b` of `x` inside the `k`-
 of `x` also holds `x`, `b` and the heads of `b` inside the `k`-ball. -/
 theorem complete_row {v x b k : ℕ} (free : QFree D V q) (hq : 2 ≤ q)
     (xk : x ∈ ball D V v k) (bk : b ∈ ball D V v k) (xb : D x b = true)
-    (full : ball D V v (k+1) \ ball D V v k ⊆ outN D V x) :
+    (full : ball D V v (k + 1) \ ball D V v k ⊆ outN D V x) :
     (ball D V v (k+2)).card + (outN D (ball D V v k) b).card + 2
       ≤ (ball D V x 2).card + (ball D V v k).card := by
   classical
@@ -479,7 +479,7 @@ theorem complete_row {v x b k : ℕ} (free : QFree D V q) (hq : 2 ≤ q)
 /-- **Full by count.** A row of the `k`-ball whose degree covers its heads inside the ball plus
 the size of shell `k + 1` heads the whole shell. -/
 theorem full_of_count {v b k : ℕ} (bk : b ∈ ball D V v k)
-    (count : (ball D V v (k+1) \ ball D V v k).card + (outN D (ball D V v k) b).card
+    (count : (ball D V v (k + 1) \ ball D V v k).card + (outN D (ball D V v k) b).card
       ≤ (outN D V b).card) :
     ball D V v (k+1) \ ball D V v k ⊆ outN D V b := by
   classical
@@ -499,7 +499,7 @@ theorem full_of_count {v b k : ℕ} (bk : b ∈ ball D V v k)
 
 /-- A row of the `k`-ball whose degree exceeds the shell `k + 1` has a head inside the ball. -/
 theorem inner_head {v k r x : ℕ} (degree : ∀ y ∈ V, r ≤ (outN D V y).card)
-    (room : (ball D V v (k+1) \ ball D V v k).card < r) (xk : x ∈ ball D V v k) :
+    (room : (ball D V v (k + 1) \ ball D V v k).card < r) (xk : x ∈ ball D V v k) :
     ∃ b ∈ ball D V v k, D x b = true := by
   classical
   obtain ⟨b, hb, boff⟩ : ∃ b ∈ outN D V x, b ∉ ball D V v (k+1) \ ball D V v k := by
@@ -516,9 +516,9 @@ theorem inner_head {v k r x : ℕ} (degree : ∀ y ∈ V, r ≤ (outN D V y).car
 against the shells of the root, every head of `x` inside the `k`-ball is complete again. -/
 theorem tied_next {v k r c x b : ℕ} (free : QFree D V q) (hq : 2 ≤ q)
     (degree : ∀ y ∈ V, r ≤ (outN D V y).card) (cap : (ball D V x 2).card ≤ c)
-    (tight : (ball D V v (k+1) \ ball D V v k).card + c + (ball D V v k).card
-      ≤ r + (ball D V v (k+2)).card + 2)
-    (xk : x ∈ ball D V v k) (full : ball D V v (k+1) \ ball D V v k ⊆ outN D V x)
+    (tight : (ball D V v (k + 1) \ ball D V v k).card + c + (ball D V v k).card
+      ≤ r + (ball D V v (k + 2)).card + 2)
+    (xk : x ∈ ball D V v k) (full : ball D V v (k + 1) \ ball D V v k ⊆ outN D V x)
     (bk : b ∈ ball D V v k) (xb : D x b = true) :
     ball D V v (k+1) \ ball D V v k ⊆ outN D V b := by
   have row := complete_row free hq xk bk xb full
@@ -531,12 +531,12 @@ two-balls of at most `c` labels, and `c` is tight against the shells of the root
 complete rows, once there is one, number more than `q`. -/
 theorem tied_chain {v k r c : ℕ} (free : QFree D V q) (hq : 2 ≤ q)
     (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (room : (ball D V v (k+1) \ ball D V v k).card < r)
-    (cap : ∀ x ∈ ball D V v k, ball D V v (k+1) \ ball D V v k ⊆ outN D V x →
+    (room : (ball D V v (k + 1) \ ball D V v k).card < r)
+    (cap : ∀ x ∈ ball D V v k, ball D V v (k + 1) \ ball D V v k ⊆ outN D V x →
       (ball D V x 2).card ≤ c)
-    (tight : (ball D V v (k+1) \ ball D V v k).card + c + (ball D V v k).card
-      ≤ r + (ball D V v (k+2)).card + 2)
-    (live : ∃ x ∈ ball D V v k, ball D V v (k+1) \ ball D V v k ⊆ outN D V x) :
+    (tight : (ball D V v (k + 1) \ ball D V v k).card + c + (ball D V v k).card
+      ≤ r + (ball D V v (k + 2)).card + 2)
+    (live : ∃ x ∈ ball D V v k, ball D V v (k + 1) \ ball D V v k ⊆ outN D V x) :
     q < ((ball D V v k).filter
       (fun x => ball D V v (k+1) \ ball D V v k ⊆ outN D V x)).card := by
   classical
@@ -553,8 +553,8 @@ theorem tied_chain {v k r c : ℕ} (free : QFree D V q) (hq : 2 ≤ q)
 two outer shells of the root and three more labels. -/
 theorem complete_floor {v k r x : ℕ} (free : QFree D V q) (hq : 2 ≤ q)
     (degree : ∀ y ∈ V, r ≤ (outN D V y).card)
-    (room : (ball D V v (k+1) \ ball D V v k).card < r)
-    (xk : x ∈ ball D V v k) (full : ball D V v (k+1) \ ball D V v k ⊆ outN D V x) :
+    (room : (ball D V v (k + 1) \ ball D V v k).card < r)
+    (xk : x ∈ ball D V v k) (full : ball D V v (k + 1) \ ball D V v k ⊆ outN D V x) :
     (ball D V v (k+2)).card + 3 ≤ (ball D V x 2).card + (ball D V v k).card := by
   obtain ⟨b, bk, xb⟩ := inner_head degree room xk
   obtain ⟨b', bk', bb⟩ := inner_head degree room bk
@@ -580,17 +580,17 @@ theorem odd_one {N A A' : Finset ℕ} {b : ℕ} (a : A ⊆ N) (a' : A' ⊆ N) (b
 be complete for two roots with different shells: its two inner heads would point at each other. -/
 theorem tied_disjoint {v w k r c x : ℕ} (free : QFree D V q) (hq : 2 ≤ q)
     (degree : ∀ y ∈ V, r ≤ (outN D V y).card)
-    (exact : (outN D V x).card ≤ (ball D V v (k+1) \ ball D V v k).card + 1)
-    (room : (ball D V v (k+1) \ ball D V v k).card < r)
-    (size : (ball D V v (k+1) \ ball D V v k).card = (ball D V w (k+1) \ ball D V w k).card)
-    (ne : ball D V v (k+1) \ ball D V v k ≠ ball D V w (k+1) \ ball D V w k)
+    (exact : (outN D V x).card ≤ (ball D V v (k + 1) \ ball D V v k).card + 1)
+    (room : (ball D V v (k + 1) \ ball D V v k).card < r)
+    (size : (ball D V v (k + 1) \ ball D V v k).card = (ball D V w (k + 1) \ ball D V w k).card)
+    (ne : ball D V v (k + 1) \ ball D V v k ≠ ball D V w (k + 1) \ ball D V w k)
     (cap : (ball D V x 2).card ≤ c)
-    (tightv : (ball D V v (k+1) \ ball D V v k).card + c + (ball D V v k).card
-      ≤ r + (ball D V v (k+2)).card + 2)
-    (tightw : (ball D V w (k+1) \ ball D V w k).card + c + (ball D V w k).card
-      ≤ r + (ball D V w (k+2)).card + 2)
-    (xv : x ∈ ball D V v k) (fullv : ball D V v (k+1) \ ball D V v k ⊆ outN D V x)
-    (xw : x ∈ ball D V w k) (fullw : ball D V w (k+1) \ ball D V w k ⊆ outN D V x) :
+    (tightv : (ball D V v (k + 1) \ ball D V v k).card + c + (ball D V v k).card
+      ≤ r + (ball D V v (k + 2)).card + 2)
+    (tightw : (ball D V w (k + 1) \ ball D V w k).card + c + (ball D V w k).card
+      ≤ r + (ball D V w (k + 2)).card + 2)
+    (xv : x ∈ ball D V v k) (fullv : ball D V v (k + 1) \ ball D V v k ⊆ outN D V x)
+    (xw : x ∈ ball D V w k) (fullw : ball D V w (k + 1) \ ball D V w k ⊆ outN D V x) :
     False := by
   obtain ⟨bv, bvk, xbv⟩ := inner_head degree room xv
   obtain ⟨bw, bwk, xbw⟩ := inner_head degree (by omega) xw
@@ -609,7 +609,7 @@ theorem tied_disjoint {v w k r c x : ℕ} (free : QFree D V q) (hq : 2 ≤ q)
 `k`-ball keeps `t` heads inside on every row. -/
 theorem complete_or_fragment {t r k v : ℕ} (free : QFree D V q)
     (degree : ∀ y ∈ V, r ≤ (outN D V y).card) (vv : v ∈ V) (kq : k + 1 ≤ q)
-    (floor : (ball D V v (k+1) \ ball D V v k).card + t ≤ r + 1) :
+    (floor : (ball D V v (k + 1) \ ball D V v k).card + t ≤ r + 1) :
     (∃ x ∈ ball D V v k, ball D V v (k+1) \ ball D V v k ⊆ outN D V x) ∨
       ∀ x ∈ (ball D V v k).erase v, t ≤ (outN D ((ball D V v k).erase v) x).card := by
   classical
@@ -644,7 +644,7 @@ theorem complete_or_fragment {t r k v : ℕ} (free : QFree D V q)
 sits inside the `k`-ball of `v` and misses `v`. -/
 theorem same_shell_lt {v w k : ℕ} (free : QFree D V q) (kq : k + 1 ≤ q) (vv : v ∈ V)
     (wv : w ∈ V) (arc : D v w = true)
-    (same : ball D V v (k+1) \ ball D V v k = ball D V w (k+1) \ ball D V w k) :
+    (same : ball D V v (k + 1) \ ball D V v k = ball D V w (k + 1) \ ball D V w k) :
     (ball D V w k).card + 1 ≤ (ball D V v k).card := by
   classical
   have sub : insert v (ball D V w k) ⊆ ball D V v k := by
@@ -727,12 +727,12 @@ distinct shell among the roots owns more than `q` rows of `H`, and no row is own
 theorem class_count {k r c : ℕ} {R H : Finset ℕ} (free : QFree D V q) (hq : 2 ≤ q)
     (degree : ∀ y ∈ V, r ≤ (outN D V y).card) (exact : ∀ y ∈ H, (outN D V y).card ≤ r)
     (cap : ∀ y ∈ H, (ball D V y 2).card ≤ c)
-    (size : ∀ v ∈ R, (ball D V v (k+1) \ ball D V v k).card + 1 = r)
-    (tight : ∀ v ∈ R, (ball D V v (k+1) \ ball D V v k).card + c + (ball D V v k).card
-      ≤ r + (ball D V v (k+2)).card + 2)
-    (live : ∀ v ∈ R, ∃ x ∈ ball D V v k, ball D V v (k+1) \ ball D V v k ⊆ outN D V x)
+    (size : ∀ v ∈ R, (ball D V v (k + 1) \ ball D V v k).card + 1 = r)
+    (tight : ∀ v ∈ R, (ball D V v (k + 1) \ ball D V v k).card + c + (ball D V v k).card
+      ≤ r + (ball D V v (k + 2)).card + 2)
+    (live : ∀ v ∈ R, ∃ x ∈ ball D V v k, ball D V v (k + 1) \ ball D V v k ⊆ outN D V x)
     (high : ∀ v ∈ R, ∀ x ∈ ball D V v k,
-      ball D V v (k+1) \ ball D V v k ⊆ outN D V x → x ∈ H) :
+      ball D V v (k + 1) \ ball D V v k ⊆ outN D V x → x ∈ H) :
     (q + 1) * (R.image (fun v => ball D V v (k+1) \ ball D V v k)).card ≤ H.card := by
   classical
   have pick : ∀ Y ∈ R.image (fun v => ball D V v (k+1) \ ball D V v k),

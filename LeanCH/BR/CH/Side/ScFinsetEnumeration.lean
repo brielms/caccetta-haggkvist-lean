@@ -53,7 +53,7 @@ theorem sc_finset_enumeration
   · intro i j hi hj image
     have hi' : i < (S.sort (· ≤ ·)).length := by rw [lengthEq]; exact hi
     have hj' : j < (S.sort (· ≤ ·)).length := by rw [lengthEq]; exact hj
-    exact (List.getD_inj hi' hj' nodup).mp image
+    exact (List.Nodup.getD_inj hi' hj' nodup).mp image
   · intro v hv
     have mem : v ∈ S.sort (· ≤ ·) := (Finset.mem_sort _).mpr hv
     obtain ⟨i, hi, image⟩ := List.mem_iff_getElem.mp mem

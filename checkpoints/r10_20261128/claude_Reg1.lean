@@ -149,10 +149,10 @@ theorem flat_prefix_payment {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L
     (kq : k < q)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ q)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true) :
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true) :
     r ≤ (L (k+1)).card := by
   rcases (by omega : r + 2 ≤ q ∨ q = r + 1 ∨ q = r) with h | h | h
   · exact clean_payment L free sub r3 h k2 kq depth size narrow disj quota step pred
@@ -172,11 +172,11 @@ theorem flat_prefix_no_dip {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L 
     (kq : k < q)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (narrow : (L k).card ≤ q)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
-    (dip : (L (k+1)).card + 1 ≤ r) : False := by
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
+    (dip : (L (k + 1)).card + 1 ≤ r) : False := by
   have := flat_prefix_payment L free sub r3 rq k2 kq depth size narrow disj quota step pred
   omega
 
@@ -197,8 +197,8 @@ theorem unit_no_dip {D : CH.Digraph} {V : Finset ℕ} {q r k m u : ℕ} (L : ℕ
     (size : ∀ i, 1 ≤ i → i ≤ k → i ≠ m → (L i).card = r) (wide : (L m).card = r + 1)
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i-1), D p z = true)
-    (dip : (L (k+1)).card + 1 ≤ r) : False := by
+    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i - 1), D p z = true)
+    (dip : (L (k + 1)).card + 1 ≤ r) : False := by
   have := unit_payment L free sub r2 m1 mk kq H depth size wide quota step pred
   omega
 
@@ -215,14 +215,14 @@ theorem multi_no_dip {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : ℕ 
     (free : QFree D V q) (sub : ∀ i, L i ⊆ V) (r2 : 2 ≤ r) (rq : r + 2 ≤ q) (k1 : 1 ≤ k)
     (kq : k < q)
     (e : ℕ → ℕ) (unit : ∀ i, e i ≤ 1)
-    (sep : ∀ i, 1 ≤ i → i ≤ k → e i = 1 → 2 ≤ i ∧ e (i-1) = 0)
+    (sep : ∀ i, 1 ≤ i → i ≤ k → e i = 1 → 2 ≤ i ∧ e (i - 1) = 0)
     (slackW : ∀ i, 1 ≤ i → i ≤ k → e i = 1 → r + (k - i) + 2 ≤ q)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i ≤ k → (L i).card = r + e i)
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i-1), D p z = true)
-    (dip : (L (k+1)).card + 1 ≤ r) : False := by
+    (pred : ∀ i, 1 ≤ i → i ≤ k → ∀ z ∈ L i, ∃ p ∈ L (i - 1), D p z = true)
+    (dip : (L (k + 1)).card + 1 ≤ r) : False := by
   have := multi_payment L free sub r2 rq k1 kq e unit sep slackW depth size quota step pred
   omega
 
@@ -308,7 +308,7 @@ theorem multiPat_sound (q r : ℕ) : SoundX q r (multiPat q r) := by
   obtain ⟨k, km, k1, two, wideC, dip, r2, rq, kq⟩ := of_decide_eq_true h
   rw [mem_range] at km
   let e : ℕ → ℕ := fun j => if 1 ≤ j ∧ j ≤ k then slot ws last (j - 1) - r else 0
-  have eAt : ∀ j, 1 ≤ j → j ≤ k → e j = slot ws last (j - 1) - r := fun j a b => if_pos ⟨a, b⟩
+  have eAt : ∀ j, 1 ≤ j → j ≤ k → e j = slot ws last (j - 1) - r := fun j a b => ite_eq_left ⟨a, b⟩
   have two' : ∀ j, 1 ≤ j → j ≤ k → slot ws last (j - 1) = r ∨ slot ws last (j - 1) = r + 1 :=
     fun j a b => two (j - 1) (mem_range.mpr (by omega))
   have e1 : ∀ j, 1 ≤ j → j ≤ k → e j = 1 → slot ws last (j - 1) = r + 1 := by
@@ -323,7 +323,7 @@ theorem multiPat_sound (q r : ℕ) : SoundX q r (multiPat q r) := by
   · intro j
     by_cases hj : 1 ≤ j ∧ j ≤ k
     · rw [eAt j hj.1 hj.2]; rcases two' j hj.1 hj.2 with h | h <;> omega
-    · simp only [e, if_neg hj]; omega
+    · simp only [e, ite_eq_right hj]; omega
   · intro j a b ej
     obtain ⟨i1, prev, -⟩ := wideC (j - 1) (mem_range.mpr (by omega)) (e1 j a b ej)
     refine ⟨by omega, ?_⟩

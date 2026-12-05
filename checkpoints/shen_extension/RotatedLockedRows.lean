@@ -7,8 +7,8 @@ namespace LeanCH.BR.RotatedLockedRows
 open Finset BRq2 BRq3 BR45 JointFreeTargets TwoRowShared MaximalBankTwoRows
 
 theorem extra_locked_parent {D : CH.Digraph} {V : Finset ℕ} {t a b x j p y u w : ℕ}
-    (free : QFree D V 3) (reg : OutEq (t+1) D V) (ht : 1 ≤ t)
-    (order : V.card = 3*t+2) (no : BypassRepair.NoHost 3 t)
+    (free : QFree D V 3) (reg : OutEq (t + 1) D V) (ht : 1 ≤ t)
+    (order : V.card = 3 * t + 2) (no : BypassRepair.NoHost 3 t)
     (av : a ∈ V) (bv : b ∈ V) (ab : a ≠ b)
     (exactS : inN D V a ∩ inN D V b = {x,j})
     (pP : p ∈ outN D V a ∩ outN D V b) (yP : y ∈ outN D V a ∩ outN D V b) (py : p ≠ y)
@@ -125,8 +125,8 @@ theorem extra_locked_parent {D : CH.Digraph} {V : Finset ℕ} {t a b x j p y u w
 /-- If the rotated bank labels belonged to both original certified head sets,
 the old bank labels and the extra locked row give three distinct locked rows. -/
 theorem three_locked_after_rotation {D : CH.Digraph} {V : Finset ℕ} {t a b x j p y : ℕ}
-    (free : QFree D V 3) (reg : OutEq (t+1) D V) (ht : 1 ≤ t)
-    (order : V.card = 3*t+2) (no : BypassRepair.NoHost 3 t)
+    (free : QFree D V 3) (reg : OutEq (t + 1) D V) (ht : 1 ≤ t)
+    (order : V.card = 3 * t + 2) (no : BypassRepair.NoHost 3 t)
     (av : a ∈ V) (bv : b ∈ V) (ab : a ≠ b)
     (exactS : inN D V a ∩ inN D V b = {x,j})
     (pK : p ∈ sharedHeads D V a ∩ sharedHeads D V b)
@@ -156,8 +156,8 @@ theorem three_locked_after_rotation {D : CH.Digraph} {V : Finset ℕ} {t a b x j
 /-- A source admits one bank with three short rows, two locked rows and two
 distinct common targets each missed by a short row, all on the same labels. -/
 theorem exists_three_short_bank {D : CH.Digraph} {V : Finset ℕ} {t : ℕ}
-    (free : QFree D V 3) (reg : OutEq (t+1) D V) (ht : 1 ≤ t)
-    (order : V.card = 3*t+2) (no : BypassRepair.NoHost 3 t) :
+    (free : QFree D V 3) (reg : OutEq (t + 1) D V) (ht : 1 ≤ t)
+    (order : V.card = 3 * t + 2) (no : BypassRepair.NoHost 3 t) :
     ∃ a ∈ V, ∃ b ∈ V, a ≠ b ∧
       let S := inN D V a ∩ inN D V b
       3 ≤ S.card ∧ 2 ≤ (lockedRows D V S).card ∧
@@ -202,8 +202,8 @@ theorem exists_three_short_bank {D : CH.Digraph} {V : Finset ℕ} {t : ℕ}
 
 
 /-- The synchronized bank and targets produce ordinary capstone marks. -/
-theorem three_short_marked_choices {t : ℕ} (X : ShenMinimumOrder.Source 3 (t+1))
-    (reg : OutEq (t+1) X.D X.V) (ht : 1 ≤ t) (order : X.V.card = 3*t+2)
+theorem three_short_marked_choices {t : ℕ} (X : ShenMinimumOrder.Source 3 (t + 1))
+    (reg : OutEq (t + 1) X.D X.V) (ht : 1 ≤ t) (order : X.V.card = 3 * t + 2)
     (no : BypassRepair.NoHost 3 t) :
     ∃ a ∈ X.V, ∃ b ∈ X.V, a ≠ b ∧
       let U := X.V \ {a,b}

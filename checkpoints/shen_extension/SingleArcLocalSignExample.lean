@@ -12,10 +12,10 @@ def child (i j : Label) : Bool := decide (i=3 ∧ j=2) || E i j
 
 /-- An old return of length zero, one, or two. An intermediate label must
 satisfy the supplied predicate. -/
-def reaches (G : Label→Label→Bool) (allow : Label→Bool) (i j : Label) : Bool :=
+def reaches (G : Label → Label → Bool) (allow : Label → Bool) (i j : Label) : Bool :=
   decide (i=j) || G i j || decide (∃t : Label,allow t=true ∧ G i t=true ∧ G t j=true)
 
-def locallyAvailable (G : Label→Label→Bool) (i j : Label) : Bool :=
+def locallyAvailable (G : Label → Label → Bool) (i j : Label) : Bool :=
   !G i j && !reaches G (fun _=>true) j i
 
 set_option maxRecDepth 100000
@@ -31,7 +31,7 @@ theorem geometry :
     (∀i j,locallyAvailable E i j=true ↔ i=3 ∧ j=2) ∧
     (∀i j,locallyAvailable child i j=false) ∧
     (∀v k,E 3 v=true → E k 2=true →
-      (E k v=false ↔ reaches E (fun t=>decide (t≠3 ∧ t≠2)) v k=true)) ∧
+      (E k v=false ↔ reaches E (fun t=>decide (t ≠ 3 ∧ t ≠ 2)) v k=true)) ∧
     E 0 1=true ∧ E 1 4=true ∧ E 4 0=true := by decide +kernel
 
 private def numerators : Array (Array ℤ) := #[
@@ -55,12 +55,12 @@ noncomputable def weight (_ : Label) : ℝ := 1/10
 and every row of its uncentered matrix sums to four. -/
 theorem strict_triangle :
     let S : Finset Label := {0,1,4}
-    3∉S ∧ 2∉S ∧ S.card=3 ∧ ∀i∈S,(∑j∈S,((if i=j then 1 else 0)+(if E i j then 3 else 0):ℤ))=4 := by decide +kernel
+    3 ∉ S ∧ 2 ∉ S ∧ S.card=3 ∧ ∀i ∈ S,(∑j ∈ S,((if i=j then 1 else 0)+(if E i j then 3 else 0):ℤ))=4 := by decide +kernel
 
 private theorem integer_check :
     (∀i j : Label,(∑k : Label,Z i k*N k j)=(if i=j then 96950 else 0)) ∧
     (∀i : Label,(∑j : Label,Z i j)=10 ∧ (∑j : Label,Z j i)=10) ∧
-    (∀v k : Label,33725≤96950+3*(N v k-N v 3+N 2 3-N 2 k)) ∧
+    (∀v k : Label,33725 ≤ 96950+3*(N v k-N v 3+N 2 3-N 2 k)) ∧
     96950+3*(N 9 6-N 9 3+N 2 3-N 2 6)=33725 := by decide +kernel
 
 private theorem inverse : R⁻¹=(fun i j => (N i j:ℝ)/96950 : Matrix Label Label ℝ) := by
@@ -82,7 +82,7 @@ theorem flat : (∑i : Label,weight i)=1 ∧ R *ᵥ weight=(fun _=>1) ∧ weight
 /-- The minimum of the entire 10 by 10 flat tensor is strictly positive.
 It is attained at the old successor 9 of 3 and old predecessor 6 of 2. -/
 theorem minimum :
-    (∀v k : Label,(1349:ℝ)/387800≤test R⁻¹ weight weight 3 3 2 v k) ∧
+    (∀v k : Label,(1349:ℝ)/387800 ≤ test R⁻¹ weight weight 3 3 2 v k) ∧
     E 3 9=true ∧ E 6 2=true ∧ test R⁻¹ weight weight 3 3 2 9 6=(1349:ℝ)/387800 := by
   rw [inverse]
   have score (v k : Label) :

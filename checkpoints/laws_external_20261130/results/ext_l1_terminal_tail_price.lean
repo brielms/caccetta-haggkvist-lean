@@ -10,8 +10,8 @@ of exact size e+d. Each of its rows has an internal witness, and all
 earlier rows lose at most r-d heads. -/
 theorem tail_slice_order {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r B P e d : ℕ}
     (H : Window D V L q r B P) (height : B < P) (d1 : 1 ≤ d)
-    (top : (L P).card=r+e) (small : (L P).card ≤ q)
-    (tails : e+d ≤ (Tl D V L P).card) (ch : ExtRowInduction.CHdegAt q d) :
+    (top : (L P).card = r + e) (small : (L P).card ≤ q)
+    (tails : e + d ≤ (Tl D V L P).card) (ch : ExtRowInduction.CHdegAt q d) :
     q*d+1 ≤ (∑ i ∈ Ico B P,(L i).card)+(e+d)*d := by
   classical
   let T := Tl D V L P
@@ -20,9 +20,9 @@ theorem tail_slice_order {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset �
   have tv := tn.trans (H.sub P)
   change e+d ≤ T.card at tails
   have tq : T.card ≤ q := (card_le_card tn).trans small
-  obtain ⟨S,st,size,_,loss⟩ := ExtWideSegment.cheap_segment (by omega : 1≤q)
+  obtain ⟨S,st,size,_,loss⟩ := ExtWideSegment.cheap_segment (by omega : 1 ≤ q)
     (H.free.mono_set tv) (by omega) (e+d) tails
-  have keep (x : ℕ) (xs : x∈S) (y : ℕ) (yt : y∈T) (edge : D x y=true) : y∈S := by
+  have keep (x : ℕ) (xs : x ∈ S) (y : ℕ) (yt : y ∈ T) (edge : D x y=true) : y ∈ S := by
     by_contra miss
     have yz : y ∈ outN D (T \ S) x := mem_outN.mpr ⟨mem_sdiff.mpr ⟨yt,miss⟩,edge⟩
     have one := Finset.single_le_sum (f := fun z => (outN D (T \ S) z).card)
@@ -41,7 +41,7 @@ theorem tail_slice_order {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset �
     exact disjoint_left.mp (H.disj i P (mem_Ico.mp im).2.ne) xi (sn xs)
   let Z := U ∪ S
   have zv : Z ⊆ V := union_subset uv (st.trans tv)
-  have old (x : ℕ) (xu : x∈U) : d ≤ (outN D Z x).card := by
+  have old (x : ℕ) (xu : x ∈ U) : d ≤ (outN D Z x).card := by
     obtain ⟨i,im,xi⟩ := mem_biUnion.mp xu
     obtain ⟨bi,ip⟩ := mem_Ico.mp im
     have split : outN D V x ⊆ outN D Z x ∪ (L P \ S) := by
@@ -49,7 +49,7 @@ theorem tail_slice_order {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset �
       obtain ⟨j,bj,ji,yj⟩ := H.step i bi ip.le x xi y yo
       by_cases jp : j=P
       · subst j
-        by_cases ys : y∈S
+        by_cases ys : y ∈ S
         · exact mem_union_left _ (mem_outN.mpr ⟨mem_union_right _ ys,(mem_outN.mp yo).2⟩)
         exact mem_union_right _ (mem_sdiff.mpr ⟨yj,ys⟩)
       have yu : y ∈ U := mem_biUnion.mpr ⟨j,mem_Ico.mpr ⟨bj,by omega⟩,yj⟩
@@ -57,13 +57,13 @@ theorem tail_slice_order {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset �
     have pay := (H.quota i bi ip.le x xi).trans ((card_le_card split).trans (card_union_le _ _))
     have cut := card_sdiff_add_card_eq_card sn
     omega
-  have fresh (x : ℕ) (xs : x∈S) : 1 ≤ (outN D Z x).card := by
+  have fresh (x : ℕ) (xs : x ∈ S) : 1 ≤ (outN D Z x).card := by
     rcases ClaudeLawS6.GP.Tl_step (st xs) with ⟨y,yt,edge⟩ | ⟨xm,bad⟩
     · exact card_pos.mpr ⟨y,mem_outN.mpr ⟨mem_union_right U (keep x xs y yt edge),edge⟩⟩
     obtain ⟨y,yo,j,bj,jp,yj⟩ := H.tail_back height.le le_rfl xm bad
     have yu : y ∈ U := mem_biUnion.mpr ⟨j,mem_Ico.mpr ⟨bj,jp⟩,yj⟩
     exact card_pos.mpr ⟨y,mem_outN.mpr ⟨mem_union_left S yu,(mem_outN.mp yo).2⟩⟩
-  have pos (x : ℕ) (xz : x∈Z) : 1 ≤ (outN D Z x).card :=
+  have pos (x : ℕ) (xz : x ∈ Z) : 1 ≤ (outN D Z x).card :=
     (mem_union.mp xz).elim (fun xu => d1.trans (old x xu)) (fresh x)
   have ne := (card_pos.mp (by omega : 0<S.card)).mono (show S ⊆ Z from subset_union_right)
   have lower := BRsGen.deficiency_bound_of_size (d := d) (n := q*d+1)
@@ -84,9 +84,9 @@ theorem tail_slice_order {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset �
 /-- A free-height bound requiring just the order of the earlier layers.
 It applies even if those layers have different surpluses. -/
 theorem tail_cap {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r B P h a e : ℕ}
-    (H : Window D V L q r B P) (height : P=B+h) (h1 : 1 ≤ h)
-    (scale : 2*h ≤ r) (rich : h ≤ a+1) (price : r+a+e+1 ≤ q)
-    (top : (L P).card=r+e) (earlier : (∑ i ∈ Ico B P,(L i).card) ≤ h*r+a) :
+    (H : Window D V L q r B P) (height : P = B + h) (h1 : 1 ≤ h)
+    (scale : 2 * h ≤ r) (rich : h ≤ a + 1) (price : r + a + e+1 ≤ q)
+    (top : (L P).card = r + e) (earlier : (∑ i ∈ Ico B P, (L i).card) ≤ h * r + a) :
     (Tl D V L P).card ≤ e+h := by
   by_contra! big
   have order := tail_slice_order (d := h+1) H (by omega) (by omega) top (by omega)
@@ -99,9 +99,9 @@ theorem tail_cap {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r
 
 /-- One extra prior positive unit pays for one further tail row. -/
 theorem tail_cap_of_extra {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r B P h a e : ℕ}
-    (H : Window D V L q r B P) (height : P=B+h) (h2 : 2 ≤ h) (hq : 2*h-5 ≤ q)
-    (rich : h ≤ a) (price : r+a+e+1 ≤ q)
-    (top : (L P).card=r+e) (earlier : (∑ i ∈ Ico B P,(L i).card) ≤ h*r+a) :
+    (H : Window D V L q r B P) (height : P = B + h) (h2 : 2 ≤ h) (hq : 2 * h - 5 ≤ q)
+    (rich : h ≤ a) (price : r + a + e+1 ≤ q)
+    (top : (L P).card = r + e) (earlier : (∑ i ∈ Ico B P, (L i).card) ≤ h * r + a) :
     (Tl D V L P).card+1 ≤ e+h := by
   by_contra! big
   have order := tail_slice_order (d := h) H (by omega) (by omega) top (by omega)

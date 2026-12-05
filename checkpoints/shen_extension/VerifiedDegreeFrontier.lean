@@ -8,11 +8,11 @@ namespace LeanCH.BR.VerifiedDegreeFrontier
 structure Remaining (n r q : ℕ) : Prop where
   floor : 8 ≤ r
   pastSeven : 7*q+r < n+7
-  eightOrder : q=8 → 64≤n
+  eightOrder : q=8 → 64 ≤ n
   coverBudget : ∀ d k, DotDegreeSeven.Endpoint q d → 0<q*d →
     n=q*d+k → d+k=r+1 → n.choose k ≤ n*r.choose k
 
-theorem cycle_or_remaining {n r : ℕ} (D : CH.Digraph) (hn : 0<n) (six : 6≤r)
+theorem cycle_or_remaining {n r : ℕ} (D : CH.Digraph) (hn : 0 < n) (six : 6 ≤ r)
     (loopless : CH.Loopless D n) (minimum : CH.MinOutdegreeAtLeast D n r) :
     CH.HasDirectedCycleAtMost D n (CH.ceilDiv n r) ∨ Remaining n r (CH.ceilDiv n r) := by
   classical
@@ -24,11 +24,11 @@ theorem cycle_or_remaining {n r : ℕ} (D : CH.Digraph) (hn : 0<n) (six : 6≤r)
   by_cases seven : r=7
   · subst r
     exact Or.inl (DotDegreeSeven.ch_degree_seven n D hn loopless minimum)
-  have floor : 8≤r := by omega
+  have floor : 8 ≤ r := by omega
   have qpos : 0<q := by dsimp [q,CH.ceilDiv]; exact Nat.div_pos (by omega) (by omega)
-  by_cases window : n+7≤7*q+r
+  by_cases window : n+7 ≤ 7*q+r
   · exact Or.inl (SevenDegreeCapstoneEntry.seven_window hn qpos (by omega) window loopless minimum)
-  by_cases eight : q=8 ∧ n≤63
+  by_cases eight : q=8 ∧ n ≤ 63
   · left
     rw [eight.1]
     exact DiagonalEight.cycle_at_most_eight D hn eight.2 loopless
@@ -45,7 +45,7 @@ theorem cycle_or_remaining {n r : ℕ} (D : CH.Digraph) (hn : 0<n) (six : 6≤r)
     exact Nat.le_of_not_gt (fun violation => banks ⟨d,k,endpoint,positive,size,cost,violation⟩)
 
 theorem Remaining.excludes_nine_38 {n r : ℕ} (h : Remaining n r (CH.ceilDiv n r))
-    (degree : r=9) : n≠38 := by
+    (degree : r = 9) : n ≠ 38 := by
   rintro rfl
   subst r
   have bad := h.coverBudget 7 3 DotDegreeSevenLow.endpoint_five_seven

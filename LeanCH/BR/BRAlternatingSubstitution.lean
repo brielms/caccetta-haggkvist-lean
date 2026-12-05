@@ -56,7 +56,7 @@ theorem block_mem {s i a : ℕ} (hs : 0 < s) (ha : a ∈ block s i) :
   by_cases he : i % 2 = 0
   · exact Or.inl he
   · right
-    simpa only [if_neg he, hm] using hj'
+    simpa only [ite_eq_right he, hm] using hj'
 
 theorem block_subset {s i : ℕ} (hs : 0 < s) (hi : i < s) : block s i ⊆ vertices s := by
   intro a ha
@@ -66,7 +66,7 @@ theorem block_subset {s i : ℕ} (hs : 0 < s) (hi : i < s) : block s i ⊆ verti
   · split_ifs at hj' <;> omega
   · by_cases he : i % 2 = 0
     · exact Or.inl he
-    · exact Or.inr (by simpa only [if_neg he] using hj')
+    · exact Or.inr (by simpa only [ite_eq_right he] using hj')
 
 theorem free {s : ℕ} (hs : 2 ≤ s) : QFree (graph s) (vertices s) (s - 1) := by
   have hs0 : 0 < s := by omega
@@ -99,13 +99,13 @@ theorem free {s : ℕ} (hs : 2 ≤ s) : QFree (graph s) (vertices s) (s - 1) := 
       omega
     · rcases he.2 with he | he
       · have hi : i % 2 = 0 := by simpa only [hai'] using he.1
-        simp only [if_pos hi]
+        simp only [ite_eq_left hi]
         refine ⟨le_rfl, fun _ => ?_⟩
         rw [Nat.sub_add_cancel hs0]
         change (a % s + 1) % s = (b % s) % s
         simpa only [Nat.mod_mod] using he.2
       · have hi : i % 2 ≠ 0 := by simpa only [hai'] using he.1
-        simp only [if_neg hi]
+        simp only [ite_eq_right hi]
         exact ⟨by omega, fun hh => (by omega : False).elim⟩
 
 theorem next_block_ne {s i : ℕ} (hs : 2 ≤ s) (hi : i < s) :
@@ -149,11 +149,11 @@ theorem minimum_degree {s : ℕ} (hs : 2 ≤ s) (heven : 2 ∣ s) :
       have hd := (block_mem hs0 hh).1
       exact hji (hd.symm.trans hbd)
     have hc := Finset.card_le_card (Finset.insert_subset hba hsub)
-    rw [Finset.card_insert_of_notMem hbnot, block_card hs0, if_neg hje] at hc
+    rw [Finset.card_insert_of_notMem hbnot, block_card hs0, ite_eq_right hje] at hc
     omega
   · have hje : j % 2 = 0 := by omega
     have hc := Finset.card_le_card hsub
-    rwa [block_card hs0, if_pos hje] at hc
+    rwa [block_card hs0, ite_eq_left hje] at hc
 
 /-- One missing final cell in every odd block bounds the order. -/
 theorem order_card {m : ℕ} (hm : 1 ≤ m) :
@@ -264,7 +264,7 @@ theorem root_incoming {s : ℕ} (hs : 2 ≤ s) (heven : s % 2 = 0) :
     have hd' := (cell_div_mod (i := s - 1) hs0 (by omega : j < s)).1
     omega
   have hc := Finset.card_le_card (Finset.union_subset hsubB hsubP)
-  rw [Finset.card_union_of_disjoint hdisj, block_card hs0, if_pos he, hPc] at hc
+  rw [Finset.card_union_of_disjoint hdisj, block_card hs0, ite_eq_left he, hPc] at hc
   omega
 
 /-- For every even degree >=6 there is a saturated host above the boundary

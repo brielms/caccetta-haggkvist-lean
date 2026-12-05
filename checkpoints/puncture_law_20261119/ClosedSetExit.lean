@@ -32,13 +32,13 @@ theorem outW_setTransfer {J : CH.Digraph} {V X : Finset ℕ} {a : ℕ} (hXV : X 
     · simp [hu]
   have h2 : outW J V y i = outW J (V \ X) y i + ∑ u ∈ X, if J i u = true then y u else 0 := by
     unfold outW; exact (Finset.sum_sdiff hXV).symm
-  rw [h1, h2, Finset.sum_ite_eq', if_pos haK]
+  rw [h1, h2, Finset.sum_ite_eq', ite_eq_left haK]
   ring
 
 theorem mass_setTransfer {V X : Finset ℕ} {a : ℕ} (hXV : X ⊆ V) (haK : a ∈ V \ X)
     (y : ℕ → ℚ) : mass (V \ X) (setTransfer y X a) = mass V y := by
   unfold mass setTransfer
-  rw [Finset.sum_add_distrib, Finset.sum_ite_eq', if_pos haK]
+  rw [Finset.sum_add_distrib, Finset.sum_ite_eq', ite_eq_left haK]
   exact Finset.sum_sdiff hXV
 
 theorem row_setTransfer {q : ℕ} {J : CH.Digraph} {V X : Finset ℕ} {a : ℕ} (hXV : X ⊆ V)
@@ -168,18 +168,18 @@ theorem closed_set_exit_strict {q : ℕ} (hq : 2 ≤ q) {E J : CH.Digraph} {V : 
   have hxi := mul_pos εpos (sub_pos.mpr (xh i hiV))
   by_cases hia : i = a
   · rw [hia] at hxi ⊢
-    rw [if_pos rfl, if_neg hJaa, eS, eD J a, ← hT]
+    rw [ite_eq_left rfl, ite_eq_right hJaa, eS, eD J a, ← hT]
     have := mul_nonneg εpos.le xX
     have εT : ε * ((q : ℚ) * T) + ε = G := by linarith
     linarith
   · have hw0 := rowJ i hiV
-    rw [if_neg hia, hJi i hia a]
+    rw [ite_eq_right hia, hJi i hia a]
     have eJi : (∑ u ∈ X, if J i u = true then y u else 0) =
         ∑ u ∈ X, if E i u = true then y u else 0 :=
       Finset.sum_congr rfl fun u _ => by rw [hJi i hia u]
     rw [eJi]
     by_cases hEa : E i a = true
-    · rw [if_pos hEa]
+    · rw [ite_eq_left hEa]
       have h1 : (∑ u ∈ X, if E i u = true then y u else 0) ≤ ∑ u ∈ X, y u :=
         Finset.sum_le_sum fun u hu => by
           split_ifs
@@ -187,10 +187,10 @@ theorem closed_set_exit_strict {q : ℕ} (hq : 2 ≤ q) {E J : CH.Digraph} {V : 
           · exact yn u (hXV hu)
       have := mul_le_mul_of_nonneg_left h1 hq0
       linarith
-    · rw [if_neg hEa]
+    · rw [ite_eq_right hEa]
       have h0 : (∑ u ∈ X, if E i u = true then y u else 0) = 0 :=
         Finset.sum_eq_zero fun u hu => by
-          rw [if_neg]
+          rw [ite_eq_right]
           intro hE
           exact hEa (closed i hiV hiX hia ⟨u, hu, hE⟩)
       rw [h0]
@@ -243,7 +243,7 @@ theorem star_heir_exit_general' {q : ℕ} (hq : 2 ≤ q) {E J : CH.Digraph} {V :
   · rintro i hiV _ hia ⟨u, hu, hE⟩
     rw [Finset.mem_singleton.mp hu] at hE
     exact heir i hiV hia hE
-  · rw [Finset.filter_singleton, if_pos hav, Finset.sum_singleton]
+  · rw [Finset.filter_singleton, ite_eq_left hav, Finset.sum_singleton]
     linarith
 
 /-! ### Item 2b. Flat-branch wrapper -/

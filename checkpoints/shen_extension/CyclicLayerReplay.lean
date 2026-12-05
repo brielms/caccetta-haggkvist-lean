@@ -14,8 +14,8 @@ def Budget (D : CH.Digraph) (V : Finset ℕ) (q p : ℕ) (r : ℕ → ℕ) : Pro
   let L := layer D V q p
   let O := V \ (range (q+1)).biUnion L
   O.card + q*q + q*((range (q+1)).biUnion (fun i => (outN D O (r i)))).card ≤
-    1 + q*(∑ i∈range (q+1), (outN D (earlier L q i) (r i)).card) +
-      q*(∑ i∈range (q+1), (outN D O (r i)).card)
+    1 + q*(∑ i ∈ range (q+1), (outN D (earlier L q i) (r i)).card) +
+      q*(∑ i ∈ range (q+1), (outN D O (r i)).card)
 
 /-- Keep the two deleted labels, the assignment that supplied the cycle,
 and a single row function for both layer conclusions. -/
@@ -27,7 +27,7 @@ def CountedBank (D : CH.Digraph) (V : Finset ℕ) (q p h : ℕ)
     (rule_sets := [CHGraphFamilies])]
 theorem counted_bank {q s} {X : ShenMinimumOrder.Source q s} {m : Cell}
     {p h : ℕ} {f : ℕ → ℕ}
-    (cert : SelectedParentOrder X m) (shared : SharedParent X.D (X.V \ m.bank) (s-1) m.parent)
+    (cert : SelectedParentOrder X m) (shared : SharedParent X.D (X.V \ m.bank) (s - 1) m.parent)
     (reg : OutEq s X.D X.V) (hs : 2 ≤ s) (hq : 3 ≤ q)
     (lower : ∀ t, t < s → NoHost q t)
     (_law : ForkLaw X.D X.V q s p h) (assignment : Assignment X.D X.V p h f)

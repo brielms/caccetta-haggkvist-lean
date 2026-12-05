@@ -7,9 +7,9 @@ open Finset BRq2 BRq3 BR45 BypassRepair CHRuleCatalog FragmentScoreEquality
 /-- If none of the rows in S can use a column of H, any m of those
 same rows pay a quota whenever their exterior room is small enough. -/
 theorem avoided {D V H S : _} {q r m d : ℕ} (free : QFree D V q) (none : NoHost q d)
-    (degree : ∀v∈V,r≤(outN D V v).card) (hv : H⊆V) (sv : S⊆V)
-    (dis : Disjoint H S) (off : ∀v∈S,∀h∈H,D v h≠true)
-    (pos : 0<m) (fit : m≤q*d) (room : V.card+d≤r+H.card+m) : S.card<m := by
+    (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (hv : H ⊆ V) (sv : S ⊆ V)
+    (dis : Disjoint H S) (off : ∀ v ∈ S, ∀ h ∈ H, D v h ≠ true)
+    (pos : 0 < m) (fit : m ≤ q * d) (room : V.card + d ≤ r + H.card + m) : S.card<m := by
   classical
   by_contra! large
   obtain ⟨W,ws,size⟩ := exists_subset_card_eq large
@@ -25,7 +25,7 @@ theorem avoided {D V H S : _} {q r m d : ℕ} (free : QFree D V q) (none : NoHos
   have sub : outN D V v ⊆ outN D W v ∪ (V \ (H∪W)) := by
     intro a am
     obtain ⟨av,va⟩ := mem_outN.mp am
-    by_cases aw : a∈W
+    by_cases aw : a ∈ W
     · exact mem_union_left _ (mem_outN.mpr ⟨aw,va⟩)
     · exact mem_union_right _ (mem_sdiff.mpr ⟨av,fun h=> (mem_union.mp h).elim (fun ah=>off v (ws vm) a ah va) aw⟩)
   have count := (card_le_card sub).trans (card_union_le _ _)
@@ -34,23 +34,23 @@ theorem avoided {D V H S : _} {q r m d : ℕ} (free : QFree D V q) (none : NoHos
 
 /-- For a complete directed rectangle H→Y, retain Y and all heads of
 one actual sparse row of Y. Neither kind of row can send an arc to H. -/
-theorem rectangle {D V H Y : _} {q r a d m : ℕ} (free : QFree D V q) (cut : 3≤q)
-    (small : NoHost q a) (none : NoHost q d) (degree : ∀v∈V,r≤(outN D V v).card)
-    (hv : H⊆V) (yv : Y⊆V) (live : Y.Nonempty) (size : Y.card≤q*a)
-    (full : ∀h∈H,∀y∈Y,D h y=true)
-    (need : m+a≤Y.card+r+1) (pos : 0<m) (fit : m≤q*d)
-    (room : V.card+d≤r+H.card+m) : False := by
+theorem rectangle {D V H Y : _} {q r a d m : ℕ} (free : QFree D V q) (cut : 3 ≤ q)
+    (small : NoHost q a) (none : NoHost q d) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (hv : H ⊆ V) (yv : Y ⊆ V) (live : Y.Nonempty) (size : Y.card ≤ q * a)
+    (full : ∀ h ∈ H, ∀ y ∈ Y, D h y = true)
+    (need : m + a ≤ Y.card + r + 1) (pos : 0 < m) (fit : m ≤ q * d)
+    (room : V.card + d ≤ r + H.card + m) : False := by
   classical
-  obtain ⟨y,ym,low⟩ : ∃y∈Y,(outN D Y y).card<a := by
+  obtain ⟨y,ym,low⟩ : ∃y ∈ Y,(outN D Y y).card<a := by
     by_contra! all
     exact small D Y live size (free.mono_set yv) all
   let S := Y ∪ outN D V y
-  have sv : S⊆V := union_subset yv outN_subset
+  have sv : S ⊆ V := union_subset yv outN_subset
   have dis : Disjoint H S := disjoint_left.mpr fun h hm mem=>by
     rcases mem_union.mp mem with hy | yh
     · exact loopfree free (by omega) (hv hm) (full h hm h hy)
     · exact digonfree free (by omega) (hv hm) (yv ym) (full h hm y ym) (mem_outN.mp yh).2
-  have off v (vm : v∈S) h (hm : h∈H) (vh : D v h=true) : False := by
+  have off v (vm : v ∈ S) h (hm : h ∈ H) (vh : D v h=true) : False := by
     rcases mem_union.mp vm with vy | yv'
     · exact digonfree free (by omega) (hv hm) (yv vy) (full h hm v vy) vh
     · exact free h 3 (by decide) cut (.step (yv ym) (full h hm y ym)

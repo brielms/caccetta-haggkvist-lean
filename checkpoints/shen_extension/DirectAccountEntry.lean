@@ -4,7 +4,7 @@ namespace LeanCH.BR.LowShellCycleSelection
 open Finset BRq2 BRq3 BR45 BRsGen ExteriorPacking PhysicalCycleStock CHRuleCatalog
 
 def ArrivalRoom (q r δ cap : ℕ) : Prop :=
-  r≤fullRowFloor q r+(q-3) ∧ fullRowFloor q r≤r-1 ∧ δ+8+cap<3*(r-1)+fullRowFloor q r
+  r ≤ fullRowFloor q r+(q-3) ∧ fullRowFloor q r ≤ r-1 ∧ δ+8+cap<3*(r-1)+fullRowFloor q r
 instance {q r δ cap} : Decidable (ArrivalRoom q r δ cap) := by unfold ArrivalRoom; infer_instance
 
 def DirectAccountInput (p : Input) (δ cap : ℕ) : Prop :=
@@ -14,9 +14,9 @@ def DirectAccountInput (p : Input) (δ cap : ℕ) : Prop :=
 
 theorem direct_from_bad {p : Input} {target g mid top cap} (bad : Bad p)
     (room : PrimaryRoom (cutoff p) p.s p.n target g mid top cap)
-    (reserve : cap+5<3*(p.s-1)) (afford : 4*(p.s-cutoff p+1)<3*fullRowFloor (cutoff p) p.s)
+    (reserve : cap + 5 < 3*(p.s - 1)) (afford : 4 * (p.s - cutoff p + 1) < 3 * fullRowFloor (cutoff p) p.s)
     (prices : CompletePriceRoom (cutoff p) p.s)
-    (route : ArrivalRoom (cutoff p) p.s (p.n-((p.s-1)+top)) cap) :
+    (route : ArrivalRoom (cutoff p) p.s (p.n - ((p.s - 1) + top)) cap) :
     DirectAccountInput p (p.n-((p.s-1)+top)) cap := by
   obtain ⟨F,sub,reg,t,policy,C,A,mark,len,degree,account⟩ := complete_from_bad bad room reserve afford prices
   have free := qfree_sub sub (qfree_of_noShort bad.loopless bad.missing)

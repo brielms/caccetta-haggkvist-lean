@@ -37,9 +37,9 @@ private theorem sum_sizes_le {ι : Type*} [DecidableEq ι] {I : Finset ι}
 /-- A choice from each block witnesses at least `qr+2` external head incidences.
 A lower-degree induction can supply `localRow` on larger blocks as well. -/
 theorem external_rows {ι : Type*} [DecidableEq ι] {I : Finset ι} {B : ι → Finset ℕ}
-    {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (count : I.card = q+1)
+    {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (count : I.card = q + 1)
     (inside : ∀ i ∈ I, B i ⊆ V) (disj : ∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (B i) (B j))
-    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) (critical : V.card ≤ q*r)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) (critical : V.card ≤ q * r)
     (localRow : ∀ i ∈ I, ∃ u ∈ B i, q * (outN D (B i) u).card < (B i).card) :
     ∃ row : ι → ℕ, (∀ i ∈ I, row i ∈ B i) ∧
       q*r + 2 ≤ ∑ i ∈ I, (outN D (V \ B i) (row i)).card := by
@@ -78,9 +78,9 @@ theorem external_rows {ι : Type*} [DecidableEq ι] {I : Finset ι} {B : ι → 
 other `q` blocks, so it lies in the domain of the lower-degree induction. -/
 theorem critical_external_rows {ι : Type*} [DecidableEq ι] {I : Finset ι} {B : ι → Finset ℕ}
     {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (free : QFree D V q) (positive : 1 ≤ r)
-    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) (critical : V.card ≤ q*r)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) (critical : V.card ≤ q * r)
     (lower : ∀ d, d < r → BypassRepair.NoHost q d)
-    (count : I.card = q+1) (live : ∀ i ∈ I, (B i).Nonempty) (inside : ∀ i ∈ I, B i ⊆ V)
+    (count : I.card = q + 1) (live : ∀ i ∈ I, (B i).Nonempty) (inside : ∀ i ∈ I, B i ⊆ V)
     (disj : ∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (B i) (B j)) :
     ∃ row : ι → ℕ, (∀ i ∈ I, row i ∈ B i) ∧
       q*r+2 ≤ ∑ i ∈ I, (outN D (V \ B i) (row i)).card := by
@@ -136,10 +136,10 @@ The source blocks may have arbitrary shape, each with order at most `q²`.
 The receiver sets need not coincide with the source blocks. -/
 theorem no_confined_family {ι : Type*} [DecidableEq ι] {I : Finset ι} {B A : ι → Finset ℕ}
     {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ} (free : QFree D V q)
-    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) (count : I.card = q+1)
+    (degree : ∀ u ∈ V, r ≤ (outN D V u).card) (count : I.card = q + 1)
     (live : ∀ i ∈ I, (B i).Nonempty) (inside : ∀ i ∈ I, B i ⊆ V)
     (disj : ∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (B i) (B j))
-    (small : ∀ i ∈ I, (B i).card ≤ q*q)
+    (small : ∀ i ∈ I, (B i).card ≤ q * q)
     (targets : ∀ i ∈ I, A i ⊆ V)
     (separate : ∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (A i) (A j))
     (spill : ∀ row : ι → ℕ, (∀ i ∈ I, row i ∈ B i) →
@@ -156,8 +156,8 @@ counterexample forces at least two exceptional arc incidences across the
 chosen rows, plus the deficit between the actual and critical orders. -/
 theorem first_subdiagonal_spill {ι : Type*} [DecidableEq ι] {I : Finset ι} {B A : ι → Finset ℕ}
     {D : CH.Digraph} {V : Finset ℕ} {q : ℕ} (free : QFree D V q)
-    (degree : ∀ u ∈ V, q+1 ≤ (outN D V u).card) (critical : V.card ≤ q*(q+1))
-    (count : I.card = q+1) (live : ∀ i ∈ I, (B i).Nonempty) (inside : ∀ i ∈ I, B i ⊆ V)
+    (degree : ∀ u ∈ V, q + 1 ≤ (outN D V u).card) (critical : V.card ≤ q * (q + 1))
+    (count : I.card = q + 1) (live : ∀ i ∈ I, (B i).Nonempty) (inside : ∀ i ∈ I, B i ⊆ V)
     (disj : ∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (B i) (B j))
     (targets : ∀ i ∈ I, A i ⊆ V)
     (separate : ∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (A i) (A j)) :

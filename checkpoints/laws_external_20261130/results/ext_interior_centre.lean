@@ -12,7 +12,7 @@ def incoming (q r : ℕ) (w : ℕ → ℕ) (p b : ℕ) : ℕ :=
 
 theorem retained_incoming {D : CH.Digraph} {V W : Finset ℕ} {u q r p z : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (wv : W ⊆ V) (r3 : 3 ≤ r) (rq : r ≤ q) (p1 : 1 ≤ p) (pq : p+1 ≤ q)
+    (wv : W ⊆ V) (r3 : 3 ≤ r) (rq : r ≤ q) (p1 : 1 ≤ p) (pq : p + 1 ≤ q)
     (zp : z ∈ bfs D V u p) (kept : ∀ i, 1 ≤ i → i ≤ p → bfs D V u i ⊆ W) (b : ℕ) :
     incoming q r (fun i => (bfs D V u i).card) p b ≤ (inBall D W z b).card := by
   classical
@@ -93,12 +93,12 @@ Both balls share its center. All tail bounds in the bill are width functions. -/
 theorem interior_next_floor {D : CH.Digraph} {V : Finset ℕ} {u q r k p d h e a b : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (r3 : 3 ≤ r) (rq : r ≤ q) (p1 : 1 ≤ p) (pk : p ≤ k) (center : (bfs D V u p).Nonempty)
-    (kq : k+2 ≤ q) (nq : (bfs D V u (k+1)).card ≤ 2*q)
-    (hp : 1 ≤ h) (hn : h ≤ (bfs D V u (k+1)).card) (width : (bfs D V u (k+1)).card+d ≤ r+h)
-    (safe : 1 ≤ e ∨ (bfs D V u (k+1)).card ≤ q)
-    (d2 : 2 ≤ d) (dq : d ≤ q) (win : 2*d-5 ≤ q) (sum : a+b ≤ q) (rad : a ≤ q-d+2)
-    (cut : (puncture D V u k).card+h+h*(d-(e+1))+((bfs D V u (k+1)).card-q)
-      < incoming q r (fun i => (bfs D V u i).card) p b + d*a) :
+    (kq : k + 2 ≤ q) (nq : (bfs D V u (k + 1)).card ≤ 2 * q)
+    (hp : 1 ≤ h) (hn : h ≤ (bfs D V u (k + 1)).card) (width : (bfs D V u (k + 1)).card + d ≤ r + h)
+    (safe : 1 ≤ e ∨ (bfs D V u (k + 1)).card ≤ q)
+    (d2 : 2 ≤ d) (dq : d ≤ q) (win : 2 * d - 5 ≤ q) (sum : a + b ≤ q) (rad : a ≤ q - d + 2)
+    (cut : (puncture D V u k).card + h + h*(d - (e + 1)) + ((bfs D V u (k + 1)).card - q)
+      < incoming q r (fun i => (bfs D V u i).card) p b + d * a) :
     r ≤ (bfs D V u (k+2)).card+e := by
   by_contra! short
   obtain ⟨W,uw,wv,_,pos,cost⟩ := ExtWideSegment.failure_retained_budget_of_budget
@@ -119,8 +119,8 @@ above a chosen center. If the cap leaves a nonempty core, the missing
 forward degree must fit inside that core. -/
 theorem shell_shortage_cut {D : CH.Digraph} {V : Finset ℕ} {u q r i d : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r3 : 3 ≤ r) (rq : r ≤ q) (i1 : 1 ≤ i) (iq : i+2 ≤ q)
-    (dc : d ∈ ExtTailVector.certifiedDegrees q r) (order : (bfs D V u i).card ≤ q*d)
+    (r3 : 3 ≤ r) (rq : r ≤ q) (i1 : 1 ≤ i) (iq : i + 2 ≤ q)
+    (dc : d ∈ ExtTailVector.certifiedDegrees q r) (order : (bfs D V u i).card ≤ q * d)
     (proper : ExtLayerTailBounds.layerBound q r (fun l => (bfs D V u l).card) i <
       (bfs D V u i).card) : r < (bfs D V u (i+1)).card+d := by
   by_contra! short

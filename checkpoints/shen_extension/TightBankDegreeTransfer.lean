@@ -8,20 +8,20 @@ open Finset BRq2 BRq3 BR45
 /-- At the first order beyond unrestricted deletion, every choice of erased
 vertices is completely seen by one surviving row of the original tight degree. -/
 theorem bank_cover {D : CH.Digraph} {V : Finset ℕ} {q d r k : ℕ}
-    (endpoint : DotDegreeSeven.Endpoint q d) (positive : 0<q*d)
-    (free : QFree D V q) (minimum : ∀ i∈V, r≤(outN D V i).card)
-    (size : V.card=q*d+k) (cost : d+k=r+1)
-    {K : Finset ℕ} (sub : K⊆V) (card : K.card=k) :
-    ∃ i∈V \ K, (outN D V i).card=r ∧ K⊆outN D V i := by
+    (endpoint : DotDegreeSeven.Endpoint q d) (positive : 0 < q * d)
+    (free : QFree D V q) (minimum : ∀ i ∈ V, r ≤ (outN D V i).card)
+    (size : V.card = q * d+k) (cost : d + k = r+1)
+    {K : Finset ℕ} (sub : K ⊆ V) (card : K.card = k) :
+    ∃ i ∈ V \ K, (outN D V i).card=r ∧ K ⊆ outN D V i := by
   classical
   have kept : (V \ K).card=q*d := by rw [card_sdiff_of_subset sub,card,size]; omega
-  have someShort : ∃ i∈V \ K, (outN D (V \ K) i).card<d := by
+  have someShort : ∃ i ∈ V \ K, (outN D (V \ K) i).card<d := by
     by_contra! allPaid
     exact endpoint D (V \ K) (free.mono_set sdiff_subset)
       (card_pos.mp (kept ▸ positive)) kept allPaid
   obtain ⟨i,iKept,short⟩ := someShort
   have low := minimum i (mem_sdiff.mp iKept).1
-  have removedSub : outN D K i⊆K := fun _ h => (mem_outN.mp h).1
+  have removedSub : outN D K i ⊆ K := fun _ h => (mem_outN.mp h).1
   have removedBound := card_le_card removedSub
   have partition := card_outN_union (D:=D) (show Disjoint K (V \ K) from disjoint_sdiff) i
   rw [union_sdiff_of_subset sub] at partition
@@ -35,9 +35,9 @@ theorem bank_cover {D : CH.Digraph} {V : Finset ℕ} {q d r k : ℕ}
 /-- The tight rows must cover every labelled k-set. Their number gives an
 explicit numerical obstruction at any solved degree and cutoff. -/
 theorem tight_cover_count {D : CH.Digraph} {V : Finset ℕ} {q d r k : ℕ}
-    (endpoint : DotDegreeSeven.Endpoint q d) (positive : 0<q*d)
-    (free : QFree D V q) (minimum : ∀ i∈V, r≤(outN D V i).card)
-    (size : V.card=q*d+k) (cost : d+k=r+1) :
+    (endpoint : DotDegreeSeven.Endpoint q d) (positive : 0 < q * d)
+    (free : QFree D V q) (minimum : ∀ i ∈ V, r ≤ (outN D V i).card)
+    (size : V.card = q * d+k) (cost : d + k = r+1) :
     V.card.choose k ≤ (V.filter (fun i => (outN D V i).card=r)).card * r.choose k := by
   classical
   let T := V.filter (fun i => (outN D V i).card=r)
@@ -52,13 +52,13 @@ theorem tight_cover_count {D : CH.Digraph} {V : Finset ℕ} {q d r k : ℕ}
     _ ≤ (T.biUnion banks).card := card_le_card covered
     _ ≤ ∑ i ∈ T, (banks i).card := card_biUnion_le
     _ = T.card*r.choose k := by
-      have equal (i) (hi : i∈T) : (banks i).card=r.choose k := by
+      have equal (i) (hi : i ∈ T) : (banks i).card=r.choose k := by
         rw [show (banks i).card=(outN D V i).card.choose k from card_powersetCard k _,(mem_filter.mp hi).2]
       simp only [sum_congr rfl equal,sum_const,nsmul_eq_mul,Nat.cast_id]
 
 theorem cycle_of_count {n q d r k : ℕ} (D : CH.Digraph)
-    (endpoint : DotDegreeSeven.Endpoint q d) (positive : 0<q*d)
-    (size : n=q*d+k) (cost : d+k=r+1) (room : n*r.choose k<n.choose k)
+    (endpoint : DotDegreeSeven.Endpoint q d) (positive : 0 < q * d)
+    (size : n = q * d+k) (cost : d + k = r+1) (room : n * r.choose k < n.choose k)
     (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n r) :
     CH.HasDirectedCycleAtMost D n q := by
   by_contra missing
@@ -71,14 +71,14 @@ theorem cycle_of_count {n q d r k : ℕ} (D : CH.Digraph)
 /-- Fix actual labels in advance. Every completion of S to a k-set still has to
 be seen by a single tight parent of the entire S. -/
 theorem shared_parent_count {D : CH.Digraph} {V S : Finset ℕ} {q d r k : ℕ}
-    (endpoint : DotDegreeSeven.Endpoint q d) (positive : 0<q*d)
-    (free : QFree D V q) (minimum : ∀ i∈V, r≤(outN D V i).card)
-    (size : V.card=q*d+k) (cost : d+k=r+1) (sub : S⊆V) (fit : S.card≤k) :
+    (endpoint : DotDegreeSeven.Endpoint q d) (positive : 0 < q * d)
+    (free : QFree D V q) (minimum : ∀ i ∈ V, r ≤ (outN D V i).card)
+    (size : V.card = q * d+k) (cost : d + k = r+1) (sub : S ⊆ V) (fit : S.card ≤ k) :
     (V.card-S.card).choose (k-S.card) ≤
-      (V.filter (fun i => (outN D V i).card=r ∧ S⊆outN D V i)).card *
+      (V.filter (fun i => (outN D V i).card=r ∧ S ⊆ outN D V i)).card *
       (r-S.card).choose (k-S.card) := by
   classical
-  let T := V.filter (fun i => (outN D V i).card=r ∧ S⊆outN D V i)
+  let T := V.filter (fun i => (outN D V i).card=r ∧ S ⊆ outN D V i)
   let banks := fun i => ((outN D V i) \ S).powersetCard (k-S.card)
   have cover : (V \ S).powersetCard (k-S.card) ⊆ T.biUnion banks := by
     intro W hw
@@ -103,10 +103,10 @@ theorem shared_parent_count {D : CH.Digraph} {V S : Finset ℕ} {q d r k : ℕ}
 parents in common. There are q*d+1 ways to complete it and each common
 parent accommodates only d of them. -/
 theorem common_extra_parent {D : CH.Digraph} {V S : Finset ℕ} {q d r k : ℕ}
-    (endpoint : DotDegreeSeven.Endpoint q d) (positive : 0<q*d)
-    (free : QFree D V q) (minimum : ∀ i∈V, r≤(outN D V i).card)
-    (size : V.card=q*d+k) (cost : d+k=r+1) (sub : S⊆V) (oneLeft : S.card+1=k) :
-    q+1 ≤ (V.filter (fun i => (outN D V i).card=r ∧ S⊆outN D V i)).card := by
+    (endpoint : DotDegreeSeven.Endpoint q d) (positive : 0 < q * d)
+    (free : QFree D V q) (minimum : ∀ i ∈ V, r ≤ (outN D V i).card)
+    (size : V.card = q * d+k) (cost : d + k = r+1) (sub : S ⊆ V) (oneLeft : S.card + 1 = k) :
+    q+1 ≤ (V.filter (fun i => (outN D V i).card=r ∧ S ⊆ outN D V i)).card := by
   classical
   have covers := shared_parent_count endpoint positive free minimum size cost sub (by omega)
   have one : k-S.card=1 := by omega
@@ -115,15 +115,15 @@ theorem common_extra_parent {D : CH.Digraph} {V S : Finset ℕ} {q d r k : ℕ}
   rw [one,available,perRow,Nat.choose_one_right,Nat.choose_one_right] at covers
   by_contra! few
   have cap := Nat.mul_le_mul_right d (show
-    (V.filter (fun i => (outN D V i).card=r ∧ S⊆outN D V i)).card≤q by omega)
+    (V.filter (fun i => (outN D V i).card=r ∧ S ⊆ outN D V i)).card ≤ q by omega)
   omega
 
 /-- When one degree above the solved degree, q*d+1 companions must fit in
 banks of size d. The residue forces an extra tight parent at every label. -/
 theorem extra_tight_parent {D : CH.Digraph} {V : Finset ℕ} {q d : ℕ}
-    (endpoint : DotDegreeSeven.Endpoint q d) (positive : 0<q*d)
-    (free : QFree D V q) (minimum : ∀ i∈V, d+1≤(outN D V i).card)
-    (size : V.card=q*d+2) {v : ℕ} (member : v∈V) :
+    (endpoint : DotDegreeSeven.Endpoint q d) (positive : 0 < q * d)
+    (free : QFree D V q) (minimum : ∀ i ∈ V, d + 1 ≤ (outN D V i).card)
+    (size : V.card = q * d+2) {v : ℕ} (member : v ∈ V) :
     q+1 ≤ (V.filter (fun i => (outN D V i).card=d+1 ∧ D i v=true)).card := by
   classical
   simpa only [singleton_subset_iff,mem_outN,member,true_and] using
@@ -145,8 +145,8 @@ theorem order_33_degree_8_from_six (D : CH.Digraph) (loopless : CH.Loopless D 33
 open CHRuleCatalog in
 /-- A recursive child can use its own order, cutoff and degree at any depth. -/
 theorem impossible_at_descendant {p c : Input} (bad : Bad p) (path : Relation.ReflTransGen Child p c)
-    {d k : ℕ} (endpoint : DotDegreeSeven.Endpoint (cutoff c) d) (positive : 0<cutoff c*d)
-    (size : c.n=cutoff c*d+k) (cost : d+k=c.s+1) (room : c.n*c.s.choose k<c.n.choose k) : False := by
+    {d k : ℕ} (endpoint : DotDegreeSeven.Endpoint (cutoff c) d) (positive : 0 < cutoff c * d)
+    (size : c.n = cutoff c * d + k) (cost : d + k = c.s + 1) (room : c.n * c.s.choose k < c.n.choose k) : False := by
   have child := bad_descendant bad path
   exact child.missing (cycle_of_count c.D endpoint positive size cost room child.loopless child.degree)
 

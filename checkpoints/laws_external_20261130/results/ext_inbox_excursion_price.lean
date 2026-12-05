@@ -13,7 +13,7 @@ def price (q r T cap : ℕ) : ℕ → ℕ → ℕ → ℕ
   | 0, _, _ => 0
   | 1, A, b => if A=0 ∧ T<b then 0 else cap+1
   | m+2, A, b =>
-    if T<b ∧ A≤b then 0 else
+    if T<b ∧ A ≤ b then 0 else
       min (cap+1) ((range (cap+1)).inf' (by simp) (fun p =>
         if May q r (m+1) p A b ∧ (m+1=1 → p=0) then
           p+(if T<A ∨ T<b then 0 else price q r T cap (m+1) p A)
@@ -25,7 +25,7 @@ theorem price_valid (q r T cap : ℕ) : PriceTable q r T cap (price q r T cap) :
   · intro b _ big
     simp [price,big]
   intro m m1 p pc A _ b _ allowed first
-  obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show m≠0 by omega)
+  obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show m ≠ 0 by omega)
   rw [price]
   split
   · omega

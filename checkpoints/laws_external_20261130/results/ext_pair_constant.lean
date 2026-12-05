@@ -35,7 +35,7 @@ theorem region_of_degree_cap {q r : ℕ} (rq : r ≤ q) (rc : r ≤ degreeCap q)
   · exact region_q_ge_232 rq large
   exact region_of_certificate rq rc (polynomial_certificates ⟨q,by omega⟩)
 
-theorem region_of_231 {q r : ℕ} (rq : r ≤ q) (cube : 231*r^2 < q^3) : PairRegion q r := by
+theorem region_of_231 {q r : ℕ} (rq : r ≤ q) (cube : 231 * r ^ 2 < q ^ 3) : PairRegion q r := by
   apply region_of_degree_cap rq
   apply le_trans (b:=cubeDegree q) _ (le_max_left _ _)
   apply le_min rq
@@ -56,12 +56,12 @@ theorem optimal_constant (c : ℕ) :
   · intro large q r rq cube
     exact region_of_231 rq ((Nat.mul_le_mul_right (r^2) large).trans_lt cube)
 
-theorem ch_cubic_231 {q r : ℕ} (rq : r ≤ q) (cube : 231*r^2 < q^3) :
+theorem ch_cubic_231 {q r : ℕ} (rq : r ≤ q) (cube : 231 * r ^ 2 < q ^ 3) :
     ExtRowInduction.CHdegAt q r := ch_pair_region rq (region_of_231 rq cube)
 
 theorem near_diagonal {q r : ℕ}
-    (line : (q=r+1 ∧ 227 ≤ r) ∨ (q=r+2 ∧ 224 ≤ r) ∨
-            (q=r+3 ∧ 221 ≤ r) ∨ (q=r+4 ∧ 218 ≤ r)) : PairRegion q r := by
+    (line : (q = r + 1 ∧ 227 ≤ r) ∨ (q = r + 2 ∧ 224 ≤ r) ∨
+            (q = r + 3 ∧ 221 ≤ r) ∨ (q = r + 4 ∧ 218 ≤ r)) : PairRegion q r := by
   apply region_of_degree_cap (by rcases line with h|h|h|h <;> omega)
   unfold degreeCap
   rcases line with h|h|h|h
@@ -71,7 +71,7 @@ theorem near_diagonal {q r : ℕ}
   · rw [ite_eq_left (by omega : 222 ≤ q)]; omega
 
 /-- A uniform upper bound on the start of the eventual interval. -/
-theorem region_add_32 {r q : ℕ} (large : r+32 ≤ q) : PairRegion q r := by
+theorem region_add_32 {r q : ℕ} (large : r + 32 ≤ q) : PairRegion q r := by
   apply region_of_degree_cap (by omega)
   unfold degreeCap
   omega

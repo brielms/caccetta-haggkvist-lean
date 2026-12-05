@@ -9,7 +9,7 @@ example {p c : Input} (b : Bad p) (edge : Child p c) : cutoff c < c.s := by
   saturate_ch_families
   assumption
 
-example {q r} (X : ShenMinimumOrder.Source q r) (cap : X.V.card ≤ q*r) : q < r := by
+example {q r} (X : ShenMinimumOrder.Source q r) (cap : X.V.card ≤ q * r) : q < r := by
   saturate_ch_families
   assumption
 

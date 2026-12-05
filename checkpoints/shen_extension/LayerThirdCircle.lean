@@ -7,7 +7,7 @@ open Finset BRq2 BRq3 BR45 R10WideTail
 /-- On a (q+1)-vertex boundary support at most b top vertices can reach
 one fixed top vertex by positive ambient walks of length at most b. -/
 theorem starts {D : CH.Digraph} {V Z T : Finset ℕ} {q b y : ℕ}
-    (free : QFree D V q) (zv : Z ⊆ V) (width : Z.card = q+1) (tz : T ⊆ Z)
+    (free : QFree D V q) (zv : Z ⊆ V) (width : Z.card = q + 1) (tz : T ⊆ Z)
     (deg : ∀ z ∈ Z, 1 ≤ (outN D Z z).card) (yz : y ∈ Z) (pos : 1 ≤ b) (bq : b ≤ q)
     (paths : ∀ z ∈ T, ∃ m, 1 ≤ m ∧ m ≤ b ∧ Walk D V z y m) : T.card ≤ b := by
   have far : T ⊆ Z \ ball D Z y (q-b) := by
@@ -27,7 +27,7 @@ three heads in the top. There are at most three such middle labels, and
 each accounts for at most three returning top labels. -/
 theorem nine {D : CH.Digraph} {V W Z T : Finset ℕ} {q r : ℕ}
     (free : QFree D V q) (ws : W ⊆ V) (zs : Z ⊆ V) (wsize : W.card = r)
-    (rz : 3 ≤ r) (rq : r ≤ q) (width : Z.card = q+1) (tz : T ⊆ Z)
+    (rz : 3 ≤ r) (rq : r ≤ q) (width : Z.card = q + 1) (tz : T ⊆ Z)
     (outZ : ∀ z ∈ Z, 1 ≤ (outN D Z z).card) (wd : ∀ w ∈ W, r ≤ (outN D V w).card)
     (wk : ∀ w ∈ W, outN D V w ⊆ W ∪ Z)
     (jump : ∀ z ∈ T, ∃ w ∈ W, ∃ m, 1 ≤ m ∧ m ≤ 2 ∧ Walk D V z w m) : T.card ≤ 9 := by
@@ -89,7 +89,7 @@ theorem nine {D : CH.Digraph} {V W Z T : Finset ℕ} {q r : ℕ}
 /-- A flat P fills W from every sink. This excludes all W-to-P returns
 and gives every P label a first step into W. -/
 theorem flat_steps {D : CH.Digraph} {V P W Z : Finset ℕ} {q r : ℕ}
-    (free : QFree D V q) (rq : r+1 ≤ q) (ps : P ⊆ V) (ws : W ⊆ V)
+    (free : QFree D V q) (rq : r + 1 ≤ q) (ps : P ⊆ V) (ws : W ⊆ V)
     (pw : P.card = r) (ww : W.card = r)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (pk : ∀ v ∈ P, outN D V v ⊆ P ∪ W) (wk : ∀ v ∈ W, outN D V v ⊆ P ∪ (W ∪ Z)) :
@@ -120,7 +120,7 @@ theorem flat_steps {D : CH.Digraph} {V P W Z : Finset ℕ} {q r : ℕ}
 A cyclic top has a vertex with no deep or shallow return, since at most
 nine top vertices can return. In the acyclic case use the high first rows. -/
 theorem one_over {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X.V)
-    (large : 8 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r+1 ≤ q) :
+    (large : 8 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r + 1 ≤ q) :
     let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
     (L 2).card = r → (L 3).card = q+1 → r ≤ (L 4).card+1 := by
   classical

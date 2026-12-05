@@ -6,19 +6,19 @@ open Finset BRq2 BRq3 BR45 BRsGen ExteriorPacking PhysicalCycleStock
 
 /-- The same underfunded cycle misses exactly one named head of a first
 representative. The two sizes follow from the girth and the available slots. -/
-structure ProperMark {D V q r} (sel : Selection D V q r 3 (3*r)) (cap : ℕ) (C : Finset ℕ) : Prop where
+structure ProperMark {D V q r} (sel : Selection D V q r 3 (3 * r)) (cap : ℕ) (C : Finset ℕ) : Prop where
   narrow : NarrowMark sel cap C
   parameters : r=q+2
   length : C.card=q+1
-  head : ∀Y∈claims sel C, C⊆outN D V (sel.rep Y) →
-    ∃w,w∉C ∧ outN D V (sel.rep Y)=insert w C
+  head : ∀Y ∈ claims sel C, C ⊆ outN D V (sel.rep Y) →
+    ∃w,w ∉ C ∧ outN D V (sel.rep Y)=insert w C
 
 theorem proper_primary {D V q r target cap C} (free : QFree D V q) (reg : OutEq r D V)
-    {sel : Selection D V q r 3 (3*r)} (short : PrimaryShort sel cap C)
+    {sel : Selection D V q r 3 (3 * r)} (short : PrimaryShort sel cap C)
     (ready : RoutingRoom q r V.card target) : ProperMark sel cap C := by
   classical
   have widths := primary_widths free reg short ready
-  have smaller : C.card≠r := by
+  have smaller : C.card ≠ r := by
     intro eq
     rcases widths with left|right
     · exact full_at_zero_false free reg short ready eq left
@@ -36,13 +36,13 @@ theorem proper_primary {D V q r target cap C} (free : QFree D V q) (reg : OutEq 
   have one : ((outN D V (sel.rep Z))\C).card=1 := by
     rw [card_sdiff_of_subset first,degree]; omega
   obtain ⟨w,eq⟩ := card_eq_one.mp one
-  have wm : w∈outN D V (sel.rep Z)\C := eq.symm ▸ mem_singleton_self w
+  have wm : w ∈ outN D V (sel.rep Z)\C := eq.symm ▸ mem_singleton_self w
   obtain ⟨head,fresh⟩ := mem_sdiff.mp wm
   refine ⟨w,fresh,Subset.antisymm ?_ (insert_subset head first)⟩
   intro a am
-  by_cases inside : a∈C
+  by_cases inside : a ∈ C
   · exact mem_insert_of_mem inside
-  · have left : a∈outN D V (sel.rep Z)\C := mem_sdiff.mpr ⟨am,inside⟩
+  · have left : a ∈ outN D V (sel.rep Z)\C := mem_sdiff.mpr ⟨am,inside⟩
     rw [eq] at left
     exact mem_insert.mpr (.inl (mem_singleton.mp left))
 

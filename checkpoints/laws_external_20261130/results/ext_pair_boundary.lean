@@ -17,7 +17,7 @@ def Certificate (q R d t z : ℕ) : Prop :=
 instance (q R d t z : ℕ) : Decidable (Certificate q R d t z) := by
   unfold Certificate; infer_instance
 
-private theorem no_high {q r k : ℕ} (deep : K q r < k+2) (half : k+2 ≤ q-q/2) :
+private theorem no_high {q r k : ℕ} (deep : K q r < k + 2) (half : k + 2 ≤ q - q / 2) :
     ¬ (r ≤ 3 ∨ q ≤ 6 ∨ 2*r-2 ≤ q) := by
   intro high
   unfold K at deep
@@ -25,7 +25,7 @@ private theorem no_high {q r k : ℕ} (deep : K q r < k+2) (half : k+2 ≤ q-q/2
   omega
 
 private theorem firstDepth_le {q r R k : ℕ} (rq : r ≤ q) (rr : r ≤ R) (q16 : 16 ≤ q)
-    (deep : K q r < k+2) (half : k+2 ≤ q-q/2) : firstDepth q R ≤ k := by
+    (deep : K q r < k + 2) (half : k + 2 ≤ q - q / 2) : firstDepth q R ≤ k := by
   let m := (q+1)/2
   have core := no_high deep half
   have mr : m ≤ r := by dsimp only [m]; omega

@@ -23,32 +23,32 @@ theorem fan_sink {D : CH.Digraph} {V A B : Finset ℕ} {q r : ℕ}
 smaller packet cannot support the required rows. An earlier source
 chooses any sink in the intermediate packet using its complete fan. -/
 theorem two_full {D : CH.Digraph} {V C S X Y Z N : Finset ℕ} {q g r : ℕ} {F : ℕ → ℕ}
-    (c : Circuit D V C q g F) (sc : S ⊆ C) (many : 3+(g-q)<S.card)
-    (time : r+1 ≤ q) (q4 : 4 ≤ q) (r1 : 1 ≤ r)
+    (c : Circuit D V C q g F) (sc : S ⊆ C) (many : 3 + (g - q) < S.card)
+    (time : r + 1 ≤ q) (q4 : 4 ≤ q) (r1 : 1 ≤ r)
     (xv : X ⊆ V) (yv : Y ⊆ V) (zv : Z ⊆ V) (xn : X.Nonempty)
-    (sizeX : X.card ≤ r-1) (sizeY : Y.card=r) (sizeZ : Z.card=r) (last : N.card < r)
-    (paid : ∀ a ∈ S, ∀ x ∈ X, D a x=true)
+    (sizeX : X.card ≤ r - 1) (sizeY : Y.card = r) (sizeZ : Z.card = r) (last : N.card < r)
+    (paid : ∀ a ∈ S, ∀ x ∈ X, D a x = true)
     (rowX : ∀ x ∈ X, r ≤ (outN D V x).card ∧ outN D V x ⊆ (X ∪ Y) ∪ C)
     (rowY : ∀ y ∈ Y, r ≤ (outN D V y).card ∧ outN D V y ⊆ ((X ∪ Y) ∪ Z) ∪ C)
     (rowZ : ∀ z ∈ Z, r ≤ (outN D V z).card ∧ outN D V z ⊆ (((X ∪ Y) ∪ Z) ∪ N) ∪ C) : False := by
   classical
-  have reachX (x : ℕ) (xm : x∈X) (a : ℕ) (am : a∈S) : Walk D V a x 1 :=
+  have reachX (x : ℕ) (xm : x ∈ X) (a : ℕ) (am : a ∈ S) : Walk D V a x 1 :=
     .step (xv xm) (paid a am x xm) (.refl _)
-  have cleanX (x : ℕ) (xm : x∈X) : r ≤ (outN D V x).card ∧ outN D V x ⊆ X ∪ Y := by
-    have blind := c.blind sc (by omega : 1+(g-q)<S.card) (by omega : 1+1≤q) (reachX x xm)
+  have cleanX (x : ℕ) (xm : x ∈ X) : r ≤ (outN D V x).card ∧ outN D V x ⊆ X ∪ Y := by
+    have blind := c.blind sc (by omega : 1+(g-q)<S.card) (by omega : 1+1 ≤ q) (reachX x xm)
     exact ⟨(rowX x xm).1,fun z zo => (mem_union.mp ((rowX x xm).2 zo)).resolve_right
       (fun zc => blind z zc (mem_outN.mp zo).2)⟩
   have fanX := fan_sink c.free xv (by omega) sizeY.le cleanX
   obtain ⟨x,xm⟩ := xn
   obtain ⟨s,sm,_,_,_,sell⟩ := fanX x xm
-  have reachY (y : ℕ) (ym : y∈Y) (a : ℕ) (am : a∈S) : Walk D V a y 2 :=
+  have reachY (y : ℕ) (ym : y ∈ Y) (a : ℕ) (am : a ∈ S) : Walk D V a y 2 :=
     (reachX s sm a am).snoc (yv ym) (mem_outN.mp (sell ▸ ym)).2
-  have xToY (x : ℕ) (xm : x∈X) (y : ℕ) (ym : y∈Y) :
+  have xToY (x : ℕ) (xm : x ∈ X) (y : ℕ) (ym : y ∈ Y) :
       ∃ n ≤ X.card, Walk D V x y n := by
     obtain ⟨s,_,l,le,p,all⟩ := fanX x xm
     exact ⟨l+1,le,p.snoc (yv ym) (mem_outN.mp (all ▸ ym)).2⟩
-  have cleanY (y : ℕ) (ym : y∈Y) : r ≤ (outN D V y).card ∧ outN D V y ⊆ Y ∪ Z := by
-    have blind := c.blind sc (by omega : 2+(g-q)<S.card) (by omega : 2+1≤q) (reachY y ym)
+  have cleanY (y : ℕ) (ym : y ∈ Y) : r ≤ (outN D V y).card ∧ outN D V y ⊆ Y ∪ Z := by
+    have blind := c.blind sc (by omega : 2+(g-q)<S.card) (by omega : 2+1 ≤ q) (reachY y ym)
     refine ⟨(rowY y ym).1,?_⟩
     intro z zo
     have edge := (mem_outN.mp zo).2
@@ -62,7 +62,7 @@ theorem two_full {D : CH.Digraph} {V C S X Y Z N : Finset ℕ} {q g r : ℕ} {F 
   have fanY := fan_sink c.free yv (by omega) sizeZ.le cleanY
   obtain ⟨y,ym⟩ := card_pos.mp (by omega : 0<Y.card)
   obtain ⟨t,tm,_,_,_,tall⟩ := fanY y ym
-  have reachZ (z : ℕ) (zm : z∈Z) (a : ℕ) (am : a∈S) : Walk D V a z 3 :=
+  have reachZ (z : ℕ) (zm : z ∈ Z) (a : ℕ) (am : a ∈ S) : Walk D V a z 3 :=
     (reachY t tm a am).snoc (zv zm) (mem_outN.mp (tall ▸ zm)).2
   obtain ⟨z,zm,dead⟩ := exists_sink (c.free.mono_set zv) (card_pos.mp (by omega : 0<Z.card)) (by omega)
   have blind := c.blind sc many q4 (reachZ z zm)

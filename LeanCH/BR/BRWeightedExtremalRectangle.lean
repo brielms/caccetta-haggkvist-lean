@@ -29,7 +29,7 @@ theorem qfree_rectangle_union {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} {a b c
 
 theorem saturated_qfree_union_sub {q : ℕ} (hq : 1 ≤ q)
     {D E : CH.Digraph} {V : Finset ℕ} (hsat : Sat q D V)
-    (hU : QFree (arcUnion D E) V q) : ∀a∈V,∀b∈V,E a b=true → D a b=true := by
+    (hU : QFree (arcUnion D E) V q) : ∀a ∈ V,∀b ∈ V,E a b=true → D a b=true := by
   intro a ha b hb hab
   by_contra hn
   obtain ⟨_,k,hk,w⟩ := mem_ball.mp (hsat b hb a ha hn)
@@ -40,7 +40,7 @@ theorem saturated_qfree_union_sub {q : ℕ} (hq : 1 ≤ q)
 theorem saturated_cross_incidence_eq_on {q : ℕ} (hq : 1 ≤ q)
     {D E : CH.Digraph} {V : Finset ℕ} (hD : QFree D V q) (hsat : Sat q D V)
     (hE : QFree E V q) (hcross : CrossIncidence D E V)
-    (hcard : (arcSet E V).card=(arcSet D V).card) : ∀a∈V,∀b∈V,E a b=D a b := by
+    (hcard : (arcSet E V).card = (arcSet D V).card) : ∀a ∈ V,∀b ∈ V,E a b=D a b := by
   have hsub := saturated_qfree_union_sub hq hsat (qfree_union_cross_incidence hD hE hcross)
   have hs : arcSet E V ⊆ arcSet D V := by
     intro e he
@@ -50,18 +50,18 @@ theorem saturated_cross_incidence_eq_on {q : ℕ} (hq : 1 ≤ q)
   have heq := eq_of_subset_of_card_le hs hcard.ge
   intro a ha b hb
   have hh : E a b=true ↔ D a b=true := by
-    have := congrArg (fun S => (a,b)∈S) heq
+    have := congrArg (fun S => (a,b) ∈ S) heq
     simpa [arcSet,ha,hb] using this
   exact Bool.eq_iff_iff.mpr hh
 
 theorem saturated_rectangle_impossible {q : ℕ} (hq : 1 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} {a b c d : ℕ}
-    (hD : QFree D V q) (hsat : Sat q D V) (ha : a∈V) (hd : d∈V)
+    (hD : QFree D V q) (hsat : Sat q D V) (ha : a ∈ V) (hd : d ∈ V)
     (had : ¬D a d=true) (hE : QFree (rectangle D a b c d) V q) : False :=
   had (saturated_qfree_union_sub hq hsat (qfree_rectangle_union hD hE) a ha d hd (by simp [rectangle]))
 
 theorem qfree_exchange_of_union {q : ℕ} {D E : CH.Digraph} {V : Finset ℕ}
-    {r s u t : ℕ} (hf : QFree (arcUnion D E) V q) (hnew : E u t=true) :
+    {r s u t : ℕ} (hf : QFree (arcUnion D E) V q) (hnew : E u t = true) :
     QFree (insertArc (eraseArc D r s) u t) V q := by
   apply qfree_sub (fun x y hxy => ?_) hf
   by_cases hh : x=u ∧ y=t
@@ -71,7 +71,7 @@ theorem qfree_exchange_of_union {q : ℕ} {D E : CH.Digraph} {V : Finset ℕ}
     simp [arcUnion,eraseArc_sub D r s x y he]
 
 theorem rectangle_sequential {D : CH.Digraph} {a b c d : ℕ}
-    (hab : a≠b) (hcd : c≠d) : rectangle D a b c d=
+    (hab : a ≠ b) (hcd : c ≠ d) : rectangle D a b c d=
       insertArc (eraseArc (insertArc (eraseArc D a c) a d) b d) b c := by
   funext x y
   by_cases hxa : x=a <;> by_cases hxb : x=b <;>
@@ -79,13 +79,13 @@ theorem rectangle_sequential {D : CH.Digraph} {a b c d : ℕ}
     simp_all [rectangle,insertArc,eraseArc]
 
 theorem row_rectangle (q : ℕ) {D : CH.Digraph} {V : Finset ℕ} {a b c d : ℕ}
-    (hc : c∈V) (hd : d∈V) (hac : D a c=true) (hbd : D b d=true)
-    (had : ¬D a d=true) (hbc : ¬D b c=true) (w : ℕ→ℚ) (x : ℕ) :
+    (hc : c ∈ V) (hd : d ∈ V) (hac : D a c = true) (hbd : D b d = true)
+    (had : ¬D a d=true) (hbc : ¬D b c=true) (w : ℕ → ℚ) (x : ℕ) :
     row q (rectangle D a b c d) V w x=row q D V w x+
       (if x=a then (q:ℚ)*(w d-w c) else 0)+(if x=b then (q:ℚ)*(w c-w d) else 0) := by
-  have hab : a≠b := fun hh => hbc (by simpa [hh] using hac)
-  have hcd : c≠d := fun hh => had (by simpa [hh] using hac)
-  have hba : b≠a := Ne.symm hab
+  have hab : a ≠ b := fun hh => hbc (by simpa [hh] using hac)
+  have hcd : c ≠ d := fun hh => had (by simpa [hh] using hac)
+  have hba : b ≠ a := Ne.symm hab
   have hbd' : insertArc (eraseArc D a c) a d b d=true := by simp [insertArc,eraseArc,hba,hbd]
   have hbc' : ¬insertArc (eraseArc D a c) a d b c=true := by simp [insertArc,eraseArc,hba,hbc]
   rw [rectangle_sequential hab hcd,row_same_tail_exchange q hd hc hbd' hbc',
@@ -96,18 +96,18 @@ theorem rectangle_reverse (D : CH.Digraph) (a b c d : ℕ) :
   funext x y
   simp only [rectangle,and_comm,or_comm]
 
-theorem NativeExtremal.rectangle_preserves_two_laws {q : ℕ} (hq : 0<q)
+theorem NativeExtremal.rectangle_preserves_two_laws {q : ℕ} (hq : 0 < q)
     {D : CH.Digraph} {V : Finset ℕ} {level : ℚ}
-    (h : NativeExtremal q D V level) (hsmall : SmallerSmallRow q V.card) (hlevel : 1<level)
-    (w p : ℕ→ℚ) (hw : ∀x∈V,0<w x) (hp : ∀x∈V,0<p x)
-    (hmw : mass V w=1) (hmp : mass V p=1)
-    (hr : ∀x∈V,row q D V w x=level) (hcol : ∀x∈V,col q D V p x=level)
-    {a b c d : ℕ} (ha : a∈V) (hb : b∈V) (hc : c∈V) (hd : d∈V)
-    (hac : D a c=true) (hbd : D b d=true) (had : ¬D a d=true) (hbc : ¬D b c=true)
+    (h : NativeExtremal q D V level) (hsmall : SmallerSmallRow q V.card) (hlevel : 1 < level)
+    (w p : ℕ → ℚ) (hw : ∀ x ∈ V, 0 < w x) (hp : ∀ x ∈ V, 0 < p x)
+    (hmw : mass V w = 1) (hmp : mass V p = 1)
+    (hr : ∀ x ∈ V, row q D V w x = level) (hcol : ∀ x ∈ V, col q D V p x = level)
+    {a b c d : ℕ} (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V) (hd : d ∈ V)
+    (hac : D a c = true) (hbd : D b d = true) (had : ¬D a d=true) (hbc : ¬D b c=true)
     (hE : QFree (rectangle D a b c d) V q) :
     w c=w d ∧ p a=p b ∧
-      (∀x∈V,row q (rectangle D a b c d) V w x=level) ∧
-      (∀x∈V,col q (rectangle D a b c d) V p x=level) := by
+      (∀x ∈ V,row q (rectangle D a b c d) V w x=level) ∧
+      (∀x ∈ V,col q (rectangle D a b c d) V p x=level) := by
   have hU := qfree_rectangle_union h.free hE
   have had' : rectangle D a b c d a d=true := by simp [rectangle]
   have hbc' : rectangle D a b c d b c=true := by simp [rectangle]

@@ -32,7 +32,7 @@ theorem cover_card (V : Finset ℕ) (M : ℕ) : (vertices V M).card=M*V.card := 
     obtain ⟨rfl,rfl⟩ := Nat.pair_eq_pair.mp eq
     rfl
 
-private theorem pair_mem {V M x i} (xm : x ∈ V) (hi : i<M) : Nat.pair x i ∈ vertices V M :=
+private theorem pair_mem {V M x i} (xm : x ∈ V) (hi : i < M) : Nat.pair x i ∈ vertices V M :=
   mem_image.mpr ⟨(x,i),mem_product.mpr ⟨xm,mem_range.mpr hi⟩,rfl⟩
 
 private theorem base_mem {V M x} (xm : x ∈ vertices V M) : base x ∈ V := by
@@ -86,15 +86,15 @@ theorem project_walk {D : CH.Digraph} {V : Finset ℕ} {M a b n}
     ⟨base_mem (path i hi).1,(edge hi).1⟩,by simpa only [first,last] using sum n le_rfl⟩
 
 theorem cover_free {D : CH.Digraph} {V : Finset ℕ} {M q : ℕ} {φ : ℕ → ℕ → ZMod M}
-    (wind : ∀ f n, Trace D V f n → f n=f 0 → 1 ≤ n → n ≤ M*q → voltage φ f n≠0) :
+    (wind : ∀ f n, Trace D V f n → f n = f 0 → 1 ≤ n → n ≤ M * q → voltage φ f n ≠ 0) :
     QFree (cover D φ) (vertices V M) (M*q) := by
   intro a n pos cap walk
   obtain ⟨f,first,last,tr,sum⟩ := project_walk walk
   exact wind f n tr (last.trans first.symm) pos cap (by exact add_left_cancel (show sheet M a+voltage φ f n=sheet M a+0 by simpa using sum.symm))
 
-theorem ch_of_windable {D : CH.Digraph} {V : Finset ℕ} {M q r : ℕ} (mpos : 0<M)
+theorem ch_of_windable {D : CH.Digraph} {V : Finset ℕ} {M q r : ℕ} (mpos : 0 < M)
     (ne : V.Nonempty) (deg : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (wind : Windable D V M q) (ch : CHdegAt (M*q) r) : q*r<V.card := by
+    (wind : Windable D V M q) (ch : CHdegAt (M * q) r) : q*r<V.card := by
   let : NeZero M := ⟨by omega⟩
   obtain ⟨φ,condition⟩ := wind
   obtain ⟨x,xm⟩ := ne
@@ -104,7 +104,7 @@ theorem ch_of_windable {D : CH.Digraph} {V : Finset ℕ} {M q r : ℕ} (mpos : 0
 
 theorem binary_window {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
     (free : QFree D V q) (ne : V.Nonempty) (deg : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (window : r-2 ≤ q) (wind : Windable D V 2 q) : q*r<V.card := by
+    (window : r - 2 ≤ q) (wind : Windable D V 2 q) : q*r<V.card := by
   by_cases r2 : 2 ≤ r
   · by_cases q2 : 2 ≤ q
     · exact ch_of_windable (by decide) ne deg wind (ExtCapstoneDegree.capstone_degree r2 (by omega) (by omega))
@@ -123,7 +123,7 @@ theorem binary_window {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
   · simpa using card_pos.mpr ne
   · exact base_one D V ne deg free
 
-private theorem segment {D V f n} (tr : Trace D V f n) (i t : ℕ) (endAt : i+t ≤ n) :
+private theorem segment {D V f n} (tr : Trace D V f n) (i t : ℕ) (endAt : i + t ≤ n) :
     Walk D V (f i) (f (i+t)) t := by
   induction t with
   | zero => exact .refl _
@@ -135,8 +135,8 @@ private theorem segment {D V f n} (tr : Trace D V f n) (i t : ℕ) (endAt : i+t 
 simple before its final vertex. A repetition would split off two closed
 walks, each of length at least q+1. -/
 theorem short_trace_simple {D V q f n} (free : QFree D V q) (tr : Trace D V f n)
-    (closed : f n=f 0) (cap : n ≤ 2*q) :
-    ∀ i j, i<j → j<n → f i≠f j := by
+    (closed : f n = f 0) (cap : n ≤ 2 * q) :
+    ∀ i j, i<j → j<n → f i ≠ f j := by
   intro i j ij jn same
   have middle := segment tr i (j-i) (by omega)
   rw [show i+(j-i)=j by omega,← same] at middle
@@ -153,8 +153,8 @@ theorem short_trace_simple {D V q f n} (free : QFree D V q) (tr : Trace D V f n)
 /-- Testing odd voltage on simple cycles of lengths q+1 through 2q
 suffices for the binary cover. -/
 theorem windable_of_odd_cycles {D V q} (free : QFree D V q) (φ : ℕ → ℕ → ZMod 2)
-    (odd : ∀ f n, Trace D V f n → f n=f 0 → q<n → n≤2*q →
-      (∀ i j, i<j → j<n → f i≠f j) → voltage φ f n=1) : Windable D V 2 q := by
+    (odd : ∀ f n, Trace D V f n → f n = f 0 → q < n → n ≤ 2 * q →
+      (∀ i j, i < j → j < n → f i ≠ f j) → voltage φ f n = 1) : Windable D V 2 q := by
   refine ⟨φ,?_⟩
   intro f n tr cl pos cap
   have long : q<n := by

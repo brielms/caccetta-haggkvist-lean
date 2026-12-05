@@ -7,17 +7,17 @@ open Finset BRq2 BRq3 BR45 BRsGen
 /-- A path retaining the very same head bank has two disjoint windows.
 If each two-ball is full, all heads of the common bank must lie in
 the intersection of those windows' two-balls. -/
-theorem common_window {D V X B Z q r} (free : QFree D V q) (hq : 5≤q)
-    (xv : X⊆V) (bv : B⊆V) (xbz : Disjoint X (B∪Z)) (bz : Disjoint B Z)
-    (db : B.card+1=r) (dz : Z.card+1=r) (f : ℕ→ℕ)
-    (fx : ∀i,f i∈X) (edges : ∀i,D (f i) (f (i+1))=true)
-    (common : ∀i,B⊆outN D V (f i)) (reach : ∀i,Z⊆ball D V (f i) 2)
-    (size : ∀i,(ball D V (f i) 2).card≤2*r+1) :
-    ∀b∈B,outN D V b⊆B∪Z := by
+theorem common_window {D V X B Z q r} (free : QFree D V q) (hq : 5 ≤ q)
+    (xv : X ⊆ V) (bv : B ⊆ V) (xbz : Disjoint X (B ∪ Z)) (bz : Disjoint B Z)
+    (db : B.card + 1 = r) (dz : Z.card + 1 = r) (f : ℕ → ℕ)
+    (fx : ∀ i, f i ∈ X) (edges : ∀ i, D (f i) (f (i + 1)) = true)
+    (common : ∀ i, B ⊆ outN D V (f i)) (reach : ∀ i, Z ⊆ ball D V (f i) 2)
+    (size : ∀ i, (ball D V (f i) 2).card ≤ 2 * r+1) :
+    ∀b ∈ B,outN D V b ⊆ B∪Z := by
   classical
   let W := fun i=>(range 3).image (fun j=>f (i+j))
   have inj := WeightedSD.short_walk_index_injective free hq f (fun i _=>⟨xv (fx _),edges i⟩)
-  have window i (hi : i≤3) : ball D V (f i) 2=W i∪(B∪Z) := by
+  have window i (hi : i ≤ 3) : ball D V (f i) 2=W i∪(B∪Z) := by
     symm
     apply eq_of_subset_of_card_le
     · apply union_subset
@@ -27,7 +27,7 @@ theorem common_window {D V X B Z q r} (free : QFree D V q) (hq : 5≤q)
         have walk := walk_between (D:=D) (W:=V) (f:=f) (m:=i+j)
           (fun k _=>⟨xv (fx _),edges k⟩) (by omega : i ≤ i+j) le_rfl
         exact mem_ball.mpr ⟨xv (fx _),_,by omega,walk⟩
-      · exact union_subset (fun a am=>ball_mono_radius (by decide : 1≤2)
+      · exact union_subset (fun a am=>ball_mono_radius (by decide : 1 ≤ 2)
           (ball_of_adj (bv am) (mem_outN.mp (common i am)).2)) (reach i)
     · have dis : Disjoint (W i) (B∪Z) := xbz.mono_left (by
           intro a am
@@ -53,7 +53,7 @@ theorem common_window {D V X B Z q r} (free : QFree D V q) (hq : 5≤q)
     have := inj (mem_range.mpr (by omega : 0+k<5+1)) (mem_range.mpr (by omega : 3+j<5+1)) (ke.trans je.symm)
     omega
   intro b bm a am
-  have seen i : a∈ball D V (f i) 2 := ball_step
+  have seen i : a ∈ ball D V (f i) 2 := ball_step
     (ball_of_adj (bv bm) (mem_outN.mp (common i bm)).2) (outN_subset am) (mem_outN.mp am).2
   have v := seen 0
   have w := seen 3
@@ -65,38 +65,38 @@ theorem common_window {D V X B Z q r} (free : QFree D V q) (hq : 5≤q)
 /-- Once the common bank is closed in B∪Z, one light row in Z supplies
 its exterior heads. All of those heads, both banks, and four distinct
 labels of the path occur within three steps of its first label. -/
-theorem third_excess {D V X B Z q r} (free : QFree D V q) (hq : 5≤q)
-    (xv : X⊆V) (bv : B⊆V) (zv : Z⊆V) (xbz : Disjoint X (B∪Z)) (bz : Disjoint B Z)
-    (db : B.card+1=r) (dz : Z.card+1=r) (low : 2≤r) (room : r≤q+3)
-    (degree : ∀v∈V,r≤(outN D V v).card) (f : ℕ→ℕ)
-    (fx : ∀i,f i∈X) (edges : ∀i,D (f i) (f (i+1))=true)
-    (common : ∀i,B⊆outN D V (f i)) (reach : ∀i,Z⊆ball D V (f i) 2)
-    (size : ∀i,(ball D V (f i) 2).card≤2*r+1) :
-    3*r+1≤(ball D V (f 0) 3).card := by
+theorem third_excess {D V X B Z q r} (free : QFree D V q) (hq : 5 ≤ q)
+    (xv : X ⊆ V) (bv : B ⊆ V) (zv : Z ⊆ V) (xbz : Disjoint X (B ∪ Z)) (bz : Disjoint B Z)
+    (db : B.card + 1 = r) (dz : Z.card + 1 = r) (low : 2 ≤ r) (room : r ≤ q + 3)
+    (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (f : ℕ → ℕ)
+    (fx : ∀ i, f i ∈ X) (edges : ∀ i, D (f i) (f (i + 1)) = true)
+    (common : ∀ i, B ⊆ outN D V (f i)) (reach : ∀ i, Z ⊆ ball D V (f i) 2)
+    (size : ∀ i, (ball D V (f i) 2).card ≤ 2 * r+1) :
+    3*r+1 ≤ (ball D V (f 0) 3).card := by
   classical
   have closed := common_window free hq xv bv xbz bz db dz f fx edges common reach size
   have near := BankReachTransfer.reaches_bank (k:=1) free (by omega) bv zv bz
     (fun v vm=>low.trans (degree v vm)) (fun v vm=>dz ▸ (degree v (bv vm)).trans
-      (card_le_card (fun a (am : a∈outN D V v)=>mem_outN.mpr ⟨closed v vm am,(mem_outN.mp am).2⟩)))
+      (card_le_card (fun a (am : a ∈ outN D V v)=>mem_outN.mpr ⟨closed v vm am,(mem_outN.mp am).2⟩)))
     (by omega) (by omega) (by omega)
-  obtain ⟨z,zm,light⟩ : ∃z∈Z,(outN D Z z).card≤1 := by
+  obtain ⟨z,zm,light⟩ : ∃z ∈ Z,(outN D Z z).card ≤ 1 := by
     by_contra! high
-    have := corB (by omega : 1≤q) (free.mono_set zv) high (card_pos.mp (by omega))
+    have := corB (by omega : 1 ≤ q) (free.mono_set zv) high (card_pos.mp (by omega))
     omega
   let A := (outN D V z)\Z
   let P := (range 4).image f
   have pathcard : P.card=4 := (card_image_of_injOn (WeightedSD.short_walk_index_injective free
-    (by omega : 3≤q) f (fun i _=>⟨xv (fx _),edges i⟩))).trans (card_range 4)
-  have ap : r≤A.card+1 := by
-    have sub : outN D V z⊆A∪outN D Z z := by
+    (by omega : 3 ≤ q) f (fun i _=>⟨xv (fx _),edges i⟩))).trans (card_range 4)
+  have ap : r ≤ A.card+1 := by
+    have sub : outN D V z ⊆ A∪outN D Z z := by
       intro a am
-      by_cases az : a∈Z
+      by_cases az : a ∈ Z
       · exact mem_union_right _ (mem_outN.mpr ⟨az,(mem_outN.mp am).2⟩)
       · exact mem_union_left _ (mem_sdiff.mpr ⟨am,az⟩)
     have := (card_le_card sub).trans (card_union_le _ _)
     have := degree z (zv zm)
     omega
-  have first : P⊆X := by
+  have first : P ⊆ X := by
     intro a am
     obtain ⟨i,_,rfl⟩ := mem_image.mp am
     exact fx _
@@ -109,13 +109,13 @@ theorem third_excess {D V X B Z q r} (free : QFree D V q) (hq : 5≤q)
       exact no_back_arc free (xv (fx _)) (reach i zm) (by omega) arc
     · rcases mem_union.mp bank with ab|az
       · obtain ⟨i,_,le,p⟩ := near a ab z zm
-        exact no_back_arc free (bv ab) (mem_ball.mpr ⟨zv zm,i,le,p⟩ : z∈ball D V a 2) (by omega) arc
+        exact no_back_arc free (bv ab) (mem_ball.mpr ⟨zv zm,i,le,p⟩ : z ∈ ball D V a 2) (by omega) arc
       · exact (mem_sdiff.mp head).2 az
-  have all : (P∪(B∪Z))∪A⊆ball D V (f 0) 3 := by
+  have all : (P∪(B∪Z))∪A ⊆ ball D V (f 0) 3 := by
     apply union_subset _ (fun a am=>ball_step (reach 0 zm) (outN_subset (mem_sdiff.mp am).1)
       (mem_outN.mp (mem_sdiff.mp am).1).2)
-    apply union_subset _ (union_subset (fun a am=>ball_mono_radius (by decide : 1≤3)
-      (ball_of_adj (bv am) (mem_outN.mp (common 0 am)).2)) (fun a am=>ball_mono_radius (by decide : 2≤3) (reach 0 am)))
+    apply union_subset _ (union_subset (fun a am=>ball_mono_radius (by decide : 1 ≤ 3)
+      (ball_of_adj (bv am) (mem_outN.mp (common 0 am)).2)) (fun a am=>ball_mono_radius (by decide : 2 ≤ 3) (reach 0 am)))
     intro a am
     obtain ⟨i,im,rfl⟩ := mem_image.mp am
     have le := mem_range.mp im

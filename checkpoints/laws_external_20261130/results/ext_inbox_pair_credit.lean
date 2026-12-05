@@ -15,14 +15,14 @@ of every earlier signed excess, including a peak that was repaid later. The
 terminal cumulative excess and the proposed successor loss are independent. -/
 theorem area_cost {D : CH.Digraph} {V : Finset ℕ} {u q r k e x N d loss : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ z ∈ V, r ≤ (outN D V z).card)
-    (half : 2*k ≤ q) (time : k+2 ≤ q)
-    (width : (bfs D V u (k+1)).card=N) (np : 0<N) (size : N ≤ 2*q)
+    (half : 2 * k ≤ q) (time : k + 2 ≤ q)
+    (width : (bfs D V u (k + 1)).card = N) (np : 0 < N) (size : N ≤ 2 * q)
     (safe : 1 ≤ loss ∨ N ≤ q) (d2 : 2 ≤ d) (dr : d ≤ r) (dq : d ≤ q)
-    (win : 2*d-5 ≤ q) (dk : d ≤ k+2)
-    (short : (bfs D V u (k+2)).card+loss<r)
-    (low : ∀ v ∈ V, ∀ i, i<k+2 → r*i ≤ (puncture D V v i).card)
-    (previous : (puncture D V u k).card=r*k+x)
-    (terminal : (puncture D V u (k+1)).card=r*(k+1)+e) :
+    (win : 2 * d - 5 ≤ q) (dk : d ≤ k + 2)
+    (short : (bfs D V u (k + 2)).card + loss < r)
+    (low : ∀ v ∈ V, ∀ i, i < k + 2 → r * i ≤ (puncture D V v i).card)
+    (previous : (puncture D V u k).card = r * k+x)
+    (terminal : (puncture D V u (k + 1)).card = r * (k + 1) + e) :
     demand q r k loss N d x+
       (r:ℤ)*(∑ i ∈ range k, (((puncture D V u i).card:ℤ)-(r:ℤ)*i)) ≤ budget r k e x N := by
   classical
@@ -57,8 +57,8 @@ theorem area_cost {D : CH.Digraph} {V : Finset ℕ} {u q r k e x N d loss : ℕ}
     dsimp only [n]
     linarith only [z,xend]
   have raw := ExtPairTheorem.graph_budget free hu deg half time size
-    (le_max_left 1 (N+d-r)) (by change h≤N; dsimp [h]; change 0<N at np; omega)
-    (by change N+d≤r+h; dsimp [h]; omega) safe d2 dq win dk short low H (by
+    (le_max_left 1 (N+d-r)) (by change h ≤ N; dsimp [h]; change 0<N at np; omega)
+    (by change N+d ≤ r+h; dsimp [h]; omega) safe d2 dq win dk short low H (by
       change H ≤ ((d*(q-k):ℕ):ℤ)-((h+h*(d-(loss+1))+(N-q):ℕ):ℤ)+(N:ℤ)-r
       rw [add_sub_assoc]; exact le_rfl)
   have weights (i : ℕ) : f (i+1)=max 0 (H-(r:ℤ)*((k:ℤ)-1-i)) := by
@@ -85,14 +85,14 @@ theorem area_cost {D : CH.Digraph} {V : Finset ℕ} {u q r k e x N d loss : ℕ}
 /-- The charge for a single earlier peak follows by nonnegativity of all signed excesses. -/
 theorem peak_cost {D : CH.Digraph} {V : Finset ℕ} {u q r k e x N d loss : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ z ∈ V, r ≤ (outN D V z).card)
-    (half : 2*k ≤ q) (time : k+2 ≤ q)
-    (width : (bfs D V u (k+1)).card=N) (np : 0<N) (size : N ≤ 2*q)
+    (half : 2 * k ≤ q) (time : k + 2 ≤ q)
+    (width : (bfs D V u (k + 1)).card = N) (np : 0 < N) (size : N ≤ 2 * q)
     (safe : 1 ≤ loss ∨ N ≤ q) (d2 : 2 ≤ d) (dr : d ≤ r) (dq : d ≤ q)
-    (win : 2*d-5 ≤ q) (dk : d ≤ k+2)
-    (short : (bfs D V u (k+2)).card+loss<r)
-    (low : ∀ v ∈ V, ∀ i, i<k+2 → r*i ≤ (puncture D V v i).card)
-    (previous : (puncture D V u k).card=r*k+x)
-    (terminal : (puncture D V u (k+1)).card=r*(k+1)+e) :
+    (win : 2 * d - 5 ≤ q) (dk : d ≤ k + 2)
+    (short : (bfs D V u (k + 2)).card + loss < r)
+    (low : ∀ v ∈ V, ∀ i, i < k + 2 → r * i ≤ (puncture D V v i).card)
+    (previous : (puncture D V u k).card = r * k+x)
+    (terminal : (puncture D V u (k + 1)).card = r * (k + 1) + e) :
     ∀ j<k, demand q r k loss N d x+
       (r:ℤ)*(((puncture D V u j).card:ℤ)-(r:ℤ)*j) ≤ budget r k e x N := by
   classical

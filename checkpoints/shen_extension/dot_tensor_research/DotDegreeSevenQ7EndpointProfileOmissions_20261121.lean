@@ -5,24 +5,24 @@ open Finset BRq2 BRq3 BR45
 
 /-- Recover the one omitted B label from each actual first-layer sink row. -/
 theorem native_sink_omissions {D : CH.Digraph} {V : Finset ℕ} {u : ℕ}
-    (hf : QFree D V 7) (ho : OutEq 7 D V) (hu : u∈V)
-    (b2 : (ball D V u 2).card=16)
-    (noTwin : ∀ s∈V, ∀ t∈V, outN D V s = outN D V t → s=t) :
+    (hf : QFree D V 7) (ho : OutEq 7 D V) (hu : u ∈ V)
+    (b2 : (ball D V u 2).card = 16)
+    (noTwin : ∀ s ∈ V, ∀ t ∈ V, outN D V s = outN D V t → s = t) :
     let A := outN D V u
     let B := ball D V u 2 \ ball D V u 1
     ∃ missing : ℕ→ℕ,
-      (∀ s, IsSinkOn D A s → missing s∈B) ∧
+      (∀ s, IsSinkOn D A s → missing s ∈ B) ∧
       (∀ s, IsSinkOn D A s → ∀ t, IsSinkOn D A t → missing s=missing t → s=t) ∧
-      (∀ s, IsSinkOn D A s → ∀ y∈B, (D s y≠true ↔ y=missing s)) := by
+      (∀ s, IsSinkOn D A s → ∀ y ∈ B, (D s y ≠ true ↔ y=missing s)) := by
   classical
   intro A B
-  have BV : B⊆V := fun y hy => ball_subset (mem_sdiff.mp hy).1
-  have AV : A⊆V := fun x hx => (mem_outN.mp hx).1
-  have A1 : A⊆ball D V u 1 := fun x hx => (mem_ball_one hu).2 (Or.inr hx)
+  have BV : B ⊆ V := fun y hy => ball_subset (mem_sdiff.mp hy).1
+  have AV : A ⊆ V := fun x hx => (mem_outN.mp hx).1
+  have A1 : A ⊆ ball D V u 1 := fun x hx => (mem_ball_one hu).2 (Or.inr hx)
   have BC : B.card=8 := by
-    have h := card_sdiff_add_card_eq_card (ball_mono_radius (D:=D) (W:=V) (u:=u) (by decide : 1≤2))
+    have h := card_sdiff_add_card_eq_card (ball_mono_radius (D:=D) (W:=V) (u:=u) (by decide : 1 ≤ 2))
     change B.card+(ball D V u 1).card=(ball D V u 2).card at h
-    rw [card_B1 (hf.mono_bound (by decide : 4≤7)) hu,ho u hu,b2] at h
+    rw [card_B1 (hf.mono_bound (by decide : 4 ≤ 7)) hu,ho u hu,b2] at h
     omega
   have heads (s) (hs : IsSinkOn D A s) : outN D V s ⊆ B := by
     intro y hy
@@ -30,7 +30,7 @@ theorem native_sink_omissions {D : CH.Digraph} {V : Finset ℕ} {u : ℕ}
     refine mem_sdiff.mpr ⟨ball_step (A1 hs.1) hyV hsy,?_⟩
     intro hy1
     rcases (mem_ball_one hu).1 hy1 with rfl|hyA
-    · exact no_back_arc hf hu (A1 hs.1) (by decide : 1+1≤7) hsy
+    · exact no_back_arc hf hu (A1 hs.1) (by decide : 1+1 ≤ 7) hsy
     · exact hs.2 y hyA hsy
   have ex (s) (hs : IsSinkOn D A s) : ∃ i, B \ outN D V s = {i} := by
     apply card_eq_one.mp
@@ -40,11 +40,11 @@ theorem native_sink_omissions {D : CH.Digraph} {V : Finset ℕ} {u : ℕ}
   let missing : ℕ→ℕ := fun s => if hs:IsSinkOn D A s then (ex s hs).choose else 0
   have eq (s) (hs : IsSinkOn D A s) : B \ outN D V s = {missing s} := by
     simpa [missing,hs] using (ex s hs).choose_spec
-  have m (s) (hs : IsSinkOn D A s) : missing s∈B := by
-    have h : missing s∈B \ outN D V s := (eq s hs).symm ▸ mem_singleton_self _
+  have m (s) (hs : IsSinkOn D A s) : missing s ∈ B := by
+    have h : missing s ∈ B \ outN D V s := (eq s hs).symm ▸ mem_singleton_self _
     exact (mem_sdiff.mp h).1
-  have om (s) (hs : IsSinkOn D A s) (y) (hy : y∈B) : D s y≠true ↔ y=missing s := by
-    have h : y∈ B \ outN D V s ↔ y=missing s := by rw [eq s hs,mem_singleton]
+  have om (s) (hs : IsSinkOn D A s) (y) (hy : y ∈ B) : D s y ≠ true ↔ y=missing s := by
+    have h : y ∈ B \ outN D V s ↔ y=missing s := by rw [eq s hs,mem_singleton]
     simpa [mem_sdiff,mem_outN,hy,BV hy] using h
   refine ⟨missing,m,?_,om⟩
   intro s hs t ht same

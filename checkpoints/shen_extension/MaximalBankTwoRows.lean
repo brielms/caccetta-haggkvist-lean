@@ -53,7 +53,7 @@ theorem two_misses {D : CH.Digraph} {V P : Finset ℕ} {a b : ℕ}
   omega
 
 private theorem bank_size {V : Finset ℕ} {a b t : ℕ} (av : a ∈ V) (bv : b ∈ V)
-    (ab : a ≠ b) (order : V.card = 3*t+2) : (V \ {a,b}).card ≤ 3*t := by
+    (ab : a ≠ b) (order : V.card = 3 * t + 2) : (V \ {a,b}).card ≤ 3*t := by
   rw [card_sdiff_of_subset (insert_subset av (singleton_subset_iff.mpr bv)),card_pair ab,order]
   omega
 
@@ -61,8 +61,8 @@ private theorem bank_size {V : Finset ℕ} {a b t : ℕ} (av : a ∈ V) (bv : b 
 all of them, its selection witness would give it a free arc and a different
 short row missing a target. The existing two-row edit would repair both. -/
 private theorem native_miss {D : CH.Digraph} {V P : Finset ℕ} {t a b x j : ℕ}
-    (free : QFree D V 3) (reg : OutEq (t+1) D V) (ht : 1 ≤ t)
-    (order : V.card = 3*t+2) (no : BypassRepair.NoHost 3 t)
+    (free : QFree D V 3) (reg : OutEq (t + 1) D V) (ht : 1 ≤ t)
+    (order : V.card = 3 * t + 2) (no : BypassRepair.NoHost 3 t)
     (av : a ∈ V) (bv : b ∈ V) (ab : a ≠ b) (sub : P ⊆ outN D V a ∩ outN D V b)
     (exactS : inN D V a ∩ inN D V b = {x,j}) (xj : x ≠ j)
     (lock : x ∈ lockedRows D V (inN D V a ∩ inN D V b))
@@ -87,8 +87,8 @@ private theorem native_miss {D : CH.Digraph} {V P : Finset ℕ} {t a b x j : ℕ
 
 /-- On this same selected bank the two rows admit distinct fresh targets. -/
 theorem distinct_targets {D : CH.Digraph} {V P : Finset ℕ} {t a b x j : ℕ}
-    (free : QFree D V 3) (reg : OutEq (t+1) D V) (ht : 1 ≤ t)
-    (order : V.card = 3*t+2) (no : BypassRepair.NoHost 3 t)
+    (free : QFree D V 3) (reg : OutEq (t + 1) D V) (ht : 1 ≤ t)
+    (order : V.card = 3 * t + 2) (no : BypassRepair.NoHost 3 t)
     (av : a ∈ V) (bv : b ∈ V) (ab : a ≠ b) (sub : P ⊆ outN D V a ∩ outN D V b)
     (best : Maximum D V P)
     (two : 2 ≤ (lockedRows D V (inN D V a ∩ inN D V b)).card)
@@ -131,8 +131,8 @@ def blockers (D : CH.Digraph) (U : Finset ℕ) (x j p y : ℕ) : Finset ℕ :=
 /-- Any assignment of distinct fresh common targets to the two short rows
 forces at least three of the very same return middles. -/
 theorem three_blockers {D : CH.Digraph} {V : Finset ℕ} {t a b x j p y : ℕ}
-    (free : QFree D V 3) (reg : OutEq (t+1) D V) (ht : 1 ≤ t)
-    (order : V.card = 3*t+2) (no : BypassRepair.NoHost 3 t)
+    (free : QFree D V 3) (reg : OutEq (t + 1) D V) (ht : 1 ≤ t)
+    (order : V.card = 3 * t + 2) (no : BypassRepair.NoHost 3 t)
     (av : a ∈ V) (bv : b ∈ V) (ab : a ≠ b) (xj : x ≠ j)
     (exactS : inN D V a ∩ inN D V b = {x,j})
     (pP : p ∈ outN D V a ∩ outN D V b) (yP : y ∈ outN D V a ∩ outN D V b)
@@ -209,8 +209,8 @@ theorem three_blockers {D : CH.Digraph} {V : Finset ℕ} {t a b x j p y : ℕ}
 outside the maximizer. An asymmetric arc would close a triangle with every
 shared blocker in a suitable assignment. -/
 theorem common_target_agreement {D : CH.Digraph} {V : Finset ℕ} {t a b x j p y : ℕ}
-    (free : QFree D V 3) (reg : OutEq (t+1) D V) (ht : 1 ≤ t)
-    (order : V.card = 3*t+2) (no : BypassRepair.NoHost 3 t)
+    (free : QFree D V 3) (reg : OutEq (t + 1) D V) (ht : 1 ≤ t)
+    (order : V.card = 3 * t + 2) (no : BypassRepair.NoHost 3 t)
     (av : a ∈ V) (bv : b ∈ V) (ab : a ≠ b) (xj : x ≠ j)
     (exactS : inN D V a ∩ inN D V b = {x,j})
     (pP : p ∈ outN D V a ∩ outN D V b) (yP : y ∈ outN D V a ∩ outN D V b)
@@ -251,8 +251,8 @@ theorem common_target_agreement {D : CH.Digraph} {V : Finset ℕ} {t a b x j p y
 selected common targets are jointly missed. Every pair of jointly missed common
 targets, even outside P, has at least three shared return middles. -/
 theorem selected_two_row_obstruction {D : CH.Digraph} {V : Finset ℕ} {t : ℕ}
-    (free : QFree D V 3) (reg : OutEq (t+1) D V) (ht : 1 ≤ t)
-    (order : V.card = 3*t+2) (no : BypassRepair.NoHost 3 t) :
+    (free : QFree D V 3) (reg : OutEq (t + 1) D V) (ht : 1 ≤ t)
+    (order : V.card = 3 * t + 2) (no : BypassRepair.NoHost 3 t) :
     ∃ a ∈ V, ∃ b ∈ V, a ≠ b ∧ ∃ P ⊆ outN D V a ∩ outN D V b, 2 ≤ P.card ∧
       2 ≤ (lockedRows D V (inN D V a ∩ inN D V b)).card ∧
       ∀ x j, x ≠ j → inN D V a ∩ inN D V b = {x,j} →

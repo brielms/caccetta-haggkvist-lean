@@ -22,14 +22,14 @@ private theorem closed_slice {D : CH.Digraph} {A : Finset ℕ} {q p : ℕ} (q1 :
 /-- Only retained boundary rows need to avoid the deleted set. -/
 theorem retained_boundary_floor {D : CH.Digraph} {V H : Finset ℕ} {u q r k p d h e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (kq : k+2 ≤ q)
-    (rowLoss : ∀ j, 1 ≤ j → j < k → ∀ v ∈ bfs D V u j, v ∉ H → d+(outN D H v).card ≤ r) (d1 : 1 ≤ d) (h1 : 1 ≤ h)
-    (hu' : H ⊆ puncture D V u k) (hc : H.card=p)
-    (blind : ∀ j, k ≤ j → j ≤ k+1 → ∀ v ∈ bfs D V u j, v ∉ H → ∀ x ∈ H, D v x≠true)
-    (ns : (bfs D V u (k+1)).card ≤ q) (hs : h ≤ (bfs D V u (k+1)).card)
-    (fit : (bfs D V u (k+1)).card+d ≤ r+h)
+    (kq : k + 2 ≤ q)
+    (rowLoss : ∀ j, 1 ≤ j → j < k → ∀ v ∈ bfs D V u j, v ∉ H → d + (outN D H v).card ≤ r) (d1 : 1 ≤ d) (h1 : 1 ≤ h)
+    (hu' : H ⊆ puncture D V u k) (hc : H.card = p)
+    (blind : ∀ j, k ≤ j → j ≤ k + 1 → ∀ v ∈ bfs D V u j, v ∉ H → ∀ x ∈ H, D v x ≠ true)
+    (ns : (bfs D V u (k + 1)).card ≤ q) (hs : h ≤ (bfs D V u (k + 1)).card)
+    (fit : (bfs D V u (k + 1)).card + d ≤ r + h)
     (ch : ExtRowInduction.CHdegAt q d)
-    (bill : (puncture D V u k).card-p+h+h*(d-(e+1)) ≤ q*d) :
+    (bill : (puncture D V u k).card - p + h+h*(d - (e + 1)) ≤ q * d) :
     r ≤ (bfs D V u (k+2)).card+e := by
   classical
   by_contra! short
@@ -130,14 +130,14 @@ theorem retained_boundary_floor {D : CH.Digraph} {V H : Finset ℕ} {u q r k p d
 /-- A deleted row incurs no loss charge in the completion. -/
 theorem retained_row_floor {D : CH.Digraph} {V H : Finset ℕ} {u q r k p d h e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (kq : k+2 ≤ q)
-    (rowLoss : ∀ j, 1 ≤ j → j < k → ∀ v ∈ bfs D V u j, v ∉ H → d+(outN D H v).card ≤ r) (d1 : 1 ≤ d) (h1 : 1 ≤ h)
-    (hu' : H ⊆ puncture D V u k) (hc : H.card=p)
-    (blind : ∀ j, k ≤ j → j ≤ k+1 → ∀ v ∈ bfs D V u j, ∀ x ∈ H, D v x≠true)
-    (ns : (bfs D V u (k+1)).card ≤ q) (hs : h ≤ (bfs D V u (k+1)).card)
-    (fit : (bfs D V u (k+1)).card+d ≤ r+h)
+    (kq : k + 2 ≤ q)
+    (rowLoss : ∀ j, 1 ≤ j → j < k → ∀ v ∈ bfs D V u j, v ∉ H → d + (outN D H v).card ≤ r) (d1 : 1 ≤ d) (h1 : 1 ≤ h)
+    (hu' : H ⊆ puncture D V u k) (hc : H.card = p)
+    (blind : ∀ j, k ≤ j → j ≤ k + 1 → ∀ v ∈ bfs D V u j, ∀ x ∈ H, D v x ≠ true)
+    (ns : (bfs D V u (k + 1)).card ≤ q) (hs : h ≤ (bfs D V u (k + 1)).card)
+    (fit : (bfs D V u (k + 1)).card + d ≤ r + h)
     (ch : ExtRowInduction.CHdegAt q d)
-    (bill : (puncture D V u k).card-p+h+h*(d-(e+1)) ≤ q*d) :
+    (bill : (puncture D V u k).card - p + h+h*(d - (e + 1)) ≤ q * d) :
     r ≤ (bfs D V u (k+2)).card+e := by
   exact retained_boundary_floor free hu deg kq rowLoss d1 h1 hu' hc
     (fun j lo hi v vm _ => blind j lo hi v vm) ns hs fit ch bill
@@ -148,7 +148,7 @@ theorem retained_row_floor {D : CH.Digraph} {V H : Finset ℕ} {u q r k p d h e 
 vertex in at most p steps. -/
 private theorem terminal_access {D : CH.Digraph} {V : Finset ℕ} {u q r p : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (rq : r ≤ q) (q2 : 2 ≤ q) (one : (bfs D V u 1).card=r)
+    (rq : r ≤ q) (q2 : 2 ≤ q) (one : (bfs D V u 1).card = r)
     (two : (bfs D V u 2).card ≤ r) (ps : p ≤ r) :
     ∃ P ⊆ bfs D V u 1, P.card=p ∧ ∀ x ∈ P, ∀ z ∈ bfs D V u 2, ∃ n ≤ p, Walk D V x z n := by
   classical
@@ -172,19 +172,19 @@ private theorem terminal_access {D : CH.Digraph} {V : Finset ℕ} {u q r p : ℕ
     · exact (sink y (closed s sp y yi (mem_outN.mp hy).2) (mem_outN.mp hy).2).elim
     · exact yi
   have eq := eq_of_subset_of_card_le row (two.trans (deg s (pv sp)))
-  have edge := (mem_outN.mp (show z∈outN D V s from eq.symm ▸ hz)).2
+  have edge := (mem_outN.mp (show z ∈ outN D V s from eq.symm ▸ hz)).2
   have := card_pos.mpr (show P.Nonempty from ⟨x,hx⟩)
   exact ⟨n+1,by omega,road.snoc (bfs_sub hu _ hz) edge⟩
 
 /-- An arbitrarily sized protected first-shell slice together with all
 overloaded first rows. A remaining first row loses at most r−d heads. -/
 theorem high_first_bank {D : CH.Digraph} {V : Finset ℕ} {u q r k p d : ℕ}
-    (free : QFree D V q) (hu : u∈V) (deg : ∀ v ∈ V, r≤(outN D V v).card)
-    (rq : r≤q) (k2 : 2≤k) (kq : k+2≤q) (pRoom : p≤r) (dRoom : d≤r)
-    (pBudget : p+k≤q) (dBudget : d+k≤q) (d1 : 1≤d) (one : (bfs D V u 1).card=r) (two : (bfs D V u 2).card≤r) :
-    ∃ H⊆bfs D V u 1, p≤H.card ∧
-      (∀ v ∈ bfs D V u 1, v∉H → d+(outN D H v).card≤r) ∧
-      ∀ j, 2≤j → j≤k+1 → ∀ v ∈ bfs D V u j, ∀ x ∈ H, D v x≠true := by
+    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (rq : r ≤ q) (k2 : 2 ≤ k) (kq : k + 2 ≤ q) (pRoom : p ≤ r) (dRoom : d ≤ r)
+    (pBudget : p + k ≤ q) (dBudget : d + k ≤ q) (d1 : 1 ≤ d) (one : (bfs D V u 1).card = r) (two : (bfs D V u 2).card ≤ r) :
+    ∃ H ⊆ bfs D V u 1, p ≤ H.card ∧
+      (∀ v ∈ bfs D V u 1, v ∉ H → d+(outN D H v).card ≤ r) ∧
+      ∀ j, 2 ≤ j → j ≤ k+1 → ∀ v ∈ bfs D V u j, ∀ x ∈ H, D v x ≠ true := by
   classical
   let A := bfs D V u 1
   have av : A ⊆ V := bfs_sub hu 1
@@ -193,15 +193,15 @@ theorem high_first_bank {D : CH.Digraph} {V : Finset ℕ} {u q r k p d : ℕ}
   let H := P ∪ A.filter (fun x => r-d < (outN D A x).card)
   have ha : H ⊆ A := union_subset pa (filter_subset _ _)
   have enough : p ≤ H.card := pc ▸ card_le_card (show P ⊆ H from subset_union_left)
-  have access {x} (xh : x∈H) (z : ℕ) (hz : z∈bfs D V u 2) : ∃ n ≤ max p d, Walk D V x z n := by
+  have access {x} (xh : x ∈ H) (z : ℕ) (hz : z ∈ bfs D V u 2) : ∃ n ≤ max p d, Walk D V x z n := by
     rcases mem_union.mp xh with xp | big
     · obtain ⟨n,nle,walk⟩ := reach x xp z hz
       exact ⟨n,nle.trans (le_max_left _ _),walk⟩
     obtain ⟨xa,high⟩ := mem_filter.mp big
-    by_cases xt : x∈T
+    by_cases xt : x ∈ T
     · obtain ⟨n,hn,road⟩ := tr x xt z hz
       exact ⟨n,by omega,road⟩
-    have hit : ∃ t∈T, t∈outN D A x := by
+    have hit : ∃ t ∈ T, t ∈ outN D A x := by
       by_contra! miss
       have dis := disjoint_left.mpr miss
       have cover : T ∪ outN D A x ⊆ A.erase x := by
@@ -218,11 +218,11 @@ theorem high_first_bank {D : CH.Digraph} {V : Finset ℕ} {u q r k p d : ℕ}
     obtain ⟨t,ht,yo⟩ := hit
     obtain ⟨n,hn,road⟩ := tr t ht z hz
     exact ⟨n+1,by omega,.step (av (ta ht)) (mem_outN.mp yo).2 road⟩
-  have blind {j v} (j2 : 2 ≤ j) (jk : j ≤ k+1) (vj : v∈bfs D V u j) :
-      ∀ x ∈ H, D v x≠true := by
+  have blind {j v} (j2 : 2 ≤ j) (jk : j ≤ k+1) (vj : v ∈ bfs D V u j) :
+      ∀ x ∈ H, D v x ≠ true := by
     intro x xh vx
     have ancestor (j : ℕ) (j2 : 2 ≤ j) : ∀ v ∈ bfs D V u j,
-        ∃ z∈bfs D V u 2, Walk D V z v (j-2) := by
+        ∃ z ∈ bfs D V u 2, Walk D V z v (j-2) := by
       induction j, j2 using Nat.le_induction with
       | base => exact fun v hv => ⟨v,hv,.refl _⟩
       | succ i hi ih =>
@@ -244,13 +244,13 @@ theorem high_first_bank {D : CH.Digraph} {V : Finset ℕ} {u q r k p d : ℕ}
 /-- Protect a terminal first-shell slice and add every first-shell row
 whose internal degree exceeds the allowable loss r-d. -/
 theorem high_degree_discount {D : CH.Digraph} {V : Finset ℕ} {u q r k p d h e : ℕ}
-    (free : QFree D V q) (hu : u∈V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (rq : r ≤ q) (k2 : 2 ≤ k) (kq : k+2 ≤ q) (pRoom : p ≤ r) (dRoom : d ≤ r)
-    (pBudget : p+k ≤ q) (dBudget : d+k ≤ q) (d1 : 1 ≤ d) (h1 : 1 ≤ h)
-    (one : (bfs D V u 1).card=r) (two : (bfs D V u 2).card ≤ r)
-    (ns : (bfs D V u (k+1)).card ≤ q) (hs : h ≤ (bfs D V u (k+1)).card)
-    (fit : (bfs D V u (k+1)).card+d ≤ r+h) (ch : ExtRowInduction.CHdegAt q d)
-    (bill : (puncture D V u k).card-p+h+h*(d-(e+1)) ≤ q*d) :
+    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (rq : r ≤ q) (k2 : 2 ≤ k) (kq : k + 2 ≤ q) (pRoom : p ≤ r) (dRoom : d ≤ r)
+    (pBudget : p + k ≤ q) (dBudget : d + k ≤ q) (d1 : 1 ≤ d) (h1 : 1 ≤ h)
+    (one : (bfs D V u 1).card = r) (two : (bfs D V u 2).card ≤ r)
+    (ns : (bfs D V u (k + 1)).card ≤ q) (hs : h ≤ (bfs D V u (k + 1)).card)
+    (fit : (bfs D V u (k + 1)).card + d ≤ r + h) (ch : ExtRowInduction.CHdegAt q d)
+    (bill : (puncture D V u k).card - p + h+h*(d - (e + 1)) ≤ q * d) :
     r ≤ (bfs D V u (k+2)).card+e := by
   obtain ⟨H,ha,enough,limited,blind⟩ :=
     high_first_bank free hu deg rq k2 kq pRoom dRoom pBudget dBudget d1 one two
@@ -270,11 +270,11 @@ private def width (ws : List ℕ) (last i : ℕ) := slot ws last (i-1)
 
 private def Fits (q r : ℕ) (ws : List ℕ) (last : ℕ) : Prop :=
   let w := width ws last
-  r ≤ q ∧ w 1=r ∧ w 2≤r ∧ ∃ k ∈ Ico 2 ws.length, k+2≤q ∧
-    w (k+1)≤q ∧ w (k+2)<r ∧ ∃ d ∈ Icc 2 r, 2*d-5≤q ∧ d+k≤q ∧
+  r ≤ q ∧ w 1=r ∧ w 2 ≤ r ∧ ∃ k ∈ Ico 2 ws.length, k+2 ≤ q ∧
+    w (k+1) ≤ q ∧ w (k+2)<r ∧ ∃ d ∈ Icc 2 r, 2*d-5 ≤ q ∧ d+k ≤ q ∧
     let h := max 1 (w (k+1)+d-r)
     let e := r-1-w (k+2)
-    h≤w (k+1) ∧ (∑ i ∈ Icc 1 k, w i)-min r (q-k)+h+h*(d-(e+1))≤q*d
+    h ≤ w (k+1) ∧ (∑ i ∈ Icc 1 k, w i)-min r (q-k)+h+h*(d-(e+1)) ≤ q*d
 
 private instance (q r : ℕ) (ws : List ℕ) (last : ℕ) : Decidable (Fits q r ws last) := by
   unfold Fits
@@ -299,7 +299,7 @@ theorem highPat_sound (q r : ℕ) : SoundX q r (highPat q r) := by
     rw [bfs_pos (by omega),row]
     simp [w,width,slot,List.getD_eq_getElem?_getD,List.getElem?_eq_getElem inside]
   have upper {i : ℕ} (i1 : 1 ≤ i) (il : i ≤ ws.length+1) :
-      (bfs D V u i).card≤w i := by
+      (bfs D V u i).card ≤ w i := by
     by_cases full : i ≤ ws.length
     · exact (exactWidth i1 full).le
     have eq : i=ws.length+1 := by omega

@@ -48,14 +48,14 @@ theorem schedule {F E law} (moves : Admissible F E law) (seed : State F) :
 
 /-- Each positive-to-negative switch is a failed single-vertex repair by
 that same surviving row at the normalized outgoing equalizer. -/
-theorem fails {q E V x c b y r} (hq : 2≤q) (free : QFree E V q)
-    (small : SmallerSmallRow q V.card) (pos : ∀i∈V,0≤x i)
-    (high : mass V x<c) (rows : ∀i∈V,WeightedSD.row q E V x i=c) (bv : b∈V)
-    (yv : y∈V) (rv : r∈V) (byArc : E b y=true) (miss : E b r=false) :
-    b∈V.erase y ∧ WeightedSD.row q E (V.erase y) (transferWeight x y r) b <
+theorem fails {q E V x c b y r} (hq : 2 ≤ q) (free : QFree E V q)
+    (small : SmallerSmallRow q V.card) (pos : ∀ i ∈ V, 0 ≤ x i)
+    (high : mass V x < c) (rows : ∀ i ∈ V, WeightedSD.row q E V x i = c) (bv : b ∈ V)
+    (yv : y ∈ V) (rv : r ∈ V) (byArc : E b y = true) (miss : E b r = false) :
+    b ∈ V.erase y ∧ WeightedSD.row q E (V.erase y) (transferWeight x y r) b <
       mass (V.erase y) (transferWeight x y r) := by
-  have br : b≠y := by rintro rfl; exact loopfree free (by omega) bv byArc
-  have yr : y≠r := by rintro rfl; simp_all
+  have br : b ≠ y := by rintro rfl; exact loopfree free (by omega) bv byArc
+  have yr : y ≠ r := by rintro rfl; simp_all
   have kept := mem_erase.mpr ⟨br,bv⟩
   exact ⟨kept,(EqualizerTransfer.classify hq free small pos high rows yv rv yr kept).1.mpr ⟨byArc,miss⟩⟩
 

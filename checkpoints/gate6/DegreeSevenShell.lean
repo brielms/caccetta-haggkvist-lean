@@ -316,8 +316,8 @@ noncomputable def secondShell (D : CH.Digraph) (W : Finset ℕ) (v : ℕ) :=
 private theorem profile_numbers {d b c : ℕ} (small : d ≤ 7)
     (cut : b + c + 3 ≤ 2 * d) (first : 3 * d + 1 ≤ d + 3 * b)
     (second : 3 * d + 1 ≤ d + b + 3 * c)
-    (capacity : d * d + b * (b + 3 - d) ≤ d * rowCap (d+b) d (b+3-d) +
-      b * rowCap (d+b) (b+3-d) (b+3-d)) :
+    (capacity : d * d + b * (b + 3 - d) ≤ d * rowCap (d + b) d (b + 3 - d) +
+      b * rowCap (d + b) (b + 3 - d) (b + 3 - d)) :
     (d = 6 ∧ b = 5) ∨ (d = 7 ∧ (b = 5 ∨ b = 6 ∨ b = 7 ∨ b = 8)) := by
   have upper : b ≤ 11 := by omega
   interval_cases d <;> interval_cases b <;> norm_num [rowCap] at *

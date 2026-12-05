@@ -98,10 +98,10 @@ theorem exitN_card {s z a : ℕ} {B : Finset ℕ} (hout : OutEq s G W) (ha : a �
   rw [e3, Finset.card_union_of_disjoint hdisj, Finset.filter_eq']
   by_cases h : G a z = true
   · have hz : z ∈ outN G W a := mem_outN.mpr ⟨hBW hzB, h⟩
-    rw [if_pos hz, if_pos h, Finset.card_singleton]
+    rw [ite_eq_left hz, ite_eq_left h, Finset.card_singleton]
     omega
   · have hz : z ∉ outN G W a := fun h' => h (mem_outN.mp h').2
-    rw [if_neg hz, if_neg h, Finset.card_empty]
+    rw [ite_eq_right hz, ite_eq_right h, Finset.card_empty]
     omega
 
 /-- `(†_r)` gives the redirect sets. -/
@@ -125,12 +125,12 @@ theorem exists_sel {s z : ℕ} {B X : Finset ℕ} (hout : OutEq s G W) (hBW : B 
     have hzX : z ∉ X := fun h' => hXW z h' (hBW hzB)
     rw [hcard a]
     by_cases h : G a z = true
-    · rw [if_pos h] at hc
+    · rw [ite_eq_left h] at hc
       have hsub : X ⊆ insert z X \ outN G B a := fun x hx =>
         Finset.mem_sdiff.mpr ⟨Finset.mem_insert_of_mem hx, fun h' => hXW x hx (hBW (mem_outN.mp h').1)⟩
       have := Finset.card_le_card hsub
       omega
-    · rw [if_neg h] at hc
+    · rw [ite_eq_right h] at hc
       have hsub : insert z X ⊆ insert z X \ outN G B a := by
         intro x hx
         refine Finset.mem_sdiff.mpr ⟨hx, fun h' => ?_⟩

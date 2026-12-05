@@ -7,8 +7,8 @@ open CHRuleCatalog ProjectedQuotaTransfer
 /-- A lower order only increases the credit available for the very same
 ball floor. The proof applies on arbitrary carriers and thins all rows
 on that carrier before marking any of their heads. -/
-theorem head_order_bound {q d h floor} (known : ∀t,t<floor → NoHost q t)
-    (window : HeadWindow (2*h) d q floor) : GuardedFamilyRules.OrderBound q d (2*h) := by
+theorem head_order_bound {q d h floor} (known : ∀ t, t < floor → NoHost q t)
+    (window : HeadWindow (2 * h) d q floor) : GuardedFamilyRules.OrderBound q d (2*h) := by
   have half : (2*h+1)/2=h := by omega
   unfold HeadWindow at window
   rw [half] at window
@@ -28,14 +28,14 @@ theorem head_order_bound {q d h floor} (known : ∀t,t<floor → NoHost q t)
 /-- A descendant may spend excess degree on deletion and reuse a
 smaller quota's two-radius argument at its own cutoff. -/
 @[ch_numeric_guard] def LowerHeadWindow (n r q floor : ℕ) : Prop :=
-  ∃d∈Icc 2 (min r (2*q)), ∃h∈Icc (3*d-1) (3*d),
-    n+d≤2*h+r ∧ HeadWindow (2*h) d q floor
+  ∃d ∈ Icc 2 (min r (2*q)), ∃h ∈ Icc (3*d-1) (3*d),
+    n+d ≤ 2*h+r ∧ HeadWindow (2*h) d q floor
 
 instance {n r q floor} : Decidable (LowerHeadWindow n r q floor) := by
   unfold LowerHeadWindow; infer_instance
 
 theorem lower_head_window {p : Input} {floor} (bad : Bad p)
-    (known : ∀t,t<floor → NoHost (cutoff p) t) : ¬LowerHeadWindow p.n p.s (cutoff p) floor := by
+    (known : ∀ t, t < floor → NoHost (cutoff p) t) : ¬LowerHeadWindow p.n p.s (cutoff p) floor := by
   rintro ⟨d,dm,h,_,width,win⟩
   exact GuardedFamilyRules.forbidden bad (head_order_bound known win)
     ⟨le_rfl,(mem_Icc.mp dm).2.trans (min_le_left ..),width⟩

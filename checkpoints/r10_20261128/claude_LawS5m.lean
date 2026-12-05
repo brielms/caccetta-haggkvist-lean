@@ -47,7 +47,7 @@ theorem far_level_pos {D : CH.Digraph} {V : Finset ℕ} {L Y : ℕ → Finset �
     (qY : ∀ ℓ, j ≤ ℓ → ℓ ≤ k - 1 → ∀ v ∈ Y ℓ, r ≤ (outN D V v).card)
     (coreFloor : ∀ m, j < m → m ≤ k - 1 →
       (β : ℤ) - ((k - m : ℕ) : ℤ) - suffixExcess L r m k ≤ ((Y m).card : ℤ))
-    (pos : ∀ v ∈ Y (k-1), ∀ n, Near D V y n v → n + 1 ≤ β → (outN D V v ∩ Y (k-1)).Nonempty) :
+    (pos : ∀ v ∈ Y (k - 1), ∀ n, Near D V y n v → n + 1 ≤ β → (outN D V v ∩ Y (k - 1)).Nonempty) :
     ∀ i ℓ, ℓ + i = k - 1 → j ≤ ℓ → ∀ v ∈ Y ℓ, ∀ n, Near D V y n v →
       ((β : ℤ) - (n : ℤ) - (i : ℤ) - suffixExcess L r ℓ k ≤ ((above (h ℓ) (Y ℓ) v).card : ℤ)) ∧
       (1 ≤ i → (β : ℤ) - (n : ℤ) - (i : ℤ) - suffixExcess L r ℓ k ≤ ((outN D V v ∩ Y ℓ).card : ℤ)) := by
@@ -123,7 +123,7 @@ theorem clean_reach {D : CH.Digraph} {V : Finset ℕ} {L Y : ℕ → Finset ℕ}
     {r k β y j C : ℕ} (h : ℕ → ℕ → ℕ)
     (jk : j + 2 ≤ k)
     (hr : ∀ ℓ, j ≤ ℓ → ℓ ≤ k - 1 → ∀ u ∈ Y ℓ, ∀ w ∈ Y ℓ, D u w = true → h ℓ u < h ℓ w)
-    (YL : ∀ ℓ, j ≤ ℓ → ℓ ≤ k - 1 → Y ℓ ⊆ L ℓ) (YV : Y (k-1) ⊆ V)
+    (YL : ∀ ℓ, j ≤ ℓ → ℓ ≤ k - 1 → Y ℓ ⊆ L ℓ) (YV : Y (k - 1) ⊆ V)
     (Ycl : ∀ ℓ, j ≤ ℓ → ℓ ≤ k - 1 → ∀ v ∈ Y ℓ, outN D V v ⊆ Y ℓ ∪ L (ℓ + 1))
     (qY : ∀ ℓ, j ≤ ℓ → ℓ ≤ k - 1 → ∀ v ∈ Y ℓ, r ≤ (outN D V v).card)
     (coreFloor : ∀ m, j < m → m ≤ k - 1 →
@@ -322,7 +322,7 @@ theorem reach (H : UP D V L q r k u) {C : ℕ}
   · subst e
     obtain ⟨σ, σR, nσ, sk⟩ := Rch_sink (P := coreY D V L j) ((filter_subset _ _).trans (H.sub j)) (hh j j1 tk) yY
     refine ⟨σ, Rch_sub σR, ?_, clean σ (Rch_sub σR) sk⟩
-    rw [if_neg (lt_irrefl j)]
+    rw [ite_eq_right (lt_irrefl j)]
     refine nσ.mono ?_
     have := card_le_card (Rch_sub (D := D) (P := coreY D V L j) (w := y))
     have := H.core_card j1 tk
@@ -349,14 +349,14 @@ theorem reach (H : UP D V L q r k u) {C : ℕ}
         omega)
       (by have := H.core_card j1 (by omega); omega)
     rw [show t + 1 - 1 = t by omega] at σY sk
-    exact ⟨σ, σY, by rw [if_pos lt]; exact nσ, clean σ σY sk⟩
+    exact ⟨σ, σY, by rw [ite_eq_left lt]; exact nσ, clean σ σY sk⟩
 
 /-- **The general fan lemma (unit-excess prefixes).** A vertex `c ∈ L P` with a core head `w` in a lower
 layer `L j`: under `Inv (P-1)`, `Flo (P-1)` and the range condition, `w` reaches within `r - 1` a clean core
 vertex `σ` of `L (P-1)` that misses `c`; hence `L P` has width `r + 1` and `σ` points to all of `L P \ {c}`. -/
 theorem fan (H : UP D V L q r k u) {C : ℕ}
     (rng : (C : ℤ) + ((k - 2 : ℕ) : ℤ) + suffixExcess L r 0 k ≤ r) (big : 2 * (r + 1) ≤ C * (C + 1))
-    {P c w j : ℕ} (P2 : 2 ≤ P) (Pk : P ≤ k - 1) (inv : Inv D V L (P-1)) (flo : Flo D V L r (P-1))
+    {P c w j : ℕ} (P2 : 2 ≤ P) (Pk : P ≤ k - 1) (inv : Inv D V L (P - 1)) (flo : Flo D V L r (P - 1))
     (cm : c ∈ L P) (wo : w ∈ outN D V c) (j1 : 1 ≤ j) (jP : j ≤ P - 1) (wY : w ∈ coreY D V L j) :
     ∃ σ ∈ coreY D V L (P-1), Near D V w (r-1) σ ∧ ¬ D σ c = true ∧ (L P).card = r + 1 ∧
       ∀ x ∈ L P, x ≠ c → D σ x = true := by
@@ -368,7 +368,7 @@ theorem fan (H : UP D V L q r k u) {C : ℕ}
   obtain ⟨σ, σY, nσ, hσ⟩ : ∃ σ ∈ coreY D V L (P-1), Near D V w (r-1) σ ∧ outN D V σ ⊆ L P := by
     rcases lt_or_eq_of_le jP with lt | e
     · obtain ⟨σ, σY, nσ, hσ⟩ := H.reach rng big (t := P-1) (by omega) (by omega) inv flo j1 (by omega) wY
-      rw [if_pos lt] at nσ
+      rw [ite_eq_left lt] at nσ
       rw [show P - 1 + 1 = P by omega] at hσ
       exact ⟨σ, σY, nσ, hσ⟩
     · subst e
@@ -412,7 +412,7 @@ theorem fan (H : UP D V L q r k u) {C : ℕ}
 theorem noLower (H : UP D V L q r k u) {C : ℕ}
     (rng : (C : ℤ) + ((k - 2 : ℕ) : ℤ) + suffixExcess L r 0 k ≤ r) (big : 2 * (r + 1) ≤ C * (C + 1))
     (zone : ∀ ℓ, 1 ≤ ℓ → ℓ ≤ k - 1 → (L ℓ).card = r + 1 → k + 1 + r ≤ ℓ + q)
-    {P x c ℓ : ℕ} (Pk : P ≤ k - 1) (inv : Inv D V L (P-1)) (flo : Flo D V L r (P-1))
+    {P x c ℓ : ℕ} (Pk : P ≤ k - 1) (inv : Inv D V L (P - 1)) (flo : Flo D V L r (P - 1))
     (xm : x ∈ L P) (l1 : 1 ≤ ℓ) (lP : ℓ < P) (cm : c ∈ L ℓ) (ct : c ∉ coreY D V L ℓ)
     (arc : D x c = true) : False := by
   have r3 := H.r3; have q3 := H.q3; have kq := H.kq
@@ -434,7 +434,7 @@ theorem noLower (H : UP D V L q r k u) {C : ℕ}
 theorem noInW (H : UP D V L q r k u) {C : ℕ}
     (rng : (C : ℤ) + ((k - 2 : ℕ) : ℤ) + suffixExcess L r 0 k ≤ r) (big : 2 * (r + 1) ≤ C * (C + 1))
     (zone : ∀ ℓ, 1 ≤ ℓ → ℓ ≤ k - 1 → (L ℓ).card = r + 1 → k + 1 + r ≤ ℓ + q)
-    {P x c : ℕ} (P1 : 1 ≤ P) (Pk : P ≤ k - 1) (inv : Inv D V L (P-1)) (flo : Flo D V L r (P-1))
+    {P x c : ℕ} (P1 : 1 ≤ P) (Pk : P ≤ k - 1) (inv : Inv D V L (P - 1)) (flo : Flo D V L r (P - 1))
     (xm : x ∈ L P) (cm : c ∈ L P) (ct : c ∉ coreY D V L P) (arc : D x c = true) : False := by
   have r3 := H.r3; have q3 := H.q3; have kq := H.kq
   obtain ⟨w, wo, j, j1, jl, wj⟩ := H.tail_back P1 (by omega) cm ct
@@ -454,7 +454,7 @@ theorem noInW (H : UP D V L q r k u) {C : ℕ}
 theorem tail_core (H : UP D V L q r k u) {C : ℕ}
     (rng : (C : ℤ) + ((k - 2 : ℕ) : ℤ) + suffixExcess L r 0 k ≤ r) (big : 2 * (r + 1) ≤ C * (C + 1))
     (zone : ∀ ℓ, 1 ≤ ℓ → ℓ ≤ k - 1 → (L ℓ).card = r + 1 → k + 1 + r ≤ ℓ + q)
-    {P c : ℕ} (P1 : 1 ≤ P) (Pk : P ≤ k - 1) (inv : Inv D V L (P-1)) (flo : Flo D V L r (P-1))
+    {P c : ℕ} (P1 : 1 ≤ P) (Pk : P ≤ k - 1) (inv : Inv D V L (P - 1)) (flo : Flo D V L r (P - 1))
     (cm : c ∈ L P) (ct : c ∉ coreY D V L P) :
     ∃ w ∈ outN D V c, ∃ j, 1 ≤ j ∧ j < P ∧ w ∈ coreY D V L j := by
   obtain ⟨w, wo, j, j1, jl, wj⟩ := H.tail_back P1 (by omega) cm ct
@@ -466,7 +466,7 @@ theorem tail_core (H : UP D V L q r k u) {C : ℕ}
 theorem deep_kill (H : UP D V L q r k u) {C : ℕ}
     (rng : (C : ℤ) + ((k - 2 : ℕ) : ℤ) + suffixExcess L r 0 k ≤ r) (big : 2 * (r + 1) ≤ C * (C + 1))
     (zone : ∀ ℓ, 1 ≤ ℓ → ℓ ≤ k - 1 → (L ℓ).card = r + 1 → k + 1 + r ≤ ℓ + q)
-    {P ca cb cc wa ja : ℕ} (Pk : P ≤ k - 1) (inv : Inv D V L (P-1)) (flo : Flo D V L r (P-1))
+    {P ca cb cc wa ja : ℕ} (Pk : P ≤ k - 1) (inv : Inv D V L (P - 1)) (flo : Flo D V L r (P - 1))
     (cam : ca ∈ L P) (cbm : cb ∈ L P) (ccm : cc ∈ L P)
     (tb : cb ∉ coreY D V L P) (tc : cc ∉ coreY D V L P)
     (nab : ca ≠ cb) (nac : ca ≠ cc) (nbc : cb ≠ cc)
@@ -504,10 +504,10 @@ theorem deep_kill (H : UP D V L q r k u) {C : ℕ}
 /-- Three tails of `L P` with back heads in the core of `L (P-1)` are impossible: their reach sets in
 that core are pairwise disjoint, so two of them are small, and their sinks close a short cycle. -/
 theorem mutual3 (H : UP D V L q r k u) {P c1 c2 c3 w1 w2 w3 : ℕ} (P2 : 2 ≤ P) (Pk : P ≤ k - 1)
-    (inv : Inv D V L (P-1)) (wide : (L P).card = r + 1)
+    (inv : Inv D V L (P - 1)) (wide : (L P).card = r + 1)
     (c1m : c1 ∈ L P) (c2m : c2 ∈ L P) (c3m : c3 ∈ L P) (n12 : c1 ≠ c2) (n13 : c1 ≠ c3) (n23 : c2 ≠ c3)
     (w1o : w1 ∈ outN D V c1) (w2o : w2 ∈ outN D V c2) (w3o : w3 ∈ outN D V c3)
-    (w1Y : w1 ∈ coreY D V L (P-1)) (w2Y : w2 ∈ coreY D V L (P-1)) (w3Y : w3 ∈ coreY D V L (P-1)) :
+    (w1Y : w1 ∈ coreY D V L (P - 1)) (w2Y : w2 ∈ coreY D V L (P - 1)) (w3Y : w3 ∈ coreY D V L (P - 1)) :
     False := by
   classical
   have r3 := H.r3; have q3 := H.q3; have kq := H.kq
@@ -587,7 +587,7 @@ theorem mutual3 (H : UP D V L q r k u) {P c1 c2 c3 w1 w2 w3 : ℕ} (P2 : 2 ≤ P
 theorem floor (H : UP D V L q r k u) {C : ℕ}
     (rng : (C : ℤ) + ((k - 2 : ℕ) : ℤ) + suffixExcess L r 0 k ≤ r) (big : 2 * (r + 1) ≤ C * (C + 1))
     (zone : ∀ ℓ, 1 ≤ ℓ → ℓ ≤ k - 1 → (L ℓ).card = r + 1 → k + 1 + r ≤ ℓ + q)
-    {P : ℕ} (P1 : 1 ≤ P) (Pk : P ≤ k - 1) (inv : Inv D V L (P-1)) (flo : Flo D V L r (P-1)) :
+    {P : ℕ} (P1 : 1 ≤ P) (Pk : P ≤ k - 1) (inv : Inv D V L (P - 1)) (flo : Flo D V L r (P - 1)) :
     r ≤ (coreY D V L P).card + 1 := by
   classical
   have r3 := H.r3
@@ -625,7 +625,7 @@ theorem floor (H : UP D V L q r k u) {C : ℕ}
 theorem inv_step (H : UP D V L q r k u) {C : ℕ}
     (rng : (C : ℤ) + ((k - 2 : ℕ) : ℤ) + suffixExcess L r 0 k ≤ r) (big : 2 * (r + 1) ≤ C * (C + 1))
     (zone : ∀ ℓ, 1 ≤ ℓ → ℓ ≤ k - 1 → (L ℓ).card = r + 1 → k + 1 + r ≤ ℓ + q)
-    {P : ℕ} (P1 : 1 ≤ P) (Pk : P ≤ k - 1) (inv : Inv D V L (P-1)) (flo : Flo D V L r (P-1)) :
+    {P : ℕ} (P1 : 1 ≤ P) (Pk : P ≤ k - 1) (inv : Inv D V L (P - 1)) (flo : Flo D V L r (P - 1)) :
     Inv D V L P ∧ Flo D V L r P := by
   refine ⟨fun ℓ m l1 lm mP => ?_, fun ℓ l1 lP => ?_⟩
   · rcases (show m ≤ P - 1 ∨ m = P by omega) with h | h
@@ -657,7 +657,7 @@ theorem inv_all (H : UP D V L q r k u) {C : ℕ}
 core vertex of `L j'`, `1 ≤ j' ≤ k - 2`). -/
 theorem esc (H : UP D V L q r k u) {C : ℕ}
     (rng : (C : ℤ) + ((k - 2 : ℕ) : ℤ) + suffixExcess L r 0 k ≤ r) (big : 2 * (r + 1) ≤ C * (C + 1))
-    (flo : Flo D V L r (k-1))
+    (flo : Flo D V L r (k - 1))
     {a y' d j' : ℕ} (j1 : 1 ≤ j') (jk : j' ≤ k - 2) (ym : y' ∈ coreY D V L j')
     (wk : Walk D V a y' d) (d1 : 1 ≤ d) (d2 : d ≤ 2) :
     ∃ (j'' y'' d' β C' : ℕ), 1 ≤ j'' ∧ j'' ≤ k - 2 ∧ y'' ∈ coreY D V L j'' ∧

@@ -28,9 +28,9 @@ theorem common_head_pair_count {D : CH.Digraph} {M T H : Finset ℕ}
     have hn : 0 ≤ ∑ r ∈ inN D M z, if D b r = true then p b else 0 :=
       sum_nonneg (fun _ _ => by split_ifs <;> positivity)
     by_cases h : outN D M b ∩ inN D M z = ∅
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       linarith
-    · rw [if_neg h, add_zero]
+    · rw [ite_eq_right h, add_zero]
       obtain ⟨r, hr⟩ := Finset.nonempty_iff_ne_empty.mpr h
       obtain ⟨hrb, hrz⟩ := mem_inter.mp hr
       have hs := single_le_sum (f := fun r => if D b r = true then p b else 0)

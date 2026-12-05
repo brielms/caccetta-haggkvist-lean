@@ -16,7 +16,7 @@ theorem arc_core_pressure_dichotomy {q : ℕ} (hq : 3 ≤ q)
     (∃ v ∈ V, 1+q*(outN D V v).card < V.card) ∨
     ∃ r : ℕ, 1 ≤ r ∧ ∃ h : V, V.card=q*r+1 ∧
       (outN D V h).card=r+1 ∧
-      (∀ i : V, i≠h → (outN D V i).card=r) ∧
+      (∀ i : V, i ≠ h → (outN D V i).card=r) ∧
       ∀ i : V, H i h=1/(q : ℝ) := by
   let : Nonempty V := ⟨⟨hV.choose,hV.choose_spec⟩⟩
   by_cases hn : ∃ v ∈ V, 1+q*(outN D V v).card < V.card
@@ -51,7 +51,7 @@ theorem real_unit_column_rational {q : ℕ} (hq : 2 ≤ q)
   have hdet : (realMatrix q D V).det ≠ 0 := by
     change ((Rat.castHom ℝ).mapMatrix (rationalMatrix q A)).det ≠ 0
     rw [← RingHom.map_det]
-    change ((rationalMatrix q A).det : ℝ)≠0
+    change ((rationalMatrix q A).det : ℝ) ≠ 0
     exact_mod_cast rational_det_ne_zero hq A
   have hu : IsUnit (realMatrix q D V) :=
     (Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hdet)
@@ -66,8 +66,8 @@ theorem real_unit_column_rational {q : ℕ} (hq : 2 ≤ q)
 
 theorem exact_arc_threshold_pair {q : ℕ} (hq : 2 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} {H : Matrix V V ℝ}
-    (hH : CommonInverse (realMatrix q D V) H) (h v : V) (hav : D h v=true)
-    (ht : (q : ℝ)*H v h=1) :
+    (hH : CommonInverse (realMatrix q D V) H) (h v : V) (hav : D h v = true)
+    (ht : (q : ℝ) * H v h = 1) :
     ∃ p : ℕ → ℚ, (∀ i ∈ V, 0 < p i) ∧ mass V p=1 ∧
       (∀ i ∈ V, col q (eraseArc D h v) V p i=1) ∧
       (∀ i : V, (p i : ℝ)=inverseRowLaw H v i) := by
@@ -103,7 +103,7 @@ theorem exact_arc_threshold_pair {q : ℕ} (hq : 2 ≤ q)
 
 theorem erase_actual_arc_not_sat {q : ℕ} (hq : 1 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} (hf : QFree D V q)
-    (h v : V) (hav : D h v=true) : ¬ Sat q (eraseArc D h v) V := by
+    (h v : V) (hav : D h v = true) : ¬ Sat q (eraseArc D h v) V := by
   intro hs
   have hb := hs v v.property h h.property (by simp [eraseArc])
   obtain ⟨_,l,hl,hw⟩ := mem_ball.mp hb
@@ -115,8 +115,8 @@ theorem single_excess_deletion_pair {q : ℕ} (hq : 2 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} (hf : QFree D V q)
     (hcritical : ArcCritical q D V) {H : Matrix V V ℝ}
     (hH : CommonInverse (realMatrix q D V) H) {r : ℕ} (h : V)
-    (hn : V.card=q*r+1) (hdh : (outN D V h).card=r+1)
-    (hdegree : ∀ i : V, i≠h → (outN D V i).card=r)
+    (hn : V.card = q * r+1) (hdh : (outN D V h).card = r + 1)
+    (hdegree : ∀ i : V, i ≠ h → (outN D V i).card=r)
     (hcolumn : ∀ i : V, H i h=1/(q : ℝ)) (v : V) (hav : D h v=true) :
     QFree (eraseArc D h v) V q ∧ SmallRow q (eraseArc D h v) V ∧
     ¬ Sat q (eraseArc D h v) V ∧
@@ -126,11 +126,11 @@ theorem single_excess_deletion_pair {q : ℕ} (hq : 2 ≤ q)
     ∃ p : ℕ → ℚ, (∀ i ∈ V, 0 < p i) ∧ mass V p=1 ∧
       (∀ i ∈ V, col q (eraseArc D h v) V p i=1) ∧
       (∀ i : V, (p i : ℝ)=inverseRowLaw H v i) := by
-  have hn0 : V.card≠0 := by omega
-  have hnR : (V.card : ℚ)≠0 := by exact_mod_cast hn0
-  have hqR : (q : ℝ)≠0 := by exact_mod_cast (show q≠0 by omega)
+  have hn0 : V.card ≠ 0 := by omega
+  have hnR : (V.card : ℚ) ≠ 0 := by exact_mod_cast hn0
+  have hqR : (q : ℝ) ≠ 0 := by exact_mod_cast (show q ≠ 0 by omega)
   have ht : (q : ℝ)*H v h=1 := by rw [hcolumn]; field_simp
-  have hdel (i : ℕ) (hi : i∈V) : (outN (eraseArc D h v) V i).card=r := by
+  have hdel (i : ℕ) (hi : i ∈ V) : (outN (eraseArc D h v) V i).card=r := by
     by_cases he : i=h
     · subst i
       have hs : outN (eraseArc D h v) V h=(outN D V h).erase v := by
@@ -166,11 +166,11 @@ theorem single_excess_deletion_pair {q : ℕ} (hq : 2 ≤ q)
 /-- Two distinct exact deletions cannot both have uniform column laws. -/
 theorem two_deletions_not_both_uniform {q : ℕ} (hq : 0 < q)
     {D : CH.Digraph} {V : Finset ℕ} (h v w : V)
-    (hv : D h v=true) (hw : D h w=true) (hvw : v≠w)
+    (hv : D h v = true) (hw : D h w = true) (hvw : v ≠ w)
     (p t : ℕ → ℚ)
-    (hp : ∀ i∈V, col q (eraseArc D h v) V p i=1)
-    (ht : ∀ i∈V, col q (eraseArc D h w) V t i=1) :
-    (¬ ∀ i∈V, p i=1/(V.card : ℚ)) ∨ (¬ ∀ i∈V, t i=1/(V.card : ℚ)) := by
+    (hp : ∀ i ∈ V, col q (eraseArc D h v) V p i = 1)
+    (ht : ∀ i ∈ V, col q (eraseArc D h w) V t i = 1) :
+    (¬ ∀ i ∈ V, p i=1/(V.card : ℚ)) ∨ (¬ ∀ i ∈ V, t i=1/(V.card : ℚ)) := by
   by_contra hn
   push Not at hn
   obtain ⟨hpu,htu⟩ := hn
@@ -207,7 +207,7 @@ theorem two_deletions_not_both_uniform {q : ℕ} (hq : 0 < q)
     simp only [apply_ite] at hc
     push_cast at hc
     exact hc
-  have hvwN : (v : ℕ)≠w := fun he => hvw (Subtype.ext he)
+  have hvwN : (v : ℕ) ≠ w := fun he => hvw (Subtype.ext he)
   have he := realCol_eraseArc (q := q) (p := a) h.property hv (z := v)
   have he' := realCol_eraseArc (q := q) (p := a) h.property hw (z := v)
   simp only [hvR,hwR,ite_true,hvwN,ite_false,add_zero] at he he'
@@ -222,18 +222,18 @@ theorem single_excess_nonuniform_deletion {q : ℕ} (hq : 2 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} (hf : QFree D V q)
     (hcritical : ArcCritical q D V) {H : Matrix V V ℝ}
     (hH : CommonInverse (realMatrix q D V) H) {r : ℕ} (hr : 1 ≤ r) (h : V)
-    (hn : V.card=q*r+1) (hdh : (outN D V h).card=r+1)
-    (hdegree : ∀ i : V, i≠h → (outN D V i).card=r)
+    (hn : V.card = q * r+1) (hdh : (outN D V h).card = r + 1)
+    (hdegree : ∀ i : V, i ≠ h → (outN D V i).card=r)
     (hcolumn : ∀ i : V, H i h=1/(q : ℝ)) :
     ∃ v : V, D h v=true ∧ QFree (eraseArc D h v) V q ∧
       SmallRow q (eraseArc D h v) V ∧ ¬ Sat q (eraseArc D h v) V ∧
-      (∀ i∈V, row q (eraseArc D h v) V (fun _ => 1/(V.card : ℚ)) i=1) ∧
+      (∀ i ∈ V, row q (eraseArc D h v) V (fun _ => 1/(V.card : ℚ)) i=1) ∧
       mass V (fun _ => 1/(V.card : ℚ))=1 ∧
-      (∀ i∈V, 0 < (1/(V.card : ℚ))) ∧
-      ∃ p : ℕ → ℚ, (∀ i∈V, 0 < p i) ∧ mass V p=1 ∧
-        (∀ i∈V, col q (eraseArc D h v) V p i=1) ∧
+      (∀ i ∈ V, 0 < (1/(V.card : ℚ))) ∧
+      ∃ p : ℕ → ℚ, (∀ i ∈ V, 0 < p i) ∧ mass V p=1 ∧
+        (∀ i ∈ V, col q (eraseArc D h v) V p i=1) ∧
         (∀ i : V, (p i : ℝ)=inverseRowLaw H v i) ∧
-        ¬ ∀ i∈V, p i=1/(V.card : ℚ) := by
+        ¬ ∀ i ∈ V, p i=1/(V.card : ℚ) := by
   obtain ⟨v,hv,w,hw,hvw⟩ := one_lt_card.mp (by omega : 1 < (outN D V h).card)
   obtain ⟨hvV,hav⟩ := mem_outN.mp hv
   obtain ⟨hwV,haw⟩ := mem_outN.mp hw
@@ -254,16 +254,16 @@ theorem arc_core_negative_pressure_or_unequal_boundary {q : ℕ} (hq : 3 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} (hV : V.Nonempty)
     (hf : QFree D V q) (hcritical : ArcCritical q D V)
     {H : Matrix V V ℝ} (hH : CommonInverse (realMatrix q D V) H) :
-    (∃ v∈V, 1+q*(outN D V v).card < V.card) ∨
+    (∃ v ∈ V, 1+q*(outN D V v).card < V.card) ∨
     ∃ h v : V, D h v=true ∧ QFree (eraseArc D h v) V q ∧
       SmallRow q (eraseArc D h v) V ∧ ¬ Sat q (eraseArc D h v) V ∧
-      (∀ i∈V, row q (eraseArc D h v) V (fun _ => 1/(V.card : ℚ)) i=1) ∧
+      (∀ i ∈ V, row q (eraseArc D h v) V (fun _ => 1/(V.card : ℚ)) i=1) ∧
       mass V (fun _ => 1/(V.card : ℚ))=1 ∧
-      (∀ i∈V, 0 < (1/(V.card : ℚ))) ∧
-      ∃ p : ℕ → ℚ, (∀ i∈V, 0 < p i) ∧ mass V p=1 ∧
-        (∀ i∈V, col q (eraseArc D h v) V p i=1) ∧
+      (∀ i ∈ V, 0 < (1/(V.card : ℚ))) ∧
+      ∃ p : ℕ → ℚ, (∀ i ∈ V, 0 < p i) ∧ mass V p=1 ∧
+        (∀ i ∈ V, col q (eraseArc D h v) V p i=1) ∧
         (∀ i : V, (p i : ℝ)=inverseRowLaw H v i) ∧
-        ¬ ∀ i∈V, p i=1/(V.card : ℚ) := by
+        ¬ ∀ i ∈ V, p i=1/(V.card : ℚ) := by
   rcases arc_core_pressure_dichotomy hq hV hf hcritical hH with hn | ⟨r,hr,h,hn,hdh,hd,hc⟩
   · exact Or.inl hn
   · exact Or.inr ⟨h,single_excess_nonuniform_deletion (by omega) hf hcritical hH hr h hn hdh hd hc⟩
@@ -279,17 +279,17 @@ theorem arcCritical_reverse_of_commonInverse {q : ℕ} {D : CH.Digraph} {V : Fin
 /-- A single exact threshold supplies both actual rational unit laws. -/
 theorem exact_arc_threshold_two_laws {q : ℕ} (hq : 2 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} {H : Matrix V V ℝ}
-    (hH : CommonInverse (realMatrix q D V) H) (u v : V) (huv : D u v=true)
-    (ht : (q : ℝ)*H v u=1) :
-    ∃ a p : ℕ → ℚ, (∀ i∈V, 0<a i) ∧ mass V a=1 ∧
-      (∀ i∈V, row q (eraseArc D u v) V a i=1) ∧
+    (hH : CommonInverse (realMatrix q D V) H) (u v : V) (huv : D u v = true)
+    (ht : (q : ℝ) * H v u = 1) :
+    ∃ a p : ℕ → ℚ, (∀ i ∈ V, 0<a i) ∧ mass V a=1 ∧
+      (∀ i ∈ V, row q (eraseArc D u v) V a i=1) ∧
       (∀ i : V, (a i : ℝ)=inverseRowLaw H.transpose u i) ∧
-      (∀ i∈V, 0<p i) ∧ mass V p=1 ∧
-      (∀ i∈V, col q (eraseArc D u v) V p i=1) ∧
+      (∀ i ∈ V, 0<p i) ∧ mass V p=1 ∧
+      (∀ i ∈ V, col q (eraseArc D u v) V p i=1) ∧
       (∀ i : V, (p i : ℝ)=inverseRowLaw H v i) := by
   obtain ⟨p,hp,hpm,hpc,hpi⟩ := exact_arc_threshold_pair hq hH u v huv ht
   obtain ⟨a,ha,ham,hac,hai⟩ := exact_arc_threshold_pair hq (commonInverse_reverse hH) v u huv ht
-  have har : ∀ i∈V, row q (eraseArc D u v) V a i=1 := by
+  have har : ∀ i ∈ V, row q (eraseArc D u v) V a i=1 := by
     simpa only [eraseArc_reverse,col,inW,row,outW] using hac
   exact ⟨a,p,ha,ham,har,hai,hp,hpm,hpc,hpi⟩
 
@@ -298,21 +298,21 @@ on one actual deletion. No girth, criticality, or IH is used. -/
 theorem exact_star_unequal_pair {q : ℕ} (hq : 2 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} {H : Matrix V V ℝ}
     (hH : CommonInverse (realMatrix q D V) H) (u v w : V)
-    (huv : D u v=true) (huw : D u w=true) (hvw : v≠w)
-    (htv : (q : ℝ)*H v u=1) (htw : (q : ℝ)*H w u=1) :
+    (huv : D u v = true) (huw : D u w = true) (hvw : v ≠ w)
+    (htv : (q : ℝ) * H v u = 1) (htw : (q : ℝ) * H w u = 1) :
     ∃ j : V, (j=v ∨ j=w) ∧ D u j=true ∧ SmallRow q (eraseArc D u j) V ∧
-      ∃ a p : ℕ → ℚ, (∀ i∈V, 0<a i) ∧ mass V a=1 ∧
-        (∀ i∈V, row q (eraseArc D u j) V a i=1) ∧
+      ∃ a p : ℕ → ℚ, (∀ i ∈ V, 0<a i) ∧ mass V a=1 ∧
+        (∀ i ∈ V, row q (eraseArc D u j) V a i=1) ∧
         (∀ i : V, (a i : ℝ)=inverseRowLaw H.transpose u i) ∧
-        (∀ i∈V, 0<p i) ∧ mass V p=1 ∧
-        (∀ i∈V, col q (eraseArc D u j) V p i=1) ∧
-        (∀ i : V, (p i : ℝ)=inverseRowLaw H j i) ∧ ¬ ∀ i∈V, a i=p i := by
+        (∀ i ∈ V, 0<p i) ∧ mass V p=1 ∧
+        (∀ i ∈ V, col q (eraseArc D u j) V p i=1) ∧
+        (∀ i : V, (p i : ℝ)=inverseRowLaw H j i) ∧ ¬ ∀ i ∈ V, a i=p i := by
   obtain ⟨a,p,ha,ham,har,hai,hp,hpm,hpc,hpi⟩ := exact_arc_threshold_two_laws hq hH u v huv htv
   obtain ⟨b,t,hb,hbm,hbr,hbi,htt,htm,htc,hti⟩ := exact_arc_threshold_two_laws hq hH u w huw htw
   have hvs := (deletion_smallRow_iff hH u v huv).mpr htv.ge
   have hws := (deletion_smallRow_iff hH u w huw).mpr htw.ge
-  by_cases hap : ∀ i∈V, a i=p i
-  · have hbt : ¬ ∀ i∈V, b i=t i := by
+  by_cases hap : ∀ i ∈ V, a i=p i
+  · have hbt : ¬ ∀ i ∈ V, b i=t i := by
       intro he
       apply hvw
       apply inverseRowLaw_injective hH
@@ -332,16 +332,16 @@ explicitly nonsaturated. Its SmallRow law is constructed, not assumed. -/
 theorem exact_star_qfree_unequal_deletion {q : ℕ} (hq : 2 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} (hf : QFree D V q) {H : Matrix V V ℝ}
     (hH : CommonInverse (realMatrix q D V) H) (u v w : V)
-    (huv : D u v=true) (huw : D u w=true) (hvw : v≠w)
-    (htv : (q : ℝ)*H v u=1) (htw : (q : ℝ)*H w u=1) :
+    (huv : D u v = true) (huw : D u w = true) (hvw : v ≠ w)
+    (htv : (q : ℝ) * H v u = 1) (htw : (q : ℝ) * H w u = 1) :
     ∃ j : V, (j=v ∨ j=w) ∧ D u j=true ∧ QFree (eraseArc D u j) V q ∧
       SmallRow q (eraseArc D u j) V ∧ ¬ Sat q (eraseArc D u j) V ∧
-      ∃ a p : ℕ → ℚ, (∀ i∈V, 0<a i) ∧ mass V a=1 ∧
-        (∀ i∈V, row q (eraseArc D u j) V a i=1) ∧
+      ∃ a p : ℕ → ℚ, (∀ i ∈ V, 0<a i) ∧ mass V a=1 ∧
+        (∀ i ∈ V, row q (eraseArc D u j) V a i=1) ∧
         (∀ i : V, (a i : ℝ)=inverseRowLaw H.transpose u i) ∧
-        (∀ i∈V, 0<p i) ∧ mass V p=1 ∧
-        (∀ i∈V, col q (eraseArc D u j) V p i=1) ∧
-        (∀ i : V, (p i : ℝ)=inverseRowLaw H j i) ∧ ¬ ∀ i∈V, a i=p i := by
+        (∀ i ∈ V, 0<p i) ∧ mass V p=1 ∧
+        (∀ i ∈ V, col q (eraseArc D u j) V p i=1) ∧
+        (∀ i : V, (p i : ℝ)=inverseRowLaw H j i) ∧ ¬ ∀ i ∈ V, a i=p i := by
   obtain ⟨j,hj,huj,hs,hpair⟩ := exact_star_unequal_pair hq hH u v w huv huw hvw htv htw
   exact ⟨j,hj,huj,qfree_sub (eraseArc_sub D u j) hf,hs,
     erase_actual_arc_not_sat (by omega) hf u j huj,hpair⟩

@@ -15,8 +15,8 @@ theorem endpoint_five_seven : DotDegreeSeven.Endpoint 5 7 := by
 
 /-- Equivalent order floor, including orders below the endpoint. -/
 theorem five_free_ge36 {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V 5) (hm : ∀ v∈V,7≤(outN D V v).card) (hne : V.Nonempty) :
-    36≤V.card := by
+    (hf : QFree D V 5) (hm : ∀ v ∈ V, 7 ≤ (outN D V v).card) (hne : V.Nonempty) :
+    36 ≤ V.card := by
   have lo := five_free_ge35 hf hm hne
   by_contra! hi
   exact endpoint_five_seven D V hf hne (by omega) hm

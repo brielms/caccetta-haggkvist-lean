@@ -24,12 +24,12 @@ def DenseOK (a g e : ℕ) : Prop :=
 instance (a g e : ℕ) : Decidable (DenseOK a g e) := by unfold DenseOK; infer_instance
 
 theorem top_false_dense {a g e : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a)
-    (tc : Top a ((2*a+7)*(a+7)))
-    (order : MixedRadiusCompletion.Order (2*a+7) (a+7) ((2*a+7)*(a+7)))
+    (tc : Top a ((2 * a + 7) * (a + 7)))
+    (order : MixedRadiusCompletion.Order (2 * a + 7) (a + 7) ((2 * a + 7) * (a + 7)))
     (ok : DenseOK a g e)
-    {D : CH.Digraph} {V : Finset ℕ} (hf : QFree D V (2*a+7))
-    (hm : ∀ v ∈ V, a+7 ≤ (outN D V v).card) (ne : V.Nonempty)
-    (size : V.card = (2*a+7)*(a+7)) : False := by
+    {D : CH.Digraph} {V : Finset ℕ} (hf : QFree D V (2 * a + 7))
+    (hm : ∀ v ∈ V, a + 7 ≤ (outN D V v).card) (ne : V.Nonempty)
+    (size : V.card = (2 * a + 7) * (a + 7)) : False := by
   obtain ⟨hg, hcut, hret, htri, fin⟩ := ok
   have rig := top_rigid ha L tc hf hm size
   have pair : (a+3)+(a+4) ≤ 2*a+7 := by omega

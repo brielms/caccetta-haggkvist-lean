@@ -4,7 +4,7 @@ import checkpoints.shen_extension.InheritedProfileWindow
 namespace LeanCH.BR.ProjectedQuotaTransfer
 open Finset CHRuleCatalog GuardedProfileBudget
 
-def library_of_source_floor {floor} (source : ∀p : Input,Bad p → floor≤p.s) : QuotaLibrary :=
+def library_of_source_floor {floor} (source : ∀ p : Input,Bad p → floor ≤ p.s) : QuotaLibrary :=
   ⟨range floor,fun p bad mem=>Nat.not_lt_of_ge (source p bad) (mem_range.mp mem)⟩
 
 def completedLibrary := library_of_source_floor (fun _ bad=>replay_completed_floor bad)

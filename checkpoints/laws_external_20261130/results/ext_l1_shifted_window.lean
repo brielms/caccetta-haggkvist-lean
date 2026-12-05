@@ -9,7 +9,7 @@ the following layer is charged on both rows. -/
 theorem short_entry_price {D : CH.Digraph} {V C A B : Finset ℕ} {q g r i l a : ℕ} {F : ℕ → ℕ}
     (c : Circuit D V C q g F) (av : A ⊆ V) (aq : A.card ≤ q)
     (rows : ∀ x ∈ A, r ≤ (outN D V x).card ∧ outN D V x ⊆ A ∪ B)
-    (ig : i < g) (time : l+2 ≤ q) (am : a ∈ A) (walk : Walk D V (F i) a l) :
+    (ig : i < g) (time : l + 2 ≤ q) (am : a ∈ A) (walk : Walk D V (F i) a l) :
     2*r ≤ A.card+2*((B \ C).card+(g-q)+l) := by
   classical
   have pay (x : ℕ) (xm : x ∈ A) :
@@ -59,9 +59,9 @@ the cycle cannot spend its tiny off-cycle allowance by dropping below
 that minimum. The next-but-one layer must carry a full off-cycle row. -/
 theorem raised_small_fourth {D : CH.Digraph} {V C A B E T : Finset ℕ} {q g r h : ℕ} {F : ℕ → ℕ}
     (c : Circuit D V C q g F) (rows : Rows D V A B E T r)
-    (height : 3 ≤ h) (scale : 4*h ≤ r+5) (slack : r+h+1 ≤ q) (flat : A.card=r)
-    (en : r ≤ (E \ C).card+1) (last : (T \ C).card < r)
-    (reserve : g+(B \ C).card+(E \ C).card+3 ≤ q+h+r) : False := by
+    (height : 3 ≤ h) (scale : 4 * h ≤ r + 5) (slack : r + h + 1 ≤ q) (flat : A.card = r)
+    (en : r ≤ (E \ C).card + 1) (last : (T \ C).card < r)
+    (reserve : g + (B \ C).card + (E \ C).card + 3 ≤ q + h + r) : False := by
   classical
   let X := (B \ C) ∪ (E \ C)
   let S := B ∩ C

@@ -41,8 +41,8 @@ theorem transpose (D : CH.Digraph) (V P Z : Finset ℕ) (t : ℕ) :
 /-- Actual BFS version for every selection of top rows and every earlier
 history. The cost discounts the individual internal outdegree of each row. -/
 theorem terminal_pairs {D : CH.Digraph} {V Z : Finset ℕ} {u q r j : ℕ}
-    (free : QFree D V q) (hu : u ∈ V) (time : j+2 ≤ q)
-    (deg : ∀ x ∈ V, r ≤ (outN D V x).card) (zb : Z ⊆ bfs D V u (j+1)) :
+    (free : QFree D V q) (hu : u ∈ V) (time : j + 2 ≤ q)
+    (deg : ∀ x ∈ V, r ≤ (outN D V x).card) (zb : Z ⊆ bfs D V u (j + 1)) :
     let B := bfs D V u (j+1)
     let T := bfs D V u (j+2)
     (∑ z ∈ Z, (r-(T.card+(outN D B z).card))) ≤

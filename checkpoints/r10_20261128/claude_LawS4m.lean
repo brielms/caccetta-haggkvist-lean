@@ -84,9 +84,9 @@ theorem keep (H : WideU D V L q r k u) :
 `r - 1` points into `E`. Then `|L (k-1) \ E| ≥ r` and `y` reaches all of `L (k-1) \ E` within
 `r - 1`. -/
 theorem rw_reach (H : WideU D V L q r k u) {y j : ℕ} (j1 : 1 ≤ j) (jk : j ≤ k - 2)
-    (ym : y ∈ L j) (E : Finset ℕ) {v' p' : ℕ} (v'm : v' ∈ L (k-2)) (p'E : p' ∈ E)
-    (p'W : p' ∈ L (k-1)) (arc : D v' p' = true)
-    (nop : ∀ v ∈ L (k-2), ∀ n, n ≤ r - 1 → Walk D V y v n → ∀ e ∈ E, ¬ D v e = true) :
+    (ym : y ∈ L j) (E : Finset ℕ) {v' p' : ℕ} (v'm : v' ∈ L (k - 2)) (p'E : p' ∈ E)
+    (p'W : p' ∈ L (k - 1)) (arc : D v' p' = true)
+    (nop : ∀ v ∈ L (k - 2), ∀ n, n ≤ r - 1 → Walk D V y v n → ∀ e ∈ E, ¬ D v e = true) :
     r ≤ (L (k-1) \ E).card ∧ ∀ x ∈ L (k-1), x ∉ E → Near D V y (r-1) x := by
   classical
   have r3 := H.r3; have rq := H.rq; have kr := H.kr; have k3 := H.k3
@@ -149,7 +149,7 @@ theorem rw_reach (H : WideU D V L q r k u) {y j : ℕ} (j1 : 1 ≤ j) (jk : j �
   exact ⟨n0 + 1, by omega, wk0.snoc (mem_outN.mp this).1 (mem_outN.mp this).2⟩
 
 /-- A tail of `L (k-1)` has a back head in `L 1 … L (k-2)`. -/
-theorem tail_head (H : WideU D V L q r k u) {c : ℕ} (cm : c ∈ L (k-1))
+theorem tail_head (H : WideU D V L q r k u) {c : ℕ} (cm : c ∈ L (k - 1))
     (ct : ¬ outN D V c ⊆ L (k-1) ∪ L k) :
     ∃ w ∈ outN D V c, ∃ j, 1 ≤ j ∧ j ≤ k - 2 ∧ w ∈ L j := by
   have k3 := H.k3
@@ -165,8 +165,8 @@ theorem tail_head (H : WideU D V L q r k u) {c : ℕ} (cm : c ∈ L (k-1))
     · rw [e] at wj; exact wn (mem_union_right _ wj)
 
 /-- **F1 (slack `≥ 2`)**: no arc from `L (k-1) ∪ L k` into a tail of `L (k-1)`. -/
-theorem noIntoTail (H : WideU D V L q r k u) (q2 : r + 2 ≤ q) {c x : ℕ} (cm : c ∈ L (k-1))
-    (ct : ¬ outN D V c ⊆ L (k-1) ∪ L k) (xm : x ∈ L (k-1) ∪ L k) (arc : D x c = true) :
+theorem noIntoTail (H : WideU D V L q r k u) (q2 : r + 2 ≤ q) {c x : ℕ} (cm : c ∈ L (k - 1))
+    (ct : ¬ outN D V c ⊆ L (k-1) ∪ L k) (xm : x ∈ L (k - 1) ∪ L k) (arc : D x c = true) :
     False := by
   classical
   have r3 := H.r3; have kr := H.kr; have k3 := H.k3
@@ -194,7 +194,7 @@ theorem noIntoTail (H : WideU D V L q r k u) (q2 : r + 2 ≤ q) {c x : ℕ} (cm 
 
 /-- **Back heads one layer down (slack `≥ 2`)**: every back head of a vertex of `L (k-1)` lies in
 `L (k-2)` (`far_low` with `N = r` reaches every vertex of `L (k-2)`, the predecessor included). -/
-theorem tail_back (H : WideU D V L q r k u) (q2 : r + 2 ≤ q) {c w j : ℕ} (cm : c ∈ L (k-1))
+theorem tail_back (H : WideU D V L q r k u) (q2 : r + 2 ≤ q) {c w j : ℕ} (cm : c ∈ L (k - 1))
     (wo : w ∈ outN D V c) (j1 : 1 ≤ j) (jk : j ≤ k - 2) (wj : w ∈ L j) : j = k - 2 := by
   classical
   have r3 := H.r3; have kr := H.kr; have k3 := H.k3
@@ -225,7 +225,7 @@ theorem tail_back (H : WideU D V L q r k u) (q2 : r + 2 ≤ q) {c w j : ℕ} (cm
     (H.size (k-2) (by omega) le_rfl) xm z0 v' v'm)
 
 /-- A tail's back head lies in `L (k-2)` (slack `≥ 2`). -/
-theorem tail_headP (H : WideU D V L q r k u) (q2 : r + 2 ≤ q) {c : ℕ} (cm : c ∈ L (k-1))
+theorem tail_headP (H : WideU D V L q r k u) (q2 : r + 2 ≤ q) {c : ℕ} (cm : c ∈ L (k - 1))
     (ct : ¬ outN D V c ⊆ L (k-1) ∪ L k) : ∃ w ∈ outN D V c, w ∈ L (k-2) := by
   obtain ⟨w, wo, j, j1, jk, wj⟩ := H.tail_head cm ct
   have := H.tail_back q2 cm wo j1 jk wj
@@ -236,7 +236,7 @@ theorem tail_headP (H : WideU D V L q r k u) (q2 : r + 2 ≤ q) {c : ℕ} (cm : 
 disjoint (a common sink would miss both tails), so the two sinks are reached within `r - 2`
 together, and each points to the other tail: a closed walk of length `≤ r + 2`. -/
 theorem tail_unique (H : WideU D V L q r k u) (q2 : r + 2 ≤ q) {c1 c2 : ℕ}
-    (c1m : c1 ∈ L (k-1)) (c2m : c2 ∈ L (k-1))
+    (c1m : c1 ∈ L (k - 1)) (c2m : c2 ∈ L (k - 1))
     (t1 : ¬ outN D V c1 ⊆ L (k-1) ∪ L k) (t2 : ¬ outN D V c2 ⊆ L (k-1) ∪ L k) : c1 = c2 := by
   classical
   have r3 := H.r3; have kr := H.kr; have k3 := H.k3
@@ -360,7 +360,7 @@ theorem ntU_walk (H : WideC D V L q r m u) (q2 : r + 2 ≤ q) :
 /-- **Sink in `U`.** A start `y ∈ L j` (`1 ≤ j ≤ m-1`, not a tail of `U`) with no walk of length
 `≤ r + 1` into a nonempty `F ⊆ W` reaches, within `r - 1`, a vertex of `U` with all heads in `W \ F`. -/
 theorem usink (H : WideC D V L q r m u) {y j : ℕ} {F : Finset ℕ} (j1 : 1 ≤ j) (jm : j ≤ m - 1)
-    (yj : y ∈ L j) (ynt : j = m - 1 → outN D V y ⊆ L (m-1) ∪ L m)
+    (yj : y ∈ L j) (ynt : j = m - 1 → outN D V y ⊆ L (m - 1) ∪ L m)
     (FW : F ⊆ L m) (Fne : F.Nonempty)
     (hfar : ∀ f ∈ F, ∀ n, n ≤ r + 1 → ¬ Walk D V y f n) :
     ∃ s ∈ L (m-1), Near D V y (r-1) s ∧ outN D V s ⊆ L m \ F := by
@@ -467,7 +467,7 @@ theorem noInW (H : WideC D V L q r m u) {c t : ℕ} (cm : c ∈ L m)
 
 /-- No arc from the top `N` into a tail of `W` (slack `≥ 3`). -/
 theorem noNT (H : WideC D V L q r m u) (q3 : r + 3 ≤ q) {c z : ℕ} (cm : c ∈ L m)
-    (ct : ¬ outN D V c ⊆ L m ∪ L (m+1)) (zm : z ∈ L (m+1)) (arc : D z c = true) : False := by
+    (ct : ¬ outN D V c ⊆ L m ∪ L (m+1)) (zm : z ∈ L (m + 1)) (arc : D z c = true) : False := by
   have q2c := H.q2; have r3 := H.r3
   obtain ⟨p, pm, pz⟩ := H.predT z zm
   by_cases pc : p = c
@@ -485,7 +485,7 @@ close a walk of length `≤ r + 2`. -/
 theorem mutual3 (H : WideC D V L q r m u) {c1 c2 c3 w1 w2 w3 : ℕ} (c1m : c1 ∈ L m)
     (c2m : c2 ∈ L m) (c3m : c3 ∈ L m) (ne : c1 ≠ c2) (n13 : c1 ≠ c3) (n23 : c2 ≠ c3)
     (w1o : w1 ∈ outN D V c1) (w2o : w2 ∈ outN D V c2) (w3o : w3 ∈ outN D V c3)
-    (w1U : w1 ∈ L (m-1)) (w2U : w2 ∈ L (m-1)) (w3U : w3 ∈ L (m-1)) : False := by
+    (w1U : w1 ∈ L (m - 1)) (w2U : w2 ∈ L (m - 1)) (w3U : w3 ∈ L (m - 1)) : False := by
   classical
   have r3 := H.r3; have q2c := H.q2; have k3 := H.k3
   have q2 : r + 2 ≤ q := by omega
@@ -626,7 +626,7 @@ theorem tails_le_two (H : WideC D V L q r m u) :
   exact H.mutual3 c1W c2W c3W n12 n13 n23 w1o w2o w3o w1j w2j w3j
 
 /-- **F2 (slack `≥ 3`)**: no vertex of the top `N` has a head in `L 1 … L (m-1)`. -/
-theorem noDeep (H : WideC D V L q r m u) (q3 : r + 3 ≤ q) {z y j : ℕ} (zm : z ∈ L (m+1)) (yo : y ∈ outN D V z)
+theorem noDeep (H : WideC D V L q r m u) (q3 : r + 3 ≤ q) {z y j : ℕ} (zm : z ∈ L (m + 1)) (yo : y ∈ outN D V z)
     (j1 : 1 ≤ j) (jm : j ≤ m - 1) (yj : y ∈ L j) : False := by
   classical
   have r3 := H.r3; have q2c := H.q2; have k3 := H.k3; have kr := H.kr
@@ -718,7 +718,7 @@ end WideC
 Proof: `cv_inner_core2` with `T` = tails of `L m` (no in-arcs from `L m` by `noInW`, none from the top
 by `noNT`), F2 by `noDeep`. -/
 theorem lawS_C_slack3 {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r m u : ℕ}
-    (H : WideC D V L q r m u) (q3 : r + 3 ≤ q) (ne : (L (m+1)).Nonempty) :
+    (H : WideC D V L q r m u) (q3 : r + 3 ≤ q) (ne : (L (m + 1)).Nonempty) :
     ∃ z ∈ L (m+1), outN D V z ⊆ L (m+2) ∧ r ≤ (L (m+2)).card := by
   classical
   have r3 := H.r3; have kr := H.kr; have k3 := H.k3; have q2c := H.q2
@@ -785,7 +785,7 @@ theorem sE_val (H : WideC D V L q r m u) : ∀ d ℓ, ℓ + d = m →
     · have hc : (L (ℓ+1)).card = r + 1 := by rw [show ℓ + 1 = m - 1 by omega]; exact H.wide
       subst e; rw [hc]; push_cast; norm_num
     · have hc : (L (ℓ+1)).card = r := H.size (ℓ+1) (by omega) (by omega)
-      rw [hc, if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]; simp
+      rw [hc, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]; simp
 
 theorem sE_bounds (H : WideC D V L q r m u) {ℓ : ℕ} (hl : ℓ ≤ m) :
     0 ≤ ExtUniformFar.suffixExcess L r ℓ (m+1) ∧ ExtUniformFar.suffixExcess L r ℓ (m+1) ≤ 2 ∧
@@ -889,7 +889,7 @@ Proof: `ExtUniformFar.uniform_cv_step` with the cores `coreY` (non-tails); Core-
 back head of `U`'s tail; heads into tails of `W` escape through the tail's back head. -/
 theorem lawS_C_slack2 {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r m u : ℕ}
     (H : WideC D V L q r m u) (hR : 2 * (r + 1) ≤ (r - m - 1) * (r - m))
-    (ne : (L (m+1)).Nonempty) :
+    (ne : (L (m + 1)).Nonempty) :
     ∃ z ∈ L (m+1), outN D V z ⊆ L (m+2) ∧ r ≤ (L (m+2)).card := by
   have k3 := H.k3; have q2 := H.q2; have kr := H.kr; have r3 := H.r3
   have P : ExtUniformFar.ClosedCorePrefix D V L (coreY D V L) q r (m+1) u :=

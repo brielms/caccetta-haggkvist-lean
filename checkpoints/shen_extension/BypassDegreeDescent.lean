@@ -8,17 +8,17 @@ open Finset BRq2 BRq3 BR45 CHRuleCatalog BypassRepair
 /-- A paid host carries its physical enumeration to a literal counterexample
     child. Its own cutoff can decrease after the change in quota. -/
 theorem host_child (p : Input) {t : ℕ} {E : CH.Digraph} {U : Finset ℕ}
-    (pos : 0<t) (hq : 1≤cutoff p) (live : U.Nonempty) (size : U.card≤cutoff p*t)
-    (free : QFree E U (cutoff p)) (deg : ∀v∈U,t≤(outN E U v).card) :
-    ∃ c : Input, ∃ e : ℕ→ℕ, Child p c ∧ c.s=t ∧ c.n=U.card ∧ cutoff c≤cutoff p ∧
-      (∀i<c.n,e i∈U) ∧ (∀v∈U,∃i<c.n,e i=v) ∧ (∀i<c.n,∀j<c.n,e i=e j → i=j) ∧
+    (pos : 0 < t) (hq : 1 ≤ cutoff p) (live : U.Nonempty) (size : U.card ≤ cutoff p * t)
+    (free : QFree E U (cutoff p)) (deg : ∀ v ∈ U, t ≤ (outN E U v).card) :
+    ∃ c : Input, ∃ e : ℕ→ℕ, Child p c ∧ c.s=t ∧ c.n=U.card ∧ cutoff c ≤ cutoff p ∧
+      (∀i<c.n,e i ∈ U) ∧ (∀v ∈ U,∃i<c.n,e i=v) ∧ (∀i<c.n,∀j<c.n,e i=e j → i=j) ∧
       ∀i<c.n,∀j<c.n,c.D i j=E (e i) (e j) := by
   classical
-  have sub : U⊆range (U.sup id + 1) := fun v hv => mem_range.mpr
+  have sub : U ⊆ range (U.sup id + 1) := fun v hv => mem_range.mpr
     (Nat.lt_succ_of_le (le_sup (f:=id) hv))
   obtain ⟨e,_,inj,into,onto⟩ := CH.Side.sc_finset_enumeration sub
   let c : Input := ⟨U.card,t,fun i j=>E (e i) (e j)⟩
-  have cap : cutoff c≤cutoff p := by
+  have cap : cutoff c ≤ cutoff p := by
     have lim : U.card+t-1<(cutoff p+1)*t := by rw [Nat.add_mul,Nat.one_mul]; omega
     exact Nat.le_of_lt_succ ((Nat.div_lt_iff_lt_mul pos).mpr lim)
   have lift {i j k} (w : Walk c.D (range c.n) i j k) : Walk E U (e i) (e j) k := by
@@ -35,7 +35,7 @@ theorem host_child (p : Input) {t : ℕ} {E : CH.Digraph} {U : Finset ℕ}
   have minimum : CH.MinOutdegreeAtLeast c.D c.n c.s := by
     intro i hi
     let H := outN c.D (range c.n) i
-    have covers : outN E U (e i)⊆H.image e := by
+    have covers : outN E U (e i) ⊆ H.image e := by
       intro z hz
       obtain ⟨j,hj,rfl⟩ := onto z (outN_subset hz)
       exact mem_image.mpr ⟨j,mem_outN.mpr ⟨mem_range.mpr hj,(mem_outN.mp hz).2⟩,rfl⟩
@@ -52,7 +52,7 @@ theorem host_child (p : Input) {t : ℕ} {E : CH.Digraph} {U : Finset ℕ}
     the degree at that cutoff. A reduction of the cutoff may raise degree. -/
 private theorem terminal (p : Input) (bp : Bad p) :
     ∃c : Input, Relation.ReflTransGen Child p c ∧ Bad c ∧
-      ∀d : Input, Child c d → cutoff c≤cutoff d ∧ (cutoff c=cutoff d → c.s≤d.s) := by
+      ∀d : Input, Child c d → cutoff c ≤ cutoff d ∧ (cutoff c=cutoff d → c.s ≤ d.s) := by
   classical
   let Q := fun k => ∃c : Input, Relation.ReflTransGen Child p c ∧ Bad c ∧ cutoff c=k
   have nonempty : ∃k,Q k := ⟨_,p,.refl,bp,rfl⟩
@@ -71,11 +71,11 @@ private theorem terminal (p : Input) (bp : Bad p) :
 /-- The cutoff and degree comparison holds for every legal child of this
 particular selected input. -/
 structure MinimalChild (c : Input) : Prop where
-  compare : ∀ d : Input, Child c d → cutoff c≤cutoff d ∧ (cutoff c=cutoff d → c.s≤d.s)
+  compare : ∀ d : Input, Child c d → cutoff c ≤ cutoff d ∧ (cutoff c=cutoff d → c.s ≤ d.s)
 
 /-- Keep the comparison that selected the terminal input, together with
 the original root and its certified repair chain. -/
-theorem from_root_minimal (remaining : ∀root : Input,Bad root → ∀c : Input,
+theorem from_root_minimal (remaining : ∀ root : Input,Bad root → ∀c : Input,
     Relation.ReflTransGen Child root c → Bad c → ReducedCutoff c.n c.s →
     ¬OneLossCutoffDescent.Window c.n c.s (cutoff c) → NoHost (cutoff c) (c.s-1) →
     MinimalChild c → CH.HasDirectedCycleAtMost c.D c.n (cutoff c)) : CH.CaccettaHaggkvistConjecture := by
@@ -95,7 +95,7 @@ theorem from_root_minimal (remaining : ∀root : Input,Bad root → ∀c : Input
     obtain ⟨d,edge,_,_,_,_,less⟩ := SATBoundaryPilot.even_bad_descends bc
       (k:=cutoff c/2) (by omega) h.2 (by omega)
     exact (Nat.not_lt_of_ge (least d edge).1) less
-  have upper : cutoff c≤2*c.s-7 := by
+  have upper : cutoff c ≤ 2*c.s-7 := by
     obtain ⟨_,_,_,_⟩|⟨_,_⟩ := reg <;> omega
   have none : NoHost (cutoff c) (c.s-1) := by
     intro E U live room free deg
@@ -106,7 +106,7 @@ theorem from_root_minimal (remaining : ∀root : Input,Bad root → ∀c : Input
   exact bc.missing (remaining root original c (parentPath.trans path) bc ⟨upper,parity⟩ window none ⟨least⟩)
 
 /-- Original entry for consumers that use only the one-degree host exclusion. -/
-theorem from_root (remaining : ∀root : Input,Bad root → ∀c : Input,
+theorem from_root (remaining : ∀ root : Input,Bad root → ∀c : Input,
     Relation.ReflTransGen Child root c → Bad c → ReducedCutoff c.n c.s →
     ¬OneLossCutoffDescent.Window c.n c.s (cutoff c) → NoHost (cutoff c) (c.s-1) →
     CH.HasDirectedCycleAtMost c.D c.n (cutoff c)) : CH.CaccettaHaggkvistConjecture :=

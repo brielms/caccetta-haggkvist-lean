@@ -29,8 +29,8 @@ private theorem boundary_step (A : V → V → Prop) (S : Finset V) (k : ℕ) :
 /-- Weighted positive-ball growth on a graph with no closed walk of length
 at most q. The certificate is an exact polynomial inequality in d. -/
 theorem generalized_seymour_of_certificate [Nonempty V] {A : V → V → Prop} {q L m : ℕ}
-    {R d : ℝ} (free : ShortFree A q) (hm : 0 < m) (powBound : 2*m ≤ q) (Lq : L ≤ q)
-    (window : 2*m ≤ L+1) (hd : 1 < d) (scale : (d-1)*R = d)
+    {R d : ℝ} (free : ShortFree A q) (hm : 0 < m) (powBound : 2 * m ≤ q) (Lq : L ≤ q)
+    (window : 2 * m ≤ L + 1) (hd : 1 < d) (scale : (d - 1) * R = d)
     (cert : ShellCertificate m L d) (w : V → ℝ) (hw : ∀ i, 0 ≤ w i) :
     ∃ u, R * mass w (image A {u}) ≤ mass w (ball A L {u} \ {u}) := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show L ≠ 0 by omega)

@@ -7,8 +7,8 @@ open Finset BRq2 BRq3 BR45 R10WideTail
 /-- On the one-slack row, two distinct returning sources force full payment
 across a top of width at most the degree. The smaller reach is named first. -/
 theorem payment {D : CH.Digraph} {V P W Z F : Finset ℕ} {q r a b x y : ℕ}
-    (free : QFree D V q) (large : 4 ≤ r) (slack : r+1 ≤ q)
-    (ps : P ⊆ V) (ws : W ⊆ V) (zs : Z ⊆ V) (pw : P.card ≤ r) (ww : W.card = r+1)
+    (free : QFree D V q) (large : 4 ≤ r) (slack : r + 1 ≤ q)
+    (ps : P ⊆ V) (ws : W ⊆ V) (zs : Z ⊆ V) (pw : P.card ≤ r) (ww : W.card = r + 1)
     (zw : Z.card ≤ r) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (pk : ∀ v ∈ P, outN D V v ⊆ P ∪ W) (wk : ∀ v ∈ W, outN D V v ⊆ P ∪ (W ∪ Z))
     (zk : ∀ v ∈ Z, outN D V v ⊆ (P ∪ W) ∪ (Z ∪ F))
@@ -206,7 +206,7 @@ theorem source_layers {q r : ℕ} (X : ShenMinimumOrder.Source q r) {u : ℕ} (r
 
 /-- The two-source case on the native BFS at depth three. -/
 theorem on_source {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X.V)
-    (large : 4 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r+1 ≤ q) :
+    (large : 4 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r + 1 ≤ q) :
     let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
     (L 2).card = r+1 → (L 3).card ≤ r →
     2 ≤ ((L 2).filter (fun t => (outN X.D (L 1) t).Nonempty)).card → r ≤ (L 4).card := by

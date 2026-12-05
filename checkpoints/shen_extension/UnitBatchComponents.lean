@@ -80,7 +80,7 @@ def Step {q d U} (a b : Unit q d U) := ∃ P Y, Batch a P Y ∧ b.graph = edit a
 
 /-- A nonempty install must hit a parent whose original row was exactly full.
 If it hits just one, the result is an actual unit state with that parent short. -/
-theorem next {q d U} (O : Origin q (d+1)) (proper : U.card < O.V.card)
+theorem next {q d U} (O : Origin q (d + 1)) (proper : U.card < O.V.card)
     {a : Unit q d U} {P Y} (h : Batch a P Y) (hq : 2 ≤ q) (one : (tightCut a P).card ≤ 1) :
     (tightCut a P).card = 1 ∧ ∃ b : Unit q d U, Step a b ∧ b.graph = edit a P Y := by
   classical
@@ -121,7 +121,7 @@ theorem next {q d U} (O : Origin q (d+1)) (proper : U.card < O.V.card)
 /-- Maximize actual arcs over the reachable family, including its neutral
 loops. Every jointly repairable target set then costs at least as many cuts
 when at most one cut parent is tight. -/
-theorem component_cut_bound {q d U} (O : Origin q (d+1)) (proper : U.card < O.V.card)
+theorem component_cut_bound {q d U} (O : Origin q (d + 1)) (proper : U.card < O.V.card)
     (hq : 2 ≤ q) (start : Unit q d U) :
     ∃ a, Reach Step start a ∧
       (∀ b, Reach Step a b → arcs b.graph U ≤ arcs a.graph U) ∧
@@ -164,7 +164,7 @@ def CutBound {q d U} (a : Unit q d U) := ∀ P Y, Batch a P Y →
 
 /-- The same obstruction holds after every further neutral detour, however
 long. A loop can be traversed before taking the strict exit. -/
-theorem plateau {q d U} (O : Origin q (d+1)) (proper : U.card < O.V.card)
+theorem plateau {q d U} (O : Origin q (d + 1)) (proper : U.card < O.V.card)
     (hq : 2 ≤ q) (start : Unit q d U) :
     ∃ a, Reach Ascent start a ∧ ∀ b, Reach Ascent a b →
       arcs b.graph U = arcs a.graph U ∧ CutBound b := by
@@ -198,7 +198,7 @@ theorem plateau {q d U} (O : Origin q (d+1)) (proper : U.card < O.V.card)
 /-- A falsifiable certificate against a whole unit-state branch. It suffices
 to exhibit a profitable batch after some neutral or increasing itinerary
 from every possible state, including states with surplus rows. -/
-theorem exclude_by_escape {q d U} (O : Origin q (d+1)) (proper : U.card < O.V.card)
+theorem exclude_by_escape {q d U} (O : Origin q (d + 1)) (proper : U.card < O.V.card)
     (hq : 2 ≤ q) (start : Unit q d U)
     (escape : ∀ a, Reach Ascent start a → ∃ b, Reach Ascent a b ∧
       ∃ P Y, Batch b P Y ∧ (tightCut b P).card ≤ 1 ∧ P.card < Y.card) : False := by
@@ -209,7 +209,7 @@ theorem exclude_by_escape {q d U} (O : Origin q (d+1)) (proper : U.card < O.V.ca
 #print axioms plateau
 #print axioms exclude_by_escape
 
-theorem saturate {q d U} (O : Origin q (d+1)) (proper : U.card < O.V.card)
+theorem saturate {q d U} (O : Origin q (d + 1)) (proper : U.card < O.V.card)
     (a : Unit q d U) : ∃ b, Ascent a b ∧ BRsub.Sat q b.graph U := by
   obtain ⟨E,keep,safe,maximal⟩ := BRsub.exists_satQ a.free
   have rows (x) (hx : x ∈ U) : (outN a.graph U x).card ≤ (outN E U x).card := by
@@ -231,7 +231,7 @@ theorem saturate {q d U} (O : Origin q (d+1)) (proper : U.card < O.V.card)
 
 /-- Saturation and the obstruction to all further profitable itineraries
 hold together at one reachable state. -/
-theorem saturated_plateau {q d U} (O : Origin q (d+1)) (proper : U.card < O.V.card)
+theorem saturated_plateau {q d U} (O : Origin q (d + 1)) (proper : U.card < O.V.card)
     (hq : 2 ≤ q) (start : Unit q d U) :
     ∃ a, Reach Ascent start a ∧ BRsub.Sat q a.graph U ∧ ∀ b, Reach Ascent a b →
       arcs b.graph U = arcs a.graph U ∧ CutBound b := by
@@ -242,8 +242,8 @@ theorem saturated_plateau {q d U} (O : Origin q (d+1)) (proper : U.card < O.V.ca
     ⟨(stop b (link.trans pb)).1.trans (stop a link).1.symm,(stop b (link.trans pb)).2⟩⟩
 
 /-- Direct interface with the recursive capstone's proper one-unit state. -/
-theorem native_saturated_plateau {q d} (O : Origin q (d+1)) {st : State} (valid : Valid O st)
-    (proper : st.U.card < O.V.card) (hq : 2 ≤ q) (unit : DeficitLevels.total (d+1) st.H st.U = 1) :
+theorem native_saturated_plateau {q d} (O : Origin q (d + 1)) {st : State} (valid : Valid O st)
+    (proper : st.U.card < O.V.card) (hq : 2 ≤ q) (unit : DeficitLevels.total (d + 1) st.H st.U = 1) :
     ∃ start a : Unit q d st.U, start.graph = st.H ∧ Reach Ascent start a ∧
       BRsub.Sat q a.graph st.U ∧ ∀ b, Reach Ascent a b →
       arcs b.graph st.U = arcs a.graph st.U ∧ CutBound b := by

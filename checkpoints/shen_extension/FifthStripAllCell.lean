@@ -34,9 +34,9 @@ theorem cell_order {a : ℕ} (ha : 2 ≤ a) (cell : Cell a) :
 
 /-- A top cell excludes order `qs`. -/
 theorem cell_top {a : ℕ} (ha : 2 ≤ a) (cell : Cell a) (top : topCase a = true)
-    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2*a+7))
-    (deg : ∀ v ∈ V, a+7 ≤ (outN D V v).card) (ne : V.Nonempty)
-    (size : V.card = (2*a+7)*(a+7)) : False := by
+    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2 * a + 7))
+    (deg : ∀ v ∈ V, a + 7 ≤ (outN D V v).card) (ne : V.Nonempty)
+    (size : V.card = (2 * a + 7) * (a + 7)) : False := by
   have L := ledger_floors (by omega) cell.1
   obtain ⟨tc, par⟩ := cell.2.2 top
   rcases par with ev | ⟨g, -, e, -, ok⟩

@@ -9,7 +9,7 @@ Designated high rows retain their full quota. -/
 theorem degree_sum {D : CH.Digraph} {H P : Finset ℕ} {q r c : ℕ}
     (free : QFree D H q) (q1 : 1 ≤ q) (degree : ∀ v ∈ H, 2 ≤ (outN D H v).card)
     (sub : P ⊆ H) (high : ∀ v ∈ P, r ≤ (outN D H v).card)
-    (cap : H.card+1 ≤ 2*q+c) :
+    (cap : H.card + 1 ≤ 2 * q + c) :
     r*P.card + 2*(H \ P).card ≤ c*H.card := by
   classical
   have incoming (v) (vh : v ∈ H) : (inN D H v).card ≤ c := by
@@ -70,7 +70,7 @@ theorem test {D : CH.Digraph} {V P W Z F : Finset ℕ} {q r c t : ℕ}
 /-- At one or more units of slack, a unit-wide second layer pays with
 an arbitrarily wide third layer. -/
 theorem unit {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X.V)
-    (core : Core q X.V.card) (large : 5 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r+1 ≤ q) :
+    (core : Core q X.V.card) (large : 5 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r + 1 ≤ q) :
     let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
     (L 2).card = r+1 → r ≤ (L 4).card+1+((L 3).card-q) := by
   classical
@@ -112,7 +112,7 @@ theorem unit {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X.
 /-- Every wide second layer on the public minimum-order source now
 satisfies the depth-three payment law for every top width when r<q. -/
 theorem wide {q r : ℕ} (X : ShenMinimumOrder.Source q r) (reg : OutEq r X.D X.V)
-    (core : Core q X.V.card) (large : 5 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r+1 ≤ q) :
+    (core : Core q X.V.card) (large : 5 ≤ r) (u : ℕ) (root : u ∈ X.V) (slack : r + 1 ≤ q) :
     let L := fun i => DotTwoPassShellTransport.layer X.D X.V i u
     r < (L 2).card → r ≤ (L 4).card+((L 2).card-r)+((L 3).card-q) := by
   intro L broad

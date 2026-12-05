@@ -3,16 +3,16 @@ import checkpoints.shen_extension.RankedHeadChoices
 namespace LeanCH.BR.RankedArcMenus
 open Finset BRq2 BRq3 BR45 BRsub WeightedSD Closure RankedHeadChoices
 
-private theorem allowed_of_le {q D E U w i j} (hq : 1≤q)
-    (rowLe : ∀v∈U,row q E U w v ≤ row q D U w v)
+private theorem allowed_of_le {q D E U w i j} (hq : 1 ≤ q)
+    (rowLe : ∀ v ∈ U, row q E U w v ≤ row q D U w v)
     (le : row q E U w i ≤ row q D U w j) (ok : Allowed q E U w i) :
     Allowed q D U w j := by
-  have nn : (0:ℚ)≤q-1 := sub_nonneg.mpr (by exact_mod_cast hq)
+  have nn : (0:ℚ) ≤ q-1 := sub_nonneg.mpr (by exact_mod_cast hq)
   exact ⟨ok.1.trans_le le,fun e eu=>(ok.2 e eu).trans (add_le_add
     (mul_le_mul_of_nonneg_left (sub_le_sub_right le _) nn) (rowLe e eu))⟩
 
-private theorem row_mono {q : ℕ} {D E U w} (sub : ∀i j,E i j=true → D i j=true)
-    (nn : ∀v∈U,0≤w v) (i : ℕ) : row q E U w i ≤ row q D U w i := by
+private theorem row_mono {q : ℕ} {D E U w} (sub : ∀ i j, E i j = true → D i j = true)
+    (nn : ∀ v ∈ U, 0 ≤ w v) (i : ℕ) : row q E U w i ≤ row q D U w i := by
   unfold WeightedSD.row
   rw [outW_eq_mass,outW_eq_mass]
   apply add_le_add_right
@@ -24,19 +24,19 @@ private theorem row_mono {q : ℕ} {D E U w} (sub : ∀i j,E i j=true → D i j=
     the tail of the erased arc. Test the entire out-neighbourhood of the
     head: its mass is strictly sufficient, and its ball never hits a parent
     of the head. This step needs no saturation or separation. -/
-theorem score_above_tail {q D V w c a d} (hq : 2≤q) (free : QFree D V q)
-    (small : SmallerSmallRow q V.card) (pos : ∀i∈V,0<w i) (high : mass V w<c)
-    (flat : ∀i∈V,row q D V w i=c) (dv : d∈V) (ah : a∈outN D V d) :
+theorem score_above_tail {q D V w c a d} (hq : 2 ≤ q) (free : QFree D V q)
+    (small : SmallerSmallRow q V.card) (pos : ∀ i ∈ V, 0 < w i) (high : mass V w < c)
+    (flat : ∀ i ∈ V, row q D V w i = c) (dv : d ∈ V) (ah : a ∈ outN D V d) :
     ∀ E : CH.Digraph, (∀i j,E i j=true → D i j=true) →
-    ∀i∈V\{a,d},Allowed q E (V\{a,d}) w i → c-(q:ℚ)*w d < row q E (V\{a,d}) w i := by
+    ∀i ∈ V\{a,d},Allowed q E (V\{a,d}) w i → c-(q:ℚ)*w d < row q E (V\{a,d}) w i := by
   let U := V\{a,d}
   let H := outN D V a
   have av := outN_subset ah
   have da := (mem_outN.mp ah).2
-  have ad : a≠d := fun eq=>loopfree free (by omega) dv (eq ▸ da)
+  have ad : a ≠ d := fun eq=>loopfree free (by omega) dv (eq ▸ da)
   have sub := insert_subset av (singleton_subset_iff.mpr dv)
-  have us : U⊆V := sdiff_subset
-  have hs : H⊆U := by
+  have us : U ⊆ V := sdiff_subset
+  have hs : H ⊆ U := by
     intro h hh
     have hit := (mem_outN.mp hh).2
     refine mem_sdiff.mpr ⟨outN_subset hh,fun hw=>?_⟩
@@ -69,16 +69,16 @@ theorem score_above_tail {q D V w c a d} (hq : 2≤q) (free : QFree D V q)
   have leRows : row q E U w i ≤ row q D U w j := by
     rw [FreshMenuExitRules.restricted_row sub (flat j (us ju))]
     exact le.trans (sub_le_sub_left (mul_le_mul_of_nonneg_left cap (Nat.cast_nonneg q)) _)
-  have ok := allowed_of_le (by omega : 1≤q)
+  have ok := allowed_of_le (by omega : 1 ≤ q)
     (fun v _=>row_mono subE (fun z zu=>(pos z (us zu)).le) v) leRows paid
   rcases bad with low|⟨e,ee,low⟩
   · exact ok.1.not_ge low
   · exact low.not_ge (ok.2 e (mem_sdiff.mp ee).1)
 
-theorem less_than_tail {q D V w c a d} (hq : 2≤q) (free : QFree D V q)
-    (small : SmallerSmallRow q V.card) (pos : ∀i∈V,0<w i) (high : mass V w<c)
-    (flat : ∀i∈V,row q D V w i=c) (dv : d∈V) (ah : a∈outN D V d)
-    (i) (iu : i∈V\{a,d}) (paid : Allowed q D (V\{a,d}) w i) : outW D {a,d} w i < w d := by
+theorem less_than_tail {q D V w c a d} (hq : 2 ≤ q) (free : QFree D V q)
+    (small : SmallerSmallRow q V.card) (pos : ∀ i ∈ V, 0 < w i) (high : mass V w < c)
+    (flat : ∀ i ∈ V, row q D V w i = c) (dv : d ∈ V) (ah : a ∈ outN D V d)
+    (i) (iu : i ∈ V \ {a,d}) (paid : Allowed q D (V \ {a,d}) w i) : outW D {a,d} w i < w d := by
   have sc := score_above_tail hq free small pos high flat dv ah D (fun _ _ hit=>hit) i iu paid
   rw [FreshMenuExitRules.restricted_row (insert_subset (outN_subset ah) (singleton_subset_iff.mpr dv))
     (flat i (mem_sdiff.mp iu).1)] at sc
@@ -86,21 +86,21 @@ theorem less_than_tail {q D V w c a d} (hq : 2≤q) (free : QFree D V q)
 
 /-- The arithmetic test for a row losing only the head a of d→a. Its
     second inequality tests every retained row at exactly the same prices. -/
-def Single (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) (w : ℕ→ℚ) (c : ℚ) (a d : ℕ) : Prop :=
+def Single (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) (w : ℕ → ℚ) (c : ℚ) (a d : ℕ) : Prop :=
   let U := V\{a,d}
-  (q:ℚ)*w a < c-mass U w ∧ ∀e∈U,((q:ℚ)-1)*w a + outW D {a,d} w e ≤ c-mass U w
+  (q:ℚ)*w a < c-mass U w ∧ ∀e ∈ U,((q:ℚ)-1)*w a + outW D {a,d} w e ≤ c-mass U w
 
-private theorem rows {q D V w c a d} (hq : 2≤q) (free : QFree D V q)
-    (small : SmallerSmallRow q V.card) (pos : ∀i∈V,0<w i) (high : mass V w<c)
-    (flat : ∀i∈V,row q D V w i=c) (dv : d∈V) (ah : a∈outN D V d)
-    {i} (iu : i∈V\{a,d}) :
-    Allowed q D (V\{a,d}) w i ↔ D i d≠true ∧ (D i a≠true ∨ Single q D V w c a d) := by
+private theorem rows {q D V w c a d} (hq : 2 ≤ q) (free : QFree D V q)
+    (small : SmallerSmallRow q V.card) (pos : ∀ i ∈ V, 0 < w i) (high : mass V w < c)
+    (flat : ∀ i ∈ V, row q D V w i = c) (dv : d ∈ V) (ah : a ∈ outN D V d)
+    {i} (iu : i ∈ V \ {a,d}) :
+    Allowed q D (V\{a,d}) w i ↔ D i d ≠ true ∧ (D i a ≠ true ∨ Single q D V w c a d) := by
   have av := outN_subset ah
-  have ad : a≠d := fun eq=>loopfree free (by omega) dv (eq ▸ (mem_outN.mp ah).2)
+  have ad : a ≠ d := fun eq=>loopfree free (by omega) dv (eq ▸ (mem_outN.mp ah).2)
   have sub := insert_subset av (singleton_subset_iff.mpr dv)
-  have test (e) (eu : e∈V\{a,d}) := FreshMenuExitRules.ranked_costs (by omega : 0<q) sub
+  have test (e) (eu : e ∈ V\{a,d}) := FreshMenuExitRules.ranked_costs (by omega : 0<q) sub
     (flat i (mem_sdiff.mp iu).1) (flat e (mem_sdiff.mp eu).1)
-  have noD (ok : Allowed q D (V\{a,d}) w i) : D i d≠true := by
+  have noD (ok : Allowed q D (V\{a,d}) w i) : D i d ≠ true := by
     intro ed
     have lower := less_than_tail hq free small pos high flat dv ah i iu ok
     cases ea : D i a <;> simp [outW,sum_pair ad,ed,ea] at lower
@@ -130,9 +130,9 @@ private theorem rows {q D V w c a d} (hq : 2≤q) (free : QFree D V q)
 
 /-- Short walks ending at d cannot pass its head a. Thus in V minus a,d,
     detecting parents of d gives precisely the native heads of d. -/
-private theorem tail_geometry {q n} (X : ShortestCycleWeights.Model q n) (hq : 2≤q) {a d h}
-    (dv : d∈X.V) (ah : a∈outN X.D X.V d) (hu : h∈X.V\{a,d}) :
-    (∀i∈ball X.D (X.V\{a,d}) h (q-2),X.D i d≠true) ↔ X.D d h=true := by
+private theorem tail_geometry {q n} (X : ShortestCycleWeights.Model q n) (hq : 2 ≤ q) {a d h}
+    (dv : d ∈ X.V) (ah : a ∈ outN X.D X.V d) (hu : h ∈ X.V \ {a,d}) :
+    (∀i ∈ ball X.D (X.V\{a,d}) h (q-2),X.D i d ≠ true) ↔ X.D d h=true := by
   have av := outN_subset ah
   have old := (mem_sdiff.mp hu).1
   constructor
@@ -141,7 +141,7 @@ private theorem tail_geometry {q n} (X : ShortestCycleWeights.Model q n) (hq : 2
     obtain ⟨_,m,short,p⟩ := mem_ball.mp
       ((DepositTrace.returns_iff_not_head X (by omega) dv old).mpr off)
     have cut := DeleteRepair.head_avoided X.free av (mem_outN.mp ah).2 p (by omega)
-    have gone : d∉X.V\{a,d} := fun du=>(mem_sdiff.mp du).2 (mem_insert_of_mem (mem_singleton_self _))
+    have gone : d ∉ X.V\{a,d} := fun du=>(mem_sdiff.mp du).2 (mem_insert_of_mem (mem_singleton_self _))
     obtain ⟨l,i,b,bound,iu,bu,walk,hit⟩ := first_exit_of_walk cut hu gone
     have bv := mem_sdiff.mp (mem_sdiff.mp bu).1
     have bd : b=d := by
@@ -158,8 +158,8 @@ private theorem tail_geometry {q n} (X : ShortestCycleWeights.Model q n) (hq : 2
 
 /-- Split a labelled native walk at its first physically missing arc. -/
 private theorem first_gap {D E : CH.Digraph} {U : Finset ℕ} {h i k}
-    (p : Walk D U h i k) (hu : h∈U) :
-    Walk E U h i k ∨ ∃l x y m, l+1+m=k ∧ x∈U ∧ Walk E U h x l ∧ y∈U ∧
+    (p : Walk D U h i k) (hu : h ∈ U) :
+    Walk E U h i k ∨ ∃l x y m, l+1+m=k ∧ x ∈ U ∧ Walk E U h x l ∧ y ∈ U ∧
       D x y=true ∧ E x y=false ∧ Walk D U y i m := by
   induction p with
   | refl => exact Or.inl (.refl _)
@@ -170,13 +170,13 @@ private theorem first_gap {D E : CH.Digraph} {U : Finset ℕ} {h i k}
       · exact Or.inr ⟨l+1,x,y,m,by omega,xu,.step bu e pathToCut,yu,xy,off,pathAfterCut⟩
     · exact Or.inr ⟨0,a,b,n,by omega,hu,.refl _,bu,ab,Bool.eq_false_iff.mpr e,path⟩
 
-structure ArcMenus (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) (w : ℕ→ℚ) (c : ℚ) (a d : ℕ) : Prop where
+structure ArcMenus (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) (w : ℕ → ℚ) (c : ℚ) (a d : ℕ) : Prop where
   exact_heads :
     let U := V\{a,d}
     let K := heads q D U w (q-2)
     (Single q D V w c a d → K = (outN D V d ∩ U)) ∧
     (¬Single q D V w c a d → K = (outN D V d ∩ outN D V a))
-  deficit : ∀H⊆V\{a,d},RowBills q D (V\{a,d}) H w (q-2) →
+  deficit : ∀H ⊆ V\{a,d},RowBills q D (V\{a,d}) H w (q-2) →
     mass (V\{a,d}) w - q*mass H w =
       ((q:ℚ)-1)*w a-(c-mass V w)+q*mass (outN D V d \ insert a H) w ∧
     (q:ℚ)*mass H w < mass (V\{a,d}) w
@@ -184,25 +184,25 @@ structure ArcMenus (q : ℕ) (D : CH.Digraph) (V : Finset ℕ) (w : ℕ→ℚ) (
     let U := V\{a,d}
     let K := heads q E U w (q-2)
     let T := outN D V d
-    (∀h∈K\T,∃i∈U,D i d=true ∧ i∉ballSet E U K (q-2) ∧
-      ∃l x y m,l+1+m≤q-2 ∧ x∈U ∧ Walk E U h x l ∧ y∈U ∧
+    (∀h ∈ K\T,∃i ∈ U,D i d=true ∧ i ∉ ballSet E U K (q-2) ∧
+      ∃l x y m,l+1+m ≤ q-2 ∧ x ∈ U ∧ Walk E U h x l ∧ y ∈ U ∧
         D x y=true ∧ E x y=false ∧ w y<w d ∧ Walk D U y i m) ∧
     (mass U w < q*mass K w ↔ ((q:ℚ)-1)*w a-(c-mass V w)+
       q*mass (T \ insert a K) w < q*mass (K\T) w)
 
-theorem on_arc {q n} (X : ShortestCycleWeights.Model q n) (hq : 2≤q)
-    (small : SmallerSmallRow q X.V.card) {w c} (pos : ∀i∈X.V,0<w i)
-    (high : mass X.V w<c) (flat : ∀i∈X.V,row q X.D X.V w i=c)
-    {a d} (dv : d∈X.V) (ah : a∈outN X.D X.V d) : ArcMenus q X.D X.V w c a d := by
+theorem on_arc {q n} (X : ShortestCycleWeights.Model q n) (hq : 2 ≤ q)
+    (small : SmallerSmallRow q X.V.card) {w c} (pos : ∀ i ∈ X.V, 0 < w i)
+    (high : mass X.V w < c) (flat : ∀ i ∈ X.V, row q X.D X.V w i = c)
+    {a d} (dv : d ∈ X.V) (ah : a ∈ outN X.D X.V d) : ArcMenus q X.D X.V w c a d := by
   classical
   let U := X.V\{a,d}
   let K := heads q X.D U w (q-2)
   have av := outN_subset ah
   have da := (mem_outN.mp ah).2
-  have ad : a≠d := fun eq=>loopfree X.free (by omega) dv (eq ▸ da)
+  have ad : a ≠ d := fun eq=>loopfree X.free (by omega) dv (eq ▸ da)
   have sub := insert_subset av (singleton_subset_iff.mpr dv)
-  have ok {i} (iu : i∈U) := rows hq X.free small pos high flat dv ah iu
-  have tail : K⊆outN X.D X.V d := by
+  have ok {i} (iu : i ∈ U) := rows hq X.free small pos high flat dv ah iu
+  have tail : K ⊆ outN X.D X.V d := by
     intro h hk
     obtain ⟨hu,all⟩ := mem_filter.mp hk
     exact mem_outN.mpr ⟨(mem_sdiff.mp hu).1,(tail_geometry X hq dv ah hu).mp (fun i ib=>
@@ -237,7 +237,7 @@ theorem on_arc {q n} (X : ShortestCycleWeights.Model q n) (hq : 2≤q)
         have hv := outN_subset dh
         have au := (mem_outN.mp ahh).2
         have du := (mem_outN.mp dh).2
-        have hu : h∈U := mem_sdiff.mpr ⟨hv,fun hw=>by
+        have hu : h ∈ U := mem_sdiff.mpr ⟨hv,fun hw=>by
           rcases mem_insert.mp hw with eq|s
           · exact loopfree X.free (by omega) av (eq ▸ au)
           · exact loopfree X.free (by omega) dv (mem_singleton.mp s ▸ du)⟩
@@ -247,7 +247,7 @@ theorem on_arc {q n} (X : ShortestCycleWeights.Model q n) (hq : 2≤q)
         exact fun ia=>X.free a (l+1+1) (by omega) (by omega)
           (.step hv au ((path.mono sdiff_subset).snoc av ia))
   · intro H hs bills
-    have ht := ((row_bills_iff (by omega : 1≤q) hs).mp bills).trans tail
+    have ht := ((row_bills_iff (by omega : 1 ≤ q) hs).mp bills).trans tail
     have apart : Disjoint ({a}:Finset ℕ) H := disjoint_left.mpr (fun i ia ih=>
       (mem_sdiff.mp (hs ih)).2 ((mem_singleton.mp ia) ▸ mem_insert_self ..))
     have identity := FreshMenuExitRules.star_deficit (d:=d) (W:={a}) (S:=H)
@@ -258,32 +258,32 @@ theorem on_arc {q n} (X : ShortestCycleWeights.Model q n) (hq : 2≤q)
       simpa only [U,Finset.pair_comm d a,mass,sum_singleton,singleton_union] using identity
     have floor := strict_atom_floor_of_proper hq X.free (small.induced X.free) w
       (fun i iv=>(pos i iv).le) c high (fun i iv=>(flat i iv).ge) a av
-    have rem := mass_nonneg (fun i (ii : i∈outN X.D X.V d\insert a H)=>(pos i (outN_subset (mem_sdiff.mp ii).1)).le)
+    have rem := mass_nonneg (fun i (ii : i ∈ outN X.D X.V d\insert a H)=>(pos i (outN_subset (mem_sdiff.mp ii).1)).le)
     exact ⟨eq,by linarith only [eq,floor,mul_nonneg (Nat.cast_nonneg (α:=ℚ) q) rem]⟩
   · intro E subE U' K' T
-    have ks : K'⊆U' := filter_subset _ _
-    have us : U'⊆X.V := sdiff_subset
-    have rowLe (j) (_ : j∈U') := row_mono (q:=q) subE (fun i (iu : i∈U')=>(pos i (us iu)).le) j
+    have ks : K' ⊆ U' := filter_subset _ _
+    have us : U' ⊆ X.V := sdiff_subset
+    have rowLe (j) (_ : j ∈ U') := row_mono (q:=q) subE (fun i (iu : i ∈ U')=>(pos i (us iu)).le) j
     constructor
     · intro h hh
       obtain ⟨hk,miss⟩ := mem_sdiff.mp hh
       have hu := ks hk
-      have fail : ¬∀i∈ball X.D U' h (q-2),X.D i d≠true :=
+      have fail : ¬∀i ∈ ball X.D U' h (q-2),X.D i d ≠ true :=
         fun no=>miss (mem_outN.mpr ⟨us hu,(tail_geometry X hq dv ah hu).mp no⟩)
       push Not at fail
       obtain ⟨i,ib,id⟩ := fail
       have iu := ball_subset ib
-      have unseen : i∉ballSet E U' K' (q-2) := by
+      have unseen : i ∉ ballSet E U' K' (q-2) := by
         intro seen
         obtain ⟨k,kk,ik⟩ := mem_ballSet.mp seen
-        have original := allowed_of_le (by omega : 1≤q) rowLe (rowLe i iu) ((mem_filter.mp kk).2 i ik)
+        have original := allowed_of_le (by omega : 1 ≤ q) rowLe (rowLe i iu) ((mem_filter.mp kk).2 i ik)
         exact ((ok iu).mp original).1 id
       obtain ⟨_,b,short,p⟩ := mem_ball.mp ib
       rcases first_gap (E:=E) p hu with back|⟨l,x,y,m,len,xu,pathToCut,yu,xy,off,pathAfterCut⟩
       · exact False.elim (unseen (mem_ballSet.mpr ⟨h,hk,mem_ball.mpr ⟨iu,b,short,back⟩⟩))
       have allowed := (mem_filter.mp hk).2 x (mem_ball.mpr ⟨xu,l,by omega,pathToCut⟩)
       have score := score_above_tail hq X.free small pos high flat dv ah E subE x xu allowed
-      have newHead : y∉outN E U' x := fun yy=>Bool.noConfusion (off.symm.trans (mem_outN.mp yy).2)
+      have newHead : y ∉ outN E U' x := fun yy=>Bool.noConfusion (off.symm.trans (mem_outN.mp yy).2)
       have ss : insert y (outN E U' x) ⊆ outN X.D X.V x := insert_subset
         (mem_outN.mpr ⟨us yu,xy⟩) (fun v vv=>mem_outN.mpr ⟨us (outN_subset vv),subE x v (mem_outN.mp vv).2⟩)
       have cost := mass_mono ss (fun v vv=>(pos v (outN_subset vv)).le)
@@ -314,16 +314,16 @@ theorem on_arc {q n} (X : ShortestCycleWeights.Model q n) (hq : 2≤q)
 
 /-- Replay on every native source; a second registration instantiates the
     universal statement at the physical labels already present in a family. -/
-structure OnSource {q n} (X : ShortestCycleWeights.Model q n) (w : ℕ→ℚ) (c : ℚ) : Prop where
-  arcs : ∀d∈X.V,∀a∈outN X.D X.V d,ArcMenus q X.D X.V w c a d
+structure OnSource {q n} (X : ShortestCycleWeights.Model q n) (w : ℕ → ℚ) (c : ℚ) : Prop where
+  arcs : ∀d ∈ X.V,∀a ∈ outN X.D X.V d,ArcMenus q X.D X.V w c a d
 
-@[aesop safe forward (immediate := [hq,small,pos,unit,high,flat]) (rule_sets := [CHGraphFamilies])]
-theorem source_rule {q n w c} {X : ShortestCycleWeights.Model q n} (hq : 2≤q)
-    (small : SmallerSmallRow q X.V.card) (pos : ∀i∈X.V,0<w i) (unit : mass X.V w=1)
-    (high : 1<c) (flat : ∀i∈X.V,row q X.D X.V w i=c) : OnSource X w c :=
+@[aesop safe forward (immediate := [hq, small, pos, unit, high, flat]) (rule_sets := [CHGraphFamilies])]
+theorem source_rule {q n w c} {X : ShortestCycleWeights.Model q n} (hq : 2 ≤ q)
+    (small : SmallerSmallRow q X.V.card) (pos : ∀ i ∈ X.V, 0 < w i) (unit : mass X.V w = 1)
+    (high : 1 < c) (flat : ∀ i ∈ X.V, row q X.D X.V w i = c) : OnSource X w c :=
   ⟨fun _ dv _ ah=>on_arc X hq small pos (unit ▸ high) flat dv ah⟩
 
-@[aesop safe forward (immediate := [source,side]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [source, side]) (rule_sets := [CHGraphFamilies])]
 theorem marked_arc {q n w c a keep d} {X : ShortestCycleWeights.Model q n}
     (source : OnSource X w c) (side : FreshMenuExitRules.PricedParents X w a keep d) :
     ArcMenus q X.D X.V w c a d :=
@@ -334,15 +334,15 @@ theorem marked_arc {q n w c a keep d} {X : ShortestCycleWeights.Model q n}
     head bank at these weights. This condition is automatic at a minimum-price
     tail. Both the original and pruned graphs use the same physical carrier. -/
 theorem protected_cuts {q D V w c a d} (arc : ArcMenus q D V w c a d)
-    (nn : ∀v∈V,0≤w v) (floor : c-mass V w<((q:ℚ)-1)*w a)
-    {E : CH.Digraph} (sub : ∀i j,E i j=true → D i j=true)
-    (keep : ∀x∈V\{a,d},∀y∈V\{a,d},w y<w d → D x y=true → E x y=true) :
+    (nn : ∀ v ∈ V, 0 ≤ w v) (floor : c - mass V w < ((q : ℚ) - 1) * w a)
+    {E : CH.Digraph} (sub : ∀ i j, E i j = true → D i j = true)
+    (keep : ∀ x ∈ V \ {a,d}, ∀ y ∈ V \ {a,d}, w y < w d → D x y = true → E x y = true) :
     let U := V\{a,d}
     let K := heads q E U w (q-2)
-    K⊆outN D V d ∧ (q:ℚ)*mass K w ≤ mass U w := by
+    K ⊆ outN D V d ∧ (q:ℚ)*mass K w ≤ mass U w := by
   intro U K
   obtain ⟨paths,bill⟩ := arc.cuts E sub
-  have inside : K⊆outN D V d := by
+  have inside : K ⊆ outN D V d := by
     intro h hk
     by_contra miss
     obtain ⟨_,_,_,_,_,x,y,_,_,xu,_,yu,xy,off,cheap,_⟩ := paths h (mem_sdiff.mpr ⟨hk,miss⟩)
@@ -353,13 +353,13 @@ theorem protected_cuts {q D V w c a d} (arc : ArcMenus q D V w c a d)
   have empty : K\outN D V d = ∅ := eq_empty_iff_forall_notMem.mpr
     (fun _ hm=>(mem_sdiff.mp hm).2 (inside (mem_sdiff.mp hm).1))
   rw [empty] at needed
-  have rem := mass_nonneg (fun j (jj : j∈outN D V d \ insert a K)=>nn j (outN_subset (mem_sdiff.mp jj).1))
+  have rem := mass_nonneg (fun j (jj : j ∈ outN D V d \ insert a K)=>nn j (outN_subset (mem_sdiff.mp jj).1))
   rw [show mass ∅ w=0 by simp [mass],mul_zero] at needed
   linarith only [needed,floor,mul_nonneg (Nat.cast_nonneg (α:=ℚ) q) rem]
 
 theorem minimum_tail {q D V w c a d} (arc : ArcMenus q D V w c a d)
-    (nn : ∀v∈V,0≤w v) (floor : c-mass V w<((q:ℚ)-1)*w a)
-    (minimum : ∀y∈V\{a,d},w d≤w y) (E : CH.Digraph) (sub : ∀i j,E i j=true → D i j=true) :
+    (nn : ∀ v ∈ V, 0 ≤ w v) (floor : c - mass V w < ((q : ℚ) - 1) * w a)
+    (minimum : ∀ y ∈ V \ {a,d}, w d ≤ w y) (E : CH.Digraph) (sub : ∀ i j, E i j = true → D i j = true) :
     let U := V\{a,d}
     (q:ℚ)*mass (heads q E U w (q-2)) w ≤ mass U w :=
   (protected_cuts arc nn floor sub (fun _ _ y yu cheap _=>False.elim ((minimum y yu).not_gt cheap))).2

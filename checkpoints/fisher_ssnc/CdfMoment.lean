@@ -36,8 +36,8 @@ private lemma layer_square {h : ℝ} (hh : 0 ≤ h) (b d : ℝ) (m : ℕ) :
 /-- Integrate an indegree CDF envelope on an equally spaced rational grid. -/
 private theorem grid_moment {I : Type*} [Fintype I] (D : I → ℝ)
     (m : ℕ) {b h : ℝ} (hh : 0 ≤ h)
-    (lo : ∀ j ∈ range m, ((m:ℝ)-((j:ℝ)+1))*h*(Fintype.card I) ≤
-      ((univ.filter (fun u => D u ≤ b-((j:ℝ)+1)*h)).card:ℝ)) :
+    (lo : ∀ j ∈ range m, ((m : ℝ) - ((j : ℝ) + 1)) * h * (Fintype.card I) ≤
+      ((univ.filter (fun u => D u ≤ b - ((j : ℝ) + 1) * h)).card : ℝ)) :
     (∑ j ∈ range m, (2*(j:ℝ)+1)*((m:ℝ)-((j:ℝ)+1))) * h^3 * Fintype.card I ≤
       ∑ u, (b-D u)^2 := by
   classical
@@ -79,7 +79,7 @@ def indeg {n : ℕ} (G : CH.Digraph) (u : Fin n) : ℕ :=
 /-- Centered second moment used in the finite four-vertex certificate. -/
 theorem finite_indegree_moment {n r : ℕ} (G : CH.Digraph) (hn : 0 < n)
     (hl : CH.Loopless G n) (hd : CH.MinOutdegreeAtLeast G n r)
-    (hr : 86659*n ≤ 250000*r) (hf : ¬CH.HasDirectedCycleAtMost G n 3) :
+    (hr : 86659 * n ≤ 250000 * r) (hf : ¬CH.HasDirectedCycleAtMost G n 3) :
     (11033/500000000 : ℝ)*n ≤ ∑ u : Fin n, ((139/400:ℝ) - indeg G u / (n:ℝ))^2 := by
   classical
   let A (u v : Fin n) := G u v = true

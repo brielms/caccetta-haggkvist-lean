@@ -6,34 +6,34 @@ open Finset BRq2 BRq3 BR45 AvoidedHeadQuota
 /-- Every head b with more incoming shell vertices than the whole
 short bank can afford must already be a head of one of its rows.
 The maximum with one also covers the empty short bank. -/
-theorem full_bank_cover {D V q r t v} (free : QFree D V q) (cut : 3≤q)
-    (vm : v∈V) (reg : OutEq r D V) (mult : r=q*t+1)
+theorem full_bank_cover {D V q r t v} (free : QFree D V q) (cut : 3 ≤ q)
+    (vm : v ∈ V) (reg : OutEq r D V) (mult : r = q * t+1)
     (br : Compose.Boundary.BoundaryRegular q t)
-    (one : (ball D V v 2 \ ball D V v 1).card+t=r+1) :
+    (one : (ball D V v 2 \ ball D V v 1).card + t = r+1) :
     let H:=outN D V v
     let Y:=ball D V v 2 \ ball D V v 1
-    let F:=H.filter fun g=>Y⊆outN D V g
-    ∀b∈H,max 1 F.card<(inN D Y b).card → ∃g∈F,D g b=true := by
+    let F:=H.filter fun g=>Y ⊆ outN D V g
+    ∀b ∈ H,max 1 F.card<(inN D Y b).card → ∃g ∈ F,D g b=true := by
   classical
   let H:=outN D V v
   let Y:=ball D V v 2 \ ball D V v 1
-  let F:=H.filter fun g=>Y⊆outN D V g
+  let F:=H.filter fun g=>Y ⊆ outN D V g
   change Y.card+t=r+1 at one
-  change ∀b∈H,max 1 F.card<(inN D Y b).card → ∃g∈F,D g b=true
+  change ∀b ∈ H,max 1 F.card<(inN D Y b).card → ∃g ∈ F,D g b=true
   intro b bm heavy
   by_contra! fresh
   let Z:=inN D Y b
   change max 1 F.card<Z.card at heavy
-  have row a (am : a∈H) : (Y\outN D V a).card+r=Y.card+(outN D H a).card :=
+  have row a (am : a ∈ H) : (Y\outN D V a).card+r=Y.card+(outN D H a).card :=
     missing_count free (by omega) vm am (reg a (outN_subset am))
-  have zv : Z⊆V := fun _ zm=>ball_subset (mem_sdiff.mp (mem_inN.mp zm).1).1
-  have toB w (wm : w∈Z) := (mem_inN.mp wm).2
-  have gz g (gm : g∈F) w (wm : w∈Z) := (mem_outN.mp ((mem_filter.mp gm).2 (mem_inN.mp wm).1)).2
+  have zv : Z ⊆ V := fun _ zm=>ball_subset (mem_sdiff.mp (mem_inN.mp zm).1).1
+  have toB w (wm : w ∈ Z) := (mem_inN.mp wm).2
+  have gz g (gm : g ∈ F) w (wm : w ∈ Z) := (mem_outN.mp ((mem_filter.mp gm).2 (mem_inN.mp wm).1)).2
   obtain ⟨z,zm⟩ := card_pos.mp (show 0<Z.card by omega)
-  have bmiss w (wm : w∈Z) : D b w≠true :=
+  have bmiss w (wm : w ∈ Z) : D b w ≠ true :=
     digonfree free (by omega) (zv wm) (outN_subset bm) (toB w wm)
-  have bill a (am : a∈H) (miss : ∀w∈Z,D a w≠true) : t+Z.card≤(outN D H a).card+1 := by
-    have sub : Z⊆Y\outN D V a := fun w wm=>mem_sdiff.mpr ⟨(mem_inN.mp wm).1,
+  have bill a (am : a ∈ H) (miss : ∀w ∈ Z,D a w ≠ true) : t+Z.card ≤ (outN D H a).card+1 := by
+    have sub : Z ⊆ Y\outN D V a := fun w wm=>mem_sdiff.mpr ⟨(mem_inN.mp wm).1,
       fun arc=>miss w wm (mem_outN.mp arc).2⟩
     have := card_le_card sub
     have := row a am
@@ -52,7 +52,7 @@ theorem full_bank_cover {D V q r t v} (free : QFree D V q) (cut : 3≤q)
     omega
   · intro a am miss
     have := bill a am miss
-    have cap := card_le_card (inter_subset_right : outN D H a∩F⊆F)
+    have cap := card_le_card (inter_subset_right : outN D H a∩F ⊆ F)
     omega
   · have := bill b bm bmiss
     omega
@@ -62,14 +62,14 @@ theorem full_bank_cover {D V q r t v} (free : QFree D V q) (cut : 3≤q)
       (.step (outN_subset bm) (toB z zm) (.step (outN_subset (mem_filter.mp gm).1) (mem_outN.mp bg).2 (.refl _))))
 
 theorem marked_full_bank_cover {D V q} {law : ReceiverLaw} {v}
-    (free : QFree D V q) (vm : v∈V) (reg : OutEq law.degree D V)
-    (size : (ball D V v 2 \ ball D V v 1).card=law.shell)
+    (free : QFree D V q) (vm : v ∈ V) (reg : OutEq law.degree D V)
+    (size : (ball D V v 2 \ ball D V v 1).card = law.shell)
     (fit : FullWindow q law.degree law.shell law.missing law.lowerCount)
-    (one : law.shell+(law.degree-1)/q=law.degree+1) :
+    (one : law.shell + (law.degree - 1) / q = law.degree + 1) :
     let H:=outN D V v
     let Y:=ball D V v 2 \ ball D V v 1
-    let F:=H.filter fun g=>Y⊆outN D V g
-    ∀b∈H,max 1 F.card<(inN D Y b).card → ∃g∈F,D g b=true := by
+    let F:=H.filter fun g=>Y ⊆ outN D V g
+    ∀b ∈ H,max 1 F.card<(inN D Y b).card → ∃g ∈ F,D g b=true := by
   obtain ⟨cut,two,region,mult,_,_⟩ := fit
   exact full_bank_cover free cut vm reg mult (WeightedSD.boundary_regular_outside_pressure_region cut two region)
     (size ▸ one)

@@ -19,8 +19,8 @@ def Table.misses {q V} (P : Table q V) (D : CH.Digraph) :=
   V.filter (fun x => D x (P.center (P.label x)) = false)
 
 private theorem follow {D V} (path : ℕ → ℕ) (a n : ℕ)
-    (mem : ∀ (i : ℕ), a < i → i ≤ a+n → path i ∈ V)
-    (arc : ∀ (i : ℕ), a ≤ i → i < a+n → D (path i) (path (i+1))=true) :
+    (mem : ∀ (i : ℕ), a < i → i ≤ a + n → path i ∈ V)
+    (arc : ∀ (i : ℕ), a ≤ i → i < a + n → D (path i) (path (i + 1)) = true) :
     Walk D V (path a) (path (a+n)) n := by
   induction n with
   | zero => exact .refl _
@@ -28,7 +28,7 @@ private theorem follow {D V} (path : ℕ → ℕ) (a n : ℕ)
     exact (ih (fun i hi h => mem i hi (by omega)) (fun i hi h => arc i hi (by omega))).snoc
       (mem _ (by omega) le_rfl) (arc (a+k) (by omega) (by omega))
 
-private theorem some_break {q D V} (hq : 0<q) (free : QFree D V q) (P : Table q V) :
+private theorem some_break {q D V} (hq : 0 < q) (free : QFree D V q) (P : Table q V) :
     ∃ a < q, P.center a ∈ P.misses D := by
   by_contra! none
   let path := fun i => P.center (i%q)
@@ -44,13 +44,13 @@ private theorem some_break {q D V} (hq : 0<q) (free : QFree D V q) (P : Table q 
 /-- In a q-free input with at most one failed nomination, the source of
 that failure lies in its own successor's pool, and its entire real
 out-neighbourhood lies in that same pool. -/
-theorem sole_break {q D V} (hq : 2≤q) (free : QFree D V q) (P : Table q V)
-    (one : (P.misses D).card≤1) :
+theorem sole_break {q D V} (hq : 2 ≤ q) (free : QFree D V q) (P : Table q V)
+    (one : (P.misses D).card ≤ 1) :
     ∃ a < q, P.center a ∈ P.misses D ∧
       P.center a ∈ P.pool ((a+1)%q) ∧ outN D V (P.center a) ⊆ P.pool ((a+1)%q) := by
   obtain ⟨a,ha,broken⟩ := some_break (by omega) free P
   let u := P.center a
-  have intact {x} (hx : x∈V) (other : x≠u) : D x (P.center (P.label x))=true := by
+  have intact {x} (hx : x ∈ V) (other : x ≠ u) : D x (P.center (P.label x))=true := by
     by_contra! fail
     exact other (Finset.card_le_one.mp one x
       (Finset.mem_filter.mpr ⟨hx,Bool.eq_false_iff.mpr fail⟩) u broken)
@@ -67,7 +67,7 @@ theorem sole_break {q D V} (hq : 2≤q) (free : QFree D V q) (P : Table q V)
     dsimp [idx,j]
     rw [Nat.add_mod_mod,show a+1+(q+P.label x-(a+1))=q+P.label x by omega,
       Nat.add_mod_left,Nat.mod_eq_of_lt (P.bounded _ xV)]
-  have nonzero : j≠0 := by
+  have nonzero : j ≠ 0 := by
     rintro z
     apply bad
     simpa [idx,z] using hit.symm
@@ -82,7 +82,7 @@ theorem sole_break {q D V} (hq : 2≤q) (free : QFree D V q) (P : Table q V)
       rw [eq,Nat.add_mod_right,Nat.mod_eq_of_lt (by omega)]; omega
   have link (k) (hk : k<q-1) : D (path k) (path (k+1))=true := by
     have v := Nat.mod_lt (a+1+k) (by omega : 0<q)
-    have ne : path k≠u := fun eq => proper k hk (P.injective (Finset.mem_range.mpr v)
+    have ne : path k ≠ u := fun eq => proper k hk (P.injective (Finset.mem_range.mpr v)
       (Finset.mem_range.mpr ha) eq)
     have arc := intact (P.mem (idx k) v) ne
     rw [P.next _ v] at arc
@@ -92,13 +92,13 @@ theorem sole_break {q D V} (hq : 2≤q) (free : QFree D V q) (P : Table q V)
   rw [show j+(q-1-j)=q-1 by omega] at back
   change Walk D V (P.center (idx j)) (P.center (idx (q-1))) _ at back
   rw [hit,endIdx] at back
-  have xu : x≠u := by rintro rfl; exact loopfree free (by omega) (P.mem a ha) ux
+  have xu : x ≠ u := by rintro rfl; exact loopfree free (by omega) (P.mem a ha) ux
   exact free u (q-1-j+1+1) (by omega) (by omega)
     (.step xV ux (.step (P.mem _ (P.bounded _ xV)) (intact xV xu) back))
 
-theorem two_missing {q s D V} (hq : 2≤q) (free : QFree D V q) (P : Table q V)
-    (degree : ∀ i<q, s≤(outN D V (P.center i)).card)
-    (caps : ∀ i<q, (P.pool i).card≤s) : 2≤(P.misses D).card := by
+theorem two_missing {q s D V} (hq : 2 ≤ q) (free : QFree D V q) (P : Table q V)
+    (degree : ∀ i < q, s ≤ (outN D V (P.center i)).card)
+    (caps : ∀ i < q, (P.pool i).card ≤ s) : 2 ≤ (P.misses D).card := by
   by_contra! small
   obtain ⟨a,ha,_,self,sub⟩ := sole_break hq free P (by omega)
   have missing : P.center a ∉ outN D V (P.center a) := fun h =>
@@ -112,10 +112,10 @@ theorem two_missing {q s D V} (hq : 2≤q) (free : QFree D V q) (P : Table q V)
 #print axioms sole_break
 #print axioms two_missing
 
-theorem two_missing_weighted {q D V w} (hq : 2≤q) (free : QFree D V q) (P : Table q V)
+theorem two_missing_weighted {q D V w} (hq : 2 ≤ q) (free : QFree D V q) (P : Table q V)
     (strict : Strict q D V w)
-    (caps : ∀ i<q, q*total (P.pool ((i+1)%q)) w ≤ total V w + (q-1)*w (P.center i)) :
-    2≤(P.misses D).card := by
+    (caps : ∀ i < q, q * total (P.pool ((i + 1) % q)) w ≤ total V w + (q - 1) * w (P.center i)) :
+    2 ≤ (P.misses D).card := by
   by_contra! small
   obtain ⟨a,ha,_,self,sub⟩ := sole_break hq free P (by omega)
   let u := P.center a
@@ -126,21 +126,21 @@ theorem two_missing_weighted {q D V w} (hq : 2≤q) (free : QFree D V q) (P : Ta
   rw [Finset.sum_insert missing] at bank
   have charged := (Nat.mul_le_mul_left q bank).trans (caps a ha)
   have row := nat_strict.mp strict u (P.mem a ha)
-  change total V w < w u + q * ∑ i∈V, (if D u i=true then w i else 0) at row
-  change q*(w u + ∑ i∈outN D V u, w i) ≤ total V w + (q-1)*w u at charged
+  change total V w < w u + q * ∑ i ∈ V, (if D u i=true then w i else 0) at row
+  change q*(w u + ∑ i ∈ outN D V u, w i) ≤ total V w + (q-1)*w u at charged
   simp only [outN,Finset.sum_filter,Nat.mul_add] at charged
   have split : (q-1)*w u + w u = q*w u := by rw [← Nat.succ_mul,show (q-1).succ=q by omega]
   omega
 
 /-- Sum genuinely different missing arcs. A row may use different prescribed
 centers in the different tables, but each nominated head at that row is paid once. -/
-theorem family_missing {q s D V} (hq : 2≤q) (free : QFree D V q)
-    (degree : ∀ x∈V, s≤(outN D V x).card)
+theorem family_missing {q s D V} (hq : 2 ≤ q) (free : QFree D V q)
+    (degree : ∀ x ∈ V, s ≤ (outN D V x).card)
     (I : Finset ℕ) (P : ℕ → Table q V)
-    (caps : ∀ j∈I, ∀ i<q, ((P j).pool i).card ≤ s)
-    (distinct : ∀ x∈V, Set.InjOn (fun j => (P j).center ((P j).label x)) I)
-    (target : ℕ → Finset ℕ) (nominates : ∀ x∈V, ∀ j∈I, (P j).center ((P j).label x) ∈ target x) :
-    2*I.card ≤ ∑ x∈V, ((target x).filter (fun y => D x y=false)).card := by
+    (caps : ∀ j ∈ I, ∀ i < q, ((P j).pool i).card ≤ s)
+    (distinct : ∀ x ∈ V, Set.InjOn (fun j => (P j).center ((P j).label x)) I)
+    (target : ℕ → Finset ℕ) (nominates : ∀ x ∈ V, ∀ j ∈ I, (P j).center ((P j).label x) ∈ target x) :
+    2*I.card ≤ ∑ x ∈ V, ((target x).filter (fun y => D x y=false)).card := by
   classical
   have lo := Finset.sum_le_sum (fun j hj =>
     two_missing hq free (P j) (fun i hi => degree _ ((P j).mem i hi)) (caps j hj))
@@ -160,17 +160,17 @@ theorem family_missing {q s D V} (hq : 2≤q) (free : QFree D V q)
 /-- For q cyclically ordered layers of s labels, at least 2s real arcs
 from one layer to its successor must be absent. The layer labels may be
 chosen anew for each application. -/
-theorem layer_holes {q s D V} (hq : 2≤q) (free : QFree D V q)
-    (degree : ∀ x∈V, s≤(outN D V x).card) (layer : ℕ → ℕ)
-    (bound : ∀ x∈V, layer x<q)
-    (sizes : ∀ j<q, (V.filter (fun x => layer x=j)).card=s) :
-    2*s ≤ ∑ x∈V, ((V.filter (fun y => layer y=(layer x+1)%q)).filter
+theorem layer_holes {q s D V} (hq : 2 ≤ q) (free : QFree D V q)
+    (degree : ∀ x ∈ V, s ≤ (outN D V x).card) (layer : ℕ → ℕ)
+    (bound : ∀ x ∈ V, layer x < q)
+    (sizes : ∀ j < q, (V.filter (fun x => layer x = j)).card = s) :
+    2*s ≤ ∑ x ∈ V, ((V.filter (fun y => layer y=(layer x+1)%q)).filter
       (fun y => D x y=false)).card := by
   classical
   let block := fun j => V.filter (fun x => layer x=j)
   let cell := fun (j t : ℕ) => if h : j<q ∧ t<s then
     (block j).orderEmbOfFin (sizes j h.1) ⟨t,h.2⟩ else 0
-  have atCell (j t) (hj : j<q) (ht : t<s) : cell j t∈V ∧ layer (cell j t)=j := by
+  have atCell (j t) (hj : j<q) (ht : t<s) : cell j t ∈ V ∧ layer (cell j t)=j := by
     have member : cell j t ∈ block j := by
       simp [cell,hj,ht]
     exact Finset.mem_filter.mp member

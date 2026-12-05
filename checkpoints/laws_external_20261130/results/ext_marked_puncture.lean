@@ -8,7 +8,7 @@ open ExtTightDipAndWindow (bfs bfs_disj bfs_sub bfs_step bfs_depth)
 theorem marked_capacity {F : CH.Digraph} {W J : Finset ℕ} {q r d c : ℕ}
     (hq : 1 ≤ q) (growth : Ball q d) (free : QFree F W q) (reg : ∀ v ∈ W, d ≤ (outN F W v).card)
     (sub : J ⊆ W) (high : ∀ v ∈ J, r ≤ (outN F W v).card)
-    (size : W.card ≤ d*(q-1)+1+(c+d)) :
+    (size : W.card ≤ d * (q - 1) + 1 + (c + d)) :
     J.card*(r-d) ≤ W.card*c := by
   classical
   have incoming : ∀ z ∈ W, (BR45.inN F W z).card ≤ c+d := by
@@ -48,9 +48,9 @@ theorem marked_completion_cut {D : CH.Digraph} {U S H : Finset ℕ} {q d r t c M
     (core : ∀ v ∈ U, d ≤ (outN D (U ∪ S) v).card)
     (retained : ∀ z ∈ S, t ≤ (outN D (U ∪ S) z).card)
     (high : ∀ h ∈ H, r ≤ (outN D (U ∪ S) h).card)
-    (order : U.card+S.card+S.card*(d-t) ≤ M)
-    (ballCap : M ≤ d*(q-1)+1+(c+d))
-    (margin : M*c < H.card*(r-d)) : False := by
+    (order : U.card + S.card + S.card * (d - t) ≤ M)
+    (ballCap : M ≤ d * (q - 1) + 1 + (c + d))
+    (margin : M * c < H.card * (r - d)) : False := by
   classical
   have pos : ∀ v ∈ U ∪ S, 1 ≤ (outN D (U ∪ S) v).card := by
     intro v hv
@@ -81,7 +81,7 @@ theorem puncture_card {D : CH.Digraph} {V : Finset ℕ} {u k : ℕ} :
   card_biUnion (fun a _ b _ hab => bfs_disj a b hab)
 
 theorem puncture_step {D : CH.Digraph} {V : Finset ℕ} {u k q : ℕ}
-    (free : QFree D V q) (hu : u ∈ V) (hk : k+1 ≤ q) {v x : ℕ}
+    (free : QFree D V q) (hu : u ∈ V) (hk : k + 1 ≤ q) {v x : ℕ}
     (hv : v ∈ puncture D V u k) (hx : x ∈ outN D V v) :
     x ∈ puncture D V u (k+1) := by
   obtain ⟨i,hi,iv⟩ := mem_biUnion.mp hv
@@ -135,13 +135,13 @@ theorem last_pair {D : CH.Digraph} {N : Finset ℕ} {q : ℕ} (free : QFree D N 
 
 /-- Degree-four instance on the slack-one fifth shell. -/
 theorem fifth_dip_leak {D : CH.Digraph} {V : Finset ℕ} {u q r t c : ℕ}
-    (hr : 6 ≤ r) (rq : r+1 ≤ q) (free : QFree D V q) (hu : u ∈ V)
+    (hr : 6 ≤ r) (rq : r + 1 ≤ q) (free : QFree D V q) (hu : u ∈ V)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (highSize : 3*r ≤ (puncture D V u 3).card)
-    (coreSize : (puncture D V u 4).card ≤ 4*r+2)
-    (width : (bfs D V u 5).card+2 = r) (tpos : 1 ≤ t)
-    (ccap : 4*r+4+2*(4-t) ≤ 4*(q-1)+1+(c+4))
-    (trigger : (4*r+4+2*(4-t))*c < (3*r)*(r-4)) :
+    (highSize : 3 * r ≤ (puncture D V u 3).card)
+    (coreSize : (puncture D V u 4).card ≤ 4 * r + 2)
+    (width : (bfs D V u 5).card + 2 = r) (tpos : 1 ≤ t)
+    (ccap : 4 * r + 4+2*(4 - t) ≤ 4 * (q - 1) + 1 + (c + 4))
+    (trigger : (4 * r + 4+2*(4 - t)) * c < (3 * r) * (r - 4)) :
     ∃ z ∈ bfs D V u 5, (outN D V z \ bfs D V u 6).card < t ∧ r < (bfs D V u 6).card+t := by
   classical
   let H := puncture D V u 3

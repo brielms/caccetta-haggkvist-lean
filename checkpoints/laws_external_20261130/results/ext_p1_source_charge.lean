@@ -7,7 +7,7 @@ open Finset ExtUniformFar
 following suffix. It pays the increase in the triangular demand. -/
 theorem start_triangle {L : ℕ → Finset ℕ} {r k j X C s : ℕ}
     (lo : ∀ m, 1 ≤ m → m < k → r ≤ (L m).card)
-    (mass : suffixExcess L r 0 k ≤ (X:ℤ)) (tri : 2*r ≤ C*(C+1))
+    (mass : suffixExcess L r 0 k ≤ (X : ℤ)) (tri : 2 * r ≤ C * (C + 1))
     (j1 : 1 ≤ j) (jk : j < k) (size : s ≤ (L j).card) :
     ∃ c : ℕ, (c:ℤ) ≤ ((C+X:ℕ):ℤ)-suffixExcess L r j k ∧ 2*s ≤ c*(c+1) := by
   let e := (L j).card-r

@@ -38,7 +38,7 @@ theorem coreOutgoingExtension_qfree {D : CH.Digraph} {S O : Finset ℕ} {v q : �
 
 theorem coreTwoSidedExtension_qfree {D : CH.Digraph} {S I O : Finset ℕ} {v q : ℕ}
     (hv : v ∉ S) (hIS : I ⊆ S) (hf : QFree D S q)
-    (hshort : ∀ o ∈ O, ∀ i ∈ I, ∀ k, k ≤ q-2 → ¬ Walk D S o i k) :
+    (hshort : ∀ o ∈ O, ∀ i ∈ I, ∀ k, k ≤ q - 2 → ¬ Walk D S o i k) :
     QFree (coreTwoSidedExtension D S I O v) (insert v S) q := by
   apply qfree_common_head_additions (P := fun x => x ∈ I) (coreOutgoingExtension_qfree hv hf)
     (fun x hx => mem_insert_of_mem (hIS hx))

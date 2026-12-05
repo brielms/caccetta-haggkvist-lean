@@ -7,19 +7,19 @@ open Finset BRq2 BRq3 BR45 BRsGen
 or disjoint. The proof matches successors in the same physical rows. -/
 theorem spill_banks_disjoint_or_equal {D : CH.Digraph} {V B C T U : Finset ℕ}
     (hf : QFree D V 5) (hB : B ⊆ V) (hC : C ⊆ V)
-    (cB : B.card=6) (cC : C.card=6)
+    (cB : B.card = 6) (cC : C.card = 6)
     (eB : OutEq 1 D B) (eC : OutEq 1 D C)
-    (keepB : ∀ b∈B, outN D V b ⊆ B ∪ T)
-    (keepC : ∀ c∈C, outN D V c ⊆ C ∪ U)
-    (spillB : ∀ b∈B, ∀ t∈T, D b t=true)
-    (spillC : ∀ c∈C, ∀ t∈U, D c t=true) :
+    (keepB : ∀ b ∈ B, outN D V b ⊆ B ∪ T)
+    (keepC : ∀ c ∈ C, outN D V c ⊆ C ∪ U)
+    (spillB : ∀ b ∈ B, ∀ t ∈ T, D b t = true)
+    (spillC : ∀ c ∈ C, ∀ t ∈ U, D c t = true) :
     Disjoint B C ∨ B=C := by
   classical
   by_cases dis : Disjoint B C
   · exact Or.inl dis
   right
   have int : (B∩C).Nonempty := not_disjoint_iff_nonempty_inter.mp dis
-  have mn (x) (hx : x∈B∩C) : 1≤(outN D (B∩C) x).card := by
+  have mn (x) (hx : x ∈ B∩C) : 1 ≤ (outN D (B∩C) x).card := by
     obtain ⟨xb,xc⟩ := mem_inter.mp hx
     obtain ⟨b,hb⟩ := card_pos.mp (by rw [eB x xb]; decide : 0<(outN D B x).card)
     obtain ⟨c,hc⟩ := card_pos.mp (by rw [eC x xc]; decide : 0<(outN D C x).card)
@@ -27,16 +27,16 @@ theorem spill_banks_disjoint_or_equal {D : CH.Digraph} {V B C T U : Finset ℕ}
     obtain ⟨mc,ac⟩ := mem_outN.mp hc
     have eb : b=c := by
       by_contra ne
-      have nb : b∉C := by
+      have nb : b ∉ C := by
         intro h
-        have cb : b∈outN D C x := mem_outN.mpr ⟨h,ab⟩
+        have cb : b ∈ outN D C x := mem_outN.mpr ⟨h,ab⟩
         have hin : ({b,c} : Finset ℕ) ⊆ outN D C x := by simp [insert_subset_iff,cb,hc]
         have ll := card_le_card hin
         rw [eC x xc,card_pair ne] at ll
         omega
-      have nc : c∉B := by
+      have nc : c ∉ B := by
         intro h
-        have cc : c∈outN D B x := mem_outN.mpr ⟨h,ac⟩
+        have cc : c ∈ outN D B x := mem_outN.mpr ⟨h,ac⟩
         have hin : ({b,c} : Finset ℕ) ⊆ outN D B x := by simp [insert_subset_iff,hb,cc]
         have ll := card_le_card hin
         rw [eB x xb,card_pair ne] at ll
@@ -47,7 +47,7 @@ theorem spill_banks_disjoint_or_equal {D : CH.Digraph} {V B C T U : Finset ℕ}
         (.step (hC mc) (spillB b mb c cT) (.step (hB mb) (spillC c mc b bU) (.refl b)))
     subst c
     exact Nat.succ_le_of_lt (card_pos.mpr ⟨b,mem_outN.mpr ⟨mem_inter.mpr ⟨mb,mc⟩,ab⟩⟩)
-  have num : 6≤(B∩C).card := by
+  have num : 6 ≤ (B∩C).card := by
     by_contra! small
     obtain ⟨v,hv,stop⟩ := exists_sink (hf.mono_set (inter_subset_left.trans hB)) int (by omega)
     obtain ⟨w,hw⟩ := card_pos.mp (mn v hv)
@@ -59,9 +59,9 @@ theorem spill_banks_disjoint_or_equal {D : CH.Digraph} {V B C T U : Finset ℕ}
 /-- A reverse radius-two column, not a global size average, bounds the
 number of roots supported by an identical bank. -/
 theorem bank_group_bound {D : CH.Digraph} {V B P L : Finset ℕ} {b n : ℕ}
-    (hf : QFree D V 5) (ho : ∀ v∈V,7≤(outN D V v).card)
-    (hn : V.card=n) (hb : b∈V) (three : B.card=3) (four : P.card=4)
-    (dbp : Disjoint B P) (dbl : Disjoint (B∪P) L)
+    (hf : QFree D V 5) (ho : ∀ v ∈ V, 7 ≤ (outN D V v).card)
+    (hn : V.card = n) (hb : b ∈ V) (three : B.card = 3) (four : P.card = 4)
+    (dbp : Disjoint B P) (dbl : Disjoint (B ∪ P) L)
     (bCol : B ⊆ reverseBall D V b 2)
     (pCol : P ⊆ reverseBall D V b 2)
     (lCol : L ⊆ reverseBall D V b 2) :

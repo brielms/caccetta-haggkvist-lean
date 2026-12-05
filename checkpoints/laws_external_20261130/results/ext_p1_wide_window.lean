@@ -22,17 +22,17 @@ tail head is charged the length of its escape to an earlier core. -/
 theorem wide_window_step_with {D : CH.Digraph} {V : Finset ℕ} {u q r K B P X C : ℕ}
     (hu : u ∈ V) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (H : GP D V (bfs D V u) q r K u)
-    (b1 : 1 ≤ B) (bp : B < P) (pk : P ≤ K-1)
-    (flat : (bfs D V u B).card=r)
+    (b1 : 1 ≤ B) (bp : B < P) (pk : P ≤ K - 1)
+    (flat : (bfs D V u B).card = r)
     (cores : ∀ m, 1 ≤ m → m ≤ B → r ≤ (Yc D V (bfs D V u) m).card)
-    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X:ℤ))
+    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X : ℤ))
     (escape : ∀ j, 1 ≤ j → j < B → ∀ x ∈ Tl D V (bfs D V u) j,
-      ∃ a, 1 ≤ a ∧ a+2 ≤ B ∧ ∃ y ∈ Yc D V (bfs D V u) a, ∃ n ≤ X, Walk D V x y n)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r) (clock : P-1+C+2*X ≤ q)
-    (nearClock : ∀ j, 1 ≤ j → j+1=B →
-      (Yc D V (bfs D V u) j).card+(P-B)+1 ≤ q)
+      ∃ a, 1 ≤ a ∧ a + 2 ≤ B ∧ ∃ y ∈ Yc D V (bfs D V u) a, ∃ n ≤ X, Walk D V x y n)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r) (clock : P - 1 + C+2*X ≤ q)
+    (nearClock : ∀ j, 1 ≤ j → j + 1 = B →
+      (Yc D V (bfs D V u) j).card + (P - B) + 1 ≤ q)
     (supply : (∀ i, B ≤ i → i ≤ P → ∀ v ∈ bfs D V u i, ∀ x ∈ outN D V v,
-      ∀ j, j < B → x∉bfs D V u j) → ∃ s ∈ Yc D V (bfs D V u) (P-1),
+      ∀ j, j < B → x ∉ bfs D V u j) → ∃ s ∈ Yc D V (bfs D V u) (P - 1),
         outN D V s ⊆ bfs D V u P \ Tl D V (bfs D V u) P) :
     r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card := by
   classical
@@ -41,7 +41,7 @@ theorem wide_window_step_with {D : CH.Digraph} {V : Finset ℕ} {u q r K B P X C
   have sub (m : ℕ) : Y m ⊆ L m := sdiff_subset
   have small (m : ℕ) (m1 : 1 ≤ m) (mB : m ≤ B) : (Y m).card ≤ q :=
     (card_le_card (sub m)).trans (by have h := H.width_le m1 (by omega : m ≤ K-1); change (bfs D V u m).card ≤ q; omega)
-  have clear : ∀ i, B ≤ i → i ≤ P → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∀ j, j < B → x∉L j := by
+  have clear : ∀ i, B ≤ i → i ≤ P → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∀ j, j < B → x ∉ L j := by
     intro i bi ip v vm x xo j jb xj
     have j1 : 1 ≤ j := by
       by_contra! low
@@ -75,7 +75,7 @@ theorem wide_window_step_with {D : CH.Digraph} {V : Finset ℕ} {u q r K B P X C
           rw [near] at loc
           exact (mem_union.mp loc).resolve_left (fun sy => sink z sy (mem_outN.mp zo).2)
         have eq := eq_of_subset_of_card_le all (flat.le.trans (degree s (bfs_sub hu j (sub j sc))))
-        have pointed := (mem_outN.mp (eq.symm ▸ (show p∈L B from pm))).2
+        have pointed := (mem_outN.mp (eq.symm ▸ (show p ∈ L B from pm))).2
         have length := card_le_card (ExtLawSB3.Rch_sub (D := D) (P := Y j) (w := x))
         have nonzero := card_pos.mpr (show (Y j).Nonempty from ⟨x,xs⟩)
         have budget := nearClock j j1 near
@@ -99,17 +99,17 @@ theorem wide_window_step_with {D : CH.Digraph} {V : Finset ℕ} {u q r K B P X C
 theorem wide_window_step_source_cases {D : CH.Digraph} {V : Finset ℕ} {u q r K B P X C : ℕ}
     (hu : u ∈ V) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (H : GP D V (bfs D V u) q r K u)
-    (b1 : 1 ≤ B) (bp : B < P) (pk : P ≤ K-1)
-    (flat : (bfs D V u B).card=r)
+    (b1 : 1 ≤ B) (bp : B < P) (pk : P ≤ K - 1)
+    (flat : (bfs D V u B).card = r)
     (cores : ∀ m, 1 ≤ m → m ≤ B → r ≤ (Yc D V (bfs D V u) m).card)
-    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X:ℤ))
+    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X : ℤ))
     (escape : ∀ j, 1 ≤ j → j < B → ∀ x ∈ Tl D V (bfs D V u) j,
-      ∃ a, 1 ≤ a ∧ a+2 ≤ B ∧ ∃ y ∈ Yc D V (bfs D V u) a, ∃ n ≤ X, Walk D V x y n)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r) (clock : P-1+C+2*X ≤ q)
-    (nearClock : ∀ j, 1 ≤ j → j+1=B →
-      (Yc D V (bfs D V u) j).card+(P-B)+1 ≤ q)
-    (bill : ((∑ i ∈ Icc B P, (((bfs D V u i).card:ℤ)-r)) + r + ((P-B:ℕ):ℤ) ≤ q) ∨
-      B+2 ≤ P ∧ (∑ i ∈ Icc B P, (((bfs D V u i).card:ℤ)-r)) + r + ((P-B-1:ℕ):ℤ) ≤ q) :
+      ∃ a, 1 ≤ a ∧ a + 2 ≤ B ∧ ∃ y ∈ Yc D V (bfs D V u) a, ∃ n ≤ X, Walk D V x y n)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r) (clock : P - 1 + C+2*X ≤ q)
+    (nearClock : ∀ j, 1 ≤ j → j + 1 = B →
+      (Yc D V (bfs D V u) j).card + (P - B) + 1 ≤ q)
+    (bill : ((∑ i ∈ Icc B P, (((bfs D V u i).card : ℤ) - r)) + r + ((P - B : ℕ) : ℤ) ≤ q) ∨
+      B + 2 ≤ P ∧ (∑ i ∈ Icc B P, (((bfs D V u i).card : ℤ) - r)) + r + ((P - B - 1:ℕ) : ℤ) ≤ q) :
     r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card  := by
   apply wide_window_step_with hu degree H b1 bp pk flat cores mass escape tri fit clock nearClock
   intro clear
@@ -120,17 +120,17 @@ theorem wide_window_step_source_cases {D : CH.Digraph} {V : Finset ℕ} {u q r K
 theorem wide_window_step_cases {D : CH.Digraph} {V : Finset ℕ} {u q r K B P X C : ℕ}
     (hu : u ∈ V) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (H : GP D V (bfs D V u) q r K u)
-    (b1 : 1 ≤ B) (bp : B < P) (pk : P ≤ K-1)
-    (flat : (bfs D V u B).card=r)
+    (b1 : 1 ≤ B) (bp : B < P) (pk : P ≤ K - 1)
+    (flat : (bfs D V u B).card = r)
     (cores : ∀ m, 1 ≤ m → m ≤ B → r ≤ (Yc D V (bfs D V u) m).card)
-    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X:ℤ))
+    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X : ℤ))
     (escape : ∀ j, 1 ≤ j → j < B → ∀ x ∈ Tl D V (bfs D V u) j,
-      ∃ a, 1 ≤ a ∧ a+2 ≤ B ∧ ∃ y ∈ Yc D V (bfs D V u) a, ∃ n ≤ X, Walk D V x y n)
-    (tri : 2*(r+X) ≤ C*(C+1)) (fit : C+X ≤ r) (clock : P-1+C+2*X ≤ q)
-    (nearClock : ∀ j, 1 ≤ j → j+1=B →
-      (Yc D V (bfs D V u) j).card+(P-B)+1 ≤ q)
-    (bill : ((∑ i ∈ Icc B P, (((bfs D V u i).card:ℤ)-r)) + r + ((P-B:ℕ):ℤ) ≤ q) ∨
-      B+2 ≤ P ∧ (∑ i ∈ Icc B P, (((bfs D V u i).card:ℤ)-r)) + r + ((P-B-1:ℕ):ℤ) ≤ q) :
+      ∃ a, 1 ≤ a ∧ a + 2 ≤ B ∧ ∃ y ∈ Yc D V (bfs D V u) a, ∃ n ≤ X, Walk D V x y n)
+    (tri : 2 * (r + X) ≤ C * (C + 1)) (fit : C + X ≤ r) (clock : P - 1 + C+2*X ≤ q)
+    (nearClock : ∀ j, 1 ≤ j → j + 1 = B →
+      (Yc D V (bfs D V u) j).card + (P - B) + 1 ≤ q)
+    (bill : ((∑ i ∈ Icc B P, (((bfs D V u i).card : ℤ) - r)) + r + ((P - B : ℕ) : ℤ) ≤ q) ∨
+      B + 2 ≤ P ∧ (∑ i ∈ Icc B P, (((bfs D V u i).card : ℤ) - r)) + r + ((P - B - 1:ℕ) : ℤ) ≤ q) :
     r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card :=
   wide_window_step_source_cases hu degree H b1 bp pk flat cores mass escape
     ((Nat.mul_le_mul_left 2 (Nat.le_add_right r X)).trans tri) fit clock nearClock bill
@@ -138,16 +138,16 @@ theorem wide_window_step_cases {D : CH.Digraph} {V : Finset ℕ} {u q r K B P X 
 theorem wide_window_step {D : CH.Digraph} {V : Finset ℕ} {u q r K B P X C : ℕ}
     (hu : u ∈ V) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (H : GP D V (bfs D V u) q r K u)
-    (b1 : 1 ≤ B) (bp : B < P) (pk : P ≤ K-1)
-    (flat : (bfs D V u B).card=r)
+    (b1 : 1 ≤ B) (bp : B < P) (pk : P ≤ K - 1)
+    (flat : (bfs D V u B).card = r)
     (cores : ∀ m, 1 ≤ m → m ≤ B → r ≤ (Yc D V (bfs D V u) m).card)
-    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X:ℤ))
+    (mass : suffixExcess (bfs D V u) r 0 K ≤ (X : ℤ))
     (escape : ∀ j, 1 ≤ j → j < B → ∀ x ∈ Tl D V (bfs D V u) j,
-      ∃ a, 1 ≤ a ∧ a+2 ≤ B ∧ ∃ y ∈ Yc D V (bfs D V u) a, ∃ n ≤ X, Walk D V x y n)
-    (tri : 2*(r+X) ≤ C*(C+1)) (fit : C+X ≤ r) (clock : P-1+C+2*X ≤ q)
-    (nearClock : ∀ j, 1 ≤ j → j+1=B →
-      (Yc D V (bfs D V u) j).card+(P-B)+1 ≤ q)
-    (bill : (∑ i ∈ Icc B P, (((bfs D V u i).card:ℤ)-r)) + r + ((P-B:ℕ):ℤ) ≤ q) :
+      ∃ a, 1 ≤ a ∧ a + 2 ≤ B ∧ ∃ y ∈ Yc D V (bfs D V u) a, ∃ n ≤ X, Walk D V x y n)
+    (tri : 2 * (r + X) ≤ C * (C + 1)) (fit : C + X ≤ r) (clock : P - 1 + C+2*X ≤ q)
+    (nearClock : ∀ j, 1 ≤ j → j + 1 = B →
+      (Yc D V (bfs D V u) j).card + (P - B) + 1 ≤ q)
+    (bill : (∑ i ∈ Icc B P, (((bfs D V u i).card : ℤ) - r)) + r + ((P - B : ℕ) : ℤ) ≤ q) :
     r+(Tl D V (bfs D V u) P).card ≤ (bfs D V u P).card :=
   wide_window_step_cases hu degree H b1 bp pk flat cores mass escape tri fit clock nearClock (Or.inl bill)
 

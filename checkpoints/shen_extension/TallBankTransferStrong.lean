@@ -23,7 +23,7 @@ theorem no_unique_strong_sinks {D : CH.Digraph} {V : Finset ℕ} {q r B : ℕ}
   have shell {v : ℕ} (hv : v ∈ V) (two : (ball D V v 2).card = 2 * r + 2) :
       (ball D V v 2 \ ball D V v 1).card = r + 1 := by
     have size := card_sdiff_add_card_eq_card
-      (ball_mono_radius (D:=D) (W:=V) (u:=v) (by decide : 1≤2))
+      (ball_mono_radius (D:=D) (W:=V) (u:=v) (by decide : 1 ≤ 2))
     rw [card_B1 (free.mono_bound (by omega : 4 ≤ q)) hv, reg v hv, two] at size
     omega
   have marks (u) : ∃ a, ∀ hu : u ∈ V, (ball D V u 4).card = B →
@@ -32,9 +32,9 @@ theorem no_unique_strong_sinks {D : CH.Digraph} {V : Finset ℕ} {q r B : ℕ}
     by_cases h : u ∈ V ∧ (ball D V u 4).card = B
     · obtain ⟨two, three⟩ := profile u h.1 h.2
       have size := card_sdiff_add_card_eq_card
-        (ball_mono_radius (D:=D) (W:=V) (u:=u) (by decide : 3≤4))
+        (ball_mono_radius (D:=D) (W:=V) (u:=u) (by decide : 3 ≤ 4))
       have third := card_sdiff_add_card_eq_card
-        (ball_mono_radius (D:=D) (W:=V) (u:=u) (by decide : 2≤3))
+        (ball_mono_radius (D:=D) (W:=V) (u:=u) (by decide : 2 ≤ 3))
       obtain ⟨a,ha,sink,unique,strong⟩ := supplier u h.1 h.2
       obtain ⟨_,_,ba,inc⟩ :=
         SingleOmissionPacking.unique_successor (by omega : 4 ≤ r) diag

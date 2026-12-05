@@ -530,7 +530,7 @@ theorem typ72_spec {v : ℕ} (h : ∃ t, t ≤ 2 ∧ Spec D V t v) :
     typ72 D V v ≤ 2 ∧ Spec D V (typ72 D V v) v := by
   classical
   unfold typ72
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact h.choose_spec
 
 /-- The class key: the type and the bank. -/

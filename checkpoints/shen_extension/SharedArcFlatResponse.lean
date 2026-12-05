@@ -7,7 +7,7 @@ open ShenCycleSuccessor ShortestCycleWeights FirstPacketBarrier MarkedCyclePeeli
 open SharedArcComponentExchange
 open scoped Matrix
 
-theorem matrix_unit {q : ℕ} (hq : 2≤q) (E : CH.Digraph) (V : Finset ℕ) :
+theorem matrix_unit {q : ℕ} (hq : 2 ≤ q) (E : CH.Digraph) (V : Finset ℕ) :
     IsUnit (realMatrix q E V).det := by
   apply isUnit_iff_ne_zero.mpr
   let A := WeightedArithmetic.rationalMatrix q (adjacencyMatrix E V)
@@ -24,14 +24,14 @@ private theorem row_spike (L : Matrix I I ℝ) (k : I) (c : ℝ) (v : I) :
     (L *ᵥ spike k c) v = L v k*c := by
   simp [Matrix.mulVec,dotProduct,spike,mul_ite]
 
-private theorem col_sum (R L : Matrix I I ℝ) (right : R*L=1) (p : I→ℝ)
-    (col : p ᵥ* R = fun _=>1) (k : I) : (∑v,L v k)=p k := by
+private theorem col_sum (R L : Matrix I I ℝ) (right : R * L = 1) (p : I → ℝ)
+    (col : p ᵥ* R = fun _ => 1) (k : I) : (∑v,L v k)=p k := by
   have eq := congrArg (fun z => z ᵥ* L) col
   rw [Matrix.vecMul_vecMul,right,Matrix.vecMul_one] at eq
   simpa [Matrix.vecMul,dotProduct] using (congrFun eq k).symm
 
 private theorem changeRow {R S : Matrix I I ℝ} {a b : I} {t : ℝ}
-  (edit : ∀i j,S i j-R i j=if i=a ∧ j=b then t else 0) (x : I→ℝ) (i : I) : (S *ᵥ x) i-(R *ᵥ x) i=spike a (t*x b) i := by
+  (edit : ∀ i j, S i j - R i j = if i = a ∧ j = b then t else 0) (x : I → ℝ) (i : I) : (S *ᵥ x) i-(R *ᵥ x) i=spike a (t*x b) i := by
   change (∑j,S i j*x j)-(∑j,R i j*x j)=_
   rw [←sum_sub_distrib]
   simp_rw [←sub_mul,edit]
@@ -40,10 +40,10 @@ private theorem changeRow {R S : Matrix I I ℝ} {a b : I} {t : ℝ}
   · simp [spike,h,Ne.symm h]
 
 /-- The same old inverse determines the normalized value of every one-entry extension. -/
-theorem response {R S L : Matrix I I ℝ} (right : R*L=1) {a b : I} {t c : ℝ}
-    (edit : ∀i j,S i j-R i j=if i=a ∧ j=b then t else 0)
-    {w p x : I→ℝ} (old : R *ᵥ w=fun _=>1) (dual : p ᵥ* R=fun _=>1)
-    (wm : ∑i,w i=1) (xm : ∑i,x i=1) (rows : S *ᵥ x=fun _=>c) :
+theorem response {R S L : Matrix I I ℝ} (right : R * L = 1) {a b : I} {t c : ℝ}
+    (edit : ∀ i j, S i j - R i j = if i = a ∧ j = b then t else 0)
+    {w p x : I → ℝ} (old : R *ᵥ w = fun _ => 1) (dual : p ᵥ* R = fun _ => 1)
+    (wm : ∑ i, w i = 1) (xm : ∑ i, x i = 1) (rows : S *ᵥ x = fun _ => c) :
     (c-1)*(1+t*L b a)=t*c*p a*w b := by
   have eq : R *ᵥ x = R *ᵥ (fun v => c*w v) - spike a (t*x b) := by
     funext i
@@ -66,9 +66,9 @@ theorem response {R S L : Matrix I I ℝ} (right : R*L=1) {a b : I} {t c : ℝ}
 
 /-- The tensor column solves the centered system for any one-entry edit,
 including edits whose centered inverse has negative entries. -/
-theorem rectangle_column {R S L : Matrix I I ℝ} (right : R*L=1)
-    {a b : I} {t : ℝ} (edit : ∀i j,S i j-R i j=if i=a ∧ j=b then t else 0)
-    {w p : I→ℝ} (old : R *ᵥ w=fun _=>1) (dual : p ᵥ* R=fun _=>1) (wm : ∑i,w i=1) (k : I) :
+theorem rectangle_column {R S L : Matrix I I ℝ} (right : R * L = 1)
+    {a b : I} {t : ℝ} (edit : ∀ i j, S i j - R i j = if i = a ∧ j = b then t else 0)
+    {w p : I → ℝ} (old : R *ᵥ w = fun _ => 1) (dual : p ᵥ* R = fun _ => 1) (wm : ∑ i, w i = 1) (k : I) :
     excess S *ᵥ (fun v => t*p a*w b*L v k - t*p k*w b*L v a
       + w v*(p k + t*p k*L b a - t*p a*L b k)) = fun i => if k=i then t*p a*w b else 0 := by
   let A := t*p a*w b
@@ -104,10 +104,10 @@ theorem rectangle_column {R S L : Matrix I I ℝ} (right : R*L=1)
 /-- All legally inserted arcs at a flat parent use a common four-index test.
 The displayed expression is exactly a positive multiple of an entry of the
 child's centered inverse. No sign assumption on the old inverse is used. -/
-theorem rectangle_identity {R S L H : Matrix I I ℝ} (right : R*L=1)
-    {a b : I} {t : ℝ} (edit : ∀i j,S i j-R i j=if i=a ∧ j=b then t else 0)
-    (child : CommonInverse S H) {w p : I→ℝ}
-    (old : R *ᵥ w=fun _=>1) (dual : p ᵥ* R=fun _=>1) (wm : ∑i,w i=1) (v k : I) :
+theorem rectangle_identity {R S L H : Matrix I I ℝ} (right : R * L = 1)
+    {a b : I} {t : ℝ} (edit : ∀ i j, S i j - R i j = if i = a ∧ j = b then t else 0)
+    (child : CommonInverse S H) {w p : I → ℝ}
+    (old : R *ᵥ w = fun _ => 1) (dual : p ᵥ* R = fun _ => 1) (wm : ∑ i, w i = 1) (v k : I) :
     t*p a*w b*L v k - t*p k*w b*L v a
       + w v*(p k + t*p k*L b a - t*p a*L b k) = (t*p a*w b)*H v k := by
   have residual := rectangle_column right edit old dual wm k
@@ -122,7 +122,7 @@ end Linear
 
 /-- Strictness of a one-arc extension produces a full boundary cycle of the
 original family. The cycle has exactly the prescribed new arc. -/
-theorem realize {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
+theorem realize {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
     {F} {f : SharedArcComponentExchange.Arc} (fresh : Fresh X F f)
     (bad : ¬SmallRow q (insertArc (graph X.D F) f.1 f.2) X.V) :
     ∃M,Boundary X F M ∧ added X.D F M={f} ∧
@@ -140,8 +140,8 @@ theorem realize {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.
   have safe := qfree_sub (fun _ _ h => raw h) X.free
   obtain ⟨M,cm,im,jm⟩ := SharedArcMinimalPacket.cycle_at_arc hq small safe bad fv fw
     (show J f.1 f.2=true by simp [J,insertArc])
-  obtain ⟨cd,kept⟩ := SharedArcMinimalPacket.lift_cycle (by omega : 1≤q) X.free (fun ed => raw ed) cm
-  have fm : f∈added X.D F M := mem_added.mpr ⟨im,jm,fd,off⟩
+  obtain ⟨cd,kept⟩ := SharedArcMinimalPacket.lift_cycle (by omega : 1 ≤ q) X.free (fun ed => raw ed) cm
+  have fm : f ∈ added X.D F M := mem_added.mpr ⟨im,jm,fd,off⟩
   have only : added X.D F M={f} := by
     apply Subset.antisymm _ (singleton_subset_iff.mpr fm)
     intro g gm
@@ -151,7 +151,7 @@ theorem realize {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.
     obtain ⟨gu,gv,gd,miss⟩ := mem_added.mp gm
     have old : E g.1 g.2=true := by simpa [J,insertArc,diff] using kept g.1 gu g.2 gv gd
     exact Bool.noConfusion (miss.symm.trans old)
-  have has : ∃v∈M,v∉targets X.D X.V F M := by
+  have has : ∃v ∈ M,v ∉ targets X.D X.V F M := by
     by_contra! incl
     have m := card_le_card incl
     rw [←count cd,cd.size,only,card_singleton] at m
@@ -165,7 +165,7 @@ theorem realize {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.
     exact no (mem_filter.mpr ⟨cd.sub vm,vm,u,um,uv,Bool.eq_false_iff.mpr miss⟩)
   obtain ⟨A,hit⟩ := active.mp old
   obtain ⟨af,ua,va,arc⟩ := mem_col.mp hit
-  have outside : M∉F := fun h => Bool.noConfusion (off.symm.trans (active.mpr ⟨M,mem_col.mpr ⟨h,im,jm,fd⟩⟩))
+  have outside : M ∉ F := fun h => Bool.noConfusion (off.symm.trans (active.mpr ⟨M,mem_col.mpr ⟨h,im,jm,fd⟩⟩))
   refine ⟨M,⟨mem_filter.mpr ⟨mem_powerset.mpr cd.sub,cd⟩,outside,A,af,
     u,mem_inter.mpr ⟨ua,um⟩,v,mem_inter.mpr ⟨va,vm⟩,arc⟩,only,?_⟩
   funext i j
@@ -173,20 +173,20 @@ theorem realize {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.
   rw [union_arc,only,mem_singleton]
   by_cases same : i=f.1 ∧ j=f.2
   · simp [insertArc,same]
-  · have diff : (i,j)≠f := fun h => same ⟨congrArg Prod.fst h,congrArg Prod.snd h⟩
+  · have diff : (i,j) ≠ f := fun h => same ⟨congrArg Prod.fst h,congrArg Prod.snd h⟩
     simp [insertArc,same,diff]
 
 /-- This test depends only on the parent and the proposed ordered pair.
 Every safe insertion must pass for every pair of test labels. -/
-noncomputable def test {I : Type*} (L : Matrix I I ℝ) (w p : I→ℝ)
+noncomputable def test {I : Type*} (L : Matrix I I ℝ) (w p : I → ℝ)
     (t : ℝ) (a b v k : I) : ℝ :=
   t*p a*w b*L v k - t*p k*w b*L v a + w v*(p k+t*p k*L b a-t*p a*L b k)
 
-theorem inverse_test {q : ℕ} (hq : 2≤q) {E : CH.Digraph} {V : Finset ℕ}
-    (small : SmallerSmallRow q V.card) (a b : V) (off : E a b=false)
-    (safe : QFree (insertArc E a b) V q) {w p : ℕ→ℚ}
-    (wp : ∀i∈V,0<w i ∧ 0<p i) (wm : mass V w=1)
-    (wr : ∀i∈V,WeightedSD.row q E V w i=1) (pc : ∀i∈V,WeightedSD.col q E V p i=1)
+theorem inverse_test {q : ℕ} (hq : 2 ≤ q) {E : CH.Digraph} {V : Finset ℕ}
+    (small : SmallerSmallRow q V.card) (a b : V) (off : E a b = false)
+    (safe : QFree (insertArc E a b) V q) {w p : ℕ → ℚ}
+    (wp : ∀ i ∈ V, 0 < w i ∧ 0 < p i) (wm : mass V w = 1)
+    (wr : ∀ i ∈ V, WeightedSD.row q E V w i = 1) (pc : ∀ i ∈ V, WeightedSD.col q E V p i = 1)
     : ∃H : Matrix V V ℝ, CommonInverse (realMatrix q (insertArc E a b) V) H ∧
       ∀v k : V,test (realMatrix q E V)⁻¹ (fun i : V => (w i : ℝ)) (fun i : V => (p i : ℝ)) q a b v k =
         ((q:ℝ)*(p a:ℝ)*(w b:ℝ))*H v k := by
@@ -202,17 +202,17 @@ theorem inverse_test {q : ℕ} (hq : 2≤q) {E : CH.Digraph} {V : Finset ℕ}
     (by simpa using funext (realMatrix_rational_rows w 1 wr))
     (by simpa using funext (realMatrix_rational_columns p 1 pc)) (real_mass_of_rational_probability w wm) v k
 
-theorem safe_test {q : ℕ} (hq : 2≤q) {E : CH.Digraph} {V : Finset ℕ}
-    (small : SmallerSmallRow q V.card) (a b : V) (off : E a b=false)
-    (safe : QFree (insertArc E a b) V q) {w p : ℕ→ℚ}
-    (wp : ∀i∈V,0<w i ∧ 0<p i) (wm : mass V w=1)
-    (wr : ∀i∈V,WeightedSD.row q E V w i=1) (pc : ∀i∈V,WeightedSD.col q E V p i=1)
+theorem safe_test {q : ℕ} (hq : 2 ≤ q) {E : CH.Digraph} {V : Finset ℕ}
+    (small : SmallerSmallRow q V.card) (a b : V) (off : E a b = false)
+    (safe : QFree (insertArc E a b) V q) {w p : ℕ → ℚ}
+    (wp : ∀ i ∈ V, 0 < w i ∧ 0 < p i) (wm : mass V w = 1)
+    (wr : ∀ i ∈ V, WeightedSD.row q E V w i = 1) (pc : ∀ i ∈ V, WeightedSD.col q E V p i = 1)
     (v k : V) :
-    0≤test (realMatrix q E V)⁻¹ (fun i : V => (w i : ℝ)) (fun i : V => (p i : ℝ)) q a b v k := by
+    0 ≤ test (realMatrix q E V)⁻¹ (fun i : V => (w i : ℝ)) (fun i : V => (p i : ℝ)) q a b v k := by
   obtain ⟨H,inv,r⟩ := inverse_test hq small a b off safe wp wm wr pc
   rw [r]
-  have hp : (0:ℝ)≤p a := by exact_mod_cast (wp a a.property).2.le
-  have hw : (0:ℝ)≤w b := by exact_mod_cast (wp b b.property).1.le
+  have hp : (0:ℝ) ≤ p a := by exact_mod_cast (wp a a.property).2.le
+  have hw : (0:ℝ) ≤ w b := by exact_mod_cast (wp b b.property).1.le
   exact mul_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg q) hp) hw) (inv.nonneg v k)
 
 #print axioms realize

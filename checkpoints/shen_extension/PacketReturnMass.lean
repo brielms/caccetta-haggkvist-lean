@@ -8,7 +8,7 @@ variable {I : Type*} [Fintype I] [DecidableEq I]
 /-- A diagonal entry of A^m counts all length-m weighted returns together.
 A return mass of at least one supplies a nonzero feasible certificate. -/
 theorem returns {A : Matrix I I ℝ} (nn : ∀ i j, 0 ≤ A i j)
-    (b : I) {m : ℕ} (hm : 0 < m) (gain : 1 ≤ (A^m) b b) :
+    (b : I) {m : ℕ} (hm : 0 < m) (gain : 1 ≤ (A ^ m) b b) :
     ∃ t : I → ℝ, Live t ∧ ∀ j, t j ≤ (t ᵥ* A) j := by
   have powers (n : ℕ) (i j : I) : 0 ≤ (A^n) i j := by
     induction n generalizing i j with

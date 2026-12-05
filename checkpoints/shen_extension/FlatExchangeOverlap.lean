@@ -7,29 +7,29 @@ open Finset BRq2 BRq3 BR45 WeightedSD ShenCycleSuccessor FlatExchangeIntervals F
 connected interval. Its only possible incoming arc from the deleted path
 comes from the final vertex of that path. -/
 theorem complement_connected {q E V B L f} (free : QFree E V q) (cy : Cycle E V q B)
-    (sub : L⊆B) (live : L.Nonempty) (P : Chain E L f) : Connected E (B\L) := by
+    (sub : L ⊆ B) (live : L.Nonempty) (P : Chain E L f) : Connected E (B\L) := by
   classical
   intro label same u hu v hv
   let H := B\L
   have size := card_sdiff_add_card_eq_card sub
   rw [cy.size] at size
   have lp := card_pos.mpr live
-  have cap : H.card≤q := by dsimp [H]; omega
+  have cap : H.card ≤ q := by dsimp [H]; omega
   let last := f (L.card-1)
-  have lastMem : last∈B := sub (P.mem (by omega))
-  have entry (c : Bool) (y) (hy : y∈H) (yc : label y=c) :
-      ∃r∈H, label r=c ∧ E last r=true := by
+  have lastMem : last ∈ B := sub (P.mem (by omega))
+  have entry (c : Bool) (y) (hy : y ∈ H) (yc : label y=c) :
+      ∃r ∈ H, label r=c ∧ E last r=true := by
     let K := H.filter (fun z => label z=c)
-    have kv : K⊆V := (filter_subset _ _).trans (sdiff_subset.trans cy.sub)
-    have kc : K.card≤q := (card_le_card (filter_subset _ _)).trans cap
+    have kv : K ⊆ V := (filter_subset _ _).trans (sdiff_subset.trans cy.sub)
+    have kc : K.card ≤ q := (card_le_card (filter_subset _ _)).trans cap
     obtain ⟨r,hr,nop⟩ := exists_sink ((free.mono_set kv).reverse) ⟨y,mem_filter.mpr ⟨hy,yc⟩⟩ kc
     obtain ⟨rh,rc⟩ := mem_filter.mp hr
     have rb := (mem_sdiff.mp rh).1
     obtain ⟨b,hb⟩ := card_pos.mp (show 0<(inN E B r).card by rw [show (inN E B r).card=1 from cy.incoming r rb]; decide)
     obtain ⟨bb,edge⟩ := mem_inN.mp hb
-    have bl : b∈L := by
+    have bl : b ∈ L := by
       by_contra out
-      have bh : b∈H := mem_sdiff.mpr ⟨bb,out⟩
+      have bh : b ∈ H := mem_sdiff.mpr ⟨bb,out⟩
       exact nop b (mem_filter.mpr ⟨bh,(same b bh r rh edge).trans rc⟩) edge
     obtain ⟨i,hi,rfl⟩ := P.index bl
     have final : i=L.card-1 := by
@@ -49,29 +49,29 @@ theorem complement_connected {q E V B L f} (free : QFree E V q) (cy : Cycle E V 
 the preceding cycle around the entire retained interval, up to the mark. -/
 theorem no_triple {q E V A B C f} (free : QFree E V q)
     (ca : Cycle E V q A) (cb : Cycle E V q B)
-    (mark : ∃y∈B∩C,y∉A) (live : (B\C).Nonempty) (P : Chain E (B\C) f)
-    (e : ↥(V\(A\B)) ≃ ↥(V\(B\C)))
-    (fix : ∀i : ↥(V\(A\B)),(i:ℕ)∈V\(B\C) → (e i:ℕ)=i)
+    (mark : ∃ y ∈ B ∩ C, y ∉ A) (live : (B \ C).Nonempty) (P : Chain E (B \ C) f)
+    (e : ↥(V \ (A \ B)) ≃ ↥(V \ (B \ C)))
+    (fix : ∀ i : ↥(V\(A\B)),(i:ℕ) ∈ V\(B\C) → (e i:ℕ)=i)
     (iso : ∀i j : ↥(V\(A\B)),E i j=E (e i) (e j)) : Disjoint (A∩B) (B∩C) := by
   classical
   let S := V\(A\B)
   let T := V\(B\C)
   let H := B\(B\C)
-  have conn := complement_connected free cb (sdiff_subset : B\C⊆B) live P
-  have shared (i) (hi : i∈H) : i∈S ∧ i∈T := by
+  have conn := complement_connected free cb (sdiff_subset : B\C ⊆ B) live P
+  have shared (i) (hi : i ∈ H) : i ∈ S ∧ i ∈ T := by
     obtain ⟨ib,out⟩ := mem_sdiff.mp hi
     exact ⟨mem_sdiff.mpr ⟨cb.sub ib,fun d => (mem_sdiff.mp d).2 ib⟩,mem_sdiff.mpr ⟨cb.sub ib,out⟩⟩
-  have copy (t) (ta : t∈A) (tb : t∉B) : ∃r : ↥S,(r:ℕ)∈B\C ∧ (e r:ℕ)=t := by
+  have copy (t) (ta : t ∈ A) (tb : t ∉ B) : ∃r : ↥S,(r:ℕ) ∈ B\C ∧ (e r:ℕ)=t := by
     have tv := ca.sub ta
     let b : ↥T := ⟨t,mem_sdiff.mpr ⟨tv,fun h => tb (mem_sdiff.mp h).1⟩⟩
     let a := e.symm b
     have ab : (e a:ℕ)=t := congrArg Subtype.val (e.apply_symm_apply b)
     refine ⟨a,?_,ab⟩
     by_contra no
-    have atv : (a:ℕ)∈T := mem_sdiff.mpr ⟨(mem_sdiff.mp a.property).1,no⟩
+    have atv : (a:ℕ) ∈ T := mem_sdiff.mpr ⟨(mem_sdiff.mp a.property).1,no⟩
     have eq : t=(a:ℕ) := ab.symm.trans (fix a atv)
     exact (mem_sdiff.mp a.property).2 (eq ▸ mem_sdiff.mpr ⟨ta,tb⟩)
-  have closed (u) (hu : u∈H) (v) (hv : v∈H) (uv : E u v=true) : u∈A ↔ v∈A := by
+  have closed (u) (hu : u ∈ H) (v) (hv : v ∈ H) (uv : E u v=true) : u ∈ A ↔ v ∈ A := by
     obtain ⟨us,ut⟩ := shared u hu
     obtain ⟨vs,vt⟩ := shared v hv
     have ub := (mem_sdiff.mp hu).1
@@ -80,7 +80,7 @@ theorem no_triple {q E V A B C f} (free : QFree E V q)
     · intro ua
       obtain ⟨t,ht⟩ := card_pos.mp (show 0<(outN E A u).card by rw [ca.heads u ua]; decide)
       obtain ⟨ta,arc⟩ := mem_outN.mp ht
-      by_cases tb : t∈B
+      by_cases tb : t ∈ B
       · have eq := card_le_one.mp (cb.heads u ub).le _ (mem_outN.mpr ⟨tb,arc⟩) _ (mem_outN.mpr ⟨vb,uv⟩)
         exact eq ▸ ta
       · obtain ⟨r,hr,ert⟩ := copy t ta tb
@@ -92,7 +92,7 @@ theorem no_triple {q E V A B C f} (free : QFree E V q)
     · intro va
       obtain ⟨t,ht⟩ := card_pos.mp (show 0<(inN E A v).card by rw [show (inN E A v).card=1 from ca.incoming v va]; decide)
       obtain ⟨ta,arc⟩ := mem_inN.mp ht
-      by_cases tb : t∈B
+      by_cases tb : t ∈ B
       · have eq := card_le_one.mp (cb.incoming v vb).le _ (mem_inN.mpr ⟨tb,arc⟩) _ (mem_inN.mpr ⟨ub,uv⟩)
         exact eq ▸ ta
       · obtain ⟨r,hr,ert⟩ := copy t ta tb
@@ -101,15 +101,15 @@ theorem no_triple {q E V A B C f} (free : QFree E V q)
         have hit := card_le_one.mp (cb.incoming v vb).le _ (mem_inN.mpr ⟨(mem_sdiff.mp hr).1,eq.trans arc⟩)
           _ (mem_inN.mpr ⟨ub,uv⟩)
         exact ((mem_sdiff.mp hu).2 (hit ▸ hr)).elim
-  have same : ConstantOnArcs E H (fun i => decide (i∈A)) := by
+  have same : ConstantOnArcs E H (fun i => decide (i ∈ A)) := by
     intro u hu v hv edge
-    by_cases ua : u∈A
+    by_cases ua : u ∈ A
     · simp [ua,(closed u hu v hv edge).mp ua]
     · simp [ua,mt (closed u hu v hv edge).mpr ua]
   obtain ⟨y,hy,ya⟩ := mark
   apply disjoint_left.mpr
   intro i prev next
-  have asH (i) (h : i∈B∩C) : i∈H :=
+  have asH (i) (h : i ∈ B∩C) : i ∈ H :=
     mem_sdiff.mpr ⟨(mem_inter.mp h).1,fun d => (mem_sdiff.mp d).2 (mem_inter.mp h).2⟩
   have contradiction := conn _ same i (asH i next) y (asH y hy)
   simp [(mem_inter.mp prev).1,ya] at contradiction
@@ -120,14 +120,14 @@ theorem no_triple {q E V A B C f} (free : QFree E V q)
 /-- Every contact of a shared vertex with the moved vertices comes with
 a second, different contact in the same direction. -/
 private theorem paired_contacts {E : CH.Digraph} {S T : Finset ℕ} (e : ↥S ≃ ↥T)
-    (fix : ∀i : ↥S,(i:ℕ)∈T → (e i:ℕ)=i) (iso : ∀i j : ↥S,E i j=E (e i) (e j))
-    {h} (hs : h∈S) (ht : h∈T) {i} (im : i∈FlatExchangeCycle.moved S T) :
-    ∃j∈FlatExchangeCycle.moved S T,i≠j ∧ E h i=E h j ∧ E i h=E j h := by
+    (fix : ∀ i : ↥S,(i:ℕ) ∈ T → (e i:ℕ)=i) (iso : ∀i j : ↥S,E i j=E (e i) (e j))
+    {h} (hs : h ∈ S) (ht : h ∈ T) {i} (im : i ∈ FlatExchangeCycle.moved S T) :
+    ∃j ∈ FlatExchangeCycle.moved S T,i ≠ j ∧ E h i=E h j ∧ E i h=E j h := by
   let u : ↥S := ⟨h,hs⟩
   rcases mem_union.mp im with a | a
   · obtain ⟨s,t⟩ := mem_sdiff.mp a
     let r : ↥S := ⟨i,s⟩
-    have ex : (e r:ℕ)∉S := by
+    have ex : (e r:ℕ) ∉ S := by
       intro hit
       have eq : e ⟨e r,hit⟩=e r := Subtype.ext (fix ⟨e r,hit⟩ (e r).property)
       have val : (e r:ℕ)=i := congrArg Subtype.val (e.injective eq)
@@ -139,21 +139,21 @@ private theorem paired_contacts {E : CH.Digraph} {S T : Finset ℕ} (e : ↥S �
     let v : ↥T := ⟨i,t⟩
     let r := e.symm v
     have image : (e r:ℕ)=i := congrArg Subtype.val (e.apply_symm_apply v)
-    have ex : (r:ℕ)∉T := fun h => s ((image.symm.trans (fix r h)) ▸ r.property)
+    have ex : (r:ℕ) ∉ T := fun h => s ((image.symm.trans (fix r h)) ▸ r.property)
     refine ⟨r,mem_union_left _ (mem_sdiff.mpr ⟨r.property,ex⟩),fun eq => s (eq ▸ r.property),?_,?_⟩
     · simpa only [fix u ht,image] using (iso u r).symm
     · simpa only [fix u ht,image] using (iso r u).symm
 
-theorem overlap {q E V A B C f} (hq : 2≤q) (free : QFree E V q)
-    (ca : Cycle E V q A) (cb : Cycle E V q B) (mark : ∃y∈B∩C,y∉A)
-    (eqSize : (A\B).card=(B\C).card) (large : q<2*(B\C).card) :
+theorem overlap {q E V A B C f} (hq : 2 ≤ q) (free : QFree E V q)
+    (ca : Cycle E V q A) (cb : Cycle E V q B) (mark : ∃ y ∈ B ∩ C, y ∉ A)
+    (eqSize : (A \ B).card = (B \ C).card) (large : q < 2 * (B \ C).card) :
     let S := V\(A\B)
     let T := V\(B\C)
-    ∀e : ↥S ≃ ↥T, (∀i : ↥S,(i:ℕ)∈T → (e i:ℕ)=i) →
+    ∀e : ↥S ≃ ↥T, (∀i : ↥S,(i:ℕ) ∈ T → (e i:ℕ)=i) →
       (∀i j : ↥S,E i j=E (e i) (e j)) → Chain E (S\T) f →
       Disjoint (A∩B) (B∩C) ∧
       (2*(B\C).card=q+1 → A=FlatExchangeCycle.moved S T ∧
-        ∀h∈V\A,(outN E A h)=∅ ∨ (inN E A h)=∅) := by
+        ∀h ∈ V\A,(outN E A h)=∅ ∨ (inN E A h)=∅) := by
   classical
   intro S T e fix iso path
   have left : S\T=B\C := by
@@ -162,7 +162,7 @@ theorem overlap {q E V A B C f} (hq : 2≤q) (free : QFree E V q)
     ext i; have av := @ca.sub i; simp only [S,T,mem_sdiff]; tauto
   have dis := no_triple free ca cb mark (card_pos.mp (by omega)) (left ▸ path) e fix iso
   refine ⟨dis,fun endpoint => ?_⟩
-  have incl : A∩B⊆B\C := by
+  have incl : A∩B ⊆ B\C := by
     intro i hi
     exact mem_sdiff.mpr ⟨(mem_inter.mp hi).2,fun h => disjoint_left.mp dis hi (mem_inter.mpr ⟨(mem_inter.mp hi).2,h⟩)⟩
   have cnt := card_sdiff_add_card_inter A B
@@ -175,37 +175,37 @@ theorem overlap {q E V A B C f} (hq : 2≤q) (free : QFree E V q)
   intro h hh
   have hv := (mem_sdiff.mp hh).1
   have ns := (mem_sdiff.mp hh).2
-  have hs : h∈S := mem_sdiff.mpr ⟨hv,fun d => ns (mem_sdiff.mp d).1⟩
-  have ht : h∈T := mem_sdiff.mpr ⟨hv,fun d => ns (mem_inter.mp (full.symm ▸ d)).1⟩
+  have hs : h ∈ S := mem_sdiff.mpr ⟨hv,fun d => ns (mem_sdiff.mp d).1⟩
+  have ht : h ∈ T := mem_sdiff.mpr ⟨hv,fun d => ns (mem_inter.mp (full.symm ▸ d)).1⟩
   by_contra! both
   obtain ⟨p,hp⟩ := both.2
   obtain ⟨r,hr⟩ := both.1
   obtain ⟨t,tm,pt,_,th⟩ := paired_contacts e fix iso hs ht (old ▸ (mem_inN.mp hp).1)
   obtain ⟨z,zm,rz,hz,_⟩ := paired_contacts e fix iso hs ht (old ▸ (mem_outN.mp hr).1)
-  have ti : t∈inN E A h := mem_inN.mpr ⟨old.symm ▸ tm,th.symm.trans (mem_inN.mp hp).2⟩
-  have zo : z∈outN E A h := mem_outN.mpr ⟨old.symm ▸ zm,hz.symm.trans (mem_outN.mp hr).2⟩
+  have ti : t ∈ inN E A h := mem_inN.mpr ⟨old.symm ▸ tm,th.symm.trans (mem_inN.mp hp).2⟩
+  have zo : z ∈ outN E A h := mem_outN.mpr ⟨old.symm ▸ zm,hz.symm.trans (mem_outN.mp hr).2⟩
   have twoI := one_lt_card.mpr ⟨p,hp,t,ti,pt⟩
   have twoO := one_lt_card.mpr ⟨r,hr,z,zo,rz⟩
   have bound := BRsub.cycle_two_sided_contact_cap hq free ca.sub ca.size ca.heads hv ⟨p,hp⟩ ⟨r,hr⟩
   omega
 
-theorem on_mark {F q E V} (hq : 2≤q) (free : QFree E V q) {x : ℕ→ℚ} {s t : PairedFamilyLoop.State F}
+theorem on_mark {F q E V} (hq : 2 ≤ q) (free : QFree E V q) {x : ℕ → ℚ} {s t : PairedFamilyLoop.State F}
     (ca : Cycle E V q (PairedFamilyLoop.previous s)) (cb : Cycle E V q (PairedFamilyLoop.current s))
     {send : ↥(PairedFamilyLoop.previous s) ≃ ↥(PairedFamilyLoop.previous t)}
-    (mark : PairedFamilyLoop.previous t=PairedFamilyLoop.current s ∧
-      ∃ b,∃r : ↥(PairedFamilyLoop.previous s),E b r=false ∧ E b (send r)=true ∧
+    (mark : PairedFamilyLoop.previous t = PairedFamilyLoop.current s ∧
+      ∃ b, ∃r : ↥(PairedFamilyLoop.previous s), E b r = false ∧ E b (send r) = true ∧
         FullFamilySchedule.Mark q E V x s t send b (send r) r)
-    (size : (RawRepairAlternative.gone s).card=(RawRepairAlternative.gone t).card) :
+    (size : (RawRepairAlternative.gone s).card = (RawRepairAlternative.gone t).card) :
     let S := V\RawRepairAlternative.gone s
     let T := V\RawRepairAlternative.gone t
     let A := PairedFamilyLoop.previous s
     let B := PairedFamilyLoop.current s
     let C := PairedFamilyLoop.current t
-    ∀ (e : ↥S ≃ ↥T) (f : ℕ→ℕ), (∀i : ↥S,(i:ℕ)∈T → (e i:ℕ)=i) →
+    ∀ (e : ↥S ≃ ↥T) (f : ℕ→ℕ), (∀i : ↥S,(i:ℕ) ∈ T → (e i:ℕ)=i) →
       (∀i j : ↥S,E i j=E (e i) (e j)) → q<2*(RawRepairAlternative.gone t).card →
       Chain E (S\T) f → Disjoint (A∩B) (B∩C) ∧
       (2*(RawRepairAlternative.gone t).card=q+1 → A=FlatExchangeCycle.moved S T ∧
-        ∀h∈V\A,(outN E A h)=∅ ∨ (inN E A h)=∅) := by
+        ∀h ∈ V\A,(outN E A h)=∅ ∨ (inN E A h)=∅) := by
   obtain ⟨join,b,r,_,_,_,_,_,_,hit,_⟩ := mark
   have y := mem_inter.mp hit
   have yb := mem_sdiff.mp y.2

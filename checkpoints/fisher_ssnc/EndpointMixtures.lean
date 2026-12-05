@@ -37,7 +37,7 @@ private theorem deletion_from_children {A : V → V → Prop} (other : ∀ i : V
 
 omit [DecidableEq V] in
 private theorem mix_spikes {M : Matrix V V ℝ} {W : V → V → ℝ} {h a : V → ℝ}
-    (spikes : ∀ i, W i ∈ simplex ∧ ∀ k,col M (W i) k = 1+h i*bit (i=k))
+    (spikes : ∀ i, W i ∈ simplex ∧ ∀ k, col M (W i) k = 1 + h i * bit (i = k))
     (ha : a ∈ simplex) :
     let w j := ∑ i,a i*W i j
     w ∈ simplex ∧ ∀ k,col M w k = 1+a k*h k := by
@@ -59,9 +59,9 @@ private theorem mix_spikes {M : Matrix V V ℝ} {W : V → V → ℝ} {h a : V �
 quadratic inequalities for every convex mixture of the corrected inverse rows. -/
 theorem endpoint_mixture_cuts [Nonempty V] {A : V → V → Prop}
     (ori : ∀ u v, A u v → ¬ A v u) (tri : ∀ u v z, A u v → A v z → ¬ A z u)
-    {x y : V → ℝ} (hx : ∀ i,row (qCostMatrix 3 A) x i = 1)
-    (hy : ∀ i,col (qCostMatrix 3 A) y i = 1) (xp : ∀ i,0 < x i) (yp : ∀ i,0 < y i)
-    (sums : ∑ j,x j = ∑ j,y j) (low : ∑ j,x j < 1)
+    {x y : V → ℝ} (hx : ∀ i, row (qCostMatrix 3 A) x i = 1)
+    (hy : ∀ i, col (qCostMatrix 3 A) y i = 1) (xp : ∀ i, 0 < x i) (yp : ∀ i, 0 < y i)
+    (sums : ∑ j, x j = ∑ j, y j) (low : ∑ j, x j < 1)
     (child : ∀ S : Finset V, S.Nonempty → S ≠ univ → ∃ p : S → ℝ, p ∈ simplex ∧
       ∀ z : S, p z + 3*weight p (fun i : S => A i z) ≤ 1) {a : V → ℝ} (ha : a ∈ simplex) :
     let E := endpointKernel (qCostMatrix 3 A) x y

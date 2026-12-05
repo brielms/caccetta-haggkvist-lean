@@ -12,7 +12,7 @@ theorem flat_prefix_incoming {D : CH.Digraph} {W : Finset ℕ} {L : ℕ → Fins
     (sub : ∀ i, 1 ≤ i → i ≤ p → L i ⊆ W)
     (disj : ∀ i j, i ≠ j → Disjoint (L i) (L j))
     (flat : ∀ i, 1 ≤ i → i ≤ p → (L i).card = r)
-    (closed : ∀ i, 1 ≤ i → i < p → ∀ v ∈ L i, outN D W v ⊆ L i ∪ L (i+1))
+    (closed : ∀ i, 1 ≤ i → i < p → ∀ v ∈ L i, outN D W v ⊆ L i ∪ L (i + 1))
     (deg : ∀ i, 1 ≤ i → i < p → ∀ v ∈ L i, r ≤ (outN D W v).card) (b : ℕ) :
     1 + ∑ j ∈ Icc 1 (min (p-1) b), min r (Nat.choose b j) ≤ (inBall D W z b).card := by
   classical

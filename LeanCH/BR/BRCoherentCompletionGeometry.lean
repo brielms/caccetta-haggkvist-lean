@@ -7,7 +7,7 @@ open Finset BRq2 BRq3 BR45 BRsub
 /-- Two individually safe additions sharing a tail or a head are jointly safe.
 No saturation, degree condition, or fixed cutoff is used. -/
 theorem qfree_two_insertions_shared_endpoint {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
-    (i j k l : ℕ) (hshare : i=k ∨ j=l)
+    (i j k l : ℕ) (hshare : i = k ∨ j = l)
     (h1 : QFree (insertArc D i j) V q) (h2 : QFree (insertArc D k l) V q) :
     QFree (insertArc (insertArc D i j) k l) V q := by
   have hc : CrossIncidence (insertArc D i j) (insertArc D k l) V := by
@@ -32,8 +32,8 @@ theorem qfree_two_insertions_shared_endpoint {q : ℕ} {D : CH.Digraph} {V : Fin
     simp [arcUnion,hh]
 
 theorem old_head_avoids_shared_insertions {D : CH.Digraph} {i j k l h : ℕ}
-    (hshare : i=k ∨ j=l) (h1 : ¬D i j=true) (h2 : ¬D k l=true)
-    (he : D i h=true) : h≠j ∧ h≠l := by
+    (hshare : i = k ∨ j = l) (h1 : ¬D i j=true) (h2 : ¬D k l=true)
+    (he : D i h = true) : h ≠ j ∧ h ≠ l := by
   refine ⟨fun e=>h1 (e ▸ he),?_⟩
   intro e
   rcases hshare with hk|hl
@@ -45,27 +45,27 @@ open RelayFold
 
 /-- The COMPLETE singleton bank clears every return of length at most two. -/
 theorem singleton_bank_completion {D : CH.Digraph} {V : Finset ℕ} {u h t c e : ℕ}
-    (B : AdjacentRelay.Base D V u h t) (hC : C D V u h t={c})
-    (he : e∈X0 D V u h t) :
+    (B : AdjacentRelay.Base D V u h t) (hC : C D V u h t = {c})
+    (he : e ∈ X0 D V u h t) :
     ¬D e u=true ∧ QFree (insertArc (eraseArc D u c) e u) V 3 := by
   have heV := (mem_X0.mp he).1
   have heu := (B.X_ne (RelayFold.Base.X0_X he)).1
   refine ⟨(mem_X0.mp he).2.2.2,?_⟩
   apply qfree_insertArc (qfree_sub (eraseArc_sub D u c) B.free) ⟨e,heV⟩ ⟨u,B.umem⟩
-  change e∉ball (eraseArc D u c) V u 2
+  change e ∉ ball (eraseArc D u c) V u 2
   rintro hb
   obtain ⟨_,n,hn,w⟩ := mem_ball.mp hb
-  have hc (x : ℕ) (hx : x∈C D V u h t) : x=c := by simpa only [hC,mem_singleton] using hx
-  have nret : ∀x∈V,eraseArc D u c u x=true → x≠e ∧ ¬D x e=true := by
+  have hc (x : ℕ) (hx : x ∈ C D V u h t) : x=c := by simpa only [hC,mem_singleton] using hx
+  have nret : ∀x ∈ V,eraseArc D u c u x=true → x ≠ e ∧ ¬D x e=true := by
     intro x hx eux
     have ed := eraseArc_sub D u c u x eux
-    have nxc : x≠c := by intro eq; subst x; simp [eraseArc] at eux
+    have nxc : x ≠ c := by intro eq; subst x; simp [eraseArc] at eux
     constructor
     · intro eq
       exact nxc (hc x (mem_C.mpr ⟨hx,ed,Or.inl (eq.symm ▸ he)⟩))
     · intro exe
       exact nxc (hc x (mem_C.mpr ⟨hx,ed,Or.inr ⟨e,he,exe⟩⟩))
-  have hn2 : n≤2 := hn
+  have hn2 : n ≤ 2 := hn
   have hcases : n=0 ∨ n=1 ∨ n=2 := by omega
   rcases hcases with rfl|rfl|rfl
   · cases w
@@ -86,11 +86,11 @@ theorem singleton_bank_completion {D : CH.Digraph} {V : Finset ℕ} {u h t c e :
 independent X0 receiver, retaining its edge into that receiver. -/
 theorem bank_nonempty_of_independent {D : CH.Digraph} {V : Finset ℕ} {u h t p : ℕ}
     (B : AdjacentRelay.Base D V u h t) (hsat : Sat 3 D V)
-    (hp : p∈X0 D V u h t) (hup : ¬D u p=true) :
-    ∃c∈C D V u h t,D c p=true := by
+    (hp : p ∈ X0 D V u h t) (hup : ¬D u p=true) :
+    ∃c ∈ C D V u h t,D c p=true := by
   obtain ⟨_,n,hn,w⟩ := mem_ball.mp (hsat u B.umem p (mem_X0.mp hp).1 (mem_X0.mp hp).2.2.2)
   have hpu := (B.X_ne (RelayFold.Base.X0_X hp)).1
-  have hn2 : n≤2 := hn
+  have hn2 : n ≤ 2 := hn
   have hcases : n=0 ∨ n=1 ∨ n=2 := by omega
   rcases hcases with rfl|rfl|rfl
   · cases w

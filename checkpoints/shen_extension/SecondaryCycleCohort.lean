@@ -5,15 +5,15 @@ open Finset BRq2 BRq3 BR45 BRsGen ExteriorPacking ShellCycleSupply
 /-- A low root with equally wide first and second shells can use its
 second shell as the first-shell bank of an actual child. Its near and
 far cohort payments then use the very same physical cycle. -/
-theorem cohort {D V q r u} (free : QFree D V q) (hq : 4≤q) (hr : 5≤r)
-    (fit : r≤q+1) (reg : OutEq r D V) (uv : u∈V)
-    (ys : (N2 D V u).card=r) (zs : (N3 D V u).card+1=r) :
-    (∃s∈outN D V u,outN D V s=N2 D V u ∧ N2 D V s=N3 D V u ∧
-      (ball D V s 3).card+r≤(ball D V u 4).card ∧
-      ∀y∈N2 D V u,Rooted D V y (N2 D V u) ∧
-        ∀k,k+2≤q → k+2+((ball D V s (k+2)).card-(ball D V s 1).card)≤(ball D V y (k+1)).card) ∨
-    ∀w∈outN D V u,Rooted D V w (outN D V u) ∧
-      4+r+((ball D V u 4).card-(ball D V u 2).card)≤(ball D V w 3).card := by
+theorem cohort {D V q r u} (free : QFree D V q) (hq : 4 ≤ q) (hr : 5 ≤ r)
+    (fit : r ≤ q + 1) (reg : OutEq r D V) (uv : u ∈ V)
+    (ys : (N2 D V u).card = r) (zs : (N3 D V u).card + 1 = r) :
+    (∃s ∈ outN D V u,outN D V s=N2 D V u ∧ N2 D V s=N3 D V u ∧
+      (ball D V s 3).card+r ≤ (ball D V u 4).card ∧
+      ∀y ∈ N2 D V u,Rooted D V y (N2 D V u) ∧
+        ∀k,k+2 ≤ q → k+2+((ball D V s (k+2)).card-(ball D V s 1).card) ≤ (ball D V y (k+1)).card) ∨
+    ∀w ∈ outN D V u,Rooted D V w (outN D V u) ∧
+      4+r+((ball D V u 4).card-(ball D V u 2).card) ≤ (ball D V w 3).card := by
   rcases equal_rows_marked free hq hr fit reg uv ys zs with ⟨s,sm,row,_,three⟩|first
   · left
     have sv := outN_subset sm
@@ -40,10 +40,10 @@ theorem cohort {D V q r u} (free : QFree D V q) (hq : 4≤q) (hr : 5≤r)
 supplies a quantitative third-ball contribution at every labelled cycle
 row. The threshold is a freely chosen score, and the two radii are explicit. -/
 theorem large_child {D V q r s k b a} {C : Finset ℕ} (free : QFree D V q) (reg : OutEq r D V)
-    (sv : s∈V) (small : (ball D V s 3).card≤a) (time : k+2≤q)
-    (high : b≤(ball D V s 3).card+(ball D V s (k+2)).card)
-    (stock : ∀y∈C,∀j,j+2≤q → j+2+((ball D V s (j+2)).card-(ball D V s 1).card)≤(ball D V y (j+1)).card)
-    (hq : 4≤q) : ∀y∈C,b+k+2≤(ball D V y (k+1)).card+a+(r+1) := by
+    (sv : s ∈ V) (small : (ball D V s 3).card ≤ a) (time : k + 2 ≤ q)
+    (high : b ≤ (ball D V s 3).card + (ball D V s (k + 2)).card)
+    (stock : ∀ y ∈ C, ∀ j, j + 2 ≤ q → j + 2 + ((ball D V s (j + 2)).card - (ball D V s 1).card) ≤ (ball D V y (j + 1)).card)
+    (hq : 4 ≤ q) : ∀y ∈ C,b+k+2 ≤ (ball D V y (k+1)).card+a+(r+1) := by
   have one := card_B1 (free.mono_bound hq) sv
   rw [reg s sv] at one
   intro y ym

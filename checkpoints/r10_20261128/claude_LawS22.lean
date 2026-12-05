@@ -25,7 +25,7 @@ open Finset LeanCH.BR.BRq2 LeanCH.BR.BRq3
 
 variable {D : CH.Digraph} {V : Finset ℕ} {F : ℕ → ℕ} {q g : ℕ}
 
-theorem walkF (arc : ∀ n, F (n+1) ∈ V ∧ D (F n) (F (n+1)) = true) (a d : ℕ) :
+theorem walkF (arc : ∀ n, F (n + 1) ∈ V ∧ D (F n) (F (n + 1)) = true) (a d : ℕ) :
     Walk D V (F a) (F (a + d)) d := by
   induction d with
   | zero => exact .refl _
@@ -43,14 +43,14 @@ theorem Fmod (per : ∀ n, F (n + g) = F n) (n : ℕ) : F (n % g) = F n := by
   rw [Nat.mod_add_div] at this
   exact this.symm
 
-theorem memF (g1 : 1 ≤ g) (per : ∀ n, F (n + g) = F n) (arc : ∀ n, F (n+1) ∈ V ∧ D (F n) (F (n+1)) = true)
+theorem memF (g1 : 1 ≤ g) (per : ∀ n, F (n + g) = F n) (arc : ∀ n, F (n + 1) ∈ V ∧ D (F n) (F (n + 1)) = true)
     (n : ℕ) : F n ∈ V := by
   have := (arc (n + g - 1)).1
   rwa [show n + g - 1 + 1 = n + g by omega, per] at this
 
 /-- Detour bound (copy of `ClaudeLawS21.iso_gen`). -/
 theorem iso_gen (free : QFree D V q) (perg : ∀ n, F (n + g) = F n)
-    (arc : ∀ n, F (n+1) ∈ V ∧ D (F n) (F (n+1)) = true)
+    (arc : ∀ n, F (n + 1) ∈ V ∧ D (F n) (F (n + 1)) = true)
     {a d e : ℕ} (dg : d < g) (wk : Walk D V (F a) (F (a + d)) e) : d + q + 1 ≤ e + g := by
   by_contra h
   have back := walkF arc (a + d) (g - d)
@@ -60,7 +60,7 @@ theorem iso_gen (free : QFree D V q) (perg : ∀ n, F (n + g) = F n)
 /-- **Window.** A walk of length `1 ≤ e ≤ q` from `F i` to `F n` (`i, n < g`) ends at forward distance
 `d ≥ 1` with `d + q + 1 ≤ e + g`. -/
 theorem win (free : QFree D V q) (perg : ∀ n, F (n + g) = F n)
-    (arc : ∀ n, F (n+1) ∈ V ∧ D (F n) (F (n+1)) = true)
+    (arc : ∀ n, F (n + 1) ∈ V ∧ D (F n) (F (n + 1)) = true)
     {i n e : ℕ} (ig : i < g) (ng : n < g) (e1 : 1 ≤ e) (eq : e ≤ q) (wk : Walk D V (F i) (F n) e) :
     ∃ d, 1 ≤ d ∧ d + q + 1 ≤ e + g ∧ (n = i + d ∨ n + g = i + d) := by
   rcases lt_trichotomy i n with h | h | h
@@ -81,7 +81,7 @@ theorem gap_arith {q g i j k e1 e2 d1 d2 : ℕ} (q3 : 3 ≤ q) (ij : i < j)
 
 /-- **Two-source closure** (height-free). -/
 theorem two_source (free : QFree D V q) (perg : ∀ n, F (n + g) = F n)
-    (arc : ∀ n, F (n+1) ∈ V ∧ D (F n) (F (n+1)) = true) (q3 : 3 ≤ q)
+    (arc : ∀ n, F (n + 1) ∈ V ∧ D (F n) (F (n + 1)) = true) (q3 : 3 ≤ q)
     {X : Finset ℕ} (XV : X ⊆ V) (Xq : X.card ≤ q) (X3 : 3 ≤ X.card)
     {i j m m' : ℕ} (ij : i < j) (jg : j < g)
     (gap1 : g - q + 2 ≤ j - i) (gap2 : (j - i) + (g - q + 2) ≤ g)

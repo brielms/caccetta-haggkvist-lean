@@ -10,8 +10,8 @@ def Prices (q r T : ℕ) : Prop :=
   r+2*T ≤ q+1 ∨ T ≤ 2 ∨ (5 ≤ r ∧ T ≤ 3) ∨ (11 ≤ r ∧ T ≤ 4)
 
 private theorem runs {L : ℕ → Finset ℕ} {q r K T : ℕ}
-    (mass : (∑ i ∈ Icc 1 (K-1), ((L i).card-r)) ≤ T)
-    (slack : r+T+1 ≤ q) (prices : Prices q r T) : RunsPay4 L q r K := by
+    (mass : (∑ i ∈ Icc 1 (K - 1), ((L i).card - r)) ≤ T)
+    (slack : r + T + 1 ≤ q) (prices : Prices q r T) : RunsPay4 L q r K := by
   classical
   intro B P b1 bp pk flat wide
   let e := fun i => (L i).card-r
@@ -36,10 +36,10 @@ private theorem runs {L : ℕ → Finset ℕ} {q r K T : ℕ}
 previous positive variations add up to exactly the preceding signed excess. -/
 theorem no_dip {D : CH.Digraph} {V : Finset ℕ} {u q r K T C : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ z ∈ V, r ≤ (outN D V z).card)
-    (r3 : 3 ≤ r) (first : (bfs D V u 1).card=r) (time : K+1 ≤ q)
-    (peak : ∀ j<K, (puncture D V u j).card ≤ r*j+T)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+T ≤ r) (slack : r+T+1 ≤ q)
-    (prices : Prices q r T) (clock : K-2+C+2*T ≤ q) :
+    (r3 : 3 ≤ r) (first : (bfs D V u 1).card = r) (time : K + 1 ≤ q)
+    (peak : ∀ j < K, (puncture D V u j).card ≤ r * j + T)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + T ≤ r) (slack : r + T + 1 ≤ q)
+    (prices : Prices q r T) (clock : K - 2 + C+2*T ≤ q) :
     ∀ i, 1 ≤ i → i ≤ K → r ≤ (bfs D V u i).card := by
   classical
   intro i

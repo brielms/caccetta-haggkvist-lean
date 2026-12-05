@@ -87,15 +87,15 @@ theorem counting {D U t x P} (none : ¬ ParentExit D U t x) (c : OneShortCarrier
 parent exit, even when no particular parent subset was picked in advance. -/
 theorem exit_of_count {D U t x P} (c : OneShortCarrier D U 3 t x)
     (pp : P ⊆ inN D U x) {k : ℕ} (three : 3 ≤ k)
-    (few : (∑ j ∈ middles D U x, capacity P.card (outN D P j).card ((outN D U j).card-t) k) <
+    (few : (∑ j ∈ middles D U x, capacity P.card (outN D P j).card ((outN D U j).card - t) k) <
       P.card.choose k) : ParentExit D U t x := by
   by_contra none
   exact (Nat.not_lt_of_ge (counting none c pp three)) few
 
 /-- A triple can overdraw a row of slack one and width two only by
 including both of its neighbors. A row with slack at least three is free. -/
-private theorem triple_capacity {p d s : ℕ} (noSingle : s=0 → d=0)
-    (noWide : s≤2 → d≤2) :
+private theorem triple_capacity {p d s : ℕ} (noSingle : s = 0 → d = 0)
+    (noWide : s ≤ 2 → d ≤ 2) :
     capacity p d s 3 ≤ if s=1 ∧ d=2 then p-2 else 0 := by
   by_cases large : 3 ≤ s
   · have empty : (range (3+1)).filter (fun i => s < i) = ∅ := by
@@ -118,8 +118,8 @@ def pairRows (D : CH.Digraph) (U P : Finset ℕ) (t x : ℕ) :=
 has three parents in P, only the named one-spare two-parent rows count. -/
 theorem sparse_triples {D U t x P} (none : ¬ ParentExit D U t x)
     (c : OneShortCarrier D U 3 t x) (pp : P ⊆ inN D U x)
-    (loose : ∀ j ∈ middles D U x, (outN D U j).card=t → (outN D P j).card=0)
-    (thin : ∀ j ∈ middles D U x, (outN D U j).card ≤ t+2 → (outN D P j).card≤2) :
+    (loose : ∀ j ∈ middles D U x, (outN D U j).card = t → (outN D P j).card = 0)
+    (thin : ∀ j ∈ middles D U x, (outN D U j).card ≤ t + 2 → (outN D P j).card ≤ 2) :
     P.card.choose 3 ≤ (pairRows D U P t x).card*(P.card-2) := by
   apply (counting none c pp (by decide : 3 ≤ 3)).trans
   calc
@@ -136,8 +136,8 @@ theorem sparse_triples {D U t x P} (none : ¬ ParentExit D U t x)
       simp [pairRows]
 
 theorem middle_limit {D U t x} (c : OneShortCarrier D U 3 t x)
-    (flat : FlatErasure D U 3 t x) (size : U.card ≤ 3*t)
-    (short : (outN D U x).card+1=t) : (middles D U x).card ≤ t+1 := by
+    (flat : FlatErasure D U 3 t x) (size : U.card ≤ 3 * t)
+    (short : (outN D U x).card + 1 = t) : (middles D U x).card ≤ t+1 := by
   have eq : turnInterior D U x = BoundaryTightParentReach.neutral D U x := by
     ext i
     simp [turnInterior,BoundaryTightParentReach.neutral]
@@ -152,10 +152,10 @@ theorem middle_limit {D U t x} (c : OneShortCarrier D U 3 t x)
 total neutral budget and neither type of costly return is present. -/
 theorem tight_or_wide {D U t x P} (none : ¬ ParentExit D U t x)
     (c : OneShortCarrier D U 3 t x) (flat : FlatErasure D U 3 t x)
-    (size : U.card ≤ 3*t) (short : (outN D U x).card+1=t)
-    (pp : P ⊆ inN D U x) (pressure : (t+1)*(P.card-2) < P.card.choose 3) :
+    (size : U.card ≤ 3 * t) (short : (outN D U x).card + 1 = t)
+    (pp : P ⊆ inN D U x) (pressure : (t + 1) * (P.card - 2) < P.card.choose 3) :
     (∃ j ∈ middles D U x, (outN D U j).card=t ∧ 0<(outN D P j).card) ∨
-      ∃ j ∈ middles D U x, (outN D U j).card≤t+2 ∧ 3≤(outN D P j).card := by
+      ∃ j ∈ middles D U x, (outN D U j).card ≤ t+2 ∧ 3 ≤ (outN D P j).card := by
   by_contra! absent
   have enough := sparse_triples none c pp (fun j jm eq => by
     have := absent.1 j jm eq
@@ -182,10 +182,10 @@ theorem full_pressure {p : ℕ} (large : 9 ≤ p) : (p+2)*(p-2) < p.choose 3 := 
   nlinarith
 
 theorem full_bank_alternative {D U t x} (none : ¬ ParentExit D U t x) (c : OneShortCarrier D U 3 t x)
-    (flat : FlatErasure D U 3 t x) (size : U.card ≤ 3*t) (short : (outN D U x).card+1=t)
+    (flat : FlatErasure D U 3 t x) (size : U.card ≤ 3 * t) (short : (outN D U x).card + 1 = t)
     (large : 10 ≤ t) :
     (∃ j ∈ middles D U x, (outN D U j).card=t ∧ 0<(outN D (inN D U x) j).card) ∨
-      ∃ j ∈ middles D U x, (outN D U j).card≤t+2 ∧ 3≤(outN D (inN D U x) j).card := by
+      ∃ j ∈ middles D U x, (outN D U j).card ≤ t+2 ∧ 3 ≤ (outN D (inN D U x) j).card := by
   apply tight_or_wide none c flat size short Subset.rfl
   have eq := flat.balanced x c.marked
   have n : t+1=(inN D U x).card+2 := by omega
@@ -200,7 +200,7 @@ structure CountLaws (D : CH.Digraph) (U : Finset ℕ) (t x : ℕ) : Prop where
   outward : ¬ CountExit D U t x
   inward : ¬ CountExit (fun i j => D j i) U t x
 
-@[aesop safe forward (immediate := [flat,carrier,both]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [flat, carrier, both]) (rule_sets := [CHGraphFamilies])]
 theorem count_on_bank {D U q t x} (flat : FlatErasure D U q t x)
     (carrier : OneShortCarrier D U q t x) (both : Both D U t x) : CountLaws D U t x := by
   have cut := flat.cutoff_eq

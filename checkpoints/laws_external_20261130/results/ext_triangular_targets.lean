@@ -17,9 +17,9 @@ the first layer gains at least min(t,c)−a vertices on its next step.
 Here a bounds how far the width of the middle layer exceeds r. -/
 theorem every_reaches_set {D : CH.Digraph} {V A W Z : Finset ℕ} {q r a c b : ℕ}
     (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (av : A ⊆ V) (aq : A.card ≤ q) (size : W.card ≤ r+a)
+    (av : A ⊆ V) (aq : A.card ≤ q) (size : W.card ≤ r + a)
     (inside : ∀ v ∈ A, outN D V v ⊆ A ∪ W)
-    (targets : ∀ t, ∃ S ⊆ W, S.card=min t c ∧ ∀ y ∈ S, ∃ z ∈ Z, ∃ l ≤ t, Walk D V y z l)
+    (targets : ∀ t, ∃ S ⊆ W, S.card = min t c ∧ ∀ y ∈ S, ∃ z ∈ Z, ∃ l ≤ t, Walk D V y z l)
     (price : A.card ≤ gain a c b) :
     ∀ x ∈ A, ∃ z ∈ Z, ∃ l ≤ b, Walk D V x z l := by
   classical
@@ -65,9 +65,9 @@ theorem every_reaches_set {D : CH.Digraph} {V A W Z : Finset ℕ} {q r a c b : �
 /-- The zero-offset target estimate. -/
 theorem every_reaches {D : CH.Digraph} {V A W : Finset ℕ} {q r a c z b : ℕ}
     (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (av : A ⊆ V) (aq : A.card ≤ q) (size : W.card ≤ r+a)
+    (av : A ⊆ V) (aq : A.card ≤ q) (size : W.card ≤ r + a)
     (inside : ∀ v ∈ A, outN D V v ⊆ A ∪ W)
-    (targets : ∀ t, ∃ S ⊆ W, S.card=min t c ∧ ∀ y ∈ S, ∃ l ≤ t, Walk D V y z l)
+    (targets : ∀ t, ∃ S ⊆ W, S.card = min t c ∧ ∀ y ∈ S, ∃ l ≤ t, Walk D V y z l)
     (price : A.card ≤ gain a c b) :
     ∀ x ∈ A, ∃ l ≤ b, Walk D V x z l := by
   simpa using every_reaches_set (Z := {z}) free degree av aq size inside (by simpa using targets) price
@@ -77,9 +77,9 @@ the triangular bound directly on a BFS prefix. -/
 theorem through_core {D : CH.Digraph} {V A W C N : Finset ℕ} {q r a b z : ℕ}
     (free : QFree D V q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (av : A ⊆ V) (wv : W ⊆ V) (nv : N ⊆ V) (cw : C ⊆ W)
-    (aq : A.card ≤ q) (wide : W.card ≤ q+1) (size : W.card ≤ r+a)
+    (aq : A.card ≤ q) (wide : W.card ≤ q + 1) (size : W.card ≤ r + a)
     (inside : ∀ v ∈ A, outN D V v ⊆ A ∪ W) (next : N.card ≤ r)
-    (rows : ∀ v ∈ C, outN D V v ⊆ C ∪ N) (zn : z ∈ N) (parent : ∃ y ∈ W, D y z=true)
+    (rows : ∀ v ∈ C, outN D V v ⊆ C ∪ N) (zn : z ∈ N) (parent : ∃ y ∈ W, D y z = true)
     (price : A.card ≤ gain a C.card b) :
     ∀ x ∈ A, ∃ l ≤ b, Walk D V x z l := by
   apply every_reaches free degree av aq size inside _ price

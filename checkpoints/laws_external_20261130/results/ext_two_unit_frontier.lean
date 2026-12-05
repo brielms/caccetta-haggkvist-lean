@@ -11,7 +11,7 @@ Every row loses at most one head. -/
 theorem escape_one_extra {D : CH.Digraph} {V A W : Finset ℕ} {q r y : ℕ}
     (free : QFree D V q) (r4 : 4 ≤ r) (rq : r ≤ q)
     (av : A ⊆ V) (wv : W ⊆ V) (deg : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (small : A.card ≤ 2*r+1) (stay : ∀ x ∈ A, outN D V x ⊆ A ∪ W)
+    (small : A.card ≤ 2 * r + 1) (stay : ∀ x ∈ A, outN D V x ⊆ A ∪ W)
     (ya : y ∈ A) : ∃ w ∈ W, ∃ n ≤ 3, Walk D V y w n := by
   classical
   by_cases short : A.card ≤ 2*r
@@ -43,7 +43,7 @@ Consequently every vertex of the shell reaches every vertex of its successor. -/
 theorem fan_of_proper {D : CH.Digraph} {V : Finset ℕ} {u q r j : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
     (q2 : 2 ≤ q) (proper : (Tl D V (bfs D V u) j).card < (bfs D V u j).card)
-    (wide : (bfs D V u j).card=q+1) (narrow : (bfs D V u (j+1)).card+1≤r) :
+    (wide : (bfs D V u j).card = q + 1) (narrow : (bfs D V u (j + 1)).card + 1 ≤ r) :
     ∀ w ∈ bfs D V u j, ∀ z ∈ bfs D V u (j+1), D w z=true := by
   classical
   obtain lb := ExtLayerTailBounds.core_order_at_shortage free hu deg
@@ -57,7 +57,7 @@ theorem fan_of_proper {D : CH.Digraph} {V : Finset ℕ} {u q r j : ℕ}
   have heads : ∀ w ∈ W, outN D V w ⊆ W ∪ N := by
     intro w hw
     by_contra bad
-    have mt : w∈T := mem_Tl.mpr ⟨hw,w,hw,0,.refl _,bad⟩
+    have mt : w ∈ T := mem_Tl.mpr ⟨hw,w,hw,0,.refl _,bad⟩
     rw [empty] at mt
     exact notMem_empty _ mt
   have sub : W ∪ N ⊆ V := union_subset (bfs_sub hu _) (bfs_sub hu _)
@@ -71,13 +71,13 @@ theorem fan_of_proper {D : CH.Digraph} {V : Finset ℕ} {u q r j : ℕ}
 /-- Restart after a q+1 shell when the preceding puncture has one extra
 vertex. The extra step used to reach the wide shell costs k+4≤q. -/
 theorem returned_suffix_one_extra {D : CH.Digraph} {V : Finset ℕ} {u q r a k : ℕ}
-    (free : QFree D V q) (hu : u∈V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r11 : 11 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (kr : k+1 ≤ r)
-    (range : a+2+k+1 ≤ q) (length : k+4 ≤ q)
-    (early : (puncture D V u (a+1)).card ≤ 2*r+1) (wide : (bfs D V u (a+2)).card=q+1)
-    (ne : (bfs D V u (a+3)).Nonempty) (narrow : (bfs D V u (a+3)).card+1 ≤ r)
-    (flat : ∀ i, 2 ≤ i → i < k → (bfs D V u (a+2+i)).card=r)
-    (top : (bfs D V u (a+2+k)).card ≤ r) : r ≤ (bfs D V u (a+2+k+1)).card := by
+    (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
+    (r11 : 11 ≤ r) (rq : r ≤ q) (k2 : 2 ≤ k) (kr : k + 1 ≤ r)
+    (range : a + 2 + k+1 ≤ q) (length : k + 4 ≤ q)
+    (early : (puncture D V u (a + 1)).card ≤ 2 * r + 1) (wide : (bfs D V u (a + 2)).card = q + 1)
+    (ne : (bfs D V u (a + 3)).Nonempty) (narrow : (bfs D V u (a + 3)).card + 1 ≤ r)
+    (flat : ∀ i, 2 ≤ i → i < k → (bfs D V u (a + 2 + i)).card = r)
+    (top : (bfs D V u (a + 2 + k)).card ≤ r) : r ≤ (bfs D V u (a+2+k+1)).card := by
   classical
   let A := puncture D V u (a+1)
   let W := bfs D V u (a+2)
@@ -115,7 +115,7 @@ theorem returned_suffix_one_extra {D : CH.Digraph} {V : Finset ℕ} {u q r a k :
       rw [bfs_zero,mem_singleton] at xj
       subst x
       exact free u _ (by omega) (by omega) ((bfs_depth _ v hv).snoc hu (mem_outN.mp hx).2)
-    obtain ⟨w,hw,n,n3,road⟩ : ∃ w∈W, ∃ n≤3, Walk D V x w n := by
+    obtain ⟨w,hw,n,n3,road⟩ : ∃ w ∈ W, ∃ n ≤ 3, Walk D V x w n := by
       by_cases atWide : j=a+2
       · exact ⟨x,by simpa only [W,atWide] using xj,0,by decide,.refl _⟩
       exact escape_one_extra free (by omega) rq av wv deg early stay
@@ -157,7 +157,7 @@ theorem returnPat_sound (q r : ℕ) : SoundX q r (returnPat q r) := by
     rw [bfs_pos (by omega),row]
     simp [width,slot,List.getD_eq_getElem?_getD,List.getElem?_eq_getElem inside]
   have upper {i : ℕ} (i1 : 1 ≤ i) (il : i ≤ ws.length+1) :
-      (bfs D V u i).card≤width ws last i := by
+      (bfs D V u i).card ≤ width ws last i := by
     by_cases full : i ≤ ws.length
     · exact (exactWidth i1 full).le
     have eq : i=ws.length+1 := by omega
@@ -169,7 +169,7 @@ theorem returnPat_sound (q r : ℕ) : SoundX q r (returnPat q r) := by
   have cw := exactWidth (i := a+2) (by omega) (by omega)
   have cn := exactWidth (i := a+3) (by omega) (by omega)
   have ne := card_pos.mp (cn.ge.trans_lt' (show 0<width ws last (a+3) from pos))
-  have narrow : (bfs D V u (a+3)).card+1≤r := by rwa [cn]
+  have narrow : (bfs D V u (a+3)).card+1 ≤ r := by rwa [cn]
   have flat (i : ℕ) (i2 : 2 ≤ i) (ik : i < k) : (bfs D V u (a+2+i)).card = r :=
     (exactWidth (by omega) (by omega)).trans (mids i (mem_Ico.mpr ⟨i2,ik⟩))
   have ct := (exactWidth (i := a+2+k) (by omega) kl).le.trans top

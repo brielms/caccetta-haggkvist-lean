@@ -7,8 +7,8 @@ open Finset BRq2 BRq3 BR45 BRsGen ExteriorPacking PhysicalCycleStock
 def privateHeads (D : CH.Digraph) (V C : Finset ℕ) (u : ℕ) :=
   (outN D V u \ C) \ exterior D V C
 
-theorem exterior_subset_menu {D V q u C} (free : QFree D V q) (hq : 4≤q)
-    (uv : u∈V) (first : C⊆outN D V u) :
+theorem exterior_subset_menu {D V q u C} (free : QFree D V q) (hq : 4 ≤ q)
+    (uv : u ∈ V) (first : C ⊆ outN D V u) :
     exterior D V C ⊆ (outN D V u\C) ∪ N2 D V u := by
   intro z zm
   obtain ⟨hit,off⟩ := mem_sdiff.mp zm
@@ -18,8 +18,8 @@ theorem exterior_subset_menu {D V q u C} (free : QFree D V q) (hq : 4≤q)
   · exact mem_union_right _ y
 
 /-- Exact accounting of both uncovered parts of the two-layer menu. -/
-theorem gate_balance {D V q u C} (free : QFree D V q) (hq : 4≤q) (uv : u∈V)
-    (first : C⊆outN D V u) :
+theorem gate_balance {D V q u C} (free : QFree D V q) (hq : 4 ≤ q) (uv : u ∈ V)
+    (first : C ⊆ outN D V u) :
     (privateHeads D V C u).card + (N2 D V u\exterior D V C).card + (exterior D V C).card =
     (outN D V u\C).card + (N2 D V u).card := by
   classical
@@ -36,8 +36,8 @@ theorem gate_balance {D V q u C} (free : QFree D V q) (hq : 4≤q) (uv : u∈V)
 /-- A walk back to a root heading the bank cannot pass through the bank or
 its exterior when the remaining length leaves room for the two return arcs. -/
 theorem avoids_columns {D V C v x l q} (free : QFree D V q)
-    (common : C⊆outN D V v) (road : Walk D V x v l) (time : l+2≤q) :
-    x∉C∪exterior D V C := by
+    (common : C ⊆ outN D V v) (road : Walk D V x v l) (time : l + 2 ≤ q) :
+    x ∉ C∪exterior D V C := by
   intro hit
   rcases mem_union.mp hit with c|e
   · exact free v _ (by omega) (by omega) (.step (outN_subset (common c)) (mem_outN.mp (common c)).2 road)
@@ -48,13 +48,13 @@ theorem avoids_columns {D V C v x l q} (free : QFree D V q)
 
 /-- If the second shell is covered, every short route to another root
 heading the same bank must end at one of the literal private first heads. -/
-theorem contact_in_gate {D V q u v C k} (free : QFree D V q) (hq : 4≤q)
-    (uv : u∈V) (ne : u≠v) (common : C⊆outN D V v)
-    (covered : N2 D V u⊆exterior D V C) (time : k+1≤q) (hit : v∈ball D V u k) :
-    v∈privateHeads D V C u := by
+theorem contact_in_gate {D V q u v C k} (free : QFree D V q) (hq : 4 ≤ q)
+    (uv : u ∈ V) (ne : u ≠ v) (common : C ⊆ outN D V v)
+    (covered : N2 D V u ⊆ exterior D V C) (time : k + 1 ≤ q) (hit : v ∈ ball D V u k) :
+    v ∈ privateHeads D V C u := by
   obtain ⟨_,l,lk,road⟩ := mem_ball.mp hit
-  have fromHead {a m} (path : Walk D V a v m) (am : a∈outN D V u) (lim : m+2≤q) :
-      v∈privateHeads D V C u := by
+  have fromHead {a m} (path : Walk D V a v m) (am : a ∈ outN D V u) (lim : m+2 ≤ q) :
+      v ∈ privateHeads D V C u := by
     induction m generalizing a with
     | zero =>
       cases path
@@ -73,10 +73,10 @@ theorem contact_in_gate {D V q u v C k} (free : QFree D V q) (hq : 4≤q)
 
 /-- With a single available slot, a reachable competing origin determines
 both the unique private head and the source's entire second shell. -/
-theorem single_slot_collision {D V q u v C k} (free : QFree D V q) (hq : 4≤q)
-    (uv : u∈V) (ne : u≠v) (first : C⊆outN D V u) (common : C⊆outN D V v)
-    (slots : (outN D V u\C).card≤1) (wide : (N2 D V u).card≤(exterior D V C).card)
-    (time : k+1≤q) (hit : v∈ball D V u k) :
+theorem single_slot_collision {D V q u v C k} (free : QFree D V q) (hq : 4 ≤ q)
+    (uv : u ∈ V) (ne : u ≠ v) (first : C ⊆ outN D V u) (common : C ⊆ outN D V v)
+    (slots : (outN D V u \ C).card ≤ 1) (wide : (N2 D V u).card ≤ (exterior D V C).card)
+    (time : k + 1 ≤ q) (hit : v ∈ ball D V u k) :
     privateHeads D V C u={v} ∧ N2 D V u=exterior D V C := by
   classical
   have bal := gate_balance free hq uv first
@@ -100,17 +100,17 @@ theorem single_slot_collision {D V q u v C k} (free : QFree D V q) (hq : 4≤q)
 
 /-- Directed contacts between distinct representatives within the allowed horizon. -/
 noncomputable def contacts (D : CH.Digraph) (V U : Finset ℕ) (k : ℕ) :=
-  U.offDiag.filter (fun p=>p.2∈ball D V p.1 k)
+  U.offDiag.filter (fun p=>p.2 ∈ ball D V p.1 k)
 
 /-- The only possible origin of a contact has exactly the cycle exterior as
 its second shell. Its unique private head fixes the other endpoint as well. -/
-theorem at_most_one_contact {D V q U C k} (free : QFree D V q) (hq : 4≤q)
-    (sub : U⊆V) (distinct : Set.InjOn (N2 D V) (U : Set ℕ))
-    (first : ∀u∈U,C⊆outN D V u) (slots : ∀u∈U,(outN D V u\C).card≤1)
-    (wide : ∀u∈U,(N2 D V u).card≤(exterior D V C).card) (time : k+1≤q) :
-    (contacts D V U k).card≤1 := by
+theorem at_most_one_contact {D V q U C k} (free : QFree D V q) (hq : 4 ≤ q)
+    (sub : U ⊆ V) (distinct : Set.InjOn (N2 D V) (U : Set ℕ))
+    (first : ∀ u ∈ U, C ⊆ outN D V u) (slots : ∀ u ∈ U, (outN D V u \ C).card ≤ 1)
+    (wide : ∀ u ∈ U, (N2 D V u).card ≤ (exterior D V C).card) (time : k + 1 ≤ q) :
+    (contacts D V U k).card ≤ 1 := by
   classical
-  have identify (p : ℕ×ℕ) (pm : p∈contacts D V U k) := by
+  have identify (p : ℕ×ℕ) (pm : p ∈ contacts D V U k) := by
     obtain ⟨pair,hit⟩ := mem_filter.mp pm
     obtain ⟨a,b,ab⟩ := mem_offDiag.mp pair
     exact single_slot_collision free hq (sub a) ab (first _ a) (first _ b) (slots _ a) (wide _ a) time hit
@@ -125,7 +125,7 @@ theorem at_most_one_contact {D V q U C k} (free : QFree D V q) (hq : 4≤q)
   exact Prod.ext tail (singleton_injective (pv.symm.trans tv))
 
 /-- All ordered pairs except at most two are genuine ledger receipts. -/
-theorem holes_of_contacts {D V U k} (sub : U⊆V) :
+theorem holes_of_contacts {D V U k} (sub : U ⊆ V) :
     U.offDiag.card ≤ (U.offDiag∩DotClonePairCompletion.orderedIncomparable D V k).card +
       2*(contacts D V U k).card := by
   classical
@@ -134,30 +134,30 @@ theorem holes_of_contacts {D V U k} (sub : U⊆V) :
   have cover : U.offDiag ⊆ H ∪ (R ∪ R.image Prod.swap) := by
     intro p pm
     obtain ⟨a,b,ab⟩ := mem_offDiag.mp pm
-    by_cases f : p.2∈ball D V p.1 k
+    by_cases f : p.2 ∈ ball D V p.1 k
     · exact mem_union_right _ (mem_union_left _ (mem_filter.mpr ⟨pm,f⟩))
-    by_cases g : p.1∈ball D V p.2 k
-    · have rev : p.swap∈R := mem_filter.mpr ⟨mem_offDiag.mpr ⟨b,a,Ne.symm ab⟩,g⟩
+    by_cases g : p.1 ∈ ball D V p.2 k
+    · have rev : p.swap ∈ R := mem_filter.mpr ⟨mem_offDiag.mpr ⟨b,a,Ne.symm ab⟩,g⟩
       exact mem_union_right _ (mem_union_right _ (mem_image.mpr ⟨_,rev,Prod.swap_swap p⟩))
     exact mem_union_left _ (mem_inter.mpr ⟨pm,mem_filter.mpr ⟨mem_offDiag.mpr ⟨sub a,sub b,ab⟩,f,g⟩⟩)
   have c := (card_le_card cover).trans (card_union_le _ _)
   have d := card_union_le R (R.image Prod.swap)
-  have i : (R.image Prod.swap).card≤R.card := card_image_le
-  change U.offDiag.card≤H.card+2*R.card
+  have i : (R.image Prod.swap).card ≤ R.card := card_image_le
+  change U.offDiag.card ≤ H.card+2*R.card
   omega
 
 /-- Residual unit debt after charging actual missed pairs within one
 first-layer cohort. This remains valid in a mixed family of physical cycles. -/
-theorem first_cohort_debt {D V q U C k} (free : QFree D V q) (hq : 4≤q) (sub : U⊆V)
-    (distinct : Set.InjOn (N2 D V) (U : Set ℕ)) (first : ∀u∈U,C⊆outN D V u)
-    (slots : ∀u∈U,(outN D V u\C).card≤1)
-    (wide : ∀u∈U,(N2 D V u).card≤(exterior D V C).card) (time : k+1≤q) :
+theorem first_cohort_debt {D V q U C k} (free : QFree D V q) (hq : 4 ≤ q) (sub : U ⊆ V)
+    (distinct : Set.InjOn (N2 D V) (U : Set ℕ)) (first : ∀ u ∈ U, C ⊆ outN D V u)
+    (slots : ∀ u ∈ U, (outN D V u \ C).card ≤ 1)
+    (wide : ∀ u ∈ U, (N2 D V u).card ≤ (exterior D V C).card) (time : k + 1 ≤ q) :
     U.card ≤ (U.offDiag∩DotClonePairCompletion.orderedIncomparable D V k).card+2 := by
   have bound := at_most_one_contact free hq sub distinct first slots wide time
   have card := holes_of_contacts (D:=D) (k:=k) sub
-  by_cases little : U.card≤2
+  by_cases little : U.card ≤ 2
   · omega
-  have square := Nat.mul_le_mul_left U.card (show 3≤U.card by omega)
+  have square := Nat.mul_le_mul_left U.card (show 3 ≤ U.card by omega)
   rw [offDiag_card] at card
   omega
 

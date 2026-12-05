@@ -8,7 +8,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 /-- A single vertex selected by the child's endpoint bound pays the external
 mass. The same vertex and its exact surplus are retained. -/
 theorem endpoint_escape_vertex {A : V → V → Prop} {w r : V → ℝ} {c : ℝ}
-    (eq : ∀ i, w i + c*weight w (A i) = 1+r i) (proper : ProperEndpointRows A c w)
+    (eq : ∀ i, w i + c * weight w (A i) = 1 + r i) (proper : ProperEndpointRows A c w)
     (S : Finset V) (ne : S.Nonempty) (small : S ≠ Finset.univ) :
     ∃ v ∈ S, w v + c*mass w (S.filter (A v)) ≤ mass w S ∧
       1+r v ≤ mass w S + c*mass w ((Finset.univ.filter (A v)) \ S) := by
@@ -28,7 +28,7 @@ theorem endpoint_escape_vertex {A : V → V → Prop} {w r : V → ℝ} {c : ℝ
 and its entire external contribution is supported on missing neighbors of u. -/
 theorem endpoint_neighbor_escape {A : V → V → Prop} (ori : ∀ u v, A u v → ¬ A v u)
     (tri : ∀ u v z, A u v → A v z → ¬ A z u) {w r : V → ℝ}
-    (hw : ∀ j, 0 ≤ w j) (eq : ∀ j, w j+3*weight w (A j)=1+r j)
+    (hw : ∀ j, 0 ≤ w j) (eq : ∀ j, w j + 3 * weight w (A j) = 1 + r j)
     (proper : ProperEndpointRows A 3 w) (u : V) (out : ∃ v, A u v) :
     ∃ v, A u v ∧
       9*weight w (fun j => A u j ∧ A v j) + w u + 3*w v ≤ 1+r u ∧
@@ -62,7 +62,7 @@ theorem endpoint_neighbor_escape {A : V → V → Prop} (ori : ∀ u v, A u v �
 in-neighbor of a vertex where the load exceeds one. -/
 theorem endpoint_surplus_missing {A : V → V → Prop} (ori : ∀ u v, A u v → ¬ A v u)
     (tri : ∀ u v z, A u v → A v z → ¬ A z u) {w r : V → ℝ}
-    (hw : ∀ j, 0 ≤ w j) (hr : ∀ j, 0 ≤ r j) (eq : ∀ j, w j+3*weight w (A j)=1+r j)
+    (hw : ∀ j, 0 ≤ w j) (hr : ∀ j, 0 ≤ r j) (eq : ∀ j, w j + 3 * weight w (A j) = 1 + r j)
     (proper : ProperEndpointRows A 3 w) (u : V) (out : ∃ v, A u v) :
     2+w u-r u ≤ 9*weight w (fun j => Missing A j u) := by
   obtain ⟨v,_,_,escape,pay⟩ := endpoint_neighbor_escape ori tri hw eq proper u out
@@ -71,7 +71,7 @@ theorem endpoint_surplus_missing {A : V → V → Prop} (ori : ∀ u v, A u v �
 /-- The localized quadratic cut for an arbitrary nonnegative surplus vector. -/
 theorem endpoint_surplus_moment {A : V → V → Prop} (ori : ∀ u v, A u v → ¬ A v u)
     (tri : ∀ u v z, A u v → A v z → ¬ A z u) {w r : V → ℝ}
-    (hw : ∀ j, 0 ≤ w j) (hr : ∀ j, 0 ≤ r j) (eq : ∀ j, w j+3*weight w (A j)=1+r j)
+    (hw : ∀ j, 0 ≤ w j) (hr : ∀ j, 0 ≤ r j) (eq : ∀ j, w j + 3 * weight w (A j) = 1 + r j)
     (proper : ProperEndpointRows A 3 w) (out : ∀ u, ∃ v, A u v) :
     8*(∑ i,w i) + 4*(∑ i,w i^2) + 5*(∑ i,w i*r i) ≤ 9*(∑ i,w i)^2 := by
   let s := ∑ i,w i
@@ -97,7 +97,7 @@ theorem endpoint_surplus_moment {A : V → V → Prop} (ori : ∀ u v, A u v →
 heads from that child avoid the root, so the selected payment is in layer three. -/
 theorem endpoint_third_layer {A : V → V → Prop} (ori : ∀ u v, A u v → ¬ A v u)
     (tri : ∀ u v z, A u v → A v z → ¬ A z u) {w r : V → ℝ}
-    (eq : ∀ j, w j+3*weight w (A j)=1+r j) (proper : ProperEndpointRows A 3 w)
+    (eq : ∀ j, w j + 3 * weight w (A j) = 1 + r j) (proper : ProperEndpointRows A 3 w)
     (u : V) (out : ∃ v, A u v) :
     let S := ball A 1 (image A {u})
     u ∉ S ∧ u ∉ image A S ∧ ∃ v ∈ S,
@@ -165,7 +165,7 @@ missing-neighbor cut simultaneously for all marked rows. -/
 theorem endpoint_shared_neighbor {I : Type*} {A : V → V → Prop}
     (ori : ∀ u v, A u v → ¬ A v u) (tri : ∀ u v z, A u v → A v z → ¬ A z u)
     (u : V) {W : I → V → ℝ} {b : I → ℝ} {r : I → V → ℝ}
-    (nn : ∀ i j,0 ≤ W i j) (load : ∀ i v,W i v+3*weight (W i) (A v)=b i+r i v) :
+    (nn : ∀ i j, 0 ≤ W i j) (load : ∀ i v, W i v + 3 * weight (W i) (A v) = b i + r i v) :
     let S := Finset.univ.filter (A u)
     (∃ p : S → ℝ, p ∈ simplex ∧ ∀ v : S,p v+3*weight p (fun j : S => A j v) ≤ 1) →
     ∃ p : S → ℝ, p ∈ simplex ∧ ∀ i,

@@ -12,20 +12,20 @@ def capacity (q r i earlier previous width : ℕ) : ℕ :=
 /-- Instantiate the packing from BFS widths, with no supplied cores or arcs. -/
 theorem bfs_packed_wide_floor {D : CH.Digraph} {V chosen : Finset ℕ} {p : ℕ → ℕ}
     {u q r k d h e : ℕ} (free : QFree D V q) (hu : u ∈ V)
-    (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (rq : r ≤ q) (kq : k+2 ≤ q)
+    (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (rq : r ≤ q) (kq : k + 2 ≤ q)
     (early : ∀ i ∈ chosen, 1 ≤ i ∧ i < k)
     (small : ∀ i ∈ chosen, (bfs D V u i).card ≤ q)
-    (sizes : ∀ i ∈ chosen, p i ≤ capacity q r i (puncture D V u (i-2)).card
-        (bfs D V u (i-1)).card (bfs D V u i).card)
-    (after : ∀ i ∈ chosen, (bfs D V u (i+1)).card ≤ r)
-    (time : ∀ i ∈ chosen, p i+(k-i)+1 ≤ q)
-    (loss : ∀ j, 1 ≤ j → j < k → d+(if j ∈ chosen then p j else 0)
-                              +(if j+1 ∈ chosen then p (j+1) else 0) ≤ r)
-    (d1 : 1 ≤ d) (h1 : 1 ≤ h) (top : (bfs D V u (k+1)).card ≤ 2*q)
-    (allow : (bfs D V u (k+1)).card ≤ q ∨ 1 ≤ e)
-    (keep : h ≤ (bfs D V u (k+1)).card) (fit : (bfs D V u (k+1)).card+d ≤ r+h)
+    (sizes : ∀ i ∈ chosen, p i ≤ capacity q r i (puncture D V u (i - 2)).card
+        (bfs D V u (i - 1)).card (bfs D V u i).card)
+    (after : ∀ i ∈ chosen, (bfs D V u (i + 1)).card ≤ r)
+    (time : ∀ i ∈ chosen, p i + (k - i) + 1 ≤ q)
+    (loss : ∀ j, 1 ≤ j → j < k → d + (if j ∈ chosen then p j else 0)
+                              + (if j + 1 ∈ chosen then p (j + 1) else 0) ≤ r)
+    (d1 : 1 ≤ d) (h1 : 1 ≤ h) (top : (bfs D V u (k + 1)).card ≤ 2 * q)
+    (allow : (bfs D V u (k + 1)).card ≤ q ∨ 1 ≤ e)
+    (keep : h ≤ (bfs D V u (k + 1)).card) (fit : (bfs D V u (k + 1)).card + d ≤ r + h)
     (ch : ExtRowInduction.CHdegAt q d)
-    (bill : (puncture D V u k).card-(∑ i ∈ chosen,p i) + h + h*(d-(e+1)) + ((bfs D V u (k+1)).card-q) ≤ q*d) :
+    (bill : (puncture D V u k).card - (∑ i ∈ chosen, p i) + h + h * (d - (e + 1)) + ((bfs D V u (k + 1)).card - q) ≤ q * d) :
     r ≤ (bfs D V u (k+2)).card+e := by
   classical
   let L := bfs D V u
@@ -71,19 +71,19 @@ theorem bfs_packed_wide_floor {D : CH.Digraph} {V chosen : Finset ℕ} {p : ℕ 
 /-- The small-top specialization of the same packing inequality. -/
 theorem bfs_packed_floor {D : CH.Digraph} {V chosen : Finset ℕ} {p : ℕ → ℕ}
     {u q r k d h e : ℕ} (free : QFree D V q) (hu : u ∈ V)
-    (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (rq : r ≤ q) (kq : k+2 ≤ q)
+    (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (rq : r ≤ q) (kq : k + 2 ≤ q)
     (early : ∀ i ∈ chosen, 1 ≤ i ∧ i < k)
     (small : ∀ i ∈ chosen, (bfs D V u i).card ≤ q)
-    (sizes : ∀ i ∈ chosen, p i ≤ capacity q r i (puncture D V u (i-2)).card
-        (bfs D V u (i-1)).card (bfs D V u i).card)
-    (after : ∀ i ∈ chosen, (bfs D V u (i+1)).card ≤ r)
-    (time : ∀ i ∈ chosen, p i+(k-i)+1 ≤ q)
-    (loss : ∀ j, 1 ≤ j → j < k → d+(if j ∈ chosen then p j else 0)
-                              +(if j+1 ∈ chosen then p (j+1) else 0) ≤ r)
-    (d1 : 1 ≤ d) (h1 : 1 ≤ h) (top : (bfs D V u (k+1)).card ≤ q)
-    (keep : h ≤ (bfs D V u (k+1)).card) (fit : (bfs D V u (k+1)).card+d ≤ r+h)
+    (sizes : ∀ i ∈ chosen, p i ≤ capacity q r i (puncture D V u (i - 2)).card
+        (bfs D V u (i - 1)).card (bfs D V u i).card)
+    (after : ∀ i ∈ chosen, (bfs D V u (i + 1)).card ≤ r)
+    (time : ∀ i ∈ chosen, p i + (k - i) + 1 ≤ q)
+    (loss : ∀ j, 1 ≤ j → j < k → d + (if j ∈ chosen then p j else 0)
+                              + (if j + 1 ∈ chosen then p (j + 1) else 0) ≤ r)
+    (d1 : 1 ≤ d) (h1 : 1 ≤ h) (top : (bfs D V u (k + 1)).card ≤ q)
+    (keep : h ≤ (bfs D V u (k + 1)).card) (fit : (bfs D V u (k + 1)).card + d ≤ r + h)
     (ch : ExtRowInduction.CHdegAt q d)
-    (bill : (puncture D V u k).card-(∑ i ∈ chosen,p i)+h+h*(d-(e+1)) ≤ q*d) :
+    (bill : (puncture D V u k).card - (∑ i ∈ chosen, p i) + h + h*(d - (e + 1)) ≤ q * d) :
     r ≤ (bfs D V u (k+2)).card+e := by
   apply bfs_packed_wide_floor free hu deg rq kq early small sizes after time loss d1 h1 (by omega) (Or.inl top) keep fit ch
   omega

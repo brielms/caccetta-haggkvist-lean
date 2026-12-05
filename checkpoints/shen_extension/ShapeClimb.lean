@@ -283,11 +283,11 @@ open Finset BRq2 BRq3 BypassRepair MixedRadiusCompletion CHRuleCatalog Projected
 
 @[ch_numeric_guard] def Window (n r q limit : ℕ) : Prop :=
   let d := min r limit
-  2≤q ∧ 0<d ∧ 0<bound' q d ∧ n+d≤bound' q d+r
+  2 ≤ q ∧ 0<d ∧ 0<bound' q d ∧ n+d ≤ bound' q d+r
 
 instance {n r q limit} : Decidable (Window n r q limit) := by unfold Window; infer_instance
 
-theorem excluded {p : Input} {limit} (bad : Bad p) (known : ∀t,t<limit → NoHost (cutoff p) t) :
+theorem excluded {p : Input} {limit} (bad : Bad p) (known : ∀ t, t < limit → NoHost (cutoff p) t) :
     ¬Window p.n p.s (cutoff p) limit := by
   rintro ⟨cut,pos,live,paid⟩
   have certificate : GuardedFamilyRules.OrderBound (cutoff p) (min p.s limit) (bound' (cutoff p) (min p.s limit)) :=

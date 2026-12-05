@@ -40,7 +40,7 @@ private theorem trim_context {D : CH.Digraph} {U : Finset ℕ} {t x : ℕ}
     leads to an actual tight parent. The same return excludes every positive
     reverse route that would fit in the remaining native length budget. -/
 theorem blocked_return {D : CH.Digraph} {V U : Finset ℕ} {q t x k : ℕ}
-    (none : NoHost q t) (small : U.card ≤ q*t) (free : QFree D V q) (uv : U ⊆ V)
+    (none : NoHost q t) (small : U.card ≤ q * t) (free : QFree D V q) (uv : U ⊆ V)
     (xu : x ∈ U) (row : (outN D U x).card + 1 = t)
     (other : ∀ a ∈ U, a ≠ x → t ≤ (outN D U a).card)
     (ku : k ∈ U) (kx : k ≠ x) (fresh : D x k ≠ true) :
@@ -121,8 +121,8 @@ theorem joint_targets_host {D : CH.Digraph} {V U F : Finset ℕ} {q t x : ℕ}
 
 /-- In a terminal source the common two-step columns can fill strictly
     fewer slots than the row needs, even with an arbitrary shortage. -/
-@[aesop safe forward (immediate := [none,small,free,uv,xu,low,other,targets,returns]) (rule_sets := [CHGraphFamilies])]
-theorem joint_targets_cap {D V U F q t x} (none : NoHost q t) (small : U.card ≤ q*t)
+@[aesop safe forward (immediate := [none, small, free, uv, xu, low, other, targets, returns]) (rule_sets := [CHGraphFamilies])]
+theorem joint_targets_cap {D V U F q t x} (none : NoHost q t) (small : U.card ≤ q * t)
     (free : QFree D V q) (uv : U ⊆ V) (xu : x ∈ U)
     (low : (outN D U x).card ≤ t) (other : ∀ a ∈ U, a ≠ x → t ≤ (outN D U a).card)
     (targets : F ⊆ U.erase x)
@@ -137,14 +137,14 @@ theorem joint_targets_cap {D V U F q t x} (none : NoHost q t) (small : U.card �
 structure Reconstructed (D : CH.Digraph) (V U : Finset ℕ) (t x : ℕ) : Prop where
   at_label : ∀ k ∈ U, k ≠ x → (D x k = true ↔ ∀ y, TightParent D U t x y → Walk D V y k 2)
 
-@[aesop safe forward (immediate := [rec,ku,kx,fresh,routes]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [rec, ku, kx, fresh, routes]) (rule_sets := [CHGraphFamilies])]
 theorem extra_head_exit {D V U t x k} (rec : Reconstructed D V U t x)
     (ku : k ∈ U) (kx : k ≠ x) (fresh : D x k ≠ true)
     (routes : ∀ y, TightParent D U t x y → Walk D V y k 2) : False :=
   fresh ((rec.at_label k ku kx).mpr routes)
 
-@[aesop safe forward (immediate := [none,small,free,uv,xu,row,other]) (rule_sets := [CHGraphFamilies])]
-theorem reconstruct {D V U q t x} (none : NoHost q t) (small : U.card ≤ q*t)
+@[aesop safe forward (immediate := [none, small, free, uv, xu, row, other]) (rule_sets := [CHGraphFamilies])]
+theorem reconstruct {D V U q t x} (none : NoHost q t) (small : U.card ≤ q * t)
     (free : QFree D V q) (uv : U ⊆ V) (xu : x ∈ U)
     (row : (outN D U x).card + 1 = t) (other : ∀ a ∈ U, a ≠ x → t ≤ (outN D U a).card) :
     Reconstructed D V U t x := by
@@ -154,9 +154,9 @@ theorem reconstruct {D V U q t x} (none : NoHost q t) (small : U.card ≤ q*t)
   obtain ⟨y, tight, l, cap, _, block⟩ := blocked_return none small free uv xu row other ku kx fresh
   exact block 2 (by decide) (by omega) (all y tight)
 
-@[aesop safe forward (immediate := [none,cell,lone]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [none, cell, lone]) (rule_sets := [CHGraphFamilies])]
 theorem on_lone {q r} {X : ShenMinimumOrder.Source q r} {m : Cell}
-    (none : NoHost q (r-1)) (cell : Marked X m) (lone : LoneBlocked X m) :
+    (none : NoHost q (r - 1)) (cell : Marked X m) (lone : LoneBlocked X m) :
     Reconstructed X.D X.V (X.V \ m.bank) (r-1) m.x := by
   have size := cell.size
   have card := card_sdiff_add_card_eq_card cell.sub
@@ -214,7 +214,7 @@ theorem lost_head_alternative {D V U t x y h} (rec : Reconstructed D V U t x)
 /-- On the actual marked bank, an erased head shared by all tight parents
     owes at least two heads to the bank together with the possible arc to x. -/
 theorem marked_lost_head {q r} {X : ShenMinimumOrder.Source q r} {m : Cell}
-    (cell : Marked X m) (rec : Reconstructed X.D X.V (X.V \ m.bank) (r-1) m.x)
+    (cell : Marked X m) (rec : Reconstructed X.D X.V (X.V \ m.bank) (r - 1) m.x)
     {y h} (hb : h ∈ m.bank) (lost : X.D y h = true) :
     2 ≤ (outN X.D m.bank h).card + (if X.D h m.x = true then 1 else 0) ∨
     ∃ v, TightParent X.D (X.V \ m.bank) (r-1) m.x v ∧ v ≠ y ∧ X.D v h ≠ true := by

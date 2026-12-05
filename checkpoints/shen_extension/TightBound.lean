@@ -41,9 +41,9 @@ instance {q fs g m} : Decidable (TightOK q fs g m) := by unfold TightOK; infer_i
 
 /-- **The tight bound.** -/
 theorem tight_bound {q m : ℕ} {fs g : List ℕ} (hq : 3 ≤ q)
-    (floors : ∀ i, Floor q (q+2) i (fs.getD i 0))
-    (loose : ∀ i, AvoidFloor q (q+2) (tightA (q+2)) i (g.getD i 0))
-    (ok : TightOK q fs g m) (le : m ≤ ShapeClimbMono.boundOf q (q+2) g)
+    (floors : ∀ i, Floor q (q + 2) i (fs.getD i 0))
+    (loose : ∀ i, AvoidFloor q (q + 2) (tightA (q + 2)) i (g.getD i 0))
+    (ok : TightOK q fs g m) (le : m ≤ ShapeClimbMono.boundOf q (q + 2) g)
     {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V q) (ne : V.Nonempty)
     (deg : ∀ v ∈ V, q + 2 ≤ (outN D V v).card) : m < V.card := by
   by_contra small

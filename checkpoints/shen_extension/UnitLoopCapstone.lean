@@ -20,10 +20,10 @@ def MarkedTests (U : Finset ℕ) (d : ℕ) (H : CH.Digraph) (A : Finset ℕ) : P
 /-- Specializing the contraction to a marked vertex and all its parents
 forces two multiple-return targets behind a single non-triangle head. -/
 theorem marked_return_fan {U A d} {H : CH.Digraph} {v y t : ℕ}
-    (tests : MarkedTests U d H A) (mark : v ∈ A) (size : U.card = 3*d+2)
+    (tests : MarkedTests U d H A) (mark : v ∈ A) (size : U.card = 3 * d + 2)
     (oriented : QFree H U 2) (puncture : QFree H (U.erase y) 3)
     (vU : v ∈ U) (yU : y ∈ U) (tU : t ∈ U) (vy : H v y = true) (tv : H t v = true)
-    (degree : (outN H U v).card = d+1) :
+    (degree : (outN H U v).card = d + 1) :
     let S := insert v (BR45.inN H U v)
     ∃ h ∈ outN H U v, h ≠ y ∧ 2 ≤ (outN H (PivotContraction.grow H U S \ S) h).card := by
   classical
@@ -111,15 +111,15 @@ def FourLabelTests (U : Finset ℕ) (d : ℕ) (H : CH.Digraph) (A : Finset ℕ) 
     ((∀ x ∈ W, (outN H S x).card ≤ 2) → d ≤ (TwoReplacement.NearMiss.commonBank H W R ∅ d).card+1 →
       ∀ y ∈ W \ R, d ≤ (outN H (W \ R) y).card ∨ (outN H (W \ R) y).card+3 ≤ d) ∧
     ((∀ x ∈ W, (outN H S x).card ≤ 2) → (TwoReplacement.NearMiss.commonBank H W R ∅ d).card+1=d →
-      (∀ z ∈ W \ R, ∀ r ∈ R, H r z=true → ∃ t ∈ outN H R r, H t z≠true) ∧
+      (∀ z ∈ W \ R, ∀ r ∈ R, H r z=true → ∃ t ∈ outN H R r, H t z ≠ true) ∧
       ∀ y ∈ (W \ R) \ TwoReplacement.NearMiss.commonBank H W R ∅ d, ∀ z ∈ W \ R,
         (outN H (W \ R) y).card + (outN H R y ∩ BR45.inN H W z).card +
           (if y=z ∨ H y z=true then 1 else 0) < d)
 
 private theorem four_label_tests {U A : Finset ℕ} {d : ℕ} {H : CH.Digraph}
-    (laws : ∀ k<d+1, OrderLaw 3 k (3*k+1)) (size : U.card=3*d+2)
+    (laws : ∀ k < d + 1, OrderLaw 3 k (3 * k + 1)) (size : U.card = 3 * d+2)
     (puncture : ∀ v ∈ A, QFree H (U.erase v) 3)
-    (full : ∀ v ∈ A, ∀ x ∈ U, x ≠ v → (outN H U x).card=d+1) :
+    (full : ∀ v ∈ A, ∀ x ∈ U, x ≠ v → (outN H U x).card = d + 1) :
     FourLabelTests U d H A := by
   rintro S subS four ⟨v,hv,hit⟩
   have kept : U \ S ⊆ U.erase v := by
@@ -140,7 +140,7 @@ private theorem four_label_tests {U A : Finset ℕ} {d : ℕ} {H : CH.Digraph}
 /-- Even a normalized state with no border obeys the four-label tests.
 The deleted set contains its short row, so all surviving native rows are full. -/
 theorem unit_tests {U : Finset ℕ} {d : ℕ}
-    (laws : ∀ k<d+1, OrderLaw 3 k (3*k+1)) (size : U.card=3*d+2)
+    (laws : ∀ k < d + 1, OrderLaw 3 k (3 * k + 1)) (size : U.card = 3 * d+2)
     (a : UnitRowState U d) (normal : Normal a) : FourLabelTests U d a.graph {a.root} := by
   apply four_label_tests laws size
   · intro v _
@@ -154,7 +154,7 @@ theorem unit_tests {U : Finset ℕ} {d : ℕ}
 /-- Any missing head gives a full graph whose cycles are destroyed by either
 endpoint. This lets the deletion range beyond sets containing the short row. -/
 theorem filled_tests {U : Finset ℕ} {d : ℕ}
-    (laws : ∀ k<d+1, OrderLaw 3 k (3*k+1)) (size : U.card=3*d+2)
+    (laws : ∀ k < d + 1, OrderLaw 3 k (3 * k + 1)) (size : U.card = 3 * d+2)
     (a : UnitRowState U d) (normal : Normal a) {y} (hy : y ∈ U) (missing : a.graph a.root y ≠ true) :
     FourLabelTests U d (DeleteRepair.repair a.graph {a.root} (fun _ => {y})) {a.root,y} := by
   obtain ⟨rows,safe⟩ := filled_punctures a normal hy missing
@@ -177,8 +177,8 @@ def TriangleObserver (U : Finset ℕ) (d : ℕ) (D : CH.Digraph) : Prop :=
       let H := DeleteRepair.repair b.graph {b.root} (fun _ => {y})
       MarkedTests U d H {b.root,y,t} ∧ FourLabelTests U d H {b.root,y,t}
 
-private theorem observe {U d} (O : Origin 3 (d+1)) (proper : U.card < O.V.card)
-    (size : U.card = 3*d+2) (laws : ∀ k<d+1, OrderLaw 3 k (3*k+1)) (src : UnitBatch.Unit 3 d U) :
+private theorem observe {U d} (O : Origin 3 (d + 1)) (proper : U.card < O.V.card)
+    (size : U.card = 3 * d + 2) (laws : ∀ k < d + 1, OrderLaw 3 k (3 * k + 1)) (src : UnitBatch.Unit 3 d U) :
     TriangleObserver U d src.graph := by
   have lower := laws d (by omega)
   let raw : UnitRowState U d := ⟨src.graph,src.root,src.live,src.free,src.short,src.full⟩
@@ -213,9 +213,9 @@ def Stops (q d : ℕ) (st : State) : Prop :=
       UnitBatch.arcs b.graph st.U = UnitBatch.arcs a.graph st.U ∧ UnitBatch.CutBound b ∧
       (q = 3 → TriangleObserver st.U d b.graph)
 
-theorem stops {q d} (P : Origin q (d+1)) {st : State} (valid : Valid P st)
-    (proper : st.U.card < P.V.card) (hq : 2 ≤ q) (unit : total (d+1) st.H st.U = 1)
-    (laws : ∀ k<d+1, OrderLaw q k (q*k+1)) :
+theorem stops {q d} (P : Origin q (d + 1)) {st : State} (valid : Valid P st)
+    (proper : st.U.card < P.V.card) (hq : 2 ≤ q) (unit : total (d + 1) st.H st.U = 1)
+    (laws : ∀ k < d + 1, OrderLaw q k (q * k + 1)) :
     Stops q d st := by
   obtain ⟨start,a,eq,path,sat,stop⟩ := UnitBatch.native_saturated_plateau P valid proper hq unit
   refine ⟨start,a,eq,path,sat,?_⟩
@@ -227,7 +227,7 @@ theorem stops {q d} (P : Origin q (d+1)) {st : State} (valid : Valid P st)
 /-- The same three-way split as the recursive capstone. The extra data is
 attached to the actual middle witness, and the prior overshoot bound stays
 attached to the actual positive overshoot. -/
-def AlternativesWithLoops {q d} (O : Origin q (d+1)) (st : State) : Prop :=
+def AlternativesWithLoops {q d} (O : Origin q (d + 1)) (st : State) : Prop :=
   (total (d+1) st.H st.U = d+1 ∧
     ∀ v ∈ O.V, (outN O.G O.V v).card = d+1 ∧ (BR45.inN O.G O.V v).card = d+1) ∨
   (∃ (P : Origin q (d+1)) (v : ℕ) (t : State), P.V.card = O.V.card ∧
@@ -235,12 +235,12 @@ def AlternativesWithLoops {q d} (O : Origin q (d+1)) (st : State) : Prop :=
     Reach (RStep q (d+1)) P.init t ∧ total (d+1) t.H t.U = 1 ∧ Stops q d t) ∨
   (total (d+1) st.H st.U < d+1 ∧ ∃ g e, 0 < g ∧
     O.V.card+e = q*(d+1) ∧ O.V.card+g = st.U.card+total (d+1) st.H st.U ∧
-    (q=3 → e=1 → 3≤g) ∧
+    (q=3 → e=1 → 3 ≤ g) ∧
     let t := (st.U.filter (fun u => 0 < cost (d+1) st.H st.U u)).card
     total (d+1) st.H st.U+t*t+t*e ≤ t*(q+2*g))
 
 theorem from_candidate {D : CH.Digraph} {V : Finset ℕ} {q s : ℕ}
-    (hq : 2 ≤ q) (free : QFree D V q) (live : V.Nonempty) (bound : V.card ≤ q*s)
+    (hq : 2 ≤ q) (free : QFree D V q) (live : V.Nonempty) (bound : V.card ≤ q * s)
     (degree : ∀ u ∈ V, s ≤ (outN D V u).card) :
     ∃ d, d+1 ≤ s ∧ ∃ (O : Origin q (d+1)) (st : State), Frontier O st ∧ AlternativesWithLoops O st := by
   obtain ⟨d,le,O,st,fr,alt,limit⟩ := PrivateCompletionOrder.candidate_alternatives_with_orders

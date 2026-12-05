@@ -14,11 +14,11 @@ def Child (D : CH.Digraph) (U S : Finset ℕ) (d : ℕ) : Prop :=
 /-- Every nonempty subset closed under double-loss successors contains a
 triangle-free host of internal minimum degree three on its own carrier. -/
 theorem native_host {D : CH.Digraph} {U S : Finset ℕ} {d : ℕ}
-    (laws : ∀ k<d+1, OrderLaw 3 k (3*k+1)) (size : U.card=3*d+2) (sub : S ⊆ U)
-    (four : S.card=4) (safe : QFree D (U \ S) 3) (hd : 2 ≤ d)
-    (exactRows : ∀ x ∈ U \ S, (outN D U x).card=d+1)
+    (laws : ∀ k < d + 1, OrderLaw 3 k (3 * k + 1)) (size : U.card = 3 * d+2) (sub : S ⊆ U)
+    (four : S.card = 4) (safe : QFree D (U \ S) 3) (hd : 2 ≤ d)
+    (exactRows : ∀ x ∈ U \ S, (outN D U x).card = d + 1)
     (two : ∀ x ∈ U \ S, (outN D S x).card ≤ 2)
-    (near : (commonBank D (U \ S) (doubleRows D U S) ∅ d).card+1=d) :
+    (near : (commonBank D (U \ S) (doubleRows D U S) ∅ d).card + 1 = d) :
     Child D U S d := by
   unfold Child
   intro R

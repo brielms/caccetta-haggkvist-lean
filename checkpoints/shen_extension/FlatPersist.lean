@@ -86,21 +86,21 @@ theorem growth {V X Y G G' : Finset ℕ} {q r a : ℕ} {D : CH.Digraph}
   omega
 
 /-- **Flat layers persist.** `end_capacity` with `r/2 + h ≤ q` weakened to `h + 1 ≤ q`. -/
-theorem flat_persist {D V q r h} (L : ℕ→Finset ℕ) (free : QFree D V q)
+theorem flat_persist {D V q r h} (L : ℕ → Finset ℕ) (free : QFree D V q)
     (hr : 0 < r) (hq : r < q) (time : h + 1 ≤ q) (depth : 0 < h)
-    (sub : ∀ (i : ℕ), L i⊆V) (size : ∀ (i : ℕ), i < h → (L i).card=r)
-    (_apart : ∀ (i : ℕ),  i+1 < h → Disjoint (L i) (L (i+1)))
-    (quota : ∀ (i : ℕ), i < h → ∀v∈L i,r ≤ (outN D V v).card)
-    (step : ∀ (i : ℕ), i < h → ∀v∈L i, ∀x∈outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x∈L j) :
+    (sub : ∀ (i : ℕ), L i ⊆ V) (size : ∀ (i : ℕ), i < h → (L i).card = r)
+    (_apart : ∀ (i : ℕ),  i + 1 < h → Disjoint (L i) (L (i + 1)))
+    (quota : ∀ (i : ℕ), i < h → ∀ v ∈ L i, r ≤ (outN D V v).card)
+    (step : ∀ (i : ℕ), i < h → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ (j : ℕ), j ≤ i + 1 ∧ x ∈ L j) :
     r ≤ (L h).card := by
   classical
   have sinks {i} (hi : i < h) (hi' : i+1 < h)
-      (keep : ∀v∈L i,outN D V v⊆L i∪L (i+1)) (s) (sm : s∈L i) (last : Sink D (L i) s) :
-      L (i+1)⊆outN D V s := by
+      (keep : ∀v ∈ L i,outN D V v ⊆ L i∪L (i+1)) (s) (sm : s ∈ L i) (last : Sink D (L i) s) :
+      L (i+1) ⊆ outN D V s := by
     apply (eq_of_subset_of_card_le (s:=outN D V s) (t:=L (i+1)) ?_ ?_).symm.subset
     · exact fun x xm=>(mem_union.mp (keep s sm xm)).resolve_left (fun a=>last x a (mem_outN.mp xm).2)
     · rw [size _ hi']; exact quota i hi s sm
-  have keep (i) (hi : i < h) : ∀v∈L i,outN D V v⊆L i∪L (i+1) := by
+  have keep (i) (hi : i < h) : ∀v ∈ L i,outN D V v ⊆ L i∪L (i+1) := by
     induction i using Nat.strong_induction_on with
     | h i ih =>
       intro x xm y ym
@@ -159,7 +159,7 @@ theorem flat_persist {D V q r h} (L : ℕ→Finset ℕ) (free : QFree D V q)
       omega
   obtain ⟨s,sm,stop⟩ := exists_sink (free.mono_set (sub (h-1)))
     (card_pos.mp (by rw [size _ (by omega)]; exact hr)) ((size _ (by omega)).le.trans hq.le)
-  have bound : outN D V s⊆L h := by
+  have bound : outN D V s ⊆ L h := by
     intro v vm
     have hit := (mem_union.mp (keep (h-1) (by omega) s sm vm)).resolve_left (fun old=>stop v old (mem_outN.mp vm).2)
     rwa [Nat.sub_add_cancel depth] at hit
@@ -171,8 +171,8 @@ open DotTwoPassShellTransport (layer) in
 theorem flat_root_persist {D : CH.Digraph} {V : Finset ℕ} {q r h u : ℕ}
     (free : QFree D V q) (hr : 0 < r) (hq : r < q) (depth : 0 < h)
     (time : h + 1 ≤ q) (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (hu : u ∈ V)
-    (flat : ∀ k ≤ h, (ball D V u k).card = r*k + 1)
-    (short : (ball D V u (h+1)).card ≤ r*(h+1)) : False := by
+    (flat : ∀ k ≤ h, (ball D V u k).card = r * k + 1)
+    (short : (ball D V u (h + 1)).card ≤ r * (h + 1)) : False := by
   have lay : ∀ k, k < h → (layer D V (k+1) u).card = r := by
     intro k hk
     have e := ShapeClimbRoot.card_ball_succ (D := D) (V := V) (u := u) k

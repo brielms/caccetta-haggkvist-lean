@@ -20,19 +20,19 @@ private theorem path_labels {E V a b k} (path : Walk E V a b k) :
 The same physical corridor and support work for every middle in C. -/
 theorem common_return {D E O : CH.Digraph} {V L C : Finset ℕ} {q h y : ℕ}
     (hq : 2 ≤ q) (free : QFree D V q) (cycle : Cycle D V q L)
-    (inside : ∀i j, E i j=true → D i j=true)
-    (unchanged : ∀i∉L, ∀j, E i j=true → O i j=true)
-    (large : 2 ≤ C.card) (cl : C ⊆ L) (hv : h∈V)
-    (feeder : ∀c∈C, D c h=true) (parent : ∀c∈C, E y c=true)
-    (back : Walk E V h y (q-1)) :
-    ∃W ⊆ V, W.card=q ∧ Disjoint W L ∧ h∈W ∧ y∈W ∧
-      Walk O W h y (q-1) ∧ ∀c∈C, O y c=true ∧ Cycle D V q (insert c W) := by
+    (inside : ∀ i j, E i j = true → D i j = true)
+    (unchanged : ∀ i ∉ L, ∀ j, E i j = true → O i j = true)
+    (large : 2 ≤ C.card) (cl : C ⊆ L) (hv : h ∈ V)
+    (feeder : ∀ c ∈ C, D c h = true) (parent : ∀ c ∈ C, E y c = true)
+    (back : Walk E V h y (q - 1)) :
+    ∃W ⊆ V, W.card=q ∧ Disjoint W L ∧ h ∈ W ∧ y ∈ W ∧
+      Walk O W h y (q-1) ∧ ∀c ∈ C, O y c=true ∧ Cycle D V q (insert c W) := by
   obtain ⟨T,tv,size,seg⟩ := path_labels back
   let W := insert h T
-  have hw : h∈W := mem_insert_self ..
-  have wv : W⊆V := insert_subset hv tv
+  have hw : h ∈ W := mem_insert_self ..
+  have wv : W ⊆ V := insert_subset hv tv
   have ew : Walk E W h y (q-1) := seg.mono (subset_insert ..)
-  have yw : y∈W := by
+  have yw : y ∈ W := by
     rcases ew.end_mem_or with eq|hit
     · simpa only [eq] using hw
     · exact hit
@@ -40,11 +40,11 @@ theorem common_return {D E O : CH.Digraph} {V L C : Finset ℕ} {q h y : ℕ}
     have bound := card_insert_le h T
     dsimp [W]
     omega
-  have make (c) (cm : c∈C) : Cycle D V q (insert c W) := by
+  have make (c) (cm : c ∈ C) : Cycle D V q (insert c W) := by
     let M := insert c W
     have mv : M ⊆ V := insert_subset (cycle.sub (cl cm)) wv
-    have cmem : c∈M := mem_insert_self ..
-    have hm : h∈M := mem_insert_of_mem hw
+    have cmem : c ∈ M := mem_insert_self ..
+    have hm : h ∈ M := mem_insert_of_mem hw
     have path := (walk_back (fun i _ j _ ij => inside i j ij) hw ew).mono (subset_insert c W)
     have closed := Walk.step hm (feeder c cm) (path.snoc cmem (inside _ _ (parent c cm)))
     rw [show q-1+1+1=q+1 by omega] at closed
@@ -53,7 +53,7 @@ theorem common_return {D E O : CH.Digraph} {V L C : Finset ℕ} {q h y : ℕ}
       have bound := card_insert_le c W
       dsimp [M]; omega)
     subst N
-    have reg := dt_reg (by omega : 1≤q) (ball_q_one q (by omega))
+    have reg := dt_reg (by omega : 1 ≤ q) (ball_q_one q (by omega))
       (free.mono_set mv) degree (by simpa using count)
     exact ⟨mv,count,reg.1,reg.2⟩
   obtain ⟨p,pc,t,tc,diff⟩ := one_lt_card.mp large
@@ -73,8 +73,8 @@ theorem common_return {D E O : CH.Digraph} {V L C : Finset ℕ} {q h y : ℕ}
     walk_back (fun i iw j _ ij=>unchanged i (disjoint_left.mp outside iw) j ij) hw ew,
     fun c cm=>⟨unchanged y (disjoint_left.mp outside yw) c (parent c cm),make c cm⟩⟩
 /-- The same-count identity, before assuming a particular graph or distance. -/
-theorem incidence (E : CH.Digraph) (V C B : Finset ℕ) (w : ℕ→ℚ) (bv : B⊆V) :
-    ∑c∈C, mass (inN E V c ∩ B) w = ∑y∈B,w y * ((outN E C y).card:ℚ) := by
+theorem incidence (E : CH.Digraph) (V C B : Finset ℕ) (w : ℕ → ℚ) (bv : B ⊆ V) :
+    ∑c ∈ C, mass (inN E V c ∩ B) w = ∑y ∈ B,w y * ((outN E C y).card:ℚ) := by
   classical
   have at_col (c) : inN E V c ∩ B = B.filter (fun y=>E y c=true) := by
     ext y
@@ -90,13 +90,13 @@ theorem incidence (E : CH.Digraph) (V C B : Finset ℕ) (w : ℕ→ℚ) (bv : B�
 /-- At the fixed prices of a stuck subgraph, reached parent mass is counted
 with its actual number of incidences. Each measured bank can have any size. -/
 theorem return_volume {q E V w C S}
-    (law : ReverseReachPayment.Expansion q E V w) (positive : ∀i∈V,0<w i)
-    (free : QFree E V q) (hq : 1≤q) (cv : C⊆V) (sv : S⊆V)
+    (law : ReverseReachPayment.Expansion q E V w) (positive : ∀ i ∈ V, 0 < w i)
+    (free : QFree E V q) (hq : 1 ≤ q) (cv : C ⊆ V) (sv : S ⊆ V)
     (cn : C.Nonempty) (sn : S.Nonempty) (cs : Disjoint C S)
-    (room : ∀c∈C,(V\insert c S).Nonempty) :
-    ∑c∈C,(mass S w+(WeightedSD.col q E V w c-mass V w)) <
-      (q:ℚ)*∑y∈ballSet E V S (q-1), w y * ((outN E C y).card:ℚ) := by
-  have each (c) (cm : c∈C) := ParentReachCapacity.parent_mass law positive free hq
+    (room : ∀ c ∈ C, (V \ insert c S).Nonempty) :
+    ∑c ∈ C,(mass S w+(WeightedSD.col q E V w c-mass V w)) <
+      (q:ℚ)*∑y ∈ ballSet E V S (q-1), w y * ((outN E C y).card:ℚ) := by
+  have each (c) (cm : c ∈ C) := ParentReachCapacity.parent_mass law positive free hq
     (cv cm) sv sn (disjoint_left.mp cs cm) (room c cm)
   have strict := sum_lt_sum_of_nonempty cn each
   rw [←mul_sum,incidence] at strict
@@ -108,12 +108,12 @@ theorem return_volume {q E V w C S}
 /-- A price bound can force an actual parent to serve more than its individual
 allowance, for an arbitrary requested profile m on the reachable labels. -/
 theorem exceeds_allowance {q E V w C S} (law : ReverseReachPayment.Expansion q E V w)
-    (positive : ∀i∈V,0<w i) (free : QFree E V q) (hq : 1≤q)
-    (cv : C⊆V) (sv : S⊆V) (cn : C.Nonempty) (sn : S.Nonempty) (cs : Disjoint C S)
-    (room : ∀c∈C,(V\insert c S).Nonempty) (m : ℕ→ℕ)
-    (budget : (q:ℚ)*(∑y∈ballSet E V S (q-1), w y*(m y:ℚ)) ≤
-        ∑c∈C,(mass S w + (WeightedSD.col q E V w c - mass V w))) :
-    ∃ y∈ballSet E V S (q-1), m y < (outN E C y).card := by
+    (positive : ∀ i ∈ V, 0 < w i) (free : QFree E V q) (hq : 1 ≤ q)
+    (cv : C ⊆ V) (sv : S ⊆ V) (cn : C.Nonempty) (sn : S.Nonempty) (cs : Disjoint C S)
+    (room : ∀ c ∈ C, (V \ insert c S).Nonempty) (m : ℕ → ℕ)
+    (budget : (q : ℚ) * (∑ y ∈ ballSet E V S (q - 1), w y * (m y : ℚ)) ≤
+        ∑ c ∈ C, (mass S w + (WeightedSD.col q E V w c - mass V w))) :
+    ∃ y ∈ ballSet E V S (q-1), m y < (outN E C y).card := by
   by_contra! all_fit
   have ub := return_volume law positive free hq cv sv cn sn cs room
   refine (not_lt_of_ge budget) (ub.trans_le (mul_le_mul_of_nonneg_left ?_ (by positivity)))
@@ -129,17 +129,17 @@ noncomputable def exteriorReach (O : CH.Digraph) (V L S : Finset ℕ) (k : ℕ) 
 /-- A label reached by the selected heads can feed more than one boundary
 row only along an old exterior return. Every one of its arcs to C is then old. -/
 theorem old_multiple {q D E O V L C S y}
-    (hq : 2≤q) (free : QFree D V q) (cycle : Cycle D V q L)
-    (inside : ∀i j,E i j=true → D i j=true)
-    (old : ∀i∉L,∀j,E i j=true → O i j=true)
-    (cl : C⊆L) (sv : S⊆V) (feeds : ∀c∈C,∀h∈S,D c h=true)
-    (reached : y∈ballSet E V S (q-1)) (multiple : 2≤(outN E C y).card) :
-    y∈exteriorReach O V L S (q-1) ∧ outN E C y ⊆ outN O C y := by
+    (hq : 2 ≤ q) (free : QFree D V q) (cycle : Cycle D V q L)
+    (inside : ∀ i j, E i j = true → D i j = true)
+    (old : ∀ i ∉ L, ∀ j, E i j = true → O i j = true)
+    (cl : C ⊆ L) (sv : S ⊆ V) (feeds : ∀ c ∈ C, ∀ h ∈ S, D c h = true)
+    (reached : y ∈ ballSet E V S (q - 1)) (multiple : 2 ≤ (outN E C y).card) :
+    y ∈ exteriorReach O V L S (q-1) ∧ outN E C y ⊆ outN O C y := by
   obtain ⟨h,hs,hit⟩ := mem_ballSet.mp reached
   obtain ⟨_,k,time,path⟩ := mem_ball.mp hit
   let T := outN E C y
-  have tc : T⊆C := outN_subset
-  have all (c) (ct : c∈T) := feeds c (tc ct) h hs
+  have tc : T ⊆ C := outN_subset
+  have all (c) (ct : c ∈ T) := feeds c (tc ct) h hs
   obtain ⟨c,ct⟩ := card_pos.mp (by change 0<(outN E C y).card; omega : 0<T.card)
   have reg : k=q-1 := by
     by_contra diff
@@ -149,7 +149,7 @@ theorem old_multiple {q D E O V L C S y}
     exact free c (k+2) (by omega) (by omega) closed
   obtain ⟨W,wv,_,apart,hw,yw,oldpath,turns⟩ := common_return hq free cycle inside old multiple
     (tc.trans cl) (sv hs) all (fun _ cm=>(mem_outN.mp cm).2) (reg ▸ path)
-  have wout : W⊆V \ L := fun i im=>mem_sdiff.mpr ⟨wv im,disjoint_left.mp apart im⟩
+  have wout : W ⊆ V \ L := fun i im=>mem_sdiff.mpr ⟨wv im,disjoint_left.mp apart im⟩
   exact ⟨mem_ballSet.mpr ⟨h,mem_sdiff.mpr ⟨hs,disjoint_left.mp apart hw⟩,
     mem_ball.mpr ⟨wout yw,q-1,le_rfl,oldpath.mono wout⟩⟩,
     fun c cm=>mem_outN.mpr ⟨tc cm,(turns c cm).1⟩⟩
@@ -157,15 +157,15 @@ theorem old_multiple {q D E O V L C S y}
 /-- At an actual old exterior label every retained head is old, even when the
 multiplicity is zero. Elsewhere at most one incidence can be billed. -/
 noncomputable def oldAllowance (O : CH.Digraph) (V L C S : Finset ℕ) (k y : ℕ) : ℕ :=
-  if y∈exteriorReach O V L S k then (outN O C y).card else 1
+  if y ∈ exteriorReach O V L S k then (outN O C y).card else 1
 
 theorem covered_allowance {q D E O V L C S y}
-    (hq : 2≤q) (free : QFree D V q) (cycle : Cycle D V q L)
-    (inside : ∀i j,E i j=true → D i j=true)
-    (old : ∀i∉L,∀j,E i j=true → O i j=true)
-    (cl : C⊆L) (sv : S⊆V) (feeds : ∀c∈C,∀h∈S,D c h=true)
-    (hit : y∈ballSet E V S (q-1)) :
-    (outN E C y).card≤oldAllowance O V L C S (q-1) y := by
+    (hq : 2 ≤ q) (free : QFree D V q) (cycle : Cycle D V q L)
+    (inside : ∀ i j, E i j = true → D i j = true)
+    (old : ∀ i ∉ L, ∀ j, E i j = true → O i j = true)
+    (cl : C ⊆ L) (sv : S ⊆ V) (feeds : ∀ c ∈ C, ∀ h ∈ S, D c h = true)
+    (hit : y ∈ ballSet E V S (q - 1)) :
+    (outN E C y).card ≤ oldAllowance O V L C S (q-1) y := by
   unfold oldAllowance
   split_ifs with holds
   · obtain ⟨_,_,reach⟩ := mem_ballSet.mp holds
@@ -178,15 +178,15 @@ theorem covered_allowance {q D E O V L C S y}
 shared native head. The budget on the left reads old arcs at the terminal
 prices and allows one incidence for every reached row outside old reach. -/
 theorem old_capacity_pays {q D E O V L C S w}
-    (hq : 2≤q) (free : QFree D V q) (cycle : Cycle D V q L)
-    (inside : ∀i j,E i j=true → D i j=true)
-    (old : ∀i∉L,∀j,E i j=true → O i j=true)
-    (cl : C⊆L) (sv : S⊆V) (feeds : ∀c∈C,∀h∈S,D c h=true)
-    (positive : ∀i∈V,0<w i) (strict : ∀i∈V,mass V w<WeightedSD.col q E V w i)
+    (hq : 2 ≤ q) (free : QFree D V q) (cycle : Cycle D V q L)
+    (inside : ∀ i j, E i j = true → D i j = true)
+    (old : ∀ i ∉ L, ∀ j, E i j = true → O i j = true)
+    (cl : C ⊆ L) (sv : S ⊆ V) (feeds : ∀ c ∈ C, ∀ h ∈ S, D c h = true)
+    (positive : ∀ i ∈ V, 0 < w i) (strict : ∀ i ∈ V, mass V w < WeightedSD.col q E V w i)
     (cn : C.Nonempty) (sn : S.Nonempty) (cs : Disjoint C S)
-    (room : ∀c∈C,(V\insert c S).Nonempty)
-    (budget : (q:ℚ)*(∑y∈ballSet E V S (q-1), w y*(oldAllowance O V L C S (q-1) y:ℚ)) ≤
-        ∑c∈C,(mass S w + (WeightedSD.col q E V w c - mass V w))) :
+    (room : ∀ c ∈ C, (V \ insert c S).Nonempty)
+    (budget : (q : ℚ) * (∑ y ∈ ballSet E V S (q - 1), w y * (oldAllowance O V L C S (q - 1) y : ℚ)) ≤
+        ∑ c ∈ C, (mass S w + (WeightedSD.col q E V w c - mass V w))) :
     Closure.ForwardMerge.NativeMergePays q D V := by
   by_contra stuck
   have law := ReverseReachPayment.expansion inside positive strict stuck
@@ -195,18 +195,18 @@ theorem old_capacity_pays {q D E O V L C S w}
   exact (not_lt_of_ge (covered_allowance hq free cycle inside old cl sv feeds hit)) excess
 /-- Strict capacity law, with every native parent incidence replaced by its
 old bound whenever several feeders use the same reached vertex. -/
-def Inequality (q : ℕ) (E O : CH.Digraph) (V L C S : Finset ℕ) (w : ℕ→ℚ) : Prop :=
-  ∑c∈C,(mass S w + (WeightedSD.col q E V w c - mass V w)) <
-    (q:ℚ)*∑y∈ballSet E V S (q-1),w y*(oldAllowance O V L C S (q-1) y:ℚ)
+def Inequality (q : ℕ) (E O : CH.Digraph) (V L C S : Finset ℕ) (w : ℕ → ℚ) : Prop :=
+  ∑c ∈ C,(mass S w + (WeightedSD.col q E V w c - mass V w)) <
+    (q:ℚ)*∑y ∈ ballSet E V S (q-1),w y*(oldAllowance O V L C S (q-1) y:ℚ)
 
 theorem necessary {q D E O V L C S w}
-    (hq : 2≤q) (free : QFree D V q) (cycle : Cycle D V q L)
-    (inside : ∀i j,E i j=true → D i j=true)
-    (old : ∀i∉L,∀j,E i j=true → O i j=true)
-    (cl : C⊆L) (sv : S⊆V) (feeds : ∀c∈C,∀h∈S,D c h=true)
-    (positive : ∀i∈V,0<w i) (law : ReverseReachPayment.Expansion q E V w)
+    (hq : 2 ≤ q) (free : QFree D V q) (cycle : Cycle D V q L)
+    (inside : ∀ i j, E i j = true → D i j = true)
+    (old : ∀ i ∉ L, ∀ j, E i j = true → O i j = true)
+    (cl : C ⊆ L) (sv : S ⊆ V) (feeds : ∀ c ∈ C, ∀ h ∈ S, D c h = true)
+    (positive : ∀ i ∈ V, 0 < w i) (law : ReverseReachPayment.Expansion q E V w)
     (cn : C.Nonempty) (sn : S.Nonempty) (cs : Disjoint C S)
-    (room : ∀c∈C,(V\insert c S).Nonempty) : Inequality q E O V L C S w := by
+    (room : ∀ c ∈ C, (V \ insert c S).Nonempty) : Inequality q E O V L C S w := by
   apply (return_volume law positive (qfree_sub inside free) (by omega)
     (cl.trans cycle.sub) sv cn sn cs room).trans_le
   apply mul_le_mul_of_nonneg_left _ (by positivity)
@@ -220,27 +220,27 @@ theorem necessary {q D E O V L C S w}
 common-head pool are also allowed. The minimum two feeders supplies a
 remaining physical label for each single-receiver calculation. -/
 structure HeadCapacity (q : ℕ) (D E O : CH.Digraph) (V L C : Finset ℕ) (z : ℕ)
-    (w : ℕ→ℚ) : Prop where
+    (w : ℕ → ℚ) : Prop where
   single : Inequality q E O V L C {z} w
-  pools : ∀S⊆ReachSlotMatching.commonHeads D V C,S.Nonempty → Inequality q E O V L C S w
+  pools : ∀S ⊆ ReachSlotMatching.commonHeads D V C,S.Nonempty → Inequality q E O V L C S w
 
 theorem marked_capacity {q n} (X : Model q n) {F : Family} {L C : Finset ℕ} {z w}
-    (hq : 2≤q) (boundary : Closure.SharedArcBarrier.Boundary X F L)
-    (marked : ReachSlotMatching.Marked X C z) (cl : C⊆L) (many : 2≤C.card)
-    (positive : ∀i∈X.V,0<w i) (law : ReverseReachPayment.Expansion q (graph X.D (insert L F)) X.V w) :
+    (hq : 2 ≤ q) (boundary : Closure.SharedArcBarrier.Boundary X F L)
+    (marked : ReachSlotMatching.Marked X C z) (cl : C ⊆ L) (many : 2 ≤ C.card)
+    (positive : ∀ i ∈ X.V, 0 < w i) (law : ReverseReachPayment.Expansion q (graph X.D (insert L F)) X.V w) :
     HeadCapacity q X.D (graph X.D (insert L F)) (graph X.D F) X.V L C z w := by
   have cy := (mem_filter.mp boundary.1).2
   have cv := cl.trans cy.sub
   have cn := card_pos.mp (by omega : 0<C.card)
-  have every (S : Finset ℕ) (sh : S⊆ReachSlotMatching.commonHeads X.D X.V C) (live : S.Nonempty) :
+  have every (S : Finset ℕ) (sh : S ⊆ ReachSlotMatching.commonHeads X.D X.V C) (live : S.Nonempty) :
       Inequality q (graph X.D (insert L F)) (graph X.D F) X.V L C S w := by
-    have sv : S⊆X.V := sh.trans (filter_subset ..)
-    have joins (c) (cm : c∈C) (h) (hm : h∈S) := (mem_filter.mp (sh hm)).2 c cm
+    have sv : S ⊆ X.V := sh.trans (filter_subset ..)
+    have joins (c) (cm : c ∈ C) (h) (hm : h ∈ S) := (mem_filter.mp (sh hm)).2 c cm
     have apart : Disjoint C S := by
       apply disjoint_left.mpr
       intro v cm sm
       exact loopfree X.free (by omega) (cv cm) (joins v cm v sm)
-    have room (c) (cm : c∈C) : (X.V\insert c S).Nonempty := by
+    have room (c) (cm : c ∈ C) : (X.V\insert c S).Nonempty := by
       obtain ⟨d,dc,diff⟩ := exists_mem_ne (by omega : 1<C.card) c
       exact ⟨d,mem_sdiff.mpr ⟨cv dc,fun dm=> (mem_insert.mp dm).elim diff (disjoint_left.mp apart dc)⟩⟩
     apply necessary hq X.free cy _ _ cl sv joins positive law cn live apart room
@@ -252,9 +252,9 @@ theorem marked_capacity {q n} (X : Model q n) {F : Family} {L C : Finset ℕ} {z
   exact ⟨every {z} (singleton_subset_iff.mpr marked.receiver) (singleton_nonempty _),every⟩
 
 theorem marked_pair {q n} (X : Model q n) {F : Family} {L : Finset ℕ} {p t z w}
-    (hq : 2≤q) (boundary : Closure.SharedArcBarrier.Boundary X F L)
-    (marked : ReachSlotMatching.Marked X {p,t} z) (pl : p∈L) (tl : t∈L) (diff : p≠t)
-    (positive : ∀i∈X.V,0<w i) (law : ReverseReachPayment.Expansion q (graph X.D (insert L F)) X.V w) :
+    (hq : 2 ≤ q) (boundary : Closure.SharedArcBarrier.Boundary X F L)
+    (marked : ReachSlotMatching.Marked X {p,t} z) (pl : p ∈ L) (tl : t ∈ L) (diff : p ≠ t)
+    (positive : ∀ i ∈ X.V, 0 < w i) (law : ReverseReachPayment.Expansion q (graph X.D (insert L F)) X.V w) :
     HeadCapacity q X.D (graph X.D (insert L F)) (graph X.D F) X.V L {p,t} z w :=
   marked_capacity X hq boundary marked (insert_subset pl (singleton_subset_iff.mpr tl)) (by simp [diff]) positive law
 

@@ -7,7 +7,7 @@ noncomputable section
 variable {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
 
 /-- Use the entire even radius 2m on any host whose cutoff is at least 2m. -/
-theorem full_radius_row {A : V → V → Prop} {q m : ℕ} (hm : 0 < m) (limit : 2*m ≤ q)
+theorem full_radius_row {A : V → V → Prop} {q m : ℕ} (hm : 0 < m) (limit : 2 * m ≤ q)
     (free : ShortFree A q) (w : V → ℝ) (hw : ∀ i, 0 ≤ w i) :
     ∃ u, w u + coefficient (2*m+1) * weight w (A u) ≤ ∑ i, w i := by
   have spec := shellRoot_spec (q := 2*m+1) (by omega)
@@ -22,7 +22,7 @@ theorem full_radius_row {A : V → V → Prop} {q m : ℕ} (hm : 0 < m) (limit :
   exact ⟨u, by change _ ≤ mass w univ; linarith only [hu,total]⟩
 
 /-- A single probability density bounds all columns of I + R(2m+1) A. -/
-theorem full_radius_matrix {A : V → V → Prop} {q m : ℕ} (hm : 0 < m) (limit : 2*m ≤ q)
+theorem full_radius_matrix {A : V → V → Prop} {q m : ℕ} (hm : 0 < m) (limit : 2 * m ≤ q)
     (free : ShortFree A q) :
     ∃ p ∈ simplex, ∀ z, p z + coefficient (2*m+1)*weight p (fun i => A i z) ≤ 1 := by
   let R := coefficient (2*m+1)

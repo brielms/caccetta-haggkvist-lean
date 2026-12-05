@@ -9,7 +9,7 @@ open ExtTightDipAndWindow (bfs)
 theorem mid_floor {q r : ℕ} (hr : 1 ≤ r) (rq : r ≤ q) (region : r ≤ 3 ∨ q ≤ 6)
     {D : CH.Digraph} {V : Finset ℕ} {u j : ℕ} (free : QFree D V q)
     (reg : ∀ v ∈ V, (outN D V v).card = r) (hu : u ∈ V)
-    (j2 : 2 ≤ j) (depth : j ≤ q-q/2) :
+    (j2 : 2 ≤ j) (depth : j ≤ q - q / 2) :
     r*j ≤ ∑ i ∈ Icc 1 j, (bfs D V u i).card := by
   by_cases small : r ≤ 3
   · have free' := free.mono_bound (show j+1 ≤ q by omega)

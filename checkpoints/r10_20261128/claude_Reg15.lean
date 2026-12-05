@@ -29,10 +29,10 @@ def fdA (b t : ℕ) : ℕ := b + 1 + (3 - t) - 3
 theorem fourth_dip_no_dip {D : CH.Digraph} {V : Finset ℕ} {q r b t u : ℕ}
     (hr : 5 ≤ r) (rq : r ≤ q) (free : QFree D V q) (hu : u ∈ V)
     (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (lower : 2*r ≤ (bfs D V u 1).card + (bfs D V u 2).card)
-    (upper : (bfs D V u 1).card + (bfs D V u 2).card + (bfs D V u 3).card ≤ 3*r+b)
-    (dip4 : (bfs D V u 4).card+2 ≤ r) (ne : (bfs D V u 4).Nonempty)
-    (tpos : 1 ≤ t) (threshold : (3*r+fdA b t+3)*(fdA b t+2) < (2*r)*(r-3))
+    (lower : 2 * r ≤ (bfs D V u 1).card + (bfs D V u 2).card)
+    (upper : (bfs D V u 1).card + (bfs D V u 2).card + (bfs D V u 3).card ≤ 3 * r + b)
+    (dip4 : (bfs D V u 4).card + 2 ≤ r) (ne : (bfs D V u 4).Nonempty)
+    (tpos : 1 ≤ t) (threshold : (3 * r + fdA b t + 3) * (fdA b t + 2) < (2 * r) * (r - 3))
     (dip : (bfs D V u 5).card + t ≤ r) : False := by
   simp only [← bfs_ext_eq] at lower upper dip4 ne dip
   obtain ⟨_, _, _, h⟩ := ExtFourthDip.fourth_dip_leak (a := fdA b t) hr rq free hu deg lower upper dip4 ne

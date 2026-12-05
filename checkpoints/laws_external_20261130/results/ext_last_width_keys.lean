@@ -9,12 +9,12 @@ open Finset BRq2 BRq3 ExtTightDipAndWindow ExtMarkedPuncture
 full next width. The middle rise can have any width at most r+1. -/
 theorem rise_dip_twice {D : CH.Digraph} {V : Finset ℕ} {u q r : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r ≤ q) (one : (bfs D V u 1).card=r)
-    (wide : (bfs D V u 2).card=r+1) (down : (bfs D V u 3).card+1 ≤ r)
-    (next : (bfs D V u 4).card ≤ r+1) (topLow : 5 ≤ (bfs D V u 5).card)
+    (r10 : 10 ≤ r) (rq : r ≤ q) (one : (bfs D V u 1).card = r)
+    (wide : (bfs D V u 2).card = r + 1) (down : (bfs D V u 3).card + 1 ≤ r)
+    (next : (bfs D V u 4).card ≤ r + 1) (topLow : 5 ≤ (bfs D V u 5).card)
     (top : (bfs D V u 5).card ≤ r) : r ≤ (bfs D V u 6).card := by
   have flat (i : ℕ) (i1 : 1 ≤ i) (ik : i<2) : (bfs D V u i).card=r := by rwa [show i=1 by omega]
-  obtain ⟨qr,_,_⟩ := ExtAdjacentDip.adjacent_dip_fan free hu deg r10 rq (by decide : 2≤2)
+  obtain ⟨qr,_,_⟩ := ExtAdjacentDip.adjacent_dip_fan free hu deg r10 rq (by decide : 2 ≤ 2)
     (by omega) flat wide down
   apply ExtReturnWide.returned_floor_of_loss (a := 0) (k := 3) (e := 0) free hu deg r10 rq
     (by decide) (by omega)
@@ -33,9 +33,9 @@ r−1 on the two-slack row. Only the total order of the first five shells
 and the widths of the first two and sixth shells enter the bound. -/
 theorem two_separated_rises {D : CH.Digraph} {V : Finset ℕ} {u q r : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r11 : 11 ≤ r) (rq : r+2 ≤ q) (one : (bfs D V u 1).card=r)
-    (two : (bfs D V u 2).card ≤ r) (early : (puncture D V u 5).card ≤ 5*r+2)
-    (dip : (bfs D V u 6).card+1=r) : r ≤ (bfs D V u 7).card+(if 13≤r then 0 else 1) := by
+    (r11 : 11 ≤ r) (rq : r + 2 ≤ q) (one : (bfs D V u 1).card = r)
+    (two : (bfs D V u 2).card ≤ r) (early : (puncture D V u 5).card ≤ 5 * r + 2)
+    (dip : (bfs D V u 6).card + 1 = r) : r ≤ (bfs D V u 7).card+(if 13 ≤ r then 0 else 1) := by
   apply ExtFirstShellDiscount.discounted_floor (k := 5) (p := r-6) (d := 6) (h := 5)
     free hu deg (by omega) (by decide) (by omega) (by omega) (by omega) (by decide) (by decide) one two
     (by simp only [Nat.reduceAdd] at *; omega) (by simp only [Nat.reduceAdd] at *; omega)

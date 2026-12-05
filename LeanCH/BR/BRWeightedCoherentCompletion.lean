@@ -5,17 +5,17 @@ namespace LeanCH.BR.WeightedSD
 open Finset BRq2 BRq3 BR45 BRsub Matrix FiniteCutInverse
 
 theorem arc_count_outdegree (D : CH.Digraph) (V : Finset ℕ) :
-    (arcSet D V).card=∑x∈V,(outN D V x).card := by
+    (arcSet D V).card=∑x ∈ V,(outN D V x).card := by
   simp only [arcSet,card_eq_sum_ones,sum_filter,sum_product,outN]
 
 /-- Two additions and one deletion, with exact degrees. The two insertions need not be individually specified
 as distinct labels: only the ordered arcs are distinct. The cut head is arbitrary. -/
-theorem regular_two_completion_endpoint {q d : ℕ} (hq : 2≤q)
+theorem regular_two_completion_endpoint {q d : ℕ} (hq : 2 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} (i j k l h : V)
-    (hn : V.card=q*d+1) (hout : ∀x:V,(outN D V x).card=d)
+    (hn : V.card = q * d+1) (hout : ∀x:V,(outN D V x).card=d)
     (hin : ∀x:V,(inN D V x).card=d)
-    (h1 : ¬D i j=true) (h2 : ¬D k l=true) (hdist : i≠k ∨ j≠l)
-    (hhj : h≠j) (hhl : h≠l) (hcut : D i h=true)
+    (h1 : ¬D i j=true) (h2 : ¬D k l=true) (hdist : i ≠ k ∨ j ≠ l)
+    (hhj : h ≠ j) (hhl : h ≠ l) (hcut : D i h=true)
     (hjoint : QFree (insertArc (insertArc D i j) k l) V q) :
     let T := insertArc (eraseArc (insertArc D i j) i h) k l
     QFree T V q ∧ ¬SmallRow q T V ∧
@@ -40,12 +40,12 @@ theorem regular_two_completion_endpoint {q d : ℕ} (hq : 2≤q)
       simpa only [outN,inN,insertArc,and_comm,heq] using hh
     simpa only [hin x] using he
   have ho1 : (outN (insertArc D i j) V i).card=d+1 := by simpa using ho i
-  have ho0 : ∀x:V,x≠i→(outN (insertArc D i j) V x).card=d := by
+  have ho0 : ∀x:V,x ≠ i→(outN (insertArc D i j) V x).card=d := by
     intro x hx; simpa [hx] using ho x
   have hfresh : ¬eraseArc (insertArc D i j) i h k l=true :=
     fun e=>hnew (eraseArc_sub _ i h k l e)
   have hh1 : (inN (insertArc D i j) V j).card=d+1 := by simpa using hi j
-  have hh0 : ∀x:V,x≠j→(inN (insertArc D i j) V x).card=d := by
+  have hh0 : ∀x:V,x ≠ j→(inN (insertArc D i j) V x).card=d := by
     intro x hx; simpa [hx] using hi x
   have hp := single_excess_exchange_degrees i j h k l hold hfresh hhj hhl ho1 ho0 hh1 hh0
   refine ⟨?_,single_excess_fresh_completion_bad hq i h k l hn ho1 ho0 hold hnew,
@@ -59,19 +59,19 @@ theorem regular_two_completion_endpoint {q d : ℕ} (hq : 2≤q)
         simpa only [insertArc,hab,ite_false] using e
       exact insertArc_mono _ k l a b (eraseArc_sub _ i h a b hh)
   · rw [arcSet_exchange_card i h k l hold hfresh,arcSet_insert i.property j.property]
-    have hnot : (i.val,j.val)∉arcSet D V := fun he=>h1 (mem_filter.mp he).2
+    have hnot : (i.val,j.val) ∉ arcSet D V := fun he=>h1 (mem_filter.mp he).2
     rw [card_insert_of_notMem hnot,arc_count_outdegree]
     congr 1
     calc
-      ∑x∈V,(outN D V x).card = ∑_x∈V,d := sum_congr rfl (fun x hx=>hout ⟨x,hx⟩)
+      ∑x ∈ V,(outN D V x).card = ∑_x ∈ V,d := sum_congr rfl (fun x hx=>hout ⟨x,hx⟩)
       _ = V.card*d := by simp
 
 /-- Coherence supplies joint safety and makes EVERY old first-tail head usable. -/
-theorem regular_coherent_completion {q d : ℕ} (hq : 2≤q)
+theorem regular_coherent_completion {q d : ℕ} (hq : 2 ≤ q)
     {D : CH.Digraph} {V : Finset ℕ} (i j k l h : V)
-    (hn : V.card=q*d+1) (hout : ∀x:V,(outN D V x).card=d)
+    (hn : V.card = q * d+1) (hout : ∀x:V,(outN D V x).card=d)
     (hin : ∀x:V,(inN D V x).card=d)
-    (h1 : ¬D i j=true) (h2 : ¬D k l=true) (hdist : i≠k ∨ j≠l)
+    (h1 : ¬D i j=true) (h2 : ¬D k l=true) (hdist : i ≠ k ∨ j ≠ l)
     (hshare : i=k ∨ j=l) (hcut : D i h=true)
     (hs1 : QFree (insertArc D i j) V q) (hs2 : QFree (insertArc D k l) V q) :
     let T := insertArc (eraseArc (insertArc D i j) i h) k l
@@ -88,13 +88,13 @@ theorem regular_coherent_completion {q d : ℕ} (hq : 2≤q)
 /-- Global minimum is retained by the ACTUAL coherent endpoint and its reverse.
 The source F need not be saturated or equalized; only its global arc minimum and
 the exact count are used. Normal forms follow from the existing own-law API. -/
-theorem NativeArcMinimum.coherent_regular_completion_negative {q d : ℕ} (hq : 2≤q)
-    (hd : 1≤d) {F D : CH.Digraph} {V : Finset ℕ}
+theorem NativeArcMinimum.coherent_regular_completion_negative {q d : ℕ} (hq : 2 ≤ q)
+    (hd : 1 ≤ d) {F D : CH.Digraph} {V : Finset ℕ}
     (hF : NativeArcMinimum q F V) (hsmall : SmallerSmallRow q V.card)
-    (hn : V.card=q*d+1) (hcF : (arcSet F V).card=V.card*d+1)
+    (hn : V.card = q * d+1) (hcF : (arcSet F V).card = V.card * d + 1)
     (hout : ∀x:V,(outN D V x).card=d) (hin : ∀x:V,(inN D V x).card=d)
     (i j k l : V) (h1 : ¬D i j=true) (h2 : ¬D k l=true)
-    (hdist : i≠k ∨ j≠l) (hshare : i=k ∨ j=l)
+    (hdist : i ≠ k ∨ j ≠ l) (hshare : i=k ∨ j=l)
     (hs1 : QFree (insertArc D i j) V q) (hs2 : QFree (insertArc D k l) V q) :
     ∃h:V,D i h=true ∧
       let T := insertArc (eraseArc (insertArc D i j) i h) k l

@@ -3,6 +3,7 @@ import checkpoints.shen_extension.dot_tensor_research.DotOriginalStarReturn_2026
 
 namespace LeanCH.BR.Closure.OneHeadHeavyRows
 open BRq2 BRq3 Finset DotOriginalStarReturn
+variable {d : ℕ}
 
 /-- Rows that meet the new degree already inside the heavy part of the puncture. -/
 def heavy (D : CH.Digraph) (W : Finset ℕ) (s : ℕ) :=
@@ -13,8 +14,8 @@ def eligible (D : CH.Digraph) (W : Finset ℕ) (s : ℕ) :=
 
 /-- Restore a vertex with all light rows as parents and all eligible rows as heads.
 The complete return cut still leaves every eligible row paid. -/
-theorem eligible_lt (O : Origin 3 (d+1)) {D : CH.Digraph} {W : Finset ℕ} {v : ℕ}
-    (free : QFree D W 3) (fresh : v ∉ W) (small : W.card+1 < O.V.card)
+theorem eligible_lt (O : Origin 3 (d + 1)) {D : CH.Digraph} {W : Finset ℕ} {v : ℕ}
+    (free : QFree D W 3) (fresh : v ∉ W) (small : W.card + 1 < O.V.card)
     (deg : ∀ x ∈ W, d ≤ (outN D W x).card) :
     (eligible D W (d+1)).card < d+1 := by
   classical
@@ -58,10 +59,10 @@ theorem eligible_lt (O : Origin 3 (d+1)) {D : CH.Digraph} {W : Finset ℕ} {v : 
 
 /-- In a proper unit state the entire eligible set equals the original short
 row's head set. In particular its cardinality is exactly d, in every degree. -/
-theorem eligible_eq_short_heads (O : Origin 3 (d+1)) {D : CH.Digraph} {U : Finset ℕ} {u : ℕ}
+theorem eligible_eq_short_heads (O : Origin 3 (d + 1)) {D : CH.Digraph} {U : Finset ℕ} {u : ℕ}
     (free : QFree D U 3) (small : U.card < O.V.card) (hu : u ∈ U)
     (short : (outN D U u).card = d)
-    (full : ∀ x ∈ U, x ≠ u → d+1 ≤ (outN D U x).card) :
+    (full : ∀ x ∈ U, x ≠ u → d + 1 ≤ (outN D U x).card) :
     eligible D (U.erase u) (d+1) = outN D U u := by
   classical
   let W := U.erase u
@@ -95,9 +96,9 @@ theorem eligible_eq_short_heads (O : Origin 3 (d+1)) {D : CH.Digraph} {U : Finse
   exact (eq_of_subset_of_card_le sub (by rw [short]; exact Nat.le_of_lt_succ cap)).symm
 
 /-- The input interface of the one-head alternative of the recursive capstone. -/
-theorem unit_state_heads (O : Origin 3 (d+1)) {st : State}
+theorem unit_state_heads (O : Origin 3 (d + 1)) {st : State}
     (valid : Valid O st) (proper : st.U.card < O.V.card)
-    (unit : DeficitLevels.total (d+1) st.H st.U = 1) :
+    (unit : DeficitLevels.total (d + 1) st.H st.U = 1) :
     ∃ u ∈ st.U, (outN st.H st.U u).card = d ∧
       eligible st.H (st.U.erase u) (d+1) = outN st.H st.U u := by
   obtain ⟨u,hu,short,full⟩ := PrivateCompletion.unit_profile unit
@@ -115,12 +116,12 @@ noncomputable def pivotGraph (D : CH.Digraph) (U : Finset ℕ) (d u y : ℕ) : C
 
 /-- A heavy row with exactly d heavy heads can take over the unique shortfall
 on the same carrier. The former short row gains a head. -/
-theorem move_short_row (O : Origin 3 (d+1)) {D : CH.Digraph} {U : Finset ℕ} {u y : ℕ}
+theorem move_short_row (O : Origin 3 (d + 1)) {D : CH.Digraph} {U : Finset ℕ} {u y : ℕ}
     (free : QFree D U 3) (small : U.card < O.V.card) (hu : u ∈ U)
     (short : (outN D U u).card = d)
-    (full : ∀ x ∈ U, x ≠ u → d+1 ≤ (outN D U x).card)
-    (hy : y ∈ heavy D (U.erase u) (d+1))
-    (border : (outN D (heavy D (U.erase u) (d+1)) y).card = d) :
+    (full : ∀ x ∈ U, x ≠ u → d + 1 ≤ (outN D U x).card)
+    (hy : y ∈ heavy D (U.erase u) (d + 1))
+    (border : (outN D (heavy D (U.erase u) (d + 1)) y).card = d) :
     ∃ E : CH.Digraph, E = pivotGraph D U d u y ∧ QFree E U 3 ∧
       outN E U u = insert y (outN D U u) ∧
       BR45.inN E U y = insert u (BR45.inN D U y) ∧
@@ -232,7 +233,7 @@ def ImprovingPivot {U d} (a b : UnitRowState U d) : Prop :=
 /-- From every unit state there is a finite sequence of the actual star edits
 to a state where every potential replacement has strictly fewer parents than
 the short row. The maximizing set is restricted to reachable states. -/
-theorem reachable_parent_maximum (O : Origin 3 (d+1)) {U : Finset ℕ}
+theorem reachable_parent_maximum (O : Origin 3 (d + 1)) {U : Finset ℕ}
     (small : U.card < O.V.card) (start : UnitRowState U d) :
     ∃ a, Reach ImprovingPivot start a ∧ ∀ y, Border a y →
       (BR45.inN a.graph U y).card < (BR45.inN a.graph U a.root).card := by
@@ -269,7 +270,7 @@ theorem reachable_parent_maximum (O : Origin 3 (d+1)) {U : Finset ℕ}
 
 /-- At a reachable stop, every heavy nonhead with at least the root's indegree
 points to two distinct light rows in the puncture. -/
-theorem reachable_double_cover (O : Origin 3 (d+1)) {U : Finset ℕ}
+theorem reachable_double_cover (O : Origin 3 (d + 1)) {U : Finset ℕ}
     (small : U.card < O.V.card) (start : UnitRowState U d) :
     ∃ a, Reach ImprovingPivot start a ∧
       let W := U.erase a.root

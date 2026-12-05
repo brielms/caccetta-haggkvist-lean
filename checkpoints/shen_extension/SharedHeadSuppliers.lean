@@ -103,8 +103,8 @@ theorem layer_split {v x : ℕ} (free : QFree D V q) (hq : 2 ≤ q) (vv : v ∈ 
   exact (card_le_card sub).trans (card_union_le _ _)
 
 /-- **Layer floor.** From the quota `t + 1` one above: `2r + 1 ≤ |ball v 2| + t`. -/
-theorem layer_floor {t r v : ℕ} (above : NoHost q (t+1)) (free : QFree D V q) (hq : 2 ≤ q)
-    (exact : ∀ y ∈ V, (outN D V y).card = r) (hr : 1 ≤ r) (room : r ≤ q*(t+1)) (vv : v ∈ V) :
+theorem layer_floor {t r v : ℕ} (above : NoHost q (t + 1)) (free : QFree D V q) (hq : 2 ≤ q)
+    (exact : ∀ y ∈ V, (outN D V y).card = r) (hr : 1 ≤ r) (room : r ≤ q * (t + 1)) (vv : v ∈ V) :
     2*r + 1 ≤ (ball D V v 2).card + t := by
   have one := ReachLedger.ball_one free (by omega) vv
   rw [exact v vv] at one
@@ -115,7 +115,7 @@ theorem layer_floor {t r v : ℕ} (above : NoHost q (t+1)) (free : QFree D V q) 
 
 theorem low_shell {t r v : ℕ} (free : QFree D V q) (hq : 1 ≤ q)
     (exact : ∀ y ∈ V, (outN D V y).card = r) (vv : v ∈ V)
-    (low : (ball D V v 2).card + t = 2*r + 1) :
+    (low : (ball D V v 2).card + t = 2 * r + 1) :
     (ball D V v 2 \ ball D V v 1).card + t = r := by
   have incl : ball D V v 1 ⊆ ball D V v 2 := ball_mono_radius (by omega)
   have m := card_le_card incl
@@ -128,7 +128,7 @@ theorem low_shell {t r v : ℕ} (free : QFree D V q) (hq : 1 ≤ q)
 every row exactly `t`-out inside it, so every row heads the whole second shell. -/
 theorem low_bank {t r v : ℕ} (free : QFree D V q) (hq : 2 ≤ q)
     (exact : ∀ y ∈ V, (outN D V y).card = r) (law : QBoundaryInRegular q t)
-    (order : r = q*t + 1) (vv : v ∈ V)
+    (order : r = q * t + 1) (vv : v ∈ V)
     (shell : (ball D V v 2 \ ball D V v 1).card + t = r) :
     ∀ x ∈ outN D V v, (outN D (outN D V v) x).card = t ∧
       ball D V v 2 \ ball D V v 1 ⊆ outN D V x := by
@@ -166,7 +166,7 @@ theorem low_bank {t r v : ℕ} (free : QFree D V q) (hq : 2 ≤ q)
   exact mem_outN.mpr ⟨(mem_sdiff.mp ym).1, xy⟩
 
 /-- A row heading the whole shell `k + 1` reaches the shells `k + 1` and `k + 2` within two. -/
-theorem far_in_two {v x k : ℕ} (full : ball D V v (k+1) \ ball D V v k ⊆ outN D V x) :
+theorem far_in_two {v x k : ℕ} (full : ball D V v (k + 1) \ ball D V v k ⊆ outN D V x) :
     ball D V v (k+2) \ ball D V v k ⊆ ball D V x 2 := by
   intro z hz
   obtain ⟨zin, zoff⟩ := mem_sdiff.mp hz
@@ -193,7 +193,7 @@ theorem bank_third {t r v : ℕ} (none : NoHost q t) (free : QFree D V q) (hq : 
     (degree : ∀ y ∈ V, r ≤ (outN D V y).card) (vv : v ∈ V)
     (full : ∀ x ∈ outN D V v, ball D V v 2 \ ball D V v 1 ⊆ outN D V x)
     (live : (ball D V v 2 \ ball D V v 1).Nonempty)
-    (small : (ball D V v 2 \ ball D V v 1).card ≤ q*t) :
+    (small : (ball D V v 2 \ ball D V v 1).card ≤ q * t) :
     r + 1 ≤ (ball D V v 3 \ ball D V v 2).card + t := by
   classical
   by_contra! few
@@ -277,8 +277,8 @@ is exactly `t`-out inside and complete to the second shell, the third ball has a
 `3r + 2 - 2t` labels, and every bank row has `2r + 2 ≤ |ball x 2|`. -/
 theorem low_root {t r v : ℕ} (none : NoHost q t) (law : QBoundaryInRegular q t)
     (free : QFree D V q) (hq : 3 ≤ q) (ht : 1 ≤ t) (tq : t ≤ q)
-    (exact : ∀ y ∈ V, (outN D V y).card = r) (order : r = q*t + 1) (vv : v ∈ V)
-    (low : (ball D V v 2).card + t = 2*r + 1) :
+    (exact : ∀ y ∈ V, (outN D V y).card = r) (order : r = q * t + 1) (vv : v ∈ V)
+    (low : (ball D V v 2).card + t = 2 * r + 1) :
     (∀ x ∈ outN D V v, (outN D (outN D V v) x).card = t ∧
       ball D V v 2 \ ball D V v 1 ⊆ outN D V x) ∧
     3*r + 2 ≤ (ball D V v 3).card + 2*t ∧
@@ -320,7 +320,7 @@ label of one shell missing from the other would close a digon through the two co
 rectangles), hence the row's inner heads, so their intersection keeps the quota `t` inside and
 must be the whole boundary-order fragment. -/
 theorem bank_meet {t r u w : ℕ} (none : NoHost q t) (free : QFree D V q) (hq : 2 ≤ q)
-    (exact : ∀ y ∈ V, (outN D V y).card = r) (order : r = q*t + 1)
+    (exact : ∀ y ∈ V, (outN D V y).card = r) (order : r = q * t + 1)
     (su : (ball D V u 2 \ ball D V u 1).card + t = r)
     (sw : (ball D V w 2 \ ball D V w 1).card + t = r)
     (iu : ∀ x ∈ outN D V u, (outN D (outN D V u) x).card = t)
@@ -549,7 +549,7 @@ theorem bank_budget {a c r : ℕ} {L : Finset ℕ} (free : QFree D V q) (hq : 4 
 `2 t r k + 2n + 2 (excess of the rest) + 2 a n ≤ n (n + 1) + 2k`. -/
 theorem bank_ledger {t r a : ℕ} {L : Finset ℕ} (none : NoHost q t)
     (law : QBoundaryInRegular q t) (free : QFree D V q) (hq : 4 ≤ q) (ht : 1 ≤ t) (tq : t ≤ q)
-    (exact : ∀ y ∈ V, (outN D V y).card = r) (order : r = q*t + 1) (value : a + t = 2*r + 1)
+    (exact : ∀ y ∈ V, (outN D V y).card = r) (order : r = q * t + 1) (value : a + t = 2 * r + 1)
     (floor : ∀ v ∈ V, a ≤ (ball D V v 2).card)
     (memL : ∀ u, u ∈ L ↔ u ∈ V ∧ (ball D V u 2).card = a) :
     2 * (t * r * (L.image (outN D V)).card) + 2 * V.card
@@ -582,10 +582,10 @@ theorem bank_ledger {t r a : ℕ} {L : Finset ℕ} (none : NoHost q t)
 
 /-- **Floor by budget.** If `n (n + 1) + 2 < 2 t r + 2n + 2 a n` (`a + t = 2r + 1`), no row sits at
 the low value: `a + 1 ≤ |ball v 2|` everywhere. -/
-theorem floor_by_budget {t r n a : ℕ} (none : NoHost q t) (above : NoHost q (t+1))
+theorem floor_by_budget {t r n a : ℕ} (none : NoHost q t) (above : NoHost q (t + 1))
     (law : QBoundaryInRegular q t) (free : QFree D V q) (hq : 4 ≤ q) (ht : 1 ≤ t) (tq : t ≤ q)
-    (exact : ∀ y ∈ V, (outN D V y).card = r) (size : V.card = n) (order : r = q*t + 1)
-    (value : a + t = 2*r + 1) (arith : n*(n+1) + 2 < 2*(t*r) + 2*n + n*(a+a)) :
+    (exact : ∀ y ∈ V, (outN D V y).card = r) (size : V.card = n) (order : r = q * t + 1)
+    (value : a + t = 2 * r + 1) (arith : n * (n + 1) + 2 < 2 * (t * r) + 2 * n + n * (a + a)) :
     ∀ v ∈ V, a + 1 ≤ (ball D V v 2).card := by
   classical
   have room : r ≤ q*(t+1) := by rw [Nat.mul_succ]; omega
@@ -608,10 +608,10 @@ when `n + 1 < 2 (2r + 2 - t)` and `n (n+1) + 2 < 2 t r + 2n + 2 (2r + 1 - t) n`,
 `t`, `t + 1` and in-regularity at `(q, t)`. -/
 theorem bank_regime {t r n : ℕ} (free : QFree D V q)
     (degree : ∀ v ∈ V, r ≤ (outN D V v).card) (size : V.card = n)
-    (none : NoHost q t) (above : NoHost q (t+1)) (law : QBoundaryInRegular q t)
-    (hq : 4 ≤ q) (ht : 1 ≤ t) (tq : t ≤ q) (order : r = q*t + 1)
-    (arith : n*(n+1) + 2 < 2*(t*r) + 2*n + n*((2*r+1-t)+(2*r+1-t)))
-    (small : n + 1 < 2*(2*r+2-t)) (hn : 1 ≤ n) : False := by
+    (none : NoHost q t) (above : NoHost q (t + 1)) (law : QBoundaryInRegular q t)
+    (hq : 4 ≤ q) (ht : 1 ≤ t) (tq : t ≤ q) (order : r = q * t + 1)
+    (arith : n * (n + 1) + 2 < 2 * (t * r) + 2 * n + n * ((2 * r + 1-t) + (2 * r + 1-t)))
+    (small : n + 1 < 2 * (2 * r + 2-t)) (hn : 1 ≤ n) : False := by
   obtain ⟨F, sub, eq⟩ := exists_outEq degree
   have freeF := qfree_sub sub free
   have fl := floor_by_budget (a := 2*r+1-t) none above law freeF hq ht tq eq size order
@@ -624,7 +624,7 @@ theorem bank_regime {t r n : ℕ} (free : QFree D V q)
 floor; the tight-head rule at `b` then has no head to point to. -/
 theorem tied_regime {b n : ℕ} (free : QFree D V q) (hq : 4 ≤ q) (size : V.card = n)
     (live : V.Nonempty) (floor : ∀ v ∈ V, b ≤ (ball D V v 2).card)
-    (tight : TightHead D V b) (arith : n + 1 ≤ 2*b) : False := by
+    (tight : TightHead D V b) (arith : n + 1 ≤ 2 * b) : False := by
   have spend := ReachLedger.budget free (by omega : 2 + 2 ≤ q) floor floor
   have m := Nat.mul_le_mul_left n arith
   rw [size] at spend
@@ -725,14 +725,14 @@ theorem bank_cut {a v : ℕ} {L : Finset ℕ} (free : QFree D V q) (hq : 4 ≤ q
 rest (`n (n+1) + 2 < 2 t r + 2n + 2 a n + 2 (σ + 1)`), a quota `s` reaching the high labels
 (`a + 1 + σ ≤ q s + 1`), and the cut `σ (n + s - (a + r + 2)) + 2t < 2r + 1`: with the tight-head
 rule at `a + 1`, no row sits at the low value `a`. -/
-theorem floor_by_cut {t r n a s σ : ℕ} (none : NoHost q t) (above : NoHost q (t+1))
+theorem floor_by_cut {t r n a s σ : ℕ} (none : NoHost q t) (above : NoHost q (t + 1))
     (law : QBoundaryInRegular q t) (quota : NoHost q s) (free : QFree D V q) (hq : 4 ≤ q)
     (ht : 1 ≤ t) (tq : t ≤ q) (exact : ∀ y ∈ V, (outN D V y).card = r) (size : V.card = n)
-    (order : r = q*t + 1) (value : a + t = 2*r + 1) (tight : TightHead D V (a + 1))
-    (two_banks : n*(n+1) + 4 < 4*(t*r) + 2*n + n*(a+a))
-    (slack : n*(n+1) + 2 < 2*(t*r) + 2*n + n*(a+a) + 2*(σ+1))
-    (reach : a + 1 + σ ≤ q*s + 1) (hs : a + r + 2 ≤ n + s)
-    (cut : σ*(n + s - (a + r + 2)) + 2*t < 2*r + 1) :
+    (order : r = q * t + 1) (value : a + t = 2 * r + 1) (tight : TightHead D V (a + 1))
+    (two_banks : n * (n + 1) + 4 < 4 * (t * r) + 2 * n + n * (a + a))
+    (slack : n * (n + 1) + 2 < 2 * (t * r) + 2 * n + n * (a + a) + 2 * (σ + 1))
+    (reach : a + 1 + σ ≤ q * s + 1) (hs : a + r + 2 ≤ n + s)
+    (cut : σ * (n + s - (a + r + 2)) + 2 * t < 2 * r + 1) :
     ∀ v ∈ V, a + 1 ≤ (ball D V v 2).card := by
   classical
   have room : r ≤ q*(t+1) := by rw [Nat.mul_succ]; omega
@@ -1042,11 +1042,11 @@ theorem high_count {b r : ℕ} {H : Finset ℕ} (free : QFree D V q) (hq : 4 ≤
 
 /-- **Excess zero.** If every tight row sees at most two highs, each heads at most one, so the tight
 rows keep `r - 1` heads among themselves: impossible on at most `q (r - 1)` labels. -/
-theorem excess_zero {b r : ℕ} {H : Finset ℕ} (lower : NoHost q (r-1)) (free : QFree D V q)
+theorem excess_zero {b r : ℕ} {H : Finset ℕ} (lower : NoHost q (r - 1)) (free : QFree D V q)
     (hq : 4 ≤ q) (exact : ∀ y ∈ V, (outN D V y).card = r) (wide : b ≤ r + r)
     (floor : ∀ v ∈ V, b ≤ (ball D V v 2).card) (tight : TightHead D V b)
     (memH : ∀ v, v ∈ H ↔ v ∈ V ∧ b + 1 ≤ (ball D V v 2).card)
-    (live : (V \ H).Nonempty) (small : (V \ H).card ≤ q*(r-1))
+    (live : (V \ H).Nonempty) (small : (V \ H).card ≤ q * (r - 1))
     (few : ∀ x ∈ V \ H, (ball D V x 2 ∩ H).card ≤ 2) : False := by
   classical
   have hv : H ⊆ V := fun v h => ((memH v).mp h).1
@@ -1067,11 +1067,11 @@ theorem excess_zero {b r : ℕ} {H : Finset ℕ} (lower : NoHost q (r-1)) (free 
 /-- **Excess one.** If the tight rows' high reaches exceed two by at most one in total, the tight
 rows keep `r - 1` heads among themselves except for at most one row short by one (a unit graph),
 or one row that no tight row heads: impossible below `q (r - 1)` labels (`r ≥ 4`). -/
-theorem excess_one {b r : ℕ} {H : Finset ℕ} (lower : NoHost q (r-1)) (free : QFree D V q)
+theorem excess_one {b r : ℕ} {H : Finset ℕ} (lower : NoHost q (r - 1)) (free : QFree D V q)
     (hq : 4 ≤ q) (hr : 4 ≤ r) (exact : ∀ y ∈ V, (outN D V y).card = r) (wide : b ≤ r + r)
     (floor : ∀ v ∈ V, b ≤ (ball D V v 2).card) (tight : TightHead D V b)
     (memH : ∀ v, v ∈ H ↔ v ∈ V ∧ b + 1 ≤ (ball D V v 2).card)
-    (live : (V \ H).Nonempty) (small : (V \ H).card < q*(r-1))
+    (live : (V \ H).Nonempty) (small : (V \ H).card < q * (r - 1))
     (excess : ∑ x ∈ V \ H, ((ball D V x 2 ∩ H).card - 2) ≤ 1) : False := by
   classical
   have hv : H ⊆ V := fun v h => ((memH v).mp h).1

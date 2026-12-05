@@ -8,7 +8,7 @@ last tail closure. In particular its next shell pays the full degree. -/
 theorem flat_core_floor {D : CH.Digraph} {V : Finset ℕ} {u q l : ℕ}
     (free : QFree D V q) (hu : u ∈ V)
     (deg : ∀ v ∈ V, q ≤ (outN D V v).card)
-    (q3 : 3 ≤ q) (l1 : 1 ≤ l) (lq : l+2 ≤ q)
+    (q3 : 3 ≤ q) (l1 : 1 ≤ l) (lq : l + 2 ≤ q)
     (flat : ∀ i, 1 ≤ i → i ≤ l → (bfs D V u i).card = q) :
     (Tl D V (bfs D V u) l).card ≤ 1 ∧ q ≤ (bfs D V u (l+1)).card := by
   classical
@@ -34,9 +34,9 @@ theorem flat_core_floor {D : CH.Digraph} {V : Finset ℕ} {u q l : ℕ}
 This uses the original clean-vertex theorem without an empty-tail premise. -/
 theorem flat_prefix_narrow_next {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r3 : 3 ≤ r) (rq : r ≤ q) (k1 : 1 ≤ k) (kr : k+2 ≤ r)
+    (r3 : 3 ≤ r) (rq : r ≤ q) (k1 : 1 ≤ k) (kr : k + 2 ≤ r)
     (flat : ∀ i, 1 ≤ i → i ≤ k → (bfs D V u i).card = r)
-    (top : (bfs D V u (k+1)).card ≤ r) : r ≤ (bfs D V u (k+2)).card := by
+    (top : (bfs D V u (k + 1)).card ≤ r) : r ≤ (bfs D V u (k+2)).card := by
   obtain ⟨z, hz, clean⟩ := ClaudeLawS2.cv_diag_full (bfs D V u) free (bfs_sub hu)
     r3 rq (by omega : 2 ≤ k+1) kr (fun i _ => bfs_depth i)
     (fun i i1 ik => flat i i1 (by omega)) top

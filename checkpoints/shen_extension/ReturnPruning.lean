@@ -20,7 +20,7 @@ theorem peel_mono {D A B t} (sub : A ⊆ B) : peel D A t ⊆ peel D B t := by
 short rows before applying the separated return-bank construction. -/
 theorem replace {D W t m} (free : QFree D W 3)
     (cap : ∀ i ∈ W, t ≤ (outN D W i).card + m)
-    (room : 3*(t-(peel D (peel D W t) t).card) < m) :
+    (room : 3 * (t - (peel D (peel D W t) t).card) < m) :
     ∃ E V, V.Nonempty ∧ V.card = W.card + m ∧ QFree E V 3 ∧
       ∀ i ∈ V, t ≤ (outN E V i).card := by
   classical
@@ -58,7 +58,7 @@ theorem replace {D W t m} (free : QFree D W 3)
 /-- Every retained subset avoiding the exceptional vertex pays for three
 places per twice-surviving head. The test keeps the target degree fixed. -/
 theorem third_bound {D U t x W} (carrier : OneShortCarrier D U 3 t x)
-    (size : U.card ≤ 3*t) (lower : NoHost 3 t) (sub : W ⊆ U.erase x) :
+    (size : U.card ≤ 3 * t) (lower : NoHost 3 t) (sub : W ⊆ U.erase x) :
     3*(peel D (peel D W t) t).card ≤ W.card := by
   have wu := sub.trans (erase_subset x U)
   have fresh : x ∉ W := fun hx => (mem_erase.mp (sub hx)).1 rfl
@@ -103,8 +103,8 @@ structure Law (D : CH.Digraph) (U : Finset ℕ) (t x : ℕ) : Prop where
   bound : ∀ W ⊆ U.erase x, 3*(peel D (peel D W t) t).card ≤ W.card
   exact_heads : peel D (peel D (U.erase x) t) t = outN D U x
 
-theorem law {D U t x} (c : OneShortCarrier D U 3 t x) (size : U.card ≤ 3*t)
-    (short : (outN D U x).card+1=t) (lower : NoHost 3 t) : Law D U t x := by
+theorem law {D U t x} (c : OneShortCarrier D U 3 t x) (size : U.card ≤ 3 * t)
+    (short : (outN D U x).card + 1 = t) (lower : NoHost 3 t) : Law D U t x := by
   have bound := fun W (sub : W ⊆ U.erase x) => third_bound c size lower sub
   refine ⟨bound,(eq_of_subset_of_card_le (heads_survive c) ?_).symm⟩
   have := bound _ Subset.rfl
@@ -112,8 +112,8 @@ theorem law {D U t x} (c : OneShortCarrier D U 3 t x) (size : U.card ≤ 3*t)
   omega
 
 /-- Test any additional deletion against the original head labels. -/
-theorem lost_heads {D U t x} (rule : Law D U t x) (size : U.card ≤ 3*t)
-    (short : (outN D U x).card+1=t) (xm : x ∈ U) {A} (sub : A ⊆ U.erase x) :
+theorem lost_heads {D U t x} (rule : Law D U t x) (size : U.card ≤ 3 * t)
+    (short : (outN D U x).card + 1 = t) (xm : x ∈ U) {A} (sub : A ⊆ U.erase x) :
     A.card ≤ 3*((outN D U x) \ peel D (peel D ((U.erase x) \ A) t) t).card + 2 := by
   have wsub : (U.erase x) \ A ⊆ U.erase x := sdiff_subset
   have inc := peel_mono (t := t) (D := D) (peel_mono (D := D) (t := t) wsub)
@@ -137,10 +137,10 @@ structure Both (D : CH.Digraph) (U : Finset ℕ) (t x : ℕ) : Prop where
   loss : ∀ A ⊆ U.erase x, A.card ≤ 3*(missing D U t x A).card+2 ∧
     A.card ≤ 3*(missing (fun i j => D j i) U t x A).card+2
 
-@[aesop safe forward (immediate := [cell,flat,carrier,lower]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [cell, flat, carrier, lower]) (rule_sets := [CHGraphFamilies])]
 theorem on_bank {q r} {X : ShenMinimumOrder.Source q r} {m : BypassBankReplay.Cell}
-    (cell : BypassBankReplay.Marked X m) (flat : FlatErasure X.D (X.V \ m.bank) q (r-1) m.x)
-    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r-1) m.x) (lower : NoHost q (r-1)) :
+    (cell : BypassBankReplay.Marked X m) (flat : FlatErasure X.D (X.V \ m.bank) q (r - 1) m.x)
+    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r - 1) m.x) (lower : NoHost q (r - 1)) :
     Both X.D (X.V \ m.bank) (r-1) m.x := by
   have cut := flat.cutoff_eq
   subst q
@@ -252,8 +252,8 @@ heads and x. All missing heads in this test are still present physically. -/
 def exteriorHeads (D : CH.Digraph) (U : Finset ℕ) (x w : ℕ) :=
   outN D U w \ insert x (outN D U x)
 
-theorem row_neighbors {D U t x} (f : Law D U t x) (size : U.card ≤ 3*t)
-    (short : (outN D U x).card+1=t) (c : OneShortCarrier D U 3 t x) {w} (wm : w ∈ U) (ne : w ≠ x) :
+theorem row_neighbors {D U t x} (f : Law D U t x) (size : U.card ≤ 3 * t)
+    (short : (outN D U x).card + 1 = t) (c : OneShortCarrier D U 3 t x) {w} (wm : w ∈ U) (ne : w ≠ x) :
     t ≤ (outN D U w ∩ outN D U x).card + (if D w x = true then 1 else 0) +
       3*(missing D U t x (exteriorHeads D U x w)).card + 2 := by
   let N := outN D U w
@@ -279,7 +279,7 @@ theorem row_neighbors {D U t x} (f : Law D U t x) (size : U.card ≤ 3*t)
 def ParentExit (D : CH.Digraph) (U : Finset ℕ) (t x : ℕ) : Prop :=
   ∃ A ⊆ inN D U x, 3*(affected D U A t x).card+2 < A.card
 
-@[aesop safe forward (immediate := [flat,carrier,both]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [flat, carrier, both]) (rule_sets := [CHGraphFamilies])]
 theorem excludes_parents {D U q t x} (flat : FlatErasure D U q t x)
     (carrier : OneShortCarrier D U q t x) (both : Both D U t x) :
     ¬ ParentExit D U t x := by

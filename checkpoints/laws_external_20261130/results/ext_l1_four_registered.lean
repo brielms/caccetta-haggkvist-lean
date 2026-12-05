@@ -31,10 +31,10 @@ theorem runs_four_supplies {D V L q r K u} (h : RunsPay4 L q r K) :
 
 theorem no_dip_of_four_prices {D : CH.Digraph} {V : Finset ℕ} {u q r K X C : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (r3 : 3 ≤ r) (root : (bfs D V u 1).card=r) (time : K+1 ≤ q)
-    (mass : (∑ i ∈ Icc 1 (K-1), ((bfs D V u i).card-r)) ≤ X)
-    (tri : 2*r ≤ C*(C+1)) (fit : C+X ≤ r)
-    (slack : r+X+1 ≤ q) (runs : RunsPay4 (bfs D V u) q r K) (clock : K-2+C+2*X ≤ q) :
+    (r3 : 3 ≤ r) (root : (bfs D V u 1).card = r) (time : K + 1 ≤ q)
+    (mass : (∑ i ∈ Icc 1 (K - 1), ((bfs D V u i).card - r)) ≤ X)
+    (tri : 2 * r ≤ C * (C + 1)) (fit : C + X ≤ r)
+    (slack : r + X + 1 ≤ q) (runs : RunsPay4 (bfs D V u) q r K) (clock : K - 2 + C+2*X ≤ q) :
     ∀ i, 1 ≤ i → i ≤ K → r ≤ (bfs D V u i).card :=
   no_dip_of_suppliers free hu degree r3 root time mass tri fit slack (runs_four_supplies runs) clock
 

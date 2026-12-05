@@ -67,7 +67,7 @@ open Finset BRq2 BRq3 BR45 BRsGen
 /-- A balanced one-short carrier of order at most three times the target degree
 does not exist. -/
 theorem flat_impossible {D U q t x} (carrier : OneShortCarrier D U q t x)
-    (flat : FlatErasure D U q t x) (room : U.card ≤ 3*t) (pos : 0 < t) : False := by
+    (flat : FlatErasure D U q t x) (room : U.card ≤ 3 * t) (pos : 0 < t) : False := by
   classical
   have cut := flat.cutoff_eq
   by_cases sink : (outN D U x).Nonempty
@@ -121,8 +121,8 @@ theorem flat_impossible {D U q t x} (carrier : OneShortCarrier D U q t x)
 /-- The flat branch of the bank deletion is contradictory. -/
 theorem flat_bank_impossible {q r} {X : ShenMinimumOrder.Source q r}
     {m : BypassBankReplay.Cell} (cell : BypassBankReplay.Marked X m)
-    (flat : FlatErasure X.D (X.V \ m.bank) q (r-1) m.x)
-    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r-1) m.x) (rank : 2 ≤ r) : False :=
+    (flat : FlatErasure X.D (X.V \ m.bank) q (r - 1) m.x)
+    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r - 1) m.x) (rank : 2 ≤ r) : False :=
   flat_impossible carrier flat (room_of_bank cell flat.cutoff_eq) (by omega)
 
 #print axioms flat_bank_impossible
@@ -132,8 +132,8 @@ facts that every flat context of the capstone carries. -/
 @[aesop safe forward (immediate := [cell, flat, carrier]) (rule_sets := [CHGraphFamilies])]
 theorem flat_bank_false {q r} {X : ShenMinimumOrder.Source q r}
     {m : BypassBankReplay.Cell} (cell : BypassBankReplay.Marked X m)
-    (flat : FlatErasure X.D (X.V \ m.bank) q (r-1) m.x)
-    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r-1) m.x) : False := by
+    (flat : FlatErasure X.D (X.V \ m.bank) q (r - 1) m.x)
+    (carrier : OneShortCarrier X.D (X.V \ m.bank) q (r - 1) m.x) : False := by
   have room := room_of_bank cell flat.cutoff_eq
   have live := Finset.card_pos.mpr ⟨m.x, carrier.marked⟩
   exact flat_impossible carrier flat room (by omega)

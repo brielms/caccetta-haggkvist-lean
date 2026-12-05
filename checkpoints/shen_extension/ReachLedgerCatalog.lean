@@ -66,7 +66,7 @@ structure Budget (D : CH.Digraph) (V : Finset ℕ) (i j a b : ℕ) : Prop where
     ∑ k ∈ range m, (V.filter (fun v => b + k < (ball D V v j).card)).card
       + ∑ v ∈ V, ((ball D V v j).card - (b + m))
 
-@[aesop safe forward (immediate := [free,hij,hi,hj]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [free, hij, hi, hj]) (rule_sets := [CHGraphFamilies])]
 theorem budget_packet {i j a b : ℕ} (free : QFree D V q) (hij : i + j ≤ q)
     (hi : ∀ v ∈ V, a ≤ (ball D V v i).card) (hj : ∀ v ∈ V, b ≤ (ball D V v j).card) :
     Budget D V i j a b where
@@ -126,7 +126,7 @@ structure Shells (D : CH.Digraph) (V : Finset ℕ) (q : ℕ) : Prop where
     2 * R.card ≤ 2 * (R.image (fun v => ball D V v 2 \ ball D V v 1)).card
       + ∑ v ∈ R, (gap D V 2 2 v).card
 
-@[aesop safe forward (immediate := [free,hq]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [free, hq]) (rule_sets := [CHGraphFamilies])]
 theorem shells_packet (free : QFree D V q) (hq : 2 ≤ q) : Shells D V q where
   head := fun _ _ _ vv xv arc kq => head_ball_lt free vv xv arc kq
   escape := fun _ _ xv arc le => row_escape free (by omega) xv arc le
@@ -153,7 +153,7 @@ structure Growth (D : CH.Digraph) (V : Finset ℕ) (q t : ℕ) : Prop where
   ball : ∀ r, (∀ v ∈ V, r ≤ (outN D V v).card) → 1 ≤ r → ∀ v ∈ V, ∀ k, 1 ≤ k → k + 1 ≤ q →
     (ball D V v k).card ≤ q*t + 1 → (ball D V v k).card + r + 1 ≤ (ball D V v (k+1)).card + t
 
-@[aesop safe forward (immediate := [none,free]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [none, free]) (rule_sets := [CHGraphFamilies])]
 theorem growth_packet {t : ℕ} (none : NoHost q t) (free : QFree D V q) : Growth D V q t where
   row := fun _ sv live small => fragment_row none free sv live small
   escape := fun _ degree _ sv live small => fragment_escape none free degree sv live small
@@ -171,13 +171,13 @@ theorem source_ledger {q r n} {X : ShenMinimumOrder.Source q r} (order : X.V.car
   have _ := order
   ledger_packet X.free
 
-@[aesop safe forward (immediate := [hq,order]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [hq, order]) (rule_sets := [CHGraphFamilies])]
 theorem source_shells {q r n} {X : ShenMinimumOrder.Source q r} (hq : 2 ≤ q)
     (order : X.V.card ≤ n) : Shells X.D X.V q :=
   have _ := order
   shells_packet X.free hq
 
-@[aesop safe forward (immediate := [none,order]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [none, order]) (rule_sets := [CHGraphFamilies])]
 theorem source_growth {q r t n} {X : ShenMinimumOrder.Source q r} (none : NoHost q t)
     (order : X.V.card ≤ n) : Growth X.D X.V q t :=
   have _ := order

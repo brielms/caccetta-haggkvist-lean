@@ -6,8 +6,8 @@ variable {D : CH.Digraph} {V C A B E T : Finset ℕ} {q g r : ℕ} {F : ℕ → 
 
 /-- A short edge from the cycle cannot land in an acyclic size-r layer
 whose rows must point into that layer or back to the cycle. -/
-theorem no_drop_into_flat (c : Circuit D V C q g F) (r5 : 5 ≤ r) (rq : r ≤ q) (g1 : g=q+1)
-    (av : A ⊆ V) (an : A.card=r) (rows : ∀ a ∈ A, r ≤ (outN D V a).card ∧ outN D V a ⊆ A ∪ C) :
+theorem no_drop_into_flat (c : Circuit D V C q g F) (r5 : 5 ≤ r) (rq : r ≤ q) (g1 : g = q + 1)
+    (av : A ⊆ V) (an : A.card = r) (rows : ∀ a ∈ A, r ≤ (outN D V a).card ∧ outN D V a ⊆ A ∪ C) :
     ∀ y ∈ C, ∀ a ∈ A, D y a ≠ true := by
   intro y yc a aa ya
   obtain ⟨i,ig,rfl⟩ := c.rep yc
@@ -42,8 +42,8 @@ theorem no_drop_into_flat (c : Circuit D V C q g F) (r5 : 5 ≤ r) (rq : r ≤ q
 layer lies on the cycle. Complete rows to the following off-cycle segment
 force a short return or an undersized row. -/
 theorem cycle_starts_second (c : Circuit D V C q g F) (h : Rows D V A B E T r)
-    (r5 : 5 ≤ r) (slack : r+1 ≤ q) (g1 : g=q+1) (an : A.card=r)
-    (onB : B ⊆ C) (en : (E\C).card+1=r) (tn : (T\C).card < r) : False := by
+    (r5 : 5 ≤ r) (slack : r + 1 ≤ q) (g1 : g = q + 1) (an : A.card = r)
+    (onB : B ⊆ C) (en : (E \ C).card + 1 = r) (tn : (T \ C).card < r) : False := by
   let Y := E\C
   have yv : Y ⊆ V := sdiff_subset.trans h.ev
   have bn := h.bl

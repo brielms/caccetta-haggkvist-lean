@@ -41,13 +41,13 @@ theorem walk_of_arc_power_ne_zero {D : CH.Digraph} {V : Finset ℕ} (k : ℕ)
       by_contra n
       apply nz
       simp [arcMat,n]
-    have nz' : (arcMat D V ^ k) x v≠0 := by
+    have nz' : (arcMat D V ^ k) x v ≠ 0 := by
       intro no
       exact nz (by simp [no])
     exact .step x.property uv (ih x v nz')
 
 theorem trace_zero_of_qfree {D : CH.Digraph} {V : Finset ℕ} {q k : ℕ}
-    (hf : QFree D V q) (hp : 0<k) (hk : k≤q) : Matrix.trace (arcMat D V ^ k)=0 := by
+    (hf : QFree D V q) (hp : 0 < k) (hk : k ≤ q) : Matrix.trace (arcMat D V ^ k)=0 := by
   classical
   have z (u : V) : (arcMat D V ^ k) u u=0 := by
     by_contra e
@@ -55,7 +55,7 @@ theorem trace_zero_of_qfree {D : CH.Digraph} {V : Finset ℕ} {q k : ℕ}
   simp [Matrix.trace, Matrix.diag, z]
 
 theorem order51_q7 {D : CH.Digraph} {V : Finset ℕ}
-    (hq : QFree D V 7) (hc : V.card=51) (hm : ∀ v∈V,8≤(outN D V v).card) : False := by
+    (hq : QFree D V 7) (hc : V.card = 51) (hm : ∀ v ∈ V, 8 ≤ (outN D V v).card) : False := by
   classical
   obtain ⟨F,sub,ho⟩ := exists_outEq hm
   have hf := qfree_sub sub hq
@@ -89,23 +89,23 @@ theorem order51_q7 {D : CH.Digraph} {V : Finset ℕ}
   have ez (i : V) : E i i=0 := by
     change (Aᵀ*A) i i-(if i=i then 7 else 0)-1=0
     norm_num [dia]
-  have en (i j : V) : 0≤E i j := by
+  have en (i j : V) : 0 ≤ E i j := by
     by_cases e : i=j
     · subst j
       rw [ez]
-    have ne : i.val≠j.val := fun h => e (Subtype.ext h)
+    have ne : i.val ≠ j.val := fun h => e (Subtype.ext h)
     obtain ⟨k,kv,ki,kj⟩ := pairs i i.property j j.property ne
     let k' : V := ⟨k,kv⟩
-    have low : 1≤(Aᵀ*A) i j := by
+    have low : 1 ≤ (Aᵀ*A) i j := by
       rw [Matrix.mul_apply]
       have r : Aᵀ i k' * A k' j=1 := by simp [A,arcMat,k',ki,kj]
       rw [←r]
       apply single_le_sum (f:=fun t=>Aᵀ i t*A t j) ?_ (mem_univ k')
       intro z _
-      have nonneg (a b : V) : 0≤A a b := by
+      have nonneg (a b : V) : 0 ≤ A a b := by
         by_cases e : F a b=true <;> simp [A,arcMat,e]
       exact mul_nonneg (nonneg z i) (nonneg z j)
-    change 0≤(Aᵀ*A) i j-(if i=j then 7 else 0)-1
+    change 0 ≤ (Aᵀ*A) i j-(if i=j then 7 else 0)-1
     simp only [ite_eq_right e]
     linarith
   have er (i : V) : (∑ j,E i j)=6 := by
@@ -134,8 +134,8 @@ theorem order51_q7 {D : CH.Digraph} {V : Finset ℕ}
     unfold frob2
     simp_rw [diag]
     simp [hc] <;> norm_num
-  have contract (x : V→ℝ) : (∑ i,(P *ᵥ x) i^2)≤13*(∑ i,x i^2) := by
-    have t := contract_of_codegrees (b0:=(by norm_num : (0:ℝ)≤13/51))
+  have contract (x : V→ℝ) : (∑ i,(P *ᵥ x) i^2) ≤ 13*(∑ i,x i^2) := by
+    have t := contract_of_codegrees (b0:=(by norm_num : (0:ℝ) ≤ 13/51))
       en es er gram x
     norm_num at t
     exact t
@@ -173,7 +173,7 @@ theorem order51_q7 {D : CH.Digraph} {V : Finset ℕ}
   have t := trace_zero_of_qfree hf (k:=6) (by decide) (by decide)
   change Matrix.trace (A^6)=0 at t
   rw [ex,show 6=5+1 by decide,hp,Matrix.trace_add,jr,Matrix.trace_smul,tj] at t
-  have bound := six_moment_bound (by norm_num : (0:ℝ)≤13) contract
+  have bound := six_moment_bound (by norm_num : (0:ℝ) ≤ 13) contract
   rw [f] at bound
   norm_num at t bound
   linarith

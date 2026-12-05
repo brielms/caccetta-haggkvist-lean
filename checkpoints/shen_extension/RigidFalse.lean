@@ -38,9 +38,9 @@ theorem rigid_false {D : CH.Digraph} {V : Finset ℕ} {q s i : ℕ} (R : Rigid D
 /-- **Top order of the fifth strip, either parity.** No `q`-free digraph with all out-degrees at
 least `s = a + 7` on `q s` vertices, `q = 2 a + 7`, when the ledger floors and the top-order check
 hold. -/
-theorem fifth_top_false {a : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a) (tc : Top a ((2*a+7)*(a+7)))
-    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2*a+7))
-    (degree : ∀ v ∈ V, a+7 ≤ (outN D V v).card) (size : V.card = (2*a+7)*(a+7)) : False := by
+theorem fifth_top_false {a : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a) (tc : Top a ((2 * a + 7) * (a + 7)))
+    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2 * a + 7))
+    (degree : ∀ v ∈ V, a + 7 ≤ (outN D V v).card) (size : V.card = (2 * a + 7) * (a + 7)) : False := by
   have ne : V.Nonempty := by
     rw [← card_pos, size]; positivity
   exact rigid_false (rigid_of_top ha L tc free degree size) (by omega) ne

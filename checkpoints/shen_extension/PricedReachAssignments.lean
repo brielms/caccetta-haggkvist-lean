@@ -5,8 +5,8 @@ open Closure.ShortestCycleWeights Closure.FirstPacketBarrier Closure.MarkedCycle
 open Classical
 
 /-- One rational unit works for all labels and all future choices on this carrier. -/
-theorem integer_units (w : ℕ→ℚ) (V : Finset ℕ) (pos : ∀v∈V,0≤w v) :
-    ∃d : ℕ,0<d ∧ ∃cap : ℕ→ℕ,∀v∈V,(cap v:ℚ)=d*w v := by
+theorem integer_units (w : ℕ → ℚ) (V : Finset ℕ) (pos : ∀ v ∈ V, 0 ≤ w v) :
+    ∃d : ℕ,0<d ∧ ∃cap : ℕ→ℕ,∀v ∈ V,(cap v:ℚ)=d*w v := by
   classical
   induction V using Finset.induction_on with
   | empty => exact ⟨1,by decide,fun _=>0,by simp⟩
@@ -28,12 +28,12 @@ theorem integer_units (w : ℕ→ℚ) (V : Finset ℕ) (pos : ∀v∈V,0≤w v) 
 
 /-- The original prices are all measured in the same units. The reservation
 is one quantum of that scale and can be made at any marked column. -/
-def Priced (q : ℕ) (E : CH.Digraph) (V : Finset ℕ) (w : ℕ→ℚ) : Prop :=
-  ∃d : ℕ,0<d ∧ ∃cap : ℕ→ℕ,(∀v∈V,(cap v:ℚ)=d*w v) ∧ ReservedAssignments q E V cap
+def Priced (q : ℕ) (E : CH.Digraph) (V : Finset ℕ) (w : ℕ → ℚ) : Prop :=
+  ∃d : ℕ,0<d ∧ ∃cap : ℕ→ℕ,(∀v ∈ V,(cap v:ℚ)=d*w v) ∧ ReservedAssignments q E V cap
 
-theorem at_prices {q E V w} (law : Expansion q E V w) (pos : ∀v∈V,0<w v) : Priced q E V w := by
+theorem at_prices {q E V w} (law : Expansion q E V w) (pos : ∀ v ∈ V, 0 < w v) : Priced q E V w := by
   obtain ⟨d,dp,cap,scale⟩ := integer_units w V (fun x xm=>(pos x xm).le)
-  have mass_scale (S : Finset ℕ) (sv : S⊆V) :
+  have mass_scale (S : Finset ℕ) (sv : S ⊆ V) :
       mass S (fun v=>(cap v:ℚ)) = d*mass S w := by
     unfold mass
     rw [mul_sum]
@@ -47,11 +47,11 @@ theorem at_prices {q E V w} (law : Expansion q E V w) (pos : ∀v∈V,0<w v) : P
 
 /-- Native arcs from every target to every member of H rule out H as starts,
 even if the priced retained graph omits any number of native arcs. -/
-theorem missed_starts {q E D V T H} (free : QFree D V q) (hq : 1≤q)
-    (sub : ∀i j,E i j=true→D i j=true) (hv : H⊆V)
-    (feeds : ∀t∈T,∀h∈H,D t h=true) :
-    (starts E V T (q-1)).card+H.card≤V.card := by
-  have off : starts E V T (q-1)⊆V\H := by
+theorem missed_starts {q E D V T H} (free : QFree D V q) (hq : 1 ≤ q)
+    (sub : ∀ i j, E i j = true → D i j = true) (hv : H ⊆ V)
+    (feeds : ∀ t ∈ T, ∀ h ∈ H, D t h = true) :
+    (starts E V T (q-1)).card+H.card ≤ V.card := by
+  have off : starts E V T (q-1) ⊆ V\H := by
     intro h hm
     obtain ⟨hV,t,tm,ht⟩ := mem_filter.mp hm
     refine mem_sdiff.mpr ⟨hV,?_⟩
@@ -65,18 +65,18 @@ theorem missed_starts {q E D V T H} (free : QFree D V q) (hq : 1≤q)
 
 /-- The physical vertex p belongs to the whole common-parent pool, and every
 unit of every member can draw a distinct slot at the same terminal prices. -/
-def MarkedPool (q : ℕ) (E D : CH.Digraph) (V : Finset ℕ) (w : ℕ→ℚ)
+def MarkedPool (q : ℕ) (E D : CH.Digraph) (V : Finset ℕ) (w : ℕ → ℚ)
     (p : ℕ) (H : Finset ℕ) : Prop :=
   let T := commonHeads (fun i j=>D j i) V H
-  p∈T ∧ ∃d : ℕ,0<d ∧ ∃cap : ℕ→ℕ,(∀v∈V,(cap v:ℚ)=d*w v) ∧
-    ∀reserved : Finset Slot,reserved.card≤1 →
+  p ∈ T ∧ ∃d : ℕ,0<d ∧ ∃cap : ℕ→ℕ,(∀v ∈ V,(cap v:ℚ)=d*w v) ∧
+    ∀reserved : Finset Slot,reserved.card ≤ 1 →
       Assignment E V T (q-1) (fun t=>q*cap t) cap reserved
 
-theorem pool {q E D V w p H} (prices : Priced q E V w) (free : QFree D V q) (hq : 1≤q)
-    (sub : ∀i j,E i j=true→D i j=true) (hv : H⊆V) (many : 2≤H.card)
-    (pv : p∈V) (feeds : ∀h∈H,D p h=true) : MarkedPool q E D V w p H := by
+theorem pool {q E D V w p H} (prices : Priced q E V w) (free : QFree D V q) (hq : 1 ≤ q)
+    (sub : ∀ i j, E i j = true → D i j = true) (hv : H ⊆ V) (many : 2 ≤ H.card)
+    (pv : p ∈ V) (feeds : ∀ h ∈ H, D p h = true) : MarkedPool q E D V w p H := by
   let T := commonHeads (fun i j=>D j i) V H
-  have tv : T⊆V := filter_subset _ _
+  have tv : T ⊆ V := filter_subset _ _
   have bound := missed_starts (E:=E) (T:=T) free hq sub hv (fun t tm h hm=>(mem_filter.mp tm).2 h hm)
   obtain ⟨d,dp,cap,scale,hall⟩ := prices
   exact ⟨mem_filter.mpr ⟨pv,feeds⟩,d,dp,cap,scale,hall T tv (by omega)⟩
@@ -84,14 +84,14 @@ theorem pool {q E D V w p H} (prices : Priced q E V w) (free : QFree D V q) (hq 
 /-- The other head is supplied by any marked cycle through the feeder which
 misses the receiver. No bound on the number of vertices or exact degree. -/
 theorem cycle_feeder {q n} (X : Model q n) {E : CH.Digraph} {F : Family} {L : Finset ℕ}
-    {w : ℕ→ℚ} (prices : Priced q E X.V w) (hq : 1≤q)
-    (sub : ∀i j,E i j=true→X.D i j=true) (boundary : Closure.SharedArcBarrier.Boundary X F L)
-    {p z : ℕ} (pl : p∈L) (zv : z∈X.V) (outside : z∉L) (pz : graph X.D F p z=true) :
-    ∃y∈outN X.D L p,y≠z ∧ MarkedPool q E X.D X.V w p {z,y} := by
+    {w : ℕ → ℚ} (prices : Priced q E X.V w) (hq : 1 ≤ q)
+    (sub : ∀ i j, E i j = true → X.D i j = true) (boundary : Closure.SharedArcBarrier.Boundary X F L)
+    {p z : ℕ} (pl : p ∈ L) (zv : z ∈ X.V) (outside : z ∉ L) (pz : graph X.D F p z = true) :
+    ∃y ∈ outN X.D L p,y ≠ z ∧ MarkedPool q E X.D X.V w p {z,y} := by
   have cycle := (mem_filter.mp boundary.1).2
   obtain ⟨y,ym⟩ := card_pos.mp (show 0<(outN X.D L p).card by rw [cycle.heads p pl]; decide)
   have ys := mem_outN.mp ym
-  have ne : z≠y := fun e=>outside (e ▸ ys.1)
+  have ne : z ≠ y := fun e=>outside (e ▸ ys.1)
   obtain ⟨A,am⟩ := active.mp pz
   refine ⟨y,ym,Ne.symm ne,pool prices X.free hq sub
     (insert_subset zv (singleton_subset_iff.mpr (cycle.sub ys.1))) (by simp [ne]) (cycle.sub pl) ?_⟩
@@ -104,13 +104,13 @@ attribute [aesop safe forward (immediate := [law,pos]) (rule_sets := [CHGraphFam
 attribute [aesop safe forward (immediate := [prices,free,hq,sub,hv,many,pv,feeds]) (rule_sets := [CHGraphFamilies])] pool
 /-- On a selected terminal cycle family the required subgraph proof follows
 from the definition of its arcs. The feeder may be known in a different old family. -/
-def FeederPool (q : ℕ) (E D : CH.Digraph) (V L : Finset ℕ) (w : ℕ→ℚ) (p z : ℕ) : Prop :=
-  ∃y∈outN D L p,y≠z ∧ MarkedPool q E D V w p {z,y}
+def FeederPool (q : ℕ) (E D : CH.Digraph) (V L : Finset ℕ) (w : ℕ → ℚ) (p z : ℕ) : Prop :=
+  ∃y ∈ outN D L p,y ≠ z ∧ MarkedPool q E D V w p {z,y}
 
-theorem family_feeder {q n} (X : Model q n) {F G : Family} {L : Finset ℕ} {w : ℕ→ℚ}
-    (prices : Priced q (graph X.D G) X.V w) (hq : 2≤q)
-    (boundary : Closure.SharedArcBarrier.Boundary X F L) {p z : ℕ} (pl : p∈L)
-    (zv : z∈X.V) (outside : z∉L) (pz : graph X.D F p z=true) :
+theorem family_feeder {q n} (X : Model q n) {F G : Family} {L : Finset ℕ} {w : ℕ → ℚ}
+    (prices : Priced q (graph X.D G) X.V w) (hq : 2 ≤ q)
+    (boundary : Closure.SharedArcBarrier.Boundary X F L) {p z : ℕ} (pl : p ∈ L)
+    (zv : z ∈ X.V) (outside : z ∉ L) (pz : graph X.D F p z = true) :
     FeederPool q (graph X.D G) X.D X.V L w p z := by
   apply cycle_feeder X prices (by omega) _ boundary pl zv outside pz
   intro i j edge

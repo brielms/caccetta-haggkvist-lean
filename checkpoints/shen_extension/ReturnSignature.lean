@@ -10,43 +10,43 @@ def tight (H : CH.Digraph) (U : Finset ℕ) (y w t : ℕ) :=
 
 /-- Equal punctured two-ball signatures on K forbid even a single two-step connection. -/
 theorem signature_far {H : CH.Digraph} {U K : Finset ℕ} {a b : ℕ}
-    (_ak : a∈K) (bk : b∈K) (ne : a≠b)
-    (eq : seen H U K 2 a = seen H U K 2 b) : b∉ball H U a 2 := by
+    (_ak : a ∈ K) (bk : b ∈ K) (ne : a ≠ b)
+    (eq : seen H U K 2 a = seen H U K 2 b) : b ∉ ball H U a 2 := by
   intro near
-  have mem : b∈seen H U K 2 a := mem_filter.mpr ⟨bk,ne.symm,near⟩
+  have mem : b ∈ seen H U K 2 a := mem_filter.mpr ⟨bk,ne.symm,near⟩
   rw [eq] at mem
   exact (mem_filter.mp mem).2.1 rfl
 
 /-- Promote the tight middles using auxiliary arcs inside their signature classes.
 Keep both marked row degrees, the backward arc, and the remaining tight middles. -/
 theorem prepare {H J : CH.Digraph} {U : Finset ℕ} {w y t : ℕ}
-    (safe : QFree H U 3) (wu : w∈U) (yu : y∈U)
-    (off : H w y≠true)
-    (floor : ∀ v∈U, v≠w → t≤(outN H U v).card) (aux : QFree J U 3)
-    (internal : ∀ a∈U, ∀ b∈outN J U a, a∈tight H U y w t ∧ b∈tight H U y w t ∧
+    (safe : QFree H U 3) (wu : w ∈ U) (yu : y ∈ U)
+    (off : H w y ≠ true)
+    (floor : ∀ v ∈ U, v ≠ w → t ≤ (outN H U v).card) (aux : QFree J U 3)
+    (internal : ∀ a ∈ U, ∀ b ∈ outN J U a, a ∈ tight H U y w t ∧ b ∈ tight H U y w t ∧
       seen H U (tight H U y w t) 2 a = seen H U (tight H U y w t) 2 b)
-    : ∃ G : CH.Digraph, QFree G U 3 ∧ G w y≠true ∧ (G y w=true ↔ H y w=true) ∧
+    : ∃ G : CH.Digraph, QFree G U 3 ∧ G w y ≠ true ∧ (G y w=true ↔ H y w=true) ∧
       (outN G U y).card=(outN H U y).card ∧ (outN G U w).card=(outN H U w).card ∧
-      (∀ i∈U, (outN H U i).card≤(outN G U i).card) ∧
+      (∀ i ∈ U, (outN H U i).card ≤ (outN G U i).card) ∧
       tight G U y w t ⊆ (tight H U y w t).filter (fun z => (outN J U z).card=0) := by
   classical
   let K := tight H U y w t
   let A := outN J U
   let G := patch H A (fun _ => ∅)
-  have nw : w∉K := fun m => loopfree safe (by decide) wu (mem_inN.mp (mem_inter.mp (mem_filter.mp m).1).2).2
-  have ny : y∉K := fun m => loopfree safe (by decide) yu (mem_outN.mp (mem_inter.mp (mem_filter.mp m).1).1).2
-  have short {a b} (au : a∈U) (bu : b∈U) (h : H a b=true) : b∈ball H U a 2 :=
-    ball_mono_radius (by decide : 1≤2) (ball_step (self_mem_ball (k:=0) au) bu h)
+  have nw : w ∉ K := fun m => loopfree safe (by decide) wu (mem_inN.mp (mem_inter.mp (mem_filter.mp m).1).2).2
+  have ny : y ∉ K := fun m => loopfree safe (by decide) yu (mem_outN.mp (mem_inter.mp (mem_filter.mp m).1).1).2
+  have short {a b} (au : a ∈ U) (bu : b ∈ U) (h : H a b=true) : b ∈ ball H U a 2 :=
+    ball_mono_radius (by decide : 1 ≤ 2) (ball_step (self_mem_ball (k:=0) au) bu h)
   obtain ⟨clean,rows⟩ := patch_certificate (A:=A) (C:=fun _ => ∅) safe
     (fun a au b ab => by
       have bu := outN_subset ab
-      have ne : a≠b := fun e => loopfree aux (by decide) au (e ▸ (mem_outN.mp ab).2)
+      have ne : a ≠ b := fun e => loopfree aux (by decide) au (e ▸ (mem_outN.mp ab).2)
       obtain ⟨ak,bk,eq⟩ := internal a au b ab
       exact ⟨bu,ne.symm,fun h => signature_far ak bk ne eq (short au bu h),
         fun h => signature_far bk ak ne.symm eq.symm (short bu au h)⟩)
     (fun a au b ab h hu bh ha => by
       obtain ⟨ak,bk,eq⟩ := internal a au b ab
-      have ne : a≠b := fun e => loopfree aux (by decide) au (e ▸ (mem_outN.mp ab).2)
+      have ne : a ≠ b := fun e => loopfree aux (by decide) au (e ▸ (mem_outN.mp ab).2)
       have path := ball_step (ball_step (self_mem_ball (k:=0) (outN_subset ab)) hu bh) au ha
       exact (signature_far bk ak ne.symm eq.symm path).elim)
     (fun a au b ab c bc => by
@@ -54,26 +54,26 @@ theorem prepare {H J : CH.Digraph} {U : Finset ℕ} {w y t : ℕ}
       have cu := outN_subset bc
       have jab := (mem_outN.mp ab).2
       have jbc := (mem_outN.mp bc).2
-      have ca : c≠a := fun e => digonfree aux (by decide) au bu jab (e ▸ jbc)
+      have ca : c ≠ a := fun e => digonfree aux (by decide) au bu jab (e ▸ jbc)
       obtain ⟨ak,_,eq⟩ := internal a au b ab
       obtain ⟨_,ck,eq'⟩ := internal b bu c bc
       refine ⟨ca,fun patched => ?_⟩
       obtain ja | old := of_decide_eq_true patched
       · exact aux a 3 (by decide) (by decide) (.step bu jab (.step cu jbc (.step au (mem_outN.mp ja).2 (.refl _))))
       · exact signature_far ck ak ca (eq.trans eq').symm (short cu au old.1))
-  have row (a) (au : a∈U) : (outN G U a).card=(outN H U a).card+(outN J U a).card := by
+  have row (a) (au : a ∈ U) : (outN G U a).card=(outN H U a).card+(outN J U a).card := by
     simpa [G,A] using rows a au
-  have sameY {i} (iu : i∈U) : G y i=true ↔ H y i=true := by
+  have sameY {i} (iu : i ∈ U) : G y i=true ↔ H y i=true := by
     change decide (_ ∨ _)=true ↔ _
     rw [decide_eq_true_eq]
     simp only [notMem_empty,not_false_eq_true,and_true]
     exact ⟨fun h => h.elim (fun m => (ny (internal y yu i m).1).elim) id,Or.inr⟩
-  have sameW {i} (iu : i∈U) : G i w=true ↔ H i w=true := by
+  have sameW {i} (iu : i ∈ U) : G i w=true ↔ H i w=true := by
     change decide (_ ∨ _)=true ↔ _
     rw [decide_eq_true_eq]
     simp only [notMem_empty,not_false_eq_true,and_true]
     exact ⟨fun h => h.elim (fun m => (nw (internal i iu w m).2.1).elim) id,Or.inr⟩
-  have sameWy : G w y≠true := by
+  have sameWy : G w y ≠ true := by
     intro h
     obtain new | old := of_decide_eq_true h
     · exact nw (internal w wu y new).1
@@ -85,12 +85,12 @@ theorem prepare {H J : CH.Digraph} {U : Finset ℕ} {w y t : ℕ}
     obtain ⟨zu,gyz⟩ := mem_outN.mp yz
     have hzw := (sameW zu).mp (mem_inN.mp zw).2
     have hyz := (sameY zu).mp gyz
-    have zw' : z≠w := fun e => loopfree safe (by decide) wu (e ▸ hzw)
+    have zw' : z ≠ w := fun e => loopfree safe (by decide) wu (e ▸ hzw)
     have fl := floor z zu zw'
     rw [row z zu] at low
     exact mem_filter.mpr ⟨mem_filter.mpr ⟨mem_inter.mpr
       ⟨mem_outN.mpr ⟨zu,hyz⟩,mem_inN.mpr ⟨zu,hzw⟩⟩,by omega⟩,by omega⟩
-  have empty {a} (au : a∈U) (absent : a∉K) : outN J U a=∅ :=
+  have empty {a} (au : a ∈ U) (absent : a ∉ K) : outN J U a=∅ :=
     eq_empty_iff_forall_notMem.mpr (fun b h => absent (internal a au b h).1)
   refine ⟨G,clean,sameWy,sameY wu,?_,?_,fun i iu => ?_,retain⟩
   · simp [row y yu,empty yu ny]
@@ -100,13 +100,13 @@ theorem prepare {H J : CH.Digraph} {U : Finset ℕ} {w y t : ℕ}
 
 /-- Only sinks among the promoted tight middles require payment at y. -/
 theorem patch_pays {H J : CH.Digraph} {U : Finset ℕ} {w y t : ℕ}
-    (safe : QFree H U 3) (wu : w∈U) (yu : y∈U) (wy : w≠y)
-    (off : H w y≠true) (back : H y w≠true) (need : t≤(outN H U w).card+1)
-    (floor : ∀ v∈U, v≠w → t≤(outN H U v).card) (aux : QFree J U 3)
-    (internal : ∀ a∈U, ∀ b∈outN J U a, a∈tight H U y w t ∧ b∈tight H U y w t ∧
+    (safe : QFree H U 3) (wu : w ∈ U) (yu : y ∈ U) (wy : w ≠ y)
+    (off : H w y ≠ true) (back : H y w ≠ true) (need : t ≤ (outN H U w).card + 1)
+    (floor : ∀ v ∈ U, v ≠ w → t ≤ (outN H U v).card) (aux : QFree J U 3)
+    (internal : ∀ a ∈ U, ∀ b ∈ outN J U a, a ∈ tight H U y w t ∧ b ∈ tight H U y w t ∧
       seen H U (tight H U y w t) 2 a = seen H U (tight H U y w t) 2 b)
-    (budget : t+((tight H U y w t).filter (fun z => (outN J U z).card=0)).card≤(outN H U y).card) :
-    ∃ E : CH.Digraph, QFree E U 3 ∧ E w y=true ∧ ∀ i∈U, t≤(outN E U i).card := by
+    (budget : t + ((tight H U y w t).filter (fun z => (outN J U z).card = 0)).card ≤ (outN H U y).card) :
+    ∃ E : CH.Digraph, QFree E U 3 ∧ E w y=true ∧ ∀ i ∈ U, t ≤ (outN E U i).card := by
   obtain ⟨G,ok,off',back',yr,wr,mono,sub⟩ := prepare safe wu yu off floor aux internal
   exact one_arc_return_budget (D:=G) ok wu yu wy off' (fun h => back (back'.mp h))
     (wr ▸ need) (fun i iu iw => (floor i iu iw).trans (mono i iu))
@@ -114,14 +114,14 @@ theorem patch_pays {H J : CH.Digraph} {U : Finset ℕ} {w y t : ℕ}
 
 /-- Count the different signatures occurring on one, two or three tight middles. -/
 def smallClasses (K : Finset ℕ) (sig : ℕ → Finset ℕ) :=
-  ((K.image sig).filter (fun l => (K.filter (fun z => sig z=l)).card≤3)).card
+  ((K.image sig).filter (fun l => (K.filter (fun z => sig z=l)).card ≤ 3)).card
 
 private def next (m i j : ℕ) : Prop :=
-  if 4≤m then j=i+1 ∨ (i+1=m ∧ j=0) else i≠0 ∧ j=0
+  if 4 ≤ m then j=i+1 ∨ (i+1=m ∧ j=0) else i ≠ 0 ∧ j=0
 
-private theorem one_step (m i : ℕ) (valid : i<m) (go : 4≤m ∨ i≠0) :
+private theorem one_step (m i : ℕ) (valid : i < m) (go : 4 ≤ m ∨ i ≠ 0) :
     ∃ j<m, next m i j := by
-  by_cases large : 4≤m
+  by_cases large : 4 ≤ m
   · by_cases room : i+1<m
     · exact ⟨i+1,room,by simp [next,large]⟩
     · exact ⟨0,by omega,by simp [next,large,show i+1=m by omega]⟩
@@ -141,30 +141,30 @@ private theorem past_triangle {m i j k : ℕ} : next m i j → next m j k → ¬
 
 /-- Inside each class use a directed cycle if it has four or more labels;
 on smaller classes all labels except one point to their representative. -/
-theorem plan {U K : Finset ℕ} (kv : K⊆U) (sig : ℕ → Finset ℕ) :
+theorem plan {U K : Finset ℕ} (kv : K ⊆ U) (sig : ℕ → Finset ℕ) :
     ∃ J : CH.Digraph, QFree J U 3 ∧
-      (∀ a∈U, ∀ b∈outN J U a, a∈K ∧ b∈K ∧ sig a=sig b) ∧
-      (K.filter (fun z => (outN J U z).card=0)).card≤smallClasses K sig ∧
-      ∀ a∈K, (outN J U a).card=0 → (K.filter (fun b => sig b=sig a)).card≤3 := by
+      (∀ a ∈ U, ∀ b ∈ outN J U a, a ∈ K ∧ b ∈ K ∧ sig a=sig b) ∧
+      (K.filter (fun z => (outN J U z).card=0)).card ≤ smallClasses K sig ∧
+      ∀ a ∈ K, (outN J U a).card=0 → (K.filter (fun b => sig b=sig a)).card ≤ 3 := by
   classical
   let C (l : Finset ℕ) := K.filter (fun z => sig z=l)
-  let num (l : Finset ℕ) (a : ℕ) := if h : a∈C l then
+  let num (l : Finset ℕ) (a : ℕ) := if h : a ∈ C l then
     ((Fintype.equivFin ↥(C l)) ⟨a,h⟩).val else 0
-  have realize (l : Finset ℕ) (j : ℕ) (hi : j<(C l).card) : ∃ b∈C l, num l b=j := by
+  have realize (l : Finset ℕ) (j : ℕ) (hi : j<(C l).card) : ∃ b ∈ C l, num l b=j := by
     let i : Fin (Fintype.card ↥(C l)) := ⟨j,by simpa using hi⟩
     let b := (Fintype.equivFin ↥(C l)).symm i
     refine ⟨b.val,b.property,?_⟩
-    change (if h : b.val∈C l then _ else _) = j
+    change (if h : b.val ∈ C l then _ else _) = j
     rw [dite_eq_left b.property]
     exact congrArg Fin.val ((Fintype.equivFin ↥(C l)).apply_symm_apply i)
-  have inj {l a b} (ac : a∈C l) (bc : b∈C l) (eq : num l a=num l b) : a=b := by
+  have inj {l a b} (ac : a ∈ C l) (bc : b ∈ C l) (eq : num l a=num l b) : a=b := by
     dsimp only [num] at eq
     rw [dite_eq_left ac,dite_eq_left bc] at eq
     exact congrArg Subtype.val ((Fintype.equivFin ↥(C l)).injective (Fin.ext eq))
   let M (a : ℕ) := (C (sig a)).card
   let I (a : ℕ) := num (sig a) a
-  let J : CH.Digraph := fun a b => decide (a∈K ∧ b∈K ∧ sig a=sig b ∧ next (M a) (I a) (I b))
-  have get {a b} (ab : J a b=true) : a∈K ∧ b∈K ∧ sig a=sig b ∧ next (M a) (I a) (I b) :=
+  let J : CH.Digraph := fun a b => decide (a ∈ K ∧ b ∈ K ∧ sig a=sig b ∧ next (M a) (I a) (I b))
+  have get {a b} (ab : J a b=true) : a ∈ K ∧ b ∈ K ∧ sig a=sig b ∧ next (M a) (I a) (I b) :=
     of_decide_eq_true ab
   have mass {a b} (ab : J a b=true) : M a=M b := congrArg (fun l => (C l).card) (get ab).2.2.1
   have clean : QFree J U 3 := DotOriginalStarReturn.qfree_three_of_tests
@@ -176,15 +176,15 @@ theorem plan {U K : Finset ℕ} (kv : K⊆U) (sig : ℕ → Finset ℕ) :
   · obtain ⟨ak,bk,lbl,_⟩ := get (mem_outN.mp ab).2
     exact ⟨ak,bk,lbl⟩
   let S := K.filter (fun z => (outN J U z).card=0)
-  have sink {a} (h : a∈S) : M a≤3 ∧ I a=0 := by
+  have sink {a} (h : a ∈ S) : M a ≤ 3 ∧ I a=0 := by
     obtain ⟨ak,zero⟩ := mem_filter.mp h
-    have ac : a∈C (sig a) := mem_filter.mpr ⟨ak,rfl⟩
+    have ac : a ∈ C (sig a) := mem_filter.mpr ⟨ak,rfl⟩
     have valid : I a<M a := by
       dsimp only [I,M,num]
       rw [dite_eq_left ac]
       simpa using ((Fintype.equivFin ↥(C (sig a))) ⟨a,ac⟩).isLt
     by_contra! bad
-    have go : 4≤M a ∨ I a≠0 := by omega
+    have go : 4 ≤ M a ∨ I a ≠ 0 := by omega
     obtain ⟨j,jm,step⟩ := one_step _ _ valid go
     obtain ⟨b,bc,bj⟩ := realize (sig a) j jm
     obtain ⟨bk,eq⟩ := mem_filter.mp bc
@@ -203,7 +203,7 @@ theorem plan {U K : Finset ℕ} (kv : K⊆U) (sig : ℕ → Finset ℕ) :
     change num (sig b) b=0 at ib
     rw [←eq] at ib
     exact ia.trans ib.symm
-  have imageIncl : S.image sig ⊆ (K.image sig).filter (fun l => (C l).card≤3) := by
+  have imageIncl : S.image sig ⊆ (K.image sig).filter (fun l => (C l).card ≤ 3) := by
     intro l lm
     obtain ⟨a,am,rfl⟩ := mem_image.mp lm
     exact mem_filter.mpr ⟨mem_image_of_mem sig (mem_filter.mp am).1,(sink am).1⟩
@@ -213,13 +213,13 @@ theorem plan {U K : Finset ℕ} (kv : K⊆U) (sig : ℕ → Finset ℕ) :
 
 /-- For the triangle witness repair, y pays once for each small class. -/
 theorem small_classes_pay {H : CH.Digraph} {U : Finset ℕ} {w y t : ℕ}
-    (safe : QFree H U 3) (wu : w∈U) (yu : y∈U) (wy : w≠y)
-    (off : H w y≠true) (back : H y w≠true) (need : t≤(outN H U w).card+1)
-    (floor : ∀ v∈U, v≠w → t≤(outN H U v).card)
-    (budget : let K := tight H U y w t; t+smallClasses K (seen H U K 2)≤(outN H U y).card) :
-    ∃ E : CH.Digraph, QFree E U 3 ∧ E w y=true ∧ ∀ i∈U, t≤(outN E U i).card := by
+    (safe : QFree H U 3) (wu : w ∈ U) (yu : y ∈ U) (wy : w ≠ y)
+    (off : H w y ≠ true) (back : H y w ≠ true) (need : t ≤ (outN H U w).card + 1)
+    (floor : ∀ v ∈ U, v ≠ w → t ≤ (outN H U v).card)
+    (budget : let K := tight H U y w t; t + smallClasses K (seen H U K 2) ≤ (outN H U y).card) :
+    ∃ E : CH.Digraph, QFree E U 3 ∧ E w y=true ∧ ∀ i ∈ U, t ≤ (outN E U i).card := by
   let K := tight H U y w t
-  have inside : K⊆U := fun _ h => outN_subset (mem_inter.mp (mem_filter.mp h).1).1
+  have inside : K ⊆ U := fun _ h => outN_subset (mem_inter.mp (mem_filter.mp h).1).1
   obtain ⟨J,clean,arcs,count,_⟩ := plan inside (seen H U K 2)
   exact patch_pays safe wu yu wy off back need floor clean arcs ((Nat.add_le_add_left count t).trans budget)
 

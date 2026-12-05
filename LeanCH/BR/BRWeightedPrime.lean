@@ -198,7 +198,7 @@ theorem allSelfDual_of_positivePrimeSupplier (hP : PositivePrimeSupplier) : AllS
         by_cases hprime : ∀ M ⊆ V, 2 ≤ M.card → M ≠ V → ¬ OutUniform E V M
         · exact selfDual_of_positive_and_proper (by omega) hEf
             (hP q hthree E V hEf hsat hproper hprime) hproper
-        · push_neg at hprime
+        · push Not at hprime
           obtain ⟨M, hMV, hM, hne, hout⟩ := hprime
           exact selfDual_of_proper_module (by omega) hEf hsat hproper hMV hM hne hout
     intro D V hf

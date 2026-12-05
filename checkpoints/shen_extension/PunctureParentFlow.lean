@@ -8,7 +8,7 @@ def Punctures {V : Finset ℕ} (R M : Matrix V V ℝ) : Prop :=
   ∀ i : V, CutCertificate R (univ.erase i) (M i)
 
 /-- Amount from the omission of y charged to the actual parent b. -/
-def flow {V : Finset ℕ} (E : CH.Digraph) (M : Matrix V V ℝ) (l : V→ℝ) (y b : V) :=
+def flow {V : Finset ℕ} (E : CH.Digraph) (M : Matrix V V ℝ) (l : V → ℝ) (y b : V) :=
   if E b y=true then l y*M y b else 0
 
 private theorem diagonal {V : Finset ℕ} {R M : Matrix V V ℝ} (cert : Punctures R M) (i : V) :
@@ -27,19 +27,19 @@ theorem score_at_omission {V : Finset ℕ} {q E M} (C : Punctures (realMatrix q 
 /-- Choose all deletion certificates independently. Each has positive
 mixture weight. Their arc-supported parts share the same global column
 capacities, and every deleted label demands a fixed positive extra amount. -/
-theorem laws {q E V} (free : QFree E V q) (small : SmallerSmallRow q V.card) (two : 2≤V.card)
-    {x p : ℕ→ℚ} {c : ℚ} (high : 1<c) (xp : ∀i∈V,0<x i) (xm : mass V x=1) (pm : mass V p=1)
-    (rows : ∀i∈V,WeightedSD.row q E V x i=c) (cols : ∀i∈V,WeightedSD.col q E V p i=c) :
+theorem laws {q E V} (free : QFree E V q) (small : SmallerSmallRow q V.card) (two : 2 ≤ V.card)
+    {x p : ℕ → ℚ} {c : ℚ} (high : 1 < c) (xp : ∀ i ∈ V, 0 < x i) (xm : mass V x = 1) (pm : mass V p = 1)
+    (rows : ∀ i ∈ V, WeightedSD.row q E V x i = c) (cols : ∀ i ∈ V, WeightedSD.col q E V p i = c) :
     let R := realMatrix q E V
     (∃ M,Punctures R M) ∧ ∀ M,Punctures R M →
       IsUnit M ∧ ∃l : V→ℝ, (∀i,0<l i) ∧ (∑i,l i)=1 ∧
         (∀b : V,(∑y,l y*M y b)=(p b : ℝ)) ∧
         (∀i : V,l i+((c:ℝ)-1) ≤ (q:ℝ)*∑b,flow E M l i b) ∧
-        (∀b : V,(∑i,flow E M l i b)≤(p b : ℝ)) := by
+        (∀b : V,(∑i,flow E M l i b) ≤ (p b : ℝ)) := by
   classical
   intro R
   have proper := small.induced free
-  have highRows (i) (iv : i∈V) : mass V x<WeightedSD.row q E V x i := by rw [xm,rows i iv]; exact high
+  have highRows (i) (iv : i ∈ V) : mass V x<WeightedSD.row q E V x i := by rw [xm,rows i iv]; exact high
   obtain ⟨H,inv,cuts⟩ := all_cut_certificates_of_proper_smallRow proper x (fun i hi => (xp i hi).le) highRows
   constructor
   · have chooseOne (i : V) : ∃m,CutCertificate R (univ.erase i) m := by
@@ -53,7 +53,7 @@ theorem laws {q E V} (free : QFree E V q) (small : SmallerSmallRow q V.card) (tw
     choose M all using chooseOne
     exact ⟨M,all⟩
   intro M cert
-  have off (i j : V) (ne : i≠j) := (cert i).columns j (mem_erase.mpr ⟨ne.symm,mem_univ _⟩)
+  have off (i j : V) (ne : i ≠ j) := (cert i).columns j (mem_erase.mpr ⟨ne.symm,mem_univ _⟩)
   obtain ⟨unit,l,lp,lm,recov,floor,_⟩ := PunctureLawMixture.glue R H M inv
     (fun i : V => (x i : ℝ)) (fun i : V => (p i : ℝ)) (c : ℝ) (by exact_mod_cast high)
     (fun i => by exact_mod_cast xp i i.property) (real_mass_of_rational_probability x xm)

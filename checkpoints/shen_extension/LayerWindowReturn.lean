@@ -6,7 +6,7 @@ open Finset BRq2 BRq3
 /-- At the width-(q+1) exception each top row hits the whole next shell.
 Deleting a labelled vertex gives a distinct single-head row for that label. -/
 theorem full_join {D : CH.Digraph} {V Z F : Finset ℕ} {q r : ℕ}
-    (free : QFree D Z q) (z3 : 3 ≤ Z.card) (width : Z.card ≤ q+1)
+    (free : QFree D Z q) (z3 : 3 ≤ Z.card) (width : Z.card ≤ q + 1)
     (degree : ∀ v ∈ Z, r ≤ (outN D V v).card)
     (keep : ∀ v ∈ Z, outN D V v ⊆ Z ∪ F) (short : F.card < r) :
     r = F.card+1 ∧ ∀ v ∈ Z, (outN D Z v).card = 1 ∧ F ⊆ outN D V v := by
@@ -54,7 +54,7 @@ theorem full_join {D : CH.Digraph} {V Z F : Finset ℕ} {q r : ℕ}
 /-- A row confined to its own layer and the next reaches the next layer in
 at most two arcs if its own layer has width at most r+1. -/
 private theorem two_steps {D : CH.Digraph} {V W Z : Finset ℕ} {q r w : ℕ}
-    (free : QFree D V q) (hq : 2 ≤ q) (pos : 0 < r) (ws : W ⊆ V) (width : W.card ≤ r+1)
+    (free : QFree D V q) (hq : 2 ≤ q) (pos : 0 < r) (ws : W ⊆ V) (width : W.card ≤ r + 1)
     (degree : ∀ v ∈ W, r ≤ (outN D V v).card) (keep : ∀ v ∈ W, outN D V v ⊆ W ∪ Z)
     (ww : w ∈ W) : (∃ z ∈ Z, D w z = true) ∨
       ∃ a ∈ W, D w a = true ∧ ∃ z ∈ Z, D a z = true := by
@@ -86,7 +86,7 @@ most four into the same labelled vertex of F. -/
 theorem recovery {D : CH.Digraph} {V P W Z F N : Finset ℕ} {q r : ℕ}
     (free : QFree D V q) (r5 : 5 ≤ r) (rq : r ≤ q)
     (ps : P ⊆ V) (ws : W ⊆ V) (zs : Z ⊆ V) (fs : F ⊆ V)
-    (pw : P.card ≤ r) (ww : W.card ≤ r+1) (z3 : 3 ≤ Z.card) (zw : Z.card ≤ q+1)
+    (pw : P.card ≤ r) (ww : W.card ≤ r + 1) (z3 : 3 ≤ Z.card) (zw : Z.card ≤ q + 1)
     (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (pk : ∀ v ∈ P, outN D V v ⊆ P ∪ W) (wk : ∀ v ∈ W, outN D V v ⊆ W ∪ Z)
     (zk : ∀ v ∈ Z, outN D V v ⊆ Z ∪ F)

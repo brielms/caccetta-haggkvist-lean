@@ -21,7 +21,7 @@ def Flag.get (u : Flag) (i j : Fin 5) : R :=
   | 2,1 => u.q.bc.rev | 3,1 => u.q.bd.rev | 4,1 => u.s.b.rev | 3,2 => u.q.cd.rev
   | 4,2 => u.s.c.rev | 4,3 => u.s.d.rev | _,_ => same
 
-theorem get_flag {n : ℕ} {G : CH.Digraph} (ho : Oriented (n:=n) G)
+theorem get_flag {n : ℕ} {G : CH.Digraph} (ho : Oriented (n := n) G)
     (t : Fin 5 → Fin n) (i j : Fin 5) : (flag G t).get i j = rel G (t i) (t j) := by
   fin_cases i <;> fin_cases j <;> simp [flag,Flag.get,graphQ,graphE,rel_rev ho]
 
@@ -41,7 +41,7 @@ def Flag.turn (u : Flag) (o : Order) : Flag :=
   ⟨⟨u.get o.a o.b,u.get o.a o.c,u.get o.b o.c,u.get o.a o.d,u.get o.b o.d,u.get o.c o.d⟩,
    ⟨u.get o.a o.e,u.get o.b o.e,u.get o.c o.e,u.get o.d o.e⟩⟩
 
-theorem turn_flag {n : ℕ} {G : CH.Digraph} (ho : Oriented (n:=n) G)
+theorem turn_flag {n : ℕ} {G : CH.Digraph} (ho : Oriented (n := n) G)
     (t : Fin 5 → Fin n) (f : Equiv.Perm (Fin 5)) :
     (flag G t).turn (order f) = flag G (t ∘ f) := by
   simp only [Flag.turn,order,get_flag ho]; rfl
@@ -58,9 +58,9 @@ def Flag.key (f : Flag) := 256 * f.q.code + f.s.code
 def localTest (l : List Order) (raw : Flag → ℤ) (u : Flag) :=
   !(l.all fun o => u.key ≤ (u.turn o).key) || decide ((l.map fun o => raw (u.turn o)).sum < 0)
 
-theorem total_negative {n : ℕ} {G : CH.Digraph} (hn : 0<n)
-    (ho : Oriented (n:=n) G) (ht : NoTriangle (n:=n) G) (raw : Flag → ℤ)
-    (h : ∀ q ∈ allQ, ∀ s ∈ allE q, localTest orders raw ⟨q,s⟩ = true) :
+theorem total_negative {n : ℕ} {G : CH.Digraph} (hn : 0 < n)
+    (ho : Oriented (n := n) G) (ht : NoTriangle (n := n) G) (raw : Flag → ℤ)
+    (h : ∀ q ∈ allQ, ∀ s ∈ allE q, localTest orders raw ⟨q, s⟩ = true) :
     (∑ t : Fin 5 → Fin n, raw (flag G t)) < 0 := by
   classical
   let _ : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩

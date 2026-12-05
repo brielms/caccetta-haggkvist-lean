@@ -48,13 +48,13 @@ theorem bundle_card (f g : ℕ → ℕ) (x : ℕ) :
 theorem bundle_pairs_card (f g : ℕ → ℕ) (x : ℕ) :
     (bundlePairs f g x).card=g x*(g x+1) := by
   rw [bundlePairs,Finset.offDiag_card,bundle_card]
-  have h : g x+1≤(g x+1)*(g x+1) := by nlinarith
+  have h : g x+1 ≤ (g x+1)*(g x+1) := by nlinarith
   have hh := Nat.sub_add_cancel h
   nlinarith
 
 /-- Distinct bundles may share their chosen base label, but nothing else. -/
 theorem bundle_intersection_base {f g : ℕ → ℕ} {x y z : ℕ}
-    (hne : x≠y) (hx : z ∈ cloneBundle f g x) (hy : z ∈ cloneBundle f g y) :
+    (hne : x ≠ y) (hx : z ∈ cloneBundle f g x) (hy : z ∈ cloneBundle f g y) :
     z=Nat.pair (f x) 0 ∧ z=Nat.pair (f y) 0 := by
   rcases mem_bundle.mp hx with hx|⟨i,hi,hx⟩
   · rcases mem_bundle.mp hy with hy|⟨j,hj,hy⟩
@@ -91,7 +91,7 @@ theorem bundle_pairs_joint_injective (S : Finset ℕ) (f g : ℕ → ℕ) :
 /-- Exact same-length walk transport through one vertex projection. -/
 theorem walk_project {D F : CH.Digraph} {V U : Finset ℕ} {p : ℕ → ℕ}
     (hp : ∀ x ∈ U, p x ∈ V)
-    (hedge : ∀ x y, F x y=true → D (p x) (p y)=true)
+    (hedge : ∀ x y, F x y = true → D (p x) (p y) = true)
     {x y l : ℕ} (w : Walk F U x y l) : Walk D V (p x) (p y) l := by
   induction w with
   | refl x => exact .refl (p x)
@@ -99,7 +99,7 @@ theorem walk_project {D F : CH.Digraph} {V U : Finset ℕ} {p : ℕ → ℕ}
 
 theorem qfree_project {D F : CH.Digraph} {V U : Finset ℕ} {p : ℕ → ℕ} {q : ℕ}
     (hf : QFree D V q) (hp : ∀ x ∈ U, p x ∈ V)
-    (hedge : ∀ x y, F x y=true → D (p x) (p y)=true) :
+    (hedge : ∀ x y, F x y = true → D (p x) (p y) = true) :
     QFree F U q := by
   intro x l hl hlq w
   exact hf (p x) l hl hlq (walk_project hp hedge w)
@@ -109,14 +109,14 @@ radius up to q, not only at a source-specific half-radius. -/
 theorem equal_projection_incomparable
     {D F : CH.Digraph} {V U : Finset ℕ} {p : ℕ → ℕ} {q r x y : ℕ}
     (hf : QFree D V q) (hp : ∀ z ∈ U, p z ∈ V)
-    (hedge : ∀ a b, F a b=true → D (p a) (p b)=true)
-    (hr : r≤q) (hne : x≠y) (he : p x=p y) :
+    (hedge : ∀ a b, F a b = true → D (p a) (p b) = true)
+    (hr : r ≤ q) (hne : x ≠ y) (he : p x = p y) :
     y ∉ ball F U x r ∧ x ∉ ball F U y r := by
-  have one {a b : ℕ} (hne : a≠b) (he : p a=p b) :
+  have one {a b : ℕ} (hne : a ≠ b) (he : p a=p b) :
       b ∉ ball F U a r := by
     intro hb
     obtain ⟨_,l,hl,w⟩ := mem_ball.mp hb
-    have hlp : 1≤l := by
+    have hlp : 1 ≤ l := by
       cases l with
       | zero => cases w; exact (hne rfl).elim
       | succ l => omega
@@ -134,11 +134,11 @@ unordered-pair counting, retaining the labelled ordered carrier explicitly. -/
 theorem bundle_pairs_le_incomparable
     {D F : CH.Digraph} {V U S : Finset ℕ} {p f g : ℕ → ℕ} {q r : ℕ}
     (hf : QFree D V q) (hp : ∀ z ∈ U, p z ∈ V)
-    (hedge : ∀ a b, F a b=true → D (p a) (p b)=true)
-    (hr : r≤q)
+    (hedge : ∀ a b, F a b = true → D (p a) (p b) = true)
+    (hr : r ≤ q)
     (hBU : ∀ x ∈ S, cloneBundle f g x ⊆ U)
-    (hproj : ∀ x ∈ S, ∀ z ∈ cloneBundle f g x, p z=f x) :
-    (∑ x ∈ S, g x*(g x+1))≤(orderedIncomparable F U r).card := by
+    (hproj : ∀ x ∈ S, ∀ z ∈ cloneBundle f g x, p z = f x) :
+    (∑ x ∈ S, g x*(g x+1)) ≤ (orderedIncomparable F U r).card := by
   let A := S.sigma (bundlePairs f g)
   let B := A.image (fun z => z.2)
   have hB : B.card=∑ x ∈ S, g x*(g x+1) := by
@@ -203,7 +203,7 @@ theorem incomparable_card_rows (D : CH.Digraph) (V : Finset ℕ) (r : ℕ) :
       have hforw : y ∉ ball D V x r := fun hb => hn (Finset.mem_union_left _ hb)
       have hback : x ∉ ball D V y r := fun hb =>
         hn (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hy,hb⟩))
-      have hne : x≠y := by
+      have hne : x ≠ y := by
         intro hh
         subst y
         exact hforw (self_mem_ball hx)
@@ -213,7 +213,7 @@ theorem incomparable_card_rows (D : CH.Digraph) (V : Finset ℕ) (r : ℕ) :
 
 /-- Exact reach/incomparability partition for one actual host. -/
 theorem incomparable_reach_identity {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
-    (hf : QFree D V q) (hr : r+r≤q) :
+    (hf : QFree D V q) (hr : r + r ≤ q) :
     (orderedIncomparable D V r).card +
       2*(∑ x ∈ V, (ball D V x r).card)=V.card*(V.card+1) := by
   have part (x) (hx : x ∈ V) :
@@ -247,9 +247,9 @@ theorem incomparable_reach_identity {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ
   omega
 
 theorem incomparable_universal_bound {D : CH.Digraph} {V : Finset ℕ} {q r B : ℕ}
-    (hf : QFree D V q) (hr : r+r≤q)
-    (hlow : ∀ x ∈ V, B≤(ball D V x r).card) :
-    (orderedIncomparable D V r).card+2*V.card*B≤V.card*(V.card+1) := by
+    (hf : QFree D V q) (hr : r + r ≤ q)
+    (hlow : ∀ x ∈ V, B ≤ (ball D V x r).card) :
+    (orderedIncomparable D V r).card+2*V.card*B ≤ V.card*(V.card+1) := by
   have he := incomparable_reach_identity hf hr
   have hl := Finset.sum_le_sum hlow
   rw [Finset.sum_const_nat (fun _ _ => rfl)] at hl
@@ -260,12 +260,12 @@ this actual completed host and cannot be replaced by a source-capped bound. -/
 theorem joint_completion_pair_bound
     {D F : CH.Digraph} {V U S : Finset ℕ} {p f g : ℕ → ℕ} {q r B : ℕ}
     (hf : QFree D V q) (hp : ∀ z ∈ U, p z ∈ V)
-    (hedge : ∀ a b, F a b=true → D (p a) (p b)=true)
-    (hr : r+r≤q)
+    (hedge : ∀ a b, F a b = true → D (p a) (p b) = true)
+    (hr : r + r ≤ q)
     (hBU : ∀ x ∈ S, cloneBundle f g x ⊆ U)
-    (hproj : ∀ x ∈ S, ∀ z ∈ cloneBundle f g x, p z=f x)
-    (hlow : ∀ z ∈ U, B≤(ball F U z r).card) :
-    (∑ x ∈ S, g x*(g x+1))+2*U.card*B≤U.card*(U.card+1) := by
+    (hproj : ∀ x ∈ S, ∀ z ∈ cloneBundle f g x, p z = f x)
+    (hlow : ∀ z ∈ U, B ≤ (ball F U z r).card) :
+    (∑ x ∈ S, g x*(g x+1))+2*U.card*B ≤ U.card*(U.card+1) := by
   have hF := qfree_project hf hp hedge
   have hi := bundle_pairs_le_incomparable (r:=r) hf hp hedge (by omega) hBU hproj
   have hc := incomparable_universal_bound hF hr hlow
@@ -284,10 +284,10 @@ open Classical
 /-- A full degree completion carrying its actual projection and ALL clone
 bundles simultaneously. No bundle or witness is chosen separately later. -/
 theorem exists_deficiency_completion_bundles {D : CH.Digraph} {V : Finset ℕ} {q d : ℕ}
-    (hf : QFree D V q) (hmin : ∀ v ∈ V, 1≤(outN D V v).card) :
+    (hf : QFree D V q) (hmin : ∀ v ∈ V, 1 ≤ (outN D V v).card) :
     ∃ (F : CH.Digraph) (U : Finset ℕ) (f p : ℕ → ℕ),
       QFree F U q ∧
-      (∀ v ∈ U, d≤(outN F U v).card) ∧
+      (∀ v ∈ U, d ≤ (outN F U v).card) ∧
       U.card=V.card+∑ v ∈ V, (d-(outN D V v).card) ∧
       (V.Nonempty → U.Nonempty) ∧
       (∀ z ∈ U, p z ∈ V) ∧
@@ -313,12 +313,12 @@ theorem exists_deficiency_completion_bundles {D : CH.Digraph} {V : Finset ℕ} {
     have hh := Nat.pair_eq_pair.mp he
     rcases hh with ⟨rfl,rfl⟩
     rfl
-  have hmem (v i) (hv : v ∈ V) (hi : i≤gap v) : Nat.pair v i ∈ U := by
+  have hmem (v i) (hv : v ∈ V) (hi : i ≤ gap v) : Nat.pair v i ∈ U := by
     apply Finset.mem_image.mpr
     exact ⟨⟨v,i⟩,Finset.mem_sigma.mpr
       ⟨hv,Finset.mem_range.mpr (by change i<gap v+1; omega)⟩,rfl⟩
   have hp0 (v) : p (Nat.pair v 0)=v := by simp [p]
-  have hpi (v i) (hi : i≠0) : p (Nat.pair v i)=f v := by simp [p,hi]
+  have hpi (v i) (hi : i ≠ 0) : p (Nat.pair v i)=f v := by simp [p,hi]
   have hpV : ∀ x ∈ U, p x ∈ V := by
     intro x hx
     obtain ⟨⟨v,i⟩,hvi,rfl⟩ := Finset.mem_image.mp hx
@@ -394,16 +394,16 @@ theorem exists_deficiency_completion_bundles {D : CH.Digraph} {V : Finset ℕ} {
 /-- A universal radius theorem transfers to a QUADRATIC deficiency bound,
 through one explicit completion and the joint clone-pair injection. -/
 theorem deficiency_quadratic_bound {q d r B : ℕ}
-    (hr : r+r≤q)
+    (hr : r + r ≤ q)
     (hball : ∀ (F : CH.Digraph) (U : Finset ℕ), QFree F U q →
-      (∀ x ∈ U, d≤(outN F U x).card) → U.Nonempty →
-      ∀ x ∈ U, B≤(ball F U x r).card)
+      (∀ x ∈ U, d ≤ (outN F U x).card) → U.Nonempty →
+      ∀ x ∈ U, B ≤ (ball F U x r).card)
     {D : CH.Digraph} {V : Finset ℕ}
-    (hf : QFree D V q) (hmin : ∀ v ∈ V, 1≤(outN D V v).card)
+    (hf : QFree D V q) (hmin : ∀ v ∈ V, 1 ≤ (outN D V v).card)
     (hne : V.Nonempty) :
     let g := fun v => d-(outN D V v).card
     let K := V.card+∑ v ∈ V, g v
-    (∑ v ∈ V, g v*(g v+1))+2*K*B≤K*(K+1) := by
+    (∑ v ∈ V, g v*(g v+1))+2*K*B ≤ K*(K+1) := by
   obtain ⟨F,U,f,p,hF,hm,hc,hn,hp,hedge,hBU,hproj⟩ :=
     exists_deficiency_completion_bundles hf hmin
   have hlow := hball F U hF hm (hn hne)
@@ -432,19 +432,19 @@ theorem gap_cauchy (S : Finset ℕ) (g : ℕ → ℕ) :
   nlinarith
 
 /-- Additive form avoids truncated subtraction in the completed-host bound. -/
-theorem quadratic_native_form {Q K b : ℕ} (hb : 1≤b)
-    (h : Q+2*K*(b-1)≤K*(K+1)) :
-    Q+2*K*b≤K*(K+3) := by
+theorem quadratic_native_form {Q K b : ℕ} (hb : 1 ≤ b)
+    (h : Q + 2 * K*(b - 1) ≤ K * (K + 1)) :
+    Q+2*K*b ≤ K*(K+3) := by
   have hb' := Nat.sub_add_cancel hb
   nlinarith
 
 theorem quadratic_case_zero {s D K Q : ℕ}
-    (hs : 12≤s) (hD : s*(s-2)≤D)
-    (hK : K≤2*s*(s-3)+3)
-    (hpair : Q+2*K*(s*(s-3))≤K*(K+3))
-    (hcauchy : D^2+s*D≤s*Q) : False := by
+    (hs : 12 ≤ s) (hD : s * (s - 2) ≤ D)
+    (hK : K ≤ 2 * s*(s - 3) + 3)
+    (hpair : Q + 2 * K*(s * (s - 3)) ≤ K * (K + 3))
+    (hcauchy : D ^ 2 + s*D ≤ s * Q) : False := by
   have hmul := Nat.mul_le_mul_left K hK
-  have hQ : Q≤6*(2*s*(s-3)+3) := by nlinarith
+  have hQ : Q ≤ 6*(2*s*(s-3)+3) := by nlinarith
   obtain ⟨x,hx⟩ : ∃ x,s=x+12 := ⟨s-12,by omega⟩
   subst s
   rw [show x+12-2=x+10 by omega] at hD
@@ -455,16 +455,16 @@ theorem quadratic_case_zero {s D K Q : ℕ}
   nlinarith [Nat.zero_le (x^2),Nat.zero_le (x^3),Nat.zero_le (x^4)]
 
 theorem quadratic_case_one {s D K Q : ℕ}
-    (hs : 11≤s) (hD : s*s≤D+2*s+1)
-    (hK : K≤2*s*(s-3)+2)
-    (hpair : Q+2*K*(s*(s-3))≤K*(K+3))
-    (hcauchy : D^2+(s+1)*D≤(s+1)*Q) : False := by
+    (hs : 11 ≤ s) (hD : s * s ≤ D + 2*s+1)
+    (hK : K ≤ 2 * s*(s - 3) + 2)
+    (hpair : Q + 2 * K*(s * (s - 3)) ≤ K * (K + 3))
+    (hcauchy : D ^ 2 + (s + 1) * D ≤ (s + 1) * Q) : False := by
   have hmul := Nat.mul_le_mul_left K hK
-  have hQ : Q≤5*(2*s*(s-3)+2) := by nlinarith
+  have hQ : Q ≤ 5*(2*s*(s-3)+2) := by nlinarith
   obtain ⟨x,hx⟩ : ∃ x,s=x+11 := ⟨s-11,by omega⟩
   subst s
   rw [show x+11-3=x+8 by omega] at hQ
-  have hD' : x*x+20*x+98≤D := by nlinarith
+  have hD' : x*x+20*x+98 ≤ D := by nlinarith
   have hD2 := Nat.mul_le_mul hD' hD'
   have hDs := Nat.mul_le_mul_left (x+12) hD'
   have hQs := Nat.mul_le_mul_left (x+12) hQ

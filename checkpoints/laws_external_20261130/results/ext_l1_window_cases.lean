@@ -28,7 +28,7 @@ theorem pay_off {x : ℕ} {X : Finset ℕ} (deg : r ≤ (outN D V x).card)
 
 theorem complete (c : Circuit D V C q g F) {a : ℕ} {X : Finset ℕ} (q1 : 1 ≤ q)
     (ac : a ∈ C) (deg : r ≤ (outN D V a).card) (row : outN D V a ⊆ X ∪ C)
-    (price : X.card+(g-q) ≤ r) : ∀ z ∈ X, D a z=true := by
+    (price : X.card + (g - q) ≤ r) : ∀ z ∈ X, D a z=true := by
   obtain ⟨i,ig,rfl⟩ := c.rep ac
   have clip := c.out_cap ig q1 (.refl _)
   have pay := pay_off deg row
@@ -38,9 +38,9 @@ theorem complete (c : Circuit D V C q g F) {a : ℕ} {X : Finset ℕ} (q1 : 1 �
 /-- The lowest cycle layer is A and the off-cycle part of E is small.
 Two separated sources point to all but one vertex of the same set. -/
 private theorem first_pair (c : Circuit D V C q g F) (h : Rows D V A B E T r)
-    (r5 : 5 ≤ r) (slack : r+1 ≤ q) (mid : (E\C).card < r)
-    (bc : r ≤ (B\C).card+1) (ec : r ≤ (E\C).card+1) (tc : r ≤ (T\C).card+1)
-    (bill : g+(A\C).card+(B\C).card+(E\C).card+(T\C).card+1 ≤ q+3*r) : False := by
+    (r5 : 5 ≤ r) (slack : r + 1 ≤ q) (mid : (E \ C).card < r)
+    (bc : r ≤ (B \ C).card + 1) (ec : r ≤ (E \ C).card + 1) (tc : r ≤ (T \ C).card + 1)
+    (bill : g + (A \ C).card + (B \ C).card + (E \ C).card + (T \ C).card + 1 ≤ q + 3 * r) : False := by
   let X := (A\C) ∪ (B\C)
   let S := A ∩ C
   have cut := card_inter_add_card_sdiff A C
@@ -82,8 +82,8 @@ private theorem first_pair (c : Circuit D V C q g F) (h : Rows D V A B E T r)
 /-- A one-vertex surplus at E makes sinks of B outside the cycle complete
 to the r off-cycle vertices of E. Returns from E to B would close a cycle. -/
 private theorem first_spill (c : Circuit D V C q g F) (h : Rows D V A B E T r)
-    (r5 : 5 ≤ r) (slack : r+1 ≤ q) (g1 : g=q+1) (onA : A ⊆ C)
-    (bn : (B\C).card+1=r) (en : (E\C).card=r) (tn : (T\C).card < r) : False := by
+    (r5 : 5 ≤ r) (slack : r + 1 ≤ q) (g1 : g = q + 1) (onA : A ⊆ C)
+    (bn : (B \ C).card + 1 = r) (en : (E \ C).card = r) (tn : (T \ C).card < r) : False := by
   let Y := B\C
   let Z := E\C
   have yv : Y ⊆ V := sdiff_subset.trans h.bv
@@ -142,9 +142,9 @@ private theorem first_spill (c : Circuit D V C q g F) (h : Rows D V A B E T r)
 
 /-- The graph-theoretic work for a cycle whose lowest level is A. -/
 theorem cycle_starts_first (c : Circuit D V C q g F) (h : Rows D V A B E T r)
-    (r5 : 5 ≤ r) (slack : r+1 ≤ q)
-    (bc : r ≤ (B\C).card+1) (ec : r ≤ (E\C).card+1) (tc : r ≤ (T\C).card+1)
-    (bill : g+(A\C).card+(B\C).card+(E\C).card+(T\C).card+1 ≤ q+3*r) : False := by
+    (r5 : 5 ≤ r) (slack : r + 1 ≤ q)
+    (bc : r ≤ (B \ C).card + 1) (ec : r ≤ (E \ C).card + 1) (tc : r ≤ (T \ C).card + 1)
+    (bill : g + (A \ C).card + (B \ C).card + (E \ C).card + (T \ C).card + 1 ≤ q + 3 * r) : False := by
   by_cases mid : (E\C).card < r
   · exact first_pair c h r5 slack mid bc ec tc bill
   have gq := c.long

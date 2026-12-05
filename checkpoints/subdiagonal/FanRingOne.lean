@@ -8,9 +8,9 @@ arc in a selection of one row per block. -/
 namespace LeanCH.BR.FanRing
 open Finset BRq2 BRq3
 
-private def triple {q : ℕ} (j : ZMod (q+1)) : Finset (ZMod (q+1)) := {j, j-1, j-2}
+private def triple {q : ℕ} (j : ZMod (q + 1)) : Finset (ZMod (q+1)) := {j, j-1, j-2}
 
-private theorem triple_card_le {q : ℕ} (j : ZMod (q+1)) : (triple j).card ≤ 3 :=
+private theorem triple_card_le {q : ℕ} (j : ZMod (q + 1)) : (triple j).card ≤ 3 :=
   (card_insert_le ..).trans (by have := card_insert_le (j-1) ({j-2} : Finset _); simp at this; omega)
 
 private theorem triple_injective {q : ℕ} (hq : 3 ≤ q) : Function.Injective (@triple q) := by
@@ -37,10 +37,10 @@ private theorem triple_injective {q : ℕ} (hq : 3 ≤ q) : Function.Injective (
   · exact (last (Or.inl (by rw [e]; ring))).elim
   · exact (last (Or.inr (Or.inl (by rw [e]; ring)))).elim
 
-private theorem via_vertex {D : CH.Digraph} {V : Finset ℕ} {q : ℕ} {B : ZMod (q+1) → Finset ℕ}
+private theorem via_vertex {D : CH.Digraph} {V : Finset ℕ} {q : ℕ} {B : ZMod (q + 1) → Finset ℕ}
     (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
-    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i+1), D x y = true) (free : QFree D V q)
-    {i j : ZMod (q+1)} {x y z} (hx : x ∈ B i) (hy : y ∈ B j) (hz : z ∈ V)
+    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i + 1), D x y = true) (free : QFree D V q)
+    {i j : ZMod (q + 1)} {x y z} (hx : x ∈ B i) (hy : y ∈ B j) (hz : z ∈ V)
     (xz : D x z = true) (zy : D z y = true) : i ∈ triple j := by
   obtain ⟨d, le, eq⟩ := forward_offset live inside fan free hx hy
     (.step hz xz (.step (inside _ hy) zy (.refl y))) (by decide)
@@ -55,9 +55,9 @@ from two different blocks. All its heads back in the ring lie in at most two
 blocks. The vertices at the tails of its two incoming arcs are retained. -/
 theorem shared_exterior {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
     (free : QFree D V q) (hq : 3 ≤ q) (hr : 1 ≤ r) (deg : ∀ x ∈ V, r ≤ (outN D V x).card)
-    (critical : V.card ≤ q*r) (lower : ∀ d, d < r → BypassRepair.NoHost q d)
-    (B : ZMod (q+1) → Finset ℕ) (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
-    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i+1), D x y = true) :
+    (critical : V.card ≤ q * r) (lower : ∀ d, d < r → BypassRepair.NoHost q d)
+    (B : ZMod (q + 1) → Finset ℕ) (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
+    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i + 1), D x y = true) :
     ∃ z ∈ V \ univ.biUnion B, ∃ i j : ZMod (q+1), i ≠ j ∧
       ∃ x ∈ B i, ∃ y ∈ B j, D x z = true ∧ D y z = true ∧
         ∃ T : Finset (ZMod (q+1)), T.card ≤ 2 ∧ ∀ k w, w ∈ B k → D z w = true → k ∈ T := by
@@ -107,8 +107,8 @@ critical order on a minimal child, for any `q ≥ 3` and any positive degree. -/
 theorem one_outside_order {D : CH.Digraph} {V : Finset ℕ} {q r z : ℕ}
     (free : QFree D V q) (hq : 3 ≤ q) (hr : 1 ≤ r) (deg : ∀ x ∈ V, r ≤ (outN D V x).card)
     (lower : ∀ d, d < r → BypassRepair.NoHost q d)
-    (B : ZMod (q+1) → Finset ℕ) (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
-    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i+1), D x y = true) (single : V \ univ.biUnion B = {z}) :
+    (B : ZMod (q + 1) → Finset ℕ) (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
+    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i + 1), D x y = true) (single : V \ univ.biUnion B = {z}) :
     q*r < V.card := by
   classical
   by_contra! critical
@@ -199,9 +199,9 @@ theorem one_outside_order {D : CH.Digraph} {V : Finset ℕ} {q r z : ℕ}
 
 /-- The one-vertex exclusion holds unconditionally on the entire first subdiagonal. -/
 theorem first_subdiagonal_one_outside {D : CH.Digraph} {V : Finset ℕ} {q z : ℕ}
-    (free : QFree D V q) (hq : 3 ≤ q) (deg : ∀ x ∈ V, q+1 ≤ (outN D V x).card)
-    (B : ZMod (q+1) → Finset ℕ) (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
-    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i+1), D x y = true) (single : V \ univ.biUnion B = {z}) :
+    (free : QFree D V q) (hq : 3 ≤ q) (deg : ∀ x ∈ V, q + 1 ≤ (outN D V x).card)
+    (B : ZMod (q + 1) → Finset ℕ) (live : ∀ i, (B i).Nonempty) (inside : ∀ i, B i ⊆ V)
+    (fan : ∀ i x, x ∈ B i → ∀ y ∈ B (i + 1), D x y = true) (single : V \ univ.biUnion B = {z}) :
     q*(q+1) < V.card :=
   one_outside_order free hq (by omega) deg
     (fun d hd E W ne cap hf dw => (LeanCH.Results.above_diagonal_all (by omega : d ≤ q) E W ne dw hf).not_ge cap)
@@ -210,8 +210,8 @@ theorem first_subdiagonal_one_outside {D : CH.Digraph} {V : Finset ℕ} {q z : �
 /-- The diagonal theorem at cutoff `q+1` forces an actual ring of singleton
 blocks in every first-subdiagonal counterexample at cutoff `q`. -/
 theorem first_subdiagonal_cycle {D : CH.Digraph} {V : Finset ℕ} {q : ℕ}
-    (free : QFree D V q) (ne : V.Nonempty) (deg : ∀ x ∈ V, q+1 ≤ (outN D V x).card)
-    (critical : V.card ≤ q*(q+1)) :
+    (free : QFree D V q) (ne : V.Nonempty) (deg : ∀ x ∈ V, q + 1 ≤ (outN D V x).card)
+    (critical : V.card ≤ q * (q + 1)) :
     ∃ c : ZMod (q+1) → ℕ, (∀ i, c i ∈ V) ∧ (∀ i, D (c i) (c (i+1)) = true) ∧ Function.Injective c := by
   have cycle : ¬QFree D V (q+1) := by
     intro hf
@@ -258,8 +258,8 @@ theorem first_subdiagonal_cycle {D : CH.Digraph} {V : Finset ℕ} {q : ℕ}
 subdiagonal. The common exterior head sends arcs back to at most two vertices
 of the exhibited cycle. -/
 theorem first_subdiagonal_receiver {D : CH.Digraph} {V : Finset ℕ} {q : ℕ}
-    (free : QFree D V q) (hq : 3 ≤ q) (ne : V.Nonempty) (deg : ∀ x ∈ V, q+1 ≤ (outN D V x).card)
-    (critical : V.card ≤ q*(q+1)) :
+    (free : QFree D V q) (hq : 3 ≤ q) (ne : V.Nonempty) (deg : ∀ x ∈ V, q + 1 ≤ (outN D V x).card)
+    (critical : V.card ≤ q * (q + 1)) :
     ∃ c : ZMod (q+1) → ℕ, Function.Injective c ∧ (∀ i, c i ∈ V) ∧ (∀ i, D (c i) (c (i+1)) = true) ∧
       ∃ z ∈ V, (∀ i, z ≠ c i) ∧ ∃ i j, i ≠ j ∧ D (c i) z = true ∧ D (c j) z = true ∧
         ∃ T : Finset (ZMod (q+1)), T.card ≤ 2 ∧ ∀ k, D z (c k) = true → k ∈ T := by

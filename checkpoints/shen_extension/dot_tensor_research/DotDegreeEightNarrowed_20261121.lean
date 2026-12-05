@@ -14,13 +14,13 @@ theorem ch_at_51 {D : CH.Digraph} (loop : CH.Loopless D 51)
     (fun _ hv => Compose.FloorSix.out_card deg (mem_range.mp hv))
 
 def Narrowed (n q : ℕ) : Prop :=
-  (q=4 ∧ 31≤n ∧ n≤32) ∨ (q=5 ∧ 37≤n ∧ n≤40) ∨
-  (q=6 ∧ 44≤n ∧ n≤48) ∨ (q=7 ∧ 52≤n ∧ n≤56) ∨
-  (q=8 ∧ n=64) ∨ (q=9 ∧ 69≤n ∧ n≤72) ∨ (q=10 ∧ n=80)
+  (q=4 ∧ 31 ≤ n ∧ n ≤ 32) ∨ (q=5 ∧ 37 ≤ n ∧ n ≤ 40) ∨
+  (q=6 ∧ 44 ≤ n ∧ n ≤ 48) ∨ (q=7 ∧ 52 ≤ n ∧ n ≤ 56) ∨
+  (q=8 ∧ n=64) ∨ (q=9 ∧ 69 ≤ n ∧ n ≤ 72) ∨ (q=10 ∧ n=80)
 
-theorem narrowed_eight {n : ℕ} {D : CH.Digraph} (bad : Bad ⟨n,8,D⟩) :
+theorem narrowed_eight {n : ℕ} {D : CH.Digraph} (bad : Bad ⟨n, 8, D⟩) :
     Narrowed n (CH.ceilDiv n 8) := by
-  have no : n≠51 := by
+  have no : n ≠ 51 := by
     intro e
     subst n
     exact bad.missing (ch_at_51 bad.loopless bad.degree)

@@ -10,9 +10,9 @@ width unit has no dip anywhere in its prefix. Earlier cumulative floors
 are unnecessary. The horizon shell itself does not enter the mass bound. -/
 theorem one_positive_no_dip {D : CH.Digraph} {V : Finset ℕ} {u q r k : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r10 : 10 ≤ r) (rq : r+1 ≤ q) (strip : q ≤ 2*r-6) (half : k ≤ q-q/2)
-    (root : (bfs D V u 1).card=r)
-    (mass : (∑ j ∈ Icc 1 (k-1), ((bfs D V u j).card-r)) ≤ 1) :
+    (r10 : 10 ≤ r) (rq : r + 1 ≤ q) (strip : q ≤ 2 * r - 6) (half : k ≤ q - q / 2)
+    (root : (bfs D V u 1).card = r)
+    (mass : (∑ j ∈ Icc 1 (k - 1), ((bfs D V u j).card - r)) ≤ 1) :
     ∀ i, 1 ≤ i → i ≤ k → r ≤ (bfs D V u i).card := by
   classical
   let width := fun j => (bfs D V u j).card

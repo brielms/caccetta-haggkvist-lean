@@ -35,8 +35,8 @@ def Top (a n : ℕ) : Prop :=
 instance (a n : ℕ) : Decidable (Top a n) := by unfold Top; infer_instance
 
 theorem local_floors {a n : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a) (tc : Top a n)
-    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2*a+7))
-    (degree : ∀ v ∈ V, a+7 ≤ (outN D V v).card) (size : V.card = n) :
+    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2 * a + 7))
+    (degree : ∀ v ∈ V, a + 7 ≤ (outN D V v).card) (size : V.card = n) :
     ∀ u ∈ V, (a+7)*(a+3)+1 ≤ (ball D V u (a+3)).card ∧ (a+7)*(a+4) ≤ (ball D V u (a+4)).card := by
   have e2 : (a+7)*(a+3) = (a+7)*(a+2) + (a+7) := by ring
   have e3 : (a+7)*(a+4) = (a+7)*(a+3) + (a+7) := by ring
@@ -60,10 +60,10 @@ theorem local_floors {a n : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a) (tc : Top a
 
 /-- No host of order `qs - 1`. -/
 theorem below_top_false {a : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a)
-    (tc : Top a ((2*a+7)*(a+7)-1))
-    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2*a+7))
-    (degree : ∀ v ∈ V, a+7 ≤ (outN D V v).card) (ne : V.Nonempty)
-    (size : V.card = (2*a+7)*(a+7)-1) : False := by
+    (tc : Top a ((2 * a + 7) * (a + 7) - 1))
+    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2 * a + 7))
+    (degree : ∀ v ∈ V, a + 7 ≤ (outN D V v).card) (ne : V.Nonempty)
+    (size : V.card = (2 * a + 7) * (a + 7) - 1) : False := by
   have fl := local_floors ha L tc free degree size
   have h := card_ge_of_two_balls free (by omega : (a+3)+(a+4) ≤ 2*a+7)
     (fun v hv => (fl v hv).1) (fun v hv => (fl v hv).2) ne
@@ -72,10 +72,10 @@ theorem below_top_false {a : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a)
   omega
 
 /-- At order `qs` both radii are exact at every root. -/
-theorem top_rigid {a : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a) (tc : Top a ((2*a+7)*(a+7)))
-    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2*a+7))
-    (degree : ∀ v ∈ V, a+7 ≤ (outN D V v).card)
-    (size : V.card = (2*a+7)*(a+7)) :
+theorem top_rigid {a : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a) (tc : Top a ((2 * a + 7) * (a + 7)))
+    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2 * a + 7))
+    (degree : ∀ v ∈ V, a + 7 ≤ (outN D V v).card)
+    (size : V.card = (2 * a + 7) * (a + 7)) :
     ∀ v ∈ V, (ball D V v (a+3)).card = (a+7)*(a+3)+1 ∧ (ball D V v (a+4)).card = (a+7)*(a+4) := by
   have fl := local_floors ha L tc free degree size
   have e : (2*a+7)*(a+7) = (a+7)*(a+3)+(a+7)*(a+4) := by ring
@@ -87,9 +87,9 @@ theorem top_rigid {a : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a) (tc : Top a ((2*
 every `2k`-ball at most `A`, then `2 f ≤ A + 1`. The relation `y ∈ ball x k`, `y ≠ x`, is an
 oriented graph; its second neighbours lie in `ball 2k \ ball k`. -/
 theorem reach_seymour {D : CH.Digraph} {V : Finset ℕ} {q k f A : ℕ}
-    (free : QFree D V q) (hk : 2*k ≤ q) (ne : V.Nonempty)
+    (free : QFree D V q) (hk : 2 * k ≤ q) (ne : V.Nonempty)
     (first : ∀ v ∈ V, f ≤ (ball D V v k).card)
-    (cap : ∀ v ∈ V, (ball D V v (2*k)).card ≤ A) : 2*f ≤ A+1 := by
+    (cap : ∀ v ∈ V, (ball D V v (2 * k)).card ≤ A) : 2*f ≤ A+1 := by
   classical
   let r : V → V → Prop := fun x y => x ≠ y ∧ y.1 ∈ ball D V x.1 k
   have orient : OAI.SeymourSecondNeighborhood.IsOriented r := by
@@ -137,11 +137,11 @@ theorem reach_seymour {D : CH.Digraph} {V : Finset ℕ} {q k f A : ℕ}
 
 /-- For even `a` the top order `qs` is impossible: the `(a/2+2)`-balls are too large for
 the exact `(a+4)`-balls under Seymour. -/
-theorem top_false_even {a m : ℕ} (ha : 2 ≤ a) (hm : a = 2*m) (L : LedgerFloors a)
-    (tc : Top a ((2*a+7)*(a+7)))
-    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2*a+7))
-    (degree : ∀ v ∈ V, a+7 ≤ (outN D V v).card) (ne : V.Nonempty)
-    (size : V.card = (2*a+7)*(a+7)) : False := by
+theorem top_false_even {a m : ℕ} (ha : 2 ≤ a) (hm : a = 2 * m) (L : LedgerFloors a)
+    (tc : Top a ((2 * a + 7) * (a + 7)))
+    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2 * a + 7))
+    (degree : ∀ v ∈ V, a + 7 ≤ (outN D V v).card) (ne : V.Nonempty)
+    (size : V.card = (2 * a + 7) * (a + 7)) : False := by
   have rig := top_rigid ha L tc free degree size
   have h := reach_seymour (k := m+2) (f := (a+7)*(m+2)+1) (A := (a+7)*(a+4)) free
     (by omega) ne

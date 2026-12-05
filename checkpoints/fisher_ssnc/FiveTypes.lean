@@ -37,14 +37,14 @@ theorem noShort_laws {n : ℕ} {G : CH.Digraph} (hl : CH.Loopless G n)
 
 @[simp] theorem rel_diag {n : ℕ} (G : CH.Digraph) (u : Fin n) : rel G u u = same := by simp [rel]
 
-theorem rel_rev {n : ℕ} {G : CH.Digraph} (ho : Oriented (n:=n) G) (u v : Fin n) :
+theorem rel_rev {n : ℕ} {G : CH.Digraph} (ho : Oriented (n := n) G) (u v : Fin n) :
     (rel G u v).rev = rel G v u := by
   by_cases e : u = v
   · subst v; simp [R.rev]
   · have h := ho u v
     cases a : G u v <;> cases b : G v u <;> simp_all [rel,R.rev,Ne.symm e]
 
-theorem rel_edge {n : ℕ} {G : CH.Digraph} (ho : Oriented (n:=n) G) (u v : Fin n) :
+theorem rel_edge {n : ℕ} {G : CH.Digraph} (ho : Oriented (n := n) G) (u v : Fin n) :
     rel G u v = out ↔ G u v = true := by
   by_cases e : u=v
   · subst v
@@ -52,7 +52,7 @@ theorem rel_edge {n : ℕ} {G : CH.Digraph} (ho : Oriented (n:=n) G) (u v : Fin 
     simp [h]
   · simp [rel,e]; cases G u v <;> cases G v u <;> decide
 
-theorem graph_tri {n : ℕ} {G : CH.Digraph} (ho : Oriented (n:=n) G) (ht : NoTriangle (n:=n) G)
+theorem graph_tri {n : ℕ} {G : CH.Digraph} (ho : Oriented (n := n) G) (ht : NoTriangle (n := n) G)
     (u v w : Fin n) : tri (rel G u v) (rel G u w) (rel G v w) = true := by
   by_cases a : u=v
   · subst v; simp [tri]
@@ -124,9 +124,9 @@ def graphQ {n : ℕ} (G : CH.Digraph) (a b c d : Fin n) : Q :=
 def graphE {n : ℕ} (G : CH.Digraph) (a b c d v : Fin n) : E :=
   ⟨rel G a v,rel G b v,rel G c v,rel G d v⟩
 
-theorem graphQ_valid {n : ℕ} {G : CH.Digraph} (ho : Oriented (n:=n) G) (ht : NoTriangle (n:=n) G)
+theorem graphQ_valid {n : ℕ} {G : CH.Digraph} (ho : Oriented (n := n) G) (ht : NoTriangle (n := n) G)
     (a b c d : Fin n) : (graphQ G a b c d).valid = true := by simp [graphQ,Q.valid,graph_tri ho ht]
-theorem graphE_valid {n : ℕ} {G : CH.Digraph} (ho : Oriented (n:=n) G) (ht : NoTriangle (n:=n) G)
+theorem graphE_valid {n : ℕ} {G : CH.Digraph} (ho : Oriented (n := n) G) (ht : NoTriangle (n := n) G)
     (a b c d v : Fin n) : (graphE G a b c d v).valid (graphQ G a b c d) = true := by
   simp [graphE,graphQ,E.valid,graph_tri ho ht]
 

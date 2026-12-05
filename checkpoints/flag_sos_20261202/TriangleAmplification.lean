@@ -108,7 +108,7 @@ private theorem lex_free {n m : ℕ} {A : FinDigraph n} {B : FinDigraph m}
 
 private theorem lex_degree {n m d r : ℕ} {A : FinDigraph n} {B : FinDigraph m}
     (free : A.TriFree) (a : ∀ x, d ≤ (row A x).card) (b : ∀ x, r ≤ (row B x).card)
-    (u : Fin (n*m)) : d*m+r ≤ (row (lexGraph A B) u).card := by
+    (u : Fin (n * m)) : d*m+r ≤ (row (lexGraph A B) u).card := by
   classical
   let x : Fin n × Fin m := finProdFinEquiv.symm u
   let outer := row A x.1 ×ˢ (univ : Finset (Fin m))
@@ -141,9 +141,9 @@ private theorem lex_degree {n m d r : ℕ} {A : FinDigraph n} {B : FinDigraph m}
 /-- A threshold valid just below `p/q` gives a finite-order bound using `n-1`. -/
 theorem triangle_of_strict_density {p q k : ℕ} (hp : 0 < p) (hk : 0 < k)
     (bound : ∀ {N d : ℕ} (D : CH.Digraph), 0 < N → CH.Loopless D N →
-      CH.MinOutdegreeAtLeast D N d → (p*k-1)*N ≤ (q*k)*d → CH.HasDirectedCycleAtMost D N 3)
+      CH.MinOutdegreeAtLeast D N d → (p * k - 1) * N ≤ (q * k) * d → CH.HasDirectedCycleAtMost D N 3)
     {n r : ℕ} (G : CH.Digraph) (hn : 1 < n) (loop : CH.Loopless G n)
-    (deg : CH.MinOutdegreeAtLeast G n r) (ratio : p*(n-1) ≤ q*r) :
+    (deg : CH.MinOutdegreeAtLeast G n r) (ratio : p * (n - 1) ≤ q * r) :
     CH.HasDirectedCycleAtMost G n 3 := by
   by_contra hno
   let base := induced G (id : Fin n → Fin n)

@@ -17,15 +17,15 @@ preserves every walk, so duplication preserves q-freeness. Later flat
 shells may have tails. The step assumption concerns the restarted layers. -/
 theorem narrow_first_clean {D : CH.Digraph} {V : Finset ℕ} {P : ℕ → Finset ℕ}
     {g q r k : ℕ} (free : QFree D V q) (sub : ∀ i, P i ⊆ V) (r3 : 3 ≤ r)
-    (rq : r ≤ q) (k2 : 2 ≤ k) (kr : k+1 ≤ r) (first : (P 1).Nonempty)
+    (rq : r ≤ q) (k2 : 2 ≤ k) (kr : k + 1 ≤ r) (first : (P 1).Nonempty)
     (size1 : (P 1).card ≤ r) (seed : ∀ v ∈ P 1, D g v = true)
     (depth : ∀ i, i ≤ k → ∀ v ∈ P i, Walk D V g v i)
-    (flat : ∀ i, 2 ≤ i → i < k → (P i).card=r) (top : (P k).card ≤ r)
-    (disj : Disjoint (P (k-1)) (P k))
+    (flat : ∀ i, 2 ≤ i → i < k → (P i).card = r) (top : (P k).card ≤ r)
+    (disj : Disjoint (P (k - 1)) (P k))
     (deg : ∀ i, 1 ≤ i → i < k → ∀ v ∈ P i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ P i, ∀ x ∈ outN D V v,
-      ∃ j, j ≤ i+1 ∧ x ∈ P j)
-    (pred : ∀ v ∈ P k, ∃ y ∈ P (k-1), D y v=true) :
+      ∃ j, j ≤ i + 1 ∧ x ∈ P j)
+    (pred : ∀ v ∈ P k, ∃ y ∈ P (k - 1), D y v = true) :
     ∃ v ∈ P k, outN D V v ⊆ P (k+1) := by
   classical
   obtain ⟨s,sm⟩ := first

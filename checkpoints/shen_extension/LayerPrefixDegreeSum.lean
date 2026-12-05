@@ -8,7 +8,7 @@ theorem budget {D : CH.Digraph} {H B : Finset ℕ} {q r d c : ℕ}
     (free : QFree D H q) (q1 : 1 ≤ q) (ballLaw : Ball q d) (dr : d ≤ r) (dc : d ≤ c)
     (degree : ∀ v ∈ H, d ≤ (outN D H v).card)
     (sub : B ⊆ H) (high : ∀ v ∈ B, r ≤ (outN D H v).card)
-    (cap : H.card ≤ d*(q-1)+1+c) : (r-d)*B.card ≤ (c-d)*H.card := by
+    (cap : H.card ≤ d * (q - 1) + 1 + c) : (r-d)*B.card ≤ (c-d)*H.card := by
   classical
   have incoming (v) (vh : v ∈ H) : (inN D H v).card ≤ c := by
     have grow := ball_of_min ballLaw free degree v vh
@@ -40,8 +40,8 @@ theorem full {D : CH.Digraph} {V B Z F : Finset ℕ} {q r d c : ℕ}
     (free : QFree D V q) (q1 : 1 ≤ q) (ballLaw : Ball q d) (dc : d ≤ c)
     (bv : B ⊆ V) (zv : Z ⊆ V) (degree : ∀ v ∈ V, r ≤ (outN D V v).card)
     (early : ∀ x ∈ B, outN D V x ⊆ B ∪ Z) (top : ∀ x ∈ Z, outN D V x ⊆ (B ∪ Z) ∪ F)
-    (cap : B.card+Z.card ≤ d*(q-1)+1+c)
-    (surplus : (c-d)*(B.card+Z.card) < (r-d)*B.card) : r < F.card+d := by
+    (cap : B.card + Z.card ≤ d * (q - 1) + 1 + c)
+    (surplus : (c - d) * (B.card + Z.card) < (r - d) * B.card) : r < F.card+d := by
   classical
   by_contra! unpaid
   let H := B ∪ Z

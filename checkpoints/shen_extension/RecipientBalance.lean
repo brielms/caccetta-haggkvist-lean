@@ -33,9 +33,9 @@ exclusive gaining parents that will be deleted, some surviving row sees the
 recipient and misses the lost head. The forbidden set is arbitrary. -/
 theorem surviving_parent {q E V p c} (pos : ∀ i ∈ V, 0 ≤ p i)
     (cols : ∀ i ∈ V, WeightedSD.col q E V p i = c) {b y r}
-    (hy : y∈V) (hr : r∈V) (hb : b∈exclusive E V y r) (Z : Finset ℕ)
-    (credit : p r + (q:ℚ)*mass (exclusive E V r y ∩ Z) p < p y + (q:ℚ)*p b) :
-    ∃ i∈V, i∉Z ∧ E i r=true ∧ E i y=false := by
+    (hy : y ∈ V) (hr : r ∈ V) (hb : b ∈ exclusive E V y r) (Z : Finset ℕ)
+    (credit : p r + (q : ℚ) * mass (exclusive E V r y ∩ Z) p < p y + (q : ℚ) * p b) :
+    ∃ i ∈ V, i ∉ Z ∧ E i r=true ∧ E i y=false := by
   have le : p b ≤ mass (exclusive E V y r) p :=
     single_le_sum (fun i hi => pos i (mem_filter.mp hi).1) hb
   have eqn := balance cols hy hr
@@ -50,9 +50,9 @@ theorem surviving_parent {q E V p c} (pos : ∀ i ∈ V, 0 ≤ p i)
 
 /-- Summing along a closed sequence of *labels* cancels the diagonal terms.
 The next label is specified by a permutation, which may have several orbits. -/
-theorem closed {q E V p c} (cols : ∀ i∈V, WeightedSD.col q E V p i=c)
+theorem closed {q E V p c} (cols : ∀ i ∈ V, WeightedSD.col q E V p i = c)
     {ι : Type*} [Fintype ι] (next : Equiv.Perm ι) (label : ι → ℕ)
-    (inside : ∀ i, label i∈V) :
+    (inside : ∀ i, label i ∈ V) :
     (q:ℚ) * (∑ i, mass (exclusive E V (label i) (label (next i))) p) =
       (q:ℚ) * ∑ i, mass (exclusive E V (label (next i)) (label i)) p := by
   classical

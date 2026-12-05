@@ -6,7 +6,7 @@ namespace LeanCH.BR.TallBankTransfer
 open Finset BRq2 BRq3
 
 /-- A missing physical pair is reusable without opening a new family. -/
-@[aesop safe forward (immediate := [free,reg,lo,fit,hu,hv,ne,same])
+@[aesop safe forward (immediate := [free, reg, lo, fit, hu, hv, ne, same])
   (rule_sets := [CHGraphFamilies])]
 theorem no_reach_between_equal_layers {D V q k r u v}
     (free : QFree D V q) (reg : OutEq r D V) (lo : 2 ≤ k) (fit : k ≤ q)
@@ -16,7 +16,7 @@ theorem no_reach_between_equal_layers {D V q k r u v}
   (same_second_layer_incomparable free reg lo fit hu hv ne same).1
 
 /-- Keep the path selected at the actual strong sink, with its marks. -/
-@[aesop safe forward (immediate := [free,diag,room,reg,hu,ha,sink,unique,two,third,strong])
+@[aesop safe forward (immediate := [free, diag, room, reg, hu, ha, sink, unique, two, third, strong])
   (rule_sets := [CHGraphFamilies])]
 theorem selected_sink_bank {D V q r u a}
     (free : QFree D V q) (diag : r ≤ q) (room : 4 ≤ r) (reg : OutEq r D V)

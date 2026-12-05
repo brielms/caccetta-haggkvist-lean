@@ -73,7 +73,7 @@ theorem parentTransfer_receiver_row {q : ℕ} (hq : 2 ≤ q)
       mass (firstHeadBank q D V S y) a = outW D V a y := by
     rw [outW_eq_mass]
     exact sum_sdiff hBsub
-  rw [row, outW_addWeightAt hyK, if_neg hloop, add_zero, outW_eq_mass,
+  rw [row, outW_addWeightAt hyK, ite_eq_right hloop, add_zero, outW_eq_mass,
     parentTransfer_receiver_heads hq hf hy hS]
   simp only [addWeightAt, ite_true, row]
   rw [← hsplit]
@@ -101,7 +101,7 @@ theorem parentTransfer_other_row {q : ℕ} (hq : 1 ≤ q)
     by_cases hparent : ∃ s ∈ S, D x s = true
     · have he : parentTransferGraph q D V S y x y = true :=
         decide_eq_true ⟨hx, hyK, Or.inr ⟨rfl, hparent⟩⟩
-      rw [if_pos he, outW_eq_mass]
+      rw [ite_eq_left he, outW_eq_mass]
       exact mass_mono outN_subset (fun s hs => ha s (hSV hs))
     · have hzero : outW D S a x = 0 := by
         apply sum_eq_zero
@@ -111,7 +111,7 @@ theorem parentTransfer_other_row {q : ℕ} (hq : 1 ≤ q)
       rw [hzero]
       split_ifs <;> linarith
   rw [row, row, outW_split hSV, outW_addWeightAt hyK]
-  simp only [addWeightAt, if_neg hxy, add_zero]
+  simp only [addWeightAt, ite_eq_right hxy, add_zero]
   have hqQ : (0 : ℚ) ≤ q := Nat.cast_nonneg q
   nlinarith
 
@@ -233,7 +233,7 @@ theorem common_parent_bank_bound_feasible {q : ℕ} (hq : 2 ≤ q)
     (hc : mass V a ≤ c) (hr : ∀ x ∈ V, c ≤ row q D V a x) :
     mass S a + c - mass V a ≤ q * mass (firstHeadBank q D V S y) a :=
   firstHeadBank_bound_of_child_selfDual hq hf hy hS
-    (hsmall _ _ (parentTransfer_card_lt (fun s hs => (mem_inN.mp (hS hs)).1) hSne)
+    (hsmall _ _ (parentTransfer_card_lt (fun _s hs => (mem_inN.mp (hS hs)).1) hSne)
       (parentTransferGraph_qfree hq hf hy hS)) a ha c hc hr
 
 theorem firstHeadBank_subset_outside_common {q : ℕ} (hq : 1 ≤ q)

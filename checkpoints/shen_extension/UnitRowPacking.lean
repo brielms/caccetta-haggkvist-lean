@@ -85,7 +85,7 @@ private theorem head_count {D V s} (free : QFree D V 3)
     intro z hz hbad
     have reach : z ∈ ball D V u 2 := by
       rcases mem_union.mp hz with h | h
-      · exact ball_mono_radius (by decide : 1≤2) (mem_ball_one_of_out h)
+      · exact ball_mono_radius (by decide : 1 ≤ 2) (mem_ball_one_of_out h)
       · obtain ⟨v,hv,arc⟩ := mem_biUnion.mp h
         exact ball_step (mem_ball_one_of_out hv) (outN_subset arc) (mem_outN.mp arc).2
     rcases mem_insert.mp hbad with rfl | back
@@ -146,8 +146,8 @@ def Packing (D : CH.Digraph) (V A B C : Finset ℕ) (r : ℕ) :=
     ∀ i, f i ∈ (ball D V (head i.val) 2).erase r
 
 theorem pack {D V s A B C} (free : QFree D V 3) (term : ShenRootedKernel.Terminal 3 D V s)
-    (aV : A ⊆ V) (bV : B ⊆ V) (cV : C ⊆ V) (aSize : A.card=s) (bSize : B.card=s)
-    (budget : 9*C.card + 4*(A ∩ B).card ≤ 5*s+4) (r : ℕ) : Packing D V A B C r := by
+    (aV : A ⊆ V) (bV : B ⊆ V) (cV : C ⊆ V) (aSize : A.card = s) (bSize : B.card = s)
+    (budget : 9 * C.card + 4 * (A ∩ B).card ≤ 5 * s + 4) (r : ℕ) : Packing D V A B C r := by
   classical
   let choices (i : Tickets A B C) := (ball D V (head i.val) 2).erase r
   apply (all_card_le_biUnion_card_iff_existsInjective' choices).mp
@@ -186,8 +186,8 @@ theorem pack {D V s A B C} (free : QFree D V 3) (term : ShenRootedKernel.Termina
   · omega
 
 theorem sparse_pack {D V s A B C} (free : QFree D V 3) (term : ShenRootedKernel.Terminal 3 D V s)
-    (aV : A ⊆ V) (bV : B ⊆ V) (cV : C ⊆ V) (aSize : A.card=s) (bSize : B.card=s)
-    (sparse : 3*(A ∩ B).card+1 ≤ s) (cap : C.card ≤ (11*s+16)/27) (r : ℕ) :
+    (aV : A ⊆ V) (bV : B ⊆ V) (cV : C ⊆ V) (aSize : A.card = s) (bSize : B.card = s)
+    (sparse : 3 * (A ∩ B).card + 1 ≤ s) (cap : C.card ≤ (11 * s + 16) / 27) (r : ℕ) :
     Packing D V A B C r :=
   pack free term aV bV cV aSize bSize (by omega) r
 
@@ -247,7 +247,7 @@ private theorem least_defect {ι : Type*} [Fintype ι] [DecidableEq ι] (F : ι 
 Its participating third-row labels already exceed the budget. -/
 theorem obstruction {D V s A B C r} (free : QFree D V 3)
     (term : ShenRootedKernel.Terminal 3 D V s) (aV : A ⊆ V) (bV : B ⊆ V)
-    (cV : C ⊆ V) (aSize : A.card=s) (bSize : B.card=s) (stuck : ¬ Packing D V A B C r) :
+    (cV : C ⊆ V) (aSize : A.card = s) (bSize : B.card = s) (stuck : ¬ Packing D V A B C r) :
     ∃ U : Finset (Tickets A B C),
       (U.biUnion (fun i => (ball D V (head i.val) 2).erase r)).card+1 = U.card ∧
       (∀ i ∈ U, (U.erase i).biUnion (fun j => (ball D V (head j.val) 2).erase r) =
@@ -307,7 +307,7 @@ apart from the reserved vertex. Both cases concern the same requests. -/
 theorem location_of_defect {D V s A B C r} (term : ShenRootedKernel.Terminal 3 D V s)
     (aV : A ⊆ V) (bV : B ⊆ V) (cV : C ⊆ V) (hr : r ∈ V)
     (U : Finset (Tickets A B C))
-    (gap : (U.biUnion (fun i => (ball D V (head i.val) 2).erase r)).card+1 = U.card) :
+    (gap : (U.biUnion (fun i => (ball D V (head i.val) 2).erase r)).card + 1 = U.card) :
     U.card = V.card ∨
       15*s+5 ≤ 5*U.card + 4*(U.card-(U.image (fun i => head i.val)).card) := by
   let T := U.image (fun i => head i.val)
@@ -334,7 +334,7 @@ theorem location_of_defect {D V s A B C r} (term : ShenRootedKernel.Terminal 3 D
 one-unit obstruction, with a quantitative condition on its third colour. -/
 theorem full_rows {D V s A B C r} (free : QFree D V 3) (term : ShenRootedKernel.Terminal 3 D V s)
     (aV : A ⊆ V) (bV : B ⊆ V) (cV : C ⊆ V)
-    (aSize : A.card=s) (bSize : B.card=s) (cSize : C.card=s) (hr : r ∈ V) :
+    (aSize : A.card = s) (bSize : B.card = s) (cSize : C.card = s) (hr : r ∈ V) :
     ∃ U : Finset (Tickets A B C),
       (U.biUnion (fun i => (ball D V (head i.val) 2).erase r)).card+1 = U.card ∧
       Reroutable U (fun i => (ball D V (head i.val) 2).erase r) ∧
@@ -351,7 +351,7 @@ theorem full_rows {D V s A B C r} (free : QFree D V 3) (term : ShenRootedKernel.
 /-- Once all other requests of a one-unit obstruction are paid, every
 available destination in that obstruction has an actual owner. -/
 theorem all_claimed {ι : Type*} [DecidableEq ι] (U : Finset ι) (F : ι → Finset ℕ)
-    (gap : (U.biUnion F).card+1 = U.card) {i : ι} (hi : i ∈ U)
+    (gap : (U.biUnion F).card + 1 = U.card) {i : ι} (hi : i ∈ U)
     (f : U.erase i → ℕ) (inj : Function.Injective f) (ok : ∀ j, f j ∈ F j.val) :
     ∀ z ∈ U.biUnion F, ∃ j, f j = z := by
   classical
@@ -370,7 +370,7 @@ theorem all_claimed {ι : Type*} [DecidableEq ι] (U : Finset ι) (F : ι → Fi
 /-- Select a Seymour vertex among the actual head labels of any nonempty
 subcollection of requests. A request with precisely that head can be left
 unpaid while every other request of the original obstruction is paid. -/
-theorem seymour_unpaid {D V A B C r q} (free : QFree D V q) (three : 3≤q)
+theorem seymour_unpaid {D V A B C r q} (free : QFree D V q) (three : 3 ≤ q)
     (aV : A ⊆ V) (bV : B ⊆ V) (cV : C ⊆ V)
     {U : Finset (Tickets A B C)} (move : Reroutable U (fun i => (ball D V (head i.val) 2).erase r))
     {P : Finset (Tickets A B C)} (sub : P ⊆ U) (live : P.Nonempty) :
@@ -386,7 +386,7 @@ theorem seymour_unpaid {D V A B C r q} (free : QFree D V q) (three : 3≤q)
 
 /-- All conclusions hold on the same normalized host and the same supplied arc. -/
 theorem source_with_packing {D V s} (free : QFree D V 3) (ne : V.Nonempty)
-    (order : V.card ≤ 3*s) (degree : ∀ a ∈ V, s ≤ (outN D V a).card) :
+    (order : V.card ≤ 3 * s) (degree : ∀ a ∈ V, s ≤ (outN D V a).card) :
     ∃ d, ∃ X : ShenMinimumOrder.Source 3 d, X.V.card ≤ V.card ∧ X.V.card ≤ 3*d ∧
       OutEq d X.D X.V ∧ ShenRootedKernel.Terminal 3 X.D X.V d ∧
       ∃ u ∈ X.V, ∃ v ∈ outN X.D X.V u,

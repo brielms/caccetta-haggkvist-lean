@@ -79,8 +79,8 @@ theorem parentTransfer_new_parent_gain {q : ℕ} (hq : 1 ≤ q)
   have hloss : outW D S a x ≤ mass S a := by
     rw [outW_eq_mass]
     exact mass_mono outN_subset (fun s hs => ha s (hSV hs))
-  rw [row, row, outW_split hSV, outW_addWeightAt hyK, if_pos hEy]
-  simp only [addWeightAt, if_neg hxy, add_zero]
+  rw [row, row, outW_split hSV, outW_addWeightAt hyK, ite_eq_left hEy]
+  simp only [addWeightAt, ite_eq_right hxy, add_zero]
   have hqQ : (0 : ℚ) ≤ q := Nat.cast_nonneg q
   nlinarith
 
@@ -240,7 +240,7 @@ theorem common_parent_bank_strict_of_strict_rows {q : ℕ} (hq : 2 ≤ q)
     intro he; subst x
     exact loopfree hf (by omega) hy hyx
   have hxpos' : 0 < addWeightAt a y (mass S a) x := by
-    simpa only [addWeightAt, if_neg hxy, add_zero] using hxpos
+    simpa only [addWeightAt, ite_eq_right hxy, add_zero] using hxpos
   have heq := positive_coordinate_tight_of_support_smallRow hq _ hnn hsupSmall hfeasible hxK hxpos'
   rw [parentTransfer_mass (by omega : 1 ≤ q) hf hy hS a] at heq
   have hother := parentTransfer_other_row (by omega : 1 ≤ q) hf hy hS a ha hxK hxy

@@ -24,39 +24,39 @@ private theorem lose (S T : Finset ℕ) : S.card ≤ (S \ T).card+T.card :=
 shared four-cycle, z→m₀ for the one middle shared with it, and one arc at
 every other blocker. -/
 theorem three_target_repair {D : CH.Digraph} {U : Finset ℕ} {t a b c u w z x j m₀ : ℕ}
-    (safe : QFree D U 3) (au : a∈U) (bu : b∈U) (cu : c∈U)
-    (uu : u∈U) (wu : w∈U) (zu : z∈U)
-    (ab : a≠b) (ac : a≠c) (bc : b≠c)
-    (ua : u≠a) (ub : u≠b) (uc : u≠c) (wa : w≠a) (wb : w≠b) (wc : w≠c)
-    (za : z≠a) (zb : z≠b) (zc : z≠c) (uw : u≠w) (zu' : z≠u) (zw : z≠w)
-    (xw : x≠w) (xz : x≠z) (jw : j≠w) (jz : j≠z) (cx : c≠x) (cj : c≠j)
-    (a_u : D a u≠true) (u_a : D u a≠true) (b_w : D b w≠true) (w_b : D w b≠true)
-    (c_z : D c z≠true) (z_c : D z c≠true)
-    (w_a : D w a≠true) (z_a : D z a≠true) (u_b : D u b≠true) (z_b : D z b≠true)
-    (u_c : D u c≠true) (w_c : D w c≠true)
-    (ux : D u x=true) (uj : D u j=true)
-    (xa : D x a=true) (xb : D x b=true) (ja : D j a=true) (jb : D j b=true)
-    (only : ∀ m∈U, D u m=true → D w m=true → D m a=true → D m b=true → m=x ∨ m=j)
-    (one : ∀ m∈U, D z m=true → D m c=true →
-      (D u m=true ∧ D m a=true) ∨ (D w m=true ∧ D m b=true) → m=m₀)
-    (needa : t≤(outN D U a).card+1) (needb : t≤(outN D U b).card+1)
-    (needc : t≤(outN D U c).card+1)
-    (richU : t+1≤(outN D U u).card) (richW : t+1≤(outN D U w).card)
-    (richZ : t+1≤(outN D U z).card)
-    (succU : ∀ m∈U, D u m=true → t+1≤(outN D U m).card)
-    (succW : ∀ m∈U, D w m=true → t+1≤(outN D U m).card)
-    (succZ : ∀ m∈U, D z m=true → t+1≤(outN D U m).card)
-    (floor : ∀ i∈U, i≠a → i≠b → i≠c → t≤(outN D U i).card) :
+    (safe : QFree D U 3) (au : a ∈ U) (bu : b ∈ U) (cu : c ∈ U)
+    (uu : u ∈ U) (wu : w ∈ U) (zu : z ∈ U)
+    (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c)
+    (ua : u ≠ a) (ub : u ≠ b) (uc : u ≠ c) (wa : w ≠ a) (wb : w ≠ b) (wc : w ≠ c)
+    (za : z ≠ a) (zb : z ≠ b) (zc : z ≠ c) (uw : u ≠ w) (zu' : z ≠ u) (zw : z ≠ w)
+    (xw : x ≠ w) (xz : x ≠ z) (jw : j ≠ w) (jz : j ≠ z) (cx : c ≠ x) (cj : c ≠ j)
+    (a_u : D a u ≠ true) (u_a : D u a ≠ true) (b_w : D b w ≠ true) (w_b : D w b ≠ true)
+    (c_z : D c z ≠ true) (z_c : D z c ≠ true)
+    (w_a : D w a ≠ true) (z_a : D z a ≠ true) (u_b : D u b ≠ true) (z_b : D z b ≠ true)
+    (u_c : D u c ≠ true) (w_c : D w c ≠ true)
+    (ux : D u x = true) (uj : D u j = true)
+    (xa : D x a = true) (xb : D x b = true) (ja : D j a = true) (jb : D j b = true)
+    (only : ∀ m ∈ U, D u m = true → D w m = true → D m a = true → D m b = true → m = x ∨ m = j)
+    (one : ∀ m ∈ U, D z m = true → D m c = true →
+      (D u m = true ∧ D m a = true) ∨ (D w m = true ∧ D m b = true) → m = m₀)
+    (needa : t ≤ (outN D U a).card + 1) (needb : t ≤ (outN D U b).card + 1)
+    (needc : t ≤ (outN D U c).card + 1)
+    (richU : t + 1 ≤ (outN D U u).card) (richW : t + 1 ≤ (outN D U w).card)
+    (richZ : t + 1 ≤ (outN D U z).card)
+    (succU : ∀ m ∈ U, D u m = true → t + 1 ≤ (outN D U m).card)
+    (succW : ∀ m ∈ U, D w m = true → t + 1 ≤ (outN D U m).card)
+    (succZ : ∀ m ∈ U, D z m = true → t + 1 ≤ (outN D U m).card)
+    (floor : ∀ i ∈ U, i ≠ a → i ≠ b → i ≠ c → t ≤ (outN D U i).card) :
     ∃ E : CH.Digraph, QFree E U 3 ∧ E a u=true ∧ E b w=true ∧ E c z=true ∧
-      ∀ i∈U, t≤(outN E U i).card := by
+      ∀ i ∈ U, t ≤ (outN E U i).card := by
   classical
-  have loop {k} (ku : k∈U) : D k k≠true := loopfree safe (by decide) ku
-  have xu' : x≠u := fun e => loop uu (e ▸ ux)
-  have ju' : j≠u := fun e => loop uu (e ▸ uj)
-  have xna : x≠a := fun e => loop au (e ▸ xa)
-  have xnb : x≠b := fun e => loop bu (e ▸ xb)
-  have jna : j≠a := fun e => loop au (e ▸ ja)
-  have jnb : j≠b := fun e => loop bu (e ▸ jb)
+  have loop {k} (ku : k ∈ U) : D k k ≠ true := loopfree safe (by decide) ku
+  have xu' : x ≠ u := fun e => loop uu (e ▸ ux)
+  have ju' : j ≠ u := fun e => loop uu (e ▸ uj)
+  have xna : x ≠ a := fun e => loop au (e ▸ xa)
+  have xnb : x ≠ b := fun e => loop bu (e ▸ xb)
+  have jna : j ≠ a := fun e => loop au (e ▸ ja)
+  have jnb : j ≠ b := fun e => loop bu (e ▸ jb)
   let A (m : ℕ) : Finset ℕ :=
     if m=a then {u} else if m=b then {w} else if m=c then {z} else ∅
   let C (m : ℕ) : Finset ℕ :=
@@ -64,8 +64,8 @@ theorem three_target_repair {D : CH.Digraph} {U : Finset ℕ} {t a b c u w z x j
     if m=x then {b} else if m=j then {a} else
       ((if D u m=true ∧ D m a=true then {a} else ∅) ∪
       (if D w m=true ∧ D m b=true then {b} else ∅)) ∪
-      (if D z m=true ∧ D m c=true ∧ m≠m₀ then {c} else ∅)
-  have spec {r h} (g : h∈A r) : (r=a ∧ h=u) ∨ (r=b ∧ h=w) ∨ (r=c ∧ h=z) := by
+      (if D z m=true ∧ D m c=true ∧ m ≠ m₀ then {c} else ∅)
+  have spec {r h} (g : h ∈ A r) : (r=a ∧ h=u) ∨ (r=b ∧ h=w) ∨ (r=c ∧ h=z) := by
     by_cases ra : r=a
     · exact Or.inl ⟨ra,by simpa [A,ra] using g⟩
     · by_cases rb : r=b
@@ -90,11 +90,11 @@ theorem three_target_repair {D : CH.Digraph} {U : Finset ℕ} {t a b c u w z x j
         by_cases mx : m=x
         · exact Or.inl (by simp [C,mx])
         · refine Or.inr ?_
-          have m1 : m≠u := fun q => loop uu (q ▸ hm)
-          have m2 : m≠w := fun q => w_a (q ▸ mr)
-          have m3 : m≠z := fun q => z_a (q ▸ mr)
+          have m1 : m ≠ u := fun q => loop uu (q ▸ hm)
+          have m2 : m ≠ w := fun q => w_a (q ▸ mr)
+          have m3 : m ≠ z := fun q => z_a (q ▸ mr)
           by_cases mj : m=j
-          · have jx : j≠x := fun e => mx (mj.trans e)
+          · have jx : j ≠ x := fun e => mx (mj.trans e)
             simp [C,mj,ju',jw,jz,jx]
           · simp [C,m1,m2,m3,mx,mj,hm,mr]
       · rw [e2] at hm
@@ -103,9 +103,9 @@ theorem three_target_repair {D : CH.Digraph} {U : Finset ℕ} {t a b c u w z x j
         by_cases mj : m=j
         · exact Or.inl (by simp [C,uw.symm,mj])
         · refine Or.inr ?_
-          have m1 : m≠u := fun q => u_b (q ▸ mr)
-          have m2 : m≠w := fun q => loop wu (q ▸ hm)
-          have m3 : m≠z := fun q => z_b (q ▸ mr)
+          have m1 : m ≠ u := fun q => u_b (q ▸ mr)
+          have m2 : m ≠ w := fun q => loop wu (q ▸ hm)
+          have m3 : m ≠ z := fun q => z_b (q ▸ mr)
           by_cases mx : m=x
           · simp [C,mx,xu',xw,xz]
           · simp [C,m1,m2,m3,mx,mj,hm,mr]
@@ -115,11 +115,11 @@ theorem three_target_repair {D : CH.Digraph} {U : Finset ℕ} {t a b c u w z x j
         by_cases e : m=m₀
         · exact Or.inl (by simp [C,zu',zw,e])
         · refine Or.inr ?_
-          have m1 : m≠u := fun q => u_c (q ▸ mr)
-          have m2 : m≠w := fun q => w_c (q ▸ mr)
-          have m3 : m≠z := fun q => loop zu (q ▸ hm)
-          have m4 : m≠x := fun q => e (one m mu hm mr (Or.inl ⟨q ▸ ux,q ▸ xa⟩))
-          have m5 : m≠j := fun q => e (one m mu hm mr (Or.inl ⟨q ▸ uj,q ▸ ja⟩))
+          have m1 : m ≠ u := fun q => u_c (q ▸ mr)
+          have m2 : m ≠ w := fun q => w_c (q ▸ mr)
+          have m3 : m ≠ z := fun q => loop zu (q ▸ hm)
+          have m4 : m ≠ x := fun q => e (one m mu hm mr (Or.inl ⟨q ▸ ux,q ▸ xa⟩))
+          have m5 : m ≠ j := fun q => e (one m mu hm mr (Or.inl ⟨q ▸ uj,q ▸ ja⟩))
           simp [C,m1,m2,m3,m4,m5,hm,mr,e])
     (fun r _ h g q k => by
       rcases spec g with ⟨_,e2⟩ | ⟨_,e2⟩ | ⟨_,e2⟩
@@ -154,17 +154,17 @@ theorem three_target_repair {D : CH.Digraph} {U : Finset ℕ} {t a b c u w z x j
   by_cases iuu : i=u
   · have k : C i={x} := by simp [C,iuu]
     have l := lose (outN D U i) {x}
-    have r : t+1≤(outN D U i).card := iuu ▸ richU
+    have r : t+1 ≤ (outN D U i).card := iuu ▸ richU
     rw [k]; simp at l; omega
   by_cases iw : i=w
   · have k : C i={j} := by simp [C,iw,uw.symm]
     have l := lose (outN D U i) {j}
-    have r : t+1≤(outN D U i).card := iw ▸ richW
+    have r : t+1 ≤ (outN D U i).card := iw ▸ richW
     rw [k]; simp at l; omega
   by_cases iz : i=z
   · have k : C i={m₀} := by simp [C,iz,zu',zw]
     have l := lose (outN D U i) {m₀}
-    have r : t+1≤(outN D U i).card := iz ▸ richZ
+    have r : t+1 ≤ (outN D U i).card := iz ▸ richZ
     rw [k]; simp at l; omega
   by_cases ix : i=x
   · have k : C i={b} := by simp [C,ix,xu',xw,xz]
@@ -172,7 +172,7 @@ theorem three_target_repair {D : CH.Digraph} {U : Finset ℕ} {t a b c u w z x j
     have r := succU i iu (ix ▸ ux)
     rw [k]; simp at l; omega
   by_cases ij : i=j
-  · have jx : j≠x := fun e => ix (ij.trans e)
+  · have jx : j ≠ x := fun e => ix (ij.trans e)
     have k : C i={a} := by simp [C,ij,ju',jw,jz,jx]
     have l := lose (outN D U i) {a}
     have r := succU i iu (ij ▸ uj)
@@ -180,20 +180,20 @@ theorem three_target_repair {D : CH.Digraph} {U : Finset ℕ} {t a b c u w z x j
   by_cases c1 : D u i=true ∧ D i a=true
   · have n2 : ¬(D w i=true ∧ D i b=true) := fun c2 =>
       (only i iu c1.1 c2.1 c1.2 c2.2).elim ix ij
-    have n3 : ¬(D z i=true ∧ D i c=true ∧ i≠m₀) := fun c3 =>
+    have n3 : ¬(D z i=true ∧ D i c=true ∧ i ≠ m₀) := fun c3 =>
       c3.2.2 (one i iu c3.1 c3.2.1 (Or.inl c1))
     have k : C i={a} := by simp [C,iuu,iw,iz,ix,ij,c1.1,c1.2,n2,n3]
     have l := lose (outN D U i) {a}
     have r := succU i iu c1.1
     rw [k]; simp at l; omega
   by_cases c2 : D w i=true ∧ D i b=true
-  · have n3 : ¬(D z i=true ∧ D i c=true ∧ i≠m₀) := fun c3 =>
+  · have n3 : ¬(D z i=true ∧ D i c=true ∧ i ≠ m₀) := fun c3 =>
       c3.2.2 (one i iu c3.1 c3.2.1 (Or.inr c2))
     have k : C i={b} := by simp [C,iuu,iw,iz,ix,ij,c1,c2.1,c2.2,n3]
     have l := lose (outN D U i) {b}
     have r := succW i iu c2.1
     rw [k]; simp at l; omega
-  by_cases c3 : D z i=true ∧ D i c=true ∧ i≠m₀
+  by_cases c3 : D z i=true ∧ D i c=true ∧ i ≠ m₀
   · have k : C i={c} := by simp [C,iuu,iw,iz,ix,ij,c1,c2,c3.1,c3.2.1,c3.2.2]
     have l := lose (outN D U i) {c}
     have r := succZ i iu c3.1
@@ -207,8 +207,8 @@ row other than a, b, c first receives a free arc leaving the short set. If
 at most one middle m₀ lies on z→m→c and on u→m→a or w→m→b, the edit gives a
 host. -/
 theorem rotated_three_rows {D : CH.Digraph} {V : Finset ℕ} {t a b c x j p y u w z m₀ : ℕ}
-    (free : QFree D V 3) (reg : OutEq (t+1) D V) (ht : 1 ≤ t)
-    (order : V.card = 3*t+2) (no : BypassRepair.NoHost 3 t)
+    (free : QFree D V 3) (reg : OutEq (t + 1) D V) (ht : 1 ≤ t)
+    (order : V.card = 3 * t + 2) (no : BypassRepair.NoHost 3 t)
     (av : a ∈ V) (bv : b ∈ V) (ab : a ≠ b)
     (exactS : inN D V a ∩ inN D V b = {x,j})
     (pP : p ∈ outN D V a ∩ outN D V b) (yP : y ∈ outN D V a ∩ outN D V b) (py : p ≠ y)
@@ -385,8 +385,8 @@ theorem rotated_three_rows {D : CH.Digraph} {V : Finset ℕ} {t a b c x j p y u 
 common successor z of p, y missed by c leave at least two middles on z→m→c
 that also lie on u→m→a or on w→m→b. -/
 theorem three_row_obstruction {D : CH.Digraph} {V : Finset ℕ} {t a b c x j p y u w z : ℕ}
-    (free : QFree D V 3) (reg : OutEq (t+1) D V) (ht : 1 ≤ t)
-    (order : V.card = 3*t+2) (no : BypassRepair.NoHost 3 t)
+    (free : QFree D V 3) (reg : OutEq (t + 1) D V) (ht : 1 ≤ t)
+    (order : V.card = 3 * t + 2) (no : BypassRepair.NoHost 3 t)
     (av : a ∈ V) (bv : b ∈ V) (ab : a ≠ b)
     (exactS : inN D V a ∩ inN D V b = {x,j})
     (pP : p ∈ outN D V a ∩ outN D V b) (yP : y ∈ outN D V a ∩ outN D V b) (py : p ≠ y)
@@ -418,8 +418,8 @@ successor of u or w points to it, so the three-row edit has no unpaid
 return. Hence c points to every common successor of p and y. -/
 theorem locked_row_sees_common_targets {D : CH.Digraph} {V : Finset ℕ}
     {t a b c x j p y u w : ℕ}
-    (free : QFree D V 3) (reg : OutEq (t+1) D V) (ht : 1 ≤ t)
-    (order : V.card = 3*t+2) (no : BypassRepair.NoHost 3 t)
+    (free : QFree D V 3) (reg : OutEq (t + 1) D V) (ht : 1 ≤ t)
+    (order : V.card = 3 * t + 2) (no : BypassRepair.NoHost 3 t)
     (av : a ∈ V) (bv : b ∈ V) (ab : a ≠ b)
     (exactS : inN D V a ∩ inN D V b = {x,j})
     (pP : p ∈ outN D V a ∩ outN D V b) (yP : y ∈ outN D V a ∩ outN D V b) (py : p ≠ y)

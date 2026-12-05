@@ -48,7 +48,7 @@ theorem row_omissions {D V v C r} (rooted : Rooted D V v C) (degree : (outN D V 
   omega
 
 theorem complete_row {D V v C r} (rooted : Rooted D V v C)
-    (degree : (outN D V v).card = r) (size : (exterior D V C).card = r-1) :
+    (degree : (outN D V v).card = r) (size : (exterior D V C).card = r - 1) :
     (outN D V v).erase (internalHead D C v) = exterior D V C := by
   have rz := row_exterior rooted
   have head := outN_mono rooted.sub v (successor_mem rooted)
@@ -125,9 +125,9 @@ each exterior label has too few heads in that same exterior bank. -/
 theorem complete_exclusive {D V q r c d C K} (free : QFree D V q) (hq : 2 ≤ q)
     (rootC : ∀ v ∈ C, Rooted D V v C) (rootK : ∀ v ∈ K, Rooted D V v K)
     (regular : ∀ v ∈ V, (outN D V v).card = r)
-    (complete : (exterior D V C).card = r-1)
+    (complete : (exterior D V C).card = r - 1)
     (sparse : ∀ w ∈ exterior D V C, (outN D (exterior D V C) w).card ≤ d)
-    (width : omissions D V K r ≤ c) (limit : c+d < r-1)
+    (width : omissions D V K r ≤ c) (limit : c + d < r - 1)
     {v : ℕ} (vc : v ∈ C) (vk : v ∈ K) : C = K := by
   classical
   by_contra ne
@@ -204,7 +204,7 @@ def surplus (base score : ℕ) := if base < score then 2 * (score - base) - 1 el
 
 def debit (base score : ℕ) := if score < base then 3 else if score = base then 1 else 0
 
-theorem reach_ledger {D V q k b} (free : QFree D V q) (time : k+k ≤ q)
+theorem reach_ledger {D V q k b} (free : QFree D V q) (time : k + k ≤ q)
     (low : ∀ v ∈ V, b ≤ (ball D V v k).card + 1) :
     let score := fun v => (ball D V v k).card
     (DotClonePairCompletion.orderedIncomparable D V k).card + (∑ v ∈ V, surplus b (score v)) +
@@ -271,8 +271,8 @@ theorem class_residual {U : Finset ℕ} {loss : ℕ → ℕ} {m : ℕ}
 
 /-- A single strict physical stock estimate closes the symmetric reach ledger
 once all missing-pair charges use disjoint sets from that very graph. -/
-theorem ledger_contradiction {D V q k b F r} (free : QFree D V q) (time : k+k ≤ q)
-    (low : ∀ v ∈ V, b ≤ (ball D V v k).card + 1) (order : V.card ≤ 2*b)
+theorem ledger_contradiction {D V q k b F r} (free : QFree D V q) (time : k + k ≤ q)
+    (low : ∀ v ∈ V, b ≤ (ball D V v k).card + 1) (order : V.card ≤ 2 * b)
     (rooted : ∀ C ∈ F, ∀ v ∈ C, Rooted D V v C) (sub : ∀ C ∈ F, C ⊆ V)
     (degree : ∀ v ∈ V, (outN D V v).card = r)
     {pairs : Finset (ℕ × ℕ)} (real : pairs ⊆ DotClonePairCompletion.orderedIncomparable D V k)

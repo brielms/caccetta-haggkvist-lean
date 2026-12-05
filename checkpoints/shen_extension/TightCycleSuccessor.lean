@@ -66,7 +66,7 @@ structure Cycle (D : CH.Digraph) (V : Finset ℕ) (q : ℕ) (M : Finset ℕ) : P
 /-- The successor contains the specified three labels, including the shared head. -/
 theorem marked_cycle {D V q p y w} (hq : 2 ≤ q) (free : QFree D V q)
     (hy : y ∈ V) (hw : w ∈ V) (py : D p y = true) (yw : D y w = true)
-    (ret : Walk D (V \ {y}) w p (q-1)) :
+    (ret : Walk D (V \ {y}) w p (q - 1)) :
     ∃ M, Cycle D V q M ∧ p ∈ M ∧ y ∈ M ∧ w ∈ M := by
   obtain ⟨U,sub,small,path⟩ := small_carrier ret
   let K := insert y (insert w U)
@@ -88,14 +88,14 @@ theorem marked_cycle {D V q p y w} (hq : 2 ≤ q) (free : QFree D V q)
   obtain ⟨M,subM,size,degree⟩ := BRq2.boundary_closed_walk_support (free.mono_set subK) closed
   have same := eq_of_subset_of_card_le subM (size ▸ room)
   subst M
-  have reg := dt_reg (by omega : 1≤q) (ball_q_one q (by omega)) (free.mono_set subK)
+  have reg := dt_reg (by omega : 1 ≤ q) (ball_q_one q (by omega)) (free.mono_set subK)
     degree (by simpa using size)
   exact ⟨K,⟨subK,size,reg.1,reg.2⟩,pK,yK,wK⟩
 
 /-- Every rich exterior head of every cycle is eligible. The parent is fixed
 before choosing the shortcut head, and the successor is in the very same graph. -/
 theorem successors {q s} (X : Source q s) (hq : 2 ≤ q) (hs : 0 < s)
-    (order : X.V.card ≤ q*s) {M} (C : Cycle X.D X.V q M) :
+    (order : X.V.card ≤ q * s) {M} (C : Cycle X.D X.V q M) :
     (∃ y ∈ X.V \ M, 2 ≤ (parents X.D M y).card) ∧
     ∀ y ∈ X.V \ M, 2 ≤ (parents X.D M y).card →
       ∃ p ∈ X.V, X.D p y = true ∧ (outN X.D X.V p).card = s ∧
@@ -141,7 +141,7 @@ theorem via_exists {q s} (X : Source q s) (hq : 2 ≤ q) (hs : 0 < s) {y} (hy : 
 Every large sample of the same tight cycle supplies an exterior root at
 which a successor cycle can be taken in this original graph. -/
 theorem tight_cycle_samples {q s} (X : Source q s) (hq : 2 ≤ q) (hs : 0 < s)
-    (order : X.V.card ≤ q*s) :
+    (order : X.V.card ≤ q * s) :
     ∃ M ⊆ X.V, q < M.card ∧ OutEq 1 X.D M ∧
       QFree X.D M (M.card-1) ∧ (∀ p ∈ M, (outN X.D X.V p).card = s) ∧
       ∀ S ⊆ M, q < S.card → ∃ y ∈ X.V \ M, S.card < q*(parents X.D S y).card ∧
@@ -158,7 +158,7 @@ theorem tight_cycle_samples {q s} (X : Source q s) (hq : 2 ≤ q) (hs : 0 < s)
     obtain ⟨a,ha,au⟩ := owner u (mem_filter.mp hu).1
     exact card_pos.mpr ⟨a,mem_outN.mpr ⟨ha,au⟩⟩
   obtain ⟨k,M,kq,free,sub,size,one⟩ := BRsGen.exists_minimal_cycle_support
-    (by omega : 1≤q) (X.free.reverse.mono_set (filter_subset _ _)) deg ⟨p,hp⟩
+    (by omega : 1 ≤ q) (X.free.reverse.mono_set (filter_subset _ _)) deg ⟨p,hp⟩
   have subV := sub.trans (filter_subset _ _)
   have reg := dt_reg (by omega : 1 ≤ k) (ball_q_one k (by omega)) (free.mono_set sub)
     (fun z hz => (one z hz).ge) (by simpa using size)
@@ -287,7 +287,7 @@ theorem closed_family_count {q s} (X : Source q s) (hq : 2 ≤ q) (hs : 0 < s)
   have eq := sum_congr (s₁ := X.V) rfl part
   simpa [sum_add_distrib,total] using eq
 
-theorem from_candidate {q s D V} (free : QFree D V q) (degree : ∀ v∈V, s ≤ (outN D V v).card)
+theorem from_candidate {q s D V} (free : QFree D V q) (degree : ∀ v ∈ V, s ≤ (outN D V v).card)
     (live : V.Nonempty) (hq : 2 ≤ q) (hs : 0 < s) :
     ∃ X : Source q s, X.V.card ≤ V.card ∧ OutEq s X.D X.V ∧
       ∃ M, Cycle X.D X.V q M ∧ ∀ z ∈ X.V, ∃ N, Relation.ReflTransGen (Step X) M N ∧ z ∈ N := by

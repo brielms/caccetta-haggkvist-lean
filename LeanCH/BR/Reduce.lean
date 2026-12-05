@@ -80,7 +80,7 @@ theorem addArc_WB {G : CH.Digraph} {n q s : Nat} {ω : Nat → Nat} {u v : Nat} 
   loopless := by
     intro w hw
     have : ¬ (w = u ∧ w = v) := fun h => huv (h.1.symm.trans h.2)
-    simp only [addArc, if_neg this]; exact hW.loopless w hw
+    simp only [addArc, ite_eq_right this]; exact hW.loopless w hw
   noShort := hno
   out := by
     intro x hx hpos

@@ -7,8 +7,8 @@ namespace LeanCH.BR.BypassBankReplay
 open Finset BRq2 BRq3 BR45 BypassRepair
 
 private theorem pair_covered {q s : ℕ} (X : ShenMinimumOrder.Source q s)
-    (hr : 2 ≤ s) (hq : 2 ≤ q) (order : X.V.card = q * (s-1) + 2)
-    (none : NoHost q (s-1)) {p h : ℕ} (pv : p ∈ X.V) (hv : h ∈ X.V) (ne : p ≠ h) :
+    (hr : 2 ≤ s) (hq : 2 ≤ q) (order : X.V.card = q * (s - 1) + 2)
+    (none : NoHost q (s - 1)) {p h : ℕ} (pv : p ∈ X.V) (hv : h ∈ X.V) (ne : p ≠ h) :
     ∃ x ∈ X.V, X.D x p = true ∧ X.D x h = true := by
   classical
   by_contra missing
@@ -84,7 +84,7 @@ theorem shared_pair_at_head {D : CH.Digraph} {V : Finset ℕ} {s p : ℕ}
 /-- At bank size two, a shared pair of successors exists for any choice of
 the first head. -/
 theorem shared_pair_at_two {q s} (X : ShenMinimumOrder.Source q s) (eqdeg : OutEq s X.D X.V)
-    (hr : 4 ≤ s) (order : X.V.card = q * (s-1) + 2) (none : NoHost q (s-1)) (hq : 2 ≤ q) :
+    (hr : 4 ≤ s) (order : X.V.card = q * (s - 1) + 2) (none : NoHost q (s - 1)) (hq : 2 ≤ q) :
     ∃ x ∈ X.V, ∃ j ∈ X.V, x ≠ j ∧
       ∃ p ∈ outN X.D X.V x, p ∈ outN X.D X.V j ∧
       ∃ h ∈ outN X.D X.V x, h ∈ outN X.D X.V j ∧ h ≠ p := by

@@ -86,7 +86,7 @@ theorem both_seeds_iff {A : V → V → Prop} (ori : IsOriented A)
 /-- On a permutation digraph every admissible pair attains the same OAI
 objective, even after imposing a protected seed. -/
 theorem permutation_objective (f : V ≃ V) {P Q : Finset (V × V)}
-    (ok : ConflictFree (fun i j => f i=j) P Q) :
+    (ok : ConflictFree (fun i j => f i = j) P Q) :
     objective (fun i j => f i=j) P Q = Fintype.card (V × V) := by
   let g := f.prodCongr (Equiv.refl V)
   let h := (Equiv.refl V).prodCongr f

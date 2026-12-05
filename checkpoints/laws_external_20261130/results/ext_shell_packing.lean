@@ -9,16 +9,16 @@ layer when later vertices cannot return to it. Add all saved vertices, but
 charge each row only the two deletions it can see. -/
 theorem packed_wide_floor {D : CH.Digraph} {V chosen : Finset ℕ} {H : ℕ → Finset ℕ}
     {u q r k d h e : ℕ} (free : QFree D V q) (hu : u ∈ V)
-    (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (kq : k+2 ≤ q)
+    (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (kq : k + 2 ≤ q)
     (early : ∀ i ∈ chosen, 1 ≤ i ∧ i < k) (loc : ∀ i ∈ chosen, H i ⊆ bfs D V u i)
-    (later : ∀ i ∈ chosen, ∀ j, i<j → j ≤ k+1 → ∀ v ∈ bfs D V u j, ∀ x ∈ H i, D v x ≠ true)
-    (loss : ∀ j, 1 ≤ j → j<k → d+(if j ∈ chosen then (H j).card else 0)
-                              +(if j+1 ∈ chosen then (H (j+1)).card else 0) ≤ r)
-    (d1 : 1 ≤ d) (h1 : 1 ≤ h) (top : (bfs D V u (k+1)).card ≤ 2*q)
-    (allow : (bfs D V u (k+1)).card ≤ q ∨ 1 ≤ e)
-    (keep : h ≤ (bfs D V u (k+1)).card) (fit : (bfs D V u (k+1)).card+d ≤ r+h)
+    (later : ∀ i ∈ chosen, ∀ j, i < j → j ≤ k + 1 → ∀ v ∈ bfs D V u j, ∀ x ∈ H i, D v x ≠ true)
+    (loss : ∀ j, 1 ≤ j → j < k → d + (if j ∈ chosen then (H j).card else 0)
+                              + (if j + 1 ∈ chosen then (H (j + 1)).card else 0) ≤ r)
+    (d1 : 1 ≤ d) (h1 : 1 ≤ h) (top : (bfs D V u (k + 1)).card ≤ 2 * q)
+    (allow : (bfs D V u (k + 1)).card ≤ q ∨ 1 ≤ e)
+    (keep : h ≤ (bfs D V u (k + 1)).card) (fit : (bfs D V u (k + 1)).card + d ≤ r + h)
     (ch : ExtRowInduction.CHdegAt q d)
-    (bill : (puncture D V u k).card-(∑ i ∈ chosen, (H i).card) + h + h*(d-(e+1)) + ((bfs D V u (k+1)).card-q) ≤ q*d) :
+    (bill : (puncture D V u k).card - (∑ i ∈ chosen, (H i).card) + h + h * (d - (e + 1)) + ((bfs D V u (k + 1)).card - q) ≤ q * d) :
     r ≤ (bfs D V u (k+2)).card+e := by
   classical
   let U := chosen.biUnion H
@@ -60,15 +60,15 @@ theorem packed_wide_floor {D : CH.Digraph} {V chosen : Finset ℕ} {H : ℕ → 
 /-- The small-top specialization of the same packing inequality. -/
 theorem packed_floor {D : CH.Digraph} {V chosen : Finset ℕ} {H : ℕ → Finset ℕ}
     {u q r k d h e : ℕ} (free : QFree D V q) (hu : u ∈ V)
-    (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (kq : k+2 ≤ q)
+    (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (kq : k + 2 ≤ q)
     (early : ∀ i ∈ chosen, 1 ≤ i ∧ i < k) (loc : ∀ i ∈ chosen, H i ⊆ bfs D V u i)
-    (later : ∀ i ∈ chosen, ∀ j, i<j → j ≤ k+1 → ∀ v ∈ bfs D V u j, ∀ x ∈ H i, D v x ≠ true)
-    (loss : ∀ j, 1 ≤ j → j<k → d+(if j ∈ chosen then (H j).card else 0)
-                              +(if j+1 ∈ chosen then (H (j+1)).card else 0) ≤ r)
-    (d1 : 1 ≤ d) (h1 : 1 ≤ h) (top : (bfs D V u (k+1)).card ≤ q)
-    (keep : h ≤ (bfs D V u (k+1)).card) (fit : (bfs D V u (k+1)).card+d ≤ r+h)
+    (later : ∀ i ∈ chosen, ∀ j, i < j → j ≤ k + 1 → ∀ v ∈ bfs D V u j, ∀ x ∈ H i, D v x ≠ true)
+    (loss : ∀ j, 1 ≤ j → j < k → d + (if j ∈ chosen then (H j).card else 0)
+                              + (if j + 1 ∈ chosen then (H (j + 1)).card else 0) ≤ r)
+    (d1 : 1 ≤ d) (h1 : 1 ≤ h) (top : (bfs D V u (k + 1)).card ≤ q)
+    (keep : h ≤ (bfs D V u (k + 1)).card) (fit : (bfs D V u (k + 1)).card + d ≤ r + h)
     (ch : ExtRowInduction.CHdegAt q d)
-    (bill : (puncture D V u k).card-(∑ i ∈ chosen, (H i).card)+h+h*(d-(e+1)) ≤ q*d) :
+    (bill : (puncture D V u k).card - (∑ i ∈ chosen, (H i).card) + h + h*(d - (e + 1)) ≤ q * d) :
     r ≤ (bfs D V u (k+2)).card+e := by
   apply packed_wide_floor free hu deg kq early loc later loss d1 h1 (by omega) (Or.inl top) keep fit ch
   omega
@@ -77,19 +77,19 @@ theorem packed_floor {D : CH.Digraph} {V chosen : Finset ℕ} {H : ℕ → Finse
 The sizes may vary by layer and adjacent selected layers are allowed. -/
 theorem packed_core_wide_floor {D : CH.Digraph} {V chosen : Finset ℕ} {C : ℕ → Finset ℕ} {p : ℕ → ℕ}
     {u q r k d h e : ℕ} (free : QFree D V q) (hu : u ∈ V)
-    (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (kq : k+2 ≤ q)
+    (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (kq : k + 2 ≤ q)
     (early : ∀ i ∈ chosen, 1 ≤ i ∧ i < k) (loc : ∀ i ∈ chosen, C i ⊆ bfs D V u i)
     (scale : ∀ i ∈ chosen, (C i).card ≤ q) (sizes : ∀ i ∈ chosen, p i ≤ (C i).card)
-    (rows : ∀ i ∈ chosen, ∀ y ∈ C i, outN D V y ⊆ C i ∪ bfs D V u (i+1))
-    (after : ∀ i ∈ chosen, (bfs D V u (i+1)).card ≤ r)
-    (time : ∀ i ∈ chosen, p i+(k-i)+1 ≤ q)
-    (loss : ∀ j, 1 ≤ j → j<k → d+(if j ∈ chosen then p j else 0)
-                              +(if j+1 ∈ chosen then p (j+1) else 0) ≤ r)
-    (d1 : 1 ≤ d) (h1 : 1 ≤ h) (top : (bfs D V u (k+1)).card ≤ 2*q)
-    (allow : (bfs D V u (k+1)).card ≤ q ∨ 1 ≤ e)
-    (keep : h ≤ (bfs D V u (k+1)).card) (fit : (bfs D V u (k+1)).card+d ≤ r+h)
+    (rows : ∀ i ∈ chosen, ∀ y ∈ C i, outN D V y ⊆ C i ∪ bfs D V u (i + 1))
+    (after : ∀ i ∈ chosen, (bfs D V u (i + 1)).card ≤ r)
+    (time : ∀ i ∈ chosen, p i + (k - i) + 1 ≤ q)
+    (loss : ∀ j, 1 ≤ j → j < k → d + (if j ∈ chosen then p j else 0)
+                              + (if j + 1 ∈ chosen then p (j + 1) else 0) ≤ r)
+    (d1 : 1 ≤ d) (h1 : 1 ≤ h) (top : (bfs D V u (k + 1)).card ≤ 2 * q)
+    (allow : (bfs D V u (k + 1)).card ≤ q ∨ 1 ≤ e)
+    (keep : h ≤ (bfs D V u (k + 1)).card) (fit : (bfs D V u (k + 1)).card + d ≤ r + h)
     (ch : ExtRowInduction.CHdegAt q d)
-    (bill : (puncture D V u k).card-(∑ i ∈ chosen,p i) + h + h*(d-(e+1)) + ((bfs D V u (k+1)).card-q) ≤ q*d) :
+    (bill : (puncture D V u k).card - (∑ i ∈ chosen, p i) + h + h * (d - (e + 1)) + ((bfs D V u (k + 1)).card - q) ≤ q * d) :
     r ≤ (bfs D V u (k+2)).card+e := by
   classical
   have pick (i : ℕ) : ∃ H : Finset ℕ, i ∈ chosen → H ⊆ C i ∧ H.card=p i ∧
@@ -116,18 +116,18 @@ theorem packed_core_wide_floor {D : CH.Digraph} {V chosen : Finset ℕ} {C : ℕ
 /-- The small-top specialization of the same packing inequality. -/
 theorem packed_core_floor {D : CH.Digraph} {V chosen : Finset ℕ} {C : ℕ → Finset ℕ} {p : ℕ → ℕ}
     {u q r k d h e : ℕ} (free : QFree D V q) (hu : u ∈ V)
-    (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (kq : k+2 ≤ q)
+    (deg : ∀ v ∈ V, r ≤ (outN D V v).card) (kq : k + 2 ≤ q)
     (early : ∀ i ∈ chosen, 1 ≤ i ∧ i < k) (loc : ∀ i ∈ chosen, C i ⊆ bfs D V u i)
     (scale : ∀ i ∈ chosen, (C i).card ≤ q) (sizes : ∀ i ∈ chosen, p i ≤ (C i).card)
-    (rows : ∀ i ∈ chosen, ∀ y ∈ C i, outN D V y ⊆ C i ∪ bfs D V u (i+1))
-    (after : ∀ i ∈ chosen, (bfs D V u (i+1)).card ≤ r)
-    (time : ∀ i ∈ chosen, p i+(k-i)+1 ≤ q)
-    (loss : ∀ j, 1 ≤ j → j<k → d+(if j ∈ chosen then p j else 0)
-                              +(if j+1 ∈ chosen then p (j+1) else 0) ≤ r)
-    (d1 : 1 ≤ d) (h1 : 1 ≤ h) (top : (bfs D V u (k+1)).card ≤ q)
-    (keep : h ≤ (bfs D V u (k+1)).card) (fit : (bfs D V u (k+1)).card+d ≤ r+h)
+    (rows : ∀ i ∈ chosen, ∀ y ∈ C i, outN D V y ⊆ C i ∪ bfs D V u (i + 1))
+    (after : ∀ i ∈ chosen, (bfs D V u (i + 1)).card ≤ r)
+    (time : ∀ i ∈ chosen, p i + (k - i) + 1 ≤ q)
+    (loss : ∀ j, 1 ≤ j → j < k → d + (if j ∈ chosen then p j else 0)
+                              + (if j + 1 ∈ chosen then p (j + 1) else 0) ≤ r)
+    (d1 : 1 ≤ d) (h1 : 1 ≤ h) (top : (bfs D V u (k + 1)).card ≤ q)
+    (keep : h ≤ (bfs D V u (k + 1)).card) (fit : (bfs D V u (k + 1)).card + d ≤ r + h)
     (ch : ExtRowInduction.CHdegAt q d)
-    (bill : (puncture D V u k).card-(∑ i ∈ chosen,p i)+h+h*(d-(e+1)) ≤ q*d) :
+    (bill : (puncture D V u k).card - (∑ i ∈ chosen, p i) + h + h*(d - (e + 1)) ≤ q * d) :
     r ≤ (bfs D V u (k+2)).card+e := by
   apply packed_core_wide_floor free hu deg kq early loc scale sizes rows after time loss d1 h1 (by omega) (Or.inl top) keep fit ch
   omega

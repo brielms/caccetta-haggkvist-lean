@@ -10,18 +10,18 @@ def PricedPrimaryInput (p : Input) (δ cap : ℕ) : Prop :=
   ∃F,(∀u v,F u v=true → p.D u v=true) ∧ OutEq p.s F (range p.n) ∧
     ∃t : Selection F (range p.n) (cutoff p) p.s 3 (3*p.s), ShellBooking t ∧ ∃C,
       RemainingPayer t C δ cap ∅ ∧ C.card=cutoff p+1 ∧ p.s=cutoff p+2 ∧
-      CompleteAccount t C ∅ ∧ (∀e∈exterior F (range p.n) C,Rooted F (range p.n) e (exterior F (range p.n) C)) ∧
-      (∃a∈C,(ball F (range p.n) a 3).card=3*p.s+1) ∧
-      ∀Y∈claims t C,C⊆outN F (range p.n) (t.rep Y) →
+      CompleteAccount t C ∅ ∧ (∀e ∈ exterior F (range p.n) C,Rooted F (range p.n) e (exterior F (range p.n) C)) ∧
+      (∃a ∈ C,(ball F (range p.n) a 3).card=3*p.s+1) ∧
+      ∀Y ∈ claims t C,C ⊆ outN F (range p.n) (t.rep Y) →
         (ball F (range p.n) (t.rep Y) 3).card=3*p.s ∧ (N3 F (range p.n) (t.rep Y)).card=p.s-1 ∧
-        ∃b∈Y\exterior F (range p.n) C,Y=insert b (exterior F (range p.n) C)
+        ∃b ∈ Y\exterior F (range p.n) C,Y=insert b (exterior F (range p.n) C)
 
 theorem price_cyclic_primaries {p : Input} {target g mid top δ cap} (bad : Bad p)
     (cyclic : CyclicExteriorInput p δ cap) (ready : RoutingRoom (cutoff p) p.s p.n target)
-    (score : ScoreRoom (cutoff p) p.s (p.s-1) g) (step : GrowthRoom (cutoff p) p.s g mid)
+    (score : ScoreRoom (cutoff p) p.s (p.s - 1) g) (step : GrowthRoom (cutoff p) p.s g mid)
     (again : GrowthRoom (cutoff p) p.s mid top)
-    (cost : p.n+8<(p.s-1)+top+3*(p.s-1))
-    (capacity : (2*p.s-1)*(2*p.s)<(p.s-1)*(2*(p.s+4))+p.s*14) : PricedPrimaryInput p δ cap := by
+    (cost : p.n + 8 < (p.s - 1) + top + 3 * (p.s - 1))
+    (capacity : (2 * p.s - 1) * (2 * p.s) < (p.s - 1) * (2 * (p.s + 4)) + p.s * 14) : PricedPrimaryInput p δ cap := by
   obtain ⟨F,sub,reg,t,policy,C,mark,length,degree,account,next⟩ := cyclic
   have free := qfree_sub sub (qfree_of_noShort bad.loopless bad.missing)
   have room : RoutingRoom (cutoff p) p.s (range p.n).card target := by simpa using ready

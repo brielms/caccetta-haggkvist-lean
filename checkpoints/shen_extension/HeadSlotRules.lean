@@ -7,10 +7,10 @@ open Finset BRq2 BRq3
 
 /-- A row with r heads and at most z outside T has at least r-z heads
 in T. The output names the entire actual head set on this carrier. -/
-@[aesop safe forward (immediate := [degree,outside]) (rule_sets := [CHGraphFamilies])]
+@[aesop safe forward (immediate := [degree, outside]) (rule_sets := [CHGraphFamilies])]
 theorem retained {D : CH.Digraph} {V T : Finset ℕ} {a r z : ℕ}
-    (degree : r≤(outN D V a).card) (outside : (outN D V a\T).card≤z) :
-    r-z≤((outN D V a)∩T).card := by
+    (degree : r ≤ (outN D V a).card) (outside : (outN D V a \ T).card ≤ z) :
+    r-z ≤ ((outN D V a)∩T).card := by
   have count := card_sdiff_add_card_inter (outN D V a) T
   omega
 

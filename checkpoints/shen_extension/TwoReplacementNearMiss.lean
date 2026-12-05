@@ -56,7 +56,7 @@ private theorem signature_sub (D : CH.Digraph) (R) (x) : signature D R x ⊆ R :
 
 private theorem one_head {D : CH.Digraph} {W R T K P Q : Finset ℕ} {d x a : ℕ}
     (rw' : R ⊆ W) (tw : T ⊆ W) (kr : K ⊆ R)
-    (xw : x ∈ W) (xt : x ∉ T) (hard : x ∈ R → a=0)
+    (xw : x ∈ W) (xt : x ∉ T) (hard : x ∈ R → a = 0)
     (allowance : d + (outN D T x).card + a ≤ (outN D W x).card + credit P Q x)
     (few : (signature D R x ∩ K).card ≤ a) :
     x ∈ pool D W P Q (T ∪ K) d := by
@@ -97,10 +97,10 @@ theorem pair_feasible {D : CH.Digraph} {W R T : Finset ℕ} {d x z a b : ℕ}
     (near : d ≤ (commonBank D W R T d).card + 1)
     (xw : x ∈ W) (zw : z ∈ W) (xz : x ≠ z) (xt : x ∉ T) (zt : z ∉ T)
     (xb : x ∉ commonBank D W R T d) (zb : z ∉ commonBank D W R T d)
-    (hx : x ∈ R → a=0) (hz : z ∈ R → b=0)
+    (hx : x ∈ R → a = 0) (hz : z ∈ R → b = 0)
     (ax : d + (outN D T x).card + a ≤ (outN D W x).card + share R T x)
     (az : d + (outN D T z).card + b ≤ (outN D W z).card + share R T z)
-    (overlap : (signature D R x ∩ signature D R z).card ≤ a+b) :
+    (overlap : (signature D R x ∩ signature D R z).card ≤ a + b) :
     ∃ K ⊆ R, Feasible D W (T ∪ K) (T ∪ (R \ K)) d := by
   obtain ⟨K,kr,left,right⟩ := (split_pair (signature_sub D R x) (signature_sub D R z) a b).mpr overlap
   let P := T ∪ K
@@ -214,11 +214,11 @@ def doubleRows (D : CH.Digraph) (U S : Finset ℕ) : Finset ℕ :=
 /-- At native order, if no row lost more than two heads and the common pool is
 one short, every double-loss row has a head among the double-loss rows. -/
 theorem native_no_sink {D : CH.Digraph} {U S : Finset ℕ} {d : ℕ}
-    (law : DeficitLevels.OrderLaw 3 d (3*d+1)) (size : U.card=3*d+2)
-    (sub : S ⊆ U) (four : S.card=4) (safe : QFree D (U \ S) 3) (hd : 2 ≤ d)
-    (exactRows : ∀ x ∈ U \ S, (outN D U x).card = d+1)
+    (law : DeficitLevels.OrderLaw 3 d (3 * d + 1)) (size : U.card = 3 * d+2)
+    (sub : S ⊆ U) (four : S.card = 4) (safe : QFree D (U \ S) 3) (hd : 2 ≤ d)
+    (exactRows : ∀ x ∈ U \ S, (outN D U x).card = d + 1)
     (two : ∀ x ∈ U \ S, (outN D S x).card ≤ 2)
-    (near : (commonBank D (U \ S) (doubleRows D U S) ∅ d).card+1=d) :
+    (near : (commonBank D (U \ S) (doubleRows D U S) ∅ d).card + 1 = d) :
     ∀ r ∈ doubleRows D U S, (outN D (doubleRows D U S) r).Nonempty := by
   let W := U \ S
   let R := doubleRows D U S
@@ -261,9 +261,9 @@ private theorem split_row {D : CH.Digraph} {U S : Finset ℕ} (sub : S ⊆ U) (x
 /-- Every eligible pair misses the conflict budget in a native-order candidate.
 The premises use the actual rows losing two or three heads to S. -/
 theorem native_overlap {D : CH.Digraph} {U S : Finset ℕ} {d x z a b : ℕ}
-    (law : DeficitLevels.OrderLaw 3 d (3*d+1)) (size : U.card=3*d+2)
-    (sub : S ⊆ U) (four : S.card=4) (safe : QFree D (U \ S) 3)
-    (exactRows : ∀ y ∈ U \ S, (outN D U y).card = d+1)
+    (law : DeficitLevels.OrderLaw 3 d (3 * d + 1)) (size : U.card = 3 * d+2)
+    (sub : S ⊆ U) (four : S.card = 4) (safe : QFree D (U \ S) 3)
+    (exactRows : ∀ y ∈ U \ S, (outN D U y).card = d + 1)
     (three : ∀ y ∈ U \ S, (outN D S y).card ≤ 3) :
     let W := U \ S
     let R := doubleRows D U S
@@ -305,11 +305,11 @@ theorem native_overlap {D : CH.Digraph} {U S : Finset ℕ} {d x z a b : ℕ}
 On a terminal class of these rows, both witnesses already lie in that class's
 closed out-neighborhoods. -/
 theorem native_closed_intersect {D : CH.Digraph} {U S : Finset ℕ} {d : ℕ}
-    (law : DeficitLevels.OrderLaw 3 d (3*d+1)) (size : U.card=3*d+2)
-    (sub : S ⊆ U) (four : S.card=4) (safe : QFree D (U \ S) 3)
-    (exactRows : ∀ x ∈ U \ S, (outN D U x).card = d+1)
+    (law : DeficitLevels.OrderLaw 3 d (3 * d + 1)) (size : U.card = 3 * d+2)
+    (sub : S ⊆ U) (four : S.card = 4) (safe : QFree D (U \ S) 3)
+    (exactRows : ∀ x ∈ U \ S, (outN D U x).card = d + 1)
     (two : ∀ x ∈ U \ S, (outN D S x).card ≤ 2)
-    (near : d ≤ (commonBank D (U \ S) (doubleRows D U S) ∅ d).card+1) :
+    (near : d ≤ (commonBank D (U \ S) (doubleRows D U S) ∅ d).card + 1) :
     let R := doubleRows D U S
     ∀ x ∈ R, ∀ z ∈ R, (insert x (outN D R x) ∩ insert z (outN D R z)).Nonempty := by
   intro R x xr z zr

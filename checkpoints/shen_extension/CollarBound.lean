@@ -102,11 +102,11 @@ instance {q fs g m} : Decidable (CollarOK q fs g m) := by unfold CollarOK; infer
 
 /-- **The collar bound.** -/
 theorem collar_bound {q m : ℕ} {fs g : List ℕ} (hq : 2 ≤ q)
-    (floors : ∀ i, Floor q (q+1) i (fs.getD i 0))
+    (floors : ∀ i, Floor q (q + 1) i (fs.getD i 0))
     (fatFloors : ∀ i, ∀ (E : CH.Digraph) (U : Finset ℕ), QFree E U q →
       (∀ v ∈ U, (outN E U v).card = q + 1) → ∀ u ∈ U, q + 1 ≤ (layer E U 2 u).card →
       g.getD i 0 ≤ (ball E U u i).card)
-    (ok : CollarOK q fs g m) (le : m ≤ ShapeClimbMono.boundOf q (q+1) g)
+    (ok : CollarOK q fs g m) (le : m ≤ ShapeClimbMono.boundOf q (q + 1) g)
     {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V q) (ne : V.Nonempty)
     (deg : ∀ v ∈ V, q + 1 ≤ (outN D V v).card) : m < V.card := by
   by_contra small

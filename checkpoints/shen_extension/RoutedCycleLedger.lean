@@ -7,20 +7,20 @@ def fullRowFloor (q r : ℕ) := (q+1)-(r-(q+1))*(r-q)
 
 structure StrongTerminal (D : CH.Digraph) (V : Finset ℕ) (r : ℕ) (T : Finset ℕ) : Prop where
   size : T.card=r-1
-  rooted : ∀x∈T,Rooted D V x T
+  rooted : ∀x ∈ T,Rooted D V x T
   nextSize : (exterior D V T).card=r-1
-  nextRooted : ∀z∈exterior D V T,Rooted D V z (exterior D V T)
-  strong : ∀x∈T,3*r+2≤(ball D V x 3).card
+  nextRooted : ∀z ∈ exterior D V T,Rooted D V z (exterior D V T)
+  strong : ∀x ∈ T,3*r+2 ≤ (ball D V x 3).card
 
 /-- Turn the very same routed deficit into an admitted arrival at a named
 strong terminal. Its physical first bank has enough *complete* parents, and
 each step (including the final landing) carries its own common-parent bound. -/
 theorem routed_arrival {D V q r target g mid top C}
-    (free : QFree D V q) (reg : OutEq r D V) (sel : Selection D V q r 3 (3*r))
-    (ready : RoutingRoom q r V.card target) (cm : C∈booked sel)
-    (bill : shortfall sel C (r-q)) (routed : RoutedClaim sel C)
-    (positive : r-q+1<fullRowFloor q r)
-    (score : ScoreRoom q r (r-1) g) (grow : GrowthRoom q r g mid) (again : GrowthRoom q r mid top) :
+    (free : QFree D V q) (reg : OutEq r D V) (sel : Selection D V q r 3 (3 * r))
+    (ready : RoutingRoom q r V.card target) (cm : C ∈ booked sel)
+    (bill : shortfall sel C (r - q)) (routed : RoutedClaim sel C)
+    (positive : r - q + 1<fullRowFloor q r)
+    (score : ScoreRoom q r (r - 1) g) (grow : GrowthRoom q r g mid) (again : GrowthRoom q r mid top) :
     ∃T,StrongTerminal D V r T ∧
       WeakArrival D V r (V.card-((r-1)+top)) (fullRowFloor q r) 1 C T := by
   classical
@@ -30,20 +30,20 @@ theorem routed_arrival {D V q r target g mid top C}
   let δ := V.card-((r-1)+top)
   have hq := ready.cycle.1
   have hr := ready.growth.2.1
-  have ym : Y∈claims sel C := only.symm ▸ mem_singleton_self Y
+  have ym : Y ∈ claims sel C := only.symm ▸ mem_singleton_self Y
   have yk := (mem_filter.mp ym).1
   have supply := selected_stock free reg (by omega) sel yk ready.cycle dag
     (by have := ready.close; have := ready.space; omega) ready.distance ready.score
   dsimp only at supply
   rw [yc] at supply
   obtain ⟨cy,sz,nfull,paid⟩ := supply
-  let G := C.filter (fun a=>Z⊆outN D V a)
-  change C.card≤G.card+(r-C.card)*(r-q) at nfull
+  let G := C.filter (fun a=>Z ⊆ outN D V a)
+  change C.card ≤ G.card+(r-C.card)*(r-q) at nfull
   have cc := sel.length _ (sel.assigned Y yk)
   rw [yc] at cc
-  have delta := Nat.mul_le_mul_right (r-q) (show r-C.card≤r-(q+1) by omega)
-  have count : fullRowFloor q r≤G.card := by dsimp [fullRowFloor]; omega
-  have all W (wm : W∈claims sel C) : QFree D (outN D V (sel.rep W)) (outN D V (sel.rep W)).card := by
+  have delta := Nat.mul_le_mul_right (r-q) (show r-C.card ≤ r-(q+1) by omega)
+  have count : fullRowFloor q r ≤ G.card := by dsimp [fullRowFloor]; omega
+  have all W (wm : W ∈ claims sel C) : QFree D (outN D V (sel.rep W)) (outN D V (sel.rep W)).card := by
     rw [only,mem_singleton] at wm; exact wm ▸ dag
   obtain ⟨_,_,_,_,_,tiers⟩ := unpaid_acyclic free reg (by omega) sel cm bill all ready.cycle
     ready.close ready.space ready.distance ready.score ready.high
@@ -59,11 +59,11 @@ theorem routed_arrival {D V q r target g mid top C}
   have sep : Disjoint C Z := disjoint_left.mpr (fun a am az=>(mem_N3.mp az).2
     (mem_N2.mp ((rep_key sel yk).symm ▸ cy am)).1)
   have capacity := along_chain (Z:=Z) free hq reg (by omega) ready.close score grow again valid
-  have node j (jm : j≤k) : RouteBank D V r δ (B j) := by
+  have node j (jm : j ≤ k) : RouteBank D V r δ (B j) := by
     have p := capacity j jm
-    change (allParents D V (B j)).card+(r-1)+top≤V.card at p
+    change (allParents D V (B j)).card+(r-1)+top ≤ V.card at p
     exact ⟨(valid j (by omega)).1,(valid j (by omega)).2,by dsimp [δ]; omega⟩
-  have path j (jm : j≤k) : Relation.ReflTransGen (RouteEdge D V r δ) Z (B j) := by
+  have path j (jm : j ≤ k) : Relation.ReflTransGen (RouteEdge D V r δ) Z (B j) := by
     induction j with
     | zero => exact .refl
     | succ j ih => exact .tail (ih (by omega)) ⟨node j (by omega),node _ jm,rfl⟩
@@ -73,18 +73,18 @@ theorem routed_arrival {D V q r target g mid top C}
 attribute [aesop safe forward (immediate := [free,hq,reg,hr,sparse,two,entry,arrive])
   (rule_sets := [CHGraphFamilies])] arrivals_bound
 
-theorem exclusive_at {D V q r c C T v} (free : QFree D V q) (hq : 2≤q) (reg : OutEq r D V)
-    (terminal : StrongTerminal D V r T) (rooted : ∀x∈C,Rooted D V x C)
-    (om : omissions D V C r≤c) (room : c+1<r-1) (a : v∈T) (b : v∈C) : T=C :=
+theorem exclusive_at {D V q r c C T v} (free : QFree D V q) (hq : 2 ≤ q) (reg : OutEq r D V)
+    (terminal : StrongTerminal D V r T) (rooted : ∀ x ∈ C, Rooted D V x C)
+    (om : omissions D V C r ≤ c) (room : c + 1 < r-1) (a : v ∈ T) (b : v ∈ C) : T=C :=
   complete_exclusive free hq terminal.rooted rooted reg terminal.nextSize
     (fun x xm=>((terminal.nextRooted x xm).one x xm).le) om room a b
 
 /-- Adjoining every marked terminal simultaneously keeps the prices of *all*
 previously booked rows fixed, including when a terminal was already booked. -/
-theorem shares_unchanged {D V q r c} {F K : Finset (Finset ℕ)} (free : QFree D V q) (hq : 2≤q)
-    (reg : OutEq r D V) (terminals : ∀T∈K,StrongTerminal D V r T)
-    (rooted : ∀C∈F,∀x∈C,Rooted D V x C) (om : ∀C∈F,omissions D V C r≤c)
-    (room : c+1<r-1) (stock : ℕ→ℚ) {C v} (cf : C∈F) (vc : v∈C) :
+theorem shares_unchanged {D V q r c} {F K : Finset (Finset ℕ)} (free : QFree D V q) (hq : 2 ≤ q)
+    (reg : OutEq r D V) (terminals : ∀ T ∈ K, StrongTerminal D V r T)
+    (rooted : ∀ C ∈ F, ∀ x ∈ C, Rooted D V x C) (om : ∀ C ∈ F, omissions D V C r ≤ c)
+    (room : c + 1 < r-1) (stock : ℕ → ℚ) {C v} (cf : C ∈ F) (vc : v ∈ C) :
     share D V (F∪K) r stock C v=share D V F r stock C v := by
   have same : through (F∪K) v=through F v := by
     ext T
@@ -101,13 +101,13 @@ theorem shares_unchanged {D V q r c} {F K : Finset (Finset ℕ)} (free : QFree D
   simp only [share,turns,same]
 
 /-- Exact price on the terminal in any family of supports of bounded omission. -/
-theorem terminal_stock {D V q r c T} {F : Finset (Finset ℕ)} (free : QFree D V q) (hq : 2≤q)
-    (reg : OutEq r D V) (term : StrongTerminal D V r T) (used : T∈F)
-    (rooted : ∀C∈F,∀x∈C,Rooted D V x C) (om : ∀C∈F,omissions D V C r≤c)
-    (room : c+1<r-1) :
-    (3*(r-1):ℕ) ≤ ∑x∈T,share D V F r (fun v=>surplus (3*r) (ball D V v 3).card) T x := by
+theorem terminal_stock {D V q r c T} {F : Finset (Finset ℕ)} (free : QFree D V q) (hq : 2 ≤ q)
+    (reg : OutEq r D V) (term : StrongTerminal D V r T) (used : T ∈ F)
+    (rooted : ∀ C ∈ F, ∀ x ∈ C, Rooted D V x C) (om : ∀ C ∈ F, omissions D V C r ≤ c)
+    (room : c + 1 < r-1) :
+    (3*(r-1):ℕ) ≤ ∑x ∈ T,share D V F r (fun v=>surplus (3*r) (ball D V v 3).card) T x := by
   classical
-  have row x (xm : x∈T) : (3:ℚ)≤share D V F r (fun v=>surplus (3*r) (ball D V v 3).card) T x := by
+  have row x (xm : x ∈ T) : (3:ℚ) ≤ share D V F r (fun v=>surplus (3*r) (ball D V v 3).card) T x := by
     have alone : through F x={T} := by
       apply eq_singleton_iff_unique_mem.mpr
       refine ⟨mem_filter.mpr ⟨used,xm⟩,?_⟩
@@ -116,8 +116,8 @@ theorem terminal_stock {D V q r c T} {F : Finset (Finset ℕ)} (free : QFree D V
       exact (exclusive_at free hq reg term (rooted C cf) (om C cf) room xm xc).symm
     have zero : omissions D V T r=0 := by simp [omissions,term.nextSize]
     have high := term.strong x xm
-    have value : 3≤surplus (3*r) (ball D V x 3).card := by simp [surplus,show 3*r<(ball D V x 3).card by omega]; omega
-    simpa [share,turns,alone,zero] using (show (3:ℚ)≤(surplus (3*r) (ball D V x 3).card:ℚ) by exact_mod_cast value)
+    have value : 3 ≤ surplus (3*r) (ball D V x 3).card := by simp [surplus,show 3*r<(ball D V x 3).card by omega]; omega
+    simpa [share,turns,alone,zero] using (show (3:ℚ) ≤ (surplus (3*r) (ball D V x 3).card:ℚ) by exact_mod_cast value)
   have paid := sum_le_sum row
   simpa [term.size,mul_comm] using paid
 
@@ -130,16 +130,16 @@ instance {q r n g mid top} : Decidable (TransferRoom q r n g mid top) := by
 
 /-- Every financially short group on ONE common assignment has either a
 first-layer claimant on that physical cycle or a labelled bounded-congestion route. -/
-structure AssignmentLedger {D V q r} (sel : Selection D V q r 3 (3*r)) (δ : ℕ) : Prop where
-  first : ∀Y∈classes D V 3 (3*r),¬QFree D (outN D V (sel.rep Y)) (outN D V (sel.rep Y)).card → sel.pay Y⊆outN D V (sel.rep Y)
-  acyclic : ∀C,¬FirstClaim sel C → ∀Y∈claims sel C,QFree D (outN D V (sel.rep Y)) (outN D V (sel.rep Y)).card
-  route : ∀C∈booked sel,shortfall sel C (r-q) → FirstClaim sel C ∨
-    ((∑Y∈claims sel C,shellDebt D V 3 (3*r) Y)≤1 ∧ ∃T,StrongTerminal D V r T ∧ WeakArrival D V r δ (fullRowFloor q r) 1 C T)
-  limit : ∀T,∀F : Finset (Finset ℕ),(∀C∈F,WeakArrival D V r δ (fullRowFloor q r) 1 C T) →
-    F.card*fullRowFloor q r≤δ*2
+structure AssignmentLedger {D V q r} (sel : Selection D V q r 3 (3 * r)) (δ : ℕ) : Prop where
+  first : ∀Y ∈ classes D V 3 (3*r),¬QFree D (outN D V (sel.rep Y)) (outN D V (sel.rep Y)).card → sel.pay Y ⊆ outN D V (sel.rep Y)
+  acyclic : ∀C,¬FirstClaim sel C → ∀Y ∈ claims sel C,QFree D (outN D V (sel.rep Y)) (outN D V (sel.rep Y)).card
+  route : ∀C ∈ booked sel,shortfall sel C (r-q) → FirstClaim sel C ∨
+    ((∑Y ∈ claims sel C,shellDebt D V 3 (3*r) Y) ≤ 1 ∧ ∃T,StrongTerminal D V r T ∧ WeakArrival D V r δ (fullRowFloor q r) 1 C T)
+  limit : ∀T,∀F : Finset (Finset ℕ),(∀C ∈ F,WeakArrival D V r δ (fullRowFloor q r) 1 C T) →
+    F.card*fullRowFloor q r ≤δ*2
 
 theorem all_claims {D V q r target g mid top} (free : QFree D V q) (reg : OutEq r D V)
-    (sel : Selection D V q r 3 (3*r)) (ready : RoutingRoom q r V.card target)
+    (sel : Selection D V q r 3 (3 * r)) (ready : RoutingRoom q r V.card target)
     (move : TransferRoom q r V.card g mid top) :
     ∃t : Selection D V q r 3 (3*r),t.rep=sel.rep ∧ AssignmentLedger t (V.card-((r-1)+top)) := by
   classical
@@ -153,17 +153,17 @@ theorem all_claims {D V q r target g mid top} (free : QFree D V q) (reg : OutEq 
     obtain ⟨yk,id⟩ := mem_filter.mp ym
     exact none ⟨Y,ym,id ▸ primary Y yk cy,cy⟩
   · intro C cm bill
-    by_cases cy : ∃Y∈claims t C,¬QFree D (outN D V (t.rep Y)) (outN D V (t.rep Y)).card
+    by_cases cy : ∃Y ∈ claims t C,¬QFree D (outN D V (t.rep Y)) (outN D V (t.rep Y)).card
     · obtain ⟨Y,ym,no⟩ := cy
       obtain ⟨yk,mark⟩ := mem_filter.mp ym
       exact .inl ⟨Y,ym,mark ▸ primary Y yk no,no⟩
     push Not at cy
     obtain ⟨Y,only,yc,om,_,tiers⟩ := unpaid_acyclic free reg (by omega) t cm bill cy ready.cycle ready.close
       ready.space ready.distance ready.score ready.high
-    have yk : Y∈claims t C := only.symm ▸ mem_singleton_self Y
+    have yk : Y ∈ claims t C := only.symm ▸ mem_singleton_self Y
     have dag := cy Y yk
     have mul := Nat.mul_le_mul_left (r-q+1) (Nat.pow_le_pow_right (n:=2) (by decide) om)
-    have cap : (r-q+1)*2^(omissions D V C r)≤2*(r-q+1) := by simpa [Nat.mul_comm] using mul
+    have cap : (r-q+1)*2^(omissions D V C r) ≤ 2*(r-q+1) := by simpa [Nat.mul_comm] using mul
     have bounds := tiers.trans cap
     rw [←yc] at bounds
     have result := weak_row_chain free reg (by omega) t (mem_filter.mp yk).1 dag ready.cycle ready.close

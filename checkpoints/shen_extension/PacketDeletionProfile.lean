@@ -12,7 +12,7 @@ theorem deletion_profile {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSm
     {F B} (step : Boundary X F B)
     (least : ∀ M, Boundary X F M → (targets X.D X.V F B).card ≤ (targets X.D X.V F M).card)
     {H : Matrix X.V X.V ℝ} (inv : CommonInverse (realMatrix q (graph X.D (insert B F)) X.V) H)
-    (charge : ∀ a b : X.V, (a:ℕ)∈B → (b:ℕ)∈B → X.D a b=true → graph X.D F a b=false →
+    (charge : ∀ a b : X.V, (a:ℕ) ∈ B → (b:ℕ) ∈ B → X.D a b=true → graph X.D F a b=false →
       1 ≤ (q:ℝ)*H b a)
     (multi : 1 < (targets X.D X.V F B).card) :
     let P := added X.D F B
@@ -23,7 +23,7 @@ theorem deletion_profile {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSm
   intro P strict
   have cyc : Cycle X.D X.V q B := (mem_filter.mp step.1).2
   have enough : 1 < P.card := by simpa only [P,count cyc] using multi
-  have resolve {e f : ℕ × ℕ} (he : e∈P) (hf : f∈P) (ne : e ≠ f) (cross : f.1 ≠ e.2) :
+  have resolve {e f : ℕ × ℕ} (he : e ∈ P) (hf : f ∈ P) (ne : e ≠ f) (cross : f.1 ≠ e.2) :
       strict e := by
     obtain ⟨ab,bb,ed,off⟩ := mem_added.mp he
     obtain ⟨ib,jb,ij,miss⟩ := mem_added.mp hf

@@ -32,11 +32,11 @@ theorem prefix_bounds {q d k : ℕ} (hq : 3 ≤ q) (hd : 4 ≤ d) (hk : k < q) :
   have hqQ : (3 : ℚ) ≤ q := by exact_mod_cast hq
   have hkQ : (0 : ℚ) ≤ k := Nat.cast_nonneg k
   by_cases h : k + 1 < q
-  · rw [ballCount, if_pos h]
+  · rw [ballCount, ite_eq_left h]
     have hgap : (k : ℚ) + 2 ≤ q := by exact_mod_cast (show k + 2 ≤ q by omega)
     have hm := mul_le_mul_of_nonneg_right hgap (by linarith : (0 : ℚ) ≤ d)
     constructor <;> nlinarith [mul_nonneg hkQ (by linarith : (0 : ℚ) ≤ d)]
-  · rw [ballCount, if_neg h]
+  · rw [ballCount, ite_eq_right h]
     constructor
     · exact mul_pos (by linarith) (by linarith)
     · nlinarith
@@ -44,13 +44,13 @@ theorem prefix_bounds {q d k : ℕ} (hq : 3 ≤ q) (hd : 4 ≤ d) (hk : k < q) :
 theorem prefix_step_pos {q d k : ℕ} (hq : 3 ≤ q) (hd : 4 ≤ d) (hk : k + 1 < q) :
     ballCount q d k < ballCount q d (k + 1) := by
   have hdQ : (4 : ℚ) ≤ d := by exact_mod_cast hd
-  rw [ballCount, if_pos hk]
+  rw [ballCount, ite_eq_left hk]
   by_cases hn : k + 1 + 1 < q
-  · rw [ballCount, if_pos hn]
+  · rw [ballCount, ite_eq_left hn]
     push_cast
     nlinarith
   · have hqk : q = k + 2 := by omega
-    rw [ballCount, if_neg hn, hqk]
+    rw [ballCount, ite_eq_right hn, hqk]
     push_cast
     nlinarith
 
@@ -62,13 +62,13 @@ theorem strict_prefix_cut {q d k : ℕ} (hq : 3 ≤ q) (hd : 4 ≤ d)
       q * ballCount q d (k + 1) := by
   have hdQ : (4 : ℚ) ≤ d := by exact_mod_cast hd
   have hkQ : (1 : ℚ) ≤ k := by exact_mod_cast hk0
-  rw [ballCount, if_pos hk]
+  rw [ballCount, ite_eq_left hk]
   by_cases hn : k + 1 + 1 < q
-  · rw [ballCount, if_pos hn]
+  · rw [ballCount, ite_eq_left hn]
     push_cast
     nlinarith [mul_pos (by linarith : (0 : ℚ) < k) (by linarith : (0 : ℚ) < d)]
   · have hqk : q = k + 2 := by omega
-    rw [ballCount, if_neg hn, hqk]
+    rw [ballCount, ite_eq_right hn, hqk]
     push_cast
     have hprod := mul_le_mul_of_nonneg_left hdQ (by linarith : (0 : ℚ) ≤ k)
     nlinarith

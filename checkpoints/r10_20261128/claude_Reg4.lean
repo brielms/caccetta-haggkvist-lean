@@ -17,11 +17,11 @@ theorem wide_top_no_dip {D : CH.Digraph} {V : Finset ℕ} {q r k u : ℕ} (L : �
     (kr : k + 1 ≤ r)
     (depth : ∀ i, i ≤ k → ∀ x ∈ L i, Walk D V u x i)
     (size : ∀ i, 1 ≤ i → i < k → (L i).card = r) (wide : (L k).card ≤ r + 1)
-    (disj : Disjoint (L (k-1)) (L k))
+    (disj : Disjoint (L (k - 1)) (L k))
     (quota : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, 1 ≤ i → i ≤ k → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (pred : ∀ z ∈ L k, ∃ p ∈ L (k-1), D p z = true)
-    (dip : (L (k+1)).card + 2 ≤ r) : False := by
+    (pred : ∀ z ∈ L k, ∃ p ∈ L (k - 1), D p z = true)
+    (dip : (L (k + 1)).card + 2 ≤ r) : False := by
   have := ClaudeLawS.lawU_wide_top_payment L free sub r4 rq k2 kr depth size wide disj quota step pred
   omega
 

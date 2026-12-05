@@ -33,11 +33,11 @@ open Finset BRq2 BRq3 BR45 BRsGen SinkReturnAncestors SinkDepthReturn FlatPersis
 theorem keep_after_wide {D V q r g} (L : ℕ → Finset ℕ) (free : QFree D V q)
     (three : 3 ≤ r) (hq : r + 2 ≤ q) (route : (r + 2) / 2 + g + 2 ≤ q) (g1 : 1 ≤ g)
     (sub : ∀ i, L i ⊆ V) (size : ∀ i, i < g → (L i).card = r)
-    (apart : ∀ i, i + 1 < g → Disjoint (L i) (L (i+1)))
-    (wide : (L g).card = r + 1) (flat1 : (L (g+1)).card = r)
+    (apart : ∀ i, i + 1 < g → Disjoint (L i) (L (i + 1)))
+    (wide : (L g).card = r + 1) (flat1 : (L (g + 1)).card = r)
     (quota : ∀ i, i ≤ g + 1 → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, i ≤ g + 1 → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (par : ∀ x ∈ L g, ∃ p ∈ L (g-1), D p x = true) :
+    (par : ∀ x ∈ L g, ∃ p ∈ L (g - 1), D p x = true) :
     ∀ x ∈ L (g+1), outN D V x ⊆ L (g+1) ∪ L (g+2) := by
   classical
   have hr : 0 < r := by omega
@@ -285,12 +285,12 @@ theorem keep_after_wide {D V q r g} (L : ℕ → Finset ℕ) (free : QFree D V q
 theorem wide_two_flat_false {D V q r g} (L : ℕ → Finset ℕ) (free : QFree D V q)
     (five : 5 ≤ r) (hq : r + 2 ≤ q) (route : (r + 2) / 2 + g + 3 ≤ q) (g1 : 1 ≤ g)
     (sub : ∀ i, L i ⊆ V) (size : ∀ i, i < g → (L i).card = r)
-    (apart : ∀ i, i + 1 < g → Disjoint (L i) (L (i+1)))
-    (wide : (L g).card = r + 1) (flat1 : (L (g+1)).card = r) (flat2 : (L (g+2)).card = r)
-    (dip : (L (g+3)).card + 1 ≤ r)
+    (apart : ∀ i, i + 1 < g → Disjoint (L i) (L (i + 1)))
+    (wide : (L g).card = r + 1) (flat1 : (L (g + 1)).card = r) (flat2 : (L (g + 2)).card = r)
+    (dip : (L (g + 3)).card + 1 ≤ r)
     (quota : ∀ i, i ≤ g + 2 → ∀ v ∈ L i, r ≤ (outN D V v).card)
     (step : ∀ i, i ≤ g + 2 → ∀ v ∈ L i, ∀ x ∈ outN D V v, ∃ j, j ≤ i + 1 ∧ x ∈ L j)
-    (par : ∀ x ∈ L g, ∃ p ∈ L (g-1), D p x = true) : False := by
+    (par : ∀ x ∈ L g, ∃ p ∈ L (g - 1), D p x = true) : False := by
   classical
   have hr : 0 < r := by omega
   have hq' : r < q := by omega

@@ -11,7 +11,7 @@ def FreeRise {D : CH.Digraph} {V : Finset ℕ} (w : ℕ → ℚ) (ell : ℕ) (x 
     padicNorm ell (gap w x) < padicNorm ell (gap w y)
 
 private theorem dominant_difference {ell : ℕ} [Fact ell.Prime] {a b : ℚ}
-    (smaller : padicNorm ell (a-b) < padicNorm ell a) : padicNorm ell b = padicNorm ell a := by
+    (smaller : padicNorm ell (a - b) < padicNorm ell a) : padicNorm ell b = padicNorm ell a := by
   have sum := padicNorm.add_eq_max_of_ne (p := ell) (q := -(a-b)) (r := a)
     (by simpa only [padicNorm.neg] using smaller.ne)
   rw [padicNorm.neg,max_eq_right smaller.le,show -(a-b)+a=b by ring] at sum
@@ -131,7 +131,7 @@ theorem fixed_remainder {q ell : ℕ} [Fact ell.Prime] (dv : ell ∣ q) {D V w c
     (flat : ∀ a ∈ V, WeightedSD.row q D V w a = c) {a b}
     (av : a ∈ V) (bv : b ∈ V) (diff : w a ≠ w b)
     (bound : ∀ i ∈ exclusive D V a b, ∀ j ∈ exclusive D V b a,
-       padicNorm ell (w i-w j) ≤ padicNorm ell (gap w (a,b)))
+       padicNorm ell (w i - w j) ≤ padicNorm ell (gap w (a, b)))
     (m : Matching (exclusive D V a b) (exclusive D V b a)) :
     padicNorm ell (gap w (a,b)) = padicNorm ell ((q : ℚ)*remainder m w) := by
   classical

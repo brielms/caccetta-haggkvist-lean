@@ -52,7 +52,7 @@ theorem tight_rows_of_lower_regular {q d : ℕ} {E : CH.Digraph} {U : Finset ℕ
     (law : ∀ W ⊆ U, W.card + 1 = U.card → (∀ x ∈ W, d ≤ (outN E W x).card) →
       ∀ x ∈ W, (outN E W x).card = d)
     (deg : ∀ x ∈ U, d ≤ (outN E U x).card)
-    (few : (U.filter (fun x => (outN E U x).card = d)).card * (d+1) < U.card) :
+    (few : (U.filter (fun x => (outN E U x).card = d)).card * (d + 1) < U.card) :
     d + 1 ≤ (U.filter (fun x => (outN E U x).card = d)).card := by
   classical
   set S := U.filter (fun x => (outN E U x).card = d) with hS
@@ -103,7 +103,7 @@ theorem tight_rows_of_lower_regular {q d : ℕ} {E : CH.Digraph} {U : Finset ℕ
 
 /-- (F1) Out-regularity on `q*d+1` vertices gives three tight rows on `q*d+2` vertices (`q ≥ 3`, `d ≥ 2`). -/
 theorem qThreeTight_of_lowerRegular {q d : ℕ} (hq : 3 ≤ q) (hd : 2 ≤ d)
-    (reg : ∀ (E : CH.Digraph) (W : Finset ℕ), QFree E W q → W.card = q*d+1 →
+    (reg : ∀ (E : CH.Digraph) (W : Finset ℕ), QFree E W q → W.card = q * d + 1 →
       (∀ x ∈ W, d ≤ (outN E W x).card) → ∀ x ∈ W, (outN E W x).card = d) :
     QThreeTight q d := by
   intro E U free size deg
@@ -123,7 +123,7 @@ theorem threeTight_of_boundaryRegular {d : ℕ} (hd : 1 ≤ d) (reg : BoundaryRe
 
 /-- (F1) Out-regularity on `q*d+1` vertices gives two tight rows on `q*d+2` vertices (`q ≥ 2`, `d ≥ 1`). -/
 theorem qTwoTight_of_lowerRegular {q d : ℕ} (hq : 2 ≤ q) (hd : 1 ≤ d)
-    (reg : ∀ (E : CH.Digraph) (W : Finset ℕ), QFree E W q → W.card = q*d+1 →
+    (reg : ∀ (E : CH.Digraph) (W : Finset ℕ), QFree E W q → W.card = q * d + 1 →
       (∀ x ∈ W, d ≤ (outN E W x).card) → ∀ x ∈ W, (outN E W x).card = d) :
     QTwoTight q d := by
   intro E U free size deg
@@ -254,40 +254,40 @@ theorem boundaryNoPrivate_of_boundaryHub {d : ℕ} (hd : d ≠ 1) (hub : Boundar
   boundaryNoPrivate_of_inRegular hd (inRegular_of_boundaryHub hub)
 
 /-- (F3) Under the hub law the exact-cost disjunct of `Alternatives` is impossible. -/
-theorem middle_false_of_boundaryHub {d : ℕ} {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
+theorem middle_false_of_boundaryHub {d : ℕ} {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
     (hub : BoundaryHub d) :
     ¬ ∃ (P : Origin 3 (d+1)) (v : ℕ) (t : State), P.V.card=O.V.card ∧
-      MaximalReturns 3 P.G P.V ∧ v∈P.V ∧ t.U=P.V.erase v ∧
+      MaximalReturns 3 P.G P.V ∧ v ∈ P.V ∧ t.U=P.V.erase v ∧
       Reach (RStep 3 (d+1)) P.init t ∧ total (d+1) t.H t.U=1 :=
   middle_false_of_boundaryRegular fr (boundaryRegular_of_boundaryHub hub)
 
 /-- (F3) For `d ≥ 2`, the hub law excludes overshoot one. -/
 theorem top_overshoot_one_false_of_boundaryHub {d : ℕ} (hd : 2 ≤ d) (hub : BoundaryHub d)
-    {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
-    (small : total (d+1) st.H st.U < d+1)
-    (excess : O.V.card + 1 = st.U.card + total (d+1) st.H st.U) : False :=
+    {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
+    (small : total (d + 1) st.H st.U < d + 1)
+    (excess : O.V.card + 1 = st.U.card + total (d + 1) st.H st.U) : False :=
   top_overshoot_one_false hd (threeTight_of_boundaryRegular (by omega) (boundaryRegular_of_boundaryHub hub))
     (boundaryNoPrivate_of_boundaryHub (by omega) hub) fr small excess
 
 /-- (F3) For `d ≥ 2`, under the hub law every positive overshoot is at least two. -/
 theorem overshoot_ge_two_of_boundaryHub {d : ℕ} (hd : 2 ≤ d) (hub : BoundaryHub d)
-    {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
-    (small : total (d+1) st.H st.U < d+1) {g : ℕ} (positive : 0 < g)
-    (gap : O.V.card + g = st.U.card + total (d+1) st.H st.U) : 2 ≤ g :=
+    {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
+    (small : total (d + 1) st.H st.U < d + 1) {g : ℕ} (positive : 0 < g)
+    (gap : O.V.card + g = st.U.card + total (d + 1) st.H st.U) : 2 ≤ g :=
   overshoot_ge_two hd (threeTight_of_boundaryRegular (by omega) (boundaryRegular_of_boundaryHub hub))
     (boundaryNoPrivate_of_boundaryHub (by omega) hub) fr small positive gap
 
 /-- (F3) For `d ≥ 2`, under the hub law the third disjunct of `Alternatives` holds with `2 ≤ g`. -/
 theorem third_disjunct_two_of_boundaryHub {d : ℕ} (hd : 2 ≤ d) (hub : BoundaryHub d)
-    {O : Origin 3 (d+1)} {st : State} (fr : Frontier O st)
-    (third : total (d+1) st.H st.U<d+1 ∧ ∃ g e, 0<g ∧
+    {O : Origin 3 (d + 1)} {st : State} (fr : Frontier O st)
+    (third : total (d + 1) st.H st.U < d + 1 ∧ ∃ g e, 0 < g ∧
+      O.V.card + e = 3*(d + 1) ∧ O.V.card + g = st.U.card + total (d + 1) st.H st.U ∧
+      let t := (st.U.filter (fun u => 0 < cost (d + 1) st.H st.U u)).card
+      total (d + 1) st.H st.U + t * t+t*e ≤ t * (3 + 2 * g)) :
+    total (d+1) st.H st.U<d+1 ∧ ∃ g e, 2 ≤ g ∧
       O.V.card+e=3*(d+1) ∧ O.V.card+g=st.U.card+total (d+1) st.H st.U ∧
       let t := (st.U.filter (fun u => 0<cost (d+1) st.H st.U u)).card
-      total (d+1) st.H st.U+t*t+t*e≤t*(3+2*g)) :
-    total (d+1) st.H st.U<d+1 ∧ ∃ g e, 2≤g ∧
-      O.V.card+e=3*(d+1) ∧ O.V.card+g=st.U.card+total (d+1) st.H st.U ∧
-      let t := (st.U.filter (fun u => 0<cost (d+1) st.H st.U u)).card
-      total (d+1) st.H st.U+t*t+t*e≤t*(3+2*g) :=
+      total (d+1) st.H st.U+t*t+t*e ≤ t*(3+2*g) :=
   third_disjunct_two hd (threeTight_of_boundaryRegular (by omega) (boundaryRegular_of_boundaryHub hub))
     (boundaryNoPrivate_of_boundaryHub (by omega) hub) fr third
 

@@ -50,8 +50,8 @@ theorem law_of_quadratic_density {A : I → I → Prop} {l h s : ℝ}
     {p d e : I → ℝ} (hp : p ∈ simplex) (hd : d ∈ simplex) (he : e ∈ simplex)
     (lo : 0 ≤ s) (hi : s ≤ 1)
     (left : ∀ z, 0 ≤ col (payoffEntry A l) p z)
-    (cross₁ : ∀ z, 0 ≤ 2*col (payoffEntry A l) d z + col (payoffEntry A h) p z)
-    (cross₂ : ∀ z, 0 ≤ col (payoffEntry A l) e z + 2*col (payoffEntry A h) d z)
+    (cross₁ : ∀ z, 0 ≤ 2 * col (payoffEntry A l) d z + col (payoffEntry A h) p z)
+    (cross₂ : ∀ z, 0 ≤ col (payoffEntry A l) e z + 2 * col (payoffEntry A h) d z)
     (right : ∀ z, 0 ≤ col (payoffEntry A h) e z) : Law A ((1-s)*l+s*h) := by
   apply (law_iff_dual _ _).mpr
   refine ⟨mix s (mix s p d) (mix s d e),

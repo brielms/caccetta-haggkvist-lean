@@ -80,7 +80,7 @@ theorem cycle_rotations {D V q L a b} (cy : Cycle D V q L) (ha : a ∈ L) (hb : 
   exact (aux i).1
 
 theorem period_gcd {α : Type*} {f : ℕ → α} {k m : ℕ}
-    (pk : ∀ i, f (i+k) = f i) (pm : ∀ i, f (i+m) = f i) :
+    (pk : ∀ i, f (i + k) = f i) (pm : ∀ i, f (i + m) = f i) :
     ∀ i, f (i+Nat.gcd k m) = f i := by
   let shift (g : ℕ → α) := fun i => g (i+1)
   have calcShift (n i) : (shift^[n] f) i = f (i+n) := by
@@ -102,7 +102,7 @@ def cycleWord (D : CH.Digraph) (V : Finset ℕ) (w : ℕ → ℚ) (a s : ℕ) :
 
 theorem tied_cycle_word {D V q L a b} (hq : 1 ≤ q) (free : QFree D V q)
     (cy : Cycle D V q L) (ha : a ∈ L) (hb : b ∈ L) (ne : a ≠ b) (w : ℕ → ℚ)
-    (tied : ∀ y, Compared D V (a,b) y → w y.1 = w y.2 ∧
+    (tied : ∀ y, Compared D V (a, b) y → w y.1 = w y.2 ∧
       (outN D V y.1).card = (outN D V y.2).card ∧
       ∃ v > (0 : ℚ), ∀ i ∈ exclusive D V y.1 y.2 ∪ exclusive D V y.2 y.1, w i = v) :
     let s := fun i => (nextOn D L)^[i] a

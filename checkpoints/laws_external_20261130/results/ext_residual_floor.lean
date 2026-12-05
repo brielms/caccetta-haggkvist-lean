@@ -20,8 +20,8 @@ def WidthCut (q r k e : ℕ) (w : ℕ → ℕ) : Prop :=
 
 theorem cut_sound {D : CH.Digraph} {V : Finset ℕ} {u q r k e : ℕ}
     (free : QFree D V q) (hu : u ∈ V) (deg : ∀ v ∈ V, r ≤ (outN D V v).card)
-    (r3 : 3 ≤ r) (rq : r ≤ q) (kq : k+2 ≤ q)
-    (nq : (bfs D V u (k+1)).card ≤ 2*q) (safe : 1 ≤ e ∨ (bfs D V u (k+1)).card ≤ q)
+    (r3 : 3 ≤ r) (rq : r ≤ q) (kq : k + 2 ≤ q)
+    (nq : (bfs D V u (k + 1)).card ≤ 2 * q) (safe : 1 ≤ e ∨ (bfs D V u (k + 1)).card ≤ q)
     (cut : WidthCut q r k e (fun i => (bfs D V u i).card)) :
     r ≤ (bfs D V u (k+2)).card+e := by
   rcases cut with ⟨p,d,b,p1,pk,positive,d2,dr,win,bq,hn,cut⟩ |

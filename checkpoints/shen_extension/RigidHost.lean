@@ -38,10 +38,10 @@ structure Rigid (D : CH.Digraph) (V : Finset ℕ) (q s i : ℕ) : Prop where
   outer : ∀ v ∈ V, (ball D V v (i+1)).card = s*(i+1)
 
 /-- **Instance.** The fifth-strip top order is rigid. -/
-theorem rigid_of_top {a : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a) (tc : Top a ((2*a+7)*(a+7)))
-    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2*a+7))
-    (degree : ∀ v ∈ V, a+7 ≤ (outN D V v).card)
-    (size : V.card = (2*a+7)*(a+7)) : Rigid D V (2*a+7) (a+7) (a+3) := by
+theorem rigid_of_top {a : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a) (tc : Top a ((2 * a + 7) * (a + 7)))
+    {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V (2 * a + 7))
+    (degree : ∀ v ∈ V, a + 7 ≤ (outN D V v).card)
+    (size : V.card = (2 * a + 7) * (a + 7)) : Rigid D V (2*a+7) (a+7) (a+3) := by
   have rig := top_rigid ha L tc free degree size
   refine ⟨free, by omega, degree, size, ?_, fun v hv => (rig v hv).1,
     fun v hv => (rig v hv).2⟩
@@ -219,7 +219,7 @@ theorem stuck_row_iff (R : Rigid D V q s i) {z v : ℕ} (hz : z ∈ V) (hv : v �
 /-- **Stuck rows.** If `d(v,z) ≥ i + 3` for a row `v` of `layer i z` (`1 ≤ i`), all heads of
 `v` lie in `ball z i` and at least one lies in `ball z (i-1)`. -/
 theorem stuck_row_heads (R : Rigid D V q s i) (hi : 1 ≤ i) {z v : ℕ} (hz : z ∈ V)
-    (hv : v ∈ layer D V i z) (stuck : z ∉ ball D V v (i+2)) :
+    (hv : v ∈ layer D V i z) (stuck : z ∉ ball D V v (i + 2)) :
     outN D V v ⊆ ball D V z i ∧ ∃ h ∈ outN D V v, h ∈ ball D V z (i-1) := by
   have hvV : v ∈ V := ball_subset (mem_layer.mp hv).1
   have sub : outN D V v ⊆ ball D V z i := by
@@ -277,7 +277,7 @@ theorem addArc_walk {x t : ℕ} {a b m : ℕ} (w : Walk (addArc D x t) V a b m) 
     · exact Or.inr ⟨m1+1, m2, by omega, wt, .step hc hac wa⟩
 
 theorem addArc_free {q x t : ℕ} (hx : x ∈ V) (free : QFree D V q)
-    (far : x ∉ ball D V t (q-1)) : QFree (addArc D x t) V q := by
+    (far : x ∉ ball D V t (q - 1)) : QFree (addArc D x t) V q := by
   intro a ℓ h1 h2 w
   rcases addArc_walk w with wD | ⟨m1, m2, e, wt, wa⟩
   · exact free a ℓ h1 h2 wD
@@ -296,7 +296,7 @@ theorem swap_le_addArc {x y t : ℕ} : ∀ a b, swap D x y t a b = true → addA
 
 /-- **Swap keeps `q`-freeness** when `x` is not within `q - 1` of `t`. -/
 theorem swap_free {q x y t : ℕ} (hx : x ∈ V) (free : QFree D V q)
-    (far : x ∉ ball D V t (q-1)) : QFree (swap D x y t) V q :=
+    (far : x ∉ ball D V t (q - 1)) : QFree (swap D x y t) V q :=
   qfree_sub swap_le_addArc (addArc_free hx free far)
 
 theorem outN_swap_other {x y t v : ℕ} (e : v ≠ x) : outN (swap D x y t) V v = outN D V v := by
@@ -330,10 +330,10 @@ theorem swap_degree {s x y t : ℕ} (ht : t ∈ V) (hxt : D x t = false) (hy : y
   · rw [outN_swap_other e]; exact degree v hv
 
 /-- **The swapped fifth-strip top host is rigid again.** -/
-theorem rigid_swap_of_top {a : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a) (tc : Top a ((2*a+7)*(a+7)))
-    (free : QFree D V (2*a+7)) (degree : ∀ v ∈ V, a+7 ≤ (outN D V v).card)
-    (size : V.card = (2*a+7)*(a+7)) {x y t : ℕ} (hx : x ∈ V) (ht : t ∈ V)
-    (hxt : D x t = false) (hy : y ∈ outN D V x) (far : x ∉ ball D V t (2*a+7-1)) :
+theorem rigid_swap_of_top {a : ℕ} (ha : 2 ≤ a) (L : LedgerFloors a) (tc : Top a ((2 * a + 7) * (a + 7)))
+    (free : QFree D V (2 * a + 7)) (degree : ∀ v ∈ V, a + 7 ≤ (outN D V v).card)
+    (size : V.card = (2 * a + 7) * (a + 7)) {x y t : ℕ} (hx : x ∈ V) (ht : t ∈ V)
+    (hxt : D x t = false) (hy : y ∈ outN D V x) (far : x ∉ ball D V t (2 * a + 7-1)) :
     Rigid (swap D x y t) V (2*a+7) (a+7) (a+3) :=
   rigid_of_top ha L tc (swap_free hx free far) (swap_degree ht hxt hy degree) size
 
@@ -395,8 +395,8 @@ theorem transfer_order {D : CH.Digraph} {V S : Finset ℕ} {q s t L : ℕ} (free
 /-- **Route (v) closes the fifth-strip top order** (any parity, `a ≥ 1`, no rigidity used) once
 a set `S` of at least `q` labels is found that no outside vertex heads twice. -/
 theorem fifth_top_false_of_sparse {a : ℕ} (ha : 1 ≤ a) {D : CH.Digraph} {V S : Finset ℕ}
-    (free : QFree D V (2*a+7)) (degree : ∀ v ∈ V, a+7 ≤ (outN D V v).card)
-    (size : V.card = (2*a+7)*(a+7)) (hS : S ⊆ V) (big : 2*a+7 ≤ S.card)
+    (free : QFree D V (2 * a + 7)) (degree : ∀ v ∈ V, a + 7 ≤ (outN D V v).card)
+    (size : V.card = (2 * a + 7) * (a + 7)) (hS : S ⊆ V) (big : 2 * a + 7 ≤ S.card)
     (ne : (V \ S).Nonempty) (few : ∀ w ∈ V \ S, (outN D V w ∩ S).card ≤ 1) : False := by
   have h := transfer_order (t := 1) free degree hS ne few (low_order ha)
   have e : (2*a+7)*(a+7) = (2*a+7)*(a+6) + (2*a+7) := by ring
@@ -408,7 +408,7 @@ theorem fifth_top_false_of_sparse {a : ℕ} (ha : 1 ≤ a) {D : CH.Digraph} {V S
 root has all of its first `i` layers of width at most `s`. Equivalently, every root has a layer
 of width `≥ s + 1` among its first `i` layers. -/
 theorem narrow_root_false {D : CH.Digraph} {V : Finset ℕ} {q s i : ℕ} (R : Rigid D V q s i)
-    (hs : 0 < s) (hsq : s < q) (height : s/2 + i ≤ q) (hi : 1 ≤ i) {y : ℕ} (hy : y ∈ V)
+    (hs : 0 < s) (hsq : s < q) (height : s / 2 + i ≤ q) (hi : 1 ≤ i) {y : ℕ} (hy : y ∈ V)
     (narrow : ∀ j, 1 ≤ j → j ≤ i → (layer D V j y).card ≤ s) : False := by
   have up : ∀ k ≤ i, (ball D V y k).card ≤ s*k + 1 := by
     intro k
@@ -427,7 +427,7 @@ theorem narrow_root_false {D : CH.Digraph} {V : Finset ℕ} {q s i : ℕ} (R : R
 
 /-- **Seymour's tight root** for even `i = 2k`: some root has an exact `k`-ball. -/
 theorem seymour_tight_root {D : CH.Digraph} {V : Finset ℕ} {q s i k : ℕ} (R : Rigid D V q s i)
-    (hk : i = 2*k) (ne : V.Nonempty) : ∃ y ∈ V, (ball D V y k).card = s*k + 1 := by
+    (hk : i = 2 * k) (ne : V.Nonempty) : ∃ y ∈ V, (ball D V y k).card = s*k + 1 := by
   by_contra h
   push Not at h
   have h2 := reach_seymour (k := k) (f := s*k+2) (A := s*i+1) R.free (by rw [R.odd]; omega) ne

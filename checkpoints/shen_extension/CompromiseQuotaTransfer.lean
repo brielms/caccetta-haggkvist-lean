@@ -7,17 +7,17 @@ open Finset BRq2 BRq3 BR45 BypassRepair CHRuleCatalog ProjectedQuotaTransfer
 
 /-- A local compromise theorem supplies its own degree and score.
 The consumer accepts the same lower-quota premise in both orientations. -/
-def LowerTest {V : Type} (N : V→Finset V) [DecidableEq V] (d : ℕ) : Prop :=
-  ∀S : Finset V,∀k,S.Nonempty → 1≤k → k<d →
-    (∀v∈S,k≤(N v∩S).card) → 3*k<S.card
+def LowerTest {V : Type} (N : V → Finset V) [DecidableEq V] (d : ℕ) : Prop :=
+  ∀S : Finset V,∀k,S.Nonempty → 1 ≤ k → k<d →
+    (∀v ∈ S,k ≤ (N v∩S).card) → 3*k<S.card
 
 def Supplier (d b : ℕ) : Prop :=
   ∀ {V : Type} [Fintype V] [DecidableEq V] (A : V→V→Prop) [DecidableRel A],
     (∀v,¬A v v) → (∀u v,A u v → ¬A v u) → (∀u v w,A u v → A v w → ¬A w u) →
     LowerTest (CH.CompromiseSeven.outN A) d → LowerTest (CH.CompromiseSeven.inN A) d →
     (∀v,(CH.CompromiseSeven.outN A v).card=d) →
-    (∃v,(CH.CompromiseSeven.outN A v).card≤(CH.CompromiseSeven.second A v).card) →
-    ∃v,b≤(CH.CompromiseSeven.second A v).card+(CH.CompromiseSeven.inN A v).card
+    (∃v,(CH.CompromiseSeven.outN A v).card ≤ (CH.CompromiseSeven.second A v).card) →
+    ∃v,b ≤ (CH.CompromiseSeven.second A v).card+(CH.CompromiseSeven.inN A v).card
 
 structure Certificate where
   degree : ℕ
@@ -48,12 +48,12 @@ private theorem measured {D : CH.Digraph} {U : Finset ℕ} (S : Finset ↥U) (v 
       exact mem_image.mpr ⟨a,mem_inter.mpr ⟨(by simpa using (show adjacency D U v a from edge)),am⟩,rfl⟩
   rw [←sets,card_image_of_injective _ Subtype.val_injective]
 
-theorem test_subsets {D U q d} (free : QFree D U q) (cut : 3≤q)
-    (lower : ∀k,0<k → k<d → NoHost q k) : LowerTest (CH.CompromiseSeven.outN (adjacency D U)) d := by
+theorem test_subsets {D U q d} (free : QFree D U q) (cut : 3 ≤ q)
+    (lower : ∀ k, 0 < k → k < d → NoHost q k) : LowerTest (CH.CompromiseSeven.outN (adjacency D U)) d := by
   classical
   intro S k live pos small paid
   by_contra! size
-  have room : (S.image Subtype.val).card≤q*k := by
+  have room : (S.image Subtype.val).card ≤ q*k := by
     rw [card_image_of_injective _ Subtype.val_injective]
     exact size.trans (Nat.mul_le_mul_right k cut)
   apply lower k pos small D (S.image Subtype.val) (live.image _) room (free.mono_set ?_)
@@ -64,10 +64,10 @@ theorem test_subsets {D U q d} (free : QFree D U q) (cut : 3≤q)
     obtain ⟨v,_,rfl⟩ := mem_image.mp wm
     exact v.property
 
-private theorem order_from_score {V : Type} [Fintype V] [DecidableEq V] {A : V→V→Prop} [DecidableRel A]
-    {v d b} (lo : ∀u,¬A u u) (di : ∀u v,A u v → ¬A v u)
-    (tri : ∀u v w,A u v → A v w → ¬A w u) (deg : (CH.CompromiseSeven.outN A v).card=d)
-    (score : b≤(CH.CompromiseSeven.second A v).card+(CH.CompromiseSeven.inN A v).card) :
+private theorem order_from_score {V : Type} [Fintype V] [DecidableEq V] {A : V → V → Prop} [DecidableRel A]
+    {v d b} (lo : ∀ u, ¬A u u) (di : ∀ u v, A u v → ¬A v u)
+    (tri : ∀ u v w, A u v → A v w → ¬A w u) (deg : (CH.CompromiseSeven.outN A v).card = d)
+    (score : b ≤ (CH.CompromiseSeven.second A v).card + (CH.CompromiseSeven.inN A v).card) :
     d+b<Fintype.card V := by
   classical
   have pair : Disjoint (CH.CompromiseSeven.outN A v) (CH.CompromiseSeven.inN A v) :=
@@ -79,7 +79,7 @@ private theorem order_from_score {V : Type} [Fintype V] [DecidableEq V] {A : V�
     intro a am s
     obtain ⟨_,_,w,vw,wa⟩ := (CH.CompromiseSeven.mem_second A v a).mp s
     exact tri v w a vw wa (by simpa using am)
-  have nv : v∉CH.CompromiseSeven.outN A v∪CH.CompromiseSeven.inN A v∪CH.CompromiseSeven.second A v := by simp [lo]
+  have nv : v ∉ CH.CompromiseSeven.outN A v∪CH.CompromiseSeven.inN A v∪CH.CompromiseSeven.second A v := by simp [lo]
   have card := card_le_card (subset_univ (insert v (CH.CompromiseSeven.outN A v∪CH.CompromiseSeven.inN A v∪CH.CompromiseSeven.second A v)))
   rw [card_insert_of_notMem nv,card_union_of_disjoint (disjoint_union_left.mpr ⟨os,ins⟩),
     card_union_of_disjoint pair,deg,card_univ] at card
@@ -87,10 +87,10 @@ private theorem order_from_score {V : Type} [Fintype V] [DecidableEq V] {A : V�
 
 /-- On an exact-degree carrier the compromise witness is a physical row
 with its own native parents and two-step destinations. -/
-theorem on_exact {q d b E U} (rule : Supplier d b) (cut : 3≤q)
-    (lower : ∀k,0<k → k<d → NoHost q k) (safe : QFree E U q)
+theorem on_exact {q d b E U} (rule : Supplier d b) (cut : 3 ≤ q)
+    (lower : ∀ k, 0 < k → k < d → NoHost q k) (safe : QFree E U q)
     (live : U.Nonempty) (reg : OutEq d E U) :
-    ∃v∈U,b≤(ShenSeymour.second E U v).card+(inN E U v).card ∧ d+b<U.card := by
+    ∃v ∈ U,b ≤ (ShenSeymour.second E U v).card+(inN E U v).card ∧ d+b<U.card := by
   classical
   let A := adjacency E U
   have lo (x : ↥U) : ¬A x x := loopfree safe (by omega) x.property
@@ -106,7 +106,7 @@ theorem on_exact {q d b E U} (rule : Supplier d b) (cut : 3≤q)
   obtain ⟨y,good⟩ := OAI.SeymourSecondNeighborhood.exists_goodVertex A ⟨lo,fun {x y}=>di x y⟩
   have first : OAI.SeymourSecondNeighborhood.firstNeighbors A y=CH.CompromiseSeven.outN A y := by ext; simp
   have second : OAI.SeymourSecondNeighborhood.secondNeighbors A y=CH.CompromiseSeven.second A y := by ext; simp
-  change (OAI.SeymourSecondNeighborhood.firstNeighbors A y).card≤(OAI.SeymourSecondNeighborhood.secondNeighbors A y).card at good
+  change (OAI.SeymourSecondNeighborhood.firstNeighbors A y).card ≤ (OAI.SeymourSecondNeighborhood.secondNeighbors A y).card at good
   rw [first,second] at good
   obtain ⟨v,high⟩ := rule A lo di tri (test_subsets safe cut lower)
     (test_subsets safe.reverse cut lower) row ⟨y,good⟩
@@ -127,8 +127,8 @@ theorem on_exact {q d b E U} (rule : Supplier d b) (cut : 3≤q)
   refine ⟨v,v.property,?_,by simpa using order_from_score lo di tri (row v) high⟩
   rwa [←images,card_image_of_injective _ Subtype.val_injective,←inc]
 
-theorem apply_supplier {q d b} (rule : Supplier d b) (cut : 3≤q) (positive : 0<d)
-    (lower : ∀k,0<k → k<d → NoHost q k) : GuardedFamilyRules.OrderBound q d (d+b) := by
+theorem apply_supplier {q d b} (rule : Supplier d b) (cut : 3 ≤ q) (positive : 0 < d)
+    (lower : ∀ k, 0 < k → k < d → NoHost q k) : GuardedFamilyRules.OrderBound q d (d+b) := by
   refine ⟨by omega,?_⟩
   intro D U free live degree
   obtain ⟨E,sub,reg⟩ := exists_outEq degree
@@ -137,7 +137,7 @@ theorem apply_supplier {q d b} (rule : Supplier d b) (cut : 3≤q) (positive : 0
 
 theorem recorded_bound {p : Input} (bad : Bad p) :
     GuardedFamilyRules.OrderBound (cutoff p) recorded.degree (recorded.degree+recorded.score) := by
-  have room : recorded.degree≤projectionFloor := by decide
+  have room : recorded.degree ≤ projectionFloor := by decide
   have cut := (remaining_from_run p bad).1
   exact apply_supplier recorded.rule cut (by decide) fun k _ hk=>available_lower_hosts bad k (hk.trans_le room)
 

@@ -26,26 +26,26 @@ theorem inverse_accounts {q n} (X : Model q n) {H : Matrix X.V X.V ℝ}
 
 /-- No head-to-parent walk may have length at most q-2. The walk may use
 the whole source, so the restriction also holds in every puncture. -/
-theorem far_parent {q n} (X : Model q n) (hq : 2≤q) (a h t : X.V)
-    (head : X.D a h=true) (parent : X.D t a=true) :
-    t.val∉ball X.D X.V h (q-2) := by
+theorem far_parent {q n} (X : Model q n) (hq : 2 ≤ q) (a h t : X.V)
+    (head : X.D a h = true) (parent : X.D t a = true) :
+    t.val ∉ ball X.D X.V h (q-2) := by
   rintro hit
   obtain ⟨_,k,bound,path⟩ := mem_ball.mp hit
   exact X.free a (k+1+1) (by omega) (by omega) (.step h.property head (path.snoc a.property parent))
 
 /-- The row price outside the (q-2)-step reach of all heads pays the
 entire mass plus one, less the root diagonal. -/
-theorem far_mass {q n} (X : Model q n) (hq : 2≤q) {H : Matrix X.V X.V ℝ}
+theorem far_mass {q n} (X : Model q n) (hq : 2 ≤ q) {H : Matrix X.V X.V ℝ}
     (inv : CommonInverse (realMatrix q X.D X.V) H) (a : X.V) :
-    let far := univ.filter (fun t : X.V => ∀h : X.V,X.D a h=true → t.val∉ball X.D X.V h (q-2))
-    (∑j,H a j)+1 ≤ H a a + q*(∑t∈far,H a t) := by
+    let far := univ.filter (fun t : X.V => ∀h : X.V,X.D a h=true → t.val ∉ ball X.D X.V h (q-2))
+    (∑j,H a j)+1 ≤ H a a + q*(∑t ∈ far,H a t) := by
   classical
   intro far
   rw [←(inverse_accounts X inv a).2]
   apply add_le_add_right
   apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
   rw [show (∑j : X.V,if X.D j a=true then H a j else 0) =
-    ∑j∈univ.filter (fun j : X.V => X.D j a=true),H a j by rw [sum_filter]]
+    ∑j ∈ univ.filter (fun j : X.V => X.D j a=true),H a j by rw [sum_filter]]
   apply sum_le_sum_of_subset_of_nonneg
   · intro t ht
     exact mem_filter.mpr ⟨mem_univ _,fun h ah => far_parent X hq a h t ah (mem_filter.mp ht).2⟩
@@ -56,12 +56,12 @@ theorem far_mass {q n} (X : Model q n) (hq : 2≤q) {H : Matrix X.V X.V ℝ}
 
 /-- The exceptional tail has zero diagonal in the native inverse.
 The puncture probability vector has surplus at that tail alone. -/
-theorem zero_diagonal {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
+theorem zero_diagonal {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
     {F B} (step : SharedArcBarrier.Boundary X F B)
-    (least : ∀M,SharedArcBarrier.Boundary X F M →
-      (SharedArcBarrier.targets X.D X.V F B).card≤(SharedArcBarrier.targets X.D X.V F M).card)
-    (multi : 1<(SharedArcBarrier.targets X.D X.V F B).card) {a b : X.V}
-    (tested : SharedArcComponentExchange.Fresh X F (a,b))
+    (least : ∀ M, SharedArcBarrier.Boundary X F M →
+      (SharedArcBarrier.targets X.D X.V F B).card ≤ (SharedArcBarrier.targets X.D X.V F M).card)
+    (multi : 1 < (SharedArcBarrier.targets X.D X.V F B).card) {a b : X.V}
+    (tested : SharedArcComponentExchange.Fresh X F (a, b))
     (no : ¬SharedArcReachMargin.StrictColumns q (insertArc (FirstPacketBarrier.graph X.D F) a b) X.V)
     {H : Matrix X.V X.V ℝ} (inv : CommonInverse (realMatrix q X.D X.V) H) : H a a=0 := by
   classical
@@ -71,7 +71,7 @@ theorem zero_diagonal {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRo
   let D := realMatrix q X.D X.V
   let g := excess D *ᵥ W
   have mass : ∑i,W i=1 := by dsimp [W]; exact_mod_cast wm
-  have eq (i : X.V) (ne : i≠a) : g i=0 := by
+  have eq (i : X.V) (ne : i ≠ a) : g i=0 := by
     change (excess D *ᵥ W) i=0
     rw [mulVec_excess,mass,sub_eq_zero]
     have hr := (rows i ne).2
@@ -87,7 +87,7 @@ theorem zero_diagonal {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRo
     apply sum_eq_single a
     · intro j _ ne; rw [eq j ne,mul_zero]
     · simp
-  have gn : g a≠0 := by
+  have gn : g a ≠ 0 := by
     intro gz
     simp [fun i => (ray i).trans (by rw [gz,mul_zero])] at mass
   exact (mul_eq_zero.mp ((ray a).symm.trans (by simp [W,wa]))).resolve_right gn
@@ -96,17 +96,17 @@ theorem zero_diagonal {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRo
 
 /-- A failed edit must exhibit a pair of heavy sets separated by q-2
 steps, with the source and target measures taken from the same inverse. -/
-theorem separated_mass {q n} (X : Model q n) (hq : 2≤q) (small : SmallerSmallRow q X.V.card)
+theorem separated_mass {q n} (X : Model q n) (hq : 2 ≤ q) (small : SmallerSmallRow q X.V.card)
     {F B} (step : SharedArcBarrier.Boundary X F B)
-    (least : ∀M,SharedArcBarrier.Boundary X F M →
-      (SharedArcBarrier.targets X.D X.V F B).card≤(SharedArcBarrier.targets X.D X.V F M).card)
-    (multi : 1<(SharedArcBarrier.targets X.D X.V F B).card) {a b : X.V}
-    (tested : SharedArcComponentExchange.Fresh X F (a,b))
+    (least : ∀ M, SharedArcBarrier.Boundary X F M →
+      (SharedArcBarrier.targets X.D X.V F B).card ≤ (SharedArcBarrier.targets X.D X.V F M).card)
+    (multi : 1 < (SharedArcBarrier.targets X.D X.V F B).card) {a b : X.V}
+    (tested : SharedArcComponentExchange.Fresh X F (a, b))
     (no : ¬SharedArcReachMargin.StrictColumns q (insertArc (FirstPacketBarrier.graph X.D F) a b) X.V) :
     ∃H : Matrix X.V X.V ℝ,CommonInverse (realMatrix q X.D X.V) H ∧ H a a=0 ∧
       q*(∑j : X.V,if X.D a j=true then H j a else 0)=(∑j,H j a)+1 ∧
-      (∑j,H a j)+1 ≤ q*(∑t∈univ.filter (fun t : X.V => ∀h : X.V,
-        X.D a h=true → t.val∉ball X.D X.V h (q-2)),H a t) := by
+      (∑j,H a j)+1 ≤ q*(∑t ∈ univ.filter (fun t : X.V => ∀h : X.V,
+        X.D a h=true → t.val ∉ ball X.D X.V h (q-2)),H a t) := by
   obtain ⟨H,inv⟩ := strict_inverse_of_proper_smallRow (small.induced X.free)
     (fun i => (X.weights i:ℚ)) (fun _ _ => Nat.cast_nonneg _) X.strict
   have diag := zero_diagonal X hq small step least multi tested no inv

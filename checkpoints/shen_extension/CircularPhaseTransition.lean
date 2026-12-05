@@ -39,7 +39,7 @@ theorem width_bound {q D V w} (hq : 2 ≤ q) (hf : QFree D V q)
   change w i + (w j + heads D V w j) ≤ total V w at bound
   have expanded := Nat.mul_le_mul_left q bound
   simp only [Nat.mul_add] at expanded
-  have cost : w j ≤ q * w j := by simpa using Nat.mul_le_mul_right (w j) (show 1≤q by omega)
+  have cost : w j ≤ q * w j := by simpa using Nat.mul_le_mul_right (w j) (show 1 ≤ q by omega)
   change total V w < _ at hjHigh
   omega
 
@@ -76,7 +76,7 @@ def Blocks.append {q V w} (B : Blocks q V w) (i : ℕ) (fresh : i ∉ V) :
     rcases Finset.mem_insert.mp hj with rfl | old
     · simp only [ite_true,size]
       exact ⟨by omega,by simp [show ¬N+d<N by omega]⟩
-    · have ne : j≠i := fun eq => fresh (eq ▸ old)
+    · have ne : j ≠ i := fun eq => fresh (eq ▸ old)
       have ⟨less,own⟩ := B.fills j old d hd
       change B.start j+d < N at less
       simp [ne,size,less,own]; omega
@@ -89,7 +89,7 @@ theorem blocks_exist (q : ℕ) (V : Finset ℕ) (w : ℕ → ℕ) : Nonempty (Bl
 
 private theorem compressed_walk {D U} (f : ℕ → ℕ) {k : ℕ}
     (inside : ∀ j ≤ k, f j ∈ U)
-    (step : ∀ j < k, f j = f (j+1) ∨ D (f j) (f (j+1)) = true) :
+    (step : ∀ j < k, f j = f (j + 1) ∨ D (f j) (f (j + 1)) = true) :
     ∃ l ≤ k, Walk D U (f 0) (f k) l ∧ (l = 0 → ∀ j ≤ k, f j = f 0) := by
   induction k with
   | zero => exact ⟨0,le_rfl,.refl _,by simp⟩
@@ -124,7 +124,7 @@ private theorem orbit_break {q D V w} (hq : 2 ≤ q) (hf : QFree D V q)
   have last : (q-1)*T + T = N := by
     rw [← Nat.succ_mul,show (q-1).succ=q by omega]
   have limit (k) (hk : k < q) : p + k*T < N := by
-    have := Nat.mul_le_mul_right T (show k≤q-1 by omega)
+    have := Nat.mul_le_mul_right T (show k ≤ q-1 by omega)
     change p < T at hp
     omega
   have pn : p < N := by simpa using limit 0 (by omega)
@@ -185,14 +185,14 @@ theorem phase_lower {q D V w} (hq : 2 ≤ q) (hf : QFree D V q)
     · change (endPrefix + (x-endPrefix))%T=p
       rw [Nat.add_sub_of_le (Nat.le_of_not_gt early)]
       simp [x,Nat.mod_eq_of_lt (Finset.mem_range.mp hp)]
-  have cost (i) (_hi : i∈V) : (tails i).card ≤ w i-1 :=
+  have cost (i) (_hi : i ∈ V) : (tails i).card ≤ w i-1 :=
     Finset.card_image_le.trans (Finset.card_range _).le
   have bound := (Finset.card_le_card cover).trans (Finset.card_union_le _ _)
   rw [Finset.card_range] at bound
   have sumBound := Finset.card_biUnion_le.trans (Finset.sum_le_sum cost)
-  have totalEq : (∑ i∈V,(w i-1)) + V.card = T := by
+  have totalEq : (∑ i ∈ V,(w i-1)) + V.card = T := by
     calc
-      _ = ∑ i∈V, ((w i-1) + 1) := by simp [Finset.sum_add_distrib]
+      _ = ∑ i ∈ V, ((w i-1) + 1) := by simp [Finset.sum_add_distrib]
       _ = _ := Finset.sum_congr rfl (fun i hi => by have := pos i hi; omega)
   omega
 
@@ -220,30 +220,30 @@ theorem holes_lower {q D V w} (hq : 2 ≤ q) (hf : QFree D V q)
   have bound := Nat.mul_le_mul_right T (show k+1 ≤ q by omega)
   rw [Nat.succ_mul] at bound
   have pT : p<T := Finset.mem_range.mp hp
-  have vi : i∈V := B.valid x (by dsimp [x]; change _ < q*T; omega)
+  have vi : i ∈ V := B.valid x (by dsimp [x]; change _ < q*T; omega)
   have row := nat_strict.mp strict i vi
   rw [score_eq] at row
   change T < w i + q*heads D V w i at row
   change x < B.start i + (q*w i - (w i-1)) at early
-  have enough : w i ≤ q*w i := by simpa using Nat.mul_le_mul_right (w i) (show 1≤q by omega)
+  have enough : w i ≤ q*w i := by simpa using Nat.mul_le_mul_right (w i) (show 1 ≤ q by omega)
   exact Finset.mem_filter.mpr ⟨hp,k,hk,show x+T < B.start i + q*w i + q*heads D V w i by omega,miss⟩
 
 /-- Clockwise offset of a slot from a chosen boundary of the circle. -/
 def offset (N start x : ℕ) := if start ≤ x then x-start else N-start+x
 
-private theorem offset_injective {N s x y : ℕ} (hs : s<N) (hx : x<N) (hy : y<N)
+private theorem offset_injective {N s x y : ℕ} (hs : s < N) (hx : x < N) (hy : y < N)
     (eq : offset N s x = offset N s y) : x=y := by
   unfold offset at eq
   split_ifs at eq <;> omega
 
-private theorem offset_hop {N s x T : ℕ} (hs : s ≤ x) (hx : x<N)
-    (short : x-s+T<N) : offset N s ((x+T)%N) = x-s+T := by
+private theorem offset_hop {N s x T : ℕ} (hs : s ≤ x) (hx : x < N)
+    (short : x - s + T<N) : offset N s ((x+T)%N) = x-s+T := by
   by_cases wrap : N ≤ x+T
   · have h : x+T = (x+T-N) + N := by omega
     have rem : (x+T)%N=x+T-N := by
       conv_lhs => rw [h,Nat.add_mod_right,Nat.mod_eq_of_lt (by omega)]
-    simp [offset,rem,show ¬s≤x+T-N by omega]; omega
-  · simp [offset,Nat.mod_eq_of_lt (by omega : x+T<N), show s≤x+T by omega]; omega
+    simp [offset,rem,show ¬s ≤ x+T-N by omega]; omega
+  · simp [offset,Nat.mod_eq_of_lt (by omega : x+T<N), show s ≤ x+T by omega]; omega
 
 /-- In the clockwise order starting at each label's first slot, the label
 and all its heads precede every other label. This compares positions only. -/
@@ -254,14 +254,14 @@ def PrefixOrder {q V w} (B : Blocks q V w) (D : CH.Digraph) : Prop :=
 
 private theorem blocked_offset {q D V w} (hq : 2 ≤ q) (hf : QFree D V q)
     (pos : ∀ i ∈ V, 0 < w i) (B : Blocks q V w) (ord : PrefixOrder B D)
-    {i y} (hi : i∈V) (hy : y < q*total V w) (miss : blocked D i (B.owner y)) :
+    {i y} (hi : i ∈ V) (hy : y < q * total V w) (miss : blocked D i (B.owner y)) :
     q*w i + q*heads D V w i ≤ offset (q*total V w) (B.start i) y := by
   classical
   let N := q*total V w
   let J := insert i (outN D V i)
   let slots := fun j => (Finset.range (q*w j)).image (fun d => B.start j+d)
   have sub : J ⊆ V := Finset.insert_subset hi (Finset.filter_subset _ _)
-  have decode {j x} (hj : j∈J) (hx : x∈slots j) : x<N ∧ B.owner x=j := by
+  have decode {j x} (hj : j ∈ J) (hx : x ∈ slots j) : x<N ∧ B.owner x=j := by
     obtain ⟨d,hd,rfl⟩ := Finset.mem_image.mp hx
     exact B.fills j (sub hj) d (Finset.mem_range.mp hd)
   have disjoint : (J : Set ℕ).PairwiseDisjoint slots := by
@@ -279,7 +279,7 @@ private theorem blocked_offset {q D V w} (hq : 2 ≤ q) (hf : QFree D V q)
     simp [heads, Finset.mul_sum]
   have ico : B.start i<N := by
     simpa using (B.fills i hi 0 (Nat.mul_pos (by omega) (pos i hi))).1
-  have within {x} (hx : x∈J.biUnion slots) : x<N := by
+  have within {x} (hx : x ∈ J.biUnion slots) : x<N := by
     obtain ⟨j,hj,hx⟩ := Finset.mem_biUnion.mp hx
     exact (decode hj hx).1
   rw [← count,← Finset.card_range (offset _ _ y)]
@@ -293,7 +293,7 @@ private theorem blocked_offset {q D V w} (hq : 2 ≤ q) (hf : QFree D V q)
   · intro x hx z hz eq
     exact offset_injective ico (within hx) (within hz) eq
 
-theorem no_prefix_order {q D V w} (hq : 2≤q) (hf : QFree D V q) (ne : V.Nonempty)
+theorem no_prefix_order {q D V w} (hq : 2 ≤ q) (hf : QFree D V q) (ne : V.Nonempty)
     (pos : ∀ i ∈ V, 0 < w i) (strict : Strict q D V w) (B : Blocks q V w) :
     ¬PrefixOrder B D := by
   classical
@@ -307,12 +307,12 @@ theorem no_prefix_order {q D V w} (hq : 2≤q) (hf : QFree D V q) (ne : V.Nonemp
   let i := B.owner x
   have pT : p<T := Finset.mem_range.mp bound
   have lim : x<N := by
-    have a := Nat.mul_le_mul_right T (show k+1≤q by omega)
+    have a := Nat.mul_le_mul_right T (show k+1 ≤ q by omega)
     rw [Nat.succ_mul] at a
     dsimp [x,N]; omega
   have vi := B.valid x lim
   have ⟨lo,up⟩ := B.interval x lim
-  change B.start i≤x at lo
+  change B.start i ≤ x at lo
   change x<B.start i+q*w i at up
   have cap := width_bound hq hf strict vi
   change q*w i+T<N at cap
@@ -322,7 +322,7 @@ theorem no_prefix_order {q D V w} (hq : 2≤q) (hf : QFree D V q) (ne : V.Nonemp
   change x+T < B.start i + q*w i + q*heads D V w i at early
   omega
 
-theorem cycle_of_few_holes {q n s D} (hq : 2≤q) (hn : 0<n) (order : n≤q*s)
+theorem cycle_of_few_holes {q n s D} (hq : 2 ≤ q) (hn : 0 < n) (order : n ≤ q * s)
     (loop : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n s)
     (close : ∀ X : Witness q D (Finset.range n) n, X.Minimal →
       ∃ B : Blocks q X.carrier X.weights, (holes B D).card < X.carrier.card) :
@@ -334,7 +334,7 @@ theorem cycle_of_few_holes {q n s D} (hq : 2≤q) (hn : 0<n) (order : n≤q*s)
 
 /-- a precedes b in the circular order read from r, including r itself. -/
 def cyclicLT (r a b : ℕ) : Prop :=
-  (r≤a ∧ a<b) ∨ (a<b ∧ b<r) ∨ (b<r ∧ r≤a)
+  (r ≤ a ∧ a<b) ∨ (a<b ∧ b<r) ∨ (b<r ∧ r ≤ a)
 
 /-- A graph-only order. For each vertex its own label and its out-neighbours
 form the initial segment of the circle read from that vertex. -/
@@ -345,7 +345,7 @@ def Consecutive (D : CH.Digraph) (V : Finset ℕ) : Prop :=
 private def Respects {q V w} (B : Blocks q V w) (key : ℕ → ℕ) :=
   ∀ a ∈ V, ∀ b ∈ V, key a < key b → B.start a + q*w a ≤ B.start b
 
-private theorem ordered_blocks {q V w} (hq : 0<q) (pos : ∀ i ∈ V, 0<w i) (key : ℕ → ℕ) :
+private theorem ordered_blocks {q V w} (hq : 0 < q) (pos : ∀ i ∈ V, 0 < w i) (key : ℕ → ℕ) :
     ∃ B : Blocks q V w, Respects B key := by
   classical
   by_cases ne : V.Nonempty
@@ -363,7 +363,7 @@ private theorem ordered_blocks {q V w} (hq : 0<q) (pos : ∀ i ∈ V, 0<w i) (ke
     rcases Finset.mem_insert.mp ha with rfl | au
     · have := maxi b (restore ▸ hb)
       omega
-    have na : a≠i := (Finset.mem_erase.mp au).1
+    have na : a ≠ i := (Finset.mem_erase.mp au).1
     simp only [na, ↓reduceIte]
     rcases Finset.mem_insert.mp hb with rfl | bu
     · have pw := Nat.mul_pos hq (pos a (sub au))
@@ -376,7 +376,7 @@ decreasing_by exact Finset.card_erase_lt_of_mem hi
 
 private theorem ordered_prefix {q D V w key} (B : Blocks q V w) (sort : Respects B key)
     (inj : Set.InjOn key V) (ord : ∀ i ∈ V, ∀ a ∈ V, ∀ b ∈ V,
-      (a=i ∨ D i a=true) → blocked D i b → cyclicLT (key i) (key a) (key b)) :
+      (a = i ∨ D i a = true) → blocked D i b → cyclicLT (key i) (key a) (key b)) :
     PrefixOrder B D := by
   intro i hi x hx y hy allowed miss
   have ax := B.valid x hx
@@ -393,25 +393,25 @@ private theorem ordered_prefix {q D V w key} (B : Blocks q V w) (sort : Respects
     have := sort _ byV i hi h; omega
   rcases ord i hi _ ax _ byV allowed miss with ⟨h,a⟩ | ⟨a,h⟩ | ⟨h,a⟩
   · have := after h; have := between a
-    simp [offset,show B.start i≤x by omega,show B.start i≤y by omega]; omega
+    simp [offset,show B.start i ≤ x by omega,show B.start i ≤ y by omega]; omega
   · have := between a; have := before h
-    simp [offset,show ¬B.start i≤x by omega,show ¬B.start i≤y by omega]; omega
+    simp [offset,show ¬B.start i ≤ x by omega,show ¬B.start i ≤ y by omega]; omega
   · have := before h; have := after a
-    simp [offset,show B.start i≤x by omega,show ¬B.start i≤y by omega]; omega
+    simp [offset,show B.start i ≤ x by omega,show ¬B.start i ≤ y by omega]; omega
 
-theorem no_consecutive {q D V w} (hq : 2≤q) (hf : QFree D V q) (ne : V.Nonempty)
-    (pos : ∀ i ∈ V, 0<w i) (strict : Strict q D V w) : ¬ Consecutive D V := by
+theorem no_consecutive {q D V w} (hq : 2 ≤ q) (hf : QFree D V q) (ne : V.Nonempty)
+    (pos : ∀ i ∈ V, 0 < w i) (strict : Strict q D V w) : ¬ Consecutive D V := by
   rintro ⟨key,inj,ord⟩
   obtain ⟨B,hB⟩ := ordered_blocks (by omega : 0<q) pos key
   exact no_prefix_order hq hf ne pos strict B (ordered_prefix B hB inj ord)
 
 /-- The minimum witness now also avoids all circularly consecutive prime
 graphs and the existing small weighted bases for the same cutoff. -/
-theorem survivor {q n s D} (hq : 2≤q) (hn : 0<n) (order : n≤q*s)
+theorem survivor {q n s D} (hq : 2 ≤ q) (hn : 0 < n) (order : n ≤ q * s)
     (loop : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n s)
     (no : ¬CH.HasDirectedCycleAtMost D n q) :
     ∃ X : Witness q D (Finset.range n) n, X.Minimal ∧ QFree D X.carrier q ∧
-      q+2<X.carrier.card ∧ (4≤q → q+3<X.carrier.card) ∧ ¬Consecutive D X.carrier ∧
+      q+2<X.carrier.card ∧ (4 ≤ q → q+3<X.carrier.card) ∧ ¬Consecutive D X.carrier ∧
       ∀ B : Blocks q X.carrier X.weights, X.carrier.card ≤ (holes B D).card := by
   obtain ⟨X,least,hf,_⟩ := prime_frontier (by omega) hn order loop degree no
   have bad (h : SmallRow q D X.carrier) : False :=
@@ -424,10 +424,10 @@ theorem survivor {q n s D} (hq : 2≤q) (hn : 0<n) (order : n≤q*s)
     by_contra! small
     exact bad (smallRow_of_card_le_add_three four hf small)
 
-theorem cycle_of_prime_orders {q n s D} (hq : 2≤q) (hn : 0<n) (order : n≤q*s)
+theorem cycle_of_prime_orders {q n s D} (hq : 2 ≤ q) (hn : 0 < n) (order : n ≤ q * s)
     (loop : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n s)
     (classified : ∀ U ⊆ Finset.range n, Prime D U →
-      U.card ≤ q+2 ∨ (4≤q ∧ U.card ≤ q+3) ∨ Consecutive D U) :
+      U.card ≤ q + 2 ∨ (4 ≤ q ∧ U.card ≤ q + 3) ∨ Consecutive D U) :
     CH.HasDirectedCycleAtMost D n q := by
   by_contra no
   obtain ⟨X,_,_,large,larger,nc,_⟩ := survivor hq hn order loop degree no
@@ -439,14 +439,14 @@ theorem cycle_of_prime_orders {q n s D} (hq : 2≤q) (hn : 0<n) (order : n≤q*s
 private theorem quotient_free {q D E V I} (P : Substitution D E V I) (free : QFree D V q) :
     QFree E I q := by
   classical
-  let rep := fun i => if hi : i∈I then (P.nonempty i hi).choose else i
-  have inside (i) (hi : i∈I) : rep i ∈ P.fiber i := by
+  let rep := fun i => if hi : i ∈ I then (P.nonempty i hi).choose else i
+  have inside (i) (hi : i ∈ I) : rep i ∈ P.fiber i := by
     simpa [rep,hi] using (P.nonempty i hi).choose_spec
-  have lift {a b l} (walk : Walk E I a b l) (ha : a∈I) : Walk D V (rep a) (rep b) l := by
+  have lift {a b l} (walk : Walk E I a b l) (ha : a ∈ I) : Walk D V (rep a) (rep b) l := by
     induction walk with
     | refl => exact .refl _
     | @step a j c k hj aj rest ih =>
-      have diff : a≠j := by rintro rfl; simp [P.loopless _ ha] at aj
+      have diff : a ≠ j := by rintro rfl; simp [P.loopless _ ha] at aj
       refine .step (P.fiber_subset hj (inside j hj)) ?_ (ih hj)
       exact (P.cross a ha j hj diff _ (inside a ha) _ (inside j hj)).trans aj
   intro a l hl bl walk
@@ -458,13 +458,13 @@ private theorem quotient_free {q D E V I} (P : Substitution D E V I) (free : QFr
 
 /-- Arbitrary finite substitution trees with graph-only leaves. -/
 inductive Decomposed (q : ℕ) : CH.Digraph → Finset ℕ → Prop where
-  | small {D V} : V.card ≤ q+2 ∨ (4≤q ∧ V.card ≤ q+3) → Decomposed q D V
+  | small {D V} : V.card ≤ q+2 ∨ (4 ≤ q ∧ V.card ≤ q+3) → Decomposed q D V
   | circle {D V} : Consecutive D V → Decomposed q D V
   | substitute {D E V I} (P : Substitution D E V I) :
-      Decomposed q E I → (∀ i∈I, Decomposed q D (P.fiber i)) → Decomposed q D V
+      Decomposed q E I → (∀ i ∈ I, Decomposed q D (P.fiber i)) → Decomposed q D V
 
-theorem Decomposed.excludes {q D V} (tree : Decomposed q D V) (hq : 2≤q)
-    (free : QFree D V q) (ne : V.Nonempty) (w : ℕ → ℕ) (pos : ∀ i∈V, 0<w i) :
+theorem Decomposed.excludes {q D V} (tree : Decomposed q D V) (hq : 2 ≤ q)
+    (free : QFree D V q) (ne : V.Nonempty) (w : ℕ → ℕ) (pos : ∀ i ∈ V, 0 < w i) :
     ¬Strict q D V w := by
   induction tree generalizing w with
   | small h =>
@@ -484,7 +484,7 @@ theorem Decomposed.excludes {q D V} (tree : Decomposed q D V) (hq : 2≤q)
       obtain ⟨b,hb⟩ := P.nonempty j hj
       exact (pos b (P.fiber_subset hj hb)).trans_le (Finset.single_le_sum (f:=w) (by intros; omega) hb)
 
-theorem cycle_of_decomposition {q n s D} (hq : 2≤q) (hn : 0<n) (order : n≤q*s)
+theorem cycle_of_decomposition {q n s D} (hq : 2 ≤ q) (hn : 0 < n) (order : n ≤ q * s)
     (loop : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n s)
     (tree : Decomposed q D (Finset.range n)) : CH.HasDirectedCycleAtMost D n q := by
   by_contra no

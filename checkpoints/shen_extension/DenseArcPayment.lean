@@ -23,13 +23,13 @@ def ReturnThrough (D : CH.Digraph) (V K : Finset ℕ) (d ℓ y z : ℕ) : Prop :
 absorbing every row too short for its clones, forces overloaded original
 heads. cap bounds the number of deleted labels seen by a surviving row. -/
 theorem payment {D V d ℓ y} {K : Finset ℕ} (safe : QFree D V 3)
-    (degree : ∀ v∈V, d+1 ≤ (outN D V v).card) (law : OrderLaw 3 d (3*d+1))
-    (yv : y∈V) (kv : K ⊆ V) (parents : ∀p∈K, D p y=true)
-    (cap : ∀ x∈V \ insert y K, (outN D (insert y K) x).card ≤ K.card)
-    (budget : V.card ≤ 3*d+ℓ) (three : ℓ≤3) (enough : ℓ≤K.card) :
+    (degree : ∀ v ∈ V, d + 1 ≤ (outN D V v).card) (law : OrderLaw 3 d (3 * d + 1))
+    (yv : y ∈ V) (kv : K ⊆ V) (parents : ∀ p ∈ K, D p y = true)
+    (cap : ∀ x ∈ V \ insert y K, (outN D (insert y K) x).card ≤ K.card)
+    (budget : V.card ≤ 3 * d + ℓ) (three : ℓ ≤ 3) (enough : ℓ ≤ K.card) :
     ∃ bad ⊆ outN D V y, (outN D V y).card+1 ≤ d+bad.card ∧
-      ∀ h∈bad, ∃ witnesses ⊆ outN D V h, (outN D V h).card+1 ≤ d+witnesses.card ∧
-        ∀ z∈witnesses, ReturnThrough D V K d ℓ y z := by
+      ∀ h ∈ bad, ∃ witnesses ⊆ outN D V h, (outN D V h).card+1 ≤ d+witnesses.card ∧
+        ∀ z ∈ witnesses, ReturnThrough D V K d ℓ y z := by
   classical
   let S := insert y K
   let W := V \ S
@@ -39,7 +39,7 @@ theorem payment {D V d ℓ y} {K : Finset ℕ} (safe : QFree D V 3)
   let U := W \ B
   let P := U.filter (fun x => (outN D U x).card<d)
   let C := H.filter (fun h => d ≤ (outN D (U \ P) h).card)
-  have ys : y∉K := fun hy => loopfree safe (by decide) yv (parents _ hy)
+  have ys : y ∉ K := fun hy => loopfree safe (by decide) yv (parents _ hy)
   have sc : S.card=K.card+1 := card_insert_of_notMem ys
   have sv : S ⊆ V := insert_subset yv kv
   have wv : W ⊆ V := sdiff_subset
@@ -47,30 +47,30 @@ theorem payment {D V d ℓ y} {K : Finset ℕ} (safe : QFree D V 3)
   have uw : U ⊆ W := sdiff_subset
   have pu : P ⊆ U := filter_subset _ _
   have cv : C ⊆ H := filter_subset _ _
-  have miss (h) (hh : h∈H) (p) (ps : p∈S) : D h p ≠ true := by
+  have miss (h) (hh : h ∈ H) (p) (ps : p ∈ S) : D h p ≠ true := by
     obtain ⟨hv,yh⟩ := mem_outN.mp hh
     rcases mem_insert.mp ps with rfl | pk
     · exact digonfree safe (by decide) yv hv yh
     · intro hp
       exact safe y 3 (by decide) (by decide)
         (.step hv yh (.step (kv pk) hp (.step yv (parents _ pk) (.refl _))))
-  have hw (h) (hh : h∈H) : h∈W := by
+  have hw (h) (hh : h ∈ H) : h ∈ W := by
     refine mem_sdiff.mpr ⟨(mem_outN.mp hh).1,?_⟩
     intro hs
     rcases mem_insert.mp hs with rfl | hk
     · exact loopfree safe (by decide) yv (mem_outN.mp hh).2
     · exact digonfree safe (by decide) yv (kv hk) (mem_outN.mp hh).2 (parents _ hk)
-  have old (h) (hh : h∈H) : outN D W h = outN D V h := by
+  have old (h) (hh : h ∈ H) : outN D W h = outN D V h := by
     ext p; simp only [W,mem_outN,mem_sdiff]
     exact ⟨fun t => ⟨t.1.1,t.2⟩,fun t => ⟨⟨t.1,fun ps => miss h hh p ps t.2⟩,t.2⟩⟩
-  have hu (h) (hh : h∈H) : h∈U := by
+  have hu (h) (hh : h ∈ H) : h ∈ U := by
     refine mem_sdiff.mpr ⟨hw h hh,?_⟩
     intro hb
     have short := (mem_filter.mp hb).2
     rw [old h hh] at short
     have := degree h (mem_outN.mp hh).1
     omega
-  have baseline (x) (hx : x∈U) : d ≤ (outN D U x).card+(m+B.card) := by
+  have baseline (x) (hx : x ∈ U) : d ≤ (outN D U x).card+(m+B.card) := by
     have ⟨xw,xb⟩ := mem_sdiff.mp hx
     have ge : d ≤ (outN D W x).card+m := by
       by_contra! short; exact xb (mem_filter.mpr ⟨xw,short⟩)
@@ -122,7 +122,7 @@ theorem payment {D V d ℓ y} {K : Finset ℕ} (safe : QFree D V 3)
   have disj : Disjoint (outN D B h) (outN D P h) := disjoint_left.mpr (fun z zb zp =>
     (mem_sdiff.mp (pu (mem_outN.mp zp).1)).2 (mem_outN.mp zb).1)
   have zc : Z.card=_ := card_union_of_disjoint disj
-  have zw (z) (hz : z∈Z) : z∈W ∧ D h z=true := by
+  have zw (z) (hz : z ∈ Z) : z ∈ W ∧ D h z=true := by
     rcases mem_union.mp hz with b|p
     · exact ⟨bw (mem_outN.mp b).1,(mem_outN.mp b).2⟩
     · exact ⟨uw (pu (mem_outN.mp p).1),(mem_outN.mp p).2⟩
@@ -140,7 +140,7 @@ theorem payment {D V d ℓ y} {K : Finset ℕ} (safe : QFree D V 3)
   rw [same] at split
   by_cases short : (outN D W z).card<d
   · left; change (outN D W z).card+_= _ at split; omega
-  have zp : z∈P := by
+  have zp : z ∈ P := by
     rcases mem_union.mp hz with b|p
     · have := (mem_filter.mp (mem_outN.mp b).1).2; omega
     · exact (mem_outN.mp p).1
@@ -167,7 +167,7 @@ theorem payment {D V d ℓ y} {K : Finset ℕ} (safe : QFree D V 3)
   by_cases byy : D b y=true
   · simp [byy]; omega
   · have eq : outN D S b=outN D K b := by ext p; simp only [S,mem_outN,mem_insert]; grind
-    rw [if_neg byy,Nat.add_zero,← eq]
+    rw [ite_eq_right byy,Nat.add_zero,← eq]
     omega
 
 #print axioms payment
@@ -178,13 +178,13 @@ def FanReturns (D : CH.Digraph) (V : Finset ℕ) (d : ℕ) : Prop :=
   ∃ u ∈ V, ∃ y ∈ V, D u y=true ∧
     (∀ v ∈ V, ∀ z ∈ V, D v z=true → (middle D V v z).card ≤ (middle D V u y).card) ∧
     4*(d+1) ≤ V.card+3*(middle D V u y).card ∧
-    let ℓ := if V.card≤3*d+2 then 2 else 3
+    let ℓ := if V.card ≤ 3*d+2 then 2 else 3
     let K := insert u (middle D V u y)
     ∃ bad ⊆ outN D V y, (outN D V y).card+1 ≤ d+bad.card ∧
-      ∀ h∈bad, ∃ witnesses ⊆ outN D V h, (outN D V h).card+1 ≤ d+witnesses.card ∧
-        ∀ z∈witnesses, ReturnThrough D V K d ℓ y z
+      ∀ h ∈ bad, ∃ witnesses ⊆ outN D V h, (outN D V h).card+1 ≤ d+witnesses.card ∧
+        ∀ z ∈ witnesses, ReturnThrough D V K d ℓ y z
 
-theorem at_origin {d} (O : Origin 3 (d+1)) (law : OrderLaw 3 d (3*d+1)) :
+theorem at_origin {d} (O : Origin 3 (d + 1)) (law : OrderLaw 3 d (3 * d + 1)) :
     FanReturns O.G O.V d := by
   classical
   have order := O.order
@@ -192,7 +192,7 @@ theorem at_origin {d} (O : Origin 3 (d+1)) (law : OrderLaw 3 d (3*d+1)) :
   have big : 4 ≤ d+1 := by
     by_contra! small
     have half : HalfLawSupply.HalfLaw d := by
-      have : d≤2 := by omega
+      have : d ≤ 2 := by omega
       interval_cases d <;> first | exact HalfLawSupply.halfLaw_one | exact HalfLawSupply.halfLaw_two
     exact HalfLawSupply.no_source_of_halfLaw (s:=d+1) (by omega) (by simpa using half)
       O.free O.ne order O.deg
@@ -200,20 +200,20 @@ theorem at_origin {d} (O : Origin 3 (d+1)) (law : OrderLaw 3 d (3*d+1)) :
   refine ⟨u,uv,y,yv,e,top,rich,?_⟩
   let F := middle O.G O.V u y
   let K := insert u F
-  let ℓ := if O.V.card≤3*d+2 then 2 else 3
-  have uf : u∉F := fun h => loopfree O.free (by decide) uv (mem_outN.mp (mem_filter.mp h).1).2
+  let ℓ := if O.V.card ≤ 3*d+2 then 2 else 3
+  have uf : u ∉ F := fun h => loopfree O.free (by decide) uv (mem_outN.mp (mem_filter.mp h).1).2
   have kc : K.card=F.card+1 := card_insert_of_notMem uf
-  have members (p) (hp : p∈K) : p∈O.V ∧ O.G p y=true := by
+  have members (p) (hp : p ∈ K) : p ∈ O.V ∧ O.G p y=true := by
     rcases mem_insert.mp hp with rfl|pf
     · exact ⟨uv,e⟩
     · exact ⟨(mem_outN.mp (mem_filter.mp pf).1).1,(mem_filter.mp pf).2⟩
-  have yk : y∉K := fun hy => loopfree O.free (by decide) yv (members _ hy).2
-  have cap (x) (hx : x∈O.V \ insert y K) : (outN O.G (insert y K) x).card ≤ K.card := by
+  have yk : y ∉ K := fun hy => loopfree O.free (by decide) yv (members _ hy).2
+  have cap (x) (hx : x ∈ O.V \ insert y K) : (outN O.G (insert y K) x).card ≤ K.card := by
     by_contra! high
     have sc := card_insert_of_notMem yk
     have eq := eq_of_subset_of_card_le (show outN O.G (insert y K) x ⊆ insert y K from outN_subset)
       (by omega)
-    have hit (p) (hp : p∈insert y K) : O.G x p = true :=
+    have hit (p) (hp : p ∈ insert y K) : O.G x p = true :=
       (mem_outN.mp (eq.symm ▸ hp)).2
     have inc : K ⊆ middle O.G O.V x y := fun p hp =>
       mem_filter.mpr ⟨mem_outN.mpr ⟨(members p hp).1,hit p (mem_insert_of_mem hp)⟩,(members p hp).2⟩
@@ -221,17 +221,17 @@ theorem at_origin {d} (O : Origin 3 (d+1)) (law : OrderLaw 3 d (3*d+1)) :
     have last := top x (mem_sdiff.mp hx).1 y yv (hit y (mem_insert_self _ _))
     change _ ≤ F.card at last
     omega
-  have l3 : ℓ≤3 := by unfold ℓ; split <;> omega
+  have l3 : ℓ≤ 3 := by unfold ℓ; split <;> omega
   have bd : O.V.card ≤ 3*d+ℓ := by unfold ℓ; split <;> omega
-  change 4*(d+1)≤O.V.card+3*F.card at rich
+  change 4*(d+1) ≤ O.V.card+3*F.card at rich
   exact payment O.free O.deg law yv (fun _ hp => (members _ hp).1) (fun _ hp => (members _ hp).2)
-    cap bd l3 (show ℓ≤K.card by omega)
+    cap bd l3 (show ℓ≤ K.card by omega)
 
 /-- The family graph retains the previous recursive alternatives on the same
 least-degree origin and carries the new return witnesses on that origin. -/
-theorem from_candidate {D V q s} (hq : 2≤q) (free : QFree D V q) (live : V.Nonempty)
-    (bound : V.card ≤ q*s) (deg : ∀ v∈V, s ≤ (outN D V v).card) :
-    ∃ d, d+1≤s ∧ ∃ (O : Origin q (d+1)) (st : State), PackingFrontier.Frontier O st ∧
+theorem from_candidate {D V q s} (hq : 2 ≤ q) (free : QFree D V q) (live : V.Nonempty)
+    (bound : V.card ≤ q * s) (deg : ∀ v ∈ V, s ≤ (outN D V v).card) :
+    ∃ d, d+1 ≤ s ∧ ∃ (O : Origin q (d+1)) (st : State), PackingFrontier.Frontier O st ∧
       UnitLoopCapstone.AlternativesWithLoops O st ∧ (q=3 → FanReturns O.G O.V d) := by
   obtain ⟨d,le,O,st,fr,alt⟩ := UnitLoopCapstone.from_candidate hq free live bound deg
   refine ⟨d,le,O,st,fr,alt,?_⟩

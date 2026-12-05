@@ -17,13 +17,13 @@ structure PunctureAt (E : CH.Digraph) (U A : Finset ℕ) (s n : ℕ) : Prop wher
   bank : A ⊆ U
   width : A.card=s
   heavy : Disjoint A (tight E U s)
-  rectangle : ∀ a∈A, ∀ t∈tight E U s, E a t ≠ true
+  rectangle : ∀ a ∈ A, ∀ t ∈ tight E U s, E a t ≠ true
   exits : s ≤ (A.biUnion (outN E U) \ A).card
 
 abbrev Puncture (E : CH.Digraph) (U A : Finset ℕ) (s : ℕ) := PunctureAt E U A s (3*s)
 
 theorem extract_at_order {F W s} (hf : QFree F W 3) (wlive : W.Nonempty)
-    (size : W.card≤3*s) (mind : ∀ x∈W, s≤(outN F W x).card) :
+    (size : W.card ≤ 3 * s) (mind : ∀ x ∈ W, s ≤ (outN F W x).card) :
     ∃ E U A, PunctureAt E U A s W.card := by
   obtain ⟨E,sub,reg⟩ := exists_outEq mind
   have ef := qfree_sub sub hf
@@ -57,9 +57,9 @@ theorem extract_at_order {F W s} (hf : QFree F W 3) (wlive : W.Nonempty)
       exact mem_filter.mpr ⟨mem_of_mem_erase hv,(charRow hv).mp deg⟩
     · intro h
       obtain ⟨hv,e⟩ := mem_filter.mp h
-      have vu : v∈U := mem_erase.mpr ⟨fun h => noLoop (h ▸ e),hv⟩
+      have vu : v ∈ U := mem_erase.mpr ⟨fun h => noLoop (h ▸ e),hv⟩
       exact mem_filter.mpr ⟨vu,(charRow vu).mpr e⟩
-  have arcFree {a t} (ha : a∈A) (ht : t∈tight E U s) : E a t ≠ true := by
+  have arcFree {a t} (ha : a ∈ A) (ht : t ∈ tight E U s) : E a t ≠ true := by
     rw [eqT] at ht
     intro e
     exact ef x 3 (by decide) le_rfl (.step (outN_subset ha) (mem_outN.mp ha).2
@@ -91,7 +91,7 @@ theorem extract_at_order {F W s} (hf : QFree F W 3) (wlive : W.Nonempty)
     exact good.trans (card_le_card inc)
 
 theorem extract {D V s} (free : QFree D V 3) (live : V.Nonempty)
-    (order : V.card≤3*s) (degree : ∀ x∈V, s≤(outN D V x).card) :
+    (order : V.card ≤ 3 * s) (degree : ∀ x ∈ V, s ≤ (outN D V x).card) :
     ∃ E U A, Puncture E U A s := by
   obtain ⟨F,W,hf,hw,mind⟩ := TightRow.pad_to (3*s-V.card) D V free live degree
   have size : W.card=3*s := by omega
@@ -102,24 +102,24 @@ theorem extract {D V s} (free : QFree D V 3) (live : V.Nonempty)
 def available (E : CH.Digraph) (U : Finset ℕ) (s : ℕ) := U.filter (fun a =>
   a ∉ tight E U s ∧ Disjoint (outN E U a) (tight E U s))
 
-theorem PunctureAt.available_card {E U A s n} (h : PunctureAt E U A s n) : s≤(available E U s).card := by
+theorem PunctureAt.available_card {E U A s n} (h : PunctureAt E U A s n) : s ≤ (available E U s).card := by
   have sub : A ⊆ available E U s := by
     intro a ha
     refine mem_filter.mpr ⟨h.bank ha,fun ht => disjoint_left.mp h.heavy ha ht,?_⟩
     exact disjoint_left.mpr (fun z hz ht => h.rectangle a ha z ht (mem_outN.mp hz).2)
   exact h.width.symm.trans_le (card_le_card sub)
 
-theorem Puncture.available_card {E U A s} (h : Puncture E U A s) : s≤(available E U s).card :=
+theorem Puncture.available_card {E U A s} (h : Puncture E U A s) : s ≤ (available E U s).card :=
   PunctureAt.available_card h
 
 /-- Reinsert a vertex pointing to A and receiving one arc from each tight row. -/
 def restore (E : CH.Digraph) (x : ℕ) (A T : Finset ℕ) : CH.Digraph :=
-  fun v w => if v=x then decide (w∈A) else if w=x then decide (v∈T) else E v w
+  fun v w => if v=x then decide (w ∈ A) else if w=x then decide (v ∈ T) else E v w
 
 private theorem three_free {F V}
-    (loops : ∀ a∈V, F a a ≠ true)
-    (digons : ∀ a∈V, ∀ b∈V, F a b = true → F b a ≠ true)
-    (triangles : ∀ a∈V, ∀ b∈V, ∀ c∈V, F a b = true → F b c = true → F c a ≠ true) :
+    (loops : ∀ a ∈ V, F a a ≠ true)
+    (digons : ∀ a ∈ V, ∀ b ∈ V, F a b = true → F b a ≠ true)
+    (triangles : ∀ a ∈ V, ∀ b ∈ V, ∀ c ∈ V, F a b = true → F b c = true → F c a ≠ true) :
     QFree F V 3 := by
   intro a l pos bound walk
   interval_cases l
@@ -133,9 +133,9 @@ private theorem three_free {F V}
                     | step k f p => cases p with
                                     | step m g p => cases p; exact triangles _ m _ h _ k e f g
 
-theorem restore_source {E U s A} (free : QFree E U 3) (size : U.card+1=3*s)
-    (deg : ∀ v∈U, (outN E U v).card+1=s ∨ (outN E U v).card=s)
-    (eligible : A ⊆ available E U s) (width : A.card=s) :
+theorem restore_source {E U s A} (free : QFree E U 3) (size : U.card + 1 = 3*s)
+    (deg : ∀ v ∈ U, (outN E U v).card + 1 = s ∨ (outN E U v).card = s)
+    (eligible : A ⊆ available E U s) (width : A.card = s) :
     ∃ F V, QFree F V 3 ∧ V.Nonempty ∧ V.card=3*s ∧ OutEq s F V := by
   let x := U.sup id+1
   have fresh : x ∉ U := by
@@ -147,18 +147,18 @@ theorem restore_source {E U s A} (free : QFree E U 3) (size : U.card+1=3*s)
   let F := restore E x A T
   have toU : A ⊆ U := eligible.trans (filter_subset _ _)
   have notA : x ∉ A := fun h => fresh (toU h)
-  have old {a b} (ha : a∈U) (hb : b∈U) : F a b=E a b := by
+  have old {a b} (ha : a ∈ U) (hb : b ∈ U) : F a b=E a b := by
     have da : a ≠ x := fun eq => fresh (eq ▸ ha)
     have db : b ≠ x := fun eq => fresh (eq ▸ hb)
     simp [F,restore,da,db]
-  have fromX (a) : F x a=true ↔ a∈A := by simp [F,restore]
-  have intoX {a} (ha : a∈U) : F a x=true ↔ a∈T := by
+  have fromX (a) : F x a=true ↔ a ∈ A := by simp [F,restore]
+  have intoX {a} (ha : a ∈ U) : F a x=true ↔ a ∈ T := by
     have da : a ≠ x := fun eq => fresh (eq ▸ ha)
     simp [F,restore,da]
   have noLoop : F x x ≠ true := fun h => notA ((fromX _).mp h)
-  have oppose {a} (ha : a∈U) (h : F x a=true) (k : F a x=true) : False :=
+  have oppose {a} (ha : a ∈ U) (h : F x a=true) (k : F a x=true) : False :=
     (mem_filter.mp (eligible ((fromX _).mp h))).2.1 ((intoX ha).mp k)
-  have cross {a b} (ha : a∈insert x U) (hb : b∈insert x U)
+  have cross {a b} (ha : a ∈ insert x U) (hb : b ∈ insert x U)
       (xa : F x a=true) (ab : F a b=true) (bx : F b x=true) : False := by
     rcases mem_insert.mp ha with rfl | aa
     · exact noLoop xa
@@ -199,11 +199,11 @@ theorem restore_source {E U s A} (free : QFree E U 3) (size : U.card+1=3*s)
       rwa [eq]
     have ne : x ∉ outN E U a := fun h => fresh (outN_subset h)
     have row : outN F (insert x U) a =
-        (if a∈T then insert x (outN E U a) else outN E U a) := by
+        (if a ∈ T then insert x (outN E U a) else outN E U a) := by
       ext b
-      by_cases atight : a∈T <;> by_cases same : b=x
+      by_cases atight : a ∈ T <;> by_cases same : b=x
       all_goals first | subst b; simp [atight,mem_outN,intoX aa,fresh] | skip
-      all_goals by_cases bu : b∈U
+      all_goals by_cases bu : b ∈ U
       all_goals simp_all [mem_outN,old aa]
     rw [row]
     split_ifs with ht
@@ -211,7 +211,7 @@ theorem restore_source {E U s A} (free : QFree E U 3) (size : U.card+1=3*s)
       exact (mem_filter.mp ht).2
     · exact (deg a aa).resolve_left (fun h => ht (mem_filter.mpr ⟨aa,h⟩))
 
-theorem cycle_of_no_puncture {D n s} (hn : 0<n) (order : n≤3*s) (loop : CH.Loopless D n)
+theorem cycle_of_no_puncture {D n s} (hn : 0 < n) (order : n ≤ 3 * s) (loop : CH.Loopless D n)
     (degree : CH.MinOutdegreeAtLeast D n s) (exclude : ¬∃ E U A, Puncture E U A s) :
     CH.HasDirectedCycleAtMost D n 3 := by
   by_contra no
@@ -223,12 +223,12 @@ theorem cycle_of_no_puncture {D n s} (hn : 0<n) (order : n≤3*s) (loop : CH.Loo
 Their tight rows and their parents must cover at least 2s vertices. -/
 def BankLaw (s : ℕ) : Prop :=
   ∀ E U, QFree E U 3 → U.card+1=3*s →
-    (∀ v∈U, (outN E U v).card+1=s ∨ (outN E U v).card=s) →
+    (∀ v ∈ U, (outN E U v).card+1=s ∨ (outN E U v).card=s) →
     (tight E U s).card<s → (available E U s).card<s
 
 theorem bankLaw_iff (s : ℕ) : BankLaw s ↔
-    ∀ D V, QFree D V 3 → V.Nonempty → V.card≤3*s →
-      (∀ v∈V, s≤(outN D V v).card) → False := by
+    ∀ D V, QFree D V 3 → V.Nonempty → V.card ≤ 3*s →
+      (∀ v ∈ V, s ≤ (outN D V v).card) → False := by
   constructor
   · intro law D V free live size degree
     obtain ⟨E,U,A,h⟩ := extract free live size degree
@@ -239,7 +239,7 @@ theorem bankLaw_iff (s : ℕ) : BankLaw s ↔
     obtain ⟨F,V,hf,live,order,reg⟩ := restore_source free size deg sub width
     exact no F V hf live order.le (fun v hv => (reg v hv).ge)
 
-theorem capstone_of_bankLaw {D n s} (hn : 0<n) (order : n≤3*s) (loop : CH.Loopless D n)
+theorem capstone_of_bankLaw {D n s} (hn : 0 < n) (order : n ≤ 3 * s) (loop : CH.Loopless D n)
     (degree : CH.MinOutdegreeAtLeast D n s) (law : BankLaw s) : CH.HasDirectedCycleAtMost D n 3 := by
   by_contra h
   exact (bankLaw_iff s).mp law D (range n) (qfree_of_noShort loop h)

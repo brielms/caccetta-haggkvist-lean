@@ -16,7 +16,7 @@ open DotTwoPassShellTransport (layer shell layer_subset)
 
 theorem lawS_b4_no_dip {D : CH.Digraph} {V : Finset ℕ} {L : ℕ → Finset ℕ} {q r k u : ℕ}
     (H : ExtLawSB4.WideH D V L q r k u) (mid : k + 1 ≤ q - q / 2) (ne : (L k).Nonempty)
-    (dip : (L (k+1)).card + 1 ≤ r) : False := by
+    (dip : (L (k + 1)).card + 1 ≤ r) : False := by
   obtain ⟨_, _, _, h⟩ := ExtLawSB4.lawS_b4_complete H mid ne
   omega
 
