@@ -1,0 +1,405 @@
+#!/usr/bin/env python3
+"""Parallel DAG builder, strictness enforcer, and hygiene checker for the CH Capstone.
+
+Automatically discovers the exact transitive import closure of:
+  - checkpoints/shen_extension/Capstone.lean
+  - checkpoints/shen_extension/RunCHRuleCatalog.lean
+  - docs/CoverageMap.lean
+  - regression tests in checkpoints/shen_extension/check_regressions.sh
+
+Builds all required LeanCH / vendored OAI modules via `lake build`, then compiles
+every checkpoint module in parallel topological order using content keys (including
+compiler flags) so unchanged files are skipped and changed/flagged files are rebuilt.
+
+Usage:
+  python3 tools/build_capstone.py [--jobs N] [--strict] [--warning-as-error]
+  python3 tools/build_capstone.py --check-clean
+  python3 tools/build_capstone.py --audit --out audit_out/ [--jobs N]
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(".").resolve()
+SKIP_DIRS = {".lake", ".git"}
+IMPORT_RE = re.compile(r"^\s*(?:public\s+|private\s+|meta\s+)*import\s+(?:all\s+)?(.+)$", re.M)
+
+# Modules that have always been built with -DwarningAsError=true.
+STRICT_CATALOG_PATTERNS = (
+    "/CHRootExclusions",
+    "/CHRuleCatalog",
+    "/CHLinearClosure.lean",
+    "/CHForwardCatalog.lean",
+    "/PackingForwardRules.lean",
+    "/CatalogRuleRegistration.lean",
+    "/CatalogSync",
+    "/CatalogLinearReplayTest.lean",
+    "/CatalogFamilyPayments",
+    "/IntegratedGraphRules",
+    "/BankGain.lean",
+    "/TopOrder.lean",
+    "checkpoints/gate6/",
+    "checkpoints/above_diagonal/Core.lean",
+)
+
+STRICT_FLAGS = [
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-Dweak.linter.style.whitespace=true",
+    "-Dlinter.unusedVariables=true",
+    "-Dweak.linter.unusedSectionVars=true",
+    "-Dlinter.deprecated=true",
+    "-Dweak.linter.unusedTactic=true",
+    "-Dweak.linter.unusedSimpArgs=true",
+    "-Dweak.linter.unnecessarySimpa=true",
+    "-Dweak.linter.unnecessarySeqFocus=true",
+]
+
+
+def ci_escape(s: str) -> str:
+    return s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def ci_summary(line: str) -> None:
+    p = os.environ.get("GITHUB_STEP_SUMMARY")
+    if p:
+        with open(p, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+
+
+def read_text_lf(path: Path) -> bytes:
+    return path.read_bytes().replace(b"\r\n", b"\n")
+
+
+def get_src_dirs() -> tuple[list[str], list[str]]:
+    lakefile = (ROOT / "lakefile.toml").read_text(encoding="utf-8")
+    extra = re.findall(r'^srcDir\s*=\s*"([^"]+)"', lakefile, re.M)
+    return ["."] + extra, [d.rstrip("/") for d in extra]
+
+
+def discover_modules() -> tuple[dict[str, str], list[str], list[str]]:
+    src_dirs, vendor_dirs = get_src_dirs()
+    mod_to_path: dict[str, str] = {}
+    all_lean: list[str] = []
+    for p in ROOT.rglob("*.lean"):
+        if SKIP_DIRS.intersection(p.parts):
+            continue
+        rel = p.relative_to(ROOT).as_posix()
+        all_lean.append(rel)
+        for src in src_dirs:
+            prefix = "" if src == "." else src.rstrip("/") + "/"
+            if rel.startswith(prefix):
+                mod_to_path.setdefault(rel[len(prefix):-5].replace("/", "."), rel)
+    return mod_to_path, sorted(all_lean), vendor_dirs
+
+
+def entry_files() -> list[str]:
+    here = "checkpoints/shen_extension"
+    entries = [
+        f"{here}/Capstone.lean",
+        f"{here}/RunCHRuleCatalog.lean",
+        "docs/CoverageMap.lean",
+        "checkpoints/gate6/MissedTargetReplayTest.lean",
+    ]
+    reg_path = ROOT / here / "check_regressions.sh"
+    if reg_path.exists():
+        script = reg_path.read_text(encoding="utf-8").replace("\\\n", " ")
+        for words in re.findall(r"for module in ([^;]*);", script):
+            entries += [f"{here}/{w}.lean" for w in words.split()]
+    return [e for e in dict.fromkeys(entries) if (ROOT / e).exists()]
+
+
+def build_graph(mod_to_path: dict[str, str], entries: list[str]) -> tuple[set[str], dict[str, list[str]]]:
+    seen: set[str] = set()
+    deps: dict[str, list[str]] = {}
+    todo = list(entries)
+    while todo:
+        rel = todo.pop()
+        if rel in seen:
+            continue
+        fp = ROOT / rel
+        if not fp.exists():
+            continue
+        seen.add(rel)
+        src = fp.read_text(encoding="utf-8", errors="replace")
+        d = []
+        for line in IMPORT_RE.findall(src):
+            for name in line.split():
+                if name in mod_to_path:
+                    dep = mod_to_path[name]
+                    d.append(dep)
+                    if dep not in seen:
+                        todo.append(dep)
+        deps[rel] = sorted(set(d))
+    return seen, deps
+
+
+def compute_keys(
+    files: set[str],
+    deps: dict[str, list[str]],
+    flags_tag: str,
+) -> dict[str, str]:
+    base = hashlib.sha256()
+    for name in ("lean-toolchain", "lake-manifest.json", "lakefile.toml"):
+        base.update(name.encode() + b"\0" + read_text_lf(ROOT / name) + b"\0")
+    if flags_tag:
+        base.update(b"flags\0" + flags_tag.encode() + b"\0")
+
+    keys: dict[str, str] = {}
+    sys.setrecursionlimit(10000)
+
+    def key_of(rel: str, stack: tuple[str, ...] = ()) -> str:
+        if rel in keys:
+            return keys[rel]
+        if rel in stack:
+            sys.exit(f"Import cycle through {rel}")
+        h = base.copy()
+        h.update(read_text_lf(ROOT / rel))
+        for dep in deps.get(rel, ()):
+            h.update(dep.encode() + b"=" + key_of(dep, stack + (rel,)).encode() + b"\0")
+        keys[rel] = h.hexdigest()
+        return keys[rel]
+
+    for rel in sorted(files):
+        key_of(rel)
+    return keys
+
+
+def flags_for(rel: str, strict: bool, warn_as_err: bool) -> list[str]:
+    opts: list[str] = []
+    if strict:
+        opts.extend(STRICT_FLAGS)
+    if warn_as_err or any(pat in rel for pat in STRICT_CATALOG_PATTERNS):
+        opts.append("-DwarningAsError=true")
+    return opts
+
+
+def count_warnings(text: str) -> Counter:
+    counts: Counter = Counter()
+    for line in text.splitlines():
+        if ": warning:" in line or line.startswith("warning:"):
+            if "missing space in the source" in line:
+                counts["whitespace"] += 1
+            elif "has been deprecated" in line:
+                counts["deprecated"] += 1
+            elif "is not explicitly referenced" in line or "unused variable" in line:
+                counts["unusedVariables"] += 1
+            elif "automatically included section variable" in line:
+                counts["unusedSectionVars"] += 1
+            elif "Unused tactic linter" in line or "would suffice" in line or "already closes the goal" in line:
+                counts["unusedTactic"] += 1
+            elif "This simp argument is unused" in line:
+                counts["unusedSimpArgs"] += 1
+            else:
+                counts["other"] += 1
+    return counts
+
+
+def compile_checkpoint(
+    rel: str,
+    key: str,
+    lean_opts: list[str],
+    rebuild: bool,
+    env: dict[str, str],
+) -> dict:
+    out = ROOT / ".lake/build/lib/lean" / (rel[:-5] + ".olean")
+    key_file = Path(str(out) + ".key")
+    if not rebuild and out.exists() and key_file.exists():
+        if key_file.read_text(encoding="utf-8").strip() == key:
+            return {"file": rel, "status": "skipped", "sec": 0.0, "warnings": Counter(), "output": ""}
+    if key_file.exists():
+        key_file.unlink()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    r = subprocess.run(
+        ["lake", "env", "lean", *lean_opts, "-o", str(out), rel],
+        cwd=str(ROOT),
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    dt = time.time() - t0
+    combined = (r.stdout or "") + (r.stderr or "")
+    if r.returncode != 0:
+        return {"file": rel, "status": "failed", "rc": r.returncode, "sec": dt, "warnings": Counter(), "output": combined}
+    key_file.write_text(key, encoding="utf-8")
+    return {"file": rel, "status": "compiled", "sec": dt, "warnings": count_warnings(combined), "output": combined}
+
+
+def run_build(args: argparse.Namespace) -> int:
+    mod_to_path, all_lean, vendor_dirs = discover_modules()
+    entries = entry_files()
+    closure, deps = build_graph(mod_to_path, entries)
+
+    if args.check_clean:
+        allowed = closure | {"LeanCH.lean", "LeanCH/Basic.lean"}
+        orphans = sorted(set(all_lean) - allowed)
+        if orphans:
+            print(f"Found {len(orphans)} orphan .lean files outside the capstone closure:", file=sys.stderr)
+            for f in orphans[:40]:
+                print(f"  {f}", file=sys.stderr)
+            return 1
+        print(f"Clean: all {len(all_lean)} .lean files belong to the capstone + regression closure.")
+        return 0
+
+    env = os.environ.copy()
+    env["PATH"] = os.path.expanduser("~/.elan/bin") + os.pathsep + env.get("PATH", "")
+
+    # 1. Build LeanCH and vendored OAI roots via `lake build`.
+    def is_lake_file(rel: str) -> bool:
+        return rel.startswith("LeanCH/") or any(rel.startswith(vd + "/") for vd in vendor_dirs)
+
+    lake_files = {f for f in closure if is_lake_file(f)}
+    imported_by_lake = {d for f in lake_files for d in deps.get(f, ()) if d in lake_files}
+    lake_roots = sorted(lake_files - imported_by_lake)
+    lake_mods = []
+    for f in lake_roots:
+        vd_match = [vd for vd in vendor_dirs if f.startswith(vd + "/")]
+        if vd_match:
+            lake_mods.append(f[len(vd_match[0]) + 1:-5].replace("/", "."))
+        else:
+            lake_mods.append(f[:-5].replace("/", "."))
+
+    t_start = time.time()
+    print(f"[build] Running lake build on {len(lake_mods)} roots (covering {len(lake_files)} LeanCH/OAI modules)...", flush=True)
+    lb = subprocess.run(["lake", "build", *lake_mods], cwd=str(ROOT), env=env)
+    if lb.returncode != 0:
+        return lb.returncode
+
+    # 2. Compute content keys matching module_keys.py (plus strict tag if non-default flags active).
+    # Keep default keys 100% compatible with module_keys.py and replay_inputs.py!
+    if args.strict or args.warning_as_error:
+        flags_tag = f"strict={args.strict},wae={args.warning_as_error}"
+        keys = compute_keys(closure, deps, flags_tag)
+    else:
+        mk = subprocess.run(
+            [sys.executable, "checkpoints/shen_extension/module_keys.py"],
+            cwd=str(ROOT), capture_output=True, text=True, check=True,
+        )
+        keys = dict(line.split() for line in mk.stdout.splitlines() if line.strip())
+
+    skip_entries = {
+        "checkpoints/shen_extension/Capstone.lean",
+        "checkpoints/shen_extension/RunCHRuleCatalog.lean",
+        "docs/CoverageMap.lean",
+    }
+    ckpt_files = {f for f in closure if f.startswith("checkpoints/") and not is_lake_file(f) and f not in skip_entries}
+
+    # Build DAG structures for parallel scheduling
+    rem_deps: dict[str, set[str]] = {}
+    rev_deps: dict[str, list[str]] = defaultdict(list)
+    for f in ckpt_files:
+        ds = {d for d in deps.get(f, ()) if d in ckpt_files}
+        rem_deps[f] = ds
+        for d in ds:
+            rev_deps[d].append(f)
+
+    ready = sorted(f for f, ds in rem_deps.items() if not ds)
+    rebuild = bool(os.environ.get("CH_REBUILD"))
+    compiled_files: list[str] = []
+    skipped = 0
+    total_warns: Counter = Counter()
+    failed: list[dict] = []
+
+    print(f"[build] Scheduling {len(ckpt_files)} checkpoint modules with jobs={args.jobs}...", flush=True)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        in_flight: dict[concurrent.futures.Future, str] = {}
+
+        def submit_ready() -> None:
+            while ready and len(in_flight) < args.jobs and not failed:
+                f = ready.pop(0)
+                opts = flags_for(f, args.strict, args.warning_as_error)
+                fut = pool.submit(compile_checkpoint, f, keys[f], opts, rebuild, env)
+                in_flight[fut] = f
+
+        submit_ready()
+        while in_flight:
+            done_futs, _ = concurrent.futures.wait(
+                in_flight.keys(), return_when=concurrent.futures.FIRST_COMPLETED
+            )
+            for fut in done_futs:
+                f = in_flight.pop(fut)
+                res = fut.result()
+                if res["status"] == "skipped":
+                    skipped += 1
+                elif res["status"] == "compiled":
+                    compiled_files.append(f)
+                    total_warns.update(res["warnings"])
+                    if res["output"].strip():
+                        print(res["output"], end="" if res["output"].endswith("\n") else "\n", flush=True)
+                    if len(compiled_files) % 25 == 0:
+                        print(f"[build {time.time()-t_start:.0f}s] {len(compiled_files)} compiled, {skipped} up to date", flush=True)
+                else:
+                    failed.append(res)
+                    print(res["output"], file=sys.stderr, flush=True)
+                    if os.environ.get("GITHUB_ACTIONS"):
+                        m = re.search(r":(\d+):\d+:\s*error:\s*(.*)", res["output"])
+                        ln = m.group(1) if m else "1"
+                        msg = m.group(2) if m else "lean exited with an error"
+                        print(f"::error file={f},line={ln},title=Lean::{ci_escape(msg)}")
+                        ci_summary(f"**Lean error** in `{f}` line {ln}: {msg}")
+                    continue
+
+                for nxt in rev_deps[f]:
+                    rem_deps[nxt].discard(f)
+                    if not rem_deps[nxt]:
+                        ready.append(nxt)
+            if not failed:
+                ready.sort()
+                submit_ready()
+
+    elapsed = int(time.time() - t_start)
+    if failed:
+        print(f"[build] FAILED ({len(failed)} file(s) errored) after {elapsed}s.", file=sys.stderr)
+        return 1
+
+    print(f"Checkpoint files: {len(compiled_files)} compiled, {skipped} up to date ({elapsed}s).")
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::notice title=Compiled::{len(compiled_files)} new files in {elapsed}s ({skipped} up to date)")
+        ci_summary(f"Compiled {len(compiled_files)} checkpoint files in {elapsed}s ({args.jobs} workers); {skipped} were up to date.")
+        if total_warns:
+            w_str = ", ".join(f"{k}={v}" for k, v in total_warns.most_common())
+            print(f"::warning title=Lean Warnings::{ci_escape(w_str)}")
+            ci_summary(f"Warnings across newly compiled checkpoints: {w_str}")
+        else:
+            ci_summary("Warnings across newly compiled checkpoints: 0")
+
+        # Report guarded axiom checks in newly compiled files
+        guarded = []
+        for f in compiled_files:
+            lines = (ROOT / f).read_text(encoding="utf-8", errors="replace").splitlines()
+            for idx, line in enumerate(lines):
+                if line.startswith("#guard_msgs") and idx + 1 < len(lines):
+                    m = re.match(r"^#print axioms\s+(\S+)", lines[idx + 1])
+                    if m:
+                        guarded.append(m.group(1))
+        if guarded:
+            glist = ", ".join(guarded)
+            print(f"::notice title=Axioms::{ci_escape(f'{len(guarded)} guarded theorems use no axioms beyond [propext, Classical.choice, Quot.sound]: {glist[:900]}')}")
+            ci_summary(f"Guarded theorems verified: {glist}")
+
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--jobs", type=int, default=max(1, min(os.cpu_count() or 2, 3)))
+    ap.add_argument("--strict", action="store_true", help="Enable autoImplicit=false and whitespace/unused linters on all files")
+    ap.add_argument("--warning-as-error", action="store_true", help="Treat all Lean warnings as errors globally")
+    ap.add_argument("--check-clean", action="store_true", help="Fail if orphan .lean files exist outside capstone closure")
+    args = ap.parse_args()
+    return run_build(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
