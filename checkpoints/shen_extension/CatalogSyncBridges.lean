@@ -1,4 +1,5 @@
 import checkpoints.shen_extension.CHRuleCatalog
+import checkpoints.flag_sos_20261202.FlagSOSN6T4_17_50
 import checkpoints.subdiagonal.CapstoneEntry
 import checkpoints.shen_extension.TightCycleSuccessor
 import checkpoints.fisher_ssnc.NashQClasses

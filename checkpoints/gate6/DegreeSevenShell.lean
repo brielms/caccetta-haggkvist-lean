@@ -2,6 +2,8 @@ import checkpoints.flag_sos_20261202.FlagSOSN6T4_17_50
 import checkpoints.shen_extension.ReachTransition
 import LeanCH.BR.CH.Side.ScFinsetEnumeration
 import LeanCH.BR.BRPrefixRetention
+import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import Mathlib.Tactic.IntervalCases
 
 namespace LeanCH.BR.DegreeSevenShell
 

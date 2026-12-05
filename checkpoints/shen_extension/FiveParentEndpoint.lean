@@ -20,7 +20,7 @@ private theorem tri {D W a b c} (free : QFree D W 3) (ha : a ∈ W) (hb : b ∈ 
   free a 3 (by decide) le_rfl (.step hb ab (.step hc bc (.step ha ca (.refl a))))
 
 theorem five_dominating_false {D : CH.Digraph} {W H : Finset ℕ} {d : ℕ}
-    (free : QFree D W 3) (hd : 2 ≤ d) (size : W.card = 3 * d+1)
+    (free : QFree D W 3) (hd : 2 ≤ d) (size : W.card = 3 * d + 1)
     (law : BankLaw d) (lower : BankLaw (d - 1))
     (hh : H ⊆ W) (five : H.card = 5)
     (counts : ∀ z ∈ W, (outN D W z).card = if z ∈ H then d else d + 1)
@@ -263,7 +263,7 @@ theorem five_dominating_false {D : CH.Digraph} {W H : Finset ℕ} {d : ℕ}
 promotion, switch, five-role diagram or row equality is assumed. -/
 theorem native_endpoint_false {E U A s n t} (h : PunctureAt E U A s n) (hn : n ≤ 3 * s)
     (hs : 3 ≤ s) (stop : Blocked E U s) (lower : ∀ j < s, BankLaw j)
-    (one : tight E U s = {t}) (endpoint : (available E U s).card + 7 = 3*s) :
+    (one : tight E U s = {t}) (endpoint : (available E U s).card + 7 = 3 * s) :
     False := by
   let H := payingParents E U s
   let W := U.erase t

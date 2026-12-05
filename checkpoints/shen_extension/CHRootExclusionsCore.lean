@@ -274,7 +274,7 @@ theorem excludes_base {n s q D} (hn : 0 < n) (hs : 0 < s) (hq2 : 2 ≤ q) (hcove
     have h17 : 17 * (n - 1) ≤ 50 * s := by
       by_contra! hgt
       have h1 : (17 * ((n - 1 : ℕ) : ℤ) - 50 * (s : ℤ)) ≥ 1 := by omega
-      have h2 : (17 * ((n - 1 : ℕ) : ℤ) + 16 * (s : ℤ)) ≥ 0 := by positivity
+      have h2 : (17 * ((n - 1 : ℕ) : ℤ) + 16 * (s : ℤ)) ≥ 1 := by omega
       have h3 : 3 * ((n - 1 : ℕ) : ℤ) * ((n - 1 : ℕ) : ℤ) ≤
           6 * ((n - 1 : ℕ) : ℤ) * (s : ℤ) + 7 * (s : ℤ) * (s : ℤ) := by exact_mod_cast htri.2
       nlinarith only [h1, h2, h3, sq_nonneg (s : ℤ)]
