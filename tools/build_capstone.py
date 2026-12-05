@@ -24,7 +24,6 @@ import hashlib
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import time
@@ -239,6 +238,8 @@ def compile_checkpoint(
     lean_opts: list[str],
     rebuild: bool,
     env: dict[str, str],
+    mem_mb: int | None = None,
+    threads: int | None = None,
 ) -> dict:
     out = ROOT / ".lake/build/lib/lean" / (rel[:-5] + ".olean")
     key_file = Path(str(out) + ".key")
@@ -248,9 +249,15 @@ def compile_checkpoint(
     if key_file.exists():
         key_file.unlink()
     out.parent.mkdir(parents=True, exist_ok=True)
+    cmd = ["lean"]
+    if mem_mb is not None:
+        cmd.extend(["-M", str(mem_mb)])
+    if threads is not None:
+        cmd.extend(["-j", str(threads)])
+    cmd.extend([*lean_opts, "-o", str(out), rel])
     t0 = time.time()
     r = subprocess.run(
-        ["lean", *lean_opts, "-o", str(out), rel],
+        cmd,
         cwd=str(ROOT),
         env=env,
         capture_output=True,
@@ -390,48 +397,110 @@ def run_build(args: argparse.Namespace) -> int:
     env = os.environ.copy()
     env["PATH"] = os.path.expanduser("~/.elan/bin") + os.pathsep + env.get("PATH", "")
 
-    # 1. Build LeanCH and vendored OAI roots via `lake build`.
+    # 1. Build LeanCH and vendored OAI modules via `lake build`.
     def is_lake_file(rel: str) -> bool:
         return rel.startswith("LeanCH/") or any(rel.startswith(vd + "/") for vd in vendor_dirs)
+
+    def lake_mod_name(rel: str) -> str:
+        for vd in vendor_dirs:
+            if rel.startswith(vd + "/"):
+                return rel[len(vd) + 1:-5].replace("/", ".")
+        return rel[:-5].replace("/", ".")
+
+    def mem_avail_mb() -> str:
+        try:
+            for line in Path("/proc/meminfo").read_text(encoding="utf-8").splitlines():
+                if line.startswith("MemAvailable:"):
+                    return f"{int(line.split()[1]) // 1024}MB"
+        except Exception:
+            pass
+        return "?"
 
     lake_files = {f for f in closure if is_lake_file(f)}
     imported_by_lake = {d for f in lake_files for d in deps.get(f, ()) if d in lake_files}
     lake_roots = sorted(lake_files - imported_by_lake)
-    lake_mods = []
-    for f in lake_roots:
-        vd_match = [vd for vd in vendor_dirs if f.startswith(vd + "/")]
-        if vd_match:
-            lake_mods.append(f[len(vd_match[0]) + 1:-5].replace("/", "."))
-        else:
-            lake_mods.append(f[:-5].replace("/", "."))
+    lake_mods = [lake_mod_name(f) for f in lake_roots]
 
     t_start = time.time()
-    lake_cmd = ["lake", "build", *lake_mods]
-    if sys.platform.startswith("linux") and shutil.which("taskset") and args.jobs <= 2:
-        # Cap Lake's internal parallelism on 16 GB Linux CI runners so 4 parallel Lean jobs never OOM.
-        lake_cmd = ["taskset", "-c", ",".join(str(i) for i in range(max(1, args.jobs))), *lake_cmd]
-    print(f"[build] Running {' '.join(lake_cmd[:6])} ... ({len(lake_mods)} roots covering {len(lake_files)} LeanCH/OAI modules)", flush=True)
-    tail_lines: list[str] = []
-    proc = subprocess.Popen(
-        lake_cmd, cwd=str(ROOT), env=env,
-        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1,
+    # Fast-path: if all LeanCH/OAI targets are already cached and up to date, skip batching.
+    probe = subprocess.run(
+        ["lake", "build", "--no-build", *lake_mods],
+        cwd=str(ROOT), env=env, capture_output=True, text=True,
     )
-    assert proc.stdout is not None
-    for line in proc.stdout:
-        print(line, end="", flush=True)
-        tail_lines.append(line.rstrip("\r\n"))
-        if len(tail_lines) > 40:
-            tail_lines.pop(0)
-    lb_rc = proc.wait()
-    if lb_rc != 0:
+    if probe.returncode == 0:
+        lake_dt = int(time.time() - t_start)
+        print(f"[build] Stage 1 (lake build): all {len(lake_files)} LeanCH/OAI modules already up to date ({lake_dt}s).", flush=True)
         if os.environ.get("GITHUB_ACTIONS"):
-            err_tail = " | ".join(l for l in tail_lines[-8:] if l.strip())[:800]
-            print(f"::error title=lake build failed (rc={lb_rc})::{ci_escape(err_tail or 'lake build exited non-zero')}")
-            ci_summary(f"**lake build failed** (exit code {lb_rc}): `{err_tail[:400]}`")
-        return lb_rc
-    lake_dt = int(time.time() - t_start)
-    if os.environ.get("GITHUB_ACTIONS"):
-        print(f"::notice title=Stage 1 (lake build)::Succeeded in {lake_dt}s ({len(lake_mods)} roots, {len(lake_files)} modules)")
+            print(f"::notice title=Stage 1 (lake build)::All {len(lake_files)} modules up to date in {lake_dt}s")
+    else:
+        # Partition the Lake DAG into batches each covered by at most `args.jobs` directed chains.
+        # By Dilworth's theorem, max antichain width <= args.jobs, guaranteeing Lake can never spawn
+        # more than `args.jobs` concurrent `lean` processes (preventing 16 GB CI runner OOM).
+        ldeps = {f: {d for d in deps.get(f, ()) if d in lake_files} for f in lake_files}
+        built_lake: set[str] = set()
+        batches: list[tuple[list[str], int]] = []
+        max_width = max(1, args.jobs)
+        while len(built_lake) < len(lake_files):
+            unbuilt = lake_files - built_lake
+            ready_lake = sorted(f for f in unbuilt if ldeps[f] <= built_lake)
+            if not ready_lake:
+                sys.exit("Cycle detected in LeanCH/OAI dependency graph")
+            chains = [[r] for r in ready_lake[:max_width]]
+            batch = set(ready_lake[:max_width])
+            while True:
+                progressed = False
+                for ch in chains:
+                    tail = ch[-1]
+                    cands = sorted(
+                        f for f in (unbuilt - batch)
+                        if tail in ldeps[f] and ldeps[f] <= (built_lake | batch)
+                    )
+                    if cands:
+                        ch.append(cands[0])
+                        batch.add(cands[0])
+                        progressed = True
+                if not progressed:
+                    break
+            batches.append(([lake_mod_name(ch[-1]) for ch in chains], len(batch)))
+            built_lake |= batch
+
+        print(
+            f"[build] Stage 1 (lake build): building {len(lake_files)} LeanCH/OAI modules in "
+            f"{len(batches)} Dilworth chain batches (max concurrency <= {max_width})...",
+            flush=True,
+        )
+        done_lake = 0
+        for b_idx, (batch_mods, b_count) in enumerate(batches, 1):
+            tail_lines: list[str] = []
+            proc = subprocess.Popen(
+                ["lake", "build", *batch_mods], cwd=str(ROOT), env=env,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1,
+            )
+            assert proc.stdout is not None
+            for line in proc.stdout:
+                print(line, end="", flush=True)
+                tail_lines.append(line.rstrip("\r\n"))
+                if len(tail_lines) > 40:
+                    tail_lines.pop(0)
+            lb_rc = proc.wait()
+            if lb_rc != 0:
+                if os.environ.get("GITHUB_ACTIONS"):
+                    err_tail = " | ".join(l for l in tail_lines[-10:] if l.strip())[:800]
+                    print(
+                        f"::error title=lake build failed (batch {b_idx}/{len(batches)}, rc={lb_rc})::"
+                        f"{ci_escape(f'targets={batch_mods}: ' + (err_tail or 'lake build exited non-zero'))}"
+                    )
+                    ci_summary(f"**lake build failed** at batch {b_idx}/{len(batches)} (`{batch_mods}`, rc={lb_rc}): `{err_tail[:400]}`")
+                return lb_rc
+            done_lake += b_count
+            if b_idx % 15 == 0 or b_idx == len(batches):
+                dt_now = int(time.time() - t_start)
+                print(f"[build {dt_now}s] Stage 1 batch {b_idx}/{len(batches)} ({done_lake}/{len(lake_files)} modules, avail={mem_avail_mb()})", flush=True)
+                if os.environ.get("GITHUB_ACTIONS") and b_idx < len(batches):
+                    print(f"::notice title=Stage 1 progress::Batch {b_idx}/{len(batches)} ({done_lake}/{len(lake_files)} modules, {dt_now}s, avail={mem_avail_mb()})")
+        lake_dt = int(time.time() - t_start)
+        if os.environ.get("GITHUB_ACTIONS"):
+            print(f"::notice title=Stage 1 (lake build)::Succeeded in {lake_dt}s ({len(batches)} batches, {len(lake_files)} modules, avail={mem_avail_mb()})")
 
     # Resolve Lake's LEAN_PATH/PATH once so parallel checkpoint compiles invoke `lean` directly.
     lean_env_out = subprocess.check_output(
@@ -497,9 +566,12 @@ def run_build(args: argparse.Namespace) -> int:
                     pick_idx = 0
                 f = ready.pop(pick_idx)
                 opts = flags_for(f, args.strict, args.warning_as_error)
-                fut = pool.submit(compile_checkpoint, f, keys[f], opts, rebuild, lean_env)
+                heavy = is_heavy_mem(f)
+                mem_mb = (12288 if heavy else 6144) if os.environ.get("GITHUB_ACTIONS") else None
+                threads = 2 if os.environ.get("GITHUB_ACTIONS") else None
+                fut = pool.submit(compile_checkpoint, f, keys[f], opts, rebuild, lean_env, mem_mb, threads)
                 in_flight[fut] = f
-                if is_heavy_mem(f):
+                if heavy:
                     print(f"[build] Running heavy module solo: {f}", flush=True)
                     return
 
@@ -519,7 +591,9 @@ def run_build(args: argparse.Namespace) -> int:
                     if res["output"].strip():
                         print(res["output"], end="" if res["output"].endswith("\n") else "\n", flush=True)
                     if len(compiled_files) % 25 == 0:
-                        print(f"[build {time.time()-t_start:.0f}s] {len(compiled_files)} compiled, {skipped} up to date", flush=True)
+                        print(f"[build {time.time()-t_start:.0f}s] {len(compiled_files)} compiled, {skipped} up to date (avail={mem_avail_mb()})", flush=True)
+                    if os.environ.get("GITHUB_ACTIONS") and len(compiled_files) % 300 == 0:
+                        print(f"::notice title=Stage 2 progress::{len(compiled_files)}/{len(ckpt_files)} checkpoints compiled in {int(time.time()-t_start)}s (avail={mem_avail_mb()})")
                 else:
                     failed.append(res)
                     print(res["output"], file=sys.stderr, flush=True)
