@@ -1,4 +1,5 @@
 import checkpoints.gate6.MissedTargetCounting
+import LeanCH.BR.BRWeightedFoldBoundary
 import checkpoints.gate6.DegreeSevenExceptional
 import checkpoints.shen_extension.CatalogRuleRegistration
 
@@ -189,12 +190,46 @@ theorem opposite_two_ball_sum_closes {d : ℕ}
     (opposite : W.card * (2*d-1) ≤ ∑ x ∈ W, (positiveBall D W x 2).card) : False :=
   (Nat.not_lt_of_ge opposite) strict
 
+/-- Unit weights turn a degree lower bound into full radius-q balls under
+smaller-order induction at every order at most q*d+1. -/
+theorem full_ball_of_smaller {q d : ℕ} (cutoff : 2 ≤ q) (free : QFree D W q)
+    (smaller : WeightedSD.SmallerSmallRow q W.card) (order : W.card ≤ q*d+1)
+    (lower : ∀ x ∈ W, d ≤ (outN D W x).card) {x} (hx : x ∈ W) : ball D W x q = W := by
+  classical
+  have rows (z) (hz : z ∈ W) : WeightedSD.mass W (fun _ => 1) ≤
+      WeightedSD.row q D W (fun _ => 1) z := by
+    have bound : W.card ≤ 1 + q * (outN D W z).card := by
+      have := Nat.mul_le_mul_left q (lower z hz)
+      omega
+    simpa [WeightedSD.mass, WeightedSD.row, WeightedSD.outW, outN] using
+      (show (W.card : ℚ) ≤ 1 + (q : ℚ) * ((outN D W z).card : ℚ) by exact_mod_cast bound)
+  exact Finset.Subset.antisymm ball_subset
+    (WeightedSD.positive_feasible_diameter cutoff free smaller (fun _ => 1)
+      (fun _ _ => by decide) rows x hx)
+
+/-- With smaller-order induction, unit weights force the minimum row's
+three-ball to cover the carrier. Its singleton inequality is impossible. -/
+theorem singleton_closes_of_smaller {d : ℕ} (free : QFree D W 3)
+    (smaller : WeightedSD.SmallerSmallRow 3 W.card) (order : W.card = 3*d+1)
+    (lower : ∀ x ∈ W, d ≤ (outN D W x).card)
+    (attained : ∃ x ∈ W, (outN D W x).card = d)
+    (singleton : ∀ x ∈ W, (positiveBall D W x 3).card + 3 ≤ 3 * (outN D W x).card) :
+    False := by
+  classical
+  obtain ⟨x, hx, dx⟩ := attained
+  have full := full_ball_of_smaller (by decide : 2 ≤ 3) free smaller order.le lower hx
+  have cut := singleton x hx
+  rw [positiveBall, full, Finset.card_erase_of_mem hx, dx] at cut
+  omega
+
 end LeanCH.BR.MissedTargetReplay
 
 ch_catalog_axioms LeanCH.BR.MissedTargetReplay.positive_mem
+ch_catalog_axioms LeanCH.BR.MissedTargetReplay.full_ball_of_smaller
 ch_catalog_axioms LeanCH.BR.MissedTargetReplay.strict_sum_of_low_rows
 ch_catalog_forward LeanCH.BR.MissedTargetReplay.graph_counting [free, cutoff]
 ch_catalog_forward LeanCH.BR.MissedTargetReplay.graph_counting_three [free]
 ch_catalog_forward LeanCH.BR.MissedTargetReplay.counting_at_lower [law, lower]
 ch_catalog_forward LeanCH.BR.MissedTargetReplay.strict_two_ball_sum [free, order, lower, attained, singleton]
 ch_catalog_forward LeanCH.BR.MissedTargetReplay.opposite_two_ball_sum_closes [strict, opposite]
+ch_catalog_forward LeanCH.BR.MissedTargetReplay.singleton_closes_of_smaller [free, smaller, order, lower, attained, singleton]

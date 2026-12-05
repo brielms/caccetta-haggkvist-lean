@@ -37,9 +37,20 @@ theorem opposite_from_graph (goal : Prop) (free : QFree D W 3) (order : W.card =
   saturate_ch_families
   close_ch_family
 
+/-- Smaller-order induction closes the singleton branch even before a
+lower bound on the two-ball sum is supplied. -/
+theorem smaller_from_graph {goal : Prop} (free : QFree D W 3)
+    (smaller : WeightedSD.SmallerSmallRow 3 W.card) (order : W.card = 3*d+1)
+    (lower : ∀ x ∈ W, d ≤ (outN D W x).card)
+    (attained : ∃ x ∈ W, (outN D W x).card = d)
+    (singleton : ∀ x ∈ W, (positiveBall D W x 3).card + 3 ≤ 3 * (outN D W x).card) : goal := by
+  saturate_ch_families
+  close_ch_family
+
 end LeanCH.BR.MissedTargetReplay.Test
 
 ch_catalog_axioms LeanCH.BR.MissedTargetReplay.Test.unrestricted_graph
 ch_catalog_axioms LeanCH.BR.MissedTargetReplay.Test.actual_lower_degree
 ch_catalog_axioms LeanCH.BR.MissedTargetReplay.Test.strict_from_graph
 ch_catalog_axioms LeanCH.BR.MissedTargetReplay.Test.opposite_from_graph
+ch_catalog_axioms LeanCH.BR.MissedTargetReplay.Test.smaller_from_graph
