@@ -1,4 +1,5 @@
 import checkpoints.shen_extension.PairPowerTransfer
+import checkpoints.shen_extension.PublicResults
 
 namespace LeanCH.BR.PairPowerDeletion
 open Finset BRq2 BRq3 BR45 BypassBankReplay BypassRepair PairPowerDomination CHRuleCatalog
@@ -71,7 +72,7 @@ theorem delete_two {D : CH.Digraph} {V : Finset ℕ} {q s : ℕ}
 two additional vertices per additional unit of minimum outdegree. -/
 theorem iterated_window {q d : ℕ} (hq : 2 ≤ q) (hd : 0 < d) (base : NoHost q d) (e : ℕ)
     {D : CH.Digraph} {V : Finset ℕ} (free : QFree D V q) (live : V.Nonempty)
-    (deg : ∀ v ∈ V, d + e ≤ (outN D V v).card) (cap : V.card ≤ q * d+2*e)
+    (deg : ∀ v ∈ V, d + e ≤ (outN D V v).card) (cap : V.card ≤ q * d + 2 * e)
     (gap : d + e ≤ 2 ^ (q - 1) ∨ V.card + 1 < (2 ^ (q / 2) + 2) * 2 ^ (2 ^ (q / 2) - 1)) : False := by
   induction e generalizing V with
   | zero =>
@@ -88,7 +89,7 @@ theorem iterated_window {q d : ℕ} (hq : 2 ≤ q) (hd : 0 < d) (base : NoHost q
 a base case. The input order, degree and cutoff are all symbolic. -/
 theorem from_degree_nine {n s : ℕ} (D : CH.Digraph) (hn : 0 < n) (hs : 9 ≤ s)
     (hq : 2 ≤ CH.ceilDiv n s)
-    (cap : n ≤ CH.ceilDiv n s * 9 + 2*(s - 9))
+    (cap : n ≤ CH.ceilDiv n s * 9 + 2 * (s - 9))
     (gap : s ≤ 2 ^ (CH.ceilDiv n s - 1) ∨
       n + 1 < (2 ^ (CH.ceilDiv n s / 2) + 2) * 2 ^ (2 ^ (CH.ceilDiv n s / 2) - 1))
     (loopless : CH.Loopless D n) (degree : CH.MinOutdegreeAtLeast D n s) :

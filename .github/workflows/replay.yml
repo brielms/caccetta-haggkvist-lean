@@ -1,10 +1,16 @@
 name: Replay the CH research frontier
 #   build   verifies repo hygiene (no orphan Lean outside the capstone closure),
 #           compiles all capstone + regression dependencies in parallel (DAG-scheduled),
-#           runs regression & syntax checks, saves the cache on main, and decides
-#           whether the full capstone replay is needed.
+#           runs regression & syntax checks, caches .lake/build on main and verify/**
+#           (including partial cache saves on failure), and decides whether the full
+#           capstone replay is needed.
 #   replay  runs the coverage-map check and full capstone replay with frontier
 #           comparison whenever replay inputs changed (on main, PRs, or manual full=true).
+#   nanoda  opt-in independent external Rust-kernel double-verification (Lean 4.35.0
+#           built-in `leanexport` + `nanoda_bin`) with axioms restricted strictly to
+#           [propext, Classical.choice, Quot.sound]. Runs only when explicitly requested
+#           via workflow_dispatch (nanoda: true) OR automatically on main once Capstone
+#           closes Caccetta-Haggkvist in full (exit 0).
 #
 # To verify a branch without touching main: git push origin HEAD:verify/<name>
 on:
@@ -41,6 +47,18 @@ on:
         description: Also run the full capstone replay
         type: boolean
         default: false
+      nanoda:
+        description: Run independent external kernel verification via nanoda_bin
+        type: boolean
+        default: false
+      nanoda_module:
+        description: Module to verify with nanoda (blank auto-selects Capstone if complete, else LeanCH.BR.SmallBR)
+        type: string
+        default: ""
+      nanoda_decl:
+        description: Optional declaration inside nanoda_module to verify (blank checks LeanCH.BR.ShenExtensionCapstone.proof for Capstone, else full module)
+        type: string
+        default: ""
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -67,11 +85,13 @@ jobs:
           auto-config: "false"
           use-mathlib-cache: "true"
       - name: Restore the project build cache
+        id: restore_cache
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: .lake/build
           key: ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ hashFiles('**/*.lean') }}
           restore-keys: |
+            ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
             ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
       - name: Verify archived evidence and capstone repo hygiene
         run: |
@@ -79,17 +99,25 @@ jobs:
           python3 checkpoints/shen_extension/test_export_replay_evidence.py
           python3 tools/build_capstone.py --check-clean
       - name: Build proof dependencies (parallel DAG)
+        id: build_deps
         env:
           CH_BUILD_JOBS: "2"
         run: bash checkpoints/shen_extension/check_capstone.sh --build-only
       - name: Check capstone syntax and catalog regressions
         run: bash checkpoints/shen_extension/check_regressions.sh
-      - name: Save the project build cache (main only)
-        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+      - name: Save the project build cache
+        if: ${{ success() && steps.restore_cache.outputs.cache-hit != 'true' && github.event_name != 'pull_request' }}
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: .lake/build
           key: ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ hashFiles('**/*.lean') }}
+      - name: Save partial build cache on failure
+        if: ${{ failure() && !cancelled() && github.event_name != 'pull_request' && steps.build_deps.outcome != 'skipped' }}
+        continue-on-error: true
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake/build
+          key: ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-partial-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Decide whether the full replay must run
         id: decide
         env:
@@ -137,8 +165,12 @@ jobs:
     if: ${{ needs.build.outputs.full == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    outputs:
+      complete: ${{ steps.capstone_run.outputs.complete }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           auto-config: "false"
@@ -149,6 +181,7 @@ jobs:
           path: .lake/build
           key: ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ hashFiles('**/*.lean') }}
           restore-keys: |
+            ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
             ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
       - name: Verify proof dependencies are current
         env:
@@ -166,14 +199,24 @@ jobs:
           export CH_FRONTIER_DIR="$RUNNER_TEMP/ch-frontier"
           status=0
           bash checkpoints/shen_extension/check_capstone.sh --replay > "$RUNNER_TEMP/replay.out" 2>&1 || status=$?
-          if [ "$status" != 1 ]; then
+          if [ "$status" = 0 ]; then
+            if grep -E "declaration uses 'sorry'|unsolved goals" "$RUNNER_TEMP/replay.out"; then
+              echo "Capstone exited 0 but still mentions sorry or unsolved goals!"
+              exit 1
+            fi
+            echo "complete=true" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Capstone Complete::Capstone.lean compiled with exit 0 and zero open goals!"
+            echo "Capstone replay: **COMPLETE (exit 0, 0 open goals)** — triggering independent nanoda verification." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$status" = 1 ]; then
+            echo "complete=false" >> "$GITHUB_OUTPUT"
+            python3 evidence/compare_frontier.py "$CH_FRONTIER_DIR"/replay.*/frontier.json
+          else
             tail -c 3000 "$RUNNER_TEMP/replay.out"
-            echo "Expected Lean's open-goal exit 1, got $status. Review the new result."
+            echo "Expected Lean exit 0 (complete) or 1 (open goals), got $status."
             exit 1
           fi
-          python3 evidence/compare_frontier.py "$CH_FRONTIER_DIR"/replay.*/frontier.json
       - name: Index live leaves and catalog rule events
-        if: ${{ !cancelled() && (steps.capstone_run.outcome == 'success' || steps.capstone_run.outcome == 'failure') }}
+        if: ${{ !cancelled() && steps.capstone_run.outputs.complete == 'false' && (steps.capstone_run.outcome == 'success' || steps.capstone_run.outcome == 'failure') }}
         run: |
           shopt -s nullglob
           logs=("$RUNNER_TEMP"/ch-frontier/replay.*/Capstone.log)
@@ -193,3 +236,102 @@ jobs:
             ${{ runner.temp }}/replay.out
           if-no-files-found: ignore
           retention-days: 14
+
+  nanoda:
+    needs: [build, replay]
+    if: >-
+      ${{ always() && !cancelled()
+          && needs.build.result == 'success'
+          && (needs.replay.result == 'success' || needs.replay.result == 'skipped')
+          && ((github.event_name == 'workflow_dispatch' && inputs.nanoda == true)
+              || (github.ref == 'refs/heads/main' && needs.replay.outputs.complete == 'true')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+      - name: Restore the project build cache
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake/build
+          key: ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ hashFiles('**/*.lean') }}
+          restore-keys: |
+            ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+            ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      - name: Export and verify proof closure with nanoda_bin
+        env:
+          CAPSTONE_COMPLETE: ${{ needs.replay.outputs.complete }}
+          INPUT_MODULE: ${{ inputs.nanoda_module }}
+          INPUT_DECL: ${{ inputs.nanoda_decl }}
+        run: |
+          set -euo pipefail
+          MODULE="$INPUT_MODULE"
+          DECL="$INPUT_DECL"
+          if [[ -z "$MODULE" ]]; then
+            if [[ "$CAPSTONE_COMPLETE" == "true" ]]; then
+              MODULE="checkpoints.shen_extension.Capstone"
+            else
+              MODULE="LeanCH.BR.SmallBR"
+            fi
+          fi
+          if [[ -z "$DECL" && "$MODULE" == "checkpoints.shen_extension.Capstone" ]]; then
+            DECL="LeanCH.BR.ShenExtensionCapstone.proof"
+          elif [[ -z "$DECL" && "$MODULE" == "LeanCH.BR.SmallBR" ]]; then
+            DECL="LeanCH.BR.SmallBR.br_three"
+          fi
+          echo "Independent nanoda verification target: module=$MODULE decl=${DECL:-<all>}"
+
+          # Ensure target .olean exists in .lake/build/lib/lean/
+          REL_PATH=$(printf '%s' "$MODULE" | tr '.' '/')
+          OLEAN=".lake/build/lib/lean/${REL_PATH}.olean"
+          if [[ ! -f "$OLEAN" ]]; then
+            if [[ -f "${REL_PATH}.lean" ]]; then
+              mkdir -p "$(dirname "$OLEAN")"
+              lake env lean -o "$OLEAN" "${REL_PATH}.lean"
+            else
+              lake build "$MODULE"
+            fi
+          fi
+
+          TOOLCHAIN_BIN="$(lake env lean --print-prefix)/bin"
+          CFG="$RUNNER_TEMP/nanoda-config.json"
+          python3 - "$CFG" "$DECL" <<'PY'
+          import json, sys
+          cfg_path, decl = sys.argv[1], sys.argv[2]
+          cfg = {
+              "use_stdin": True,
+              "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+              "unpermitted_axiom_hard_error": bool(decl),
+              "nat_extension": True,
+              "string_extension": True,
+              "print_success_message": True,
+          }
+          if decl:
+              cfg["pp_declars"] = [decl]
+              cfg["pp_to_stdout"] = True
+          with open(cfg_path, "w", encoding="utf-8") as f:
+              json.dump(cfg, f, indent=2)
+          PY
+
+          if [[ -n "$DECL" ]]; then
+            lake env "$TOOLCHAIN_BIN/leanexport" "$MODULE" -- "$DECL" \
+              | "$TOOLCHAIN_BIN/nanoda_bin" "$CFG" | tee "$RUNNER_TEMP/nanoda.out"
+          else
+            lake env "$TOOLCHAIN_BIN/leanexport" "$MODULE" \
+              | "$TOOLCHAIN_BIN/nanoda_bin" "$CFG" | tee "$RUNNER_TEMP/nanoda.out"
+          fi
+
+          {
+            echo "## Independent Kernel Verification (nanoda_bin)"
+            echo "- Module: \`$MODULE\`"
+            echo "- Declaration: \`${DECL:-<entire module>}\`"
+            echo "- Permitted axioms: \`[propext, Classical.choice, Quot.sound]\`"
+            echo '```'
+            tail -n 30 "$RUNNER_TEMP/nanoda.out"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
