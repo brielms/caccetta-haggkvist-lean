@@ -146,6 +146,7 @@ import checkpoints.shen_extension.IntegratedGraphRules
 import checkpoints.shen_extension.CatalogFamilyPayments
 import checkpoints.gate6.MissedTargetReplay
 import checkpoints.gate6.ReplayCatalog
+import checkpoints.shen_extension.CHClosureCapstoneRules
 
 -- Report the tracked forward rules once, from the same invocation that produces the frontier.
 run_cmd do
@@ -199,6 +200,7 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
   intro original originalBad input inputRepairs inputBad cutoffReduction hNoOneLossChild hNoLowerQuotaHost hMinimalChild
   replay_ch_typed_families
   rcases input with ⟨n,s,D⟩
+  dsimp only at *
   obtain ⟨hn,hs,hloop,hdegree,initialCycle⟩ := id inputBad
   change 0 < n at hn
   change 0 < s at hs
@@ -1249,6 +1251,206 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
           (fun a => hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp a.property).1).1)
           (fun a => hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp a.property).1).2)
           (fun a => (hRepairMark a).1) (fun a => Closure.FlatExchangeTriangle.marked_of_mark (hRepairMark a))
+      have hFlatMarkedPeriod3 (a : Function.periodicPts repairGo) :
+          3 ≤ Function.minimalPeriod repairGo a.val :=
+        CHClosureCapstoneRules.marked_orbit_period_ge_three repairGo (fun s => (hRepairMark s).1)
+          (fun s => Closure.FlatExchangeTriangle.marked_of_mark (hRepairMark s)) a
+      have hFlatSingletonTradeSat (a : Function.periodicPts repairGo)
+          (hOneA : (Closure.RawRepairAlternative.gone a.val).card = 1)
+          (hOneB : (Closure.RawRepairAlternative.gone (repairGo a.val)).card = 1) :=
+        CHClosureCapstoneRules.flat_singleton_trade_saturated dualSource (by omega : 1 ≤ q) repairGo
+          (fun s => (hRepairMark s).1) (fun s => (hFlatGeometry s).1)
+          (fun s => ⟨hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp s.property).1).1,
+                     hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp s.property).1).2⟩)
+          (fun s => Closure.FlatExchangeTriangle.marked_of_mark (hRepairMark s)) a hOneA hOneB
+      have hFlatAllIsoSat (m : ℕ) (a : Function.periodicPts repairGo)
+          (hConst : ∀ t, (Closure.RawRepairAlternative.gone (repairGo^[t] a.val)).card = m)
+          (hLarge : q < 2 * m)
+          (hStep : ∀ t,
+            let E := Closure.FirstPacketBarrier.graph dualSource.D dualFamily
+            let A := Closure.PairedFamilyLoop.previous (repairGo^[t] a.val)
+            let B := Closure.PairedFamilyLoop.current (repairGo^[t] a.val)
+            let C := Closure.PairedFamilyLoop.current (repairGo^[t + 1] a.val)
+            Disjoint (A ∩ B) (B ∩ C) ∧ (A ∩ B).Nonempty ∧
+            (∃ fn, Closure.FlatExchangeChain.Chain E (A \ B) fn) ∧
+            (∃ gn, Closure.FlatExchangeChain.Chain E (A ∩ B) gn) ∧
+            Nonempty (Closure.FlatExchangeTriangle.Copy E dualSource.V (B \ C) (A \ B))) :=
+        CHClosureCapstoneRules.flat_all_iso_saturated dualSource (by omega : 2 ≤ q) hDualFree
+          repairGo (fun s => (hRepairMark s).1) (fun s => (hFlatGeometry s).1) a
+          (fun t => hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp (repairGo^[t] a.val).property).1).1)
+          hConst hLarge hStep
+      have hFlatAllIsoQ4False (hq4 : q = 4) (m : ℕ) (a : Function.periodicPts repairGo)
+          (hConst : ∀ t, (Closure.RawRepairAlternative.gone (repairGo^[t] a.val)).card = m)
+          (hLarge : q < 2 * m)
+          (hStep : ∀ t,
+            let E := Closure.FirstPacketBarrier.graph dualSource.D dualFamily
+            let A := Closure.PairedFamilyLoop.previous (repairGo^[t] a.val)
+            let B := Closure.PairedFamilyLoop.current (repairGo^[t] a.val)
+            let C := Closure.PairedFamilyLoop.current (repairGo^[t + 1] a.val)
+            Disjoint (A ∩ B) (B ∩ C) ∧ (A ∩ B).Nonempty ∧
+            (∃ fn, Closure.FlatExchangeChain.Chain E (A \ B) fn) ∧
+            (∃ gn, Closure.FlatExchangeChain.Chain E (A ∩ B) gn) ∧
+            Nonempty (Closure.FlatExchangeTriangle.Copy E dualSource.V (B \ C) (A \ B))) : False :=
+        CHClosureCapstoneRules.flat_all_iso_q4_false hq4 hDualFree hDualSmaller dualSource.live
+          hDualXPos hDualXMass hDualRows hDualHigh repairGo (fun s => (hRepairMark s).1) a
+          (fun t => hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp (repairGo^[t] a.val).property).1).1)
+          hConst hLarge hStep
+      have hFlatAllIsoQ6False (hq6 : q = 6) (m : ℕ) (a : Function.periodicPts repairGo)
+          (hConst : ∀ t, (Closure.RawRepairAlternative.gone (repairGo^[t] a.val)).card = m)
+          (hLarge : q < 2 * m)
+          (hStep : ∀ t,
+            let E := Closure.FirstPacketBarrier.graph dualSource.D dualFamily
+            let A := Closure.PairedFamilyLoop.previous (repairGo^[t] a.val)
+            let B := Closure.PairedFamilyLoop.current (repairGo^[t] a.val)
+            let C := Closure.PairedFamilyLoop.current (repairGo^[t + 1] a.val)
+            Disjoint (A ∩ B) (B ∩ C) ∧ (A ∩ B).Nonempty ∧
+            (∃ fn, Closure.FlatExchangeChain.Chain E (A \ B) fn) ∧
+            (∃ gn, Closure.FlatExchangeChain.Chain E (A ∩ B) gn) ∧
+            Nonempty (Closure.FlatExchangeTriangle.Copy E dualSource.V (B \ C) (A \ B))) : False :=
+        CHClosureCapstoneRules.flat_all_iso_q6_false hq6 hDualFree hDualSmaller dualSource.live
+          hDualXPos hDualXMass hDualRows hDualHigh repairGo (fun s => (hRepairMark s).1) a
+          (fun t => hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp (repairGo^[t] a.val).property).1).1)
+          hConst hLarge hStep
+      have hFlatAllIsoEvenQFalse (heven : Even q) (m : ℕ) (a : Function.periodicPts repairGo)
+          (hConst : ∀ t, (Closure.RawRepairAlternative.gone (repairGo^[t] a.val)).card = m)
+          (hLarge : q < 2 * m) (hCase : 3 * m < 2 * q + 2 ∨ m = q)
+          (hStep : ∀ t,
+            let E := Closure.FirstPacketBarrier.graph dualSource.D dualFamily
+            let A := Closure.PairedFamilyLoop.previous (repairGo^[t] a.val)
+            let B := Closure.PairedFamilyLoop.current (repairGo^[t] a.val)
+            let C := Closure.PairedFamilyLoop.current (repairGo^[t + 1] a.val)
+            Disjoint (A ∩ B) (B ∩ C) ∧ (A ∩ B).Nonempty ∧
+            (∃ fn, Closure.FlatExchangeChain.Chain E (A \ B) fn) ∧
+            (∃ gn, Closure.FlatExchangeChain.Chain E (A ∩ B) gn) ∧
+            Nonempty (Closure.FlatExchangeTriangle.Copy E dualSource.V (B \ C) (A \ B))) : False :=
+        CHClosureCapstoneRules.flat_all_iso_even_q_large_k_or_k1_false (by omega : 2 ≤ q) heven
+          hDualFree hDualSmaller dualSource.live hDualXPos hDualXMass hDualRows hDualHigh
+          repairGo (fun s => (hRepairMark s).1) a
+          (fun t => hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp (repairGo^[t] a.val).property).1).1)
+          hConst hLarge hCase hStep
+      have hFlatAllIsoEvenQNoDivFalse (heven : Even q) (m : ℕ) (a : Function.periodicPts repairGo)
+          (hConst : ∀ t, (Closure.RawRepairAlternative.gone (repairGo^[t] a.val)).card = m)
+          (hLarge : q < 2 * m) (hnodvd : ∀ δ, q + 1 - m ≤ δ → δ < m → ¬ δ ∣ m)
+          (hstep2 : ∀ t, Disjoint (Closure.RawRepairAlternative.gone (repairGo^[t] a.val))
+            (Closure.RawRepairAlternative.gone (repairGo^[t + 2] a.val)))
+          (hStep : ∀ t,
+            let E := Closure.FirstPacketBarrier.graph dualSource.D dualFamily
+            let A := Closure.PairedFamilyLoop.previous (repairGo^[t] a.val)
+            let B := Closure.PairedFamilyLoop.current (repairGo^[t] a.val)
+            let C := Closure.PairedFamilyLoop.current (repairGo^[t + 1] a.val)
+            Disjoint (A ∩ B) (B ∩ C) ∧ (A ∩ B).Nonempty ∧
+            (∃ fn, Closure.FlatExchangeChain.Chain E (A \ B) fn) ∧
+            (∃ gn, Closure.FlatExchangeChain.Chain E (A ∩ B) gn) ∧
+            Nonempty (Closure.FlatExchangeTriangle.Copy E dualSource.V (B \ C) (A \ B))) : False :=
+        CHClosureCapstoneRules.flat_all_iso_even_q_no_divisor_false (by omega : 2 ≤ q) heven
+          hDualFree repairGo (fun s => (hRepairMark s).1) a
+          (fun t => hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp (repairGo^[t] a.val).property).1).1)
+          hConst hLarge hnodvd hstep2 hStep
+      have hFlatAllIsoQ3K1Frontier (hq3 : q = 3) (a : Function.periodicPts repairGo)
+          (hConst : ∀ t, (Closure.RawRepairAlternative.gone (repairGo^[t] a.val)).card = 3)
+          (hStep : ∀ t,
+            let E := Closure.FirstPacketBarrier.graph dualSource.D dualFamily
+            let A := Closure.PairedFamilyLoop.previous (repairGo^[t] a.val)
+            let B := Closure.PairedFamilyLoop.current (repairGo^[t] a.val)
+            let C := Closure.PairedFamilyLoop.current (repairGo^[t + 1] a.val)
+            Disjoint (A ∩ B) (B ∩ C) ∧ (A ∩ B).Nonempty ∧
+            (∃ fn, Closure.FlatExchangeChain.Chain E (A \ B) fn) ∧
+            (∃ gn, Closure.FlatExchangeChain.Chain E (A ∩ B) gn) ∧
+            Nonempty (Closure.FlatExchangeTriangle.Copy E dualSource.V (B \ C) (A \ B))) :=
+        CHClosureCapstoneRules.flat_all_iso_q3_k1_frontier hq3 hDualFree hDualSmaller dualSource.live
+          hDualXPos hDualXMass hDualRows hDualHigh repairGo (fun s => (hRepairMark s).1) a
+          (fun t => hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp (repairGo^[t] a.val).property).1).1)
+          hConst hStep
+      have hFlatHalfBlockPeriod3 (m : ℕ) (a : Function.periodicPts repairGo)
+          (hhalf : 2 * m = q + 1)
+          (hConst : ∀ t, (Closure.RawRepairAlternative.gone (repairGo^[t] a.val)).card = m)
+          (hStep : ∀ t,
+            let E := Closure.FirstPacketBarrier.graph dualSource.D dualFamily
+            let A := Closure.PairedFamilyLoop.previous (repairGo^[t] a.val)
+            let B := Closure.PairedFamilyLoop.current (repairGo^[t] a.val)
+            let C := Closure.PairedFamilyLoop.current (repairGo^[t + 1] a.val)
+            Disjoint (A ∩ B) (B ∩ C) ∧ (A ∩ B).Nonempty ∧
+            (∃ fn, Closure.FlatExchangeChain.Chain E (A \ B) fn) ∧
+            (∃ gn, Closure.FlatExchangeChain.Chain E (A ∩ B) gn) ∧
+            Nonempty (Closure.FlatExchangeTriangle.Copy E dualSource.V (B \ C) (A \ B))) :
+          Function.minimalPeriod repairGo a.val = 3 :=
+        CHClosureCapstoneRules.flat_half_block_period_three hDualFree repairGo
+          (fun s => (hRepairMark s).1) a hhalf
+          (fun t => hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp (repairGo^[t] a.val).property).1).1)
+          hConst hStep
+          (fun t => Closure.FlatExchangeTriangle.marked_of_mark (hRepairMark (repairGo^[t] a.val)))
+      have hFlatSingletonTradeSatPeriod3 (a : Function.periodicPts repairGo)
+          (hOneA : (Closure.RawRepairAlternative.gone a.val).card = 1)
+          (hOneB : (Closure.RawRepairAlternative.gone (repairGo a.val)).card = 1) :=
+        CHClosureCapstoneRules.flat_singleton_trade_sat_period_ge_three dualSource (by omega : 1 ≤ q) repairGo
+          (fun s => (hRepairMark s).1) (fun s => (hFlatGeometry s).1)
+          (fun s => ⟨hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp s.property).1).1,
+                     hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp s.property).1).2⟩)
+          (fun s => Closure.FlatExchangeTriangle.marked_of_mark (hRepairMark s)) a hOneA hOneB
+      have hFlatQ3MasterDichotomy (hq3 : q = 3) (m : ℕ) (a : Function.periodicPts repairGo)
+          (hConst : ∀ t, (Closure.RawRepairAlternative.gone (repairGo^[t] a.val)).card = m)
+          (hLarge : q < 2 * m)
+          (hStep : ∀ t,
+            let E := Closure.FirstPacketBarrier.graph dualSource.D dualFamily
+            let A := Closure.PairedFamilyLoop.previous (repairGo^[t] a.val)
+            let B := Closure.PairedFamilyLoop.current (repairGo^[t] a.val)
+            let C := Closure.PairedFamilyLoop.current (repairGo^[t + 1] a.val)
+            Disjoint (A ∩ B) (B ∩ C) ∧ (A ∩ B).Nonempty ∧
+            (∃ fn, Closure.FlatExchangeChain.Chain E (A \ B) fn) ∧
+            (∃ gn, Closure.FlatExchangeChain.Chain E (A ∩ B) gn) ∧
+            Nonempty (Closure.FlatExchangeTriangle.Copy E dualSource.V (B \ C) (A \ B))) :=
+        CHClosureCapstoneRules.flat_q3_all_iso_master_dichotomy hq3 dualSource hDualSmaller repairGo
+          (fun s => (hRepairMark s).1) (fun s => (hFlatGeometry s).1) a
+          (fun t => hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp (repairGo^[t] a.val).property).1).1)
+          hConst hLarge hStep
+          (fun t => Closure.FlatExchangeTriangle.marked_of_mark (hRepairMark (repairGo^[t] a.val)))
+      have hFlatSingleStepSat (a : Function.periodicPts repairGo)
+          (hOneA : (Closure.RawRepairAlternative.gone a.val).card = 1) :=
+        CHClosureCapstoneRules.flat_single_step_singleton_saturated dualSource (by omega : 1 ≤ q) repairGo
+          (fun s => (hRepairMark s).1) (fun s => (hFlatGeometry s).1)
+          (fun s => ⟨hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp s.property).1).1,
+                     hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp s.property).1).2⟩)
+          (fun s => Closure.FlatExchangeTriangle.marked_of_mark (hRepairMark s)) a hOneA
+      have hFlatUnsatOrbitFloor
+          (hunsat : ¬(BRsub.Sat q (Closure.FirstPacketBarrier.graph dualSource.D dualFamily) dualSource.V ∧
+            ∀ u ∈ dualSource.V, ∀ v ∈ dualSource.V,
+              Closure.FirstPacketBarrier.graph dualSource.D dualFamily u v = dualSource.D u v))
+          (a : Function.periodicPts repairGo) :=
+        CHClosureCapstoneRules.flat_marked_unsaturated_orbit_floor dualSource (by omega : 1 ≤ q) repairGo
+          (fun s => (hRepairMark s).1) (fun s => (hFlatGeometry s).1)
+          (fun s => ⟨hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp s.property).1).1,
+                     hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp s.property).1).2⟩)
+          (fun s => Closure.FlatExchangeTriangle.marked_of_mark (hRepairMark s)) hunsat a
+      have hFlatQ3M2UnsatCardGe7 (hq3 : q = 3)
+          (hunsat : ¬(BRsub.Sat q (Closure.FirstPacketBarrier.graph dualSource.D dualFamily) dualSource.V ∧
+            ∀ u ∈ dualSource.V, ∀ v ∈ dualSource.V,
+              Closure.FirstPacketBarrier.graph dualSource.D dualFamily u v = dualSource.D u v))
+          (a : Function.periodicPts repairGo)
+          (hTwoA : (Closure.RawRepairAlternative.gone a.val).card = 2)
+          (hTwoB : (Closure.RawRepairAlternative.gone (repairGo a.val)).card = 2) :
+          7 ≤ dualSource.V.card :=
+        CHClosureCapstoneRules.flat_q3_m2_unsaturated_card_ge_seven hq3 dualSource repairGo
+          (fun s => (hRepairMark s).1) (fun s => (hFlatGeometry s).1)
+          (fun s => ⟨hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp s.property).1).1,
+                     hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp s.property).1).2⟩)
+          (fun s => Closure.FlatExchangeTriangle.marked_of_mark (hRepairMark s)) hunsat a hTwoA hTwoB
+      have hFlatQ3MasterDichotomyV2 (hq3 : q = 3) (m : ℕ) (a : Function.periodicPts repairGo)
+          (hConst : ∀ t, (Closure.RawRepairAlternative.gone (repairGo^[t] a.val)).card = m)
+          (hLarge : q < 2 * m)
+          (hStep : ∀ t,
+            let E := Closure.FirstPacketBarrier.graph dualSource.D dualFamily
+            let A := Closure.PairedFamilyLoop.previous (repairGo^[t] a.val)
+            let B := Closure.PairedFamilyLoop.current (repairGo^[t] a.val)
+            let C := Closure.PairedFamilyLoop.current (repairGo^[t + 1] a.val)
+            Disjoint (A ∩ B) (B ∩ C) ∧ (A ∩ B).Nonempty ∧
+            (∃ fn, Closure.FlatExchangeChain.Chain E (A \ B) fn) ∧
+            (∃ gn, Closure.FlatExchangeChain.Chain E (A ∩ B) gn) ∧
+            Nonempty (Closure.FlatExchangeTriangle.Copy E dualSource.V (B \ C) (A \ B))) :=
+        CHClosureCapstoneRules.flat_q3_all_iso_master_dichotomy_v2 hq3 dualSource hDualSmaller repairGo
+          (fun s => (hRepairMark s).1) (fun s => (hFlatGeometry s).1) a
+          (fun t => hDualCycle (Finset.mem_product.mp (Finset.mem_filter.mp (repairGo^[t] a.val).property).1).1)
+          hConst hLarge hStep
+          (fun t => Closure.FlatExchangeTriangle.marked_of_mark (hRepairMark (repairGo^[t] a.val)))
       all_goals apply (not_or.mpr ⟨hGateExit,not_or.mpr ⟨hForwardNoMerge,hNoPair⟩⟩)
       all_goals replay_ch_families
       all_goals check_ch_exits hnoCycle

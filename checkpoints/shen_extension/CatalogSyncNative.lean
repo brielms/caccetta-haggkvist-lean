@@ -8,8 +8,7 @@ import checkpoints.shen_extension.CHFamilyDeclarations
 -- CatalogSyncBridges
 ch_catalog_forward LeanCH.BR.CatalogSync.source_free [X]
 ch_catalog_forward LeanCH.BR.CatalogSync.source_live [X]
-ch_catalog_forward LeanCH.BR.CatalogSync.source_degree [X]
-ch_catalog_forward LeanCH.BR.CatalogSync.source_thinned_sub [X]
+-- Pass 5: `source_degree` & `source_thinned_sub` ghost rules retired (rescued by `_live` in CatalogNearMissBridges).
 ch_catalog_forward LeanCH.BR.CatalogSync.source_thinned_regular [X]
 ch_catalog_forward LeanCH.BR.CatalogSync.source_thinned_free [X]
 ch_catalog_forward LeanCH.BR.CatalogSync.model_free [X]
@@ -18,12 +17,11 @@ ch_catalog_forward LeanCH.BR.CatalogSync.bad_degree [bad]
 ch_catalog_forward LeanCH.BR.CatalogSync.bad_degree_pos [bad]
 ch_catalog_forward LeanCH.BR.CatalogSync.bad_live [bad]
 ch_catalog_forward LeanCH.BR.CatalogSync.bad_cutoff_three [bad]
-ch_catalog_forward LeanCH.BR.CatalogSync.two_of_three [cut]
-ch_catalog_forward LeanCH.BR.CatalogSync.one_of_two [cut]
+-- Pass 5: `two_of_three` & `one_of_two` replaced below by QFree-anchored versions (protects CHLinearClosure 64-hyp window).
 ch_catalog_forward LeanCH.BR.CatalogSync.bad_free [bad]
 ch_catalog_forward LeanCH.BR.CatalogSync.bad_cover [bad]
 ch_catalog_forward LeanCH.BR.CatalogSync.bad_below [bad]
-ch_catalog_forward LeanCH.BR.CatalogSync.unpack_below [orders]
+-- Pass 5: `unpack_below` retired (0 consumers).
 ch_catalog_forward LeanCH.BR.CatalogSync.unpack_packing [orders, hq, time, size]
 ch_catalog_forward LeanCH.BR.CatalogSync.source_below [X, cap]
 ch_catalog_forward LeanCH.BR.CatalogSync.source_cover [X, order, cap]
@@ -31,9 +29,8 @@ ch_catalog_forward LeanCH.BR.CatalogSync.model_below [X, deg, cap]
 ch_catalog_forward LeanCH.BR.CatalogSync.regular_lower [reg]
 ch_catalog_forward LeanCH.BR.CatalogSync.source_packing [X, hq, below, time, size]
 ch_catalog_forward LeanCH.BR.CatalogSync.bad_outdegree [bad]
-ch_catalog_forward LeanCH.BR.CatalogSync.carrier_outdegree [hq, hr, ne, free, degree]
+-- Pass 5: `carrier_outdegree` (0 consumers, 156 red) and `three_free` (14,000+ event carrier doubler) retired.
 ch_catalog_forward LeanCH.BR.CatalogSync.oriented [free, hq]
-ch_catalog_forward LeanCH.BR.CatalogSync.three_free [free, hq]
 ch_catalog_forward LeanCH.BR.CatalogSync.carrier_three_semidegree [free, hq, ne, degree, incoming]
 ch_catalog_forward LeanCH.BR.CatalogSync.subtype_noOutFork [fork]
 ch_catalog_forward LeanCH.BR.CatalogSync.triangle_free [free, hq]
@@ -42,8 +39,7 @@ ch_catalog_forward LeanCH.BR.CatalogSync.fisher_simplex [pos, unit]
 ch_catalog_forward LeanCH.BR.CatalogSync.fisher_positive [pos]
 ch_catalog_forward LeanCH.BR.CatalogSync.inverse_row_positive [hq, ne, cols, high, pos, unit]
 ch_catalog_forward LeanCH.BR.CatalogSync.inverse_mass_lt_one [hq, ne, cols, high, pos, unit]
-ch_catalog_forward LeanCH.BR.CatalogSync.carrier_weighted_growth [hq, ne, free, pos]
-ch_catalog_forward LeanCH.BR.CatalogSync.model_weighted_growth [X, hq]
+-- Pass 5: `carrier_weighted_growth` & `model_weighted_growth` retired (0 consumers).
 ch_catalog_forward LeanCH.BR.CatalogSync.model_modular_false [X, hq, small, clusters]
 ch_catalog_forward LeanCH.BR.CatalogSync.strict_smallRow_false [small, live, pos, high]
 ch_catalog_forward LeanCH.BR.CatalogSync.semidegree_false [hq, ne, free, outgoing, incoming, tooSmall]
@@ -106,7 +102,7 @@ ch_catalog_forward LeanCH.BR.CHRuleCatalog.Bad.degree [self]
 ch_catalog_forward LeanCH.BR.CHRuleCatalog.Bad.missing [self]
 ch_catalog_forward LeanCH.BR.ShenMinimumOrder.Source.least [self]
 ch_catalog_forward LeanCH.BR.Closure.ShortestCycleWeights.Model.sat [self]
-ch_catalog_forward LeanCH.BR.Closure.ShortestCycleWeights.Model.positive [self]
+-- Pass 5: `Model.positive` ghost rule retired (rescued by `model_weights_pos_live`).
 ch_catalog_forward LeanCH.BR.Closure.ShortestCycleWeights.Model.bounded [self]
 ch_catalog_forward LeanCH.BR.Closure.ShortestCycleWeights.Model.strict [self]
 ch_catalog_forward LeanCH.BR.Closure.ShortestCycleWeights.Model.minimal [self]
@@ -134,8 +130,17 @@ theorem source_positive {q r} (X : ShenMinimumOrder.Source q r) (cap : X.V.card 
   have product : q*r = 0 := by rw [zero, Nat.mul_zero]
   exact (card_pos.mpr X.nonempty).not_ge (cap.trans product.le)
 
+-- Pass 5: QFree-anchored cutoff weakening (prevents `1 ≤ I.card` spam from evicting real inequalities from CHLinearClosure).
+theorem two_of_three_of_qfree {D V q} (_free : QFree D V q) (cut : 3 ≤ q) : 2 ≤ q :=
+  two_of_three cut
+
+theorem one_of_two_of_qfree {D V q} (_free : QFree D V q) (cut : 2 ≤ q) : 1 ≤ q :=
+  one_of_two cut
+
+ch_catalog_forward two_of_three_of_qfree [_free, cut]
+ch_catalog_forward one_of_two_of_qfree [_free, cut]
 ch_catalog_forward cutoff_from_equality [_free, pin]
-ch_catalog_forward source_positive [X, cap]
+-- Pass 5: `source_positive` retired (0 consumers).
 
 theorem cutoff_3_of_4 {D V q} (_free : QFree D V q) (bound : 4 ≤ q) : 3 ≤ q :=
   (by decide : 3 ≤ 4).trans bound
@@ -143,7 +148,6 @@ theorem cutoff_3_of_4 {D V q} (_free : QFree D V q) (bound : 4 ≤ q) : 3 ≤ q 
 theorem free_3_of_4 {D V} (free : QFree D V 4) : QFree D V 3 := free.mono_bound (by decide)
 
 ch_catalog_forward cutoff_3_of_4 [_free, bound]
-ch_catalog_forward free_3_of_4 [free]
 
 theorem cutoff_4_of_5 {D V q} (_free : QFree D V q) (bound : 5 ≤ q) : 4 ≤ q :=
   (by decide : 4 ≤ 5).trans bound
@@ -151,7 +155,6 @@ theorem cutoff_4_of_5 {D V q} (_free : QFree D V q) (bound : 5 ≤ q) : 4 ≤ q 
 theorem free_4_of_5 {D V} (free : QFree D V 5) : QFree D V 4 := free.mono_bound (by decide)
 
 ch_catalog_forward cutoff_4_of_5 [_free, bound]
-ch_catalog_forward free_4_of_5 [free]
 
 theorem cutoff_5_of_6 {D V q} (_free : QFree D V q) (bound : 6 ≤ q) : 5 ≤ q :=
   (by decide : 5 ≤ 6).trans bound
@@ -159,31 +162,22 @@ theorem cutoff_5_of_6 {D V q} (_free : QFree D V q) (bound : 6 ≤ q) : 5 ≤ q 
 theorem free_5_of_6 {D V} (free : QFree D V 6) : QFree D V 5 := free.mono_bound (by decide)
 
 ch_catalog_forward cutoff_5_of_6 [_free, bound]
-ch_catalog_forward free_5_of_6 [free]
 
 theorem density_three_exact {D V r} (free : QFree D V 3) (ne : V.Nonempty)
     (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 49*r < 17*V.card :=
   carrier_density_three (le_refl 3) free ne degree
 
-ch_catalog_forward density_three_exact [free, ne, degree]
-
 theorem density_five_flag_exact {D V r} (free : QFree D V 3) (ne : V.Nonempty)
     (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 500*r < 171*V.card :=
   carrier_density_five_flag (le_refl 3) free ne degree
-
-ch_catalog_forward density_five_flag_exact [free, ne, degree]
 
 theorem density_cdf_exact {D V r} (free : QFree D V 3) (ne : V.Nonempty)
     (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 100000000*r < 34665421*V.card :=
   carrier_density_cdf (le_refl 3) free ne degree
 
-ch_catalog_forward density_cdf_exact [free, ne, degree]
-
 theorem density_cdf_variance_exact {D V r} (free : QFree D V 3) (ne : V.Nonempty)
     (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 250000*r < 86659*V.card :=
   carrier_density_cdf_variance (le_refl 3) free ne degree
-
-ch_catalog_forward density_cdf_variance_exact [free, ne, degree]
 
 theorem density_four_exact {D V r} (free : QFree D V 4) (ne : V.Nonempty)
     (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 80*r < 21*V.card :=
@@ -195,12 +189,8 @@ theorem density_five_exact {D V r} (free : QFree D V 5) (ne : V.Nonempty)
     (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 200*r < 43*V.card :=
   carrier_density_five (le_refl 5) free ne degree
 
-ch_catalog_forward density_five_exact [free, ne, degree]
-
 theorem density_six_exact {D V r} (free : QFree D V 6) (ne : V.Nonempty)
     (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 50*r < 9*V.card :=
   carrier_density_six (le_refl 6) free ne degree
-
-ch_catalog_forward density_six_exact [free, ne, degree]
 
 end LeanCH.BR.CatalogSync

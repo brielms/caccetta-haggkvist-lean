@@ -102,11 +102,7 @@ theorem shell_root_on_host {D V q} (_free : QFree D V q) (hq : 3 ≤ q) :
 theorem scale_on_host {D V q} (_free : QFree D V q) (hq : 3 ≤ q) :
     (Growth.shellRoot q - 1) * Growth.coefficient q = Growth.shellRoot q := Growth.coefficient_scale hq
 
-ch_catalog_forward odd_root_on_host [_free, hq]
-ch_catalog_forward full_radius_on_host [_free, hq]
-ch_catalog_forward log_radius_on_host [_free, hq]
-ch_catalog_forward shell_root_on_host [_free, hq]
-ch_catalog_forward scale_on_host [_free, hq]
+-- Pass 5: retired 0-consumer `{odd_root,full_radius,log_radius,shell_root,scale}_on_host`.
 
 theorem coefficient_at_three {D V q} (_free : QFree D V q) (cut : q = 3) : Growth.coefficient q = 2 :=
   cut ▸ Growth.coefficient_three
@@ -117,20 +113,14 @@ theorem coefficient_at_four {D V q} (_free : QFree D V q) (cut : q = 4) : Growth
 theorem coefficient_at_five {D V q} (_free : QFree D V q) (cut : q = 5) : Growth.coefficient q = 2 + Real.sqrt 2 :=
   cut ▸ Growth.coefficient_five
 
-ch_catalog_forward losing_density [_free, ne]
-ch_catalog_forward terminal_strong [_free, ne]
+-- Pass 5: retired 0-consumer spammers `losing_density`, `terminal_strong`, `gain_columns/rows`, `host_{self_skew,same_saturated_energy,forkMass_by_pairs}`.
 ch_catalog_forward dual_from_law [ne, law]
 ch_catalog_forward law_from_columns [ne, hp, cols]
 ch_catalog_forward principal_from_rows [rows]
 ch_catalog_forward nash_from_principal [cert]
 ch_catalog_forward value_from_nash [nash, hp, eq]
 ch_catalog_forward dual_weighted_rows [hp, cols]
-ch_catalog_forward gain_columns [_free, hp]
-ch_catalog_forward gain_rows [_free, hp]
 ch_catalog_forward fork_mass_on_host [_free, _hp]
-ch_catalog_forward host_self_skew [_free, _hp]
-ch_catalog_forward host_same_saturated_energy [_free, _hp]
-ch_catalog_forward host_forkMass_by_pairs [_free, _hp]
 ch_catalog_forward coefficient_at_three [_free, cut]
 ch_catalog_forward coefficient_at_four [_free, cut]
 ch_catalog_forward coefficient_at_five [_free, cut]
@@ -161,6 +151,6 @@ ch_catalog_axioms modelLosingWeight
 ch_catalog_forward model_losing_simplex [X]
 ch_catalog_forward model_losing [X]
 ch_catalog_forward simplex_nonnegative [hp]
-ch_catalog_forward simplex_total [hp]
+-- Pass 5: retired 0-consumer `simplex_total`.
 
 end LeanCH.Fisher.CatalogCarriers

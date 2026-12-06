@@ -10,7 +10,7 @@ import checkpoints.graph_classes_20261130.RecursiveClusterTower
 ch_catalog_forward LeanCH.BR.ClusterNonModularity.subset_fork_asymmetry_charge [hq, free, hceil, hs, hF, hne]
 ch_catalog_forward LeanCH.BR.ClusterNonModularity.forkSet_weighted_first_moment_asymmetry [hq, free, hceil, hs, hF, μ, hμ]
 ch_catalog_forward LeanCH.BR.ClusterNonModularity.forkSet_first_moment_asymmetry [hq, free, hceil, hs, hF]
-ch_catalog_forward LeanCH.BR.ClusterNonModularity.outN_mass_sq_identity [hq, free]
+-- Pass 5: retired 0-consumer `outN_mass_sq_identity` (restored `model_terminalTower_nonmodular` after Pass 5 leaf audit).
 ch_catalog_forward LeanCH.BR.ClusterNonModularity.proper_cluster_exterior_asymmetry [small, free, hTV, hT2, hproper, hnn, hstrict]
 ch_catalog_forward LeanCH.BR.ClusterNonModularity.cyclic_terminalCluster_exterior_asymmetry [hq, small, free, hu, hT, hT2, hnn, hstrict]
 ch_catalog_forward LeanCH.BR.ClusterNonModularity.terminalTower_every_cyclic_level_nonmodular [hq, small, free, hnn, hstrict, hk1, hkd]
@@ -81,7 +81,7 @@ ch_catalog_forward LeanCH.BR.RecursiveClusterTower.cyclic_terminalCluster_forkSe
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.model_terminal_cluster_walk_bridge_forced_fork [X, hq]
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.exists_terminalTower [hq, free, hpos, hx0, hne0]
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.terminalTower_clique_ceiling [hq, free, hceil, hk1, hkd]
-ch_catalog_forward LeanCH.BR.RecursiveClusterTower.model_exists_terminalTower [X, hq, hx0]
+-- Pass 5: retired unsplit 0-consumer existential `model_exists_terminalTower`.
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.exists_optimal_initial_nat_step [hq, free, hne, hpos]
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.initialCluster_source_or_asymmetry_bound [hq, free, hpos, hceil, hu, hne]
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.terminalTower_level_mass [hq, free, w', hk1, hkd]
@@ -173,8 +173,7 @@ theorem towerForkAsym_on_walk {u} (_walk : IsOutWalk D V q u) {i k} (hi : i < k)
 
 ch_catalog_forward strict_rows [unit, rows, hi]
 ch_catalog_forward weight_nonneg [pos]
-ch_catalog_forward native_row_cast [_free, _unit]
-ch_catalog_forward native_mass_cast [_unit]
+-- Pass 5: retired 0-consumer cast spammers `native_row_cast` (`1,872` events) & `native_mass_cast` (`468` events).
 ch_catalog_forward reverse_regular [free, _regular]
 ch_catalog_forward reverse_walk [_free, ha, p]
 ch_catalog_forward closed_cluster_asym [_free, closed, hx]

@@ -65,16 +65,13 @@ theorem cost_at_equalizer {q : ℕ} {A : V → V → Prop} {p : V → ℝ} {c : 
 theorem cost_columns {q : ℕ} {A : V → V → Prop} {p : V → ℝ} {c : ℝ} (_eq : Equalized (qLoad q A) p c) :
     ∀ i, BR.FiniteDual.col (qCostMatrix q A) p i = p i + (q : ℝ)*weight p (A i) := qCostMatrix_col q A p
 
-ch_catalog_forward cost_mod [_free]
+-- Pass 5: retired 0-consumer spammers `cost_mod`, `integral_nonsingular`, `cost_at_equalizer`, `endpointKernel_scaled`.
 ch_catalog_forward cost_nonsingular [_free, hq]
-ch_catalog_forward integral_nonsingular [nz]
-ch_catalog_forward cost_at_equalizer [eq]
 ch_catalog_forward cost_columns [_eq]
 
 ch_catalog_forward row_residues [_proper]
 ch_catalog_forward row_nonzero [_proper, hq, different]
 ch_catalog_forward child_residue [_proper, avoid, hv]
-ch_catalog_forward LeanCH.Fisher.endpointKernel_scaled [nz]
 
 end
 end LeanCH.Fisher.CatalogEndpoint

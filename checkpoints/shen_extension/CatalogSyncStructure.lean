@@ -32,8 +32,7 @@ ch_catalog_forward LeanCH.AboveDiagonal.dpMonotone_of_retained_jump [free, hz, d
 ch_catalog_forward LeanCH.Results.order_of_diagonal_winding [sheets, ne, deg, wind, range]
 ch_catalog_forward LeanCH.Results.binary_diagonal_window [ne, deg, wind, range]
 
--- NoOutFork
-ch_catalog_forward LeanCH.BR.OutFork.exists_sink [free, hout, hv, hne]
+-- NoOutFork (Pass 5: `OutFork.exists_sink` superseded by Module #33 `outFork_exists_sink_all_q`)
 ch_catalog_forward LeanCH.BR.OutFork.packing_contra [hq, w0, hcon, tV, hmax, uV, ha, hd]
 ch_catalog_forward LeanCH.BR.OutFork.sinkChain_row [hq, free, hsc, w0, hne]
 ch_catalog_forward LeanCH.BR.OutFork.sinkChain_of_noOutFork [q3, free, noFork]
@@ -44,10 +43,9 @@ ch_catalog_forward LeanCH.BR.CommonExitMargin.some_row_pays [small, free, mv, tw
 ch_catalog_forward LeanCH.BR.CommonExitMargin.connected_loss_floor [small, free, mv, two, proper, targets, connected, nn, strict, scores]
 ch_catalog_forward LeanCH.BR.CommonExitMargin.equalized_connected_loss [small, free, nn, high, equal, mv, two, proper, targets, connected]
 
--- DominanceCycle
+-- DominanceCycle (Pass 5: retired unsplit 0-consumer existential `model_terminal_from`)
 ch_catalog_forward LeanCH.BR.DominanceCycle.closed_walk_component [free, hq, positive, closed]
 ch_catalog_forward LeanCH.BR.DominanceCycle.model_acyclic [X, hq]
-ch_catalog_forward LeanCH.BR.DominanceCycle.model_terminal_from [hq, av]
 ch_catalog_forward LeanCH.BR.DominanceCycle.model_terminal [X, hq]
 
 -- TerminalClusterDefect
@@ -101,7 +99,7 @@ theorem cover_minimum {D V M q r} {φ : ℕ → ℕ → ZMod M} (positive : 0 < 
   let _ : NeZero M := ⟨positive.ne'⟩
   exact GraphCover.cover_degree φ degree
 
-ch_catalog_forward terminal_cluster [_free, ne]
+-- Pass 5: retired unsplit 0-consumer existential `terminal_cluster`.
 ch_catalog_forward cover_size [_wind]
 ch_catalog_forward cover_minimum [positive, _winding, degree]
 end LeanCH.BR.CatalogStructure
