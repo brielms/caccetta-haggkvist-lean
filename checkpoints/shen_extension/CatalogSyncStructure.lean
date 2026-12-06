@@ -49,7 +49,7 @@ ch_catalog_forward LeanCH.BR.DominanceCycle.model_acyclic [X, hq]
 ch_catalog_forward LeanCH.BR.DominanceCycle.model_terminal [X, hq]
 
 -- TerminalClusterDefect
-ch_catalog_forward LeanCH.BR.TerminalClusterDefect.outN_four_way_mass [hq, free, hs]
+-- Pass 7: retired 0-consumer `outN_four_way_mass` (96 added facts, 0 consumers).
 ch_catalog_forward LeanCH.BR.TerminalClusterDefect.transitive_arc_ceiling [hq, free, hceil, hu, hs]
 ch_catalog_forward LeanCH.BR.TerminalClusterDefect.reverse_nbhd_excess_bound [hq, free, hceil, hu, hs]
 ch_catalog_forward LeanCH.BR.TerminalClusterDefect.excess_degree_non_dominating_source [hq, free, hceil, hu, hs, hex]

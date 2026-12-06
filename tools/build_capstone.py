@@ -53,6 +53,7 @@ HEAVY_MEM_PATTERNS = (
     "CatalogSyncNative.lean",
     "CatalogSyncGraphClasses.lean",
     "CatalogSyncFisherLaws.lean",
+    "Flag5RationalSOSClosure.lean",
 )
 
 

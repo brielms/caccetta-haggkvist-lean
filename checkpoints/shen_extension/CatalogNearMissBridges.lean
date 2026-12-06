@@ -577,14 +577,17 @@ theorem family_graph_free_of_cols {q budget : ℕ} {X : Model q budget}
 
 theorem family_graph_sub_of_free {q budget : ℕ} {X : Model q budget}
     {F : Closure.MarkedCyclePeeling.Family}
-    (_free : QFree (Closure.FirstPacketBarrier.graph X.D F) X.V q) :
-    ∀ u v, Closure.FirstPacketBarrier.graph X.D F u v = true → X.D u v = true := fun u v huv => by
-  obtain ⟨C, hC⟩ := Closure.FirstPacketBarrier.active.mp huv
-  exact (Closure.MarkedCyclePeeling.mem_col.mp hC).2.2.2
+    (free : QFree (Closure.FirstPacketBarrier.graph X.D F) X.V q) :
+    (∀ u v, Closure.FirstPacketBarrier.graph X.D F u v = true → X.D u v = true) ∧
+      QFree (Closure.FirstPacketBarrier.graph X.D F) X.V q :=
+  ⟨fun u v huv => by
+    obtain ⟨C, hC⟩ := Closure.FirstPacketBarrier.active.mp huv
+    exact (Closure.MarkedCyclePeeling.mem_col.mp hC).2.2.2, free⟩
 
 ch_catalog_forward family_graph_free_of_rows [_hrows]
 -- `family_graph_free_of_cols` retired in Pass 5 (exact duplicate of `family_graph_free_of_rows`).
-ch_catalog_forward family_graph_sub_of_free [_free]
+ch_catalog_forward family_graph_sub_of_free [free]
+ch_family_split_result family_graph_sub_of_free
 
 /-! ### Rank 10 — Column-Dual (`col` → `row (revDigraph E)`) & `QFree (revDigraph E)` Bridges -/
 
@@ -639,10 +642,21 @@ theorem strict_on_sdiff {q : ℕ} {D : CH.Digraph} {V T : Finset ℕ} {w : ℕ �
     (_hsub : T ⊆ V) : ∀ x ∈ V \ T, WeightedSD.mass V w < WeightedSD.row q D V w x :=
   fun x hx => hstrict x (mem_sdiff.mp hx).1
 
+/-- Anchored strict-row bridge into `OutForkDefect.forkSet_le_asymmetry` (replaces `row_le_of_lt_mem`). -/
+theorem forkSet_le_asymmetry_of_strict {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
+    (hq : 1 ≤ q) (free : QFree D V q) {w : ℕ → ℚ}
+    (hceil : OutForkDefect.HasCommonExitCeiling q D V w)
+    {u s : ℕ} (hs : s ∈ outN D V u)
+    (hstrict : ∀ x ∈ V, WeightedSD.mass V w < WeightedSD.row q D V w x) :
+    WeightedSD.mass (OutForkDefect.forkSet D V u s) w ≤
+      (q : ℚ) * WeightedSD.mass (OutForkDefect.forkAsym D V u s) w :=
+  OutForkDefect.forkSet_le_asymmetry hq free hceil hs (hstrict s (mem_outN.mp hs).1).le
+
 -- Pass 5: `real_nonneg_of_rat_pos` (dead-end qfree_weighted_growth blast) & `real_zero_le_zero_of_bad` (vacuous c=0 amplifier) retired.
+-- Pass 7: retired `row_le_of_lt_mem` (2,624 added facts, 0 consumer fires); replaced by anchored `forkSet_le_asymmetry_of_strict`.
 ch_catalog_forward two_lt_of_three_le [_free, hq]
 ch_catalog_forward cycle_of_mem_complete [hComplete, hMem]
-ch_catalog_forward row_le_of_lt_mem [hstrict, hs]
+ch_catalog_forward forkSet_le_asymmetry_of_strict [hq, free, hceil, hs, hstrict]
 
 /-! ### Axiom Audits -/
 
@@ -694,5 +708,6 @@ ch_catalog_axioms real_one_le_one_of_bad
 ch_catalog_axioms cycle_of_mem_complete
 ch_catalog_axioms row_le_of_lt_mem
 ch_catalog_axioms strict_on_sdiff
+ch_catalog_axioms forkSet_le_asymmetry_of_strict
 
 end LeanCH.BR.Closure.CatalogNearMissBridges

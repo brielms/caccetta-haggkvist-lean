@@ -34,6 +34,11 @@ import checkpoints.shen_extension.BalancedOffsetAndRatioClosure
 import checkpoints.shen_extension.Factor3aExpansionAndBonusClosure
 import checkpoints.shen_extension.ThreeBlockShiftAndExteriorCoverClosure
 import checkpoints.shen_extension.Flag4RationalSOSClosure
+import checkpoints.graph_classes_20261130.EntryAndSlackDefect
+import checkpoints.shen_extension.DiscreteQAdicAndQ3TripleClosure
+import checkpoints.shen_extension.Flag5RationalSOSClosure
+import checkpoints.shen_extension.DualGateAndAllQM2Closure
+import checkpoints.shen_extension.GraphRuzsaAllQPairCoverClosure
 import checkpoints.shen_extension.BankRefinementReplay
 import checkpoints.shen_extension.CatalogRuleRegistration
 
@@ -1167,5 +1172,373 @@ ch_catalog_axioms ThreeBlockShiftAndExteriorCoverClosure.c4_stability_exterior_c
 ch_catalog_axioms Flag4RationalSOSClosure.flag4_q3_t2_bound
 ch_catalog_axioms Flag4RationalSOSClosure.flag4_q3_eAR_bound
 ch_catalog_axioms Flag4RationalSOSClosure.flag4_q4_exists_indep3_of_ge_seven
+
+/-! ### 6. Pass 7 Unlocks: Sleeping Bridges & Modules `#40–#43` (Flag-5 SOS, Dual Pivot Gate, Graph-Ruzsa) -/
+
+/-- P1 Sleeping Bridge (`E`-omission heavy row without `G ⊆ V` premise, fires on both `neg.inr` and
+`slackA \ slackB` across all 16 leaves): converts rational equalized rows `(x, c)` directly into the
+quantitative `EntryAndSlackDefect.slack_child_E_heavy_row` bound on `V ∩ G`. -/
+theorem repair_slack_child_E_heavy_row_rat {q : ℕ} {E : CH.Digraph} {V G : Finset ℕ}
+    {raw : ℕ → ℝ} {x : ℕ → ℚ} {c : ℚ} {b : ℕ}
+    (hpos : ∀ i ∈ V, 0 < x i) (hmass : WeightedSD.mass V x = 1)
+    (hrows : ∀ i ∈ V, WeightedSD.row q E V x i = c)
+    (hlaw : WeightedSD.RealDual q E (V \ G) 1 raw)
+    (hb : b ∈ V \ G) (hslack : WeightedSD.realCol q E (V \ G) raw b < 1) :
+    ∃ u ∈ V \ G,
+      ((c : ℝ) - 1) + WeightedSD.realMass (V ∩ G) (fun i => (x i : ℝ)) +
+        (1 - WeightedSD.realCol q E (V \ G) raw b) * (x b : ℝ) ≤
+      (q : ℝ) * WeightedSD.realOutW E (V ∩ G) (fun i => (x i : ℝ)) u := by
+  have hsd : V \ (V ∩ G) = V \ G := by
+    ext z; simp only [mem_sdiff, mem_inter]; tauto
+  rw [← hsd] at hlaw hb hslack ⊢
+  exact EntryAndSlackDefect.slack_child_E_heavy_row Finset.inter_subset_left
+    (fun i hi => by exact_mod_cast (hpos i hi).le)
+    (by rw [realMass_rat, hmass]; norm_num)
+    (fun i hi => by rw [realRow_rat, hrows i hi])
+    hlaw hb hslack
+
+/-- P1 Companion Sleeping Bridge (Native `X.D` + dropped-arc heavy row on `seedW`/`seedC`, zero `G ⊆ X.V`
+premise): wires `EntryAndSlackDefect.slack_child_native_heavy_row` across all slack children! -/
+theorem repair_slack_child_native_heavy_row_rat {q budget : ℕ}
+    (X : ShortestCycleWeights.Model q budget) {F : MarkedCyclePeeling.Family} {G : Finset ℕ}
+    {raw : ℕ → ℝ} {w : ℕ → ℚ} {c : ℚ} {b : ℕ}
+    (hpos : ∀ i ∈ X.V, 0 < w i) (hmass : WeightedSD.mass X.V w = 1)
+    (hrows : ∀ i ∈ X.V, WeightedSD.row q X.D X.V w i = c)
+    (hlaw : WeightedSD.RealDual q (FirstPacketBarrier.graph X.D F) (X.V \ G) 1 raw)
+    (hb : b ∈ X.V \ G)
+    (hslack : WeightedSD.realCol q (FirstPacketBarrier.graph X.D F) (X.V \ G) raw b < 1) :
+    0 < 1 - WeightedSD.realCol q (FirstPacketBarrier.graph X.D F) (X.V \ G) raw b ∧
+    ∃ u ∈ X.V \ G,
+      ((c : ℝ) - 1) + WeightedSD.realMass (X.V ∩ G) (fun i => (w i : ℝ)) +
+        (1 - WeightedSD.realCol q (FirstPacketBarrier.graph X.D F) (X.V \ G) raw b) * (w b : ℝ) ≤
+      (q : ℝ) * WeightedSD.realOutW X.D (X.V ∩ G) (fun i => (w i : ℝ)) u +
+      (q : ℝ) * WeightedSD.realMass
+        ((X.V \ G).filter (fun v => X.D u v = true ∧ FirstPacketBarrier.graph X.D F u v = false))
+        (fun i => (w i : ℝ)) := by
+  have hsd : X.V \ (X.V ∩ G) = X.V \ G := by
+    ext z; simp only [mem_sdiff, mem_inter]; tauto
+  rw [← hsd] at hlaw hb hslack ⊢
+  exact EntryAndSlackDefect.slack_child_native_heavy_row X Finset.inter_subset_left
+    (fun i hi => by exact_mod_cast (hpos i hi).le)
+    (by rw [realMass_rat, hmass]; norm_num)
+    (fun i hi => by rw [realRow_rat, hrows i hi])
+    hlaw hb hslack
+
+/-- P2 Sleeping Bridge (Factor 3a all-`3 ≤ q` max in-degree ball cap): exposes
+`Factor3aLinearHeadCapAndQ3Records.max_indegree_ball_cap` directly on all 8 odd tight-regular leaves! -/
+theorem carrier_max_indegree_ball_cap_capstone {q s : ℕ} {D : CH.Digraph} {V : Finset ℕ}
+    (hq : 3 ≤ q) (hs : 2 ≤ s) (free : QFree D V q) (reg : OutEq s D V)
+    (order : V.card = q * (s - 1) + 2) (lower : ∀ t, t < s → NoHost q t) :
+    ∀ p ∈ V,
+      q * (inN D V p).card + (q - 1) * ((BRq2.ball D V p (q - 2)).erase p).card + q * (q - 1) + 1 ≤
+        q * (q - 1) * s :=
+  fun _ pv => Factor3aLinearHeadCapAndQ3Records.max_indegree_ball_cap hq hs free reg order
+    (fun t _ hts => lower t hts) pv
+
+/-- Module #40: Proper-cycle `SmallerSmallRow` lower bound `q + 1 ≤ C.card` across all 16 leaves. -/
+theorem carrier_smallerSmallRow_le_of_proper_cycle {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
+    (free : QFree D V q) (small : WeightedSD.SmallerSmallRow q V.card) :
+    ∀ C ⊆ V, C ≠ V → C.Nonempty → (∀ u ∈ C, ∃ v ∈ C, D u v = true) → q + 1 ≤ C.card :=
+  fun _ hCV hCneV hCne hdeg =>
+    DiscreteQAdicAndQ3TripleClosure.smallerSmallRow_le_of_proper_cycle free small hCV hCneV hCne hdeg
+
+/-- Module #40: Universal exact `q = 3` triple-`e(A, R)`-variance identity on Factor 3a (`|V| = 3*s - 1`,
+8 odd leaves). -/
+theorem source_q3_indep3_factor3a_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2) (hs : 2 ≤ s) :
+    AtTriangle q ((Flag4RationalSOSClosure.totalIndep3 X.D X.V : ℤ) =
+      3 * (Flag4RationalSOSClosure.totalEAR X.D X.V : ℤ) +
+      3 * (∑ p ∈ X.V, (((inN X.D X.V p).card : ℤ) - (s : ℤ)) ^ 2) +
+      6 * (X.V.card : ℤ)) :=
+  ⟨fun hq3 => by
+    subst hq3
+    exact DiscreteQAdicAndQ3TripleClosure.q3_indep3_factor3a (by omega) X.free reg order⟩
+
+/-- Module #40: Universal exact `q = 3` triple-`e(A, R)`-variance identity on `MissedParent`
+(`|V| = 3 * s`, 8 even leaves!). -/
+theorem source_q3_indep3_missedParent_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : q * (s - 1) + 3 ≤ X.V.card) (cap : X.V.card ≤ q * s) (hs : 2 ≤ s) :
+    AtTriangle q ((Flag4RationalSOSClosure.totalIndep3 X.D X.V : ℤ) =
+      3 * (Flag4RationalSOSClosure.totalEAR X.D X.V : ℤ) +
+      3 * (∑ p ∈ X.V, (((inN X.D X.V p).card : ℤ) - (s : ℤ)) ^ 2) +
+      2 * (X.V.card : ℤ)) :=
+  ⟨fun hq3 => by
+    subst hq3
+    have hord : X.V.card = 3 * s := by omega
+    exact DiscreteQAdicAndQ3TripleClosure.q3_indep3_missedParent X.free reg hord⟩
+
+/-- Module #41: 5-vertex Flag Algebra SOS `q = 3` `e(A, R)` bound on Factor 3a (8 odd leaves). -/
+theorem source_flag5_q3_eAR_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2) (hs : 2 ≤ s) :
+    AtTriangle q ((9 : ℝ) * (Flag4RationalSOSClosure.totalEAR X.D X.V : ℝ) ≤
+      ((41 : ℝ) / 200 + ((8922317 : ℝ) / 375000) / ((X.V.card : ℝ) - 4)) *
+        (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) * ((X.V.card : ℝ) - 2)) :=
+  ⟨fun hq3 => by
+    subst hq3
+    exact Flag5RationalSOSClosure.flag5_q3_eAR (by omega) (by omega) X.free reg order⟩
+
+/-- Module #41: 5-vertex Flag Algebra SOS `q = 3` indegree-variance bound on Factor 3a (8 odd leaves). -/
+theorem source_flag5_q3_var_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2) (hs : 2 ≤ s) :
+    AtTriangle q ((9 : ℝ) * (Flag4RationalSOSClosure.totalInPair X.D X.V : ℝ) -
+        (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) * ((X.V.card : ℝ) - 2) ≤
+      ((2 : ℝ) / 25 + ((1501447 : ℝ) / 30000) / ((X.V.card : ℝ) - 4)) *
+        (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) * ((X.V.card : ℝ) - 2)) :=
+  ⟨fun hq3 => by
+    subst hq3
+    exact Flag5RationalSOSClosure.flag5_q3_var (by omega) (by omega) X.free reg order⟩
+
+/-- Module #41: 5-vertex Flag Algebra SOS `q = 3` independent-triple bound on Factor 3a (8 odd leaves). -/
+theorem source_flag5_q3_e3sum_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2) (hs : 2 ≤ s) :
+    AtTriangle q ((3 : ℝ) * (Flag4RationalSOSClosure.totalIndep3 X.D X.V : ℝ) ≤
+      ((21 : ℝ) / 100 + ((41772291 : ℝ) / 800000) / ((X.V.card : ℝ) - 4)) *
+        (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) * ((X.V.card : ℝ) - 2)) :=
+  ⟨fun hq3 => by
+    subst hq3
+    exact Flag5RationalSOSClosure.flag5_q3_e3sum (by omega) (by omega) X.free reg order⟩
+
+/-- Module #41: 5-vertex Flag Algebra SOS `q = 3` `C_4` opposite-cover bound on Factor 3a (8 odd leaves). -/
+theorem source_flag5_q3_c4opp_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2) (hs : 2 ≤ s) :
+    AtTriangle q ((20 : ℝ) * (Flag5RationalSOSClosure.totalC4OppCov X.D X.V : ℝ) ≤
+      ((X.V.card : ℝ) - 4) * (Flag5RationalSOSClosure.totalC4 X.D X.V : ℝ) +
+        ((470599651 : ℝ) / 50000000) * (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) *
+          ((X.V.card : ℝ) - 2) * ((X.V.card : ℝ) - 3)) :=
+  ⟨fun hq3 => by
+    subst hq3
+    exact Flag5RationalSOSClosure.flag5_q3_c4opp (by omega) (by omega) X.free reg order⟩
+
+/-- Module #41: 5-vertex Flag Algebra SOS `q = 3` bad-`P_2` bound on Factor 3a (8 odd leaves). -/
+theorem source_flag5_q3_p2bad_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2) (hs : 2 ≤ s) :
+    AtTriangle q ((50 : ℝ) * (Flag5RationalSOSClosure.totalP2BadYY X.D X.V : ℝ) ≤
+      ((X.V.card : ℝ) - 3) * ((X.V.card : ℝ) - 4) * (Flag5RationalSOSClosure.totalP2 X.D X.V : ℝ) +
+        ((146171353 : ℝ) / 7500000) * (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) *
+          ((X.V.card : ℝ) - 2) * ((X.V.card : ℝ) - 3)) :=
+  ⟨fun hq3 => by
+    subst hq3
+    exact Flag5RationalSOSClosure.flag5_q3_p2bad (by omega) (by omega) X.free reg order⟩
+
+/-- Module #41: 5-vertex Flag Algebra SOS `q = 4` `e(A, R)` bound on Factor 3a (8 odd leaves). -/
+theorem source_flag5_q4_eAR_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2) (hs : 2 ≤ s) :
+    q = 4 → (16 : ℝ) * (Flag4RationalSOSClosure.totalEAR X.D X.V : ℝ) ≤
+      ((7 : ℝ) / 20 + ((2707631 : ℝ) / 40000) / ((X.V.card : ℝ) - 4)) *
+        (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) * ((X.V.card : ℝ) - 2) := by
+  intro hq4; subst hq4
+  exact Flag5RationalSOSClosure.flag5_q4_eAR (by omega) (by omega) X.free reg order
+
+/-- Module #41: 5-vertex Flag Algebra SOS `q = 4` indegree-variance bound on Factor 3a (8 odd leaves). -/
+theorem source_flag5_q4_var_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2) (hs : 2 ≤ s) :
+    q = 4 → (16 : ℝ) * (Flag4RationalSOSClosure.totalInPair X.D X.V : ℝ) -
+        (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) * ((X.V.card : ℝ) - 2) ≤
+      ((13 : ℝ) / 50 + ((81015213 : ℝ) / 400000) / ((X.V.card : ℝ) - 4)) *
+        (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) * ((X.V.card : ℝ) - 2) := by
+  intro hq4; subst hq4
+  exact Flag5RationalSOSClosure.flag5_q4_var (by omega) (by omega) X.free reg order
+
+/-- Module #41: 5-vertex Flag Algebra SOS `q = 3` `e(A, R)` bound on `MissedParent` (8 even leaves!). -/
+theorem source_flag5_q3_eAR_missedParent_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : q * (s - 1) + 3 ≤ X.V.card) (cap : X.V.card ≤ q * s) (hs : 2 ≤ s) :
+    AtTriangle q ((9 : ℝ) * (Flag4RationalSOSClosure.totalEAR X.D X.V : ℝ) ≤
+      ((41 : ℝ) / 200 + ((3203139 : ℝ) / 125000) / ((X.V.card : ℝ) - 4)) *
+        (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) * ((X.V.card : ℝ) - 2)) :=
+  ⟨fun hq3 => by
+    subst hq3
+    have hord : X.V.card = 3 * (s - 1) + 3 := by omega
+    exact Flag5RationalSOSClosure.flag5_q3_eAR_missedParent (by omega) (by omega) X.free reg hord⟩
+
+/-- Module #41: 5-vertex Flag Algebra SOS `q = 3` indegree-variance bound on `MissedParent` (8 even leaves!). -/
+theorem source_flag5_q3_var_missedParent_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : q * (s - 1) + 3 ≤ X.V.card) (cap : X.V.card ≤ q * s) (hs : 2 ≤ s) :
+    AtTriangle q ((9 : ℝ) * (Flag4RationalSOSClosure.totalInPair X.D X.V : ℝ) -
+        (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) * ((X.V.card : ℝ) - 2) ≤
+      ((2 : ℝ) / 25 + ((1607527 : ℝ) / 30000) / ((X.V.card : ℝ) - 4)) *
+        (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) * ((X.V.card : ℝ) - 2)) :=
+  ⟨fun hq3 => by
+    subst hq3
+    have hord : X.V.card = 3 * (s - 1) + 3 := by omega
+    exact Flag5RationalSOSClosure.flag5_q3_var_missedParent (by omega) (by omega) X.free reg hord⟩
+
+/-- Module #41: 5-vertex Flag Algebra SOS `q = 3` independent-triple bound on `MissedParent` (8 even leaves!). -/
+theorem source_flag5_q3_e3sum_missedParent_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : q * (s - 1) + 3 ≤ X.V.card) (cap : X.V.card ≤ q * s) (hs : 2 ≤ s) :
+    AtTriangle q ((3 : ℝ) * (Flag4RationalSOSClosure.totalIndep3 X.D X.V : ℝ) ≤
+      ((21 : ℝ) / 100 + ((133826473 : ℝ) / 2400000) / ((X.V.card : ℝ) - 4)) *
+        (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) * ((X.V.card : ℝ) - 2)) :=
+  ⟨fun hq3 => by
+    subst hq3
+    have hord : X.V.card = 3 * (s - 1) + 3 := by omega
+    exact Flag5RationalSOSClosure.flag5_q3_e3sum_missedParent (by omega) (by omega) X.free reg hord⟩
+
+/-- Module #41: 5-vertex Flag Algebra SOS `q = 3` `C_4` opposite-cover bound on `MissedParent` (8 even leaves!). -/
+theorem source_flag5_q3_c4opp_missedParent_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : q * (s - 1) + 3 ≤ X.V.card) (cap : X.V.card ≤ q * s) (hs : 2 ≤ s) :
+    AtTriangle q ((20 : ℝ) * (Flag5RationalSOSClosure.totalC4OppCov X.D X.V : ℝ) ≤
+      ((X.V.card : ℝ) - 4) * (Flag5RationalSOSClosure.totalC4 X.D X.V : ℝ) +
+        ((1502534653 : ℝ) / 150000000) * (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) *
+          ((X.V.card : ℝ) - 2) * ((X.V.card : ℝ) - 3)) :=
+  ⟨fun hq3 => by
+    subst hq3
+    have hord : X.V.card = 3 * (s - 1) + 3 := by omega
+    exact Flag5RationalSOSClosure.flag5_q3_c4opp_missedParent (by omega) (by omega) X.free reg hord⟩
+
+/-- Module #41: 5-vertex Flag Algebra SOS `q = 3` bad-`P_2` bound on `MissedParent` (8 even leaves!). -/
+theorem source_flag5_q3_p2bad_missedParent_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : q * (s - 1) + 3 ≤ X.V.card) (cap : X.V.card ≤ q * s) (hs : 2 ≤ s) :
+    AtTriangle q ((50 : ℝ) * (Flag5RationalSOSClosure.totalP2BadYY X.D X.V : ℝ) ≤
+      ((X.V.card : ℝ) - 3) * ((X.V.card : ℝ) - 4) * (Flag5RationalSOSClosure.totalP2 X.D X.V : ℝ) +
+        ((156629153 : ℝ) / 7500000) * (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) *
+          ((X.V.card : ℝ) - 2) * ((X.V.card : ℝ) - 3)) :=
+  ⟨fun hq3 => by
+    subst hq3
+    have hord : X.V.card = 3 * (s - 1) + 3 := by omega
+    exact Flag5RationalSOSClosure.flag5_q3_p2bad_missedParent (by omega) (by omega) X.free reg hord⟩
+
+/-- Module #41: 5-vertex Flag Algebra SOS `q = 4` `e(A, R)` bound on `MissedParent` (`|V| = 4*s - 1`). -/
+theorem source_flag5_q4_eAR_missedParent_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : q * (s - 1) + 3 ≤ X.V.card) (hs : 2 ≤ s) :
+    q = 4 → X.V.card = 4 * (s - 1) + 3 →
+      (16 : ℝ) * (Flag4RationalSOSClosure.totalEAR X.D X.V : ℝ) ≤
+        ((7 : ℝ) / 20 + ((2749821 : ℝ) / 40000) / ((X.V.card : ℝ) - 4)) *
+          (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) * ((X.V.card : ℝ) - 2) := by
+  intro hq4 hord; subst hq4
+  exact Flag5RationalSOSClosure.flag5_q4_eAR_missedParent (by omega) (by omega) X.free reg hord
+
+/-- Module #41: 5-vertex Flag Algebra SOS `q = 4` indegree-variance bound on `MissedParent` (`|V| = 4*s - 1`). -/
+theorem source_flag5_q4_var_missedParent_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : q * (s - 1) + 3 ≤ X.V.card) (hs : 2 ≤ s) :
+    q = 4 → X.V.card = 4 * (s - 1) + 3 →
+      (16 : ℝ) * (Flag4RationalSOSClosure.totalInPair X.D X.V : ℝ) -
+          (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) * ((X.V.card : ℝ) - 2) ≤
+        ((13 : ℝ) / 50 + ((84539713 : ℝ) / 400000) / ((X.V.card : ℝ) - 4)) *
+          (X.V.card : ℝ) * ((X.V.card : ℝ) - 1) * ((X.V.card : ℝ) - 2) := by
+  intro hq4 hord; subst hq4
+  exact Flag5RationalSOSClosure.flag5_q4_var_missedParent (by omega) (by omega) X.free reg hord
+
+/-- Module #42: Reverse-Edit Dual Pivot Gate (`SmallCol` / `¬PaidCol` on every legal rectangle edit
+`edit D a T H` on `V.erase a`, across all 16 leaves!). -/
+theorem carrier_edit_smallCol_of_smaller {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
+    (hq : 2 ≤ q) (free : QFree D V q) (small : WeightedSD.SmallerSmallRow q V.card) :
+    ∀ a ∈ V, ∀ T ⊆ V.erase a, ∀ H ⊆ V.erase a,
+      (∀ t ∈ T, D t a = true) → (∀ h ∈ H, D a h = true) →
+      (∀ t ∈ T, ∀ h ∈ H, D t h = false) →
+      WeightedSD.SmallRow q (fun i j => SharedArcPivotGate.edit D a T H j i) (V.erase a) :=
+  fun _ av _ ts _ hs parents heads absent =>
+    DualGateAndAllQM2Closure.edit_smallCol_of_smaller hq free small av ts hs parents heads absent
+
+/-- Module #42: Proper out-closed subset reduction (`S ⊂neq V` out-closed implies `SmallRow q E V`)
+across all 16 leaves! -/
+theorem carrier_smallRow_of_proper_outClosed {q : ℕ} {E : CH.Digraph} {V : Finset ℕ}
+    (free : QFree E V q) (small : WeightedSD.SmallerSmallRow q V.card) :
+    ∀ S ⊆ V, S ≠ V → S.Nonempty → (∀ u ∈ S, ∀ v ∈ V, E u v = true → v ∈ S) →
+      WeightedSD.SmallRow q E V :=
+  fun _ hSV hSneV hSne hout =>
+    DualGateAndAllQM2Closure.smallRow_of_proper_outClosed free small hSV hSneV hSne hout
+
+/-- Module #43: Every tight-regular Factor 3a source (`3 ≤ q`, `2 ≤ s`) satisfies `FullPairCover X.D X.V`
+(every distinct pair `u, v ∈ X.V` has a common in-neighbor in `X.V`, directly from `exterior_k_fold_cover`!). -/
+theorem source_full_paircover_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2)
+    (hq : 3 ≤ q) (hs : 2 ≤ s) (lower : ∀ t, t < s → NoHost q t) :
+    GraphRuzsaAllQPairCoverClosure.FullPairCover X.D X.V := by
+  intro u hu v hv huv
+  have hZsub : ({u, v} : Finset ℕ) ⊆ X.V := by
+    intro x hx
+    simp only [mem_insert, mem_singleton] at hx
+    rcases hx with rfl | rfl <;> assumption
+  have hZcard : ({u, v} : Finset ℕ).card = 2 := card_pair huv
+  have hsm1 : 1 ≤ s - 1 := by omega
+  have hqmul : 3 ≤ q * (s - 1) := by nlinarith
+  have hZlt : ({u, v} : Finset ℕ).card < X.V.card := by omega
+  obtain ⟨w, hw, hcov⟩ := ThreeBlockShiftAndExteriorCoverClosure.exterior_k_fold_cover
+    (by omega) hs X.free reg order lower hZsub (by omega) hZlt
+  rw [hZcard] at hcov
+  have hge2 : 2 ≤ (outN X.D ({u, v} : Finset ℕ) w).card := by
+    by_contra! hlt
+    have hmul : q * (outN X.D ({u, v} : Finset ℕ) w).card ≤ q * 1 := Nat.mul_le_mul_left q (by omega)
+    omega
+  have heq : outN X.D ({u, v} : Finset ℕ) w = {u, v} :=
+    eq_of_subset_of_card_le (Finset.filter_subset _ _) (by rw [hZcard]; exact hge2)
+  have hwu : X.D w u = true := (mem_outN.mp (heq.symm ▸ mem_insert_self u {v})).2
+  have hwv : X.D w v = true := (mem_outN.mp (heq.symm ▸ mem_insert_of_mem (mem_singleton_self v))).2
+  exact ⟨w, (mem_sdiff.mp hw).1, hwu, hwv⟩
+
+/-- Module #43 (Theorem H2-D): Unconditional ALL `4 ≤ q` bi-regular Factor 3a refutation on all 8 odd leaves! -/
+theorem source_allq_ge4_biregular_false_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2)
+    (hq : 3 ≤ q) (hs : 2 ≤ s) (lower : ∀ t, t < s → NoHost q t) :
+    4 ≤ q → (∀ v ∈ X.V, (inN X.D X.V v).card = s) → False := by
+  intro hq4 inReg
+  have hpc := source_full_paircover_capstone X reg order hq hs lower
+  have hcap : X.V.card ≤ q * s := by
+    have hmul : q * (s - 1) + q = q * s := by
+      calc q * (s - 1) + q = q * ((s - 1) + 1) := by ring
+        _ = q * s := by rw [Nat.sub_add_cancel (by omega : 1 ≤ s)]
+    omega
+  exact GraphRuzsaAllQPairCoverClosure.allq_ge4_biregular_full_paircover_false
+    hq4 (by omega) X.nonempty X.free reg inReg (fun t _ hts => lower t hts) hpc hcap
+
+/-- Module #43 (Theorem H2-E, ZERO `InEq s`!): On every `q = 4` tight-regular Factor 3a odd leaf,
+there exists a low-in-degree vertex `v ∈ X.V` with `71 * (inN X.D X.V v).card ≤ 60 * s` (`< 0.8451 * s`)! -/
+theorem source_q4_exists_low_indegree_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2)
+    (hs : 2 ≤ s) (lower : ∀ t, t < s → NoHost q t) :
+    q = 4 → ∃ v ∈ X.V, 71 * (inN X.D X.V v).card ≤ 60 * s := by
+  intro hq4; subst hq4
+  have hpc := source_full_paircover_capstone X reg order (by omega) hs lower
+  exact GraphRuzsaAllQPairCoverClosure.q4_exists_low_indegree_of_full_paircover
+    hs X.nonempty X.free reg (fun t _ hts => lower t hts) hpc (by omega)
+
+ch_catalog_forward repair_slack_child_E_heavy_row_rat [hpos, hmass, hrows, hlaw, hb, hslack]
+ch_catalog_forward repair_slack_child_native_heavy_row_rat [X, hpos, hmass, hrows, hlaw, hb, hslack]
+ch_catalog_forward carrier_max_indegree_ball_cap_capstone [hq, hs, free, reg, order, lower]
+ch_catalog_forward carrier_smallerSmallRow_le_of_proper_cycle [free, small]
+ch_catalog_forward source_q3_indep3_factor3a_capstone [X, reg, order, hs]
+ch_catalog_forward source_q3_indep3_missedParent_capstone [X, reg, order, cap, hs]
+ch_catalog_forward source_flag5_q3_eAR_capstone [X, reg, order, hs]
+ch_catalog_forward source_flag5_q3_var_capstone [X, reg, order, hs]
+ch_catalog_forward source_flag5_q3_e3sum_capstone [X, reg, order, hs]
+ch_catalog_forward source_flag5_q3_c4opp_capstone [X, reg, order, hs]
+ch_catalog_forward source_flag5_q3_p2bad_capstone [X, reg, order, hs]
+ch_catalog_forward source_flag5_q4_eAR_capstone [X, reg, order, hs]
+ch_catalog_forward source_flag5_q4_var_capstone [X, reg, order, hs]
+ch_catalog_forward source_flag5_q3_eAR_missedParent_capstone [X, reg, order, cap, hs]
+ch_catalog_forward source_flag5_q3_var_missedParent_capstone [X, reg, order, cap, hs]
+ch_catalog_forward source_flag5_q3_e3sum_missedParent_capstone [X, reg, order, cap, hs]
+ch_catalog_forward source_flag5_q3_c4opp_missedParent_capstone [X, reg, order, cap, hs]
+ch_catalog_forward source_flag5_q3_p2bad_missedParent_capstone [X, reg, order, cap, hs]
+ch_catalog_forward source_flag5_q4_eAR_missedParent_capstone [X, reg, order, hs]
+ch_catalog_forward source_flag5_q4_var_missedParent_capstone [X, reg, order, hs]
+ch_catalog_forward carrier_edit_smallCol_of_smaller [hq, free, small]
+ch_catalog_forward carrier_smallRow_of_proper_outClosed [free, small]
+ch_catalog_forward source_full_paircover_capstone [X, reg, order, hq, hs, lower]
+ch_catalog_forward source_allq_ge4_biregular_false_capstone [X, reg, order, hq, hs, lower]
+ch_catalog_forward source_q4_exists_low_indegree_capstone [X, reg, order, hs, lower]
+
+ch_catalog_axioms DiscreteQAdicAndQ3TripleClosure.qadic_det_mod
+ch_catalog_axioms DiscreteQAdicAndQ3TripleClosure.qadic_adj_ones_mod
+ch_catalog_axioms DiscreteQAdicAndQ3TripleClosure.qadic_det_sub_sum_adj_mod
+ch_catalog_axioms DiscreteQAdicAndQ3TripleClosure.trade_funnel_disjoint
+ch_catalog_axioms DiscreteQAdicAndQ3TripleClosure.q3_indep3_factor3a
+ch_catalog_axioms DiscreteQAdicAndQ3TripleClosure.q3_indep3_missedParent
+ch_catalog_axioms Flag5RationalSOSClosure.flag5_q3_eAR
+ch_catalog_axioms Flag5RationalSOSClosure.flag5_q3_var
+ch_catalog_axioms Flag5RationalSOSClosure.flag5_q3_e3sum
+ch_catalog_axioms Flag5RationalSOSClosure.flag5_q3_c4opp
+ch_catalog_axioms Flag5RationalSOSClosure.flag5_q3_p2bad
+ch_catalog_axioms Flag5RationalSOSClosure.flag5_q4_eAR
+ch_catalog_axioms Flag5RationalSOSClosure.flag5_q4_var
+ch_catalog_axioms DualGateAndAllQM2Closure.edit_smallCol_of_smaller
+ch_catalog_axioms DualGateAndAllQM2Closure.m2_q4_outClosed_U_smallRow
+ch_catalog_axioms DualGateAndAllQM2Closure.circulant_induced_descent
+ch_catalog_axioms DualGateAndAllQM2Closure.trade_funnel_tail_zero_realDual
+ch_catalog_axioms GraphRuzsaAllQPairCoverClosure.graph_ruzsa_identity
+ch_catalog_axioms GraphRuzsaAllQPairCoverClosure.q4_const_ball_full_paircover_order
+ch_catalog_axioms GraphRuzsaAllQPairCoverClosure.q4_biregular_full_paircover_false
+ch_catalog_axioms GraphRuzsaAllQPairCoverClosure.allq_ge4_biregular_full_paircover_false
+ch_catalog_axioms GraphRuzsaAllQPairCoverClosure.q4_exists_low_indegree_of_full_paircover
 
 end LeanCH.BR.CHClosureCapstoneRules

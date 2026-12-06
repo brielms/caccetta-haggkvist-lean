@@ -15,9 +15,9 @@ import checkpoints.shen_extension.CatalogSyncEndpoint
 import checkpoints.shen_extension.CHFamilyDeclarations
 
 -- AllQGrowth (Pass 5: retired 0-consumer Cartesian spammers `all_q_ball/matrix`, `qfree_weighted_growth`, `qfree_generalized_seymour`, `qfree_matrix`)
+-- Pass 7: retired `qfree_degree_vertex` (74 non-regular emits hijacking `ch_family_split_result regular_qfree_degree_vertex`).
 ch_catalog_forward LeanCH.Fisher.Growth.shortFree_of_qfree [free]
 ch_catalog_forward LeanCH.Fisher.Growth.qfree_weighted_growth_at_radius [hL, Lq, hn, free, hw]
-ch_catalog_forward LeanCH.Fisher.Growth.qfree_degree_vertex [hq, hn, free]
 ch_catalog_forward LeanCH.Fisher.Growth.qfree_semidegree [hq, hn, free, lo, li]
 
 -- OutdegreeGrowth (Pass 5: retired 0-consumer spammers `full_radius_row/matrix`, `qfree_outdegree_matrix/only`)

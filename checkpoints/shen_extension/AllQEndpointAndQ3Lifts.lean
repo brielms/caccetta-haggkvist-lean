@@ -655,15 +655,19 @@ theorem carrier_all_q_him_cap {q s : ℕ} {D : CH.Digraph} {V : Finset ℕ}
       2 * (outN D (inN D V p) w).card + (inN D (inN D V p) w).card + 4 ≤ 2 * (inN D V p).card :=
   fun _ pv _ wv => all_q_him_cap hq hs free reg order none pv wv
 
+/-- Non-reducible wrapper keeping `D` and `V` in Aesop `conclusionDeps`. -/
+def AllQBicliqueCap (D : CH.Digraph) (V : Finset ℕ) (q s : ℕ) : Prop :=
+  ∀ k, 1 ≤ k → k < s → ∀ T P : Finset ℕ,
+    T ⊆ V → P ⊆ V → s - k ≤ P.card → q * (k - 1) + 3 ≤ T.card →
+    (∀ a ∈ T, ∀ b ∈ P, D a b = true) →
+    q ^ (q - 2) * (T.card + k) + (q - 1) ^ (q - 2) * P.card + q ^ (q - 1) ≤
+      (q - 1) ^ (q - 2) * (q * s + 1)
+
 /-- Generic `CHGraphFamilies` wrapper: ALL-`3 ≤ q` full `(q - 2)`-step biclique cap (ZERO `AtTriangle`!). -/
 theorem carrier_all_q_biclique_cap {q s : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     (hq : 3 ≤ q) (free : QFree D V q) (reg : OutEq s D V) (order : V.card = q * (s - 1) + 2)
     (hs : 2 ≤ s) (lower : ∀ t, t < s → NoHost q t) :
-    ∀ k, 1 ≤ k → k < s → ∀ T P : Finset ℕ,
-      T ⊆ V → P ⊆ V → s - k ≤ P.card → q * (k - 1) + 3 ≤ T.card →
-      (∀ a ∈ T, ∀ b ∈ P, D a b = true) →
-      q ^ (q - 2) * (T.card + k) + (q - 1) ^ (q - 2) * P.card + q ^ (q - 1) ≤
-        (q - 1) ^ (q - 2) * (q * s + 1) :=
+    AllQBicliqueCap D V q s :=
   fun _ hk1 hks _ _ tv pv hP hT core =>
     k_fold_all_q_biclique_cap hq hs hk1 hks free reg order (fun t _ hts => lower t hts)
       tv pv hP hT core
@@ -937,14 +941,18 @@ theorem carrier_shortest_cycle_nonadj_savings_all_q {D : CH.Digraph} {V : Finset
       2 * (∑ u ∈ A, (inN D A u).card) + (q + 1) * (q - 2) ≤ A.card * (A.card - 1) :=
   fun _ hAV hne hmin => shortest_cycle_nonadj_savings_all_q hq (free.mono_set hAV) hne hmin
 
+/-- Non-reducible wrapper keeping `D` and `V` in Aesop `conclusionDeps`. -/
+def AllQStableBlocksCap (D : CH.Digraph) (V : Finset ℕ) (q r : ℕ) : Prop :=
+  ¬HasIndepSet D V (2 * ((q + 1) / 2)) → ∀ X Y : Finset ℕ, X ⊆ V → Y ⊆ V →
+    X.Nonempty → Y.Nonempty → StableBetween D X Y → X.card + Y.card + r ≤ V.card
+
 /-- **Item #5 (All-`3 ≤ q` Disjoint Stable-Blocks Cap, ZERO `three_free` dependency!):**
 for EVERY `3 ≤ q`, on any `q`-free carrier with `∀ x ∈ V, r ≤ |outN D V x|`, if
 `¬HasIndepSet D V (2 * ((q + 1) / 2))` then any two nonempty stable-between subsets `X, Y ⊆ V`
 satisfy `X.card + Y.card + r ≤ V.card`! -/
 theorem carrier_all_q_stable_blocks_cap {D : CH.Digraph} {V : Finset ℕ} {q r : ℕ}
     (hq : 3 ≤ q) (free : QFree D V q) (degree : ∀ x ∈ V, r ≤ (outN D V x).card) :
-    ¬HasIndepSet D V (2 * ((q + 1) / 2)) → ∀ X Y : Finset ℕ, X ⊆ V → Y ⊆ V →
-      X.Nonempty → Y.Nonempty → StableBetween D X Y → X.card + Y.card + r ≤ V.card := by
+    AllQStableBlocksCap D V q r := by
   classical
   set k := (q + 1) / 2
   have hk2 : 2 ≤ k := by omega
@@ -1125,6 +1133,38 @@ theorem endpoint_shared_neighbor_all_q {I : Type*} {A : V → V → Prop} {q : �
         (q : ℝ) ^ 2 * weight (W i) (fun j => Missing A j u) :=
   endpoint_shared_neighbor_all_c (Nat.cast_nonneg q) ori tri u nn load
 
+theorem endpoint_missing_cut_all_q_univ {A : V → V → Prop} {q : ℕ}
+    (ori : ∀ u v, A u v → ¬ A v u) (tri : ∀ u v z, A u v → A v z → ¬ A z u)
+    {w : V → ℝ} (hw : ∀ i, 0 ≤ w i) (eq : ∀ i, w i + (q : ℝ) * weight w (A i) = 1)
+    (proper : ProperEndpointRows A (q : ℝ) w) (out : ∀ u, ∃ v, A u v) :
+    ∀ u : V, ((q : ℝ) - 1) + w u ≤ (q : ℝ) ^ 2 * weight w (fun j => Missing A j u) :=
+  fun u => endpoint_missing_cut_all_q ori tri hw eq proper u (out u)
+
+theorem endpoint_neighbor_escape_all_q_univ {A : V → V → Prop} {q : ℕ}
+    (ori : ∀ u v, A u v → ¬ A v u) (tri : ∀ u v z, A u v → A v z → ¬ A z u)
+    {w : V → ℝ} (hw : ∀ j, 0 ≤ w j) (eq : ∀ j, w j + (q : ℝ) * weight w (A j) = 1)
+    (proper : ProperEndpointRows A (q : ℝ) w) (out : ∀ u, ∃ v, A u v) :
+    ∀ u : V, ∃ v, A u v ∧
+      (q : ℝ) ^ 2 * weight w (fun j => A u j ∧ A v j) + w u + (q : ℝ) * w v ≤ 1 ∧
+      ((q : ℝ) - 1) + w u ≤ (q : ℝ) ^ 2 * weight w (fun j => A v j ∧ ¬ A u j) ∧
+      weight w (fun j => A v j ∧ ¬ A u j) ≤ weight w (fun j => Missing A j u) := by
+  intro u
+  have h := endpoint_neighbor_escape_all_q (r := fun _ => 0) ori tri hw
+    (fun j => by simpa using eq j) proper u (out u)
+  simpa using h
+
+theorem endpoint_qth_layer_all_q_univ {A : V → V → Prop} {q : ℕ} (hq : 2 ≤ q)
+    (free : ShortFree A q) {w : V → ℝ}
+    (eq : ∀ j, w j + (q : ℝ) * weight w (A j) = 1)
+    (proper : ProperEndpointRows A (q : ℝ) w) (out : ∀ u, ∃ v, A u v) :
+    ∀ u : V, let S := ball A (q - 2) (image A {u})
+      u ∉ S ∧ u ∉ image A S ∧ ∃ v ∈ S,
+        1 ≤ mass w S + (q : ℝ) * mass w ((Finset.univ.filter (A v)) \ S) := by
+  intro u
+  have h := endpoint_qth_layer_all_q (r := fun _ => 0) hq free
+    (fun j => by simpa using eq j) proper u (out u)
+  simpa using h
+
 end
 end CatalogNatEndpointWrappers
 
@@ -1132,11 +1172,14 @@ end CatalogNatEndpointWrappers
 
 -- Parametric Fisher Endpoint rules (catalog-native `q : ℕ` cast — ZERO unanchored `0 ≤ c` slots!)
 ch_catalog_forward endpoint_missing_cut_all_q [ori, tri, hw, eq, proper, out]
+ch_catalog_forward endpoint_missing_cut_all_q_univ [ori, tri, hw, eq, proper, out]
 ch_catalog_forward endpoint_cut_moment_all_q [ori, tri, hw, eq, proper, out]
 ch_catalog_forward endpoint_neighbor_escape_all_q [ori, tri, hw, eq, proper, out]
+ch_catalog_forward endpoint_neighbor_escape_all_q_univ [ori, tri, hw, eq, proper, out]
 ch_catalog_forward endpoint_surplus_missing_all_q [ori, tri, hw, hr, eq, proper, out]
 ch_catalog_forward endpoint_surplus_moment_all_q [ori, tri, hw, hr, eq, proper, out]
 ch_catalog_forward endpoint_qth_layer_all_q [hq, free, eq, proper, out]
+ch_catalog_forward endpoint_qth_layer_all_q_univ [hq, free, eq, proper, out]
 ch_catalog_forward endpoint_shared_neighbor_all_q [ori, tri, nn, load]
 ch_catalog_forward endpoint_mixture_cuts_all_q [hq, ori, tri, hx, hy, xp, yp, sums, low, child, ha]
 
@@ -1167,6 +1210,9 @@ ch_catalog_axioms endpoint_neighbor_escape_all_q
 ch_catalog_axioms endpoint_surplus_missing_all_q
 ch_catalog_axioms endpoint_surplus_moment_all_q
 ch_catalog_axioms endpoint_shared_neighbor_all_q
+ch_catalog_axioms endpoint_missing_cut_all_q_univ
+ch_catalog_axioms endpoint_neighbor_escape_all_q_univ
+ch_catalog_axioms endpoint_qth_layer_all_q_univ
 ch_catalog_axioms all_q_in_O_head_cap
 ch_catalog_axioms all_q_him_cap
 ch_catalog_axioms k_fold_all_q_biclique_cap

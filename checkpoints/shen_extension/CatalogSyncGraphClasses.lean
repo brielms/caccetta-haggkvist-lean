@@ -179,11 +179,7 @@ ch_catalog_forward reverse_walk [_free, ha, p]
 ch_catalog_forward closed_cluster_asym [_free, closed, hx]
 ch_catalog_forward partial_fork_mono [_arc, _first, _last, sub]
 ch_catalog_forward singleton_fork [_fork]
-ch_catalog_forward fwdSet_on_arc [_arc]
-ch_catalog_forward forkSet_on_arc [_arc]
-ch_catalog_forward forkAsym_on_arc [_arc]
-ch_catalog_forward bwdSet_on_arc [_arc]
-ch_catalog_forward fork_disjoint_on_arc [_arc]
+-- Pass 7: retired 5 zero-consumer `*_on_arc` subset identities (510 added facts, 0 consumers).
 -- Pass 6: retired `prefix_at_one` & `prefix_at_next` (`976` events, `448` added, `0` consumers).
 ch_catalog_forward towerBwd_on_walk [_walk, hi, _hk]
 ch_catalog_forward towerFork_on_walk [_walk, hi, _hk]
