@@ -96,7 +96,7 @@ ch_catalog_forward LeanCH.BR.FlatDefectCollapse.defectVert_switches [hq, join, s
 ch_catalog_forward LeanCH.BR.FlatDefectCollapse.defectVerts_nonempty_sides [hq, join, sat, hu, hv, harc, hmiss]
 ch_catalog_forward LeanCH.BR.OutForkDefect.forkSet_eq_empty_of_noOutFork [hout, hu, hs]
 ch_catalog_forward LeanCH.BR.OutForkDefect.forkAsym_eq_empty_of_forkSet_empty [he]
-ch_catalog_forward LeanCH.BR.OutForkDefect.outWalk_start_notMem_outN [free, hw, hi]
+-- Pass 6: retired `outWalk_start_notMem_outN` (`688` events, `320` added, `0` consumers).
 ch_catalog_forward LeanCH.BR.OutForkDefect.outWalk_overlap_mem [free, hw, hjm, hmq, hyj, hym]
 ch_catalog_forward LeanCH.BR.OutForkDefect.hasCommonExitCeiling_of_smaller [small, free, w0, hstrict]
 ch_catalog_forward LeanCH.BR.RecursiveClusterTower.bwdSet_eq_rev_outN_of_initial [hI, hs]
@@ -184,8 +184,7 @@ ch_catalog_forward forkSet_on_arc [_arc]
 ch_catalog_forward forkAsym_on_arc [_arc]
 ch_catalog_forward bwdSet_on_arc [_arc]
 ch_catalog_forward fork_disjoint_on_arc [_arc]
-ch_catalog_forward prefix_at_one [_walk]
-ch_catalog_forward prefix_at_next [_walk, _hk]
+-- Pass 6: retired `prefix_at_one` & `prefix_at_next` (`976` events, `448` added, `0` consumers).
 ch_catalog_forward towerBwd_on_walk [_walk, hi, _hk]
 ch_catalog_forward towerFork_on_walk [_walk, hi, _hk]
 ch_catalog_forward towerForkAsym_on_walk [_walk, hi, _hk]

@@ -67,7 +67,7 @@ theorem cost_columns {q : ℕ} {A : V → V → Prop} {p : V → ℝ} {c : ℝ} 
 
 -- Pass 5: retired 0-consumer spammers `cost_mod`, `integral_nonsingular`, `cost_at_equalizer`, `endpointKernel_scaled`.
 ch_catalog_forward cost_nonsingular [_free, hq]
-ch_catalog_forward cost_columns [_eq]
+-- Pass 6: retired `cost_columns` (`0` consumers).
 
 ch_catalog_forward row_residues [_proper]
 ch_catalog_forward row_nonzero [_proper, hq, different]

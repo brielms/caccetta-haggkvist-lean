@@ -200,10 +200,11 @@ theorem proper_child_columns_of_smaller {q : ℕ} {D : CH.Digraph} {V : Finset �
 theorem deletionFeasible_of_smaller_bad {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
     (free : QFree D V q) (small : WeightedSD.SmallerSmallRow q V.card)
     (bad : ¬WeightedSD.SmallRow q D V) :
-    let A : ↥V → ↥V → Prop := fun i j => D i.1 j.1 = true
-    Fisher.DeletionFeasible (fun i j => Fisher.qCostMatrix q A i j - 1) := by
+    Fisher.DeletionFeasible
+      (fun i j : ↥V => Fisher.qCostMatrix q (fun a b : ↥V => D a.1 b.1 = true) i j - 1) := by
   classical
-  intro A j
+  let A : ↥V → ↥V → Prop := fun i j => D i.1 j.1 = true
+  intro j
   have hVne_er : (V.erase j.1).Nonempty := by
     let jv : ℕ := j.1
     have hjv : jv ∈ V := j.2
@@ -296,11 +297,12 @@ theorem deletionFeasible_of_smaller_bad {q : ℕ} {D : CH.Digraph} {V : Finset �
 /-- Scaled flat-column allocation gives `FiniteDual.row (qCostMatrix q A) x j = 1`! -/
 theorem flat_qCostMatrix_row_one {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} {p : ℕ → ℚ} {c : ℚ}
     (hc : 1 < c) (hcols : ∀ i ∈ V, WeightedSD.col q D V p i = c) :
-    let A : ↥V → ↥V → Prop := fun i j => D i.1 j.1 = true
-    let x : ↥V → ℝ := fun u => (p u.1 : ℝ) / (c : ℝ)
-    ∀ j : ↥V, FiniteDual.row (Fisher.qCostMatrix q A) x j = 1 := by
+    ∀ j : ↥V, FiniteDual.row (Fisher.qCostMatrix q (fun i j : ↥V => D i.1 j.1 = true))
+      (fun u : ↥V => (p u.1 : ℝ) / (c : ℝ)) j = 1 := by
   classical
-  intro A x j
+  let A : ↥V → ↥V → Prop := fun i j => D i.1 j.1 = true
+  let x : ↥V → ℝ := fun u => (p u.1 : ℝ) / (c : ℝ)
+  intro j
   have hc0 : (c : ℝ) ≠ 0 := by exact_mod_cast (show c ≠ 0 by linarith)
   have hmul : FiniteDual.row (Fisher.qCostMatrix q A) x j = (Fisher.qCostMatrix q A).mulVec x j := rfl
   rw [hmul, Fisher.qCostMatrix_apply]
@@ -325,11 +327,12 @@ theorem flat_qCostMatrix_row_one {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} {p 
 /-- Scaled flat-row allocation gives `FiniteDual.col (qCostMatrix q A) y j = 1`! -/
 theorem flat_qCostMatrix_col_one {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} {w : ℕ → ℚ} {c : ℚ}
     (hc : 1 < c) (hrows : ∀ i ∈ V, WeightedSD.row q D V w i = c) :
-    let A : ↥V → ↥V → Prop := fun i j => D i.1 j.1 = true
-    let y : ↥V → ℝ := fun u => (w u.1 : ℝ) / (c : ℝ)
-    ∀ j : ↥V, FiniteDual.col (Fisher.qCostMatrix q A) y j = 1 := by
+    ∀ j : ↥V, FiniteDual.col (Fisher.qCostMatrix q (fun i j : ↥V => D i.1 j.1 = true))
+      (fun u : ↥V => (w u.1 : ℝ) / (c : ℝ)) j = 1 := by
   classical
-  intro A y j
+  let A : ↥V → ↥V → Prop := fun i j => D i.1 j.1 = true
+  let y : ↥V → ℝ := fun u => (w u.1 : ℝ) / (c : ℝ)
+  intro j
   have hc0 : (c : ℝ) ≠ 0 := by exact_mod_cast (show c ≠ 0 by linarith)
   have hrow_real : (w j.1 : ℝ) + (q : ℝ) * ∑ k ∈ V, (if D j.1 k = true then (w k : ℝ) else 0) = (c : ℝ) := by
     have hq_row := hrows j.1 j.2
@@ -366,11 +369,12 @@ theorem flat_qCostMatrix_col_one {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} {w 
 /-- Scaled flat-row allocation also satisfies the `EndpointLocalCuts` equalizer `y i + q * weight y (A i) = 1`! -/
 theorem flat_scaled_row_equalizer {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} {w : ℕ → ℚ} {c : ℚ}
     (hc : 1 < c) (hrows : ∀ i ∈ V, WeightedSD.row q D V w i = c) :
-    let A : ↥V → ↥V → Prop := fun i j => D i.1 j.1 = true
-    let y : ↥V → ℝ := fun u => (w u.1 : ℝ) / (c : ℝ)
-    ∀ i : ↥V, y i + (q : ℝ) * Fisher.weight y (A i) = 1 := by
+    ∀ i : ↥V, (w i.1 : ℝ) / (c : ℝ) +
+      (q : ℝ) * Fisher.weight (fun u : ↥V => (w u.1 : ℝ) / (c : ℝ)) (fun j : ↥V => D i.1 j.1 = true) = 1 := by
   classical
-  intro A y i
+  let A : ↥V → ↥V → Prop := fun i j => D i.1 j.1 = true
+  let y : ↥V → ℝ := fun u => (w u.1 : ℝ) / (c : ℝ)
+  intro i
   have hc0 : (c : ℝ) ≠ 0 := by exact_mod_cast (show c ≠ 0 by linarith)
   have hrow_real : (w i.1 : ℝ) + (q : ℝ) * ∑ k ∈ V, (if D i.1 k = true then (w k : ℝ) else 0) = (c : ℝ) := by
     have hq_row := hrows i.1 i.2
@@ -387,7 +391,6 @@ theorem flat_scaled_row_equalizer {q : ℕ} {D : CH.Digraph} {V : Finset ℕ} {w
     dsimp only [y, A]
     by_cases h : D i.1 k.1 = true <;> simp [Fisher.bit, h]
   rw [hw_eq]
-  dsimp only [y]
   rw [mul_div_assoc', ← add_div, hrow_real, div_self hc0]
 
 /-- Positivity, nonnegativity, sum `< 1`, and equal-sums for scaled `w / c` — strictly anchored to
@@ -467,18 +470,44 @@ theorem carrier_qCostMatrix_trace_inv {q : ℕ} {D : CH.Digraph} {V : Finset ℕ
   exact qfree_all_q_trace_inv_identity hq free.reverse A_rev (Fisher.qCostMatrix q A)⁻¹
     (fun _ _ => rfl) hMB
 
+/-- Direct Pass 6 `ProperEndpointRows` bridge on every flat equalizer (bypasses `letE` join-miss
+and unlocks ALL 6 Module #33 `endpoint_*_all_q` rules + `CatalogSyncEndpoint` + `endpoint_mixture_cuts_all_q`)! -/
+theorem flat_properEndpointRows_of_smaller {q : ℕ} {D : CH.Digraph} {V : Finset ℕ}
+    {w : ℕ → ℚ} {c : ℚ} (free : QFree D V q)
+    (small : WeightedSD.SmallerSmallRow q V.card)
+    (hc : 1 < c) (hwpos : ∀ i ∈ V, 0 < w i)
+    (hrows : ∀ i ∈ V, WeightedSD.row q D V w i = c) :
+    Fisher.Growth.ProperEndpointRows (fun i j : ↥V => D i.1 j.1 = true)
+      (q : ℝ) (fun u : ↥V => (w u.1 : ℝ) / (c : ℝ)) :=
+  Fisher.Growth.proper_rows_of_columns
+    (flat_scaled_nonneg_of_rows hc hwpos hrows)
+    (proper_child_columns_of_smaller free small)
+
+/-- 1-line bridge unblocking `endpoint_centered_inverse` (`∑ j, x j ≠ 1`) from `flat_scaled_sum_lt_one_of_cols`. -/
+theorem sum_ne_one_of_lt_one {V : Type*} [Fintype V] {x : V → ℝ}
+    (h : ∑ j, x j < 1) : ∑ j, x j ≠ 1 := ne_of_lt h
+
+/-- Rank 3 Pass 6 bridge: instantiates `(outN D V x).Nonempty` from `∀ y ∈ V, (outN D V y).Nonempty` + `x ∈ V`,
+waking `RecursiveClusterTower.exists_terminalTower` & `exists_optimal_*_nat_step`. -/
+theorem outN_nonempty_at_mem {D : CH.Digraph} {V : Finset ℕ} {x : ℕ}
+    (hall : ∀ y ∈ V, (outN D V y).Nonempty) (hx : x ∈ V) :
+    (outN D V x).Nonempty := hall x hx
+
 ch_catalog_forward isUnit_det_of_ne_zero [nz]
 ch_catalog_forward proper_child_columns_of_smaller [free, small]
 ch_catalog_forward deletionFeasible_of_smaller_bad [free, small, bad]
 ch_catalog_forward flat_qCostMatrix_row_one [hc, hcols]
 ch_catalog_forward flat_qCostMatrix_col_one [hc, hrows]
 ch_catalog_forward flat_scaled_row_equalizer [hc, hrows]
+ch_catalog_forward flat_properEndpointRows_of_smaller [free, small, hc, hwpos, hrows]
+ch_catalog_forward sum_ne_one_of_lt_one [h]
+-- Pass 6: `outN_nonempty_at_mem` kept as theorem (not `ch_catalog_forward`): firing on every `x ∈ V` explodes `exists_terminalTower` × `hpos` into OOM; `model_terminalTower_nonmodular` already fires directly from `hx0`.
 ch_catalog_forward flat_scaled_pos_of_rows [hc, hwpos, _hrows]
 ch_catalog_forward flat_scaled_pos_of_cols [hc, hppos, _hcols]
 ch_catalog_forward flat_scaled_nonneg_of_rows [hc, hwpos, hrows]
 ch_catalog_forward flat_scaled_sum_lt_one_of_cols [hc, hpmass, _hcols]
 ch_catalog_forward flat_scaled_sums_eq_of_pair [hpmass, hwmass, _hcols, _hrows]
-ch_catalog_forward carrier_qCostMatrix_trace_inv [hq, free, nz]
+-- Pass 6: `carrier_qCostMatrix_trace_inv` retired from CHGraphFamilies (1,408 events, 156 red, 0 consumers; theorem kept!).
 
 /-! ### Rank 5 — `OAI.SeymourSecondNeighborhood.IsOriented` + Sinkless Bridges -/
 
@@ -613,6 +642,7 @@ theorem strict_on_sdiff {q : ℕ} {D : CH.Digraph} {V T : Finset ℕ} {w : ℕ �
 -- Pass 5: `real_nonneg_of_rat_pos` (dead-end qfree_weighted_growth blast) & `real_zero_le_zero_of_bad` (vacuous c=0 amplifier) retired.
 ch_catalog_forward two_lt_of_three_le [_free, hq]
 ch_catalog_forward cycle_of_mem_complete [hComplete, hMem]
+ch_catalog_forward row_le_of_lt_mem [hstrict, hs]
 
 /-! ### Axiom Audits -/
 
@@ -635,6 +665,9 @@ ch_catalog_axioms deletionFeasible_of_smaller_bad
 ch_catalog_axioms flat_qCostMatrix_row_one
 ch_catalog_axioms flat_qCostMatrix_col_one
 ch_catalog_axioms flat_scaled_row_equalizer
+ch_catalog_axioms flat_properEndpointRows_of_smaller
+ch_catalog_axioms sum_ne_one_of_lt_one
+ch_catalog_axioms outN_nonempty_at_mem
 ch_catalog_axioms flat_scaled_pos_of_rows
 ch_catalog_axioms flat_scaled_pos_of_cols
 ch_catalog_axioms flat_scaled_nonneg_of_rows

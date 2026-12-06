@@ -402,6 +402,9 @@ private def tryInstance (idx : Nat) (r : Entry) (anchor : Option Expr)
   unless ← coherent lookup (← inputRoles idx r) view do return (none,none)
   let k ← keyFor idx r lookup anchor view
   if done.contains k then return (none,none)
+  if !(← original) && view.isEmpty && anchor.isNone && !r.outputs.isEmpty &&
+      r.outputs.all (fun out => (lookup out).isSome) then
+    return (none,none)
   if let some p := r.premise then
     if (lookup p).isNone && !(view.any (·.1==p)) then return (none,some s!"missing {p}")
   let attempt ← if ← original then pure none else do

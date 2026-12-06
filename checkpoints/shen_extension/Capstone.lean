@@ -51,6 +51,7 @@ import checkpoints.shen_extension.RankedMerge
 import checkpoints.shen_extension.TwoReceiverIntersection
 import checkpoints.shen_extension.SharedArcFlatTransport
 import checkpoints.shen_extension.SingleArcNeighbourWitness
+import checkpoints.shen_extension.AllQIntervalSignLaw
 import checkpoints.shen_extension.SingleArcAlternative
 import checkpoints.shen_extension.SingleArcDoubleExchange
 import checkpoints.shen_extension.SingleArcPunctureSign
@@ -197,10 +198,8 @@ set_option maxHeartbeats 96000000 in
 /-- Full Caccetta–Häggkvist. Lean exposes the remaining region below. -/
 theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
   apply BypassDegreeDescent.from_root_minimal
-  intro original originalBad input inputRepairs inputBad cutoffReduction hNoOneLossChild hNoLowerQuotaHost hMinimalChild
+  intro original originalBad ⟨n,s,D⟩ inputRepairs inputBad cutoffReduction hNoOneLossChild hNoLowerQuotaHost hMinimalChild
   replay_ch_typed_families
-  rcases input with ⟨n,s,D⟩
-  dsimp only at *
   obtain ⟨hn,hs,hloop,hdegree,initialCycle⟩ := id inputBad
   change 0 < n at hn
   change 0 < s at hs
@@ -873,8 +872,8 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
         @Closure.SingleArcAlternative.triangle q _ dualSource three attachFamily
       have hIntervalScalarExit := @Closure.SingleArcNeighbourWitness.progress_of_sign q _ dualSource
         (by omega : 2 ≤ q) attachFamily outsideCycle packetInverse terminalPrices terminalValue
-      have hIntervalNeighbourExit := fun (three : q = 3) => @Closure.SingleArcNeighbourWitness.progress
-        q _ dualSource three attachFamily outsideCycle packetInverse terminalPrices terminalValue
+      have hIntervalNeighbourExit := @Closure.AllQIntervalSignLaw.progress_all_q
+        q _ dualSource hq3 attachFamily outsideCycle packetInverse terminalPrices terminalValue
       have hFlatCutExit := @Closure.SharedArcFlatTransport.progress_of_failed_cut q _ dualSource
         (by omega : 2 ≤ q) hDualSmaller attachFamily outsideCycle packetInverse terminalPrices terminalValue
       have hFlatTensorPositive := @Closure.SharedArcFlatArithmetic.positive q _ dualSource
@@ -956,8 +955,8 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
         (fun M bm => (hEveryAttachment M bm).1) hTensorProgress
       have hBudgetExit := Closure.SharedArcFlatBudget.blocks dualSource (by omega : 2 ≤ q) hDualSmaller hRecursiveExit
       have hGateExit := Closure.SharedArcPivotGate.blocks dualSource (by omega : 2 ≤ q) hDualSmaller hBudgetExit
-      have hTriangleIntervalExcluded := fun (three : q = 3) =>
-        @Closure.SingleArcNeighbourWitness.excluded q _ dualSource three attachFamily outsideCycle
+      have hTriangleIntervalExcluded :=
+        @Closure.AllQIntervalSignLaw.excluded_all_q q _ dualSource hq3 attachFamily outsideCycle
           hAttachBoundary hAttachSmall (fun M bm => (hEveryAttachment M bm).1) _ _ _ hGateExit
       have hAffordableReturnBarrier := Closure.SharedArcAffordablePaths.separator dualSource
         (by omega : 2 ≤ q) hAttachDual (fun B b => (hEveryAttachment B b).1)
@@ -1978,8 +1977,8 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
       @Closure.SingleArcAlternative.triangle q _ dualSource three attachFamily
     have hIntervalScalarExit := @Closure.SingleArcNeighbourWitness.progress_of_sign q _ dualSource
       (by omega : 2 ≤ q) attachFamily outsideCycle packetInverse terminalPrices terminalValue
-    have hIntervalNeighbourExit := fun (three : q = 3) => @Closure.SingleArcNeighbourWitness.progress
-      q _ dualSource three attachFamily outsideCycle packetInverse terminalPrices terminalValue
+    have hIntervalNeighbourExit := @Closure.AllQIntervalSignLaw.progress_all_q
+      q _ dualSource hq3 attachFamily outsideCycle packetInverse terminalPrices terminalValue
     have hFlatCutExit := @Closure.SharedArcFlatTransport.progress_of_failed_cut q _ dualSource
       (by omega : 2 ≤ q) hDualSmaller attachFamily outsideCycle packetInverse terminalPrices terminalValue
     have hFlatTensorPositive := @Closure.SharedArcFlatArithmetic.positive q _ dualSource
@@ -2061,8 +2060,8 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
       (fun M bm => (hEveryAttachment M bm).1) hTensorProgress
     have hBudgetExit := Closure.SharedArcFlatBudget.blocks dualSource (by omega : 2 ≤ q) hDualSmaller hRecursiveExit
     have hGateExit := Closure.SharedArcPivotGate.blocks dualSource (by omega : 2 ≤ q) hDualSmaller hBudgetExit
-    have hTriangleIntervalExcluded := fun (three : q = 3) =>
-      @Closure.SingleArcNeighbourWitness.excluded q _ dualSource three attachFamily outsideCycle
+    have hTriangleIntervalExcluded :=
+      @Closure.AllQIntervalSignLaw.excluded_all_q q _ dualSource hq3 attachFamily outsideCycle
         hAttachBoundary hAttachSmall (fun M bm => (hEveryAttachment M bm).1) _ _ _ hGateExit
     have hAffordableReturnBarrier := Closure.SharedArcAffordablePaths.separator dualSource
       (by omega : 2 ≤ q) hAttachDual (fun B b => (hEveryAttachment B b).1)
@@ -2384,7 +2383,6 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
     all_goals have hPackingOrder : CHRuleCatalog.SubdiagonalOrders n s q := CHRuleCatalog.subdiagonal_orders inputBad
     all_goals have hBelowDiagonal : q < s := hPackingOrder.below
     all_goals have hOneLossOrder (degreeBand : s ≤ 2*q) : (q/2)*(2*s-1) < n := lt_of_not_ge (fun fit=>hNoOneLossChild ⟨degreeBand,fit⟩)
-    all_goals drain_ch_witnesses
     all_goals obtain ⟨nativeReverse,hNativeReversePos,hNativeReverseMass,hNativeReverseCols⟩ := Closure.NativeReturnAccounts.recover dualSource hDualSmaller hSeedMass hSeedRows
     all_goals have hOmittedArcBudget := Closure.CrossValueOmissions.on_family hSeedMass hNativeReverseMass hDualXMass hDualPMass hSeedPos hNativeReversePos hDualXPos hDualPPos hSeedRows hNativeReverseCols hDualRows hDualColumns hDualHigh
     all_goals have hStrictNativeAllocation : Closure.OmittedCycleProgress.Flat q dualSource.D dualSource.V seedW nativeReverse seedC := ⟨hSeedStrict,hSeedPos,hNativeReversePos,hSeedMass,hNativeReverseMass,hSeedRows,hNativeReverseCols⟩
@@ -2492,6 +2490,7 @@ theorem proof : CH.CaccettaHaggkvistConjecture := by with_ch_root_catalog
     all_goals have hBlockingTrace := fun v (vv : v ∈ dualSource.V) vpaid => Closure.DepositTrace.trace_dichotomy dualSource (by omega : 1 ≤ q) (by classical exact (Finset.mem_filter.mp hAttachBoundary.1).2) attachDual hAttachDual (hEveryAttachment outsideCycle hAttachBoundary).1 hAttachCapHigh.le hAttachCapBound hAttachCapAttained vv vpaid
     all_goals have hOriginalExitMenu (u v : dualSource.V) (uv : dualSource.D u v = true) := @Closure.LastArcGatePayment.menu_at_arc q _ (insert outsideCycle attachFamily) dualSource u v uv
     all_goals have hGateRestoration (marked : Finset (ℕ×ℕ)) := Closure.OmittedCycleProgress.cover_arcs dualSource (by omega : 2 ≤ q) hDualSmaller gateStart marked
+    all_goals drain_ch_witnesses
     all_goals rcases hSeedFrontier with ⟨seedVertex,hSeedVertex,hSeedHeavy⟩ | ⟨seedPair,hSeedMiss⟩ | ⟨seedPair,hSeedCovered⟩
     all_goals ch_on_fact missed of Closure.TwoHeadRepairReplay.Missing => have hFirstMissAt := Closure.TwoHeadForcedMiss.first_miss missed
     all_goals ch_on_fact report of FreshMenuExitRules.Report => obtain ⟨freshMenu,hFreshInside,freshRow,hFreshInner,freshHead,hFreshInMenu,hFreshIncidence,hFreshOtherMiss,hFreshKept,hFreshMenuSize,hFreshRounds,hFreshKeepLost,hFreshCommonCount,hFreshMassFloor,hFreshMassCap,hFreshMenuShort,hFreshOutsideNeeded,hFreshTotalShort,hFreshExactDeficit,hFreshRankedHeavy,hFreshRankedReach,hFreshRankedRowPrices,hFreshRankedBillIff,hFreshRankedBlock,freshCycle,hFreshCycle,hFreshRowOnCycle,hFreshHeadOnCycle,hFreshCyclePayment⟩ := report.witness

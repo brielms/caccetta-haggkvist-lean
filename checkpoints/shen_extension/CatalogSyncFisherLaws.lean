@@ -153,10 +153,10 @@ ch_catalog_forward LeanCH.Fisher.principal_of_subtype [h]
 ch_catalog_forward LeanCH.Fisher.value_le_of_principal [hered, hp, eq]
 
 -- PruningSeeds
-ch_catalog_forward LeanCH.Fisher.Seeds.left_admissible [ori, tri]
+-- Pass 6: retired `Seeds.left_admissible` & `Seeds.both_seeds_iff` (`2,660` events, `184` added, `156` red, `0` consumers).
 ch_catalog_forward LeanCH.Fisher.Seeds.preserves_left_seed [ok, seed, pr]
 ch_catalog_forward LeanCH.Fisher.Seeds.preserves_right_seed [ok, seed, pr]
-ch_catalog_forward LeanCH.Fisher.Seeds.both_seeds_iff [ori, tri]
+-- Pass 6: `both_seeds_iff` retired above.
 ch_catalog_forward LeanCH.Fisher.Seeds.permutation_objective [ok]
 
 -- RelaxedDeletion

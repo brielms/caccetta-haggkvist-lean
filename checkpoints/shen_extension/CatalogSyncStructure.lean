@@ -57,7 +57,7 @@ ch_catalog_forward LeanCH.BR.TerminalClusterDefect.source_fork_asymmetry_bound [
 ch_catalog_forward LeanCH.BR.TerminalClusterDefect.model_terminal_bwd_or_fork [X, hq]
 ch_catalog_forward LeanCH.BR.TerminalClusterDefect.terminalCluster_dichotomy [free, hT]
 ch_catalog_forward LeanCH.BR.TerminalClusterDefect.weighted_digon_free_fwd_step [hq, free, hT, hwpos]
-ch_catalog_forward LeanCH.BR.TerminalClusterDefect.weighted_abcz_harmonic_bound [hq, free, hne, hpos, hsinkless]
+-- Pass 6: retired `weighted_abcz_harmonic_bound` (`6,084` events, `468` added, `0` consumers).
 ch_catalog_forward LeanCH.BR.TerminalClusterDefect.terminalCluster_abcz_nat_step [hq, free, hT, hsinkless, hpos]
 ch_catalog_forward LeanCH.BR.TerminalClusterDefect.terminalCluster_abcz_rat_step [hq, free, hT, hsinkless, hwpos]
 ch_catalog_forward LeanCH.BR.TerminalClusterDefect.exists_optimal_terminal_nat_step [hq, free, hne, hpos]

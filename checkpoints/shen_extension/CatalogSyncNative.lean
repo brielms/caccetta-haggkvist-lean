@@ -49,15 +49,11 @@ ch_catalog_forward LeanCH.BR.CatalogSync.bad_noInFork_false [bad, fork]
 ch_catalog_forward LeanCH.BR.CatalogSync.bad_cubic_false [bad, wide, cube]
 ch_catalog_forward LeanCH.BR.CatalogSync.regular_degree_vertex [reg, hu, bound]
 ch_catalog_forward LeanCH.BR.CatalogSync.bad_density_three [bad, cut]
-ch_catalog_forward LeanCH.BR.CatalogSync.carrier_density_three [cut, free, ne, degree]
+-- Pass 6: `carrier_density_*` guarded by `2 ≤ r` below (`_ge_two`) to block 21 vacuous `r = 1` inequalities from CHLinearClosure.
 ch_catalog_forward LeanCH.BR.CatalogSync.bad_density_five_flag [bad, cut]
-ch_catalog_forward LeanCH.BR.CatalogSync.carrier_density_five_flag [cut, free, ne, degree]
 ch_catalog_forward LeanCH.BR.CatalogSync.bad_density_four [bad, cut]
-ch_catalog_forward LeanCH.BR.CatalogSync.carrier_density_four [cut, free, ne, degree]
 ch_catalog_forward LeanCH.BR.CatalogSync.bad_density_five [bad, cut]
-ch_catalog_forward LeanCH.BR.CatalogSync.carrier_density_five [cut, free, ne, degree]
 ch_catalog_forward LeanCH.BR.CatalogSync.bad_density_six [bad, cut]
-ch_catalog_forward LeanCH.BR.CatalogSync.carrier_density_six [cut, free, ne, degree]
 ch_catalog_forward LeanCH.BR.CatalogSync.repair_join [marks]
 ch_catalog_forward LeanCH.BR.CatalogSync.orbit_sat [geometry]
 ch_catalog_forward LeanCH.BR.CatalogSync.flat_defect_omissions [X, hq, join, sat]
@@ -68,9 +64,7 @@ ch_catalog_forward LeanCH.BR.CatalogSync.missing_matching_law [free, hq, ne, mat
 ch_catalog_forward LeanCH.BR.CatalogSync.smallRow_three_of_law [free, law]
 
 ch_catalog_forward LeanCH.BR.CatalogSync.bad_density_cdf [bad, cut]
-ch_catalog_forward LeanCH.BR.CatalogSync.carrier_density_cdf [cut, free, ne, degree]
 ch_catalog_forward LeanCH.BR.CatalogSync.bad_density_cdf_variance [bad, cut]
-ch_catalog_forward LeanCH.BR.CatalogSync.carrier_density_cdf_variance [cut, free, ne, degree]
 
 -- CHRootExclusions
 ch_catalog_forward LeanCH.BR.CHRootExclusions.smallRow_of_noInFork [hq, free, fork]
@@ -192,5 +186,42 @@ theorem density_five_exact {D V r} (free : QFree D V 5) (ne : V.Nonempty)
 theorem density_six_exact {D V r} (free : QFree D V 6) (ne : V.Nonempty)
     (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 50*r < 9*V.card :=
   carrier_density_six (le_refl 6) free ne degree
+
+-- Pass 6: `2 ≤ r`-guarded carrier density rules (blocks 21 vacuous `r = 1` inequalities from CHLinearClosure).
+theorem carrier_density_three_ge_two {q r D V} (cut : 3 ≤ q) (hr : 2 ≤ r) (free : QFree D V q)
+    (ne : V.Nonempty) (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 49*r < 17*V.card :=
+  let _ := hr; carrier_density_three cut free ne degree
+
+theorem carrier_density_five_flag_ge_two {q r D V} (cut : 3 ≤ q) (hr : 2 ≤ r) (free : QFree D V q)
+    (ne : V.Nonempty) (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 500*r < 171*V.card :=
+  let _ := hr; carrier_density_five_flag cut free ne degree
+
+theorem carrier_density_four_ge_two {q r D V} (cut : 4 ≤ q) (hr : 2 ≤ r) (free : QFree D V q)
+    (ne : V.Nonempty) (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 80*r < 21*V.card :=
+  let _ := hr; carrier_density_four cut free ne degree
+
+theorem carrier_density_five_ge_two {q r D V} (cut : 5 ≤ q) (hr : 2 ≤ r) (free : QFree D V q)
+    (ne : V.Nonempty) (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 200*r < 43*V.card :=
+  let _ := hr; carrier_density_five cut free ne degree
+
+theorem carrier_density_six_ge_two {q r D V} (cut : 6 ≤ q) (hr : 2 ≤ r) (free : QFree D V q)
+    (ne : V.Nonempty) (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 50*r < 9*V.card :=
+  let _ := hr; carrier_density_six cut free ne degree
+
+theorem carrier_density_cdf_ge_two {q r D V} (cut : 3 ≤ q) (hr : 2 ≤ r) (free : QFree D V q)
+    (ne : V.Nonempty) (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 100000000*r < 34665421*V.card :=
+  let _ := hr; carrier_density_cdf cut free ne degree
+
+theorem carrier_density_cdf_variance_ge_two {q r D V} (cut : 3 ≤ q) (hr : 2 ≤ r) (free : QFree D V q)
+    (ne : V.Nonempty) (degree : ∀ u ∈ V, r ≤ (outN D V u).card) : 250000*r < 86659*V.card :=
+  let _ := hr; carrier_density_cdf_variance cut free ne degree
+
+ch_catalog_forward carrier_density_three_ge_two [cut, hr, free, ne, degree]
+ch_catalog_forward carrier_density_five_flag_ge_two [cut, hr, free, ne, degree]
+ch_catalog_forward carrier_density_four_ge_two [cut, hr, free, ne, degree]
+ch_catalog_forward carrier_density_five_ge_two [cut, hr, free, ne, degree]
+ch_catalog_forward carrier_density_six_ge_two [cut, hr, free, ne, degree]
+ch_catalog_forward carrier_density_cdf_ge_two [cut, hr, free, ne, degree]
+ch_catalog_forward carrier_density_cdf_variance_ge_two [cut, hr, free, ne, degree]
 
 end LeanCH.BR.CatalogSync

@@ -28,6 +28,12 @@ import checkpoints.shen_extension.WeightedSDExactAlgebraicLaws
 import checkpoints.shen_extension.CatalogNearMissBridges
 import checkpoints.shen_extension.WeightedQ3IndepAndEndpointLaws
 import checkpoints.shen_extension.AllQEndpointAndQ3Lifts
+import checkpoints.shen_extension.Factor3aLinearHeadCapAndQ3Records
+import checkpoints.shen_extension.AllQIntervalSignLaw
+import checkpoints.shen_extension.BalancedOffsetAndRatioClosure
+import checkpoints.shen_extension.Factor3aExpansionAndBonusClosure
+import checkpoints.shen_extension.ThreeBlockShiftAndExteriorCoverClosure
+import checkpoints.shen_extension.Flag4RationalSOSClosure
 import checkpoints.shen_extension.BankRefinementReplay
 import checkpoints.shen_extension.CatalogRuleRegistration
 
@@ -992,5 +998,174 @@ ch_catalog_axioms flat_all_iso_q6_false
 ch_catalog_axioms flat_all_iso_even_q_large_k_or_k1_false
 ch_catalog_axioms flat_all_iso_even_q_no_divisor_false
 ch_catalog_axioms flat_all_iso_q3_k1_frontier
+
+/-! ### 5. Pass 6 Unlocks: Periodic/Transient Raw `RealDual` Bridges & Factor 3a Tight-Regular Upgrades -/
+
+/-- Rank #2 Pass 6 Unlock (`neg.inr` Periodic Raw leaves `009–016`): unpacks `WeightedSD.RealDual`
+from `hRepairChild` at any state `s` exhibiting strict column slack on `X.V \ gone s`, directly
+firing `EntryAndSlackDefect.{slack_child_E_heavy_row, slack_child_native_heavy_row, flat_slack_non_iso}`. -/
+theorem repair_raw_realDual_at_gone_slack {q n : ℕ} {X : ShortestCycleWeights.Model q n}
+    {F : MarkedCyclePeeling.Family} {raw : PairedFamilyLoop.State F → ℕ → ℝ}
+    {P : PairedFamilyLoop.State F → Prop} {s : PairedFamilyLoop.State F} {b : ℕ}
+    (hchild : ∀ a : PairedFamilyLoop.State F,
+      WeightedSD.RealDual q (FirstPacketBarrier.graph X.D F)
+        (X.V \ (PairedFamilyLoop.previous a \ PairedFamilyLoop.current a)) 1 (raw a) ∧ P a)
+    (_hslack : WeightedSD.realCol q (FirstPacketBarrier.graph X.D F)
+      (X.V \ RawRepairAlternative.gone s) (raw s) b < 1) :
+    WeightedSD.RealDual q (FirstPacketBarrier.graph X.D F)
+      (X.V \ RawRepairAlternative.gone s) 1 (raw s) :=
+  (hchild s).1
+
+/-- Companion Rank #2 Pass 6 Unlock (`neg.inl` Transient leaves `001–008`): unpacks `WeightedSD.RealDual`
+from `hRepairChild` at any state `s` exhibiting strict column slack on `X.V \ (previous s \ current s)`. -/
+theorem repair_raw_realDual_at_diff_slack {q n : ℕ} {X : ShortestCycleWeights.Model q n}
+    {F : MarkedCyclePeeling.Family} {raw : PairedFamilyLoop.State F → ℕ → ℝ}
+    {P : PairedFamilyLoop.State F → Prop} {s : PairedFamilyLoop.State F} {b : ℕ}
+    (hchild : ∀ a : PairedFamilyLoop.State F,
+      WeightedSD.RealDual q (FirstPacketBarrier.graph X.D F)
+        (X.V \ (PairedFamilyLoop.previous a \ PairedFamilyLoop.current a)) 1 (raw a) ∧ P a)
+    (_hslack : WeightedSD.realCol q (FirstPacketBarrier.graph X.D F)
+      (X.V \ (PairedFamilyLoop.previous s \ PairedFamilyLoop.current s)) (raw s) b < 1) :
+    WeightedSD.RealDual q (FirstPacketBarrier.graph X.D F)
+      (X.V \ (PairedFamilyLoop.previous s \ PairedFamilyLoop.current s)) 1 (raw s) :=
+  (hchild s).1
+
+/-- Upgraded `q = 5` tight-regular degree floor (`q = 5 → 74 ≤ s`, Module #34). -/
+theorem carrier_q5_gt_73_capstone {q s : ℕ} {D : CH.Digraph} {V : Finset ℕ}
+    (free : QFree D V q) (reg : OutEq s D V) (order : V.card = q * (s - 1) + 2)
+    (hs : 2 ≤ s) (lower : ∀ t, t < s → NoHost q t) :
+    q = 5 → 74 ≤ s := by
+  intro hq5; subst hq5
+  exact Factor3aLinearHeadCapAndQ3Records.shared_parent_q5_gt_73 hs free reg order
+    (fun t _ hts => lower t hts)
+
+/-- Upgraded `q = 6` tight-regular degree floor (`q = 6 → 5051 ≤ s`, Module #34). -/
+theorem carrier_q6_gt_5050_capstone {q s : ℕ} {D : CH.Digraph} {V : Finset ℕ}
+    (free : QFree D V q) (reg : OutEq s D V) (order : V.card = q * (s - 1) + 2)
+    (hs : 2 ≤ s) (lower : ∀ t, t < s → NoHost q t) :
+    q = 6 → 5051 ≤ s := by
+  intro hq6; subst hq6
+  exact Factor3aLinearHeadCapAndQ3Records.shared_parent_q6_gt_5050 hs free reg order
+    (fun t _ hts => lower t hts)
+
+/-- Unbundled `q = 3` tight-regular max in-degree cap (`3 * d^-(p) + 7 ≤ 4 * s`, Module #34). -/
+theorem carrier_q3_max_indegree_cap_at_triangle {q s : ℕ} {D : CH.Digraph} {V : Finset ℕ}
+    (free : QFree D V q) (reg : OutEq s D V) (order : V.card = q * (s - 1) + 2)
+    (hs : 2 ≤ s) (lower : ∀ t, t < s → NoHost q t) :
+    AtTriangle q (∀ p ∈ V, 3 * (inN D V p).card + 7 ≤ 4 * s) :=
+  ⟨fun hq3 => by
+    subst hq3
+    exact fun _ pv => Factor3aLinearHeadCapAndQ3Records.q3_max_indegree_cap hs free reg order
+      (fun t _ hts => lower t hts) pv⟩
+
+/-- Unbundled `q = 3` tight-regular pairwise-intersecting miss sets (`K_3(2) = 1`, Module #34). -/
+theorem carrier_q3_pair_miss_at_triangle {q s : ℕ} {D : CH.Digraph} {V : Finset ℕ}
+    (free : QFree D V q) (reg : OutEq s D V) (order : V.card = q * (s - 1) + 2)
+    (hs : 2 ≤ s) (lower : ∀ t, t < s → NoHost q t) :
+    AtTriangle q (∀ p ∈ V, ∀ w₁ ∈ V, ∀ w₂ ∈ V,
+      ((inN D V p \ outN D (inN D V p) w₁) ∩
+        (inN D V p \ outN D (inN D V p) w₂)).Nonempty) :=
+  ⟨fun hq3 => by
+    subst hq3
+    exact fun _ pv _ hw₁ _ hw₂ => Factor3aLinearHeadCapAndQ3Records.q3_pair_miss_nonempty hs free reg order
+      (fun t _ hts => lower t hts) pv hw₁ hw₂⟩
+
+/-- Unbundled `q = 3` tight-regular Hompe pair `NoHost` cap (Module #34). -/
+theorem carrier_q3_hompe_pair_nohost_at_triangle {q s : ℕ} {D : CH.Digraph} {V : Finset ℕ}
+    (free : QFree D V q) (reg : OutEq s D V) (order : V.card = q * (s - 1) + 2)
+    (hs : 2 ≤ s) (lower : ∀ t, t < s → NoHost q t) :
+    AtTriangle q (∀ a ∈ V, ∀ b ∈ V, (outN D V a ∩ outN D V b).Nonempty →
+      3 * (({a, b} : Finset ℕ) ∪ inN D V a ∪ inN D V b).card +
+        2 * (outN D V a ∩ outN D V b).card + 4 ≤ 6 * s) :=
+  ⟨fun hq3 => by
+    subst hq3
+    exact fun _ ha _ hb hne => Factor3aLinearHeadCapAndQ3Records.q3_hompe_pair_nohost_cap hs free reg order
+      (fun t _ hts => lower t hts) ha hb hne⟩
+
+/-- All-`3 ≤ q` tight-regular linear vertex in-expansion (Module #37). -/
+theorem source_linear_vertex_in_expansion_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2)
+    (hq : 3 ≤ q) (hs : 2 ≤ s) (lower : ∀ t, t < s → NoHost q t) :
+    ∀ Z ⊆ X.V, Z.Nonempty →
+      Z.card + (Factor3aExpansionAndBonusClosure.heavyInSet X.D X.V Z 1).card < X.V.card →
+      Z.card + q - 1 ≤ (q - 1) * (Factor3aExpansionAndBonusClosure.heavyInSet X.D X.V Z 1).card :=
+  fun _ hZV hZne hlt =>
+    Factor3aExpansionAndBonusClosure.carrier_linear_vertex_in_expansion
+      hq hs X.free reg order lower X.least hZV hZne hlt
+
+/-- All-`3 ≤ q` tight-regular quadratic edge-cut isoperimetry (Module #37). -/
+theorem source_quadratic_edge_cut_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2)
+    (hq : 3 ≤ q) (hs : 2 ≤ s) (lower : ∀ t, t < s → NoHost q t) :
+    ∀ Z ⊆ X.V, Z.card ≤ (q - 1) * (s - 1) →
+      Z.card * Z.card ≤ 2 * q * (q - 1) * ∑ v ∈ X.V \ Z, (outN X.D Z v).card :=
+  fun _ hZV hZle =>
+    Factor3aExpansionAndBonusClosure.carrier_quadratic_edge_cut
+      hq hs X.free reg order lower X.least hZV hZle
+
+/-- All-`3 ≤ q` tight-regular low-indegree cardinality cap (Module #37). -/
+theorem source_low_indegree_card_cap_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2)
+    (hq : 3 ≤ q) (hs : 2 ≤ s) (lower : ∀ t, t < s → NoHost q t) :
+    ∀ d, 2 * q * d < s - 1 →
+      (X.V.filter (fun v => (inN X.D X.V v).card ≤ d)).card ≤ 2 * q * (q - 1) * d :=
+  fun _ hd =>
+    Factor3aExpansionAndBonusClosure.carrier_low_indegree_card_cap
+      hq hs X.free reg order lower X.least hd
+
+/-- All-`3 ≤ q` tight-regular exterior `k`-fold cover (Module #38). -/
+theorem source_exterior_k_fold_cover_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2)
+    (hq : 3 ≤ q) (hs : 2 ≤ s) (lower : ∀ t, t < s → NoHost q t) :
+    ∀ Z ⊆ X.V, 2 ≤ Z.card → Z.card < X.V.card →
+      ∃ v ∈ X.V \ Z, Z.card + q - 1 ≤ q * (outN X.D Z v).card :=
+  fun _ hZV hZ2 hZlt =>
+    ThreeBlockShiftAndExteriorCoverClosure.exterior_k_fold_cover
+      (by omega) hs X.free reg order lower hZV hZ2 hZlt
+
+/-- `q = 3` exact rational 4-vertex Flag Algebra SOS upper bound on `∑_p e(A_p, R_p)` (Module #39). -/
+theorem source_flag4_q3_eAR_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2) (hs : 2 ≤ s) :
+    AtTriangle q (9 * (Flag4RationalSOSClosure.totalEAR X.D X.V : ℚ) ≤
+      (107 / 500 + (211673 / 12500 : ℚ) / ((X.V.card : ℚ) - 3)) *
+        (X.V.card : ℚ) * ((X.V.card : ℚ) - 1) * ((X.V.card : ℚ) - 2)) :=
+  ⟨fun hq3 => by
+    subst hq3
+    exact Flag4RationalSOSClosure.flag4_q3_eAR_bound hs X.free reg order⟩
+
+/-- `q = 4` quantitative Flag-4 Hompe independent triple existence for `7 ≤ s` (Module #39). -/
+theorem source_flag4_q4_exists_indep3_capstone {q s : ℕ} (X : ShenMinimumOrder.Source q s)
+    (reg : OutEq s X.D X.V) (order : X.V.card = q * (s - 1) + 2) :
+    q = 4 → 7 ≤ s →
+      ∃ u ∈ X.V, ∃ v ∈ X.V, ∃ w ∈ X.V, u ≠ v ∧ u ≠ w ∧ v ≠ w ∧
+        X.D u v ≠ true ∧ X.D v u ≠ true ∧ X.D u w ≠ true ∧ X.D w u ≠ true ∧
+        X.D v w ≠ true ∧ X.D w v ≠ true := by
+  intro hq4 hs7
+  subst hq4
+  exact Flag4RationalSOSClosure.flag4_q4_exists_indep3_of_ge_seven hs7 X.free reg order
+
+ch_catalog_forward repair_raw_realDual_at_gone_slack [hchild, _hslack]
+ch_catalog_forward repair_raw_realDual_at_diff_slack [hchild, _hslack]
+ch_catalog_forward carrier_q5_gt_73_capstone [free, reg, order, hs, lower]
+ch_catalog_forward carrier_q6_gt_5050_capstone [free, reg, order, hs, lower]
+ch_catalog_forward carrier_q3_max_indegree_cap_at_triangle [free, reg, order, hs, lower]
+ch_catalog_forward carrier_q3_pair_miss_at_triangle [free, reg, order, hs, lower]
+ch_catalog_forward carrier_q3_hompe_pair_nohost_at_triangle [free, reg, order, hs, lower]
+ch_catalog_forward source_linear_vertex_in_expansion_capstone [X, reg, order, hq, hs, lower]
+ch_catalog_forward source_quadratic_edge_cut_capstone [X, reg, order, hq, hs, lower]
+ch_catalog_forward source_low_indegree_card_cap_capstone [X, reg, order, hq, hs, lower]
+ch_catalog_forward source_exterior_k_fold_cover_capstone [X, reg, order, hq, hs, lower]
+ch_catalog_forward source_flag4_q3_eAR_capstone [X, reg, order, hs]
+ch_catalog_forward source_flag4_q4_exists_indep3_capstone [X, reg, order]
+
+ch_catalog_axioms AllQIntervalSignLaw.sign_all_q
+ch_catalog_axioms BalancedOffsetAndRatioClosure.all_q3mod4_k1_noExtraCross_smallRow
+ch_catalog_axioms BalancedOffsetAndRatioClosure.TwoLayerFlower.all_q_m2_period_le_q_sq
+ch_catalog_axioms Factor3aExpansionAndBonusClosure.adjacent_parent_spare_one
+ch_catalog_axioms ThreeBlockShiftAndExteriorCoverClosure.q5_r2_noExtraCross_smallRow
+ch_catalog_axioms ThreeBlockShiftAndExteriorCoverClosure.c4_stability_exterior_cut_contra
+ch_catalog_axioms Flag4RationalSOSClosure.flag4_q3_t2_bound
+ch_catalog_axioms Flag4RationalSOSClosure.flag4_q3_eAR_bound
+ch_catalog_axioms Flag4RationalSOSClosure.flag4_q4_exists_indep3_of_ge_seven
 
 end LeanCH.BR.CHClosureCapstoneRules

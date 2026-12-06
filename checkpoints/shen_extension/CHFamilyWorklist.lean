@@ -84,26 +84,36 @@ rules run to their own fixed point, and so do the legacy rules. A second
 pass of either is needed only after the other one added something. In the
 original engine that second pass was a whole further round on the same
 family, including the guard, closure and split phases. -/
-private def settleRules (g : MVarId) (legacy : Bool) : TacticM Unit := do
+private def settleRules (rs : Aesop.LocalRuleSet) (options : Aesop.Options')
+    (g : MVarId) (legacy : Bool) (cache? : Option CHForwardCatalog.CachedForwardState) :
+    TacticM (Option CHForwardCatalog.CachedForwardState) := do
   let mut typedIsCurrent := false
+  let mut cache := cache?
   repeat
     let before ← visible (← getMainGoal)
     if legacy then timed "legacy" g (evalTactic (← `(tactic| drain_ch_witnesses)))
     if (← visible (← getMainGoal))>before then typedIsCurrent := false
     if typedIsCurrent then break
     let before ← visible (← getMainGoal)
-    timed "typed" g (evalTactic (← `(tactic| saturate_ch_families)))
+    let cur ← getMainGoal
+    let (next, nextCache) ← timed "typed" g (CHForwardCatalog.saturateWithCache rs options cur cache)
+    replaceMainGoal [next]
+    cache := nextCache
     typedIsCurrent := true
     if !legacy || (← visible (← getMainGoal))==before then break
+  return cache
 
-private def advance (g : MVarId) (legacy : Bool) : TacticM (Bool × List MVarId) := do
+private def advance (rs : Aesop.LocalRuleSet) (options : Aesop.Options')
+    (g : MVarId) (legacy : Bool) (cache? : Option CHForwardCatalog.CachedForwardState) :
+    TacticM (Bool × List MVarId × Option CHForwardCatalog.CachedForwardState) := do
   setGoals [g]
   let old := (← g.getDecl).lctx
   let joint := !(← original)
-  if joint then settleRules g legacy
-  else
+  let nextCache ← if joint then settleRules rs options g legacy cache?
+  else do
     if legacy then timed "legacy" g (evalTactic (← `(tactic| drain_ch_witnesses)))
     timed "typed" g (evalTactic (← `(tactic| saturate_ch_families)))
+    pure none
   let settledCount ← visible (← getMainGoal)
   timed "guards" g (evalTactic (← `(tactic| activate_ch_guards)))
   let current ← getMainGoal
@@ -111,7 +121,7 @@ private def advance (g : MVarId) (legacy : Bool) : TacticM (Bool × List MVarId)
   timed "close" g (evalTactic (← `(tactic| close_ch_family)))
   if (← getGoals).isEmpty then
     if (← IO.getEnv "CH_REPLAY_DUMP").isSome then logInfo m!"CH-CLOSED {← g.getTag}"
-    return (true,[])
+    return (true,[],none)
   timed "splits" g <| current.withContext do
     let ctx ← getLCtx
     let mut seen : Std.HashSet Expr := {}
@@ -144,7 +154,7 @@ private def advance (g : MVarId) (legacy : Bool) : TacticM (Bool × List MVarId)
     -- With the joint fixed point above, a family needs another round only
     -- when a guard or a split gave the rules something new to read.
     let again := if joint then afterGuards>settledCount || !copies.isEmpty else added>0 || !copies.isEmpty
-    return (again,children)
+    return (again,children,nextCache)
 
 /-- Report propositions supported only on the numerical input and its
 natural-number abbreviations. Graph-dependent hypotheses stay in Lean's
@@ -179,19 +189,24 @@ on any one line of descent and under two hundred queued cases. -/
 private def roundLimit : Nat := 256
 private def queueLimit : Nat := 4096
 
-/-- Breadth-first on proof obligations. A revisited fact keeps its old
-labels, while a different instantiation can put the same rule back to work. -/
+/-- Depth-first left-to-right on proof obligations so settled branches release
+their cached `ForwardState` immediately instead of holding all sibling caches
+in memory simultaneously. A revisited fact keeps its old labels, while a
+different instantiation can put the same rule back to work. -/
 private def run (legacy : Bool) : TacticM Unit := withCurrHeartbeats do
-  let mut pending : Array (MVarId × Nat) := (← getGoals).toArray.map fun g=>(g,0)
+  let (rs, options) ← CHForwardCatalog.buildRuleSet
+  let initGoals := (← getGoals).toArray
+  let mut pending : Array (MVarId × Nat × Option CHForwardCatalog.CachedForwardState) :=
+    initGoals.reverse.map fun g => (g, 0, none)
+  let mut queued := initGoals.size
   let mut settled := #[]
-  let mut i := 0
-  while i<pending.size do
-    let (g,rounds) := pending[i]!
-    i := i+1
+  while !pending.isEmpty do
+    let (g, rounds, cache?) := pending.back!
+    pending := pending.pop
     unless ← g.isAssigned do
       if let some limit := (← IO.getEnv "CH_REPLAY_ROUNDS").bind String.toNat? then
         if (← measuredRounds.get) ≥ limit then throwError "CH-MEASURE already stopped"
-      let (again,children) ← advance g legacy
+      let (again, children, nextCache) ← advance rs options g legacy cache?
       -- Measurement only: CH_REPLAY_LINEAGE follows the first case of every split to its end
       -- and gives up the others, so one complete line of descent can be timed and compared.
       let children ← if (← IO.getEnv "CH_REPLAY_LINEAGE").isSome then do
@@ -200,7 +215,7 @@ private def run (legacy : Bool) : TacticM Unit := withCurrHeartbeats do
         else pure children
       -- Measurement only: CH_REPLAY_ROUNDS=k stops after k rounds and prints the cases reached.
       if let some limit := (← IO.getEnv "CH_REPLAY_ROUNDS").bind String.toNat? then
-        let seen ← measuredRounds.modifyGet fun k=>(k+1,k+1)
+        let seen ← measuredRounds.modifyGet fun k => (k + 1, k + 1)
         if (← IO.getEnv "CH_REPLAY_DUMP").isSome || seen ≥ limit then
           for c in children do logInfo m!"CH-MEASURE CASE round={seen}
 {MessageData.ofGoal c}"
@@ -208,9 +223,10 @@ private def run (legacy : Bool) : TacticM Unit := withCurrHeartbeats do
       if again then
         -- A rule that names a new witness every round never settles. Report
         -- the unfinished queue instead of running out of time.
-        if rounds ≥ roundLimit || pending.size ≥ queueLimit then
-          throwError "CH-FAMILY UNFINISHED {← g.getTag}: after {rounds} successive rounds and {pending.size} queued cases, replay still adds facts or cases. Some rule may name a fresh witness on every application."
-        pending := pending ++ children.toArray.map fun c=>(c,rounds+1)
+        if rounds ≥ roundLimit || queued ≥ queueLimit then
+          throwError "CH-FAMILY UNFINISHED {← g.getTag}: after {rounds} successive rounds and {queued} queued cases, replay still adds facts or cases. Some rule may name a fresh witness on every application."
+        queued := queued + children.length
+        pending := pending ++ children.reverse.toArray.map fun c => (c, rounds + 1, nextCache)
       else settled := settled ++ children.toArray
   if legacy then for g in settled do reportNumbers g
   if (← IO.getEnv "CH_REPLAY_DUMP").isSome then

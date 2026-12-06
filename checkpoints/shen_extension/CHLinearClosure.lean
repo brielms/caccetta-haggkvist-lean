@@ -66,7 +66,7 @@ def closeLinear (g : MVarId) : TacticM Unit := do
       candidates := candidates.push entry
   if candidates.isEmpty then return
   -- Simple clashes are found over the entire context. Bound the general affine solve.
-  let selected := candidates.extract (candidates.size - 64) candidates.size
+  let selected := candidates.extract (candidates.size - 128) candidates.size
   let types := selected.map Prod.fst
   let proofs := selected.map (·.2.1)
   let params := (selected.flatMap (·.2.2)).foldl
