@@ -77,6 +77,14 @@ STRICT_CATALOG_PATTERNS = (
     "/TopOrder.lean",
     "checkpoints/gate6/",
     "checkpoints/above_diagonal/Core.lean",
+    "checkpoints/subdiagonal/RetainedJumpAll.lean",
+    "checkpoints/subdiagonal/CollarRelV.lean",
+    "checkpoints/subdiagonal/LinearCollarRelV.lean",
+    "checkpoints/subdiagonal/CompleteFanDichotomy.lean",
+    "checkpoints/subdiagonal/SubdiagCerts.lean",
+    "checkpoints/subdiagonal/SubdiagonalFinite.lean",
+    "checkpoints/subdiagonal/StationaryCH34.lean",
+    "checkpoints/subdiagonal/SubdiagonalAll.lean",
 )
 
 # Baseline compiler flags enforced on every checkpoint file (mirrors lakefile.toml).
@@ -141,6 +149,7 @@ def entry_files() -> list[str]:
         f"{here}/RunCHRuleCatalog.lean",
         "docs/CoverageMap.lean",
         "checkpoints/gate6/MissedTargetReplayTest.lean",
+        "checkpoints/subdiagonal/SubdiagonalAll.lean",
     ]
     reg_path = ROOT / here / "check_regressions.sh"
     if reg_path.exists():
