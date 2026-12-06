@@ -18,6 +18,13 @@ initialize catalogTraceRules : SimplePersistentEnvExtension Name NameSet ←
     asyncMode := .sync
   }
 
+/-- Reducible-head bucket key for fast `withReducible (isDefEq ...)` deduplication. -/
+inductive HeadKey where
+  | const (n : Name) (arg0? : Option Name)
+  | forallE
+  | other
+  deriving BEq, Hashable
+
 /-- Persistent forward-chaining state carried across worklist rounds and split
 children so already-indexed hypotheses are never re-indexed or re-joined from
 scratch when a goal grows monotonically. -/
@@ -26,8 +33,65 @@ structure CachedForwardState where
   indexed : Std.HashMap FVarId Expr
   targetType : Expr
   unproved : Array ForwardRuleMatch := #[]
+  knownByHead : Std.HashMap HeadKey (Array Expr) := {}
 
 private abbrev Queue := BinomialHeap ForwardRuleMatch ForwardRuleMatch.le
+
+private def headKeyOf (e : Expr) : MetaM HeadKey :=
+  withNewMCtxDepth <| withReducible do
+    let e ← whnf e
+    if e.isForall then
+      return .forallE
+    match e.getAppFn with
+    | .const n _ =>
+      if n == ``Not then
+        return .forallE
+      let args := e.getAppArgs
+      if args.size > 0 && (n == ``LE.le || n == ``LT.lt || n == ``Eq || n == ``Dvd.dvd) then
+        let a0 ← whnf args[0]!
+        return .const n a0.getAppFn.constName?
+      else
+        return .const n none
+    | _ => return .other
+
+private def insertHeadKey (m : Std.HashMap HeadKey (Array Expr)) (k : HeadKey) (e : Expr) :
+    Std.HashMap HeadKey (Array Expr) :=
+  match m[k]? with
+  | some arr => m.insert k (arr.push e)
+  | none => m.insert k #[e]
+
+private def isHypRedundantFast (type : Expr)
+    (knownByHead : Std.HashMap HeadKey (Array Expr)) : MetaM Bool :=
+  withNewMCtxDepth <| withReducible do
+    let key ← headKeyOf type
+    let checkBucket (k : HeadKey) : MetaM Bool :=
+      match knownByHead[k]? with
+      | none => pure false
+      | some arr => arr.anyM (isDefEq type ·)
+    if ← checkBucket key then return true
+    match key with
+    | .const n (some _) =>
+      if ← checkBucket (.const n none) then return true
+      checkBucket .other
+    | .const _ none => checkBucket .other
+    | .forallE => checkBucket .other
+    | .other =>
+      for (_, arr) in knownByHead do
+        if ← arr.anyM (isDefEq type ·) then return true
+      return false
+
+/-- Update only those rules in `dirty` that received new hypotheses or pattern
+substitutions since the last flush, instead of re-elaborating all ~600 rules. -/
+private def updateDirty (goal : MVarId) (fs : ForwardState)
+    (dirty : Std.HashSet RuleName) : BaseM (ForwardState × Array ForwardRuleMatch) := do
+  let mut ruleStates := fs.ruleStates
+  let mut ms := #[]
+  for rule in dirty do
+    if let some rs := ruleStates.find? rule then
+      let (rs, ms') ← rs.update goal
+      ruleStates := ruleStates.insert rule rs
+      ms := ms ++ ms'
+  return ({ fs with ruleStates }, ms)
 
 /-- Work done by one saturation, reported with CH_REPLAY_TIMING. -/
 private structure Tally where
@@ -54,9 +118,10 @@ private def matchKey (m : ForwardRuleMatch) : MatchKey :=
 /-- Apply a complete match exactly as Aesop's `ForwardRuleMatch.apply` does
 with `skipExistingProps`. Aesop compares the new statement with every
 hypothesis up to reducible unfolding. A statement that is present word for
-word passes that test at once, so it is looked up in a table first. Every
-other statement still goes through Aesop's own comparison. -/
+word passes that test at once; otherwise we check only hypotheses in the
+matching reducible-head bucket via `isHypRedundantFast`. -/
 private def applyMatch (goal : MVarId) (m : ForwardRuleMatch) (known : Std.HashSet Expr)
+    (knownByHead : Std.HashMap HeadKey (Array Expr))
     (tally : Tally) : ScriptT BaseM (Option (MVarId × FVarId × Array FVarId × Expr) × Tally) :=
   goal.withContext do
     let tally := { tally with visited := tally.visited+1 }
@@ -71,7 +136,7 @@ private def applyMatch (goal : MVarId) (m : ForwardRuleMatch) (known : Std.HashS
     let t1 ← IO.monoMsNow
     let tally := { tally with proofMs := tally.proofMs+(t1-t0) }
     if known.contains statement then return (none,{ tally with verbatim := tally.verbatim+1 })
-    let redundant ← isHypRedundantReducibleRigid type
+    let redundant ← isHypRedundantFast statement knownByHead
     let tally := { tally with compareMs := tally.compareMs+((← IO.monoMsNow)-t1) }
     if redundant then return (none,{ tally with reducible := tally.reducible+1 })
     let name ← getUnusedUserName forwardHypPrefix
@@ -85,11 +150,8 @@ private def applyMatch (goal : MVarId) (m : ForwardRuleMatch) (known : Std.HashS
     let (goal,_) ← tryClearManyS goal usedPropHyps
     return (some (goal,hyp,usedPropHyps,statement),tally)
 
-/-- Aesop's stateful saturation loop with persistent `CachedForwardState` reuse.
-When `cache?` matches the goal's target type and every previously indexed fvar
-still exists with the exact same instantiated type, only newly added hypotheses
-are enqueued into the persistent `ForwardState`. Otherwise it falls back to a
-full cold build identical to `Aesop.mkInitialForwardState`. -/
+/-- Aesop's stateful saturation loop with persistent `CachedForwardState` reuse,
+dirty-rule wavefront batching (`updateDirty`), and head-bucketed reducible dedup. -/
 private partial def saturateIndexedCached (rs : LocalRuleSet) (goal : MVarId)
     (cache? : Option CachedForwardState := none) :
     ScriptT BaseM (MVarId × Tally × CachedForwardState) :=
@@ -126,14 +188,17 @@ private partial def saturateIndexedCached (rs : LocalRuleSet) (goal : MVarId)
           logInfo m!"CH-TYPED-STATE {← goal.getTag} cached=true newHyps=0 indexMs=0 patternMs=0 enqueueMs=0 updateMs=0 initialMatches=0"
         return (goal, { stateMs }, cache)
       let mut indexed := cache.indexed
+      let mut knownByHead := cache.knownByHead
       let mut slot : Std.HashMap RuleName Nat := {}
       let mut groups : Array (ForwardRule × Array (FVarId × PremiseIndex)) := #[]
       let mut hyps := cache.fs.hyps
       let mut patterned : Array (FVarId × Array (ForwardRule × Substitution)) := #[]
+      let mut dirty : Std.HashSet RuleName := {}
       let mut indexMs := 0
       let mut patternMs := 0
       for (ldecl, ty) in newDecls do
         indexed := indexed.insert ldecl.fvarId ty
+        knownByHead := insertHeadKey knownByHead (← headKeyOf ty) ty
         let a ← IO.monoMsNow
         let rules ← rs.applicableForwardRules ldecl.type
         let b ← IO.monoMsNow
@@ -141,6 +206,7 @@ private partial def saturateIndexedCached (rs : LocalRuleSet) (goal : MVarId)
         indexMs := indexMs + (b - a)
         patternMs := patternMs + ((← IO.monoMsNow) - b)
         for (r, i) in rules do
+          dirty := dirty.insert r.name
           match slot[r.name]? with
           | some k => groups := groups.modify k fun (rule, items) => (rule, items.push (ldecl.fvarId, i))
           | none =>
@@ -148,7 +214,9 @@ private partial def saturateIndexedCached (rs : LocalRuleSet) (goal : MVarId)
             groups := groups.push (r, #[(ldecl.fvarId, i)])
         unless rules.isEmpty do
           hyps := hyps.insert ldecl.fvarId (rules.map fun (r, i) => (r.name, i)).toPArray'
-        unless patInsts.isEmpty do patterned := patterned.push (ldecl.fvarId, patInsts)
+        unless patInsts.isEmpty do
+          for (r, _) in patInsts do dirty := dirty.insert r.name
+          patterned := patterned.push (ldecl.fvarId, patInsts)
       let c ← IO.monoMsNow
       let mut ruleStates := cache.fs.ruleStates
       for (r, items) in groups do
@@ -159,33 +227,31 @@ private partial def saturateIndexedCached (rs : LocalRuleSet) (goal : MVarId)
       for (h, patInsts) in patterned do fs := fs.enqueuePatSubsts (.hyp h) patInsts
       let enqueueMs := (← IO.monoMsNow) - c
       let u ← IO.monoMsNow
-      let (ready, ruleMatches) ← fs.update goal (phase? := none)
+      let (ready, ruleMatches) ← updateDirty goal fs dirty
       let updateMs := (← IO.monoMsNow) - u
       let mut queue : Queue := ∅
       for m in ruleMatches do queue := queue.insert m
       for um in cache.unproved do queue := queue.insert um
       if timed then
         logInfo m!"CH-TYPED-STATE {← goal.getTag} cached=true newHyps={newDecls.size} indexMs={indexMs} patternMs={patternMs} enqueueMs={enqueueMs} updateMs={updateMs} initialMatches={ruleMatches.size}"
-      go traced targetType ready indexed queue #[] false ∅ known goal { stateMs := (← IO.monoMsNow) - t0 }
+      go traced targetType ready indexed queue {} #[] false ∅ known knownByHead goal { stateMs := (← IO.monoMsNow) - t0 }
     else
       known := {}
+      let mut knownByHead : Std.HashMap HeadKey (Array Expr) := {}
       let mut indexed : Std.HashMap FVarId Expr := {}
       let mut queue : Queue := ∅
-      -- Aesop's `mkInitialForwardState` enqueues one hypothesis at a time into
-      -- a shared rule state, which copies that rule's queue on every step. Here
-      -- the hypotheses are grouped by rule first and each rule state is filled
-      -- while it has a single owner. The rule states, the queues inside them
-      -- and the hypothesis map come out the same.
       let mut slot : Std.HashMap RuleName Nat := {}
       let mut groups : Array (ForwardRule × Array (FVarId × PremiseIndex)) := #[]
       let mut hyps : PHashMap FVarId (PArray (RuleName × PremiseIndex)) := {}
       let mut patterned : Array (FVarId × Array (ForwardRule × Substitution)) := #[]
+      let mut dirty : Std.HashSet RuleName := {}
       let mut indexMs := 0
       let mut patternMs := 0
       for ldecl in ← getLCtx do
         if ldecl.isImplementationDetail then continue
         let ty ← instantiateMVars ldecl.type
         known := known.insert ty
+        knownByHead := insertHeadKey knownByHead (← headKeyOf ty) ty
         indexed := indexed.insert ldecl.fvarId ty
         let a ← IO.monoMsNow
         let rules ← rs.applicableForwardRules ldecl.type
@@ -194,6 +260,7 @@ private partial def saturateIndexedCached (rs : LocalRuleSet) (goal : MVarId)
         indexMs := indexMs + (b - a)
         patternMs := patternMs + ((← IO.monoMsNow) - b)
         for (r, i) in rules do
+          dirty := dirty.insert r.name
           match slot[r.name]? with
           | some k => groups := groups.modify k fun (rule, items) => (rule, items.push (ldecl.fvarId, i))
           | none =>
@@ -201,7 +268,9 @@ private partial def saturateIndexedCached (rs : LocalRuleSet) (goal : MVarId)
             groups := groups.push (r, #[(ldecl.fvarId, i)])
         unless rules.isEmpty do
           hyps := hyps.insert ldecl.fvarId (rules.map fun (r, i) => (r.name, i)).toPArray'
-        unless patInsts.isEmpty do patterned := patterned.push (ldecl.fvarId, patInsts)
+        unless patInsts.isEmpty do
+          for (r, _) in patInsts do dirty := dirty.insert r.name
+          patterned := patterned.push (ldecl.fvarId, patInsts)
       let c ← IO.monoMsNow
       let mut ruleStates : PHashMap RuleName RuleState := {}
       for (r, items) in groups do
@@ -216,40 +285,49 @@ private partial def saturateIndexedCached (rs : LocalRuleSet) (goal : MVarId)
       for (h, patInsts) in patterned do fs := fs.enqueuePatSubsts (.hyp h) patInsts
       let enqueueMs := (← IO.monoMsNow) - c
       let patInsts ← rs.forwardRulePatternSubstsInExpr (← goal.getType)
+      for (r, _) in patInsts do dirty := dirty.insert r.name
       fs := fs.enqueueTargetPatSubsts patInsts
       for m in rs.constForwardRuleMatches do queue := queue.insert m
       let u ← IO.monoMsNow
-      let (ready, ruleMatches) ← fs.update goal (phase? := none)
+      let (ready, ruleMatches) ← updateDirty goal fs dirty
       let updateMs := (← IO.monoMsNow) - u
       for m in ruleMatches do queue := queue.insert m
       if timed then
         logInfo m!"CH-TYPED-STATE {← goal.getTag} cached=false indexMs={indexMs} patternMs={patternMs} enqueueMs={enqueueMs} updateMs={updateMs} initialMatches={ruleMatches.size}"
-      go traced targetType ready indexed queue #[] false ∅ known goal { stateMs := (← IO.monoMsNow) - t0 }
+      go traced targetType ready indexed queue {} #[] false ∅ known knownByHead goal { stateMs := (← IO.monoMsNow) - t0 }
 where
   go (traced : NameSet) (targetType : Expr) (fs : ForwardState)
       (indexed : Std.HashMap FVarId Expr) (queue : Queue)
+      (dirty : Std.HashSet RuleName)
       (unproved : Array ForwardRuleMatch) (addedSinceRetry : Bool)
       (erasedHyps : Std.HashSet FVarId) (known : Std.HashSet Expr)
+      (knownByHead : Std.HashMap HeadKey (Array Expr))
       (goal : MVarId) (tally : Tally) : ScriptT BaseM (MVarId × Tally × CachedForwardState) := do
     checkSystem "saturate"
     goal.withContext do
       let some (m, queue) := queue.deleteMin
-        | if !unproved.isEmpty && addedSinceRetry then
+        | if !dirty.isEmpty then
+            let t0 ← IO.monoMsNow
+            let (fs, ruleMatches) ← updateDirty goal fs dirty
+            let queue := ruleMatches.foldl (init := queue) fun queue m => queue.insert m
+            let tally := { tally with stateMs := tally.stateMs + ((← IO.monoMsNow) - t0) }
+            return ← go traced targetType fs indexed queue {} unproved addedSinceRetry erasedHyps known knownByHead goal tally
+          else if !unproved.isEmpty && addedSinceRetry then
             let mut retryQueue : Queue := ∅
             for um in unproved do
               unless um.anyHyp erasedHyps.contains do
                 retryQueue := retryQueue.insert um
             if retryQueue.isEmpty then
-              return (goal, tally, { fs, indexed, targetType, unproved := #[] })
+              return (goal, tally, { fs, indexed, targetType, unproved := #[], knownByHead })
             else
-              return ← go traced targetType fs indexed retryQueue #[] false erasedHyps known goal tally
+              return ← go traced targetType fs indexed retryQueue {} #[] false erasedHyps known knownByHead goal tally
           else
             let kept := unproved.filter fun um => !um.anyHyp erasedHyps.contains
-            return (goal, tally, { fs, indexed, targetType, unproved := kept })
+            return (goal, tally, { fs, indexed, targetType, unproved := kept, knownByHead })
       if m.rule.name.phase == .unsafe || m.anyHyp erasedHyps.contains then
-        return ← go traced targetType fs indexed queue unproved addedSinceRetry erasedHyps known goal tally
+        return ← go traced targetType fs indexed queue dirty unproved addedSinceRetry erasedHyps known knownByHead goal tally
       let old := tally
-      let (result, tally) ← applyMatch goal m known tally
+      let (result, tally) ← applyMatch goal m known knownByHead tally
       let isUnproved := result.isNone &&
         tally.remembered == old.remembered &&
         tally.verbatim == old.verbatim &&
@@ -263,21 +341,48 @@ where
           logInfo m!"CH-RULE-FACT {← goal.getTag} {m.rule.name.name} {statement}"
       let some (goal, hyp, removedHyps, statement) := result
         | let unproved := if isUnproved then unproved.push m else unproved
-          return ← go traced targetType fs indexed queue unproved addedSinceRetry erasedHyps known goal tally
+          return ← go traced targetType fs indexed queue dirty unproved addedSinceRetry erasedHyps known knownByHead goal tally
       goal.withContext do
         let t0 ← IO.monoMsNow
-        let fs := removedHyps.foldl (init := fs) fun fs h => fs.eraseHyp h
-        let indexed := removedHyps.foldl (init := indexed) fun idx h => idx.erase h
-        let erasedHyps := erasedHyps.insertMany removedHyps
+        let mut dirty := dirty
+        let mut fs := fs
+        let mut indexed := indexed
+        let mut erasedHyps := erasedHyps
+        for h in removedHyps do
+          if let some hs := fs.hyps.find? h then
+            for (r, _) in hs do dirty := dirty.insert r
+          if let some ps := fs.patSubsts.find? (.hyp h) then
+            for (r, _) in ps do dirty := dirty.insert r
+          fs := fs.eraseHyp h
+          indexed := indexed.erase h
+          erasedHyps := erasedHyps.insert h
         let type ← hyp.getType
         let rules ← rs.applicableForwardRules type
         let patInsts ← rs.forwardRulePatternSubstsInLocalDecl (← hyp.getDecl)
-        let fs := fs.enqueueHypWithPatSubsts hyp rules patInsts
-        let indexed := indexed.insert hyp statement
-        let (fs, ruleMatches) ← fs.update goal (phase? := none)
-        let queue := ruleMatches.foldl (init := queue) fun queue m => queue.insert m
-        go traced targetType fs indexed queue unproved true erasedHyps (known.insert statement) goal
-          { tally with stateMs := tally.stateMs + ((← IO.monoMsNow) - t0) }
+        for (r, _) in rules do dirty := dirty.insert r.name
+        for (r, _) in patInsts do dirty := dirty.insert r.name
+        fs := fs.enqueueHypWithPatSubsts hyp rules patInsts
+        indexed := indexed.insert hyp statement
+        let known := known.insert statement
+        let knownByHead ←
+          if removedHyps.isEmpty then
+            pure (insertHeadKey knownByHead (← headKeyOf statement) statement)
+          else do
+            let mut kbh : Std.HashMap HeadKey (Array Expr) := {}
+            for ldecl in ← getLCtx do
+              if ldecl.isImplementationDetail then continue
+              let ty ← instantiateMVars ldecl.type
+              kbh := insertHeadKey kbh (← headKeyOf ty) ty
+            pure kbh
+        if removedHyps.isEmpty then
+          -- Wavefront batching: defer `updateDirty` until the current queue wave drains!
+          go traced targetType fs indexed queue dirty unproved true erasedHyps known knownByHead goal
+            { tally with stateMs := tally.stateMs + ((← IO.monoMsNow) - t0) }
+        else
+          let (fs', ruleMatches) ← updateDirty goal fs dirty
+          let queue := ruleMatches.foldl (init := queue) fun queue m => queue.insert m
+          go traced targetType fs' indexed queue {} unproved true erasedHyps known knownByHead goal
+            { tally with stateMs := tally.stateMs + ((← IO.monoMsNow) - t0) }
 
 /-- Build the `CHGraphFamilies` forward rule set once per replay call. -/
 def buildRuleSet : TacticM (LocalRuleSet × Aesop.Options') := do
