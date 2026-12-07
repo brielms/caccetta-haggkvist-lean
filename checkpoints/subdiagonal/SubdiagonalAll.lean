@@ -1,6 +1,7 @@
 import checkpoints.subdiagonal.SubdiagonalFinite
 import checkpoints.subdiagonal.StationaryCH34
 import checkpoints.subdiagonal.GeneralSubdiagAll
+import checkpoints.subdiagonal.TiltedBallWalkQ2
 
 /-!
 # Subdiagonal Engine Aggregator (`checkpoints/subdiagonal/SubdiagonalAll.lean`)
@@ -11,6 +12,8 @@ with ZERO edits to `checkpoints/above_diagonal/` or `Capstone.lean`:
 
 - **100% First Subdiagonal (`r = q + 1`, ALL `q ≥ 1`, general non-biregular):**
   `chdegAt_subdiag1_all`, `CH_first_subdiagonal_all`
+- **Second Subdiagonal Tail (`r = q + 2`, ALL `q ≥ 395`, both odd and even `q`):**
+  `chdegAt_subdiag2_ge_395`
 - **All-`q` Bi-Regular First Subdiagonal (`r = q + 1`, ALL `q ≥ 1`):**
   `biregular_subdiag1_ch_all`, `biregular_subdiag1_ch_q4`, `biregular_subdiag1_ch_ge_45`
 - **All-`q` Complete-Fan Dichotomy & Sharp `P_alt` Collar Floor (`q ≥ 9`):**
@@ -159,3 +162,6 @@ end LeanCH.Subdiagonal
 /-- info: 'LeanCH.Subdiagonal.CH_first_subdiagonal_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Subdiagonal.CH_first_subdiagonal_all
+/-- info: 'LeanCH.Subdiagonal.chdegAt_subdiag2_ge_395' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.chdegAt_subdiag2_ge_395

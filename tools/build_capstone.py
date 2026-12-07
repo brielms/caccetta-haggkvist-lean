@@ -57,6 +57,11 @@ HEAVY_MEM_PATTERNS = (
     "subdiagonal/SubdiagCerts.lean",
     "subdiagonal/BiregPAltCerts.lean",
     "subdiagonal/GeneralSubdiagCerts.lean",
+    "subdiagonal/RootStratifiedAllQ.lean",
+    "subdiagonal/GeneralCertSoundness.lean",
+    "subdiagonal/GeneralSubdiagAll.lean",
+    "subdiagonal/RootStratifiedQ2.lean",
+    "subdiagonal/TiltedBallWalkQ2.lean",
 )
 
 
