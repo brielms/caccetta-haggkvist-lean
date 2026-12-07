@@ -32,7 +32,8 @@ Generic statements in free `q`, `r`, `n`; no regularity is used anywhere.
    `|S| * (n - q r) ≥ n`; conversely such an `S` has that growth.  So the Turán form is equivalent to
    relative growth on some subset.  Growth at every vertex is the case `T = V`
    (`turan_form_of_uniform_growth`), with instances at out-degree one and two
-   (`turan_form_degree_one`, `turan_form_degree_two`).  The inequality alone gives `q r < n`
+   (`turan_form_degree_one`, `turan_form_degree_two`).  It passes from an induced sub-digraph to
+   `V` (`turan_form_mono`), so vertex-minimal digraphs suffice.  The inequality alone gives `q r < n`
    (`order_gt_of_turan_form`); for a general digraph the existence of `S` is open and is the
    existence form `max_ψ Q(ψ) ≥ 0` of the criterion (Motzkin–Straus).
 -/
@@ -648,6 +649,26 @@ theorem turan_form_degree_two {b : ℕ} (hb : 1 ≤ b) (free : QFree D V (b + b)
   have e : 2 * b * 2 = 4 * b := by ring
   rw [e] at h
   exact ⟨S, hS, hc, h⟩
+
+/-- Comparability is kept when the ambient vertex set grows. -/
+theorem Comparable.mono {b : ℕ} {S : Finset ℕ} (hT : T ⊆ V) (hc : Comparable D T b S) :
+    Comparable D V b S := by
+  have hsub : ∀ u, reach D T u b ⊆ reach D V u b := by
+    intro u w hw
+    obtain ⟨hwT, j, hj1, hj2, wk⟩ := mem_reach.mp hw
+    exact mem_reach.mpr ⟨hT hwT, j, hj1, hj2, wk.mono hT⟩
+  intro u hu w hw huw
+  exact (hc u hu w hw huw).imp (fun h => hsub u h) (fun h => hsub w h)
+
+/-- **Vertex monotonicity.**  The Turán form on an induced sub-digraph `T` gives it on `V`: the
+requirement `n / (n - c)` decreases with `n`.  So it is enough to treat vertex-minimal digraphs. -/
+theorem turan_form_mono {S : Finset ℕ} {c : ℕ} (hT : T ⊆ V) (hne : S.Nonempty)
+    (h : T.card + S.card * c ≤ S.card * T.card) : V.card + S.card * c ≤ S.card * V.card := by
+  have hTV := card_le_card hT
+  obtain ⟨s, hs⟩ : ∃ s, S.card = s + 1 := ⟨S.card - 1, by have := card_pos.mpr hne; omega⟩
+  rw [hs] at h ⊢
+  have h1 : s * T.card ≤ s * V.card := Nat.mul_le_mul_left _ hTV
+  nlinarith
 
 end Turan
 
