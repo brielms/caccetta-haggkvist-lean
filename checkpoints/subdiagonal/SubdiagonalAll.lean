@@ -6,6 +6,7 @@ import checkpoints.subdiagonal.ParabolaCollarRelV
 import checkpoints.subdiagonal.UniformSubdiagDelta
 import checkpoints.subdiagonal.TiltedBallWalkQ3Odd
 import checkpoints.subdiagonal.TiltedBallWalkDelta
+import checkpoints.subdiagonal.BallQuadraticBridge
 
 /-!
 # Subdiagonal Engine Aggregator (`checkpoints/subdiagonal/SubdiagonalAll.lean`)
