@@ -9,7 +9,7 @@ intermediate collar-floor or ball-growth scaffolding wedges):
   - Above the diagonal (q >= r): 100% closed for all r >= 1 (AboveDiagonalAll.lean)
   - First subdiagonal (r = q + 1): 100% closed for all q >= 1 (SubdiagonalAll.lean)
   - Second subdiagonal (r = q + 2): closed for 1 <= q <= 7 and all q >= 65 (UniformSubdiagDelta.lean)
-  - Third subdiagonal (r = q + 3): closed for 1 <= q <= 6 and all odd q >= 77 (TiltedBallWalkQ3Odd.lean)
+  - Third subdiagonal (r = q + 3): closed for 1 <= q <= 6, all odd q >= 77, and all even q >= 6000 (TiltedBallWalkQ3Odd.lean, EvenSubdiag3Uncond.lean)
 """
 from html import escape
 from pathlib import Path
@@ -39,7 +39,7 @@ LEGEND = [
     ("Above diagonal (q ≥ r): 100% closed (AboveDiagonalAll)", "#188256", "solid"),
     ("First subdiagonal (r = q + 1): 100% closed, all q ≥ 1", "#ff3b7f", "solid"),
     ("Second subdiagonal (r = q + 2): all q ≥ 65 (+ 1 ≤ q ≤ 7)", "#f59e0b", "solid"),
-    ("Third subdiagonal (r = q + 3): all odd q ≥ 77 (+ 1 ≤ q ≤ 6)", "#65a30d", "dashed"),
+    ("Third subdiagonal (r = q + 3): odd q ≥ 77 & all q ≥ 6000", "#65a30d", "dashed"),
     ("Small degrees (1 ≤ r ≤ 9, all n) & q = 3 (r ≤ 17)", "#397aba", "solid"),
     ("Open cells (q < r, not yet closed in Lean)", None, "open"),
 ]
@@ -150,7 +150,7 @@ out.append(f'<text fill="#d97706" x="{cx(420):.1f}" y="{cy(552):.1f}" font-size=
            'r = q + 2 (closed, all q ≥ 65)</text>')
 out.append(f'<line x1="{cx(424):.1f}" y1="{cy(549):.1f}" x2="{cx(535):.1f}" y2="{cy(539):.1f}" stroke="#d97706" stroke-width="1.2"/>')
 out.append(f'<text class="s3t" x="{cx(396):.1f}" y="{cy(524):.1f}" font-size="10.5" font-weight="700" text-anchor="end">'
-           'r = q + 3 (closed, all odd q ≥ 77)</text>')
+           'r = q + 3 (odd q ≥ 77; all q ≥ 6000)</text>')
 out.append(f'<line x1="{cx(400):.1f}" y1="{cy(521):.1f}" x2="{cx(505):.1f}" y2="{cy(511):.1f}" stroke="#65a30d" stroke-width="1.2"/>')
 out.append(f'<text class="t" x="{cx(265):.1f}" y="{cy(435):.1f}" font-size="12" font-weight="600" text-anchor="middle">'
            'Open (q &lt; r)</text>')
@@ -217,7 +217,7 @@ out.append(f'<text class="t" x="{IX + IW / 2:.1f}" y="{IY + IH - 6:.1f}" text-an
 
 # Axis titles
 out.append(f'<text class="t" x="{X0 + W / 2:.1f}" y="{Y0 + H + 38:.1f}" text-anchor="middle" font-weight="600">'
-           'cutoff q = ⌈n / r⌉  (proved CH regions only: q ≥ r &amp; r = q + 1: 100%; r = q + 2: q ≥ 65; r = q + 3: odd q ≥ 77)</text>')
+           'cutoff q = ⌈n / r⌉  (proved CH only: q ≥ r &amp; r = q + 1: 100%; r = q + 2: q ≥ 65; r = q + 3: odd q ≥ 77, all q ≥ 6000)</text>')
 out.append(f'<text class="t" x="16" y="{Y0 + H / 2:.1f}" text-anchor="middle" '
            f'transform="rotate(-90 16 {Y0 + H / 2:.1f})" font-weight="600">degree r</text>')
 out.append('</svg>')
