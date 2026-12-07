@@ -22,6 +22,8 @@ Generic statements in free `q`, `r`, `n`; no regularity is used anywhere.
    out-arcs stay in `B i ∪ T i`: given CH at cutoff `q` for every degree below `r`,
    `m * (q * r + 1) ≤ (q + 1) * ∑ |B i|` whenever `∑ |T i| ≤ ∑ |B i|`.  For `T i = B (σ i)` with `σ` a
    permutation and `m ≥ q + 1` disjoint layers this gives `q * r < n`.
+6. **Equality case (`pair_tight_of_count`, `tight_degree_two`).**  If the uniform count reaches `n²` every
+   pair is tight; at out-degree two and `n = 2 q + 1` this holds for every digraph (from `ball_growth`).
 -/
 
 set_option autoImplicit false
@@ -322,6 +324,92 @@ theorem layered_ring {ι : Type*} [Fintype ι] {q r : ℕ} {W : Finset ℕ} (σ 
     exact card_le_card (biUnion_subset.mpr fun i _ => hsub i)
   omega
 
+/-! ### 6. Equality case: all pairs tight -/
+
+/-- Pair law with the uniform weight, in cardinalities. -/
+theorem pair_card {a b u : ℕ} (free : QFree D V (a + b)) (hu : u ∈ V) :
+    1 + (reach D V u b).card + (coreach D V u a).card ≤ V.card := by
+  have h := weighted_pair (R := ℕ) (ψ := fun _ => 1) free hu (fun _ _ => Nat.zero_le _)
+  simpa using h
+
+/-- Double count in cardinalities. -/
+theorem sum_coreach_card (k : ℕ) :
+    ∑ u ∈ V, (coreach D V u k).card = ∑ u ∈ V, (reach D V u k).card := by
+  have h := quad_coreach (D := D) (V := V) (fun _ => (1 : ℕ)) k
+  simpa [quad] using h
+
+/-- **Equality case.**  If the uniform half-ball count reaches `n²`, the pair law is an equality at
+every vertex: `u`, the vertices within `b` steps after `u` and the vertices within `a` steps before
+`u` partition `V`. -/
+theorem pair_tight_of_count {a b : ℕ} (free : QFree D V (a + b))
+    (h : V.card ^ 2 ≤ ∑ u ∈ V, ((reach D V u a).card + (reach D V u b).card) + V.card) :
+    ∀ u ∈ V, insert u (reach D V u b ∪ coreach D V u a) = V := by
+  classical
+  intro u hu
+  obtain ⟨h1, h2, h3⟩ := pair_disjoint u free
+  have hsub : insert u (reach D V u b ∪ coreach D V u a) ⊆ V :=
+    insert_subset hu (union_subset reach_subset coreach_subset)
+  refine eq_of_subset_of_card_le hsub ?_
+  rw [card_insert_of_notMem (by simp [h1, h2]), card_union_of_disjoint h3]
+  by_contra hlt
+  have hlt' : 1 + (reach D V u b).card + (coreach D V u a).card < V.card := by omega
+  have hsum : ∑ v ∈ V, (1 + (reach D V v b).card + (coreach D V v a).card) < ∑ _v ∈ V, V.card :=
+    sum_lt_sum (fun v hv => pair_card free hv) ⟨u, hu, hlt'⟩
+  rw [sum_const, smul_eq_mul, sum_add_distrib, sum_add_distrib, sum_coreach_card, sum_const,
+    smul_eq_mul, mul_one] at hsum
+  rw [sum_add_distrib, sq] at h
+  omega
+
+/-- The ball of radius `k` is `u` together with the vertices reached in `1..k` steps. -/
+theorem ball_subset_insert_reach {u k : ℕ} : ball D V u k ⊆ insert u (reach D V u k) := by
+  intro w hw
+  obtain ⟨hwV, j, hj, wk⟩ := mem_ball.mp hw
+  rcases Nat.eq_zero_or_pos j with h0 | hpos
+  · subst h0
+    cases wk
+    exact mem_insert_self _ _
+  · exact mem_insert_of_mem (mem_reach.mpr ⟨hwV, j, hpos, hj, wk⟩)
+
+/-- Out-degree two: `k ≤ q` steps reach at least `2k` vertices (from `ball_growth`). -/
+theorem reach_card_ge_two {q : ℕ} (hq : 1 ≤ q) (free : QFree D V q)
+    (hout : ∀ v ∈ V, 2 ≤ (outN D V v).card) :
+    ∀ k, k ≤ q → ∀ u ∈ V, 2 * k ≤ (reach D V u k).card := by
+  intro k hk u hu
+  have h1 := ball_growth q hq D V free hout u hu k hk
+  have h2 := card_le_card (ball_subset_insert_reach (D := D) (V := V) (u := u) (k := k))
+  have h3 := card_insert_le u (reach D V u k)
+  omega
+
+/-- Out-degree two through the uniform criterion. -/
+theorem ch_degree_two {q : ℕ} (hq : 1 ≤ q) (free : QFree D V q)
+    (hout : ∀ v ∈ V, 2 ≤ (outN D V v).card) (hne : V.Nonempty) : q * 2 < V.card := by
+  have hab : q / 2 + (q - q / 2) = q := by omega
+  have free' : QFree D V (q / 2 + (q - q / 2)) := by rw [hab]; exact free
+  have hge : ∑ _u ∈ V, (2 * (q / 2) + 2 * (q - q / 2))
+      ≤ ∑ u ∈ V, ((reach D V u (q / 2)).card + (reach D V u (q - q / 2)).card) :=
+    sum_le_sum fun u hu => add_le_add (reach_card_ge_two hq free hout _ (by omega) u hu)
+      (reach_card_ge_two hq free hout _ (by omega) u hu)
+  rw [sum_const, smul_eq_mul] at hge
+  have hpos := card_pos.mpr hne
+  have h2 : (q / 2 + (q - q / 2)) * 2 * V.card = V.card * (2 * (q / 2) + 2 * (q - q / 2)) := by ring
+  have := order_gt_of_reach_count (r := 2) free' (by rw [h2]; omega)
+  rwa [hab] at this
+
+/-- **Rigidity at out-degree two.**  A digraph with all out-degrees at least two, no closed walk of
+length `1..a + b`, and exactly `2 (a + b) + 1` vertices has every pair tight: each vertex sees every
+other vertex within `b` steps after it or within `a` steps before it. -/
+theorem tight_degree_two {a b : ℕ} (hq : 1 ≤ a + b) (free : QFree D V (a + b))
+    (hout : ∀ v ∈ V, 2 ≤ (outN D V v).card) (hn : V.card = 2 * (a + b) + 1) :
+    ∀ u ∈ V, insert u (reach D V u b ∪ coreach D V u a) = V := by
+  apply pair_tight_of_count free
+  have hge : ∑ _u ∈ V, (2 * a + 2 * b)
+      ≤ ∑ u ∈ V, ((reach D V u a).card + (reach D V u b).card) :=
+    sum_le_sum fun u hu => add_le_add (reach_card_ge_two hq free hout a (by omega) u hu)
+      (reach_card_ge_two hq free hout b (by omega) u hu)
+  rw [sum_const, smul_eq_mul] at hge
+  have h2 : V.card ^ 2 = V.card * (2 * a + 2 * b) + V.card := by rw [hn]; ring
+  omega
+
 end LeanCH.BallQuadratic
 
 /-- info: 'LeanCH.BallQuadratic.order_gt_of_quad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -339,3 +427,7 @@ end LeanCH.BallQuadratic
 /-- info: 'LeanCH.BallQuadratic.layered_ring' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LeanCH.BallQuadratic.layered_ring
+
+/-- info: 'LeanCH.BallQuadratic.tight_degree_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LeanCH.BallQuadratic.tight_degree_two
