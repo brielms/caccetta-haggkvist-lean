@@ -33,9 +33,40 @@ SRC = {
     "hkn": ("Hladký–Král’–Norin", "#c95b8b"),
     "ms": ("Josh P., unpublished manuscript", "#e0ad43"),
     "shen": ("Shen 2000", "#3fa9b5"),
-    "cap": ("briel (Lean)", "#188256"),
+    "cap": ("This repo (Lean 4)", "#188256"),
     "none": ("Open", None),
 }
+
+
+def closed_on_main(n, r):
+    """Exact unconditional theorems verified on main (overlaying coverage.html)."""
+    if r <= 9:
+        return True
+    q = -(-n // r)
+    if q >= r or r == q + 1:
+        return True
+    if r == q + 2 and (q <= 7 or q >= 395):
+        return True
+    if q == 3 and 17 * (n - 1) <= 50 * r:
+        return True
+    if q == 4 and 21 * n <= 80 * r:
+        return True
+    if q == 5 and 43 * n <= 200 * r:
+        return True
+    if q == 6 and 9 * n <= 50 * r:
+        return True
+    if q == 7 and 161 * n <= 1000 * r:
+        return True
+    if q == 8 and 29 * n <= 200 * r:
+        return True
+    return False
+
+
+def effective_source(n, r):
+    sid = source(n, r)
+    if sid == "none" and closed_on_main(n, r):
+        return "cap"
+    return sid
 X0, Y0, W, H = 46, 78, (36 if R <= 12 else 32), (30 if R <= 12 else 28)
 width, height = X0 + Q * W + 16, Y0 + R * H + 58
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
@@ -61,7 +92,7 @@ for r in range(1, R + 1):
             n = (q - 1) * r + i + 1
             if n > len(data[r - 1]):
                 continue
-            sid = source(n, r)
+            sid = effective_source(n, r)
             if sid == "void":
                 continue
             xx = X0 + (q - 1) * W + i * w
@@ -76,5 +107,5 @@ out.append(f'<text class="t" x="{X0 + Q * W / 2}" y="{Y0 + R * H + 36}" text-anc
 out.append(f'<text class="t" x="14" y="{Y0 + R * H / 2}" text-anchor="middle" transform="rotate(-90 14 {Y0 + R * H / 2})">degree r</text>')
 out.append('</svg>')
 (here / "coverage-q-r.svg").write_text("\n".join(out), encoding="utf-8", newline="\n")
-opn = sum(1 for r in range(1, R + 1) for n in range(1, len(data[r - 1]) + 1) if source(n, r) == "none")
+opn = sum(1 for r in range(1, R + 1) for n in range(1, len(data[r - 1]) + 1) if effective_source(n, r) == "none")
 print("wrote coverage-q-r.svg", width, height, "open cells in data:", opn)

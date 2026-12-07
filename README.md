@@ -37,9 +37,9 @@ Every theorem below is formally verified in Lean 4 with **zero `sorry`**, **zero
 
 ## Coverage maps
 
-![Above-the-diagonal (q ≥ r) coverage map: 100% proved unconditionally (0 open cells)](docs/above-diagonal-q-r.svg)
+![Caccetta–Häggkvist Lean 4 verification frontier across (q, r): above diagonal and first subdiagonal 100% closed, second subdiagonal q ≥ 395 closed](docs/frontier-q-r.svg)
 
-![Who closes each order n, by cutoff q = ⌈n/r⌉ and degree r](docs/coverage-q-r.svg)
+![Who closes each order n, by cutoff q = ⌈n/r⌉ and degree r (r = 1..12)](docs/coverage-q-r.svg)
 
 Certified by [`CoverageMap.lean`](docs/CoverageMap.lean) ([interactive map](docs/coverage.html)).
 
