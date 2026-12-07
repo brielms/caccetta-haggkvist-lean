@@ -15,6 +15,8 @@ Generic statements in free `q`, `r`, `n`; no regularity is used anywhere.
    With `ψ = 1` this is the pair count used inside `ballWalk_asymm_order_lower`.
 2. **Quadratic form (`quad_pair`, `quad_kernel`).**  With `quad ψ k = ∑ u, ∑ w ∈ reach u k, ψ u * ψ w`:
    `quad ψ a + quad ψ b + ∑ ψ² ≤ (∑ ψ)²`, and the same for any nonnegative kernel `α` on `0..q`.
+   Exact form (`quad_pair_eq`): the slack is `defect ψ a b`, the `ψ`-mass of the pairs that are not
+   tight for the split; no sign condition on `ψ`.
 3. **Order criterion (`order_gt_of_quad`).**  If `c * (∑ ψ)² < n * (quad ψ a + quad ψ b)` then `c + 1 < n`.
    With `c = q * r - 1` this is "`Q_sym(ψ) > -1/2` gives `q * r < n`".
 4. **Uniform weight (`reach_count`, `order_gt_of_reach_count`)** in `ℕ`, and an end-to-end instance:
@@ -137,6 +139,33 @@ theorem quad_pair {a b : ℕ} {ψ : ℕ → R} (free : QFree D V (a + b)) (hψ :
   calc quad D V ψ a + quad D V ψ b + ∑ v ∈ V, ψ v ^ 2 = _ := hL.symm
     _ ≤ ∑ u ∈ V, ψ u * ∑ w ∈ V, ψ w := sum_le_sum key
     _ = _ := hR
+
+/-- `ψ`-mass of the ordered pairs `(u, w)`, `w ≠ u`, with `w` neither within `b` steps after `u`
+nor within `a` steps before `u`: the pairs that are not tight for the split `(a, b)`. -/
+noncomputable def defect (D : CH.Digraph) (V : Finset ℕ) (ψ : ℕ → R) (a b : ℕ) : R :=
+  ∑ u ∈ V, ∑ w ∈ V \ insert u (reach D V u b ∪ coreach D V u a), ψ u * ψ w
+
+omit [LinearOrder R] [IsStrictOrderedRing R] in
+/-- **Exact form of the quadratic law.**  The slack in `quad_pair` is the defect: no sign condition
+on `ψ` is needed. -/
+theorem quad_pair_eq {a b : ℕ} (ψ : ℕ → R) (free : QFree D V (a + b)) :
+    quad D V ψ a + quad D V ψ b + ∑ v ∈ V, ψ v ^ 2 + defect D V ψ a b = (∑ v ∈ V, ψ v) ^ 2 := by
+  have key : ∀ u ∈ V,
+      ψ u ^ 2 + ∑ w ∈ reach D V u b, ψ u * ψ w + ∑ w ∈ coreach D V u a, ψ u * ψ w
+        + ∑ w ∈ V \ insert u (reach D V u b ∪ coreach D V u a), ψ u * ψ w
+        = ψ u * ∑ w ∈ V, ψ w := by
+    intro u hu
+    obtain ⟨h1, h2, h3⟩ := pair_disjoint u free
+    have hsub : insert u (reach D V u b ∪ coreach D V u a) ⊆ V :=
+      insert_subset hu (union_subset reach_subset coreach_subset)
+    rw [← sum_sdiff hsub, sum_insert (by simp [h1, h2]), sum_union h3]
+    simp only [← mul_sum]
+    ring
+  have hsum := sum_congr (rfl : V = V) key
+  rw [sum_add_distrib, sum_add_distrib, sum_add_distrib, quad_coreach, ← sum_mul, ← sq] at hsum
+  rw [← hsum]
+  simp only [quad, defect]
+  ring
 
 /-- **Kernel form.**  For any nonnegative `α` on `0..q` in a `q`-free digraph:
 `∑ j, α j * (quad j + quad (q - j)) + (∑ α) * ∑ ψ² ≤ (∑ α) * (∑ ψ)²`.
@@ -715,3 +744,7 @@ end LeanCH.BallQuadratic
 /-- info: 'LeanCH.BallQuadratic.growth_of_turan_form' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LeanCH.BallQuadratic.growth_of_turan_form
+
+/-- info: 'LeanCH.BallQuadratic.quad_pair_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LeanCH.BallQuadratic.quad_pair_eq

@@ -80,7 +80,7 @@ A pair $u \ne w$ is \emph{tight} if $W[u, w] = 1$, and $D$ is \emph{pair-tight} 
 We put $\Lambda_q(D) = \max_{\psi \in \Delta(V)} \psi^{\top} W \psi$, $\sigma(D) = \min_\psi \sigma(\psi) = n\bigl(1 - \Lambda_q(D)\bigr)$, and $\omega^*(D) = 1/(1 - \Lambda_q(D))$. The \emph{excess} of $D$ is $e(D) = n - q\,\delta^+(D)$.
 \end{definition}
 
-\begin{proposition}[Exact form of the law and of the criterion]
+\begin{proposition}[Exact form of the law and of the criterion; Lean: \texttt{quad\_pair\_eq}]
 \label{prop:bq_exact}
 For every $\psi \ge 0$,
 \begin{equation}
@@ -410,9 +410,19 @@ Let $q = 2b$. If $|\Punc(u, b)| + |\revP(u, b)| \ge q r$ for every vertex $u$ (f
 \end{remark}
 
 \paragraph{Sufficient forms.}
-By the bridge identity~\eqref{eq:bq_bridge}, an optimal strategy $w$ of the out-neighbourhood game satisfies $w^{\top} M w \ge q \rho(D) - \gamma(w)$; hence~\eqref{eq:bq_target} holds whenever some optimal strategy has growth defect $\gamma(w) \le 0$. The following two statements each imply Conjecture~\ref{conj:bq_turan} and are not proved here.
+By the bridge identity~\eqref{eq:bq_bridge}, an optimal strategy $w$ of the out-neighbourhood game satisfies $w^{\top} M w \ge q \rho(D) - \gamma(w)$; hence~\eqref{eq:bq_target} holds whenever some optimal strategy has growth defect $\gamma(w) \le 0$. One cannot, however, take $\psi$ in~\eqref{eq:bq_target} to be an optimal strategy of the game:
+
+\begin{obstruction}[Game weight, $q = 3$]
+\label{obs:bq_game}
+Let $D = C_4[C_4, C_4, K_1, K_1]$, the directed $4$-cycle with two consecutive vertices replaced by directed $4$-cycles; it is $3$-free on $10$ vertices and pair-tight, so $\Lambda_3(D) = 9/10$. By Theorem~\ref{thm:bq_subst}(iii) the game has value $\rho(D) = 16/57$ and a unique optimal strategy $w$, with module masses $\rho \cdot (1, \tfrac34, \tfrac{13}{16}, 1)$ spread uniformly inside the modules, and
+\[
+  w^{\top} (A_{\le 1} + A_{\le 2})\, w \;=\; \frac{908}{1083} \;<\; \frac{16}{19} \;=\; 3\,\rho(D) \;\le\; \Lambda_3(D).
+\]
+So the statement ``some optimal strategy $w$ of the out-neighbourhood game satisfies $w^{\top} (A_{\le a} + A_{\le b}) w \ge q \rho(D)$'' is false, although it holds for $q \le 2$, on regular digraphs in the classes of Proposition~\ref{prop:bq_uniform}, on the digraphs of Section~\ref{subsec:bq_obstruction}, and with equality on the digraph of Remark~\ref{rem:bq_two_weights}. (Exact values and uniqueness of the strategy: probe \texttt{game\_weight\_check.py}.)
+\end{obstruction}
+
+The module masses required by Theorem~\ref{thm:bq_subst}(iv) are proportional to $\omega^*(H_v)$, here $(4, 4, 1, 1)$, while the game equalizes the rows. The following statement implies Conjecture~\ref{conj:bq_turan} and is not proved here.
 \begin{enumerate}[label=(\alph*),nosep]
-  \item \emph{Game-weight form.} Some optimal strategy $w$ of the out-neighbourhood game satisfies $w^{\top} (A_{\le a} + A_{\le b}) w \ge q \rho(D)$. It holds for $q \le 2$, on regular digraphs in the classes of Proposition~\ref{prop:bq_uniform}, on the digraphs of Section~\ref{subsec:bq_obstruction} (where the optimal strategies vanish on the sources), and with equality on the digraph of Remark~\ref{rem:bq_two_weights}. For a regular $3$-free digraph on which the uniform strategy is the only optimal one, it is the inequality $\sum_v |N^{++}(v)| \ge \sum_v |\outN(v)|$.
   \item \emph{Looped form.} For every $q$-free $D_0$ and every $c : V_0 \to [0, 1/q)$, $q\,\rho(D_0; c) \le \Lambda(D_0; q c)$. By Proposition~\ref{prop:bq_forms}(iv) this form is closed under substitution. Its instance $D_0 = C_{q+1}$ is the elementary inequality
   \[
     q \cdot \min_{u \in \Z_{q+1}} \bigl( s_{u+1} + c_u s_u \bigr) \;\le\; 1 - \Bigl( \sum_{u \in \Z_{q+1}} \frac{1}{1 - q c_u} \Bigr)^{-1} \qquad (s \in \Delta(\Z_{q+1})),
