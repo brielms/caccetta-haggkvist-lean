@@ -2,6 +2,7 @@ import checkpoints.subdiagonal.SubdiagonalFinite
 import checkpoints.subdiagonal.StationaryCH34
 import checkpoints.subdiagonal.GeneralSubdiagAll
 import checkpoints.subdiagonal.TiltedBallWalkQ2
+import checkpoints.subdiagonal.ParabolaCollarRelV
 
 /-!
 # Subdiagonal Engine Aggregator (`checkpoints/subdiagonal/SubdiagonalAll.lean`)
@@ -14,6 +15,8 @@ with ZERO edits to `checkpoints/above_diagonal/` or `Capstone.lean`:
   `chdegAt_subdiag1_all`, `CH_first_subdiagonal_all`
 - **Second Subdiagonal Tail (`r = q + 2`, ALL `q ≥ 395`, both odd and even `q`):**
   `chdegAt_subdiag2_ge_395`
+- **Uniform Parabolic Subdiagonal Collar Floor (`70 r² < q³`, ALL `r ≥ q + 2`, breaking `r > 2q` at `q ≥ 281`, + `pLin (q + 2)` for ALL `q ≥ 65`):**
+  `subdiag_parabola_collar_floor_70`, `subdiag_pLin_collar_floor_70`, `subdiag_lin_collar_floor_q2_ge_65`
 - **All-`q` Bi-Regular First Subdiagonal (`r = q + 1`, ALL `q ≥ 1`):**
   `biregular_subdiag1_ch_all`, `biregular_subdiag1_ch_q4`, `biregular_subdiag1_ch_ge_45`
 - **All-`q` Complete-Fan Dichotomy & Sharp `P_alt` Collar Floor (`q ≥ 9`):**
@@ -165,3 +168,12 @@ end LeanCH.Subdiagonal
 /-- info: 'LeanCH.Subdiagonal.chdegAt_subdiag2_ge_395' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Subdiagonal.chdegAt_subdiag2_ge_395
+/-- info: 'LeanCH.Subdiagonal.subdiag_parabola_collar_floor_70' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.subdiag_parabola_collar_floor_70
+/-- info: 'LeanCH.Subdiagonal.subdiag_pLin_collar_floor_70' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.subdiag_pLin_collar_floor_70
+/-- info: 'LeanCH.Subdiagonal.subdiag_lin_collar_floor_q2_ge_65' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.subdiag_lin_collar_floor_q2_ge_65

@@ -13,6 +13,7 @@ Every theorem below is formally verified in Lean 4 with **zero `sorry`**, **zero
 | **Above the diagonal** | 100% closed for every `r ≥ 1` and `n ≥ r² − r + 1` (`q = ⌈n / r⌉ ≥ r`, 0 open cells) | [`AboveDiagonalAll.lean`](checkpoints/above_diagonal/AboveDiagonalAll.lean) |
 | **First subdiagonal** | 100% closed unconditionally for every `q ≥ 1` (`r = q + 1`, 0 open cells) | [`SubdiagonalAll.lean`](checkpoints/subdiagonal/SubdiagonalAll.lean) |
 | **Second subdiagonal** | Closed unconditionally for every `q ≥ 395` (`r = q + 2`, plus `1 ≤ q ≤ 7`; finite gap `8 ≤ q ≤ 394`) | [`SubdiagonalAll.lean`](checkpoints/subdiagonal/SubdiagonalAll.lean) |
+| **Subdiagonal collar floor** | `70 r² < q³` for all `r ≥ q + 2` (breaks `r > 2q` at `q ≥ 281`) and `pLin (q + 2)` for all `q ≥ 65` | [`ParabolaCollarRelV.lean`](checkpoints/subdiagonal/ParabolaCollarRelV.lean) |
 | **Small degrees** | All orders `n ≥ 1` for `1 ≤ r ≤ 9` | [`PublicResults.lean`](checkpoints/shen_extension/PublicResults.lean) |
 | **Cutoff `q = 3` finite orders** | `17(n − 1) ≤ 50r` (all `n ≤ 3r` for `r ≤ 17`, and `n ≤ 53` at `r = 18`; `n = 54` open) | [`FlagSOSN6T4_17_50.lean`](checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean) |
 | **All-`q` weighted growth** | `1 + R(2m + 1) δ⁺ ≤ n` with `R(2m + 1) = 2^(1/m) / (2^(1/m) − 1)`, `m = ⌊q / 2⌋ ≥ 1` | [`AllQGrowth.lean`](checkpoints/fisher_ssnc/AllQGrowth.lean) · [`OutdegreeGrowth.lean`](checkpoints/fisher_ssnc/OutdegreeGrowth.lean) |
@@ -37,7 +38,7 @@ Every theorem below is formally verified in Lean 4 with **zero `sorry`**, **zero
 
 ## Coverage maps
 
-![Caccetta–Häggkvist Lean 4 verification frontier across (q, r): above diagonal and first subdiagonal 100% closed, second subdiagonal q ≥ 395 closed](docs/frontier-q-r.svg)
+![Caccetta–Häggkvist Lean 4 verification frontier across (q, r): above diagonal and first subdiagonal 100% closed, second subdiagonal q ≥ 395 closed, and 70 r² < q³ subdiagonal collar-floor wedge](docs/frontier-q-r.svg)
 
 ![Who closes each order n, by cutoff q = ⌈n/r⌉ and degree r (r = 1..12)](docs/coverage-q-r.svg)
 

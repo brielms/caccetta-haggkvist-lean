@@ -62,6 +62,7 @@ HEAVY_MEM_PATTERNS = (
     "subdiagonal/GeneralSubdiagAll.lean",
     "subdiagonal/RootStratifiedQ2.lean",
     "subdiagonal/TiltedBallWalkQ2.lean",
+    "subdiagonal/ParabolaCollarRelV.lean",
 )
 
 
