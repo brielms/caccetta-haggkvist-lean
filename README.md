@@ -6,23 +6,30 @@ Every theorem below is formally verified in Lean 4 with **zero `sorry`**, **zero
 
 ---
 
-## Headline results
+## Proved Caccetta–Häggkvist regions
 
-| Result | Verified range | Entry point |
+| Region | Verified range | Entry point |
 |---|---|---|
 | **Above the diagonal** | 100% closed for every `r ≥ 1` and `n ≥ r² − r + 1` (`q = ⌈n / r⌉ ≥ r`, 0 open cells) | [`AboveDiagonalAll.lean`](checkpoints/above_diagonal/AboveDiagonalAll.lean) |
 | **First subdiagonal** | 100% closed unconditionally for every `q ≥ 1` (`r = q + 1`, 0 open cells) | [`SubdiagonalAll.lean`](checkpoints/subdiagonal/SubdiagonalAll.lean) |
 | **Second subdiagonal** | Closed unconditionally for every `q ≥ 65` (`r = q + 2`, odd & even, zero lookup tables, `chdegAt_subdiag2_ge_65`; plus `1 ≤ q ≤ 7`; finite gap `8 ≤ q ≤ 64`) | [`UniformSubdiagDelta.lean`](checkpoints/subdiagonal/UniformSubdiagDelta.lean) · [`SubdiagonalAll.lean`](checkpoints/subdiagonal/SubdiagonalAll.lean) |
 | **Third subdiagonal (odd `q`)** | Closed unconditionally for every odd `q ≥ 77` (`r = q + 3`, zero lookup tables, zero `TightPair`, `chdegAt_subdiag3_odd_ge_77`; plus `1 ≤ q ≤ 6`) | [`TiltedBallWalkQ3Odd.lean`](checkpoints/subdiagonal/TiltedBallWalkQ3Odd.lean) · [`SubdiagonalAll.lean`](checkpoints/subdiagonal/SubdiagonalAll.lean) |
-| **Uniform `Δ`-subdiagonal floor** | `rootStratDelta_floor` for all `1 ≤ Δ`, `q ≥ 65`, `57 + 4Δ ≤ q` (asymptotic `r ≤ 1.25 q`) via sink-SCC peeling (`closed_shell_retained_budget_of_no_minFanDelta`) | [`UniformSubdiagDelta.lean`](checkpoints/subdiagonal/UniformSubdiagDelta.lean) |
-| **1-bit `Δ`-tilted ball-walk engine** | General-`Δ` discharging across `3 ≤ Δ ≤ q / 4` (odd `q ≥ 15` & even `q ≥ 50`, `ballWalk_tilted_delta_odd` / `even`) | [`TiltedBallWalkDelta.lean`](checkpoints/subdiagonal/TiltedBallWalkDelta.lean) |
-| **Subdiagonal collar floor** | `70 r² < q³` for all `r ≥ q + 2` (breaks `r > 2q` at `q ≥ 281`) and `pLin (q + 2)` for all `q ≥ 65` | [`ParabolaCollarRelV.lean`](checkpoints/subdiagonal/ParabolaCollarRelV.lean) |
-| **Ball-quadratic & Turán form** | Weighted pair law, ring induction (`chdegAt_layered_ring`), degree-2 rigidity, and Motzkin–Straus Turán-form equivalence (general framework) | [`BallQuadratic.lean`](checkpoints/subdiagonal/BallQuadratic.lean) · [`BallQuadraticBridge.lean`](checkpoints/subdiagonal/BallQuadraticBridge.lean) · [paper §8](paper/sections/08_ball_quadratic.tex) |
 | **Small degrees** | All orders `n ≥ 1` for `1 ≤ r ≤ 9` | [`PublicResults.lean`](checkpoints/shen_extension/PublicResults.lean) |
 | **Cutoff `q = 3` finite orders** | `17(n − 1) ≤ 50r` (all `n ≤ 3r` for `r ≤ 17`, and `n ≤ 53` at `r = 18`; `n = 54` open) | [`FlagSOSN6T4_17_50.lean`](checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean) |
 | **All-`q` weighted growth** | `1 + R(2m + 1) δ⁺ ≤ n` with `R(2m + 1) = 2^(1/m) / (2^(1/m) − 1)`, `m = ⌊q / 2⌋ ≥ 1` | [`AllQGrowth.lean`](checkpoints/fisher_ssnc/AllQGrowth.lean) · [`OutdegreeGrowth.lean`](checkpoints/fisher_ssnc/OutdegreeGrowth.lean) |
 | **Extremizer-class closure** | All `(q, r)` on digraphs with modular terminal cyclic clusters and twin-closed walk-sink out-forks | [`ClusterNonModularity.lean`](checkpoints/graph_classes_20261130/ClusterNonModularity.lean) |
 | **Full conjecture status** | [Capstone](checkpoints/shen_extension/Capstone.lean) replay leaves [16 open Lean contexts](evidence/README.md) | [`evidence/README.md`](evidence/README.md) |
+
+## Verified subdiagonal & quadratic infrastructure
+
+Intermediate ball-growth floors and general frameworks verified in Lean (prerequisite machinery — these do **not** by themselves close open `(q, r)` CH cells):
+
+| Infrastructure | Scope | Entry point |
+|---|---|---|
+| **Uniform `Δ`-subdiagonal floor** | `rootStratDelta_floor` for all `1 ≤ Δ`, `q ≥ 65`, `57 + 4Δ ≤ q` (`r ≤ 1.25 q`) via sink-SCC peeling | [`UniformSubdiagDelta.lean`](checkpoints/subdiagonal/UniformSubdiagDelta.lean) |
+| **1-bit `Δ`-tilted ball-walk engine** | General-`Δ` discharging across `3 ≤ Δ ≤ q / 4` (odd `q ≥ 15` & even `q ≥ 50`) | [`TiltedBallWalkDelta.lean`](checkpoints/subdiagonal/TiltedBallWalkDelta.lean) |
+| **Subdiagonal collar floor** | Ball-growth floor `pLin` for `70 r² < q³` (`r ≥ q + 2`, crosses `r = 2q` at `q ≥ 281`) and `r = q + 2` (`q ≥ 65`) | [`ParabolaCollarRelV.lean`](checkpoints/subdiagonal/ParabolaCollarRelV.lean) |
+| **Ball-quadratic & Turán form** | Weighted pair law, ring induction (`chdegAt_layered_ring`), degree-2 rigidity, and Motzkin–Straus Turán-form equivalence | [`BallQuadratic.lean`](checkpoints/subdiagonal/BallQuadratic.lean) · [`BallQuadraticBridge.lean`](checkpoints/subdiagonal/BallQuadraticBridge.lean) · [paper §8](paper/sections/08_ball_quadratic.tex) |
 
 ---
 
@@ -42,7 +49,7 @@ Every theorem below is formally verified in Lean 4 with **zero `sorry`**, **zero
 
 ## Coverage maps
 
-![Caccetta–Häggkvist Lean 4 verification frontier across (q, r): above diagonal and first subdiagonal 100% closed, second subdiagonal q ≥ 65 closed, third subdiagonal odd q ≥ 77 closed, uniform Δ-subdiagonal floor 57 + 4Δ ≤ q, and 70 r² < q³ collar-floor wedge](docs/frontier-q-r.svg)
+![Caccetta–Häggkvist Lean 4 proved regions across (q, r): above diagonal and first subdiagonal 100% closed, second subdiagonal q ≥ 65 closed, third subdiagonal odd q ≥ 77 closed, small degrees 1 ≤ r ≤ 9, and q = 3 through r ≤ 17](docs/frontier-q-r.svg)
 
 ![Who closes each order n, by cutoff q = ⌈n/r⌉ and degree r (r = 1..12)](docs/coverage-q-r.svg)
 
