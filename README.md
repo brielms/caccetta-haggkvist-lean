@@ -12,7 +12,10 @@ All verified theorems below compile in Lean 4 with **zero `sorry`**, **zero `nat
 > - **Proved unconditionally for every degree $r \ge 1$ and every order $n \ge r^2 - r + 1$** ($r \le \lceil n / r \rceil$, closing all 37 previously open cells on $q = r$ and $q = r + 1$; [`ch_above_diagonal`](checkpoints/above_diagonal/AboveDiagonalAll.lean), [`ch_of_deg_le_ceilDiv`](checkpoints/above_diagonal/AboveDiagonalAll.lean), [`above_diagonal_all`](checkpoints/above_diagonal/AboveDiagonalAll.lean)).
 > - **Clean 6-module stack ([`checkpoints/above_diagonal/`](checkpoints/above_diagonal/AboveDiagonalAll.lean)):** `Core` → `DPFloor` → `RelV` (monotone depth-$b$ reachability potential) → `WideTopExcursion` → `AnalyticTail` ($r \ge 90 \lor q \ge r + 13 \lor q^3 > 89\,r^2$) → `FiniteCerts` (722 zero-import verified cells) → `AboveDiagonalAll`.
 
-> ### 2. Exact finite-order bounds for $3 \le q \le 8$
+> ### 2. 100% of the first subdiagonal ($r = q + 1$, every $q \ge 1$, zero open cells)
+> - **Proved unconditionally for every $q \ge 1$** ([`chdegAt_subdiag1_all`](checkpoints/subdiagonal/SubdiagonalAll.lean)), together with the all-$q$ bi-regular closure ([`biregular_subdiag1_ch_all`](checkpoints/subdiagonal/SubdiagonalAll.lean)), complete-fan dichotomy ([`subdiag1_forces_complete_fan_all_ge_9`](checkpoints/subdiagonal/SubdiagonalAll.lean)), and sharp collar floor ([`pAlt_all_ge_9`](checkpoints/subdiagonal/SubdiagonalAll.lean)).
+
+> ### 3. Exact finite-order bounds for $3 \le q \le 8$
 > - **$q = 3$.** Every nonempty loopless digraph with minimum outdegree $r\ge1$ has a directed cycle of length at most three if $17(n-1)\le50r$. This covers $n\le3r$ through degree 17 and all $n\le53$ at degree 18. [Six-vertex certificate and finite-order transfer](checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean)
 > - Minimum outdegree $r$ with $171n\le500r$ forces a directed cycle of length at most three at every finite order. The five-vertex proof checks 457 adjacency types, including repeated vertices. [Lean theorem](checkpoints/fisher_ssnc/FiveTriangle.lean) · [Five-vertex certificate](checkpoints/fisher_ssnc/FiveResults.md) · [Four-vertex CDF bounds](checkpoints/fisher_ssnc/CdfResults.md)
 > - **$q = 4$.** If $21n \le 80r$ (equivalently $n/r \le 80/21$), there is a directed cycle of length at most four. The threshold $0.26250$ improves Liang–Xu’s $0.28724$ by $0.02474$, closing $66.4\%$ of the gap to $1/4$. [`ch_q4_21_80`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean)
@@ -21,7 +24,7 @@ All verified theorems below compile in Lean 4 with **zero `sorry`**, **zero `nat
 > - **$q = 7,8$.** The sufficient inequalities are $161n\le1000r$ and $29n\le200r$, respectively. [Distance flag theorems](checkpoints/flag_sos_20261202/PublicDistFlagN3.lean)
 > - The proofs for $q=4,5,6$ use distance layers and one-step subset expansion cuts. [Four-vertex distance flags](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean) · [Universal distance flags](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean)
 
-> ### 3. All-$q$ weighted generalized Seymour and outdegree bounds
+> ### 4. All-$q$ weighted generalized Seymour and outdegree bounds
 >
 > On every digraph of directed girth greater than $q\ge3$, some vertex has at least $R(q)$ times its first-neighborhood weight in its positive out-ball of radius $q-1$. For $m=\lfloor q/2\rfloor\ge1$, the full radius $2m$ gives a single density bounding every column of $I+R(2m+1)A$ by one. In particular $1+R(2m+1)\delta^+\le n$, with $R(2m+1)=2^{1/m}/(2^{1/m}-1)$. [Weighted growth](checkpoints/fisher_ssnc/AllQGrowth.lean) · [Outdegree theorem](checkpoints/fisher_ssnc/OutdegreeGrowth.lean)
 
@@ -163,6 +166,7 @@ lake env lean checkpoints/fisher_ssnc/FiveTriangle.lean
 lake env lean checkpoints/flag_sos_20261202/PublicFlagSOS.lean
 lake env lean checkpoints/flag_sos_20261202/PublicDistFlagN3.lean
 lake env lean checkpoints/above_diagonal/AboveDiagonalAll.lean
+lake env lean checkpoints/subdiagonal/SubdiagonalAll.lean
 lake env lean checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean
 lake env lean checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean
 lake env lean checkpoints/graph_classes_20261130/ClusterNonModularity.lean

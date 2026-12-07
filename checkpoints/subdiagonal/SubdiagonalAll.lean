@@ -1,5 +1,6 @@
 import checkpoints.subdiagonal.SubdiagonalFinite
 import checkpoints.subdiagonal.StationaryCH34
+import checkpoints.subdiagonal.GeneralSubdiagAll
 
 /-!
 # Subdiagonal Engine Aggregator (`checkpoints/subdiagonal/SubdiagonalAll.lean`)
@@ -8,19 +9,18 @@ Single entry point for the unconditional all-`q` subdiagonal formalization stack
 extending the 100%-closed above-diagonal engine (`checkpoints/above_diagonal/AboveDiagonalAll.lean`)
 with ZERO edits to `checkpoints/above_diagonal/` or `Capstone.lean`:
 
-- **Row `q = 1, 2` (ALL `r ≥ 1`):** `chdegAt_1_all`, `chdegAt_2_all`
-- **Stationary Walk Theorems & `CHdegAt 3 4`:** `exists_stationary_dist`, `stationary_inDeg_ge`
-  (Theorem A, all `r ≥ 1`), `stationary_L2_ge` (Theorem B, all `q ≥ 2`), `chdegAt_3_4_stationary`
-- **Bi-Regular `q = 4, r = 5`:** `biregular_subdiag1_ch_q4`
-- **Theorem 1 (`r = q + 1`, ALL `46 ≤ q`):** `subdiag1_collar_floor_ge_46`
-- **Theorem 2A (`r = q + 2`, ALL `38 ≤ q`):** `subdiag_lin_collar_floor_q2_ge_38`
-- **Theorem 2B (Full Subdiagonal Wedge `q + 2 ≤ r ≤ 2q ∧ 450 r² < q³`):**
-  `subdiag_lin_collar_floor_450`
-- **Theorem 3 (`r = q + 1`, ALL `45 ≤ q`):** `subdiag1_forces_complete_fan_ge_45`
-- **All-`q` Complete-Fan Laws:** `completeFan_contraction_in_deficit`,
-  `subdiag1_biregular_complete_fan_order` (Theorem M1)
-- **Bi-Regular `CHdegAt q (q + 1)` (ALL `q ∈ {1, 2, 3, 4}` and ALL `45 ≤ q`):**
-  `biregular_subdiag1_ch_ge_45`, `biregular_subdiag1_ch_q4`
+- **100% First Subdiagonal (`r = q + 1`, ALL `q ≥ 1`, general non-biregular):**
+  `chdegAt_subdiag1_all`, `CH_first_subdiagonal_all`
+- **All-`q` Bi-Regular First Subdiagonal (`r = q + 1`, ALL `q ≥ 1`):**
+  `biregular_subdiag1_ch_all`, `biregular_subdiag1_ch_q4`, `biregular_subdiag1_ch_ge_45`
+- **All-`q` Complete-Fan Dichotomy & Sharp `P_alt` Collar Floor (`q ≥ 9`):**
+  `subdiag1_forces_complete_fan_all_ge_9`, `pAlt_all_ge_9`
+- **Row `q = 1, 2` (ALL `r ≥ 1`) & `r ≤ 9` (ALL `q ≥ 1`):**
+  `chdegAt_1_all`, `chdegAt_2_all`, `chdegAt_r_le_9_all`
+- **Stationary Walk Theorems & `CHdegAt 3 4`:** `exists_stationary_dist`, `stationary_inDeg_ge`,
+  `stationary_L2_ge`, `chdegAt_3_4_stationary`
+- **Subdiagonal Wedge (`r = q + 2`, `38 ≤ q`, and `q + 2 ≤ r ≤ 2q ∧ 450 r² < q³`):**
+  `subdiag_lin_collar_floor_q2_ge_38`, `subdiag_lin_collar_floor_450`
 -/
 
 set_option autoImplicit false
@@ -29,19 +29,6 @@ set_option linter.style.longLine false
 namespace LeanCH.Subdiagonal
 
 open Finset LeanCH.BR.BRq2 LeanCH.BR.BRq3 LeanCH.AboveDiagonal LeanCH.Results
-
-/-- Unconditional `CHdegAt q r` for ALL `1 ≤ q` and ALL `1 ≤ r ≤ 9` (above AND below the diagonal!),
-removing the unused `r ≤ q` hypothesis from `Core.ch_base_r_le_9`. Immediately closes `r = q + 1`
-for all `q ∈ {1, ..., 8}` (non-biregular included!). -/
-theorem chdegAt_r_le_9_all {q r : ℕ} (hq : 1 ≤ q) (r1 : 1 ≤ r) (r9 : r ≤ 9) : CHdegAt q r := by
-  apply chdegAt_of_range hq
-  intro n D hn hle hloop hdeg
-  have hceil : CH.ceilDiv n r ≤ q := by
-    unfold CH.ceilDiv
-    exact (Nat.div_le_iff_le_mul_add_pred (by omega : 0 < r)).mpr (by
-      have := Nat.mul_comm q r; omega)
-  obtain ⟨L, hL, hlen⟩ := LeanCH.Results.degree_one_to_nine D hn r1 r9 hloop hdeg
-  exact ⟨L, hL, hlen.trans hceil⟩
 
 /-- Unconditional `CHdegAt 1 r` for ALL `r ≥ 1`: every nonempty loopless digraph with out-degree `r`
 has `r < V.card`. -/
@@ -157,3 +144,18 @@ end LeanCH.Subdiagonal
 /-- info: 'LeanCH.Subdiagonal.biregular_subdiag1_ch_outside_9_44' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Subdiagonal.biregular_subdiag1_ch_outside_9_44
+/-- info: 'LeanCH.Subdiagonal.pAlt_all_ge_9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.pAlt_all_ge_9
+/-- info: 'LeanCH.Subdiagonal.subdiag1_forces_complete_fan_all_ge_9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.subdiag1_forces_complete_fan_all_ge_9
+/-- info: 'LeanCH.Subdiagonal.biregular_subdiag1_ch_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.biregular_subdiag1_ch_all
+/-- info: 'LeanCH.Subdiagonal.chdegAt_subdiag1_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.chdegAt_subdiag1_all
+/-- info: 'LeanCH.Subdiagonal.CH_first_subdiagonal_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.CH_first_subdiagonal_all
