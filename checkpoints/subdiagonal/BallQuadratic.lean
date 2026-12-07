@@ -1,5 +1,6 @@
 import LeanCH.BR.BRq3Base
 import Mathlib.Algebra.Order.Chebyshev
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
 import Mathlib.Tactic
 
 /-!
@@ -24,6 +25,13 @@ Generic statements in free `q`, `r`, `n`; no regularity is used anywhere.
    permutation and `m ≥ q + 1` disjoint layers this gives `q * r < n`.
 6. **Equality case (`pair_tight_of_count`, `tight_degree_two`).**  If the uniform count reaches `n²` every
    pair is tight; at out-degree two and `n = 2 q + 1` this holds for every digraph (from `ball_growth`).
+7. **Turán form, even cutoff `q = b + b` (`exists_comparable`, `turan_form_of_growth`).**  Call `S`
+   comparable when of any two of its vertices one reaches the other in `1..b` steps.  Turán's theorem on
+   the comparability graph: if every vertex reaches `≥ b * r` vertices in `1..b` steps, there is a
+   comparable `S` with `|S| * (n - q r) ≥ n`.  Instances at out-degree one and two
+   (`turan_form_degree_one`, `turan_form_degree_two`).  The inequality alone gives `q r < n`
+   (`order_gt_of_turan_form`); for a general digraph the existence of `S` is open and is the
+   existence form `max_ψ Q(ψ) ≥ 0` of the criterion (Motzkin–Straus).
 -/
 
 set_option autoImplicit false
@@ -410,6 +418,151 @@ theorem tight_degree_two {a b : ℕ} (hq : 1 ≤ a + b) (free : QFree D V (a + b
   have h2 : V.card ^ 2 = V.card * (2 * a + 2 * b) + V.card := by rw [hn]; ring
   omega
 
+/-! ### 7. Turán form (even cutoff `q = b + b`) -/
+
+/-- `S` is pairwise comparable at distance `b`: of any two of its vertices, one reaches the other
+in `1..b` steps. -/
+def Comparable (D : CH.Digraph) (V : Finset ℕ) (b : ℕ) (S : Finset ℕ) : Prop :=
+  ∀ u ∈ S, ∀ w ∈ S, u ≠ w → w ∈ reach D V u b ∨ u ∈ reach D V w b
+
+/-- **Turán step.**  In a `(b + b)`-free digraph, if the number of ordered pairs at distance `1..b`
+exceeds the Turán bound `(m - 1) n² / (2 m)`, there are `m + 1` pairwise comparable vertices. -/
+theorem exists_comparable {b m : ℕ} (free : QFree D V (b + b))
+    (h : (m - 1) * V.card ^ 2 < 2 * m * ∑ u ∈ V, (reach D V u b).card) :
+    ∃ S ⊆ V, S.card = m + 1 ∧ Comparable D V b S := by
+  classical
+  by_contra hno
+  let G : SimpleGraph {x // x ∈ V} :=
+    SimpleGraph.fromRel (fun x y => y.1 ∈ reach D V x.1 b)
+  have cf : G.CliqueFree (m + 1) := by
+    intro t ht
+    refine hno ⟨t.map (Function.Embedding.subtype _), ?_, ?_, ?_⟩
+    · intro w hw
+      obtain ⟨x, _, rfl⟩ := Finset.mem_map.mp hw
+      exact x.2
+    · rw [card_map]; exact ht.card_eq
+    · intro u hu w hw huw
+      obtain ⟨x, hx, rfl⟩ := Finset.mem_map.mp hu
+      obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hw
+      have hxy : x ≠ y := fun e => huw (by rw [e])
+      have hadj := ht.isClique (mem_coe.mpr hx) (mem_coe.mpr hy) hxy
+      exact ((SimpleGraph.fromRel_adj _ _ _).mp hadj).2
+  have hE := cf.card_edgeFinset_le
+  rw [Fintype.card_coe] at hE
+  have hT := SimpleGraph.mul_turanNumber_le (n := V.card) (r := m)
+  have hdeg : ∀ x : {x // x ∈ V},
+      (reach D V x.1 b).card + (coreach D V x.1 b).card ≤ G.degree x := by
+    intro x
+    obtain ⟨h1, h2, h3⟩ := pair_disjoint x.1 free
+    rw [← card_union_of_disjoint h3, ← SimpleGraph.card_neighborFinset_eq_degree,
+      ← card_map (Function.Embedding.subtype _)]
+    refine card_le_card fun w hw => ?_
+    have hwV : w ∈ V := (mem_union.mp hw).elim (fun h => reach_subset h) (fun h => coreach_subset h)
+    refine Finset.mem_map.mpr ⟨⟨w, hwV⟩, ?_, rfl⟩
+    rw [SimpleGraph.mem_neighborFinset, SimpleGraph.fromRel_adj]
+    refine ⟨fun e => ?_, ?_⟩
+    · have e' : x.1 = w := congrArg Subtype.val e
+      rw [← e'] at hw
+      rcases mem_union.mp hw with h | h
+      · exact h1 h
+      · exact h2 h
+    · rcases mem_union.mp hw with h | h
+      · exact Or.inl h
+      · right
+        obtain ⟨_, j, hj1, hj2, wk⟩ := mem_coreach.mp h
+        exact mem_reach.mpr ⟨x.2, j, hj1, hj2, wk⟩
+  have hsum : ∑ u ∈ V, ((reach D V u b).card + (coreach D V u b).card)
+      ≤ 2 * G.edgeFinset.card := by
+    rw [← SimpleGraph.sum_degrees_eq_twice_card_edges, ← Finset.sum_coe_sort V]
+    exact sum_le_sum fun x _ => hdeg x
+  rw [sum_add_distrib, sum_coreach_card] at hsum
+  have h3 : 2 * m * ∑ u ∈ V, (reach D V u b).card ≤ 2 * m * SimpleGraph.turanNumber V.card m :=
+    Nat.mul_le_mul_left _ (by omega)
+  omega
+
+/-- **Turán form from uniform growth.**  If every vertex reaches at least `b * r` vertices in `1..b`
+steps, then for every `m` with `m * (n - 2 b r) < n` there are `m + 1` pairwise comparable vertices. -/
+theorem comparable_of_growth {b r m : ℕ} (free : QFree D V (b + b)) (hne : V.Nonempty)
+    (hgrow : ∀ u ∈ V, b * r ≤ (reach D V u b).card)
+    (hm : m * V.card < V.card + m * (2 * b * r)) :
+    ∃ S ⊆ V, S.card = m + 1 ∧ Comparable D V b S := by
+  rcases Nat.eq_zero_or_pos m with rfl | hm1
+  · obtain ⟨u, hu⟩ := hne
+    refine ⟨{u}, singleton_subset_iff.mpr hu, by simp, ?_⟩
+    intro x hx y hy hxy
+    rw [mem_singleton] at hx hy
+    exact absurd (hx.trans hy.symm) hxy
+  · apply exists_comparable free
+    have hT : V.card * (b * r) ≤ ∑ u ∈ V, (reach D V u b).card := by
+      rw [← smul_eq_mul, ← sum_const]
+      exact sum_le_sum hgrow
+    have hpos := card_pos.mpr hne
+    obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
+    rw [Nat.add_sub_cancel]
+    have h1 : k * V.card < (k + 1) * (2 * b * r) := by nlinarith
+    calc k * V.card ^ 2 = (k * V.card) * V.card := by ring
+      _ < (k + 1) * (2 * b * r) * V.card := Nat.mul_lt_mul_of_pos_right h1 hpos
+      _ = 2 * (k + 1) * (V.card * (b * r)) := by ring
+      _ ≤ 2 * (k + 1) * ∑ u ∈ V, (reach D V u b).card := Nat.mul_le_mul_left _ hT
+
+/-- **Turán form, closed statement.**  Under the same growth hypothesis there is a pairwise
+comparable set `S` with `|S| * (n - 2 b r) ≥ n`, written without subtraction. -/
+theorem turan_form_of_growth {b r : ℕ} (free : QFree D V (b + b)) (hne : V.Nonempty)
+    (hgrow : ∀ u ∈ V, b * r ≤ (reach D V u b).card) :
+    ∃ S ⊆ V, Comparable D V b S ∧ V.card + S.card * (2 * b * r) ≤ S.card * V.card := by
+  have hpos := card_pos.mpr hne
+  have hlt : 2 * b * r < V.card := by
+    have h1 : ∑ u ∈ V, (1 + (reach D V u b).card + (coreach D V u b).card) ≤ ∑ _u ∈ V, V.card :=
+      sum_le_sum fun u hu => pair_card free hu
+    have h2 : V.card * (b * r) ≤ ∑ u ∈ V, (reach D V u b).card := by
+      rw [← smul_eq_mul, ← sum_const]
+      exact sum_le_sum hgrow
+    simp only [sum_add_distrib, sum_const, smul_eq_mul, mul_one, sum_coreach_card] at h1
+    by_contra hge
+    have h3 : V.card * V.card ≤ V.card * (2 * b * r) := Nat.mul_le_mul_left _ (by omega)
+    have h4 : V.card * (2 * b * r) = 2 * (V.card * (b * r)) := by ring
+    omega
+  obtain ⟨d, hd⟩ : ∃ d, V.card = d + 2 * b * r := ⟨V.card - 2 * b * r, by omega⟩
+  have hdpos : 0 < d := by omega
+  obtain ⟨m, hm⟩ : ∃ m, m = (V.card - 1) / d := ⟨_, rfl⟩
+  have hmd : m * d ≤ V.card - 1 := by rw [hm]; exact Nat.div_mul_le_self _ _
+  have hsucc : V.card - 1 < d * (m + 1) := by rw [hm]; exact Nat.lt_mul_div_succ _ hdpos
+  have e1 : m * V.card = m * d + m * (2 * b * r) := by rw [← Nat.mul_add, ← hd]
+  have e2 : (m + 1) * V.card = d * (m + 1) + (m + 1) * (2 * b * r) := by rw [hd]; ring
+  obtain ⟨S, hS, hcard, hcomp⟩ := comparable_of_growth (m := m) free hne hgrow (by rw [e1]; omega)
+  refine ⟨S, hS, hcomp, ?_⟩
+  rw [hcard, e2]
+  omega
+
+/-- The Turán form contains the order bound: a nonempty `S ⊆ V` with `|S| * (n - c) ≥ n` forces
+`c < n`.  (No digraph is involved; the content of the Turán form is the existence of `S`.) -/
+theorem order_gt_of_turan_form {S : Finset ℕ} {c : ℕ} (hS : S ⊆ V) (hne : S.Nonempty)
+    (h : V.card + S.card * c ≤ S.card * V.card) : c < V.card := by
+  by_contra hge
+  have h1 : S.card * V.card ≤ S.card * c := Nat.mul_le_mul_left _ (by omega)
+  have h2 := card_pos.mpr (hne.mono hS)
+  omega
+
+/-- **Turán form at out-degree one**, every `b`. -/
+theorem turan_form_degree_one {b : ℕ} (free : QFree D V (b + b)) (hne : V.Nonempty)
+    (hout : ∀ v ∈ V, 1 ≤ (outN D V v).card) :
+    ∃ S ⊆ V, Comparable D V b S ∧ V.card + S.card * (2 * b) ≤ S.card * V.card := by
+  obtain ⟨S, hS, hc, h⟩ := turan_form_of_growth (r := 1) free hne (fun u hu => by
+    rw [mul_one]; exact reach_card_ge free hout b (by omega) u hu)
+  rw [mul_one] at h
+  exact ⟨S, hS, hc, h⟩
+
+/-- **Turán form at out-degree two**, every `b ≥ 1` (from `ball_growth`). -/
+theorem turan_form_degree_two {b : ℕ} (hb : 1 ≤ b) (free : QFree D V (b + b)) (hne : V.Nonempty)
+    (hout : ∀ v ∈ V, 2 ≤ (outN D V v).card) :
+    ∃ S ⊆ V, Comparable D V b S ∧ V.card + S.card * (4 * b) ≤ S.card * V.card := by
+  obtain ⟨S, hS, hc, h⟩ := turan_form_of_growth (r := 2) free hne (fun u hu => by
+    have := reach_card_ge_two (by omega) free hout b (by omega) u hu
+    omega)
+  have e : 2 * b * 2 = 4 * b := by ring
+  rw [e] at h
+  exact ⟨S, hS, hc, h⟩
+
 end LeanCH.BallQuadratic
 
 /-- info: 'LeanCH.BallQuadratic.order_gt_of_quad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -431,3 +584,7 @@ end LeanCH.BallQuadratic
 /-- info: 'LeanCH.BallQuadratic.tight_degree_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LeanCH.BallQuadratic.tight_degree_two
+
+/-- info: 'LeanCH.BallQuadratic.turan_form_degree_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LeanCH.BallQuadratic.turan_form_degree_two
