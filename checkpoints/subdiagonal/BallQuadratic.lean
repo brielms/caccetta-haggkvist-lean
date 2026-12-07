@@ -19,7 +19,7 @@ Generic statements in free `q`, `r`, `n`; no regularity is used anywhere.
    With `c = q * r - 1` this is "`Q_sym(ψ) > -1/2` gives `q * r < n`".
 4. **Uniform weight (`reach_count`, `order_gt_of_reach_count`)** in `ℕ`, and an end-to-end instance:
    out-degree one (`reach_card_ge`, `ch_degree_one`).
-5. **Ring induction (`layer_floor`, `ring_count`, `ring_perm`, `layered_ring`).**  Layers `B i` whose
+5. **Ring induction (`layer_floor`, `ring_sum`, `ring_count`, `ring_perm`, `layered_ring`).**  Layers `B i` whose
    out-arcs stay in `B i ∪ T i`: given CH at cutoff `q` for every degree below `r`,
    `m * (q * r + 1) ≤ (q + 1) * ∑ |B i|` whenever `∑ |T i| ≤ ∑ |B i|`.  For `T i = B (σ i)` with `σ` a
    permutation and `m ≥ q + 1` disjoint layers this gives `q * r < n`.
@@ -283,14 +283,13 @@ theorem layer_floor {q r : ℕ} {B T : Finset ℕ} (IH : ∀ d, 1 ≤ d → d < 
     have := IH (r - T.card) (by omega) (by omega) D B hB hd free
     omega
 
-/-- **Ring count.**  Layers `B i` with targets `T i`, `∑ |T i| ≤ ∑ |B i|`:
-`m * (q * r + 1) ≤ (q + 1) * ∑ |B i|`. -/
-theorem ring_count {ι : Type*} [Fintype ι] {q r : ℕ} (B T : ι → Finset ℕ)
+/-- **Ring sum.**  Layers `B i` with targets `T i`: summing `layer_floor` over the layers gives
+`m (q r + 1) ≤ ∑ |B i| + q ∑ |T i|`, with no relation between the two sums assumed. -/
+theorem ring_sum {ι : Type*} [Fintype ι] {q r : ℕ} (B T : ι → Finset ℕ)
     (IH : ∀ d, 1 ≤ d → d < r → CHAt q d)
     (free : ∀ i, QFree D (B i) q) (hB : ∀ i, (B i).Nonempty) (hT : ∀ i, (T i).Nonempty)
-    (hdeg : ∀ i, ∀ v ∈ B i, r ≤ (outN D (B i ∪ T i) v).card)
-    (hTB : ∑ i, (T i).card ≤ ∑ i, (B i).card) :
-    Fintype.card ι * (q * r + 1) ≤ (q + 1) * ∑ i, (B i).card := by
+    (hdeg : ∀ i, ∀ v ∈ B i, r ≤ (outN D (B i ∪ T i) v).card) :
+    Fintype.card ι * (q * r + 1) ≤ ∑ i, (B i).card + q * ∑ i, (T i).card := by
   have h1 : ∀ i ∈ (univ : Finset ι), q * r + 1 ≤ (B i).card + q * (T i).card := by
     intro i _
     have h := layer_floor IH (free i) (hB i) (hT i) (hdeg i)
@@ -300,6 +299,17 @@ theorem ring_count {ι : Type*} [Fintype ι] {q r : ℕ} (B T : ι → Finset �
     omega
   have h3 := sum_le_sum h1
   rw [sum_const, card_univ, smul_eq_mul, sum_add_distrib, ← mul_sum] at h3
+  exact h3
+
+/-- **Ring count.**  Layers `B i` with targets `T i`, `∑ |T i| ≤ ∑ |B i|`:
+`m * (q * r + 1) ≤ (q + 1) * ∑ |B i|`. -/
+theorem ring_count {ι : Type*} [Fintype ι] {q r : ℕ} (B T : ι → Finset ℕ)
+    (IH : ∀ d, 1 ≤ d → d < r → CHAt q d)
+    (free : ∀ i, QFree D (B i) q) (hB : ∀ i, (B i).Nonempty) (hT : ∀ i, (T i).Nonempty)
+    (hdeg : ∀ i, ∀ v ∈ B i, r ≤ (outN D (B i ∪ T i) v).card)
+    (hTB : ∑ i, (T i).card ≤ ∑ i, (B i).card) :
+    Fintype.card ι * (q * r + 1) ≤ (q + 1) * ∑ i, (B i).card := by
+  have h3 := ring_sum B T IH free hB hT hdeg
   have h4 := Nat.mul_le_mul_left q hTB
   calc Fintype.card ι * (q * r + 1) ≤ ∑ i, (B i).card + q * ∑ i, (T i).card := h3
     _ ≤ ∑ i, (B i).card + q * ∑ i, (B i).card := by omega

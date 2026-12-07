@@ -1,0 +1,421 @@
+\section{The Weighted Pair Law and the Ball-Quadratic Criterion}
+\label{sec:ballquad}
+
+This section develops a counting scheme in which the vertices carry an arbitrary nonnegative weight. The pointwise input is the disjointness of a forward and a backward punctured ball whose radii add up to the cutoff; multiplying by the weight and summing gives a quadratic inequality, and a weight for which the quadratic form is large enough certifies the order bound. We prove the law and the criterion, relate them to the double-delta $\RelV$ inequality~\eqref{eq:super_relv} and to the ball-walk bound of Corollary~\ref{cor:ballwalk_order}, prove a ring induction and an exact substitution formula, exhibit classes in which the uniform weight suffices, show by explicit digraphs that four canonical weights (and, at cutoff three, the weights supplied by the second-neighbourhood theorem) do not suffice, and state precisely what remains: the Tur\'an form of the criterion (Conjecture~\ref{conj:bq_turan}). Lean references are to the namespace \texttt{LeanCH.BallQuadratic} (file \texttt{checkpoints/subdiagonal/BallQuadratic.lean}) and are given in the form ``Lean: \texttt{name}''.
+
+\paragraph{Notation.}
+Throughout, $D$ is a finite digraph on $V$ with $n = |V|$, and $D$ is $q$-free: it has no closed walk of length $1, \dots, q$. As before $\Punc(u, k)$ is the set of vertices reached from $u$ by a walk of length between $1$ and $k$, and $\revP(u, k) = \{w : u \in \Punc(w, k)\}$; thus $\Punc(u, 0) = \emptyset$ and $u \notin \Punc(u, k)$ for $k \le q$. For $\psi : V \to \R_{\ge 0}$ and $S \subseteq V$ we write $\psi(S) = \sum_{v \in S} \psi(v)$, $|\psi| = \psi(V)$, $\|\psi\|^2 = \sum_{v} \psi(v)^2$, and
+\[
+  \mathrm{quad}_k(\psi) \;=\; \sum_{u \in V} \psi(u)\, \psi\bigl(\Punc(u, k)\bigr).
+\]
+We write $\Delta(V)$ for the set of $\psi \ge 0$ with $|\psi| = 1$, and $a = \lfloor q/2 \rfloor$, $b = \lceil q/2 \rceil$ for the balanced split unless another split is named.
+
+\subsection{The pair law, the quadratic law, and the order criterion}
+
+\begin{lemma}[Weighted pair law; Lean: \texttt{weighted\_pair}]
+\label{lem:bq_pair}
+Let $a, b \ge 0$ with $a + b \le q$ and $\psi \ge 0$. For every $u \in V$,
+\[
+  \psi(u) + \psi\bigl(\Punc(u, b)\bigr) + \psi\bigl(\revP(u, a)\bigr) \;\le\; |\psi|.
+\]
+\end{lemma}
+
+\begin{proof}
+The sets $\{u\}$, $\Punc(u, b)$ and $\revP(u, a)$ are pairwise disjoint: a common vertex of the last two closes a walk through $u$ of length between $2$ and $a + b \le q$, and $u$ lies in neither.
+\end{proof}
+
+\begin{theorem}[Quadratic law; Lean: \texttt{quad\_pair}, \texttt{quad\_kernel}]
+\label{thm:bq_quad}
+Let $a, b \ge 0$ with $a + b \le q$ and $\psi \ge 0$. Then
+\begin{equation}
+\label{eq:bq_quad}
+  \mathrm{quad}_a(\psi) + \mathrm{quad}_b(\psi) + \|\psi\|^2 \;\le\; |\psi|^2 .
+\end{equation}
+More generally, for any reals $\alpha_0, \dots, \alpha_q \ge 0$,
+\begin{equation}
+\label{eq:bq_kernel}
+  \sum_{j=0}^{q} \alpha_j \bigl(\mathrm{quad}_j(\psi) + \mathrm{quad}_{q-j}(\psi)\bigr) + \Bigl(\sum_j \alpha_j\Bigr) \|\psi\|^2 \;\le\; \Bigl(\sum_j \alpha_j\Bigr) |\psi|^2 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Multiply Lemma~\ref{lem:bq_pair} by $\psi(u)$ and sum over $u$. The backward term is $\sum_u \psi(u) \psi(\revP(u, a)) = \sum_{w} \psi(w) \psi(\Punc(w, a)) = \mathrm{quad}_a(\psi)$, since both sides sum $\psi(u)\psi(w)$ over the ordered pairs with $u \in \Punc(w, a)$. This is~\eqref{eq:bq_quad}; \eqref{eq:bq_kernel} is the sum of the instances $(a, b) = (j, q - j)$ with coefficients $\alpha_j$.
+\end{proof}
+
+\begin{remark}
+\label{rem:bq_kernel}
+Inequality~\eqref{eq:bq_kernel} needs no symmetry of $\alpha$, and after division by $\sum_j \alpha_j$ it is a convex combination of the single-split inequalities. For a fixed $\psi$ it is therefore never stronger than~\eqref{eq:bq_quad} at the split $j$ that maximizes $\mathrm{quad}_j(\psi) + \mathrm{quad}_{q-j}(\psi)$.
+\end{remark}
+
+\begin{corollary}[Order criterion; Lean: \texttt{order\_gt\_of\_quad}]
+\label{cor:bq_order}
+Let $a + b \le q$, $\psi \ge 0$ and $c \in \R$. If $c\,|\psi|^2 < n\bigl(\mathrm{quad}_a(\psi) + \mathrm{quad}_b(\psi)\bigr)$, then $c + 1 < n$. In particular, for an integer $r$ and the balanced split put
+\[
+  Q_r(\psi) \;=\; \frac{n \bigl(\mathrm{quad}_a(\psi) + \mathrm{quad}_b(\psi)\bigr)}{2\,|\psi|^2} \;-\; \frac{q r}{2} ;
+\]
+if $Q_r(\psi) > -\tfrac12$ for some $\psi \ge 0$, $\psi \ne 0$, then $n > q r$.
+\end{corollary}
+
+\begin{proof}
+By the Cauchy--Schwarz inequality $|\psi|^2 \le n \|\psi\|^2$, so~\eqref{eq:bq_quad} gives $n(\mathrm{quad}_a + \mathrm{quad}_b) \le n|\psi|^2 - n\|\psi\|^2 \le (n - 1)|\psi|^2$. The hypothesis forces $|\psi| > 0$, hence $c < n - 1$. The second statement is the case $c = q r - 1$.
+\end{proof}
+
+For the uniform weight, \eqref{eq:bq_quad} reads $\sum_{u} \bigl(|\Punc(u, a)| + |\Punc(u, b)|\bigr) + n \le n^2$ (Lean: \texttt{reach\_count}), and the criterion asks that the average of $|\Punc(u, a)| + |\Punc(u, b)|$ exceed $q r - 1$ (Lean: \texttt{order\_gt\_of\_reach\_count}). When every out-degree is at least one, $k \le q$ steps reach at least $k$ vertices (Lean: \texttt{reach\_card\_ge}), the average is at least $q$, and the criterion returns $n > q$ (Lean: \texttt{ch\_degree\_one}).
+
+\subsection{Tight pairs, defect, and spread}
+
+Let $A_{\le k}$ be the $0/1$ matrix with $A_{\le k}[u, w] = 1$ exactly when $w \in \Punc(u, k)$, so that $\mathrm{quad}_k(\psi) = \psi^{\top} A_{\le k} \psi$. Put $M = A_{\le a} + A_{\le b}$ and $W = \tfrac12 (M + M^{\top})$. For $u \ne w$,
+\[
+  W[u, w] \;=\; \tfrac12 \bigl( [w \in \Punc(u, a)] + [u \in \Punc(w, b)] \bigr) + \tfrac12 \bigl( [w \in \Punc(u, b)] + [u \in \Punc(w, a)] \bigr) \;\le\; 1 ,
+\]
+because in each bracket the two events are exclusive by $q$-freeness; the diagonal of $W$ is zero. The entries of $W$ lie in $\{0, 1\}$ when $q$ is even and in $\{0, \tfrac12, 1\}$ when $q$ is odd.
+
+\begin{definition}
+\label{def:bq_spread}
+A pair $u \ne w$ is \emph{tight} if $W[u, w] = 1$, and $D$ is \emph{pair-tight} if every pair is tight. For $\psi \ge 0$, $\psi \neq 0$, the \emph{defect} and the \emph{spread} of $\psi$ are
+\[
+  \mathrm{Def}(\psi) \;=\; \sum_{u \ne w} \bigl(1 - W[u, w]\bigr) \psi(u) \psi(w) \;\ge\; 0, \qquad
+  \sigma(\psi) \;=\; n \cdot \frac{\|\psi\|^2 + \mathrm{Def}(\psi)}{|\psi|^2} .
+\]
+We put $\Lambda_q(D) = \max_{\psi \in \Delta(V)} \psi^{\top} W \psi$, $\sigma(D) = \min_\psi \sigma(\psi) = n\bigl(1 - \Lambda_q(D)\bigr)$, and $\omega^*(D) = 1/(1 - \Lambda_q(D))$. The \emph{excess} of $D$ is $e(D) = n - q\,\delta^+(D)$.
+\end{definition}
+
+\begin{proposition}[Exact form of the law and of the criterion]
+\label{prop:bq_exact}
+For every $\psi \ge 0$,
+\begin{equation}
+\label{eq:bq_identity}
+  |\psi|^2 \;=\; \|\psi\|^2 + \mathrm{quad}_a(\psi) + \mathrm{quad}_b(\psi) + \mathrm{Def}(\psi) .
+\end{equation}
+Consequently $Q_r(\psi) = \tfrac12 \bigl(n - q r - \sigma(\psi)\bigr)$, one has $\sigma(\psi) \ge 1$ with equality exactly when $\psi$ is constant and $D$ is pair-tight, and the criterion $Q_r(\psi) > -\tfrac12$ is equivalent to $\sigma(\psi) < n - q r + 1$. With $r = \delta^+(D)$ this reads $\sigma(\psi) < e(D) + 1$, and $Q_r(\psi) \le \tfrac12 (e(D) - 1)$ for every $\psi$.
+\end{proposition}
+
+\begin{proof}
+$|\psi|^2 - \|\psi\|^2 = \sum_{u \ne w} \psi(u)\psi(w)$ and $\psi^{\top} W \psi = \psi^{\top} M \psi = \mathrm{quad}_a(\psi) + \mathrm{quad}_b(\psi)$; subtracting gives~\eqref{eq:bq_identity}. Hence $n\,\psi^{\top} M \psi / |\psi|^2 = n - \sigma(\psi)$, which is the formula for $Q_r$. Finally $\sigma(\psi) \ge n\|\psi\|^2 / |\psi|^2 \ge 1$, with equality in the first step when $\mathrm{Def}(\psi) = 0$ and in the second when $\psi$ is constant; for a positive constant weight $\mathrm{Def} = 0$ means that all pairs are tight.
+\end{proof}
+
+Thus Theorem~\ref{thm:bq_quad} is the statement $\mathrm{Def} \ge 0$, and the best weight for the criterion is a maximizer of the quadratic form $\psi^{\top} W \psi$ on the simplex. The equality case for the uniform weight is formalized: if $\sum_u (|\Punc(u, a)| + |\Punc(u, b)|) + n \ge n^2$, then for every $u$ the sets $\{u\}$, $\Punc(u, b)$ and $\revP(u, a)$ partition $V$ (Lean: \texttt{pair\_tight\_of\_count}); and a $q$-free digraph with all out-degrees at least two on exactly $2q + 1$ vertices is pair-tight for every split $a + b = q$ (Lean: \texttt{tight\_degree\_two}).
+
+\begin{proposition}[Optimal weights]
+\label{prop:bq_kkt}
+\begin{enumerate}[label=(\roman*),nosep]
+  \item A maximizer $\psi \in \Delta(V)$ of $\psi^{\top} W \psi$ satisfies $(W\psi)(u) = \Lambda_q(D)$ for $\psi(u) > 0$ and $(W\psi)(u) \le \Lambda_q(D)$ otherwise. Equivalently, with $s_\psi(u) = \sum_{w \ne u} (1 - W[u, w]) \psi(w)$ the $\psi$-mass not tightly paired with $u$, one has $\psi(u) + s_\psi(u) = 1 - \Lambda_q(D)$ on the support and $\psi(u) + s_\psi(u) \ge 1 - \Lambda_q(D)$ off it.
+  \item If $q = 2b$ is even, let $G_b$ be the graph on $V$ in which $u \sim w$ when one of $u, w$ reaches the other in at most $b$ steps. Then $W$ is the adjacency matrix of $G_b$, $\Lambda_q(D) = 1 - 1/\omega(G_b)$, $\omega^*(D) = \omega(G_b)$ and $\sigma(D) = n / \omega(G_b)$; a maximizer is the uniform weight on a maximum clique.
+  \item If $q = 2a + 1$ is odd, write $d = \operatorname{dist}(u, w)$ and $d' = \operatorname{dist}(w, u)$. Then $W[u, w] = 1$ if $\min(d, d') \le a$ or $d = d' = b$; $W[u, w] = \tfrac12$ if $\min(d, d') = b < \max(d, d')$; and $W[u, w] = 0$ otherwise. Some maximizer is supported on a set of vertices pairwise comparable within $b$ steps; and for every such set $S$, if $\ell(S)$ denotes the average over $u \in S$ of the number of $w \in S$ with $W[u, w] = \tfrac12$, then $\Lambda_q(D) \ge 1 - \bigl(1 + \tfrac12 \ell(S)\bigr)/|S|$. In particular $1 - 1/\omega(G^{=1}) \le \Lambda_q(D) \le 1 - 1/\omega(G^{>0})$, where $G^{=1}$ is the graph of tight pairs and $G^{>0}$ the graph of pairs with $W > 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) is the first-order condition for a quadratic form on the simplex, the multiplier being $\psi^{\top} W \psi$; the second form uses $(W\psi)(u) = 1 - \psi(u) - s_\psi(u)$. (ii) is the theorem of Motzkin and Straus~\cite{MotzkinStraus65}. (iii) Since $d + d' \ge q + 1 = 2a + 2$, the four indicators in the definition of $W$ give the three cases. If $W[u, w] = 0$ for two vertices of the support of a maximizer, then $\psi^{\top} W \psi$ is affine along the segment that moves mass from one to the other, so the mass can be moved to one of them without loss; repeating this gives a support on which $W > 0$. The lower bound is the value of the uniform weight on $S$, and the last statement follows from (ii) and the entrywise monotonicity of $\psi^{\top} W \psi$ in $W$.
+\end{proof}
+
+\subsection{Relation to the double-delta inequality, the ball walk, and the row functional}
+
+\paragraph{Indicator weights.}
+For $\psi = \mathbf{1}_U$ one has $\mathrm{quad}_R(\mathbf{1}_U) = \sum_{z \in U} |\Punc(z, R) \cap U| = \sum_{z \in U} \mathrm{outR}_R(z)$, $\|\psi\|^2 = |U|$ and $|\psi|^2 = |U|^2$, so~\eqref{eq:bq_quad} is exactly the symmetric double-delta inequality~\eqref{eq:super_relv}. Theorem~\ref{thm:bq_quad} is its extension from subsets to weights.
+
+\paragraph{The bilinear law and the ball walk.}
+Multiplying Lemma~\ref{lem:bq_pair} for a weight $w$ by a second weight $p(u)$ gives, for $p, w \in \Delta(V)$,
+\begin{equation}
+\label{eq:bq_bilinear}
+  \sum_u p(u) w(u) + \sum_u p(u)\, w\bigl(\Punc(u, b)\bigr) + \sum_u w(u)\, p\bigl(\Punc(u, a)\bigr) \;\le\; 1 .
+\end{equation}
+The first step of the proof of Corollary~\ref{cor:ballwalk_order} is~\eqref{eq:bq_bilinear} with $w$ uniform and $p = \mu_a$; the backward term $\E_{\mu_a} |\revP(\cdot, a)|$ is then converted into forward ball sizes by the entropy inequality of Theorem~\ref{thm:ballwalk_KL}, which is where the logarithms enter. The quadratic law is the diagonal $p = w = \psi$ of~\eqref{eq:bq_bilinear}: the conversion of the backward term is the exact identity used in the proof of Theorem~\ref{thm:bq_quad}, at the price that ball masses are measured by $\psi$ and that the Cauchy--Schwarz step of Corollary~\ref{cor:bq_order} is needed. The two bounds are different specializations of~\eqref{eq:bq_bilinear}, and neither is a formal consequence of the other.
+
+\paragraph{The row functional.}
+Let $A = A_{\le 1}$. The linear weight method works with the rows $w(x) + q\, w(\outN(x))$, $w \in \Delta(V)$: a vertex with row at most $1$ is a \emph{small row}, and a weight all of whose rows exceed $1$ is a \emph{strict countermodel}. Put
+\[
+  \gamma(\psi) \;=\; \psi^{\top} \bigl(q A - A_{\le a} - A_{\le b}\bigr) \psi \;=\; \sum_u \psi(u) \Bigl( q\, \psi(\outN(u)) - \psi(\Punc(u, a)) - \psi(\Punc(u, b)) \Bigr),
+\]
+the \emph{growth defect} of $\psi$; it is at most $0$ when the $\psi$-mass of balls grows at least linearly on $\psi$-average.
+
+\begin{proposition}[Bridge identity]
+\label{prop:bq_bridge}
+For every $\psi \in \Delta(V)$,
+\begin{equation}
+\label{eq:bq_bridge}
+  \sum_u \psi(u) \bigl( \psi(u) + q\, \psi(\outN(u)) \bigr) \;=\; 1 - \mathrm{Def}(\psi) + \gamma(\psi) .
+\end{equation}
+Hence a weight with $\gamma(\psi) \le \mathrm{Def}(\psi)$ has a small row on its support, and a strict countermodel $w$ satisfies $\gamma(w) > \mathrm{Def}(w) \ge 0$. Moreover, in a strict countermodel, $q\, w(\outN(u)) > w(\Punc(u, b')) + w(\revP(u, a'))$ for every vertex $u$ and every $a', b' \ge 0$ with $a' + b' = q$.
+\end{proposition}
+
+\begin{proof}
+The left side is $\|\psi\|^2 + q\,\psi^{\top} A \psi$; substitute $\|\psi\|^2 = 1 - \psi^{\top} M \psi - \mathrm{Def}(\psi)$ from~\eqref{eq:bq_identity}. If $\gamma \le \mathrm{Def}$ the $\psi$-average of the rows is at most $1$. The last statement is Lemma~\ref{lem:bq_pair} for $w$ combined with $w(u) + q\,w(\outN(u)) > 1$.
+\end{proof}
+
+At $q = 3$, $\gamma(\psi) = \sum_v \psi(v) \bigl( \psi(\outN(v)) - \psi(N^{++}(v)) \bigr)$, where $N^{++}(v)$ is the set of vertices at distance exactly two from $v$: the growth defect is minus the $\psi$-averaged second-neighbourhood surplus.
+
+\begin{remark}[The two optimal weights differ]
+\label{rem:bq_two_weights}
+Let $D = C_{q+1}[C_{q+1}, K_1, \dots, K_1]$ be the directed $(q+1)$-cycle with one vertex replaced by a directed $(q+1)$-cycle (substitution as in Section~\ref{subsec:bq_subst}); it has $2q + 1$ vertices and is pair-tight, so the unique maximizer of $\psi^{\top} W \psi$ is the uniform weight. The weights with all rows $w(x) + q\,w(\outN(x))$ equal are different: the cyclic recursion forces the same mass $1/(q+1)$ on each of the $q + 1$ modules, hence $1/(q+1)^2$ on each vertex of the substituted cycle, and all rows equal $1$. On out-regular pair-tight digraphs both weights are uniform.
+\end{remark}
+
+\subsection{Ring induction}
+
+Let $\CH(q, d)$ denote the statement that every nonempty $q$-free digraph with all out-degrees at least $d$ has more than $q d$ vertices.
+
+\begin{lemma}[Layer floor; Lean: \texttt{layer\_floor}]
+\label{lem:bq_floor}
+Let $B, T$ be nonempty vertex sets with $D[B]$ $q$-free, suppose every vertex of $B$ has at least $r$ out-neighbours in $B \cup T$, and suppose $\CH(q, d)$ holds for $1 \le d < r$. Then $|B| + q\,|T| \ge q r + 1$.
+\end{lemma}
+
+\begin{proof}
+If $|T| \ge r$ this is $|B| \ge 1$. Otherwise every vertex of $B$ has at least $d = r - |T|$ out-neighbours inside $B$, and $1 \le d < r$ because $T \ne \emptyset$; so $|B| \ge q(r - |T|) + 1$.
+\end{proof}
+
+\begin{theorem}[Ring induction; Lean: \texttt{ring\_sum}, \texttt{ring\_count}, \texttt{ring\_perm}, \texttt{layered\_ring}]
+\label{thm:bq_ring}
+Assume $\CH(q, d)$ for $1 \le d < r$. Let $(B_i)_{i \in I}$ and $(T_i)_{i \in I}$ be finite families of nonempty vertex sets, $m = |I|$, such that each $D[B_i]$ is $q$-free and every vertex of $B_i$ has at least $r$ out-neighbours in $B_i \cup T_i$. Then
+\begin{equation}
+\label{eq:bq_ring}
+  m (q r + 1) \;\le\; \sum_i |B_i| + q \sum_i |T_i| .
+\end{equation}
+In particular, if $\sum_i |T_i| \le \sum_i |B_i|$ and $m \ge q + 1$, then $\sum_i |B_i| \ge q r + 1$. This applies when $T_i = B_{\sigma(i)}$ for a permutation $\sigma$ of $I$; if moreover the $B_i$ are pairwise disjoint subsets of a $q$-free vertex set $W$, then $|W| > q r$.
+\end{theorem}
+
+\begin{proof}
+Sum Lemma~\ref{lem:bq_floor} over $i$ to get~\eqref{eq:bq_ring}. Under the two extra hypotheses the right side is at most $(q + 1) \sum_i |B_i|$ and the left side at least $(q + 1)(q r + 1)$. For $T_i = B_{\sigma(i)}$ the two sums are equal.
+\end{proof}
+
+No partition of the vertex set, no cyclic order of the layers and no regularity is used; the only structural input is that the out-neighbourhood of each layer is confined to the layer and one target set.
+
+\subsection{Substitution}
+\label{subsec:bq_subst}
+
+Let $D_0$ be a digraph on $V_0$ and $(H_v)_{v \in V_0}$ digraphs on disjoint vertex sets. The \emph{substitution} $D = D_0[H_v]$ has vertex set $\bigsqcup_v V(H_v)$, the arcs of every $H_v$, and all arcs from $V(H_u)$ to $V(H_v)$ whenever $u \to v$ in $D_0$. For a real vector $c = (c_v)_{v \in V_0}$ put
+\[
+  \Lambda(D_0; c) = \max_{s \in \Delta(V_0)} \Bigl( s^{\top} W_{D_0} s + \sum_v c_v s_v^2 \Bigr), \qquad
+  \rho(D_0; c) = \max_{s \in \Delta(V_0)} \min_{u \in V_0} \bigl( s(\outN(u)) + c_u s_u \bigr),
+\]
+and $\rho(D) = \rho(D; 0) = \max_{w \in \Delta(V)} \min_x w(\outN(x))$, the value of the out-neighbourhood game. Both functionals are nondecreasing in $c$, and $\Lambda(D_0; 0) = \Lambda_q(D_0)$.
+
+\begin{theorem}[Substitution]
+\label{thm:bq_subst}
+Let $D_0$ and all $H_v$ be $q$-free and $D = D_0[H_v]$. Then:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item $D$ is $q$-free. For $k \le q$, $x \in V(H_u)$, $y \in V(H_v)$: if $u \ne v$ then $y \in \Punc_D(x, k)$ if and only if $v \in \Punc_{D_0}(u, k)$; if $u = v$ then $y \in \Punc_D(x, k)$ if and only if $y \in \Punc_{H_u}(x, k)$.
+  \item For $\psi = \sum_v s_v \psi_v$ with $s \in \Delta(V_0)$ and $\psi_v \in \Delta(V(H_v))$,
+  \[
+    \psi^{\top} W_D\, \psi \;=\; s^{\top} W_{D_0}\, s + \sum_v s_v^2\, \psi_v^{\top} W_{H_v} \psi_v .
+  \]
+  \item $\Lambda_q(D) = \Lambda\bigl(D_0; (\Lambda_q(H_v))_v\bigr)$ and $\rho(D) = \rho\bigl(D_0; (\rho(H_v))_v\bigr)$.
+  \item If $D_0$ is pair-tight, then $\omega^*(D) = \sum_v \omega^*(H_v)$; the optimal module masses are $s_v = \omega^*(H_v) / \omega^*(D)$, and inside each module the optimal weight is an optimal weight of the module.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Deleting the steps that stay inside a module turns a walk of $D$ into a walk of $D_0$ that is no longer; conversely a walk of $D_0$ lifts to a walk of $D$ of the same length with arbitrary prescribed vertices in the modules it visits. A walk of length at most $q$ between two vertices of one module $H_u$ that leaves the module projects to a closed walk of $D_0$ through $u$ of positive length at most $q$, which does not exist; so such walks stay in $H_u$. The three claims follow. (ii) By (i), $W_D[x, y] = W_{D_0}[u, v]$ for $x \in V(H_u)$, $y \in V(H_v)$, $u \ne v$, and $W_D$ restricted to a module is the matrix of the module. (iii) Every $\psi \in \Delta(V(D))$ has the form in (ii); maximize over the $\psi_v$ first. For the game, $w = \sum_v s_v w_v$ gives $w(\outN_D(x)) = s(\outN_{D_0}(u)) + s_u\, w_u(\outN_{H_u}(x))$ for $x \in V(H_u)$, and the minimum over $x \in V(H_u)$ is maximized by an optimal $w_u$. (iv) With $W_{D_0} = J - I$ the quantity in (iii) is $1 - \sum_v s_v^2 (1 - \Lambda_q(H_v))$, minimized on the simplex at $s_v \propto 1/(1 - \Lambda_q(H_v))$.
+\end{proof}
+
+A module that is an independent set has $\Lambda_q = 0$ and $\rho = 0$; so $\Lambda_q$ and $\rho$ are unchanged when vertices are replaced by independent sets (blow-up), and $\omega^*$ counts each vertex of a pair-tight digraph once.
+
+\begin{corollary}[Transfer through a tight base]
+\label{cor:bq_tower}
+Let $D_0$ be pair-tight and $r_0$-out-regular on $n_0 = q r_0 + 1$ vertices (for instance $C_{q+1}$, or the circulant $C_{q r_0 + 1}^{r_0}$ with arcs $u \to u + 1, \dots, u + r_0$), and let all modules $H_v$ have the same order $L$ and the same minimum out-degree $k$. Then $D = D_0[H_v]$ has $n = n_0 L$, $\delta^+(D) = r_0 L + k$, $e(D) = L - q k = e(H_v)$, and
+\[
+  \sigma(D) \;=\; n_0 \Bigl( \sum_v \sigma(H_v)^{-1} \Bigr)^{-1},
+\]
+the harmonic mean of the spreads of the modules. If all modules equal $H$ and $\psi$ restricts to the same weight $f$ on every module, then $\sigma_D(\psi) = \sigma_H(f)$ and $Q_{r_0 L + k}(\psi) = Q_k(f)$, the right side computed in $H$.
+\end{corollary}
+
+\begin{proof}
+The parameters are immediate. By Theorem~\ref{thm:bq_subst}(iv), $\sigma(D) = n / \omega^*(D) = n_0 L / \sum_v \omega^*(H_v)$ and $\omega^*(H_v) = L / \sigma(H_v)$. For equal modules and $s$ uniform, Theorem~\ref{thm:bq_subst}(ii) gives $1 - \psi^{\top} W_D \psi = \tfrac{1}{n_0} (1 - f^{\top} W_H f)$ for $f \in \Delta(V(H))$, that is $\sigma_D(\psi) = \sigma_H(f)$; the equality of the $Q$ follows from Proposition~\ref{prop:bq_exact} and $e(D) = e(H)$.
+\end{proof}
+
+For unequal modules the weight required by Theorem~\ref{thm:bq_subst}(iv) puts mass proportional to $\omega^*(H_v)$, not to $|H_v|$, on the module $H_v$; the uniform weight on $D$ is optimal only if all modules have the same $\omega^*$ and uniform optimal weights.
+
+\subsection{Classes in which the uniform weight suffices, and equality cases}
+
+\begin{proposition}
+\label{prop:bq_uniform}
+Let $D$ be $q$-free with $\delta^+(D) \ge r \ge 1$. In each of the following cases $|\Punc(u, j)| \ge j r$ for all $u$ and all $j \le b$, hence $Q_r(\mathbf{1}) \ge 0$ and the criterion holds with the uniform weight.
+\begin{enumerate}[label=(\roman*),nosep]
+  \item $q \le 2$.
+  \item $D$ is vertex-transitive and $q \ge 2$.
+  \item For every $u$ and every $j \le b$, every walk of length $j$ from $u$ ends at distance exactly $j$ from $u$. At $q = 3$ this says that $D$ has no transitive triangle.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $|\Punc(u, a)| + |\Punc(u, b)| \ge q r$ for all $u$ then $n \cdot \mathrm{quad}(\mathbf{1}) \ge q r\, n^2 > (q r - 1) n^2$. (i) Here $a, b \le 1$ and $|\Punc(u, 1)| \ge r$. (ii) By Hamidoune's theorem~\cite[Theorem~4]{Hamidoune07}, in a vertex-transitive digraph $|\Punc(v, j)| \ge |\Punc(v, j - 1)| + r$ whenever no in-neighbour of $v$ lies in $\Punc(v, j)$; in a $q$-free digraph this holds for $j \le q - 1$, and $b \le q - 1$ for $q \ge 2$. (iii) The set of vertices at distance exactly $j$ from $u$ contains the $r$ out-neighbours of any vertex at distance $j - 1$, so each of the first $b$ distance layers has at least $r$ vertices.
+\end{proof}
+
+In case (ii) the same bound for the reverse digraph gives $1 + b' r + a' r \le n$ for every split, so a vertex-transitive digraph with $n = q r + 1$ is pair-tight for every split $a' + b' = q$ with $a', b' \le q - 1$.
+
+\begin{proposition}[Equality without extremality]
+\label{prop:bq_tight}
+Let $q \ge 2$, $r \ge 1$, $n = q r + 2$ and $D = C_n^r$ the circulant on $\Z_n$ with arcs $u \to u + 1, \dots, u + r$. Then $D$ is $q$-free and $r$-regular, the uniform weight maximizes $\psi^{\top} W \psi$, and
+\[
+  \Lambda_q(D) = \frac{q r}{q r + 2} = q\,\rho(D), \qquad \sigma(D) = 2 = e(D), \qquad \max_\psi Q_r(\psi) = 0 .
+\]
+The same holds for every blow-up of $D$ by independent sets of a common size $m$, where $\sigma = e = 2m$.
+\end{proposition}
+
+\begin{proof}
+A closed walk of length $\ell \le q$ advances by a total between $\ell$ and $\ell r < n$, so $D$ is $q$-free, and $\Punc(u, j) = u + [1, j r]$ for $j \le q$. For $d = w - u \in [1, n - 1]$ this gives $W[u, w] = 1 - \tfrac12 [d = a r + 1] - \tfrac12 [d = b r + 1]$, and $b r + 1 = n - (a r + 1)$; so $W = J - I - \tfrac12 (S + S^{\top})$ with $S$ the shift by $a r + 1$. For $x$ with $\sum x = 0$, $x^{\top} W x = -\|x\|^2 - x^{\top} S x \le 0$. As $W \mathbf{1}$ is constant, $\psi^{\top} W \psi \le \tfrac{1}{n^2} \mathbf{1}^{\top} W \mathbf{1} = q r / n$ on the simplex. Regularity gives $\rho(D) = r / n$. Blow-ups change neither $\Lambda_q$ nor $\rho$ (Theorem~\ref{thm:bq_subst}).
+\end{proof}
+
+Together with the pair-tight digraphs on $q r + 1$ vertices, where $\sigma = e = 1$, this shows that the bound $\max_\psi Q_r(\psi) \ge 0$ is attained with equality on digraphs of arbitrarily large excess; for $q = 3$, $r = 1$ the example is the directed pentagon, with $\Lambda_3(C_5) = 3/5$.
+
+\subsection{Canonical weights do not suffice}
+\label{subsec:bq_obstruction}
+
+Fix integers $j \ge 1$, $k \ge 3j + 1$, $s \ge 0$ and $g \ge 2$. The digraph $H = H_{j,k,s,g}$ has blocks indexed by $i \in \Z_g$, each consisting of a set $S_i$ of $s$ \emph{sources}, a set $C_i$ of $k$ vertices carrying the circulant $C_k^j$, and a set $F_i$ of $k - j$ vertices; its arcs are those of the circulants together with all arcs $S_i \to C_i$, $C_i \to F_i$ and $F_i \to C_{i+1}$. It is $k$-out-regular and $3$-free on $L = g(s + 2k - j)$ vertices, the sources have in-degree $0$, and $|N^{++}(v)|$ equals $k - j$ on sources, $k + j$ on the $C_i$ and $k - j$ on the $F_i$. Let $D = C_4[H]$ be the substitution of $H$ for every vertex of the directed $4$-cycle: $D$ is $3$-free, strongly connected and $r$-out-regular with
+\[
+  n = 4L, \qquad r = L + k, \qquad e(D) = L - 3k .
+\]
+We consider the following weights on $D$: the stationary distribution $\pi$ of the simple random walk; $1 + t/r^2$, where $t(v)$ is the number of arcs inside $\outN(v)$; the in-degree $\din$; and $\beta(v) = \dout(v) + \din(v) + \tfrac12 |N^{++}(v)| + \tfrac12 |N^{--}(v)|$, where $N^{--}(v)$ is the set of vertices at in-distance exactly two.
+
+\begin{proposition}
+\label{prop:bq_dilution}
+For $D = C_4[H_{j,k,s,g}]$ and $q = 3$:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item $Q_r(\mathbf{1}) = -\dfrac{j (s - j)}{2 (s + 2k - j)}$, independently of $g$.
+  \item Each $\psi \in \{\pi,\; 1 + t/r^2,\; \din,\; \beta\}$ satisfies $\bigl| Q_r(\psi) - Q_r(\mathbf{1}) \bigr| \le 2k\, \eta (2 + \eta)$ with $\eta = (s + k)/(L - s)$.
+  \item Consequently, if $j(s - j) > s + 2k - j$ (the smallest case is $j = 2$, $k = 7$, $s = 17$), then $Q_r(\mathbf{1}) < -\tfrac12$ for every $g$, and $Q_r(\psi) < -\tfrac12$ for each of the four weights for all sufficiently large $g$.
+  \item The indicator $z$ of the non-source vertices has $Q_r(z) = \dfrac{3k}{2} \cdot \dfrac{s}{2k - j} + \dfrac{(s + 2k - j)\, j^2}{2 (2k - j)^2} > 0$, so $D$ satisfies the criterion.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+All five weights are invariant under the automorphism of $D$ that shifts the four layers, so each restricts to the same function $f$ on every layer, and $Q_r(\psi) = Q_k(f)$ computed in $H$ by Corollary~\ref{cor:bq_tower}. In $H$, $|\Punc(u, 1)| + |\Punc(u, 2)| = 2k + |N^{++}(u)|$, so
+\[
+  Q_k(\mathbf{1}) = \frac{1}{2L} \sum_{u \in V(H)} \bigl( |N^{++}(u)| - k \bigr) = \frac{g}{2L} \bigl( -s j + k j - (k - j) j \bigr),
+\]
+which is (i). For (ii), let $1 \le f \le 1 + \eta$ after scaling. Then $f^{\top} M f / |f|^2$ lies between $(1 + \eta)^{-2}$ and $(1 + \eta)^2$ times its value at $f = \mathbf{1}$, so $|Q_k(f) - Q_k(\mathbf{1})| \le \bigl( (1 + \eta)^2 - 1 \bigr) \bar h / 2$, where $\bar h \le 4k$ is the average of $|\Punc(u, 1)| + |\Punc(u, 2)|$ in $H$. It remains to bound the ratio $\max f / \min f$. In $H$ the in-degrees lie in $[0, s + k]$, $t_H \le k^2$, $|N^{++}| \le 2k$ and $|N^{--}| \le s + 2k$. For $\din$: $f = L + \din_H$. For $t$: the arcs inside $\outN_D(v)$ are those inside $\outN_H(v)$ together with $2 k L$ arcs meeting the next layer, so $f = 1 + (2kL + t_H)/r^2$ and the ratio is at most $1 + k^2/L^2$. For $\beta$: $f = 3L + k + \din_H + \tfrac12 |N^{++}_H| + \tfrac12 |N^{--}_H|$, with variable part in $[0, 3(s + k)]$. For $\pi$: each layer has mass $\tfrac14$ and $p = 4\pi$ on a layer satisfies $p(h) = \bigl( 1 + p(\inN_H(h)) \bigr)/r$, whence $1/(L + k) \le p \le 1/(L - s)$. In all cases the ratio is at most $1 + (s + k)/(L - s)$. (iii) follows since $\eta \to 0$ as $g \to \infty$. For (iv), $Q_r(z) = Q_k(z|_H)$, and in $H$ the sum of $|\Punc(u, 1) \setminus S| + |\Punc(u, 2) \setminus S|$ over non-sources is $g\bigl( k(3k + j) + (k - j)(3k - j) \bigr) = g \bigl( 3k(2k - j) + j^2 \bigr)$, with $|z|_H| = g(2k - j)$; simplify.
+\end{proof}
+
+The mechanism is dilution. The sources lower the average of $|N^{++}|$ below $k$ inside $H$, the tower $C_4[H]$ leaves $Q$ unchanged (Corollary~\ref{cor:bq_tower}) but adds $L$ to every in-degree and $2kL$ to every $t$, and any weight computed from bounded-radius or stationary data becomes uniform up to a relative error $O((s + k)/L)$. To first order in $1/g$ the stationary weight deviates from uniform by the relative amounts $-k/L$ on sources, $+s/L$ on the $C_i$ and $0$ on the $F_i$, which gives $Q_r(\pi) = Q_r(\mathbf{1}) + \dfrac{s k (2s + 3k + 3j)}{2 g (s + 2k - j)^2} + O(g^{-2})$: the correction has the right sign and vanishes with $g$.
+
+\begin{obstruction}[Canonical weights on diluted towers, $q = 3$]
+\label{obs:bq_canonical}
+On $D = C_4[H_{j,k,s,g}]$, floating-point evaluation (probe \texttt{tower\_q3.py}) gives the following values of $Q_r$; the criterion requires a value above $-0.5$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$(j, k, s, g)$ & $n$ & $r$ & $\mathbf{1}$ & $\pi$ & $1 + t/r^2$ & $\din$ & $\beta$ \\
+\midrule
+$(2, 7, 18, 2)$ & $240$ & $67$ & $-0.533$ & $+1.38$ & $-0.536$ & & \\
+$(3, 10, 30, 24)$ & $4512$ & $1138$ & $-0.862$ & $-0.585$ & $-0.862$ & $-0.584$ & $-0.737$ \\
+$(2, 7, 40, 30)$ & $6240$ & $1567$ & $-0.731$ & $-0.547$ & $-0.731$ & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The statements $Q_r(\pi) \ge 0$ and $Q_r(1 + t/r^2) \ge 0$ for $r$-out-regular $q$-free digraphs are therefore false, also in the weaker form $Q_r > -\tfrac12$, and so are the corresponding statements for $\din$ and $\beta$ (Proposition~\ref{prop:bq_dilution}(iii) for all large $g$). All these digraphs have $n > 3r$ and satisfy the criterion with the indicator of the non-source vertices, for which $Q_r = 27.2$ and $35.7$ on the last two rows (Proposition~\ref{prop:bq_dilution}(iv)).
+\end{obstruction}
+
+\subsection{Cutoff three: second-neighbourhood weights}
+
+At $q = 3$ the split is $(a, b) = (1, 2)$ and $\Punc(u, 2) = \outN(u) \sqcup N^{++}(u)$. By the second-neighbourhood theorem in its weighted form~\cite[Corollary~5.1]{SNC26}, every oriented graph carries a weight $\omega \in \Delta(V)$ with $\omega(\outN(v)) \le \omega(N^{++}(v))$ for every vertex $v$; we call such a weight a \emph{Seymour weight}.
+
+\begin{proposition}
+\label{prop:bq_seymour}
+Let $D$ be $3$-free and let $\psi \ge 0$ satisfy $\psi(\outN(v)) \le \psi(N^{++}(v))$ for every $v$ with $\psi(v) > 0$. Then
+\[
+  \|\psi\|^2 + 3\, \mathrm{quad}_1(\psi) \;\le\; |\psi|^2 ,
+\]
+so some vertex of the support has $\psi(v) + 3 \psi(\outN(v)) \le |\psi|$; and if $3 n\, \mathrm{quad}_1(\psi) > (3r - 1) |\psi|^2$ then $n > 3r$.
+\end{proposition}
+
+\begin{proof}
+$\mathrm{quad}_2(\psi) = \mathrm{quad}_1(\psi) + \sum_v \psi(v) \psi(N^{++}(v)) \ge 2\, \mathrm{quad}_1(\psi)$; apply Theorem~\ref{thm:bq_quad} and Corollary~\ref{cor:bq_order}.
+\end{proof}
+
+So a weight that has the second-neighbourhood property on its support has a small row at cutoff three, and for such a weight the criterion reduces to the one-step density $n\, \mathrm{quad}_1(\psi) > (r - \tfrac13) |\psi|^2$. The stationary weight always has the density, since $\mathrm{quad}_1(\pi) = r \|\pi\|^2 \ge r/n$ on an $r$-out-regular digraph, but by Proposition~\ref{prop:bq_dilution} it need not have the surplus. Conversely:
+
+\begin{obstruction}[Seymour weights, $q = 3$]
+\label{obs:bq_seymour}
+Let $H' = H'_{j,k,g}$ be $H_{j,k,0,g}$ (no sources), with $\gcd(j, k) = 1$; it is $3$-free and $k$-out-regular on $g(2k - j)$ vertices. Every weight $\psi$ with $\psi(\outN(v)) \le \psi(N^{++}(v))$ at \emph{every} vertex has the same mass on all $C_i$ and all $F_i$, is constant on each $C_i$, and has
+\[
+  Q_k(\psi) \;=\; -\frac{3 j^2}{8 k}, \qquad \text{while} \qquad Q_k(\mathbf{1}) = \frac{j^2}{2(2k - j)} > 0 .
+\]
+For $(j, k, g) = (5, 16, 2)$, with $n = 54$ and $r = 16$, every Seymour weight has $Q_{16} = -75/128 < -\tfrac12$.
+\end{obstruction}
+
+\begin{proof}
+For $x \in F_i$, $\outN(x) = C_{i+1}$ and $N^{++}(x) = F_{i+1}$, so $\psi(C_{i+1}) \le \psi(F_{i+1})$. For $x \in C_i$ at position $t$, $\outN(x) = C_i[t+1, t+j] \cup F_i$ and $N^{++}(x) = C_i[t+j+1, t+2j] \cup C_{i+1}$; summing the inequality over $t \in \Z_k$ gives $\psi(F_i) \le \psi(C_{i+1})$. Around the cycle of blocks all these masses are equal, to $m$ say, and every inequality is an equality. Hence the window sums of $\psi$ over $j$ consecutive vertices of $C_i$ are invariant under the shift by $j$, so constant because $\gcd(j, k) = 1$, and then $\psi$ is invariant under the shift by $j$ and constant on $C_i$. Two vertices of the same $F_i$ are at distance greater than $2$ in both directions, so $\psi^{\top} M \psi$ depends only on the masses $\psi(F_i)$: a vertex of $C_i$ sees mass $(3j/k + 3)m$ in $\Punc(\cdot, 1)$ and $\Punc(\cdot, 2)$ together, a vertex of $F_i$ sees $3m$, and $Q_k(\psi) = \frac{(2k - j)(6k + 3j)}{8k} - \frac{3k}{2} = -\frac{3j^2}{8k}$. The value of $Q_k(\mathbf{1})$ is Proposition~\ref{prop:bq_dilution}(i) with $s = 0$.
+\end{proof}
+
+On $H'_{5,16,2}$ the indicator of $\bigcup_i C_i$ has the second-neighbourhood property on its support and $Q_{16} = 69/32$; the support form of Proposition~\ref{prop:bq_seymour} is therefore not excluded by this example.
+
+\paragraph{The Eulerian case.}
+Let $D$ be $3$-free and Eulerian with $\delta^+ \ge r$. The pointwise law at one vertex $v$ with $\dout(v) \le |N^{++}(v)|$, which exists by~\cite{SNC26}, gives $n - 1 \ge |\Punc(v, 2)| + \din(v) = \dout(v) + |N^{++}(v)| + \din(v) \ge 3 \dout(v) \ge 3r$; so $\CH(3, r)$ holds for Eulerian digraphs without any summation. The summed law with the uniform weight is $n + 2|A| + \sum_v |N^{++}(v)| \le n^2$ ($|A|$ the number of arcs), and for $r$-regular $D$ the uniform criterion is $\frac1n \sum_v |N^{++}(v)| > r - 1$. The averaged statement $\sum_v |N^{++}(v)| \ge \sum_v |\outN(v)|$ for Eulerian digraphs is Conjecture~6.15 of~\cite{Sullivan06} and is not known. What the summed law adds to the pointwise one is a density statement: every $3$-free digraph with $\sum_v |N^{++}(v)| \ge |A|$ has $|A| \le n(n - 1)/3$, which for Eulerian digraphs is the bound of Conjecture~6.16 of~\cite{Sullivan06}; this implication uses no Eulerian hypothesis.
+
+\subsection{The Tur\'an form and the remaining target}
+\label{subsec:bq_target}
+
+\begin{definition}[Existence forms]
+\label{def:bq_forms}
+Let $D$ be $q$-free with $r = \delta^+(D) \ge 1$.
+\begin{enumerate}[label=(\Alph*),nosep]
+  \item[(W)] \emph{Weak form}: some $\psi \ge 0$ has $Q_r(\psi) > -\tfrac12$; equivalently $\sigma(D) < e(D) + 1$.
+  \item[(T)] \emph{Tur\'an form}: some $\psi \ge 0$ has $Q_r(\psi) \ge 0$; equivalently $\sigma(D) \le e(D)$, that is, $q r \le n\, \Lambda_q(D)$, that is, $\omega^*(D)\,(n - q r) \ge n$.
+  \item[(T$^*$)] \emph{Homogeneous form}: $q\, \rho(D) \le \Lambda_q(D)$; that is, some $\psi \in \Delta(V)$ has $\psi^{\top} (A_{\le a} + A_{\le b}) \psi \ge q\, \rho(D)$.
+\end{enumerate}
+For even $q = 2b$, call a set $S \subseteq V$ \emph{comparable} if of any two of its vertices one reaches the other in at most $b$ steps (never both, by $q$-freeness). By Proposition~\ref{prop:bq_kkt}(ii), (T) says that there is a comparable set $S$ with $|S|\,(n - q r) \ge n$, and (W) says that there is one with $|S|\,(n - q r + 1) > n$.
+\end{definition}
+
+\begin{proposition}
+\label{prop:bq_forms}
+\begin{enumerate}[label=(\roman*),nosep]
+  \item (T$^*$) implies (T), (T) implies (W), and (W) implies $n > q r$. (For even $q$, the step from a comparable set $S$ with $|S|(n - q r) \ge n$ to $n > q r$ is Lean: \texttt{order\_gt\_of\_turan\_form}.)
+  \item (T$^*$) holds for $D$ if and only if (T) holds for every blow-up of $D$ by nonempty independent sets, and if and only if (W) does. Hence the three statements, each asserted for all $q$-free digraphs, are equivalent.
+  \item If $S \subseteq V$ has $\delta^+(D[S]) \ge \delta^+(D)$ and $D[S]$ satisfies (T) (respectively (W)), then so does $D$. In particular each form is inherited from a terminal strong component, and it suffices to treat digraphs in which no proper induced subdigraph has the same minimum out-degree. (For even $q$ and (T): Lean: \texttt{Comparable.mono}, \texttt{turan\_form\_mono}.)
+  \item Let $D = D_0[H_v]$ with all $H_v$ satisfying (T$^*$), and suppose $q\, \rho(D_0; c) \le \Lambda(D_0; q c)$ for $c = (\rho(H_v))_v$. Then $D$ satisfies (T$^*$). If $D_0$ is pair-tight and regular on $q r_0 + 1$ vertices and all modules equal $H$, then (T$^*$) for $D$ is equivalent to (T$^*$) for $H$, and likewise for (T) and for (W).
+  \item If $n = q r + 1$, then (T) holds if and only if $D$ is pair-tight.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $\rho(D) \ge r/n$ (uniform strategy), and the last implication is Corollary~\ref{cor:bq_order}. (ii) For $m : V \to \Z_{\ge 1}$ the blow-up $D[m]$ has $|m|$ vertices, minimum out-degree $\min_u m(\outN(u))$, and $\Lambda_q(D[m]) = \Lambda_q(D)$ by Theorem~\ref{thm:bq_subst}. So (T) for $D[m]$ reads $q \min_u m(\outN(u)) / |m| \le \Lambda_q(D)$ and (W) reads $q \min_u m(\outN(u)) / |m| < \Lambda_q(D) + 1/|m|$. Both follow from $q\,\rho(D) \le \Lambda_q(D)$, and conversely each gives $q\,\rho(D) \le \Lambda_q(D)$ along a sequence $m^{(t)}$ with $|m^{(t)}| \to \infty$ and $m^{(t)}/|m^{(t)}|$ converging to an optimal strategy. (iii) Distances in $D[S]$ are at least those in $D$, so $\Lambda_q(D) \ge \Lambda_q(D[S])$; with $n' = |S|$ and $r' = \delta^+(D[S]) \ge r$ this gives $\sigma(D) \le \tfrac{n}{n'} \sigma(D[S]) \le \tfrac{n}{n'} (n' - q r) \le n - q r$ because $n \ge n'$, and similarly with $n' - q r + 1$ and strict inequality (using $q r \ge 1$). (iv) By Theorem~\ref{thm:bq_subst}(iii) and monotonicity in $c$, $\Lambda_q(D) = \Lambda(D_0; (\Lambda_q(H_v))) \ge \Lambda(D_0; (q \rho(H_v))) \ge q\, \rho(D_0; (\rho(H_v))) = q\, \rho(D)$. For a pair-tight regular base on $n_0 = q r_0 + 1$ vertices and a constant $c$, counting gives $\rho(D_0; c) = (r_0 + c)/n_0$ and $\Lambda(D_0; c') = (q r_0 + c')/n_0$, so $q \rho(D) - \Lambda_q(D) = \bigl( q \rho(H) - \Lambda_q(H) \bigr)/n_0$; for (T) and (W) use $\sigma(D) = \sigma(H)$ and $e(D) = e(H)$ from Corollary~\ref{cor:bq_tower}. (v) Here $e(D) = 1$, and $\sigma(D) \le 1$ exactly when $D$ is pair-tight (Proposition~\ref{prop:bq_exact}).
+\end{proof}
+
+\begin{conjecture}[Tur\'an form; open]
+\label{conj:bq_turan}
+Every $q$-free digraph $D$ with $r = \delta^+(D) \ge 1$ satisfies $q r \le n\, \Lambda_q(D)$. For even $q = 2b$: $V$ contains a set $S$ of pairwise comparable vertices with
+\[
+  |S| \cdot (n - q r) \;\ge\; n .
+\]
+\end{conjecture}
+
+By Proposition~\ref{prop:bq_forms}(i) the conjecture contains $\CH(q, r)$; it is a strengthening of the Caccetta--H\"aggkvist conjecture and not a reduction of it. By Proposition~\ref{prop:bq_forms}(ii) it is equivalent to the statement that every $q$-free digraph has a weight $\psi \in \Delta(V)$ with
+\begin{equation}
+\label{eq:bq_target}
+  \psi^{\top} \bigl( A_{\le \lfloor q/2 \rfloor} + A_{\le \lceil q/2 \rceil} \bigr) \psi \;\ge\; q \cdot \max_{w \in \Delta(V)} \min_{x \in V} w(\outN(x)) ,
+\end{equation}
+and to the weak form for all digraphs, which is the form ``some weight passes the criterion of Corollary~\ref{cor:bq_order}''. Beyond the bound $e(D) \ge 1$ it requires the spread bound $\sigma(D) = n/\omega^*(D) \le e(D)$; at $n = q r + 1$ this is the rigidity statement that every extremal digraph is pair-tight (Proposition~\ref{prop:bq_forms}(v)).
+
+\begin{proposition}[Cases in which the Tur\'an form holds]
+\label{prop:bq_known}
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{$q \le 2$.} Here (T$^*$) holds. For $q = 2$, (T) is Tur\'an's theorem for the underlying graph of an oriented graph with at least $n r$ arcs.
+  \item \emph{Growth.} Let $q = 2b$. If some nonempty $T \subseteq V$ has $n \sum_{u \in T} |\Punc(u, b) \cap T| \ge b r\, |T|^2$, then $T$ contains a comparable $S$ with $|S|(n - q r) \ge n$ (Lean: \texttt{exists\_comparable}, \texttt{turan\_form\_of\_growth}); conversely such an $S$ has this growth (Lean: \texttt{growth\_of\_comparable}, \texttt{growth\_of\_turan\_form}), so (T) is equivalent to $Q_r(\mathbf{1}_T) \ge 0$ for some $T$. In particular (T) holds when $|\Punc(u, b)| \ge b r$ for all $u$, hence for $r \le 2$ (Lean: \texttt{turan\_form\_of\_uniform\_growth}, \texttt{turan\_form\_degree\_one}, \texttt{turan\_form\_degree\_two}). For every $q$, (T) holds in the classes of Proposition~\ref{prop:bq_uniform}, and (T$^*$) holds there when $D$ is regular.
+  \item \emph{Equality.} (T) holds with equality for blow-ups by independent sets of a common size $t$ of a pair-tight digraph with minimum out-degree $r$ on $q r + 1$ vertices ($\sigma = e = t$; for even $q$, the blow-up has $n' - q r' = t$ and $\omega(G_b) = q r + 1 = n'/t$), and so does (T$^*$) when that digraph is regular. Both hold with equality for $C_{qr+2}^r$ and its blow-ups (Proposition~\ref{prop:bq_tight}).
+  \item \emph{Towers.} For $D_0$ pair-tight and regular on $q r_0 + 1$ vertices, each form holds for $D_0[H]$ if and only if it holds for $H$ (Proposition~\ref{prop:bq_forms}(iv)); for $D_0 = C_{q+1}$ and even $q$, the order and $\omega(G_b)$ are multiplied by $q + 1$ and $n - q r$ is unchanged.
+  \item \emph{Trivial range.} Let $q \ge 2$. A directed path on $a + 1$ vertices is pairwise tight, so $\omega^*(D) \ge a + 1$ and (T) holds whenever $n \ge q r (1 + 1/a)$. A digraph that violates (T) and has $n > q r$ therefore has $q r < n < q r(1 + 1/a)$, and by (d) and Proposition~\ref{prop:bq_forms}(ii) a minimal one is neither a tower over a tight base nor a blow-up.
+  \item \emph{The obstruction families.} (T$^*$) holds for $H'_{j,k,g}$, $H_{j,k,s,g}$ and $C_4[H_{j,k,s,g}]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) For $q \le 2$ an optimal strategy $w$ of the game has $w^{\top} M w = q\, w^{\top} A w \ge q \rho(D)$. For $q = 2$, $G_1$ is the underlying graph, with $m \ge n r$ edges, and Tur\'an's theorem gives $\omega \ge n^2/(n^2 - 2m) \ge n/(n - 2r)$. (b) The degree of $u$ in $G_b[T]$ is $|\Punc(u, b) \cap T| + |\revP(u, b) \cap T|$, so $G_b[T]$ has $\sum_{u \in T} |\Punc(u, b) \cap T|$ edges and Tur\'an's theorem applies; the converse is Proposition~\ref{prop:bq_kkt}(ii), the maximum of $Q_r$ being attained at the indicator of a clique. For the classes of Proposition~\ref{prop:bq_uniform}, $Q_r(\mathbf{1}) \ge 0$, and $\rho(D) = r/n$ for regular $D$. (c) Blow-ups preserve $\Lambda_q$ and $\rho$ and multiply $n$ and $\delta^+$ by $t$; a pair-tight digraph on $n = q r + 1$ vertices has $\Lambda_q = 1 - 1/n = q r/n$, and $\rho = r/n$ if it is regular. (d) and (e) are immediate; for odd $q$ the path on $a + 1$ vertices has all distances at most $a$. (f) On $H'$ the uniform weight is an optimal strategy with value $k/n$ (all in-degrees equal $k$), and $Q_k(\mathbf{1}) > 0$ by Proposition~\ref{prop:bq_dilution}(i). The sources of $H$ have in-degree $0$, so $\rho(H) = \rho(H')$, attained off the sources, while $\Lambda_3(H) \ge \Lambda_3(H') \ge 3 \rho(H')$. Finally apply (d).
+\end{proof}
+
+\paragraph{Computations.}
+Exact solver searches over all digraphs with the given parameters (probes in \texttt{checkpoints/subdiagonal/ball\_quadratic\_probes}) report: for $(q, r, n) = (4, 2, 10)$ and $(4, 2, 11)$ the minimum of $\omega(G_2)$ is $5$ in both cases, the values required by (T) being $5$ and $4$; at $q = 3$ the digraphs that minimize the largest pairwise tight set have $\Lambda_3$ equal to $q r/n$ for $(r, n) = (2, 8)$ and $(3, 11)$ and larger than $q r/n$ for $(2, 9)$ and $(3, 12)$. The equalities at $n = q r + 2$ agree with Proposition~\ref{prop:bq_tight}. A local search (probe \texttt{turan\_anneal.py}: arc redirections that keep $q$-freeness and out-regularity, started from $C_n^r$ and from random digraphs) over $30$ parameter triples with $q \in \{2, 4, 6, 8\}$, $r \le 8$ and $n \le 40$ found no digraph violating (T); in every case with $n - q r \le 2$ the smallest $\omega(G_b)$ it reached is exactly the value required by (T). This search is weak evidence only: it does not leave the neighbourhood of its starting points easily. The exact search at $r = 3$ (probe \texttt{turan\_form\_sat.py}) had not terminated on its first case $(q, r, n) = (4, 3, 13)$ within its time limit when this was written.
+
+\begin{remark}[Covering by comparable sets]
+\label{rem:bq_cover}
+Let $q = 2b$. If $|\Punc(u, b)| + |\revP(u, b)| \ge q r$ for every vertex $u$ (for instance if $D$ is vertex-transitive), then every vertex is incomparable to at most $n - 1 - q r$ others, and greedy colouring of the complement of $G_b$ partitions $V$ into at most $n - q r$ comparable sets; this is stronger than (T). The covering statement is false in general, already for $q = 2$: let $y_1 \to y_2 \to y_3 \to y_1$, $y_i \to x_i$, and $x_i \to y_j$ for $j \ne i$. This oriented graph has $n = 6$ and all out-degrees $2$, so $n - q r = 2$, but $x_1, x_2, x_3$ are pairwise non-adjacent and no two of them lie in a common comparable set. It satisfies (T) with $S = \{x_1, y_1, y_2, y_3\}$.
+\end{remark}
+
+\paragraph{Sufficient forms.}
+By the bridge identity~\eqref{eq:bq_bridge}, an optimal strategy $w$ of the out-neighbourhood game satisfies $w^{\top} M w \ge q \rho(D) - \gamma(w)$; hence~\eqref{eq:bq_target} holds whenever some optimal strategy has growth defect $\gamma(w) \le 0$. The following two statements each imply Conjecture~\ref{conj:bq_turan} and are not proved here.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{Game-weight form.} Some optimal strategy $w$ of the out-neighbourhood game satisfies $w^{\top} (A_{\le a} + A_{\le b}) w \ge q \rho(D)$. It holds for $q \le 2$, on regular digraphs in the classes of Proposition~\ref{prop:bq_uniform}, on the digraphs of Section~\ref{subsec:bq_obstruction} (where the optimal strategies vanish on the sources), and with equality on the digraph of Remark~\ref{rem:bq_two_weights}. For a regular $3$-free digraph on which the uniform strategy is the only optimal one, it is the inequality $\sum_v |N^{++}(v)| \ge \sum_v |\outN(v)|$.
+  \item \emph{Looped form.} For every $q$-free $D_0$ and every $c : V_0 \to [0, 1/q)$, $q\,\rho(D_0; c) \le \Lambda(D_0; q c)$. By Proposition~\ref{prop:bq_forms}(iv) this form is closed under substitution. Its instance $D_0 = C_{q+1}$ is the elementary inequality
+  \[
+    q \cdot \min_{u \in \Z_{q+1}} \bigl( s_{u+1} + c_u s_u \bigr) \;\le\; 1 - \Bigl( \sum_{u \in \Z_{q+1}} \frac{1}{1 - q c_u} \Bigr)^{-1} \qquad (s \in \Delta(\Z_{q+1})),
+  \]
+  with equality for constant $c$ and uniform $s$; it expresses that (T$^*$) passes from the modules to a ring of $q + 1$ modules of arbitrary sizes.
+\end{enumerate}
