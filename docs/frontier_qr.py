@@ -7,7 +7,8 @@ unconditional theorem verified on main:
   - Cutoff q = 3: r <= 17 (all n <= 3r) and r = 18 through n <= 53 (FlagSOSN6T4_17_50.lean)
   - Above the diagonal (q >= r): 100% closed for all r >= 1 (AboveDiagonalAll.lean)
   - First subdiagonal (r = q + 1): 100% closed for all q >= 1 (SubdiagonalAll.lean)
-  - Second subdiagonal (r = q + 2): closed for 1 <= q <= 7 and all q >= 395 (SubdiagonalAll.lean)
+  - Second subdiagonal (r = q + 2): closed for 1 <= q <= 7 and all q >= 65 (UniformSubdiagDelta.lean, SubdiagonalAll.lean)
+  - Uniform general-Delta floor (57 + 4*Delta <= q, q >= 65, r <= 1.25 q): rootStratDelta_floor (UniformSubdiagDelta.lean)
   - Subdiagonal collar floor (70 r^2 < q^3, r >= q + 2): uniform collar-floor wedge
     crossing r = 2q at q = 281 (ParabolaCollarRelV.lean; collar floor, not full CH closure)
 """
@@ -39,10 +40,11 @@ LEGEND = [
     ("Shen (2000): q ≥ 2r − 2", "#3fa9b5", "solid"),
     ("Above diagonal (q ≥ r): 100% closed (AboveDiagonalAll)", "#188256", "solid"),
     ("First subdiagonal (r = q + 1): 100% closed, all q ≥ 1", "#ff3b7f", "solid"),
-    ("Second subdiagonal (r = q + 2): q ≥ 395 (+ 1 ≤ q ≤ 7)", "#f59e0b", "solid"),
+    ("Second subdiagonal (r = q + 2): q ≥ 65 (+ 1 ≤ q ≤ 7)", "#f59e0b", "solid"),
     ("Small degrees (1 ≤ r ≤ 9, all n) & q = 3 (r ≤ 17)", "#397aba", "solid"),
     ("Open cells (q < r, below proved subdiagonals)", None, "open"),
-    ("Collar-floor wedge (70 r² < q³, r ≥ q + 2; crosses r = 2q at q = 281)", "#8b5cf6", "collar"),
+    ("Collar floor: 70 r² < q³ (breaks r > 2q at q = 281)", "#8b5cf6", "collar"),
+    ("Uniform Δ-floor: 57 + 4Δ ≤ q (r ≤ 1.25 q, q ≥ 65)", "#f59e0b", "delta"),
 ]
 
 out = [
@@ -57,11 +59,14 @@ out = [
     '.r2q{stroke:#6e7681;stroke-width:1.1;stroke-dasharray:4,3}'
     '.cw{fill:#8b5cf6;fill-opacity:.24;stroke:#7c3aed;stroke-width:1.4}'
     '.cwt{fill:#6d28d9}'
+    '.dw{fill:#f59e0b;fill-opacity:.18;stroke:#d97706;stroke-width:1.2;stroke-dasharray:4,2}'
+    '.dwt{fill:#b45309}'
     '@media (prefers-color-scheme:dark){'
     '.t{fill:#9198a1}.tb{fill:#e6edf3}.g{stroke:#30363d}.ax{stroke:#6e7681}'
     '.open{fill:#161b22}.box{fill:#0d1117;stroke:#6e7681}'
     '.zbox{stroke:#e6edf3}.ob{fill:#161b22;stroke:#6e7681}'
-    '.r2q{stroke:#8b949e}.cw{fill:#a78bfa;fill-opacity:.26;stroke:#a78bfa}.cwt{fill:#c4b5fd}}'
+    '.r2q{stroke:#8b949e}.cw{fill:#a78bfa;fill-opacity:.26;stroke:#a78bfa}.cwt{fill:#c4b5fd}'
+    '.dw{fill:#fbbf24;fill-opacity:.20;stroke:#fbbf24}.dwt{fill:#fcd34d}}'
     '</style>',
 ]
 
@@ -69,18 +74,16 @@ out = [
 out.append(f'<text class="tb" x="{X0}" y="22" font-size="14" font-weight="700">'
            'Caccetta–Häggkvist Verification Frontier (1 ≤ q, r ≤ 620)</text>')
 
-# Legend (4 rows x 2 cols, row 3 full-width collar-floor entry)
+# Legend (4 rows x 2 cols)
 for idx, (label, fill, kind) in enumerate(LEGEND):
-    if idx < 6:
-        lx = X0 + (idx % 2) * 336
-        ly = 42 + (idx // 2) * 16.5
-    else:
-        lx = X0
-        ly = 42 + 3 * 16.5
+    lx = X0 + (idx % 2) * 336
+    ly = 42 + (idx // 2) * 16.5
     if kind == "solid":
         out.append(f'<rect x="{lx}" y="{ly - 9.2}" width="11" height="11" rx="2" fill="{fill}"/>')
     elif kind == "collar":
         out.append(f'<rect x="{lx}" y="{ly - 9.2}" width="11" height="11" rx="2" class="cw"/>')
+    elif kind == "delta":
+        out.append(f'<rect x="{lx}" y="{ly - 9.2}" width="11" height="11" rx="2" class="dw"/>')
     else:
         out.append(f'<rect x="{lx}" y="{ly - 9.2}" width="11" height="11" rx="2" class="ob"/>')
     out.append(f'<text class="t" x="{lx + 16}" y="{ly}">{escape(label)}</text>')
@@ -102,6 +105,16 @@ wedge_pts.append(f"{cx(MAX_N - 2)+CELL/2:.1f},{cy(MAX_N):.1f}")
 # Lower boundary back along r = q + 2 to (74, 76)
 wedge_pts.append(f"{cx(74)+CELL/2:.1f},{cy(76)+CELL/2:.1f}")
 out.append(f'<polygon points="{" ".join(wedge_pts)}" class="cw"/>')
+
+# 0b. Translucent amber uniform general-Delta floor cone: 57 + 4*Delta <= q, q >= 65, r = q + Delta
+# Starts at (q = 65, r = 67) and hits top edge r = 620 at q = (4 * 620 + 57) / 5 = 507.4.
+q_delta_top = (4.0 * MAX_N + 57.0) / 5.0
+pts_delta = (
+    f"{cx(65)+CELL/2:.1f},{cy(67)+CELL/2:.1f} "
+    f"{cx(q_delta_top)+CELL/2:.1f},{cy(MAX_N):.1f} "
+    f"{cx(MAX_N - 2)+CELL/2:.1f},{cy(MAX_N):.1f}"
+)
+out.append(f'<polygon points="{pts_delta}" class="dw"/>')
 
 # Reference dashed ray r = 2q (from (1, 2) to (310, 620)), showing 70 r^2 < q^3 crossing at (281, 563)
 out.append(
@@ -135,18 +148,21 @@ out.append(
     'stroke="#ff3b7f" stroke-width="2.6" stroke-linecap="butt"/>'
 )
 
-# 6. Second subdiagonal r = q + 2 (tail q >= 395 closed)
+# 6. Second subdiagonal r = q + 2 (closed for ALL q >= 65 via UniformSubdiagDelta.chdegAt_subdiag2_ge_65)
 out.append(
-    f'<line x1="{cx(395)+CELL/2:.1f}" y1="{cy(397)+CELL/2:.1f}" '
+    f'<line x1="{cx(65)+CELL/2:.1f}" y1="{cy(67)+CELL/2:.1f}" '
     f'x2="{cx(MAX_N - 2)+CELL/2:.1f}" y2="{cy(MAX_N)+CELL/2:.1f}" '
     'stroke="#f59e0b" stroke-width="2.8" stroke-linecap="butt"/>'
 )
+
+# Highlight start dot for r = q + 2 unconditional closure at (q = 65, r = 67)
+out.append(f'<circle cx="{cx(65)+CELL/2:.1f}" cy="{cy(67)+CELL/2:.1f}" r="3.4" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>')
 
 # Highlight crossing dot where 70 r^2 < q^3 breaks r > 2q at (q = 281, r = 563)
 out.append(f'<circle cx="{cx(281)+CELL/2:.1f}" cy="{cy(563)+CELL/2:.1f}" r="3.6" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>')
 
 # Gridlines and ticks
-ticks = [1, 100, 200, 281, 395, 500, 620]
+ticks = [1, 65, 200, 281, 400, 500, 620]
 for q in ticks:
     x = cx(q) + CELL / 2
     out.append(f'<line x1="{x:.1f}" y1="{Y0}" x2="{x:.1f}" y2="{Y0 + H:.1f}" class="g" stroke-dasharray="2,3"/>')
@@ -162,9 +178,11 @@ out.append(f'<text fill="#ffffff" x="{cx(430):.1f}" y="{cy(305):.1f}" font-size=
 out.append(f'<text fill="#ffffff" x="{cx(430):.1f}" y="{cy(287):.1f}" font-size="10.5">100% closed (q ≥ r)</text>')
 out.append(f'<text fill="#ff3b7f" x="{cx(255):.1f}" y="{cy(245):.1f}" font-size="11" font-weight="700" '
            f'transform="rotate(-45 {cx(255):.1f} {cy(245):.1f})">r = q + 1 (100% closed, all q ≥ 1)</text>')
-out.append(f'<text fill="#d97706" x="{cx(465):.1f}" y="{cy(560):.1f}" font-size="10.5" font-weight="700" text-anchor="end">'
-           'r = q + 2 (CH closed, q ≥ 395)</text>')
-out.append(f'<line x1="{cx(469):.1f}" y1="{cy(556):.1f}" x2="{cx(508):.1f}" y2="{cy(514):.1f}" stroke="#d97706" stroke-width="1.2"/>')
+out.append(f'<text class="dwt" x="{cx(372):.1f}" y="{cy(422):.1f}" font-size="9.6" font-weight="700" '
+           f'transform="rotate(-48 {cx(372):.1f} {cy(422):.1f})">57 + 4Δ ≤ q (r ≤ 1.25 q)</text>')
+out.append(f'<text fill="#d97706" x="{cx(452):.1f}" y="{cy(560):.1f}" font-size="10.2" font-weight="700" text-anchor="end">'
+           'r = q + 2 (CH closed, q ≥ 65)</text>')
+out.append(f'<line x1="{cx(456):.1f}" y1="{cy(557):.1f}" x2="{cx(548):.1f}" y2="{cy(550):.1f}" stroke="#d97706" stroke-width="1.2"/>')
 
 # Collar-floor wedge & r = 2q crossing annotations
 out.append(f'<text class="cwt" x="{cx(310):.1f}" y="{cy(462):.1f}" font-size="11" font-weight="700">'
@@ -239,7 +257,7 @@ out.append(f'<text class="t" x="{IX + IW / 2:.1f}" y="{IY + IH - 6:.1f}" text-an
 
 # Axis titles
 out.append(f'<text class="t" x="{X0 + W / 2:.1f}" y="{Y0 + H + 38:.1f}" text-anchor="middle" font-weight="600">'
-           'cutoff q = ⌈n / r⌉  (above diagonal &amp; r = q + 1: 100% closed; 70 r² &lt; q³: collar floor)</text>')
+           'cutoff q = ⌈n / r⌉  (above diagonal &amp; r = q + 1: 100% closed; r = q + 2: q ≥ 65; 70 r² &lt; q³: collar floor)</text>')
 out.append(f'<text class="t" x="16" y="{Y0 + H / 2:.1f}" text-anchor="middle" '
            f'transform="rotate(-90 16 {Y0 + H / 2:.1f})" font-weight="600">degree r</text>')
 out.append('</svg>')

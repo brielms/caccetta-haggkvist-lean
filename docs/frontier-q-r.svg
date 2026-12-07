@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 733 815" width="733" height="815" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11">
 <title>Caccetta-Haggkvist Lean 4 verification frontier across (q, r)</title>
-<style>.t{fill:#57606a}.tb{fill:#24292f}.g{stroke:#d0d7de;stroke-width:.6}.ax{stroke:#8c959f;stroke-width:1}.open{fill:#f6f8fa}.box{fill:#ffffff;stroke:#8c959f;stroke-width:1}.zbox{fill:none;stroke:#24292f;stroke-width:1.1;stroke-dasharray:3,2}.ob{fill:#f6f8fa;stroke:#8c959f;stroke-width:.8}.r2q{stroke:#6e7681;stroke-width:1.1;stroke-dasharray:4,3}.cw{fill:#8b5cf6;fill-opacity:.24;stroke:#7c3aed;stroke-width:1.4}.cwt{fill:#6d28d9}@media (prefers-color-scheme:dark){.t{fill:#9198a1}.tb{fill:#e6edf3}.g{stroke:#30363d}.ax{stroke:#6e7681}.open{fill:#161b22}.box{fill:#0d1117;stroke:#6e7681}.zbox{stroke:#e6edf3}.ob{fill:#161b22;stroke:#6e7681}.r2q{stroke:#8b949e}.cw{fill:#a78bfa;fill-opacity:.26;stroke:#a78bfa}.cwt{fill:#c4b5fd}}</style>
+<style>.t{fill:#57606a}.tb{fill:#24292f}.g{stroke:#d0d7de;stroke-width:.6}.ax{stroke:#8c959f;stroke-width:1}.open{fill:#f6f8fa}.box{fill:#ffffff;stroke:#8c959f;stroke-width:1}.zbox{fill:none;stroke:#24292f;stroke-width:1.1;stroke-dasharray:3,2}.ob{fill:#f6f8fa;stroke:#8c959f;stroke-width:.8}.r2q{stroke:#6e7681;stroke-width:1.1;stroke-dasharray:4,3}.cw{fill:#8b5cf6;fill-opacity:.24;stroke:#7c3aed;stroke-width:1.4}.cwt{fill:#6d28d9}.dw{fill:#f59e0b;fill-opacity:.18;stroke:#d97706;stroke-width:1.2;stroke-dasharray:4,2}.dwt{fill:#b45309}@media (prefers-color-scheme:dark){.t{fill:#9198a1}.tb{fill:#e6edf3}.g{stroke:#30363d}.ax{stroke:#6e7681}.open{fill:#161b22}.box{fill:#0d1117;stroke:#6e7681}.zbox{stroke:#e6edf3}.ob{fill:#161b22;stroke:#6e7681}.r2q{stroke:#8b949e}.cw{fill:#a78bfa;fill-opacity:.26;stroke:#a78bfa}.cwt{fill:#c4b5fd}.dw{fill:#fbbf24;fill-opacity:.20;stroke:#fbbf24}.dwt{fill:#fcd34d}}</style>
 <text class="tb" x="58" y="22" font-size="14" font-weight="700">Caccetta–Häggkvist Verification Frontier (1 ≤ q, r ≤ 620)</text>
 <rect x="58" y="32.8" width="11" height="11" rx="2" fill="#3fa9b5"/>
 <text class="t" x="74" y="42.0">Shen (2000): q ≥ 2r − 2</text>
@@ -9,33 +9,37 @@
 <rect x="58" y="49.3" width="11" height="11" rx="2" fill="#ff3b7f"/>
 <text class="t" x="74" y="58.5">First subdiagonal (r = q + 1): 100% closed, all q ≥ 1</text>
 <rect x="394" y="49.3" width="11" height="11" rx="2" fill="#f59e0b"/>
-<text class="t" x="410" y="58.5">Second subdiagonal (r = q + 2): q ≥ 395 (+ 1 ≤ q ≤ 7)</text>
+<text class="t" x="410" y="58.5">Second subdiagonal (r = q + 2): q ≥ 65 (+ 1 ≤ q ≤ 7)</text>
 <rect x="58" y="65.8" width="11" height="11" rx="2" fill="#397aba"/>
 <text class="t" x="74" y="75.0">Small degrees (1 ≤ r ≤ 9, all n) &amp; q = 3 (r ≤ 17)</text>
 <rect x="394" y="65.8" width="11" height="11" rx="2" class="ob"/>
 <text class="t" x="410" y="75.0">Open cells (q &lt; r, below proved subdiagonals)</text>
 <rect x="58" y="82.3" width="11" height="11" rx="2" class="cw"/>
-<text class="t" x="74" y="91.5">Collar-floor wedge (70 r² &lt; q³, r ≥ q + 2; crosses r = 2q at q = 281)</text>
+<text class="t" x="74" y="91.5">Collar floor: 70 r² &lt; q³ (breaks r &gt; 2q at q = 281)</text>
+<rect x="394" y="82.3" width="11" height="11" rx="2" class="dw"/>
+<text class="t" x="410" y="91.5">Uniform Δ-floor: 57 + 4Δ ≤ q (r ≤ 1.25 q, q ≥ 65)</text>
 <rect x="58" y="108" width="651.0" height="651.0" class="open"/>
 <polygon points="135.2,679.6 137.3,676.4 139.4,673.1 141.5,669.7 143.6,666.3 145.7,662.9 147.8,659.4 149.9,655.9 152.0,652.4 154.1,648.8 156.2,645.1 158.3,641.5 160.4,637.8 162.5,634.0 164.6,630.2 166.7,626.4 168.8,622.6 170.9,618.7 173.0,614.7 175.1,610.8 177.2,606.8 179.3,602.7 181.4,598.7 183.5,594.6 185.6,590.4 187.7,586.2 189.8,582.0 191.9,577.8 194.0,573.5 196.1,569.2 198.2,564.9 200.3,560.5 202.4,556.1 204.5,551.6 206.6,547.2 208.7,542.7 210.8,538.1 212.9,533.6 215.0,529.0 217.1,524.3 219.2,519.7 221.3,515.0 223.4,510.3 225.5,505.5 227.6,500.8 229.7,495.9 231.8,491.1 233.9,486.2 236.0,481.4 238.1,476.4 240.2,471.5 242.3,466.5 244.4,461.5 246.5,456.5 248.6,451.4 250.7,446.3 252.8,441.2 254.9,436.0 257.0,430.8 259.1,425.6 261.2,420.4 263.3,415.2 265.4,409.9 267.5,404.6 269.6,399.2 271.7,393.9 273.8,388.5 275.9,383.1 278.0,377.6 280.1,372.1 282.2,366.6 284.3,361.1 286.4,355.6 288.5,350.0 290.6,344.4 292.7,338.8 294.8,333.1 296.9,327.5 299.0,321.8 301.1,316.0 303.2,310.3 305.3,304.5 307.4,298.7 309.5,292.9 311.6,287.1 313.7,281.2 315.8,275.3 317.9,269.4 320.0,263.4 322.1,257.5 324.2,251.5 326.3,245.5 328.4,239.4 330.5,233.4 332.6,227.3 334.7,221.2 336.8,215.1 338.9,208.9 341.0,202.7 343.1,196.5 345.2,190.3 347.3,184.1 349.4,177.8 351.5,171.5 353.6,165.2 355.7,158.9 357.8,152.5 359.9,146.1 362.0,139.7 364.1,133.3 366.2,126.9 368.3,120.4 370.4,113.9 372.1,108.0 706.4,108.0 135.2,679.7" class="cw"/>
+<polygon points="125.7,689.2 590.2,108.0 706.4,108.0" class="dw"/>
 <line x1="58.5" y1="757.4" x2="383.0" y2="108.0" class="r2q"/>
 <polygon points="58.0,759.0 709.0,759.0 709.0,108.0" fill="#188256"/>
 <polygon points="75.8,749.5 709.0,749.5 709.0,432.4" fill="#3fa9b5"/>
 <rect x="58.0" y="749.6" width="651.0" height="9.5" fill="#397aba"/>
 <rect x="60.1" y="741.1" width="2.2" height="17.9" fill="#397aba"/>
 <line x1="58.5" y1="757.4" x2="707.4" y2="108.5" stroke="#ff3b7f" stroke-width="2.6" stroke-linecap="butt"/>
-<line x1="472.2" y1="342.7" x2="706.4" y2="108.5" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="butt"/>
+<line x1="125.7" y1="689.2" x2="706.4" y2="108.5" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="butt"/>
+<circle cx="125.7" cy="689.2" r="3.4" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
 <circle cx="352.5" cy="168.4" r="3.6" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
 <line x1="58.5" y1="108" x2="58.5" y2="759.0" class="g" stroke-dasharray="2,3"/>
 <text class="t" x="58.5" y="774.0" text-anchor="middle" font-size="10">1</text>
-<line x1="162.5" y1="108" x2="162.5" y2="759.0" class="g" stroke-dasharray="2,3"/>
-<text class="t" x="162.5" y="774.0" text-anchor="middle" font-size="10">100</text>
+<line x1="125.7" y1="108" x2="125.7" y2="759.0" class="g" stroke-dasharray="2,3"/>
+<text class="t" x="125.7" y="774.0" text-anchor="middle" font-size="10">65</text>
 <line x1="267.5" y1="108" x2="267.5" y2="759.0" class="g" stroke-dasharray="2,3"/>
 <text class="t" x="267.5" y="774.0" text-anchor="middle" font-size="10">200</text>
 <line x1="352.5" y1="108" x2="352.5" y2="759.0" class="g" stroke-dasharray="2,3"/>
 <text class="t" x="352.5" y="774.0" text-anchor="middle" font-size="10">281</text>
-<line x1="472.2" y1="108" x2="472.2" y2="759.0" class="g" stroke-dasharray="2,3"/>
-<text class="t" x="472.2" y="774.0" text-anchor="middle" font-size="10">395</text>
+<line x1="477.5" y1="108" x2="477.5" y2="759.0" class="g" stroke-dasharray="2,3"/>
+<text class="t" x="477.5" y="774.0" text-anchor="middle" font-size="10">400</text>
 <line x1="582.5" y1="108" x2="582.5" y2="759.0" class="g" stroke-dasharray="2,3"/>
 <text class="t" x="582.5" y="774.0" text-anchor="middle" font-size="10">500</text>
 <line x1="708.5" y1="108" x2="708.5" y2="759.0" class="g" stroke-dasharray="2,3"/>
@@ -60,8 +64,9 @@
 <text fill="#ffffff" x="508.5" y="438.8" font-size="12" font-weight="600">Above diagonal</text>
 <text fill="#ffffff" x="508.5" y="457.7" font-size="10.5">100% closed (q ≥ r)</text>
 <text fill="#ff3b7f" x="324.7" y="501.8" font-size="11" font-weight="700" transform="rotate(-45 324.7 501.8)">r = q + 1 (100% closed, all q ≥ 1)</text>
-<text fill="#d97706" x="545.2" y="171.0" font-size="10.5" font-weight="700" text-anchor="end">r = q + 2 (CH closed, q ≥ 395)</text>
-<line x1="549.4" y1="175.2" x2="590.4" y2="219.3" stroke="#d97706" stroke-width="1.2"/>
+<text class="dwt" x="447.6" y="315.9" font-size="9.6" font-weight="700" transform="rotate(-48 447.6 315.9)">57 + 4Δ ≤ q (r ≤ 1.25 q)</text>
+<text fill="#d97706" x="531.5" y="171.0" font-size="10.2" font-weight="700" text-anchor="end">r = q + 2 (CH closed, q ≥ 65)</text>
+<line x1="535.8" y1="174.2" x2="632.4" y2="181.5" stroke="#d97706" stroke-width="1.2"/>
 <text class="cwt" x="382.4" y="273.9" font-size="11" font-weight="700">70 r² &lt; q³</text>
 <text class="cwt" x="382.4" y="290.7" font-size="9.5">(collar floor, r ≥ q + 2)</text>
 <text class="cwt" x="388.8" y="137.4" font-size="9.8" font-weight="700">breaks r &gt; 2q at (281, 563)</text>
@@ -621,6 +626,6 @@
 <text class="t" x="94.0" y="149.6" text-anchor="end" font-size="8.8">30</text>
 <rect x="98.0" y="144.0" width="168.0" height="168.0" fill="none" class="ax"/>
 <text class="t" x="175.0" y="338.0" text-anchor="middle" font-size="8.8">q = 3, r = 18: n ≤ 53 proved (n = 54 open)</text>
-<text class="t" x="383.5" y="797.0" text-anchor="middle" font-weight="600">cutoff q = ⌈n / r⌉  (above diagonal &amp; r = q + 1: 100% closed; 70 r² &lt; q³: collar floor)</text>
+<text class="t" x="383.5" y="797.0" text-anchor="middle" font-weight="600">cutoff q = ⌈n / r⌉  (above diagonal &amp; r = q + 1: 100% closed; r = q + 2: q ≥ 65; 70 r² &lt; q³: collar floor)</text>
 <text class="t" x="16" y="433.5" text-anchor="middle" transform="rotate(-90 16 433.5)" font-weight="600">degree r</text>
 </svg>

@@ -3,6 +3,7 @@ import checkpoints.subdiagonal.StationaryCH34
 import checkpoints.subdiagonal.GeneralSubdiagAll
 import checkpoints.subdiagonal.TiltedBallWalkQ2
 import checkpoints.subdiagonal.ParabolaCollarRelV
+import checkpoints.subdiagonal.UniformSubdiagDelta
 
 /-!
 # Subdiagonal Engine Aggregator (`checkpoints/subdiagonal/SubdiagonalAll.lean`)
@@ -13,8 +14,10 @@ with ZERO edits to `checkpoints/above_diagonal/` or `Capstone.lean`:
 
 - **100% First Subdiagonal (`r = q + 1`, ALL `q ≥ 1`, general non-biregular):**
   `chdegAt_subdiag1_all`, `CH_first_subdiagonal_all`
-- **Second Subdiagonal Tail (`r = q + 2`, ALL `q ≥ 395`, both odd and even `q`):**
-  `chdegAt_subdiag2_ge_395`
+- **Second Subdiagonal Tail (`r = q + 2`, ALL `q ≥ 65`, both odd and even `q`, zero lookup tables):**
+  `chdegAt_subdiag2_ge_65`, `chdegAt_subdiag2_ge_395`
+- **Uniform General-`Δ` Subdiagonal Engine (`1 ≤ Δ`, `65 ≤ q`, `57 + 4 * Δ ≤ q`, asymptotic `r ≤ 1.25 q`):**
+  `closed_shell_retained_budget_of_no_minFanDelta`, `rootStratDelta_floor`, `rootStratQ2_floor_ge_65`
 - **Uniform Parabolic Subdiagonal Collar Floor (`70 r² < q³`, ALL `r ≥ q + 2`, breaking `r > 2q` at `q ≥ 281`, + `pLin (q + 2)` for ALL `q ≥ 65`):**
   `subdiag_parabola_collar_floor_70`, `subdiag_pLin_collar_floor_70`, `subdiag_lin_collar_floor_q2_ge_65`
 - **All-`q` Bi-Regular First Subdiagonal (`r = q + 1`, ALL `q ≥ 1`):**
@@ -177,3 +180,15 @@ end LeanCH.Subdiagonal
 /-- info: 'LeanCH.Subdiagonal.subdiag_lin_collar_floor_q2_ge_65' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Subdiagonal.subdiag_lin_collar_floor_q2_ge_65
+/-- info: 'LeanCH.Subdiagonal.closed_shell_retained_budget_of_no_minFanDelta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.closed_shell_retained_budget_of_no_minFanDelta
+/-- info: 'LeanCH.Subdiagonal.rootStratDelta_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.rootStratDelta_floor
+/-- info: 'LeanCH.Subdiagonal.rootStratQ2_floor_ge_65' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.rootStratQ2_floor_ge_65
+/-- info: 'LeanCH.Subdiagonal.chdegAt_subdiag2_ge_65' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.chdegAt_subdiag2_ge_65
