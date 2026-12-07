@@ -1,0 +1,438 @@
+\section{Stationary Walk Laws, Universal Ball-Walk KL, and Unconditional Analytic Closures}
+\label{sec:stationary}
+
+In non-bi-regular digraphs, Theorem~\ref{thm:M1}(ii) still enforces $\pi(N) \le \frac{q+1}{q^2+q+1}$ for any stationary measure $\pi$ of the $1$-step random walk, yet this alone cannot yield $|V| \ge q(q+1)+1$ because $\pi(N)$ can be strictly smaller than $|N|/|V|$ (realized by $\Z_{13} \leftrightarrow \texttt{alternating\_fans}(3)$ on $n = 27$ vertices). To break through non-bi-regularity systematically, we develop two complementary stationary-measure engines:
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item the \textbf{$1$-step stationary walk laws} (Theorems~A and~B, merged to \texttt{main} in \texttt{Stationary\-CH34.lean}), giving a $10$-line unconditional analytic proof of $\CH(3, 4)$; and
+  \item the \textbf{Universal Ball-Walk KL + Discharging method} (Theorem~C, formalized in \texttt{BallWalkCH45.lean}), which yields $1$-page, zero-casework, non-bi-regular analytic proofs of $\CH(4, 5)$ (Lean-verified), $\CH(5, 6)$, and $\CH(6, 7)$, and opens a scale-invariant route toward general $\CH(q, q+1)$.
+\end{enumerate}
+
+\subsection{One-Step Stationary Walk Laws (Theorems A and B) and Analytic \texorpdfstring{$\CH(3, 4)$}{CH(3, 4)}}
+\label{subsec:thmAB}
+
+Let $D = (V, A)$ be any finite $r$-out-regular digraph ($r \ge 1$). Passing to a terminal strongly connected component (or using Ces\`aro averaging of $P^t$ directly, as formalized in \texttt{exists\_markov\_stationary}) yields a stationary probability distribution $\pi$ on $V$ satisfying $\sum_{v \in V} \pi(v) = 1$ and $\pi(v) = \frac{1}{r} \sum_{u \in \inN_V(v)} \pi(u)$ for all $v \in V$.
+
+\begin{theorem}[Theorem A: Stationary in-degree floor, \texttt{StationaryCH34.lean}]
+\label{thm:statA}
+Let $D$ be any finite strongly connected $r$-out-regular digraph ($r \ge 1$) with stationary distribution $\pi$. Then:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{(Entropy / KL form)} $\E_\pi[\din] = \sum_{v \in V} \pi(v)\,\din(v) \ge r$, with equality if and only if $\pi$ is uniform (i.e.\ $D$ is $r$-bi-regular).
+  \item \textbf{(Algebraic quadratic form)} $\E_{\pi^2}[\din] := \dfrac{\sum_{v \in V} \pi(v)^2\,\din(v)}{\sum_{v \in V} \pi(v)^2} \ge r$, with equality iff $D$ is $r$-bi-regular.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For each $v \in V$, since $\din(v) \ge 1$ and $\sum_{u \in \inN(v)} \pi(u) = r\pi(v)$, Jensen's inequality on $\psi(x) = x \ln x$ gives
+\[
+  \frac{1}{\din(v)} \sum_{u \in \inN(v)} \pi(u) \ln \pi(u) \;\ge\; \frac{r \pi(v)}{\din(v)} \ln\!\left(\frac{r \pi(v)}{\din(v)}\right).
+\]
+Multiplying by $\din(v)$ and summing over $v \in V$ (each $u$ appears in $\inN(v)$ exactly $\dout(u) = r$ times on the left) cancels $r \sum \pi(v) \ln \pi(v)$ identically and leaves
+\[
+  0 \;\ge\; \sum_{v \in V} \pi(v) \ln\!\left(\frac{r}{\din(v)}\right) \;\ge\; \sum_{v \in V} \pi(v) \left(1 - \frac{\din(v)}{r}\right) \;=\; 1 - \frac{1}{r}\E_\pi[\din],
+\]
+using $\ln x \ge 1 - 1/x$. Hence $\E_\pi[\din] \ge r$, with equality iff $\din \equiv r$ and $\pi$ is uniform.
+
+(ii) Cauchy--Schwarz on $\sum_{u \in \inN(v)} \pi(u) = r\pi(v)$ gives $r^2\pi(v)^2/\din(v) \le \sum_{u \in \inN(v)} \pi(u)^2$; summing over $v \in V$ yields $\sum \pi(v)^2/\din(v) \le \frac{1}{r}\sum \pi(v)^2$, and a second Cauchy--Schwarz gives $\sum \pi(v)^2 \din(v) \ge r \sum \pi(v)^2$.
+\end{proof}
+
+\begin{theorem}[Theorem B: Stationary second-layer floor on $r = q + 1$, \texttt{StationaryCH34.lean}]
+\label{thm:statB}
+Let $q \ge 2$, and let $D$ be a $q$-free $(q+1)$-out-regular digraph on $V$ with stationary distribution $\pi$ and complete-fan family $\Fcal$. Then:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item Every vertex $u \in V$ satisfies $|L_2(u)| \ge q$, with $|L_2(u)| = q$ if and only if $\outN_V(u) = N$ for a (unique) complete $C_{q+1}$-fan $(N, T) \in \Fcal$ (i.e.\ $u \in S(N) := \{z \in V \setminus N : \outN_V(z) = N\}$).
+  \item Every fan vertex $w \in N$ for $(N, T) \in \Fcal$ satisfies $|L_2(w)| \ge q + 2$.
+  \item For every $(N, T) \in \Fcal$, stationarity forces $\pi(S(N)) \le \dfrac{q}{q+1}\,\pi(N)$.
+  \item Consequently,
+  \begin{equation}
+  \label{eq:statB}
+    \E_\pi\bigl[|L_2|\bigr] \;\ge\; (q + 1) + \frac{1}{q + 1} \sum_{N \in \Fcal} \pi(N) \;\ge\; q + 1.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Follows from Lemmas~\ref{lem:layer2_subdiag} and~\ref{lem:chordless_cycle}, with uniqueness by Theorem~\ref{thm:multi_contraction}(i).
+(ii) For $w \in N$ with cycle successor $c(w)$, $L_1(w) = \{c(w)\} \sqcup T$. Because $|T| = q$, $D[T]$ is acyclic and has an internal sink $t^* \in T$ sending all $q + 1$ out-neighbors into $V \setminus (N \cup T) \subseteq L_2(w)$; adding $c(c(w)) \in L_2(w) \cap N$ gives $|L_2(w)| \ge q + 2$.
+(iii) Summing stationarity over $v \in N$ gives $(q+1)\pi(N) = \sum_{u \in N} \dout_N(u)\pi(u) + \sum_{u \notin N}\dout_N(u)\pi(u) \ge \pi(N) + (q+1)\pi(S(N))$.
+(iv) Charging $-1$ on $\bigsqcup S(N)$ and $+1$ on $\bigsqcup N$ (disjoint from $\bigsqcup S(N)$ by (ii)) yields~\eqref{eq:statB}.
+\end{proof}
+
+\begin{theorem}[Unconditional analytic $\CH(3, 4)$, \texttt{StationaryCH34.lean}]
+\label{thm:ch34}
+Every nonempty $3$-free digraph $D$ with $\delta^+(D) \ge 4$ satisfies $|V(D)| \ge 13$.
+\end{theorem}
+
+\begin{proof}
+Thin $D$ to a $4$-out-regular spanning subgraph with stationary measure $\pi$. By $3$-freeness, $\inN_V(u)$, $\{u\}$, and $\Punc(u, 2) = L_1(u) \sqcup L_2(u)$ are pairwise disjoint for every $u \in V$, so $\din(u) + 1 + 4 + |L_2(u)| \le |V|$. Taking $\E_\pi$ and applying Theorems~\ref{thm:statA}(i) and~\ref{thm:statB}(iv) gives $|V| \ge 4 + 1 + 4 + 4 = 13$.
+\end{proof}
+
+\subsection{Theorem C: The Universal Ball-Walk KL Theorem and Kernel-Entropy Generalization}
+\label{subsec:ballwalk}
+
+The breakthrough that unlocks higher cutoffs $q \ge 4$ without bi-regularity is to replace the $1$-step random walk $P$ by the \textbf{radius-$b$ ball walk} (or, more generally, \emph{any} Markov transition kernel supported inside the punctured $b$-ball $\Punc(v, b)$).
+
+For any radius $b \ge 1$, define the reverse punctured $b$-ball $\revP(w, b) = \{v \in V : w \in \Punc(v, b)\}$ and the uniform radius-$b$ ball-walk kernel
+\[
+  K_b(v, w) \;=\; \begin{cases}
+    \dfrac{1}{|\Punc(v, b)|} & \text{if } w \in \Punc(v, b), \\[6pt]
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+By Ces\`aro compactness (\texttt{BallWalkCH45.\allowbreak exists\_markov\_stationary}), every finite row-stochastic kernel $K$ on a nonempty set $V$ admits a stationary probability distribution $\mu$ satisfying $\mu K = \mu$, i.e., $\mu(w) = \sum_{v \in V} \mu(v) K(v, w)$.
+
+\begin{theorem}[Theorem C: Universal Ball-Walk and Kernel-Entropy KL Theorem, \texttt{ballWalk\_log\_rev\_ge}]
+\label{thm:ballwalk_KL}
+Let $D$ be any digraph on a finite nonempty vertex set $V$ and let $b \ge 1$ be any radius such that $\Punc(v, b) \neq \emptyset$ for all $v \in V$.
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{(General kernel-entropy form)} For \emph{any} row-stochastic kernel $K$ supported on $\{(v, w) : w \in \Punc(v, b)\}$ with stationary probability distribution $\mu$, writing $H(K(v, \cdot)) = -\sum_{w \in \Punc(v, b)} K(v, w)\log K(v, w)$ for the row Shannon entropy,
+  \begin{equation}
+  \label{eq:kernel_entropy_KL}
+    \E_\mu\bigl[H(K(v, \cdot))\bigr] \;\le\; \E_\mu\bigl[\log |\revP(w, b)|\bigr].
+  \end{equation}
+  \item \textbf{(Uniform ball-walk form, Lean-verified)} Specializing to $K = K_b$ with stationary distribution $\mu_b$ yields
+  \begin{equation}
+  \label{eq:ballwalk_KL}
+    \E_{\mu_b}\bigl[\log |\Punc(v, b)|\bigr] \;\le\; \E_{\mu_b}\bigl[\log |\revP(w, b)|\bigr].
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For every $w \in V$ with $\mu(w) > 0$ (which implies $\revP(w, b) \neq \emptyset$ by stationarity) and every $v \in \revP(w, b)$ with $\mu(v) K(v, w) > 0$, apply $\log x \le x - 1$ to $x = \frac{\mu(w)/|\revP(w, b)|}{\mu(v) K(v, w)}$ and multiply by $\mu(v) K(v, w)$:
+\[
+  \mu(v) K(v, w) \Bigl(\log \mu(w) - \log|\revP(w, b)| - \log \mu(v) - \log K(v, w)\Bigr)
+  \;\le\; \frac{\mu(w)}{|\revP(w, b)|} - \mu(v) K(v, w).
+\]
+Summing over $v \in \revP(w, b)$ annihilates the right-hand side via $\sum_{v \in \revP(w, b)} \mu(v) K(v, w) = \mu(w)$:
+\[
+  \mu(w)\log\mu(w) - \mu(w)\log|\revP(w, b)| + \sum_{v \in \revP(w, b)} \mu(v) K(v, w)\bigl(-\log\mu(v) - \log K(v, w)\bigr) \;\le\; 0.
+\]
+Summing over $w \in V$ and swapping the double sum (using $\sum_{w \in \Punc(v, b)} K(v, w) = 1$) cancels $\sum \mu\log\mu$ identically and yields~\eqref{eq:kernel_entropy_KL}. Taking $K(v, w) = 1/|\Punc(v, b)|$ gives $H(K_b(v, \cdot)) = \log|\Punc(v, b)|$, proving~\eqref{eq:ballwalk_KL}.
+\end{proof}
+
+\begin{corollary}[Even- and Odd-Cutoff Ball-Walk Order Lower Bounds]
+\label{cor:ballwalk_order}
+Let $D$ be $q$-free on $V$, and let $a, b \ge 1$ satisfy $a + b = q$ with $\Punc(v, a) \neq \emptyset$ for all $v \in V$. Let $\mu_a$ be stationary for $K_a$, and let $M_1, M_2 > 0$ be any positive real constants. Then:
+\begin{equation}
+\label{eq:ballwalk_asymm}
+  1 + M_1 + M_2 + \E_{\mu_a}\!\left[\bigl(|\Punc(v, b)| - M_2\bigr) + M_1 \log\frac{|\Punc(v, a)|}{M_1}\right] \;\le\; |V|.
+\end{equation}
+In particular, when $q = 2b$ is even ($a = b$, $M_1 = M_2 = M$, \texttt{ballWalk\_even\_order\_lower}),
+\begin{equation}
+\label{eq:ballwalk_even}
+  1 + 2M + \E_{\mu_b}\!\left[\bigl(|\Punc(v, b)| - M\bigr) + M \log\frac{|\Punc(v, b)|}{M}\right] \;\le\; |V|.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+By $(a + b)$-freeness, $\{u\}$, $\Punc(u, b)$, and $\revP(u, a)$ are pairwise disjoint subsets of $V$ for every $u \in V$, so $1 + |\Punc(u, b)| + |\revP(u, a)| \le |V|$. Averaging against $\mu_a$, applying the elementary lower bound $|\revP(w, a)| \ge M_1 + M_1 \log(|\revP(w, a)|/M_1)$ pointwise, and substituting $\E_{\mu_a}[\log(|\revP(w, a)|/M_1)] \ge \E_{\mu_a}[\log(|\Punc(v, a)|/M_1)]$ from Theorem~\ref{thm:ballwalk_KL}(ii) yields~\eqref{eq:ballwalk_asymm}.
+\end{proof}
+
+\paragraph{The Coboundary Discharging Principle.}
+For \emph{any} vertex potential $\varphi : V \to \R$, stationarity $\mu_a K_a = \mu_a$ gives the exact telescoping cancellation
+\[
+  \E_{\mu_a}\bigl[(K_a \varphi)(v) - \varphi(v)\bigr] \;=\; 0, \qquad\text{where } (K_a \varphi)(v) = \frac{1}{|\Punc(v, a)|}\sum_{x \in \Punc(v, a)} \varphi(x).
+\]
+Consequently, setting $M_1 = a r$, $M_2 = b r$ (so $M_1 + M_2 = q r$) and $\psi_{a, b}(v) = (|\Punc(v, b)| - M_2) + M_1 \log(|\Punc(v, a)| / M_1)$, if there exists a potential $\varphi : V \to \R$ satisfying the \textbf{strict local discharging inequality}
+\begin{equation}
+\label{eq:discharging}
+  -1 \;<\; \psi_{a, b}(v) + (K_a \varphi)(v) - \varphi(v) \qquad (\forall v \in V),
+\end{equation}
+then averaging~\eqref{eq:discharging} against $\mu_a$ immediately forces $q r < |V|$, proving $\CH(q, r)$ unconditionally—with \emph{zero} bi-regularity! Crucially, the $+1$ from $\{u\}$ supplies an entire unit of slack ($-1$ rather than $0$) on the left-hand side of~\eqref{eq:discharging}.
+
+\subsection{One-Page Unconditional Analytic Proofs of \texorpdfstring{$\CH(4, 5)$}{CH(4, 5)}, \texorpdfstring{$\CH(5, 6)$}{CH(5, 6)}, and \texorpdfstring{$\CH(6, 7)$}{CH(6, 7)}}
+\label{subsec:ch456}
+
+We now demonstrate the remarkable power of Corollary~\ref{cor:ballwalk_order} and~\eqref{eq:discharging}: a single $2$-value potential $\varphi \in \{+\alpha, 0, -\beta\}$ proves unconditional (non-bi-regular) $\CH(4, 5)$, $\CH(5, 6)$, and $\CH(6, 7)$ in one page each!
+
+\begin{theorem}[Unconditional analytic $\CH(4, 5)$, \texttt{BallWalkCH45.chdegAt\_4\_5\_analytic}]
+\label{thm:ch45}
+Every nonempty $4$-free $5$-out-regular digraph $D$ on $V$ (bi-regular or not) satisfies $|V| \ge 21$.
+\end{theorem}
+
+\begin{proof}
+Set $q = 4, r = 5, b = 2, M = 10$ in~\eqref{eq:ballwalk_even}, and let $\mathrm{bad} = \{z \in V : |L_2(z)| = 4\}$ and $\mathrm{fanN} = \bigcup_{z \in \mathrm{bad}} \outN_V(z)$. By Theorem~\ref{thm:statB}, $\mathrm{bad}$ and $\mathrm{fanN}$ are disjoint, every $z \in \mathrm{bad}$ has $|\Punc(z, 2)| = 9$ and $\outN_V(z) \subseteq \mathrm{fanN}$, and every $w \in \mathrm{fanN}$ has $|\Punc(w, 2)| \ge 11$ together with two distinct cycle successors $\{w_1, w_2\} \subseteq \Punc(w, 2) \cap \mathrm{fanN}$. Define the $2$-value potential
+\[
+  \varphi(v) \;=\; \begin{cases} +2 & v \in \mathrm{fanN}, \\ -1 & v \in \mathrm{bad}, \\ 0 & \text{otherwise.} \end{cases}
+\]
+Write $m = |\Punc(v, 2)| \ge 9$. We verify~\eqref{eq:discharging} for every $v \in V$:
+\begin{enumerate}[label=\emph{Case \arabic*:},leftmargin=4.6em,nosep]
+  \item $v \in \mathrm{bad}$ ($m = 9$, $\varphi(v) = -1$): $\outN_V(v) \subseteq \Punc(v, 2) \cap \mathrm{fanN}$ contributes $5 \cdot 2 = 10$ to $\sum_{\Punc(v, 2)} \varphi$, while the remaining $4$ vertices contribute $\ge -4$, so $(K_2\varphi)(v) - \varphi(v) \ge \frac{6}{9} + 1 = \frac{5}{3}$. Since $\log(9/10) \ge -1/9$, $\psi_2(v) \ge -1 - 10/9 = -19/9$, giving $\psi_2(v) + (K_2\varphi)(v) - \varphi(v) \ge -4/9 > -1$.
+  \item $v \in \mathrm{fanN}$ ($m \ge 11$, $\varphi(v) = 2$): $\{w_1, w_2\} \subseteq \Punc(v, 2) \cap \mathrm{fanN}$ contributes $+4$ and the remaining $m - 2$ vertices contribute $\ge -(m - 2)$, giving $(K_2\varphi)(v) - \varphi(v) \ge \frac{6 - m}{m} - 2$. Using $\log(m/10) \ge 1 - 10/m$,
+  \[
+    \psi_2(v) + (K_2\varphi)(v) - \varphi(v) + 1 \ge (m - 10) + 10\!\left(1 - \frac{10}{m}\right) + \frac{6 - m}{m} - 1 = \frac{m(m - 2) - 94}{m} > 0
+  \]
+  since $m \ge 11 \implies m(m - 2) \ge 99 > 94$.
+  \item $v \notin \mathrm{fanN} \cup \mathrm{bad}$ with $\outN_V(v) \cap \mathrm{bad} \neq \emptyset$ ($m \ge 10$, $\varphi(v) = 0$): pick $z \in \outN_V(v) \cap \mathrm{bad}$; then $\outN_V(z) \subseteq \Punc(v, 2) \cap \mathrm{fanN}$ ($5$ vertices of $\varphi = 2$), so $\sum_{\Punc(v, 2)} \varphi \ge 10 - (m - 5) = 15 - m > -m$, whence $(K_2\varphi)(v) > -1$ and $\psi_2(v) \ge 0$.
+  \item $v \notin \mathrm{fanN} \cup \mathrm{bad}$ with $\outN_V(v) \cap \mathrm{bad} = \emptyset$ ($m \ge 10$, $\varphi(v) = 0$): all $5$ vertices of $\outN_V(v)$ satisfy $\varphi \ge 0$, so $\sum_{\Punc(v, 2)} \varphi \ge -(m - 5) > -m$, again giving $(K_2\varphi)(v) > -1$ and $\psi_2(v) \ge 0$.
+\end{enumerate}
+Averaging~\eqref{eq:discharging} against $\mu_2$ cancels $(K_2\varphi) - \varphi$ and gives $20 < |V|$.
+\end{proof}
+
+Remarkably, combining Corollary~\ref{cor:ballwalk_order} with our low-depth peeling lemma (\texttt{low\_depth\_subdiag\_step}, Section~\ref{sec:framework}) extends the \emph{exact same} $1$-page proof immediately to both odd $q = 5$ and even $q = 6$!
+
+\begin{theorem}[New Analytic Proof: Unconditional $\CH(5, 6)$ via Odd-Cutoff Ball-Walk KL]
+\label{thm:ch56}
+Every nonempty $5$-free $6$-out-regular digraph $D$ on $V$ (bi-regular or not) satisfies $|V| \ge 31$.
+\end{theorem}
+
+\begin{proof}
+Set $q = 5, r = 6, a = 2, b = 3, M_1 = 12, M_2 = 18$ in~\eqref{eq:ballwalk_asymm} with kernel $K_2$ and stationary distribution $\mu_2$, so $\psi_{2, 3}(v) = (|\Punc(v, 3)| - 18) + 12\log(|\Punc(v, 2)|/12)$ and $1 + M_1 + M_2 = 31$. Let $\mathrm{bad} = \{z \in V : |L_2(z)| = 5\}$ and let $\mathrm{fanN} = \bigcup_{(N, T) \in \Fcal} N$ be the union of \emph{all} complete $C_6$-fans in $D$ (disjoint from $\mathrm{bad}$ by Theorem~\ref{thm:statB}). We first record three elementary depth-$3$ facts (each $5$ lines from \texttt{low\_depth\_subdiag\_step} and $\CH(5, 3), \CH(5, 4)$):
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{Global depth-$3$ floor $|\Punc(v, 3)| \ge 17$ for all $v \in V$:} If $v \in \mathrm{bad}$, then $|L_2(v)| = |T| = 5$, so $D[T]$ is acyclic and its sink sends all $6$ arcs into $L_3(v)$, giving $|\Punc(v, 3)| \ge 6 + 5 + 6 = 17$. If $|L_2(v)| = 6 + e$ ($e \ge 0$) and $|\Punc(v, 3)| \le 16$, then $0 \le e \le 4$ and $|L_3(v)| + (e + 1) < 6$; applying~\eqref{eq:low_depth} with $d = 4$ ($q d = 20$), $|U| = 6$, $|N| = 6 + e$, $\mathrm{loss} = e + 1$, $h = 4 + e$ gives $|U| + \bill(5, 6, e + 1, 6 + e, 4) \in \{19, 18, 15, 17, 19\} \le 20$, contradiction.
+  \item \emph{Fan-root depth-$3$ boost $|\Punc(w, 3)| \ge 19$ for all $w \in \mathrm{fanN}$:} Let $w = w_0 \in N$ with cycle $w_0 \to w_1 \to \dots \to w_5 \to w_0$ and target $T$. Then $w_1 \in L_1(w)$, $w_2 \in L_2(w)$, and $w_3 \in L_3(w)$ (no chord $w_0 \to w_3, w_1 \to w_3$, and no arc $T \to N$). Set $U' = T$ ($|U'| = 5$), $N' = L_2(w) \setminus \{w_2\}$, $T' = L_3(w) \setminus \{w_3\}$. Every $y \in N'$ is reached from $T$ in $1$ step, so neither $T$ nor $N'$ sends any arc to $N$ (avoiding $2$- and $3$-cycles via $N \to T$). Since $D[T]$ has a sink, $|N'| \ge 6$; repeating the exact $d = 4$ budget check of~(a) with $|U'| = 5 < 6$ forces $|N'| + |T'| \ge 11$, hence $|\Punc(w, 3)| = 3 + 5 + |N'| + |T'| \ge 19$.
+  \item \emph{Exact $(6, 6, 5)$ layer characterization:} If $|L_1(v)| = 6, |L_2(v)| = 6, |L_3(v)| = 5$, then $(L_2(v), L_3(v))$ \emph{must} be a complete $C_6$-fan (so $L_2(v) \subseteq \mathrm{fanN}$). Otherwise, set $d = 3$ ($q d = 15$): either $D[L_2(v)]$ has a sink (peel $3$ sinks $S \subseteq L_2(v)$ with $0$ cross-arcs into $L_2 \setminus S$) or $D[L_2(v)]$ is a $C_6$ ($x_0 \to \dots \to x_5 \to x_0$) with some $x_0$ missing a vertex of $L_3(v)$ (hence $\dout_{L_1}(x_0) \ge 1$; take $S = \{x_0, x_4, x_5\}$). In both cases every $u \in L_1(v)$ has $\dout_{L_1 \cup S}(u) \ge 3$ and every $z \in S$ has $\dout_{L_1 \cup S}(z) \ge 1$, giving $3$-deficiency budget $\le (6 + 3) + 3 \cdot 2 = 15 = 5 \cdot 3$, contradicting $\CH(5, 3)$.
+\end{enumerate}
+Now assign the \textbf{exact same} $2$-value potential $\varphi(v) = +2$ on $\mathrm{fanN}$, $-1$ on $\mathrm{bad}$, $0$ elsewhere, and write $m = |\Punc(v, 2)|$, $m_3 = |\Punc(v, 3)|$. We verify $-1 < \psi_{2, 3}(v) + (K_2\varphi)(v) - \varphi(v)$ in all $5$ cases:
+\begin{itemize}[nosep]
+  \item $v \in \mathrm{bad}$ ($m = 11, m_3 \ge 17, \varphi(v) = -1$): $\outN_V(v) \subseteq \mathrm{fanN}$ ($6$ vertices of $+2$), so $(K_2\varphi)(v) - \varphi(v) \ge \frac{12 - 5}{11} + 1 = \frac{18}{11}$, while $\psi_{2, 3}(v) \ge -1 - \frac{12}{11} = -\frac{23}{11}$; sum $\ge -\frac{5}{11} > -1$.
+  \item $v \in \mathrm{fanN}$ ($m \ge 13, m_3 \ge 19, \varphi(v) = 2$): $\{w_1, w_2\} \subseteq \Punc(v, 2) \cap \mathrm{fanN}$ gives $(K_2\varphi)(v) - \varphi(v) \ge \frac{6 - m}{m} - 2$. Using $\log(m/12) \ge 1 - 12/m$, $\psi_{2,3}(v) + (K_2\varphi)(v) - \varphi(v) + 1 \ge 11 - \frac{138}{m} \ge 11 - \frac{138}{13} = \frac{5}{13} > 0$.
+  \item $v \notin \mathrm{fanN} \cup \mathrm{bad}$, $m = 12, m_3 = 17$ ($\varphi(v) = 0$): by~(c), $L_2(v) \subseteq \Punc(v, 2) \cap \mathrm{fanN}$ ($6$ vertices of $+2$), so $(K_2\varphi)(v) \ge \frac{12 - 6}{12} = \frac{1}{2}$ while $\psi_{2,3}(v) = -1$; sum $\ge -\frac{1}{2} > -1$.
+  \item $v \notin \mathrm{fanN} \cup \mathrm{bad}$, $m \ge 13, m_3 = 17$ ($\varphi(v) = 0$): either $\outN_V(v) \cap \mathrm{bad} \neq \emptyset$ (giving $6$ vertices of $\mathrm{fanN}$ in $\Punc(v, 2)$ and $\sum \varphi \ge 18 - m$) or $\outN_V(v) \cap \mathrm{bad} = \emptyset$ (all $6$ vertices of $\outN_V(v)$ have $\varphi \ge 0$, so $\sum \varphi \ge 6 - m$). In both cases $\psi_{2,3}(v) + (K_2\varphi)(v) + 1 \ge 11 - \frac{138}{m} \ge \frac{5}{13} > 0$.
+  \item $v \notin \mathrm{fanN} \cup \mathrm{bad}$, $m \ge 12, m_3 \ge 18$ ($\varphi(v) = 0$): $\psi_{2,3}(v) \ge 0$ and $(K_2\varphi)(v) \ge \frac{6 - m}{m} > -1$ by the same dichotomy on $\outN_V(v) \cap \mathrm{bad}$.
+\end{itemize}
+Averaging against $\mu_2$ cancels $(K_2\varphi) - \varphi$ and yields $30 < |V|$.
+\end{proof}
+
+\begin{theorem}[New Analytic Proof: Unconditional $\CH(6, 7)$ via Radius-$3$ Ball-Walk KL]
+\label{thm:ch67}
+Every nonempty $6$-free $7$-out-regular digraph $D$ on $V$ (bi-regular or not) satisfies $|V| \ge 43$.
+\end{theorem}
+
+\begin{proof}
+Set $q = 6, r = 7, b = 3, M = 21$ in~\eqref{eq:ballwalk_even} with kernel $K_3$ and stationary distribution $\mu_3$ (so $1 + 2M = 43$). Let $\mathrm{fanN} = \bigcup_{(N, T) \in \Fcal} N$, $\mathrm{bad}_1 = \{v : |L_2(v)| = 6\}$, $\mathrm{bad}_2 = \{v : |L_2(v)| = 7,\; |L_3(v)| = 6\}$, and $\mathrm{bad} = \mathrm{bad}_1 \cup \mathrm{bad}_2$. By the exact same $d = 4$ ($q d = 24$) low-depth peeling calculations (plus $d = 5$, $q d = 30$ for $e = 6$, $|L_3| = 0$):
+\begin{enumerate}[label=(\alph*),nosep]
+  \item every $v \in V$ satisfies $|\Punc(v, 3)| \ge 20$, and $|\Punc(v, 3)| = 20$ holds \emph{only} if $v \in \mathrm{bad}_1 \cup \mathrm{bad}_2$ (every $e \in \{1, \dots, 6\}$ at $|\Punc(v, 3)| = 20$ is killed by $d = 4$ or $d = 5$, and $(7, 7, 6)$ without a complete $C_7$-fan is killed by $d = 4$ with budget $(7 + 4) + 4 \cdot 3 = 23 < 24$);
+  \item every $v \in \mathrm{bad}_1 \cup \mathrm{bad}_2$ has a complete $C_7$-fan ($L_1(v)$ or $L_2(v)$) inside $\Punc(v, 3)$, giving $7$ vertices of $\mathrm{fanN}$ in $\Punc(v, 3)$;
+  \item every $w \in \mathrm{fanN}$ contains three cycle successors $\{w_1, w_2, w_3\} \subseteq \Punc(w, 3) \cap \mathrm{fanN}$ and satisfies $|\Punc(w, 3)| \ge 3 + 6 + 13 = 22$ (from $d = 4$ peeling on $U' = T$, $|U'| = 6$), so $\mathrm{fanN}$ and $\mathrm{bad}$ are disjoint.
+\end{enumerate}
+Define the $2$-value potential $\varphi(v) = +\frac{11}{5}$ on $\mathrm{fanN}$, $\varphi(v) = -1$ on $\mathrm{bad}$, and $\varphi(v) = 0$ elsewhere (so $\alpha + \beta = \frac{16}{5} = 3.2$). Writing $m = |\Punc(v, 3)|$:
+\begin{itemize}[nosep]
+  \item $v \in \mathrm{bad}$ ($m = 20, \varphi(v) = -1$): $(K_3\varphi)(v) - \varphi(v) \ge \frac{7(16/5)}{20} = 1.12$, while $\psi_3(v) \ge -1 - \frac{21}{20} = -2.05$; sum $\ge -0.93 > -1$.
+  \item $v \in \mathrm{fanN}$ ($m \ge 22, \varphi(v) = \frac{11}{5}$): $\{w_1, w_2, w_3\} \subseteq \Punc(v, 3) \cap \mathrm{fanN}$ gives $(K_3\varphi)(v) - \varphi(v) \ge \frac{3(16/5)}{m} - \frac{16}{5}$; using $\log(m/21) \ge 1 - 21/m$,
+  \[
+    \psi_3(v) + (K_3\varphi)(v) - \varphi(v) + 1 \;\ge\; m - \frac{11}{5} - \frac{441 - 48/5}{m} \;\ge\; 22 - 2.2 - \frac{431.4}{22} \;=\; +0.191 \;>\; 0,
+  \]
+  strictly increasing in $m \ge 22$.
+  \item $v \notin \mathrm{fanN} \cup \mathrm{bad}$ ($m \ge 21, \varphi(v) = 0$): $\psi_3(v) \ge 0$, and picking any $x \in L_1(v)$, either $x \notin \mathrm{bad}$ ($\varphi(x) \ge 0$), $x \in \mathrm{bad}_1$ ($L_1(x) \subseteq \Punc(v, 2) \cap \mathrm{fanN}$), or $x \in \mathrm{bad}_2$ ($L_2(x) \subseteq \Punc(v, 3) \cap \mathrm{fanN}$, disjoint from $v$ by $6$-freeness). Thus at least one vertex of $\Punc(v, 3)$ has $\varphi \ge 0 > -1$, forcing $(K_3\varphi)(v) > -1$.
+\end{itemize}
+Averaging against $\mu_3$ cancels $(K_3\varphi) - \varphi$ and yields $42 < |V|$.
+\end{proof}
+
+\subsection{Theorem D, Tilted Ball-Walk \texorpdfstring{$K_\psi$}{K\_psi}, and Full CI-Verified \texorpdfstring{$\CH(q, q+1)$}{CH(q, q+1)} for All \texorpdfstring{$q \ge 1$}{q >= 1}}
+\label{subsec:general_q_ballwalk}
+
+Why did the $2$-value potential $\varphi \in \{+\alpha, 0, -\beta\}$ of Section~\ref{subsec:ch456} appear to cross at $b = 4$ ($q = 8$)? Solely because of the $-\beta$ penalty on $\mathrm{bad}$, which forced a pessimistic bound placing all $M - b$ non-$N_0$ vertices of $\Punc(w, b)$ into $\mathrm{bad}$! Setting $\beta = 0$—that is, using the \textbf{1-value nonnegative potential}
+\[
+  \varphi(v) \;=\; (q - 1)\,\mathbf{1}_{v \in \mathrm{fanN}} \;\ge\; 0
+\]
+—eliminates the crossing point \textbf{completely for every $q \ge 4$ (even and odd)} and yields a unified all-$q$ unconditional non-bi-regular closure theorem (\texttt{BallWalkAllQ.lean}, CI-verified on \texttt{origin/main})!
+
+\begin{theorem}[Theorem D: All-$q$ Ball-Walk Fan-Potential Theorem, \texttt{ballWalk\_fan\_potential\_chdegAt}]
+\label{thm:thmD}
+Let $q \ge 4$, $r = q + 1$, $b = \lfloor q/2 \rfloor$, $b_{\mathrm{hi}} = q - b$, $M_b = r b$, and $M_{\mathrm{hi}} = r b_{\mathrm{hi}}$. Let $D$ be a $q$-free digraph on a nonempty vertex set $V$ (NO bi-regularity!) and let $\mathrm{fanN} \subseteq V$ be any subset such that $\Punc(v, b) \neq \emptyset$ for all $v \in V$ and:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item for every $v \in V \setminus \mathrm{fanN}$, there exists $c \le \lfloor b_{\mathrm{hi}}/2 \rfloor$ with $|\Punc(v, b) \cap \mathrm{fanN}| \ge r c$, $|\Punc(v, b)| \ge M_b - c$, and $|\Punc(v, b_{\mathrm{hi}})| \ge M_{\mathrm{hi}} - c$;
+  \item for every $w \in \mathrm{fanN}$, there exists $c \le \lfloor b_{\mathrm{hi}}/2 \rfloor$ with $|\Punc(w, b) \cap \mathrm{fanN}| \ge b + r c$, $|\Punc(w, b)| \ge M_b + (b - 1) - c$, and $|\Punc(w, b_{\mathrm{hi}})| \ge M_{\mathrm{hi}} + (b_{\mathrm{hi}} - 1) - c$.
+\end{enumerate}
+Then the $1$-value nonnegative potential $\varphi(v) = (q - 1)\mathbf{1}_{v \in \mathrm{fanN}}$ satisfies the strict discharging inequality $-1 < \psi_{b, b_{\mathrm{hi}}}(v) + (K_b \varphi)(v) - \varphi(v)$ at \emph{every} $v \in V$, proving unconditionally that $q(q + 1) < |V|$.
+\end{theorem}
+
+\begin{proof}
+Set $a = q - 1$, $m = |\Punc(v, b)|$, $m_{\mathrm{hi}} = |\Punc(v, b_{\mathrm{hi}})| \ge m$, and use $\log(m/M_b) \ge 1 - M_b/m$ together with $(K_b\varphi)(v) \ge a\,|\Punc(v, b) \cap \mathrm{fanN}|/m$.
+\begin{itemize}[nosep]
+  \item \emph{Case 1 ($v \notin \mathrm{fanN}$, even $q = 2b$, $a = 2b - 1$, $m = m_{\mathrm{hi}}$):} If $m \ge M_b$, $\psi + K_b\varphi \ge 0 > -1$. If $m = M_b - d$ ($1 \le d \le c \le b/2$), then $a r - 2 M_b - 1 = -r - 1$, giving
+  \[
+    m\bigl(\psi(v) + (K_b\varphi)(v) + 1\bigr) \;\ge\; M_b - d(r + 1) + d^2 \;=\; r(b - d) + d(d - 1) \;\ge\; r \;>\; 0.
+  \]
+  \item \emph{Case 2 ($v \notin \mathrm{fanN}$, odd $q = 2b + 1$, $a = 2b$, $a r = 2 M_b$):} If $m \ge M_b$ and $m_{\mathrm{hi}} \ge M_{\mathrm{hi}}$ (in particular if $m \ge M_{\mathrm{hi}}$), then $\psi + K_b\varphi \ge 0 > -1$. If $M_b \le m \le m_{\mathrm{hi}} < M_{\mathrm{hi}} = M_b + r \le 2 M_b$, writing $d_2 = M_{\mathrm{hi}} - m_{\mathrm{hi}} \le c$ and $s = m - M_b \ge 0$ gives $m(\psi + K_b\varphi) \ge d_2(2 M_b - m) + M_b s > 0$. If $m = M_b - d_1 < M_b$ ($1 \le d_1 \le c$), then $m(\psi + K_b\varphi) \ge -c(M_b - d_1) - M_b d_1 + 2 M_b c = M_b(c - d_1) + c d_1 > 0$.
+  \item \emph{Case 3 ($w \in \mathrm{fanN}$, both even and odd $q \ge 4$):} The coefficient of $m$ in $m(\psi(w) + (K_b\varphi)(w) - a + 1)$ is $M_b + b_{\mathrm{hi}} - c - a > 0$, so substituting $m \ge m_0 = M_b + (b - 1) - c$ gives the exact unified algebraic identity
+  \[
+    m\bigl(\psi(w) + (K_b\varphi)(w) - a + 1\bigr) \;\ge\; c(r a - 2 M_b) + c^2 + b a - (b - 1)^2.
+  \]
+  For even $q = 2b$ ($r a - 2 M_b = -r = -(2b+1)$), this equals $b^2 + b - 1 - (2b+1)c + c^2 \ge \frac{b^2}{4} + \frac{b}{2} - 1 \ge 1 > 0$ (since $2c \le b$ and $b \ge 2$). For odd $q = 2b + 1$ ($r a - 2 M_b = 0$), it equals $b(b + 2) - 1 + c^2 \ge b(b + 2) - 1 > 0$ for all $b \ge 1$!
+\end{itemize}
+Averaging against $\mu_b$ via Corollary~\ref{cor:ballwalk_order} cancels $(K_b\varphi) - \varphi$ and yields $q(q + 1) < |V|$.
+\end{proof}
+
+\begin{corollary}[Free Odd-Cutoff $\mathrm{allow} = 1$ Upgrade to Theorem~D, \texttt{BallWalkAllow1.ballWalk\_fan\_potential\_odd\_allow1}]
+\label{cor:thmD_odd_allow}
+In Theorem~\ref{thm:thmD} at odd $q = 2b + 1$ ($b \ge 2$), the hypothesis $|\Punc(v, b + 1)| \ge M_{\mathrm{hi}} - c$ for $v \notin \mathrm{fanN}$ may be weakened by $1$ to $|\Punc(v, b + 1)| \ge M_{\mathrm{hi}} - c - 1$ (keeping $|\Punc(v, b)| \ge M_b - c$ and keeping Case~(ii) unchanged), and $q(q + 1) < |V|$ still holds unconditionally!
+\end{corollary}
+
+\begin{proof}
+In Case~2 of Theorem~\ref{thm:thmD}, every $c \ge 1$ subcase still satisfies $m(\psi + K_b\varphi + 1) > 0$ strictly (using the $+c^2$ slack!), and $c = 0$ satisfies $\psi + K_b\varphi + 1 \ge 0$ with equality only on $Z = \{v \notin \mathrm{fanN} : |\Punc(v, b)| = M_b,\; |\Punc(v, b + 1)| = M_{\mathrm{hi}} - 1,\; \Punc(v, b) \cap \mathrm{fanN} = \emptyset\}$. Let $W = \{v \in V : \mu_b(v) > 0\} \neq \emptyset$. By stationarity $\mu_b K_b = \mu_b$ and $\outN_V(v) \subseteq \Punc(v, b)$, $W$ is \emph{out-closed} in $D$. If $W \not\subseteq Z$, averaging gives $0 < \E_{\mu_b}[\psi + 1]$ and $q(q+1) < |V|$; if $W \subseteq Z$ and $|V| \le q(q+1)$, then every $v \in W$ satisfies $|B_b(v)| = r b + 1$, $|B_{b+1}(v)| = r(b + 1)$, $|B_1(v)| = r + 1$ inside $(D, W)$, contradicting \texttt{TightPair.tight\_pair\_host} in one line.
+\end{proof}
+
+\begin{theorem}[Weapons~4 \& 5: Unified Shifted Ball-Walk Discharging, \texttt{Weapon4And5.ballWalk\_shifted\_allow}]
+\label{thm:weapon4}
+Let $q \ge 6$ with $q \le 3(\lfloor q/2 \rfloor - 1)$ (i.e.\ every even $q = 2b \ge 6$ and every odd $q = 2b + 1 \ge 9$), set $r = q + 1$, $a_w = \lfloor q/2 \rfloor - 1 = b - 1$, $b_w = q - a_w$ ($b_w = b + 1$ for even $q$, $b_w = b + 2$ for odd $q$), $M_1 = r a_w$, and $M_2 = r b_w$. Suppose a nonempty $q$-free $r$-out-regular digraph $D$ on $V$ satisfies:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item For every $v \notin \mathrm{fanN}$, there exists $c \in \{0, \dots, b_w\}$ such that $|\Punc(v, a_w)| \ge M_1 - c$, $|\Punc(v, b_w)| \ge M_2 - c - 1$, $|\Punc(v, a_w) \cap \mathrm{fanN}| \ge r c$, and (whenever $\Punc(v, a_w) \cap \mathrm{fanN} = \emptyset$) $|\Punc(v, q - 2 a_w)| \ge r(q - 2 a_w)$ (where $q - 2 a_w \in \{2, 3\}$).
+  \item For every $w \in \mathrm{fanN}$, there exists $c \in \{0, \dots, b_w\}$ such that $|\Punc(w, a_w)| \ge M_1 + (a_w - 1) - c$, $|\Punc(w, b_w)| \ge M_2 + a_w - c$ (giving free $\mathrm{allow} = 1$ at even $q$ and free $\mathrm{allow} = 2$ at odd $q$!), and $|\Punc(w, a_w) \cap \mathrm{fanN}| \ge a_w + r c$.
+\end{enumerate}
+Then $q(q + 1) < |V|$ unconditionally! (\textbf{CI-verified on \textup{\texttt{origin/main}}}, \texttt{Weapon4And5.lean}, \texttt{-DwarningAsError=true}.)
+Moreover, in Root-Stratified induction:
+\begin{itemize}[nosep]
+  \item at even $q = 2b$ (Weapon~4), exact $|\Punc(v, b - 1)| \ge r(b - 1) - c_{b-1}(v)$ ensures that $(L_b, L_{b+1})$ being a complete fan \emph{never} causes a $-2$ deficit at $b + 1$, since $|L_b| = r$ and $|L_{b+1}| = r - 1$ automatically give $|\Punc(v, b + 1)| = |\Punc(v, b - 1)| + 2r - 1 \ge M_2 - c_{b-1}(v) - 1 \ge M_2 - c_b(v) - 1$;
+  \item at odd $q = 2b + 1$ (Weapon~5), $v \notin \mathrm{fanN}$ must keep $\mathrm{allow} = 0$ at $j = b$ (taking $\mathrm{allow} = 1$ at $j = b + 1, b + 2$) so that a fan at $(L_{b+1}, L_{b+2})$ still satisfies $|\Punc(v, b + 2)| = |\Punc(v, b)| + 2r - 1 \ge M_2 - c - 1$, whereas $w \in \mathrm{fanN}$ soundly takes $\mathrm{allow} = 1$ at $j = b$ and $\mathrm{allow} = 2$ at $j = b + 1, b + 2$!
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Run \texttt{ballWalk\_asymm\_order\_lower} at $(a_w, b_w)$ ($a_w + b_w = q$, $1 + M_1 + M_2 = q(q+1) + 1$) with stationary measure $\mu_{a_w}$ of $K_{a_w}$ and $1$-value potential $\varphi(v) = \alpha \cdot \mathbf{1}_{\mathrm{fanN}}(v)$ at height $\alpha = 2 a_w$ ($\alpha = q - 2$ for even $q$, $\alpha = q - 3$ for odd $q$). (Importantly, the naive height $\alpha = q - 1$ \emph{fails} at $w \in \mathrm{fanN}, c = 0$, giving $m_0(\Delta(w) + 1) \approx -b^2 + b < 0$, whereas $\alpha = 2 a_w$ forces the exact cancellation $\alpha r - 2 M_1 = r(2 a_w) - 2 r a_w = 0$ identically for both parities!) Let $\Delta(u) := \psi(u) + (K_{a_w}\varphi)(u) - \varphi(u)$.
+\begin{itemize}[nosep]
+  \item \emph{Case~$v \notin \mathrm{fanN}$:} Since $q \le 3 a_w$ implies $b_w \le 2 a_w$, $M_1(M_1 - c) > \alpha r c$ holds for all $c \le b_w$, so $\Delta(v)$ is minimized at $m = M_1 - c$. By $\log(1 - x) \ge -x/(1 - x)$,
+  \[
+    (M_1 - c)\bigl(\Delta(v) + 1\bigr) \;\ge\; -c(M_1 - c) - M_1 c + \alpha r c \;=\; c(\alpha r - 2 M_1 + c) \;=\; c^2 \;\ge\; 0,
+  \]
+  which is strictly positive for all $c \ge 1$ and vanishes at $c = 0$ only on $Z = \{v \notin \mathrm{fanN} : |\Punc(v, a_w)| = M_1,\; |\Punc(v, b_w)| = M_2 - 1,\; \Punc(v, a_w) \cap \mathrm{fanN} = \emptyset\}$.
+  \item \emph{Case~$w \in \mathrm{fanN}$:} Minimized at $m_0 = M_1 + (a_w - 1) - c$, where $a_w + 1 - c - \alpha = -(a_w - 1 + c)$. By $M_1\log(m_0/M_1) \ge M_1(a_w - 1 - c)/m_0$,
+  \[
+    m_0\bigl(\Delta(w) + 1\bigr) \;\ge\; -(a_w - 1 + c)m_0 + M_1(a_w - 1 - c) + 2 a_w(a_w + r c) \;=\; c^2 + a_w^2 + 2 a_w - 1 \;>\; 0
+  \]
+  strictly for \emph{all} $a_w \ge 2$ and \emph{all} $c \ge 0$!
+\end{itemize}
+If $|V| \le q(q+1)$, then the nonempty out-closed support $W = \operatorname{supp}(\mu_{a_w})$ satisfies $W \subseteq Z$. Every $v \in W$ then obeys $|B_{a_w}(v)| = r a_w + 1$, $|B_{b_w}(v)| = r b_w$, and $|B_{q - 2a_w}(v)| \ge r(q - 2a_w) + 1$ inside $(D, W)$, contradicting \texttt{TightPair.tight\_pair\_host}.
+\end{proof}
+
+\begin{proposition}[Exact Audit of $\alpha = q - 2$ at Standard Radii $(b, b_{\mathrm{hi}})$]
+\label{prop:alpha_q2_audit}
+In standard Theorem~\ref{thm:thmD} at radii $(b, b_{\mathrm{hi}})$ ($b = \lfloor q/2 \rfloor$, $b_{\mathrm{hi}} = q - b$), lowering the potential height from $\alpha = q - 1$ to $\alpha = q - 2$ yields:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item For \textbf{odd $q = 2b + 1 \ge 9$ ($b \ge 4$)}: $w \in \mathrm{fanN}$ admits free $\mathrm{allow} = 1$ ($|\Punc(w, b+1)| \ge M_{\mathrm{hi}} + (b_{\mathrm{hi}} - 1) - c - 1$) for \emph{all} $0 \le c \le \lfloor b_{\mathrm{hi}}/2 \rfloor$, since $m_0(\Delta(w) + 1) \ge (b - c)^2 + b - 2c - 1 > 0$ (tight: at $q = 7, b = 3, c = \lfloor 4/2 \rfloor = 2$, this gives $-1 < 0$!). At $v \notin \mathrm{fanN}$, $\mathrm{allow} = 1$ remains valid at $c = 0$ (killed by \texttt{TightPair} on $\operatorname{supp}(\mu_b)$), while $c \ge 1$ requires $\mathrm{allow} = 0$ (since $\alpha r - 2 M_b = -r$ makes $\mathrm{allow} = 1$ fail with $-c(r - c) < 0$, whereas $\mathrm{allow} = 0$ gives $r(b - c) + c(c - 1) > 0$). Moreover, no intermediate $\alpha \in (q - 2, q - 1)$ can simultaneously allow $\mathrm{allow} = 1$ at both $(v \notin \mathrm{fanN}, c = 1)$ and $(w \in \mathrm{fanN}, c = 0)$ (requiring $\delta < 1/r$ and $\delta > 1/2$, respectively, for $\alpha = 2b - \delta$).
+  \item For \textbf{even $q = 2b \ge 6$ ($b \ge 3$)}: $v \notin \mathrm{fanN}$ with $\mathrm{allow} = 0$ obeys $r(b - 2c) + c(c - 1) > 0$ for all $1 \le c \le \lfloor b/2 \rfloor$, and $w \in \mathrm{fanN}$ admits $\mathrm{allow} = 1$ at $c = 0$ ($b^2 - 1 > 0$) and at $c = 1$ for $b \ge 5$ ($b^2 - 4b - 2 > 0$), though Weapon~4 (Theorem~\ref{thm:weapon4}) strictly dominates for all even $q \ge 12$ by granting $\mathrm{allow} = 1$ for \emph{all} $c \ge 0$ on both $v \notin \mathrm{fanN}$ and $w \in \mathrm{fanN}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Exponentially Tilted / Gibbs Ball-Walk Kernel $K_\psi$, \texttt{TiltedBallWalk.ballWalk\_tilted\_odd\_allow1}]
+\label{thm:tilted_ballwalk}
+Let $q = 2b + 1 \ge 9$ ($b \ge 4$, $r = q + 1 = 2b + 2$), set $M_1 = r b$, $M_2 = r(b + 1)$, and $c_{\max} = \lfloor (b + 1)/2 \rfloor$. Suppose a nonempty $q$-free $r$-out-regular digraph $D$ on $V$ with subset $\mathrm{fanN} \subseteq V$ satisfies:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item For every $v \notin \mathrm{fanN}$, there exists $c \in \{0, \dots, c_{\max}\}$ such that $|\Punc(v, b)| \ge M_1 - c$, $|\Punc(v, b + 1)| \ge M_2 - c - 1$, and $|\Punc(v, b) \cap \mathrm{fanN}| \ge r c$;
+  \item For every $w \in \mathrm{fanN}$, there exists $c \in \{0, \dots, c_{\max}\}$ such that $|\Punc(w, b)| \ge M_1 + (b - 1) - c$, $|\Punc(w, b + 1)| \ge M_2 + (b - 1) - c$ (simultaneous $\mathrm{allow} = 1$ on $w \in \mathrm{fanN}$!), and $|\Punc(w, b) \cap \mathrm{fanN}| \ge b + r c$.
+\end{enumerate}
+Then $q(q + 1) < |V|$ unconditionally! (\textbf{CI-verified on \textup{\texttt{origin/main}}}, \texttt{TiltedBallWalk.lean}, \texttt{-DwarningAsError=true}, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}.)
+\end{theorem}
+
+\begin{proof}
+Fix the smooth division-free rational tilt parameter
+\[
+  \varepsilon \;=\; \frac{8 M_1 + b + 3}{4 M_1 r} \;>\; 0 \qquad \Bigl(\text{so } \varepsilon r = 2 + \frac{b + 3}{4 M_1}\Bigr),
+\]
+define the strictly positive weight $\psi(u) := 1 + \varepsilon \cdot \mathbf{1}_{\mathrm{fanN}}(u) \in \{1, 1 + \varepsilon\}$, the partition function $Z(v) := \sum_{u \in \Punc(v, b)} \psi(u) = |\Punc(v, b)| + \varepsilon |\Punc(v, b) \cap \mathrm{fanN}| > 0$, and the exponentially tilted (Gibbs) row-stochastic kernel $K_\psi(v, u) := \frac{\psi(u)}{Z(v)} \mathbf{1}_{u \in \Punc(v, b)}$. Let $\mu$ be a stationary probability measure of $K_\psi$ (\texttt{exists\_markov\_stationary}), and let $W := \{v \in V : \mu(v) > 0\}$. Since $\sum \mu = 1$, $W \neq \emptyset$; since $K_\psi(v, u) > 0 \iff u \in \Punc(v, b)$ and $\outN_V(v) \subseteq \Punc(v, b)$, stationarity implies $W$ is \emph{out-closed} in $D$.
+
+For every $v \in W$ and $w \in \Punc(v, b)$, we have $w \in W$ ($\mu(w) > 0$) and $v \in \revP(w, b)$ ($|\revP(w, b)| \ge 1$), so $X := \frac{\mu(w) Z(v)}{|\revP(w, b)| \mu(v) \psi(w)} > 0$. Summing $\mu(v) K_\psi(v, w) \log X \le \mu(v) K_\psi(v, w)(X - 1)$ over all $v \in W$ and $w \in \Punc(v, b)$ gives RHS $\le \sum_{w \in W} \mu(w) - \sum_{v \in W} \mu(v) = 0$, while stationarity $\sum_{v \in W} \mu(v) K_\psi(v, w) = \mu(w)$ cancels $\log \mu(w) - \log \mu(v)$ identically and leaves
+\[
+  \sum_{v \in W} \mu(v) \bigl(\log Z(v) - \log \psi(v)\bigr) \;\le\; \sum_{w \in W} \mu(w) \log |\revP(w, b)|.
+\]
+(Equivalently, this is the exact Shannon-entropy Ball-Walk KL inequality $\E_\mu[H(K_\psi(v, \cdot))] \le \E_\mu[\log|\revP(w, b)|]$ combined with the Gibbs free-energy identity $H(K_\psi(v, \cdot)) = \log Z(v) - (K_\psi \log \psi)(v)$!) Pairing $1 + |\Punc(v, b+1)| + |\revP(v, b)| \le |V|$ with $\log(|\revP(w, b)|/M_1) \le |\revP(w, b)|/M_1 - 1$ yields
+\[
+  1 + M_1 + M_2 + \sum_{v \in W} \mu(v)\, L_\psi(v) \;\le\; |V|, \qquad L_\psi(v) := \bigl(|\Punc(v, b+1)| - M_2\bigr) + M_1\log\frac{Z(v)}{M_1 \psi(v)}.
+\]
+Because $Z(v) = |\Punc(v, b)| + \varepsilon |\Punc(v, b) \cap \mathrm{fanN}|$ is automatically strictly increasing in both arguments (no derivative check needed!), we bound $L_\psi(v) + 1$ directly in both cases:
+\begin{itemize}[nosep]
+  \item \emph{Case~$v \notin \mathrm{fanN}$ ($\psi(v) = 1$), $1 \le c \le c_{\max}$:} Here $Z(v) \ge M_1 + c(\varepsilon r - 1) > M_1$, so $y := c(\varepsilon r - 1)/M_1 > 0$. By the $5$-line Pad\'e lower bound $\log(1 + y) \ge \frac{2y}{2 + y}$ ($y \ge 0$, since $\frac{d}{dy}[\log(1+y) - \frac{2y}{2+y}] = \frac{y^2}{(1+y)(2+y)^2} \ge 0$), clearing the positive denominator $2 M_1 + c(\varepsilon r - 1)$ and multiplying by $4 M_1$ gives
+  \[
+    4 M_1\bigl((2 M_1 - c)(\varepsilon r - 1) - 2 M_1\bigr) \;=\; 2 M_1(b + 3 - 2c) - c(b + 3) \;\ge\; \frac{b + 1}{2}(15 b - 3) \;>\; 0 \quad (\forall b \ge 1),
+  \]
+  whence $L_\psi(v) + 1 > 0$ strictly!
+  \item \emph{Case~$w \in \mathrm{fanN}$ ($\psi(w) = 1 + \varepsilon$), $0 \le c \le c_{\max}$:} Here $Z(w) \ge Z_w := M_1 + (b - 1 - c) + \varepsilon(b + r c) > 0$. Applying the elementary $1$-line bound $\log x \ge 1 - 1/x$ to $x = \frac{Z_w}{M_1(1 + \varepsilon)}$ and clearing $4 M_1 r Z_w > 0$ yields the concave quadratic in $c$:
+  \begin{align*}
+    W(b, c) &\;:=\; 4 M_1 r\Bigl((b - c) Z_w + M_1\bigl(Z_w - M_1(1 + \varepsilon)\bigr)\Bigr) \\
+            &\;=\; (12 b^5 - 18 b^4 - 83 b^3 - 51 b^2) + c(4 b^4 + 22 b^3 + 51 b^2 + 31 b) \\
+            &\qquad - c^2(16 b^3 + 34 b^2 + 24 b + 6).
+  \end{align*}
+  At $b = 4$ ($q = 9$), $W(4, c) \in \{1552, 3254, 1616\} > 0$ for all integer $c \in \{0, 1, 2\}$. For all $b \ge 5$, setting $u = b - 5 \ge 0$, concavity in $c$ bounds $W(b, c)$ by the convex combination of its endpoints $c = 0$ and $c = (b + 1)/2$, both of which have every coefficient strictly positive in $u$:
+  \begin{align*}
+    W(u + 5, 0) &\;=\; 12 u^5 + 282 u^4 + 2557 u^3 + 11004 u^2 + 21765 u + 14600 \;>\; 0, \\
+    4 W\bigl(u + 5, \tfrac{b+1}{2}\bigr) &\;=\; 40 u^5 + 914 u^4 + 7986 u^3 + 32562 u^2 + 58696 u + 31424 \;>\; 0.
+  \end{align*}
+  Hence $L_\psi(w) + 1 > 0$ strictly for all $b \ge 4$ and all $0 \le c \le c_{\max}$!
+  \item \emph{Equality case ($v \notin \mathrm{fanN}, c = 0$):} Here $L_\psi(v) + 1 \ge 0$, with equality iff $|\Punc(v, b)| = M_1$, $|\Punc(v, b+1)| = M_2 - 1$, and $|\Punc(v, b) \cap \mathrm{fanN}| = 0$ (since $\varepsilon > 0$ forces $Z(v) > M_1$ whenever $|\Punc(v, b) \cap \mathrm{fanN}| \ge 1$). Thus if $|V| \le q(q + 1)$, the nonempty out-closed support $W$ lies inside this equality set, so every $v \in W$ has $|B_b(v)| = r b + 1$, $|B_{b+1}(v)| = r(b + 1)$, and $|B_1(v)| = r + 1$ inside $(D, W)$, contradicting \texttt{TightPair.tight\_pair\_host} ($k = b$, $q - 2k = 1$).
+\end{itemize}
+\end{proof}
+
+\paragraph{Grand Unconditional Closure of the Entire First Subdiagonal $\CH(q, q+1)$ for All $q \in \N_{\ge 1}$.}
+Because \texttt{closed\_shell\_retained\_budget\_of\_no\_pair\_fan} in \texttt{RootStratifiedAllQ.lean} requires only the \emph{local} single-pair hypothesis $\neg\,\mathrm{IsCompleteFan}(L_{k+1}, L_{k+2})$, we run $\RelV$ with global floor \texttt{low} $= \Palt$ while tracking the per-root fan count
+\[
+  c(L, s) \;=\; \bigl|\{i \in \{1, \dots, s - 1\} : \mathrm{IsCompleteFan}(L_i, L_{i+1})\}\bigr| \;\le\; \lfloor s / 2 \rfloor
+\]
+simultaneously on both single-root BFS layers $L_j = L_j(v)$ ($\mathrm{shift} = 0$) and complete-fan target layers $L_1 = T_0$, $L_j = \{x : \operatorname{dist}(T_0, x) = j - 1\}$ ($\mathrm{shift} = 1$, where $\Punc(w, s) = \{w_1, \dots, w_s\} \sqcup \mathrm{ball}(T_0, s - 1)$ for all $w \in N_0$). Replacing layer-aligned $c(L, s)$ by the exact full-block count $\mathrm{completeFansIn}(S) := |\{N_0 \subseteq S : \exists T_0,\, \mathrm{IsCompleteFan}(N_0, T_0)\}|$ gives every $z \in L_j \subseteq U$ the floor $P_0(s) = r s$ at $c = 0$, gives $c_k r$ vertices in $S(k - 1) \cap \mathrm{fanN}$ the $+(s - 1)$ puncture boost, and excludes $z \in \{w_0\} \cup (\Punc_D(w_0, q - s + 1) \cap U)$ from seeing each $N_0 \subseteq U$. Combining Theorem~\ref{thm:weapon4}, Theorem~\ref{thm:tilted_ballwalk}, \texttt{NestedSuperRelV.lean}, and \texttt{Weapon6ChordPivot.lean} closes \emph{every single integer $q \ge 1$}:
+
+\begin{theorem}[CI-Verified Complete First-Subdiagonal Caccetta--H\"aggkvist Theorem, \texttt{chdegAt\_subdiag1\_all} \& \texttt{CH\_first\_subdiagonal\_all}]
+\label{thm:allq_subdiag1}
+Every nonempty $q$-free digraph $D$ on $V$ with $\delta^+(D) \ge q + 1$ (no regularity or bi-regularity hypothesis!) satisfies $|V| \ge q(q + 1) + 1$ for \textbf{every integer $q \ge 1$}. Formalized and CI-verified on \texttt{origin/main} (commit \texttt{dabfe40d}, GitHub Actions run \texttt{47731188160}) in \texttt{GeneralSubdiagAll.lean} and re-exported by \texttt{SubdiagonalAll.lean} via four exhaustive regimes:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{$1 \le q \le 8$:} \texttt{chdegAt\_r\_le\_9\_all} (\texttt{PublicResults.degree\_one\_to\_nine}; with $q \in \{3, 4, 5, 6\}$ also proved analytically in $1$ page each via Theorems~\ref{thm:ch34}, \ref{thm:ch45}, \ref{thm:ch56}, \ref{thm:ch67});
+  \item \textbf{$9 \le q \le 87$:} \texttt{chdegAt\_subdiag1\_9\_87} (\texttt{General\-Subdiag\-All.lean}), combining Tier~2 ($9 \le q \le 29, q = 31$) and Tier~1 ($q = 30, 32 \le q \le 87$) through \texttt{General\-Subdiag\-Certs.lean} (pure \texttt{decide +kernel}, $0$ axioms), \texttt{General\-Subdiag\-Bridge.lean} ($D(D+1)$ drop, $\mathrm{shift}=1 \Rightarrow 0$, $3$-line LP-dual, $i_1$-split, Case~B1/B2a/B2b/B2c), \texttt{General\-Cert\-Soundness.lean}, \texttt{FanBudget\-RelV.lean}, \texttt{Tilted\-Ball\-Walk.lean} (all odd $q$), and \texttt{Weapon4And5} + \texttt{Weapon6\-Chord\-Pivot} + \texttt{Weapon6\-Even\-Close} (all even $q$);
+  \item \textbf{$88 \le q \le 363$:} \texttt{chdegAt\_subdiag1\_88\_363} (\texttt{GeneralCertSoundness.lean}), discharging Tier~0B ($88 \le q \le 111$) and Tier~0A ($112 \le q \le 363$) from pure \texttt{decide +kernel} certificates in \texttt{GeneralSubdiagCerts.lean};
+  \item \textbf{$q \ge 364$:} \texttt{chdegAt\_subdiag1\_ge\_364} (\texttt{RootStratifiedAllQ.lean}), a $100\%$ symbolic, zero-compute proof covering every $q \ge 364$.
+\end{enumerate}
+Thus \textbf{zero integers remain open} on the entire first subdiagonal $\CH(q, q + 1)$ of the Caccetta--H\"aggkvist conjecture across all digraphs, with \texttt{\#print axioms} verified strictly within \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{theorem}
+
+\subsection{Second Subdiagonal \texorpdfstring{$r = q + 2$}{r = q + 2}: Minimal \texorpdfstring{$\Delta = 2$}{Delta = 2} Fans, Shifted Even-\texorpdfstring{$q$}{q} Tilt, and \texorpdfstring{\texttt{chdegAt\_subdiag2\_ge\_395}}{chdegAt\_subdiag2\_ge\_395}}
+\label{subsec:subdiag2}
+
+Extending the tilted ball-walk architecture from $r = q + 1$ ($\Delta = 1$) to $r = q + 2$ ($\Delta = 2$) faces a genuinely new structural phenomenon: unlike $r = q + 1$, \emph{consecutive fan drops occur at every layer}. Explicitly, for every $q \ge 3$ and $2 \le \Delta \le q$, placing $q + 1$ cyclic blocks $B_0 \to B_1 \to \dots \to B_q \to B_0$ with $|B_0| = q + \Delta - 1$ (independent), $B_1 = C_{q + \Delta}$ complete to $B_2$, and $B_2, \dots, B_q = C_{q + \Delta - 1}$ complete to $B_{i+1 \pmod{q+1}}$ yields a $q$-free $(q + \Delta)$-out-regular digraph $G_{q, \Delta}$ of order $|V| = q r + \Delta$ in which $v \in B_0$ satisfies $|L_1(v)| = r$ and $|L_2(v)| = \dots = |L_q(v)| = r - 1$, attaining exact equality $|\Punc(v, s)| = (r - 1)s + 1 = \Plin(r, s)$ for all $1 \le s \le q$ (i.e., $c = b - 1$ or $b$, violating $c \le \lfloor b_{\mathrm{hi}} / 2 \rfloor$ and breaking even-$q$ standard radii $(b, b)$ at $-1.96 < -1$).
+
+Three clean structural theorems (formalized in \texttt{MinFan2.lean}, \texttt{RootStratifiedQ2.lean}, and \texttt{TiltedBallWalkQ2.lean}; CI-verified on \texttt{origin/main} at commit \texttt{1ca02f8f}, CI run \texttt{47735929264}) overcome consecutive drops completely with \textbf{zero \texttt{TightPair} needed}:
+
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item \textbf{Minimal $\Delta = 2$ Fans \& 4-Line Strongly Connected Degree Cap (\texttt{MinFan2.lean}):}
+  Define a minimal $\Delta = 2$ fan $(N', T)$ (\texttt{IsMinFan2}) to be a strongly connected $q$-free subset $N' \subseteq V$ with $q + 1 \le |N'| \le q + 2$, disjoint from $T \subseteq V$ ($|T| = q + 1$), and $\outN_V(z) \subseteq N' \cup T$ for all $z \in N'$. For \emph{any} strongly connected $q$-free digraph on $2 \le |N'| \le q + \Delta$ vertices (\texttt{sc\_qfree\_outdeg\_le\_delta}), picking any in-neighbor $p \to w$ and a shortest path $w = x_0 \to \dots \to x_L = p$ ($L \ge q$ by $q$-freeness) places $x_0, x_2, \dots, x_L$ outside $\outN_{N'}(w)$, proving universally
+  \[
+    \dout_{N'}(w) \;\le\; \Delta \qquad (\text{hence } k_w := \dout_{N'}(w) \in \{1, 2\} \text{ on } \texttt{IsMinFan2}).
+  \]
+  Inside $N'$, sink-freeness forces $|\Punc_{N'}(w, s)| \ge k_w + s - 1$ whenever $k_w + s - 1 \le q$ (\texttt{minFan2\_internal\_puncture\_ge}), while $\CH(q, 2)$ bounds $|N' \setminus V_1| \le 3$, forcing $\mathrm{setBall}_2(T_0, s - 1) \cap N' = \emptyset$ for all $q \ge 8$ and $1 \le s \le \lfloor q/2 \rfloor + 1$ (\texttt{minFan2\_ball\_disj}). Since $T_w := \outN_T(w)$ has size $r - k_w$, the $-k_w$ shift in $|T_w|$ and the $+k_w$ internal gain in $|\Punc_{N'}(w, s)|$ \textbf{cancel identically} ($\mathrm{loss}_H = 0$):
+  \[
+    |\Punc(w, s)| \;\ge\; (k_w + s - 1) + \bigl(r s - k_w - \mathrm{fc}_2(s)\bigr) \;=\; r s + (s - 1) - \mathrm{fc}_2(s).
+  \]
+
+  \item \textbf{Root-Stratified $\RelV$ for $r = q + 2$ (\texttt{RootStratifiedQ2.lean}):}
+  Using global collar floor $\Plin(q + 2)$ (\texttt{LinearCollarRelV.subdiag\_lin\_collar\_floor\_q2\_ge\_232}), greedy $\mathrm{loss} = 0$ peeling under $\neg\texttt{HasMinFan2}(N, T)$ (\texttt{closed\_shell\_retained\_budget\_of\_no\_minFan2}), and the single universal $1$-piece triple $(d = \lfloor q/4 \rfloor + 1, t = 24, z = 18)$, \texttt{rootStratQ2\_floor\_ge\_395} proves for all $q \ge 395$, $\mathrm{shift} \in \{0, 1, 2\}$, and $1 \le s \le \lfloor q/2 \rfloor + 1$:
+  \[
+    |S(L, s)| \;\ge\; (q + 2) s - \mathrm{shift} - \mathrm{layerFan2Count}(L, s).
+  \]
+
+  \item \textbf{Exponentially Tilted Ball-Walk $K_\psi$ for Odd \& Shifted Even $q$} (\texttt{Tilted\allowbreak Ball\allowbreak WalkQ2.lean}):
+  Set $\mathrm{fanN}_2 := \bigcup_{(N', T)\text{ MinFan2}} N'$ and $\psi(u) = 1 + \varepsilon \mathbf{1}_{\mathrm{fanN}_2}(u)$, using the elementary MVT bounds $\log(1 + y) \ge \frac{2y}{2 + y}$ ($y \ge 0$), $\log x \ge \frac{x^2 - 1}{2x}$ ($0 < x \le 1$), and $\log(1 - u) \ge -u - \frac{u^2}{2(1 - u)}$ ($0 \le u < 1$):
+  \begin{itemize}[nosep]
+    \item \emph{All odd $q = 2b + 1 \ge 5$ (\texttt{ballWalk\_tilted\_q2\_odd}):} At standard radii $(b, b + 1)$ with exact rational tilt $\varepsilon = \frac{2}{q + 1} = \frac{1}{b + 1}$, we obtain $-1 < L_\psi(v)$ \textbf{strictly for every $v \in V$} (even at full consecutive drops $c_1 = b - 1, c_2 = b$), with zero equality case.
+    \item \emph{All even $q = 2b \ge 6$ (\texttt{ballWalk\_tilted\_q2\_even}):} At \textbf{shifted radii $(b - 1, b + 1)$} with exact rational tilt $\varepsilon = \frac{4b + 1}{2b(q + 1)}$, we obtain $-1 \le L_\psi(v)$ everywhere, strictly $> -1$ except at the single boundary state $(v \notin \mathrm{fanN}_2,\; \Punc(v, b - 1) \cap \mathrm{fanN}_2 = \emptyset,\; L_b(v) \cap \mathrm{fanN}_2 \neq \emptyset)$. If $|V| \le q(q + 2)$, every $v$ in the nonempty out-closed support $W = \operatorname{supp}(\mu)$ must lie in this state; taking a first step $v \to u \in L_1(v)$ on a shortest path to $x \in L_b(v) \cap \mathrm{fanN}_2$ places $u \in W$ with $x \in \Punc(u, b - 1) \cap \mathrm{fanN}_2 \neq \emptyset$, contradicting $L_\psi(u) = -1$ in $3$ lines!
+  \end{itemize}
+\end{enumerate}
+
+\begin{theorem}[CI-Verified Second-Subdiagonal Tail, \texttt{chdegAt\_subdiag2\_ge\_395}]
+\label{thm:subdiag2_395}
+For every integer $q \ge 395$ (both odd and even $q$), every nonempty $q$-free digraph $D$ on $V$ with $\delta^+(D) \ge q + 2$ satisfies $|V| \ge q(q + 2) + 1$. Formalized and CI-verified on \texttt{origin/main} (commit \texttt{1ca02f8f}, GitHub Actions run \texttt{47735929264}, $0$ \texttt{TightPair}, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}).
+\end{theorem}
+
+\begin{conjecture}[Conjecture S1: Stationary Balanced Ball Pairing]
+\label{conj:S1}
+For every strongly connected $q$-free $(q+1)$-out-regular digraph $D$ ($q \ge 2$) with $1$-step stationary distribution $\pi$ and every $0 \le b \le q$, $\E_\pi[|\Punc(v, b)| + |\revP(v, q - b)|] \ge q(q + 1)$.
+\end{conjecture}
+
+Note also the all-$q$ fan-layer structure when a complete fan $(N_0, T_0)$ exists at $|V| \le q(q+1)$: performing BFS from $T_0$ gives layers $T_0, L_1, \dots, L_{q-2}$ disjoint from $N_0$ and remainder $R = V \setminus (N_0 \sqcup B)$; since $B$ sends $0$ arcs into $N_0$, $|R| \le 1$ contradicts $\CH(q, q)$ ($|B| \ge q^2 + 1 \implies |V| \ge q(q+1) + 2$), forcing $|R| \ge 2$ unconditionally for all $q \ge 3$.
+
+\subsection{Certified Structural Obstructions (Walls to Avoid)}
+\label{subsec:walls}
+
+Extensive exact LP, SDP, spectral, and SAT experiments (documented in the project discovery reports \cite{Repo}) have certified four sharp barriers that rule out naive one-shot generalizations of other methods:
+
+\begin{obstruction}[Multi-$b$ worst-root $\RelV$ LP wall]
+For any fixed worst-root floor $P(j) \ge (q+1)j - \alpha j$ on $r = q + 1$, optimizing over all radii $b \le \lfloor q/2 \rfloor$ simultaneously in the $\RelV$ LP hits an exact deficit barrier of $-(q/2)|U| \approx -(\alpha/2)q^3$ past $\alpha \approx 0.57$, matching \texttt{alternating\_fans}$(q)$.
+\end{obstruction}
+
+\begin{obstruction}[Unitary Schur Complement Spectral Wall for $q \ge 3$]
+Given a complete $C_{q+1}$-fan $(N, T)$ in a $q$-free $(q+1)$-regular digraph with adjacency matrix $A$, the $q$ nontrivial $(q+1)$-st roots of unity $\omega_1, \dots, \omega_q$ are exact eigenvalues supported inside $N$, and the unitary Schur compression $A_{\mathrm{red}}$ satisfies $\operatorname{spec}(A) = \{\omega_1, \dots, \omega_q\} \sqcup \operatorname{spec}(A_{\mathrm{red}})$, $\operatorname{Tr}(A_{\mathrm{red}}^k) = 1$ ($1 \le k \le q$), and an exact Frobenius penalty $\sum_{x \notin N} \frac{f_x(q+1-f_x)}{q+1}$. Yet the trace constraint $\sum z_i^k = 1$ ($1 \le k \le q$) permits complex spectra with $\sum |z_i|^2 \to 1 + 4a^2 \approx 1.3553 < 2$ ($4a^3 + 3a = 1$) for all $q \ge 3$.
+\end{obstruction}
+
+\begin{obstruction}[Non-uniform $1$-step stationary mass and Sinkhorn walls]
+In $\Z_{13} \leftrightarrow \texttt{alternating\_fans}(3)$ ($n = 27$), $\pi(N) < |N|/n$, showing that $\pi(N) \le \frac{q+1}{q^2+q+1}$ alone cannot force $|V| \ge q(q+1)+1$. Sinkhorn scaling fails ($\operatorname{perm}(A) = 0$) on non-uniform block rings, while \texttt{alternating\_fans}$(q)$ is already bi-regular.
+\end{obstruction}
+
+\begin{obstruction}[$*$-Algebra SDP and Random-Walk Entropy / Shearer Walls]
+Non-commutative $*$-algebra moment SDPs stall at density $\delta \le (4 - \sqrt{2})/7$, and $1$-step random-walk entropy / Shearer inequalities hit a sharp gap $\varepsilon^* = 0.18675$. (By contrast, the radius-$b$ Ball-Walk KL + Discharging method of Theorem~\ref{thm:ballwalk_KL} strictly beats these barriers by pairing $\log|\Punc(v, b)|$ with $|\Punc(v, b)|$ across a coboundary potential $\varphi$.)
+\end{obstruction}

@@ -1,0 +1,45 @@
+\section{The Capstone Frontier: Distillation of the 16 Open Leaves}
+\label{sec:capstone}
+
+The full Caccetta--H\"aggkvist formalization in \texttt{checkpoints/\allowbreak shen\_extension/\allowbreak Capstone.lean} reduces a hypothetical minimal counterexample $(n, s, D)$ (with cutoff $q = \lceil n / s \rceil$, minimum out-degree $\delta^+(D) \ge s$, and no cycle of length $\le q$) through Shen's minimum-order induction, deletion-bank selection, fourth- and fifth-ball floor reductions, packet-barrier pricing, and forward-chaining catalog saturation (\texttt{replay\_ch\_families}). As verified in the 29~Nov~2026 replay archive (\texttt{evidence/README.md}, \texttt{evidence/frontier.json}), the proof closes all branches except \textbf{16 open Lean contexts} (grouped by the reporter into factors $4 \times 2 \times 2$, yielding $8$ distinct logical obligations up to symmetry).
+
+\subsection{Exact Structural Anatomy of the 16 Open Leaves}
+
+Every single one of the $16$ open contexts carries the following common baseline invariants:
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item \textbf{Minimal-counterexample parameters:} $s \ge 10$ (from \texttt{degree\_one\_to\_nine}), $q \ge 3$ (symbolic, never split into $q = 3$, $q = 4$, or $q \ge 5$), exclusion of \texttt{DeletionWindow} on both the original and reduced inputs, and induction on all smaller vertex sets at the same cutoff $q$ (as well as all strictly lower degrees $d < s$).
+  \item \textbf{Dual source and packet-barrier structure:} A reduced minimal-order host \texttt{dualSource} of cutoff $q$ carrying a complete native cycle family \texttt{dualFamily}, an attachment family \texttt{attachFamily}, a boundary outside cycle \texttt{outsideCycle}, two distinct feeder cycles with a common \texttt{boundaryReceiver}, inverse reach prices \texttt{packetInverse}, and terminal dual weights $(\texttt{terminalPrices}, \texttt{terminalValue})$.
+  \item \textbf{Universal 3-way exit goal:} Every one of the $16$ leaves stalls on the \emph{exact same} missing disjunction on \texttt{dualSource}:
+  \begin{multline*}
+    \texttt{SharedArcPivotGate.ProgressAt} \;\lor\; \texttt{ForwardMerge.NativeMergePays} \\
+    \lor\; \texttt{RankedMerge.PairPays}.
+  \end{multline*}
+  Mathematically, closing any leaf requires showing that either (a)~a shared-arc pivot strictly improves the dual packet-barrier price, (b)~merging a native cycle row pays positively against the terminal prices, or (c)~a ranked pair-merge pays positively.
+\end{enumerate}
+
+\paragraph{The $8 + 8$ Bank Bifurcation.}
+Choosing a deletion bank with two surviving short rows closes all $16$ lone-bank contexts from earlier replays and splits the remaining $16$ open leaves cleanly into two halves of $8$ leaves each:
+\begin{itemize}[nosep]
+  \item \textbf{8 \texttt{SharedTriangleBank} leaves (shared-parent branch).}\\
+  These leaves carry \texttt{AtTriangle q (SharedTriangleBank source)}, an exponential degree lower bound
+  \begin{equation}
+  \label{eq:shared_exp}
+    2^{q-1} \;<\; s, \qquad 2^{2^{\lfloor q/2 \rfloor}+1} \;\le\; q(s - 1) + 3, \qquad (2^{\lfloor q/2 \rfloor} + 2)2^{2^{\lfloor q/2 \rfloor}-1} \;\le\; q(s - 1) + 3
+  \end{equation}
+  (forcing $s \ge 13$ already at $q = 4$), a native \texttt{CommonBank} with a maximal common-head pair, its \texttt{ForkLaw}, an assignment witnessing binary branching through $q - 1$ layers of original return arcs ($\ge 2^{q-1}$ distinct walk words, possibly sharing vertices), a cyclic layer count charging outside vertices plus $q^2$ plus $q$ times distinct exterior heads against backward arcs and exterior heads with multiplicity, and the \emph{row core bound} (removing any one head from either label's native out-neighborhood leaves at most $s - 3$ native vertices pointing to every remaining head, derived by excluding complete directed $(s-2)\times(s-1)$ rectangles at critical order).
+  \item \textbf{8 \texttt{MissedTriangleBank} leaves (missed-parent branch).}\\
+  These leaves carry \texttt{AtTriangle q (MissedTriangleBank source)} and the tight order window $q(s - 1) + 3 \le n$, with \emph{no} common-head-bank refinement and \emph{no} exponential lower bound on $s$ relative to $q$.
+\end{itemize}
+Within each half of $8$ leaves, the remaining branching comes from the raw/seed frontier splits (\texttt{hRawFrontier}: every child flat vs.\ raw slack column; \texttt{hSeedFrontier}: \texttt{hSeedMiss} vs.\ \texttt{hSeedCovered} with rerooted two-parent return withdrawal).
+
+\subsection{Why the Current Capstone Rules Stall}
+
+Inspecting \texttt{Capstone.lean}, \texttt{CHClosureCapstoneRules.lean}, \texttt{evidence/README.md}, and the rule-firing audit (\texttt{catalog\_nearmiss\_report.md}) reveals \emph{two} distinct layers of obstruction—one genuinely mathematical, and one purely structural/architectural in Lean:
+
+\begin{enumerate}[label=\textbf{(\alph*)},nosep]
+  \item \textbf{Mathematical wall (subdiagonal forward-merge sign).}\\
+  In \texttt{EndpointLayer\-Control.lean} and \texttt{SingleArcLocal\-SignExample.lean}, the codebase itself proves that the local return-layer and saturated-interval inequalities permit strictly positive dual tensors with \emph{zero} positive local payment for \texttt{NativeMerge\-Pays} and \texttt{PairPays} once old flatness is dropped—the exact dual manifestation of the subdiagonal complete-fan / alternating-block barrier from Section~\ref{sec:framework}. Even more sharply, notice from~\eqref{eq:shared_exp} that for every $q \ge 3$ and $s \ge 10$, the $8$ \texttt{Shared\-Triangle\-Bank} leaves satisfy $s > 2^{q-1}$ and $s \ge 10$, which \emph{strictly excludes} the first subdiagonal $s = q + 1$, the second subdiagonal $s = q + 2$, and the entire wedge $s \le 2q$! Conversely, the $8$ \texttt{Missed\-Triangle\-Bank} leaves \emph{do} intersect $s = q + 1$ and $s \le 2q$, where the retained-jump subdiagonal engine (Sections~\ref{sec:collar}--\ref{sec:fan}) operates.
+  \item \textbf{Strict subdiagonality already wired, but subdiagonal engine not yet connected:}\\
+  Through \texttt{CapstoneEntry.lean} (\texttt{checkpoints/\allowbreak subdiagonal/}, lemma \texttt{subdiagonal\_orders}), \texttt{Capstone.lean} \emph{already} invokes \texttt{Above\allowbreak Diagonal\allowbreak All.\allowbreak ch\_of\_deg\_le\_ceilDiv} to inject the strict subdiagonal constraint $q < s$ (and packing windows) into the minimal counterexample context, so the conditional $s \le q$ and $s + 2 \le q$ fourth/fifth ball bounds recorded in \texttt{evidence/README.md} are legacy context guards rather than an unclosed above-diagonal branch. What remains disconnected is the new subdiagonal engine (\texttt{SubdiagonalAll}, \texttt{MultiFan\allowbreak Contraction}, \texttt{BallWalkCH45}): none of Theorems~1--3 or the complete-fan / ball-walk laws are yet wired as Capstone forward rules on the $8$ \texttt{Missed\-Triangle\-Bank} leaves.
+  \item \textbf{Aesop / catalog wiring bottlenecks:} The near-miss trace on \texttt{Capstone.log.gz} reveals that (i)~all $16$ leaves leave $q \ge 3$ unsplit, preventing $q = 3$, $q = 4$, and $q \ge 4$ rules from firing; (ii)~$4{,}458$ of $4{,}614$ \texttt{unproved} rule firings fail solely on synthesizing the one-line typeclass \texttt{Nonempty} $\uparrow V$ from \texttt{V.Nonempty}; (iii)~four single-argument rules (\texttt{Model.positive}, \texttt{model\_min\_outdeg\_one}, \texttt{source\_degree}, \texttt{source\_thinned\_sub}) silently degenerate into zero-slot ghost rules under Aesop's \texttt{allDeps} filter; and (iv)~\texttt{model\_terminal\_cluster\_walk\_bridge\_forced\_fork} fires on all $4$ Models without unpacking \texttt{ch\_family\_split\_result}, leaving $22+$ downstream rules dormant.
+\end{enumerate}

@@ -2,7 +2,7 @@
 
 **Conjecture (open):** every loopless digraph on `n ≥ 1` vertices with minimum outdegree `r ≥ 1` has a directed cycle of length at most `q = ⌈n / r⌉`.
 
-Every theorem below is formally verified in Lean 4 with **zero `sorry`**, **zero `native_decide`**, and axioms strictly within `[propext, Classical.choice, Quot.sound]`, pinned by `#guard_msgs`. Proof details are in the accompanying paper; this README indexes the main verified entry points.
+Every theorem below is formally verified in Lean 4 with **zero `sorry`**, **zero `native_decide`**, and axioms strictly within `[propext, Classical.choice, Quot.sound]`, pinned by `#guard_msgs`. Proof details are in the accompanying paper ([`paper/main.pdf`](paper/main.pdf) · [LaTeX source](paper/main.tex)); this README indexes the main verified entry points.
 
 ---
 

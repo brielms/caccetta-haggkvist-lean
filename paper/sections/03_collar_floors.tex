@@ -1,0 +1,136 @@
+\section{Unconditional Subdiagonal Collar Floors and Three-Tier Verification}
+\label{sec:collar}
+
+We now instantiate the framework of Section~\ref{sec:framework} on two canonical subdiagonal floor families—the alternating collar floor $\Palt$ on $r = q + 1$, and the linear collar floor $\Plin$ on $r \ge q + 2$—and explain both their closed-form asymptotic proofs and the three-tier zero-table kernel verification architecture that pushes them down to small $q$.
+
+\subsection{Base Layer Bound for \texorpdfstring{$r \le 2q$}{r <= 2q}}
+
+\begin{lemma}[Subdiagonal depth-$2$ base floor, \texttt{bfs\_layer2\_ge\_subdiag}]
+\label{lem:layer2_subdiag}
+Let $D$ be a $q$-free $r$-out-regular digraph on $V$ with $q \ge 2$ and $1 \le r \le 2q$. Then every $u \in V$ satisfies
+\[
+  |L_2(u)| \;\ge\; r - 1, \qquad\text{and hence}\qquad |\Punc(u, 2)| \;\ge\; 2r - 1.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose $|L_2(u)| \le r - 2$. Since $L_1(u) = \outN_V(u)$ has $|L_1(u)| = r \le 2q$ and every $v \in L_1(u)$ satisfies $\outN_V(v) \subseteq L_1(u) \cup L_2(u)$ ($q \ge 2$), we obtain $\dout_{L_1(u)}(v) \ge r - |L_2(u)| \ge 2$ for every $v \in L_1(u)$. Applying $\CH(q, 2)$ (\texttt{above\_diagonal\_all}, valid since $q \ge 2$) to the nonempty $q$-free induced subdigraph $D[L_1(u)]$ forces $|L_1(u)| \ge 2q + 1$, contradicting $|L_1(u)| = r \le 2q$.
+\end{proof}
+
+\subsection{Theorem 1: The Alternating Collar Floor on \texorpdfstring{$r = q + 1$}{r = q + 1}}
+\label{subsec:thm1}
+
+On the first subdiagonal $r = q + 1$, define the alternating collar floor
+\begin{equation}
+\label{eq:palt}
+  \Palt(q, s) \;=\; (q + 1)s - \left\lfloor \frac{s}{2} \right\rfloor.
+\end{equation}
+Its step increments alternate between $q + 1$ (from even to odd depth) and $q$ (from odd to even depth):
+\[
+  \Palt(q, 2m) = m(2q+1), \qquad \Palt(q, 2m+1) = m(2q+1) + q + 1.
+\]
+This floor is \emph{pointwise sharp} on \texttt{alternating\_fans}$(q)$, where vertices in $q$-blocks attain $|\Punc(u, s)| = \Palt(q, s)$ at every $s \le \lceil q/2 \rceil$.
+
+\begin{theorem}[Theorem 1: First-subdiagonal collar floor, \texttt{subdiag1\_collar\_floor\_ge\_46}]
+\label{thm:collar_palt}
+Let $q \ge 46$, and let $D$ be a $q$-free $(q+1)$-out-regular digraph on $V$. Then for every $u \in V$ and every $j \le \lceil q/2 \rceil$,
+\[
+  |\Punc(u, j)| \;\ge\; (q + 1) j - \left\lfloor \frac{j}{2} \right\rfloor.
+\]
+\end{theorem}
+
+\begin{proof}[Proof structure (asymptotic tail $q \ge 236$, \texttt{CollarRelV.lean})]
+Induct on $j \le \lceil q/2 \rceil$; the base cases $j \in \{0, 1, 2\}$ follow from $|\Punc(u, 1)| = q+1$ and Lemma~\ref{lem:layer2_subdiag} ($|\Punc(u, 2)| \ge 2q + 1 = \Palt(q, 2)$). For $j = k + 2 \ge 3$ ($k \ge 1$), set $r = q + 1$ and check the two regimes of $k$:
+
+\emph{Case 1 (Low-depth regime, $k + 2 \le \lfloor q/4 \rfloor + 2$):} Take $d = \lfloor q/2 \rfloor$ in~\eqref{eq:low_depth}. Since $\Delta P_2 \in \{q, q+1\}$, we have $\mathrm{loss} = e + (r - \Delta P_2) \ge e$. Moreover $|N| \le \Delta P_1 + e \le q + 1 + e$, which guarantees the peeling safety condition $\lfloor (|N|-1)/q \rfloor \le \mathrm{loss}$ unconditionally (\texttt{pAlt\_safe}):
+\begin{itemize}[nosep]
+  \item If $k$ is odd, $\Delta P_1 = q$ and $\Delta P_2 = q + 1$, so $|N| \le q + e \implies \lfloor(|N|-1)/q\rfloor \le e = \mathrm{loss}$;
+  \item If $k$ is even, $\Delta P_1 = q + 1$ and $\Delta P_2 = q$, so $|N| \le q + 1 + e$ and $\mathrm{loss} = e + 1$, giving $\lfloor(|N|-1)/q\rfloor \le \lfloor (q + e)/q \rfloor \le e + 1 = \mathrm{loss}$!
+\end{itemize}
+Observe the crucial parity synergy: on the \emph{only} steps where $|N|$ can reach $q + 1$ at $e = 0$ (even $k$), $\Delta P_2 = q$ supplies the extra $+1$ in $\mathrm{loss} = e + 1$ that keeps peeling safe! One verifies $|U| + \bill(q, q+1, \mathrm{loss}, |N|, \lfloor q/2 \rfloor) \le q \lfloor q/2 \rfloor$ across the low-depth range (using \texttt{peelCap\_le\_of\_le\_four\_q} when $|N| \le 4q$ and bounding large $e$ via the slack $|N| \le q + 1 + e$).
+
+\emph{Case 2 (High-depth $\RelV$ regime, $k \ge \lfloor q/4 \rfloor + 1$):} Choose $b = k$ (since $k + 2 \le \lceil q/2 \rceil$ implies $2k \le q - 3$, so $2b \le q$ holds comfortably) and auxiliary degree $d = \lfloor q/2 \rfloor$ (or $d = \lfloor q/3 \rfloor$).
+Evaluating the convolution sum in~\eqref{eq:abel} for $\Palt$ yields the exact closed-form identity (\texttt{pAlt\_abel\_rhs}):
+\begin{equation}
+\label{eq:palt_conv}
+  \sum_{j=1}^{k} \bigl(\Palt(q, j) - \Palt(q, j-1)\bigr) \Palt(q, k - j + 1) \;=\; \frac{1}{2}\Palt(q, k)^2 + \frac{2q+1}{4}\Palt(q, k) + O(q^2).
+\end{equation}
+With $\ellfn(j) \ge \Palt(q, k - j + 1) - (|N| + r - \mathrm{loss} - 1)$ and the one-piece DP bound $\dpMono(q, r, d, q - k, \Palt, k - j) \ge (q - k) d$ from~\eqref{eq:dp_linear}, we obtain a uniform lower bound on $g(j) = \max(\ellfn(j), \delta_{\max}(j)) + \ellfn(j)$. Summing against the increments $\Palt(q, j) - \Palt(q, j-1) \ge q$ yields a positive quadratic margin over $(\Palt(q, k) + x)(\Palt(q, k) + x - 1)$ for all $q \ge 236$ (\texttt{subdiag1\_collar\_floor\_ge\_236}). For $46 \le q \le 235$, the exact same step is certified by the three-tier finite verifier (Section~\ref{subsec:tiers}).
+\end{proof}
+
+\subsection{Theorems 2A and 2B: Linear Collar Floors on \texorpdfstring{$r = q + 2$}{r = q + 2} and the Wedge \texorpdfstring{$450 r^2 < q^3$}{450 r2 < q3}}
+\label{subsec:thm2}
+
+For $r \ge q + 2$, a layer $L_1(u)$ of size $r$ can contain a $q$-free subdigraph of minimum out-degree $1$ (leaving $r - 1$ arcs to $L_2(u)$), motivating the \emph{shifted linear collar floor}
+\begin{equation}
+\label{eq:plin}
+  \Plin(r, s) \;=\; \begin{cases}
+    0 & \text{if } s = 0, \\
+    (r - 1) s + 1 & \text{if } s \ge 1.
+  \end{cases}
+\end{equation}
+Notice its increments: $\Plin(r, 1) - \Plin(r, 0) = r$, while $\Plin(r, j) - \Plin(r, j-1) = r - 1$ for every $j \ge 2$! Thus $\Delta P_1 = \Delta P_2 = r - 1$ for every inductive step $k \ge 1$, giving an \emph{automatic collar loss}
+\[
+  \mathrm{loss} \;=\; e + (r - (r - 1)) \;=\; e + 1 \;\ge\; 1
+\]
+at \emph{every} depth $k \ge 1$! This permanent $+1$ collar loss simultaneously ensures peeling safety $\lfloor (|N|-1)/q \rfloor \le e + 1$ for all $r \le 2q$ (\texttt{pLin\_safe}, since $|N| \le r - 1 + e \le 2q - 1 + e \implies \lfloor(|N|-1)/q\rfloor \le 1 + \lfloor e/q \rfloor \le e + 1$) \emph{and} produces an exact extra $+2(r-1)k$ surplus in the Abel convolution (\texttt{pLin\_abel\_rhs}):
+\begin{equation}
+\label{eq:plin_conv}
+  2 \sum_{j=1}^{k} \bigl(\Plin(r, j) - \Plin(r, j-1)\bigr) \Plin(r, k - j + 1) \;=\; k(k+1)(r-1)^2 + 4k(r-1) + 2.
+\end{equation}
+Compare~\eqref{eq:plin_conv} against $2\,\Plin(r, k)(\Plin(r, k) - 1) = 2k^2(r-1)^2 + 2k(r-1)$: the linear term gains $+2k(r-1)$ automatically from the $+1$ shift in $\Plin$!
+
+\begin{theorem}[Theorem 2A: Second-subdiagonal linear collar floor, \texttt{subdiag\_lin\_collar\_floor\_q2\_ge\_38}]
+\label{thm:collar_q2}
+Let $q \ge 38$, and let $D$ be a $q$-free $(q+2)$-out-regular digraph on $V$. Then for every $u \in V$ and every $1 \le j \le \lceil q/2 \rceil$,
+\[
+  |\Punc(u, j)| \;\ge\; (q + 1) j + 1.
+\]
+\end{theorem}
+
+\begin{theorem}[Theorem 2B: Full asymptotic wedge collar floor, \texttt{subdiag\_lin\_collar\_floor\_450}]
+\label{thm:collar_wedge}
+Let $q, r \in \N$ satisfy $q + 2 \le r \le 2q$ and $450\, r^2 < q^3$. Let $D$ be a $q$-free $r$-out-regular digraph on $V$. Then for every $u \in V$ and every $1 \le j \le \lceil q/2 \rceil$,
+\[
+  |\Punc(u, j)| \;\ge\; (r - 1) j + 1.
+\]
+\end{theorem}
+
+\begin{proof}[Key estimate in Theorem~\ref{thm:collar_wedge} (\texttt{LinearCollarRelV.lean})]
+Note that $450 r^2 < q^3$ together with $r \ge q + 2$ forces $q > 450$, so $r / q \in (1, 2]$ and $q$ is large. The key asymptotic tension as $r$ grows past $q$ is that $\Plin(r, k) \approx (r - 1) k$ scales linearly in $r$, whereas the completed-host DP reach $\dpMono(q, r, d, q - k) \ge (q - k) d$ scales quadratically in $q$ (capped by $d \le q$). At the critical depth $k \approx \frac{q}{2}$ and optimal auxiliary degree $d \approx \frac{q}{2}$:
+\begin{itemize}[nosep]
+  \item The direct convolution contributes $\sum_{j=1}^k \bigl(\Plin(r, j) - \Plin(r, j-1)\bigr)\,\ellfn(j) \approx \frac{1}{2} (r-1)^2 k^2$.
+  \item The DP surplus $\delta_{\max}(j) \ge (q - k)d - \bill$ beats $\ellfn(j) \approx (r-1)(k-j+1)$ on the top layers $j \in [k - s, k]$ where $(r-1)(k-j) < (q-k)d - \bill$, adding a quadratic integral proportional to
+  \[
+    \frac{\bigl((q - k) d - \bill\bigr)^2}{2(r - 1)} \;\sim\; \frac{q^4}{c \, r}.
+  \]
+  \item Meanwhile, the missing half of the quadratic target $\Plin(r, k)^2 - \frac{1}{2}\Plin(r, k)^2 \approx \frac{1}{2}(r-1)^2 k^2$ is already matched by the $2\ellfn(j)$ baseline up to the linear boundary loss $(|N| + 1)\Plin(r, k) = O(r^2 k)$ at $k \approx q/2$, i.e.\ $O(r^2 q)$ overall.
+\end{itemize}
+Comparing the positive DP triangle $\Omega(q^4 / r)$ against the collar defect $O(r^2 q)$ yields the cubic-over-quadratic scaling law $q^4 / r \gg r^2 q \iff q^3 \gg r^3$ (and $q^3 \gg r^2$ along the linear-bill boundary). Specifically, in \texttt{LinearCollarRelV.lean}, the $1$-piece linear DP bound~\eqref{eq:dp_linear} and linear peeling-bill shift close the inequality uniformly whenever $q + 2 \le r \le 2q$ and $450 r^2 < q^3$, where $q^3 / r^2 > 450$ absorbs all $O(r^2)$ and $O(q^2)$ lower-order terms.
+\end{proof}
+
+\subsection{The Three-Tier Zero-Table Kernel Verification Architecture}
+\label{subsec:tiers}
+
+Closing the gap between the symbolic tails ($q \ge 236$ for Theorem~1, $q \ge 232$ for Theorem~2A, $q \ge 236$ for Theorem~3) and the small-$q$ frontier ($q = 46, 38, 45$ respectively) without importing massive lookup tables or using \texttt{native\_decide} required a pure-math monotonicity and convexity compression (\texttt{SubdiagCerts.lean}, \texttt{SubdiagonalFinite.lean}). Every finite cell is verified inside the Lean kernel via \texttt{decide +kernel} through three increasingly refined mathematical tiers:
+
+\paragraph{Tier 0: Single-$k_{\max}$ Dominance (\texttt{cCheckQFast}, $q \ge 96$).}
+At a fixed $q$, instead of checking every depth $k \in [k_{\mathrm{lo}}, k_{\max}]$ separately, observe that the normalized $\RelV$ inequality is \emph{strictly hardest at the largest depth} $k = k_{\max} = \lceil q/2 \rceil - 2$ once we pass the low-depth threshold $k_{\mathrm{lo}}$: for every $k \le k_{\max}$, the low-depth budget~\eqref{eq:low_depth} closes all small $k$ uniformly, while for $k$ in the $\RelV$ zone a single conservative quadratic certificate at $k_{\max}$ (with $1$-piece DP lower bound $d(q - k)$ and a quadratic bound on $\bill$) dominates all $k \in [k_{\mathrm{lo}}, k_{\max}]$. This collapses an entire $q$ into $O(1)$ integer arithmetic checks.
+
+\paragraph{Tier 1: Lazy $O(1)$-in-$(e, |N|)$ Reduction (\texttt{cCheckO1}, $q \in [72, 95]$).}
+For intermediate $q$, the $1$-piece linear bound is still tight enough at each individual $k$, provided we avoid enumerating pairs $(e, |N|)$ explicitly. Using the exact coupling $|N| + x = \Delta P_1 + e$ and the monotonicity of $\bill(q, r, \mathrm{loss}, |N|, d)$ (increasing in $|N|$, decreasing in $\mathrm{loss}$), the entire feasible triangle of $(e, |N|)$ is bounded by a single piecewise-linear envelope over $e$, reducing each $(q, k)$ to $O(1)$ arithmetic checks.
+
+\paragraph{Tier 2: 2D Monotone-Corner + Parabola Convexity Bisection (\texttt{cCheckRectBisect}, $q \in [38, 71]$).}
+For the tightest $q$, the full nonlinear $\dpMono(q, r, d, q - b, P, t)$ table is needed across multiple auxiliary degrees $d \in \mathcal{D}$ (5 fixed probes in \texttt{SubdiagCerts.lean}: $\lfloor q/4\rfloor, \lfloor q/4\rfloor+2, \lfloor q/3\rfloor, \lfloor 5q/12\rfloor, \lfloor q/2\rfloor - 2$) and $b \in \{k - 1, k\}$. To certify every integer triple $(e, |N|, x)$ inside a rectangle $[e_{\mathrm{lo}}, e_{\mathrm{hi}}] \times [n_{\mathrm{lo}}, n_{\mathrm{hi}}]$ with $|N| + x = \Delta P_1 + e$ in $O(1)$ evaluations of $\dpMono$, we exploit two exact structural properties (\texttt{SubdiagonalFinite.lean}, Theorem~\texttt{cCheckRectBisect\_sound}):
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Corner monotonicity (\texttt{gSubdiag\_anti\_N\_mono\_loss}):} Every weight $g(j)$ is \emph{antitone in $|N|$} and \emph{monotone in $\mathrm{loss}$}. Therefore the single worst-case corner $(e_{\mathrm{lo}}, n'_{\mathrm{hi}})$ (with $n'_{\mathrm{hi}} = \min(n_{\mathrm{hi}}, \Delta P_1 + e_{\mathrm{hi}})$) simultaneously lower-bounds $g(j)$ at \emph{every} point $(e, |N|)$ in the rectangle!
+  \item \textbf{Parabola convexity (\texttt{quad\_le\_max\_endpoints}):} At the fixed worst-case corner weights $\Sigma_{\mathrm{base}}$ and $g_k$, the slack $x = \Delta P_1 + e - |N|$ varies over the interval $[x_{\mathrm{lo}}, x_{\mathrm{hi}}] = [\Delta P_1 + e_{\mathrm{lo}} - n'_{\mathrm{hi}},\; \Delta P_1 + e_{\mathrm{hi}} - n_{\mathrm{lo}}]$. The discrepancy function
+  \[
+    \Phi(x) \;=\; \bigl(P(k) + x\bigr)\bigl(P(k) + x - 1\bigr) - x \cdot g_k
+  \]
+  is a \emph{convex quadratic} in $x$ (leading coefficient $+1 > 0$), so for every $x \in [x_{\mathrm{lo}}, x_{\mathrm{hi}}]$,
+  \[
+    \Phi(x) \;\le\; \max\bigl(\Phi(x_{\mathrm{lo}}),\; \Phi(x_{\mathrm{hi}})\bigr).
+  \]
+\end{enumerate}
+Hence a single corner evaluation plus two integer comparisons $\Phi(x_{\mathrm{lo}}) < \Sigma_{\mathrm{base}}$ and $\Phi(x_{\mathrm{hi}}) < \Sigma_{\mathrm{base}}$ certifies the \emph{entire} 2D rectangle; if the corner check fails, the verifier recursively bisects along the longer dimension. This compresses tens of thousands of $(e, |N|)$ lattice points into a tiny recursion tree verified cleanly by \texttt{decide +kernel}.

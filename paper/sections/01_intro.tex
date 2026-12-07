@@ -1,0 +1,108 @@
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+Let $D = (V, A)$ be a finite simple directed graph (loopless, no parallel arcs, though antiparallel $2$-cycles are allowed). For a vertex $v \in V$ and a subset $S \subseteq V$, denote by $\outN_S(v) = \{w \in S : (v, w) \in A\}$ and $\inN_S(v) = \{w \in S : (w, v) \in A\}$ the out- and in-neighborhoods of $v$ inside $S$, with cardinalities $\dout_S(v) = |\outN_S(v)|$ and $\din_S(v) = |\inN_S(v)|$. We write $\delta^+(D) = \min_{v \in V} \dout_V(v)$ and say that $D$ is \emph{$q$-free} (written $\QFree_q(D, V)$) if $D$ contains no directed cycle of length $L$ with $1 \le L \le q$.
+
+\begin{conjecture}[Caccetta--H\"aggkvist \cite{CH78}]
+\label{conj:CH}
+Every finite loopless digraph $D$ on $n \ge 1$ vertices with minimum out-degree $\delta^+(D) \ge r \ge 1$ contains a directed cycle of length at most $\lceil n / r \rceil$.
+\end{conjecture}
+
+Equivalently, indexing the conjecture by the pair $(q, r) \in \N_{\ge 1}^2$, define the predicate
+\[
+  \CH(q, r) \;:\Longleftrightarrow\; \text{every nonempty } q\text{-free digraph } D \text{ with } \delta^+(D) \ge r \text{ satisfies } |V(D)| \ge qr + 1.
+\]
+Conjecture~\ref{conj:CH} is equivalent to $\CH(q, r)$ holding for all $q, r \ge 1$. Geometrically, the parameter plane $(q, r)$ is partitioned into two sharply distinct regimes by the diagonal $q = r$:
+\begin{itemize}[nosep]
+  \item the \textbf{above-diagonal regime} $q \ge r$ (girth cutoff at least out-degree, equivalently $n \ge r(r-1)+1$);
+  \item the \textbf{subdiagonal regime} $r > q$ (out-degree strictly exceeding girth cutoff, starting with the first subdiagonal $r = q + 1$).
+\end{itemize}
+
+In the Lean~4 corpus \texttt{brielms/caccetta-haggkvist-lean} \cite{Repo}, the entire above-diagonal half-plane $q \ge r$ has been formally closed with zero \texttt{sorry}, zero \texttt{native\_decide}, and only the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. Every remaining case of Conjecture~\ref{conj:CH} therefore lies strictly below the diagonal ($r > q$) and at degree $r \ge 10$ (since $1 \le r \le 9$ is also completely closed for all orders $n \ge 1$).
+
+\subsection{Landscape of Verified, Analytic, and Open Results}
+
+Table~\ref{tab:landscape} summarizes the exact verification status across the $(q, r)$ plane, distinguishing rigorously between (a)~kernel-verified Lean~4 proofs, (b)~complete analytic proofs ready for formalization, (c)~SAT-assisted finite proofs, and (d)~open frontiers.
+
+\begin{table}[htbp]
+\centering
+\caption{Status of Caccetta--H\"aggkvist bounds across the $(q, r)$ parameter space. ``Lean (\texttt{main})'' denotes CI-verified modules on \texttt{origin/main} (commits \texttt{dabfe40d} and \texttt{1ca02f8f}, GitHub Actions CI runs \texttt{47731188160} and \texttt{47735929264}, $71$ guarded subdiagonal theorems strictly within \texttt{[propext, Classical.choice, Quot.sound]}, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, $0$ warnings under \texttt{-DwarningAsError=true}).}
+\label{tab:landscape}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
+\toprule
+\textbf{Regime / Target} & \textbf{Mathematical Statement} & \textbf{Status} & \textbf{Primary Source} \\
+\midrule
+Degrees $1 \le r \le 9$ & Full $\CH(q, r)$ for all $q \ge 1$, all $n \ge 1$ & Lean (\texttt{main}) & \texttt{PublicResults.lean} \\
+Top strip $q > 2r - 6$ & Full $\CH(q, r)$ for all $r \ge 1$ & Lean (\texttt{main}) & \texttt{Core.lean} \\
+Above-diagonal $q \ge r$ & Full $\CH(q, r)$ for all $q \ge r \ge 0$ & Lean (\texttt{main}) & \texttt{AboveDiagonalAll.lean} \\
+\midrule
+Subdiag.\ $r = q + 1$ (Thm.~1) & $|\Punc(u, j)| \ge (q+1)j - \lfloor j/2 \rfloor$ for \textbf{ALL $q \ge 9$} & \textbf{Lean (\texttt{main})} & \texttt{BiregularAllQ.pAlt\_all\_ge\_9} \\
+Subdiag.\ $r = q + 2$ (Thm.~2A) & $|\Punc(u, j)| \ge (q+1)j + 1$ ($1 \le j \le \lceil q/2\rceil$, $q \ge 38$) & Lean (\texttt{main}) & \texttt{LinearCollarRelV}, \texttt{SubdiagFinite} \\
+Wedge $q+2 \le r \le 2q$, $450 r^2 < q^3$ (Thm.~2B) & $|\Punc(u, j)| \ge (r-1)j + 1$ ($1 \le j \le \lceil q/2\rceil$) & Lean (\texttt{main}) & \texttt{LinearCollarRelV.lean} \\
+Complete-fan forcing (Thm.~3) & $|V| \le q(q+1) \implies \exists$ $C_{q+1}$-fan for \textbf{ALL $q \ge 9$} & \textbf{Lean (\texttt{main})} & \texttt{BiregularAllQ.lean} \\
+Complete-Fan Law (Thm.~M1) & Bi-regular $C_{q+1}$-fan host $\implies |V| \ge q(q+1)+1$ ($q \ge 1$) & Lean (\texttt{main}) & \texttt{CompleteFanDichotomy} \\
+Stationary Thms.\ A, B, $\CH(3, 4)$ & $\E_\pi[\din]\ge r$, $\E_\pi[|L_2|]\ge q+1+\dots$, $10$-line $\CH(3,4)$ & Lean (\texttt{main}) & \texttt{StationaryCH34.lean} \\
+Multi-fan contraction & $D/\Scal$ is $q$-free; $|\Fcal| \le q - 1$ at $|V| \le q(q+1)$ ($q \ge 2$) & Lean (\texttt{main}) & \texttt{MultiFan\-Contraction.lean} \\
+Sharp bi-reg.\ fan order & Bi-regular $C_{q+1}$-fan host $\implies |V| \ge q(q+1)+2$ ($q \ge 2$) & Lean (\texttt{main}) & \texttt{MultiFan\-Contraction.lean} \\
+Peeling, \texttt{SuperRelV} \& Nested $W_h$ & \texttt{peelSharp}; double-$\delta$ $\RelV$; nested $W_h = U \cup S_{h_W}$ & Lean (\texttt{main}) & \texttt{PeelSharp}, \texttt{SuperRelV}, \texttt{NestedSuperRelV} \\
+$C_{q+1}$-Chord Pivot (Weapons~6A--6D) & \texttt{c\_q1\_in\_edge\_le\_two}; W6A--6B ($q=12, 14$); W6C--6D ($q=14, 16, 18$) & Lean (\texttt{main}) & \texttt{Weapon6ChordPivot}, \texttt{Weapon6EvenClose} \\
+\textbf{ALL Bi-Regular $\CH(q, q+1)$} & \textbf{EVERY $q \ge 1$ CI-VERIFIED ($0$ \texttt{low\_kill}!)} & \textbf{Lean (\texttt{main})} & \texttt{BiregPAltCerts}, \texttt{BiregularAllQ} \\
+\midrule
+Ball-Walk KL (Thm.~C) \& $\CH(4, 5)$ & $\E_{\mu_b}[\log|\Punc(v,b)|] \le \E_{\mu_b}[\log|\revP(w,b)|]$; $1$-page $\CH(4,5)$ & Lean (\texttt{main}) & \texttt{BallWalkCH45.lean} \\
+Theorem~D, Allow-$1$ \& $\CH(5, 6)$ & $1$-value $\varphi=(q-1)\mathbf{1}_{\mathrm{fanN}}$; odd/even \texttt{TightPair}; $\CH(5,6)$ & Lean (\texttt{main}) & \texttt{BallWalkAllQ}, \texttt{BallWalkAllow1} \\
+Weapons~4 \& 5 (Unified Shifted KL) & $a_w = \lfloor q/2\rfloor - 1$, $\alpha = 2a_w$: even $q\ge 6$ ($\mathrm{allow}=1$), odd $q\ge 9$ ($\mathrm{allow}=1/2$) & Lean (\texttt{main}) & \texttt{Weapon4And5.lean} \\
+Tilted Kernel $K_\psi$ \& Fan-Budgeted $\RelV$ & $\psi(w) = 1 + \varepsilon\mathbf{1}_{\mathrm{fanN}}(w)$ ($\mathrm{allow}=1$, all odd $q\ge 9$); capped \texttt{fanCap} induction & Lean (\texttt{main}) & \texttt{TiltedBallWalk}, \texttt{FanBudgetRelV} \\
+\textbf{ALL General $\CH(q, q+1)$} & \textbf{EVERY $q \in \N_{\ge 1}$ CI-VERIFIED ($0$ open integers!)}: \texttt{chdegAt\_subdiag1\_all} \& \texttt{CH\_first\_subdiagonal\_all} & \textbf{Lean (\texttt{main})} & \texttt{GeneralSubdiagAll}, \texttt{SubdiagonalAll} \\
+\textbf{Second Subdiag.\ $\CH(q, q+2)$} & \textbf{ALL $q \ge 395$ (odd \& even, $0$ \texttt{TightPair}!)} + $1 \le q \le 7$: \texttt{IsMinFan2} + shifted $(b-1, b+1)$ $K_\psi$ & \textbf{Lean (\texttt{main})} & \texttt{MinFan2}, \texttt{RootStratifiedQ2}, \texttt{TiltedBallWalkQ2} \\
+\midrule
+Deeper Subdiagonals \& Capstone & $r = q + 2$ ($8 \le q \le 394$); $r \ge q + 3$; $16$ open Capstone leaves ($q < s$) & \textbf{Open Frontier} & Sections~\ref{sec:capstone}, \ref{sec:audit} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Architecture and Dependency Structure}
+
+Figure~\ref{fig:deps} shows the logical architecture linking the above-diagonal closure engine, the retained-jump subdiagonal stack, the stationary walk theorems, and the remaining open frontier beyond the first subdiagonal.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, align=center, font=\footnotesize, minimum height=0.85cm, inner sep=4pt},
+  proved/.style={box, fill=blue!8, draw=blue!55!black},
+  openbox/.style={box, thick, fill=red!7, draw=red!60!black},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!75},
+  darr/.style={-{Stealth[length=2.2mm]}, dashed, thick, draw=purple!70!black}
+]
+
+\node[proved, text width=3.4cm] (above) at (0, 3.6) {\textbf{Above-Diagonal Engine}\\$\CH(q, r)$ for all $q \ge r$\\(\texttt{AboveDiagonalAll})};
+\node[proved, text width=3.2cm] (deg9) at (4.4, 3.6) {\textbf{Low Degrees}\\$\CH(q, r)$ for $1 \le r \le 9$\\(\texttt{PublicResults})};
+\node[proved, text width=3.9cm] (rj) at (9.1, 3.6) {\textbf{Retained-Jump DP \& $\RelV$}\\$|N|\le q^2$ peeling, Abel sum\\(\texttt{RetainedJumpAll})};
+
+\node[proved, text width=3.5cm] (collar) at (0, 1.7) {\textbf{Subdiag.\ Collar Floors}\\Thm.~1 ($\Palt$, all $q\ge 9$)\\Thms.~2A--2B ($\Plin$, wedge)};
+\node[proved, text width=3.7cm] (fan) at (4.6, 1.7) {\textbf{Complete-Fan Dichotomy}\\Thm.~3 (all $q\ge 9$): $\exists\, C_{q+1}$-fan\\Bi-reg.\ $\CH(q,q+1)$ ($\forall q\ge 1$)};
+\node[proved, text width=3.6cm] (m1) at (9.3, 1.7) {\textbf{Multi-Fan \& Sharp M1}\\$D/\Scal$ ($|\Fcal|\le q-1$)\\Bi-reg.\ $|V|\ge q(q+1)+2$};
+
+\node[proved, text width=3.6cm] (stat) at (0, -0.3) {\textbf{Stationary Walk Laws}\\Thms.~A, B \& $\CH(3, 4)$\\(\texttt{StationaryCH34})};
+\node[proved, text width=3.9cm] (bridges) at (4.7, -0.3) {\textbf{Tilted $K_\psi$ + Subdiag.\ 1 \& 2}\\$\CH(q,q+1)$: \textbf{ALL $q \ge 1$}\\$\CH(q,q+2)$: \textbf{ALL $q \ge 395$}};
+\node[openbox, text width=3.6cm] (frontier) at (9.4, -0.3) {\textbf{Remaining Global Frontier}\\$r = q + 2$ ($8 \le q \le 394$)\\Deeper subdiag.\ $r \ge q + 3$\\Capstone $16$ leaves ($q<s$)};
+
+\draw[arr] (above) -- (rj);
+\draw[arr] (above) -- (fan);
+\draw[arr] (rj) -- (collar);
+\draw[arr] (rj) -- (fan);
+\draw[arr] (fan) -- (m1);
+\draw[arr] (deg9) -- (fan);
+\draw[arr] (stat) -- (bridges);
+\draw[arr] (fan) -- (bridges);
+\draw[darr] (bridges) -- (frontier);
+\draw[darr] (m1) -- (frontier);
+\end{tikzpicture}
+\caption{Logical dependency structure of the formalization. All solid blue boxes are CI-verified on \texttt{origin/main} (commits \texttt{dabfe40d} and \texttt{1ca02f8f}, CI runs \texttt{47731188160} and \texttt{47735929264}); dashed purple arrows mark expansion routes from the completed first subdiagonal and second-subdiagonal tail toward the red open frontier.}
+\label{fig:deps}
+\end{figure}
+
+\subsection{Outline of the Paper}
+
+Section~\ref{sec:framework} develops the unified retained-jump dynamic program and $\RelV$ peeling apparatus, explaining precisely where and why the subdiagonal $r > q$ breaks the above-diagonal zero-loss mechanism. Section~\ref{sec:collar} proves the unconditional subdiagonal collar floors (Theorems~1, 2A, and~2B) and presents the three-tier zero-table kernel verification architecture. Section~\ref{sec:fan} develops the Complete-Fan Dichotomy (Theorem~3), girth-preserving contraction, our generalized simultaneous multi-fan contraction theorem, and Theorem~M1 together with its sharp walk-complement refinement ($|V| \ge q(q+1)+2$). Section~\ref{sec:stationary} presents the stationary-measure framework (Theorems~A and~B), the $10$-line analytic proof of $\CH(3,4)$, the closure of $\CH(4,5)$, complete-fan propagation, Conjecture~S1, and certified obstruction walls. Section~\ref{sec:capstone} distills the $16$ open leaves of the full CH Capstone. Finally, Section~\ref{sec:audit} delivers our structural gap audit, documenting artificial Lean restrictions, unconnected bridges, telescoping upgrades, and a ranked action roadmap.

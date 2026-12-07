@@ -1,0 +1,121 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=2em
+\renewcommand{\_}{\textunderscore\allowbreak}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{obstruction}[theorem]{Certified Obstruction}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\outN}{N^+}
+\newcommand{\inN}{N^-}
+\newcommand{\dout}{d^+}
+\newcommand{\din}{d^-}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\RelV}{\mathrm{RelV}}
+\newcommand{\QFree}{\mathrm{QFree}}
+\newcommand{\Punc}{P}
+\newcommand{\revP}{P^{\mathrm{rev}}}
+\newcommand{\dpMono}{\mathrm{dp}}
+\newcommand{\bill}{\mathrm{bill}}
+\newcommand{\peelCap}{\mathrm{peelCap}}
+\newcommand{\ellfn}{\ell}
+\newcommand{\Palt}{P_{\mathrm{alt}}}
+\newcommand{\Plin}{P_{\mathrm{lin}}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Scal}{\mathcal{S}}
+
+\title{\textbf{Retained-Jump Peeling, Complete-Fan Dichotomies, and Stationary Walk Laws for the Caccetta--H\"aggkvist Conjecture}\\[0.4em]
+\large Mathematical Architecture and Structural Gap Audit of the Subdiagonal Frontier}
+
+\author{Formalization \& Structural Audit Report \\ \small Based on the \texttt{brielms/caccetta-haggkvist-lean} Lean~4 Corpus}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained mathematical exposition and verification report of the Caccetta--H\"aggkvist (CH) Lean~4 formalization architecture (\texttt{brielms/caccetta-haggkvist-lean}, Lean~4.35.0, \texttt{origin/main} commits \texttt{dabfe40d}, \texttt{1ca02f8f}, and \texttt{c4fbc95}), culminating in:
+(a)~the \textbf{$100\%$ CI-verified Lean~4 proof of the entire first subdiagonal $\CH(q, q+1)$ for \emph{all} digraphs (no bi-regularity!) and \emph{every} integer $q \ge 1$} (\texttt{LeanCH.Subdiagonal.chdegAt\_subdiag1\_all} and \texttt{CH\_first\_subdiagonal\_all}, closing zero-gap across $1 \le q \le 8$, $9 \le q \le 87$, $88 \le q \le 363$, and $q \ge 364$);
+(b)~the \textbf{$100\%$ CI-verified Lean~4 proof of the second-subdiagonal asymptotic tail $\CH(q, q+2)$ for \emph{all} odd and even $q \ge 395$} (\texttt{chdegAt\_subdiag2\_ge\_395}, zero \texttt{TightPair} needed, via \texttt{MinFan2.lean}, \texttt{RootStratifiedQ2.lean}, and \texttt{TiltedBallWalkQ2.lean}); and
+(c)~the \textbf{$100\%$ CI-verified Lean~4 proofs of all-$q$ bi-regular $\CH(q, q+1)$ ($\forall q \ge 1$, \texttt{biregular\_subdiag1\_ch\_all}), unconditional $\Palt$ collar floors ($\forall q \ge 9$, \texttt{pAlt\_all\_ge\_9}), and complete-fan forcing ($\forall q \ge 9$, \texttt{subdiag1\_forces\_complete\_fan\_all\_ge\_9})}.
+Starting from a unified formulation of the retained-jump dynamic program, cycle-segment peeling (\texttt{PeelSharp.lean}), symmetric double-delta $\RelV$ (\texttt{SuperRelV.lean}), nested collar extension (\texttt{NestedSuperRelV.lean}), and universal antitone Abel summation, we give human-readable proofs of:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item unconditional subdiagonal collar floors on $r = q + 1$ (all $q \ge 9$, \texttt{BiregularAllQ.pAlt\_all\_ge\_9}), $r = q + 2$ ($q \ge 38$), and the wedge $q + 2 \le r \le 2q$, $450 r^2 < q^3$, backed by zero-import pure \texttt{decide +kernel} certificate suites (\texttt{BiregPAltCerts.lean}, $1{,}970$ nodes; \texttt{GeneralSubdiagCerts.lean}, $2{,}265$ lines verifying all $355$ integers $9 \le q \le 363$ with $0$ axioms);
+  \item the Complete-Fan Dichotomy (all $q \ge 9$, \texttt{BiregularAllQ.\allowbreak subdiag1\_forces\_complete\_fan\_all\_ge\_9}), Simultaneous Multi-Fan Contraction ($D/\Scal$, $|\Fcal| \le q - 1$, \texttt{MultiFan\-Contraction.lean}), and Theorem~M1 with its sharp walk-complement refinement ($|V| \ge q(q+1)+2$ for bi-regular fan hosts, $q \ge 2$), yielding \texttt{biregular\_subdiag1\_ch\_all} ($\forall q \ge 1$);
+  \item the Universal Ball-Walk KL Theorem (\texttt{BallWalkCH45.lean}, $\E_{\mu_b}[\log|\Punc(v,b)|] \le \E_{\mu_b}[\log|\revP(w,b)|]$), Theorem~D (\texttt{BallWalkAllQ.lean}, \texttt{BallWalkAllow1.lean}), Unified Shifted Discharging (\texttt{Weapon4And5.lean}), $C_{q+1}$-Chord Pivot Boosts (\texttt{Weapon6\-Chord\-Pivot.lean}, \texttt{Weapon6\-Even\-Close.lean}), Fan-Budgeted $\RelV$ (\texttt{FanBudget\-RelV.lean}), the \textbf{Exponentially Tilted (Gibbs) Ball-Walk Kernel $K_\psi$} (\texttt{Tilted\-Ball\-Walk.lean}; Theorem~\ref{thm:tilted_ballwalk}), and its $\Delta = 2$ generalization with minimal sink-SCC fans (\texttt{MinFan2.lean}: $4$-line strongly connected degree cap $d^+_{N'} \le 2$, exact $-k_w/+k_w$ cancellation) and shifted even-$q$ radii $(b - 1, b + 1)$ with a $3$-line out-closed $\operatorname{supp}(\mu)$ equality kill (\texttt{TiltedBallWalkQ2.lean}; Theorem~\ref{thm:subdiag2_395});
+  \item a complete $23$-module verification inventory (GitHub Actions CI runs \texttt{47731188160} and \texttt{47735929264}: both \texttt{completed/\allowbreak success}, $36{,}579$ lines, $0$ warnings under \texttt{-Dwarning\-As\-Error=true}, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and $71$ guarded theorems strictly within \texttt{[propext, Classical.choice, Quot.sound]}), together with a distillation of the $16$ open Capstone leaves and the emerging $\Delta$-induction frontier at $r \ge q + 2$.
+\end{enumerate}
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\input{sections/01_intro}
+\input{sections/02_framework}
+\input{sections/03_collar_floors}
+\input{sections/04_complete_fan}
+\input{sections/05_stationary_small_q}
+\input{sections/06_capstone_frontier}
+\input{sections/07_structural_audit}
+
+\begin{thebibliography}{99}
+
+\bibitem{CH78}
+L.~Caccetta and R.~H\"aggkvist,
+\emph{On minimal digraphs with given girth},
+in Proceedings of the Ninth Southeastern Conference on Combinatorics, Graph Theory, and Computing (Boca Raton, Fla., 1978), Congressus Numerantium XXI, Utilitas Math., Winnipeg, 1978, pp.~181--187.
+
+\bibitem{Shen98}
+J.~Shen,
+\emph{Directed triangles in digraphs},
+J.~Combin.\ Theory Ser.~B \textbf{74} (1998), no.~2, 405--407.
+
+\bibitem{Shen02}
+J.~Shen,
+\emph{On the Caccetta--H\"aggkvist conjecture},
+Graphs Combin.\ \textbf{18} (2002), no.~3, 645--654.
+
+\bibitem{HKN17}
+J.~Hladk\'y, D.~Kr\'al', and S.~Norin,
+\emph{Counting flags in triangle-free digraphs},
+Combinatorica \textbf{37} (2017), no.~1, 49--76.
+
+\bibitem{Sullivan06}
+B.~D.~Sullivan,
+\emph{A summary of problems and results related to the Caccetta--H\"aggkvist conjecture},
+arXiv:math/0605646 (2006).
+
+\bibitem{Repo}
+\texttt{brielms/caccetta-haggkvist-lean},
+Lean~4.35.0 formalization of above-diagonal, first- and second-subdiagonal, and Shen-extension Caccetta--H\"aggkvist bounds, \texttt{origin/main} commits \texttt{dabfe40d\allowbreak 178b924f\allowbreak 8b4863bd\allowbreak 0957fedd\allowbreak ba5bbfea} (CI run \url{https://github.com/brielms/caccetta-haggkvist-lean/actions/runs/47731188160}) and \texttt{1ca02f8f\allowbreak c075b233\allowbreak 529795d4\allowbreak f1fa26e2\allowbreak 1e594b8f} (CI run \url{https://github.com/brielms/caccetta-haggkvist-lean/actions/runs/47735929264}), 2026.
+
+\end{thebibliography}
+
+\end{document}

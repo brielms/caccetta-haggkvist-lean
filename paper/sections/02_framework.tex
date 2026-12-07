@@ -1,0 +1,254 @@
+\section{The Retained-Jump Dynamic Program and \texorpdfstring{$\RelV$}{RelV} Framework}
+\label{sec:framework}
+
+Throughout this paper, let $D = (V, A)$ be a finite $q$-free digraph ($q \ge 2$). For any vertex $u \in V$ and integer $j \ge 0$, define the \emph{BFS ball} $B_j(u) = \{v \in V : \operatorname{dist}_D(u, v) \le j\}$, the \emph{punctured ball}
+\[
+  \Punc(u, j) \;=\; B_j(u) \setminus \{u\},
+\]
+and the \emph{$j$-th BFS layer} $L_j(u) = B_j(u) \setminus B_{j-1}(u)$ for $j \ge 1$ (with $L_0(u) = \{u\}$). By $q$-freeness, the sets $\{u\}, L_1(u), \dots, L_j(u)$ are pairwise disjoint, $L_1(u) = \outN_V(u)$, and $|\Punc(u, j)| = \sum_{i=1}^j |L_i(u)|$.
+
+\subsection{Why Above-Diagonal Peeling Works—and Why \texorpdfstring{$r > q$}{r > q} Breaks It}
+\label{subsec:obstruction}
+
+In the above-diagonal regime $q \ge r$, every $r$-out-regular $q$-free digraph satisfies the ideal linear puncture floor
+\[
+  |\Punc(u, j)| \;\ge\; r j \qquad (0 \le j \le \lfloor q/2 \rfloor),
+\]
+together with the top-radius floor $|\Punc(u, \lceil q/2 \rceil)| \ge r \lceil q/2 \rceil - \mathbf{1}_{q\text{ odd}}$ (\texttt{Core.ch\_of\_successors}). Once both halves of the ball satisfy these bounds, the \emph{tight-pair lemma} (\texttt{TightPair.tight\_pair\_host}) yields $|V| \ge q r + 1$: setting $m = \lfloor q/2 \rfloor$, if $|V| \le qr$ then the complementary balls of radii $m$ and $q - m$ overlap too heavily without creating a return cycle of length at most $q$ (with the $1$-unit odd-$q$ allowance absorbed because $u$ itself is excluded from $\Punc(u, \cdot)$).
+
+To prove a general monotone floor $P : \N \to \N$ ($P(0) = 0$) inductively at step $k + 2 \le q$, assume every vertex $v \in V$ satisfies $|\Punc(v, t)| \ge P(t)$ for all $t \le k + 1$. Fix a root $u \in V$ and partition the explored region into
+\[
+  U \;=\; \Punc(u, k) \;=\; \bigsqcup_{j=1}^{k} L_j(u), \qquad N \;=\; L_{k+1}(u), \qquad T \;=\; L_{k+2}(u).
+\]
+Write the step increments as $\Delta P_1 = P(k+1) - P(k)$ and $\Delta P_2 = P(k+2) - P(k+1) \le r$, and write the prefix slacks at $u$ as
+\[
+  |U| \;=\; P(k) + x, \qquad |U \cup N| \;=\; P(k+1) + e,
+\]
+so that the layer identity $|U \cup N| = |U| + |N|$ yields the fundamental coupling equation
+\begin{equation}
+\label{eq:coupling}
+  |N| + x \;=\; \Delta P_1 + e.
+\end{equation}
+Suppose for contradiction that the target floor $P(k+2)$ fails at $u$, i.e., $|U \cup N \cup T| < P(k+2)$. Equivalently, $|T| + e \le \Delta P_2 - 1$. Defining the \emph{effective step loss}
+\begin{equation}
+\label{eq:loss}
+  \mathrm{loss} \;=\; e + (r - \Delta P_2),
+\end{equation}
+we have $|T| + \mathrm{loss} < r$. Since $k + 2 \le q$, no vertex of $U \cup N$ can have an arc back to $u$; hence $\outN_V(v) \subseteq U \cup N$ for all $v \in U$, and $\outN_V(z) \subseteq U \cup N \cup T$ for all $z \in N$. Consequently every boundary vertex $z \in N$ retains at least
+\[
+  \dout_{U \cup N}(z) \;\ge\; \dout_V(z) - |T| \;\ge\; r - |T| \;\ge\; \mathrm{loss} + 1
+\]
+out-neighbors inside the closed shell $U \cup N$.
+
+\paragraph{The subdiagonal breakdown.}
+Why does the above-diagonal zero-loss induction ($\Delta P_2 = r$, so $\mathrm{loss} = e$) collapse the moment $r = q + 1$? Inspect $k = 0$ ($j = 2$), or any shell with $e = 0$, $\mathrm{loss} = 0$, and $|N| = q + 1$:
+\begin{itemize}[nosep]
+  \item For $r \le q$, a layer $N = L_1(u)$ has $|N| = r \le q$. Because $D[N]$ is $q$-free on at most $q$ vertices, $D[N]$ \emph{must be acyclic} and therefore contains a sink $z \in N$ with $\dout_N(z) = 0$. All $r$ out-neighbors of $z$ must lie in $L_2(u)$, forcing $|L_2(u)| \ge r$ with zero loss.
+  \item For $r = q + 1$, a layer $N = L_1(u)$ of size $q + 1$ \textbf{can induce a directed $(q+1)$-cycle $C_{q+1}$}! Every vertex $z \in N$ then spends $1$ arc on its cycle successor inside $N$ and sends all remaining $q$ arcs to the \emph{same} $q$-set $T = L_2(u)$, achieving $|T| = q = r - 1$ even though $\dout_{N}(z) = 1 = \mathrm{loss} + 1$!
+\end{itemize}
+This configuration—a chordless directed $(q+1)$-cycle $N$ with a common $q$-element out-neighborhood $T \subseteq V \setminus N$—is the \textbf{complete $C_{q+1}$-fan} (Section~\ref{sec:fan}). It is realized genuinely in the bi-regular blowup family \texttt{alternating\_fans}$(q)$ (for odd $q$, an alternating ring of $\frac{q+1}{2}$ cycles $C_{q+1}$ and $\frac{q+1}{2}$ independent $q$-blocks, of order $n = \frac{q+1}{2}(2q+1) = q^2 + \frac{3}{2}q + \frac{1}{2}$), where every vertex in a $q$-block has $|L_2(u)| = q$ and $|\Punc(u, j)| = (q+1)j - \lfloor j/2 \rfloor$.
+
+Any unconditional subdiagonal argument must therefore either (a)~carry a nonzero step-loss $r - \Delta P_2 \ge 1$ on alternating or all layers (Section~\ref{sec:collar}), or (b)~forbid complete $C_{q+1}$-fans to restore zero-loss peeling and obtain the Complete-Fan Dichotomy (Section~\ref{sec:fan}).
+
+\subsection{Generalized Shell Peeling up to \texorpdfstring{$|N| \le q^2$}{|N| <= q squared}}
+\label{subsec:peeling}
+
+In the above-diagonal formalization (\texttt{Core.lean}), shell peeling was capped at $|N| \le 2q$ because it only invoked acyclicity ($|R| \le q$) and $\CH(q, 2)$ ($|R| \le 2q$). Because \texttt{AboveDiagonalAll.above\_diagonal\_all} now supplies $\CH(q, m)$ unconditionally for \emph{every} $1 \le m \le q$, peeling extends cleanly all the way to $|N| \le q^2$ (\texttt{RetainedJumpAll.lean}).
+
+\begin{definition}[Cumulative peeling cost]
+For integers $q \ge 1$ and $M \ge 0$, define the cumulative peeling capacity function
+\[
+  \peelCap(q, M) \;=\; \sum_{i=0}^{M-1} \left\lfloor \frac{i}{q} \right\rfloor.
+\]
+In particular, $\peelCap(q, M) = (M - q)_+$ for $M \le 2q$, and $\peelCap(q, M) \le (M-q)_+ + (M-2q)_+ + (M-3q)_+$ for $M \le 4q$.
+\end{definition}
+
+\begin{lemma}[Generalized cheap-segment peeling, \texttt{cheap\_segment\_le\_sq}]
+\label{lem:cheap_segment}
+Let $D$ be $q$-free on $N$ ($q \ge 1$) with $|N| \le q^2$. For every $0 \le h \le |N|$, there exists a subset $S \subseteq N$ of cardinality $|S| = h$ such that:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item every $z \in S$ sends at most $\lfloor (|N| - 1)/q \rfloor$ arcs into $N \setminus S$;
+  \item the total cross-arcs from $S$ into $N \setminus S$ satisfy
+  \[
+    \sum_{z \in S} \dout_{N \setminus S}(z) \;\le\; \peelCap(q, |N|) - \peelCap(q, |N| - h).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Induct on $h$. For $h = 0$, take $S = \emptyset$. Given $S \subseteq N$ of size $h < |N|$, let $R = N \setminus S$, so $1 \le |R| = |N| - h \le q^2$, and set $m = \lfloor (|R| - 1)/q \rfloor$. Since $|R| - 1 < q^2$, we have $m + 1 \le q$ and $|R| \le q(m + 1)$. By $\CH(q, m + 1)$ (proved unconditionally since $m + 1 \le q$), $D[R]$ cannot have minimum out-degree $\ge m + 1$, so there exists $x \in R$ with $\dout_R(x) \le m \le \lfloor (|N| - 1)/q \rfloor$. Setting $S' = S \cup \{x\}$ shrinks $N \setminus S'$ strictly inside $R$, so all previous cross-degrees only decrease while $x$ adds at most $m = \lfloor (|N|-h-1)/q \rfloor = \peelCap(q, |N|-h) - \peelCap(q, |N|-(h+1))$, telescoping the sum.
+\end{proof}
+
+\begin{theorem}[Retained-segment deficiency budget, \texttt{closed\_shell\_retained\_budget\_le\_sq}]
+\label{thm:retained_budget}
+Let $U, N, T \subseteq V$ in a $q$-free digraph $D$ ($q \ge 1$) satisfy $U \cap N = \emptyset$, $\outN_V(v) \subseteq U \cup N$ for $v \in U$, $\outN_V(z) \subseteq U \cup N \cup T$ for $z \in N$, and $\dout_V(v) \ge r$ for all $v \in U \cup N$. Suppose $1 \le |N| \le q^2$, $1 \le d \le q$, $|T| + \mathrm{loss} < r$, and the \emph{peeling safety condition}
+\begin{equation}
+\label{eq:safety}
+  \left\lfloor \frac{|N| - 1}{q} \right\rfloor \;\le\; \mathrm{loss}
+\end{equation}
+holds. Let $h = \max(1,\; |N| + d - r) \le |N|$. Then there exists $S \subseteq N$ of size $|S| = h$ such that every vertex of $U \cup S$ has $\dout_{U \cup S}(v) \ge 1$ (with $\dout_{U \cup S}(v) \ge d$ for all $v \in U$), and the $d$-deficiency budget of $U \cup S$ obeys
+\begin{equation}
+\label{eq:bill_bound}
+  |U \cup S| + \sum_{v \in U \cup S} \bigl(d - \dout_{U \cup S}(v)\bigr)_+ \;\le\; |U| + \bill(q, r, \mathrm{loss}, |N|, d),
+\end{equation}
+where the \emph{subdiagonal completion bill} is
+\begin{equation}
+\label{eq:bill_def}
+  \bill(q, r, \mathrm{loss}, |N|, d) \;=\; h + h\bigl(d - (\mathrm{loss} + 1)\bigr)_+ + \bigl(\peelCap(q, |N|) - \peelCap(q, |N| - h)\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Choose $S \subseteq N$ of size $h$ via Lemma~\ref{lem:cheap_segment}. For every $v \in U$, $\outN_V(v) \subseteq U \cup N$, so deleting $N \setminus S$ (of size $|N| - h \le r - d$) leaves $\dout_{U \cup S}(v) \ge r - (|N| - h) \ge d$, contributing zero deficiency. For every $z \in S$, since $\outN_V(z) \subseteq (U \cup S) \cup (N \setminus S) \cup T$ and $|T| \le r - \mathrm{loss} - 1$, we have
+\[
+  \dout_{U \cup S}(z) + \dout_{N \setminus S}(z) \;\ge\; \mathrm{loss} + 1.
+\]
+By Lemma~\ref{lem:cheap_segment}(i) and safety~\eqref{eq:safety}, $\dout_{N \setminus S}(z) \le \lfloor (|N|-1)/q \rfloor \le \mathrm{loss}$, forcing $\dout_{U \cup S}(z) \ge 1$ everywhere on $S$. Moreover,
+\[
+  \bigl(d - \dout_{U \cup S}(z)\bigr)_+ \;\le\; \bigl(d - (\mathrm{loss} + 1)\bigr)_+ + \dout_{N \setminus S}(z).
+\]
+Summing over $z \in S$ and applying Lemma~\ref{lem:cheap_segment}(ii) yields~\eqref{eq:bill_bound}.
+\end{proof}
+
+Notice two immediate consequences of Theorem~\ref{thm:retained_budget}:
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item \textbf{Low-depth instant closure (\texttt{low\_depth\_subdiag\_step}):} By the deficiency completion lemma applied to $U \cup S$ using $\CH(q, d)$ ($2 \le d \le \min(q, r)$), if
+  \begin{equation}
+  \label{eq:low_depth}
+    |U| + \bill(q, r, \mathrm{loss}, |N|, d) \;\le\; q d,
+  \end{equation}
+  then $U \cup S$ cannot exist, contradicting $|T| + \mathrm{loss} < r$ and immediately proving $|T| + \mathrm{loss} \ge r$.
+  \item \textbf{Completion host for $\RelV$:} In general, augmenting $U \cup S$ by $\sum_{v \in U \cup S}(d - \dout_{U \cup S}(v))_+$ cloned vertices produces a $q$-free digraph $F$ on a vertex set $U_c$ of size $|U_c| \le |U| + \bill(q, r, \mathrm{loss}, |N|, d)$ with minimum out-degree $\delta^+(F) \ge d$, together with an injective embedding $e : U \cup S \hookrightarrow U_c$ and a homomorphism projection $p : U_c \to U \cup S$ satisfying $p \circ e = \mathrm{id}$ (\texttt{exists\_deficiency\_completion\_proj}).
+\end{enumerate}
+
+\subsection{The Arbitrary-Prefix Retained-Jump Dynamic Program}
+\label{subsec:dp}
+
+Inside the completed auxiliary host $(F, U_c)$ of minimum out-degree $\ge d$ ($2 \le d \le q$), any vertex $z \in L_j(u) \subseteq U$ ($1 \le j \le k$) sits at distance $t = k - j$ behind the boundary $N = L_{k+1}(u)$. Consequently:
+\begin{itemize}[nosep]
+  \item For every $s \le t$, every walk of length $\le s$ from $z$ in $D$ stays inside $U$, so its image under $e$ lies in $\Punc_F(e(z), s)$; hence $|\Punc_F(e(z), s)| \ge |\Punc_D(z, s)| \ge P(s)$.
+  \item At radius $t + 1$, every walk of length $\le t + 1$ from $z$ in $D$ stays inside $U \cup N$, so only the $|N \setminus S| = |N| - h \le r - d$ deleted vertices can be lost, giving the \emph{retained jump}
+  \begin{equation}
+  \label{eq:jump}
+    |\Punc_F(e(z), t + 1)| \;\ge\; P(t + 1) - (|N| - h) \;\ge\; P(t + 1) + d - r.
+  \end{equation}
+\end{itemize}
+After radius $t + 1$, puncture growth inside $(F, U_c)$ is lower-bounded by the $d$-out-regular DP transition $\mathrm{dpStep}(q, d, M_{\mathrm{prev}}, M_{\mathrm{curr}}, \mathrm{false})$ (\texttt{RetainedJumpAll.dpStep\_sound\_le\_q}, which relaxes $d < q$ to $d \le q$ via \texttt{above\_diagonal\_all}):
+\[
+  \mathrm{dpStep}(q, d, M_0, M_1) = \begin{cases}
+    d & \text{if } M_1 = 0, \\
+    \max\!\bigl(1, \min(d, \Delta M, 1 + \lfloor (qd - M_1)/\Delta M \rfloor)\bigr) & \text{if } 0 < M_1 \le qd,\; \Delta M > 0, \\
+    1 & \text{otherwise (}M_1 \le qd\text{)},
+  \end{cases}
+\]
+where $\Delta M = M_1 - M_0$.
+Iterating $\mathrm{dpStep}$ from radius $t + 1$ to target radius $a = q - b$ yields the raw DP floor $\mathrm{dpRaw}(q, r, d, a, P, t)$, and taking the prefix envelope over $0 \le s \le t$ gives the monotone DP floor
+\[
+  \dpMono(q, r, d, a, P, t) \;=\; \max_{0 \le s \le t} \mathrm{dpRaw}(q, r, d, a, P, s) \;\le\; |\Punc_F(e(z), a)|.
+\]
+In particular, evaluating at $s = 0$ gives the clean one-piece linear lower bound (\texttt{dpMonoSubdiag\_ge\_linear}): whenever $2 \le d \le q$, $1 \le a$, $a + d \le q + 2$, $P(0) = 0$, and $P(1) \le r$,
+\begin{equation}
+\label{eq:dp_linear}
+  \dpMono(q, r, d, a, P, t) \;\ge\; a \cdot d.
+\end{equation}
+(We will return to the sharpness lost in both~\eqref{eq:jump} and~\eqref{eq:dp_linear} in our audit, Section~\ref{sec:audit}.)
+
+\subsection{Relative-Reach Double Counting (\texorpdfstring{$\RelV$}{RelV}) and Universal Antitone Abel Summation}
+\label{subsec:relv}
+
+Fix an integer radius $b \ge 1$ with $2b \le q$, and define the binary reachability relation on $U$:
+\[
+  \RelV_b(y, x) \;:\Longleftrightarrow\; y \neq x \;\wedge\; \operatorname{dist}_D(y, x) \le b.
+\]
+Because $D$ is $q$-free and $2b \le q$, $\RelV_b$ is irreflexive and \emph{asymmetric}: we cannot have both $\RelV_b(y, x)$ and $\RelV_b(x, y)$. For each $z \in U$, let $\mathrm{outR}(z) = |\{x \in U : \RelV_b(z, x)\}|$ and $\mathrm{inR}(z) = |\{y \in U : \RelV_b(y, z)\}|$.
+
+Consider any vertex $z \in L_j(u)$ ($1 \le j \le k$), with remaining depth $t = k - j$:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Direct $\mathrm{outR}$ bound $\ellfn(j)$:}
+  \[
+    \ellfn(j) \;=\; \begin{cases}
+      P(b) & \text{if } b \le t, \\
+      \bigl(P(t+1) - |N|\bigr)_+ & \text{if } t = b - 1, \\
+      \bigl(P(t+2) + \mathrm{loss} + 1 - r - |N|\bigr)_+ & \text{if } t \le b - 2.
+    \end{cases}
+  \]
+  Indeed, if $b \le t$ then $\Punc(z, b) \subseteq U$; if $t = b - 1$ then $\Punc(z, b) \setminus N \subseteq U$; if $t \le b - 2$ then $\Punc(z, t+2) \setminus (N \cup T) \subseteq U$ and $|T| \le r - \mathrm{loss} - 1$. Thus $\mathrm{outR}(z) \ge \ellfn(j)$.
+  \item \textbf{Asymmetry $\mathrm{inR}$ bound from $\ellfn$:} Because $\{z\}$, $\mathrm{inR}(z)$, and $\mathrm{outR}(z)$ are pairwise disjoint subsets of $U$,
+  \[
+    \mathrm{inR}(z) + 1 + \ellfn(j) \;\le\; |U|.
+  \]
+  \item \textbf{Completed-host $\mathrm{inR}$ bound from auxiliary degree $d \in \mathcal{D}$:} In the completed host $(F, U_c)$, the image $e(\mathrm{inR}(z))$ and $\Punc_F(e(z), q - b)$ are \emph{disjoint} and exclude $e(z)$: any vertex $w \in e(\mathrm{inR}(z)) \cap \Punc_F(e(z), q - b)$ would yield a walk of length $\le q - b$ from $e(z)$ to $e(y)$ in $F$, which projects via $p$ to a walk of length $\le q - b$ from $z$ to $y$ in $D$, combining with $\RelV_b(y, z)$ into a closed walk of length $\le q$! Thus
+  \[
+    \mathrm{inR}(z) + 1 + \dpMono(q, r, d, q - b, P, k - j) \;\le\; |U_c| \;\le\; |U| + \bill(q, r, \mathrm{loss}, |N|, d).
+  \]
+\end{enumerate}
+
+Defining $\delta_{\max}(j) = \max\bigl(0,\; \max_{d \in \mathcal{D}} (\dpMono(q, r, d, q - b, P, k - j) - \bill(q, r, \mathrm{loss}, |N|, d))\bigr)$ and the per-layer weight
+\begin{equation}
+\label{eq:g_weight}
+  g(j) \;=\; \max\bigl(\ellfn(j),\; \delta_{\max}(j)\bigr) + \ellfn(j),
+\end{equation}
+combining (i)--(iii) gives $\mathrm{inR}(z) \le (|U| - 1) - \max(\ellfn(j), \delta_{\max}(j))$ and $-\mathrm{outR}(z) \le -\ellfn(j)$. Summing over all $z \in U = \bigsqcup_{j=1}^k L_j(u)$ and cancelling via the exact double-counting identity $\sum_{z \in U} \mathrm{inR}(z) = \sum_{z \in U} \mathrm{outR}(z)$ eliminates $\mathrm{inR}$ and $\mathrm{outR}$ completely!
+
+\begin{theorem}[Master subdiagonal $\RelV$ inequality, \texttt{closed\_layer\_relV\_sum\_subdiag}]
+\label{thm:master_relv}
+Under the hypotheses of Theorem~\ref{thm:retained_budget} with $2b \le q$, $1 \le b \le k$, $\mathrm{loss} + 1 \le r$, and every $d \in \mathcal{D}$ satisfying $2 \le d \le \min(q, r)$, the layer sizes $L_j = L_j(u)$ obey
+\begin{equation}
+\label{eq:master_relv}
+  \sum_{j=1}^{k} |L_j| \cdot g(j) \;\le\; |U|\bigl(|U| - 1\bigr).
+\end{equation}
+Moreover, $g(1) \ge g(2) \ge \dots \ge g(k) \ge 0$ is antitone in $j$.
+\end{theorem}
+
+\paragraph{Symmetric Double-Delta Upgrade (\texttt{SuperRelV.lean}) and Nested Collar Extension $W_h = U \cup S_{h_W}$.}
+Inspecting Theorem~\ref{thm:master_relv} reveals a major structural simplification and strengthening that removes both the $2b \le q$ and $b \le k$ guards while boosting the weight $g(j)$ on \emph{every} top layer:
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \textbf{Symmetric Double-Delta $\RelV$ (\texttt{SuperRelV.lean}, CI-verified on \texttt{origin/main}):}
+  Fix \emph{any} $1 \le b < q$ and set $a = q - b$. Because $b + a = q$ and $D$ is $q$-free, $\RelV_b(y, z)$ and $\RelV_a(z, y)$ are mutually exclusive for every distinct $y, z \in U$, so $\mathrm{inR}_b(z) + \mathrm{outR}_a(z) \le |U| - 1$. Summing over $z \in U$ and using $\sum_{z \in U} \mathrm{inR}_b(z) = \sum_{z \in U} \mathrm{outR}_b(z)$ yields the completely symmetric identity
+  \begin{equation}
+  \label{eq:super_relv}
+    \sum_{z \in U} \bigl(\mathrm{outR}_{q - b}(z) + \mathrm{outR}_b(z)\bigr) \;\le\; |U|\bigl(|U| - 1\bigr).
+  \end{equation}
+  Crucially, because the deficiency-completion projection $p : U_c \to U \cup S \subseteq V$ obeys $F(x, y) = D(p(x), p(y))$ and $p(e(v)) = v$, \emph{every} $F$-walk $e(z) \to^* e(w)$ of length $1 \le m \le R$ ($w \in U$) projects to a valid $D$-walk $z \to^* w$ in $V$, so $e^{-1}(\Punc_F(e(z), R) \cap e(U)) \subseteq \mathrm{outR}_R(z)$ for \emph{both} radii $R \in \{b, q - b\}$! Hence every $z \in L_j$ obeys
+  \[
+    \mathrm{outR}_R(z) \;\ge\; \max\!\bigl(\ellfn(R, j),\; \delta_{\max}(R, j)\bigr) \qquad (R \in \{b, q - b\}),
+  \]
+  replacing~\eqref{eq:g_weight} by the strictly stronger antitone symmetric weight
+  \begin{equation}
+  \label{eq:g_super}
+    g_{\mathrm{super}}(j) \;=\; \max\!\bigl(\ellfn(q - b, j),\; \delta_{\max}(q - b, j)\bigr) \;+\; \max\!\bigl(\ellfn(b, j),\; \delta_{\max}(b, j)\bigr).
+  \end{equation}
+  Previously, $\delta_{\max}$ was never applied to $\mathrm{outR}_b(z)$ (leaving $\ellfn(b, k) \approx 1$ on $L_k$ even when $\delta_{\max}(b, k) \approx 50+$), $\ellfn$ was capped at radius $b$ instead of $q - b$ on the first term, and $b$ was artificially capped at $k$.
+  \item \textbf{Nested Collar Extension ($W_h = U \cup S_{h_W}$, \texttt{NestedSuperRelV.lean}, CI-verified on \texttt{origin/main}):}
+  Nothing forces the double-counting host of~\eqref{eq:super_relv} to be $U$ itself. Fixing any $0 \le h_W \le |N|$ with $h_W = 0 \vee |N| \le q + 1 \vee (|N| = q + 2 \wedge h_W \ge 2)$, \texttt{peelNested\_exists} constructs a base peeled subset $S_0 \subseteq N$ of size $h_W$ that extends simultaneously to $S_0 \subseteq S \subseteq N$ of size $h_d = \max(h_W, |N| + d - r)$ for every auxiliary degree $d \in [2, q]$ (via topological sink order for $|N| \le q$, sink or contiguous $C_{q+1}$-arc for $|N| = q + 1$, and $S_2$ plus acyclic extension for $|N| = q + 2$). Setting $W := U \cup S_0$ ($|W| = |U| + h_W$), \texttt{closed\_layer\_nested\_super\_relV\_sum} proves
+  \[
+    \sum_{j=1}^{k} |L_j| \cdot g_{\mathrm{nested}}(j) \;+\; h_W \cdot s_{\mathrm{nested}} \;\le\; \bigl(|U| + h_W\bigr)\bigl(|U| + h_W - 1\bigr),
+  \]
+  with reduced completion bill $|U_c| - |W| \le (h_d - h_W) + h_d (d - (\mathrm{loss} + 1))_+ + \mathrm{peel}(S)$ (eliminating the $+h_W$ term from $\bill$), reduced direct $\ellfn$-subtraction $|N| - h_W$, and DP floor $s_{\mathrm{nested}}$ on $S_0$ (plus the exact step-$2$/step-$3$ jump into $U$ when $D[N] = C_{q+1}$ and $\mathrm{loss} \ge 1$). Choosing $h_W = 0$ recovers~\eqref{eq:super_relv}, while $h_W \in \{1, \dots, |N|\}$ closes $100\%$ of unconditional $\Palt$ ($q \ge 9$) and $100\%$ of bi-regular $\CH(q, q+1)$ across all $q \ge 1$ (Section~\ref{sec:audit}).
+\end{enumerate}
+
+\begin{lemma}[Universal antitone Abel summation, \texttt{abel\_antitone\_lower}]
+\label{lem:abel}
+Let $P(0) = 0 \le P(1) \le \dots \le P(k)$, let $g(1) \ge g(2) \ge \dots \ge g(k)$, and suppose the partial sums $S_j = \sum_{i=1}^j |L_i|$ satisfy $S_j \ge P(j)$ for $1 \le j \le k-1$ and $S_k = |U| = P(k) + x$ with $x \ge 0$. Then
+\begin{equation}
+\label{eq:abel}
+  \sum_{j=1}^{k} \bigl(P(j) - P(j-1)\bigr) g(j) + x \cdot g(k) \;\le\; \sum_{j=1}^{k} |L_j| \cdot g(j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Summation by parts gives
+\[
+  \sum_{j=1}^k |L_j| g(j) \;=\; S_k g(k) + \sum_{j=1}^{k-1} S_j \bigl(g(j) - g(j+1)\bigr) \;\ge\; (P(k) + x) g(k) + \sum_{j=1}^{k-1} P(j) \bigl(g(j) - g(j+1)\bigr),
+\]
+since $g(j) - g(j+1) \ge 0$ and $S_j \ge P(j)$. Reversing summation by parts on $P$ yields the left-hand side of~\eqref{eq:abel}.
+\end{proof}
+
+Combining Theorem~\ref{thm:master_relv} and Lemma~\ref{lem:abel}, whenever
+\begin{equation}
+\label{eq:relv_kill}
+  \bigl(P(k) + x\bigr)\bigl(P(k) + x - 1\bigr) \;<\; \sum_{j=1}^{k} \bigl(P(j) - P(j-1)\bigr) g(j) + x \cdot g(k)
+\end{equation}
+holds for every valid $(e, |N|, x)$ satisfying $|N| + x = \Delta P_1 + e$ that is not already closed by the low-depth budget~\eqref{eq:low_depth}, we obtain a contradiction and conclude $|\Punc(u, k+2)| \ge P(k+2)$!
+
+Finally, to guarantee $|N| = |L_{k+1}(u)| \ge 1$ (needed for $h \le |N|$ and peeling safety), a clean $r$-independent asymmetry argument (\texttt{layer\_next\_pos\_subdiag}) shows that whenever $2(k + 1) \le q$, $|U| \le 2 P(k+1)$, and every vertex of $U$ satisfies $|\Punc(z, k+1)| \ge P(k+1)$, $U$ cannot be out-closed ($|L_{k+1}(u)| = 0$ would force $2 P(k+1) + 1 \le |U|$ by $\RelV_{k+1}$ asymmetry).

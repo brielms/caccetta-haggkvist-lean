@@ -1,0 +1,142 @@
+\section{Verification Inventory, Structural Gap Audit, and Next Frontiers}
+\label{sec:audit}
+
+Reconstructing every theorem from the raw Lean~4.35.0 sources on \texttt{origin/main} (\texttt{brielms/\allowbreak caccetta-haggkvist-lean}, commits \texttt{dabfe40d}, \texttt{1ca02f8f}, and \texttt{c4fbc95}; public GitHub Actions CI runs \texttt{47731188160} [$16\,\mathrm{m}\,21\,\mathrm{s}$] and \texttt{47735929264} [$7\,\mathrm{m}\,42\,\mathrm{s}$], both \texttt{completed/\allowbreak success} with $0$ warnings under \texttt{-Dwarning\-As\-Error=true}) confirms that \textbf{100\% of the first subdiagonal $\CH(q, q+1)$ ($\forall q \ge 1$, all digraphs) AND the entire second-subdiagonal asymptotic tail $\CH(q, q+2)$ ($\forall q \ge 395$, both odd and even $q$, zero \texttt{TightPair})} are kernel-verified in Lean~4 (\texttt{chdegAt\_subdiag1\_all}, \texttt{CH\_first\_subdiagonal\_all}, \texttt{chdegAt\_subdiag2\_ge\_395}), alongside \texttt{biregular\_subdiag1\_ch\_all} ($\forall q \ge 1$), \texttt{pAlt\_all\_ge\_9} ($\forall q \ge 9$), and \texttt{subdiag1\_forces\_complete\_fan\_all\_ge\_9} ($\forall q \ge 9$), with all $71$ guarded theorems across the $23$ new/updated modules strictly within \texttt{[propext, Classical.choice, Quot.sound]} ($0$ \texttt{sorry}, $0$ \texttt{native\_decide}, $0$ custom axioms). Below we record the complete $23$-module verification table, summarize the weapons that closed $\CH(q, q+1)$ and $\CH(q, q+2)$ ($q \ge 395$), catalog remaining legacy restrictions, and chart the next frontiers.
+
+\subsection{Complete CI-Verified Module Inventory (\texttt{origin/main}, \texttt{dabfe40d} \& \texttt{1ca02f8f})}
+\label{subsec:module_inventory}
+
+Table~\ref{tab:module_inventory} catalogs all $23$ new and updated Lean~4 modules under \texttt{checkpoints/subdiagonal/} verified on \texttt{origin/main} ($36{,}579$ total lines, $71$ \texttt{\#print axioms} guards: $62$ in commit \texttt{dabfe40d}, plus $9$ newly added guards across the $19$ guards checked in commit \texttt{1ca02f8f}).
+
+\begin{table}[htbp]
+\centering
+\caption{Complete cross-reference of all $23$ new/updated Lean~4.35.0 modules in \texttt{checkpoints/subdiagonal/} verified in public GitHub Actions CI runs \texttt{47731188160} (\texttt{dabfe40d}) and \texttt{47735929264} (\texttt{1ca02f8f}) under \texttt{-DwarningAsError=true} ($0$ \texttt{sorry}, $0$ \texttt{native\_decide}, all $71$ guarded theorems strictly within \texttt{[propext, Classical.choice, Quot.sound]}).}
+\label{tab:module_inventory}
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}>{\ttfamily\raggedright\arraybackslash}p{4.0cm}rr>{\raggedright\arraybackslash}p{8.15cm}@{}}
+\toprule
+\textrm{\textbf{Module} (\texttt{subdiagonal/})} & \textbf{Lines} & \textbf{Guards} & \textbf{Primary Verified Theorems / Role} \\
+\midrule
+MultiFanContraction.lean & 530 & 3 & \texttt{multiFan\_contraction\_deficit}, \texttt{completeFan\_count\_lt}, \texttt{completeFan\_count\_le\_pred} ($|\Fcal| \le q-1$; bi-reg.\ $|V|\ge q(q+1)+2$) \\
+BallWalkCH45.lean & 753 & 4 & \texttt{exists\_markov\_stationary}, \texttt{ballWalk\_log\_rev\_ge}, \texttt{ballWalk\_even\_order\_lower}, \texttt{chdegAt\_4\_5\_analytic} \\
+BallWalkAllQ.lean & 1{,}118 & 0 & Theorem~D (\texttt{ballWalk\_fan\_potential\_chdegAt}), $1$-value $\varphi=(q-1)\mathbf{1}_{\mathrm{fanN}}$ \\
+BallWalkAllow1.lean & 434 & 0 & \texttt{ballWalk\_fan\_potential\_odd\_allow1} (free odd $\mathrm{allow}=1$ via \texttt{TightPair}) \\
+RootStratifiedAllQ.lean & 1{,}978 & 0 & \texttt{rootStrat\_floor\_ge\_364}, \texttt{chdegAt\_subdiag1\_ge\_364} (symbolic $q \ge 364$) \\
+PeelSharp.lean & 833 & 0 & Cycle-segment peeling (\texttt{peelSharp}, $\mathrm{peel}=0$ at $\mathrm{loss}=0$, $|N|=q+1$) \\
+SuperRelV.lean & 553 & 0 & Symmetric double-$\delta$ $\RelV$ ($\sum(\mathrm{outR}_{q-b}+\mathrm{outR}_b) \le |U|(|U|-1)$) \\
+NestedSuperRelV.lean & 1{,}019 & 0 & Nested collar extension $W_h = U \cup S_{h_W}$ (\texttt{peelNested\_exists}, \texttt{closed\_layer\_nested\_super\_relV\_sum}) \\
+Weapon4And5.lean & 400 & 0 & Unified shifted ball-walk discharging (\texttt{ballWalk\_shifted\_allow}, $a_w = b-1$, $\alpha = 2a_w$) \\
+Weapon6ChordPivot.lean & 2{,}003 & 0 & $C_{q+1}$-chord lemma (\texttt{c\_q1\_in\_edge\_le\_two}), Weapons~6A--6B ($q=12, 14$) \\
+TiltedBallWalk.lean & 719 & 0 & Gibbs kernel $K_\psi$, Pad\'e $\log(1+y)\ge 2y/(2+y)$, \texttt{ballWalk\_tilted\_odd\_allow1} ($\forall$ odd $q\ge 9$) \\
+BiregPAltCerts.lean & 660 & 0 & Zero-import pure \texttt{decide +kernel} certificates ($1{,}970$ bisection nodes, $0$ axioms) \\
+Weapon6EvenClose.lean & 2{,}762 & 5 & \texttt{c\_q1\_in\_edge\_zero\_of\_three\_in}, \texttt{c\_q1\_cyclic\_arc\_pigeonhole\_div}, Weapons~6C--6D (\texttt{closed\_layer\_noSink\_weapon6C/6D\_sum}) \\
+BiregularAllQ.lean & 2{,}701 & 3 & \texttt{pAlt\_all\_ge\_9}, \texttt{subdiag1\_forces\_complete\_fan\_all\_ge\_9}, \texttt{biregular\_subdiag1\_ch\_all} ($\forall q \ge 1$) \\
+FanBudgetRelV.lean & 1{,}826 & 12 & \texttt{fanBudget\_counting}, \texttt{fanCap\_jump\_over\_step}, \texttt{odd\_tilted\_of\_fanCap\_floor}, \texttt{even\_shifted\_of\_fanCap\_floor}, \texttt{low\_kill\_nested} \\
+GeneralSubdiagCerts.lean & 2{,}265 & 5 & Zero-import pure \texttt{decide +kernel} certificates for all $355$ integers $9 \le q \le 363$ ($0$ axioms!) \\
+GeneralSubdiagBridge.lean & 1{,}794 & 11 & $D(D+1)$ drop, $\mathrm{shift}=1\Rightarrow 0$, $3$-line LP-dual, $i_1$-split, Case~B1/B2a/B2b/B2c (\texttt{even\_shifted\_of\_fanCap\_or\_caseB2a}) \\
+GeneralCertSoundness.lean & 6{,}196 & 3 & \texttt{closed\_layer\_nested\_twoCap\_pointwise}, \texttt{order\_gt\_subdiag1\_88\_363}, \texttt{chdegAt\_subdiag1\_88\_363} + Tier~1/2 evaluators \\
+GeneralSubdiagAll.lean & 4{,}107 & 6 & \texttt{order\_gt\_subdiag1\_tier1/tier2}, \texttt{chdegAt\_subdiag1\_9\_87}, \textbf{\texttt{chdegAt\_subdiag1\_all}}, \textbf{\texttt{CH\_first\_subdiagonal\_all}} \\
+MinFan2.lean & 698 & 4 & \texttt{IsMinFan2}, \texttt{sc\_qfree\_outdeg\_le\_two}, \texttt{minFan2\_ball\_disj}, \texttt{minFan2\_internal\_puncture\_ge}, \texttt{closed\_shell\_retained\_budget\_of\_no\_minFan2} \\
+RootStratifiedQ2.lean & 1{,}785 & 1 & \texttt{layerFan2Count}, \texttt{closed\_layer\_relV\_sum\_noMinFan2}, \texttt{rootStratQ2\_floor\_ge\_395} ($q \ge 395$, $\mathrm{shift} \le 2$) \\
+TiltedBallWalkQ2.lean & 1{,}278 & 3 & \texttt{ballWalk\_tilted\_q2\_odd} ($q \ge 5$), \texttt{ballWalk\_tilted\_q2\_even} ($q \ge 6$, shifted $(b-1, b+1)$), \textbf{\texttt{chdegAt\_subdiag2\_ge\_395}} \\
+SubdiagonalAll.lean & 167 & 11 & Master aggregator re-exporting \texttt{chdegAt\_subdiag1\_all}, \texttt{CH\_first\_subdiagonal\_all}, \texttt{chdegAt\_subdiag2\_ge\_395}, \texttt{biregular\_subdiag1\_ch\_all}, \texttt{pAlt\_all\_ge\_9} \\
+\midrule
+\textrm{\textbf{Total ($23$ Lean files)}} & \textbf{36{,}579} & \textbf{71} & \textbf{CI Runs \texttt{47731188160} \& \texttt{47735929264}: \texttt{completed/success}; $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Artificial Restrictions in Legacy Base Files}
+\label{subsec:audit_restrictions}
+
+\begin{enumerate}[label=\textbf{R\arabic*.},leftmargin=2.2em]
+  \item \textbf{Spurious $r \le q$ guard in \texttt{Core.ch\_base\_r\_le\_9}} (\texttt{checkpoints/above\_diagonal/\allowbreak Core.lean:1036}).\\
+  The theorem \texttt{PublicResults.degree\_one\_to\_nine} proves Conjecture~\ref{conj:CH} for \emph{all} orders $n \ge 1$ and \emph{all} degrees $1 \le r \le 9$, with no restriction $r \le q$. Yet \texttt{Core.ch\_base\_r\_le\_9} takes an unused hypothesis \texttt{(rq : r <= q)} solely to prove $1 \le q$ via \texttt{omega}. (In our subdiagonal stack, \texttt{SubdiagonalFinite.chdegAt\_r\_le\_9\_all} bypasses this directly to close $1 \le r \le 9$ unconditionally for all $q \ge 1$.)
+
+  \item \textbf{Unused \texttt{isT0 = true} ($s_3$) in \texttt{RetainedJumpAll.dpStep\_sound\_le\_q} and \texttt{dpRawSubdiag}} (\texttt{RetainedJumpAll.lean:215}, \texttt{DPFloor.lean:32, 243}).\\
+  In \texttt{dpRawSubdiag}, the transition step at radius $j = t$ calls \texttt{dpStep q d Mp Mc false}, setting the mixed-degree transition term $s_3$ identically to $0$. Capping $s_3$ by $d - 1$,
+  \[
+    s_3^{\mathrm{sub}}(q, d, M_{\mathrm{prev}}, M_{\mathrm{curr}}) \;=\; \min\!\Bigl(d - 1,\; q d - M_{\mathrm{curr}},\; \left\lfloor\frac{q d - M_{\mathrm{prev}}}{d}\right\rfloor\Bigr),
+  \]
+  makes $1 \le d - (s - e_0)$ hold unconditionally for $r = q + 1$ and gives more than double the step size of $s_2 \approx (q d - M_{\mathrm{curr}})/(q + 1)$ at tight $x \in \{0, 1\}$ transition shells (relevant for pushing $r \ge q + 2$ thresholds down).
+
+  \item \textbf{Cycle assumption unused in Theorem~M1} (\texttt{CompleteFan\allowbreak Dichotomy.lean:\allowbreak 1914}).\\
+  \texttt{subdiag1\_biregular\_complete\_fan\_order} takes a full \texttt{IsCompleteFan} hypothesis (including $\dout_N \equiv 1$ and \texttt{Disjoint N T}), but its walk-disjointness proof (lines~1921--2008) uses \emph{only} $|N| = q + 1$, $|T| = q$, and $\forall x \in N,\; T \subseteq \outN_V(x)$. (By contrast, the verified sharp refinement $|V| \ge q(q+1) + 2$ in \texttt{MultiFanContraction.lean} does use $\sum_{u \in N} \dout_N(u) = q + 1$.)
+
+  \item \textbf{Discarded two-piece DP surplus in legacy symbolic tails} (\texttt{LinearCollar\-RelV.lean:\allowbreak 409}).\\
+  In \texttt{LinearCollarRelV.lean}, the symbolic wedge tail $450 r^2 < q^3$ collapses $\dpMono(q, r, d, a, P, t)$ to the $1$-piece flat linear bound $a \cdot d$ (\texttt{dpMono\-Subdiag\_ge\_linear}). Restoring the prefix-boosted DP bound cuts the consecutive-drop wedge constant from $450 r^2 < q^3$ to $\sim 50 r^2 < q^3$ ($r \lesssim 0.13\, q^{3/2}$), crossing $r > 2q$ already at $q = 200$.
+
+  \item \textbf{Capstone wiring gaps (\texttt{CapstoneEntry.lean} \& \texttt{Capstone.lean}).}\\
+  While \texttt{checkpoints/subdiagonal/CapstoneEntry.lean} (\texttt{subdiagonal\_orders}) already injects $q < s$ into \texttt{Capstone.lean}, four concrete wiring bottlenecks remain: (i)~the newly landed \texttt{chdegAt\_subdiag1\_all} and \texttt{MultiFanContraction} are not yet wired onto the $8$ \texttt{MissedTriangleBank} leaves (where \texttt{chdegAt\_subdiag1\_all} permanently removes the exact lowest open degree $s = q + 1$ for every even $q \ge 10$ and removes $s = q + 1$ for every odd $q \ge 9$); (ii)~$3 \le q$ is never split into $q = 3, 4, \ge 5$; (iii)~$4{,}458/4{,}614$ \texttt{unproved} rule events miss \texttt{Nonempty} $\uparrow V$; and (iv)~four single-argument rules degenerate to $0$-slot ghosts under Aesop's \texttt{allDeps}, while \texttt{model\_terminal\_cluster\_walk\_bridge\_forced\_fork} leaves \texttt{ch\_family\_split\_result} unpacked.
+\end{enumerate}
+
+\subsection{The Seven Weapons That Closed the Entire First Subdiagonal \texorpdfstring{$\CH(q, q+1)$}{CH(q, q+1)}}
+\label{subsec:x01_diagnosis}
+
+Combining seven CI-verified structural weapons—all landed on \texttt{origin/main} (\texttt{dabfe40d})—closes \textbf{$100\%$ of the entire first subdiagonal $\CH(q, q+1)$ for every $q \ge 1$ and every digraph} (zero open integers remaining!):
+
+\paragraph{Why \texttt{WideTopExcursion.DiagH} fails at $r = q + 1$.}
+Crucially, \texttt{WideTopExcursion.lean:330} relies on flat-layer acyclicity ($|L_i| = r \le q \implies D[L_i]$ acyclic), which is \emph{genuinely false} at $r = q + 1$: taking $q + 1$ cyclic layers of chordless $C_{q+1}$ connected by $K_{q+1, q+1} - M$ (order $(q+1)^2$) yields a $q$-free, $(q+1)$-bi-regular, complete-fan-free digraph in which every flat layer $|L_i| = q + 1$ has zero sinks. Instead, the seven verified weapons below replace \texttt{DiagH}:
+
+\begin{enumerate}[label=\textbf{W\arabic*.},leftmargin=2.4em,nosep]
+  \item \textbf{General Cycle-Segment Peeling (\texttt{PeelSharp.lean}):}
+  For any $q$-free set $N$ of size $q + k \le 2q$ ($2 \le k \le q$): if $D[N]$ has a sink, peel it at cost $0$; otherwise $\CH(q, 2)$ gives $|H| = |N \setminus V_1| \le 2k - 1$, so any cycle $C$ (length $\ge q + 1$) yields a directed $V_1$-path of length $L \ge \max(1, \lfloor q / (2k - 1) \rfloor)$ sending $\le 1$ total cross-arc into $N \setminus P$. Combined with the $e = 0$ save ($\mathrm{peel} = 0$ at $\mathrm{loss} = 0, |N| = q + 1$ under $\neg\mathrm{IsCompleteFan}(N, T)$), this cuts $\bill$ by up to $-6$.
+
+  \item \textbf{Even-$q$ $k = b - 1$ Tight-Pair Shift \& Odd $\mathrm{allow} = 1$ (\texttt{BallWalkAllow1.lean}):}
+  Shifting even $q = 2b$ to $k = b - 1$ ($q - 2k = 2$, using $|\Punc(v, 2)| \ge 2r$) grants $\mathrm{allow} = 1$ at $j = b$ and reduces $|N| + x$ to $q + e'$ at $j = b + 1$. At odd $q = 2b + 1$, Corollary~\ref{cor:thmD_odd_allow} grants free $\mathrm{allow} = 1$ on $v \notin \mathrm{fanN}$ via out-closed $W = \operatorname{supp}(\mu_b)$ + \texttt{TightPair.tight\_pair\_host}.
+
+  \item \textbf{Symmetric Double-Delta $\RelV$ (\texttt{SuperRelV.lean}; eq.~\eqref{eq:g_super}):}
+  Summing $\mathrm{inR}_b(z) + \mathrm{outR}_{q-b}(z) \le |U| - 1$ over $U$ gives $\sum_{z \in U}(\mathrm{outR}_{q-b}(z) + \mathrm{outR}_b(z)) \le |U|(|U| - 1)$ for \emph{any} $1 \le b < q$, applying $\max(\ellfn(R, j), \delta_{\max}(R, j))$ on \emph{both} radii $R \in \{b, q - b\}$ via walk projection $p : U_c \to U \cup S$.
+
+  \item \textbf{Nested Collar Extension $W_h = U \cup S_{h_W}$ (\texttt{NestedSuperRelV.lean}; Section~\ref{subsec:relv}):}
+  Running~\eqref{eq:super_relv} on $W_h = U \cup S_0$ ($0 \le h_W \le |N|$) with nested extensions $S_0 \subseteq S$ ($h_d = \max(h_W, |N| + d - r)$) eliminates the $h_W$ term from $|U_c| - |W_h|$ and reduces the $\ellfn$-subtraction to $|N| - h_W$, closing $100\%$ of unconditional $\Palt$ ($q \ge 9$) and $100\%$ of bi-regular $\CH(q, q+1)$ ($\forall q \ge 1$, Theorem~\ref{thm:bireg_all_q}).
+
+  \item \textbf{Fan-Budgeted \texttt{SuperRelV} + Unified Weapons~4 \& 5} (\texttt{Weapon4And5.lean}, \texttt{FanBudget\-RelV.lean}, \texttt{General\-Subdiag\-Bridge.lean}; Theorem~\ref{thm:weapon4}):
+  Tracking the capped full-block count $\mathrm{fanCap}(L, s) := \min(\mathrm{completeFansIn}(S(s-1)), \lfloor (s - \mathrm{shift})/2 \rfloor)$ directly inside the induction collapses $c = 0$ to $P_0(s) = r s$, gives $c_k r$ vertices in $S(k-1) \cap \mathrm{fanN}$ the $+(s-1)$ puncture boost (via sound $\min_j$ Abel reduction), auto-preserves $c \le c_{\max}$ on $\mathrm{shift} = 1$ via the $2$-line jump-over identity $|S(i+1)| = |S(i-1)| + 2r - 1$ (\texttt{odd\_tilted\_of\_fanCap\_floor}, \texttt{even\_shifted\_of\_fanCap\_floor}), and integrates the $5$ Tier-2 structural bridges of \texttt{GeneralSubdiagBridge.lean} ($D(D+1)$ drop, $\mathrm{shift}=1 \Rightarrow 0$, $3$-line LP-dual, $i_1$-split $A_0 = T_1 \cup \outN(t_{\mathrm{sink}})$, and Case~B1/B2a/B2b/B2c).
+
+  \item \textbf{Universal Non-Bi-Regular $C_{q+1}$-Collar \& Chord Pivot Boosts} (\texttt{Weapon6\-Chord\-Pivot.lean}, \texttt{Weapon6\-Even\-Close.lean}):
+  Whenever $|N| = q + 1$ and $\mathrm{loss} \ge 1$, either $D[N]$ has a sink (\texttt{closed\_layer\_sink\_peel0\_pointwise}: $\mathrm{peel} = 0$, instant kill) or $D[N] = C_{q+1}$ (\texttt{c\_q1\_cycle\_param}), so every $w \in N$ has an out-neighbor $u(w) \in U$:
+  \begin{itemize}[nosep]
+    \item \emph{Weapon~6A (\texttt{closed\_layer\_noSink\_fullCollar\_m3\_sum}):} At $h_d = |N| = q + 1$ ($\mathrm{peel} = 0$), every $2$-walk from $u(w)$ into $U \cup N$ stays inside $U \cup N$, closing general $q = 12$ completely.
+    \item \emph{Weapon~6B (\texttt{closed\_layer\_noSink\_chord\_pivot\_sum}):} By the $3$-line $C_{q+1}$-Chord Lemma (\texttt{c\_q1\_in\_edge\_le\_two}), either $u_0 \in S(k-1)$ (Branch~B1) or $u_0 \in L_k$ has $|\outN_N(u_0)| \le 2 \implies |\outN_U(u_0)| \ge q - 1$ (Branch~B2), closing $q = 14, c = 0$.
+    \item \emph{Weapons~6C \& 6D (\texttt{Weapon6EvenClose.lean}):} \texttt{c\_q1\_in\_edge\_zero\_of\_three\_in} and \texttt{c\_q1\_cyclic\_arc\_pigeonhole\_div} split on $m = |\{u \in L_k : d^-_N(u) \ge 1\}|$, closing $q = 14$ ($c_k = 1$), $q = 16$ (with $i_1$-split), and $q = 18$, completing \textbf{every even $q \in 2\N$ unconditionally}!
+  \end{itemize}
+
+  \item \textbf{Exponentially Tilted (Gibbs) Ball-Walk Kernel $K_\psi$ (\texttt{TiltedBallWalk.lean}; Theorem~\ref{thm:tilted_ballwalk}):}
+  Replacing the uniform kernel + linear potential by the Gibbs kernel $K_\psi(v, w) \propto (1 + \varepsilon \mathbf{1}_{\mathrm{fanN}}(w))\mathbf{1}_{w \in \Punc(v, b)}$ saves $+M_1 \varepsilon^2 / 2 \approx +1$ at $w \in \mathrm{fanN}$, simultaneously granting $\mathrm{allow} = 1$ on \emph{both} $v \notin \mathrm{fanN}$ and $w \in \mathrm{fanN}$ for all $c \ge 0$ and every odd $q \ge 9$, closing \textbf{every odd $q \ge 9$ unconditionally}!
+\end{enumerate}
+
+\begin{theorem}[CI-Verified $100\%$ Closure of Bi-Regular $\CH(q, q + 1)$, \texttt{BiregularAllQ.biregular\_subdiag1\_ch\_all}]
+\label{thm:bireg_all_q}
+Every nonempty $q$-free $(q + 1)$-bi-regular digraph $D$ on $V$ ($q \ge 1$) satisfies $|V| \ge q(q + 1) + 1$. CI-verified on \texttt{origin/main} (\texttt{dabfe40d}, \texttt{BiregularAllQ.lean}, zero \texttt{low\_kill}, zero \texttt{native\_decide}, pure \texttt{decide +kernel} in \texttt{BiregPAltCerts.lean} [$1{,}970$ nodes]), alongside \texttt{pAlt\_all\_ge\_9} and \texttt{subdiag1\_forces\_complete\_fan\_all\_ge\_9}.
+\end{theorem}
+
+\begin{proof}[Proof Summary Across All $q \in \N_{\ge 1}$]
+\begin{itemize}[nosep]
+  \item $1 \le q \le 8$: \texttt{PublicResults.degree\_one\_to\_nine} (\texttt{chdegAt\_r\_le\_9\_all}).
+  \item $q \ge 45$: Theorem~3 + Theorem~M1 (\texttt{biregular\_subdiag1\_ch\_ge\_45}).
+  \item All $q \in \{9, \dots, 44\} \setminus \{12, 14\}$: \texttt{NestedSuperRelV} + \texttt{PeelSharp} + \texttt{BallWalkAllow1} ($0$ failures across all $34$ values, zero \texttt{low\_kill}).
+  \item $q = 12$ ($k = 5, e = 1, |N| = 13$): closed unconditionally by Weapon~6A (Branch~A sink gap $-51$, Branch~B $W_{12}$ step-$3$ jump gap $-8$).
+  \item $q = 14$ ($k = 6, e = 1, |N| = 15$): closed unconditionally by Weapon~6B (Branch~A sink gap $-88$, Branch~B1 $u_0 \in S(5)$ gap $-6$, Branch~B2 $C_{15}$-chord pivot $u_0 \in L_6$ gap $-8$).
+\end{itemize}
+\end{proof}
+
+\subsection{Next Frontiers Beyond \texorpdfstring{$\CH(q, q+1)$}{CH(q, q+1)} and \texorpdfstring{$\CH(q, q+2)$ ($q \ge 395$)}{CH(q, q+2) (q >= 395)}}
+\label{subsec:roadmap}
+
+With $100\%$ of the first subdiagonal ($\forall q \ge 1$) and the second-subdiagonal asymptotic tail ($\forall q \ge 395$) CI-verified on \texttt{origin/main} (\texttt{dabfe40d} and \texttt{1ca02f8f}), four concrete mathematical advances define the immediate next frontier:
+
+\begin{enumerate}[label=\textbf{Frontier \arabic*:},leftmargin=5.8em]
+  \item \textbf{Uniform Closing of $r = q + 2$ ($8 \le q \le 394$) \& Sharp Sink-SCC Peeling $\mathrm{peel}_{e=0} \le \Delta(\Delta + 1)/2$.}\\
+  Picking the peeled vertex inside a sink SCC $K \subseteq M$ upgrades $\mathrm{loss} = 0$ greedy peeling under $\neg\texttt{HasMinFan}_\Delta$ from $\Delta q$ to $\Delta(\Delta + 1)/2$ ($3$ at $\Delta = 2$, exact by CP-SAT), expanding the Root-Stratified positive-slope cone from $1.06\,q$ to $r \le 1.33\,q$ (swallowing $r \le 1.25\,q$). On $r = q + 2$, pure symmetric \texttt{SuperRelV} already closes the global collar floor $\Plin(q + 2)$ for all $q \ge 8$, while set-based disjoint fan counting (\texttt{cf2\_disj}) plus a $5$-line coupled $(b_1, b_2)$ Abel-summation LP-dual closes all odd $q \ge 31$ and all even $q \ge 26$, leaving only $20$ finite integers ($8 \le q \le 25$ and $\{27, 29\}$) where a uniform $q \ge 8$ argument (via \texttt{SuperRelV} + \texttt{parabola\_lb} + chord-pivot / core absorption) aims to eliminate $q$-by-$q$ tables altogether.
+
+  \item \textbf{Pure-$\N$ \texttt{parabola\_lb} ($\sim 70\,r^2 < q^3$) \& $r$-Inductive Collar Floors.}\\
+  Replacing the $1$-piece linear bound on \texttt{dpIter} by a $12$-line pure-$\N$ $2$-stage AM--GM parabola bound (\texttt{parabola\_lb}) cuts the symbolic global collar floor $6.3\times$ from $450\,r^2 < q^3$ to $\sim 70\,r^2 < q^3$, breaking $r > 2q$ for all $q \ge 266$ ($2$-degree) and $q \ge 282$ ($1$-degree $d = \lfloor 3a/5 \rfloor$). Under $r$-induction ($\forall d < r,\; \CH(q, d)$), a $2$-line pure-$\N$ $s_1$ Bernoulli bound at $d_2 = r - 1$ expands Case~2 of $\RelV$ to $r \lesssim 0.24\,q^2$ (up to the hard peeling wall $r = q^2 + 1$), while Case~1 ($e = 0$) stays pinned at $r \lesssim 0.13\,q^{3/2}$ because $h \cdot d \sim d^2$ forces $d_* \le q/2 < q$.
+
+  \item \textbf{Obstruction 2 at $\Delta \ge 3$ \& Multi-Scale Walls ($r = 2q + 1$, $k$-Deletion Obstruction).}\\
+  Explicit matrix-verified families $H_{q, \Delta}$ (zero back-arcs) and $B^{(1)}_{q, 3}$ ($q + 2$ back-arcs to $U$) show that in an isolated single Model-B drop, every vertex of $R = L_j \setminus M$ can have exact zero volume surplus ($|\Punc(z, s)| = r s$ for all $1 \le s \le b_2$). However, in multi-drop chains, a disjoint forward lead wave $W_m$ expands by $+1$ at every drop layer, forcing the $\ell$-th sink-peeled vertex of $R$ to explode by $+(q - 1) - c$ after $\ell$ subsequent drops (exact on $H^{(t)}_{q, \Delta}$). Under multi-step back-arc protection (proved for $2$ layers via $\CH(q, 2)$ for all $\Delta < \lfloor q/2 \rfloor$, sharp CP-SAT flip at $\Delta = q$), this closes $\Delta = 3$ for both odd and even $q$ via $1$-bit \texttt{TiltedBallWalk} and extends odd-$q$ $2$-tier \texttt{TiltedBallWalk} ($\psi = 1 + \varepsilon \mathbf{1}_M + 2\varepsilon \mathbf{1}_{R_{\mathrm{jump}}}$) up to its sharp local ceiling $\Delta < \sqrt{2 q}$. Beyond $r \le 2q$, two sharp structural walls emerge: (i)~the iterated blowup $C_{q+1}[C_{q+1}]$ ($n = (q+1)^2 = q(q+2) + 1$) admits zero $k$-deletion cuts ($|X| = q k$, $\delta^+(D \setminus X) \ge r - k$) for all $1 \le k \le q$ and zero $1$-step safe contractions; and (ii)~at $r = 2q + 1$, lower-defect $c$-fans ($D[N] = C_{2q+1}^2 \setminus \{0 \to 2\}$) simultaneously break $|N_1|$, $\mathrm{peel}$, and $\operatorname{dist}_D(T, N)$.
+
+  \item \textbf{Fixed-$q$ Frontiers ($q = 3, r \ge 18$) \& the $16$ Open Capstone Leaves.}\\
+  At $q = 3$, explicit matrix-verified finite unequal blowups of $k$-step circulants $C_{3k+1}^k$ ($k \ge 2$, e.g.\ $n = 231, r = 72$; $n = 407, r = 132$; $n = 4000, r = 1313$; $n = 5997, r = 1987$) strictly refute $\E_\pi[|L_2|] \ge r$ and every smooth unconstrained $1$-step, $2$-step, bidirectional, and symmetric Schr\"odinger spectral bound ($\mathrm{NL}_1 = 2.9988\,r$, $\mathrm{NL}_{B_2} = 2.9977\,r$, $\mathrm{NL}_{s_2} = 2.999994\,r$, $\mathrm{NL}_{1,\mathrm{rev}} = 2.999946\,r$, $\mathrm{SV}_{\mathrm{fwd}} = 2.999836\,r < 3r$), with Fourier mode $f = 3$ analytically ruling out finite-$c$ variance/curvature fixes ($c^*(k) \sim \frac{3}{8}k \to \infty$). Meanwhile at $(q = 3, r = 18, n = 54)$, exact $1$-vertex port-cover LPs establish unconditional Out-Isolation of zero-return maxima and Disjoint-Row $(0, 0)$ exclusion, and a $5$-line theorem (\texttt{ZeroMissedNeutrals19}) forces $|N^{++}(a)| = 16$ for every $a \in S_{19}$, narrowing $(18, 54)$ to the $C_{54}^{18}$ circulant-shift and near-twin ghosts. Finally, wiring \texttt{chdegAt\_subdiag1\_all} and \texttt{chdegAt\_subdiag2\_ge\_395} onto the $8$ \texttt{MissedTriangleBank} Capstone leaves immediately eliminates $s = q + 1$ for every even $q \ge 10$ (and $s = q + 2$ for $q \ge 395$), leaving the symbolic $q \ge 3, s \ge 18$ frontier and Aesop wiring fixes (item~\textbf{R5}).
+\end{enumerate}

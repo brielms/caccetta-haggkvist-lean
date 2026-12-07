@@ -1,0 +1,180 @@
+\section{The Complete-Fan Dichotomy, Contraction Deficit, and Theorem~M1}
+\label{sec:fan}
+
+While Theorem~\ref{thm:collar_palt} shows that every $q$-free $(q+1)$-regular digraph satisfies the alternating floor $\Palt$, pushing all the way to the ideal zero-loss floor $P_0(j) = (q+1)j$—which closes $\CH(q, q+1)$ via the tight-pair lemma—is obstructed \emph{solely} by the presence of a complete $C_{q+1}$-fan. We now formalize this exact dichotomy, derive its contraction deficit (and generalize it to simultaneous multi-fan contraction), and prove Theorem~M1 together with its sharp walk-complement refinement.
+
+\subsection{Complete \texorpdfstring{$C_{q+1}$}{C(q+1)}-Fans and the Chordless Cycle Lemma}
+\label{subsec:fan_def}
+
+\begin{definition}[Complete $C_{q+1}$-fan, \texttt{CompleteFanDichotomy.IsCompleteFan}]
+\label{def:fan}
+In a $q$-free digraph $D = (V, A)$ ($q \ge 1$), a pair $(N, T)$ of subsets of $V$ is a \emph{complete $C_{q+1}$-fan} if:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item $N, T \subseteq V$ are disjoint, $|N| = q + 1$, and $|T| = q$;
+  \item every $x \in N$ satisfies $\dout_N(x) = 1$ and $T \subseteq \outN_V(x)$.
+\end{enumerate}
+In a $(q+1)$-out-regular digraph, condition~(ii) implies $\outN_V(x) = \{c(x)\} \sqcup T$ where $c : N \to N$ is the unique internal out-neighbor map; by $q$-freeness on $q + 1$ vertices, $D[N]$ is necessarily a single chordless directed $(q+1)$-cycle.
+\end{definition}
+
+The reason complete $C_{q+1}$-fans are the \emph{unique} obstruction to zero-loss peeling on $r = q + 1$ is captured by the following elementary lemma.
+
+\begin{lemma}[Chordless $C_{q+1}$ dichotomy, \texttt{qfree\_card\_succ\_outdeg\_one}]
+\label{lem:chordless_cycle}
+Let $D$ be $q$-free on $N$ ($q \ge 1$) with $|N| = q + 1$. Then either:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item $D[N]$ contains a vertex $x \in N$ with $\dout_N(x) = 0$ (an internal sink), or
+  \item every vertex $x \in N$ satisfies $\dout_N(x) = 1$ (so $D[N]$ is a chordless directed $(q+1)$-cycle).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose $\dout_N(x) \ge 1$ for all $x \in N$. Starting from any vertex $v_0 \in N$ and walking along internal arcs inside $N$, the pigeonhole principle yields a directed cycle $C \subseteq N$. By $q$-freeness, $|C| \ge q + 1 = |N|$, so $C$ is a Hamiltonian $(q+1)$-cycle $v_0 \to v_1 \to \dots \to v_q \to v_0$. If any $v_i$ had a second internal out-neighbor $v_j \neq v_{i+1}$, the arc $v_i \to v_j$ together with the cycle path $v_j \to \dots \to v_i$ would form a directed cycle of length between $1$ and $q$, contradicting $q$-freeness.
+\end{proof}
+
+Consequently, whenever $D$ contains \emph{no} complete $C_{q+1}$-fan and $|N| \le q + 1$ with $|T| \le q$ ($e = 0$, $\mathrm{loss} = 0$), the shell $N$ \emph{cannot} have $\dout_N(x) = 1$ everywhere (otherwise every $x \in N$ would have $\outN_V(x) \setminus N = T$ of size $q$, forming a complete $C_{q+1}$-fan $(N, T)$!). Hence Lemma~\ref{lem:chordless_cycle} produces an internal sink $x \in N$ with $\dout_N(x) = 0$, which at $e = 0$ retains $\dout_U(x) \ge 1$ arc into $U$! This restores zero-loss peeling (\texttt{closed\_shell\_retained\_budget\_of\_no\_complete\_fan}) and immediately upgrades the depth-$2$ base floor from $q$ to $q + 1$:
+
+\begin{lemma}[Fan-free depth-$2$ base floor, \texttt{noFan\_layer2\_ge}]
+\label{lem:nofan_layer2}
+Let $D$ be a $q$-free $(q+1)$-out-regular digraph on $V$ ($q \ge 2$) containing no complete $C_{q+1}$-fan. Then every $u \in V$ satisfies $|L_2(u)| \ge q + 1$, hence $|\Punc(u, 2)| \ge 2(q+1)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:layer2_subdiag}, $|L_2(u)| \ge q$. If $|L_2(u)| = q$, then every $x \in L_1(u)$ ($|L_1(u)| = q + 1$) has $\dout_{L_1(u)}(x) \ge (q+1) - |L_2(u)| = 1$. By Lemma~\ref{lem:chordless_cycle}, $\dout_{L_1(u)}(x) = 1$ for all $x \in L_1(u)$, which forces $L_2(u) \subseteq \outN_V(x)$ for all $x \in L_1(u)$. Thus $(L_1(u), L_2(u))$ is a complete $C_{q+1}$-fan, contradiction.
+\end{proof}
+
+\subsection{Theorem 3: Complete-Fan Forcing for \texorpdfstring{$q \ge 45$}{q >= 45}}
+\label{subsec:thm3}
+
+With zero-loss peeling restored on fan-free hosts, the entire ideal linear floor $P_0(j) = (q+1)j$ (with the standard $1$-unit odd-$q$ allowance at the top radius $j = \lceil q/2 \rceil$) can be inducted through $j \le \lceil q/2 \rceil$ using the exact same $\RelV$ + three-tier finite verification machinery of Section~\ref{sec:collar}, after which \texttt{TightPair.tight\_pair\_host} forces $|V| \ge q(q+1) + 1$.
+
+\begin{theorem}[Theorem 3: Complete-fan dichotomy, \texttt{subdiag1\_forces\_complete\_fan\_ge\_45}]
+\label{thm:fan_dichotomy}
+Let $q \ge 45$, and let $D$ be a $q$-free $(q+1)$-out-regular digraph on a nonempty vertex set $V$ with $|V| \le q(q+1)$. Then $D$ contains a complete $C_{q+1}$-fan $(N, T)$.
+\end{theorem}
+
+\begin{proof}[Proof outline (\texttt{CompleteFanDichotomy.lean} + \texttt{SubdiagonalFinite.lean})]
+Assume for contradiction that $D$ contains no complete $C_{q+1}$-fan. By Lemma~\ref{lem:nofan_layer2}, $|\Punc(u, j)| \ge (q+1)j$ holds for $j \in \{0, 1, 2\}$ and all $u \in V$. For $3 \le k + 2 \le \lceil q/2 \rceil$, assume $|\Punc(v, t)| \ge (q+1)t$ for all $v \in V$ and $t \le k + 1$. At root $u$ with $|\Punc(u, k+1)| = (q+1)(k+1) + e$, if $|L_{k+2}(u)| + e + \mathrm{allow}(q, k+2) < q + 1$, then setting $\mathrm{loss} = e + \mathrm{allow}(q, k+2)$ gives $|T| + \mathrm{loss} < q + 1$.
+\begin{itemize}[nosep]
+  \item If $|N| \le q + 1$ and $\mathrm{loss} = 0$, the fan-free assumption excludes $\dout_N \equiv 1$ on $N$ via Lemma~\ref{lem:chordless_cycle}, yielding an internal sink in $N$ and keeping peeling safe even at $\lfloor(|N|-1)/q\rfloor = 1 > 0 = \mathrm{loss}$!
+  \item If $\mathrm{loss} \ge 1$ or $|N| \le q$, standard peeling safety $\lfloor (|N|-1)/q \rfloor \le \mathrm{loss}$ already holds since $|N| \le q + 1 + e \le q + 1 + \mathrm{loss}$.
+\end{itemize}
+Thus \texttt{closed\_layer\_relV\_sum\_noFan} applies at every $(e, |N|)$. The symbolic $1$-piece tail closes all $q \ge 236$ (\texttt{subdiag1\_forces\_complete\_fan\_ge\_236}), and the three-tier kernel verifier (\texttt{SubdiagonalFinite.lean}, mode $0$) closes all $45 \le q \le 235$. Hence $|\Punc(u, m)| \ge (q+1)m$ ($m = \lfloor q/2 \rfloor$) and $|\Punc(u, q - m)| \ge (q+1)(q - m) - \mathbf{1}_{q\text{ odd}}$ hold for every $u \in V$. Applying \texttt{TightPair.tight\_pair\_host} contradicts $|V| \le q(q+1)$.
+\end{proof}
+
+\subsection{Girth-Preserving Fan Contraction and Simultaneous Multi-Fan Contraction}
+\label{subsec:contraction}
+
+Once Theorem~\ref{thm:fan_dichotomy} forces a complete $C_{q+1}$-fan $(N, T)$, contracting $N$ to a single vertex $v_N$ yields an immediate global structural constraint via the already-proved diagonal theorem $\CH(q, q)$.
+
+\begin{theorem}[Single-fan contraction deficit, \texttt{completeFan\_contraction\_in\_deficit}]
+\label{thm:single_contraction}
+Let $q \ge 2$, and let $D$ be a $q$-free digraph on $V$ with $\delta^+(D) \ge q + 1$ containing a complete $C_{q+1}$-fan $(N, T)$. Then
+\begin{equation}
+\label{eq:single_contraction}
+  q(q + 1) \;<\; |V| + \sum_{x \in V \setminus N} \bigl(\dout_N(x) - 2\bigr)_+.
+\end{equation}
+\end{theorem}
+
+In particular, at critical order $|V| \le q(q+1)$, there must exist vertices outside $N$ sending at least $3$ arcs into $N$.
+
+Crucially, during our structural audit we observed that combining the contraction mechanism of Theorem~\ref{thm:single_contraction} with the pairwise vertex-disjointness of all complete $C_{q+1}$-fans (proved below in part~(i), and used in Theorem~\ref{thm:statB} of Section~\ref{sec:stationary}) generalizes Theorem~\ref{thm:single_contraction} to \textbf{simultaneous contraction of any subset of fans} at \textbf{any} above-diagonal degree $d \in \{1, \dots, q\}$—even when the out-targets $T_i$ intersect other fans $N_j$!
+
+\begin{theorem}[Simultaneous Multi-Fan Contraction Deficit, \texttt{MultiFanContraction.lean}]
+\label{thm:multi_contraction}
+Let $q \ge 2$, and let $D$ be a $q$-free $(q+1)$-out-regular digraph on $V$. Let $\Fcal$ denote the family of all complete $C_{q+1}$-fans $(N, T)$ in $D$. Then:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{(Disjointness)} Distinct fans $N_1, N_2 \in \Fcal$ are pairwise vertex-disjoint ($N_1 \cap N_2 = \emptyset$).
+  \item \textbf{(Girth-preserving quotient)} For any nonempty subset $\Scal = \{(N_1, T_1), \dots, (N_m, T_m)\} \subseteq \Fcal$, let $U = V \setminus \bigcup_{i=1}^m N_i$ and form the quotient $V' = U \sqcup \{v_1, \dots, v_m\}$ via $\pi(x) = v_i$ for $x \in N_i$ and $\pi(x) = x$ for $x \in U$. Define $D'$ on $V'$ by:
+  \begin{itemize}[nosep]
+    \item for $x \in U$, $(x, w') \in A(D') \iff \exists y \in \pi^{-1}(w'),\; (x, y) \in A(D)$;
+    \item for $v_i$, $(v_i, w') \in A(D') \iff \exists t \in T_i,\; \pi(t) = w'$.
+  \end{itemize}
+  Then $D'$ is $q$-free, $|V'| = |V| - m q$, and $\delta^+(D') \ge 1$.
+  \item \textbf{(One-parameter deficit family, \textup{\texttt{multiFan\_contraction\_deficit}})} For every $1 \le d \le q$,
+  \begin{multline}
+  \label{eq:multi_contraction}
+    q(d + m) \;<\; |V| + \sum_{x \in U} \Bigl(d - \max\!\Bigl(1,\; (q + 1) - \sum_{i=1}^m (\dout_{N_i}(x) - 1)_+\Bigr)\Bigr)_+ \\
+    + \sum_{i=1}^m \Bigl(d - \max\!\Bigl(1,\; q - \sum_{j \neq i} (|T_i \cap N_j| - 1)_+\Bigr)\Bigr)_+.
+  \end{multline}
+  \item \textbf{(Unconditional fan-count cap, \textup{\texttt{completeFan\_count\_le\_pred}})} Setting $d = 1$ in~\eqref{eq:multi_contraction} annihilates every deficiency term (via $\max(1, \cdot)$) and gives $q(1 + |\Scal|) < |V|$. In particular, at critical order $|V| \le q(q+1)$, every $q$-free $(q+1)$-out-regular digraph ($q \ge 2$, non-bi-regular included) contains \textbf{at most $q - 1$ complete $C_{q+1}$-fans}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Suppose $v \in N_1 \cap N_2$ for $(N_1, T_1), (N_2, T_2) \in \Fcal$. Let $w_1 \in N_1$ and $w_2 \in N_2$ be the unique internal cycle successors of $v$, so $\outN_V(v) = \{w_1\} \sqcup T_1 = \{w_2\} \sqcup T_2$. If $w_1 \neq w_2$, then $w_1 \in T_2$ and $w_2 \in T_1$; since $N_1 \to T_1$ and $N_2 \to T_2$ are complete, $w_1 \to w_2 \to w_1$ is a $2$-cycle, contradicting $q \ge 2$. If $w_1 = w_2$, then $T_1 = T_2$, so by induction around the $(q+1)$-cycle every vertex $u \in N_1 \cap N_2$ has the same unique out-neighbor outside $T_1 = T_2$, forcing $N_1 = N_2$.
+
+(ii) Clearly $|V'| = |V| - \sum_{i=1}^m (|N_i| - 1) = |V| - m q$, and every $w' \in V'$ has $\dout_{D'}(w') \ge 1$ (since $\dout_D(x) = q+1 \ge 1$ for $x \in U$, and $|T_i| = q \ge 1$ with $T_i \cap N_i = \emptyset$ so $v_i$ has no self-loop and at least one outgoing arc). Suppose for contradiction that $w'_0 \to w'_1 \to \dots \to w'_{L-1} \to w'_0$ is a closed walk in $D'$ of length $1 \le L \le q$ (indices mod $L$). For each $s \in \Z / L\Z$, choose a lift $a_s \in \pi^{-1}(w'_s)$ depending \emph{only} on the incoming step $w'_{s-1} \to w'_s$:
+\begin{itemize}[nosep]
+  \item if $w'_s \in U$, set $a_s = w'_s$;
+  \item if $w'_s = v_i$ and $w'_{s-1} \in U$, choose any $a_s \in N_i$ with $(w'_{s-1}, a_s) \in A(D)$;
+  \item if $w'_s = v_i$ and $w'_{s-1} = v_k$ ($k \neq i$ as $D'$ is loopless), choose any $a_s \in T_k \cap N_i$.
+\end{itemize}
+We verify $(a_s, a_{s+1}) \in A(D)$ for every $s \in \Z / L\Z$: if $w'_s \in U$, this holds directly by definition of $D'$ (when $w'_{s+1} \in U$) or by choice of $a_{s+1}$ (when $w'_{s+1} = v_j$). If $w'_s = v_i$, then $a_s \in N_i$, while $a_{s+1}$ lies in $T_i \cap U$ (if $w'_{s+1} \in U$) or in $T_i \cap N_j$ (if $w'_{s+1} = v_j$); in both cases $a_{s+1} \in T_i$, and completeness of $N_i \to T_i$ guarantees $(a_s, a_{s+1}) \in A(D)$! Thus $a_0 \to \dots \to a_{L-1} \to a_0$ is a closed walk of length $L \le q$ in $D$, contradicting $q$-freeness.
+
+(iii) By (ii), $d^+_{D'}(x) = (q+1) - \sum_{i=1}^m (\dout_{N_i}(x) - 1)_+$ for $x \in U$, and $d^+_{D'}(v_i) = q - \sum_{j \neq i} (|T_i \cap N_j| - 1)_+$ for each $v_i$. Applying \texttt{Core.deficiency\_bound\_of\_size} with $\CH(q, d)$ (\texttt{above\_diagonal\_all}, valid for all $1 \le d \le q$) to $(D', V')$ yields $q d < |V'| + \sum_{w' \in V'} (d - d^+_{D'}(w'))_+$; adding $m q$ to both sides gives~\eqref{eq:multi_contraction}.
+
+(iv) At $d = 1$, since $d^+_{D'}(w') \ge 1$ for every $w' \in V'$, every deficiency term vanishes, leaving $q(1 + |\Fcal|) < |V|$.
+\end{proof}
+
+Notice that setting $m = 1, d = q$ in~\eqref{eq:multi_contraction} recovers Theorem~\ref{thm:single_contraction}, while setting $d = q + 1 - m$ ($1 \le m \le q$) keeps the left-hand side equal to $q(q+1)$ while raising the exterior activation threshold from $\dout_N(x) \ge 3$ to $\sum_{i=1}^m (\dout_{N_i}(x) - 1)_+ \ge m + 1$.
+
+\subsection{Theorem M1: The Walk-Counting Complete-Fan Law and Sharp Bi-Regular Closure}
+\label{subsec:thmM1}
+
+In bi-regular digraphs ($\dout_V(v) = \din_V(v) = q + 1$ for all $v \in V$), complete fans are ruled out at critical order for \emph{all} $q \ge 1$ by an elementary $5$-line walk-counting argument (\texttt{Complete\-Fan\-Dichotomy.subdiag1\_biregular\_complete\_fan\_order}). Moreover, our audit shows that inspecting the complement of the walk partition immediately sharpens the bound from $q(q+1)+1$ to $q(q+1)+2$ for every $q \ge 2$ (which is tight at $q = 3$).
+
+\begin{theorem}[Theorem M1: Complete-Fan Walk Law and Sharp Complement Refinement]
+\label{thm:M1}
+Let $q \ge 1$, let $D$ be a $q$-free digraph on $V$ containing a complete $C_{q+1}$-fan $(N, T)$, and let $\mathcal{W}_q$ denote the set of all directed walks $(w_0, w_1, \dots, w_q)$ of length $q$ in $D$. Define the $q + 1$ walk families
+\begin{align*}
+  W_0 &\;=\; \bigl\{w \in \mathcal{W}_q : w_q \in N\bigr\}, \\
+  W_i &\;=\; \bigl\{w \in \mathcal{W}_q : w_{q-i} \in N \text{ and } w_{q-i+1} \in T\bigr\} \qquad (1 \le i \le q).
+\end{align*}
+Then:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{(Exact walk-visit partition)} The sets $W_0, W_1, \dots, W_q$ are pairwise disjoint inside $\mathcal{W}_q$. If $D$ is $(q+1)$-out-regular, their disjoint union is \textbf{precisely} the set of length-$q$ walks that visit $N$ at least once:
+  \begin{equation}
+  \label{eq:walk_partition}
+    W_0 \sqcup W_1 \sqcup \dots \sqcup W_q \;=\; \bigl\{w \in \mathcal{W}_q : \exists\, t \in \{0, \dots, q\},\; w_t \in N\bigr\}.
+  \end{equation}
+  \item \textbf{(General non-bi-regular walk inequality)} If $D$ is $(q+1)$-out-regular, writing $n_k(N)$ for the number of length-$k$ walks in $D$ ending in $N$,
+  \begin{equation}
+  \label{eq:M1_general}
+    \frac{n_q(N)}{(q+1)^q} + \frac{q}{q+1}\sum_{k=0}^{q-1} \frac{n_k(N)}{(q+1)^k} \;\le\; |V|.
+  \end{equation}
+  Under any stationary distribution $\pi$ of the simple random walk on $D$, this yields the exact identity
+  \begin{equation}
+  \label{eq:M1_stationary}
+    \frac{q^2 + q + 1}{q + 1}\,\pi(N) + \Prob_\pi\bigl(X_0, \dots, X_q \in V \setminus N\bigr) \;=\; 1,
+    \qquad\text{hence}\qquad \pi(N) \;\le\; \frac{q + 1}{q^2 + q + 1}.
+  \end{equation}
+  \item \textbf{(Bi-regular lower bound, Lean-verified)} If $D$ is $(q+1)$-bi-regular, then $|V| \ge q(q+1) + 1$ for all $q \ge 1$.
+  \item \textbf{(Sharp bi-regular refinement, \textup{\texttt{subdiag1\_biregular\_complete\_fan\_order\_sharp}})} If $D$ is $(q+1)$-bi-regular and $q \ge 2$, then
+  \begin{equation}
+  \label{eq:M1_sharp}
+    |V| \;\ge\; q(q + 1) + 2,
+  \end{equation}
+  which is sharp at $q = 3$ (attained by \texttt{alternating\_fans}$(3)$ on $14 = 3 \cdot 4 + 2$ vertices) and fails at $q = 1$ (attained by complete bidirected $K_3$ on $3 = 1 \cdot 2 + 1$ vertices).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) By $q$-freeness and completeness of $N \to T$, there is \emph{no} directed walk of length $0 \le \ell \le q - 1$ from any $t \in T$ to any $x \in N$ (otherwise appending the arc $x \to t$ would create a closed walk of length $\ell + 1 \le q$). If $w \in W_i \cap W_j$ with $0 \le i < j \le q$, then $w_{q-j+1} \in T$ and $w_{q-i} \in N$, yielding a subwalk of length $(q - i) - (q - j + 1) = j - i - 1 \le q - 1$ from $T$ to $N$, contradiction. Thus $W_0, \dots, W_q$ are pairwise disjoint. Conversely, in a $(q+1)$-out-regular host, if a walk $w \in \mathcal{W}_q$ visits $N$ at least once, let $t^* = \max\{t \le q : w_t \in N\}$. If $t^* = q$ then $w \in W_0$; if $t^* < q$ then $w_{t^*} \in N$ and $w_{t^*+1} \notin N$, which forces $w_{t^*+1} \in T$ since $\outN_V(w_{t^*}) \setminus N = T$, so $w \in W_{q - t^*}$. This proves~\eqref{eq:walk_partition}.
+
+(ii) In a $(q+1)$-out-regular host, $|\mathcal{W}_q| = |V|(q+1)^q$, $|W_0| = n_q(N)$, and for each $1 \le i \le q$, each walk in $W_i$ splits uniquely into a length-$(q-i)$ prefix ending at $x \in N$, a choice of $t \in T$ ($q$ choices, all adjacent from $x$), and a length-$(i-1)$ suffix from $t$ ($(q+1)^{i-1}$ choices), giving $|W_i| = q(q+1)^{i-1} n_{q-i}(N)$. Dividing $\sum_{i=0}^q |W_i| \le |\mathcal{W}_q|$ by $(q+1)^q$ yields~\eqref{eq:M1_general}. Weighting each walk $(w_0,\dots,w_q)$ by $\pi(w_0)(q+1)^{-q}$ gives $\Prob_\pi(W_0) = \pi(N)$ and $\Prob_\pi(W_i) = \frac{q}{q+1}\pi(N)$ by stationarity, yielding~\eqref{eq:M1_stationary} immediately from~\eqref{eq:walk_partition}.
+
+(iii) When $D$ is also $(q+1)$-in-regular, $n_k(N) = |N|(q+1)^k = (q+1)^{k+1}$ for all $k$, so~\eqref{eq:M1_general} becomes $(q + 1) + q^2 \le |V|$, i.e.\ $|V| \ge q(q+1) + 1$.
+
+(iv) Suppose $q \ge 2$, $D$ is $(q+1)$-bi-regular, and $|V| = q(q+1) + 1$. Then $\sum_{i=0}^q |W_i| = (q^2+q+1)(q+1)^q = |\mathcal{W}_q|$, so $\mathcal{W}_q = W_0 \sqcup \dots \sqcup W_q$: \emph{every} length-$q$ walk in $D$ visits $N$. Fix any $t \in T$ and choose any walk $t = u_0 \to u_1 \to \dots \to u_{q-2}$ of length $q - 2 \ge 0$; set $x = u_{q-2}$. For arbitrary $y \in \outN_V(x)$ and arbitrary $z \in \outN_V(y)$, the length-$q$ walk $w = (u_0, \dots, u_{q-2}, y, z)$ must belong to $\bigsqcup_{i=0}^q W_i$. Because no walk of length $\le q - 1$ leads from $t \in T$ to $N$, we have $u_0, \dots, u_{q-2}, y \notin N$, so $w \notin W_i$ for $1 \le i \le q$. Therefore $w \in W_0$, forcing $z \in N$. Since $z \in \outN_V(y)$ was arbitrary, $\outN_V(y) = N$ (with $y \notin N$), so $y$ lies in the full-feeder set $S(N) := \{v \in V \setminus N : \outN_V(v) = N\}$. Since $y \in \outN_V(x)$ was arbitrary, $\outN_V(x) \subseteq S(N)$, hence $|S(N)| \ge q + 1$. On the other hand, double-counting arcs from $V \setminus N$ into $N$ using $\din_V \equiv q + 1$ and $\dout_N \equiv 1$ gives
+\[
+  (q+1)|S(N)| \;\le\; \sum_{v \in V \setminus N} \dout_N(v) \;=\; \sum_{u \in N} \din_V(u) - \sum_{u \in N} \dout_N(u) \;=\; (q+1)^2 - (q+1) \;=\; q(q+1),
+\]
+so $|S(N)| \le q$, contradicting $|S(N)| \ge q + 1$.
+\end{proof}
+
+Combining Theorem~\ref{thm:fan_dichotomy}, Theorem~\ref{thm:M1}(iii), and \texttt{PublicResults.degree\_one\_to\_nine} (which closes $1 \le r \le 9$, hence $1 \le q \le 8$ on $r = q + 1$ for \emph{all} digraphs) yields:
+
+\begin{corollary}[Bi-regular first-subdiagonal CH closure, \texttt{biregular\_subdiag1\_ch\_ge\_45} \& \texttt{biregular\_subdiag1\_ch\_all}]
+\label{cor:bireg_subdiag1}
+Every $q$-free $(q+1)$-bi-regular digraph $D$ on $V$ satisfies $|V| \ge q(q+1) + 1$ for $q \in \{1, \dots, 8\} \cup [45, \infty)$ directly from Theorem~\ref{thm:fan_dichotomy} and Theorem~\ref{thm:M1}(iii). Incorporating \texttt{NestedSuperRelV}, \texttt{PeelSharp}, \texttt{Weapon6ChordPivot}, and \texttt{BiregPAltCerts} closes the entire window $9 \le q \le 44$ as well, yielding the $100\%$ all-$q$ CI-verified theorem \texttt{BiregularAllQ.biregular\_subdiag1\_ch\_all} ($\forall q \ge 1$; Theorem~\ref{thm:bireg_all_q}).
+\end{corollary}
