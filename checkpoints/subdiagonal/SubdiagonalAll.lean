@@ -4,6 +4,8 @@ import checkpoints.subdiagonal.GeneralSubdiagAll
 import checkpoints.subdiagonal.TiltedBallWalkQ2
 import checkpoints.subdiagonal.ParabolaCollarRelV
 import checkpoints.subdiagonal.UniformSubdiagDelta
+import checkpoints.subdiagonal.TiltedBallWalkQ3Odd
+import checkpoints.subdiagonal.TiltedBallWalkDelta
 
 /-!
 # Subdiagonal Engine Aggregator (`checkpoints/subdiagonal/SubdiagonalAll.lean`)
@@ -16,6 +18,11 @@ with ZERO edits to `checkpoints/above_diagonal/` or `Capstone.lean`:
   `chdegAt_subdiag1_all`, `CH_first_subdiagonal_all`
 - **Second Subdiagonal Tail (`r = q + 2`, ALL `q ≥ 65`, both odd and even `q`, zero lookup tables):**
   `chdegAt_subdiag2_ge_65`, `chdegAt_subdiag2_ge_395`
+- **Third Subdiagonal Odd Tail (`r = q + 3`, ALL odd `q ≥ 77`, zero lookup tables, zero `TightPair`):**
+  `chdegAt_subdiag3_odd_ge_77`
+- **General-`Δ` 1-Bit Exponentially Tilted Ball-Walk Engine (`3 ≤ Δ ≤ q / 4`, odd `q ≥ 15` & even `q ≥ 50`):**
+  `ballWalk_tilted_delta_odd`, `tiltedBallWalkDelta_odd_contradiction`,
+  `even_sR0_expect_gt_neg_one`, `ballWalk_tilted_delta_even`, `tiltedBallWalkDelta_even_contradiction`
 - **Uniform General-`Δ` Subdiagonal Engine (`1 ≤ Δ`, `65 ≤ q`, `57 + 4 * Δ ≤ q`, asymptotic `r ≤ 1.25 q`):**
   `closed_shell_retained_budget_of_no_minFanDelta`, `rootStratDelta_floor`, `rootStratQ2_floor_ge_65`
 - **Uniform Parabolic Subdiagonal Collar Floor (`70 r² < q³`, ALL `r ≥ q + 2`, breaking `r > 2q` at `q ≥ 281`, + `pLin (q + 2)` for ALL `q ≥ 65`):**
@@ -192,3 +199,21 @@ end LeanCH.Subdiagonal
 /-- info: 'LeanCH.Subdiagonal.chdegAt_subdiag2_ge_65' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Subdiagonal.chdegAt_subdiag2_ge_65
+/-- info: 'LeanCH.Subdiagonal.chdegAt_subdiag3_odd_ge_77' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.chdegAt_subdiag3_odd_ge_77
+/-- info: 'LeanCH.Subdiagonal.ballWalk_tilted_delta_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.ballWalk_tilted_delta_odd
+/-- info: 'LeanCH.Subdiagonal.tiltedBallWalkDelta_odd_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.tiltedBallWalkDelta_odd_contradiction
+/-- info: 'LeanCH.Subdiagonal.even_sR0_expect_gt_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.even_sR0_expect_gt_neg_one
+/-- info: 'LeanCH.Subdiagonal.ballWalk_tilted_delta_even' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.ballWalk_tilted_delta_even
+/-- info: 'LeanCH.Subdiagonal.tiltedBallWalkDelta_even_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.tiltedBallWalkDelta_even_contradiction
