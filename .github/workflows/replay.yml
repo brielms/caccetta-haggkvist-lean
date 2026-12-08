@@ -70,7 +70,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 360
     permissions:
       contents: read
       actions: read
@@ -112,7 +112,7 @@ jobs:
           path: .lake/build
           key: ch-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ hashFiles('**/*.lean') }}
       - name: Save partial build cache on failure
-        if: ${{ failure() && !cancelled() && github.event_name != 'pull_request' && steps.build_deps.outcome != 'skipped' }}
+        if: ${{ ((failure() && github.ref == 'refs/heads/main') || cancelled()) && github.event_name != 'pull_request' && steps.build_deps.outcome != 'skipped' }}
         continue-on-error: true
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
         with:

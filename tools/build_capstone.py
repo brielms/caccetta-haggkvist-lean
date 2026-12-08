@@ -47,6 +47,7 @@ HEAVY_MEM_PATTERNS = (
     "DistFlagN4_q4",
     "DistFlagUniv_q",
     "FifthStripAllCells",
+    "FifthStripLedger.lean",
     "DegreeNineReach.lean",
     "PublicResults.lean",
     "ThirtySix.lean",
