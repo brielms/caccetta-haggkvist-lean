@@ -127,7 +127,7 @@ private theorem mem_segment {D M j l x} :
   classical exact mem_filter
 
 private theorem complementary_disjoint {D V M q a b u v} (free : QFree D V q) (C : Cycle D V q M)
-    (bm : b ∈ M) (total : u + v = q+1) (back : Walk D M b a v) :
+    (bm : b ∈ M) (total : u + v = q + 1) (back : Walk D M b a v) :
     Disjoint (segment D M a u) (segment D M b v) := by
   apply disjoint_left.mpr
   intro x hx hy
