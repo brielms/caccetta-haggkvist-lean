@@ -95,6 +95,7 @@ STRICT_CATALOG_PATTERNS = (
     "checkpoints/gate6/",
     "checkpoints/above_diagonal/Core.lean",
     "checkpoints/subdiagonal/",
+    "checkpoints/breakthroughs_20261207/",
 )
 
 # Baseline compiler flags enforced on every checkpoint file (mirrors lakefile.toml).
@@ -160,6 +161,15 @@ def entry_files() -> list[str]:
         "docs/CoverageMap.lean",
         "checkpoints/gate6/MissedTargetReplayTest.lean",
         "checkpoints/subdiagonal/SubdiagonalAll.lean",
+        "checkpoints/breakthroughs_20261207/CirculationEntropy.lean",
+        "checkpoints/breakthroughs_20261207/FanTargetZeroBackarcAllDelta.lean",
+        "checkpoints/breakthroughs_20261207/GlobalCirculationBounds.lean",
+        "checkpoints/breakthroughs_20261207/LoopedRingBallQuad.lean",
+        "checkpoints/breakthroughs_20261207/NoAcyclicDrop.lean",
+        "checkpoints/breakthroughs_20261207/NoAcyclicDropAllDepth.lean",
+        "checkpoints/breakthroughs_20261207/TwoLayerEvenGrowth.lean",
+        "checkpoints/breakthroughs_20261207/UniversalLocalConservation.lean",
+        "checkpoints/breakthroughs_20261207/UniversalSecondIn.lean",
     ]
     reg_path = ROOT / here / "check_regressions.sh"
     if reg_path.exists():
