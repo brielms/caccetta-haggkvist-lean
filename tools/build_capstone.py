@@ -183,6 +183,8 @@ def entry_files() -> list[str]:
         "checkpoints/breakthroughs_20261207/QuantumBallSpecBQ.lean",
         "checkpoints/breakthroughs_20261207/QuantumBallAllQGeodesic.lean",
         "checkpoints/breakthroughs_20261207/RegularAvgSecondNbhd.lean",
+        "checkpoints/breakthroughs_20261207/RegularAvgSecondNbhdR5.lean",
+        "checkpoints/breakthroughs_20261207/GlobalNonlinearLoopedClosure.lean",
     ]
     reg_path = ROOT / here / "check_regressions.sh"
     if reg_path.exists():
