@@ -9,6 +9,8 @@ import checkpoints.subdiagonal.TiltedBallWalkDelta
 import checkpoints.subdiagonal.BallQuadraticBridge
 import checkpoints.subdiagonal.EvenSubdiag3Uncond
 import checkpoints.subdiagonal.ParabolicBackwardJump
+import checkpoints.subdiagonal.TentKernelReachB2Walk
+import checkpoints.subdiagonal.TentKernelEvenCone
 
 /-!
 # Subdiagonal Engine Aggregator (`checkpoints/subdiagonal/SubdiagonalAll.lean`)
@@ -21,8 +23,10 @@ with ZERO edits to `checkpoints/above_diagonal/` or `Capstone.lean`:
   `chdegAt_subdiag1_all`, `CH_first_subdiagonal_all`
 - **Second Subdiagonal Tail (`r = q + 2`, ALL `q ≥ 65`, both odd and even `q`, zero lookup tables):**
   `chdegAt_subdiag2_ge_65`, `chdegAt_subdiag2_ge_395`
-- **Third Subdiagonal Tail (`r = q + 3`, ALL odd `q ≥ 77` & ALL even `q ≥ 6000`, full tail `q ≥ 6000`, zero lookup tables):**
-  `chdegAt_subdiag3_odd_ge_77`, `chdegAt_subdiag3_even_ge_6000`, `chdegAt_subdiag3_ge_6000`
+- **Third Subdiagonal Tail (`r = q + 3`, ALL odd `q ≥ 77` & ALL even `q ≥ 304`, full tail `q ≥ 304`, zero lookup tables):**
+  `chdegAt_subdiag3_odd_ge_77`, `chdegAt_parabolic_tent_even_23`, `chdegAt_subdiag3_even_ge_6000`, `chdegAt_subdiag3_ge_6000`
+- **Log-Free Parabolic Tent-Kernel Cone (ALL even `q ≥ 304`, `3 ≤ Δ`, `(24Δ - 4)(Δ - 1) < q + Δ - 1`, plus reach-`(b + 2)` redistribution engine):**
+  `chdegAt_parabolic_tent_even_23`, `no_sinkSCC_nonfan_dip_contra_gen`, `tent_odd_b2_slack_order`, `tent_even_b2_slack_order`
 - **Parabolic Backward-Jump Firewall & General-`Δ` Discharging:**
   `strong_dropBase_firewall`, `ballWalk_parabolic_odd`, `ballWalk_parabolic_even`
 - **General-`Δ` 1-Bit Exponentially Tilted Ball-Walk Engine (`3 ≤ Δ ≤ q / 4`, odd `q ≥ 15` & even `q ≥ 50`):**
@@ -237,3 +241,15 @@ end LeanCH.Subdiagonal
 /-- info: 'LeanCH.Subdiagonal.ballWalk_parabolic_even' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.Subdiagonal.ballWalk_parabolic_even
+/-- info: 'LeanCH.Subdiagonal.tent_odd_b2_slack_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.tent_odd_b2_slack_order
+/-- info: 'LeanCH.Subdiagonal.tent_even_b2_slack_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.tent_even_b2_slack_order
+/-- info: 'LeanCH.Subdiagonal.no_sinkSCC_nonfan_dip_contra_gen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.no_sinkSCC_nonfan_dip_contra_gen
+/-- info: 'LeanCH.Subdiagonal.chdegAt_parabolic_tent_even_23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.Subdiagonal.chdegAt_parabolic_tent_even_23

@@ -72,6 +72,10 @@ HEAVY_MEM_PATTERNS = (
     "subdiagonal/EvenSubdiag3.lean",
     "subdiagonal/EvenSubdiag3Uncond.lean",
     "subdiagonal/ParabolicBackwardJump.lean",
+    "subdiagonal/TentKernelParabolic.lean",
+    "subdiagonal/TentKernelEvenCone.lean",
+    "breakthroughs_20261207/WholePieGlobalBounds.lean",
+    "breakthroughs_20261207/WholePieClosures.lean",
 )
 
 
@@ -171,6 +175,8 @@ def entry_files() -> list[str]:
         "checkpoints/breakthroughs_20261207/TwoLayerEvenGrowth.lean",
         "checkpoints/breakthroughs_20261207/UniversalLocalConservation.lean",
         "checkpoints/breakthroughs_20261207/UniversalSecondIn.lean",
+        "checkpoints/breakthroughs_20261207/WholePieGlobalBounds.lean",
+        "checkpoints/breakthroughs_20261207/WholePieClosures.lean",
     ]
     reg_path = ROOT / here / "check_regressions.sh"
     if reg_path.exists():

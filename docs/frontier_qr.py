@@ -9,7 +9,8 @@ intermediate collar-floor or ball-growth scaffolding wedges):
   - Above the diagonal (q >= r): 100% closed for all r >= 1 (AboveDiagonalAll.lean)
   - First subdiagonal (r = q + 1): 100% closed for all q >= 1 (SubdiagonalAll.lean)
   - Second subdiagonal (r = q + 2): closed for 1 <= q <= 7 and all q >= 65 (UniformSubdiagDelta.lean)
-  - Third subdiagonal (r = q + 3): closed for 1 <= q <= 6, all odd q >= 77, and all even q >= 6000 (TiltedBallWalkQ3Odd.lean, EvenSubdiag3Uncond.lean)
+  - Third subdiagonal (r = q + 3): closed for 1 <= q <= 6, all odd q >= 77, and all even q >= 304 (full tail q >= 304; TiltedBallWalkQ3Odd.lean, TentKernelEvenCone.lean)
+  - Even parabolic cone (r = q + Delta, Delta >= 3): closed for all even q >= 304 with (24*Delta - 4)*(Delta - 1) < q + Delta - 1 (TentKernelEvenCone.lean)
 """
 from html import escape
 from pathlib import Path
@@ -39,7 +40,8 @@ LEGEND = [
     ("Above diagonal (q ≥ r): 100% closed (AboveDiagonalAll)", "#188256", "solid"),
     ("First subdiagonal (r = q + 1): 100% closed, all q ≥ 1", "#ff3b7f", "solid"),
     ("Second subdiagonal (r = q + 2): all q ≥ 65 (+ 1 ≤ q ≤ 7)", "#f59e0b", "solid"),
-    ("Third subdiagonal (r = q + 3): odd q ≥ 77 & all q ≥ 6000", "#65a30d", "dashed"),
+    ("Third subdiagonal (r = q + 3): odd q ≥ 77 & all q ≥ 304", "#65a30d", "solid"),
+    ("Even parabolic cone (Δ ≥ 3, even q ≥ 304, TentKernelEvenCone)", "#7c3aed", "dashed"),
     ("Small degrees (1 ≤ r ≤ 9, all n) & q = 3 (r ≤ 17)", "#397aba", "solid"),
     ("Open cells (q < r, not yet closed in Lean)", None, "open"),
 ]
@@ -118,12 +120,30 @@ out.append(
     'stroke="#f59e0b" stroke-width="2.2" stroke-linecap="butt"/>'
 )
 
-# 7. Third subdiagonal r = q + 3 (closed for ALL odd q >= 77 via TiltedBallWalkQ3Odd.chdegAt_subdiag3_odd_ge_77)
+# 7. Third subdiagonal r = q + 3: dashed odd-only q = 77..303, solid ALL q >= 304
 out.append(
     f'<line x1="{cx(77)+CELL/2 - 3.5:.1f}" y1="{cy(80)+CELL/2 - 3.5:.1f}" '
-    f'x2="{cx(MAX_N - 3)+CELL/2 - 3.5:.1f}" y2="{cy(MAX_N)+CELL/2 - 3.5:.1f}" '
+    f'x2="{cx(304)+CELL/2 - 3.5:.1f}" y2="{cy(307)+CELL/2 - 3.5:.1f}" '
     'class="s3"/>'
 )
+out.append(
+    f'<line x1="{cx(304)+CELL/2 - 3.5:.1f}" y1="{cy(307)+CELL/2 - 3.5:.1f}" '
+    f'x2="{cx(MAX_N - 3)+CELL/2 - 3.5:.1f}" y2="{cy(MAX_N)+CELL/2 - 3.5:.1f}" '
+    'stroke="#65a30d" stroke-width="2.2" stroke-linecap="butt"/>'
+)
+
+# 8. Even parabolic cone (Delta >= 4, even q >= 304, (24*Delta - 4)*(Delta - 1) < q + Delta - 1)
+for delta in (4, 5):
+    q_start = max(304, (24 * delta - 4) * (delta - 1) - delta + 2)
+    if q_start % 2 == 1:
+        q_start += 1
+    if q_start + delta <= MAX_N:
+        off = 3.5 + (delta - 3) * 1.9
+        out.append(
+            f'<line x1="{cx(q_start)+CELL/2 - off:.1f}" y1="{cy(q_start + delta)+CELL/2 - off:.1f}" '
+            f'x2="{cx(MAX_N - delta)+CELL/2 - off:.1f}" y2="{cy(MAX_N)+CELL/2 - off:.1f}" '
+            'stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,2.2" stroke-linecap="butt"/>'
+        )
 
 # Highlight start dots for r = q + 2 (q = 65) and r = q + 3 (odd q = 77)
 out.append(f'<circle cx="{cx(65)+CELL/2 - 1.6:.1f}" cy="{cy(67)+CELL/2 - 1.6:.1f}" r="3.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>')
@@ -150,7 +170,7 @@ out.append(f'<text fill="#d97706" x="{cx(420):.1f}" y="{cy(552):.1f}" font-size=
            'r = q + 2 (closed, all q ≥ 65)</text>')
 out.append(f'<line x1="{cx(424):.1f}" y1="{cy(549):.1f}" x2="{cx(535):.1f}" y2="{cy(539):.1f}" stroke="#d97706" stroke-width="1.2"/>')
 out.append(f'<text class="s3t" x="{cx(396):.1f}" y="{cy(524):.1f}" font-size="10.5" font-weight="700" text-anchor="end">'
-           'r = q + 3 (odd q ≥ 77; all q ≥ 6000)</text>')
+           'r = q + 3 (odd q ≥ 77; all q ≥ 304) + even Δ = 4, 5 cone</text>')
 out.append(f'<line x1="{cx(400):.1f}" y1="{cy(521):.1f}" x2="{cx(505):.1f}" y2="{cy(511):.1f}" stroke="#65a30d" stroke-width="1.2"/>')
 out.append(f'<text class="t" x="{cx(265):.1f}" y="{cy(435):.1f}" font-size="12" font-weight="600" text-anchor="middle">'
            'Open (q &lt; r)</text>')
@@ -217,7 +237,7 @@ out.append(f'<text class="t" x="{IX + IW / 2:.1f}" y="{IY + IH - 6:.1f}" text-an
 
 # Axis titles
 out.append(f'<text class="t" x="{X0 + W / 2:.1f}" y="{Y0 + H + 38:.1f}" text-anchor="middle" font-weight="600">'
-           'cutoff q = ⌈n / r⌉  (proved CH only: q ≥ r &amp; r = q + 1: 100%; r = q + 2: q ≥ 65; r = q + 3: odd q ≥ 77, all q ≥ 6000)</text>')
+           'cutoff q = ⌈n / r⌉  (proved CH only: q ≥ r &amp; r = q + 1: 100%; r = q + 2: q ≥ 65; r = q + 3: odd q ≥ 77, all q ≥ 304; even Δ ≥ 3 cone)</text>')
 out.append(f'<text class="t" x="16" y="{Y0 + H / 2:.1f}" text-anchor="middle" '
            f'transform="rotate(-90 16 {Y0 + H / 2:.1f})" font-weight="600">degree r</text>')
 out.append('</svg>')
