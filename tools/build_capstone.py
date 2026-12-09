@@ -191,6 +191,11 @@ def entry_files() -> list[str]:
         "checkpoints/breakthroughs_20261207/SubSPNTowerClosure.lean",
         "checkpoints/breakthroughs_20261207/PosNormUSQInduction.lean",
         "checkpoints/breakthroughs_20261207/DegCH3Closure.lean",
+        "checkpoints/breakthroughs_20261207/CDContractionClosure.lean",
+        "checkpoints/breakthroughs_20261207/PosNormUSQHalf2.lean",
+        "checkpoints/breakthroughs_20261207/DegCH3Confinement.lean",
+        "checkpoints/breakthroughs_20261207/NonRegularCH3EightThirds.lean",
+        "checkpoints/breakthroughs_20261207/LiteralCHCapstoneAttack.lean",
     ]
     reg_path = ROOT / here / "check_regressions.sh"
     if reg_path.exists():
