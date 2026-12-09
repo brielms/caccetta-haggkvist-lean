@@ -175,6 +175,30 @@ def all_q_scores(a, w, q):
     return first, best
 
 
+def paired_bounds(a, p, w, pivots):
+    """Compare each forward lower bound with E and with the two-sided routing target."""
+    reverse_t = p[0]+3*sum(p[i] for i in np.flatnonzero(a[:, 0]))
+    reverse = [pivot_data(a.T, j, p, 3, reverse_t) for j in range(len(p))]
+    arcs = list(zip(*np.nonzero(a)))
+    e = sum(p[i]*w[j] for i, j in arcs)
+    r = sum(w[i]*p[j] for i, j in arcs)
+    p_mass, w_mass = sum(p), sum(w)
+    difference = [w_mass*pi-p_mass*wi for pi, wi in zip(p, w)]
+    holes = [(i, j) for i in range(len(w)) for j in range(i) if not (a[i, j] or a[j, i])]
+    assert 6*p_mass*w_mass*(r-e) == (sum(x*x for x in difference)
+                                     +6*sum(difference[i]*difference[j] for i, j in holes))
+    scores = {}
+    for term in ("internal", "trace", "full"):
+        for stage in ("first", "best"):
+            amounts = []
+            for prices, rows in ((p, pivots), (w, reverse)):
+                amounts.append(sum(price*(ss[0][term] if stage == "first" else
+                                         max(v[term] for v in ss)) for price, ss in zip(prices, rows)))
+            scores[term, stage, "forward"] = amounts[0]-3*e
+            scores[term, stage, "two-sided"] = max(amounts)+3*(r-2*e)
+    return scores
+
+
 def balanced_probes(arcs, p, w):
     """Unit marks and both endpoint-preserving perturbations of each basis cycle."""
     n = len(w)
@@ -395,6 +419,8 @@ def replay(q, attempts, seed, coefficient, marks, refunds):
             p, _ = flat_weights(a.T, 3)
             if min(p) <= 0:
                 continue
+            for key, amount in paired_bounds(a, p, w, pivots).items():
+                counts["mixed "+" ".join(key)+" deficient"] += amount < 0
             probes = balanced_probes(square_sides(a)[0], p, w)
             for j, z in enumerate(probes):
                 kind = "constant" if j == 0 else "nonconstant"

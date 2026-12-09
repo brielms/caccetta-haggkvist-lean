@@ -69,6 +69,8 @@ Integrated at outgoing and incoming marked levels, both (3) and (4) paid all 939
 
 At general cutoff $q$ the forward stage checker allows only chords from the **tail** of the marked arc on a directed $(q+1)$-cycle containing the arc. Distinct pivots use distinct ordered heads. Thus its total throughput is at most the ordered nonedge mass, and throughput at least $(q-2)E$ forces $s\ge q$ at a normalized crossing. At $q=4$ the first stage fell short on 2 of 121 positive equalizers and the best stage passed all 121. At $q=5$ the respective counts were 1 of 150 and 150 of 150.
 
+For comparison, on the 939 paired coefficient-three prices the exact best-stage mixed forward throughput $L_+$ fell below $E_{pw}$ on 92, 163 and 174 graphs in the three runs. Using (3) for $L_+$ raised those counts to 93, 180 and 192. For the original two-sided target $\max(L_+,L_-)+R\ge2E_{pw}$, first-stage (3) failed on 4, 8 and 3 graphs. With the best stage, even the internal-only bound passed all 939 paired prices. The prime 29-vertex control above shows exactly why that last observation cannot establish a theorem for arbitrary order. The paired replay also checks $2s(R-E_{pw})=(s-2)\|p-w\|^2+s(p-w)^\top B_2(p-w)$ after normalizing each price. This follows from $s(R-E_{pw})=-(p-w)^\top(I+sA)(p-w)$ and $\mathbf1^\top(p-w)=0$.
+
 ## Where a cyclic child pays
 
 The ten-vertex graph with row masks $(2,212,560,385,104,73,392,772,517,49)$ has forward price
@@ -166,7 +168,9 @@ $$
 \min_{i\in B}(e_i-r)+|B|-\left\lfloor\frac{|B|-1}{3}\right\rfloor
 +|C|-h_C\le r. \tag{11}
 $$
-For example, a child with $|C|-h_C\ge r-1$ can have at most one parent of indegree at least $r$. If $C$ is terminal in a violating $K$, then $h_C\ge h>0$ from (9), because every member of $C$ has its exterior successors in $U$. The replay checks the prefix identity on the full common-parent sets of 239 distinct first-stage cyclic components counted across the coefficient-three graphs, including 45 with several common parents. At $s=5/2$ the counts were 208 and 34. Components are counted once per labelled graph. Equations (10) and (11) control a common child once for the whole family of its parents. What remains in (8) is to combine the charges for **different** cyclic terminal components with partial overlaps, or prove that some high-indegree pivot already pays all its cyclic cuts.
+For example, a child with $|N^+[C]|\ge2r-1$ can have at most one parent of indegree at least $r$. If $C$ is terminal in a violating $K$, then $h_C\ge h>0$ from (9), because every member of $C$ has its exterior successors in $U$. In particular, if every vertex of this $C$ has one internal successor, each has exactly $r-1$ exterior successors, while their union has size $r-h_C\le r-1$. They all have the same exterior successors. Thus a bare directed cycle of any length can only play this role through a set with identical outgoing neighborhoods outside itself. The module observation excludes such a terminal cycle when the out-regular parent is also maximal and prime.
+
+The replay checks the prefix identity on the full common-parent sets of 239 first-stage cyclic components across the coefficient-three graphs, including 45 with several common parents. At $s=5/2$ the counts were 208 and 34. Components are counted once per labelled graph. Equations (10) and (11) control a common child once for the whole family of its parents. What remains in (8) is to combine the charges for **different** cyclic terminal components with partial overlaps, or prove that some high-indegree pivot already pays all its cyclic cuts.
 
 ## Overlapping balanced marks
 
