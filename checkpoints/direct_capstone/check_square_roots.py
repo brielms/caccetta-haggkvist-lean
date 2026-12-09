@@ -1,7 +1,7 @@
 """Check square-diagonal root certificates exactly after an LP proposes the masses."""
 from fractions import Fraction
 from itertools import combinations
-from math import lcm
+from math import lcm, prod
 from random import Random
 
 import numpy as np
@@ -74,6 +74,26 @@ def check_balanced_layers():
         assert sizes @ (second-d) == 2
 
 
+def check_cyclic_root_weights():
+    for q in range(3, 9):
+        n = q + 2
+        sizes = [q + 1 + (i % 3) for i in range(n)]
+        fibers = [circulant(s, i % 2) for i, s in enumerate(sizes)]
+        a = substitute(circulant(n, 1), fibers)
+        h = [prod(Fraction(1, sizes[(i+k) % n]) ** (q-1-k) for k in range(1, q-1))
+             for i in range(n)]
+        score = (layers(a, q) + a.T - (q-1)*a).sum(axis=1)
+        lhs = sum(h_i * int(row) for h_i, row in zip(np.repeat(h, sizes), score))
+        rhs = Fraction(0)
+        for i, s in enumerate(sizes):
+            following = sizes[(i+1) % n]
+            ratios = [h[(i+1) % n] / h[i]] + [
+                Fraction(sizes[(i+k) % n], following) for k in range(2, q)]
+            assert prod(ratios) == 1 and sum(ratios) >= q-1
+            rhs += s * h[i] * following * (sum(ratios) - (q-1))
+        assert lhs == rhs
+
+
 def run():
     rng = Random(35179)
     ce = [7056, 8, 7088, 1125, 2818, 7057, 4916, 2, 2690, 2178, 4436, 130, 18]
@@ -114,6 +134,7 @@ def run():
         square_certificate(completed)
         check_arc_overlap(completed, np.array([rng.randrange(1, 16) for _ in completed]))
     check_balanced_layers()
+    check_cyclic_root_weights()
     print(f"Checked {len(samples)} named completions, both obstructions, and 1,200 seeded completions.")
 
 

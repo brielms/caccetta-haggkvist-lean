@@ -68,6 +68,35 @@ $$
 
 The second bound gives $b_i\ge2d_i-d_i^2/d_j$, precisely what the first bound can pay. In neighborhood terms $d_j-b_i$ is the common-successor weight of $i,j$ less the weight of second neighbors of $i$ missed by $j$. Thus the square of the degree difference absorbs some uncovered overlap. This test permits transitive triangles even when $d_i=d_j$, provided the missed second neighbors cover the overlap. It is exact on the tight circulants with uniform weights. Existence of one arc satisfying both bounds on every completed prime support remains open. A sharper search may restrict to positive weights on a smallest support failing the ordinary one-sided condition; inherited certificates are then available on each proper out-neighborhood.
 
+## From quadratic inequalities in the fibers to a vertex inequality in the parent
+
+Let a quotient have positive fiber masses $s_i$, outgoing mass $d_i>0$, second-neighborhood mass $b_i$ and incoming mass $e_i$. Set $H_i=d_i/\sum_{i\to j}s_j/d_j$, the weighted harmonic mean of the successor degrees. On the full substituted graph give each vertex $x$ in fiber $i$ root weight $w_x/d_i$. Write $\Delta_i=(w^i)^\top(B_2^i-A_i)w^i$. The following is an exact identity, with no balance assumption on the quotient:
+
+$$
+\sum_{i,x}\frac{w_x}{d_i}\big((B_2+A^\top-2A)w\big)_x
+=\sum_i\frac{\Delta_i}{d_i}
++\sum_i\frac{s_i}{d_i}
+\left[b_i-H_i+\frac{(d_i-H_i)^2}{H_i}\right].
+$$
+
+Split each row into its internal and external contributions. The weighted internal skew sum is zero. On the quotient, reversing the order of summation gives $\sum_i s_i e_i/d_i=\sum_{i\to j}s_i s_j/d_j=\sum_i s_i d_i/H_i$. Completing the square gives the formula. Thus balanced layer transport inside the fibers supplies the first term. For example, if every quotient arc $i\to j$ satisfies $b_i\ge d_j$, the second term is nonnegative for every positive price vector. This proves an actual vertex inequality on the parent with potentially unequal in- and out-degrees. The square term also allows $b_i<H_i$.
+
+**All cutoffs on cyclic blowups.** Let the quotient be a directed cycle of length at least $q+1$. Take $q$-free fibers and use the aggregate internal surplus $\Delta_i^{(q)}=(w^i)^\top(B_2^i+\cdots+B_{q-1}^i-(q-2)A_i)w^i$. Set
+
+$$
+h_i=\prod_{\ell=1}^{q-2}s_{i+\ell}^{-(q-1-\ell)}
+$$
+
+and give each vertex $x$ root weight $w_xh_i$. External distances follow the cycle, and no walk of length at most $q-1$ can exit and return to its fiber. Moving the incoming term forward by one index, the total weighted parent score is
+
+$$
+\sum_i h_i\Delta_i^{(q)}
++\sum_i s_i h_i s_{i+1}
+\left[\frac{h_{i+1}}{h_i}+\sum_{k=2}^{q-1}\frac{s_{i+k}}{s_{i+1}}-(q-1)\right].
+$$
+
+The $q-1$ positive entries inside each arithmetic mean have product one by the choice of $h_i$. Each bracket is nonnegative. At $q=3$ the external term is exactly $\sum_i s_i(s_{i+1}-s_{i+2})^2/(s_{i+1}s_{i+2})$. For unit-weight cyclic fibers with steps $1,\ldots,a_i$ and $q a_i<s_i$, every internal layer through $q-1$ has size $a_i$, so $\Delta_i^{(q)}=0$. This gives an explicit root average at the exact cutoff on the entire imbalanced regularization family, for all degrees and all $q\ge3$.
+
 ## The remaining price inequality on one square
 
 Write $X,Y$ for the two diagonals of an induced directed square $C$. For $z$ outside the square put $k_X(z)=|N^-(z)\cap X|$, $k_Y(z)=|N^-(z)\cap Y|$, and $k=k_X+k_Y$. One of its diagonals is affordable exactly when
