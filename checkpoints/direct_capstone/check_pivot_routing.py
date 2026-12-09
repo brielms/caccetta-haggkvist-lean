@@ -4,11 +4,12 @@ import argparse
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations
+from math import gcd
 from random import Random
 
 import numpy as np
 from scipy.sparse import csr_matrix
-from scipy.sparse.csgraph import maximum_flow
+from scipy.sparse.csgraph import connected_components, maximum_flow
 
 from check_completed_pivots import (
     PRICE, PRIME, SEVEN, check_support, child_value, circulant, complete, matrix,
@@ -109,6 +110,19 @@ def check_critical_margins():
             assert np.array_equal(routed > 0, relation > 0)
 
 
+def square_incidences(arcs, diagonals, a):
+    for d, (u, h) in enumerate(diagonals):
+        for e, (i, j) in enumerate(arcs):
+            if ((i == u and a[j, h]) or (i == h and a[j, u])
+                    or (j == u and a[h, i]) or (j == h and a[u, i])):
+                yield e, d
+
+
+def subset_weights(vertices, w):
+    return [sum(w[i] for i in subset) for size in range(len(vertices)+1)
+            for subset in combinations(vertices, size)]
+
+
 def check_square_matching():
     cases = [
         (FLOW, [85, 70, 109, 40, 34, 121, 22], 397),
@@ -127,13 +141,23 @@ def check_square_matching():
         graph[-2, :m] = supply
         for k, (u, h) in enumerate(diagonals, m):
             graph[k, -1] = 2*w[u]*w[h]
-            for e, (i, j) in enumerate(arcs):
-                if ((i == u and a[j, h]) or (i == h and a[j, u])
-                        or (j == u and a[h, i]) or (j == h and a[u, i])):
-                    graph[e, k] = supply[e]
+        for e, d in square_incidences(arcs, diagonals, a):
+            graph[e, m+d] = supply[e]
         assert maximum_flow(csr_matrix(graph), n-2, n-1).flow_value == sum(supply)
         if masks == FLOW:
             assert (a @ w)[4] == 121 and (holes(a) @ w)[4] == 92
+        for u, h in diagonals:
+            left, right = np.flatnonzero(a[u]*a[:, h]), np.flatnonzero(a[h]*a[:, u])
+            assert len(left) and len(right) and np.all(holes(a)[np.ix_(left, right)])
+            x, y = w[left].sum(), w[right].sum()
+            demand = (w[u]+w[h])*(x+y)
+            capacity = 2*(w[u]*w[h]+x*y)
+            left_weights, right_weights = subset_weights(left, w), subset_weights(right, w)
+            fits = all((w[u]+w[h])*(r+z) <= 2*(w[u]*w[h]+r*y+x*z-r*z)
+                       for r in left_weights for z in right_weights)
+            assert fits == (demand <= capacity)
+            if len(a) == 8 and (u, h) == (0, 6):
+                assert (demand, capacity) == (12504190, 9120154)
 
 
 def check_routing(a, q, w):
@@ -242,9 +266,90 @@ def search(seed, attempts):
     print(seed, dict(counts), flush=True)
 
 
+def reduce_candidate(a, rng):
+    """Produce samples by recompleting after removing dominated vertices."""
+    while len(a) > 3:
+        count, labels = connected_components(csr_matrix(a), directed=True, connection="strong")
+        if count > 1:
+            keep = max((np.flatnonzero(labels == k) for k in range(count)), key=len)
+        else:
+            dominated = [i for i, j in zip(*np.nonzero(a))
+                         if np.all(a[j] <= a[i]) and np.all(a[:, i] <= a[:, j])]
+            if not dominated:
+                break
+            keep = np.flatnonzero(np.arange(len(a)) != rng.choice(dominated))
+        a = complete(a[np.ix_(keep, keep)], 3, rng)
+    return a
+
+
+def square_search(attempts):
+    # Arbitrary precision matters: capacities are products of equalizer numerators.
+    import networkx as nx
+    from sympy import Matrix, ones
+
+    rng, seen, counts = Random(79467), set(), Counter()
+    archive = [matrix(x) for x in (SEVEN, PRIME, NINE, FLOW, [44, 1, 24, 176, 130, 208, 6, 66])]
+    archive += [circulant(3*r+1, r) for r in (1, 2, 3, 4)]
+    seeds = len(archive)
+    for k in range(attempts):
+        if k % 6 in (3, 4):
+            n = rng.randint(7, 22)
+            a = planted(n, 3, rng) if k % 6 == 3 else complete(circulant(n, 1), 3, rng)
+        else:
+            a = rng.choice(archive).copy()
+            if k % 6 == 5:
+                if len(a) > 18:
+                    continue
+                u, fiber = rng.randrange(len(a)), rng.choice([circulant(4, 1), circulant(7, 2)])
+                a = substitute(a, [fiber if i == u else np.zeros((1, 1), dtype=int)
+                                   for i in range(len(a))])
+                deletions = rng.randint(1, 5)
+            else:
+                if k % 6 != 1 and len(a) < 22:
+                    pad = rng.randrange(1, 4)
+                    a = np.pad(a, ((0, pad), (0, pad)))
+                deletions = rng.randint(1, min(7, int(a.sum())))
+            for i, j in rng.sample(list(zip(*np.nonzero(a))), deletions):
+                a[i, j] = 0
+            a = complete(a, 3, rng)
+        a = reduce_candidate(a, rng)
+        key = a.tobytes()
+        if key in seen or len(a) <= 3 or not hard(a):
+            continue
+        seen.add(key)
+        counts["prime_completions"] += 1
+        m = Matrix(np.eye(len(a), dtype=int) + 3*a)
+        x, den = m.to_DM().solve_den(ones(len(a), 1).to_DM())
+        w = [int(v) * (1 if den > 0 else -1) for v in x.to_Matrix()]
+        if min(w) <= 0:
+            continue
+        counts["positive_equalizers"] += 1
+        divisor = gcd(*w)
+        w = [v//divisor for v in w]
+        assert len(set(m*Matrix(w))) == 1
+        arcs, diagonals = list(zip(*np.nonzero(a))), nonedges(a)
+        graph = nx.DiGraph()
+        demand = [w[i]*w[j] for i, j in arcs]
+        for e, amount in enumerate(demand):
+            graph.add_edge("start", e, capacity=amount)
+        for d, (u, h) in enumerate(diagonals, len(arcs)):
+            graph.add_edge(d, "end", capacity=2*w[u]*w[h])
+        for e, d in square_incidences(arcs, diagonals, a):
+            graph.add_edge(e, len(arcs)+d, capacity=demand[e])
+        if nx.maximum_flow_value(graph, "start", "end") < sum(demand):
+            print("deficient square cut", [sum(int(v) << j for j, v in enumerate(row))
+                                           for row in a], w)
+            raise AssertionError("square matching below total arc demand")
+        archive.append(a)
+        if len(archive) > 60:
+            archive.pop(rng.randrange(seeds, len(archive)))
+    print("square matching", dict(counts), flush=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stress", action="store_true")
+    parser.add_argument("--square-stress", action="store_true")
     args = parser.parse_args()
     check_nine()
     check_harmonic_repair()
@@ -258,3 +363,5 @@ if __name__ == "__main__":
     if args.stress:
         search(92663, 5000)
         search(95359, 7500)
+    if args.square_stress:
+        square_search(7000)

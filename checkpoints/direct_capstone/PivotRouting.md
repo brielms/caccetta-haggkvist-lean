@@ -181,6 +181,48 @@ $i\to i+k$ can take the ordered diagonal $(i,i+k+r)$. This is a
 bijection onto the ordered nonedges, so every unordered capacity is met
 exactly at every degree.
 
+## All squares through one diagonal admit an exact scalar test
+
+Fix a nonedge $\{u,h\}$ and write $X=N^+(u)\cap N^-(h)$,
+$Y=N^+(h)\cap N^-(u)$. Both sides are nonempty. Every $x\in X$ and
+$y\in Y$ gives a square $u\to x\to h\to y\to u$, so all of $X\times Y$
+consists of nonedges. Set $a=w_u$, $b=w_h$, $x=w(X)$ and $y=w(Y)$.
+
+**Theorem.** All arcs of these squares can be paid using just their
+central diagonal and the diagonals in $X\times Y$ **if and only if**
+
+$$
+2(ab+xy)\ \ge\ (a+b)(x+y). \tag{6}
+$$
+
+Necessity is total capacity. For sufficiency, take any nonempty subset
+of the arcs, and mark a vertex of $X$ or $Y$ if either of its two arcs
+is selected. Write $r,z$ for the marked masses in $X,Y$. The selected
+arcs cost at most $(a+b)(r+z)$. Their available diagonals have capacity
+exactly $2(ab+ry+xz-rz)$ within this family. The difference is bilinear
+on $[0,x]\times[0,y]$, so its minimum is at a corner. The empty corner
+gives $2ab$. At either corner with only one side marked the capacity is
+the full $2(ab+xy)$ and the demand is at most the full demand. At the
+last corner the difference is (6). This pays every Hall cut.
+
+At unit weights the surplus in (6) is $2(|X|-1)(|Y|-1)$, so even
+arbitrarily many overlapping squares through the **same** diagonal are
+covered. At nonuniform weights the same test reads
+$(x-(a+b)/2)(y-(a+b)/2)\ge (a-b)^2/4$.
+On the eight-vertex flat-price control the diagonal $\{0,6\}$ has
+$X=\{5\},Y=\{1\}$. Its square carries demand 12,504,190 against local
+capacity 9,120,154. The global integer flow pays these arcs using
+diagonals from other squares. A proof that combines the local tests
+must permit this transfer.
+
+An exact search at coefficient three also checked 677 distinct labelled
+prime maximal completions with connected nonbipartite nonedge graph.
+Of these, 228 had a strictly positive solution of $(I+3A)w=\mathbf1$.
+Every one of the 228 admitted the global square matching. The search
+solves for the prices over the rationals and clears denominators before
+computing the integer maximum flow. These are finite controls at three.
+The critical coefficient in a hypothetical counterexample is below three.
+
 ## A finite path can discharge the obstruction
 
 **Theorem.** Take any directed path $v_0,\ldots,v_\ell$ with
@@ -299,3 +341,5 @@ $s<3$ regardless of the degree or order.
 Run `python checkpoints/direct_capstone/check_pivot_routing.py` for the
 exact witnesses and path controls, and append `--stress` to repeat the
 two mutation runs at LP comparison tolerance $10^{-7}$.
+The separate flag `--square-stress` repeats the exact square-matching
+search using SymPy and NetworkX.
