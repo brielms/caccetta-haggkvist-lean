@@ -2198,6 +2198,159 @@ theorem literal_CH_of_weighted_Tq
       exact_mod_cast this
     omega
 
+/-! ### Distances in a minimal obstruction -/
+
+private theorem hasWalk_append {V : Type*} {adj : V → V → Prop} {j k : ℕ} {a b c : V}
+    (h : hasWalk adj j a b) (h' : hasWalk adj k b c) : hasWalk adj (j + k) a c := by
+  induction j generalizing a with
+  | zero =>
+    change a = b at h
+    subst a
+    simpa using h'
+  | succ j ih =>
+    obtain ⟨d, had, hdb⟩ := h
+    rw [Nat.succ_add]
+    exact ⟨d, had, ih hdb⟩
+
+/-- Redirect the arcs entering `u` to `v`, and remove `u` with its outgoing arcs. -/
+private def redirectInto {V : Type*} (adj : V → V → Prop) (u v : V)
+    (a b : {i : V // i ≠ u}) : Prop := adj a.1 b.1 ∨ (b.1 = v ∧ adj a.1 u)
+
+private theorem isQFree_redirectInto {V : Type*} {adj : V → V → Prop} {q : ℕ} {u v : V}
+    (hfree : IsQFree adj q) (hfar : ∀ k ≤ q, ¬ hasWalk adj k v u) :
+    IsQFree (redirectInto adj u v) q := by
+  -- Keep the original prefix before the first redirected arc and the suffix after the last.
+  have lift : ∀ (k : ℕ) (a b : {i : V // i ≠ u}), hasWalk (redirectInto adj u v) k a b →
+      hasWalk adj k a.1 b.1 ∨ ∃ i j : ℕ, 1 ≤ i ∧ i + j ≤ k ∧ hasWalk adj i a.1 u ∧ hasWalk adj j v b.1 := by
+    intro k
+    induction k with
+    | zero =>
+      intro a b h
+      exact Or.inl (congrArg Subtype.val h)
+    | succ k ih =>
+      intro a b h
+      obtain ⟨c, hac, hcb⟩ := h
+      rcases hac with hac | ⟨hcv, hau⟩
+      · rcases ih c b hcb with h | ⟨i, j, hi, hij, hcu, hvb⟩
+        · exact Or.inl ⟨c.1, hac, h⟩
+        · exact Or.inr ⟨i + 1, j, by omega, by omega, ⟨c.1, hac, hcu⟩, hvb⟩
+      · have hstep : hasWalk adj 1 a.1 u := ⟨u, hau, rfl⟩
+        rcases ih c b hcb with h | ⟨i, j, hi, hij, _, hvb⟩
+        · exact Or.inr ⟨1, k, by omega, by omega, hstep, hcv ▸ h⟩
+        · exact Or.inr ⟨1, j, by omega, by omega, hstep, hvb⟩
+  intro k hk hkq a h
+  rcases lift k a a h with horig | ⟨i, j, _, hij, hau, hva⟩
+  · exact hfree k hk hkq a.1 horig
+  · exact hfar (j + i) (by omega) (hasWalk_append hva hau)
+
+private theorem sum_change_two {V : Type*} [Fintype V] [DecidableEq V] (f g : V → ℝ) {u v : V}
+    (hne : u ≠ v) (h : ∀ i, i ≠ u → i ≠ v → f i = g i) :
+    ∑ i, f i = (∑ i, g i) + (f u - g u) + (f v - g v) := by
+  let S : Finset V := univ.erase u
+  have hv : v ∈ S := mem_erase.mpr ⟨Ne.symm hne, mem_univ _⟩
+  have heq : ∑ i ∈ S.erase v, f i = ∑ i ∈ S.erase v, g i :=
+    sum_congr rfl fun i hi => h i (mem_erase.mp (mem_erase.mp hi).2).1 (mem_erase.mp hi).1
+  have hf := add_sum_erase S f hv
+  have hg := add_sum_erase S g hv
+  have hf' : f u + ∑ i ∈ S, f i = ∑ i, f i := add_sum_erase univ f (mem_univ u)
+  have hg' : g u + ∑ i ∈ S, g i = ∑ i, g i := add_sum_erase univ g (mem_univ u)
+  linarith
+
+/-- Every ordered pair in a minimal fractional obstruction is joined by a walk of length at most `q`. -/
+theorem DirectCHObstruction.exists_short_walk {q m : ℕ} (O : DirectCHObstruction q m) (v u : Fin m) :
+    ∃ k ≤ q, hasWalk O.adj k v u := by
+  classical
+  let _ := O.decAdj
+  by_contra! hfar
+  have huv : u ≠ v := fun h => hfar 0 (Nat.zero_le _) h.symm
+  have hm : 3 ≤ m := by have := O.hq; have := O.hm; omega
+  -- Move all the weight of u onto v. Average their two columns to preserve every row sum against the weights.
+  let A := adjMat O.adj
+  let W := O.x u + O.x v
+  have hW : 0 < W := add_pos (O.hx_pos _) (O.hx_pos _)
+  let z (j : Fin m) := if j = u then 0 else if j = v then W else O.x j
+  let B (i j : Fin m) := if j = v then (A i u * O.x u + A i v * O.x v) / W else A i j
+  have zu : z u = 0 := by simp [z]
+  have zv : z v = W := by simp [z, Ne.symm huv]
+  have zo (j : Fin m) (hu : j ≠ u) (hv : j ≠ v) : z j = O.x j := by simp [z, hu, hv]
+  have hzsum : ∑ i, z i = 1 := by
+    rw [sum_change_two z O.x huv zo, zu, zv, O.hx1]; dsimp [W]; ring
+  have hsq : ∑ i, (z i) ^ 2 = (∑ i, (O.x i) ^ 2) + 2 * O.x u * O.x v := by
+    rw [sum_change_two (fun i => (z i) ^ 2) (fun i => (O.x i) ^ 2) huv (fun i hu hv => by rw [zo i hu hv])]
+    rw [zu, zv]; dsimp [W]; ring
+  have hmv (i : Fin m) : matVec B z i = matVec A O.x i := by
+    unfold matVec
+    rw [sum_change_two (fun j => B i j * z j) (fun j => A i j * O.x j) huv
+      (fun j hu hv => by simp [B, hv, zo j hu hv])]
+    rw [zu, zv]; simp [B, huv, ne_of_gt hW]
+  have hneg : mSubMatForm B q z < 0 := by
+    have hstart : mSubMatForm A q O.x < 0 := O.hneg
+    unfold mSubMatForm at hstart ⊢
+    simp_rw [hmv]
+    rw [hzsum, hsq]; rw [O.hx1] at hstart
+    nlinarith [mul_pos (O.hx_pos u) (O.hx_pos v)]
+  -- The coordinate at u is now zero. Deleting its row and column can only decrease the form.
+  let V := {i : Fin m // i ≠ u}
+  have hcard : Fintype.card V = m - 1 := by simp [V]
+  let D := redirectInto O.adj u v
+  let BS (a b : V) := B a.1 b.1
+  have hbox : ∀ a b, 0 ≤ BS a b ∧ BS a b ≤ adjMat D a b := by
+    intro a b
+    have h01 (j : Fin m) : 0 ≤ A a.1 j ∧ A a.1 j ≤ 1 := by dsimp [A, adjMat]; split_ifs <;> norm_num
+    by_cases hb : b.1 = v
+    · have hnon : 0 ≤ BS a b := by
+        dsimp [BS, B]; rw [ite_eq_left hb]
+        exact div_nonneg
+          (add_nonneg (mul_nonneg (h01 u).1 (O.hx_pos _).le) (mul_nonneg (h01 v).1 (O.hx_pos _).le)) hW.le
+      refine ⟨hnon, ?_⟩
+      by_cases hd : D a b
+      · rw [show adjMat D a b = 1 by simp [adjMat, hd]]
+        dsimp [BS, B]; rw [ite_eq_left hb, div_le_one hW]
+        exact add_le_add (mul_le_of_le_one_left (O.hx_pos _).le (h01 u).2)
+          (mul_le_of_le_one_left (O.hx_pos _).le (h01 v).2)
+      · have hu : ¬ O.adj a.1 u := fun h => hd (Or.inr ⟨hb, h⟩)
+        have hv : ¬ O.adj a.1 v := fun h => hd (Or.inl (by simpa only [hb] using h))
+        simp [BS, B, hb, A, adjMat, hu, hv, hd]
+    · have hsame : D a b ↔ O.adj a.1 b.1 := by simp [D, redirectInto, hb]
+      by_cases he : O.adj a.1 b.1 <;> simp [BS, B, hb, A, adjMat, hsame, he]
+  have hzS : ∑ a : V, z a.1 = 1 := by
+    have he : ∑ a : V, z a.1 = ∑ i ∈ univ.erase u, z i :=
+      sum_bij (fun a _ => a.1) (fun a _ => mem_erase.mpr ⟨a.2, mem_univ _⟩)
+        (fun _ _ _ _ h => Subtype.ext h)
+        (fun i hi => ⟨⟨i, (mem_erase.mp hi).1⟩, mem_univ _, rfl⟩) (fun _ _ => rfl)
+    rw [he, ← hzsum, ← add_sum_erase univ z (mem_univ u), zu, zero_add]
+  have hnn := mSubFracCopos_transport (O.hIH_frac (m - 1) (by omega) (by omega)) hcard D
+    (isQFree_redirectInto O.hfree hfar) BS hbox (fun a => z a.1)
+    (fun a => by
+      by_cases ha : a.1 = v
+      · rw [ha, zv]; exact hW.le
+      · rw [zo a.1 a.property ha]; exact (O.hx_pos _).le) hzS
+  exact (not_lt_of_ge hnn) (lt_of_le_of_lt (mSubMatForm_zero_coord_titu B q (by simpa using hm) zu) hneg)
+
+/-- Each arc in the obstruction has a return walk of exactly `q` steps. -/
+theorem DirectCHObstruction.arc_return {q m : ℕ} (O : DirectCHObstruction q m)
+    {u v : Fin m} (huv : O.adj u v) : hasWalk O.adj q v u := by
+  obtain ⟨k, hk, hw⟩ := O.exists_short_walk v u
+  have he : k = q := by
+    by_contra h
+    exact O.hfree (k + 1) (by omega) (by omega) u ⟨v, huv, hw⟩
+  exact he ▸ hw
+
+/-- The positive-length ball through radius `q` contains every vertex except its center. -/
+theorem DirectCHObstruction.outBall_eq_erase {q m : ℕ} (O : DirectCHObstruction q m) (v : Fin m) :
+    outBall O.adj q v = univ.erase v := by
+  classical
+  ext u
+  simp only [outBall, mem_filter, mem_univ, true_and, mem_erase, and_true]
+  constructor
+  · rintro ⟨k, hk, hkq, hw⟩ rfl
+    exact O.hfree k hk hkq _ hw
+  · intro h
+    obtain ⟨k, hkq, hw⟩ := O.exists_short_walk v u
+    cases k with
+    | zero => exact (h (Eq.symm hw)).elim
+    | succ k => exact ⟨k + 1, by omega, hkq, hw⟩
+
 end
 
 end LeanCH.DirectCapstone
@@ -2213,3 +2366,21 @@ info: 'LeanCH.DirectCapstone.literal_CH_of_weighted_Tq' depends on axioms: [prop
 -/
 #guard_msgs in
 #print axioms LeanCH.DirectCapstone.literal_CH_of_weighted_Tq
+
+/--
+info: 'LeanCH.DirectCapstone.DirectCHObstruction.exists_short_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms LeanCH.DirectCapstone.DirectCHObstruction.exists_short_walk
+
+/--
+info: 'LeanCH.DirectCapstone.DirectCHObstruction.arc_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms LeanCH.DirectCapstone.DirectCHObstruction.arc_return
+
+/--
+info: 'LeanCH.DirectCapstone.DirectCHObstruction.outBall_eq_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms LeanCH.DirectCapstone.DirectCHObstruction.outBall_eq_erase

@@ -23,6 +23,11 @@ Single self-contained Lean 4 module: [`DirectCHCapstone.lean`](DirectCHCapstone.
    - primal (`hdel_v`) and dual (`hdel_rev_v`) single-vertex deletion laws,
    - strict Turán violation `1 - ‖x‖² < q xᵀ A x` (`hturan`).
 
+   Every ordered pair of vertices in this obstruction is joined by a directed walk of at most
+   `q` steps (`DirectCHObstruction.exists_short_walk`). In particular, each arc has a return
+   walk of exactly `q` steps (`arc_return`), and the positive-length ball of radius `q` about
+   each vertex contains every other vertex (`outBall_eq_erase`).
+
 2. **`q`-th Neighborhood Law (`literal_CH_of_weighted_Tq`):**
    ```lean
    theorem literal_CH_of_weighted_Tq
