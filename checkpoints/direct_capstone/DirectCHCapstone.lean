@@ -3527,6 +3527,99 @@ theorem cyclicBlock_line_le_singleton {m q : ℕ} (hq : 2 ≤ q) (w : Fin m → 
 
 end
 
+/-- Keeping one representative per child vertex transports its incoming probability
+bounds whenever each old head's incoming arcs are covered by the assigned child head. -/
+theorem rootMeasure_of_head_fold {V W : Type*} [Fintype V] [Fintype W] {q : ℕ}
+    (D : V → V → Prop) [DecidableRel D] (E : W → W → Prop) [DecidableRel E]
+    (s : W → V) (f : V → W) (hs : ∀ a, f (s a) = a)
+    (cover : ∀ a j, D (s a) j → E a (f j)) (r : W → ℝ)
+    (hr : ∀ a, 0 ≤ r a) (hm : ∑ a, r a = 1)
+    (hc : ∀ j, r j + q * (∑ a, if E a j then r a else 0) ≤ 1) :
+    ∃ p : V → ℝ, (∀ i, 0 ≤ p i) ∧ (∑ i, p i = 1) ∧
+      ∀ j, p j + q * (∑ i, if D i j then p i else 0) ≤ 1 := by
+  classical
+  let p (i : V) := ∑ a, if s a = i then r a else 0
+  refine ⟨p, fun i => sum_nonneg (fun a _ => by split_ifs <;> simp [hr]), ?_, ?_⟩
+  · simp only [p]
+    rw [sum_comm]
+    simpa using hm
+  intro j
+  have hp : p j ≤ r (f j) := calc
+    p j ≤ ∑ a, if a = f j then r a else 0 := by
+      apply sum_le_sum
+      intro a _
+      by_cases h : s a = j
+      · have h' : a = f j := (hs a).symm.trans (congrArg f h)
+        rw [ite_eq_left h, ite_eq_left h']
+      · rw [ite_eq_right h]; split_ifs <;> simp [hr]
+    _ = _ := by simp
+  have heads : (∑ i, if D i j then p i else 0) = ∑ a, if D (s a) j then r a else 0 := calc
+    _ = ∑ i, ∑ a, if s a = i then (if D i j then r a else 0) else 0 := by
+      apply sum_congr rfl
+      intro i _
+      by_cases h : D i j <;> simp [p,h]
+    _ = _ := by rw [sum_comm]; simp
+  have leHead : (∑ a, if D (s a) j then r a else 0) ≤ ∑ a, if E a (f j) then r a else 0 := by
+    apply sum_le_sum
+    intro a _
+    by_cases h : D (s a) j
+    · simp [h, cover a j h]
+    · rw [ite_eq_right h]; split_ifs <;> simp [hr]
+  rw [heads]
+  exact (add_le_add hp (mul_le_mul_of_nonneg_left leHead (Nat.cast_nonneg q))).trans (hc _)
+
+/-- To close literal CH by root probabilities it suffices to construct them on
+q-free bases of directed diameter at most q. Far pairs fold without losing a head bound. -/
+theorem literal_CH_of_diameter_oneSidedBounds
+    (h : ∀ q m : ℕ, 3 ≤ q → 0 < m → ∀ (D : Fin m → Fin m → Prop) [DecidableRel D],
+      IsQFree D q → (∀ i j, ∃ k ≤ q, hasWalk D k i j) → OneSidedBounds q D) :
+    CH.CaccettaHaggkvistConjecture := by
+  classical
+  apply literal_CH_of_oneSidedBounds
+  intro q m hq hm D _ hf
+  have generic (n : ℕ) : ∀ (V : Type) [Fintype V], Fintype.card V = n → 0 < n →
+      ∀ (R : V → V → Prop) [DecidableRel R], IsQFree R q →
+      ∃ p : V → ℝ, (∀ i, 0 ≤ p i) ∧ (∑ i, p i = 1) ∧
+        ∀ j, p j + q * (∑ i, if R i j then p i else 0) ≤ 1 := by
+    induction n using Nat.strong_induction_on with
+    | h n ih =>
+      intro V _ hcard hpos R _ hfree
+      by_cases diam : ∀ i j, ∃ k ≤ q, hasWalk R k i j
+      · let e := Fintype.equivFin V
+        let E (i j : Fin (Fintype.card V)) := R (e.symm i) (e.symm j)
+        have lift (k : ℕ) (i j : V) (hw : hasWalk R k i j) : hasWalk E k (e i) (e j) := by
+          induction k generalizing i with
+          | zero => exact congrArg e hw
+          | succ k ih =>
+            obtain ⟨a, ha, hw⟩ := hw
+            exact ⟨e a, by simpa [E] using ha, ih _ hw⟩
+        have ediam (i j : Fin (Fintype.card V)) : ∃ k ≤ q, hasWalk E k i j := by
+          obtain ⟨k,hk,hw⟩ := diam (e.symm i) (e.symm j)
+          exact ⟨k,hk,by simpa using lift k _ _ hw⟩
+        obtain ⟨r,hr,hc⟩ := h q _ hq (hcard ▸ hpos) E (isQFree_transport e hfree) ediam
+        refine rootMeasure_of_head_fold R E e.symm e e.apply_symm_apply
+          (fun a j ha => by simpa [E] using ha) r hr.1 hr.2 ?_
+        intro j
+        simpa [matVec, adjMat, ite_mul] using hc j
+      · push Not at diam
+        obtain ⟨v,u,far⟩ := diam
+        have ne : v ≠ u := fun eqn => far 0 (Nat.zero_le _) eqn
+        let W := {a : V // a ≠ u}
+        let v' : W := ⟨v,ne⟩
+        let E := redirectInto R u v
+        let f (j : V) : W := if hj : j ≠ u then ⟨j,hj⟩ else v'
+        have hc : Fintype.card W = n-1 := by simp [W,hcard]
+        have hnon : 0 < Fintype.card W := Fintype.card_pos_iff.mpr ⟨v'⟩
+        obtain ⟨r,hr,hm,hbounds⟩ := ih _ (by omega : Fintype.card W < n) W rfl hnon E
+          (isQFree_redirectInto hfree far)
+        refine rootMeasure_of_head_fold R E Subtype.val f (fun a => by simp [f, a.property]) ?_ r hr hm hbounds
+        intro a j ha
+        by_cases hj : j = u
+        · subst j; exact Or.inr ⟨by simp [f,v'], ha⟩
+        · exact Or.inl (by simpa [f,hj] using ha)
+  obtain ⟨p,hp,hs,hb⟩ := generic m (Fin m) (Fintype.card_fin m) hm D hf
+  exact ⟨p,⟨hp,hs⟩,fun j => by simpa [adjMat, matVec, ite_mul] using hb j⟩
+
 end
 
 end LeanCH.DirectCapstone
@@ -3690,3 +3783,9 @@ info: 'LeanCH.DirectCapstone.cyclicBlock_line_le_singleton' depends on axioms: [
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.cyclicBlock_line_le_singleton
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_diameter_oneSidedBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_diameter_oneSidedBounds

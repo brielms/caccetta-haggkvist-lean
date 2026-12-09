@@ -737,6 +737,14 @@ Thus a block-size-independent repair is exactly the capstone's
 `OneSidedBounds` on diameter-bounded bases. The existence of these weights
 for an arbitrary such base remains open.
 
+This bounded-diameter target suffices for literal CH. If $v$ cannot reach
+$u$ in at most $q$ steps, erase $u$ and redirect its incoming arcs to $v$.
+Any new short cycle would yield a short walk from $v$ to $u$. Extend a
+child probability vector by zero at $u$. At the restored head $u$ its
+incoming mass is bounded by that of $v$ in the child. At every surviving
+head its load can only decrease. Induction on order gives the strict Lean
+theorem [literal_CH_of_diameter_oneSidedBounds](DirectCHCapstone.lean).
+
 ### A cut can also close a branch directly
 
 On a weighted vertex set $V$ let $S$ be a nonempty proper child and let
