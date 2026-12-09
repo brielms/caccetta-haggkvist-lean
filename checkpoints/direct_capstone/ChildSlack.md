@@ -53,7 +53,7 @@ g_t(K)\ \ge\ w(K)-v_3(K,w)+(3-s)T(a)+s\sum_{h\in U} w_h\ell_h, \tag{3}
 $$
 where $a$ minimizes the internal price. Each exterior minimum can use its own optimizer. This estimate paid the eight remaining internal-only failures and all 1,176 best-stage inequalities. It was strictly smaller than the full best-stage amount on 105 graphs. At $s=5/2$ it also paid all 1,132 recomputed positive prices with the bonus included.
 
-**Exactness on tight children.** If $w|_K>0$ and $v_3(K,w)=w(K)$, (3) is equality for every parent equalizer. Indeed every child law has nonnegative head slacks and their weighted sum is zero, since even the minimum price is $w(K)$. Thus every law solves $(I+3A_K^\top)b=\mathbf1$. The determinant is one modulo three, so the feasible law is unique. It attains every exterior minimum simultaneously. In particular the conclusion holds for every feasible $r$-out-regular child of order $3r+1$, since summing its head loads already gives $1+3r$.
+**Exactness on tight children.** If $w|_K>0$ and $v_3(K,w)=w(K)$, (3) is equality for every parent equalizer. Indeed every child law has nonnegative head slacks and their weighted sum is zero, since even the minimum price is $w(K)$. Thus every law solves $(I+3A_K^\top)b=\mathbf1$. The determinant is one modulo three, so the feasible law is unique. In Cramer's rule every numerator is also one modulo three, by reduction to the identity matrix with one column replaced by $\mathbf1$. The law is therefore positive at every vertex. It attains every exterior minimum simultaneously, and every head that misses any child vertex supplies a strictly positive credit. In particular the conclusion holds for every feasible $r$-out-regular child of order $3r+1$, since summing its head loads already gives $1+3r$.
 
 The prime circulant on $\mathbb Z/29$ with differences $\{8,10,12,15,18,26,27\}$ separates (3) from keeping the largest missed head. Use unit prices. The graph is strong, maximal 3-free and has connected nonbipartite nonedge graph. At every pivot $K=X$ is the only stage. Its seven vertices have two incoming and two outgoing arcs each inside $K$. The unique law is uniform. Of the fourteen exterior heads, seven are hit by two roots and seven by three, so their *total* missed mass is $9$, while the largest individual miss is $5/7$. The internal-only bound for $3(P_i-d_i)$ is $-6$. One head gives $-27/7$ at every pivot. Equation (3) gives $+21$, the full amount. For the constant balanced mark the corresponding three global bounds are $-957,-5829/7,+609$. The exact support, bottleneck, child law and marked prices are checked in the replay.
 
@@ -128,7 +128,45 @@ $$
 $$
 This use of minimality only invokes unweighted CH on the smaller graph $C$. The real-price reserve (6) uses the different, proper-child certificate hypothesis of the weighted critical reduction.
 
-In the weighted version one pivot with $P_i+e_i\ge2d_i$ suffices at a normalized crossing: $P_i+e_i\le W-w_i-d_i=(s-1)d_i$. Using only the first-stage bound (3), such a pivot existed even among the heaviest vertices of $\{i:e_i\ge d_i\}$ in all 1,176 coefficient-three and all 1,132 coefficient-$5/2$ replays. These data include prices with $W>t$. The unproved step in (8) is to pay the cuts with exclusively cyclic terminal components at one high-indegree pivot. The local reserve and exterior credits above do not yet bound how often distinct pivots need the same component.
+In the weighted version one pivot with $P_i+e_i\ge2d_i$ suffices at a normalized crossing, since $P_i+e_i\le W-w_i-d_i=(s-1)d_i$. Using only the first-stage bound (3), such a pivot existed even among the heaviest vertices of $\{i:e_i\ge d_i\}$ in all 1,176 coefficient-three and all 1,132 coefficient-$5/2$ replays. These data include prices with $W>t$.
+
+## A single budget for all parents of a shared child
+
+Suppose every $i\in B$ points to every $x\in C$, where both sets are nonempty. Then $N^-[B]\cap N^+[C]=\varnothing$. A common vertex would give a loop, a digon, or a triangle. In particular this disjointness holds when several pivots have the same terminal child, and for any nonempty intersection of their children.
+
+**Shared-parent inequality.** Assume $1<s\le3$, write $\delta_i=e_i-d_i$, and suppose the proper reverse children admit coefficient-three certificates. Define
+$$
+J_C=sW-t-s\,w(N^+[C])
+    =sW-2t-(s-1)w(C)-g_t(C).
+$$
+Using only the forward equalizer $w$, one has
+$$
+s\sum_{i\in B} w_i\delta_i+
+\frac{s-1}{2}\left[w(B)^2+\sum_{i\in B}w_i^2\right]
++s\sum_{j=1}^{|B|}w_{i_j}\,w\!\left(V\setminus(N^-[B_j]\cup N^+[C])\right)
++\sum_{j=1}^{|B|} w_{i_j}\gamma_j
+\le J_C w(B). \tag{10}
+$$
+Here $i_1,\ldots,i_{|B|}$ are in decreasing order of $\delta$, $B_j$ is the first $j$ vertices, and the nonnegative $\gamma_j$ is specified below. In particular every prefix of high-indegree parents satisfies $(s-1)w(B_j)+s\delta_{i_j}\le J_C$. At a normalized critical price, $sW-2t=(s-2)W$; each unit of forward child slack $g_t(C)$ reduces the shared budget by one.
+
+**Proof.** Choose any reverse child law $b$ on $B_j$. Its local loads at $s$ are at most one. Each exterior predecessor receives at most $s$ in total. Pricing those heads by the same $w$ shows
+$$
+\gamma_j=w(B_j)+s\,w(N^-(B_j)\setminus B_j)
+  -\sum_{i\in B_j} b_i(w_i+s e_i)\ \ge0.
+$$
+Since $w_i+s e_i=t+s\delta_i$, disjointness gives the exact identity
+$$
+J_C=(s-1)w(B_j)+s\sum_{i\in B_j}b_i\delta_i+\gamma_j
+   +s\,w\!\left(V\setminus(N^-[B_j]\cup N^+[C])\right).
+$$
+Use $\sum b_i\delta_i\ge\delta_{i_j}$, multiply by $w_{i_j}$ and sum over $j$. The equality $2\sum_j w_{i_j}w(B_j)=w(B)^2+\sum_i w_i^2$ gives (10). This also works at larger cutoffs if reverse children pay at that cutoff and the support remains triangle-free.
+
+In the **literal out-regular reduction** there is an integer form requiring only unweighted CH on smaller graphs. Put $h_C=r-|N^+(C)\setminus C|$. A proper reverse child on $B$ has a vertex with internal indegree at most $\lfloor(|B|-1)/3\rfloor$ by minimality. Thus $|N^-[B]|\ge |B|+\min_{i\in B}e_i-\lfloor(|B|-1)/3\rfloor$. The disjoint region $N^+[C]$ has exactly $|C|+r-h_C$ vertices. On a counterexample $n\le3r$ this forces
+$$
+\min_{i\in B}(e_i-r)+|B|-\left\lfloor\frac{|B|-1}{3}\right\rfloor
++|C|-h_C\le r. \tag{11}
+$$
+For example, a child with $|C|-h_C\ge r-1$ can have at most one parent of indegree at least $r$. If $C$ is terminal in a violating $K$, then $h_C\ge h>0$ from (9), because every member of $C$ has its exterior successors in $U$. The replay checks the prefix identity on the full common-parent sets of 239 distinct first-stage cyclic components counted across the coefficient-three graphs, including 45 with several common parents. At $s=5/2$ the counts were 208 and 34. Components are counted once per labelled graph. Equations (10) and (11) control a common child once for the whole family of its parents. What remains in (8) is to combine the charges for **different** cyclic terminal components with partial overlaps, or prove that some high-indegree pivot already pays all its cyclic cuts.
 
 ## Overlapping balanced marks
 

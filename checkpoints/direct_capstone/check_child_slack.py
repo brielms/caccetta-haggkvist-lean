@@ -272,6 +272,48 @@ def discharge(pivots, w, degrees, s, direction, hops):
     return Fraction(nx.maximum_flow_value(graph, "source", "sink"), denominator)-need
 
 
+def shared_component_budget(a, w, s, t, pivots, degrees, incoming):
+    """Check the prefix budget for all common parents of a cyclic terminal component."""
+    components = set()
+    for stages in pivots:
+        k = stages[0]["k"]
+        graph = nx.from_numpy_array(a[np.ix_(k, k)], create_using=nx.DiGraph)
+        for component in nx.attracting_components(graph):
+            if len(component) > 1:
+                components.add(tuple(sorted(k[j] for j in component)))
+    counts = Counter()
+    for c in components:
+        heads = set(c).union(*(set(np.flatnonzero(a[x])) for x in c))
+        parents = [i for i in range(len(w)) if all(a[i, x] for x in c)]
+        parents.sort(key=lambda i: (degrees[i]-incoming[i], i))
+        counts["cyclic child rectangles"] += 1
+        counts["rectangles with multiple parents"] += len(parents) > 1
+        limit = s*sum(w)-t-s*sum(w[x] for x in heads)
+        mass = squares = debt = payments = 0
+        predecessors = set()
+        prefix = []
+        for i in parents:
+            prefix.append(i)
+            mass += w[i]
+            squares += w[i]**2
+            delta = incoming[i]-degrees[i]
+            debt += w[i]*delta
+            predecessors.add(i)
+            predecessors.update(np.flatnonzero(a[:, i]))
+            assert heads.isdisjoint(predecessors)
+            unused = sum(w[x] for x in range(len(w)) if x not in heads and x not in predecessors)
+            reverse = tuple(sum(int(a[h, x]) << j for j, h in enumerate(prefix)) for x in prefix)
+            law, _ = child_minimum(reverse, tuple(w[x] for x in prefix))
+            average = sum(v*(incoming[x]-degrees[x]) for x, v in zip(prefix, law))
+            external = sum(w[x] for x in predecessors-set(prefix))
+            credit = mass+s*external-t-s*average
+            assert average >= delta and credit >= 0
+            assert (s-1)*mass+s*average+s*unused+credit == limit
+            payments += w[i]*(s*unused+credit)
+        assert 2*(s*debt+payments)+(s-1)*(mass**2+squares) <= 2*mass*limit
+    return counts
+
+
 CYCLIC_TEN = [2, 212, 560, 385, 104, 73, 392, 772, 517, 49]
 CAYLEY_29 = frozenset((8, 10, 12, 15, 18, 26, 27))
 
@@ -338,6 +380,7 @@ def replay(q, attempts, seed, coefficient, marks, refunds):
         counts["best full equality"] += scores["full", "best"] == 0
         counts["best trace below full"] += scores["trace", "best"] < scores["full", "best"]
         incoming = [sum(w[j] for j in np.flatnonzero(row)) for row in a.T]
+        counts.update(shared_component_budget(a, w, coefficient, t, pivots, degrees, incoming))
         high = [i for i in range(len(w)) if incoming[i] >= degrees[i]]
         heaviest = max(w[i] for i in high)
         # A first-stage routing at any of these pivots with P_i+e_i >= 2d_i suffices.
