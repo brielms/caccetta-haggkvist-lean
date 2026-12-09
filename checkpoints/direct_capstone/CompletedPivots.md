@@ -4,6 +4,10 @@ Write $M=I+qA$. A probability vector $p$ pays a head $h$ if
 $(M^\top p)_h\le1$. A fair pair gives mass $1/2$ to each end of a nonedge.
 All graph labels below start at zero.
 
+The all-cutoff deletion theorem extends the complete-cut argument to
+arbitrary separators and identifies the arcs that survive in a minimal
+obstruction. [Separator distances and shortest cycles](SeparatorTransport.md)
+
 ## A complete cut gives a pair certificate
 
 **Theorem.** Every strongly connected prime maximal 3-free digraph whose
