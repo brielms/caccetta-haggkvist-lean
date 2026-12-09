@@ -61,7 +61,7 @@ There is a stronger bound for the reached nonneighbors themselves. Write $R_i(K)
 $$
 s\underline r_i(K)=t-\min_{a\in\mathcal C_3(K)}
 \sum_{x\in K}a_x[ w_x+s\,w(N^+(x)\cap X)]
- s\sum_{h\in R_i(K)} w_h\ell_h . \tag{4}
++s\sum_{h\in R_i(K)} w_h\ell_h . \tag{4}
 $$
 For any child law, subtracting its displayed internal price from $t$ gives its average outgoing mass into $R_i(K)$ times $s$. The difference from $s\,w(R_i(K))$ is exactly $s\sum_{h\in R_i(K)} w_h(1-a(S_h))$. Insert the minimizing law and bound each miss below by $\ell_h$. This proves $\underline r_i(K)\le w(R_i(K))$. It also dominates (3) in the stage identity: using the old minimizing law already retains its entire missed mass at heads in $X\setminus K$. All other missed-head bounds are identical.
 
@@ -117,6 +117,8 @@ Both the exterior and internal credits in (7) are strictly positive on a prime m
 At a deficient first stage $\beta>w_i$. Equations (5)–(7) put strictly more mass than $w_i$ in **each** terminal component. This can be summed over the distinct terminal components of one $K$. Components reached from different pivots may overlap. Counting such a component in full for each pivot would overspend it.
 
 ## A cyclic cut sufficient for full CH(3)
+
+[Both sides of the nonneighbors](CyclicPivots.md) gives the joint reverse-block completion, a common-target cut and the prime one-pivot obstruction to omitting the $A,Z,Z$ triangle constraint.
 
 There is a way to isolate the cyclic case directly for the literal, unweighted statement. Take an order-minimal counterexample and trim to $r$ arcs out of each vertex. Choose a pivot $i$ of indegree $e_i\ge r$, which exists by averaging. If $e_i\ge2r$ then counting $\{i\},X,N^-(i)$ already gives $n\ge3r+1$. Otherwise the following is a sufficient remaining lemma: **at some such pivot**, every nonempty $K\subseteq X$ whose terminal components all have size greater than one satisfies
 $$
