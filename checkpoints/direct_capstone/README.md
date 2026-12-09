@@ -31,6 +31,40 @@ Single self-contained Lean 4 module: [`DirectCHCapstone.lean`](DirectCHCapstone.
    ```
    Proving `w(B_q(v) \ {v}) ≥ q · w(N⁺(v))` for some `v` in every `q`-free digraph immediately closes full literal `CH` for all `q ≥ 2, r ≥ 1`.
 
+## The closed minimum-outdegree route at cutoff three
+
+Let $A$ be the adjacency matrix of a nonempty oriented graph (rows point to heads), and put
+ $C=A^T+B_2$, where $B_2$ indicates directed distance exactly two. The proposed closed inequality
+asks whether every pair of vectors $0\le z\le w$ with $Aw+z\ge\mathbf1$ satisfies
+$\max_i(Cw+2z)_i\ge2$.
+
+For a fixed graph, the exact LP dual asks for probability vectors $p,\lambda$ satisfying **both**
+
+$$
+C^T p\ge 2A^T\lambda,\qquad (C^T+2I)p\ge 2(A^T+I)\lambda .
+$$
+
+To see this, write $w=s+z$ and minimize $t$ subject to
+$Cs+(C+2I)z\le t\mathbf1$, $As+(A+I)z\ge\mathbf1$, and $s,z\ge0$.
+The two inequalities are the dual constraints for $s$ and $z$.
+The dual multiplier of the first primal constraint has mass one. At a dual objective of at least
+two the covering multiplier can be scaled down to mass two and written as $2\lambda$.
+Conversely these multipliers certify a lower bound of two by summing the primal inequalities.
+
+**An exact obstruction to reusing an arbitrary open-case certificate.** On the directed four-cycle
+$0\to1\to2\to3\to0$, take $p=e_0$ and $\lambda=(e_1+e_2)/2$.
+The first dual inequality is equality in every coordinate. Set $w=(1,1,0,1)$ and
+$z=(0,1,0,0)$. Every vertex has covering weight exactly one, while the four scores
+$Cw+2z$ are $(1,4,2,1)$. The vertex selected by $p$ scores only one.
+No change of $\lambda$ can preserve this $p$ and certify the closed bound.
+
+In fact, on every directed cycle of length at least four, summing the first dual inequality
+forces coordinatewise equality (both sides have mass two). The second then gives
+$p\ge\lambda$, hence $p=\lambda$. With cyclic indices the first equality now reads
+$2p_i=p_{i+2}+p_{i-1}$. At a maximum, the predecessor must attain the same maximum, so
+$p$ is uniform. Uniform weights do certify the closed bound on these cycles. The first dual
+inequality alone remains sufficient for the CH application with $z=0$.
+
 ## Quick Compile Check
 
 ```bash
