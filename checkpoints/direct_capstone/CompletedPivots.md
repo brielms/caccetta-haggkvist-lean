@@ -10,7 +10,7 @@ All graph labels below start at zero.
 nonedge graph is disconnected has a mixture of fair pairs paying every head.
 Arcs inside either side of the cut are allowed. At cutoff $q\ge4$, the
 nonedge graph of every strongly connected $q$-free digraph of order at least
-two is connected.
+two has vertex connectivity at least $q-2$. This bound is sharp.
 
 **Proof for three.** Split the components of the nonedge graph into two
 nonempty parts $K,L$. Every cross pair is adjacent. Put $R_{ij}=1$ when
@@ -45,11 +45,18 @@ row points to $h$. The head load at $h$ is bounded by the one at $i$.
 For $h\in L$, take a maximal column containing its column and apply the
 same comparison. The pairs used on the core remain nonedges in the full graph.
 
-**Proof for larger cutoffs.** A strong graph with a complete cross cut has a
-directed cycle crossing the cut. On a shortest such cycle of length at least
-five there are nonconsecutive vertices on opposite sides. Their cross chord,
-in either direction, gives a shorter directed cycle crossing the cut. Thus
-some crossing cycle has length at most four.
+**Proof for larger cutoffs.** Suppose deleting $T$ disconnects the nonedge
+graph. Split the remaining vertices into nonempty sides $K,L$ with every
+cross pair adjacent. Any cross arc belongs to a directed cycle by strong
+connectivity. On a shortest directed cycle meeting both sides, every pair
+with one vertex in $K$ and one in $L$ is consecutive. A cross chord in
+either direction would give a shorter cycle still meeting both sides.
+Consequently at most two cycle vertices lie on each side. If there are two
+on both sides, those four vertices already use both cyclic neighbors of
+each other across the cut, and the cycle has length four. Otherwise at
+most three cycle vertices lie outside $T$. The cycle has length at least
+$q+1\ge5$, so $|T|\ge q-2$. On the directed $(q+1)$-cycle, deleting the
+$q-2$ nonneighbors of any vertex isolates it in the nonedge graph.
 
 For a nonbipartite prime example, take cross rows $001,010,101$, add all
 strict row and column comparisons in the directions above, and use uniform

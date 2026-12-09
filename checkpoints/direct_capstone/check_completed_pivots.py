@@ -212,6 +212,18 @@ def check_join_core(a):
     return True
 
 
+def check_sharp_separators():
+    for q in range(4, 9):
+        a = circulant(q + 1, 1)
+        holes = 1 - np.eye(len(a), dtype=int) - a - a.T
+        for removed in combinations(range(len(a)), q - 3):
+            keep = sorted(set(range(len(a))) - set(removed))
+            assert connected_components(csr_matrix(holes[np.ix_(keep, keep)]), directed=False)[0] == 1
+        keep = np.flatnonzero(holes[0] == 0)
+        assert len(a) - len(keep) == q - 2
+        assert connected_components(csr_matrix(holes[np.ix_(keep, keep)]), directed=False)[0] > 1
+
+
 def blocks(a, i):
     x, y = np.flatnonzero(a[i]), np.flatnonzero(a[:, i])
     z = [j for j in range(len(a)) if j != i and not (a[i, j] or a[j, i])]
@@ -398,6 +410,7 @@ if __name__ == '__main__':
     check_hall_deficits()
     check_harmonic_marginal()
     check_join_example()
+    check_sharp_separators()
     print("Exact arc, pair, harmonic and join checks passed.")
     for name, graph in panel():
         check_support(graph, 3, prime=False)
