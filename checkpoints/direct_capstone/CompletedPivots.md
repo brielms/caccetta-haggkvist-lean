@@ -121,7 +121,7 @@ Allow the distribution $(a+b)/2$ from each diagonal to enter the mixture
 independently. It still consists entirely of fair pairs, and different
 diagonals can now put different total mass on the two bipartite parts. Write
 $g_w(S)=\min_{a\in\mathcal C(D[S])}\sum_{i\in S}a_i(w_i+3(Aw)_i)$.
-The precise sufficient inequality left by this repair is
+This would give a certificate whenever
 
 $$
 \min_{s\not\sim v,\ s\ne v}
@@ -130,10 +130,72 @@ $$
 \qquad(w\in\Delta).
 $$
 
-The four-block construction already bounds all heads in the two closed in-neighborhoods. Establishing the displayed inequality for general prices on
-connected nonedge graphs remains open. The test uses only the two proper
-return sets as suppliers and lets their selected roots see their full parent
-neighborhoods.
+**A nine-vertex obstruction and a repair.** The displayed inequality fails
+on the strong prime maximal graph with outgoing masks
+$(26,28,264,48,96,192,132,263,25)$. Use prices
+$(0,0,1039,882,528,588,646,568,594)$ of total 4845. The minimum sum of the
+two child prices is 9697, above the budget 9690. The only affordable
+pairs are $\{0,5\}$ and $\{5,8\}$. On the diagonal $\{3,7\}$ the two return
+sets are $\{5\}$ and the tight directed cycle $0\to1\to2\to8\to0$.
+The cycle forces uniform conditional mass, so the two expensive partners
+must also receive weight. For the other diagonals, every child except the
+three-vertex path $8\to0\to1$ has a universal sink. On that path the child
+simplex has vertices $(0,0,1),(1/3,0,2/3),(2/7,1/7,4/7)$ in path order.
+These facts give the stated minimum by exact enumeration.
+
+Keep the local certificate on either one of $X,Y$ and allow a free endpoint
+in the other. The two endpoints are still nonadjacent. For a normalized price
+write $m_w(S)=\min_{j\in S}c_j$. The repaired sufficient inequality is
+
+$$
+\min_{s\not\sim v,\ s\ne v}
+  \min\{g_w(X)+m_w(Y),\ m_w(X)+g_w(Y)\}\le2.
+$$
+
+There is an especially simple admissible pair when one chosen endpoint is
+a sink of its own return set. Its point mass is then an internal certificate.
+On the nine-vertex example, mix the following seven pairs equally.
+
+$$
+\{0,5\},\quad \{2,4\},\quad \{2,5\},\quad \{3,6\},\quad
+\{3,7\},\quad \{4,7\},\quad \{6,8\}.
+$$
+
+Each pair has a witnessing square with a sink on at least one side. The
+maximum head load of the mixture is exactly one. In a separate graph
+mutation search this same restriction sufficed on 1,745 prime completions.
+On 892 of those graphs it excluded at least one nonedge. The inequality
+above remains open in general.
+
+**The complete-cut proof supplies these pairs.** Within the binary game on
+the independent sets $U,V$ from the first theorem, successively remove
+dominated or duplicate pure strategies. A minimizing row contained in another
+row can replace the larger one; a maximizing column containing another
+column can replace the smaller one. Optimal strategies extend by zero in
+reverse elimination order, since each removed strategy has a retained
+dominator when it is removed. The game value stays strictly between zero
+and one. The bipartite game and its atom-capping argument on the remaining
+matrix therefore give optimal strategies with atoms at most $1/2$ and the
+same bounds at removed opponent strategies.
+
+Any two remaining rows are now distinguished in both directions by remaining
+columns. They occur on opposite corners with these two columns as the other
+diagonal. Those columns have no outgoing arcs in $L$, so both return sets
+lie in $K$. The two rows have no outgoing arcs in $K$, making each a sink
+of its respective return set, even in the full graph. The column argument is
+the same. Thus the fair pairs used by the bipartite construction are
+admissible even with the sink restriction.
+
+**A connected case.** If the nonedge graph is bipartite, the original graph
+is the union of two transitive cliques $K,L$. In a strong 3-free graph their
+sinks $s,v$ are nonadjacent. For example, $s\to v$ would make any outgoing
+arc of $v$ return through $K$ to $s$ in a triangle. Every successor of $s$
+lies in $L$ and points to $v$. Choose the last such successor $x$ in $L$.
+Choose $y$ similarly among the successors of $v$ in $K$. No successor of
+$x$ lies in $K$, since it would point to $s$ and make a triangle. Likewise
+every successor of $y$ lies in $K$. The square $s\to x\to v\to y\to s$
+satisfies the orbit lemma below. Its uniform distribution pays all heads.
+Both of its diagonals have a witnessing square with sink endpoints.
 
 ## Fixed pivots and an all-cutoff repair
 
@@ -235,8 +297,9 @@ Of 134 prime completions, five failed every fixed four-part pivot and 52
 failed every $X,Z$-only pivot. Pooling out-neighborhood children across all
 pivots succeeded on all 540 prime completions tested for that variant. In a
 separate sample, 11 of 116 prime completions failed the equal four-block
-return-path mixtures. The independently weighted return-set mixtures
-succeeded on all 488 prime completions tested. The named controls include
+return-path mixtures. Keeping both child laws succeeded on all 488 prime
+completions in that sample before the targeted mutation found the exact
+nine-vertex witness above. The named controls include
 tight circulants, the Fano orientation, the completed eight-vertex prime,
 and the seed-219 completions of CE13 through CE16. Those four CE completions
 have proper modules.

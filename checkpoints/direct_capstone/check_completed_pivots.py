@@ -55,6 +55,18 @@ def nonedges(a):
     return [(i, j) for i, j in combinations(range(len(a)), 2) if not (a[i, j] or a[j, i])]
 
 
+def sink_pairs(a, diagonals):
+    eligible = set()
+    for s, v in diagonals:
+        x = np.flatnonzero(a[s]*a[:, v])
+        y = np.flatnonzero(a[v]*a[:, s])
+        for i in x:
+            for j in y:
+                if not a[i, x].any() or not a[j, y].any():
+                    eligible.add(tuple(sorted((i, j))))
+    return eligible
+
+
 def check_arc_witness():
     a = matrix(PRIME)
     w = np.array(PRICE)
@@ -125,14 +137,58 @@ def check_harmonic_marginal():
     assert np.array_equal(b, np.roll(d, -2)) and np.array_equal(e, np.roll(d, 3))
 
 
-def root_value(a, q, pairs=False):
-    m = np.eye(len(a)) + q*a
-    rows = np.array([(m[i] + m[j])/2 for i, j in nonedges(a)]) if pairs else m
+def check_return_witness():
+    a = matrix([26, 28, 264, 48, 96, 192, 132, 263, 25])
+    w = np.array([0, 0, 1039, 882, 528, 588, 646, 568, 594])
+    check_support(a, 3)
+    costs = w + 3*a @ w
+
+    def minimum(s):
+        # A universal sink forces the entire child law onto itself.
+        for j in s:
+            if all(i == j or a[i, j] for i in s):
+                return Fraction(int(costs[j]))
+        if set(s) == {0, 1, 2, 8}:
+            child = a[np.ix_(s, s)]
+            assert np.all(child.sum(axis=1) == 1) and np.all(child.sum(axis=0) == 1)
+            return Fraction(int(sum(costs[s])), 4)
+        assert set(s) == {8, 0, 1}
+        assert np.array_equal(a[np.ix_([8, 0, 1], [8, 0, 1])],
+                              [[0, 1, 0], [0, 0, 1], [0, 0, 0]])
+        last, middle, first = map(int, costs[[1, 0, 8]])
+        return min(Fraction(last), Fraction(first + 2*last, 3),
+                   Fraction(2*first + middle + 4*last, 7))
+
+    bounds, diagonals = [], nonedges(a)
+    for s, v in diagonals:
+        x = np.flatnonzero(a[s]*a[:, v])
+        y = np.flatnonzero(a[v]*a[:, s])
+        bounds.append(minimum(x) + minimum(y))
+    assert min(bounds) == 9697 > 2*sum(w) == 9690
+    assert [(i, j) for i, j in diagonals if costs[i] + costs[j] <= 2*sum(w)] == [(0, 5), (5, 8)]
+    eligible = sink_pairs(a, diagonals)
+    pairs = [(0, 5), (2, 4), (2, 5), (3, 6), (3, 7), (4, 7), (6, 8)]
+    counts = np.zeros(len(a), dtype=int)
+    for i, j in pairs:
+        assert (i, j) in eligible
+        counts[[i, j]] += 1
+    assert max(counts + 3*a.T @ counts) == sum(counts) == 14
+
+
+def row_value(rows):
+    if not len(rows):
+        return float('inf')
     k = len(rows)
-    res = linprog(np.r_[np.zeros(k), 1], A_ub=np.c_[rows.T, -np.ones(len(a))],
-                  b_ub=np.zeros(len(a)), A_eq=[np.r_[np.ones(k), 0]], b_eq=[1])
+    heads = rows.shape[1]
+    res = linprog(np.r_[np.zeros(k), 1], A_ub=np.c_[rows.T, -np.ones(heads)],
+                  b_ub=np.zeros(heads), A_eq=[np.r_[np.ones(k), 0]], b_eq=[1])
     assert res.success, res.message
     return res.fun
+
+
+def root_value(a, q, pairs=False):
+    m = np.eye(len(a)) + q*a
+    return row_value(np.array([(m[i] + m[j])/2 for i, j in nonedges(a)]) if pairs else m)
 
 
 def family_value(a, q, families):
@@ -170,14 +226,18 @@ def child_value(a, q, sets):
     return family_value(a, q, [(s,) for s in sorted({tuple(sorted(s)) for s in sets if len(s)})])
 
 
-def return_value(a, four_blocks=False):
+def return_value(a, four_blocks=False, free_endpoint=False):
     families = set()
     for s, v in nonedges(a):
         x = tuple(np.flatnonzero(a[s] * a[:, v]))
         y = tuple(np.flatnonzero(a[v] * a[:, s]))
         assert x and y and not a[np.ix_(x, y)].any() and not a[np.ix_(y, x)].any()
-        family = (x, y, (s,), (v,)) if four_blocks else (x, y)
-        families.add(tuple(sorted(family)))
+        if free_endpoint:
+            families.update(tuple(sorted((x, (j,)))) for j in y)
+            families.update(tuple(sorted((y, (i,)))) for i in x)
+        else:
+            family = (x, y, (s,), (v,)) if four_blocks else (x, y)
+            families.add(tuple(sorted(family)))
     return family_value(a, 3, sorted(families))
 
 
@@ -193,6 +253,21 @@ def check_join_example():
     p = np.zeros(6, dtype=int)
     p[minimal + [3+j for j in maximal]] = 1
     assert np.max(p + 3*a.T @ p) == p.sum()
+
+
+def check_two_cliques():
+    a = matrix([102, 228, 200, 464, 483, 68, 128, 256, 33])
+    check_support(a, 3)
+    holes = 1 - np.eye(len(a), dtype=int) - a - a.T
+    assert connected_components(csr_matrix(holes), directed=False)[0] == 1
+    for clique in ([0, 1, 2, 5, 6], [3, 4, 7, 8]):
+        assert not holes[np.ix_(clique, clique)].any()
+    orbit = np.array([6, 7, 8, 5])
+    for u, j in zip(orbit, np.roll(orbit, -1)):
+        assert a[u, j] and all(v == j or a[v, j] for v in np.flatnonzero(a[u]))
+    p = np.zeros(len(a), dtype=int)
+    p[orbit] = 1
+    assert max(p + 3*a.T @ p) == sum(p)
 
 
 def check_join_core(a):
@@ -335,6 +410,35 @@ def search_returns():
     print("return paths", dict(counts))
 
 
+def search_sink_pairs():
+    rng, seen, archive, counts = Random(54974), set(), [], Counter()
+    for k in range(3500):
+        if k % 7 < 3 or not archive:
+            n = rng.randint(7, 20)
+            a = planted(n, 3, rng) if k % 2 else complete(circulant(n, 1), 3, rng)
+        else:
+            a = mutate(rng.choice(archive)[1], 3, rng)
+        if a.tobytes() in seen:
+            continue
+        seen.add(a.tobytes())
+        if not is_prime(a):
+            continue
+        possible = nonedges(a)
+        eligible = sink_pairs(a, possible)
+        m = np.eye(len(a)) + 3*a
+        value = row_value(np.array([(m[i] + m[j])/2 for i, j in eligible]))
+        counts['prime'] += 1
+        counts['some_excluded'] += int(len(eligible) < len(possible))
+        if value > 1 + 1e-7:
+            counts['sink_above_one'] += 1
+            counts['free_endpoint_above_one'] += int(return_value(a, free_endpoint=True) > 1 + 1e-7)
+        score = (min(value, 2) if k % 2 else 1-len(eligible)/len(possible)) + rng.random()*.09
+        archive.append((score, a))
+        if len(archive) > 35:
+            archive.pop(min(range(len(archive)), key=lambda i: archive[i][0]))
+    print("sink and free endpoint", dict(counts))
+
+
 def arc_search():
     """Optimize positive prices, then check a negative margin with integer arithmetic."""
     originals = matrix(PRIME)[:-1, :-1]
@@ -409,7 +513,9 @@ if __name__ == '__main__':
     check_pair_gap()
     check_hall_deficits()
     check_harmonic_marginal()
+    check_return_witness()
     check_join_example()
+    check_two_cliques()
     check_sharp_separators()
     print("Exact arc, pair, harmonic and join checks passed.")
     for name, graph in panel():
@@ -421,5 +527,6 @@ if __name__ == '__main__':
             search_pairs(*settings)
         search_pivots()
         search_returns()
+        search_sink_pairs()
     if args.arc_search:
         arc_search()
