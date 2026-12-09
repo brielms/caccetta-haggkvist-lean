@@ -3932,6 +3932,108 @@ theorem literal_CH_of_degreeWindowNeighborhoodSum
   have hmod := Nat.mod_lt (n + r - 1) hr
   omega
 
+/-- Every missing reverse arc already has a return walk short enough to forbid its insertion. -/
+def ShortReturnComplete {V : Type*} (D : V → V → Prop) (q : ℕ) : Prop :=
+  ∀ i j, D j i ∨ ∃ k < q, hasWalk D k i j
+
+private def addArc {V : Type*} (D : V → V → Prop) (a b i j : V) : Prop :=
+  D i j ∨ (i = a ∧ j = b)
+
+private theorem split_first_added_arc {V : Type*} {D : V → V → Prop} {a b i j : V}
+    {k : ℕ} (hw : hasWalk (addArc D a b) k i j) :
+    hasWalk D k i j ∨ ∃ s t, s + t + 1 = k ∧
+      hasWalk D s i a ∧ hasWalk (addArc D a b) t b j := by
+  induction k generalizing i with
+  | zero => exact Or.inl hw
+  | succ k ih =>
+    obtain ⟨v, head, tail⟩ := hw
+    rcases head with old | ⟨rfl, rfl⟩
+    · rcases ih tail with path | ⟨s, t, hlen, pre, post⟩
+      · exact Or.inl ⟨v, old, path⟩
+      · exact Or.inr ⟨s + 1, t, by omega, ⟨v, old, pre⟩, post⟩
+    · exact Or.inr ⟨0, k, by omega, rfl, tail⟩
+
+private theorem isQFree_addArc {V : Type*} {D : V → V → Prop} {a b : V} {q : ℕ}
+    (hf : IsQFree D q) (hfar : ¬ ∃ k < q, hasWalk D k b a) : IsQFree (addArc D a b) q := by
+  intro k hk hq i hw
+  rcases split_first_added_arc hw with old | ⟨s,t,hlen,pre,post⟩
+  · exact hf k hk hq i old
+  · have back := hasWalk_append post (hasWalk_mono (fun _ _ h => Or.inl h : ∀ x y, D x y →
+        addArc D a b x y) pre)
+    rcases split_first_added_arc back with path | ⟨u,v,hshort,path,_⟩
+    · exact hfar ⟨t+s, by omega, path⟩
+    · exact hfar ⟨u, by omega, path⟩
+
+/-- Complete a finite q-free support on its original vertices. A short walk persists when
+later arcs are inserted, so a single pass over all ordered pairs suffices. -/
+theorem exists_shortReturnComplete {V : Type*} [Fintype V] {q : ℕ} (D : V → V → Prop)
+    (hf : IsQFree D q) : ∃ E : V → V → Prop, (∀ i j, D i j → E i j) ∧
+      IsQFree E q ∧ ShortReturnComplete E q := by
+  classical
+  have fill (S : Finset (V × V)) : ∃ E : V → V → Prop, (∀ i j, D i j → E i j) ∧
+      IsQFree E q ∧ ∀ z ∈ S, E z.2 z.1 ∨ ∃ k < q, hasWalk E k z.1 z.2 := by
+    induction S using Finset.induction_on with
+    | empty => exact ⟨D, fun _ _ h => h, hf, by simp⟩
+    | @insert z S _ ih =>
+      obtain ⟨E, extD, free, doneS⟩ := ih
+      by_cases covered : E z.2 z.1 ∨ ∃ k < q, hasWalk E k z.1 z.2
+      · exact ⟨E, extD, free, fun y hy => (mem_insert.mp hy).elim
+          (fun h => h ▸ covered) (doneS y)⟩
+      · let F := addArc E z.2 z.1
+        have extE (i j : V) (h : E i j) : F i j := Or.inl h
+        refine ⟨F, fun i j h => extE i j (extD i j h),
+          isQFree_addArc free (fun h => covered (Or.inr h)), ?_⟩
+        intro y hy
+        rcases mem_insert.mp hy with rfl | hy
+        · exact Or.inl (Or.inr ⟨rfl,rfl⟩)
+        · rcases doneS y hy with arc | ⟨k,hk,walk⟩
+          · exact Or.inl (extE _ _ arc)
+          · exact Or.inr ⟨k,hk,hasWalk_mono extE walk⟩
+  obtain ⟨E, extD, free, doneE⟩ := fill univ
+  exact ⟨E, extD, free, fun i j => doneE (i,j) (mem_univ _)⟩
+
+theorem neighborhood_eq_erase_of_shortReturnComplete {V : Type*} [Fintype V] [DecidableEq V]
+    {q : ℕ} (hq : 0 < q) (D : V → V → Prop) [DecidableRel D]
+    (hf : IsQFree D q) (hc : ShortReturnComplete D q) (i : V) :
+    outBall D (q - 1) i ∪ inN D i = univ.erase i := by
+  ext j
+  simp only [mem_union, outBall, mem_filter, mem_univ, true_and, mem_inN, mem_erase, and_true]
+  constructor
+  · rintro (⟨k, hk, hle, walk⟩ | arc) heq <;> subst j
+    · exact hf k hk (by omega) i walk
+    · exact hf 1 (by decide) hq i ⟨i, arc, rfl⟩
+  · intro hne
+    rcases hc i j with arc | ⟨k,hk,walk⟩
+    · exact Or.inr arc
+    · cases k with
+      | zero => exact (hne (Eq.symm (show i = j from walk))).elim
+      | succ k => exact Or.inl ⟨k+1, by omega, by omega, walk⟩
+
+/-- The unrestricted weighted neighborhood row test on completed supports is exactly literal CH. -/
+theorem literal_CH_iff_shortReturnComplete_neighborhood :
+    CH.CaccettaHaggkvistConjecture ↔ ∀ q m : ℕ, 3 ≤ q →
+      ∀ (D : Fin m → Fin m → Prop) [DecidableRel D], IsQFree D q → ShortReturnComplete D q →
+      ∀ w : Fin m → ℕ, 0 < ∑ i, w i → ∃ i, 0 < w i ∧
+        q * (∑ j ∈ outN D i, w j) ≤ ∑ j ∈ outBall D (q - 1) i ∪ inN D i, w j := by
+  rw [literal_CH_iff_oneSided_integer]
+  constructor
+  · intro root q m hq D _ hf hc w hw
+    obtain ⟨i,hi,good⟩ := root q m hq D hf w hw
+    refine ⟨i,hi,?_⟩
+    rw [neighborhood_eq_erase_of_shortReturnComplete (by omega) D hf hc]
+    have := Finset.sum_erase_add univ w (mem_univ i)
+    omega
+  · intro root q m hq D _ hf w hw
+    classical
+    obtain ⟨E,extD,free,complete⟩ := exists_shortReturnComplete D hf
+    obtain ⟨i,hi,good⟩ := root q m hq E free complete w hw
+    rw [neighborhood_eq_erase_of_shortReturnComplete (by omega) E free complete] at good
+    have sub : outN D i ⊆ outN E i := fun _ hj => mem_outN.mpr (extD _ _ (mem_outN.mp hj))
+    have load := Nat.mul_le_mul_left q (Finset.sum_le_sum_of_subset_of_nonneg (f := w) sub
+      (fun _ _ _ => Nat.zero_le _))
+    have := Finset.sum_erase_add univ w (mem_univ i)
+    exact ⟨i,hi,by omega⟩
+
 end
 
 end LeanCH.DirectCapstone
@@ -4119,3 +4221,9 @@ info: 'LeanCH.DirectCapstone.literal_CH_of_degreeWindowNeighborhoodSum' depends 
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH_of_degreeWindowNeighborhoodSum
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_iff_shortReturnComplete_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_iff_shortReturnComplete_neighborhood
