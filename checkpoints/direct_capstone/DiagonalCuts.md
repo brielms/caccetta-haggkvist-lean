@@ -126,6 +126,8 @@ w_i+s\,w(D_i(K_0))+g_w(K_0)
 $$
 Indeed the left side is exactly $s w(R_i(K_0))-(s-1)w(K_0)$; now use the stage rate. The child slack $g_w$ is zero for singletons and strictly positive on proper sets of size at least two at the first critical coefficient. The analogous inequalities hold at the reverse pivots. The unproved step is to bound at least one of the two weighted sums of local deficits by $R-E$, using these stage constraints. In the forward orientation that sum is $\sum_i p_i(d_i-P_i^+)$. Pivots with excess throughput contribute with their full negative sign.
 
+[A single equalizer and quantitative child slack](ChildSlack.md) gives the forward-only cutoff test, the exact child-price decomposition and the audits of individual deficit payments.
+
 ## What a closed arc cut tells the proper children
 
 Use ordered diagonal sets, or include both orientations of each unordered diagonal. Let $Z=\Gamma(L)$ and $B$ be the relation of marked arcs. Every directed two-step walk on which either step is marked has its endpoints in $A\cup Z$. In particular $BA\cup AB\subseteq A\cup Z$ in Boolean relation notation. Conversely all eligible diagonals of an arc satisfying the two endpoint inclusions lie in $Z$. A minimizing cut with positive arc masses contains every such arc, since adding one strictly reduces its surplus.

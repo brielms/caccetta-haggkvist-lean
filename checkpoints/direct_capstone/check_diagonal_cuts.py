@@ -306,11 +306,12 @@ def balanced_mark_bound(arcs, masses, capacities, allowed):
     return result.fun, result.x[:edges]
 
 
-def successor_amount(a, pivot, w, reserve_heads=False):
-    """Test the full row, remove its largest minimum-ratio set, and test again."""
+def successor_stages(a, pivot, w, reserve_heads=False, eligible=None):
+    """Yield the surviving sources, largest minimizing subset, and exact Hall rate."""
     successors = [int(j) for j in np.flatnonzero(a[pivot])]
     holes = {h for h in range(len(a)) if h != pivot and not (a[pivot, h] or a[h, pivot])}
-    returns = [{h for h in holes if a[j, h]} for j in successors]
+    returns = ([{h for h in holes if a[j, h]} for j in successors] if eligible is None
+               else [eligible[pivot, j] for j in successors])
     weights = [0]
     heads = [set()]
     for mask in range(1, 1 << len(successors)):
@@ -320,7 +321,7 @@ def successor_amount(a, pivot, w, reserve_heads=False):
         weights.append(weights[rest]+w[successors[j]])
         heads.append(heads[rest] | returns[j])
     remaining = len(weights)-1
-    best, previous = Fraction(0), None
+    previous = None
     while remaining:
         minimum, bottleneck = None, 0
         sub = remaining
@@ -333,12 +334,19 @@ def successor_amount(a, pivot, w, reserve_heads=False):
             sub = (sub-1) & remaining
         assert sum(w[h] for h in heads[bottleneck] & holes) == minimum*weights[bottleneck]
         assert previous is None or minimum > previous
-        best = max(best, weights[remaining]*minimum)
+        yield (tuple(j for k, j in enumerate(successors) if remaining & (1 << k)),
+               tuple(j for k, j in enumerate(successors) if bottleneck & (1 << k)), minimum)
         if reserve_heads:
             holes -= heads[bottleneck]
         remaining ^= bottleneck
         previous = minimum
-    return best
+
+
+def successor_amount(a, pivot, w, reserve_heads=False):
+    """Best routable amount among the successive minimum-ratio cuts."""
+    return max((sum(w[j] for j in sources)*rate
+                for sources, _, rate in successor_stages(a, pivot, w, reserve_heads)),
+               default=Fraction(0))
 
 
 def successor_test(a, p, w, reserve_heads=False):
