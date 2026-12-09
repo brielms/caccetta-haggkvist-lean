@@ -3,7 +3,9 @@
 Let $M=I+qA$, and let $H$ be the undirected graph of nonedges. Write
 $v(D)=\min_{p\in\Delta}\max_h(M^\top p)_h$. Throughout, maximal means
 that adding either orientation of any nonedge creates a cycle of length at
-most $q$. The following reductions apply at every $q\ge3$.
+most $q$. The following reductions apply at every $q\ge3$. The marked
+square rule, exact witnesses and search results are in the companion note.
+[Return budgets and stationary trajectories](ReturnBudgets.md)
 
 ## Every indispensable arc lies on an induced shortest cycle
 
@@ -255,6 +257,22 @@ directly. Thus every possible deficient clique has a unique heavy sink,
 and all heavy atoms form a clique in $H$. In particular every positive
 equal-head law satisfying the child hypotheses and $\max_h p_h\le t/4$
 has a fair-pair realization at three as well.
+
+One can keep the entire error term in this calculation. Let $J$ be
+the vertices outside $K\cup T$ that fall strictly between the source
+and sink in their orientation towards $K$. Their relations have a
+single cut by triangle-freeness. Partition the predecessors of $b$
+and $d$ into the common preceding vertices, the clique, $J$, and $T$.
+This gives the identity
+
+$$
+p(T)-p(K)=p(N_H(b))+p(T\cap N^+(b))+p(T\cap N^-(d))+p(J)
+             -\frac{p_b+(q-1)p_d}{q}.
+$$
+
+Thus at three a deficient sink must outweigh the *entire incoming mass*
+$p(N^-(b))=(t-p_b)/3$ of its source. Any of the three explicit additional
+masses can pay the residual. The singleton case has all three equal to zero.
 
 ## An unconditional fair-pair theorem for nearly equal head loads
 
