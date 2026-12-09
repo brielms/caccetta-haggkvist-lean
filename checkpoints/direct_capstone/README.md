@@ -787,6 +787,19 @@ argument applies to a positive weighted sum of slacks because every operation
 uses nonnegative coefficients.
 [Integer algorithm and positive and negative controls](check_deletion_balance.py)
 
+The verifier's `from_graph(rows, q)` constructs its child measures recursively
+from the arcs. A child overload extends by zero: every positive-weight
+vertex keeps the same strict inequality. A positive child measure can be
+returned immediately when its restored head is also covered. Otherwise the
+elimination above combines the deletion candidates. On the eight-vertex
+prime graph this gives $(9,9,3,0,3,6,2,4)$ directly. The same procedure
+returns integer root measures on CE13 through CE16 at cutoffs 3 through 6.
+Lean proves the graph-only alternative in `integer_root_or_supported_overload`
+and the exact equivalence with literal CH in
+[literal_CH_iff_diameter_integer_roots](DirectCHCapstone.lean).
+The unrestricted sign question is whether a $q$-free input can give
+strict overload on the positive support.
+
 ### A cut can also close a branch directly
 
 On a weighted vertex set $V$ let $S$ be a nonempty proper child and let

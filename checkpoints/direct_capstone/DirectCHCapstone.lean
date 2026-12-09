@@ -3704,6 +3704,36 @@ theorem deletion_slack_alternative {m q : ℕ} (D : Fin m → Fin m → Prop) [D
   · exact Or.inl ⟨p,hp,fun j => he j ▸ h j⟩
   · exact Or.inr ⟨p,hp,fun j hj => he j ▸ h j hj⟩
 
+/-- Normalize a positive-mass integer certificate for the incoming head bounds. -/
+theorem oneSidedBounds_of_integer_slack {m q : ℕ} (D : Fin m → Fin m → Prop) [DecidableRel D]
+    (p : Fin m → ℕ) (hp : 0 < ∑ i, p i) (good : ∀ j, 0 ≤ integerIncomingSlack q D p j) :
+    OneSidedBounds q D := by
+  let M : ℝ := (∑ i, p i : ℕ)
+  have hM : 0 < M := by dsimp [M]; exact_mod_cast hp
+  refine ⟨fun i => (p i : ℝ) / M, ⟨fun i => div_nonneg (Nat.cast_nonneg _) hM.le, ?_⟩, ?_⟩
+  · rw [← sum_div, ← Nat.cast_sum]; exact div_self hM.ne'
+  · intro j
+    have natBound : p j + q * (∑ i ∈ inN D j, p i) ≤ ∑ i, p i := by
+      have h := good j; unfold integerIncomingSlack at h; omega
+    have row : (∑ i, adjMat D i j * (p i : ℝ)) = ↑(∑ i ∈ inN D j, p i) := by
+      simp [adjMat,inN,ite_mul,Finset.sum_filter]
+    simp only [matVec, ← mul_div_assoc, ← sum_div, ← add_div, row]
+    apply (div_le_iff₀ hM).mpr
+    rw [one_mul]; dsimp [M]; exact_mod_cast natBound
+
+/-- An incoming overload on its own positive support gives a literal counterexample
+by taking cyclic blocks on the reverse digraph. -/
+theorem not_literal_CH_of_supported_incoming_overload {m q : ℕ} (hq : 0 < q)
+    (D : Fin m → Fin m → Prop) [DecidableRel D] (hf : IsQFree D q)
+    (p : Fin m → ℕ) (hp : 0 < ∑ i, p i) (bad : ∀ j, 0 < p j → integerIncomingSlack q D p j < 0) :
+    ¬ CH.CaccettaHaggkvistConjecture := by
+  apply not_literal_CH_of_oneSided_integer_dual hq (revAdj D) (isQFree_revAdj hf) p hp
+  intro j hj
+  have neg := bad j hj
+  change (↑(∑ i, p i) : ℤ) - ↑(p j + q * ∑ i ∈ inN D j, p i) < 0 at neg
+  change (∑ i, p i) < p j + q * ∑ i ∈ inN D j, p i
+  omega
+
 /-- If every deletion supplies an integer candidate on a q-free graph, a negative
 outcome of the elimination gives an ordinary counterexample on a reverse cyclic lift. -/
 theorem oneSided_or_not_literal_CH_of_deletions {m q : ℕ} (hm : 0 < m) (hq : 0 < q)
@@ -3714,26 +3744,81 @@ theorem oneSided_or_not_literal_CH_of_deletions {m q : ℕ} (hm : 0 < m) (hq : 0
   classical
   rcases deletion_slack_alternative D univ ⟨⟨0,hm⟩,mem_univ _⟩ cand
     (fun u _ => hpos u) (fun u _ => hoff u) with ⟨p,hp,good⟩ | ⟨p,hp,bad⟩
-  · left
-    let M : ℝ := (∑ i, p i : ℕ)
-    have hM : 0 < M := by dsimp [M]; exact_mod_cast hp
-    refine ⟨fun i => (p i : ℝ) / M, ⟨fun i => div_nonneg (Nat.cast_nonneg _) hM.le, ?_⟩, ?_⟩
-    · rw [← sum_div, ← Nat.cast_sum]; exact div_self hM.ne'
-    · intro j
-      have natBound : p j + q * (∑ i ∈ inN D j, p i) ≤ ∑ i, p i := by
-        have h := good j; unfold integerIncomingSlack at h; omega
-      have row : (∑ i, adjMat D i j * (p i : ℝ)) = ↑(∑ i ∈ inN D j, p i) := by
-        simp [adjMat,inN,ite_mul,Finset.sum_filter]
-      simp only [matVec, ← mul_div_assoc, ← sum_div, ← add_div, row]
-      apply (div_le_iff₀ hM).mpr
-      rw [one_mul]; dsimp [M]; exact_mod_cast natBound
-  · right
-    apply not_literal_CH_of_oneSided_integer_dual hq (revAdj D) (isQFree_revAdj hf) p hp
-    intro j _
-    have neg := bad j (mem_univ j)
-    change (↑(∑ i, p i) : ℤ) - ↑(p j + q * ∑ i ∈ inN D j, p i) < 0 at neg
-    change (∑ i, p i) < p j + q * ∑ i ∈ inN D j, p i
-    omega
+  · exact Or.inl (oneSidedBounds_of_integer_slack D p hp good)
+  · exact Or.inr (not_literal_CH_of_supported_incoming_overload hq D hf p hp (fun j _ => bad j (mem_univ j)))
+
+/-- Starting with the arcs alone, integer deletion and restoration produces a full
+root certificate or a strict overload on the positive support of its own weights. -/
+theorem integer_root_or_supported_overload {m : ℕ} (q : ℕ) (hm : 0 < m)
+    (D : Fin m → Fin m → Prop) [DecidableRel D] :
+    (∃ p : Fin m → ℕ, 0 < ∑ i, p i ∧ ∀ j, 0 ≤ integerIncomingSlack q D p j) ∨
+    (∃ p : Fin m → ℕ, 0 < ∑ i, p i ∧ ∀ j, 0 < p j → integerIncomingSlack q D p j < 0) := by
+  classical
+  induction m with
+  | zero => omega
+  | succ n ih =>
+    by_cases hsmall : n = 0
+    · subst n
+      let p : Fin 1 → ℕ := fun _ => 1
+      have mass : 0 < ∑ i, p i := by simp [p]
+      by_cases h : 0 ≤ integerIncomingSlack q D p 0
+      · exact Or.inl ⟨p,mass,fun j => (show j = 0 by omega) ▸ h⟩
+      · exact Or.inr ⟨p,mass,fun j _ => (show j = 0 by omega) ▸ lt_of_not_ge h⟩
+    by_cases bad : ∃ p : Fin (n+1) → ℕ, 0 < ∑ i, p i ∧
+        ∀ j, 0 < p j → integerIncomingSlack q D p j < 0
+    · exact Or.inr bad
+    have child (u : Fin (n+1)) : ∃ a : Fin (n+1) → ℕ, 0 < ∑ i, a i ∧
+        ∀ j, j ≠ u → 0 ≤ integerIncomingSlack q D a j := by
+      let E (i j : Fin n) := D (u.succAbove i) (u.succAbove j)
+      let extend (p : Fin n → ℕ) : Fin (n+1) → ℕ := u.insertNth 0 p
+      have mass (p : Fin n → ℕ) : ∑ i, extend p i = ∑ i, p i := by
+        rw [Fin.sum_univ_succAbove _ u]
+        simp [extend]
+      have load (p : Fin n → ℕ) (i : Fin n) :
+          integerIncomingSlack q D (extend p) (u.succAbove i) = integerIncomingSlack q E p i := by
+        simp only [integerIncomingSlack,mass,extend,Fin.insertNth_apply_succAbove]
+        have eqn : (∑ k ∈ inN D (u.succAbove i), u.insertNth (α := fun _ => ℕ) 0 p k) =
+            ∑ a ∈ inN E i, p a := by
+          simp only [inN,sum_filter]
+          rw [Fin.sum_univ_succAbove _ u]
+          simp [E]
+        rw [eqn]
+      rcases ih (by omega) E with ⟨p,hp,good⟩ | ⟨p,hp,surplus⟩
+      · refine ⟨extend p, (mass p).symm ▸ hp, ?_⟩
+        intro j hj
+        obtain ⟨i,rfl⟩ := Fin.exists_succAbove_eq hj
+        rw [load]; exact good i
+      · exfalso
+        apply bad
+        refine ⟨extend p,(mass p).symm ▸ hp,?_⟩
+        intro j hj
+        have ne : j ≠ u := by intro he; subst j; simp [extend] at hj
+        obtain ⟨i,rfl⟩ := Fin.exists_succAbove_eq ne
+        rw [load]
+        exact surplus i (by simpa [extend] using hj)
+    choose cand hp hc using child
+    rcases deletion_slack_alternative D univ ⟨⟨0,hm⟩, mem_univ _⟩ cand
+      (fun u _ => hp u) (fun u _ => hc u) with good | ⟨p,hp,surplus⟩
+    · exact Or.inl good
+    · exact Or.inr ⟨p,hp,fun j _ => surplus j (mem_univ j)⟩
+
+/-- Exact integer root certificates on the bounded-diameter bases are equivalent to
+literal CH. The necessity uses deletion and integer elimination without an LP oracle. -/
+theorem literal_CH_iff_diameter_integer_roots :
+    CH.CaccettaHaggkvistConjecture ↔ ∀ q m : ℕ, 3 ≤ q → 0 < m →
+      ∀ (D : Fin m → Fin m → Prop) [DecidableRel D], IsQFree D q →
+      (∀ i j, ∃ k ≤ q, hasWalk D k i j) →
+      ∃ p : Fin m → ℕ, 0 < ∑ i, p i ∧ ∀ j, 0 ≤ integerIncomingSlack q D p j := by
+  constructor
+  · intro ch q m hq hm D _ hf _
+    rcases integer_root_or_supported_overload q hm D with good | ⟨p,hp,bad⟩
+    · exact good
+    · exact (not_literal_CH_of_supported_incoming_overload (by omega) D hf p hp bad ch).elim
+  · intro roots
+    apply literal_CH_of_diameter_oneSidedBounds
+    intro q m hq hm D _ hf hd
+    obtain ⟨p,hp,good⟩ := roots q m hq hm D hf hd
+    exact oneSidedBounds_of_integer_slack D p hp good
 
 end
 
@@ -3910,3 +3995,9 @@ info: 'LeanCH.DirectCapstone.oneSided_or_not_literal_CH_of_deletions' depends on
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.oneSided_or_not_literal_CH_of_deletions
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_iff_diameter_integer_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_iff_diameter_integer_roots

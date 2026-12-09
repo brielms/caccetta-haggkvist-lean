@@ -1,6 +1,6 @@
 """Exact integer elimination of one restored-head deficit per candidate."""
 
-from functools import reduce
+from functools import cache, reduce
 from math import gcd
 
 
@@ -54,6 +54,39 @@ def eliminate(rows, q, candidates):
     return 'overload', negative
 
 
+def from_graph(rows, q):
+    """Compute a root measure or a reverse overload on its positive support, from the arcs alone."""
+    if not rows or q < 1:
+        raise ValueError("The graph and cutoff must be positive")
+    if any(row < 0 or row >= 1 << len(rows) for row in rows):
+        raise ValueError("An arc endpoint is outside the graph")
+
+    @cache
+    def visit(graph):
+        if len(graph) == 1:
+            return ('overload' if graph[0] else 'root'), (1,)
+        candidates = {}
+        for u in range(len(graph)):
+            low = (1 << u) - 1
+            child = tuple((row & low) | ((row >> (u + 1)) << u)
+                          for i, row in enumerate(graph) if i != u)
+            kind, weights = visit(child)
+            parent = weights[:u] + (0,) + weights[u:]
+            if kind == 'overload' or slack(graph, q, parent)[u] >= 0:
+                return kind, parent
+            candidates[u] = parent
+        return eliminate(graph, q, candidates)
+
+    kind, p = visit(tuple(rows))
+    final = slack(rows, q, p)
+    assert min(p) >= 0 and sum(p) > 0
+    if kind == 'root':
+        assert min(final) >= 0
+    else:
+        assert all(s < 0 for s, w in zip(final, p) if w > 0)
+    return kind, p
+
+
 if __name__ == '__main__':
     prime = (44, 1, 24, 176, 130, 208, 6, 66)
     a = (1, 1, 0, 0, 0, 1, 0, 1)
@@ -79,3 +112,17 @@ if __name__ == '__main__':
             kind, p = eliminate(rows, q, children)
             assert kind == 'root' and p == (1,) * n
     print("All 36 tight circulants returned the uniform root measure. All six forbidden cycles overloaded.")
+
+    ce = [7056, 8, 7088, 1125, 2818, 7057, 4916, 2, 2690, 2178, 4436, 130, 18]
+    controls = [(prime, 3), ((242, 244, 248, 113, 288, 320, 384, 272, 512, 15), 3)]
+    for n in range(13, 17):
+        if n > 13:
+            ce[1 if n == 14 else n - 2] = 1 << (n - 1)
+            ce.append(8)
+        controls.append((tuple(ce), n - 10))
+    controls.append((tuple(sum(1 << ((i + k) % 10) for k in (1, 2, 3)) for i in range(10)), 3))
+    for graph, q in controls:
+        kind, p = from_graph(graph, q)
+        assert kind == 'root'
+        print(f"Order {len(graph)}, cutoff {q}, root measure from arcs alone: {p}")
+    assert from_graph((2, 4, 1), 3)[0] == 'overload'
