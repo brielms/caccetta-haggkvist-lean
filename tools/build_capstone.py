@@ -196,6 +196,7 @@ def entry_files() -> list[str]:
         "checkpoints/breakthroughs_20261207/DegCH3Confinement.lean",
         "checkpoints/breakthroughs_20261207/NonRegularCH3EightThirds.lean",
         "checkpoints/breakthroughs_20261207/LiteralCHCapstoneAttack.lean",
+        "checkpoints/breakthroughs_20261207/MasterSymDiffCH3.lean",
     ]
     reg_path = ROOT / here / "check_regressions.sh"
     if reg_path.exists():
