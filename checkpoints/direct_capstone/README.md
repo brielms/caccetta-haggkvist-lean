@@ -861,6 +861,12 @@ the remaining price inequality on nonbipartite prime completions. It also applie
 `weighted_layer_of_transport` to balanced weights and to substitutions where a
 single transport on the full graph fails.
 
+The [transfer audit](PrimeTransfers.md) gives the Hall condition for replay on all
+principal lifts and reconstructs the original 1,440 graphs. The
+[one-pivot theorem](TranslatedPivot.md) proves the translated inequality past the
+four-element $N$, with extensions to oriented graphs. The
+[pure-math prompt](PureMathPrompt.md) collects the exact targets for independent work.
+
 ## Quick Compile Check
 
 ```bash

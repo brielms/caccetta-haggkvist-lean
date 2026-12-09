@@ -20,7 +20,8 @@ def integral(values):
     ratios = [Fraction(float(x)).limit_denominator(10**7) for x in values]
     scale = lcm(*(x.denominator for x in ratios))
     nums = [int(x * scale) for x in ratios]
-    return np.array([x // gcd(*nums) for x in nums], dtype=object)
+    divisor = gcd(*nums)
+    return np.array([x // divisor for x in nums], dtype=object)
 
 
 def mixture(rows):
@@ -117,12 +118,30 @@ def sparse(v):
     return {i: int(x) for i, x in enumerate(v) if x}
 
 
+def hall_rows(a, q, effective=None):
+    """Columns [p,alpha,beta] for replay on extra vertices of every predecessor type."""
+    n = len(a)
+    eye = np.eye(n, dtype=int)
+    reach = eye.copy()
+    for _ in range(q-2):
+        reach |= (reach @ a > 0).astype(int)
+    for j in range(n):
+        preds = np.flatnonzero(a[:,j] if effective is None else a[:,j] * (effective > 0))
+        for size in range(1, len(preds)+1):
+            for tails in combinations(preds, size):
+                cover = np.maximum(a[j], reach[:,tails].max(axis=1))
+                demand = q * eye[list(tails)].sum(axis=0)
+                yield np.r_[cover-demand, demand, -demand]
+
+
 def audit(details):
     counters = {}
     for index, (a, q) in enumerate(seeded_degree_graphs()):
         count = counters.setdefault(q, Counter())
         score = layers(a, q) + a.T - (q-1)*a
         assert mixture(score)
+        cuts = np.array(list(hall_rows(a, q)))
+        assert mixture(np.r_[score.T, cuts[:,:len(a)]].T)
         p, alpha, beta = degree_certificate(a, q)
         kind = "pure roots" if not sum(beta) else "pure transfers" if not sum(p) else "mixed LP"
         count[kind] += 1
@@ -172,6 +191,12 @@ def regular_lift(seed):
 
 def hard_controls():
     a = matrix(CE)
+    roots, donor, receiver = [0,8,1,3], 8, 7
+    p = np.isin(np.arange(len(a)), roots).astype(int)
+    alpha = np.eye(len(a), dtype=int)[donor]
+    beta = np.eye(len(a), dtype=int)[receiver]
+    assert min((layers(a,3)+a.T-2*a).T @ p+3*a.T@(alpha-beta)-beta) >= 0
+    assert all(row @ np.r_[p,alpha,beta] >= 0 for row in hall_rows(a,3,p-alpha+beta))
     for q in range(3,7):
         assert absorption(a) is not None
         print("CE", len(a), "cutoff", q, "prime", is_prime(a), "absorption", absorption(a))
@@ -190,6 +215,10 @@ def hard_controls():
         assert np.all(b.sum(axis=1) == 7) and not np.diag(b @ b).any() and not np.diag(b @ b @ b).any()
         primes += is_prime(b)
         score = layers(b, 3) + b.T - 2*b
+        lifted = score[[principal[i] for i in roots]].sum(axis=0) + 3 * (
+            b[principal[donor]] - b[principal[receiver]])
+        lifted[principal[receiver]] -= 1
+        assert min(lifted) >= 0
         w = np.ones(len(b), dtype=int)
         w[principal] += 1000*np.array(PRICES)
         assert max(score @ w) < 0

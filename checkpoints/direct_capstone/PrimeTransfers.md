@@ -18,6 +18,21 @@ Varying the extra successors in the CE13 lift gives 64 labelled, strongly connec
 
 On a tight regular circulant $C_{qr+1}(1,\ldots,r)$, each $M$ row sums to zero. Summing the full dual over heads forces $\beta=0$. A single integral cycle with disjoint successor sets would require at least $(q+1)r$ vertices. Averaging all translates of one $(q+1)$-cycle gives constant root mass and zero slack. This explains why the mixtures in the search are needed.
 
+## Exact Hall criterion for all principal lifts
+
+A principal lift has a distinguished copy of every base vertex. Every copy of $i$ points to each principal of type $j\in N^+(i)$; any other arcs must also project to base arcs. Fix a valid base certificate and place its three measures on the principals. Let $t_i=p_i-\alpha_i+\beta_i$. The same measures work on **every** principal lift if and only if, for each type $j$ and each nonempty $S\subseteq N^-(j)$,
+
+$$
+q\sum_{i\in S} t_i
+\ \le\ p\left(N^+(j)\ \cup\ \bigcup_{i\in S}\{r:\operatorname{dist}(r,i)\le q-2\}\right).
+$$
+
+The distance bound includes zero. At principal heads the lifted slack is exactly the base slack, by projection and by following walks through principals. At a new head of type $j$, let $S$ be its set of incoming principal types. Each root on the right contributes coverage, by an incoming arc from the head or by a short walk through the indicated principal. The outgoing penalty is the left side, and the new head has zero $\beta$ cost. An empty $S$ needs no condition. For necessity, add just one extra copy of $j$, give it precisely $S$ as incoming principal types, and point it to the mandated successor principals. On a shortest path to the extra copy all earlier vertices are principal. Its coverage is exactly the displayed union.
+
+It suffices to check subsets of positive $t_i$. Equivalently use one bipartite flow for each type $j$. Predecessor $i$ requires $q(t_i)_+$ units; root $r$ supplies up to $p_r$, and is eligible exactly when $j\to r$ or $\operatorname{dist}(r,i)\le q-2$. Root capacity is renewed at each head type. On any sinkless graph a transfer-only certificate cannot survive all principal lifts: all singleton inequalities would force $t_i\le0$ and $\sum_i t_i=0$, hence $\alpha=\beta$, contradicting the base charge.
+
+For CE13 take $C=(0,8,1,3)$ and the detour $8\to7\to1$. Its positive penalty tails are $0,7,1,3$. Their successor sets partition all 13 types. For every type, the unique such tail is covered by at least three eligible roots in the Hall test. This proves the detour works for **every choice of additional copies and every permitted wiring**, without assumptions on their degrees. At the principal of type 7 the separate base check pays the additional unit. The 64 regular examples above test this theorem. All original 1,440 graphs also admit certificates satisfying all Hall cuts with $\alpha=\beta=0$, verified with integer witnesses.
+
 ## Audit of the original seed 2179
 
 Each cutoff has 480 graphs. All **1,440** have root-only certificates. The original LP minimizes root mass whenever the uniform-root shortcut fails, so its returned transfers frequently describe another possible proof. Every positive result below is checked as an integer column inequality, and failed generator families are checked using a strict separating price.
