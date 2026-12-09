@@ -42,6 +42,25 @@ Single self-contained Lean 4 module: [`DirectCHCapstone.lean`](DirectCHCapstone.
    ```
    Proving `w(B_q(v) \ {v}) ≥ q · w(N⁺(v))` for some `v` in every `q`-free digraph immediately closes full literal `CH` for all `q ≥ 2, r ≥ 1`.
 
+3. **Paired signed neighborhood bounds** (`literal_CH_of_paired_bounds`). For each
+   $q$-free adjacency matrix $A$ with $3\le q<m$, find real vertex weights $p,r$
+   with $R=\sum_i r_i>0$ and $P=\sum_i p_i$ satisfying the coordinatewise bounds
+
+   $$
+   r+qA^Tp\le R\mathbf1,\qquad p+qAr\le P\mathbf1.
+   $$
+
+   Such a pair excludes a direct obstruction. Write $x,g$ for its positive primal
+   and dual weights and $\mu$ for its negative minimum. The exact identity checked by
+   `DirectCHObstruction.paired_residual_identity` is
+
+   $$
+   x^T(R\mathbf1-r-qA^Tp)+g^T(P\mathbf1-p-qAr)=\mu R.
+   $$
+
+   The left side is nonnegative under the two bounds and the right side is strictly
+   negative. Both weights $p,r$ may have signed coordinates and different total masses.
+
 ## An eight-vertex test for the two second-neighborhood signs
 
 Consider the oriented graph with row masks `[44, 1, 24, 176, 130, 208, 6, 66]`,
@@ -81,6 +100,29 @@ $(B^Ty-x)_0=-18281/110032$. Thus triangle-freeness, both strict signs, the forwa
 equation, both global pencil bounds, and the Seymour certificate can all hold together.
 The missing equality in this example is the requirement that $x,y$ be a common singular
 pair of singular value one.
+
+The paired neighborhood bounds exclude this very graph. With the same vertex labels put
+$p=(4,4,1,0,2,3,1,1)$ and $r=(4,4,1,1,3,2,1,0)$. Both totals equal 16. The two
+left sides are $(16,16,16,16,15,14,13,15)$ and $(16,16,13,15,14,15,16,16)$.
+The distinction between the weights is necessary even when signs are unrestricted.
+Indeed, let $c=(0,5,14,0,0,8,0,8)$ and $d=(5,0,0,8,8,0,14,0)$. Direct multiplication
+gives $(I+3A)c+(I+3A^T)d=71\mathbf1$, although $\sum(c+d)=70$. Weighting the two
+bounds for a proposed common vector of positive mass $R$ by $c,d$ would give $71R\le70R$.
+
+## Why a proof by vertex deletion must redistribute weight
+
+On a digraph that is regular in both directions with degree $d$ and $qd=m-1$, the
+uniform pair is the **only** solution of the paired bounds up to positive scaling.
+Summing the two inequalities gives $P=R$ and forces equality in every coordinate.
+Subtract the common uniform vector to obtain $u=-qAv$ and $v=-qA^Tu$. Thus
+$(I-q^2A^TA)v=0$. This integer matrix has determinant congruent to 1 modulo $q^2$,
+so $v=u=0$ for $q\ge2$.
+
+In particular $C_{10}(1,2,3)$ needs nonzero weight at every vertex on both sides.
+More generally, the circulant on $qd+1$ vertices with steps $1,\ldots,d$ is $q$-free:
+in at most $q$ positive steps the total advance lies between 1 and $qd$.
+Each of these examples rules out extending a smaller certificate by zero at a
+restored vertex. The certificate for the full graph must redistribute mass.
 
 ## The closed minimum-outdegree route at cutoff three
 
