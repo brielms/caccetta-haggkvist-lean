@@ -65,6 +65,16 @@ $2p_i=p_{i+2}+p_{i-1}$. At a maximum, the predecessor must attain the same maxim
 $p$ is uniform. Uniform weights do certify the closed bound on these cycles. The first dual
 inequality alone remains sufficient for the CH application with $z=0$.
 
+**Even choosing among all optimal open certificates can fail.** Take the directed six-cycle
+$0\to1\to2\to3\to4\to5\to0$ and add $0\to3$. This graph is strongly connected and
+triangle-free. Its optimal open bound is three: vertex $0$ counts the three heads of the
+single outgoing arcs from $1,3,4$, so $(Cw)_0\ge3$ whenever $Aw\ge\mathbf1$.
+For $u=(1,0,1,1,1,1)$ one has $Au=\mathbf1$ and $Cu=(3,2,1,3,2,2)$.
+Thus every distribution $p$ certifying three must be supported on $\{0,3\}$.
+Now take $w=(1,1,0,1,1,0)$ and $z=(0,1,0,0,1,0)$. The covering vector is
+$(2,1,1,1,1,1)$ and the scores are $(1,4,2,1,4,3)$.
+Every open optimizer gives the same closed score of one on this input.
+
 ## Quick Compile Check
 
 ```bash
