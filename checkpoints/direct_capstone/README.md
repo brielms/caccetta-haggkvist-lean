@@ -441,7 +441,8 @@ The outgoing type masks are $(928,96,74,66,66,896,33,284,28,28)$, with bit $j$
 including the whole of class $j$. The ten vertex slacks in order are
 $(-8,-2,-2,0,0,0,0,-2,0,0)$. For strict expansion it suffices to check
 the 1,022 nonempty proper type masks. A set has the same image as the union of the
-classes it meets. A set meeting every class has full image.
+classes it meets. A set meeting every class has full image. The types
+$0\to7\to2\to6\to0$ give a directed four-cycle.
 
 **Upper bounds allowing arbitrary subsets of individual vertices.** For any vertex
 $v$, compatibility with the two diagonals gives
@@ -482,7 +483,8 @@ on $T$. Each old vertex loses $2k$ units of slack and each new one has slack
 zero. Thus an arbitrarily large terminal cycle enforces the proposed vertex
 condition on any 3-free seed while carrying its potential obstruction intact.
 
-[Exact certificates and standard-library verifier](check_tight_two_step.py)
+The integer computations for the 24-vertex witness also check in the Lean kernel.
+[Lean certificate](TightTwoStepWitness.lean) · [Python verifier for both graphs](check_tight_two_step.py)
 
 ## Quick Compile Check
 
