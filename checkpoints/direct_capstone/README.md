@@ -67,6 +67,55 @@ Single self-contained Lean 4 module: [`DirectCHCapstone.lean`](DirectCHCapstone.
    $p=G\mathbf1-qAr$. The outgoing bound is equality. Varying $r$ toward each simplex
    vertex gives $r_j+q(A^Tp)_j\le1-\mu\le1$, where $\mu$ is the smaller minimum.
 
+## Return-walk corrections in the paired LP
+
+For a corrected matrix $W$, the simplex version asks for $u,v\in\Delta_m$ with
+$W^Tu+v\le\mathbf1$ and $Wv+u\le\mathbf1$. On $q$-free supports, all corrections
+$A_{ij}(A^k)_{ji}$ with $1\le k<q$ vanish. For $W=qA$, summing the first inequality gives
+$q\sum_i u_i d^+(i)+1\le m$. Thus a universal feasibility theorem at cutoff $q$
+would exclude a $q$-free graph of minimum outdegree $r$ with $qr\ge m$.
+
+**An exact fractional counterexample at cutoff four.** Let $C$ be the permutation
+matrix of the directed triangle and $A=3C/4$. With ordinary matrix powers and
+entrywise multiplication $\odot$, the proposed correction gives
+
+$$
+W_4=4A-2A\odot(A^2)^T-A\odot(A^3)^T=\tfrac{69}{32}C.
+$$
+
+For any simplex pair, the three coordinates of $W_4^Tu+v$ sum to $101/32>3$.
+Uniform weights attain the exact minimax value $101/96$. There is also a counterexample
+with $m>q$. Take five equal triangles, retain $A$ within each, and put all nine
+unit arcs from each triangle to the next cyclically. A closed walk using an
+inter-triangle arc needs at least five steps. Each corrected row and column therefore
+has sum $12+69/32$, and the exact LP value is $(1+12+69/32)/15=97/96$.
+
+Ordinary powers count return walks with multiplicity even for binary inputs. For example,
+give $i\to j$ two distinct returns $j\to k\to i$ and $j\to l\to i$. Its entry in
+$3A-A\odot(A^2)^T$ is 1. Giving every triangular arc weight 2 would require counting
+only the presence of a return.
+
+**Sharp coefficient on a single directed cycle.** On a cycle of length $s\ge2$
+with arc weights $a_i\in[0,1]$, consider corrected arc costs
+$w_i=q a_i-c\prod_j a_j$, with $q\ge s$. The least $c$ giving simplex-pair feasibility
+for every choice of the weights is $(q/s)^s$. Necessity follows by taking all
+$a_i=s/q$ and summing the first LP inequality.
+
+For sufficiency set $c=(q/s)^s$ and $P=\prod_j a_j$. If some $w_i\le0$, place all
+of $u$ at its tail and all of $v$ at its head. Otherwise put $z_i=1/(1+w_i)$.
+If $\sum_i z_i<1$, then for each $i$
+
+$$
+q a_i z_i > \sum_{j\ne i}z_j+cPz_i
+\ \ge\ s\bigl(cP\prod_j z_j\bigr)^{1/s}
+$$
+
+by the arithmetic-geometric mean inequality. Multiplying the strict bounds gives
+$q^s P\prod_j z_j>s^s cP\prod_j z_j$, a contradiction. Normalize $z$ to total one
+and give the same normalized mass to tail $i$ in $u$ and its successor in $v$.
+Both bounds follow. This recovers coefficient 1 on the triangle at $q=3$ and
+gives $64/27$ at $q=4$. Sufficiency for graphs with interacting cycles remains open.
+
 ## An eight-vertex test for the two second-neighborhood signs
 
 Consider the oriented graph with row masks `[44, 1, 24, 176, 130, 208, 6, 66]`,
