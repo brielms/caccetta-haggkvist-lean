@@ -418,6 +418,49 @@ Now take $w=(1,1,0,1,1,0)$ and $z=(0,1,0,0,1,0)$. The covering vector is
 $(2,1,1,1,1,1)$ and the scores are $(1,4,2,1,4,3)$.
 Every open optimizer gives the same closed score of one on this input.
 
+## Tight two-step pruning fails at cutoff three
+
+In the proposed two-step proof of the third-neighborhood law, write $FU=N^+(U)$
+for the union of out-neighborhoods. Let $P,Q\subseteq V^2$ contain the diagonal.
+Write $U_j$ for column $j$ of $P$ and $T_i$ for row $i$ of $Q$. The pair is
+3-compatible if there is no $(i,j)$ with both $i\in F^a U_j$ and $j\in F^b T_i$
+for positive $a,b$ with $a+b\le3$. On these pairs the proposed inequality is
+$\max\mathrm{MIX}\le\max\Psi$, where
+\[
+\Psi=\sum_j(|U_j|-|FU_j|)+\sum_i(|T_i|-|FT_i|),\qquad
+\mathrm{MIX}=\sum_j(|F^2U_j|-|F^3U_j|)+\sum_i(|FT_i|-|F^2T_i|).
+\]
+
+**A strongly connected 24-vertex counterexample has $\max\Psi=-78$ and
+$\max\mathrm{MIX}=-73$.** It has directed girth four. Every vertex has
+$|B_3(v)\setminus\{v\}|-3d^+(v)\le0$, and every nonempty proper $S$ satisfies
+$|FS|>|S|$.
+
+Use ten independent vertex classes of sizes $(2,2,1,1,4,4,4,1,1,4)$.
+The outgoing type masks are $(928,96,74,66,66,896,33,284,28,28)$, with bit $j$
+including the whole of class $j$. The ten vertex slacks in order are
+$(-8,-2,-2,0,0,0,0,-2,0,0)$. For strict expansion it suffices to check
+the 1,022 nonempty proper type masks. A set has the same image as the union of the
+classes it meets. A set meeting every class has full image.
+
+**Upper bounds allowing arbitrary subsets of individual vertices.** For any vertex
+$v$, compatibility with the two diagonals gives
+$v\notin F^2U_v\cup F^3U_v\cup F^2T_v\cup F^3T_v$. For example, a walk of
+length three from $U_v$ to $v$ would end with $i\to v$ for some $i\in F^2U_v$,
+while $i\in T_i$ gives $v\in FT_i$. The length-two case uses the same last arc.
+Compatibility at $(v,v)$ also forbids $v\in FU_v\cap FT_v$.
+For the upper bounds replace each set by the union of the types it meets. All
+its positive iterates are unchanged, and this increases or preserves its
+contribution to $\Psi$. Maximizing each root's two contributions subject to
+just these diagonal restrictions, then summing, gives $-78$ and $-73$ respectively.
+Explicit compatible pairs attain both bounds.
+
+The weaker target asks for a $\Psi$-maximizer whose columns and rows have
+nonnegative total $c_3(S)=2|S|+|F^3S|-3|FS|$. The supplied $\Psi$-maximizer
+has total $156$. This example settles the conditional two-step inequality.
+The weaker target and CH at cutoff three remain open.
+[Exact certificates and standard-library verifier](check_tight_two_step.py)
+
 ## Quick Compile Check
 
 ```bash
