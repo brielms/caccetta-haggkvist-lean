@@ -5,7 +5,7 @@ import LeanCH.BR.CH.Conjecture
 
 A single, self-contained, zero-legacy-import Lean module (importing ONLY `Mathlib` and
 `LeanCH.BR.CH.Conjecture`) wiring literal `CH.CaccettaHaggkvistConjecture` for ALL `q ≥ 2` and
-ALL `r ≥ 1` directly to two clean, all-`q` open goals:
+ALL `r ≥ 1` to all-`q` open goals:
 
 1. **Quadratic Spectral/Dual Obstruction (`literal_CH_of_no_directCHObstruction`):**
    `(∀ q m, ¬ Nonempty (DirectCHObstruction q m)) → CH.CaccettaHaggkvistConjecture`
@@ -22,6 +22,9 @@ ALL `r ≥ 1` directly to two clean, all-`q` open goals:
 
 2. **All-`q` `q`-th Neighborhood Law (`literal_CH_of_weighted_Tq`):**
    `(∀ q, 2 ≤ q → WeightedTq q) → CH.CaccettaHaggkvistConjecture`.
+
+3. **Paired signed weights (`literal_CH_of_paired_bounds`).** The exact residual identity below
+   combines both stationary equations. Constructing the two weights on each q-free support suffices.
 -/
 
 set_option autoImplicit false
@@ -2488,6 +2491,71 @@ theorem DirectCHObstruction.no_proper_module {q m : ℕ} (O : DirectCHObstructio
   have hneg : mSubMatForm A q O.x < 0 := O.hneg
   linarith [part F, part (fun j => (O.x j) ^ 2)]
 
+/-! ### Paired signed neighborhood bounds -/
+
+private theorem sum_matVec_swap {m : ℕ} (A : Fin m → Fin m → ℝ) (u v : Fin m → ℝ) :
+    ∑ i, u i * matVec A v i = ∑ j, v j * matVec (fun i j => A j i) u j := by
+  simp only [matVec, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  exact sum_congr rfl fun j _ => sum_congr rfl fun i _ => by ring
+
+/-- Signed vertex weights can be used on the two sides of the stationary equations.
+Their residuals, tested on the actual positive minimizer and its dual, have an exact sum. -/
+theorem DirectCHObstruction.paired_residual_identity {q m : ℕ} (O : DirectCHObstruction q m)
+    (p r : Fin m → ℝ) :
+    let A := @adjMat _ O.adj O.decAdj
+    (∑ j, O.x j * ((∑ i, r i) - r j - (q : ℝ) * matVec (fun i j => A j i) p j)) +
+      (∑ i, O.g i * ((∑ j, p j) - p i - (q : ℝ) * matVec A r i)) =
+      mSubMatForm A q O.x * ∑ j, r j := by
+  let A := @adjMat _ O.adj O.decAdj
+  let At (i j : Fin m) := A j i
+  let μ := mSubMatForm A q O.x
+  have forward : (∑ i, p i * O.g i) + (q : ℝ) * ∑ i, p i * matVec A O.x i = (∑ i, p i) * O.G := by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib, Finset.sum_mul]
+    refine sum_congr rfl fun i _ => ?_
+    rw [O.hg_def i]; change p i * (O.G - q * matVec A O.x i) + q * (p i * matVec A O.x i) = _
+    ring
+  have reverse : (∑ j, r j * O.x j) + (q : ℝ) * ∑ j, r j * matVec At O.g j = (∑ j, r j) * (1 - μ) := by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib, Finset.sum_mul]
+    refine sum_congr rfl fun j _ => ?_
+    have h : (q : ℝ) * matVec At O.g j + O.x j = 1 - μ := O.hKKT j
+    rw [← h]; ring
+  have swap₁ : (∑ j, O.x j * matVec At p j) = ∑ i, p i * matVec A O.x i := sum_matVec_swap At O.x p
+  have swap₂ : (∑ i, O.g i * matVec A r i) = ∑ j, r j * matVec At O.g j := sum_matVec_swap A O.g r
+  change (∑ j, O.x j * ((∑ i, r i) - r j - (q : ℝ) * matVec At p j)) +
+    (∑ i, O.g i * ((∑ j, p j) - p i - (q : ℝ) * matVec A r i)) = μ * ∑ j, r j
+  simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul,
+    mul_left_comm (O.x _) (q : ℝ), mul_left_comm (O.g _) (q : ℝ), ← Finset.mul_sum]
+  rw [O.hx1, O.hg_sum, swap₁, swap₂]
+  simp_rw [mul_comm (p _) (O.g _)] at forward
+  simp_rw [mul_comm (r _) (O.x _)] at reverse
+  linarith
+
+/-- A pair of signed weights with positive second total and both neighborhood bounds
+excludes a direct obstruction, at every cutoff. -/
+theorem DirectCHObstruction.false_of_paired_bounds {q m : ℕ} (O : DirectCHObstruction q m)
+    (p r : Fin m → ℝ) (hr : 0 < ∑ j, r j)
+    (hin : ∀ j, r j + (q : ℝ) * matVec (fun i j => @adjMat _ O.adj O.decAdj j i) p j ≤ ∑ k, r k)
+    (hout : ∀ i, p i + (q : ℝ) * matVec (@adjMat _ O.adj O.decAdj) r i ≤ ∑ k, p k) : False := by
+  have h := O.paired_residual_identity p r
+  dsimp only at h
+  have hleft := sum_nonneg (s := univ) fun j _ => mul_nonneg (O.hx_pos j).le (sub_nonneg.mpr (le_sub_left_of_add_le (hin j)))
+  have hright := sum_nonneg (s := univ) fun i _ => mul_nonneg (O.hg_pos i).le (sub_nonneg.mpr (le_sub_left_of_add_le (hout i)))
+  exact (not_lt_of_ge (h ▸ add_nonneg hleft hright)) (mul_neg_of_neg_of_pos O.hneg hr)
+
+/-- Signed neighborhood bounds on every q-free graph give the literal conjecture. -/
+theorem literal_CH_of_paired_bounds
+    (h : ∀ (q m : ℕ), 3 ≤ q → q < m → ∀ (adj : Fin m → Fin m → Prop) [DecidableRel adj],
+      IsQFree adj q → ∃ p r : Fin m → ℝ, 0 < ∑ j, r j ∧
+        (∀ j, r j + (q : ℝ) * matVec (fun i k => adjMat adj k i) p j ≤ ∑ k, r k) ∧
+        (∀ i, p i + (q : ℝ) * matVec (adjMat adj) r i ≤ ∑ k, p k)) :
+    CH.CaccettaHaggkvistConjecture := by
+  apply literal_CH_of_no_directCHObstruction
+  rintro q m ⟨O⟩
+  let _ := O.decAdj
+  obtain ⟨p, r, hr, hin, hout⟩ := h q m O.hq O.hm O.adj O.hfree
+  exact O.false_of_paired_bounds p r hr hin hout
+
 end
 
 end LeanCH.DirectCapstone
@@ -2527,3 +2595,25 @@ info: 'LeanCH.DirectCapstone.DirectCHObstruction.no_proper_module' depends on ax
 -/
 #guard_msgs in
 #print axioms LeanCH.DirectCapstone.DirectCHObstruction.no_proper_module
+
+/--
+info: 'LeanCH.DirectCapstone.DirectCHObstruction.paired_residual_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms LeanCH.DirectCapstone.DirectCHObstruction.paired_residual_identity
+
+/--
+info: 'LeanCH.DirectCapstone.DirectCHObstruction.false_of_paired_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms LeanCH.DirectCapstone.DirectCHObstruction.false_of_paired_bounds
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_paired_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_paired_bounds
