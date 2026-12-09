@@ -31,7 +31,7 @@ def degree_certificate(a, q):
     dual = np.c_[score.T, q * a.T, -q * a.T - np.eye(n, dtype=int)]
     masses = [[1] * n + [0] * n + [1] * n, [0] * n + [1] * n + [-1] * n]
     if min(score.sum(axis=0)) >= 0:
-        return  # p = 1 and alpha = beta = 0.
+        return np.ones(n, dtype=int), np.zeros(n, dtype=int), np.zeros(n, dtype=int)
     answer = linprog([1] * n + [0] * (2 * n), A_ub=-dual, b_ub=np.zeros(n),
                      A_eq=masses, b_eq=[1, 0])
     assert answer.success, answer.message
@@ -41,6 +41,7 @@ def degree_certificate(a, q):
     p, alpha, beta = np.split(v, 3)
     assert min(v) >= 0 and sum(alpha) == sum(beta) and sum(p) + sum(beta) > 0
     assert min(dual.astype(object) @ v) >= 0
+    return p, alpha, beta
 
 
 def psi(m, s):
@@ -114,7 +115,7 @@ def mixed_certificate(a, w):
     return b
 
 
-def test_degree_windows():
+def seeded_degree_graphs():
     rng = Random(2179)
     for q in (3, 4, 5):
         for _ in range(480):
@@ -134,7 +135,12 @@ def test_degree_windows():
                     seen = expanded
                 if not seen & (1 << i):
                     rows[i] |= 1 << j
-            degree_certificate(matrix(rows), q)
+            yield matrix(rows), q
+
+
+def test_degree_windows():
+    for a, q in seeded_degree_graphs():
+        degree_certificate(a, q)
     print("1,440 seeded strongly connected q-free graphs passed the exact dual check.")
 
 
