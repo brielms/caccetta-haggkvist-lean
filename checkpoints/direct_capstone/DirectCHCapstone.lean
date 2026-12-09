@@ -3620,6 +3620,121 @@ theorem literal_CH_of_diameter_oneSidedBounds
   obtain ⟨p,hp,hs,hb⟩ := generic m (Fin m) (Fintype.card_fin m) hm D hf
   exact ⟨p,⟨hp,hs⟩,fun j => by simpa [adjMat, matVec, ite_mul] using hb j⟩
 
+/-- Cancel a restored-head deficit against the spare at that head in every
+other candidate. If the smaller problem overloads, propagate strict overload back. -/
+private theorem eliminate_integer_deficits {V : Type*} [Fintype V] [DecidableEq V]
+    (S : Finset V) (hn : S.Nonempty) (P : (V → ℤ) → Prop)
+    (mix : ∀ x y, P x → P y → ∀ d t : ℕ, 0 < d → P (fun j => (d : ℤ) * x j + t * y j))
+    (cols : ∀ u ∈ S, ∃ z, P z ∧ ∀ j, j ≠ u → 0 ≤ z j) :
+    (∃ z, P z ∧ ∀ j, 0 ≤ z j) ∨ (∃ z, P z ∧ ∀ j ∈ S, z j < 0) := by
+  classical
+  induction S using Finset.strongInductionOn generalizing P with
+  | _ S ih =>
+    obtain ⟨u,hu⟩ := hn
+    obtain ⟨y,hy,off⟩ := cols u hu
+    by_cases good : 0 ≤ y u
+    · exact Or.inl ⟨y,hy,fun j => by by_cases hj : j = u; exact hj ▸ good; exact off j hj⟩
+    by_cases rest : (S.erase u).Nonempty
+    · let Q (z : V → ℤ) := P z ∧ z u = 0
+      have qmix (x y : V → ℤ) (hx : Q x) (hy : Q y) (d t : ℕ) (hd : 0 < d) :
+          Q (fun j => (d : ℤ) * x j + t * y j) :=
+        ⟨mix x y hx.1 hy.1 d t hd, by simp [hx.2,hy.2]⟩
+      have newCols (v : V) (hv : v ∈ S.erase u) : ∃ z, Q z ∧ ∀ j, j ≠ v → 0 ≤ z j := by
+        obtain ⟨hv',hvS⟩ := mem_erase.mp hv
+        obtain ⟨x,hx,xoff⟩ := cols v hvS
+        have xd := xoff u (Ne.symm hv')
+        let d := (-y u).toNat
+        let t := (x u).toNat
+        have ed : (d : ℤ) = -y u := Int.toNat_of_nonneg (by omega)
+        have et : (t : ℤ) = x u := Int.toNat_of_nonneg xd
+        have hzero : (d : ℤ) * x u + t * y u = 0 := by rw [ed,et]; ring
+        refine ⟨_, ⟨mix x y hx hy d t (by omega), hzero⟩, ?_⟩
+        intro j hj
+        by_cases hju : j = u
+        · simpa only [hju, hzero] using (le_refl (0 : ℤ))
+        · exact add_nonneg (mul_nonneg (by positivity) (xoff j hj)) (mul_nonneg (by positivity) (off j hju))
+      rcases ih (S.erase u) (erase_ssubset hu) rest Q qmix newCols with ⟨z,hz,hgood⟩ | ⟨z,hz,hbad⟩
+      · exact Or.inl ⟨z,hz.1,hgood⟩
+      · let K := S.sup (fun j => (y j).toNat) + 1
+        have kpos : 0 < K := Nat.succ_pos _
+        refine Or.inr ⟨_,mix z y hz.1 hy K 1 kpos, ?_⟩
+        intro j hj
+        by_cases hju : j = u
+        · simpa [hju,hz.2] using (lt_of_not_ge good)
+        · have negative := hbad j (mem_erase.mpr ⟨hju,hj⟩)
+          have bound := Finset.le_sup (f := fun j => (y j).toNat) hj
+          have price : y j < (K : ℤ) := by dsimp [K]; omega
+          have prod := mul_le_mul_of_nonneg_left (by omega : z j ≤ -1) (Nat.cast_nonneg K : (0 : ℤ) ≤ K)
+          dsimp
+          nlinarith
+    · right
+      refine ⟨y,hy,fun j hj => ?_⟩
+      have hju : j = u := by by_contra h; exact rest ⟨j,mem_erase.mpr ⟨h,hj⟩⟩
+      exact hju ▸ lt_of_not_ge good
+
+/-- Integer spare capacity at one head of an unnormalized root measure. -/
+def integerIncomingSlack {m : ℕ} (q : ℕ) (D : Fin m → Fin m → Prop) [DecidableRel D]
+    (p : Fin m → ℕ) (j : Fin m) : ℤ :=
+  (↑(∑ i, p i) : ℤ) - ↑(p j + q * ∑ i ∈ inN D j, p i)
+
+/-- Restoring one head per candidate yields either a measure paying every head
+or a measure overloading every active head. Both outputs have positive integer mass. -/
+theorem deletion_slack_alternative {m q : ℕ} (D : Fin m → Fin m → Prop) [DecidableRel D]
+    (S : Finset (Fin m)) (hs : S.Nonempty) (cand : Fin m → Fin m → ℕ)
+    (hm : ∀ u ∈ S, 0 < ∑ i, cand u i)
+    (hoff : ∀ u ∈ S, ∀ j, j ≠ u → 0 ≤ integerIncomingSlack q D (cand u) j) :
+    (∃ p : Fin m → ℕ, 0 < ∑ i, p i ∧ ∀ j, 0 ≤ integerIncomingSlack q D p j) ∨
+    (∃ p : Fin m → ℕ, 0 < ∑ i, p i ∧ ∀ j ∈ S, integerIncomingSlack q D p j < 0) := by
+  classical
+  let P (z : Fin m → ℤ) := ∃ p : Fin m → ℕ, 0 < ∑ i, p i ∧ ∀ j, z j = integerIncomingSlack q D p j
+  have mix (x y) (hx : P x) (hy : P y) (d t : ℕ) (hd : 0 < d) :
+      P (fun j => (d : ℤ) * x j + t * y j) := by
+    obtain ⟨a,ha,hxa⟩ := hx
+    obtain ⟨b,hb,hyb⟩ := hy
+    refine ⟨fun i => d * a i + t * b i, ?_, ?_⟩
+    · rw [sum_add_distrib, ← mul_sum, ← mul_sum]
+      exact Nat.add_pos_left (Nat.mul_pos hd ha) _
+    · intro j
+      change (d : ℤ) * x j + t * y j = _
+      rw [hxa,hyb]
+      simp only [integerIncomingSlack, sum_add_distrib, ← mul_sum, Nat.cast_add, Nat.cast_mul]
+      ring
+  rcases eliminate_integer_deficits S hs P mix (fun u hu =>
+    ⟨_,⟨cand u,hm u hu,fun _ => rfl⟩,hoff u hu⟩) with ⟨z,⟨p,hp,he⟩,h⟩ | ⟨z,⟨p,hp,he⟩,h⟩
+  · exact Or.inl ⟨p,hp,fun j => he j ▸ h j⟩
+  · exact Or.inr ⟨p,hp,fun j hj => he j ▸ h j hj⟩
+
+/-- If every deletion supplies an integer candidate on a q-free graph, a negative
+outcome of the elimination gives an ordinary counterexample on a reverse cyclic lift. -/
+theorem oneSided_or_not_literal_CH_of_deletions {m q : ℕ} (hm : 0 < m) (hq : 0 < q)
+    (D : Fin m → Fin m → Prop) [DecidableRel D] (hf : IsQFree D q)
+    (cand : Fin m → Fin m → ℕ) (hpos : ∀ u, 0 < ∑ i, cand u i)
+    (hoff : ∀ u j, j ≠ u → 0 ≤ integerIncomingSlack q D (cand u) j) :
+    OneSidedBounds q D ∨ ¬ CH.CaccettaHaggkvistConjecture := by
+  classical
+  rcases deletion_slack_alternative D univ ⟨⟨0,hm⟩,mem_univ _⟩ cand
+    (fun u _ => hpos u) (fun u _ => hoff u) with ⟨p,hp,good⟩ | ⟨p,hp,bad⟩
+  · left
+    let M : ℝ := (∑ i, p i : ℕ)
+    have hM : 0 < M := by dsimp [M]; exact_mod_cast hp
+    refine ⟨fun i => (p i : ℝ) / M, ⟨fun i => div_nonneg (Nat.cast_nonneg _) hM.le, ?_⟩, ?_⟩
+    · rw [← sum_div, ← Nat.cast_sum]; exact div_self hM.ne'
+    · intro j
+      have natBound : p j + q * (∑ i ∈ inN D j, p i) ≤ ∑ i, p i := by
+        have h := good j; unfold integerIncomingSlack at h; omega
+      have row : (∑ i, adjMat D i j * (p i : ℝ)) = ↑(∑ i ∈ inN D j, p i) := by
+        simp [adjMat,inN,ite_mul,Finset.sum_filter]
+      simp only [matVec, ← mul_div_assoc, ← sum_div, ← add_div, row]
+      apply (div_le_iff₀ hM).mpr
+      rw [one_mul]; dsimp [M]; exact_mod_cast natBound
+  · right
+    apply not_literal_CH_of_oneSided_integer_dual hq (revAdj D) (isQFree_revAdj hf) p hp
+    intro j _
+    have neg := bad j (mem_univ j)
+    change (↑(∑ i, p i) : ℤ) - ↑(p j + q * ∑ i ∈ inN D j, p i) < 0 at neg
+    change (∑ i, p i) < p j + q * ∑ i ∈ inN D j, p i
+    omega
+
 end
 
 end LeanCH.DirectCapstone
@@ -3789,3 +3904,9 @@ info: 'LeanCH.DirectCapstone.literal_CH_of_diameter_oneSidedBounds' depends on a
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH_of_diameter_oneSidedBounds
+
+/--
+info: 'LeanCH.DirectCapstone.oneSided_or_not_literal_CH_of_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.oneSided_or_not_literal_CH_of_deletions

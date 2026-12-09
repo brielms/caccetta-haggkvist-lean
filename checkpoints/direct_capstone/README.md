@@ -745,6 +745,48 @@ incoming mass is bounded by that of $v$ in the child. At every surviving
 head its load can only decrease. Induction on order gives the strict Lean
 theorem [literal_CH_of_diameter_oneSidedBounds](DirectCHCapstone.lean).
 
+### Eliminate a restored-head deficit exactly
+
+For a nonnegative integer row measure $p$ of positive mass, write
+$s_j(p)=\sum_i p_i-p_j-q\sum_{i\to j}p_i$. Start with one candidate
+$p^{(u)}$ per deleted vertex $u$, extended by zero. Its only possible
+negative coordinate is $s_u(p^{(u)})$. If this coordinate is negative,
+write $d=-s_u(p^{(u)})$. For every other candidate replace $p^{(v)}$ by
+\[
+ d\,p^{(v)}+s_u(p^{(v)})\,p^{(u)} .
+\]
+This is a nonnegative integer measure of positive mass. Its slack at $u$
+is zero. At a third head $j$ it gains the term
+$s_u(p^{(v)})s_j(p^{(u)})$ in addition to $d\,s_j(p^{(v)})$.
+Iterate on the remaining heads.
+
+If a candidate pays its last possible deficit, normalize it to obtain
+the parent root probability. If the last remaining head has negative
+slack, work backward. At a removed pivot $u$, the current measure $r$
+has zero slack at $u$ and strictly negative integer slack on the
+heads already handled. Take $Kr+p^{(u)}$, with
+$K=1+\max(0,\max_j s_j(p^{(u)}))$ over those heads. This makes the
+slack strictly negative at $u$ and preserves strict negativity on the others.
+With all vertices initially active, this constructs integer weights
+strictly overloading **every** head. On a $q$-free graph these same weights
+produce a literal CH counterexample via the existing cyclic lift on the
+reversed graph. Lean checks both outcomes in
+[oneSided_or_not_literal_CH_of_deletions](DirectCHCapstone.lean).
+
+On the eight-vertex prime graph above, take the candidates
+$a=(1,1,0,0,0,1,0,1)$ omitting 6 and $b=(2,2,1,0,1,1,0,1)$ omitting 3.
+At heads $(6,3)$ the two slack vectors give $(-2,1)$ and $(2,-1)$.
+Equal probabilities for the two separately normalized candidates overload
+head 6 by $1/8$. The pivot instead produces $(a+b)/12$, with slack
+$(0,0,2,0,2,1,0,1)/12$. On the tight circulants $C_{qd+1}(1,\ldots,d)$
+every candidate has total slack zero because every tail has outdegree $d$.
+The pivot therefore succeeds for **any** valid choice of deletion measures:
+a strictly negative vector cannot have sum zero. More generally this proof
+works whenever the candidates all have nonnegative total slack. The same
+argument applies to a positive weighted sum of slacks because every operation
+uses nonnegative coefficients.
+[Integer algorithm and positive and negative controls](check_deletion_balance.py)
+
 ### A cut can also close a branch directly
 
 On a weighted vertex set $V$ let $S$ be a nonempty proper child and let
