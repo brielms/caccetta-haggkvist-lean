@@ -39,6 +39,62 @@ It minimizes surplus. Every vertex is both an active tail and an active head. Al
 
 It matters which products one shares. On the seven-vertex graph $(18,4,88,17,32,66,9)$ the symmetric arc supply $p_iw_j+w_ip_j$ exceeds even the total unordered capacity $2\sum_{\{u,h\}}(p_uw_h+p_hw_u)$ by $1965$. A second nine-vertex graph, $(258,100,112,385,33,72,136,273,6)$, distinguishes the two individually successful capacities. Its equalizers sum to $735$. Taking the **smaller at each diagonal** of $p_up_h+w_uw_h$ and $p_uw_h+p_hw_u$ produces a six-arc cut short by $19\,170$, despite a global surplus of $4050$. The former capacity alone gives minimum nonempty surplus $10\,296$ and the latter gives $7902$.
 
+## An ordered repair on two vertices
+
+The total arc demand determines the cutoff. Its allocation among the arcs can change. If $b$ is the divergence of $\mu$ (outgoing minus incoming mass), then
+$$
+\sum_{i\to j}\mu_{ij}(\phi_i-\phi_j)=b^\top\phi .
+$$
+At a normalized crossing $b=(p-w)/s$. At an integer flat price $t$ with both laws on the same scale, $b=t(p-w)/s$. On the first nine-vertex example choose $\phi_5=109/125$, $\phi_6=121/125$ and zero elsewhere. Then $b^\top\phi=0$ since $726\cdot109=654\cdot121$. Replace each request by $\mu_{ij}(1-\phi_i+\phi_j)$. All requests are positive, the total is unchanged, and the original ordered capacities suffice. The exact minimum nonempty surplus becomes $415\,600/125$; at denominator $126$ in this same construction it drops below zero. In particular all 199 paired examples admit an ordered matching after a total-preserving vertex adjustment.
+
+## A potential reduces the remaining Hall tests to marks with fixed endpoint marginals
+
+The following result works for arbitrary arc-to-diagonal incidences. Let $c_d$ be their capacities, let $\mu>0$ have total $E$, and fix a demand factor $k$. For real functions $a_i,b_j$ on the tails and heads, set
+$$
+t_{ij}=a_i+b_j,\qquad \bar t=\sum_{i\to j}\mu_{ij}t_{ij}/E,\qquad
+d_{ij}=\mu_{ij}(k-t_{ij}+\bar t).
+$$
+
+**Theorem.** There are $a,b$ for which the capacities route all positive requests $[d_{ij}]_+$ if and only if
+$$
+\sum_d c_d\max_{ij\sim d}z_{ij}\ \ge\ kE
+\tag{2}
+$$
+for every nonnegative array of arc marks satisfying
+$$
+\sum_{j:i\to j}\mu_{ij}z_{ij}=\sum_{j:i\to j}\mu_{ij},\qquad
+\sum_{i:i\to j}\mu_{ij}z_{ij}=\sum_{i:i\to j}\mu_{ij}.
+\tag{3}
+$$
+The maximum at an unused diagonal is zero. If (2) fails, it fails for marks with at most $2n-1$ distinct positive levels.
+
+**Proof.** The Hall constraints for signed $d$ are $\sum_{e\in L}d_e\le c(\Gamma L)$ for every family $L$. They also pay $[d]_+$, by applying the signed constraint to the positive members of each family. Eliminating the free potentials by finite-dimensional Farkas duality gives nonnegative multipliers $\lambda_L$. If they witness failure, normalize $\sum_L\lambda_L\mu(L)=E$, and put $z_e=\sum_{L\ni e}\lambda_L$. Cancellation of each free tail and head variable says exactly (3). At each diagonal, $\max_{e\sim d}z_e\le\sum_{L:d\in\Gamma L}\lambda_L$, so the witness violates (2). Conversely, expand $z$ into its nested positive level sets. Integrating their Hall constraints gives (2), since (3) cancels both potentials and the common mean. For the level bound, fix that chain and choose its nonnegative coefficients to minimize the left side subject to (3). Both sides are linear on this chain. An optimal basic solution uses at most the rank of the tail and head marginal equations, which is at most $2n-1$.
+
+For ordered capacities take $k=q-2-(R-E)/E$. For the capacity $p_up_h+w_uw_h$ take $k=q-2-(s-2)\|p-w\|^2/(2sE)$. In either case $kE-\sum c_d=(q-s)E$. Thus a proof of (2) for the normalized marks in (3) suffices for full CH. No conjectured sign enters either implication.
+
+There is a quantitative gain from (3) at three. For each ordered nonedge $(u,h)$ let $X_{uh}=N^+(u)\cap N^-(h)$ and put
+$$
+F_{uh}=\max_{x\in X_{uh}}z_{ux},\qquad G_{uh}=\max_{x\in X_{uh}}z_{xh},
+\qquad O(z)=\sum_{(u,h)}p_uw_h\min(F_{uh},G_{uh}).
+$$
+Write $P=p^\top w$, $d_i=(Aw)_i$, $e_j=(A^\top p)_j$, and define
+$$
+V(z)=\frac12\sum_{i\to j}\mu_{ij}
+\left(\frac{w_i}{d_i}+\frac{p_j}{e_j}\right)|z_{ij}-1|.
+$$
+Every marked family with
+$$
+s\, O(z)\ \le\ (s-2)E+2P+V(z)+s(R-E)
+\tag{4}
+$$
+pays its ordered test (2) for $q=3$, including families with overlapping diagonals.
+
+**Proof.** Apply pivot inequality (1) in [the pivot theorem](PivotRouting.md) to the outgoing arcs above each positive mark level, multiply by the tail weight $p_i$, and integrate. It gives $s\sum p_uw_h F_{uh}\ge(s-1)E+\sum_i p_iw_i\max_j z_{ij}$. The reverse argument gives the same bound with $G$ and incoming maxima. Under (3) every row and every column has weighted mean mark one. Its maximum exceeds one by at least half its weighted mean absolute deviation. Adding the bounds therefore contributes at least $2P+V(z)$ in endpoint credits. Subtract $sO(z)$ to obtain the bound on the maximum of $F$ and $G$. This proves (4)'s implication. The omitted missed-successor terms from the pivot bounds are nonnegative and may also be kept.
+
+The remaining weighted inequality is (2) on overlapping, endpoint-balanced marks for which the available credits in (4) do not pay the overlap. The constant mark $z=1$ is admissible. Discharging only nonconstant marks would leave the total-capacity obstruction.
+
+At coefficient three the LP for (2) attained the price of the constant marks on all 199 pairs, for both the ordered and the same-law capacities. The same-law tests at four and five gave the same result on all 110 and 146 paired samples. Thus in these experiments the least price after freeing both endpoint potentials was exactly the total capacity. This numerical observation gives no lower bound on the total capacity at a hypothetical crossing below the cutoff.
+
 ## What a closed arc cut tells the proper children
 
 Use ordered diagonal sets, or include both orientations of each unordered diagonal. Let $Z=\Gamma(L)$ and $B$ be the relation of marked arcs. Every directed two-step walk on which either step is marked has its endpoints in $A\cup Z$. In particular $BA\cup AB\subseteq A\cup Z$ in Boolean relation notation. Conversely all eligible diagonals of an arc satisfying the two endpoint inclusions lie in $Z$. A minimizing cut with positive arc masses contains every such arc, since adding one strictly reduces its surplus.
@@ -76,11 +132,17 @@ Thus exact marginals only apply directly to the 86 normalized samples. For the o
 
 We also located positive normalized crossings numerically from the pencil $sA-(J-I)$ and checked both null vectors and their residuals. The 199 paired examples give 86 crossings at three and 113 above three. The reverse difference was nonnegative on all 199, ordered matching succeeded on 196 and pooled matching on 199. No positive crossing was found on the other 29. At 98 of the 113 crossings above three the local kernel marginals themselves are infeasible. The critical-kernel theorem assumes proper children valid at a *larger* cutoff than $s$; that hypothesis is unavailable in these numerical controls above three.
 
+**Why an arbitrary per-arc split cannot fix the first nine-vertex example by itself.** Even when the two orientations share their final capacity, each separate forward kernel can send at most $\frac32p_uw_h$ into ordered cell $(u,h)$; the backward kernel has the same cap. This bound still holds if a row can choose its direction after seeing its exit. The eighteen marked arcs can reach only the small orientation on the four exceptional diagonals, of natural mass $2524$ each. The other nine unordered diagonals have total capacity $22\,426\,704$. The maximum receipt from the marked family is consequently at most $22\,426\,704+3\cdot4\cdot2524$, short of its demand by $436\,812$. The obstruction concerns the separate local head bounds at this flat price.
+
+**Joint head budgets.** Within the forward layer, combine the two local head budgets at $(u,h)$ and $(h,u)$ whenever $\{u,h\}$ is a nonedge, giving $\frac{s}{s-1}(p_uw_h+p_hw_u)$. Do the same independently in the backward layer. Keep every stochastic row and its original incidence set, and retain the individual head caps at reverse arcs. For the outgoing arc demands $\mu_{ij}$ and the final unordered capacities $p_up_h+w_uw_h$, this gives half-split witnesses on 195 of 199 samples. Choosing a split per arc supplies the other four. On the nine-vertex example, taking splits in twentieths and rounding each stochastic row to denominator $10^7$ gives an integer-audited maximum load below $999/1000$. The checker verifies every allowed incidence, every row sum, every local margin and every final diagonal. These pooled kernels retain the mass constraints at each unordered diagonal. They can move mass between its two orientations.
+
 ## All cutoffs on the tight circulants
 
 **Theorem.** On $C_{qr+1}(1,\ldots,r)$ with uniform weights, the endpoint-incident chord matching is exact for every $q\ge3$ and $r\ge1$.
 
 **Proof.** Map copy $\ell=1,\ldots,q-2$ of arc $i\to i+k$ to the ordered chord $(i,i+k+\ell r)$ modulo $qr+1$. The offsets $k+\ell r$ cover $r+1,\ldots,(q-1)r$ exactly once per root. The cycle starting at $i$ with successive increments $k$, then $q-1$ increments $r$, then $r+1-k$, contains the arc and every assigned chord. The increments are positive and sum to $qr+1$, and the cycle is induced. Forgetting orientation uses each unordered nonedge twice, meeting its capacity.
+
+The same residue classes give explicit exact-marginal kernels. At pivot zero write any other vertex as $k+\ell r$, $1\le k\le r$, $0\le\ell\le q-1$. The row stays with probability $\ell/(q-1)$ and advances by $r$ with the remaining probability. The last row in each class stays with probability one. Each head at level $\ell\ge1$ receives $1-(\ell-1)/(q-1)+\ell/(q-1)=q/(q-1)$. At $q=3$ the outgoing rows alone give the ordered matching, and reflecting the construction gives the reverse kernel.
 
 In exact integer max-flow tests at $s=q$ the ordinary endpoint-incident matching succeeded on 121 of 121 positive forward equalizers at $q=4$ and 150 of 150 at $q=5$. The capacity $p_up_h+w_uw_h$ with directed $(q-2)p_iw_j$ demands also succeeded for every paired positive price, respectively 110 and 146 graphs. General feasibility of (1) on hypothetical critical supports with $2<s<q$ remains open.
 

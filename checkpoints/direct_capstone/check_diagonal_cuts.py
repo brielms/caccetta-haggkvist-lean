@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from fractions import Fraction
 from itertools import combinations
 
 import networkx as nx
@@ -150,7 +151,8 @@ def interior_crossing(a):
 
 
 def kernel_split(a, p, w, s, theta=None, pool=False, forward_only=False,
-                 positive_floor=0):
+                 positive_floor=0, shared_columns=False, capacity_law="mixed",
+                 column_discount=1, witness=False):
     """Minimize maximum diagonal load at a fixed split, subject to both kernel budgets.
 
     Each variable is a stochastic row entry. When the equalizer price is
@@ -167,13 +169,28 @@ def kernel_split(a, p, w, s, theta=None, pool=False, forward_only=False,
     diag = nonedges(a) if pool else list(zip(*np.nonzero(hole)))
     diagonal_id = {d: i for i, d in enumerate(diag)}
     cols, local_caps, row_count = [], [], 0
+    shared_ids = {}
+    labels = []
     for backward in ([False] if forward_only else [False, True]):
         graph = a.T if backward else a
         prices = p if backward else w
         for u in range(n):
             heads = [h for h in range(n) if u != h and not graph[u, h]]
-            local_id = {h: len(local_caps)+k for k, h in enumerate(heads)}
-            local_caps.extend([s/(s-1)]*len(heads))
+            local_id, multiplier = {}, {}
+            for h in heads:
+                if shared_columns and hole[u, h]:
+                    d = tuple(sorted((u, h)))
+                    key = backward, d
+                    if key not in shared_ids:
+                        shared_ids[key] = len(local_caps)
+                        local_caps.append(s/(s-1))
+                    local_id[h] = shared_ids[key]
+                    normal = p[h]*w[u] if backward else p[u]*w[h]
+                    multiplier[h] = normal/(p[u]*w[h]+p[h]*w[u])
+                else:
+                    local_id[h] = len(local_caps)
+                    local_caps.append(s/(s-1))
+                    multiplier[h] = 1.
             for i in range(n):
                 if i == u:
                     continue
@@ -192,9 +209,14 @@ def kernel_split(a, p, w, s, theta=None, pool=False, forward_only=False,
                         dest = diagonal_id[endpoint]
                         x, y = endpoint
                         capacity = p[x]*w[y] + (p[y]*w[x] if pool else 0)
+                        if capacity_law == "same":
+                            assert pool
+                            capacity = p[x]*p[y]+w[x]*w[y]
                         payment = p[edge[0]]*w[edge[1]]/capacity
-                    cols.append((row_count, local_id[h], prices[i]/prices[h],
+                    cols.append((row_count, local_id[h], multiplier[h]*prices[i]/prices[h],
                                  dest, payment, edge, backward, positive_floor/len(reach)))
+                    if witness:
+                        labels.append((backward, u, i, h))
                 row_count += 1
     count = len(cols)
     erows, ecols = [], []
@@ -215,7 +237,8 @@ def kernel_split(a, p, w, s, theta=None, pool=False, forward_only=False,
         values.append(-1)
     eq = coo_matrix((np.ones(len(cols)), (erows, ecols)), shape=(row_count, count+1)).tocsr()
     ub = coo_matrix((values, (ur, uc)), shape=(len(local_caps)+len(diag), count+1)).tocsr()
-    result = linprog(np.r_[np.zeros(count), 1], A_ub=ub, b_ub=np.r_[local_caps, np.zeros(len(diag))],
+    result = linprog(np.r_[np.zeros(count), 1], A_ub=ub,
+                     b_ub=np.r_[column_discount*np.asarray(local_caps), np.zeros(len(diag))],
                      A_eq=eq, b_eq=np.ones(row_count), bounds=[(x[-1], 1) for x in cols]+[(0, None)])
     if not result.success:
         return None
@@ -226,6 +249,8 @@ def kernel_split(a, p, w, s, theta=None, pool=False, forward_only=False,
     for value, (_, _, _, d, pay, edge, back, _) in zip(result.x[:-1], cols):
         if d is not None:
             (bi if back else fi)[d, index[edge]] += pay*value
+    if witness:
+        return result.fun, list(zip(labels, result.x[:-1]))
     return result.fun, fi, bi
 
 
@@ -250,8 +275,81 @@ def two_law_data(a, p, w, q=3):
     return arcs, supply, capacity, allowed
 
 
+def balanced_mark_bound(arcs, masses, capacities, allowed):
+    """Minimize the diagonal price with the old arc law's two endpoint marginals."""
+    n = 1+max(v for arc in arcs for v in arc)
+    total = sum(masses)
+    mu = np.asarray([x/total for x in masses])
+    ids = {d: k for k, d in enumerate(capacities)}
+    edges = len(arcs)
+    columns = edges+len(ids)
+    rows, cols, data = [], [], []
+    marginal = np.zeros(2*n)
+    upper_rows, upper_cols, values = [], [], []
+    for e, (i, j) in enumerate(arcs):
+        for u in (i, n+j):
+            rows.append(u)
+            cols.append(e)
+            data.append(mu[e])
+            marginal[u] += mu[e]
+        for d in allowed[e]:
+            r = len(upper_rows)//2
+            upper_rows.extend([r, r])
+            upper_cols.extend([e, edges+ids[d]])
+            values.extend([1, -1])
+    eq = coo_matrix((data, (rows, cols)), shape=(2*n, columns)).tocsr()
+    ub = coo_matrix((values, (upper_rows, upper_cols)), shape=(len(values)//2, columns)).tocsr()
+    objective = np.r_[np.zeros(edges), [x/total for x in capacities.values()]]
+    result = linprog(objective, A_ub=ub, b_ub=np.zeros(ub.shape[0]),
+                     A_eq=eq, b_eq=marginal)
+    assert result.success and max(abs(eq @ result.x-marginal)) < 1e-7
+    return result.fun, result.x[:edges]
+
+
 ORDERED_NINE = [14, 132, 24, 48, 96, 322, 387, 268, 5]
 ENVELOPE_NINE = [258, 100, 112, 385, 33, 72, 136, 273, 6]
+
+
+def nine_kernel_witness(a, p, w):
+    """Check stochastic rows, pooled margins and diagonal loads using only integers after rounding."""
+    arcs, _, _ = square_sides(a)
+    split = [0, 0, 0, 10, 1, 0, 0, 0, 0, 1, 1, 0, 20, 0, 11, 0, 0, 1, 10, 0, 1, 0, 0]
+    splits = dict(zip(arcs, split, strict=True))
+    assert sum(p) == sum(w)
+    _, entries = kernel_split(a, p, w, 3, np.asarray(split)/20, pool=True,
+                              shared_columns=True, capacity_law="same",
+                              column_discount=.9999, positive_floor=1e-5, witness=True)
+    ticks = 10_000_000
+    rows = {}
+    for (back, u, i, h), probability in entries:
+        rows.setdefault((back, u, i), {})[h] = int(ticks*probability)
+    assert len(rows) == 2*len(a)*(len(a)-1)
+    local_load, local_cap, global_load = Counter(), Counter(), Counter()
+    for back, u, i in rows:
+        options = rows[back, u, i]
+        graph = a.T if back else a
+        expected = {h for h in range(len(a)) if h != u and not graph[u, h] and
+                    (i == h or graph[i, h])}
+        assert set(options) == expected
+        options[max(options, key=options.get)] += ticks-sum(options.values())
+        assert sum(options.values()) == ticks and min(options.values()) > 0
+        mass = p[i]*w[u] if back else p[u]*w[i]
+        for h, amount in options.items():
+            d = tuple(sorted((u, h)))
+            hole = not a[u, h] and not a[h, u]
+            key = (back, "hole", d) if hole else (back, u, h)
+            local_load[key] += mass*amount
+            local_cap[key] = (p[u]*w[h]+p[h]*w[u] if hole else
+                              p[h]*w[u] if back else p[u]*w[h])
+            if graph[u, i]:
+                assert hole
+                share = 20-splits[i, u] if back else splits[u, i]
+                global_load[d] += share*mass*amount
+    assert all(2*v <= 3*ticks*local_cap[k] for k, v in local_load.items())
+    peak = max(Fraction(v, 20*ticks*(p[u]*p[h]+w[u]*w[h]))
+               for (u, h), v in global_load.items())
+    assert peak < Fraction(999, 1000)
+    return peak
 
 
 def controls():
@@ -266,6 +364,17 @@ def controls():
     assert set(cap)-diagonals == {(0, 5), (7, 5), (3, 1), (3, 8)}
     assert sum(p[j]*w[i]-p[i]*w[j] for i, j in arcs) == 857676
     assert tightest_cut(*cut_data(a, p, w, "pooled")[3:])[0] == 0
+    missing = set(cap)-diagonals
+    small = sum(cap[h, u] for u, h in missing)
+    other = sum(cap.values())-sum(cap[d] for d in missing)-small
+    assert sum(mass[e] for e in marked) - (other+3*small) == 436812
+    # Scale by 125 to verify the potential and the repaired ordered cut in integers.
+    phi = [0, 0, 0, 0, 0, 109, 121, 0, 0]
+    adjusted = [v*(125+phi[j]-phi[i]) for (i, j), v in zip(arcs, mass)]
+    assert min(adjusted) > 0 and sum(adjusted) == 125*sum(mass)
+    scaled = {d: 125*v for d, v in cap.items()}
+    assert tightest_cut(adjusted, scaled, neighbors, nonempty=True)[0] == 415600
+    print("Nine-vertex shared-column kernel, certified maximum load:", nine_kernel_witness(a, p, w))
 
     a = matrix(ENVELOPE_NINE)
     w, _ = flat_weights(a, 3)
@@ -289,11 +398,26 @@ def controls():
                     assert d in options
                     assigned[d] += 1
             assert assigned == {d: 2 for d in nonedges(a)}
+            # At pivot zero each level consists of the same r residue classes.
+            columns = Counter()
+            for k in range(1, r+1):
+                for ell in range(q):
+                    row = k+ell*r
+                    if ell:
+                        columns[row] += ell
+                    if ell < q-1:
+                        assert a[row, row+r]
+                        columns[row+r] += q-1-ell
+            assert columns == {h: q for h in range(r+1, n)}
     print("Exact ordered cut, capacity repair and circulant checks passed.", flush=True)
 
 
-def kernel_result(a, p, w, s, pooled=False):
-    result = kernel_split(a, p, w, s, pool=pooled)
+def kernel_result(a, p, w, s, pooled=False, shared_columns=False, capacity_law="mixed"):
+    def kernels(theta=None):
+        return kernel_split(a, p, w, s, theta, pool=pooled, shared_columns=shared_columns,
+                            capacity_law=capacity_law)
+
+    result = kernels()
     if result is None:
         return "infeasible local marginals"
     value, fi, bi = result
@@ -303,12 +427,12 @@ def kernel_result(a, p, w, s, pooled=False):
     for start in range(4):
         if start:
             theta = rng.uniform(0, 1, fi.shape[1])
-            _, fi, bi = kernel_split(a, p, w, s, theta, pool=pooled)
+            _, fi, bi = kernels(theta)
         for _ in range(7):
             value, theta = choose_split(fi, bi)
             if value <= 1+1e-7:
                 return "per arc"
-            value, fi, bi = kernel_split(a, p, w, s, theta, pool=pooled)
+            value, fi, bi = kernels(theta)
             if value <= 1+1e-7:
                 return "per arc"
     return "no witness from alternating LP"
@@ -358,6 +482,9 @@ def replay(q, attempts, seed, cuts=False, kernels=False, critical=False):
         counts["both positive and normalized at cutoff"] += t == sum(w)
         arcs, mass, cap, choices = two_law_data(a, p, w, q)
         counts["same-law sum deficient"] += tightest_cut(mass, cap, choices)[0] < 0
+        edge_mass = [v//(q-2) for v in mass]
+        price, _ = balanced_mark_bound(arcs, edge_mass, cap, choices)
+        counts["same-law marks below constant"] += price < sum(cap.values())/sum(edge_mass)-1e-7
         diff = sum(p[j]*w[i]-p[i]*w[j] for i, j in arcs)
         counts["reverse difference "+("negative" if diff < 0 else "positive" if diff > 0 else "zero")] += 1
         if q == 3:
@@ -367,9 +494,15 @@ def replay(q, attempts, seed, cuts=False, kernels=False, critical=False):
                 counts[mode+" deficient"] += value < 0
                 if cuts and mode == "ordered":
                     counts["ordered nonempty minimum zero"] += value == 0
+                if mode == "ordered":
+                    price, _ = balanced_mark_bound(arcs, mass, cap, choices)
+                    counts["ordered marks below constant"] += price < sum(cap.values())/sum(mass)-1e-7
             if kernels:
                 for name, pooled in (("ordered", False), ("pooled", True)):
                     counts[name+" kernel "+kernel_result(a, p, w, q, pooled)] += 1
+                repaired = kernel_result(a, p, w, q, pooled=True, shared_columns=True,
+                                         capacity_law="same")
+                counts["shared-column same-law kernel "+repaired] += 1
     for key, value in sorted(counts.items()):
         print(f"{key}: {value}")
 
