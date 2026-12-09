@@ -95,6 +95,37 @@ The remaining weighted inequality is (2) on overlapping, endpoint-balanced marks
 
 At coefficient three the LP for (2) attained the price of the constant marks on all 199 pairs, for both the ordered and the same-law capacities. The same-law tests at four and five gave the same result on all 110 and 146 paired samples. Thus in these experiments the least price after freeing both endpoint potentials was exactly the total capacity. This numerical observation gives no lower bound on the total capacity at a hypothetical crossing below the cutoff.
 
+## A constructive test for the constant mark at three
+
+Fix a pivot $i$. Start with all successors $S=N^+(i)$. For each nonempty $K\subseteq S$, let $R_i(K)$ be the nonneighbors of $i$ reached by one step from $K$. At a stage compute
+$$
+\lambda_i(S)=\min_{\varnothing\ne K\subseteq S}
+                 \frac{w(R_i(K))}{w(K)}.
+$$
+Record the amount $\lambda_i(S) w(S)$. Discard the **largest minimizing set of successors**, keep every head available, and repeat until $S$ is empty. Let $P_i^+$ be the largest recorded amount. Compute $P_j^-$ by the same rule in the reverse graph with $p$.
+
+**Routing theorem.** Put $L_+=\sum_i p_iP_i^+$ and $L_-=\sum_j w_jP_j^-$. Both amounts are attainable using only actual square diagonals with the ordered capacities $p_uw_h$. Consequently the following single scalar estimate on a hypothetical critical support suffices for literal CH(3):
+$$
+\boxed{\max(L_+,L_-)+R-E\ \ge\ E.} \tag{5}
+$$
+
+**Proof.** At a recorded stage the successors $j\in S$ can send $\lambda_i(S)w_j$ each to $R_i(S)$ with head capacities $w_h$, by the defining Hall inequalities. Multiplying by $p_i$ and using the best stage per pivot pays $L_+$. Different pivots own different ordered cells. The reversed construction pays $L_-$ using the same capacities. Their maximum is therefore at most the total ordered capacity $H=(s-1)E-R$. Inserting (5) gives $(s-3)E\ge0$. This construction changes the supply on individual arcs. Its sufficient condition for CH uses the mass actually routed.
+
+The deletion rule is unambiguous. At rate $\lambda_i(S)$ the function $K\mapsto w(R_i(K))-\lambda_i(S)w(K)$ is nonnegative and submodular. Its zero sets are closed under union, giving a unique largest zero set $K_0$. For any nonempty $T\subseteq S\setminus K_0$, strict positivity on $K_0\cup T$ gives
+$$
+w(R_i(T)\setminus R_i(K_0))>\lambda_i(S)w(T).
+$$
+Rates therefore strictly increase on the surviving successors. The heads in $R_i(K_0)$ are available again at the next stage, since the pivot uses just one of the candidate routings.
+
+This last choice matters. Permanently reserving the discarded heads fails on four of the 199 paired examples. On the first nine-vertex graph its margin in (5) is $-1\,751\,374\,102/43\,739$. With heads available again the margin is $+748\,998$. At pivot 5, removing successor 6 gives successors 1 and 8 access to heads 0 and 7 as well as head 2. Their common rate becomes $1722/625$, giving throughput $3444$. No head is used twice in the routing actually selected. The revised rule has 86 equalities and 113 strict positive margins on the 199 paired examples. It also passed all 349 paired samples from seed 95529 (13,500 proposals, 97 equalities) and all 391 from seed 16721 (17,000 proposals, 113 equalities), with exact integer prices. The 199 interior crossings passed the same test numerically.
+
+The proper-child inequalities give a way to attack (5) at the *actual minimizing sets*. For a stage $S$ with minimizer $K_0$, write $D_i(K_0)=N^+(i)\setminus(K_0\cup N^+(K_0))$ and $g_w(K)=s\,w(N^+[K])-(s-1)w(K)-1$. Then
+$$
+w_i+s\,w(D_i(K_0))+g_w(K_0)
+ \ \le\ \left(\frac{sP_i^+}{w(S)}-(s-1)\right)w(K_0).
+$$
+Indeed the left side is exactly $s w(R_i(K_0))-(s-1)w(K_0)$; now use the stage rate. The child slack $g_w$ is zero for singletons and strictly positive on proper sets of size at least two at the first critical coefficient. The analogous inequalities hold at the reverse pivots. The unproved step is to bound at least one of the two weighted sums of local deficits by $R-E$, using these stage constraints. In the forward orientation that sum is $\sum_i p_i(d_i-P_i^+)$. Pivots with excess throughput contribute with their full negative sign.
+
 ## What a closed arc cut tells the proper children
 
 Use ordered diagonal sets, or include both orientations of each unordered diagonal. Let $Z=\Gamma(L)$ and $B$ be the relation of marked arcs. Every directed two-step walk on which either step is marked has its endpoints in $A\cup Z$. In particular $BA\cup AB\subseteq A\cup Z$ in Boolean relation notation. Conversely all eligible diagonals of an arc satisfying the two endpoint inclusions lie in $Z$. A minimizing cut with positive arc masses contains every such arc, since adding one strictly reduces its surplus.
@@ -130,6 +161,8 @@ s\,w(V\setminus N^+[u])-(s-1)(W-w_u)=W-t .
 $$
 Thus exact marginals only apply directly to the 86 normalized samples. For the other samples use upper bounds on the head margins, retaining stochastic rows. On the 86 normalized examples the half-forward, half-backward kernel LP reaches the ordered capacities on every graph (nonnegative supported kernels). With upper bounds it reaches them on 188 of 199 paired examples. Pooling diagonal orientations raises the half-split count to 193 of 199. Using the forward kernel alone for same-weight ordinary matching succeeds on 105 of 228.
 
+Allowing per-arc splits in the original kernels gave seven additional ordered witnesses and three additional pooled witnesses. The ordered search left the three labelled Hall failures and one eleven-vertex graph unresolved by the split search; the three ordered Hall failures are exact impossibilities. At the normalized crossings, the original ordered kernels gave 99 half-split witnesses and one additional per-arc witness, with 98 infeasible local marginal systems and one unresolved split.
+
 We also located positive normalized crossings numerically from the pencil $sA-(J-I)$ and checked both null vectors and their residuals. The 199 paired examples give 86 crossings at three and 113 above three. The reverse difference was nonnegative on all 199, ordered matching succeeded on 196 and pooled matching on 199. No positive crossing was found on the other 29. At 98 of the 113 crossings above three the local kernel marginals themselves are infeasible. The critical-kernel theorem assumes proper children valid at a *larger* cutoff than $s$; that hypothesis is unavailable in these numerical controls above three.
 
 **Why an arbitrary per-arc split cannot fix the first nine-vertex example by itself.** Even when the two orientations share their final capacity, each separate forward kernel can send at most $\frac32p_uw_h$ into ordered cell $(u,h)$; the backward kernel has the same cap. This bound still holds if a row can choose its direction after seeing its exit. The eighteen marked arcs can reach only the small orientation on the four exceptional diagonals, of natural mass $2524$ each. The other nine unordered diagonals have total capacity $22\,426\,704$. The maximum receipt from the marked family is consequently at most $22\,426\,704+3\cdot4\cdot2524$, short of its demand by $436\,812$. The obstruction concerns the separate local head bounds at this flat price.
@@ -143,6 +176,8 @@ We also located positive normalized crossings numerically from the pencil $sA-(J
 **Proof.** Map copy $\ell=1,\ldots,q-2$ of arc $i\to i+k$ to the ordered chord $(i,i+k+\ell r)$ modulo $qr+1$. The offsets $k+\ell r$ cover $r+1,\ldots,(q-1)r$ exactly once per root. The cycle starting at $i$ with successive increments $k$, then $q-1$ increments $r$, then $r+1-k$, contains the arc and every assigned chord. The increments are positive and sum to $qr+1$, and the cycle is induced. Forgetting orientation uses each unordered nonedge twice, meeting its capacity.
 
 The same residue classes give explicit exact-marginal kernels. At pivot zero write any other vertex as $k+\ell r$, $1\le k\le r$, $0\le\ell\le q-1$. The row stays with probability $\ell/(q-1)$ and advances by $r$ with the remaining probability. The last row in each class stays with probability one. Each head at level $\ell\ge1$ receives $1-(\ell-1)/(q-1)+\ell/(q-1)=q/(q-1)$. At $q=3$ the outgoing rows alone give the ordered matching, and reflecting the construction gives the reverse kernel.
+
+**Strict support changes the ordered kernel claim.** At $q=3$ and $r\ge2$, the $n$ step-one arcs can reach only the $n$ ordered diagonals of offset $r+1$. They use the full capacity of this layer. Every step-$k$ arc, $2\le k\le r$, has a forward incidence into that same layer by appending step $r+1-k$, and a backward incidence by prepending that step. If both kernels are positive on every allowed incidence, any split of that arc sends a positive amount into the exhausted layer. Thus arbitrary per-arc splits cannot realize the ordered matching with strictly positive kernels, even though the displayed sparse kernels realize it exactly. These tight circulants are at $s=q$.
 
 In exact integer max-flow tests at $s=q$ the ordinary endpoint-incident matching succeeded on 121 of 121 positive forward equalizers at $q=4$ and 150 of 150 at $q=5$. The capacity $p_up_h+w_uw_h$ with directed $(q-2)p_iw_j$ demands also succeeded for every paired positive price, respectively 110 and 146 graphs. General feasibility of (1) on hypothetical critical supports with $2<s<q$ remains open.
 

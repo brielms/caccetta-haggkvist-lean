@@ -306,6 +306,49 @@ def balanced_mark_bound(arcs, masses, capacities, allowed):
     return result.fun, result.x[:edges]
 
 
+def successor_amount(a, pivot, w, reserve_heads=False):
+    """Test the full row, remove its largest minimum-ratio set, and test again."""
+    successors = [int(j) for j in np.flatnonzero(a[pivot])]
+    holes = {h for h in range(len(a)) if h != pivot and not (a[pivot, h] or a[h, pivot])}
+    returns = [{h for h in holes if a[j, h]} for j in successors]
+    weights = [0]
+    heads = [set()]
+    for mask in range(1, 1 << len(successors)):
+        bit = mask & -mask
+        j = bit.bit_length()-1
+        rest = mask ^ bit
+        weights.append(weights[rest]+w[successors[j]])
+        heads.append(heads[rest] | returns[j])
+    remaining = len(weights)-1
+    best, previous = Fraction(0), None
+    while remaining:
+        minimum, bottleneck = None, 0
+        sub = remaining
+        while sub:
+            rate = Fraction(sum(w[h] for h in heads[sub] & holes), weights[sub])
+            if minimum is None or rate < minimum:
+                minimum, bottleneck = rate, sub
+            elif rate == minimum:
+                bottleneck |= sub
+            sub = (sub-1) & remaining
+        assert sum(w[h] for h in heads[bottleneck] & holes) == minimum*weights[bottleneck]
+        assert previous is None or minimum > previous
+        best = max(best, weights[remaining]*minimum)
+        if reserve_heads:
+            holes -= heads[bottleneck]
+        remaining ^= bottleneck
+        previous = minimum
+    return best
+
+
+def successor_test(a, p, w, reserve_heads=False):
+    arcs, _, _ = square_sides(a)
+    target = sum(2*p[i]*w[j]-p[j]*w[i] for i, j in arcs)
+    forward = sum(p[i]*successor_amount(a, i, w, reserve_heads) for i in range(len(a)))
+    backward = sum(w[i]*successor_amount(a.T, i, p, reserve_heads) for i in range(len(a)))
+    return max(forward, backward)-target
+
+
 ORDERED_NINE = [14, 132, 24, 48, 96, 322, 387, 268, 5]
 ENVELOPE_NINE = [258, 100, 112, 385, 33, 72, 136, 273, 6]
 
@@ -375,6 +418,8 @@ def controls():
     scaled = {d: 125*v for d, v in cap.items()}
     assert tightest_cut(adjusted, scaled, neighbors, nonempty=True)[0] == 415600
     print("Nine-vertex shared-column kernel, certified maximum load:", nine_kernel_witness(a, p, w))
+    assert successor_test(a, p, w, reserve_heads=True) == Fraction(-1751374102, 43739)
+    assert successor_test(a, p, w) == 748998
 
     a = matrix(ENVELOPE_NINE)
     w, _ = flat_weights(a, 3)
@@ -468,6 +513,9 @@ def replay(q, attempts, seed, cuts=False, kernels=False, critical=False):
                 s, pc, wc = point
                 counts["crossing at 3" if abs(s-3) < 1e-8 else "crossing above 3" if s > 3 else "crossing below 3"] += 1
                 counts["crossing negative reverse difference"] += pc @ (a.T-a) @ wc < -1e-8
+                scaled_p = [round(float(x)*1e10) for x in pc]
+                scaled_w = [round(float(x)*1e10) for x in wc]
+                counts["crossing successor cut deficient"] += successor_test(a, scaled_p, scaled_w) < -10**13
                 for mode in ("ordered", "ordinary", "pooled"):
                     *_, mass, capacity, choices = cut_data(a, pc, wc, mode)
                     mass = [round(x*1e10) for x in mass]
@@ -488,6 +536,9 @@ def replay(q, attempts, seed, cuts=False, kernels=False, critical=False):
         diff = sum(p[j]*w[i]-p[i]*w[j] for i, j in arcs)
         counts["reverse difference "+("negative" if diff < 0 else "positive" if diff > 0 else "zero")] += 1
         if q == 3:
+            successor_margin = successor_test(a, p, w)
+            counts["successor cut deficient"] += successor_margin < 0
+            counts["successor cut equality"] += successor_margin == 0
             for mode in ("ordered", "pooled", "symmetric"):
                 *_, mass, cap, choices = cut_data(a, p, w, mode)
                 value, _, _ = tightest_cut(mass, cap, choices, nonempty=cuts and mode=="ordered")
@@ -498,6 +549,10 @@ def replay(q, attempts, seed, cuts=False, kernels=False, critical=False):
                     price, _ = balanced_mark_bound(arcs, mass, cap, choices)
                     counts["ordered marks below constant"] += price < sum(cap.values())/sum(mass)-1e-7
             if kernels:
+                if t == sum(w):
+                    positive = kernel_split(a, p, w, q, positive_floor=1e-4)
+                    counts["normalized strict-floor ordered half feasible"] += (
+                        positive is not None and positive[0] <= 1+1e-8)
                 for name, pooled in (("ordered", False), ("pooled", True)):
                     counts[name+" kernel "+kernel_result(a, p, w, q, pooled)] += 1
                 repaired = kernel_result(a, p, w, q, pooled=True, shared_columns=True,
