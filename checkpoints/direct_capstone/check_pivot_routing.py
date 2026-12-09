@@ -12,7 +12,7 @@ from scipy.sparse.csgraph import maximum_flow
 
 from check_completed_pivots import (
     PRICE, PRIME, SEVEN, check_support, child_value, circulant, complete, matrix,
-    panel, planted, root_value, row_value,
+    nonedges, panel, planted, root_value, row_value,
 )
 from check_neighborhood_weights import substitute
 from check_separator_transport import FLOW, NINE, TOL, hard, holes
@@ -107,6 +107,33 @@ def check_critical_margins():
             routed = relation + res.flow[np.ix_(sources, n+heads)].toarray()
             assert np.all(routed.sum(axis=1) == s-1) and np.all(routed.sum(axis=0) == s)
             assert np.array_equal(routed > 0, relation > 0)
+
+
+def check_square_matching():
+    cases = [
+        (FLOW, [85, 70, 109, 40, 34, 121, 22], 397),
+        ([44, 1, 24, 176, 130, 208, 6, 66],
+         [2771, 2621, 716, 1241, 2165, 764, 923, 302], 10934),
+    ]
+    for masks, weights, constant in cases:
+        a, w = matrix(masks), np.array(weights)
+        check_support(a, 3)
+        assert np.all(w + 3*a @ w == constant)
+        arcs, diagonals = list(zip(*np.nonzero(a))), nonedges(a)
+        m = len(arcs)
+        supply = [w[i]*w[j] for i, j in arcs]
+        n = m + len(diagonals) + 2
+        graph = np.zeros((n, n), dtype=np.int64)
+        graph[-2, :m] = supply
+        for k, (u, h) in enumerate(diagonals, m):
+            graph[k, -1] = 2*w[u]*w[h]
+            for e, (i, j) in enumerate(arcs):
+                if ((i == u and a[j, h]) or (i == h and a[j, u])
+                        or (j == u and a[h, i]) or (j == h and a[u, i])):
+                    graph[e, k] = supply[e]
+        assert maximum_flow(csr_matrix(graph), n-2, n-1).flow_value == sum(supply)
+        if masks == FLOW:
+            assert (a @ w)[4] == 121 and (holes(a) @ w)[4] == 92
 
 
 def check_routing(a, q, w):
@@ -222,6 +249,7 @@ if __name__ == "__main__":
     check_nine()
     check_harmonic_repair()
     check_critical_margins()
+    check_square_matching()
     for q, a in ([(3, a) for _, a in panel()] + [(3, matrix(NINE)), (3, matrix(FLOW))]
                  + [(q, circulant(q*r+1, r)) for q in (4, 5) for r in (1, 2, 3)]):
         for price in (np.ones(len(a), dtype=int), np.arange(1, len(a)+1)):

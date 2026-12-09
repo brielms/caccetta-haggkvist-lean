@@ -107,6 +107,80 @@ to the remaining margins. Dividing each row by $(s-1)w_i$ gives (4).
 Two distinct components would each require strictly more head capacity
 than source mass, contrary to the equality of the totals.
 
+## A common law for the two endpoint transitions
+
+The forward and reverse kernels from (4) can be joined exactly. Draw an
+ordered distinct pair $(u,i)$ with probability proportional to $p_u w_i$.
+Hold $u$ fixed and use $K_u$ to move $i$ to $h$. The resulting pair
+$(u,h)$ has the original product law conditioned further on $u\nrightarrow h$.
+Indeed its unnormalized mass is $s p_u w_h/(s-1)$ at each such pair.
+Starting with $(j,h)$ from the original law and applying the reverse-graph
+kernel at $h$ to $j$ gives **the same intermediate law**. Use the conditional
+reverse of this second transition to move $u$ to $j$. The final pair
+$(j,h)$ has exactly the starting distribution. Each endpoint stays or
+moves along an arc of the original graph. In particular this constructs
+one stationary chain on ordered distinct pairs. Its forward-arc frequency
+is $1/s$, since $s\sum_{u\to i}p_u w_i=1-\sum_u p_u w_u$.
+
+## The remaining Hall cuts on marked squares at three
+
+There is a finite matching problem at the positive critical price that
+would suffice to complete the proof. Use $w$ on **both** endpoints.
+Give each arc $i\to j$ supply $w_i w_j$ and each unordered nonedge
+$\{u,h\}$ capacity $2w_u w_h$. Allow an arc to use either diagonal
+of any directed square containing it. On a maximal 3-free support a
+two-step path with nonadjacent endpoints always extends to such a square.
+
+Write $U=\sum_i w_i^2$ and $E=\sum_{i\to j}w_iw_j$. By the equalizer
+equation $sE=1-U$. The total capacity of the nonedges is
+$1-U-2E=(s-2)E$. Thus a feasible matching forces $s\ge3$. Proving it
+at the critical price on a smallest obstruction would contradict $s<3$.
+In particular $s>2$ at such an obstruction, since strong triangle-free
+supports have a nonedge of positive capacity.
+
+**Cut theorem.** Fix any family $L$ of arcs. Put
+$K_i=\{j:(i,j)\in L\}$, let $R_i=R(K_i)$ and $D_i=D(K_i)$ at pivot $i$
+for the nonempty $K_i$, and let $\Gamma(L)$ be its allowed diagonals.
+Use the sums
+
+$$
+M_L=\sum_i w_i w(K_i),\quad B_L=\sum_{i:K_i\ne\varnothing} w_i w(R_i),
+\quad C_L=2\sum_{\{u,h\}\in\Gamma(L)}w_u w_h .
+$$
+
+Every Hall cut with $C_L<M_L$ must satisfy
+
+$$
+\sum_{i:K_i\ne\varnothing}\bigl(w_i^2+s w_i w(D_i)\bigr)
+           +s(C_L-B_L)<M_L. \tag{5}
+$$
+
+Indeed (1) also holds at the real coefficient $s$, since all proper
+children pay at $q>s$. Multiply it by $w_i$ and sum.
+This gives $s B_L\ge(s-1)M_L+\sum_i(w_i^2+s w_iw(D_i))$, with the
+sum restricted to active tails. Each term counted in $B_L$ uses an
+allowed diagonal, and each diagonal has just two ends, so $C_L\ge B_L$.
+Substitution proves (5).
+
+In particular, if no diagonal in the forward routing is reached from
+**both** ends, $C_L\ge2B_L$ and the cut is paid since $s>2$. This
+discharges every cut whose tails form a clique, including all one-pivot
+cuts. A remaining deficient cut must use an actual square from *each*
+end of some diagonal and must exhaust the explicit credits in (5).
+The open inequality is $C_L\ge M_L$ on these overlapping families.
+
+Keeping only the ordered diagonal reached from the tail would fail even
+at a positive flat price. On the seven-vertex support with masks
+$(18,4,88,17,32,66,9)$, the integer prices $(85,70,109,40,34,121,22)$
+give $w+3Aw=397\mathbf1$. At pivot 4 the successor mass is 121 and
+the entire second neighborhood weighs only 92. Allowing both ends and
+both diagonals routes every arc at these same prices by integral flow.
+The exact checker also tests the eight-vertex prime. On the tight
+circulant $C_{3r+1}(1,\ldots,r)$ with uniform prices the arc
+$i\to i+k$ can take the ordered diagonal $(i,i+k+r)$. This is a
+bijection onto the ordered nonedges, so every unordered capacity is met
+exactly at every degree.
+
 ## A finite path can discharge the obstruction
 
 **Theorem.** Take any directed path $v_0,\ldots,v_\ell$ with
@@ -216,13 +290,11 @@ in the ratio $4:1$ gives **both** margins positive,
 $(86/77,32/385)$. Same-tail randomization fails on these very prices.
 [Original exact arc obstruction](CompletedPivots.md)
 
-The Hall routing in (1) and the load bound in (2) are proved at arbitrary
-order. To close the parent at three, a mixture of outgoing and
-second-neighborhood children must give at most one unit
-of load at **every head**. The local transports in (1) each have
-capacity $3w_h$ at a second neighbor and depend on their pivot.
-Combining them under a single head budget requires another argument.
-The data above establishes feasibility on the tested matrices.
+The enlarged child pool paid every parent head in the reported searches.
+The proof still needs a common capacity bound across pivots. For the
+square matching above that obligation is precisely $C_L\ge M_L$ for the
+families left by (5). Establishing it rules out the critical coefficient
+$s<3$ regardless of the degree or order.
 
 Run `python checkpoints/direct_capstone/check_pivot_routing.py` for the
 exact witnesses and path controls, and append `--stress` to repeat the
