@@ -107,7 +107,80 @@ def check_substitution():
     assert np.array_equal(slack, expected)
 
 
+def profile_graph(word, core):
+    n = len(word)
+    a = np.zeros((n+len(core),n+len(core)), dtype=int)
+    a[:n,:n] = np.triu(np.ones((n,n),dtype=int),1)
+    a[n:,n:] = core
+    g = np.array(word)
+    a[:n,n:], a[n:,:n] = g > 0, (g < 0).T
+    return a
+
+
+def compress_profiles(word, line_weights, pivot_weights, t):
+    # The tests use even input masses/offset, giving integral cell endpoints.
+    ends = list(map(int, np.cumsum(line_weights)))
+    starts = [0] + ends[:-1]
+    b = ends[-1]
+    profiles = set(word)
+    center = {g: b+t+sum(x*y for x,y in zip(g,pivot_weights)) for g in profiles}
+    cuts = {0,b} | {c//2 for c in center.values() if 0 < c < 2*b}
+    for k in range(len(pivot_weights)):
+        cuts.add(next((s for s,g in zip(starts,word) if g[k]<0),b))
+        cuts.add(max((s for s,g in zip(ends,word) if g[k]>0),default=0))
+    compact, weights = [], []
+    ordered = sorted(cuts)
+    for lo,hi in zip(ordered,ordered[1:]):
+        mass = {}
+        for s,e,g in zip(starts,ends,word):
+            x = min(e,hi)-max(s,lo)
+            if x>0:
+                mass[g] = mass.get(g,0)+x
+        types = list(mass)
+        # Append the last block. Terms depending on order are pair costs.
+        slope = {g: -2 if center[g]>=2*hi else 2 for g in types}
+        best = {0:(0,())}
+        for mask in range(1,1<<len(types)):
+            candidates = []
+            for j,g in enumerate(types):
+                if not mask & (1<<j):
+                    continue
+                rest = mask ^ (1<<j)
+                cost, order = best[rest]
+                for h in order:
+                    inv = any(x<0<y for x,y in zip(h,g))
+                    cost += mass[h]*mass[g]*(slope[g]+int(inv))
+                candidates.append((cost,order+(g,)))
+            best[mask] = min(candidates)
+        order = best[(1<<len(types))-1][1]
+        compact.extend(order)
+        weights.extend(mass[g] for g in order)
+    return compact, weights
+
+
+def check_compression():
+    rng = Random(11472)
+    for ternary in (False, True):
+        core = matrix([2,0])
+        alphabet = (-1,0,1) if ternary else (-1,1)
+        types = list(product(alphabet,repeat=2))
+        largest = 0
+        for _ in range(60):
+            word = [rng.choice(types) for _ in range(76)]
+            w = [2*rng.randrange(1,7) for _ in word]
+            pivot = [2*rng.randrange(1,35) for _ in core]
+            t = 2*rng.randrange(-sum(w)//2,sum(w)//2+1)
+            out, weights = compress_profiles(word,w,pivot,t)
+            old = defect(profile_graph(word,core),w+pivot,t)
+            new = defect(profile_graph(out,core),weights+pivot,t)
+            assert new <= old
+            assert len(out) <= len(types)*(len(types)+5)
+            largest = max(largest,len(out)+2)
+        print("two-pivot compression", alphabet, "largest output in control set", largest)
+
+
 if __name__ == "__main__":
     check_pivots()
     check_deletions()
     check_substitution()
+    check_compression()

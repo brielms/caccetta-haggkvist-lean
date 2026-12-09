@@ -42,6 +42,8 @@ $$
 
 On a tournament $\Delta$ is minus the mass of the triangle-free arcs, whose row-domination relation is a strict poset. The baseline treats series-parallel posets. The five-vertex tournament with masks $(18,28,1,21,4)$ has an induced $N$. The subsequent one-pivot theorem proves this example and every tournament made transitive by deleting one vertex. With two pivots, the display must charge the intersection of their inversion sets: earlier type $(-,-)$ and later type $(+,+)$. Find a term that controls this intersection together with the free arcs meeting the pivots, or another proof for arbitrary tournaments. [Proof and oriented-graph extensions](TranslatedPivot.md)
 
+The joint inversion indicator now gives a bounded reduction: for two pivots, searching all weighted tournaments on at most 38 vertices suffices for that entire class. Representative-point rounding preserves ordered-pair mass in expectation within each cell. Attack the remaining weighted inequality; finite unweighted checks do not settle it.
+
 At balanced weights $Aw=A^\top w$, setting $t=0$ gives Target 2. For a Fisher lottery, balance holds on its positive support. The quadratic surplus adds under substitution, and the balanced property descends to quotient and fibers. For Target 1 the root rows add at each vertex, but actual transfer measures also incur the charge at the replacement head. The certificate composition in [PrimeTransfers.md](PrimeTransfers.md) accounts for this charge.
 
 ## Controls and proof status
