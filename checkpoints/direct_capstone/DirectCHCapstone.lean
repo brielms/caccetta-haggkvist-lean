@@ -520,37 +520,39 @@ lemma mSubMatForm_nonneg_of_zero_row {V : Type*} [Fintype V] [DecidableEq V]
   dsimp [mSubMatForm]
   exact add_nonneg (mul_nonneg (sq_nonneg _) hqterm) hxterm
 
+private theorem exists_sink_of_isQFree {m q : ℕ} (hm : 0 < m) (hmq : m ≤ q)
+    {adj : Fin m → Fin m → Prop} (hfree : IsQFree adj q) : ∃ z, ∀ u, ¬ adj z u := by
+  by_contra hno; push Not at hno
+  choose f hf using hno
+  let seq : ℕ → Fin m := fun k => Nat.iterate f k ⟨0, by omega⟩
+  have hstep : ∀ k, adj (seq k) (seq (k + 1)) := fun k => by
+    dsimp [seq]
+    rw [← Function.iterate_succ_apply, Function.iterate_succ_apply']
+    exact hf _
+  have hwalk : ∀ a b, a ≤ b → hasWalk adj (b - a) (seq a) (seq b) := by
+    intro a b hab
+    obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hab
+    rw [Nat.add_sub_cancel_left]
+    induction d with
+    | zero => rfl
+    | succ d ih =>
+        have hconcat : ∀ (k : ℕ) (u v w : Fin m), hasWalk adj k u v → adj v w → hasWalk adj (k + 1) u w := by
+          intro k; induction k with
+          | zero => intro u v w huv hvw; subst huv; exact ⟨w, hvw, rfl⟩
+          | succ k ihk => intro u v w ⟨c, huc, hcv⟩ hvw; exact ⟨c, huc, ihk c v w hcv hvw⟩
+        exact hconcat d (seq a) (seq (a + d)) (seq (a + d + 1)) (ih (Nat.le_add_right a d)) (hstep (a + d))
+  have hcard_lt : Fintype.card (Fin m) < Fintype.card (Fin (m + 1)) := by simp
+  obtain ⟨i, j, hij, heq⟩ := Fintype.exists_ne_map_eq_of_card_lt (fun k : Fin (m + 1) => seq k.1) hcard_lt
+  rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hij) with hlt | hlt
+  · have hw := hwalk i.1 j.1 (le_of_lt hlt); rw [heq] at hw
+    exact hfree (j.1 - i.1) (by omega) (by omega) (seq j.1) hw
+  · have hw := hwalk j.1 i.1 (le_of_lt hlt); rw [← heq] at hw
+    exact hfree (i.1 - j.1) (by omega) (by omega) (seq i.1) hw
+
 /-- Base case `2 ≤ m ≤ q`: every `q`-free digraph on `m ≤ q` vertices has a sink. -/
 theorem mSubFracCopos_base_le_q {q m : ℕ} (hm2 : 2 ≤ m) (hmq : m ≤ q) : MSubFracCopos q m := by
   intro adj _ hfree A hA x hx
-  have hsink : ∃ z : Fin m, ∀ u : Fin m, ¬ adj z u := by
-    by_contra hno; push Not at hno
-    choose f hf using hno
-    let seq : ℕ → Fin m := fun k => Nat.iterate f k ⟨0, by omega⟩
-    have hstep : ∀ k, adj (seq k) (seq (k + 1)) := fun k => by
-      dsimp [seq]
-      rw [← Function.iterate_succ_apply, Function.iterate_succ_apply']
-      exact hf _
-    have hwalk : ∀ a b, a ≤ b → hasWalk adj (b - a) (seq a) (seq b) := by
-      intro a b hab
-      obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hab
-      rw [Nat.add_sub_cancel_left]
-      induction d with
-      | zero => rfl
-      | succ d ih =>
-          have hconcat : ∀ (k : ℕ) (u v w : Fin m), hasWalk adj k u v → adj v w → hasWalk adj (k + 1) u w := by
-            intro k; induction k with
-            | zero => intro u v w huv hvw; subst huv; exact ⟨w, hvw, rfl⟩
-            | succ k ihk => intro u v w ⟨c, huc, hcv⟩ hvw; exact ⟨c, huc, ihk c v w hcv hvw⟩
-          exact hconcat d (seq a) (seq (a + d)) (seq (a + d + 1)) (ih (Nat.le_add_right a d)) (hstep (a + d))
-    have hcard_lt : Fintype.card (Fin m) < Fintype.card (Fin (m + 1)) := by simp
-    obtain ⟨i, j, hij, heq⟩ := Fintype.exists_ne_map_eq_of_card_lt (fun k : Fin (m + 1) => seq k.1) hcard_lt
-    rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hij) with hlt | hlt
-    · have hw := hwalk i.1 j.1 (le_of_lt hlt); rw [heq] at hw
-      exact hfree (j.1 - i.1) (by omega) (by omega) (seq j.1) hw
-    · have hw := hwalk j.1 i.1 (le_of_lt hlt); rw [← heq] at hw
-      exact hfree (i.1 - j.1) (by omega) (by omega) (seq i.1) hw
-  obtain ⟨z, hz⟩ := hsink
+  obtain ⟨z, hz⟩ := exists_sink_of_isQFree (by omega) hmq hfree
   have hrow0 : ∀ u : Fin m, A z u = 0 := fun u => by
     have h1 := hA z u
     have h0 : adjMat adj z u = 0 := by simp [adjMat, hz u]
@@ -2717,6 +2719,163 @@ theorem cycle_product_paired_weights {s : ℕ} (hs : 0 < s) (b : Fin s → ℝ) 
     change d i * (y i / Z) ≤ 1
     rw [← mul_div_assoc, hdy, div_le_one hZpos]; exact hZ
 
+/-! ### Continuous removal of short return walks -/
+
+private theorem hasWalk_mono {V : Type*} {D E : V → V → Prop}
+    (h : ∀ i j, D i j → E i j) {k : ℕ} {a b : V} (w : hasWalk D k a b) : hasWalk E k a b := by
+  induction k generalizing a with
+  | zero => exact w
+  | succ k ih =>
+    obtain ⟨c, hac, hcb⟩ := w
+    exact ⟨c, h a c hac, ih hcb⟩
+
+/-- Split a nonempty walk at one of its lightest arcs. -/
+private theorem split_at_lightest_arc {V : Type*} (A : V → V → ℝ) {D : V → V → Prop}
+    {k : ℕ} {a b : V} (hk : 0 < k) (w : hasWalk D k a b) :
+    ∃ u v l r, l + r + 1 = k ∧ D u v ∧
+      hasWalk (fun i j => A u v ≤ A i j) l a u ∧ hasWalk (fun i j => A u v ≤ A i j) r v b := by
+  induction k generalizing a with
+  | zero => omega
+  | succ k ih =>
+    obtain ⟨c, hac, hcb⟩ := w
+    by_cases hzero : k = 0
+    · subst k
+      exact ⟨a, c, 0, 0, rfl, hac, rfl, hcb⟩
+    obtain ⟨u, v, l, r, hlen, huv, hpre, hsuf⟩ := ih (by omega) hcb
+    by_cases hle : A a c ≤ A u v
+    · refine ⟨a, c, 0, k, by omega, hac, rfl, ?_⟩
+      have h1 := hasWalk_mono (fun _ _ h => le_trans hle h) hpre
+      have h2 := hasWalk_mono (fun _ _ h => le_trans hle h) hsuf
+      have h3 : hasWalk (fun i j => A a c ≤ A i j) (r + 1) u b := ⟨v, hle, h2⟩
+      exact (show l + (r + 1) = k by omega) ▸ hasWalk_append h1 h3
+    · exact ⟨u, v, l + 1, r, by omega, huv, ⟨c, le_of_not_ge hle, hpre⟩, hsuf⟩
+
+/-- Thresholds attained by the edge and an entire return walk that closes within q steps. -/
+private def shortReturnLevels {m : ℕ} (q : ℕ) (A : Fin m → Fin m → ℝ) (i j : Fin m) : Finset ℝ := by
+  classical
+  exact insert 0 (((univ : Finset (Fin m × Fin m)).image (fun e => A e.1 e.2)).filter fun t =>
+    t ≤ A i j ∧ ∃ k < q, hasWalk (fun u v => t ≤ A u v) k j i)
+
+private theorem zero_mem_shortReturnLevels {m : ℕ} (q : ℕ) (A : Fin m → Fin m → ℝ) (i j : Fin m) :
+    0 ∈ shortReturnLevels q A i j := by classical unfold shortReturnLevels; exact mem_insert_self ..
+
+/-- Subtract the largest bottleneck of a short closed walk through each arc. -/
+def shortReturnTrim {m : ℕ} (q : ℕ) (A : Fin m → Fin m → ℝ) (i j : Fin m) : ℝ :=
+  A i j - (shortReturnLevels q A i j).max' ⟨0, zero_mem_shortReturnLevels q A i j⟩
+
+theorem shortReturnTrim_bounds {m : ℕ} (q : ℕ) (A : Fin m → Fin m → ℝ) (hA : ∀ i j, 0 ≤ A i j)
+    (i j : Fin m) : 0 ≤ shortReturnTrim q A i j ∧ shortReturnTrim q A i j ≤ A i j := by
+  classical
+  unfold shortReturnTrim
+  constructor
+  · apply sub_nonneg.mpr
+    apply max'_le
+    intro t ht
+    rcases mem_insert.mp ht with h | h
+    · simpa only [h] using hA i j
+    · exact (mem_filter.mp h).2.1
+  · exact sub_le_self _ (le_max' _ 0 (zero_mem_shortReturnLevels q A i j))
+
+theorem shortReturnTrim_isQFree {m : ℕ} (q : ℕ) (A : Fin m → Fin m → ℝ) :
+    IsQFree (fun i j => 0 < shortReturnTrim q A i j) q := by
+  classical
+  intro k hk hkq a w
+  obtain ⟨u, v, l, r, hlen, huv, hpre, hsuf⟩ := split_at_lightest_arc A hk w
+  have hmem : A u v ∈ shortReturnLevels q A u v := by
+    apply mem_insert_of_mem
+    exact mem_filter.mpr ⟨mem_image.mpr ⟨(u,v), mem_univ _, rfl⟩, le_rfl,
+      r + l, by omega, hasWalk_append hsuf hpre⟩
+  exact (not_lt_of_ge (le_max' _ _ hmem)) (sub_pos.mp huv)
+
+theorem shortReturnTrim_eq_of_isQFree {m : ℕ} (q : ℕ) (A : Fin m → Fin m → ℝ)
+    (hf : IsQFree (fun i j => 0 < A i j) q) : shortReturnTrim q A = A := by
+  classical
+  funext i j
+  unfold shortReturnTrim
+  suffices h : (shortReturnLevels q A i j).max' ⟨0, zero_mem_shortReturnLevels q A i j⟩ = 0 by rw [h, sub_zero]
+  apply le_antisymm _ (le_max' _ _ (zero_mem_shortReturnLevels q A i j))
+  apply max'_le
+  intro t ht
+  rcases mem_insert.mp ht with ht | ht
+  · exact ht.le
+  obtain ⟨hle, k, hk, hw⟩ := (mem_filter.mp ht).2
+  by_contra! hpos
+  exact hf (k+1) (by omega) (by omega) i ⟨j, hpos.trans_le hle, hasWalk_mono (fun _ _ h => hpos.trans_le h) hw⟩
+
+/-- The symmetric paired linear feasibility problem, with both weights in the simplex. -/
+def SimplexPairedBounds {m : ℕ} (W : Fin m → Fin m → ℝ) : Prop :=
+  ∃ u ∈ simplex m, ∃ v ∈ simplex m,
+    (∀ j, matVec (fun i k => W k i) u j + v j ≤ 1) ∧ (∀ i, matVec W v i + u i ≤ 1)
+
+theorem SimplexPairedBounds.mono {m : ℕ} {B W : Fin m → Fin m → ℝ} (h : SimplexPairedBounds W)
+    (hle : ∀ i j, B i j ≤ W i j) : SimplexPairedBounds B := by
+  obtain ⟨u, hu, v, hv, hx, hy⟩ := h
+  exact ⟨u, hu, v, hv, fun j => (add_le_add_left (sum_le_sum fun i _ =>
+    mul_le_mul_of_nonneg_right (hle i j) (hu.1 i)) _).trans (hx j),
+    fun i => (add_le_add_left (sum_le_sum fun j _ =>
+    mul_le_mul_of_nonneg_right (hle i j) (hv.1 j)) _).trans (hy i)⟩
+
+/-- The continuous trimmed statement and the binary q-free statement are equivalent. -/
+theorem shortReturnTrim_paired_iff (q m : ℕ) :
+    (∀ A : Fin m → Fin m → ℝ, (∀ i j, 0 ≤ A i j ∧ A i j ≤ 1) →
+      SimplexPairedBounds (fun i j => (q : ℝ) * shortReturnTrim q A i j)) ↔
+    (∀ (D : Fin m → Fin m → Prop) [DecidableRel D], IsQFree D q →
+      SimplexPairedBounds (fun i j => (q : ℝ) * adjMat D i j)) := by
+  classical
+  constructor
+  · intro h D _ hf
+    have hpos : (fun i j => 0 < adjMat D i j) = D := by
+      funext i j; apply propext; by_cases hd : D i j <;> simp [adjMat, hd]
+    have hfix := shortReturnTrim_eq_of_isQFree q (adjMat D) (by rw [hpos]; exact hf)
+    simpa only [hfix] using h (adjMat D) (fun i j => by unfold adjMat; split <;> norm_num)
+  · intro h A hA
+    let D (i j : Fin m) := 0 < shortReturnTrim q A i j
+    apply (h D (shortReturnTrim_isQFree q A)).mono
+    intro i j
+    apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg q)
+    have hb := shortReturnTrim_bounds q A (fun i j => (hA i j).1) i j
+    by_cases hd : D i j
+    · simpa [adjMat, hd] using hb.2.trans (hA i j).2
+    · have hz : shortReturnTrim q A i j = 0 := le_antisymm (le_of_not_gt hd) hb.1
+      simp [adjMat, hd, hz]
+
+/-- Through order q the trimmed LP is unconditional for every nonnegative matrix. -/
+theorem shortReturnTrim_paired_of_order_le {q m : ℕ} (hm : 0 < m) (hmq : m ≤ q)
+    (A : Fin m → Fin m → ℝ) (hA : ∀ i j, 0 ≤ A i j) :
+    SimplexPairedBounds (fun i j => (q : ℝ) * shortReturnTrim q A i j) := by
+  classical
+  have hf := shortReturnTrim_isQFree q A
+  obtain ⟨sink, hsink⟩ := exists_sink_of_isQFree hm hmq hf
+  obtain ⟨src, hsrc⟩ := exists_sink_of_isQFree hm hmq (isQFree_revAdj hf)
+  have hs (j : Fin m) : shortReturnTrim q A sink j = 0 :=
+    le_antisymm (le_of_not_gt (hsink j)) (shortReturnTrim_bounds q A hA sink j).1
+  have ht (i : Fin m) : shortReturnTrim q A i src = 0 :=
+    le_antisymm (le_of_not_gt (hsrc i)) (shortReturnTrim_bounds q A hA i src).1
+  let e (i j : Fin m) : ℝ := if j = i then 1 else 0
+  have he (i : Fin m) : e i ∈ simplex m := ⟨fun j => by dsimp [e]; split <;> norm_num, by simp [e]⟩
+  refine ⟨e sink, he _, e src, he _, ?_, ?_⟩
+  · intro j
+    by_cases hj : j = src <;> simp [matVec, e, hs, hj]
+  · intro i
+    by_cases hi : i = sink <;> simp [matVec, e, ht, hi]
+
+/-- Universal feasibility of the trimmed continuous LP suffices for literal CH. -/
+theorem literal_CH_of_shortReturnTrim_paired
+    (h : ∀ q m : ℕ, 3 ≤ q → q < m → ∀ A : Fin m → Fin m → ℝ, (∀ i j, 0 ≤ A i j ∧ A i j ≤ 1) →
+      SimplexPairedBounds (fun i j => (q : ℝ) * shortReturnTrim q A i j)) :
+    CH.CaccettaHaggkvistConjecture := by
+  apply literal_CH_of_paired_bounds
+  intro q m hq hm D _ hf
+  obtain ⟨u, hu, v, hv, hin, hout⟩ := (shortReturnTrim_paired_iff q m).mp (h q m hq hm) D hf
+  refine ⟨u, v, by rw [hv.2]; exact zero_lt_one, ?_, ?_⟩
+  · intro j
+    rw [hv.2, add_comm]
+    simpa only [matVec, mul_assoc, ← Finset.mul_sum] using hin j
+  · intro i
+    rw [hu.2, add_comm]
+    simpa only [matVec, mul_assoc, ← Finset.mul_sum] using hout i
+
+
 end
 
 end LeanCH.DirectCapstone
@@ -2796,3 +2955,27 @@ info: 'LeanCH.DirectCapstone.cycle_product_paired_weights' depends on axioms: [p
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.cycle_product_paired_weights
+
+/--
+info: 'LeanCH.DirectCapstone.shortReturnTrim_isQFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.shortReturnTrim_isQFree
+
+/--
+info: 'LeanCH.DirectCapstone.shortReturnTrim_paired_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.shortReturnTrim_paired_iff
+
+/--
+info: 'LeanCH.DirectCapstone.shortReturnTrim_paired_of_order_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.shortReturnTrim_paired_of_order_le
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_shortReturnTrim_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_shortReturnTrim_paired

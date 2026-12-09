@@ -114,7 +114,53 @@ by the arithmetic-geometric mean inequality. Multiplying the strict bounds gives
 $q^s P\prod_j z_j>s^s cP\prod_j z_j$, a contradiction. Normalize $z$ to total one
 and give the same normalized mass to tail $i$ in $u$ and its successor in $v$.
 Both bounds follow. This recovers coefficient 1 on the triangle at $q=3$ and
-gives $64/27$ at $q=4$. Sufficiency for graphs with interacting cycles remains open.
+gives $64/27$ at $q=4$. This suggests the all-cutoff polynomial
+
+$$
+W_q^{\rm poly}(A)=qA-\sum_{s=3}^{q}(q/s)^s A\odot(A^{s-1})^T
+$$
+
+for oriented supports. Each simple short cycle contributes at least its required
+penalty to each of its arcs. Additional return walks only lower entries. At $q=4$
+the square coefficient stays 1 and increasing the triangle coefficient from 2 to
+$64/27$ preserves every previously feasible pair. Sufficiency for arbitrary graphs
+with interacting cycles remains open.
+
+**The repaired costs also work across blocks.** Arrange $qd+1$ blocks cyclically,
+and allow arcs from a block to any of the next $d$ blocks, with arbitrary costs at
+most $q$. Within each block use any matrix admitting a simplex pair, for example
+a directed cycle with the sharp product correction above. Divide each local pair
+by $qd+1$ and concatenate. At each vertex the within-block inequality contributes
+at most $1/(qd+1)$. Each of at most $d$ neighboring blocks contributes at most
+$q/(qd+1)$ in either direction. This gives both bounds on the full graph for arbitrary
+block sizes. A short closed walk cannot cross blocks, since its total forward
+advance would be in $[1,qd]$. In particular, on the fifteen-vertex example the
+repaired triangle costs are exactly 2, and uniform weights give equality at every vertex.
+
+### A continuous correction with an exact binary reduction
+
+For an edge $e$, let $b_e$ be the largest, over directed cycles of length at most
+$q$ through $e$, of the smallest edge weight on that cycle. Use zero when the
+family is empty. Set $B_e=A_e-b_e$ and use $W_q=qB$ in the simplex LP. This
+correction is continuous, since $b_e$ is a finite maximum of finite minima.
+In the maximum-entry norm the map $A\mapsto B$ is $2$-Lipschitz.
+
+Each short cycle loses a lightest edge: at that edge $b_e=A_e$.
+Consequently the positive support of $B$ is $q$-free. On a $q$-free positive
+support the correction fixes every entry. These facts give an equivalence
+at **every** order and cutoff, checked by `shortReturnTrim_paired_iff`:
+
+* Every matrix $0\le A\le1$ admits simplex weights for $qB(A)$ if and only if
+  every binary $q$-free adjacency matrix $D$ admits simplex weights for $qD$.
+
+For the forward direction take $A=D$. For the reverse take $D$ to be the positive
+support of $B$. Entrywise $0\le B\le D$, so the same nonnegative pair works for $B$.
+This leaves only the binary $q$-free existence question, and
+`literal_CH_of_shortReturnTrim_paired` connects that question to literal CH.
+The continuous LP is unconditionally feasible when $1\le m\le q$
+(`shortReturnTrim_paired_of_order_le`): the surviving graph is acyclic, so take $u$
+at a sink and $v$ at a source. The same construction works at any order if the
+original support has no simple directed cycle longer than $q$.
 
 ## An eight-vertex test for the two second-neighborhood signs
 
