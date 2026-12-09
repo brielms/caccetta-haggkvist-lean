@@ -28,6 +28,12 @@ Single self-contained Lean 4 module: [`DirectCHCapstone.lean`](DirectCHCapstone.
    walk of exactly `q` steps (`arc_return`), and the positive-length ball of radius `q` about
    each vertex contains every other vertex (`outBall_eq_erase`).
 
+   The graph also has no proper module with two or more vertices
+   (`DirectCHObstruction.no_proper_module`). For every such set, an outside vertex
+   distinguishes two members by an incoming or an outgoing arc. The proof applies the
+   smaller-order inequality twice, once inside the set and once after replacing the set
+   by a single representative carrying its total weight.
+
 2. **`q`-th Neighborhood Law (`literal_CH_of_weighted_Tq`):**
    ```lean
    theorem literal_CH_of_weighted_Tq

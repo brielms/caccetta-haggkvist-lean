@@ -2351,6 +2351,143 @@ theorem DirectCHObstruction.outBall_eq_erase {q m : ℕ} (O : DirectCHObstructio
     | zero => exact (h (Eq.symm hw)).elim
     | succ k => exact ⟨k + 1, by omega, hkq, hw⟩
 
+/-! ### Proper modules in a minimal obstruction -/
+
+private theorem mSubMatForm_scale {V : Type*} [Fintype V] (A : V → V → ℝ) (q : ℕ) (z : V → ℝ) (c : ℝ) :
+    mSubMatForm A q (fun i => c * z i) = c ^ 2 * mSubMatForm A q z := by
+  have hmv (i : V) : matVec A (fun j => c * z j) i = c * matVec A z i := by
+    dsimp [matVec]; rw [Finset.mul_sum]; exact sum_congr rfl fun _ _ => by ring
+  unfold mSubMatForm
+  simp_rw [hmv, mul_pow, ← Finset.mul_sum]
+  ring
+
+/-- Completing the square exposes the free scalar used when the form is restricted to a block. -/
+private theorem mSubMatForm_shift {V : Type*} [Fintype V] (hm : 2 ≤ Fintype.card V)
+    (A : V → V → ℝ) (q : ℕ) (z : V → ℝ) (t : ℝ) :
+    (∑ i, (t - (q : ℝ) * matVec A z i) ^ 2) - t ^ 2 + (∑ i, z i) ^ 2 - ∑ i, (z i) ^ 2 =
+      mSubMatForm A q z + ((Fintype.card V : ℝ) - 1) *
+        (t - (q : ℝ) / ((Fintype.card V : ℝ) - 1) * ∑ i, matVec A z i) ^ 2 := by
+  have hd : (Fintype.card V : ℝ) - 1 ≠ 0 := by
+    have : (2 : ℝ) ≤ Fintype.card V := by exact_mod_cast hm
+    linarith
+  have hexp (i : V) : (t - (q : ℝ) * matVec A z i) ^ 2 =
+      t ^ 2 - (2 * t * q) * matVec A z i + (q : ℝ) ^ 2 * (matVec A z i) ^ 2 := by ring
+  simp_rw [hexp, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+  simp only [sum_const, card_univ, nsmul_eq_mul, mSubMatForm]
+  field_simp [hd]; ring
+
+private theorem DirectCHObstruction.subset_shift_nonneg {q m : ℕ} (O : DirectCHObstruction q m)
+    (S : Finset (Fin m)) (hS : 2 ≤ S.card) (hsmall : S.card < m)
+    (z : Fin m → ℝ) (hz : ∀ i ∈ S, 0 < z i) (t : ℝ) :
+    0 ≤ (∑ i ∈ S, (t - (q : ℝ) * ∑ j ∈ S, @adjMat _ O.adj O.decAdj i j * z j) ^ 2) - t ^ 2 +
+      (∑ i ∈ S, z i) ^ 2 - ∑ i ∈ S, (z i) ^ 2 := by
+  classical
+  let _ := O.decAdj
+  let AS (a b : S) := adjMat O.adj a.1 b.1
+  let D (a b : S) := O.adj a.1 b.1
+  let zS (a : S) := z a.1
+  let W := ∑ i ∈ S, z i
+  have hW : 0 < W := sum_pos hz (card_pos.mp (by omega))
+  have hsum : ∑ a : S, zS a = W := Finset.sum_coe_sort S z
+  have hbox (a b : S) : 0 ≤ AS a b ∧ AS a b ≤ adjMat D a b := by
+    by_cases he : O.adj a.1 b.1 <;> simp [AS, adjMat, D, he]
+  have hnorm : ∑ a : S, W⁻¹ * zS a = 1 := by rw [← Finset.mul_sum, hsum, inv_mul_cancel₀ hW.ne']
+  have hnn := mSubFracCopos_transport (O.hIH_frac _ hS hsmall) (Fintype.card_coe S) D
+    (isQFree_subtype O.hfree (fun i => i ∈ S)) AS hbox _ (fun a => mul_nonneg (inv_nonneg.mpr hW.le) (hz a.1 a.2).le) hnorm
+  rw [mSubMatForm_scale AS q zS] at hnn
+  have hform : 0 ≤ mSubMatForm AS q zS := nonneg_of_mul_nonneg_right hnn (sq_pos_of_pos (inv_pos.mpr hW))
+  have hcard : 2 ≤ Fintype.card S := by simpa using hS
+  have hd : 0 ≤ (Fintype.card S : ℝ) - 1 := by
+    have : (2 : ℝ) ≤ Fintype.card S := by exact_mod_cast hcard
+    linarith
+  have hshift := mSubMatForm_shift hcard AS q zS t
+  have hge := add_nonneg hform (mul_nonneg hd (sq_nonneg (t - (q : ℝ) / ((Fintype.card S : ℝ) - 1) * ∑ i, matVec AS zS i)))
+  rw [← hshift] at hge
+  have hmv (a : S) : matVec AS zS a = ∑ j ∈ S, adjMat O.adj a.1 j * z j :=
+    Finset.sum_coe_sort S (fun j => adjMat O.adj a.1 j * z j)
+  simp_rw [hmv] at hge
+  rw [Finset.sum_coe_sort S (fun i => (t - (q : ℝ) * ∑ j ∈ S, adjMat O.adj i j * z j) ^ 2),
+    hsum, show (∑ a : S, (zS a) ^ 2) = ∑ i ∈ S, (z i) ^ 2 from Finset.sum_coe_sort S (fun j => (z j) ^ 2)] at hge
+  exact hge
+
+/-- A proper set of at least two vertices in an obstruction cannot be a module:
+some outside vertex distinguishes two members by its incoming or outgoing arcs. -/
+theorem DirectCHObstruction.no_proper_module {q m : ℕ} (O : DirectCHObstruction q m)
+    (S : Finset (Fin m)) (hS : 2 ≤ S.card) (hproper : S.card < m) {u : Fin m} (hu : u ∈ S)
+    (hout : ∀ i ∈ S, ∀ j ∉ S, O.adj i j ↔ O.adj u j)
+    (hin : ∀ i ∉ S, ∀ j ∈ S, O.adj i j ↔ O.adj i u) : False := by
+  classical
+  let _ := O.decAdj
+  let A := adjMat O.adj
+  -- Keep u as the representative of S and give it the total weight of the block.
+  let T := Sᶜ
+  let R := insert u T
+  have huT : u ∉ T := by simp [T, hu]
+  have hcard : S.card + T.card = m := by simp [T]
+  have hRcard : R.card = T.card + 1 := card_insert_of_notMem huT
+  have part (f : Fin m → ℝ) : ∑ i ∈ S, f i + ∑ i ∈ T, f i = ∑ i, f i := S.sum_add_sum_compl f
+  have splitR (f : Fin m → ℝ) : ∑ i ∈ R, f i = f u + ∑ i ∈ T, f i := sum_insert huT
+  have aout {i j : Fin m} (hi : i ∈ S) (hj : j ∈ T) : A i j = A u j := by
+    have h := hout i hi j (mem_compl.mp hj)
+    by_cases h' : O.adj u j <;> simp [A, adjMat, h, h']
+  have ain {i j : Fin m} (hi : i ∈ T) (hj : j ∈ S) : A i j = A i u := by
+    have h := hin i (mem_compl.mp hi) j hj
+    by_cases h' : O.adj i u <;> simp [A, adjMat, h, h']
+  let W := ∑ j ∈ S, O.x j
+  let z (j : Fin m) := if j = u then W else O.x j
+  have hW : 0 < W := sum_pos (fun j _ => O.hx_pos j) (card_pos.mp (by omega))
+  have zu : z u = W := by simp [z]
+  have zT {j : Fin m} (hj : j ∈ T) : z j = O.x j := by
+    have hne : j ≠ u := fun he => huT (he ▸ hj)
+    simp [z, hne]
+  have sumz : ∑ j ∈ R, z j = 1 := by
+    rw [splitR, zu, ← O.hx1, ← part]
+    exact congrArg (W + ·) (sum_congr rfl fun _ hj => zT hj)
+  have sumzsq : ∑ j ∈ R, (z j) ^ 2 = W ^ 2 + ∑ j ∈ T, (O.x j) ^ 2 := by
+    rw [splitR, zu]
+    exact congrArg (W ^ 2 + ·) (sum_congr rfl fun _ hj => by rw [zT hj])
+  let E := ∑ j ∈ T, A u j * O.x j
+  let Y := matVec A O.x
+  let YR (i : Fin m) := ∑ j ∈ R, A i j * z j
+  have YS {i : Fin m} (hi : i ∈ S) : Y i = (∑ j ∈ S, A i j * O.x j) + E := by
+    dsimp [Y, matVec]; rw [← part]
+    exact congrArg (_ + ·) (sum_congr rfl fun _ hj => by rw [aout hi hj])
+  have YT {i : Fin m} (hi : i ∈ T) : YR i = Y i := by
+    dsimp [YR, Y, matVec]; rw [splitR, zu, ← part]
+    apply congrArg₂ (· + ·)
+    · dsimp [W]; rw [Finset.mul_sum]; exact sum_congr rfl fun _ hj => by rw [ain hi hj]
+    · exact sum_congr rfl fun _ hj => by rw [zT hj]
+  have Yu : YR u = E := by
+    have hloop : ¬ O.adj u u := fun h => O.hfree 1 (by omega) (by have := O.hq; omega) u ⟨u, h, rfl⟩
+    dsimp [YR]; rw [splitR, show A u u = 0 by simp [A, adjMat, hloop], zero_mul, zero_add]
+    exact sum_congr rfl fun _ hj => by rw [zT hj]
+  let F (i : Fin m) := (O.G - (q : ℝ) * Y i) ^ 2
+  let t := O.G - (q : ℝ) * E
+  -- The two smaller forms use different scalar shifts. Their contributions at u cancel.
+  have block := O.subset_shift_nonneg S hS hproper O.x (fun j _ => O.hx_pos j) t
+  change 0 ≤ (∑ i ∈ S, (t - (q : ℝ) * ∑ j ∈ S, A i j * O.x j) ^ 2) - t ^ 2 + W ^ 2 - ∑ j ∈ S, (O.x j) ^ 2 at block
+  have blockSum : (∑ i ∈ S, (t - (q : ℝ) * ∑ j ∈ S, A i j * O.x j) ^ 2) = ∑ i ∈ S, F i := by
+    refine sum_congr rfl fun i hi => ?_
+    dsimp [F, t]; rw [YS hi]; ring
+  rw [blockSum] at block
+  have quot := O.subset_shift_nonneg R (by omega) (by omega) z (fun i _ => by
+    by_cases hi : i = u
+    · simpa only [hi, zu] using hW
+    · simpa [z, hi] using O.hx_pos i) O.G
+  change 0 ≤ (∑ i ∈ R, (O.G - (q : ℝ) * YR i) ^ 2) - O.G ^ 2 +
+    (∑ j ∈ R, z j) ^ 2 - ∑ j ∈ R, (z j) ^ 2 at quot
+  have quotSum : (∑ i ∈ R, (O.G - (q : ℝ) * YR i) ^ 2) = t ^ 2 + ∑ i ∈ T, F i := by
+    rw [splitR, Yu]
+    exact congrArg (t ^ 2 + ·) (sum_congr rfl fun _ hi => by rw [YT hi])
+  rw [quotSum, sumz, sumzsq] at quot
+  have hshift := mSubMatForm_shift (V := Fin m) (by rw [Fintype.card_fin]; omega) A q O.x O.G
+  rw [Fintype.card_fin, O.hx1] at hshift
+  have hcenter : O.G - (q : ℝ) / ((m : ℝ) - 1) * ∑ i, matVec A O.x i = 0 := sub_eq_zero.mpr O.hG_def
+  rw [hcenter, zero_pow (by decide : 2 ≠ 0), mul_zero, add_zero] at hshift
+  change (∑ i, F i) - O.G ^ 2 + 1 ^ 2 - ∑ j, (O.x j) ^ 2 = mSubMatForm A q O.x at hshift
+  have hneg : mSubMatForm A q O.x < 0 := O.hneg
+  linarith [part F, part (fun j => (O.x j) ^ 2)]
+
 end
 
 end LeanCH.DirectCapstone
@@ -2384,3 +2521,9 @@ info: 'LeanCH.DirectCapstone.DirectCHObstruction.outBall_eq_erase' depends on ax
 -/
 #guard_msgs in
 #print axioms LeanCH.DirectCapstone.DirectCHObstruction.outBall_eq_erase
+
+/--
+info: 'LeanCH.DirectCapstone.DirectCHObstruction.no_proper_module' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms LeanCH.DirectCapstone.DirectCHObstruction.no_proper_module
