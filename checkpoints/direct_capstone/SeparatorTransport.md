@@ -99,7 +99,7 @@ together, as can strict rows with incompatible separator signatures.
 
 ## Stationary transport on short directed paths
 
-On a strong maximal $q$-free digraph, let $R$ allow a positive-length hop
+On a strong maximal $q$-free digraph of order at least two, let $R$ allow a positive-length hop
 of at most $q-1$ arcs. Its matrix is $J-I-A^\top$. Both directions of each
 nonedge are allowed by maximality, and the reverse of an arc is excluded
 by girth. For a distribution $p$, stationarity on $R$ means that there
@@ -188,5 +188,124 @@ deleting $N_H(K)$. The independent-set version follows from the usual
 bipartite transport condition by replacing a violating set $S$ with
 $S\setminus N_H(S)$. For a singleton to violate this test at a minimal
 obstruction the first displayed bound forces $p_h>t/(q+1)$. Two such
-heavy atoms cannot be adjacent in $D$, by their head loads. Multiple-vertex
-cuts and the removal of the forward arcs from $R$ are still open.
+heavy atoms cannot be adjacent in $D$, by their head loads.
+
+## At cutoff four and above, all clique Hall cuts are paid
+
+**Theorem.** Let $D$ be any strong $q$-free digraph of order at least two, $q\ge4$, with a
+nonnegative probability law $p$ satisfying
+$p_h+q\,p(N^-(h))=t$ at every vertex. Suppose every proper induced
+subgraph of the reverse digraph admits an ordinary CH certificate at
+cutoff $q$. Then $p$ is a mixture of uniform nonedge pairs. In particular,
+at any order-minimal ordinary CH obstruction the optimal fair-pair load
+equals the ordinary optimum, in both orientations. This conclusion holds
+at $t<1$, $t=1$, and $t>1$ under the stated equal-head and child hypotheses.
+
+**Proof.** Put $S_j=\{u:1\le d(u,h)\le j\}$ and $s_j=p(S_j)$. One has
+$s_1=(t-p_h)/q$. If $j<q$, the head $h$ cannot point into $S_j$, and
+every other predecessor outside $S_j$ is in $S_{j+1}\setminus S_j$.
+Pricing the reverse child on $S_j$ gives
+
+$$
+t\le s_j+q(s_{j+1}-s_j).
+$$
+
+When $s_j=0$ the local price bound is immediate as well. The second
+and third reverse layers consist entirely of nonneighbors when $q\ge4$.
+With $a=1-1/q$, applying the recurrence twice proves
+
+$$
+p(N_H(h))\ \ge\ s_3-s_1
+\ \ge\ (1-a^2)(t-s_1)
+\ \ge\ \frac{(2q-1)(q-1)}{q^3}\,t\ >\ \frac{t}{q}.
+$$
+
+The last strict inequality is $q^2-3q+1>0$. Every atom is at most $t/q$
+by pricing one of its successors.
+
+It remains to control an entire clique, since an atom bound alone does
+not prove Hall. Let $K$ be independent in $H$ and put $T=N_H(K)$.
+Triangle-freeness orders $K$ transitively. Write $b$ for its source and
+$d$ for its sink, allowing $b=d$. Every predecessor of $b$ outside $T$
+is adjacent to every element of $K$ and points to $d$. These predecessors
+are disjoint from $K\setminus\{d\}$, which also points to $d$. Meanwhile
+$N_H(b)$ and $N^-(b)\cap T$ are disjoint subsets of $T$. Subtracting the
+two head equalities gives the following cut bound, valid already for $q=3$:
+
+$$
+p(T)-p(K)\ \ge\ p(N_H(b))
+       -\frac{p_b+(q-1)p_d}{q}.
+$$
+
+At $q\ge4$ the first term is strictly larger than every atom. All
+independent-set Hall inequalities follow. A bipartite transportation
+flow on $H$, symmetrized, gives the desired fair pairs.
+
+**What survives at three.** Only the second reverse layer is forced into
+$N_H(b)$. The same cut calculation gives
+
+$$
+p(T)-p(K)\ \ge\ \frac{2}{9}(t-p_b-3p_d).
+$$
+
+A Hall violation therefore requires $p_b+3p_d>t$. For a nonsingleton
+clique the head at $d$ also gives $3p_b+p_d\le t$, so $p_d>p_b$ and
+$p_d>t/4$. For a singleton the same heavy-atom condition follows
+directly. Thus every possible deficient clique has a unique heavy sink,
+and all heavy atoms form a clique in $H$. In particular every positive
+equal-head law satisfying the child hypotheses and $\max_h p_h\le t/4$
+has a fair-pair realization at three as well.
+
+## An unconditional fair-pair theorem for nearly equal head loads
+
+**Theorem.** Let $q\ge4$ and let $D$ be a $q$-free digraph in which every
+vertex has an outgoing arc. For *any* probability law $p$, put
+$L_i=p_i+q\,p(N^-(i))$, $t=\max_i L_i$, and
+$\ell=\min_{p_i>0} L_i$. If $\ell\ge 8t/9$, then $p$ is a mixture of
+fair nonedge pairs. Thus at any ordinary optimum satisfying this test
+the pair optimum is exactly the ordinary one. In particular every
+equal-head law has a fair-pair realization. This theorem requires neither
+maximality nor an inductive CH hypothesis.
+
+Use the repository's existing four-cycle bound with $\rho=21/80$.
+On any nonempty weighted four-free child $S$ of positive mass, there
+exists a supported $u\in S$ such that
+$p_u/4+p(N^-(u)\cap S)\le\rho p(S)$. To see the weighted conclusion,
+replace each supported vertex by a block of $\lfloor m p_i\rfloor$
+vertices, for sufficiently large $m$. Give the size-$b$ block cyclic
+steps $1,\ldots,\lfloor(b-1)/4\rfloor$ and insert all base arcs between
+blocks. A directed cycle of length at most four would give an internal
+cycle or project to a positive closed walk of length at most four. Apply
+the four-cycle theorem to the reversed lift, divide by $m$, and take a
+subsequence using the same minimizing block. [Lean theorem for the lift](../dist_flag_n4_20261203/PublicDistFlagN4.lean)
+
+Work on the induced support of $p$. Every atom is at most $t/q$, by an
+outgoing arc in the original digraph. Each supported vertex has a
+supported predecessor since otherwise $L_i=p_i\le t/q<\ell$. Use the
+first two nonempty reverse balls $S_1,S_2$ at $b$, as above. The weighted
+bound on each ball and $q\ge4$ give
+$s_{j+1}\ge(1-\rho)s_j+\ell/q$ for $j=1,2$. Consequently
+
+$$
+q\,p(N_H(b))\ \ge\ (2-\rho)\bigl(\ell-\rho(L_b-p_b)\bigr).
+$$
+
+The clique endpoint argument with actual loads gives
+$q[p(T)-p(K)]\ge q\,p(N_H(b))+L_b-L_d-p_b-(q-1)p_d$.
+It suffices to check cliques within the support. Substitution yields
+
+$$
+q[p(T)-p(K)]\ \ge\
+\bigl(2-\rho+(1-\rho)^2\bigr)\ell
+-\left(1+\frac{(1-\rho)^2+q-1}{q}\right)t .
+$$
+
+The first coefficient is $14601/6400$ and the second is less than $2$.
+Since $(14601/6400)(8/9)>2$, every nonempty clique cut has strictly
+positive slack. The transport criterion finishes the proof.
+
+This leaves two distinct questions. The observed optimal-value equality
+on completions with large head slack still needs an argument on those
+optimal faces. On a minimal ordinary CH obstruction all heads are already
+equal, so fair transport is now guaranteed. Proving that its load is at
+most one remains the CH obligation.
