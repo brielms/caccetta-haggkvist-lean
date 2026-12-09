@@ -455,10 +455,33 @@ contribution to $\Psi$. Maximizing each root's two contributions subject to
 just these diagonal restrictions, then summing, gives $-78$ and $-73$ respectively.
 Explicit compatible pairs attain both bounds.
 
-The weaker target asks for a $\Psi$-maximizer whose columns and rows have
-nonnegative total $c_3(S)=2|S|+|F^3S|-3|FS|$. The supplied $\Psi$-maximizer
-has total $156$. This example settles the conditional two-step inequality.
-The weaker target and CH at cutoff three remain open.
+The supplied $\Psi$-maximizer has positive total
+$c_3(S)=2|S|+|F^3S|-3|FS|$ over its columns and rows (the total is $156$).
+This leaves open the weaker proposal that some $\Psi$-maximizer has nonnegative
+total $c_3$ on every strictly expanding, strongly connected tight graph.
+
+**Tightness alone cannot repair even that weaker proposal.** Start from the
+six-vertex seed with masks $(20,9,48,21,32,2)$ in the original two-step experiments.
+Exhausting its 256 possible column families and optimizing the compatible rows
+gives $\max\Psi=-6$, $\max\mathrm{MIX}=-5$, and maximum total $c_3=-2$ among
+all $\Psi$-maximizers. Append a directed four-cycle $T$ and every arc from the
+seed to $T$. The resulting ten-vertex graph is 3-free, has positive in- and
+out-degrees, and has nonpositive vertex slack everywhere.
+
+More generally, appending a terminal directed cycle of length $k\ge4$ this way
+preserves both maxima and all $c_3$ totals of $\Psi$-maximizers. For an old
+root, its column or row contains that root, so every positive iterate contains
+all of $T$. Filling the column or row with $T$ preserves compatibility and all
+positive iterates. It strictly improves $\Psi$ unless $T$ was already full.
+After filling, the terminal contributions to each objective cancel. For a new
+root $v$, its column and row lie entirely in $T$, since every old vertex
+reaches $v$ in exactly two steps. All their increments vanish because the
+successor on $T$ is a permutation. Conversely every old compatible pair
+extends by filling its old columns and rows with $T$ and taking the diagonal
+on $T$. Each old vertex loses $2k$ units of slack and each new one has slack
+zero. Thus an arbitrarily large terminal cycle enforces the proposed vertex
+condition on any 3-free seed while carrying its potential obstruction intact.
+
 [Exact certificates and standard-library verifier](check_tight_two_step.py)
 
 ## Quick Compile Check

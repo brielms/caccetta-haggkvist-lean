@@ -92,5 +92,56 @@ def main():
           f"sum c3 at the supplied Psi maximizer = {psi_c3}")
 
 
+def check_tightness_transfer():
+    # Six-vertex seed from the two-step experiments. Enumerate all compatible
+    # P,Q on the seed. The terminal four-cycle preserves the optima.
+    from itertools import product
+
+    seed = (20, 9, 48, 21, 32, 2)
+    n = len(seed)
+    full = (1 << n) - 1
+    f = [0] * (full + 1)
+    for s in range(1, full + 1):
+        bit = s & -s
+        f[s] = f[s ^ bit] | seed[bit.bit_length() - 1]
+    ff = [f[s] for s in f]
+    fff = [f[s] for s in ff]
+    choices = [[s for s in range(full + 1)
+                if s & (1 << i) and not (ff[s] | fff[s]) & (1 << i)] for i in range(n)]
+    options = list(product(*choices))
+    assert len(options) == 256
+    max_psi = max_mix = max_c3 = None
+    for p in options:
+        # For fixed columns of P each row of Q can be selected independently.
+        psi = sum(s.bit_count() - f[s].bit_count() for s in p)
+        mix = sum(ff[s].bit_count() - fff[s].bit_count() for s in p)
+        def c3(s):
+            return 2 * s.bit_count() + fff[s].bit_count() - 3 * f[s].bit_count()
+        total_c3 = sum(map(c3, p))
+        for i, row_choices in enumerate(choices):
+            allow = [t for t in row_choices if all(
+                not (((f[s] | ff[s]) & (1 << i) and f[t] & (1 << j))
+                     or (f[s] & (1 << i) and ff[t] & (1 << j))) for j, s in enumerate(p))]
+            best = max(t.bit_count() - f[t].bit_count() for t in allow)
+            psi += best
+            mix += max(f[t].bit_count() - ff[t].bit_count() for t in allow)
+            total_c3 += max(c3(t) for t in allow if t.bit_count() - f[t].bit_count() == best)
+        if max_psi is None or psi > max_psi:
+            max_psi, max_c3 = psi, total_c3
+        elif psi == max_psi:
+            max_c3 = max(max_c3, total_c3)
+        if max_mix is None or mix > max_mix:
+            max_mix = mix
+    assert (max_psi, max_mix, max_c3) == (-6, -5, -2)
+    # Each new cycle vertex has zero slack. Each seed vertex gains four
+    # neighbours and four vertices in its ball, decreasing its slack by eight.
+    for i in range(n):
+        root = 1 << i
+        ball = f[root] | ff[root] | fff[root]
+        assert not ball & root
+        assert ball.bit_count() - 3 * f[root].bit_count() - 8 <= 0
+    print("Order 10, max Psi = -6, max MIX = -5, best maximizing sum c3 = -2")
+
 if __name__ == "__main__":
     main()
+    check_tightness_transfer()
