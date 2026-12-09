@@ -66,7 +66,7 @@ $$
 e_i d_j\ge d_i^2,\qquad (d_j-b_i)d_j\le(d_j-d_i)^2.
 $$
 
-The second bound gives $b_i\ge2d_i-d_i^2/d_j$, precisely what the first bound can pay. In neighborhood terms $d_j-b_i$ is the common-successor weight of $i,j$ less the weight of second neighbors of $i$ missed by $j$. Thus the square of the degree difference absorbs some uncovered overlap. This test permits transitive triangles even when $d_i=d_j$, provided the missed second neighbors cover the overlap. It is exact on the tight circulants with uniform weights. Existence of one arc satisfying both bounds on every completed prime support remains open. A sharper search may restrict to positive weights on a smallest support failing the ordinary one-sided condition; inherited certificates are then available on each proper out-neighborhood.
+The second bound gives $b_i\ge2d_i-d_i^2/d_j$, precisely what the first bound can pay. In neighborhood terms $d_j-b_i$ is the common-successor weight of $i,j$ less the weight of second neighbors of $i$ missed by $j$. Thus the square of the degree difference absorbs some uncovered overlap. This test permits transitive triangles even when $d_i=d_j$, provided the missed second neighbors cover the overlap. It is exact on the tight circulants with uniform weights. An eleven-vertex strong prime completion with positive integer prices separates the two bounds at every arc. Its fair-pair certificate pays every head. The same account proves the pair theorem for disconnected nonedge graphs and gives a return-path construction using proper induced certificates. [Proofs and exact witnesses](CompletedPivots.md)
 
 ## From quadratic inequalities in the fibers to a vertex inequality in the parent
 
