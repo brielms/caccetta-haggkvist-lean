@@ -3857,6 +3857,81 @@ theorem literal_CH_iff_diameter_integer_roots :
     obtain ⟨p,hp,good⟩ := roots q m hq hm D hf hd
     exact oneSidedBounds_of_integer_slack D p hp good
 
+/-- All these positive fiber sizes allow the external outgoing loads to be raised
+to a common degree by adding short forward arcs inside each cyclic fiber. -/
+def DegreeWindow {m : ℕ} (q : ℕ) (D : Fin m → Fin m → Prop) [DecidableRel D]
+    (w : Fin m → ℕ) : Prop :=
+  ∀ i j, q * (∑ k ∈ outN D i, w k) < w j + q * (∑ k ∈ outN D j, w k)
+
+/-- A directed arc whose tail also sees every successor of its head rules out
+every degree window at a positive cutoff. -/
+theorem not_degreeWindow_of_absorption {m q : ℕ} (hq : 0 < q)
+    (D : Fin m → Fin m → Prop) [DecidableRel D] (w : Fin m → ℕ) {i j : Fin m}
+    (hloop : ¬ D j j) (hij : D i j) (hsub : outN D j ⊆ outN D i) :
+    ¬ DegreeWindow q D w := by
+  classical
+  intro hw
+  have hset : insert j (outN D j) ⊆ outN D i :=
+    insert_subset (mem_outN.mpr hij) hsub
+  have hle := Finset.sum_le_sum_of_subset_of_nonneg (f := w) hset
+    (fun _ _ _ => Nat.zero_le _)
+  rw [sum_insert (fun hj => hloop (mem_outN.mp hj))] at hle
+  have hmul := Nat.mul_le_mul_left q hle
+  rw [Nat.mul_add] at hmul
+  have hself : w j ≤ q * w j := by simpa using Nat.mul_le_mul_right (w j) hq
+  have := hw i j
+  omega
+
+/-- Test the neighborhood sum only on weights in the degree window. On a q-free
+support the two parts of the union are disjoint and both omit the root. -/
+def DegreeWindowNeighborhoodSum (q : ℕ) : Prop :=
+  ∀ (m : ℕ), 0 < m → ∀ (D : Fin m → Fin m → Prop) [DecidableRel D],
+    IsQFree D q → ∀ w : Fin m → ℕ, DegreeWindow q D w → ∃ i,
+      q * (∑ j ∈ outN D i, w j) ≤ ∑ j ∈ outBall D (q - 1) i ∪ inN D i, w j
+
+theorem short_cycle_of_degreeWindowNeighborhoodSum {n r q : ℕ} {G : CH.Digraph}
+    (hn : 0 < n) (hq : 0 < q) (hloop : CH.Loopless G n)
+    (hmin : CH.MinOutdegreeAtLeast G n r) (hnq : n ≤ q * r)
+    (law : DegreeWindowNeighborhoodSum q) : CH.HasDirectedCycleAtMost G n q := by
+  classical
+  by_contra hno
+  have hf := ch_noCycle_to_isQFree hloop hno
+  choose rows sub size using fun i : Fin n =>
+    Finset.exists_subset_card_eq (ch_minOutdeg_to_finset_card hmin i)
+  let D : Fin n → Fin n → Prop := fun i j => j ∈ rows i
+  have free : IsQFree D q := isQFree_mono (fun i _ h => mem_outN.mp (sub i h)) hf
+  have degree (i : Fin n) : (outN D i).card = r := by
+    have heq : outN D i = rows i := by ext j; simp [outN, D]
+    rw [heq, size]
+  obtain ⟨i, hi⟩ := law n hn D free (fun _ => 1) (by
+    intro u v
+    simp [degree])
+  have root_absent : i ∉ outBall D (q - 1) i ∪ inN D i := by
+    intro hi
+    rcases mem_union.mp hi with hb | ha
+    · obtain ⟨k, hk, hle, walk⟩ := (mem_filter.mp hb).2
+      exact free k hk (by omega) i walk
+    · exact free 1 (by decide) hq i ⟨i, mem_inN.mp ha, rfl⟩
+  have card := Finset.card_lt_univ_of_notMem root_absent
+  simp [degree] at hi
+  rw [Fintype.card_fin] at card
+  omega
+
+theorem literal_CH_of_degreeWindowNeighborhoodSum
+    (law : ∀ q : ℕ, 3 ≤ q → DegreeWindowNeighborhoodSum q) :
+    CH.CaccettaHaggkvistConjecture := by
+  intro n r G hn hr hloop hmin
+  by_cases hle : n ≤ 2 * r
+  · exact ch_q_le_two hn hr hloop hmin hle
+  have hq : 3 ≤ CH.ceilDiv n r := by
+    dsimp [CH.ceilDiv]; exact (Nat.le_div_iff_mul_le hr).mpr (by omega)
+  apply short_cycle_of_degreeWindowNeighborhoodSum hn (by omega) hloop hmin _ (law _ hq)
+  dsimp [CH.ceilDiv]
+  have hdiv := Nat.div_add_mod (n + r - 1) r
+  rw [mul_comm] at hdiv
+  have hmod := Nat.mod_lt (n + r - 1) hr
+  omega
+
 end
 
 end LeanCH.DirectCapstone
@@ -4038,3 +4113,9 @@ info: 'LeanCH.DirectCapstone.literal_CH_iff_diameter_integer_roots' depends on a
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH_iff_diameter_integer_roots
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_degreeWindowNeighborhoodSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_degreeWindowNeighborhoodSum
