@@ -10,9 +10,10 @@ import networkx as nx
 import numpy as np
 from sympy import Matrix, eye, ones, zeros
 
+from check_completed_pivots import check_support
 from check_diagonal_cuts import ORDERED_NINE, cycle_chords, square_sides, successor_stages
 from check_neighborhood_weights import circulant, matrix
-from check_pivot_routing import flat_weights, square_candidates
+from check_pivot_routing import flat_weights, hard, square_candidates
 
 
 def exact_minimum(b, costs, basis):
@@ -52,16 +53,14 @@ def child_basis(rows):
 
 
 @cache
-def child_minimum(rows, prices):
-    """Return a minimizing probability law with an exact primal and dual price."""
+def child_objective(rows, costs):
+    """Price an arbitrary vector on child roots, with exact primal and dual values."""
     n = len(rows)
-    costs = [prices[i]+3*sum(prices[h] for h in range(n) if row & (1 << h))
-             for i, row in enumerate(rows)]
     for i, row in enumerate(rows):
         if row == 0 and costs[i] == min(costs):
             return tuple(Fraction(j == i) for j in range(n)), Fraction(costs[i])
     m, b, start = child_basis(rows)
-    costs = m*Matrix(prices)
+    costs = Matrix(costs)
     basis, values, _ = exact_minimum(b, costs.col_join(zeros(n, 1)), start)
     law = zeros(n, 1)
     for j, value in zip(basis, values):
@@ -69,6 +68,32 @@ def child_minimum(rows, prices):
             law[j] = value
     assert min(law) >= 0 and sum(law) == 1 and max(m.T*law) <= 1
     return tuple(map(Fraction, law)), Fraction((costs.T*law)[0])
+
+
+def child_minimum(rows, prices):
+    costs = tuple(prices[i]+3*sum(prices[h] for h in range(len(rows)) if row & (1 << h))
+                  for i, row in enumerate(rows))
+    return child_objective(rows, costs)
+
+
+def exterior_floors(a, w, k):
+    """How much mass every admissible child law must miss at each exterior head."""
+    rows = tuple(sum(int(a[x, h]) << j for j, h in enumerate(k)) for x in k)
+    ext = set().union(*(set(np.flatnonzero(a[x])) for x in k))-set(k)
+    floors = {}
+    for h in ext:
+        missed = tuple(int(not a[x, h]) for x in k)
+        _, floor = child_objective(rows, missed)
+        floors[h] = w[h]*floor
+    return floors
+
+
+def return_floor(a, w, k, out, s, t, floors):
+    """Optimize inside the full successor block and use separate floors at outside heads."""
+    rows = tuple(sum(int(a[x, h]) << j for j, h in enumerate(k)) for x in k)
+    costs = tuple(w[x]+s*sum(w[h] for h in out if a[x, h]) for x in k)
+    _, local_price = child_objective(rows, costs)
+    return t-local_price+s*sum(v for h, v in floors.items() if h not in out)
 
 
 def child_terms(a, w, k, s, t):
@@ -94,12 +119,18 @@ def pivot_data(a, i, w, s, t):
         source_weight = sum(w[x] for x in sources)
         missed = out-set(k)-set().union(*(set(np.flatnonzero(a[x])) for x in k))
         internal, bonus, union, one, law = child_terms(a, w, k, s, t)
+        floors = exterior_floors(a, w, k)
+        trace = s*sum(floors.values())
+        block = return_floor(a, w, k, out, s, t, floors)
         multiplier = Fraction(source_weight, weight)
         lower = (s-1)*source_weight+multiplier*(w[i]+s*sum(w[h] for h in missed)+internal)
         full = s*rate*source_weight
         assert full == lower+multiplier*(bonus+union)
+        floor_price = lower+multiplier*(bonus+trace)
+        assert floor_price <= multiplier*block <= full
         stages.append(dict(sources=sources, k=k, rate=rate, law=law, internal=lower,
                            bonus=lower+multiplier*bonus, one=lower+multiplier*one,
+                           trace=floor_price, block=multiplier*block,
                            union=lower+multiplier*union, full=full))
     return stages
 
@@ -123,7 +154,7 @@ def single_scores(a, w, s, t):
     pivots = [pivot_data(a, i, w, s, t) for i in range(len(a))]
     degrees = [sum(w[j] for j in np.flatnonzero(row)) for row in a]
     scores = {}
-    for term in ("internal", "bonus", "one", "union", "full"):
+    for term in ("internal", "bonus", "one", "trace", "block", "union", "full"):
         for stage in ("first", "best"):
             prices = [ss[0][term] if stage == "first" else max(v[term] for v in ss) for ss in pivots]
             scores[term, stage] = sum(wi*(p-s*d) for wi, p, d in zip(w, prices, degrees))
@@ -179,7 +210,7 @@ def mark_scores(a, p, w, marks):
     for i, h in f.keys() | b.keys():
         value += p[i]*w[h]*max(f.get((i, h), 0), b.get((i, h), 0))
         overlap += p[i]*w[h]*min(f.get((i, h), 0), b.get((i, h), 0))
-    internal = missed = union = one = 0
+    internal = missed = union = one = trace = block_loss = 0
     for graph, roots, prices, back in ((a, p, w, False), (a.T, w, p, True)):
         t = prices[0]+s*sum(prices[x] for x in np.flatnonzero(graph[0]))
         for i in range(len(a)):
@@ -193,19 +224,26 @@ def mark_scores(a, p, w, marks):
             for level in sorted(set(row.values())-{0}):
                 k = tuple(j for j in out if row[j] >= level)
                 credit, _, gap, largest, _ = child_terms(graph, prices, k, s, t)
-                unseen = set(out)-set(k)-set().union(*(set(np.flatnonzero(graph[x])) for x in k))
+                floors = exterior_floors(graph, prices, k)
+                unseen = set(out)-set(k)-floors.keys()
+                floor_price = return_floor(graph, prices, k, out, s, t, floors)
+                true_price = s*sum(prices[h] for h in floors if h not in out)
                 factor = roots[i]*(level-previous)
                 internal += factor*credit
                 union += factor*gap
                 one += factor*largest
+                trace += factor*s*sum(floors.values())
+                block_loss += factor*(true_price-floor_price)
                 missed += factor*s*sum(prices[h] for h in unseen)
                 previous = level
     fixed = (s-2)*e+s*(rev-e)-s*overlap
     sharp = fixed+endpoints+missed+internal
     full = s*(value+rev-2*e)
     assert sharp+union == full
+    assert sharp+trace <= full-block_loss <= full
     return dict(internal_only=fixed+2*sum(x*y for x, y in zip(p, w))+deviations+internal,
-                sharp_internal=sharp, one=sharp+one, full=full)
+                sharp_internal=sharp, one=sharp+one, trace=sharp+trace,
+                block=full-block_loss, full=full)
 
 
 def discharge(pivots, w, degrees, s, direction, hops):
@@ -235,6 +273,7 @@ def discharge(pivots, w, degrees, s, direction, hops):
 
 
 CYCLIC_TEN = [2, 212, 560, 385, 104, 73, 392, 772, 517, 49]
+CAYLEY_29 = frozenset((8, 10, 12, 15, 18, 26, 27))
 
 
 def controls():
@@ -260,6 +299,23 @@ def controls():
     assert discharge(pivots, w, degrees, 3, "either", 2) == 0
     base = mark_scores(a, p, w, [1]*int(a.sum()))
     assert base["sharp_internal"] == -4458012 and base["one"] == 5048316
+    a = np.array([[int((j-i) % 29 in CAYLEY_29) for j in range(29)] for i in range(29)])
+    check_support(a, 3)
+    assert hard(a)
+    k = tuple(sorted(CAYLEY_29))
+    assert all(sum(a[x, h] for x in k) == 2 for h in k)
+    assert all(sum(a[x, h] for h in k) == 2 for x in k)
+    w = [1]*29
+    stage, = pivot_data(a, 0, w, 3, 22)
+    assert stage["k"] == k and set(stage["law"]) == {Fraction(1, 7)}
+    assert [stage[v]-21 for v in ("internal", "one", "trace", "block", "full")] == [
+        -6, Fraction(-27, 7), 21, 21, 21]
+    # Translation identifies the forward pivots and inversion identifies the reverse.
+    per_pivot_holes = [h for h in range(1, 29) if h not in k and -h % 29 not in k]
+    assert Counter(sum(a[x, h] for x in k) for h in per_pivot_holes) == {2: 7, 3: 7}
+    symmetric_mark = mark_scores(a, w, w, [1]*int(a.sum()))
+    assert [symmetric_mark[v] for v in ("sharp_internal", "one", "trace", "block", "full")] == [
+        -957, Fraction(-5829, 7), 609, 609, 609]
     print("Exact child prices, marked cuts and deficit transports passed.", flush=True)
 
 
@@ -280,6 +336,14 @@ def replay(q, attempts, seed, coefficient, marks, refunds):
         for (term, stage), value in scores.items():
             counts[stage+" "+term+" deficient"] += value < 0
         counts["best full equality"] += scores["full", "best"] == 0
+        counts["best trace below full"] += scores["trace", "best"] < scores["full", "best"]
+        incoming = [sum(w[j] for j in np.flatnonzero(row)) for row in a.T]
+        high = [i for i in range(len(w)) if incoming[i] >= degrees[i]]
+        heaviest = max(w[i] for i in high)
+        # A first-stage routing at any of these pivots with P_i+e_i >= 2d_i suffices.
+        counts["heaviest high pivot deficient with trace"] += all(
+            pivots[i][0]["trace"] < coefficient*(2*degrees[i]-incoming[i])
+            for i in high if w[i] == heaviest)
         if refunds:
             for direction, hops in (("forward", 1), ("either", 1), ("either", 2)):
                 counts[f"{direction} {hops} discharge deficient"] += (
