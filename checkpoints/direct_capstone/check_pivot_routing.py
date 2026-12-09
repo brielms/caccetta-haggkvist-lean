@@ -266,7 +266,7 @@ def search(seed, attempts):
     print(seed, dict(counts), flush=True)
 
 
-def reduce_candidate(a, rng):
+def reduce_candidate(a, rng, q=3):
     """Produce samples by recompleting after removing dominated vertices."""
     while len(a) > 3:
         count, labels = connected_components(csr_matrix(a), directed=True, connection="strong")
@@ -278,29 +278,39 @@ def reduce_candidate(a, rng):
             if not dominated:
                 break
             keep = np.flatnonzero(np.arange(len(a)) != rng.choice(dominated))
-        a = complete(a[np.ix_(keep, keep)], 3, rng)
+        a = complete(a[np.ix_(keep, keep)], q, rng)
     return a
 
 
-def square_search(attempts):
-    # Arbitrary precision matters: capacities are products of equalizer numerators.
-    import networkx as nx
+def flat_weights(a, q):
     from sympy import Matrix, ones
 
-    rng, seen, counts = Random(79467), set(), Counter()
-    archive = [matrix(x) for x in (SEVEN, PRIME, NINE, FLOW, [44, 1, 24, 176, 130, 208, 6, 66])]
-    archive += [circulant(3*r+1, r) for r in (1, 2, 3, 4)]
+    m = Matrix(np.eye(len(a), dtype=int) + q*a)
+    x, den = m.to_DM().solve_den(ones(len(a), 1).to_DM())
+    nums = [int(v) * (1 if den > 0 else -1) for v in x.to_Matrix()]
+    divisor = gcd(*nums)
+    w = [v//divisor for v in nums]
+    values = m*Matrix(w)
+    assert len(set(values)) == 1
+    return w, int(values[0])
+
+
+def square_candidates(attempts, counts, q=3, seed=79467):
+    rng, seen = Random(seed), set()
+    archive = ([matrix(x) for x in (SEVEN, PRIME, NINE, FLOW, [44, 1, 24, 176, 130, 208, 6, 66])]
+               if q == 3 else [])
+    archive += [circulant(q*r+1, r) for r in (1, 2, 3, 4)]
     seeds = len(archive)
     for k in range(attempts):
         if k % 6 in (3, 4):
-            n = rng.randint(7, 22)
-            a = planted(n, 3, rng) if k % 6 == 3 else complete(circulant(n, 1), 3, rng)
+            n = rng.randint(max(7, q+3), 22)
+            a = planted(n, q, rng) if k % 6 == 3 else complete(circulant(n, 1), q, rng)
         else:
             a = rng.choice(archive).copy()
             if k % 6 == 5:
                 if len(a) > 18:
                     continue
-                u, fiber = rng.randrange(len(a)), rng.choice([circulant(4, 1), circulant(7, 2)])
+                u, fiber = rng.randrange(len(a)), rng.choice([circulant(q+1, 1), circulant(2*q+1, 2)])
                 a = substitute(a, [fiber if i == u else np.zeros((1, 1), dtype=int)
                                    for i in range(len(a))])
                 deletions = rng.randint(1, 5)
@@ -311,22 +321,29 @@ def square_search(attempts):
                 deletions = rng.randint(1, min(7, int(a.sum())))
             for i, j in rng.sample(list(zip(*np.nonzero(a))), deletions):
                 a[i, j] = 0
-            a = complete(a, 3, rng)
-        a = reduce_candidate(a, rng)
+            a = complete(a, q, rng)
+        a = reduce_candidate(a, rng, q)
         key = a.tobytes()
-        if key in seen or len(a) <= 3 or not hard(a):
+        if key in seen or len(a) <= q or not hard(a):
             continue
         seen.add(key)
         counts["prime_completions"] += 1
-        m = Matrix(np.eye(len(a), dtype=int) + 3*a)
-        x, den = m.to_DM().solve_den(ones(len(a), 1).to_DM())
-        w = [int(v) * (1 if den > 0 else -1) for v in x.to_Matrix()]
+        w, constant = flat_weights(a, q)
         if min(w) <= 0:
             continue
         counts["positive_equalizers"] += 1
-        divisor = gcd(*w)
-        w = [v//divisor for v in w]
-        assert len(set(m*Matrix(w))) == 1
+        yield a, w, constant
+        archive.append(a)
+        if len(archive) > 60:
+            archive.pop(rng.randrange(seeds, len(archive)))
+
+
+def square_search(attempts):
+    # Arbitrary precision matters: capacities are products of equalizer numerators.
+    import networkx as nx
+
+    counts = Counter()
+    for a, w, _ in square_candidates(attempts, counts):
         arcs, diagonals = list(zip(*np.nonzero(a))), nonedges(a)
         graph = nx.DiGraph()
         demand = [w[i]*w[j] for i, j in arcs]
@@ -340,9 +357,6 @@ def square_search(attempts):
             print("deficient square cut", [sum(int(v) << j for j, v in enumerate(row))
                                            for row in a], w)
             raise AssertionError("square matching below total arc demand")
-        archive.append(a)
-        if len(archive) > 60:
-            archive.pop(rng.randrange(seeds, len(archive)))
     print("square matching", dict(counts), flush=True)
 
 

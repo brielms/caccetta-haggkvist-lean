@@ -343,3 +343,7 @@ exact witnesses and path controls, and append `--stress` to repeat the
 two mutation runs at LP comparison tolerance $10^{-7}$.
 The separate flag `--square-stress` repeats the exact square-matching
 search using SymPy and NetworkX.
+
+[Two equalizers at a square diagonal](DiagonalCuts.md) gives the exact
+ordered obstruction, a capacity using both equalizers whose total controls
+the cutoff without a sign assumption, and the all-cutoff circulant matching.
