@@ -94,6 +94,29 @@ def check_cyclic_root_weights():
         assert lhs == rhs
 
 
+def check_branching_root_weights():
+    for q in range(3, 9):
+        n = 3 * (q+1)
+        a = np.zeros((n, n), dtype=int)
+        for i in range(n):
+            following = 3 * ((i//3 + 1) % (q+1))
+            a[i, following + i%3] = 1
+            if i%2:
+                a[i, following + (i+1)%3] = 1
+        w = np.array([1 + (7*i) % 11 for i in range(n)])
+        d = a @ w
+        h = [Fraction(1)] * n
+        for power in range(1, q-1):
+            h = [min(h[j] for j in np.flatnonzero(row)) / int(d[i])**power
+                 for i, row in enumerate(a)]
+        second_onward = layers(a, q) @ w
+        for i in range(n):
+            forward = sum(int(w[j]) * h[j] for j in np.flatnonzero(a[i]))
+            assert forward + h[i] * int(second_onward[i]) >= (q-1) * int(d[i]) * h[i]
+        score = second_onward + a.T @ w - (q-1)*d
+        assert sum(h[i] * int(w[i]*score[i]) for i in range(n)) >= 0
+
+
 def run():
     rng = Random(35179)
     ce = [7056, 8, 7088, 1125, 2818, 7057, 4916, 2, 2690, 2178, 4436, 130, 18]
@@ -135,6 +158,7 @@ def run():
         check_arc_overlap(completed, np.array([rng.randrange(1, 16) for _ in completed]))
     check_balanced_layers()
     check_cyclic_root_weights()
+    check_branching_root_weights()
     print(f"Checked {len(samples)} named completions, both obstructions, and 1,200 seeded completions.")
 
 

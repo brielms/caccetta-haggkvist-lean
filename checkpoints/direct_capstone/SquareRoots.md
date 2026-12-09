@@ -97,6 +97,28 @@ $$
 
 The $q-1$ positive entries inside each arithmetic mean have product one by the choice of $h_i$. Each bracket is nonnegative. At $q=3$ the external term is exactly $\sum_i s_i(s_{i+1}-s_{i+2})^2/(s_{i+1}s_{i+2})$. For unit-weight cyclic fibers with steps $1,\ldots,a_i$ and $q a_i<s_i$, every internal layer through $q-1$ has size $a_i$, so $\Delta_i^{(q)}=0$. This gives an explicit root average at the exact cutoff on the entire imbalanced regularization family, for all degrees and all $q\ge3$.
 
+**Branching quotients.** The same construction proves the weighted vertex inequality at every cutoff on any oriented graph where all forward walks through length $q-1$ are geodesic. In fact it suffices that, for every walk $i=v_0\to\cdots\to v_{q-2}$,
+
+$$
+\prod_{t=1}^{q-2}d_{v_t}\ \le\ \prod_{k=2}^{q-1} b_{k,i},\qquad
+b_{k,i}=w(N_k^+(i)).
+$$
+
+The geodesic assumption puts every successor of $v_t$ in layer $t+1$ of $i$, giving this bound factor by factor. Work on positive weights and handle a sink immediately. Define $h_i$ as the minimum over walks $i=v_0\to\cdots\to v_{q-3}$ of $\prod_{t=0}^{q-3}d_{v_t}^{-(q-2-t)}$. On an arc $i\to j$, prepend $i$ to a minimizing walk at $j$ and discard its last vertex to bound $h_i$ from above. Cancellation gives
+
+$$
+\frac{h_j}{h_i}\ \ge\ \frac{d_i^{q-2}}{\prod_{t=1}^{q-2}d_{v_t}}
+\ \ge\ \frac{d_i^{q-2}}{\prod_{k=2}^{q-1} b_{k,i}}.
+$$
+
+The first term in the following sum is a weighted average of these ratios. Its product with the other $q-2$ terms is at least one. Therefore
+
+$$
+\frac{\sum_{i\to j}w_j h_j}{d_i h_i}+\sum_{k=2}^{q-1}\frac{b_{k,i}}{d_i}\ \ge\ q-1.
+$$
+
+Multiply by $w_i d_i h_i$ and sum over $i$. Exchanging the endpoints in the first double sum gives $\sum_i w_i h_i w(N^-(i))$. Thus some root satisfies the all-cutoff vertex inequality with its actual incoming mass. All root multipliers are rational for rational prices. The same proof on a quotient adds $\sum_i h_i\Delta_i^{(q)}$ for the fibers when the quotient is $q$-free.
+
 ## The remaining price inequality on one square
 
 Write $X,Y$ for the two diagonals of an induced directed square $C$. For $z$ outside the square put $k_X(z)=|N^-(z)\cap X|$, $k_Y(z)=|N^-(z)\cap Y|$, and $k=k_X+k_Y$. One of its diagonals is affordable exactly when
