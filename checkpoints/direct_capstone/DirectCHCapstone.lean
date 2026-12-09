@@ -4034,6 +4034,34 @@ theorem literal_CH_iff_shortReturnComplete_neighborhood :
     have := Finset.sum_erase_add univ w (mem_univ i)
     exact ⟨i,hi,by omega⟩
 
+/-- A coupling of the masses `w i * d i` can transport successor degrees into layer
+weights. Equal marginals cancel the logarithms, even when the degrees differ. -/
+theorem weighted_layer_of_transport {V : Type*} [Fintype V]
+    (w d b : V → ℝ) (F : V → V → ℝ) (hd : ∀ i, 0 < d i)
+    (hF : ∀ i j, 0 ≤ F i j) (row : ∀ i, ∑ j, F i j = w i * d i)
+    (col : ∀ j, ∑ i, F i j = w j * d j) (fits : ∀ i j, 0 < F i j → d j ≤ b i) :
+    ∑ i, w i * d i ≤ ∑ i, w i * b i := by
+  classical
+  have each (i j : V) :
+      F i j * (1 + Real.log (d j) - Real.log (d i)) ≤ F i j * (b i / d i) := by
+    rcases (hF i j).eq_or_lt with hz | hp
+    · simp [← hz]
+    · apply mul_le_mul_of_nonneg_left _ hp.le
+      have hl := Real.log_le_sub_one_of_pos (div_pos (hd j) (hd i))
+      rw [Real.log_div (hd j).ne' (hd i).ne'] at hl
+      linarith [div_le_div_of_nonneg_right (fits i j hp) (hd i).le]
+  have sumle := Finset.sum_le_sum (s := univ) (fun i _ =>
+    Finset.sum_le_sum (s := univ) (fun j _ => each i j))
+  have balance : (∑ i, ∑ j, F i j * Real.log (d j)) = ∑ i, ∑ j, F i j * Real.log (d i) := by
+    rw [Finset.sum_comm]
+    simp_rw [← Finset.sum_mul, row, col]
+  have rowb (i : V) : (∑ j, F i j * (b i / d i)) = w i * b i := by
+    rw [← Finset.sum_mul, row]
+    field_simp [(hd i).ne']
+  simp_rw [mul_sub, mul_add, mul_one, Finset.sum_sub_distrib, Finset.sum_add_distrib, rowb] at sumle
+  simp_rw [row] at sumle
+  linarith
+
 end
 
 end LeanCH.DirectCapstone
@@ -4227,3 +4255,9 @@ info: 'LeanCH.DirectCapstone.literal_CH_iff_shortReturnComplete_neighborhood' de
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH_iff_shortReturnComplete_neighborhood
+
+/--
+info: 'LeanCH.DirectCapstone.weighted_layer_of_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.weighted_layer_of_transport

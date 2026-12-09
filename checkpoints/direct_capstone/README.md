@@ -853,6 +853,14 @@ example, and a translated quadratic inequality for tournaments whose triangle-fr
 form a series-parallel order. The fixed-cutoff Lean bridge is
 `short_cycle_of_degreeWindowNeighborhoodSum`.
 
+The [completed-support reduction and square-root constructions](SquareRoots.md) identify
+the all-cutoff neighborhood test on arc-maximal supports with literal CH in
+`literal_CH_iff_shortReturnComplete_neighborhood`. At cutoff three the note proves
+the square-diagonal certificate on strongly connected bipartite orientations and gives
+the remaining price inequality on nonbipartite prime completions. It also applies
+`weighted_layer_of_transport` to balanced weights and to substitutions where a
+single transport on the full graph fails.
+
 ## Quick Compile Check
 
 ```bash
