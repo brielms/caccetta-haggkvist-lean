@@ -35,6 +35,16 @@ It suffices to check subsets of positive $t_i$. Equivalently use one bipartite f
 
 For CE13 take $C=(0,8,1,3)$ and the detour $8\to7\to1$. Its positive penalty tails are $0,7,1,3$. Their successor sets partition all 13 types. For every type, the unique such tail is covered by at least three eligible roots in the Hall test. This proves the detour works for **every choice of additional copies and every permitted wiring**, without assumptions on their degrees. At the principal of type 7 the separate base check pays the additional unit. The 64 regular examples above test this theorem. All original 1,440 graphs also admit certificates satisfying all Hall cuts with $\alpha=\beta=0$, verified with integer witnesses.
 
+## Where the square search fails, and a longer marking that works
+
+Keep cutoff **three** and subdivide the CE13 cycle arc $1\to3$ by vertex 13. The resulting CE14 has girth five. Its positive integer prices in the script give $M_3w=-240\,\mathbf1$. Its seed-zero regular lift is prime, has 49 vertices, outdegree seven and no directed cycle of length four or less. At the lifted prices every root row is at most $-239985$; the all-ones price excludes pure transfers by summing columns. Consequently **no combination of the original square markings, nonedge root pairs and single absorptions can work**: squares are absent, absorption contradicts equal outdegrees and all remaining generators are root-only. Nevertheless the five-cycle $(0,31,3,41,15)$ with the detour $31\to29\to3$ has nonnegative slack at every head.
+
+**Subdivision lemma at cutoff three.** Use a simple marked cycle $C$ of length at least four with one detour $u\to v\to s$, $v\notin C$. Suppose the replacement tails $C'$ have disjoint successor sets, every proxy arc $t\to j$ has at least three eligible roots $i\in C$ with $i=t$, $i\to t$ or $j\to i$, and the base certificate pays the extra unit at $v$. Subdivide a cycle edge $x\to y$ with both $x,y\in C\cap C'$ by $z$. Add $z$ as both root and penalty tail. These same hypotheses hold after the subdivision.
+
+Indeed disjointness is preserved: $x$ now hits $z$, and $z$ alone hits $y$. For $x\to z$ the three eligible roots are $x$, its cycle predecessor, and $y$. For $z\to y$ use $z$, $x$, and the cycle successor of $y$. For every other proxy arc $t\to j$, the old eligibility test can lose $x\to y$ only when $t=y$ or $j=x$. In the former case replace eligible root $x$ by $z$; in the latter replace $y$ by $z$. Both cases cannot coincide since $y\to x$ would be a digon. The receiver $v$ is distinct from $x,y,z$. If an old root loses coverage of $v$ through the subdivided edge, it was $x$ reaching $v$ through $y$. The new root $z$ reaches $v$ through $y$ instead. Its extra unit therefore stays paid. The Hall criterion now covers all principal lifts of the new graph.
+
+Iterate along the subdivided edge of CE13. Deleting $1\to3$ entirely leaves the topological order $(3,10,6,2,5,0,12,4,8,9,11,7,1)$, so every cycle used that edge. Each subdivision raises the girth by one and the longer marking survives at cutoff three. The existence of a suitable marking or mixture on an arbitrary prime base remains open.
+
 ## Audit of the original seed 2179
 
 Each cutoff has 480 graphs. All **1,440** have root-only certificates. The original LP minimizes root mass whenever the uniform-root shortcut fails, so its returned transfers frequently describe another possible proof. Every positive result below is checked as an integer column inequality, and failed generator families are checked using a strict separating price.
@@ -55,7 +65,7 @@ The next table records the **first** successful construction in this order. Mixt
 | 4 | 437 | 34 | 1 | 3 | 3 | 1 | 1 |
 | 5 | 440 | 31 | 0 | 1 | 8 | 0 | 0 |
 
-The prime eight-vertex 3-free base with masks $(44,1,24,176,130,208,6,66)$ uses a mixture of plain cycles. CE13–CE16 admit absorption directly. The separate triangle-containing A8 and fractional $A_4$ are outside the hypotheses of this dual. Run `python checkpoints/direct_capstone/check_prime_transfers.py --details` for every original LP's labelled $p,\alpha,\beta$. The open problem is whether these geometric generators suffice on arbitrary prime bases, or which additional markings are needed.
+The prime eight-vertex 3-free base with masks $(44,1,24,176,130,208,6,66)$ uses a mixture of plain cycles. CE13–CE16 admit absorption directly. The separate triangle-containing A8 and fractional $A_4$ are outside the hypotheses of this dual. Run `python checkpoints/direct_capstone/check_prime_transfers.py --details` for every original LP's labelled $p,\alpha,\beta$.
 
 ## Composing actual certificates under substitution
 

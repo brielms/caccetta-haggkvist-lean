@@ -164,8 +164,8 @@ def audit(details):
         print(q, dict(sorted(count.items())))
 
 
-def regular_lift(seed):
-    a = matrix(CE)
+def regular_lift(seed, rows=CE):
+    a = matrix(rows)
     extra = 7 - a.sum(axis=1)
     successors = [list(np.flatnonzero(row)) for row in a]
     sizes = np.ones(len(a), dtype=int)
@@ -231,6 +231,33 @@ def hard_controls():
                   "max root row at witness", int(max(score @ w)))
     assert primes == 57 and marked == 64
     print("regular lifts", 64, "prime", primes, "single cycle with detour", marked)
+
+    rows = CE.copy()
+    rows[1] = 1 << 13
+    rows.append(8)
+    prices = np.array([5661,59148,10122,63429,18675,14337,15537,6748,11455,5179,21813,
+                       5179,21341,66123])
+    a = matrix(rows)
+    assert np.all((layers(a,3)+a.T-2*a) @ prices == -240)
+    for seed in range(64):
+        b, principal = regular_lift(seed, rows)
+        if is_prime(b):
+            break
+    assert is_prime(b) and np.all(b.sum(axis=1) == 7)
+    power = np.eye(len(b),dtype=int)
+    for _ in range(4):
+        power = (power @ b > 0).astype(int)
+        assert not np.diag(power).any()
+    score = layers(b,3)+b.T-2*b
+    w = np.ones(len(b),dtype=int)
+    w[principal] += 1000*prices
+    assert max(score @ w) < 0
+    c = [principal[i] for i in (0,8,1,13,3)]
+    u,v = principal[8],principal[7]
+    row = score[c].sum(axis=0) + 3*(b[u]-b[v])
+    row[v] -= 1
+    assert min(row) >= 0
+    print("square-free prime lift", seed, len(b), c, (u,v), "max root score", max(score @ w))
 
 
 if __name__ == "__main__":
