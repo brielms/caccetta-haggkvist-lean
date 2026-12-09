@@ -27,6 +27,7 @@ Intermediate ball-growth floors and general frameworks verified in Lean (prerequ
 | Infrastructure | Scope | Entry point |
 |---|---|---|
 | Quadratic row packing | All positive integer cutoffs, all simplex weights, and every graph admitting the stated disjoint row families | [RowPacking.lean](checkpoints/positive_pair/RowPacking.lean) |
+| Degree variance at cutoff three | Exact independent-triple and out-fork identity, implying all three degree bounds when independent triples do not outnumber out-forks | [DegreeTriples.lean](checkpoints/positive_pair/DegreeTriples.lean) |
 | **Uniform `Δ`-subdiagonal floor** | `rootStratDelta_floor` for all `1 ≤ Δ`, `q ≥ 65`, `57 + 4Δ ≤ q` (`r ≤ 1.25 q`) via sink-SCC peeling | [`UniformSubdiagDelta.lean`](checkpoints/subdiagonal/UniformSubdiagDelta.lean) |
 | **1-bit `Δ`-tilted ball-walk engine** | General-`Δ` discharging across `3 ≤ Δ ≤ q / 4` (odd `q ≥ 15` & even `q ≥ 50`) | [`TiltedBallWalkDelta.lean`](checkpoints/subdiagonal/TiltedBallWalkDelta.lean) |
 | **Subdiagonal collar floor** | Ball-growth floor `pLin` for `70 r² < q³` (`r ≥ q + 2`, crosses `r = 2q` at `q ≥ 281`) and `r = q + 2` (`q ≥ 65`) | [`ParabolaCollarRelV.lean`](checkpoints/subdiagonal/ParabolaCollarRelV.lean) |
