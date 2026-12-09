@@ -61,6 +61,12 @@ Single self-contained Lean 4 module: [`DirectCHCapstone.lean`](DirectCHCapstone.
    The left side is nonnegative under the two bounds and the right side is strictly
    negative. Both weights $p,r$ may have signed coordinates and different total masses.
 
+   Every smaller $q$-free graph with at least two vertices already has such a pair by
+   `DirectCHObstruction.smaller_paired_bounds`. Take a simplex minimizer $r$ of its
+   quadratic form, set $G=q\sum_i(Ar)_i/(m-1)$ at its own order $m$, and put
+   $p=G\mathbf1-qAr$. The outgoing bound is equality. Varying $r$ toward each simplex
+   vertex gives $r_j+q(A^Tp)_j\le1-\mu\le1$, where $\mu$ is the smaller minimum.
+
 ## An eight-vertex test for the two second-neighborhood signs
 
 Consider the oriented graph with row masks `[44, 1, 24, 176, 130, 208, 6, 66]`,
@@ -123,6 +129,24 @@ More generally, the circulant on $qd+1$ vertices with steps $1,\ldots,d$ is $q$-
 in at most $q$ positive steps the total advance lies between 1 and $qd$.
 Each of these examples rules out extending a smaller certificate by zero at a
 restored vertex. The certificate for the full graph must redistribute mass.
+
+One way to redistribute mass is to add certificates from different vertex deletions.
+On the circulant above, delete vertex zero. Give $p$ weight one except on
+$\{0,d,\ldots,(q-1)d\}$ and $r$ weight one except on
+$\{0,d+1,2d+1,\ldots,(q-1)d+1\}$. Both totals are $m-q=q(d-1)+1$.
+Each surviving vertex has at most $d-1$ out-neighbors of positive $r$-weight and
+at most $d-1$ in-neighbors of positive $p$-weight. Indeed, each excluded set has
+one cyclic gap of length $d+1$, and the only uncovered neighborhood in either
+direction belongs to vertex zero. For $d=1$ the same sets leave one unit on each
+side. Rotating the construction through all deletions and adding gives the uniform
+pair on the full graph.
+
+The eight-vertex example admits a decomposition with just two deletions. With $p,r$
+as above, split $2(p,r)$ into $h$ and $2(p,r)-h$, where
+$h=((4,4,2,0,1,2,1,2),(4,4,1,0,4,3,0,0))$. The first pair satisfies every
+bound on the graph with vertex 3 deleted and the second does so with vertex 7
+deleted. Each pair is extended by zero at its omitted vertex. Whether the smaller
+certificates can always be chosen so their sum satisfies all restored bounds is open.
 
 ## The closed minimum-outdegree route at cutoff three
 

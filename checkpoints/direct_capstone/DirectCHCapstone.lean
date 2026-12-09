@@ -1432,6 +1432,82 @@ structure DirectCHObstruction (q m : ℕ) where
   hno_out_twins : ∀ u v : Fin m, u ≠ v → outN adj u ≠ outN adj v
   hturan : 1 - ∑ u : Fin m, (x u) ^ 2 < (q : ℝ) * ∑ u : Fin m, x u * matVec (adjMat adj) x u
 
+private theorem mSubMatForm_tangent_expand {m q : ℕ} (hm2 : 2 ≤ m)
+    (A : Fin m → Fin m → ℝ) (x z : Fin m → ℝ) (hx : x ∈ simplex m) (hz0 : ∑ u, z u = 0) :
+    let G := (q : ℝ) / ((m : ℝ) - 1) * ∑ w, matVec A x w
+    let g := fun u => G - (q : ℝ) * matVec A x u
+    ∀ t : ℝ, mSubMatForm A q (fun u => x u + t * z u) =
+      mSubMatForm A q x - 2 * t * (∑ v, ((q : ℝ) * ∑ u, A u v * g u + x v) * z v) +
+        t ^ 2 * mSubMatForm A q z := by
+  let G := (q : ℝ) / ((m : ℝ) - 1) * ∑ w, matVec A x w
+  let g (u : Fin m) := G - (q : ℝ) * matVec A x u
+  let μ := mSubMatForm A q x
+  have hm1_ne : (m : ℝ) - 1 ≠ 0 := by
+    have : (2 : ℝ) ≤ m := by exact_mod_cast hm2
+    linarith
+  change ∀ t : ℝ, mSubMatForm A q (fun u => x u + t * z u) =
+    μ - 2 * t * (∑ v, ((q : ℝ) * ∑ u, A u v * g u + x v) * z v) + t ^ 2 * mSubMatForm A q z
+  intro t
+  have hmv_lin : ∀ u : Fin m, matVec A (fun w => x w + t * z w) u =
+      matVec A x u + t * matVec A z u := fun u => by
+    dsimp [matVec]; simp_rw [mul_add, Finset.sum_add_distrib]
+    congr 1; rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun w _ => by ring
+  have hlin_simpl : (q : ℝ) ^ 2 * ((∑ u : Fin m, matVec A x u * matVec A z u) -
+        (∑ u : Fin m, matVec A x u) * (∑ u : Fin m, matVec A z u) / ((m : ℝ) - 1)) -
+      ∑ u : Fin m, x u * z u =
+      -(∑ v : Fin m, ((q : ℝ) * ∑ u : Fin m, A u v * g u + x v) * z v) := by
+    have hswap : ∑ v : Fin m, (∑ u : Fin m, A u v * g u) * z v =
+        ∑ u : Fin m, g u * matVec A z u := by
+      dsimp [matVec]; simp_rw [Finset.sum_mul, Finset.mul_sum]; rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => by ring
+    have hg_exp : (q : ℝ) * ∑ u : Fin m, g u * matVec A z u =
+        (q : ℝ) * G * (∑ u : Fin m, matVec A z u) -
+        (q : ℝ) ^ 2 * ∑ u : Fin m, matVec A x u * matVec A z u := by
+      have ht : ∀ u : Fin m, g u * matVec A z u =
+          G * matVec A z u - (q : ℝ) * (matVec A x u * matVec A z u) := fun u => by dsimp [g]; ring
+      simp_rw [ht, Finset.sum_sub_distrib, ← Finset.mul_sum]; ring
+    have hdist : ∑ v : Fin m, ((q : ℝ) * ∑ u : Fin m, A u v * g u + x v) * z v =
+        (q : ℝ) * (∑ v : Fin m, (∑ u : Fin m, A u v * g u) * z v) + ∑ v : Fin m, x v * z v := by
+      simp_rw [add_mul, Finset.sum_add_distrib, mul_assoc, ← Finset.mul_sum]
+    rw [hdist, hswap, hg_exp]; dsimp [G]
+    set S1 : ℝ := ∑ u : Fin m, matVec A x u
+    set S2 : ℝ := ∑ u : Fin m, matVec A z u
+    set S3 : ℝ := ∑ u : Fin m, matVec A x u * matVec A z u
+    set S4 : ℝ := ∑ u : Fin m, x u * z u
+    field_simp [hm1_ne]; ring
+  dsimp [μ, mSubMatForm]; rw [Fintype.card_fin]; simp_rw [hmv_lin]
+  have hs1 : ∑ u : Fin m, (matVec A x u + t * matVec A z u) ^ 2 =
+      (∑ u : Fin m, (matVec A x u) ^ 2) + 2 * t * (∑ u : Fin m, matVec A x u * matVec A z u) +
+      t ^ 2 * (∑ u : Fin m, (matVec A z u) ^ 2) := by
+    have ht : ∀ u, (matVec A x u + t * matVec A z u) ^ 2 =
+        (matVec A x u) ^ 2 + (2 * t) * (matVec A x u * matVec A z u) +
+        t ^ 2 * (matVec A z u) ^ 2 := fun _ => by ring
+    simp_rw [ht, Finset.sum_add_distrib, ← Finset.mul_sum]
+  have hs2 : ∑ u : Fin m, (matVec A x u + t * matVec A z u) =
+      (∑ u : Fin m, matVec A x u) + t * (∑ u : Fin m, matVec A z u) := by
+    simp_rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+  have hx_s : ∑ u : Fin m, (x u + t * z u) = 1 := by
+    simp_rw [Finset.sum_add_distrib, ← Finset.mul_sum, hx.2, hz0]; ring
+  have hx2_s : ∑ u : Fin m, (x u + t * z u) ^ 2 =
+      (∑ u : Fin m, (x u) ^ 2) + 2 * t * (∑ u : Fin m, x u * z u) + t ^ 2 * (∑ u : Fin m, (z u) ^ 2) := by
+    have ht : ∀ u, (x u + t * z u) ^ 2 = (x u) ^ 2 + (2 * t) * (x u * z u) + t ^ 2 * (z u) ^ 2 :=
+      fun _ => by ring
+    simp_rw [ht, Finset.sum_add_distrib, ← Finset.mul_sum]
+  rw [hs1, hs2, hx_s, hx2_s, hx.2, hz0]
+  set Yx : ℝ := ∑ u : Fin m, matVec A x u
+  set Yz : ℝ := ∑ u : Fin m, matVec A z u
+  set Yx2 : ℝ := ∑ u : Fin m, (matVec A x u) ^ 2
+  set Yz2 : ℝ := ∑ u : Fin m, (matVec A z u) ^ 2
+  set Yxz : ℝ := ∑ u : Fin m, matVec A x u * matVec A z u
+  set X2 : ℝ := ∑ u : Fin m, (x u) ^ 2
+  set Z2 : ℝ := ∑ u : Fin m, (z u) ^ 2
+  set XZ : ℝ := ∑ u : Fin m, x u * z u
+  set Lval : ℝ := ∑ v : Fin m, ((q : ℝ) * ∑ u : Fin m, A u v * g u + x v) * z v
+  have hL : (q : ℝ) ^ 2 * (Yxz - Yx * Yz / ((m : ℝ) - 1)) - XZ = -Lval := hlin_simpl
+  have hmul := congrArg (fun a : ℝ => 2 * t * a) hL
+  field_simp [hm1_ne] at hmul ⊢
+  linarith
+
 private lemma mSubMatForm_interior_kkt_psd {m q : ℕ} (hm2 : 2 ≤ m)
     (A : Fin m → Fin m → ℝ) (x : Fin m → ℝ) (hx : x ∈ simplex m) (hx_pos : ∀ u, 0 < x u)
     (hmin_x : ∀ x' ∈ simplex m, mSubMatForm A q x ≤ mSubMatForm A q x') :
@@ -1451,69 +1527,9 @@ private lemma mSubMatForm_interior_kkt_psd {m q : ℕ} (hm2 : 2 ≤ m)
       (∑ v : Fin m, ((q : ℝ) * ∑ u : Fin m, A u v * g u + x v) * z v = 0) ∧
       0 ≤ mSubMatForm A q z := by
     intro z hz0
-    have hquad_exp : ∀ t : ℝ, mSubMatForm A q (fun u => x u + t * z u) =
-        μ - 2 * t * (∑ v : Fin m, ((q : ℝ) * ∑ u : Fin m, A u v * g u + x v) * z v) +
-        t ^ 2 * mSubMatForm A q z := by
-      intro t
-      have hmv_lin : ∀ u : Fin m, matVec A (fun w => x w + t * z w) u =
-          matVec A x u + t * matVec A z u := fun u => by
-        dsimp [matVec]; simp_rw [mul_add, Finset.sum_add_distrib]
-        congr 1; rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun w _ => by ring
-      have hlin_simpl : (q : ℝ) ^ 2 * ((∑ u : Fin m, matVec A x u * matVec A z u) -
-            (∑ u : Fin m, matVec A x u) * (∑ u : Fin m, matVec A z u) / ((m : ℝ) - 1)) -
-          ∑ u : Fin m, x u * z u =
-          -(∑ v : Fin m, ((q : ℝ) * ∑ u : Fin m, A u v * g u + x v) * z v) := by
-        have hswap : ∑ v : Fin m, (∑ u : Fin m, A u v * g u) * z v =
-            ∑ u : Fin m, g u * matVec A z u := by
-          dsimp [matVec]; simp_rw [Finset.sum_mul, Finset.mul_sum]; rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => by ring
-        have hg_exp : (q : ℝ) * ∑ u : Fin m, g u * matVec A z u =
-            (q : ℝ) * G * (∑ u : Fin m, matVec A z u) -
-            (q : ℝ) ^ 2 * ∑ u : Fin m, matVec A x u * matVec A z u := by
-          have ht : ∀ u : Fin m, g u * matVec A z u =
-              G * matVec A z u - (q : ℝ) * (matVec A x u * matVec A z u) := fun u => by dsimp [g]; ring
-          simp_rw [ht, Finset.sum_sub_distrib, ← Finset.mul_sum]; ring
-        have hdist : ∑ v : Fin m, ((q : ℝ) * ∑ u : Fin m, A u v * g u + x v) * z v =
-            (q : ℝ) * (∑ v : Fin m, (∑ u : Fin m, A u v * g u) * z v) + ∑ v : Fin m, x v * z v := by
-          simp_rw [add_mul, Finset.sum_add_distrib, mul_assoc, ← Finset.mul_sum]
-        rw [hdist, hswap, hg_exp]; dsimp [G]
-        set S1 : ℝ := ∑ u : Fin m, matVec A x u
-        set S2 : ℝ := ∑ u : Fin m, matVec A z u
-        set S3 : ℝ := ∑ u : Fin m, matVec A x u * matVec A z u
-        set S4 : ℝ := ∑ u : Fin m, x u * z u
-        field_simp [hm1_ne]; ring
-      dsimp [μ, mSubMatForm]; rw [Fintype.card_fin]; simp_rw [hmv_lin]
-      have hs1 : ∑ u : Fin m, (matVec A x u + t * matVec A z u) ^ 2 =
-          (∑ u : Fin m, (matVec A x u) ^ 2) + 2 * t * (∑ u : Fin m, matVec A x u * matVec A z u) +
-          t ^ 2 * (∑ u : Fin m, (matVec A z u) ^ 2) := by
-        have ht : ∀ u, (matVec A x u + t * matVec A z u) ^ 2 =
-            (matVec A x u) ^ 2 + (2 * t) * (matVec A x u * matVec A z u) +
-            t ^ 2 * (matVec A z u) ^ 2 := fun _ => by ring
-        simp_rw [ht, Finset.sum_add_distrib, ← Finset.mul_sum]
-      have hs2 : ∑ u : Fin m, (matVec A x u + t * matVec A z u) =
-          (∑ u : Fin m, matVec A x u) + t * (∑ u : Fin m, matVec A z u) := by
-        simp_rw [Finset.sum_add_distrib, ← Finset.mul_sum]
-      have hx_s : ∑ u : Fin m, (x u + t * z u) = 1 := by
-        simp_rw [Finset.sum_add_distrib, ← Finset.mul_sum, hx.2, hz0]; ring
-      have hx2_s : ∑ u : Fin m, (x u + t * z u) ^ 2 =
-          (∑ u : Fin m, (x u) ^ 2) + 2 * t * (∑ u : Fin m, x u * z u) + t ^ 2 * (∑ u : Fin m, (z u) ^ 2) := by
-        have ht : ∀ u, (x u + t * z u) ^ 2 = (x u) ^ 2 + (2 * t) * (x u * z u) + t ^ 2 * (z u) ^ 2 :=
-          fun _ => by ring
-        simp_rw [ht, Finset.sum_add_distrib, ← Finset.mul_sum]
-      rw [hs1, hs2, hx_s, hx2_s, hx.2, hz0]
-      set Yx : ℝ := ∑ u : Fin m, matVec A x u
-      set Yz : ℝ := ∑ u : Fin m, matVec A z u
-      set Yx2 : ℝ := ∑ u : Fin m, (matVec A x u) ^ 2
-      set Yz2 : ℝ := ∑ u : Fin m, (matVec A z u) ^ 2
-      set Yxz : ℝ := ∑ u : Fin m, matVec A x u * matVec A z u
-      set X2 : ℝ := ∑ u : Fin m, (x u) ^ 2
-      set Z2 : ℝ := ∑ u : Fin m, (z u) ^ 2
-      set XZ : ℝ := ∑ u : Fin m, x u * z u
-      set Lval : ℝ := ∑ v : Fin m, ((q : ℝ) * ∑ u : Fin m, A u v * g u + x v) * z v
-      have hL : (q : ℝ) ^ 2 * (Yxz - Yx * Yz / ((m : ℝ) - 1)) - XZ = -Lval := hlin_simpl
-      have hmul := congrArg (fun a : ℝ => 2 * t * a) hL
-      field_simp [hm1_ne] at hmul ⊢
-      linarith
+    have hquad_exp (t : ℝ) : mSubMatForm A q (fun u => x u + t * z u) =
+        μ - 2 * t * (∑ v, ((q : ℝ) * ∑ u, A u v * g u + x v) * z v) + t ^ 2 * mSubMatForm A q z :=
+      mSubMatForm_tangent_expand hm2 A x z hx hz0 t
     obtain ⟨ε, hε_pos, hε_feas⟩ : ∃ ε > 0, ∀ t : ℝ, |t| ≤ ε → (fun u => x u + t * z u) ∈ simplex m := by
       have hne_u : (Finset.univ : Finset (Fin m)).Nonempty := ⟨⟨0, by omega⟩, Finset.mem_univ _⟩
       set M : ℝ := (Finset.univ.sup' hne_u fun u => |z u|) + 1
@@ -2556,6 +2572,81 @@ theorem literal_CH_of_paired_bounds
   obtain ⟨p, r, hr, hin, hout⟩ := h q m O.hq O.hm O.adj O.hfree
   exact O.false_of_paired_bounds p r hr hin hout
 
+/-- On a copositive support the simplex minimum supplies the two weights. The outgoing
+bound is equality at every vertex, including vertices of zero minimizing weight. -/
+theorem paired_bounds_of_mSubMatForm_nonneg {m q : ℕ} (hm : 2 ≤ m) (A : Fin m → Fin m → ℝ)
+    (hc : ∀ r ∈ simplex m, 0 ≤ mSubMatForm A q r) :
+    ∃ p r : Fin m → ℝ, r ∈ simplex m ∧
+      (∀ j, r j + (q : ℝ) * matVec (fun i k => A k i) p j ≤ 1) ∧
+      (∀ i, p i + (q : ℝ) * matVec A r i = ∑ j, p j) := by
+  classical
+  let e (v i : Fin m) : ℝ := if i = v then 1 else 0
+  have he (v : Fin m) : e v ∈ simplex m := ⟨fun i => by dsimp [e]; split <;> norm_num, by simp [e]⟩
+  have hcont : Continuous (mSubMatForm A q) := by
+    exact Continuous.comp (g := fun z : (Fin m → Fin m → ℝ) × (Fin m → ℝ) => mSubMatForm z.1 q z.2)
+      (f := fun x => (A, x)) (continuous_mSubMatForm q) (continuous_const.prodMk continuous_id)
+  obtain ⟨r, hr, hmin⟩ := (isCompact_simplex m).exists_isMinOn (f := mSubMatForm A q) ⟨e ⟨0, by omega⟩, he _⟩ hcont.continuousOn
+  let G := (q : ℝ) / ((m : ℝ) - 1) * ∑ w, matVec A r w
+  let p (i : Fin m) := G - (q : ℝ) * matVec A r i
+  let b (j : Fin m) := (q : ℝ) * matVec (fun i k => A k i) p j + r j
+  let μ := mSubMatForm A q r
+  have hd : (m : ℝ) - 1 ≠ 0 := by
+    have : (2 : ℝ) ≤ m := by exact_mod_cast hm
+    linarith
+  have hp : ∑ i, p i = G := by
+    simp only [p, Finset.sum_sub_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, ← Finset.mul_sum]
+    dsimp [G]; field_simp [hd]; ring
+  have havg : ∑ j, b j * r j = 1 - μ := by
+    have hs : (∑ j, matVec (fun i k => A k i) p j * r j) = ∑ i, p i * matVec A r i := by
+      simpa only [mul_comm (matVec _ _ _) (r _)] using (sum_matVec_swap A p r).symm
+    have hpr (i : Fin m) : p i * matVec A r i = G * matVec A r i - (q : ℝ) * (matVec A r i) ^ 2 := by
+      dsimp [p]; ring
+    simp only [b, add_mul, Finset.sum_add_distrib, mul_assoc, ← Finset.mul_sum, hs]
+    simp_rw [hpr, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    dsimp [μ, mSubMatForm, G]; rw [Fintype.card_fin, hr.2]
+    simp_rw [← sq]; ring
+  refine ⟨p, r, hr, ?_, fun i => by rw [hp]; dsimp [p]; ring⟩
+  intro j
+  suffices hj : b j ≤ ∑ k, b k * r k by
+    rw [havg] at hj
+    have hμ : 0 ≤ μ := hc r hr
+    dsimp [b] at hj; linarith
+  by_contra! hbad
+  let z (i : Fin m) := e j i - r i
+  have hz : ∑ i, z i = 0 := by simp [z, Finset.sum_sub_distrib, e, hr.2]
+  let L := b j - ∑ k, b k * r k
+  have hL : 0 < L := sub_pos.mpr hbad
+  have hdot : ∑ k, b k * z k = L := by simp [z, L, e, mul_sub, Finset.sum_sub_distrib]
+  let Q := mSubMatForm A q z
+  let t := min 1 (L / (|Q| + 1))
+  have hden : 0 < |Q| + 1 := by positivity
+  have ht : 0 < t := lt_min one_pos (div_pos hL hden)
+  have ht1 : t ≤ 1 := min_le_left _ _
+  have htQ : t * Q ≤ L :=
+    (mul_le_mul_of_nonneg_left (by linarith [le_abs_self Q] : Q ≤ |Q| + 1) ht.le).trans
+      ((le_div_iff₀ hden).mp (min_le_right _ _))
+  have hzmem : (fun i => r i + t * z i) ∈ simplex m := by
+    refine ⟨fun i => ?_, by simp [Finset.sum_add_distrib, ← Finset.mul_sum, hz, hr.2]⟩
+    have heq : r i + t * z i = (1 - t) * r i + t * e j i := by dsimp [z]; ring
+    change 0 ≤ r i + t * z i
+    rw [heq]; exact add_nonneg (mul_nonneg (sub_nonneg.mpr ht1) (hr.1 i)) (mul_nonneg ht.le ((he j).1 i))
+  have hstep : mSubMatForm A q r ≤ mSubMatForm A q (fun i => r i + t * z i) := hmin hzmem
+  rw [mSubMatForm_tangent_expand hm A r z hr hz t] at hstep
+  change μ ≤ μ - 2 * t * (∑ k, b k * z k) + t ^ 2 * Q at hstep
+  rw [hdot] at hstep
+  have hnon : 0 ≤ t * (t * Q - 2 * L) := by nlinarith only [hstep]
+  have := nonneg_of_mul_nonneg_right hnon ht
+  linarith
+
+
+/-- The induction hypothesis supplies a pair on each smaller q-free graph. -/
+theorem DirectCHObstruction.smaller_paired_bounds {q m k : ℕ} (O : DirectCHObstruction q m)
+    (hk : 2 ≤ k) (hkm : k < m) (adj : Fin k → Fin k → Prop) [DecidableRel adj] (hf : IsQFree adj q) :
+    ∃ p r : Fin k → ℝ, r ∈ simplex k ∧
+      (∀ j, r j + (q : ℝ) * matVec (fun i w => adjMat adj w i) p j ≤ 1) ∧
+      (∀ i, p i + (q : ℝ) * matVec (adjMat adj) r i = ∑ j, p j) :=
+  paired_bounds_of_mSubMatForm_nonneg hk (adjMat adj) (O.hIH_frac k hk hkm adj hf _ (adjMat_mem_matBox adj))
+
 end
 
 end LeanCH.DirectCapstone
@@ -2617,3 +2708,15 @@ info: 'LeanCH.DirectCapstone.literal_CH_of_paired_bounds' depends on axioms: [pr
 -/
 #guard_msgs in
 #print axioms LeanCH.DirectCapstone.literal_CH_of_paired_bounds
+
+/--
+info: 'LeanCH.DirectCapstone.paired_bounds_of_mSubMatForm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.paired_bounds_of_mSubMatForm_nonneg
+
+/--
+info: 'LeanCH.DirectCapstone.DirectCHObstruction.smaller_paired_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DirectCHObstruction.smaller_paired_bounds
