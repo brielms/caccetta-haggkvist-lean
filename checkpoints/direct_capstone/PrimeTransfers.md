@@ -2,6 +2,8 @@
 
 Let $K_i=B^+_{\le q-1}(i)\cup N^-(i)$ on a $q$-free graph, so $M_{ij}=\mathbf1_{j\in K_i}-q A_{ij}$. The degree-window certificate has $p,\alpha,\beta\ge0$, $\sum\alpha=\sum\beta$, $\sum(p+\beta)>0$, and slack $M^\top p+qA^\top(\alpha-\beta)-\beta\ge0$ at each head.
 
+Lean's `MarkedWindowBounds` represents integer root multiplicities by repeated labels and the two transfer marginals by a list of donor/receiver pairs. `neighborhood_row_of_markedWindowBounds` checks the dot-product argument, including the pure-transfer case. `literal_CH_of_markedWindowBounds` connects a universal supply of these certificates to literal CH.
+
 ## A cycle with one detour
 
 Take a directed $(q+1)$-cycle $C$, a cycle arc $u\to s$, and a detour $u\to v\to s$. Give unit root mass to $C$, put $\alpha=e_u$, $\beta=e_v$, and form $C'$ by replacing $u$ with $v$. The exact head test is

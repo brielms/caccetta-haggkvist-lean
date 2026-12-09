@@ -4145,6 +4145,51 @@ theorem vertex_sum_of_no_transitive_triangle {V : Type*} [Fintype V] [Nonempty V
     linarith [Finset.sum_nonneg (s := inN D i) (fun j _ => (hw j).le),
       Finset.sum_nonneg (s := exactSecondN D i) (fun j _ => (hw j).le)]
 
+/-- Number of marked rows whose head set contains j, allowing repeated root labels. -/
+def markedHeadCount {I V : Type*} [Fintype I] [DecidableEq V] (sets : I → Finset V) (j : V) : ℕ :=
+  ∑ i, if j ∈ sets i then 1 else 0
+
+private theorem markedHeadCount_sum {I V : Type*} [Fintype I] [Fintype V] [DecidableEq V]
+    (sets : I → Finset V) (w : V → ℕ) :
+    (∑ j, markedHeadCount sets j * w j) = ∑ i, ∑ j ∈ sets i, w j := by
+  classical
+  unfold markedHeadCount
+  simp_rw [Finset.sum_mul]
+  rw [Finset.sum_comm]
+  simp [ite_mul]
+
+/-- Integer dual measures represented by a list of root labels and paired transfers.
+Each receiver copies the donor's outgoing penalty and incurs one unit at its own head. -/
+def MarkedWindowBounds {m : ℕ} (q : ℕ) (D : Fin m → Fin m → Prop) [DecidableRel D] : Prop :=
+  ∃ k l : ℕ, 0 < k+l ∧ ∃ (roots : Fin k → Fin m) (donor recv : Fin l → Fin m), ∀ j,
+    q * markedHeadCount (fun s => outN D (roots s)) j +
+      q * markedHeadCount (fun s => outN D (recv s)) j + markedHeadCount (fun s => {recv s}) j ≤
+    markedHeadCount (fun s => outBall D (q-1) (roots s) ∪ inN D (roots s)) j +
+      q * markedHeadCount (fun s => outN D (donor s)) j
+
+theorem neighborhood_row_of_markedWindowBounds {m q : ℕ} (D : Fin m → Fin m → Prop)
+    [DecidableRel D] (cert : MarkedWindowBounds q D) (w : Fin m → ℕ) (hw : DegreeWindow q D w) :
+    ∃ i, q * (∑ j ∈ outN D i, w j) ≤ ∑ j ∈ outBall D (q-1) i ∪ inN D i, w j := by
+  classical
+  obtain ⟨k,l,nonempty,roots,donor,recv,head⟩ := cert
+  by_contra! bad
+  have columns := Finset.sum_le_sum (s := univ) (fun j _ => Nat.mul_le_mul_right (w j) (head j))
+  simp_rw [Nat.add_mul, Nat.mul_assoc, Finset.sum_add_distrib, ← Finset.mul_sum,
+    markedHeadCount_sum] at columns
+  simp only [Finset.sum_singleton] at columns
+  have rootRows := Finset.sum_le_sum (s := univ) (fun s _ => Nat.succ_le_of_lt (bad (roots s)))
+  have moves := Finset.sum_le_sum (s := univ) (fun s _ => Nat.succ_le_of_lt (hw (donor s) (recv s)))
+  simp only [Nat.succ_eq_add_one, Finset.sum_add_distrib, Finset.sum_const, card_univ,
+    Fintype.card_fin, smul_eq_mul, mul_one, ← Finset.mul_sum] at rootRows moves
+  omega
+
+theorem literal_CH_of_markedWindowBounds
+    (supply : ∀ q m : ℕ, 3 ≤ q → 0 < m → ∀ (D : Fin m → Fin m → Prop) [DecidableRel D],
+      IsQFree D q → MarkedWindowBounds q D) : CH.CaccettaHaggkvistConjecture := by
+  apply literal_CH_of_degreeWindowNeighborhoodSum
+  intro q hq m hm D _ hf w hw
+  exact neighborhood_row_of_markedWindowBounds D (supply q m hq hm D hf) w hw
+
 end
 
 end LeanCH.DirectCapstone
@@ -4350,3 +4395,9 @@ info: 'LeanCH.DirectCapstone.vertex_sum_of_no_transitive_triangle' depends on ax
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.vertex_sum_of_no_transitive_triangle
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_markedWindowBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_markedWindowBounds
