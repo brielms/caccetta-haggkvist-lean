@@ -123,8 +123,8 @@ $$
 for oriented supports. Each simple short cycle contributes at least its required
 penalty to each of its arcs. Additional return walks only lower entries. At $q=4$
 the square coefficient stays 1 and increasing the triangle coefficient from 2 to
-$64/27$ preserves every previously feasible pair. Sufficiency for arbitrary graphs
-with interacting cycles remains open.
+$64/27$ preserves every previously feasible pair. The six-vertex example below
+disproves universal feasibility of this polynomial already at cutoff three.
 
 **The repaired costs also work across blocks.** Arrange $qd+1$ blocks cyclically,
 and allow arcs from a block to any of the next $d$ blocks, with arbitrary costs at
@@ -136,6 +136,46 @@ $q/(qd+1)$ in either direction. This gives both bounds on the full graph for arb
 block sizes. A short closed walk cannot cross blocks, since its total forward
 advance would be in $[1,qd]$. In particular, on the fifteen-vertex example the
 repaired triangle costs are exactly 2, and uniform weights give equality at every vertex.
+
+### The six-vertex test distinguishes one-sided and paired bounds
+
+In SPN Architect's $A_6(t)$ the outgoing lists on vertices 0 through 5 are
+$(1,3),(2,3),(4,5),(2,5),(0,1),(0,4)$. All arcs have weight one except
+$3\to5$ and $4\to1$, which have weight $t\in[0,1]$. Its only triangles are
+$0\to3\to5\to0$ and $1\to2\to4\to1$. They are vertex-disjoint.
+Put $W_c=3A-cA\odot(A^2)^T$.
+
+At $t=2/3,c=1$, the reported vectors $x=(103,82,103,65,65,82)$ and
+$y=(103,65,103,82,82,65)$ each have total 500. Both $W_c x+y$ and $W_c^T y+x$
+equal $(1502,1501,1502,1501,1501,1501)/3$. The exact simplex minimax value
+is $1063/1062$. Take $u=(73,46,73,58,58,46)/354$ and
+$v=(73,58,73,46,46,58)/354$. Both loads are identically $1063/1062$.
+Testing any other pair's two inequalities against $v$ and $u$ and adding gives the
+matching lower bound.
+
+**One side at coefficient one works on the entire family.** Set $h=1-t$ and
+$p=(1+h,1-h,1+h,1+h^2,1+h^2,1-h)$. The slack
+$(\sum p)\mathbf1-(W_1^T+I)p$ is $(0,2h^3,0,0,0,2h^3)$, so normalizing
+$p$ gives the required probability distribution for every $t$.
+
+**The sharp paired coefficient for the entire family is**
+$c_*=(15-3\sqrt7)/7\approx1.008963724$. To construct a pair, set $h=1-c_*t$,
+$a=2(1+h)$, $b=2-h$, $d=2+h^2$. Take the common normalization of
+$u=(a,b,a,d,d,b)$ and $v=(a,d,a,b,b,d)$. Before normalization the incoming
+slack vanishes except at 1 and 5, and the outgoing slack vanishes except at 3
+and 4. In each remaining coordinate the slack is
+
+$$
+2b+[1-(3-c_*)t]d-a
+=\frac{324\sqrt7-162}{343}(t-t_0)^2(t_1-t),\qquad
+t_0=\frac{7(\sqrt7-1)}{18},\quad t_1=\frac{7(\sqrt7+2)}{27}>1.
+$$
+
+At $t_0$ both inequalities are equality everywhere. Lowering the coefficient makes
+every coordinate strictly larger because every row and column contains a triangle
+arc and both vectors are positive. Testing against the swapped pair then rules out
+feasibility. Larger coefficients preserve the displayed pair by entrywise monotonicity.
+The sharpness claim here concerns the single family $A_6(t)$.
 
 ### A continuous correction with an exact binary reduction
 
