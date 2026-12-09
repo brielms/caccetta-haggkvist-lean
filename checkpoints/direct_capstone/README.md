@@ -153,6 +153,14 @@ $v=(73,58,73,46,46,58)/354$. Both loads are identically $1063/1062$.
 Testing any other pair's two inequalities against $v$ and $u$ and adding gives the
 matching lower bound.
 
+**Even signed pairs fail on this input.** With $W=W_1$ at $t=2/3$, take
+$g=(153273,96573,153273,121800,121800,96573)$ and
+$x=(153108,121626,153108,96489,96489,121626)$. Exact multiplication gives
+$Wx+g=(\sum g)\mathbf1$ and $W^Tg+x=(\sum x+1399)\mathbf1$.
+For any signed pair with totals $P=\sum p$ and $R=\sum r>0$, the two slacks
+$R\mathbf1-r-W^Tp$ and $P\mathbf1-p-Wr$, tested against $x$ and $g$
+respectively, sum to $-1399R$. Both test vectors are positive.
+
 **One side at coefficient one works on the entire family.** Set $h=1-t$ and
 $p=(1+h,1-h,1+h,1+h^2,1+h^2,1-h)$. The slack
 $(\sum p)\mathbf1-(W_1^T+I)p$ is $(0,2h^3,0,0,0,2h^3)$, so normalizing
@@ -233,7 +241,7 @@ labels. The extreme-point reduction here gives the rational search criterion.
 
 A related fractional-domination formulation uses independent vertex copies.
 The cyclic blocks above realize the diagonal term $a_i$ to within exactly one
-out-neighbour. [Hertz et al., Theorem 6](https://www.gerad.ca/~alainh/Caccetta.pdf)
+out-neighbour. [St-Louis, Gendron and Hertz, Theorem 6](https://www.gerad.ca/~alainh/Caccetta.pdf)
 
 ### A continuous correction with an exact binary reduction
 
@@ -341,6 +349,30 @@ $h=((4,4,2,0,1,2,1,2),(4,4,1,0,4,3,0,0))$. The first pair satisfies every
 bound on the graph with vertex 3 deleted and the second does so with vertex 7
 deleted. Each pair is extended by zero at its omitted vertex. Whether the smaller
 certificates can always be chosen so their sum satisfies all restored bounds is open.
+
+**Two deletions on every tight directed cycle.** Let $n=q+1$, $q\ge3$, and
+orient the cycle by $i\to i+1$ modulo $n$. The parent pair $p=r=\mathbf1$ is tight.
+Choose any two nonadjacent vertices $a,b$, and put $s=e_b-e_a$. On the child
+omitting $a$ take
+\[
+p_i=(1+s_i-q s_{i+1})/2,\qquad r_i=(1+s_i-q s_{i-1})/2.
+\]
+Both weights vanish at $a$, both equal one at $b$, and their totals are $n/2$.
+At each $i$ the incoming and outgoing slacks both equal $(q^2-1)s_i/2$.
+The only negative slack is at the omitted vertex. On the child omitting $b$
+use $(\mathbf1-p,\mathbf1-r)$, which has the opposite slacks. Their sum recovers
+the tight parent pair exactly.
+
+Signed weights are necessary for a two-deletion decomposition on these cycles.
+Indeed, summing the two parent inequalities on the cycle forces equal totals
+and equality at every coordinate. Substituting one equality into the other shows
+that both parent vectors are constant, so scale them to one. Any two nonnegative
+summands must then have all entries at most one. A child omitting $a$ has both
+entries equal to one at the other hole $b$. If $b+1\ne a$, its incoming bound
+at $b+1$ gives $r_{b+1}+q\le R\le q$, since only $q$ coordinates remain. This
+forces $r_{b+1}=0$, while $R=q$ forces every retained entry to equal one.
+If $b-1\ne a$, the outgoing bound at $b-1$ gives the same contradiction for $p$.
+At least one of these neighbours is retained. This argument also covers $q=2$.
 
 ## The closed minimum-outdegree route at cutoff three
 
