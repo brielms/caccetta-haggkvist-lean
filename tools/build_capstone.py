@@ -156,6 +156,7 @@ def entry_files() -> list[str]:
         "docs/CoverageMap.lean",
         "checkpoints/gate6/MissedTargetReplayTest.lean",
         "checkpoints/subdiagonal/SubdiagonalAll.lean",
+        "checkpoints/positive_pair/RowPacking.lean",
     ]
     reg_path = ROOT / here / "check_regressions.sh"
     if reg_path.exists():
