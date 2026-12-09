@@ -98,6 +98,17 @@ if __name__ == '__main__':
     assert kind == 'root' and p == (3, 3, 1, 0, 1, 2, 0, 2)
     print("Prime order 8: repaired weights", p, "with slack", slack(prime, 3, p))
 
+    # Both initial candidates lose two units at their own head and can return
+    # only one at the other. Move one unit off a parent of 6 in the second child.
+    before = (1, 1, 1, 0, 0, 0, 0, 1)
+    assert (slack(prime, 3, before)[6], slack(prime, 3, before)[3]) == (1, -2)
+    assert eliminate(prime, 3, {6: a, 3: before})[0] == 'overload'
+    after = list(before)
+    after[7] -= 1
+    after[4] += 1
+    assert (slack(prime, 3, after)[6], slack(prime, 3, after)[3]) == (4, -2)
+    assert eliminate(prime, 3, {6: a, 3: after}) == ('root', p)
+
     for q in range(2, 8):
         # The q-cycle exercises the negative branch. It has a forbidden q-cycle.
         cycle = [1 << ((i + 1) % q) for i in range(q)]

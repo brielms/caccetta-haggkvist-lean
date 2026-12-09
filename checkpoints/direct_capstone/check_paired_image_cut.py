@@ -120,6 +120,8 @@ def optimize(rows, q, mode='full'):
 
 def check_diameter_lift():
     """Check every rooted line on the prescribed lift of a prime diameter-three base."""
+    from check_deletion_balance import from_graph, slack
+
     rows = [242, 244, 248, 113, 288, 320, 384, 272, 512, 15]
     m, q = len(rows), 3
     full = (1 << m) - 1
@@ -137,6 +139,8 @@ def check_diameter_lift():
     prices = [root_weights[j] + q * sum(root_weights[i] for i in range(m) if rows[i] & (1 << j))
               for j in range(m)]
     assert prices == [16] * 7 + [13, 16, 16]
+    kind, learned = from_graph(rows, q)
+    assert kind == 'root'
     for length in (3, 2 * m + 1):
         b = q * length
         block = (1 << b) - 1
@@ -167,7 +171,14 @@ def check_diameter_lift():
             assert optimize(graph, q)[0] == total == -72
         else:
             assert total == -41328
-        print(f"Prime diameter-three base, block size {b}: optimal pair score {total}")
+        for p in (root_weights, learned):
+            base_slack = slack(rows, q, p)
+            lifted = tuple(w for w in p for _ in range(b))
+            restored = slack(graph, q, lifted)
+            assert restored == tuple(b * s + (q - 1) * w for s, w in zip(base_slack, p) for _ in range(b))
+            assert min(restored) > 0
+        print(f"Prime diameter-three base, block size {b}: optimal pair score {total}, "
+              f"minimum lifted slack from recursive weights {min(restored)}")
 
 
 if __name__ == '__main__':

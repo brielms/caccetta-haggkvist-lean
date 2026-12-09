@@ -784,8 +784,21 @@ The pivot therefore succeeds for **any** valid choice of deletion measures:
 a strictly negative vector cannot have sum zero. More generally this proof
 works whenever the candidates all have nonnegative total slack. The same
 argument applies to a positive weighted sum of slacks because every operation
-uses nonnegative coefficients.
+uses nonnegative coefficients. For any nonempty set of active heads $S$,
+Lean proves that it suffices to have positive integer prices $b_j$ on $S$
+such that $\sum_{j\in S}b_j s_j(p^{(u)})\ge0$ for every $u\in S$, provided
+each candidate pays every head other than its own.
+[Positive integer budget theorem](DirectCHCapstone.lean)
 [Integer algorithm and positive and negative controls](check_deletion_balance.py)
+
+The same eight-vertex certificate can be found by changing one failed child.
+Keep $a$ and start the other child at $(1,1,1,0,0,0,0,1)$.
+Their slacks on $(6,3)$ are $(-2,1)$ and $(1,-2)$, so every nonzero
+nonnegative combination fails at one of the heads. Move one unit from
+vertex 7 to vertex 4 in the second child. Vertex 7 points to 6 and vertex
+4 misses 6. This changes its two slacks to $(4,-2)$ and keeps every
+inherited bound. Twice $a$ plus this changed child now meets every bound.
+The head prices $b_6=1,\ b_3=2$ certify exact balance for both candidates.
 
 The verifier's `from_graph(rows, q)` constructs its child measures recursively
 from the arcs. A child overload extends by zero: every positive-weight
@@ -799,6 +812,18 @@ and the exact equivalence with literal CH in
 [literal_CH_iff_diameter_integer_roots](DirectCHCapstone.lean).
 The unrestricted sign question is whether a $q$-free input can give
 strict overload on the positive support.
+
+A base certificate also supplies actual head bounds on each of its cyclic
+block lifts. For block sizes $b_i=qL_i$, take a common multiple $H$ of all
+$b_i$ and give every copy of $i$ mass $Hp_i/b_i$. Each copy in block $j$
+has $L_j-1$ internal parents and receives all copies of each external parent.
+Its incoming slack is exactly
+\[
+ H\,s_j(p)+(q-1)Hp_j/b_j .
+\]
+On the 630-vertex negative-score example, set $H=63$. The certificate
+generated from the base arcs gives positive slack at all 630 heads.
+[Lifted head-by-head verification](check_paired_image_cut.py)
 
 ### A cut can also close a branch directly
 

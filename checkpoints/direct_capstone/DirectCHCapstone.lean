@@ -3677,6 +3677,13 @@ def integerIncomingSlack {m : ℕ} (q : ℕ) (D : Fin m → Fin m → Prop) [Dec
     (p : Fin m → ℕ) (j : Fin m) : ℤ :=
   (↑(∑ i, p i) : ℤ) - ↑(p j + q * ∑ i ∈ inN D j, p i)
 
+private theorem integerIncomingSlack_mix {m q : ℕ} (D : Fin m → Fin m → Prop) [DecidableRel D]
+    (a b : Fin m → ℕ) (d t : ℕ) (j : Fin m) :
+    integerIncomingSlack q D (fun i => d * a i + t * b i) j =
+      (d : ℤ) * integerIncomingSlack q D a j + t * integerIncomingSlack q D b j := by
+  simp only [integerIncomingSlack, sum_add_distrib, ← mul_sum, Nat.cast_add, Nat.cast_mul]
+  ring
+
 /-- Restoring one head per candidate yields either a measure paying every head
 or a measure overloading every active head. Both outputs have positive integer mass. -/
 theorem deletion_slack_alternative {m q : ℕ} (D : Fin m → Fin m → Prop) [DecidableRel D]
@@ -3696,13 +3703,43 @@ theorem deletion_slack_alternative {m q : ℕ} (D : Fin m → Fin m → Prop) [D
       exact Nat.add_pos_left (Nat.mul_pos hd ha) _
     · intro j
       change (d : ℤ) * x j + t * y j = _
-      rw [hxa,hyb]
-      simp only [integerIncomingSlack, sum_add_distrib, ← mul_sum, Nat.cast_add, Nat.cast_mul]
-      ring
+      rw [hxa,hyb,integerIncomingSlack_mix]
   rcases eliminate_integer_deficits S hs P mix (fun u hu =>
     ⟨_,⟨cand u,hm u hu,fun _ => rfl⟩,hoff u hu⟩) with ⟨z,⟨p,hp,he⟩,h⟩ | ⟨z,⟨p,hp,he⟩,h⟩
   · exact Or.inl ⟨p,hp,fun j => he j ▸ h j⟩
   · exact Or.inr ⟨p,hp,fun j hj => he j ▸ h j hj⟩
+
+/-- If all candidates have nonnegative total slack at the same positive head prices,
+only the root-certificate branch can occur. Prices are needed just on the active heads. -/
+theorem integer_root_of_deletion_budget {m q : ℕ} (D : Fin m → Fin m → Prop) [DecidableRel D]
+    (S : Finset (Fin m)) (hs : S.Nonempty) (price : Fin m → ℤ) (hp : ∀ j ∈ S, 0 < price j)
+    (cand : Fin m → Fin m → ℕ) (hm : ∀ u ∈ S, 0 < ∑ i, cand u i)
+    (hoff : ∀ u ∈ S, ∀ j, j ≠ u → 0 ≤ integerIncomingSlack q D (cand u) j)
+    (hbudget : ∀ u ∈ S, 0 ≤ ∑ j ∈ S, price j * integerIncomingSlack q D (cand u) j) :
+    ∃ p : Fin m → ℕ, 0 < ∑ i, p i ∧ ∀ j, 0 ≤ integerIncomingSlack q D p j := by
+  classical
+  let P (z : Fin m → ℤ) := (0 ≤ ∑ j ∈ S, price j * z j) ∧
+    ∃ p : Fin m → ℕ, 0 < ∑ i, p i ∧ ∀ j, z j = integerIncomingSlack q D p j
+  have mix (x y) (hx : P x) (hy : P y) (d t : ℕ) (hd : 0 < d) :
+      P (fun j => (d : ℤ) * x j + t * y j) := by
+    obtain ⟨px,a,ha,hxa⟩ := hx
+    obtain ⟨py,b,hb,hyb⟩ := hy
+    constructor
+    · have expand (j) : price j * ((d : ℤ) * x j + t * y j) =
+          d * (price j * x j) + t * (price j * y j) := by ring
+      simp only [expand,sum_add_distrib, ← mul_sum]
+      exact add_nonneg (mul_nonneg (Nat.cast_nonneg _) px) (mul_nonneg (Nat.cast_nonneg _) py)
+    · refine ⟨fun i => d * a i + t * b i, ?_, ?_⟩
+      · rw [sum_add_distrib, ← mul_sum, ← mul_sum]
+        exact Nat.add_pos_left (Nat.mul_pos hd ha) _
+      · intro j
+        change (d : ℤ) * x j + t * y j = _
+        rw [hxa,hyb,integerIncomingSlack_mix]
+  rcases eliminate_integer_deficits S hs P mix (fun u hu =>
+    ⟨_,⟨hbudget u hu,cand u,hm u hu,fun _ => rfl⟩,hoff u hu⟩) with
+    ⟨z,⟨_,p,mass,he⟩,good⟩ | ⟨z,⟨hcost,_⟩,bad⟩
+  · exact ⟨p,mass,fun j => he j ▸ good j⟩
+  · exact (not_lt_of_ge hcost (sum_neg (fun j hj => mul_neg_of_pos_of_neg (hp j hj) (bad j hj)) hs)).elim
 
 /-- Normalize a positive-mass integer certificate for the incoming head bounds. -/
 theorem oneSidedBounds_of_integer_slack {m q : ℕ} (D : Fin m → Fin m → Prop) [DecidableRel D]
