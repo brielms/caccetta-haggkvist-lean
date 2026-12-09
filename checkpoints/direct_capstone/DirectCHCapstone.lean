@@ -3157,6 +3157,135 @@ theorem literal_CH_iff_oneSided_integer :
     omega
 
 
+/-- The outgoing load from i into a specified vertex set. -/
+def headWeight {m : ℕ} (D : Fin m → Fin m → Prop) [DecidableRel D]
+    (w : Fin m → ℕ) (i : Fin m) (U : Finset (Fin m)) : ℕ :=
+  ∑ j ∈ U, if D i j then w j else 0
+
+/-- A child that pays each retained vertex's own outgoing load across the cut
+transports its one-sided witness at the same vertex. -/
+theorem lift_oneSided_vertex_of_cut {m q : ℕ} (D : Fin m → Fin m → Prop) [DecidableRel D]
+    (w : Fin m → ℕ) {S U : Finset (Fin m)} (hSU : S ⊆ U) (i : Fin m)
+    (hchild : w i + q * headWeight D w i S ≤ ∑ j ∈ S, w j)
+    (hexit : q * headWeight D w i (U \ S) ≤ ∑ j ∈ U \ S, w j) :
+    w i + q * headWeight D w i U ≤ ∑ j ∈ U, w j := by
+  have hheads := Finset.sum_sdiff (f := fun j => if D i j then w j else 0) hSU
+  have hmass := Finset.sum_sdiff (f := w) hSU
+  unfold headWeight at *
+  rw [← hheads, Nat.mul_add, ← hmass]
+  omega
+
+/-- Each positive weighted induced graph of order at least two contains a proper child
+whose removed mass covers all retained vertices' exit loads. -/
+def HasOneSidedCut (q : ℕ) : Prop :=
+  ∀ (m : ℕ) (D : Fin m → Fin m → Prop) [DecidableRel D], IsQFree D q →
+  ∀ (w : Fin m → ℕ) (U : Finset (Fin m)), (∀ i ∈ U, 0 < w i) → 1 < U.card →
+    ∃ S ⊂ U, S.Nonempty ∧ ∀ i ∈ S, q * headWeight D w i (U \ S) ≤ ∑ j ∈ U \ S, w j
+
+theorem oneSided_vertex_of_exitCuts {q m : ℕ} (hq : 0 < q) (h : HasOneSidedCut q)
+    (D : Fin m → Fin m → Prop) [DecidableRel D] (hf : IsQFree D q) (w : Fin m → ℕ)
+    (U : Finset (Fin m)) (hn : U.Nonempty) (hp : ∀ i ∈ U, 0 < w i) :
+    ∃ i ∈ U, w i + q * headWeight D w i U ≤ ∑ j ∈ U, w j := by
+  classical
+  induction U using Finset.strongInductionOn with
+  | _ U ih =>
+    by_cases hcard : 1 < U.card
+    · obtain ⟨S, hs, hne, hb⟩ := h m D hf w U hp hcard
+      obtain ⟨i, hi, hv⟩ := ih S hs hne (fun i hi => hp i (hs.le hi))
+      exact ⟨i, hs.le hi, lift_oneSided_vertex_of_cut D w hs.le i hv (hb i hi)⟩
+    · have hpos := Finset.card_pos.mpr hn
+      obtain ⟨u, rfl⟩ := Finset.card_eq_one.mp (show U.card = 1 by omega)
+      have hloop : ¬ D u u := fun he => hf 1 (by decide) hq u ⟨u, he, rfl⟩
+      exact ⟨u, by simp, by simp [headWeight, hloop]⟩
+
+theorem literal_CH_iff_exitCuts :
+    CH.CaccettaHaggkvistConjecture ↔ ∀ q : ℕ, 3 ≤ q → HasOneSidedCut q := by
+  classical
+  rw [literal_CH_iff_oneSided_integer]
+  constructor
+  · intro h q hq m D _ hf w U hp hc
+    let wr (i : Fin m) := if i ∈ U then w i else 0
+    have hmass : ∑ i, wr i = ∑ i ∈ U, w i := by simp [wr]
+    have hpos : 0 < ∑ i, wr i := by
+      rw [hmass]; exact Finset.sum_pos (fun i hi => hp i hi) (Finset.card_pos.mp (by omega))
+    obtain ⟨i, hi, hv⟩ := h q m hq D hf wr hpos
+    have hiU : i ∈ U := by by_contra hn; simp [wr, hn] at hi
+    have hloop : ¬ D i i := fun he => hf 1 (by decide) (by omega) i ⟨i, he, rfl⟩
+    have hrow : (∑ j ∈ outN D i, wr j) = headWeight D w i (U \ {i}) := by
+      unfold headWeight
+      rw [← Finset.sum_filter, ← Finset.sum_filter]
+      apply sum_congr _ (fun _ _ => rfl)
+      ext j
+      simp only [Finset.mem_filter, mem_outN, mem_sdiff, mem_singleton]
+      by_cases hji : j = i
+      · subst j; simp [hloop]
+      · tauto
+    have hsum := Finset.sum_sdiff (f := w) (show {i} ⊆ U by simpa using hiU)
+    rw [hmass, hrow] at hv
+    simp [wr, hiU] at hv
+    refine ⟨{i}, Finset.ssubset_iff_subset_ne.mpr ⟨by simpa using hiU, ?_⟩, by simp, ?_⟩
+    · intro heq; have := congrArg Finset.card heq; simp at this; omega
+    · intro j hj; obtain rfl := mem_singleton.mp hj
+      simp only [sum_singleton] at hsum
+      omega
+  · intro h q m hq D _ hf w htotal
+    let U := univ.filter (fun i => 0 < w i)
+    have hmass : ∑ i ∈ U, w i = ∑ i, w i := by
+      apply Finset.sum_subset (Finset.subset_univ _)
+      intro i _ hi
+      by_contra! hp; exact hi (by simp [U, Nat.pos_of_ne_zero hp])
+    have hne : U.Nonempty := by
+      by_contra! he
+      simp [he] at hmass
+      omega
+    obtain ⟨i, hi, hb⟩ := oneSided_vertex_of_exitCuts (by omega) (h q hq) D hf w U hne
+      (fun j hj => (Finset.mem_filter.mp hj).2)
+    have hr : headWeight D w i U = ∑ j ∈ outN D i, w j := by
+      unfold headWeight
+      rw [← Finset.sum_filter]
+      apply Finset.sum_subset
+      · intro j hj; exact mem_outN.mpr (Finset.mem_filter.mp hj).2
+      · intro j hj hex
+        by_contra! hp
+        exact hex (Finset.mem_filter.mpr ⟨by simp [U, Nat.pos_of_ne_zero hp], mem_outN.mp hj⟩)
+    exact ⟨i, (Finset.mem_filter.mp hi).2, hmass ▸ hr ▸ hb⟩
+
+/-- A directed separator pays the cut when the vertices hidden from the child
+carry at least q − 1 times the weight of the separating vertices. -/
+theorem exit_bound_of_separator {m q : ℕ} (hq : 0 < q)
+    (D : Fin m → Fin m → Prop) [DecidableRel D] (w : Fin m → ℕ)
+    {S U Y : Finset (Fin m)} (hy : Y ⊆ U \ S) (i : Fin m)
+    (hmiss : ∀ j ∈ Y, ¬ D i j)
+    (hprice : (q - 1) * (∑ j ∈ (U \ S) \ Y, w j) ≤ ∑ j ∈ Y, w j) :
+    q * headWeight D w i (U \ S) ≤ ∑ j ∈ U \ S, w j := by
+  classical
+  have hrow : headWeight D w i (U \ S) ≤ ∑ j ∈ (U \ S) \ Y, w j := by
+    unfold headWeight
+    rw [← Finset.sum_filter]
+    apply sum_le_sum_of_subset_of_nonneg
+    · intro j hj
+      obtain ⟨h₁, h₂⟩ := mem_filter.mp hj
+      exact mem_sdiff.mpr ⟨h₁, fun h => hmiss j h h₂⟩
+    · intro j _ _; exact Nat.zero_le _
+  have hsum := Finset.sum_sdiff (f := w) hy
+  calc q * headWeight D w i (U \ S) ≤ q * ∑ j ∈ (U \ S) \ Y, w j := Nat.mul_le_mul_left _ hrow
+    _ = (q - 1) * (∑ j ∈ (U \ S) \ Y, w j) + (∑ j ∈ (U \ S) \ Y, w j) := by
+      conv_lhs => rw [show q = (q - 1) + 1 by omega, Nat.add_mul, Nat.one_mul]
+    _ ≤ ∑ j ∈ U \ S, w j := by omega
+
+/-- A supply of directed separators on induced sets suffices at every cutoff. -/
+theorem literal_CH_of_weighted_separators
+    (h : ∀ q m : ℕ, 3 ≤ q → ∀ (D : Fin m → Fin m → Prop) [DecidableRel D], IsQFree D q →
+      ∀ (w : Fin m → ℕ) (U : Finset (Fin m)), (∀ i ∈ U, 0 < w i) → 1 < U.card →
+        ∃ S ⊂ U, S.Nonempty ∧ ∃ Y ⊆ U \ S, (∀ i ∈ S, ∀ j ∈ Y, ¬ D i j) ∧
+          (q - 1) * (∑ j ∈ (U \ S) \ Y, w j) ≤ ∑ j ∈ Y, w j) :
+    CH.CaccettaHaggkvistConjecture := by
+  apply literal_CH_iff_exitCuts.mpr
+  intro q hq m D _ hf w U hp hc
+  obtain ⟨S, hs, hn, Y, hy, hm, hb⟩ := h q m hq D hf w U hp hc
+  exact ⟨S, hs, hn, fun i hi => exit_bound_of_separator (by omega) D w hy i (hm i hi) hb⟩
+
+
 end
 
 end LeanCH.DirectCapstone
@@ -3302,3 +3431,15 @@ info: 'LeanCH.DirectCapstone.literal_CH_iff_oneSided_integer' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH_iff_oneSided_integer
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_iff_exitCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_iff_exitCuts
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_weighted_separators' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_weighted_separators
