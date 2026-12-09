@@ -486,6 +486,141 @@ condition on any 3-free seed while carrying its potential obstruction intact.
 The integer computations for the 24-vertex witness also check in the Lean kernel.
 [Lean certificate](TightTwoStepWitness.lean) · [Python verifier for both graphs](check_tight_two_step.py)
 
+## Restoring earlier layers in the pruning inequality
+
+Let $F$ be the open outgoing image. Set $R_q(U)=\bigcup_{j=1}^q F^jU$ and
+\[
+\Gamma_q(U)=(q-1)|U|-q|FU|+|R_q(U)|,\qquad
+E_q(U)=\sum_{k=2}^q\left|FU\setminus\bigcup_{j=2}^k F^jU\right|.
+\]
+On the 24-vertex graph above, the published $\Psi$-maximizer has total
+$c_3=156$. Retaining the vertices in $(FU\cup F^2U)\setminus F^3U$ adds
+264, giving total $\Gamma_3=420$. On the ten-vertex graph the corresponding
+totals are $-2+40=38$. All sums here count columns and rows with multiplicity.
+
+The pair responsible for the original five-unit failure has MIX scores $-73$
+and $-198$ in the two directions. Its earlier layers retain 309 vertices
+counted with multiplicity. Thus its corrected symmetric score is
+$-73-198-309=-580$, giving 424 units of slack against $2\max\Psi=-156$.
+The exact verifier bounds this score by $-576$ on **every** compatible pair
+in the 24-vertex graph, with equality on the displayed $\Psi$-maximizer.
+
+**The two directions telescope for every cutoff.** Write $\mathcal K_j$ for the
+pairs containing both diagonals and avoiding conflicts of positive lengths with
+sum at most $j$. Put $A(P,Q)=\sum_U(|FU|-|U|)$, over the columns of $P$ and
+rows of $Q$, and $L_j=\min_{\mathcal K_j} A$. For every $(P,Q)\in\mathcal K_q$,
+\[
+\boxed{\quad
+\sum_U\Gamma_q(U)\ \ge\ \sum_U E_q(U)-(q-1)\big(A(P,Q)-L_2\big).
+\quad}
+\]
+
+To see this, use the ordinary two-step pruning comparison. On a
+$\mathcal K_2$ input it gives $L_2\le\sum_U(|F^2U|-|FU|)$. Indeed, the
+two candidates have combined size $2n^2-\sum_U|F^2U|$. Their conflict
+bound is at most the old uncovered count $n^2-\sum_U|FU|$. The deletion
+bound is this conflict bound plus at most the new uncovered count.
+Subtract the new image sizes to get the claimed comparison. The pruned
+pair retains both diagonals.
+[Pruning and diagonal retention](../shen_extension/vendor/seymour/OAI/Combinatorics/SecondNeighborhood/ExtremalCompatibility.lean) ·
+[Counting bounds](../shen_extension/vendor/seymour/OAI/Combinatorics/SecondNeighborhood/ExtremalCounting.lean)
+
+Write $H(U)=U\cup FU$. For $t=0,\ldots,q-2$, replace each column $U$ by
+$H^tU$ and each row $T$ by $H^{q-2-t}T$. Both diagonals survive. Every
+new two-step conflict would give an original conflict of total length at
+most $q$, so each of the $q-1$ pairs is a legal two-step input.
+For each original column or row the right sides of the comparisons add to
+\[
+\sum_{t=0}^{q-2}\big(|F^2H^tU|-|FH^tU|\big)
+=|R_q(U)|-|FU|-E_q(U).
+\]
+In the $t$-th summand, adjoining $FU$ to $F^2H^tU$ produces $FH^{t+1}U$
+and adds exactly $|FU\setminus\bigcup_{j=2}^{t+2} F^jU|$ vertices.
+Summing the comparisons proves the boxed inequality. Lean checks the exact
+per-line identity in [layer_prefix_accounting](DirectCHCapstone.lean).
+
+**What would close CH.** For any retained pair add $\sum_U(n-|R_q(U)|)$
+to both sides. It is sufficient to prove that some pair on each graph
+arising from a counterexample satisfies
+\[
+ (q-1)\big(A(P,Q)-L_2\big)
+ \ \le\ \sum_U\big(E_q(U)+n-|R_q(U)|\big).
+\tag{1}
+\]
+This would produce a nonempty proper set $U$ with
+$q|FU|\le n+(q-1)|U|$. The sets in a compatible pair contain their roots.
+With positive indegrees they are proper, since $F^2V=V$ and the opposite
+diagonal excludes the root from the second image. When a global two-step
+minimizer is already $q$-compatible the left side of (1) is zero.
+
+There is also a positive allowance for deleting entries of a two-step minimizer.
+For a line rooted at $v$, the opposite diagonal excludes $v$ from
+$F^2U,\ldots,F^qU$. The last summand of $E_q(U)$ together with $n-|R_q(U)|$
+counts exactly the complement of $\bigcup_{j=2}^qF^jU$, including $v$.
+Thus the right side of (1) is at least $2n$. In particular every graph
+with $(q-1)(L_q-L_2)\le 2n$ satisfies (1).
+
+More precisely, form the bipartite graph of conflicts of total length at
+most $q$ between the entries of a two-step minimizer. Delete any vertex
+cover avoiding the two diagonals. Such covers exist on a $q$-free graph
+because two diagonal entries cannot conflict. Write $U'$ for each remaining
+line. Its exact contribution to $A(P',Q')-L_2$ is
+$|U\setminus U'|-|FU\setminus FU'|$, summed over the original lines.
+Thus a cover meets (1) as soon as its net deletion cost, multiplied by
+$q-1$, fits the computed right side on the retained lines. This test can
+use the actual heads lost at each deletion.
+
+Here is a direct reduction from literal CH to finding such a set. Fix $q\ge2$
+and take a smallest $q$-free graph $D$ of order $m$ with $q\delta^+\ge m$.
+Every nonempty proper $B$ contains a vertex $v$ with $q d^+_{D[B]}(v)<|B|$.
+Consequently
+\[
+ |B|+q|F_D B\setminus B|\ \ge\ m+1 .
+\]
+In particular every vertex has positive indegree, by taking $B$ to be its
+complement. Replace each vertex by a cyclic block of $b=qL$ vertices with
+forward steps $1,\ldots,L-1$, using $L=2m+1$. Join successor blocks in
+full. The existing cyclic-block lemma gives $q$-freeness.
+
+For $s>0$ chosen vertices in a block, the internal image has size at least
+$\min(b,s+L-2)$. Start with the one-step translate, then adjoin each
+successive translate. Each enlargement adds a vertex until the block is
+full, because the cyclic successor fixes no nonempty proper set. Thus the
+internal image $I$ satisfies $q|I|-(q-1)s\ge b-(2q-1)$.
+
+Now let $B$ be the projection of a nonempty proper set $U$ in the lift.
+Each block in $F_DB$ is fully reached. Counting separately the blocks in
+$F_DB\setminus B$, $F_DB\cap B$, and $B\setminus F_DB$ gives
+\[
+ q|FU|-(q-1)|U|\ \ge\
+ b\big(|B|+q|F_DB\setminus B|\big)-(2q-1)|B\setminus F_DB|.
+\]
+For proper $B$ the right side exceeds $bm$ since $b>(2q-1)m$.
+For $B=V(D)$ the image is the entire lift by positive indegree, and the
+same strict conclusion follows because $U$ is proper.
+Thus the lift contradicts the set supplied by (1). This deduction is a
+paper proof. The general bound (1) remains a sufficient open step.
+
+### A cut can also close a branch directly
+
+On a weighted vertex set $V$ let $S$ be a nonempty proper child and let
+$w$ denote mass. A child witness $i\in S$ survives on $V$ whenever
+\[
+ q\,w(N^+(i)\setminus S)\le w(V\setminus S).
+\]
+Under this condition for every retained vertex, recursion in $S$ preserves
+the actual witness. A directed separator $S,Z,Y$ with no arc from $S$ into
+$Y$ suffices when $w(Y)\ge(q-1)w(Z)$. Lean proves the cut equivalence for
+literal CH in `literal_CH_iff_exitCuts` and the separator implication in
+`literal_CH_of_weighted_separators`.
+
+In the 24-vertex example take $S$ to consist of types 0 and 9. The
+outside has mass 18 and the union of the two exit neighborhoods has mass 12.
+Each retained type individually sends mass 6 outside, so both meet the
+budget exactly at $q=3$. The child selects type 9 and the full one-sided
+load at that type is $4+3\cdot6=22\le24$. Type 0 by itself has load 32.
+This descent uses the separate exits of the two actual tails.
+
 ## Quick Compile Check
 
 ```bash

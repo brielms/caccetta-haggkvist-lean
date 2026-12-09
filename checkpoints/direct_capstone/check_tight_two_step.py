@@ -1,4 +1,4 @@
-"""Exact integer certificate against the tight two-step pruning inequality at q = 3."""
+"""Exact integer checks of the original and corrected pruning scores at q = 3."""
 
 # Type i has WEIGHTS[i] independent vertices. A set bit j denotes all arcs i -> j.
 ROWS = (928, 96, 74, 66, 66, 896, 33, 284, 28, 28)
@@ -57,6 +57,12 @@ def main():
     def c3(s):
         return 2 * mass[s] + mass[third[s]] - 3 * mass[forward[s]]
 
+    def retained(s):
+        return mass[(forward[s] | second[s]) & ~third[s]]
+
+    def symmetric_cost(s):
+        return mix_column(s) + mix_row(s) - retained(s)
+
     def scores(columns, rows):
         for i in range(n):
             assert (columns[i] & rows[i]) & (1 << i)
@@ -74,7 +80,7 @@ def main():
         )
 
     # The diagonal conditions apply even to choices of individual copies inside a fiber.
-    psi_upper = mix_upper = 0
+    psi_upper = mix_upper = symmetric_upper = 0
     for i, w in enumerate(WEIGHTS):
         root = 1 << i
         choices = [s for s in range(1, full + 1)
@@ -83,13 +89,29 @@ def main():
                  if not forward[s] & forward[t] & root]
         psi_upper += w * max(psi(s) + psi(t) for s, t in pairs)
         mix_upper += w * max(mix_column(s) + mix_row(t) for s, t in pairs)
+        symmetric_upper += w * max(symmetric_cost(s) + symmetric_cost(t) for s, t in pairs)
 
     psi_val, _, psi_c3 = scores(*PSI_PAIR)
     _, mix_val, _ = scores(*MIX_PAIR)
     assert (psi_upper, mix_upper) == (psi_val, mix_val) == (-78, -73)
     assert psi_c3 == 156
+    for (columns, rows), expected in [(PSI_PAIR, (-161, -151, 264, -576)),
+                                       (MIX_PAIR, (-73, -198, 309, -580))]:
+        _, direct, _ = scores(columns, rows)
+        _, reverse, _ = scores(rows, columns)
+        restored = sum(w * (retained(p) + retained(r)) for w, p, r in zip(WEIGHTS, columns, rows))
+        assert (direct, reverse, restored, direct + reverse - restored) == expected
+    assert symmetric_upper == -576
+    assert 2 * psi_val - symmetric_upper == 420
+
+    child = (1 << 0) | (1 << 9)
+    outside = full ^ child
+    assert mass[outside] == 18 and mass[forward[child] & outside] == 12
+    assert [mass[ROWS[i] & outside] for i in (0, 9)] == [6, 6]
+    assert [WEIGHTS[i] + 3 * mass[ROWS[i]] for i in (0, 9)] == [32, 22]
     print(f"Order 24, max Psi = {psi_val}, max MIX = {mix_val}, "
-          f"sum c3 at the supplied Psi maximizer = {psi_c3}")
+          f"max corrected symmetric score = {symmetric_upper}, "
+          f"corrected margin on the MIX pair = {2 * psi_val + 580}")
 
 
 def check_tightness_transfer():

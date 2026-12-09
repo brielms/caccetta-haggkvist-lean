@@ -3286,6 +3286,33 @@ theorem literal_CH_of_weighted_separators
   exact ⟨S, hs, hn, fun i hi => exit_bound_of_separator (by omega) D w hy i (hm i hi) hb⟩
 
 
+/-- Union of layers 2 through t+1. The supplied sequence starts at the second layer. -/
+def laterLayerUnion {V : Type*} [DecidableEq V] (layers : ℕ → Finset V) : ℕ → Finset V
+  | 0 => ∅
+  | t + 1 => laterLayerUnion layers t ∪ layers t
+
+/-- Expanding the two opposite coordinates by complementary prefix lengths leaves an
+exact credit from first-layer vertices that no later layer has yet reached. -/
+theorem layer_prefix_accounting {V : Type*} [DecidableEq V] (first : Finset V)
+    (layers : ℕ → Finset V) (t : ℕ) :
+    (∑ j ∈ range t, (((laterLayerUnion layers (j + 1)).card : ℤ) -
+      (first ∪ laterLayerUnion layers j).card)) +
+    (∑ j ∈ range t, ((first \ laterLayerUnion layers (j + 1)).card : ℤ)) =
+      ((first ∪ laterLayerUnion layers t).card : ℤ) - first.card := by
+  induction t with
+  | zero => simp [laterLayerUnion]
+  | succ t ih =>
+    rw [sum_range_succ, sum_range_succ]
+    let L := laterLayerUnion layers (t + 1)
+    have heq : (first \ L) ∪ L = first ∪ L := by ext i; simp
+    have hd : Disjoint (first \ L) L := Finset.disjoint_sdiff.symm
+    have hc := Finset.card_union_of_disjoint hd
+    rw [heq] at hc
+    change _ = ((first ∪ L).card : ℤ) - first.card
+    change (∑ j ∈ range t, _) + ((L.card : ℤ) - _) +
+      ((∑ j ∈ range t, _) + ((first \ L).card : ℤ)) = _
+    omega
+
 end
 
 end LeanCH.DirectCapstone
