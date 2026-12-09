@@ -52,3 +52,25 @@ Choose one point independently and uniformly from each type present in a cell. O
 It remains to check exact second neighbors between chain vertices and pivots. Via a chain intermediary, a pivot can reach a chain vertex in two steps only through an earlier minus of that coordinate; the reverse route needs a later plus. If such a witness was absent for a given type in the cell, the cuts ensure a reordering cannot introduce one. Witnesses via another pivot depend only on type. Thus these contributions can only decrease. Coalesce each resulting contiguous block to one weighted vertex using the zero translated potential of a transitive fiber. This proves the bound, including the ternary case.
 
 For fixed cell masses one can choose the block order by subset dynamic programming. If type $h$ is appended after $g$, its pair cost per unit product of mass is $J(g,h)$ plus the slope of $h$'s affine integrand. The remaining two-pivot problem concerns the continuous weights on the bounded graphs; the reduction does not establish their positivity. Positivity for all tournaments and for general oriented graphs remains open. A proof would imply Target 2 in the corresponding class at balanced weights by setting $t=0$.
+
+## Target 2 on all tournaments and a routing test on oriented graphs
+
+In fact **every tournament satisfies Target 2 with equality for every Fisher lottery**, independently of the translated conjecture. Restrict to positive support and let $w$ be balanced there. For a Fisher lottery this follows from skew symmetry and the coordinatewise Fisher inequality. Both incoming and outgoing weights at $i$ are $(m-w_i)/2$. If $i\to j$ lies in no triangle, then $N^+(i)$ contains $\{j\}\cup N^+(j)$. This would give $(w_j-w_i)/2=d_i-d_j\ge w_j$, impossible. Every reverse arc between positive vertices is already an exact second neighbor, which proves equality. Extra zero-weight vertices cannot create any further weighted second-neighbor pairs in a tournament.
+
+In a general oriented graph, call an arc free if it lies in no directed triangle. Each such $i\to j$ gives a demand $w_iw_j$; each ordered nonadjacent pair $(a,b)$ at distance two supplies capacity $w_a w_b$. The difference of total capacity and total demand is exactly $\Delta$. Allow a demand to use a pair if its arc is a leg of a two-step path from $a$ to $b$. Define
+
+$$
+u_{ij}=w(N^+(j)\setminus N^+(i)),\qquad v_{ij}=w(N^-(i)\setminus N^-(j)).
+$$
+
+At balanced weights $u_{ij}+v_{ij}\ge w_i+w_j$: compare the two outgoing neighborhoods, then the two incoming neighborhoods and use $d_i=e_i,d_j=e_j$. The differences counted by $u,v$ are precisely the corresponding nonadjacent endpoint choices, since the arc is free. Split each demand proportionally among its choices, in proportion to the weight of the third vertex. This pays Target 2 whenever each distance-two nonedge $(a,b)$ has load ratio at most one, where its ratio is
+
+$$
+\sum_{a\to j\to b}\left(
+\mathbf1_{a\to j\ {\rm free}}\frac{w_j}{u_{aj}+v_{aj}}
++\mathbf1_{j\to b\ {\rm free}}\frac{w_j}{u_{jb}+v_{jb}}\right).
+$$
+
+Omit terms with inactive indicators. For unit weights on Eulerian graphs, at most two free-leg incidences per nonedge pair suffice, because each active denominator is at least two. A more flexible sufficient test is the ordinary capacitated Hall condition on this demand/supply graph.
+
+For example take $a\to x_i\to b\to y_i\to a$ for $i$ modulo $r$, $r\ge2$, with only those arcs and unit weights. Proportional splitting charges $(a,b)$ by $2r/(r+1)>1$. Reassign the four arcs in that displayed order respectively to $(y_i,x_i),(x_i,y_i),(x_{i+1},y_i),(y_i,x_{i+1})$. All $4r$ charges now use distinct pairs. This repairs the failure caused by repeated witnesses for the same nonedge. A general routing theorem on prime balanced supports remains open.

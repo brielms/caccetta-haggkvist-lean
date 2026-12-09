@@ -44,7 +44,7 @@ On a tournament $\Delta$ is minus the mass of the triangle-free arcs, whose row-
 
 The joint inversion indicator now gives a bounded reduction: for two pivots, searching all weighted tournaments on at most 38 vertices suffices for that entire class. Representative-point rounding preserves ordered-pair mass in expectation within each cell. Attack the remaining weighted inequality; finite unweighted checks do not settle it.
 
-At balanced weights $Aw=A^\top w$, setting $t=0$ gives Target 2. For a Fisher lottery, balance holds on its positive support. The quadratic surplus adds under substitution, and the balanced property descends to quotient and fibers. For Target 1 the root rows add at each vertex, but actual transfer measures also incur the charge at the replacement head. The certificate composition in [PrimeTransfers.md](PrimeTransfers.md) accounts for this charge.
+At balanced weights $Aw=A^\top w$, setting $t=0$ gives Target 2. For a Fisher lottery, balance holds on its positive support. On every tournament Target 2 already holds with equality: balance rules out any free arc between positive vertices. For general oriented graphs the remaining demand is free-arc mass, and the supply is mass of nonadjacent ordered pairs at distance two. Test the capacitated routing formulation in [TranslatedPivot.md](TranslatedPivot.md), which permits shared witnesses to be reassigned. The quadratic surplus adds under substitution, and balance descends to quotient and fibers. For Target 1 the root rows add at each vertex, but actual transfer measures also incur the charge at the replacement head. The certificate composition in [PrimeTransfers.md](PrimeTransfers.md) accounts for this charge.
 
 ## Controls and proof status
 
