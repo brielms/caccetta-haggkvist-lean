@@ -206,6 +206,31 @@ than its base. The continuous one-sided inequality for $q\,\mathrm{shortReturnTr
 is equivalent as well. Its entries are bounded by $q$ times the adjacency of its
 $q$-free positive support, and trimming fixes every binary $q$-free input.
 
+**The exact search can use a single rational linear system per support.**
+Write $M=I+qA$. For integral $A$ and $q\ge2$, $\det M\equiv1\pmod q$, so
+$z=M^{-1}\mathbf1$ exists over the rationals. At fixed cutoff, CH is equivalent
+to the following condition over every nonempty binary $q$-free support:
+\[
+z>0 \quad\Longrightarrow\quad \mathbf1^T z\ge1 .
+\]
+
+Indeed, take a smallest induced support carrying an integer violation as above,
+restricting the inequalities to vertices of positive weight. Scale the witness to
+obtain $x\ge0$ with $Mx\ge\mathbf1$ and $\mathbf1^Tx<1$. Minimize $\mathbf1^Tx$
+subject to $x\ge0$ and $Mx\ge\mathbf1$ and choose an optimal extreme point.
+An optimum exists since the nonnegative sublevel set at the initial mass is compact.
+A zero coordinate would give the same violation on the smaller positive support,
+after clearing denominators at a rational extreme point. Thus all coordinates
+are positive. At an extreme point there must be as many independent active
+constraints as variables, which forces every row of $Mx\ge\mathbf1$ to be tight.
+Hence $x=z$. Conversely, given such a positive $z$ of mass below one, choose a
+common denominator $d$ and let $a=dz$. The cyclic lift above has **constant**
+outdegree $d-1$ at every vertex and order $q\sum_i a_i\le q(d-1)$.
+
+The Lean theorem `literal_CH_iff_oneSided_integer` proves both directions for the
+integer formulation, including the transport back to the literal graph on natural
+labels. The extreme-point reduction here gives the rational search criterion.
+
 A related fractional-domination formulation uses independent vertex copies.
 The cyclic blocks above realize the diagonal term $a_i$ to within exactly one
 out-neighbour. [Hertz et al., Theorem 6](https://www.gerad.ca/~alainh/Caccetta.pdf)

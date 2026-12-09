@@ -3053,6 +3053,110 @@ theorem cyclicBlock_isQFree {m q : ℕ} (w : Fin m → ℕ) (D : Fin m → Fin m
     omega
 
 
+private theorem walk_of_cycle_edges {V : Type*} (D : V → V → Prop) (G : CH.Digraph) (f : ℕ → V)
+    (he : ∀ i j, G i j = true → D (f i) (f j)) (rest : List ℕ) (prev target : ℕ)
+    (hp : CH.EdgesFrom G prev rest) (hc : G (rest.getLastD prev) target = true) :
+    hasWalk D (rest.length + 1) (f prev) (f target) := by
+  induction rest generalizing prev with
+  | nil => exact ⟨f target, he _ _ hc, rfl⟩
+  | cons b rest ih =>
+    exact ⟨f b, he _ _ hp.1, ih b hp.2 (by simpa only [List.getLastD_cons] using hc)⟩
+
+/-- On any finite vertex type a q-free graph of order qr and minimum outdegree r
+gives a counterexample to literal CH. -/
+private theorem not_CH_of_free_regular_threshold {V : Type*} [Fintype V] (D : V → V → Prop)
+    [DecidableRel D] {q r : ℕ} (hq : 0 < q) (hr : 0 < r) (hc : Fintype.card V = q * r)
+    (hf : IsQFree D q) (hdeg : ∀ v, r ≤ (outN D v).card) : ¬ CH.CaccettaHaggkvistConjecture := by
+  classical
+  intro ch
+  let n := Fintype.card V
+  have hn : 0 < n := by change 0 < Fintype.card V; rw [hc]; exact Nat.mul_pos hq hr
+  let e := Fintype.equivFin V
+  let f (i : ℕ) := e.symm (if h : i < n then ⟨i, h⟩ else ⟨0, hn⟩)
+  let G : CH.Digraph := fun i j => decide (D (f i) (f j))
+  have he (i j) : G i j = true → D (f i) (f j) := of_decide_eq_true
+  have hloop : CH.Loopless G n := by
+    intro i _
+    have hne : ¬ D (f i) (f i) := fun h => hf 1 (by decide) hq (f i) ⟨f i, h, rfl⟩
+    simp [G, hne]
+  have hmin : CH.MinOutdegreeAtLeast G n r := by
+    intro i _
+    obtain ⟨s, hs, hcard⟩ := Finset.exists_subset_card_eq (hdeg (f i))
+    let heads := s.image (fun v => (e v).val)
+    refine ⟨heads.toList, ?_, heads.nodup_toList, ?_⟩
+    · rw [Finset.length_toList, show heads = s.image (fun v => (e v).val) from rfl, Finset.card_image_of_injective _
+        (show Function.Injective (fun v => (e v).val) from Fin.val_injective.comp e.injective)]; exact hcard
+    · intro j hj
+      obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp (Finset.mem_toList.mp hj)
+      have hb : (e v).val < n := (e v).isLt
+      have hfv : f (e v).val = v := by simp [f, hb]
+      refine ⟨hb, decide_eq_true ?_⟩
+      rw [hfv]; exact mem_outN.mp (hs hv)
+  obtain ⟨cycle, hh, hlen⟩ := ch n r G hn hr hloop hmin
+  have hq' : CH.ceilDiv n r ≤ q := by
+    apply (Nat.div_le_iff_le_mul_add_pred hr).mpr
+    change Fintype.card V + r - 1 ≤ r * q + (r - 1)
+    rw [hc, Nat.mul_comm r q]; omega
+  cases cycle with
+  | nil => exact hh.elim
+  | cons a rest =>
+    exact hf (rest.length + 1) (by omega) (hlen.trans hq') (f a)
+      (walk_of_cycle_edges D G f he rest a a hh.2.2.2.1 hh.2.2.2.2)
+
+/-- Integer weights violating the one-sided dual on every positive block disprove literal CH. -/
+theorem not_literal_CH_of_oneSided_integer_dual {m q : ℕ} (hq : 0 < q)
+    (D : Fin m → Fin m → Prop) [DecidableRel D] (hf : IsQFree D q)
+    (w : Fin m → ℕ) (hS : 0 < ∑ i, w i)
+    (hbad : ∀ i, 0 < w i → (∑ j, w j) < w i + q * ∑ j ∈ outN D i, w j) :
+    ¬ CH.CaccettaHaggkvistConjecture := by
+  classical
+  let E (a b : Σ i, Fin (q * w i)) := b ∈ cyclicBlockOut q w D a
+  apply not_CH_of_free_regular_threshold E hq hS
+  · simp [Fintype.card_sigma, Finset.mul_sum]
+  · exact cyclicBlock_isQFree w D hf
+  · intro v
+    have hset : outN E v = cyclicBlockOut q w D v := by ext b; simp [mem_outN, E]
+    have hloop : ¬ D v.1 v.1 := fun h => hf 1 (by decide) hq v.1 ⟨v.1, h, rfl⟩
+    rw [hset, cyclicBlockOut_card w D v hloop]
+    have hp : 0 < w v.1 := by
+      by_contra! hz
+      have ha := v.2.isLt
+      simp [Nat.eq_zero_of_le_zero hz] at ha
+    have := hbad v.1 hp
+    omega
+
+/-- Literal CH is equivalent to the integer one-sided inequality on the positive support.
+For the converse, unit weights on an ordinary counterexample already violate it. -/
+theorem literal_CH_iff_oneSided_integer :
+    CH.CaccettaHaggkvistConjecture ↔ ∀ q m : ℕ, 3 ≤ q →
+      ∀ (D : Fin m → Fin m → Prop) [DecidableRel D], IsQFree D q →
+      ∀ w : Fin m → ℕ, 0 < ∑ i, w i → ∃ i, 0 < w i ∧
+        w i + q * (∑ j ∈ outN D i, w j) ≤ ∑ j, w j := by
+  constructor
+  · intro h q m hq D _ hf w hS
+    by_contra! hbad
+    exact not_literal_CH_of_oneSided_integer_dual (by omega) D hf w hS hbad h
+  · intro h n r G hn hr hloop hmin
+    by_cases hle : n ≤ 2 * r
+    · exact ch_q_le_two hn hr hloop hmin hle
+    by_contra hno
+    let q := CH.ceilDiv n r
+    have hq : 3 ≤ q := by
+      dsimp [q, CH.ceilDiv]; exact (Nat.le_div_iff_mul_le hr).mpr (by omega)
+    have hnq : n ≤ q * r := by
+      dsimp [q, CH.ceilDiv]
+      have hdiv := Nat.div_add_mod (n + r - 1) r
+      rw [mul_comm] at hdiv
+      have hmod := Nat.mod_lt (n + r - 1) hr
+      omega
+    obtain ⟨i, _, hi⟩ := h q n hq (chAdj G n) (ch_noCycle_to_isQFree hloop hno)
+      (fun _ => 1) (by simpa using hn)
+    change 1 + q * (∑ _j ∈ outN (chAdj G n) i, (1 : ℕ)) ≤ ∑ _ : Fin n, (1 : ℕ) at hi
+    simp at hi
+    have := Nat.mul_le_mul_left q (ch_minOutdeg_to_finset_card hmin i)
+    omega
+
+
 end
 
 end LeanCH.DirectCapstone
@@ -3186,3 +3290,15 @@ info: 'LeanCH.DirectCapstone.cyclicBlock_isQFree' depends on axioms: [propext, C
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.cyclicBlock_isQFree
+
+/--
+info: 'LeanCH.DirectCapstone.not_literal_CH_of_oneSided_integer_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.not_literal_CH_of_oneSided_integer_dual
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_iff_oneSided_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_iff_oneSided_integer
