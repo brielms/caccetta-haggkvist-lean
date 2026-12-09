@@ -601,6 +601,84 @@ same strict conclusion follows because $U$ is proper.
 Thus the lift contradicts the set supplied by (1). This deduction is a
 paper proof. The general bound (1) remains a sufficient open step.
 
+### Keeping the slack in each two-step comparison
+
+For each of the $q-1$ expanded pairs, the ordinary two-step comparison has
+slack $\sum_U(|F^2H^tU|-|FH^tU|)-L_2$, taking complementary exponents
+on the row side. Adding these nonnegative slacks back makes the boxed
+inequality an equality. After adding the complements of $R_q$, the exact
+score of the original pair simplifies to
+\[
+ \sum_U \phi(U),\qquad \phi(U)=n+(q-1)|U|-q|FU|.
+\]
+Write $M_q(D)=\max_{\mathcal K_q}\sum_U\phi(U)$. Nonnegativity of $M_q$
+on the lifted minimal counterexamples above would suffice for literal CH.
+A positive score identifies an actual line to use in the lift argument.
+
+**One integral minimum cut computes the optimum.** Represent both a column
+and a row by their root $j$ and their selected tails. The diagonal forces
+$j$ into each line. A further tail $u$ is eligible precisely when no walk
+from $u$ to $j$ has length from 2 to $q$. Write $T$ for all eligible
+root-tail entries, including the diagonals, and $e$ for the arc count.
+Form the following capacitated bipartite graph.
+
+* Each optional column entry is on the left and each optional row entry is
+  on the right, with capacity $q-1$. Join them whenever the two entries
+  conflict at a split of total length at most $q$.
+* Each head outside the root's mandatory first neighborhood has a mark of
+  capacity $q$, for each line. Put column marks on the right and row marks
+  on the left. Join each optional entry to every such head it reaches.
+
+A cover pays for discarding an optional entry or for reaching a marked head.
+Conversely, the optional entries outside a cover give a compatible pair,
+and the cover includes each newly reached head. Thus if $\nu$ is the
+minimum weight of a vertex cover (equivalently the maximum integral flow with
+these vertex capacities),
+\[
+ M_q(D)=2\big[n^2+(q-1)|T|-q e\big]-\nu.
+\]
+For the root-only lower bound in the table, keep just $F\{j\}$ in the
+numerator of each first-layer credit $|FU\setminus\bigcup_{h=2}^kF^hU|$,
+and discard the two-step comparison slacks. The resulting penalties are
+again charges for reaching specified heads. Its margin is the right side
+minus the left side of (1) with this smaller credit.
+
+| Graph | $q$ | Optimal root-only margin | $M_q$ with all comparison slacks |
+|---|---:|---:|---:|
+| 24-vertex example | 3 | 556 | 664 |
+| CE13 | 3 | 32 | 118 |
+| CE14 | 4 | $-6$ | 114 |
+| CE15 | 5 | $-24$ | 114 |
+
+The verifier computes the optimal cut, recovers the two relations, and
+independently checks all path splits and their score.
+[Exact cut and witness verifier](check_paired_image_cut.py)
+
+Two reductions restrict where a negative optimum could occur.
+
+* Sort any compatible pair into its intersection on one side and its
+  union on the other, line by line. The conflict relation is symmetric,
+  so compatibility survives. For original lines $P_j,Q_j$ the gain is exactly
+  $q\,|(FP_j\cap FQ_j)\setminus F(P_j\cap Q_j)|$. Thus some optimal pair
+  is nested at every root, and in every optimal pair each common head has a
+  supplier shared by the two lines.
+  [Lean compatibility and image-count identities](DirectCHCapstone.lean)
+* Order the strongly connected components topologically. Lift both lines
+  at a root by adjoining all vertices in later components. An opposite pair
+  of paths witnessing a conflict would have to stay in the root component.
+  If the root component has size $n_i$, and $p_i$ vertices precede it, each
+  lifted line gains at least $p_i$ in score. Hence
+  $M_q(D)\ge\sum_i M_q(D_i)+n^2-\sum_i n_i^2$. In particular a failure
+  forces a failure in a strongly connected component.
+
+On the cyclic graph with $n=qd+1$ and steps $1,\ldots,d$, the exact optimum
+is $2qn$ for every $q\ge2,d\ge1$. Every nonempty $U$ reaches at least
+$\min(n,|U|+d-1)$ vertices by the successive-translate argument above.
+If $FU$ is full then $\phi(U)\le0$. Otherwise $\phi(U)\le q+1-|U|\le q$.
+The two diagonals attain $q$ on each line. The remaining general problem is
+to bound $\nu$ on strongly connected $q$-free graphs or on the particular
+lifts of minimal counterexamples.
+
 ### A cut can also close a branch directly
 
 On a weighted vertex set $V$ let $S$ be a nonempty proper child and let

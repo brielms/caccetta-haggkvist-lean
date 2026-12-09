@@ -3313,6 +3313,38 @@ theorem layer_prefix_accounting {V : Type*} [DecidableEq V] (first : Finset V)
       ((∑ j ∈ range t, _) + ((first \ L).card : ℤ)) = _
     omega
 
+/-- Sorting two compatible selections by intersection and union preserves compatibility
+for every symmetric conflict relation, including all positive path splits up to q. -/
+theorem uncross_compatible {α : Type*} [DecidableEq α] (C : α → α → Prop)
+    (hs : ∀ a b, C a b → C b a) (P Q : Finset α)
+    (hc : ∀ a ∈ P, ∀ b ∈ Q, ¬ C a b) :
+    ∀ a ∈ P ∩ Q, ∀ b ∈ P ∪ Q, ¬ C a b := by
+  intro a ha b hb hab
+  rcases mem_union.mp hb with hp | hq
+  · exact hc b hp a (mem_inter.mp ha).2 (hs a b hab)
+  · exact hc a (mem_inter.mp ha).1 b hq hab
+
+/-- The saved first-image cost is exactly the number of common heads reached
+on both sides without a supplier in the intersection. -/
+theorem uncross_image_accounting {V W : Type*} [DecidableEq V] [DecidableEq W]
+    (heads : V → Finset W) (P Q : Finset V) :
+    ((P ∩ Q).biUnion heads).card + ((P ∪ Q).biUnion heads).card +
+      (((P.biUnion heads) ∩ (Q.biUnion heads)) \ ((P ∩ Q).biUnion heads)).card =
+      (P.biUnion heads).card + (Q.biUnion heads).card := by
+  have hu : (P ∪ Q).biUnion heads = (P.biUnion heads) ∪ (Q.biUnion heads) := by
+    ext i
+    simp only [mem_biUnion, mem_union]
+    grind
+  have hsub : (P ∩ Q).biUnion heads ⊆ P.biUnion heads ∩ Q.biUnion heads := by
+    intro i hi
+    obtain ⟨v, hv, he⟩ := mem_biUnion.mp hi
+    exact mem_inter.mpr ⟨mem_biUnion.mpr ⟨v, (mem_inter.mp hv).1, he⟩,
+      mem_biUnion.mpr ⟨v, (mem_inter.mp hv).2, he⟩⟩
+  rw [hu]
+  have hc := card_sdiff_add_card_eq_card hsub
+  have hi := card_union_add_card_inter (P.biUnion heads) (Q.biUnion heads)
+  omega
+
 end
 
 end LeanCH.DirectCapstone
