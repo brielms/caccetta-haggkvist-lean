@@ -2763,6 +2763,56 @@ private theorem zero_mem_shortReturnLevels {m : ℕ} (q : ℕ) (A : Fin m → Fi
 def shortReturnTrim {m : ℕ} (q : ℕ) (A : Fin m → Fin m → ℝ) (i j : Fin m) : ℝ :=
   A i j - (shortReturnLevels q A i j).max' ⟨0, zero_mem_shortReturnLevels q A i j⟩
 
+private theorem shortReturnTrim_le_sub {m q k : ℕ} (A : Fin m → Fin m → ℝ) {i j : Fin m} {t : ℝ}
+    (hk : k < q) (he : t ≤ A i j) (hw : hasWalk (fun x y => t ≤ A x y) k j i) :
+    shortReturnTrim q A i j ≤ A i j - t := by
+  classical
+  let vals := ((univ : Finset (Fin m × Fin m)).image (fun e => A e.1 e.2)).filter (fun x => t ≤ x)
+  have mem_vals {x y : Fin m} (h : t ≤ A x y) : A x y ∈ vals :=
+    mem_filter.mpr ⟨mem_image.mpr ⟨(x,y), mem_univ _, rfl⟩, h⟩
+  let v := vals.min' ⟨_, mem_vals he⟩
+  have hv : v ∈ vals := min'_mem _ _
+  have hlev : v ∈ shortReturnLevels q A i j :=
+    mem_insert_of_mem (mem_filter.mpr ⟨(mem_filter.mp hv).1, min'_le _ _ (mem_vals he), k, hk,
+      hasWalk_mono (fun _ _ h => min'_le _ _ (mem_vals h)) hw⟩)
+  exact sub_le_sub_left (le_trans (mem_filter.mp hv).2 (le_max' _ _ hlev)) _
+
+private theorem trim_floor_perturb {m : ℕ} (q : ℕ) (A B : Fin m → Fin m → ℝ) {δ : ℝ}
+    (hδ : 0 ≤ δ) (h : ∀ i j, A i j - δ ≤ B i j) (i j : Fin m) :
+    A i j - shortReturnTrim q A i j ≤ B i j - shortReturnTrim q B i j + δ := by
+  classical
+  let t := (shortReturnLevels q A i j).max' ⟨0, zero_mem_shortReturnLevels q A i j⟩
+  have ht : t ∈ shortReturnLevels q A i j := max'_mem _ _
+  change A i j - (A i j - t) ≤ _
+  rcases mem_insert.mp ht with ht | ht
+  · have hB := le_max' _ 0 (zero_mem_shortReturnLevels q B i j)
+    rw [ht]; unfold shortReturnTrim; linarith
+  obtain ⟨he, k, hk, hw⟩ := (mem_filter.mp ht).2
+  have himp (x y : Fin m) (hxy : t ≤ A x y) : t - δ ≤ B x y := (sub_le_sub_right hxy δ).trans (h x y)
+  have hb := shortReturnTrim_le_sub B hk (himp i j he) (hasWalk_mono himp hw)
+  linarith
+
+/-- The short-return correction is 2-Lipschitz in the maximum entry distance. -/
+theorem shortReturnTrim_lipschitz {m : ℕ} (q : ℕ) : LipschitzWith 2 (@shortReturnTrim m q) := by
+  apply LipschitzWith.of_dist_le_mul
+  intro A B
+  let δ := dist A B
+  have hδ : 0 ≤ δ := dist_nonneg
+  have hd (i j : Fin m) : |A i j - B i j| ≤ δ := by
+    rw [← Real.dist_eq]
+    exact (dist_le_pi_dist (A i) (B i) j).trans (dist_le_pi_dist A B i)
+  have hab (i j : Fin m) : A i j - δ ≤ B i j := by linarith [(abs_le.mp (hd i j)).2]
+  have hba (i j : Fin m) : B i j - δ ≤ A i j := by linarith [(abs_le.mp (hd i j)).1]
+  change dist (shortReturnTrim q A) (shortReturnTrim q B) ≤ 2 * δ
+  apply (dist_pi_le_iff (by positivity)).mpr
+  intro i
+  apply (dist_pi_le_iff (by positivity)).mpr
+  intro j
+  rw [Real.dist_eq, abs_le]
+  have h1 := trim_floor_perturb q A B hδ hab i j
+  have h2 := trim_floor_perturb q B A hδ hba i j
+  constructor <;> linarith [hab i j, hba i j]
+
 theorem shortReturnTrim_bounds {m : ℕ} (q : ℕ) (A : Fin m → Fin m → ℝ) (hA : ∀ i j, 0 ≤ A i j)
     (i j : Fin m) : 0 ≤ shortReturnTrim q A i j ∧ shortReturnTrim q A i j ≤ A i j := by
   classical
@@ -2979,3 +3029,9 @@ info: 'LeanCH.DirectCapstone.literal_CH_of_shortReturnTrim_paired' depends on ax
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH_of_shortReturnTrim_paired
+
+/--
+info: 'LeanCH.DirectCapstone.shortReturnTrim_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.shortReturnTrim_lipschitz

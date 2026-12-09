@@ -143,7 +143,8 @@ For an edge $e$, let $b_e$ be the largest, over directed cycles of length at mos
 $q$ through $e$, of the smallest edge weight on that cycle. Use zero when the
 family is empty. Set $B_e=A_e-b_e$ and use $W_q=qB$ in the simplex LP. This
 correction is continuous, since $b_e$ is a finite maximum of finite minima.
-In the maximum-entry norm the map $A\mapsto B$ is $2$-Lipschitz.
+In the maximum-entry norm the map $A\mapsto B$ is $2$-Lipschitz
+(`shortReturnTrim_lipschitz`).
 
 Each short cycle loses a lightest edge: at that edge $b_e=A_e$.
 Consequently the positive support of $B$ is $q$-free. On a $q$-free positive
