@@ -42,6 +42,46 @@ Single self-contained Lean 4 module: [`DirectCHCapstone.lean`](DirectCHCapstone.
    ```
    Proving `w(B_q(v) \ {v}) ≥ q · w(N⁺(v))` for some `v` in every `q`-free digraph immediately closes full literal `CH` for all `q ≥ 2, r ≥ 1`.
 
+## An eight-vertex test for the two second-neighborhood signs
+
+Consider the oriented graph with row masks `[44, 1, 24, 176, 130, 208, 6, 66]`,
+where bit $j$ denotes an arc to vertex $j$, starting at vertex zero. It has girth four,
+directed diameter three, and no proper module of size at least two. Write $A$ for its
+adjacency matrix, $B_2$ for the indicator of directed distance exactly two, and $H=B_2-A$.
+Take
+
+$$
+w=(9,12,1,3,10,2,1,1),\qquad v=(50,29,1,1,1,8,1,1).
+$$
+
+The two strict signs are $w^THw=-2$ and $v^THv=-1174$.
+The same graph has an explicit weighted Seymour certificate. For
+$p=(3,2,3,0,2,4,4,1)/19$, one has $19p^TH=(5,0,0,0,0,2,0,0)$.
+
+The two test vectors also obey the forward pencil equation. Take $x=w/39$, $y=v/92$,
+$t=273/92$, and $B=J-tA$, with $J$ the all-ones matrix. Then $2<t<3$ and $Bx=y$.
+Both global bounds $B^TB\succeq I$ and $BB^T\succeq I$ hold strictly. The following
+exact integer computation checks the first by Sylvester's criterion. The matrices
+$B^TB$ and $BB^T$ have the same eigenvalues, the squared singular values of $B$.
+
+```python
+from sympy import Matrix, eye, ones
+
+rows = [44, 1, 24, 176, 130, 208, 6, 66]
+A = Matrix(8, 8, lambda i, j: (rows[i] >> j) & 1)
+C = 92 * ones(8) - 273 * A
+K = C.T * C - 92**2 * eye(8)
+assert all(K[:j, :j].det() > 0 for j in range(1, 9))
+```
+
+In the capstone's normalization, $G=3\sum_i(Ax)_i/7=92/91$ and $g=Gy=v/91$.
+The quadratic form at $x$ is **positive**, $M^{\rm sub}_3(A)[x]=1762/10647$.
+The reverse pencil equation fails already at coordinate zero,
+$(B^Ty-x)_0=-18281/110032$. Thus triangle-freeness, both strict signs, the forward
+equation, both global pencil bounds, and the Seymour certificate can all hold together.
+The missing equality in this example is the requirement that $x,y$ be a common singular
+pair of singular value one.
+
 ## The closed minimum-outdegree route at cutoff three
 
 Let $A$ be the adjacency matrix of a nonempty oriented graph (rows point to heads), and put
