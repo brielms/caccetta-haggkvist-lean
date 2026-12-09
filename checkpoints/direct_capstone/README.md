@@ -845,6 +845,14 @@ budget exactly at $q=3$. The child selects type 9 and the full one-sided
 load at that type is $4+3\cdot6=22\le24$. Type 0 by itself has load 32.
 This descent uses the separate exits of the two actual tails.
 
+## Weighted second-neighborhood results
+
+The [degree-window and substitution proofs](NeighborhoodWeights.md) give a restriction on the
+weights needed for the out-regular vertex sum, an exact four-root certificate on a 30-vertex
+example, and a translated quadratic inequality for tournaments whose triangle-free arcs
+form a series-parallel order. The fixed-cutoff Lean bridge is
+`short_cycle_of_degreeWindowNeighborhoodSum`.
+
 ## Quick Compile Check
 
 ```bash
