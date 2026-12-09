@@ -54,6 +54,12 @@ connected, nonbipartite nonedge graph. Each value maximizes over the
 whole price simplex by LP duality. A certificate for these enlarged
 rows also works for sink pairs and free-endpoint returns. Both runs use
 distinct labelled matrices within the run and tolerance $10^{-7}$.
+The separate targeted extension search starts from the seven-, nine-,
+and eleven-vertex witnesses and a six-vertex seed. It substitutes
+directed cyclic blocks, adds vertices, and mutates arbitrary arcs before
+recompletion. Neither its 1,912 accepted graphs at seed 7551 nor its
+1,165 at seed 3765 had sink optimum above one. Hence the free-endpoint
+restriction also passed on those graphs.
 The open inequality is the displayed charge comparison for at least one
 marked square at every price. At a positive equal-price law $Mw=t\mathbf1$
 it simplifies to $\min w(X\setminus\{x\})\le2(1-t)$. In particular at
@@ -159,6 +165,6 @@ different slack. The comparison tolerance was $10^{-7}$.
 
 Run the exact witnesses with
 `python checkpoints/direct_capstone/check_separator_transport.py`.
-The optional arguments `--stress budget`, `--stress separators`,
-`--stress transport` and `--stress pairs` run the corresponding searches.
+The optional arguments `--stress budget`, `--stress extensions`,
+`--stress separators`, `--stress transport` and `--stress pairs` run the corresponding searches.
 The transport search also prints the named controls. [Executable checks](check_separator_transport.py)

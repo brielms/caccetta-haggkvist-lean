@@ -14,6 +14,7 @@ from check_completed_pivots import (
     PRIME, SEVEN, check_support, circulant, complete, distances, is_prime, matrix,
     mutate, nonedges, panel, planted, return_value, root_value, row_value, sink_pairs,
 )
+from check_neighborhood_weights import substitute
 
 
 NINE = [26, 28, 264, 48, 96, 192, 132, 263, 25]
@@ -308,6 +309,54 @@ def search_budget(seed, attempts):
     print("budget", seed, dict(counts), f"maximum={high:.10f}")
 
 
+def search_extensions(seed, attempts):
+    """Mutate the named counterexamples, using asymmetric extensions and cyclic blocks."""
+    rng, seen, archive, counts = Random(seed), set(), [], Counter()
+    bases = [matrix(x) for x in (SEVEN, PRIME, NINE, [2, 20, 8, 17, 32, 5])]
+    for k in range(attempts):
+        if k % 9 < 3:
+            base = rng.choice(bases)
+            if k % 9 == 2:
+                marked = rng.sample(range(len(base)), rng.randint(1, 3))
+                blocks = [circulant(rng.choice([4, 7]), 1) if i in marked
+                          else np.zeros((1, 1), dtype=int) for i in range(len(base))]
+                base = complete(substitute(base, blocks), 3, rng)
+                padding = 2
+            else:
+                padding = rng.choice([1, 1, 2, 3])
+            a = complete(np.pad(base, ((0, padding), (0, padding))), 3, rng)
+        elif k % 9 in (3, 4) or not archive:
+            n = rng.randint(7, 22)
+            a = planted(n, 3, rng) if k % 2 else complete(circulant(n, 1), 3, rng)
+        else:
+            a = rng.choice(archive)[1].copy()
+            edges = list(zip(*np.nonzero(a)))
+            for i, j in rng.sample(edges, rng.randint(1, max(2, len(edges)//6))):
+                a[i, j] = 0
+            a = complete(a, 3, rng)
+        key = a.tobytes()
+        if key in seen:
+            continue
+        seen.add(key)
+        if not hard(a):
+            continue
+        m = np.eye(len(a)) + 3*a
+        all_pairs = nonedges(a)
+        allowed = sink_pairs(a, all_pairs)
+        value = row_value(np.array([(m[i]+m[j])/2 for i, j in sorted(allowed)]))
+        counts["tested"] += 1
+        if value > 1 + TOL:
+            counts["sink_above_one"] += 1
+            counts["free_above_one"] += int(return_value(a, free_endpoint=True) > 1 + TOL)
+            if counts["sink_above_one"] == 1:
+                print("first sink witness", [sum(int(x) << j for j, x in enumerate(row)) for row in a])
+        score = (value, 1-len(allowed)/len(all_pairs), value-root_value(a, 3, pairs=True))[k % 3]
+        archive.append((score + .09*rng.random(), a))
+        if len(archive) > 40:
+            archive.pop(min(range(len(archive)), key=lambda j: archive[j][0]))
+    print("targeted extensions", seed, dict(counts))
+
+
 def search_transport():
     rng, counts = Random(43972), Counter()
     for k in range(1400):
@@ -412,7 +461,7 @@ def search_pairs(q, seed, attempts):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stress", choices=["budget", "transport", "separators", "pairs", "all"])
+    parser.add_argument("--stress", choices=["budget", "extensions", "transport", "separators", "pairs", "all"])
     args = parser.parse_args()
     check_greedy()
     check_stationary()
@@ -422,6 +471,9 @@ if __name__ == "__main__":
     if args.stress in ("budget", "all"):
         search_budget(7551, 8000)
         search_budget(3765, 5800)
+    if args.stress in ("extensions", "all"):
+        search_extensions(7551, 6000)
+        search_extensions(3765, 4000)
     if args.stress in ("transport", "all"):
         search_transport()
     if args.stress in ("separators", "all"):
