@@ -4062,6 +4062,89 @@ theorem weighted_layer_of_transport {V : Type*} [Fintype V]
   simp_rw [row] at sumle
   linarith
 
+/-- Some occupied arc pays the square of the degree at its tail. The row and column
+weights may differ; no Eulerian hypothesis is used. -/
+theorem exists_arc_degree_product {V : Type*} [Fintype V] [Nonempty V]
+    (w d e : V → ℝ) (F : V → V → ℝ) (hw : ∀ i, 0 < w i) (hd : ∀ i, 0 < d i)
+    (hF : ∀ i j, 0 ≤ F i j) (row : ∀ i, ∑ j, F i j = w i * d i)
+    (col : ∀ j, ∑ i, F i j = w j * e j) :
+    ∃ i j, 0 < F i j ∧ d i ^ 2 ≤ e i * d j := by
+  classical
+  by_contra! bad
+  have strict (i j : V) (hp : 0 < F i j) :
+      F i j * (e i / d i ^ 2) < F i j * (1 / d j) := by
+    apply mul_lt_mul_of_pos_left _ hp
+    apply (div_lt_div_iff₀ (sq_pos_of_pos (hd i)) (hd j)).mpr
+    simpa using bad i j hp
+  have grow (i : V) : (∑ j, F i j * (e i / d i ^ 2)) < ∑ j, F i j * (1 / d j) := by
+    have pos : 0 < ∑ j, F i j := (row i) ▸ mul_pos (hw i) (hd i)
+    obtain ⟨j, hj, hp⟩ := (Finset.sum_pos_iff_of_nonneg (fun j _ => hF i j)).mp pos
+    apply Finset.sum_lt_sum _ ⟨j, hj, strict i j hp⟩
+    intro k _
+    rcases (hF i k).eq_or_lt with h | h
+    · simp [← h]
+    · exact (strict i k h).le
+  have total := Finset.sum_lt_sum_of_nonempty (s := univ) Finset.univ_nonempty (fun i _ => grow i)
+  have lhs (i : V) : (∑ j, F i j * (e i / d i ^ 2)) = w i * e i / d i := by
+    rw [← Finset.sum_mul, row]
+    field_simp [(hd i).ne']
+  have rhs (j : V) : (∑ i, F i j * (1 / d j)) = w j * e j / d j := by
+    rw [← Finset.sum_mul, col]
+    ring
+  simp_rw [lhs] at total
+  rw [Finset.sum_comm (f := fun i j => F i j * (1 / d j))] at total
+  simp_rw [rhs] at total
+  exact (lt_irrefl _ total)
+
+/-- Vertices at directed distance exactly two. -/
+noncomputable def exactSecondN {V : Type*} [Fintype V] (D : V → V → Prop) (i : V) : Finset V := by
+  classical
+  exact univ.filter (fun k => k ≠ i ∧ ¬ D i k ∧ ∃ j, D i j ∧ D j k)
+
+/-- Weighted vertex Seymour–Fisher sum when the digraph has no transitive triangle.
+Weights are positive on the vertex set; zero weights can be removed by taking support. -/
+theorem vertex_sum_of_no_transitive_triangle {V : Type*} [Fintype V] [Nonempty V]
+    (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 2)
+    (ht : ∀ i j k, D i j → D j k → ¬ D i k) (w : V → ℝ) (hw : ∀ i, 0 < w i) :
+    ∃ i, 2 * (∑ j ∈ outN D i, w j) ≤ (∑ j ∈ inN D i, w j) + ∑ j ∈ exactSecondN D i, w j := by
+  classical
+  let d := fun i => ∑ j ∈ outN D i, w j
+  let e := fun i => ∑ j ∈ inN D i, w j
+  by_cases hd : ∀ i, 0 < d i
+  · let F := fun i j => if D i j then w i * w j else 0
+    have hn (i j : V) : 0 ≤ F i j := by
+      dsimp [F]
+      split
+      · exact (mul_pos (hw i) (hw j)).le
+      · exact le_rfl
+    have row (i : V) : (∑ j, F i j) = w i * d i := by
+      simp [F, d, outN, Finset.sum_filter, Finset.mul_sum, mul_ite]
+    have col (j : V) : (∑ i, F i j) = w j * e j := by
+      simp [F, e, inN, Finset.sum_filter, Finset.mul_sum, mul_ite, mul_comm]
+    obtain ⟨i,j,hij,hpay⟩ := exists_arc_degree_product w d e F hw hd hn row col
+    have arc : D i j := by by_contra h; simp [F,h] at hij
+    have sub : outN D j ⊆ exactSecondN D i := by
+      intro k hk
+      have step := mem_outN.mp hk
+      simp only [exactSecondN, mem_filter, mem_univ, true_and]
+      refine ⟨?_, ht i j k arc step, j, arc, step⟩
+      intro hki
+      subst k
+      exact hf 2 (by decide) (by decide) i ⟨j,arc,i,step,rfl⟩
+    have cover : d j ≤ ∑ k ∈ exactSecondN D i, w k :=
+      Finset.sum_le_sum_of_subset_of_nonneg sub (fun k _ _ => (hw k).le)
+    refine ⟨i,?_⟩
+    change 2 * d i ≤ e i + _
+    by_contra! hbad
+    have hlt : e i < 2 * d i - d j := by linarith
+    nlinarith [mul_lt_mul_of_pos_right hlt (hd j), sq_nonneg (d i - d j)]
+  · push Not at hd
+    obtain ⟨i, hi⟩ := hd
+    refine ⟨i,?_⟩
+    change 2 * d i ≤ _ + _
+    linarith [Finset.sum_nonneg (s := inN D i) (fun j _ => (hw j).le),
+      Finset.sum_nonneg (s := exactSecondN D i) (fun j _ => (hw j).le)]
+
 end
 
 end LeanCH.DirectCapstone
@@ -4261,3 +4344,9 @@ info: 'LeanCH.DirectCapstone.weighted_layer_of_transport' depends on axioms: [pr
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.weighted_layer_of_transport
+
+/--
+info: 'LeanCH.DirectCapstone.vertex_sum_of_no_transitive_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.vertex_sum_of_no_transitive_triangle

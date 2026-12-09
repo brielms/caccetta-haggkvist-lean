@@ -50,6 +50,24 @@ Apply transport on the quotient and add the internal inequalities. At the altern
 
 This repair works for arbitrary iterated substitutions at layer two. The quadratic surplus is the sum of the quotient surplus at the fiber masses and the individual fiber surpluses. An exact two-step walk within a fiber cannot use an external vertex, and external second neighbors are determined by the quotient. Balanced weights on the parent are balanced on every positive-mass fiber and on the positive quotient. The difference between the incoming and outgoing internal weights is constant on the positive vertices of each fiber. Its weighted sum is zero by skew symmetry, forcing the constant to vanish. Thus transport may be discharged independently on the quotient and fibers, including when no parent transport exists.
 
+## A vertex inequality without balance
+
+For positive weights write $d_i=w(N^+(i))$, $e_i=w(N^-(i))$ and $b_i=w(N_2^+(i))$. A sink immediately satisfies $e_i+b_i\ge2d_i$. Otherwise all $d_i>0$ and at least one arc $i\to j$ satisfies
+
+$$
+e_i d_j\ \ge\ d_i^2 .
+$$
+
+Indeed, the sums of $w_i w_j e_i/d_i^2$ and $w_iw_j/d_j$ over arcs both equal $\sum_i w_i e_i/d_i$. Lean checks the general flow statement in `exists_arc_degree_product`. In an oriented graph without transitive triangles, every successor of $j$ is an exact second neighbor of $i$. Hence $b_i\ge d_j$, and $e_i+b_i\ge e_i+d_j\ge2d_i$. This proves the weighted vertex form of Target 1 on this class, including unequal in- and out-degrees. Lean checks the graph theorem in `vertex_sum_of_no_transitive_triangle`. For nonnegative weights restrict to the positive support and then restore vertices. Restoring a vertex can add a two-step route, and direct adjacency between supported vertices stays fixed.
+
+With transitive triangles, use the same arc but allow overlap. It suffices to find an arc satisfying both
+
+$$
+e_i d_j\ge d_i^2,\qquad (d_j-b_i)d_j\le(d_j-d_i)^2.
+$$
+
+The second bound gives $b_i\ge2d_i-d_i^2/d_j$, precisely what the first bound can pay. In neighborhood terms $d_j-b_i$ is the common-successor weight of $i,j$ less the weight of second neighbors of $i$ missed by $j$. Thus the square of the degree difference absorbs some uncovered overlap. This test permits transitive triangles even when $d_i=d_j$, provided the missed second neighbors cover the overlap. It is exact on the tight circulants with uniform weights. Existence of one arc satisfying both bounds on every completed prime support remains open. A sharper search may restrict to positive weights on a smallest support failing the ordinary one-sided condition; inherited certificates are then available on each proper out-neighborhood.
+
 ## The remaining price inequality on one square
 
 Write $X,Y$ for the two diagonals of an induced directed square $C$. For $z$ outside the square put $k_X(z)=|N^-(z)\cap X|$, $k_Y(z)=|N^-(z)\cap Y|$, and $k=k_X+k_Y$. One of its diagonals is affordable exactly when

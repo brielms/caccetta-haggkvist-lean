@@ -45,6 +45,17 @@ def square_certificate(a):
     assert max(load.astype(object) @ counts) <= 2 * sum(counts)
 
 
+def check_arc_overlap(a, w):
+    """Both inequalities must be witnessed by the same arc."""
+    d, e, b = a @ w, a.T @ w, layers(a, 3) @ w
+    tails, heads = np.nonzero(a)
+    paid = e[tails] * d[heads] >= d[tails] ** 2
+    fits = (d[heads] - b[tails]) * d[heads] <= (d[tails] - d[heads]) ** 2
+    assert np.any(paid & fits), (a.tolist(), w.tolist())
+    i = tails[np.flatnonzero(paid & fits)[0]]
+    assert b[i] + e[i] >= 2 * d[i]
+
+
 def check_balanced_layers():
     """Transport fails on the regular lift and succeeds on its weighted quotient."""
     base = circulant(4, 1)
@@ -79,7 +90,10 @@ def run():
                               [circulant(s, 8 - sizes[(i + 1) % 4]) for i, s in enumerate(sizes)]))
     samples.extend(circulant(3*r + 1, r) for r in range(1, 10))
     for a in samples:
-        square_certificate(complete(a, rng))
+        completed = complete(a, rng)
+        square_certificate(completed)
+        check_arc_overlap(completed, np.ones(len(a), dtype=int))
+        check_arc_overlap(completed, np.array([rng.randrange(1, 16) for _ in a]))
     six = matrix([2, 20, 8, 17, 32, 5])
     assert np.array_equal(complete(six, rng), six)
     even = np.array([1, 0, 1, 0, 1, 0])
@@ -96,7 +110,9 @@ def run():
     square_certificate(fano)
     for _ in range(1200):
         n = rng.randrange(5, 22)
-        square_certificate(complete(circulant(n, 1), rng))
+        completed = complete(circulant(n, 1), rng)
+        square_certificate(completed)
+        check_arc_overlap(completed, np.array([rng.randrange(1, 16) for _ in completed]))
     check_balanced_layers()
     print(f"Checked {len(samples)} named completions, both obstructions, and 1,200 seeded completions.")
 
