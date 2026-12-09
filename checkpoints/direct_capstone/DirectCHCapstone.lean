@@ -2647,6 +2647,76 @@ theorem DirectCHObstruction.smaller_paired_bounds {q m k : ℕ} (O : DirectCHObs
       (∀ i, p i + (q : ℝ) * matVec (adjMat adj) r i = ∑ j, p j) :=
   paired_bounds_of_mSubMatForm_nonneg hk (adjMat adj) (O.hIH_frac k hk hkm adj hf _ (adjMat_mem_matBox adj))
 
+/-! ### Product corrections on weighted cycles -/
+
+/-- On an s-cycle, charge edge i by s*b_i minus the full product of the b's.
+The same mass on its tail in the first distribution and its head in the second
+distribution satisfies both corrected neighborhood bounds. -/
+theorem cycle_product_paired_weights {s : ℕ} (hs : 0 < s) (b : Fin s → ℝ) (hb : ∀ i, 0 ≤ b i) :
+    ∃ z ∈ simplex s, ∀ i, (1 + (s : ℝ) * b i - ∏ j, b j) * z i ≤ 1 := by
+  classical
+  let C := ∏ j, b j
+  let d (i : Fin s) := 1 + (s : ℝ) * b i - C
+  have hC : 0 ≤ C := prod_nonneg fun i _ => hb i
+  have hs' : (0 : ℝ) < s := by exact_mod_cast hs
+  by_cases hsmall : ∃ i, d i ≤ 1
+  · obtain ⟨i, hi⟩ := hsmall
+    let z (j : Fin s) : ℝ := if j = i then 1 else 0
+    refine ⟨z, ⟨fun j => by dsimp [z]; split <;> norm_num, by simp [z]⟩, ?_⟩
+    intro j
+    change d j * z j ≤ 1
+    by_cases h : j = i
+    · simpa [z, h] using hi
+    · simp [z, h]
+  push Not at hsmall
+  have hd (i : Fin s) : 0 < d i := lt_trans zero_lt_one (hsmall i)
+  have hbpos (i : Fin s) : 0 < b i := by
+    have hi := hsmall i
+    dsimp [d] at hi
+    exact pos_of_mul_pos_right (by linarith : 0 < (s : ℝ) * b i) hs'.le
+  let y (i : Fin s) := (d i)⁻¹
+  have hy (i : Fin s) : 0 < y i := inv_pos.mpr (hd i)
+  have hdy (i : Fin s) : d i * y i = 1 := mul_inv_cancel₀ (hd i).ne'
+  let Z := ∑ i, y i
+  have hZ : 1 ≤ Z := by
+    by_contra! hlt
+    let G := (C * ∏ j, y j) ^ ((s : ℝ)⁻¹)
+    have hbase : 0 < C * ∏ j, y j := mul_pos (prod_pos fun i _ => hbpos i) (prod_pos fun i _ => hy i)
+    have hG : 0 < G := Real.rpow_pos_of_pos hbase _
+    have hGpow : G ^ s = C * ∏ j, y j := Real.rpow_inv_natCast_pow hbase.le hs.ne'
+    have hless (i : Fin s) : G < b i * y i := by
+      let f (j : Fin s) := (if j = i then C else 1) * y j
+      have hprod : ∏ j, f j = C * ∏ j, y j := by
+        dsimp only [f]; rw [prod_mul_distrib]; simp
+      have hsum : ∑ j, f j = C * y i + (Z - y i) := by
+        have hoff : ∑ j ∈ univ.erase i, f j = ∑ j ∈ univ.erase i, y j :=
+          sum_congr rfl fun j hj => by simp [f, (mem_erase.mp hj).1]
+        have hyall := add_sum_erase univ y (mem_univ i)
+        rw [← add_sum_erase univ f (mem_univ i), hoff]
+        rw [show f i = C * y i by simp [f]]; dsimp [Z]; linarith
+      have hCpos : 0 < C := prod_pos fun j _ => hbpos j
+      have hf (j : Fin s) : 0 < f j := by
+        dsimp [f]; split <;> exact mul_pos (by positivity) (hy j)
+      have hunit : (∏ j, f j / G) = 1 := by
+        rw [prod_div_distrib, hprod, prod_const, card_univ, Fintype.card_fin, hGpow, div_self hbase.ne']
+      have hlog := sum_le_sum (s := univ) fun j _ => Real.log_le_sub_one_of_pos (div_pos (hf j) hG)
+      rw [← Real.log_prod (fun j _ => (div_pos (hf j) hG).ne'), hunit, Real.log_one,
+        sum_sub_distrib, ← sum_div, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one] at hlog
+      have hbound := (le_div_iff₀ hG).mp (sub_nonneg.mp hlog)
+      rw [hsum] at hbound
+      have he := hdy i
+      dsimp only [d] at he
+      exact lt_of_mul_lt_mul_left (by nlinarith only [hbound, hlt, he] : (s : ℝ) * G < s * (b i * y i)) hs'.le
+    have hprod := prod_lt_prod_of_nonempty₀ (s := univ) (fun (_ : Fin s) _ => hG)
+      (fun i _ => hless i) ⟨⟨0, hs⟩, mem_univ _⟩
+    simp [C, prod_mul_distrib, hGpow] at hprod
+  have hZpos : 0 < Z := lt_of_lt_of_le zero_lt_one hZ
+  refine ⟨fun i => y i / Z, ⟨fun i => div_nonneg (hy i).le hZpos.le, ?_⟩, ?_⟩
+  · rw [← sum_div]; exact div_self hZpos.ne'
+  · intro i
+    change d i * (y i / Z) ≤ 1
+    rw [← mul_div_assoc, hdy, div_le_one hZpos]; exact hZ
+
 end
 
 end LeanCH.DirectCapstone
@@ -2720,3 +2790,9 @@ info: 'LeanCH.DirectCapstone.DirectCHObstruction.smaller_paired_bounds' depends 
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.DirectCHObstruction.smaller_paired_bounds
+
+/--
+info: 'LeanCH.DirectCapstone.cycle_product_paired_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.cycle_product_paired_weights
