@@ -675,9 +675,67 @@ On the cyclic graph with $n=qd+1$ and steps $1,\ldots,d$, the exact optimum
 is $2qn$ for every $q\ge2,d\ge1$. Every nonempty $U$ reaches at least
 $\min(n,|U|+d-1)$ vertices by the successive-translate argument above.
 If $FU$ is full then $\phi(U)\le0$. Otherwise $\phi(U)\le q+1-|U|\le q$.
-The two diagonals attain $q$ on each line. The remaining general problem is
-to bound $\nu$ on strongly connected $q$-free graphs or on the particular
-lifts of minimal counterexamples.
+The two diagonals attain $q$ on each line.
+
+### The exact sign on cyclic-block lifts of bounded diameter
+
+Let the $q$-free base have directed diameter at most $q$. Replace vertex $i$
+by a block of size $b_i=qL_i$, with positive steps $1,\ldots,L_i-1$,
+where $L_i\ge2$. Write $N=\sum_i b_i$. On this lift **the two diagonals
+are optimal**. A root in block $i$ has optimal line score
+\[
+ d_i^*= N-b_i-q\sum_{i\to j} b_j+2q-1 .
+\]
+Indeed, from any foreign block there is a base path to the root of length
+at most $q$. Complete joins allow arbitrary endpoints. A length-one path
+can be preceded by an internal step, so in all cases a walk of length
+from 2 to $q$ excludes that tail by the opposite diagonal. A remaining
+line of size $s$ lies wholly in its own block. It reaches all successor
+blocks and at least $\min(b_i,s+L_i-2)$ internal positions. If the
+internal image is proper, its score is at most $d_i^*-(s-1)$. If it
+is full, its score is at most $d_i^*-(2q-1)$. The singleton attains
+$d_i^*$. Lean checks the confinement, cyclic interval expansion, and
+line comparison in [cyclicBlock_line_le_singleton](DirectCHCapstone.lean).
+
+In particular, for equal block sizes $b$ on a base with $m$ vertices and
+$e$ arcs,
+\[
+ M_q=2b\,[\,b(m(m-1)-qe)+(2q-1)m\,].
+\]
+For $q=3$ take row masks
+\[
+ (242,244,248,113,288,320,384,272,512,15).
+\]
+This ten-vertex graph has 32 arcs, directed diameter three, girth four,
+and no proper module with at least two vertices. With the prescribed
+$L=2m+1=21$, its 630-vertex lift has $M_3=-41\,328$. The verifier
+checks every individually eligible line. At $b=9$ it also checks the
+independent minimum cut and obtains $-72$. The base has minimum
+outdegree one. This rules out a sign proof from girth, diameter and
+primeness alone. A proof using counterexample minimality would still
+have to supply new information on the base.
+[Exact rooted-line and cut checks](check_paired_image_cut.py)
+
+There is a correction that works simultaneously for every choice of
+block sizes on this prime base. Give block $i$ total root probability
+$p_i$ and spread it uniformly among its copies. Swapping the two finite
+sums gives the exact identity
+\[
+ \sum_i p_i d_i^* =
+ 2q-1+\sum_j b_j\left(1-p_j-q\sum_{i\to j}p_i\right).
+\]
+For the ten-vertex base take $16p=(1,1,1,1,1,1,1,1,4,4)$. Its ten incoming
+loads, in sixteenths, are $(16,16,16,16,16,16,16,13,16,16)$. The signed
+margin per sampled line is therefore $5+3b_7/16$.
+The four consecutive classes of sizes $4,4,1,1$ receive a quarter of the
+probability each. Inside each four-vertex class the arcs form a directed
+four-cycle. All external parents of a head belong to the preceding class.
+
+Conversely, if a fixed root distribution works for all $L_i\ge2$, making
+one block arbitrarily large forces its incoming load to be at most one.
+Thus a block-size-independent repair is exactly the capstone's
+`OneSidedBounds` on diameter-bounded bases. The existence of these weights
+for an arbitrary such base remains open.
 
 ### A cut can also close a branch directly
 

@@ -3345,6 +3345,188 @@ theorem uncross_image_accounting {V W : Type*} [DecidableEq V] [DecidableEq W]
   have hi := card_union_add_card_inter (P.biUnion heads) (Q.biUnion heads)
   omega
 
+private theorem lift_positive_base_walk {m q : ℕ} (w : Fin m → ℕ)
+    (D : Fin m → Fin m → Prop) [DecidableRel D] (p : ∀ i, Fin (q * w i))
+    {k : ℕ} {a b : Σ i, Fin (q * w i)} (hk : 0 < k) (h : hasWalk D k a.1 b.1) :
+    hasWalk (fun x y => y ∈ cyclicBlockOut q w D x) k a b := by
+  induction k generalizing a with
+  | zero => omega
+  | succ k ih =>
+    obtain ⟨z, haz, hzb⟩ := h
+    cases k with
+    | zero =>
+      change z = b.1 at hzb
+      exact ⟨b, mem_union_left _ (mem_sigma.mpr ⟨mem_outN.mpr (hzb ▸ haz), mem_univ _⟩), rfl⟩
+    | succ k =>
+      let c : Σ i, Fin (q * w i) := ⟨z, p z⟩
+      exact ⟨c, mem_union_left _ (mem_sigma.mpr ⟨mem_outN.mpr haz, mem_univ _⟩),
+        ih (a := c) (by omega) hzb⟩
+
+/-- The opposite diagonal excludes every foreign block from an eligible line
+when the base has directed diameter at most q. -/
+theorem cyclicBlock_eligible_same_fiber {m q : ℕ} (hq : 2 ≤ q) (w : Fin m → ℕ)
+    (hw : ∀ i, 2 ≤ w i) (D : Fin m → Fin m → Prop) [DecidableRel D]
+    (hd : ∀ i j, ∃ k ≤ q, hasWalk D k i j) (a b : Σ i, Fin (q * w i))
+    (he : ∀ k, 2 ≤ k → k ≤ q → ¬ hasWalk (fun x y => y ∈ cyclicBlockOut q w D x) k a b) :
+    a.1 = b.1 := by
+  by_contra hn
+  let p (i : Fin m) : Fin (q * w i) := ⟨0, Nat.mul_pos (by omega) (by have := hw i; omega)⟩
+  obtain ⟨k, hk, path⟩ := hd a.1 b.1
+  cases k with
+  | zero => exact hn path
+  | succ k =>
+    by_cases h : 0 < k
+    · exact he _ (by omega) hk (lift_positive_base_walk w D p (by omega) path)
+    · obtain rfl : k = 0 := by omega
+      let c : Σ i, Fin (q * w i) := ⟨a.1, ⟨(a.2.val + (0 + 1)) % (q * w a.1),
+        Nat.mod_lt _ (Nat.zero_lt_of_lt a.2.isLt)⟩⟩
+      have hac : c ∈ cyclicBlockOut q w D a := by
+        apply mem_union_right
+        exact mem_image.mpr ⟨0, mem_range.mpr (by have := hw a.1; omega), rfl⟩
+      exact he 2 (by omega) hq ⟨c, hac, lift_positive_base_walk w D p (a := c) (b := b) (by decide : 0 < 1) path⟩
+
+section
+open Fin.NatCast
+
+private def nextSpan {b : ℕ} [NeZero b] (S : Finset (Fin b)) : ℕ → Finset (Fin b)
+  | 0 => S
+  | k + 1 => nextSpan S k ∪ (nextSpan S k).image (· + 1)
+
+private theorem span_size {b : ℕ} [NeZero b] (S : Finset (Fin b)) (hn : S.Nonempty) (k : ℕ) :
+    min b (S.card + k) ≤ (nextSpan S k).card := by
+  induction k with
+  | zero => simp [nextSpan]
+  | succ k ih =>
+    let T := nextSpan S k
+    have hpos : 0 < T.card := lt_of_lt_of_le (lt_min (NeZero.pos b) (by have := card_pos.mpr hn; omega)) ih
+    have hsub : T ⊆ nextSpan S (k + 1) := subset_union_left
+    by_cases ht : T = univ
+    · have hc : T.card = b := by rw [ht]; simp
+      exact (min_le_left ..).trans (hc.ge.trans (card_le_card hsub))
+    have grow : T ⊂ nextSpan S (k + 1) := by
+      refine Finset.ssubset_iff_subset_ne.mpr ⟨hsub, ?_⟩
+      intro eqn
+      have step (i : Fin b) (hi : i ∈ T) : i + 1 ∈ T := by
+        rw [eqn]
+        exact mem_union_right _ (mem_image.mpr ⟨i, hi, rfl⟩)
+      obtain ⟨a,ha⟩ := card_pos.mp hpos
+      have allSteps (d : ℕ) : a + (d : Fin b) ∈ T := by
+        induction d with
+        | zero => simpa using ha
+        | succ d ih => simpa only [Nat.cast_succ, ← add_assoc] using step _ ih
+      apply ht
+      apply eq_univ_of_forall
+      intro v
+      simpa using allSteps (v - a).val
+    have lt := card_lt_card grow
+    change min b (S.card + k) ≤ T.card at ih
+    omega
+
+private theorem in_span {b : ℕ} [NeZero b] (S : Finset (Fin b)) {k : ℕ} {v : Fin b}
+    (hv : v ∈ nextSpan S k) : ∃ a ∈ S, ∃ t ≤ k, v = a + (t : Fin b) := by
+  induction k generalizing v with
+  | zero => exact ⟨v, hv, 0, by omega, by simp⟩
+  | succ k ih =>
+    rcases mem_union.mp hv with h | h
+    · obtain ⟨a, ha, t, ht, he⟩ := ih h
+      exact ⟨a, ha, t, by omega, he⟩
+    · obtain ⟨z, hz, rfl⟩ := mem_image.mp h
+      obtain ⟨a, ha, t, ht, rfl⟩ := ih hz
+      exact ⟨a, ha, t+1, by omega, by simp [add_assoc]⟩
+
+/-- A nonempty set in a cyclic block reaches at least min(b, |S| + d - 1)
+positions using the positive steps through d. -/
+theorem cyclicInterval_image_card {b d : ℕ} [NeZero b] (hd : 0 < d)
+    (S : Finset (Fin b)) (hn : S.Nonempty) :
+    min b (S.card + (d-1)) ≤
+    (S.biUnion (fun a => (range d).image (fun t => a + ((t+1 : ℕ) : Fin b)))).card := by
+  let T := nextSpan S (d-1)
+  have sub : T.image (· + 1) ⊆
+      S.biUnion (fun a => (range d).image (fun t => a + ((t+1 : ℕ) : Fin b))) := by
+    intro i hi
+    obtain ⟨z, hz, rfl⟩ := mem_image.mp hi
+    obtain ⟨a,ha,t,ht,rfl⟩ := in_span S hz
+    exact mem_biUnion.mpr ⟨a,ha,mem_image.mpr ⟨t, mem_range.mpr (by omega), by simp [add_assoc]⟩⟩
+  have eqc : (T.image (· + 1)).card = T.card := card_image_of_injective _ (add_left_injective 1)
+  exact (span_size S hn _).trans (eqc ▸ card_le_card sub)
+
+/-- On a lift of a diameter-q base, every eligible rooted line has score
+at most the singleton root's score. The statement cancels the common order n. -/
+theorem cyclicBlock_line_le_singleton {m q : ℕ} (hq : 2 ≤ q) (w : Fin m → ℕ)
+    (hw : ∀ i, 2 ≤ w i) (D : Fin m → Fin m → Prop) [DecidableRel D]
+    (hf : IsQFree D q) (hd : ∀ i j, ∃ k ≤ q, hasWalk D k i j)
+    (b : Σ i, Fin (q * w i)) (S : Finset (Σ i, Fin (q * w i))) (hb : b ∈ S)
+    (he : ∀ a ∈ S, ∀ k, 2 ≤ k → k ≤ q →
+      ¬ hasWalk (fun x y => y ∈ cyclicBlockOut q w D x) k a b) :
+    (q - 1) * S.card + q * (cyclicBlockOut q w D b).card ≤
+      (q - 1) + q * (S.biUnion (cyclicBlockOut q w D)).card := by
+  classical
+  obtain ⟨i, z⟩ := b
+  have hi := hw i
+  have hp : 0 < q * w i := Nat.mul_pos (by omega) (by omega)
+  let _ : NeZero (q * w i) := ⟨hp.ne'⟩
+  let inc : Fin (q * w i) → Σ j, Fin (q * w j) := fun a => ⟨i,a⟩
+  have hinj : Function.Injective inc := fun _ _ h => by simpa [inc] using h
+  let T := univ.filter (fun a => inc a ∈ S)
+  have ht (a) : a ∈ T ↔ inc a ∈ S := by simp [T]
+  have hT : T.Nonempty := ⟨z, (ht z).mpr hb⟩
+  have hsz : S = T.image inc := by
+    ext a
+    constructor
+    · intro ha
+      obtain ⟨j,y⟩ := a
+      have hh : j = i := cyclicBlock_eligible_same_fiber hq w hw D hd ⟨j,y⟩ ⟨i,z⟩ (he _ ha)
+      subst j
+      exact mem_image.mpr ⟨y, (ht y).mpr ha, rfl⟩
+    · intro ha
+      obtain ⟨j,hj,rfl⟩ := mem_image.mp ha
+      exact (ht j).mp hj
+  let X := (outN D i).sigma (fun j => (univ : Finset (Fin (q * w j))))
+  let H := T.biUnion (fun a => (range (w i - 1)).image (fun t => a + ((t+1 : ℕ) : Fin (q * w i))))
+  have hloop : ¬ D i i := fun h => hf 1 (by omega) (by omega) i ⟨i, h, rfl⟩
+  have hdis : Disjoint X (H.image inc) := by
+    apply disjoint_left.mpr
+    intro a hx ha
+    obtain ⟨_, _, rfl⟩ := mem_image.mp ha
+    exact hloop (mem_outN.mp (mem_sigma.mp hx).1)
+  have hsub : X ∪ H.image inc ⊆ S.biUnion (cyclicBlockOut q w D) := by
+    intro a ha
+    rcases mem_union.mp ha with hx | hh
+    · exact mem_biUnion.mpr ⟨⟨i,z⟩,hb,mem_union_left _ hx⟩
+    · obtain ⟨v,hv,rfl⟩ := mem_image.mp hh
+      obtain ⟨a,hTail,hv⟩ := mem_biUnion.mp hv
+      obtain ⟨t,ht',rfl⟩ := mem_image.mp hv
+      apply mem_biUnion.mpr
+      refine ⟨inc a,(ht a).mp hTail,mem_union_right _ (mem_image.mpr ⟨t, ht', ?_⟩)⟩
+      apply congrArg inc
+      apply Fin.ext
+      simp [inc, Fin.val_add, Nat.add_mod_mod]
+  have hX : X.card = q * ∑ j ∈ outN D i, w j := by simp [X, card_sigma, mul_sum]
+  have size := card_le_card hsub
+  rw [card_union_of_disjoint hdis, card_image_of_injective _ hinj, hX] at size
+  have hs : S.card = T.card := by rw [hsz, card_image_of_injective _ hinj]
+  rw [hs, cyclicBlockOut_card w D ⟨i,z⟩ hloop]
+  have lower : min (q * w i) (T.card + ((w i - 1) - 1)) ≤ H.card :=
+    cyclicInterval_image_card (by omega) T hT
+  have htub : T.card ≤ q * w i := by simpa using T.card_le_univ
+  have htpos := card_pos.mpr hT
+  have hq' : q - 1 + 1 = q := by omega
+  have hw' : w i - 1 + 1 = w i := by omega
+  have hw'' : (w i - 1) - 1 + 1 = w i - 1 := by omega
+  have localBound : (q - 1) * T.card + q * (w i - 1) ≤ q - 1 + q * H.card := by
+    rcases le_total (q * w i) (T.card + ((w i - 1) - 1)) with h | h
+    · rw [min_eq_left h] at lower
+      have hmul := Nat.mul_le_mul_left q lower
+      have hcap := Nat.mul_le_mul_left (q - 1) htub
+      nlinarith [congrArg (fun x => x * (q * w i)) hq', congrArg (fun x => q * x) hw']
+    · rw [min_eq_right h] at lower
+      have hmul := Nat.mul_le_mul_left q lower
+      nlinarith [congrArg (fun x => x * T.card) hq', congrArg (fun x => q * x) hw'']
+  change (q - 1) * T.card + q * (q * (∑ j ∈ outN D i, w j) + (w i - 1)) ≤ _
+  nlinarith [Nat.mul_le_mul_left q size]
+
+end
+
 end
 
 end LeanCH.DirectCapstone
@@ -3502,3 +3684,9 @@ info: 'LeanCH.DirectCapstone.literal_CH_of_weighted_separators' depends on axiom
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH_of_weighted_separators
+
+/--
+info: 'LeanCH.DirectCapstone.cyclicBlock_line_le_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.cyclicBlock_line_le_singleton

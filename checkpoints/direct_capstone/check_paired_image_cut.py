@@ -118,6 +118,58 @@ def optimize(rows, q, mode='full'):
     return value, pair
 
 
+def check_diameter_lift():
+    """Check every rooted line on the prescribed lift of a prime diameter-three base."""
+    rows = [242, 244, 248, 113, 288, 320, 384, 272, 512, 15]
+    m, q = len(rows), 3
+    full = (1 << m) - 1
+    for i in range(m):
+        path = layers(rows, 1 << i, q)
+        assert not any(s & (1 << i) for s in path)
+        assert reduce(or_, path, 1 << i) == full
+    for s in range(1, full):
+        if s.bit_count() < 2:
+            continue
+        incoming = any(rows[i] & s not in (0, s) for i in bits(full ^ s))
+        outgoing = len({rows[i] & ~s for i in bits(s)}) > 1
+        assert incoming or outgoing
+    root_weights = [1] * 8 + [4, 4]
+    prices = [root_weights[j] + q * sum(root_weights[i] for i in range(m) if rows[i] & (1 << j))
+              for j in range(m)]
+    assert prices == [16] * 7 + [13, 16, 16]
+    for length in (3, 2 * m + 1):
+        b = q * length
+        block = (1 << b) - 1
+        graph = []
+        for i in range(m):
+            external = sum(block << (j * b) for j in bits(rows[i]))
+            for a in range(b):
+                internal = sum(1 << ((a + t) % b) for t in range(1, length))
+                graph.append(external | (internal << (i * b)))
+        # Every allowed line contains its root and avoids each tail with a return of length 2..q.
+        paths = [layers(graph, 1 << a, q) for a in range(len(graph))]
+        total = 0
+        for j, nbr in enumerate(graph):
+            root = 1 << j
+            assert all(not z & root for z in paths[j])
+            eligible = sum(1 << a for a, path in enumerate(paths)
+                           if a != j and not any(z & root for z in path[1:]))
+            assert not eligible & ~(block << ((j // b) * b))
+            diagonal = len(graph) + q - 1 - q * nbr.bit_count()
+            extra = eligible
+            while extra:
+                heads = reduce(or_, (graph[a] for a in bits(extra)), nbr)
+                assert len(graph) + (q - 1) * (1 + extra.bit_count()) - q * heads.bit_count() < diagonal
+                extra = (extra - 1) & eligible
+            total += 2 * diagonal
+        assert total == 2 * b * (b * (m * (m - 1) - q * 32) + (2 * q - 1) * m)
+        if length == 3:
+            assert optimize(graph, q)[0] == total == -72
+        else:
+            assert total == -41328
+        print(f"Prime diameter-three base, block size {b}: optimal pair score {total}")
+
+
 if __name__ == '__main__':
     from check_tight_two_step import ROWS, WEIGHTS
 
@@ -141,3 +193,4 @@ if __name__ == '__main__':
             rows = [sum(1 << ((u + d) % n) for d in range(1, degree + 1)) for u in range(n)]
             assert optimize(rows, q)[0] == 2 * q * n
     print("Sharp cyclic controls passed for q=2..6, degree=1..4.")
+    check_diameter_lift()
