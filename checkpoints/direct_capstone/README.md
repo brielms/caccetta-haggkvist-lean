@@ -177,6 +177,39 @@ arc and both vectors are positive. Testing against the swapped pair then rules o
 feasibility. Larger coefficients preserve the displayed pair by entrywise monotonicity.
 The sharpness claim here concerns the single family $A_6(t)$.
 
+### The one-sided binary inequality is equivalent to CH at fixed cutoff
+
+Fix $q\ge2$ and let $A$ range over nonempty binary $q$-free digraphs of every order.
+The following two assertions are equivalent.
+
+* Every such digraph has $q\delta^+<|V|$.
+* Every such digraph admits $u\in\Delta$ with $u+qA^Tu\le\mathbf1$.
+
+The forward implication uses the strict alternative for a finite matrix game. If the
+one-sided LP fails, minimax for $I+qA$ gives $x\in\Delta$ with $(I+qA)x>\mathbf1$
+in every coordinate. Approximate within the simplex by a rational vector. The
+inequalities are strict and there are only finitely many. Clearing denominators
+gives integer weights $a_i\ge0$ of total $S>0$ with $a_i+q(Aa)_i\ge S+1$.
+
+Replace each vertex $i$ by a cyclic block of size $q a_i$, omitting empty blocks.
+Inside the block, allow forward steps $1,\dots,a_i-1$. For each base arc $i\to j$
+join all of block $i$ to all of block $j$. Every vertex of block $i$ has outdegree
+$q(Aa)_i+a_i-1\ge S$. A closed walk crossing blocks projects, after deleting its
+internal steps, to a nonempty closed base walk. A walk of at most $q$ internal
+steps with positive length advances strictly between zero and $q a_i$. Thus the
+lift is $q$-free on exactly $qS$ vertices, a counterexample to CH with $r=S$.
+
+Conversely, summing the one-sided inequalities yields
+$1+q\sum_i u_i d^+(i)\le |V|$, which implies $q\delta^+<|V|$.
+The all-order quantifier matters because an integral lift can have more vertices
+than its base. The continuous one-sided inequality for $q\,\mathrm{shortReturnTrim}$
+is equivalent as well. Its entries are bounded by $q$ times the adjacency of its
+$q$-free positive support, and trimming fixes every binary $q$-free input.
+
+A related fractional-domination formulation uses independent vertex copies.
+The cyclic blocks above realize the diagonal term $a_i$ to within exactly one
+out-neighbour. [Hertz et al., Theorem 6](https://www.gerad.ca/~alainh/Caccetta.pdf)
+
 ### A continuous correction with an exact binary reduction
 
 For an edge $e$, let $b_e$ be the largest, over directed cycles of length at most

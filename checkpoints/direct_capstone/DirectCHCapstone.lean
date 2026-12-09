@@ -2925,6 +2925,133 @@ theorem literal_CH_of_shortReturnTrim_paired
     rw [hu.2, add_comm]
     simpa only [matVec, mul_assoc, ← Finset.mul_sum] using hout i
 
+/-- On a binary support the one-sided inequality tests the incoming load of one probability vector. -/
+def OneSidedBounds {m : ℕ} (q : ℕ) (D : Fin m → Fin m → Prop) [DecidableRel D] : Prop :=
+  ∃ u ∈ simplex m, ∀ j, u j + (q : ℝ) * matVec (fun j i => adjMat D i j) u j ≤ 1
+
+/-- Summing the one-sided certificate forces strict slack in the minimum-degree bound. -/
+theorem short_cycle_of_oneSided {n r q : ℕ} {G : CH.Digraph}
+    (hloop : CH.Loopless G n) (hmin : CH.MinOutdegreeAtLeast G n r) (hnq : n ≤ q * r)
+    (h : IsQFree (chAdj G n) q → OneSidedBounds q (chAdj G n)) :
+    CH.HasDirectedCycleAtMost G n q := by
+  classical
+  by_contra hno
+  obtain ⟨u, hu, hc⟩ := h (ch_noCycle_to_isQFree hloop hno)
+  let D := chAdj G n
+  have hsum : (∑ j, matVec (fun j i => adjMat D i j) u j) =
+      ∑ i, ((outN D i).card : ℝ) * u i := by
+    simp only [matVec]
+    rw [Finset.sum_comm]
+    apply sum_congr rfl
+    intro i _
+    rw [← Finset.sum_mul]
+    congr 1
+    dsimp [adjMat]; rw [Finset.sum_boole]; rfl
+  have hdeg : (r : ℝ) ≤ ∑ i, ((outN D i).card : ℝ) * u i := calc
+    (r : ℝ) = ∑ i, (r : ℝ) * u i := by rw [← Finset.mul_sum, hu.2, mul_one]
+    _ ≤ _ := sum_le_sum fun i _ => mul_le_mul_of_nonneg_right
+      (by exact_mod_cast ch_minOutdeg_to_finset_card hmin i) (hu.1 i)
+  have hs := Finset.sum_le_sum (s := univ) (fun j _ => hc j)
+  change (∑ j, (u j + (q : ℝ) * matVec (fun j i => adjMat D i j) u j)) ≤ ∑ _ : Fin n, (1 : ℝ) at hs
+  rw [sum_add_distrib, ← Finset.mul_sum, hu.2, hsum] at hs
+  simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one] at hs
+  have hnq' : (n : ℝ) ≤ (q : ℝ) * r := by exact_mod_cast hnq
+  linarith [mul_le_mul_of_nonneg_left hdeg (Nat.cast_nonneg q : (0 : ℝ) ≤ q)]
+
+theorem literal_CH_of_oneSidedBounds
+    (h : ∀ q m : ℕ, 3 ≤ q → 0 < m → ∀ (D : Fin m → Fin m → Prop) [DecidableRel D],
+      IsQFree D q → OneSidedBounds q D) : CH.CaccettaHaggkvistConjecture := by
+  intro n r G hn hr hloop hmin
+  by_cases hle : n ≤ 2 * r
+  · exact ch_q_le_two hn hr hloop hmin hle
+  have hq : 3 ≤ CH.ceilDiv n r := by
+    dsimp [CH.ceilDiv]; exact (Nat.le_div_iff_mul_le hr).mpr (by omega)
+  have hnq : n ≤ CH.ceilDiv n r * r := by
+    dsimp [CH.ceilDiv]
+    have hdiv := Nat.div_add_mod (n + r - 1) r
+    rw [mul_comm] at hdiv
+    have hmod := Nat.mod_lt (n + r - 1) hr
+    omega
+  exact short_cycle_of_oneSided hloop hmin hnq (h _ _ hq hn _)
+
+/-- Replace vertex i by a cyclic block of order q wᵢ. Outgoing arcs reach whole successor blocks
+and the next wᵢ − 1 positions in the same block. Blocks of weight zero are empty. -/
+def cyclicBlockOut {m : ℕ} (q : ℕ) (w : Fin m → ℕ) (D : Fin m → Fin m → Prop) [DecidableRel D]
+    (v : Σ i, Fin (q * w i)) : Finset (Σ i, Fin (q * w i)) :=
+  (outN D v.1).sigma (fun _ => univ) ∪
+    (range (w v.1 - 1)).image (fun s => ⟨v.1, ⟨(v.2.val + (s + 1)) % (q * w v.1),
+      Nat.mod_lt _ (Nat.zero_lt_of_lt v.2.isLt)⟩⟩)
+
+theorem cyclicBlockOut_card {m q : ℕ} (w : Fin m → ℕ) (D : Fin m → Fin m → Prop) [DecidableRel D]
+    (v : Σ i, Fin (q * w i)) (hloop : ¬ D v.1 v.1) :
+    (cyclicBlockOut q w D v).card = q * (∑ i ∈ outN D v.1, w i) + (w v.1 - 1) := by
+  classical
+  obtain ⟨i, a⟩ := v
+  have hp : 0 < q * w i := Nat.zero_lt_of_lt a.isLt
+  have hw : w i ≤ q * w i := by
+    have : 0 < q := by by_contra! hz; simp [Nat.eq_zero_of_le_zero hz] at hp
+    simpa using Nat.mul_le_mul_right (w i) this
+  unfold cyclicBlockOut
+  rw [Finset.card_union_of_disjoint]
+  · rw [Finset.card_sigma, Finset.card_image_of_injOn]
+    · simp [Finset.mul_sum]
+    · intro s hs t ht heq
+      simp only [mem_coe, mem_range] at hs ht
+      have hst := congrArg (fun z : Σ j, Fin (q * w j) => z.2.val) heq
+      change (a.val + (s + 1)) % (q * w i) = (a.val + (t + 1)) % (q * w i) at hst
+      have he := (Nat.ModEq.add_left_cancel' a.val hst).eq_of_lt_of_lt (by omega) (by omega)
+      omega
+  · refine Finset.disjoint_left.mpr ?_
+    intro z hz1 hz2
+    obtain ⟨s, _, rfl⟩ := mem_image.mp hz2
+    exact hloop (mem_outN.mp (mem_sigma.mp hz1).1)
+
+/-- A lifted walk either projects to a nonempty base walk or stays in one block.
+In the latter case L counts its total forward displacement. -/
+private theorem cyclicBlock_walk {m q : ℕ} (w : Fin m → ℕ) (D : Fin m → Fin m → Prop) [DecidableRel D]
+    {k : ℕ} {v z : Σ i, Fin (q * w i)}
+    (h : hasWalk (fun a b => b ∈ cyclicBlockOut q w D a) k v z) :
+    (∃ l, 1 ≤ l ∧ l ≤ k ∧ hasWalk D l v.1 z.1) ∨
+    (v.1 = z.1 ∧ ∃ L, k ≤ L ∧ L ≤ k * (w v.1 - 1) ∧ v.2.val + L ≡ z.2.val [MOD q * w v.1]) := by
+  induction k generalizing v with
+  | zero =>
+    change v = z at h
+    subst v
+    exact Or.inr ⟨rfl, 0, by simp, by simp, by simp [Nat.ModEq]⟩
+  | succ k ih =>
+    obtain ⟨b, hfirst, hrest⟩ := h
+    rcases mem_union.mp hfirst with hext | hint
+    · have he := mem_outN.mp (mem_sigma.mp hext).1
+      rcases ih hrest with ⟨l, _, hl, hp⟩ | ⟨hb, _⟩
+      · exact Or.inl ⟨l + 1, by omega, by omega, b.1, he, hp⟩
+      · exact Or.inl ⟨1, by omega, by omega, b.1, he, hb⟩
+    · obtain ⟨s, hs, rfl⟩ := mem_image.mp hint
+      simp only [mem_range] at hs
+      rcases ih hrest with ⟨l, hl, hk, hp⟩ | ⟨hb, L, hk, hL, hp⟩
+      · exact Or.inl ⟨l, hl, by omega, hp⟩
+      · refine Or.inr ⟨hb, s + 1 + L, by omega, ?_, ?_⟩
+        · rw [Nat.succ_mul]
+          dsimp only at hL
+          omega
+        · have hh := ((Nat.mod_modEq (v.2.val + (s + 1)) (q * w v.1)).symm.add_right L).trans hp
+          simpa only [Nat.add_assoc] using hh
+
+theorem cyclicBlock_isQFree {m q : ℕ} (w : Fin m → ℕ) (D : Fin m → Fin m → Prop) [DecidableRel D]
+    (hf : IsQFree D q) : IsQFree (fun a b => b ∈ cyclicBlockOut q w D a) q := by
+  intro k hk hkq v h
+  rcases cyclicBlock_walk w D h with ⟨l, hl, hlk, hw⟩ | ⟨_, L, hkL, hL, hmod⟩
+  · exact hf l hl (hlk.trans hkq) v.1 hw
+  · have hp : 0 < q * w v.1 := Nat.zero_lt_of_lt v.2.isLt
+    have hq : 0 < q := by by_contra! hz; simp [Nat.eq_zero_of_le_zero hz] at hp
+    have hw : 0 < w v.1 := by by_contra! hz; simp [Nat.eq_zero_of_le_zero hz] at hp
+    have heq : w v.1 - 1 + 1 = w v.1 := by omega
+    have hlt : L < q * w v.1 := calc
+      L ≤ q * (w v.1 - 1) := hL.trans (Nat.mul_le_mul_right _ hkq)
+      _ < q * w v.1 := Nat.mul_lt_mul_of_pos_left (by omega) hq
+    have hz : L ≡ 0 [MOD q * w v.1] := Nat.ModEq.add_left_cancel' v.2.val (by simpa using hmod)
+    have := hz.eq_of_lt_of_lt hlt hp
+    omega
+
 
 end
 
@@ -3035,3 +3162,27 @@ info: 'LeanCH.DirectCapstone.shortReturnTrim_lipschitz' depends on axioms: [prop
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.shortReturnTrim_lipschitz
+
+/--
+info: 'LeanCH.DirectCapstone.short_cycle_of_oneSided' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.short_cycle_of_oneSided
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_oneSidedBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_oneSidedBounds
+
+/--
+info: 'LeanCH.DirectCapstone.cyclicBlockOut_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.cyclicBlockOut_card
+
+/--
+info: 'LeanCH.DirectCapstone.cyclicBlock_isQFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.cyclicBlock_isQFree
