@@ -16320,6 +16320,1610 @@ theorem exists_liftContraction_leftInv_of_normUsqShift_nonneg {V : Type*} [Finty
     rw [hlhs, e.symm_apply_apply]
     simp [Pi.single_apply]
 
+/-! ### Part 21: Truncated Arc-Monotone `Φ_q^+`, Reverse-PSD Symmetry, and Maximal Pure-PSD Critical Obstruction -/
+
+/-- Real-parameter all-shift quadratic functional `Φ_λ(D, w, t)` for any `λ : ℝ`. -/
+def normUsqShiftR {V : Type*} [Fintype V] (lam : ℝ)
+    (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (t : ℝ) : ℝ :=
+  (∑ u : V, (t - lam * ∑ v ∈ outN D u, w v) ^ 2) - t ^ 2 +
+  (∑ u : V, w u) ^ 2 - ∑ u : V, (w u) ^ 2
+
+/-- Real-parameter matrix all-shift quadratic functional `Φ_λ(B, w, t)` for any matrix `B`. -/
+def normUsqShiftMat {V : Type*} [Fintype V] (lam : ℝ)
+    (B : V → V → ℝ) (w : V → ℝ) (t : ℝ) : ℝ :=
+  (∑ u : V, (t - lam * matVec B w u) ^ 2) - t ^ 2 +
+  (∑ u : V, w u) ^ 2 - ∑ u : V, (w u) ^ 2
+
+/-- Truncated, arc-monotone all-shift functional
+    `Φ_λ^+(D, w, t) = ∑_u max(t - λ (A w)_u, 0)² - t² + (∑ w)² - ∑ w²`. -/
+def normUsqShiftPos {V : Type*} [Fintype V] (lam : ℝ)
+    (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (t : ℝ) : ℝ :=
+  (∑ u : V, (max (t - lam * ∑ v ∈ outN D u, w v) 0) ^ 2) - t ^ 2 +
+  (∑ u : V, w u) ^ 2 - ∑ u : V, (w u) ^ 2
+
+/-- Real-parameter subdiagonal quadratic form `wᵀ M̃_{Φ_λ}(B) w` for any `λ : ℝ`. -/
+def mSubMatFormR {V : Type*} [Fintype V] (B : V → V → ℝ) (lam : ℝ) (x : V → ℝ) : ℝ :=
+  lam ^ 2 * ((∑ u : V, (matVec B x u) ^ 2) -
+    (∑ u : V, matVec B x u) ^ 2 / ((Fintype.card V : ℝ) - 1)) +
+    ((∑ u : V, x u) ^ 2 - ∑ u : V, (x u) ^ 2)
+
+/-- Real-parameter `(n + 1) × (n + 1)` lift operator `C_λ(D) = [[-λ A, 1], [1ᵀ, 0]]`. -/
+def liftMatR {V : Type*} (lam : ℝ) (D : V → V → Prop) [DecidableRel D] :
+    Option V → Option V → ℝ
+  | some u, some v => -lam * adjMat D u v
+  | some _, none   => 1
+  | none,   some _ => 1
+  | none,   none   => 0
+
+private lemma matVec_adjMat_eq_outN {V : Type*} [Fintype V]
+    (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (u : V) :
+    matVec (adjMat D) w u = ∑ v ∈ outN D u, w v := by
+  unfold matVec adjMat
+  rw [sum_outN_eq D u w]
+  exact Finset.sum_congr rfl fun v _ => by split_ifs <;> ring
+
+private lemma normUsqShiftR_eq_normUsqShiftMat {V : Type*} [Fintype V] (lam : ℝ)
+    (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (t : ℝ) :
+    normUsqShiftR lam D w t = normUsqShiftMat lam (adjMat D) w t := by
+  unfold normUsqShiftR normUsqShiftMat
+  simp_rw [matVec_adjMat_eq_outN]
+
+private lemma normUsqShift_eq_normUsqShiftR {V : Type*} [Fintype V] (q : ℕ)
+    (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (t : ℝ) :
+    normUsqShift q D w t = normUsqShiftR (q : ℝ) D w t := rfl
+
+private lemma mSubMatFormR_eq_mSubMatForm_one {V : Type*} [Fintype V]
+    (B : V → V → ℝ) (lam : ℝ) (x : V → ℝ) :
+    mSubMatFormR B lam x = mSubMatForm (fun u v => lam * B u v) 1 x := by
+  have hmv : ∀ u : V, matVec (fun a b => lam * B a b) x u = lam * matVec B x u := fun u => by
+    unfold matVec
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun v _ => by ring
+  unfold mSubMatFormR mSubMatForm
+  simp_rw [hmv, mul_pow, ← Finset.mul_sum]
+  rw [mul_pow, Nat.cast_one, one_pow, one_mul]
+  ring
+
+private lemma mSubMatFormR_eq_mSubMatForm {V : Type*} [Fintype V]
+    (B : V → V → ℝ) (q : ℕ) (x : V → ℝ) :
+    mSubMatFormR B (q : ℝ) x = mSubMatForm B q x := rfl
+
+private lemma normUsqShiftMat_eq_mSubMatFormR_add_sq {V : Type*} [Fintype V]
+    (hcard : 2 ≤ Fintype.card V) (lam : ℝ) (B : V → V → ℝ) (w : V → ℝ) (t : ℝ) :
+    normUsqShiftMat lam B w t =
+      mSubMatFormR B lam w +
+      ((Fintype.card V : ℝ) - 1) *
+        (t - lam * (∑ u : V, matVec B w u) / ((Fintype.card V : ℝ) - 1)) ^ 2 := by
+  have hm1_ne : (Fintype.card V : ℝ) - 1 ≠ 0 := by
+    have : (2 : ℝ) ≤ (Fintype.card V : ℝ) := by exact_mod_cast hcard
+    linarith
+  unfold normUsqShiftMat mSubMatFormR
+  have hsq : (∑ u : V, (t - lam * matVec B w u) ^ 2) =
+      (Fintype.card V : ℝ) * t ^ 2 - 2 * t * (lam * ∑ u : V, matVec B w u) +
+      lam ^ 2 * ∑ u : V, (matVec B w u) ^ 2 := by
+    have ht : ∀ u : V, (t - lam * matVec B w u) ^ 2 =
+        t ^ 2 - (2 * t * lam) * matVec B w u + lam ^ 2 * (matVec B w u) ^ 2 := fun u => by ring
+    simp_rw [ht, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const,
+      Finset.card_univ, nsmul_eq_mul, ← Finset.mul_sum]
+    ring
+  rw [hsq]
+  field_simp [hm1_ne]
+  ring
+
+private lemma mSubMatFormR_le_normUsqShiftMat {V : Type*} [Fintype V]
+    (hcard : 2 ≤ Fintype.card V) (lam : ℝ) (B : V → V → ℝ) (w : V → ℝ) (t : ℝ) :
+    mSubMatFormR B lam w ≤ normUsqShiftMat lam B w t := by
+  rw [normUsqShiftMat_eq_mSubMatFormR_add_sq hcard lam B w t]
+  have hm1_nn : (0 : ℝ) ≤ (Fintype.card V : ℝ) - 1 := by
+    have : (2 : ℝ) ≤ (Fintype.card V : ℝ) := by exact_mod_cast hcard
+    linarith
+  linarith [mul_nonneg hm1_nn (sq_nonneg (t - lam * (∑ u : V, matVec B w u) / ((Fintype.card V : ℝ) - 1)))]
+
+/-- **Truncated Domination (`Φ_λ^+ ≤ Φ_λ`):** -/
+theorem normUsqShiftPos_le_normUsqShiftR {V : Type*} [Fintype V] (lam : ℝ)
+    (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (t : ℝ) :
+    normUsqShiftPos lam D w t ≤ normUsqShiftR lam D w t := by
+  unfold normUsqShiftPos normUsqShiftR
+  have hle : (∑ u : V, (max (t - lam * ∑ v ∈ outN D u, w v) 0) ^ 2) ≤
+      ∑ u : V, (t - lam * ∑ v ∈ outN D u, w v) ^ 2 := by
+    refine Finset.sum_le_sum fun u _ => ?_
+    by_cases h : 0 ≤ t - lam * ∑ v ∈ outN D u, w v
+    · rw [max_eq_left h]
+    · rw [max_eq_right (le_of_not_ge h), zero_pow (by decide)]
+      exact sq_nonneg _
+  linarith
+
+/-- **Unconditional Arc Monotonicity of `Φ_λ^+`:**
+    Adding arcs to a digraph only decreases `Φ_λ^+(D, w, t)` for all `λ ≥ 0`, `w ≥ 0`, `t ∈ ℝ`. -/
+theorem normUsqShiftPos_antitone_arcs {V : Type*} [Fintype V] (lam : ℝ) (hlam : 0 ≤ lam)
+    (D₁ D₂ : V → V → Prop) [DecidableRel D₁] [DecidableRel D₂]
+    (hsub : ∀ u v : V, D₁ u v → D₂ u v) (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) (t : ℝ) :
+    normUsqShiftPos lam D₂ w t ≤ normUsqShiftPos lam D₁ w t := by
+  unfold normUsqShiftPos
+  have hle : (∑ u : V, (max (t - lam * ∑ v ∈ outN D₂ u, w v) 0) ^ 2) ≤
+      ∑ u : V, (max (t - lam * ∑ v ∈ outN D₁ u, w v) 0) ^ 2 := by
+    refine Finset.sum_le_sum fun u _ => ?_
+    have hout : (∑ v ∈ outN D₁ u, w v) ≤ ∑ v ∈ outN D₂ u, w v :=
+      Finset.sum_le_sum_of_subset_of_nonneg
+        (fun v hv => mem_outN.mpr (hsub u v (mem_outN.mp hv))) (fun v _ _ => hw v)
+    have harg : t - lam * ∑ v ∈ outN D₂ u, w v ≤ t - lam * ∑ v ∈ outN D₁ u, w v := by
+      nlinarith
+    have hm : max (t - lam * ∑ v ∈ outN D₂ u, w v) 0 ≤
+        max (t - lam * ∑ v ∈ outN D₁ u, w v) 0 := max_le_max harg le_rfl
+    have hnn : 0 ≤ max (t - lam * ∑ v ∈ outN D₂ u, w v) 0 := le_max_right _ _
+    nlinarith
+  linarith
+
+/-- **Universal Fractional-Box Domination (`Φ_λ^+(D, w, t) ≤ Φ_λ(B, w, t)` for all `0 ≤ B ≤ A_D`):** -/
+theorem normUsqShiftPos_le_matBox {V : Type*} [Fintype V] (lam : ℝ) (hlam : 0 ≤ lam)
+    (D : V → V → Prop) [DecidableRel D]
+    (B : V → V → ℝ) (hB : ∀ u v : V, 0 ≤ B u v ∧ B u v ≤ adjMat D u v)
+    (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) (t : ℝ) :
+    normUsqShiftPos lam D w t ≤ normUsqShiftMat lam B w t := by
+  unfold normUsqShiftPos normUsqShiftMat
+  have hle : (∑ u : V, (max (t - lam * ∑ v ∈ outN D u, w v) 0) ^ 2) ≤
+      ∑ u : V, (t - lam * matVec B w u) ^ 2 := by
+    refine Finset.sum_le_sum fun u _ => ?_
+    have hmv : matVec B w u ≤ ∑ v ∈ outN D u, w v := by
+      rw [← matVec_adjMat_eq_outN D w u]
+      exact Finset.sum_le_sum fun v _ => mul_le_mul_of_nonneg_right (hB u v).2 (hw v)
+    have harg : t - lam * ∑ v ∈ outN D u, w v ≤ t - lam * matVec B w u := by nlinarith
+    by_cases h : 0 ≤ t - lam * ∑ v ∈ outN D u, w v
+    · rw [max_eq_left h]
+      nlinarith
+    · rw [max_eq_right (le_of_not_ge h), zero_pow (by decide)]
+      exact sq_nonneg _
+  linarith
+
+/-- **Exact Constructive Fractional-Box Attainment (`Φ_λ^+(D, w, t) = min_{0 ≤ B ≤ A_D} Φ_λ(B, w, t)`):**
+    For `λ > 0`, `w ≥ 0`, `t ≥ 0`, row-rescaling every truncated row to hit `t / λ` produces an
+    explicit `0 ≤ B ≤ A_D` attaining `normUsqShiftMat lam B w t = normUsqShiftPos lam D w t`. -/
+theorem normUsqShiftPos_eq_matBox_attained {V : Type*} [Fintype V] (lam : ℝ) (hlam : 0 < lam)
+    (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (_hw : ∀ v, 0 ≤ w v) (t : ℝ) (ht : 0 ≤ t) :
+    ∃ B : V → V → ℝ, (∀ u v : V, 0 ≤ B u v ∧ B u v ≤ adjMat D u v) ∧
+      normUsqShiftMat lam B w t = normUsqShiftPos lam D w t := by
+  let scale : V → ℝ := fun u =>
+    if t < lam * ∑ v ∈ outN D u, w v then t / (lam * ∑ v ∈ outN D u, w v) else 1
+  let B : V → V → ℝ := fun u v => scale u * adjMat D u v
+  refine ⟨B, ?_, ?_⟩
+  · intro u v
+    have hA_nn : 0 ≤ adjMat D u v := by unfold adjMat; split_ifs <;> norm_num
+    have hs_bounds : 0 ≤ scale u ∧ scale u ≤ 1 := by
+      dsimp only [scale]
+      split_ifs with hlt
+      · have hden_pos : 0 < lam * ∑ v ∈ outN D u, w v := lt_of_le_of_lt ht hlt
+        exact ⟨div_nonneg ht hden_pos.le, (div_le_one hden_pos).mpr hlt.le⟩
+      · exact ⟨zero_le_one, le_rfl⟩
+    exact ⟨mul_nonneg hs_bounds.1 hA_nn, by nlinarith [hs_bounds.2, hA_nn]⟩
+  · unfold normUsqShiftMat normUsqShiftPos
+    have hsum : (∑ u : V, (t - lam * matVec B w u) ^ 2) =
+        ∑ u : V, (max (t - lam * ∑ v ∈ outN D u, w v) 0) ^ 2 := by
+      refine Finset.sum_congr rfl fun u _ => ?_
+      have hmv : matVec B w u = scale u * ∑ v ∈ outN D u, w v := by
+        rw [← matVec_adjMat_eq_outN D w u]
+        unfold matVec B
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl fun v _ => by ring
+      rw [hmv]
+      dsimp only [scale]
+      split_ifs with hlt
+      · have hden_ne : lam * ∑ v ∈ outN D u, w v ≠ 0 := ne_of_gt (lt_of_le_of_lt ht hlt)
+        have hsum_ne : ∑ v ∈ outN D u, w v ≠ 0 := right_ne_zero_of_mul hden_ne
+        have hmul : lam * (t / (lam * ∑ v ∈ outN D u, w v) * ∑ v ∈ outN D u, w v) = t := by
+          field_simp [ne_of_gt hlam, hsum_ne]
+        rw [hmul, sub_self, max_eq_right (by linarith)]
+      · rw [one_mul, max_eq_left (by linarith)]
+    rw [hsum]
+
+private theorem normUsqShiftMat_of_weighted_arc_le {V : Type*} [Fintype V] [Nonempty V]
+    (lam : ℝ) (hlam : 0 ≤ lam) (B : V → V → ℝ) (hB_nn : ∀ u v : V, 0 ≤ B u v)
+    (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) (t : ℝ)
+    (harc : lam * (∑ u : V, w u * matVec B w u) ≤ (∑ u : V, w u) ^ 2 - ∑ u : V, (w u) ^ 2) :
+    0 ≤ normUsqShiftMat lam B w t := by
+  let W : ℝ := ∑ u : V, w u
+  let S2 : ℝ := ∑ u : V, (w u) ^ 2
+  have hS2_le : S2 ≤ W ^ 2 := sum_sq_le_sq_sum_of_nonneg w hw
+  have hW_nn : 0 ≤ W := Finset.sum_nonneg fun u _ => hw u
+  have hmv_nn : ∀ u : V, 0 ≤ matVec B w u := fun u =>
+    Finset.sum_nonneg fun v _ => mul_nonneg (hB_nn u v) (hw v)
+  by_cases ht0 : t ≤ 0
+  · have hterm : ∀ u : V, t ^ 2 ≤ (t - lam * matVec B w u) ^ 2 := fun u => by
+      have hqa : 0 ≤ lam * matVec B w u := mul_nonneg hlam (hmv_nn u)
+      nlinarith only [ht0, hqa]
+    let v0 : V := Classical.arbitrary V
+    have hsum : t ^ 2 ≤ ∑ u : V, (t - lam * matVec B w u) ^ 2 :=
+      le_trans (hterm v0)
+        (Finset.single_le_sum (f := fun u => (t - lam * matVec B w u) ^ 2)
+          (fun u _ => sq_nonneg _) (Finset.mem_univ v0))
+    unfold normUsqShiftMat
+    change 0 ≤ (∑ u : V, (t - lam * matVec B w u) ^ 2) - t ^ 2 + W ^ 2 - S2
+    linarith
+  push Not at ht0
+  by_cases htW : W ≤ t
+  · let c : ℝ := t - W
+    have hc : 0 ≤ c := by dsimp only [c]; linarith
+    let g : V → ℝ := fun u => W - w u - lam * matVec B w u
+    have hrew : ∀ u : V, t - lam * matVec B w u = w u + (g u + c) := fun u => by
+      dsimp only [c, g]; ring
+    have hwg : (∑ u : V, w u * g u) = W ^ 2 - S2 - lam * ∑ u : V, w u * matVec B w u := by
+      have hterm : ∀ u : V, w u * g u = W * w u - (w u) ^ 2 - lam * (w u * matVec B w u) :=
+        fun u => by dsimp only [g]; ring
+      simp_rw [hterm, Finset.sum_sub_distrib, ← Finset.mul_sum]
+      change W * W - S2 - _ = _
+      ring
+    have hwg_nn : 0 ≤ ∑ u : V, w u * g u := by rw [hwg]; linarith
+    have hid : normUsqShiftMat lam B w t =
+        2 * (∑ u : V, w u * g u) + (∑ u : V, (g u + c) ^ 2) - c ^ 2 := by
+      unfold normUsqShiftMat
+      have hsq : ∀ u : V, (t - lam * matVec B w u) ^ 2 =
+          (w u) ^ 2 + 2 * (w u * g u) + 2 * c * w u + (g u + c) ^ 2 := fun u => by
+        rw [hrew u]; ring
+      simp_rw [hsq, Finset.sum_add_distrib, ← Finset.mul_sum]
+      change (S2 + 2 * ∑ u : V, w u * g u + 2 * c * W + ∑ u : V, (g u + c) ^ 2) -
+          t ^ 2 + W ^ 2 - S2 = _
+      have ht_eq : t = W + c := by dsimp only [c]; ring
+      rw [ht_eq]; ring
+    have hex : ∃ j : V, c ^ 2 ≤ (g j + c) ^ 2 := by
+      by_contra hno
+      push Not at hno
+      have hneg : ∀ u : V, g u < 0 := fun u => by
+        by_contra hu; push Not at hu
+        exact (hno u).not_ge (by nlinarith only [hc, hu])
+      have hw0 : ∀ u : V, w u = 0 := fun u => by
+        by_contra hu
+        have hwp : 0 < w u := lt_of_le_of_ne (hw u) (Ne.symm hu)
+        have hlt : (∑ v : V, w v * g v) < 0 :=
+          (Finset.sum_lt_sum (s := Finset.univ) (f := fun v => w v * g v) (g := fun _ => (0 : ℝ))
+            (fun v _ => mul_nonpos_of_nonneg_of_nonpos (hw v) (hneg v).le)
+            ⟨u, Finset.mem_univ u, mul_neg_of_pos_of_neg hwp (hneg u)⟩).trans_eq (by simp)
+        linarith
+      let v0 : V := Classical.arbitrary V
+      have hg0 : g v0 = 0 := by
+        dsimp only [g, W, matVec]
+        simp [hw0]
+      linarith [hneg v0]
+    obtain ⟨j, hj⟩ := hex
+    have hsum_gc : c ^ 2 ≤ ∑ u : V, (g u + c) ^ 2 :=
+      le_trans hj (Finset.single_le_sum (fun u _ => sq_nonneg (g u + c)) (Finset.mem_univ j))
+    rw [hid]; linarith
+  push Not at htW
+  by_cases hgap : S2 ≤ W ^ 2 - t ^ 2
+  · unfold normUsqShiftMat
+    have hsq_nn : 0 ≤ ∑ u : V, (t - lam * matVec B w u) ^ 2 :=
+      Finset.sum_nonneg fun _ _ => sq_nonneg _
+    change 0 ≤ (∑ u : V, (t - lam * matVec B w u) ^ 2) - t ^ 2 + W ^ 2 - S2
+    linarith
+  push Not at hgap
+  have hW2t2_pos : 0 < W ^ 2 - t ^ 2 := by nlinarith only [ht0, htW]
+  have hS2_pos : 0 < S2 := by linarith
+  have hdot : S2 - W * (W - t) ≤ ∑ u : V, w u * (t - lam * matVec B w u) := by
+    have hterm : ∀ u : V, w u * (t - lam * matVec B w u) =
+        t * w u - lam * (w u * matVec B w u) := fun u => by ring
+    simp_rw [hterm, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    change S2 - W * (W - t) ≤ t * W - lam * ∑ u : V, w u * matVec B w u
+    linarith
+  have hlhs_pos : 0 < S2 - W * (W - t) := by nlinarith only [ht0, htW, hgap]
+  have hcs := sq_sum_mul_le_sum_sq_mul_sum_sq w (fun u => t - lam * matVec B w u)
+  have hsq_le : (S2 - W * (W - t)) ^ 2 ≤ (∑ u : V, w u * (t - lam * matVec B w u)) ^ 2 := by
+    nlinarith only [hlhs_pos, hdot]
+  have halg : (S2 - W * (W - t)) ^ 2 = S2 * (S2 - (W ^ 2 - t ^ 2)) + (W - t) ^ 2 * (W ^ 2 - S2) := by
+    ring
+  have hextra : 0 ≤ (W - t) ^ 2 * (W ^ 2 - S2) := mul_nonneg (sq_nonneg _) (by linarith)
+  have hprod_le : S2 * (S2 - (W ^ 2 - t ^ 2)) ≤ S2 * (∑ u : V, (t - lam * matVec B w u) ^ 2) := by
+    linarith
+  have hfinal : S2 - (W ^ 2 - t ^ 2) ≤ ∑ u : V, (t - lam * matVec B w u) ^ 2 := by
+    nlinarith only [hS2_pos, hprod_le]
+  unfold normUsqShiftMat
+  change 0 ≤ (∑ u : V, (t - lam * matVec B w u) ^ 2) - t ^ 2 + W ^ 2 - S2
+  linarith
+
+/-- **Unconditional Fractional Oriented-Graph `Φ₂ ≥ 0` (`B ∈ matBox D`):**
+    For EVERY oriented graph `D`, EVERY fractional subgraph `0 ≤ B ≤ A_D`, EVERY `w ≥ 0`,
+    and EVERY `t ∈ ℝ`, `0 ≤ normUsqShiftMat 2 B w t`. -/
+theorem normUsqShiftMat_q2_nonneg_of_matBox {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
+    (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 2)
+    (B : V → V → ℝ) (hB : ∀ u v : V, 0 ≤ B u v ∧ B u v ≤ adjMat D u v)
+    (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) (t : ℝ) :
+    0 ≤ normUsqShiftMat 2 B w t := by
+  have hirr : ∀ u : V, ¬ D u u := fun u h => hf 1 (by decide) (by decide) u ⟨u, h, rfl⟩
+  have hasym : ∀ u v : V, D u v → ¬ D v u := fun u v h1 h2 =>
+    hf 2 (by decide) (by decide) u ⟨v, h1, u, h2, rfl⟩
+  refine normUsqShiftMat_of_weighted_arc_le 2 (by norm_num) B (fun u v => (hB u v).1) w hw t ?_
+  have hpair : ∀ u v : V, (B u v + B v u) * (w u * w v) ≤ (if u = v then 0 else w u * w v) := by
+    intro u v
+    by_cases huv : u = v
+    · subst huv
+      have h0 : adjMat D u u = 0 := by simp [adjMat, hirr u]
+      have hBuu : B u u = 0 := le_antisymm (by linarith [(hB u u).2]) (hB u u).1
+      simp [hBuu]
+    · simp only [huv, ↓reduceIte]
+      have hsum1 : adjMat D u v + adjMat D v u ≤ 1 := by
+        unfold adjMat
+        by_cases h1 : D u v
+        · simp [h1, hasym u v h1]
+        · by_cases h2 : D v u <;> simp [h1, h2]
+      have hBsum : B u v + B v u ≤ 1 := by linarith [(hB u v).2, (hB v u).2, hsum1]
+      nlinarith [mul_nonneg (hw u) (hw v)]
+  have h1 : (∑ u : V, w u * matVec B w u) = ∑ u : V, ∑ v : V, B u v * (w u * w v) := by
+    refine Finset.sum_congr rfl fun u _ => ?_
+    unfold matVec; rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun v _ => by ring
+  have h2 : (∑ u : V, ∑ v : V, B v u * (w u * w v)) = ∑ u : V, ∑ v : V, B u v * (w u * w v) := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => by ring
+  have h2sum : 2 * (∑ u : V, w u * matVec B w u) =
+      ∑ u : V, ∑ v : V, (B u v + B v u) * (w u * w v) := by
+    rw [h1, two_mul]
+    conv_lhs => arg 2; rw [← h2]
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun u _ => ?_
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun v _ => by ring
+  have hW2 : (∑ u : V, w u) ^ 2 - ∑ u : V, (w u) ^ 2 =
+      ∑ u : V, ∑ v : V, if u = v then 0 else w u * w v := by
+    have hsq : (∑ u : V, w u) ^ 2 = ∑ u : V, ∑ v : V, w u * w v := by
+      rw [sq, Finset.sum_mul]
+      exact Finset.sum_congr rfl fun u _ => Finset.mul_sum _ _ _
+    have hdiag : (∑ u : V, (w u) ^ 2) = ∑ u : V, ∑ v : V, if u = v then w u * w v else 0 := by
+      refine Finset.sum_congr rfl fun u _ => by simp [sq]
+    rw [hsq, hdiag, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun u _ => ?_
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun v _ => by split_ifs <;> ring
+  rw [h2sum, hW2]
+  exact Finset.sum_le_sum fun u _ => Finset.sum_le_sum fun v _ => hpair u v
+
+/-- **Unconditional Truncated `Φ₂^+ ≥ 0` on Every Oriented Graph (All `w ≥ 0`, All `t ≥ 0`):** -/
+theorem normUsqShiftPos_q2_nonneg {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
+    (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 2)
+    (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) (t : ℝ) (ht : 0 ≤ t) :
+    0 ≤ normUsqShiftPos 2 D w t := by
+  obtain ⟨B, hB, hEq⟩ := normUsqShiftPos_eq_matBox_attained 2 (by norm_num) D w hw t ht
+  rw [← hEq]
+  exact normUsqShiftMat_q2_nonneg_of_matBox D hf B hB w hw t
+
+/-- **Support Monotonicity of `Φ_λ^+`:** dropping zero-weight vertices only decreases `Φ_λ^+`. -/
+theorem normUsqShiftPos_support_monotone {V : Type*} [Fintype V] [DecidableEq V] (lam : ℝ)
+    (D : V → V → Prop) [DecidableRel D] (S : Finset V) (w : V → ℝ)
+    (hsupp : ∀ v, v ∉ S → w v = 0) (t : ℝ) :
+    normUsqShiftPos lam (fun u v : {x // x ∈ S} => D u.1 v.1) (fun u => w u.1) t ≤
+      normUsqShiftPos lam D w t := by
+  classical
+  let Ds : {x // x ∈ S} → {x // x ∈ S} → Prop := fun u v => D u.1 v.1
+  let ws : {x // x ∈ S} → ℝ := fun u => w u.1
+  have hsum_sub : ∀ f : V → ℝ, (∀ v, v ∉ S → f v = 0) →
+      (∑ u : {x // x ∈ S}, f u.1) = ∑ v : V, f v := fun f hf => by
+    rw [Finset.univ_eq_attach, Finset.sum_attach (s := S) (f := f)]
+    exact Finset.sum_subset (Finset.subset_univ S) (fun v _ hvS => hf v hvS)
+  have hW_eq : (∑ u : {x // x ∈ S}, ws u) = ∑ v : V, w v := hsum_sub w hsupp
+  have hS2_eq : (∑ u : {x // x ∈ S}, (ws u) ^ 2) = ∑ v : V, (w v) ^ 2 :=
+    hsum_sub (fun v => (w v) ^ 2) (fun v hv => by rw [hsupp v hv]; ring)
+  have hout_eq : ∀ u : {x // x ∈ S}, (∑ v ∈ outN Ds u, ws v) = ∑ v ∈ outN D u.1, w v := fun u => by
+    rw [sum_outN_eq Ds u ws, sum_outN_eq D u.1 w]
+    exact hsum_sub (fun v => if D u.1 v then w v else 0) (fun v hv => by simp [hsupp v hv])
+  have hsq_le : (∑ u : {x // x ∈ S}, (max (t - lam * ∑ v ∈ outN Ds u, ws v) 0) ^ 2) ≤
+      ∑ u : V, (max (t - lam * ∑ v ∈ outN D u, w v) 0) ^ 2 := by
+    simp_rw [hout_eq]
+    rw [Finset.univ_eq_attach,
+      Finset.sum_attach (s := S) (f := fun u => (max (t - lam * ∑ v ∈ outN D u, w v) 0) ^ 2)]
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ S) (fun _ _ _ => sq_nonneg _)
+  unfold normUsqShiftPos
+  change (∑ u : {x // x ∈ S}, (max (t - lam * ∑ v ∈ outN Ds u, ws v) 0) ^ 2) - t ^ 2 +
+      (∑ u : {x // x ∈ S}, ws u) ^ 2 - (∑ u : {x // x ∈ S}, (ws u) ^ 2) ≤ _
+  rw [hW_eq, hS2_eq]
+  linarith
+
+/-- **Modular Substitution Inequality for `Φ_λ^+` (All `λ ≥ 0`, All Loopless Bases):** -/
+theorem normUsqShiftPos_subst_ge {V₀ U : Type*} [Fintype V₀] [DecidableEq V₀]
+    [Fintype U] [DecidableEq U] (lam : ℝ) (hlam : 0 ≤ lam)
+    (D₀ : V₀ → V₀ → Prop) [DecidableRel D₀] (x₀ : V₀) (hirr_x₀ : ¬ D₀ x₀ x₀)
+    (H : U → U → Prop) [DecidableRel H]
+    (w : ({u : V₀ // u ≠ x₀} ⊕ U) → ℝ) (hw : ∀ z, 0 ≤ w z) (t : ℝ) :
+    normUsqShiftPos lam D₀ (substWeight x₀ w) t +
+      normUsqShiftPos lam H (fun a => w (Sum.inr a))
+        (max (t - lam * ∑ y ∈ outN D₀ x₀, substWeight x₀ w y) 0) ≤
+      normUsqShiftPos lam (substAdj D₀ x₀ H) w t := by
+  classical
+  let D := substAdj D₀ x₀ H
+  let w₀ := substWeight x₀ w
+  let wH : U → ℝ := fun a => w (Sum.inr a)
+  let WH : ℝ := ∑ a : U, wH a
+  let tH : ℝ := t - lam * ∑ y ∈ outN D₀ x₀, w₀ y
+  have hw₀_x : w₀ x₀ = WH := by simp [w₀, substWeight, WH, wH]
+  have hw₀_ne : ∀ u : {u : V₀ // u ≠ x₀}, w₀ u.1 = w (Sum.inl u) := fun u => by
+    simp [w₀, substWeight, u.2]
+  have hout_inl : ∀ u : {u : V₀ // u ≠ x₀},
+      (∑ y ∈ outN D (Sum.inl u), w y) = ∑ y ∈ outN D₀ u.1, w₀ y := fun u => by
+    rw [sum_outN_eq D, sum_outN_eq D₀, Fintype.sum_sum_type,
+      ← sum_ne_add_at x₀ (fun v => if D₀ u.1 v then w₀ v else 0)]
+    dsimp only [D, substAdj]
+    congr 1
+    · refine Finset.sum_congr rfl fun v _ => by rw [hw₀_ne v]
+    · by_cases hux : D₀ u.1 x₀
+      · simp [hux, hw₀_x, WH, wH]
+      · simp [hux]
+  have hout_inr : ∀ a : U,
+      (∑ y ∈ outN D (Sum.inr a), w y) =
+        (∑ y ∈ outN D₀ x₀, w₀ y) + ∑ b ∈ outN H a, wH b := fun a => by
+    rw [sum_outN_eq D, sum_outN_eq D₀, sum_outN_eq H, Fintype.sum_sum_type]
+    dsimp only [D, substAdj]
+    congr 1
+    rw [← sum_ne_add_at x₀ (fun v => if D₀ x₀ v then w₀ v else 0)]
+    simp only [hirr_x₀, ↓reduceIte, add_zero]
+    refine Finset.sum_congr rfl fun v _ => by rw [hw₀_ne v]
+  have hW_eq : (∑ u : {u : V₀ // u ≠ x₀} ⊕ U, w u) = ∑ v : V₀, w₀ v := by
+    rw [Fintype.sum_sum_type, ← sum_ne_add_at x₀ w₀, hw₀_x]
+    congr 1; exact Finset.sum_congr rfl fun u _ => (hw₀_ne u).symm
+  have hW2_eq : (∑ u : {u : V₀ // u ≠ x₀} ⊕ U, (w u) ^ 2) =
+      (∑ v : V₀, (w₀ v) ^ 2) - WH ^ 2 + ∑ a : U, (wH a) ^ 2 := by
+    rw [Fintype.sum_sum_type, ← sum_ne_add_at x₀ (fun v => (w₀ v) ^ 2), hw₀_x]
+    have h1 : (∑ u : {u : V₀ // u ≠ x₀}, (w (Sum.inl u)) ^ 2) =
+        ∑ u : {u : V₀ // u ≠ x₀}, (w₀ u.1) ^ 2 :=
+      Finset.sum_congr rfl fun u _ => by rw [hw₀_ne u]
+    rw [h1]; dsimp only [wH]; ring
+  have hterm_inr : ∀ a : U,
+      (max (max tH 0 - lam * ∑ b ∈ outN H a, wH b) 0) ^ 2 =
+        (max (t - lam * ∑ y ∈ outN D (Sum.inr a), w y) 0) ^ 2 := fun a => by
+    rw [hout_inr a]
+    have hnn : 0 ≤ lam * ∑ b ∈ outN H a, wH b :=
+      mul_nonneg hlam (Finset.sum_nonneg fun b _ => hw (Sum.inr b))
+    by_cases htH : 0 ≤ tH
+    · rw [max_eq_left htH]
+      have heq : tH - lam * ∑ b ∈ outN H a, wH b =
+          t - lam * ((∑ y ∈ outN D₀ x₀, w₀ y) + ∑ b ∈ outN H a, wH b) := by
+        dsimp only [tH]; ring
+      rw [heq]
+    · push Not at htH
+      rw [max_eq_right htH.le]
+      have h1 : 0 - lam * ∑ b ∈ outN H a, wH b ≤ 0 := by linarith
+      have h2 : t - lam * ((∑ y ∈ outN D₀ x₀, w₀ y) + ∑ b ∈ outN H a, wH b) ≤ 0 := by
+        dsimp only [tH] at htH; linarith
+      rw [max_eq_right h1, max_eq_right h2]
+  have hsq_eq : (∑ u : {u : V₀ // u ≠ x₀} ⊕ U, (max (t - lam * ∑ v ∈ outN D u, w v) 0) ^ 2) =
+      (∑ v : V₀, (max (t - lam * ∑ y ∈ outN D₀ v, w₀ y) 0) ^ 2) - (max tH 0) ^ 2 +
+      ∑ a : U, (max (max tH 0 - lam * ∑ b ∈ outN H a, wH b) 0) ^ 2 := by
+    rw [Fintype.sum_sum_type,
+      ← sum_ne_add_at x₀ (fun v => (max (t - lam * ∑ y ∈ outN D₀ v, w₀ y) 0) ^ 2)]
+    have h1 : (∑ u : {u : V₀ // u ≠ x₀}, (max (t - lam * ∑ v ∈ outN D (Sum.inl u), w v) 0) ^ 2) =
+        ∑ u : {u : V₀ // u ≠ x₀}, (max (t - lam * ∑ y ∈ outN D₀ u.1, w₀ y) 0) ^ 2 :=
+      Finset.sum_congr rfl fun u _ => by rw [hout_inl u]
+    have h2 : (∑ a : U, (max (t - lam * ∑ v ∈ outN D (Sum.inr a), w v) 0) ^ 2) =
+        ∑ a : U, (max (max tH 0 - lam * ∑ b ∈ outN H a, wH b) 0) ^ 2 :=
+      Finset.sum_congr rfl fun a _ => (hterm_inr a).symm
+    rw [h1, h2]; dsimp only [tH]; ring
+  unfold normUsqShiftPos
+  change _ ≤ (∑ u : {u : V₀ // u ≠ x₀} ⊕ U, (max (t - lam * ∑ v ∈ outN D u, w v) 0) ^ 2) - t ^ 2 +
+      (∑ u : {u : V₀ // u ≠ x₀} ⊕ U, w u) ^ 2 - (∑ u : {u : V₀ // u ≠ x₀} ⊕ U, (w u) ^ 2)
+  rw [hsq_eq, hW_eq, hW2_eq]
+  dsimp only [w₀, wH, WH, tH]
+  linarith
+
+/-- **Exact Reverse-Duality Identity for `Φ_λ^+`:**
+    Whenever `w ≥ 0` (`∑ w = 1`), `r_u = max(t - λ (A w)_u, 0)` satisfies `∑ r = t`,
+    `∀ v, λ (Aᵀ r)_v + w_v = 1 + ε`, and `Φ_λ^+(D, w, t) = -ε`, then on the reversed digraph `Dᵀ`,
+    `Φ_λ^+(Dᵀ, r, 1 + ε) = -ε (1 + ε)`. -/
+theorem normUsqShiftPos_reverse_duality {V : Type*} [Fintype V] (lam : ℝ)
+    (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) (hw1 : ∑ u : V, w u = 1)
+    (t ε : ℝ)
+    (hr_sum : ∑ u : V, max (t - lam * ∑ v ∈ outN D u, w v) 0 = t)
+    (hKKT : ∀ v : V, lam * (∑ u ∈ outN (revAdj D) v, max (t - lam * ∑ z ∈ outN D u, w z) 0) +
+      w v = 1 + ε)
+    (hval : normUsqShiftPos lam D w t = -ε) :
+    normUsqShiftPos lam (revAdj D) (fun u => max (t - lam * ∑ v ∈ outN D u, w v) 0) (1 + ε) =
+      -ε * (1 + ε) := by
+  let r : V → ℝ := fun u => max (t - lam * ∑ v ∈ outN D u, w v) 0
+  have hrev_term : ∀ v : V,
+      max ((1 + ε) - lam * ∑ u ∈ outN (revAdj D) v, r u) 0 = w v := fun v => by
+    have hv := hKKT v
+    have hdiff : (1 + ε) - lam * ∑ u ∈ outN (revAdj D) v, r u = w v := by
+      dsimp only [r]; linarith
+    rw [hdiff, max_eq_left (hw v)]
+  unfold normUsqShiftPos at hval ⊢
+  change (∑ v : V, (max ((1 + ε) - lam * ∑ u ∈ outN (revAdj D) v, r u) 0) ^ 2) - (1 + ε) ^ 2 +
+      (∑ u : V, r u) ^ 2 - ∑ u : V, (r u) ^ 2 = -ε * (1 + ε)
+  simp_rw [hrev_term]
+  rw [hr_sum]
+  change (∑ u : V, (r u) ^ 2) - t ^ 2 + (∑ u : V, w u) ^ 2 - ∑ u : V, (w u) ^ 2 = -ε at hval
+  rw [hw1, one_pow] at hval
+  linarith
+
+/-- **Exact Transpose Identity for the `(n + 1)`-Dimensional Lift (`C_λ(D)ᵀ = C_λ(Dᵀ)`):** -/
+theorem liftMatR_transpose_eq_revAdj {V : Type*} (lam : ℝ)
+    (D : V → V → Prop) [DecidableRel D] (o p : Option V) :
+    liftMatR lam D p o = liftMatR lam (revAdj D) o p := by
+  cases o with
+  | none => cases p <;> rfl
+  | some a =>
+    cases p with
+    | none => rfl
+    | some b => by_cases h : D b a <;> simp [liftMatR, adjMat, revAdj, h]
+
+/-- **Exact `(n + 1)`-Dimensional Factorization for Real-Parameter `normUsqShiftR`:** -/
+theorem normUsqShiftR_eq_liftMatR_sq_sub {V : Type*} [Fintype V] (lam : ℝ)
+    (D : V → V → Prop) [DecidableRel D] (z : Option V → ℝ) :
+    normUsqShiftR lam D (fun u => z (some u)) (z none) =
+      (∑ o : Option V, (matVec (liftMatR lam D) z o) ^ 2) - ∑ o : Option V, (z o) ^ 2 := by
+  have hsome : ∀ u : V, matVec (liftMatR lam D) z (some u) =
+      z none - lam * ∑ v ∈ outN D u, z (some v) := fun u => by
+    unfold matVec
+    rw [Fintype.sum_option]
+    dsimp only [liftMatR]
+    rw [one_mul, sum_outN_eq D u (fun v => z (some v))]
+    have hpt : ∀ v : V, -lam * adjMat D u v * z (some v) =
+        -lam * (if D u v then z (some v) else 0) := fun v => by
+      unfold adjMat; split_ifs <;> ring
+    simp_rw [hpt, ← Finset.mul_sum]
+    ring
+  have hnone : matVec (liftMatR lam D) z none = ∑ v : V, z (some v) := by
+    unfold matVec
+    rw [Fintype.sum_option]
+    dsimp only [liftMatR]
+    simp
+  rw [Fintype.sum_option, Fintype.sum_option, hnone]
+  simp_rw [hsome]
+  unfold normUsqShiftR
+  ring
+
+private lemma exists_liftR_contraction_inv {V : Type*} [Fintype V] [DecidableEq V]
+    (lam : ℝ) (D : V → V → Prop) [DecidableRel D]
+    (hpsd : ∀ (w : V → ℝ) (t : ℝ), 0 ≤ normUsqShiftR lam D w t) :
+    ∃ U : Option V → Option V → ℝ,
+      (∀ y : Option V → ℝ,
+        (∑ o : Option V, (∑ p : Option V, U o p * y p) ^ 2) ≤ ∑ p : Option V, (y p) ^ 2) ∧
+      (∀ o p : Option V, (∑ a : Option V, U o a * liftMatR lam D a p) = if o = p then 1 else 0) ∧
+      (∀ o p : Option V, (∑ a : Option V, liftMatR lam D o a * U a p) = if o = p then 1 else 0) := by
+  have hnorm_ge : ∀ z : Option V → ℝ,
+      (∑ o : Option V, (z o) ^ 2) ≤ ∑ o : Option V, (matVec (liftMatR lam D) z o) ^ 2 := fun z => by
+    have h := hpsd (fun u => z (some u)) (z none)
+    rw [normUsqShiftR_eq_liftMatR_sq_sub lam D z] at h
+    linarith
+  let L : (Option V → ℝ) →ₗ[ℝ] (Option V → ℝ) :=
+    { toFun := matVec (liftMatR lam D)
+      map_add' := fun a b => funext fun o => by
+        dsimp only [matVec, Pi.add_apply]; simp_rw [mul_add, Finset.sum_add_distrib]
+      map_smul' := fun c a => funext fun o => by
+        dsimp only [matVec, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+        rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun p _ => by ring }
+  have hL_inj : Function.Injective L := by
+    rw [injective_iff_map_eq_zero]
+    intro z hz
+    have h0 : (∑ o : Option V, (matVec (liftMatR lam D) z o) ^ 2) = 0 := by
+      refine Finset.sum_eq_zero fun o _ => ?_
+      have ho : matVec (liftMatR lam D) z o = 0 := congrFun hz o
+      rw [ho]; ring
+    have hsq0 : (∑ o : Option V, (z o) ^ 2) = 0 :=
+      le_antisymm ((hnorm_ge z).trans_eq h0) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+    funext o
+    exact sq_eq_zero_iff.mp
+      ((Finset.sum_eq_zero_iff_of_nonneg fun _ _ => sq_nonneg _).mp hsq0 o (Finset.mem_univ o))
+  have hL_surj : Function.Surjective L := LinearMap.injective_iff_surjective.mp hL_inj
+  let e : (Option V → ℝ) ≃ₗ[ℝ] (Option V → ℝ) := LinearEquiv.ofBijective L ⟨hL_inj, hL_surj⟩
+  let U : Option V → Option V → ℝ := fun o a => e.symm (Pi.single a (1 : ℝ)) o
+  have hUy : ∀ y : Option V → ℝ, ∀ o : Option V, (∑ a : Option V, U o a * y a) = e.symm y o := by
+    intro y o
+    have hy_decomp : y = ∑ a : Option V, y a • Pi.single a (1 : ℝ) := by
+      funext b; simp [Finset.sum_apply, Pi.single_apply]
+    have hsymm : e.symm y = ∑ a : Option V, y a • e.symm (Pi.single a (1 : ℝ)) := by
+      conv_lhs => rw [hy_decomp]
+      rw [map_sum]
+      exact Finset.sum_congr rfl fun a _ => map_smul e.symm (y a) _
+    rw [hsymm, Finset.sum_apply]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    simp only [Pi.smul_apply, smul_eq_mul, U]; ring
+  refine ⟨U, ?_, ?_, ?_⟩
+  · intro y
+    have h1 : (∑ o : Option V, (∑ a : Option V, U o a * y a) ^ 2) = ∑ o : Option V, (e.symm y o) ^ 2 :=
+      Finset.sum_congr rfl fun o _ => by rw [hUy y o]
+    have h2 : (∑ o : Option V, (matVec (liftMatR lam D) (e.symm y) o) ^ 2) = ∑ o : Option V, (y o) ^ 2 :=
+      Finset.sum_congr rfl fun o _ => by
+        have he : matVec (liftMatR lam D) (e.symm y) o = y o := congrFun (e.apply_symm_apply y) o
+        rw [he]
+    rw [h1, ← h2]
+    exact hnorm_ge (e.symm y)
+  · intro o p
+    have hcol : ∀ a : Option V, liftMatR lam D a p = L (Pi.single p (1 : ℝ)) a := fun a => by
+      change liftMatR lam D a p = ∑ b : Option V, liftMatR lam D a b * (Pi.single p (1 : ℝ) : Option V → ℝ) b
+      simp [Pi.single_apply]
+    have hlhs : (∑ a : Option V, U o a * liftMatR lam D a p) = e.symm (e (Pi.single p (1 : ℝ))) o := by
+      simp_rw [hcol]; exact hUy (L (Pi.single p (1 : ℝ))) o
+    rw [hlhs, e.symm_apply_apply]; simp [Pi.single_apply]
+  · intro o p
+    have hright : (∑ a : Option V, liftMatR lam D o a * U a p) = e (e.symm (Pi.single p (1 : ℝ))) o := rfl
+    rw [hright, e.apply_symm_apply]; simp [Pi.single_apply]
+
+/-- **Exact Singular-Value Reverse-PSD Symmetry (`M̃_{Φ_λ}(D) ⪰ 0 ↔ M̃_{Φ_λ}(Dᵀ) ⪰ 0`):**
+    Because `C_λ(D)ᵀ = C_λ(Dᵀ)` is a finite square operator, `‖C_λ(D) z‖₂ ≥ ‖z‖₂` for all `z`
+    iff `‖C_λ(Dᵀ) z‖₂ ≥ ‖z‖₂` for all `z`. -/
+theorem normUsqShiftR_psd_iff_revAdj {V : Type*} [Fintype V] [DecidableEq V] (lam : ℝ)
+    (D : V → V → Prop) [DecidableRel D] :
+    (∀ (w : V → ℝ) (t : ℝ), 0 ≤ normUsqShiftR lam D w t) ↔
+      (∀ (w : V → ℝ) (t : ℝ), 0 ≤ normUsqShiftR lam (revAdj D) w t) := by
+  have himp : ∀ (G : V → V → Prop) [DecidableRel G],
+      (∀ (w : V → ℝ) (t : ℝ), 0 ≤ normUsqShiftR lam G w t) →
+      (∀ (w : V → ℝ) (t : ℝ), 0 ≤ normUsqShiftR lam (revAdj G) w t) := by
+    intro G _ hpsd
+    obtain ⟨U, hU_contr, _, hCU⟩ := exists_liftR_contraction_inv lam G hpsd
+    have hUT_contr : ∀ x : Option V → ℝ,
+        (∑ o : Option V, (∑ p : Option V, U p o * x p) ^ 2) ≤ ∑ p : Option V, (x p) ^ 2 := by
+      intro x
+      let y : Option V → ℝ := fun o => ∑ p : Option V, U p o * x p
+      set Y2 : ℝ := ∑ o : Option V, (y o) ^ 2
+      have hY2_nn : 0 ≤ Y2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
+      rcases eq_or_lt_of_le hY2_nn with hY0 | hYpos
+      · exact hY0.symm.trans_le (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+      · have hdot : Y2 = ∑ p : Option V, x p * (∑ o : Option V, U p o * y o) := by
+          dsimp only [Y2]
+          have h1 : (∑ o : Option V, (y o) ^ 2) = ∑ o : Option V, (∑ p : Option V, U p o * x p) * y o :=
+            Finset.sum_congr rfl fun o _ => by dsimp only [y]; ring
+          rw [h1]
+          simp_rw [Finset.sum_mul]
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun p _ => ?_
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl fun o _ => by ring
+        have hcs := sq_sum_mul_le_sum_sq_mul_sum_sq x (fun p => ∑ o : Option V, U p o * y o)
+        rw [← hdot] at hcs
+        have hUy := hU_contr y
+        have hprod : Y2 * Y2 ≤ (∑ p : Option V, (x p) ^ 2) * Y2 := by
+          calc Y2 * Y2 = Y2 ^ 2 := by ring
+            _ ≤ (∑ p : Option V, (x p) ^ 2) * ∑ p : Option V, (∑ o : Option V, U p o * y o) ^ 2 := hcs
+            _ ≤ (∑ p : Option V, (x p) ^ 2) * Y2 :=
+                mul_le_mul_of_nonneg_left hUy (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+        exact le_of_mul_le_mul_right hprod hYpos
+    intro w t
+    let z : Option V → ℝ := fun o => Option.elim o t w
+    have hz_eq : normUsqShiftR lam (revAdj G) w t =
+        (∑ o : Option V, (matVec (liftMatR lam (revAdj G)) z o) ^ 2) - ∑ o : Option V, (z o) ^ 2 := by
+      simpa only [z, Option.elim_some, Option.elim_none] using
+        normUsqShiftR_eq_liftMatR_sq_sub lam (revAdj G) z
+    rw [hz_eq]
+    let x : Option V → ℝ := matVec (liftMatR lam (revAdj G)) z
+    have hrec : ∀ o : Option V, (∑ p : Option V, U p o * x p) = z o := fun o => by
+      dsimp only [x, matVec]
+      simp_rw [Finset.mul_sum]
+      rw [Finset.sum_comm]
+      have hinner : ∀ q : Option V,
+          (∑ p : Option V, U p o * (liftMatR lam (revAdj G) p q * z q)) =
+          (if q = o then 1 else 0) * z q := fun q => by
+        have h1 : (∑ p : Option V, U p o * (liftMatR lam (revAdj G) p q * z q)) =
+            (∑ p : Option V, liftMatR lam G q p * U p o) * z q := by
+          rw [Finset.sum_mul]
+          exact Finset.sum_congr rfl fun p _ => by
+            rw [← liftMatR_transpose_eq_revAdj lam G p q]; ring
+        rw [h1, hCU q o]
+      simp_rw [hinner]
+      simp
+    have hle := hUT_contr x
+    simp_rw [hrec] at hle
+    linarith
+  exact ⟨himp D, fun h => by
+    have hrev : revAdj (revAdj D) = D := rfl
+    have := himp (revAdj D) h
+    simpa only [hrev] using this⟩
+
+/-- **Exact Reverse-PSD Symmetry for Integer `q` (`M̃_{Φ_q}(D) ⪰ 0 ↔ M̃_{Φ_q}(Dᵀ) ⪰ 0`):** -/
+theorem normUsqShift_psd_iff_revAdj {V : Type*} [Fintype V] [DecidableEq V] (q : ℕ)
+    (D : V → V → Prop) [DecidableRel D] :
+    (∀ (w : V → ℝ) (t : ℝ), 0 ≤ normUsqShift q D w t) ↔
+      (∀ (w : V → ℝ) (t : ℝ), 0 ≤ normUsqShift q (revAdj D) w t) :=
+  normUsqShiftR_psd_iff_revAdj (q : ℝ) D
+
+/-- **THE MAXIMAL PURE-PSD CRITICAL OBSTRUCTION (`PurePSDCriticalObstruction q m`):**
+    A prime, strongly connected, **maximally `q`-free** digraph `adj` on `Fin m` (`3 ≤ q < m`)
+    at its exact real critical threshold `q₀ ∈ [2, q)`, carrying:
+    - full fractional hereditary induction `hIH_frac` on all `2 ≤ k < m`,
+    - strictly positive primal/dual weights `w, r > 0` (`∑ w = 1`, `∑ r = t > 0`),
+    - exact coupled zero-defect balance `q₀ A w + r = t 1` and `q₀ Aᵀ r + w = 1`,
+    - **global pure PSD** on BOTH `D` and `Dᵀ` (`0 ≤ Φ_{q₀}(D, z, s)` and `0 ≤ Φ_{q₀}(Dᵀ, z, s)`
+      for ALL signed `z ∈ ℝ^m` and ALL `s ∈ ℝ`, with ZERO SPN matrix `N` and ZERO `μ` defect!).
+    Refuting `PurePSDCriticalObstruction q m` for all `q, m` proves literal `CH.CaccettaHaggkvistConjecture`. -/
+structure PurePSDCriticalObstruction (q m : ℕ) where
+  hq : 3 ≤ q
+  hm : q < m
+  adj : Fin m → Fin m → Prop
+  decAdj : DecidableRel adj
+  hfree : IsQFree adj q
+  hmax : ∀ u v : Fin m, u ≠ v → ¬ adj u v →
+    ¬ IsQFree (fun a b => adj a b ∨ (a = u ∧ b = v)) q
+  hIH_frac : ∀ k : ℕ, 2 ≤ k → k < m → MSubFracCopos q k
+  q₀ : ℝ
+  hq₀_ge : (2 : ℝ) ≤ q₀
+  hq₀_lt : q₀ < (q : ℝ)
+  w : Fin m → ℝ
+  hw_pos : ∀ u : Fin m, 0 < w u
+  hw_sum : ∑ u : Fin m, w u = 1
+  t : ℝ
+  ht_pos : 0 < t
+  r : Fin m → ℝ
+  hr_def : ∀ u : Fin m, r u = t - q₀ * matVec (adjMat adj) w u
+  hr_pos : ∀ u : Fin m, 0 < r u
+  hr_sum : ∑ u : Fin m, r u = t
+  hKKT : ∀ v : Fin m, q₀ * (∑ u : Fin m, adjMat adj u v * r u) + w v = 1
+  hPSD : ∀ (z : Fin m → ℝ) (s : ℝ), 0 ≤ normUsqShiftR q₀ adj z s
+  hPSD_rev : ∀ (z : Fin m → ℝ) (s : ℝ), 0 ≤ normUsqShiftR q₀ (revAdj adj) z s
+  hzero : normUsqShiftR q₀ adj w t = 0
+  hzero_rev : normUsqShiftR q₀ (revAdj adj) r 1 = 0
+
+/-- **Exact Contraction Inverse on `ℝ^{m+1}` at a Pure-PSD Critical Obstruction:**
+    `C_{q₀}(D)` is bijective with Euclidean-contraction inverse `U = C_{q₀}(D)⁻¹`. -/
+theorem PurePSDCriticalObstruction.exists_liftContraction_leftInv {q m : ℕ}
+    (P : PurePSDCriticalObstruction q m) :
+    let _ := P.decAdj
+    ∃ U : Option (Fin m) → Option (Fin m) → ℝ,
+      (∀ y : Option (Fin m) → ℝ,
+        (∑ o : Option (Fin m), (∑ p : Option (Fin m), U o p * y p) ^ 2) ≤
+          ∑ p : Option (Fin m), (y p) ^ 2) ∧
+      (∀ o p : Option (Fin m),
+        (∑ a : Option (Fin m), U o a * liftMatR P.q₀ P.adj a p) = if o = p then 1 else 0) := by
+  let _ := P.decAdj
+  obtain ⟨U, hU, hUC, _⟩ := exists_liftR_contraction_inv P.q₀ P.adj P.hPSD
+  exact ⟨U, hU, hUC⟩
+
+/-- **Maximal `3`-Free Mutual Distance-2 Non-Edge Property:**
+    In any `PurePSDCriticalObstruction 3 m`, every non-edge `{u, v}` (`u ≠ v`, `¬ adj u v`,
+    `¬ adj v u`) has BOTH a directed 2-path `u → z₁ → v` AND a directed 2-path `v → z₂ → u`. -/
+theorem PurePSDCriticalObstruction.nonedge_mutual_dist2_at_q3 {m : ℕ}
+    (P : PurePSDCriticalObstruction 3 m) {u v : Fin m}
+    (huv : u ≠ v) (h1 : ¬ P.adj u v) (h2 : ¬ P.adj v u) :
+    (∃ z₁ : Fin m, P.adj u z₁ ∧ P.adj z₁ v) ∧ (∃ z₂ : Fin m, P.adj v z₂ ∧ P.adj z₂ u) := by
+  have hwalk : ∀ a b : Fin m, a ≠ b → ¬ P.adj a b → ¬ P.adj b a →
+      ∃ z : Fin m, P.adj b z ∧ P.adj z a := by
+    intro a b hab hna hnb
+    have hnotfree := P.hmax a b hab hna
+    unfold IsQFree at hnotfree
+    push Not at hnotfree
+    obtain ⟨k, hk1, hk3, x, hx⟩ := hnotfree
+    have hcase : k = 1 ∨ k = 2 ∨ k = 3 := by omega
+    rcases hcase with rfl | rfl | rfl
+    · obtain ⟨y, hxy, hyx⟩ := hx
+      subst hyx
+      rcases hxy with h | ⟨rfl, h⟩
+      · exact (P.hfree 1 (by decide) (by decide) y ⟨y, h, rfl⟩).elim
+      · exact (hab h).elim
+    · obtain ⟨y, hxy, z, hyz, hzx⟩ := hx
+      subst hzx
+      rcases hxy with h1' | ⟨rfl, rfl⟩
+      · rcases hyz with h2' | ⟨rfl, rfl⟩
+        · exact (P.hfree 2 (by decide) (by decide) z ⟨y, h1', z, h2', rfl⟩).elim
+        · exact (hnb h1').elim
+      · rcases hyz with h2' | ⟨hEq, _⟩
+        · exact (hnb h2').elim
+        · exact (hab hEq.symm).elim
+    · obtain ⟨y, hxy, z, hyz, w, hzw, hwx⟩ := hx
+      subst hwx
+      rcases hxy with h1' | ⟨rfl, rfl⟩
+      · rcases hyz with h2' | ⟨rfl, rfl⟩
+        · rcases hzw with h3' | ⟨rfl, rfl⟩
+          · exact (P.hfree 3 (by decide) (by decide) w ⟨y, h1', z, h2', w, h3', rfl⟩).elim
+          · exact ⟨y, h1', h2'⟩
+        · rcases hzw with h3' | ⟨hEq, _⟩
+          · exact ⟨w, h3', h1'⟩
+          · exact (hab hEq.symm).elim
+      · rcases hyz with h2' | ⟨hEq, _⟩
+        · rcases hzw with h3' | ⟨rfl, _⟩
+          · exact ⟨z, h2', h3'⟩
+          · exact (hnb h2').elim
+        · exact (hab hEq.symm).elim
+  exact ⟨hwalk v u huv.symm h2 h1, hwalk u v huv h1 h2⟩
+
+-- Helper lemmas for `literal_CH_of_no_purePSDCriticalObstruction`
+
+private lemma mSubMatFormR_corner_lower_bound {m : ℕ} (hm3 : 3 ≤ m)
+    (adj : Fin m → Fin m → Prop) [DecidableRel adj]
+    (hno_full_in : ∀ v : Fin m, (inN adj v).card ≤ m - 2)
+    (A : Fin m → Fin m → ℝ) (hA : A ∈ matBox adj)
+    (lam : ℝ) (_hlam_nn : 0 ≤ lam)
+    (x : Fin m → ℝ) (hx : x ∈ simplex m) (v : Fin m) :
+    2 * (1 - x v) * (1 - (lam ^ 2 + 1) * (1 - x v)) ≤ mSubMatFormR A lam x := by
+  set η : ℝ := 1 - x v
+  have hxv_le1 : x v ≤ 1 := by
+    rw [← hx.2]; exact Finset.single_le_sum (fun u _ => hx.1 u) (Finset.mem_univ v)
+  have hη_nn : 0 ≤ η := by dsimp only [η]; linarith
+  have hη_le1 : η ≤ 1 := by dsimp only [η]; linarith [hx.1 v]
+  -- Bound `1 - ∑ x^2 ≥ 2 η (1 - η)`
+  have h1mS2 : 2 * η * (1 - η) ≤ (∑ u : Fin m, x u) ^ 2 - ∑ u : Fin m, (x u) ^ 2 := by
+    rw [hx.2, one_pow]
+    have hrest_sum : ∑ u ∈ Finset.univ.erase v, x u = η := by
+      have hsp := Finset.add_sum_erase Finset.univ x (Finset.mem_univ v)
+      dsimp only [η]; linarith [hx.2]
+    have hrest_sq : ∑ u ∈ Finset.univ.erase v, (x u) ^ 2 ≤ η ^ 2 := by
+      rw [← hrest_sum, sq, Finset.sum_mul]
+      refine Finset.sum_le_sum fun u hu => ?_
+      rw [sq, Finset.mul_sum]
+      exact Finset.single_le_sum (fun z _ => mul_nonneg (hx.1 u) (hx.1 z)) hu
+    have hsp2 := Finset.add_sum_erase Finset.univ (fun u => (x u) ^ 2) (Finset.mem_univ v)
+    have hxv_eq : x v = 1 - η := by dsimp only [η]; ring
+    nlinarith [hrest_sq, hsp2, hxv_eq]
+  -- Bound `∑ (Ax)_u^2 - (∑ (Ax)_u)^2 / (m - 1) ≥ -2 η^2`
+  let K : Finset (Fin m) := inN adj v
+  let R : Finset (Fin m) := Finset.univ \ K
+  have hK_sub : K ⊆ Finset.univ := Finset.subset_univ K
+  have hdisj : Disjoint K R := disjoint_sdiff
+  have hunion : K ∪ R = Finset.univ := Finset.union_sdiff_of_subset hK_sub
+  have hcard_sum : K.card + R.card = m := by
+    have := Finset.card_union_of_disjoint hdisj
+    rw [hunion, Finset.card_univ, Fintype.card_fin] at this
+    exact this.symm
+  have hK_le : K.card ≤ m - 2 := hno_full_in v
+  have hR_ge2 : 2 ≤ R.card := by omega
+  have hR_pos : (0 : ℝ) < (R.card : ℝ) := by exact_mod_cast (by omega : 0 < R.card)
+  have hR1_pos : (0 : ℝ) < (R.card : ℝ) - 1 := by
+    have : (2 : ℝ) ≤ (R.card : ℝ) := by exact_mod_cast hR_ge2
+    linarith
+  have hm1_pos : (0 : ℝ) < (m : ℝ) - 1 := by
+    have : (3 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm3
+    linarith
+  let b : Fin m → ℝ := matVec A x
+  have hb_nn : ∀ u : Fin m, 0 ≤ b u := fun u =>
+    Finset.sum_nonneg fun w _ => mul_nonneg (hA u w).1 (hx.1 w)
+  have hb_R : ∀ u ∈ R, b u ≤ η := fun u hu => by
+    have hnot : ¬ adj u v := fun h => (Finset.mem_sdiff.mp hu).2 (mem_inN.mpr h)
+    have hAuv0 : A u v = 0 := by
+      have h0 : adjMat adj u v = 0 := by simp [adjMat, hnot]
+      exact le_antisymm (by linarith [(hA u v).2]) (hA u v).1
+    have hsp := Finset.add_sum_erase Finset.univ (fun w => A u w * x w) (Finset.mem_univ v)
+    have hle : ∑ w ∈ Finset.univ.erase v, A u w * x w ≤ ∑ w ∈ Finset.univ.erase v, x w := by
+      refine Finset.sum_le_sum fun w _ => ?_
+      have h1 : adjMat adj u w ≤ 1 := by unfold adjMat; split_ifs <;> norm_num
+      nlinarith [(hA u w).2, hx.1 w]
+    have hrest : ∑ w ∈ Finset.univ.erase v, x w = η := by
+      have hs := Finset.add_sum_erase Finset.univ x (Finset.mem_univ v)
+      dsimp only [η]; linarith [hx.2]
+    dsimp only [b, matVec]; rw [← hsp, hAuv0, zero_mul, zero_add]; linarith
+  set S1 : ℝ := ∑ u ∈ K, b u
+  set S2 : ℝ := ∑ u ∈ R, b u
+  have hS2_nn : 0 ≤ S2 := Finset.sum_nonneg fun u _ => hb_nn u
+  have hS2_le : S2 ≤ (R.card : ℝ) * η := by
+    calc S2 = ∑ u ∈ R, b u := rfl
+      _ ≤ ∑ _u ∈ R, η := Finset.sum_le_sum hb_R
+      _ = (R.card : ℝ) * η := by simp
+  have hsum_b : ∑ u : Fin m, b u = S1 + S2 := by
+    rw [← hunion, Finset.sum_union hdisj]
+  have hsum_b2 : ∑ u : Fin m, (b u) ^ 2 = (∑ u ∈ K, (b u) ^ 2) + ∑ u ∈ R, (b u) ^ 2 := by
+    rw [← hunion, Finset.sum_union hdisj]
+  have hcs_R : S2 ^ 2 / (R.card : ℝ) ≤ ∑ u ∈ R, (b u) ^ 2 := by
+    have hcs := Finset.sum_mul_sq_le_sq_mul_sq R (fun _ => (1 : ℝ)) b
+    simp only [one_mul, one_pow, Finset.sum_const, nsmul_eq_mul, mul_one] at hcs
+    exact (div_le_iff₀ hR_pos).mpr (by linarith)
+  have hC1_ge : -(S2 ^ 2 / ((R.card : ℝ) * ((R.card : ℝ) - 1))) ≤
+      (∑ u : Fin m, (b u) ^ 2) - (∑ u : Fin m, b u) ^ 2 / ((m : ℝ) - 1) := by
+    rw [hsum_b, hsum_b2]
+    by_cases hK0 : K.card = 0
+    · have hKe : K = ∅ := Finset.card_eq_zero.mp hK0
+      have hS1_0 : S1 = 0 := by dsimp only [S1]; rw [hKe]; simp
+      have hRm : (R.card : ℝ) = (m : ℝ) := by exact_mod_cast (by omega : R.card = m)
+      have hKb2 : (∑ u ∈ K, (b u) ^ 2) = 0 := by rw [hKe]; simp
+      rw [hS1_0, hKb2, zero_add, zero_add, ← hRm]
+      have hdiff : S2 ^ 2 / (R.card : ℝ) - S2 ^ 2 / ((R.card : ℝ) - 1) =
+          -(S2 ^ 2 / ((R.card : ℝ) * ((R.card : ℝ) - 1))) := by
+        field_simp [ne_of_gt hR_pos, ne_of_gt hR1_pos]; ring
+      linarith
+    · have hK_pos : (0 : ℝ) < (K.card : ℝ) := by exact_mod_cast (Nat.pos_of_ne_zero hK0)
+      have hcs_K : S1 ^ 2 / (K.card : ℝ) ≤ ∑ u ∈ K, (b u) ^ 2 := by
+        have hcs := Finset.sum_mul_sq_le_sq_mul_sq K (fun _ => (1 : ℝ)) b
+        simp only [one_mul, one_pow, Finset.sum_const, nsmul_eq_mul, mul_one] at hcs
+        exact (div_le_iff₀ hK_pos).mpr (by linarith)
+      have hm_eq : (m : ℝ) = (K.card : ℝ) + (R.card : ℝ) := by exact_mod_cast hcard_sum.symm
+      have halg : S1 ^ 2 / (K.card : ℝ) + S2 ^ 2 / (R.card : ℝ) - (S1 + S2) ^ 2 / ((m : ℝ) - 1) +
+          S2 ^ 2 / ((R.card : ℝ) * ((R.card : ℝ) - 1)) =
+          (((R.card : ℝ) - 1) * S1 - (K.card : ℝ) * S2) ^ 2 /
+            ((K.card : ℝ) * ((m : ℝ) - 1) * ((R.card : ℝ) - 1)) := by
+        rw [hm_eq]
+        have hden1 : (K.card : ℝ) + (R.card : ℝ) - 1 ≠ 0 := by linarith
+        field_simp [ne_of_gt hK_pos, ne_of_gt hR_pos, ne_of_gt hR1_pos, hden1]; ring
+      have hsq_nn : 0 ≤ (((R.card : ℝ) - 1) * S1 - (K.card : ℝ) * S2) ^ 2 /
+          ((K.card : ℝ) * ((m : ℝ) - 1) * ((R.card : ℝ) - 1)) :=
+        div_nonneg (sq_nonneg _) (mul_pos (mul_pos hK_pos hm1_pos) hR1_pos).le
+      linarith
+  have hS2_bound : S2 ^ 2 / ((R.card : ℝ) * ((R.card : ℝ) - 1)) ≤ 2 * η ^ 2 := by
+    have hnum : S2 ^ 2 ≤ ((R.card : ℝ) * η) ^ 2 := by nlinarith
+    have hR2 : (R.card : ℝ) ≤ 2 * ((R.card : ℝ) - 1) := by
+      have : (2 : ℝ) ≤ (R.card : ℝ) := by exact_mod_cast hR_ge2
+      linarith
+    rw [div_le_iff₀ (mul_pos hR_pos hR1_pos)]
+    calc S2 ^ 2 ≤ (R.card : ℝ) * ((R.card : ℝ) * η ^ 2) := by nlinarith
+      _ ≤ (R.card : ℝ) * (2 * ((R.card : ℝ) - 1) * η ^ 2) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hR2 (sq_nonneg η)) hR_pos.le
+      _ = 2 * η ^ 2 * ((R.card : ℝ) * ((R.card : ℝ) - 1)) := by ring
+  have hC1_final : -2 * η ^ 2 ≤ (∑ u : Fin m, (b u) ^ 2) - (∑ u : Fin m, b u) ^ 2 / ((m : ℝ) - 1) := by
+    linarith
+  unfold mSubMatFormR
+  rw [Fintype.card_fin]
+  have hmul : lam ^ 2 * (-2 * η ^ 2) ≤
+      lam ^ 2 * ((∑ u : Fin m, (b u) ^ 2) - (∑ u : Fin m, b u) ^ 2 / ((m : ℝ) - 1)) :=
+    mul_le_mul_of_nonneg_left hC1_final (sq_nonneg lam)
+  dsimp only [b] at hmul
+  nlinarith
+
+private lemma purePSD_critical_extract {q m₀ : ℕ} (hq3 : 3 ≤ q) (hmq : q < m₀)
+    (adj : Fin m₀ → Fin m₀ → Prop) [DecidableRel adj] (hfree : IsQFree adj q)
+    (hIH : ∀ k : ℕ, 2 ≤ k → k < m₀ → MSubFracCopos q k)
+    (q₀ : ℝ) (hq₀_ge : (2 : ℝ) ≤ q₀) (hq₀_lt : q₀ < (q : ℝ))
+    (A_star : Fin m₀ → Fin m₀ → ℝ) (hA_star : A_star ∈ matBox adj)
+    (w_star : Fin m₀ → ℝ) (hw_simp : w_star ∈ simplex m₀)
+    (hw_lt1 : ∀ u : Fin m₀, w_star u < 1)
+    (hw_1mS2 : 0 < 1 - ∑ u : Fin m₀, (w_star u) ^ 2)
+    (hzero_star : mSubMatFormR A_star q₀ w_star = 0)
+    (hmin_all : ∀ A ∈ matBox adj, ∀ x ∈ simplex m₀,
+      mSubMatFormR A_star q₀ w_star ≤ mSubMatFormR A q₀ x) :
+    let t_star : ℝ := q₀ / ((m₀ : ℝ) - 1) * ∑ u : Fin m₀, matVec (adjMat adj) w_star u
+    let r_star : Fin m₀ → ℝ := fun u => t_star - q₀ * matVec (adjMat adj) w_star u
+    (∀ u : Fin m₀, 0 < w_star u) ∧
+    0 < t_star ∧
+    (∀ u : Fin m₀, 0 < r_star u) ∧
+    (∑ u : Fin m₀, r_star u = t_star) ∧
+    (∀ v : Fin m₀, q₀ * (∑ u : Fin m₀, adjMat adj u v * r_star u) + w_star v = 1) ∧
+    (∀ z : Fin m₀ → ℝ, 0 ≤ mSubMatFormR (adjMat adj) q₀ z) ∧
+    mSubMatFormR (adjMat adj) q₀ w_star = 0 := by
+  have hm3 : 3 ≤ m₀ := by omega
+  have hm2₀ : 2 ≤ m₀ := by omega
+  have hm1_pos : (0 : ℝ) < (m₀ : ℝ) - 1 := by
+    have : (3 : ℝ) ≤ (m₀ : ℝ) := by exact_mod_cast hm3
+    linarith
+  have hm1_ne : (m₀ : ℝ) - 1 ≠ 0 := ne_of_gt hm1_pos
+  have hq₀_pos : 0 < q₀ := by linarith
+  have hw_star_pos : ∀ u : Fin m₀, 0 < w_star u := by
+    intro v; by_contra hle; push Not at hle
+    have hwv0 : w_star v = 0 := le_antisymm hle (hw_simp.1 v)
+    have hdrop := mSubMatForm_zero_coord_titu (fun a b => q₀ * A_star a b) 1
+      (by rw [Fintype.card_fin]; exact hm3) hwv0
+    rw [← mSubMatFormR_eq_mSubMatForm_one, ← mSubMatFormR_eq_mSubMatForm_one, hzero_star] at hdrop
+    let Vsub := {u : Fin m₀ // u ≠ v}
+    let Asub : Vsub → Vsub → ℝ := fun a b => A_star a.1 b.1
+    let wsub : Vsub → ℝ := fun a => w_star a.1
+    have hcard_sub : Fintype.card Vsub = m₀ - 1 := by simp [Vsub]
+    have hwsub_sum : ∑ a : Vsub, wsub a = 1 := by
+      have hsp := Finset.add_sum_erase Finset.univ w_star (Finset.mem_univ v)
+      rw [hwv0, zero_add] at hsp
+      have hsub : ∑ a : Vsub, wsub a = ∑ u ∈ Finset.univ.erase v, w_star u :=
+        Finset.sum_bij (fun a _ => a.1) (fun a _ => Finset.mem_erase.mpr ⟨a.2, Finset.mem_univ _⟩)
+          (fun _ _ _ _ h => Subtype.ext h)
+          (fun u hu => ⟨⟨u, (Finset.mem_erase.mp hu).1⟩, Finset.mem_univ _, rfl⟩) (fun _ _ => rfl)
+      rw [hsub, hsp, hw_simp.2]
+    have hwsub_sq : ∑ a : Vsub, (wsub a) ^ 2 = ∑ u : Fin m₀, (w_star u) ^ 2 := by
+      have hsp := Finset.add_sum_erase Finset.univ (fun u => (w_star u) ^ 2) (Finset.mem_univ v)
+      have h0 : (w_star v) ^ 2 = 0 := by rw [hwv0]; ring
+      have hsub : ∑ a : Vsub, (wsub a) ^ 2 = ∑ u ∈ Finset.univ.erase v, (w_star u) ^ 2 :=
+        Finset.sum_bij (fun a _ => a.1) (fun a _ => Finset.mem_erase.mpr ⟨a.2, Finset.mem_univ _⟩)
+          (fun _ _ _ _ h => Subtype.ext h)
+          (fun u hu => ⟨⟨u, (Finset.mem_erase.mp hu).1⟩, Finset.mem_univ _, rfl⟩) (fun _ _ => rfl)
+      rw [hsub]; linarith
+    have hscale : mSubMatForm Asub q wsub =
+        ((q : ℝ) / q₀) ^ 2 * mSubMatFormR Asub q₀ wsub -
+        (((q : ℝ) / q₀) ^ 2 - 1) * (1 - ∑ a : Vsub, (wsub a) ^ 2) := by
+      unfold mSubMatForm mSubMatFormR
+      rw [hwsub_sum, one_pow]
+      field_simp [ne_of_gt hq₀_pos]; ring
+    have hq_ratio : 1 < ((q : ℝ) / q₀) ^ 2 := by
+      have h1 : 1 < (q : ℝ) / q₀ := (one_lt_div hq₀_pos).mpr hq₀_lt
+      nlinarith
+    have hneg_sub : mSubMatForm Asub q wsub < 0 := by
+      rw [hscale, hwsub_sq]
+      nlinarith [sq_nonneg ((q : ℝ) / q₀)]
+    have hnn := mSubFracCopos_transport (hIH (m₀ - 1) (by omega) (by omega)) hcard_sub
+      (fun a b : Vsub => adj a.1 b.1) (isQFree_subtype hfree _) Asub
+      (fun a b => by simpa [adjMat] using hA_star a.1 b.1) wsub
+      (fun a => hw_simp.1 a.1) hwsub_sum
+    linarith
+  let Aq₀ : Fin m₀ → Fin m₀ → ℝ := fun u v => q₀ * A_star u v
+  have hmv_Aq₀ : ∀ (z : Fin m₀ → ℝ) (u : Fin m₀), matVec Aq₀ z u = q₀ * matVec A_star z u := fun z u => by
+    unfold matVec Aq₀; rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun v _ => by ring
+  obtain ⟨hc_val₀, hPSD₀⟩ := mSubMatForm_interior_kkt_psd hm2₀ Aq₀ w_star hw_simp hw_star_pos
+    (fun x' hx' => by
+      rw [← mSubMatFormR_eq_mSubMatForm_one, ← mSubMatFormR_eq_mSubMatForm_one]
+      exact hmin_all A_star hA_star x' hx')
+  set t_star : ℝ := q₀ / ((m₀ : ℝ) - 1) * ∑ u : Fin m₀, matVec A_star w_star u
+  let r_star : Fin m₀ → ℝ := fun u => t_star - q₀ * matVec A_star w_star u
+  have hG_eq_one : ((1 : ℕ) : ℝ) / ((m₀ : ℝ) - 1) * ∑ u : Fin m₀, matVec Aq₀ w_star u = t_star := by
+    simp_rw [hmv_Aq₀, ← Finset.mul_sum, Nat.cast_one]
+    dsimp only [t_star]; ring
+  have hKKT_star : ∀ v : Fin m₀, q₀ * (∑ u : Fin m₀, A_star u v * r_star u) + w_star v = 1 := by
+    intro v
+    have hv := hc_val₀ v
+    rw [← mSubMatFormR_eq_mSubMatForm_one, hzero_star, sub_zero] at hv
+    simp_rw [hG_eq_one, hmv_Aq₀, Nat.cast_one, one_mul] at hv
+    have hsum_eq : (∑ u : Fin m₀, Aq₀ u v * (t_star - q₀ * matVec A_star w_star u)) =
+        q₀ * (∑ u : Fin m₀, A_star u v * r_star u) := by
+      dsimp only [Aq₀, r_star]; rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun u _ => by ring
+    rw [hsum_eq] at hv; exact hv
+  have hPSD_star : ∀ z : Fin m₀ → ℝ, 0 ≤ mSubMatFormR A_star q₀ z := fun z => by
+    have hz := hPSD₀ z
+    rw [← mSubMatFormR_eq_mSubMatForm_one, ← mSubMatFormR_eq_mSubMatForm_one, hzero_star,
+      zero_mul, sub_zero] at hz
+    exact hz
+  have hr_sum_star : ∑ u : Fin m₀, r_star u = t_star := by
+    simp_rw [r_star, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul, ← Finset.mul_sum]
+    have hqY : q₀ * ∑ u : Fin m₀, matVec A_star w_star u = ((m₀ : ℝ) - 1) * t_star := by
+      dsimp only [t_star]; field_simp [hm1_ne]
+    linarith
+  have ht_star_pos : 0 < t_star := by
+    have hY_nn : 0 ≤ ∑ u : Fin m₀, matVec A_star w_star u :=
+      Finset.sum_nonneg fun u _ => Finset.sum_nonneg fun v _ => mul_nonneg (hA_star u v).1 (hw_star_pos v).le
+    have hY_pos : 0 < ∑ u : Fin m₀, matVec A_star w_star u := by
+      by_contra hle; push Not at hle
+      have hY0 : ∑ u : Fin m₀, matVec A_star w_star u = 0 := le_antisymm hle hY_nn
+      have hy0 : ∀ u : Fin m₀, matVec A_star w_star u = 0 := fun u =>
+        (Finset.sum_eq_zero_iff_of_nonneg (fun w _ =>
+          Finset.sum_nonneg fun j _ => mul_nonneg (hA_star w j).1 (hw_star_pos j).le)).mp hY0 u (Finset.mem_univ u)
+      have h0_eq : mSubMatFormR A_star q₀ w_star = 1 - ∑ u : Fin m₀, (w_star u) ^ 2 := by
+        unfold mSubMatFormR; simp_rw [hy0]; simp [hw_simp.2]
+      linarith
+    exact mul_pos (div_pos hq₀_pos hm1_pos) hY_pos
+  have hr_nn : ∀ v : Fin m₀, 0 ≤ r_star v := by
+    intro v
+    set yv : ℝ := matVec A_star w_star v
+    have hyv_nn : 0 ≤ yv := Finset.sum_nonneg fun w _ => mul_nonneg (hA_star v w).1 (hw_star_pos w).le
+    rcases eq_or_lt_of_le hyv_nn with hyv0 | hyv_pos
+    · change 0 ≤ t_star - q₀ * yv; rw [← hyv0]; linarith
+    · by_contra hrv_neg; push Not at hrv_neg
+      let ε : ℝ := min 1 ((-r_star v) / (q₀ * yv))
+      have hε_pos : 0 < ε := lt_min zero_lt_one (div_pos (by linarith) (mul_pos hq₀_pos hyv_pos))
+      have hε_le1 : ε ≤ 1 := min_le_left _ _
+      have hε_le2 : ε * (q₀ * yv) ≤ -r_star v :=
+        (le_div_iff₀ (mul_pos hq₀_pos hyv_pos)).mp (min_le_right _ _)
+      let A' : Fin m₀ → Fin m₀ → ℝ := fun u w => if u = v then (1 - ε) * A_star u w else A_star u w
+      have hA' : A' ∈ matBox adj := fun u w => by
+        dsimp only [A']; split_ifs
+        · exact ⟨mul_nonneg (by linarith) (hA_star u w).1, by nlinarith [(hA_star u w).1, (hA_star u w).2]⟩
+        · exact hA_star u w
+      have hdiff := mSubMatForm_single_row_shift hm2₀ Aq₀ (fun u w => q₀ * A' u w) 1 w_star v
+        (-(ε * (q₀ * yv))) t_star (r_star v) hG_eq_one.symm
+        (by dsimp only [r_star]; rw [hmv_Aq₀, Nat.cast_one, one_mul])
+        (fun u hu => by
+          rw [hmv_Aq₀]; unfold matVec A'
+          simp_rw [ite_eq_right hu]; rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun w _ => by ring)
+        (by
+          rw [hmv_Aq₀]; unfold matVec A'
+          simp only [↓reduceIte]
+          have h1 : (∑ w : Fin m₀, q₀ * ((1 - ε) * A_star v w) * w_star w) =
+              q₀ * (1 - ε) * yv := by
+            dsimp only [yv, matVec]; rw [Finset.mul_sum]
+            exact Finset.sum_congr rfl fun w _ => by ring
+          rw [h1]; dsimp only [yv, matVec]; ring)
+      rw [← mSubMatFormR_eq_mSubMatForm_one, ← mSubMatFormR_eq_mSubMatForm_one] at hdiff
+      have hge0 : 0 ≤ mSubMatFormR A' q₀ w_star - mSubMatFormR A_star q₀ w_star :=
+        sub_nonneg.mpr (hmin_all A' hA' w_star hw_simp)
+      have hfrac_le1 : ((m₀ : ℝ) - 2) / ((m₀ : ℝ) - 1) ≤ 1 := by rw [div_le_one hm1_pos]; linarith
+      have hterm2 : ((1 : ℕ) : ℝ) ^ 2 * (-(ε * (q₀ * yv))) ^ 2 * (((m₀ : ℝ) - 2) / ((m₀ : ℝ) - 1)) ≤
+          (ε * (q₀ * yv)) ^ 2 := by
+        rw [Nat.cast_one, one_pow, one_mul, neg_sq]; nlinarith only [hfrac_le1, sq_nonneg (ε * (q₀ * yv))]
+      rw [Nat.cast_one, mul_one] at hdiff
+      have hpos_step : 0 < ε * (q₀ * yv) := mul_pos hε_pos (mul_pos hq₀_pos hyv_pos)
+      nlinarith only [hdiff, hge0, hterm2, hε_le2, hpos_step]
+  have hr_pos : ∀ v : Fin m₀, 0 < r_star v := by
+    intro v; by_contra hle; push Not at hle
+    have hrv0 : r_star v = 0 := le_antisymm hle (hr_nn v)
+    have hdual := mSubMatForm_transpose_dual hm2₀ Aq₀ 1 w_star r_star t_star 0 hw_simp.2
+      hG_eq_one.symm (ne_of_gt ht_star_pos)
+      (fun u => by dsimp only [r_star]; rw [hmv_Aq₀, Nat.cast_one, one_mul])
+      (fun u => by
+        have hu := hKKT_star u; rw [Nat.cast_one, one_mul, sub_zero]
+        have : ∑ a : Fin m₀, Aq₀ a u * r_star a = q₀ * ∑ a : Fin m₀, A_star a u * r_star a := by
+          dsimp only [Aq₀]; rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun a _ => by ring
+        rw [this]; exact hu)
+      (by rw [← mSubMatFormR_eq_mSubMatForm_one, hzero_star])
+    rw [zero_mul] at hdual
+    have hdual_zero : mSubMatFormR (fun u w => A_star w u) q₀ (fun u => r_star u / t_star) = 0 := by
+      have hfac_ne : t_star ^ 2 * ((m₀ : ℝ) - 1) ≠ 0 := ne_of_gt (mul_pos (sq_pos_of_pos ht_star_pos) hm1_pos)
+      have heq : mSubMatForm (fun u w => Aq₀ w u) 1 (fun u => r_star u / t_star) = 0 :=
+        (mul_eq_zero.mp hdual).resolve_left hfac_ne
+      rwa [← mSubMatFormR_eq_mSubMatForm_one] at heq
+    have hr_1mS2_pos : 0 < 1 - ∑ u : Fin m₀, (r_star u / t_star) ^ 2 := by
+      have hr_simp : (fun u => r_star u / t_star) ∈ simplex m₀ :=
+        ⟨fun u => div_nonneg (hr_nn u) ht_star_pos.le, by
+          rw [← Finset.sum_div, hr_sum_star, div_self (ne_of_gt ht_star_pos)]⟩
+      have hnn := sum_sq_le_sq_sum_of_nonneg (fun u => r_star u / t_star) hr_simp.1
+      rw [hr_simp.2, one_pow] at hnn
+      by_contra hle1; push Not at hle1
+      have heq1 : ∑ u : Fin m₀, (r_star u / t_star) ^ 2 = 1 := le_antisymm hnn (by linarith)
+      have hmax_r : ∃ u₀ : Fin m₀, r_star u₀ / t_star = 1 := by
+        by_contra hlt_all; push Not at hlt_all
+        have hlt1 : ∀ u : Fin m₀, r_star u / t_star < 1 := fun u =>
+          lt_of_le_of_ne (by rw [← hr_simp.2]; exact Finset.single_le_sum (fun z _ => hr_simp.1 z) (Finset.mem_univ u))
+            (hlt_all u)
+        obtain ⟨u₁, _, hu₁⟩ := Finset.exists_ne_zero_of_sum_ne_zero (by rw [hr_simp.2]; norm_num)
+        have hu₁_pos : 0 < r_star u₁ / t_star := lt_of_le_of_ne (hr_simp.1 u₁) (Ne.symm hu₁)
+        have hsum_lt : ∑ u : Fin m₀, (r_star u / t_star) ^ 2 < ∑ u : Fin m₀, r_star u / t_star :=
+          Finset.sum_lt_sum (fun u _ => by nlinarith [hr_simp.1 u, hlt1 u])
+            ⟨u₁, Finset.mem_univ u₁, by nlinarith [hu₁_pos, hlt1 u₁]⟩
+        rw [hr_simp.2] at hsum_lt; linarith
+      obtain ⟨u₀, hu₀⟩ := hmax_r
+      have hother0 : ∀ u : Fin m₀, u ≠ u₀ → r_star u = 0 := fun u hu => by
+        have hsp := Finset.add_sum_erase Finset.univ (fun z => r_star z / t_star) (Finset.mem_univ u₀)
+        rw [hu₀, hr_simp.2] at hsp
+        have hsum0 : ∑ z ∈ Finset.univ.erase u₀, r_star z / t_star = 0 := by linarith
+        have hz0 := (Finset.sum_eq_zero_iff_of_nonneg (fun z _ => hr_simp.1 z)).mp hsum0 u
+          (Finset.mem_erase.mpr ⟨hu, Finset.mem_univ u⟩)
+        exact (div_eq_zero_iff.mp hz0).resolve_right (ne_of_gt ht_star_pos)
+      have hloop0 : A_star u₀ u₀ = 0 := by
+        have hnl : ¬ adj u₀ u₀ := fun h => hfree 1 (by omega) (by omega) u₀ ⟨u₀, h, rfl⟩
+        have h0 : adjMat adj u₀ u₀ = 0 := by simp [adjMat, hnl]
+        exact le_antisymm (by linarith [(hA_star u₀ u₀).2]) (hA_star u₀ u₀).1
+      have hsum_A : ∑ u : Fin m₀, A_star u u₀ * r_star u = 0 :=
+        Finset.sum_eq_zero fun u _ => by
+          by_cases hu : u = u₀
+          · subst hu; rw [hloop0, zero_mul]
+          · rw [hother0 u hu, mul_zero]
+      have hwu₀ := hKKT_star u₀
+      rw [hsum_A, mul_zero, zero_add] at hwu₀
+      linarith [hw_lt1 u₀]
+    have hdrop := mSubMatForm_zero_coord_titu (fun a b => q₀ * A_star b a) 1
+      (by rw [Fintype.card_fin]; exact hm3) (x := fun u => r_star u / t_star) (v := v) (by simp [hrv0])
+    rw [← mSubMatFormR_eq_mSubMatForm_one, ← mSubMatFormR_eq_mSubMatForm_one, hdual_zero] at hdrop
+    let Vsub := {u : Fin m₀ // u ≠ v}
+    let Bsub : Vsub → Vsub → ℝ := fun a b => A_star b.1 a.1
+    let rsub : Vsub → ℝ := fun a => r_star a.1 / t_star
+    have hcard_sub : Fintype.card Vsub = m₀ - 1 := by simp [Vsub]
+    have hrsub_sum : ∑ a : Vsub, rsub a = 1 := by
+      have hsp := Finset.add_sum_erase Finset.univ (fun u => r_star u / t_star) (Finset.mem_univ v)
+      rw [hrv0, zero_div, zero_add] at hsp
+      have hsub : ∑ a : Vsub, rsub a = ∑ u ∈ Finset.univ.erase v, r_star u / t_star :=
+        Finset.sum_bij (fun a _ => a.1) (fun a _ => Finset.mem_erase.mpr ⟨a.2, Finset.mem_univ _⟩)
+          (fun _ _ _ _ h => Subtype.ext h)
+          (fun u hu => ⟨⟨u, (Finset.mem_erase.mp hu).1⟩, Finset.mem_univ _, rfl⟩) (fun _ _ => rfl)
+      rw [hsub, hsp, ← Finset.sum_div, hr_sum_star, div_self (ne_of_gt ht_star_pos)]
+    have hrsub_sq : ∑ a : Vsub, (rsub a) ^ 2 = ∑ u : Fin m₀, (r_star u / t_star) ^ 2 := by
+      have hsp := Finset.add_sum_erase Finset.univ (fun u => (r_star u / t_star) ^ 2) (Finset.mem_univ v)
+      have h0 : (r_star v / t_star) ^ 2 = 0 := by rw [hrv0, zero_div]; ring
+      have hsub : ∑ a : Vsub, (rsub a) ^ 2 = ∑ u ∈ Finset.univ.erase v, (r_star u / t_star) ^ 2 :=
+        Finset.sum_bij (fun a _ => a.1) (fun a _ => Finset.mem_erase.mpr ⟨a.2, Finset.mem_univ _⟩)
+          (fun _ _ _ _ h => Subtype.ext h)
+          (fun u hu => ⟨⟨u, (Finset.mem_erase.mp hu).1⟩, Finset.mem_univ _, rfl⟩) (fun _ _ => rfl)
+      rw [hsub]; linarith
+    have hscale : mSubMatForm Bsub q rsub =
+        ((q : ℝ) / q₀) ^ 2 * mSubMatFormR Bsub q₀ rsub -
+        (((q : ℝ) / q₀) ^ 2 - 1) * (1 - ∑ a : Vsub, (rsub a) ^ 2) := by
+      unfold mSubMatForm mSubMatFormR
+      rw [hrsub_sum, one_pow]
+      field_simp [ne_of_gt hq₀_pos]; ring
+    have hq_ratio : 1 < ((q : ℝ) / q₀) ^ 2 := by
+      have h1 : 1 < (q : ℝ) / q₀ := (one_lt_div hq₀_pos).mpr hq₀_lt
+      nlinarith
+    have hneg_sub : mSubMatForm Bsub q rsub < 0 := by
+      rw [hscale, hrsub_sq]; nlinarith [sq_nonneg ((q : ℝ) / q₀)]
+    have hnn := mSubFracCopos_transport (hIH (m₀ - 1) (by omega) (by omega)) hcard_sub
+      (fun a b : Vsub => revAdj adj a.1 b.1) (isQFree_subtype (isQFree_revAdj hfree) _) Bsub
+      (fun a b => by
+        have h := hA_star b.1 a.1
+        dsimp [adjMat, revAdj] at h ⊢
+        by_cases hab : adj b.1 a.1 <;> simp [hab] at h ⊢ <;> exact h)
+      rsub (fun a => div_nonneg (hr_nn a.1) ht_star_pos.le) hrsub_sum
+    linarith
+  have hA_eq : A_star = adjMat adj := by
+    funext u v
+    by_cases huv : adj u v
+    · have h1 : adjMat adj u v = 1 := by simp [adjMat, huv]
+      rw [h1]; by_contra hne1
+      have hlt1 : A_star u v < 1 := lt_of_le_of_ne (by linarith [(hA_star u v).2]) hne1
+      let δ : ℝ := min (1 - A_star u v) (r_star u / (q₀ * w_star v))
+      have hδ_pos : 0 < δ := lt_min (by linarith) (div_pos (hr_pos u) (mul_pos hq₀_pos (hw_star_pos v)))
+      have hδ_le1 : δ ≤ 1 - A_star u v := min_le_left _ _
+      have hδ_le2 : δ * (q₀ * w_star v) ≤ r_star u :=
+        (le_div_iff₀ (mul_pos hq₀_pos (hw_star_pos v))).mp (min_le_right _ _)
+      let A' : Fin m₀ → Fin m₀ → ℝ := fun i j => if i = u ∧ j = v then A_star i j + δ else A_star i j
+      have hA' : A' ∈ matBox adj := fun i j => by
+        dsimp only [A']; split_ifs with hij
+        · rcases hij with ⟨rfl, rfl⟩
+          exact ⟨by linarith [(hA_star i j).1], by rw [h1]; linarith⟩
+        · exact hA_star i j
+      have hdiff := mSubMatForm_single_row_shift hm2₀ Aq₀ (fun i j => q₀ * A' i j) 1 w_star u
+        (q₀ * (δ * w_star v)) t_star (r_star u) hG_eq_one.symm
+        (by dsimp only [r_star]; rw [hmv_Aq₀, Nat.cast_one, one_mul])
+        (fun i hi => by
+          rw [hmv_Aq₀]; unfold matVec A'
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl fun j _ => by simp [hi]; ring)
+        (by
+          rw [hmv_Aq₀]; unfold matVec
+          calc ∑ j : Fin m₀, q₀ * A' u j * w_star j
+              = ∑ j : Fin m₀, (q₀ * (A_star u j * w_star j) + if j = v then q₀ * (δ * w_star v) else 0) :=
+                Finset.sum_congr rfl fun j _ => by
+                  by_cases hj : j = v
+                  · subst hj; simp only [A', and_self, ↓reduceIte]; ring
+                  · simp only [A', hj, and_false, ↓reduceIte, add_zero]; ring
+            _ = q₀ * (∑ j : Fin m₀, A_star u j * w_star j) + q₀ * (δ * w_star v) := by
+                rw [Finset.sum_add_distrib, ← Finset.mul_sum]; simp)
+      rw [← mSubMatFormR_eq_mSubMatForm_one, ← mSubMatFormR_eq_mSubMatForm_one] at hdiff
+      have hge0 : 0 ≤ mSubMatFormR A' q₀ w_star - mSubMatFormR A_star q₀ w_star :=
+        sub_nonneg.mpr (hmin_all A' hA' w_star hw_simp)
+      have hfrac_le1 : ((m₀ : ℝ) - 2) / ((m₀ : ℝ) - 1) ≤ 1 := by rw [div_le_one hm1_pos]; linarith
+      have hterm2 : ((1 : ℕ) : ℝ) ^ 2 * (q₀ * (δ * w_star v)) ^ 2 * (((m₀ : ℝ) - 2) / ((m₀ : ℝ) - 1)) ≤
+          (δ * (q₀ * w_star v)) ^ 2 := by
+        have hsq : ((1 : ℕ) : ℝ) ^ 2 * (q₀ * (δ * w_star v)) ^ 2 = (δ * (q₀ * w_star v)) ^ 2 := by
+          rw [Nat.cast_one]; ring
+        rw [hsq]; nlinarith only [hfrac_le1, sq_nonneg (δ * (q₀ * w_star v))]
+      rw [Nat.cast_one, mul_one] at hdiff
+      have hpos_step : 0 < δ * (q₀ * w_star v) := mul_pos hδ_pos (mul_pos hq₀_pos (hw_star_pos v))
+      nlinarith only [hdiff, hge0, hterm2, hδ_le2, hpos_step]
+    · have h0 : adjMat adj u v = 0 := by simp [adjMat, huv]
+      rw [h0]; exact le_antisymm (by linarith [(hA_star u v).2]) (hA_star u v).1
+  dsimp only [r_star, t_star] at hKKT_star hr_sum_star ht_star_pos hr_pos
+  rw [hA_eq] at hzero_star hKKT_star hPSD_star hr_sum_star ht_star_pos hr_pos
+  exact ⟨hw_star_pos, ht_star_pos, hr_pos, hr_sum_star, hKKT_star, hPSD_star, hzero_star⟩
+
+/-- **MASTER DIRECT CAPSTONE THEOREM (Maximal Pure-PSD Critical Reduction of Literal `CH`):**
+    Refuting `PurePSDCriticalObstruction q m` for all `q, m` proves literal
+    `CH.CaccettaHaggkvistConjecture` for ALL `q ≥ 2` and ALL `r ≥ 1`!
+    This eliminates SPN / non-PSD matrices `N`, non-maximal supports, and the negative defect `μ`. -/
+theorem literal_CH_of_no_purePSDCriticalObstruction
+    (hNoPure : ∀ q m : ℕ, ¬ Nonempty (PurePSDCriticalObstruction q m)) :
+    CH.CaccettaHaggkvistConjecture := by
+  refine full_ch_of_mSubFracCopos (fun q m hq3 hm2 => ?_)
+  by_contra hnot
+  classical
+  -- Step 1: minimum failing order `m₀` (`q < m₀`) with full hereditary induction `hIH`.
+  have hfail_ord : ∃ k : ℕ, 2 ≤ k ∧ ¬ MSubFracCopos q k := ⟨m, hm2, hnot⟩
+  let m₀ := Nat.find hfail_ord
+  have hm_spec : 2 ≤ m₀ ∧ ¬ MSubFracCopos q m₀ := Nat.find_spec hfail_ord
+  have hIH : ∀ k : ℕ, 2 ≤ k → k < m₀ → MSubFracCopos q k := fun k hk2 hkm => by
+    by_contra hnot'; exact Nat.find_min hfail_ord hkm ⟨hk2, hnot'⟩
+  have hmq : q < m₀ := by
+    by_contra hle; push Not at hle
+    exact hm_spec.2 (mSubFracCopos_base_le_q hm_spec.1 hle)
+  have hm3 : 3 ≤ m₀ := by omega
+  have hm2₀ : 2 ≤ m₀ := by omega
+  have hm1_pos : (0 : ℝ) < (m₀ : ℝ) - 1 := by
+    have : (3 : ℝ) ≤ (m₀ : ℝ) := by exact_mod_cast hm3
+    linarith
+  have hm1_ne : (m₀ : ℝ) - 1 ≠ 0 := ne_of_gt hm1_pos
+  -- Step 2: among all `q`-free edge sets `E` on `Fin m₀` failing `MSubFracCopos q m₀`, pick max `E.card`.
+  let failEdgeSet : Finset (Finset (Fin m₀ × Fin m₀)) :=
+    Finset.univ.filter fun E =>
+      IsQFree (fun u v => (u, v) ∈ E) q ∧
+      ∃ A ∈ matBox (fun u v => (u, v) ∈ E), ∃ x ∈ simplex m₀, mSubMatForm A q x < 0
+  have hfail_ne : failEdgeSet.Nonempty := by
+    have h := hm_spec.2; dsimp [MSubFracCopos] at h; push Not at h
+    obtain ⟨adj₀, _, hfree₀, A₀, hA₀, x₀, hx₀, hneg₀⟩ := h
+    let E₀ : Finset (Fin m₀ × Fin m₀) := Finset.univ.filter fun p => adj₀ p.1 p.2
+    have hiff : ∀ u v : Fin m₀, ((u, v) ∈ E₀) ↔ adj₀ u v := fun u v => by simp [E₀]
+    have hfreeE : IsQFree (fun u v => (u, v) ∈ E₀) q := by
+      have heq : (fun u v => (u, v) ∈ E₀) = adj₀ := funext fun u => funext fun v => propext (hiff u v)
+      rwa [heq]
+    have hA₀' : A₀ ∈ matBox (fun u v => (u, v) ∈ E₀) := fun u v => by
+      have heq : adjMat (fun a b => (a, b) ∈ E₀) u v = adjMat adj₀ u v := by
+        unfold adjMat; simp [hiff u v]
+      rw [heq]; exact hA₀ u v
+    exact ⟨E₀, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hfreeE, A₀, hA₀', x₀, hx₀, hneg₀⟩⟩
+  obtain ⟨E, hE_mem, hE_max⟩ := Finset.exists_max_image failEdgeSet Finset.card hfail_ne
+  let adj : Fin m₀ → Fin m₀ → Prop := fun u v => (u, v) ∈ E
+  have hfree : IsQFree adj q := (Finset.mem_filter.mp hE_mem).2.1
+  have hfail_adj : ∃ A ∈ matBox adj, ∃ x ∈ simplex m₀, mSubMatForm A q x < 0 :=
+    (Finset.mem_filter.mp hE_mem).2.2
+  have hmax : ∀ u v : Fin m₀, u ≠ v → ¬ adj u v →
+      ¬ IsQFree (fun a b => adj a b ∨ (a = u ∧ b = v)) q := by
+    intro u v _ hnuv hfree_add
+    let E' : Finset (Fin m₀ × Fin m₀) := insert (u, v) E
+    have hiff' : ∀ a b : Fin m₀, ((a, b) ∈ E') ↔ (adj a b ∨ (a = u ∧ b = v)) := fun a b => by
+      simp [E', adj, Prod.mk.injEq, or_comm]
+    have hfreeE' : IsQFree (fun a b => (a, b) ∈ E') q := by
+      have heq : (fun a b => (a, b) ∈ E') = (fun a b => adj a b ∨ (a = u ∧ b = v)) :=
+        funext fun a => funext fun b => propext (hiff' a b)
+      rwa [heq]
+    obtain ⟨A₀, hA₀, x₀, hx₀, hneg₀⟩ := hfail_adj
+    have hA₀' : A₀ ∈ matBox (fun a b => (a, b) ∈ E') := fun a b => by
+      refine ⟨(hA₀ a b).1, (hA₀ a b).2.trans ?_⟩
+      unfold adjMat
+      by_cases hab : adj a b
+      · have hmem' : (a, b) ∈ E' := (hiff' a b).mpr (Or.inl hab)
+        simp [hab, hmem']
+      · simp only [hab, ↓reduceIte]; split_ifs <;> norm_num
+    have hE'_mem : E' ∈ failEdgeSet :=
+      Finset.mem_filter.mpr ⟨Finset.mem_univ _, hfreeE', A₀, hA₀', x₀, hx₀, hneg₀⟩
+    have hle := hE_max E' hE'_mem
+    have hcard_lt : E.card < E'.card := by
+      dsimp only [E']; rw [Finset.card_insert_of_notMem hnuv]; omega
+    omega
+  -- Step 3: every vertex has `d⁻(v) ≤ m₀ - 2` (from `DirectCHObstruction.exists_short_walk` on `adj`/`revAdj`).
+  have hno_full_in : ∀ v : Fin m₀, (inN adj v).card ≤ m₀ - 2 := by
+    obtain ⟨x₁, hx₁, hx₁_pos, hmin₁, hneg₁, hg₁_pos, hKKT₁, hPSD₁⟩ :=
+      extract_fractional_minimizer hq3 hmq hIH adj hfree hfail_adj
+    have hhas_out : ∀ v : Fin m₀, ∃ w : Fin m₀, adj v w := fun v => by
+      by_contra hno; push Not at hno
+      have h0 : matVec (adjMat adj) x₁ v = 0 := by
+        rw [matVec_adjMat_eq_outN]; exact Finset.sum_eq_zero fun w hw => (hno w (mem_outN.mp hw)).elim
+      have hnn := mSubMatForm_nonneg_of_zero_row (adjMat adj) q (by rw [Fintype.card_fin]; exact hm2₀) v
+        (fun w => by simp [adjMat, hno w]) hx₁.1
+      linarith
+    intro v
+    obtain ⟨w, hvw⟩ := hhas_out v
+    have hvw_ne : v ≠ w := fun h => hfree 1 (by omega) (by omega) v ⟨v, h ▸ hvw, rfl⟩
+    have hnot_vv : ¬ adj v v := fun h => hfree 1 (by omega) (by omega) v ⟨v, h, rfl⟩
+    have hnot_wv : ¬ adj w v := fun h => hfree 2 (by omega) (by omega) v ⟨w, hvw, v, h, rfl⟩
+    have hsub : inN adj v ⊆ (Finset.univ.erase v).erase w := fun z hz => by
+      have hzv : adj z v := mem_inN.mp hz
+      refine Finset.mem_erase.mpr ⟨fun hzw => hnot_wv (hzw ▸ hzv),
+        Finset.mem_erase.mpr ⟨fun hzv' => hnot_vv (hzv' ▸ hzv), Finset.mem_univ z⟩⟩
+    have hc := Finset.card_le_card hsub
+    rw [Finset.card_erase_of_mem (Finset.mem_erase.mpr ⟨hvw_ne.symm, Finset.mem_univ w⟩),
+      Finset.card_erase_of_mem (Finset.mem_univ v), Finset.card_univ, Fintype.card_fin] at hc
+    omega
+  -- Step 4: critical real threshold `q₀ = sSup S ∈ [2, q)` on `matBox adj × simplex m₀`.
+  let S : Set ℝ :=
+    {lam : ℝ | (2 : ℝ) ≤ lam ∧ lam ≤ (q : ℝ) ∧
+      ∀ A ∈ matBox adj, ∀ x ∈ simplex m₀, 0 ≤ mSubMatFormR A lam x}
+  have h2_mem : (2 : ℝ) ∈ S := by
+    refine ⟨le_rfl, by exact_mod_cast (by omega : 2 ≤ q), fun A hA x hx => ?_⟩
+    have hfree2 : IsQFree adj 2 := fun k hk1 hk2 => hfree k hk1 (by omega)
+    have hne : Nonempty (Fin m₀) := ⟨⟨0, by omega⟩⟩
+    let t0 : ℝ := 2 * (∑ u : Fin m₀, matVec A x u) / ((m₀ : ℝ) - 1)
+    have hnn := normUsqShiftMat_q2_nonneg_of_matBox adj hfree2 A hA x hx.1 t0
+    rw [normUsqShiftMat_eq_mSubMatFormR_add_sq (by rw [Fintype.card_fin]; exact hm2₀)] at hnn
+    have hzero_sq : (t0 - 2 * (∑ u : Fin m₀, matVec A x u) / ((Fintype.card (Fin m₀) : ℝ) - 1)) ^ 2 = 0 := by
+      dsimp only [t0]; rw [Fintype.card_fin, sub_self, zero_pow (by decide)]
+    rw [hzero_sq, mul_zero, add_zero] at hnn
+    exact hnn
+  have hS_ne : S.Nonempty := ⟨2, h2_mem⟩
+  have hS_bdd : BddAbove S := ⟨(q : ℝ), fun lam hlam => hlam.2.1⟩
+  let q₀ : ℝ := sSup S
+  have hq₀_ge : (2 : ℝ) ≤ q₀ := le_csSup hS_bdd h2_mem
+  have hq₀_le : q₀ ≤ (q : ℝ) := csSup_le hS_ne (fun lam hlam => hlam.2.1)
+  have hq₀_pos : 0 < q₀ := by linarith
+  -- Strict inequality `q₀ < q`
+  have hq₀_lt : q₀ < (q : ℝ) := by
+    obtain ⟨Af, hAf, xf, hxf, hnegf⟩ := hfail_adj
+    set C1 : ℝ := (∑ u : Fin m₀, (matVec Af xf u) ^ 2) - (∑ u : Fin m₀, matVec Af xf u) ^ 2 / ((m₀ : ℝ) - 1)
+    set C2 : ℝ := (∑ u : Fin m₀, xf u) ^ 2 - ∑ u : Fin m₀, (xf u) ^ 2
+    have hC2_nn : 0 ≤ C2 := by
+      dsimp only [C2]; linarith [sum_sq_le_sq_sum_of_nonneg xf hxf.1]
+    have hneg_eq : (q : ℝ) ^ 2 * C1 + C2 < 0 := by
+      dsimp only [C1, C2]; unfold mSubMatForm at hnegf; rw [Fintype.card_fin] at hnegf; exact hnegf
+    have hC1_neg : C1 < 0 := by
+      by_contra hge; push Not at hge
+      nlinarith [sq_nonneg (q : ℝ)]
+    let q₁ : ℝ := Real.sqrt (C2 / (-C1))
+    have hq₁_sq : q₁ ^ 2 = C2 / (-C1) := Real.sq_sqrt (div_nonneg hC2_nn (by linarith))
+    have hq₁_lt : q₁ < (q : ℝ) := by
+      have hsq_lt : q₁ ^ 2 < (q : ℝ) ^ 2 := by
+        rw [hq₁_sq, div_lt_iff₀ (by linarith : 0 < -C1)]; linarith
+      have hq_nn : (0 : ℝ) ≤ (q : ℝ) := by positivity
+      nlinarith [Real.sqrt_nonneg (C2 / (-C1))]
+    have hle_q₁ : q₀ ≤ q₁ := by
+      refine csSup_le hS_ne fun lam hlam => ?_
+      have hnn := hlam.2.2 Af hAf xf hxf
+      unfold mSubMatFormR at hnn; rw [Fintype.card_fin] at hnn
+      have hlam_sq : lam ^ 2 ≤ q₁ ^ 2 := by
+        rw [hq₁_sq, le_div_iff₀ (by linarith : 0 < -C1)]; linarith
+      have hq₁_nn : 0 ≤ q₁ := Real.sqrt_nonneg _
+      nlinarith [hlam.1]
+    linarith
+  -- Closure `q₀ ∈ S` (pure algebra from `C1, C2`)
+  have hq₀_mem : ∀ A ∈ matBox adj, ∀ x ∈ simplex m₀, 0 ≤ mSubMatFormR A q₀ x := by
+    intro A hA x hx
+    set C1 : ℝ := (∑ u : Fin m₀, (matVec A x u) ^ 2) - (∑ u : Fin m₀, matVec A x u) ^ 2 / ((m₀ : ℝ) - 1)
+    set C2 : ℝ := (∑ u : Fin m₀, x u) ^ 2 - ∑ u : Fin m₀, (x u) ^ 2
+    have hC2_nn : 0 ≤ C2 := by
+      dsimp only [C2]; linarith [sum_sq_le_sq_sum_of_nonneg x hx.1]
+    unfold mSubMatFormR; rw [Fintype.card_fin]
+    change 0 ≤ q₀ ^ 2 * C1 + C2
+    by_cases hC1_nn : 0 ≤ C1
+    · nlinarith [sq_nonneg q₀]
+    · push Not at hC1_nn
+      by_contra hneg; push Not at hneg
+      let q₁ : ℝ := Real.sqrt (C2 / (-C1))
+      have hq₁_sq : q₁ ^ 2 = C2 / (-C1) := Real.sq_sqrt (div_nonneg hC2_nn (by linarith))
+      have hq₁_lt : q₁ < q₀ := by
+        have hsq_lt : q₁ ^ 2 < q₀ ^ 2 := by
+          rw [hq₁_sq, div_lt_iff₀ (by linarith : 0 < -C1)]; linarith
+        nlinarith [Real.sqrt_nonneg (C2 / (-C1)), hq₀_pos]
+      have hle_q₁ : q₀ ≤ q₁ := by
+        refine csSup_le hS_ne fun lam hlam => ?_
+        have hnn := hlam.2.2 A hA x hx
+        unfold mSubMatFormR at hnn; rw [Fintype.card_fin] at hnn
+        have hlam_sq : lam ^ 2 ≤ q₁ ^ 2 := by
+          rw [hq₁_sq, le_div_iff₀ (by linarith : 0 < -C1)]; linarith
+        have hq₁_nn : 0 ≤ q₁ := Real.sqrt_nonneg _
+        nlinarith [hlam.1, hlam_sq, hq₁_nn]
+      linarith
+  -- Step 5: attain `0` on the compact truncated simplex `Δ_tr` (bounded away from every corner!).
+  let c_tr : ℝ := 1 - 1 / ((q : ℝ) ^ 2 + 1)
+  let simTr : Set (Fin m₀ → ℝ) := {x | x ∈ simplex m₀ ∧ ∀ v : Fin m₀, x v ≤ c_tr}
+  have hsimTr_compact : IsCompact simTr := by
+    have hclosed : IsClosed {x : Fin m₀ → ℝ | ∀ v : Fin m₀, x v ≤ c_tr} := by
+      have : {x : Fin m₀ → ℝ | ∀ v : Fin m₀, x v ≤ c_tr} = ⋂ v : Fin m₀, {x | x v ≤ c_tr} := by
+        ext x; simp
+      rw [this]
+      exact isClosed_iInter fun v => isClosed_le (continuous_apply v) continuous_const
+    exact (isCompact_simplex m₀).inter_right hclosed
+  have hsimTr_unif : (fun _ : Fin m₀ => (1 : ℝ) / (m₀ : ℝ)) ∈ simTr := by
+    have hm_pos : (0 : ℝ) < (m₀ : ℝ) := by exact_mod_cast (by omega : 0 < m₀)
+    refine ⟨⟨fun _ => div_nonneg zero_le_one hm_pos.le, by
+      simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, ne_of_gt hm_pos]⟩, fun _ => ?_⟩
+    have hm_ge4 : (4 : ℝ) ≤ (m₀ : ℝ) := by exact_mod_cast (by omega : 4 ≤ m₀)
+    have hq_ge3 : (3 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq3
+    have hden_pos : (0 : ℝ) < (q : ℝ) ^ 2 + 1 := by positivity
+    dsimp only [c_tr]
+    have h1 : (1 : ℝ) / (m₀ : ℝ) ≤ 1 / 4 := one_div_le_one_div_of_le (by norm_num) hm_ge4
+    have h2 : (1 : ℝ) / ((q : ℝ) ^ 2 + 1) ≤ 1 / 10 :=
+      one_div_le_one_div_of_le (by norm_num) (by nlinarith)
+    linarith
+  have hcont_q₀ : Continuous (fun p : (Fin m₀ → Fin m₀ → ℝ) × (Fin m₀ → ℝ) => mSubMatFormR p.1 q₀ p.2) := by
+    have hmv : ∀ u : Fin m₀, Continuous (fun p : (Fin m₀ → Fin m₀ → ℝ) × (Fin m₀ → ℝ) => matVec p.1 p.2 u) :=
+      fun u => continuous_finsetSum _ fun v _ =>
+        ((continuous_apply v).comp ((continuous_apply u).comp continuous_fst)).mul
+          ((continuous_apply v).comp continuous_snd)
+    have h1 : Continuous (fun p : (Fin m₀ → Fin m₀ → ℝ) × (Fin m₀ → ℝ) => ∑ u : Fin m₀, (matVec p.1 p.2 u) ^ 2) :=
+      continuous_finsetSum _ fun u _ => (hmv u).pow 2
+    have h2 : Continuous (fun p : (Fin m₀ → Fin m₀ → ℝ) × (Fin m₀ → ℝ) => ∑ u : Fin m₀, matVec p.1 p.2 u) :=
+      continuous_finsetSum _ fun u _ => hmv u
+    have h3 : Continuous (fun p : (Fin m₀ → Fin m₀ → ℝ) × (Fin m₀ → ℝ) => ∑ u : Fin m₀, p.2 u) :=
+      continuous_finsetSum _ fun u _ => (continuous_apply u).comp continuous_snd
+    have h4 : Continuous (fun p : (Fin m₀ → Fin m₀ → ℝ) × (Fin m₀ → ℝ) => ∑ u : Fin m₀, (p.2 u) ^ 2) :=
+      continuous_finsetSum _ fun u _ => ((continuous_apply u).comp continuous_snd).pow 2
+    dsimp [mSubMatFormR]
+    exact (continuous_const.mul (h1.sub ((h2.pow 2).div_const _))).add ((h3.pow 2).sub h4)
+  obtain ⟨A_star, hA_star, w_star, hw_star_tr, hmin_tr⟩ :=
+    exists_isMinOn_prod (matBox_compact adj) hsimTr_compact (adjMat_mem_matBox adj) hsimTr_unif hcont_q₀
+  have hzero_star : mSubMatFormR A_star q₀ w_star = 0 := by
+    have hnn := hq₀_mem A_star hA_star w_star hw_star_tr.1
+    by_contra hne
+    set δ : ℝ := mSubMatFormR A_star q₀ w_star
+    have hδ_pos : 0 < δ := lt_of_le_of_ne hnn (Ne.symm hne)
+    let lam₁ : ℝ := min (q : ℝ) (Real.sqrt (q₀ ^ 2 + δ / ((m₀ : ℝ) ^ 2 + 1)))
+    have hlam₁_gt : q₀ < lam₁ := by
+      refine lt_min hq₀_lt ?_
+      have hsq_lt : q₀ ^ 2 < Real.sqrt (q₀ ^ 2 + δ / ((m₀ : ℝ) ^ 2 + 1)) ^ 2 := by
+        rw [Real.sq_sqrt (by positivity)]
+        have : 0 < δ / ((m₀ : ℝ) ^ 2 + 1) := div_pos hδ_pos (by positivity)
+        linarith
+      nlinarith [Real.sqrt_nonneg (q₀ ^ 2 + δ / ((m₀ : ℝ) ^ 2 + 1)), hq₀_pos]
+    have hlam₁_mem : lam₁ ∈ S := by
+      refine ⟨by linarith, min_le_left _ _, fun A hA x hx => ?_⟩
+      by_cases hx_tr : x ∈ simTr
+      · have hge_δ : δ ≤ mSubMatFormR A q₀ x := hmin_tr A hA x hx_tr
+        have hmv_le1 : ∀ u : Fin m₀, matVec A x u ≤ 1 := fun u => by
+          unfold matVec
+          calc ∑ v : Fin m₀, A u v * x v ≤ ∑ v : Fin m₀, 1 * x v :=
+                Finset.sum_le_sum fun v _ => by
+                  have h1 : adjMat adj u v ≤ 1 := by unfold adjMat; split_ifs <;> norm_num
+                  nlinarith [(hA u v).2, hx.1 v]
+            _ = 1 := by simp [hx.2]
+        have hY_le : ∑ u : Fin m₀, matVec A x u ≤ (m₀ : ℝ) := by
+          calc ∑ u : Fin m₀, matVec A x u ≤ ∑ _u : Fin m₀, (1 : ℝ) := Finset.sum_le_sum fun u _ => hmv_le1 u
+            _ = (m₀ : ℝ) := by simp
+        have hY_nn : 0 ≤ ∑ u : Fin m₀, matVec A x u :=
+          Finset.sum_nonneg fun u _ => Finset.sum_nonneg fun v _ => mul_nonneg (hA u v).1 (hx.1 v)
+        have hC1_lb : -((m₀ : ℝ) ^ 2) ≤ (∑ u : Fin m₀, (matVec A x u) ^ 2) -
+            (∑ u : Fin m₀, matVec A x u) ^ 2 / ((m₀ : ℝ) - 1) := by
+          have h1 : (∑ u : Fin m₀, matVec A x u) ^ 2 / ((m₀ : ℝ) - 1) ≤ (m₀ : ℝ) ^ 2 := by
+            rw [div_le_iff₀ hm1_pos]
+            have hm_ge2 : (1 : ℝ) ≤ (m₀ : ℝ) - 1 := by
+              have : (3 : ℝ) ≤ (m₀ : ℝ) := by exact_mod_cast hm3
+              linarith
+            nlinarith
+          have h2 : 0 ≤ ∑ u : Fin m₀, (matVec A x u) ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
+          linarith
+        have hlam_sq_le : lam₁ ^ 2 - q₀ ^ 2 ≤ δ / ((m₀ : ℝ) ^ 2 + 1) := by
+          have hle_sqrt : lam₁ ≤ Real.sqrt (q₀ ^ 2 + δ / ((m₀ : ℝ) ^ 2 + 1)) := min_le_right _ _
+          have hsq : lam₁ ^ 2 ≤ q₀ ^ 2 + δ / ((m₀ : ℝ) ^ 2 + 1) := by
+            have h1 : lam₁ ^ 2 ≤ Real.sqrt (q₀ ^ 2 + δ / ((m₀ : ℝ) ^ 2 + 1)) ^ 2 := by
+              nlinarith [hq₀_pos, hlam₁_gt]
+            rw [Real.sq_sqrt (by positivity)] at h1; exact h1
+          linarith
+        have hdiff_eq : mSubMatFormR A lam₁ x - mSubMatFormR A q₀ x =
+            (lam₁ ^ 2 - q₀ ^ 2) * ((∑ u : Fin m₀, (matVec A x u) ^ 2) -
+              (∑ u : Fin m₀, matVec A x u) ^ 2 / ((m₀ : ℝ) - 1)) := by
+          unfold mSubMatFormR; rw [Fintype.card_fin]; ring
+        have hdiff_lb : -((lam₁ ^ 2 - q₀ ^ 2) * (m₀ : ℝ) ^ 2) ≤ mSubMatFormR A lam₁ x - mSubMatFormR A q₀ x := by
+          rw [hdiff_eq]
+          have hpos_d : 0 ≤ lam₁ ^ 2 - q₀ ^ 2 := by nlinarith [hq₀_pos, hlam₁_gt]
+          nlinarith [mul_le_mul_of_nonneg_left hC1_lb hpos_d]
+        have hprod_le : (lam₁ ^ 2 - q₀ ^ 2) * (m₀ : ℝ) ^ 2 ≤ δ := by
+          calc (lam₁ ^ 2 - q₀ ^ 2) * (m₀ : ℝ) ^ 2
+              ≤ (δ / ((m₀ : ℝ) ^ 2 + 1)) * (m₀ : ℝ) ^ 2 :=
+                mul_le_mul_of_nonneg_right hlam_sq_le (sq_nonneg _)
+            _ ≤ δ := by
+                rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity : (0 : ℝ) < (m₀ : ℝ) ^ 2 + 1)]
+                nlinarith
+        linarith
+      · have hnot_tr : ¬ (∀ v : Fin m₀, x v ≤ c_tr) := fun h => hx_tr ⟨hx, h⟩
+        push Not at hnot_tr
+        obtain ⟨v, hv_gt⟩ := hnot_tr
+        have hlb := mSubMatFormR_corner_lower_bound hm3 adj hno_full_in A hA lam₁ (by linarith) x hx v
+        have hη_nn : 0 ≤ 1 - x v := by
+          have : x v ≤ 1 := by rw [← hx.2]; exact Finset.single_le_sum (fun u _ => hx.1 u) (Finset.mem_univ v)
+          linarith
+        have hη_lt : 1 - x v < 1 / ((q : ℝ) ^ 2 + 1) := by dsimp only [c_tr] at hv_gt; linarith
+        have hlam_le_q : lam₁ ≤ (q : ℝ) := min_le_left _ _
+        have hfac_nn : 0 ≤ 1 - (lam₁ ^ 2 + 1) * (1 - x v) := by
+          have h1 : lam₁ ^ 2 + 1 ≤ (q : ℝ) ^ 2 + 1 := by nlinarith [hq₀_pos, hlam₁_gt]
+          have h2 : (1 - x v) * ((q : ℝ) ^ 2 + 1) ≤ 1 :=
+            (le_div_iff₀ (by positivity : (0 : ℝ) < (q : ℝ) ^ 2 + 1)).mp hη_lt.le
+          nlinarith
+        linarith [mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hη_nn) hfac_nn]
+    exact (not_lt_of_ge (le_csSup hS_bdd hlam₁_mem)) hlam₁_gt
+  -- Step 6: extract strictly positive primal/dual pair & pure PSD via `purePSD_critical_extract`!
+  have hmin_all : ∀ A ∈ matBox adj, ∀ x ∈ simplex m₀,
+      mSubMatFormR A_star q₀ w_star ≤ mSubMatFormR A q₀ x := fun A hA x hx => by
+    rw [hzero_star]; exact hq₀_mem A hA x hx
+  have hc_lt1 : c_tr < 1 := by
+    dsimp only [c_tr]; have : 0 < 1 / ((q : ℝ) ^ 2 + 1) := div_pos one_pos (by positivity); linarith
+  have hw_lt1 : ∀ u : Fin m₀, w_star u < 1 := fun u => lt_of_le_of_lt (hw_star_tr.2 u) hc_lt1
+  have hw_star_1mS2_pos : 0 < 1 - ∑ u : Fin m₀, (w_star u) ^ 2 := by
+    have hsq : ∑ u : Fin m₀, (w_star u) ^ 2 ≤ c_tr * ∑ u : Fin m₀, w_star u := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_le_sum fun u _ => by
+        have := hw_star_tr.2 u; nlinarith [hw_star_tr.1.1 u]
+    rw [hw_star_tr.1.2, mul_one] at hsq
+    linarith
+  obtain ⟨hw_star_pos, ht_star_pos, hr_pos, hr_sum_star, hKKT_star, hPSD_star, hzero_adj⟩ :=
+    purePSD_critical_extract hq3 hmq adj hfree hIH q₀ hq₀_ge hq₀_lt A_star hA_star w_star
+      hw_star_tr.1 hw_lt1 hw_star_1mS2_pos hzero_star hmin_all
+  let t_star : ℝ := q₀ / ((m₀ : ℝ) - 1) * ∑ u : Fin m₀, matVec (adjMat adj) w_star u
+  let r_star : Fin m₀ → ℝ := fun u => t_star - q₀ * matVec (adjMat adj) w_star u
+  have hr_def' : ∀ u : Fin m₀, r_star u = t_star - q₀ * matVec (adjMat adj) w_star u := fun _ => rfl
+  have hPSD_all : ∀ (z : Fin m₀ → ℝ) (s : ℝ), 0 ≤ normUsqShiftR q₀ adj z s := fun z s => by
+    rw [normUsqShiftR_eq_normUsqShiftMat]
+    exact (hPSD_star z).trans (mSubMatFormR_le_normUsqShiftMat (by rw [Fintype.card_fin]; exact hm2₀) q₀ _ z s)
+  have hPSD_rev_all : ∀ (z : Fin m₀ → ℝ) (s : ℝ), 0 ≤ normUsqShiftR q₀ (revAdj adj) z s :=
+    (normUsqShiftR_psd_iff_revAdj q₀ adj).mp hPSD_all
+  have hzero_primal : normUsqShiftR q₀ adj w_star t_star = 0 := by
+    rw [normUsqShiftR_eq_normUsqShiftMat,
+      normUsqShiftMat_eq_mSubMatFormR_add_sq (by rw [Fintype.card_fin]; exact hm2₀),
+      hzero_adj, zero_add]
+    have hts : t_star = q₀ * (∑ u : Fin m₀, matVec (adjMat adj) w_star u) / ((Fintype.card (Fin m₀) : ℝ) - 1) := by
+      dsimp only [t_star]; rw [Fintype.card_fin]; ring
+    rw [hts, sub_self, zero_pow (by decide), mul_zero]
+  have hzero_dual : normUsqShiftR q₀ (revAdj adj) r_star 1 = 0 := by
+    have hr_pos_eq : ∀ u : Fin m₀, max (t_star - q₀ * ∑ v ∈ outN adj u, w_star v) 0 = r_star u := fun u => by
+      rw [← matVec_adjMat_eq_outN, ← hr_def' u, max_eq_left (hr_pos u).le]
+    have hpos_val : normUsqShiftPos q₀ adj w_star t_star = -0 := by
+      rw [neg_zero, ← hzero_primal]
+      unfold normUsqShiftPos normUsqShiftR
+      congr 3
+      exact Finset.sum_congr rfl fun u _ => by rw [hr_pos_eq u, hr_def' u, matVec_adjMat_eq_outN]
+    have hrev_pos := normUsqShiftPos_reverse_duality q₀ adj w_star (fun v => (hw_star_pos v).le)
+      hw_star_tr.1.2 t_star 0
+      (by simp_rw [hr_pos_eq]; exact hr_sum_star)
+      (fun v => by
+        simp_rw [hr_pos_eq]
+        rw [add_zero, ← hKKT_star v]
+        congr 2
+        rw [sum_outN_eq (revAdj adj) v r_star]
+        exact Finset.sum_congr rfl fun u _ => by
+          by_cases huv : adj u v <;> simp [adjMat, revAdj, huv]; rfl)
+      hpos_val
+    have hrev_eq : normUsqShiftPos q₀ (revAdj adj) r_star 1 = normUsqShiftR q₀ (revAdj adj) r_star 1 := by
+      unfold normUsqShiftPos normUsqShiftR
+      congr 3
+      refine Finset.sum_congr rfl fun v _ => ?_
+      have hv : 1 - q₀ * ∑ u ∈ outN (revAdj adj) v, r_star u = w_star v := by
+        have h1 : (∑ u ∈ outN (revAdj adj) v, r_star u) = ∑ u : Fin m₀, adjMat adj u v * r_star u := by
+          rw [sum_outN_eq (revAdj adj) v r_star]
+          exact Finset.sum_congr rfl fun u _ => by
+            by_cases huv : adj u v <;> simp [adjMat, revAdj, huv]
+        rw [h1]; linarith [hKKT_star v]
+      rw [hv, max_eq_left (hw_star_pos v).le]
+    rw [← hrev_eq]
+    simpa only [hr_pos_eq, add_zero, neg_zero, zero_mul] using hrev_pos
+  exact hNoPure q m₀ ⟨{
+    hq := hq3
+    hm := hmq
+    adj := adj
+    decAdj := inferInstance
+    hfree := hfree
+    hmax := hmax
+    hIH_frac := hIH
+    q₀ := q₀
+    hq₀_ge := hq₀_ge
+    hq₀_lt := hq₀_lt
+    w := w_star
+    hw_pos := hw_star_pos
+    hw_sum := hw_star_tr.1.2
+    t := t_star
+    ht_pos := ht_star_pos
+    r := r_star
+    hr_def := hr_def'
+    hr_pos := hr_pos
+    hr_sum := hr_sum_star
+    hKKT := hKKT_star
+    hPSD := hPSD_all
+    hPSD_rev := hPSD_rev_all
+    hzero := hzero_primal
+    hzero_rev := hzero_dual
+  }⟩
+
 end
 
 end
@@ -17383,3 +18987,99 @@ info: 'LeanCH.DirectCapstone.exists_liftContraction_leftInv_of_normUsqShift_nonn
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.exists_liftContraction_leftInv_of_normUsqShift_nonneg
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShiftPos_le_normUsqShiftR' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShiftPos_le_normUsqShiftR
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShiftPos_antitone_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShiftPos_antitone_arcs
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShiftPos_le_matBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShiftPos_le_matBox
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShiftPos_eq_matBox_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShiftPos_eq_matBox_attained
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShiftMat_q2_nonneg_of_matBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShiftMat_q2_nonneg_of_matBox
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShiftPos_q2_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShiftPos_q2_nonneg
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShiftPos_support_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShiftPos_support_monotone
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShiftPos_subst_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShiftPos_subst_ge
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShiftPos_reverse_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShiftPos_reverse_duality
+
+/--
+info: 'LeanCH.DirectCapstone.liftMatR_transpose_eq_revAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.liftMatR_transpose_eq_revAdj
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShiftR_eq_liftMatR_sq_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShiftR_eq_liftMatR_sq_sub
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShiftR_psd_iff_revAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShiftR_psd_iff_revAdj
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShift_psd_iff_revAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShift_psd_iff_revAdj
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.exists_liftContraction_leftInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.exists_liftContraction_leftInv
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.nonedge_mutual_dist2_at_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.nonedge_mutual_dist2_at_q3
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_no_purePSDCriticalObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_no_purePSDCriticalObstruction
