@@ -223,6 +223,8 @@ def maximal_anchor_controls():
 
 
 def localized_control():
+    from check_localized_parents import restricted_nullity
+
     a = matrix(JOIN_ROWS).astype(int)
     n, r = 27, 9
     u, t, w = list(range(9, 19)), list(range(19, 27)), list(range(9))
@@ -235,6 +237,7 @@ def localized_control():
     assert prime_by_distinguishers(a) and distances(a).max() < n
     assert [a[:, i].sum() for i in (0, p, j)] == [9, 9, 9]
     assert a[0] @ np.maximum(0, a.sum(0)-r+1) == 12
+    assert restricted_nullity(a, full ^ (inc[0] | 1), r) == 1
     assert JOIN_ROWS[p] | JOIN_ROWS[j] == um and (inc[p] | (1 << p)) & (inc[j] | (1 << j)) == wm
     for root in (0, p, j):
         assert JOIN_ROWS[root] | union_rows(JOIN_ROWS, JOIN_ROWS[root]) == full ^ (inc[root] | (1 << root))

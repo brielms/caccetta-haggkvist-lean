@@ -109,7 +109,16 @@ def low_anchor_control(k):
         ext = np.any(a[succ], axis=0)
         ext[succ] = False
         assert r-int(ext.sum()) == d-2 >= quota[root]
-    return dict(n=len(a), r=r, high_score=2*d, certified_rank=2*d+k-3, low_score=2*m)
+    # The two vertex types are orbits: inner rotations and simultaneous
+    # fiber shifts preserve the matching deleted at the outer joins.
+    exact = []
+    for i in (0, m):
+        outside = a[:, i] == 0
+        outside[i] = False
+        exact.append(restricted_nullity(a, bits(np.flatnonzero(outside)), r))
+    assert k != 3 or exact == [28, 28]
+    return dict(n=len(a), r=r, high_score=2*d, certified_nullity=2*d+k-3,
+                low_score=2*m, exact_high_low_nullities=exact)
 
 
 def restricted_nullity(a, vertices, r):
