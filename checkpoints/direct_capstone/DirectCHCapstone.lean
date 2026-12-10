@@ -8064,6 +8064,157 @@ theorem literal_CH_of_no_maximal_strictBallSubsetGrowth
   obtain ⟨free,complete,pos,growth⟩ := BallReduction.least_completed_blowup_growth O
   exact hno q O.hq _ _ free complete pos growth
 
+private theorem walk_split_at {V : Type*} (D : V → V → Prop) (a b : ℕ) (u z : V) :
+    (∃ y, hasWalk D a u y ∧ hasWalk D b y z) ↔ hasWalk D (a+b) u z := by
+  induction a generalizing u with
+  | zero =>
+    change (∃ y, u = y ∧ hasWalk D b y z) ↔ hasWalk D (0+b) u z
+    simp
+  | succ a ih =>
+    rw [Nat.succ_add]
+    constructor
+    · rintro ⟨y, ⟨h, huh, hhy⟩, hyz⟩
+      exact ⟨h, huh, (ih _).mp ⟨y, hhy, hyz⟩⟩
+    · rintro ⟨h, huh, hhz⟩
+      obtain ⟨y, hhy, hyz⟩ := (ih _).mpr hhz
+      exact ⟨y, ⟨h, huh, hhy⟩, hyz⟩
+
+/-- Composing two positive-radius balls gives exactly the walks of lengths
+two through the sum of the radii, in any finite digraph. -/
+theorem mem_mixed_ball_image_iff {V : Type*} [Fintype V] (D : V → V → Prop)
+    {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b) (S : Finset V) (z : V) :
+    z ∈ relImage (fun x y => y ∈ outBall D b x) (relImage (fun x y => y ∈ outBall D a x) S) ↔
+      ∃ u ∈ S, ∃ k, 2 ≤ k ∧ k ≤ a+b ∧ hasWalk D k u z := by
+  classical
+  constructor
+  · intro hz
+    obtain ⟨y, hy, hz⟩ := mem_relImage.mp hz
+    obtain ⟨u, hu, hy⟩ := mem_relImage.mp hy
+    obtain ⟨_, j, hj, hja, hwy⟩ := Finset.mem_filter.mp hy
+    obtain ⟨_, k, hk, hkb, hwz⟩ := Finset.mem_filter.mp hz
+    exact ⟨u, hu, j+k, by omega, by omega, (walk_split_at D j k u z).mp ⟨y, hwy, hwz⟩⟩
+  · rintro ⟨u, hu, k, hk, hkab, hw⟩
+    let j := min a (k-1)
+    have hsplit : j + (k-j) = k := by dsimp [j]; omega
+    have hw' : hasWalk D (j + (k-j)) u z := hsplit.symm ▸ hw
+    obtain ⟨y, huy, hyz⟩ := (walk_split_at D j (k-j) u z).mpr hw'
+    exact mem_relImage.mpr ⟨y, mem_relImage.mpr ⟨u, hu, Finset.mem_filter.mpr
+      ⟨Finset.mem_univ _, j, by dsimp [j]; omega, by dsimp [j]; omega, huy⟩⟩,
+      Finset.mem_filter.mpr ⟨Finset.mem_univ _, k-j, by dsimp [j]; omega, by dsimp [j]; omega, hyz⟩⟩
+
+/-- The positive-ball relations commute on every root set. -/
+theorem mixed_ball_images_commute {V : Type*} [Fintype V] (D : V → V → Prop)
+    {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b) (S : Finset V) :
+    relImage (fun x y => y ∈ outBall D b x) (relImage (fun x y => y ∈ outBall D a x) S) =
+      relImage (fun x y => y ∈ outBall D a x) (relImage (fun x y => y ∈ outBall D b x) S) := by
+  ext z
+  rw [mem_mixed_ball_image_iff D ha hb, mem_mixed_ball_image_iff D hb ha, Nat.add_comm a b]
+
+/-- The larger-radius branch of asymmetric pruning gives the smaller-radius
+bound on exactly the same witness. -/
+theorem exists_smallBall_nonpos_growth_of_isQFree {m a b : ℕ} (hm : 0 < m)
+    (ha : 1 ≤ a) (hab : a ≤ b) (D : Fin m → Fin m → Prop)
+    (hf : IsQFree D (a + b)) (hpos : PositiveIndegree D) :
+    let A : Fin m → Fin m → Prop := fun x y => y ∈ outBall D a x
+    let B : Fin m → Fin m → Prop := fun x y => y ∈ outBall D b x
+    ∃ S : Finset (Fin m), S.Nonempty ∧ S ≠ Finset.univ ∧
+      2*(relImage A S).card ≤ S.card + (relImage B (relImage A S)).card := by
+  classical
+  intro A B
+  have hb := ha.trans hab
+  obtain ⟨S, hS, hpr, h | h⟩ := exists_asymBall_nonpos_growth_of_isQFree hm ha hb D hf hpos
+  · exact ⟨S, hS, hpr, h⟩
+  · have hsub : relImage A S ⊆ relImage B S := by
+      intro y hy
+      obtain ⟨x, hx, hxy⟩ := mem_relImage.mp hy
+      obtain ⟨_, k, h1, hka, hw⟩ := Finset.mem_filter.mp hxy
+      exact mem_relImage.mpr ⟨x, hx, Finset.mem_filter.mpr ⟨Finset.mem_univ _, k, h1, hka.trans hab, hw⟩⟩
+    refine ⟨S, hS, hpr, ?_⟩
+    change 2*(relImage B S).card ≤ S.card + (relImage A (relImage B S)).card at h
+    rw [← mixed_ball_images_commute D ha hb S] at h
+    exact le_trans (Nat.mul_le_mul_left _ (Finset.card_le_card hsub)) h
+
+/-- Every proper nonempty root set strictly expands under one step if all the
+strict subset inequalities hold. No indegree or cycle hypothesis is needed. -/
+theorem StrictBallSubsetGrowth.card_lt_image {V : Type*} [Fintype V] {D : V → V → Prop}
+    {q : ℕ} (hs : StrictBallSubsetGrowth q D) (hq : 2 ≤ q) (S : Finset V)
+    (hS : S.Nonempty) (hp : S ≠ Finset.univ) : S.card < (relImage D S).card := by
+  classical
+  generalize he : (relImage D S).card = k
+  induction k using Nat.strong_induction_on generalizing S with
+  | h k ih =>
+    by_contra! hsmall
+    let X := relImage D S
+    let Y := relImage (fun x y => y ∈ outBall D (q-1) x) X
+    have hxk : X.card = k := he
+    have hstrict : (q-1)*S.card + Y.card < q*X.card := hs S hS hp
+    have hxle : X.card ≤ S.card := hxk ▸ hsmall
+    have hprod := Nat.mul_le_mul_left (q-1) hxle
+    have heq : q*X.card = (q-1)*X.card + X.card := by
+      conv_lhs => rw [show q = (q-1)+1 by omega]
+      exact Nat.succ_mul _ _
+    have hylt : Y.card < X.card := by omega
+    have hnext : relImage D X ⊆ Y := by
+      intro z hz
+      obtain ⟨y, hy, hyz⟩ := mem_relImage.mp hz
+      exact mem_relImage.mpr ⟨y, hy, Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, 1, by decide, by omega, z, hyz, rfl⟩⟩
+    have hnextlt := (Finset.card_le_card hnext).trans_lt hylt
+    have hxne : X.Nonempty := Finset.card_pos.mp (by omega)
+    have hxpr : X ≠ Finset.univ := by
+      intro hx
+      have hsuniv := Finset.card_lt_card (Finset.ssubset_univ_iff.mpr hp)
+      rw [hx] at hxle
+      omega
+    exact (Nat.not_lt_of_ge hnextlt.le) (ih _ (hnextlt.trans_eq hxk) X hxne hxpr rfl)
+
+private theorem radius_one_image {V : Type*} [Fintype V] (D : V → V → Prop) (S : Finset V) :
+    relImage (fun x y => y ∈ outBall D 1 x) S = relImage D S := by
+  classical
+  ext z
+  constructor
+  · intro h
+    obtain ⟨x, hx, hxz⟩ := mem_relImage.mp h
+    obtain ⟨_, k, h1, hk, hw⟩ := Finset.mem_filter.mp hxz
+    have he : k = 1 := by omega
+    subst k
+    obtain ⟨y, hxy, hyz⟩ := hw
+    change y=z at hyz
+    exact mem_relImage.mpr ⟨x, hx, hyz ▸ hxy⟩
+  · intro h
+    obtain ⟨x, hx, hxz⟩ := mem_relImage.mp h
+    exact mem_relImage.mpr ⟨x, hx, Finset.mem_filter.mpr ⟨Finset.mem_univ _, 1, by decide, by decide, z, hxz, rfl⟩⟩
+
+/-- Exact remaining window after combining strict subset growth and
+asymmetric pruning. With d the first increment and g the outer increment, the
+same proper root set satisfies 0 < d ≤ g < (q-1)d. -/
+theorem exists_mixed_growth_window {m q : ℕ} (hm : 0 < m) (hq : 2 ≤ q)
+    (D : Fin m → Fin m → Prop) (hf : IsQFree D q) (hpos : PositiveIndegree D)
+    (hs : StrictBallSubsetGrowth q D) :
+    ∃ S : Finset (Fin m), S.Nonempty ∧ S ≠ Finset.univ ∧
+      let X := relImage D S
+      let Y := relImage (fun x y => y ∈ outBall D (q-1) x) X
+      0 < X.card - S.card ∧ X.card - S.card ≤ Y.card - X.card ∧
+        Y.card - X.card < (q-1)*(X.card - S.card) := by
+  classical
+  have hq' : 1+(q-1)=q := by omega
+  obtain ⟨S, hS, hp, hw⟩ := exists_smallBall_nonpos_growth_of_isQFree
+    (a := 1) (b := q-1) hm (by decide) (by omega) D (hq'.symm ▸ hf) hpos
+  rw [radius_one_image D S] at hw
+  let X := relImage D S
+  let Y := relImage (fun x y => y ∈ outBall D (q-1) x) X
+  change 2*X.card ≤ S.card + Y.card at hw
+  have hSX : S.card < X.card := hs.card_lt_image hq S hS hp
+  have hstrict : (q-1)*S.card + Y.card < q*X.card := hs S hS hp
+  have hprod : q*X.card = (q-1)*S.card + (q-1)*(X.card-S.card) + X.card := by
+    rw [← Nat.mul_add, Nat.add_sub_of_le hSX.le]
+    conv_lhs => rw [show q = (q-1)+1 by omega]
+    exact Nat.succ_mul _ _
+  refine ⟨S, hS, hp, ?_⟩
+  change 0 < X.card - S.card ∧ X.card - S.card ≤ Y.card - X.card ∧
+    Y.card - X.card < (q-1)*(X.card - S.card)
+  omega
+
 end
 
 end
@@ -8461,3 +8612,21 @@ info: 'LeanCH.DirectCapstone.literal_CH_of_no_maximal_strictBallSubsetGrowth' de
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH_of_no_maximal_strictBallSubsetGrowth
+
+/--
+info: 'LeanCH.DirectCapstone.exists_smallBall_nonpos_growth_of_isQFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.exists_smallBall_nonpos_growth_of_isQFree
+
+/--
+info: 'LeanCH.DirectCapstone.StrictBallSubsetGrowth.card_lt_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StrictBallSubsetGrowth.card_lt_image
+
+/--
+info: 'LeanCH.DirectCapstone.exists_mixed_growth_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.exists_mixed_growth_window
