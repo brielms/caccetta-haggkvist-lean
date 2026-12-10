@@ -113,6 +113,8 @@ The three identities in (1) attain their actual row counts on both equality mode
 
 ## A Hall bound for partial parents with no common child vertex
 
+[Simultaneous representatives for cyclic children](CyclicOverlap.md) proves a global allocation across these overlaps in the literal out-regular problem. The estimates below retain arbitrary positive root and head prices.
+
 Let $w>0$ and $b(S)=w(N^+[S])-w(S)$. Within a nonempty cyclic terminal child choose a nonempty $C$ minimizing $b$, breaking ties by minimum size. Every terminal SCC of $C$ has exterior boundary contained in the boundary of $C$, so this choice is strongly connected. In an $r$-out-regular counterexample a child of a high-indegree pivot has boundary less than $r$, whereas a singleton has boundary $r$. The extremal subset in that case is cyclic. This minimizes the mass of exterior heads that the child must share, while retaining its actual parent.
 
 Set $H=N^+[C]$, $\kappa=w(H)-w(C)$ and, for $|C|>1$, $\eta=\min_{\varnothing\ne S\subsetneq C}(b(S)-\kappa)>0$. For $h\in H$ let $F_h=C\cap N^-[h]$. If $\varnothing\ne M\subsetneq C$, then
@@ -141,6 +143,15 @@ b(C\cup D)\le \min(b(C),b(D))-\min(\eta_C,\eta_D)
 -w\big((N^+[C]\cap N^+[D])\setminus N^+[C\cap D]\big). \tag{8}
 $$
 Expand $b(C)+b(D)-b(C\cap D)-b(C\cup D)$ to get exactly the last mass with positive sign. The intersection is proper in both sets. In the literal integral problem the drop is at least one. An inclusion-minimal minimizer inside the union meets both differences, since no subset of either old atom has so small a boundary. Its labels remain in the union of the original successor sets; it need not be contained in either individual successor set.
+
+There is still a protected exterior after such a merge. In the literal problem let $C\subseteq N^+(i)$, $D\subseteq N^+(j)$ intersect, and put $\delta_v=e_v-r$. Both closed predecessor sets avoid $\Gamma(C\cap D)$, and their common part avoids $\Gamma(C\cup D)$. Thus at $n\le3r$,
+$$
+|V\setminus\Gamma(C\cup D)|\ge |N^-[i]\cap N^-[j]|
+\ge 3+\delta_i+\delta_j+(3r-n),
+$$
+since $\Gamma(C\cap D)$ contains the $r+1$ closed successors of any common vertex.
+
+In particular choose a global minimizer $C$ of the cardinal exterior boundary over nonempty sets with $\Gamma(C)\ne V$, taking minimum order at a tie. The high-pivot child supplies an admissible set of boundary less than $r$, so $C$ is cyclic and has (6). If a local atom $D\subseteq N^+(j)$ crosses $C$, (8) forces $\Gamma(C\cup D)=V$. Since $N^-[j]$ avoids $\Gamma(D)$, all $e_j+1$ of its vertices lie in $\Gamma(C)$. Each one's child representatives miss $N^+(j)\cap C$, by triangle-freeness. This intersection is nonempty and proper. Formula (6) gives $e_j+1\le |C|-|N^+(j)\cap C|-\eta$. Hence a global atom of order at most $r+2$ cannot cross any local atom of a high pivot. If the global atom itself is contained in a high pivot's successors, the protected exterior already rules out such a crossing regardless of its order.
 
 There is a complementary way to price the same partial overlaps using the SCC quadratic bound supplied in the director's addendum. For a child law $a$ write $c_h=a(N^-(h)\cap C)$ at $h\in H\setminus C$. The exterior amount discarded by retaining $c_h(1-c_h)$ is exactly $(1-c_h)^2$. At any exterior head $h$,
 $$
