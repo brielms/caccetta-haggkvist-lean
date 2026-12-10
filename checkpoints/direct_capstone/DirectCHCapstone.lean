@@ -16063,6 +16063,263 @@ theorem normUsqShift_of_normal_diregular_nonedge_skew_gap {q r n : ℕ}
   rw [← hsplit] at hg
   linarith
 
+/-! ### Part 20: Exact `(n + 1)`-Dimensional Lift `C_q = [[-qA, 1], [1ᵀ, 0]]` for All-Shift `Φ_q` -/
+
+/-- Exact `(n + 1) × (n + 1)` linear operator `C_q(D) = [[-qA, 1], [1ᵀ, 0]]` on `Option V`:
+    `some u` indexes vertices `V` and `none` indexes the free shift coordinate `t`. -/
+def liftMat {V : Type*} (q : ℕ) (D : V → V → Prop) [DecidableRel D] :
+    Option V → Option V → ℝ
+  | some u, some v => -(q : ℝ) * adjMat D u v
+  | some _, none   => 1
+  | none,   some _ => 1
+  | none,   none   => 0
+
+/-- **Exact `(n + 1)`-Dimensional Factorization of All-Shift `Φ_q` (Zero `n - 1` Denominator):**
+    For `z = (w, t) ∈ ℝ^{V ⊕ 1}`, `Φ_q(D, w, t) = ‖C_q z‖₂² - ‖z‖₂²` holds identically for all `n`. -/
+theorem normUsqShift_eq_liftMat_sq_sub {V : Type*} [Fintype V] (q : ℕ)
+    (D : V → V → Prop) [DecidableRel D] (z : Option V → ℝ) :
+    normUsqShift q D (fun u => z (some u)) (z none) =
+      (∑ o : Option V, (matVec (liftMat q D) z o) ^ 2) - ∑ o : Option V, (z o) ^ 2 := by
+  have hsome : ∀ u : V, matVec (liftMat q D) z (some u) =
+      z none - (q : ℝ) * ∑ v ∈ outN D u, z (some v) := fun u => by
+    unfold matVec
+    rw [Fintype.sum_option]
+    dsimp only [liftMat]
+    rw [one_mul, sum_outN_eq D u (fun v => z (some v))]
+    have hpt : ∀ v : V, -(q : ℝ) * adjMat D u v * z (some v) =
+        -(q : ℝ) * (if D u v then z (some v) else 0) := fun v => by
+      unfold adjMat; split_ifs <;> ring
+    simp_rw [hpt, ← Finset.mul_sum]
+    ring
+  have hnone : matVec (liftMat q D) z none = ∑ v : V, z (some v) := by
+    unfold matVec
+    rw [Fintype.sum_option]
+    dsimp only [liftMat]
+    simp
+  rw [Fintype.sum_option, Fintype.sum_option, hnone]
+  simp_rw [hsome]
+  unfold normUsqShift
+  ring
+
+/-- **Exact `(n + 1)`-Dimensional Vector Factorization of All-Shift `Φ_q^{vec}`:** -/
+theorem vectorNormUsqShift_eq_liftMat {V ι : Type*} [Fintype V] [Fintype ι] (q : ℕ)
+    (D : V → V → Prop) [DecidableRel D] (v : V → ι → ℝ) (t : ι → ℝ) :
+    let z : Option V → ι → ℝ := fun o k => Option.elim o (t k) (fun u => v u k)
+    vectorNormUsqShift q D v t =
+      (∑ o : Option V, ∑ k : ι, (∑ p : Option V, liftMat q D o p * z p k) ^ 2) -
+        ∑ o : Option V, ∑ k : ι, (z o k) ^ 2 := by
+  dsimp only
+  let z : Option V → ι → ℝ := fun o k => Option.elim o (t k) (fun u => v u k)
+  have hk : ∀ k : ι, normUsqShift q D (fun u => v u k) (t k) =
+      (∑ o : Option V, (∑ p : Option V, liftMat q D o p * z p k) ^ 2) -
+        ∑ o : Option V, (z o k) ^ 2 := fun k => by
+    simpa only [z, Option.elim_some, Option.elim_none, matVec] using
+      normUsqShift_eq_liftMat_sq_sub q D (fun o => z o k)
+  unfold vectorNormUsqShift
+  simp_rw [hk, Finset.sum_sub_distrib]
+  rw [Finset.sum_comm]
+  conv_rhs => rw [Finset.sum_comm (f := fun o k => (z o k) ^ 2)]
+
+/-- **All-Shift Symmetrized Contraction-`U` Master Theorem on `ℝ^{n+1}` (`M̃_{Φ_q}(D) ∈ SPN`):**
+    If an `(n + 1) × (n + 1)` Euclidean contraction `U` satisfies `R = U C_q` with
+    `R_{ww} + R_{ww}ᵀ ≥ 2 I_n` (entrywise), `R_{wt} + R_{tw} = 0` (exact zero on the free-sign
+    `w–t` block), and `R_{tt} ≥ 1`, then `0 ≤ vectorNormUsqShift q D v t` for every nonnegative-Gram
+    vector family `v` and every vector shift `t` (hence `M̃_{Φ_q}(D) ∈ SPN`). -/
+theorem vectorNormUsqShift_of_liftSymContraction {V ι : Type*} [Fintype V] [DecidableEq V] [Fintype ι]
+    (q : ℕ) (D : V → V → Prop) [DecidableRel D]
+    (U : Option V → Option V → ℝ)
+    (hU_contr : ∀ y : Option V → ℝ,
+      (∑ o : Option V, (∑ p : Option V, U o p * y p) ^ 2) ≤ ∑ p : Option V, (y p) ^ 2)
+    (hR_ww : ∀ u x : V, (if u = x then (2 : ℝ) else 0) ≤
+      (∑ a : Option V, U (some u) a * liftMat q D a (some x)) +
+      (∑ a : Option V, U (some x) a * liftMat q D a (some u)))
+    (hR_wt : ∀ u : V,
+      (∑ a : Option V, U (some u) a * liftMat q D a none) +
+      (∑ a : Option V, U none a * liftMat q D a (some u)) = 0)
+    (hR_tt : (1 : ℝ) ≤ ∑ a : Option V, U none a * liftMat q D a none)
+    (v : V → ι → ℝ) (hgram : ∀ u x : V, 0 ≤ ∑ k : ι, v u k * v x k) (t : ι → ℝ) :
+    0 ≤ vectorNormUsqShift q D v t := by
+  let z : Option V → ι → ℝ := fun o k => Option.elim o (t k) (fun u => v u k)
+  let R : Option V → Option V → ℝ := fun o p => ∑ a : Option V, U o a * liftMat q D a p
+  let Y : Option V → ι → ℝ := fun a k => ∑ p : Option V, liftMat q D a p * z p k
+  let G : Option V → Option V → ℝ := fun o p => ∑ k : ι, z o k * z p k
+  have hG_sym : ∀ o p : Option V, G o p = G p o := fun o p =>
+    Finset.sum_congr rfl fun k _ => mul_comm _ _
+  have hUY : ∀ o : Option V, ∀ k : ι, (∑ a : Option V, U o a * Y a k) = ∑ p : Option V, R o p * z p k := by
+    intro o k
+    dsimp only [Y, R]
+    simp_rw [Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun p _ => ?_
+    have hpt : ∀ a : Option V, U o a * (liftMat q D a p * z p k) =
+        (U o a * liftMat q D a p) * z p k := fun a => by ring
+    simp_rw [hpt, ← Finset.sum_mul]
+  have hstep1 : (∑ o : Option V, ∑ k : ι, (∑ p : Option V, R o p * z p k) ^ 2) ≤
+      ∑ a : Option V, ∑ k : ι, (Y a k) ^ 2 := by
+    calc (∑ o : Option V, ∑ k : ι, (∑ p : Option V, R o p * z p k) ^ 2)
+        = ∑ o : Option V, ∑ k : ι, (∑ a : Option V, U o a * Y a k) ^ 2 :=
+          Finset.sum_congr rfl fun o _ => Finset.sum_congr rfl fun k _ => by rw [hUY o k]
+      _ = ∑ k : ι, ∑ o : Option V, (∑ a : Option V, U o a * Y a k) ^ 2 := Finset.sum_comm
+      _ ≤ ∑ k : ι, ∑ a : Option V, (Y a k) ^ 2 :=
+          Finset.sum_le_sum fun k _ => hU_contr (fun a => Y a k)
+      _ = ∑ a : Option V, ∑ k : ι, (Y a k) ^ 2 := Finset.sum_comm
+  have hsq_lb : ∀ o : Option V, ∀ k : ι,
+      2 * (z o k * (∑ p : Option V, R o p * z p k) - (z o k) ^ 2) ≤
+        (∑ p : Option V, R o p * z p k) ^ 2 - (z o k) ^ 2 := fun o k => by
+    have hnn : 0 ≤ ((∑ p : Option V, R o p * z p k) - z o k) ^ 2 := sq_nonneg _
+    nlinarith only [hnn]
+  have hcross_eq : (∑ o : Option V, ∑ k : ι, 2 * (z o k * (∑ p : Option V, R o p * z p k) - (z o k) ^ 2)) =
+      ∑ o : Option V, ∑ p : Option V, (R o p + R p o - if o = p then (2 : ℝ) else 0) * G o p := by
+    have hA : (∑ o : Option V, ∑ k : ι, z o k * (∑ p : Option V, R o p * z p k)) =
+        ∑ o : Option V, ∑ p : Option V, R o p * G o p := by
+      refine Finset.sum_congr rfl fun o _ => ?_
+      have hinner : ∀ k : ι, z o k * (∑ p : Option V, R o p * z p k) =
+          ∑ p : Option V, R o p * (z o k * z p k) := fun k => by
+        rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun p _ => by ring
+      simp_rw [hinner]
+      rw [Finset.sum_comm]
+      exact Finset.sum_congr rfl fun p _ => (Finset.mul_sum _ _ _).symm
+    have hB : (∑ o : Option V, ∑ k : ι, (z o k) ^ 2) = ∑ o : Option V, G o o :=
+      Finset.sum_congr rfl fun o _ => Finset.sum_congr rfl fun k _ => sq (z o k)
+    have h1 : (∑ o : Option V, ∑ k : ι, 2 * (z o k * (∑ p : Option V, R o p * z p k) - (z o k) ^ 2)) =
+        2 * (∑ o : Option V, ∑ p : Option V, R o p * G o p) - 2 * (∑ o : Option V, G o o) := by
+      have hpt : ∀ o : Option V, ∀ k : ι,
+          2 * (z o k * (∑ p : Option V, R o p * z p k) - (z o k) ^ 2) =
+          2 * (z o k * (∑ p : Option V, R o p * z p k)) - 2 * (z o k) ^ 2 := fun o k => by ring
+      simp_rw [hpt, Finset.sum_sub_distrib, ← Finset.mul_sum, hA, hB]
+    have h2 : (∑ o : Option V, ∑ p : Option V, R p o * G o p) =
+        ∑ o : Option V, ∑ p : Option V, R o p * G o p := by
+      rw [Finset.sum_comm]
+      exact Finset.sum_congr rfl fun o _ => Finset.sum_congr rfl fun p _ => by rw [hG_sym p o]
+    have h3 : (∑ o : Option V, ∑ p : Option V, (if o = p then (2 : ℝ) else 0) * G o p) =
+        2 * ∑ o : Option V, G o o := by
+      have hterm : ∀ o : Option V, (∑ p : Option V, (if o = p then (2 : ℝ) else 0) * G o p) = 2 * G o o :=
+        fun o => by simp [ite_mul, zero_mul]
+      simp_rw [hterm, ← Finset.mul_sum]
+    have h4 : (∑ o : Option V, ∑ p : Option V, (R o p + R p o - if o = p then (2 : ℝ) else 0) * G o p) =
+        (∑ o : Option V, ∑ p : Option V, R o p * G o p) +
+        (∑ o : Option V, ∑ p : Option V, R p o * G o p) -
+        (∑ o : Option V, ∑ p : Option V, (if o = p then (2 : ℝ) else 0) * G o p) := by
+      simp_rw [sub_mul, add_mul, Finset.sum_sub_distrib, Finset.sum_add_distrib]
+    rw [h1, h4, h2, h3]; ring
+  have hcross_nn : 0 ≤ ∑ o : Option V, ∑ p : Option V,
+      (R o p + R p o - if o = p then (2 : ℝ) else 0) * G o p := by
+    rw [Fintype.sum_option]
+    have hnone_row : (∑ p : Option V, (R none p + R p none - if none = p then (2 : ℝ) else 0) * G none p) =
+        (R none none + R none none - 2) * G none none := by
+      rw [Fintype.sum_option]
+      simp only [↓reduceIte, reduceCtorEq]
+      have hzero : (∑ u : V, (R none (some u) + R (some u) none - 0) * G none (some u)) = 0 := by
+        refine Finset.sum_eq_zero fun u _ => ?_
+        have hwt := hR_wt u
+        dsimp only [R] at hwt ⊢
+        have : R none (some u) + R (some u) none - 0 = 0 := by linarith
+        rw [this, zero_mul]
+      rw [hzero, add_zero]
+    have hsome_row : ∀ u : V, 0 ≤ ∑ p : Option V,
+        (R (some u) p + R p (some u) - if some u = p then (2 : ℝ) else 0) * G (some u) p := fun u => by
+      rw [Fintype.sum_option]
+      have hwt0 : (R (some u) none + R none (some u) - if some u = none then (2 : ℝ) else 0) * G (some u) none = 0 := by
+        simp only [reduceCtorEq, ↓reduceIte, sub_zero]
+        have hwt := hR_wt u
+        dsimp only [R] at hwt ⊢
+        rw [hwt, zero_mul]
+      rw [hwt0, zero_add]
+      refine Finset.sum_nonneg fun x _ => ?_
+      have hcoeff : 0 ≤ R (some u) (some x) + R (some x) (some u) -
+          if some u = some x then (2 : ℝ) else 0 := by
+        have hww := hR_ww u x
+        dsimp only [R] at hww ⊢
+        by_cases hux : u = x
+        · subst hux; simp only [↓reduceIte] at hww ⊢; linarith
+        · have hsne : (some u : Option V) ≠ some x := fun h => hux (Option.some.inj h)
+          simp only [hux, hsne, ↓reduceIte] at hww ⊢; linarith
+      exact mul_nonneg hcoeff (by simpa only [G, z, Option.elim_some] using hgram u x)
+    have hGtt_nn : 0 ≤ G none none :=
+      Finset.sum_nonneg fun k _ => by dsimp only [G, z]; exact mul_self_nonneg (t k)
+    have htt_nn : 0 ≤ (R none none + R none none - 2) * G none none :=
+      mul_nonneg (by dsimp only [R]; linarith) hGtt_nn
+    rw [hnone_row]
+    exact add_nonneg htt_nn (Finset.sum_nonneg fun u _ => hsome_row u)
+  have hsum_lb : (∑ o : Option V, ∑ k : ι, 2 * (z o k * (∑ p : Option V, R o p * z p k) - (z o k) ^ 2)) ≤
+      (∑ o : Option V, ∑ k : ι, (∑ p : Option V, R o p * z p k) ^ 2) - ∑ o : Option V, ∑ k : ι, (z o k) ^ 2 := by
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_le_sum fun o _ => ?_
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_le_sum fun k _ => hsq_lb o k
+  rw [vectorNormUsqShift_eq_liftMat q D v t]
+  change 0 ≤ (∑ a : Option V, ∑ k : ι, (Y a k) ^ 2) - ∑ o : Option V, ∑ k : ι, (z o k) ^ 2
+  linarith
+
+/-- **All-Shift `PSD ⇒` Exact `(n + 1)`-Dimensional Contraction Left Inverse (`U = C_q⁻¹`):**
+    Whenever `Φ_q(D, w, t) ≥ 0` holds for all signed `w` and all `t` (i.e. `M̃_{Φ_q}(D) ⪰ 0`),
+    `C_q` is bijective on `ℝ^{V ⊕ 1}` and `U = C_q⁻¹` is a contraction satisfying `U C_q = I_{n+1}`. -/
+theorem exists_liftContraction_leftInv_of_normUsqShift_nonneg {V : Type*} [Fintype V] [DecidableEq V]
+    (q : ℕ) (D : V → V → Prop) [DecidableRel D]
+    (hpsd : ∀ (w : V → ℝ) (t : ℝ), 0 ≤ normUsqShift q D w t) :
+    ∃ U : Option V → Option V → ℝ,
+      (∀ y : Option V → ℝ,
+        (∑ o : Option V, (∑ p : Option V, U o p * y p) ^ 2) ≤ ∑ p : Option V, (y p) ^ 2) ∧
+      (∀ o p : Option V, (∑ a : Option V, U o a * liftMat q D a p) = if o = p then 1 else 0) := by
+  have hnorm_ge : ∀ z : Option V → ℝ,
+      (∑ o : Option V, (z o) ^ 2) ≤ ∑ o : Option V, (matVec (liftMat q D) z o) ^ 2 := fun z => by
+    have h := hpsd (fun u => z (some u)) (z none)
+    rw [normUsqShift_eq_liftMat_sq_sub q D z] at h
+    linarith
+  let L : (Option V → ℝ) →ₗ[ℝ] (Option V → ℝ) :=
+    { toFun := matVec (liftMat q D)
+      map_add' := fun a b => funext fun o => by
+        dsimp only [matVec, Pi.add_apply]; simp_rw [mul_add, Finset.sum_add_distrib]
+      map_smul' := fun c a => funext fun o => by
+        dsimp only [matVec, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl fun p _ => by ring }
+  have hL_inj : Function.Injective L := by
+    rw [injective_iff_map_eq_zero]
+    intro z hz
+    have h0 : (∑ o : Option V, (matVec (liftMat q D) z o) ^ 2) = 0 := by
+      refine Finset.sum_eq_zero fun o _ => ?_
+      have ho : matVec (liftMat q D) z o = 0 := congrFun hz o
+      rw [ho]; ring
+    have hsq0 : (∑ o : Option V, (z o) ^ 2) = 0 :=
+      le_antisymm ((hnorm_ge z).trans_eq h0) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+    funext o
+    exact sq_eq_zero_iff.mp
+      ((Finset.sum_eq_zero_iff_of_nonneg fun _ _ => sq_nonneg _).mp hsq0 o (Finset.mem_univ o))
+  have hL_surj : Function.Surjective L := LinearMap.injective_iff_surjective.mp hL_inj
+  let e : (Option V → ℝ) ≃ₗ[ℝ] (Option V → ℝ) := LinearEquiv.ofBijective L ⟨hL_inj, hL_surj⟩
+  let U : Option V → Option V → ℝ := fun o a => e.symm (Pi.single a (1 : ℝ)) o
+  have hUy : ∀ y : Option V → ℝ, ∀ o : Option V, (∑ a : Option V, U o a * y a) = e.symm y o := by
+    intro y o
+    have hy_decomp : y = ∑ a : Option V, y a • Pi.single a (1 : ℝ) := by
+      funext b; simp [Finset.sum_apply, Pi.single_apply]
+    have hsymm : e.symm y = ∑ a : Option V, y a • e.symm (Pi.single a (1 : ℝ)) := by
+      conv_lhs => rw [hy_decomp]
+      rw [map_sum]
+      exact Finset.sum_congr rfl fun a _ => map_smul e.symm (y a) _
+    rw [hsymm, Finset.sum_apply]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    simp only [Pi.smul_apply, smul_eq_mul, U]; ring
+  refine ⟨U, ?_, ?_⟩
+  · intro y
+    have h1 : (∑ o : Option V, (∑ a : Option V, U o a * y a) ^ 2) = ∑ o : Option V, (e.symm y o) ^ 2 :=
+      Finset.sum_congr rfl fun o _ => by rw [hUy y o]
+    have h2 : (∑ o : Option V, (matVec (liftMat q D) (e.symm y) o) ^ 2) = ∑ o : Option V, (y o) ^ 2 := by
+      refine Finset.sum_congr rfl fun o _ => ?_
+      have he : matVec (liftMat q D) (e.symm y) o = y o := congrFun (e.apply_symm_apply y) o
+      rw [he]
+    rw [h1, ← h2]
+    exact hnorm_ge (e.symm y)
+  · intro o p
+    have hcol : ∀ a : Option V, liftMat q D a p = L (Pi.single p (1 : ℝ)) a := fun a => by
+      change liftMat q D a p = ∑ b : Option V, liftMat q D a b * (Pi.single p (1 : ℝ) : Option V → ℝ) b
+      simp [Pi.single_apply]
+    have hlhs : (∑ a : Option V, U o a * liftMat q D a p) = e.symm (e (Pi.single p (1 : ℝ))) o := by
+      simp_rw [hcol]
+      exact hUy (L (Pi.single p (1 : ℝ))) o
+    rw [hlhs, e.symm_apply_apply]
+    simp [Pi.single_apply]
+
 end
 
 end
@@ -17102,3 +17359,27 @@ info: 'LeanCH.DirectCapstone.normUsqShift_of_normal_diregular_nonedge_skew_gap' 
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.normUsqShift_of_normal_diregular_nonedge_skew_gap
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShift_eq_liftMat_sq_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShift_eq_liftMat_sq_sub
+
+/--
+info: 'LeanCH.DirectCapstone.vectorNormUsqShift_eq_liftMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.vectorNormUsqShift_eq_liftMat
+
+/--
+info: 'LeanCH.DirectCapstone.vectorNormUsqShift_of_liftSymContraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.vectorNormUsqShift_of_liftSymContraction
+
+/--
+info: 'LeanCH.DirectCapstone.exists_liftContraction_leftInv_of_normUsqShift_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.exists_liftContraction_leftInv_of_normUsqShift_nonneg
