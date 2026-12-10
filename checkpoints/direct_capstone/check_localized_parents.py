@@ -1,8 +1,12 @@
 """Replay localization on maximal supports and the distinction between boundary and nullity."""
 
-import numpy as np
+from random import Random
 
-from check_completed_pivots import PRIME, SEVEN, check_support
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import maximum_flow
+
+from check_completed_pivots import PRIME, SEVEN, check_support, complete, distances
 from check_cyclic_overlap import bits, members, neighborhood_ranks
 from check_cyclic_pivots import bit_rows
 from check_neighborhood_weights import circulant, matrix, substitute
@@ -108,8 +112,76 @@ def low_anchor_control(k):
     return dict(n=len(a), r=r, high_score=2*d, certified_rank=2*d+k-3, low_score=2*m)
 
 
+def restricted_nullity(a, vertices, r):
+    # Add x iff every subset of the trial basis containing x expands by r.
+    # Subsets avoiding x were certified by the previous iteration.
+    n = len(a)
+    source, sink = 2*n, 2*n+1
+    graph = np.zeros((2*n+2, 2*n+2), dtype=np.int64)
+    graph[:n, n:2*n] = 10*n*(a+np.eye(n, dtype=int))
+    graph[n:2*n, sink] = 1
+    size = 0
+    for x in members(vertices):
+        graph[source, x] = 10*n
+        trial = maximum_flow(csr_matrix(graph), source, sink).flow_value
+        keep = trial >= size+1+r
+        graph[source, x] = int(keep)
+        size += int(keep)
+    return vertices.bit_count()-size
+
+
+def radius_data(a, q, i, r):
+    dist = distances(a)
+    layers = [bits(np.flatnonzero(dist[i] == t)) for t in range(1, q)]
+    rows, inc = bit_rows(a), bit_rows(a.T)
+    full = (1 << len(a))-1
+    u = back = cumulative = separate = 0
+    for layer, nxt in zip(layers, layers[1:]):
+        heads = 0
+        for x in members(layer):
+            heads |= rows[x]
+        assert heads & ~(u | layer) == nxt
+        back += (heads & u).bit_count()
+        separate += r-(heads & ~layer).bit_count()
+        cumulative += r-nxt.bit_count()
+        u |= layer
+    assert (u | layers[-1]) == full ^ (inc[i] | (1 << i))
+    k = (q-2)*r+rows[i].bit_count()+inc[i].bit_count()+1-len(a)
+    nu = restricted_nullity(a, u, r)
+    assert k == cumulative and nu >= separate and k-nu == back-(nu-separate)
+    return k, nu, back, [s.bit_count() for s in layers]
+
+
+def repeated_radii(q, r):
+    m = q*r+1
+    i = m
+    chain = list(range(i+1, i+q-1))
+    n = m+q-1+(q-1)*(r-1)
+    bank = list(range(i+q-1, n))
+    a = np.zeros((n, n), dtype=int)
+    a[:m, :m] = circulant(m, r)
+    a[i, :m], a[0, chain[0]], a[chain[-1], bank], a[bank, i] = 1, 1, 1, 1
+    for x, y in zip(chain, chain[1:]):
+        a[x, y] = 1
+    rng = Random(0)
+    for x in bank+chain[:-1]:
+        a[x, rng.sample(range(1, r+1), r-1)] = 1
+    a = complete(a, q, Random(912))
+    check_support(a, q, prime=False)
+    k, nu, back, layers = radius_data(a, q, i, r)
+    assert min(a.sum(1)) >= r and layers == [m]+[1]*(q-2)
+    assert k == int(a[:, i].sum())-r+1 == (q-2)*(r-1) and nu == r-1
+    return dict(q=q, n=n, quota=k, nullity=nu, backward_heads=back)
+
+
 if __name__ == "__main__":
     cantor = boundary_controls()
     print("maximal parent families", sum(join_controls(a) for a in
           (matrix(SEVEN), matrix(NINE), matrix(PRIME), cantor)))
     print(low_anchor_control(3))
+    for q in (3, 4, 5):
+        for a in (circulant(2*q+1, 2), substitute(circulant(q+1, 1), [circulant(q+1, 1)]*(q+1))):
+            check_support(a, q, prime=False)
+            k, nu, back, _ = radius_data(a, q, 0, int(a[0].sum()))
+            assert k == 0 and (back > 0) == (q > 3 and len(a) == (q+1)**2)
+        print(repeated_radii(q, 3))

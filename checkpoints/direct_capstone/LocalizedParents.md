@@ -63,3 +63,34 @@ At a high vertex the total successor quota is $2d$. Its closed predecessors miss
 The companion checker verifies (2) on all 68,220 nonempty labelled parent families of four maximal controls, the nullity correction, and the $n=160,r=52$ instance of the low-anchor construction.
 
 [The remaining cut across a complete exterior](PredecessorCuts.md) matches the separator into the child union off any dual basis, retains all inherited predecessors, and gives an exact-order control with a triangle-free high anchor.
+
+## What localizes at every cutoff
+
+Let $q\ge3$, $n=qr$, and again complete a least-order counterexample while retaining $r$. For a vertex $i$, let $L_t$ be its exact forward distance-$t$ layer and $B_t=L_1\cup\cdots\cup L_t$. Strong connectivity gives all the layers through $q-1$: a predecessor of $i$ must be at distance at least $q$. Maximality gives $B_{q-1}=V\setminus I_i$ and $\Gamma(B_t)=B_{t+1}$ for $1\le t\le q-2$. Consequently
+$$
+ \sum_{t=1}^{q-2} h(B_t)=(q-2)r-\sum_{t=2}^{q-1}|L_t|
+ =(q-2)r+d_i^++e_i+1-n=:\kappa_i.                                    \tag{7}
+$$
+At $n=qr$, $\kappa_i$ funds at least the original high quota $k_i=e_i^{\rm old}-r+1$. Assign that quota in integer pieces to the radius labels, each piece at most $[h(B_t)]_+$. Each piece is individually funded by the nullity. For every such label enlarge its set to $S_i=B_{q-2}$, preserving its individual rank bound. Use (3), which is degree counting independent of $q$, to choose an anchor $v$ with high-successor quota at least $r$. The enlarged union avoids $I_v$ because $v\to i$ followed by at most $q-2$ steps cannot reach $v$ or a predecessor of $v$. Thus its nullity is at most $\lfloor(n-e_v-2)/q\rfloor<r$. A minimal failing family exists, now allowing several radius labels at the same parent. Its exterior satisfies exactly
+$$
+ V\setminus\Gamma\!\left(\bigcup_i S_i\right)=\bigcap_i I_i .
+$$
+Every exterior vertex distinct from the parents points completely to them. Merging the positive pieces of the same parent as one individually funded demand requires $k_i\le\nu(S_i)$. At cutoff three there is just one radius. At higher cutoffs the same matroid dependence can pay several cumulative radii separately.
+
+The loss can also be read from actual backward arcs. For $1\le t\le q-2$ let $z_t=|N^+(L_t)\cap B_{t-1}|$, taking $B_0=\varnothing$. The exterior of $L_t$ consists precisely of $L_{t+1}$ and these earlier heads. The root cannot be one of them. Since the layers are disjoint, the rank bonus $J=\nu(S_i)-\sum_t h(L_t)$ is nonnegative, and
+$$
+ \kappa_i-\nu(S_i)=\sum_{t=1}^{q-2}z_t-J.                              \tag{8}
+$$
+In particular, if no such backward arc occurs, all pieces can be merged.
+
+**An exact obstruction to merging the radii.** For every $q\ge4,r\ge2$ there is a strongly connected maximal $q$-free graph with minimum outdegree at least $r$ and a high parent $i$ satisfying
+$$
+ e_i-r+1=\kappa_i=(q-2)(r-1),\qquad \nu(B_{q-2})=r-1.                 \tag{9}
+$$
+Start with a core $C=C_{qr+1}(1,\ldots,r)$, the vertex $i$, single vertices $z_1,\ldots,z_{q-2}$, and a bank $B$ of $(q-1)(r-1)$ vertices. Use $i\to C$, $0\to z_1\to\cdots\to z_{q-2}$, $z_{q-2}\to B$, $B\to i$, with complete joins where indicated. Give each $b\in B$ and each $z_j$ before the last $r-1$ additional successors in $\{1,\ldots,r\}\subset C$. Every row has at least $r$ successors. A cycle leaving the core through its unique exit 0 must either traverse the chain, a bank vertex and $i$ before returning, or reenter the core at a vertex whose distance to 0 is at least $q$. The outside graph is acyclic and the core has girth $q+1$.
+
+Take any maximal completion. The distance from $i$ to $z_j$ remains exactly $j+1$: there is an original return from $z_j$ to $i$ of length $q-j$, so any shorter forward path would close a walk of length at most $q$. Adding $z_j\to i$ is also impossible by the original forward path. Thus $O(i)=C$, $N^-(i)=B$, $L_{j+1}=\{z_j\}$, and the only exterior head of $C$ is $z_1$. In particular $h(C)=r-1$, giving the lower bound in (9).
+
+Remove any $r-1$ vertices $R\subset C\setminus\{0\}$ from $B_{q-2}$. Every nonempty subset $Y$ of what remains has at least $r$ exterior heads. If $Y\cap C$ is nonempty and misses at least $r$ core vertices, the clockwise circle boundary already gives $r$. If exactly $r-1$ are missing, $0\in Y$, and the chain from 0 to $z_{q-2}\notin B_{q-2}$ gives one additional head outside $C$. If $Y$ contains only middle vertices, its last one has $r-1$ core successors and a successor farther along the chain outside $Y$. Thus $B_{q-2}\setminus R$ is independent and (9) follows. Each cumulative radius has deficiency $r-1$ on exactly these graphs.
+
+These controls have order $qr+q+(q-1)(r-1)$, above the conjectured boundary. The localization and complete exterior hold at $n=qr$ for every $q\ge3$. The example shows exactly why merging the radius quotas, or deducing closure from that localization, needs additional information at the critical order. The checker replays (7)–(9) on maximal completions, the tight circles, and a substitution with backward arcs.
