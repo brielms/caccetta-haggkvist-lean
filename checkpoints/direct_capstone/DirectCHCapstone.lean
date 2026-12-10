@@ -15407,6 +15407,662 @@ theorem normUsqShift_pos_of_proper_extremal_support {V : Type*} [Fintype V] [Dec
   have h1mod : 1 % q = 1 := Nat.mod_eq_of_lt (by omega)
   omega
 
+/-! ### Part 19: Conjecture 7.1 Exterior Collapse & Conjecture 7.2 Spectral/SPN Bridges
+
+#### Part 19A: Complete Exterior Join, Universal Two-Step Collapse, and Strict-Growth Dichotomy -/
+
+/-- Exterior of the `(q - 1)`-ball of `N⁺(S)`: `W_q(S) = V \ B_{q-1}(N⁺(S))`. -/
+def exteriorSet {V : Type*} [Fintype V] [DecidableEq V]
+    (q : ℕ) (D : V → V → Prop) (S : Finset V) : Finset V := by
+  classical
+  exact Finset.univ \ relImage (fun x y => y ∈ outBall D (q - 1) x) (relImage D S)
+
+/-- **Complete Exterior Join for Conjecture 7.1 (All `q ≥ 2`):**
+    On any `q`-free, short-return-complete digraph, `w ∈ V \ B_{q-1}(N⁺(S))` if and only if
+    `w` dominates every vertex of `N⁺(S) \ {w}` (`W(S) = ⋂_{x ∈ N⁺(S)} ({x} ∪ N⁻(x))`). -/
+theorem mem_exteriorSet_iff_dom {V : Type*} [Fintype V] [DecidableEq V]
+    {q : ℕ} (hq : 2 ≤ q) {D : V → V → Prop}
+    (hfree : IsQFree D q) (hcomp : ShortReturnComplete D q)
+    (S : Finset V) (w : V) :
+    w ∈ exteriorSet q D S ↔ ∀ x ∈ relImage D S, w ≠ x → D w x := by
+  classical
+  unfold exteriorSet
+  simp only [Finset.mem_sdiff, Finset.mem_univ, true_and]
+  constructor
+  · intro hnot x hx hne
+    rcases hcomp x w with hwx | ⟨k, hkq, hwalk⟩
+    · exact hwx
+    · cases k with
+      | zero => exact False.elim (hne hwalk.symm)
+      | succ k' =>
+        exfalso
+        apply hnot
+        refine mem_relImage.mpr ⟨x, hx, ?_⟩
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ w, k' + 1, by omega, by omega, hwalk⟩
+  · intro hdom hmem
+    obtain ⟨x, hx, hball⟩ := mem_relImage.mp hmem
+    obtain ⟨_, k, hk1, hkq1, hwalk⟩ := Finset.mem_filter.mp hball
+    by_cases hwx : w = x
+    · subst hwx
+      exact hfree k hk1 (by omega) w hwalk
+    · have hdw : D w x := hdom x hx hwx
+      exact hfree (k + 1) (by omega) (by omega) w ⟨x, hdw, hwalk⟩
+
+/-- **At Most One Overlap Between `W(S)` and `N⁺(S)` (`|W(S) ∩ N⁺(S)| ≤ 1`):**
+    Any two distinct vertices in `W(S) ∩ N⁺(S)` would form a digon. -/
+theorem exteriorSet_inter_image_card_le_one {V : Type*} [Fintype V] [DecidableEq V]
+    {q : ℕ} (hq : 2 ≤ q) {D : V → V → Prop}
+    (hfree : IsQFree D q) (hcomp : ShortReturnComplete D q) (S : Finset V) :
+    (exteriorSet q D S ∩ relImage D S).card ≤ 1 := by
+  classical
+  refine Finset.card_le_one.mpr fun a ha b hb => ?_
+  by_contra hne
+  have haW : a ∈ exteriorSet q D S := (Finset.mem_inter.mp ha).1
+  have haX : a ∈ relImage D S := (Finset.mem_inter.mp ha).2
+  have hbW : b ∈ exteriorSet q D S := (Finset.mem_inter.mp hb).1
+  have hbX : b ∈ relImage D S := (Finset.mem_inter.mp hb).2
+  have hab : D a b := (mem_exteriorSet_iff_dom hq hfree hcomp S a).mp haW b hbX hne
+  have hba : D b a := (mem_exteriorSet_iff_dom hq hfree hcomp S b).mp hbW a haX (Ne.symm hne)
+  exact hfree 2 (by omega) hq a ⟨b, hab, ⟨a, hba, rfl⟩⟩
+
+/-- **Exterior Image Inclusion & Monotone Contraction (`N⁺(S) ⊆ N⁺(W(S))` and `W(W(S)) ⊆ W(S)`):**
+    Whenever `|W(S)| ≥ 2` (or `W(S)` is nonempty and disjoint from `N⁺(S)`), every vertex of `N⁺(S)`
+    is dominated by some vertex of `W(S)`, so the second exterior contracts inside `W(S)`. -/
+theorem image_subset_image_exteriorSet {V : Type*} [Fintype V] [DecidableEq V]
+    {q : ℕ} (hq : 2 ≤ q) {D : V → V → Prop}
+    (hfree : IsQFree D q) (hcomp : ShortReturnComplete D q) (S : Finset V)
+    (hW : 2 ≤ (exteriorSet q D S).card ∨
+      ((exteriorSet q D S).Nonempty ∧ Disjoint (exteriorSet q D S) (relImage D S))) :
+    relImage D S ⊆ relImage D (exteriorSet q D S) ∧
+      exteriorSet q D (exteriorSet q D S) ⊆ exteriorSet q D S := by
+  classical
+  have hsubX : relImage D S ⊆ relImage D (exteriorSet q D S) := by
+    intro x hx
+    have hex : ∃ w ∈ exteriorSet q D S, w ≠ x := by
+      rcases hW with h2 | ⟨⟨w, hw⟩, hdisj⟩
+      · obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.mp (by omega : 1 < (exteriorSet q D S).card)
+        by_cases hax : a = x
+        · exact ⟨b, hb, fun hbx => hab (hax.trans hbx.symm)⟩
+        · exact ⟨a, ha, hax⟩
+      · exact ⟨w, hw, fun hwx => Finset.disjoint_left.mp hdisj hw (hwx ▸ hx)⟩
+    obtain ⟨w, hw, hwx⟩ := hex
+    exact mem_relImage.mpr ⟨w, hw, (mem_exteriorSet_iff_dom hq hfree hcomp S w).mp hw x hx hwx⟩
+  refine ⟨hsubX, ?_⟩
+  intro y hy
+  unfold exteriorSet at hy ⊢
+  simp only [Finset.mem_sdiff, Finset.mem_univ, true_and] at hy ⊢
+  intro hbad
+  obtain ⟨x, hx, hxy⟩ := mem_relImage.mp hbad
+  exact hy (mem_relImage.mpr ⟨x, hsubX hx, hxy⟩)
+
+/-- **Universal Two-Step Exterior Collapse (`|W(W(S))| ≤ 2`, All `q ≥ 2`):**
+    On EVERY `q`-free, short-return-complete digraph (`q ≥ 2`), whenever `W₁ = W(S)` has
+    `|W₁| ≥ 2` (or `W₁ ≠ ∅` disjoint from `N⁺(S)`), the second exterior `W₂ = W(W₁)` has
+    cardinality at most `2` (equivalently `|B_{q-1}(N⁺(W₁))| ≥ |V| - 2`). Moreover, equality
+    `|W₂| = 2` occurs only on a dominating out-twin arc `u → v` with `N⁺(u) = N⁺(W₁)` and
+    `N⁺(v) = N⁺(W₁) \ {v}`. -/
+theorem exteriorSet_twoStep_card_le_two {V : Type*} [Fintype V] [DecidableEq V]
+    {q : ℕ} (hq : 2 ≤ q) {D : V → V → Prop}
+    (hfree : IsQFree D q) (hcomp : ShortReturnComplete D q) (S : Finset V)
+    (hW : 2 ≤ (exteriorSet q D S).card ∨
+      ((exteriorSet q D S).Nonempty ∧ Disjoint (exteriorSet q D S) (relImage D S))) :
+    let W₁ := exteriorSet q D S
+    let W₂ := exteriorSet q D W₁
+    W₂.card ≤ 2 ∧
+      (W₂.card = 2 → ∃ u v : V, u ∈ W₂ ∧ v ∈ W₂ ∧ u ≠ v ∧ D u v ∧
+        u ∉ relImage D W₁ ∧ v ∈ relImage D W₁ ∧
+        (∀ z : V, D u z ↔ z ∈ relImage D W₁) ∧
+        (∀ z : V, D v z ↔ z ∈ relImage D W₁ ∧ z ≠ v)) := by
+  classical
+  dsimp only
+  set W₁ := exteriorSet q D S
+  set W₂ := exteriorSet q D W₁
+  have hsub : W₂ ⊆ W₁ := (image_subset_image_exteriorSet hq hfree hcomp S hW).2
+  have hinter : (W₂ ∩ relImage D W₁).card ≤ 1 :=
+    exteriorSet_inter_image_card_le_one hq hfree hcomp W₁
+  have hsdiff : (W₂ \ relImage D W₁).card ≤ 1 := by
+    refine Finset.card_le_one.mpr fun a ha b hb => ?_
+    by_contra hne
+    have ha2 : a ∈ W₂ := (Finset.mem_sdiff.mp ha).1
+    have haX : a ∉ relImage D W₁ := (Finset.mem_sdiff.mp ha).2
+    have hb2 : b ∈ W₂ := (Finset.mem_sdiff.mp hb).1
+    have hbX : b ∉ relImage D W₁ := (Finset.mem_sdiff.mp hb).2
+    have ha1 : a ∈ W₁ := hsub ha2
+    have hb1 : b ∈ W₁ := hsub hb2
+    have hnab : ¬ D a b := fun h => hbX (mem_relImage.mpr ⟨a, ha1, h⟩)
+    have hnba : ¬ D b a := fun h => haX (mem_relImage.mpr ⟨b, hb1, h⟩)
+    rcases hcomp a b with hba | ⟨k, hkq, hwalk⟩
+    · exact hnba hba
+    · cases k with
+      | zero => exact hne hwalk
+      | succ k' =>
+        cases k' with
+        | zero =>
+          obtain ⟨z, haz, hzb⟩ := hwalk
+          change z = b at hzb
+          exact hnab (hzb ▸ haz)
+        | succ t =>
+          obtain ⟨z, haz, hw'⟩ := hwalk
+          have hzX : z ∈ relImage D W₁ := mem_relImage.mpr ⟨a, ha1, haz⟩
+          have hb_ball : b ∈ outBall D (q - 1) z :=
+            Finset.mem_filter.mpr ⟨Finset.mem_univ b, t + 1, by omega, by omega, hw'⟩
+          have hb_img : b ∈ relImage (fun x y => y ∈ outBall D (q - 1) x) (relImage D W₁) :=
+            mem_relImage.mpr ⟨z, hzX, hb_ball⟩
+          have hb_not : b ∉ relImage (fun x y => y ∈ outBall D (q - 1) x) (relImage D W₁) := by
+            have := hb2
+            unfold W₂ exteriorSet at this
+            exact (Finset.mem_sdiff.mp this).2
+          exact hb_not hb_img
+  have hsum : (W₂ ∩ relImage D W₁).card + (W₂ \ relImage D W₁).card = W₂.card :=
+    Finset.card_inter_add_card_sdiff W₂ (relImage D W₁)
+  refine ⟨by omega, fun h2 => ?_⟩
+  have h1s : (W₂ \ relImage D W₁).card = 1 := by omega
+  have h1i : (W₂ ∩ relImage D W₁).card = 1 := by omega
+  obtain ⟨u, hu⟩ := Finset.card_pos.mp (by omega : 0 < (W₂ \ relImage D W₁).card)
+  obtain ⟨v, hv⟩ := Finset.card_pos.mp (by omega : 0 < (W₂ ∩ relImage D W₁).card)
+  have hu2 : u ∈ W₂ := (Finset.mem_sdiff.mp hu).1
+  have huX : u ∉ relImage D W₁ := (Finset.mem_sdiff.mp hu).2
+  have hv2 : v ∈ W₂ := (Finset.mem_inter.mp hv).1
+  have hvX : v ∈ relImage D W₁ := (Finset.mem_inter.mp hv).2
+  have huv : u ≠ v := fun h => huX (h ▸ hvX)
+  have hduv : D u v := (mem_exteriorSet_iff_dom hq hfree hcomp W₁ u).mp hu2 v hvX huv
+  refine ⟨u, v, hu2, hv2, huv, hduv, huX, hvX, ?_, ?_⟩
+  · intro z
+    constructor
+    · intro huz; exact mem_relImage.mpr ⟨u, hsub hu2, huz⟩
+    · intro hzX
+      have huz_ne : u ≠ z := fun h => huX (h ▸ hzX)
+      exact (mem_exteriorSet_iff_dom hq hfree hcomp W₁ u).mp hu2 z hzX huz_ne
+  · intro z
+    constructor
+    · intro hvz
+      refine ⟨mem_relImage.mpr ⟨v, hsub hv2, hvz⟩, fun hzv => ?_⟩
+      rw [hzv] at hvz
+      exact hfree 1 (by omega) (by omega) v ⟨v, hvz, rfl⟩
+    · rintro ⟨hzX, hzv⟩
+      exact (mem_exteriorSet_iff_dom hq hfree hcomp W₁ v).mp hv2 z hzX (Ne.symm hzv)
+
+/-- **Strict-Growth Exterior Dichotomy for Conjecture 7.1 (All `q ≥ 2`):**
+    Under `StrictBallSubsetGrowth q D` on a `q`-free, short-return-complete digraph, EVERY nonempty
+    proper `S ⊊ V` satisfies either `|B_{q-1}(N⁺(S))| ≥ |V| - 1` (forcing `q |N⁺(S)| ≥ |V| + (q-1)|S|`),
+    or its exterior `W₁ = V \ B_{q-1}(N⁺(S))` has `|W₁| ≥ 2`, `W₁ ⊊ V`, `N⁺(S) ⊆ N⁺(W₁)`,
+    `|B_{q-1}(N⁺(W₁))| ≥ |V| - 2`, and `q |N⁺(W₁)| ≥ |V| - 1 + (q-1)|W₁|`. -/
+theorem StrictBallSubsetGrowth.exterior_dichotomy {V : Type*} [Fintype V] [DecidableEq V]
+    {q : ℕ} (hq : 2 ≤ q) {D : V → V → Prop}
+    (hfree : IsQFree D q) (hcomp : ShortReturnComplete D q)
+    (hs : StrictBallSubsetGrowth q D)
+    (S : Finset V) (hS : S.Nonempty) (hSp : S ≠ Finset.univ) :
+    let X := relImage D S
+    let Y := relImage (fun x y => y ∈ outBall D (q - 1) x) X
+    let W₁ := exteriorSet q D S
+    (Fintype.card V - 1 ≤ Y.card ∧ Fintype.card V + (q - 1) * S.card ≤ q * X.card) ∨
+      (2 ≤ W₁.card ∧ W₁ ≠ Finset.univ ∧ X ⊆ relImage D W₁ ∧
+        Fintype.card V - 2 ≤ (relImage (fun x y => y ∈ outBall D (q - 1) x) (relImage D W₁)).card ∧
+        Fintype.card V - 1 + (q - 1) * W₁.card ≤ q * (relImage D W₁).card) := by
+  classical
+  dsimp only
+  set X := relImage D S
+  set Y := relImage (fun x y => y ∈ outBall D (q - 1) x) X
+  set W₁ := exteriorSet q D S
+  have hWY : W₁.card + Y.card = Fintype.card V := by
+    have h1 := Finset.card_sdiff_add_card_eq_card (Finset.subset_univ Y)
+    simpa only [W₁, exteriorSet, Finset.card_univ] using h1
+  have hS_pos : 0 < S.card := Finset.card_pos.mpr hS
+  have hSX : S.card < X.card := hs.card_lt_image hq S hS hSp
+  have hstrictS : (q - 1) * S.card + Y.card < q * X.card := hs S hS hSp
+  by_cases hW1 : W₁.card ≤ 1
+  · left
+    exact ⟨by omega, by omega⟩
+  · right
+    have hW2 : 2 ≤ W₁.card := by omega
+    have hV2 : 2 ≤ Fintype.card V := by omega
+    have hY_ne : Y.Nonempty := by
+      obtain ⟨x, hx⟩ := Finset.card_pos.mp (by omega : 0 < X.card)
+      have hsing_ne : ({x} : Finset V) ≠ Finset.univ := by
+        intro h
+        have hc := congrArg Finset.card h
+        simp only [Finset.card_singleton, Finset.card_univ] at hc
+        omega
+      have hx_grow : 1 < (relImage D {x}).card := by
+        simpa only [Finset.card_singleton] using
+          hs.card_lt_image hq {x} (Finset.singleton_nonempty x) hsing_ne
+      obtain ⟨z, hz⟩ := Finset.card_pos.mp (by omega : 0 < (relImage D {x}).card)
+      obtain ⟨x', hx', hx'z⟩ := mem_relImage.mp hz
+      rw [Finset.mem_singleton] at hx'
+      rw [hx'] at hx'z
+      have hz_ball : z ∈ outBall D (q - 1) x :=
+        Finset.mem_filter.mpr ⟨Finset.mem_univ z, 1, by omega, by omega, z, hx'z, rfl⟩
+      exact ⟨z, mem_relImage.mpr ⟨x, hx, hz_ball⟩⟩
+    have hW1_ne_univ : W₁ ≠ Finset.univ := by
+      intro huniv
+      have hYc : Y.card = 0 := by
+        have := hWY; rw [huniv, Finset.card_univ] at this; omega
+      exact Finset.not_nonempty_iff_eq_empty.mpr (Finset.card_eq_zero.mp hYc) hY_ne
+    have hXsub : X ⊆ relImage D W₁ :=
+      (image_subset_image_exteriorSet hq hfree hcomp S (Or.inl hW2)).1
+    set Y₁ := relImage (fun x y => y ∈ outBall D (q - 1) x) (relImage D W₁)
+    set W₂ := exteriorSet q D W₁
+    have hW2Y1 : W₂.card + Y₁.card = Fintype.card V := by
+      have h1 := Finset.card_sdiff_add_card_eq_card (Finset.subset_univ Y₁)
+      simpa only [W₂, exteriorSet, Finset.card_univ] using h1
+    have hW2_le : W₂.card ≤ 2 :=
+      (exteriorSet_twoStep_card_le_two hq hfree hcomp S (Or.inl hW2)).1
+    have hstrictW1 : (q - 1) * W₁.card + Y₁.card < q * (relImage D W₁).card :=
+      hs W₁ (Finset.card_pos.mp (by omega)) hW1_ne_univ
+    exact ⟨hW2, hW1_ne_univ, hXsub, by omega, by omega⟩
+
+/-- **Forced Out-Neighborhood Dominator at Small Out-Degree under `StrictBallSubsetGrowth`:**
+    Any vertex `v` with `q * d⁺(v) ≤ |V| + q - 2` (for example, any fiber sink in a minimal CH
+    counterexample blowup) MUST admit a distinct vertex `w ≠ v` dominating all of `N⁺(v) \ {w}`. -/
+theorem StrictBallSubsetGrowth.exists_dominator_of_small_outdeg {V : Type*} [Fintype V] [DecidableEq V]
+    {q : ℕ} (hq : 2 ≤ q) (hcard : 2 ≤ Fintype.card V) {D : V → V → Prop}
+    (hfree : IsQFree D q) (hcomp : ShortReturnComplete D q)
+    (hs : StrictBallSubsetGrowth q D) (v : V)
+    (hdeg : q * (relImage D {v}).card ≤ Fintype.card V + q - 2) :
+    ∃ w : V, w ≠ v ∧ ∀ x ∈ relImage D {v}, w ≠ x → D w x := by
+  classical
+  have hne_univ : ({v} : Finset V) ≠ Finset.univ := by
+    intro h
+    have hc := congrArg Finset.card h
+    simp only [Finset.card_singleton, Finset.card_univ] at hc
+    omega
+  rcases hs.exterior_dichotomy hq hfree hcomp {v} (Finset.singleton_nonempty v) hne_univ with
+    ⟨_, hbig⟩ | ⟨hW2, _, _, _, _⟩
+  · simp only [Finset.card_singleton, mul_one] at hbig
+    omega
+  · obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.mp (by omega : 1 < (exteriorSet q D {v}).card)
+    by_cases hav : a = v
+    · exact ⟨b, fun hbv => hab (hav.trans hbv.symm),
+        (mem_exteriorSet_iff_dom hq hfree hcomp {v} b).mp hb⟩
+    · exact ⟨a, hav, (mem_exteriorSet_iff_dom hq hfree hcomp {v} a).mp ha⟩
+
+/-! #### Part 19B: Conjecture 7.2 — `PSD ⇒ Contraction-U`, `M̃_{Φ_q}` Rank-1 Defect,
+    Clipped `Φ_q⁺ ⇒ SmallRow`, and Normal Spectral Commutator Splitting -/
+
+/-- **Every `PSD` Graph Admits an Exact Contraction Left Inverse (`M_{Φ_q}(D) ⪰ 0 ⇒ Contraction-U`):**
+    Whenever `M_{Φ_q}(D) ⪰ 0` (including every tight circulant and composite blowup such as
+    `C₄[C₄]` where nonnegative `P ≥ 0` in the `PA`-LP fails), `B = J - qA` is bijective and
+    `U = B⁻¹` is a Euclidean contraction (`‖U‖₂ ≤ 1`) satisfying `U(J - qA) = I` (hence
+    `U(J - qA) + (J - qA)ᵀ Uᵀ = 2I`). Thus the symmetrized contraction-`U` master theorem strictly
+    subsumes ALL `PSD` digraphs as well as all symmetrized `PA`-LP digraphs. -/
+theorem exists_contraction_leftInv_of_normUsq_nonneg {V : Type*} [Fintype V] [DecidableEq V]
+    (q : ℕ) (D : V → V → Prop) [DecidableRel D]
+    (hpsd : ∀ x : V → ℝ, 0 ≤ normUsqShift q D x (∑ u : V, x u)) :
+    ∃ U : V → V → ℝ,
+      (∀ y : V → ℝ, (∑ u : V, (∑ z : V, U u z * y z) ^ 2) ≤ ∑ z : V, (y z) ^ 2) ∧
+      (∀ u x : V, (∑ z : V, U u z * (1 - (q : ℝ) * (if D z x then (1 : ℝ) else 0))) =
+        if u = x then 1 else 0) := by
+  let B : V → V → ℝ := fun u v => 1 - (q : ℝ) * (if D u v then (1 : ℝ) else 0)
+  have hBx : ∀ x : V → ℝ, ∀ u : V,
+      matVec B x u = (∑ v : V, x v) - (q : ℝ) * ∑ v ∈ outN D u, x v := fun x u => by
+    unfold matVec
+    dsimp only [B]
+    have hterm : ∀ v : V, (1 - (q : ℝ) * (if D u v then (1 : ℝ) else 0)) * x v =
+        x v - (q : ℝ) * (if D u v then x v else 0) := fun v => by split_ifs <;> ring
+    simp_rw [hterm, Finset.sum_sub_distrib, ← Finset.mul_sum, ← sum_outN_eq D u x]
+  have hnorm_ge : ∀ x : V → ℝ, (∑ u : V, (x u) ^ 2) ≤ ∑ u : V, (matVec B x u) ^ 2 := fun x => by
+    have h := hpsd x
+    unfold normUsqShift at h
+    simp_rw [hBx x]
+    linarith
+  let L : (V → ℝ) →ₗ[ℝ] (V → ℝ) :=
+    { toFun := matVec B
+      map_add' := fun a b => funext fun u => by
+        dsimp only [matVec, Pi.add_apply]; simp_rw [mul_add, Finset.sum_add_distrib]
+      map_smul' := fun c a => funext fun u => by
+        dsimp only [matVec, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl fun v _ => by ring }
+  have hL_inj : Function.Injective L := by
+    rw [injective_iff_map_eq_zero]
+    intro x hx
+    have h0 : (∑ u : V, (matVec B x u) ^ 2) = 0 := by
+      refine Finset.sum_eq_zero fun u _ => ?_
+      have hu : matVec B x u = 0 := congrFun hx u
+      rw [hu]; ring
+    have hle : (∑ u : V, (x u) ^ 2) ≤ 0 := (hnorm_ge x).trans_eq h0
+    have hsq0 : (∑ u : V, (x u) ^ 2) = 0 :=
+      le_antisymm hle (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+    funext u
+    exact sq_eq_zero_iff.mp
+      ((Finset.sum_eq_zero_iff_of_nonneg fun _ _ => sq_nonneg _).mp hsq0 u (Finset.mem_univ u))
+  have hL_surj : Function.Surjective L := LinearMap.injective_iff_surjective.mp hL_inj
+  let e : (V → ℝ) ≃ₗ[ℝ] (V → ℝ) := LinearEquiv.ofBijective L ⟨hL_inj, hL_surj⟩
+  let U : V → V → ℝ := fun u z => e.symm (Pi.single z (1 : ℝ)) u
+  have hUy : ∀ y : V → ℝ, ∀ u : V, (∑ z : V, U u z * y z) = e.symm y u := by
+    intro y u
+    have hy_decomp : y = ∑ z : V, y z • Pi.single z (1 : ℝ) := by
+      funext v
+      simp [Finset.sum_apply, Pi.single_apply]
+    have hsymm : e.symm y = ∑ z : V, y z • e.symm (Pi.single z (1 : ℝ)) := by
+      conv_lhs => rw [hy_decomp]
+      rw [map_sum]
+      exact Finset.sum_congr rfl fun z _ => map_smul e.symm (y z) _
+    rw [hsymm, Finset.sum_apply]
+    refine Finset.sum_congr rfl fun z _ => ?_
+    simp only [Pi.smul_apply, smul_eq_mul, U]
+    ring
+  refine ⟨U, ?_, ?_⟩
+  · intro y
+    have h1 : (∑ u : V, (∑ z : V, U u z * y z) ^ 2) = ∑ u : V, (e.symm y u) ^ 2 :=
+      Finset.sum_congr rfl fun u _ => by rw [hUy y u]
+    have h2 : (∑ u : V, (matVec B (e.symm y) u) ^ 2) = ∑ u : V, (y u) ^ 2 := by
+      refine Finset.sum_congr rfl fun u _ => ?_
+      have he : matVec B (e.symm y) u = y u := congrFun (e.apply_symm_apply y) u
+      rw [he]
+    rw [h1, ← h2]
+    exact hnorm_ge (e.symm y)
+  · intro u x
+    have hcol : ∀ z : V, B z x = L (Pi.single x (1 : ℝ)) z := fun z => by
+      change B z x = ∑ v : V, B z v * (Pi.single x (1 : ℝ) : V → ℝ) v
+      simp [Pi.single_apply]
+    have hlhs : (∑ z : V, U u z * B z x) = e.symm (e (Pi.single x (1 : ℝ))) u := by
+      simp_rw [hcol]
+      exact hUy (L (Pi.single x (1 : ℝ))) u
+    change (∑ z : V, U u z * B z x) = if u = x then 1 else 0
+    rw [hlhs, e.symm_apply_apply]
+    simp [Pi.single_apply]
+
+/-- **Exact `PSD` + Rank-1 Defect Decomposition of `M̃_{Φ_q}(D)` (All Digraphs, All `q`):**
+    Splitting `I - J/(n-1) = (I - J/n) - J/(n(n-1))` isolates the exact non-`PSD` rank-1 defect
+    `J - I - (q² / (n(n-1))) d⁻ (d⁻)ᵀ` from the always-`PSD` centered variance `q² ‖(I - J/n)Aw‖₂²`. -/
+theorem mSubMatForm_eq_centered_var_add_rankOneDefect {V : Type*} [Fintype V]
+    (hcard : 2 ≤ Fintype.card V) (q : ℕ) (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) :
+    mSubMatForm (adjMat D) q w =
+      (q : ℝ) ^ 2 *
+        (∑ u : V, (matVec (adjMat D) w u -
+          (∑ z : V, matVec (adjMat D) w z) / (Fintype.card V : ℝ)) ^ 2) +
+      (((∑ u : V, w u) ^ 2 - ∑ u : V, (w u) ^ 2) -
+        (q : ℝ) ^ 2 / ((Fintype.card V : ℝ) * ((Fintype.card V : ℝ) - 1)) *
+          (∑ u : V, ((inN D u).card : ℝ) * w u) ^ 2) := by
+  let n : ℝ := (Fintype.card V : ℝ)
+  have h2n : (2 : ℝ) ≤ n := by dsimp only [n]; exact_mod_cast hcard
+  have hn_pos : (0 : ℝ) < n := by linarith
+  have hn1_pos : (0 : ℝ) < n - 1 := by linarith
+  have hn_ne : n ≠ 0 := hn_pos.ne'
+  have hn1_ne : n - 1 ≠ 0 := hn1_pos.ne'
+  set S : ℝ := ∑ u : V, matVec (adjMat D) w u
+  have hS_inN : S = ∑ v : V, ((inN D v).card : ℝ) * w v := by
+    dsimp only [S, matVec]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun v _ => ?_
+    rw [← Finset.sum_mul]
+    congr 1
+    have hfilt : (∑ u : V, adjMat D u v) = ∑ u ∈ inN D v, (1 : ℝ) := by
+      unfold adjMat inN
+      rw [Finset.sum_filter]
+    rw [hfilt, Finset.sum_const, nsmul_eq_mul, mul_one]
+  have hvar : (∑ u : V, (matVec (adjMat D) w u - S / n) ^ 2) =
+      (∑ u : V, (matVec (adjMat D) w u) ^ 2) - S ^ 2 / n := by
+    have hterm : ∀ u : V, (matVec (adjMat D) w u - S / n) ^ 2 =
+        (matVec (adjMat D) w u) ^ 2 - (2 * S / n) * matVec (adjMat D) w u + (S / n) ^ 2 :=
+      fun u => by ring
+    simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+      Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    change (∑ u : V, (matVec (adjMat D) w u) ^ 2) - (2 * S / n) * S + n * (S / n) ^ 2 =
+      (∑ u : V, (matVec (adjMat D) w u) ^ 2) - S ^ 2 / n
+    field_simp [hn_ne]
+    ring
+  unfold mSubMatForm
+  change (q : ℝ) ^ 2 * ((∑ u : V, (matVec (adjMat D) w u) ^ 2) - S ^ 2 / (n - 1)) +
+      ((∑ u : V, w u) ^ 2 - ∑ u : V, (w u) ^ 2) =
+    (q : ℝ) ^ 2 * (∑ u : V, (matVec (adjMat D) w u - S / n) ^ 2) +
+      (((∑ u : V, w u) ^ 2 - ∑ u : V, (w u) ^ 2) -
+        (q : ℝ) ^ 2 / (n * (n - 1)) * (∑ u : V, ((inN D u).card : ℝ) * w u) ^ 2)
+  rw [hvar, ← hS_inN]
+  field_simp [hn_ne, hn1_ne]
+  ring
+
+/-- **Exact Equalized-Equilibrium Identity for `Φ_q` (LCP Bridge):**
+    At any equalized weight `(I + qA)w = c W · 1`, setting `t = c W` cancels `‖w‖₂²` identically
+    and gives `Φ_q(D, w, c W) = (1 - c²) W²` (strictly negative whenever `W > 0, c > 1`). -/
+theorem normUsqShift_of_equalized_row {V : Type*} [Fintype V] (q : ℕ)
+    (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (c : ℝ)
+    (heq : ∀ u : V, w u + (q : ℝ) * ∑ v ∈ outN D u, w v = c * ∑ v : V, w v) :
+    normUsqShift q D w (c * ∑ v : V, w v) = (1 - c ^ 2) * (∑ v : V, w v) ^ 2 := by
+  unfold normUsqShift
+  have hpt : ∀ u : V, (c * (∑ v : V, w v) - (q : ℝ) * ∑ v ∈ outN D u, w v) ^ 2 = (w u) ^ 2 :=
+    fun u => by congr 1; linarith [heq u]
+  simp_rw [hpt]
+  ring
+
+/-- Shifted clipped quadratic functional `Φ_q⁺(D, w, t) = ∑ max(t - q(Aw)_u, 0)² - t² + W² - S₂`. -/
+def posNormUsqShift {V : Type*} [Fintype V] (q : ℕ)
+    (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (t : ℝ) : ℝ :=
+  (∑ u : V, (max (t - (q : ℝ) * ∑ v ∈ outN D u, w v) 0) ^ 2) - t ^ 2 +
+  (∑ u : V, w u) ^ 2 - ∑ u : V, (w u) ^ 2
+
+/-- **Direct Clipped-`Φ_q⁺ ⇒ SmallRow` Theorem (Zero Minimality, Per-Graph):**
+    If `posNormUsqShift q D w t ≥ 0` for all `t ∈ ℝ` at a nonnegative weight `w` with `W > 0`,
+    then some vertex `u` satisfies `w_u + q(Aw)_u ≤ W`. -/
+theorem smallRow_of_posNormUsqShift {V : Type*} [Fintype V] [Nonempty V] (q : ℕ)
+    (D : V → V → Prop) [DecidableRel D] (w : V → ℝ)
+    (hw : ∀ u : V, 0 ≤ w u) (hW : 0 < ∑ u : V, w u)
+    (hpos : ∀ t : ℝ, 0 ≤ posNormUsqShift q D w t) :
+    ∃ u : V, w u + (q : ℝ) * ∑ v ∈ outN D u, w v ≤ ∑ v : V, w v := by
+  by_contra h
+  push Not at h
+  let f : V → ℝ := fun u => w u + (q : ℝ) * ∑ v ∈ outN D u, w v
+  obtain ⟨u₀, _, hu₀_min⟩ := Finset.exists_min_image Finset.univ f Finset.univ_nonempty
+  set t : ℝ := f u₀
+  have ht_gt : ∑ v : V, w v < t := h u₀
+  have hsum_le : (∑ u : V, (max (t - (q : ℝ) * ∑ v ∈ outN D u, w v) 0) ^ 2) ≤
+      ∑ u : V, (w u) ^ 2 := by
+    refine Finset.sum_le_sum fun u _ => ?_
+    have hle : t - (q : ℝ) * ∑ v ∈ outN D u, w v ≤ w u := by
+      have hmin := hu₀_min u (Finset.mem_univ u)
+      dsimp only [t, f] at hmin ⊢
+      linarith
+    have hmax_le : max (t - (q : ℝ) * ∑ v ∈ outN D u, w v) 0 ≤ w u := max_le hle (hw u)
+    have hmax_nn : 0 ≤ max (t - (q : ℝ) * ∑ v ∈ outN D u, w v) 0 := le_max_right _ _
+    nlinarith only [hmax_le, hmax_nn]
+  have hge := hpos t
+  unfold posNormUsqShift at hge
+  nlinarith only [hge, hsum_le, ht_gt, hW]
+
+/-- **Per-Graph Literal Out-Degree Bound from `Φ_q⁺(D, 1, t) ≥ 0` (Zero Minimality):** -/
+theorem outdeg_bound_of_posNormUsqShift {V : Type*} [Fintype V] [Nonempty V] (q : ℕ)
+    (D : V → V → Prop) [DecidableRel D]
+    (hpos : ∀ t : ℝ, 0 ≤ posNormUsqShift q D (fun _ => 1) t) :
+    ∃ u : V, q * (outN D u).card + 1 ≤ Fintype.card V := by
+  have hW : (0 : ℝ) < ∑ _u : V, (1 : ℝ) := by
+    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one]
+    exact_mod_cast Fintype.card_pos (α := V)
+  obtain ⟨u, hu⟩ := smallRow_of_posNormUsqShift q D (fun _ => 1) (fun _ => zero_le_one) hW hpos
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one] at hu
+  refine ⟨u, ?_⟩
+  have hcast : ((q * (outN D u).card + 1 : ℕ) : ℝ) ≤ (Fintype.card V : ℝ) := by
+    push_cast; linarith
+  exact_mod_cast hcast
+
+/-- Non-edge symmetric matrix `C = J - I - A - Aᵀ` (equals adjacency of `D̄` when `D` is oriented). -/
+def nonEdgeMat {V : Type*} [DecidableEq V] (D : V → V → Prop) [DecidableRel D] (u v : V) : ℝ :=
+  1 - (if u = v then 1 else 0) - adjMat D u v - adjMat D v u
+
+/-- Skew-adjacency matrix `S = A - Aᵀ`. -/
+def skewAdjMat {V : Type*} (D : V → V → Prop) [DecidableRel D] (u v : V) : ℝ :=
+  adjMat D u v - adjMat D v u
+
+/-- **Exact Spectral Commutator Identity (All Digraphs, All `x ⊥ 1`):**
+    Writing `C = J - I - (A + Aᵀ)` and `S = A - Aᵀ`, every `x` with `∑ x = 0` satisfies
+    `4 ‖Ax‖₂² = ‖(I + C)x‖₂² + ‖Sx‖₂² + xᵀ [S, C] x`. -/
+theorem four_mul_adj_sq_eq_nonedge_add_skew_add_comm {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (x : V → ℝ) (hx : (∑ u : V, x u) = 0) :
+    4 * (∑ u : V, (matVec (adjMat D) x u) ^ 2) =
+      (∑ u : V, (x u + matVec (nonEdgeMat D) x u) ^ 2) +
+      (∑ u : V, (matVec (skewAdjMat D) x u) ^ 2) +
+      ∑ u : V, x u * (matVec (skewAdjMat D) (matVec (nonEdgeMat D) x) u -
+        matVec (nonEdgeMat D) (matVec (skewAdjMat D) x) u) := by
+  have h2A : ∀ u : V, 2 * matVec (adjMat D) x u =
+      -(x u + matVec (nonEdgeMat D) x u) + matVec (skewAdjMat D) x u := fun u => by
+    unfold matVec nonEdgeMat skewAdjMat
+    have h1 : (∑ v : V, (1 - (if u = v then (1 : ℝ) else 0) - adjMat D u v - adjMat D v u) * x v) =
+        (∑ v : V, x v) - x u - (∑ v : V, adjMat D u v * x v) - ∑ v : V, adjMat D v u * x v := by
+      have hpt : ∀ v : V, (1 - (if u = v then (1 : ℝ) else 0) - adjMat D u v - adjMat D v u) * x v =
+          x v - (if u = v then x v else 0) - adjMat D u v * x v - adjMat D v u * x v :=
+        fun v => by split_ifs <;> ring
+      simp_rw [hpt, Finset.sum_sub_distrib]
+      have hdiag : (∑ v : V, if u = v then x v else 0) = x u := by simp
+      rw [hdiag]
+    have h2 : (∑ v : V, (adjMat D u v - adjMat D v u) * x v) =
+        (∑ v : V, adjMat D u v * x v) - ∑ v : V, adjMat D v u * x v := by
+      simp_rw [sub_mul, Finset.sum_sub_distrib]
+    rw [h1, h2, hx]
+    ring
+  have hexp : 4 * (∑ u : V, (matVec (adjMat D) x u) ^ 2) =
+      (∑ u : V, (x u + matVec (nonEdgeMat D) x u) ^ 2) +
+      (∑ u : V, (matVec (skewAdjMat D) x u) ^ 2) -
+      2 * (∑ u : V, (x u + matVec (nonEdgeMat D) x u) * matVec (skewAdjMat D) x u) := by
+    rw [Finset.mul_sum]
+    have hpt : ∀ u : V, 4 * (matVec (adjMat D) x u) ^ 2 =
+        (x u + matVec (nonEdgeMat D) x u) ^ 2 + (matVec (skewAdjMat D) x u) ^ 2 -
+        2 * ((x u + matVec (nonEdgeMat D) x u) * matVec (skewAdjMat D) x u) := fun u => by
+      have hsq : 4 * (matVec (adjMat D) x u) ^ 2 = (2 * matVec (adjMat D) x u) ^ 2 := by ring
+      rw [hsq, h2A u]; ring
+    simp_rw [hpt, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
+  have hxSx : (∑ u : V, x u * matVec (skewAdjMat D) x u) = 0 := by
+    have hswap : (∑ u : V, x u * matVec (skewAdjMat D) x u) =
+        -(∑ u : V, x u * matVec (skewAdjMat D) x u) := by
+      unfold matVec skewAdjMat
+      simp_rw [Finset.mul_sum]
+      conv_lhs => rw [Finset.sum_comm]
+      rw [← Finset.sum_neg_distrib]
+      refine Finset.sum_congr rfl fun u _ => ?_
+      rw [← Finset.sum_neg_distrib]
+      exact Finset.sum_congr rfl fun v _ => by ring
+    linarith
+  have hC_sym : ∀ u v : V, nonEdgeMat D u v = nonEdgeMat D v u := fun u v => by
+    unfold nonEdgeMat
+    by_cases h : u = v
+    · subst h; ring
+    · have h' : v ≠ u := Ne.symm h
+      simp only [h, h', ↓reduceIte]; ring
+  have hS_skew : ∀ u v : V, skewAdjMat D u v = -skewAdjMat D v u := fun u v => by
+    unfold skewAdjMat; ring
+  have hCS : (∑ u : V, matVec (nonEdgeMat D) x u * matVec (skewAdjMat D) x u) =
+      ∑ u : V, x u * matVec (nonEdgeMat D) (matVec (skewAdjMat D) x) u := by
+    unfold matVec
+    simp_rw [Finset.sum_mul, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => by
+      rw [hC_sym v u]; ring
+  have hSC : (∑ u : V, matVec (nonEdgeMat D) x u * matVec (skewAdjMat D) x u) =
+      -(∑ u : V, x u * matVec (skewAdjMat D) (matVec (nonEdgeMat D) x) u) := by
+    let y : V → ℝ := matVec (nonEdgeMat D) x
+    change (∑ u : V, y u * matVec (skewAdjMat D) x u) = -(∑ u : V, x u * matVec (skewAdjMat D) y u)
+    unfold matVec
+    simp_rw [Finset.mul_sum]
+    conv_lhs => rw [Finset.sum_comm]
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun u _ => ?_
+    rw [← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun v _ => by rw [hS_skew v u]; ring
+  have hcross : (∑ u : V, (x u + matVec (nonEdgeMat D) x u) * matVec (skewAdjMat D) x u) =
+      ∑ u : V, matVec (nonEdgeMat D) x u * matVec (skewAdjMat D) x u := by
+    simp_rw [add_mul, Finset.sum_add_distrib, hxSx, zero_add]
+  have hcomm : (∑ u : V, x u * (matVec (skewAdjMat D) (matVec (nonEdgeMat D) x) u -
+      matVec (nonEdgeMat D) (matVec (skewAdjMat D) x) u)) =
+      (∑ u : V, x u * matVec (skewAdjMat D) (matVec (nonEdgeMat D) x) u) -
+      ∑ u : V, x u * matVec (nonEdgeMat D) (matVec (skewAdjMat D) x) u := by
+    simp_rw [mul_sub, Finset.sum_sub_distrib]
+  rw [hexp, hcross, hcomm]
+  linarith
+
+/-- **Normal Eulerian Spectral Splitting (`[S, C] = 0`, `4 ‖Ax‖₂² = ‖(I + C)x‖₂² + ‖Sx‖₂²`):**
+    On every normal (`A Aᵀ = Aᵀ A`) Eulerian (`d⁺ = d⁻`) digraph (covering all Abelian Cayley
+    digraphs, circulants, and normal association-scheme digraphs), `[S, C] = 0` identically. -/
+theorem four_mul_adj_sq_normal_eulerian {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D]
+    (heul : ∀ u : V, (outN D u).card = (inN D u).card)
+    (hnorm : ∀ u v : V, (∑ z : V, adjMat D u z * adjMat D v z) =
+      ∑ z : V, adjMat D z u * adjMat D z v)
+    (x : V → ℝ) (hx : (∑ u : V, x u) = 0) :
+    4 * (∑ u : V, (matVec (adjMat D) x u) ^ 2) =
+      (∑ u : V, (x u + matVec (nonEdgeMat D) x u) ^ 2) +
+      (∑ u : V, (matVec (skewAdjMat D) x u) ^ 2) := by
+  have hS_row : ∀ u : V, (∑ z : V, skewAdjMat D u z) = 0 := fun u => by
+    unfold skewAdjMat
+    rw [Finset.sum_sub_distrib]
+    have h1 : (∑ z : V, adjMat D u z) = ((outN D u).card : ℝ) := by
+      have : (∑ z : V, adjMat D u z) = ∑ z ∈ outN D u, (1 : ℝ) := by
+        unfold adjMat outN; rw [Finset.sum_filter]
+      rw [this, Finset.sum_const, nsmul_eq_mul, mul_one]
+    have h2 : (∑ z : V, adjMat D z u) = ((inN D u).card : ℝ) := by
+      have : (∑ z : V, adjMat D z u) = ∑ z ∈ inN D u, (1 : ℝ) := by
+        unfold adjMat inN; rw [Finset.sum_filter]
+      rw [this, Finset.sum_const, nsmul_eq_mul, mul_one]
+    rw [h1, h2, heul u, sub_self]
+  have hS_col : ∀ v : V, (∑ z : V, skewAdjMat D z v) = 0 := fun v => by
+    have hneg : (∑ z : V, skewAdjMat D z v) = -(∑ z : V, skewAdjMat D v z) := by
+      rw [← Finset.sum_neg_distrib]
+      exact Finset.sum_congr rfl fun z _ => by unfold skewAdjMat; ring
+    rw [hneg, hS_row v, neg_zero]
+  have hSC_eq : ∀ u v : V, (∑ z : V, skewAdjMat D u z * nonEdgeMat D z v) =
+      ∑ z : V, nonEdgeMat D u z * skewAdjMat D z v := fun u v => by
+    have hdiff : (∑ z : V, (skewAdjMat D u z * nonEdgeMat D z v -
+        nonEdgeMat D u z * skewAdjMat D z v)) = 0 := by
+      have hpt : ∀ z : V, skewAdjMat D u z * nonEdgeMat D z v -
+          nonEdgeMat D u z * skewAdjMat D z v =
+          (skewAdjMat D u z - skewAdjMat D z v) +
+          ((if u = z then skewAdjMat D z v else 0) - (if z = v then skewAdjMat D u z else 0)) -
+          2 * (adjMat D u z * adjMat D v z - adjMat D z u * adjMat D z v) := fun z => by
+        unfold nonEdgeMat skewAdjMat
+        split_ifs <;> ring
+      rw [Finset.sum_congr rfl fun z _ => hpt z, Finset.sum_sub_distrib, Finset.sum_add_distrib,
+        Finset.sum_sub_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_sub_distrib,
+        hS_row u, hS_col v, sub_self, zero_add]
+      have hd1 : (∑ z : V, if u = z then skewAdjMat D z v else 0) = skewAdjMat D u v := by simp
+      have hd2 : (∑ z : V, if z = v then skewAdjMat D u z else 0) = skewAdjMat D u v := by simp
+      rw [hd1, hd2, sub_self, hnorm u v, sub_self, mul_zero, sub_self]
+    rw [Finset.sum_sub_distrib] at hdiff
+    linarith
+  have hcomm0 : ∀ u : V, matVec (skewAdjMat D) (matVec (nonEdgeMat D) x) u =
+      matVec (nonEdgeMat D) (matVec (skewAdjMat D) x) u := fun u => by
+    unfold matVec
+    simp_rw [Finset.mul_sum]
+    rw [Finset.sum_comm]
+    conv_rhs => rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun v _ => ?_
+    have hL : (∑ z : V, skewAdjMat D u z * (nonEdgeMat D z v * x v)) =
+        (∑ z : V, skewAdjMat D u z * nonEdgeMat D z v) * x v := by
+      rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun z _ => by ring
+    have hR : (∑ z : V, nonEdgeMat D u z * (skewAdjMat D z v * x v)) =
+        (∑ z : V, nonEdgeMat D u z * skewAdjMat D z v) * x v := by
+      rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun z _ => by ring
+    rw [hL, hR, hSC_eq u v]
+  rw [four_mul_adj_sq_eq_nonedge_add_skew_add_comm D x hx]
+  simp_rw [hcomm0, sub_self, mul_zero, Finset.sum_const_zero, add_zero]
+
+/-- **Normal Diregular Non-Edge / Skew Spectral Criterion for All-Shift `Φ_q ≥ 0`:**
+    On any normal `r`-diregular digraph of order `n ≥ qr + 1` (`n ≥ 2`), if every `x ⊥ 1`
+    satisfies `4 ‖x‖₂² ≤ q² (‖(I + C)x‖₂² + ‖Sx‖₂²)`, then `Φ_q(D, w, t) ≥ 0` holds for every
+    signed weight `w ∈ ℝ^n` and every shift `t ∈ ℝ`. -/
+theorem normUsqShift_of_normal_diregular_nonedge_skew_gap {q r n : ℕ}
+    (hn2 : 2 ≤ n) (hn : q * r + 1 ≤ n)
+    (D : Fin n → Fin n → Prop) [DecidableRel D]
+    (hreg : ∀ u, (outN D u).card = r ∧ (inN D u).card = r)
+    (hnorm : ∀ u v : Fin n, (∑ z : Fin n, adjMat D u z * adjMat D v z) =
+      ∑ z : Fin n, adjMat D z u * adjMat D z v)
+    (hgap : ∀ x : Fin n → ℝ, (∑ u : Fin n, x u) = 0 →
+      4 * (∑ u : Fin n, (x u) ^ 2) ≤
+        (q : ℝ) ^ 2 * ((∑ u : Fin n, (x u + matVec (nonEdgeMat D) x u) ^ 2) +
+          ∑ u : Fin n, (matVec (skewAdjMat D) x u) ^ 2))
+    (w : Fin n → ℝ) (t : ℝ) :
+    0 ≤ normUsqShift q D w t := by
+  refine normUsqShift_of_diregular_spectral_gap hn2 hn D hreg ?_ w t
+  intro x hx
+  have heul : ∀ u : Fin n, (outN D u).card = (inN D u).card := fun u =>
+    (hreg u).1.trans (hreg u).2.symm
+  have hsplit := four_mul_adj_sq_normal_eulerian D heul hnorm x hx
+  have hmat_eq : ∀ u : Fin n, matVec (adjMat D) x u = ∑ v ∈ outN D u, x v := fun u => by
+    unfold matVec adjMat
+    rw [sum_outN_eq D u x]
+    exact Finset.sum_congr rfl fun v _ => by split_ifs <;> ring
+  simp_rw [hmat_eq] at hsplit
+  have hg := hgap x hx
+  rw [← hsplit] at hg
+  linarith
+
 end
 
 end
@@ -16362,3 +17018,87 @@ info: 'LeanCH.DirectCapstone.normUsqShift_pos_of_proper_extremal_support' depend
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.normUsqShift_pos_of_proper_extremal_support
+
+/--
+info: 'LeanCH.DirectCapstone.mem_exteriorSet_iff_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.mem_exteriorSet_iff_dom
+
+/--
+info: 'LeanCH.DirectCapstone.exteriorSet_inter_image_card_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.exteriorSet_inter_image_card_le_one
+
+/--
+info: 'LeanCH.DirectCapstone.image_subset_image_exteriorSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.image_subset_image_exteriorSet
+
+/--
+info: 'LeanCH.DirectCapstone.exteriorSet_twoStep_card_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.exteriorSet_twoStep_card_le_two
+
+/--
+info: 'LeanCH.DirectCapstone.StrictBallSubsetGrowth.exterior_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StrictBallSubsetGrowth.exterior_dichotomy
+
+/--
+info: 'LeanCH.DirectCapstone.StrictBallSubsetGrowth.exists_dominator_of_small_outdeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StrictBallSubsetGrowth.exists_dominator_of_small_outdeg
+
+/--
+info: 'LeanCH.DirectCapstone.exists_contraction_leftInv_of_normUsq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.exists_contraction_leftInv_of_normUsq_nonneg
+
+/--
+info: 'LeanCH.DirectCapstone.mSubMatForm_eq_centered_var_add_rankOneDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.mSubMatForm_eq_centered_var_add_rankOneDefect
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShift_of_equalized_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShift_of_equalized_row
+
+/--
+info: 'LeanCH.DirectCapstone.smallRow_of_posNormUsqShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.smallRow_of_posNormUsqShift
+
+/--
+info: 'LeanCH.DirectCapstone.outdeg_bound_of_posNormUsqShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.outdeg_bound_of_posNormUsqShift
+
+/--
+info: 'LeanCH.DirectCapstone.four_mul_adj_sq_eq_nonedge_add_skew_add_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.four_mul_adj_sq_eq_nonedge_add_skew_add_comm
+
+/--
+info: 'LeanCH.DirectCapstone.four_mul_adj_sq_normal_eulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.four_mul_adj_sq_normal_eulerian
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShift_of_normal_diregular_nonedge_skew_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShift_of_normal_diregular_nonedge_skew_gap

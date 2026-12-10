@@ -387,6 +387,44 @@ Now apply Theorem~\ref{thm:asym-pruning} with $(a, b) = (1, q - 1)$ to $\widehat
 that is, $g < (q - 1)d$.
 \end{proof}
 
+\begin{theorem}[Complete exterior join, universal two-step collapse, and strict-growth dichotomy]
+\label{thm:exterior-collapse}
+Let $q \ge 2$ and let $D = (V, E)$ be a finite $q$-free, short-return-complete digraph. For $S \subseteq V$, define the exterior of the $(q - 1)$-ball of $\outN(S)$ by
+\[
+  W(S) := V \setminus B_{q-1}\bigl(\outN(S)\bigr).
+\]
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{Complete exterior join.} For every $S \subseteq V$,
+  \[
+    W(S) = \bigl\{w \in V : \forall x \in \outN(S),\; w \neq x \implies w \to x\bigr\}
+    = \bigcap_{x \in \outN(S)} \bigl(\{x\} \cup \inN(x)\bigr),
+  \]
+  and $\bigl|W(S) \cap \outN(S)\bigr| \le 1$.
+  \item \textbf{Universal two-step exterior collapse.} Whenever $W_1 := W(S)$ satisfies either $|W_1| \ge 2$ or ($W_1 \neq \emptyset$ and $W_1 \cap \outN(S) = \emptyset$), we have $\outN(S) \subseteq \outN(W_1)$, $W_2 := W(W_1) \subseteq W_1$, and
+  \[
+    |W_2| \le 2 \qquad \Bigl(\text{equivalently, } \bigl|B_{q-1}(\outN(W_1))\bigr| \ge |V| - 2\Bigr).
+  \]
+  Moreover, $|W_2| = 2$ occurs only when $W_2 = \{u, v\}$ forms a dominating out-twin arc $u \to v$ with $u \notin \outN(W_1)$, $v \in \outN(W_1)$, $\outN(u) = \outN(W_1)$, and $\outN(v) = \outN(W_1) \setminus \{v\}$.
+  \item \textbf{Strict-growth exterior dichotomy and forced dominators.} Suppose $D$ additionally satisfies strict $q$-ball subset growth~\eqref{eq:strict-growth}. Then for every nonempty proper $S \subsetneq V$, setting $W_1 := W(S)$, \emph{either}
+  \[
+    \bigl|B_{q-1}(\outN(S))\bigr| \ge |V| - 1 \quad \text{and} \quad q|\outN(S)| \ge |V| + (q - 1)|S|,
+  \]
+  \emph{or} $|W_1| \ge 2$, $W_1 \subsetneq V$, $\outN(S) \subseteq \outN(W_1)$, $|B_{q-1}(\outN(W_1))| \ge |V| - 2$, and
+  \[
+    q|\outN(W_1)| \ge |V| - 1 + (q - 1)|W_1|.
+  \]
+  In particular, if $|V| \ge 2$, every vertex $v \in V$ with $q\,\dout(v) \le |V| + q - 2$ (such as any fiber sink in a blowup of a minimal $\CH$ counterexample) admits a distinct vertex $w \neq v$ dominating all of $\outN(v) \setminus \{w\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) If $w \in W(S)$ and $x \in \outN(S)$ with $w \neq x$, then $w \notin B_{q-1}(x)$, so there is no walk of length $1 \le k \le q - 1$ from $x$ to $w$; short-return-completeness forces $w \to x$. Conversely, if $w \to x$ for all $x \in \outN(S) \setminus \{w\}$, then any walk of length $1 \le k \le q - 1$ from $x \in \outN(S)$ to $w$ would close a directed cycle of length $k$ (if $w = x$) or $k + 1 \le q$ (if $w \neq x$), contradicting $q$-freeness. Finally, two distinct vertices $a, b \in W(S) \cap \outN(S)$ would satisfy $a \to b$ and $b \to a$, a digon forbidden by $q \ge 2$.
+
+(b) Under either hypothesis on $W_1$, every $x \in \outN(S)$ admits $w \in W_1$ with $w \neq x$, so $w \to x$ by~(a); hence $\outN(S) \subseteq \outN(W_1)$. Monotonicity of $B_{q-1}$ then gives $W_2 \subseteq W_1$. Decompose $W_2 = (W_2 \cap \outN(W_1)) \sqcup (W_2 \setminus \outN(W_1))$. By~(a) applied to $W_1$, $|W_2 \cap \outN(W_1)| \le 1$. If two distinct vertices $a, b$ lay in $W_2 \setminus \outN(W_1)$, then $a, b \in W_1$ (since $W_2 \subseteq W_1$) together with $a, b \notin \outN(W_1)$ would force $a \not\to b$ and $b \not\to a$. Short-return-completeness then yields a walk $a \to z \to \cdots \to b$ of length $2 \le k \le q - 1$; since $z \in \outN(a) \subseteq \outN(W_1)$ and the tail has length $k - 1 \le q - 1$, this places $b \in B_{q-1}(\outN(W_1))$, contradicting $b \in W_2$. Thus $|W_2 \setminus \outN(W_1)| \le 1$ and $|W_2| \le 2$. When $|W_2| = 2$, taking $u \in W_2 \setminus \outN(W_1)$ and $v \in W_2 \cap \outN(W_1)$ immediately gives $u \to v$, $\outN(u) = \outN(W_1)$, and $\outN(v) = \outN(W_1) \setminus \{v\}$ from~(a) and $W_2 \subseteq W_1$.
+
+(c) If $|W_1| \le 1$, then $|B_{q-1}(\outN(S))| = |V| - |W_1| \ge |V| - 1$, and~\eqref{eq:strict-growth} gives $q|\outN(S)| \ge |V| + (q - 1)|S|$. If $|W_1| \ge 2$, then $|V| \ge 2$; since $|S| < |\outN(S)|$ (Theorem~\ref{thm:blowup-window}(c)), pick $x \in \outN(S)$ and apply strict growth to $\{x\} \subsetneq V$ to see $|\outN(x)| > 1$, so $B_{q-1}(\outN(S)) \neq \emptyset$ and hence $W_1 \subsetneq V$. Part~(b) gives $\outN(S) \subseteq \outN(W_1)$ and $|B_{q-1}(\outN(W_1))| \ge |V| - 2$, and applying~\eqref{eq:strict-growth} to $W_1$ yields $q|\outN(W_1)| \ge |V| - 1 + (q - 1)|W_1|$. Taking $S = \{v\}$ when $q\,\dout(v) \le |V| + q - 2$ rules out the first branch, forcing $|W(\{v\})| \ge 2$ and hence a dominator $w \in W(\{v\}) \setminus \{v\}$.
+\end{proof}
+
 %==============================================================================
 \section{Unconditional Class Closures for All Out-Degrees}
 \label{sec:classes}
@@ -521,7 +559,14 @@ Then $w^\top \widetilde{M}_{\Phi_q}(D) w = Q_q^{\mathrm{sub}}(A_D, w)$ and
 \label{eq:phi-min-t}
   \Phi_q(D, w, t) = w^\top \widetilde{M}_{\Phi_q}(D) w + \frac{\bigl((n - 1)t - q(\one^\top Aw)\bigr)^2}{n - 1}.
 \end{equation}
-In particular, $\min_{t \in \R} \Phi_q(D, w, t) = w^\top \widetilde{M}_{\Phi_q}(D) w$ is attained at $t^* = \frac{q(\one^\top Aw)}{n - 1}$, and the homogeneous slice $t = W$ exceeds this minimum by $\bigl((n - 1)W - q(\one^\top Aw)\bigr)^2 / (n - 1) \ge 0$.
+In particular, $\min_{t \in \R} \Phi_q(D, w, t) = w^\top \widetilde{M}_{\Phi_q}(D) w$ is attained at $t^* = \frac{q(\one^\top Aw)}{n - 1}$, and the homogeneous slice $t = W$ exceeds this minimum by $\bigl((n - 1)W - q(\one^\top Aw)\bigr)^2 / (n - 1) \ge 0$. Moreover, splitting $I - \frac{1}{n - 1}J = \bigl(I - \frac{1}{n}J\bigr) - \frac{1}{n(n - 1)}J$ isolates the exact $\PSD$ plus rank-$1$ defect decomposition
+\begin{equation}
+\label{eq:mSub-rank1}
+  \widetilde{M}_{\Phi_q}(D)
+  = q^2 A^\top\!\Bigl(I - \frac{1}{n}J\Bigr)A
+    + \Bigl(J - I - \frac{q^2}{n(n - 1)}\, d^-(d^-)^\top\Bigr),
+\end{equation}
+where $d^- := A^\top \one$ is the in-degree vector.
 \end{proposition}
 
 \begin{proof}
@@ -529,7 +574,7 @@ Expanding $\sum_u (t - q(Aw)_u)^2 = n t^2 - 2qt(\one^\top Aw) + q^2\|Aw\|_2^2$ g
 \[
   \Phi_q(D, w, t) = (n - 1)t^2 - 2q(\one^\top Aw)t + q^2\|Aw\|_2^2 + W^2 - \|w\|_2^2,
 \]
-and completing the square in $t$ yields~\eqref{eq:phi-min-t} identically.
+and completing the square in $t$ yields~\eqref{eq:phi-min-t} identically. Using $\one^\top Aw = (d^-)^\top w$ and $\frac{1}{n} + \frac{1}{n(n - 1)} = \frac{1}{n - 1}$ then gives~\eqref{eq:mSub-rank1}.
 \end{proof}
 
 \begin{proposition}[Direct all-$q$ bridges to Conjecture~\ref{conj:CH}]
@@ -538,6 +583,7 @@ and completing the square in $t$ yields~\eqref{eq:phi-min-t} identically.
 \begin{enumerate}[label=(\alph*),leftmargin=1.8em]
   \item \textbf{Free-shift and clipped contradictions.} On any least-order counterexample $(D_0, D, q, r, n)$ to Conjecture~\ref{conj:CH} ($q \ge 3$, $n \le qr$), we have $\Phi_q(D_0, \one, qr) = n^2 - n - (qr)^2 < 0$ and $\sum_{u \in V} \max(n - q\dout_D(u),\, 0)^2 - n = -n < 0$.
   \item \textbf{Source-padding bridge for the $t = W$ slice.} If $\Phi_q(D', \one, |V(D')|) \ge 0$ (equivalently $\one^\top M_{\Phi_q}(D') \one \ge 0$) holds on every $q$-free digraph $D'$ (in particular, if $M_{\Phi_q}(D') \in \SPN$ for all $q$-free digraphs), then Conjecture~\ref{conj:CH} holds.
+  \item \textbf{Per-graph equalized-row and shifted-clipped SmallRow bridges.} For any finite digraph $D$: if $w \in \R^V$ and $c \in \R$ satisfy $w_u + q(Aw)_u = cW$ for all $u \in V$, then $\Phi_q(D, w, cW) = (1 - c^2)W^2$. Furthermore, if the shifted clipped functional $\Phi_q^+(D, w, t) := \sum_{u \in V}\max(t - q(Aw)_u, 0)^2 - t^2 + W^2 - \|w\|_2^2$ is nonnegative for all $t \in \R$ at a nonnegative weight $w$ with $W > 0$, then some vertex $u \in V$ satisfies $w_u + q(Aw)_u \le W$ (in particular, $\Phi_q^+(D, \one, t) \ge 0$ for all $t$ implies $\exists u,\, q\,\dout(u) + 1 \le |V|$ directly, without minimality or out-regularity).
 \end{enumerate}
 \end{proposition}
 
@@ -545,6 +591,8 @@ and completing the square in $t$ yields~\eqref{eq:phi-min-t} identically.
 (a) Since $D_0$ is $r$-out-regular, $(A_{D_0}\one)_u = r$ for every $u$, so the squared sum in $\Phi_q(D_0, \one, qr)$ vanishes identically, leaving $-(qr)^2 + n^2 - n \le -n < 0$. Likewise, $\dout_D(u) \ge r$ gives $n - q\dout_D(u) \le n - qr \le 0$, so the clipped sum is $0 < n$.
 
 (b) Note that at $t = W = n$, a pinched counterexample with $n < qr$ can have $\Phi_q(D_0, \one, n) = n(n - qr)^2 - n \ge 0$. To kill all $n \le qr$ from the $t = W$ slice alone, pad $D_0$ with $qr - n$ new source vertices, each sending arcs to an arbitrary $r$-subset of $V(D_0)$ (possible since $r < n$ by Theorem~\ref{thm:anatomy}(ii)) and receiving no incoming arcs. Because sources lie on no directed cycle, the resulting digraph $D'$ on $n' = qr$ vertices remains $q$-free and $r$-out-regular, and satisfies $\Phi_q(D', \one, n') = \sum_{u} (qr - qr)^2 - qr = -qr < 0$.
+
+(c) Under $w_u + q(Aw)_u = cW$, each squared term equals $w_u^2$, canceling $-\|w\|_2^2$ and leaving $(1 - c^2)W^2$. For $\Phi_q^+$, suppose for contradiction that $w_u + q(Aw)_u > W$ for every $u \in V$, and set $t := \min_{u \in V} (w_u + q(Aw)_u) > W > 0$. Then $t - q(Aw)_u \le w_u$ (with $w_u \ge 0$), so $0 \le \max(t - q(Aw)_u, 0) \le w_u$ at every $u$, giving $\Phi_q^+(D, w, t) \le \|w\|_2^2 - t^2 + W^2 - \|w\|_2^2 = W^2 - t^2 < 0$, contradiction.
 \end{proof}
 
 \subsection{Modular substitution and strong-connectivity reduction}
@@ -696,6 +744,25 @@ Since $n - 1 \ge qr \ge 0$ and $q^2\|Ax\|_2^2 \ge \|x\|_2^2$, all three terms ar
 Whether (4) implies (3) for every extremal digraph is open. If $x \perp \one$ attains equality $\|Ax\|_2 = \|x\|_2 / q$, then along $w = \one + \alpha x$ the unclipped sum has zero slack, $\|(J - qA)w\|_2^2 = n + \alpha^2\|x\|_2^2 = \|w\|_2^2$, so (3) fails as soon as some $\alpha > 0$ keeps $w \ge 0$ while $q\alpha(Ax)_u > 1$ at some vertex. No extremal $q$-free digraph attaining equality is known. Tight circulants are normal with $|\lambda_k| > 1/q$ for all $k \neq 0$ (since $|\sin(\pi q m / n)| < q|\sin(\pi m / n)|$; see also the purely algebraic proof in Theorem~\ref{thm:circulants-cycles}(b)), so their gap is strict. The strict gap also survives lexicographic products: if $D_0$ and $H$ are normal, diregular and extremal, with $|H| = m = qr_H + 1$, then $D_0[H]$ is normal and its spectrum on $\one^\perp$ is $\{m\lambda + r_H : \lambda \in \operatorname{spec}(A_{D_0}|_{\one^\perp})\} \cup \operatorname{spec}(A_H|_{\one^\perp})$, where $|m\lambda + r_H| \ge m|\lambda| - r_H > m/q - r_H = 1/q$. Hence every iterated lexicographic product of tight circulants (such as $C_4[C_4]$) also has a strict gap.
 \end{remark}
 
+\begin{proposition}[Commutator identity and normal Eulerian spectral splitting]
+\label{prop:commutator-split}
+Let $D = (V, E)$ be a finite digraph with adjacency matrix $A$, non-edge symmetric matrix $C := J - I - (A + A^\top)$, and skew-adjacency matrix $S := A - A^\top$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item For every $x \in \R^V$ with $\one^\top x = 0$,
+  \begin{equation}
+  \label{eq:comm-split}
+    4\|Ax\|_2^2 = \|(I + C)x\|_2^2 + \|Sx\|_2^2 + x^\top [S, C] x.
+  \end{equation}
+  \item If $D$ is Eulerian ($\dout(u) = \din(u)$ for all $u$) and normal ($AA^\top = A^\top A$), then $[S, C] = 0$ identically, so $4\|Ax\|_2^2 = \|(I + C)x\|_2^2 + \|Sx\|_2^2$ for all $x \perp \one$. Consequently, if $D$ is normal and $r$-diregular of order $n \ge qr + 1$ ($n \ge 2$) and satisfies $4\|x\|_2^2 \le q^2(\|(I + C)x\|_2^2 + \|Sx\|_2^2)$ on $\one^\perp$, then $\Phi_q(D, w, t) \ge 0$ for all signed $w \in \R^n$ and all $t \in \R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Since $2A = J - I - C + S$ and $Jx = 0$, we have $2Ax = -(I + C)x + Sx$. Squaring and summing gives $4\|Ax\|_2^2 = \|(I + C)x\|_2^2 + \|Sx\|_2^2 - 2\langle (I + C)x, Sx \rangle$. Skew-symmetry of $S$ gives $\langle x, Sx \rangle = 0$ and $\langle Cx, Sx \rangle = -x^\top SC x$, while symmetry of $C$ gives $\langle Cx, Sx \rangle = x^\top CS x$, whence $-2\langle (I + C)x, Sx \rangle = x^\top (SC - CS) x$.
+
+(b) Eulerianity gives $S\one = 0$ and $\one^\top S = 0$, so $[S, J] = 0$, while $[S, I] = 0$ trivially and $[S, A + A^\top] = 2(AA^\top - A^\top A) = 0$ by normality; hence $[S, C] = 0$. The final assertion follows immediately from Theorem~\ref{thm:rigidity}.
+\end{proof}
+
 \subsection{Tight circulants and directed cycles without trigonometry}
 
 Theorem~\ref{thm:rigidity} yields a three-line algebraic closure of every tight circulant $C_{qr+1}(1, \dots, r)$, and hence, by Theorem~\ref{thm:phi-reductions}(a), of every iterated lexicographic product of tight circulants (such as $C_4[C_4]$).
@@ -756,7 +823,7 @@ Notice that $\Phi_q^{\mathrm{vec}}(D, v)$ specializes to $\Phi_q(D, w, W)$ in di
   \label{eq:sym-contr}
     U(J - qA) + (J - qA)^\top U^\top \ge 2I,
   \end{equation}
-  then $\Phi_q^{\mathrm{vec}}(D, v) \ge 0$ for all vector families $(v_u)$ with $\langle v_u, v_z \rangle \ge 0$ (i.e., $M_{\Phi_q}(D) \in \SPN$). In particular, this holds whenever $U(J - qA) \ge I$ entrywise, or whenever a sub-doubly-stochastic $P \in \R_{\ge 0}^{V \times V}$ ($P\one = \one$, $\one^\top P \le \one^\top$) satisfies $(PA)_{uu} = 0$ and $q\bigl((PA)_{ux} + (PA)_{xu}\bigr) \le 2$ for all $u \neq x$. (Taking $U = I$ recovers part~(a) directly at $q = 2$.)
+  then $\Phi_q^{\mathrm{vec}}(D, v) \ge 0$ for all vector families $(v_u)$ with $\langle v_u, v_z \rangle \ge 0$ (i.e., $M_{\Phi_q}(D) \in \SPN$). In particular, this holds whenever $U(J - qA) \ge I$ entrywise, whenever $M_{\Phi_q}(D) \succeq 0$ (where $J - qA$ is bijective and $U = (J - qA)^{-1}$ is a contraction with $U(J - qA) = I$), or whenever a sub-doubly-stochastic $P \in \R_{\ge 0}^{V \times V}$ ($P\one = \one$, $\one^\top P \le \one^\top$) satisfies $(PA)_{uu} = 0$ and $q\bigl((PA)_{ux} + (PA)_{xu}\bigr) \le 2$ for all $u \neq x$. (Taking $U = I$ recovers part~(a) directly at $q = 2$.)
   \item \textbf{Doubly-stochastic $PA$ criterion (all shifts $t \in \R$).} If $P \in \R_{\ge 0}^{V \times V}$ satisfies $\sum_z P_{uz} = 1$, $\sum_u P_{uz} \le 1$, and
   \begin{equation}
   \label{eq:PA-cond}
@@ -786,7 +853,7 @@ Summing over $u$ and using symmetry of $G_{ux} = \langle v_u, v_x \rangle \ge 0$
   2\sum_{u \in V} \langle v_u, Z_u - v_u \rangle
   = \sum_{u, x \in V} \bigl(R_{ux} + R_{xu} - 2\mathbf{1}_{u=x}\bigr) G_{ux} \ge 0
 \]
-by~\eqref{eq:sym-contr}, whence $\Phi_q^{\mathrm{vec}}(D, v) = \sum_z \|Y_z\|_2^2 - \sum_u \|v_u\|_2^2 \ge 0$. For sub-doubly-stochastic $P$, Cauchy--Schwarz in~(c) gives $\|Py\|_2 \le \|y\|_2$ and $P(J - qA) = J - qPA$, so~\eqref{eq:sym-contr} reduces directly to $(PA)_{uu} = 0$ and $q((PA)_{ux} + (PA)_{xu}) \le 2$.
+by~\eqref{eq:sym-contr}, whence $\Phi_q^{\mathrm{vec}}(D, v) = \sum_z \|Y_z\|_2^2 - \sum_u \|v_u\|_2^2 \ge 0$. If $M_{\Phi_q}(D) \succeq 0$, then $\|x\|_2^2 \le \|(J - qA)x\|_2^2$ for all $x \in \R^V$, so $B := J - qA$ is injective and hence bijective on the finite-dimensional space $\R^V$; its inverse $U := B^{-1}$ satisfies $\|Uy\|_2 = \|x\|_2 \le \|Bx\|_2 = \|y\|_2$ (for $y = Bx$) and $UB = I$, fulfilling~\eqref{eq:sym-contr} with equality. For sub-doubly-stochastic $P$, Cauchy--Schwarz in~(c) gives $\|Py\|_2 \le \|y\|_2$ and $P(J - qA) = J - qPA$, so~\eqref{eq:sym-contr} reduces directly to $(PA)_{uu} = 0$ and $q((PA)_{ux} + (PA)_{xu}) \le 2$.
 
 (c) Applying Cauchy--Schwarz with weights $\sqrt{P_{uz}}$ to each row gives
 \[
@@ -857,7 +924,7 @@ Part~(a) and the modular substitution identity in~(b) follow by summing Proposit
 \end{proof}
 
 \begin{remark}
-Part~(d) of Theorem~\ref{thm:vector-PA} covers non-tight singular circulants such as $C_8(1, 2)$ ($q = 3, r = 2$) and $C_{12}(1, 2, 3)$ ($q = 3, r = 3$), where $A$ is singular (so the spectral gap~\eqref{eq:spectral-gap} fails and $M_{\Phi_q} \not\succeq 0$), yet $M_{\Phi_q} \in \SPN$ holds via the uniform shift average $P$. Exhaustive $n = 8$ testing shows that the asymmetric nonnegative $PA$-LP~\eqref{eq:PA-cond} is feasible on $4.13\%$ ($13{,}690 / 331{,}886$) of strongly connected $3$-free digraphs; relaxing to the symmetrized $PA$-LP in Theorem~\ref{thm:vector-PA}(b) raises feasibility roughly ninefold (to $\approx 43\%$ on prime samples), while the general symmetrized contraction-$U$ condition~\eqref{eq:sym-contr} (dual to $\|(J - qA)X\|_* \ge \tr(X)$ over symmetric $X \ge 0$) succeeded on all $150$ sampled prime $8$-vertex $3$-free digraphs tested, including all four tightest graphs where the asymmetric contraction $P(J - 3A) \ge I$ failed.
+Part~(d) of Theorem~\ref{thm:vector-PA} covers non-tight singular circulants such as $C_8(1, 2)$ ($q = 3, r = 2$) and $C_{12}(1, 2, 3)$ ($q = 3, r = 3$), where $A$ is singular (so the spectral gap~\eqref{eq:spectral-gap} fails and $M_{\Phi_q} \not\succeq 0$), yet $M_{\Phi_q} \in \SPN$ holds via the uniform shift average $P$. By contrast, on composite extremal blowups such as $C_4[C_4]$ ($q = 3, r = 5, n = 16$), equality in~\eqref{eq:PA-cond} forces $P = \frac{1}{qr}J - \frac{1}{q}A^{-1}$, whose minimum entry is $-\frac{28}{153} < 0$, so nonnegative $P$ fails while the contraction left inverse $U = (J - 3A)^{-1}$ in Theorem~\ref{thm:vector-PA}(b) succeeds with $\|U\|_2 = 1$ (since $M_{\Phi_3}(C_4[C_4]) \succeq 0$). Exhaustive $n = 8$ testing shows that the asymmetric nonnegative $PA$-LP~\eqref{eq:PA-cond} is feasible on $4.13\%$ ($13{,}690 / 331{,}886$) of strongly connected $3$-free digraphs; relaxing to the symmetrized $PA$-LP in Theorem~\ref{thm:vector-PA}(b) raises feasibility roughly ninefold (to $\approx 43\%$ on prime samples), while the general symmetrized contraction-$U$ condition~\eqref{eq:sym-contr} (dual to $\|(J - qA)X\|_* \ge \tr(X)$ over symmetric $X \ge 0$) succeeded on all $150$ sampled prime $8$-vertex $3$-free digraphs tested, including all four tightest graphs where the asymmetric contraction $P(J - 3A) \ge I$ failed.
 \end{remark}
 
 %==============================================================================
@@ -1049,9 +1116,9 @@ Exhaustive verification confirms Conjecture~\ref{conj:psi} on all tournaments th
 
 All results in Sections~\ref{sec:structure}--\ref{sec:psi} are verified in Lean~4.35.0 inside \texttt{DirectCHCapstone.lean}~\cite{Repo}, with zero \texttt{sorry}, zero warnings under \texttt{-DwarningAsError=true}, and axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}. Table~\ref{tab:lean-map} maps each result in this paper to its formal identifier.
 
-{\scriptsize
-\renewcommand{\arraystretch}{0.96}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.73\textwidth}@{}}
+{\fontsize{6.6pt}{7.6pt}\selectfont
+\renewcommand{\arraystretch}{0.92}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.74\textwidth}@{}}
 \caption{Correspondence between paper results and verified Lean~4 declarations in \texttt{DirectCHCapstone.lean}.}\label{tab:lean-map}\\
 \toprule
 \textbf{Paper result} & \textbf{Lean~4 declaration} \\
@@ -1077,17 +1144,18 @@ Theorem~\ref{thm:asym-pruning} & \texttt{asym\_pruning}, \texttt{exists\_asymBal
 Theorem~\ref{thm:blowup-window}(a) & \texttt{least\_completed\_blowup\_growth}, \texttt{literal\_CH\_of\_no\_maximal\_strictBallSubsetGrowth} \\
 Theorem~\ref{thm:blowup-window}(b) & \texttt{neighbor\_slots\_match\_iff\_of\_proper\_hall} \\
 Theorem~\ref{thm:blowup-window}(c) & \texttt{StrictBallSubsetGrowth.card\_lt\_image}, \texttt{exists\_mixed\_growth\_window} \\
+Theorem~\ref{thm:exterior-collapse} & \texttt{mem\_exteriorSet\_iff\_dom}, \texttt{exteriorSet\_inter\_image\_card\_le\_one}, \texttt{image\_subset\_image\_exteriorSet}, \texttt{exteriorSet\_twoStep\_card\_le\_two}, \texttt{StrictBallSubsetGrowth.exterior\_dichotomy}, \texttt{StrictBallSubsetGrowth.exists\_dominator\_of\_small\_outdeg} \\
 Theorem~\ref{thm:no-trans-bcw4} & \texttt{conjectureE\_of\_no\_transitive\_triangle\_eulerian}, \texttt{bcw\_q4\_of\_no\_transitive\_triangle}, \texttt{normUsqShift\_q3\_of\_no\_transitive\_triangle\_eulerian}, \texttt{mquadShift\_of\_no\_transitive\_triangle\_eulerian} \\
 Theorem~\ref{thm:no-trans-ch3} & \texttt{sullivan2\_beta1\_outRegular\_no\_transitive\_triangle}, \texttt{sullivan2\_beta2\_outRegular\_no\_transitive\_triangle}, \texttt{sullivan2\_outRegular\_no\_transitive\_triangle}, \texttt{ch3\_outRegular\_no\_transitive\_triangle} \\
 Theorem~\ref{thm:cayley-prime} & \texttt{abelian\_cayley\_hall\_prime}, \texttt{abelian\_cayley\_CH\_allq\_prime} \\
-Proposition~\ref{prop:phi-mSub-unif} & \texttt{normUsqShift\_eq\_mSubMatForm\_add\_sq}, \texttt{mSubMatForm\_le\_normUsqShift} \\
-Proposition~\ref{prop:phi-bridge} & \texttt{LeastLiteralCHCounterexample.false\_of\_normUsqShift}, \texttt{false\_of\_posNormUsq}, \texttt{literal\_CH\_of\_normUsq\_at\_W}, \texttt{literal\_CH\_of\_vectorNormUsq} \\
+Proposition~\ref{prop:phi-mSub-unif} & \texttt{normUsqShift\_eq\_mSubMatForm\_add\_sq}, \texttt{mSubMatForm\_le\_normUsqShift}, \texttt{mSubMatForm\_eq\_centered\_var\_add\_rankOneDefect} \\
+Proposition~\ref{prop:phi-bridge} & \texttt{LeastLiteralCHCounterexample.false\_of\_normUsqShift}, \texttt{false\_of\_posNormUsq}, \texttt{literal\_CH\_of\_normUsq\_at\_W}, \texttt{literal\_CH\_of\_vectorNormUsq}, \texttt{normUsqShift\_of\_equalized\_row}, \texttt{smallRow\_of\_posNormUsqShift}, \texttt{outdeg\_bound\_of\_posNormUsqShift} \\
 Theorem~\ref{thm:phi-reductions}, Cor.~\ref{cor:sink-closure} & \texttt{normUsqShift\_subst\_eq}, \texttt{normUsqShift\_support\_monotone}, \texttt{normUsqShift\_outClosed\_ge}, \texttt{normUsqShift\_of\_sink}, \texttt{vectorNormUsq\_of\_sink} \\
 Theorem~\ref{thm:density-window} & \texttt{normUsqShift\_of\_weighted\_arc\_le} \\
 Corollary~\ref{cor:phi2-and-conjE} & \texttt{normUsqShift\_q2\_nonneg}, \texttt{normUsqShift\_q3\_of\_weighted\_conjE} \\
-Theorem~\ref{thm:rigidity} & \texttt{posNormUsq\_extremal\_diregular}, \texttt{normUsqShift\_extremal\_diregular}, \texttt{posNormUsq\_extremal\_spectral\_gap}, \texttt{normUsqShift\_extremal\_spectral\_gap}, \texttt{normUsqShift\_of\_diregular\_spectral\_gap} \\
+Theorem~\ref{thm:rigidity}, Prop.~\ref{prop:commutator-split} & \texttt{posNormUsq\_extremal\_diregular}, \texttt{normUsqShift\_extremal\_diregular}, \texttt{posNormUsq\_extremal\_spectral\_gap}, \texttt{normUsqShift\_extremal\_spectral\_gap}, \texttt{normUsqShift\_of\_diregular\_spectral\_gap}, \texttt{four\_mul\_adj\_sq\_eq\_nonedge\_add\_skew\_add\_comm}, \texttt{four\_mul\_adj\_sq\_normal\_eulerian}, \texttt{normUsqShift\_of\_normal\_diregular\_nonedge\_skew\_gap} \\
 Theorem~\ref{thm:circulants-cycles}, Cor.~\ref{cor:no-tight-boundary-zero} & \texttt{normUsqShift\_of\_partition\_perm\_cover}, \texttt{normUsqShift\_tightCirculant}, \texttt{tightCirculant\_zero\_iff}, \texttt{normUsqShift\_cycle\_ge}, \texttt{normUsqShift\_pos\_of\_proper\_extremal\_support} \\
-Theorem~\ref{thm:vector-PA}(a)--(b) & \texttt{vectorNormUsq\_q2\_nonneg}, \texttt{vectorNormUsq\_of\_gram\_arc\_le}, \texttt{vectorNormUsq\_of\_contraction}, \texttt{vectorNormUsq\_of\_symContraction}, \texttt{vectorNormUsq\_of\_symDoublyStochastic\_PA} \\
+Theorem~\ref{thm:vector-PA}(a)--(b) & \texttt{vectorNormUsq\_q2\_nonneg}, \texttt{vectorNormUsq\_of\_gram\_arc\_le}, \texttt{vectorNormUsq\_of\_contraction}, \texttt{vectorNormUsq\_of\_symContraction}, \texttt{exists\_contraction\_leftInv\_of\_normUsq\_nonneg}, \texttt{vectorNormUsq\_of\_symDoublyStochastic\_PA} \\
 Theorem~\ref{thm:vector-PA}(c) & \texttt{subDoublyStochastic\_isContraction}, \texttt{vectorNormUsq\_of\_doublyStochastic\_PA}, \texttt{normUsqShift\_of\_doublyStochastic\_PA} \\
 Theorem~\ref{thm:vector-PA}(d) & \texttt{vectorNormUsq\_intervalCirculant}, \texttt{normUsqShift\_intervalCirculant} \\
 Proposition~\ref{prop:clipped-PA} & \texttt{posNormUsq\_of\_doublyStochastic\_PA}, \texttt{posNormUsq\_intervalCirculant} \\
