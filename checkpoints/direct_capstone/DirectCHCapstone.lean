@@ -8312,6 +8312,391 @@ theorem weighted_mixed_ball_sheets {V : Type*} [Fintype V] [DecidableEq V] [None
       omega
   simpa using weighted_ball_sheet_map step hn hab D hf w hw
 
+/-! ### Part 11: Weighted `(k, 1)` Asymmetric Matrix Pruning, Maximal 3-Free Pinning,
+    and Exact Literal `CH(3)` / `CH(4)` Bridges for Sullivan-2 and Symmetric 2-Balls -/
+
+/-- Output guarantee of weighted `(k, 1)` asymmetric generic-rank matrix pruning:
+    `k * |R \ R'| + |C \ C'| ≤ k * |H(R, C)| + |uncoveredZ(R, C, R', C')|`. -/
+structure WeightedAsymPruningResult {V : Type*} [Fintype V] [DecidableEq V]
+    (k : ℕ) (r₁ r₂ : V → V → Prop) (R C R' C' : Finset (V × V)) : Prop where
+  subset_left : R' ⊆ R
+  subset_right : C' ⊆ C
+  no_conflicts : AsymConflictFree r₁ r₂ R' C'
+  retain_left : ∀ a ∈ R, (∀ b ∈ C, ¬ AsymConflict r₁ r₂ a b) → a ∈ R'
+  retain_right : ∀ b ∈ C, (∀ a ∈ R, ¬ AsymConflict r₁ r₂ a b) → b ∈ C'
+  deletion_bound : k * (R \ R').card + (C \ C').card ≤
+    k * (asymH r₁ r₂ R C).card + (asymUncoveredZ r₁ r₂ R C R' C').card
+
+/-- **Weighted `(k, 1)` Asymmetric Generic-Rank Matrix Pruning Theorem:**
+    For every `k ≥ 1`, every pair of binary relations `(r₁, r₂)` on `V`, and all
+    `R, C ⊆ V × V`, duplicating the left-tail coordinate by `Fin k` inside `asym_pruning`
+    gives conflict-free `R' ⊆ R, C' ⊆ C` with `k |R \ R'| + |C \ C'| ≤ k |H| + |uncoveredZ|`. -/
+theorem weighted_asym_pruning {V : Type*} [Fintype V] [DecidableEq V]
+    {k : ℕ} (hk : 0 < k) (r₁ r₂ : V → V → Prop) (R C : Finset (V × V)) :
+    ∃ R' C', WeightedAsymPruningResult k r₁ r₂ R C R' C' := by
+  classical
+  let z0 : Fin k := ⟨0, hk⟩
+  let r₁' : (V × Fin k) → (V × Fin k) → Prop := fun x y => r₁ x.1 y.1 ∧ y.2 = z0
+  let r₂' : (V × Fin k) → (V × Fin k) → Prop := fun x y => r₂ x.1 y.1 ∧ x.2 = z0 ∧ y.2 = z0
+  let embR : ((V × V) × Fin k) ↪ ((V × Fin k) × (V × Fin k)) :=
+    ⟨fun x => ((x.1.1, x.2), (x.1.2, z0)), by
+      intro ⟨⟨p1, j1⟩, t1⟩ ⟨⟨p2, j2⟩, t2⟩ h
+      have h1 := congrArg Prod.fst h
+      have h2 := congrArg Prod.snd h
+      have hp : p1 = p2 := congrArg Prod.fst h1
+      have ht : t1 = t2 := congrArg Prod.snd h1
+      have hj : j1 = j2 := congrArg Prod.fst h2
+      subst hp ht hj; rfl⟩
+  let embC : (V × V) ↪ ((V × Fin k) × (V × Fin k)) :=
+    ⟨fun x => ((x.1, z0), (x.2, z0)), by
+      intro ⟨i1, s1⟩ ⟨i2, s2⟩ h
+      have hi : i1 = i2 := congrArg (fun u => u.1.1) h
+      have hs : s1 = s2 := congrArg (fun u => u.2.1) h
+      subst hi hs; rfl⟩
+  let R_big : Finset ((V × Fin k) × (V × Fin k)) := (R ×ˢ (Finset.univ : Finset (Fin k))).map embR
+  let C_big : Finset ((V × Fin k) × (V × Fin k)) := C.map embC
+  obtain ⟨R_big', C_big', hp⟩ := asym_pruning r₁' r₂' R_big C_big
+  let R' : Finset (V × V) := R.filter (fun a => ∃ t : Fin k, embR (a, t) ∈ R_big')
+  let C' : Finset (V × V) := C.filter (fun b => embC b ∈ C_big')
+  have hsubR : R' ⊆ R := Finset.filter_subset _ R
+  have hsubC : C' ⊆ C := Finset.filter_subset _ C
+  have hconf : AsymConflictFree r₁ r₂ R' C' := by
+    intro a ha b hb hcf
+    obtain ⟨_, t, hat⟩ := Finset.mem_filter.mp ha
+    have hbt : embC b ∈ C_big' := (Finset.mem_filter.mp hb).2
+    exact hp.no_conflicts (embR (a, t)) hat (embC b) hbt ⟨⟨hcf.1, rfl⟩, ⟨hcf.2, rfl, rfl⟩⟩
+  have hretL : ∀ a ∈ R, (∀ b ∈ C, ¬ AsymConflict r₁ r₂ a b) → a ∈ R' := by
+    intro a ha hnc
+    refine Finset.mem_filter.mpr ⟨ha, ⟨z0, hp.retain_left (embR (a, z0))
+      (Finset.mem_map.mpr ⟨(a, z0), Finset.mem_product.mpr ⟨ha, Finset.mem_univ _⟩, rfl⟩) ?_⟩⟩
+    intro x hx hcf
+    obtain ⟨b, hb, rfl⟩ := Finset.mem_map.mp hx
+    exact hnc b hb ⟨hcf.1.1, hcf.2.1⟩
+  have hretR : ∀ b ∈ C, (∀ a ∈ R, ¬ AsymConflict r₁ r₂ a b) → b ∈ C' := by
+    intro b hb hnc
+    refine Finset.mem_filter.mpr ⟨hb, hp.retain_right (embC b)
+      (Finset.mem_map.mpr ⟨b, hb, rfl⟩) ?_⟩
+    intro x hx hcf
+    obtain ⟨⟨a, t⟩, hat, rfl⟩ := Finset.mem_map.mp hx
+    exact hnc a (Finset.mem_product.mp hat).1 ⟨hcf.1.1, hcf.2.1⟩
+  have hdelR_sub : ((R \ R') ×ˢ (Finset.univ : Finset (Fin k))).map embR ⊆ R_big \ R_big' := by
+    intro x hx
+    obtain ⟨⟨a, t⟩, hat, rfl⟩ := Finset.mem_map.mp hx
+    have haDiff : a ∈ R \ R' := (Finset.mem_product.mp hat).1
+    obtain ⟨haR, haNotR'⟩ := Finset.mem_sdiff.mp haDiff
+    refine Finset.mem_sdiff.mpr ⟨Finset.mem_map.mpr
+      ⟨(a, t), Finset.mem_product.mpr ⟨haR, Finset.mem_univ _⟩, rfl⟩, ?_⟩
+    intro hin
+    exact haNotR' (Finset.mem_filter.mpr ⟨haR, ⟨t, hin⟩⟩)
+  have hdelR_card : k * (R \ R').card ≤ (R_big \ R_big').card := by
+    have hc := Finset.card_le_card hdelR_sub
+    rw [Finset.card_map, Finset.card_product, Finset.card_univ, Fintype.card_fin, mul_comm] at hc
+    exact hc
+  have hdelC_eq : C_big \ C_big' = (C \ C').map embC := by
+    ext x
+    simp only [Finset.mem_sdiff, Finset.mem_map, C_big, C', Finset.mem_filter]
+    constructor
+    · rintro ⟨⟨b, hbC, rfl⟩, hnot⟩
+      exact ⟨b, ⟨hbC, fun h => hnot h.2⟩, rfl⟩
+    · rintro ⟨b, ⟨hbC, hnot⟩, rfl⟩
+      exact ⟨⟨b, hbC, rfl⟩, fun hin => hnot ⟨hbC, hin⟩⟩
+  have hH_sub : asymH r₁' r₂' R_big C_big ⊆
+      ((asymH r₁ r₂ R C) ×ˢ (Finset.univ : Finset (Fin k))).map embR := by
+    intro h hh
+    simp only [asymH, Finset.mem_filter, Finset.mem_univ, true_and] at hh
+    obtain ⟨i', j', hRmem, hCmem, h1, h2⟩ := hh
+    obtain ⟨⟨⟨p0, j0⟩, t0⟩, hpt, hEqR⟩ := Finset.mem_map.mp hRmem
+    obtain ⟨⟨i0, s0⟩, his, hEqC⟩ := Finset.mem_map.mp hCmem
+    have hpR : (p0, j0) ∈ R := (Finset.mem_product.mp hpt).1
+    have hfst : (p0, t0) = h.1 := congrArg Prod.fst hEqR
+    have hsnd : (j0, z0) = j' := congrArg Prod.snd hEqR
+    have hcfst : (i0, z0) = i' := congrArg Prod.fst hEqC
+    have hcsnd : (s0, z0) = h.2 := congrArg Prod.snd hEqC
+    have hh_eq : h = embR ((p0, s0), t0) := Prod.ext hfst.symm hcsnd.symm
+    rw [hh_eq]
+    refine Finset.mem_map.mpr ⟨((p0, s0), t0), Finset.mem_product.mpr ⟨?_, Finset.mem_univ _⟩, rfl⟩
+    simp only [asymH, Finset.mem_filter, Finset.mem_univ, true_and]
+    refine ⟨i0, j0, hpR, his, ?_, ?_⟩
+    · have h1' : r₁ h.1.1 i'.1 := h1.1
+      rw [← hfst, ← hcfst] at h1'; exact h1'
+    · have h2' : r₂ h.2.1 j'.1 := h2.1
+      rw [← hcsnd, ← hsnd] at h2'; exact h2'
+  have hH_card : (asymH r₁' r₂' R_big C_big).card ≤ k * (asymH r₁ r₂ R C).card := by
+    have hc := Finset.card_le_card hH_sub
+    rw [Finset.card_map, Finset.card_product, Finset.card_univ, Fintype.card_fin, mul_comm] at hc
+    exact hc
+  have hZ_sub : asymUncoveredZ r₁' r₂' R_big C_big R_big' C_big' ⊆
+      (asymUncoveredZ r₁ r₂ R C R' C').map embC := by
+    intro z hz
+    simp only [asymUncoveredZ, Finset.mem_filter, Finset.mem_inter,
+      OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage,
+      OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage] at hz
+    obtain ⟨⟨⟨p', hp'R, hr1⟩, ⟨s', hs'C, hr2⟩⟩, hnotCov⟩ := hz
+    obtain ⟨⟨⟨p0, j0⟩, t0⟩, hpt, hEqR⟩ := Finset.mem_map.mp hp'R
+    obtain ⟨⟨i0, s0⟩, his, hEqC⟩ := Finset.mem_map.mp hs'C
+    have hpR : (p0, j0) ∈ R := (Finset.mem_product.mp hpt).1
+    have hp'eq : (p0, t0) = p' := congrArg Prod.fst hEqR
+    have hz2eq : (j0, z0) = z.2 := congrArg Prod.snd hEqR
+    have hz1eq : (i0, z0) = z.1 := congrArg Prod.fst hEqC
+    have hs'eq : (s0, z0) = s' := congrArg Prod.snd hEqC
+    have hz_eq : z = embC (i0, j0) := Prod.ext hz1eq.symm hz2eq.symm
+    rw [hz_eq] at hnotCov ⊢
+    refine Finset.mem_map.mpr ⟨(i0, j0), ?_, rfl⟩
+    simp only [asymUncoveredZ, Finset.mem_filter, Finset.mem_inter,
+      OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage,
+      OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage]
+    refine ⟨⟨⟨p0, hpR, ?_⟩, ⟨s0, his, ?_⟩⟩, ?_⟩
+    · have := hr1.1; rw [← hp'eq, ← hz1eq] at this; exact this
+    · have := hr2.1; rw [← hs'eq, ← hz2eq] at this; exact this
+    · rintro (⟨p1, hp1R', hp1r⟩ | ⟨s1, hs1C', hs1r⟩)
+      · obtain ⟨_, t1, ht1⟩ := Finset.mem_filter.mp hp1R'
+        exact hnotCov (Or.inl ⟨(p1, t1), ht1, ⟨hp1r, rfl⟩⟩)
+      · have hs1' : embC (i0, s1) ∈ C_big' := (Finset.mem_filter.mp hs1C').2
+        exact hnotCov (Or.inr ⟨(s1, z0), hs1', ⟨hs1r, rfl, rfl⟩⟩)
+  have hZ_card : (asymUncoveredZ r₁' r₂' R_big C_big R_big' C_big').card ≤
+      (asymUncoveredZ r₁ r₂ R C R' C').card := by
+    have hc := Finset.card_le_card hZ_sub
+    rw [Finset.card_map] at hc
+    exact hc
+  refine ⟨R', C', hsubR, hsubC, hconf, hretL, hretR, ?_⟩
+  have hdel := hp.deletion_bound
+  rw [hdelC_eq, Finset.card_map] at hdel
+  omega
+
+/-- **Maximal `q`-Free Admissibility Pinning (All `q`):**
+    On any digraph satisfying `ShortReturnComplete D q`, every `(D, outBall D (q - 1))`-admissible
+    pair `(P, Q)` forces `N⁺(p) ⊆ {j} ∪ N⁺(j)` for all `(p, j) ∈ P` and
+    `N⁻(i) ⊆ {s} ∪ N⁻(s)` for all `(i, s) ∈ Q`. -/
+theorem asymAdmissible_shortReturnComplete_pinning {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} [DecidableRel D] {q : ℕ}
+    (hcomp : ShortReturnComplete D q) {P Q : Finset (V × V)}
+    (hadm : AsymAdmissible D (fun x y => y ∈ outBall D (q - 1) x) P Q) :
+    (∀ p j, (p, j) ∈ P → outN D p ⊆ insert j (outN D j)) ∧
+    (∀ i s, (i, s) ∈ Q → inN D i ⊆ insert s (inN D s)) := by
+  classical
+  have hB_iff : ∀ u v : V, u ≠ v → ¬ D v u → v ∈ outBall D (q - 1) u := by
+    intro u v hne hnot
+    rcases hcomp u v with hvu | ⟨k, hkq, hw⟩
+    · exact False.elim (hnot hvu)
+    · cases k with
+      | zero => exact False.elim (hne hw)
+      | succ k' =>
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, k' + 1, by omega, by omega, hw⟩
+  constructor
+  · intro p j hpj x hx
+    have hpx : D p x := mem_outN.mp hx
+    by_cases hxj : x = j
+    · exact Finset.mem_insert.mpr (Or.inl hxj)
+    · refine Finset.mem_insert.mpr (Or.inr (mem_outN.mpr ?_))
+      by_contra hnjx
+      have hB : j ∈ outBall D (q - 1) x := hB_iff x j hxj hnjx
+      have hdiag : (x, x) ∈ Q := hadm.diag_right (OAI.SeymourSecondNeighborhood.Extremal.diagonal_mem x)
+      exact hadm.compatible (p, j) hpj (x, x) hdiag ⟨hpx, hB⟩
+  · intro i s his y hy
+    have hyi : D y i := mem_inN.mp hy
+    by_cases hys : y = s
+    · exact Finset.mem_insert.mpr (Or.inl hys)
+    · refine Finset.mem_insert.mpr (Or.inr (mem_inN.mpr ?_))
+      by_contra hnys
+      have hB : y ∈ outBall D (q - 1) s := hB_iff s y (Ne.symm hys) hnys
+      have hdiag : (y, y) ∈ P := hadm.diag_left (OAI.SeymourSecondNeighborhood.Extremal.diagonal_mem y)
+      exact hadm.compatible (y, y) hdiag (i, s) his ⟨hyi, hB⟩
+
+private lemma walk_revAdj_iff {V : Type*} (D : V → V → Prop) :
+    ∀ (k : ℕ) (u v : V), hasWalk (revAdj D) k u v ↔ hasWalk D k v u := by
+  have hconcat : ∀ (k : ℕ) (x y z : V), hasWalk D k x y → D y z → hasWalk D (k + 1) x z := by
+    intro k; induction k with
+    | zero => intro x y z hxy hyz; subst hxy; exact ⟨z, hyz, rfl⟩
+    | succ k ih => intro x y z ⟨w, hxw, hwy⟩ hyz; exact ⟨w, hxw, ih w y z hwy hyz⟩
+  have hrev_concat : ∀ (k : ℕ) (x y z : V), hasWalk (revAdj D) k x y → revAdj D y z →
+      hasWalk (revAdj D) (k + 1) x z := by
+    intro k; induction k with
+    | zero => intro x y z hxy hyz; subst hxy; exact ⟨z, hyz, rfl⟩
+    | succ k ih => intro x y z ⟨w, hxw, hwy⟩ hyz; exact ⟨w, hxw, ih w y z hwy hyz⟩
+  intro k; induction k with
+  | zero => intro u v; exact eq_comm
+  | succ k ih =>
+    intro u v
+    constructor
+    · rintro ⟨w, huw, hwv⟩
+      exact hconcat k v w u ((ih w v).mp hwv) huw
+    · rintro ⟨w, hvw, hwu⟩
+      exact hrev_concat k u w v ((ih u w).mpr hwu) hvw
+
+private lemma disjoint_outBall_revOutBall {V : Type*} [Fintype V] {D : V → V → Prop}
+    {a b : ℕ} (hf : IsQFree D (a + b)) (v : V) :
+    Disjoint (outBall D a v) (outBall (revAdj D) b v) := by
+  classical
+  rw [Finset.disjoint_left]
+  intro u hua hub
+  obtain ⟨_, k₁, hk1_lo, hk1_hi, hw1⟩ := Finset.mem_filter.mp hua
+  obtain ⟨_, k₂, hk2_lo, hk2_hi, hw2⟩ := Finset.mem_filter.mp hub
+  have hw2' : hasWalk D k₂ u v := (walk_revAdj_iff D k₂ v u).mp hw2
+  have hw := (walk_split_at D k₁ k₂ v v).mp ⟨u, hw1, hw2'⟩
+  exact hf (k₁ + k₂) (by omega) (by omega) v hw
+
+private lemma not_mem_outBall_self {V : Type*} [Fintype V] {D : V → V → Prop}
+    {a q : ℕ} (haq : a ≤ q) (hf : IsQFree D q) (v : V) :
+    v ∉ outBall D a v := by
+  classical
+  intro hv
+  obtain ⟨_, k, hk1, hka, hw⟩ := Finset.mem_filter.mp hv
+  exact hf k hk1 (hka.trans haq) v hw
+
+/-- **Exact Literal `CH(q)` Bridge from the All-`q` Sullivan Ball Inequality (`|B_{q-1}⁻(v)| ≥ (q - 1) |N⁺(v)|`):**
+    Any vertex `v` in a least literal `CH(q)` counterexample satisfying
+    `(q - 1) |N⁺(v)| ≤ |B_{q-1}⁻(v)|` immediately yields a contradiction. -/
+theorem LeastLiteralCHCounterexample.false_of_sullivan_allq {q r n : ℕ}
+    (O : LeastLiteralCHCounterexample q r n)
+    (hsull : ∃ v : Fin n, (q - 1) * (outN O.adj v).card ≤ (outBall (revAdj O.adj) (q - 1) v).card) :
+    False := by
+  classical
+  obtain ⟨v, hv⟩ := hsull
+  have h1 : outN O.adj v ⊆ outBall O.adj 1 v := fun u hu =>
+    Finset.mem_filter.mpr ⟨Finset.mem_univ _, 1, le_rfl, le_rfl, ⟨u, mem_outN.mp hu, rfl⟩⟩
+  have hq : 3 ≤ q := O.hq
+  have hfree1 : IsQFree O.adj (1 + (q - 1)) := by
+    have hEq : 1 + (q - 1) = q := by omega
+    rw [hEq]; exact O.hfree
+  have hdisj : Disjoint (outBall O.adj 1 v) (outBall (revAdj O.adj) (q - 1) v) :=
+    disjoint_outBall_revOutBall (a := 1) (b := q - 1) hfree1 v
+  have hsub : outBall O.adj 1 v ∪ outBall (revAdj O.adj) (q - 1) v ⊆ Finset.univ.erase v := by
+    intro u hu
+    refine Finset.mem_erase.mpr ⟨?_, Finset.mem_univ _⟩
+    rintro rfl
+    rcases Finset.mem_union.mp hu with h | h
+    · exact not_mem_outBall_self (by omega : 1 ≤ q) O.hfree u h
+    · exact not_mem_outBall_self (by omega : q - 1 ≤ q) (isQFree_revAdj O.hfree) u h
+  have hcard := Finset.card_le_card hsub
+  rw [Finset.card_union_of_disjoint hdisj, Finset.card_erase_of_mem (Finset.mem_univ _),
+      Finset.card_univ, Fintype.card_fin] at hcard
+  have h1c := Finset.card_le_card h1
+  have hdeg := O.hdeg v
+  have hnq := O.hnq
+  have hn := O.hn
+  have hqr : q * r = r + (q - 1) * r := by
+    calc q * r = (1 + (q - 1)) * r := by congr 1; omega
+    _ = r + (q - 1) * r := by rw [add_mul, one_mul]
+  have hmul_deg : (q - 1) * r ≤ (q - 1) * (outN O.adj v).card := Nat.mul_le_mul_left (q - 1) hdeg
+  omega
+
+/-- **Exact Literal `CH(3)` Bridge from Sullivan's Second Conjecture (`|B₂⁻(v)| ≥ 2 |N⁺(v)|`):** -/
+theorem LeastLiteralCHCounterexample.false_of_sullivan2_q3 {r n : ℕ}
+    (O : LeastLiteralCHCounterexample 3 r n)
+    (hsull : ∃ v : Fin n, 2 * (outN O.adj v).card ≤ (outBall (revAdj O.adj) 2 v).card) :
+    False :=
+  O.false_of_sullivan_allq hsull
+
+/-- **Exact Literal `CH(2k+1)` Bridge from the Odd Symmetric Ball Inequality (`M_{2k+1,sym}`):** -/
+theorem LeastLiteralCHCounterexample.false_of_sym_odd_allq {k r n : ℕ}
+    (O : LeastLiteralCHCounterexample (2 * k + 1) r n)
+    (hsym : ∃ v : Fin n, 2 * (2 * k + 1) * (outN O.adj v).card ≤
+      (outBall O.adj (k + 1) v).card + (outBall (revAdj O.adj) (k + 1) v).card +
+      (outBall O.adj k v).card + (outBall (revAdj O.adj) k v).card) :
+    False := by
+  classical
+  obtain ⟨v, hv⟩ := hsym
+  have hbound1 : (outBall O.adj k v).card + (outBall (revAdj O.adj) (k + 1) v).card ≤ n - 1 := by
+    have hfree1 : IsQFree O.adj (k + (k + 1)) := by
+      have hEq : k + (k + 1) = 2 * k + 1 := by omega
+      rw [hEq]; exact O.hfree
+    have hdisj := disjoint_outBall_revOutBall (a := k) (b := k + 1) hfree1 v
+    have hsub : outBall O.adj k v ∪ outBall (revAdj O.adj) (k + 1) v ⊆ Finset.univ.erase v := by
+      intro u hu
+      refine Finset.mem_erase.mpr ⟨?_, Finset.mem_univ _⟩
+      rintro rfl
+      rcases Finset.mem_union.mp hu with h | h
+      · exact not_mem_outBall_self (by omega : k ≤ 2 * k + 1) O.hfree u h
+      · exact not_mem_outBall_self (by omega : k + 1 ≤ 2 * k + 1) (isQFree_revAdj O.hfree) u h
+    have hc := Finset.card_le_card hsub
+    rw [Finset.card_union_of_disjoint hdisj, Finset.card_erase_of_mem (Finset.mem_univ _),
+        Finset.card_univ, Fintype.card_fin] at hc
+    exact hc
+  have hbound2 : (outBall O.adj (k + 1) v).card + (outBall (revAdj O.adj) k v).card ≤ n - 1 := by
+    have hfree2 : IsQFree O.adj ((k + 1) + k) := by
+      have hEq : (k + 1) + k = 2 * k + 1 := by omega
+      rw [hEq]; exact O.hfree
+    have hdisj := disjoint_outBall_revOutBall (a := k + 1) (b := k) hfree2 v
+    have hsub : outBall O.adj (k + 1) v ∪ outBall (revAdj O.adj) k v ⊆ Finset.univ.erase v := by
+      intro u hu
+      refine Finset.mem_erase.mpr ⟨?_, Finset.mem_univ _⟩
+      rintro rfl
+      rcases Finset.mem_union.mp hu with h | h
+      · exact not_mem_outBall_self (by omega : k + 1 ≤ 2 * k + 1) O.hfree u h
+      · exact not_mem_outBall_self (by omega : k ≤ 2 * k + 1) (isQFree_revAdj O.hfree) u h
+    have hc := Finset.card_le_card hsub
+    rw [Finset.card_union_of_disjoint hdisj, Finset.card_erase_of_mem (Finset.mem_univ _),
+        Finset.card_univ, Fintype.card_fin] at hc
+    exact hc
+  have hmul_deg : 2 * (2 * k + 1) * r ≤ 2 * (2 * k + 1) * (outN O.adj v).card :=
+    Nat.mul_le_mul_left (2 * (2 * k + 1)) (O.hdeg v)
+  have hmul_nq : 2 * n ≤ 2 * ((2 * k + 1) * r) := Nat.mul_le_mul_left 2 O.hnq
+  have hassoc : 2 * (2 * k + 1) * r = 2 * ((2 * k + 1) * r) := Nat.mul_assoc 2 (2 * k + 1) r
+  have hn := O.hn
+  omega
+
+/-- **Exact Literal `CH(3)` Bridge from the Symmetric 3-Ball Inequality (`M3_sym`):**
+    Any vertex `v` in a least literal `CH(3)` counterexample satisfying
+    `6 |N⁺(v)| ≤ |B₂⁺(v)| + |B₂⁻(v)| + |N⁺(v)| + |N⁻(v)|` immediately yields a contradiction. -/
+theorem LeastLiteralCHCounterexample.false_of_sym3_q3 {r n : ℕ}
+    (O : LeastLiteralCHCounterexample 3 r n)
+    (hsym : ∃ v : Fin n, 6 * (outN O.adj v).card ≤
+      (outBall O.adj 2 v).card + (outBall (revAdj O.adj) 2 v).card +
+      (outN O.adj v).card + (inN O.adj v).card) :
+    False := by
+  classical
+  obtain ⟨v, hv⟩ := hsym
+  have h1out : outN O.adj v ⊆ outBall O.adj 1 v := fun u hu =>
+    Finset.mem_filter.mpr ⟨Finset.mem_univ _, 1, le_rfl, le_rfl, ⟨u, mem_outN.mp hu, rfl⟩⟩
+  have h1in : inN O.adj v ⊆ outBall (revAdj O.adj) 1 v := fun u hu => by
+    have huv : O.adj u v := mem_inN.mp hu
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, 1, le_rfl, le_rfl, ⟨u, huv, rfl⟩⟩
+  have h1oc := Finset.card_le_card h1out
+  have h1ic := Finset.card_le_card h1in
+  refine O.false_of_sym_odd_allq (k := 1) ⟨v, ?_⟩
+  change 6 * (outN O.adj v).card ≤
+    (outBall O.adj 2 v).card + (outBall (revAdj O.adj) 2 v).card +
+    (outBall O.adj 1 v).card + (outBall (revAdj O.adj) 1 v).card
+  omega
+
+/-- **Exact Literal `CH(2k)` Bridge from the Even Symmetric Ball Inequality (`M_{2k,sym}`):**
+    Any vertex `v` in a least literal `CH(2k)` counterexample satisfying
+    `2k |N⁺(v)| ≤ |B_k⁺(v)| + |B_k⁻(v)|` immediately yields a contradiction. -/
+theorem LeastLiteralCHCounterexample.false_of_sym_even_allq {k r n : ℕ}
+    (O : LeastLiteralCHCounterexample (2 * k) r n)
+    (hsym : ∃ v : Fin n, (2 * k) * (outN O.adj v).card ≤
+      (outBall O.adj k v).card + (outBall (revAdj O.adj) k v).card) :
+    False := by
+  classical
+  obtain ⟨v, hv⟩ := hsym
+  have hfree2 : IsQFree O.adj (k + k) := by
+    have hEq : k + k = 2 * k := by omega
+    rw [hEq]; exact O.hfree
+  have hdisj := disjoint_outBall_revOutBall (a := k) (b := k) hfree2 v
+  have hsub : outBall O.adj k v ∪ outBall (revAdj O.adj) k v ⊆ Finset.univ.erase v := by
+    intro u hu
+    refine Finset.mem_erase.mpr ⟨?_, Finset.mem_univ _⟩
+    rintro rfl
+    rcases Finset.mem_union.mp hu with h | h
+    · exact not_mem_outBall_self (by omega : k ≤ 2 * k) O.hfree u h
+    · exact not_mem_outBall_self (by omega : k ≤ 2 * k) (isQFree_revAdj O.hfree) u h
+  have hc := Finset.card_le_card hsub
+  rw [Finset.card_union_of_disjoint hdisj, Finset.card_erase_of_mem (Finset.mem_univ _),
+      Finset.card_univ, Fintype.card_fin] at hc
+  have hmul_deg : (2 * k) * r ≤ (2 * k) * (outN O.adj v).card :=
+    Nat.mul_le_mul_left (2 * k) (O.hdeg v)
+  have hnq := O.hnq
+  have hn := O.hn
+  omega
+
+/-- **Exact Literal `CH(4)` Bridge from the Symmetric 2-Ball Inequality (`M4_sym`):** -/
+theorem LeastLiteralCHCounterexample.false_of_sym4_q4 {r n : ℕ}
+    (O : LeastLiteralCHCounterexample 4 r n)
+    (hsym : ∃ v : Fin n, 4 * (outN O.adj v).card ≤
+      (outBall O.adj 2 v).card + (outBall (revAdj O.adj) 2 v).card) :
+    False :=
+  O.false_of_sym_even_allq (k := 2) hsym
+
 end
 
 end
@@ -8733,3 +9118,51 @@ info: 'LeanCH.DirectCapstone.weighted_mixed_ball_sheets' depends on axioms: [pro
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.weighted_mixed_ball_sheets
+
+/--
+info: 'LeanCH.DirectCapstone.weighted_asym_pruning' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.weighted_asym_pruning
+
+/--
+info: 'LeanCH.DirectCapstone.asymAdmissible_shortReturnComplete_pinning' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.asymAdmissible_shortReturnComplete_pinning
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_sullivan_allq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_sullivan_allq
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_sullivan2_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_sullivan2_q3
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_sym_odd_allq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_sym_odd_allq
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_sym3_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_sym3_q3
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_sym_even_allq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_sym_even_allq
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_sym4_q4' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_sym4_q4
