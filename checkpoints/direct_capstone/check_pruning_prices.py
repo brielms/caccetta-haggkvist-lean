@@ -1,7 +1,9 @@
 """Check shortcut price certificates with integer arithmetic after LP discovery."""
 
+import argparse
 from fractions import Fraction
 from functools import lru_cache
+from itertools import combinations
 from math import lcm
 from random import Random
 
@@ -58,20 +60,24 @@ def certificate(payoff, mask):
     return False, p
 
 
-def cover_prices(rows, q, choices):
-    """Certify the implication for every real price by branching on a dual support."""
+def uncovered_roots(rows, q, choices):
+    """Find an uncovered target-positive set, or certify all prices by branching."""
     target = margins(rows, q)
     matrices = [margins(shortcut_rows(rows, arcs), 2) for arcs in choices]
 
     @lru_cache(None)
     def visit(mask):
         if any(certificate(payoff, mask)[0] for payoff in matrices):
-            return True
+            return None
         feasible, blocker = certificate(target, mask)
         if feasible:
-            return False
+            return mask
         # Every feasible target-positive subset must omit some root in this support.
-        return all(visit(mask ^ (1 << int(v))) for v in np.flatnonzero(blocker))
+        for v in np.flatnonzero(blocker):
+            missed = visit(mask ^ (1 << int(v)))
+            if missed is not None:
+                return missed
+        return None
 
     return visit((1 << len(rows)) - 1)
 
@@ -97,7 +103,7 @@ def check_nine():
     assert np.array_equal(modified, base + sum(changes))
     u = [2, 1, 41, 22, 1, 33, 12, 1, 16]
     assert (modified @ u).tolist() == [4, 3, 2, 21, 3, -47, 1, 4, 3]
-    assert cover_prices(rows, 3, [(), ((1, 8),), ((4, 2),), ((2, 4),), pair])
+    assert uncovered_roots(rows, 3, [(), ((1, 8),), ((4, 2),), ((2, 4),), pair]) is None
     print("NINE: all 26 single shortcuts blocked on one price; two suffice;"
           " five relations cover every price.")
 
@@ -129,7 +135,29 @@ def check_phase_lift(rows, a, b, m):
             assert observed[i*n+v] == expected
 
 
-def main():
+def search_cut_shortcuts():
+    rng = Random(37002)
+    for q in (3, 4):
+        counts = [0, 0, 0]
+        for n in range(7, 12):
+            for _ in range(10):
+                rows = bit_rows(complete(circulant(n, 1), q, rng))
+                two = ball_relation(rows, 2)
+                options = [(i, j) for i in range(n) for j in range(n)
+                           if (two[i] & ~rows[i]) >> j & 1]
+                choices = [()]
+                while (mask := uncovered_roots(rows, q, choices)) is not None:
+                    candidates = (arcs for count in (1, 2) for arcs in combinations(options, count)
+                                  if {i for i, _ in arcs}.isdisjoint(j for _, j in arcs))
+                    repair = next((arcs for arcs in candidates
+                                   if certificate(margins(shortcut_rows(rows, arcs), 2), mask)[0]), None)
+                    assert repair is not None, (q, rows, mask)
+                    choices.append(repair)
+                counts[max(map(len, choices))] += 1
+        print("q", q, "completions with largest repair of size 0, 1, 2:", counts)
+
+
+def main(search):
     check_nine()
     c4 = circulant(4, 1)
     controls = [(bit_rows(circulant(n, r)), q) for n, r, q in
@@ -137,7 +165,7 @@ def main():
                  (13, 3, 4), (11, 2, 5)]]
     controls.extend([(SEVEN, 3), (PRIME, 3), (bit_rows(substitute(c4, [c4]*4)), 3)])
     for rows, q in controls:
-        assert cover_prices(rows, q, [()])
+        assert uncovered_roots(rows, q, [()]) is None
     for rows, q in [*controls, (NINE, 3)]:
         check_phase_lift(rows, 1, q-1, 3)
     rng = Random(4633710)
@@ -152,7 +180,11 @@ def main():
                 rows = bit_rows(complete(circulant(n, 1), q, rng))
                 check_phase_lift(rows, 1, q-1, 3)
     print("Price and phase-lift certificates passed.")
+    if search:
+        search_cut_shortcuts()
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--search", action="store_true")
+    main(parser.parse_args().search)

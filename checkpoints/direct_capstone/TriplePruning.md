@@ -24,6 +24,8 @@ $$
 $$
 A single nonnegative summand suffices for the deletion contradiction. The coordinatewise pruning theorem alone gives no lower bound on this sum.
 
+The source set on each cylinder can be saturated. If \(X=A(S)\), the condition \(S\subseteq K_y\) is precisely \(X\cap N^-(y)=\varnothing\). The larger set \(S_X=\{v:A(v)\subseteq X\}\) still has image \(X\), contains the obligatory endpoint \(z\), and stays in \(K_y\). Its score is at least the score of \(S\). Equivalently, in the [reverse-cut formulation](BallErosion.md) the closed set \(W=V\setminus X\) must contain \(N^-(y)\), and the anchor path must end at a vertex \(z\) whose whole outgoing neighborhood avoids \(W\). These two conditions exactly express the cylinder restriction on a saturated cut.
+
 ## What the three-factor rank counts
 
 For arbitrary candidate sets $R_1,R_2,R_3\subseteq V^3$, a triple collision consists of a center $z=(h_1,h_2,h_3)$ and an opposite corner $p=(p_1,p_2,p_3)$ with $p_i\to h_i$ and $r_i=z[i:=p_i]\in R_i$ for each $i$. Give the arcs on each axis arbitrary nonzero weights $a^i_{p_i h_i}$ over a field. Their products define a conflict tensor on $R_1\times R_2\times R_3$. At a fixed center $z$ its contribution is the outer product of the three weighted incident vectors. At a fixed corner $p$, with incident centers $Z_p$, the same tensor has contribution

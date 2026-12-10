@@ -2,8 +2,20 @@
 
 Single self-contained Lean 4 module: [`DirectCHCapstone.lean`](DirectCHCapstone.lean).
 
-- **Imports:** `Mathlib.Tactic` and `LeanCH.BR.CH.Conjecture` only (zero legacy capstone, zero OAI, zero per-degree casework).
+- The module imports `Mathlib.Tactic`, `LeanCH.BR.CH.Conjecture` and the vendored `OAI.Combinatorics.SecondNeighborhood.Main`.
 - **Axioms:** `[propext, Classical.choice, Quot.sound]` (`#guard_msgs`-checked), 0 `sorry`, 0 `native_decide`, CI-strict clean.
+
+## All-radius deletion and pruning
+
+Part 11 proves `exists_strictBallSubsetGrowth_blowup`. If every vertex of a \(q\)-free graph violates \(q|N^+(v)|\le |B_q(v)|\), then a positive-indegree, \(q\)-free transitive blowup satisfies
+\[
+ (q-1)|S|+|B_{q-1}(N^+(S))|<q|N^+(S)|
+\]
+on every proper nonempty set. For a least literal counterexample, `BallReduction.least_completed_blowup_growth` also preserves maximality. Part 11 connects this case directly to the literal conjecture through `literal_CH_of_no_maximal_strictBallSubsetGrowth`. [Transitive-fiber calculation](BallBlowupEnvelope.md) · [Equivalent reverse cuts](BallErosion.md)
+
+At an arc-minimal strong-ball failure, every choice of at most \(|B_q(v)|\) labelled slots among the \(q\) copies of each outgoing neighbor at \(v\) can be matched to distinct endpoints. [Neighborhood matching theorem](BallSlotRank.md)
+
+Combining the reduction with Part 10 gives `exists_mixed_growth_window`. On its witness put \(d=|N^+(S)|-|S|\) and \(g=|B_{q-1}(N^+(S))|-|N^+(S)|\). Then \(0<d\le g<(q-1)d\). At \(q=3\) the interval \(d\le g\le2d-1\) remains. [Exact two-set optimizer](BallAsymmetricOptimizer.md) · [Cyclic-coordinate pruning](TriplePruning.md) · [Shortcut price certificates](PruningPrices.md)
 
 ## Direct Literal-`CH` Open Goals
 

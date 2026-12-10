@@ -8215,6 +8215,103 @@ theorem exists_mixed_growth_window {m q : ℕ} (hm : 0 < m) (hq : 2 ≤ q)
     Y.card - X.card < (q-1)*(X.card - S.card)
   omega
 
+private theorem sheet_fiber_sum {I V : Type*} [Fintype I] [DecidableEq I] [Fintype V]
+    (D : V → V → Prop) (w : V → ℕ) (v : V) (s : I) (a b : ℕ) :
+    (∑ z ∈ (univ : Finset I).sigma (fun j => outBall D (if j = s then b else a) v), w z.2) =
+      (Fintype.card I - 1) * (∑ x ∈ outBall D a v, w x) + (∑ x ∈ outBall D b v, w x) := by
+  classical
+  rw [sum_sigma]
+  let F := fun j : I => ∑ x ∈ outBall D (if j = s then b else a) v, w x
+  change ∑ j, F j = _
+  rw [← sum_erase_add _ F (mem_univ s)]
+  have hoff : (∑ j ∈ univ.erase s, F j) =
+      ∑ _j ∈ (univ : Finset I).erase s, (∑ x ∈ outBall D a v, w x) :=
+    sum_congr rfl (fun j hj => by simp [F, (mem_erase.mp hj).1])
+  rw [hoff]
+  simp [F, card_erase_of_mem]
+
+/-- A sheet map whose square has no fixed point allows one long move per root.
+The same witness controls both radii, on any finite nonempty choice of sheets. -/
+private theorem weighted_ball_sheet_map {I V : Type*} [Fintype I] [DecidableEq I] [Nonempty I]
+    [Fintype V] [DecidableEq V] [Nonempty V] (f : I → I) (hn : ∀ i, f (f i) ≠ i)
+    {a b : ℕ} (hab : a ≤ b) (D : V → V → Prop) (hf : IsQFree D (a + b))
+    (w : V → ℕ) (hw : ∀ v, 0 < w v) :
+    ∃ v : V, 2 * ((Fintype.card I - 1) * (∑ y ∈ outBall D a v, w y) +
+              (∑ y ∈ outBall D b v, w y)) ≤
+        (Fintype.card I - 1) * (∑ y ∈ outBall D (a + b) v, w y) +
+          (∑ y ∈ outBall D (2 * b) v, w y) := by
+  classical
+  let first := fun i j : I => if j = f i then b else a
+  let last := fun i j : I => if j = f (f i) then 2 * b else a + b
+  let R : (Σ _ : I, V) → (Σ _ : I, V) → Prop := fun u v =>
+    v.2 ∈ outBall D (first u.1 v.1) u.2
+  have hback (i j : I) : first i j + first j i ≤ a + b := by
+    dsimp [first]
+    split_ifs <;> first | omega | exact False.elim (hn i (by grind))
+  have ho : IsOriented R := by
+    apply IsOriented.of_asymmetric
+    intro u v huv hvu
+    obtain ⟨_, k, hk, hkmax, hwk⟩ := mem_filter.mp huv
+    obtain ⟨_, l, hl, hlmax, hwl⟩ := mem_filter.mp hvu
+    have he := hback u.1 v.1
+    exact hf (k + l) (by omega) (by omega) u.2 (hasWalk_append hwk hwl)
+  have hone (i j : I) : first i j ≤ last i j := by
+    dsimp [first, last]
+    split_ifs <;> omega
+  have htwo (i j k : I) : first i j + first j k ≤ last i k := by
+    dsimp [first, last]
+    split_ifs <;> first | omega | grind
+  have : Nonempty (Σ _ : I, V) := ⟨⟨Classical.arbitrary I, Classical.arbitrary V⟩⟩
+  obtain ⟨u, hu⟩ := weighted_secondNeighborhood_nat R ho (fun z => w z.2) (fun z => hw z.2)
+  let T := (univ : Finset I).sigma (fun j => outBall D (last u.1 j) u.2)
+  have hfirst : firstNeighbors R u =
+      (univ : Finset I).sigma (fun j => outBall D (first u.1 j) u.2) := by
+    ext z
+    simp [mem_firstNeighbors, R]
+  have hsub : firstNeighbors R u ∪ secondNeighbors R u ⊆ T := by
+    intro z hz
+    refine mem_sigma.mpr ⟨mem_univ _, ?_⟩
+    rcases mem_union.mp hz with h | h
+    · obtain ⟨_, k, hk, hkmax, hwk⟩ := mem_filter.mp (mem_firstNeighbors.mp h)
+      exact mem_filter.mpr ⟨mem_univ _, k, hk, hkmax.trans (hone _ _), hwk⟩
+    · obtain ⟨_, _, v, huv, hvz⟩ := mem_secondNeighbors.mp h
+      obtain ⟨_, k, hk, hkmax, hwk⟩ := mem_filter.mp huv
+      obtain ⟨_, l, hl, hlmax, hwl⟩ := mem_filter.mp hvz
+      have he := htwo u.1 v.1 z.1
+      exact mem_filter.mpr ⟨mem_univ _, k + l, by omega, by omega, hasWalk_append hwk hwl⟩
+  have hsum := sum_le_sum_of_subset (f := fun z : Σ _ : I, V => w z.2) hsub
+  rw [sum_union (first_second_disjoint R u)] at hsum
+  have hdouble : 2 * (∑ z ∈ firstNeighbors R u, w z.2) ≤ ∑ z ∈ T, w z.2 := by omega
+  rw [hfirst] at hdouble
+  exact ⟨u.2, (sheet_fiber_sum D w u.2 (f u.1) a b) ▸
+    (sheet_fiber_sum D w u.2 (f (f u.1)) (a+b) (2*b)) ▸ hdouble⟩
+
+/-- Mixed-radius weighted Seymour inequality with any number of sheets at least
+three. There is a single base root for all four ball masses. -/
+theorem weighted_mixed_ball_sheets {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
+    {a b m : ℕ} (hab : a ≤ b) (hm : 3 ≤ m) (D : V → V → Prop)
+    (hf : IsQFree D (a + b)) (w : V → ℕ) (hw : ∀ v, 0 < w v) :
+    ∃ v : V, 2 * ((m - 1) * (∑ y ∈ outBall D a v, w y) + (∑ y ∈ outBall D b v, w y)) ≤
+        (m - 1) * (∑ y ∈ outBall D (a + b) v, w y) + (∑ y ∈ outBall D (2 * b) v, w y) := by
+  have : NeZero m := ⟨by omega⟩
+  let step := fun i : Fin m => (⟨(i.val + 1) % m, Nat.mod_lt _ (by omega)⟩ : Fin m)
+  have hn (i : Fin m) : step (step i) ≠ i := by
+    intro h
+    have he := congrArg Fin.val h
+    change (((i.val + 1) % m) + 1) % m = i.val at he
+    have hi := i.isLt
+    by_cases h1 : i.val + 1 < m
+    · rw [Nat.mod_eq_of_lt h1] at he
+      by_cases h2 : i.val + 1 + 1 < m
+      · rw [Nat.mod_eq_of_lt h2] at he
+        omega
+      · rw [show i.val + 1 + 1 = m by omega, Nat.mod_self] at he
+        omega
+    · rw [show i.val + 1 = m by omega, Nat.mod_self, Nat.zero_add,
+          Nat.mod_eq_of_lt (show 1 < m by omega)] at he
+      omega
+  simpa using weighted_ball_sheet_map step hn hab D hf w hw
+
 end
 
 end
@@ -8630,3 +8727,9 @@ info: 'LeanCH.DirectCapstone.exists_mixed_growth_window' depends on axioms: [pro
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.exists_mixed_growth_window
+
+/--
+info: 'LeanCH.DirectCapstone.weighted_mixed_ball_sheets' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.weighted_mixed_ball_sheets
