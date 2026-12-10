@@ -4,8 +4,8 @@ import OAI.Combinatorics.SecondNeighborhood.Main
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
-A single, self-contained, zero-legacy-import Lean module (importing ONLY `Mathlib` and
-`LeanCH.BR.CH.Conjecture`) wiring literal `CH.CaccettaHaggkvistConjecture` for ALL `q ≥ 2` and
+A single, zero-legacy-import Lean module (using `Mathlib`, `LeanCH.BR.CH.Conjecture`,
+and the vendored second-neighborhood theorem) wiring literal `CH.CaccettaHaggkvistConjecture` for ALL `q ≥ 2` and
 ALL `r ≥ 1` to all-`q` open goals:
 
 1. **Quadratic Spectral/Dual Obstruction (`literal_CH_of_no_directCHObstruction`):**
@@ -7043,6 +7043,552 @@ theorem exists_asymBall_nonpos_growth_of_isQFree {m a b : ℕ} (hm : 0 < m)
     ← OAI.SeymourSecondNeighborhood.Extremal.card_eq_sum_card_row] at hsumP hsumQ
   omega
 
+/-! ### Part 11: All-radius deletion and transitive amplification -/
+
+section
+open OAI.SeymourSecondNeighborhood
+
+/-- Every vertex misses the all-`q` strong ball bound. -/
+def StrongBallFailure {V : Type*} [Fintype V] (q : ℕ) (D : V → V → Prop) : Prop :=
+  ∀ v, (outBall D q v).card < q * (firstNeighbors D v).card
+
+/-- The subset inequality on a transitive blowup of a least strong-ball failure. -/
+def StrictBallSubsetGrowth {V : Type*} [Fintype V] (q : ℕ) (D : V → V → Prop) : Prop :=
+  ∀ S : Finset V, S.Nonempty → S ≠ univ →
+    (q - 1) * S.card + (image (fun x y => y ∈ outBall D (q - 1) x) (image D S)).card <
+      q * (image D S).card
+
+private theorem map_walk_along {V W : Type*} {D : V → V → Prop} {E : W → W → Prop}
+    (f : V → W) (hf : ∀ x y, D x y → E (f x) (f y)) {k : ℕ} {x y : V}
+    (hw : hasWalk D k x y) : hasWalk E k (f x) (f y) := by
+  induction k generalizing x with
+  | zero => exact congrArg f hw
+  | succ k ih =>
+    obtain ⟨z, hxz, hzy⟩ := hw
+    exact ⟨f z, hf x z hxz, ih hzy⟩
+
+private theorem map_ball_along {V W : Type*} [Fintype V] [Fintype W]
+    {D : V → V → Prop} {E : W → W → Prop} (f : V ↪ W)
+    (hf : ∀ x y, D x y → E (f x) (f y)) (q : ℕ) (x : V) :
+    ((outBall D q x).map f).card ≤ (outBall E q (f x)).card := by
+  classical
+  apply card_le_card
+  intro z hz
+  obtain ⟨y, hy, he⟩ := mem_map.mp hz
+  rw [← he]
+  obtain ⟨_, k, hk, hkq, hw⟩ := mem_filter.mp hy
+  exact mem_filter.mpr ⟨mem_univ _, k, hk, hkq, map_walk_along f hf hw⟩
+
+private theorem strongBallFailure_reindex {V W : Type*} [Fintype V] [Fintype W]
+    {q : ℕ} {D : V → V → Prop} (e : V ≃ W) (h : StrongBallFailure q D) :
+    StrongBallFailure q (reindex e D) := by
+  intro x
+  rw [card_firstNeighbors_reindex]
+  have le := map_ball_along (D := reindex e D) (E := D) e.symm.toEmbedding
+    (fun _ _ hx => hx) q x
+  rw [card_map] at le
+  exact lt_of_le_of_lt le (h (e.symm x))
+
+private theorem strongBallFailure_induced {V : Type*} [Fintype V] {q : ℕ}
+    {D : V → V → Prop} (h : StrongBallFailure q D) {S : Finset V}
+    (closed : image D S ⊆ S) : StrongBallFailure q (induced D S) := by
+  intro x
+  rw [card_firstNeighbors_induced closed]
+  have le := map_ball_along (D := induced D S) (E := D)
+    (⟨Subtype.val, Subtype.val_injective⟩ : S ↪ V) (fun _ _ hx => hx) q x
+  rw [card_map] at le
+  exact lt_of_le_of_lt le (h x.val)
+
+private theorem exists_minimal_strongBallFailure {V : Type*} [Fintype V] [Nonempty V]
+    {q : ℕ} (hq : 2 ≤ q) {D : V → V → Prop}
+    (hf : IsQFree D q) (hbad : StrongBallFailure q D) :
+    ∃ n : ℕ, 0 < n ∧ ∃ E : Fin n → Fin n → Prop,
+      IsQFree E q ∧ StrongBallFailure q E ∧
+      (∀ s : Fin n → Fin n → Prop, IsQFree s q → StrongBallFailure q s →
+        (arcSet E).card ≤ (arcSet s).card) ∧ NonemptyBoundary E ∧ PositiveIndegree E := by
+  classical
+  let P : ℕ → Prop := fun n => 0 < n ∧ ∃ E : Fin n → Fin n → Prop,
+    IsQFree E q ∧ StrongBallFailure q E
+  have existsOrder : ∃ n, P n :=
+    ⟨_, Fintype.card_pos, reindex (Fintype.equivFin V) D,
+      isQFree_transport (Fintype.equivFin V) hf, strongBallFailure_reindex _ hbad⟩
+  let n := Nat.find existsOrder
+  obtain ⟨hn, D₀, hf₀, hb₀⟩ : P n := Nat.find_spec existsOrder
+  have existsArcs : ∃ k, ∃ E : Fin n → Fin n → Prop,
+      IsQFree E q ∧ StrongBallFailure q E ∧ (arcSet E).card = k :=
+    ⟨_, D₀, hf₀, hb₀, rfl⟩
+  obtain ⟨E, hE, hfail, hcount⟩ := Nat.find_spec existsArcs
+  have boundary : NonemptyBoundary E := by
+    intro S hS hp
+    by_contra hempty
+    have closed : OAI.SeymourSecondNeighborhood.image E S ⊆ S := by
+      intro y hy
+      by_contra hnot
+      exact hempty ⟨y, mem_sdiff.mpr ⟨hy, hnot⟩⟩
+    let e := Fintype.equivFin S
+    have child : P (Fintype.card S) :=
+      ⟨by simpa only [Fintype.card_coe] using card_pos.mpr hS, reindex e (induced E S),
+        isQFree_transport e (isQFree_subtype hE (· ∈ S)),
+        strongBallFailure_reindex e (strongBallFailure_induced hfail closed)⟩
+    have hlt := (card_lt_iff_ne_univ S).mpr hp
+    have hle : n ≤ Fintype.card S := Nat.find_min' existsOrder child
+    rw [Fintype.card_fin] at hlt
+    rw [Fintype.card_coe] at hle
+    exact (not_lt_of_ge hle) hlt
+  refine ⟨n, hn, E, hE, hfail, ?_, boundary, ?_⟩
+  · intro s hs hsb
+    rw [hcount]
+    exact Nat.find_min' existsArcs ⟨s, hs, hsb, rfl⟩
+  · intro v
+    have dpos : 0 < (firstNeighbors E v).card := by
+      have hb := hfail v
+      by_contra! hz
+      rw [show (firstNeighbors E v).card = 0 by omega, Nat.mul_zero] at hb
+      omega
+    obtain ⟨w, hw⟩ := card_pos.mp dpos
+    have hne : w ≠ v := by
+      rintro rfl
+      exact hE 1 (by decide) (by omega) w ⟨w, mem_firstNeighbors.mp hw, rfl⟩
+    have hm : (univ.erase v : Finset (Fin n)).Nonempty := ⟨w, mem_erase.mpr ⟨hne, mem_univ w⟩⟩
+    have hp : (univ.erase v : Finset (Fin n)) ≠ univ := fun eq =>
+      notMem_erase v univ (eq.symm ▸ mem_univ v : v ∈ univ.erase v)
+    obtain ⟨x, hx⟩ := boundary _ hm hp
+    obtain ⟨hxin, hxout⟩ := mem_sdiff.mp hx
+    have : x = v := by simpa using hxout
+    subst x
+    obtain ⟨y, _, hy⟩ := mem_image.mp hxin
+    exact ⟨y, hy⟩
+
+
+open OAI.SeymourSecondNeighborhood renaming image → relImage, mem_image → mem_relImage,
+  image_union → relImage_union
+
+/-- After the first exit from the left bank there are at most \(k\) remaining steps. -/
+private theorem deletion_walk_cover {V : Type*} {D s : V → V → Prop} {I S T : Finset V}
+    (hsub : ∀ x y, s x y → D x y) (hI : I ⊆ S)
+    (hstep : ∀ x ∈ S, ∀ y, s x y → y ∈ I ∨ y ∈ T) {k : ℕ} {v z : V}
+    (hv : v ∈ S) (hw : hasWalk s (k + 1) v z) :
+    z ∈ I ∨ ∃ y ∈ T, ∃ t ≤ k, hasWalk D t y z := by
+  induction k generalizing v with
+  | zero =>
+    obtain ⟨u, hvu, huz⟩ := hw
+    change u = z at huz
+    subst u
+    rcases hstep v hv z hvu with hz | hz
+    · exact Or.inl hz
+    · exact Or.inr ⟨z, hz, 0, le_rfl, rfl⟩
+  | succ k ih =>
+    obtain ⟨u, hvu, huz⟩ := hw
+    rcases hstep v hv u hvu with hu | hu
+    · rcases ih (hI hu) huz with hz | ⟨y, hy, t, ht, hyz⟩
+      · exact Or.inl hz
+      · exact Or.inr ⟨y, hy, t, by omega, hyz⟩
+    · exact Or.inr ⟨u, hu, k + 1, le_rfl, hasWalk_mono hsub huz⟩
+
+private theorem scaled_augmentation_with_cover {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) (S E : Finset V) (q : ℕ) (g : Finset V → ℕ) (cost : V → ℕ)
+    (hzero : g ∅ = 0) (step : ∀ T ⊆ E, T ≠ E →
+      ∃ v ∈ S, ∃ Q : Finset V, Q.Nonempty ∧ Q = (firstNeighbors D v ∩ E) \ T ∧
+        g (T ∪ Q) + cost v ≤ g T + q * Q.card) :
+    ∃ R ⊆ S, E ⊆ relImage D R ∧ g E + ∑ v ∈ R, cost v ≤ q * E.card := by
+  classical
+  let covered := fun R => E ∩ relImage D R
+  let feasible := S.powerset.filter fun R => g (covered R) + ∑ v ∈ R, cost v ≤ q * (covered R).card
+  obtain ⟨R, hR, hmax⟩ := Finset.exists_max_image feasible Finset.card
+    (show feasible.Nonempty from ⟨∅, by simp [feasible, covered, hzero]⟩)
+  obtain ⟨hRS, hbudget⟩ := Finset.mem_filter.mp hR
+  have hRsub := Finset.mem_powerset.mp hRS
+  have hCE : covered R ⊆ E := Finset.inter_subset_left
+  by_cases heq : covered R = E
+  · refine ⟨R, hRsub, ?_, ?_⟩
+    · intro z hz
+      exact (Finset.mem_inter.mp (heq ▸ hz : z ∈ covered R)).2
+    · simpa only [heq] using hbudget
+  obtain ⟨v, hvS, Q, ⟨z, hz⟩, hQ, hnew⟩ := step _ hCE heq
+  have hin : z ∈ firstNeighbors D v ∩ E := (Finset.mem_sdiff.mp (hQ ▸ hz)).1
+  have hout : z ∉ covered R := (Finset.mem_sdiff.mp (hQ ▸ hz)).2
+  have hvR : v ∉ R := fun hv => hout (Finset.mem_inter.mpr ⟨(Finset.mem_inter.mp hin).2,
+    mem_relImage.mpr ⟨v, hv, mem_firstNeighbors.mp (Finset.mem_inter.mp hin).1⟩⟩)
+  have hcovered : covered (insert v R) = covered R ∪ Q := by
+    ext x
+    simp only [covered, hQ, Finset.mem_inter, mem_relImage, Finset.mem_insert,
+      Finset.mem_union, Finset.mem_sdiff, mem_firstNeighbors]
+    constructor
+    · rintro ⟨hxE, y, rfl | hyR, hyx⟩
+      · by_cases h : ∃ a ∈ R, D a x
+        · exact Or.inl ⟨hxE, h⟩
+        · exact Or.inr ⟨⟨hyx, hxE⟩, fun he => h he.2⟩
+      · exact Or.inl ⟨hxE, y, hyR, hyx⟩
+    · rintro (⟨hxE, y, hy, hyx⟩ | ⟨⟨hvx, hxE⟩, _⟩)
+      · exact ⟨hxE, y, Or.inr hy, hyx⟩
+      · exact ⟨hxE, v, Or.inl rfl, hvx⟩
+  have hd : Disjoint (covered R) Q :=
+    Finset.disjoint_left.mpr fun _ hr hq => (Finset.mem_sdiff.mp (hQ ▸ hq)).2 hr
+  have hfeas : insert v R ∈ feasible := by
+    refine Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (Finset.insert_subset hvS hRsub), ?_⟩
+    rw [hcovered, Finset.card_union_of_disjoint hd, Nat.mul_add, Finset.sum_insert hvR]
+    omega
+  have hmax' := hmax _ hfeas
+  rw [Finset.card_insert_of_notMem hvR] at hmax'
+  omega
+
+/-- A set of distinct tails covers the outgoing boundary, and their individual
+strong-ball deficits pay a term in the all-radius deletion bound. -/
+theorem ball_subset_deficit_cover_of_arcMinimal {V : Type*} [Fintype V] [DecidableEq V]
+    {q : ℕ} (hq : 1 ≤ q) (D : V → V → Prop) (hf : IsQFree D q)
+    (hbad : ∀ v, (outBall D q v).card < q * (firstNeighbors D v).card)
+    (hmin : ∀ s : V → V → Prop, IsQFree s q →
+      (∀ v, (outBall s q v).card < q * (firstNeighbors s v).card) →
+      (arcSet D).card ≤ (arcSet s).card) :
+    ∀ S : Finset V,
+      ∃ R ⊆ S, (relImage D S \ S) ⊆ relImage D R ∧
+      (relImage (fun x y => y ∈ outBall D (q - 1) x) (relImage D S) \ relImage D S).card
+        + ∑ v ∈ R, (q * (firstNeighbors D v).card - (outBall D q v).card) ≤
+          (q - 1) * (relImage D S \ S).card := by
+  classical
+  intro S
+  let E := relImage D S \ S
+  let I := relImage D S ∩ S
+  let closed := relImage (fun x y => ∃ t ≤ q - 1, hasWalk D t x y)
+  have hIE : I ⊆ S := Finset.inter_subset_right
+  have hexit : ∀ x ∈ S, ∀ y, D x y → y ∈ I ∨ y ∈ E := by
+    intro x hxs y hxy
+    have hy : y ∈ relImage D S := mem_relImage.mpr ⟨x, hxs, hxy⟩
+    by_cases hys : y ∈ S
+    · exact Or.inl (Finset.mem_inter.mpr ⟨hy, hys⟩)
+    · exact Or.inr (Finset.mem_sdiff.mpr ⟨hy, hys⟩)
+  let cost := fun v => q * (firstNeighbors D v).card - (outBall D q v).card
+  have hterminal : ∃ R ⊆ S, E ⊆ relImage D R ∧ (closed E \ I).card + ∑ v ∈ R, cost v ≤ q * E.card := by
+    apply scaled_augmentation_with_cover D S E q (fun T => (closed T \ I).card) cost
+    · simp [closed]
+    intro T hT hproper
+    let s : V → V → Prop := fun x y => D x y ∧ ¬ (x ∈ S ∧ y ∈ E \ T)
+    have hsub : ∀ x y, s x y → D x y := fun _ _ he => he.1
+    have hfree : IsQFree s q := fun t h1 ht v hw => hf t h1 ht v (hasWalk_mono hsub hw)
+    have hstrict : (arcSet s).card < (arcSet D).card := by
+      apply Finset.card_lt_card
+      refine ⟨arcSet_mono (fun {_ _} he => hsub _ _ he), ?_⟩
+      intro hback
+      apply hproper
+      refine Finset.Subset.antisymm hT ?_
+      intro y hyE
+      by_contra hyT
+      obtain ⟨x, hx, hxy⟩ := mem_relImage.mp (Finset.mem_sdiff.mp hyE).1
+      have hm : (x, y) ∈ arcSet D := mem_arcSet.mpr hxy
+      have had : s x y := mem_arcSet.mp (hback hm)
+      exact had.2 ⟨hx, Finset.mem_sdiff.mpr ⟨hyE, hyT⟩⟩
+    have hgood : ∃ v, q * (firstNeighbors s v).card ≤ (outBall s q v).card := by
+      by_contra! hn
+      exact (Nat.not_le_of_lt hstrict) (hmin s hfree hn)
+    obtain ⟨v, hv⟩ := hgood
+    have hmono : outBall s q v ⊆ outBall D q v := by
+      intro y hy
+      obtain ⟨_, k, h1, hk, hw⟩ := Finset.mem_filter.mp hy
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, k, h1, hk, hasWalk_mono hsub hw⟩
+    let Q := firstNeighbors D v \ firstNeighbors s v
+    have hfirst : firstNeighbors s v ⊆ firstNeighbors D v :=
+      fun _ he => mem_firstNeighbors.mpr (hsub _ _ (mem_firstNeighbors.mp he))
+    have hbalance : Q.card + (firstNeighbors s v).card = (firstNeighbors D v).card :=
+      Finset.card_sdiff_add_card_eq_card hfirst
+    have hQn : Q.Nonempty := by
+      apply Finset.card_pos.mp
+      by_contra! hh
+      have hcard : (firstNeighbors s v).card = (firstNeighbors D v).card := by omega
+      rw [hcard] at hv
+      exact (Nat.not_le_of_lt (hbad v)) (hv.trans (Finset.card_le_card hmono))
+    have hcut : ∀ y ∈ Q, v ∈ S ∧ y ∈ E \ T := by
+      intro y hy
+      obtain ⟨hold, hnew⟩ := Finset.mem_sdiff.mp hy
+      by_contra hn
+      exact hnew (mem_firstNeighbors.mpr ⟨mem_firstNeighbors.mp hold, hn⟩)
+    obtain ⟨y, hy⟩ := hQn
+    have hvS := (hcut y hy).1
+    have hstep : ∀ x ∈ S, ∀ z, s x z → z ∈ I ∨ z ∈ T := by
+      intro x hx z he
+      rcases hexit x hx z he.1 with hz | hz
+      · exact Or.inl hz
+      · exact Or.inr (by by_contra hn; exact he.2 ⟨hx, Finset.mem_sdiff.mpr ⟨hz, hn⟩⟩)
+    have hcover : outBall s q v ⊆ I ∪ closed T := by
+      intro z hz
+      obtain ⟨_, k, h1, hk, hw⟩ := Finset.mem_filter.mp hz
+      cases k with
+      | zero => omega
+      | succ k =>
+        rcases deletion_walk_cover hsub hIE hstep hvS hw with hi | ⟨a, ha, t, ht, hw'⟩
+        · exact Finset.mem_union_left _ hi
+        · exact Finset.mem_union_right _ (mem_relImage.mpr ⟨a, ha, t, by omega, hw'⟩)
+    let C := closed Q \ (I ∪ closed T)
+    have hloss : C ⊆ outBall D q v \ outBall s q v := by
+      intro z hz
+      obtain ⟨hbq, hno⟩ := Finset.mem_sdiff.mp hz
+      obtain ⟨a, ha, t, ht, hw⟩ := mem_relImage.mp hbq
+      have hva := mem_firstNeighbors.mp (Finset.mem_sdiff.mp ha).1
+      exact Finset.mem_sdiff.mpr
+        ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, t + 1, by omega, by omega, a, hva, hw⟩,
+          fun h => hno (hcover h)⟩
+    have hloss_card := Finset.card_le_card hloss
+    have hballs := Finset.card_sdiff_add_card_eq_card hmono
+    have hfirst_q := congrArg (q * ·) hbalance
+    simp only [Nat.mul_add] at hfirst_q
+    have hvbad := hbad v
+    have hprice : C.card + cost v ≤ q * Q.card := by dsimp [cost]; omega
+    have hsplit : closed (T ∪ Q) \ I ⊆ (closed T \ I) ∪ C := by
+      intro z hz
+      obtain ⟨hreach, hi⟩ := Finset.mem_sdiff.mp hz
+      by_cases ht : z ∈ closed T
+      · exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨ht, hi⟩)
+      · have hun : closed (T ∪ Q) = closed T ∪ closed Q := relImage_union _ T Q
+        rw [hun] at hreach
+        exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr
+          ⟨(Finset.mem_union.mp hreach).resolve_left ht, by simpa [Finset.mem_union] using And.intro hi ht⟩)
+    have hQeq : Q = (firstNeighbors D v ∩ E) \ T := by
+      ext z
+      constructor
+      · intro hz
+        have he := hcut z hz
+        exact Finset.mem_sdiff.mpr ⟨Finset.mem_inter.mpr
+          ⟨(Finset.mem_sdiff.mp hz).1, (Finset.mem_sdiff.mp he.2).1⟩, (Finset.mem_sdiff.mp he.2).2⟩
+      · intro hz
+        obtain ⟨hfirstE, hn⟩ := Finset.mem_sdiff.mp hz
+        obtain ⟨hfirstD, he⟩ := Finset.mem_inter.mp hfirstE
+        exact Finset.mem_sdiff.mpr ⟨hfirstD, fun hx =>
+          (mem_firstNeighbors.mp hx).2 ⟨hvS, Finset.mem_sdiff.mpr ⟨he, hn⟩⟩⟩
+    have hprice' := (Finset.card_le_card hsplit).trans (Finset.card_union_le _ _)
+    refine ⟨v, hvS, Q, ⟨y, hy⟩, hQeq, ?_⟩
+    omega
+  let Y := relImage (fun x y => y ∈ outBall D (q - 1) x) (relImage D S) \ relImage D S
+  have hdis : Disjoint E Y :=
+    Finset.disjoint_left.mpr fun _ he hy => (Finset.mem_sdiff.mp hy).2 (Finset.mem_sdiff.mp he).1
+  have hcover : E ∪ Y ⊆ closed E \ I := by
+    intro y hy
+    rcases Finset.mem_union.mp hy with he | hz
+    · exact Finset.mem_sdiff.mpr ⟨mem_relImage.mpr ⟨y, he, 0, Nat.zero_le _, rfl⟩,
+        fun hi => (Finset.mem_sdiff.mp he).2 (hIE hi)⟩
+    obtain ⟨himage, hno⟩ := Finset.mem_sdiff.mp hz
+    refine Finset.mem_sdiff.mpr ⟨?_, fun hi => hno (Finset.mem_inter.mp hi).1⟩
+    obtain ⟨x, hx, hxy⟩ := mem_relImage.mp himage
+    obtain ⟨_, k, h1, hk, hw⟩ := Finset.mem_filter.mp hxy
+    by_cases hxs : x ∈ S
+    · cases k with
+      | zero => omega
+      | succ k =>
+        rcases deletion_walk_cover (D := D) (fun _ _ h => h) hIE hexit hxs hw with
+          hi | ⟨a, ha, t, ht, hw'⟩
+        · exact False.elim (hno (Finset.mem_inter.mp hi).1)
+        · exact mem_relImage.mpr ⟨a, ha, t, by omega, hw'⟩
+    · exact mem_relImage.mpr ⟨x, Finset.mem_sdiff.mpr ⟨hx, hxs⟩, k, hk, hw⟩
+  obtain ⟨R, hRS, hRE, hbudget⟩ := hterminal
+  refine ⟨R, hRS, hRE, ?_⟩
+  have hcard := Finset.card_le_card hcover
+  rw [Finset.card_union_of_disjoint hdis] at hcard
+  have hscale : (q - 1) * E.card + E.card = q * E.card := by
+    rw [← Nat.succ_mul, show (q - 1).succ = q by omega]
+  change Y.card + ∑ v ∈ R, cost v ≤ (q - 1) * E.card
+  omega
+
+/-- Strict all-radius deletion from the positive cost of a boundary cover. -/
+theorem ball_subset_deficit_of_arcMinimal {V : Type*} [Fintype V] [DecidableEq V]
+    {q : ℕ} (hq : 2 ≤ q) (D : V → V → Prop) (hf : IsQFree D q)
+    (hb : NonemptyBoundary D)
+    (hbad : ∀ v, (outBall D q v).card < q * (firstNeighbors D v).card)
+    (hmin : ∀ s : V → V → Prop, IsQFree s q →
+      (∀ v, (outBall s q v).card < q * (firstNeighbors s v).card) →
+      (arcSet D).card ≤ (arcSet s).card) :
+    ∀ S : Finset V, S.Nonempty → S ≠ Finset.univ →
+      (relImage (fun x y => y ∈ outBall D (q - 1) x) (relImage D S) \ relImage D S).card
+        < (q - 1) * (relImage D S \ S).card := by
+  classical
+  intro S hS hproper
+  obtain ⟨R, _, hR, hbudget⟩ :=
+    ball_subset_deficit_cover_of_arcMinimal (by omega) D hf hbad hmin S
+  obtain ⟨z, hz⟩ := hb S hS hproper
+  obtain ⟨v, hv, _⟩ := mem_relImage.mp (hR hz)
+  have hpos := Nat.sub_pos_of_lt (hbad v)
+  have hsum := Finset.single_le_sum
+    (f := fun a => q * (firstNeighbors D a).card - (outBall D q a).card)
+    (fun _ _ => Nat.zero_le _) hv
+  omega
+
+namespace BallReduction
+
+open OAI.SeymourSecondNeighborhood
+local notation "relImage" => OAI.SeymourSecondNeighborhood.image
+
+/-- A walk in a transitive block either stays in the block, strictly increasing
+its index when it takes a step, or projects to a positive walk in the base. -/
+private theorem project_blowup_walk {V : Type*} {D : V → V → Prop} {m k : ℕ}
+    {x z : V × Fin m} (walk : hasWalk (blowup D m) k x z) :
+    (k = 0 ∧ x = z) ∨ (x.1 = z.1 ∧ x.2 < z.2) ∨
+      ∃ t, 1 ≤ t ∧ t ≤ k ∧ hasWalk D t x.1 z.1 := by
+  induction k generalizing x with
+  | zero => exact Or.inl ⟨rfl, walk⟩
+  | succ k ih =>
+    obtain ⟨y, step, rest⟩ := walk
+    rcases step with edge | ⟨same, inc⟩
+    · right; right
+      rcases ih rest with ⟨_, rfl⟩ | ⟨hyz, _⟩ | ⟨t, ht, htk, w⟩
+      · exact ⟨1, le_rfl, by omega, y.1, edge, rfl⟩
+      · exact ⟨1, le_rfl, by omega, y.1, edge, hyz⟩
+      · exact ⟨t+1, by omega, by omega, y.1, edge, w⟩
+    · right
+      rcases ih rest with ⟨_, rfl⟩ | ⟨hyz, hlt⟩ | ⟨t, ht, htk, w⟩
+      · exact Or.inl ⟨same, inc⟩
+      · exact Or.inl ⟨same.trans hyz, lt_trans inc hlt⟩
+      · exact Or.inr ⟨t, ht, by omega, same ▸ w⟩
+
+theorem blowup_isQFree {V : Type*} {D : V → V → Prop} {q : ℕ}
+    (hf : IsQFree D q) (m : ℕ) : IsQFree (blowup D m) q := by
+  intro k hk hkq x walk
+  rcases project_blowup_walk walk with ⟨h, _⟩ | ⟨_, h⟩ | ⟨t, ht, htk, w⟩
+  · omega
+  · exact (lt_irrefl _) h
+  · exact hf t ht (htk.trans hkq) x.1 w
+
+private theorem blowup_ball_sdiff_subset {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} {m k : ℕ} (U : Finset (V × Fin m)) :
+    relImage (fun y z => z ∈ outBall (blowup D m) k y) (relImage (blowup D m) U) \
+        relImage (blowup D m) U ⊆
+      (relImage (fun y z => z ∈ outBall D k y) (relImage D (U.image Prod.fst)) \
+        relImage D (U.image Prod.fst)).product Finset.univ := by
+  classical
+  intro z hz
+  obtain ⟨hzY, hzX⟩ := Finset.mem_sdiff.mp hz
+  obtain ⟨y, hyX, hyz⟩ := OAI.SeymourSecondNeighborhood.mem_image.mp hzY
+  obtain ⟨x, hxU, hxy⟩ := OAI.SeymourSecondNeighborhood.mem_image.mp hyX
+  obtain ⟨_, t, ht, htk, walk⟩ := Finset.mem_filter.mp hyz
+  have hxS : x.1 ∈ U.image Prod.fst := Finset.mem_image.mpr ⟨x, hxU, rfl⟩
+  have not_base : z.1 ∉ relImage D (U.image Prod.fst) :=
+    fun h => hzX (blowup_mem_image_of_mem_base_image U h)
+  refine Finset.mem_product.mpr ⟨Finset.mem_sdiff.mpr ⟨?_, not_base⟩, Finset.mem_univ _⟩
+  have entire : hasWalk (blowup D m) (t+1) x z := ⟨y, hxy, walk⟩
+  rcases project_blowup_walk entire with ⟨h, _⟩ | h | ⟨l, hl, hlt, base⟩
+  · omega
+  · exact False.elim (hzX (OAI.SeymourSecondNeighborhood.mem_image.mpr ⟨x, hxU, Or.inr h⟩))
+  · cases l with
+    | zero => omega
+    | succ l =>
+      obtain ⟨v, hxv, tail⟩ := base
+      have hvX : v ∈ relImage D (U.image Prod.fst) :=
+        OAI.SeymourSecondNeighborhood.mem_image.mpr ⟨x.1, hxS, hxv⟩
+      cases l with
+      | zero =>
+        change v = z.1 at tail
+        exact False.elim (not_base (tail ▸ hvX))
+      | succ l =>
+        exact OAI.SeymourSecondNeighborhood.mem_image.mpr ⟨v, hvX,
+          Finset.mem_filter.mpr ⟨Finset.mem_univ _, l+1, by omega, by omega, tail⟩⟩
+
+/-- Transitive amplification of the all-radius deletion deficit. The strict
+integer gap pays for at most one source representative from each base fiber. -/
+theorem blowup_strict_ball_growth {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} {q m : ℕ} (hq : 2 ≤ q) (hi : PositiveIndegree D)
+    (hd : ∀ S : Finset V, S.Nonempty → S ≠ Finset.univ →
+      (relImage (fun x y => y ∈ outBall D (q-1) x) (relImage D S) \ relImage D S).card <
+        (q-1) * (relImage D S \ S).card)
+    (hm : (q-1)*Fintype.card V < m) :
+    ∀ U : Finset (V × Fin m), U.Nonempty → U ≠ Finset.univ →
+      (q-1)*U.card + (relImage (fun x y => y ∈ outBall (blowup D m) (q-1) x)
+        (relImage (blowup D m) U)).card < q*(relImage (blowup D m) U).card := by
+  classical
+  intro U hU hproper
+  let X := relImage (blowup D m) U
+  let Y := relImage (fun x y => y ∈ outBall (blowup D m) (q-1) x) X
+  change (q-1)*U.card + Y.card < q*X.card
+  have hqeq : q = (q-1)+1 := by omega
+  have hqX : q*X.card = (q-1)*X.card + X.card := by
+    conv_lhs => rw [hqeq]
+    rw [Nat.add_mul, Nat.one_mul]
+  by_cases hS : U.image Prod.fst = Finset.univ
+  · have hX : X = Finset.univ := blowup_image_eq_univ_of_full_support hi U hS
+    have ult : U.card < X.card := by
+      rw [hX]
+      exact Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨Finset.subset_univ _, hproper⟩)
+    have ylt : Y.card ≤ X.card := hX ▸ Finset.card_le_card (Finset.subset_univ _)
+    rw [hqX]
+    exact Nat.add_lt_add_of_lt_of_le (Nat.mul_lt_mul_of_pos_left ult (by omega)) ylt
+  · obtain ⟨p, hp⟩ := hU
+    have hdef := hd (U.image Prod.fst) ⟨p.1, Finset.mem_image.mpr ⟨p, hp, rfl⟩⟩ hS
+    let A := relImage D (U.image Prod.fst)
+    let S := U.image Prod.fst
+    let F := relImage (fun x y => y ∈ outBall D (q-1) x) A \ A
+    change F.card < (q-1)*(A \ S).card at hdef
+    have gain : (Y \ X).card ≤ F.card * m := by
+      simpa only [Finset.product_eq_sprod, Finset.card_product, Finset.card_univ,
+        Fintype.card_fin] using
+        (Finset.card_le_card (blowup_ball_sdiff_subset (D := D) (k := q-1) U))
+    have loss : (A \ S).card * m ≤ (X \ U).card := by
+      simpa only [Finset.product_eq_sprod, Finset.card_product, Finset.card_univ,
+        Fintype.card_fin] using
+        (Finset.card_le_card (blowup_boundary_product_subset (r := D) U))
+    have src : (U \ X).card ≤ Fintype.card V := blowup_source_sdiff_card_le (r := D) U
+    have amp : F.card*m + m ≤ (q-1)*((A \ S).card*m) := by
+      simpa only [Nat.succ_eq_add_one, Nat.add_mul, Nat.one_mul, Nat.mul_assoc] using
+        Nat.mul_le_mul_right m (Nat.succ_le_of_lt hdef)
+    have cost : (q-1)*(U \ X).card + (Y \ X).card < (q-1)*(X \ U).card := by
+      have hsmall := (Nat.mul_le_mul_left (q-1) src).trans_lt hm
+      have hbig := Nat.mul_le_mul_left (q-1) loss
+      omega
+    have bal : (U \ X).card + X.card = (X \ U).card + U.card := by
+      rw [Finset.card_sdiff_add_card, Finset.card_sdiff_add_card, Finset.union_comm]
+    have scaled := congrArg (fun n : ℕ => (q-1)*n) bal
+    simp only [Nat.mul_add] at scaled
+    have ycard : Y.card ≤ (Y \ X).card + X.card := Finset.card_le_card_sdiff_add_card
+    omega
+
+end BallReduction
+
+/-- An arbitrary finite strong-ball failure produces an explicit transitive blowup
+with positive indegree and strict all-radius subset growth. -/
+theorem exists_strictBallSubsetGrowth_blowup {V : Type*} [Fintype V] [Nonempty V]
+    {q : ℕ} (hq : 2 ≤ q) {D : V → V → Prop} (hf : IsQFree D q)
+    (hb : StrongBallFailure q D) :
+    ∃ n : ℕ, 0 < n ∧ ∃ E : Fin n → Fin n → Prop,
+      IsQFree E q ∧ StrongBallFailure q E ∧ PositiveIndegree E ∧
+      let m := (q-1)*n+1
+      IsQFree (blowup E m) q ∧ PositiveIndegree (blowup E m) ∧
+        StrictBallSubsetGrowth q (blowup E m) := by
+  classical
+  obtain ⟨n, hn, E, hE, hfail, hmin, hbound, hpos⟩ :=
+    exists_minimal_strongBallFailure hq hf hb
+  refine ⟨n, hn, E, hE, hfail, hpos, BallReduction.blowup_isQFree hE _,
+    blowup_positiveIndegree hpos _, ?_⟩
+  apply BallReduction.blowup_strict_ball_growth hq hpos
+    (ball_subset_deficit_of_arcMinimal hq E hE hbound hfail hmin)
+  simp only [Fintype.card_fin, Nat.lt_succ_self]
+
+/-- Refuting strict subset growth on positive-indegree, `q`-free graphs would
+prove the full literal conjecture, for all outdegrees. -/
+theorem literal_CH_of_no_strictBallSubsetGrowth
+    (hno : ∀ (q : ℕ), 3 ≤ q → ∀ (V : Type) [Fintype V] [Nonempty V]
+      (E : V → V → Prop), IsQFree E q → PositiveIndegree E → ¬ StrictBallSubsetGrowth q E) :
+    CH.CaccettaHaggkvistConjecture := by
+  classical
+  apply literal_CH_of_no_leastCounterexample
+  rintro q r n ⟨O⟩
+  let : Nonempty (Fin n) := ⟨⟨0, O.hn⟩⟩
+  have hfail : StrongBallFailure q O.adj := by
+    intro v
+    have hset : outBall O.adj q v ⊆ univ.erase v := by
+      intro y hy
+      obtain ⟨_, k, hk, hkq, hw⟩ := mem_filter.mp hy
+      exact mem_erase.mpr ⟨fun eq => O.hfree k hk hkq v (eq ▸ hw), mem_univ _⟩
+    have hc := card_le_card hset
+    rw [card_erase_of_mem (mem_univ _), card_univ, Fintype.card_fin] at hc
+    have same : firstNeighbors O.adj v = outN O.adj v := by
+      ext y
+      exact mem_firstNeighbors.trans mem_outN.symm
+    rw [same]
+    have hd := Nat.mul_le_mul_left q (O.hdeg v)
+    have := O.hnq
+    have := O.hn
+    omega
+  obtain ⟨m, hm, E, _, _, _, free, pos, growth⟩ :=
+    exists_strictBallSubsetGrowth_blowup (by have := O.hq; omega) O.hfree hfail
+  let : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  exact hno q O.hq _ _ free pos growth
+
+end
+
 end
 
 end LeanCH.DirectCapstone
@@ -7392,3 +7938,25 @@ info: 'LeanCH.DirectCapstone.exists_asymBall_nonpos_growth_of_isQFree' depends o
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.exists_asymBall_nonpos_growth_of_isQFree
+
+/--
+info: 'LeanCH.DirectCapstone.ball_subset_deficit_cover_of_arcMinimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms LeanCH.DirectCapstone.ball_subset_deficit_cover_of_arcMinimal
+
+/--
+info: 'LeanCH.DirectCapstone.exists_strictBallSubsetGrowth_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms LeanCH.DirectCapstone.exists_strictBallSubsetGrowth_blowup
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_no_strictBallSubsetGrowth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_no_strictBallSubsetGrowth
