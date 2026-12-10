@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import Mathlib.Combinatorics.Additive.CauchyDavenport
 import LeanCH.BR.CH.Conjecture
 import OAI.Combinatorics.SecondNeighborhood.Main
 
@@ -9569,6 +9570,923 @@ theorem sullivan_and_sym_of_fisher_tournament {V : Type*} [Fintype V] [Decidable
   have hf := mul_le_mul_of_nonneg_left (hfish j) hcm1
   linarith
 
+/-! ### Part 13: Prime Cayley Hall Matching & All-`q` CH, Degree-Imbalance Proofs of
+    Sullivan-2 / `CH(3)` without Transitive Triangles, Weak-Order Tournament `Mquad`,
+    and Support Monotonicity -/
+
+section Part13
+
+open scoped Pointwise
+
+/-- **Prime-Order Abelian Cayley Hall Matching Theorem:**
+    For every prime `p`, every asymmetric subset `S ⊆ ZMod p` (`0 ∉ S` and `S ∩ (-S) = ∅`),
+    and every `T ⊆ S`, `|T| ≤ |(T + S) \ S|`.
+    In particular (`T = S`), every prime-order Cayley oriented graph satisfies both
+    Seymour's Second Neighborhood Conjecture and Conjecture E. -/
+theorem abelian_cayley_hall_prime {p : ℕ} (hp : p.Prime)
+    (S T : Finset (ZMod p)) (h0 : (0 : ZMod p) ∉ S)
+    (hasym : ∀ x ∈ S, -x ∉ S) (hTS : T ⊆ S) :
+    T.card ≤ ((T + S) \ S).card := by
+  have : Fact p.Prime := ⟨hp⟩
+  by_cases hTe : T = ∅
+  · subst hTe; simp
+  have hT : T.Nonempty := Finset.nonempty_iff_ne_empty.mpr hTe
+  have hS : S.Nonempty := hT.mono hTS
+  have h0TS : (0 : ZMod p) ∉ T + S := by
+    intro hmem
+    obtain ⟨t, ht, s, hs, hts⟩ := Finset.mem_add.mp hmem
+    have hseq : s = -t := eq_neg_of_add_eq_zero_right hts
+    rw [hseq] at hs
+    exact hasym t (hTS ht) hs
+  have hlt : (T + S).card < p := by
+    have hss : T + S ⊂ (Finset.univ : Finset (ZMod p)) := by
+      refine Finset.ssubset_iff_subset_ne.mpr ⟨Finset.subset_univ _, ?_⟩
+      intro heq
+      exact h0TS (heq ▸ Finset.mem_univ (0 : ZMod p))
+    have hc := Finset.card_lt_card hss
+    simpa [ZMod.card p] using hc
+  by_cases hsub : S ⊆ T + S
+  · let T0 : Finset (ZMod p) := insert 0 T
+    have h0T : (0 : ZMod p) ∉ T := fun h => h0 (hTS h)
+    have hT0_card : T0.card = T.card + 1 := Finset.card_insert_of_notMem h0T
+    have hT0_eq : T0 + S = T + S := by
+      apply Finset.Subset.antisymm
+      · intro x hx
+        obtain ⟨a, ha, s, hs, rfl⟩ := Finset.mem_add.mp hx
+        rcases Finset.mem_insert.mp ha with rfl | haT
+        · rw [zero_add]; exact hsub hs
+        · exact Finset.add_mem_add haT hs
+      · exact Finset.add_subset_add_right (Finset.subset_insert 0 T)
+    have hcd := ZMod.cauchy_davenport hp (Finset.insert_nonempty (0 : ZMod p) T) hS
+    rw [hT0_eq, hT0_card] at hcd
+    have hcd' : T.card + 1 + S.card - 1 ≤ (T + S).card := by
+      rcases min_le_iff.mp hcd with hp_le | hle
+      · omega
+      · exact hle
+    have hsdiff := Finset.card_sdiff_add_card_eq_card hsub
+    omega
+  · obtain ⟨s0, hs0S, hs0not⟩ := Finset.not_subset.mp hsub
+    have hinter_lt : ((T + S) ∩ S).card < S.card := by
+      refine Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨Finset.inter_subset_right, ?_⟩)
+      intro heq
+      have : s0 ∈ (T + S) ∩ S := heq.symm ▸ hs0S
+      exact hs0not (Finset.mem_inter.mp this).1
+    have hcd := ZMod.cauchy_davenport hp hT hS
+    have hcd' : T.card + S.card - 1 ≤ (T + S).card := by
+      rcases min_le_iff.mp hcd with hp_le | hle
+      · omega
+      · exact hle
+    have hsdiff := Finset.card_sdiff_add_card_inter (T + S) S
+    omega
+
+private lemma hasWalk_snoc {V : Type*} {D : V → V → Prop} {l : ℕ} {u v w : V}
+    (hw : hasWalk D l u v) (hvw : D v w) :
+    hasWalk D (l + 1) u w := by
+  induction l generalizing u with
+  | zero =>
+    subst hw
+    exact ⟨w, hvw, rfl⟩
+  | succ l ih =>
+    obtain ⟨x, hux, hxv⟩ := hw
+    exact ⟨x, hux, ih hxv⟩
+
+/-- **Unconditional All-`q` Caccetta–Häggkvist / Behzad–Chartrand–Wall for Prime-Order Cayley Digraphs:**
+    For every prime `p`, every `q ≥ 1`, and every `S ⊆ ZMod p` whose Cayley digraph
+    `u → v ↔ v - u ∈ S` has no directed cycle of length `1 ≤ l ≤ q`, we have `q * |S| < p`. -/
+theorem abelian_cayley_CH_allq_prime {p q : ℕ} (hp : p.Prime) (hq : 1 ≤ q)
+    (S : Finset (ZMod p))
+    (hfree : IsQFree (fun u v : ZMod p => v - u ∈ S) q) :
+    q * S.card < p := by
+  have : Fact p.Prime := ⟨hp⟩
+  by_cases hSe : S = ∅
+  · subst hSe; simpa using hp.pos
+  have hS : S.Nonempty := Finset.nonempty_iff_ne_empty.mpr hSe
+  let D : ZMod p → ZMod p → Prop := fun u v => v - u ∈ S
+  let S0 : Finset (ZMod p) := insert 0 S
+  let A : ℕ → Finset (ZMod p) := Nat.rec S (fun _ prev => prev + S0)
+  have hwalk : ∀ (k : ℕ) (x : ZMod p), x ∈ A k →
+      ∃ l, 1 ≤ l ∧ l ≤ k + 1 ∧ hasWalk D l 0 x := by
+    intro k
+    induction k with
+    | zero =>
+      intro x hx
+      refine ⟨1, le_rfl, le_rfl, x, ?_, rfl⟩
+      simpa [D, A] using hx
+    | succ k ih =>
+      intro x hx
+      obtain ⟨a, ha, s, hs, rfl⟩ := Finset.mem_add.mp hx
+      obtain ⟨l, hl1, hl2, hwa⟩ := ih a ha
+      rcases Finset.mem_insert.mp hs with rfl | hsS
+      · exact ⟨l, hl1, by omega, by simpa using hwa⟩
+      · refine ⟨l + 1, by omega, by omega, hasWalk_snoc hwa ?_⟩
+        simpa [D] using hsS
+  have h0A : ∀ k : ℕ, k + 1 ≤ q → (0 : ZMod p) ∉ A k := by
+    intro k hk hmem
+    obtain ⟨l, hl1, hl2, hwl⟩ := hwalk k 0 hmem
+    exact hfree l hl1 (by omega) 0 hwl
+  have h0S : (0 : ZMod p) ∉ S := h0A 0 hq
+  have hS0_card : S0.card = S.card + 1 := Finset.card_insert_of_notMem h0S
+  have hgrow : ∀ k : ℕ, k + 1 ≤ q → (k + 1) * S.card ≤ (A k).card ∧ (A k).Nonempty := by
+    intro k
+    induction k with
+    | zero =>
+      intro _
+      exact ⟨by simp [A], hS⟩
+    | succ k ih =>
+      intro hk
+      obtain ⟨hcard_prev, hne_prev⟩ := ih (by omega)
+      have h0next : (0 : ZMod p) ∉ A (k + 1) := h0A (k + 1) hk
+      have hlt : (A (k + 1)).card < p := by
+        have hss : A (k + 1) ⊂ (Finset.univ : Finset (ZMod p)) := by
+          refine Finset.ssubset_iff_subset_ne.mpr ⟨Finset.subset_univ _, ?_⟩
+          intro heq
+          exact h0next (heq ▸ Finset.mem_univ (0 : ZMod p))
+        have hc := Finset.card_lt_card hss
+        simpa [ZMod.card p] using hc
+      have hcd := ZMod.cauchy_davenport hp hne_prev (Finset.insert_nonempty (0 : ZMod p) S)
+      change min p ((A k).card + S0.card - 1) ≤ (A (k + 1)).card at hcd
+      rw [hS0_card] at hcd
+      have hcd' : (A k).card + (S.card + 1) - 1 ≤ (A (k + 1)).card := by
+        rcases min_le_iff.mp hcd with hp_le | hle
+        · omega
+        · exact hle
+      have hne_next : (A (k + 1)).Nonempty :=
+        hne_prev.add (Finset.insert_nonempty (0 : ZMod p) S)
+      refine ⟨?_, hne_next⟩
+      have hmul : (k + 1 + 1) * S.card = (k + 1) * S.card + S.card := by ring
+      omega
+  have hfinal := (hgrow (q - 1) (by omega)).1
+  have h0last : (0 : ZMod p) ∉ A (q - 1) := h0A (q - 1) (by omega)
+  have hlt : (A (q - 1)).card < p := by
+    have hss : A (q - 1) ⊂ (Finset.univ : Finset (ZMod p)) := by
+      refine Finset.ssubset_iff_subset_ne.mpr ⟨Finset.subset_univ _, ?_⟩
+      intro heq
+      exact h0last (heq ▸ Finset.mem_univ (0 : ZMod p))
+    have hc := Finset.card_lt_card hss
+    simpa [ZMod.card p] using hc
+  have hqeq : q - 1 + 1 = q := by omega
+  rw [hqeq] at hfinal
+  omega
+
+end Part13
+
+private lemma inN_subset_exactSecondN_revAdj_of_no_trans {V : Type*} [Fintype V]
+    (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 2)
+    (ht : ∀ u v z, D u v → D v z → ¬ D u z) {u v : V} (huv : D u v) :
+    inN D u ⊆ exactSecondN (revAdj D) v := by
+  intro x hx
+  have hxu : D x u := mem_inN.mp hx
+  refine mem_exactSecondN.mpr ⟨?_, ?_, u, huv, hxu⟩
+  · rintro rfl
+    exact hf 2 (by decide) (by decide) u ⟨x, huv, u, hxu, rfl⟩
+  · exact ht x u v hxu huv
+
+private lemma sum_inN_card_eq_sum_outN_card {V : Type*} [Fintype V]
+    (D : V → V → Prop) [DecidableRel D] :
+    (∑ v : V, (inN D v).card) = ∑ u : V, (outN D u).card := by
+  have h1 : ∀ v : V, (inN D v).card = ∑ u : V, if D u v then 1 else 0 := fun v => by
+    simp [inN]
+  have h2 : ∀ u : V, (outN D u).card = ∑ v : V, if D u v then 1 else 0 := fun u => by
+    simp [outN]
+  simp_rw [h1, h2]
+  exact Finset.sum_comm
+
+/-- **Exact Quadratic Degree-Imbalance Inequality (`β = 1`) for Sullivan-2 without Transitive Triangles:**
+    On every `r`-out-regular oriented graph `D` with no transitive triangles,
+    `∑ v, (d⁻(v) - r)² ≤ ∑ v, d⁻(v) * (|N^{--}(v)| + d⁻(v) - 2r)`. -/
+theorem sullivan2_beta1_outRegular_no_transitive_triangle {V : Type*} [Fintype V]
+    (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 2)
+    (ht : ∀ u v z, D u v → D v z → ¬ D u z)
+    {r : ℕ} (hreg : ∀ u : V, (outN D u).card = r) :
+    (∑ v : V, (((inN D v).card : ℝ) - (r : ℝ)) ^ 2) ≤
+      ∑ v : V, ((inN D v).card : ℝ) *
+        (((exactSecondN (revAdj D) v).card : ℝ) + ((inN D v).card : ℝ) - 2 * (r : ℝ)) := by
+  have hstep : ∀ v : V,
+      (∑ u ∈ inN D v, ((inN D u).card : ℝ)) ≤
+        ((inN D v).card : ℝ) * ((exactSecondN (revAdj D) v).card : ℝ) := by
+    intro v
+    calc (∑ u ∈ inN D v, ((inN D u).card : ℝ))
+        ≤ ∑ _u ∈ inN D v, ((exactSecondN (revAdj D) v).card : ℝ) := by
+          refine Finset.sum_le_sum fun u hu => ?_
+          exact Nat.cast_le.mpr (Finset.card_le_card
+            (inN_subset_exactSecondN_revAdj_of_no_trans D hf ht (mem_inN.mp hu)))
+      _ = ((inN D v).card : ℝ) * ((exactSecondN (revAdj D) v).card : ℝ) := by
+          simp
+  have hsum_step : (∑ v : V, ∑ u ∈ inN D v, ((inN D u).card : ℝ)) ≤
+      ∑ v : V, ((inN D v).card : ℝ) * ((exactSecondN (revAdj D) v).card : ℝ) :=
+    Finset.sum_le_sum fun v _ => hstep v
+  have hswap : (∑ v : V, ∑ u ∈ inN D v, ((inN D u).card : ℝ)) =
+      (r : ℝ) * ∑ u : V, ((inN D u).card : ℝ) := by
+    have h1 : (∑ v : V, ∑ u ∈ inN D v, ((inN D u).card : ℝ)) =
+        ∑ u : V, ∑ v : V, if D u v then ((inN D u).card : ℝ) else 0 := by
+      simp_rw [inN, Finset.sum_filter]
+      exact Finset.sum_comm
+    rw [h1, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun u _ => ?_
+    rw [← Finset.sum_filter]
+    change (∑ _v ∈ outN D u, ((inN D u).card : ℝ)) = (r : ℝ) * ((inN D u).card : ℝ)
+    rw [Finset.sum_const, nsmul_eq_mul, hreg u]
+  have htot : (∑ v : V, ((inN D v).card : ℝ)) = (Fintype.card V : ℝ) * (r : ℝ) := by
+    have hnat : (∑ v : V, (inN D v).card) = Fintype.card V * r := by
+      rw [sum_inN_card_eq_sum_outN_card]
+      simp_rw [hreg]
+      simp
+    exact_mod_cast hnat
+  have hlhs : (∑ v : V, (((inN D v).card : ℝ) - (r : ℝ)) ^ 2) =
+      (∑ v : V, ((inN D v).card : ℝ) ^ 2) - 2 * (r : ℝ) * (∑ v : V, ((inN D v).card : ℝ)) +
+        (Fintype.card V : ℝ) * (r : ℝ) ^ 2 := by
+    have hterm : ∀ v : V, (((inN D v).card : ℝ) - (r : ℝ)) ^ 2 =
+        ((inN D v).card : ℝ) ^ 2 - 2 * (r : ℝ) * ((inN D v).card : ℝ) + (r : ℝ) ^ 2 :=
+      fun v => by ring
+    simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    simp
+  have hrhs : (∑ v : V, ((inN D v).card : ℝ) *
+      (((exactSecondN (revAdj D) v).card : ℝ) + ((inN D v).card : ℝ) - 2 * (r : ℝ))) =
+      (∑ v : V, ((inN D v).card : ℝ) * ((exactSecondN (revAdj D) v).card : ℝ)) +
+      (∑ v : V, ((inN D v).card : ℝ) ^ 2) -
+      2 * (r : ℝ) * (∑ v : V, ((inN D v).card : ℝ)) := by
+    have hterm : ∀ v : V, ((inN D v).card : ℝ) *
+        (((exactSecondN (revAdj D) v).card : ℝ) + ((inN D v).card : ℝ) - 2 * (r : ℝ)) =
+        ((inN D v).card : ℝ) * ((exactSecondN (revAdj D) v).card : ℝ) +
+          ((inN D v).card : ℝ) ^ 2 - 2 * (r : ℝ) * ((inN D v).card : ℝ) :=
+      fun v => by ring
+    simp_rw [hterm, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
+  rw [hlhs, hrhs]
+  rw [hswap] at hsum_step
+  have hrr : (r : ℝ) * (∑ v : V, ((inN D v).card : ℝ)) = (Fintype.card V : ℝ) * (r : ℝ) ^ 2 := by
+    rw [htot]; ring
+  linarith
+
+/-- **Exact Cubic Degree-Imbalance Identity (`β = 2`) for Sullivan-2 without Transitive Triangles:**
+    On every `r`-out-regular oriented graph `D` with no transitive triangles, letting `δ(v) = d⁻(v) - r`,
+    `(1/2) ∑_{u→v} (δ(u) + δ(v))² + (1/2) ∑ v, (r + d⁻(v)) δ(v)² ≤ ∑ v, d⁻(v)² (|N^{--}(v)| + d⁻(v) - 2r)`. -/
+theorem sullivan2_beta2_outRegular_no_transitive_triangle {V : Type*} [Fintype V]
+    (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 2)
+    (ht : ∀ u v z, D u v → D v z → ¬ D u z)
+    {r : ℕ} (hreg : ∀ u : V, (outN D u).card = r) :
+    (1 / 2 : ℝ) * (∑ u : V, ∑ v ∈ outN D u,
+        ((((inN D u).card : ℝ) - (r : ℝ)) + (((inN D v).card : ℝ) - (r : ℝ))) ^ 2) +
+    (1 / 2 : ℝ) * (∑ v : V, ((r : ℝ) + ((inN D v).card : ℝ)) *
+        (((inN D v).card : ℝ) - (r : ℝ)) ^ 2) ≤
+      ∑ v : V, ((inN D v).card : ℝ) ^ 2 *
+        (((exactSecondN (revAdj D) v).card : ℝ) + ((inN D v).card : ℝ) - 2 * (r : ℝ)) := by
+  let d : V → ℝ := fun v => ((inN D v).card : ℝ)
+  let δ : V → ℝ := fun v => d v - (r : ℝ)
+  have hd_eq : ∀ v : V, d v = (r : ℝ) + δ v := fun v => by dsimp [δ]; ring
+  have hsum_δ : (∑ v : V, δ v) = 0 := by
+    have htot : (∑ v : V, d v) = (Fintype.card V : ℝ) * (r : ℝ) := by
+      have hnat : (∑ v : V, (inN D v).card) = Fintype.card V * r := by
+        rw [sum_inN_card_eq_sum_outN_card]
+        simp_rw [hreg]; simp
+      dsimp only [d]
+      exact_mod_cast hnat
+    dsimp [δ]
+    rw [Finset.sum_sub_distrib, htot]
+    simp
+  have hstep : ∀ v : V,
+      (∑ u ∈ inN D v, d v * d u) ≤
+        (d v) ^ 2 * ((exactSecondN (revAdj D) v).card : ℝ) := by
+    intro v
+    calc (∑ u ∈ inN D v, d v * d u)
+        = d v * (∑ u ∈ inN D v, d u) := by rw [Finset.mul_sum]
+      _ ≤ d v * (d v * ((exactSecondN (revAdj D) v).card : ℝ)) := by
+          refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
+          calc (∑ u ∈ inN D v, d u)
+              ≤ ∑ _u ∈ inN D v, ((exactSecondN (revAdj D) v).card : ℝ) := by
+                refine Finset.sum_le_sum fun u hu => ?_
+                exact Nat.cast_le.mpr (Finset.card_le_card
+                  (inN_subset_exactSecondN_revAdj_of_no_trans D hf ht (mem_inN.mp hu)))
+            _ = d v * ((exactSecondN (revAdj D) v).card : ℝ) := by simp [d]
+      _ = (d v) ^ 2 * ((exactSecondN (revAdj D) v).card : ℝ) := by ring
+  have hsum_edge : (∑ v : V, ∑ u ∈ inN D v, d v * d u) =
+      ∑ u : V, ∑ v ∈ outN D u, d u * d v := by
+    simp only [inN, outN, Finset.sum_filter]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => ?_
+    split_ifs <;> ring
+  have hsum_step : (∑ u : V, ∑ v ∈ outN D u, d u * d v) ≤
+      ∑ v : V, (d v) ^ 2 * ((exactSecondN (revAdj D) v).card : ℝ) := by
+    rw [← hsum_edge]
+    exact Finset.sum_le_sum fun v _ => hstep v
+  have hedge_f : ∀ f : V → ℝ, (∑ u : V, ∑ _v ∈ outN D u, f u) = (r : ℝ) * ∑ u : V, f u := by
+    intro f
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun u _ => ?_
+    rw [Finset.sum_const, nsmul_eq_mul, hreg u]
+  have hedge_g : ∀ g : V → ℝ, (∑ u : V, ∑ v ∈ outN D u, g v) = ∑ v : V, d v * g v := by
+    intro g
+    trans (∑ v : V, ∑ _u ∈ inN D v, g v)
+    · simp only [outN, inN, Finset.sum_filter]
+      exact Finset.sum_comm
+    · refine Finset.sum_congr rfl fun v _ => ?_
+      rw [Finset.sum_const, nsmul_eq_mul]
+  have hsq_edge : (∑ u : V, ∑ v ∈ outN D u, (δ u + δ v) ^ 2) =
+      (∑ v : V, ((r : ℝ) + d v) * (δ v) ^ 2) + 2 * (∑ u : V, ∑ v ∈ outN D u, δ u * δ v) := by
+    have hterm : ∀ u v : V, (δ u + δ v) ^ 2 = (δ u) ^ 2 + (δ v) ^ 2 + 2 * (δ u * δ v) :=
+      fun u v => by ring
+    simp_rw [hterm, Finset.sum_add_distrib, ← Finset.mul_sum]
+    rw [hedge_f (fun u => (δ u) ^ 2), hedge_g (fun v => (δ v) ^ 2), Finset.mul_sum,
+        ← Finset.sum_add_distrib]
+    congr 1
+    refine Finset.sum_congr rfl fun v _ => by ring
+  have hdu_dv : (∑ u : V, ∑ v ∈ outN D u, d u * d v) =
+      (Fintype.card V : ℝ) * (r : ℝ) ^ 3 + (r : ℝ) * (∑ v : V, (δ v) ^ 2) +
+        (∑ u : V, ∑ v ∈ outN D u, δ u * δ v) := by
+    have hterm : ∀ u v : V, d u * d v = (r : ℝ) ^ 2 + (r : ℝ) * δ u + (r : ℝ) * δ v + δ u * δ v := by
+      intro u v; rw [hd_eq u, hd_eq v]; ring
+    simp_rw [hterm, Finset.sum_add_distrib]
+    have h1 : (∑ u : V, ∑ _v ∈ outN D u, (r : ℝ) ^ 2) = (Fintype.card V : ℝ) * (r : ℝ) ^ 3 := by
+      rw [hedge_f (fun _ => (r : ℝ) ^ 2)]; simp; ring
+    have h2 : (∑ u : V, ∑ _v ∈ outN D u, (r : ℝ) * δ u) = 0 := by
+      rw [hedge_f (fun u => (r : ℝ) * δ u), ← Finset.mul_sum, hsum_δ, mul_zero, mul_zero]
+    have h3 : (∑ u : V, ∑ v ∈ outN D u, (r : ℝ) * δ v) = (r : ℝ) * (∑ v : V, (δ v) ^ 2) := by
+      rw [hedge_g (fun v => (r : ℝ) * δ v)]
+      have hterm2 : ∀ v : V, d v * ((r : ℝ) * δ v) = (r : ℝ) ^ 2 * δ v + (r : ℝ) * (δ v) ^ 2 := by
+        intro v; rw [hd_eq v]; ring
+      simp_rw [hterm2, Finset.sum_add_distrib, ← Finset.mul_sum, hsum_δ, mul_zero, zero_add]
+    rw [h1, h2, h3]; ring
+  have hcube : (∑ v : V, (d v) ^ 2 * (d v - 2 * (r : ℝ))) =
+      -(Fintype.card V : ℝ) * (r : ℝ) ^ 3 + (r : ℝ) * (∑ v : V, (δ v) ^ 2) +
+        (∑ v : V, (δ v) ^ 3) := by
+    have hterm : ∀ v : V, (d v) ^ 2 * (d v - 2 * (r : ℝ)) =
+        -(r : ℝ) ^ 3 - (r : ℝ) ^ 2 * δ v + (r : ℝ) * (δ v) ^ 2 + (δ v) ^ 3 := by
+      intro v; rw [hd_eq v]; ring
+    simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hsum_δ]
+    simp
+  have hcomb : (∑ v : V, ((r : ℝ) + d v) * (δ v) ^ 2) =
+      2 * (r : ℝ) * (∑ v : V, (δ v) ^ 2) + (∑ v : V, (δ v) ^ 3) := by
+    have hterm : ∀ v : V, ((r : ℝ) + d v) * (δ v) ^ 2 =
+        2 * (r : ℝ) * (δ v) ^ 2 + (δ v) ^ 3 := by
+      intro v; rw [hd_eq v]; ring
+    simp_rw [hterm, Finset.sum_add_distrib, ← Finset.mul_sum]
+  have hrhs_split : (∑ v : V, (d v) ^ 2 *
+      (((exactSecondN (revAdj D) v).card : ℝ) + d v - 2 * (r : ℝ))) =
+      (∑ v : V, (d v) ^ 2 * ((exactSecondN (revAdj D) v).card : ℝ)) +
+      (∑ v : V, (d v) ^ 2 * (d v - 2 * (r : ℝ))) := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun v _ => by ring
+  change (1 / 2 : ℝ) * (∑ u : V, ∑ v ∈ outN D u, (δ u + δ v) ^ 2) +
+      (1 / 2 : ℝ) * (∑ v : V, ((r : ℝ) + d v) * (δ v) ^ 2) ≤
+      ∑ v : V, (d v) ^ 2 * (((exactSecondN (revAdj D) v).card : ℝ) + d v - 2 * (r : ℝ))
+  rw [hrhs_split, hsq_edge, hcube]
+  linarith
+
+/-- **Unconditional Sullivan-2 and Literal `CH(3)` for Every `r`-Out-Regular Digraph without
+    Transitive Triangles (in particular, Every Bipartite / Undirected-Triangle-Free Digraph):** -/
+theorem ch3_outRegular_no_transitive_triangle {r n : ℕ} (hr : 0 < r) (hn : 0 < n)
+    (D : Fin n → Fin n → Prop) [DecidableRel D] (hfree : IsQFree D 3)
+    (ht : ∀ u v z, D u v → D v z → ¬ D u z)
+    (hreg : ∀ u : Fin n, (outN D u).card = r) :
+    (∃ v : Fin n, 2 * r ≤ (outBall (revAdj D) 2 v).card) ∧ 3 * r < n := by
+  classical
+  have hfree2 : IsQFree D 2 := fun k hk1 hk2 => hfree k hk1 (by omega)
+  have hineq := sullivan2_beta1_outRegular_no_transitive_triangle D hfree2 ht hreg
+  have hnonneg : 0 ≤ ∑ v : Fin n, (((inN D v).card : ℝ) - (r : ℝ)) ^ 2 :=
+    Finset.sum_nonneg fun v _ => sq_nonneg _
+  have hsum_ge : (0 : ℝ) ≤ ∑ v : Fin n, ((inN D v).card : ℝ) *
+      (((exactSecondN (revAdj D) v).card : ℝ) + ((inN D v).card : ℝ) - 2 * (r : ℝ)) :=
+    hnonneg.trans hineq
+  have hex_v : ∃ v : Fin n, 2 * r ≤ (exactSecondN (revAdj D) v).card + (inN D v).card := by
+    by_contra hall
+    push Not at hall
+    have hlt_all : ∀ v : Fin n,
+        (((exactSecondN (revAdj D) v).card : ℝ) + ((inN D v).card : ℝ) - 2 * (r : ℝ)) < 0 := by
+      intro v
+      have hv := hall v
+      have hcast : (((exactSecondN (revAdj D) v).card + (inN D v).card : ℕ) : ℝ) <
+          ((2 * r : ℕ) : ℝ) := Nat.cast_lt.mpr hv
+      push_cast at hcast
+      linarith
+    have hsum_pos : (0 : ℕ) < ∑ v : Fin n, (inN D v).card := by
+      rw [sum_inN_card_eq_sum_outN_card]
+      simp_rw [hreg]
+      simp [Nat.mul_pos hn hr]
+    obtain ⟨v0, _, hv0_pos⟩ := Finset.exists_ne_zero_of_sum_ne_zero (ne_of_gt hsum_pos)
+    have hsum_lt : (∑ v : Fin n, ((inN D v).card : ℝ) *
+        (((exactSecondN (revAdj D) v).card : ℝ) + ((inN D v).card : ℝ) - 2 * (r : ℝ))) < 0 := by
+      refine (Finset.sum_lt_sum (s := Finset.univ)
+          (f := fun v => ((inN D v).card : ℝ) *
+            (((exactSecondN (revAdj D) v).card : ℝ) + ((inN D v).card : ℝ) - 2 * (r : ℝ)))
+          (g := fun _ => (0 : ℝ))
+          (fun v _ => mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg _) (hlt_all v).le)
+          ⟨v0, Finset.mem_univ v0, mul_neg_of_pos_of_neg
+            (Nat.cast_pos.mpr (Nat.pos_of_ne_zero hv0_pos)) (hlt_all v0)⟩).trans_eq (by simp)
+    linarith
+  obtain ⟨v, hv⟩ := hex_v
+  have hin_eq : (outN (revAdj D) v).card = (inN D v).card := by congr 1
+  have hb2 := outN_card_add_exactSecondN_le_outBall2 (revAdj D) v
+  rw [hin_eq] at hb2
+  have hsull : 2 * r ≤ (outBall (revAdj D) 2 v).card := by omega
+  refine ⟨⟨v, hsull⟩, ?_⟩
+  have h1out : outN D v ⊆ outBall D 1 v := fun u hu =>
+    Finset.mem_filter.mpr ⟨Finset.mem_univ _, 1, le_rfl, le_rfl, ⟨u, mem_outN.mp hu, rfl⟩⟩
+  have hfree12 : IsQFree D (1 + 2) := hfree
+  have hdisj := disjoint_outBall_revOutBall (a := 1) (b := 2) hfree12 v
+  have hsub : outBall D 1 v ∪ outBall (revAdj D) 2 v ⊆ Finset.univ.erase v := by
+    intro u hu
+    refine Finset.mem_erase.mpr ⟨?_, Finset.mem_univ _⟩
+    rintro rfl
+    rcases Finset.mem_union.mp hu with h | h
+    · exact not_mem_outBall_self (by decide : 1 ≤ 3) hfree u h
+    · exact not_mem_outBall_self (by decide : 2 ≤ 3) (isQFree_revAdj hfree) u h
+  have hc := Finset.card_le_card hsub
+  rw [Finset.card_union_of_disjoint hdisj, Finset.card_erase_of_mem (Finset.mem_univ _),
+      Finset.card_univ, Fintype.card_fin] at hc
+  have h1c := Finset.card_le_card h1out
+  rw [hreg v] at h1c
+  omega
+
+/-- **Master Conjecture Q (`mquad ≥ 0`) on Every Weak-Order Tournament:**
+    For every finite tournament `T` partitioned into a transitive ordering of nonempty
+    3-cycle-covered strong components `comp : V → Fin m`, and every nonnegative weight `w ≥ 0`,
+    `0 ≤ mquad T w` via Cauchy–Schwarz + skew-symmetry reduction to `Mquad_transitive_tournament`. -/
+theorem Mquad_weak_order_tournament {V : Type*} [Fintype V] [DecidableEq V] {m : ℕ}
+    (T : V → V → Prop) [DecidableRel T]
+    (hori : OAI.SeymourSecondNeighborhood.IsOriented T)
+    (htourn : ∀ u v : V, u ≠ v → T u v ∨ T v u)
+    (comp : V → Fin m) (hsurj : Function.Surjective comp)
+    (hord : ∀ u v : V, comp u < comp v → T u v)
+    (htri : ∀ u v : V, comp u = comp v → T u v → ∃ z : V, T v z ∧ T z u)
+    (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) :
+    0 ≤ mquad T w := by
+  classical
+  let C : Fin m → Finset V := fun a => Finset.univ.filter (fun v => comp v = a)
+  let W : Fin m → ℝ := fun a => ∑ v ∈ C a, w v
+  have hW_nonneg : ∀ a, 0 ≤ W a := fun a => Finset.sum_nonneg fun v _ => hw v
+  have hcomp_le_of_T : ∀ {u v : V}, T u v → comp u ≤ comp v := by
+    intro u v huv
+    by_contra hlt
+    exact hori.asymmetric huv (hord v u (lt_of_not_ge hlt))
+  -- Step 1: exact cross-block reduction of `2 wᵀ(N₂ - A) w`.
+  have hpair : ∀ u v : V,
+      ((if v ∈ exactSecondN T u then (1 : ℝ) else 0) +
+       (if u ∈ exactSecondN T v then (1 : ℝ) else 0) -
+       (if T u v then (1 : ℝ) else 0) -
+       (if T v u then (1 : ℝ) else 0)) =
+      if comp u < comp v then (-1 : ℝ) else if comp v < comp u then (-1 : ℝ) else 0 := by
+    intro u v
+    rcases lt_trichotomy (comp u) (comp v) with hlt | heq | hgt
+    · have huv : T u v := hord u v hlt
+      have hvu : ¬ T v u := fun h => hori.asymmetric huv h
+      have hnot1 : v ∉ exactSecondN T u := fun h => (mem_exactSecondN.mp h).2.1 huv
+      have hnot2 : u ∉ exactSecondN T v := by
+        intro h
+        obtain ⟨_, _, z, hvz, hzu⟩ := mem_exactSecondN.mp h
+        have h1 := hcomp_le_of_T hvz
+        have h2 := hcomp_le_of_T hzu
+        exact absurd (lt_of_lt_of_le hlt h1) (not_lt.mpr h2)
+      simp only [hlt, huv, hvu, hnot1, hnot2, ↓reduceIte]; ring
+    · have h1 : ¬ comp u < comp v := by rw [heq]; exact lt_irrefl _
+      have h2 : ¬ comp v < comp u := by rw [heq]; exact lt_irrefl _
+      by_cases huv_eq : u = v
+      · subst huv_eq
+        have hnoT : ¬ T u u := hori.loopless u
+        have hnoN2 : u ∉ exactSecondN T u := fun h => (mem_exactSecondN.mp h).1 rfl
+        simp only [h1, hnoT, hnoN2, ↓reduceIte]; ring
+      · rcases htourn u v huv_eq with huv | hvu
+        · have hnotvu : ¬ T v u := fun h => hori.asymmetric huv h
+          have hnot1 : v ∉ exactSecondN T u := fun h => (mem_exactSecondN.mp h).2.1 huv
+          obtain ⟨z, hvz, hzu⟩ := htri u v heq huv
+          have hmem2 : u ∈ exactSecondN T v := mem_exactSecondN.mpr ⟨huv_eq, hnotvu, z, hvz, hzu⟩
+          simp only [h1, h2, huv, hnotvu, hnot1, hmem2, ↓reduceIte]; ring
+        · have hnotuv : ¬ T u v := fun h => hori.asymmetric hvu h
+          have hnot2 : u ∉ exactSecondN T v := fun h => (mem_exactSecondN.mp h).2.1 hvu
+          obtain ⟨z, huz, hzv⟩ := htri v u heq.symm hvu
+          have hmem1 : v ∈ exactSecondN T u :=
+            mem_exactSecondN.mpr ⟨Ne.symm huv_eq, hnotuv, z, huz, hzv⟩
+          simp only [h1, h2, hvu, hnotuv, hnot2, hmem1, ↓reduceIte]; ring
+    · have hvu : T v u := hord v u hgt
+      have huv : ¬ T u v := fun h => hori.asymmetric hvu h
+      have hnot2 : u ∉ exactSecondN T v := fun h => (mem_exactSecondN.mp h).2.1 hvu
+      have hnot1 : v ∉ exactSecondN T u := by
+        intro h
+        obtain ⟨_, _, z, huz, hzv⟩ := mem_exactSecondN.mp h
+        have h1 := hcomp_le_of_T huz
+        have h2 := hcomp_le_of_T hzv
+        exact absurd (lt_of_lt_of_le hgt h1) (not_lt.mpr h2)
+      have hnotlt : ¬ comp u < comp v := not_lt.mpr hgt.le
+      simp only [hnotlt, hgt, hvu, huv, hnot1, hnot2, ↓reduceIte]; ring
+  have hlin_part :
+      2 * (∑ u : V, ∑ v ∈ exactSecondN T u, w u * w v) -
+      2 * (∑ u : V, ∑ v ∈ outN T u, w u * w v) =
+      -(2 * ∑ a : Fin m, ∑ b : Fin m, if a < b then W a * W b else 0) := by
+    have hN2_sym : 2 * (∑ u : V, ∑ v ∈ exactSecondN T u, w u * w v) =
+        ∑ u : V, ∑ v : V,
+          ((if v ∈ exactSecondN T u then (1 : ℝ) else 0) +
+           (if u ∈ exactSecondN T v then (1 : ℝ) else 0)) * (w u * w v) := by
+      have h1 : (∑ u : V, ∑ v ∈ exactSecondN T u, w u * w v) =
+          ∑ u : V, ∑ v : V, (if v ∈ exactSecondN T u then (1 : ℝ) else 0) * (w u * w v) := by
+        refine Finset.sum_congr rfl fun u _ => ?_
+        have hf : (∑ v ∈ exactSecondN T u, w u * w v) =
+            ∑ v : V, if v ∈ exactSecondN T u then w u * w v else 0 := by
+          rw [← Finset.sum_filter]
+          refine Finset.sum_congr ?_ (fun _ _ => rfl); ext x; simp
+        rw [hf]; refine Finset.sum_congr rfl fun v _ => by split_ifs <;> ring
+      have h2 : (∑ u : V, ∑ v : V, (if v ∈ exactSecondN T u then (1 : ℝ) else 0) * (w u * w v)) =
+          ∑ u : V, ∑ v : V, (if u ∈ exactSecondN T v then (1 : ℝ) else 0) * (w u * w v) := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => by ring
+      rw [h1, two_mul]; conv_lhs => arg 2; rw [h2]
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun u _ => ?_
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun v _ => by ring
+    have hA_sym : 2 * (∑ u : V, ∑ v ∈ outN T u, w u * w v) =
+        ∑ u : V, ∑ v : V,
+          ((if T u v then (1 : ℝ) else 0) + (if T v u then (1 : ℝ) else 0)) * (w u * w v) := by
+      have h1 : (∑ u : V, ∑ v ∈ outN T u, w u * w v) =
+          ∑ u : V, ∑ v : V, (if T u v then (1 : ℝ) else 0) * (w u * w v) := by
+        refine Finset.sum_congr rfl fun u _ => ?_
+        simp only [outN, Finset.sum_filter]
+        refine Finset.sum_congr rfl fun v _ => by split_ifs <;> ring
+      have h2 : (∑ u : V, ∑ v : V, (if T u v then (1 : ℝ) else 0) * (w u * w v)) =
+          ∑ u : V, ∑ v : V, (if T v u then (1 : ℝ) else 0) * (w u * w v) := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => by ring
+      rw [h1, two_mul]; conv_lhs => arg 2; rw [h2]
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun u _ => ?_
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun v _ => by ring
+    have hcomb : 2 * (∑ u : V, ∑ v ∈ exactSecondN T u, w u * w v) -
+        2 * (∑ u : V, ∑ v ∈ outN T u, w u * w v) =
+        ∑ u : V, ∑ v : V,
+          (if comp u < comp v then (-1 : ℝ) else if comp v < comp u then (-1 : ℝ) else 0) *
+            (w u * w v) := by
+      rw [hN2_sym, hA_sym, ← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun u _ => ?_
+      rw [← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun v _ => ?_
+      rw [← sub_mul, ← hpair u v]; ring
+    rw [hcomb]
+    have hfib : (∑ u : V, ∑ v : V,
+        (if comp u < comp v then (-1 : ℝ) else if comp v < comp u then (-1 : ℝ) else 0) *
+          (w u * w v)) =
+        ∑ a : Fin m, ∑ b : Fin m,
+          (if a < b then (-1 : ℝ) else if b < a then (-1 : ℝ) else 0) * (W a * W b) := by
+      have houter : ∀ f : V → ℝ, (∑ u : V, f u) = ∑ a : Fin m, ∑ u ∈ C a, f u := fun f =>
+        (Finset.sum_fiberwise_of_maps_to (g := comp) (t := Finset.univ)
+          (fun _ _ => Finset.mem_univ _) f).symm
+      rw [houter]
+      refine Finset.sum_congr rfl fun a _ => ?_
+      simp_rw [houter (f := fun v => _)]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun b _ => ?_
+      have hinner : ∀ u ∈ C a, ∀ v ∈ C b,
+          (if comp u < comp v then (-1 : ℝ) else if comp v < comp u then (-1 : ℝ) else 0) *
+            (w u * w v) =
+          (if a < b then (-1 : ℝ) else if b < a then (-1 : ℝ) else 0) * (w u * w v) := by
+        intro u hu v hv
+        rw [(Finset.mem_filter.mp hu).2, (Finset.mem_filter.mp hv).2]
+      calc (∑ u ∈ C a, ∑ v ∈ C b,
+              (if comp u < comp v then (-1 : ℝ) else if comp v < comp u then (-1 : ℝ) else 0) *
+                (w u * w v))
+          = ∑ u ∈ C a, ∑ v ∈ C b,
+              (if a < b then (-1 : ℝ) else if b < a then (-1 : ℝ) else 0) * (w u * w v) :=
+            Finset.sum_congr rfl fun u hu => Finset.sum_congr rfl fun v hv => hinner u hu v hv
+        _ = (if a < b then (-1 : ℝ) else if b < a then (-1 : ℝ) else 0) * (W a * W b) := by
+            dsimp [W]
+            rw [Finset.sum_mul, Finset.mul_sum]
+            refine Finset.sum_congr rfl fun u _ => ?_
+            rw [Finset.mul_sum, Finset.mul_sum]
+    rw [hfib]
+    have hsym : (∑ a : Fin m, ∑ b : Fin m, if a < b then W a * W b else 0) =
+        ∑ a : Fin m, ∑ b : Fin m, if b < a then W a * W b else 0 := by
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by split_ifs <;> ring
+    have h2W : -(2 * ∑ a : Fin m, ∑ b : Fin m, if a < b then W a * W b else 0) =
+        -(∑ a : Fin m, ∑ b : Fin m, if a < b then W a * W b else 0) -
+         (∑ a : Fin m, ∑ b : Fin m, if b < a then W a * W b else 0) := by linarith
+    rw [h2W, ← Finset.sum_neg_distrib, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [← Finset.sum_neg_distrib, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun b _ => ?_
+    rcases lt_trichotomy a b with h | rfl | h
+    · simp [h, not_lt.mpr h.le]
+    · simp
+    · simp [h, not_lt.mpr h.le]
+  -- Step 2: per-component Cauchy–Schwarz lower bound `T_a² ≤ ∑_{v ∈ C a} s(v)²`.
+  let s : V → ℝ := fun v => (∑ y ∈ outN T v, w y) - (∑ x ∈ inN T v, w x)
+  let Tscore : Fin m → ℝ := fun a =>
+    (∑ b : Fin m, if a < b then W b else 0) - (∑ b : Fin m, if b < a then W b else 0)
+  have hcomp_sq : ∀ a : Fin m, (Tscore a) ^ 2 ≤ ∑ v ∈ C a, (s v) ^ 2 := by
+    intro a
+    have hs_decomp : ∀ v ∈ C a,
+        s v = Tscore a +
+          ((∑ y ∈ C a, if T v y then w y else 0) - (∑ x ∈ C a, if T x v then w x else 0)) := by
+      intro v hv
+      have hva : comp v = a := (Finset.mem_filter.mp hv).2
+      have hfibV : ∀ f : V → ℝ, (∑ y : V, f y) = ∑ b : Fin m, ∑ y ∈ C b, f y := fun f =>
+        (Finset.sum_fiberwise_of_maps_to (g := comp) (t := Finset.univ)
+          (fun _ _ => Finset.mem_univ _) f).symm
+      have hout : (∑ y ∈ outN T v, w y) =
+          (∑ b : Fin m, if a < b then W b else 0) + (∑ y ∈ C a, if T v y then w y else 0) := by
+        simp only [outN, Finset.sum_filter]
+        rw [hfibV]
+        have hpart : ∀ b : Fin m, (∑ y ∈ C b, if T v y then w y else 0) =
+            (if a < b then W b else 0) +
+              (if b = a then ∑ y ∈ C a, if T v y then w y else 0 else 0) := by
+          intro b
+          rcases lt_trichotomy a b with hab | rfl | hba
+          · have hne : b ≠ a := hab.ne'
+            simp only [hab, hne, ↓reduceIte, add_zero]
+            refine Finset.sum_congr rfl fun y hy => ?_
+            have hyv : T v y := hord v y (by rw [hva, (Finset.mem_filter.mp hy).2]; exact hab)
+            simp [hyv]
+          · simp
+          · have hnot : ¬ a < b := not_lt.mpr hba.le
+            have hne : b ≠ a := hba.ne
+            simp only [hnot, hne, ↓reduceIte, add_zero]
+            apply Finset.sum_eq_zero
+            intro y hy
+            have hyT : ¬ T v y := fun h =>
+              hori.asymmetric h (hord y v (by rw [hva, (Finset.mem_filter.mp hy).2]; exact hba))
+            simp [hyT]
+        rw [Finset.sum_congr rfl (fun b _ => hpart b), Finset.sum_add_distrib]
+        congr 1
+        rw [Finset.sum_eq_single a]
+        · simp
+        · intro b _ hba; simp [hba]
+        · intro ha; exact absurd (Finset.mem_univ a) ha
+      have hin : (∑ x ∈ inN T v, w x) =
+          (∑ b : Fin m, if b < a then W b else 0) + (∑ x ∈ C a, if T x v then w x else 0) := by
+        simp only [inN, Finset.sum_filter]
+        rw [hfibV]
+        have hpart : ∀ b : Fin m, (∑ x ∈ C b, if T x v then w x else 0) =
+            (if b < a then W b else 0) +
+              (if b = a then ∑ x ∈ C a, if T x v then w x else 0 else 0) := by
+          intro b
+          rcases lt_trichotomy b a with hba | rfl | hab
+          · have hne : b ≠ a := hba.ne
+            simp only [hba, hne, ↓reduceIte, add_zero]
+            refine Finset.sum_congr rfl fun x hx => ?_
+            have hxv : T x v := hord x v (by rw [hva, (Finset.mem_filter.mp hx).2]; exact hba)
+            simp [hxv]
+          · simp
+          · have hnot : ¬ b < a := not_lt.mpr hab.le
+            have hne : b ≠ a := hab.ne'
+            simp only [hnot, hne, ↓reduceIte, add_zero]
+            apply Finset.sum_eq_zero
+            intro x hx
+            have hxT : ¬ T x v := fun h =>
+              hori.asymmetric h (hord v x (by rw [hva, (Finset.mem_filter.mp hx).2]; exact hab))
+            simp [hxT]
+        rw [Finset.sum_congr rfl (fun b _ => hpart b), Finset.sum_add_distrib]
+        congr 1
+        rw [Finset.sum_eq_single a]
+        · simp
+        · intro b _ hba; simp [hba]
+        · intro ha; exact absurd (Finset.mem_univ a) ha
+      dsimp [s, Tscore]
+      linarith
+    rcases eq_or_lt_of_le (hW_nonneg a) with hW0 | hWpos
+    · obtain ⟨v0, hv0⟩ := hsurj a
+      have hv0C : v0 ∈ C a := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hv0⟩
+      have hw0 : ∀ y ∈ C a, w y = 0 := fun y hy =>
+        (Finset.sum_eq_zero_iff_of_nonneg (fun z _ => hw z)).mp hW0.symm y hy
+      have hsv0 : s v0 = Tscore a := by
+        rw [hs_decomp v0 hv0C]
+        have hz1 : (∑ y ∈ C a, if T v0 y then w y else 0) = 0 :=
+          Finset.sum_eq_zero fun y hy => by simp [hw0 y hy]
+        have hz2 : (∑ x ∈ C a, if T x v0 then w x else 0) = 0 :=
+          Finset.sum_eq_zero fun x hx => by simp [hw0 x hx]
+        rw [hz1, hz2]; ring
+      rw [← hsv0]
+      exact Finset.single_le_sum (fun v _ => sq_nonneg (s v)) hv0C
+    · have hskew : (∑ v ∈ C a, w v *
+          ((∑ y ∈ C a, if T v y then w y else 0) - (∑ x ∈ C a, if T x v then w x else 0))) = 0 := by
+        have h1 : (∑ v ∈ C a, ∑ y ∈ C a, if T v y then w v * w y else 0) =
+            ∑ v ∈ C a, ∑ x ∈ C a, if T x v then w v * w x else 0 := by
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun v _ => Finset.sum_congr rfl fun y _ => by
+            split_ifs <;> ring
+        have h2 : (∑ v ∈ C a, w v * ((∑ y ∈ C a, if T v y then w y else 0) -
+            (∑ x ∈ C a, if T x v then w x else 0))) =
+            (∑ v ∈ C a, ∑ y ∈ C a, if T v y then w v * w y else 0) -
+            (∑ v ∈ C a, ∑ x ∈ C a, if T x v then w v * w x else 0) := by
+          simp_rw [mul_sub, Finset.sum_sub_distrib, Finset.mul_sum, mul_ite, mul_zero]
+        rw [h2, h1, sub_self]
+      have hws : (∑ v ∈ C a, w v * s v) = W a * Tscore a := by
+        calc (∑ v ∈ C a, w v * s v)
+            = ∑ v ∈ C a, (w v * Tscore a + w v *
+                ((∑ y ∈ C a, if T v y then w y else 0) -
+                 (∑ x ∈ C a, if T x v then w x else 0))) := by
+              refine Finset.sum_congr rfl fun v hv => by rw [hs_decomp v hv, mul_add]
+          _ = (∑ v ∈ C a, w v * Tscore a) + 0 := by rw [Finset.sum_add_distrib, hskew]
+          _ = W a * Tscore a := by rw [add_zero, ← Finset.sum_mul]
+      have hcs := Finset.sum_mul_sq_le_sq_mul_sq (C a) w s
+      rw [hws] at hcs
+      have hsq_le : (∑ v ∈ C a, (w v) ^ 2) ≤ (W a) ^ 2 := by
+        dsimp [W]
+        rw [sq, Finset.sum_mul]
+        refine Finset.sum_le_sum fun v hv => ?_
+        rw [sq, Finset.mul_sum]
+        exact Finset.single_le_sum (fun y _ => mul_nonneg (hw v) (hw y)) hv
+      have hmul_le : (W a) ^ 2 * (Tscore a) ^ 2 ≤ (W a) ^ 2 * ∑ v ∈ C a, (s v) ^ 2 := by
+        calc (W a) ^ 2 * (Tscore a) ^ 2
+            = (W a * Tscore a) ^ 2 := by ring
+          _ ≤ (∑ v ∈ C a, (w v) ^ 2) * (∑ v ∈ C a, (s v) ^ 2) := hcs
+          _ ≤ (W a) ^ 2 * (∑ v ∈ C a, (s v) ^ 2) :=
+              mul_le_mul_of_nonneg_right hsq_le (Finset.sum_nonneg fun v _ => sq_nonneg _)
+      exact le_of_mul_le_mul_left hmul_le (sq_pos_of_pos hWpos)
+  -- Step 3: combine with `Mquad_transitive_tournament`.
+  have hsum_sq : (∑ a : Fin m, (Tscore a) ^ 2) ≤ ∑ v : V, (s v) ^ 2 := by
+    calc (∑ a : Fin m, (Tscore a) ^ 2)
+        ≤ ∑ a : Fin m, ∑ v ∈ C a, (s v) ^ 2 := Finset.sum_le_sum fun a _ => hcomp_sq a
+      _ = ∑ v : V, (s v) ^ 2 :=
+          Finset.sum_fiberwise_of_maps_to (g := comp) (t := Finset.univ)
+            (fun _ _ => Finset.mem_univ _) (fun v => (s v) ^ 2)
+  have htrans := Mquad_transitive_tournament m W
+  have htrans_nonneg : 0 ≤ (∑ a : Fin m, (Tscore a) ^ 2) -
+      2 * (∑ a : Fin m, ∑ b : Fin m, if a < b then W a * W b else 0) := by
+    rw [htrans]
+    exact Finset.sum_nonneg fun r _ => sq_nonneg _
+  unfold mquad
+  change 0 ≤ (2 * (∑ u : V, ∑ v ∈ exactSecondN T u, w u * w v) -
+      2 * (∑ u : V, ∑ v ∈ outN T u, w u * w v)) + ∑ v : V, (s v) ^ 2
+  rw [hlin_part]
+  linarith
+
+/-- **Exact Hereditarity / Support Monotonicity of Master Conjecture Q (`mquad`):**
+    If `w ≥ 0` vanishes outside `S`, then `mquad` on the induced digraph `D[S]` is `≤ mquad D w`.
+    Hence any minimum-order counterexample to `mquad ≥ 0` has strictly positive weights everywhere. -/
+theorem Mquad_support_monotone {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D]
+    (S : Finset V) (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) (hsupp : ∀ v, v ∉ S → w v = 0) :
+    mquad (fun u v : {x // x ∈ S} => D u.1 v.1) (fun u => w u.1) ≤ mquad D w := by
+  classical
+  let Ds : {x // x ∈ S} → {x // x ∈ S} → Prop := fun u v => D u.1 v.1
+  let ws : {x // x ∈ S} → ℝ := fun u => w u.1
+  have hsum_sub : ∀ f : V → ℝ, (∀ v, v ∉ S → f v = 0) →
+      (∑ u : {x // x ∈ S}, f u.1) = ∑ v : V, f v := by
+    intro f hf
+    rw [Finset.univ_eq_attach, Finset.sum_attach (s := S) (f := f)]
+    refine Finset.sum_subset (Finset.subset_univ S) ?_
+    intro v _ hvS
+    exact hf v hvS
+  have hA_eq : (∑ u : {x // x ∈ S}, ∑ v ∈ outN Ds u, ws u * ws v) =
+      ∑ u : V, ∑ v ∈ outN D u, w u * w v := by
+    simp only [outN, Finset.sum_filter, Ds, ws]
+    calc (∑ u : {x // x ∈ S}, ∑ v : {x // x ∈ S}, if D u.1 v.1 then w u.1 * w v.1 else 0)
+        = ∑ u : {x // x ∈ S}, ∑ v : V, if D u.1 v then w u.1 * w v else 0 :=
+          Finset.sum_congr rfl fun u _ =>
+            hsum_sub (fun v => if D u.1 v then w u.1 * w v else 0) (fun v hv => by simp [hsupp v hv])
+      _ = ∑ u : V, ∑ v : V, if D u v then w u * w v else 0 :=
+          hsum_sub (fun u => ∑ v : V, if D u v then w u * w v else 0) (fun u hu =>
+            Finset.sum_eq_zero fun v _ => by simp [hsupp u hu])
+  have hN2_le : (∑ u : {x // x ∈ S}, ∑ z ∈ exactSecondN Ds u, ws u * ws z) ≤
+      ∑ u : V, ∑ z ∈ exactSecondN D u, w u * w z := by
+    have h1 : ∀ u : {x // x ∈ S},
+        (∑ z ∈ exactSecondN Ds u, ws u * ws z) ≤ ∑ z ∈ exactSecondN D u.1, w u.1 * w z := by
+      intro u
+      have hfilt1 : (∑ z ∈ exactSecondN Ds u, ws u * ws z) =
+          ∑ z : {x // x ∈ S}, if z ∈ exactSecondN Ds u then w u.1 * w z.1 else 0 := by
+        rw [← Finset.sum_filter]
+        refine Finset.sum_congr ?_ (fun _ _ => rfl); ext z; simp
+      have hfilt2 : (∑ z ∈ exactSecondN D u.1, w u.1 * w z) =
+          ∑ z : V, if z ∈ exactSecondN D u.1 then w u.1 * w z else 0 := by
+        rw [← Finset.sum_filter]
+        refine Finset.sum_congr ?_ (fun _ _ => rfl); ext z; simp
+      rw [hfilt1, hfilt2, ← hsum_sub (fun z => if z ∈ exactSecondN D u.1 then w u.1 * w z else 0)
+          (fun z hz => by simp [hsupp z hz])]
+      refine Finset.sum_le_sum fun z _ => ?_
+      by_cases hzs : z ∈ exactSecondN Ds u
+      · obtain ⟨hne, hnot, m, hum, hmz⟩ := mem_exactSecondN.mp hzs
+        have hzd : z.1 ∈ exactSecondN D u.1 :=
+          mem_exactSecondN.mpr ⟨fun h => hne (Subtype.ext h), hnot, m.1, hum, hmz⟩
+        simp [hzs, hzd]
+      · simp only [hzs, ↓reduceIte]
+        split_ifs
+        · exact mul_nonneg (hw u.1) (hw z.1)
+        · exact le_rfl
+    calc (∑ u : {x // x ∈ S}, ∑ z ∈ exactSecondN Ds u, ws u * ws z)
+        ≤ ∑ u : {x // x ∈ S}, ∑ z ∈ exactSecondN D u.1, w u.1 * w z :=
+          Finset.sum_le_sum fun u _ => h1 u
+      _ = ∑ u : V, ∑ z ∈ exactSecondN D u, w u * w z :=
+          hsum_sub (fun u => ∑ z ∈ exactSecondN D u, w u * w z) (fun u hu =>
+            Finset.sum_eq_zero fun z _ => by simp [hsupp u hu])
+  have hsq_le : (∑ v : {x // x ∈ S}, ((∑ y ∈ outN Ds v, ws y) - (∑ x ∈ inN Ds v, ws x)) ^ 2) ≤
+      ∑ v : V, ((∑ y ∈ outN D v, w y) - (∑ x ∈ inN D v, w x)) ^ 2 := by
+    have hdeg_eq : ∀ v : {x // x ∈ S},
+        ((∑ y ∈ outN Ds v, ws y) - (∑ x ∈ inN Ds v, ws x)) ^ 2 =
+          ((∑ y ∈ outN D v.1, w y) - (∑ x ∈ inN D v.1, w x)) ^ 2 := by
+      intro v
+      have hout : (∑ y ∈ outN Ds v, ws y) = ∑ y ∈ outN D v.1, w y := by
+        simp only [outN, Finset.sum_filter, Ds, ws]
+        exact hsum_sub (fun y => if D v.1 y then w y else 0) (fun y hy => by simp [hsupp y hy])
+      have hin : (∑ x ∈ inN Ds v, ws x) = ∑ x ∈ inN D v.1, w x := by
+        simp only [inN, Finset.sum_filter, Ds, ws]
+        exact hsum_sub (fun x => if D x v.1 then w x else 0) (fun x hx => by simp [hsupp x hx])
+      rw [hout, hin]
+    simp_rw [hdeg_eq]
+    rw [Finset.univ_eq_attach,
+        Finset.sum_attach (s := S) (f := fun v => ((∑ y ∈ outN D v, w y) - (∑ x ∈ inN D v, w x)) ^ 2)]
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ S) (fun _ _ _ => sq_nonneg _)
+  unfold mquad
+  change 2 * (∑ u : {x // x ∈ S}, ∑ v ∈ exactSecondN Ds u, ws u * ws v) -
+      2 * (∑ u : {x // x ∈ S}, ∑ v ∈ outN Ds u, ws u * ws v) +
+      (∑ v : {x // x ∈ S}, ((∑ y ∈ outN Ds v, ws y) - (∑ x ∈ inN Ds v, ws x)) ^ 2) ≤ _
+  linarith
+
+/-- **Exact Literal `CH(3)` Bridge from Scale-Invariant Ratio-Tilt Sullivan-2 (`sup_β`):**
+    If any nonnegative weighting `p ≥ 0` (not identically zero — e.g. `p v = (d⁻(v)/d⁺(v))^β`)
+    gives nonnegative average of `|B₂⁻(v)| - 2|N⁺(v)|` on a least literal `CH(3)` counterexample,
+    then `False`. -/
+theorem LeastLiteralCHCounterexample.false_of_weighted_sullivan2_q3 {r n : ℕ}
+    (O : LeastLiteralCHCounterexample 3 r n)
+    (p : Fin n → ℝ) (hp : ∀ v, 0 ≤ p v) (hp_pos : 0 < ∑ v : Fin n, p v)
+    (havg : 0 ≤ ∑ v : Fin n, p v *
+      (((outBall (revAdj O.adj) 2 v).card : ℝ) - 2 * ((outN O.adj v).card : ℝ))) :
+    False := by
+  refine O.false_of_sullivan2_q3 ?_
+  by_contra hall
+  push Not at hall
+  have hlt_all : ∀ v : Fin n,
+      (((outBall (revAdj O.adj) 2 v).card : ℝ) - 2 * ((outN O.adj v).card : ℝ)) < 0 := by
+    intro v
+    have hc : ((outBall (revAdj O.adj) 2 v).card : ℝ) < ((2 * (outN O.adj v).card : ℕ) : ℝ) :=
+      Nat.cast_lt.mpr (hall v)
+    push_cast at hc
+    linarith
+  obtain ⟨v0, _, hv0⟩ := Finset.exists_ne_zero_of_sum_ne_zero (ne_of_gt hp_pos)
+  have hlt_sum : (∑ v : Fin n, p v *
+      (((outBall (revAdj O.adj) 2 v).card : ℝ) - 2 * ((outN O.adj v).card : ℝ))) < 0 := by
+    refine (Finset.sum_lt_sum (s := Finset.univ)
+      (f := fun v => p v *
+        (((outBall (revAdj O.adj) 2 v).card : ℝ) - 2 * ((outN O.adj v).card : ℝ)))
+      (g := fun _ => (0 : ℝ))
+      (fun v _ => mul_nonpos_of_nonneg_of_nonpos (hp v) (hlt_all v).le)
+      ⟨v0, Finset.mem_univ v0, mul_neg_of_pos_of_neg
+        (lt_of_le_of_ne (hp v0) (Ne.symm hv0)) (hlt_all v0)⟩).trans_eq (by simp)
+  linarith
+
+/-- **Exact Literal `CH(3)` Bridge from Scale-Invariant Ratio-Tilt `M3_sym` (`sup_β`):** -/
+theorem LeastLiteralCHCounterexample.false_of_weighted_sym3_q3 {r n : ℕ}
+    (O : LeastLiteralCHCounterexample 3 r n)
+    (p : Fin n → ℝ) (hp : ∀ v, 0 ≤ p v) (hp_pos : 0 < ∑ v : Fin n, p v)
+    (havg : 0 ≤ ∑ v : Fin n, p v *
+      (((outBall O.adj 2 v).card : ℝ) + ((outBall (revAdj O.adj) 2 v).card : ℝ) +
+       ((outN O.adj v).card : ℝ) + ((inN O.adj v).card : ℝ) - 6 * ((outN O.adj v).card : ℝ))) :
+    False := by
+  refine O.false_of_sym3_q3 ?_
+  by_contra hall
+  push Not at hall
+  have hlt_all : ∀ v : Fin n,
+      (((outBall O.adj 2 v).card : ℝ) + ((outBall (revAdj O.adj) 2 v).card : ℝ) +
+       ((outN O.adj v).card : ℝ) + ((inN O.adj v).card : ℝ) - 6 * ((outN O.adj v).card : ℝ)) < 0 := by
+    intro v
+    have hc : (((outBall O.adj 2 v).card + (outBall (revAdj O.adj) 2 v).card +
+        (outN O.adj v).card + (inN O.adj v).card : ℕ) : ℝ) < ((6 * (outN O.adj v).card : ℕ) : ℝ) :=
+      Nat.cast_lt.mpr (hall v)
+    push_cast at hc
+    linarith
+  obtain ⟨v0, _, hv0⟩ := Finset.exists_ne_zero_of_sum_ne_zero (ne_of_gt hp_pos)
+  have hlt_sum : (∑ v : Fin n, p v *
+      (((outBall O.adj 2 v).card : ℝ) + ((outBall (revAdj O.adj) 2 v).card : ℝ) +
+       ((outN O.adj v).card : ℝ) + ((inN O.adj v).card : ℝ) - 6 * ((outN O.adj v).card : ℝ))) < 0 := by
+    refine (Finset.sum_lt_sum (s := Finset.univ)
+      (f := fun v => p v *
+        (((outBall O.adj 2 v).card : ℝ) + ((outBall (revAdj O.adj) 2 v).card : ℝ) +
+         ((outN O.adj v).card : ℝ) + ((inN O.adj v).card : ℝ) - 6 * ((outN O.adj v).card : ℝ)))
+      (g := fun _ => (0 : ℝ))
+      (fun v _ => mul_nonpos_of_nonneg_of_nonpos (hp v) (hlt_all v).le)
+      ⟨v0, Finset.mem_univ v0, mul_neg_of_pos_of_neg
+        (lt_of_le_of_ne (hp v0) (Ne.symm hv0)) (hlt_all v0)⟩).trans_eq (by simp)
+  linarith
+
+/-- **Exact Literal `CH(4)` Bridge from Scale-Invariant Ratio-Tilt `M4_sym` (`sup_β`):** -/
+theorem LeastLiteralCHCounterexample.false_of_weighted_sym4_q4 {r n : ℕ}
+    (O : LeastLiteralCHCounterexample 4 r n)
+    (p : Fin n → ℝ) (hp : ∀ v, 0 ≤ p v) (hp_pos : 0 < ∑ v : Fin n, p v)
+    (havg : 0 ≤ ∑ v : Fin n, p v *
+      (((outBall O.adj 2 v).card : ℝ) + ((outBall (revAdj O.adj) 2 v).card : ℝ) -
+       4 * ((outN O.adj v).card : ℝ))) :
+    False := by
+  refine O.false_of_sym4_q4 ?_
+  by_contra hall
+  push Not at hall
+  have hlt_all : ∀ v : Fin n,
+      (((outBall O.adj 2 v).card : ℝ) + ((outBall (revAdj O.adj) 2 v).card : ℝ) -
+       4 * ((outN O.adj v).card : ℝ)) < 0 := by
+    intro v
+    have hc : (((outBall O.adj 2 v).card + (outBall (revAdj O.adj) 2 v).card : ℕ) : ℝ) <
+        ((4 * (outN O.adj v).card : ℕ) : ℝ) := Nat.cast_lt.mpr (hall v)
+    push_cast at hc
+    linarith
+  obtain ⟨v0, _, hv0⟩ := Finset.exists_ne_zero_of_sum_ne_zero (ne_of_gt hp_pos)
+  have hlt_sum : (∑ v : Fin n, p v *
+      (((outBall O.adj 2 v).card : ℝ) + ((outBall (revAdj O.adj) 2 v).card : ℝ) -
+       4 * ((outN O.adj v).card : ℝ))) < 0 := by
+    refine (Finset.sum_lt_sum (s := Finset.univ)
+      (f := fun v => p v *
+        (((outBall O.adj 2 v).card : ℝ) + ((outBall (revAdj O.adj) 2 v).card : ℝ) -
+         4 * ((outN O.adj v).card : ℝ)))
+      (g := fun _ => (0 : ℝ))
+      (fun v _ => mul_nonpos_of_nonneg_of_nonpos (hp v) (hlt_all v).le)
+      ⟨v0, Finset.mem_univ v0, mul_neg_of_pos_of_neg
+        (lt_of_le_of_ne (hp v0) (Ne.symm hv0)) (hlt_all v0)⟩).trans_eq (by simp)
+  linarith
+
 end
 
 end
@@ -10080,3 +10998,63 @@ info: 'LeanCH.DirectCapstone.sullivan_and_sym_of_fisher_tournament' depends on a
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.sullivan_and_sym_of_fisher_tournament
+
+/--
+info: 'LeanCH.DirectCapstone.abelian_cayley_hall_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.abelian_cayley_hall_prime
+
+/--
+info: 'LeanCH.DirectCapstone.abelian_cayley_CH_allq_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.abelian_cayley_CH_allq_prime
+
+/--
+info: 'LeanCH.DirectCapstone.sullivan2_beta1_outRegular_no_transitive_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.sullivan2_beta1_outRegular_no_transitive_triangle
+
+/--
+info: 'LeanCH.DirectCapstone.sullivan2_beta2_outRegular_no_transitive_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.sullivan2_beta2_outRegular_no_transitive_triangle
+
+/--
+info: 'LeanCH.DirectCapstone.ch3_outRegular_no_transitive_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ch3_outRegular_no_transitive_triangle
+
+/--
+info: 'LeanCH.DirectCapstone.Mquad_weak_order_tournament' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Mquad_weak_order_tournament
+
+/--
+info: 'LeanCH.DirectCapstone.Mquad_support_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Mquad_support_monotone
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_weighted_sullivan2_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_weighted_sullivan2_q3
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_weighted_sym3_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_weighted_sym3_q3
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_weighted_sym4_q4' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_weighted_sym4_q4
