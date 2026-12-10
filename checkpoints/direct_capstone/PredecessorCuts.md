@@ -29,24 +29,6 @@ $$
 $$
 Indeed the parents in $J_t$ avoid $X_t^0$, and $X_t^0\ne\varnothing$ so their subfamily is proper. Its demand is at most $\nu(U_0\setminus X_t^0)=d-\rho^*_{M|U_0}(X_t^0)$. A parent $i\notin J_t$ is nonadjacent to $t$, since no parent sends to $T$. Maximality supplies $i\to x\to t$ with $x\in U_0$. For every strict common predecessor $w\in W\setminus P$ receiving from $t$, the four vertices $w,i,x,t$ form an induced directed square. Both diagonals are forced nonedges. Thus even a completely priced join leaves a separate demand on the allowable pairs inside $W$.
 
-## A single matching pays the middle predecessors in every exterior row
-
-Retain the original $U_0$ when pricing the matroid, set $d=\nu(U_0)$ and $\zeta=d-h(U_0)\ge0$, and fix **any** dual basis $R$ of $M|_{U_0}$. At most $\zeta$ heads of $T$ have to be omitted to match all other heads to distinct predecessors in $U_0\setminus R$. The omitted set $D_0$ is chosen once for the entire exterior.
-
-Indeed, for $J\subseteq T$ let $X=U_0\cap N^-(J)$ and $Y=U_0\setminus X$. If $Y\ne\varnothing$, then $\Gamma(Y)\subseteq\Gamma(U_0)\setminus J$, whereas $|\Gamma(Y)|\ge |Y|+r-\nu(Y)$. Subtraction gives
-$$
- |X|\ \ge\ |J|+\rho^*_{M|U_0}(X)-\zeta.
-$$
-Independence of $R$ prices $|R\cap X|$ by the dual rank. If $Y=\varnothing$, use $|U_0|\ge r$ and $|J|\le r-h(U_0)$ to get $|U_0|-d\ge |J|-\zeta$ as well. Hall with $\zeta$ extra universal predecessor slots gives the claimed matching. This is exact for every rank-connected full union, where $\zeta=0$.
-
-For $w\in W$, let $P_w=T\cap N^-(w)$, and let $a_w$ count the members of $R$ sending into $P_w$. Let $b_w$ count the heads of $M_w\setminus P_w$ plus the newly inherited heads in (2). Write $m_w$ for the number of nonneighbors of $w$ within $W$, excluding $w$. Then at $n=3r$ the following **internal indegree bound** holds simultaneously:
-$$
- d_W^-(w)\ \ge\ 1+2(e_w-r)+m_w+a_w+b_w-|P_w\cap D_0|.                  \tag{8}
-$$
-Each matched member of $P_w$ excludes its own distinct predecessor in $U_0\setminus R$ from the successors of $w$ by triangle-freeness. The $a_w$ roots exclude additional distinct heads of the same row. Thus the two union terms of (2) cost at least $2|P_w|+a_w+b_w-|P_w\cap D_0|$. Substitute $|P_w|=e_w-d_W^-(w)$, $c=2r-|W|$ and $d_W^+(w)+d_W^-(w)=|W|-1-m_w$. At $n<3r$ the right side increases by $3r-n$.
-
-In particular, when $\zeta=0$, every exterior source has indegree at most $r-1$ in the whole graph. If all exterior vertices are high, every source component is cyclic. In a source component of size $k$, proper-child CH in reverse gives a member for which the entire right side of (8) is at most $\lfloor(k-1)/3\rfloor$. Fragmentation costs the actual incidences of the single exceptional set $D_0$, which can be much less than charging $\zeta$ at every exterior vertex. These restrictions leave open the possibility of a cyclic exterior component or low exterior predecessors.
-
 ## Exact Hall cuts with every inherited predecessor
 
 Use $B$ for the last bank and $Z$ for the middle one in either version of (2). For each $b\in B$ choose a set $Y_b\subseteq Z\setminus M_b$ of additional heads it can afford. Put $l_b=[f_b+|Y_b|]_+$. A prospective arc $b\to c$ is eligible precisely when $P_b\subseteq M_c\cup Y_c$. Let $E_b$ consist of the unordered pairs $\{b,c\}$ eligible in this direction.
@@ -76,6 +58,37 @@ $$
  D(\varnothing)=0,\qquad D(S)=\min_{b\in S}\{\gamma_b(S)+D(S\setminus\{b\})\}. \tag{7}
 $$
 The actual newly inherited heads and the actual peel order witness this lower bound. On a subset $J\subseteq B$, the identical proof gives $D(J)\le\binom m2-\binom{m-|J|}2-\sum_{b\in J}[f_b]_+$. Missing pairs charged within $J$ and actual arcs sent from $J$ use distinct incident pairs. Equations (4)–(7) keep the entire predecessor union in the original bank inequality.
+
+## A single matching pays the middle predecessors in every exterior row
+
+Retain the original $U_0$ when pricing the matroid, set $d=\nu(U_0)$ and $\zeta=d-h(U_0)\ge0$, and fix **any** dual basis $R$ of $M|_{U_0}$. At most $\zeta$ heads of $T$ have to be omitted to match all other heads to distinct predecessors in $U_0\setminus R$. The omitted set $D_0$ is chosen once for the entire exterior.
+
+Indeed, for $J\subseteq T$ let $X=U_0\cap N^-(J)$ and $Y=U_0\setminus X$. If $Y\ne\varnothing$, then $\Gamma(Y)\subseteq\Gamma(U_0)\setminus J$, whereas $|\Gamma(Y)|\ge |Y|+r-\nu(Y)$. Subtraction gives
+$$
+ |X|\ \ge\ |J|+\rho^*_{M|U_0}(X)-\zeta.
+$$
+Independence of $R$ prices $|R\cap X|$ by the dual rank. If $Y=\varnothing$, use $|U_0|\ge r$ and $|J|\le r-h(U_0)$ to get $|U_0|-d\ge |J|-\zeta$ as well. Hall with $\zeta$ extra universal predecessor slots gives the claimed matching. This is exact for every rank-connected full union, where $\zeta=0$.
+
+For $w\in W$, let $P_w=T\cap N^-(w)$, and let $a_w$ count the members of $R$ sending into $P_w$. Let $b_w$ count the heads of $M_w\setminus P_w$ plus the newly inherited heads in (2). Write $m_w$ for the number of nonneighbors of $w$ within $W$, excluding $w$. Then at $n=3r$ the following **internal indegree bound** holds simultaneously:
+$$
+ d_W^-(w)\ \ge\ 1+2(e_w-r)+m_w+a_w+b_w-|P_w\cap D_0|.                  \tag{8}
+$$
+Each matched member of $P_w$ excludes its own distinct predecessor in $U_0\setminus R$ from the successors of $w$ by triangle-freeness. The $a_w$ roots exclude additional distinct heads of the same row. Thus the two union terms of (2) cost at least $2|P_w|+a_w+b_w-|P_w\cap D_0|$. Substitute $|P_w|=e_w-d_W^-(w)$, $c=2r-|W|$ and $d_W^+(w)+d_W^-(w)=|W|-1-m_w$. At $n<3r$ the right side increases by $3r-n$.
+
+In particular, when $\zeta=0$, every exterior source has indegree at most $r-1$ in the whole graph. If all exterior vertices are high, every source component is cyclic. In a source component of size $k$, proper-child CH in reverse gives a member for which the entire right side of (8) is at most $\lfloor(k-1)/3\rfloor$. Fragmentation costs the actual incidences of the single exceptional set $D_0$, which can be much less than charging $\zeta$ at every exterior vertex. These restrictions leave open the possibility of a cyclic exterior component or low exterior predecessors.
+
+**Maximizing the anchor score can collapse the exterior to two vertices.** Give the vertices their fixed nonnegative original quotas, take a maximum-score anchor $v$ in the completion, and among ties take an inclusion-maximal successor row $O(v)$. Its score is at least $r$ by [the localization count](LocalizedParents.md). Start with *all* of $P=O(v)$, permitting zero quotas in this initial family. It still has a proper overloaded union. Every strict exterior vertex $w$ has $O(v)\subseteq O(w)$ by the complete join. Strict inclusion would contradict the choice of $v$, since the score is monotone. Equal rows at distinct vertices are impossible: they would be nonadjacent, and a required return $v\to x\to w$ would give a digon at $x,w$. Thus the strict exterior is exactly $\{v\}$. Its only possible other member is a parent $p$ pointing to all of $O(v)\setminus\{p\}$. Conversely, such a parent receives from no successor of a parent: a two-step return from another parent to $p$ would give a triangle. So it belongs to $W$.
+
+Here the exact cost of the collapse can be computed. Let $S$ be the sources of $D[O(v)]$, $Z_v$ the vertices nonadjacent to $v$ other than $v$, and $\epsilon=|W|-1$. Then
+$$
+ U_0=Z_v\cup(O(v)\setminus S),\quad T=N^-(v),\quad
+ h(U_0)=r-e_v-|S|+\epsilon.
+$$
+The first equality uses all the two-step returns from $v$ to its nonneighbors. For the second, a source in $S$ cannot send to $v$ or to the exceptional parent. Conversely every predecessor of $v$ lies in $T$. All of $Z_v$ sends into $T$ by the returns to $v$, and $O(v)$ sends nothing there. In the anchor row of (8) one now has $d_W^-(v)=m_v=b_v=0$, $P_v=T$ and $a_v=|R\cap Z_v|$. Bounding $|D_0|\le\zeta$ and maximizing this last dual-basis count cancels $d$ and gives, at $n=3r$,
+$$
+ \nu(O(v)\setminus S)\ \ge\ 1+(e_v-r)-|S|+\epsilon.                    \tag{9}
+$$
+In fact deleting the sources preserves $\nu(O(v))$: deleting sources from a profitable part cannot increase its exterior, and a set of sources alone cannot be profitable. The ordinary full-child bound is already $\nu(O(v))\ge1+(e_v-r)+(d_v^+-r)$. Thus applying just the size bound on the omitted separator heads in this maximizing anchor row recovers at most the original child quota. A stronger argument must use which heads are omitted, another exterior row, or a subfamily. Passing to a minimal failing subfamily can enlarge $W$; the one- or two-vertex conclusion applies to the initial all-successor family.
 
 ## Exact controls
 

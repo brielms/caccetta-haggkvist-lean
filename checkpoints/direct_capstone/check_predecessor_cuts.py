@@ -188,6 +188,40 @@ def matching_controls():
     return total
 
 
+def maximal_anchor_controls():
+    from check_cyclic_overlap import neighborhood_ranks
+    from check_completed_pivots import PRIME, SEVEN
+    from check_separator_transport import NINE
+
+    count = 0
+    for a in (matrix(SEVEN), matrix(NINE), matrix(PRIME), circulant(10, 3)):
+        n, r = len(a), int(min(a.sum(1)))
+        full = (1 << n)-1
+        out, inc = bit_rows(a), bit_rows(a.T)
+        closed, rank, _ = neighborhood_ranks(a, r)
+        for v, p in enumerate(out):
+            if any(other != p and (other & p) == p for other in out):
+                continue
+            u = union_rows(out, p)
+            w = full ^ closed[u]
+            t = union_rows(inc, w) & ~w
+            source = sum(1 << i for i in members(p) if not (inc[i] & p))
+            z = full ^ (p | inc[v] | (1 << v))
+            assert w & ~p == 1 << v and w.bit_count() in (1, 2)
+            assert t == inc[v] and u == z | (p & ~source)
+            h = r-(closed[u] & ~u).bit_count()
+            assert h == r-inc[v].bit_count()-source.bit_count()+w.bit_count()-1
+            remaining = p & ~source
+            assert p.bit_count()-rank[p] == remaining.bit_count()-rank[remaining]
+            d = u.bit_count()-rank[u]
+            best = max(((u ^ basis) & z).bit_count() for basis in subsets(u)
+                       if basis.bit_count() == rank[u] and rank[basis] == rank[u])
+            assert best == d-(remaining.bit_count()-rank[remaining])
+            assert d-h >= 1+3*r-n+2*(inc[v].bit_count()-r)+best
+            count += 1
+    return count
+
+
 def localized_control():
     a = matrix(JOIN_ROWS).astype(int)
     n, r = 27, 9
@@ -242,4 +276,5 @@ if __name__ == "__main__":
     print("tight orders and inherited head counts", tight_controls())
     print("five columns", five_columns())
     print("exterior matchings and basis choices", matching_controls())
+    print("inclusion-maximal anchors", maximal_anchor_controls())
     print("complete join at n=3r", localized_control())

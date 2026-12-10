@@ -77,6 +77,8 @@ $$
 $$
 Every exterior vertex distinct from the parents points completely to them. Merging the positive pieces of the same parent as one individually funded demand requires $k_i\le\nu(S_i)$. At cutoff three there is just one radius. At higher cutoffs the same matroid dependence can pay several cumulative radii separately.
 
+The head-price inequality (8) of [CyclicOverlap](CyclicOverlap.md) also holds for these radius labels at every $q\ge3$. If $h\in I_i$ and $x\in S_i$, the path from $i$ to $x$ has length at most $q-2$. Either $x=h$ or $x\to h$ would close a walk of length at most $q$, using $h=i$ or $h\to i$. Thus the same proper subfamily avoids $U\cap N^-[h]$, and the dual-basis count is unchanged, including for repeated parent labels. The separator matching off a dual basis in [PredecessorCuts](PredecessorCuts.md) uses only the matroid bounds and $|U|\ge r$, so it lifts as well.
+
 The loss can also be read from actual backward arcs. For $1\le t\le q-2$ let $z_t=|N^+(L_t)\cap B_{t-1}|$, taking $B_0=\varnothing$. The exterior of $L_t$ consists precisely of $L_{t+1}$ and these earlier heads. The root cannot be one of them. Since the layers are disjoint, the rank bonus $J=\nu(S_i)-\sum_t h(L_t)$ is nonnegative, and
 $$
  \kappa_i-\nu(S_i)=\sum_{t=1}^{q-2}z_t-J.                              \tag{8}
