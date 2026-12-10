@@ -117,6 +117,26 @@ def crossing_control():
     assert all(sum(1 for s in (c, d, third) if s & (1 << i)) == 2 for i in members(union))
     assert (closed[union] & ~union).bit_count() == 1
     assert sum(s.bit_count()-4 for s in (c, d, third)) == 2
+    # Give each parent every predecessor permitted by its child's closed
+    # heads. This tests the strongest headwise price from these exclusions.
+    for head in members(closed[union]):
+        headbit = 1 << head
+        parent_hits = sum(not (closed[s] & headbit) for s in (c, d, third))
+        for reps in combinations(members(union), 2):
+            if rank[union ^ bits(reps)] == union.bit_count()-2:
+                root_hits = sum(bool(closed[1 << x] & headbit) for x in reps)
+                assert parent_hits+root_hits+1 <= 3
+    row_masks = bit_rows(a)
+    for i, out in enumerate(row_masks):
+        inc = bits(j for j, row in enumerate(row_masks) if row & (1 << i))
+        holes = full ^ (out | inc | (1 << i))
+        s = out
+        while s:
+            if not (closed[s] & inc):
+                h = 3-(closed[s] & ~s).bit_count()
+                internal = (closed[s] & out & ~s).bit_count()
+                assert (holes & ~closed[s]).bit_count() == h-(inc.bit_count()-3)-1+internal
+            s = (s-1) & out
     for family in permutations((c, d, third)):
         quotas, union = [], 0
         for s in family:
