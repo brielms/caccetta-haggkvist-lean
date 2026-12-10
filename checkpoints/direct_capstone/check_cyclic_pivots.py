@@ -1,5 +1,6 @@
-"""Replay the rooted bank obstruction and the exact missing-arc cut."""
+"""Replay the rooted bank obstruction, collective cuts and partial-parent bounds."""
 
+from itertools import combinations
 import numpy as np
 
 from check_neighborhood_weights import circulant, matrix, substitute
@@ -93,6 +94,65 @@ def tight_controls():
             assert np.all(1+bb.sum(axis=1)+reverse.sum(axis=1)+(f@g == 0).sum(axis=0) == r)
 
 
+def collective_column_control():
+    c4 = circulant(4, 1)
+    z = substitute(c4, [c4]*4)
+    d, r = 5, 17
+    f = np.ones((r, len(z)), dtype=int)
+    f[np.arange(r), np.arange(r) % len(z)] = 0
+    aa = circulant(r, 2)
+    assert np.all(aa.sum(axis=1)+f.sum(axis=1) == r)
+    assert np.all((f + aa@f + f@z) > 0)
+    ell = r-z.sum(axis=1)
+    assert np.all(ell == 2*d+2)
+    checked = 0
+    for size in (1, 2, 3):
+        for roots in combinations(range(len(z)), size):
+            shared = int(sum(ell[list(roots)])-(size-1)*r)
+            pre = np.any(z[:, roots], axis=1)
+            pre[list(roots)] = True
+            cost = int(np.any(f[:, roots], axis=1).sum()+pre.sum())
+            assert cost+shared-(shared-1)//3 <= 2*r
+            checked += 1
+    assert r-4*d <= 0 and sum(ell) > r*(r-1)//2
+    return dict(common_target_cuts=checked, required_pairs=int(sum(ell)), available_pairs=r*(r-1)//2)
+
+
+def partial_parent_control():
+    # The two parents have disjoint sets of children. An exterior head
+    # reached by three children points back to the first partial parent.
+    a = np.zeros((10, 10), dtype=int)
+    a[:7, :7] = circulant(7, 2)
+    a[:3, 7], a[7, 8], a[8, 3:5], a[9, :3] = 1, 1, 1, 1
+    assert not np.any(a*a.T) and not np.any((a@a)*a.T)
+    child, parents = set(range(7)), (8, 9)
+    def heads(s):
+        return s | {h for x in s for h in np.flatnonzero(a[x])}
+    whole = heads(child)
+    kappa = len(whole)-len(child)
+    subsets = [set(s) for size in range(1, len(child)) for s in combinations(child, size)]
+    eta = min(len(heads(s))-len(s)-kappa for s in subsets)
+    assert kappa == eta == 1
+    for s in subsets:
+        forced = {h for h in whole if all(x in s for x in child if x == h or a[x, h])}
+        assert forced == whole-heads(child-s) and len(forced) <= len(s)-eta
+    labels = {h: {p for p in parents if h == p or a[h, p]} for h in whole}
+    missed = {x: {p for p in parents if not a[p, x]} for x in child}
+    assert not set.intersection(*(child & heads({p}) for p in parents))
+    for p, other in (parents, parents[::-1]):
+        for weight in (1, 2, 5):
+            def price(s):
+                return int(p in s)+weight*int(bool(s & {p, other}))
+            v = sum(price(s) for s in labels.values())
+            u = [price(s) for s in missed.values()]
+            assert v <= sum(u)+kappa*min(u)-eta*(max(u)-min(u))
+    h = 7
+    missed_roots = {x for x in child if not a[x, h]}
+    seen_by_parents = {x for p in labels[h] for x in child if a[p, x]}
+    assert seen_by_parents <= missed_roots and len(seen_by_parents) == 2
+    return dict(proper_child_cuts=len(subsets), exterior=kappa, strict_cut_gain=eta)
+
+
 def controls(t):
     a, labels = pivot_obstruction(t)
     n, r = 326*t+1, 109*t
@@ -127,5 +187,7 @@ def controls(t):
 
 if __name__ == "__main__":
     tight_controls()
+    print(collective_column_control())
+    print(partial_parent_control())
     for scale in (1, 2):
         print(controls(scale))
