@@ -6473,6 +6473,576 @@ theorem LeastLiteralCHCounterexample.ballAdmissible_q3_row_pinning {r n : ℕ}
           (OAI.SeymourSecondNeighborhood.Pruning.conflictFree_iff_disjoint.mp hPQ.compatible)
           hijL hijR
 
+/-! ### Part 10: Black-Box Asymmetric `(r₁, r₂)` OAI Swapped Pruning for All `q = a + b`
+    (Zero-duplication `V ⊕ V` bipartite reduction to `OAI.SeymourSecondNeighborhood.Pruning.pruning`) -/
+
+/-- Bipartite encoding of an arbitrary pair of relations `(r₁, r₂)` on `V` as a single
+relation on `V ⊕ V`, enabling direct black-box reuse of OAI's 43-file `Pruning.pruning`. -/
+def bipartiteRel {V : Type*} (r₁ r₂ : V → V → Prop) : (V ⊕ V) → (V ⊕ V) → Prop
+  | Sum.inl p, Sum.inr i => r₁ p i
+  | Sum.inr s, Sum.inl j => r₂ s j
+  | _, _ => False
+
+private def embL (V : Type*) : V × V ↪ (V ⊕ V) × (V ⊕ V) :=
+  ⟨fun x => (Sum.inl x.1, Sum.inl x.2), fun ⟨_, _⟩ ⟨_, _⟩ h => by cases h; rfl⟩
+
+private def embR (V : Type*) : V × V ↪ (V ⊕ V) × (V ⊕ V) :=
+  ⟨fun x => (Sum.inr x.1, Sum.inr x.2), fun ⟨_, _⟩ ⟨_, _⟩ h => by cases h; rfl⟩
+
+private def embZ (V : Type*) : V × V ↪ (V ⊕ V) × (V ⊕ V) :=
+  ⟨fun x => (Sum.inr x.1, Sum.inl x.2), fun ⟨_, _⟩ ⟨_, _⟩ h => by cases h; rfl⟩
+
+private def embH (V : Type*) : V × V ↪ (V ⊕ V) × (V ⊕ V) :=
+  ⟨fun x => (Sum.inl x.1, Sum.inr x.2), fun ⟨_, _⟩ ⟨_, _⟩ h => by cases h; rfl⟩
+
+/-- Asymmetric conflict between `a = (p, j)` and `b = (i, s)` under `(r₁, r₂)`:
+`r₁ p i ∧ r₂ s j`. -/
+def AsymConflict {V : Type*} (r₁ r₂ : V → V → Prop) (a b : V × V) : Prop :=
+  r₁ a.1 b.1 ∧ r₂ b.2 a.2
+
+/-- Pair `(R, C)` has no `(r₁, r₂)`-conflicts. -/
+def AsymConflictFree {V : Type*} (r₁ r₂ : V → V → Prop)
+    (R C : Finset (V × V)) : Prop :=
+  ∀ a ∈ R, ∀ b ∈ C, ¬ AsymConflict r₁ r₂ a b
+
+theorem asymConflictFree_iff_disjoint {V : Type*} [Fintype V] [DecidableEq V]
+    {r₁ r₂ : V → V → Prop} {R C : Finset (V × V)} :
+    AsymConflictFree r₁ r₂ R C ↔
+      Disjoint (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₁ R)
+        (OAI.SeymourSecondNeighborhood.Pruning.rightImage r₂ C) := by
+  classical
+  rw [Finset.disjoint_left]
+  constructor
+  · intro h z hl hr
+    obtain ⟨p, hp, hpi⟩ := OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage.mp hl
+    obtain ⟨s, hs, hsj⟩ := OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage.mp hr
+    exact h (p, z.2) hp (z.1, s) hs ⟨hpi, hsj⟩
+  · intro h a ha b hb hconf
+    exact h (a := (b.1, a.2))
+      (OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage.mpr ⟨a.1, ha, hconf.1⟩)
+      (OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage.mpr ⟨b.2, hb, hconf.2⟩)
+
+/-- Asymmetric corner set `H(r₁, r₂, R, C)`. -/
+def asymH {V : Type*} [Fintype V] [DecidableEq V]
+    (r₁ r₂ : V → V → Prop) (R C : Finset (V × V)) : Finset (V × V) := by
+  classical
+  exact Finset.univ.filter (fun h =>
+    ∃ i j, (h.1, j) ∈ R ∧ (i, h.2) ∈ C ∧ r₁ h.1 i ∧ r₂ h.2 j)
+
+/-- Uncovered elements of `Z(r₁, r₂, R, C)` after pruning to `(R', C')`. -/
+def asymUncoveredZ {V : Type*} [Fintype V] [DecidableEq V]
+    (r₁ r₂ : V → V → Prop) (R C R' C' : Finset (V × V)) : Finset (V × V) := by
+  classical
+  exact (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₁ R ∩
+      OAI.SeymourSecondNeighborhood.Pruning.rightImage r₂ C).filter
+    (fun z => ¬ (z ∈ OAI.SeymourSecondNeighborhood.Pruning.leftImage r₁ R' ∨
+      z ∈ OAI.SeymourSecondNeighborhood.Pruning.rightImage r₂ C'))
+
+/-- Output guarantee of asymmetric `(r₁, r₂)` generic-rank matrix pruning. -/
+structure AsymPruningResult {V : Type*} [Fintype V] [DecidableEq V]
+    (r₁ r₂ : V → V → Prop) (R C R' C' : Finset (V × V)) : Prop where
+  subset_left : R' ⊆ R
+  subset_right : C' ⊆ C
+  no_conflicts : AsymConflictFree r₁ r₂ R' C'
+  retain_left : ∀ a ∈ R, (∀ b ∈ C, ¬ AsymConflict r₁ r₂ a b) → a ∈ R'
+  retain_right : ∀ b ∈ C, (∀ a ∈ R, ¬ AsymConflict r₁ r₂ a b) → b ∈ C'
+  deletion_bound : (R \ R').card + (C \ C').card ≤
+    (asymH r₁ r₂ R C).card + (asymUncoveredZ r₁ r₂ R C R' C').card
+
+private lemma leftImage_bipartiteRel {V : Type*} [Fintype V] [DecidableEq V]
+    (r₁ r₂ : V → V → Prop) (R : Finset (V × V)) :
+    OAI.SeymourSecondNeighborhood.Pruning.leftImage (bipartiteRel r₁ r₂) (R.map (embL V)) =
+      (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₁ R).map (embZ V) := by
+  classical
+  ext ⟨x, y⟩
+  simp only [OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage, Finset.mem_map]
+  constructor
+  · rintro ⟨p, ⟨⟨p0, j0⟩, hpR, hEq⟩, hrel⟩
+    have hp_eq : Sum.inl p0 = p := congrArg Prod.fst hEq
+    have hy_eq : Sum.inl j0 = y := congrArg Prod.snd hEq
+    subst hp_eq hy_eq
+    cases x with
+    | inl _ => cases hrel
+    | inr i0 =>
+      exact ⟨(i0, j0), ⟨p0, hpR, hrel⟩, rfl⟩
+  · rintro ⟨⟨i0, j0⟩, ⟨p0, hpR, hrel⟩, hEq⟩
+    cases hEq
+    exact ⟨Sum.inl p0, ⟨(p0, j0), hpR, rfl⟩, hrel⟩
+
+private lemma rightImage_bipartiteRel {V : Type*} [Fintype V] [DecidableEq V]
+    (r₁ r₂ : V → V → Prop) (C : Finset (V × V)) :
+    OAI.SeymourSecondNeighborhood.Pruning.rightImage (bipartiteRel r₁ r₂) (C.map (embR V)) =
+      (OAI.SeymourSecondNeighborhood.Pruning.rightImage r₂ C).map (embZ V) := by
+  classical
+  ext ⟨x, y⟩
+  simp only [OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage, Finset.mem_map]
+  constructor
+  · rintro ⟨s, ⟨⟨i0, s0⟩, hsC, hEq⟩, hrel⟩
+    have hx_eq : Sum.inr i0 = x := congrArg Prod.fst hEq
+    have hs_eq : Sum.inr s0 = s := congrArg Prod.snd hEq
+    subst hx_eq hs_eq
+    cases y with
+    | inr _ => cases hrel
+    | inl j0 =>
+      exact ⟨(i0, j0), ⟨s0, hsC, hrel⟩, rfl⟩
+  · rintro ⟨⟨i0, j0⟩, ⟨s0, hsC, hrel⟩, hEq⟩
+    cases hEq
+    exact ⟨Sum.inr s0, ⟨(i0, s0), hsC, rfl⟩, hrel⟩
+
+private lemma H_bipartiteRel {V : Type*} [Fintype V] [DecidableEq V]
+    (r₁ r₂ : V → V → Prop) (R C : Finset (V × V)) :
+    OAI.SeymourSecondNeighborhood.Pruning.H (bipartiteRel r₁ r₂) (R.map (embL V)) (C.map (embR V)) =
+      (asymH r₁ r₂ R C).map (embH V) := by
+  classical
+  ext ⟨x, y⟩
+  simp only [OAI.SeymourSecondNeighborhood.Pruning.mem_H, Finset.mem_map, asymH,
+    Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor
+  · rintro ⟨i, j, ⟨⟨p0, j0⟩, hpR, hEqR⟩, ⟨⟨i0, s0⟩, hsC, hEqC⟩, h1, h2⟩
+    have hx_eq : Sum.inl p0 = x := congrArg Prod.fst hEqR
+    have hj_eq : Sum.inl j0 = j := congrArg Prod.snd hEqR
+    have hi_eq : Sum.inr i0 = i := congrArg Prod.fst hEqC
+    have hy_eq : Sum.inr s0 = y := congrArg Prod.snd hEqC
+    subst hx_eq hj_eq hi_eq hy_eq
+    exact ⟨(p0, s0), ⟨i0, j0, hpR, hsC, h1, h2⟩, rfl⟩
+  · rintro ⟨⟨p0, s0⟩, ⟨i0, j0, hpR, hsC, h1, h2⟩, hEq⟩
+    cases hEq
+    exact ⟨Sum.inr i0, Sum.inl j0, ⟨(p0, j0), hpR, rfl⟩, ⟨(i0, s0), hsC, rfl⟩, h1, h2⟩
+
+private lemma uncoveredZ_bipartiteRel {V : Type*} [Fintype V] [DecidableEq V]
+    (r₁ r₂ : V → V → Prop) (R C R' C' : Finset (V × V)) :
+    OAI.SeymourSecondNeighborhood.Pruning.uncoveredZ (bipartiteRel r₁ r₂)
+      (R.map (embL V)) (C.map (embR V)) (R'.map (embL V)) (C'.map (embR V)) =
+      (asymUncoveredZ r₁ r₂ R C R' C').map (embZ V) := by
+  classical
+  ext w
+  simp only [OAI.SeymourSecondNeighborhood.Pruning.mem_uncoveredZ,
+    OAI.SeymourSecondNeighborhood.Pruning.Z_eq_inter,
+    OAI.SeymourSecondNeighborhood.Pruning.Covered,
+    leftImage_bipartiteRel, rightImage_bipartiteRel, Finset.mem_inter, Finset.mem_map,
+    asymUncoveredZ, Finset.mem_filter]
+  constructor
+  · rintro ⟨⟨⟨z, hzL, rfl⟩, ⟨z2, hzR, hEq⟩⟩, hnot⟩
+    have hz_eq : z2 = z := (embZ V).injective hEq
+    subst z2
+    refine ⟨z, ⟨⟨hzL, hzR⟩, ?_⟩, rfl⟩
+    rintro (hl' | hr')
+    · exact hnot (Or.inl ⟨z, hl', rfl⟩)
+    · exact hnot (Or.inr ⟨z, hr', rfl⟩)
+  · rintro ⟨z, ⟨⟨hzL, hzR⟩, hnot⟩, rfl⟩
+    refine ⟨⟨⟨z, hzL, rfl⟩, ⟨z, hzR, rfl⟩⟩, ?_⟩
+    rintro (⟨z1, hl', hEq⟩ | ⟨z1, hr', hEq⟩)
+    · have : z1 = z := (embZ V).injective hEq; subst this; exact hnot (Or.inl hl')
+    · have : z1 = z := (embZ V).injective hEq; subst this; exact hnot (Or.inr hr')
+
+/-- **Asymmetric `(r₁, r₂)` Generic-Rank Matrix Pruning Theorem:**
+Direct black-box reduction of ANY pair of binary relations `(r₁, r₂)` on `V` to OAI's
+43-file `Pruning.pruning` via the bipartite relation on `V ⊕ V`. -/
+theorem asym_pruning {V : Type*} [Fintype V] [DecidableEq V]
+    (r₁ r₂ : V → V → Prop) (R C : Finset (V × V)) :
+    ∃ R' C', AsymPruningResult r₁ r₂ R C R' C' := by
+  classical
+  obtain ⟨R_big, C_big, hp⟩ :=
+    OAI.SeymourSecondNeighborhood.Pruning.pruning (bipartiteRel r₁ r₂)
+      (R.map (embL V)) (C.map (embR V))
+  let R' : Finset (V × V) := R.filter (fun a => embL V a ∈ R_big)
+  let C' : Finset (V × V) := C.filter (fun b => embR V b ∈ C_big)
+  have hR'_map : R'.map (embL V) = R_big := by
+    ext x
+    simp only [Finset.mem_map, R', Finset.mem_filter]
+    constructor
+    · rintro ⟨a, ⟨_, ha⟩, rfl⟩; exact ha
+    · intro hx
+      obtain ⟨a, haR, rfl⟩ := Finset.mem_map.mp (hp.subset_left hx)
+      exact ⟨a, ⟨haR, hx⟩, rfl⟩
+  have hC'_map : C'.map (embR V) = C_big := by
+    ext x
+    simp only [Finset.mem_map, C', Finset.mem_filter]
+    constructor
+    · rintro ⟨b, ⟨_, hb⟩, rfl⟩; exact hb
+    · intro hx
+      obtain ⟨b, hbC, rfl⟩ := Finset.mem_map.mp (hp.subset_right hx)
+      exact ⟨b, ⟨hbC, hx⟩, rfl⟩
+  have hR_sdiff : R.map (embL V) \ R_big = (R \ R').map (embL V) := by
+    rw [← hR'_map]
+    ext x
+    simp only [Finset.mem_sdiff, Finset.mem_map]
+    constructor
+    · rintro ⟨⟨a, haR, rfl⟩, hnot⟩
+      exact ⟨a, ⟨haR, fun ha' => hnot ⟨a, ha', rfl⟩⟩, rfl⟩
+    · rintro ⟨a, ⟨haR, ha'⟩, rfl⟩
+      refine ⟨⟨a, haR, rfl⟩, ?_⟩
+      rintro ⟨a1, ha1, hEq⟩
+      exact ha' (((embL V).injective hEq) ▸ ha1)
+  have hC_sdiff : C.map (embR V) \ C_big = (C \ C').map (embR V) := by
+    rw [← hC'_map]
+    ext x
+    simp only [Finset.mem_sdiff, Finset.mem_map]
+    constructor
+    · rintro ⟨⟨b, hbC, rfl⟩, hnot⟩
+      exact ⟨b, ⟨hbC, fun hb' => hnot ⟨b, hb', rfl⟩⟩, rfl⟩
+    · rintro ⟨b, ⟨hbC, hb'⟩, rfl⟩
+      refine ⟨⟨b, hbC, rfl⟩, ?_⟩
+      rintro ⟨b1, hb1, hEq⟩
+      exact hb' (((embR V).injective hEq) ▸ hb1)
+  refine ⟨R', C', {
+    subset_left := Finset.filter_subset _ R
+    subset_right := Finset.filter_subset _ C
+    no_conflicts := fun a ha b hb hconf =>
+      hp.no_conflicts (embL V a) (Finset.mem_filter.mp ha).2
+        (embR V b) (Finset.mem_filter.mp hb).2 hconf
+    retain_left := fun a ha hnc => Finset.mem_filter.mpr ⟨ha, hp.retain_left (embL V a)
+      (Finset.mem_map.mpr ⟨a, ha, rfl⟩) (fun x hx => by
+        obtain ⟨b, hb, rfl⟩ := Finset.mem_map.mp hx
+        exact hnc b hb)⟩
+    retain_right := fun b hb hnc => Finset.mem_filter.mpr ⟨hb, hp.retain_right (embR V b)
+      (Finset.mem_map.mpr ⟨b, hb, rfl⟩) (fun x hx => by
+        obtain ⟨a, ha, rfl⟩ := Finset.mem_map.mp hx
+        exact hnc a ha)⟩
+    deletion_bound := by
+      have hdel := hp.deletion_bound
+      rw [hR_sdiff, hC_sdiff, ← hR'_map, ← hC'_map, H_bipartiteRel, uncoveredZ_bipartiteRel,
+        Finset.card_map, Finset.card_map, Finset.card_map, Finset.card_map] at hdel
+      exact hdel
+  }⟩
+
+/-- Diagonal-anchored `(r₁, r₂)`-admissible pair `(P, Q)`. -/
+structure AsymAdmissible {V : Type*} [Fintype V] [DecidableEq V]
+    (r₁ r₂ : V → V → Prop) (P Q : Finset (V × V)) : Prop where
+  compatible : AsymConflictFree r₁ r₂ P Q
+  diag_left : OAI.SeymourSecondNeighborhood.Extremal.diagonal ⊆ P
+  diag_right : OAI.SeymourSecondNeighborhood.Extremal.diagonal ⊆ Q
+
+private def swapPairs {V : Type*} [DecidableEq V] (S : Finset (V × V)) : Finset (V × V) :=
+  S.map ⟨Prod.swap, Prod.swap_injective⟩
+
+private lemma leftImage_swapPairs {V : Type*} [Fintype V] [DecidableEq V]
+    (r : V → V → Prop) (S : Finset (V × V)) :
+    OAI.SeymourSecondNeighborhood.Pruning.leftImage r (swapPairs S) =
+      swapPairs (OAI.SeymourSecondNeighborhood.Pruning.rightImage r S) := by
+  classical
+  ext ⟨i, j⟩
+  simp only [OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage,
+    OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage, swapPairs, Finset.mem_map,
+    Function.Embedding.coeFn_mk, Prod.exists, Prod.swap_prod_mk, Prod.mk.injEq]
+  constructor
+  · rintro ⟨p, ⟨a, b, hab, rfl, rfl⟩, hpi⟩
+    exact ⟨a, i, ⟨b, hab, hpi⟩, rfl, rfl⟩
+  · rintro ⟨a, b, ⟨s, has, hsb⟩, rfl, rfl⟩
+    exact ⟨s, ⟨a, s, has, rfl, rfl⟩, hsb⟩
+
+private lemma rightImage_swapPairs {V : Type*} [Fintype V] [DecidableEq V]
+    (r : V → V → Prop) (S : Finset (V × V)) :
+    OAI.SeymourSecondNeighborhood.Pruning.rightImage r (swapPairs S) =
+      swapPairs (OAI.SeymourSecondNeighborhood.Pruning.leftImage r S) := by
+  classical
+  ext ⟨i, j⟩
+  simp only [OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage,
+    OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage, swapPairs, Finset.mem_map,
+    Function.Embedding.coeFn_mk, Prod.exists, Prod.swap_prod_mk, Prod.mk.injEq]
+  constructor
+  · rintro ⟨s, ⟨a, b, hab, rfl, rfl⟩, hsj⟩
+    exact ⟨j, b, ⟨a, hab, hsj⟩, rfl, rfl⟩
+  · rintro ⟨a, b, ⟨p, hpb, hpa⟩, rfl, rfl⟩
+    exact ⟨p, ⟨p, b, hpb, rfl, rfl⟩, hpa⟩
+
+private lemma swapPairs_diagonal {V : Type*} [Fintype V] [DecidableEq V] :
+    swapPairs (OAI.SeymourSecondNeighborhood.Extremal.diagonal : Finset (V × V)) =
+      OAI.SeymourSecondNeighborhood.Extremal.diagonal := by
+  ext ⟨i, j⟩
+  simp only [swapPairs, Finset.mem_map, Function.Embedding.coeFn_mk, Prod.exists,
+    Prod.swap_prod_mk, Prod.mk.injEq, OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal]
+  constructor
+  · rintro ⟨a, b, hab, rfl, rfl⟩; exact hab.symm
+  · intro hij; exact ⟨j, i, hij.symm, rfl, rfl⟩
+
+/-- Uncovered count for asymmetric `(r₁, r₂)` images. -/
+def asymUncoveredCount {V : Type*} [Fintype V] [DecidableEq V]
+    (r₁ r₂ : V → V → Prop) (P Q : Finset (V × V)) : ℕ := by
+  classical
+  exact (Finset.univ \ (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₁ P ∪
+    OAI.SeymourSecondNeighborhood.Pruning.rightImage r₂ Q)).card
+
+/-- Asymmetric OAI extremal objective `|P| + |Q| + U(r₁, r₂, P, Q)`. -/
+def asymObjective {V : Type*} [Fintype V] [DecidableEq V]
+    (r₁ r₂ : V → V → Prop) (P Q : Finset (V × V)) : ℕ :=
+  P.card + Q.card + asymUncoveredCount r₁ r₂ P Q
+
+private lemma asymUncoveredCount_swap {V : Type*} [Fintype V] [DecidableEq V]
+    (r₁ r₂ : V → V → Prop) (P' Q' : Finset (V × V)) :
+    asymUncoveredCount r₁ r₂ (swapPairs Q') (swapPairs P') =
+      asymUncoveredCount r₂ r₁ P' Q' := by
+  classical
+  unfold asymUncoveredCount
+  rw [leftImage_swapPairs, rightImage_swapPairs]
+  have hEq : Finset.univ \
+      (swapPairs (OAI.SeymourSecondNeighborhood.Pruning.rightImage r₁ Q') ∪
+        swapPairs (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₂ P')) =
+      swapPairs (Finset.univ \
+        (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₂ P' ∪
+          OAI.SeymourSecondNeighborhood.Pruning.rightImage r₁ Q')) := by
+    ext ⟨i, j⟩
+    simp only [Finset.mem_sdiff, Finset.mem_univ, true_and, Finset.mem_union,
+      swapPairs, Finset.mem_map, Function.Embedding.coeFn_mk, Prod.exists,
+      Prod.swap_prod_mk, Prod.mk.injEq]
+    constructor
+    · intro h
+      refine ⟨j, i, ?_, rfl, rfl⟩
+      rintro (hl | hr)
+      · exact h (Or.inr ⟨j, i, hl, rfl, rfl⟩)
+      · exact h (Or.inl ⟨j, i, hr, rfl, rfl⟩)
+    · rintro ⟨a, b, hnot, rfl, rfl⟩ (⟨x, y, hr, rfl, rfl⟩ | ⟨x, y, hl, rfl, rfl⟩)
+      · exact hnot (Or.inr hr)
+      · exact hnot (Or.inl hl)
+  rw [hEq]
+  exact Finset.card_map _
+
+/-- **Asymmetric Swapped OAI Extremal Pruning Theorem (All `q = a + b`):**
+Whenever `r₁, r₂` have no mutual 2-cycles (`∀ u v, r₁ u v → ¬ r₂ v u`), swapped pruning
+on `V ⊕ V` produces a diagonal-anchored `(r₁, r₂)`-conflict-free pair `(P, Q)` with
+`2|L_{r₁}(P)| + 2|R_{r₂}(Q)| ≤ |P| + |L_{r₂}(L_{r₁}(P))| + |Q| + |R_{r₁}(R_{r₂}(Q))|`. -/
+theorem exists_asymAdmissible_nonpos_growth {V : Type*} [Fintype V] [DecidableEq V]
+    {r₁ r₂ : V → V → Prop} (hor : ∀ u v, r₁ u v → ¬ r₂ v u) :
+    ∃ P Q : Finset (V × V), AsymAdmissible r₁ r₂ P Q ∧
+      2 * (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₁ P).card +
+        2 * (OAI.SeymourSecondNeighborhood.Pruning.rightImage r₂ Q).card ≤
+      P.card + (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₂
+        (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₁ P)).card +
+      Q.card + (OAI.SeymourSecondNeighborhood.Pruning.rightImage r₁
+        (OAI.SeymourSecondNeighborhood.Pruning.rightImage r₂ Q)).card := by
+  classical
+  have hdiag_adm : AsymAdmissible r₁ r₂
+      OAI.SeymourSecondNeighborhood.Extremal.diagonal
+      OAI.SeymourSecondNeighborhood.Extremal.diagonal := {
+    compatible := fun a ha b hb hconf => by
+      have hae : a.1 = a.2 := OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal.mp ha
+      have hbe : b.1 = b.2 := OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal.mp hb
+      exact hor a.1 b.1 hconf.1 (by rw [hbe, hae]; exact hconf.2)
+    diag_left := Subset.rfl
+    diag_right := Subset.rfl
+  }
+  let cands : Finset (Finset (V × V) × Finset (V × V)) :=
+    Finset.univ.filter (fun p => AsymAdmissible r₁ r₂ p.1 p.2)
+  have hcands_ne : cands.Nonempty :=
+    ⟨(OAI.SeymourSecondNeighborhood.Extremal.diagonal,
+      OAI.SeymourSecondNeighborhood.Extremal.diagonal),
+      Finset.mem_filter.mpr ⟨Finset.mem_univ _, hdiag_adm⟩⟩
+  obtain ⟨⟨P, Q⟩, hPQ_mem, hmax⟩ := cands.exists_max_image
+    (fun p => asymObjective r₁ r₂ p.1 p.2) hcands_ne
+  have hPQ : AsymAdmissible r₁ r₂ P Q := (Finset.mem_filter.mp hPQ_mem).2
+  have hdisjPQ := asymConflictFree_iff_disjoint.mp hPQ.compatible
+  let R : Finset (V × V) := Finset.univ \
+    OAI.SeymourSecondNeighborhood.Pruning.rightImage r₁
+      (OAI.SeymourSecondNeighborhood.Pruning.rightImage r₂ Q)
+  let C : Finset (V × V) := Finset.univ \
+    OAI.SeymourSecondNeighborhood.Pruning.leftImage r₂
+      (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₁ P)
+  obtain ⟨P', Q', hp⟩ := asym_pruning r₂ r₁ R C
+  have hdiag_R : OAI.SeymourSecondNeighborhood.Extremal.diagonal ⊆ R := by
+    intro z hz
+    have hEq : z.1 = z.2 := OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal.mp hz
+    refine Finset.mem_sdiff.mpr ⟨Finset.mem_univ z, fun hmem => ?_⟩
+    obtain ⟨s, hzs, hsz⟩ := OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage.mp hmem
+    have hss : (s, s) ∈ P := hPQ.diag_left (OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal.mpr rfl)
+    have hl : (z.1, s) ∈ OAI.SeymourSecondNeighborhood.Pruning.leftImage r₁ P :=
+      OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage.mpr ⟨s, hss, hEq ▸ hsz⟩
+    exact Finset.disjoint_left.mp hdisjPQ hl hzs
+  have hdiag_C : OAI.SeymourSecondNeighborhood.Extremal.diagonal ⊆ C := by
+    intro z hz
+    have hEq : z.1 = z.2 := OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal.mp hz
+    refine Finset.mem_sdiff.mpr ⟨Finset.mem_univ z, fun hmem => ?_⟩
+    obtain ⟨p, hpz, hpz'⟩ := OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage.mp hmem
+    have hpp : (p, p) ∈ Q := hPQ.diag_right (OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal.mpr rfl)
+    have hr : (p, z.2) ∈ OAI.SeymourSecondNeighborhood.Pruning.rightImage r₂ Q :=
+      OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage.mpr ⟨p, hpp, hEq ▸ hpz'⟩
+    exact Finset.disjoint_left.mp hdisjPQ hpz hr
+  have hdiag_P' : OAI.SeymourSecondNeighborhood.Extremal.diagonal ⊆ P' := by
+    intro z hz
+    have hEq : z.1 = z.2 := OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal.mp hz
+    refine hp.retain_left z (hdiag_R hz) (fun b hb hconf => ?_)
+    have hss : (b.2, b.2) ∈ P :=
+      hPQ.diag_left (OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal.mpr rfl)
+    have hl1 : (z.1, b.2) ∈ OAI.SeymourSecondNeighborhood.Pruning.leftImage r₁ P :=
+      OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage.mpr ⟨b.2, hss, hEq ▸ hconf.2⟩
+    have hl2 : b ∈ OAI.SeymourSecondNeighborhood.Pruning.leftImage r₂
+        (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₁ P) :=
+      OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage.mpr ⟨z.1, hl1, hconf.1⟩
+    exact (Finset.mem_sdiff.mp hb).2 hl2
+  have hdiag_Q' : OAI.SeymourSecondNeighborhood.Extremal.diagonal ⊆ Q' := by
+    intro z hz
+    have hEq : z.1 = z.2 := OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal.mp hz
+    refine hp.retain_right z (hdiag_C hz) (fun a ha hconf => ?_)
+    have hpp : (a.1, a.1) ∈ Q :=
+      hPQ.diag_right (OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal.mpr rfl)
+    have hr1 : (a.1, z.2) ∈ OAI.SeymourSecondNeighborhood.Pruning.rightImage r₂ Q :=
+      OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage.mpr ⟨a.1, hpp, hEq ▸ hconf.1⟩
+    have hr2 : a ∈ OAI.SeymourSecondNeighborhood.Pruning.rightImage r₁
+        (OAI.SeymourSecondNeighborhood.Pruning.rightImage r₂ Q) :=
+      OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage.mpr ⟨z.2, hr1, hconf.2⟩
+    exact (Finset.mem_sdiff.mp ha).2 hr2
+  have hnext : AsymAdmissible r₁ r₂ (swapPairs Q') (swapPairs P') := {
+    compatible := by
+      rw [asymConflictFree_iff_disjoint, leftImage_swapPairs, rightImage_swapPairs]
+      have hdisj' := asymConflictFree_iff_disjoint.mp hp.no_conflicts
+      rw [Finset.disjoint_left]
+      rintro x hx1 hx2
+      obtain ⟨a, ha, rfl⟩ := Finset.mem_map.mp hx1
+      obtain ⟨b, hb, hEq⟩ := Finset.mem_map.mp hx2
+      have hab : b = a := Prod.swap_injective hEq
+      subst hab
+      exact Finset.disjoint_left.mp hdisj' hb ha
+    diag_left := by
+      rw [← swapPairs_diagonal]
+      exact Finset.map_subset_map.mpr hdiag_Q'
+    diag_right := by
+      rw [← swapPairs_diagonal]
+      exact Finset.map_subset_map.mpr hdiag_P'
+  }
+  have hle_obj : asymObjective r₁ r₂ (swapPairs Q') (swapPairs P') ≤ asymObjective r₁ r₂ P Q :=
+    hmax (swapPairs Q', swapPairs P') (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hnext⟩)
+  have hobj_eq : asymObjective r₁ r₂ (swapPairs Q') (swapPairs P') =
+      asymObjective r₂ r₁ P' Q' := by
+    unfold asymObjective
+    rw [asymUncoveredCount_swap]
+    simp only [swapPairs, Finset.card_map]
+    omega
+  rw [hobj_eq] at hle_obj
+  have hH_le : (asymH r₂ r₁ R C).card ≤ asymUncoveredCount r₁ r₂ P Q := by
+    apply Finset.card_le_card
+    intro h hh
+    obtain ⟨_, i, j, hR_mem, hC_mem, h2, h1⟩ := Finset.mem_filter.mp hh
+    refine Finset.mem_sdiff.mpr ⟨Finset.mem_univ h, fun hu => ?_⟩
+    rcases Finset.mem_union.mp hu with hl | hr
+    · exact (Finset.mem_sdiff.mp hC_mem).2
+        (OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage.mpr ⟨h.1, hl, h2⟩)
+    · exact (Finset.mem_sdiff.mp hR_mem).2
+        (OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage.mpr ⟨h.2, hr, h1⟩)
+  have hZ_le : (asymUncoveredZ r₂ r₁ R C P' Q').card ≤ asymUncoveredCount r₂ r₁ P' Q' := by
+    apply Finset.card_le_card
+    intro z hz
+    obtain ⟨_, hnot⟩ := Finset.mem_filter.mp hz
+    exact Finset.mem_sdiff.mpr ⟨Finset.mem_univ z, fun hu => hnot (Finset.mem_union.mp hu)⟩
+  have hR_split := Finset.card_sdiff_add_card_eq_card hp.subset_left
+  have hC_split := Finset.card_sdiff_add_card_eq_card hp.subset_right
+  have hdel := hp.deletion_bound
+  have huncov_sum : asymUncoveredCount r₁ r₂ P Q +
+      (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₁ P).card +
+      (OAI.SeymourSecondNeighborhood.Pruning.rightImage r₂ Q).card =
+      (Finset.univ : Finset (V × V)).card := by
+    have hc := Finset.card_sdiff_add_card_eq_card
+      (Finset.subset_univ (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₁ P ∪
+        OAI.SeymourSecondNeighborhood.Pruning.rightImage r₂ Q))
+    rw [Finset.card_union_of_disjoint hdisjPQ] at hc
+    unfold asymUncoveredCount
+    omega
+  have hR_card : R.card + (OAI.SeymourSecondNeighborhood.Pruning.rightImage r₁
+      (OAI.SeymourSecondNeighborhood.Pruning.rightImage r₂ Q)).card =
+      (Finset.univ : Finset (V × V)).card :=
+    Finset.card_sdiff_add_card_eq_card (Finset.subset_univ _)
+  have hC_card : C.card + (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₂
+      (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₁ P)).card =
+      (Finset.univ : Finset (V × V)).card :=
+    Finset.card_sdiff_add_card_eq_card (Finset.subset_univ _)
+  unfold asymObjective at hle_obj
+  exact ⟨P, Q, hPQ, by omega⟩
+
+private lemma exists_walk_in {V : Type*} {D : V → V → Prop}
+    (hpos : ∀ v : V, ∃ u : V, D u v) :
+    ∀ (k : ℕ) (v : V), ∃ u : V, hasWalk D k u v
+  | 0, v => ⟨v, rfl⟩
+  | k + 1, v => by
+    obtain ⟨w, hwv⟩ := hpos v
+    obtain ⟨u, huw⟩ := exists_walk_in hpos k w
+    exact ⟨u, hasWalk_append (j := k) (k := 1) huw ⟨v, hwv, rfl⟩⟩
+
+/-- **All-`q` (`q = a + b`, odd OR even) Asymmetric Two-Ball Growth Theorem:**
+In EVERY `(a + b)`-free digraph `D` (`a, b ≥ 1`) with positive indegree, there exists a
+nonempty proper subset `S` (`S.Nonempty ∧ S ≠ Finset.univ`) such that EITHER
+`2 |B_a(S)| ≤ |S| + |B_b(B_a(S))|` OR `2 |B_b(S)| ≤ |S| + |B_a(B_b(S))|`.
+At `q = 3` (`a = 1, b = 2`), this yields `2 |N⁺(S)| ≤ |S| + |B_2(N⁺(S))|` or
+`2 |B_2(S)| ≤ |S| + |N⁺(B_2(S))|` on every 3-free digraph with positive indegree. -/
+theorem exists_asymBall_nonpos_growth_of_isQFree {m a b : ℕ} (hm : 0 < m)
+    (ha : 1 ≤ a) (hb : 1 ≤ b) (D : Fin m → Fin m → Prop)
+    (hf : IsQFree D (a + b)) (hpos : ∀ v : Fin m, ∃ u : Fin m, D u v) :
+    let r₁ : Fin m → Fin m → Prop := fun u v => v ∈ outBall D a u
+    let r₂ : Fin m → Fin m → Prop := fun u v => v ∈ outBall D b u
+    ∃ S : Finset (Fin m), S.Nonempty ∧ S ≠ Finset.univ ∧
+      (2 * (OAI.SeymourSecondNeighborhood.image r₁ S).card ≤
+          S.card + (OAI.SeymourSecondNeighborhood.image r₂
+            (OAI.SeymourSecondNeighborhood.image r₁ S)).card ∨
+       2 * (OAI.SeymourSecondNeighborhood.image r₂ S).card ≤
+          S.card + (OAI.SeymourSecondNeighborhood.image r₁
+            (OAI.SeymourSecondNeighborhood.image r₂ S)).card) := by
+  classical
+  have : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  intro r₁ r₂
+  have hor : ∀ u v, r₁ u v → ¬ r₂ v u := by
+    intro u v h1 h2
+    obtain ⟨_, t1, ht1a, ht1b, hw1⟩ := Finset.mem_filter.mp h1
+    obtain ⟨_, t2, ht2a, ht2b, hw2⟩ := Finset.mem_filter.mp h2
+    exact hf (t1 + t2) (by omega) (by omega) u (hasWalk_append hw1 hw2)
+  have hpos1 : ∀ v, ∃ u, r₁ u v := fun v => by
+    obtain ⟨u, hw⟩ := exists_walk_in hpos a v
+    exact ⟨u, Finset.mem_filter.mpr ⟨Finset.mem_univ v, a, ha, le_rfl, hw⟩⟩
+  have hpos2 : ∀ v, ∃ u, r₂ u v := fun v => by
+    obtain ⟨u, hw⟩ := exists_walk_in hpos b v
+    exact ⟨u, Finset.mem_filter.mpr ⟨Finset.mem_univ v, b, hb, le_rfl, hw⟩⟩
+  obtain ⟨P, Q, hPQ, hnonpos⟩ := exists_asymAdmissible_nonpos_growth hor
+  by_contra hnone
+  push Not at hnone
+  have hcol_lt : ∀ j : Fin m,
+      (OAI.SeymourSecondNeighborhood.Extremal.column P j).card +
+      (OAI.SeymourSecondNeighborhood.Extremal.column
+        (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₂
+          (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₁ P)) j).card <
+      2 * (OAI.SeymourSecondNeighborhood.Extremal.column
+        (OAI.SeymourSecondNeighborhood.Pruning.leftImage r₁ P) j).card := by
+    intro j
+    rw [OAI.SeymourSecondNeighborhood.Extremal.column_leftImage,
+      OAI.SeymourSecondNeighborhood.Extremal.column_leftImage]
+    have hne : (OAI.SeymourSecondNeighborhood.Extremal.column P j).Nonempty :=
+      ⟨j, OAI.SeymourSecondNeighborhood.Extremal.mem_column.mpr
+        (hPQ.diag_left (OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal.mpr rfl))⟩
+    have hne_univ : OAI.SeymourSecondNeighborhood.Extremal.column P j ≠ Finset.univ := by
+      intro huniv
+      obtain ⟨s, hsj⟩ := hpos2 j
+      obtain ⟨p, hps⟩ := hpos1 s
+      have hpj : (p, j) ∈ P := OAI.SeymourSecondNeighborhood.Extremal.mem_column.mp
+        (by rw [huniv]; exact Finset.mem_univ p)
+      have hss : (s, s) ∈ Q :=
+        hPQ.diag_right (OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal.mpr rfl)
+      exact hPQ.compatible (p, j) hpj (s, s) hss ⟨hps, hsj⟩
+    exact (hnone _ hne hne_univ).1
+  have hrow_lt : ∀ i : Fin m,
+      (OAI.SeymourSecondNeighborhood.Extremal.row Q i).card +
+      (OAI.SeymourSecondNeighborhood.Extremal.row
+        (OAI.SeymourSecondNeighborhood.Pruning.rightImage r₁
+          (OAI.SeymourSecondNeighborhood.Pruning.rightImage r₂ Q)) i).card <
+      2 * (OAI.SeymourSecondNeighborhood.Extremal.row
+        (OAI.SeymourSecondNeighborhood.Pruning.rightImage r₂ Q) i).card := by
+    intro i
+    rw [OAI.SeymourSecondNeighborhood.Extremal.row_rightImage,
+      OAI.SeymourSecondNeighborhood.Extremal.row_rightImage]
+    have hne : (OAI.SeymourSecondNeighborhood.Extremal.row Q i).Nonempty :=
+      ⟨i, OAI.SeymourSecondNeighborhood.Extremal.mem_row.mpr
+        (hPQ.diag_right (OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal.mpr rfl))⟩
+    have hne_univ : OAI.SeymourSecondNeighborhood.Extremal.row Q i ≠ Finset.univ := by
+      intro huniv
+      obtain ⟨p, hpi⟩ := hpos1 i
+      obtain ⟨s, hsp⟩ := hpos2 p
+      have his : (i, s) ∈ Q := OAI.SeymourSecondNeighborhood.Extremal.mem_row.mp
+        (by rw [huniv]; exact Finset.mem_univ s)
+      have hpp : (p, p) ∈ P :=
+        hPQ.diag_left (OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal.mpr rfl)
+      exact hPQ.compatible (p, p) hpp (i, s) his ⟨hpi, hsp⟩
+    exact (hnone _ hne hne_univ).2
+  have hsumP := Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty (fun j _ => hcol_lt j)
+  have hsumQ := Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty (fun i _ => hrow_lt i)
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum,
+    ← OAI.SeymourSecondNeighborhood.Extremal.card_eq_sum_card_column,
+    ← OAI.SeymourSecondNeighborhood.Extremal.card_eq_sum_card_row] at hsumP hsumQ
+  omega
+
 end
 
 end LeanCH.DirectCapstone
@@ -6804,3 +7374,21 @@ info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.ballAdmissible_q3_row_
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.ballAdmissible_q3_row_pinning
+
+/--
+info: 'LeanCH.DirectCapstone.asym_pruning' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.asym_pruning
+
+/--
+info: 'LeanCH.DirectCapstone.exists_asymAdmissible_nonpos_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.exists_asymAdmissible_nonpos_growth
+
+/--
+info: 'LeanCH.DirectCapstone.exists_asymBall_nonpos_growth_of_isQFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.exists_asymBall_nonpos_growth_of_isQFree
