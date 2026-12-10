@@ -11742,6 +11742,896 @@ theorem normUsq_q3_eq_mquad_decomposition {V : Type*} [Fintype V] [DecidableEq V
   dsimp only [g]
   ring
 
+/-! ### Part 15: Complete `Φ₂ ≥ 0` (All Oriented Graphs, All Shifts), Out-Closed / Strong-Connectivity Reduction, Extremal Rigidity, and All-Cycle Closure
+
+Formalizes:
+1. `normUsqShift_q2_nonneg`: unconditional `Φ₂(D, w, t) ≥ 0` for EVERY oriented graph `D`,
+   EVERY `w ≥ 0`, and EVERY `t ∈ ℝ` (3-case elementary proof: `t ≤ 0`, `t ≥ W` via non-edge
+   skew identity, and `0 < t < W` via Cauchy–Schwarz).
+2. `normUsqShift_support_monotone` & `normUsqShift_outClosed_ge`: support monotonicity and
+   out-closed reduction (hence any minimum-order counterexample is strongly connected and
+   strictly supported).
+3. `normUsqShift_extremal_diregular`, `posNormUsq_extremal_diregular`,
+   `normUsqShift_extremal_spectral_gap`, `posNormUsq_extremal_spectral_gap`: extremal rigidity
+   on `n = qr + 1` vertices (`Φ_q ≥ 0` — and even clipped `POS-NORM-USQ(q)` — forces every
+   out-regular extremal `q`-free digraph to be `r`-diregular and satisfy `‖Ax‖₂ ≥ ‖x‖₂/q`
+   for all `x ⊥ 1`).
+4. `normUsqShift_cycle_ge`, `normUsqShift_arc2`, `normUsqShift_empty`: all directed `m`-cycles
+   with `m ≥ q + 1`, plus modular-substitution base cases. -/
+
+/-- Helper: Cauchy–Schwarz `(\sum a_u b_u)^2 ≤ (\sum a_u^2) (\sum b_u^2)` over a finite type. -/
+private lemma sq_sum_mul_le_sum_sq_mul_sum_sq {V : Type*} [Fintype V] (a b : V → ℝ) :
+    (∑ u : V, a u * b u) ^ 2 ≤ (∑ u : V, (a u) ^ 2) * (∑ u : V, (b u) ^ 2) := by
+  have hnn : (0 : ℝ) ≤ ∑ u : V, ∑ v : V, (a u * b v - a v * b u) ^ 2 :=
+    Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hid : (∑ u : V, ∑ v : V, (a u * b v - a v * b u) ^ 2) =
+      2 * ((∑ u : V, (a u) ^ 2) * (∑ u : V, (b u) ^ 2) - (∑ u : V, a u * b u) ^ 2) := by
+    have hexp : ∀ u v : V, (a u * b v - a v * b u) ^ 2 =
+        (a u) ^ 2 * (b v) ^ 2 - (2 * (a u * b u)) * (a v * b v) + (a v) ^ 2 * (b u) ^ 2 :=
+      fun u v => by ring
+    have h1 : (∑ u : V, ∑ v : V, (a u) ^ 2 * (b v) ^ 2) =
+        (∑ u : V, (a u) ^ 2) * (∑ v : V, (b v) ^ 2) := by
+      simp_rw [← Finset.mul_sum, ← Finset.sum_mul]
+    have h2 : (∑ u : V, ∑ v : V, (a v) ^ 2 * (b u) ^ 2) =
+        (∑ u : V, (a u) ^ 2) * (∑ v : V, (b v) ^ 2) := by
+      rw [Finset.sum_comm]
+      simp_rw [← Finset.mul_sum, ← Finset.sum_mul]
+    have h3 : (∑ u : V, ∑ v : V, (2 * (a u * b u)) * (a v * b v)) =
+        2 * (∑ u : V, a u * b u) ^ 2 := by
+      calc (∑ u : V, ∑ v : V, (2 * (a u * b u)) * (a v * b v))
+          = ∑ u : V, (2 * (a u * b u)) * ∑ v : V, a v * b v := by
+            refine Finset.sum_congr rfl fun u _ => (Finset.mul_sum _ _ _).symm
+        _ = (∑ u : V, 2 * (a u * b u)) * ∑ v : V, a v * b v := (Finset.sum_mul _ _ _).symm
+        _ = (2 * ∑ u : V, a u * b u) * ∑ v : V, a v * b v := by rw [← Finset.mul_sum]
+        _ = 2 * (∑ u : V, a u * b u) ^ 2 := by ring
+    simp_rw [hexp, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+    rw [h1, h2, h3]
+    ring
+  linarith
+
+/-- Helper: for any `w ≥ 0`, `∑ w_u^2 ≤ (∑ w_u)^2`. -/
+private lemma sum_sq_le_sq_sum_of_nonneg {V : Type*} [Fintype V]
+    (w : V → ℝ) (hw : ∀ u, 0 ≤ w u) :
+    (∑ u : V, (w u) ^ 2) ≤ (∑ u : V, w u) ^ 2 := by
+  have hsq : (∑ u : V, w u) ^ 2 = ∑ u : V, ∑ v : V, w u * w v := by
+    rw [sq, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun u _ => Finset.mul_sum _ _ _
+  rw [hsq]
+  refine Finset.sum_le_sum fun u _ => ?_
+  have hterm : (w u) ^ 2 = w u * w u := sq (w u)
+  rw [hterm]
+  exact Finset.single_le_sum (fun v _ => mul_nonneg (hw u) (hw v)) (Finset.mem_univ u)
+
+/-- **Universal All-`q` Density-Window Theorem for `normUsqShift`:**
+    For EVERY `q`, EVERY nonempty digraph `D`, EVERY `w ≥ 0`, and EVERY `t ∈ ℝ`,
+    if `q * wᵀ A w ≤ W² - ∑ w_u²`, then `0 ≤ normUsqShift q D w t`.
+    At `q = 2`, this holds unconditionally for every oriented graph (`Φ₂ ≥ 0`);
+    at `q = 3` on a 3-free digraph, the hypothesis is literally weighted Conjecture E
+    with distance-`≥ 3` pairs included (`wᵀ A w ≤ wᵀ (N₂ + R) w`). -/
+theorem normUsqShift_of_weighted_arc_le {V : Type*} [Fintype V] [Nonempty V] (q : ℕ)
+    (D : V → V → Prop) [DecidableRel D]
+    (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) (t : ℝ)
+    (harc : (q : ℝ) * (∑ u : V, w u * ∑ v ∈ outN D u, w v) ≤
+      (∑ u : V, w u) ^ 2 - ∑ u : V, (w u) ^ 2) :
+    0 ≤ normUsqShift q D w t := by
+  let W : ℝ := ∑ u : V, w u
+  let S2 : ℝ := ∑ u : V, (w u) ^ 2
+  have hS2_le : S2 ≤ W ^ 2 := sum_sq_le_sq_sum_of_nonneg w hw
+  have hW_nn : 0 ≤ W := Finset.sum_nonneg fun u _ => hw u
+  have hS2_nn : 0 ≤ S2 := Finset.sum_nonneg fun u _ => sq_nonneg (w u)
+  -- Case 1: `t ≤ 0`
+  by_cases ht0 : t ≤ 0
+  · have hterm : ∀ u : V, t ^ 2 ≤ (t - (q : ℝ) * ∑ v ∈ outN D u, w v) ^ 2 := fun u => by
+      have hout_nn : 0 ≤ ∑ v ∈ outN D u, w v := Finset.sum_nonneg fun v _ => hw v
+      have hq_nn : (0 : ℝ) ≤ (q : ℝ) := by positivity
+      have hqa : 0 ≤ (q : ℝ) * ∑ v ∈ outN D u, w v := mul_nonneg hq_nn hout_nn
+      nlinarith only [ht0, hqa]
+    let v0 : V := Classical.arbitrary V
+    have hsum : t ^ 2 ≤ ∑ u : V, (t - (q : ℝ) * ∑ v ∈ outN D u, w v) ^ 2 :=
+      le_trans (hterm v0)
+        (Finset.single_le_sum (f := fun u => (t - (q : ℝ) * ∑ v ∈ outN D u, w v) ^ 2)
+          (fun u _ => sq_nonneg _) (Finset.mem_univ v0))
+    unfold normUsqShift
+    change 0 ≤ (∑ u : V, (t - (q : ℝ) * ∑ v ∈ outN D u, w v) ^ 2) - t ^ 2 + W ^ 2 - S2
+    linarith
+  push Not at ht0
+  -- Case 2: `W ≤ t`
+  by_cases htW : W ≤ t
+  · let c : ℝ := t - W
+    have hc : 0 ≤ c := by dsimp only [c]; linarith
+    let g : V → ℝ := fun u => W - w u - (q : ℝ) * ∑ v ∈ outN D u, w v
+    have hrew : ∀ u : V, t - (q : ℝ) * ∑ v ∈ outN D u, w v = w u + (g u + c) := fun u => by
+      dsimp only [c, g]; ring
+    have hwg : (∑ u : V, w u * g u) = W ^ 2 - S2 - (q : ℝ) * ∑ u : V, w u * ∑ v ∈ outN D u, w v := by
+      have hterm : ∀ u : V, w u * g u = W * w u - (w u) ^ 2 - (q : ℝ) * (w u * ∑ v ∈ outN D u, w v) :=
+        fun u => by dsimp only [g]; ring
+      simp_rw [hterm, Finset.sum_sub_distrib, ← Finset.mul_sum]
+      change W * W - S2 - _ = _
+      ring
+    have hwg_nn : 0 ≤ ∑ u : V, w u * g u := by rw [hwg]; linarith
+    have hid : normUsqShift q D w t =
+        2 * (∑ u : V, w u * g u) + (∑ u : V, (g u + c) ^ 2) - c ^ 2 := by
+      unfold normUsqShift
+      have hsq : ∀ u : V, (t - (q : ℝ) * ∑ v ∈ outN D u, w v) ^ 2 =
+          (w u) ^ 2 + 2 * (w u * g u) + 2 * c * w u + (g u + c) ^ 2 := fun u => by
+        rw [hrew u]; ring
+      simp_rw [hsq, Finset.sum_add_distrib, ← Finset.mul_sum]
+      change (S2 + 2 * ∑ u : V, w u * g u + 2 * c * W + ∑ u : V, (g u + c) ^ 2) -
+          t ^ 2 + W ^ 2 - S2 = _
+      have ht_eq : t = W + c := by dsimp only [c]; ring
+      rw [ht_eq]
+      ring
+    have hex : ∃ j : V, c ^ 2 ≤ (g j + c) ^ 2 := by
+      by_contra hno
+      push Not at hno
+      have hneg : ∀ u : V, g u < 0 := by
+        intro u
+        by_contra hu
+        push Not at hu
+        have : c ^ 2 ≤ (g u + c) ^ 2 := by nlinarith only [hc, hu]
+        exact (hno u).not_ge this
+      have hw0 : ∀ u : V, w u = 0 := by
+        intro u
+        by_contra hu
+        have hwp : 0 < w u := lt_of_le_of_ne (hw u) (Ne.symm hu)
+        have hlt : (∑ v : V, w v * g v) < 0 := by
+          refine (Finset.sum_lt_sum (s := Finset.univ)
+            (f := fun v => w v * g v) (g := fun _ => (0 : ℝ))
+            (fun v _ => mul_nonpos_of_nonneg_of_nonpos (hw v) (hneg v).le)
+            ⟨u, Finset.mem_univ u, mul_neg_of_pos_of_neg hwp (hneg u)⟩).trans_eq (by simp)
+        linarith
+      let v0 : V := Classical.arbitrary V
+      have hg0 : g v0 = 0 := by
+        dsimp only [g, W]
+        simp [hw0]
+      linarith [hneg v0]
+    obtain ⟨j, hj⟩ := hex
+    have hsum_gc : c ^ 2 ≤ ∑ u : V, (g u + c) ^ 2 :=
+      le_trans hj (Finset.single_le_sum (fun u _ => sq_nonneg (g u + c)) (Finset.mem_univ j))
+    rw [hid]
+    linarith
+  -- Case 3: `0 < t < W`
+  push Not at htW
+  by_cases hgap : S2 ≤ W ^ 2 - t ^ 2
+  · unfold normUsqShift
+    have hsq_nn : 0 ≤ ∑ u : V, (t - (q : ℝ) * ∑ v ∈ outN D u, w v) ^ 2 :=
+      Finset.sum_nonneg fun _ _ => sq_nonneg _
+    change 0 ≤ (∑ u : V, (t - (q : ℝ) * ∑ v ∈ outN D u, w v) ^ 2) - t ^ 2 + W ^ 2 - S2
+    linarith
+  push Not at hgap
+  have hW2t2_pos : 0 < W ^ 2 - t ^ 2 := by nlinarith only [ht0, htW]
+  have hS2_pos : 0 < S2 := by linarith
+  have hdot : S2 - W * (W - t) ≤ ∑ u : V, w u * (t - (q : ℝ) * ∑ v ∈ outN D u, w v) := by
+    have hterm : ∀ u : V, w u * (t - (q : ℝ) * ∑ v ∈ outN D u, w v) =
+        t * w u - (q : ℝ) * (w u * ∑ v ∈ outN D u, w v) := fun u => by ring
+    simp_rw [hterm, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    change S2 - W * (W - t) ≤ t * W - (q : ℝ) * ∑ u : V, w u * ∑ v ∈ outN D u, w v
+    linarith
+  have hlhs_pos : 0 < S2 - W * (W - t) := by nlinarith only [ht0, htW, hgap]
+  have hcs := sq_sum_mul_le_sum_sq_mul_sum_sq w (fun u => t - (q : ℝ) * ∑ v ∈ outN D u, w v)
+  have hsq_le : (S2 - W * (W - t)) ^ 2 ≤
+      (∑ u : V, w u * (t - (q : ℝ) * ∑ v ∈ outN D u, w v)) ^ 2 := by
+    nlinarith only [hlhs_pos, hdot]
+  have halg : (S2 - W * (W - t)) ^ 2 =
+      S2 * (S2 - (W ^ 2 - t ^ 2)) + (W - t) ^ 2 * (W ^ 2 - S2) := by ring
+  have hextra : 0 ≤ (W - t) ^ 2 * (W ^ 2 - S2) :=
+    mul_nonneg (sq_nonneg _) (by linarith)
+  have hprod_le : S2 * (S2 - (W ^ 2 - t ^ 2)) ≤
+      S2 * (∑ u : V, (t - (q : ℝ) * ∑ v ∈ outN D u, w v) ^ 2) := by
+    linarith
+  have hfinal : S2 - (W ^ 2 - t ^ 2) ≤ ∑ u : V, (t - (q : ℝ) * ∑ v ∈ outN D u, w v) ^ 2 := by
+    nlinarith only [hS2_pos, hprod_le]
+  unfold normUsqShift
+  change 0 ≤ (∑ u : V, (t - (q : ℝ) * ∑ v ∈ outN D u, w v) ^ 2) - t ^ 2 + W ^ 2 - S2
+  linarith
+
+/-- **Complete Unconditional `Φ₂ ≥ 0` (All Oriented Graphs, All `w ≥ 0`, All `t ∈ ℝ`):**
+    Immediate corollary of `normUsqShift_of_weighted_arc_le` since every oriented graph satisfies
+    `2 wᵀ A w ≤ W² - ∑ w_u²`. -/
+theorem normUsqShift_q2_nonneg {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
+    (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 2)
+    (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) (t : ℝ) :
+    0 ≤ normUsqShift 2 D w t := by
+  classical
+  have hirr : ∀ u : V, ¬ D u u := fun u h => hf 1 (by decide) (by decide) u ⟨u, h, rfl⟩
+  have hasym : ∀ u v : V, D u v → ¬ D v u := fun u v h1 h2 =>
+    hf 2 (by decide) (by decide) u ⟨v, h1, u, h2, rfl⟩
+  refine normUsqShift_of_weighted_arc_le 2 D w hw t ?_
+  have hskew := sum_weight_mul_score_eq_zero D w
+  have hin_eq : (∑ u : V, w u * ∑ v ∈ inN D u, w v) = ∑ u : V, w u * ∑ v ∈ outN D u, w v := by
+    simp_rw [mul_sub, Finset.sum_sub_distrib] at hskew
+    linarith
+  have hpart : ∀ u : V, w u + (∑ v ∈ outN D u, w v) + (∑ v ∈ inN D u, w v) ≤ ∑ v : V, w v := by
+    intro u
+    have h1 : (∑ v ∈ outN D u, w v) = ∑ v : V, if D u v then w v else 0 := sum_outN_eq D u w
+    have h2 : (∑ v ∈ inN D u, w v) = ∑ v : V, if D v u then w v else 0 := sum_inN_eq D u w
+    have h0 : w u = ∑ v : V, if u = v then w v else 0 := by simp
+    rw [h0, h1, h2]
+    simp_rw [← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun v _ => ?_
+    by_cases huv : u = v
+    · subst huv; simp [hirr u]
+    · by_cases hduv : D u v
+      · simp [huv, hduv, hasym u v hduv]
+      · by_cases hdvu : D v u
+        · simp [huv, hduv, hdvu]
+        · simp [huv, hduv, hdvu, hw v]
+  have hmul : (∑ u : V, (w u) ^ 2) + (∑ u : V, w u * ∑ v ∈ outN D u, w v) +
+      (∑ u : V, w u * ∑ v ∈ inN D u, w v) ≤ (∑ u : V, w u) ^ 2 := by
+    have hW2 : (∑ u : V, w u) ^ 2 = ∑ u : V, w u * (∑ v : V, w v) := by
+      rw [← Finset.sum_mul, sq]
+    rw [hW2, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun u _ => ?_
+    have hle := mul_le_mul_of_nonneg_left (hpart u) (hw u)
+    linarith [sq (w u)]
+  push_cast
+  linarith
+
+/-- **Exact `q = 3` Conjecture-E Corridor for `Φ₃`:**
+    On ANY 3-free digraph `D`, whenever weighted Conjecture E `wᵀ A w ≤ wᵀ N₂ w` holds,
+    `0 ≤ normUsqShift 3 D w t` for EVERY `t ∈ ℝ`. -/
+theorem normUsqShift_q3_of_weighted_conjE {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
+    (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 3)
+    (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) (t : ℝ)
+    (hE : (∑ u : V, w u * ∑ v ∈ outN D u, w v) ≤ ∑ u : V, w u * ∑ v ∈ exactSecondN D u, w v) :
+    0 ≤ normUsqShift 3 D w t := by
+  classical
+  have hirr : ∀ u : V, ¬ D u u := fun u h => hf 1 (by decide) (by decide) u ⟨u, h, rfl⟩
+  have hasym : ∀ u v : V, D u v → ¬ D v u := fun u v h1 h2 =>
+    hf 2 (by decide) (by decide) u ⟨v, h1, u, h2, rfl⟩
+  have hno3 : ∀ u v z : V, D u z → D z v → ¬ D v u := fun u v z h1 h2 h3 =>
+    hf 3 (by decide) (by decide) u ⟨z, h1, v, h2, u, h3, rfl⟩
+  refine normUsqShift_of_weighted_arc_le 3 D w hw t ?_
+  have hskew := sum_weight_mul_score_eq_zero D w
+  have hin_eq : (∑ u : V, w u * ∑ v ∈ inN D u, w v) = ∑ u : V, w u * ∑ v ∈ outN D u, w v := by
+    simp_rw [mul_sub, Finset.sum_sub_distrib] at hskew
+    linarith
+  have hpart : ∀ u : V, w u + (∑ v ∈ outN D u, w v) + (∑ v ∈ inN D u, w v) +
+      (∑ v ∈ exactSecondN D u, w v) ≤ ∑ v : V, w v := by
+    intro u
+    have h1 : (∑ v ∈ outN D u, w v) = ∑ v : V, if D u v then w v else 0 := sum_outN_eq D u w
+    have h2 : (∑ v ∈ inN D u, w v) = ∑ v : V, if D v u then w v else 0 := sum_inN_eq D u w
+    have h3 : (∑ v ∈ exactSecondN D u, w v) = ∑ v : V, if v ∈ exactSecondN D u then w v else 0 := by
+      rw [← Finset.sum_filter]; refine Finset.sum_congr ?_ (fun _ _ => rfl); ext v; simp
+    have h0 : w u = ∑ v : V, if u = v then w v else 0 := by simp
+    rw [h0, h1, h2, h3]
+    simp_rw [← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun v _ => ?_
+    by_cases huv : u = v
+    · subst huv
+      have hnot2 : u ∉ exactSecondN D u := fun h => (mem_exactSecondN.mp h).1 rfl
+      simp [hirr u, hnot2]
+    · by_cases hduv : D u v
+      · have hnot2 : v ∉ exactSecondN D u := fun h => (mem_exactSecondN.mp h).2.1 hduv
+        simp [huv, hduv, hasym u v hduv, hnot2]
+      · by_cases hdvu : D v u
+        · have hnot2 : v ∉ exactSecondN D u := fun h => by
+            obtain ⟨_, _, z, huz, hzv⟩ := mem_exactSecondN.mp h
+            exact hno3 u v z huz hzv hdvu
+          simp [huv, hduv, hdvu, hnot2]
+        · by_cases hn2 : v ∈ exactSecondN D u
+          · simp [huv, hduv, hdvu, hn2]
+          · simp [huv, hduv, hdvu, hn2, hw v]
+  have hmul : (∑ u : V, (w u) ^ 2) + (∑ u : V, w u * ∑ v ∈ outN D u, w v) +
+      (∑ u : V, w u * ∑ v ∈ inN D u, w v) + (∑ u : V, w u * ∑ v ∈ exactSecondN D u, w v) ≤
+      (∑ u : V, w u) ^ 2 := by
+    have hW2 : (∑ u : V, w u) ^ 2 = ∑ u : V, w u * (∑ v : V, w v) := by
+      rw [← Finset.sum_mul, sq]
+    rw [hW2, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun u _ => ?_
+    have hle := mul_le_mul_of_nonneg_left (hpart u) (hw u)
+    linarith [sq (w u)]
+  push_cast
+  linarith
+
+/-- **Support Monotonicity of `normUsqShift`:**
+    If `w` vanishes outside `S`, then `normUsqShift q D[S] (w|_S) t ≤ normUsqShift q D w t`.
+    Hence any minimum-order counterexample to `Φ_q ≥ 0` has strictly positive weights everywhere. -/
+theorem normUsqShift_support_monotone {V : Type*} [Fintype V] [DecidableEq V] (q : ℕ)
+    (D : V → V → Prop) [DecidableRel D]
+    (S : Finset V) (w : V → ℝ) (hsupp : ∀ v, v ∉ S → w v = 0) (t : ℝ) :
+    normUsqShift q (fun u v : {x // x ∈ S} => D u.1 v.1) (fun u => w u.1) t ≤
+      normUsqShift q D w t := by
+  let Ds : {x // x ∈ S} → {x // x ∈ S} → Prop := fun u v => D u.1 v.1
+  let ws : {x // x ∈ S} → ℝ := fun u => w u.1
+  have hsum_sub : ∀ f : V → ℝ, (∀ v, v ∉ S → f v = 0) →
+      (∑ u : {x // x ∈ S}, f u.1) = ∑ v : V, f v := by
+    intro f hf
+    rw [Finset.univ_eq_attach, Finset.sum_attach (s := S) (f := f)]
+    refine Finset.sum_subset (Finset.subset_univ S) ?_
+    intro v _ hvS
+    exact hf v hvS
+  have hW_eq : (∑ u : {x // x ∈ S}, ws u) = ∑ v : V, w v := hsum_sub w hsupp
+  have hW2_eq : (∑ u : {x // x ∈ S}, (ws u) ^ 2) = ∑ v : V, (w v) ^ 2 :=
+    hsum_sub (fun v => (w v) ^ 2) (fun v hv => by simp [hsupp v hv])
+  have hout_eq : ∀ u : {x // x ∈ S}, (∑ v ∈ outN Ds u, ws v) = ∑ v ∈ outN D u.1, w v := fun u => by
+    rw [sum_outN_eq Ds, sum_outN_eq D]
+    exact hsum_sub (fun v => if D u.1 v then w v else 0) (fun v hv => by simp [hsupp v hv])
+  have hsq_le : (∑ u : {x // x ∈ S}, (t - (q : ℝ) * ∑ v ∈ outN Ds u, ws v) ^ 2) ≤
+      ∑ u : V, (t - (q : ℝ) * ∑ v ∈ outN D u, w v) ^ 2 := by
+    simp_rw [hout_eq]
+    rw [Finset.univ_eq_attach,
+      Finset.sum_attach (s := S) (f := fun u => (t - (q : ℝ) * ∑ v ∈ outN D u, w v) ^ 2)]
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ S) (fun _ _ _ => sq_nonneg _)
+  unfold normUsqShift
+  change (∑ u : {x // x ∈ S}, (t - (q : ℝ) * ∑ v ∈ outN Ds u, ws v) ^ 2) - t ^ 2 +
+      (∑ u : {x // x ∈ S}, ws u) ^ 2 - (∑ u : {x // x ∈ S}, (ws u) ^ 2) ≤ _
+  rw [hW_eq, hW2_eq]
+  linarith
+
+/-- **Out-Closed Reduction for `normUsqShift` (Lemma A2 ⇒ Strong Connectivity):**
+    If `S ⊆ V` has no outgoing arcs (`u ∈ S → D u v → v ∈ S`), then for every `w ≥ 0` and `t ∈ ℝ`,
+    `normUsqShift q D[S] (w|_S) t ≤ normUsqShift q D w t`.
+    Thus any minimum-order counterexample to `Φ_q ≥ 0` is strongly connected. -/
+theorem normUsqShift_outClosed_ge {V : Type*} [Fintype V] [DecidableEq V] (q : ℕ)
+    (D : V → V → Prop) [DecidableRel D]
+    (S : Finset V) (hclosed : ∀ u ∈ S, ∀ v, D u v → v ∈ S)
+    (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) (t : ℝ) :
+    normUsqShift q (fun u v : {x // x ∈ S} => D u.1 v.1) (fun u => w u.1) t ≤
+      normUsqShift q D w t := by
+  let Ds : {x // x ∈ S} → {x // x ∈ S} → Prop := fun u v => D u.1 v.1
+  let ws : {x // x ∈ S} → ℝ := fun u => w u.1
+  have hout_eq : ∀ u : {x // x ∈ S}, (∑ v ∈ outN Ds u, ws v) = ∑ v ∈ outN D u.1, w v := fun u => by
+    rw [sum_outN_eq Ds, sum_outN_eq D]
+    rw [Finset.univ_eq_attach,
+      Finset.sum_attach (s := S) (f := fun v => if D u.1 v then w v else 0)]
+    refine Finset.sum_subset (Finset.subset_univ S) ?_
+    intro v _ hvS
+    have hnot : ¬ D u.1 v := fun huv => hvS (hclosed u.1 u.2 v huv)
+    simp [hnot]
+  have hsq_le : (∑ u : {x // x ∈ S}, (t - (q : ℝ) * ∑ v ∈ outN Ds u, ws v) ^ 2) ≤
+      ∑ u : V, (t - (q : ℝ) * ∑ v ∈ outN D u, w v) ^ 2 := by
+    simp_rw [hout_eq]
+    rw [Finset.univ_eq_attach,
+      Finset.sum_attach (s := S) (f := fun u => (t - (q : ℝ) * ∑ v ∈ outN D u, w v) ^ 2)]
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ S) (fun _ _ _ => sq_nonneg _)
+  let WS : ℝ := ∑ u ∈ S, w u
+  let WT : ℝ := ∑ u ∈ Finset.univ \ S, w u
+  have hWS_eq : (∑ u : {x // x ∈ S}, ws u) = WS := by
+    rw [Finset.univ_eq_attach, Finset.sum_attach (s := S) (f := w)]
+  have hWS2_eq : (∑ u : {x // x ∈ S}, (ws u) ^ 2) = ∑ u ∈ S, (w u) ^ 2 := by
+    rw [Finset.univ_eq_attach, Finset.sum_attach (s := S) (f := fun u => (w u) ^ 2)]
+  have hW_split : (∑ u : V, w u) = WS + WT := by
+    rw [← Finset.sum_sdiff (Finset.subset_univ S)]; dsimp only [WS, WT]; ring
+  have hW2_split : (∑ u : V, (w u) ^ 2) = (∑ u ∈ S, (w u) ^ 2) + ∑ u ∈ Finset.univ \ S, (w u) ^ 2 := by
+    rw [← Finset.sum_sdiff (Finset.subset_univ S)]; ring
+  have hWT_sq : (∑ u ∈ Finset.univ \ S, (w u) ^ 2) ≤ WT ^ 2 := by
+    have hsq : WT ^ 2 = ∑ u ∈ Finset.univ \ S, ∑ v ∈ Finset.univ \ S, w u * w v := by
+      dsimp only [WT]; rw [sq, Finset.sum_mul]
+      refine Finset.sum_congr rfl fun u _ => Finset.mul_sum _ _ _
+    rw [hsq]
+    refine Finset.sum_le_sum fun u hu => ?_
+    rw [sq]
+    exact Finset.single_le_sum (fun v _ => mul_nonneg (hw u) (hw v)) hu
+  have hWS_nn : 0 ≤ WS := Finset.sum_nonneg fun u _ => hw u
+  have hWT_nn : 0 ≤ WT := Finset.sum_nonneg fun u _ => hw u
+  unfold normUsqShift
+  change (∑ u : {x // x ∈ S}, (t - (q : ℝ) * ∑ v ∈ outN Ds u, ws v) ^ 2) - t ^ 2 +
+      (∑ u : {x // x ∈ S}, ws u) ^ 2 - (∑ u : {x // x ∈ S}, (ws u) ^ 2) ≤ _
+  rw [hWS_eq, hWS2_eq, hW_split, hW2_split]
+  have hprod : 0 ≤ 2 * WS * WT := mul_nonneg (mul_nonneg (by norm_num) hWS_nn) hWT_nn
+  linarith [hsq_le, hWT_sq, hprod]
+
+/-- Helper: double-sum identity `∑_u ∑_{v ∈ outN D u} f v = ∑_v d⁻(v) * f v`. -/
+private lemma sum_outN_eq_sum_inDeg_mul {V : Type*} [Fintype V]
+    (D : V → V → Prop) [DecidableRel D] (f : V → ℝ) :
+    (∑ u : V, ∑ v ∈ outN D u, f v) = ∑ v : V, ((inN D v).card : ℝ) * f v := by
+  have h1 : ∀ u : V, (∑ v ∈ outN D u, f v) = ∑ v : V, if D u v then f v else 0 :=
+    fun u => sum_outN_eq D u f
+  simp_rw [h1]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun v _ => ?_
+  have h2 : (∑ u : V, if D u v then f v else 0) = ∑ _u ∈ inN D v, f v :=
+    (sum_inN_eq D v (fun _ => f v)).symm
+  rw [h2, Finset.sum_const, nsmul_eq_mul]
+
+/-- **Extremal Rigidity Part 1 (for Clipped `POS-NORM-USQ(q)`):**
+    If `D` is `r`-out-regular on `n = qr + 1` vertices (`q, r ≥ 1`) and satisfies clipped
+    `POS-NORM-USQ(q)` for all `w ≥ 0`, then `D` MUST be strictly `r`-in-regular (`d⁻(v) = r` for all `v`).
+    Equivalently, ANY non-in-regular `r`-out-regular `q`-free digraph on `qr + 1` vertices refutes
+    BOTH clipped `POS-NORM-USQ(q)` AND unclipped `Φ_q ≥ 0` simultaneously. -/
+theorem posNormUsq_extremal_diregular {q r : ℕ} (hq : 1 ≤ q)
+    (D : Fin (q * r + 1) → Fin (q * r + 1) → Prop) [DecidableRel D]
+    (hout : ∀ u, (outN D u).card = r)
+    (hpos : ∀ w : Fin (q * r + 1) → ℝ, (∀ v, 0 ≤ w v) →
+      (∑ u, (w u) ^ 2) ≤
+        ∑ u, (max ((∑ v, w v) - (q : ℝ) * ∑ v ∈ outN D u, w v) 0) ^ 2) :
+    ∀ v, (inN D v).card = r := by
+  let n : ℕ := q * r + 1
+  let h : Fin (q * r + 1) → ℝ := fun v => ((inN D v).card : ℝ) - (r : ℝ)
+  have hsum_in : (∑ v : Fin (q * r + 1), ((inN D v).card : ℝ)) = (n : ℝ) * (r : ℝ) := by
+    have h1 := sum_outN_eq_sum_inDeg_mul D (fun _ => (1 : ℝ))
+    simp only [mul_one, Finset.sum_const, nsmul_eq_mul] at h1
+    simp_rw [hout] at h1
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h1
+    exact h1.symm
+  have hsum_h : (∑ v : Fin (q * r + 1), h v) = 0 := by
+    dsimp only [h]
+    rw [Finset.sum_sub_distrib, hsum_in, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul, sub_self]
+  let S : ℝ := ∑ v : Fin (q * r + 1), (h v) ^ 2
+  have hS_zero : S = 0 := by
+    by_contra hSne
+    have hS_pos : 0 < S := lt_of_le_of_ne (Finset.sum_nonneg fun _ _ => sq_nonneg _) (Ne.symm hSne)
+    let Ah : Fin (q * r + 1) → ℝ := fun u => ∑ v ∈ outN D u, h v
+    have hsum_Ah : (∑ u : Fin (q * r + 1), Ah u) = S := by
+      dsimp only [Ah]
+      rw [sum_outN_eq_sum_inDeg_mul D h]
+      have hterm : ∀ v : Fin (q * r + 1), ((inN D v).card : ℝ) * h v = (h v) ^ 2 + (r : ℝ) * h v := fun v => by
+        dsimp only [h]; ring
+      simp_rw [hterm, Finset.sum_add_distrib, ← Finset.mul_sum, hsum_h, mul_zero, add_zero]
+      rfl
+    let B : ℝ := 1 + (∑ v : Fin (q * r + 1), |h v|) + (q : ℝ) * (∑ u : Fin (q * r + 1), |Ah u|) +
+      (q : ℝ) ^ 2 * (∑ u : Fin (q * r + 1), (Ah u) ^ 2)
+    have hq_pos : (0 : ℝ) < (q : ℝ) := by exact_mod_cast hq
+    have hB_ge : 1 ≤ B := by
+      have h1 : 0 ≤ ∑ v : Fin (q * r + 1), |h v| := Finset.sum_nonneg fun _ _ => abs_nonneg _
+      have h2 : 0 ≤ (q : ℝ) * ∑ u : Fin (q * r + 1), |Ah u| :=
+        mul_nonneg hq_pos.le (Finset.sum_nonneg fun _ _ => abs_nonneg _)
+      have h3 : 0 ≤ (q : ℝ) ^ 2 * ∑ u : Fin (q * r + 1), (Ah u) ^ 2 :=
+        mul_nonneg (sq_nonneg _) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+      dsimp only [B]; linarith
+    have hB_pos : 0 < B := by linarith
+    let num : ℝ := min 1 ((q : ℝ) * S)
+    have hnum_pos : 0 < num := lt_min zero_lt_one (mul_pos hq_pos hS_pos)
+    let eps : ℝ := num / B
+    have heps_pos : 0 < eps := div_pos hnum_pos hB_pos
+    let w : Fin (q * r + 1) → ℝ := fun v => 1 + eps * h v
+    have hw_nn : ∀ v : Fin (q * r + 1), 0 ≤ w v := fun v => by
+      have hle1 : |h v| ≤ ∑ u : Fin (q * r + 1), |h u| :=
+        Finset.single_le_sum (fun u _ => abs_nonneg (h u)) (Finset.mem_univ v)
+      have hle2 : |h v| ≤ B := by
+        have h2 : 0 ≤ (q : ℝ) * ∑ u : Fin (q * r + 1), |Ah u| :=
+          mul_nonneg hq_pos.le (Finset.sum_nonneg fun _ _ => abs_nonneg _)
+        have h3 : 0 ≤ (q : ℝ) ^ 2 * ∑ u : Fin (q * r + 1), (Ah u) ^ 2 :=
+          mul_nonneg (sq_nonneg _) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+        dsimp only [B]; linarith
+      have hnum1 : num ≤ 1 := min_le_left _ _
+      have habs : eps * |h v| ≤ 1 := by
+        dsimp only [eps]
+        rw [div_mul_eq_mul_div, div_le_one hB_pos]
+        nlinarith only [hnum1, hle2, abs_nonneg (h v)]
+      have hneg : -|h v| ≤ h v := neg_abs_le (h v)
+      dsimp only [w]
+      nlinarith only [heps_pos, habs, hneg]
+    have hW : (∑ v : Fin (q * r + 1), w v) = (n : ℝ) := by
+      dsimp only [w]
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, hsum_h, mul_zero, add_zero,
+        Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+    have hAw : ∀ u : Fin (q * r + 1), (∑ v ∈ outN D u, w v) = (r : ℝ) + eps * Ah u := fun u => by
+      dsimp only [w, Ah]
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul, mul_one, hout u]
+    have hgap_nn : ∀ u : Fin (q * r + 1), 0 ≤ 1 - (q : ℝ) * eps * Ah u := fun u => by
+      have hle1 : |Ah u| ≤ ∑ v : Fin (q * r + 1), |Ah v| :=
+        Finset.single_le_sum (fun v _ => abs_nonneg (Ah v)) (Finset.mem_univ u)
+      have hle2 : (q : ℝ) * |Ah u| ≤ B := by
+        have h1 : 0 ≤ ∑ v : Fin (q * r + 1), |h v| := Finset.sum_nonneg fun _ _ => abs_nonneg _
+        have h2 : (q : ℝ) * |Ah u| ≤ (q : ℝ) * ∑ v : Fin (q * r + 1), |Ah v| :=
+          mul_le_mul_of_nonneg_left hle1 hq_pos.le
+        have h3 : 0 ≤ (q : ℝ) ^ 2 * ∑ v : Fin (q * r + 1), (Ah v) ^ 2 :=
+          mul_nonneg (sq_nonneg _) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+        dsimp only [B]; linarith
+      have hnum1 : num ≤ 1 := min_le_left _ _
+      have habs : (q : ℝ) * eps * |Ah u| ≤ 1 := by
+        have hrew : (q : ℝ) * eps * |Ah u| = num * ((q : ℝ) * |Ah u|) / B := by
+          dsimp only [eps]; ring
+        rw [hrew, div_le_one hB_pos]
+        have hqa_nn : 0 ≤ (q : ℝ) * |Ah u| := mul_nonneg hq_pos.le (abs_nonneg _)
+        nlinarith only [hnum1, hle2, hqa_nn]
+      have hle_abs : Ah u ≤ |Ah u| := le_abs_self (Ah u)
+      have hqeps_nn : 0 ≤ (q : ℝ) * eps := mul_nonneg hq_pos.le heps_pos.le
+      nlinarith only [hqeps_nn, habs, hle_abs]
+    have hbound := hpos w hw_nn
+    have hmax_eq : ∀ u : Fin (q * r + 1),
+        max ((∑ v : Fin (q * r + 1), w v) - (q : ℝ) * ∑ v ∈ outN D u, w v) 0 =
+          1 - (q : ℝ) * eps * Ah u := fun u => by
+      rw [hW, hAw u]
+      have hn_cast : (n : ℝ) = (q : ℝ) * (r : ℝ) + 1 := by
+        dsimp only [n]; push_cast; ring
+      have heq : (n : ℝ) - (q : ℝ) * ((r : ℝ) + eps * Ah u) = 1 - (q : ℝ) * eps * Ah u := by
+        rw [hn_cast]; ring
+      rw [heq, max_eq_left (hgap_nn u)]
+    simp_rw [hmax_eq] at hbound
+    have hL : (∑ u : Fin (q * r + 1), (w u) ^ 2) = (n : ℝ) + eps ^ 2 * S := by
+      have hterm : ∀ u : Fin (q * r + 1), (w u) ^ 2 = 1 + (2 * eps) * h u + eps ^ 2 * (h u) ^ 2 := fun u => by
+        dsimp only [w]; ring
+      simp_rw [hterm, Finset.sum_add_distrib, ← Finset.mul_sum, hsum_h, mul_zero, add_zero,
+        Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+      rfl
+    have hR : (∑ u : Fin (q * r + 1), (1 - (q : ℝ) * eps * Ah u) ^ 2) =
+        (n : ℝ) - 2 * (q : ℝ) * eps * S + eps ^ 2 * ((q : ℝ) ^ 2 * ∑ u : Fin (q * r + 1), (Ah u) ^ 2) := by
+      have hterm : ∀ u : Fin (q * r + 1), (1 - (q : ℝ) * eps * Ah u) ^ 2 =
+          1 - (2 * (q : ℝ) * eps) * Ah u + (eps ^ 2 * (q : ℝ) ^ 2) * (Ah u) ^ 2 := fun u => by ring
+      simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hsum_Ah,
+        Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+      ring
+    rw [hL, hR] at hbound
+    have hnum_qS : num ≤ (q : ℝ) * S := min_le_right _ _
+    have hq2_le : (q : ℝ) ^ 2 * (∑ u : Fin (q * r + 1), (Ah u) ^ 2) ≤ B := by
+      have h1 : 0 ≤ ∑ v : Fin (q * r + 1), |h v| := Finset.sum_nonneg fun _ _ => abs_nonneg _
+      have h2 : 0 ≤ (q : ℝ) * ∑ u : Fin (q * r + 1), |Ah u| :=
+        mul_nonneg hq_pos.le (Finset.sum_nonneg fun _ _ => abs_nonneg _)
+      dsimp only [B]; linarith
+    have heps_q2 : eps * ((q : ℝ) ^ 2 * ∑ u : Fin (q * r + 1), (Ah u) ^ 2) ≤ (q : ℝ) * S := by
+      dsimp only [eps]
+      rw [div_mul_eq_mul_div, div_le_iff₀ hB_pos]
+      have hAh2_nn : 0 ≤ (q : ℝ) ^ 2 * ∑ u : Fin (q * r + 1), (Ah u) ^ 2 :=
+        mul_nonneg (sq_nonneg _) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+      exact mul_le_mul hnum_qS hq2_le hAh2_nn (mul_pos hq_pos hS_pos).le
+    have hqS_pos : 0 < (q : ℝ) * S := mul_pos hq_pos hS_pos
+    nlinarith only [hbound, heps_q2, heps_pos, hqS_pos, hS_pos]
+  intro v
+  have hv0 : (h v) ^ 2 = 0 :=
+    (Finset.sum_eq_zero_iff_of_nonneg (fun u _ => sq_nonneg (h u))).mp hS_zero v (Finset.mem_univ v)
+  have hv : h v = 0 := sq_eq_zero_iff.mp hv0
+  have hcast : ((inN D v).card : ℝ) = (r : ℝ) := by dsimp only [h] at hv; linarith
+  exact Nat.cast_injective hcast
+
+/-- **Extremal Rigidity Part 1 (for `normUsqShift` / `Φ_q ≥ 0`):**
+    If `0 ≤ normUsqShift q D w (∑ v, w v)` for all `w ≥ 0` on an `r`-out-regular digraph on
+    `qr + 1` vertices (`q ≥ 1`), then `D` MUST be strictly `r`-in-regular. -/
+theorem normUsqShift_extremal_diregular {q r : ℕ} (hq : 1 ≤ q)
+    (D : Fin (q * r + 1) → Fin (q * r + 1) → Prop) [DecidableRel D]
+    (hout : ∀ u, (outN D u).card = r)
+    (hphi : ∀ w : Fin (q * r + 1) → ℝ, (∀ v, 0 ≤ w v) →
+      0 ≤ normUsqShift q D w (∑ v, w v)) :
+    ∀ v, (inN D v).card = r := by
+  let n : ℕ := q * r + 1
+  let h : Fin (q * r + 1) → ℝ := fun v => ((inN D v).card : ℝ) - (r : ℝ)
+  have hsum_in : (∑ v : Fin (q * r + 1), ((inN D v).card : ℝ)) = (n : ℝ) * (r : ℝ) := by
+    have h1 := sum_outN_eq_sum_inDeg_mul D (fun _ => (1 : ℝ))
+    simp only [mul_one, Finset.sum_const, nsmul_eq_mul] at h1
+    simp_rw [hout] at h1
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h1
+    exact h1.symm
+  have hsum_h : (∑ v : Fin (q * r + 1), h v) = 0 := by
+    dsimp only [h]
+    rw [Finset.sum_sub_distrib, hsum_in, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul, sub_self]
+  let S : ℝ := ∑ v : Fin (q * r + 1), (h v) ^ 2
+  have hS_zero : S = 0 := by
+    by_contra hSne
+    have hS_pos : 0 < S := lt_of_le_of_ne (Finset.sum_nonneg fun _ _ => sq_nonneg _) (Ne.symm hSne)
+    let Ah : Fin (q * r + 1) → ℝ := fun u => ∑ v ∈ outN D u, h v
+    have hsum_Ah : (∑ u : Fin (q * r + 1), Ah u) = S := by
+      dsimp only [Ah]
+      rw [sum_outN_eq_sum_inDeg_mul D h]
+      have hterm : ∀ v : Fin (q * r + 1), ((inN D v).card : ℝ) * h v = (h v) ^ 2 + (r : ℝ) * h v := fun v => by
+        dsimp only [h]; ring
+      simp_rw [hterm, Finset.sum_add_distrib, ← Finset.mul_sum, hsum_h, mul_zero, add_zero]
+      rfl
+    let B : ℝ := 1 + (∑ v : Fin (q * r + 1), |h v|) + (q : ℝ) ^ 2 * (∑ u : Fin (q * r + 1), (Ah u) ^ 2)
+    have hq_pos : (0 : ℝ) < (q : ℝ) := by exact_mod_cast hq
+    have hB_ge : 1 ≤ B := by
+      have h1 : 0 ≤ ∑ v : Fin (q * r + 1), |h v| := Finset.sum_nonneg fun _ _ => abs_nonneg _
+      have h3 : 0 ≤ (q : ℝ) ^ 2 * ∑ u : Fin (q * r + 1), (Ah u) ^ 2 :=
+        mul_nonneg (sq_nonneg _) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+      dsimp only [B]; linarith
+    have hB_pos : 0 < B := by linarith
+    let num : ℝ := min 1 ((q : ℝ) * S)
+    have hnum_pos : 0 < num := lt_min zero_lt_one (mul_pos hq_pos hS_pos)
+    let eps : ℝ := num / B
+    have heps_pos : 0 < eps := div_pos hnum_pos hB_pos
+    let w : Fin (q * r + 1) → ℝ := fun v => 1 + eps * h v
+    have hw_nn : ∀ v : Fin (q * r + 1), 0 ≤ w v := fun v => by
+      have hle1 : |h v| ≤ ∑ u : Fin (q * r + 1), |h u| :=
+        Finset.single_le_sum (fun u _ => abs_nonneg (h u)) (Finset.mem_univ v)
+      have hle2 : |h v| ≤ B := by
+        have h3 : 0 ≤ (q : ℝ) ^ 2 * ∑ u : Fin (q * r + 1), (Ah u) ^ 2 :=
+          mul_nonneg (sq_nonneg _) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+        dsimp only [B]; linarith
+      have hnum1 : num ≤ 1 := min_le_left _ _
+      have habs : eps * |h v| ≤ 1 := by
+        dsimp only [eps]
+        rw [div_mul_eq_mul_div, div_le_one hB_pos]
+        nlinarith only [hnum1, hle2, abs_nonneg (h v)]
+      have hneg : -|h v| ≤ h v := neg_abs_le (h v)
+      dsimp only [w]; nlinarith only [heps_pos, habs, hneg]
+    have hW : (∑ v : Fin (q * r + 1), w v) = (n : ℝ) := by
+      dsimp only [w]
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, hsum_h, mul_zero, add_zero,
+        Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+    have hAw : ∀ u : Fin (q * r + 1), (∑ v ∈ outN D u, w v) = (r : ℝ) + eps * Ah u := fun u => by
+      dsimp only [w, Ah]
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul, mul_one, hout u]
+    have hbound := hphi w hw_nn
+    unfold normUsqShift at hbound
+    rw [hW] at hbound
+    have hrew : ∀ u : Fin (q * r + 1), (n : ℝ) - (q : ℝ) * ∑ v ∈ outN D u, w v = 1 - (q : ℝ) * eps * Ah u := fun u => by
+      rw [hAw u]
+      have hn_cast : (n : ℝ) = (q : ℝ) * (r : ℝ) + 1 := by dsimp only [n]; push_cast; ring
+      rw [hn_cast]; ring
+    simp_rw [hrew] at hbound
+    have hL : (∑ u : Fin (q * r + 1), (w u) ^ 2) = (n : ℝ) + eps ^ 2 * S := by
+      have hterm : ∀ u : Fin (q * r + 1), (w u) ^ 2 = 1 + (2 * eps) * h u + eps ^ 2 * (h u) ^ 2 := fun u => by
+        dsimp only [w]; ring
+      simp_rw [hterm, Finset.sum_add_distrib, ← Finset.mul_sum, hsum_h, mul_zero, add_zero,
+        Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+      rfl
+    have hR : (∑ u : Fin (q * r + 1), (1 - (q : ℝ) * eps * Ah u) ^ 2) =
+        (n : ℝ) - 2 * (q : ℝ) * eps * S + eps ^ 2 * ((q : ℝ) ^ 2 * ∑ u : Fin (q * r + 1), (Ah u) ^ 2) := by
+      have hterm : ∀ u : Fin (q * r + 1), (1 - (q : ℝ) * eps * Ah u) ^ 2 =
+          1 - (2 * (q : ℝ) * eps) * Ah u + (eps ^ 2 * (q : ℝ) ^ 2) * (Ah u) ^ 2 := fun u => by ring
+      simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hsum_Ah,
+        Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+      ring
+    rw [hL, hR] at hbound
+    have hnum_qS : num ≤ (q : ℝ) * S := min_le_right _ _
+    have hq2_le : (q : ℝ) ^ 2 * (∑ u : Fin (q * r + 1), (Ah u) ^ 2) ≤ B := by
+      have h1 : 0 ≤ ∑ v : Fin (q * r + 1), |h v| := Finset.sum_nonneg fun _ _ => abs_nonneg _
+      dsimp only [B]; linarith
+    have heps_q2 : eps * ((q : ℝ) ^ 2 * ∑ u : Fin (q * r + 1), (Ah u) ^ 2) ≤ (q : ℝ) * S := by
+      dsimp only [eps]
+      rw [div_mul_eq_mul_div, div_le_iff₀ hB_pos]
+      have hAh2_nn : 0 ≤ (q : ℝ) ^ 2 * ∑ u : Fin (q * r + 1), (Ah u) ^ 2 :=
+        mul_nonneg (sq_nonneg _) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+      exact mul_le_mul hnum_qS hq2_le hAh2_nn (mul_pos hq_pos hS_pos).le
+    have hqS_pos : 0 < (q : ℝ) * S := mul_pos hq_pos hS_pos
+    nlinarith only [hbound, heps_q2, heps_pos, hqS_pos, hS_pos]
+  intro v
+  have hv0 : (h v) ^ 2 = 0 :=
+    (Finset.sum_eq_zero_iff_of_nonneg (fun u _ => sq_nonneg (h u))).mp hS_zero v (Finset.mem_univ v)
+  have hv : h v = 0 := sq_eq_zero_iff.mp hv0
+  have hcast : ((inN D v).card : ℝ) = (r : ℝ) := by dsimp only [h] at hv; linarith
+  exact Nat.cast_injective hcast
+
+/-- **Extremal Rigidity Part 2 (Spectral Gap `‖Ax‖₂ ≥ ‖x‖₂/q` for `normUsqShift`):**
+    On any `r`-diregular digraph `D` on `n = qr + 1` vertices satisfying `Φ_q ≥ 0` at `t = W`,
+    every vector `x ⊥ 1` (`∑ x_v = 0`) satisfies `∑ x_v² ≤ q² ∑ (Ax)_u²`. -/
+theorem normUsqShift_extremal_spectral_gap {q r : ℕ}
+    (D : Fin (q * r + 1) → Fin (q * r + 1) → Prop) [DecidableRel D]
+    (hreg : ∀ u, (outN D u).card = r ∧ (inN D u).card = r)
+    (hphi : ∀ w : Fin (q * r + 1) → ℝ, (∀ v, 0 ≤ w v) →
+      0 ≤ normUsqShift q D w (∑ v, w v))
+    (x : Fin (q * r + 1) → ℝ) (hx_sum : (∑ v, x v) = 0) :
+    (∑ v, (x v) ^ 2) ≤ (q : ℝ) ^ 2 * ∑ u, (∑ v ∈ outN D u, x v) ^ 2 := by
+  let n : ℕ := q * r + 1
+  let B : ℝ := 1 + ∑ v : Fin (q * r + 1), |x v|
+  have hB_pos : 0 < B := by
+    have : 0 ≤ ∑ v : Fin (q * r + 1), |x v| := Finset.sum_nonneg fun _ _ => abs_nonneg _
+    dsimp only [B]; linarith
+  let eps : ℝ := 1 / B
+  have heps_pos : 0 < eps := div_pos zero_lt_one hB_pos
+  let w : Fin (q * r + 1) → ℝ := fun v => 1 + eps * x v
+  have hw_nn : ∀ v : Fin (q * r + 1), 0 ≤ w v := fun v => by
+    have hle1 : |x v| ≤ ∑ u : Fin (q * r + 1), |x u| :=
+      Finset.single_le_sum (fun u _ => abs_nonneg (x u)) (Finset.mem_univ v)
+    have hle2 : |x v| ≤ B := by dsimp only [B]; linarith
+    have habs : eps * |x v| ≤ 1 := by
+      dsimp only [eps]; rw [one_div_mul_eq_div, div_le_one hB_pos]; exact hle2
+    have hneg : -|x v| ≤ x v := neg_abs_le (x v)
+    dsimp only [w]; nlinarith only [heps_pos, habs, hneg]
+  let Ax : Fin (q * r + 1) → ℝ := fun u => ∑ v ∈ outN D u, x v
+  have hsum_Ax : (∑ u : Fin (q * r + 1), Ax u) = 0 := by
+    dsimp only [Ax]
+    rw [sum_outN_eq_sum_inDeg_mul D x]
+    have hconst : ∀ v : Fin (q * r + 1), ((inN D v).card : ℝ) * x v = (r : ℝ) * x v := fun v => by
+      rw [(hreg v).2]
+    simp_rw [hconst, ← Finset.mul_sum, hx_sum, mul_zero]
+  have hW : (∑ v : Fin (q * r + 1), w v) = (n : ℝ) := by
+    dsimp only [w]
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, hx_sum, mul_zero, add_zero,
+      Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+  have hAw : ∀ u : Fin (q * r + 1), (∑ v ∈ outN D u, w v) = (r : ℝ) + eps * Ax u := fun u => by
+    dsimp only [w, Ax]
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul, mul_one,
+      (hreg u).1]
+  have hbound := hphi w hw_nn
+  unfold normUsqShift at hbound
+  rw [hW] at hbound
+  have hrew : ∀ u : Fin (q * r + 1), (n : ℝ) - (q : ℝ) * ∑ v ∈ outN D u, w v = 1 - (q : ℝ) * eps * Ax u := fun u => by
+    rw [hAw u]
+    have hn_cast : (n : ℝ) = (q : ℝ) * (r : ℝ) + 1 := by dsimp only [n]; push_cast; ring
+    rw [hn_cast]; ring
+  simp_rw [hrew] at hbound
+  have hL : (∑ u : Fin (q * r + 1), (w u) ^ 2) = (n : ℝ) + eps ^ 2 * ∑ u : Fin (q * r + 1), (x u) ^ 2 := by
+    have hterm : ∀ u : Fin (q * r + 1), (w u) ^ 2 = 1 + (2 * eps) * x u + eps ^ 2 * (x u) ^ 2 := fun u => by
+      dsimp only [w]; ring
+    simp_rw [hterm, Finset.sum_add_distrib, ← Finset.mul_sum, hx_sum, mul_zero, add_zero,
+      Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+    rfl
+  have hR : (∑ u : Fin (q * r + 1), (1 - (q : ℝ) * eps * Ax u) ^ 2) =
+      (n : ℝ) + eps ^ 2 * ((q : ℝ) ^ 2 * ∑ u : Fin (q * r + 1), (Ax u) ^ 2) := by
+    have hterm : ∀ u : Fin (q * r + 1), (1 - (q : ℝ) * eps * Ax u) ^ 2 =
+        1 - (2 * (q : ℝ) * eps) * Ax u + (eps ^ 2 * (q : ℝ) ^ 2) * (Ax u) ^ 2 := fun u => by ring
+    simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hsum_Ax,
+      mul_zero, sub_zero, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+    ring
+  rw [hL, hR] at hbound
+  have heps2 : 0 < eps ^ 2 := sq_pos_of_pos heps_pos
+  nlinarith only [hbound, heps2]
+
+/-- **Extremal Rigidity Part 2 (for Clipped `POS-NORM-USQ(q)`):**
+    Same spectral gap `‖Ax‖₂ ≥ ‖x‖₂/q` follows even from clipped `POS-NORM-USQ(q)`. -/
+theorem posNormUsq_extremal_spectral_gap {q r : ℕ}
+    (D : Fin (q * r + 1) → Fin (q * r + 1) → Prop) [DecidableRel D]
+    (hreg : ∀ u, (outN D u).card = r ∧ (inN D u).card = r)
+    (hpos : ∀ w : Fin (q * r + 1) → ℝ, (∀ v, 0 ≤ w v) →
+      (∑ u, (w u) ^ 2) ≤
+        ∑ u, (max ((∑ v, w v) - (q : ℝ) * ∑ v ∈ outN D u, w v) 0) ^ 2)
+    (x : Fin (q * r + 1) → ℝ) (hx_sum : (∑ v, x v) = 0) :
+    (∑ v, (x v) ^ 2) ≤ (q : ℝ) ^ 2 * ∑ u, (∑ v ∈ outN D u, x v) ^ 2 := by
+  let n : ℕ := q * r + 1
+  let Ax : Fin (q * r + 1) → ℝ := fun u => ∑ v ∈ outN D u, x v
+  let B : ℝ := 1 + (∑ v : Fin (q * r + 1), |x v|) + (q : ℝ) * (∑ u : Fin (q * r + 1), |Ax u|)
+  have hB_pos : 0 < B := by
+    have h1 : 0 ≤ ∑ v : Fin (q * r + 1), |x v| := Finset.sum_nonneg fun _ _ => abs_nonneg _
+    have h2 : 0 ≤ (q : ℝ) * ∑ u : Fin (q * r + 1), |Ax u| :=
+      mul_nonneg (by positivity) (Finset.sum_nonneg fun _ _ => abs_nonneg _)
+    dsimp only [B]; linarith
+  let eps : ℝ := 1 / B
+  have heps_pos : 0 < eps := div_pos zero_lt_one hB_pos
+  let w : Fin (q * r + 1) → ℝ := fun v => 1 + eps * x v
+  have hw_nn : ∀ v : Fin (q * r + 1), 0 ≤ w v := fun v => by
+    have hle1 : |x v| ≤ ∑ u : Fin (q * r + 1), |x u| :=
+      Finset.single_le_sum (fun u _ => abs_nonneg (x u)) (Finset.mem_univ v)
+    have h2 : 0 ≤ (q : ℝ) * ∑ u : Fin (q * r + 1), |Ax u| :=
+      mul_nonneg (by positivity) (Finset.sum_nonneg fun _ _ => abs_nonneg _)
+    have hle2 : |x v| ≤ B := by dsimp only [B]; linarith
+    have habs : eps * |x v| ≤ 1 := by
+      dsimp only [eps]; rw [one_div_mul_eq_div, div_le_one hB_pos]; exact hle2
+    have hneg : -|x v| ≤ x v := neg_abs_le (x v)
+    dsimp only [w]; nlinarith only [heps_pos, habs, hneg]
+  have hsum_Ax : (∑ u : Fin (q * r + 1), Ax u) = 0 := by
+    dsimp only [Ax]
+    rw [sum_outN_eq_sum_inDeg_mul D x]
+    have hconst : ∀ v : Fin (q * r + 1), ((inN D v).card : ℝ) * x v = (r : ℝ) * x v := fun v => by
+      rw [(hreg v).2]
+    simp_rw [hconst, ← Finset.mul_sum, hx_sum, mul_zero]
+  have hW : (∑ v : Fin (q * r + 1), w v) = (n : ℝ) := by
+    dsimp only [w]
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, hx_sum, mul_zero, add_zero,
+      Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+  have hAw : ∀ u : Fin (q * r + 1), (∑ v ∈ outN D u, w v) = (r : ℝ) + eps * Ax u := fun u => by
+    dsimp only [w, Ax]
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul, mul_one,
+      (hreg u).1]
+  have hgap_nn : ∀ u : Fin (q * r + 1), 0 ≤ 1 - (q : ℝ) * eps * Ax u := fun u => by
+    have hle1 : |Ax u| ≤ ∑ v : Fin (q * r + 1), |Ax v| :=
+      Finset.single_le_sum (fun v _ => abs_nonneg (Ax v)) (Finset.mem_univ u)
+    have h1 : 0 ≤ ∑ v : Fin (q * r + 1), |x v| := Finset.sum_nonneg fun _ _ => abs_nonneg _
+    have hq_nn : (0 : ℝ) ≤ (q : ℝ) := by positivity
+    have h2 : (q : ℝ) * |Ax u| ≤ (q : ℝ) * ∑ v : Fin (q * r + 1), |Ax v| :=
+      mul_le_mul_of_nonneg_left hle1 hq_nn
+    have hle2 : (q : ℝ) * |Ax u| ≤ B := by dsimp only [B]; linarith
+    have habs : (q : ℝ) * eps * |Ax u| ≤ 1 := by
+      have hrew : (q : ℝ) * eps * |Ax u| = ((q : ℝ) * |Ax u|) / B := by
+        dsimp only [eps]; ring
+      rw [hrew, div_le_one hB_pos]; exact hle2
+    have hle_abs : Ax u ≤ |Ax u| := le_abs_self (Ax u)
+    have hqeps_nn : 0 ≤ (q : ℝ) * eps := mul_nonneg hq_nn heps_pos.le
+    nlinarith only [hqeps_nn, habs, hle_abs]
+  have hbound := hpos w hw_nn
+  have hmax_eq : ∀ u : Fin (q * r + 1),
+      max ((∑ v : Fin (q * r + 1), w v) - (q : ℝ) * ∑ v ∈ outN D u, w v) 0 =
+        1 - (q : ℝ) * eps * Ax u := fun u => by
+    rw [hW, hAw u]
+    have hn_cast : (n : ℝ) = (q : ℝ) * (r : ℝ) + 1 := by dsimp only [n]; push_cast; ring
+    have heq : (n : ℝ) - (q : ℝ) * ((r : ℝ) + eps * Ax u) = 1 - (q : ℝ) * eps * Ax u := by
+      rw [hn_cast]; ring
+    rw [heq, max_eq_left (hgap_nn u)]
+  simp_rw [hmax_eq] at hbound
+  have hL : (∑ u : Fin (q * r + 1), (w u) ^ 2) = (n : ℝ) + eps ^ 2 * ∑ u : Fin (q * r + 1), (x u) ^ 2 := by
+    have hterm : ∀ u : Fin (q * r + 1), (w u) ^ 2 = 1 + (2 * eps) * x u + eps ^ 2 * (x u) ^ 2 := fun u => by
+      dsimp only [w]; ring
+    simp_rw [hterm, Finset.sum_add_distrib, ← Finset.mul_sum, hx_sum, mul_zero, add_zero,
+      Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+    rfl
+  have hR : (∑ u : Fin (q * r + 1), (1 - (q : ℝ) * eps * Ax u) ^ 2) =
+      (n : ℝ) + eps ^ 2 * ((q : ℝ) ^ 2 * ∑ u : Fin (q * r + 1), (Ax u) ^ 2) := by
+    have hterm : ∀ u : Fin (q * r + 1), (1 - (q : ℝ) * eps * Ax u) ^ 2 =
+        1 - (2 * (q : ℝ) * eps) * Ax u + (eps ^ 2 * (q : ℝ) ^ 2) * (Ax u) ^ 2 := fun u => by ring
+    simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hsum_Ax,
+      mul_zero, sub_zero, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+    ring
+  rw [hL, hR] at hbound
+  have heps2 : 0 < eps ^ 2 := sq_pos_of_pos heps_pos
+  nlinarith only [hbound, heps2]
+
+/-- **Unconditional All-Cycle Closure for `normUsqShift` (Lemma A4):**
+    For EVERY `q ≥ 1` and EVERY `m ≥ q + 1`, on the directed `m`-cycle `C_m`,
+    `0 ≤ normUsqShift q C_m w t` for ALL signed `w : Fin m → ℝ` and ALL `t : ℝ`. -/
+theorem normUsqShift_cycle_ge {q m : ℕ} (hq : 1 ≤ q) (hm : q + 1 ≤ m)
+    (w : Fin m → ℝ) (t : ℝ) :
+    0 ≤ normUsqShift q (fun i j : Fin m => j = ⟨(i.val + 1) % m, Nat.mod_lt _ (by omega)⟩) w t := by
+  let succF : Fin m → Fin m := fun i => ⟨(i.val + 1) % m, Nat.mod_lt _ (by omega)⟩
+  let C : Fin m → Fin m → Prop := fun i j => j = succF i
+  have hbij : Function.Bijective succF := by
+    refine (Fintype.bijective_iff_injective_and_card succF).mpr ⟨?_, rfl⟩
+    intro i j hij
+    have hv : (i.val + 1) % m = (j.val + 1) % m := congrArg Fin.val hij
+    apply Fin.ext
+    by_cases hi : i.val + 1 < m <;> by_cases hj : j.val + 1 < m
+    · rw [Nat.mod_eq_of_lt hi, Nat.mod_eq_of_lt hj] at hv; omega
+    · have hj' : j.val + 1 = m := by omega
+      rw [Nat.mod_eq_of_lt hi, hj', Nat.mod_self] at hv; omega
+    · have hi' : i.val + 1 = m := by omega
+      rw [hi', Nat.mod_self, Nat.mod_eq_of_lt hj] at hv; omega
+    · omega
+  have hout : ∀ i : Fin m, (∑ v ∈ outN C i, w v) = w (succF i) := fun i => by
+    have hset : outN C i = {succF i} := by ext j; simp [outN, C]
+    rw [hset, Finset.sum_singleton]
+  have hsum_w : (∑ i : Fin m, w (succF i)) = ∑ i : Fin m, w i :=
+    Fintype.sum_bijective succF hbij _ _ (fun _ => rfl)
+  have hsum_w2 : (∑ i : Fin m, (w (succF i)) ^ 2) = ∑ i : Fin m, (w i) ^ 2 :=
+    Fintype.sum_bijective succF hbij _ _ (fun _ => rfl)
+  let W : ℝ := ∑ i : Fin m, w i
+  let S2 : ℝ := ∑ i : Fin m, (w i) ^ 2
+  have hm1_pos : (0 : ℝ) < (m : ℝ) - 1 := by
+    have : (2 : ℝ) ≤ (m : ℝ) := by exact_mod_cast (by omega : 2 ≤ m)
+    linarith
+  have hm_pos : (0 : ℝ) < (m : ℝ) := by linarith
+  have hcs : W ^ 2 ≤ (m : ℝ) * S2 := by
+    have h := sq_sum_mul_le_sum_sq_mul_sum_sq (fun _ : Fin m => (1 : ℝ)) w
+    simp only [one_mul, one_pow, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul, mul_one] at h
+    exact h
+  have hphi_eq : ((m : ℝ) - 1) * normUsqShift q C w t =
+      (((m : ℝ) - 1) * t - (q : ℝ) * W) ^ 2 +
+      ((m : ℝ) - 1) * ((q : ℝ) ^ 2 - 1) * S2 +
+      (((m : ℝ) - 1) - (q : ℝ) ^ 2) * W ^ 2 := by
+    unfold normUsqShift
+    simp_rw [hout]
+    have hsq : (∑ i : Fin m, (t - (q : ℝ) * w (succF i)) ^ 2) =
+        (m : ℝ) * t ^ 2 - 2 * (q : ℝ) * t * W + (q : ℝ) ^ 2 * S2 := by
+      have hterm : ∀ i : Fin m,
+          (t - (q : ℝ) * w (succF i)) ^ 2 =
+            t ^ 2 - (2 * (q : ℝ) * t) * w (succF i) + (q : ℝ) ^ 2 * (w (succF i)) ^ 2 := fun i => by ring
+      simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const,
+        Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← Finset.mul_sum, hsum_w, hsum_w2]
+      rfl
+    rw [hsq]
+    change ((m : ℝ) - 1) * (((m : ℝ) * t ^ 2 - 2 * (q : ℝ) * t * W + (q : ℝ) ^ 2 * S2) -
+        t ^ 2 + W ^ 2 - S2) = _
+    ring
+  have hq1 : (1 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq
+  have hmq : (q : ℝ) + 1 ≤ (m : ℝ) := by exact_mod_cast hm
+  have hq2_nn : 0 ≤ (q : ℝ) ^ 2 - 1 := by nlinarith only [hq1]
+  have hmul_nn : 0 ≤ (m : ℝ) * (((m : ℝ) - 1) * normUsqShift q C w t) := by
+    rw [hphi_eq]
+    have hstep1 : ((m : ℝ) - 1) * ((q : ℝ) ^ 2 - 1) * W ^ 2 ≤
+        (m : ℝ) * (((m : ℝ) - 1) * ((q : ℝ) ^ 2 - 1) * S2) := by
+      have hc : 0 ≤ ((m : ℝ) - 1) * ((q : ℝ) ^ 2 - 1) := mul_nonneg hm1_pos.le hq2_nn
+      have h1 : ((m : ℝ) - 1) * ((q : ℝ) ^ 2 - 1) * W ^ 2 ≤
+          ((m : ℝ) - 1) * ((q : ℝ) ^ 2 - 1) * ((m : ℝ) * S2) := mul_le_mul_of_nonneg_left hcs hc
+      linarith
+    have hcomb : ((m : ℝ) - 1) * ((q : ℝ) ^ 2 - 1) * W ^ 2 +
+        (m : ℝ) * ((((m : ℝ) - 1) - (q : ℝ) ^ 2) * W ^ 2) =
+        (((m : ℝ) - 1) ^ 2 - (q : ℝ) ^ 2) * W ^ 2 := by ring
+    have hdiff_nn : 0 ≤ ((m : ℝ) - 1) ^ 2 - (q : ℝ) ^ 2 := by nlinarith only [hq1, hmq]
+    have hsq_nn : 0 ≤ (m : ℝ) * (((m : ℝ) - 1) * t - (q : ℝ) * W) ^ 2 :=
+      mul_nonneg hm_pos.le (sq_nonneg _)
+    have hW2_term : 0 ≤ (((m : ℝ) - 1) ^ 2 - (q : ℝ) ^ 2) * W ^ 2 :=
+      mul_nonneg hdiff_nn (sq_nonneg W)
+    linarith
+  have hpos_prod : 0 < (m : ℝ) * ((m : ℝ) - 1) := mul_pos hm_pos hm1_pos
+  nlinarith only [hpos_prod, hmul_nn]
+
+/-- Base case: on the 2-vertex single arc `0 → 1`, `normUsqShift q = (t - q w 1)² + 2 w 0 w 1 ≥ 0`. -/
+theorem normUsqShift_arc2 (q : ℕ) (w : Fin 2 → ℝ) (hw : ∀ i, 0 ≤ w i) (t : ℝ) :
+    0 ≤ normUsqShift q (fun i j : Fin 2 => i < j) w t := by
+  have heq : normUsqShift q (fun i j : Fin 2 => i < j) w t =
+      (t - (q : ℝ) * w 1) ^ 2 + 2 * (w 0 * w 1) := by
+    unfold normUsqShift
+    have ho0 : outN (fun a b : Fin 2 => a < b) 0 = {1} := by decide
+    have ho1 : outN (fun a b : Fin 2 => a < b) 1 = ∅ := by decide
+    simp [Fin.sum_univ_two, ho0, ho1]
+    ring
+  rw [heq]
+  linarith [sq_nonneg (t - (q : ℝ) * w 1), mul_nonneg (hw 0) (hw 1)]
+
+/-- Base case: on any edgeless digraph on a nonempty vertex set with `w ≥ 0`, `normUsqShift ≥ 0`. -/
+theorem normUsqShift_empty {V : Type*} [Fintype V] [Nonempty V] (q : ℕ)
+    (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) (t : ℝ) :
+    0 ≤ normUsqShift q (fun _ _ : V => False) w t := by
+  unfold normUsqShift
+  have ho : ∀ u : V, outN (fun _ _ : V => False) u = ∅ := fun u => by ext v; simp [outN]
+  simp only [ho, Finset.sum_empty, mul_zero, sub_zero, Finset.sum_const, Finset.card_univ,
+    nsmul_eq_mul]
+  have hcard : (1 : ℝ) ≤ (Fintype.card V : ℝ) := by exact_mod_cast Fintype.card_pos (α := V)
+  have hS2 : (∑ u : V, (w u) ^ 2) ≤ (∑ u : V, w u) ^ 2 := sum_sq_le_sq_sum_of_nonneg w hw
+  nlinarith [sq_nonneg t]
+
 end
 
 end
@@ -12403,3 +13293,75 @@ info: 'LeanCH.DirectCapstone.normUsq_q3_eq_mquad_decomposition' depends on axiom
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.normUsq_q3_eq_mquad_decomposition
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShift_of_weighted_arc_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShift_of_weighted_arc_le
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShift_q2_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShift_q2_nonneg
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShift_q3_of_weighted_conjE' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShift_q3_of_weighted_conjE
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShift_support_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShift_support_monotone
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShift_outClosed_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShift_outClosed_ge
+
+/--
+info: 'LeanCH.DirectCapstone.posNormUsq_extremal_diregular' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.posNormUsq_extremal_diregular
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShift_extremal_diregular' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShift_extremal_diregular
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShift_extremal_spectral_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShift_extremal_spectral_gap
+
+/--
+info: 'LeanCH.DirectCapstone.posNormUsq_extremal_spectral_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.posNormUsq_extremal_spectral_gap
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShift_cycle_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShift_cycle_ge
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShift_arc2' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShift_arc2
+
+/--
+info: 'LeanCH.DirectCapstone.normUsqShift_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.normUsqShift_empty
