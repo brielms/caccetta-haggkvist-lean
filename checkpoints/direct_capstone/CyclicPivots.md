@@ -81,6 +81,8 @@ This cut excludes **every** assignment of $G$ in the example. If $|P_b|\ge2$ the
 
 ## An exact prime obstruction to R1–R4 at one high-indegree pivot
 
+[The predecessor cuts](PredecessorCuts.md) retain the full incoming-column term in (2), including hereditary peeling, and apply the same calculation to a complete exterior.
+
 For every integer $t\ge1$ the construction below has $n=326t+1$ vertices, constant outdegree $r=109t$, and a pivot with indegree $r$. At $t=1$ this is exactly $n=3r$. At uniform probability prices $w+sAw=\mathbf1$ with **$s=326/109<3$ and $\sum w=1$** for every $t$. Its limiting outdegree density is $109/326>1/3$. It satisfies the rectangle equality $A\setminus N^+(b)=\bigcup_{z\to b}X_z$, the exclusions R2–R4, and the terminal-child bound (9) in [ChildSlack](ChildSlack.md). The three banks and all their induced subgraphs satisfy literal CH(3). Every triangle in the whole graph has **one vertex in $A$ and two in $Z$**. Thus it is a countermodel to the specified local premises. The distinguished pivot has average indegree; the construction does not preclude a selection rule using maximum indegree.
 
 Use seven fibers, indexed $0,\ldots,6$, with outgoing fiber lists
