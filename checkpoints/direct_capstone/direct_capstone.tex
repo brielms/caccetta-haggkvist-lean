@@ -642,11 +642,11 @@ In an oriented graph, $I + A + A^\top \le J$ entrywise, so $S_2 + 2 w^\top A w =
 
 \subsection{Exact extremal rigidity characterization on \texorpdfstring{$n = qr + 1$}{n = qr + 1}}
 
-On the tight boundary $n = qr + 1$, nonnegativity of $\Phi_q$ (and even of its clipped version) imposes complete combinatorial and spectral rigidity---and conversely, that spectral gap suffices for all signed weights and all shifts.
+On the tight boundary $n = qr + 1$, nonnegativity of $\Phi_q$ on the slice $t = W$ (and a fortiori its clipped version) imposes complete combinatorial and spectral rigidity---and conversely, that spectral gap suffices for all signed weights and all shifts.
 
 \begin{theorem}[Extremal rigidity characterization]
 \label{thm:rigidity}
-Let $q, r \ge 1$ and let $D$ be an $r$-out-regular digraph on $n = qr + 1$ vertices with adjacency matrix $A$. The following four statements are equivalent:
+Let $q, r \ge 1$ and let $D$ be an $r$-out-regular digraph on $n = qr + 1$ vertices with adjacency matrix $A$. Consider the following four statements:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em]
   \item $\Phi_q(D, w, t) \ge 0$ for every signed vector $w \in \R^n$ and every $t \in \R$;
   \item $\Phi_q(D, w, W) \ge 0$ for every $w \in \R_{\ge 0}^n$;
@@ -657,24 +657,24 @@ Let $q, r \ge 1$ and let $D$ be an $r$-out-regular digraph on $n = qr + 1$ verti
     \|Ax\|_2 \ge \frac{1}{q}\|x\|_2 \qquad \text{for all } x \in \R^n \text{ with } \one^\top x = 0.
   \end{equation}
 \end{enumerate}
-More generally, for every $r$-diregular digraph $D$ on $n \ge qr + 1$ vertices, \eqref{eq:spectral-gap} implies~(1).
+Then (1)~$\iff$~(2)~$\iff$~(4), and (3)~$\implies$~(4); in particular (3) implies all of (1), (2) and (4). Conversely, (3) holds whenever $D$ admits a sub-doubly-stochastic witness $P$ as in Theorem~\ref{thm:vector-PA}(c) (Proposition~\ref{prop:clipped-PA} below); this covers every tight circulant $C_{qr+1}(1, \dots, r)$, so on those all four statements hold. More generally, for every $r$-diregular digraph $D$ on $n \ge qr + 1$ vertices, \eqref{eq:spectral-gap} implies~(1).
 \end{theorem}
 
 \begin{proof}
-Clearly (1) $\implies$ (2) $\implies$ (3) (at $t = W$, $\max(W - q(Aw)_u, 0)^2 \le (W - q(Aw)_u)^2$).
+Clearly (1) $\implies$ (2), and (3) $\implies$ (2) because $\max(W - q(Aw)_u, 0)^2 \le (W - q(Aw)_u)^2$. (The converse (2) $\implies$ (3) does not follow from this pointwise inequality.) The two steps below use only weights $w \ge 0$ at which every $W - q(Aw)_u$ is nonnegative; there the clipped and unclipped sums coincide, so each step proves both (2) $\implies$ (4) and (3) $\implies$ (4).
 
-\emph{(3) $\implies$ (4), Step 1 (in-regularity).} Define $h_v := \din(v) - r$. Then $\one^\top h = 0$, and setting $S := \|h\|_2^2$ we have
+\emph{(2) or (3) $\implies$ (4), Step 1 (in-regularity).} Define $h_v := \din(v) - r$. Then $\one^\top h = 0$, and setting $S := \|h\|_2^2$ we have
 \[
   \one^\top A h = \sum_{v \in V} \din(v) h_v = \sum_{v \in V} (r + h_v) h_v = S.
 \]
-Suppose $S > 0$. Take $w := \one + \varepsilon h$ with $\varepsilon > 0$ small enough that $w_v \ge 0$ and $1 - q\varepsilon (Ah)_u \ge 0$ for all $u, v$. Since $W = n = qr + 1$ and $(Aw)_u = r + \varepsilon (Ah)_u$, we have $W - q(Aw)_u = 1 - q\varepsilon (Ah)_u \ge 0$ everywhere, so the clipping is inactive and (3) evaluates to
+Suppose $S > 0$. Take $w := \one + \varepsilon h$ with $\varepsilon > 0$ small enough that $w_v \ge 0$ and $1 - q\varepsilon (Ah)_u \ge 0$ for all $u, v$. Since $W = n = qr + 1$ and $(Aw)_u = r + \varepsilon (Ah)_u$, we have $W - q(Aw)_u = 1 - q\varepsilon (Ah)_u \ge 0$ everywhere, so the clipping is inactive and (2) and (3) both evaluate to
 \[
   n + \varepsilon^2 S = \|w\|_2^2 \le \sum_{u \in V} \bigl(1 - q\varepsilon (Ah)_u\bigr)^2
   = n - 2q\varepsilon S + \varepsilon^2 q^2 \|Ah\|_2^2.
 \]
 Dividing by $\varepsilon > 0$ yields $2qS \le \varepsilon(q^2\|Ah\|_2^2 - S)$, impossible for sufficiently small $\varepsilon > 0$. Thus $S = 0$, i.e., $D$ is $r$-diregular.
 
-\emph{(3) $\implies$ (4), Step 2 (spectral gap).} Given any $x \perp \one$, diregularity implies $\one^\top Ax = r \one^\top x = 0$. Setting $w := \one + \varepsilon x$ with $\varepsilon > 0$ small enough that $w \ge 0$ and $1 - q\varepsilon (Ax)_u \ge 0$ everywhere, condition~(3) gives
+\emph{(2) or (3) $\implies$ (4), Step 2 (spectral gap).} Given any $x \perp \one$, diregularity implies $\one^\top Ax = r \one^\top x = 0$. Setting $w := \one + \varepsilon x$ with $\varepsilon > 0$ small enough that $w \ge 0$ and $1 - q\varepsilon (Ax)_u \ge 0$ everywhere, condition~(2) (equivalently~(3)) gives
 \[
   n + \varepsilon^2 \|x\|_2^2 = \|w\|_2^2 \le \sum_{u \in V} \bigl(1 - q\varepsilon (Ax)_u\bigr)^2
   = n + \varepsilon^2 q^2 \|Ax\|_2^2,
@@ -691,6 +691,11 @@ whence $\|x\|_2^2 \le q^2 \|Ax\|_2^2$.
 Since $n - 1 \ge qr \ge 0$ and $q^2\|Ax\|_2^2 \ge \|x\|_2^2$, all three terms are nonnegative.
 \end{proof}
 
+\begin{remark}[The clipped condition~(3)]
+\label{rem:clipped}
+Whether (4) implies (3) for every extremal digraph is open. If $x \perp \one$ attains equality $\|Ax\|_2 = \|x\|_2 / q$, then along $w = \one + \alpha x$ the unclipped sum has zero slack, $\|(J - qA)w\|_2^2 = n + \alpha^2\|x\|_2^2 = \|w\|_2^2$, so (3) fails as soon as some $\alpha > 0$ keeps $w \ge 0$ while $q\alpha(Ax)_u > 1$ at some vertex. No extremal $q$-free digraph attaining equality is known. Tight circulants are normal with $|\lambda_k| > 1/q$ for all $k \neq 0$ (since $|\sin(\pi q m / n)| < q|\sin(\pi m / n)|$; see also the purely algebraic proof in Theorem~\ref{thm:circulants-cycles}(b)), so their gap is strict. The strict gap also survives lexicographic products: if $D_0$ and $H$ are normal, diregular and extremal, with $|H| = m = qr_H + 1$, then $D_0[H]$ is normal and its spectrum on $\one^\perp$ is $\{m\lambda + r_H : \lambda \in \operatorname{spec}(A_{D_0}|_{\one^\perp})\} \cup \operatorname{spec}(A_H|_{\one^\perp})$, where $|m\lambda + r_H| \ge m|\lambda| - r_H > m/q - r_H = 1/q$. Hence every iterated lexicographic product of tight circulants (such as $C_4[C_4]$) also has a strict gap.
+\end{remark}
+
 \subsection{Tight circulants and directed cycles without trigonometry}
 
 Theorem~\ref{thm:rigidity} yields a three-line algebraic closure of every tight circulant $C_{qr+1}(1, \dots, r)$, and hence, by Theorem~\ref{thm:phi-reductions}(a), of every iterated lexicographic product of tight circulants (such as $C_4[C_4]$).
@@ -700,7 +705,7 @@ Theorem~\ref{thm:rigidity} yields a three-line algebraic closure of every tight 
 Let $q, r \ge 1$.
 \begin{enumerate}[label=(\alph*),leftmargin=1.8em]
   \item \textbf{Partition-permutation criterion.} Let $D$ be an $r$-diregular digraph on $n = qr + 1$ vertices. If there exist $q$ permutations $\pi_0, \dots, \pi_{q-1} \in S_n$ whose shifted adjacency matrices satisfy $\sum_{j=0}^{q-1} P_{\pi_j} A = J - I$ (i.e., the shifted out-neighborhoods $\outN(\pi_j(u))$ partition $V \setminus \{u\}$ for every $u$), then $\Phi_q(D, w, t) \ge 0$ for all signed $w \in \R^n$ and all $t \in \R$.
-  \item \textbf{All tight circulants.} On the circulant $C_{qr+1}(1, \dots, r)$ (arcs $i \to i + d \pmod{qr+1}$ for $1 \le d \le r$), $\Phi_q(C_{qr+1}(1, \dots, r), w, t) \ge 0$ for all signed $w \in \R^{qr+1}$ and all $t \in \R$.
+  \item \textbf{All tight circulants and unique zero ray.} On the circulant $C_{qr+1}(1, \dots, r)$ (arcs $i \to i + d \pmod{qr+1}$ for $1 \le d \le r$), $\Phi_q(C_{qr+1}(1, \dots, r), w, t) \ge 0$ for all signed $w \in \R^{qr+1}$ and all $t \in \R$. Moreover, when $q \ge 2$, equality holds if and only if $w = c\one$ and $t = (qr + 1)c$ for some $c \in \R$.
   \item \textbf{All directed cycles.} For every $m \ge q + 1$, the directed $m$-cycle $C_m$ satisfies $\Phi_q(C_m, w, t) \ge 0$ for all signed $w \in \R^m$ and all $t \in \R$.
 \end{enumerate}
 \end{theorem}
@@ -712,7 +717,7 @@ Let $q, r \ge 1$.
 \]
 Summing over $u \in V$ and using the bijectivity of each $\pi_j$ yields $\|x\|_2^2 \le q^2\|Ax\|_2^2$, so Theorem~\ref{thm:rigidity} applies.
 
-(b) In $C_{qr+1}(1, \dots, r)$, take $\pi_j(u) := u + jr \pmod{qr+1}$ for $0 \le j < q$. For any $u \neq v$, the cyclic difference $d = (v - u) \bmod (qr+1)$ lies in $\{1, \dots, qr\}$, so it falls into the unique block $[jr + 1, (j+1)r]$ with $j = \lfloor (d - 1)/r \rfloor$; for $v = u$ no block contains $d = 0$. Hence $\sum_{j=0}^{q-1} P_{\pi_j} A = J - I$, and (a) applies.
+(b) In $C_{qr+1}(1, \dots, r)$, take $\pi_j(u) := u + jr \pmod{qr+1}$ for $0 \le j < q$. For any $u \neq v$, the cyclic difference $d = (v - u) \bmod (qr+1)$ lies in $\{1, \dots, qr\}$, so it falls into the unique block $[jr + 1, (j+1)r]$ with $j = \lfloor (d - 1)/r \rfloor$; for $v = u$ no block contains $d = 0$. Hence $\sum_{j=0}^{q-1} P_{\pi_j} A = J - I$, and (a) applies. To characterize equality when $q \ge 2$, write $w = \alpha\one + x$ with $\one^\top x = 0$ and put $y := Ax$. From the proof of Theorem~\ref{thm:rigidity}, $\Phi_q(C_{qr+1}(1,\dots,r), w, t) = 0$ forces $(n-1)t = nqr\alpha$ (i.e., $t = (qr+1)\alpha$) and $q^2\|y\|_2^2 = \|x\|_2^2$. Since the Cauchy--Schwarz defect equals $\frac{1}{2}\sum_u \sum_{j,k} (y_{u+jr} - y_{u+kr})^2$, vanishing forces $y_u = y_{u+r}$ for all $u \in \Z/(qr+1)\Z$. Because $\gcd(r, qr + 1) = 1$ (iterating $+r$ by $q$ steps gives $-1 \pmod{qr+1}$), $y$ is constant; diregularity gives $\one^\top y = r\one^\top x = 0$, so $y = 0$, and then $-x = \sum_j P_{\pi_j} y = 0$.
 
 (c) For $C_m$ ($m \ge q + 1$), $A$ is a permutation matrix, so $\|Aw\|_2^2 = \|w\|_2^2 = S_2$ and $\one^\top Aw = W$. Expanding gives
 \[
@@ -721,15 +726,24 @@ Summing over $u \in V$ and using the bijectivity of each $\pi_j$ yields $\|x\|_2
 Multiplying by $m$ and applying $m S_2 \ge W^2$ (with $q^2 - 1 \ge 0$) bounds the last two terms below by $((m - 1)^2 - q^2)W^2 \ge 0$, since $m - 1 \ge q \ge 1$.
 \end{proof}
 
-\subsection{Vector-valued \texorpdfstring{$\Phi_q$}{Phi\_q}, \texorpdfstring{$\SPN$}{SPN} duality, and the contraction-\texorpdfstring{$P$}{P} master theorem}
+\begin{corollary}[No tight extremal boundary zeros]
+\label{cor:no-tight-boundary-zero}
+Let $q \ge 2$, $r \ge 1$, and let $D$ be a digraph on $V$ containing a proper subset $S \subsetneq V$ of size $|S| = qr + 1$ such that $\Phi_q(D[S], \cdot, \cdot) \ge 0$ with unique zero ray $w|_S = c\one_S$, $t = (qr + 1)c$ (for example, $D[S] \cong C_{qr+1}(1, \dots, r)$). Then for every nonzero weight $w \in \R^V$ supported on $S$ and every $t \in \R$, $\Phi_q(D, w, t) > 0$.
+\end{corollary}
 
-A symmetric matrix $M \in \R^{n \times n}$ is \emph{completely copositive} if $w^\top M w \ge 0$ for all $w \in \R_{\ge 0}^n$, and lies in the tractable inner cone $\SPN := \PSD^n + \R_{\ge 0}^{n \times n}$ if $M = S + N$ with $S \succeq 0$ and $N \ge 0$ entrywise. By semidefinite duality, $M \in \SPN$ if and only if $\langle M, G \rangle \ge 0$ for every doubly nonnegative matrix $G \succeq 0, G \ge 0$---equivalently, for every finite family of vectors $v_1, \dots, v_n \in \R^d$ with nonnegative inner products $\langle v_u, v_z \rangle \ge 0$. For $M_{\Phi_q}(D) = (J - qA)^\top(J - qA) - I$, this dual functional is
+\begin{proof}
+Splitting $\Phi_q(D, w, t) = \Phi_q(D[S], w|_S, t) + \sum_{u \notin S} (t - q(Aw)_u)^2$, vanishing requires both $\Phi_q(D[S], w|_S, t) = 0$---forcing $w|_S = c\one_S$ ($c \neq 0$) and $t = (qr + 1)c$---and $t = q(Aw)_{u_0} = q c |\outN(u_0) \cap S|$ at any $u_0 \in V \setminus S$. Canceling $c \neq 0$ yields $qr + 1 = q|\outN(u_0) \cap S|$, impossible modulo $q$.
+\end{proof}
+
+\subsection{Vector-valued \texorpdfstring{$\Phi_q$}{Phi\_q}, \texorpdfstring{$\SPN$}{SPN} duality, and the contraction-\texorpdfstring{$U$}{U} master theorem}
+
+A symmetric matrix $M \in \R^{n \times n}$ is \emph{copositive} if $w^\top M w \ge 0$ for all $w \in \R_{\ge 0}^n$, and lies in the tractable inner cone $\SPN := \PSD^n + \R_{\ge 0}^{n \times n}$ if $M = S + N$ with $S \succeq 0$ and $N \ge 0$ entrywise. By semidefinite duality, $M \in \SPN$ if and only if $\langle M, G \rangle \ge 0$ for every doubly nonnegative matrix $G \succeq 0, G \ge 0$---equivalently, for every finite family of vectors $v_1, \dots, v_n \in \R^d$ with nonnegative inner products $\langle v_u, v_z \rangle \ge 0$. For $M_{\Phi_q}(D) = (J - qA)^\top(J - qA) - I$, this dual functional is
 \[
   \Phi_q^{\mathrm{vec}}(D, v) := \sum_{u \in V} \Bigl\|\sum_{x \in V} v_x - q\sum_{z \in \outN(u)} v_z\Bigr\|_2^2 - \sum_{u \in V} \|v_u\|_2^2.
 \]
 Notice that $\Phi_q^{\mathrm{vec}}(D, v)$ specializes to $\Phi_q(D, w, W)$ in dimension $d = 1$.
 
-\begin{theorem}[Vector-valued $\Phi_2$, contraction-$P$ and $PA$ criteria, and all interval circulants]
+\begin{theorem}[Vector-valued $\Phi_2$, contraction-$U$ and $PA$ criteria, and all interval circulants]
 \label{thm:vector-PA}
 \leavevmode
 \begin{enumerate}[label=(\alph*),leftmargin=1.8em]
@@ -737,8 +751,13 @@ Notice that $\Phi_q^{\mathrm{vec}}(D, v)$ specializes to $\Phi_q(D, w, W)$ in di
   \[
     \Phi_2^{\mathrm{vec}}(D, v) = \sum_{u \in V} \Bigl\|\sum_{x \neq u} v_x - 2\sum_{z \in \outN(u)} v_z\Bigr\|_2^2 + 2 \sum_{\substack{u \neq z \\ u \not\to z,\; z \not\to u}} \langle v_u, v_z \rangle \ge 0.
   \]
-  \item \textbf{General contraction-$P$ master theorem.} Let $q \ge 1$ and let $D$ be a finite digraph with adjacency matrix $A$. If there exists any real matrix $P \in \R^{V \times V}$ (not necessarily nonnegative) that is a Euclidean contraction ($\|Py\|_2 \le \|y\|_2$ for all $y \in \R^V$) and satisfies $P(J - qA) \ge I$ entrywise, then $\Phi_q^{\mathrm{vec}}(D, v) \ge 0$ for all vector families $(v_u)$ with $\langle v_u, v_z \rangle \ge 0$ (i.e., $M_{\Phi_q}(D) \in \SPN$).
-  \item \textbf{Doubly-stochastic $PA$ criterion (all shifts $t \in \R$).} In particular, if $P \in \R_{\ge 0}^{V \times V}$ satisfies $\sum_z P_{uz} = 1$, $\sum_u P_{uz} \le 1$, and
+  \item \textbf{Symmetrized contraction-$U$ master theorem.} Let $q \ge 1$ and let $D$ be a finite digraph with adjacency matrix $A$. If there exists any real Euclidean contraction $U \in \R^{V \times V}$ ($\|Uy\|_2 \le \|y\|_2$ for all $y \in \R^V$) satisfying the symmetrized entrywise inequality
+  \begin{equation}
+  \label{eq:sym-contr}
+    U(J - qA) + (J - qA)^\top U^\top \ge 2I,
+  \end{equation}
+  then $\Phi_q^{\mathrm{vec}}(D, v) \ge 0$ for all vector families $(v_u)$ with $\langle v_u, v_z \rangle \ge 0$ (i.e., $M_{\Phi_q}(D) \in \SPN$). In particular, this holds whenever $U(J - qA) \ge I$ entrywise, or whenever a sub-doubly-stochastic $P \in \R_{\ge 0}^{V \times V}$ ($P\one = \one$, $\one^\top P \le \one^\top$) satisfies $(PA)_{uu} = 0$ and $q\bigl((PA)_{ux} + (PA)_{xu}\bigr) \le 2$ for all $u \neq x$. (Taking $U = I$ recovers part~(a) directly at $q = 2$.)
+  \item \textbf{Doubly-stochastic $PA$ criterion (all shifts $t \in \R$).} If $P \in \R_{\ge 0}^{V \times V}$ satisfies $\sum_z P_{uz} = 1$, $\sum_u P_{uz} \le 1$, and
   \begin{equation}
   \label{eq:PA-cond}
     (PA)_{uu} = 0 \quad \text{and} \quad q(PA)_{ux} \le 1 \qquad (\forall\, u, x \in V),
@@ -756,21 +775,18 @@ Notice that $\Phi_q^{\mathrm{vec}}(D, v)$ specializes to $\Phi_q(D, w, W)$ in di
   = \sum_{\substack{u \neq z \\ u \not\to z,\, z \not\to u}} G_{uz} + \sum_{z \to u} G_{uz} - \sum_{u \to z} G_{uz}
   = \sum_{\substack{u \neq z \\ u \not\to z,\, z \not\to u}} G_{uz} \ge 0,
 \]
-since $D$ is oriented and $G$ is symmetric.
+since $D$ is oriented and $G$ is symmetric. (More generally, the same expansion proves $\Phi_q^{\mathrm{vec}}(D, v) \ge 0$ for any $q$ whenever $q \sum_{u \to z} \langle v_u, v_z \rangle \le \|\sum_u v_u\|_2^2 - \sum_u \|v_u\|_2^2$.)
 
-(b) Set $R := P(J - qA)$ and $Y_z := \sum_x v_x - q\sum_{x \in \outN(z)} v_x$, so $\sum_z P_{uz} Y_z = \sum_x R_{ux} v_x$. Applying the contraction bound $\|Py\|_2^2 \le \|y\|_2^2$ coordinatewise and summing over coordinates yields
+(b) Set $R := U(J - qA)$, $Y_z := \sum_x v_x - q\sum_{x \in \outN(z)} v_x$, and $Z_u := \sum_z U_{uz} Y_z = \sum_x R_{ux} v_x$. Applying the contraction bound $\|Uy\|_2^2 \le \|y\|_2^2$ coordinatewise and summing over coordinates yields $\sum_u \|Z_u\|_2^2 \le \sum_z \|Y_z\|_2^2$. Completing the square at each $u$,
 \[
-  \sum_{u \in V} \Bigl\|\sum_{x \in V} R_{ux} v_x\Bigr\|_2^2
-  = \sum_{u \in V} \Bigl\|\sum_{z \in V} P_{uz} Y_z\Bigr\|_2^2
-  \le \sum_{z \in V} \|Y_z\|_2^2.
+  \|Z_u\|_2^2 - \|v_u\|_2^2 = \|Z_u - v_u\|_2^2 + 2\langle v_u, Z_u - v_u \rangle \ge 2\langle v_u, Z_u - v_u \rangle.
 \]
-Since $R \ge I$ entrywise (so $R_{ux} \ge 0$ and $R_{uu} \ge 1$) and $\langle v_x, v_y \rangle \ge 0$, expanding gives
+Summing over $u$ and using symmetry of $G_{ux} = \langle v_u, v_x \rangle \ge 0$ gives
 \[
-  \Bigl\|\sum_{x \in V} R_{ux} v_x\Bigr\|_2^2
-  = \sum_{x, y} R_{ux} R_{uy} \langle v_x, v_y \rangle
-  \ge R_{uu}^2 \langle v_u, v_u \rangle \ge \|v_u\|_2^2.
+  2\sum_{u \in V} \langle v_u, Z_u - v_u \rangle
+  = \sum_{u, x \in V} \bigl(R_{ux} + R_{xu} - 2\mathbf{1}_{u=x}\bigr) G_{ux} \ge 0
 \]
-Summing over $u$ yields $\Phi_q^{\mathrm{vec}}(D, v) \ge 0$.
+by~\eqref{eq:sym-contr}, whence $\Phi_q^{\mathrm{vec}}(D, v) = \sum_z \|Y_z\|_2^2 - \sum_u \|v_u\|_2^2 \ge 0$. For sub-doubly-stochastic $P$, Cauchy--Schwarz in~(c) gives $\|Py\|_2 \le \|y\|_2$ and $P(J - qA) = J - qPA$, so~\eqref{eq:sym-contr} reduces directly to $(PA)_{uu} = 0$ and $q((PA)_{ux} + (PA)_{xu}) \le 2$.
 
 (c) Applying Cauchy--Schwarz with weights $\sqrt{P_{uz}}$ to each row gives
 \[
@@ -790,8 +806,58 @@ For all shifts $t \in \R$, set $B_u := q(PAw)_u \ge 0$. By~\eqref{eq:PA-cond} an
 (d) For $C_n(1, \dots, r)$ with $n \ge qr + 1$, define $P := \frac{1}{q}\sum_{j=0}^{q-1} P_{\pi_j}$, where $\pi_j(u) := u + jr \pmod{n}$. Then $P$ is doubly stochastic, and for every $u, x \in \Z / n\Z$, the quantity $q(PA)_{ux} = \sum_{j=0}^{q-1} \mathbf{1}_{((x - u) \bmod n) \in [jr+1, (j+1)r]}$ equals $0$ when $x = u$ and at most $1$ for all $x$ (since the $q$ intervals $[jr + 1, (j+1)r]$ are pairwise disjoint inside $\{1, \dots, qr\} \subseteq \{1, \dots, n - 1\}$). Part (c) now applies directly.
 \end{proof}
 
+\begin{proposition}[Clipped condition from a $PA$ witness]
+\label{prop:clipped-PA}
+Under the hypotheses of Theorem~\ref{thm:vector-PA}(c), every $w \in \R_{\ge 0}^V$ satisfies
+\[
+  \sum_{u \in V} \max\bigl(W - q(Aw)_u,\, 0\bigr)^2 \ge \|w\|_2^2.
+\]
+In particular this holds on every interval circulant $C_n(1, \dots, r)$ with $n \ge qr + 1$, and statement~(3) of Theorem~\ref{thm:rigidity} holds on every tight circulant.
+\end{proposition}
+
+\begin{proof}
+Put $y_z := W - q(Aw)_z$ and $B_u := q(PAw)_u$. Since $P\one = \one$, $W - B_u = \sum_z P_{uz} y_z \le \sum_z P_{uz} \max(y_z, 0)$, and as in the proof of Theorem~\ref{thm:vector-PA}(c), $0 \le w_u \le W - B_u$. Hence, by Cauchy--Schwarz with weights $P_{uz}$ (row sums $1$),
+\[
+  w_u^2 \le \Bigl(\sum_z P_{uz} \max(y_z, 0)\Bigr)^2 \le \sum_z P_{uz} \max(y_z, 0)^2 .
+\]
+Summing over $u$ and using $\sum_u P_{uz} \le 1$ gives the claim. Part~(d) of Theorem~\ref{thm:vector-PA} supplies the witness for interval circulants.
+\end{proof}
+
+\begin{proposition}[All-shift vector $\Phi_q^{\mathrm{vec}}$ and structural reductions for $\widetilde{M}_{\Phi_q} \in \SPN$]
+\label{prop:vec-shift-reductions}
+For a vector family $(v_u)_{u \in V}$ in $\R^d$ and a vector shift $\mathbf{t} \in \R^d$, define the all-shift vector functional
+\[
+  \Phi_q^{\mathrm{vec}}(D, v, \mathbf{t})
+  := \sum_{k=1}^d \Phi_q(D, v_{\cdot,k}, t_k)
+  = \sum_{u \in V} \Bigl\|\mathbf{t} - q\sum_{z \in \outN(u)} v_z\Bigr\|_2^2
+    - \|\mathbf{t}\|_2^2 + \Bigl\|\sum_{u \in V} v_u\Bigr\|_2^2 - \sum_{u \in V} \|v_u\|_2^2.
+\]
+Then:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{Exact $\SPN$ duality for $\widetilde{M}_{\Phi_q}$.} For $|V| \ge 2$ and $G_{uz} := \langle v_u, v_z \rangle$,
+  \[
+    \Phi_q^{\mathrm{vec}}(D, v, \mathbf{t})
+    = \langle \widetilde{M}_{\Phi_q}(D), G \rangle
+      + \frac{1}{|V| - 1}\Bigl\|(|V| - 1)\mathbf{t} - q\sum_{u \in V} (Av)_u\Bigr\|_2^2.
+  \]
+  In particular, $\widetilde{M}_{\Phi_q}(D) \in \SPN$ holds if and only if $\Phi_q^{\mathrm{vec}}(D, v, \mathbf{t}) \ge 0$ for every nonnegative-Gram family $(v_u)$ and every $\mathbf{t} \in \R^d$.
+  \item \textbf{Exact modular substitution and strong-connectivity reduction.} For every loopless base $D_0$, $H$, vector family $v$, and $\mathbf{t} \in \R^d$,
+  \[
+    \Phi_q^{\mathrm{vec}}\bigl(D_0[x_0 \leftarrow H], v, \mathbf{t}\bigr)
+    = \Phi_q^{\mathrm{vec}}(D_0, \bar{v}, \mathbf{t})
+      + \Phi_q^{\mathrm{vec}}\Bigl(H, v|_H, \mathbf{t} - q(A_{D_0}\bar{v})_{x_0}\Bigr),
+  \]
+  where the quotient family $\bar{v}_{x_0} = \sum_{a \in U} v_a$ preserves nonnegative inner products. Moreover, if $S \subseteq V$ is out-closed ($\outN(S) \subseteq S$) and $\langle v_u, v_z \rangle \ge 0$, then $\Phi_q^{\mathrm{vec}}(D[S], v|_S, \mathbf{t}) \le \Phi_q^{\mathrm{vec}}(D, v, \mathbf{t})$.
+\end{enumerate}
+Consequently, $\widetilde{M}_{\Phi_q} \in \SPN$ holds on every digraph with a sink, is preserved under modular substitution, and any minimum-order counterexample to $\widetilde{M}_{\Phi_q}(D) \in \SPN$ is prime and strongly connected.
+\end{proposition}
+
+\begin{proof}
+Part~(a) and the modular substitution identity in~(b) follow by summing Proposition~\ref{prop:phi-mSub-unif} and Theorem~\ref{thm:phi-reductions}(a) over coordinates $k = 1, \dots, d$; nonnegativity of $\langle \bar{v}_u, \bar{v}_z \rangle$ is immediate by bilinearity. For out-closed $S$, dropping the squared terms for $u \notin S$ cannot increase $\Phi_q^{\mathrm{vec}}$, while $\|\sum_u v_u\|_2^2 - \sum_u \|v_u\|_2^2 = \sum_{u \neq z} \langle v_u, v_z \rangle$ decreases monotonically upon restricting to $S \times S$ since every off-diagonal term is nonnegative. Applying this to a sink singleton $S = \{v_0\}$ gives $\Phi_q^{\mathrm{vec}}(D, v, \mathbf{t}) \ge 0$.
+\end{proof}
+
 \begin{remark}
-Part~(d) of Theorem~\ref{thm:vector-PA} covers non-tight singular circulants such as $C_8(1, 2)$ ($q = 3, r = 2$) and $C_{12}(1, 2, 3)$ ($q = 3, r = 3$), where $A$ is singular (so the spectral gap~\eqref{eq:spectral-gap} fails and $M_{\Phi_q} \not\succeq 0$), yet $M_{\Phi_q} \in \SPN$ holds via the uniform shift average $P$. On non-regular $3$-free digraphs such as $C_5 + (0 \to 2)$ or $C_4[1,1,1,C_4]$, no nonnegative doubly-stochastic $P$ satisfies~\eqref{eq:PA-cond}, whereas a signed contraction $P$ in part~(b) (dual to the nuclear-norm bound $\|(J - qA)X\|_* \ge \tr(X)$ for $X \ge 0$) still exists with strictly positive margin.
+Part~(d) of Theorem~\ref{thm:vector-PA} covers non-tight singular circulants such as $C_8(1, 2)$ ($q = 3, r = 2$) and $C_{12}(1, 2, 3)$ ($q = 3, r = 3$), where $A$ is singular (so the spectral gap~\eqref{eq:spectral-gap} fails and $M_{\Phi_q} \not\succeq 0$), yet $M_{\Phi_q} \in \SPN$ holds via the uniform shift average $P$. Exhaustive $n = 8$ testing shows that the asymmetric nonnegative $PA$-LP~\eqref{eq:PA-cond} is feasible on $4.13\%$ ($13{,}690 / 331{,}886$) of strongly connected $3$-free digraphs; relaxing to the symmetrized $PA$-LP in Theorem~\ref{thm:vector-PA}(b) raises feasibility roughly ninefold (to $\approx 43\%$ on prime samples), while the general symmetrized contraction-$U$ condition~\eqref{eq:sym-contr} (dual to $\|(J - qA)X\|_* \ge \tr(X)$ over symmetric $X \ge 0$) succeeded on all $150$ sampled prime $8$-vertex $3$-free digraphs tested, including all four tightest graphs where the asymmetric contraction $P(J - 3A) \ge I$ failed.
 \end{remark}
 
 %==============================================================================
@@ -949,10 +1015,10 @@ For every $q \ge 2$ and every $q$-free digraph $D$ of order $n \ge 2$:
 \end{enumerate}
 \end{conjecture}
 
-By Proposition~\ref{prop:phi-bridge}, part~(a) and even the $t = W$ slice $M_{\Phi_q}(D) \in \SPN$ in~(b) (via source padding) each imply Conjecture~\ref{conj:CH} for all $q \ge 2$ and $r \ge 1$. Note that for a fixed graph $D$, $M_{\Phi_q}(D) \in \SPN$ governs only the $t = W$ slice and does not imply~(a) graph-by-graph (for instance, the non-$3$-free tournament $C_5(1, 2)$ at $q = 3$ has $M_{\Phi_3} \succeq 0$ yet $\Phi_3(\one, 6) = -16 < 0$), whereas $\widetilde{M}_{\Phi_q}(D) \in \SPN$ implies both~(a) and $M_{\Phi_q}(D) \in \SPN$ by~\eqref{eq:phi-min-t}. Both~(a) and $M_{\Phi_q} \in \SPN$ hold unconditionally at $q = 2$ (Corollary~\ref{cor:phi2-and-conjE}(a) and Theorem~\ref{thm:vector-PA}(a)), on every digraph with a sink (Corollary~\ref{cor:sink-closure}), and on every interval circulant $C_n(1, \dots, r)$ with $n \ge qr + 1$ (Theorem~\ref{thm:vector-PA}(d)). By Theorem~\ref{thm:phi-reductions}, a minimal counterexample to~(a) must be prime, strongly connected, and strictly supported.
+By Proposition~\ref{prop:phi-bridge}, part~(a) and even the $t = W$ slice $M_{\Phi_q}(D) \in \SPN$ in~(b) (via source padding) each imply Conjecture~\ref{conj:CH} for all $q \ge 2$ and $r \ge 1$. Note that for a fixed graph $D$, $M_{\Phi_q}(D) \in \SPN$ governs only the $t = W$ slice and does not imply~(a) graph-by-graph (for instance, the non-$3$-free tournament $C_5(1, 2)$ at $q = 3$ has $M_{\Phi_3} \succeq 0$ yet $\Phi_3(\one, 6) = -16 < 0$), whereas $\widetilde{M}_{\Phi_q}(D) \in \SPN$ implies both~(a) and $M_{\Phi_q}(D) \in \SPN$ by~\eqref{eq:phi-min-t}. Both~(a) and $M_{\Phi_q} \in \SPN$ hold unconditionally at $q = 2$ (Corollary~\ref{cor:phi2-and-conjE}(a) and Theorem~\ref{thm:vector-PA}(a)), on every digraph with a sink (Corollary~\ref{cor:sink-closure} and Proposition~\ref{prop:vec-shift-reductions}), and on every interval circulant $C_n(1, \dots, r)$ with $n \ge qr + 1$ (Theorem~\ref{thm:vector-PA}(d)). By Theorem~\ref{thm:phi-reductions} and Proposition~\ref{prop:vec-shift-reductions}, a minimal counterexample to either~(a) or $\widetilde{M}_{\Phi_q}(D) \in \SPN$ must be prime and strongly connected.
 
 \begin{remark}[Spectral-rigidity test and computational status of Conjecture~\ref{conj:phi}]
-Theorem~\ref{thm:rigidity} turns Conjecture~\ref{conj:phi} into a purely combinatorial and spectral falsification test: any $r$-out-regular $q$-free digraph on $n = qr + 1$ vertices that either fails to be $r$-in-regular or has a vector $x \perp \one$ with $\|Ax\|_2 < \|x\|_2 / q$ refutes Conjecture~\ref{conj:phi} (and even its clipped version) outright. Exhaustive computations confirm $\Phi_3 \ge 0$ on all strongly connected $3$-free digraphs through $n \le 8$ ($331{,}886$ graphs at $n = 8$, with exact zeros only at $C_4$, $C_7(1,2)$, and $C_4[C_4]$), $\Phi_4 \ge 0$ through $n \le 8$, and the nonexistence of non-diregular extremal $q$-free digraphs on $qr + 1$ vertices for $(q, r) \in \{(3,2), (4,2), (3,3), (5,2), (4,3), (3,4), (3,5), (4,4), (5,3)\}$.
+Theorem~\ref{thm:rigidity} turns Conjecture~\ref{conj:phi} into a purely combinatorial and spectral falsification test: any $r$-out-regular $q$-free digraph on $n = qr + 1$ vertices that either fails to be $r$-in-regular or has a vector $x \perp \one$ with $\|Ax\|_2 < \|x\|_2 / q$ refutes Conjecture~\ref{conj:phi} (and even its clipped version) outright. Exhaustive SDP computations across all $331{,}886$ strongly connected $3$-free digraphs on $n = 8$ ($289{,}138$ prime) confirm the stronger all-shift cone membership $\widetilde{M}_{\Phi_3}(D) \in \SPN$ on \emph{every} graph ($0$ failures, minimum margin $+6.55 \times 10^{-3}$; the strict separation from zero is explained by Corollary~\ref{cor:no-tight-boundary-zero} together with $8 \not\equiv 1 \pmod{3}$). Together with exhaustive checks through $n \le 7$, exact zeros of $\Phi_3$ through $n \le 8$ occur only at $C_4$ and $C_7(1,2)$ (and $C_4[C_4]$ at $n = 16$). Moreover, $\Phi_4 \ge 0$ holds through $n \le 8$, and solver searches confirm the nonexistence of non-diregular extremal $q$-free digraphs on $qr + 1$ vertices for $(q, r) \in \{(3,2), (4,2), (3,3), (5,2), (4,3), (3,4), (3,5), (4,4), (5,3)\}$.
 \end{remark}
 
 \begin{conjecture}[Copositivity of $\Psi$]
@@ -965,8 +1031,13 @@ For every finite oriented graph $D$, every $w \in \R_{\ge 0}^V$, and every $c \i
 
 By Section~\ref{sec:psi}, Conjecture~\ref{conj:psi} implies both Conjecture~E and $\BCW(4)$ (and by Theorem~\ref{thm:psi-structure}(b) reduces to prime oriented graphs).
 
-\begin{remark}[Sharp $\SPN$ boundary for $\Psi$ versus tournaments and $3$-free graphs]
-Exhaustive verification confirms Conjecture~\ref{conj:psi} on all tournaments through $n \le 10$ ($9.7 \times 10^6$ tournaments at $n = 10$) and all strongly connected oriented graphs through $n \le 7$ ($611{,}528$ graphs at $n = 7$). However, the geometry of the cone separates tournaments from general oriented graphs: while $M_\Psi(T) \in \SPN$ holds for every tournament through $n \le 9$ (and all $2.5 \times 10^5$ sampled at $n = 10$), there exist eight prime $7$-vertex oriented graphs containing induced directed triangles (for instance, graph6 \texttt{\&FJ@\_m?QXo?}) for which $\Psi(D, w, 0)$ is exactly copositive yet $M_\Psi(D) \notin \PSD^7 + \R_{\ge 0}^{7 \times 7}$, witnessed by explicit rational doubly nonnegative matrices $X$ with $\langle M_\Psi(D), X \rangle < 0$. In each case the boundary zero sits at uniform weight $1/3$ on an induced directed triangle, reproducing the Horn-matrix mechanism~\cite{Diananda62,Parrilo00}. Consequently, any proof of Conjecture~\ref{conj:psi} for arbitrary oriented graphs must go beyond first-order $\SPN$ decompositions (for example, to higher Parrilo SOS levels), whereas $\SPN$ remains viable for $\Psi$ on tournaments, for $\Psi$ on $3$-free (hence $4$-free, $\BCW(4)$-relevant) oriented graphs, and for $M_{\Phi_q}$ and $\widetilde{M}_{\Phi_q}$ on $q$-free digraphs.
+\begin{remark}[Sharp $\SPN$ boundary for $\Psi$ versus tournaments and $\Phi_q$]
+Exhaustive verification confirms Conjecture~\ref{conj:psi} on all tournaments through $n \le 10$ ($9.7 \times 10^6$ tournaments at $n = 10$) and all strongly connected oriented graphs through $n \le 7$ ($611{,}528$ graphs at $n = 7$). However, the $\SPN$ cone separates $\Psi$ on non-tournament oriented graphs sharply from both tournaments and $\Phi_q$:
+\begin{itemize}[nosep,leftmargin=1.8em]
+  \item \emph{General oriented graphs ($n = 7$):} eight prime $7$-vertex oriented graphs (for instance, \texttt{\&FJ@\_m?QXo?}) are exactly copositive yet $M_\Psi(D) \notin \SPN$, witnessed by rational doubly nonnegative $X$ with $\langle M_\Psi(D), X \rangle < 0$ and a boundary zero at uniform weight $1/3$ on an induced directed $C_3$, reproducing the Horn-matrix mechanism~\cite{Diananda62,Parrilo00}.
+  \item \emph{$3$-free digraphs ($n = 8$):} exhaustive SDP screening of all $331{,}886$ strongly connected $3$-free digraphs at $n = 8$ reveals three prime exceptions (\texttt{\&GAoOC?sIOWE\_}, \texttt{\&GA\_CE?S?OSI?}, and \texttt{\&GA\_CE?SOOSI?}) with exact rational doubly nonnegative certificates $\langle M_\Psi(D), X \rangle \in \{-0.02410, -0.01804, -0.00977\}$; all three are exactly copositive with a boundary zero at uniform weight $1/4$ on an induced directed $C_4$. While all $4$-free digraphs on $n \le 8$ remain $\SPN$ for $M_\Psi$, the same cycle-zero mechanism predicts induced-$C_5$ non-$\SPN$ witnesses on $4$-free digraphs at $n \ge 9$.
+  \item \emph{Contrast with tournaments and $\Phi_q$:} $M_\Psi(T) \in \SPN$ holds for every tournament through $n \le 9$ (and all $2.5 \times 10^5$ sampled at $n = 10$), and $\widetilde{M}_{\Phi_3}(D) \in \SPN$ holds on all $331{,}886$ strongly connected $3$-free digraphs at $n = 8$ with zero failures. Structurally, $\Psi$ vanishes at $c = 0$ on every induced directed cycle $C_k$ ($k \ge 3$), allowing external vertices to match the zero shift $s_u = 0$, whereas Corollary~\ref{cor:no-tight-boundary-zero} rules out tight-circulant boundary zeros for $\Phi_q$ via $q \nmid (qr + 1)$.
+\end{itemize}
 \end{remark}
 
 %==============================================================================
@@ -979,8 +1050,8 @@ Exhaustive verification confirms Conjecture~\ref{conj:psi} on all tournaments th
 All results in Sections~\ref{sec:structure}--\ref{sec:psi} are verified in Lean~4.35.0 inside \texttt{DirectCHCapstone.lean}~\cite{Repo}, with zero \texttt{sorry}, zero warnings under \texttt{-DwarningAsError=true}, and axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}. Table~\ref{tab:lean-map} maps each result in this paper to its formal identifier.
 
 {\scriptsize
-\renewcommand{\arraystretch}{1.06}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.70\textwidth}@{}}
+\renewcommand{\arraystretch}{0.96}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.73\textwidth}@{}}
 \caption{Correspondence between paper results and verified Lean~4 declarations in \texttt{DirectCHCapstone.lean}.}\label{tab:lean-map}\\
 \toprule
 \textbf{Paper result} & \textbf{Lean~4 declaration} \\
@@ -1015,10 +1086,12 @@ Theorem~\ref{thm:phi-reductions}, Cor.~\ref{cor:sink-closure} & \texttt{normUsqS
 Theorem~\ref{thm:density-window} & \texttt{normUsqShift\_of\_weighted\_arc\_le} \\
 Corollary~\ref{cor:phi2-and-conjE} & \texttt{normUsqShift\_q2\_nonneg}, \texttt{normUsqShift\_q3\_of\_weighted\_conjE} \\
 Theorem~\ref{thm:rigidity} & \texttt{posNormUsq\_extremal\_diregular}, \texttt{normUsqShift\_extremal\_diregular}, \texttt{posNormUsq\_extremal\_spectral\_gap}, \texttt{normUsqShift\_extremal\_spectral\_gap}, \texttt{normUsqShift\_of\_diregular\_spectral\_gap} \\
-Theorem~\ref{thm:circulants-cycles} & \texttt{normUsqShift\_of\_partition\_perm\_cover}, \texttt{normUsqShift\_tightCirculant}, \texttt{normUsqShift\_cycle\_ge} \\
-Theorem~\ref{thm:vector-PA}(a)--(b) & \texttt{vectorNormUsq\_q2\_nonneg}, \texttt{vectorNormUsq\_of\_contraction} \\
+Theorem~\ref{thm:circulants-cycles}, Cor.~\ref{cor:no-tight-boundary-zero} & \texttt{normUsqShift\_of\_partition\_perm\_cover}, \texttt{normUsqShift\_tightCirculant}, \texttt{tightCirculant\_zero\_iff}, \texttt{normUsqShift\_cycle\_ge}, \texttt{normUsqShift\_pos\_of\_proper\_extremal\_support} \\
+Theorem~\ref{thm:vector-PA}(a)--(b) & \texttt{vectorNormUsq\_q2\_nonneg}, \texttt{vectorNormUsq\_of\_gram\_arc\_le}, \texttt{vectorNormUsq\_of\_contraction}, \texttt{vectorNormUsq\_of\_symContraction}, \texttt{vectorNormUsq\_of\_symDoublyStochastic\_PA} \\
 Theorem~\ref{thm:vector-PA}(c) & \texttt{subDoublyStochastic\_isContraction}, \texttt{vectorNormUsq\_of\_doublyStochastic\_PA}, \texttt{normUsqShift\_of\_doublyStochastic\_PA} \\
 Theorem~\ref{thm:vector-PA}(d) & \texttt{vectorNormUsq\_intervalCirculant}, \texttt{normUsqShift\_intervalCirculant} \\
+Proposition~\ref{prop:clipped-PA} & \texttt{posNormUsq\_of\_doublyStochastic\_PA}, \texttt{posNormUsq\_intervalCirculant} \\
+Proposition~\ref{prop:vec-shift-reductions} & \texttt{vectorNormUsqShift\_at\_sum}, \texttt{vectorNormUsqShift\_eq\_mSubMatForm\_sum}, \texttt{substWeight\_gram\_nonneg}, \texttt{vectorNormUsqShift\_subst\_eq}, \texttt{vectorNormUsqShift\_outClosed\_ge}, \texttt{vectorNormUsqShift\_of\_sink} \\
 Theorem~\ref{thm:psi-structure} & \texttt{normUsq\_q3\_eq\_mquad\_decomposition}, \texttt{mquadShift\_subst\_eq}, \texttt{mquadShift\_of\_conjectureE\_nonneg} \\
 Theorem~\ref{thm:psi-classes}(a)--(b) & \texttt{Mquad\_of\_no\_triangle\_diamond}, \texttt{mquadShift\_transitive\_tournament}, \texttt{mquadShift\_weak\_order\_tournament} \\
 Theorem~\ref{thm:psi-classes}(c) & \texttt{mquadShift\_of\_threeCycleCovered\_tournament}, \texttt{mquadShift\_of\_balanced\_tournament\_signed} \\
