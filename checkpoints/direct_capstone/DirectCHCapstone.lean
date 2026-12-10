@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import LeanCH.BR.CH.Conjecture
+import OAI.Combinatorics.SecondNeighborhood.Main
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -5956,6 +5957,522 @@ theorem nonedge_vertex_connectivity {q r n : ℕ} (O : LeastLiteralCHCounterexam
 
 end LeastLiteralCHCounterexample
 
+/-! ### Part 9: OAI Generic-Rank Matrix Pruning & All-`q` Mutations
+    (`OAI.Combinatorics.SecondNeighborhood`) -/
+
+/-- **Weighted Seymour Second Neighborhood Theorem (exact `ℕ` weights):**
+Every finite nonempty oriented graph with positive integer weights has a vertex whose
+second-neighborhood weight is at least its first-neighborhood weight (via blowup +
+`OAI.SeymourSecondNeighborhood.exists_goodVertex`). -/
+theorem weighted_secondNeighborhood_nat {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
+    (r : V → V → Prop) (hr : OAI.SeymourSecondNeighborhood.IsOriented r)
+    (w : V → ℕ) (hw : ∀ v, 0 < w v) :
+    ∃ v : V,
+      ∑ z ∈ OAI.SeymourSecondNeighborhood.firstNeighbors r v, w z ≤
+      ∑ z ∈ OAI.SeymourSecondNeighborhood.secondNeighbors r v, w z := by
+  classical
+  have hne : Nonempty (Σ v : V, Fin (w v)) := ⟨⟨Classical.arbitrary V, ⟨0, hw _⟩⟩⟩
+  let R : (Σ v : V, Fin (w v)) → (Σ v : V, Fin (w v)) → Prop := fun a b => r a.1 b.1
+  have hR : OAI.SeymourSecondNeighborhood.IsOriented R :=
+    ⟨fun a => hr.loopless a.1, fun hab hba => hr.asymmetric hab hba⟩
+  obtain ⟨a, good⟩ := OAI.SeymourSecondNeighborhood.exists_goodVertex R hR
+  refine ⟨a.1, ?_⟩
+  have hfirst : OAI.SeymourSecondNeighborhood.firstNeighbors R a =
+      (OAI.SeymourSecondNeighborhood.firstNeighbors r a.1).sigma
+        (fun z => (Finset.univ : Finset (Fin (w z)))) := by
+    ext b
+    simp [OAI.SeymourSecondNeighborhood.mem_firstNeighbors, R]
+  have hsecond : OAI.SeymourSecondNeighborhood.secondNeighbors R a ⊆
+      (OAI.SeymourSecondNeighborhood.secondNeighbors r a.1).sigma
+        (fun z => (Finset.univ : Finset (Fin (w z)))) := by
+    intro b hb
+    obtain ⟨_, hnot, u, hau, hub⟩ := OAI.SeymourSecondNeighborhood.mem_secondNeighbors.mp hb
+    have hau' : r a.1 u.1 := hau
+    have hub' : r u.1 b.1 := hub
+    have hnot' : ¬ r a.1 b.1 := hnot
+    refine Finset.mem_sigma.mpr
+      ⟨OAI.SeymourSecondNeighborhood.mem_secondNeighbors.mpr ⟨?_, hnot', u.1, hau', hub'⟩,
+        Finset.mem_univ _⟩
+    intro heq
+    rw [heq] at hub'
+    exact hr.asymmetric hau' hub'
+  have h1 := congrArg Finset.card hfirst
+  have h2 := Finset.card_le_card hsecond
+  simp only [Finset.card_sigma, Finset.card_univ, Fintype.card_fin] at h1 h2
+  unfold OAI.SeymourSecondNeighborhood.GoodVertex at good
+  omega
+
+/-- **All-Even-`q` (`q = 2k`) Weighted `k`-Ball Doubling Theorem:**
+In EVERY `(2k)`-free digraph `D` (`k ≥ 1`), the `k`-ball reachability relation `B_k` is an
+exact oriented graph (`IsOriented`), so OAI's Seymour theorem immediately proves that for every
+positive integer weight `w`, some vertex satisfies `2 * w(B_k(v)) ≤ w(B_{2k}(v)) ≤ w(V \ {v})`. -/
+theorem weighted_kBall_doubling_even {m k : ℕ} (hm : 0 < m) (hk : 1 ≤ k)
+    (D : Fin m → Fin m → Prop) (hf : IsQFree D (2 * k))
+    (w : Fin m → ℕ) (hw : ∀ v, 0 < w v) :
+    ∃ v : Fin m,
+      2 * (∑ z ∈ outBall D k v, w z) ≤ ∑ z ∈ outBall D (2 * k) v, w z ∧
+      ∑ z ∈ outBall D (2 * k) v, w z ≤ ∑ z ∈ Finset.univ.erase v, w z := by
+  classical
+  have : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  let rk : Fin m → Fin m → Prop := fun u v => v ∈ outBall D k u
+  have hrk : OAI.SeymourSecondNeighborhood.IsOriented rk := by
+    refine ⟨fun u hu => ?_, fun {u v} huv hvu => ?_⟩
+    · obtain ⟨_, t, ht1, htk, hw1⟩ := Finset.mem_filter.mp hu
+      exact hf t ht1 (by omega) u hw1
+    · obtain ⟨_, t1, ht1a, ht1b, hw1⟩ := Finset.mem_filter.mp huv
+      obtain ⟨_, t2, ht2a, ht2b, hw2⟩ := Finset.mem_filter.mp hvu
+      exact hf (t1 + t2) (by omega) (by omega) u (hasWalk_append hw1 hw2)
+  obtain ⟨v, hv⟩ := weighted_secondNeighborhood_nat rk hrk w hw
+  have hfirst_eq : OAI.SeymourSecondNeighborhood.firstNeighbors rk v = outBall D k v := by
+    ext z; simp [OAI.SeymourSecondNeighborhood.mem_firstNeighbors, rk]
+  have hsec_sub : OAI.SeymourSecondNeighborhood.secondNeighbors rk v ⊆
+      outBall D (2 * k) v \ outBall D k v := by
+    intro z hz
+    obtain ⟨_, hnot, u, hvu, huz⟩ := OAI.SeymourSecondNeighborhood.mem_secondNeighbors.mp hz
+    obtain ⟨_, t1, ht1a, ht1b, hw1⟩ := Finset.mem_filter.mp hvu
+    obtain ⟨_, t2, ht2a, ht2b, hw2⟩ := Finset.mem_filter.mp huz
+    refine Finset.mem_sdiff.mpr ⟨Finset.mem_filter.mpr
+      ⟨Finset.mem_univ z, t1 + t2, by omega, by omega, hasWalk_append hw1 hw2⟩, hnot⟩
+  have hk_sub : outBall D k v ⊆ outBall D (2 * k) v := by
+    intro z hz
+    obtain ⟨_, t, ht1, htk, hw1⟩ := Finset.mem_filter.mp hz
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ z, t, ht1, by omega, hw1⟩
+  have hsec_sum :
+      ∑ z ∈ OAI.SeymourSecondNeighborhood.secondNeighbors rk v, w z ≤
+      ∑ z ∈ outBall D (2 * k) v \ outBall D k v, w z :=
+    Finset.sum_le_sum_of_subset hsec_sub
+  have hsplit := Finset.sum_sdiff hk_sub (f := w)
+  have hv_not : v ∉ outBall D (2 * k) v := by
+    intro hmem
+    obtain ⟨_, t, ht1, htk, hw1⟩ := Finset.mem_filter.mp hmem
+    exact hf t ht1 htk v hw1
+  have hsub_er : outBall D (2 * k) v ⊆ Finset.univ.erase v :=
+    fun z hz => Finset.mem_erase.mpr ⟨fun heq => hv_not (heq ▸ hz), Finset.mem_univ z⟩
+  rw [hfirst_eq] at hv
+  refine ⟨v, by omega, Finset.sum_le_sum_of_subset hsub_er⟩
+
+/-- **Weighted OAI SNC on 3-free digraphs:**
+For every 3-free digraph `D` and positive `w`, some vertex satisfies
+`w v + w(N⁻(v)) + 2 * w(N⁺(v)) ≤ ∑ w`. -/
+theorem oai_weighted_snc_of_threeFree {m : ℕ} (hm : 0 < m)
+    (D : Fin m → Fin m → Prop) [DecidableRel D] (hf : IsQFree D 3)
+    (w : Fin m → ℕ) (hw : ∀ v, 0 < w v) :
+    ∃ v : Fin m,
+      w v + (∑ z ∈ inN D v, w z) + 2 * (∑ z ∈ outN D v, w z) ≤ ∑ z : Fin m, w z := by
+  classical
+  have : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  have hO : OAI.SeymourSecondNeighborhood.IsOriented D :=
+    ⟨fun v => isQFree_irrefl (by omega) hf v, fun huv => isQFree_asym (by omega) hf huv⟩
+  obtain ⟨v, hv⟩ := weighted_secondNeighborhood_nat D hO w hw
+  have hfirst_eq : OAI.SeymourSecondNeighborhood.firstNeighbors D v = outN D v := by
+    ext z; simp [OAI.SeymourSecondNeighborhood.mem_firstNeighbors, mem_outN]
+  rw [hfirst_eq] at hv
+  let S2 := OAI.SeymourSecondNeighborhood.secondNeighbors D v
+  have hdisj_in_out : Disjoint (inN D v) (outN D v) := by
+    rw [Finset.disjoint_left]; intro z h1 h2
+    exact isQFree_asym (by omega) hf (mem_outN.mp h2) (mem_inN.mp h1)
+  have hdisj_s2 : Disjoint S2 (insert v (inN D v ∪ outN D v)) := by
+    rw [Finset.disjoint_left]
+    intro z hz2 hzu
+    obtain ⟨hne, hnotout, u, hvu, huz⟩ := OAI.SeymourSecondNeighborhood.mem_secondNeighbors.mp hz2
+    rcases Finset.mem_insert.mp hzu with rfl | hio
+    · exact hne rfl
+    · rcases Finset.mem_union.mp hio with hin | hout
+      · exact isQFree_no_tri le_rfl hf hvu huz (mem_inN.mp hin)
+      · exact hnotout (mem_outN.mp hout)
+  have hv_not_io : v ∉ inN D v ∪ outN D v := by
+    intro h
+    rcases Finset.mem_union.mp h with hin | hout
+    · exact isQFree_irrefl (by omega) hf v (mem_inN.mp hin)
+    · exact isQFree_irrefl (by omega) hf v (mem_outN.mp hout)
+  have hsum_le : ∑ z ∈ S2 ∪ insert v (inN D v ∪ outN D v), w z ≤ ∑ z : Fin m, w z :=
+    Finset.sum_le_sum_of_subset (Finset.subset_univ _)
+  rw [Finset.sum_union hdisj_s2, Finset.sum_insert hv_not_io,
+    Finset.sum_union hdisj_in_out] at hsum_le
+  dsimp only [S2] at hsum_le
+  refine ⟨v, by omega⟩
+
+/-- **OAI Cross-Bound on 3-free digraphs:**
+At every positive weight `w`, some vertex satisfies
+`(w v + 3 w(N⁻(v))) + 2 (w v + 3 w(N⁺(v))) ≤ 3 ∑ w`.
+In particular, no single weight `w` can simultaneously violate weighted `CH(3)` on `D` and `revAdj D`. -/
+theorem oai_cross_bound_of_threeFree {m : ℕ} (hm : 0 < m)
+    (D : Fin m → Fin m → Prop) [DecidableRel D] (hf : IsQFree D 3)
+    (w : Fin m → ℕ) (hw : ∀ v, 0 < w v) :
+    ∃ v : Fin m,
+      (w v + 3 * ∑ z ∈ inN D v, w z) + 2 * (w v + 3 * ∑ z ∈ outN D v, w z) ≤
+        3 * ∑ z : Fin m, w z := by
+  obtain ⟨v, hv⟩ := oai_weighted_snc_of_threeFree hm D hf w hw
+  exact ⟨v, by omega⟩
+
+namespace LeastLiteralCHCounterexample
+
+/-- Every least `CH(3)` counterexample must contain a strictly low-indegree Seymour vertex. -/
+theorem exists_low_seymour_vertex_q3 {r n : ℕ} (O : LeastLiteralCHCounterexample 3 r n) :
+    ∃ v : Fin n,
+      1 + (inN O.adj v).card + 2 * (outN O.adj v).card ≤ n ∧ (inN O.adj v).card < r := by
+  obtain ⟨v, hv⟩ := oai_weighted_snc_of_threeFree O.hn O.adj O.hfree (fun _ => 1) (fun _ => Nat.one_pos)
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_one] at hv
+  have hdeg := O.hdeg v
+  have hnq := O.hnq
+  exact ⟨v, hv, by omega⟩
+
+/-- **Eulerian / High-Indegree `CH(3)` Closure (3-line corollary of OAI):**
+No least `CH(3)` counterexample can have minimum indegree at least `r`. -/
+theorem false_of_eulerian_q3 {r n : ℕ} (O : LeastLiteralCHCounterexample 3 r n)
+    (hin : ∀ v : Fin n, r ≤ (inN O.adj v).card) : False := by
+  obtain ⟨v, _, hlt⟩ := O.exists_low_seymour_vertex_q3
+  exact absurd (hin v) (not_le_of_gt hlt)
+
+/-- **5-Line `q = 4` Order Bound from OAI `B_2` Doubling + Proper-Child Deficiency:**
+Every least `CH(4)` counterexample satisfies `7 * r + 3 ≤ 2 * n` (i.e. `n > 3.5 * r + 1`),
+and at the OAI good vertex `v` satisfies `|B_2(v)| < 2 * r`. -/
+theorem q4_good_vertex_ball2_lt {r n : ℕ} (O : LeastLiteralCHCounterexample 4 r n) :
+    ∃ v : Fin n,
+      2 * (outBall O.adj 2 v).card ≤ n - 1 ∧
+      (outBall O.adj 2 v).card < 2 * r ∧
+      7 * r + 3 ≤ 2 * n := by
+  obtain ⟨v, hv1, hv2⟩ :=
+    weighted_kBall_doubling_even O.hn (by omega : 1 ≤ 2) O.adj O.hfree (fun _ => 1)
+      (fun _ => Nat.one_pos)
+  simp only [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ v),
+    Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_one] at hv1 hv2
+  have h2b : 2 * (outBall O.adj 2 v).card ≤ n - 1 := hv1.trans hv2
+  have hnq := O.hnq
+  have hn := O.hn
+  have hr := O.hr
+  have hlt2r : (outBall O.adj 2 v).card < 2 * r := by omega
+  let S : Finset (Fin n) := outN O.adj v
+  have hSne : S.Nonempty := Finset.card_pos.mp (by dsimp [S]; have hdv := O.hdeg v; omega)
+  have hSlt : S.card < n := by
+    have hnot : v ∉ S := fun hvS => isQFree_irrefl (by omega) O.hfree v (mem_outN.mp hvS)
+    have hsub : S ⊆ Finset.univ.erase v :=
+      fun u hu => Finset.mem_erase.mpr ⟨fun heq => hnot (heq ▸ hu), Finset.mem_univ u⟩
+    have hc := Finset.card_le_card hsub
+    rw [Finset.card_erase_of_mem (Finset.mem_univ v), Finset.card_univ, Fintype.card_fin] at hc
+    have := O.hn
+    omega
+  have hdef := O.proper_deficiency_bound S hSne hSlt
+  have hball_eq : outBall O.adj 2 v = S ∪ (S.biUnion (outN O.adj) \ S) := by
+    ext u
+    classical
+    simp only [outBall, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union,
+      Finset.mem_sdiff, Finset.mem_biUnion, S, mem_outN]
+    constructor
+    · rintro ⟨t, ht1, ht2, hw⟩
+      have ht_cases : t = 1 ∨ t = 2 := by omega
+      rcases ht_cases with rfl | rfl
+      · obtain ⟨w, hvw, hwu⟩ := hw
+        have : w = u := hwu; subst this; exact Or.inl hvw
+      · obtain ⟨w, hvw, z, hwz, hzu⟩ := hw
+        have hz_eq : z = u := hzu; subst hz_eq
+        by_cases hvz : O.adj v z
+        · exact Or.inl hvz
+        · exact Or.inr ⟨⟨w, hvw, hwz⟩, hvz⟩
+    · rintro (hvu | ⟨⟨w, hvw, hwu⟩, _⟩)
+      · exact ⟨1, le_rfl, by omega, ⟨u, hvu, rfl⟩⟩
+      · exact ⟨2, by omega, le_rfl, ⟨w, hvw, u, hwu, rfl⟩⟩
+  have hdisj : Disjoint S (S.biUnion (outN O.adj) \ S) := Finset.disjoint_sdiff
+  have hcard_b2 : (outBall O.adj 2 v).card = S.card + (S.biUnion (outN O.adj) \ S).card := by
+    rw [hball_eq, Finset.card_union_of_disjoint hdisj]
+  have hSr : r ≤ S.card := O.hdeg v
+  have h7r : 7 * r + 3 ≤ 2 * n := by omega
+  exact ⟨v, h2b, hlt2r, h7r⟩
+
+end LeastLiteralCHCounterexample
+
+/-! #### All-`q` Mutation of OAI's 43-File Generic-Rank Matrix Pruning (`BallAdmissible`) -/
+
+private lemma peel_last_walk {V : Type*} {D : V → V → Prop} :
+    ∀ (t : ℕ) (a b : V), hasWalk D (t + 1) a b →
+      ∃ u : V, hasWalk D t a u ∧ D u b
+  | 0, a, b, ⟨u, hau, hub⟩ => by
+    have : u = b := hub
+    subst this
+    exact ⟨a, rfl, hau⟩
+  | t + 1, a, b, ⟨v, hav, hvb⟩ => by
+    obtain ⟨u, hvu, hub⟩ := peel_last_walk t v b hvb
+    exact ⟨u, ⟨v, hav, hvu⟩, hub⟩
+
+/-- Closed forward `k`-ball column pairs `{(p, j) | ∃ t ≤ k, hasWalk D t j p}`. -/
+def ballPairs {V : Type*} [Fintype V] (D : V → V → Prop) (k : ℕ) : Finset (V × V) := by
+  classical
+  exact Finset.univ.filter (fun z => ∃ t ≤ k, hasWalk D t z.2 z.1)
+
+/-- Closed forward `k`-ball row pairs `{(i, s) | ∃ t ≤ k, hasWalk D t i s}`. -/
+def ballPairsRow {V : Type*} [Fintype V] (D : V → V → Prop) (k : ℕ) : Finset (V × V) := by
+  classical
+  exact Finset.univ.filter (fun z => ∃ t ≤ k, hasWalk D t z.1 z.2)
+
+/-- **All-`q` Ball-Anchored Admissible Pair:** upgrades OAI's diagonal invariant `Δ ⊆ P ∩ Q`
+to `B_a[Δ] ⊆ P` and `B_b[Δ] ⊆ Q` for any `a + b = q - 2`. -/
+structure BallAdmissible {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) (a b : ℕ) (P Q : Finset (V × V)) : Prop where
+  compatible : OAI.SeymourSecondNeighborhood.Pruning.ConflictFree D P Q
+  ball_left : ballPairs D a ⊆ P
+  ball_right : ballPairsRow D b ⊆ Q
+
+private lemma diagonal_subset_ballPairs {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) (k : ℕ) :
+    OAI.SeymourSecondNeighborhood.Extremal.diagonal ⊆ ballPairs D k := by
+  intro z hz
+  classical
+  have hEq : z.1 = z.2 := OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal.mp hz
+  exact Finset.mem_filter.mpr ⟨Finset.mem_univ z, 0, Nat.zero_le k, hEq.symm⟩
+
+private lemma diagonal_subset_ballPairsRow {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) (k : ℕ) :
+    OAI.SeymourSecondNeighborhood.Extremal.diagonal ⊆ ballPairsRow D k := by
+  intro z hz
+  classical
+  have hEq : z.1 = z.2 := OAI.SeymourSecondNeighborhood.Extremal.mem_diagonal.mp hz
+  exact Finset.mem_filter.mpr ⟨Finset.mem_univ z, 0, Nat.zero_le k, hEq⟩
+
+theorem ballPairs_admissible {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} {a b : ℕ} (hf : IsQFree D (a + b + 2)) :
+    BallAdmissible D a b (ballPairs D a) (ballPairsRow D b) where
+  compatible := by
+    classical
+    intro x hx y hy hconf
+    obtain ⟨_, t1, ht1, hw1⟩ := Finset.mem_filter.mp hx
+    obtain ⟨_, t2, ht2, hw2⟩ := Finset.mem_filter.mp hy
+    have hw_a : hasWalk D (t1 + 1) x.2 y.1 :=
+      hasWalk_append (j := t1) (k := 1) hw1 ⟨y.1, hconf.1, rfl⟩
+    have hw_b : hasWalk D (t2 + 1) y.1 x.2 :=
+      hasWalk_append (j := t2) (k := 1) hw2 ⟨x.2, hconf.2, rfl⟩
+    exact hf (t1 + 1 + (t2 + 1)) (by omega) (by omega) x.2 (hasWalk_append hw_a hw_b)
+  ball_left := Subset.rfl
+  ball_right := Subset.rfl
+
+private lemma ballPairs_subset_leftCandidate {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} {a b : ℕ} {P Q : Finset (V × V)} (h : BallAdmissible D a b P Q) :
+    ballPairs D a ⊆ OAI.SeymourSecondNeighborhood.Extremal.leftCandidate D Q := by
+  classical
+  intro z hz
+  obtain ⟨_, t, hta, hwt⟩ := Finset.mem_filter.mp hz
+  apply OAI.SeymourSecondNeighborhood.Extremal.mem_leftCandidate.mpr
+  intro hsec
+  obtain ⟨s, hzs, hsj⟩ := OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage.mp hsec
+  have hleft : (z.1, s) ∈ OAI.SeymourSecondNeighborhood.Pruning.leftImage D P := by
+    cases t with
+    | zero =>
+      have hEq : z.2 = z.1 := hwt
+      have hss : (s, s) ∈ P := h.ball_left (Finset.mem_filter.mpr ⟨Finset.mem_univ _, 0, Nat.zero_le a, rfl⟩)
+      exact OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage.mpr ⟨s, hss, hEq ▸ hsj⟩
+    | succ t' =>
+      obtain ⟨u, hju, hup⟩ := peel_last_walk t' z.2 z.1 hwt
+      have hsu : hasWalk D (t' + 1) s u := ⟨z.2, hsj, hju⟩
+      have hus : (u, s) ∈ P := h.ball_left (Finset.mem_filter.mpr ⟨Finset.mem_univ _, t' + 1, hta, hsu⟩)
+      exact OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage.mpr ⟨u, hus, hup⟩
+  exact Finset.disjoint_left.mp
+    (OAI.SeymourSecondNeighborhood.Pruning.conflictFree_iff_disjoint.mp h.compatible) hleft hzs
+
+private lemma ballPairsRow_subset_rightCandidate {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} {a b : ℕ} {P Q : Finset (V × V)} (h : BallAdmissible D a b P Q) :
+    ballPairsRow D b ⊆ OAI.SeymourSecondNeighborhood.Extremal.rightCandidate D P := by
+  classical
+  intro z hz
+  obtain ⟨_, t, htb, hwt⟩ := Finset.mem_filter.mp hz
+  apply OAI.SeymourSecondNeighborhood.Extremal.mem_rightCandidate.mpr
+  intro hsec
+  obtain ⟨p, hpz, hpi⟩ := OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage.mp hsec
+  have hright : (p, z.2) ∈ OAI.SeymourSecondNeighborhood.Pruning.rightImage D Q := by
+    cases t with
+    | zero =>
+      have hEq : z.1 = z.2 := hwt
+      have hpp : (p, p) ∈ Q := h.ball_right (Finset.mem_filter.mpr ⟨Finset.mem_univ _, 0, Nat.zero_le b, rfl⟩)
+      exact OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage.mpr ⟨p, hpp, hEq ▸ hpi⟩
+    | succ t' =>
+      obtain ⟨u, hiu, hus⟩ := peel_last_walk t' z.1 z.2 hwt
+      have hpu : hasWalk D (t' + 1) p u := ⟨z.1, hpi, hiu⟩
+      have hpuQ : (p, u) ∈ Q := h.ball_right (Finset.mem_filter.mpr ⟨Finset.mem_univ _, t' + 1, htb, hpu⟩)
+      exact OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage.mpr ⟨u, hpuQ, hus⟩
+  exact Finset.disjoint_left.mp
+    (OAI.SeymourSecondNeighborhood.Pruning.conflictFree_iff_disjoint.mp h.compatible) hpz hright
+
+private lemma ballPairs_conflictFree_rightCandidate {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} {a : ℕ} {P : Finset (V × V)} (hP : ballPairs D a ⊆ P)
+    {x : V × V} (hx : x ∈ ballPairs D a) :
+    ∀ y ∈ OAI.SeymourSecondNeighborhood.Extremal.rightCandidate D P,
+      ¬ OAI.SeymourSecondNeighborhood.Pruning.Conflict D x y := by
+  classical
+  obtain ⟨_, t, hta, hwt⟩ := Finset.mem_filter.mp hx
+  intro y hy hconf
+  apply OAI.SeymourSecondNeighborhood.Extremal.mem_rightCandidate.mp hy
+  apply OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage.mpr
+  refine ⟨x.1, ?_, hconf.1⟩
+  cases t with
+  | zero =>
+    have hEq : x.2 = x.1 := hwt
+    have hss : (y.2, y.2) ∈ P := hP (Finset.mem_filter.mpr ⟨Finset.mem_univ _, 0, Nat.zero_le a, rfl⟩)
+    exact OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage.mpr ⟨y.2, hss, hEq ▸ hconf.2⟩
+  | succ t' =>
+    obtain ⟨u, hxu, hup⟩ := peel_last_walk t' x.2 x.1 hwt
+    have hyu : hasWalk D (t' + 1) y.2 u := ⟨x.2, hconf.2, hxu⟩
+    have huy : (u, y.2) ∈ P := hP (Finset.mem_filter.mpr ⟨Finset.mem_univ _, t' + 1, hta, hyu⟩)
+    exact OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage.mpr ⟨u, huy, hup⟩
+
+private lemma ballPairsRow_conflictFree_leftCandidate {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} {b : ℕ} {Q : Finset (V × V)} (hQ : ballPairsRow D b ⊆ Q)
+    {y : V × V} (hy : y ∈ ballPairsRow D b) :
+    ∀ x ∈ OAI.SeymourSecondNeighborhood.Extremal.leftCandidate D Q,
+      ¬ OAI.SeymourSecondNeighborhood.Pruning.Conflict D x y := by
+  classical
+  obtain ⟨_, t, htb, hwt⟩ := Finset.mem_filter.mp hy
+  intro x hx hconf
+  apply OAI.SeymourSecondNeighborhood.Extremal.mem_leftCandidate.mp hx
+  apply OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage.mpr
+  refine ⟨y.2, ?_, hconf.2⟩
+  cases t with
+  | zero =>
+    have hEq : y.1 = y.2 := hwt
+    have hpp : (x.1, x.1) ∈ Q := hQ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, 0, Nat.zero_le b, rfl⟩)
+    exact OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage.mpr ⟨x.1, hpp, hEq ▸ hconf.1⟩
+  | succ t' =>
+    obtain ⟨u, hyu, hus⟩ := peel_last_walk t' y.1 y.2 hwt
+    have hxu : hasWalk D (t' + 1) x.1 u := ⟨y.1, hconf.1, hyu⟩
+    have hxuQ : (x.1, u) ∈ Q := hQ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, t' + 1, htb, hxu⟩)
+    exact OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage.mpr ⟨u, hxuQ, hus⟩
+
+/-- **All-`q` Ball-Anchored OAI Pruning Theorem:**
+In every `(a + b + 2)`-free digraph `D`, OAI's generic-rank matrix pruning produces a
+`BallAdmissible D a b P Q` pair (so every column of `P` contains `B_a[j]` and every row of `Q`
+contains `B_b[i]`) whose combined 2-step image growth is nonpositive. -/
+theorem exists_ballAdmissible_nonpos_growth {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} {a b : ℕ} (hf : IsQFree D (a + b + 2)) :
+    ∃ P Q : Finset (V × V), BallAdmissible D a b P Q ∧
+      2 * (OAI.SeymourSecondNeighborhood.Pruning.leftImage D P).card +
+        2 * (OAI.SeymourSecondNeighborhood.Pruning.rightImage D Q).card ≤
+      P.card + (OAI.SeymourSecondNeighborhood.Pruning.leftImage D
+        (OAI.SeymourSecondNeighborhood.Pruning.leftImage D P)).card +
+      Q.card + (OAI.SeymourSecondNeighborhood.Pruning.rightImage D
+        (OAI.SeymourSecondNeighborhood.Pruning.rightImage D Q)).card := by
+  classical
+  obtain ⟨P, Q, hPQ, hmax⟩ := OAI.SeymourSecondNeighborhood.Extremal.exists_maximizing_pair D
+    (BallAdmissible D a b) ⟨ballPairs D a, ballPairsRow D b, ballPairs_admissible hf⟩
+  obtain ⟨P', Q', hp⟩ := OAI.SeymourSecondNeighborhood.Pruning.pruning D
+    (OAI.SeymourSecondNeighborhood.Extremal.leftCandidate D Q)
+    (OAI.SeymourSecondNeighborhood.Extremal.rightCandidate D P)
+  have hnext : BallAdmissible D a b P' Q' := {
+    compatible := hp.no_conflicts
+    ball_left := fun x hx => hp.retain_left x (ballPairs_subset_leftCandidate hPQ hx)
+      (ballPairs_conflictFree_rightCandidate hPQ.ball_left hx)
+    ball_right := fun y hy => hp.retain_right y (ballPairsRow_subset_rightCandidate hPQ hy)
+      (ballPairsRow_conflictFree_leftCandidate hPQ.ball_right hy)
+  }
+  have hle_obj := hmax P' Q' hnext
+  have hH : (OAI.SeymourSecondNeighborhood.Pruning.H D
+      (OAI.SeymourSecondNeighborhood.Extremal.leftCandidate D Q)
+      (OAI.SeymourSecondNeighborhood.Extremal.rightCandidate D P)).card ≤
+      OAI.SeymourSecondNeighborhood.Extremal.uncoveredCount D P Q :=
+    OAI.SeymourSecondNeighborhood.Extremal.H_candidates_card_le_uncovered D P Q
+  have hnot_gain : ¬ (P.card + Q.card + 2 * OAI.SeymourSecondNeighborhood.Extremal.uncoveredCount D P Q <
+      (OAI.SeymourSecondNeighborhood.Extremal.leftCandidate D Q).card +
+      (OAI.SeymourSecondNeighborhood.Extremal.rightCandidate D P).card) := fun hgain =>
+    (not_lt_of_ge hle_obj) (OAI.SeymourSecondNeighborhood.Extremal.objective_lt_of_pruning hp hH hgain)
+  have huncov := OAI.SeymourSecondNeighborhood.Extremal.uncoveredCount_add_images hPQ.compatible
+  have hR := Finset.card_sdiff_add_card_eq_card
+    (Finset.subset_univ (OAI.SeymourSecondNeighborhood.Pruning.rightImage D
+      (OAI.SeymourSecondNeighborhood.Pruning.rightImage D Q)))
+  have hC := Finset.card_sdiff_add_card_eq_card
+    (Finset.subset_univ (OAI.SeymourSecondNeighborhood.Pruning.leftImage D
+      (OAI.SeymourSecondNeighborhood.Pruning.leftImage D P)))
+  change (OAI.SeymourSecondNeighborhood.Extremal.leftCandidate D Q).card + _ = _ at hR
+  change (OAI.SeymourSecondNeighborhood.Extremal.rightCandidate D P).card + _ = _ at hC
+  refine ⟨P, Q, hPQ, by omega⟩
+
+/-- **All-Even-`q` (`q = 2k + 2`) Ball-Restricted Strict-Growth Refutation:**
+No `(2k + 2)`-free digraph with positive indegree can satisfy `|S| + |N⁺(N⁺(S))| < 2 |N⁺(S)|`
+on all proper subsets `S` containing some closed `k`-ball `B_k[v]`. -/
+theorem no_ballStrictGrowth_of_isQFree {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
+    {D : V → V → Prop} {k : ℕ} (hf : IsQFree D (2 * k + 2))
+    (hpos : OAI.SeymourSecondNeighborhood.PositiveIndegree D)
+    (hgrowth : ∀ (v : V) (S : Finset V), (∀ u, (∃ t ≤ k, hasWalk D t v u) → u ∈ S) →
+      S ≠ Finset.univ →
+      S.card + (OAI.SeymourSecondNeighborhood.image D
+        (OAI.SeymourSecondNeighborhood.image D S)).card <
+        2 * (OAI.SeymourSecondNeighborhood.image D S).card) : False := by
+  classical
+  have hf' : IsQFree D (k + k + 2) := by rwa [show k + k + 2 = 2 * k + 2 by omega]
+  obtain ⟨P, Q, hPQ, hnonpos⟩ := exists_ballAdmissible_nonpos_growth hf'
+  have hdiagP : OAI.SeymourSecondNeighborhood.Extremal.diagonal ⊆ P :=
+    (diagonal_subset_ballPairs D k).trans hPQ.ball_left
+  have hdiagQ : OAI.SeymourSecondNeighborhood.Extremal.diagonal ⊆ Q :=
+    (diagonal_subset_ballPairsRow D k).trans hPQ.ball_right
+  have hcol_lt : ∀ j : V,
+      (OAI.SeymourSecondNeighborhood.Extremal.column P j).card +
+      (OAI.SeymourSecondNeighborhood.Extremal.column
+        (OAI.SeymourSecondNeighborhood.Pruning.leftImage D
+          (OAI.SeymourSecondNeighborhood.Pruning.leftImage D P)) j).card <
+      2 * (OAI.SeymourSecondNeighborhood.Extremal.column
+        (OAI.SeymourSecondNeighborhood.Pruning.leftImage D P) j).card := by
+    intro j
+    rw [OAI.SeymourSecondNeighborhood.Extremal.column_leftImage,
+      OAI.SeymourSecondNeighborhood.Extremal.column_leftImage]
+    refine hgrowth j _ (fun u hu => ?_)
+      (OAI.SeymourSecondNeighborhood.Extremal.column_ne_univ_of_compatible hPQ.compatible hdiagQ hpos j)
+    exact OAI.SeymourSecondNeighborhood.Extremal.mem_column.mpr
+      (hPQ.ball_left (Finset.mem_filter.mpr ⟨Finset.mem_univ (u, j), hu⟩))
+  have hrow_lt : ∀ i : V,
+      (OAI.SeymourSecondNeighborhood.Extremal.row Q i).card +
+      (OAI.SeymourSecondNeighborhood.Extremal.row
+        (OAI.SeymourSecondNeighborhood.Pruning.rightImage D
+          (OAI.SeymourSecondNeighborhood.Pruning.rightImage D Q)) i).card <
+      2 * (OAI.SeymourSecondNeighborhood.Extremal.row
+        (OAI.SeymourSecondNeighborhood.Pruning.rightImage D Q) i).card := by
+    intro i
+    rw [OAI.SeymourSecondNeighborhood.Extremal.row_rightImage,
+      OAI.SeymourSecondNeighborhood.Extremal.row_rightImage]
+    refine hgrowth i _ (fun u hu => ?_)
+      (OAI.SeymourSecondNeighborhood.Extremal.row_ne_univ_of_compatible hPQ.compatible hdiagP hpos i)
+    exact OAI.SeymourSecondNeighborhood.Extremal.mem_row.mpr
+      (hPQ.ball_right (Finset.mem_filter.mpr ⟨Finset.mem_univ (i, u), hu⟩))
+  have hsumP := Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty (fun j _ => hcol_lt j)
+  have hsumQ := Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty (fun i _ => hrow_lt i)
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum,
+    ← OAI.SeymourSecondNeighborhood.Extremal.card_eq_sum_card_column,
+    ← OAI.SeymourSecondNeighborhood.Extremal.card_eq_sum_card_row] at hsumP hsumQ
+  omega
+
+/-- **Row Pinning of `BallAdmissible O.adj 1 0` on a Least `CH(3)` Counterexample:**
+Because `O.adj` is `ShortReturnComplete`, every column of `P` already reaches all of `V \ N⁻[j]`,
+forcing EVERY row `T_i = row Q i` to satisfy `N⁺(i) ⊆ N⁺(T_i) ⊆ N⁺[i]`. -/
+theorem LeastLiteralCHCounterexample.ballAdmissible_q3_row_pinning {r n : ℕ}
+    (O : LeastLiteralCHCounterexample 3 r n) {P Q : Finset (Fin n × Fin n)}
+    (hPQ : BallAdmissible O.adj 1 0 P Q) (i : Fin n) :
+    let Ti := OAI.SeymourSecondNeighborhood.Extremal.row Q i
+    outN O.adj i ⊆ OAI.SeymourSecondNeighborhood.image O.adj Ti ∧
+    OAI.SeymourSecondNeighborhood.image O.adj Ti ⊆ insert i (outN O.adj i) := by
+  classical
+  intro Ti
+  constructor
+  · intro j hj
+    have hii : i ∈ Ti := OAI.SeymourSecondNeighborhood.Extremal.mem_row.mpr
+      (hPQ.ball_right (Finset.mem_filter.mpr ⟨Finset.mem_univ (i, i), 0, le_rfl, rfl⟩))
+    exact OAI.SeymourSecondNeighborhood.mem_image.mpr ⟨i, hii, mem_outN.mp hj⟩
+  · intro j hj
+    obtain ⟨s, hsTi, hsj⟩ := OAI.SeymourSecondNeighborhood.mem_image.mp hj
+    have hisQ : (i, s) ∈ Q := OAI.SeymourSecondNeighborhood.Extremal.mem_row.mp hsTi
+    have hijR : (i, j) ∈ OAI.SeymourSecondNeighborhood.Pruning.rightImage O.adj Q :=
+      OAI.SeymourSecondNeighborhood.Pruning.mem_rightImage.mpr ⟨s, hisQ, hsj⟩
+    rcases O.hcomplete j i with hij | ⟨t, ht3, hw⟩
+    · exact Finset.mem_insert_of_mem (mem_outN.mpr hij)
+    · cases t with
+      | zero =>
+        have hEq : j = i := hw
+        subst hEq
+        exact Finset.mem_insert_self j _
+      | succ t' =>
+        exfalso
+        obtain ⟨u, hju, hui⟩ := peel_last_walk t' j i hw
+        have hujP : (u, j) ∈ P :=
+          hPQ.ball_left (Finset.mem_filter.mpr ⟨Finset.mem_univ (u, j), t', by omega, hju⟩)
+        have hijL : (i, j) ∈ OAI.SeymourSecondNeighborhood.Pruning.leftImage O.adj P :=
+          OAI.SeymourSecondNeighborhood.Pruning.mem_leftImage.mpr ⟨u, hujP, hui⟩
+        exact Finset.disjoint_left.mp
+          (OAI.SeymourSecondNeighborhood.Pruning.conflictFree_iff_disjoint.mp hPQ.compatible)
+          hijL hijR
+
 end
 
 end LeanCH.DirectCapstone
@@ -6239,3 +6756,51 @@ info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.nonedge_vertex_connect
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.nonedge_vertex_connectivity
+
+/--
+info: 'LeanCH.DirectCapstone.weighted_kBall_doubling_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.weighted_kBall_doubling_even
+
+/--
+info: 'LeanCH.DirectCapstone.oai_weighted_snc_of_threeFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.oai_weighted_snc_of_threeFree
+
+/--
+info: 'LeanCH.DirectCapstone.oai_cross_bound_of_threeFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.oai_cross_bound_of_threeFree
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_eulerian_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.false_of_eulerian_q3
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.q4_good_vertex_ball2_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.q4_good_vertex_ball2_lt
+
+/--
+info: 'LeanCH.DirectCapstone.exists_ballAdmissible_nonpos_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.exists_ballAdmissible_nonpos_growth
+
+/--
+info: 'LeanCH.DirectCapstone.no_ballStrictGrowth_of_isQFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.no_ballStrictGrowth_of_isQFree
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.ballAdmissible_q3_row_pinning' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.ballAdmissible_q3_row_pinning
