@@ -86,6 +86,50 @@ An integer max-flow audit gave the following counts of graphs with unpaid defici
 | 95529 | 108 | 2 | 0 |
 | 16721 | 127 | 7 | 0 |
 
+## Transfers at the normalized interior crossing
+
+Return now to $W=t=1$, and write $b_i=w_i(P_i-d_i)$. At each arc $v\to i$ let $m_{vi}=w(N^+(i)\setminus N^+(v))$. These are exactly the available return heads $R_v(\{i\})$. Define the arc budgets
+$$
+c_{vi}=w_v\,\frac{w_i}{d_v}\,m_{vi},\qquad
+C_i=\sum_{v\to i}c_{vi},\qquad Q_{vi}=c_{vi}/C_i
+$$
+with zero entries off the arcs. Assume the positive-budget arcs are strongly connected. This holds on the strongly connected supports with no outgoing-neighborhood domination.
+
+**Tail budget.** At the released-head stage that removes $i$ from the successors of $v$, the minimizing set $K$ contains $i$. Its union of return heads has mass at least $m_{vi}$. The stage amount is $w(S)w(R_v(K))/w(K)\ge m_{vi}$ because $K\subseteq S$. Consequently $\sum_i c_{vi}\le w_vP_v$. Vertices can receive and forward transfers using these preassigned budgets.
+
+Here is an explicit candidate that uses only return prices and inverses on proper subsets. For each $i$ take
+$$
+T_i=\max\!\left(0,\max_{i\in S\subsetneq V}
+  \big[-(I-Q_{SS})^{-1}b_S\big]_i\right),\qquad
+\tau(v,i)=Q_{vi}T_i. \tag{12}
+$$
+The matrix $Q$ is column stochastic and irreducible. Each proper principal inverse exists and is nonnegative, as the reversed chain can escape from the subset. Feasibility requires $T_i\le C_i$ and $b+T-QT\ge0$. Both conditions can be tested on (12) without assuming a sign for $\sum b_i$.
+
+When $\sum b_i\ge0$, (12) gives the least nonnegative requests with $b+T-QT\ge0$. To see existence, take a positive stationary vector $\pi$ of $Q$ with sum one, solve $(I-Q)y=(\sum b_i)\pi-b$, and add a multiple of $\pi$ to make $y\ge0$. Monotone iteration of $T\mapsto(QT-b)_+$ from zero stays below $y$ and converges to the least feasible vector. Every feasible vector dominates each principal expression in (12). The least vector has a zero coordinate: otherwise equality holds everywhere, $\sum b_i=0$, and a small positive multiple of $\pi$ can be subtracted. On its positive coordinates the principal system is an equality. This proves the formula. The finite algorithm starts with negative-balance vertices and adds a vertex whenever its request becomes positive after solving the current principal system. A block extension with nonnegative inverse can only increase existing requests.
+
+The donor-only obstruction is exact. On the ten-vertex masks above, let $s$ be the unique root above one of $8s^4-31s^3+13s^2-11s+9=0$. It lies in $(3.496,3.497)$. Group vertices as $\{0\},\{1\},\{2,4,6,7\},\{3,5,8,9\}$, with respective normalized atom weights $u,v,x,y$. In these groups the successor counts are $(0,1,0,0),(0,0,4,0),(0,0,1,2),(1,0,1,1)$. With $D=8s^4+s^2-2s-1$ the four weight numerators are
+$$
+((s-1)(3s^2+2s+1),\ 8s^3-3s^2+2s-1,\ (s-1)(2s^2+1),\ 3s^3+s-1).
+$$
+The reverse price is $(v,u,y,x)$ on the same groups. Vertex 0 needs $u(v-4x)$. Vertex 1 cannot reach 0 in two steps. Each $x$ vertex has $P\le w(Z)=u+x+y<x+2y=d_x$. At a $y$ pivot the two child sources of weights $x,y$ share return heads of total $x+y$, and the remaining source of weight $u$ reaches the disjoint head of weight $v$. Thus $P_y=\max(u+x+y,v)=v$. Even spending all four $y$ surpluses on 0 leaves
+$$
+u(v-4x)-4y(v-u-x-y)
+=\frac{15s^5-23s^4-18s^3-10s^2-5s+5}{D^2}>0 .
+$$
+The numerator has positive coefficients after translation by three. This yields an exact unpaid amount of approximately $0.00242893$ even allowing donors up to two forward steps. Formula (12) pays this graph with the stated arc budgets.
+
+Across the original three seeded corpora the following are counts of violations. The first column counts normalized crossings with positive prices in both directions. The coefficient-three filter only reproduces the original graph samples. Every price used below was recomputed at its own crossing.
+
+| Seed | Crossings | $s=3$ | $L<E$ | All high pivots deficient | Donors up to two steps | Donors split by $m_{vi}$ among deficient successors | Budgets violated by (12) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 79467 | 199 | 86 | 0 | 0 | 0 | 1 | 0 |
+| 95529 | 349 | 97 | 0 | 0 | 0 | 12 | 0 |
+| 16721 | 391 | 113 | 0 | 0 | 2 | 11 | 0 |
+
+The two donor failures are relabellings of the displayed graph. The 939 sampled crossings comprise 296 at three and 643 above three. The numerical tolerance is $2\cdot10^{-8}$, with integerization at scale $10^{12}$ for the stage ratios. At a hypothetical crossing below three, the exact identity is $\sum b_i=(s-3)E-\sum_i w_i(w(Z_i)-P_i)<0$. Thus a proof of nonnegative balances for (12) there must derive the global sign from the proper-child hypotheses. The empirical budget check alone cannot provide it.
+
+Run the normalized transfer checker for the symbolic ten-vertex obstruction. The corpus arguments are the three seed and attempt counts at the end of this file.
+
 ## The terminal component of a deficient cut
 
 Fix $K\subseteq X$, a terminal strongly connected component $C$ of $D[K]$, and $U=N^+(K)\setminus K$. Set
@@ -110,7 +154,7 @@ $$
 Even a missed head seen only from outside the support of $a$ yields a credit. Choose $y$ maximizing $m_x$ and set $\theta=\varepsilon/[2(s-1+\varepsilon)]$. The law $(1-\theta)a+\theta e_y$ has every load at coefficient $s$ at most $1-\varepsilon/2$, since the point mass has maximum load $s$. Hence
 $$
 \beta+s\bigl[(1-\theta)\sum_xa_xm_x+\theta m_y\bigr]
-\tfrac12\varepsilon w(C)\ \le\ w(C). \tag{7}
++\tfrac12\varepsilon w(C)\ \le\ w(C). \tag{7}
 $$
 Both the exterior and internal credits in (7) are strictly positive on a prime maximal support. To see the exterior claim, the following observation works at every $q\ge2$. If all members of a set $C$ have identical outgoing neighbors outside $C$ in a maximal $q$-free graph, then $C$ is a module. For an outside $z$ reached from $C$, every member points to $z$. For $z$ unreached, suppose $z\to c'$ and $z$ is nonadjacent to $c\in C$. Maximality supplies a path $c\leadsto z$ of length at most $q-1$. At its first exit from $C$, replace its initial segment by the single arc from $c'$ to that same outside vertex. Following the suffix and $z\to c'$ produces a forbidden closed walk. This proves the observation. A proper nontrivial $C$ in a prime graph consequently has an outside head reached by some members and missed by others. For a terminal component that head belongs to $U$, giving $m_y>0$ at positive prices.
 
