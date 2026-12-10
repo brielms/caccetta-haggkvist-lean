@@ -1,0 +1,63 @@
+# Localizing the cyclic family at a common predecessor
+
+Write $I_v=N^-[v]$, $\Gamma(S)=N^+[S]$, $b(S)=|\Gamma(S)\setminus S|$ and $h(S)=r-b(S)$. All child-induction statements below assume CH on proper induced subgraphs of the least-order counterexample. The cutoff is three unless specified.
+
+## Completion makes the entire exterior a complete join
+
+**The neighborhood matroid survives completion.** Outdegree at least $r$ suffices for the matroid in [CyclicOverlap](CyclicOverlap.md). Use $f(S)=|\Gamma(S)|-r$ for $|S|\ge2$, $f(\{v\})=1$, $f(\varnothing)=0$. Decreasing singleton values to one preserves intersecting submodularity: a singleton on the left is contained in the other intersecting set, and otherwise the only changed term can be on the right. Monotonicity follows from the minimum outdegree. The tight-set proof of the rank formula applies verbatim. In particular
+$$
+\nu(S)=\max_{\mathcal T}\sum_{T\in\mathcal T} h(T), \tag{1}
+$$
+where $\mathcal T$ ranges over disjoint nonempty subsets of $S$, with unused vertices allowed. For every nonempty proper $S$, $q\nu(S)\le |S|-1$ by applying proper-child CH to each profitable part. For $n\le qr$, $\nu(V)=r$. At $n=qr$ the simultaneous partition and linkages still follow. A root of degree $d_x>r$ in (8) of CyclicOverlap contributes its actual $d_x+1$ closed heads.
+
+Start with a least-order counterexample, trim to $r$ arcs per row and greedily complete this graph on the same vertices. In the completed graph $D$ retain the original parameter $r$. For every parent $i$ take the **full** child $S_i=N^+(i)$. Maximality gives every nonneighbor a two-step return, so
+$$
+\Gamma(S_i)=V\setminus I_i,\qquad h(S_i)=r+d_i^++e_i+1-n.
+$$
+In particular every originally high vertex $e_i^{\rm old}\ge r$ still funds its original quota $e_i^{\rm old}-r+1$ when $n\le3r$. Both degrees can only increase during completion. There is no need to transfer a rank or an independent set from the trimmed graph.
+
+For **every** nonempty parent family $P$, put $U=\bigcup_{i\in P} S_i$, $H_U=\Gamma(U)$, $T=H_U\setminus U$. Then
+$$
+W=V\setminus H_U=\bigcap_{i\in P}I_i,\qquad W\setminus P\ \longrightarrow\ P\quad\text{completely}. \tag{2}
+$$
+There is at most one vertex of $W\cap P$, and it points to all the other parents. Thus every exterior vertex outside $P$ is a strict common predecessor, including the entire component in $D[W]$ containing a strict anchor unless that component meets the exceptional parent. The latter cannot happen: all other members of $W$ point to the exceptional parent. No arcs go from $U$ to $W$ or from $P$ to $T$. In particular $\partial^-W\subseteq T$ and $\partial^+U=T$. The parents outside $U$ are the sources of $D[P]$ and form an independent set.
+
+**Localization with an indegree correction.** In the trimmed graph put $a_v=(e_v-r)_+$, $l_v=(r-e_v)_+$, $k_v=(e_v-r+1)_+$, $K=\sum k_v$ and $D_v=\sum_{v\to i} k_i$. Write $L$ for the low vertices. Since $K=n+\sum_{v\in L}(l_v-1)$ and $\sum a_v=\sum l_v$, double counting gives
+$$
+\sum_v(D_v-2l_v-r)=r(K-n)+\sum_v a_v(a_v-1)\ge0 . \tag{3}
+$$
+Choose $v$ with $D_v\ge r+2l_v$. In the completion all of its originally selected parents remain successors. Their children avoid $I_v$, and $v$ belongs to $W$. Their joint nullity is at most $\lfloor(n-e_v-2)/3\rfloor$, using even the old indegree. For $n=3r$ the full family overload is at least $\lceil(r+5l_v+2)/3\rceil$ when $v$ is low, and at least $\lceil(e_v+2)/3\rceil$ when it is high. Passing to a minimal failing subfamily preserves the anchor and (2). For a high anchor, the same family is localized at every high vertex of $W\setminus P$. In general, if no strict high anchor exists for any failure, $W\cap\{e^{\rm old}\ge r\}$ has at most one member for any overloaded family of original high parents. Such a member must be a parent, and its quota must be at least the full overload: deleting its own label lets it anchor the other parents. Here a strict anchor is allowed to use the arcs and ranks of the completion.
+
+**Head budget on the complete join.** For a minimal failing family with quotas $k_j$, set $K_P=\sum k_j$, $d=\nu(U)>0$, $\Delta=K_P-d$ and take any dual basis $R$ of the restriction to $U$. Price $H_U$ in the head inequality of CyclicOverlap. It gives
+$$
+\sum_j k_j |I_{i_j}\cap H_U|+\sum_{x\in R}(d_x^+-r)
+\ \le\ d\,[\,|U|-h(U)-1\,]. \tag{4}
+$$
+Now (2) gives $|I_{i_j}\cap H_U|=e_{i_j}+1-|W|$ for **every** parent. In particular (4) is an explicit lower bound on $|W|$ with no unpriced nonedges. The coefficient on the right is the nullity $d$. Substituting $h(U)$ for $d$ requires a rank-connected union or a separate equality proof. Keeping the full children ensures the complete join but need not give that equality.
+
+For comparison, retain the actual terminal children in the trimmed graph at $n=3r$. For a parent $i$ let $a_i=h(S_i)-(e_i-r+1)+t_i$, where $t_i=|N^+(S_i)\cap(N^+(i)\setminus S_i)|$. Exactly $a_i$ nonneighbors of $i$ lie outside $\Gamma(S_i)$. For $v\to P$, $Q=I_v\cap W$ therefore misses at most $a_i$ arcs into each $i$. Indeed $i$ cannot point to any member of $Q$, and no such member equals $i$. All $a_i=0$ parents receive from all of $Q$. Since $U$ avoids $I_v$, $|Q|\ge e_v+1-r+h(U)$. More globally let $C$ be the strict common predecessors of $P$. They all lie in $W$. Every exterior predecessor of $C$ outside $T$ that is not already in $C$ misses some parent and receives from none of them, by triangle-freeness. Consequently $|\partial^-C|\le |T|+\sum_i a_i$. With full children after completion (2) removes those defects altogether, including for parents with large original slack.
+
+**Both sides of the separator.** Put $s_0=|P\setminus(U\cup W)|$. Each of these $s_0$ parents lies in $T$ and sends all its arcs to $U$, so $|\partial^-W|\le r-h(U)-s_0$. If the indegrees of $W$ in decreasing order are $e_{(1)},\ldots,e_{(w)}$, proper-child CH in reverse on its highest $j$ vertices gives
+$$
+ e_{(j)}-r+h(U)+s_0+j-\lfloor(j-1)/3\rfloor\ \le\ |W|. \tag{5}
+$$
+In particular this prices every quantile, including a single anchor and the entire high part of $W$. More generally, take nonempty $Q\subseteq W$, $J\subseteq P$ and $g(j)=j-\lfloor(j-1)/3\rfloor$. The two sets $\Gamma(J)$ and $N^-[Q]$ meet only at a possible common vertex of $J,Q$, by the exclusions for closed walks of lengths at most three. Apply proper-child CH on $J$ and in reverse on $Q$. The shared-parent cut (11) yields its two-sided degree form
+$$
+\min_{i\in J}d_i^+ +g(|J|)+\min_{y\in Q} e_y +g(|Q|)
+\ \le\ n+|J\cap Q|. \tag{6}
+$$
+These bounds keep $P$ and $W$ from the same localization. In particular (5), $|U|+|W|=n-r+h(U)$, and $3\nu(U)\le |U|-1$ imply $3\nu(U)+1+s_0+e_{(j)}-r+g(j)\le n-r$.
+
+## An exact equality control for the rank correction
+
+Use $C_4[C_{3t+1}(1,\ldots,t)]$ with $t\ge1$, $m=3t+1$, $r=m+t$, $n=3r+1$. Let $v$ belong to fiber 0 and choose $t+1$ consecutive parents in fiber 1, each with quota one. Their full neighborhoods all contain fiber 2, of deficiency $t$, so each quota is funded. Their union is fiber 2 together with an interval of $2t$ vertices in fiber 1. Its nullity is exactly $t$: a subset meeting the interval alone has at least $t$ additional neighbors within its fiber and reaches all of fiber 2. A mixed subset reaches fibers 2 and 3 in full and has at least $t$ additional interval-fiber neighbors, so its deficiency is nonpositive. The maximum total deficiency of disjoint subsets inside fiber 2 is $t$ by the circle boundary formula. Every proper parent subfamily passes as it still contains fiber 2. The entire family fails by one.
+
+Here $h(U)=0$ because its exterior consists of fiber 3 and $t$ more positions in fiber 1. Its common exterior $W$ is fiber 0 together with the first parent. Thus the full join, a high anchor, the proper-child bounds, and a minimal rank failure coexist on genuine maximal 3-free graphs one vertex above the conjectured boundary. The original displayed quota formula at $n=3r+1$ supplies zero on a full row by its boundary alone. In this example the explicitly exhibited internal fiber supplies the quota one. Transferring the entire argument to $n=3r$ still requires using that one vertex of difference.
+
+## Why the high-anchor question uses the exact order
+
+For every $k\ge3$ put $d=4k+1$, $m=3d+1$, $r=4d$. Start with the tight substitution $C_4[F]$ where $F=C_4[C_{3k+1}(1,\ldots,k)]$ has order $m$ and degree $d$. Mark alternate outer fibers high and low. In every high row delete the arc to the same position of its next outer fiber. In every low row delete the first internal clockwise step in its innermost circle. Every row now has outdegree $r$, every high vertex has indegree $r+1$, and every low vertex has indegree $r-1$. The graph is strongly connected and 3-free, of order $3r+4$. The complete or one-edge-deleted joins between successive outer fibers give strong connectivity, since successive low-to-high joins are complete.
+
+At a high vertex the total successor quota is $2d$. Its closed predecessors miss both of the next two outer fibers and a full next inner fiber inside its own outer fiber. These three disjoint sets have deficiencies $d-1,d-1,k-1$, respectively. Therefore $\nu(V\setminus I_v)\ge2d+k-3\ge2d$. **Every high vertex fails the strict localization test.** Each high parent's own quota two is genuinely funded: its successors contain its entire next outer fiber except one position, of deficiency at least $d-2$. At a low vertex the total successor quota is $2m$. The proper rank bound applies on this control. Indeed induced subgraphs of the innermost circle satisfy CH by counting clockwise advances, and substitution into $C_4$ preserves this hereditary bound: if all four blocks are occupied, average $|S_i|+3|S_{i+1}|$ over the four blocks; otherwise choose a terminal occupied block. Edge deletions preserve the result. This example separates the proposed high-anchor strengthening from degree averaging arbitrarily close to density $1/3$. It leaves the exact-order $n=3r$ question open.
+
+The companion checker verifies (2) on all 68,220 nonempty labelled parent families of four maximal controls, the nullity correction, and the $n=160,r=52$ instance of the low-anchor construction.

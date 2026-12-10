@@ -69,6 +69,8 @@ In particular for $q\ge3$ distinct minimal children of order $q+1$, each contain
 
 ## The parent labels on a minimal failing union
 
+[Localized parents](LocalizedParents.md) extends the matroid to minimum outdegree $r$ and makes the full exterior a common predecessor set after maximal completion.
+
 The following head inequality keeps arbitrary positive integer quotas $k_j\le\nu(S_j)$ on actual children $S_j\subseteq N^+(i_j)$ in a 3-free graph. Take a minimal subfamily whose sum $K=\sum_j k_j$ exceeds $\nu(U)$ on its union $U$. Put $\Delta=K-\nu(U)>0$, $H=\Gamma(U)$, and $U_{-j}=\bigcup_{k\ne j}S_k$. Proper subfamilies pass, so $1\le\Delta\le\min_j k_j$. Supermodularity gives
 $$
 \nu(S_j\cap U_{-j})\ \ge\ \Delta+\nu(S_j)-k_j \qquad\text{for every }j. \tag{7}

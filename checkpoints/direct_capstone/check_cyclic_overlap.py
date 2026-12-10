@@ -19,11 +19,10 @@ def bits(values):
     return sum(1 << int(i) for i in values)
 
 
-def ranks(a, q):
+def neighborhood_ranks(a, r):
     n, full = len(a), (1 << len(a))-1
     rows = bit_rows(a)
-    r = rows[0].bit_count()
-    assert all(row.bit_count() == r for row in rows) and n in (q*r, q*r+1)
+    assert all(row.bit_count() >= r for row in rows)
     closed = [0]*(full+1)
     rank = [0]*(full+1)
     independent = [False]*(full+1)
@@ -33,8 +32,6 @@ def ranks(a, q):
         x = s & -s
         closed[s] = closed[s^x] | rows[x.bit_length()-1] | x
         h = r-(closed[s] & ~s).bit_count()
-        if s != full:
-            assert q*h <= s.bit_count()-1
         deletions = [s^(1 << i) for i in members(s)]
         proper_independent = all(independent[t] for t in deletions)
         if proper_independent and h > 0:
@@ -42,8 +39,18 @@ def ranks(a, q):
             assert h == 1
         independent[s] = proper_independent and h <= 0
         rank[s] = s.bit_count() if independent[s] else max(rank[t] for t in deletions)
-        if s != full:
-            assert q*(s.bit_count()-rank[s]) <= s.bit_count()-1
+    return closed, rank, circuits
+
+
+def ranks(a, q):
+    n, full = len(a), (1 << len(a))-1
+    r = int(a[0].sum())
+    assert all(int(row.sum()) == r for row in a) and n in (q*r, q*r+1)
+    closed, rank, circuits = neighborhood_ranks(a, r)
+    for s in range(1, full):
+        h = r-(closed[s] & ~s).bit_count()
+        assert q*h <= s.bit_count()-1 and q*(s.bit_count()-rank[s]) <= s.bit_count()-1
+    independent = [v == s.bit_count() for s, v in enumerate(rank)]
     assert rank[full] == n-r
     bases = [b for b in range(full+1) if b.bit_count() == r and independent[full^b]]
     return closed, rank, circuits, bases
