@@ -1,0 +1,1099 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!40!black,urlcolor=blue!55!black]{hyperref}
+
+\emergencystretch=2em
+\renewcommand{\_}{\textunderscore\allowbreak}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\outN}{N^+}
+\newcommand{\inN}{N^-}
+\newcommand{\outNN}{N^{++}}
+\newcommand{\inNN}{N^{--}}
+\newcommand{\dout}{d^+}
+\newcommand{\din}{d^-}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\BCW}{\mathrm{BCW}}
+\newcommand{\SNC}{\mathrm{SNC}}
+\newcommand{\PSD}{\mathcal{S}_+}
+\newcommand{\SPN}{\mathrm{SPN}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{\vspace{-2.5em}\textbf{Quadratic Forms, Asymmetric Matrix Pruning, and Structural Reductions for the Caccetta--H\"aggkvist Conjecture}}
+\author{}
+\date{\vspace{-3em}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop a direct, uniform framework for the Caccetta--H\"aggkvist conjecture ($\CH$) and the Behzad--Chartrand--Wall conjecture ($\BCW$) valid for arbitrary girth cutoffs $q \ge 3$ and arbitrary out-degrees $r \ge 1$. Our results fall into four parts.
+
+First, we establish an exact weighted reduction of $\CH$ to strongly connected, arc-maximal $q$-free digraphs with independence number $\alpha(D) \ge 3$ (closing $\alpha(D) \le 2$ unconditionally for every $q \ge 3$ and every positive vertex weighting via universal-sink orbit cycles), and derive the sharp structural anatomy of a least-order counterexample: order pinching $q(r-1)+2 \le n \le qr$, nonedge-graph vertex connectivity at least $q - 2$ for $q \ge 4$, a complete exterior join across every parent set, a localized high-indegree anchor, and at $q = 3$ a forced expansion deficit $|B_2(i)| < 2r$ at every vertex of in-degree at least $r$.
+
+Second, extending generic-rank matrix pruning for Seymour's second-neighborhood conjecture to asymmetric ball pairs $(B_a, B_b)$ ($a + b = q$), we prove that every positive-indegree $q$-free digraph contains a nonempty proper subset $S$ satisfying $2|B_a(S)| \le |S| + |B_b(B_a(S))|$. Combined with a transitive-blowup reduction, this shows that full $\CH$ reduces to ruling out strict all-radius subset growth on maximal $q$-free digraphs with positive in-degree, isolating a witness $S$ whose increments $d = |\outN(S)| - |S|$ and $g = |B_{q-1}(\outN(S))| - |\outN(S)|$ satisfy $0 < d \le g < (q - 1)d$.
+
+Third, we give elementary unconditional proofs for all out-degrees $r \ge 1$ of three structured cases: weighted Conjecture~E and $\BCW(4)$ ($n \ge 4r + 1$, sharpening Mantel's $4r$ bound) for every digraph without transitive triangles (via Gibbs' inequality on a conserved circulation); Sullivan's second conjecture for every out-regular oriented graph without transitive triangles (with no $3$-freeness hypothesis, via quadratic and cubic degree-imbalance identities); and both a Hall second-neighborhood matching theorem and all-$q$ $\CH$ for prime-order Abelian Cayley digraphs (via Cauchy--Davenport).
+
+Fourth, we introduce two shift-invariant quadratic functionals with exact zero-loss modular substitution:
+\begin{align*}
+  \Phi_q(D,w,t) &= \sum_{u \in V} \bigl(t - q(Aw)_u\bigr)^2 - t^2 + W^2 - \|w\|_2^2, \\
+  \Psi(D,w,c) &= 2w^\top(N_2 - A)w + \sum_{v \in V}(s_v - c)^2 - c^2,
+\end{align*}
+where $W = \one^\top w$ and $s = (A - A^\top)w$. Minimizing $\Phi_q$ over $t \in \R$ recovers the subdiagonal quadratic form $Q_q^{\mathrm{sub}}(A_D, w)$ identically, and even the homogeneous slice $t = W$ implies full $\CH(q)$ via source padding, while nonnegativity of $\Psi$ implies Conjecture~E and $\BCW(4)$; at $q = 3$ an exact identity links them directly. For $\Phi_q$ we prove a universal density-window theorem yielding $\Phi_2 \ge 0$ unconditionally on all oriented graphs, a strong-connectivity and sink/DAG reduction, an exact equivalence on extremal $n = qr+1$ digraphs characterizing $\Phi_q \ge 0$ by $r$-diregularity and the spectral gap $\|Ax\|_2 \ge \|x\|_2/q$ on $\one^\perp$, a three-line algebraic closure of all tight circulants $C_{qr+1}(1,\dots,r)$ and directed cycles $C_m$ ($m \ge q+1$), and a vector-valued ($\SPN$-dual) contraction-$P$ master theorem whose doubly-stochastic specialization closes every interval circulant $C_n(1,\dots,r)$ with $n \ge qr+1$. For $\Psi$ we establish all-shift positivity on transitive, weak-order, $3$-cycle-covered, balanced (purely PSD), free-arc-matching, and prime $N$-poset $5$-vertex tournaments, as well as triangle- and diamond-free orientations.
+
+Every theorem in Sections~\ref{sec:structure}--\ref{sec:psi} has been machine-checked in Lean~4 without axioms beyond standard logic; an index of formal identifiers appears in Appendix~\ref{app:lean}.
+\end{abstract}
+
+\newpage
+\tableofcontents
+
+%==============================================================================
+\section{Introduction}
+\label{sec:intro}
+%==============================================================================
+
+Let $D = (V, E)$ be a finite simple digraph (loopless, without parallel arcs). For an integer $q \ge 1$, we call $D$ \emph{$q$-free} if it contains no directed cycle of length at most $q$; thus a $1$-free digraph is loopless, a $2$-free digraph is an \emph{oriented graph}, and a $3$-free digraph is a triangle-free oriented graph. We write $\outN(v) = \{u \in V : v \to u\}$ and $\inN(v) = \{u \in V : u \to v\}$ for the out- and in-neighborhoods of $v$, $\dout(v) = |\outN(v)|$, $\din(v) = |\inN(v)|$, and $A \in \{0,1\}^{V \times V}$ for the adjacency matrix $A_{uv} = \mathbf{1}_{u \to v}$. The \emph{exact second out-neighborhood} of $v$ is
+\[
+  \outNN(v) := \bigl\{z \in V \setminus (\{v\} \cup \outN(v)) : \exists\, u \in \outN(v),\; u \to z\bigr\},
+\]
+with indicator matrix $N_2$, and for $k \ge 1$ the \emph{$k$-out-ball} $B_k(v)$ is the set of vertices reachable from $v$ by a directed walk of length between $1$ and $k$. For $S \subseteq V$, we write $\outN(S) = \bigcup_{v \in S} \outN(v)$ and $B_k(S) = \bigcup_{v \in S} B_k(v)$.
+
+The central open problem in extremal digraph theory is the Caccetta--H\"aggkvist conjecture~\cite{CH78}.
+
+\begin{conjecture}[Caccetta--H\"aggkvist~\cite{CH78}]
+\label{conj:CH}
+Every $q$-free digraph on $n \ge 1$ vertices with minimum out-degree at least $r \ge 1$ satisfies $n \ge qr + 1$.
+\end{conjecture}
+
+Equivalently, every digraph on $n$ vertices with minimum out-degree at least $r$ contains a directed cycle of length at most $\lceil n / r \rceil$. The case $q = 2$ is immediate by summing degrees; the first open case $q = 3$ (that minimum out-degree $r$ on $n \le 3r$ vertices forces a directed triangle) remains open despite substantial partial progress~\cite{Shen98,Shen02,Sullivan06,HKN17}. Two closely related conjectures govern the regular case:
+
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Behzad--Chartrand--Wall ($\BCW(q)$)~\cite{BCW70}:} Every $r$-diregular $q$-free digraph ($\dout(v) = \din(v) = r$ for all $v$) satisfies $n \ge qr + 1$.
+  \item \textbf{Conjecture~E} (averaged Eulerian second-neighborhood conjecture~\cite[Conj.~6.15]{Sullivan06}): Every Eulerian oriented graph ($\dout(v) = \din(v)$ for all $v$) satisfies $\sum_{v \in V} |\outNN(v)| \ge \sum_{v \in V} \dout(v)$.
+\end{itemize}
+With Seymour's second-neighborhood conjecture ($\SNC$) now settled~\cite{SNC26,BCCT26}, $\BCW(3)$ and all Eulerian instances of $\CH(3)$ follow unconditionally (Proposition~\ref{prop:even-doubling}(b)), making $\BCW(4)$ the first open regular cutoff. In any $r$-diregular $4$-free digraph, the five sets $\{v\}$, $\outN(v)$, $\inN(v)$, $\outNN(v)$, and $\inNN(v)$ are pairwise disjoint (a common vertex of $\outNN(v)$ and $\inN(v)$ closes a $3$-cycle, while a common vertex of $\outNN(v)$ and $\inNN(v)$ yields a closed $4$-walk). In particular, if $n \le 4r$, then every vertex has $|\outNN(v)| + |\inNN(v)| \le n - 1 - 2r < 2r$, contradicting Conjecture~E; hence Conjecture~E implies $\BCW(4)$.
+
+Most quantitative approaches to Conjecture~\ref{conj:CH} proceed degree by degree or by asymptotic density methods in $r / n$ (such as flag algebras~\cite{HKN17}). In contrast, the present paper develops a \emph{direct, parameter-free} approach aimed simultaneously at all cutoffs $q \ge 3$ and all out-degrees $r \ge 1$. Two overarching themes guide the investigation:
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
+  \item \textbf{Exact combinatorial reductions:} stripping a putative minimal counterexample down to its tightest structural constraints (Section~\ref{sec:structure}) and amplifying it via transitive blowups so that asymmetric matrix pruning isolates a single sharp subset-expansion gap (Section~\ref{sec:pruning}).
+  \item \textbf{Shift-invariant quadratic forms with exact modular substitution:} reformulating full $\CH(q)$ and Conjecture~E/$\BCW(4)$ as copositivity problems for the twin functionals $\Phi_q(D,w,t)$ and $\Psi(D,w,c)$ (Sections~\ref{sec:phi} and~\ref{sec:psi}), which decompose additively under modular substitution, exhibit exact spectral rigidity on extremal graphs, and admit clean algebraic proofs on wide structural families.
+\end{enumerate}
+Along the way, Section~\ref{sec:classes} presents self-contained, elementary proofs of $\CH(3)$, $\BCW(4)$, and Conjecture~E for digraphs without transitive triangles, and of all-$q$ $\CH$ and Hall second-neighborhood matching for prime-order Abelian Cayley digraphs. Section~\ref{sec:frontier} states the three precise open conjectures that remain, together with the exact non-$\SPN$ geometric boundary for $\Psi$ on $7$-vertex oriented graphs.
+
+\paragraph{Formal verification.} Every theorem, proposition, lemma, and corollary in Sections~\ref{sec:structure}--\ref{sec:psi} has been formally verified in Lean~4 (using only the standard logical axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The prose below is completely self-contained; Appendix~\ref{app:lean} records the exact correspondence with the verified formal declarations.
+
+%==============================================================================
+\section{Weighted Reductions and Minimal Counterexamples}
+\label{sec:structure}
+%==============================================================================
+
+A $q$-free digraph $D$ is \emph{short-return-complete} (equivalently, \emph{arc-maximal $q$-free}) if adding any missing arc creates a directed cycle of length at most $q$; that is, for all $u, v \in V$, either $v \to u$, or there is a directed walk of length at most $q - 1$ from $u$ to $v$. Every $q$-free digraph on $n$ vertices embeds in a short-return-complete $q$-free digraph on the same vertex set by greedy arc addition.
+
+\begin{lemma}[Neighborhood partition]
+\label{lem:src-partition}
+Let $q \ge 2$ and let $D$ be a short-return-complete $q$-free digraph on $V$. Then for every $v \in V$, the sets $\{v\}$, $\inN(v)$, and $B_{q-1}(v)$ partition $V$; in particular,
+\[
+  1 + \din(v) + |B_{q-1}(v)| = |V|.
+\]
+\end{lemma}
+
+\begin{proof}
+No vertex of $B_{q-1}(v)$ equals $v$ or lies in $\inN(v)$, since a walk of length $1 \le k \le q-1$ from $v$ to $u$ followed by $u = v$ or $u \to v$ would close a directed cycle of length at most $q$. Conversely, for any $u \neq v$, short-return-completeness implies either $u \to v$ (so $u \in \inN(v)$) or a directed walk of length $1 \le k \le q - 1$ from $v$ to $u$ (so $u \in B_{q-1}(v)$).
+\end{proof}
+
+\subsection{Exact weighted equivalence and unconditional \texorpdfstring{$\alpha(D) \le 2$}{alpha(D) <= 2} closure}
+
+Let $\alpha(D)$ denote the independence number of the underlying undirected graph of $D$ (the largest cardinality of a pairwise nonadjacent vertex subset). We first show that Conjecture~\ref{conj:CH} is equivalent to a weighted vertex-sum inequality and that all supports with $\alpha(D) \le 2$ are unconditionally resolved for every $q \ge 3$ and every positive weight vector in half a page (extending the unweighted $q = 3$ result of Chudnovsky, Seymour, and Sullivan~\cite{CSS08} to all cutoffs and all weights).
+
+\begin{lemma}[Universal-sink orbit cycles when $\alpha(D) \le 2$]
+\label{lem:orbit-cycle}
+Let $q \ge 3$ and let $D$ be a nonempty $q$-free digraph with $\alpha(D) \le 2$ and positive out-degree at every vertex. Then $D$ contains a directed cycle $C = (c_0, c_1, \dots, c_{L-1})$ of length $L > q$ such that every vertex $h \in V$ satisfies
+\begin{equation}
+\label{eq:orbit-head}
+  \mathbf{1}_{h \in C} + q \cdot |\{i \in \Z / L\Z : c_i \to h\}| \le L.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each vertex $u \in V$, let $N_0(u) := \{z \in V \setminus \{u\} : u \not\to z \text{ and } z \not\to u\}$ be the set of non-neighbors of $u$. Because $\alpha(D) \le 2$, the induced subgraph $D[N_0(u)]$ is a tournament; because $D$ is $3$-free, $D[N_0(u)]$ is a transitive tournament, so every nonempty subset of $N_0(u)$ has a unique universal sink (a vertex receiving arcs from all other vertices in the subset). Call $w \in \outN(v)$ a \emph{universal out-sink} of $v$ if $y \to w$ for every $y \in \outN(v) \setminus \{w\}$.
+
+We first observe that whenever $x \to v$ and $\outN(v) \cap \outN(x) = \emptyset$, asymmetry and $3$-freeness force $\outN(v) \subseteq N_0(x)$, so the nonempty subset $\outN(v)$ has a universal out-sink. Consequently, if $w$ is a universal out-sink of $v$, then $\outN(w) \cap \outN(v) = \emptyset$ (any common vertex $y$ would yield a digon $y \leftrightarrow w$), and therefore $w$ also possesses a universal out-sink.
+
+Next we show that at least one vertex $v_0 \in V$ has a universal out-sink. Pick $u \in V$ of minimum out-degree. If some $v \in \outN(u)$ has $\outN(v) \cap \outN(u) = \emptyset$, then $v$ has a universal out-sink by the observation above. Otherwise, choose a minimal nonempty subset $S \subseteq \outN(u)$ closed under arcs inside $\outN(u)$ (i.e., $x \in S,\, y \in \outN(u),\, x \to y \implies y \in S$). For every $x \in S$ and $y \in \outN(x)$, either $y \in \outN(u)$ (hence $y \in S$) or else $y \in N_0(u)$ (by asymmetry and $3$-freeness). Moreover, $\outN(x) \cap N_0(u) \neq \emptyset$ for every $x \in S$, since otherwise $\outN(x) \subseteq S \setminus \{x\}$ would give $\dout(x) < |S| \le \dout(u)$, contradicting the minimality of $\dout(u)$. Put $W := \bigcup_{x \in S} (\outN(x) \cap N_0(u)) \subseteq N_0(u)$. Since $W$ is a nonempty subset of $N_0(u)$, let $z \in W$ be its universal sink and choose $a \in S$ with $a \to z$. We claim $\outN(z) \cap \outN(a) = \emptyset$: any $y \in \outN(z) \cap \outN(a)$ lies either in $N_0(u)$ (so $y \in W$, giving $y \to z$ and a digon $y \leftrightarrow z$) or in $S$ (in which case picking $w \in \outN(y) \cap N_0(u) \subseteq W$ gives either $w = z$ and a digon $y \leftrightarrow z$, or $w \to z$ and a directed $3$-cycle $z \to y \to w \to z$). Hence $z$ has a universal out-sink.
+
+Starting from $v_0$ and repeatedly stepping from a vertex to its universal out-sink defines an infinite walk on the finite set $V$, whose first minimal period extracts a simple directed cycle $C = (c_0, c_1, \dots, c_{L-1})$ of length $L \ge q + 1$ (since $D$ is $q$-free) such that for every $i \in \Z / L\Z$ and every $y \in \outN(c_i) \setminus \{c_{i+1}\}$, we have $y \to c_{i+1}$.
+
+Now fix any vertex $h \in V$ and put $J := \{i \in \Z / L\Z : c_i \to h\}$. For any distinct $i, j \in J$ with $h \neq c_{i+1}$, the universal out-sink property gives $h \to c_{i+1}$. Let $d \in \{1, \dots, L - 1\}$ be the forward cyclic distance from $i$ to $j$ along $\Z / L\Z$. Notice $d \ge 2$ (if $j = i + 1$, then $c_{i+1} \to h \to c_{i+1}$ is a digon), and concatenating the $C$-path of length $d - 1$ from $c_{i+1}$ to $c_j$ with $c_j \to h \to c_{i+1}$ yields a closed walk of length $d + 1$; $q$-freeness therefore forces $d \ge q$.
+\begin{itemize}[nosep,leftmargin=1.8em]
+  \item If $h \notin C$, then every distinct pair $i, j \in J$ satisfies $d(i, j) \ge q$, so the forward cyclic intervals $\{i, i+1, \dots, i+q-1\}$ ($i \in J$) are pairwise disjoint subsets of $\Z / L\Z$, giving $q|J| \le L$.
+  \item If $h = c_k \in C$, then $k - 1 \in J$. For every $x \in J \setminus \{k - 1\}$, we have $x \neq k$ (looplessness), and the $C$-path from $c_k$ to $c_x$ followed by $c_x \to c_k$ is a closed walk of length $d(k, x) + 1$, so $d(k, x) \ge q$ and hence $d(k - 1, x) = d(k, x) + 1 \ge q + 1$. Assigning a forward block of length $q + 1$ to $k - 1$ and length $q$ to every other $i \in J$ therefore produces pairwise disjoint blocks in $\Z / L\Z$, giving $1 + q|J| = (q + 1) + q(|J| - 1) \le L$.
+\end{itemize}
+In both cases~\eqref{eq:orbit-head} holds.
+\end{proof}
+
+\begin{theorem}[Weighted equivalence and $\alpha(D) \le 2$ closure]
+\label{thm:weighted-equiv}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \emph{($\alpha \le 2$ closure.)} For every $q \ge 3$, every $q$-free digraph $D$ on $V$ with $\alpha(D) \le 2$, and every nonnegative integer weight $w : V \to \N$ with $W := \sum_{v \in V} w_v > 0$, there exists $i \in V$ with $w_i > 0$ such that
+  \[
+    w_i + q \sum_{j \in \outN(i)} w_j \le W.
+  \]
+  \item \emph{(Strengthened exact equivalence.)} Conjecture~\ref{conj:CH} holds for all $q \ge 1$ if and only if for every $q \ge 3$, every strongly connected, short-return-complete $q$-free digraph $D$ with $\alpha(D) \ge 3$, and every strictly positive integer weighting $w : V \to \Z_{>0}$, there exists $i \in V$ such that
+  \begin{equation}
+  \label{eq:weighted-nbhd}
+    q \sum_{j \in \outN(i)} w_j \le \sum_{j \in B_{q-1}(i) \cup \inN(i)} w_j.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), restrict $D$ to the nonempty positive support $S = \{v \in V : w_v > 0\}$, which remains $q$-free with $\alpha(D[S]) \le 2$. If $D[S]$ has a sink $x$, then $\sum_{j \in \outN(x)} w_j = 0$ and $w_x \le W$. Otherwise every vertex of $D[S]$ has positive out-degree in $D[S]$. Let $C$ be the directed $L$-cycle supplied by Lemma~\ref{lem:orbit-cycle} in $D[S]$. Summing $w_i + q \sum_{j \in \outN(i)} w_j$ over $i \in C$ and reversing the order of summation gives
+\[
+  \sum_{i \in C} \Bigl(w_i + q \sum_{j \in \outN(i)} w_j\Bigr)
+  = \sum_{h \in S} w_h \Bigl(\mathbf{1}_{h \in C} + q \cdot |\{i \in C : i \to h\}|\Bigr)
+  \le \sum_{h \in S} w_h \cdot L = |C| \cdot W.
+\]
+Hence at least one vertex $i \in C$ satisfies $w_i + q \sum_{j \in \outN(i)} w_j \le W$.
+
+For (b), by Lemma~\ref{lem:src-partition}, on a short-return-complete $q$-free digraph the right-hand side of~\eqref{eq:weighted-nbhd} equals $W - w_i$, so~\eqref{eq:weighted-nbhd} is identical to $w_i + q(Aw)_i \le W$. To see that Conjecture~\ref{conj:CH} implies the weighted statement, suppose for contradiction that $w_i + q(Aw)_i > W$ for all $i \in V$ on some $q$-free digraph $D$ with $w > 0$. Perform a cyclic-block blowup: replace each vertex $i$ by a cyclic block $\Z / w_i \Z$ of size $w_i$, put all arcs from block $i$ to block $j$ whenever $i \to j$ in $D$, and inside block $i$ add forward cyclic arcs $a \to a + 1, \dots, a + d_i$ where $d_i := \lfloor (w_i - 1)/q \rfloor$. Inside each block, forward steps of size at most $(w_i - 1)/q$ create no cycle of length at most $q$, and since $D$ is $q$-free, no inter-block cycle of length at most $q$ exists either. Every lifted vertex in block $i$ has out-degree $d_i + (Aw)_i$. Since $q(d_i + 1) \ge w_i$, we have
+\[
+  q\bigl(d_i + (Aw)_i\bigr) \ge w_i - q + 1 + q(Aw)_i \ge W + 1 - q,
+\]
+and after scaling $w$ by a sufficiently large constant $M$ (so that $w_i + q(Aw)_i \ge W + 1$ becomes $M w_i + q M (Aw)_i \ge M W + M$, hence $q(d_i + M(Aw)_i) \ge M W$), every vertex of the $M W$-vertex $q$-free lift has out-degree at least $r := \lceil MW / q \rceil$, contradicting Conjecture~\ref{conj:CH}.
+
+Conversely, given any $q$-free digraph $D$ and $w : V \to \N$ with $W > 0$, restrict to a terminal strongly connected component $T$ of the positive support $S = \{v : w_v > 0\}$ (which has no outgoing arcs to $S \setminus T$, so satisfying the bound on $T$ satisfies it on $V$), and greedily complete $D[T]$ to a short-return-complete $q$-free digraph $E$ on $T$ (increasing $(Aw)_i$ only makes the inequality stronger). If $\alpha(E) \le 2$, part (a) provides the desired vertex; otherwise $\alpha(E) \ge 3$ and the hypothesis~\eqref{eq:weighted-nbhd} applies. Applying this to $w \equiv 1$ on any $q$-free digraph of order $n$ and minimum out-degree $r$ immediately gives $1 + qr \le n$.
+\end{proof}
+
+\subsection{Least-order counterexample anatomy}
+
+Suppose Conjecture~\ref{conj:CH} fails. Choose a counterexample $(q, r, n)$ with $q \ge 3$, $r \ge 1$, $n \le qr$, and \emph{least order $n$}. By deleting arbitrary excess out-arcs from each vertex we obtain an $r$-out-regular $q$-free spanning subgraph $D_0$, and by greedy arc addition we obtain a short-return-complete $q$-free supergraph $D \supseteq D_0$ on the same vertex set $V$ of size $n$. Because $n$ is minimal, every nonempty proper subset $S \subsetneq V$ satisfies Conjecture~\ref{conj:CH} in both $D[S]$ and its reversal $D^{\mathrm{rev}}[S]$: namely, there exist $x, y \in S$ with $q |\outN_D(x) \cap S| < |S|$ and $q |\inN_D(y) \cap S| < |S|$ (and likewise for any $q$-free subgraph on $S$). We call such a triple $(D_0, D, q, r, n)$ a \emph{least-order counterexample}.
+
+\begin{theorem}[Structural anatomy of a least-order counterexample]
+\label{thm:anatomy}
+Let $(D_0, D, q, r, n)$ be a least-order counterexample to Conjecture~\ref{conj:CH} with $q \ge 3$. Write $e_v := \din_{D_0}(v)$ and $B_k(v) := B_{k,D}(v)$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item \textbf{Hereditary deficiency bound.} Every nonempty proper subset $S \subsetneq V$ satisfies
+  \[
+    q\bigl(r - |\outN_D(S) \setminus S|\bigr) < |S|.
+  \]
+  \item \textbf{Order pinching.} $q(r - 1) + 2 \le n \le qr$, $q < n$, and $r \ge 2$. In particular, for $q = 3$, $n \in \{3r - 1, 3r\}$.
+  \item \textbf{Strong connectivity.} Both $D_0$ and $D$ are strongly connected, and $\din_{D_0}(v) \ge 1$ for every $v \in V$.
+  \item \textbf{Nonedge vertex connectivity.} If $q \ge 4$, then every vertex cut $T \subseteq V$ of the nonedge graph $\overline{D}$ (splitting $V \setminus T$ into nonempty disjoint sets $K, L$ such that every pair $(k, \ell) \in K \times L$ is adjacent in $D$) satisfies $|T| \ge q - 2$. (Sharp on $C_{q+1}$.)
+  \item \textbf{Complete exterior join.} For every parent set $P \subseteq V$, setting $U_0 := \bigcup_{i \in P} B_{q-2}(i)$ and $W := V \setminus (U_0 \cup \outN_D(U_0))$, we have
+  \[
+    W = \bigcap_{i \in P} \bigl(\{i\} \cup \inN_D(i)\bigr);
+  \]
+  in particular, every vertex of $W \setminus P$ sends an arc in $D$ to every vertex of $P$.
+  \item \textbf{Localized high-indegree anchor.} Setting $k_i := (e_i + 1 - r)_+$ and $\ell_v := (r - e_v)_+$, there exists an anchor $v \in V$ such that
+  \[
+    r + 2\ell_v \le \sum_{i \in \outN_{D_0}(v)} k_i.
+  \]
+  \item \textbf{Three-bank out-degree cut.} For any cover $V = U \cup T \cup W$ and any $w \in V$, putting $P_w = T \cap \inN_D(w)$, $X_t = U \cap \inN_D(t)$, $M_w = P_w \cup \bigcup_{t \in P_w} (T \cap \inN_D(t))$, and $I_w = \bigcup_{v \in W \cap \inN_D(w)} (T \cap \inN_D(v))$,
+  \[
+    \Bigl|\bigcup_{t \in P_w} X_t\Bigr| + |M_w \cup I_w| + r \le |U| + |T| + |W \cap \outN_D(w)|.
+  \]
+  \item \textbf{High-pivot expansion deficit at $q = 3$.} When $q = 3$, every vertex $i \in V$ with $\din_D(i) \ge r$ satisfies
+  \[
+    \bigl|\outN_D(i) \cup \outN_D(\outN_D(i))\bigr| < 2r.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) By minimality of $n$, some $x \in S$ satisfies $q|\outN_D(x) \cap S| < |S|$. Since $r \le |\outN_D(x)| \le |\outN_D(x) \cap S| + |\outN_D(S) \setminus S|$, we get $r - |\outN_D(S) \setminus S| \le |\outN_D(x) \cap S|$ and multiply by $q$.
+
+(ii) Apply (i) to $S = V \setminus \{v_0\}$: then $|\outN_D(S) \setminus S| \le 1$, so $q(r - 1) < n - 1$, giving $q(r-1)+2 \le n$. Following out-arcs from any vertex in $D$ produces a directed cycle of length at most $n$, so $q$-freeness gives $q < n$; since $n \le qr$, this forces $r \ge 2$.
+
+(iii) If $S \subsetneq V$ were nonempty with $\outN_{D_0}(S) \subseteq S$, minimality would pick $x \in S$ with $qr = q|\outN_{D_0}(x) \cap S| < |S| < n \le qr$, a contradiction. Hence every nonempty proper subset has an outgoing arc in $D_0$, which implies strong connectivity of $D_0$ (hence of $D$) and positive in-degree (applying the exit-arc property to $V \setminus \{v\}$).
+
+(iv) Since $K, L$ are nonempty and every cross pair $(k, \ell) \in K \times L$ is adjacent in $D$, pick any $k_0 \in K, \ell_0 \in L$; one of $k_0 \to \ell_0$ or $\ell_0 \to k_0$ is an arc, and concatenating it with a shortest directed path back in the strongly connected digraph $D$ yields a simple directed cycle intersecting both $K$ and $L$. Choose such a simple cross cycle $C = (c_0, \dots, c_{m-1})$ of minimum length $m$. Since $D$ is $q$-free and $q \ge 4$, we have $m \ge q + 1 \ge 5$. Put $I_K := \{i : c_i \in K\}$ and $I_L := \{j : c_j \in L\}$. Every pair $(i, j) \in I_K \times I_L$ must be adjacent along $C$ (at cyclic distance $1$ in one direction), because any chord between $c_i$ and $c_j$ would shortcut $C$ into a strictly shorter cross cycle. Hence each of $I_K$ and $I_L$ is contained in the two cycle neighbors of any element of the other, so $|I_K|, |I_L| \le 2$; moreover, they cannot both have size $2$, since on a cycle of length $m \ge 5$ no second vertex is adjacent to both $i - 1$ and $i + 1$. Thus $|I_K| + |I_L| \le 3$, giving $|T| \ge |C \cap T| = m - |I_K| - |I_L| \ge q - 2$.
+
+(v) Let $w \in V$. If $w \notin U_0 \cup \outN_D(U_0)$, then for every $i \in P$, no directed walk of length $1 \le k \le q - 1$ runs from $i$ to $w$ (walks of length $\le q-2$ land in $U_0$, and a walk of length $q-1$ splits into length $q-2$ to some $u \in U_0$ followed by $u \to w$, landing in $\outN_D(U_0)$). By short-return-completeness of $D$, either $w = i$ or $w \to i$. Conversely, if $w \in \{i\} \cup \inN_D(i)$ for all $i \in P$, then $w$ cannot lie in $U_0 \cup \outN_D(U_0)$ without closing a directed cycle of length at most $q$.
+
+(vi) Let $a_i := (e_i - r)_+$. Since $\sum_v e_v = nr$, we have $\sum_v a_v = \sum_v \ell_v$. Pointwise, $1 + a_v \le k_v + \ell_v$ for every $v$ (if $e_v \ge r$, then $k_v = a_v + 1$ and $\ell_v = 0$; if $e_v < r$, then $a_v = 0$ and $\ell_v \ge 1$), so $\sum_v k_v \ge n$. Moreover, for every $i$, $r k_i + 2 a_i \le e_i k_i$: this holds as $0 \le 0$ when $e_i < r$, as $r \le r$ when $e_i = r$, and as $r(d+1) + 2d \le (r+d)(d+1) = r(d+1) + d^2 + d$ when $d = e_i - r \ge 1$. Summing over $i$ and double-counting arcs in $D_0$ yields
+\[
+  \sum_{v \in V} (r + 2\ell_v) = nr + 2\sum_{i \in V} a_i
+  \le \sum_{i \in V} (r k_i + 2 a_i) \le \sum_{i \in V} e_i k_i = \sum_{v \in V} \sum_{i \in \outN_{D_0}(v)} k_i,
+\]
+so some $v \in V$ attains $r + 2\ell_v \le \sum_{i \in \outN_{D_0}(v)} k_i$.
+
+(vii) Because $D$ is $3$-free, $\bigcup_{t \in P_w} X_t$ is disjoint from $U \cap \outN_D(w)$ inside $U$ (any common vertex $u$ would form a directed triangle $w \to u \to t \to w$). Similarly, $M_w \cup I_w$ is disjoint from $T \cap \outN_D(w)$ inside $T$ (any common vertex $t$ yields either a digon $w \leftrightarrow t$ or a directed triangle $w \to t \to t' \to w$ or $w \to t \to v \to w$). Adding these two disjoint-subset bounds to $r \le |\outN_D(w)| \le |U \cap \outN_D(w)| + |T \cap \outN_D(w)| + |W \cap \outN_D(w)|$ gives the claimed inequality.
+
+(viii) At $q = 3$, Lemma~\ref{lem:src-partition} gives $1 + \din_D(i) + |B_2(i)| = n \le 3r$, and $B_2(i) = \outN_D(i) \cup \outN_D(\outN_D(i))$. When $\din_D(i) \ge r$, we obtain $|B_2(i)| \le 3r - 1 - r = 2r - 1 < 2r$.
+\end{proof}
+
+\begin{remark}[Continuous short-return trimming and prime obstructions]
+\label{rem:trim}
+The discrete reduction above has a continuous matrix counterpart. For any nonnegative matrix $A \in \R_{\ge 0}^{m \times m}$, define the \emph{short-return trimming} $\mathcal{T}_q(A)$ by subtracting from each entry $A_{ij}$ the maximum, over all directed cycles $C$ of length at most $q$ containing $(i, j)$, of $\min_{e \in C} A_e$ (taking $0$ if no such cycle exists). Then $\mathcal{T}_q$ is $2$-Lipschitz in the $\ell_\infty$ norm, satisfies $0 \le \mathcal{T}_q(A) \le A$, has $q$-free support, leaves every $q$-free matrix fixed, and reduces fractional paired bounds on arbitrary supports to $q$-free supports. In parallel, for the fractional subdiagonal quadratic form
+\[
+  Q_q^{\mathrm{sub}}(A, x) := q^2 \Bigl(\sum_{u} (Ax)_u^2 - \frac{(\one^\top A x)^2}{m - 1}\Bigr) + \bigl((\one^\top x)^2 - \|x\|_2^2\bigr)
+\]
+(whose nonnegativity on $0 \le A \le A_D$ and the simplex $\Delta_m$ implies Conjecture~\ref{conj:CH} via uniform $x = \one/n$; in Proposition~\ref{prop:phi-mSub-unif} we show that $Q_q^{\mathrm{sub}}(A_D, w)$ is literally $\min_{t \in \R} \Phi_q(D, w, t)$), a minimum-order obstruction $O$ is necessarily prime (admits no proper nontrivial module) and has directed diameter at most $q$ ($B_q(v) = V \setminus \{v\}$ for every $v$).
+\end{remark}
+
+%==============================================================================
+\section{Asymmetric Matrix Pruning and Transitive Blowup Reduction}
+\label{sec:pruning}
+%==============================================================================
+
+Generic-rank matrix pruning, introduced to resolve Seymour's second-neighborhood conjecture~\cite{SNC26} (see also the short combinatorial residual-set proof of Bourneuf, Charbit, Coulomb, and Thomass\'e~\cite{BCCT26}), produces a nonempty proper subset $S$ with nonpositive second-step expansion $2|\outN(S)| \le |S| + |\outN(\outN(S))|$ in every positive-indegree oriented graph. In our Lean formalization the pruning step and its weighted and asymmetric extensions are proved directly from scratch under standard logical axioms (not imported as external hypotheses). In this section we lift that machinery to arbitrary girth cutoff $q \ge 3$ and combine it with a transitive-blowup amplification of a minimal $\CH$ counterexample.
+
+\subsection{Even-cutoff ball doubling and unconditional \texorpdfstring{$\BCW(3)$}{BCW(3)} / Eulerian \texorpdfstring{$\CH(3)$}{CH(3)}}
+
+First, if $D$ is $2k$-free ($k \ge 1$), then the $k$-ball relation $u \to_k v \iff v \in B_k(u)$ is oriented: a digon $u \to_k v \to_k u$ would concatenate into a directed closed walk of length between $2$ and $2k$. Applying the weighted second-neighborhood theorem to $\to_k$ yields:
+
+\begin{proposition}[Weighted $2k$-free ball doubling, unconditional $\BCW(3)$, and non-Eulerianity]
+\label{prop:even-doubling}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item For every $k \ge 1$, every $2k$-free digraph $D$, and every positive integer weight $w : V \to \Z_{>0}$, there exists $v \in V$ with $2 w(B_k(v)) \le w(B_{2k}(v))$.
+  \item Every $3$-free digraph $D$ on $n \ge 1$ vertices with $\min_v \dout(v) \ge r$ and $\min_v \din(v) \ge r$ satisfies $n \ge 3r + 1$. In particular, $\BCW(3)$ and all Eulerian instances of $\CH(3)$ hold unconditionally, and every least-order counterexample $(D_0, D, 3, r, n)$ to $\CH(3)$ contains a vertex $v$ with $\din_D(v) < r$ and $2\dout_D(v) \le |B_{2,D}(v)|$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (a) applies the weighted second-neighborhood theorem to the oriented relation $B_k$, noting that $B_k(v) \cup \outNN_{B_k}(v) \subseteq B_{2k}(v)$. For (b), applying $\SNC$ directly to any $3$-free digraph $D$ yields a vertex $v$ with $|B_2(v)| \ge |\outN(v)| + |\outNN(v)| \ge 2\dout(v) \ge 2r$. Since $D$ is $3$-free, $\{v\}$, $B_2(v)$, and $\inN(v)$ are pairwise disjoint, giving $n \ge 1 + |B_2(v)| + \din(v)$. If $\min_u \din(u) \ge r$, this yields $n \ge 1 + 2r + r = 3r + 1$ unconditionally (without minimality or completion). On a least-order counterexample with $n \le 3r$, the same bound forces $\din_D(v) < r$ (matching Theorem~\ref{thm:anatomy}(viii)).
+\end{proof}
+
+\subsection{Asymmetric \texorpdfstring{$(a, b)$}{(a, b)} swapped pruning for all \texorpdfstring{$q = a + b$}{q = a + b}}
+
+To handle \emph{odd} cutoffs $q$ (most notably $q = 3 = 1 + 2$), no single symmetric ball relation is oriented. Instead, we pass to a bipartite orientation on $V \sqcup V$ coupling two complementary ball radii $a, b \ge 1$ with $a + b = q$.
+
+\begin{theorem}[Asymmetric two-ball pruning]
+\label{thm:asym-pruning}
+Let $a, b \ge 1$ with $a \le b$, and let $D$ be an $(a + b)$-free digraph on a finite nonempty vertex set $V$ with $\din_D(v) \ge 1$ for every $v \in V$. Then there exists a nonempty proper subset $S \subsetneq V$ such that
+\begin{equation}
+\label{eq:asym-pruning}
+  2|B_a(S)| \le |S| + |B_b(B_a(S))|.
+\end{equation}
+In particular, at $(a, b) = (1, q - 1)$ on any $q$-free digraph ($q \ge 2$) with positive in-degree, there exists $\emptyset \neq S \subsetneq V$ with $2|\outN(S)| \le |S| + |B_{q-1}(\outN(S))|$.
+\end{theorem}
+
+\begin{proof}
+Define binary relations $r_1(u, v) \iff v \in B_a(u)$ and $r_2(u, v) \iff v \in B_b(u)$ on $V$. Because $D$ is $(a+b)$-free, $r_1(u, v)$ implies $\neg r_2(v, u)$. Therefore the bipartite relation $R$ on $V \sqcup V$ given by
+\[
+  (\mathrm{inl}(u)) \to_R (\mathrm{inr}(v)) \iff r_1(u, v), \qquad
+  (\mathrm{inr}(u)) \to_R (\mathrm{inl}(v)) \iff r_2(u, v)
+\]
+is an oriented graph on $V \sqcup V$. Let $\mathcal{A}(r_1, r_2)$ denote the family of pairs of relation subsets $(P, Q) \subseteq (V \times V)^2$ containing the diagonal $\Delta_V$ in both coordinates and satisfying the cross-compatibility condition: no $(p, j) \in P$ and $(i, s) \in Q$ have $r_1(p, s)$ and $r_2(i, j)$. Applying generic-rank matrix pruning to the bipartite oriented graph $R$ yields an admissible pair $(P, Q) \in \mathcal{A}(r_1, r_2)$ satisfying the combined nonpositive-growth inequality
+\[
+  \bigl(|P| + |r_2(r_1(P))| - 2|r_1(P)|\bigr) + \bigl(|Q| + |r_1(r_2(Q))| - 2|r_2(Q)|\bigr) \le 0,
+\]
+where $r_1, r_2$ act columnwise on $P$ and rowwise on $Q$.
+
+Decomposing $P$ into its columns $P_{\cdot, j}$ and $Q$ into its rows $Q_{i, \cdot}$, each column $P_{\cdot, j}$ contains $j$ (so is nonempty) and cannot equal all of $V$: since every vertex has positive in-degree in $D$, walking backward $b$ steps from $j$ and then $a$ steps gives $p, s$ with $r_1(p, s)$ and $r_2(s, j)$, and since $(s, s) \in Q$, compatibility excludes $(p, j)$ from $P$. By the same argument each row $Q_{i, \cdot}$ is nonempty and proper. Thus, by averaging over columns of $P$ and rows of $Q$, there exists a nonempty proper $S \subsetneq V$ satisfying \emph{either}
+\[
+  2|B_a(S)| \le |S| + |B_b(B_a(S))|
+  \qquad \text{or} \qquad
+  2|B_b(S)| \le |S| + |B_a(B_b(S))|.
+\]
+Finally, in any finite digraph, composing two positive-radius balls $B_b(B_a(S))$ collects precisely the vertices reachable from $S$ by a directed walk of length between $2$ and $a + b$; hence the ball operators commute:
+\[
+  B_b(B_a(S)) = B_a(B_b(S)).
+\]
+Since $a \le b$ implies $B_a(S) \subseteq B_b(S)$, the second branch immediately entails $2|B_a(S)| \le 2|B_b(S)| \le |S| + |B_a(B_b(S))| = |S| + |B_b(B_a(S))|$, collapsing both branches onto the same witness $S$.
+\end{proof}
+
+\subsection{Transitive blowup reduction and the open increment window}
+
+We now show that any minimal counterexample to Conjecture~\ref{conj:CH} amplifies via a transitive blowup to a maximal $q$-free digraph violating a uniform subset-growth bound across \emph{all} nonempty proper subsets.
+
+\begin{definition}[Strict all-radius subset growth]
+\label{def:strict-growth}
+Let $q \ge 2$. A digraph $D$ on $V$ has \emph{strict $q$-ball subset growth} if every nonempty proper subset $S \subsetneq V$ satisfies
+\begin{equation}
+\label{eq:strict-growth}
+  (q - 1)|S| + |B_{q-1}(\outN(S))| < q|\outN(S)|.
+\end{equation}
+\end{definition}
+
+For a digraph $D$ on $V$ and an integer $m \ge 1$, the \emph{transitive $m$-blowup} $D[T_m]$ has vertex set $V \times \{0, \dots, m-1\}$ and arcs $(x, a) \to (y, b)$ whenever either $x \to_D y$, or $x = y$ and $a < b$.
+
+\begin{theorem}[Transitive blowup reduction and increment window]
+\label{thm:blowup-window}
+Let $q \ge 3$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{Blowup amplification.} If $(D_0, D, q, r, n)$ is a least-order counterexample to Conjecture~\ref{conj:CH}, then the transitive blowup $\widehat{D} := D[T_m]$ with $m = (q - 1)n + 1$ is $q$-free, short-return-complete, has positive in-degree at every vertex, and has strict $q$-ball subset growth~\eqref{eq:strict-growth}.
+  \item \textbf{Uniformity of the row transversal matroid.} At any vertex $v$ of an arc-minimal strong-ball failure (where $|B_q(v)| < q\dout(v)$ and every proper subset $T \subsetneq \outN(v)$ satisfies $q|T| \le |T \cup B_{q-1}(T)|$), a multiset $P \subseteq \outN(v) \times \{1, \dots, q\}$ of $q$-labeled out-neighbor slots admits an injective assignment $f : P \to V$ with $f(u, j) \in \{u\} \cup B_{q-1}(u)$ if and only if $|P| \le |B_q(v)|$.
+  \item \textbf{Exact open increment window.} Every finite $q$-free digraph $\widehat{D}$ with positive in-degree and strict $q$-ball subset growth~\eqref{eq:strict-growth} satisfies $|S| < |\outN(S)|$ for all $\emptyset \neq S \subsetneq V(\widehat{D})$, and contains a nonempty proper subset $S \subsetneq V(\widehat{D})$ whose first increment $d := |\outN(S)| - |S|$ and outer increment $g := |B_{q-1}(\outN(S))| - |\outN(S)|$ satisfy
+  \begin{equation}
+  \label{eq:window}
+    0 < d \le g < (q - 1) d.
+  \end{equation}
+\end{enumerate}
+In particular, proving that no finite $q$-free, short-return-complete, positive-indegree digraph has strict $q$-ball subset growth implies Conjecture~\ref{conj:CH} for all $q \ge 3$ and all $r \ge 1$.
+\end{theorem}
+
+\begin{proof}
+(a) Since $T_m$ is acyclic, any closed walk in $\widehat{D} = D[T_m]$ projects to a closed walk in $D$ of at most the same length, so $\widehat{D}$ is $q$-free. Short-return-completeness lifts directly because within each fiber $T_m$ every pair $(x, a), (x, b)$ with $a \neq b$ is adjacent in one direction, while distinct fibers inherit walks from $D$. Positive in-degree lifts from Theorem~\ref{thm:anatomy}(iii) (for $b = 0$ use an incoming inter-fiber arc; for $b > 0$ use $(x, b-1) \to (x, b)$).
+
+To verify~\eqref{eq:strict-growth}, we first establish the base deletion deficit in $D$: every nonempty proper subset $S \subsetneq V(D)$ satisfies
+\begin{equation}
+\label{eq:base-deficit}
+  \bigl|B_{q-1,D}(A) \setminus A\bigr| < (q - 1)|A \setminus S|, \qquad A := \outN_D(S).
+\end{equation}
+Indeed, write $F := B_{q-1,D}(A) \setminus A$, $I := A \cap S$, and $E := A \setminus S$, so $|A| = |I| + |E|$. If $I \neq \emptyset$, then $I \subseteq S \subsetneq V(D)$, so minimality of $n$ applied to $D[I]$ gives a vertex $x \in I \subseteq S$ with $q|\outN_D(x) \cap I| < |I|$. Since $\outN_D(x) \subseteq A = I \sqcup E$, we have $r \le |\outN_D(x)| \le |\outN_D(x) \cap I| + |E|$, and therefore
+\[
+  |F| + |A| = |F \cup A| \le n \le qr \le q|\outN_D(x) \cap I| + q|E| < |I| + q|E| = |A| + (q - 1)|E|,
+\]
+yielding~\eqref{eq:base-deficit}. If $I = \emptyset$, then $S \cap A = \emptyset$, $E = A$, and $|A| \ge r$ (taking any $v \in S$ gives $\outN_D(v) \subseteq A$). If $|A| > r$, then $|F| + |A| \le n \le qr < q|A| = |A| + (q - 1)|E|$, again yielding~\eqref{eq:base-deficit}. Finally, if $|A| = r$, then every $x \in S$ satisfies $\outN_D(x) = A$ (as $\outN_D(x) \subseteq A$ and $|\outN_D(x)| \ge r$), so no $x \in S$ can belong to $F \cup A$ (a walk of length $\le q - 1$ from $A = \outN_D(x)$ back to $x$ would close a directed cycle of length $\le q$); hence $|F| + r = |F \cup A| < n \le qr$, giving $|F| < (q - 1)r = (q - 1)|E|$.
+
+Now let $U \subsetneq V(D) \times T_m$ be nonempty and proper, and set $X := \outN_{\widehat{D}}(U)$ and $Y := B_{q-1,\widehat{D}}(X)$. Let $S := \pi_1(U) \subseteq V(D)$ be the base projection of $U$. If $S = V(D)$, then positive in-degree of $D$ implies $X = V(\widehat{D})$, so $|U| < |X|$ and $|Y| \le |X|$, whence $(q - 1)|U| + |Y| < q|X|$. Suppose instead that $\emptyset \neq S \subsetneq V(D)$, and put $A := \outN_D(S)$ and $F := B_{q-1,D}(A) \setminus A$. By~\eqref{eq:base-deficit}, $|F| + 1 \le (q - 1)|A \setminus S|$, so multiplying by $m$ gives $|F|m + m \le (q - 1)|A \setminus S|m$. On the other hand:
+\begin{itemize}[nosep,leftmargin=1.8em]
+  \item $Y \setminus X \subseteq F \times T_m$, so $|Y \setminus X| \le |F|m$;
+  \item $(A \setminus S) \times T_m \subseteq X \setminus U$, so $|A \setminus S|m \le |X \setminus U|$;
+  \item in each base fiber $\{x\} \times T_m$, only the least element of $U$ in that fiber can fail to belong to $X$, so $|U \setminus X| \le n$.
+\end{itemize}
+Because $m = (q - 1)n + 1 > (q - 1)n$, we obtain
+\[
+  (q - 1)|U \setminus X| + |Y \setminus X| < m + |F|m \le (q - 1)|A \setminus S|m \le (q - 1)|X \setminus U|.
+\]
+Combining this with the identity $|U \setminus X| + |X| = |X \setminus U| + |U|$ and $|Y| \le |Y \setminus X| + |X|$ yields $(q - 1)|U| + |Y| < q|X|$.
+
+(b) Necessity is immediate since every $f(u, j)$ lands in $\outN(v) \cup B_{q-1}(\outN(v)) = B_q(v)$. For sufficiency, verify Hall's marriage condition on every $B \subseteq P$: let $H \subseteq \outN(v)$ be the set of base vertices appearing in $B$. If $H = \outN(v)$, the union of neighborhoods is $B_q(v)$, of size $\ge |P| \ge |B|$. If $H \subsetneq \outN(v)$, then $|B| \le q|H| \le |H \cup B_{q-1}(H)|$ by hypothesis.
+
+(c) First we show $|S| < |\outN(S)|$ for all $\emptyset \neq S \subsetneq V(\widehat{D})$ by strong induction on $|\outN(S)|$. Suppose for contradiction $|\outN(S)| \le |S|$. Putting $X = \outN(S)$ and $Y = B_{q-1}(X)$,~\eqref{eq:strict-growth} gives $(q-1)|X| + |Y| \le (q-1)|S| + |Y| < q|X|$, so $|Y| < |X|$. Since $\outN(X) \subseteq Y$, we get $|\outN(X)| < |X|$ with $X$ nonempty (since $|Y| < |X|$) and proper (since $|X| \le |S| < |V|$), contradicting the minimality of $|X|$ in the induction hypothesis.
+
+Now apply Theorem~\ref{thm:asym-pruning} with $(a, b) = (1, q - 1)$ to $\widehat{D}$: we obtain a nonempty proper $S$ with $2|\outN(S)| \le |S| + |B_{q-1}(\outN(S))|$, which rewrites as $d \le g$. On the other hand, $|S| < |\outN(S)|$ gives $d > 0$, and~\eqref{eq:strict-growth} rewrites identically as
+\[
+  (q - 1)|S| + (|\outN(S)| + g) < q|\outN(S)| = (q - 1)|S| + |\outN(S)| + (q - 1)d,
+\]
+that is, $g < (q - 1)d$.
+\end{proof}
+
+%==============================================================================
+\section{Unconditional Class Closures for All Out-Degrees}
+\label{sec:classes}
+%==============================================================================
+
+Before introducing the global quadratic functionals, we present three unconditional theorems valid for \emph{all} out-degrees $r \ge 1$ whose proofs are short, self-contained, and elementary.
+
+\subsection{Digraphs without transitive triangles: \texorpdfstring{$\BCW(4)$}{BCW(4)}, Conjecture~E, and \texorpdfstring{$\CH(3)$}{CH(3)}}
+
+A digraph $D$ has \emph{no transitive triangle} if $u \to v$ and $v \to z$ imply $u \not\to z$ (in particular, every orientation of a triangle-free graph---including every bipartite digraph---satisfies this hypothesis). In any oriented graph without transitive triangles, every out-neighbor $v \in \outN(u)$ satisfies $\outN(v) \subseteq \outNN(u)$.
+
+\begin{theorem}[Weighted Conjecture~E and $\BCW(4)$ without transitive triangles]
+\label{thm:no-trans-bcw4}
+Let $D$ be an oriented graph with no transitive triangles.
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item For every Eulerian nonnegative weight vector $w \in \R_{\ge 0}^V$ (satisfying $Aw = A^\top w$),
+  \[
+    w^\top A w \le w^\top N_2 w.
+  \]
+  \item If $D$ is $4$-free and $r$-diregular ($r \ge 1$) on $n$ vertices, then $n \ge 4r + 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Write $d_u := (Aw)_u = (A^\top w)_u \ge 0$, define the arc flow $F(u, v) := w_u w_v \mathbf{1}_{u \to v} \ge 0$, and set $L_u := \log d_u$ if $d_u > 0$ and $L_u := 0$ otherwise. Note that whenever $u \to v$, if $d_u = 0$ then $w_v = 0$, and if $d_v = 0$ then (by $d_v = (A^\top w)_v$) $w_u = 0$; in either case $F(u, v) = 0$. Whenever $d_u > 0$ and $d_v > 0$, Gibbs' inequality $\log(d_v / d_u) \le d_v / d_u - 1$ yields
+\[
+  F(u, v)(1 + L_v - L_u) \le F(u, v)\frac{d_v}{d_u}.
+\]
+Because $D$ is oriented and has no transitive triangles, $u \to v$ implies $\outN(v) \subseteq \outNN(u)$, whence $d_v \le (N_2 w)_u$. Summing over $v \in \outN(u)$ for any $u$ with $d_u > 0$ gives
+\[
+  \sum_{v \in V} F(u, v)\frac{d_v}{d_u}
+  \le \frac{(N_2 w)_u}{d_u} \sum_{v \in \outN(u)} w_u w_v
+  = \frac{(N_2 w)_u}{d_u} (w_u d_u)
+  = w_u (N_2 w)_u.
+\]
+On the left-hand side, the Eulerian condition implies flow conservation $\sum_u F(u, v) = w_v (A^\top w)_v = w_v d_v = \sum_z F(v, z)$ at every vertex $v$, so $\sum_{u, v} F(u, v)(L_v - L_u) = 0$. Summing over all $u, v \in V$ therefore gives $w^\top A w = \sum_{u, v} F(u, v) \le w^\top N_2 w$.
+
+(b) Take $w = \one$ in (a) to get $\sum_u |\outNN(u)| \ge nr$. Since $D$ is $4$-free, for every vertex $v$ the five sets $\{v\}$, $\outN(v)$, $\inN(v)$, $\outNN(v)$, and $\inNN(v)$ are pairwise disjoint (a common vertex of $\outNN(v)$ and $\inNN(v)$ would produce a closed $4$-walk, hence a directed cycle of length at most $4$). Thus $|\outNN(v)| + |\inNN(v)| \le n - 1 - 2r$. Summing over all $v \in V$ and using $\sum_v |\inNN(v)| = \sum_v |\outNN(v)| \ge nr$ gives $2nr \le n(n - 1 - 2r)$, whence $n \ge 4r + 1$.
+\end{proof}
+
+Note that on underlying triangle-free graphs Mantel's theorem yields only $n \ge 4r$, which is attained by the balanced complete bipartite graph $K_{2r, 2r}$ ($|E| = 4r^2 = nr$); Theorem~\ref{thm:no-trans-bcw4}(b) breaks the Mantel boundary by excluding $4$-free $r$-diregular orientations at $n = 4r$. Moreover, via Corollary~\ref{cor:phi2-and-conjE}(b) and Theorem~\ref{thm:psi-structure}(c), part~(a) immediately implies $\Psi(D, w, c) \ge 0$ (and $\Phi_3(D, w, t) \ge 0$ when $D$ is $3$-free) for every Eulerian nonnegative weight $w \ge 0$ and all shifts $c, t \in \R$.
+
+Recall \emph{Sullivan's second conjecture}~\cite{Sullivan06}, which asks whether every oriented graph has a vertex $v$ with $|B_2^-(v)| = \din(v) + |\inNN(v)| \ge 2\dout(v)$ (implying $\CH(3)$ when $D$ is $3$-free). A second elementary mechanism---exact polynomial identities in the in-degree imbalance $\delta_v := \din(v) - r$---proves Sullivan's second conjecture on \emph{every} $r$-out-regular oriented graph without transitive triangles, with no $3$-freeness assumption (covering dense blowups of directed $3$-cycles $C_3[m, m, m]$ with $|E| = n^2/3 > n^2/4$, where Mantel's theorem does not apply).
+
+\begin{theorem}[Degree-imbalance identities and Sullivan-2 without transitive triangles]
+\label{thm:no-trans-ch3}
+Let $D$ be an $r$-out-regular oriented graph ($r \ge 1$) on $n$ vertices with no transitive triangles, and put $\delta_v := \din(v) - r$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \emph{(Quadratic identity, $\beta = 1$.)}
+  \[
+    \sum_{v \in V} \delta_v^2 \le \sum_{v \in V} \din(v)\bigl(|\inNN(v)| + \din(v) - 2r\bigr).
+  \]
+  \item \emph{(Cubic identity, $\beta = 2$.)}
+  \[
+    \frac{1}{2}\sum_{u \to v} (\delta_u + \delta_v)^2 + \frac{1}{2}\sum_{v \in V} \bigl(r + \din(v)\bigr)\delta_v^2
+    \le \sum_{v \in V} \din(v)^2 \bigl(|\inNN(v)| + \din(v) - 2r\bigr).
+  \]
+  \item \emph{(Unconditional Sullivan-2 without $3$-freeness.)} There exists $v \in V$ with $|B_2^-(v)| \ge 2r$. Consequently, if $D$ is additionally $3$-free, then $n \ge 3r + 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $D$ is oriented and has no transitive triangles, every arc $u \to v$ satisfies $\inN(u) \subseteq \inNN(v)$, hence $\din(u) \le |\inNN(v)|$. Note also that $\sum_v \din(v) = \sum_u \dout(u) = nr$, so $\sum_v \delta_v = 0$.
+
+(a) Summing $\din(u) \le |\inNN(v)|$ over all arcs $u \to v$ yields
+\[
+  nr^2 = r\sum_{u \in V} \din(u) = \sum_{u \to v} \din(u) \le \sum_{v \in V} \din(v)|\inNN(v)|.
+\]
+Adding $\sum_v \din(v)^2 - 2r\sum_v \din(v) = \sum_v \din(v)^2 - 2nr^2$ to both sides gives $\sum_v (\din(v) - r)^2 \le \sum_v \din(v)(|\inNN(v)| + \din(v) - 2r)$.
+
+(b) Weighting each arc $u \to v$ by $\din(v)$ in $\din(u) \le |\inNN(v)|$ gives $\sum_{u \to v} \din(u)\din(v) \le \sum_v \din(v)^2 |\inNN(v)|$. Substituting $\din(v) = r + \delta_v$ and using $\sum_{u \to v} f(u) = r\sum_u f(u)$, $\sum_{u \to v} g(v) = \sum_v \din(v) g(v)$, and $\sum_v \delta_v = 0$, we compute three exact identities:
+\begin{align*}
+  \sum_{u \to v} \din(u)\din(v) &= nr^3 + r\sum_v \delta_v^2 + \sum_{u \to v} \delta_u \delta_v, \\
+  \sum_{v \in V} \din(v)^2(\din(v) - 2r) &= -nr^3 + r\sum_v \delta_v^2 + \sum_v \delta_v^3, \\
+  \sum_{u \to v} (\delta_u + \delta_v)^2 &= \sum_v (r + \din(v))\delta_v^2 + 2\sum_{u \to v} \delta_u \delta_v,
+\end{align*}
+together with $\sum_v (r + \din(v))\delta_v^2 = 2r\sum_v \delta_v^2 + \sum_v \delta_v^3$. Combining these eliminates $nr^3$ and $\sum \delta_v^3$ identically to yield (b).
+
+(c) Since the left-hand side of (a) is nonnegative and $\sum_v \din(v) = nr > 0$, some vertex $v$ satisfies $|\inNN(v)| + \din(v) \ge 2r$ (using only $2$-freeness and the absence of transitive triangles). Because $\inN(v)$ and $\inNN(v)$ are disjoint subsets of $B_2^-(v)$, we get $|B_2^-(v)| \ge 2r$. If $D$ is also $3$-free, then $\{v\}$, $\outN(v)$, and $B_2^-(v)$ are pairwise disjoint, yielding $n \ge 1 + |\outN(v)| + |B_2^-(v)| \ge 3r + 1$.
+\end{proof}
+
+\subsection{Prime-order Abelian Cayley digraphs}
+
+In $\Z / p\Z$ for a prime $p$, the Cauchy--Davenport theorem delivers both a strong Hall second-neighborhood matching theorem and all-$q$ $\CH$ in a few lines (compare Hamidoune's group-theoretic treatment~\cite{Hamidoune07}).
+
+\begin{theorem}[Prime-order Cayley Hall matching and all-$q$ $\CH$]
+\label{thm:cayley-prime}
+Let $p$ be a prime and let $S \subseteq \Z / p\Z$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item If $0 \notin S$ and $S \cap (-S) = \emptyset$, then every subset $T \subseteq S$ satisfies $|T| \le |(T + S) \setminus S|$. In particular, the Cayley oriented graph $\mathrm{Cay}(\Z/p\Z, S)$ admits a Hall matching from $\outN(v)$ into $\outNN(v)$ at every vertex (and thus satisfies both $\SNC$ and Conjecture~E).
+  \item If $q \ge 1$ and $\mathrm{Cay}(\Z/p\Z, S)$ is $q$-free, then $q|S| < p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Assume $T \neq \emptyset$ (hence $S \neq \emptyset$). Since $T \subseteq S$ and $S \cap (-S) = \emptyset$, we have $0 \notin T + S$, so $|T + S| < p$. If $S \subseteq T + S$, set $T_0 := T \cup \{0\}$; then $T_0 + S = T + S$ and $|T_0| = |T| + 1$, so Cauchy--Davenport gives $|T + S| \ge \min(p, |T| + 1 + |S| - 1) = |T| + |S|$, whence $|(T + S) \setminus S| = |T + S| - |S| \ge |T|$. If $S \not\subseteq T + S$, then $|(T + S) \cap S| \le |S| - 1$, and Cauchy--Davenport gives $|T + S| \ge |T| + |S| - 1$, so $|(T + S) \setminus S| = |T + S| - |(T + S) \cap S| \ge |T|$.
+
+(b) Assume $S \neq \emptyset$ and set $S_0 := S \cup \{0\}$. Define $A_0 := S$ and $A_{k+1} := A_k + S_0$. By induction, every element of $A_k$ is reachable from $0$ by a directed walk of length between $1$ and $k + 1$ in $\mathrm{Cay}(\Z/p\Z, S)$. Because the digraph is $q$-free, $0 \notin A_k$ for all $0 \le k \le q - 1$, so $|A_k| < p$ and $|S_0| = |S| + 1$. Iterating Cauchy--Davenport yields $|A_{k+1}| \ge \min(p, |A_k| + |S_0| - 1) = |A_k| + |S|$, hence $q|S| \le |A_{q-1}| < p$.
+\end{proof}
+
+%==============================================================================
+\section{The Shifted Quadratic Functional \texorpdfstring{$\Phi_q$}{Phi\_q}, Rigidity, and Vector-Valued Copositivity}
+\label{sec:phi}
+%==============================================================================
+
+We now turn to our central analytic object for Conjecture~\ref{conj:CH} at arbitrary cutoff $q \ge 2$.
+
+\begin{definition}[The shifted quadratic functional $\Phi_q$]
+\label{def:phi-q}
+For an integer $q \ge 1$, a finite digraph $D = (V, E)$ with adjacency matrix $A$, a weight vector $w \in \R^V$, and a shift parameter $t \in \R$, put $W := \sum_{u \in V} w_u$ and define
+\begin{equation}
+\label{eq:phi-def}
+  \Phi_q(D, w, t) := \sum_{u \in V} \bigl(t - q (Aw)_u\bigr)^2 - t^2 + W^2 - \sum_{u \in V} w_u^2.
+\end{equation}
+\end{definition}
+
+At $t = W$, the terms $-t^2 + W^2$ cancel, leaving the homogeneous quadratic form
+\[
+  \Phi_q(D, w, W) = \|(J - qA)w\|_2^2 - \|w\|_2^2 = w^\top M_{\Phi_q}(D) w,
+  \qquad M_{\Phi_q}(D) := (J - qA)^\top (J - qA) - I,
+\]
+where $J = \one\one^\top$. Keeping the shift $t \in \R$ free serves three purposes: it gives a three-line contradiction to minimal $\CH$ counterexamples without clipping or padding, it makes $\Phi_q$ \emph{exactly additive} under modular substitution, and minimizing over $t \in \R$ recovers the subdiagonal form $Q_q^{\mathrm{sub}}$ of Remark~\ref{rem:trim} identically.
+
+\begin{proposition}[Exact minimization over $t$ and unification with $Q_q^{\mathrm{sub}}$]
+\label{prop:phi-mSub-unif}
+Let $D = (V, E)$ be a digraph of order $n = |V| \ge 2$, let $q \ge 1$, $w \in \R^V$, and $t \in \R$. Put
+\[
+  \widetilde{M}_{\Phi_q}(D) := q^2 A^\top \Bigl(I - \frac{1}{n - 1} J\Bigr) A + (J - I).
+\]
+Then $w^\top \widetilde{M}_{\Phi_q}(D) w = Q_q^{\mathrm{sub}}(A_D, w)$ and
+\begin{equation}
+\label{eq:phi-min-t}
+  \Phi_q(D, w, t) = w^\top \widetilde{M}_{\Phi_q}(D) w + \frac{\bigl((n - 1)t - q(\one^\top Aw)\bigr)^2}{n - 1}.
+\end{equation}
+In particular, $\min_{t \in \R} \Phi_q(D, w, t) = w^\top \widetilde{M}_{\Phi_q}(D) w$ is attained at $t^* = \frac{q(\one^\top Aw)}{n - 1}$, and the homogeneous slice $t = W$ exceeds this minimum by $\bigl((n - 1)W - q(\one^\top Aw)\bigr)^2 / (n - 1) \ge 0$.
+\end{proposition}
+
+\begin{proof}
+Expanding $\sum_u (t - q(Aw)_u)^2 = n t^2 - 2qt(\one^\top Aw) + q^2\|Aw\|_2^2$ gives
+\[
+  \Phi_q(D, w, t) = (n - 1)t^2 - 2q(\one^\top Aw)t + q^2\|Aw\|_2^2 + W^2 - \|w\|_2^2,
+\]
+and completing the square in $t$ yields~\eqref{eq:phi-min-t} identically.
+\end{proof}
+
+\begin{proposition}[Direct all-$q$ bridges to Conjecture~\ref{conj:CH}]
+\label{prop:phi-bridge}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{Free-shift and clipped contradictions.} On any least-order counterexample $(D_0, D, q, r, n)$ to Conjecture~\ref{conj:CH} ($q \ge 3$, $n \le qr$), we have $\Phi_q(D_0, \one, qr) = n^2 - n - (qr)^2 < 0$ and $\sum_{u \in V} \max(n - q\dout_D(u),\, 0)^2 - n = -n < 0$.
+  \item \textbf{Source-padding bridge for the $t = W$ slice.} If $\Phi_q(D', \one, |V(D')|) \ge 0$ (equivalently $\one^\top M_{\Phi_q}(D') \one \ge 0$) holds on every $q$-free digraph $D'$ (in particular, if $M_{\Phi_q}(D') \in \SPN$ for all $q$-free digraphs), then Conjecture~\ref{conj:CH} holds.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Since $D_0$ is $r$-out-regular, $(A_{D_0}\one)_u = r$ for every $u$, so the squared sum in $\Phi_q(D_0, \one, qr)$ vanishes identically, leaving $-(qr)^2 + n^2 - n \le -n < 0$. Likewise, $\dout_D(u) \ge r$ gives $n - q\dout_D(u) \le n - qr \le 0$, so the clipped sum is $0 < n$.
+
+(b) Note that at $t = W = n$, a pinched counterexample with $n < qr$ can have $\Phi_q(D_0, \one, n) = n(n - qr)^2 - n \ge 0$. To kill all $n \le qr$ from the $t = W$ slice alone, pad $D_0$ with $qr - n$ new source vertices, each sending arcs to an arbitrary $r$-subset of $V(D_0)$ (possible since $r < n$ by Theorem~\ref{thm:anatomy}(ii)) and receiving no incoming arcs. Because sources lie on no directed cycle, the resulting digraph $D'$ on $n' = qr$ vertices remains $q$-free and $r$-out-regular, and satisfies $\Phi_q(D', \one, n') = \sum_{u} (qr - qr)^2 - qr = -qr < 0$.
+\end{proof}
+
+\subsection{Modular substitution and strong-connectivity reduction}
+
+Given a digraph $D_0$ on $V_0$, a vertex $x_0 \in V_0$, and a digraph $H$ on $U$, the \emph{modular substitution} $D_0[x_0 \leftarrow H]$ is the digraph on $(V_0 \setminus \{x_0\}) \sqcup U$ obtained by replacing $x_0$ with a copy of $H$ that inherits all external arcs of $x_0$. Given $w$ on $V(D_0[x_0 \leftarrow H])$, write $\bar{w}$ for the induced quotient weight on $V_0$ with $\bar{w}_{x_0} := \sum_{a \in U} w_a$ and $\bar{w}_u := w_u$ for $u \neq x_0$.
+
+\begin{theorem}[Structural reductions for $\Phi_q$]
+\label{thm:phi-reductions}
+Let $q \ge 1$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{Exact modular substitution.} For every digraph $D_0$ with $x_0 \not\to x_0$, every digraph $H$, every signed weight $w$, and every $t \in \R$,
+  \[
+    \Phi_q\bigl(D_0[x_0 \leftarrow H], w, t\bigr)
+    = \Phi_q(D_0, \bar{w}, t) + \Phi_q\Bigl(H,\, w|_H,\, t - q(A_{D_0}\bar{w})_{x_0}\Bigr).
+  \]
+  \item \textbf{Support monotonicity.} If $w \in \R^V$ vanishes outside $S \subseteq V$, then $\Phi_q(D[S], w|_S, t) \le \Phi_q(D, w, t)$ for all $t \in \R$.
+  \item \textbf{Out-closed / strong-connectivity reduction.} If $S \subseteq V$ has no outgoing arcs ($\outN_D(S) \subseteq S$), then $\Phi_q(D[S], w|_S, t) \le \Phi_q(D, w, t)$ for all $w \in \R_{\ge 0}^V$ and all $t \in \R$.
+\end{enumerate}
+Consequently, any minimum-order counterexample $(D, w, t)$ to $\Phi_q(D, w, t) \ge 0$ (over $q$-free digraphs and $w \ge 0$) is prime (has no proper nontrivial module), strongly connected, and has strictly positive weights $w_v > 0$ at every vertex.
+\end{theorem}
+
+\begin{proof}
+(a) Let $D = D_0[x_0 \leftarrow H]$, $W_H := \sum_{a \in U} w_a = \bar{w}_{x_0}$, and $\alpha := (A_{D_0}\bar{w})_{x_0}$. For $u \in V_0 \setminus \{x_0\}$ we have $(A_D w)_u = (A_{D_0}\bar{w})_u$, while for $a \in U$ (since $x_0 \not\to x_0$) we have $(A_D w)_a = \alpha + (A_H w|_H)_a$. Moreover, $\sum_{v \in V(D)} w_v = \sum_{u \in V_0} \bar{w}_u$ and $\sum_{v \in V(D)} w_v^2 = \sum_{u \in V_0} \bar{w}_u^2 - W_H^2 + \sum_{a \in U} w_a^2$. Expanding $\sum_{v \in V(D)} (t - q(A_D w)_v)^2$ by adding and subtracting $(t - q\alpha)^2$ produces the exact identity.
+
+(b) Outside $S$, dropping the nonnegative terms $(t - q(Aw)_u)^2$ cannot increase $\Phi_q$, while $W$, $\|w\|_2^2$, and $(Aw)_u$ for $u \in S$ are unchanged.
+
+(c) Since $\outN_D(S) \subseteq S$, every $u \in S$ satisfies $(A_{D[S]} w|_S)_u = (Aw)_u$, so $\sum_{u \in S} (t - q(A_{D[S]} w|_S)_u)^2 \le \sum_{u \in V} (t - q(Aw)_u)^2$. Setting $W_S = \sum_{u \in S} w_u \ge 0$ and $W_T = \sum_{u \notin S} w_u \ge 0$, we have $(W_S + W_T)^2 - \sum_{u \notin S} w_u^2 - W_S^2 = 2 W_S W_T + (W_T^2 - \sum_{u \notin S} w_u^2) \ge 0$, which completes the bound.
+\end{proof}
+
+\begin{corollary}[Unconditional sink and DAG closure]
+\label{cor:sink-closure}
+If a digraph $D = (V, E)$ has a sink $v_0 \in V$ ($\outN_D(v_0) = \emptyset$; in particular, if $D$ is any acyclic digraph, transitive tournament, or star), then for every $q \ge 1$, $\Phi_q(D, w, t) \ge 0$ for all $w \in \R_{\ge 0}^V, t \in \R$, and $\Phi_q^{\mathrm{vec}}(D, v) \ge 0$ for every vector family with $\langle v_u, v_z \rangle \ge 0$.
+\end{corollary}
+
+\begin{proof}
+Applying Theorem~\ref{thm:phi-reductions}(c) to the out-closed singleton $S = \{v_0\}$ gives $\Phi_q(D, w, t) \ge \Phi_q(D[\{v_0\}], w|_{\{v_0\}}, t) = t^2 - t^2 + w_{v_0}^2 - w_{v_0}^2 = 0$. For $\Phi_q^{\mathrm{vec}}$, keeping only the $u = v_0$ term already gives $\|\sum_x v_x\|_2^2 = \sum_x \|v_x\|_2^2 + \sum_{x \neq y} \langle v_x, v_y \rangle \ge \sum_x \|v_x\|_2^2$.
+\end{proof}
+
+\subsection{Universal density-window theorem and complete \texorpdfstring{$\Phi_2 \ge 0$}{Phi\_2 >= 0}}
+
+\begin{theorem}[Universal density-window theorem]
+\label{thm:density-window}
+Let $q \ge 1$, let $D$ be a finite nonempty digraph, let $w \in \R_{\ge 0}^V$, and let $t \in \R$. Put $W = \sum_u w_u$ and $S_2 = \sum_u w_u^2$. If
+\begin{equation}
+\label{eq:density-window}
+  q\, w^\top A w \le W^2 - S_2,
+\end{equation}
+then $\Phi_q(D, w, t) \ge 0$.
+\end{theorem}
+
+\begin{proof}
+Note that $S_2 \le W^2$ since $w \ge 0$. We split into three regimes for $t$:
+
+\emph{Case 1: $t \le 0$.} Pick any vertex $v_0 \in V$. Since $q(Aw)_{v_0} \ge 0$ and $t \le 0$, we have $(t - q(Aw)_{v_0})^2 \ge t^2$, hence $\sum_u (t - q(Aw)_u)^2 \ge t^2$, and therefore $\Phi_q(D, w, t) \ge W^2 - S_2 \ge 0$.
+
+\emph{Case 2: $t \ge W$.} Put $c := t - W \ge 0$ and $g_u := W - w_u - q(Aw)_u$, so $t - q(Aw)_u = w_u + (g_u + c)$. By~\eqref{eq:density-window},
+\[
+  \sum_{u \in V} w_u g_u = W^2 - S_2 - q\,w^\top A w \ge 0.
+\]
+Expanding $(w_u + g_u + c)^2$ and substituting $t = W + c$ yields the exact identity
+\[
+  \Phi_q(D, w, t) = 2\sum_{u \in V} w_u g_u + \sum_{u \in V} (g_u + c)^2 - c^2.
+\]
+We claim that at least one vertex $j \in V$ satisfies $g_j \ge 0$ (hence $(g_j + c)^2 \ge c^2$, giving $\Phi_q \ge 0$). Indeed, if $g_u < 0$ for all $u$, then $\sum_u w_u g_u \ge 0$ forces $w_u = 0$ for all $u$, which gives $g_u = 0$, contradicting $g_u < 0$.
+
+\emph{Case 3: $0 < t < W$.} If $S_2 \le W^2 - t^2$, then $\Phi_q(D, w, t) = \sum_u (t - q(Aw)_u)^2 + (W^2 - t^2 - S_2) \ge 0$ immediately. Otherwise $S_2 > W^2 - t^2 > 0$. Since $t > 0$ and $W - t > 0$, we have $W(W - t) < W^2 - t^2 < S_2$, so $S_2 - W(W - t) > 0$. By~\eqref{eq:density-window},
+\[
+  \sum_{u \in V} w_u \bigl(t - q(Aw)_u\bigr) = tW - q\,w^\top A w \ge tW - (W^2 - S_2) = S_2 - W(W - t) > 0.
+\]
+Applying Cauchy--Schwarz and the exact algebraic identity
+\[
+  \bigl(S_2 - W(W - t)\bigr)^2 = S_2\bigl(S_2 - (W^2 - t^2)\bigr) + (W - t)^2(W^2 - S_2),
+\]
+we obtain
+\[
+  S_2 \sum_{u \in V} \bigl(t - q(Aw)_u\bigr)^2
+  \ge \bigl(S_2 - W(W - t)\bigr)^2
+  \ge S_2\bigl(S_2 - (W^2 - t^2)\bigr).
+\]
+Dividing by $S_2 > 0$ gives $\Phi_q(D, w, t) \ge 0$.
+\end{proof}
+
+\begin{corollary}[Unconditional $\Phi_2 \ge 0$ and the $q = 3$ Conjecture-E corridor]
+\label{cor:phi2-and-conjE}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item For every oriented graph $D$, every $w \in \R_{\ge 0}^V$, and every $t \in \R$, $\Phi_2(D, w, t) \ge 0$.
+  \item For every $3$-free digraph $D$, every $w \in \R_{\ge 0}^V$ satisfying weighted Conjecture~E ($w^\top A w \le w^\top N_2 w$), and every $t \in \R$, $\Phi_3(D, w, t) \ge 0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In an oriented graph, $I + A + A^\top \le J$ entrywise, so $S_2 + 2 w^\top A w = w^\top (I + A + A^\top) w \le W^2$, verifying~\eqref{eq:density-window} for $q = 2$. In a $3$-free digraph, $I + A + A^\top + N_2 \le J$ entrywise, so $S_2 + 2 w^\top A w + w^\top N_2 w \le W^2$; if $w^\top A w \le w^\top N_2 w$, then $3 w^\top A w \le W^2 - S_2$, verifying~\eqref{eq:density-window} for $q = 3$.
+\end{proof}
+
+\subsection{Exact extremal rigidity characterization on \texorpdfstring{$n = qr + 1$}{n = qr + 1}}
+
+On the tight boundary $n = qr + 1$, nonnegativity of $\Phi_q$ (and even of its clipped version) imposes complete combinatorial and spectral rigidity---and conversely, that spectral gap suffices for all signed weights and all shifts.
+
+\begin{theorem}[Extremal rigidity characterization]
+\label{thm:rigidity}
+Let $q, r \ge 1$ and let $D$ be an $r$-out-regular digraph on $n = qr + 1$ vertices with adjacency matrix $A$. The following four statements are equivalent:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item $\Phi_q(D, w, t) \ge 0$ for every signed vector $w \in \R^n$ and every $t \in \R$;
+  \item $\Phi_q(D, w, W) \ge 0$ for every $w \in \R_{\ge 0}^n$;
+  \item $\sum_{u \in V} \max\bigl(W - q(Aw)_u,\, 0\bigr)^2 \ge \|w\|_2^2$ for every $w \in \R_{\ge 0}^n$;
+  \item $D$ is $r$-diregular ($\din(v) = r$ for every $v$) and satisfies the spectral gap
+  \begin{equation}
+  \label{eq:spectral-gap}
+    \|Ax\|_2 \ge \frac{1}{q}\|x\|_2 \qquad \text{for all } x \in \R^n \text{ with } \one^\top x = 0.
+  \end{equation}
+\end{enumerate}
+More generally, for every $r$-diregular digraph $D$ on $n \ge qr + 1$ vertices, \eqref{eq:spectral-gap} implies~(1).
+\end{theorem}
+
+\begin{proof}
+Clearly (1) $\implies$ (2) $\implies$ (3) (at $t = W$, $\max(W - q(Aw)_u, 0)^2 \le (W - q(Aw)_u)^2$).
+
+\emph{(3) $\implies$ (4), Step 1 (in-regularity).} Define $h_v := \din(v) - r$. Then $\one^\top h = 0$, and setting $S := \|h\|_2^2$ we have
+\[
+  \one^\top A h = \sum_{v \in V} \din(v) h_v = \sum_{v \in V} (r + h_v) h_v = S.
+\]
+Suppose $S > 0$. Take $w := \one + \varepsilon h$ with $\varepsilon > 0$ small enough that $w_v \ge 0$ and $1 - q\varepsilon (Ah)_u \ge 0$ for all $u, v$. Since $W = n = qr + 1$ and $(Aw)_u = r + \varepsilon (Ah)_u$, we have $W - q(Aw)_u = 1 - q\varepsilon (Ah)_u \ge 0$ everywhere, so the clipping is inactive and (3) evaluates to
+\[
+  n + \varepsilon^2 S = \|w\|_2^2 \le \sum_{u \in V} \bigl(1 - q\varepsilon (Ah)_u\bigr)^2
+  = n - 2q\varepsilon S + \varepsilon^2 q^2 \|Ah\|_2^2.
+\]
+Dividing by $\varepsilon > 0$ yields $2qS \le \varepsilon(q^2\|Ah\|_2^2 - S)$, impossible for sufficiently small $\varepsilon > 0$. Thus $S = 0$, i.e., $D$ is $r$-diregular.
+
+\emph{(3) $\implies$ (4), Step 2 (spectral gap).} Given any $x \perp \one$, diregularity implies $\one^\top Ax = r \one^\top x = 0$. Setting $w := \one + \varepsilon x$ with $\varepsilon > 0$ small enough that $w \ge 0$ and $1 - q\varepsilon (Ax)_u \ge 0$ everywhere, condition~(3) gives
+\[
+  n + \varepsilon^2 \|x\|_2^2 = \|w\|_2^2 \le \sum_{u \in V} \bigl(1 - q\varepsilon (Ax)_u\bigr)^2
+  = n + \varepsilon^2 q^2 \|Ax\|_2^2,
+\]
+whence $\|x\|_2^2 \le q^2 \|Ax\|_2^2$.
+
+\emph{(4) $\implies$ (1) for all $n \ge qr + 1$.} Let $D$ be $r$-diregular on $n \ge qr + 1$ vertices ($n \ge 2$) satisfying~\eqref{eq:spectral-gap}, and let $w \in \R^n$ and $t \in \R$ be arbitrary. Decompose $w = \alpha \one + x$ with $\alpha = W / n$ and $\one^\top x = 0$. Diregularity gives $Aw = r\alpha \one + Ax$ with $\one^\top Ax = 0$, so $\|w\|_2^2 = n\alpha^2 + \|x\|_2^2$ and $\sum_u (t - q(Aw)_u)^2 = n(t - qr\alpha)^2 + q^2\|Ax\|_2^2$. Multiplying $\Phi_q(D, w, t)$ by $n - 1 > 0$ yields the exact identity
+\[
+  (n - 1)\Phi_q(D, w, t)
+  = \bigl((n - 1)t - nqr\alpha\bigr)^2
+  + n\alpha^2\bigl((n - 1)^2 - (qr)^2\bigr)
+  + (n - 1)\bigl(q^2\|Ax\|_2^2 - \|x\|_2^2\bigr).
+\]
+Since $n - 1 \ge qr \ge 0$ and $q^2\|Ax\|_2^2 \ge \|x\|_2^2$, all three terms are nonnegative.
+\end{proof}
+
+\subsection{Tight circulants and directed cycles without trigonometry}
+
+Theorem~\ref{thm:rigidity} yields a three-line algebraic closure of every tight circulant $C_{qr+1}(1, \dots, r)$, and hence, by Theorem~\ref{thm:phi-reductions}(a), of every iterated lexicographic product of tight circulants (such as $C_4[C_4]$).
+
+\begin{theorem}[Partition-permutation cover, tight circulants, and all cycles]
+\label{thm:circulants-cycles}
+Let $q, r \ge 1$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{Partition-permutation criterion.} Let $D$ be an $r$-diregular digraph on $n = qr + 1$ vertices. If there exist $q$ permutations $\pi_0, \dots, \pi_{q-1} \in S_n$ whose shifted adjacency matrices satisfy $\sum_{j=0}^{q-1} P_{\pi_j} A = J - I$ (i.e., the shifted out-neighborhoods $\outN(\pi_j(u))$ partition $V \setminus \{u\}$ for every $u$), then $\Phi_q(D, w, t) \ge 0$ for all signed $w \in \R^n$ and all $t \in \R$.
+  \item \textbf{All tight circulants.} On the circulant $C_{qr+1}(1, \dots, r)$ (arcs $i \to i + d \pmod{qr+1}$ for $1 \le d \le r$), $\Phi_q(C_{qr+1}(1, \dots, r), w, t) \ge 0$ for all signed $w \in \R^{qr+1}$ and all $t \in \R$.
+  \item \textbf{All directed cycles.} For every $m \ge q + 1$, the directed $m$-cycle $C_m$ satisfies $\Phi_q(C_m, w, t) \ge 0$ for all signed $w \in \R^m$ and all $t \in \R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) For any $x \in \R^n$ with $\one^\top x = 0$, the identity $\sum_{j=0}^{q-1} (Ax)_{\pi_j(u)} = \bigl((J - I)x\bigr)_u = -x_u$ holds at every $u \in V$. By Cauchy--Schwarz,
+\[
+  x_u^2 = \Bigl(\sum_{j=0}^{q-1} (Ax)_{\pi_j(u)}\Bigr)^2 \le q \sum_{j=0}^{q-1} (Ax)_{\pi_j(u)}^2.
+\]
+Summing over $u \in V$ and using the bijectivity of each $\pi_j$ yields $\|x\|_2^2 \le q^2\|Ax\|_2^2$, so Theorem~\ref{thm:rigidity} applies.
+
+(b) In $C_{qr+1}(1, \dots, r)$, take $\pi_j(u) := u + jr \pmod{qr+1}$ for $0 \le j < q$. For any $u \neq v$, the cyclic difference $d = (v - u) \bmod (qr+1)$ lies in $\{1, \dots, qr\}$, so it falls into the unique block $[jr + 1, (j+1)r]$ with $j = \lfloor (d - 1)/r \rfloor$; for $v = u$ no block contains $d = 0$. Hence $\sum_{j=0}^{q-1} P_{\pi_j} A = J - I$, and (a) applies.
+
+(c) For $C_m$ ($m \ge q + 1$), $A$ is a permutation matrix, so $\|Aw\|_2^2 = \|w\|_2^2 = S_2$ and $\one^\top Aw = W$. Expanding gives
+\[
+  (m - 1)\Phi_q(C_m, w, t) = \bigl((m - 1)t - qW\bigr)^2 + (m - 1)(q^2 - 1)S_2 + (m - 1 - q^2)W^2.
+\]
+Multiplying by $m$ and applying $m S_2 \ge W^2$ (with $q^2 - 1 \ge 0$) bounds the last two terms below by $((m - 1)^2 - q^2)W^2 \ge 0$, since $m - 1 \ge q \ge 1$.
+\end{proof}
+
+\subsection{Vector-valued \texorpdfstring{$\Phi_q$}{Phi\_q}, \texorpdfstring{$\SPN$}{SPN} duality, and the contraction-\texorpdfstring{$P$}{P} master theorem}
+
+A symmetric matrix $M \in \R^{n \times n}$ is \emph{completely copositive} if $w^\top M w \ge 0$ for all $w \in \R_{\ge 0}^n$, and lies in the tractable inner cone $\SPN := \PSD^n + \R_{\ge 0}^{n \times n}$ if $M = S + N$ with $S \succeq 0$ and $N \ge 0$ entrywise. By semidefinite duality, $M \in \SPN$ if and only if $\langle M, G \rangle \ge 0$ for every doubly nonnegative matrix $G \succeq 0, G \ge 0$---equivalently, for every finite family of vectors $v_1, \dots, v_n \in \R^d$ with nonnegative inner products $\langle v_u, v_z \rangle \ge 0$. For $M_{\Phi_q}(D) = (J - qA)^\top(J - qA) - I$, this dual functional is
+\[
+  \Phi_q^{\mathrm{vec}}(D, v) := \sum_{u \in V} \Bigl\|\sum_{x \in V} v_x - q\sum_{z \in \outN(u)} v_z\Bigr\|_2^2 - \sum_{u \in V} \|v_u\|_2^2.
+\]
+Notice that $\Phi_q^{\mathrm{vec}}(D, v)$ specializes to $\Phi_q(D, w, W)$ in dimension $d = 1$.
+
+\begin{theorem}[Vector-valued $\Phi_2$, contraction-$P$ and $PA$ criteria, and all interval circulants]
+\label{thm:vector-PA}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{Exact $\SPN$ decomposition at $q = 2$.} For every oriented graph $D$, $M_{\Phi_2}(D) \in \SPN$; explicitly, for every vector family $(v_u)_{u \in V}$ with $\langle v_u, v_z \rangle \ge 0$,
+  \[
+    \Phi_2^{\mathrm{vec}}(D, v) = \sum_{u \in V} \Bigl\|\sum_{x \neq u} v_x - 2\sum_{z \in \outN(u)} v_z\Bigr\|_2^2 + 2 \sum_{\substack{u \neq z \\ u \not\to z,\; z \not\to u}} \langle v_u, v_z \rangle \ge 0.
+  \]
+  \item \textbf{General contraction-$P$ master theorem.} Let $q \ge 1$ and let $D$ be a finite digraph with adjacency matrix $A$. If there exists any real matrix $P \in \R^{V \times V}$ (not necessarily nonnegative) that is a Euclidean contraction ($\|Py\|_2 \le \|y\|_2$ for all $y \in \R^V$) and satisfies $P(J - qA) \ge I$ entrywise, then $\Phi_q^{\mathrm{vec}}(D, v) \ge 0$ for all vector families $(v_u)$ with $\langle v_u, v_z \rangle \ge 0$ (i.e., $M_{\Phi_q}(D) \in \SPN$).
+  \item \textbf{Doubly-stochastic $PA$ criterion (all shifts $t \in \R$).} In particular, if $P \in \R_{\ge 0}^{V \times V}$ satisfies $\sum_z P_{uz} = 1$, $\sum_u P_{uz} \le 1$, and
+  \begin{equation}
+  \label{eq:PA-cond}
+    (PA)_{uu} = 0 \quad \text{and} \quad q(PA)_{ux} \le 1 \qquad (\forall\, u, x \in V),
+  \end{equation}
+  then $P$ is a Euclidean contraction with $P(J - qA) = J - qPA \ge I$, so \emph{both} $M_{\Phi_q}(D) \in \SPN$ \emph{and} $\Phi_q(D, w, t) \ge 0$ hold for all $w \in \R_{\ge 0}^V$ and all shifts $t \in \R$.
+  \item \textbf{All interval circulants.} For every $q, r \ge 1$ and every $n \ge qr + 1$, the interval circulant $C_n(1, \dots, r)$ satisfies both $M_{\Phi_q}(C_n(1, \dots, r)) \in \SPN$ and $\Phi_q(C_n(1, \dots, r), w, t) \ge 0$ for all $w \in \R_{\ge 0}^n$ and all $t \in \R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Put $g_u := \sum_{x \neq u} v_x - 2\sum_{z \in \outN(u)} v_z$, so $\sum_x v_x - 2\sum_{z \in \outN(u)} v_z = v_u + g_u$. Expanding $\|v_u + g_u\|_2^2 - \|v_u\|_2^2 = \|g_u\|_2^2 + 2\langle v_u, g_u \rangle$ and writing $G_{uz} := \langle v_u, v_z \rangle = G_{zu}$, the cross term equals
+\[
+  \sum_{u \in V} \langle v_u, g_u \rangle
+  = \sum_{u \neq z} \bigl(1 - 2\mathbf{1}_{u \to z}\bigr) G_{uz}
+  = \sum_{\substack{u \neq z \\ u \not\to z,\, z \not\to u}} G_{uz} + \sum_{z \to u} G_{uz} - \sum_{u \to z} G_{uz}
+  = \sum_{\substack{u \neq z \\ u \not\to z,\, z \not\to u}} G_{uz} \ge 0,
+\]
+since $D$ is oriented and $G$ is symmetric.
+
+(b) Set $R := P(J - qA)$ and $Y_z := \sum_x v_x - q\sum_{x \in \outN(z)} v_x$, so $\sum_z P_{uz} Y_z = \sum_x R_{ux} v_x$. Applying the contraction bound $\|Py\|_2^2 \le \|y\|_2^2$ coordinatewise and summing over coordinates yields
+\[
+  \sum_{u \in V} \Bigl\|\sum_{x \in V} R_{ux} v_x\Bigr\|_2^2
+  = \sum_{u \in V} \Bigl\|\sum_{z \in V} P_{uz} Y_z\Bigr\|_2^2
+  \le \sum_{z \in V} \|Y_z\|_2^2.
+\]
+Since $R \ge I$ entrywise (so $R_{ux} \ge 0$ and $R_{uu} \ge 1$) and $\langle v_x, v_y \rangle \ge 0$, expanding gives
+\[
+  \Bigl\|\sum_{x \in V} R_{ux} v_x\Bigr\|_2^2
+  = \sum_{x, y} R_{ux} R_{uy} \langle v_x, v_y \rangle
+  \ge R_{uu}^2 \langle v_u, v_u \rangle \ge \|v_u\|_2^2.
+\]
+Summing over $u$ yields $\Phi_q^{\mathrm{vec}}(D, v) \ge 0$.
+
+(c) Applying Cauchy--Schwarz with weights $\sqrt{P_{uz}}$ to each row gives
+\[
+  \Bigl(\sum_z P_{uz} y_z\Bigr)^2
+  \le \Bigl(\sum_z P_{uz}\Bigr)\Bigl(\sum_z P_{uz} y_z^2\Bigr)
+  \le \sum_z P_{uz} y_z^2.
+\]
+Summing over $u$ using $\sum_u P_{uz} \le 1$ confirms $\|Py\|_2^2 \le \|y\|_2^2$, and $P\one = \one$ gives $P(J - qA) = J - qPA \ge I$ by~\eqref{eq:PA-cond}, so (b) yields $M_{\Phi_q}(D) \in \SPN$.
+
+For all shifts $t \in \R$, set $B_u := q(PAw)_u \ge 0$. By~\eqref{eq:PA-cond} and $w \ge 0$, $B_u \le W - w_u$ for every $u$. Applying the contraction bound to $t - B_u = \sum_z P_{uz}(t - q(Aw)_z)$ gives $\sum_u (t - B_u)^2 \le \sum_z (t - q(Aw)_z)^2$. It therefore suffices to check $\sum_u (t - B_u)^2 - t^2 + W^2 - S_2 \ge 0$:
+\begin{itemize}[nosep,leftmargin=1.8em]
+  \item If $t \le 0$, then $(t - B_{v_0})^2 \ge t^2$ for any $v_0 \in V$, and $W^2 - S_2 \ge 0$.
+  \item If $t \ge W$, put $c = t - W \ge 0$; then $t - B_u \ge w_u + c \ge 0$ for all $u$, so $\sum_u (t - B_u)^2 \ge \sum_u (w_u + c)^2 = S_2 + 2cW + |V|c^2 \ge S_2 + 2cW + c^2 = S_2 + t^2 - W^2$.
+  \item If $0 < t < W$, notice that $\sum_u w_u B_u \le \sum_u w_u(W - w_u) = W^2 - S_2$, so the exact same Cauchy--Schwarz calculation as Case~3 of Theorem~\ref{thm:density-window} (with $B_u$ in place of $q(Aw)_u$) gives $\sum_u (t - B_u)^2 \ge S_2 - (W^2 - t^2)$.
+\end{itemize}
+
+(d) For $C_n(1, \dots, r)$ with $n \ge qr + 1$, define $P := \frac{1}{q}\sum_{j=0}^{q-1} P_{\pi_j}$, where $\pi_j(u) := u + jr \pmod{n}$. Then $P$ is doubly stochastic, and for every $u, x \in \Z / n\Z$, the quantity $q(PA)_{ux} = \sum_{j=0}^{q-1} \mathbf{1}_{((x - u) \bmod n) \in [jr+1, (j+1)r]}$ equals $0$ when $x = u$ and at most $1$ for all $x$ (since the $q$ intervals $[jr + 1, (j+1)r]$ are pairwise disjoint inside $\{1, \dots, qr\} \subseteq \{1, \dots, n - 1\}$). Part (c) now applies directly.
+\end{proof}
+
+\begin{remark}
+Part~(d) of Theorem~\ref{thm:vector-PA} covers non-tight singular circulants such as $C_8(1, 2)$ ($q = 3, r = 2$) and $C_{12}(1, 2, 3)$ ($q = 3, r = 3$), where $A$ is singular (so the spectral gap~\eqref{eq:spectral-gap} fails and $M_{\Phi_q} \not\succeq 0$), yet $M_{\Phi_q} \in \SPN$ holds via the uniform shift average $P$. On non-regular $3$-free digraphs such as $C_5 + (0 \to 2)$ or $C_4[1,1,1,C_4]$, no nonnegative doubly-stochastic $P$ satisfies~\eqref{eq:PA-cond}, whereas a signed contraction $P$ in part~(b) (dual to the nuclear-norm bound $\|(J - qA)X\|_* \ge \tr(X)$ for $X \ge 0$) still exists with strictly positive margin.
+\end{remark}
+
+%==============================================================================
+\section{The Twin Functional \texorpdfstring{$\Psi$}{Psi} for Conjecture~E and \texorpdfstring{$\BCW(4)$}{BCW(4)}}
+\label{sec:psi}
+%==============================================================================
+
+To capture Conjecture~E and $\BCW(4)$ with the same modular-substitution closure enjoyed by $\Phi_q$, we introduce the shifted quadratic functional $\Psi$.
+
+\begin{definition}[The shifted functional $\Psi$]
+\label{def:psi}
+For a finite oriented graph $D = (V, E)$ with adjacency matrix $A$, exact second-neighborhood matrix $N_2$, weight vector $w \in \R^V$, and shift $c \in \R$, put $s := (A - A^\top)w$ (the weighted net score vector) and define
+\begin{equation}
+\label{eq:psi-def}
+  \Psi(D, w, c) := 2 w^\top (N_2 - A) w + \sum_{v \in V} (s_v - c)^2 - c^2.
+\end{equation}
+\end{definition}
+
+When $D$ is Eulerian ($A\one = A^\top \one$), we have $s = 0$ at $w = \one$, so $\Psi(D, \one, 0) = 2\sum_v (|\outNN(v)| - \dout(v))$. Thus $\Psi(D, \one, 0) \ge 0$ is equivalent to Conjecture~E for $D$, and implies $\BCW(4)$ on regular $4$-free digraphs exactly as in Theorem~\ref{thm:no-trans-bcw4}(b). Moreover, $\Psi$ satisfies orientation-reversal symmetry $\Psi(D^{\mathrm{rev}}, w, -c) = \Psi(D, w, c)$, links directly to $\Phi_3$ on $3$-free digraphs, and decomposes additively under modular substitution.
+
+\begin{theorem}[$q = 3$ unification identity and exact modular substitution for $\Psi$]
+\label{thm:psi-structure}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{Exact $q = 3$ unification identity.} On every $3$-free digraph $D$ with distance-$\ge 3$ non-edge indicator matrix $R := J - I - A - A^\top - N_2$ and every $w \in \R^V$,
+  \[
+    \Phi_3(D, w, W) = 2w^\top(N_2 - A + R)w + \bigl\|(N_2 - 2A + A^\top + R)w\bigr\|_2^2.
+  \]
+  \item \textbf{Exact modular substitution.} For every oriented graph $D_0$, vertex $x_0 \in V(D_0)$, nonempty oriented graph $H$, signed weight $w$, and shift $c \in \R$,
+  \[
+    \Psi\bigl(D_0[x_0 \leftarrow H], w, c\bigr)
+    = \Psi(D_0, \bar{w}, c) + \Psi\bigl(H,\, w|_H,\, c - s_0(x_0)\bigr),
+  \]
+  where $s_0 := (A_{D_0} - A_{D_0}^\top)\bar{w}$.
+  \item \textbf{Universal shift lift.} Whenever $w \in \R_{\ge 0}^V$ satisfies $w^\top A w \le w^\top N_2 w$, we have $\Psi(D, w, c) \ge 0$ for every $c \in \R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Because $D$ is $3$-free, $J = I + A + A^\top + N_2 + R$, so $(J - 3A)w = w + g$ with $g := (N_2 - 2A + A^\top + R)w$. Expanding $\|w + g\|_2^2 - \|w\|_2^2 = 2 w^\top g + \|g\|_2^2$ and using skew-symmetry $w^\top (A - A^\top) w = 0$ yields $w^\top g = w^\top(N_2 - A + R)w$, proving the identity.
+
+(b) In $D = D_0[x_0 \leftarrow H]$, external vertices $u \neq x_0$ retain $s_D(u) = s_0(u)$, while each internal vertex $a \in U$ has $s_D(a) = s_0(x_0) + s_H(a)$. Adding and subtracting $(s_0(x_0) - c)^2$ splits $\sum_{v \in V(D)}(s_D(v) - c)^2 - c^2$ into the base and fiber score terms, and because $D_0$ is oriented (so no digon passes through $x_0$), a pair $(a, b) \in U^2$ lies in $N_{2,D}$ if and only if it lies in $N_{2,H}$ (inter-fiber $2$-walks returning to $x_0$ cannot exist in an oriented base $D_0$). Meanwhile every cross pair inherits its exact $A$ and $N_2$ status from $D_0$, giving the exact identity.
+
+(c) Since $\sum_{v \in V} w_v s_v = w^\top (A - A^\top) w = 0$ and $w \ge 0$, either $w \equiv 0$ (in which case $s \equiv 0$ and $\sum_v (s_v - c)^2 - c^2 = (|V| - 1)c^2 \ge 0$) or there exist vertices $u_-, u_+$ with $s_{u_-} \le 0 \le s_{u_+}$. Depending on the sign of $c$, either $(s_{u_-} - c)^2 \ge c^2$ or $(s_{u_+} - c)^2 \ge c^2$, so $\sum_v (s_v - c)^2 \ge c^2$. Adding $2w^\top(N_2 - A)w \ge 0$ gives $\Psi(D, w, c) \ge 0$.
+\end{proof}
+
+\subsection{Tournament structure and unconditional positivity classes for \texorpdfstring{$\Psi$}{Psi}}
+
+On a tournament $T$, every non-arc $u \not\to v$ ($u \neq v$) is a reverse arc $v \to u$. Call an arc $u \to v$ of $T$ a \emph{free arc} if it lies on no directed $3$-cycle (equivalently, no $z$ satisfies $v \to z \to u$), and let $F(T)$ denote the set of free arcs of $T$. Because $u \to v$ lies in a directed $3$-cycle if and only if $u \in \outNN(v)$ (equivalently $v \to u$ is absent and $u$ reaches $v$ in two steps in reverse), on any tournament $T$ the matrix $A - N_2$ has symmetric part supported precisely on $F(T)$, yielding the fundamental tournament identity
+\begin{equation}
+\label{eq:tourn-psi}
+  \Psi(T, w, c) = \sum_{v \in V} (s_v - c)^2 - c^2 - 2\sum_{(u, v) \in F(T)} w_u w_v.
+\end{equation}
+Moreover, if $(u, v) \in F(T)$ is a free arc, then $\outN(v) \subseteq \outN(u) \setminus \{v\}$ and $\inN(u) \subseteq \inN(v) \setminus \{u\}$ (any $z \in \outN(v) \cap \inN(u)$ would close the $3$-cycle $u \to v \to z \to u$). For every $w \ge 0$, this forces the \emph{free-arc score separation}
+\begin{equation}
+\label{eq:score-sep}
+  s_u - s_v \ge w_u + w_v.
+\end{equation}
+
+We now assemble the exact positivity theorems established for $\Psi$ across oriented graphs and tournaments.
+
+\begin{theorem}[Unconditional positivity classes for $\Psi$]
+\label{thm:psi-classes}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{Triangle- and diamond-free oriented graphs ($c = 0$).} Let $D$ be an oriented graph with no transitive triangles and at most one directed $2$-path between any ordered pair of vertices (for example, any orientation of a graph of undirected girth $\ge 5$). Then for every $w \in \R_{\ge 0}^V$,
+  \[
+    \Psi(D, w, 0) = \sum_{u \to v} (w_u - w_v)^2 + \sum_{v \in V}\sum_{\substack{y_1, y_2 \in \outN(v) \\ y_1 \neq y_2}} w_{y_1} w_{y_2} + \sum_{v \in V}\sum_{\substack{x_1, x_2 \in \inN(v) \\ x_1 \neq x_2}} w_{x_1} w_{x_2} \ge 0.
+  \]
+  \item \textbf{Transitive and weak-order tournaments (all $c \in \R$).} On the transitive tournament $T_k$ ($0 \to 1 \to \cdots \to k-1$, $k \ge 1$), for every signed $w \in \R^k$ and every $c \in \R$,
+  \[
+    \Psi(T_k, w, c) = \sum_{r=0}^{k-2} \Bigl(\sum_{b > r} w_b - \sum_{a \le r} w_a - c\Bigr)^2 \ge 0.
+  \]
+  Consequently, $\Psi(T, w, c) \ge 0$ for every weak-order tournament (a transitive ordering of nonempty $3$-cycle-covered strong components), all $w \in \R_{\ge 0}^V$, and all $c \in \R$.
+  \item \textbf{$3$-cycle-covered and balanced tournaments (all $c \in \R$).} For every $3$-cycle-covered tournament ($F(T) = \emptyset$), $\Psi(T, w, c) \ge 0$ for all $w \in \R_{\ge 0}^V$ and all $c \in \R$. More strongly, if a tournament $T$ admits a strictly positive balanced weight $w_0 > 0$ with $(A - A^\top)w_0 = 0$ (in particular, every regular tournament), then $F(T) = \emptyset$ automatically and $\Psi(T, x, c) \ge 0$ for every \emph{signed} vector $x \in \R^V$ and every $c \in \R$ (i.e., the extended matrix of $\Psi$ is positive semidefinite).
+  \item \textbf{Free-arc matching tournaments (arbitrary order, all $c \in \R$).} If $T$ is a finite tournament whose free arcs $F(T)$ are pairwise vertex-disjoint (in particular, if $|F(T)| \le 1$), then $\Psi(T, w, c) \ge 0$ for all $w \in \R_{\ge 0}^V$ and all $c \in \R$.
+  \item \textbf{The prime $N$-poset $5$-tournament (all signed $w$, all $c \in \R$).} Let $T_N$ be the unique prime $5$-vertex tournament with $|F(T_N)| = 3$, given by arcs $\{0\to 2,\, 0\to 4,\, 1\to 0,\, 2\to 1,\, 3\to 0,\, 3\to 1,\, 3\to 2,\, 4\to 1,\, 4\to 2,\, 4\to 3\}$ (free-arc poset $3\to 1,\, 3\to 2,\, 4\to 2$). Then $\Psi(T_N, w, c) \ge 0$ for all signed $w \in \R^5$ and all $c \in \R$. Together with Theorem~\ref{thm:psi-structure}(b) and parts (c)--(d), this yields $\Psi(T, w, c) \ge 0$ for every tournament of order $n \le 5$ and all iterated modular compositions thereof.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) The hypotheses imply $A^2 = N_2$ entrywise, so $\sum_v (Aw)_v (A^\top w)_v = w^\top A^2 w = w^\top N_2 w$. Expanding $\sum_v ((Aw)_v - (A^\top w)_v)^2 + 2w^\top(N_2 - A)w$ cancels the cross term $2w^\top N_2 w$ identically, leaving $\sum_v ((Aw)_v^2 + (A^\top w)_v^2) - 2w^\top A w$; separating diagonal from off-diagonal terms in $(Aw)_v^2$ and $(A^\top w)_v^2$ collects $\sum_{u \to v} (w_u^2 + w_v^2 - 2w_u w_v) = \sum_{u \to v} (w_u - w_v)^2$ plus the two nonnegative off-diagonal double sums.
+
+(b) For $T_k$ at $c = 0$, comparing coefficients of $w_a w_b$ reduces the identity to $\sum_{i=0}^{k-1} \operatorname{sgn}(a - i)\operatorname{sgn}(b - i) - \mathbf{1}_{a \neq b} = \sum_{r=0}^{k-2} \chi_r(a)\chi_r(b)$, where $\chi_r(a) = 1$ if $a \le r$ and $-1$ if $a > r$, which follows by induction on $k$. Writing $d_r := \sum_{b > r} w_b - \sum_{a \le r} w_a$, one verifies $\sum_{i=0}^{k-1} s_i = \sum_a (2a - k + 1) w_a = \sum_{r=0}^{k-2} d_r$, so adding $(k - 1)c^2 - 2c\sum_i s_i$ extends the identity verbatim to every $c \in \R$. For a weak-order tournament with components $C_0, \dots, C_{m-1}$ and component sums $\bar{w}_k := \sum_{v \in C_k} w_v$, the free arcs are precisely the inter-component arcs, and each $v \in C_k$ has $s(v) = s_0(k) + s_{\mathrm{int}}(v)$ with $\sum_{v \in C_k} w_v s_{\mathrm{int}}(v) = 0$. Hence inside each $C_k$ there exists $u \in C_k$ whose internal score $s_{\mathrm{int}}(u)$ has the same sign as $s_0(k) - c$ (or $w|_{C_k} \equiv 0$, where $s_{\mathrm{int}} \equiv 0$), giving $\sum_{v \in C_k} (s_0(k) + s_{\mathrm{int}}(v) - c)^2 \ge (s_0(k) - c)^2$. Summing over $k$ yields $\Psi(T, w, c) \ge \Psi(T_m, \bar{w}, c) \ge 0$.
+
+(c) If $F(T) = \emptyset$, then $w^\top (N_2 - A) w = 0$ by~\eqref{eq:tourn-psi}, so Theorem~\ref{thm:psi-structure}(c) gives $\Psi(T, w, c) \ge 0$ for all $w \ge 0$ and $c \in \R$. Now suppose $T$ admits $w_0 > 0$ with $s_0 = (A - A^\top)w_0 = 0$. If $T$ had a free arc $(u, v) \in F(T)$, then~\eqref{eq:score-sep} would force $0 = s_0(u) - s_0(v) \ge w_0(u) + w_0(v) > 0$, impossible. Hence $F(T) = \emptyset$, and $\Psi(T, x, c) = \sum_{v \in V} (s_v - c)^2 - c^2$ for every signed $x \in \R^V$. Writing $K = A - A^\top$, we have $w_0^\top s = w_0^\top K x = -(K w_0)^\top x = 0$. Put $W_0 = \sum_u w_0(u)$, $S_{2,0} = \sum_u w_0(u)^2$, and $a_u := 1 - (W_0 / S_{2,0}) w_0(u)$. Then $\sum_u a_u s_u = \sum_u s_u$ (since $w_0^\top s = 0$) and $\|a\|_2^2 = n - W_0^2 / S_{2,0} \le n - 1$ (since $S_{2,0} \le W_0^2$ for $w_0 > 0$). By Cauchy--Schwarz, for $n \ge 2$,
+\[
+  \Bigl(\sum_{u \in V} s_u\Bigr)^2 = \Bigl(\sum_{u \in V} a_u s_u\Bigr)^2 \le \|a\|_2^2 \|s\|_2^2 \le (n - 1)\|s\|_2^2.
+\]
+Hence the quadratic in $c$,
+\[
+  \Psi(T, x, c) = (n - 1)c^2 - 2\Bigl(\sum_{u \in V} s_u\Bigr) c + \|s\|_2^2,
+\]
+has discriminant $4\bigl((\sum_u s_u)^2 - (n-1)\|s\|_2^2\bigr) \le 0$ and leading coefficient $n - 1 > 0$, so $\Psi(T, x, c) \ge 0$ for all $x \in \R^V$ and $c \in \R$. (The case $n = 1$ is trivial since $s = 0$.)
+
+(d) By orientation-reversal symmetry $\Psi(T^{\mathrm{rev}}, w, -c) = \Psi(T, w, c)$, assume $c \ge 0$. Let $M = F(T)$ be the matching of free arcs and $U = \bigcup_{(u,v) \in M} \{u, v\}$. By~\eqref{eq:tourn-psi},
+\[
+  \Psi(T, w, c) = \sum_{z \notin U} (s_z - c)^2 + \sum_{(u, v) \in M} p(u, v) - c^2,
+  \qquad p(u, v) := (s_u - c)^2 + (s_v - c)^2 - 2w_u w_v.
+\]
+For every pair $(u, v) \in M$,~\eqref{eq:score-sep} gives $(s_u - s_v)^2 \ge (w_u + w_v)^2 \ge 4 w_u w_v$, so
+\[
+  p(u, v) = \frac{1}{2}\Bigl((s_u + s_v - 2c)^2 + (s_u - s_v)^2 - 4 w_u w_v\Bigr) \ge 0.
+\]
+Thus it suffices to find either one $z \notin U$ with $(s_z - c)^2 \ge c^2$ or one pair $(u, v) \in M$ with $p(u, v) \ge c^2$.
+\begin{itemize}[nosep,leftmargin=1.8em]
+  \item If some $z \notin U$ has $s_z \le 0$, then $(s_z - c)^2 \ge c^2$ (since $c \ge 0$).
+  \item If some $(u, v) \in M$ has $s_u + s_v \le 0$, then $(s_u + s_v - 2c)^2 \ge 4c^2$, so $p(u, v) - c^2 = \frac{1}{2}((s_u + s_v - 2c)^2 - 2c^2 + (s_u - s_v)^2 - 4w_u w_v) \ge 0$.
+  \item Suppose $s_z > 0$ for all $z \notin U$ and $s_u + s_v > 0$ for all $(u, v) \in M$. If some pair has $s_v \le 0$ and $w_u w_v = 0$, then $p(u, v) = (s_u - c)^2 + (s_v - c)^2 \ge c^2$. If some pair has $w_u, w_v > 0$ and $w_u s_u + w_v s_v \le 0$, set $t := -s_v > 0$. Then $s_u > t > 0$, $s_u + t = s_u - s_v \ge w_u + w_v$, and $w_u s_u \le w_v t$ (whence $w_u < w_v$, so $w_v s_u > w_u t$). The exact factorization
+  \[
+    s_u t(w_u + w_v)^2 - w_u w_v(s_u + t)^2 = (w_v t - w_u s_u)(w_v s_u - w_u t) \ge 0
+  \]
+  gives $s_u t \ge w_u w_v$, and hence
+  \[
+    p(u, v) - c^2 = (s_u + s_v - c)^2 + 2(s_u t - w_u w_v) \ge 0.
+  \]
+  \item If none of these cases occurs, then every term in $0 = \sum_z w_z s_z + \sum_{(u,v)\in M}(w_u s_u + w_v s_v)$ is nonnegative, forcing $w \equiv 0$, whence $s \equiv 0$, contradicting $s_z > 0$ or $s_u + s_v > 0$.
+\end{itemize}
+
+(e) Direct expansion of~\eqref{eq:tourn-psi} on $T_N$ yields the exact rational $LDL^\top$ sum-of-squares identity
+\begin{align*}
+  \Psi(T_N, w, c)
+  &= 4\Bigl(w_0 - \tfrac{1}{4}w_1 - \tfrac{1}{4}w_2 - \tfrac{1}{4}w_3 - \tfrac{1}{4}w_4\Bigr)^2
+   + \tfrac{15}{4}\Bigl(-\tfrac{8}{15}c + w_1 + \tfrac{1}{5}w_2 - \tfrac{1}{15}w_3 - \tfrac{13}{15}w_4\Bigr)^2 \\
+  &\quad + \tfrac{18}{5}\Bigl(-\tfrac{4}{9}c + w_2 - \tfrac{1}{18}w_3 + \tfrac{1}{9}w_4\Bigr)^2
+   + \tfrac{67}{18}\Bigl(\tfrac{32}{67}c + w_3 + \tfrac{10}{67}w_4\Bigr)^2 \\
+  &\quad + \tfrac{54}{67}\Bigl(\tfrac{2}{9}c + w_4\Bigr)^2
+   + \tfrac{4}{3}c^2 \ge 0. \qedhere
+\end{align*}
+\end{proof}
+
+%==============================================================================
+\section{The Open Frontier and Geometric Obstructions}
+\label{sec:frontier}
+%==============================================================================
+
+The reductions proved in Sections~\ref{sec:structure}--\ref{sec:psi} distill full Conjecture~\ref{conj:CH} and $\BCW(4)$ into three sharp, concrete open problems.
+
+\begin{conjecture}[Absence of strict all-radius subset growth]
+\label{conj:strict-growth}
+For every $q \ge 3$, there is no finite $q$-free, short-return-complete digraph $D$ with positive in-degree such that every nonempty proper subset $S \subsetneq V(D)$ satisfies
+\[
+  (q - 1)|S| + |B_{q-1}(\outN(S))| < q|\outN(S)|.
+\]
+\end{conjecture}
+
+By Theorem~\ref{thm:blowup-window}, Conjecture~\ref{conj:strict-growth} implies Conjecture~\ref{conj:CH} for all $q \ge 3$ and $r \ge 1$. Moreover, asymmetric $(1, q-1)$ matrix pruning already forces a nonempty proper subset $S$ with $0 < d \le g < (q - 1)d$ (where $d = |\outN(S)| - |S|$ and $g = |B_{q-1}(\outN(S))| - |\outN(S)|$); closing the conjecture requires extracting a single witness with $g \ge (q - 1)d$ (at $q = 3$, $g \ge 2d$).
+
+\begin{conjecture}[Copositivity and $\SPN$ decompositions of $\Phi_q$]
+\label{conj:phi}
+For every $q \ge 2$ and every $q$-free digraph $D$ of order $n \ge 2$:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \emph{(All-shift copositivity.)} $\Phi_q(D, w, t) \ge 0$ for all $w \in \R_{\ge 0}^V$ and all $t \in \R$ (equivalently, $\widetilde{M}_{\Phi_q}(D)$ from Proposition~\ref{prop:phi-mSub-unif} is copositive).
+  \item \emph{($\SPN$ strengthenings.)} $M_{\Phi_q}(D) = (J - qA)^\top(J - qA) - I \in \PSD^n + \R_{\ge 0}^{n \times n}$ (equivalently $\Phi_q^{\mathrm{vec}}(D, v) \ge 0$ on the $t = W$ slice); and even more strongly, $\widetilde{M}_{\Phi_q}(D) \in \PSD^n + \R_{\ge 0}^{n \times n}$.
+\end{enumerate}
+\end{conjecture}
+
+By Proposition~\ref{prop:phi-bridge}, part~(a) and even the $t = W$ slice $M_{\Phi_q}(D) \in \SPN$ in~(b) (via source padding) each imply Conjecture~\ref{conj:CH} for all $q \ge 2$ and $r \ge 1$. Note that for a fixed graph $D$, $M_{\Phi_q}(D) \in \SPN$ governs only the $t = W$ slice and does not imply~(a) graph-by-graph (for instance, the non-$3$-free tournament $C_5(1, 2)$ at $q = 3$ has $M_{\Phi_3} \succeq 0$ yet $\Phi_3(\one, 6) = -16 < 0$), whereas $\widetilde{M}_{\Phi_q}(D) \in \SPN$ implies both~(a) and $M_{\Phi_q}(D) \in \SPN$ by~\eqref{eq:phi-min-t}. Both~(a) and $M_{\Phi_q} \in \SPN$ hold unconditionally at $q = 2$ (Corollary~\ref{cor:phi2-and-conjE}(a) and Theorem~\ref{thm:vector-PA}(a)), on every digraph with a sink (Corollary~\ref{cor:sink-closure}), and on every interval circulant $C_n(1, \dots, r)$ with $n \ge qr + 1$ (Theorem~\ref{thm:vector-PA}(d)). By Theorem~\ref{thm:phi-reductions}, a minimal counterexample to~(a) must be prime, strongly connected, and strictly supported.
+
+\begin{remark}[Spectral-rigidity test and computational status of Conjecture~\ref{conj:phi}]
+Theorem~\ref{thm:rigidity} turns Conjecture~\ref{conj:phi} into a purely combinatorial and spectral falsification test: any $r$-out-regular $q$-free digraph on $n = qr + 1$ vertices that either fails to be $r$-in-regular or has a vector $x \perp \one$ with $\|Ax\|_2 < \|x\|_2 / q$ refutes Conjecture~\ref{conj:phi} (and even its clipped version) outright. Exhaustive computations confirm $\Phi_3 \ge 0$ on all strongly connected $3$-free digraphs through $n \le 8$ ($331{,}886$ graphs at $n = 8$, with exact zeros only at $C_4$, $C_7(1,2)$, and $C_4[C_4]$), $\Phi_4 \ge 0$ through $n \le 8$, and the nonexistence of non-diregular extremal $q$-free digraphs on $qr + 1$ vertices for $(q, r) \in \{(3,2), (4,2), (3,3), (5,2), (4,3), (3,4), (3,5), (4,4), (5,3)\}$.
+\end{remark}
+
+\begin{conjecture}[Copositivity of $\Psi$]
+\label{conj:psi}
+For every finite oriented graph $D$, every $w \in \R_{\ge 0}^V$, and every $c \in \R$,
+\[
+  \Psi(D, w, c) = 2w^\top(N_2 - A)w + \sum_{v \in V}(s_v - c)^2 - c^2 \ge 0.
+\]
+\end{conjecture}
+
+By Section~\ref{sec:psi}, Conjecture~\ref{conj:psi} implies both Conjecture~E and $\BCW(4)$ (and by Theorem~\ref{thm:psi-structure}(b) reduces to prime oriented graphs).
+
+\begin{remark}[Sharp $\SPN$ boundary for $\Psi$ versus tournaments and $3$-free graphs]
+Exhaustive verification confirms Conjecture~\ref{conj:psi} on all tournaments through $n \le 10$ ($9.7 \times 10^6$ tournaments at $n = 10$) and all strongly connected oriented graphs through $n \le 7$ ($611{,}528$ graphs at $n = 7$). However, the geometry of the cone separates tournaments from general oriented graphs: while $M_\Psi(T) \in \SPN$ holds for every tournament through $n \le 9$ (and all $2.5 \times 10^5$ sampled at $n = 10$), there exist eight prime $7$-vertex oriented graphs containing induced directed triangles (for instance, graph6 \texttt{\&FJ@\_m?QXo?}) for which $\Psi(D, w, 0)$ is exactly copositive yet $M_\Psi(D) \notin \PSD^7 + \R_{\ge 0}^{7 \times 7}$, witnessed by explicit rational doubly nonnegative matrices $X$ with $\langle M_\Psi(D), X \rangle < 0$. In each case the boundary zero sits at uniform weight $1/3$ on an induced directed triangle, reproducing the Horn-matrix mechanism~\cite{Diananda62,Parrilo00}. Consequently, any proof of Conjecture~\ref{conj:psi} for arbitrary oriented graphs must go beyond first-order $\SPN$ decompositions (for example, to higher Parrilo SOS levels), whereas $\SPN$ remains viable for $\Psi$ on tournaments, for $\Psi$ on $3$-free (hence $4$-free, $\BCW(4)$-relevant) oriented graphs, and for $M_{\Phi_q}$ and $\widetilde{M}_{\Phi_q}$ on $q$-free digraphs.
+\end{remark}
+
+%==============================================================================
+\newpage
+\appendix
+\section{Formal Verification Index}
+\label{app:lean}
+%==============================================================================
+
+All results in Sections~\ref{sec:structure}--\ref{sec:psi} are verified in Lean~4.35.0 inside \texttt{DirectCHCapstone.lean}~\cite{Repo}, with zero \texttt{sorry}, zero warnings under \texttt{-DwarningAsError=true}, and axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}. Table~\ref{tab:lean-map} maps each result in this paper to its formal identifier.
+
+{\scriptsize
+\renewcommand{\arraystretch}{1.06}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.70\textwidth}@{}}
+\caption{Correspondence between paper results and verified Lean~4 declarations in \texttt{DirectCHCapstone.lean}.}\label{tab:lean-map}\\
+\toprule
+\textbf{Paper result} & \textbf{Lean~4 declaration} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Paper result} & \textbf{Lean~4 declaration} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lemma~\ref{lem:src-partition} & \texttt{neighborhood\_eq\_erase\_of\_shortReturnComplete}, \texttt{neighborhood\_card\_eq} \\
+Lemma~\ref{lem:orbit-cycle} & \texttt{exists\_orbit\_cycle\_of\_not\_indepTriple}, \texttt{orbit\_head\_bound} \\
+Theorem~\ref{thm:weighted-equiv}(a) & \texttt{oneSided\_integer\_of\_not\_indepTriple} \\
+Theorem~\ref{thm:weighted-equiv}(b) & \texttt{literal\_CH\_iff\_oneSided\_integer}, \texttt{literal\_CH\_iff\_strong\_indepTriple\_completed} \\
+Theorem~\ref{thm:anatomy}(i)--(iii) & \texttt{proper\_deficiency\_bound}, \texttt{order\_pinched}, \texttt{strongly\_connected\_trim} \\
+Theorem~\ref{thm:anatomy}(iv) & \texttt{nonedge\_vertex\_connectivity} \\
+Theorem~\ref{thm:anatomy}(v)--(vi) & \texttt{complete\_exterior\_all\_q}, \texttt{exists\_localized\_anchor} \\
+Theorem~\ref{thm:anatomy}(vii)--(viii) & \texttt{three\_bank\_outdeg\_cut}, \texttt{high\_pivot\_outN\_deficit\_at\_three} \\
+Remark~\ref{rem:trim} & \texttt{shortReturnTrim\_lipschitz}, \texttt{shortReturnTrim\_paired\_iff}, \texttt{DirectCHObstruction.no\_proper\_module}, \texttt{full\_ch\_of\_mSubFracCopos} \\
+Proposition~\ref{prop:even-doubling} & \texttt{weighted\_kBall\_doubling\_even}, \texttt{ch3\_of\_minOut\_minIn\_snc}, \texttt{exists\_low\_seymour\_vertex\_q3}, \texttt{false\_of\_eulerian\_q3} \\
+Theorem~\ref{thm:asym-pruning} & \texttt{asym\_pruning}, \texttt{exists\_asymBall\_nonpos\_growth\_of\_isQFree}, \texttt{mixed\_ball\_images\_commute}, \texttt{exists\_smallBall\_nonpos\_growth\_of\_isQFree} \\
+Theorem~\ref{thm:blowup-window}(a) & \texttt{least\_completed\_blowup\_growth}, \texttt{literal\_CH\_of\_no\_maximal\_strictBallSubsetGrowth} \\
+Theorem~\ref{thm:blowup-window}(b) & \texttt{neighbor\_slots\_match\_iff\_of\_proper\_hall} \\
+Theorem~\ref{thm:blowup-window}(c) & \texttt{StrictBallSubsetGrowth.card\_lt\_image}, \texttt{exists\_mixed\_growth\_window} \\
+Theorem~\ref{thm:no-trans-bcw4} & \texttt{conjectureE\_of\_no\_transitive\_triangle\_eulerian}, \texttt{bcw\_q4\_of\_no\_transitive\_triangle}, \texttt{normUsqShift\_q3\_of\_no\_transitive\_triangle\_eulerian}, \texttt{mquadShift\_of\_no\_transitive\_triangle\_eulerian} \\
+Theorem~\ref{thm:no-trans-ch3} & \texttt{sullivan2\_beta1\_outRegular\_no\_transitive\_triangle}, \texttt{sullivan2\_beta2\_outRegular\_no\_transitive\_triangle}, \texttt{sullivan2\_outRegular\_no\_transitive\_triangle}, \texttt{ch3\_outRegular\_no\_transitive\_triangle} \\
+Theorem~\ref{thm:cayley-prime} & \texttt{abelian\_cayley\_hall\_prime}, \texttt{abelian\_cayley\_CH\_allq\_prime} \\
+Proposition~\ref{prop:phi-mSub-unif} & \texttt{normUsqShift\_eq\_mSubMatForm\_add\_sq}, \texttt{mSubMatForm\_le\_normUsqShift} \\
+Proposition~\ref{prop:phi-bridge} & \texttt{LeastLiteralCHCounterexample.false\_of\_normUsqShift}, \texttt{false\_of\_posNormUsq}, \texttt{literal\_CH\_of\_normUsq\_at\_W}, \texttt{literal\_CH\_of\_vectorNormUsq} \\
+Theorem~\ref{thm:phi-reductions}, Cor.~\ref{cor:sink-closure} & \texttt{normUsqShift\_subst\_eq}, \texttt{normUsqShift\_support\_monotone}, \texttt{normUsqShift\_outClosed\_ge}, \texttt{normUsqShift\_of\_sink}, \texttt{vectorNormUsq\_of\_sink} \\
+Theorem~\ref{thm:density-window} & \texttt{normUsqShift\_of\_weighted\_arc\_le} \\
+Corollary~\ref{cor:phi2-and-conjE} & \texttt{normUsqShift\_q2\_nonneg}, \texttt{normUsqShift\_q3\_of\_weighted\_conjE} \\
+Theorem~\ref{thm:rigidity} & \texttt{posNormUsq\_extremal\_diregular}, \texttt{normUsqShift\_extremal\_diregular}, \texttt{posNormUsq\_extremal\_spectral\_gap}, \texttt{normUsqShift\_extremal\_spectral\_gap}, \texttt{normUsqShift\_of\_diregular\_spectral\_gap} \\
+Theorem~\ref{thm:circulants-cycles} & \texttt{normUsqShift\_of\_partition\_perm\_cover}, \texttt{normUsqShift\_tightCirculant}, \texttt{normUsqShift\_cycle\_ge} \\
+Theorem~\ref{thm:vector-PA}(a)--(b) & \texttt{vectorNormUsq\_q2\_nonneg}, \texttt{vectorNormUsq\_of\_contraction} \\
+Theorem~\ref{thm:vector-PA}(c) & \texttt{subDoublyStochastic\_isContraction}, \texttt{vectorNormUsq\_of\_doublyStochastic\_PA}, \texttt{normUsqShift\_of\_doublyStochastic\_PA} \\
+Theorem~\ref{thm:vector-PA}(d) & \texttt{vectorNormUsq\_intervalCirculant}, \texttt{normUsqShift\_intervalCirculant} \\
+Theorem~\ref{thm:psi-structure} & \texttt{normUsq\_q3\_eq\_mquad\_decomposition}, \texttt{mquadShift\_subst\_eq}, \texttt{mquadShift\_of\_conjectureE\_nonneg} \\
+Theorem~\ref{thm:psi-classes}(a)--(b) & \texttt{Mquad\_of\_no\_triangle\_diamond}, \texttt{mquadShift\_transitive\_tournament}, \texttt{mquadShift\_weak\_order\_tournament} \\
+Theorem~\ref{thm:psi-classes}(c) & \texttt{mquadShift\_of\_threeCycleCovered\_tournament}, \texttt{mquadShift\_of\_balanced\_tournament\_signed} \\
+Theorem~\ref{thm:psi-classes}(d) & \texttt{mquadShift\_tournament\_of\_freeArc\_matching}, \texttt{mquadShift\_tournament\_of\_atMostOne\_freeArc} \\
+Theorem~\ref{thm:psi-classes}(e) & \texttt{mquadShift\_prime\_Nposet\_five} \\
+\end{longtable}
+}
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{BCW70}
+M.~Behzad, G.~Chartrand, and C.~E.~Wall,
+\emph{On minimal regular digraphs with given girth},
+Fund.\ Math.\ \textbf{69} (1970), 227--231.
+
+\bibitem{BCCT26}
+R.~Bourneuf, P.~Charbit, L.~Coulomb, and S.~Thomass\'e,
+\emph{A short proof of Seymour's second neighborhood conjecture},
+arXiv:2611.32872 (2026).
+
+\bibitem{CH78}
+L.~Caccetta and R.~H\"aggkvist,
+\emph{On minimal digraphs with given girth},
+in Proceedings of the Ninth Southeastern Conference on Combinatorics, Graph Theory, and Computing (Boca Raton, Fla., 1978), Congressus Numerantium XXI, Utilitas Math., Winnipeg, 1978, pp.~181--187.
+
+\bibitem{CSS08}
+M.~Chudnovsky, P.~Seymour, and B.~D.~Sullivan,
+\emph{Cycles in dense digraphs},
+Combinatorica \textbf{28} (2008), no.~1, 1--18.
+
+\bibitem{Diananda62}
+P.~H.~Diananda,
+\emph{On non-negative forms in real variables some or all of which are non-negative},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{58} (1962), 17--25.
+
+\bibitem{Hamidoune07}
+Y.~O.~Hamidoune,
+\emph{On iterated image size for point-symmetric relations},
+arXiv:0704.0459 (2007).
+
+\bibitem{HKN17}
+J.~Hladk\'y, D.~Kr\'al', and S.~Norin,
+\emph{Counting flags in triangle-free digraphs},
+Combinatorica \textbf{37} (2017), no.~1, 49--76.
+
+\bibitem{SNC26}
+OpenAI,
+\emph{A proof of Seymour's second-neighborhood conjecture},
+preprint, September 2026.
+
+\bibitem{Parrilo00}
+P.~A.~Parrilo,
+\emph{Structured semidefinite programs and semialgebraic geometry methods in robustness and optimization},
+Ph.D.\ thesis, California Institute of Technology, 2000.
+
+\bibitem{Shen98}
+J.~Shen,
+\emph{Directed triangles in digraphs},
+J.~Combin.\ Theory Ser.~B \textbf{74} (1998), no.~2, 405--407.
+
+\bibitem{Shen02}
+J.~Shen,
+\emph{On the Caccetta--H\"aggkvist conjecture},
+Graphs Combin.\ \textbf{18} (2002), no.~3, 645--654.
+
+\bibitem{Sullivan06}
+B.~D.~Sullivan,
+\emph{A summary of problems and results related to the Caccetta--H\"aggkvist conjecture},
+arXiv:math/0605646 (2006).
+
+\bibitem{Repo}
+\texttt{brielms/caccetta-haggkvist-lean},
+Lean~4 formalization of the direct capstone theorems (\path{checkpoints/direct_capstone/DirectCHCapstone.lean}), 2026.
+
+\end{thebibliography}
+
+\end{document}
