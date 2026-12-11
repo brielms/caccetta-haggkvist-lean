@@ -101,7 +101,8 @@ private lemma explore (D : V → V → Prop) (root : V) (T U : Finset V)
   obtain ⟨k, hk, w⟩ := reach u hu' hmem
   exact add hy hk (hasWalk_append w (show hasWalk D 1 u y from ⟨y, h, rfl⟩))
 
-private lemma reachable_sink (hf : IsQFree D q) (root : V) (S : Finset V)
+/-- Reach a sink of a small set by walks from an exterior vertex. -/
+lemma reachable_sink (hf : IsQFree D q) (root : V) (S : Finset V)
     (hs : S.card ≤ q) (start : ∃ u ∈ S, D root u) :
     ∃ z ∈ S, (∃ d ≤ S.card, hasWalk D d root z) ∧ ∀ y ∈ S, ¬ D z y := by
   classical
@@ -125,20 +126,64 @@ between two exterior contacts. -/
 private def jump (D : V → V → Prop) (q : ℕ) (f : ℕ → V) (x y : V) : Prop :=
   D x y ∨ ∃ i ≤ q, D x (f (i + 1)) ∧ D (f i) y
 
-private lemma closed_region (hf : IsQFree D q)
+/-- Start the search with all of S at distance one. Each added vertex
+increases the maximum distance by at most one. Only the last vertex
+can attain the final bound if the search has advanced beyond S. -/
+private lemma seeded_explore (E : V → V → Prop) (root : V) (B S : Finset V)
+    (hs : S ⊆ B) (hsr : ∀ u ∈ S, E root u) :
+    ∃ U : Finset V, S ⊆ U ∧ U ⊆ B ∧
+      (∀ u ∈ U, ∀ y ∈ B, E u y → y ∈ U) ∧
+      (∀ u ∈ U, ∃ d, d + S.card ≤ U.card + 1 ∧ hasWalk E d root u) ∧
+      (S.card < U.card → ∃ last, ∀ u ∈ U, u ≠ last →
+        ∃ d, d + S.card ≤ U.card ∧ hasWalk E d root u) := by
+  classical
+  let ok (U : Finset V) := S ⊆ U ∧
+    (∀ u ∈ U, ∃ d, d + S.card ≤ U.card + 1 ∧ hasWalk E d root u) ∧
+    (S.card < U.card → ∃ last, ∀ u ∈ U, u ≠ last →
+      ∃ d, d + S.card ≤ U.card ∧ hasWalk E d root u)
+  let K := B.powerset.filter ok
+  have he : S ∈ K := mem_filter.mpr ⟨mem_powerset.mpr hs, Subset.rfl,
+    (fun u h => ⟨1, by omega, u, hsr u h, rfl⟩), fun h => (lt_irrefl _ h).elim⟩
+  obtain ⟨U, hu, hmax⟩ := exists_max_image K Finset.card ⟨S, he⟩
+  obtain ⟨sub, su, reach, last⟩ := mem_filter.mp hu
+  refine ⟨U, su, mem_powerset.mp sub, ?_, reach, last⟩
+  intro u huu y hy huy
+  by_contra hn
+  have size := card_insert_of_notMem hn
+  have hm : insert y U ∈ K := by
+    refine mem_filter.mpr ⟨mem_powerset.mpr (insert_subset hy (mem_powerset.mp sub)),
+      su.trans (subset_insert _ _), ?_, ?_⟩
+    · intro x hx
+      rcases mem_insert.mp hx with rfl | h
+      · obtain ⟨d, hd, w⟩ := reach u huu
+        exact ⟨d + 1, by omega, hasWalk_append w (show hasWalk E 1 _ _ from ⟨_, huy, rfl⟩)⟩
+      obtain ⟨d, hd, w⟩ := reach x h
+      exact ⟨d, by omega, w⟩
+    · intro _
+      refine ⟨y, fun x hx hne => ?_⟩
+      obtain ⟨d, hd, w⟩ := reach x ((mem_insert.mp hx).resolve_left hne)
+      exact ⟨d, by omega, w⟩
+  have := hmax _ hm
+  omega
+
+private lemma many_seeds (hf : IsQFree D q)
     (sep : ∀ x y, x ≠ y → ∃ z, D x z ∧ ¬ D y z)
     (f : ℕ → V) (step : ∀ i < q + 1, D (f i) (f (i + 1))) (wrap : f (q + 1) = f 0)
     (T : Finset V) (off : ∀ i ≤ q, f i ∉ T)
     (cover : ∀ x, x ∉ T → ∃ j ≤ q, x = f (j + 1))
     (B : Finset V) (hbt : B ⊆ T) (hb : B.card ≤ q)
     (cl : ∀ x ∈ B, ∀ y ∈ T, jump D q f x y → y ∈ B)
-    {a : ℕ} (ha : a ≤ q) (start : ∃ x ∈ B, D (f a) x) :
-    ∃ U : Finset V, U ⊆ B ∧ q < a + 2 * U.card ∧
+    {a : ℕ} (ha : a ≤ q) (S : Finset V) (hs : S ⊆ B) (hne : S.Nonempty)
+    (hr : ∀ u ∈ S, D (f a) u) :
+    ∃ U : Finset V, U ⊆ B ∧ q + S.card ≤ a + 2 * U.card ∧
       (∀ u ∈ U, ∀ y ∈ T, jump D q f u y → y ∈ U) ∧
-      ∀ u ∈ U, ∀ j ≤ q, D u (f (j + 1)) → j ≤ a + U.card := by
+      (∀ u ∈ U, ∀ j ≤ q, D u (f (j + 1)) → j + S.card ≤ a + U.card + 1) ∧
+      (S.card < U.card → ∃ last, ∀ u ∈ U, u ≠ last →
+        ∀ j ≤ q, D u (f (j + 1)) → j + S.card ≤ a + U.card) := by
   classical
   let E := fun x y => y ∈ B ∧ jump D q f x y
-  obtain ⟨U, _, sub, base, closed, reach⟩ := explore E (f a) B ∅ (empty_subset _) (by simp)
+  obtain ⟨U, base, sub, closed, reach, last⟩ := seeded_explore E (f a) B S hs
+    (fun u hu => ⟨hs hu, Or.inl (hr u hu)⟩)
   have hut := sub.trans hbt
   have close (u : V) (hu : u ∈ U) (y : V) (hy : y ∈ T) (e : jump D q f u y) : y ∈ U := by
     have h := cl u (sub hu) y hy e
@@ -164,12 +209,25 @@ private lemma closed_region (hf : IsQFree D q)
         (show hasWalk D 1 x (f (j + 1)) from ⟨_, hxj, rfl⟩)
       have := (exit_bounds hf step wrap hi hj hwalk).1
       exact ⟨j, hj, 1, by omega, z, hjz, rfl⟩
-  have bound (u : V) (hu : u ∈ U) (j : ℕ) (hj : j ≤ q) (e : D u (f (j + 1))) :
-      j ≤ a + U.card := by
-    obtain ⟨d, hd, w⟩ := reach u hu (notMem_empty _)
+  have distance (u : V) (d : ℕ) (w : hasWalk E d (f a) u)
+      (j : ℕ) (hj : j ≤ q) (e : D u (f (j + 1))) : j ≤ a + d := by
     obtain ⟨i, hi, k, hk, hw⟩ := follow d (f a) u a w ⟨a, ha, 0, by omega, rfl⟩
     have hwalk := hasWalk_append hw (show hasWalk D 1 u (f (j + 1)) from ⟨_, e, rfl⟩)
     have := (exit_bounds hf step wrap hi hj hwalk).1
+    omega
+  have bound (u : V) (hu : u ∈ U) (j : ℕ) (hj : j ≤ q) (e : D u (f (j + 1))) :
+      j + S.card ≤ a + U.card + 1 := by
+    obtain ⟨d, hd, w⟩ := reach u hu
+    have := distance u d w j hj e
+    omega
+  refine ⟨U, sub, ?_, close, bound, ?_⟩
+  swap
+  ·
+    intro gt
+    obtain ⟨z, hz⟩ := last gt
+    refine ⟨z, fun u hu hne j hj e => ?_⟩
+    obtain ⟨d, hd, w⟩ := hz u hu hne
+    have := distance u d w j hj e
     omega
   have exit (i : ℕ) (hi : i ≤ q) (hit : ∃ x ∈ U, D (f i) x) (hsmall : i + U.card ≤ q) :
       ∃ j ≤ q, i < j ∧ ∃ z ∈ U, D z (f (j + 1)) := by
@@ -183,10 +241,11 @@ private lemma closed_region (hf : IsQFree D q)
     have le := (exit_bounds hf step wrap hi hj hw').2 (by omega)
     have ne : j ≠ i := by intro h; rw [h] at hny; exact hny (step i (by omega))
     exact ⟨j, hj, by omega, z, hz, hzy⟩
-  refine ⟨U, sub, ?_, close, bound⟩
   by_contra! small
-  obtain ⟨x, hx, hax⟩ := start
-  have hxU := base x hx ⟨hx, Or.inl hax⟩
+  obtain ⟨x, hx⟩ := hne
+  have hax := hr x hx
+  have hxU := base hx
+  have := card_le_card base
   obtain ⟨b, hb', _, eb⟩ := exit a ha ⟨x, hxU, hax⟩ (by omega)
   let J := (range (q + 1)).filter (fun j => ∃ z ∈ U, D z (f (j + 1)))
   have bj : b ∈ J := mem_filter.mpr ⟨mem_range.mpr (by omega), eb⟩
@@ -207,6 +266,23 @@ private lemma closed_region (hf : IsQFree D q)
   have hyU := close u hu y hy (Or.inr ⟨i, hi', e, hiy⟩)
   obtain ⟨j, hj, hij, ej⟩ := exit i hi' ⟨y, hyU, hiy⟩ (by omega)
   exact hij.not_ge (top j (mem_filter.mpr ⟨mem_range.mpr (by omega), ej⟩))
+
+private lemma closed_region (hf : IsQFree D q)
+    (sep : ∀ x y, x ≠ y → ∃ z, D x z ∧ ¬ D y z)
+    (f : ℕ → V) (step : ∀ i < q + 1, D (f i) (f (i + 1))) (wrap : f (q + 1) = f 0)
+    (T : Finset V) (off : ∀ i ≤ q, f i ∉ T)
+    (cover : ∀ x, x ∉ T → ∃ j ≤ q, x = f (j + 1))
+    (B : Finset V) (hbt : B ⊆ T) (hb : B.card ≤ q)
+    (cl : ∀ x ∈ B, ∀ y ∈ T, jump D q f x y → y ∈ B)
+    {a : ℕ} (ha : a ≤ q) (start : ∃ x ∈ B, D (f a) x) :
+    ∃ U : Finset V, U ⊆ B ∧ q < a + 2 * U.card ∧
+      (∀ u ∈ U, ∀ y ∈ T, jump D q f u y → y ∈ U) ∧
+      ∀ u ∈ U, ∀ j ≤ q, D u (f (j + 1)) → j ≤ a + U.card := by
+  obtain ⟨u, hu, he⟩ := start
+  obtain ⟨U, sub, big, close, bound, _⟩ := many_seeds hf sep f step wrap T off cover B
+    hbt hb cl ha {u} (singleton_subset_iff.mpr hu) (singleton_nonempty u) (by simpa)
+  simp only [card_singleton] at big bound
+  exact ⟨U, sub, by omega, close, fun x hx j hj e => by have := bound x hx j hj e; omega⟩
 
 /-- A forward region and a reverse region cannot be disjoint when
 their two starting positions are too close. The reverse seed enters
@@ -263,6 +339,71 @@ theorem contact_gap (hf : IsQFree D q)
   have := card_le_card hw
   omega
 
+/-- At exterior size q, a branch with a + 1 exterior successors
+at position a forces every exterior vertex to be reached. Unless all
+vertices are already initial successors, there is only one possible
+exterior predecessor of the initial cycle vertex. -/
+theorem seed_limit (hf : IsQFree D q)
+    (sep : ∀ x y, x ≠ y → ∃ z, D x z ∧ ¬ D y z)
+    (rev : ∀ x y, x ≠ y → ∃ z, D z x ∧ ¬ D z y)
+    (f : ℕ → V) (step : ∀ i < q + 1, D (f i) (f (i + 1))) (wrap : f (q + 1) = f 0)
+    (T : Finset V) (off : ∀ i ≤ q, f i ∉ T)
+    (cover : ∀ x, x ∉ T → ∃ j ≤ q, x = f (j + 1))
+    (ht : T.card = q) {a : ℕ} (ha : a ≤ q) (S : Finset V)
+    (hs : S ⊆ T) (hr : ∀ x ∈ S, D (f a) x) (hbig : a + 1 ≤ S.card)
+    (last : ∃ y ∈ T, D y (f 0)) :
+    S.card = a + 1 ∧ (a + 1 < q → ∃ z, ∀ y ∈ T, D y (f 0) → y = z) := by
+  classical
+  obtain ⟨U, hu, hsize, cl, bound, unique⟩ := many_seeds hf sep f step wrap T off cover T
+    Subset.rfl ht.le (fun _ _ _ hy _ => hy) ha S hs (card_pos.mp (by omega)) hr
+  have meet : ∃ y ∈ U, D y (f 0) := by
+    by_contra! disj
+    let g := fun i => f (q + 1 - i)
+    have gs (i : ℕ) (hi : i < q + 1) : revAdj D (g i) (g (i + 1)) := by
+      change D (f (q + 1 - (i + 1))) (f (q + 1 - i))
+      rw [show q + 1 - (i + 1) = q - i by omega, show q + 1 - i = q - i + 1 by omega]
+      exact step _ (by omega)
+    have g0 : g 0 = f 0 := wrap
+    have gw : g (q + 1) = g 0 := by simp [g, wrap]
+    have goff (i : ℕ) (hi : i ≤ q) : g i ∉ T := by
+      by_cases e : i = 0
+      · rw [e, g0]; exact off 0 (by omega)
+      exact off _ (by omega)
+    have gcover (x : V) (hx : x ∉ T) : ∃ j ≤ q, x = g (j + 1) := by
+      obtain ⟨j, hj, rfl⟩ := cover x hx
+      by_cases e : j = q
+      · exact ⟨q, le_rfl, by rw [e, wrap, gw, g0]⟩
+      exact ⟨q - (j + 1), by omega, congrArg f (by omega : j + 1 = q + 1 - (q - (j + 1) + 1))⟩
+    have rev_cl (x : V) (hx : x ∈ T \ U) (y : V) (hy : y ∈ T)
+        (e : jump (revAdj D) q g x y) : y ∈ T \ U := by
+      refine mem_sdiff.mpr ⟨hy, fun h => (mem_sdiff.mp hx).2 (cl y h x (mem_sdiff.mp hx).1 ?_)⟩
+      rcases e with e | ⟨j, hj, hxj, hjy⟩
+      · exact Or.inl e
+      right
+      refine ⟨q - j, by omega, ?_, ?_⟩
+      · rw [show q - j + 1 = q + 1 - j by omega]
+        exact hjy
+      · rw [show q - j = q + 1 - (j + 1) by omega]
+        exact hxj
+    have seed : ∃ y ∈ T \ U, revAdj D (g 0) y := by
+      obtain ⟨y, hy, he⟩ := last
+      exact ⟨y, mem_sdiff.mpr ⟨hy, fun h => disj y h he⟩, by rw [g0]; exact he⟩
+    have total := card_sdiff_add_card_eq_card hu
+    obtain ⟨W, hw, hlarge, _, _⟩ := closed_region (isQFree_revAdj hf) rev g gs gw T goff gcover
+      (T \ U) sdiff_subset (by omega) rev_cl (Nat.zero_le q) seed
+    have := card_le_card hw
+    omega
+  obtain ⟨y, hy, hye⟩ := meet
+  have endbound := bound y hy q le_rfl (by rwa [wrap])
+  have := card_le_card hu
+  have hall : U = T := eq_of_subset_of_card_le hu (by omega)
+  refine ⟨by omega, fun lt => ?_⟩
+  obtain ⟨z, hz⟩ := unique (by omega)
+  refine ⟨z, fun v hv he => ?_⟩
+  by_contra hne
+  have low := hz v (hall.symm ▸ hv) hne q le_rfl (by rwa [wrap])
+  omega
+
 /-- Count the exterior by advancing the last reachable branch on the
 cycle. The first vertex has an outgoing edge to the exterior. -/
 theorem twice_exterior (hf : IsQFree D q) (hq : 1 ≤ q)
@@ -308,6 +449,65 @@ private theorem cycle_data [Fintype V] (hf : IsQFree D q) (f : ℕ → V)
       exact (hf _ (by omega) (by omega) _ hw).elim
   have size : C.card = q + 1 := (card_image_of_injOn inj).trans (card_range _)
   exact ⟨T, by rw [← size]; simp [T], off, cover⟩
+
+/-- The amount by which a branch exceeds degree two is at most
+its position on the cycle when the last tail also branches. Equality
+at an early position forces indegree two at the first vertex. -/
+theorem boundary_spacing [Fintype V] [DecidableRel D] (hf : IsQFree D q)
+    (sep : ∀ x y, x ≠ y → ∃ z, D x z ∧ ¬ D y z)
+    (rev : ∀ x y, x ≠ y → ∃ z, D z x ∧ ¬ D z y)
+    (f : ℕ → V) (step : ∀ i < q + 1, D (f i) (f (i + 1))) (wrap : f (q + 1) = f 0)
+    {k : ℕ} (hk : k ≤ q) (ha : 1 < (outN D (f q)).card)
+    (hm : Fintype.card V = 2 * q + 1) :
+    (outN D (f k)).card ≤ k + 2 ∧
+      ((outN D (f k)).card = k + 2 → k + 1 < q → (inN D (f 0)).card ≤ 2) := by
+  classical
+  obtain ⟨T, total, off, cover⟩ := cycle_data hf f step wrap
+  have ht : T.card = q := by omega
+  let S := (outN D (f k)).erase (f (k + 1))
+  have sc : S.card + 1 = (outN D (f k)).card :=
+    card_erase_add_one (mem_outN.mpr (step k (by omega)))
+  by_cases big : k + 1 ≤ S.card
+  · have hs : S ⊆ T := by
+      intro x hx
+      obtain ⟨hn, hx'⟩ := mem_erase.mp hx
+      by_contra notT
+      obtain ⟨j, hj, e⟩ := cover x notT
+      have w : hasWalk D (0 + 1) (f k) (f (j + 1)) :=
+        ⟨x, mem_outN.mp hx', e⟩
+      obtain ⟨h1, h2⟩ := exit_bounds hf step wrap hk hj w
+      have eq : j = k := by omega
+      exact hn (eq ▸ e)
+    have unique (y : V) (h : D y (f 0)) (hn : y ∉ T) : y = f q := by
+      obtain ⟨j, hj, e⟩ := cover y hn
+      obtain ⟨i, hi, eq⟩ : ∃ i ≤ q, y = f i := by
+        by_cases h' : j = q
+        · exact ⟨0, Nat.zero_le q, e.trans (h' ▸ wrap)⟩
+        exact ⟨j + 1, by omega, e⟩
+      have w : hasWalk D (0 + 1) (f i) (f (q + 1)) := ⟨_, eq ▸ h, wrap.symm⟩
+      have := (exit_bounds hf step wrap hi le_rfl w).1
+      exact eq.trans (congrArg f (by omega : i = q))
+    have last : ∃ y ∈ T, D y (f 0) := by
+      obtain ⟨u, hu, v, hv, ne⟩ := one_lt_card.mp ha
+      obtain ⟨z, hz, hne⟩ : ∃ z, D (f q) z ∧ z ≠ f 0 := by
+        by_cases e : u = f 0
+        · exact ⟨v, mem_outN.mp hv, fun h => ne (e.trans h.symm)⟩
+        exact ⟨u, mem_outN.mp hu, e⟩
+      obtain ⟨y, hy, no⟩ := rev _ _ hne.symm
+      exact ⟨y, by by_contra h; exact no ((unique y hy h).symm ▸ hz), hy⟩
+    obtain ⟨size, last'⟩ := seed_limit hf sep rev f step wrap T off cover ht hk S hs
+      (fun _ h => mem_outN.mp (mem_erase.mp h).2) big last
+    refine ⟨by omega, fun _ lt => ?_⟩
+    obtain ⟨z, hz⟩ := last' lt
+    have incl : inN D (f 0) ⊆ {f q, z} := by
+      intro y hy
+      by_cases hy' : y ∈ T
+      · exact mem_insert_of_mem (mem_singleton.mpr (hz y hy' (mem_inN.mp hy)))
+      · exact mem_insert.mpr (Or.inl (unique y (mem_inN.mp hy) hy'))
+    exact (card_le_card incl).trans (by
+      have := card_insert_le (f q) ({z} : Finset V)
+      simpa using this)
+  · omega
 
 /-- A vertex with two different successors and a shortest return from
 one of them already forces the order bound. No saturation is needed. -/
@@ -380,15 +580,11 @@ theorem spacing [Fintype V] [DecidableRel D] (hf : IsQFree D q)
   have := contact_gap hf sep rev f step wrap T off cover start last
   omega
 
-/-- At small orders every successor of a branch has outdegree
-at most one. Below 2q this also holds two steps from the branch. Use a shortest return through the chosen arc. -/
-theorem short_successors [Fintype V] [DecidableRel D] (hf : IsQFree D q) (hq : 3 ≤ q)
-    (sep : ∀ x y, x ≠ y → ∃ z, D x z ∧ ¬ D y z)
-    (rev : ∀ x y, x ≠ y → ∃ z, D z x ∧ ¬ D z y)
-    {a b : V} (hab : D a b) (back : hasWalk D q b a) (ha : 1 < (outN D a).card)
-    (hm : Fintype.card V ≤ 2 * q) :
-    (outN D b).card ≤ 1 ∧
-      (Fintype.card V < 2 * q → ∀ c, D b c → (outN D c).card ≤ 1) := by
+omit [DecidableEq V] in
+/-- Index the cycle so the chosen arc is its last edge. -/
+theorem index_return {a b : V} (hab : D a b) (back : hasWalk D q b a) :
+    ∃ f : ℕ → V, f q = a ∧ f 0 = b ∧ f (q + 1) = f 0 ∧
+      ∀ i < q + 1, D (f i) (f (i + 1)) := by
   obtain ⟨p, hp, he, hs⟩ := sequence_of_walk back
   let f := fun i => if i ≤ q then p i else b
   have fq : f q = a := by simp [f, he]
@@ -398,6 +594,18 @@ theorem short_successors [Fintype V] [DecidableRel D] (hf : IsQFree D q) (hq : 3
     by_cases h : i = q
     · subst i; rwa [fq, wrap, f0]
     · simpa [f, show i ≤ q by omega, show i + 1 ≤ q by omega] using hs i (by omega)
+  exact ⟨f, fq, f0, wrap, step⟩
+
+/-- At small orders every successor of a branch has outdegree
+at most one. Below 2q this also holds two steps from the branch. Use a shortest return through the chosen arc. -/
+theorem short_successors [Fintype V] [DecidableRel D] (hf : IsQFree D q) (hq : 3 ≤ q)
+    (sep : ∀ x y, x ≠ y → ∃ z, D x z ∧ ¬ D y z)
+    (rev : ∀ x y, x ≠ y → ∃ z, D z x ∧ ¬ D z y)
+    {a b : V} (hab : D a b) (back : hasWalk D q b a) (ha : 1 < (outN D a).card)
+    (hm : Fintype.card V ≤ 2 * q) :
+    (outN D b).card ≤ 1 ∧
+      (Fintype.card V < 2 * q → ∀ c, D b c → (outN D c).card ≤ 1) := by
+  obtain ⟨f, fq, f0, wrap, step⟩ := index_return hab back
   have hbranch : 1 < (outN D (f q)).card := by rwa [fq]
   have small (k : ℕ) (hk : k ≤ q) (hm' : Fintype.card V + k ≤ 2 * q) :
       (outN D (f k)).card ≤ 1 := by

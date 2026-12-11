@@ -7,7 +7,9 @@
 
 ## Weighted degree products at every cutoff
 
-**Unconditional range.** [`mSubFracCopos_le_twice_cutoff`](DirectCH/CycleExterior.lean) proves the full fractional matrix condition for every $q\ge3$ and $2\le m\le 2q$. Consecutive branches on a shortest cycle must be separated by at least $2(q+1)-m$ steps in a maximal critical obstruction. [Spacing and explicit certificate](CycleExterior.md)
+**Unconditional range.** [`mSubFracCopos_le_twice_add_one`](DirectCH/BoundaryChains.lean) proves the full fractional matrix condition for every $q\ge3$ and $2\le m\le 2q+1$. The [spacing proof through $2q$](CycleExterior.md) and [boundary proof at $2q+1$](BoundaryChains.md) use explicit certificates.
+
+[`SharpTwo`](DirectCH/SharpTwo.lean) proves literal CH through degree two at all cutoffs and rigidity at the sharp order. [`literal_CH_of_successor_cover`](DirectCH/SuccessorCover.lean) handles arbitrary degree when at most $2q+1$ sets of $r$ successors suffice for all tails, with $q=\lceil n/r\rceil$.
 
 [`frac_iff_degreeProduct`](DirectCH/PairedCuts.lean) proves that for each $q\ge3$, fractional copositivity through order $M$ is equivalent to the following test on every $q$-free graph of orders $2$ through $M$. For all positive vertex weights $w,r$, some $i,j$ satisfy
 
