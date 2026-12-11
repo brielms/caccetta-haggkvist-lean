@@ -20,7 +20,7 @@ namespace CycleExterior
 variable {V : Type*} {D : V → V → Prop} {q : ℕ}
 
 /-- Encode a walk by a sequence with the specified endpoints. -/
-private lemma sequence_of_walk {x y : V} {k : ℕ} (h : hasWalk D k x y) :
+lemma sequence_of_walk {x y : V} {k : ℕ} (h : hasWalk D k x y) :
     ∃ f : ℕ → V, f 0 = x ∧ f k = y ∧ ∀ i < k, D (f i) (f (i + 1)) := by
   induction k generalizing x with
   | zero => exact ⟨fun _ => x, rfl, h, by omega⟩
@@ -33,7 +33,7 @@ private lemma sequence_of_walk {x y : V} {k : ℕ} (h : hasWalk D k x y) :
       rwa [hf]
     · exact hs i (by omega)
 
-private lemma segment {f : ℕ → V} (step : ∀ i < q + 1, D (f i) (f (i + 1))) {i j : ℕ}
+lemma segment {f : ℕ → V} (step : ∀ i < q + 1, D (f i) (f (i + 1))) {i j : ℕ}
     (hij : i ≤ j) (hj : j ≤ q + 1) : hasWalk D (j - i) (f i) (f j) := by
   induction j, hij using Nat.le_induction with
   | base => rw [Nat.sub_self]; rfl
@@ -42,7 +42,7 @@ private lemma segment {f : ℕ → V} (step : ∀ i < q + 1, D (f i) (f (i + 1))
     exact hasWalk_append (ih (by omega)) (show hasWalk D 1 (f j) (f (j + 1)) from
       ⟨f (j + 1), step j (by omega), rfl⟩)
 
-private lemma exit_bounds {f : ℕ → V} (hf : IsQFree D q)
+lemma exit_bounds {f : ℕ → V} (hf : IsQFree D q)
     (step : ∀ i < q + 1, D (f i) (f (i + 1))) (wrap : f (q + 1) = f 0)
     {i j n : ℕ} (hi : i ≤ q) (hj : j ≤ q)
     (h : hasWalk D (n + 1) (f i) (f (j + 1))) :
@@ -123,7 +123,7 @@ lemma reachable_sink (hf : IsQFree D q) (root : V) (S : Finset V)
 
 /-- Follow an exterior edge, or pass through a cycle edge backwards
 between two exterior contacts. -/
-private def jump (D : V → V → Prop) (q : ℕ) (f : ℕ → V) (x y : V) : Prop :=
+def jump (D : V → V → Prop) (q : ℕ) (f : ℕ → V) (x y : V) : Prop :=
   D x y ∨ ∃ i ≤ q, D x (f (i + 1)) ∧ D (f i) y
 
 /-- Start the search with all of S at distance one. Each added vertex
@@ -166,7 +166,7 @@ private lemma seeded_explore (E : V → V → Prop) (root : V) (B S : Finset V)
   have := hmax _ hm
   omega
 
-private lemma many_seeds (hf : IsQFree D q)
+lemma many_seeds (hf : IsQFree D q)
     (sep : ∀ x y, x ≠ y → ∃ z, D x z ∧ ¬ D y z)
     (f : ℕ → V) (step : ∀ i < q + 1, D (f i) (f (i + 1))) (wrap : f (q + 1) = f 0)
     (T : Finset V) (off : ∀ i ≤ q, f i ∉ T)
@@ -418,7 +418,7 @@ theorem twice_exterior (hf : IsQFree D q) (hq : 1 ≤ q)
   have := card_le_card sub
   omega
 
-private theorem cycle_data [Fintype V] (hf : IsQFree D q) (f : ℕ → V)
+theorem cycle_data [Fintype V] (hf : IsQFree D q) (f : ℕ → V)
     (step : ∀ i < q + 1, D (f i) (f (i + 1))) (wrap : f (q + 1) = f 0) :
     ∃ T : Finset V, q + 1 + T.card = Fintype.card V ∧
       (∀ i ≤ q, f i ∉ T) ∧ (∀ x, x ∉ T → ∃ j ≤ q, x = f (j + 1)) := by
@@ -741,6 +741,32 @@ theorem PurePSDCriticalObstruction.three_halves_order {q m : ℕ}
     rwa [show q - 1 + 1 = q by omega] at h
   simpa using CycleExterior.order_of_branch P.hfree (by omega) sep hab hac hne back
 
+/-- Keep all the arcs of a specified failing graph when extracting the
+maximal obstruction. In particular every cycle of D survives. -/
+theorem maximal_core_extending {q m : ℕ} (hq : 3 ≤ q) (hqm : q < m)
+    (prev : ∀ k, 2 ≤ k → k < m → MSubFracCopos q k)
+    {D : Fin m → Fin m → Prop} [DecidableRel D] (hf : IsQFree D q)
+    {A : Fin m → Fin m → ℝ} (hA : A ∈ matBox D)
+    {x : Fin m → ℝ} (hx : x ∈ simplex m) (hneg : mSubMatForm A q x < 0) :
+    ∃ P : PurePSDCriticalObstruction q m, ∀ u v, D u v → P.adj u v := by
+  classical
+  obtain ⟨E, sub, he, hc⟩ := exists_shortReturnComplete D hf
+  have box : A ∈ matBox E := by
+    intro u v
+    refine ⟨(hA u v).1, (hA u v).2.trans ?_⟩
+    by_cases hd : D u v
+    · simp [adjMat, hd, sub _ _ hd]
+    · simp only [adjMat, hd, ↓reduceIte]
+      split <;> norm_num
+  obtain ⟨C, eq⟩ := exists_purePSDCriticalCore_of_fail hq hqm prev E he ⟨A, box, x, hx, hneg⟩
+  have keep : ∀ u v, D u v → C.adj u v := by rw [eq]; exact sub
+  refine ⟨{ C with hmax := ?_ }, keep⟩
+  intro u v _ hno hfree
+  rw [eq] at hno hfree
+  obtain ⟨k, hk, hw⟩ := (hc v u).resolve_left hno
+  exact hfree (k + 1) (by omega) hk u
+    ⟨v, Or.inr ⟨rfl, rfl⟩, hasWalk_mono (fun _ _ h => Or.inl h) hw⟩
+
 /-- Extract a maximal obstruction at the given first failing order. The
 same fractional matrix witnesses failure on a maximal completion. -/
 theorem maximal_core_of_first_failure {q m : ℕ} (hq : 3 ≤ q) (hm : 2 ≤ m)
@@ -751,21 +777,8 @@ theorem maximal_core_of_first_failure {q m : ℕ} (hq : 3 ≤ q) (hm : 2 ≤ m)
   unfold MSubFracCopos at fail
   push Not at fail
   obtain ⟨D, _, hf, A, hA, x, hx, hneg⟩ := fail
-  obtain ⟨E, sub, he, hc⟩ := exists_shortReturnComplete D hf
-  have box : A ∈ matBox E := by
-    intro u v
-    refine ⟨(hA u v).1, (hA u v).2.trans ?_⟩
-    by_cases hd : D u v
-    · simp [adjMat, hd, sub _ _ hd]
-    · simp only [adjMat, hd, ↓reduceIte]
-      split <;> norm_num
-  obtain ⟨C, eq⟩ := exists_purePSDCriticalCore_of_fail hq hqm prev E he ⟨A, box, x, hx, hneg⟩
-  refine ⟨{ C with hmax := ?_ }⟩
-  intro u v _ hno hfree
-  rw [eq] at hno hfree
-  obtain ⟨k, hk, hw⟩ := (hc v u).resolve_left hno
-  exact hfree (k + 1) (by omega) hk u
-    ⟨v, Or.inr ⟨rfl, rfl⟩, hasWalk_mono (fun _ _ h => Or.inl h) hw⟩
+  obtain ⟨P, _⟩ := maximal_core_extending hq hqm prev hf hA hx hneg
+  exact ⟨P⟩
 
 /-- Unconditional all-cutoff fractional matrix closure through the new
 order range. This statement quantifies over the entire fractional box. -/

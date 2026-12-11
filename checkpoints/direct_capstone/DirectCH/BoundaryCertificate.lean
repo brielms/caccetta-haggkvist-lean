@@ -45,7 +45,8 @@ private lemma weighted_excess (d : Fin m → ℕ) (hd : ∀ i, 0 < d i) (p : Fin
     push_cast at hmul ⊢
     linarith only [hmul]
 
-private lemma paired_singletons (P : PurePSDCriticalObstruction q m) :
+/-- Singleton rows and columns have equal counts and an exact combined price. -/
+lemma paired_singletons (P : PurePSDCriticalObstruction q m) :
     let _ := P.decAdj
     let L := univ.filter (fun i => (outN P.adj i).card ≤ 1)
     let J := univ.filter (fun j => (inN P.adj j).card ≤ 1)
@@ -113,7 +114,8 @@ private lemma paired_singletons (P : PurePSDCriticalObstruction q m) :
   rw [← image_eq, card_image_of_injOn inj, sum_image inj, ← sum_add_distrib, mul_sum]
   exact ⟨rfl, (sum_congr rfl mass).trans (by rw [sum_const, nsmul_eq_mul])⟩
 
-private lemma paired_excess (P : PurePSDCriticalObstruction q m) :
+/-- The incoming and outgoing degree excesses above two are equal. -/
+lemma paired_excess (P : PurePSDCriticalObstruction q m) :
     let _ := P.decAdj
     (∑ j, ((inN P.adj j).card - 2)) = ∑ i, ((outN P.adj i).card - 2) := by
   let _ := P.decAdj
@@ -129,7 +131,8 @@ private lemma paired_excess (P : PurePSDCriticalObstruction q m) :
   rw [hb, ← he] at h1
   exact Nat.add_left_cancel (h2.symm.trans h1)
 
-private lemma weighted_degrees (P : PurePSDCriticalObstruction q m) :
+/-- Weighted degree sums obtained by summing the critical balances. -/
+lemma weighted_degrees (P : PurePSDCriticalObstruction q m) :
     let _ := P.decAdj
     P.q₀ * (∑ i, ((outN P.adj i).card : ℝ) * P.r i) = (m : ℝ) - 1 ∧
     P.q₀ * (∑ j, ((inN P.adj j).card : ℝ) * P.w j) = ((m : ℝ) - 1) * P.t := by

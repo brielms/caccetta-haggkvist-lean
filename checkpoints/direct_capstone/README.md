@@ -23,6 +23,8 @@ A first critical obstruction violates this at every pair, yet each proper induce
 
 ## Shortest-cycle partitions
 
+[`frac_at_two_cycles`](DirectCH/DisjointClosure.lean) proves the full fractional inequality at $m=2q+2$ under any one of three hypotheses. Minimum outdegree at least two, minimum indegree at least two, or two disjoint directed $(q+1)$-cycles suffice. The proof works for every $q\ge3$. [Counting, small certificates and the remaining case](TwoCycleBoundary.md)
+
 [`literal_CH_of_cycle_partition`](DirectCH/CyclePartition.lean) proves literal CH for any number of cycles of length $q+1$ partitioning the vertices under three local conditions on contacts between distinct parts. At most $q+2$ arcs go from one part to another. [Conditions, the interval count and proof](CycleContacts.md)
 
 ## Indegree deficits and common successors
