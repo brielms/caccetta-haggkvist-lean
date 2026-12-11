@@ -1,4 +1,4 @@
-import checkpoints.direct_capstone.DirectCH.SharpTwo
+import checkpoints.direct_capstone.DirectCH.DoubleBoundary
 
 /-! # Large graphs covered by a small family of successor sets
 
@@ -43,12 +43,12 @@ theorem free (hf : IsQFree D q) (f : V → I) (B : I → Finset V)
   obtain ⟨y, hy, hw⟩ := lift k i i w
   exact hf _ hk hkq y (hw y hy)
 
-/-- A q-free support with at most 2q + 1 types has an entire class
+/-- A q-free support with at most 2q + 2 types has an entire class
 whose own mass and q copies of its prescribed exits fit together. -/
 theorem class_bound [Fintype I] [DecidableEq I] [Fintype V] [Nonempty V]
     (hq : 3 ≤ q) (hf : IsQFree D q) (f : V → I) (surj : Function.Surjective f)
     (B : I → Finset V) (sub : ∀ x y, y ∈ B (f x) → D x y)
-    (small : Fintype.card I ≤ 2 * q + 1) :
+    (small : Fintype.card I ≤ 2 * q + 2) :
     ∃ i, (univ.filter (fun x => f x = i)).card + q * (B i).card ≤ Fintype.card V := by
   classical
   let _ : Nonempty I := ⟨f (Classical.arbitrary V)⟩
@@ -64,7 +64,7 @@ theorem class_bound [Fintype I] [DecidableEq I] [Fintype V] [Nonempty V]
     simp only [C, card_filter]
     rw [sum_comm]
     simp [eq_comm]
-  obtain ⟨i, hi⟩ := weighted_vertex_le_twice_add_one hq (free hf f B sub) small w hw
+  obtain ⟨i, hi⟩ := weighted_vertex_le_twice_add_two hq (free hf f B sub) small w hw
   have hn : (C i).card + q * (∑ j ∈ outN (edge f B) i, (C j).card) ≤ ∑ j, (C j).card := by
     unfold w at hi
     exact_mod_cast hi
@@ -76,14 +76,14 @@ theorem class_bound [Fintype I] [DecidableEq I] [Fintype V] [Nonempty V]
 
 end SuccessorCover
 
-/-- Literal CH for any degree if at most 2q + 1 prescribed sets of r
+/-- Literal CH for any degree if at most 2q + 2 prescribed sets of r
 successors suffice for all tails. No regularity or size bound on the
 individual classes, and no disjointness of the sets B i, is needed. -/
 theorem literal_CH_of_successor_cover {G : CH.Digraph} {n r : ℕ}
     (hn : 0 < n) (hr : 0 < r) (hloop : CH.Loopless G n) (hmin : CH.MinOutdegreeAtLeast G n r)
     {I : Type*} [Fintype I] (f : Fin n → I) (B : I → Finset (Fin n))
     (sub : ∀ x y, y ∈ B (f x) → chAdj G n x y) (large : ∀ i, r ≤ (B i).card)
-    (small : Fintype.card I ≤ 2 * CH.ceilDiv n r + 1) :
+    (small : Fintype.card I ≤ 2 * CH.ceilDiv n r + 2) :
     CH.HasDirectedCycleAtMost G n (CH.ceilDiv n r) := by
   classical
   by_cases hle : n ≤ 2 * r
@@ -102,7 +102,7 @@ theorem literal_CH_of_successor_cover {G : CH.Digraph} {n r : ℕ}
   -- Remove unused types. Empty classes would have zero price.
   let g := Set.rangeFactorization f
   have surj : Function.Surjective g := Set.rangeFactorization_surjective
-  have bound : Fintype.card (Set.range f) ≤ 2 * q + 1 :=
+  have bound : Fintype.card (Set.range f) ≤ 2 * q + 2 :=
     (Fintype.card_subtype_le _).trans small
   obtain ⟨i, hi⟩ := SuccessorCover.class_bound hq hf g surj (fun i => B i.1) sub bound
   obtain ⟨x, hx⟩ := surj i

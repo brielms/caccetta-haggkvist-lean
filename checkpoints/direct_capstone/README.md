@@ -7,9 +7,9 @@
 
 ## Weighted degree products at every cutoff
 
-**Unconditional range.** [`mSubFracCopos_le_twice_add_one`](DirectCH/BoundaryChains.lean) proves the full fractional matrix condition for every $q\ge3$ and $2\le m\le 2q+1$. The [spacing proof through $2q$](CycleExterior.md) and [boundary proof at $2q+1$](BoundaryChains.md) use explicit certificates.
+**Unconditional range.** [`mSubFracCopos_le_twice_add_two`](DirectCH/DoubleBoundary.lean) proves the full fractional matrix condition for every $q\ge3$ and $2\le m\le 2q+2$. The proof proceeds by [spacing through $2q$](CycleExterior.md), [degree excess at $2q+1$](BoundaryChains.md) and [two shortest cycles and singleton chains at $2q+2$](TwoCycleBoundary.md).
 
-[`SharpTwo`](DirectCH/SharpTwo.lean) proves literal CH through degree two at all cutoffs and rigidity at the sharp order. [`literal_CH_of_successor_cover`](DirectCH/SuccessorCover.lean) handles arbitrary degree when at most $2q+1$ sets of $r$ successors suffice for all tails, with $q=\lceil n/r\rceil$.
+[`SharpTwo`](DirectCH/SharpTwo.lean) proves literal CH through degree two at all cutoffs and rigidity at the sharp order. [`literal_CH_of_successor_cover`](DirectCH/SuccessorCover.lean) handles arbitrary degree when at most $2q+2$ sets of $r$ successors suffice for all tails, with $q=\lceil n/r\rceil$.
 
 [`frac_iff_degreeProduct`](DirectCH/PairedCuts.lean) proves that for each $q\ge3$, fractional copositivity through order $M$ is equivalent to the following test on every $q$-free graph of orders $2$ through $M$. For all positive vertex weights $w,r$, some $i,j$ satisfy
 
@@ -23,7 +23,7 @@ A first critical obstruction violates this at every pair, yet each proper induce
 
 ## Shortest-cycle partitions
 
-[`frac_at_two_cycles`](DirectCH/DisjointClosure.lean) proves the full fractional inequality at $m=2q+2$ under any one of three hypotheses. Minimum outdegree at least two, minimum indegree at least two, or two disjoint directed $(q+1)$-cycles suffice. The proof works for every $q\ge3$. [Counting, small certificates and the remaining case](TwoCycleBoundary.md)
+[`no_disjoint_cycles`](DirectCH/DisjointClosure.lean) excludes two disjoint directed $(q+1)$-cycles in a maximal critical obstruction of order $2q+2$. The [full proof at this order](TwoCycleBoundary.md) handles intersecting cycles by matching cubic vertices to distinct singleton chains.
 
 [`literal_CH_of_cycle_partition`](DirectCH/CyclePartition.lean) proves literal CH for any number of cycles of length $q+1$ partitioning the vertices under three local conditions on contacts between distinct parts. At most $q+2$ arcs go from one part to another. [Conditions, the interval count and proof](CycleContacts.md)
 

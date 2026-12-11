@@ -1,4 +1,14 @@
-# Two shortest cycles at order $2q+2$
+# Fractional copositivity through order $2q+2$
+
+**Theorem.** For every $q\ge3$ and $2\le m\le 2q+2$, [`mSubFracCopos_le_twice_add_two`](DirectCH/DoubleBoundary.lean) proves the fractional box inequality without assumptions on degrees or cycle intersections. In particular the [paired degree test](PairedCuts.md) holds and every positive weighting admits a vertex $i$ with
+
+$$
+w_i+q\,w(N^+(i))\le \sum_j w_j .
+$$
+
+The one-vertex case of the weighted statement is included. The [successor cover theorem](DirectCH/SuccessorCover.lean) therefore works for up to $2q+2$ types at arbitrary graph order.
+
+## First reduction
 
 For $q\ge3$, [`frac_at_two_cycles`](DirectCH/DisjointClosure.lean) applies to any $q$-free digraph on $2q+2$ vertices satisfying at least one of the following conditions.
 
@@ -22,4 +32,22 @@ For $q=3,4$, [SmallContacts](DirectCH/SmallContacts.lean) covers the possible no
 
 With no singleton rows, $k=0$. At a degree-three row the last two layers force a pair of predecessor sets that permits a switch through the first layer. The two return paths cannot meet, since swapping their tails at a meeting point would close a walk of length at most $q$. This gives the disjoint cycles already excluded. Reversing the graph handles indegrees.
 
-The remaining case at this order has singletons on both sides and pairwise intersecting shortest cycles. [TwoCycleCosts](DirectCH/TwoCycleCosts.lean) also gives stronger bounds when high degrees overlap or when excess degree can be matched along arcs. The unrestricted fractional inequality and literal CH at arbitrary orders remain open here.
+## Intersecting cycles and the total count
+
+Write $L$ for the singleton rows. Each points to a column with a unique predecessor, by incomparability. There are fewer than $q$ such rows since otherwise they give a certificate. Consequently they form disjoint chains ending at branching vertices. Write $k(x)$ for the length of the chain ending at a branching vertex $x$. The lengths sum to $|L|$. The [critical balances](BoundaryChains.md) require
+
+$$
+E=\sum_x\max(d^+(x)-2,0)>|L|.
+$$
+
+The exterior count gives $d^+(x)\le k(x)+3$. Equality forces the tight layer description above, with $x$ at layer $k$ and its $k+3$ successors forming the next layer.
+
+**Positive length.** [PositiveChains](DirectCH/PositiveChains.lean) shows that equality with $k>0$ forces the excluded pair. A source among the $k+3$ successors has an extra predecessor in the last layer. From the source a shortest internal route to the other side of the next layer needs at least $k+1$ steps. Maximality and incomparability let one choose a route using $k+2$ of the successors, leaving one for the cycle through the singleton chain. Switching at any later meeting would give a short closed walk. At $q=3$, four successors might have no internal source. The resulting extra incidence contradicts the [transport bound](DirectCH/TwoCycleCosts.lean).
+
+**Zero length.** The only possible excess over the chain length comes from a vertex $x$ with $k(x)=0$ and $d^+(x)=3$. [ForkShape](DirectCH/ForkShape.lean) forces its three successors into a path $h\to t\to j$, with $h\not\to j$. If the source pointed to both others, the disjoint cycles would reappear. The missing arc forces a short return from $j$ whose last edge comes from a vertex $b$ in layer $q-1$. The second layer consists of $A,B$, with $h,t\to A$ and $j$ pointing only to $B$. At the far end the penultimate and final layers are $\{p,b\}$ and $\{u,v\}$, with $u\to v$, $b\to u$, $p\to u,v$ and $v\to j$. At $q=3$, [ForkThree](DirectCH/ForkThree.lean) gives four row indicators and four column indicators satisfying the paired inequalities.
+
+For $q\ge4$, follow a shortest route from $j$ through $B$ to $b$. Let $z$ be the first branching vertex along it, at distance $n$ from $j$. The chain ending at $z$ starts at $j$, so $k(z)=n$. [ForkSaving](DirectCH/ForkSaving.lean) gives $d^+(z)\le n+1$. Each layer from 2 through $n+1$ has one place occupied by the path to $z$, and in layer $n+2$ the path back through $v$ excludes one place. A successor in layer 1 is possible only at $z=b$. In that case $b$ must miss an entire layer among 2 and 3. Indeed, if $b\to A$, incomparability provides a successor of $A$ missed by $b$ in layer 3. The other position there is on the path to $b$.
+
+Thus $z$ saves at least the one unit used by $x$. [ForkUnique](DirectCH/ForkUnique.lean) proves that $j$ determines $x$. An interior competing root would force two vertices into the one free position in a layer. A penultimate competing root would have at least three vertices in its third layer. [ChainCharge](DirectCH/ChainCharge.lean) now pairs every excess with a different saving and gives $E\le |L|$, the desired contradiction.
+
+The argument uses the width-two layers at this order. It leaves open unrestricted fractional copositivity above $2q+2$ and literal CH in general.
