@@ -2043,3 +2043,57 @@ info: 'LeanCH.DirectCapstone.OrientedClosure.outRegular_tourn_freeArc_empty' dep
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.OrientedClosure.outRegular_tourn_freeArc_empty
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.weighted_ext_arcPeel_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.weighted_ext_arcPeel_mono
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.freeArc_matching_peel_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.freeArc_matching_peel_mono
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.oriented_subdeg_one_bipartite_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.oriented_subdeg_one_bipartite_hall
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.oriented_freeMaxDeg_one_phiAbs_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.oriented_freeMaxDeg_one_phiAbs_half
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.eulerian_global_cut_sq_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.eulerian_global_cut_sq_fwd
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.eulerian_global_cut_sq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.eulerian_global_cut_sq_bound
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.weighted_conjE_of_balanced_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.weighted_conjE_of_balanced_split
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.eulerian_deg_n2_ge_sq_sub_tt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.eulerian_deg_n2_ge_sq_sub_tt
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.diregular_n2_ge_arcs_sub_tt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.diregular_n2_ge_arcs_sub_tt
