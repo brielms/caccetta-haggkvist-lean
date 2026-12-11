@@ -2001,3 +2001,45 @@ info: 'LeanCH.DirectCapstone.OrientedClosure.cycle_subgraph_expansion' depends o
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.OrientedClosure.cycle_subgraph_expansion
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.weighted_n2_sub_arcs_eq_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.weighted_n2_sub_arcs_eq_free
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.freeArc_bipN_subset_nonEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.freeArc_bipN_subset_nonEdge
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.eulerian_subdeg_one_bipartite_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.eulerian_subdeg_one_bipartite_hall
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.eulerian_maxDeg_one_conjE' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.eulerian_maxDeg_one_conjE
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.balanced_outStar_bipartite_hall_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.balanced_outStar_bipartite_hall_weighted
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.tourn_freeArc_subset_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.tourn_freeArc_subset_residual
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.outRegular_tourn_freeArc_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.outRegular_tourn_freeArc_empty
