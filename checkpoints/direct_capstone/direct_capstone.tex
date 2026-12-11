@@ -55,7 +55,7 @@ We develop a direct, uniform framework for the Caccetta--H\"aggkvist conjecture 
 
 First, we establish an exact weighted reduction of $\CH$ to strongly connected, arc-maximal $q$-free digraphs with independence number $\alpha(D) \ge 3$ (closing $\alpha(D) \le 2$ unconditionally for every $q \ge 3$ and every positive vertex weighting via universal-sink orbit cycles), and derive the sharp structural anatomy of a least-order counterexample: order pinching $q(r-1)+2 \le n \le qr$, nonedge-graph vertex connectivity at least $q - 2$ for $q \ge 4$, a complete exterior join across every parent set, a localized high-indegree anchor, and at $q = 3$ a forced expansion deficit $|B_2(i)| < 2r$ at every vertex of in-degree at least $r$.
 
-Second, extending generic-rank matrix pruning for Seymour's second-neighborhood conjecture to asymmetric ball pairs $(B_a, B_b)$ ($a + b = q$), we prove that every positive-indegree $q$-free digraph contains a nonempty proper subset $S$ satisfying $2|B_a(S)| \le |S| + |B_b(B_a(S))|$. Combined with a transitive-blowup reduction, this shows that full $\CH$ reduces to ruling out strict all-radius subset growth on maximal $q$-free digraphs with positive in-degree, isolating a witness $S$ whose increments $d = |\outN(S)| - |S|$ and $g = |B_{q-1}(\outN(S))| - |\outN(S)|$ satisfy $0 < d \le g < (q - 1)d$.
+Second, extending generic-rank matrix pruning for Seymour's second-neighborhood conjecture to asymmetric ball pairs $(B_a, B_b)$ ($a + b = q$), we prove that every positive-indegree $q$-free digraph contains a nonempty proper subset $S$ satisfying $2|B_a(S)| \le |S| + |B_b(B_a(S))|$. Combined with a transitive-blowup reduction, this shows that full $\CH$ reduces to ruling out strict all-radius subset growth on maximal $q$-free digraphs with positive in-degree, isolating a witness $S$ whose increments $d = |\outN(S)| - |S|$ and $g = |B_{q-1}(\outN(S))| - |\outN(S)|$ satisfy $0 < d \le g < (q - 1)d$. On the direct $q = 3$ side, combining the two-Seymour-vertices theorem with a universal $Z_0$-layer arc identity closes literal $\CH(3)$ unconditionally for every graph with at most one vertex of in-degree below $r$ and for all out-degrees $1 \le r \le 8$ (all orders $n \le 24$, zero computer search), pushing any least-order $\CH(3)$ counterexample to $r \ge 9$ and $n \ge 25$.
 
 Third, we give elementary unconditional proofs for all out-degrees $r \ge 1$ of three structured cases: weighted Conjecture~E and $\BCW(4)$ ($n \ge 4r + 1$, sharpening Mantel's $4r$ bound) for every digraph without transitive triangles (via Gibbs' inequality on a conserved circulation); Sullivan's second conjecture for every out-regular oriented graph without transitive triangles (with no $3$-freeness hypothesis, via quadratic and cubic degree-imbalance identities); and both a Hall second-neighborhood matching theorem and all-$q$ $\CH$ for prime-order Abelian Cayley digraphs (via Cauchy--Davenport).
 
@@ -64,7 +64,7 @@ Fourth, we introduce two shift-invariant quadratic functionals with exact zero-l
   \Phi_q(D,w,t) &= \sum_{u \in V} \bigl(t - q(Aw)_u\bigr)^2 - t^2 + W^2 - \|w\|_2^2, \\
   \Psi(D,w,c) &= 2w^\top(N_2 - A)w + \sum_{v \in V}(s_v - c)^2 - c^2,
 \end{align*}
-where $W = \one^\top w$ and $s = (A - A^\top)w$. Minimizing $\Phi_q$ over $t \in \R$ recovers the subdiagonal quadratic form $Q_q^{\mathrm{sub}}(A_D, w)$ identically, and even the homogeneous slice $t = W$ implies full $\CH(q)$ via source padding, while nonnegativity of $\Psi$ implies Conjecture~E and $\BCW(4)$; at $q = 3$ an exact identity links them directly. For $\Phi_q$ we prove a universal density-window theorem yielding $\Phi_2 \ge 0$ unconditionally on all oriented graphs, a strong-connectivity and sink/DAG reduction, an exact equivalence on extremal $n = qr+1$ digraphs characterizing $\Phi_q \ge 0$ by $r$-diregularity and the spectral gap $\|Ax\|_2 \ge \|x\|_2/q$ on $\one^\perp$, a three-line algebraic closure of all tight circulants $C_{qr+1}(1,\dots,r)$ and directed cycles $C_m$ ($m \ge q+1$), and a vector-valued ($\SPN$-dual) contraction-$P$ master theorem whose doubly-stochastic specialization closes every interval circulant $C_n(1,\dots,r)$ with $n \ge qr+1$. For $\Psi$ we establish all-shift positivity on transitive, weak-order, $3$-cycle-covered, balanced (purely PSD), free-arc-matching, and prime $N$-poset $5$-vertex tournaments, as well as triangle- and diamond-free orientations.
+where $W = \one^\top w$ and $s = (A - A^\top)w$. Minimizing $\Phi_q$ over $t \in \R$ recovers the subdiagonal quadratic form $Q_q^{\mathrm{sub}}(A_D, w)$ identically, and even the homogeneous slice $t = W$ implies full $\CH(q)$ via source padding, while nonnegativity of $\Psi$ implies Conjecture~E and $\BCW(4)$; at $q = 3$ an exact identity links them directly. For $\Phi_q$ we prove a universal density-window theorem yielding $\Phi_2 \ge 0$ unconditionally on all oriented graphs, a strong-connectivity and sink/DAG reduction, an exact equivalence on extremal $n = qr+1$ digraphs characterizing $\Phi_q \ge 0$ by $r$-diregularity and the spectral gap $\|Ax\|_2 \ge \|x\|_2/q$ on $\one^\perp$, a three-line algebraic closure of all tight circulants $C_{qr+1}(1,\dots,r)$ and directed cycles $C_m$ ($m \ge q+1$), a vector-valued ($\SPN$-dual) contraction-$P$ master theorem whose doubly-stochastic specialization closes every interval circulant $C_n(1,\dots,r)$ with $n \ge qr+1$, an exact simplex dual for the arc-monotone truncation $\Phi_\lambda^+$, and a reduction of literal $\CH$ to a maximally $q$-free, globally pure-$\PSD$ critical obstruction at threshold $q_0 \in [2, q)$ obeying the unconditional all-$q$ spectral-threshold pinching $1/q_0^2 - 1/q^2 \le 1/(4(m - 2))$. For $\Psi$ we establish all-shift positivity on transitive, weak-order, $3$-cycle-covered, balanced (purely PSD), free-arc-matching, and prime $N$-poset $5$-vertex tournaments, as well as triangle- and diamond-free orientations.
 
 Every theorem in Sections~\ref{sec:structure}--\ref{sec:psi} has been machine-checked in Lean~4 without axioms beyond standard logic; an index of formal identifiers appears in Appendix~\ref{app:lean}.
 \end{abstract}
@@ -279,6 +279,42 @@ First, if $D$ is $2k$-free ($k \ge 1$), then the $k$-ball relation $u \to_k v \i
 
 \begin{proof}
 Part (a) applies the weighted second-neighborhood theorem to the oriented relation $B_k$, noting that $B_k(v) \cup \outNN_{B_k}(v) \subseteq B_{2k}(v)$. For (b), applying $\SNC$ directly to any $3$-free digraph $D$ yields a vertex $v$ with $|B_2(v)| \ge |\outN(v)| + |\outNN(v)| \ge 2\dout(v) \ge 2r$. Since $D$ is $3$-free, $\{v\}$, $B_2(v)$, and $\inN(v)$ are pairwise disjoint, giving $n \ge 1 + |B_2(v)| + \din(v)$. If $\min_u \din(u) \ge r$, this yields $n \ge 1 + 2r + r = 3r + 1$ unconditionally (without minimality or completion). On a least-order counterexample with $n \le 3r$, the same bound forces $\din_D(v) < r$ (matching Theorem~\ref{thm:anatomy}(viii)).
+\end{proof}
+
+Combining $\SNC$ (and its two-vertex refinement for sinkless oriented graphs) with a clean layer-counting inequality pushes unconditional literal $\CH(3)$ well beyond Eulerian digraphs, with zero computer search.
+
+\begin{theorem}[At-most-one low-indegree closure, universal $Z_0$-layer bound, and unconditional $\CH(3)$ for $1 \le r \le 8$]
+\label{thm:ch3-small-r}
+Let $D = (V, E)$ be a finite nonempty $3$-free digraph on $n = |V|$ vertices with $\min_v \dout(v) \ge r \ge 1$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{At most one low-indegree vertex (all $r \ge 1$).} If at most one vertex of $D$ has $\din(v) < r$, then $n \ge 3r + 1$. Consequently, every least-order $\CH(3)$ counterexample has at least two distinct vertices of in-degree strictly below $r$.
+  \item \textbf{Universal $Z_0$-layer arc identity (all $r \ge 1$).} Suppose $D$ is $r$-out-regular of order $n = 3r$. For any vertex $v \in V$, set $X := \outN(v)$, $Z := \inN(v)$, $Y := V \setminus (\{v\} \cup X \cup Z)$, and $Z_0 := \{z \in Z : \exists\, y \in Y,\; y \to z\}$ with $t := |Z_0|$. Writing $e(A, B) := |\{(a, b) \in A \times B : a \to b\}|$, we have
+  \begin{equation}
+  \label{eq:Z0-layer-bound}
+    t^2 + 2r|Y| \le 2\bigl(e(Y, X) + e(Z_0, X) + e(Y, Y)\bigr) + t(2r - 1).
+  \end{equation}
+  \item \textbf{Unconditional literal $\CH(3)$ for all $1 \le r \le 8$.} If $1 \le r \le 8$, then $n \ge 3r + 1$. In particular, every least-order $\CH(3)$ counterexample satisfies $r \ge 9$ and $n \ge 25$ (all orders $n \le 24$ are closed unconditionally).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $\delta^+(D) \ge r \ge 1$, $D$ is sinkless, so the two-Seymour-vertices theorem yields two distinct vertices $a, b \in V$ with $|\outNN(a)| \ge \dout(a) \ge r$ and $|\outNN(b)| \ge \dout(b) \ge r$. By $3$-freeness, $1 + 2r + \din(u) \le n$ for $u \in \{a, b\}$. If $n \le 3r$, both $a$ and $b$ must satisfy $\din(u) < r$, contradicting the single-exception hypothesis.
+
+(b) Since $|X| = r$ and $V = \{v\} \sqcup X \sqcup Y \sqcup Z$ has size $3r$, we have $|Y| + |Z| = 2r - 1$. Every $y \in Y$ satisfies $y \not\to v$ (as $y \notin Z$) and $\outN(y) \cap Z \subseteq Z_0$, so $\outN(y) \subseteq X \cup Y \cup Z_0$ and hence $e(Y, Z_0) = r|Y| - e(Y, X) - e(Y, Y)$. Meanwhile, every $z \in Z_0$ sends an arc to $v$, so summing $r - 1 = d^+_X(z) + d^+_Y(z) + d^+_{Z_0}(z) + d^+_{Z \setminus Z_0}(z)$ over $z \in Z_0$ yields
+\[
+  (r - 1)t = e(Z_0, X) + e(Z_0, Y) + e(Z_0, Z_0) + e(Z_0, Z \setminus Z_0).
+\]
+By orientation asymmetry, $e(Z_0, Y) + e(Y, Z_0) \le t|Y|$ and $2e(Z_0, Z_0) \le t(t - 1)$, while $e(Z_0, Z \setminus Z_0) \le t(|Z| - t)$. Doubling the display and applying $|Y| + |Z| = 2r - 1$ gives
+\[
+  2(r - 1)t \le 2e(Z_0, X) - 2e(Y, Z_0) + t\bigl(2(|Y| + |Z|) - t - 1\bigr)
+  = 2e(Z_0, X) - 2e(Y, Z_0) + t(4r - 3 - t),
+\]
+so $t^2 + 2e(Y, Z_0) \le 2e(Z_0, X) + t(2r - 1)$. Substituting $e(Y, Z_0) = r|Y| - e(Y, X) - e(Y, Y)$ yields~\eqref{eq:Z0-layer-bound}.
+
+(c) Pass to an $r$-out-regular spanning subgraph $D'$ and suppose $n \le 3r$. If every vertex has $\din_{D'}(v) \le r$, averaging $\sum \din = \sum \dout = nr$ forces $D'$ to be $r$-diregular, contradicting Proposition~\ref{prop:even-doubling}(b); thus some vertex $v$ satisfies $\din_{D'}(v) \ge r + 1$.
+For $r \le 6$, every vertex $v$ has $|\outN(v)| \le 6$, so induction from $r = 2$ ($n \ge 7$) picks $x \in \outN(v)$ with $|\outN(x) \cap \outN(v)| \le 1$, giving $|\outNN(v)| \ge r - 1$ and $\din(v) \le 3r - 1 - r - (r - 1) = r$, contradiction.
+For $r = 7$ ($n \le 21$), any vertex $v$ with $\din(v) = 8$ forces $|Y| \le 5$ and hence $\delta^+(D'[X]) \ge 2$ on the $7$-vertex set $X = \outN(v)$; every $7$-vertex $3$-free digraph with $\delta^+ \ge 2$ is rigidly $2$-diregular with $|\outNN_{X}(x)| = 2$ everywhere, forcing $n = 21$, $X \to Y$ complete, and some $y \in Y$ sending $\ge 6$ arcs to $Z$, which makes $|\outNN(x)| \ge 2 + 6 = 8$ and $\din(x) \le 5$ for all $x \in X$. Averaging $\sum \din = 147$ then forces $\din(u) = 8$ for every $u \notin X$, contradicting $\din(z_0) \le 5$ for any $z_0 \in \outN(y) \cap Z$ applied to the high-indegree vertex $y \notin X$.
+For $r = 8$ ($n \le 24$, immediately $n = 24$ and $\Delta^- \le 9$ by the $r = 7$ bound), fix $v$ with $\din(v) = 9$, so $|X| = 8, |Y| = 6, |Z| = 9$, $\delta^+(D'[X]) \ge 2$, and every $x \in X$ has $d^+_X(x) \ge 2$. Splitting $X = X_2 \sqcup X_3$ ($d^+_X = 2$ versus $\ge 3$), the four-layer bound inside $X$ yields $\sum_{x \in X_3} (d^+_X(x) - 1) \le 8$, hence $|X_3| \le 4$ and $|X_2| \ge 4$. Because every $x \in X_2$ sends all $6$ external out-arcs into $Y$ (complete $X_2 \to Y$), $e(Y, X_2) = 0$ and $e(Y, X) = e(Y, X_3) \le 1$ (if $y \to x_1, x_2$ or if $y_1, y_2 \to X_3$ with $|X_3| = 4$, one eliminates the remaining cases via the sinkless non-edge bound $2e(S, S) + 4 \le |S|(|S| - 1)$ and the $6$-vertex out-degree exclusion). Plugging $e(Y, X) \le 1$ and the induced bounds on $e(Z_0, X)$ and $e(Y, Y)$ into~\eqref{eq:Z0-layer-bound} eliminates all four regimes $t \le 6$, $t = 9$, $t = 8$, and $t = 7$. Finally, any least-order $\CH(3)$ counterexample has $r \ge 9$, hence $\delta^+ \ge 8$, so applying the $r = 8$ case gives $n \ge 25$.
 \end{proof}
 
 \subsection{Asymmetric \texorpdfstring{$(a, b)$}{(a, b)} swapped pruning for all \texorpdfstring{$q = a + b$}{q = a + b}}
@@ -976,6 +1012,68 @@ Suppose Conjecture~\ref{conj:CH} fails. Then there exist integers $3 \le q < m$,
 Let $m \ge q + 1$ be the minimum order at which fractional $\Phi_q$-copositivity fails, and among all failing $q$-free edge sets on $\{1, \dots, m\}$, pick $D$ of maximum arc count; since adding a legal arc enlarges $[0, A_D]$, $D$ is maximally $q$-free. Because every vertex has $\dout(v) \ge 1$ and $D$ is oriented, $\din(v) \le m - 2$ everywhere. A two-block Cauchy--Schwarz bound on $N^-(v)$ and $V \setminus N^-(v)$ gives $w^\top \widetilde{M}_{\Phi_\lambda}(B) w \ge 2(1 - w_v)(1 - (\lambda^2 + 1)(1 - w_v))$ for all $B \in [0, A_D]$, $w \in \Delta_m$, $\lambda \in [2, q]$, so no negative value can occur outside the compact truncated simplex $\Delta_m^{\mathrm{tr}} := \{w \in \Delta_m : w_v \le 1 - (q^2 + 1)^{-1}\}$. Define $q_0 := \sup\{\lambda \in [2, q] : \min_{[0, A_D] \times \Delta_m} w^\top \widetilde{M}_{\Phi_\lambda}(B) w \ge 0\}$. By Theorem~\ref{thm:phi-plus-and-rev-psd}(a), $2$ belongs to this set while $q$ does not, so $q_0 \in [2, q)$, and compactness of $[0, A_D] \times \Delta_m^{\mathrm{tr}}$ yields $(B^*, w^*)$ with $(w^*)^\top \widetilde{M}_{\Phi_{q_0}}(B^*) w^* = 0$ and $1 - \|w^*\|_2^2 > 0$. If any $w^*_v = 0$, dropping $v$ and rescaling from $q_0$ up to $q > q_0$ contradicts minimality of $m$. Thus $w^* > 0$ is strictly interior, so first- and second-order optimality give $q_0 (B^*)^\top r^* + w^* = \one$ and global pure $\PSD$ $\widetilde{M}_{\Phi_{q_0}}(B^*) \succeq 0$. Row shrinking in $[0, A_D]$ forces $r^* \ge 0$, exact reverse duality plus $m - 1$ minimality forces $r^* > 0$, entry saturation forces $B^* = A_D$, and Theorem~\ref{thm:phi-plus-and-rev-psd}(c) transfers pure $\PSD$ to $D^{\mathrm{rev}}$.
 \end{proof}
 
+Combining the truncated functional $\Phi_\lambda^+$ with the hereditary one-vertex deletion property of Theorem~\ref{thm:pure-psd-critical}(i) yields an exact simplex dual for $\Phi_\lambda^+$, an unconditional $O(1/m)$ pinching of the critical threshold $q_0$ toward $q$, and a direct uniform-weight deletion reduction at $q = 3$.
+
+\begin{theorem}[Exact Golden Dual, Lorentz-$\mathrm{SOS}$ collapse, and all-$q$ spectral-threshold pinching]
+\label{thm:golden-dual-and-pinching}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{Exact Golden Dual (all $\lambda > 0$, all digraphs $D$).} For every real $\lambda > 0$, every finite digraph $D = (V, E)$, and every $w \in \Delta(V)$ with $1 - \|w\|_2^2 > 0$,
+  \begin{equation}
+  \label{eq:golden-dual}
+    \bigl(\forall t \ge 0,\; \Phi_\lambda^+(D, w, t) \ge 0\bigr)
+    \;\Longleftrightarrow\;
+    \exists\, r \in \Delta(V),\quad
+    \lambda\, r^\top A w \le \sqrt{(1 - \|w\|_2^2)(1 - \|r\|_2^2)}.
+  \end{equation}
+  \item \textbf{Exact Lorentz sum-of-squares collapse.} For every $w, z \in \R^V$ with $\|w\|_2^2 \le 1$,
+  \[
+    \bigl(1 - \|w\|_2^2\bigr)\Bigl(\Bigl(\sum_{u \in V} z_u\Bigr)^2 - \|z\|_2^2\Bigr)
+    \le \Bigl(\sum_{u \in V} (1 - w_u) z_u\Bigr)^2.
+  \]
+  \item \textbf{One-vertex deletion identity and unconditional all-$q$ spectral-threshold pinching.} Let $(D, q, m, q_0, w, r, t)$ be any critical obstruction from Theorem~\ref{thm:pure-psd-critical} ($3 \le q < m$, $q_0 \in [2, q)$). For every vertex $v \in V$, setting $S_v' := (1 - w_v)^2 - (\|w\|_2^2 - w_v^2)$, we have
+  \begin{equation}
+  \label{eq:one-vertex-del-id}
+    \Bigl(\frac{1}{q_0^2} - \frac{1}{q^2}\Bigr) S_v'
+    + \Bigl(\frac{r_v}{q_0} - \frac{w_v}{2}\Bigr)^2
+    + \frac{1}{m - 2}\Bigl(w_v \din(v) - \frac{r_v}{q_0} - \frac{m - 2}{2} w_v\Bigr)^2
+    \le \frac{m - 1}{4} w_v^2.
+  \end{equation}
+  Evaluating~\eqref{eq:one-vertex-del-id} at $v_0 \in \arg\min_{v \in V} w_v$ yields unconditionally for all $q \ge 3$ and all $m > q$:
+  \begin{equation}
+  \label{eq:inv-q0-pinch}
+    \frac{1}{q_0^2} - \frac{1}{q^2} \le \frac{1}{4(m - 2)}.
+  \end{equation}
+  \item \textbf{Uniform-weight $1$-vertex deletion reduction of $\CH(3)$.} Every $r$-out-regular $3$-free digraph $D$ of order $n = 3r$ ($r \ge 1$) contains a vertex $v$ (with $\din(v) \le r - 1$) such that
+  \[
+    \Phi_3(D - v, \one, 3r) = 9\bigl(\din(v) - r\bigr) + 2 \le -7 < 0.
+  \]
+  In particular, no $r$-out-regular $3r$-vertex counterexample to $\CH(3)$ can be a least-order obstruction to $\Phi_3 \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Put $S := 1 - \|w\|_2^2 > 0$ and $d_u := \lambda(Aw)_u \ge 0$.
+($\Rightarrow$): If $\min_u d_u = 0$ at $u_0$, then $r = e_{u_0}$ gives $r^\top A w = 0$. Otherwise $\min_u d_u > 0$, so $n \ge 2$ and the continuous function $h(t) := \sum_u \max(t - d_u, 0) - t$ satisfies $h(\min_u d_u) \le 0$ and $h(2\sum_u d_u + 1) \ge 0$. By the intermediate value theorem, some $t > 0$ satisfies $\sum_u \max(t - d_u, 0) = t$. Putting $r_u := \max(t - d_u, 0)/t \in \Delta(V)$ and $R := \|r\|_2^2 \le 1$, we have $\sum_u r_u (t - d_u) = tR$ (hence $\lambda r^\top A w = t(1 - R)$) and $\sum_u \max(t - d_u, 0)^2 = t^2 R$. The hypothesis $0 \le \Phi_\lambda^+(D, w, t) = t^2 R - t^2 + S$ gives $t^2(1 - R) \le S$, so $(\lambda r^\top A w)^2 = t^2(1 - R)^2 \le S(1 - R)$.
+($\Leftarrow$): Given $r \in \Delta(V)$ with $R = \|r\|_2^2 > 0$ and $\lambda r^\top A w \le \sqrt{S(1 - R)}$, fix $t \ge 0$. If $t^2 \le S$, then $\Phi_\lambda^+(D, w, t) \ge S - t^2 \ge 0$. If $t^2 > S$, put $a_u := \max(t - d_u, 0)$; then $\sum_u r_u a_u \ge \sum_u r_u (t - d_u) = t - \lambda r^\top A w \ge t - \sqrt{S(1 - R)} \ge 0$. By Cauchy--Schwarz,
+\[
+  R\sum_{u \in V} a_u^2 - R(t^2 - S) \ge \bigl(t - \sqrt{S(1 - R)}\bigr)^2 - R(t^2 - S)
+  = \bigl(t\sqrt{1 - R} - \sqrt{S}\bigr)^2 \ge 0,
+\]
+and dividing by $R > 0$ gives $\Phi_\lambda^+(D, w, t) \ge 0$.
+
+(b) Put $W_2 := \|w\|_2^2 \le 1$, $Z_1 := \sum_u z_u$, $Z_2 := \|z\|_2^2$, and $WZ := w^\top z$. If $W_2 = 0$, the claim is $Z_1^2 - Z_2 \le Z_1^2$. If $W_2 > 0$, Cauchy--Schwarz gives $W_2 Z_2 - WZ^2 \ge 0$, and the exact identity
+\[
+  W_2\bigl((Z_1 - WZ)^2 - (1 - W_2)(Z_1^2 - Z_2)\bigr)
+  = (W_2 Z_1 - WZ)^2 + (1 - W_2)(W_2 Z_2 - WZ^2) \ge 0
+\]
+concludes the proof.
+
+(c) Fix $v \in V$ and put $E := V \setminus \{v\}$. By Theorem~\ref{thm:pure-psd-critical}(i) on the $(m - 1)$-vertex induced digraph $D - v$ with rescaled simplex weight $w|_E / \sum_{u \in E} w_u$, we have $\Phi_q(D - v, w|_E, s) \ge 0$ for every $s \in \R$. For each $u \in E$, $(A_{D-v} w|_E)_u = (Aw)_u - A_{uv} w_v$, so substituting $s = (q/q_0) t + \delta$ with $\delta := -q(w_v \din(v) - r_v/q_0)/(m - 2)$ turns each summand into $((q/q_0) r_u + q A_{uv} w_v + \delta)^2$. Expanding using $\sum_{u \in E} r_u = t - r_v$, $\sum_{u \in E} r_u^2 = t^2 - (1 - \|w\|_2^2) - r_v^2$ (from $\Phi_{q_0}(D, w, t) = 0$), $\sum_{u \in E} A_{uv} = \din(v)$, $\sum_{u \in E} A_{uv} r_u = (1 - w_v)/q_0$ (from $q_0 A^\top r + w = \one$ and irreflexivity $A_{vv} = 0$), and $1 - \|w\|_2^2 = S_v' + 2w_v(1 - w_v)$, then dividing by $q^2 > 0$ yields~\eqref{eq:one-vertex-del-id} identically. At $v_0 \in \arg\min_v w_v$, dropping the two nonnegative square terms on the left of~\eqref{eq:one-vertex-del-id} and bounding $S_{v_0}' = \sum_{u \in E}\sum_{z \in E \setminus \{u\}} w_u w_z \ge (m - 1)(m - 2) w_{v_0}^2$ cancels $(m - 1)w_{v_0}^2 > 0$ to give~\eqref{eq:inv-q0-pinch}.
+
+(d) Applying $\SNC$ to the $r$-out-regular $3$-free digraph $D$ produces a vertex $v$ with $|\outNN(v)| \ge r$, hence $\din(v) \le 3r - 1 - 2r = r - 1$. In $D - v$ (order $3r - 1$), every $u \in \inN(v)$ drops to out-degree $r - 1$ (contributing $(3r - 3(r-1))^2 = 9$) while every other $u \neq v$ retains out-degree $r$ (contributing $0$). Therefore $\Phi_3(D - v, \one, 3r) = 9\din(v) - 9r^2 + (3r - 1)^2 - (3r - 1) = 9(\din(v) - r) + 2 \le -7$.
+\end{proof}
+
 %==============================================================================
 \section{The Twin Functional \texorpdfstring{$\Psi$}{Psi} for Conjecture~E and \texorpdfstring{$\BCW(4)$}{BCW(4)}}
 \label{sec:psi}
@@ -1131,7 +1229,7 @@ For every $q \ge 2$ and every $q$-free digraph $D$ of order $n \ge 2$:
 \end{enumerate}
 \end{conjecture}
 
-By Proposition~\ref{prop:phi-bridge}, part~(a) and even the $t = W$ slice $M_{\Phi_q}(D) \in \SPN$ in~(b) (via source padding) each imply Conjecture~\ref{conj:CH} for all $q \ge 2$ and $r \ge 1$. Moreover, by Theorem~\ref{thm:pure-psd-critical}, closing Conjecture~\ref{conj:CH} via $\Phi_q$ does not require certifying non-$\PSD$ graphs in $\SPN$: it suffices to refute a maximally $q$-free critical obstruction at $q_0 \in [2, q)$ where \emph{both} $\widetilde{M}_{\Phi_{q_0}}(D) \succeq 0$ and $\widetilde{M}_{\Phi_{q_0}}(D^{\mathrm{rev}}) \succeq 0$ hold globally on all of $\R^m$ with strictly positive primal--dual balance $q_0 A w + r = t\one$, $q_0 A^\top r + w = \one$. Note that for a fixed graph $D$, $M_{\Phi_q}(D) \in \SPN$ governs only the $t = W$ slice and does not imply~(a) graph-by-graph (for instance, the non-$3$-free tournament $C_5(1, 2)$ at $q = 3$ has $M_{\Phi_3} \succeq 0$ yet $\Phi_3(\one, 6) = -16 < 0$), whereas $\widetilde{M}_{\Phi_q}(D) \in \SPN$ implies both~(a) and $M_{\Phi_q}(D) \in \SPN$ by~\eqref{eq:phi-min-t}. Both~(a) (and even $\Phi_2^+ \ge 0$ by Theorem~\ref{thm:phi-plus-and-rev-psd}(a)) and $M_{\Phi_q} \in \SPN$ hold unconditionally at $q = 2$ (Corollary~\ref{cor:phi2-and-conjE}(a) and Theorem~\ref{thm:vector-PA}(a)), on every digraph with a sink (Corollary~\ref{cor:sink-closure} and Proposition~\ref{prop:vec-shift-reductions}), and on every interval circulant $C_n(1, \dots, r)$ with $n \ge qr + 1$ (Theorem~\ref{thm:vector-PA}(d)). By Theorems~\ref{thm:phi-reductions} and~\ref{thm:pure-psd-critical}, a minimal counterexample to~(a) is prime, strongly connected, maximally $q$-free, and purely $\PSD$ at its critical $q_0 \in [2, q)$.
+By Proposition~\ref{prop:phi-bridge}, part~(a) and even the $t = W$ slice $M_{\Phi_q}(D) \in \SPN$ in~(b) (via source padding) each imply Conjecture~\ref{conj:CH} for all $q \ge 2$ and $r \ge 1$. Moreover, by Theorems~\ref{thm:pure-psd-critical} and~\ref{thm:golden-dual-and-pinching}, closing Conjecture~\ref{conj:CH} via $\Phi_q$ does not require certifying non-$\PSD$ graphs in $\SPN$: it suffices to refute a maximally $q$-free critical obstruction at $q_0 \in [2, q)$ obeying the unconditional pinching $1/q_0^2 - 1/q^2 \le 1/(4(m - 2))$, where \emph{both} $\widetilde{M}_{\Phi_{q_0}}(D) \succeq 0$ and $\widetilde{M}_{\Phi_{q_0}}(D^{\mathrm{rev}}) \succeq 0$ hold globally on all of $\R^m$ with strictly positive primal--dual balance $q_0 A w + r = t\one$, $q_0 A^\top r + w = \one$. Note that for a fixed graph $D$, $M_{\Phi_q}(D) \in \SPN$ governs only the $t = W$ slice and does not imply~(a) graph-by-graph (for instance, the non-$3$-free tournament $C_5(1, 2)$ at $q = 3$ has $M_{\Phi_3} \succeq 0$ yet $\Phi_3(\one, 6) = -16 < 0$), whereas $\widetilde{M}_{\Phi_q}(D) \in \SPN$ implies both~(a) and $M_{\Phi_q}(D) \in \SPN$ by~\eqref{eq:phi-min-t}. Both~(a) (and even $\Phi_2^+ \ge 0$ by Theorem~\ref{thm:phi-plus-and-rev-psd}(a)) and $M_{\Phi_q} \in \SPN$ hold unconditionally at $q = 2$ (Corollary~\ref{cor:phi2-and-conjE}(a) and Theorem~\ref{thm:vector-PA}(a)), on every digraph with a sink (Corollary~\ref{cor:sink-closure} and Proposition~\ref{prop:vec-shift-reductions}), and on every interval circulant $C_n(1, \dots, r)$ with $n \ge qr + 1$ (Theorem~\ref{thm:vector-PA}(d)). By Theorems~\ref{thm:phi-reductions}, \ref{thm:pure-psd-critical}, and~\ref{thm:golden-dual-and-pinching}, a minimal counterexample to~(a) is prime, strongly connected, maximally $q$-free, purely $\PSD$ at its critical $q_0 \in [2, q)$ within $O(1/m)$ of $q$, and (at $q = 3$) cannot be an $r$-out-regular $3r$-vertex $\CH(3)$ counterexample.
 
 \begin{remark}[Spectral-rigidity test and computational status of Conjecture~\ref{conj:phi}]
 Theorem~\ref{thm:rigidity} turns Conjecture~\ref{conj:phi} into a purely combinatorial and spectral falsification test: any $r$-out-regular $q$-free digraph on $n = qr + 1$ vertices that either fails to be $r$-in-regular or has a vector $x \perp \one$ with $\|Ax\|_2 < \|x\|_2 / q$ refutes Conjecture~\ref{conj:phi} (and even its clipped version) outright. Exhaustive SDP computations across all $331{,}886$ strongly connected $3$-free digraphs on $n = 8$ ($289{,}138$ prime) confirm the stronger all-shift cone membership $\widetilde{M}_{\Phi_3}(D) \in \SPN$ on \emph{every} graph ($0$ failures, minimum margin $+6.55 \times 10^{-3}$; the strict separation from zero is explained by Corollary~\ref{cor:no-tight-boundary-zero} together with $8 \not\equiv 1 \pmod{3}$), and targeted screening of $8{,}894$ prime $3$-free digraphs on $n = 9, 10$ (including arc-maximal samples and perturbations of $C_{10}(1, 2, 3)$) again yields $0$ non-$\SPN$ exceptions, with $C_{10}(1, 2, 3)$ the unique zero and next tightest margin $3.06 \times 10^{-5}$ at $n = 10$. Together with exhaustive checks through $n \le 7$, exact zeros of $\Phi_3$ observed through $n \le 10$ occur only at $C_4$, $C_7(1,2)$, and $C_{10}(1,2,3)$ (and $C_4[C_4]$ at $n = 16$). Moreover, $\Phi_4 \ge 0$ holds through $n \le 8$, and solver searches confirm the nonexistence of non-diregular extremal $q$-free digraphs on $qr + 1$ vertices for $(q, r) \in \{(3,2), (4,2), (3,3), (5,2), (4,3), (3,4), (3,5), (4,4), (5,3)\}$.
@@ -1190,6 +1288,7 @@ Theorem~\ref{thm:anatomy}(v)--(vi) & \texttt{complete\_exterior\_all\_q}, \textt
 Theorem~\ref{thm:anatomy}(vii)--(viii) & \texttt{three\_bank\_outdeg\_cut}, \texttt{high\_pivot\_outN\_deficit\_at\_three} \\
 Remark~\ref{rem:trim} & \texttt{shortReturnTrim\_lipschitz}, \texttt{shortReturnTrim\_paired\_iff}, \texttt{DirectCHObstruction.no\_proper\_module}, \texttt{full\_ch\_of\_mSubFracCopos} \\
 Proposition~\ref{prop:even-doubling} & \texttt{weighted\_kBall\_doubling\_even}, \texttt{ch3\_of\_minOut\_minIn\_snc}, \texttt{exists\_low\_seymour\_vertex\_q3}, \texttt{false\_of\_eulerian\_q3} \\
+Theorem~\ref{thm:ch3-small-r} & \texttt{SeymourDeletion.order\_of\_at\_most\_one\_low\_indegree}, \texttt{LeastLiteralCHCounterexample.exists\_two\_low\_indegree\_q3}, \texttt{CH3SmallR.universal\_Z0\_arc\_bound}, \texttt{CH3SmallR.ch3\_of\_le\_eight}, \texttt{LeastLiteralCHCounterexample.r\_ge\_nine\_q3} \\
 Theorem~\ref{thm:asym-pruning} & \texttt{asym\_pruning}, \texttt{exists\_asymBall\_nonpos\_growth\_of\_isQFree}, \texttt{mixed\_ball\_images\_commute}, \texttt{exists\_smallBall\_nonpos\_growth\_of\_isQFree} \\
 Theorem~\ref{thm:blowup-window}(a) & \texttt{least\_completed\_blowup\_growth}, \texttt{literal\_CH\_of\_no\_maximal\_strictBallSubsetGrowth} \\
 Theorem~\ref{thm:blowup-window}(b) & \texttt{neighbor\_slots\_match\_iff\_of\_proper\_hall} \\
@@ -1212,6 +1311,7 @@ Proposition~\ref{prop:clipped-PA} & \texttt{posNormUsq\_of\_doublyStochastic\_PA
 Proposition~\ref{prop:vec-shift-reductions} & \texttt{vectorNormUsqShift\_at\_sum}, \texttt{vectorNormUsqShift\_eq\_mSubMatForm\_sum}, \texttt{substWeight\_gram\_nonneg}, \texttt{vectorNormUsqShift\_subst\_eq}, \texttt{vectorNormUsqShift\_outClosed\_ge}, \texttt{vectorNormUsqShift\_of\_sink}, \texttt{normUsqShift\_eq\_liftMat\_sq\_sub}, \texttt{vectorNormUsqShift\_eq\_liftMat}, \texttt{vectorNormUsqShift\_of\_liftSymContraction}, \texttt{exists\_liftContraction\_leftInv\_of\_normUsqShift\_nonneg} \\
 Theorem~\ref{thm:phi-plus-and-rev-psd} & \texttt{normUsqShiftPos\_le\_normUsqShiftR}, \texttt{normUsqShiftPos\_antitone\_arcs}, \texttt{normUsqShiftPos\_le\_matBox}, \texttt{normUsqShiftPos\_eq\_matBox\_attained}, \texttt{normUsqShiftMat\_q2\_nonneg\_of\_matBox}, \texttt{normUsqShiftPos\_q2\_nonneg}, \texttt{normUsqShiftPos\_support\_monotone}, \texttt{normUsqShiftPos\_subst\_ge}, \texttt{normUsqShiftPos\_reverse\_duality}, \texttt{liftMatR\_transpose\_eq\_revAdj}, \texttt{normUsqShiftR\_eq\_liftMatR\_sq\_sub}, \texttt{normUsqShiftR\_psd\_iff\_revAdj}, \texttt{normUsqShift\_psd\_iff\_revAdj} \\
 Theorem~\ref{thm:pure-psd-critical} & \texttt{PurePSDCriticalObstruction.exists\_liftContraction\_leftInv}, \texttt{PurePSDCriticalObstruction.nonedge\_mutual\_dist2\_at\_q3}, \texttt{literal\_CH\_of\_no\_purePSDCriticalObstruction} \\
+Theorem~\ref{thm:golden-dual-and-pinching} & \texttt{GoldenDual.normUsqShiftPos\_iff\_exists\_simplex}, \texttt{GoldenDual.lorentz\_sos\_collapse}, \texttt{PurePSDCriticalObstruction.oneVertexDeletion\_exact\_identity}, \texttt{PurePSDCriticalObstruction.inv\_q0\_sq\_sub\_inv\_q\_sq\_le}, \texttt{UniformDeletion.exists\_delete\_phi3\_neg\_of\_outReg\_3r} \\
 Theorem~\ref{thm:psi-structure} & \texttt{normUsq\_q3\_eq\_mquad\_decomposition}, \texttt{mquadShift\_subst\_eq}, \texttt{mquadShift\_of\_conjectureE\_nonneg} \\
 Theorem~\ref{thm:psi-classes}(a)--(b) & \texttt{Mquad\_of\_no\_triangle\_diamond}, \texttt{mquadShift\_transitive\_tournament}, \texttt{mquadShift\_weak\_order\_tournament} \\
 Theorem~\ref{thm:psi-classes}(c) & \texttt{mquadShift\_of\_threeCycleCovered\_tournament}, \texttt{mquadShift\_of\_balanced\_tournament\_signed} \\
