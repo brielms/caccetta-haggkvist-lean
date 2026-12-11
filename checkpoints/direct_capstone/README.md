@@ -2,8 +2,12 @@
 
 Single self-contained Lean 4 module: [`DirectCHCapstone.lean`](DirectCHCapstone.lean).
 
-- The module imports `Mathlib.Tactic`, `LeanCH.BR.CH.Conjecture` and the vendored `OAI.Combinatorics.SecondNeighborhood.Main`.
+- The module uses mathlib, `LeanCH.BR.CH.Conjecture`, the vendored OAI second-neighborhood theorem, the finite minimax theorem in `LeanCH.BR.BRFiniteDual`, and the weighted and two-vertex Seymour results in `checkpoints.shen_extension.TiedDual`.
 - **Axioms:** `[propext, Classical.choice, Quot.sound]` (`#guard_msgs`-checked), 0 `sorry`, 0 `native_decide`, CI-strict clean.
+
+## One exceptional indegree at every outdegree
+
+Part 22 proves `SeymourDeletion.order_of_at_most_one_low_indegree`. Every 3-free graph of minimum outdegree at least \(r\ge1\) with at most one indegree below \(r\) has at least \(3r+1\) vertices. More generally, for \(F=I+2A+A^\top-J\), if a positive reverse price \(b\) gives every retained column margin at least \(b(K)\), a probability \(z\) supported outside the deleted set \(K\) satisfies \(Fz=\mathbf1_K\). [Proof and sharpness examples](SeymourDeletion.md)
 
 ## All-radius deletion and pruning
 

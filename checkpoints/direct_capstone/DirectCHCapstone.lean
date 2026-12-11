@@ -2,6 +2,8 @@ import Mathlib.Tactic
 import Mathlib.Combinatorics.Additive.CauchyDavenport
 import LeanCH.BR.CH.Conjecture
 import OAI.Combinatorics.SecondNeighborhood.Main
+import checkpoints.shen_extension.TiedDual
+import LeanCH.BR.BRFiniteDual
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -17926,6 +17928,305 @@ theorem literal_CH_of_no_purePSDCriticalObstruction
 
 end
 
+/-! ### Part 22: Weighted Seymour deletion and two distinct low-indegree vertices -/
+
+namespace SeymourDeletion
+
+open OAI.SeymourSecondNeighborhood
+
+variable {V : Type*} [DecidableEq V]
+
+/-- The centered weighted Seymour degree row. -/
+def score (D : V → V → Prop) [DecidableRel D] (i j : V) : ℝ :=
+  (if i = j then 1 else 0) + 2 * (if D i j then 1 else 0) +
+    (if D j i then 1 else 0) - 1
+
+private lemma score_rev (D : V → V → Prop) [DecidableRel D] (i j : V) :
+    score (revAdj D) i j = score D j i := by
+  by_cases h : i = j <;> by_cases a : D j i <;> by_cases b : D i j <;>
+    simp [score, revAdj, h, eq_comm, a, b]
+
+private lemma score_le_one (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 3)
+    (i j : V) : score D i j ≤ 1 := by
+  by_cases h : i = j
+  · subst j
+    simp [score, isQFree_irrefl (by decide : 1 ≤ 3) hf i]
+  · by_cases a : D i j
+    · norm_num [score, h, a, isQFree_asym (by decide : 2 ≤ 3) hf a]
+    · by_cases b : D j i <;> simp [score, h, a, b]
+
+variable [Fintype V]
+
+private lemma score_row_sum (D : V → V → Prop) [DecidableRel D] (v : V) :
+    (∑ j, score D v j) =
+      1 + 2 * ((outN D v).card : ℝ) + ((inN D v).card : ℝ) - Fintype.card V := by
+  classical
+  simp only [score, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
+  simp [Finset.sum_boole, outN, inN]
+
+/-- Three-freeness makes the exact second out-neighborhood a subset of the nonneighbors. -/
+private lemma score_le_second_gap (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 3)
+    (i j : V) :
+    score D i j ≤ (if j ∈ firstNeighbors D i then (1 : ℝ) else 0) -
+      (if j ∈ secondNeighbors D i then 1 else 0) := by
+  classical
+  by_cases hs : j ∈ secondNeighbors D i
+  · obtain ⟨hne, hno, k, hik, hkj⟩ := mem_secondNeighbors.mp hs
+    have hback : ¬D j i := isQFree_no_tri le_rfl hf hik hkj
+    simp [score, hs, mem_firstNeighbors, hne.symm, hno, hback]
+  · by_cases hfwd : D i j
+    · simpa [hs, mem_firstNeighbors, hfwd] using score_le_one D hf i j
+    · by_cases he : i = j
+      · subst j
+        simp [score, hs, mem_firstNeighbors, hfwd]
+      · by_cases hb : D j i <;> simp [score, he, hs, mem_firstNeighbors, hfwd, hb]
+
+private lemma score_row_le_gap (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 3)
+    (w : V → ℝ) (hw : ∀ j, 0 ≤ w j) (i : V) :
+    (∑ j, score D i j * w j) ≤
+      (∑ j ∈ firstNeighbors D i, w j) - ∑ j ∈ secondNeighbors D i, w j := by
+  classical
+  have h := Finset.sum_le_sum (s := (univ : Finset V)) (fun j _ =>
+    mul_le_mul_of_nonneg_right (score_le_second_gap D hf i j) (hw j))
+  simpa only [sub_mul, Finset.sum_sub_distrib, BR.TwoSeymour.sum_indicator_mul] using h
+
+private lemma weighted_witness [Nonempty V] (D : V → V → Prop) [DecidableRel D]
+    (hf : IsQFree D 3) (w : V → ℝ) (hw : ∀ j, 0 < w j) :
+    ∃ v, (∑ j, score D v j * w j) ≤ 0 := by
+  have orient : IsOriented D := ⟨isQFree_irrefl (by decide : 1 ≤ 3) hf,
+    isQFree_asym (by decide : 2 ≤ 3) hf⟩
+  obtain ⟨v, hv⟩ := BR.TwoSeymour.weighted_good_real D orient w hw
+  exact ⟨v, (score_row_le_gap D hf w (fun j => (hw j).le) v).trans (sub_nonpos.mpr hv)⟩
+
+/-- Both vertices satisfy the forward degree bound when the graph is sinkless. -/
+theorem two_forward_degree_witnesses [Nonempty V] (D : V → V → Prop) [DecidableRel D]
+    (hf : IsQFree D 3) (hs : ∀ v, ∃ j, D v j) :
+    ∃ a b : V, a ≠ b ∧
+      1 + 2 * (outN D a).card + (inN D a).card ≤ Fintype.card V ∧
+      1 + 2 * (outN D b).card + (inN D b).card ≤ Fintype.card V := by
+  classical
+  have orient : IsOriented D := ⟨isQFree_irrefl (by decide : 1 ≤ 3) hf,
+    isQFree_asym (by decide : 2 ≤ 3) hf⟩
+  obtain ⟨a, b, hab, ha, hb⟩ := BR.TwoSeymour.exists_two_goodVertices D orient hs
+  have good (v : V) (hv : GoodVertex D v) :
+      1 + 2 * (outN D v).card + (inN D v).card ≤ Fintype.card V := by
+    have h := score_row_le_gap D hf (fun _ => 1) (fun _ => zero_le_one) v
+    simp only [mul_one, sum_const, nsmul_eq_mul, mul_one, score_row_sum] at h
+    have hg : ((firstNeighbors D v).card : ℝ) ≤ (secondNeighbors D v).card := by
+      exact_mod_cast (show (firstNeighbors D v).card ≤ _ from hv)
+    have hh : (1 : ℝ) + 2 * (outN D v).card + (inN D v).card ≤ Fintype.card V := by linarith
+    exact_mod_cast hh
+  exact ⟨a, b, hab, good a ha, good b hb⟩
+
+/-- At most one low indegree suffices for literal CH(3), for every positive degree. -/
+theorem order_of_at_most_one_low_indegree [Nonempty V] (D : V → V → Prop) [DecidableRel D]
+    (hf : IsQFree D 3) {r : ℕ} (hr : 0 < r) (ho : ∀ v, r ≤ (outN D v).card)
+    (u : V) (hi : ∀ v ≠ u, r ≤ (inN D v).card) : 3 * r + 1 ≤ Fintype.card V := by
+  have hs (v : V) : ∃ j, D v j := by
+    obtain ⟨j, hj⟩ := Finset.card_pos.mp (hr.trans_le (ho v))
+    exact ⟨j, mem_outN.mp hj⟩
+  obtain ⟨a, b, hab, ha, hb⟩ := two_forward_degree_witnesses D hf hs
+  by_cases h : a = u
+  · subst a
+    have := hi b hab.symm
+    have := ho b
+    omega
+  · have := hi a h
+    have := ho a
+    omega
+
+omit [Fintype V] in
+private lemma score_subtype (D : V → V → Prop) [DecidableRel D] {P : V → Prop}
+    [DecidablePred P] (i j : Subtype P) :
+    score (fun a b : Subtype P => D a.1 b.1) i j = score D i.1 j.1 := by
+  simp only [score, Subtype.ext_iff]
+
+/-- The reverse weighted Seymour theorem gives a probability with nonpositive forward
+loads on every nonempty 3-free graph. Restriction to the positive support allows
+zero coordinates in the prices used by finite minimax. -/
+private lemma reverse_dual [Nonempty V] (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 3) :
+    ∃ z : V → ℝ, (∀ i, 0 ≤ z i) ∧ ∑ i, z i = 1 ∧ ∀ i, ∑ j, score D i j * z j ≤ 0 := by
+  classical
+  let M := fun i j => -score D j i
+  have hno : ¬ ∃ w ∈ BR.FiniteDual.simplex, ∀ i, BR.FiniteDual.row M w i < 0 := by
+    rintro ⟨w, hw, hbad⟩
+    let T := univ.filter (fun j => 0 < w j)
+    have hT : T.Nonempty := by
+      by_contra he
+      have hz (j : V) : w j = 0 := le_antisymm
+        (le_of_not_gt (fun hj => he ⟨j, mem_filter.mpr ⟨mem_univ j, hj⟩⟩)) (hw.1 j)
+      simpa [hz] using hw.2
+    let : Nonempty T := ⟨⟨hT.choose, hT.choose_spec⟩⟩
+    let E := fun i j : T => D i.1 j.1
+    obtain ⟨i, hi⟩ := weighted_witness (revAdj E)
+      (isQFree_revAdj (isQFree_subtype hf (fun j => j ∈ T)))
+      (fun j : T => w j.1) (fun j => (mem_filter.mp j.2).2)
+    have he (j : T) : score (revAdj E) i j = score D j.1 i.1 :=
+      (score_rev E i j).trans (score_subtype D j i)
+    have hfull : (∑ j, score D j i.1 * w j) = ∑ j : T, score D j.1 i.1 * w j.1 := by
+      rw [Finset.sum_coe_sort T (fun j => score D j i.1 * w j)]
+      apply (Finset.sum_subset (subset_univ T) _).symm
+      intro j _ hj
+      have hz : w j = 0 := le_antisymm (le_of_not_gt (fun h => hj (mem_filter.mpr
+        ⟨mem_univ j, h⟩))) (hw.1 j)
+      simp [hz]
+    simp_rw [he] at hi
+    have hb := hbad i.1
+    simp only [BR.FiniteDual.row, M, neg_mul, Finset.sum_neg_distrib] at hb
+    linarith
+  obtain ⟨z, hz, hdual⟩ := BR.FiniteDual.fair_of_no_bad M hno
+  refine ⟨z, hz.1, hz.2, fun i => ?_⟩
+  simpa only [BR.FiniteDual.col, M, mul_neg, Finset.sum_neg_distrib, neg_nonneg,
+    mul_comm] using hdual i
+
+/-- If every retained column margin covers the reverse price of the deleted set,
+one probability on the retained vertices has centered load one on the deleted set
+and zero on every retained vertex. -/
+theorem subset_deletion_direction (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 3)
+    (H : Finset V) (hH : H.Nonempty) (b : V → ℝ) (hb : ∀ i, 0 < b i)
+    (hcol : ∀ j ∈ H, (∑ k ∈ Hᶜ, b k) ≤ ∑ i, b i * score D i j) :
+    ∃ z : V → ℝ, (∀ j, 0 ≤ z j) ∧ ∑ j, z j = 1 ∧ (∀ j ∉ H, z j = 0) ∧
+      ∀ i, ∑ j, score D i j * z j = if i ∈ H then 0 else 1 := by
+  classical
+  let : Nonempty H := ⟨⟨hH.choose, hH.choose_spec⟩⟩
+  let E := fun i j : H => D i.1 j.1
+  obtain ⟨a, ha, ha1, haRow⟩ := reverse_dual E (isQFree_subtype hf (fun j => j ∈ H))
+  let z := fun j : V => if hj : j ∈ H then a ⟨j, hj⟩ else 0
+  have hz (j : V) : 0 ≤ z j := by dsimp [z]; split <;> first | exact ha _ | exact le_rfl
+  have hsum (f : V → ℝ) : (∑ j, f j * z j) = ∑ j : H, f j.1 * a j := by
+    calc
+      _ = ∑ j ∈ H, f j * z j := (Finset.sum_subset (subset_univ H)
+        (fun j _ hj => by simp [z, hj])).symm
+      _ = _ := by
+        rw [← Finset.sum_coe_sort]
+        exact Finset.sum_congr rfl fun j _ => by simp [z, j.2]
+  have hz1 : ∑ j, z j = 1 := by
+    simpa only [one_mul, ha1] using hsum (fun _ => 1)
+  let target := fun i : V => if i ∈ H then (0 : ℝ) else 1
+  let load := fun i => ∑ j, score D i j * z j
+  have upper (i : V) : load i ≤ target i := by
+    by_cases hi : i ∈ H
+    · have he (j : H) : score E ⟨i, hi⟩ j = score D i j.1 := score_subtype D _ _
+      simpa only [load, hsum, target, hi, ↓reduceIte, he] using haRow ⟨i, hi⟩
+    · change (∑ j, score D i j * z j) ≤ _
+      calc
+        _ ≤ ∑ j, 1 * z j := Finset.sum_le_sum fun j _ =>
+          mul_le_mul_of_nonneg_right (score_le_one D hf i j) (hz j)
+        _ = target i := by simp [target, hi, hz1]
+  have totalTarget : (∑ i, b i * target i) = ∑ k ∈ Hᶜ, b k := by
+    rw [show Hᶜ = univ.filter (fun i => i ∉ H) by ext i; simp, Finset.sum_filter]
+    apply Finset.sum_congr rfl
+    intro i _
+    by_cases hi : i ∈ H <;> simp [target, hi]
+  have totalLoad : (∑ i, b i * load i) = ∑ j : H, (∑ i, b i * score D i j.1) * a j := by
+    calc
+      _ = ∑ i, ∑ j, (b i * score D i j) * z j := by
+        simp only [load, Finset.mul_sum, mul_assoc]
+      _ = ∑ j, (∑ i, b i * score D i j) * z j := by
+        rw [Finset.sum_comm]
+        simp_rw [Finset.sum_mul]
+      _ = _ := hsum _
+  have lower : (∑ i, b i * target i) ≤ ∑ i, b i * load i := by
+    rw [totalTarget, totalLoad]
+    calc
+      _ = ∑ j : H, (∑ k ∈ Hᶜ, b k) * a j := by rw [← Finset.mul_sum, ha1, mul_one]
+      _ ≤ _ := Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_right (hcol j.1 j.2) (ha j)
+  have hzsum : (∑ i, b i * (target i - load i)) = 0 := by
+    simp_rw [mul_sub, Finset.sum_sub_distrib]
+    exact sub_eq_zero.mpr (le_antisymm lower (Finset.sum_le_sum fun i _ =>
+      mul_le_mul_of_nonneg_left (upper i) (hb i).le))
+  refine ⟨z, hz, hz1, (fun j hj => by simp [z, hj]), fun i => ?_⟩
+  have he := (Finset.sum_eq_zero_iff_of_nonneg
+    (fun j _ => mul_nonneg (hb j).le (sub_nonneg.mpr (upper j)))).mp hzsum i (mem_univ i)
+  exact (sub_eq_zero.mp ((mul_eq_zero.mp he).resolve_left (hb i).ne')).symm
+
+/-- Any positive price has a forward degree witness in the retained set when its
+complement fits in every retained reverse column margin. -/
+theorem weighted_witness_in_retained (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 3)
+    (H : Finset V) (hH : H.Nonempty) (b : V → ℝ) (hb : ∀ i, 0 < b i)
+    (hc : ∀ j ∈ H, (∑ k ∈ Hᶜ, b k) ≤ ∑ i, b i * score D i j)
+    (w : V → ℝ) (hw : ∀ j, 0 < w j) : ∃ v ∈ H, ∑ j, score D v j * w j ≤ 0 := by
+  classical
+  let : Nonempty V := ⟨hH.choose⟩
+  obtain ⟨z, hz, _, _, hdir⟩ := subset_deletion_direction D hf H hH b hb hc
+  let load := fun i => ∑ j, score D i j * w j
+  obtain ⟨v₀, _, hmin⟩ := Finset.exists_min_image univ load univ_nonempty
+  let c := |load v₀| + 1
+  have hcp : 0 < c := by dsimp [c]; positivity
+  obtain ⟨v, hv⟩ := weighted_witness D hf (fun j => w j + c * z j) (fun j =>
+    add_pos_of_pos_of_nonneg (hw j) (mul_nonneg hcp.le (hz j)))
+  have hp : (∑ j, score D v j * (w j + c * z j)) =
+      load v + c * (if v ∈ H then 0 else 1) := by
+    rw [← hdir v, Finset.mul_sum]
+    unfold load
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+  rw [hp] at hv
+  by_cases hvm : v ∈ H
+  · exact ⟨v, hvm, by simpa [hvm, load] using hv⟩
+  · simp only [hvm, ↓reduceIte, mul_one] at hv
+    have := hmin v (mem_univ v)
+    have hab := neg_abs_le (load v₀)
+    dsimp only [c] at hv
+    linarith
+
+private lemma score_column_sum (D : V → V → Prop) [DecidableRel D] (v : V) :
+    (∑ i, score D i v) =
+      1 + 2 * ((inN D v).card : ℝ) + ((outN D v).card : ℝ) - Fintype.card V := by
+  have h := score_row_sum (revAdj D) v
+  have ho : outN (revAdj D) v = inN D v := rfl
+  have hi : inN (revAdj D) v = outN D v := rfl
+  simpa only [score_rev, ho, hi] using h
+
+/-- A positive forward price and the uniform reverse price have distinct witnesses,
+including in graphs with sinks. -/
+theorem distinct_weighted_reverse_witnesses [Nontrivial V] (D : V → V → Prop) [DecidableRel D]
+    (hf : IsQFree D 3) (w : V → ℝ) (hw : ∀ j, 0 < w j) :
+    ∃ v u : V, v ≠ u ∧ (∑ j, score D v j * w j) ≤ 0 ∧
+      1 + 2 * (inN D u).card + (outN D u).card ≤ Fintype.card V := by
+  classical
+  obtain ⟨a, ha⟩ := weighted_witness D hf w hw
+  obtain ⟨b, hb⟩ := weighted_witness (revAdj D) (isQFree_revAdj hf) (fun _ => 1) (fun _ => zero_lt_one)
+  simp only [mul_one, score_rev, score_column_sum] at hb
+  have hrb : 1 + 2 * (inN D b).card + (outN D b).card ≤ Fintype.card V := by
+    exact_mod_cast (sub_nonpos.mp hb)
+  by_cases h : ∃ j, a ≠ j ∧ 1 + 2 * (inN D j).card + (outN D j).card ≤ Fintype.card V
+  · obtain ⟨j, haj, hj⟩ := h
+    exact ⟨a, j, haj, ha, hj⟩
+  have hab : a = b := by by_contra hn; exact h ⟨b, hn, hrb⟩
+  subst b
+  let H : Finset V := univ.erase a
+  obtain ⟨v₀, hv₀⟩ := exists_ne a
+  have hH : H.Nonempty := ⟨v₀, mem_erase.mpr ⟨hv₀, mem_univ _⟩⟩
+  have hcompl : Hᶜ = {a} := by ext i; simp [H]
+  have hc (j : V) (hj : j ∈ H) : (∑ _k ∈ Hᶜ, (1 : ℝ)) ≤ ∑ i, 1 * score D i j := by
+    have hja := (mem_erase.mp hj).1
+    have hlt : Fintype.card V < 1 + 2 * (inN D j).card + (outN D j).card :=
+      lt_of_not_ge fun hj' => h ⟨j, hja.symm, hj'⟩
+    rw [hcompl]
+    simp only [sum_singleton, one_mul, score_column_sum, le_sub_iff_add_le]
+    exact_mod_cast (by omega : 1 + Fintype.card V ≤ 1 + 2 * (inN D j).card + (outN D j).card)
+  obtain ⟨i, hi, hrow⟩ := weighted_witness_in_retained D hf H hH (fun _ => 1)
+    (fun _ => zero_lt_one) hc w hw
+  exact ⟨i, a, (mem_erase.mp hi).1, hrow, hrb⟩
+
+end SeymourDeletion
+
+/-- Every least literal CH(3) counterexample has two distinct low-indegree vertices. -/
+theorem LeastLiteralCHCounterexample.exists_two_low_indegree_q3 {r n : ℕ}
+    (O : LeastLiteralCHCounterexample 3 r n) :
+    ∃ a b : Fin n, a ≠ b ∧ (inN O.adj a).card < r ∧ (inN O.adj b).card < r := by
+  have : Nonempty (Fin n) := ⟨⟨0, O.hn⟩⟩
+  have hs (v : Fin n) : ∃ j, O.adj v j := by
+    obtain ⟨j, hj⟩ := Finset.card_pos.mp (O.hr.trans_le (O.hdeg v))
+    exact ⟨j, mem_outN.mp hj⟩
+  obtain ⟨a, b, hab, ha, hb⟩ := SeymourDeletion.two_forward_degree_witnesses O.adj O.hfree hs
+  rw [Fintype.card_fin] at ha hb
+  have := O.hnq
+  have := O.hdeg a
+  have := O.hdeg b
+  exact ⟨a, b, hab, by omega, by omega⟩
+
 end
 
 end LeanCH.DirectCapstone
@@ -19083,3 +19384,27 @@ info: 'LeanCH.DirectCapstone.literal_CH_of_no_purePSDCriticalObstruction' depend
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH_of_no_purePSDCriticalObstruction
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.order_of_at_most_one_low_indegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.order_of_at_most_one_low_indegree
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.subset_deletion_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.subset_deletion_direction
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.distinct_weighted_reverse_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.distinct_weighted_reverse_witnesses
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.exists_two_low_indegree_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.exists_two_low_indegree_q3
