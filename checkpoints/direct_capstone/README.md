@@ -9,6 +9,8 @@
 
 The [least-support arguments](LeastSupport.md) retain both minimality assumptions at every order. Lowering the cutoff forces cycles through heavy sets. Lowering the order constrains signed changes of weights and forces $\det(-A)<0$, hence a strict excess of spanning covers with an odd number of directed cycles.
 
+At cutoff three, [the heavy-pair and weighted Seymour arguments](LeastSupport.md#two-prices-at-cutoff-three) bound the number of vertices carrying a large price and quantify how far apart the two inverse price vectors must be.
+
 [`literal_CH_iff_inverse_mass`](DirectCH/ExactSupport.lean) reduces the full conjecture to $\mathbf 1^{\mathsf T} A^{-1}\mathbf 1>q$ on maximal $q$-free graphs of order at least $2q+3$ with both minimum degrees at least two, invertible binary adjacency $A$ and strictly positive row and column sums of its inverse. The [proof](InverseMass.md) gives exact unit loads in both directions and forces heavy pairs onto common shortest cycles. The scalar inequality in general remains open.
 
 [`literal_CH_of_small_principal_rank`](DirectCH/BlockCovers.lean) handles signed matrix bounds. In particular, literal CH holds at any graph order if every family of vertex-disjoint cycles covers at most $2q+2$ vertices.

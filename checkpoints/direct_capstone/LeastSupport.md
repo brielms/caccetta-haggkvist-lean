@@ -61,4 +61,37 @@ For the signed count, split each cone by replacing one column at a time with $u$
 
 In the determinant expansion a supported permutation contributes $(-1)^{\#\mathrm{cycles}}$. Thus the number of spanning covers with an odd number of directed cycles is **strictly greater** than the number with an even count. [CycleCoverParity](DirectCH/CycleCoverParity.lean) derives a Hamiltonian cycle whenever three disjoint cycles cannot fit by order.
 
-These are necessary conditions on the same hypothetical failure. A proof that they are incompatible for all $q$ and $m$ is still missing.
+## Two prices at cutoff three
+
+The following constraints apply to the same least failure for $q=3$, at every order.
+
+### Heavy pairs
+
+Call $x,y$ a heavy pair when $a_x+a_y\ge W-2$. [IndependentPair](DirectCH/IndependentPair.lean) proves that they must be adjacent. Otherwise partition the other vertices into parents assigned to $x$, parents assigned to $y$, and untouched vertices. Write $g,h$ for the first two masses and $A=W-a_x-a_y\le2$. Each untouched vertex hit by $x$ cannot point to any parent assigned to $x$, and similarly for $y$. If the untouched set is nonempty, summing the unit row bounds and the internal weighted arc bound gives
+$$
+A(2-A)+(g-h)^2<0.
+$$
+If the untouched set is empty, both groups must have mass one and are anticomplete to one another. Each must supply its unit loads internally and through its assigned vertex. The internal arc bound forces $a_x,a_y>1/2$, also impossible.
+
+For a heavy pair $x\to y$, the same count shows that $a_y$ is strictly greater than twice the total price of the common predecessors. In particular there are at most two vertices priced at least $(W-2)/2$. Three of them would form a transitive triple and violate this last inequality. Every degree-two row points to such a vertex and its two heads are adjacent. Following the later head more than doubles the price. If $R$ is the set of two-out rows, then $a(R)\le W/2$, $b(R)<2$, and at least one of $a(R),b(R)$ is at most one.
+
+### Weighted Seymour
+
+Let $M=\tfrac12\sum_i|a_i-b_i|$, $z_i=\max(a_i,b_i)$ and $m_0=\min_i z_i$. The two orientations have to differ. More precisely,
+$$
+M < (8+6M)(M-\delta-m_0).
+$$
+This still requires positive separation at exact mass $W=3$. [SeymourPressure](DirectCH/SeymourPressure.lean) also gives a strict test for each scaled maximum $\max(a_i,tb_i)$ whenever $tb$ exceeds $a$ at some coordinate.
+
+For the estimate, weighted Seymour and minimax give a probability $p$ with $\ell_i=1-p_i-u_i-2v_i\ge0$, where $u_i=p(N^+(i))$, $v_i=p(N^-(i))$. Set $h_i=2v_i+\ell_i$ and $L=\sum b_i\ell_i$. Along an edge $x\to y$ the parents of $x$, the two endpoints and the children of $y$ are disjoint. Thus $p_x+v_x\le h_y$ and $u_x+\ell_x\ge1-2h_y$.
+
+In the first incoming layer $P=N^-(y)$ the total $b$-mass is one. Averaging over $x\in P$ with weights $b_x$, the mass of $N^-(x)\setminus P$ exceeds $1/2$ by the internal arc bound on $P$. On that second layer $u+\ell\ge1-4h_y-2\ell_x$. Comparing the two layers to $\sum b_i(u_i+\ell_i)=1+L$ gives $8h_y+6L>1$ for every $y$.
+
+Now let $Y_i=z_i-a_i$, so $\sum Y_i=M$. By the two exact load equations
+$$
+\sum z_i-3-\sum p_i z_i
+=\sum_i\big(2Y_i v_i+(z_i-b_i)u_i+z_i\ell_i\big).
+$$
+The right side bounds both $\sum Y_i h_i$ and $L$ from above. Multiply the layer inequality by $Y_i$ and sum to obtain the stated result. The [Lean proof](DirectCH/SeymourLayers.lean) keeps the same probability for all relative scales.
+
+These are necessary conditions. The remaining challenge includes the case of many small prices with a substantial difference between the two vectors. The unrestricted conjecture remains open here.
