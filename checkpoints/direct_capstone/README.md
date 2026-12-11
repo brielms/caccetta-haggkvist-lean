@@ -21,6 +21,10 @@ A first critical obstruction violates this at every pair, yet each proper induce
 
 [`literal_CH_of_maximal_arcTest`](DirectCH/ArcCoupling.lean) gives a sufficient condition using the head and tail marginals of one distribution on arcs of a maximal $q$-free graph. Before completion the allowed pairs must account for graph distance. [Minimax, the packing construction and two exact controls](ArcCoupling.md)
 
+## Shortest-cycle partitions
+
+[`literal_CH_of_cycle_partition`](DirectCH/CyclePartition.lean) proves literal CH for any number of cycles of length $q+1$ partitioning the vertices under three local conditions on contacts between distinct parts. At most $q+2$ arcs go from one part to another. [Conditions, the interval count and proof](CycleContacts.md)
+
 ## Indegree deficits and common successors
 
 [`literal_CH3_of_total_deficit`](DirectCH/SeymourReach.lean) proves the literal ceiling bound for every positive degree when \(n\le 3r\) and

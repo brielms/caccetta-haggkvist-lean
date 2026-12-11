@@ -12,6 +12,8 @@ import checkpoints.direct_capstone.DirectCH.CriticalCore
 import checkpoints.direct_capstone.DirectCH.PairedCuts
 import checkpoints.direct_capstone.DirectCH.ArcCoupling
 import checkpoints.direct_capstone.DirectCH.CycleExterior
+import checkpoints.direct_capstone.DirectCH.CycleContacts
+import checkpoints.direct_capstone.DirectCH.CyclePartition
 import checkpoints.direct_capstone.DirectCH.SpectralEngine
 import checkpoints.direct_capstone.DirectCH.EllipsoidObstruction
 import checkpoints.direct_capstone.DirectCH.BoundaryCertificate
@@ -55,6 +57,8 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    2q + 1 by counting degree excess. `DirectCH.SharpTwo` gives the sharp
    degree-two consequences. `DirectCH.SuccessorCover` lifts the weighted
    result to graphs covered by small families of successor sets.
+   `DirectCH.CycleContacts` and `DirectCH.CyclePartition` bound arcs between
+   shortest cycles and give literal CH for partitions with local switches.
 9. `DirectCH.SpectralEngine` (§5.6 Engine): Pure Mathlib linear-algebra engine
    (orthonormal basis / ellipsoid spectrum + `ComplexSchur` triangularization).
 10. `DirectCH.EllipsoidObstruction` (§5.6 Bounds): Sign-change PSD, vector-deletion,
@@ -1704,6 +1708,168 @@ info: 'LeanCH.DirectCapstone.literal_CH_of_successor_cover' depends on axioms: [
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH_of_successor_cover
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.dist' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.dist
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.unit' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.unit
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.next_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.next_val
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.Pattern.Full.shift' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.Pattern.Full.shift
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.Pattern.Full.first' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.Pattern.Full.first
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.Pattern.Full.second' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.Pattern.Full.second
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.Pattern.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.Pattern.consecutive
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.Pattern.full_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.Pattern.full_unique
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.Pattern.row_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.Pattern.row_cap
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.Pattern.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.Pattern.ledger
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.Pattern.cross_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.Pattern.cross_count
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.Pattern.preceding' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.Pattern.preceding
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.Ring.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.Ring.walk
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.Ring.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.Ring.advance
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.Ring.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.Ring.inj
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.Ring.chordless' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.Ring.chordless
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.cross_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.cross_dist
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.count_between_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.count_between_cycles
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.opposite
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.opposite_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.opposite_in
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.switches_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.switches_of_pair
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.within
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.between
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.row_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.row_partition
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.partition_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.partition_count
+
+/--
+info: 'LeanCH.DirectCapstone.CycleContacts.order_of_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleContacts.order_of_partition
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_cycle_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_cycle_partition
 
 /--
 info: 'LeanCH.DirectCapstone.SeymourDeletion.order_of_at_most_one_low_indegree' depends on axioms: [propext, Classical.choice, Quot.sound]
