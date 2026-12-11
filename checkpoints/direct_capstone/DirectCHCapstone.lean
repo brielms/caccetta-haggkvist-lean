@@ -20890,6 +20890,1983 @@ theorem exists_delete_phi3_neg_of_outReg_3r {V : Type*} [Fintype V] [DecidableEq
 
 end UniformDeletion
 
+/-! ### Part 25: Track B — Fractional Vertex-Merge, Centered-`B` Strict Asymmetry, and One-Negative-Eigenvalue `SPN` (`M̃_{Φ_2}(T) ∈ SPN`) -/
+
+private lemma normUsqShiftR_smul {V : Type*} [Fintype V] (lam : ℝ)
+    (D : V → V → Prop) [DecidableRel D] (c : ℝ) (w : V → ℝ) (t : ℝ) :
+    normUsqShiftR lam D (fun u => c * w u) (c * t) = c ^ 2 * normUsqShiftR lam D w t := by
+  unfold normUsqShiftR
+  have h1 : ∑ u : V, (c * t - lam * ∑ v ∈ outN D u, c * w v) ^ 2 =
+      c ^ 2 * ∑ u : V, (t - lam * ∑ v ∈ outN D u, w v) ^ 2 := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun u _ => ?_
+    rw [← Finset.mul_sum]; ring
+  have h2 : (∑ u : V, c * w u) ^ 2 = c ^ 2 * (∑ u : V, w u) ^ 2 := by
+    rw [← Finset.mul_sum, mul_pow]
+  have h3 : ∑ u : V, (c * w u) ^ 2 = c ^ 2 * ∑ u : V, (w u) ^ 2 := by
+    rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun u _ => by ring
+  rw [h1, h2, h3]; ring
+
+/-- **Exact Orientation-Reversal Involution on `PurePSDCriticalObstruction q m`:**
+    Swapping `(D, w, r, t)` with `(Dᵀ, r / t, w / t, 1 / t)` produces a valid
+    `PurePSDCriticalObstruction q m`. -/
+def PurePSDCriticalObstruction.rev {q m : ℕ} (P : PurePSDCriticalObstruction q m) :
+    PurePSDCriticalObstruction q m :=
+  let _ := P.decAdj
+  { hq := P.hq
+    hm := P.hm
+    adj := revAdj P.adj
+    decAdj := instDecRevAdj P.adj
+    hfree := isQFree_revAdj P.hfree
+    hmax := fun u v huv hna hqfree => by
+      have hrev := isQFree_revAdj hqfree
+      have hmono : IsQFree (fun a b => P.adj a b ∨ (a = v ∧ b = u)) q :=
+        isQFree_mono (fun a b hab => by
+          rcases hab with h | ⟨rfl, rfl⟩
+          · exact Or.inl h
+          · exact Or.inr ⟨rfl, rfl⟩) hrev
+      exact P.hmax v u huv.symm hna hmono
+    hIH_frac := P.hIH_frac
+    q₀ := P.q₀
+    hq₀_ge := P.hq₀_ge
+    hq₀_lt := P.hq₀_lt
+    w := fun u => P.r u / P.t
+    hw_pos := fun u => div_pos (P.hr_pos u) P.ht_pos
+    hw_sum := by rw [← Finset.sum_div, P.hr_sum, div_self P.ht_pos.ne']
+    t := 1 / P.t
+    ht_pos := one_div_pos.mpr P.ht_pos
+    r := fun u => P.w u / P.t
+    hr_def := fun u => by
+      have hmv : matVec (adjMat (revAdj P.adj)) (fun z => P.r z / P.t) u =
+          (∑ z : Fin m, adjMat P.adj z u * P.r z) / P.t := by
+        unfold matVec
+        have ht : ∀ z : Fin m, adjMat (revAdj P.adj) u z * (P.r z / P.t) =
+            (adjMat P.adj z u * P.r z) / P.t := fun z => by
+          by_cases h : P.adj z u
+          · simp [adjMat, revAdj, h]
+          · simp [adjMat, revAdj, h]
+        simp_rw [ht, ← Finset.sum_div]
+      rw [hmv]
+      have hk := P.hKKT u
+      have htne : P.t ≠ 0 := P.ht_pos.ne'
+      field_simp [htne]; linarith
+    hr_pos := fun u => div_pos (P.hw_pos u) P.ht_pos
+    hr_sum := by rw [← Finset.sum_div, P.hw_sum]
+    hKKT := fun v => by
+      have hsum : ∑ u : Fin m, adjMat (revAdj P.adj) u v * (P.w u / P.t) =
+          matVec (adjMat P.adj) P.w v / P.t := by
+        unfold matVec
+        have ht : ∀ u : Fin m, adjMat (revAdj P.adj) u v * (P.w u / P.t) =
+            (adjMat P.adj v u * P.w u) / P.t := fun u => by
+          by_cases h : P.adj v u
+          · simp [adjMat, revAdj, h]
+          · simp [adjMat, revAdj, h]
+        simp_rw [ht, ← Finset.sum_div]
+      rw [hsum]
+      have hr := P.hr_def v
+      have htne : P.t ≠ 0 := P.ht_pos.ne'
+      field_simp [htne]; linarith
+    hPSD := P.hPSD_rev
+    hPSD_rev := P.hPSD
+    hzero := by
+      have h := normUsqShiftR_smul P.q₀ (revAdj P.adj) (1 / P.t) P.r 1
+      rw [P.hzero_rev, mul_zero] at h
+      simpa [div_eq_mul_inv, mul_comm] using h
+    hzero_rev := by
+      change normUsqShiftR P.q₀ P.adj (fun u => P.w u / P.t) 1 = 0
+      have h := normUsqShiftR_smul P.q₀ P.adj (1 / P.t) P.w P.t
+      rw [P.hzero, mul_zero] at h
+      have ht : 1 / P.t * P.t = 1 := by field_simp [P.ht_pos.ne']
+      rw [ht] at h
+      simpa [div_eq_mul_inv, mul_comm] using h }
+
+/-- **Theorem B1 (All-`q` Fractional Vertex-Merge & Multi-Target Split on `PurePSDCriticalObstruction q m`):**
+    Uses the full fractional matrix box `0 ≤ B ≤ A_{D-v}` of `P.hIH_frac (m - 1)` to transfer
+    mass `w_v` onto `V \ {v}` according to any probability split `μ`, keeping every non-in-neighbor
+    row of `v` matched identically (`(B w')_u = (A w)_u`). -/
+theorem PurePSDCriticalObstruction.fractionalVertexMerge_ineq {q m : ℕ}
+    (P : PurePSDCriticalObstruction q m) (v : Fin m)
+    (μ : Fin m → ℝ) (hμ_nn : ∀ x, 0 ≤ μ x) (hμ_v : μ v = 0) (hμ_sum : ∑ x : Fin m, μ x = 1) :
+    let _ := P.decAdj
+    let η : Fin m → ℝ := fun u => P.w v * (1 - ∑ z ∈ outN P.adj u, μ z)
+    (1 / P.q₀ ^ 2 - 1 / (q : ℝ) ^ 2) * (1 - ∑ u : Fin m, (P.w u) ^ 2) +
+      (P.r v) ^ 2 / P.q₀ ^ 2 +
+      (2 * P.w v * (∑ u ∈ Finset.univ.erase v, P.w u * μ u) -
+        (P.w v) ^ 2 * (1 - ∑ u : Fin m, (μ u) ^ 2)) / (q : ℝ) ^ 2 +
+      ((∑ u ∈ inN P.adj v, η u) - P.r v / P.q₀) ^ 2 / ((m : ℝ) - 2) ≤
+    (2 / P.q₀) * (∑ u ∈ inN P.adj v, P.r u * η u) + ∑ u ∈ inN P.adj v, (η u) ^ 2 := by
+  let _ := P.decAdj
+  dsimp only
+  have hq3 : 3 ≤ q := P.hq
+  have hm4 : 4 ≤ m := by have := P.hm; omega
+  have hm2_pos : (0 : ℝ) < (m : ℝ) - 2 := by
+    have : (4 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm4
+    linarith
+  have hq_pos : (0 : ℝ) < (q : ℝ) := by exact_mod_cast (by omega : 0 < q)
+  have hq₀_pos : 0 < P.q₀ := by linarith [P.hq₀_ge]
+  have hirrefl : ¬ P.adj v v := isQFree_irrefl (by omega) P.hfree v
+  set E : Finset (Fin m) := Finset.univ.erase v
+  let Vsub := {u : Fin m // u ≠ v}
+  have hcard_sub : Fintype.card Vsub = m - 1 := by simp [Vsub]
+  let adjSub : Vsub → Vsub → Prop := fun a b => P.adj a.1 b.1
+  let _ : DecidableRel adjSub := fun a b => P.decAdj a.1 b.1
+  let w' : Vsub → ℝ := fun a => P.w a.1 + P.w v * μ a.1
+  have hw'_pos : ∀ a : Vsub, 0 < w' a := fun a =>
+    add_pos_of_pos_of_nonneg (P.hw_pos a.1) (mul_nonneg (P.hw_pos v).le (hμ_nn a.1))
+  have hsum_bij : ∀ f : Fin m → ℝ, ∑ a : Vsub, f a.1 = ∑ u ∈ E, f u := fun f =>
+    Finset.sum_bij (fun a _ => a.1)
+      (fun a _ => Finset.mem_erase.mpr ⟨a.2, Finset.mem_univ _⟩)
+      (fun _ _ _ _ h => Subtype.ext h)
+      (fun u hu => ⟨⟨u, (Finset.mem_erase.mp hu).1⟩, Finset.mem_univ _, rfl⟩)
+      (fun _ _ => rfl)
+  have hμ_E_sum : ∑ u ∈ E, μ u = 1 := by
+    have hsp := Finset.add_sum_erase Finset.univ μ (Finset.mem_univ v)
+    linarith [hμ_v, hμ_sum]
+  have hμ_E_sq : ∑ u ∈ E, (μ u) ^ 2 = ∑ u : Fin m, (μ u) ^ 2 := by
+    have hsp := Finset.add_sum_erase Finset.univ (fun u => (μ u) ^ 2) (Finset.mem_univ v)
+    have h0 : (μ v) ^ 2 = 0 := by rw [hμ_v]; ring
+    linarith
+  have hw'_sum : ∑ a : Vsub, w' a = 1 := by
+    have h1 : ∑ a : Vsub, w' a = ∑ u ∈ E, (P.w u + P.w v * μ u) := hsum_bij (fun u => P.w u + P.w v * μ u)
+    rw [h1, Finset.sum_add_distrib, ← Finset.mul_sum, hμ_E_sum]
+    have hsp := Finset.add_sum_erase Finset.univ P.w (Finset.mem_univ v)
+    linarith [P.hw_sum]
+  let B : Vsub → Vsub → ℝ := fun a b =>
+    if ¬ P.adj a.1 b.1 then 0 else if P.adj a.1 v then 1 else P.w b.1 / w' b
+  have hB_box : ∀ a b : Vsub, 0 ≤ B a b ∧ B a b ≤ adjMat adjSub a b := fun a b => by
+    dsimp only [B, adjMat, adjSub]
+    by_cases hab : P.adj a.1 b.1
+    · simp only [hab, not_true_eq_false, ↓reduceIte]
+      split_ifs
+      · exact ⟨zero_le_one, le_rfl⟩
+      · refine ⟨div_nonneg (P.hw_pos b.1).le (hw'_pos b).le, (div_le_one (hw'_pos b)).mpr ?_⟩
+        dsimp only [w']; linarith [mul_nonneg (P.hw_pos v).le (hμ_nn b.1)]
+    · simp [hab]
+  set η : Fin m → ℝ := fun u => P.w v * (1 - ∑ z ∈ outN P.adj u, μ z)
+  set ηind : Fin m → ℝ := fun u => if P.adj u v then η u else 0
+  have hmv_B : ∀ a : Vsub, matVec B w' a = matVec (adjMat P.adj) P.w a.1 - ηind a.1 := by
+    intro a
+    rw [matVec_adjMat_eq_outN]
+    by_cases hav : P.adj a.1 v
+    · have hterm : ∀ b : Vsub, B a b * w' b = if P.adj a.1 b.1 then P.w b.1 + P.w v * μ b.1 else 0 := fun b => by
+        dsimp only [B, w']
+        by_cases hab : P.adj a.1 b.1 <;> simp [hab, hav]
+      unfold matVec
+      simp_rw [hterm]
+      rw [hsum_bij (fun z => if P.adj a.1 z then P.w z + P.w v * μ z else 0)]
+      have hsp := Finset.add_sum_erase Finset.univ (fun z => if P.adj a.1 z then P.w z + P.w v * μ z else 0)
+        (Finset.mem_univ v)
+      have hv_term : (if P.adj a.1 v then P.w v + P.w v * μ v else 0) = P.w v := by
+        simp [hav, hμ_v]
+      have hfull : ∑ z : Fin m, (if P.adj a.1 z then P.w z + P.w v * μ z else 0) =
+          (∑ z ∈ outN P.adj a.1, P.w z) + P.w v * (∑ z ∈ outN P.adj a.1, μ z) := by
+        rw [← Finset.sum_filter]
+        change ∑ z ∈ outN P.adj a.1, (P.w z + P.w v * μ z) = _
+        rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+      dsimp only [ηind, η]
+      simp only [hav, ↓reduceIte]
+      linarith
+    · have hterm : ∀ b : Vsub, B a b * w' b = if P.adj a.1 b.1 then P.w b.1 else 0 := fun b => by
+        dsimp only [B]
+        by_cases hab : P.adj a.1 b.1
+        · simp only [hab, not_true_eq_false, ↓reduceIte, hav]
+          exact div_mul_cancel₀ (P.w b.1) (hw'_pos b).ne'
+        · simp [hab]
+      unfold matVec
+      simp_rw [hterm]
+      rw [hsum_bij (fun z => if P.adj a.1 z then P.w z else 0)]
+      have hsp := Finset.add_sum_erase Finset.univ (fun z => if P.adj a.1 z then P.w z else 0) (Finset.mem_univ v)
+      have hv_term : (if P.adj a.1 v then P.w v else 0) = 0 := by simp [hav]
+      have hfull : ∑ z : Fin m, (if P.adj a.1 z then P.w z else 0) = ∑ z ∈ outN P.adj a.1, P.w z := by
+        rw [← Finset.sum_filter]; rfl
+      dsimp only [ηind]; simp only [hav, ↓reduceIte]; linarith
+  set H1 : ℝ := ∑ u ∈ inN P.adj v, η u
+  set HR : ℝ := ∑ u ∈ inN P.adj v, P.r u * η u
+  set H2 : ℝ := ∑ u ∈ inN P.adj v, (η u) ^ 2
+  have hsum_ηE : ∀ g : Fin m → ℝ, ∑ u ∈ E, (if P.adj u v then g u else 0) = ∑ u ∈ inN P.adj v, g u := fun g => by
+    have hsp := Finset.add_sum_erase Finset.univ (fun u => if P.adj u v then g u else 0) (Finset.mem_univ v)
+    simp only [hirrefl, ↓reduceIte, zero_add] at hsp
+    rw [hsp, ← Finset.sum_filter]; rfl
+  have hH1_E : ∑ u ∈ E, ηind u = H1 := hsum_ηE η
+  have hHR_E : ∑ u ∈ E, P.r u * ηind u = HR := by
+    have ht : ∀ u : Fin m, P.r u * ηind u = if P.adj u v then P.r u * η u else 0 := fun u => by
+      dsimp only [ηind]; split_ifs <;> ring
+    simp_rw [ht]; exact hsum_ηE (fun u => P.r u * η u)
+  have hH2_E : ∑ u ∈ E, (ηind u) ^ 2 = H2 := by
+    have ht : ∀ u : Fin m, (ηind u) ^ 2 = if P.adj u v then (η u) ^ 2 else 0 := fun u => by
+      dsimp only [ηind]; split_ifs <;> ring
+    simp_rw [ht]; exact hsum_ηE (fun u => (η u) ^ 2)
+  set δ : ℝ := -((q : ℝ) * (H1 - P.r v / P.q₀)) / ((m : ℝ) - 2)
+  set s : ℝ := ((q : ℝ) / P.q₀) * P.t + δ
+  have hnn_sub : 0 ≤ mSubMatForm B q w' :=
+    mSubFracCopos_transport (P.hIH_frac (m - 1) (by omega) (by omega)) hcard_sub
+      adjSub (isQFree_subtype P.hfree _) B hB_box w' (fun a => (hw'_pos a).le) hw'_sum
+  have hshift_nn : 0 ≤ normUsqShiftMat (q : ℝ) B w' s := by
+    have hle := mSubMatFormR_le_normUsqShiftMat (by omega) (q : ℝ) B w' s
+    rw [← mSubMatFormR_eq_mSubMatForm] at hnn_sub
+    linarith
+  have hnorm : (∑ u : Fin m, (P.r u) ^ 2) + 1 = (∑ u : Fin m, (P.w u) ^ 2) + P.t ^ 2 := by
+    have hz := P.hzero
+    unfold normUsqShiftR at hz
+    have hsum_eq : ∑ u : Fin m, (P.t - P.q₀ * ∑ z ∈ outN P.adj u, P.w z) ^ 2 =
+        ∑ u : Fin m, (P.r u) ^ 2 :=
+      Finset.sum_congr rfl fun u _ => by rw [P.hr_def u, matVec_adjMat_eq_outN]
+    rw [hsum_eq, P.hw_sum, one_pow] at hz; linarith
+  have hsum_rE : ∑ u ∈ E, P.r u = P.t - P.r v := by
+    have hsp := Finset.add_sum_erase Finset.univ P.r (Finset.mem_univ v)
+    linarith [P.hr_sum]
+  have hsum_r2E : ∑ u ∈ E, (P.r u) ^ 2 = P.t ^ 2 - (1 - ∑ u : Fin m, (P.w u) ^ 2) - (P.r v) ^ 2 := by
+    have hsp := Finset.add_sum_erase Finset.univ (fun u => (P.r u) ^ 2) (Finset.mem_univ v)
+    linarith [hnorm]
+  have hE_card : (E.card : ℝ) = (m : ℝ) - 1 := by
+    have h1 : E.card = m - 1 := by simp [E, Finset.card_erase_of_mem (Finset.mem_univ v)]
+    rw [h1]; simpa using (Nat.cast_sub (R := ℝ) (by omega : 1 ≤ m))
+  have hterm_s : ∀ a : Vsub, s - (q : ℝ) * matVec B w' a =
+      ((q : ℝ) / P.q₀) * P.r a.1 + (q : ℝ) * ηind a.1 + δ := fun a => by
+    rw [hmv_B a]
+    have hr := P.hr_def a.1
+    dsimp only [s]
+    field_simp [hq₀_pos.ne'] at hr ⊢
+    nlinarith
+  have hsum_sq_B : ∑ a : Vsub, (s - (q : ℝ) * matVec B w' a) ^ 2 =
+      ((q : ℝ) / P.q₀) ^ 2 * (P.t ^ 2 - (1 - ∑ u : Fin m, (P.w u) ^ 2) - (P.r v) ^ 2) +
+      2 * ((q : ℝ) ^ 2 / P.q₀) * HR + (q : ℝ) ^ 2 * H2 +
+      2 * δ * (((q : ℝ) / P.q₀) * (P.t - P.r v) + (q : ℝ) * H1) + ((m : ℝ) - 1) * δ ^ 2 := by
+    simp_rw [hterm_s]
+    rw [hsum_bij (fun u => (((q : ℝ) / P.q₀) * P.r u + (q : ℝ) * ηind u + δ) ^ 2)]
+    have hexp : ∀ u : Fin m, (((q : ℝ) / P.q₀) * P.r u + (q : ℝ) * ηind u + δ) ^ 2 =
+        ((q : ℝ) / P.q₀) ^ 2 * (P.r u) ^ 2 + 2 * ((q : ℝ) ^ 2 / P.q₀) * (P.r u * ηind u) +
+        (q : ℝ) ^ 2 * (ηind u) ^ 2 + (2 * δ * ((q : ℝ) / P.q₀)) * P.r u +
+        (2 * δ * (q : ℝ)) * ηind u + δ ^ 2 := fun u => by ring
+    simp_rw [hexp, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul]
+    rw [hsum_rE, hsum_r2E, hH1_E, hHR_E, hH2_E, hE_card]
+    ring
+  have hsum_w'2 : ∑ a : Vsub, (w' a) ^ 2 =
+      (∑ u : Fin m, (P.w u) ^ 2) - (P.w v) ^ 2 +
+      2 * P.w v * (∑ u ∈ E, P.w u * μ u) + (P.w v) ^ 2 * (∑ u : Fin m, (μ u) ^ 2) := by
+    rw [hsum_bij (fun u => (P.w u + P.w v * μ u) ^ 2)]
+    have hexp : ∀ u : Fin m, (P.w u + P.w v * μ u) ^ 2 =
+        (P.w u) ^ 2 + (2 * P.w v) * (P.w u * μ u) + (P.w v) ^ 2 * (μ u) ^ 2 := fun u => by ring
+    simp_rw [hexp, Finset.sum_add_distrib, ← Finset.mul_sum]
+    have hsp := Finset.add_sum_erase Finset.univ (fun u => (P.w u) ^ 2) (Finset.mem_univ v)
+    rw [hμ_E_sq]; linarith
+  unfold normUsqShiftMat at hshift_nn
+  rw [hsum_sq_B, hw'_sum, one_pow, hsum_w'2] at hshift_nn
+  have hkey : 0 ≤ (q : ℝ) ^ 2 *
+      (((2 / P.q₀) * HR + H2) -
+        ((1 / P.q₀ ^ 2 - 1 / (q : ℝ) ^ 2) * (1 - ∑ u : Fin m, (P.w u) ^ 2) +
+          (P.r v) ^ 2 / P.q₀ ^ 2 +
+          (2 * P.w v * (∑ u ∈ E, P.w u * μ u) -
+            (P.w v) ^ 2 * (1 - ∑ u : Fin m, (μ u) ^ 2)) / (q : ℝ) ^ 2 +
+          (H1 - P.r v / P.q₀) ^ 2 / ((m : ℝ) - 2))) := by
+    have heq : (q : ℝ) ^ 2 *
+        (((2 / P.q₀) * HR + H2) -
+          ((1 / P.q₀ ^ 2 - 1 / (q : ℝ) ^ 2) * (1 - ∑ u : Fin m, (P.w u) ^ 2) +
+            (P.r v) ^ 2 / P.q₀ ^ 2 +
+            (2 * P.w v * (∑ u ∈ E, P.w u * μ u) -
+              (P.w v) ^ 2 * (1 - ∑ u : Fin m, (μ u) ^ 2)) / (q : ℝ) ^ 2 +
+            (H1 - P.r v / P.q₀) ^ 2 / ((m : ℝ) - 2))) =
+        ((q : ℝ) / P.q₀) ^ 2 * (P.t ^ 2 - (1 - ∑ u : Fin m, (P.w u) ^ 2) - (P.r v) ^ 2) +
+        2 * ((q : ℝ) ^ 2 / P.q₀) * HR + (q : ℝ) ^ 2 * H2 +
+        2 * δ * (((q : ℝ) / P.q₀) * (P.t - P.r v) + (q : ℝ) * H1) + ((m : ℝ) - 1) * δ ^ 2 -
+        s ^ 2 + 1 -
+        ((∑ u : Fin m, (P.w u) ^ 2) - (P.w v) ^ 2 +
+          2 * P.w v * (∑ u ∈ E, P.w u * μ u) + (P.w v) ^ 2 * (∑ u : Fin m, (μ u) ^ 2)) := by
+      dsimp only [s, δ]
+      field_simp [hq_pos.ne', hq₀_pos.ne', hm2_pos.ne']
+      ring
+    linarith
+  have hnonneg := nonneg_of_mul_nonneg_right hkey (sq_pos_of_pos hq_pos)
+  linarith
+
+/-- **Pair-Merge Inequality (`μ = e_x`) on Every `PurePSDCriticalObstruction q m`:**
+    For any distinct `v ≠ x` with `L := N⁻(v) \ N⁻(x)`, merges `w_v` into `x` and sharpens
+    the spectral-threshold pinch to `O(|L| / m²)` on small-difference pairs. -/
+theorem PurePSDCriticalObstruction.pairMerge_ineq {q m : ℕ}
+    (P : PurePSDCriticalObstruction q m) {v x : Fin m} (hvx : v ≠ x) :
+    let _ := P.decAdj
+    let L : Finset (Fin m) := inN P.adj v \ inN P.adj x
+    (1 / P.q₀ ^ 2 - 1 / (q : ℝ) ^ 2) * (1 - ∑ u : Fin m, (P.w u) ^ 2) +
+      (P.r v) ^ 2 / P.q₀ ^ 2 + 2 * P.w v * P.w x / (q : ℝ) ^ 2 +
+      ((L.card : ℝ) * P.w v - P.r v / P.q₀) ^ 2 / ((m : ℝ) - 2) ≤
+    (2 * P.w v / P.q₀) * (∑ u ∈ L, P.r u) + (L.card : ℝ) * (P.w v) ^ 2 := by
+  let _ := P.decAdj
+  dsimp only
+  let μ : Fin m → ℝ := fun z => if z = x then 1 else 0
+  have hμ_nn : ∀ z, 0 ≤ μ z := fun z => by dsimp [μ]; split_ifs <;> norm_num
+  have hμ_v : μ v = 0 := by simp [μ, hvx]
+  have hμ_sum : ∑ z : Fin m, μ z = 1 := by simp [μ]
+  have hmain := P.fractionalVertexMerge_ineq v μ hμ_nn hμ_v hμ_sum
+  dsimp only at hmain
+  have hμ_sq : ∑ z : Fin m, (μ z) ^ 2 = 1 := by
+    have : ∀ z : Fin m, (μ z) ^ 2 = if z = x then (1 : ℝ) else 0 := fun z => by
+      dsimp [μ]; split_ifs <;> norm_num
+    simp_rw [this]; simp
+  have hwx : ∑ u ∈ Finset.univ.erase v, P.w u * μ u = P.w x := by
+    rw [Finset.sum_eq_single x]
+    · simp [μ]
+    · intro u _ hux; simp [μ, hux]
+    · intro hnot; exact absurd (Finset.mem_erase.mpr ⟨hvx.symm, Finset.mem_univ x⟩) hnot
+  set L : Finset (Fin m) := inN P.adj v \ inN P.adj x
+  have hη_val : ∀ u : Fin m, P.w v * (1 - ∑ z ∈ outN P.adj u, μ z) = if P.adj u x then 0 else P.w v := by
+    intro u
+    by_cases hux : P.adj u x
+    · have hmem : x ∈ outN P.adj u := mem_outN.mpr hux
+      have h1 : ∑ z ∈ outN P.adj u, μ z = 1 := by
+        rw [Finset.sum_eq_single x]
+        · simp [μ]
+        · intro z _ hzx; simp [μ, hzx]
+        · intro h; exact absurd hmem h
+      rw [h1]; simp [hux]
+    · have hnot : x ∉ outN P.adj u := fun h => hux (mem_outN.mp h)
+      have h0 : ∑ z ∈ outN P.adj u, μ z = 0 :=
+        Finset.sum_eq_zero fun z hz => by
+          have hzx : z ≠ x := fun h => hnot (h ▸ hz)
+          simp [μ, hzx]
+      rw [h0]; simp [hux]
+  have hL_filter : L = (inN P.adj v).filter (fun u => ¬ P.adj u x) := by
+    ext u; simp [L, Finset.mem_sdiff, Finset.mem_filter, mem_inN]
+  have hH1 : ∑ u ∈ inN P.adj v, P.w v * (1 - ∑ z ∈ outN P.adj u, μ z) = (L.card : ℝ) * P.w v := by
+    simp_rw [hη_val]
+    have hite : ∀ u : Fin m, (if P.adj u x then (0 : ℝ) else P.w v) = if ¬ P.adj u x then P.w v else 0 :=
+      fun u => by by_cases h : P.adj u x <;> simp [h]
+    simp_rw [hite, ← Finset.sum_filter, ← hL_filter, Finset.sum_const, nsmul_eq_mul]
+  have hHR : ∑ u ∈ inN P.adj v, P.r u * (P.w v * (1 - ∑ z ∈ outN P.adj u, μ z)) =
+      P.w v * ∑ u ∈ L, P.r u := by
+    simp_rw [hη_val]
+    have hite : ∀ u : Fin m, P.r u * (if P.adj u x then (0 : ℝ) else P.w v) =
+        if ¬ P.adj u x then P.w v * P.r u else 0 := fun u => by by_cases h : P.adj u x <;> simp [h, mul_comm]
+    simp_rw [hite, ← Finset.sum_filter, ← hL_filter, ← Finset.mul_sum]
+  have hH2 : ∑ u ∈ inN P.adj v, (P.w v * (1 - ∑ z ∈ outN P.adj u, μ z)) ^ 2 = (L.card : ℝ) * (P.w v) ^ 2 := by
+    simp_rw [hη_val]
+    have hite : ∀ u : Fin m, (if P.adj u x then (0 : ℝ) else P.w v) ^ 2 =
+        if ¬ P.adj u x then (P.w v) ^ 2 else 0 := fun u => by by_cases h : P.adj u x <;> simp [h]
+    simp_rw [hite, ← Finset.sum_filter, ← hL_filter, Finset.sum_const, nsmul_eq_mul]
+  rw [hμ_sq, hwx, hH1, hHR, hH2] at hmain
+  have h1 : (2 * P.w v * P.w x - (P.w v) ^ 2 * (1 - 1)) / (q : ℝ) ^ 2 = 2 * P.w v * P.w x / (q : ℝ) ^ 2 := by ring
+  have h2 : (2 / P.q₀) * (P.w v * ∑ u ∈ L, P.r u) = (2 * P.w v / P.q₀) * ∑ u ∈ L, P.r u := by ring
+  linarith
+
+/-- **Unconditional All-`q` No In-Domination on `PurePSDCriticalObstruction q m`:**
+    No distinct vertices satisfy `N⁻(v) ⊆ N⁻(x)`. -/
+theorem PurePSDCriticalObstruction.not_inN_subset {q m : ℕ}
+    (P : PurePSDCriticalObstruction q m) {v x : Fin m} (hvx : v ≠ x) :
+    let _ := P.decAdj
+    ¬ (inN P.adj v ⊆ inN P.adj x) := by
+  let _ := P.decAdj
+  dsimp only
+  intro hsub
+  have hpm := P.pairMerge_ineq hvx
+  dsimp only at hpm
+  have hL_empty : inN P.adj v \ inN P.adj x = ∅ := Finset.sdiff_eq_empty_iff_subset.mpr hsub
+  rw [hL_empty] at hpm
+  simp only [Finset.card_empty, Nat.cast_zero, zero_mul, Finset.sum_empty, mul_zero, add_zero] at hpm
+  have hm4 : 4 ≤ m := by have := P.hq; have := P.hm; omega
+  have hm2_pos : (0 : ℝ) < (m : ℝ) - 2 := by
+    have : (4 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm4
+    linarith
+  have hq_pos : (0 : ℝ) < (q : ℝ) := by exact_mod_cast (by have := P.hq; omega : 0 < q)
+  have hq₀_pos : 0 < P.q₀ := by linarith [P.hq₀_ge]
+  have hdiff_nn : 0 ≤ 1 / P.q₀ ^ 2 - 1 / (q : ℝ) ^ 2 := by
+    have h1 : P.q₀ ^ 2 ≤ (q : ℝ) ^ 2 := by nlinarith [P.hq₀_lt]
+    have h2 : 1 / (q : ℝ) ^ 2 ≤ 1 / P.q₀ ^ 2 := one_div_le_one_div_of_le (sq_pos_of_pos hq₀_pos) h1
+    linarith
+  have h1mS2_nn : 0 ≤ 1 - ∑ u : Fin m, (P.w u) ^ 2 := by
+    have h := sum_sq_le_sq_sum_of_nonneg P.w (fun u => (P.hw_pos u).le)
+    rw [P.hw_sum, one_pow] at h; linarith
+  have ht1 : 0 ≤ (1 / P.q₀ ^ 2 - 1 / (q : ℝ) ^ 2) * (1 - ∑ u : Fin m, (P.w u) ^ 2) :=
+    mul_nonneg hdiff_nn h1mS2_nn
+  have ht2 : 0 < (P.r v) ^ 2 / P.q₀ ^ 2 := div_pos (sq_pos_of_pos (P.hr_pos v)) (sq_pos_of_pos hq₀_pos)
+  have ht3 : 0 < 2 * P.w v * P.w x / (q : ℝ) ^ 2 :=
+    div_pos (by nlinarith [P.hw_pos v, P.hw_pos x]) (sq_pos_of_pos hq_pos)
+  have ht4 : 0 ≤ (0 - P.r v / P.q₀) ^ 2 / ((m : ℝ) - 2) := div_nonneg (sq_nonneg _) hm2_pos.le
+  linarith
+
+/-- **Unconditional All-`q` No Out-Domination on `PurePSDCriticalObstruction q m`:**
+    No distinct vertices satisfy `N⁺(v) ⊆ N⁺(x)` (2-line dual via `P.rev`). -/
+theorem PurePSDCriticalObstruction.not_outN_subset {q m : ℕ}
+    (P : PurePSDCriticalObstruction q m) {v x : Fin m} (hvx : v ≠ x) :
+    let _ := P.decAdj
+    ¬ (outN P.adj v ⊆ outN P.adj x) := by
+  let _ := P.decAdj
+  dsimp only
+  intro hsub
+  have hrev := P.rev.not_inN_subset hvx
+  dsimp only at hrev
+  let _ := P.rev.decAdj
+  refine hrev ?_
+  intro u hu
+  have huv : P.adj v u := (mem_inN (adj := P.rev.adj)).mp hu
+  have hxu : P.adj x u := mem_outN.mp (hsub (mem_outN.mpr huv))
+  exact (mem_inN (adj := P.rev.adj)).mpr hxu
+
+private lemma exists_short_walk_of_addArc_not_isQFree {V : Type*} {adj : V → V → Prop} {q : ℕ}
+    (hfree : IsQFree adj q) {u x : V} (hux : u ≠ x)
+    (hnot : ¬ IsQFree (fun a b => adj a b ∨ (a = u ∧ b = x)) q) :
+    ∃ l : ℕ, 1 ≤ l ∧ l ≤ q - 1 ∧ hasWalk adj l x u := by
+  let adj' : V → V → Prop := fun a b => adj a b ∨ (a = u ∧ b = x)
+  have hsplit : ∀ (k : ℕ) (a b : V), hasWalk adj' k a b →
+      hasWalk adj k a b ∨ ∃ j₁ j₂ : ℕ, j₁ + 1 + j₂ ≤ k ∧ hasWalk adj j₁ a u ∧ hasWalk adj j₂ x b := by
+    intro k; induction k with
+    | zero => intro a b h; exact Or.inl h
+    | succ k ih =>
+      intro a b ⟨c, hac, hcb⟩
+      rcases ih c b hcb with hcb_old | ⟨j₁, j₂, hlen, hcu, hxb⟩
+      · rcases hac with h | ⟨rfl, rfl⟩
+        · exact Or.inl ⟨c, h, hcb_old⟩
+        · exact Or.inr ⟨0, k, by omega, rfl, hcb_old⟩
+      · rcases hac with h | ⟨rfl, rfl⟩
+        · exact Or.inr ⟨j₁ + 1, j₂, by omega, ⟨c, h, hcu⟩, hxb⟩
+        · exact Or.inr ⟨0, j₂, by omega, rfl, hxb⟩
+  unfold IsQFree at hnot; push Not at hnot
+  obtain ⟨k, hk1, hkq, a, hwa⟩ := hnot
+  rcases hsplit k a a hwa with hold | ⟨j₁, j₂, hlen, hau, hxa⟩
+  · exact (hfree k hk1 hkq a hold).elim
+  · have hwalk_xu : hasWalk adj (j₂ + j₁) x u := hasWalk_append hxa hau
+    have hpos : 1 ≤ j₂ + j₁ := by
+      by_contra h0; push Not at h0
+      have hj1 : j₁ = 0 := by omega
+      have hj2 : j₂ = 0 := by omega
+      subst hj1; subst hj2
+      exact hux ((show x = a from hxa).trans (show a = u from hau)).symm
+    exact ⟨j₂ + j₁, hpos, by omega, hwalk_xu⟩
+
+/-- **Unconditional All-`q` Chordless `(q + 1)`-Cycle Coverage of Every Arc:**
+    In every `PurePSDCriticalObstruction q m` (`q ≥ 3`), every arc `v → x` lies on a
+    directed `(q + 1)`-cycle `v → x →^{q-1} u → v` with `u ∈ N⁻(v) \ N⁻(x)` and no shorter
+    directed walk from `x` to `u` (at `q = 3`, every arc lies on an induced directed `C₄`). -/
+theorem PurePSDCriticalObstruction.exists_chordless_q_add_one_cycle_of_arc {q m : ℕ}
+    (P : PurePSDCriticalObstruction q m) {v x : Fin m} (hvx : P.adj v x) :
+    ∃ u : Fin m, P.adj u v ∧ ¬ P.adj u x ∧ hasWalk P.adj (q - 1) x u ∧
+      ∀ l : ℕ, 1 ≤ l → l ≤ q - 2 → ¬ hasWalk P.adj l x u := by
+  let _ := P.decAdj
+  have hq3 : 3 ≤ q := P.hq
+  have hvx_ne : v ≠ x := fun h => isQFree_irrefl (by omega) P.hfree v (h ▸ hvx)
+  have hnsub := P.not_inN_subset hvx_ne
+  have hex : ∃ u : Fin m, P.adj u v ∧ ¬ P.adj u x := by
+    by_contra hall; push Not at hall
+    exact hnsub fun u hu => mem_inN.mpr (hall u (mem_inN.mp hu))
+  obtain ⟨u, huv, hnot_ux⟩ := hex
+  have hux_ne : u ≠ x := fun h =>
+    isQFree_asym (by omega) P.hfree hvx (h ▸ huv)
+  obtain ⟨l, hl1, hlq, hwalk⟩ := exists_short_walk_of_addArc_not_isQFree P.hfree hux_ne
+    (P.hmax u x hux_ne hnot_ux)
+  have hno_short : ∀ k : ℕ, 1 ≤ k → k ≤ q - 2 → ¬ hasWalk P.adj k x u := fun k hk1 hkq hw => by
+    have hcyc : hasWalk P.adj (k + 2) x x :=
+      hasWalk_append hw ⟨v, huv, ⟨x, hvx, rfl⟩⟩
+    exact P.hfree (k + 2) (by omega) (by omega) x hcyc
+  have hl_eq : l = q - 1 := by
+    by_contra hne
+    exact hno_short l hl1 (by omega) hwalk
+  subst hl_eq
+  exact ⟨u, huv, hnot_ux, hwalk, hno_short⟩
+
+/-- **Theorem B2 (Exact Centered-`B` Identity for `M̃_{Φ_λ}(A)` — ALL `λ : ℝ`, ALL Digraphs):**
+    Putting `B := λ A - (J - I)`, for every `n ≥ 2` and every `w : V → ℝ`:
+    `wᵀ M̃_{Φ_λ}(A) w = ‖B w‖₂² - (1ᵀ B w)² / (n - 1) - 2 wᵀ B w`. -/
+theorem mSubMatFormR_eq_centered_B {V : Type*} [Fintype V] [DecidableEq V]
+    (hcard : 2 ≤ Fintype.card V) (A : V → V → ℝ) (lam : ℝ) (w : V → ℝ) :
+    let B : V → V → ℝ := fun u v => lam * A u v - (if u = v then 0 else 1)
+    mSubMatFormR A lam w =
+      (∑ u : V, (matVec B w u) ^ 2) -
+        (∑ u : V, matVec B w u) ^ 2 / ((Fintype.card V : ℝ) - 1) -
+        2 * ∑ u : V, w u * matVec B w u := by
+  dsimp only
+  set n : ℝ := (Fintype.card V : ℝ)
+  have hn1_ne : n - 1 ≠ 0 := by
+    have : (2 : ℝ) ≤ (Fintype.card V : ℝ) := by exact_mod_cast hcard
+    dsimp only [n]; linarith
+  let B : V → V → ℝ := fun u v => lam * A u v - (if u = v then 0 else 1)
+  set W : ℝ := ∑ u : V, w u
+  set S2 : ℝ := ∑ u : V, (w u) ^ 2
+  set a : V → ℝ := fun u => lam * matVec A w u
+  set Y : ℝ := ∑ u : V, a u
+  set Y2 : ℝ := ∑ u : V, (a u) ^ 2
+  set Z : ℝ := ∑ u : V, w u * a u
+  have hb_eq : ∀ u : V, matVec B w u = a u - W + w u := fun u => by
+    unfold matVec B
+    have h1 : ∀ v : V, (lam * A u v - (if u = v then (0 : ℝ) else 1)) * w v =
+        lam * (A u v * w v) - w v + (if u = v then w v else 0) := fun v => by
+      by_cases huv : u = v
+      · simp [huv]; ring
+      · simp [huv]; ring
+    simp_rw [h1, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    have hself : ∑ v : V, (if u = v then w v else 0) = w u := by
+      rw [Finset.sum_eq_single u]
+      · simp
+      · intro v _ hvu; simp [hvu.symm]
+      · intro h; exact absurd (Finset.mem_univ u) h
+    rw [hself]; rfl
+  have hsum_b : ∑ u : V, matVec B w u = Y - (n - 1) * W := by
+    simp_rw [hb_eq]
+    simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const,
+      Finset.card_univ, nsmul_eq_mul]
+    change Y - n * W + W = Y - (n - 1) * W; ring
+  have hsum_wb : ∑ u : V, w u * matVec B w u = Z - W ^ 2 + S2 := by
+    have ht : ∀ u : V, w u * matVec B w u = w u * a u - W * w u + (w u) ^ 2 := fun u => by
+      rw [hb_eq u]; ring
+    simp_rw [ht]
+    simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    change Z - W * W + S2 = Z - W ^ 2 + S2; ring
+  have hsum_b2 : ∑ u : V, (matVec B w u) ^ 2 = Y2 + (n - 2) * W ^ 2 + S2 - 2 * W * Y + 2 * Z := by
+    have ht : ∀ u : V, (matVec B w u) ^ 2 =
+        (a u) ^ 2 + W ^ 2 + (w u) ^ 2 - (2 * W) * a u + 2 * (w u * a u) - (2 * W) * w u := fun u => by
+      rw [hb_eq u]; ring
+    simp_rw [ht]
+    simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+      Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    change Y2 + n * W ^ 2 + S2 - 2 * W * Y + 2 * Z - 2 * W * W = _
+    ring
+  rw [hsum_b, hsum_wb, hsum_b2]
+  unfold mSubMatFormR
+  have hY2_eq : Y2 = lam ^ 2 * ∑ u : V, (matVec A w u) ^ 2 := by
+    dsimp only [Y2, a]; simp_rw [mul_pow, ← Finset.mul_sum]
+  have hY_eq : Y = lam * ∑ u : V, matVec A w u := by
+    dsimp only [Y, a]; rw [← Finset.mul_sum]
+  rw [hY2_eq, hY_eq]
+  change lam ^ 2 * ((∑ u, (matVec A w u) ^ 2) - (∑ u, matVec A w u) ^ 2 / (n - 1)) + (W ^ 2 - S2) = _
+  field_simp [hn1_ne]; ring
+
+/-- **All-`q` Exact Quadratic Arc Identities on `PurePSDCriticalObstruction q m`:** -/
+theorem PurePSDCriticalObstruction.quad_arc_identities {q m : ℕ}
+    (P : PurePSDCriticalObstruction q m) :
+    let _ := P.decAdj
+    (P.q₀ * ∑ u : Fin m, P.w u * matVec (adjMat P.adj) P.w u = P.t - ∑ u : Fin m, P.r u * P.w u) ∧
+    (P.q₀ * ∑ u : Fin m, P.r u * matVec (adjMat P.adj) P.r u = P.t - ∑ u : Fin m, P.r u * P.w u) ∧
+    (P.q₀ * ∑ u : Fin m, P.r u * matVec (adjMat P.adj) P.w u = 1 - ∑ u : Fin m, (P.w u) ^ 2) ∧
+    (P.q₀ * ∑ u : Fin m, P.r u * matVec (adjMat P.adj) P.w u = P.t ^ 2 - ∑ u : Fin m, (P.r u) ^ 2) ∧
+    (2 * (P.q₀ * (∑ u : Fin m, P.w u * matVec (adjMat P.adj) P.w u) - (1 - ∑ u : Fin m, (P.w u) ^ 2)) =
+      (∑ u : Fin m, (P.r u - P.w u) ^ 2) - (P.t - 1) ^ 2) := by
+  let _ := P.decAdj
+  have h1 : P.q₀ * ∑ u : Fin m, P.w u * matVec (adjMat P.adj) P.w u = P.t - ∑ u : Fin m, P.r u * P.w u := by
+    rw [Finset.mul_sum]
+    have ht : ∀ u : Fin m, P.q₀ * (P.w u * matVec (adjMat P.adj) P.w u) = P.t * P.w u - P.r u * P.w u := fun u => by
+      have hq : P.q₀ * matVec (adjMat P.adj) P.w u = P.t - P.r u := by linarith [P.hr_def u]
+      calc P.q₀ * (P.w u * matVec (adjMat P.adj) P.w u)
+          = P.w u * (P.q₀ * matVec (adjMat P.adj) P.w u) := by ring
+        _ = P.w u * (P.t - P.r u) := by rw [hq]
+        _ = P.t * P.w u - P.r u * P.w u := by ring
+    simp_rw [ht, Finset.sum_sub_distrib, ← Finset.mul_sum, P.hw_sum, mul_one]
+  have h2 : P.q₀ * ∑ u : Fin m, P.r u * matVec (adjMat P.adj) P.r u = P.t - ∑ u : Fin m, P.r u * P.w u := by
+    have hswap : ∑ u : Fin m, P.r u * matVec (adjMat P.adj) P.r u =
+        ∑ v : Fin m, P.r v * ∑ u : Fin m, adjMat P.adj u v * P.r u := by
+      unfold matVec
+      simp_rw [Finset.mul_sum]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun v _ => Finset.sum_congr rfl fun u _ => by ring
+    rw [hswap, Finset.mul_sum]
+    have ht : ∀ v : Fin m, P.q₀ * (P.r v * ∑ u : Fin m, adjMat P.adj u v * P.r u) = P.r v - P.r v * P.w v := fun v => by
+      have hq : P.q₀ * ∑ u : Fin m, adjMat P.adj u v * P.r u = 1 - P.w v := by linarith [P.hKKT v]
+      calc P.q₀ * (P.r v * ∑ u : Fin m, adjMat P.adj u v * P.r u)
+          = P.r v * (P.q₀ * ∑ u : Fin m, adjMat P.adj u v * P.r u) := by ring
+        _ = P.r v * (1 - P.w v) := by rw [hq]
+        _ = P.r v - P.r v * P.w v := by ring
+    simp_rw [ht, Finset.sum_sub_distrib, P.hr_sum]
+  have h3 : P.q₀ * ∑ u : Fin m, P.r u * matVec (adjMat P.adj) P.w u = 1 - ∑ u : Fin m, (P.w u) ^ 2 := by
+    have hswap : ∑ u : Fin m, P.r u * matVec (adjMat P.adj) P.w u =
+        ∑ v : Fin m, P.w v * ∑ u : Fin m, adjMat P.adj u v * P.r u := by
+      unfold matVec
+      simp_rw [Finset.mul_sum]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun v _ => Finset.sum_congr rfl fun u _ => by ring
+    rw [hswap, Finset.mul_sum]
+    have ht : ∀ v : Fin m, P.q₀ * (P.w v * ∑ u : Fin m, adjMat P.adj u v * P.r u) = P.w v - (P.w v) ^ 2 := fun v => by
+      have hq : P.q₀ * ∑ u : Fin m, adjMat P.adj u v * P.r u = 1 - P.w v := by linarith [P.hKKT v]
+      calc P.q₀ * (P.w v * ∑ u : Fin m, adjMat P.adj u v * P.r u)
+          = P.w v * (P.q₀ * ∑ u : Fin m, adjMat P.adj u v * P.r u) := by ring
+        _ = P.w v * (1 - P.w v) := by rw [hq]
+        _ = P.w v - (P.w v) ^ 2 := by ring
+    simp_rw [ht, Finset.sum_sub_distrib, P.hw_sum]
+  have h4 : P.q₀ * ∑ u : Fin m, P.r u * matVec (adjMat P.adj) P.w u = P.t ^ 2 - ∑ u : Fin m, (P.r u) ^ 2 := by
+    rw [Finset.mul_sum]
+    have ht : ∀ u : Fin m, P.q₀ * (P.r u * matVec (adjMat P.adj) P.w u) = P.t * P.r u - (P.r u) ^ 2 := fun u => by
+      have hq : P.q₀ * matVec (adjMat P.adj) P.w u = P.t - P.r u := by linarith [P.hr_def u]
+      calc P.q₀ * (P.r u * matVec (adjMat P.adj) P.w u)
+          = P.r u * (P.q₀ * matVec (adjMat P.adj) P.w u) := by ring
+        _ = P.r u * (P.t - P.r u) := by rw [hq]
+        _ = P.t * P.r u - (P.r u) ^ 2 := by ring
+    simp_rw [ht, Finset.sum_sub_distrib, ← Finset.mul_sum, P.hr_sum]; ring
+  have h5 : 2 * (P.q₀ * (∑ u : Fin m, P.w u * matVec (adjMat P.adj) P.w u) - (1 - ∑ u : Fin m, (P.w u) ^ 2)) =
+      (∑ u : Fin m, (P.r u - P.w u) ^ 2) - (P.t - 1) ^ 2 := by
+    have hexp : ∑ u : Fin m, (P.r u - P.w u) ^ 2 =
+        (∑ u : Fin m, (P.r u) ^ 2) - 2 * (∑ u : Fin m, P.r u * P.w u) + ∑ u : Fin m, (P.w u) ^ 2 := by
+      have : ∀ u, (P.r u - P.w u) ^ 2 = (P.r u) ^ 2 - 2 * (P.r u * P.w u) + (P.w u) ^ 2 := fun u => by ring
+      simp_rw [this, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    linarith
+  exact ⟨h1, h2, h3, h4, h5⟩
+
+/-- **All-`q` Strict Turán Violation or Exact Self-Dual Dichotomy on `PurePSDCriticalObstruction q m`:**
+    Pure-SOS identity on `M̃_{Φ_{q₀}}(D)` forces either `1 - ‖w‖² < q₀ wᵀ A w` (strict asymmetry)
+    or exact self-dual balance `t = 1` and `r = w` identically. -/
+theorem PurePSDCriticalObstruction.turan_strict_or_selfDual {q m : ℕ}
+    (P : PurePSDCriticalObstruction q m) :
+    let _ := P.decAdj
+    (1 - ∑ u : Fin m, (P.w u) ^ 2 < P.q₀ * ∑ u : Fin m, P.w u * matVec (adjMat P.adj) P.w u) ∨
+      (P.t = 1 ∧ ∀ u : Fin m, P.r u = P.w u) := by
+  let _ := P.decAdj
+  by_cases hlt : 1 - ∑ u : Fin m, (P.w u) ^ 2 < P.q₀ * ∑ u : Fin m, P.w u * matVec (adjMat P.adj) P.w u
+  · exact Or.inl hlt
+  · right
+    push Not at hlt
+    have hm2 : 2 ≤ m := by have := P.hq; have := P.hm; omega
+    have hm1_pos : (0 : ℝ) < (m : ℝ) - 1 := by
+      have : (2 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm2
+      linarith
+    have hm1_ne : (m : ℝ) - 1 ≠ 0 := hm1_pos.ne'
+    set α : ℝ := ∑ u : Fin m, (P.w u) ^ 2
+    have h1mα_pos : 0 < 1 - α := by
+      have hsq : (∑ u : Fin m, P.w u) ^ 2 = α + ∑ u : Fin m, ∑ v ∈ Finset.univ.erase u, P.w u * P.w v := by
+        rw [sq, Finset.sum_mul]
+        have h1 : ∀ u : Fin m, P.w u * ∑ v : Fin m, P.w v = (P.w u) ^ 2 + ∑ v ∈ Finset.univ.erase u, P.w u * P.w v := fun u => by
+          rw [Finset.mul_sum]
+          have hsp := Finset.add_sum_erase Finset.univ (fun v : Fin m => P.w u * P.w v) (Finset.mem_univ u)
+          linarith [sq (P.w u)]
+        simp_rw [h1, Finset.sum_add_distrib]; rfl
+      have hpair_pos : 0 < ∑ u : Fin m, ∑ v ∈ Finset.univ.erase u, P.w u * P.w v := by
+        have h0 : (⟨0, by omega⟩ : Fin m) ∈ (Finset.univ : Finset (Fin m)) := Finset.mem_univ _
+        have h1 : (⟨1, by omega⟩ : Fin m) ∈ Finset.univ.erase (⟨0, by omega⟩ : Fin m) :=
+          Finset.mem_erase.mpr ⟨by simp [Fin.ext_iff], Finset.mem_univ _⟩
+        have hle1 : P.w ⟨0, by omega⟩ * P.w ⟨1, by omega⟩ ≤
+            ∑ v ∈ Finset.univ.erase (⟨0, by omega⟩ : Fin m), P.w ⟨0, by omega⟩ * P.w v :=
+          Finset.single_le_sum (f := fun v : Fin m => P.w ⟨0, by omega⟩ * P.w v)
+            (fun v _ => mul_nonneg (P.hw_pos _).le (P.hw_pos _).le) h1
+        have hle2 : (∑ v ∈ Finset.univ.erase (⟨0, by omega⟩ : Fin m), P.w ⟨0, by omega⟩ * P.w v) ≤
+            ∑ u : Fin m, ∑ v ∈ Finset.univ.erase u, P.w u * P.w v :=
+          Finset.single_le_sum (f := fun u : Fin m => ∑ v ∈ Finset.univ.erase u, P.w u * P.w v)
+            (fun u _ => Finset.sum_nonneg fun v _ => mul_nonneg (P.hw_pos _).le (P.hw_pos _).le) h0
+        linarith [mul_pos (P.hw_pos ⟨0, by omega⟩) (P.hw_pos ⟨1, by omega⟩)]
+      rw [P.hw_sum, one_pow] at hsq; linarith
+    set η : ℝ := 1 - α - P.q₀ * ∑ u : Fin m, P.w u * matVec (adjMat P.adj) P.w u
+    have hη_nn : 0 ≤ η := by dsimp [η, α]; linarith
+    have hη_le : η ≤ 1 - α := by
+      have hnn : 0 ≤ P.q₀ * ∑ u : Fin m, P.w u * matVec (adjMat P.adj) P.w u :=
+        mul_nonneg (by linarith [P.hq₀_ge]) (Finset.sum_nonneg fun u _ =>
+          mul_nonneg (P.hw_pos u).le (Finset.sum_nonneg fun v _ =>
+            mul_nonneg (by unfold adjMat; split_ifs <;> norm_num) (P.hw_pos v).le))
+      dsimp [η]; linarith
+    let e : Fin m → ℝ := fun u => 1 - P.q₀ * matVec (adjMat P.adj) P.w u - P.w u
+    set S : ℝ := ∑ u : Fin m, e u
+    have hS_eq : S = ((m : ℝ) - 1) - P.q₀ * ∑ u : Fin m, matVec (adjMat P.adj) P.w u := by
+      dsimp [S, e]; simp_rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+        Fintype.card_fin, nsmul_eq_mul, ← Finset.mul_sum, P.hw_sum]; ring
+    have hxe : ∑ u : Fin m, P.w u * e u = η := by
+      have ht : ∀ u, P.w u * e u = P.w u - P.q₀ * (P.w u * matVec (adjMat P.adj) P.w u) - (P.w u) ^ 2 :=
+        fun u => by dsimp [e]; ring
+      simp_rw [ht, Finset.sum_sub_distrib, ← Finset.mul_sum, P.hw_sum]
+      dsimp [η, α]; ring
+    have he2 : ∑ u : Fin m, (e u) ^ 2 = P.q₀ ^ 2 * (∑ u : Fin m, (matVec (adjMat P.adj) P.w u) ^ 2) -
+        2 * P.q₀ * (∑ u : Fin m, matVec (adjMat P.adj) P.w u) + (m : ℝ) - α - 2 * η := by
+      have ht : ∀ u, (e u) ^ 2 = 1 - (2 * P.q₀) * matVec (adjMat P.adj) P.w u +
+          P.q₀ ^ 2 * (matVec (adjMat P.adj) P.w u) ^ 2 - 2 * P.w u +
+          (2 * P.q₀) * (P.w u * matVec (adjMat P.adj) P.w u) + (P.w u) ^ 2 := fun u => by dsimp [e]; ring
+      simp_rw [ht]
+      simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const,
+        Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← Finset.mul_sum, P.hw_sum]
+      dsimp [η, α]; ring
+    have hsq1_exp : ∑ u : Fin m, (e u - (S / ((m : ℝ) - 1)) * (1 - P.w u)) ^ 2 =
+        (∑ u : Fin m, (e u) ^ 2) - 2 * (S / ((m : ℝ) - 1)) * (S - η) +
+        (S / ((m : ℝ) - 1)) ^ 2 * ((m : ℝ) - 2 + α) := by
+      have ht : ∀ u, (e u - (S / ((m : ℝ) - 1)) * (1 - P.w u)) ^ 2 =
+          (e u) ^ 2 - (2 * (S / ((m : ℝ) - 1))) * (e u - P.w u * e u) +
+          (S / ((m : ℝ) - 1)) ^ 2 * (1 - 2 * P.w u + (P.w u) ^ 2) := fun u => by ring
+      simp_rw [ht]
+      simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+        Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, P.hw_sum, hxe]
+      change (∑ u, (e u) ^ 2) - 2 * (S / ((m : ℝ) - 1)) * (S - η) +
+        (S / ((m : ℝ) - 1)) ^ 2 * ((m : ℝ) * 1 - 2 * 1 + α) = _
+      ring
+    have hmSub_zero : mSubMatFormR (adjMat P.adj) P.q₀ P.w = 0 := by
+      have hz := P.hzero
+      rw [normUsqShiftR_eq_normUsqShiftMat,
+        normUsqShiftMat_eq_mSubMatFormR_add_sq (by rw [Fintype.card_fin]; exact hm2)] at hz
+      have htsum : P.t = P.q₀ * (∑ u : Fin m, matVec (adjMat P.adj) P.w u) / ((m : ℝ) - 1) := by
+        have hsum_r : ∑ u : Fin m, P.r u = (m : ℝ) * P.t - P.q₀ * ∑ u : Fin m, matVec (adjMat P.adj) P.w u := by
+          simp_rw [P.hr_def, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+            Fintype.card_fin, nsmul_eq_mul, ← Finset.mul_sum]
+        have h1 : ((m : ℝ) - 1) * P.t = P.q₀ * ∑ u : Fin m, matVec (adjMat P.adj) P.w u := by
+          linarith [P.hr_sum]
+        rw [eq_div_iff hm1_ne]; linarith
+      rw [Fintype.card_fin] at hz
+      rw [htsum, sub_self, zero_pow (by decide), mul_zero, add_zero] at hz
+      exact hz
+    have hSOS : mSubMatFormR (adjMat P.adj) P.q₀ P.w =
+        (∑ u : Fin m, (e u - (S / ((m : ℝ) - 1)) * (1 - P.w u)) ^ 2) +
+        (1 - α) * (S / ((m : ℝ) - 1) - η / (1 - α)) ^ 2 +
+        η * (2 * (1 - α) - η) / (1 - α) := by
+      rw [hsq1_exp, he2]
+      unfold mSubMatFormR; rw [Fintype.card_fin, P.hw_sum, one_pow, hS_eq]
+      change P.q₀ ^ 2 * ((∑ u, (matVec (adjMat P.adj) P.w u) ^ 2) -
+        (∑ u, matVec (adjMat P.adj) P.w u) ^ 2 / ((m : ℝ) - 1)) + (1 - α) = _
+      field_simp [hm1_ne, h1mα_pos.ne']; ring
+    have hterm1_nn : 0 ≤ ∑ u : Fin m, (e u - (S / ((m : ℝ) - 1)) * (1 - P.w u)) ^ 2 :=
+      Finset.sum_nonneg fun _ _ => sq_nonneg _
+    have hterm2_nn : 0 ≤ (1 - α) * (S / ((m : ℝ) - 1) - η / (1 - α)) ^ 2 :=
+      mul_nonneg h1mα_pos.le (sq_nonneg _)
+    have hterm3_nn : 0 ≤ η * (2 * (1 - α) - η) / (1 - α) :=
+      div_nonneg (mul_nonneg hη_nn (by linarith)) h1mα_pos.le
+    have h3_zero : η * (2 * (1 - α) - η) / (1 - α) = 0 := by linarith
+    have hη_zero : η = 0 := by
+      have hmul0 : η * (2 * (1 - α) - η) = 0 := (div_eq_zero_iff.mp h3_zero).resolve_right h1mα_pos.ne'
+      exact (mul_eq_zero.mp hmul0).resolve_right (by linarith)
+    have h2_zero : (1 - α) * (S / ((m : ℝ) - 1) - η / (1 - α)) ^ 2 = 0 := by linarith
+    have hS_zero : S = 0 := by
+      rw [hη_zero, zero_div, sub_zero] at h2_zero
+      have hsq0 : (S / ((m : ℝ) - 1)) ^ 2 = 0 := (mul_eq_zero.mp h2_zero).resolve_left h1mα_pos.ne'
+      exact (div_eq_zero_iff.mp (sq_eq_zero_iff.mp hsq0)).resolve_right hm1_ne
+    have h1_zero : ∑ u : Fin m, (e u - (S / ((m : ℝ) - 1)) * (1 - P.w u)) ^ 2 = 0 := by linarith
+    simp only [hS_zero, zero_div, zero_mul, sub_zero] at h1_zero
+    have he_zero : ∀ u : Fin m, e u = 0 := fun u =>
+      sq_eq_zero_iff.mp ((Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => sq_nonneg _)).mp h1_zero u (Finset.mem_univ u))
+    have ht1 : P.t = 1 := by
+      have hsum_r : ∑ u : Fin m, P.r u = (m : ℝ) * P.t - P.q₀ * ∑ u : Fin m, matVec (adjMat P.adj) P.w u := by
+        simp_rw [P.hr_def, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+          Fintype.card_fin, nsmul_eq_mul, ← Finset.mul_sum]
+      have : ((m : ℝ) - 1) * P.t = (m : ℝ) - 1 := by linarith [P.hr_sum, hS_eq, hS_zero]
+      nlinarith
+    refine ⟨ht1, fun u => ?_⟩
+    have hr := P.hr_def u
+    have heu : 1 - P.q₀ * matVec (adjMat P.adj) P.w u - P.w u = 0 := he_zero u
+    linarith
+
+/-- **Theorem B3 (Unconditional `q = 3` Strict Asymmetry & Weighted Conjecture-E Violation):**
+    On EVERY `PurePSDCriticalObstruction 3 m`, weighted Seymour rules out the self-dual branch
+    `r = w`, forcing unconditionally:
+    (1) `1 - ‖w‖² < q₀ wᵀ A w`,
+    (2) `rᵀ A w < wᵀ A w = rᵀ A r` (strict primal/dual asymmetry),
+    (3) `(t - 1)² < ‖r - w‖²` (hence `r ≠ w`),
+    (4) `wᵀ N₂ w < (q₀ - 2) wᵀ A w < wᵀ A w` (strict violation of weighted Conjecture E). -/
+theorem PurePSDCriticalObstruction.strict_asymmetry_and_conjE_violation_q3 {m : ℕ}
+    (P : PurePSDCriticalObstruction 3 m) :
+    let _ := P.decAdj
+    (1 - ∑ u : Fin m, (P.w u) ^ 2 < P.q₀ * ∑ u : Fin m, P.w u * matVec (adjMat P.adj) P.w u) ∧
+    (∑ u : Fin m, P.r u * matVec (adjMat P.adj) P.w u < ∑ u : Fin m, P.w u * matVec (adjMat P.adj) P.w u) ∧
+    ((P.t - 1) ^ 2 < ∑ u : Fin m, (P.r u - P.w u) ^ 2) ∧
+    (∑ u : Fin m, P.w u * (∑ z ∈ OAI.SeymourSecondNeighborhood.secondNeighbors P.adj u, P.w z) <
+      (P.q₀ - 2) * ∑ u : Fin m, P.w u * matVec (adjMat P.adj) P.w u) := by
+  let _ := P.decAdj
+  classical
+  have hm4 : 4 ≤ m := by have := P.hm; omega
+  have hq₀_pos : 0 < P.q₀ := by linarith [P.hq₀_ge]
+  have hdisj_sum : ∀ u : Fin m,
+      P.w u + matVec (adjMat P.adj) P.w u + (∑ z : Fin m, adjMat P.adj z u * P.w z) +
+        (∑ z ∈ OAI.SeymourSecondNeighborhood.secondNeighbors P.adj u, P.w z) ≤ 1 := by
+    intro u
+    have hpt : ∀ z : Fin m,
+        ((if z = u then (1 : ℝ) else 0) + adjMat P.adj u z + adjMat P.adj z u +
+          (if z ∈ OAI.SeymourSecondNeighborhood.secondNeighbors P.adj u then (1 : ℝ) else 0)) * P.w z ≤ P.w z := by
+      intro z
+      suffices h1 : (if z = u then (1 : ℝ) else 0) + adjMat P.adj u z + adjMat P.adj z u +
+          (if z ∈ OAI.SeymourSecondNeighborhood.secondNeighbors P.adj u then (1 : ℝ) else 0) ≤ 1 by
+        nlinarith [P.hw_pos z]
+      unfold adjMat
+      by_cases hzu : z = u
+      · subst hzu
+        have hirr : ¬ P.adj z z := isQFree_irrefl (by decide : 1 ≤ 3) P.hfree z
+        have hnot2 : z ∉ OAI.SeymourSecondNeighborhood.secondNeighbors P.adj z := fun h =>
+          (OAI.SeymourSecondNeighborhood.mem_secondNeighbors.mp h).1 rfl
+        simp [hirr, hnot2]
+      · by_cases huz : P.adj u z
+        · have hnot_zu : ¬ P.adj z u := isQFree_asym (by decide : 2 ≤ 3) P.hfree huz
+          have hnot2 : z ∉ OAI.SeymourSecondNeighborhood.secondNeighbors P.adj u := fun h =>
+            (OAI.SeymourSecondNeighborhood.mem_secondNeighbors.mp h).2.1 huz
+          simp [hzu, huz, hnot_zu, hnot2]
+        · by_cases hzu_adj : P.adj z u
+          · have hnot2 : z ∉ OAI.SeymourSecondNeighborhood.secondNeighbors P.adj u := fun h => by
+              obtain ⟨_, _, k, huk, hkz⟩ := OAI.SeymourSecondNeighborhood.mem_secondNeighbors.mp h
+              exact isQFree_no_tri (le_refl 3) P.hfree huk hkz hzu_adj
+            simp [hzu, huz, hzu_adj, hnot2]
+          · by_cases h2 : z ∈ OAI.SeymourSecondNeighborhood.secondNeighbors P.adj u <;>
+              simp [hzu, huz, hzu_adj, h2]
+    have hsum_le := Finset.sum_le_sum fun z (_ : z ∈ Finset.univ) => hpt z
+    rw [P.hw_sum] at hsum_le
+    have hlhs : ∑ z : Fin m,
+        ((if z = u then (1 : ℝ) else 0) + adjMat P.adj u z + adjMat P.adj z u +
+          (if z ∈ OAI.SeymourSecondNeighborhood.secondNeighbors P.adj u then (1 : ℝ) else 0)) * P.w z =
+        P.w u + matVec (adjMat P.adj) P.w u + (∑ z : Fin m, adjMat P.adj z u * P.w z) +
+          (∑ z ∈ OAI.SeymourSecondNeighborhood.secondNeighbors P.adj u, P.w z) := by
+      simp_rw [add_mul, Finset.sum_add_distrib]
+      have hself : ∑ z : Fin m, (if z = u then (1 : ℝ) else 0) * P.w z = P.w u := by
+        rw [Finset.sum_eq_single u]
+        · simp
+        · intro z _ hzu; simp [hzu]
+        · intro h; exact absurd (Finset.mem_univ u) h
+      have hsec : ∑ z : Fin m, (if z ∈ OAI.SeymourSecondNeighborhood.secondNeighbors P.adj u then (1 : ℝ) else 0) * P.w z =
+          ∑ z ∈ OAI.SeymourSecondNeighborhood.secondNeighbors P.adj u, P.w z := by
+        have ht : ∀ z : Fin m,
+            (if z ∈ OAI.SeymourSecondNeighborhood.secondNeighbors P.adj u then (1 : ℝ) else 0) * P.w z =
+              if z ∈ OAI.SeymourSecondNeighborhood.secondNeighbors P.adj u then P.w z else 0 := fun z => by
+          split_ifs <;> ring
+        simp_rw [ht, ← Finset.sum_filter]
+        congr 1; ext z; simp
+      rw [hself, hsec]; rfl
+    linarith
+  have hturan : 1 - ∑ u : Fin m, (P.w u) ^ 2 < P.q₀ * ∑ u : Fin m, P.w u * matVec (adjMat P.adj) P.w u := by
+    rcases P.turan_strict_or_selfDual with hstrict | ⟨ht1, hrw⟩
+    · exact hstrict
+    · exfalso
+      have : Nonempty (Fin m) := ⟨⟨0, by omega⟩⟩
+      have hor : OAI.SeymourSecondNeighborhood.IsOriented P.adj :=
+        ⟨isQFree_irrefl (by decide : 1 ≤ 3) P.hfree, isQFree_asym (by decide : 2 ≤ 3) P.hfree⟩
+      obtain ⟨v, hv⟩ := BR.TwoSeymour.weighted_good_real P.adj hor P.w P.hw_pos
+      have hfirst : ∑ z ∈ OAI.SeymourSecondNeighborhood.firstNeighbors P.adj v, P.w z = matVec (adjMat P.adj) P.w v := by
+        rw [matVec_adjMat_eq_outN]
+        congr 1; ext z; simp [OAI.SeymourSecondNeighborhood.mem_firstNeighbors, mem_outN]
+      rw [hfirst] at hv
+      have hrow := hdisj_sum v
+      have hfwd : P.q₀ * matVec (adjMat P.adj) P.w v = 1 - P.w v := by
+        have := P.hr_def v; rw [ht1, hrw v] at this; linarith
+      have hbwd : P.q₀ * (∑ z : Fin m, adjMat P.adj z v * P.w z) = 1 - P.w v := by
+        have hk := P.hKKT v
+        have hrew : ∑ u : Fin m, adjMat P.adj u v * P.r u = ∑ z : Fin m, adjMat P.adj z v * P.w z :=
+          Finset.sum_congr rfl fun u _ => by rw [hrw u]
+        rw [hrew] at hk; linarith
+      have hwv_lt1 : P.w v < 1 := by
+        have hother : ∃ u : Fin m, u ≠ v := by
+          by_cases hv0 : v = ⟨0, by omega⟩
+          · exact ⟨⟨1, by omega⟩, by rw [hv0]; simp [Fin.ext_iff]⟩
+          · exact ⟨⟨0, by omega⟩, Ne.symm hv0⟩
+        obtain ⟨u, huv⟩ := hother
+        have hsp := Finset.add_sum_erase Finset.univ P.w (Finset.mem_univ v)
+        have hle : P.w u ≤ ∑ z ∈ Finset.univ.erase v, P.w z :=
+          Finset.single_le_sum (fun z _ => (P.hw_pos z).le) (Finset.mem_erase.mpr ⟨huv, Finset.mem_univ u⟩)
+        linarith [P.hw_pos u, P.hw_sum]
+      have hq₀_lt3 : P.q₀ < 3 := by exact_mod_cast P.hq₀_lt
+      have hmul : P.q₀ * (P.w v + 2 * matVec (adjMat P.adj) P.w v + ∑ z : Fin m, adjMat P.adj z v * P.w z) ≤ P.q₀ := by
+        nlinarith
+      nlinarith
+  obtain ⟨_, _, h3, _, h5⟩ := P.quad_arc_identities
+  have hasym : ∑ u : Fin m, P.r u * matVec (adjMat P.adj) P.w u <
+      ∑ u : Fin m, P.w u * matVec (adjMat P.adj) P.w u := by
+    have : P.q₀ * ∑ u : Fin m, P.r u * matVec (adjMat P.adj) P.w u <
+        P.q₀ * ∑ u : Fin m, P.w u * matVec (adjMat P.adj) P.w u := by linarith
+    exact lt_of_mul_lt_mul_left this hq₀_pos.le
+  have hdiff_sq : (P.t - 1) ^ 2 < ∑ u : Fin m, (P.r u - P.w u) ^ 2 := by linarith
+  have hconjE : ∑ u : Fin m, P.w u * (∑ z ∈ OAI.SeymourSecondNeighborhood.secondNeighbors P.adj u, P.w z) <
+      (P.q₀ - 2) * ∑ u : Fin m, P.w u * matVec (adjMat P.adj) P.w u := by
+    have hsum_w := Finset.sum_le_sum fun u (_ : u ∈ Finset.univ) =>
+      mul_le_mul_of_nonneg_left (hdisj_sum u) (P.hw_pos u).le
+    simp_rw [mul_one, P.hw_sum, mul_add, Finset.sum_add_distrib] at hsum_w
+    have hsq : ∑ u : Fin m, P.w u * P.w u = ∑ u : Fin m, (P.w u) ^ 2 :=
+      Finset.sum_congr rfl fun u _ => by ring
+    have hbwd_eq : ∑ u : Fin m, P.w u * ∑ z : Fin m, adjMat P.adj z u * P.w z =
+        ∑ u : Fin m, P.w u * matVec (adjMat P.adj) P.w u := by
+      unfold matVec
+      simp_rw [Finset.mul_sum]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun z _ => Finset.sum_congr rfl fun u _ => by ring
+    rw [hsq, hbwd_eq] at hsum_w
+    linarith
+  exact ⟨hturan, hasym, hdiff_sq, hconjE⟩
+
+/-! ### Part 25B: One-Negative-Eigenvalue Copositive ⇒ `SPN` & Unconditional All-Shift Tournament `M̃_{Φ_2}(T) ∈ SPN` -/
+
+namespace OneNegSPN
+
+private lemma orth2_trace_le {r : ℕ} (Q : Fin r → Fin r → ℝ)
+    (hQ_psd : ∀ x : Fin r → ℝ, 0 ≤ ∑ i, ∑ j, x i * Q i j * x j)
+    (e₁ e₂ : Fin r → ℝ) (he1 : ∑ i, (e₁ i) ^ 2 = 1) (he2 : ∑ i, (e₂ i) ^ 2 = 1)
+    (he12 : ∑ i, e₁ i * e₂ i = 0) :
+    (∑ i, ∑ j, e₁ i * Q i j * e₁ j) + (∑ i, ∑ j, e₂ i * Q i j * e₂ j) ≤ ∑ i, Q i i := by
+  have hsum_nn : 0 ≤ ∑ k : Fin r,
+      ∑ i : Fin r, ∑ j : Fin r,
+        ((if i = k then (1 : ℝ) else 0) - e₁ k * e₁ i - e₂ k * e₂ i) * Q i j *
+        ((if j = k then (1 : ℝ) else 0) - e₁ k * e₁ j - e₂ k * e₂ j) :=
+    Finset.sum_nonneg fun k _ => hQ_psd _
+  have hproj : ∀ i j : Fin r,
+      ∑ k : Fin r,
+        ((if i = k then (1 : ℝ) else 0) - e₁ k * e₁ i - e₂ k * e₂ i) *
+        ((if j = k then (1 : ℝ) else 0) - e₁ k * e₁ j - e₂ k * e₂ j) =
+      (if i = j then (1 : ℝ) else 0) - e₁ i * e₁ j - e₂ i * e₂ j := by
+    intro i j
+    have hexp : ∀ k : Fin r,
+        ((if i = k then (1 : ℝ) else 0) - e₁ k * e₁ i - e₂ k * e₂ i) *
+        ((if j = k then (1 : ℝ) else 0) - e₁ k * e₁ j - e₂ k * e₂ j) =
+        (if i = k then (1 : ℝ) else 0) * (if j = k then (1 : ℝ) else 0)
+        - (if i = k then (1 : ℝ) else 0) * (e₁ k * e₁ j)
+        - (if i = k then (1 : ℝ) else 0) * (e₂ k * e₂ j)
+        - (e₁ k * e₁ i) * (if j = k then (1 : ℝ) else 0)
+        - (e₂ k * e₂ i) * (if j = k then (1 : ℝ) else 0)
+        + (e₁ i * e₁ j) * (e₁ k) ^ 2
+        + (e₂ i * e₂ j) * (e₂ k) ^ 2
+        + (e₁ i * e₂ j + e₂ i * e₁ j) * (e₁ k * e₂ k) := fun k => by ring
+    simp_rw [hexp, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    rw [he1, he2, he12]
+    have hdd : ∑ k : Fin r, (if i = k then (1 : ℝ) else 0) * (if j = k then (1 : ℝ) else 0) =
+        if i = j then (1 : ℝ) else 0 := by
+      rw [Finset.sum_eq_single i]
+      · by_cases hij : i = j <;> simp [hij, eq_comm]
+      · intro k _ hki; simp [hki.symm]
+      · intro h; exact absurd (Finset.mem_univ i) h
+    have h1a : ∑ k : Fin r, (if i = k then (1 : ℝ) else 0) * (e₁ k * e₁ j) = e₁ i * e₁ j := by
+      rw [Finset.sum_eq_single i]
+      · simp
+      · intro k _ hki; simp [hki.symm]
+      · intro h; exact absurd (Finset.mem_univ i) h
+    have h2a : ∑ k : Fin r, (if i = k then (1 : ℝ) else 0) * (e₂ k * e₂ j) = e₂ i * e₂ j := by
+      rw [Finset.sum_eq_single i]
+      · simp
+      · intro k _ hki; simp [hki.symm]
+      · intro h; exact absurd (Finset.mem_univ i) h
+    have h1b : ∑ k : Fin r, (e₁ k * e₁ i) * (if j = k then (1 : ℝ) else 0) = e₁ i * e₁ j := by
+      rw [Finset.sum_eq_single j]
+      · simp [mul_comm]
+      · intro k _ hkj; simp [hkj.symm]
+      · intro h; exact absurd (Finset.mem_univ j) h
+    have h2b : ∑ k : Fin r, (e₂ k * e₂ i) * (if j = k then (1 : ℝ) else 0) = e₂ i * e₂ j := by
+      rw [Finset.sum_eq_single j]
+      · simp [mul_comm]
+      · intro k _ hkj; simp [hkj.symm]
+      · intro h; exact absurd (Finset.mem_univ j) h
+    rw [hdd, h1a, h2a, h1b, h2b]; ring
+  have heq : ∑ k : Fin r,
+      ∑ i : Fin r, ∑ j : Fin r,
+        ((if i = k then (1 : ℝ) else 0) - e₁ k * e₁ i - e₂ k * e₂ i) * Q i j *
+        ((if j = k then (1 : ℝ) else 0) - e₁ k * e₁ j - e₂ k * e₂ j) =
+      (∑ i : Fin r, Q i i) - (∑ i, ∑ j, e₁ i * Q i j * e₁ j) - (∑ i, ∑ j, e₂ i * Q i j * e₂ j) := by
+    have hswap : ∑ k : Fin r, ∑ i : Fin r, ∑ j : Fin r,
+        ((if i = k then (1 : ℝ) else 0) - e₁ k * e₁ i - e₂ k * e₂ i) * Q i j *
+        ((if j = k then (1 : ℝ) else 0) - e₁ k * e₁ j - e₂ k * e₂ j) =
+        ∑ i : Fin r, ∑ j : Fin r, Q i j *
+          ∑ k : Fin r,
+            ((if i = k then (1 : ℝ) else 0) - e₁ k * e₁ i - e₂ k * e₂ i) *
+            ((if j = k then (1 : ℝ) else 0) - e₁ k * e₁ j - e₂ k * e₂ j) := by
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun k _ => by ring
+    rw [hswap]
+    simp_rw [hproj, mul_sub, Finset.sum_sub_distrib]
+    have htr : ∑ i : Fin r, ∑ j : Fin r, Q i j * (if i = j then (1 : ℝ) else 0) = ∑ i : Fin r, Q i i := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [Finset.sum_eq_single i]
+      · simp
+      · intro j _ hji; simp [hji.symm]
+      · intro h; exact absurd (Finset.mem_univ i) h
+    have hq1 : ∑ i : Fin r, ∑ j : Fin r, Q i j * (e₁ i * e₁ j) = ∑ i, ∑ j, e₁ i * Q i j * e₁ j :=
+      Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+    have hq2 : ∑ i : Fin r, ∑ j : Fin r, Q i j * (e₂ i * e₂ j) = ∑ i, ∑ j, e₂ i * Q i j * e₂ j :=
+      Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+    rw [htr, hq1, hq2]
+  linarith
+
+private lemma orth1_trace_le {r : ℕ} (Q : Fin r → Fin r → ℝ)
+    (hQ_psd : ∀ x : Fin r → ℝ, 0 ≤ ∑ i, ∑ j, x i * Q i j * x j)
+    (e : Fin r → ℝ) (he : ∑ i, (e i) ^ 2 = 1) :
+    (∑ i, ∑ j, e i * Q i j * e j) ≤ ∑ i, Q i i := by
+  have hsum_nn : 0 ≤ ∑ k : Fin r, ∑ i : Fin r, ∑ j : Fin r,
+      ((if i = k then (1 : ℝ) else 0) - e k * e i) * Q i j *
+      ((if j = k then (1 : ℝ) else 0) - e k * e j) :=
+    Finset.sum_nonneg fun k _ => hQ_psd _
+  have hproj : ∀ i j : Fin r,
+      ∑ k : Fin r, ((if i = k then (1 : ℝ) else 0) - e k * e i) *
+        ((if j = k then (1 : ℝ) else 0) - e k * e j) =
+      (if i = j then (1 : ℝ) else 0) - e i * e j := by
+    intro i j
+    have hexp : ∀ k : Fin r,
+        ((if i = k then (1 : ℝ) else 0) - e k * e i) *
+        ((if j = k then (1 : ℝ) else 0) - e k * e j) =
+        (if i = k then (1 : ℝ) else 0) * (if j = k then (1 : ℝ) else 0)
+        - (if i = k then (1 : ℝ) else 0) * (e k * e j)
+        - (e k * e i) * (if j = k then (1 : ℝ) else 0)
+        + (e i * e j) * (e k) ^ 2 := fun k => by ring
+    simp_rw [hexp, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    rw [he]
+    have hdd : ∑ k : Fin r, (if i = k then (1 : ℝ) else 0) * (if j = k then (1 : ℝ) else 0) =
+        if i = j then (1 : ℝ) else 0 := by
+      rw [Finset.sum_eq_single i]
+      · by_cases hij : i = j <;> simp [hij, eq_comm]
+      · intro k _ hki; simp [hki.symm]
+      · intro h; exact absurd (Finset.mem_univ i) h
+    have h1a : ∑ k : Fin r, (if i = k then (1 : ℝ) else 0) * (e k * e j) = e i * e j := by
+      rw [Finset.sum_eq_single i]
+      · simp
+      · intro k _ hki; simp [hki.symm]
+      · intro h; exact absurd (Finset.mem_univ i) h
+    have h1b : ∑ k : Fin r, (e k * e i) * (if j = k then (1 : ℝ) else 0) = e i * e j := by
+      rw [Finset.sum_eq_single j]
+      · simp [mul_comm]
+      · intro k _ hkj; simp [hkj.symm]
+      · intro h; exact absurd (Finset.mem_univ j) h
+    rw [hdd, h1a, h1b]; ring
+  have heq : ∑ k : Fin r, ∑ i : Fin r, ∑ j : Fin r,
+      ((if i = k then (1 : ℝ) else 0) - e k * e i) * Q i j *
+      ((if j = k then (1 : ℝ) else 0) - e k * e j) =
+      (∑ i : Fin r, Q i i) - ∑ i, ∑ j, e i * Q i j * e j := by
+    have hswap : ∑ k : Fin r, ∑ i : Fin r, ∑ j : Fin r,
+        ((if i = k then (1 : ℝ) else 0) - e k * e i) * Q i j *
+        ((if j = k then (1 : ℝ) else 0) - e k * e j) =
+        ∑ i : Fin r, ∑ j : Fin r, Q i j *
+          ∑ k : Fin r, ((if i = k then (1 : ℝ) else 0) - e k * e i) *
+            ((if j = k then (1 : ℝ) else 0) - e k * e j) := by
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun k _ => by ring
+    rw [hswap]; simp_rw [hproj, mul_sub, Finset.sum_sub_distrib]
+    have htr : ∑ i : Fin r, ∑ j : Fin r, Q i j * (if i = j then (1 : ℝ) else 0) = ∑ i : Fin r, Q i i := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [Finset.sum_eq_single i]
+      · simp
+      · intro j _ hji; simp [hji.symm]
+      · intro h; exact absurd (Finset.mem_univ i) h
+    have hq1 : ∑ i : Fin r, ∑ j : Fin r, Q i j * (e i * e j) = ∑ i, ∑ j, e i * Q i j * e j :=
+      Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+    rw [htr, hq1]
+  linarith
+
+/-- **2-Vector Matrix-Supremum Trace Bound (Elementary, Zero Matrix Square Roots):** -/
+theorem two_rank1_trace_lower_bound {r : ℕ} (Q : Fin r → Fin r → ℝ)
+    (hQ_psd : ∀ x : Fin r → ℝ, 0 ≤ ∑ i, ∑ j, x i * Q i j * x j)
+    (u₁ u₂ : Fin r → ℝ)
+    (h1 : ∀ x : Fin r → ℝ, (∑ i, u₁ i * x i) ^ 2 ≤ ∑ i, ∑ j, x i * Q i j * x j)
+    (h2 : ∀ x : Fin r → ℝ, (∑ i, u₂ i * x i) ^ 2 ≤ ∑ i, ∑ j, x i * Q i j * x j) :
+    let S : ℝ := (∑ i, (u₁ i) ^ 2) + (∑ i, (u₂ i) ^ 2)
+    let C : ℝ := ∑ i, u₁ i * u₂ i
+    S + Real.sqrt (S ^ 2 - 4 * C ^ 2) ≤ 2 * ∑ i, Q i i := by
+  dsimp only
+  set n1 : ℝ := ∑ i, (u₁ i) ^ 2
+  set n2 : ℝ := ∑ i, (u₂ i) ^ 2
+  set S : ℝ := n1 + n2
+  set C : ℝ := ∑ i, u₁ i * u₂ i
+  have hn1_nn : 0 ≤ n1 := Finset.sum_nonneg fun i _ => sq_nonneg _
+  have hn2_nn : 0 ≤ n2 := Finset.sum_nonneg fun i _ => sq_nonneg _
+  have hcs : C ^ 2 ≤ n1 * n2 := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ u₁ u₂
+  have hdisc_nn : 0 ≤ S ^ 2 - 4 * C ^ 2 := by
+    have hident : S ^ 2 - 4 * C ^ 2 = (n1 - n2) ^ 2 + 4 * (n1 * n2 - C ^ 2) := by
+      dsimp only [S]; ring
+    linarith [sq_nonneg (n1 - n2)]
+  by_cases hdep : n1 * n2 - C ^ 2 = 0
+  · have hsqrt : Real.sqrt (S ^ 2 - 4 * C ^ 2) = |n1 - n2| := by
+      have heq : S ^ 2 - 4 * C ^ 2 = (n1 - n2) ^ 2 := by dsimp only [S]; linarith
+      rw [heq, Real.sqrt_sq_eq_abs]
+    rw [hsqrt]
+    have htr_nn : 0 ≤ ∑ i, Q i i := Finset.sum_nonneg fun k _ => by
+      have hk := hQ_psd (fun i => if i = k then 1 else 0)
+      have heqk : ∑ i, ∑ j, (if i = k then (1 : ℝ) else 0) * Q i j * (if j = k then (1 : ℝ) else 0) = Q k k := by
+        rw [Finset.sum_eq_single k]
+        · rw [Finset.sum_eq_single k]
+          · simp
+          · intro j _ hjk; simp [hjk]
+          · intro h; exact absurd (Finset.mem_univ k) h
+        · intro i _ hik; simp [hik]
+        · intro h; exact absurd (Finset.mem_univ k) h
+      linarith
+    have hle1 : n1 ≤ ∑ i, Q i i := by
+      by_cases h0 : n1 = 0
+      · linarith
+      · have hpos : 0 < n1 := lt_of_le_of_ne hn1_nn (Ne.symm h0)
+        set e : Fin r → ℝ := fun i => u₁ i / Real.sqrt n1
+        have he1 : ∑ i, (e i) ^ 2 = 1 := by
+          have : ∀ i, (e i) ^ 2 = (u₁ i) ^ 2 / n1 := fun i => by
+            dsimp [e]; rw [div_pow, Real.sq_sqrt hn1_nn]
+          simp_rw [this, ← Finset.sum_div]; exact div_self hpos.ne'
+        have hdot : (∑ i, u₁ i * e i) ^ 2 = n1 := by
+          have : ∀ i, u₁ i * e i = (u₁ i) ^ 2 / Real.sqrt n1 := fun i => by dsimp [e]; ring
+          simp_rw [this, ← Finset.sum_div]
+          rw [div_pow, Real.sq_sqrt hn1_nn]
+          change n1 ^ 2 / n1 = n1
+          field_simp [hpos.ne']
+        exact (hdot ▸ h1 e).trans (orth1_trace_le Q hQ_psd e he1)
+    have hle2 : n2 ≤ ∑ i, Q i i := by
+      by_cases h0 : n2 = 0
+      · linarith
+      · have hpos : 0 < n2 := lt_of_le_of_ne hn2_nn (Ne.symm h0)
+        set e : Fin r → ℝ := fun i => u₂ i / Real.sqrt n2
+        have he2 : ∑ i, (e i) ^ 2 = 1 := by
+          have : ∀ i, (e i) ^ 2 = (u₂ i) ^ 2 / n2 := fun i => by
+            dsimp [e]; rw [div_pow, Real.sq_sqrt hn2_nn]
+          simp_rw [this, ← Finset.sum_div]; exact div_self hpos.ne'
+        have hdot : (∑ i, u₂ i * e i) ^ 2 = n2 := by
+          have : ∀ i, u₂ i * e i = (u₂ i) ^ 2 / Real.sqrt n2 := fun i => by dsimp [e]; ring
+          simp_rw [this, ← Finset.sum_div]
+          rw [div_pow, Real.sq_sqrt hn2_nn]
+          change n2 ^ 2 / n2 = n2
+          field_simp [hpos.ne']
+        exact (hdot ▸ h2 e).trans (orth1_trace_le Q hQ_psd e he2)
+    rcases le_or_gt n2 n1 with h | h
+    · rw [abs_of_nonneg (by linarith)]; dsimp only [S]; linarith
+    · rw [abs_of_neg (by linarith)]; dsimp only [S]; linarith
+  · have hdet_pos : 0 < n1 * n2 - C ^ 2 := lt_of_le_of_ne (by linarith) (Ne.symm hdep)
+    have hn1_pos : 0 < n1 := by nlinarith [sq_nonneg C]
+    set s1 : ℝ := Real.sqrt n1
+    have hs1_pos : 0 < s1 := Real.sqrt_pos.mpr hn1_pos
+    set b₁ : Fin r → ℝ := fun i => u₁ i / s1
+    set α : ℝ := C / s1
+    set β : ℝ := Real.sqrt (n1 * n2 - C ^ 2) / s1
+    have hβ_pos : 0 < β := div_pos (Real.sqrt_pos.mpr hdet_pos) hs1_pos
+    set b₂ : Fin r → ℝ := fun i => (u₂ i - α * b₁ i) / β
+    have hb1_sq : ∑ i, (b₁ i) ^ 2 = 1 := by
+      have : ∀ i, (b₁ i) ^ 2 = (u₁ i) ^ 2 / n1 := fun i => by dsimp [b₁, s1]; rw [div_pow, Real.sq_sqrt hn1_nn]
+      simp_rw [this, ← Finset.sum_div]; exact div_self hn1_pos.ne'
+    have hu1_b1 : ∑ i, u₁ i * b₁ i = s1 := by
+      have : ∀ i, u₁ i * b₁ i = (u₁ i) ^ 2 / s1 := fun i => by dsimp [b₁]; ring
+      simp_rw [this, ← Finset.sum_div]
+      change n1 / s1 = s1
+      have hs1sq : s1 ^ 2 = n1 := Real.sq_sqrt hn1_nn
+      field_simp [hs1_pos.ne']; linarith
+    have hu2_b1 : ∑ i, u₂ i * b₁ i = α := by
+      have : ∀ i, u₂ i * b₁ i = (u₁ i * u₂ i) / s1 := fun i => by dsimp [b₁]; ring
+      simp_rw [this, ← Finset.sum_div]; rfl
+    have hb12 : ∑ i, b₁ i * b₂ i = 0 := by
+      have : ∀ i, b₁ i * b₂ i = (u₂ i * b₁ i - α * (b₁ i) ^ 2) / β := fun i => by dsimp [b₂]; ring
+      simp_rw [this, ← Finset.sum_div, Finset.sum_sub_distrib, ← Finset.mul_sum, hu2_b1, hb1_sq]
+      simp
+    have hβ_sq : β ^ 2 = n2 - α ^ 2 := by
+      dsimp only [β, α, s1]
+      rw [div_pow, div_pow, Real.sq_sqrt hdet_pos.le, Real.sq_sqrt hn1_nn]
+      field_simp [hn1_pos.ne']
+    have hb2_sq : ∑ i, (b₂ i) ^ 2 = 1 := by
+      have hnum : ∑ i, (u₂ i - α * b₁ i) ^ 2 = β ^ 2 := by
+        have hexp : ∀ i, (u₂ i - α * b₁ i) ^ 2 = (u₂ i) ^ 2 - 2 * α * (u₂ i * b₁ i) + α ^ 2 * (b₁ i) ^ 2 :=
+          fun i => by ring
+        simp_rw [hexp, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hu2_b1, hb1_sq]
+        have : ∑ i, (u₂ i) ^ 2 = n2 := rfl
+        rw [this, hβ_sq]; ring
+      have : ∀ i, (b₂ i) ^ 2 = (u₂ i - α * b₁ i) ^ 2 / β ^ 2 := fun i => by dsimp [b₂]; rw [div_pow]
+      simp_rw [this, ← Finset.sum_div, hnum, div_self (sq_pos_of_pos hβ_pos).ne']
+    have hu1_b2 : ∑ i, u₁ i * b₂ i = 0 := by
+      have : ∀ i, u₁ i * b₂ i = s1 * (b₁ i * b₂ i) := fun i => by dsimp [b₁]; field_simp [hs1_pos.ne']
+      simp_rw [this, ← Finset.mul_sum, hb12, mul_zero]
+    have hu2_b2 : ∑ i, u₂ i * b₂ i = β := by
+      have : ∀ i, u₂ i * b₂ i = (u₂ i - α * b₁ i) * b₂ i + α * (b₁ i * b₂ i) := fun i => by ring
+      have h1' : ∀ i, (u₂ i - α * b₁ i) * b₂ i = β * (b₂ i) ^ 2 := fun i => by
+        dsimp [b₂]; field_simp [hβ_pos.ne']
+      simp_rw [this, Finset.sum_add_distrib, h1', ← Finset.mul_sum, hb2_sq, hb12]
+      ring
+    set A : ℝ := n1 - (α ^ 2 - β ^ 2)
+    set B : ℝ := -2 * α * β
+    set R : ℝ := Real.sqrt (S ^ 2 - 4 * C ^ 2)
+    have hAB_eq : A ^ 2 + B ^ 2 = S ^ 2 - 4 * C ^ 2 := by
+      have hα_sq : α ^ 2 = C ^ 2 / n1 := by dsimp [α, s1]; rw [div_pow, Real.sq_sqrt hn1_nn]
+      dsimp only [A, B, S]
+      have h1' : (n1 - (α ^ 2 - β ^ 2)) ^ 2 + (-2 * α * β) ^ 2 =
+          (n1 + α ^ 2 + β ^ 2) ^ 2 - 4 * n1 * α ^ 2 := by ring
+      rw [h1', hβ_sq]
+      have h2' : n1 * α ^ 2 = C ^ 2 := by rw [hα_sq]; field_simp [hn1_pos.ne']
+      nlinarith [h2']
+    have hR_pos : 0 < R := by
+      have hident : S ^ 2 - 4 * C ^ 2 = (n1 - n2) ^ 2 + 4 * (n1 * n2 - C ^ 2) := by
+        dsimp only [S]; ring
+      have hpos : 0 < S ^ 2 - 4 * C ^ 2 := by linarith [sq_nonneg (n1 - n2)]
+      exact Real.sqrt_pos.mpr hpos
+    have hR_sq : R ^ 2 = A ^ 2 + B ^ 2 := by rw [hAB_eq]; exact Real.sq_sqrt hdisc_nn
+    have hA_le_R : |A| ≤ R := by
+      rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_le_sqrt (by rw [← hAB_eq]; nlinarith [sq_nonneg B])
+    set c : ℝ := Real.sqrt ((R + A) / (2 * R))
+    set s_mag : ℝ := Real.sqrt ((R - A) / (2 * R))
+    set s : ℝ := if 0 ≤ B then s_mag else -s_mag
+    have hc_sq : c ^ 2 = (R + A) / (2 * R) :=
+      Real.sq_sqrt (div_nonneg (by linarith [(abs_le.mp hA_le_R).1]) (by linarith))
+    have hs_sq : s ^ 2 = (R - A) / (2 * R) := by
+      have h1' : s ^ 2 = s_mag ^ 2 := by dsimp only [s]; split_ifs <;> ring
+      rw [h1']; exact Real.sq_sqrt (div_nonneg (by linarith [(abs_le.mp hA_le_R).2]) (by linarith))
+    have hcs_one : c ^ 2 + s ^ 2 = 1 := by rw [hc_sq, hs_sq]; field_simp [hR_pos.ne']; ring
+    have hcos2 : c ^ 2 - s ^ 2 = A / R := by rw [hc_sq, hs_sq]; field_simp [hR_pos.ne']; ring
+    have hsin2 : 2 * c * s = B / R := by
+      have hprod_sq : (2 * c * s_mag) ^ 2 = (B / R) ^ 2 := by
+        have h1' : (2 * c * s_mag) ^ 2 = 4 * c ^ 2 * s_mag ^ 2 := by ring
+        have hsm : s_mag ^ 2 = (R - A) / (2 * R) :=
+          Real.sq_sqrt (div_nonneg (by linarith [(abs_le.mp hA_le_R).2]) (by linarith))
+        have hBsq : B ^ 2 = R ^ 2 - A ^ 2 := by linarith [hR_sq]
+        rw [h1', hc_sq, hsm, div_pow, hBsq]
+        field_simp [hR_pos.ne']; ring
+      have hmag : 2 * c * s_mag = |B / R| := by
+        have hnn : 0 ≤ 2 * c * s_mag := by positivity
+        rw [← Real.sqrt_sq hnn, hprod_sq, Real.sqrt_sq_eq_abs]
+      dsimp only [s]
+      split_ifs with hB
+      · rw [hmag, abs_of_nonneg (div_nonneg hB hR_pos.le)]
+      · have hBneg : B / R ≤ 0 := div_nonpos_of_nonpos_of_nonneg (le_of_not_ge hB) hR_pos.le
+        have : 2 * c * (-s_mag) = -(2 * c * s_mag) := by ring
+        rw [this, hmag, abs_of_nonpos hBneg]; ring
+    set e₁ : Fin r → ℝ := fun i => c * b₁ i + s * b₂ i
+    set e₂ : Fin r → ℝ := fun i => -s * b₁ i + c * b₂ i
+    have he1_sq : ∑ i, (e₁ i) ^ 2 = 1 := by
+      have hexp : ∀ i, (e₁ i) ^ 2 = c ^ 2 * (b₁ i) ^ 2 + 2 * c * s * (b₁ i * b₂ i) + s ^ 2 * (b₂ i) ^ 2 :=
+        fun i => by dsimp [e₁]; ring
+      simp_rw [hexp, Finset.sum_add_distrib, ← Finset.mul_sum, hb1_sq, hb2_sq, hb12]; linarith
+    have he2_sq : ∑ i, (e₂ i) ^ 2 = 1 := by
+      have hexp : ∀ i, (e₂ i) ^ 2 = s ^ 2 * (b₁ i) ^ 2 - 2 * c * s * (b₁ i * b₂ i) + c ^ 2 * (b₂ i) ^ 2 :=
+        fun i => by dsimp [e₂]; ring
+      simp_rw [hexp, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hb1_sq, hb2_sq, hb12]
+      linarith
+    have he12 : ∑ i, e₁ i * e₂ i = 0 := by
+      have hexp : ∀ i, e₁ i * e₂ i = -c * s * (b₁ i) ^ 2 + (c ^ 2 - s ^ 2) * (b₁ i * b₂ i) + c * s * (b₂ i) ^ 2 :=
+        fun i => by dsimp [e₁, e₂]; ring
+      simp_rw [hexp, Finset.sum_add_distrib, ← Finset.mul_sum, hb1_sq, hb2_sq, hb12]; ring
+    have hd1 : ∑ i, u₁ i * e₁ i = c * s1 := by
+      have hexp : ∀ i, u₁ i * e₁ i = c * (u₁ i * b₁ i) + s * (u₁ i * b₂ i) := fun i => by dsimp [e₁]; ring
+      simp_rw [hexp, Finset.sum_add_distrib, ← Finset.mul_sum, hu1_b1, hu1_b2]; ring
+    have hd2 : ∑ i, u₂ i * e₂ i = -s * α + c * β := by
+      have hexp : ∀ i, u₂ i * e₂ i = -s * (u₂ i * b₁ i) + c * (u₂ i * b₂ i) := fun i => by dsimp [e₂]; ring
+      simp_rw [hexp, Finset.sum_add_distrib, ← Finset.mul_sum, hu2_b1, hu2_b2]
+    have hsum_dots : 2 * ((∑ i, u₁ i * e₁ i) ^ 2 + (∑ i, u₂ i * e₂ i) ^ 2) = S + R := by
+      rw [hd1, hd2]
+      have hs1sq : s1 ^ 2 = n1 := Real.sq_sqrt hn1_nn
+      have hαβ : α ^ 2 + β ^ 2 = n2 := by linarith [hβ_sq]
+      have htrig : 2 * ((c * s1) ^ 2 + (-s * α + c * β) ^ 2) =
+          (n1 + (α ^ 2 + β ^ 2)) * (c ^ 2 + s ^ 2) + A * (c ^ 2 - s ^ 2) + B * (2 * c * s) := by
+        have hc2s1 : (c * s1) ^ 2 = c ^ 2 * n1 := by rw [mul_pow, hs1sq]
+        rw [hc2s1]; dsimp only [A, B]; ring
+      rw [htrig, hcs_one, hcos2, hsin2, hαβ]
+      have hAR : A * (A / R) + B * (B / R) = R := by
+        field_simp [hR_pos.ne']; linarith [hR_sq]
+      dsimp only [S]; linarith
+    have hq_le := orth2_trace_le Q hQ_psd e₁ e₂ he1_sq he2_sq he12
+    have h1e := h1 e₁
+    have h2e := h2 e₂
+    linarith
+
+/-- **Key 3-Line Vector Inequality:**
+    If `Q ⪰ (v+a)(v+a)ᵀ`, `Q ⪰ (-v+b)(-v+b)ᵀ`, and `⟨a, b⟩ ≥ 0`, then `tr(Q) ≥ ‖v‖²`. -/
+theorem two_cone_dnn_key_ineq {r : ℕ} (Q : Fin r → Fin r → ℝ)
+    (hQ_psd : ∀ x : Fin r → ℝ, 0 ≤ ∑ i, ∑ j, x i * Q i j * x j)
+    (v a b : Fin r → ℝ) (hab : 0 ≤ ∑ i, a i * b i)
+    (h1 : ∀ x : Fin r → ℝ, (∑ i, (v i + a i) * x i) ^ 2 ≤ ∑ i, ∑ j, x i * Q i j * x j)
+    (h2 : ∀ x : Fin r → ℝ, (∑ i, (-v i + b i) * x i) ^ 2 ≤ ∑ i, ∑ j, x i * Q i j * x j) :
+    ∑ i, (v i) ^ 2 ≤ ∑ i, Q i i := by
+  have htr := two_rank1_trace_lower_bound Q hQ_psd (fun i => v i + a i) (fun i => -v i + b i) h1 h2
+  dsimp only at htr
+  set V2 : ℝ := ∑ i, (v i) ^ 2
+  set S : ℝ := (∑ i, (v i + a i) ^ 2) + (∑ i, (-v i + b i) ^ 2)
+  set C : ℝ := ∑ i, (v i + a i) * (-v i + b i)
+  by_cases hSbig : 2 * V2 ≤ S
+  · have hsq_nn : 0 ≤ Real.sqrt (S ^ 2 - 4 * C ^ 2) := Real.sqrt_nonneg _
+    linarith
+  · push Not at hSbig
+    set d : Fin r → ℝ := fun i => v i + a i - b i
+    set D2 : ℝ := ∑ i, (d i) ^ 2
+    set VD : ℝ := ∑ i, v i * d i
+    set γ : ℝ := ∑ i, a i * b i
+    have hS_eq : S - V2 = D2 + 2 * γ := by
+      have hterm : ∀ i, (v i + a i) ^ 2 + (-v i + b i) ^ 2 - (v i) ^ 2 = (d i) ^ 2 + 2 * (a i * b i) :=
+        fun i => by dsimp [d]; ring
+      dsimp only [S, V2, D2, γ]
+      rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib, Finset.sum_congr rfl fun i _ => hterm i,
+        Finset.sum_add_distrib, ← Finset.mul_sum]
+    have hC_eq : -C = VD - γ := by
+      have hterm : ∀ i, -((v i + a i) * (-v i + b i)) = v i * d i - a i * b i :=
+        fun i => by dsimp [d]; ring
+      dsimp only [C, VD, γ]
+      rw [← Finset.sum_neg_distrib, Finset.sum_congr rfl fun i _ => hterm i, Finset.sum_sub_distrib]
+    have hcs : VD ^ 2 ≤ V2 * D2 := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ v d
+    have hvd_sq : 0 ≤ ∑ i, (v i + d i) ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg _
+    have hvd_exp : ∑ i, (v i + d i) ^ 2 = V2 + 2 * VD + D2 := by
+      have : ∀ i, (v i + d i) ^ 2 = (v i) ^ 2 + 2 * (v i * d i) + (d i) ^ 2 := fun i => by ring
+      simp_rw [this, Finset.sum_add_distrib, ← Finset.mul_sum]; rfl
+    have hγ_lt : D2 + 2 * γ < V2 := by linarith
+    have hpos_factor : 0 ≤ (V2 + 2 * VD + D2) + (V2 - D2 - γ) := by linarith
+    have hkey : 0 ≤ V2 * (S - V2) - C ^ 2 := by
+      have hident : V2 * (S - V2) - C ^ 2 =
+          (V2 * D2 - VD ^ 2) + γ * ((V2 + 2 * VD + D2) + (V2 - D2 - γ)) := by
+        have hC2 : C ^ 2 = (VD - γ) ^ 2 := by rw [← neg_sq C, hC_eq]
+        rw [hS_eq, hC2]; ring
+      rw [hident]
+      exact add_nonneg (by linarith) (mul_nonneg hab hpos_factor)
+    have hsq_le : (2 * V2 - S) ^ 2 ≤ S ^ 2 - 4 * C ^ 2 := by nlinarith
+    have hsqrt_ge : 2 * V2 - S ≤ Real.sqrt (S ^ 2 - 4 * C ^ 2) := by
+      have hnn : 0 ≤ 2 * V2 - S := by linarith
+      calc 2 * V2 - S = Real.sqrt ((2 * V2 - S) ^ 2) := (Real.sqrt_sq hnn).symm
+        _ ≤ Real.sqrt (S ^ 2 - 4 * C ^ 2) := Real.sqrt_le_sqrt hsq_le
+    linarith
+
+private lemma exists_nonneg_dual_of_pd_copos {n : ℕ}
+    (Pε : Fin n → Fin n → ℝ) (hP_sym : ∀ i j, Pε i j = Pε j i)
+    {ε : ℝ} (hε : 0 < ε)
+    (hP_pd : ∀ x : Fin n → ℝ, (∑ i, (x i) ^ 2) * ε ≤ ∑ i, ∑ j, x i * Pε i j * x j)
+    (w : Fin n → ℝ)
+    (hw_cop : ∀ x : Fin n → ℝ, (∀ i, 0 ≤ x i) → (∑ i, w i * x i) ^ 2 ≤ ∑ i, ∑ j, x i * Pε i j * x j) :
+    ∃ y : Fin n → ℝ, (∀ i, 0 ≤ y i) ∧
+      ∀ x : Fin n → ℝ, (∑ i, (w i + y i) * x i) ^ 2 ≤ ∑ i, ∑ j, x i * Pε i j * x j := by
+  let bil : (Fin n → ℝ) → (Fin n → ℝ) → ℝ := fun x z => ∑ i, ∑ j, x i * Pε i j * z j
+  have hbil_sym : ∀ x z, bil x z = bil z x := fun x z => by
+    dsimp [bil]; rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [hP_sym j i]; ring
+  have hbil_nn : ∀ x, 0 ≤ bil x x := fun x =>
+    le_trans (mul_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) hε.le) (hP_pd x)
+  have hbil_add_l : ∀ x y z, bil (x + y) z = bil x z + bil y z := fun x y z => by
+    dsimp only [bil]
+    have ht : ∀ i j, (x + y) i * Pε i j * z j = x i * Pε i j * z j + y i * Pε i j * z j :=
+      fun i j => by simp only [Pi.add_apply]; ring
+    simp_rw [ht, Finset.sum_add_distrib]
+  have hbil_add_r : ∀ x y z, bil x (y + z) = bil x y + bil x z := fun x y z => by
+    rw [hbil_sym, hbil_add_l, hbil_sym y x, hbil_sym z x]
+  have hbil_smul_l : ∀ (c : ℝ) x z, bil (c • x) z = c * bil x z := fun c x z => by
+    dsimp only [bil]
+    have ht : ∀ i j, (c • x) i * Pε i j * z j = c * (x i * Pε i j * z j) :=
+      fun i j => by simp only [Pi.smul_apply, smul_eq_mul]; ring
+    simp_rw [ht, ← Finset.mul_sum]
+  have hbil_smul_r : ∀ (c : ℝ) x z, bil x (c • z) = c * bil x z := fun c x z => by
+    rw [hbil_sym, hbil_smul_l, hbil_sym z x]
+  have hbil_cs : ∀ x z, (bil x z) ^ 2 ≤ bil x x * bil z z := fun x z => by
+    have hpoly : ∀ t : ℝ, 0 ≤ bil x x * t ^ 2 + 2 * bil x z * t + bil z z := fun t => by
+      have h := hbil_nn (t • x + z)
+      have heq : bil (t • x + z) (t • x + z) = bil x x * t ^ 2 + 2 * bil x z * t + bil z z := by
+        rw [hbil_add_l, hbil_add_r, hbil_add_r, hbil_smul_l, hbil_smul_r, hbil_smul_l, hbil_smul_r,
+          hbil_sym z x]
+        ring
+      linarith
+    by_cases hx0 : bil x x = 0
+    · have hlin : ∀ t : ℝ, 0 ≤ 2 * bil x z * t + bil z z := fun t => by
+        have := hpoly t; rw [hx0, zero_mul, zero_add] at this; exact this
+      have hxz0 : bil x z = 0 := by
+        by_contra hne
+        have := hlin (-(bil z z + 1) / (2 * bil x z))
+        have hmul : 2 * bil x z * (-(bil z z + 1) / (2 * bil x z)) = -(bil z z + 1) := by
+          field_simp [hne]
+        linarith
+      rw [hx0, hxz0]; norm_num
+    · have hx_pos : 0 < bil x x := lt_of_le_of_ne (hbil_nn x) (Ne.symm hx0)
+      have h := hpoly (-(bil x z) / bil x x)
+      have heq : bil x x * (-(bil x z) / bil x x) ^ 2 + 2 * bil x z * (-(bil x z) / bil x x) + bil z z =
+          (bil x x * bil z z - (bil x z) ^ 2) / bil x x := by field_simp [hx_pos.ne']; ring
+      rw [heq, div_nonneg_iff] at h
+      rcases h with ⟨h1, _⟩ | ⟨_, h2⟩ <;> linarith
+  have hbil_tri : ∀ x z, Real.sqrt (bil (x + z) (x + z)) ≤ Real.sqrt (bil x x) + Real.sqrt (bil z z) := by
+    intro x z
+    have hsq : bil (x + z) (x + z) ≤ (Real.sqrt (bil x x) + Real.sqrt (bil z z)) ^ 2 := by
+      have heq : bil (x + z) (x + z) = bil x x + 2 * bil x z + bil z z := by
+        rw [hbil_add_l, hbil_add_r, hbil_add_r, hbil_sym z x]; ring
+      have hcs1 : bil x z ≤ Real.sqrt (bil x x) * Real.sqrt (bil z z) := by
+        rw [← Real.sqrt_mul (hbil_nn x)]
+        exact le_trans (le_abs_self _) (by rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_le_sqrt (hbil_cs x z))
+      have h1 := Real.sq_sqrt (hbil_nn x)
+      have h2 := Real.sq_sqrt (hbil_nn z)
+      nlinarith
+    have hnn : 0 ≤ Real.sqrt (bil x x) + Real.sqrt (bil z z) := add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+    calc Real.sqrt (bil (x + z) (x + z))
+        ≤ Real.sqrt ((Real.sqrt (bil x x) + Real.sqrt (bil z z)) ^ 2) := Real.sqrt_le_sqrt hsq
+      _ = Real.sqrt (bil x x) + Real.sqrt (bil z z) := Real.sqrt_sq hnn
+  have hbil_smul_sqrt : ∀ (c : ℝ), 0 ≤ c → ∀ x, Real.sqrt (bil (c • x) (c • x)) = c * Real.sqrt (bil x x) := by
+    intro c hc x
+    have heq : bil (c • x) (c • x) = c ^ 2 * bil x x := by
+      rw [hbil_smul_l, hbil_smul_r]; ring
+    rw [heq, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq hc]
+  let L : Set (Fin n → ℝ) := {x | Real.sqrt (bil x x) < ∑ i, w i * x i}
+  by_cases hLempty : L = ∅
+  · refine ⟨0, fun _ => le_rfl, fun x => ?_⟩
+    simp only [Pi.zero_apply, add_zero]
+    have hnot : ∀ z : Fin n → ℝ, ∑ i, w i * z i ≤ Real.sqrt (bil z z) := fun z => by
+      by_contra hlt; push Not at hlt
+      have : z ∈ L := hlt
+      rw [hLempty] at this; exact this
+    have h1 := hnot x
+    have h2 := hnot (-x)
+    have hneg_bil : bil (-x) (-x) = bil x x := by
+      dsimp [bil]; refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+    have hneg_dot : ∑ i, w i * (-x) i = -(∑ i, w i * x i) := by
+      simp_rw [Pi.neg_apply, mul_neg, Finset.sum_neg_distrib]
+    rw [hneg_bil, hneg_dot] at h2
+    have hsq : (∑ i, w i * x i) ^ 2 ≤ (Real.sqrt (bil x x)) ^ 2 := by nlinarith [Real.sqrt_nonneg (bil x x)]
+    rw [Real.sq_sqrt (hbil_nn x)] at hsq
+    exact hsq
+  · have hLne : L.Nonempty := Set.nonempty_iff_ne_empty.mpr hLempty
+    have hL_open : IsOpen L := by
+      have hcont_bil : Continuous (fun x : Fin n → ℝ => bil x x) := by
+        refine continuous_finsetSum _ fun i _ => continuous_finsetSum _ fun j _ => ?_
+        exact ((continuous_apply i).mul continuous_const).mul (continuous_apply j)
+      have hcont_dot : Continuous (fun x : Fin n → ℝ => ∑ i, w i * x i) :=
+        continuous_finsetSum _ fun i _ => continuous_const.mul (continuous_apply i)
+      exact isOpen_lt (Real.continuous_sqrt.comp hcont_bil) hcont_dot
+    have hL_conv : Convex ℝ L := by
+      intro x hx y hy a b ha hb hab
+      have htri := hbil_tri (a • x) (b • y)
+      rw [hbil_smul_sqrt a ha x, hbil_smul_sqrt b hb y] at htri
+      have hdot : ∑ i, w i * (a • x + b • y) i = a * (∑ i, w i * x i) + b * (∑ i, w i * y i) := by
+        have ht : ∀ i, w i * (a • x + b • y) i = a * (w i * x i) + b * (w i * y i) :=
+          fun i => by simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
+        simp_rw [ht, Finset.sum_add_distrib, ← Finset.mul_sum]
+      change Real.sqrt (bil (a • x + b • y) (a • x + b • y)) < ∑ i, w i * (a • x + b • y) i
+      rw [hdot]
+      by_cases ha0 : a = 0
+      · subst ha0; have hb1 : b = 1 := by linarith
+        subst hb1; simp only [zero_mul, zero_add, one_mul] at htri ⊢; exact lt_of_le_of_lt htri hy
+      · have hap : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
+        have h1 : a * Real.sqrt (bil x x) < a * ∑ i, w i * x i := mul_lt_mul_of_pos_left hx hap
+        have h2 : b * Real.sqrt (bil y y) ≤ b * ∑ i, w i * y i := mul_le_mul_of_nonneg_left hy.le hb
+        linarith
+    let K : Set (Fin n → ℝ) := {x | ∀ i, 0 ≤ x i}
+    have hK_conv : Convex ℝ K := fun x hx y hy a b ha hb _ i =>
+      add_nonneg (mul_nonneg ha (hx i)) (mul_nonneg hb (hy i))
+    have hdisj : Disjoint L K := by
+      rw [Set.disjoint_left]
+      intro x hxL hxK
+      have hcop := hw_cop x hxK
+      have h1 : ∑ i, w i * x i ≤ Real.sqrt (bil x x) := by
+        calc ∑ i, w i * x i ≤ |∑ i, w i * x i| := le_abs_self _
+          _ = Real.sqrt ((∑ i, w i * x i) ^ 2) := (Real.sqrt_sq_eq_abs _).symm
+          _ ≤ Real.sqrt (bil x x) := Real.sqrt_le_sqrt hcop
+      exact not_lt_of_ge h1 hxL
+    obtain ⟨f, s, hL_lt, hK_ge⟩ := geometric_hahn_banach_open hL_conv hL_open hK_conv hdisj
+    have hs_le0 : s ≤ 0 := by
+      have h0 : (0 : Fin n → ℝ) ∈ K := fun _ => le_rfl
+      simpa using hK_ge 0 h0
+    let c : Fin n → ℝ := fun i => f (Pi.single i 1)
+    have hf_eq : ∀ x : Fin n → ℝ, f x = ∑ i, c i * x i := fun x => by
+      have hx : x = ∑ i : Fin n, x i • Pi.single i (1 : ℝ) := by
+        ext j; simp [Finset.sum_apply, Pi.single_apply]
+      conv_lhs => rw [hx]
+      rw [map_sum]
+      refine Finset.sum_congr rfl fun i _ => by rw [map_smul]; dsimp [c]; ring
+    have hc_nn : ∀ i, 0 ≤ c i := fun i => by
+      by_contra hneg; push Not at hneg
+      have hmem : ∀ t : ℝ, 0 ≤ t → t • Pi.single i (1 : ℝ) ∈ K := fun t ht j => by
+        by_cases hij : j = i
+        · subst hij; simp [ht]
+        · simp [hij]
+      have ht_pos : 0 ≤ (-s + 1) / (-c i) := div_nonneg (by linarith) (by linarith)
+      have hge := hK_ge _ (hmem _ ht_pos)
+      rw [map_smul] at hge
+      have hval : (-s + 1) / (-c i) * c i = -(-s + 1) := by
+        have hne : c i ≠ 0 := hneg.ne
+        field_simp [hne]
+      change s ≤ (-s + 1) / (-c i) * c i at hge
+      linarith
+    have hL_le0 : ∀ x ∈ L, ∑ i, c i * x i ≤ 0 := fun x hx => by
+      have hlt := hL_lt x hx; rw [hf_eq] at hlt; linarith
+    let Pmat : Matrix (Fin n) (Fin n) ℝ := Matrix.of Pε
+    have hlin_inj : Function.Injective (Matrix.mulVecLin Pmat) := by
+      rw [injective_iff_map_eq_zero]
+      intro x hx
+      have h0 : bil x x = 0 := by
+        dsimp [bil]
+        refine Finset.sum_eq_zero fun i _ => ?_
+        have hi := congrFun hx i
+        simp only [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, Pi.zero_apply, Pmat, Matrix.of_apply] at hi
+        have : ∑ j, x i * Pε i j * x j = x i * ∑ j, Pε i j * x j := by
+          rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => by ring
+        rw [this, hi, mul_zero]
+      have hpd := hP_pd x
+      have hsq0 : ∑ i, (x i) ^ 2 = 0 := by
+        have hnn : 0 ≤ ∑ i, (x i) ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
+        nlinarith
+      ext i
+      have hi : (x i) ^ 2 ≤ 0 := hsq0 ▸ Finset.single_le_sum (fun j _ => sq_nonneg (x j)) (Finset.mem_univ i)
+      exact sq_eq_zero_iff.mp (le_antisymm hi (sq_nonneg (x i)))
+    have hlin_surj : Function.Surjective (Matrix.mulVecLin Pmat) :=
+      LinearMap.surjective_of_injective hlin_inj
+    obtain ⟨a, ha⟩ := hlin_surj w
+    obtain ⟨b, hb⟩ := hlin_surj c
+    have ha_dot : ∀ x, bil a x = ∑ i, w i * x i := fun x => by
+      have h1 : ∀ i, ∑ j, Pε i j * a j = w i := fun i => by
+        have := congrFun ha i
+        simpa [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, Pmat, Matrix.of_apply] using this
+      rw [hbil_sym]; dsimp [bil]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      have : ∑ j, x i * Pε i j * a j = x i * ∑ j, Pε i j * a j := by
+        rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => by ring
+      rw [this, h1 i]; ring
+    have hb_dot : ∀ x, bil b x = ∑ i, c i * x i := fun x => by
+      have h1 : ∀ i, ∑ j, Pε i j * b j = c i := fun i => by
+        have := congrFun hb i
+        simpa [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, Pmat, Matrix.of_apply] using this
+      rw [hbil_sym]; dsimp [bil]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      have : ∑ j, x i * Pε i j * b j = x i * ∑ j, Pε i j * b j := by
+        rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => by ring
+      rw [this, h1 i]; ring
+    have ha_gt1 : 1 < bil a a := by
+      obtain ⟨x₀, hx₀⟩ := hLne
+      change Real.sqrt (bil x₀ x₀) < ∑ i, w i * x₀ i at hx₀
+      rw [← ha_dot x₀] at hx₀
+      have hcs := hbil_cs a x₀
+      have hnn : 0 ≤ Real.sqrt (bil x₀ x₀) := Real.sqrt_nonneg _
+      have hsq : bil x₀ x₀ < bil a a * bil x₀ x₀ := by
+        have h1 : (Real.sqrt (bil x₀ x₀)) ^ 2 < (bil a x₀) ^ 2 := by nlinarith
+        rw [Real.sq_sqrt (hbil_nn x₀)] at h1
+        linarith
+      have hx₀_pos : 0 < bil x₀ x₀ := by
+        by_contra hle; push Not at hle
+        have h0 : bil x₀ x₀ = 0 := le_antisymm hle (hbil_nn x₀)
+        rw [h0, mul_zero] at hsq; linarith
+      nlinarith
+    have ha_pos : 0 < bil a a := by linarith
+    have ha_in_L : a ∈ L := by
+      change Real.sqrt (bil a a) < ∑ i, w i * a i
+      rw [← ha_dot a]
+      have hsq : (Real.sqrt (bil a a)) ^ 2 < (bil a a) ^ 2 := by
+        rw [Real.sq_sqrt ha_pos.le]; nlinarith
+      nlinarith [Real.sqrt_nonneg (bil a a)]
+    set μ_vec : Fin n → ℝ := b - (bil b a / bil a a) • a
+    have hμ_orth : bil a μ_vec = 0 := by
+      have : μ_vec = b + (-(bil b a / bil a a)) • a := by ext i; simp [μ_vec, sub_eq_add_neg]
+      rw [this, hbil_add_r, hbil_smul_r, hbil_sym a b]
+      field_simp [ha_pos.ne']; ring
+    have hμ_bound : ∀ α : ℝ, α ^ 2 * bil μ_vec μ_vec < bil a a * (bil a a - 1) →
+        bil b a + α * bil μ_vec μ_vec ≤ 0 := by
+      intro α hα
+      have hx_in_L : a + α • μ_vec ∈ L := by
+        change Real.sqrt (bil (a + α • μ_vec) (a + α • μ_vec)) < ∑ i, w i * (a + α • μ_vec) i
+        rw [← ha_dot]
+        have hdot : bil a (a + α • μ_vec) = bil a a := by
+          rw [hbil_add_r, hbil_smul_r, hμ_orth]; ring
+        have hnorm : bil (a + α • μ_vec) (a + α • μ_vec) = bil a a + α ^ 2 * bil μ_vec μ_vec := by
+          rw [hbil_add_l, hbil_add_r, hbil_add_r, hbil_smul_l, hbil_smul_r, hbil_smul_l, hbil_smul_r,
+            hbil_sym μ_vec a, hμ_orth]
+          ring
+        rw [hdot, hnorm]
+        have hsq : bil a a + α ^ 2 * bil μ_vec μ_vec < (bil a a) ^ 2 := by nlinarith
+        have hnn := hbil_nn (a + α • μ_vec)
+        rw [hnorm] at hnn
+        calc Real.sqrt (bil a a + α ^ 2 * bil μ_vec μ_vec)
+            < Real.sqrt ((bil a a) ^ 2) := Real.sqrt_lt_sqrt hnn hsq
+          _ = bil a a := Real.sqrt_sq ha_pos.le
+      have hle := hL_le0 (a + α • μ_vec) hx_in_L
+      rw [← hb_dot] at hle
+      have hcalc : bil b (a + α • μ_vec) = bil b a + α * bil μ_vec μ_vec := by
+        have hb_μ : bil b μ_vec = bil μ_vec μ_vec := by
+          have : b = μ_vec + (bil b a / bil a a) • a := by ext i; simp [μ_vec]
+          conv_lhs => rw [this]
+          rw [hbil_add_l, hbil_smul_l, hμ_orth]; ring
+        rw [hbil_add_r, hbil_smul_r, hb_μ]
+      linarith
+    have hba_neg : bil b a < 0 := by
+      have hle0 : bil b a ≤ 0 := by
+        have := hL_le0 a ha_in_L; rwa [← hb_dot] at this
+      by_contra hge0; push Not at hge0
+      have hba0 : bil b a = 0 := le_antisymm hle0 hge0
+      have hμ0 : bil μ_vec μ_vec = 0 := by
+        by_contra hne
+        have hpos : 0 < bil μ_vec μ_vec := lt_of_le_of_ne (hbil_nn μ_vec) (Ne.symm hne)
+        set α₀ : ℝ := Real.sqrt (bil a a * (bil a a - 1) / (2 * bil μ_vec μ_vec))
+        have hα₀_pos : 0 < α₀ := Real.sqrt_pos.mpr (div_pos (by nlinarith) (by linarith))
+        have hα₀_sq : α₀ ^ 2 = bil a a * (bil a a - 1) / (2 * bil μ_vec μ_vec) :=
+          Real.sq_sqrt (div_nonneg (by nlinarith) (by linarith))
+        have hcond : α₀ ^ 2 * bil μ_vec μ_vec < bil a a * (bil a a - 1) := by
+          rw [hα₀_sq]; field_simp [hpos.ne']; nlinarith
+        have h := hμ_bound α₀ hcond
+        rw [hba0, zero_add] at h
+        nlinarith
+      obtain ⟨x₀, hx₀⟩ := hLne
+      have hlt0 : bil b x₀ < 0 := by
+        have := hL_lt x₀ hx₀; rw [hf_eq, ← hb_dot] at this; linarith
+      have hb_eq_μ : b = μ_vec := by ext i; simp [μ_vec, hba0]
+      have hbb0 : bil b b = 0 := hb_eq_μ ▸ hμ0
+      have hcs := hbil_cs b x₀
+      rw [hbb0, zero_mul] at hcs
+      nlinarith
+    have hμ_sq_le : bil a a * (bil a a - 1) * bil μ_vec μ_vec ≤ (bil b a) ^ 2 := by
+      by_cases hμ0 : bil μ_vec μ_vec = 0
+      · rw [hμ0, mul_zero]; exact sq_nonneg _
+      · have hμ_pos : 0 < bil μ_vec μ_vec := lt_of_le_of_ne (hbil_nn μ_vec) (Ne.symm hμ0)
+        by_contra hgt; push Not at hgt
+        set R0 : ℝ := Real.sqrt (bil a a * (bil a a - 1) / bil μ_vec μ_vec)
+        have hR0_sq : R0 ^ 2 = bil a a * (bil a a - 1) / bil μ_vec μ_vec :=
+          Real.sq_sqrt (div_nonneg (by nlinarith) hμ_pos.le)
+        have hR0_pos : 0 < R0 := Real.sqrt_pos.mpr (div_pos (by nlinarith) hμ_pos)
+        have hba_lt : -bil b a < R0 * bil μ_vec μ_vec := by
+          have hsq : (-bil b a) ^ 2 < (R0 * bil μ_vec μ_vec) ^ 2 := by
+            have : (R0 * bil μ_vec μ_vec) ^ 2 = R0 ^ 2 * (bil μ_vec μ_vec) ^ 2 := by ring
+            rw [this, hR0_sq]; field_simp [hμ_pos.ne']; nlinarith
+          have hpos_r : 0 < R0 * bil μ_vec μ_vec := mul_pos hR0_pos hμ_pos
+          nlinarith
+        set α : ℝ := (-bil b a / bil μ_vec μ_vec + R0) / 2
+        have hα_pos : 0 < α := by
+          have : 0 < -bil b a / bil μ_vec μ_vec := div_pos (by linarith) hμ_pos
+          dsimp [α]; linarith
+        have hα_lt : α < R0 := by
+          have : -bil b a / bil μ_vec μ_vec < R0 := (div_lt_iff₀ hμ_pos).mpr hba_lt
+          dsimp [α]; linarith
+        have hα_gt : -bil b a / bil μ_vec μ_vec < α := by
+          have : -bil b a / bil μ_vec μ_vec < R0 := (div_lt_iff₀ hμ_pos).mpr hba_lt
+          dsimp [α]; linarith
+        have hcond : α ^ 2 * bil μ_vec μ_vec < bil a a * (bil a a - 1) := by
+          have h1 : α ^ 2 < R0 ^ 2 := by nlinarith
+          have h2 : R0 ^ 2 * bil μ_vec μ_vec = bil a a * (bil a a - 1) := by
+            rw [hR0_sq]; field_simp [hμ_pos.ne']
+          nlinarith
+        have hbd := hμ_bound α hcond
+        have hpos_lhs : 0 < bil b a + α * bil μ_vec μ_vec := by
+          have := (div_lt_iff₀ hμ_pos).mp hα_gt; linarith
+        linarith
+    set t : ℝ := (bil a a - 1) / (-bil b a)
+    have ht_pos : 0 < t := div_pos (by linarith) (by linarith)
+    refine ⟨t • c, fun i => mul_nonneg ht_pos.le (hc_nn i), fun x => ?_⟩
+    have hnorm_le1 : bil (a + t • b) (a + t • b) ≤ 1 := by
+      have hdecomp : a + t • b = (1 / bil a a) • a + t • μ_vec := by
+        ext i
+        change a i + t * b i = (1 / bil a a) * a i + t * (b i - (bil b a / bil a a) * a i)
+        dsimp only [t]
+        have hba_ne : bil b a ≠ 0 := hba_neg.ne
+        field_simp [ha_pos.ne', hba_ne]; ring
+      rw [hdecomp]
+      have hexp : bil ((1 / bil a a) • a + t • μ_vec) ((1 / bil a a) • a + t • μ_vec) =
+          (1 / bil a a) ^ 2 * bil a a + t ^ 2 * bil μ_vec μ_vec := by
+        rw [hbil_add_l, hbil_add_r, hbil_add_r, hbil_smul_l, hbil_smul_r, hbil_smul_l, hbil_smul_r,
+          hbil_smul_l, hbil_smul_r, hbil_smul_l, hbil_smul_r, hbil_sym μ_vec a, hμ_orth]
+        ring
+      rw [hexp]
+      dsimp only [t]
+      have hba_sq_pos : 0 < (-bil b a) ^ 2 := sq_pos_of_pos (by linarith)
+      have h1 : (1 / bil a a) ^ 2 * bil a a = 1 / bil a a := by field_simp [ha_pos.ne']
+      have h2 : ((bil a a - 1) / (-bil b a)) ^ 2 * bil μ_vec μ_vec ≤ (bil a a - 1) / bil a a := by
+        rw [div_pow, mul_comm, ← mul_div_assoc, div_le_div_iff₀ hba_sq_pos ha_pos]
+        nlinarith [hμ_sq_le]
+      have h3 : 1 / bil a a + (bil a a - 1) / bil a a = 1 := by field_simp [ha_pos.ne']; ring
+      linarith
+    have hdot_eq : ∑ i, (w i + (t • c) i) * x i = bil (a + t • b) x := by
+      rw [hbil_add_l, hbil_smul_l, ha_dot x, hb_dot x]
+      simp_rw [Pi.smul_apply, smul_eq_mul, add_mul, Finset.sum_add_distrib, Finset.mul_sum]
+      congr 1; refine Finset.sum_congr rfl fun i _ => by ring
+    rw [hdot_eq]
+    have hcs := hbil_cs (a + t • b) x
+    have hnn := hbil_nn x
+    nlinarith
+
+/-- **Theorem B4 (One-Negative-Eigenvalue Copositive ⇒ Nonnegative-Gram / `SPN`, ALL `n, d`):**
+    For every symmetric PSD `P ⪰ 0` and vector `v` such that `M = P - v vᵀ` is copositive
+    (`∀ x ≥ 0, (vᵀ x)² ≤ xᵀ P x`), `M` is nonnegative on every nonnegative-Gram vector family
+    `f : Fin n → Fin d → ℝ` (`⟨M, G_f⟩ ≥ 0`, equivalently `M ∈ SPN`). -/
+theorem oneNegEig_copos_gram_nonneg {n d : ℕ}
+    (P : Fin n → Fin n → ℝ) (hP_sym : ∀ i j, P i j = P j i)
+    (hP_psd : ∀ x : Fin n → ℝ, 0 ≤ ∑ i, ∑ j, x i * P i j * x j)
+    (v : Fin n → ℝ)
+    (hcop : ∀ x : Fin n → ℝ, (∀ i, 0 ≤ x i) → (∑ i, v i * x i) ^ 2 ≤ ∑ i, ∑ j, x i * P i j * x j)
+    (f : Fin n → Fin d → ℝ)
+    (hgram : ∀ i j : Fin n, 0 ≤ ∑ k : Fin d, f i k * f j k) :
+    (∑ k : Fin d, (∑ i : Fin n, v i * f i k) ^ 2) ≤
+      ∑ k : Fin d, ∑ i : Fin n, ∑ j : Fin n, f i k * P i j * f j k := by
+  suffices hpert : ∀ ε : ℝ, 0 < ε →
+      (∑ k : Fin d, (∑ i : Fin n, v i * f i k) ^ 2) ≤
+        (∑ k : Fin d, ∑ i : Fin n, ∑ j : Fin n, f i k * P i j * f j k) +
+          ε * ∑ k : Fin d, ∑ i : Fin n, (f i k) ^ 2 by
+    by_contra hlt
+    push Not at hlt
+    set trG : ℝ := ∑ k : Fin d, ∑ i : Fin n, (f i k) ^ 2
+    have htrG_nn : 0 ≤ trG := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
+    set δ : ℝ := (∑ k, (∑ i, v i * f i k) ^ 2) - ∑ k, ∑ i, ∑ j, f i k * P i j * f j k
+    have hδ_pos : 0 < δ := by dsimp [δ]; linarith
+    have h := hpert (δ / (2 * (trG + 1))) (div_pos hδ_pos (by linarith))
+    have hmul : δ / (2 * (trG + 1)) * trG < δ := by
+      rw [div_mul_eq_mul_div, div_lt_iff₀ (by linarith : 0 < 2 * (trG + 1))]
+      nlinarith
+    linarith
+  intro ε hε
+  let Pε : Fin n → Fin n → ℝ := fun i j => P i j + if i = j then ε else 0
+  have hPε_sym : ∀ i j, Pε i j = Pε j i := fun i j => by
+    dsimp [Pε]; rw [hP_sym i j]; by_cases h : i = j <;> simp [h, eq_comm]
+  have hPε_quad : ∀ x : Fin n → ℝ,
+      ∑ i, ∑ j, x i * Pε i j * x j = (∑ i, ∑ j, x i * P i j * x j) + ε * ∑ i, (x i) ^ 2 := fun x => by
+    have hterm : ∀ i j, x i * Pε i j * x j =
+        x i * P i j * x j + ε * (if i = j then (x i) ^ 2 else 0) := fun i j => by
+      dsimp [Pε]
+      by_cases hij : i = j
+      · simp [hij]; ring
+      · simp [hij]
+    simp_rw [hterm, Finset.sum_add_distrib, ← Finset.mul_sum]
+    congr 1; congr 1
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.sum_eq_single i]
+    · simp
+    · intro j _ hji; simp [hji.symm]
+    · intro h; exact absurd (Finset.mem_univ i) h
+  have hPε_pd : ∀ x : Fin n → ℝ, (∑ i, (x i) ^ 2) * ε ≤ ∑ i, ∑ j, x i * Pε i j * x j := fun x => by
+    rw [hPε_quad]; linarith [hP_psd x]
+  have hcop_ε : ∀ x : Fin n → ℝ, (∀ i, 0 ≤ x i) →
+      (∑ i, v i * x i) ^ 2 ≤ ∑ i, ∑ j, x i * Pε i j * x j := fun x hx => by
+    rw [hPε_quad]
+    have hnn : 0 ≤ ε * ∑ i, (x i) ^ 2 := mul_nonneg hε.le (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+    linarith [hcop x hx]
+  have hcop_neg_ε : ∀ x : Fin n → ℝ, (∀ i, 0 ≤ x i) →
+      (∑ i, (-v i) * x i) ^ 2 ≤ ∑ i, ∑ j, x i * Pε i j * x j := fun x hx => by
+    have hneg : (∑ i, (-v i) * x i) ^ 2 = (∑ i, v i * x i) ^ 2 := by
+      have : ∑ i, (-v i) * x i = -(∑ i, v i * x i) := by simp_rw [neg_mul, Finset.sum_neg_distrib]
+      rw [this, neg_sq]
+    rw [hneg]; exact hcop_ε x hx
+  obtain ⟨y₁, hy₁_nn, hy₁_bd⟩ := exists_nonneg_dual_of_pd_copos Pε hPε_sym hε hPε_pd v hcop_ε
+  obtain ⟨y₂, hy₂_nn, hy₂_bd⟩ := exists_nonneg_dual_of_pd_copos Pε hPε_sym hε hPε_pd (fun i => -v i) hcop_neg_ε
+  let Q : Fin d → Fin d → ℝ := fun k l => ∑ i, ∑ j, f i k * Pε i j * f j l
+  let vv : Fin d → ℝ := fun k => ∑ i, v i * f i k
+  let aa : Fin d → ℝ := fun k => ∑ i, y₁ i * f i k
+  let bb : Fin d → ℝ := fun k => ∑ i, y₂ i * f i k
+  have hQ_quad : ∀ x : Fin d → ℝ,
+      ∑ k, ∑ l, x k * Q k l * x l =
+        ∑ i, ∑ j, (∑ k, x k * f i k) * Pε i j * (∑ l, x l * f j l) := fun x => by
+    have h1 : ∀ i j, (∑ k, x k * f i k) * Pε i j * (∑ l, x l * f j l) =
+        ∑ k, ∑ l, x k * (f i k * Pε i j * f j l) * x l := fun i j => by
+      rw [Finset.sum_mul, Finset.sum_mul]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun l _ => by ring
+    simp_rw [h1]
+    have h2 : ∑ i, ∑ j, ∑ k, ∑ l, x k * (f i k * Pε i j * f j l) * x l =
+        ∑ k, ∑ l, ∑ i, ∑ j, x k * (f i k * Pε i j * f j l) * x l := by
+      calc ∑ i, ∑ j, ∑ k, ∑ l, x k * (f i k * Pε i j * f j l) * x l
+          = ∑ i, ∑ k, ∑ j, ∑ l, x k * (f i k * Pε i j * f j l) * x l :=
+            Finset.sum_congr rfl fun i _ => Finset.sum_comm
+        _ = ∑ k, ∑ i, ∑ j, ∑ l, x k * (f i k * Pε i j * f j l) * x l := Finset.sum_comm
+        _ = ∑ k, ∑ i, ∑ l, ∑ j, x k * (f i k * Pε i j * f j l) * x l :=
+            Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => Finset.sum_comm
+        _ = ∑ k, ∑ l, ∑ i, ∑ j, x k * (f i k * Pε i j * f j l) * x l :=
+            Finset.sum_congr rfl fun k _ => Finset.sum_comm
+    rw [h2]
+    refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
+    dsimp only [Q]
+    rw [Finset.mul_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum, Finset.sum_mul]
+  have hQ_psd : ∀ x : Fin d → ℝ, 0 ≤ ∑ k, ∑ l, x k * Q k l * x l := fun x => by
+    rw [hQ_quad]
+    exact le_trans (mul_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) hε.le) (hPε_pd _)
+  have hdot_lift : ∀ (u : Fin n → ℝ) (x : Fin d → ℝ),
+      ∑ k, (∑ i, u i * f i k) * x k = ∑ i, u i * (∑ k, x k * f i k) := fun u x => by
+    simp_rw [Finset.sum_mul]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun k _ => by ring
+  have h1Q : ∀ x : Fin d → ℝ, (∑ k, (vv k + aa k) * x k) ^ 2 ≤ ∑ k, ∑ l, x k * Q k l * x l := fun x => by
+    rw [hQ_quad]
+    have heq : ∑ k, (vv k + aa k) * x k = ∑ i, (v i + y₁ i) * (∑ k, x k * f i k) := by
+      have h1 : ∀ k, vv k + aa k = ∑ i, (v i + y₁ i) * f i k := fun k => by
+        dsimp [vv, aa]; rw [← Finset.sum_add_distrib]; refine Finset.sum_congr rfl fun i _ => by ring
+      simp_rw [h1]; exact hdot_lift (fun i => v i + y₁ i) x
+    rw [heq]; exact hy₁_bd _
+  have h2Q : ∀ x : Fin d → ℝ, (∑ k, (-vv k + bb k) * x k) ^ 2 ≤ ∑ k, ∑ l, x k * Q k l * x l := fun x => by
+    rw [hQ_quad]
+    have heq : ∑ k, (-vv k + bb k) * x k = ∑ i, (-v i + y₂ i) * (∑ k, x k * f i k) := by
+      have h1 : ∀ k, -vv k + bb k = ∑ i, (-v i + y₂ i) * f i k := fun k => by
+        dsimp [vv, bb]; rw [← Finset.sum_neg_distrib, ← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun i _ => by ring
+      simp_rw [h1]; exact hdot_lift (fun i => -v i + y₂ i) x
+    rw [heq]; exact hy₂_bd _
+  have hab : 0 ≤ ∑ k, aa k * bb k := by
+    have heq : ∑ k, aa k * bb k = ∑ i, ∑ j, y₁ i * y₂ j * ∑ k, f i k * f j k := by
+      have h1 : ∀ k, aa k * bb k = ∑ i, ∑ j, y₁ i * y₂ j * (f i k * f j k) := fun k => by
+        dsimp only [aa, bb]; rw [Finset.sum_mul]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => by ring
+      simp_rw [h1]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [Finset.mul_sum]
+    rw [heq]
+    exact Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ =>
+      mul_nonneg (mul_nonneg (hy₁_nn i) (hy₂_nn j)) (hgram i j)
+  have hmain := two_cone_dnn_key_ineq Q hQ_psd vv aa bb hab h1Q h2Q
+  have htr_eq : ∑ k, Q k k =
+      (∑ k, ∑ i, ∑ j, f i k * P i j * f j k) + ε * ∑ k, ∑ i, (f i k) ^ 2 := by
+    have h1 : ∀ k, Q k k = (∑ i, ∑ j, f i k * P i j * f j k) + ε * ∑ i, (f i k) ^ 2 :=
+      fun k => hPε_quad (fun i => f i k)
+    simp_rw [h1, Finset.sum_add_distrib, ← Finset.mul_sum]
+  linarith
+
+/-- **Universal Skew-Symmetric `SPN` Theorem (ALL `n ≥ 2`, ALL Real Skew-Symmetric `S`):**
+    For every real skew-symmetric `S` (`S i j = -S j i`) and every nonnegative-Gram family `f`,
+    `Sᵀ(I - J/(n-1))S` is nonnegative on `G_f` (equivalently `Sᵀ(I - J/(n-1))S ∈ SPN`). -/
+theorem skew_centered_gram_nonneg {n d : ℕ} (hn : 2 ≤ n)
+    (S : Fin n → Fin n → ℝ) (hS_skew : ∀ i j, S i j = -S j i)
+    (f : Fin n → Fin d → ℝ)
+    (hgram : ∀ i j : Fin n, 0 ≤ ∑ k : Fin d, f i k * f j k) :
+    (∑ k : Fin d, (∑ i : Fin n, ∑ j : Fin n, S i j * f j k) ^ 2 / ((n : ℝ) - 1)) ≤
+      ∑ k : Fin d, ∑ i : Fin n, (∑ j : Fin n, S i j * f j k) ^ 2 := by
+  have hn1_pos : (0 : ℝ) < (n : ℝ) - 1 := by
+    have : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+    linarith
+  let P : Fin n → Fin n → ℝ := fun i j => ∑ m : Fin n, S m i * S m j
+  let u : Fin n → ℝ := fun j => ∑ i : Fin n, S i j
+  let v : Fin n → ℝ := fun j => u j / Real.sqrt ((n : ℝ) - 1)
+  have hP_sym : ∀ i j, P i j = P j i := fun i j =>
+    Finset.sum_congr rfl fun m _ => mul_comm _ _
+  have hP_quad : ∀ x : Fin n → ℝ,
+      ∑ i, ∑ j, x i * P i j * x j = ∑ m : Fin n, (∑ j, S m j * x j) ^ 2 := fun x => by
+    have h1 : ∀ m, (∑ j, S m j * x j) ^ 2 = ∑ i, ∑ j, x i * (S m i * S m j) * x j := fun m => by
+      rw [sq, Finset.sum_mul]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => by ring
+    have h2 : ∑ i, ∑ j, x i * P i j * x j = ∑ i, ∑ j, ∑ m, x i * (S m i * S m j) * x j := by
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+      dsimp only [P]; rw [Finset.mul_sum, Finset.sum_mul]
+    rw [h2]
+    simp_rw [h1]
+    calc ∑ i, ∑ j, ∑ m, x i * (S m i * S m j) * x j
+        = ∑ i, ∑ m, ∑ j, x i * (S m i * S m j) * x j := Finset.sum_congr rfl fun i _ => Finset.sum_comm
+      _ = ∑ m, ∑ i, ∑ j, x i * (S m i * S m j) * x j := Finset.sum_comm
+  have hP_psd : ∀ x : Fin n → ℝ, 0 ≤ ∑ i, ∑ j, x i * P i j * x j := fun x => by
+    rw [hP_quad]; exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hcop : ∀ x : Fin n → ℝ, (∀ i, 0 ≤ x i) →
+      (∑ i, v i * x i) ^ 2 ≤ ∑ i, ∑ j, x i * P i j * x j := by
+    intro x hx
+    rw [hP_quad]
+    set s : Fin n → ℝ := fun m => ∑ j, S m j * x j
+    have hdot : ∑ j, v j * x j = (∑ m, s m) / Real.sqrt ((n : ℝ) - 1) := by
+      have h1 : ∑ j, u j * x j = ∑ m, s m := by
+        dsimp only [u, s]; simp_rw [Finset.sum_mul]; exact Finset.sum_comm
+      have h2 : ∑ j, v j * x j = (∑ j, u j * x j) / Real.sqrt ((n : ℝ) - 1) := by
+        dsimp only [v]; simp_rw [div_mul_eq_mul_div, ← Finset.sum_div]
+      rw [h2, h1]
+    rw [hdot, div_pow, Real.sq_sqrt hn1_pos.le, div_le_iff₀ hn1_pos]
+    have hxs0 : ∑ m, x m * s m = 0 := by
+      have h1 : ∑ m, x m * s m = ∑ m, ∑ j, x m * S m j * x j :=
+        Finset.sum_congr rfl fun m _ => by
+          dsimp only [s]; rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => by ring
+      have h2 : ∑ m, ∑ j, x m * S m j * x j = -(∑ m, ∑ j, x m * S m j * x j) := by
+        conv_lhs => rw [Finset.sum_comm]
+        rw [← Finset.sum_neg_distrib]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [← Finset.sum_neg_distrib]
+        refine Finset.sum_congr rfl fun m _ => by rw [hS_skew j m]; ring
+      linarith
+    have : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
+    have hcard_erase : ∀ k₀ : Fin n, ((Finset.univ.erase k₀ : Finset (Fin n)).card : ℝ) = (n : ℝ) - 1 := fun k₀ => by
+      rw [Finset.card_erase_of_mem (Finset.mem_univ k₀), Finset.card_univ, Fintype.card_fin]
+      have hn1 : 1 ≤ n := by omega
+      simpa using (Nat.cast_sub (R := ℝ) hn1)
+    by_cases hsum_s : 0 ≤ ∑ m, s m
+    · have hex : ∃ k₀ : Fin n, s k₀ ≤ 0 := by
+        by_contra hall; push Not at hall
+        by_cases hx0 : ∀ m, x m = 0
+        · have hs0 : ∀ m, s m = 0 := fun m => Finset.sum_eq_zero fun j _ => by rw [hx0 j, mul_zero]
+          have := hall ⟨0, by omega⟩; linarith [hs0 ⟨0, by omega⟩]
+        · push Not at hx0
+          obtain ⟨k₁, hk₁⟩ := hx0
+          have hk₁_pos : 0 < x k₁ := lt_of_le_of_ne (hx k₁) (Ne.symm hk₁)
+          have hpos : 0 < ∑ m, x m * s m :=
+            Finset.sum_pos' (fun m _ => mul_nonneg (hx m) (hall m).le)
+              ⟨k₁, Finset.mem_univ _, mul_pos hk₁_pos (hall k₁)⟩
+          linarith
+      obtain ⟨k₀, hk₀⟩ := hex
+      have hcs := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ.erase k₀) (fun _ => (1 : ℝ)) s
+      simp only [one_mul, one_pow, Finset.sum_const, nsmul_eq_mul, mul_one, hcard_erase k₀] at hcs
+      have hsum_split := Finset.add_sum_erase Finset.univ s (Finset.mem_univ k₀)
+      have hsq_split := Finset.add_sum_erase Finset.univ (fun m => (s m) ^ 2) (Finset.mem_univ k₀)
+      have h1 : ∑ m, s m ≤ ∑ m ∈ Finset.univ.erase k₀, s m := by linarith
+      have h2 : (∑ m, s m) ^ 2 ≤ (∑ m ∈ Finset.univ.erase k₀, s m) ^ 2 := by nlinarith
+      have h3 : ∑ m ∈ Finset.univ.erase k₀, (s m) ^ 2 ≤ ∑ m, (s m) ^ 2 := by linarith [sq_nonneg (s k₀)]
+      nlinarith
+    · push Not at hsum_s
+      have hex : ∃ k₀ : Fin n, 0 ≤ s k₀ := by
+        by_contra hall; push Not at hall
+        by_cases hx0 : ∀ m, x m = 0
+        · have hs0 : ∀ m, s m = 0 := fun m => Finset.sum_eq_zero fun j _ => by rw [hx0 j, mul_zero]
+          have := hall ⟨0, by omega⟩; linarith [hs0 ⟨0, by omega⟩]
+        · push Not at hx0
+          obtain ⟨k₁, hk₁⟩ := hx0
+          have hk₁_pos : 0 < x k₁ := lt_of_le_of_ne (hx k₁) (Ne.symm hk₁)
+          have hneg : ∑ m, x m * s m < 0 := by
+            have hpos : 0 < ∑ m, x m * (-s m) :=
+              Finset.sum_pos' (fun m _ => mul_nonneg (hx m) (by linarith [hall m]))
+                ⟨k₁, Finset.mem_univ _, mul_pos hk₁_pos (by linarith [hall k₁])⟩
+            have : ∑ m, x m * (-s m) = -(∑ m, x m * s m) := by simp_rw [mul_neg, Finset.sum_neg_distrib]
+            linarith
+          linarith
+      obtain ⟨k₀, hk₀⟩ := hex
+      have hcs := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ.erase k₀) (fun _ => (1 : ℝ)) s
+      simp only [one_mul, one_pow, Finset.sum_const, nsmul_eq_mul, mul_one, hcard_erase k₀] at hcs
+      have hsum_split := Finset.add_sum_erase Finset.univ s (Finset.mem_univ k₀)
+      have hsq_split := Finset.add_sum_erase Finset.univ (fun m => (s m) ^ 2) (Finset.mem_univ k₀)
+      have h1 : ∑ m ∈ Finset.univ.erase k₀, s m ≤ ∑ m, s m := by linarith
+      have h2 : (∑ m, s m) ^ 2 ≤ (∑ m ∈ Finset.univ.erase k₀, s m) ^ 2 := by nlinarith
+      have h3 : ∑ m ∈ Finset.univ.erase k₀, (s m) ^ 2 ≤ ∑ m, (s m) ^ 2 := by linarith [sq_nonneg (s k₀)]
+      nlinarith
+  have hmain := oneNegEig_copos_gram_nonneg P hP_sym hP_psd v hcop f hgram
+  have hlhs : ∑ k : Fin d, (∑ j : Fin n, v j * f j k) ^ 2 =
+      ∑ k : Fin d, (∑ i : Fin n, ∑ j : Fin n, S i j * f j k) ^ 2 / ((n : ℝ) - 1) := by
+    refine Finset.sum_congr rfl fun k _ => ?_
+    have hdot : ∑ j, v j * f j k = (∑ i, ∑ j, S i j * f j k) / Real.sqrt ((n : ℝ) - 1) := by
+      have h1 : ∑ j, u j * f j k = ∑ i, ∑ j, S i j * f j k := by
+        dsimp only [u]; simp_rw [Finset.sum_mul]; exact Finset.sum_comm
+      have h2 : ∑ j, v j * f j k = (∑ j, u j * f j k) / Real.sqrt ((n : ℝ) - 1) := by
+        dsimp only [v]; simp_rw [div_mul_eq_mul_div, ← Finset.sum_div]
+      rw [h2, h1]
+    rw [hdot, div_pow, Real.sq_sqrt hn1_pos.le]
+  have hrhs : ∑ k : Fin d, ∑ i : Fin n, ∑ j : Fin n, f i k * P i j * f j k =
+      ∑ k : Fin d, ∑ m : Fin n, (∑ j : Fin n, S m j * f j k) ^ 2 :=
+    Finset.sum_congr rfl fun k _ => hP_quad (fun i => f i k)
+  linarith
+
+/-- **Theorem B5 (Unconditional All-Shift `M̃_{Φ_2}(T) ∈ SPN` for EVERY Finite Tournament `T`):**
+    For every tournament `T` on `Fin n` (`n ≥ 2`), every nonnegative-Gram vector family
+    `f : Fin n → Fin d → ℝ` (`∀ i j, 0 ≤ ⟨f i, f j⟩`), and every shift vector `t : Fin d → ℝ`,
+    `0 ≤ vectorNormUsqShift 2 T f t`. -/
+theorem vectorNormUsqShift_q2_tournament {n d : ℕ} (hn : 2 ≤ n)
+    (T : Fin n → Fin n → Prop) [DecidableRel T]
+    (hirrefl : ∀ u, ¬ T u u) (hasym : ∀ u v, T u v → ¬ T v u)
+    (htotal : ∀ u v, u ≠ v → T u v ∨ T v u)
+    (f : Fin n → Fin d → ℝ)
+    (hgram : ∀ i j : Fin n, 0 ≤ ∑ k : Fin d, f i k * f j k)
+    (t : Fin d → ℝ) :
+    0 ≤ vectorNormUsqShift 2 T f t := by
+  unfold vectorNormUsqShift normUsqShift outN
+  simp only [Nat.cast_ofNat]
+  let S : Fin n → Fin n → ℝ := fun i j => (if T i j then 1 else 0) - (if T j i then 1 else 0)
+  have hS_skew : ∀ i j, S i j = -S j i := fun i j => by dsimp [S]; ring
+  have h2A : ∀ (k : Fin d) (u : Fin n),
+      2 * (∑ v ∈ Finset.univ.filter (fun v => T u v), f v k) =
+        (∑ v : Fin n, f v k) - f u k + ∑ v : Fin n, S u v * f v k := by
+    intro k u
+    have hsum_t : ∑ v ∈ Finset.univ.filter (fun v => T u v), f v k =
+        ∑ v : Fin n, (if T u v then (1 : ℝ) else 0) * f v k := by
+      rw [Finset.sum_filter]; refine Finset.sum_congr rfl fun v _ => by split_ifs <;> ring
+    rw [hsum_t, Finset.mul_sum]
+    have hself : f u k = ∑ v : Fin n, (if u = v then (1 : ℝ) else 0) * f v k := by
+      rw [Finset.sum_eq_single u]
+      · simp
+      · intro v _ hvu; simp [hvu.symm]
+      · intro h; exact absurd (Finset.mem_univ u) h
+    rw [hself]
+    rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun v _ => ?_
+    dsimp only [S]
+    by_cases huv : u = v
+    · subst huv; simp [hirrefl u]
+    · rcases htotal u v huv with h1 | h2
+      · simp [huv, h1, hasym u v h1]; ring
+      · simp [huv, h2, hasym v u h2]
+  have hn1_pos : (0 : ℝ) < (n : ℝ) - 1 := by
+    have : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+    linarith
+  have hident : ∀ k : Fin d,
+      ((∑ u : Fin n, (t k - 2 * ∑ v ∈ Finset.univ.filter (fun v => T u v), f v k) ^ 2) -
+        (t k) ^ 2 + (∑ u : Fin n, f u k) ^ 2 - ∑ u : Fin n, (f u k) ^ 2) =
+      ((∑ u : Fin n, (∑ v : Fin n, S u v * f v k) ^ 2) -
+        (∑ u : Fin n, ∑ v : Fin n, S u v * f v k) ^ 2 / ((n : ℝ) - 1)) +
+      ((n : ℝ) - 1) * ((t k - ∑ v : Fin n, f v k) -
+        (∑ u : Fin n, ∑ v : Fin n, S u v * f v k) / ((n : ℝ) - 1)) ^ 2 := by
+    intro k
+    set W : ℝ := ∑ v : Fin n, f v k
+    set c : ℝ := t k - W
+    set s : Fin n → ℝ := fun u => ∑ v : Fin n, S u v * f v k
+    have hfs : ∑ u : Fin n, f u k * s u = 0 := by
+      have h1 : ∑ u, f u k * s u = ∑ u, ∑ v, f u k * S u v * f v k :=
+        Finset.sum_congr rfl fun u _ => by
+          dsimp only [s]; rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun v _ => by ring
+      have h2 : ∑ u, ∑ v, f u k * S u v * f v k = -(∑ u, ∑ v, f u k * S u v * f v k) := by
+        conv_lhs => rw [Finset.sum_comm]
+        rw [← Finset.sum_neg_distrib]
+        refine Finset.sum_congr rfl fun v _ => ?_
+        rw [← Finset.sum_neg_distrib]
+        refine Finset.sum_congr rfl fun u _ => by rw [hS_skew v u]; ring
+      linarith
+    have hterm : ∀ u : Fin n,
+        (t k - 2 * ∑ v ∈ Finset.univ.filter (fun v => T u v), f v k) ^ 2 =
+          (c - s u) ^ 2 + (2 * c) * f u k - 2 * (f u k * s u) + (f u k) ^ 2 := fun u => by
+      rw [h2A k u]; dsimp only [W, c, s]; ring
+    simp_rw [hterm]
+    simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    rw [hfs]
+    have hexp_cs : ∑ u : Fin n, (c - s u) ^ 2 =
+        (n : ℝ) * c ^ 2 - 2 * c * (∑ u : Fin n, s u) + ∑ u : Fin n, (s u) ^ 2 := by
+      have : ∀ u, (c - s u) ^ 2 = c ^ 2 - (2 * c) * s u + (s u) ^ 2 := fun u => by ring
+      simp_rw [this, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const,
+        Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← Finset.mul_sum]
+    rw [hexp_cs]
+    have hW : ∑ u : Fin n, f u k = W := rfl
+    have ht : t k = c + W := by dsimp [c]; ring
+    rw [hW, ht]
+    field_simp [hn1_pos.ne']; ring
+  simp_rw [hident, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  have h1 := skew_centered_gram_nonneg hn S hS_skew f hgram
+  have h2 : 0 ≤ ∑ k : Fin d, ((n : ℝ) - 1) * ((t k - ∑ v : Fin n, f v k) -
+      (∑ u : Fin n, ∑ v : Fin n, S u v * f v k) / ((n : ℝ) - 1)) ^ 2 :=
+    Finset.sum_nonneg fun k _ => mul_nonneg hn1_pos.le (sq_nonneg _)
+  linarith
+
+end OneNegSPN
+
 end
 
 end LeanCH.DirectCapstone
@@ -22119,4 +24096,94 @@ info: 'LeanCH.DirectCapstone.UniformDeletion.exists_delete_phi3_neg_of_outReg_3r
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.UniformDeletion.exists_delete_phi3_neg_of_outReg_3r
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.rev
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.fractionalVertexMerge_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.fractionalVertexMerge_ineq
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.pairMerge_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.pairMerge_ineq
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.not_inN_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.not_inN_subset
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.not_outN_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.not_outN_subset
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.exists_chordless_q_add_one_cycle_of_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.exists_chordless_q_add_one_cycle_of_arc
+
+/--
+info: 'LeanCH.DirectCapstone.mSubMatFormR_eq_centered_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.mSubMatFormR_eq_centered_B
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.quad_arc_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.quad_arc_identities
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.turan_strict_or_selfDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.turan_strict_or_selfDual
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.strict_asymmetry_and_conjE_violation_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.strict_asymmetry_and_conjE_violation_q3
+
+/--
+info: 'LeanCH.DirectCapstone.OneNegSPN.two_rank1_trace_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OneNegSPN.two_rank1_trace_lower_bound
+
+/--
+info: 'LeanCH.DirectCapstone.OneNegSPN.two_cone_dnn_key_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OneNegSPN.two_cone_dnn_key_ineq
+
+/--
+info: 'LeanCH.DirectCapstone.OneNegSPN.oneNegEig_copos_gram_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OneNegSPN.oneNegEig_copos_gram_nonneg
+
+/--
+info: 'LeanCH.DirectCapstone.OneNegSPN.skew_centered_gram_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OneNegSPN.skew_centered_gram_nonneg
+
+/--
+info: 'LeanCH.DirectCapstone.OneNegSPN.vectorNormUsqShift_q2_tournament' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OneNegSPN.vectorNormUsqShift_q2_tournament
 
