@@ -5,11 +5,19 @@
 - The module uses mathlib, `LeanCH.BR.CH.Conjecture`, the vendored OAI second-neighborhood theorem, the finite minimax theorem in `LeanCH.BR.BRFiniteDual`, and the weighted and two-vertex Seymour results in `checkpoints.shen_extension.TiedDual`.
 - **Axioms:** `[propext, Classical.choice, Quot.sound]` (`#guard_msgs`-checked), 0 `sorry`, 0 `native_decide`, CI-strict clean.
 
+## A binary matrix test for literal CH
+
+[`literal_CH_iff_inverse_mass`](DirectCH/ExactSupport.lean) reduces the full conjecture to $\mathbf 1^{\mathsf T} A^{-1}\mathbf 1>q$ on maximal $q$-free graphs of order at least $2q+3$ with both minimum degrees at least two, invertible binary adjacency $A$ and strictly positive row and column sums of its inverse. The [proof](InverseMass.md) gives exact unit loads in both directions and forces heavy pairs onto common shortest cycles. The scalar inequality in general remains open.
+
+[`literal_CH_of_small_principal_rank`](DirectCH/BlockCovers.lean) handles signed matrix bounds. In particular, literal CH holds at any graph order if every family of vertex-disjoint cycles covers at most $2q+2$ vertices.
+
 ## Weighted degree products at every cutoff
 
 **Unconditional range.** [`mSubFracCopos_le_twice_add_two`](DirectCH/DoubleBoundary.lean) proves the full fractional matrix condition for every $q\ge3$ and $2\le m\le 2q+2$. The proof proceeds by [spacing through $2q$](CycleExterior.md), [degree excess at $2q+1$](BoundaryChains.md) and [two shortest cycles and singleton chains at $2q+2$](TwoCycleBoundary.md).
 
 [`SharpTwo`](DirectCH/SharpTwo.lean) proves literal CH through degree two at all cutoffs and rigidity at the sharp order. [`literal_CH_of_successor_cover`](DirectCH/SuccessorCover.lean) handles arbitrary degree when at most $2q+2$ sets of $r$ successors suffice for all tails, with $q=\lceil n/r\rceil$.
+
+[`ExteriorOrder`](DirectCH/ExteriorOrder.lean) proves endpoint degree estimates at arbitrary orders. At order $2q+3$ the full fractional inequality holds under minimum outdegree or indegree at least three. Every $q$-free graph at this order has a vertex of outdegree at most two and a vertex of indegree at most two.
 
 [`frac_iff_degreeProduct`](DirectCH/PairedCuts.lean) proves that for each $q\ge3$, fractional copositivity through order $M$ is equivalent to the following test on every $q$-free graph of orders $2$ through $M$. For all positive vertex weights $w,r$, some $i,j$ satisfy
 

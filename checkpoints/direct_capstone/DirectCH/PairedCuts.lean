@@ -385,7 +385,9 @@ theorem fail_iff_linear (hm : 2 ≤ Fintype.card V) :
     have h₂ := sub_lt_iff_lt_add'.mpr (hi j)
     exact hij.not_gt (mul_lt_mul h₁ h₂.le (other_pos hm w hw j) ((other_pos hm r hr i).trans h₁).le)
 
-private lemma ceil_preserves (s : ℝ) (hs : 0 < s) (w r : V → ℝ)
+/-- Rounding both vectors upward preserves an overload with margin
+greater than the size of the support. -/
+lemma ceil_preserves (s : ℝ) (hs : 0 < s) (w r : V → ℝ)
     (hr : ∀ i, 0 < r i) (i : V) (N : Finset V)
     (h : (Fintype.card V : ℝ) < s * (r i + (q : ℝ) * (∑ a ∈ N, w a) - ∑ a, r a)) :
     (∑ a, ⌈s * r a⌉₊) < ⌈s * r i⌉₊ + q * (∑ a ∈ N, ⌈s * w a⌉₊) := by
