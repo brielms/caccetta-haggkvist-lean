@@ -15,6 +15,8 @@ $$
 
 A first critical obstruction violates this at every pair, yet each proper induced subgraph with at least two vertices passes. This forces a strict weighted bound on an individual vertex crossing every such cut. The universal case remains open. [Proof and linear alternatives](PairedCuts.md) · [Exact certificate checks](check_degree_product.py)
 
+[`literal_CH_of_maximal_arcTest`](DirectCH/ArcCoupling.lean) gives a sufficient condition using the head and tail marginals of one distribution on arcs of a maximal $q$-free graph. Before completion the allowed pairs must account for graph distance. [Minimax, the packing construction and two exact controls](ArcCoupling.md)
+
 ## Indegree deficits and common successors
 
 [`literal_CH3_of_total_deficit`](DirectCH/SeymourReach.lean) proves the literal ceiling bound for every positive degree when \(n\le 3r\) and

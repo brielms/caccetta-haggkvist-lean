@@ -10,6 +10,7 @@ import checkpoints.direct_capstone.DirectCH.PhiFunctional
 import checkpoints.direct_capstone.DirectCH.PhiVectorSPN
 import checkpoints.direct_capstone.DirectCH.CriticalCore
 import checkpoints.direct_capstone.DirectCH.PairedCuts
+import checkpoints.direct_capstone.DirectCH.ArcCoupling
 import checkpoints.direct_capstone.DirectCH.SpectralEngine
 import checkpoints.direct_capstone.DirectCH.EllipsoidObstruction
 import checkpoints.direct_capstone.DirectCH.SpectralRefutations
@@ -41,6 +42,8 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `UniformDeletion`, fractional vertex-merge, and centered-`B` strict asymmetry.
    `DirectCH.PairedCuts` gives the equivalent weighted degree test on every
    initial segment, the strict cut theorem and exact linear alternatives.
+   `DirectCH.ArcCoupling` gives endpoint minimax, completion, distance tests
+   and a sufficient packing condition for an arc distribution.
 9. `DirectCH.SpectralEngine` (§5.6 Engine): Pure Mathlib linear-algebra engine
    (orthonormal basis / ellipsoid spectrum + `ComplexSchur` triangularization).
 10. `DirectCH.EllipsoidObstruction` (§5.6 Bounds): Sign-change PSD, vector-deletion,
@@ -1336,6 +1339,138 @@ info: 'LeanCH.DirectCapstone.DegreeProduct.prime_eight' depends on axioms: [prop
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.DegreeProduct.prime_eight
+
+/--
+info: 'LeanCH.DirectCapstone.DegreeProduct.gap_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DegreeProduct.gap_left
+
+/--
+info: 'LeanCH.DirectCapstone.DegreeProduct.gap_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DegreeProduct.gap_right
+
+/--
+info: 'LeanCH.DirectCapstone.DegreeProduct.gap_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DegreeProduct.gap_transpose
+
+/--
+info: 'LeanCH.DirectCapstone.Endpoint.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Endpoint.minimax
+
+/--
+info: 'LeanCH.DirectCapstone.Endpoint.marginal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Endpoint.marginal_nonneg
+
+/--
+info: 'LeanCH.DirectCapstone.Endpoint.marginal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Endpoint.marginal_sum
+
+/--
+info: 'LeanCH.DirectCapstone.Endpoint.marginal_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Endpoint.marginal_eval
+
+/--
+info: 'LeanCH.DirectCapstone.Endpoint.test_iff_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Endpoint.test_iff_coupling
+
+/--
+info: 'LeanCH.DirectCapstone.Endpoint.Coupling.degreeProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Endpoint.Coupling.degreeProduct
+
+/--
+info: 'LeanCH.DirectCapstone.arc_no_short_return' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.arc_no_short_return
+
+/--
+info: 'LeanCH.DirectCapstone.free_of_arc_separation' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.free_of_arc_separation
+
+/--
+info: 'LeanCH.DirectCapstone.arcTest_iff_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.arcTest_iff_coupling
+
+/--
+info: 'LeanCH.DirectCapstone.ArcTest.degreeProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcTest.degreeProduct
+
+/--
+info: 'LeanCH.DirectCapstone.DegreeProduct.subgraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DegreeProduct.subgraph
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_maximal_arcTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_maximal_arcTest
+
+/--
+info: 'LeanCH.DirectCapstone.distant_of_arc' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.distant_of_arc
+
+/--
+info: 'LeanCH.DirectCapstone.distant_iff_arc' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.distant_iff_arc
+
+/--
+info: 'LeanCH.DirectCapstone.DistanceTest.subgraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DistanceTest.subgraph
+
+/--
+info: 'LeanCH.DirectCapstone.distanceTest_iff_arcTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.distanceTest_iff_arcTest
+
+/--
+info: 'LeanCH.DirectCapstone.maximal_arcTest_iff_distanceTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.maximal_arcTest_iff_distanceTest
+
+/--
+info: 'LeanCH.DirectCapstone.DistanceTest.degreeProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DistanceTest.degreeProduct
+
+/--
+info: 'LeanCH.DirectCapstone.arcTest_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.arcTest_of_packing
 
 /--
 info: 'LeanCH.DirectCapstone.SeymourDeletion.order_of_at_most_one_low_indegree' depends on axioms: [propext, Classical.choice, Quot.sound]

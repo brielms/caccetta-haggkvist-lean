@@ -484,14 +484,15 @@ private lemma positive_bad [Nonempty V] (M : V → V → ℝ) (w : V → ℝ)
 
 variable [DecidableEq V]
 
-private def gap (D : V → V → Prop) [DecidableRel D] (q : ℕ) :
+/-- Symmetric matrix for the two sets of neighborhood constraints. -/
+def gap (D : V → V → Prop) [DecidableRel D] (q : ℕ) :
     V ⊕ V → V ⊕ V → ℝ
   | .inl i, .inl j => 1 - if i = j then 1 else 0
   | .inl i, .inr j => -((q : ℝ) * adjMat D i j)
   | .inr i, .inl j => -((q : ℝ) * adjMat D j i)
   | .inr i, .inr j => 1 - if i = j then 1 else 0
 
-private lemma gap_left (D : V → V → Prop) [DecidableRel D] (q : ℕ)
+lemma gap_left (D : V → V → Prop) [DecidableRel D] (q : ℕ)
     (z : V ⊕ V → ℝ) (i : V) :
     row (gap D q) z (.inl i) = (∑ j, z (.inl j)) - z (.inl i) -
       (q : ℝ) * ∑ j ∈ outN D i, z (.inr j) := by
@@ -499,7 +500,7 @@ private lemma gap_left (D : V → V → Prop) [DecidableRel D] (q : ℕ)
   simp [gap, adjMat, add_mul, sum_add_distrib, neg_mul, sum_neg_distrib,
     mul_sum, sub_eq_add_neg, ite_mul, mul_ite]
 
-private lemma gap_right (D : V → V → Prop) [DecidableRel D] (q : ℕ)
+lemma gap_right (D : V → V → Prop) [DecidableRel D] (q : ℕ)
     (z : V ⊕ V → ℝ) (j : V) :
     row (gap D q) z (.inr j) = (∑ i, z (.inr i)) - z (.inr j) -
       (q : ℝ) * ∑ i ∈ inN D j, z (.inl i) := by
@@ -507,7 +508,7 @@ private lemma gap_right (D : V → V → Prop) [DecidableRel D] (q : ℕ)
   simp [gap, adjMat, add_mul, sum_add_distrib, neg_mul, sum_neg_distrib,
     mul_sum, sub_eq_add_neg, ite_mul, mul_ite]
 
-private lemma gap_transpose (D : V → V → Prop) [DecidableRel D] (q : ℕ)
+lemma gap_transpose (D : V → V → Prop) [DecidableRel D] (q : ℕ)
     (z : V ⊕ V → ℝ) (i : V ⊕ V) : col (gap D q) z i = row (gap D q) z i := by
   apply sum_congr rfl
   intro j _
