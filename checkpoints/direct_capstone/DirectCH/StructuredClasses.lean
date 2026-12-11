@@ -1066,7 +1066,7 @@ private lemma inN_subset_exactSecondN_revAdj_of_no_trans {V : Type*} [Fintype V]
     exact hf 2 (by decide) (by decide) u ⟨x, huv, u, hxu, rfl⟩
   · exact ht x u v hxu huv
 
-private lemma sum_inN_card_eq_sum_outN_card {V : Type*} [Fintype V]
+lemma sum_inN_card_eq_sum_outN_card {V : Type*} [Fintype V]
     (D : V → V → Prop) [DecidableRel D] :
     (∑ v : V, (inN D v).card) = ∑ u : V, (outN D u).card := by
   have h1 : ∀ v : V, (inN D v).card = ∑ u : V, if D u v then 1 else 0 := fun v => by
@@ -1919,7 +1919,7 @@ def score (D : V → V → Prop) [DecidableRel D] (i j : V) : ℝ :=
   (if i = j then 1 else 0) + 2 * (if D i j then 1 else 0) +
     (if D j i then 1 else 0) - 1
 
-private lemma score_rev (D : V → V → Prop) [DecidableRel D] (i j : V) :
+lemma score_rev (D : V → V → Prop) [DecidableRel D] (i j : V) :
     score (revAdj D) i j = score D j i := by
   by_cases h : i = j <;> by_cases a : D j i <;> by_cases b : D i j <;>
     simp [score, revAdj, h, eq_comm, a, b]
@@ -1935,7 +1935,7 @@ private lemma score_le_one (D : V → V → Prop) [DecidableRel D] (hf : IsQFree
 
 variable [Fintype V]
 
-private lemma score_row_sum (D : V → V → Prop) [DecidableRel D] (v : V) :
+lemma score_row_sum (D : V → V → Prop) [DecidableRel D] (v : V) :
     (∑ j, score D v j) =
       1 + 2 * ((outN D v).card : ℝ) + ((inN D v).card : ℝ) - Fintype.card V := by
   classical
@@ -1959,7 +1959,7 @@ private lemma score_le_second_gap (D : V → V → Prop) [DecidableRel D] (hf : 
         simp [score, hs, mem_firstNeighbors, hfwd]
       · by_cases hb : D j i <;> simp [score, he, hs, mem_firstNeighbors, hfwd, hb]
 
-private lemma score_row_le_gap (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 3)
+lemma score_row_le_gap (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 3)
     (w : V → ℝ) (hw : ∀ j, 0 ≤ w j) (i : V) :
     (∑ j, score D i j * w j) ≤
       (∑ j ∈ firstNeighbors D i, w j) - ∑ j ∈ secondNeighbors D i, w j := by
@@ -1968,7 +1968,7 @@ private lemma score_row_le_gap (D : V → V → Prop) [DecidableRel D] (hf : IsQ
     mul_le_mul_of_nonneg_right (score_le_second_gap D hf i j) (hw j))
   simpa only [sub_mul, Finset.sum_sub_distrib, BR.TwoSeymour.sum_indicator_mul] using h
 
-private lemma weighted_witness [Nonempty V] (D : V → V → Prop) [DecidableRel D]
+lemma weighted_witness [Nonempty V] (D : V → V → Prop) [DecidableRel D]
     (hf : IsQFree D 3) (w : V → ℝ) (hw : ∀ j, 0 < w j) :
     ∃ v, (∑ j, score D v j * w j) ≤ 0 := by
   have orient : IsOriented D := ⟨isQFree_irrefl (by decide : 1 ≤ 3) hf,
@@ -2014,7 +2014,7 @@ theorem order_of_at_most_one_low_indegree [Nonempty V] (D : V → V → Prop) [D
     omega
 
 omit [Fintype V] in
-private lemma score_subtype (D : V → V → Prop) [DecidableRel D] {P : V → Prop}
+lemma score_subtype (D : V → V → Prop) [DecidableRel D] {P : V → Prop}
     [DecidablePred P] (i j : Subtype P) :
     score (fun a b : Subtype P => D a.1 b.1) i j = score D i.1 j.1 := by
   simp only [score, Subtype.ext_iff]
@@ -2022,7 +2022,7 @@ private lemma score_subtype (D : V → V → Prop) [DecidableRel D] {P : V → P
 /-- The reverse weighted Seymour theorem gives a probability with nonpositive forward
 loads on every nonempty 3-free graph. Restriction to the positive support allows
 zero coordinates in the prices used by finite minimax. -/
-private lemma reverse_dual [Nonempty V] (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 3) :
+lemma reverse_dual [Nonempty V] (D : V → V → Prop) [DecidableRel D] (hf : IsQFree D 3) :
     ∃ z : V → ℝ, (∀ i, 0 ≤ z i) ∧ ∑ i, z i = 1 ∧ ∀ i, ∑ j, score D i j * z j ≤ 0 := by
   classical
   let M := fun i j => -score D j i
@@ -2148,7 +2148,7 @@ theorem weighted_witness_in_retained (D : V → V → Prop) [DecidableRel D] (hf
     dsimp only [c] at hv
     linarith
 
-private lemma score_column_sum (D : V → V → Prop) [DecidableRel D] (v : V) :
+lemma score_column_sum (D : V → V → Prop) [DecidableRel D] (v : V) :
     (∑ i, score D i v) =
       1 + 2 * ((inN D v).card : ℝ) + ((outN D v).card : ℝ) - Fintype.card V := by
   have h := score_row_sum (revAdj D) v

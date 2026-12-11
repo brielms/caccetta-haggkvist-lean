@@ -2,6 +2,9 @@ import checkpoints.direct_capstone.DirectCH.Primitives
 import checkpoints.direct_capstone.DirectCH.Obstructions
 import checkpoints.direct_capstone.DirectCH.PruningBlowup
 import checkpoints.direct_capstone.DirectCH.StructuredClasses
+import checkpoints.direct_capstone.DirectCH.SeymourSupport
+import checkpoints.direct_capstone.DirectCH.SeymourExpansion
+import checkpoints.direct_capstone.DirectCH.SeymourReach
 import checkpoints.direct_capstone.DirectCH.CH3SmallR
 import checkpoints.direct_capstone.DirectCH.PhiFunctional
 import checkpoints.direct_capstone.DirectCH.PhiVectorSPN
@@ -14,9 +17,8 @@ import checkpoints.direct_capstone.DirectCH.OrientedClosure
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
-Top-level hub and full 324-theorem standard-axiom audit for the Direct CH Capstone.
-All theorems live in `namespace LeanCH.DirectCapstone` and are organized into 13 thematic
-modules under `checkpoints/direct_capstone/DirectCH/` mirroring `direct_capstone.tex`:
+Top-level hub and standard-axiom audit for the Direct CH Capstone.
+The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct_capstone/DirectCH/`.
 
 1. `DirectCH.Primitives` (§1–§2.1): Digraph primitives, literal `CH.Digraph` bridge,
    `mSubMatForm`, real-matrix lemmas, modular substitution & finite-sum utilities.
@@ -26,6 +28,9 @@ modules under `checkpoints/direct_capstone/DirectCH/` mirroring `direct_capstone
    (`BallReduction`, `StrictBallSubsetGrowth`), and two-step exterior collapse.
 4. `DirectCH.StructuredClasses` (§4): No-transitive-triangle closures (`BCW(4)`, Conj. E,
    Sullivan-2, `CH(3)`), prime Abelian Cayley Hall matching, and `SeymourDeletion`.
+   `DirectCH.SeymourSupport`, `DirectCH.SeymourExpansion` and `DirectCH.SeymourReach`
+   extend the deletion argument to low-indegree sets, a total deficit bound,
+   walk projections and induction on common successors.
 5. `DirectCH.CH3SmallR` (§4.3): Unconditional literal `CH(3)` for all `1 ≤ r ≤ 8` (`n ≤ 24`).
 6. `DirectCH.PhiFunctional` (§5.1–§5.4): Shifted quadratic functional `Φ_q`, modular
    substitution, complete `Φ₂ ≥ 0`, extremal rigidity, `mSubMatForm` unification, and `Φ_q^+`.
@@ -1226,6 +1231,186 @@ info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.exists_two_low_indegre
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.exists_two_low_indegree_q3
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.left_kernel_of_nonneg_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.left_kernel_of_nonneg_load
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.exists_exterior_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.exists_exterior_column
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.kernel_not_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.kernel_not_proportional
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.constant_of_functional_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.constant_of_functional_support
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.fork_of_nonneg_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.fork_of_nonneg_load
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.high_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.high_nonempty
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.strict_or_low_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.strict_or_low_fork
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.order_of_functional_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.order_of_functional_low
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.five_of_predecessors_and_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.five_of_predecessors_and_fork
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.zero_load_predecessors' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.zero_load_predecessors
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.near_regular_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.near_regular_structure
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.kernel_support_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.kernel_support_connected
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.kernel_all_parents' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.kernel_all_parents
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.two_parents_across_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.two_parents_across_cut
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.kernel_no_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.kernel_no_half
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.no_unique_exception_at_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.no_unique_exception_at_head
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.order_of_common_successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.order_of_common_successor
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.two_le_card_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.two_le_card_low
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.extend_from_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.extend_from_low
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.total_deficit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.total_deficit_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourDeletion.four_le_total_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourDeletion.four_le_total_deficit
+
+/--
+info: 'LeanCH.DirectCapstone.isQFree_of_walk_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.isQFree_of_walk_projection
+
+/--
+info: 'LeanCH.DirectCapstone.short_cycle_of_walk_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.short_cycle_of_walk_projection
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_total_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_total_deficit
+
+/--
+info: 'LeanCH.DirectCapstone.isQFree_reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.isQFree_reaches
+
+/--
+info: 'LeanCH.DirectCapstone.ball_deficit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ball_deficit_bound
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.incoming_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.incoming_cut
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.extend_low_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.extend_low_set
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.two_parent_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.two_parent_induction
+
+/--
+info: 'LeanCH.DirectCapstone.LeastLiteralCHCounterexample.deficit_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LeastLiteralCHCounterexample.deficit_q3
 
 /--
 info: 'LeanCH.DirectCapstone.CH3SmallR.ch3_of_le_eight' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,11 +1,17 @@
 # Direct Minimal Capstone for `CH.CaccettaHaggkvistConjecture`
 
-Single self-contained Lean 4 module: [`DirectCHCapstone.lean`](DirectCHCapstone.lean).
+[`DirectCHCapstone.lean`](DirectCHCapstone.lean) imports the [proof modules](DirectCH/) and checks their public results with `#print axioms`.
 
 - The module uses mathlib, `LeanCH.BR.CH.Conjecture`, the vendored OAI second-neighborhood theorem, the finite minimax theorem in `LeanCH.BR.BRFiniteDual`, and the weighted and two-vertex Seymour results in `checkpoints.shen_extension.TiedDual`.
 - **Axioms:** `[propext, Classical.choice, Quot.sound]` (`#guard_msgs`-checked), 0 `sorry`, 0 `native_decide`, CI-strict clean.
 
-## One exceptional indegree at every outdegree
+## Indegree deficits and common successors
+
+[`literal_CH3_of_total_deficit`](DirectCH/SeymourReach.lean) proves the literal ceiling bound for every positive degree when \(n\le 3r\) and
+\[
+\sum_v \max(0,r-d^-(v)) < 4+2(3r-n).
+\]
+For a possible counterexample let \(L=\{v:d^-(v)<r\}\). [`extend_from_low`](DirectCH/SeymourExpansion.lean) proves that **every proper set containing \(L\)** has two distinct vertices with a common successor outside it. If all indegrees are at least \(r-1\), [`near_regular_structure`](DirectCH/SeymourSupport.lean) also forces \(n=3r\), at least five vertices in \(L\), and two distinct arcs from one member of \(L\) to other members. [Proof, walk projections and remaining cases](SeymourDeletion.md#total-indegree-deficit-and-common-successors)
 
 Part 22 proves `SeymourDeletion.order_of_at_most_one_low_indegree`. Every 3-free graph of minimum outdegree at least \(r\ge1\) with at most one indegree below \(r\) has at least \(3r+1\) vertices. More generally, for \(F=I+2A+A^\top-J\), if a positive reverse price \(b\) gives every retained column margin at least \(b(K)\), a probability \(z\) supported outside the deleted set \(K\) satisfies \(Fz=\mathbf1_K\). [Proof and sharpness examples](SeymourDeletion.md)
 

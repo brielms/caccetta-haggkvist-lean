@@ -76,6 +76,59 @@ $$
 
 This excludes a dual uniform on all of $L$, and also any dual whose scalar multiple lies at $\ell^1$ distance less than one from $\mathbf1_L$, for arbitrary $|L|<r$. It leaves the case of unequal-mass coordinates on $L$ with the displayed equal subset sums.
 
+## Total indegree deficit and common successors
+
+Suppose \(D\) is 3-free, \(n\le 3r\), \(r>0\), and \(d^+(v)\ge r\) for every vertex. Set \(L=\{v:d^-(v)<r\}\) and \(\Delta=\sum_v \max(0,r-d^-(v))\). All degrees here refer to the same graph. The proofs allow surplus outgoing arcs.
+
+### Equality on the low vertices
+
+The [support lemmas](DirectCH/SeymourSupport.lean) start with a positive price \(w\) and \(Fw\ge0\). Weighted Seymour on the reverse graph and minimax give a probability \(p\) with \(p^\top F\le0\). Pairing with \(w\) shows that \(p^\top F=0\) and \(p\) vanishes wherever \(Fw>0\). At each column \(j\) we therefore have
+
+\[
+p_j+2p(N^-(j))+p(N^+(j))=1.
+\]
+
+If all indegrees are at least \(r-1\), take \(w=\mathbf1\). The row sums are nonnegative and are positive off \(L\), so \(p\) is supported in \(L\). The complement of \(L\) is nonempty by summing the degrees. On that complement, reverse Seymour gives a column whose internal sum is nonpositive. Its full sum is positive. The rows of \(L\) must therefore make a strictly positive contribution to that column, ruling out a constant \(p\) on \(L\).
+
+Suppose every low vertex has at most one low successor. The column equation forces every low vertex to have a low predecessor. Indeed, if \(j\in L\) has none then either \(p_j=1\) or \(p_j+p_k=1\) for its unique low successor \(k\). Every arc \(u\to v\) gives \(2p_u+p_v\le1\), so the latter case forces \(p_k=1\) as well. Sinklessness excludes an atom of mass one. Consequently each low vertex has exactly one predecessor and one successor in \(L\). On these cycles the equation becomes \(2p_{\rm prev}+p_j+p_{\rm next}=1\). Applying it just after a maximum and a minimum gives \(2\max p+2\min p=1\) on \(L\). Both entries following a maximum are minima and both entries following a minimum are maxima. Hence all entries are \(1/4\), a contradiction.
+
+There is thus a low vertex with two distinct low successors. The [tied-cycle theorem](../shen_extension/TiedDual.lean) also gives a nonempty subset \(T\subseteq L\) with internal predecessors and zero row sums. Summing the degree constraints at a zero row gives \(n=3r\), \(d^+=r\), and \(d^-=r-1\) there. If the vertex with two low successors is in \(T\), its two predecessors along a chain and its two successors give five distinct vertices with it. Otherwise four consecutive vertices of \(T\) and the vertex outside \(T\) suffice. This proves `near_regular_structure`.
+
+### Growing every set containing the low vertices
+
+Let \(K\supseteq L\) be proper and write \(H=V\setminus K\). We already know \(|K|\ge2\). The [expansion theorem](DirectCH/SeymourExpansion.lean) gives \(j\in H\) with two distinct parents in \(K\) and \(\sum_{i\in H}F_{ij}\le0\) simultaneously.
+
+For a contradiction suppose every column with nonpositive internal sum has at most one parent in \(K\). Its full sum is at least one, and \(K\) can contribute at most one. Equality forces its internal sum to be zero, its outdegree to be \(r\), and the vertex to point to every member of \(K\) except its unique parent. Thus all internal column sums are nonnegative. Apply the equality argument on the reversed graph induced on \(H\) to get \(z\ge0\), \(\sum z=1\), \(F_Hz=0\), supported on those zero columns.
+
+Two positive vertices with different parents cannot be adjacent, since an arc between them closes a directed triangle through one of the parents. Yet the support cannot split into two nonempty parts with no arcs across. For one positive vertex from each part the sum of their two score rows is nonpositive on the support and strictly negative at the first vertex. This contradicts \(F_Hz=0\). Hence there is one common parent \(a\).
+
+Fix \(b\in K\setminus\{a\}\). Every positive vertex \(x\) points to \(b\). Each successor \(u\) of \(b\) in \(H\) has no arc into the support, since \(x\to b\to u\to x\) is forbidden. The zero row at \(u\) now forces every positive vertex to point to \(u\). Inside \(K\), the only possible exception is \(a\), and \(b\to a\) would close a triangle. Thus \(\{b\}\cup N^+(b)\subseteq N^+(x)\), impossible because \(d^+(x)=r\le d^+(b)\).
+
+### The total deficit bound
+
+Let \(d=1+3r-n\). The two forward degree witnesses each have indegree shortfall at least \(d\). The [total deficit bound](DirectCH/SeymourExpansion.lean) proves
+\[
+\Delta\ \ge\ 2d+2\ =\ 4+2(3r-n).
+\]
+
+Suppose instead that \(\Delta\le2d+1\). At most one unit remains outside the two witnesses, so \(|L|\le3\). If no vertex is short by more than \(d\), every row sum is nonnegative. The same predecessor and fork arguments then force \(|L|\ge5\). Hence some \(a\) is short by at least \(d+1\). Pair it with a distinct forward witness \(b\). The entire budget is consumed, with losses exactly \(d+1\) and \(d\), and \(L=\{a,b\}\).
+
+Taking \(K=L\) gives a common successor \(y\). Doubling the price at \(y\) makes every row nonnegative. The resulting left-kernel probability can only charge \(a\) and vertices nonadjacent to \(y\). Its equation at \(y\) forces \(p_a=1/2\).
+
+At any other positive coordinate \(j\), the entry \(F_{aj}\) must vanish. Otherwise its contribution has magnitude \(1/2\), while all other rows together can offset at most \(1/2-p_j\) because \(F_{jj}=0\). Hence all other positive vertices point to \(a\), contradicting the equation at \(a\). The literal Lean statement is [`literal_CH3_of_total_deficit`](DirectCH/SeymourReach.lean).
+
+### What carries to larger cutoffs
+
+[`isQFree_of_walk_projection`](DirectCH/SeymourReach.lean) allows an auxiliary edge \(x\to y\) to represent a walk of length \(d\) with \(md+p(x)\le q+p(y)\). Zero-length steps must strictly increase the potential. On a closed walk the potentials cancel, so any nonempty closed walk of length at most \(m\) projects to one of length between one and \(q\). In particular, for \(3k\le q\), a \(q\)-free graph whose positive-radius \(k\)-balls all have size at least \(s>0\) with \(n\le3s\) must have total deficit at least \(4+2(3s-n)\) among its incoming \(k\)-balls.
+
+For a least literal counterexample, reverse induction on \(V\setminus K\) yields a vertex \(j\notin K\) satisfying
+\[
+|K|+q\,d^-(j)<n+q\,|N^-(j)\cap K|.
+\]
+Thus [`two_parent_induction`](DirectCH/SeymourReach.lean) propagates a property from \(K\supseteq L\) if any two distinct vertices with the property pass it to every common successor. At cutoff three there is no additional size hypothesis. At higher cutoffs the proof requires \(|K|\ge n-q(r-1)\).
+
+The general case remains open. Even for \(q=3\), the argument leaves configurations with \(\Delta\ge4\) that satisfy the expansion condition. At larger cutoffs the existence of a walk representation meeting the required degree and deficit hypotheses is also open.
+
 ## Sharp and nonregular controls
 
 On $C_{3r+1}(1,\ldots,r)$ both degree inequalities are equalities at every vertex. The same holds on the lexicographic product $C_4[C_4]$ ($n=16$, $r=5$). In a transitive tournament the sink meets the forward bound and the source meets the reverse bound. For a strongly connected nonregular control with one deficient vertex, start with $C_{3r+2}(1,\ldots,r)$ for $r\ge2$ and replace $0\to r$ by $0\to r+1$. Its minimum outdegree is $r$, and only vertex $r$ has indegree $r-1$. The unit steps preserve strong connectivity. A putative simple directed cycle of at most three edges advances at most $3r+1$, less than the order.
