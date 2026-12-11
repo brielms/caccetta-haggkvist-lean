@@ -10,11 +10,12 @@ import checkpoints.direct_capstone.DirectCH.SpectralEngine
 import checkpoints.direct_capstone.DirectCH.EllipsoidObstruction
 import checkpoints.direct_capstone.DirectCH.SpectralRefutations
 import checkpoints.direct_capstone.DirectCH.PsiFunctional
+import checkpoints.direct_capstone.DirectCH.OrientedClosure
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
-Top-level hub and full 306-theorem standard-axiom audit for the Direct CH Capstone.
-All theorems live in `namespace LeanCH.DirectCapstone` and are organized into 12 thematic
+Top-level hub and full 324-theorem standard-axiom audit for the Direct CH Capstone.
+All theorems live in `namespace LeanCH.DirectCapstone` and are organized into 13 thematic
 modules under `checkpoints/direct_capstone/DirectCH/` mirroring `direct_capstone.tex`:
 
 1. `DirectCH.Primitives` (§1–§2.1): Digraph primitives, literal `CH.Digraph` bridge,
@@ -39,8 +40,13 @@ modules under `checkpoints/direct_capstone/DirectCH/` mirroring `direct_capstone
 11. `DirectCH.SpectralRefutations` (§5.6 Refutations): Degree-variance, `q₀ > 53/20`,
     AM-GM deletion, complete out-regular `CH(3)` / `BCW(4)` / `q = 5` refutations,
     irregular `E_reg` principal-PSD bound, and weighted HM–AM trace pinching.
-12. `DirectCH.PsiFunctional` (§6): The twin functional `Ψ` (`mquadShift`), modular
+12. `DirectCH.PsiFunctional` (§6 / §7.1): The twin functional `Ψ` (`mquadShift`), modular
     substitution, and 100% unconditional `TournamentClosure` (independent of `Φ_q`).
+13. `DirectCH.OrientedClosure` (§7.1–§7.2): Non-tournament oriented closures (independent of
+    `Φ_q`) — `FLOW-P` for all posets, Weighted BCCT contraction & saturated balanced Conjecture E,
+    `C_{3r+1}(1..r)` saturation, arc-peeling monotonicity, universal regular-tournament
+    embedding, exact bipartite arc-to-`N₂` degree identities + out-star Hall, and cycle-subgraph
+    expansion.
 -/
 
 /--
@@ -1887,3 +1893,111 @@ info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.weighted_hmam_trace_boun
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.weighted_hmam_trace_bound
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.unweighted_flow_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.unweighted_flow_P
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.weighted_flow_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.weighted_flow_P
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.weighted_hall_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.weighted_hall_sum_le
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.weighted_bcct_tournament' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.weighted_bcct_tournament
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.weighted_bcct_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.weighted_bcct_contraction
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.balanced_residual_expW_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.balanced_residual_expW_ge
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.balanced_phiW_residual_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.balanced_phiW_residual_ge
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.weighted_conjE_of_saturated_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.weighted_conjE_of_saturated_balanced
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.mquadShift_of_saturated_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.mquadShift_of_saturated_balanced
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.tightCirculant_q3_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.tightCirculant_q3_saturated
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.arcPeel_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.arcPeel_mono
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.exists_min_phiAbs_no_pos_to_neg_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.exists_min_phiAbs_no_pos_to_neg_arc
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.exists_regular_tournament_embedding_of_eulerian_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.exists_regular_tournament_embedding_of_eulerian_odd
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.exists_regular_tournament_embedding_of_eulerian_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.exists_regular_tournament_embedding_of_eulerian_even
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.bipartite_n2_deg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.bipartite_n2_deg_eq
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.bipartite_arc_deg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.bipartite_arc_deg_eq
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.eulerian_outStar_bipartite_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.eulerian_outStar_bipartite_hall
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.cycle_subgraph_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.cycle_subgraph_expansion
