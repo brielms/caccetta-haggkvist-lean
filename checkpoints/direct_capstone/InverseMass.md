@@ -14,6 +14,8 @@ The sum is over all entries of the inverse. Intermediate entries of the inverse 
 
 ## Getting the least support
 
+The starting point is fractional total domination. St-Louis, Gendron and Hertz prove its equivalence to CH and obtain a nonsingular adjacency matrix with exact outgoing loads in [*Total Domination and the Caccetta–Häggkvist Conjecture*, Theorems 5 and 6](https://www.gerad.ca/~alainh/Caccetta.pdf). The Lean argument below uses a signed feasibility argument and a rounding step. It also keeps the reverse weights strictly positive and minimizes the cutoff first for the shortcut arguments.
+
 [`UnitLoads.Failure`](DirectCH/UnitLoads.lean) asks for $q\ge2$, a nonempty $q$-free digraph, and positive real weights $w$ with
 $$
 Aw\ge\mathbf 1,\qquad \sum_i w_i\le q.
