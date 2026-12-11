@@ -9,6 +9,7 @@ import checkpoints.direct_capstone.DirectCH.CH3SmallR
 import checkpoints.direct_capstone.DirectCH.PhiFunctional
 import checkpoints.direct_capstone.DirectCH.PhiVectorSPN
 import checkpoints.direct_capstone.DirectCH.CriticalCore
+import checkpoints.direct_capstone.DirectCH.PairedCuts
 import checkpoints.direct_capstone.DirectCH.SpectralEngine
 import checkpoints.direct_capstone.DirectCH.EllipsoidObstruction
 import checkpoints.direct_capstone.DirectCH.SpectralRefutations
@@ -38,6 +39,8 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `PA`, tight/interval circulants, Contraction-`U`, lift `C_q`, and `OneNegSPN`.
 8. `DirectCH.CriticalCore` (§5.6 Core): `PurePSDCriticalCore`/`Obstruction`, `GoldenDual`,
    `UniformDeletion`, fractional vertex-merge, and centered-`B` strict asymmetry.
+   `DirectCH.PairedCuts` gives the equivalent weighted degree test on every
+   initial segment, the strict cut theorem and exact linear alternatives.
 9. `DirectCH.SpectralEngine` (§5.6 Engine): Pure Mathlib linear-algebra engine
    (orthonormal basis / ellipsoid spectrum + `ComplexSchur` triangularization).
 10. `DirectCH.EllipsoidObstruction` (§5.6 Bounds): Sign-change PSD, vector-deletion,
@@ -1207,6 +1210,132 @@ info: 'LeanCH.DirectCapstone.literal_CH_of_no_purePSDCriticalObstruction' depend
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH_of_no_purePSDCriticalObstruction
+
+/--
+info: 'LeanCH.DirectCapstone.DegreeProduct.other_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DegreeProduct.other_pos
+
+/--
+info: 'LeanCH.DirectCapstone.DegreeProduct.pairMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DegreeProduct.pairMass_pos
+
+/--
+info: 'LeanCH.DirectCapstone.DegreeProduct.clipped_of_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DegreeProduct.clipped_of_frac
+
+/--
+info: 'LeanCH.DirectCapstone.DegreeProduct.outward' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DegreeProduct.outward
+
+/--
+info: 'LeanCH.DirectCapstone.DegreeProduct.of_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DegreeProduct.of_frac
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.pairMass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.pairMass_eq
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.out_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.out_balance
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.in_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.in_balance
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.strict_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.strict_degrees
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.not_degreeProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.not_degreeProduct
+
+/--
+info: 'LeanCH.DirectCapstone.frac_iff_degreeProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.frac_iff_degreeProduct
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_degreeProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_degreeProduct
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.child_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.child_product
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.strict_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.strict_cut
+
+/--
+info: 'LeanCH.DirectCapstone.DegreeProduct.fail_iff_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DegreeProduct.fail_iff_linear
+
+/--
+info: 'LeanCH.DirectCapstone.DegreeProduct.fail_iff_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DegreeProduct.fail_iff_integer
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_integer_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_integer_pair
+
+/--
+info: 'LeanCH.DirectCapstone.DegreeProduct.of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DegreeProduct.of_certificate
+
+/--
+info: 'LeanCH.DirectCapstone.DegreeProduct.iff_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DegreeProduct.iff_certificate
+
+/--
+info: 'LeanCH.DirectCapstone.DegreeProduct.of_integer_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DegreeProduct.of_integer_certificate
+
+/--
+info: 'LeanCH.DirectCapstone.DegreeProduct.prime_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DegreeProduct.prime_eight
 
 /--
 info: 'LeanCH.DirectCapstone.SeymourDeletion.order_of_at_most_one_low_indegree' depends on axioms: [propext, Classical.choice, Quot.sound]

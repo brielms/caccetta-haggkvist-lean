@@ -5,6 +5,16 @@
 - The module uses mathlib, `LeanCH.BR.CH.Conjecture`, the vendored OAI second-neighborhood theorem, the finite minimax theorem in `LeanCH.BR.BRFiniteDual`, and the weighted and two-vertex Seymour results in `checkpoints.shen_extension.TiedDual`.
 - **Axioms:** `[propext, Classical.choice, Quot.sound]` (`#guard_msgs`-checked), 0 `sorry`, 0 `native_decide`, CI-strict clean.
 
+## Weighted degree products at every cutoff
+
+[`frac_iff_degreeProduct`](DirectCH/PairedCuts.lean) proves that for each $q\ge3$, fractional copositivity through order $M$ is equivalent to the following test on every $q$-free graph of orders $2$ through $M$. For all positive vertex weights $w,r$, some $i,j$ satisfy
+
+$$
+q^2 w(N^+(i))\,r(N^-(j))\le (\sum r-r_i)(\sum w-w_j).
+$$
+
+A first critical obstruction violates this at every pair, yet each proper induced subgraph with at least two vertices passes. This forces a strict weighted bound on an individual vertex crossing every such cut. The universal case remains open. [Proof and linear alternatives](PairedCuts.md) · [Exact certificate checks](check_degree_product.py)
+
 ## Indegree deficits and common successors
 
 [`literal_CH3_of_total_deficit`](DirectCH/SeymourReach.lean) proves the literal ceiling bound for every positive degree when \(n\le 3r\) and
