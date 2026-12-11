@@ -4705,6 +4705,806 @@ theorem diregular_n2_ge_arcs_sub_tt {V : Type*} [Fintype V] [DecidableEq V]
   rw [hL, hR] at h
   exact h
 
+/-- **Pointwise Balanced-Tournament-Core `N₂` Domination (No Balance Needed on `x`!):**
+    For ANY oriented graph `D`, positive weights `w`, subset `Y` whose induced subgraph `D[Y]` is
+    a `w`-balanced tournament, and ANY outside vertex `x ∉ Y`,
+    `min(w(N⁺(x) ∩ Y), w(N⁻(x) ∩ Y))` is bounded above by BOTH `w(N₂(x) ∩ Y)` and
+    `w({y ∈ Y | x ∈ N₂(y)})`. -/
+theorem balanced_tournament_core_pointwise_n2 {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (hD : IsOrientedRel D)
+    (w : V → ℝ) (hw : ∀ v : V, 0 < w v)
+    (Y : Finset V)
+    (hY_tourn : ∀ a ∈ Y, ∀ b ∈ Y, a ≠ b → D a b ∨ D b a)
+    (hY_bal : ∀ y ∈ Y, (∑ z ∈ outN D y ∩ Y, w z) = ∑ z ∈ inN D y ∩ Y, w z)
+    (x : V) (hx : x ∉ Y) :
+    min (∑ y ∈ outN D x ∩ Y, w y) (∑ y ∈ inN D x ∩ Y, w y) ≤ ∑ y ∈ exactSecondN D x ∩ Y, w y ∧
+    min (∑ y ∈ outN D x ∩ Y, w y) (∑ y ∈ inN D x ∩ Y, w y) ≤
+      ∑ y ∈ Y.filter (fun y => x ∈ exactSecondN D y), w y := by
+  classical
+  have hY_cut_bal : ∀ C ⊆ Y,
+      (∑ c ∈ C, w c * ∑ z ∈ outN D c ∩ (Y \ C), w z) =
+        ∑ c ∈ C, w c * ∑ z ∈ inN D c ∩ (Y \ C), w z := by
+    intro C hCY
+    have hsplit_out : ∀ c ∈ C,
+        (∑ z ∈ outN D c ∩ Y, w z) =
+          (∑ z ∈ outN D c ∩ C, w z) + ∑ z ∈ outN D c ∩ (Y \ C), w z := by
+      intro c _
+      have hdisj : Disjoint (outN D c ∩ C) (outN D c ∩ (Y \ C)) :=
+        Finset.disjoint_of_subset_left Finset.inter_subset_right
+          (Finset.disjoint_of_subset_right Finset.inter_subset_right Finset.disjoint_sdiff)
+      rw [← Finset.sum_union hdisj]
+      congr 1; ext z; simp only [Finset.mem_inter, Finset.mem_union, Finset.mem_sdiff]
+      constructor
+      · intro ⟨h1, h2⟩; by_cases hz : z ∈ C
+        · exact Or.inl ⟨h1, hz⟩
+        · exact Or.inr ⟨h1, h2, hz⟩
+      · rintro (⟨h1, h2⟩ | ⟨h1, h2, _⟩)
+        · exact ⟨h1, hCY h2⟩
+        · exact ⟨h1, h2⟩
+    have hsplit_in : ∀ c ∈ C,
+        (∑ z ∈ inN D c ∩ Y, w z) =
+          (∑ z ∈ inN D c ∩ C, w z) + ∑ z ∈ inN D c ∩ (Y \ C), w z := by
+      intro c _
+      have hdisj : Disjoint (inN D c ∩ C) (inN D c ∩ (Y \ C)) :=
+        Finset.disjoint_of_subset_left Finset.inter_subset_right
+          (Finset.disjoint_of_subset_right Finset.inter_subset_right Finset.disjoint_sdiff)
+      rw [← Finset.sum_union hdisj]
+      congr 1; ext z; simp only [Finset.mem_inter, Finset.mem_union, Finset.mem_sdiff]
+      constructor
+      · intro ⟨h1, h2⟩; by_cases hz : z ∈ C
+        · exact Or.inl ⟨h1, hz⟩
+        · exact Or.inr ⟨h1, h2, hz⟩
+      · rintro (⟨h1, h2⟩ | ⟨h1, h2, _⟩)
+        · exact ⟨h1, hCY h2⟩
+        · exact ⟨h1, h2⟩
+    have htot : (∑ c ∈ C, w c * ∑ z ∈ outN D c ∩ Y, w z) =
+        ∑ c ∈ C, w c * ∑ z ∈ inN D c ∩ Y, w z :=
+      Finset.sum_congr rfl fun c hc => by rw [hY_bal c (hCY hc)]
+    have hintern : (∑ c ∈ C, w c * ∑ z ∈ outN D c ∩ C, w z) =
+        ∑ c ∈ C, w c * ∑ z ∈ inN D c ∩ C, w z := by
+      have ho : (∑ c ∈ C, w c * ∑ z ∈ outN D c ∩ C, w z) =
+          ∑ c ∈ C, ∑ z ∈ C, if D c z then w c * w z else 0 := by
+        refine Finset.sum_congr rfl fun c _ => ?_
+        rw [Finset.mul_sum]
+        have : outN D c ∩ C = C.filter fun z => D c z := by ext z; simp [mem_outN, and_comm]
+        rw [this, Finset.sum_filter]
+      have hi : (∑ c ∈ C, w c * ∑ z ∈ inN D c ∩ C, w z) =
+          ∑ c ∈ C, ∑ z ∈ C, if D z c then w c * w z else 0 := by
+        refine Finset.sum_congr rfl fun c _ => ?_
+        rw [Finset.mul_sum]
+        have : inN D c ∩ C = C.filter fun z => D z c := by ext z; simp [mem_inN, and_comm]
+        rw [this, Finset.sum_filter]
+      rw [ho, hi, Finset.sum_comm]
+      refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun z _ => by split_ifs <;> ring
+    have hL : (∑ c ∈ C, w c * ∑ z ∈ outN D c ∩ Y, w z) =
+        (∑ c ∈ C, w c * ∑ z ∈ outN D c ∩ C, w z) +
+          ∑ c ∈ C, w c * ∑ z ∈ outN D c ∩ (Y \ C), w z := by
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun c hc => by rw [hsplit_out c hc, mul_add]
+    have hR : (∑ c ∈ C, w c * ∑ z ∈ inN D c ∩ Y, w z) =
+        (∑ c ∈ C, w c * ∑ z ∈ inN D c ∩ C, w z) +
+          ∑ c ∈ C, w c * ∑ z ∈ inN D c ∩ (Y \ C), w z := by
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun c hc => by rw [hsplit_in c hc, mul_add]
+    linarith
+  constructor
+  · let A : Finset V := outN D x ∩ Y
+    let B : Finset V := exactSecondN D x ∩ Y
+    let C : Finset V := Y \ (A ∪ B)
+    have hAY : A ⊆ Y := Finset.inter_subset_right
+    by_cases hCe : C = ∅
+    · have hsub : inN D x ∩ Y ⊆ B := by
+        intro y hy
+        obtain ⟨hy_in, hyY⟩ := Finset.mem_inter.mp hy
+        have hy_AB : y ∈ A ∪ B := by
+          by_contra hnot
+          have : y ∈ C := Finset.mem_sdiff.mpr ⟨hyY, hnot⟩
+          rw [hCe] at this; exact Finset.notMem_empty _ this
+        rcases Finset.mem_union.mp hy_AB with hyA | hyB
+        · exact absurd (mem_outN.mp (Finset.mem_inter.mp hyA).1) (hD.2 y x (mem_inN.mp hy_in))
+        · exact hyB
+      exact le_trans (min_le_right _ _)
+        (Finset.sum_le_sum_of_subset_of_nonneg (f := w) hsub fun a _ _ => (hw a).le)
+    · have hCne : C.Nonempty := Finset.nonempty_iff_ne_empty.mpr hCe
+      have hCw_pos : 0 < ∑ c ∈ C, w c := Finset.sum_pos (fun c _ => hw c) hCne
+      have hC_beats_A : ∀ c ∈ C, ∀ a ∈ A, D c a := by
+        intro c hc a ha
+        obtain ⟨hcY, hc_notAB⟩ := Finset.mem_sdiff.mp hc
+        have haY : a ∈ Y := hAY ha
+        have hne : c ≠ a := fun h => hc_notAB (Finset.mem_union.mpr (Or.inl (h ▸ ha)))
+        rcases hY_tourn c hcY a haY hne with hca | hac
+        · exact hca
+        · exfalso; apply hc_notAB; refine Finset.mem_union.mpr (Or.inr (Finset.mem_inter.mpr ⟨?_, hcY⟩))
+          have hxc : c ≠ x := fun h => hx (h ▸ hcY)
+          have hnot_xc : ¬ D x c := fun h => hc_notAB (Finset.mem_union.mpr (Or.inl (Finset.mem_inter.mpr ⟨mem_outN.mpr h, hcY⟩)))
+          exact mem_exactSecondN.mpr ⟨hxc, hnot_xc, ⟨a, mem_outN.mp (Finset.mem_inter.mp ha).1, hac⟩⟩
+      have hA_sub_out : ∀ c ∈ C, A ⊆ outN D c ∩ (Y \ C) := by
+        intro c hc a ha
+        refine Finset.mem_inter.mpr ⟨mem_outN.mpr (hC_beats_A c hc a ha),
+          Finset.mem_sdiff.mpr ⟨hAY ha, fun haC => (Finset.mem_sdiff.mp haC).2 (Finset.mem_union.mpr (Or.inl ha))⟩⟩
+      have hin_sub_B : ∀ c ∈ C, inN D c ∩ (Y \ C) ⊆ B := by
+        intro c hc z hz
+        obtain ⟨hz_in, hz_YC⟩ := Finset.mem_inter.mp hz
+        obtain ⟨hzY, hz_notC⟩ := Finset.mem_sdiff.mp hz_YC
+        have hz_AB : z ∈ A ∪ B := by
+          by_contra hnot; exact hz_notC (Finset.mem_sdiff.mpr ⟨hzY, hnot⟩)
+        rcases Finset.mem_union.mp hz_AB with hzA | hzB
+        · exact absurd (mem_inN.mp hz_in) (hD.2 c z (hC_beats_A c hc z hzA))
+        · exact hzB
+      have hL : (∑ c ∈ C, w c) * (∑ a ∈ A, w a) ≤ ∑ c ∈ C, w c * ∑ z ∈ outN D c ∩ (Y \ C), w z := by
+        rw [Finset.sum_mul]
+        refine Finset.sum_le_sum fun c hc => mul_le_mul_of_nonneg_left
+          (Finset.sum_le_sum_of_subset_of_nonneg (f := w) (hA_sub_out c hc) fun a _ _ => (hw a).le) (hw c).le
+      have hR : (∑ c ∈ C, w c * ∑ z ∈ inN D c ∩ (Y \ C), w z) ≤ (∑ c ∈ C, w c) * (∑ b ∈ B, w b) := by
+        rw [Finset.sum_mul]
+        refine Finset.sum_le_sum fun c hc => mul_le_mul_of_nonneg_left
+          (Finset.sum_le_sum_of_subset_of_nonneg (f := w) (hin_sub_B c hc) fun a _ _ => (hw a).le) (hw c).le
+      have hcutC := hY_cut_bal C Finset.sdiff_subset
+      exact le_trans (min_le_left _ _) (le_of_mul_le_mul_left (by linarith) hCw_pos)
+  · let A : Finset V := inN D x ∩ Y
+    let B : Finset V := Y.filter (fun y => x ∈ exactSecondN D y)
+    let C : Finset V := Y \ (A ∪ B)
+    have hAY : A ⊆ Y := Finset.inter_subset_right
+    by_cases hCe : C = ∅
+    · have hsub : outN D x ∩ Y ⊆ B := by
+        intro y hy
+        obtain ⟨hy_out, hyY⟩ := Finset.mem_inter.mp hy
+        have hy_AB : y ∈ A ∪ B := by
+          by_contra hnot
+          have : y ∈ C := Finset.mem_sdiff.mpr ⟨hyY, hnot⟩
+          rw [hCe] at this; exact Finset.notMem_empty _ this
+        rcases Finset.mem_union.mp hy_AB with hyA | hyB
+        · exact absurd (mem_outN.mp hy_out) (hD.2 y x (mem_inN.mp (Finset.mem_inter.mp hyA).1))
+        · exact hyB
+      exact le_trans (min_le_left _ _)
+        (Finset.sum_le_sum_of_subset_of_nonneg (f := w) hsub fun a _ _ => (hw a).le)
+    · have hCne : C.Nonempty := Finset.nonempty_iff_ne_empty.mpr hCe
+      have hCw_pos : 0 < ∑ c ∈ C, w c := Finset.sum_pos (fun c _ => hw c) hCne
+      have hA_beats_C : ∀ c ∈ C, ∀ a ∈ A, D a c := by
+        intro c hc a ha
+        obtain ⟨hcY, hc_notAB⟩ := Finset.mem_sdiff.mp hc
+        have haY : a ∈ Y := hAY ha
+        have hne : a ≠ c := fun h => hc_notAB (Finset.mem_union.mpr (Or.inl (h ▸ ha)))
+        rcases hY_tourn a haY c hcY hne with hac | hca
+        · exact hac
+        · exfalso; apply hc_notAB; refine Finset.mem_union.mpr (Or.inr (Finset.mem_filter.mpr ⟨hcY, ?_⟩))
+          have hxc : x ≠ c := fun h => hx (h ▸ hcY)
+          have hnot_cx : ¬ D c x := fun h => hc_notAB (Finset.mem_union.mpr (Or.inl (Finset.mem_inter.mpr ⟨mem_inN.mpr h, hcY⟩)))
+          exact mem_exactSecondN.mpr ⟨hxc, hnot_cx, ⟨a, hca, mem_inN.mp (Finset.mem_inter.mp ha).1⟩⟩
+      have hA_sub_in : ∀ c ∈ C, A ⊆ inN D c ∩ (Y \ C) := by
+        intro c hc a ha
+        refine Finset.mem_inter.mpr ⟨mem_inN.mpr (hA_beats_C c hc a ha),
+          Finset.mem_sdiff.mpr ⟨hAY ha, fun haC => (Finset.mem_sdiff.mp haC).2 (Finset.mem_union.mpr (Or.inl ha))⟩⟩
+      have hout_sub_B : ∀ c ∈ C, outN D c ∩ (Y \ C) ⊆ B := by
+        intro c hc z hz
+        obtain ⟨hz_out, hz_YC⟩ := Finset.mem_inter.mp hz
+        obtain ⟨hzY, hz_notC⟩ := Finset.mem_sdiff.mp hz_YC
+        have hz_AB : z ∈ A ∪ B := by
+          by_contra hnot; exact hz_notC (Finset.mem_sdiff.mpr ⟨hzY, hnot⟩)
+        rcases Finset.mem_union.mp hz_AB with hzA | hzB
+        · exact absurd (mem_outN.mp hz_out) (hD.2 z c (hA_beats_C c hc z hzA))
+        · exact hzB
+      have hL : (∑ c ∈ C, w c) * (∑ a ∈ A, w a) ≤ ∑ c ∈ C, w c * ∑ z ∈ inN D c ∩ (Y \ C), w z := by
+        rw [Finset.sum_mul]
+        refine Finset.sum_le_sum fun c hc => mul_le_mul_of_nonneg_left
+          (Finset.sum_le_sum_of_subset_of_nonneg (f := w) (hA_sub_in c hc) fun a _ _ => (hw a).le) (hw c).le
+      have hR : (∑ c ∈ C, w c * ∑ z ∈ outN D c ∩ (Y \ C), w z) ≤ (∑ c ∈ C, w c) * (∑ b ∈ B, w b) := by
+        rw [Finset.sum_mul]
+        refine Finset.sum_le_sum fun c hc => mul_le_mul_of_nonneg_left
+          (Finset.sum_le_sum_of_subset_of_nonneg (f := w) (hout_sub_B c hc) fun a _ _ => (hw a).le) (hw c).le
+      have hcutC := hY_cut_bal C Finset.sdiff_subset
+      exact le_trans (min_le_right _ _) (le_of_mul_le_mul_left (by linarith) hCw_pos)
+
+/-- **Balanced Tournament Core Peel Theorem (Generalizes `weighted_conjE_of_balanced_split` to Arbitrary Joins!):**
+    Let `(D, w)` (`w > 0`) be any `w`-balanced oriented graph, and let `Y ⊆ V` be any subset such
+    that `D[Y]` is a `w`-balanced tournament and `D[V \ Y]` is `w`-balanced (equivalently, every
+    `x ∉ Y` has `w(N⁺(x) ∩ Y) = w(N⁻(x) ∩ Y)`).  Writing `X := V \ Y` and `DX := D[X]`,
+    peeling `Y` NEVER increases the weighted Conjecture E surplus:
+    `wᵀ(N₂(DX) - A(DX))w ≤ wᵀ(N₂(D) - A(D))w`. -/
+theorem weighted_conjE_balanced_tournament_core_peel {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (hD : IsOrientedRel D)
+    (w : V → ℝ) (hw : ∀ v : V, 0 < w v)
+    (Y : Finset V)
+    (hY_tourn : ∀ a ∈ Y, ∀ b ∈ Y, a ≠ b → D a b ∨ D b a)
+    (hY_bal : ∀ y ∈ Y, (∑ z ∈ outN D y ∩ Y, w z) = ∑ z ∈ inN D y ∩ Y, w z)
+    (hX_bal_Y : ∀ x ∉ Y, (∑ y ∈ outN D x ∩ Y, w y) = ∑ y ∈ inN D x ∩ Y, w y) :
+    let X : Finset V := Finset.univ \ Y
+    let DX : {x : V // x ∈ X} → {x : V // x ∈ X} → Prop := fun a b => D a.1 b.1
+    let wX : {x : V // x ∈ X} → ℝ := fun a => w a.1
+    (∑ p ∈ n2Pairs DX, wX p.1 * wX p.2) - (∑ e ∈ arcPairs DX, wX e.1 * wX e.2) ≤
+      (∑ p ∈ n2Pairs D, w p.1 * w p.2) - (∑ e ∈ arcPairs D, w e.1 * w e.2) := by
+  classical
+  dsimp only
+  let X : Finset V := Finset.univ \ Y
+  let DX : {x : V // x ∈ X} → {x : V // x ∈ X} → Prop := fun a b => D a.1 b.1
+  let wX : {x : V // x ∈ X} → ℝ := fun a => w a.1
+  -- Step 1: Every arc inside `Y` lies in a directed 3-cycle in `D[Y]`, so `inN D y ∩ Y ⊆ exactSecondN D y ∩ Y`.
+  have hY_n2 : ∀ y ∈ Y, inN D y ∩ Y ⊆ exactSecondN D y ∩ Y := by
+    intro y hy z hz
+    obtain ⟨hz_in, hzY⟩ := Finset.mem_inter.mp hz
+    have hDzy : D z y := mem_inN.mp hz_in
+    have hzy : z ≠ y := fun h => hD.1 y (h ▸ hDzy)
+    refine Finset.mem_inter.mpr ⟨mem_exactSecondN.mpr ⟨hzy, hD.2 z y hDzy, ?_⟩, hzY⟩
+    by_contra hno
+    push Not at hno
+    have hout_sub : outN D y ∩ Y ⊆ outN D z ∩ Y := by
+      intro u hu
+      obtain ⟨hu_out, huY⟩ := Finset.mem_inter.mp hu
+      have hDyu : D y u := mem_outN.mp hu_out
+      have huz : u ≠ z := fun h => hD.2 z y hDzy (h ▸ hDyu)
+      rcases hY_tourn z hzY u huY huz.symm with hzu | huz'
+      · exact Finset.mem_inter.mpr ⟨mem_outN.mpr hzu, huY⟩
+      · exact absurd huz' (hno u hDyu)
+    have hnot_in : y ∉ outN D y ∩ Y := fun h => hD.1 y (mem_outN.mp (Finset.mem_inter.mp h).1)
+    have hy_in_z : y ∈ outN D z ∩ Y := Finset.mem_inter.mpr ⟨mem_outN.mpr hDzy, hy⟩
+    have hstrict_out : (∑ u ∈ outN D y ∩ Y, w u) < ∑ u ∈ outN D z ∩ Y, w u := by
+      have hsub : insert y (outN D y ∩ Y) ⊆ outN D z ∩ Y := Finset.insert_subset_iff.mpr ⟨hy_in_z, hout_sub⟩
+      have hle := Finset.sum_le_sum_of_subset_of_nonneg (f := w) hsub fun a _ _ => (hw a).le
+      rw [Finset.sum_insert hnot_in] at hle; linarith [hw y]
+    have hdisj_y : Disjoint (outN D y ∩ Y) (inN D y ∩ Y) :=
+      Finset.disjoint_left.mpr fun u hu1 hu2 =>
+        hD.2 y u (mem_outN.mp (Finset.mem_inter.mp hu1).1) (mem_inN.mp (Finset.mem_inter.mp hu2).1)
+    have hdisj_z : Disjoint (outN D z ∩ Y) (inN D z ∩ Y) :=
+      Finset.disjoint_left.mpr fun u hu1 hu2 =>
+        hD.2 z u (mem_outN.mp (Finset.mem_inter.mp hu1).1) (mem_inN.mp (Finset.mem_inter.mp hu2).1)
+    have hsum_y : (∑ u ∈ outN D y ∩ Y, w u) + (∑ u ∈ inN D y ∩ Y, w u) = (∑ u ∈ Y, w u) - w y := by
+      rw [← Finset.sum_union hdisj_y]
+      have heq : (outN D y ∩ Y) ∪ (inN D y ∩ Y) = Y.erase y := by
+        ext u; simp only [Finset.mem_union, Finset.mem_inter, Finset.mem_erase, mem_outN, mem_inN]
+        constructor
+        · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+          · exact ⟨fun he => hD.1 y (he ▸ h1), h2⟩
+          · exact ⟨fun he => hD.1 y (he ▸ h1), h2⟩
+        · intro ⟨hne, huY⟩
+          rcases hY_tourn y hy u huY hne.symm with h1 | h2
+          · exact Or.inl ⟨h1, huY⟩
+          · exact Or.inr ⟨h2, huY⟩
+      rw [heq]; have := Finset.add_sum_erase Y w hy; linarith
+    have hsum_z : (∑ u ∈ outN D z ∩ Y, w u) + (∑ u ∈ inN D z ∩ Y, w u) = (∑ u ∈ Y, w u) - w z := by
+      rw [← Finset.sum_union hdisj_z]
+      have heq : (outN D z ∩ Y) ∪ (inN D z ∩ Y) = Y.erase z := by
+        ext u; simp only [Finset.mem_union, Finset.mem_inter, Finset.mem_erase, mem_outN, mem_inN]
+        constructor
+        · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
+          · exact ⟨fun he => hD.1 z (he ▸ h1), h2⟩
+          · exact ⟨fun he => hD.1 z (he ▸ h1), h2⟩
+        · intro ⟨hne, huY⟩
+          rcases hY_tourn z hzY u huY hne.symm with h1 | h2
+          · exact Or.inl ⟨h1, huY⟩
+          · exact Or.inr ⟨h2, huY⟩
+      rw [heq]; have := Finset.add_sum_erase Y w hzY; linarith
+    have h2y : 2 * (∑ u ∈ outN D y ∩ Y, w u) = (∑ u ∈ Y, w u) - w y := by linarith [hY_bal y hy]
+    have h2z : 2 * (∑ u ∈ outN D z ∩ Y, w u) = (∑ u ∈ Y, w u) - w z := by linarith [hY_bal z hzY]
+    have hsub2 : insert y (outN D y ∩ Y) ⊆ outN D z ∩ Y := Finset.insert_subset_iff.mpr ⟨hy_in_z, hout_sub⟩
+    have hle2 := Finset.sum_le_sum_of_subset_of_nonneg (f := w) hsub2 fun a _ _ => (hw a).le
+    rw [Finset.sum_insert hnot_in] at hle2
+    linarith [hw y, hw z]
+  -- Step 2: Pointwise cross-block inequalities for every `x ∈ X`.
+  have hX_fwd : ∀ x ∈ X, (∑ y ∈ outN D x ∩ Y, w y) ≤ ∑ y ∈ exactSecondN D x ∩ Y, w y := by
+    intro x hx
+    have hxY : x ∉ Y := (Finset.mem_sdiff.mp hx).2
+    have h := (balanced_tournament_core_pointwise_n2 D hD w hw Y hY_tourn hY_bal x hxY).1
+    rw [hX_bal_Y x hxY, min_self] at h
+    exact (hX_bal_Y x hxY).trans_le h
+  have hX_bwd : ∀ x ∈ X, (∑ y ∈ inN D x ∩ Y, w y) ≤
+      ∑ y ∈ Y.filter (fun y => x ∈ exactSecondN D y), w y := by
+    intro x hx
+    have hxY : x ∉ Y := (Finset.mem_sdiff.mp hx).2
+    have h := (balanced_tournament_core_pointwise_n2 D hD w hw Y hY_tourn hY_bal x hxY).2
+    rw [hX_bal_Y x hxY, min_self] at h
+    exact h
+  -- Step 3: Split `D` sums across `X ⊔ Y` and match the `X × X` block to `DX`!
+  have hdisj_XY : Disjoint X Y := Finset.sdiff_disjoint
+  have hunion_XY : X ∪ Y = Finset.univ := Finset.sdiff_union_of_subset (Finset.subset_univ Y)
+  have hA_eq : (∑ e ∈ arcPairs D, w e.1 * w e.2) = ∑ u : V, w u * ∑ v ∈ outN D u, w v := by
+    have : (∑ e ∈ arcPairs D, w e.1 * w e.2) = ∑ u : V, ∑ v : V, if D u v then w u * w v else 0 := by
+      unfold arcPairs; rw [Finset.sum_filter, Fintype.sum_prod_type]
+    rw [this]; refine Finset.sum_congr rfl fun u _ => ?_
+    rw [Finset.mul_sum]; unfold outN; rw [Finset.sum_filter]
+  have hN2_eq : (∑ p ∈ n2Pairs D, w p.1 * w p.2) = ∑ u : V, w u * ∑ v ∈ exactSecondN D u, w v := by
+    have : (∑ p ∈ n2Pairs D, w p.1 * w p.2) = ∑ u : V, ∑ v : V, if v ∈ exactSecondN D u then w u * w v else 0 := by
+      unfold n2Pairs; rw [Finset.sum_filter, Fintype.sum_prod_type]
+    rw [this]; refine Finset.sum_congr rfl fun u _ => ?_
+    rw [Finset.mul_sum, ← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
+  have hsplit_V : ∀ S : Finset V, (∑ v ∈ S, w v) = (∑ v ∈ S ∩ Y, w v) + ∑ v ∈ S ∩ X, w v := by
+    intro S
+    rw [← Finset.sum_union (Finset.disjoint_of_subset_left Finset.inter_subset_right
+      (Finset.disjoint_of_subset_right Finset.inter_subset_right hdisj_XY.symm))]
+    congr 1; ext v; simp only [Finset.mem_union, Finset.mem_inter, X, Finset.mem_sdiff, Finset.mem_univ, true_and]
+    by_cases hv : v ∈ Y <;> simp [hv]
+  have hAX_eq : (∑ e ∈ arcPairs DX, wX e.1 * wX e.2) = ∑ x ∈ X, w x * ∑ z ∈ outN D x ∩ X, w z := by
+    have h1 : (∑ e ∈ arcPairs DX, wX e.1 * wX e.2) =
+        ∑ a : {x : V // x ∈ X}, ∑ b : {x : V // x ∈ X}, if D a.1 b.1 then w a.1 * w b.1 else 0 := by
+      unfold arcPairs; rw [Finset.sum_filter, Fintype.sum_prod_type]
+    rw [h1, Finset.univ_eq_attach]
+    rw [Finset.sum_attach (s := X) (f := fun x => ∑ b ∈ X.attach, if D x b.1 then w x * w b.1 else 0)]
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rw [Finset.sum_attach (s := X) (f := fun z => if D x z then w x * w z else 0), Finset.mul_sum]
+    have : outN D x ∩ X = X.filter fun z => D x z := by ext z; simp [mem_outN, and_comm]
+    rw [this, Finset.sum_filter]
+  have hN2X_le : (∑ p ∈ n2Pairs DX, wX p.1 * wX p.2) ≤ ∑ x ∈ X, w x * ∑ z ∈ exactSecondN D x ∩ X, w z := by
+    have h1 : (∑ p ∈ n2Pairs DX, wX p.1 * wX p.2) =
+        ∑ a : {x : V // x ∈ X}, ∑ b : {x : V // x ∈ X}, if b ∈ exactSecondN DX a then w a.1 * w b.1 else 0 := by
+      unfold n2Pairs; rw [Finset.sum_filter, Fintype.sum_prod_type]
+    have h2 : (∑ a : {x : V // x ∈ X}, ∑ b : {x : V // x ∈ X}, if b ∈ exactSecondN DX a then w a.1 * w b.1 else 0) ≤
+        ∑ a : {x : V // x ∈ X}, ∑ b : {x : V // x ∈ X}, if b.1 ∈ exactSecondN D a.1 then w a.1 * w b.1 else 0 := by
+      refine Finset.sum_le_sum fun a _ => Finset.sum_le_sum fun b _ => ?_
+      by_cases hmem : b ∈ exactSecondN DX a
+      · have hmemD : b.1 ∈ exactSecondN D a.1 := by
+          obtain ⟨hne, hnotD, ⟨z, haz, hzb⟩⟩ := mem_exactSecondN.mp hmem
+          exact mem_exactSecondN.mpr ⟨fun h => hne (Subtype.ext h), hnotD, ⟨z.1, haz, hzb⟩⟩
+        simp [hmem, hmemD]
+      · simp only [hmem, ↓reduceIte]
+        split_ifs
+        · exact mul_nonneg (hw a.1).le (hw b.1).le
+        · exact le_rfl
+    have h3 : (∑ a : {x : V // x ∈ X}, ∑ b : {x : V // x ∈ X}, if b.1 ∈ exactSecondN D a.1 then w a.1 * w b.1 else 0) =
+        ∑ x ∈ X, w x * ∑ z ∈ exactSecondN D x ∩ X, w z := by
+      rw [Finset.univ_eq_attach]
+      rw [Finset.sum_attach (s := X) (f := fun x => ∑ b ∈ X.attach, if b.1 ∈ exactSecondN D x then w x * w b.1 else 0)]
+      refine Finset.sum_congr rfl fun x _ => ?_
+      rw [Finset.sum_attach (s := X) (f := fun z => if z ∈ exactSecondN D x then w x * w z else 0), Finset.mul_sum]
+      have : exactSecondN D x ∩ X = X.filter fun z => z ∈ exactSecondN D x := by ext z; simp [and_comm]
+      rw [this, Finset.sum_filter]
+    linarith
+  have hYX_arcs : (∑ y ∈ Y, w y * ∑ x ∈ outN D y ∩ X, w x) = ∑ x ∈ X, w x * ∑ y ∈ inN D x ∩ Y, w y := by
+    have hL : (∑ y ∈ Y, w y * ∑ x ∈ outN D y ∩ X, w x) = ∑ y ∈ Y, ∑ x ∈ X, if D y x then w y * w x else 0 := by
+      refine Finset.sum_congr rfl fun y _ => ?_
+      rw [Finset.mul_sum]
+      have : outN D y ∩ X = X.filter fun x => D y x := by ext x; simp [mem_outN, and_comm]
+      rw [this, Finset.sum_filter]
+    have hR : (∑ x ∈ X, w x * ∑ y ∈ inN D x ∩ Y, w y) = ∑ x ∈ X, ∑ y ∈ Y, if D y x then w x * w y else 0 := by
+      refine Finset.sum_congr rfl fun x _ => ?_
+      rw [Finset.mul_sum]
+      have : inN D x ∩ Y = Y.filter fun y => D y x := by ext y; simp [mem_inN, and_comm]
+      rw [this, Finset.sum_filter]
+    rw [hL, hR, Finset.sum_comm]
+    refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by split_ifs <;> ring
+  have hYX_n2 : (∑ y ∈ Y, w y * ∑ x ∈ exactSecondN D y ∩ X, w x) =
+      ∑ x ∈ X, w x * ∑ y ∈ Y.filter (fun y => x ∈ exactSecondN D y), w y := by
+    have hL : (∑ y ∈ Y, w y * ∑ x ∈ exactSecondN D y ∩ X, w x) =
+        ∑ y ∈ Y, ∑ x ∈ X, if x ∈ exactSecondN D y then w y * w x else 0 := by
+      refine Finset.sum_congr rfl fun y _ => ?_
+      rw [Finset.mul_sum]
+      have : exactSecondN D y ∩ X = X.filter fun x => x ∈ exactSecondN D y := by ext x; simp [and_comm]
+      rw [this, Finset.sum_filter]
+    have hR : (∑ x ∈ X, w x * ∑ y ∈ Y.filter (fun y => x ∈ exactSecondN D y), w y) =
+        ∑ x ∈ X, ∑ y ∈ Y, if x ∈ exactSecondN D y then w x * w y else 0 := by
+      refine Finset.sum_congr rfl fun x _ => by rw [Finset.mul_sum, Finset.sum_filter]
+    rw [hL, hR, Finset.sum_comm]
+    refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by split_ifs <;> ring
+  have hAX_split : (∑ x ∈ X, w x * ∑ v ∈ outN D x, w v) =
+      (∑ x ∈ X, w x * ∑ y ∈ outN D x ∩ Y, w y) + ∑ x ∈ X, w x * ∑ z ∈ outN D x ∩ X, w z := by
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun x _ => by rw [← mul_add, ← hsplit_V]
+  have hN2X_split : (∑ x ∈ X, w x * ∑ v ∈ exactSecondN D x, w v) =
+      (∑ x ∈ X, w x * ∑ y ∈ exactSecondN D x ∩ Y, w y) + ∑ x ∈ X, w x * ∑ z ∈ exactSecondN D x ∩ X, w z := by
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun x _ => by rw [← mul_add, ← hsplit_V]
+  have hAY_split : (∑ y ∈ Y, w y * ∑ v ∈ outN D y, w v) =
+      (∑ y ∈ Y, w y * ∑ v ∈ outN D y ∩ Y, w v) + ∑ y ∈ Y, w y * ∑ x ∈ outN D y ∩ X, w x := by
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun y _ => by rw [← mul_add, ← hsplit_V]
+  have hN2Y_split : (∑ y ∈ Y, w y * ∑ v ∈ outN D y ∩ Y, w v) +
+        (∑ y ∈ Y, w y * ∑ x ∈ exactSecondN D y ∩ X, w x) ≤
+      ∑ y ∈ Y, w y * ∑ v ∈ exactSecondN D y, w v := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun y hy => ?_
+    rw [← mul_add, hY_bal y hy, hsplit_V (exactSecondN D y), mul_add]
+    have hle := Finset.sum_le_sum_of_subset_of_nonneg (f := w) (hY_n2 y hy) fun a _ _ => (hw a).le
+    have hmul := mul_le_mul_of_nonneg_left hle (hw y).le
+    linarith only [hmul]
+  have hfwd_sum : (∑ x ∈ X, w x * ∑ y ∈ outN D x ∩ Y, w y) ≤ ∑ x ∈ X, w x * ∑ y ∈ exactSecondN D x ∩ Y, w y :=
+    Finset.sum_le_sum fun x hx => mul_le_mul_of_nonneg_left (hX_fwd x hx) (hw x).le
+  have hbwd_sum : (∑ x ∈ X, w x * ∑ y ∈ inN D x ∩ Y, w y) ≤
+      ∑ x ∈ X, w x * ∑ y ∈ Y.filter (fun y => x ∈ exactSecondN D y), w y :=
+    Finset.sum_le_sum fun x hx => mul_le_mul_of_nonneg_left (hX_bwd x hx) (hw x).le
+  change (∑ p ∈ n2Pairs DX, wX p.1 * wX p.2) - (∑ e ∈ arcPairs DX, wX e.1 * wX e.2) ≤
+      (∑ p ∈ n2Pairs D, w p.1 * w p.2) - (∑ e ∈ arcPairs D, w e.1 * w e.2)
+  rw [hA_eq, hN2_eq, ← hunion_XY, Finset.sum_union hdisj_XY, Finset.sum_union hdisj_XY,
+      hAX_split, hN2X_split, hAY_split, hYX_arcs]
+  linarith only [hAX_eq, hN2X_le, hYX_n2, hN2Y_split, hfwd_sum, hbwd_sum]
+
+/-- Immediate corollary of `weighted_conjE_balanced_tournament_core_peel`:
+    weighted Conjecture E lifts across any balanced join with a `w`-balanced tournament core `D[Y]`. -/
+theorem weighted_conjE_of_balanced_tournament_core_peel {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (hD : IsOrientedRel D)
+    (w : V → ℝ) (hw : ∀ v : V, 0 < w v)
+    (Y : Finset V)
+    (hY_tourn : ∀ a ∈ Y, ∀ b ∈ Y, a ≠ b → D a b ∨ D b a)
+    (hY_bal : ∀ y ∈ Y, (∑ z ∈ outN D y ∩ Y, w z) = ∑ z ∈ inN D y ∩ Y, w z)
+    (hX_bal_Y : ∀ x ∉ Y, (∑ y ∈ outN D x ∩ Y, w y) = ∑ y ∈ inN D x ∩ Y, w y)
+    (hX_conjE :
+      let X : Finset V := Finset.univ \ Y
+      let DX : {x : V // x ∈ X} → {x : V // x ∈ X} → Prop := fun a b => D a.1 b.1
+      let wX : {x : V // x ∈ X} → ℝ := fun a => w a.1
+      (∑ e ∈ arcPairs DX, wX e.1 * wX e.2) ≤ ∑ p ∈ n2Pairs DX, wX p.1 * wX p.2) :
+    (∑ e ∈ arcPairs D, w e.1 * w e.2) ≤ ∑ p ∈ n2Pairs D, w p.1 * w p.2 := by
+  have hpeel := weighted_conjE_balanced_tournament_core_peel D hD w hw Y hY_tourn hY_bal hX_bal_Y
+  dsimp only at hpeel hX_conjE
+  linarith
+
+/-- **Full Weighted `CONJ B-FREE` Closure Without Transitive Triangles on `S` (Arbitrary `Δ±(S)`!):**
+    In ANY `w`-balanced oriented graph `(D, w)` (`w > 0`) and ANY subset `S ⊆ F(D)` of free arcs
+    such that no arc of `S` is a short leg of a transitive triangle (`D u v ∧ D v b → ¬ D u b` and
+    `D u v ∧ D a u → ¬ D a v`), the weighted forward and backward bipartite neighborhoods satisfy
+    `w(Fwd(S)) + w(Bwd(S)) ≥ 2 * w(S)`, hence `w(N_{B_free}(S)) ≥ w(S)` unconditionally for
+    ARBITRARY `S ⊆ F(D)` (all `Δ⁺(S), Δ⁻(S)`)! -/
+theorem balanced_no_trans_tri_bipartite_hall_weighted {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (hD : IsOrientedRel D)
+    (w : V → ℝ) (hw : ∀ v : V, 0 < w v)
+    (hbal : ∀ v : V, (∑ z ∈ outN D v, w z) = ∑ z ∈ inN D v, w z)
+    (S : Finset (V × V)) (hSsub : S ⊆ freeArcPairs D)
+    (hnotrans : ∀ e ∈ S, (∀ b : V, D e.2 b → ¬ D e.1 b) ∧ (∀ a : V, D a e.1 → ¬ D a e.2)) :
+    let T : Finset (V × V) := (nonEdgeN2Pairs D).filter fun p => ∃ e ∈ S, bipAdj D e p
+    (∑ e ∈ S, w e.1 * w e.2) ≤ ∑ p ∈ T, w p.1 * w p.2 := by
+  classical
+  dsimp only
+  let T : Finset (V × V) := (nonEdgeN2Pairs D).filter fun p => ∃ e ∈ S, bipAdj D e p
+  let X : V → Finset V := fun u => Finset.univ.filter fun x => (u, x) ∈ S
+  let Y : V → Finset V := fun v => Finset.univ.filter fun u => (u, v) ∈ S
+  let s : V → ℝ := fun u => ∑ x ∈ X u, w x
+  let t : V → ℝ := fun v => ∑ u ∈ Y v, w u
+  -- Step 1: Forward bound `∑_{(u,v) ∈ S} w u * w v * (w(N⁺(v)) / s u) ≤ ∑_{p ∈ T} w p.1 * w p.2`.
+  have hfwd_u : ∀ u : V,
+      (∑ x ∈ X u, w u * w x * ((∑ b ∈ outN D x, w b) / s u)) ≤
+        w u * ∑ p ∈ T.filter (fun p => p.1 = u), w p.2 := by
+    intro u
+    by_cases hXe : X u = ∅
+    · rw [hXe, Finset.sum_empty]
+      exact mul_nonneg (hw u).le (Finset.sum_nonneg fun p _ => (hw p.2).le)
+    · have hXne : (X u).Nonempty := Finset.nonempty_iff_ne_empty.mpr hXe
+      have hsu_pos : 0 < s u := Finset.sum_pos (fun x _ => hw x) hXne
+      let Nu : Finset V := (X u).biUnion (outN D)
+      have hNu_sub : Nu.image (fun b => (u, b)) ⊆ T.filter (fun p => p.1 = u) := by
+        intro p hp
+        obtain ⟨b, hbNu, rfl⟩ := Finset.mem_image.mp hp
+        obtain ⟨x, hxX, hxb⟩ := Finset.mem_biUnion.mp hbNu
+        have huxS : (u, x) ∈ S := (Finset.mem_filter.mp hxX).2
+        have hux_free := hSsub huxS
+        have hDux : D u x := (Finset.mem_filter.mp (Finset.mem_filter.mp hux_free).1).2
+        have hDxb : D x b := mem_outN.mp hxb
+        have hne : b ≠ u := fun h => hD.2 u x hDux (h ▸ hDxb)
+        have hnot_ub : ¬ D u b := (hnotrans (u, x) huxS).1 b hDxb
+        have hbip : (u, b) ∈ bipArcN D u x :=
+          Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+            mem_exactSecondN.mpr ⟨hne, hnot_ub, ⟨x, hDux, hDxb⟩⟩⟩, Or.inl ⟨rfl, hDxb⟩⟩
+        have hneN2 := freeArc_bipN_subset_nonEdge D hux_free hbip
+        exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨hneN2, ⟨(u, x), huxS, Or.inl ⟨rfl, hDxb⟩⟩⟩, rfl⟩
+      have hNu_le : (∑ b ∈ Nu, w b) ≤ ∑ p ∈ T.filter (fun p => p.1 = u), w p.2 := by
+        have himg : (∑ b ∈ Nu, w b) = ∑ p ∈ Nu.image (fun b => (u, b)), w p.2 := by
+          rw [Finset.sum_image (fun _ _ _ _ h => by cases h; rfl)]
+        rw [himg]
+        exact Finset.sum_le_sum_of_subset_of_nonneg hNu_sub fun p _ _ => (hw p.2).le
+      have hinner : (∑ x ∈ X u, w x * ∑ b ∈ outN D x, w b) ≤ s u * ∑ b ∈ Nu, w b := by
+        have hle : ∀ x ∈ X u, w x * ∑ b ∈ outN D x, w b ≤ w x * ∑ b ∈ Nu, w b := fun x hx =>
+          mul_le_mul_of_nonneg_left (Finset.sum_le_sum_of_subset_of_nonneg (f := w)
+            (Finset.subset_biUnion_of_mem (outN D) hx) fun b _ _ => (hw b).le) (hw x).le
+        calc (∑ x ∈ X u, w x * ∑ b ∈ outN D x, w b)
+            ≤ ∑ x ∈ X u, w x * ∑ b ∈ Nu, w b := Finset.sum_le_sum hle
+          _ = s u * ∑ b ∈ Nu, w b := by rw [← Finset.sum_mul]
+      have hrew : (∑ x ∈ X u, w u * w x * ((∑ b ∈ outN D x, w b) / s u)) =
+          (w u / s u) * (∑ x ∈ X u, w x * ∑ b ∈ outN D x, w b) := by
+        rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun x _ => by ring
+      rw [hrew]
+      have hmul1 := mul_le_mul_of_nonneg_left hinner (div_nonneg (hw u).le hsu_pos.le)
+      have hsimp : (w u / s u) * (s u * ∑ b ∈ Nu, w b) = w u * ∑ b ∈ Nu, w b := by
+        field_simp [hsu_pos.ne']
+      have hmul2 := mul_le_mul_of_nonneg_left hNu_le (hw u).le
+      linarith only [hmul1, hsimp, hmul2]
+  have hfwd : (∑ e ∈ S, w e.1 * w e.2 * ((∑ b ∈ outN D e.2, w b) / s e.1)) ≤ ∑ p ∈ T, w p.1 * w p.2 := by
+    have hL : (∑ e ∈ S, w e.1 * w e.2 * ((∑ b ∈ outN D e.2, w b) / s e.1)) =
+        ∑ u : V, ∑ x ∈ X u, w u * w x * ((∑ b ∈ outN D x, w b) / s u) := by
+      have h1 : (∑ e ∈ S, w e.1 * w e.2 * ((∑ b ∈ outN D e.2, w b) / s e.1)) =
+          ∑ u : V, ∑ x : V, if (u, x) ∈ S then w u * w x * ((∑ b ∈ outN D x, w b) / s u) else 0 := by
+        have hprod := Fintype.sum_prod_type (fun p : V × V => if p ∈ S then w p.1 * w p.2 * ((∑ b ∈ outN D p.2, w b) / s p.1) else 0)
+        rw [← hprod, ← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
+      rw [h1]
+      refine Finset.sum_congr rfl fun u _ => by dsimp only [X]; rw [Finset.sum_filter]
+    have hR : (∑ u : V, w u * ∑ p ∈ T.filter (fun p => p.1 = u), w p.2) = ∑ p ∈ T, w p.1 * w p.2 := by
+      have h1 : (∑ u : V, w u * ∑ p ∈ T.filter (fun p => p.1 = u), w p.2) =
+          ∑ u : V, ∑ p ∈ T, if p.1 = u then w p.1 * w p.2 else 0 := by
+        refine Finset.sum_congr rfl fun u _ => ?_
+        rw [Finset.mul_sum, Finset.sum_filter]
+        refine Finset.sum_congr rfl fun p _ => by split_ifs with hp <;> simp [hp]
+      rw [h1, Finset.sum_comm]
+      refine Finset.sum_congr rfl fun p _ => by
+        rw [Finset.sum_ite_eq Finset.univ p.1 (fun _ => w p.1 * w p.2), ite_eq_left (Finset.mem_univ _)]
+    rw [hL, ← hR]; exact Finset.sum_le_sum fun u _ => hfwd_u u
+  -- Step 2: Backward bound `∑_{(u,v) ∈ S} w u * w v * (w(N⁻(u)) / t v) ≤ ∑_{p ∈ T} w p.1 * w p.2`.
+  have hbwd_v : ∀ v : V,
+      (∑ u ∈ Y v, w u * w v * ((∑ a ∈ inN D u, w a) / t v)) ≤
+        w v * ∑ p ∈ T.filter (fun p => p.2 = v), w p.1 := by
+    intro v
+    by_cases hYe : Y v = ∅
+    · rw [hYe, Finset.sum_empty]
+      exact mul_nonneg (hw v).le (Finset.sum_nonneg fun p _ => (hw p.1).le)
+    · have hYne : (Y v).Nonempty := Finset.nonempty_iff_ne_empty.mpr hYe
+      have htv_pos : 0 < t v := Finset.sum_pos (fun u _ => hw u) hYne
+      let Mv : Finset V := (Y v).biUnion (inN D)
+      have hMv_sub : Mv.image (fun a => (a, v)) ⊆ T.filter (fun p => p.2 = v) := by
+        intro p hp
+        obtain ⟨a, haMv, rfl⟩ := Finset.mem_image.mp hp
+        obtain ⟨u, huY, hau⟩ := Finset.mem_biUnion.mp haMv
+        have huvS : (u, v) ∈ S := (Finset.mem_filter.mp huY).2
+        have huv_free := hSsub huvS
+        have hDuv : D u v := (Finset.mem_filter.mp (Finset.mem_filter.mp huv_free).1).2
+        have hDau : D a u := mem_inN.mp hau
+        have hne : v ≠ a := fun h => hD.2 u v hDuv (h ▸ hDau)
+        have hnot_av : ¬ D a v := (hnotrans (u, v) huvS).2 a hDau
+        have hbip : (a, v) ∈ bipArcN D u v :=
+          Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+            mem_exactSecondN.mpr ⟨hne, hnot_av, ⟨u, hDau, hDuv⟩⟩⟩, Or.inr ⟨rfl, hDau⟩⟩
+        have hneN2 := freeArc_bipN_subset_nonEdge D huv_free hbip
+        exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨hneN2, ⟨(u, v), huvS, Or.inr ⟨rfl, hDau⟩⟩⟩, rfl⟩
+      have hMv_le : (∑ a ∈ Mv, w a) ≤ ∑ p ∈ T.filter (fun p => p.2 = v), w p.1 := by
+        have himg : (∑ a ∈ Mv, w a) = ∑ p ∈ Mv.image (fun a => (a, v)), w p.1 := by
+          rw [Finset.sum_image (fun _ _ _ _ h => by cases h; rfl)]
+        rw [himg]
+        exact Finset.sum_le_sum_of_subset_of_nonneg hMv_sub fun p _ _ => (hw p.1).le
+      have hinner : (∑ u ∈ Y v, w u * ∑ a ∈ inN D u, w a) ≤ t v * ∑ a ∈ Mv, w a := by
+        have hle : ∀ u ∈ Y v, w u * ∑ a ∈ inN D u, w a ≤ w u * ∑ a ∈ Mv, w a := fun u hu =>
+          mul_le_mul_of_nonneg_left (Finset.sum_le_sum_of_subset_of_nonneg (f := w)
+            (Finset.subset_biUnion_of_mem (inN D) hu) fun a _ _ => (hw a).le) (hw u).le
+        calc (∑ u ∈ Y v, w u * ∑ a ∈ inN D u, w a)
+            ≤ ∑ u ∈ Y v, w u * ∑ a ∈ Mv, w a := Finset.sum_le_sum hle
+          _ = t v * ∑ a ∈ Mv, w a := by rw [← Finset.sum_mul]
+      have hrew : (∑ u ∈ Y v, w u * w v * ((∑ a ∈ inN D u, w a) / t v)) =
+          (w v / t v) * (∑ u ∈ Y v, w u * ∑ a ∈ inN D u, w a) := by
+        rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun u _ => by ring
+      rw [hrew]
+      have hmul1 := mul_le_mul_of_nonneg_left hinner (div_nonneg (hw v).le htv_pos.le)
+      have hsimp : (w v / t v) * (t v * ∑ a ∈ Mv, w a) = w v * ∑ a ∈ Mv, w a := by
+        field_simp [htv_pos.ne']
+      have hmul2 := mul_le_mul_of_nonneg_left hMv_le (hw v).le
+      linarith only [hmul1, hsimp, hmul2]
+  have hbwd : (∑ e ∈ S, w e.1 * w e.2 * ((∑ a ∈ inN D e.1, w a) / t e.2)) ≤ ∑ p ∈ T, w p.1 * w p.2 := by
+    have hL : (∑ e ∈ S, w e.1 * w e.2 * ((∑ a ∈ inN D e.1, w a) / t e.2)) =
+        ∑ v : V, ∑ u ∈ Y v, w u * w v * ((∑ a ∈ inN D u, w a) / t v) := by
+      have h1 : (∑ e ∈ S, w e.1 * w e.2 * ((∑ a ∈ inN D e.1, w a) / t e.2)) =
+          ∑ u : V, ∑ v : V, if (u, v) ∈ S then w u * w v * ((∑ a ∈ inN D u, w a) / t v) else 0 := by
+        have hprod := Fintype.sum_prod_type (fun p : V × V => if p ∈ S then w p.1 * w p.2 * ((∑ a ∈ inN D p.1, w a) / t p.2) else 0)
+        rw [← hprod, ← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
+      rw [h1, Finset.sum_comm]
+      refine Finset.sum_congr rfl fun v _ => by dsimp only [Y]; rw [Finset.sum_filter]
+    have hR : (∑ v : V, w v * ∑ p ∈ T.filter (fun p => p.2 = v), w p.1) = ∑ p ∈ T, w p.1 * w p.2 := by
+      have h1 : (∑ v : V, w v * ∑ p ∈ T.filter (fun p => p.2 = v), w p.1) =
+          ∑ v : V, ∑ p ∈ T, if p.2 = v then w p.1 * w p.2 else 0 := by
+        refine Finset.sum_congr rfl fun v _ => ?_
+        rw [Finset.mul_sum, Finset.sum_filter]
+        refine Finset.sum_congr rfl fun p _ => by split_ifs with hp <;> simp [hp, mul_comm]
+      rw [h1, Finset.sum_comm]
+      refine Finset.sum_congr rfl fun p _ => by
+        rw [Finset.sum_ite_eq Finset.univ p.2 (fun _ => w p.1 * w p.2), ite_eq_left (Finset.mem_univ _)]
+    rw [hL, ← hR]; exact Finset.sum_le_sum fun v _ => hbwd_v v
+  -- Step 3: Pointwise AM-GM on every `e = (u, v) ∈ S`: `(w(N⁺ v) / s u) * (w(N⁻ u) / t v) ≥ 1`, hence sum ≥ 2!
+  have hpt : ∀ e ∈ S, 2 * (w e.1 * w e.2) ≤
+      w e.1 * w e.2 * ((∑ b ∈ outN D e.2, w b) / s e.1) +
+      w e.1 * w e.2 * ((∑ a ∈ inN D e.1, w a) / t e.2) := by
+    intro e he
+    have hXsub : X e.1 ⊆ outN D e.1 := fun x hx =>
+      mem_outN.mpr (Finset.mem_filter.mp (Finset.mem_filter.mp (hSsub (Finset.mem_filter.mp hx).2)).1).2
+    have hYsub : Y e.2 ⊆ inN D e.2 := fun u hu =>
+      mem_inN.mpr (Finset.mem_filter.mp (Finset.mem_filter.mp (hSsub (Finset.mem_filter.mp hu).2)).1).2
+    have hsu_pos : 0 < s e.1 := Finset.sum_pos (fun x _ => hw x) ⟨e.2, Finset.mem_filter.mpr ⟨Finset.mem_univ _, he⟩⟩
+    have htv_pos : 0 < t e.2 := Finset.sum_pos (fun u _ => hw u) ⟨e.1, Finset.mem_filter.mpr ⟨Finset.mem_univ _, he⟩⟩
+    have hsu_le : s e.1 ≤ ∑ a ∈ inN D e.1, w a := by
+      rw [← hbal e.1]; exact Finset.sum_le_sum_of_subset_of_nonneg (f := w) hXsub fun x _ _ => (hw x).le
+    have htv_le : t e.2 ≤ ∑ b ∈ outN D e.2, w b := by
+      rw [hbal e.2]; exact Finset.sum_le_sum_of_subset_of_nonneg (f := w) hYsub fun u _ _ => (hw u).le
+    set A : ℝ := (∑ b ∈ outN D e.2, w b) / s e.1
+    set B : ℝ := (∑ a ∈ inN D e.1, w a) / t e.2
+    have hA_pos : 0 < A := div_pos (lt_of_lt_of_le htv_pos htv_le) hsu_pos
+    have hAB_ge : 1 ≤ A * B := by
+      have h1 : 1 ≤ (∑ b ∈ outN D e.2, w b) / t e.2 := (one_le_div htv_pos).mpr htv_le
+      have h2 : 1 ≤ (∑ a ∈ inN D e.1, w a) / s e.1 := (one_le_div hsu_pos).mpr hsu_le
+      have heq : A * B = ((∑ b ∈ outN D e.2, w b) / t e.2) * ((∑ a ∈ inN D e.1, w a) / s e.1) := by
+        dsimp only [A, B]; field_simp [hsu_pos.ne', htv_pos.ne']
+      rw [heq]; nlinarith only [h1, h2]
+    have hsum2 : 2 ≤ A + B := by
+      have hsq : 0 ≤ (A - 1) ^ 2 + (A * B - 1) := by nlinarith only [sq_nonneg (A - 1), hAB_ge]
+      have hid : A * (A + B - 2) = (A - 1) ^ 2 + (A * B - 1) := by ring
+      nlinarith only [hA_pos, hsq, hid]
+    have hww : 0 ≤ w e.1 * w e.2 := mul_nonneg (hw e.1).le (hw e.2).le
+    have hmul := mul_le_mul_of_nonneg_left hsum2 hww
+    linarith only [hmul]
+  have hsum_pt := Finset.sum_le_sum hpt
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum] at hsum_pt
+  linarith only [hsum_pt, hfwd, hbwd]
+
+/-- Unweighted corollary: full `CONJ B-FREE` Hall condition (`|S| ≤ |N_{B_free}(S)|`) for EVERY
+    Eulerian oriented graph `D` with no transitive triangles (`∀ u v b, D u v → D v b → ¬ D u b`)! -/
+theorem eulerian_no_trans_tri_bipartite_hall {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (hD : IsOrientedRel D)
+    (heul : ∀ v : V, (outN D v).card = (inN D v).card)
+    (hnt : ∀ u v b : V, D u v → D v b → ¬ D u b)
+    (S : Finset (V × V)) (hSsub : S ⊆ freeArcPairs D) :
+    S.card ≤ ((nonEdgeN2Pairs D).filter fun p => ∃ e ∈ S, bipAdj D e p).card := by
+  have hbal : ∀ v : V, (∑ _z ∈ outN D v, (1 : ℝ)) = ∑ _z ∈ inN D v, (1 : ℝ) := fun v => by
+    simp [heul v]
+  have hnotrans : ∀ e ∈ S, (∀ b : V, D e.2 b → ¬ D e.1 b) ∧ (∀ a : V, D a e.1 → ¬ D a e.2) := fun e he => by
+    have hDe : D e.1 e.2 := (Finset.mem_filter.mp (Finset.mem_filter.mp (hSsub he)).1).2
+    exact ⟨fun b hdb => hnt e.1 e.2 b hDe hdb, fun a hda => hnt a e.1 e.2 hda hDe⟩
+  have h := balanced_no_trans_tri_bipartite_hall_weighted D hD (fun _ => (1 : ℝ)) (fun _ => zero_lt_one)
+    hbal S hSsub hnotrans
+  dsimp only at h
+  simp only [mul_one, Finset.sum_const, nsmul_eq_mul] at h
+  exact_mod_cast h
+
+/-- **Theorem 7.8(b) (Exact Diamond-Excess Double-Counting Inequality for `CONJ B-FREE`):**
+    In ANY Eulerian oriented graph `D` and ANY subset `S ⊆ F(D)` with `T := N_{B_free}(S)`,
+    writing `a2(x, y) := |{z : D x z ∧ D z y}|`:
+    `|S| + ∑_{e ∈ S} a2(e.1, e.2) ≤ |T| + ∑_{p ∈ T} (a2(p.1, p.2) - 1)`
+    (equivalently `|S| + ∑_{e ∈ S} a2(e) ≤ ∑_{p ∈ T} a2(p)`).
+    In particular, every Eulerian oriented graph with NO non-edge diamonds (`a2(a, b) ≤ 1` on
+    `N₂^{ne}(D)`) satisfies full `CONJ B-FREE` (`|S| ≤ |N_{B_free}(S)|` for ALL `S ⊆ F(D)`). -/
+theorem eulerian_diamond_excess_bipartite_hall {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (hD : IsOrientedRel D)
+    (heul : ∀ v : V, (outN D v).card = (inN D v).card)
+    (S : Finset (V × V)) (hSsub : S ⊆ freeArcPairs D) :
+    let T : Finset (V × V) := (nonEdgeN2Pairs D).filter fun p => ∃ e ∈ S, bipAdj D e p
+    S.card + (∑ e ∈ S, (Finset.univ.filter fun z : V => D e.1 z ∧ D z e.2).card) ≤
+      ∑ p ∈ T, (Finset.univ.filter fun z : V => D p.1 z ∧ D z p.2).card := by
+  classical
+  dsimp only
+  let T : Finset (V × V) := (nonEdgeN2Pairs D).filter fun p => ∃ e ∈ S, bipAdj D e p
+  -- Step 1: Left bipartite degree lower bound `2 + 2 * a2(u, v) ≤ |(T.filter (bipAdj D (u, v)))|`
+  -- (exact copy of the 6-line `oriented_subdeg_one_bipartite_hall` left-degree bound at `h = 0`).
+  have hdegL : ∀ e ∈ S,
+      2 + 2 * (Finset.univ.filter fun z : V => D e.1 z ∧ D z e.2).card ≤
+        (T.filter fun p => bipAdj D e p).card := by
+    intro e he
+    have he_free := hSsub he
+    have he_arc : D e.1 e.2 := (Finset.mem_filter.mp (Finset.mem_filter.mp he_free).1).2
+    have hbip_sub : bipArcN D e.1 e.2 ⊆ T.filter (fun p => bipAdj D e p) := by
+      intro p hp
+      have hp_ne := freeArc_bipN_subset_nonEdge D he_free hp
+      have hp_adj : bipAdj D e p := (Finset.mem_filter.mp hp).2
+      exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨hp_ne, ⟨e, he, hp_adj⟩⟩, hp_adj⟩
+    have hcard_bip : (bipArcN D e.1 e.2).card ≤ (T.filter fun p => bipAdj D e p).card :=
+      Finset.card_le_card hbip_sub
+    have hfwd_sub : (outN D e.2 \ outN D e.1).image (fun b => (e.1, b)) ⊆ bipArcN D e.1 e.2 := by
+      intro p hp
+      obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hp
+      obtain ⟨hb_out, hb_not⟩ := Finset.mem_sdiff.mp hb
+      have hDeb : D e.2 b := mem_outN.mp hb_out
+      have hne : b ≠ e.1 := fun h => hD.2 e.1 e.2 he_arc (h ▸ hDeb)
+      exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+        mem_exactSecondN.mpr ⟨hne, fun h => hb_not (mem_outN.mpr h), ⟨e.2, he_arc, hDeb⟩⟩⟩, Or.inl ⟨rfl, hDeb⟩⟩
+    have hbwd_sub : (inN D e.1 \ inN D e.2).image (fun a => (a, e.2)) ⊆ bipArcN D e.1 e.2 := by
+      intro p hp
+      obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hp
+      obtain ⟨ha_in, ha_not⟩ := Finset.mem_sdiff.mp ha
+      have hDae : D a e.1 := mem_inN.mp ha_in
+      have hne : e.2 ≠ a := fun h => hD.2 e.1 e.2 he_arc (h ▸ hDae)
+      exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+        mem_exactSecondN.mpr ⟨hne, fun h => ha_not (mem_inN.mpr h), ⟨e.1, hDae, he_arc⟩⟩⟩, Or.inr ⟨rfl, hDae⟩⟩
+    have hdisj_fb : Disjoint ((outN D e.2 \ outN D e.1).image fun b => (e.1, b))
+        ((inN D e.1 \ inN D e.2).image fun a => (a, e.2)) := by
+      rw [Finset.disjoint_left]
+      intro p hp1 hp2
+      obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hp1
+      obtain ⟨a, _, heq⟩ := Finset.mem_image.mp hp2
+      cases heq
+      exact hD.1 e.2 (mem_outN.mp (Finset.mem_sdiff.mp hb).1)
+    have hfb_card : (outN D e.2 \ outN D e.1).card + (inN D e.1 \ inN D e.2).card ≤ (bipArcN D e.1 e.2).card := by
+      have h1 : ((outN D e.2 \ outN D e.1).image fun b => (e.1, b)).card = (outN D e.2 \ outN D e.1).card :=
+        Finset.card_image_of_injective _ (fun _ _ h => by cases h; rfl)
+      have h2 : ((inN D e.1 \ inN D e.2).image fun a => (a, e.2)).card = (inN D e.1 \ inN D e.2).card :=
+        Finset.card_image_of_injective _ (fun _ _ h => by cases h; rfl)
+      calc (outN D e.2 \ outN D e.1).card + (inN D e.1 \ inN D e.2).card
+          = (((outN D e.2 \ outN D e.1).image fun b => (e.1, b)) ∪
+              ((inN D e.1 \ inN D e.2).image fun a => (a, e.2))).card := by
+            rw [Finset.card_union_of_disjoint hdisj_fb, h1, h2]
+        _ ≤ (bipArcN D e.1 e.2).card := Finset.card_le_card (Finset.union_subset hfwd_sub hbwd_sub)
+    have hnot_out : e.2 ∉ outN D e.2 ∩ outN D e.1 := fun h => hD.1 e.2 (mem_outN.mp (Finset.mem_inter.mp h).1)
+    have hnot_in : e.1 ∉ inN D e.1 ∩ inN D e.2 := fun h => hD.1 e.1 (mem_inN.mp (Finset.mem_inter.mp h).1)
+    have hA2_out_disj : Disjoint (Finset.univ.filter fun z : V => D e.1 z ∧ D z e.2) (outN D e.2 ∩ outN D e.1) := by
+      rw [Finset.disjoint_left]; intro z hz1 hz2
+      exact hD.2 z e.2 (Finset.mem_filter.mp hz1).2.2 (mem_outN.mp (Finset.mem_inter.mp hz2).1)
+    have hA2_out_sub : insert e.2 ((Finset.univ.filter fun z : V => D e.1 z ∧ D z e.2) ∪
+        (outN D e.2 ∩ outN D e.1)) ⊆ outN D e.1 := by
+      intro z hz
+      rcases Finset.mem_insert.mp hz with rfl | hz'
+      · exact mem_outN.mpr he_arc
+      · rcases Finset.mem_union.mp hz' with hz1 | hz2
+        · exact mem_outN.mpr (Finset.mem_filter.mp hz1).2.1
+        · exact (Finset.mem_inter.mp hz2).2
+    have he2_not_A2 : e.2 ∉ (Finset.univ.filter fun z : V => D e.1 z ∧ D z e.2) ∪ (outN D e.2 ∩ outN D e.1) := by
+      intro h; rcases Finset.mem_union.mp h with h1 | h2
+      · exact hD.1 e.2 (Finset.mem_filter.mp h1).2.2
+      · exact hnot_out h2
+    have hle_out1 : 1 + (Finset.univ.filter fun z : V => D e.1 z ∧ D z e.2).card +
+        (outN D e.2 ∩ outN D e.1).card ≤ (outN D e.1).card := by
+      have hc := Finset.card_le_card hA2_out_sub
+      rw [Finset.card_insert_of_notMem he2_not_A2, Finset.card_union_of_disjoint hA2_out_disj] at hc; omega
+    have hA2_in_disj : Disjoint (Finset.univ.filter fun z : V => D e.1 z ∧ D z e.2) (inN D e.1 ∩ inN D e.2) := by
+      rw [Finset.disjoint_left]; intro z hz1 hz2
+      exact hD.2 e.1 z (Finset.mem_filter.mp hz1).2.1 (mem_inN.mp (Finset.mem_inter.mp hz2).1)
+    have hA2_in_sub : insert e.1 ((Finset.univ.filter fun z : V => D e.1 z ∧ D z e.2) ∪
+        (inN D e.1 ∩ inN D e.2)) ⊆ inN D e.2 := by
+      intro z hz
+      rcases Finset.mem_insert.mp hz with rfl | hz'
+      · exact mem_inN.mpr he_arc
+      · rcases Finset.mem_union.mp hz' with hz1 | hz2
+        · exact mem_inN.mpr (Finset.mem_filter.mp hz1).2.2
+        · exact (Finset.mem_inter.mp hz2).2
+    have he1_not_A2 : e.1 ∉ (Finset.univ.filter fun z : V => D e.1 z ∧ D z e.2) ∪ (inN D e.1 ∩ inN D e.2) := by
+      intro h; rcases Finset.mem_union.mp h with h1 | h2
+      · exact hD.1 e.1 (Finset.mem_filter.mp h1).2.1
+      · exact hnot_in h2
+    have hle_in2 : 1 + (Finset.univ.filter fun z : V => D e.1 z ∧ D z e.2).card +
+        (inN D e.1 ∩ inN D e.2).card ≤ (inN D e.2).card := by
+      have hc := Finset.card_le_card hA2_in_sub
+      rw [Finset.card_insert_of_notMem he1_not_A2, Finset.card_union_of_disjoint hA2_in_disj] at hc; omega
+    have hs1 := Finset.card_sdiff_add_card_inter (outN D e.2) (outN D e.1)
+    have hs2 := Finset.card_sdiff_add_card_inter (inN D e.1) (inN D e.2)
+    have heul1 := heul e.1
+    have heul2 := heul e.2
+    omega
+  -- Step 2: Right bipartite degree upper bound `|(S.filter (bipAdj D · p))| ≤ 2 * a2(p.1, p.2)`.
+  have hdegR : ∀ p ∈ T,
+      (S.filter fun e => bipAdj D e p).card ≤
+        2 * (Finset.univ.filter fun z : V => D p.1 z ∧ D z p.2).card := by
+    intro p _
+    let M : Finset V := Finset.univ.filter fun z : V => D p.1 z ∧ D z p.2
+    have hsub : (S.filter fun e => bipAdj D e p) ⊆
+        (M.image fun z => (p.1, z)) ∪ (M.image fun z => (z, p.2)) := by
+      intro e he
+      obtain ⟨heS, hadj⟩ := Finset.mem_filter.mp he
+      have hDe : D e.1 e.2 := (Finset.mem_filter.mp (Finset.mem_filter.mp (hSsub heS)).1).2
+      rcases hadj with ⟨h1, h2⟩ | ⟨h1, h2⟩
+      · refine Finset.mem_union.mpr (Or.inl (Finset.mem_image.mpr ⟨e.2, ?_, by cases e; simp_all⟩))
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, h1 ▸ hDe, h2⟩
+      · refine Finset.mem_union.mpr (Or.inr (Finset.mem_image.mpr ⟨e.1, ?_, by cases e; simp_all⟩))
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, h2, h1 ▸ hDe⟩
+    calc (S.filter fun e => bipAdj D e p).card
+        ≤ ((M.image fun z => (p.1, z)) ∪ (M.image fun z => (z, p.2))).card := Finset.card_le_card hsub
+      _ ≤ (M.image fun z => (p.1, z)).card + (M.image fun z => (z, p.2)).card := Finset.card_union_le _ _
+      _ ≤ M.card + M.card := Nat.add_le_add Finset.card_image_le Finset.card_image_le
+      _ = 2 * M.card := by omega
+  -- Step 3: Double counting!
+  have hdc : (∑ e ∈ S, (T.filter fun p => bipAdj D e p).card) =
+      ∑ p ∈ T, (S.filter fun e => bipAdj D e p).card := by
+    have h1 : (∑ e ∈ S, (T.filter fun p => bipAdj D e p).card) =
+        ∑ e ∈ S, ∑ p ∈ T, if bipAdj D e p then 1 else 0 :=
+      Finset.sum_congr rfl fun e _ => by rw [Finset.card_filter]
+    have h2 : (∑ p ∈ T, (S.filter fun e => bipAdj D e p).card) =
+        ∑ p ∈ T, ∑ e ∈ S, if bipAdj D e p then 1 else 0 :=
+      Finset.sum_congr rfl fun p _ => by rw [Finset.card_filter]
+    rw [h1, h2, Finset.sum_comm]
+  have hL : 2 * S.card + 2 * (∑ e ∈ S, (Finset.univ.filter fun z : V => D e.1 z ∧ D z e.2).card) ≤
+      ∑ e ∈ S, (T.filter fun p => bipAdj D e p).card := by
+    calc 2 * S.card + 2 * (∑ e ∈ S, (Finset.univ.filter fun z : V => D e.1 z ∧ D z e.2).card)
+        = ∑ e ∈ S, (2 + 2 * (Finset.univ.filter fun z : V => D e.1 z ∧ D z e.2).card) := by
+          rw [Finset.sum_add_distrib, Finset.sum_const, smul_eq_mul, mul_comm, ← Finset.mul_sum]
+      _ ≤ ∑ e ∈ S, (T.filter fun p => bipAdj D e p).card := Finset.sum_le_sum hdegL
+  have hR : (∑ p ∈ T, (S.filter fun e => bipAdj D e p).card) ≤
+      2 * ∑ p ∈ T, (Finset.univ.filter fun z : V => D p.1 z ∧ D z p.2).card := by
+    rw [Finset.mul_sum]; exact Finset.sum_le_sum hdegR
+  change S.card + (∑ e ∈ S, (Finset.univ.filter fun z : V => D e.1 z ∧ D z e.2).card) ≤
+      ∑ p ∈ T, (Finset.univ.filter fun z : V => D p.1 z ∧ D z p.2).card
+  omega
+
+/-- Immediate corollary of Theorem 7.8(b): EVERY Eulerian oriented graph with NO non-edge diamonds
+    (`(A²)_{a,b} ≤ 1` for every `(a, b) ∈ N₂^{ne}(D)`) satisfies FULL `CONJ B-FREE`
+    (`|S| ≤ |N_{B_free}(S)|` for ALL `S ⊆ F(D)`, arbitrary `Δ±(S)`)! -/
+theorem eulerian_no_nonEdge_diamond_bipartite_hall {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (hD : IsOrientedRel D)
+    (heul : ∀ v : V, (outN D v).card = (inN D v).card)
+    (hnodiam : ∀ p ∈ nonEdgeN2Pairs D, (Finset.univ.filter fun z : V => D p.1 z ∧ D z p.2).card ≤ 1)
+    (S : Finset (V × V)) (hSsub : S ⊆ freeArcPairs D) :
+    S.card + (∑ e ∈ S, (Finset.univ.filter fun z : V => D e.1 z ∧ D z e.2).card) ≤
+      ((nonEdgeN2Pairs D).filter fun p => ∃ e ∈ S, bipAdj D e p).card := by
+  have h := eulerian_diamond_excess_bipartite_hall D hD heul S hSsub
+  dsimp only at h
+  let T : Finset (V × V) := (nonEdgeN2Pairs D).filter fun p => ∃ e ∈ S, bipAdj D e p
+  have hle : (∑ p ∈ T, (Finset.univ.filter fun z : V => D p.1 z ∧ D z p.2).card) ≤ T.card := by
+    calc (∑ p ∈ T, (Finset.univ.filter fun z : V => D p.1 z ∧ D z p.2).card)
+        ≤ ∑ _p ∈ T, 1 := Finset.sum_le_sum fun p hp => hnodiam p (Finset.mem_filter.mp hp).1
+      _ = T.card := by simp
+  exact h.trans hle
+
 end OrientedClosure
 
 end

@@ -2282,3 +2282,129 @@ info: 'LeanCH.DirectCapstone.OrientedClosure.diregular_n2_ge_arcs_sub_tt' depend
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.OrientedClosure.diregular_n2_ge_arcs_sub_tt
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.balanced_tournament_core_pointwise_n2' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.balanced_tournament_core_pointwise_n2
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.weighted_conjE_balanced_tournament_core_peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.weighted_conjE_balanced_tournament_core_peel
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.weighted_conjE_of_balanced_tournament_core_peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.weighted_conjE_of_balanced_tournament_core_peel
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.irregular_outDeg_variance_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.irregular_outDeg_variance_lower_bound
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.irregular_inDeg_variance_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.irregular_inDeg_variance_lower_bound
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.no_twoLevel_outDeg_le_3r_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.no_twoLevel_outDeg_le_3r_sub_one
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.no_twoLevel_outDeg_3r_add_one_of_ge_2r_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.no_twoLevel_outDeg_3r_add_one_of_ge_2r_add_one
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.no_twoLevel_outDeg_3r_add_one_of_ge_2r_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.no_twoLevel_outDeg_3r_add_one_of_ge_2r_add_one
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.no_twoLevel_outDeg_3r_add_two_of_low_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.no_twoLevel_outDeg_3r_add_two_of_low_le
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.no_twoLevel_outDeg_3r_add_two_of_low_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.no_twoLevel_outDeg_3r_add_two_of_low_le
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.balanced_no_trans_tri_bipartite_hall_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.balanced_no_trans_tri_bipartite_hall_weighted
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.eulerian_no_trans_tri_bipartite_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.eulerian_no_trans_tri_bipartite_hall
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.eulerian_diamond_excess_bipartite_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.eulerian_diamond_excess_bipartite_hall
+
+/--
+info: 'LeanCH.DirectCapstone.OrientedClosure.eulerian_no_nonEdge_diamond_bipartite_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.OrientedClosure.eulerian_no_nonEdge_diamond_bipartite_hall
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.irregular_cubic_schur_vminus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.irregular_cubic_schur_vminus_bound
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.no_twoLevel_outDeg_3r_of_r_ge_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.no_twoLevel_outDeg_3r_of_r_ge_9
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.no_twoLevel_outDeg_le_3r' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.no_twoLevel_outDeg_le_3r
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.no_twoLevel_outDeg_3r_add_one_of_three_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.no_twoLevel_outDeg_3r_add_one_of_three_fifths
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.no_twoLevel_outDeg_3r_add_one_of_three_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.no_twoLevel_outDeg_3r_add_one_of_three_fifths
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.no_twoLevel_outDeg_3r_add_two_of_four_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.no_twoLevel_outDeg_3r_add_two_of_four_fifths
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.no_twoLevel_outDeg_3r_add_two_of_four_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.no_twoLevel_outDeg_3r_add_two_of_four_fifths
