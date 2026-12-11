@@ -11,6 +11,7 @@ import checkpoints.direct_capstone.DirectCH.PhiVectorSPN
 import checkpoints.direct_capstone.DirectCH.CriticalCore
 import checkpoints.direct_capstone.DirectCH.PairedCuts
 import checkpoints.direct_capstone.DirectCH.ArcCoupling
+import checkpoints.direct_capstone.DirectCH.CycleExterior
 import checkpoints.direct_capstone.DirectCH.SpectralEngine
 import checkpoints.direct_capstone.DirectCH.EllipsoidObstruction
 import checkpoints.direct_capstone.DirectCH.SpectralRefutations
@@ -44,6 +45,8 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    initial segment, the strict cut theorem and exact linear alternatives.
    `DirectCH.ArcCoupling` gives endpoint minimax, completion, distance tests
    and a sufficient packing condition for an arc distribution.
+   `DirectCH.CycleExterior` counts the exterior of a branching shortest cycle
+   and proves fractional copositivity when 2m < 3(q + 1).
 9. `DirectCH.SpectralEngine` (§5.6 Engine): Pure Mathlib linear-algebra engine
    (orthonormal basis / ellipsoid spectrum + `ComplexSchur` triangularization).
 10. `DirectCH.EllipsoidObstruction` (§5.6 Bounds): Sign-change PSD, vector-deletion,
@@ -1471,6 +1474,48 @@ info: 'LeanCH.DirectCapstone.arcTest_of_packing' depends on axioms: [propext, Cl
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.arcTest_of_packing
+
+/--
+info: 'LeanCH.DirectCapstone.CycleExterior.twice_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleExterior.twice_exterior
+
+/--
+info: 'LeanCH.DirectCapstone.CycleExterior.order_of_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CycleExterior.order_of_branch
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.branch
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.three_halves_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.three_halves_order
+
+/--
+info: 'LeanCH.DirectCapstone.maximal_core_of_first_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.maximal_core_of_first_failure
+
+/--
+info: 'LeanCH.DirectCapstone.mSubFracCopos_of_twice_order_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.mSubFracCopos_of_twice_order_lt
+
+/--
+info: 'LeanCH.DirectCapstone.degreeProduct_of_twice_order_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.degreeProduct_of_twice_order_lt
 
 /--
 info: 'LeanCH.DirectCapstone.SeymourDeletion.order_of_at_most_one_low_indegree' depends on axioms: [propext, Classical.choice, Quot.sound]

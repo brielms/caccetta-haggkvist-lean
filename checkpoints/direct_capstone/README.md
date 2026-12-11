@@ -7,6 +7,8 @@
 
 ## Weighted degree products at every cutoff
 
+**Unconditional range.** [`mSubFracCopos_of_twice_order_lt`](DirectCH/CycleExterior.lean) proves the full fractional matrix condition for every $q\ge3$, $m\ge2$ with $2m<3(q+1)$. A branching shortest cycle in a critical obstruction requires at least half its own order in additional vertices. [Exterior count and proof](CycleExterior.md)
+
 [`frac_iff_degreeProduct`](DirectCH/PairedCuts.lean) proves that for each $q\ge3$, fractional copositivity through order $M$ is equivalent to the following test on every $q$-free graph of orders $2$ through $M$. For all positive vertex weights $w,r$, some $i,j$ satisfy
 
 $$
