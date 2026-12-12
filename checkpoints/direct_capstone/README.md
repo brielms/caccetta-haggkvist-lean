@@ -37,6 +37,8 @@ A first critical obstruction violates this at every pair, yet each proper induce
 
 ## Shortest-cycle partitions
 
+At cutoff three, [the square count](SquareFamily.md) forces more than $17nr^3/168$ directed four-step returns in a counterexample with $n\le3r$. [`literal_CH3_of_sparse_squares`](DirectCH/SquareReturns.lean) also handles any such order when iterated deletion of opposite pairs with at most $17r^2/168$ ordered rotations exhausts the pairs.
+
 [`no_disjoint_cycles`](DirectCH/DisjointClosure.lean) excludes two disjoint directed $(q+1)$-cycles in a maximal critical obstruction of order $2q+2$. The [full proof at this order](TwoCycleBoundary.md) handles intersecting cycles by matching cubic vertices to distinct singleton chains.
 
 [`literal_CH_of_cycle_partition`](DirectCH/CyclePartition.lean) proves literal CH for any number of cycles of length $q+1$ partitioning the vertices under three local conditions on contacts between distinct parts. At most $q+2$ arcs go from one part to another. [Conditions, the interval count and proof](CycleContacts.md)

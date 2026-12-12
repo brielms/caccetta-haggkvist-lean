@@ -20,6 +20,10 @@ Every off-diagonal entry of $P$ is positive. Indeed, put $M=I+qA$. Its adjugate 
 
 If $z\ne0$, $Hz\ge0$ and $z_i=0$, then $z=P(Hz)$ forces $Hz$ to be supported at $i$. In this case $z$ is a positive multiple of $P_{\cdot i}$, and deleting $i$ leaves equality at **every** remaining vertex.
 
+## Testing a single arc
+
+[ShiftMinimal](DirectCH/ShiftMinimal.lean) also allows a first shifted failure with as few arcs as possible on its vertex set. Then every arc $i\to j$ satisfies $qP_{ji}\ge1$. Otherwise, for $z=P\mathbf1$ and $t=qz_j/(1-qP_{ji})$, the positive vector $z+tP_{\cdot i}$ still has slack one everywhere after deleting this arc. Conversely, an arc absent from any smaller spanning subgraph that remains a strict failure satisfies $qP_{ji}<1$ in the original graph. The inverse used in these tests is always that of the graph before deletion.
+
 ## One distribution at cutoff three
 
 For nonadjacent $x,y$, let $B_{xy}$ consist of all intermediate vertices on either $x\to u\to y$ or $y\to v\to x$. The two sets are disjoint. An arc in either direction between them would close a triangle. Each choice of $u,v$ gives a new nonadjacent pair with $x,y\in B_{uv}$ and $B_{xy}\cap B_{uv}=\varnothing$.
