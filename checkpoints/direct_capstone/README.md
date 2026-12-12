@@ -7,6 +7,8 @@
 
 ## Support of the correction in the shifted form
 
+[Comparing row shortfalls](EnergyDescent.md#an-obstruction-and-its-repair) repairs a sharp failure of plain signed descent. Lean proves both impossibility of the original direction and nonnegativity of the corrected scalar test on the same prime eleven-vertex graph. The vector result at three extends to [partitions with partial joins](EnergyDescent.md#a-partition-need-not-consist-of-modules).
+
 [Signed descent and vector bounds](EnergyDescent.md) prove the nonedge-only slice at three for orientations of triangle-free graphs and for arbitrary modular substitutions with interval circulants. For the scalar problem a signed direction now permits elimination using only the children at its positive entries. This proves the corrected scalar test on the ten-vertex obstruction.
 
 [Nonedge energy](NonedgeEnergy.md) gives a two-price sufficient condition for full CH. If $x,z\ge0$ and $Ax\ge(J-I)z$, ask that the sum of $x_i x_j$ over ordered nonedges be at least $q(q-2)((\sum z_i)^2-\sum z_i^2)$. Lean proves this on interval circulants of every order $n\ge qr+1$ and proves closure under arc deletion and modular substitution. A separate equivalence reduces the original fractional condition to signed tests on strongly connected graphs.

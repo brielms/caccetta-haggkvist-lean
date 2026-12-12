@@ -96,6 +96,9 @@ import checkpoints.direct_capstone.DirectCH.EnergyVectors
 import checkpoints.direct_capstone.DirectCH.EnergyDirection
 import checkpoints.direct_capstone.DirectCH.EnergyDescent
 import checkpoints.direct_capstone.DirectCH.EnergyExample
+import checkpoints.direct_capstone.DirectCH.EnergySecant
+import checkpoints.direct_capstone.DirectCH.OrderedExample
+import checkpoints.direct_capstone.DirectCH.EnergyPartitions
 import checkpoints.direct_capstone.DirectCH.SpectralRefutations
 import checkpoints.direct_capstone.DirectCH.PsiFunctional
 import checkpoints.direct_capstone.DirectCH.OrientedClosure
@@ -198,6 +201,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    substitutions. `EnergyDirection` and `EnergyDescent` reduce the scalar
    problem to linear inequalities with signed changes in price.
    `EnergyExample` checks the ten-vertex obstruction by this descent.
+   `OrderedExample` refutes a universal supply of those directions even
+   on a prime maximal example. Comparing clipped row deficits restores
+   the descent on that graph. `EnergyPartitions` allows partial joins
+   between classes of a triangle-free quotient.
    `IndependentPair`, `SeymourPressure` and `SeymourLayers` restrict
    large prices, force adjacency at every two-out row, and quantify
    the separation of the two inverse price vectors at cutoff three.
@@ -5300,6 +5307,186 @@ info: 'LeanCH.DirectCapstone.NonedgeEnergy.Ten.corrected' depends on axioms: [pr
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.NonedgeEnergy.Ten.corrected
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Secant.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Secant.identity
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Secant.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Secant.symm
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Secant.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Secant.mono
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Secant.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Secant.nn
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Secant.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Secant.reflect
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Secant.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Secant.lower
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Secant.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Secant.excess
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Shortfalls.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Shortfalls.order
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.motion_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.motion_of_order
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Direction.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Direction.motion
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Motion.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Motion.monotone
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Motion.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Motion.reduce
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Motion.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Motion.eliminate
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.no_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.no_direction
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Motion.of_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Motion.of_deletions
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.safe_of_motions' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.safe_of_motions
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_energy_motions' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_energy_motions
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.safe_three_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.safe_three_transfer
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Faces.via' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Faces.via
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Faces.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Faces.last
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Eleven.free' depends on axioms: [propext]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Eleven.free
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Eleven.maximal' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Eleven.maximal
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Eleven.strong' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Eleven.strong
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Eleven.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Eleven.prime
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Eleven.no_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Eleven.no_plain
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Eleven.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Eleven.safe
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Eleven.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Eleven.corrected
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.Partitions.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.Partitions.exterior
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.VectorBound.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.VectorBound.partition
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.VectorBound.of_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.VectorBound.of_representatives
 
 /--
 info: 'LeanCH.DirectCapstone.UnitLoads.Pressure.closedMissing_add' depends on axioms: [propext, Classical.choice, Quot.sound]

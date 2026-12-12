@@ -83,7 +83,7 @@ theorem safe_of_sink (hq : 3 ≤ q) (i : V) (sink : ∀ j, ¬ D i j) : Safe q D 
         (fun _ _ => sq_nonneg _) (mem_univ _)))))
     (sum_nonneg fun j _ => mul_nonneg (hx j) (sum_nonneg fun k _ => hx k))
 
-theorem Direction.of_deletions {d v : V → ℝ} {r : ℝ} (dir : Direction q D d v r)
+theorem Motion.of_deletions {d : V → ℝ} {r : ℝ} (dir : Motion q D d r)
     (hq : 3 ≤ q)
     (child : ∀ i, 0 < d i → Safe q (fun j k : {a // a ≠ i} => D j k)) :
     Safe q D := by
@@ -95,13 +95,19 @@ theorem Direction.of_deletions {d v : V → ℝ} {r : ℝ} (dir : Direction q D 
   exact ⟨⟨j, fun eq => hp.ne (by rw [eq, zero])⟩, rfl⟩
 
 
+theorem Direction.of_deletions {d v : V → ℝ} {r : ℝ} (dir : Direction q D d v r)
+    (hq : 3 ≤ q)
+    (child : ∀ i, 0 < d i → Safe q (fun j k : {a // a ≠ i} => D j k)) :
+    Safe q D :=
+  dir.motion.of_deletions hq child
+
 /-- A direction is only needed at strong, completed graphs. In other
 graphs we can pass to a smaller closed set or use monotonicity. -/
-theorem safe_of_directions {q : ℕ} (hq : 3 ≤ q) (n : ℕ)
+theorem safe_of_motions {q : ℕ} (hq : 3 ≤ q) (n : ℕ)
     (supply : ∀ (U : Type) [Fintype U] [DecidableEq U],
       2 ≤ Fintype.card U → Fintype.card U ≤ n →
       ∀ H : U → U → Prop, ∀ [DecidableRel H], IsQFree H q →
-      StronglyConnected H → ShortReturnComplete H q → ∃ d v r, Direction q H d v r)
+      StronglyConnected H → ShortReturnComplete H q → ∃ d r, Motion q H d r)
     (U : Type) [Fintype U] [DecidableEq U] [Nonempty U] (le : Fintype.card U ≤ n)
     (H : U → U → Prop) [DecidableRel H] (free : IsQFree H q) : Safe q H := by
   classical
@@ -120,7 +126,7 @@ theorem safe_of_directions {q : ℕ} (hq : 3 ≤ q) (n : ℕ)
         intro V _ _ hv bound
         exact supply V hv (bound.trans (lt.le.trans le))
       by_cases strong : StronglyConnected F
-      · obtain ⟨d, v, r, dir⟩ := supply U hm le F hf strong complete
+      · obtain ⟨d, r, dir⟩ := supply U hm le F hf strong complete
         apply dir.of_deletions hq
         intro i _
         have card : Fintype.card {j : U // j ≠ i} = Fintype.card U - 1 := by simp
@@ -148,7 +154,30 @@ theorem safe_of_directions {q : ℕ} (hq : 3 ≤ q) (n : ℕ)
     rw [Fintype.card_le_one_iff.mp (by omega : Fintype.card U ≤ 1) j i]
     exact isQFree_irrefl (by omega) free i
 
+theorem safe_of_directions {q : ℕ} (hq : 3 ≤ q) (n : ℕ)
+    (supply : ∀ (U : Type) [Fintype U] [DecidableEq U],
+      2 ≤ Fintype.card U → Fintype.card U ≤ n →
+      ∀ H : U → U → Prop, ∀ [DecidableRel H], IsQFree H q →
+      StronglyConnected H → ShortReturnComplete H q → ∃ d v r, Direction q H d v r)
+    (U : Type) [Fintype U] [DecidableEq U] [Nonempty U] (le : Fintype.card U ≤ n)
+    (H : U → U → Prop) [DecidableRel H] (free : IsQFree H q) : Safe q H := by
+  apply safe_of_motions hq n _ U le H free
+  intro W _ _ hm hn G _ hf strong complete
+  obtain ⟨d, v, r, dir⟩ := supply W hm hn G hf strong complete
+  exact ⟨d, r, dir.motion⟩
+
 end NonedgeEnergy
+
+theorem literal_CH_of_energy_motions
+    (supply : ∀ q : ℕ, 3 ≤ q → ∀ (V : Type) [Fintype V] [DecidableEq V],
+      2 ≤ Fintype.card V → ∀ D : V → V → Prop, ∀ [DecidableRel D],
+      IsQFree D q → StronglyConnected D → ShortReturnComplete D q →
+      ∃ d r, NonedgeEnergy.Motion q D d r) :
+    CH.CaccettaHaggkvistConjecture := by
+  apply literal_CH_of_nonedge_energy
+  intro q hq V _ _ _ D _ hf _ x hx
+  exact NonedgeEnergy.safe_of_motions hq (Fintype.card V)
+    (fun U _ _ hm _ => supply q hq U hm) V le_rfl D hf x hx 1 zero_le_one
 
 theorem literal_CH_of_energy_directions
     (supply : ∀ q : ℕ, 3 ≤ q → ∀ (V : Type) [Fintype V] [DecidableEq V],
