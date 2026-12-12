@@ -172,6 +172,8 @@ import checkpoints.direct_capstone.DirectCH.TransportReversal
 import checkpoints.direct_capstone.DirectCH.TransportMove
 import checkpoints.direct_capstone.DirectCH.TransportEleven
 import checkpoints.direct_capstone.DirectCH.TransportMix
+import checkpoints.direct_capstone.DirectCH.TransportEndpoints
+import checkpoints.direct_capstone.DirectCH.TransportVariance
 import checkpoints.direct_capstone.DirectCH.RankProfile
 import checkpoints.direct_capstone.DirectCH.RankCross
 import checkpoints.direct_capstone.DirectCH.RankArea
@@ -381,6 +383,8 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `TransportOptimum` computes both optimal scores by successive cuts.
    `TransportMix` proves failure for an interval of mixtures on eleven
    vertices. `TransportMove` tests a reversal using three inverse columns.
+   `TransportVariance` uses the difference between incoming and outgoing
+   loads to pay for unequal transport requests at opposite endpoints.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -7289,6 +7293,60 @@ info: 'LeanCH.DirectCapstone.literal_CH_of_three_columns' depends on axioms: [pr
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH_of_three_columns
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.endpoint_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.endpoint_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.endpoint_total
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.endpoint_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.endpoint_slack
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.endpoint_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.endpoint_row
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.variance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.variance_identity
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.allowance_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.allowance_pos
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.VariancePass.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.VariancePass.row
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.VariancePass.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.VariancePass.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_endpoint_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_endpoint_variance
 
 /--
 info: 'LeanCH.DirectCapstone.SquareRate.Eleven.free' depends on axioms: [propext]
