@@ -157,6 +157,13 @@ import checkpoints.direct_capstone.DirectCH.SquareBand
 import checkpoints.direct_capstone.DirectCH.SquarePlan
 import checkpoints.direct_capstone.DirectCH.SquareInverse
 import checkpoints.direct_capstone.DirectCH.SquareClose
+import checkpoints.direct_capstone.DirectCH.TransportCuts
+import checkpoints.direct_capstone.DirectCH.TransportCover
+import checkpoints.direct_capstone.DirectCH.TransportAffinity
+import checkpoints.direct_capstone.DirectCH.TransportBand
+import checkpoints.direct_capstone.DirectCH.TransportDegree
+import checkpoints.direct_capstone.DirectCH.TransportSum
+import checkpoints.direct_capstone.DirectCH.TransportWalk
 import checkpoints.direct_capstone.DirectCH.RankProfile
 import checkpoints.direct_capstone.DirectCH.RankCross
 import checkpoints.direct_capstone.DirectCH.RankArea
@@ -359,6 +366,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `SquarePlan` adds the costs on disjoint distance layers for every
    cutoff. `SquareClose` gives the literal conclusion under a quadratic
    error bound and a separate test on the shifted inverse vectors.
+   `TransportAffinity` uses separate allocations on opposite arcs.
+   `TransportWalk` proves the literal bound for nearly uniform weighted
+   return counts. `TransportSum` allows either the original prices or
+   their sum at each least failure.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -6979,6 +6990,162 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_square_error' depends on axioms: [pr
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_square_error
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Covers.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Covers.compare
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.cover_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pays.of_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pays.of_covers
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pays.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pays.split
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pays.of_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pays.of_block
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pays.of_allocations' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pays.of_allocations
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Earns.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Earns.bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.earnings_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.earnings_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.inverse_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.inverse_affinity
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.ArcExpansion.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.ArcExpansion.unit
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.ArcExpansion.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.ArcExpansion.reverse
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.ArcExpansion.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.ArcExpansion.density
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.ArcExpansion.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.ArcExpansion.order
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_affinity
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_arc_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_arc_expansion
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.sum_identity
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.uniform_earnings' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.uniform_earnings
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.sum_bound
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_either_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_either_test
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_sum_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_sum_test
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Supported.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Supported.nonneg
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Supported.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Supported.walk
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Supported.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Supported.row
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Supported.reverse_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Supported.reverse_mark
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Supported.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Supported.expansion
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_return_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_return_spread
 
 /--
 info: 'LeanCH.DirectCapstone.RankPath.grid_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
