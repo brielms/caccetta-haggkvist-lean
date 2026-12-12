@@ -1,4 +1,5 @@
 import checkpoints.direct_capstone.DirectCH.IntervalPacking
+import checkpoints.direct_capstone.DirectCH.ThinningDual
 
 /-! # Vector nonedge energy from disjoint blocks of rows
 
@@ -94,57 +95,130 @@ private lemma packed_coordinate (hq : 3 ≤ q) (hg : 1 ≤ g) (hn : g ≤ Fintyp
 
 variable [DecidableEq V]
 
-private def fee (D : V → V → Prop) [DecidableRel D] (v : V → ι → ℝ)
-    (i j : V) : ℝ :=
-  if i ≠ j ∧ ¬ D i j ∧ ¬ D j i then ∑ k, v i k * v j k else 0
+/-- A unit-capped matrix works with arbitrary finite-dimensional
+vector prices under the sign requirement only on the nonedges. -/
+theorem vector_of_thinning (ok : HasNonedgeThinning q D)
+    (v : V → ι → ℝ) (t : ι → ℝ)
+    (hne : ∀ i j, i ≠ j → ¬ D i j → ¬ D j i → 0 ≤ ∑ k, v i k * v j k) :
+    0 ≤ ∑ k, value q D (fun i => v i k) (t k) := by
+  let e := (Fintype.equivFin ι).symm
+  have h := nonedgeThinningVec_of_primal ok (Fin (Fintype.card ι))
+    (fun i k => v i (e k)) (fun k => t (e k))
+  have row (i) :
+      (∑ k, (t (e k) - ∑ j ∈ outN D i, v j (e k)) ^ 2) =
+        ∑ k, (t k - ∑ j ∈ outN D i, v j k) ^ 2 :=
+    Equiv.sum_comp e (fun k => (t k - ∑ j ∈ outN D i, v j k) ^ 2)
+  have gram (i j) :
+      (∑ k, v i (e k) * v j (e k)) = ∑ k, v i k * v j k :=
+    Equiv.sum_comp e (fun k => v i k * v j k)
+  have cost (i j : V) :
+      (if i ≠ j ∧ ¬ D i j ∧ ¬ D j i then max (∑ k, v i k * v j k) 0 else 0) =
+        ∑ k, if i ≠ j ∧ ¬ D i j ∧ ¬ D j i then v i k * v j k else 0 := by
+    split_ifs with h
+    · simp [max_eq_left (hne i j h.1 h.2.1 h.2.2)]
+    simp
+  unfold nonedgeThinningEnergy at h
+  simp_rw [row, gram, cost] at h
+  rw [Equiv.sum_comp e (fun k => t k ^ 2)] at h
+  convert h using 1
+  unfold value missingMass
+  rw [sum_add_distrib, ← mul_sum, sum_sub_distrib, sum_comm]
+  congr 1
+  rw [sum_comm]
+  exact sum_congr rfl fun _ _ => sum_comm
 
-private lemma fee_sum (D : V → V → Prop) [DecidableRel D] (v : V → ι → ℝ) :
-    (∑ i, ∑ j, fee D v i j) = ∑ k, missingMass D (fun i => v i k) := by
-  unfold missingMass
-  rw [sum_comm (f := fun k i => ∑ j,
-    if i ≠ j ∧ ¬ D i j ∧ ¬ D j i then v i k * v j k else 0)]
-  refine sum_congr rfl fun i _ => ?_
-  rw [sum_comm (f := fun k j =>
-    if i ≠ j ∧ ¬ D i j ∧ ¬ D j i then v i k * v j k else 0)]
-  refine sum_congr rfl fun j _ => ?_
-  unfold fee
-  split <;> simp
-
-private lemma fee_bound (p : Fin q → Equiv.Perm V) (h : Fin g → Equiv.Perm V)
+/-- Average the indicators of the selected rows against the omitted
+labels. Each ordered pair is counted at most once per gap position.
+Symmetrizing the average gives an actual bounded thinning matrix. -/
+theorem thinning_of_packing (hq : 3 ≤ q) (hg : 1 ≤ g) (hn : g ≤ Fintype.card V)
+    (p : Fin q → Equiv.Perm V) (h : Fin g → Equiv.Perm V)
     (a : Fin (q - 2) ↪ Fin q)
     (cover : ∀ (x : V → ℝ) i,
       (∑ k, ∑ j ∈ outN D (p k i), x j) + ∑ b, x (h b i) = ∑ j, x j)
     (sep : ∀ i b u j, D (p (a u) i) j →
       h b i ≠ j ∧ ¬ D (h b i) j ∧ ¬ D j (h b i))
-    (v : V → ι → ℝ)
-    (hne : ∀ i j, i ≠ j → ¬ D i j → ¬ D j i → 0 ≤ ∑ k, v i k * v j k)
-    (i : V) (b : Fin g) :
-    (∑ k, v (h b i) k * ∑ u, ∑ j ∈ outN D (p (a u) i), v j k) ≤
-    ∑ j, fee D v (h b i) j := by
-  let w (j : V) := fee D v (h b i) j
-  have nn (j : V) : 0 ≤ w j := by
-    unfold w fee
-    split_ifs with m
-    · exact hne _ _ m.1 m.2.1 m.2.2
-    exact le_rfl
-  let f (u : Fin q) := ∑ j ∈ outN D (p u i), w j
-  have bound : (∑ u, f (a u)) ≤ ∑ u, f u := by
-    rw [← sum_image (f := f) (g := a) (fun _ _ _ _ e => a.injective e)]
-    exact sum_le_sum_of_subset_of_nonneg (subset_univ _)
-      (fun _ _ _ => sum_nonneg fun j _ => nn j)
-  have pay := bound.trans ((le_add_of_nonneg_right (sum_nonneg (s := univ)
-    (fun k _ => nn (h k i)))).trans_eq (cover w i))
-  refine le_trans (le_of_eq ?_) pay
-  simp only [mul_sum]
-  rw [sum_comm]
-  refine sum_congr rfl fun u _ => ?_
-  rw [sum_comm]
-  refine sum_congr rfl fun j hj => ?_
-  exact (ite_eq_left (sep i b u j (mem_outN.mp hj))).symm
+    : HasNonedgeThinning q D := by
+  let T (b : Fin g) (x j : V) : ℝ :=
+    ∑ u, if D (p (a u) ((h b).symm x)) j then 1 else 0
+  let R (x j) := (∑ b, T b x j) / (g : ℝ)
+  let W (x j) := (R x j + R j x) / 2
+  have gp : (0 : ℝ) < g := by exact_mod_cast hg
+  have nn (b x j) : 0 ≤ T b x j := sum_nonneg fun _ _ => by split <;> norm_num
+  have lower (x j) : 0 ≤ R x j :=
+    div_nonneg (sum_nonneg fun b _ => nn b x j) gp.le
+  have row (b : Fin g) (x : V) (w : V → ℝ) :
+      (∑ j, T b x j * w j) = ∑ u, ∑ j ∈ outN D (p (a u) ((h b).symm x)), w j := by
+    simp only [T, sum_mul, ite_mul, one_mul, zero_mul, sum_outN_eq]
+    rw [sum_comm]
+  have bound (b x j) : T b x j ≤ 1 := by
+    let w := fun k => if k = j then (1 : ℝ) else 0
+    let f := fun u => ∑ k ∈ outN D (p u ((h b).symm x)), w k
+    have hw (k) : 0 ≤ w k := by unfold w; split <;> norm_num
+    have sub : (∑ u, f (a u)) ≤ ∑ u, f u := by
+      rw [← sum_image (f := f) (g := a) (fun _ _ _ _ e => a.injective e)]
+      exact sum_le_sum_of_subset_of_nonneg (subset_univ _)
+        (fun _ _ _ => sum_nonneg fun k _ => hw k)
+    have one := (sub.trans (le_add_of_nonneg_right
+      (sum_nonneg (s := univ) (fun c _ => hw (h c ((h b).symm x)))))).trans_eq
+        (cover w ((h b).symm x))
+    have le := (row b x w).trans_le one
+    simpa [w] using le
+  have hi (x j) : R x j ≤ 1 := by
+    apply (div_le_iff₀ gp).mpr
+    simpa using sum_le_sum (s := univ) fun b _ => bound b x j
+  have support (x j) (no : ¬ (x ≠ j ∧ ¬ D x j ∧ ¬ D j x)) : R x j = 0 := by
+    unfold R
+    rw [sum_eq_zero, zero_div]
+    intro b _
+    apply sum_eq_zero
+    intro u _
+    exact ite_eq_right fun e => no (by simpa using sep ((h b).symm x) b u j e)
+  refine ⟨W, fun i j => by unfold W; rw [add_comm], fun i j =>
+    div_nonneg (add_nonneg (lower i j) (lower j i)) (by norm_num), ?_, ?_⟩
+  · intro i j
+    unfold W
+    split_ifs with f
+    · linarith only [hi i j, hi j i]
+    have rev : ¬ (j ≠ i ∧ ¬ D j i ∧ ¬ D i j) :=
+      fun h => f ⟨Ne.symm h.1, h.2.2, h.2.1⟩
+    simp [support _ _ f, support _ _ rev]
+  intro x t
+  have sym :
+      (∑ i, ∑ j, W i j * (x i * x j)) = ∑ i, ∑ j, R i j * (x i * x j) := by
+    have one (i j) : W i j * (x i * x j) =
+        (R i j * (x i * x j) + R j i * (x j * x i)) / 2 := by unfold W; ring
+    simp_rw [one, ← sum_div, sum_add_distrib]
+    rw [sum_comm (f := fun i j => R j i * (x j * x i))]
+    ring
+  have each (b) : (∑ i, ∑ j, T b i j * (x i * x j)) =
+      ∑ i, x (h b i) * ∑ u, ∑ j ∈ outN D (p (a u) i), x j := by
+    rw [← Equiv.sum_comp (h b) (fun i => ∑ j, T b i j * (x i * x j))]
+    refine sum_congr rfl fun i _ => ?_
+    simp_rw [mul_left_comm (T b _ _) (x (h b i)), ← mul_sum, row,
+      Equiv.symm_apply_apply]
+  have all : (g : ℝ) * (∑ i, ∑ j, R i j * (x i * x j)) =
+      ∑ i, (∑ b, x (h b i)) * ∑ u, ∑ j ∈ outN D (p (a u) i), x j := by
+    have one (i j) : (g : ℝ) * (R i j * (x i * x j)) =
+        ∑ b, T b i j * (x i * x j) := by
+      unfold R
+      rw [← mul_assoc, mul_div_cancel₀ _ gp.ne', ← sum_mul]
+    rw [mul_sum]
+    simp_rw [mul_sum (a := (g : ℝ)), one]
+    conv_lhs =>
+      arg 2
+      ext i
+      rw [sum_comm]
+    rw [sum_comm]
+    simp_rw [each]
+    rw [sum_comm]
+    simp_rw [sum_mul]
+  apply nonneg_of_mul_nonneg_right _ gp
+  unfold nonedgeThinningScalar
+  rw [sym, mul_add, all]
+  exact packed_coordinate hq hg hn p (fun u => p (a u)) h x
+    (fun i => ∑ j ∈ outN D i, x j) t (cover x)
 
-/-- The cover partitions the vertices into q outgoing rows and g individual
-labels. Each of the g labels is nonadjacent to every vertex in each of
-q − 2 specified rows. Only the combined Gram products need to have signs. -/
+/-- The same partition works for every vector shift. -/
 theorem vector_of_packing (hq : 3 ≤ q) (hg : 1 ≤ g) (hn : g ≤ Fintype.card V)
     (p : Fin q → Equiv.Perm V) (h : Fin g → Equiv.Perm V)
     (a : Fin (q - 2) ↪ Fin q)
@@ -155,24 +229,7 @@ theorem vector_of_packing (hq : 3 ≤ q) (hg : 1 ≤ g) (hn : g ≤ Fintype.card
     (v : V → ι → ℝ) (t : ι → ℝ)
     (hne : ∀ i j, i ≠ j → ¬ D i j → ¬ D j i → 0 ≤ ∑ k, v i k * v j k) :
     0 ≤ ∑ k, value q D (fun i => v i k) (t k) := by
-  have coord := sum_nonneg (s := univ) fun k _ =>
-    packed_coordinate hq hg hn p (fun u => p (a u)) h (fun i => v i k)
-      (fun i => ∑ j ∈ outN D i, v j k) (t k) (cover _)
-  rw [sum_add_distrib, ← mul_sum, sum_comm (f := fun k i =>
-    (∑ b, v (h b i) k) * ∑ u, ∑ j ∈ outN D (p (a u) i), v j k)] at coord
-  have payment (i : V) :
-      (∑ k, (∑ b, v (h b i) k) * ∑ u, ∑ j ∈ outN D (p (a u) i), v j k) ≤
-        ∑ b, ∑ j, fee D v (h b i) j := by
-    simp_rw [sum_mul]
-    rw [sum_comm]
-    exact sum_le_sum fun b _ => fee_bound p h a cover sep v hne i b
-  have paid := sum_le_sum (s := univ) fun i _ => payment i
-  rw [total_perm h (fun i => ∑ j, fee D v i j), fee_sum] at paid
-  have gp : (0 : ℝ) < g := by exact_mod_cast hg
-  apply nonneg_of_mul_nonneg_right _ gp
-  unfold value
-  rw [sum_add_distrib, mul_add]
-  exact le_trans coord (add_le_add le_rfl paid)
+  exact vector_of_thinning (thinning_of_packing hq hg hn p h a cover sep) v t hne
 
 open Fin.NatCast
 open scoped Fin.CommRing
@@ -297,6 +354,18 @@ private lemma gap_separation [NeZero n] (hq : 3 ≤ q) (eq : q * r + g = n)
   rw [interval_iff]
   omega
 
+/-- Unit-capped nonedge thinning at every order above qr. -/
+theorem thinning_interval (hq : 3 ≤ q) (hn : q * r + 1 ≤ n) :
+    HasNonedgeThinning q (intervalCirculant n r) := by
+  let _ : NeZero n := ⟨by omega⟩
+  let g := n - q * r
+  have eq : q * r + g = n := by unfold g; omega
+  have hr : r < n := by
+    have := Nat.mul_le_mul_right r (show 1 ≤ q by omega)
+    omega
+  exact thinning_of_packing hq (g := g) (by omega) (by rw [Fintype.card_fin]; omega)
+    (start r) (gap q r) (middle hq) (consecutive hr eq) (gap_separation hq eq)
+
 /-- The vector nonedge energy holds at every shift on every interval
 circulant of order at least qr + 1. -/
 theorem vector_intervalCirculant (hq : 3 ≤ q) (hn : q * r + 1 ≤ n)
@@ -304,14 +373,7 @@ theorem vector_intervalCirculant (hq : 3 ≤ q) (hn : q * r + 1 ≤ n)
     (hne : ∀ i j : Fin n, i ≠ j → ¬ intervalCirculant n r i j →
       ¬ intervalCirculant n r j i → 0 ≤ ∑ k, v i k * v j k) :
     0 ≤ ∑ k, value q (intervalCirculant n r) (fun i => v i k) (t k) := by
-  let _ : NeZero n := ⟨by omega⟩
-  let g := n - q * r
-  have eq : q * r + g = n := by unfold g; omega
-  have hr : r < n := by
-    have := Nat.mul_le_mul_right r (show 1 ≤ q by omega)
-    omega
-  exact vector_of_packing hq (g := g) (by omega) (by rw [Fintype.card_fin]; omega)
-    (start r) (gap q r) (middle hq) (consecutive hr eq) (gap_separation hq eq) v t hne
+  exact vector_of_thinning (thinning_interval hq hn) v t hne
 
 end
 end LeanCH.DirectCapstone.NonedgeEnergy

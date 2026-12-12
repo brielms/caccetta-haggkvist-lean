@@ -104,6 +104,9 @@ import checkpoints.direct_capstone.DirectCH.SpectralRefutations
 import checkpoints.direct_capstone.DirectCH.PsiFunctional
 import checkpoints.direct_capstone.DirectCH.OrientedClosure
 import checkpoints.direct_capstone.DirectCH.CriticalBCCT
+import checkpoints.direct_capstone.DirectCH.ThinningDual
+import checkpoints.direct_capstone.DirectCH.BrownianThinning
+import checkpoints.direct_capstone.DirectCH.MixedExample
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -207,6 +210,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    on a prime maximal example. Comparing clipped row deficits restores
    the descent on that graph. `EnergyPartitions` allows partial joins
    between classes of a triangle-free quotient.
+   `ThinningDual` proves exact duality for unit-capped nonedge weights.
+   `VectorPacking` constructs these weights on interval circulants and
+   `BrownianThinning` on all bipartite orientations at three. `MixedExample`
+   refutes the two unrestricted mixed-neighborhood hypotheses.
    `IndependentPair`, `SeymourPressure` and `SeymourLayers` restrict
    large prices, force adjacency at every two-out row, and quantify
    the separation of the two inverse price vectors at cutoff three.
@@ -7206,3 +7213,129 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_weighted_mixed_neighborhood' depends
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_weighted_mixed_neighborhood
+
+/--
+info: 'LeanCH.DirectCapstone.ThinningDual.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ThinningDual.uniform
+
+/--
+info: 'LeanCH.DirectCapstone.ThinningDual.matrix_of_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ThinningDual.matrix_of_vector
+
+/--
+info: 'LeanCH.DirectCapstone.hasNonedgeThinning_iff_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.hasNonedgeThinning_iff_vector
+
+/--
+info: 'LeanCH.DirectCapstone.Brownian.min_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Brownian.min_bound
+
+/--
+info: 'LeanCH.DirectCapstone.Brownian.weight_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Brownian.weight_symm
+
+/--
+info: 'LeanCH.DirectCapstone.Brownian.weight_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Brownian.weight_self
+
+/--
+info: 'LeanCH.DirectCapstone.Brownian.weight_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Brownian.weight_miss
+
+/--
+info: 'LeanCH.DirectCapstone.Brownian.weight_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Brownian.weight_range
+
+/--
+info: 'LeanCH.DirectCapstone.Brownian.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Brownian.weighted
+
+/--
+info: 'LeanCH.DirectCapstone.Brownian.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Brownian.laws
+
+/--
+info: 'LeanCH.DirectCapstone.hasNonedgeThinning_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.hasNonedgeThinning_bipartite
+
+/--
+info: 'LeanCH.DirectCapstone.nonedgeThinningVec_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.nonedgeThinningVec_bipartite
+
+/--
+info: 'LeanCH.DirectCapstone.MixedExample.free' depends on axioms: [propext]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.MixedExample.free
+
+/--
+info: 'LeanCH.DirectCapstone.MixedExample.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.MixedExample.weighted
+
+/--
+info: 'LeanCH.DirectCapstone.MixedExample.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.MixedExample.lift
+
+/--
+info: 'LeanCH.DirectCapstone.MixedExample.unweighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.MixedExample.unweighted
+
+/--
+info: 'LeanCH.DirectCapstone.MixedExample.not_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.MixedExample.not_weighted
+
+/--
+info: 'LeanCH.DirectCapstone.MixedExample.not_unweighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.MixedExample.not_unweighted
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.vector_of_thinning' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.vector_of_thinning
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.thinning_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.thinning_of_packing
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.thinning_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.thinning_interval
