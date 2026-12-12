@@ -8,6 +8,7 @@ import checkpoints.direct_capstone.DirectCH.SeymourReach
 import checkpoints.direct_capstone.DirectCH.CH3SmallR
 import checkpoints.direct_capstone.DirectCH.PhiFunctional
 import checkpoints.direct_capstone.DirectCH.PhiVectorSPN
+import checkpoints.direct_capstone.DirectCH.SliceNonedgeSPN
 import checkpoints.direct_capstone.DirectCH.NonedgeSPN
 import checkpoints.direct_capstone.DirectCH.CriticalCore
 import checkpoints.direct_capstone.DirectCH.PairedCuts
@@ -102,6 +103,12 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `UnitCap` proves that one correction per orthant suffices for all
    signed rank-one tests in the fractional box exactly when the scalar
    tests pass, and reduces these tests to positive binary ones on initial segments.
+   `SliceNonedgeSPN` refutes simultaneous unit-capped SPN even at `q = 2` (`n = 8`,
+   rank-2 integer witness on a strongly connected 27-arc oriented graph) and develops
+   the `t = W` slice non-edge-only SPN program (`M_{Φ_q} ∈ PSD + NE_{≥0}`): exact
+   all-`q` rank-1-negative parametric identity, unconditional `1⊥` closure with gap
+   `q²/4 - 1`, signed reverse-equalizer and in-regular closures, unconditional `q = 2`,
+   pure-PSD transitive tournaments for all `q ≥ 2`, and direct bridge to literal `CH`.
 8. `DirectCH.CriticalCore` (§5.6 Core): `PurePSDCriticalCore`/`Obstruction`, `GoldenDual`,
    `UniformDeletion`, fractional vertex-merge, and centered-`B` strict asymmetry.
    `DirectCH.PairedCuts` gives the equivalent weighted degree test on every
@@ -5943,3 +5950,93 @@ info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.weighted_ellipsoid_similarity_b
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.weighted_ellipsoid_similarity_bound
+
+/--
+info: 'LeanCH.DirectCapstone.vectorNormUsq_parametric_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.vectorNormUsq_parametric_identity
+
+/--
+info: 'LeanCH.DirectCapstone.vectorNormUsq_meanZero_nonedge_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.vectorNormUsq_meanZero_nonedge_gap
+
+/--
+info: 'LeanCH.DirectCapstone.sliceNonedgeSPN_of_reverseEqualizer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.sliceNonedgeSPN_of_reverseEqualizer_gap
+
+/--
+info: 'LeanCH.DirectCapstone.sliceNonedgeSPN_of_inRegular_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.sliceNonedgeSPN_of_inRegular_gap
+
+/--
+info: 'LeanCH.DirectCapstone.sliceNonedgeSPN_q2' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.sliceNonedgeSPN_q2
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_sliceNonedgeSPN' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_sliceNonedgeSPN
+
+/--
+info: 'LeanCH.DirectCapstone.vectorNormUsq_support_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.vectorNormUsq_support_mono
+
+/--
+info: 'LeanCH.DirectCapstone.transitiveTournament_scalar_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.transitiveTournament_scalar_bound
+
+/--
+info: 'LeanCH.DirectCapstone.vectorNormUsq_transitiveTournament_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.vectorNormUsq_transitiveTournament_gap
+
+/--
+info: 'LeanCH.DirectCapstone.vectorNormUsq_transitiveTournament_all_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.vectorNormUsq_transitiveTournament_all_q
+
+/--
+info: 'LeanCH.DirectCapstone.sliceNonedgeSPN_transitiveTournament' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.sliceNonedgeSPN_transitiveTournament
+
+/--
+info: 'LeanCH.DirectCapstone.UnitCapRefutationQ2.isQFree_two' depends on axioms: [propext]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitCapRefutationQ2.isQFree_two
+
+/--
+info: 'LeanCH.DirectCapstone.UnitCapRefutationQ2.stronglyConnected' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitCapRefutationQ2.stronglyConnected
+
+/--
+info: 'LeanCH.DirectCapstone.UnitCapRefutationQ2.not_simultaneous_unitCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitCapRefutationQ2.not_simultaneous_unitCap
+
+/--
+info: 'LeanCH.DirectCapstone.exists_not_simultaneous_unitCap_q2_n8' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.exists_not_simultaneous_unitCap_q2_n8
