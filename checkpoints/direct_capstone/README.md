@@ -10,6 +10,8 @@
 
 [Allowing zero prices](ContactZeros.md) rules out a first shifted failure at cutoff three whenever a nonzero weak law exists on any support. [The literal bound](DirectCH/ContactZeros.lean) also follows directly when the unpriced successors of each priced vertex induce an acyclic graph.
 
+[Pruning two families of paths](PathPrune.md) gives a weighted inequality for two compatible selections of ordered nonedges. At order $3r$ and constant outdegree $r$, a counterexample would have at least half a unit of total matching shortfall per low-indegree vertex. [PathFirst](DirectCH/PathFirst.lean) connects the open upper bound on the row deficits directly to cutoff three.
+
 - The module uses mathlib, `LeanCH.BR.CH.Conjecture`, the vendored OAI second-neighborhood theorem, the finite minimax theorem in `LeanCH.BR.BRFiniteDual`, and the weighted and two-vertex Seymour results in `checkpoints.shen_extension.TiedDual`.
 - **Axioms:** `[propext, Classical.choice, Quot.sound]` (`#guard_msgs`-checked), 0 `sorry`, 0 `native_decide`, CI-strict clean.
 
