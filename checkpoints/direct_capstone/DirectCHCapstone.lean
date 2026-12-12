@@ -108,6 +108,11 @@ import checkpoints.direct_capstone.DirectCH.ContactDeletion
 import checkpoints.direct_capstone.DirectCH.SeymourMaxCut
 import checkpoints.direct_capstone.DirectCH.SeymourLocal
 import checkpoints.direct_capstone.DirectCH.ContactBalance
+import checkpoints.direct_capstone.DirectCH.ContactFamily
+import checkpoints.direct_capstone.DirectCH.ContactModule
+import checkpoints.direct_capstone.DirectCH.SeymourCommon
+import checkpoints.direct_capstone.DirectCH.SeymourSetCuts
+import checkpoints.direct_capstone.DirectCH.ContactClosure
 import checkpoints.direct_capstone.DirectCH.ArcBalls
 import checkpoints.direct_capstone.DirectCH.ArcBoundary
 import checkpoints.direct_capstone.DirectCH.SignedSlice
@@ -242,6 +247,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    with equal outgoing, incoming and missing mass at every vertex
    (`ContactBalance`). A cycle of local sink choices suffices for
    the interval classification (`ContactSinks`).
+   The argument for arbitrary sets (`SeymourSetCuts`) and the
+   common-parent module (`ContactModule`) finish the classification.
+   `literal_CH3_near_regular` in `ContactClosure` proves the ceiling
+   bound for n ≤ 3r with minimum indegree ≥ r - 1.
    `ArcBalls` counts joint successor sets at every cutoff. `ArcBoundary`
    proves the triangle bound when their induced minimum outdegrees
    average at most one, without any lower bound on indegrees.
@@ -5526,6 +5535,192 @@ info: 'LeanCH.DirectCapstone.Contact.Primitive.same' depends on axioms: [propext
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.Contact.Primitive.same
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourCuts.delete_of_set_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourCuts.delete_of_set_max
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourCuts.mem_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourCuts.mem_common
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.family_of_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.family_of_weak
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Primitive.out_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Primitive.out_nonempty
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Primitive.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Primitive.family
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.allParents_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.allParents_iff
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.full_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.full_crossings
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Primitive.external_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Primitive.external_parent
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Primitive.parents_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Primitive.parents_small
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourCuts.mem_reachCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourCuts.mem_reachCut
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourCuts.reachCut_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourCuts.reachCut_mono
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourCuts.reachCut_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourCuts.reachCut_union
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourCuts.defect_eq_reachCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourCuts.defect_eq_reachCut
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourCuts.defect_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourCuts.defect_inter
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourCuts.common_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourCuts.common_subset
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourCuts.common_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourCuts.common_tight
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourCuts.common_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourCuts.common_cover
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourCuts.common_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourCuts.common_nonempty
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourCuts.common_exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourCuts.common_exits
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Primitive.setDefect_le_exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Primitive.setDefect_le_exits
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Primitive.second_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Primitive.second_boundary
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Primitive.boundary_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Primitive.boundary_decreases
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Primitive.unique_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Primitive.unique_parent
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Primitive.sink' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Primitive.sink
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Primitive.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Primitive.impossible
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.no_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.no_primitive
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.no_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.no_exceptional
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.prime_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.prime_classification
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.classified
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Law.interval_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Law.interval_tree
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_near_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_near_regular
 
 /--
 info: 'LeanCH.DirectCapstone.ArcBalls.arcSum_add' depends on axioms: [propext, Classical.choice, Quot.sound]

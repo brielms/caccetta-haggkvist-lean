@@ -132,9 +132,8 @@ vertices. For the following choices use $U=O_l\cap O_i$.
 Add $w(O_i)\le w(Z_i)$ for $i=2,3,5,7$ with multipliers
 $29,4,12,12$. Left minus right is exactly $\sum_i w_i$, contradicting
 normalization. This is a computational control for the stronger
-statement. It has no positive law with $w(O_i)=w(Z_i)$, so it leaves
-the equality case open.
+statement. It has no positive law with $w(O_i)=w(Z_i)$.
 
-The remaining task in this route is to exclude the sink-free case
-under the full hypotheses. The application to CH still assumes
-$n\le 3r$ and $\delta^-\ge r-1$.
+[ContactClosure](ContactClosure.md) excludes the sink-free case under
+the full hypotheses using deletion on arbitrary sets. The application
+to CH assumes $n\le 3r$ and $\delta^-\ge r-1$.

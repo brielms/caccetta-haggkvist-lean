@@ -4,7 +4,7 @@
 `primitive_iff_exceptional`. A prime exception to the interval
 classification exists if and only if there is a least one with positive
 expanding laws in **both** directions and simultaneous cut inequalities.
-The implication back to CH remains conditional. As in
+[ContactClosure](ContactClosure.md) excludes a least exception. As in
 [TiedNested](TiedNested.md), the application is at $n\le 3r$ with
 $\delta^+\ge r$ and $\delta^-\ge r-1$.
 
@@ -129,10 +129,10 @@ compatible reverse law is strictly positive. The argument also gives
 `projection_of_weak` for a strong graph under a weak parent inequality
 once the classification is known through its order.
 
-## Remaining question
+## Completion of the classification
 
-Can a non-interval prime admit the two positive laws with all these
-cuts and the smaller-order classification? The subset expansion
+[Forced balance](ContactBalance.md) and the [common-parent argument](ContactClosure.md)
+exclude the two-law obstruction. The subset expansion
 proved here counts neighbors outside the tested subset. For a proper
 $U\subset O_i$, this can include vertices in $O_i\setminus U$.
 An argument using only $O(U)\cap Z_i$ would require a separate proof.

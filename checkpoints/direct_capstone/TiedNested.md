@@ -53,4 +53,4 @@ Indeed take a smallest quotient of the positive vertices with at least two class
 
 The nonedge path property descends from active two-step paths. If $a\to b$ and all exits of $b$ were also exits of $a$, a representative of $a$ would cover a representative of $b$ and all of its active children. Hence there is an exit $b\to k$ with $k$ nonadjacent to $a$, and the two-step return to $a$ completes a square. A cyclic labelling of the quotient permits the preceding projection and descent. The theorem follows by strong induction.
 
-The open classification question is whether such a noninterval prime graph exists. `literal_CH3_near_regular_of_prime_classification` gives the literal CH implication if there is none. Finding such a graph would refute the classification proposed here and would leave the original degree problem open.
+[ContactClosure](ContactClosure.md) proves that no such noninterval prime graph exists. The theorem `literal_CH3_near_regular` closes the degree problem in this note.

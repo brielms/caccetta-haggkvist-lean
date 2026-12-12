@@ -2,6 +2,8 @@
 
 [`DirectCHCapstone.lean`](DirectCHCapstone.lean) imports the [proof modules](DirectCH/) and checks their public results with `#print axioms`.
 
+**The one-unit indegree theorem at cutoff three is proved.** [`literal_CH3_near_regular`](DirectCH/ContactClosure.lean) gives a directed cycle of length at most $\lceil n/r\rceil$ whenever $n\le 3r$, $\delta^+\ge r$ and $\delta^-\ge r-1$ for positive $n,r$. [Proof guide](ContactClosure.md) includes the classification of prime expanding equality graphs and the argument excluding a least exception. The general conjecture remains open in this capstone.
+
 - The module uses mathlib, `LeanCH.BR.CH.Conjecture`, the vendored OAI second-neighborhood theorem, the finite minimax theorem in `LeanCH.BR.BRFiniteDual`, and the weighted and two-vertex Seymour results in `checkpoints.shen_extension.TiedDual`.
 - **Axioms:** `[propext, Classical.choice, Quot.sound]` (`#guard_msgs`-checked), 0 `sorry`, 0 `native_decide`, CI-strict clean.
 
@@ -77,7 +79,7 @@ At cutoff three, [the square count](SquareFamily.md) forces more than $17nr^3/16
 
 [The recursive extension](TiedNested.md) allows arbitrary levels of substitution into tight interval circulants on that tied set. Only the leaves need one of the two neighborhood conditions. [TiedLift](DirectCH/TiedLift.lean) proves that the labels on positive-price vertices extend to an interval projection of the full graph. [TiedPartition](DirectCH/TiedPartition.lean) derives a smaller near-regular failure inside one class, and [TiedNested](DirectCH/TiedNested.lean) completes the induction.
 
-[The prime reduction](TiedNested.md#what-a-general-failure-would-give) shows that a failure under the degree bounds alone would force a prime 3-free graph with a positive, exactly balanced expanding law and no tight interval labelling. [TiedQuotient](DirectCH/TiedQuotient.lean) proves preservation of equality and expansion on passing to the quotient. The classification of these prime graphs remains open.
+[The prime reduction](TiedNested.md#what-a-general-failure-would-give) shows that a failure under the degree bounds alone would force a prime 3-free graph with a positive, exactly balanced expanding law and no tight interval labelling. [TiedQuotient](DirectCH/TiedQuotient.lean) proves preservation of equality and expansion on passing to the quotient. [ContactClosure](DirectCH/ContactClosure.lean) excludes every such exception.
 
 [Two positive laws](Contact.md) shows that a least prime exception must have strictly positive expanding laws in both directions with simultaneous cut inequalities. A factor-two charge on missing two-step routes eliminates all interior gaps in an interval quotient of the reverse support. [ContactPrimitive](DirectCH/ContactPrimitive.lean) uses recursive lifting to exclude even one zero coordinate of the reverse law.
 
