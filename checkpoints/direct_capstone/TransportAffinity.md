@@ -7,6 +7,10 @@ outdegree. [TransportSum](DirectCH/TransportSum.lean) gives a choice
 between two weighted tests on each minimal shifted failure.
 The remaining universal test is open.
 
+[Exact scores and reversals](TransportReversal.md) proves how to
+compute the best score, shows why all blends can fail outside the
+first-failure setting and gives a local improvement criterion.
+
 ## An expansion threshold
 
 Let $D$ have $n$ vertices and minimum outdegree at least $r>0$.
