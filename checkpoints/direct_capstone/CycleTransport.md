@@ -1,5 +1,10 @@
 # Matching positions on short closed walks
 
+[Two allocations on opposite arcs](TransportAffinity.md) sharpens the
+quadratic loss on unbalanced blocks, proves a sufficient condition in
+terms of weighted return counts and gives a second choice of prices
+at a first failure.
+
 Two arcs need not be adjacent to be matched. At cutoff $q\ge3$ let
 $A$ be the arcs and let $t$ range from $1$ through $q-2$. A plan sends
 nonnegative amounts $f_t(ij,kl)$ between arcs, supported on
