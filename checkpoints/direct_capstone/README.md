@@ -7,6 +7,8 @@
 
 ## Support of the correction in the shifted form
 
+[Signed descent and vector bounds](EnergyDescent.md) prove the nonedge-only slice at three for orientations of triangle-free graphs and for arbitrary modular substitutions with interval circulants. For the scalar problem a signed direction now permits elimination using only the children at its positive entries. This proves the corrected scalar test on the ten-vertex obstruction.
+
 [Nonedge energy](NonedgeEnergy.md) gives a two-price sufficient condition for full CH. If $x,z\ge0$ and $Ax\ge(J-I)z$, ask that the sum of $x_i x_j$ over ordered nonedges be at least $q(q-2)((\sum z_i)^2-\sum z_i^2)$. Lean proves this on interval circulants of every order $n\ge qr+1$ and proves closure under arc deletion and modular substitution. A separate equivalence reduces the original fractional condition to signed tests on strongly connected graphs.
 
 [Signed tests at proportional shifts](AlignedShifts.md) give an exact equivalence on initial segments of orders for every $q\ge3$. It suffices to use the binary adjacency, signed prices with nonnegative products on nonedges, and only shifts $t=\lambda W$ with $\lambda^2+1\le q\lambda$. The vector form holds for every oriented graph at both endpoints and throughout the interval if there is a sink or a universal source.
