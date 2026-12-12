@@ -7,6 +7,8 @@
 
 ## Support of the correction in the shifted form
 
+[Nonedge energy](NonedgeEnergy.md) gives a two-price sufficient condition for full CH. If $x,z\ge0$ and $Ax\ge(J-I)z$, ask that the sum of $x_i x_j$ over ordered nonedges be at least $q(q-2)((\sum z_i)^2-\sum z_i^2)$. Lean proves this on interval circulants of every order $n\ge qr+1$ and proves closure under arc deletion and modular substitution. A separate equivalence reduces the original fractional condition to signed tests on strongly connected graphs.
+
 [Signed tests at proportional shifts](AlignedShifts.md) give an exact equivalence on initial segments of orders for every $q\ge3$. It suffices to use the binary adjacency, signed prices with nonnegative products on nonedges, and only shifts $t=\lambda W$ with $\lambda^2+1\le q\lambda$. The vector form holds for every oriented graph at both endpoints and throughout the interval if there is a sink or a universal source.
 
 [A prime ten-vertex example](NonedgeSPN.md) rules out restricting the nonnegative part of the minimized shifted form to nonedges, even on maximal strongly connected 3-free graphs. [Lean](DirectCH/NonedgeSPN.lean) proves that under the unit cap exactly three adjacent pairs are necessary and sufficient on this graph. Ordinary SPN and the unit-cap question at $q\ge3$ remain open.

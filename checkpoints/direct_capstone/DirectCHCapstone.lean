@@ -79,6 +79,17 @@ import checkpoints.direct_capstone.DirectCH.SignedSlice
 import checkpoints.direct_capstone.DirectCH.AlignedScalar
 import checkpoints.direct_capstone.DirectCH.AlignedVector
 import checkpoints.direct_capstone.DirectCH.AlignedClosure
+import checkpoints.direct_capstone.DirectCH.AlignedClosed
+import checkpoints.direct_capstone.DirectCH.CorrectedScalar
+import checkpoints.direct_capstone.DirectCH.NonedgeEnergy
+import checkpoints.direct_capstone.DirectCH.EnergyComparison
+import checkpoints.direct_capstone.DirectCH.EnergyClosure
+import checkpoints.direct_capstone.DirectCH.NonedgeCirculant
+import checkpoints.direct_capstone.DirectCH.IntervalPacking
+import checkpoints.direct_capstone.DirectCH.NonedgePacking
+import checkpoints.direct_capstone.DirectCH.PairEnergy
+import checkpoints.direct_capstone.DirectCH.EnergySubstitution
+import checkpoints.direct_capstone.DirectCH.VectorPacking
 import checkpoints.direct_capstone.DirectCH.SpectralRefutations
 import checkpoints.direct_capstone.DirectCH.PsiFunctional
 import checkpoints.direct_capstone.DirectCH.OrientedClosure
@@ -171,6 +182,11 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `AlignedVector` and `AlignedClosure` handle vector prices at the
    endpoints and on graphs with a sink or a universal source, and
    compare positive tests and PSD on a first fractional obstruction.
+   `CorrectedScalar` reduces the same fractional question to strongly
+   connected graphs. `PairEnergy` and `EnergySubstitution` give a sufficient
+   two-price bound preserved by substitution and deletion of arcs.
+   `VectorPacking` proves the vector nonedge estimate on interval circulants
+   at or above the sharp order.
    `IndependentPair`, `SeymourPressure` and `SeymourLayers` restrict
    large prices, force adjacency at every two-out row, and quantify
    the separation of the two inverse price vectors at cutoff three.
@@ -4787,6 +4803,288 @@ info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.vector_of_positive' depends on 
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.vector_of_positive
+
+/--
+info: 'LeanCH.DirectCapstone.SignedSlice.exists_penalized_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SignedSlice.exists_penalized_failure
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedClosed.at_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedClosed.at_total
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedClosed.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedClosed.identity
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedClosed.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedClosed.difference
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedClosed.outClosed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedClosed.outClosed_le
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedClosed.aligned_outClosed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedClosed.aligned_outClosed_le
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedClosed.of_large_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedClosed.of_large_row
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedClosed.of_sink' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedClosed.of_sink
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedClosed.strong_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedClosed.strong_failure
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedClosed.Scalar.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedClosed.Scalar.aligned
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedClosed.scalar_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedClosed.scalar_unit
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedClosed.scalar_of_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedClosed.scalar_of_frac
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedClosed.scalar_of_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedClosed.scalar_of_terminal
+
+/--
+info: 'LeanCH.DirectCapstone.frac_iff_strong_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.frac_iff_strong_corrected
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.mass_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.mass_identity
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.compare
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.missing_sum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.missing_sum_nonneg
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.corrected_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.corrected_nonneg
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.terminal_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.terminal_failure
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.clip_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.clip_le
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.flip
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.scale
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.scalar_of_clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.scalar_of_clipped
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_nonedge_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_nonedge_energy
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.complement_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.complement_identity
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.value_of_fractional_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.value_of_fractional_cover
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.value_of_complement_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.value_of_complement_cover
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.tight_oriented' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.tight_oriented
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.tight_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.tight_cover
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.value_tightCirculant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.value_tightCirculant
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.interval_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.interval_pack
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.missing_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.missing_eq
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.bound_of_two_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.bound_of_two_estimates
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.pairBound_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.pairBound_of_packing
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.pairBound_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.pairBound_interval
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.balance_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.balance_rows
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.pairBound_iff_clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.pairBound_iff_clipped
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.clipped_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.clipped_interval
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.subst_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.subst_missing
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.value_subst' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.value_subst
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.clipped_subst' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.clipped_subst
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.PairBound.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.PairBound.mono
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.PairBound.clipped_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.PairBound.clipped_nonneg
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.PairBound.subst' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.PairBound.subst
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_pairBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_pairBound
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.vector_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.vector_of_packing
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeEnergy.vector_intervalCirculant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeEnergy.vector_intervalCirculant
 
 /--
 info: 'LeanCH.DirectCapstone.UnitLoads.Pressure.closedMissing_add' depends on axioms: [propext, Classical.choice, Quot.sound]

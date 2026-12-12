@@ -20,7 +20,7 @@ open scoped Classical
 noncomputable section
 
 variable {V : Type*} [Fintype V] {q : ℕ} {D : V → V → Prop} [DecidableRel D]
-  {x : V → ℝ} {l : ℝ}
+  {x : V → ℝ} {l t : ℝ}
 
 private def side (r : ℝ) : ℝ := if r < 0 then -1 else 1
 
@@ -70,8 +70,8 @@ private def key (D : V → V → Prop) [DecidableRel D] (x : V → ℝ) (i : V) 
 private def lower (D : V → V → Prop) [DecidableRel D] (x : V → ℝ) (c : ℝ × ℝ) (j : V) : ℝ :=
   if c.1 = side (x j) ∧ (key D x j).2 < c.2 then |x j| else 0
 
-private def shift (q : ℕ) (l : ℝ) (D : V → V → Prop) [DecidableRel D] (x : V → ℝ) (c : ℝ × ℝ) : ℝ :=
-  c.1 * (l * ∑ i, x i) + (q : ℝ) * (c.2 - ∑ j ∈ live x, lower D x c j)
+private def shift (q : ℕ) (t : ℝ) (D : V → V → Prop) [DecidableRel D] (x : V → ℝ) (c : ℝ × ℝ) : ℝ :=
+  c.1 * t + (q : ℝ) * (c.2 - ∑ j ∈ live x, lower D x c j)
 
 private def classes (D : V → V → Prop) [DecidableRel D] (x : V → ℝ) :=
   (live x).image (key D x)
@@ -149,11 +149,11 @@ private lemma class_diagonal (D : V → V → Prop) [DecidableRel D] (x : V → 
   refine sum_congr rfl fun i hi => ?_
   rw [(mem_filter.mp hi).2, mul_sum, block, sum_filter]
 
-private lemma balance (l : ℝ) (hq : 3 ≤ q) (hf : IsQFree D q)
+private lemma balance (t : ℝ) (hq : 3 ≤ q) (hf : IsQFree D q)
     (hn : ∀ i j, i ≠ j → ¬ D i j → ¬ D j i → 0 ≤ x i * x j) :
-    2 * (∑ c ∈ classes D x, mass D x c * shift q l D x c) =
+    2 * (∑ c ∈ classes D x, mass D x c * shift q t D x c) =
       (q : ℝ) * (∑ c ∈ classes D x, mass D x c ^ 2) -
-      ((q : ℝ) - 2 * l) * (∑ i, x i) ^ 2 := by
+      (q : ℝ) * (∑ i, x i) ^ 2 + 2 * t * ∑ i, x i := by
   have total : ∑ i ∈ live x, x i = ∑ i, x i := restrict x x (fun _ hi => hi)
   have h := sum_congr (s₁ := live x) rfl fun i hi =>
     sum_congr (s₁ := live x) rfl fun j hj => pair hq hf hn hi hj
@@ -161,8 +161,8 @@ private lemma balance (l : ℝ) (hq : 3 ≤ q) (hf : IsQFree D q)
   rw [class_diagonal, ← sum_mul_sum, total,
     sum_comm (f := fun i j => transfer D x j i)] at h
   have val :
-      (∑ c ∈ classes D x, mass D x c * shift q l D x c) =
-        ∑ i ∈ live x, (x i * (l * ∑ j, x j) + (q : ℝ) * ∑ j ∈ live x, transfer D x i j) := by
+      (∑ c ∈ classes D x, mass D x c * shift q t D x c) =
+        ∑ i ∈ live x, (x i * t + (q : ℝ) * ∑ j ∈ live x, transfer D x i j) := by
     rw [← grouped D x]
     refine sum_congr rfl fun c _ => ?_
     rw [mass, sum_mul]
@@ -178,56 +178,62 @@ private lemma balance (l : ℝ) (hq : 3 ≤ q) (hf : IsQFree D q)
 
 private lemma quotient (hq : 3 ≤ q) (hf : IsQFree D q)
     (hn : ∀ i j, i ≠ j → ¬ D i j → ¬ D j i → 0 ≤ x i * x j)
-    (hl : l ^ 2 + 1 ≤ (q : ℝ) * l) :
-    (∑ c ∈ classes D x, mass D x c ^ 2) + (l * ∑ i, x i) ^ 2 ≤
-      (∑ c ∈ classes D x, (max (shift q l D x c) 0) ^ 2) + (∑ i, x i) ^ 2 := by
+    (hl : l ^ 2 + 1 ≤ (q : ℝ) * l)
+    (dir : t = 0 ∨ ∃ i, 0 < x i * t) :
+    (∑ c ∈ classes D x, mass D x c ^ 2) + t ^ 2 ≤
+      (∑ c ∈ classes D x, (max (shift q t D x c) 0) ^ 2) + (∑ i, x i) ^ 2 +
+      (t - l * ∑ i, x i) ^ 2 / (l * ((q : ℝ) - l)) := by
   have lp : 0 ≤ l := by
     by_contra! neg
     nlinarith only [hl, mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg q) neg.le, sq_nonneg l]
-  by_cases high : (∑ i, x i) ^ 2 ≤ ∑ c ∈ classes D x, mass D x c ^ 2
+  let cost := (t - l * ∑ i, x i) ^ 2 / (l * ((q : ℝ) - l))
+  have factor : 1 ≤ l * ((q : ℝ) - l) := by linarith only [hl]
+  have mul_cost : l * ((q : ℝ) - l) * cost = (t - l * ∑ i, x i) ^ 2 :=
+    mul_div_cancel₀ _ (by linarith only [factor])
+  by_cases high : (∑ i, x i) ^ 2 + cost ≤ ∑ c ∈ classes D x, mass D x c ^ 2
   · have bound (c : ℝ × ℝ) :
-        l * (2 * (mass D x c * shift q l D x c)) ≤
-          l ^ 2 * mass D x c ^ 2 + (max (shift q l D x c) 0) ^ 2 := by
+        l * (2 * (mass D x c * shift q t D x c)) ≤
+          l ^ 2 * mass D x c ^ 2 + (max (shift q t D x c) 0) ^ 2 := by
       have h0 : 0 ≤ mass D x c := sum_nonneg fun _ _ => abs_nonneg _
-      have step := mul_le_mul_of_nonneg_left (le_max_left (shift q l D x c) 0) (mul_nonneg lp h0)
-      nlinarith only [step, sq_nonneg (l * mass D x c - max (shift q l D x c) 0)]
+      have step := mul_le_mul_of_nonneg_left (le_max_left (shift q t D x c) 0) (mul_nonneg lp h0)
+      nlinarith only [step, sq_nonneg (l * mass D x c - max (shift q t D x c) 0)]
     have h := sum_le_sum (s := classes D x) fun c _ => bound c
-    rw [← mul_sum, ← mul_sum, balance l hq hf hn, sum_add_distrib, ← mul_sum] at h
-    nlinarith only [h, mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr high)]
-  let W := ∑ i, x i
-  let S := (live x).filter fun i => 0 < side (x i) * W
-  have hex : S.Nonempty := by
-    by_contra no
-    have h : (∑ i ∈ live x, x i * W) ≤ 0 := by
-      refine sum_nonpos fun i hi => ?_
-      have le : side (x i) * W ≤ 0 := le_of_not_gt fun pos => no ⟨i, mem_filter.mpr ⟨hi, pos⟩⟩
-      simpa only [← mul_assoc, mul_abs_side] using
-        mul_nonpos_of_nonneg_of_nonpos (abs_nonneg (x i)) le
-    rw [← sum_mul, restrict x x (fun _ hi => hi)] at h
-    exact high (le_trans (by rw [sq]; exact h) (sum_nonneg fun _ _ => sq_nonneg _))
-  obtain ⟨i, hi, least⟩ := exists_min_image S (fun j => (key D x j).2) hex
-  obtain ⟨hi', pos⟩ := mem_filter.mp hi
-  have zero : ∑ j ∈ live x, lower D x (key D x i) j = 0 := by
-    refine sum_eq_zero fun j hj => ?_
-    unfold lower
-    apply ite_eq_right
-    rintro ⟨eq, lt⟩
-    have he : side (x i) = side (x j) := eq
-    exact lt.not_ge (least j (mem_filter.mpr ⟨hj, he ▸ pos⟩))
-  have lo : side (x i) * (l * W) ≤ max (shift q l D x (key D x i)) 0 := by
-    refine le_trans ?_ (le_max_left _ _)
-    rw [shift, zero, sub_zero]
-    exact le_add_of_nonneg_right (mul_nonneg (Nat.cast_nonneg _) (sum_nonneg fun _ _ =>
-      by unfold cross; split <;> simp))
-  have pos' : 0 ≤ side (x i) * (l * W) := by
-    rw [mul_left_comm]
-    exact mul_nonneg lp pos.le
-  have sqle := pow_le_pow_left₀ pos' lo 2
-  rw [mul_pow, side_sq, one_mul] at sqle
-  rw [add_comm]
-  exact add_le_add (le_trans sqle
-    (single_le_sum (f := fun c => max (shift q l D x c) 0 ^ 2)
-      (fun _ _ => sq_nonneg _) (mem_image_of_mem (key D x) hi'))) (le_of_not_ge high)
+    rw [← mul_sum, ← mul_sum, balance t hq hf hn, sum_add_distrib, ← mul_sum] at h
+    have charge := mul_nonneg (sub_nonneg.mpr factor) (sub_nonneg.mpr high)
+    change _ ≤ _ + cost
+    nlinarith only [h, charge, mul_cost]
+  change _ ≤ _ + cost
+  have enough : t ^ 2 ≤ ∑ c ∈ classes D x, (max (shift q t D x c) 0) ^ 2 := by
+    rcases dir with h0 | ⟨a, ha⟩
+    · rw [h0, zero_pow (by decide : 2 ≠ 0)]
+      exact sum_nonneg fun _ _ => sq_nonneg _
+    let S := (live x).filter fun i => 0 < side (x i) * t
+    have hex : S.Nonempty := by
+      have a0 : x a ≠ 0 := left_ne_zero_of_mul ha.ne'
+      have pos : 0 < side (x a) * t := pos_of_mul_pos_right
+        (by rw [← mul_assoc, mul_abs_side]; exact ha : 0 < |x a| * (side (x a) * t))
+        (abs_nonneg _)
+      exact ⟨a, mem_filter.mpr ⟨mem_filter.mpr ⟨mem_univ _, a0⟩, pos⟩⟩
+    obtain ⟨i, hi, least⟩ := exists_min_image S (fun j => (key D x j).2) hex
+    obtain ⟨hi', pos⟩ := mem_filter.mp hi
+    have zero : ∑ j ∈ live x, lower D x (key D x i) j = 0 := by
+      refine sum_eq_zero fun j hj => ?_
+      unfold lower
+      apply ite_eq_right
+      rintro ⟨eq, lt⟩
+      have he : side (x i) = side (x j) := eq
+      exact lt.not_ge (least j (mem_filter.mpr ⟨hj, he ▸ pos⟩))
+    have lo : side (x i) * t ≤ max (shift q t D x (key D x i)) 0 := by
+      refine le_trans ?_ (le_max_left _ _)
+      rw [shift, zero, sub_zero]
+      exact le_add_of_nonneg_right (mul_nonneg (Nat.cast_nonneg _) (sum_nonneg fun _ _ =>
+        by unfold cross; split <;> simp))
+    have sqle := pow_le_pow_left₀ pos.le lo 2
+    rw [mul_pow, side_sq, one_mul] at sqle
+    exact le_trans sqle
+      (single_le_sum (f := fun c => max (shift q t D x c) 0 ^ 2)
+        (fun _ _ => sq_nonneg _) (mem_image_of_mem (key D x) hi'))
+  linarith only [enough, le_of_not_ge high]
 
 private lemma row_entry (hq : 3 ≤ q) (hf : IsQFree D q)
     (hn : ∀ i j, i ≠ j → ¬ D i j → ¬ D j i → 0 ≤ x i * x j)
@@ -257,31 +263,31 @@ private lemma row_entry (hq : 3 ≤ q) (hf : IsQFree D q)
 private def localLoad (D : V → V → Prop) [DecidableRel D] (x : V → ℝ)
     (S : Finset V) (i : V) : ℝ := ∑ j ∈ S, if D i j then |x j| else 0
 
-private def residual (q : ℕ) (l : ℝ) (D : V → V → Prop) [DecidableRel D] (x : V → ℝ) (i : V) :=
-  l * (∑ j, x j) - (q : ℝ) * ∑ j ∈ outN D i, x j
+private def residual (q : ℕ) (t : ℝ) (D : V → V → Prop) [DecidableRel D] (x : V → ℝ) (i : V) :=
+  t - (q : ℝ) * ∑ j ∈ outN D i, x j
 
 private lemma compare_row (hq : 3 ≤ q) (hf : IsQFree D q)
     (hn : ∀ i j, i ≠ j → ¬ D i j → ¬ D j i → 0 ≤ x i * x j)
     {c : ℝ × ℝ} {i : V} (hi : i ∈ block D x c) :
-    max (max (shift q l D x c) 0 - (q : ℝ) * localLoad D x (block D x c) i) 0 ^ 2 ≤
-      residual q l D x i ^ 2 := by
+    max (max (shift q t D x c) 0 - (q : ℝ) * localLoad D x (block D x c) i) 0 ^ 2 ≤
+      residual q t D x i ^ 2 := by
   obtain ⟨active_i, hc⟩ := mem_filter.mp hi
   subst c
   have he := sum_le_sum (s := live x) fun j _ => row_entry hq hf hn (j := j) active_i
   rw [sum_add_distrib, sum_add_distrib, ← mul_sum, restrict x _ (by
     intro j hj
     simp [hj]), ← sum_outN_eq] at he
-  have comp : shift q l D x (key D x i) - (q : ℝ) * localLoad D x (block D x (key D x i)) i ≤
-      side (x i) * residual q l D x i := by
+  have comp : shift q t D x (key D x i) - (q : ℝ) * localLoad D x (block D x (key D x i)) i ≤
+      side (x i) * residual q t D x i := by
     unfold shift residual localLoad block
     rw [sum_filter]
     change side (x i) * _ + (q : ℝ) * ((∑ j ∈ live x, cross D x i j) - _) - _ ≤ _
     linarith only [mul_le_mul_of_nonneg_left he (Nat.cast_nonneg q : (0 : ℝ) ≤ q)]
   have lo : 0 ≤ localLoad D x (block D x (key D x i)) i :=
     sum_nonneg fun _ _ => by split <;> simp
-  have clip : max (max (shift q l D x (key D x i)) 0 -
+  have clip : max (max (shift q t D x (key D x i)) 0 -
       (q : ℝ) * localLoad D x (block D x (key D x i)) i) 0 ≤
-      |side (x i) * residual q l D x i| := by
+      |side (x i) * residual q t D x i| := by
     apply max_le _ (abs_nonneg _)
     rw [sub_le_iff_le_add]
     refine max_le (sub_le_iff_le_add.mp (comp.trans (le_abs_self _))) ?_
@@ -296,26 +302,28 @@ private def losses (q : ℕ) (D : V → V → Prop) [DecidableRel D] (x : V → 
 private lemma failing_block (hq : 3 ≤ q) (hf : IsQFree D q)
     (hn : ∀ i j, i ≠ j → ¬ D i j → ¬ D j i → 0 ≤ x i * x j)
     (hl : l ^ 2 + 1 ≤ (q : ℝ) * l)
-    (bad : normUsqShift q D x (l * ∑ i, x i) < 0) :
+    (dir : t = 0 ∨ ∃ i, 0 < x i * t)
+    (bad : normUsqShift q D x t +
+      (t - l * ∑ i, x i) ^ 2 / (l * ((q : ℝ) - l)) < 0) :
     ∃ c ∈ classes D x,
-      losses q D x (block D x c) (max (shift q l D x c) 0) + mass D x c ^ 2 <
-      (∑ i ∈ block D x c, x i ^ 2) + max (shift q l D x c) 0 ^ 2 := by
-  have energy : (∑ i, residual q l D x i ^ 2) + (∑ i, x i) ^ 2 <
-      (∑ i, x i ^ 2) + (l * ∑ i, x i) ^ 2 := by
+      losses q D x (block D x c) (max (shift q t D x c) 0) + mass D x c ^ 2 <
+      (∑ i ∈ block D x c, x i ^ 2) + max (shift q t D x c) 0 ^ 2 := by
+  have energy : (∑ i, residual q t D x i ^ 2) + (∑ i, x i) ^ 2 +
+      (t - l * ∑ i, x i) ^ 2 / (l * ((q : ℝ) - l)) < (∑ i, x i ^ 2) + t ^ 2 := by
     unfold normUsqShift at bad
     unfold residual
     linarith only [bad]
-  have live_le : (∑ i ∈ live x, residual q l D x i ^ 2) ≤ ∑ i, residual q l D x i ^ 2 :=
+  have live_le : (∑ i ∈ live x, residual q t D x i ^ 2) ≤ ∑ i, residual q t D x i ^ 2 :=
     sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun _ _ _ => sq_nonneg _)
-  have step : (∑ c ∈ classes D x, losses q D x (block D x c) (max (shift q l D x c) 0)) ≤
-      ∑ i ∈ live x, residual q l D x i ^ 2 := by
+  have step : (∑ c ∈ classes D x, losses q D x (block D x c) (max (shift q t D x c) 0)) ≤
+      ∑ i ∈ live x, residual q t D x i ^ 2 := by
     rw [← grouped D x]
     exact sum_le_sum fun _ _ => sum_le_sum fun _ hi => compare_row hq hf hn hi
   apply exists_lt_of_sum_lt
   rw [sum_add_distrib, sum_add_distrib, grouped, restrict x _ (by
     intro i hi
     simp [hi])]
-  linarith only [step, live_le, energy, quotient hq hf hn hl]
+  linarith only [step, live_le, energy, quotient hq hf hn hl dir]
 
 omit [Fintype V] in
 private lemma shift_pos {S : Finset V} {t : ℝ}
@@ -358,18 +366,20 @@ private lemma induced {S : Finset V} {t : ℝ}
   unfold losses at h
   linarith only [h]
 
-/-- A signed failure at an admissible shift yields a positive clipped failure on
+/-- A signed failure after the shift penalty yields a positive clipped failure on
 one induced subgraph. Every price there is the absolute value of its original
 price, and the original prices on that subgraph have a common strict sign. -/
-theorem exists_window_failure (hq : 3 ≤ q) (hf : IsQFree D q)
+theorem exists_penalized_failure (hq : 3 ≤ q) (hf : IsQFree D q)
     (hn : ∀ i j, i ≠ j → ¬ D i j → ¬ D j i → 0 ≤ x i * x j)
     (hl : l ^ 2 + 1 ≤ (q : ℝ) * l)
-    (bad : normUsqShift q D x (l * ∑ i, x i) < 0) :
+    (dir : t = 0 ∨ ∃ i, 0 < x i * t)
+    (bad : normUsqShift q D x t +
+      (t - l * ∑ i, x i) ^ 2 / (l * ((q : ℝ) - l)) < 0) :
     ∃ S : Finset V, 2 ≤ S.card ∧
       ((∀ i ∈ S, 0 < x i) ∨ (∀ i ∈ S, x i < 0)) ∧
       ∃ t : ℝ, 0 < t ∧
         normUsqShiftPos (q : ℝ) (fun i j : S => D i j) (fun i => |x i|) t < 0 := by
-  obtain ⟨c, hc, h⟩ := failing_block hq hf hn hl bad
+  obtain ⟨c, hc, h⟩ := failing_block hq hf hn hl dir bad
   have ht := shift_pos h (le_max_right _ _)
   obtain ⟨i, hi, hi'⟩ := mem_image.mp hc
   have hs : (block D x c).Nonempty := ⟨i, mem_filter.mpr ⟨hi, hi'⟩⟩
@@ -389,6 +399,30 @@ theorem exists_window_failure (hq : 3 ≤ q) (hf : IsQFree D q)
   · have test := eq j hj
     norm_num [side, e, lt] at test
   exact gt
+
+/-- A signed failure at an admissible shift yields a positive clipped failure on
+one induced subgraph. Every price there is the absolute value of its original
+price, and the original prices on that subgraph have a common strict sign. -/
+theorem exists_window_failure (hq : 3 ≤ q) (hf : IsQFree D q)
+    (hn : ∀ i j, i ≠ j → ¬ D i j → ¬ D j i → 0 ≤ x i * x j)
+    (hl : l ^ 2 + 1 ≤ (q : ℝ) * l)
+    (bad : normUsqShift q D x (l * ∑ i, x i) < 0) :
+    ∃ S : Finset V, 2 ≤ S.card ∧
+      ((∀ i ∈ S, 0 < x i) ∨ (∀ i ∈ S, x i < 0)) ∧
+      ∃ t : ℝ, 0 < t ∧
+        normUsqShiftPos (q : ℝ) (fun i j : S => D i j) (fun i => |x i|) t < 0 := by
+  have dir : l * (∑ i, x i) = 0 ∨ ∃ i, 0 < x i * (l * ∑ j, x j) := by
+    by_cases h : ∑ i, x i = 0
+    · exact .inl (by rw [h, mul_zero])
+    right
+    have lp : 0 < l := by
+      by_contra! neg
+      linarith only [hl, mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg q) neg, sq_nonneg l]
+    by_contra! no
+    have e := sum_nonpos (s := univ) fun i _ => no i
+    rw [← sum_mul, mul_left_comm, ← sq] at e
+    exact (mul_pos lp (sq_pos_of_ne_zero h)).not_ge e
+  exact exists_penalized_failure hq hf hn hl dir (by simpa using bad)
 
 /-- At the fixed slice the shift equals the signed total. -/
 theorem exists_clipped_failure (hq : 3 ≤ q) (hf : IsQFree D q)
