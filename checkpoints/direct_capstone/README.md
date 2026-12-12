@@ -81,6 +81,8 @@ At cutoff three, [the square count](SquareFamily.md) forces more than $17nr^3/16
 
 [Two positive laws](Contact.md) shows that a least prime exception must have strictly positive expanding laws in both directions with simultaneous cut inequalities. A factor-two charge on missing two-step routes eliminates all interior gaps in an interval quotient of the reverse support. [ContactPrimitive](DirectCH/ContactPrimitive.lean) uses recursive lifting to exclude even one zero coordinate of the reverse law.
 
+[Forced balance](ContactBalance.md) proves that the two laws coincide. Simultaneous arc deletion gives equal incoming, outgoing and missing mass at every vertex. [ContactSinks](DirectCH/ContactSinks.lean) then forces the tight interval whenever the graph contains a cycle of local sink choices.
+
 [One expanding probability](ExpandingProbability.md) gives $p(S)\le p(N^-(S)\setminus S)$ simultaneously for all subsets of every incoming neighborhood of an oriented graph. At a first shifted failure with essential arcs at cutoff three, the same distribution sees more than a third of every nonzero mixture of forward and reverse weak loads on a vertex and its nonneighbors, in expectation.
 
 [`literal_CH3_of_total_deficit`](DirectCH/SeymourReach.lean) proves the literal ceiling bound for every positive degree when \(n\le 3r\) and

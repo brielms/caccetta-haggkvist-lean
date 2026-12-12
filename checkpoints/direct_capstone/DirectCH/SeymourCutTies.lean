@@ -38,15 +38,15 @@ lemma mass (hf : IsQFree D 3) (p : V → ℝ) (i : V) :
 
 /-- Use positivity of p to force equality in every row of the second
 law, including rows outside its support. -/
-theorem weak_coupled [Nonempty V] (hf : IsQFree D 3) (pos : ∀ i, 0 < p i)
+theorem coupled_of_support (hf : IsQFree D 3) (pos : ∀ i, 0 < p i)
     (total : ∑ i, p i = 1)
-    (left : ∀ i, (∑ j ∈ holes D i, p j) ≤ ∑ j ∈ inN D i, p j) :
-    ∃ w, Coupled D p w := by
+    (left : ∀ i, (∑ j ∈ holes D i, p j) ≤ ∑ j ∈ inN D i, p j)
+    (nn : ∀ i, 0 ≤ w i) (unit : ∑ i, w i = 1) (supp : Supports (revAdj D) p w) :
+    Coupled D p w := by
   have base : Base (revAdj D) p := by
     intro i
     rw [show holes (revAdj D) i = holes D i by ext j; simp [holes, revAdj, and_comm]]
     exact left i
-  obtain ⟨w, nn, unit, supp⟩ := supporting (isQFree_revAdj hf) pos base
   have ex := supp.expanding (isQFree_revAdj hf) pos base
   have q (i) := (ex.dual (isQFree_revAdj hf) nn unit).slack i
   have col (j : V) : (∑ i, p i * score D i j) =
@@ -69,7 +69,7 @@ theorem weak_coupled [Nonempty V] (hf : IsQFree D 3) (pos : ∀ i, 0 < p i)
   have upper (i) (_ : i ∈ univ) := mul_nonpos_of_nonneg_of_nonpos (pos i).le (nonpos i)
   have lower (j) (_ : j ∈ univ) := mul_nonneg (sub_nonneg.mpr (left j)) (nn j)
   have zero := le_antisymm (sum_nonpos upper) (eq.symm ▸ sum_nonneg lower)
-  refine ⟨w, hf, pos, total, nn, unit, left, ?_, ?_, ex, supp⟩
+  refine ⟨hf, pos, total, nn, unit, left, ?_, ?_, ex, supp⟩
   · intro j hj
     have h := (sum_eq_zero_iff_of_nonneg lower).mp (eq.symm.trans zero) j (mem_univ j)
     exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_right hj.ne')
@@ -78,6 +78,17 @@ theorem weak_coupled [Nonempty V] (hf : IsQFree D 3) (pos : ∀ i, 0 < p i)
   have e := (mul_eq_zero.mp le).resolve_left (pos i).ne'
   rw [score_load] at e
   linarith only [mass hf w i, e]
+
+theorem weak_coupled [Nonempty V] (hf : IsQFree D 3) (pos : ∀ i, 0 < p i)
+    (total : ∑ i, p i = 1)
+    (left : ∀ i, (∑ j ∈ holes D i, p j) ≤ ∑ j ∈ inN D i, p j) :
+    ∃ w, Coupled D p w := by
+  have base : Base (revAdj D) p := by
+    intro i
+    rw [show holes (revAdj D) i = holes D i by ext j; simp [holes, revAdj, and_comm]]
+    exact left i
+  obtain ⟨w, nn, unit, supp⟩ := supporting (isQFree_revAdj hf) pos base
+  exact ⟨w, coupled_of_support hf pos total left nn unit supp⟩
 
 theorem coupled [Nonempty V] (hf : IsQFree D 3) (pos : ∀ i, 0 < p i)
     (total : ∑ i, p i = 1)

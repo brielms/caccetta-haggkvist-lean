@@ -55,46 +55,63 @@ private lemma block_sum [DecidableEq J] (S : Finset (V ⊕ J)) (z : V ⊕ J → 
   rw [whole, Fintype.sum_sum_type]
   simp only [left, right, sum_filter]
 
-private lemma scale [Nonempty J] (X L : J → Finset V) (valid : ∀ a, Cut D w (X a) (L a))
-    (y : J → ℝ) (pos : ∀ a, 0 < y a) :
-    ∃ t : ℝ, 0 < t ∧ ∀ a, (∑ i ∈ exits D (X a), t * w i) + ∑ b, y b <
-      ∑ i ∈ X a, t * w i := by
-  let gap (a : J) := (∑ i ∈ X a, w i) - ∑ i ∈ exits D (X a), w i
-  obtain ⟨b, _, best⟩ := exists_min_image univ gap univ_nonempty
-  have g : 0 < gap b := sub_pos.mpr (valid b).heavy
-  let h := ∑ b, y b
-  have hp : 0 < h := sum_pos (fun k _ => pos k) univ_nonempty
-  let t := h / gap b + 1
+omit [Fintype V] [DecidableEq V] in
+private lemma scale {K : Type*} [Fintype K] [Nonempty K]
+    (X Y : K → Finset V) (gap : ∀ a, (∑ i ∈ Y a, w i) < ∑ i ∈ X a, w i)
+    (h : ℝ) (hp : 0 < h) :
+    ∃ t : ℝ, 0 < t ∧ ∀ a, (∑ i ∈ Y a, t * w i) + h < ∑ i ∈ X a, t * w i := by
+  let v (a : K) := (∑ i ∈ X a, w i) - ∑ i ∈ Y a, w i
+  obtain ⟨b, _, best⟩ := exists_min_image univ v univ_nonempty
+  have g : 0 < v b := sub_pos.mpr (gap b)
+  let t := h / v b + 1
   have gt : 0 < t := add_pos (div_pos hp g) one_pos
   refine ⟨t, gt, fun a => ?_⟩
-  have eq : t * gap b = h + gap b := by
+  have eq : t * v b = h + v b := by
     unfold t
     rw [add_mul, div_mul_cancel₀ _ g.ne', one_mul]
   have less := mul_le_mul_of_nonneg_left (best a (mem_univ _)) gt.le
   rw [eq] at less
-  have pay : h < t * gap a := (lt_add_of_pos_right h g).trans_le less
-  unfold gap at pay
+  have pay : h < t * v a := (lt_add_of_pos_right h g).trans_le less
+  unfold v at pay
   rw [mul_sub] at pay
   rw [← mul_sum, ← mul_sum]
-  change _ + h < _
   linarith only [pay]
 
+variable {G : V → V → Prop} [DecidableRel G] {A : Finset V}
+
+/-- Keep the original cut tests, even when some rows are forbidden
+to carry any of the minimizing probability. Each excluded row has a
+strict surplus in G, measured using its actual second neighbors. -/
+structure Restricted (D G : V → V → Prop) [DecidableRel G] (w : V → ℝ)
+    (A : Finset V) : Prop where
+  sub : ∀ i j, G i j → D i j
+  keep : ∀ i ∈ A, ∀ j, D i j → G i j
+  strict : ∀ i ∉ A, (∑ j ∈ exits G (outN G i), w j) < ∑ j ∈ outN G i, w j
+
 private lemma family [Nonempty V] [Nonempty J] (hf : IsQFree D 3) (positive : ∀ i, 0 < w i)
-    (base : Base D w) (X L : J → Finset V) (valid : ∀ a, Cut D w (X a) (L a))
+    (base : Base D w) (Q : Restricted D G w A)
+    (X L : J → Finset V) (valid : ∀ a, Cut D w (X a) (L a))
     (y : J → ℝ) (pos : ∀ a, 0 < y a) :
-    ∃ i, 0 ≤ ∑ a, payoff D i (L a) * y a := by
+    ∃ i : A, 0 ≤ ∑ a, payoff D i (L a) * y a := by
   classical
-  obtain ⟨t, gt, paid⟩ := scale X L valid y pos
-  let R := aux D X L
+  let X' : J ⊕ {i // i ∉ A} → Finset V := Sum.elim X fun i => outN G i
+  let Y' : J ⊕ {i // i ∉ A} → Finset V := Sum.elim (fun a => exits D (X a))
+    (fun i => exits G (outN G i))
+  have gap (a) : (∑ i ∈ Y' a, w i) < ∑ i ∈ X' a, w i := by
+    cases a with
+    | inl j => exact (valid j).heavy
+    | inr i => exact Q.strict i i.property
+  obtain ⟨t, gt, paid⟩ := scale X' Y' gap _ (sum_pos (fun k _ => pos k) univ_nonempty)
+  let R := aux G X (fun a => L a ∩ A)
   have oriented : IsOriented R := by
     constructor
     · rintro (i|a)
-      · exact isQFree_irrefl (by decide) hf i
+      · exact fun e => isQFree_irrefl (by decide) hf i (Q.sub i i e)
       exact id
     rintro (i|a) (j|b) e f
-    · exact isQFree_asym (by decide) hf e f
-    · exact disjoint_left.mp (valid b).dis f e
-    · exact disjoint_left.mp (valid a).dis e f
+    · exact isQFree_asym (by decide) hf (Q.sub i j e) (Q.sub j i f)
+    · exact disjoint_left.mp (valid b).dis f (mem_inter.mp e).1
+    · exact disjoint_left.mp (valid a).dis e (mem_inter.mp f).1
     exact e
   let z : V ⊕ J → ℝ := Sum.elim (fun i => t * w i) y
   have nn (i) := mul_pos gt (positive i)
@@ -102,33 +119,49 @@ private lemma family [Nonempty V] [Nonempty J] (hf : IsQFree D 3) (positive : �
   have split (S) := block_sum S z (fun i => t * w i) y (fun _ => rfl) (fun _ => rfl)
   obtain ⟨i|a, win⟩ := BR.TwoSeymour.weighted_good_real R oriented z good
   · let T := secondNeighbors R (.inl i)
-    have first : univ.filter (fun u : V => Sum.inl u ∈ firstNeighbors R (.inl i)) = outN D i := by
+    have first : univ.filter (fun u : V => Sum.inl u ∈ firstNeighbors R (.inl i)) = outN G i := by
       ext u
       simp [R, aux, mem_outN]
+    rw [split, first, split] at win
+    have hi : i ∈ A := by
+      by_contra off
+      have incl : univ.filter (fun u : V => Sum.inl u ∈ T) ⊆ exits G (outN G i) := by
+        intro u hu
+        obtain ⟨_, no, j|b, h, k⟩ := mem_secondNeighbors.mp (mem_filter.mp hu).2
+        · exact mem_exits.mpr ⟨fun e => no ((mem_outN (adj := G)).mp e), j, mem_outN.mpr h, k⟩
+        exact (off (mem_inter.mp h).2).elim
+      have le := win.trans (add_le_add (sum_le_sum_of_subset_of_nonneg incl
+        (fun j _ _ => (nn j).le)) (sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun j _ _ => (pos j).le)))
+      exact (paid (.inr ⟨i, off⟩)).not_ge ((le_add_of_nonneg_right
+        (sum_nonneg (fun j _ => (pos j).le))).trans le)
+    have same : outN G i = outN D i := by
+      ext j
+      exact mem_outN.trans ((Iff.intro (Q.sub i j) (Q.keep i hi j)).trans mem_outN.symm)
     have other : univ.filter (fun a : J => Sum.inr a ∈ firstNeighbors R (.inl i)) =
         univ.filter (fun a => i ∈ L a) := by
       ext a
-      simp [R, aux]
+      simp [R, aux, hi]
     have prev : univ.filter (fun u : V => Sum.inl u ∈ T) ⊆ holes D i := by
       intro u hu
       obtain ⟨ne, no, j|b, h, k⟩ := mem_secondNeighbors.mp (mem_filter.mp hu).2
-      · exact mem_filter.mpr ⟨mem_univ _, fun e => ne (congrArg Sum.inl e), no,
-          isQFree_no_tri le_rfl hf h k⟩
-      exact mem_filter.mpr ⟨mem_univ _, fun e => ne (congrArg Sum.inl e), no,
-        (valid b).no u k i h⟩
+      · exact mem_filter.mpr ⟨mem_univ _, fun e => ne (congrArg Sum.inl e), no ∘ Q.keep i hi u,
+          isQFree_no_tri le_rfl hf (Q.sub i j h) (Q.sub j u k)⟩
+      exact mem_filter.mpr ⟨mem_univ _, fun e => ne (congrArg Sum.inl e), no ∘ Q.keep i hi u,
+        (valid b).no u k i (mem_inter.mp h).1⟩
     have new : univ.filter (fun a : J => Sum.inr a ∈ T) ⊆
         univ.filter (fun a => i ∈ freshParents D (L a)) := by
       intro a ha
       obtain ⟨_, no, j|b, h, k⟩ := mem_secondNeighbors.mp (mem_filter.mp ha).2
-      · exact mem_filter.mpr ⟨mem_univ _, mem_freshParents.mpr ⟨no, j, k, h⟩⟩
+      · exact mem_filter.mpr ⟨mem_univ _, mem_freshParents.mpr
+          ⟨fun e => no (mem_inter.mpr ⟨e, hi⟩), j, (mem_inter.mp k).1, Q.sub i j h⟩⟩
       exact False.elim k
-    rw [split, first, other, split] at win
+    rw [same, other] at win
     have le := win.trans (add_le_add (sum_le_sum_of_subset_of_nonneg prev
       (fun j _ _ => (nn j).le)) (sum_le_sum_of_subset_of_nonneg new (fun j _ _ => (pos j).le)))
     have pay := mul_le_mul_of_nonneg_left (base i) gt.le
     rw [mul_sum, mul_sum] at pay
     have b := le_of_add_le_add_left (le_trans le (add_le_add_left pay _))
-    refine ⟨i, ?_⟩
+    refine ⟨⟨i, hi⟩, ?_⟩
     simpa only [payoff, sub_mul, sum_sub_distrib, sub_nonneg, ite_mul, one_mul, zero_mul,
       ← sum_filter] using b
   let T := secondNeighbors R (.inr a)
@@ -138,35 +171,39 @@ private lemma family [Nonempty V] [Nonempty J] (hf : IsQFree D 3) (positive : �
   have prev : univ.filter (fun u : V => Sum.inl u ∈ T) ⊆ exits D (X a) := by
     intro u hu
     obtain ⟨_, miss, j|b, e, k⟩ := mem_secondNeighbors.mp (mem_filter.mp hu).2
-    · exact mem_exits.mpr ⟨miss, j, e, k⟩
+    · exact mem_exits.mpr ⟨miss, j, e, Q.sub j u k⟩
     exact False.elim e
   rw [split, ← old, split] at win
   have le := win.trans (add_le_add (sum_le_sum_of_subset_of_nonneg prev (fun j _ _ => (nn j).le))
     (sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun j _ _ => (pos j).le)))
-  exact False.elim ((paid a).not_ge ((le_add_of_nonneg_right
+  exact False.elim ((paid (.inl a)).not_ge ((le_add_of_nonneg_right
     (sum_nonneg (fun j _ => (pos j).le))).trans le))
 
-/-- The same probability works on every allowable cut, even when
-the incoming sets are not contained in any one neighborhood. -/
-theorem supporting [Nonempty V] (hf : IsQFree D 3) (positive : ∀ i, 0 < w i)
-    (base : Base D w) :
-    ∃ p : V → ℝ, (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 ∧ Supports D w p := by
+/-- The cut law may be required to vanish off A. A removed vertex
+cannot be a witness for the auxiliary graph because only vertices
+in A have arcs to the auxiliary copies. -/
+theorem restricted_support [Nonempty V] (hf : IsQFree D 3) (positive : ∀ i, 0 < w i)
+    (base : Base D w) (Q : Restricted D G w A) :
+    ∃ p : V → ℝ, (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 ∧ (∀ i ∉ A, p i = 0) ∧ Supports D w p := by
   classical
-  let A := {a : Finset V × Finset V // Cut D w a.1 a.2}
+  let J := {a : Finset V × Finset V // Cut D w a.1 a.2}
   have witness : Cut D w univ ∅ := by
     refine ⟨disjoint_empty_right _, fun _ _ _ h => (notMem_empty _ h).elim, ?_⟩
     have em : exits D univ = ∅ := by ext i; simp
     rw [em, sum_empty]
     exact sum_pos (fun i _ => positive i) univ_nonempty
-  let _ : Nonempty A := ⟨⟨(univ, ∅), witness⟩⟩
-  let M := fun (i : V) (a : A) => payoff D i a.val.2
-  have test (z : A → ℝ) (nn : ∀ a, 0 ≤ z a) : ∃ i, 0 ≤ ∑ a, M i a * z a := by
+  let _ : Nonempty J := ⟨⟨(univ, ∅), witness⟩⟩
+  obtain ⟨i₀, _⟩ := family hf positive base Q (fun a : J => a.val.1)
+    (fun a => a.val.2) (fun a => a.property) (fun _ => 1) (fun _ => one_pos)
+  let _ : Nonempty A := ⟨i₀⟩
+  let M := fun (i : A) (a : J) => payoff D i a.val.2
+  have test (z : J → ℝ) (nn : ∀ a, 0 ≤ z a) : ∃ i : A, 0 ≤ ∑ a, M i a * z a := by
     let S := univ.filter fun a => 0 < z a
     have zero (a) (no : a ∉ S) : z a = 0 := le_antisymm
       (le_of_not_gt fun h => no (mem_filter.mpr ⟨mem_univ _, h⟩)) (nn a)
     by_cases ne : S.Nonempty
     · let _ : Nonempty S := ne.to_subtype
-      obtain ⟨i, good⟩ := family hf positive base (fun a : S => a.val.val.1)
+      obtain ⟨i, good⟩ := family hf positive base Q (fun a : S => a.val.val.1)
         (fun a => a.val.val.2) (fun a => a.val.property) (fun a => z a)
         (fun a => (mem_filter.mp a.property).2)
       refine ⟨i, ?_⟩
@@ -176,11 +213,32 @@ theorem supporting [Nonempty V] (hf : IsQFree D 3) (positive : ∀ i, 0 < w i)
     have all (a) := zero a (fun h => ne ⟨a, h⟩)
     exact ⟨Classical.arbitrary _, by simp [all]⟩
   obtain ⟨p, nn, total, pay⟩ := (Endpoint.minimax M).mp test
-  refine ⟨p, nn, total, fun X L cut => ?_⟩
+  let q (i : V) := if h : i ∈ A then p ⟨i,h⟩ else 0
+  have eq (i : A) : q i = p i := by simp [q, i.property]
+  have zero (i) (h : i ∉ A) : q i = 0 := by simp [q, h]
+  have mass (u : V → ℝ) : (∑ i, q i * u i) = ∑ i : A, p i * u i := by
+    rw [← sum_subset (subset_univ A) (f := fun i => q i * u i)
+      (fun i _ h => by rw [zero i h, zero_mul]), ← sum_coe_sort]
+    simp only [eq]
+  refine ⟨q, fun i => ?_, ?_, zero, fun X L cut => ?_⟩
+  · unfold q
+    split <;> first | exact nn _ | exact le_rfl
+  · simpa only [mul_one] using (mass (fun _ => 1)).trans (by simpa only [mul_one] using total)
   have le := pay ⟨(X,L),cut⟩
-  change 0 ≤ ∑ i, p i * payoff D i L at le
+  change 0 ≤ ∑ i : A, p i * payoff D i L at le
+  rw [← mass (fun i => payoff D i L)] at le
   simp only [payoff, mul_sub, sum_sub_distrib, mul_ite, mul_one, mul_zero, sub_nonneg] at le
   simpa only [sum_ite_mem, univ_inter] using le
+
+/-- The same probability works on every allowable cut, even when
+the incoming sets are not contained in any one neighborhood. -/
+theorem supporting [Nonempty V] (hf : IsQFree D 3) (positive : ∀ i, 0 < w i)
+    (base : Base D w) :
+    ∃ p : V → ℝ, (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 ∧ Supports D w p := by
+  have Q : Restricted D D w univ :=
+    ⟨fun _ _ e => e, fun _ _ _ e => e, fun i h => (h (mem_univ i)).elim⟩
+  obtain ⟨p, nn, total, _, supp⟩ := restricted_support hf positive base Q
+  exact ⟨p, nn, total, supp⟩
 
 /-- On an ordinary incoming neighborhood, the closed outgoing row
 at its head supplies the strict forward inequality. -/
