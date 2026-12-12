@@ -79,6 +79,8 @@ At cutoff three, [the square count](SquareFamily.md) forces more than $17nr^3/16
 
 [The prime reduction](TiedNested.md#what-a-general-failure-would-give) shows that a failure under the degree bounds alone would force a prime 3-free graph with a positive, exactly balanced expanding law and no tight interval labelling. [TiedQuotient](DirectCH/TiedQuotient.lean) proves preservation of equality and expansion on passing to the quotient. The classification of these prime graphs remains open.
 
+[Two positive laws](Contact.md) shows that a least prime exception must have strictly positive expanding laws in both directions with simultaneous cut inequalities. A factor-two charge on missing two-step routes eliminates all interior gaps in an interval quotient of the reverse support. [ContactPrimitive](DirectCH/ContactPrimitive.lean) uses recursive lifting to exclude even one zero coordinate of the reverse law.
+
 [One expanding probability](ExpandingProbability.md) gives $p(S)\le p(N^-(S)\setminus S)$ simultaneously for all subsets of every incoming neighborhood of an oriented graph. At a first shifted failure with essential arcs at cutoff three, the same distribution sees more than a third of every nonzero mixture of forward and reverse weak loads on a vertex and its nonneighbors, in expectation.
 
 [`literal_CH3_of_total_deficit`](DirectCH/SeymourReach.lean) proves the literal ceiling bound for every positive degree when \(n\le 3r\) and

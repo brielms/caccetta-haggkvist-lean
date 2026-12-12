@@ -48,16 +48,17 @@ private lemma edge {i j} (hi : i ∈ active p) (hj : j ∈ active p)
     (e : step (c i) (c j)) (M : ActiveInterval D p c) : D i j :=
   (M.join i hi j hj (distinct (Interval.free d) e)).mpr e
 
-include C in
+omit [Fintype V] in
 /-- Weighted Seymour on the reversed induced subgraph. -/
-lemma reverse_inside (S : Finset V) (ne : S.Nonempty) (sub : S ⊆ active p) :
+lemma reverse_witness (hf : IsQFree D 3) (S : Finset V) (ne : S.Nonempty)
+    (pos : ∀ i ∈ S, 0 < p i) :
     ∃ i ∈ S, ∑ x ∈ parents D S i, p x ≤ ∑ x ∈ missing D S i, p x := by
   classical
   let R := fun i j : S => D j i
   let _ : Nonempty S := ne.to_subtype
-  have ori : IsOriented R := ⟨fun _ => no_self C.free _, fun e h => asym C.free h e⟩
+  have ori : IsOriented R := ⟨fun _ => no_self hf _, fun e h => asym hf h e⟩
   obtain ⟨i, small⟩ := BR.TwoSeymour.weighted_good_real R ori (fun j => p j)
-    fun j => mem_active.mp (sub j.property)
+    fun j => pos j j.property
   have a : ∑ j ∈ firstNeighbors R i, p j = ∑ x ∈ parents D S i, p x := by
     refine sum_bij (fun j _ => j.val) ?_ ?_ ?_ (fun _ _ => rfl)
     · exact fun j hj => mem_parents.mpr ⟨j.property, (mem_firstNeighbors (r := R)).mp hj⟩
@@ -70,7 +71,7 @@ lemma reverse_inside (S : Finset V) (ne : S.Nonempty) (sub : S ⊆ active p) :
     obtain ⟨ne, miss, k, a, b⟩ := mem_secondNeighbors.mp hj
     refine mem_filter.mpr ⟨mem_univ _, mem_missing.mpr ⟨j.property, fun e => ne (Subtype.ext e),
       miss, ?_⟩⟩
-    exact C.no_triangle b a
+    exact isQFree_no_tri le_rfl hf b a
   have e : (∑ j ∈ univ.filter (fun j : S => j.val ∈ missing D S i), p j) =
       ∑ x ∈ missing D S i, p x := by
     refine sum_bij (fun j _ => j.val) (fun _ hj => (mem_filter.mp hj).2)
@@ -78,7 +79,12 @@ lemma reverse_inside (S : Finset V) (ne : S.Nonempty) (sub : S ⊆ active p) :
     exact fun x hx => ⟨⟨x, (mem_missing.mp hx).1⟩, mem_filter.mpr ⟨mem_univ _, hx⟩, rfl⟩
   refine ⟨i, i.property, ?_⟩
   rw [← a, ← e]
-  exact small.trans (sum_le_sum_of_subset_of_nonneg b (fun _ _ _ => C.dual.nn _))
+  exact small.trans (sum_le_sum_of_subset_of_nonneg b (fun j _ _ => (pos j j.property).le))
+
+include C in
+lemma reverse_inside (S : Finset V) (ne : S.Nonempty) (sub : S ⊆ active p) :
+    ∃ i ∈ S, ∑ x ∈ parents D S i, p x ≤ ∑ x ∈ missing D S i, p x :=
+  reverse_witness C.free S ne fun _ h => mem_active.mp (sub h)
 
 include C M
 

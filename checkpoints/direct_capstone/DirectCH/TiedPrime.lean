@@ -130,8 +130,9 @@ theorem strong : StronglyConnected G := by
 
 end Representation
 
+omit [DecidableEq V] [DecidableRel D] in
 /-- Choose a smallest quotient, with at least two vertices. -/
-theorem Data.prime_quotient (C : Data D r p) :
+theorem prime_representation (hf : IsQFree D 3) (many : 2 ≤ (active p).card) :
     ∃ (U : Type u) (_ : Fintype U) (_ : DecidableEq U) (G : U → U → Prop)
       (_ : DecidableRel G) (c : V → U), Representation D p G c ∧ Prime G := by
   classical
@@ -140,17 +141,13 @@ theorem Data.prime_quotient (C : Data D r p) :
       Representation D p G c ∧ Fintype.card U = m
   have ex : ∃ m, feasible m := by
     let S := active p
-    obtain ⟨i, hi⟩ := C.nonempty
+    obtain ⟨i, hi⟩ := card_pos.mp (lt_of_lt_of_le (by decide) many)
     let f (j : V) : S := if h : j ∈ S then ⟨j,h⟩ else ⟨i,hi⟩
     have onS (j : V) (hj : j ∈ S) : (f j).val = j := by simp [f, hj]
     refine ⟨_, S, inferInstance, inferInstance, fun a b : S => D a b,
-      inferInstance, f, ⟨?_, isQFree_subtype C.free (fun i => i ∈ S), ?_, ?_⟩, rfl⟩
-    · obtain ⟨j, hj⟩ := C.in_nonempty hi
-      obtain ⟨sj, ji⟩ := mem_parents.mp hj
-      have le := card_le_card (show ({j,i} : Finset V) ⊆ S from
-        insert_subset sj (singleton_subset_iff.mpr hi))
-      rw [card_pair (distinct C.free ji)] at le
-      rwa [Fintype.card_coe]
+      inferInstance, f, ⟨?_, isQFree_subtype hf (fun i => i ∈ S), ?_, ?_⟩, rfl⟩
+    · rw [Fintype.card_coe]
+      exact many
     · exact fun a => ⟨a, a.property, Subtype.ext (onS _ a.property)⟩
     intro a ha b hb _
     rw [onS a ha, onS b hb]
@@ -159,6 +156,15 @@ theorem Data.prime_quotient (C : Data D r p) :
   obtain ⟨R, f, lt, smaller⟩ := rep.collapse S large small a ha out inc
   exact Nat.find_min ex (lt.trans_eq card)
     ⟨R, inferInstance, inferInstance, fun i j : R => G i j, inferInstance, f, smaller, rfl⟩
+
+theorem Data.prime_quotient (C : Data D r p) :
+    ∃ (U : Type u) (_ : Fintype U) (_ : DecidableEq U) (G : U → U → Prop)
+      (_ : DecidableRel G) (c : V → U), Representation D p G c ∧ Prime G := by
+  apply prime_representation C.free
+  obtain ⟨i, hi⟩ := C.nonempty
+  obtain ⟨j, hj⟩ := C.in_nonempty hi
+  obtain ⟨sj, ji⟩ := mem_parents.mp hj
+  exact one_lt_card.mpr ⟨j, sj, i, hi, distinct C.free ji⟩
 
 end
 end LeanCH.DirectCapstone.TiedNeighborhoods

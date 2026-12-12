@@ -28,7 +28,7 @@ structure IntervalOn (D : V → V → Prop) (T : Finset V) (c : V → Label d) :
 namespace IntervalOn
 open ActiveInterval
 
-private lemma constant (hd : 0 < d) (f : Label d → ℝ)
+lemma window_constant (hd : 0 < d) (f : Label d → ℝ)
     (mono : ∀ a, f (start a) ≤ f a) (a b) : f a = f b := by
   have one (x) : f (x + 1) ≤ f x := by
     rw [← three_starts hd]
@@ -75,8 +75,8 @@ theorem equal_mass (a b : Label d) :
     by_cases k : step h (c i) <;> simp [e, g, k, Far]
   have aa := total a
   have bb := total b
-  linarith only [aa, bb, constant hd f mono a b, constant hd f mono (start a) (start b),
-    constant hd f mono (start (start a)) (start (start b))]
+  linarith only [aa, bb, window_constant hd f mono a b, window_constant hd f mono (start a) (start b),
+    window_constant hd f mono (start (start a)) (start (start b))]
 
 theorem on_active : ActiveInterval D p c := by
   refine ⟨fun a => ?_, fun i hi j hj => M.join i (sub hi) j (sub hj)⟩
