@@ -18,7 +18,7 @@ variable {V : Type u} [Fintype V] [DecidableEq V] {D : V → V → Prop} [Decida
     {U : Type v} [Fintype U] [DecidableEq U] {G : U → U → Prop} [DecidableRel G] {g : V → U}
 
 omit [DecidableEq V] in
-private lemma transpose (p w : V → ℝ) :
+lemma transpose_load (p w : V → ℝ) :
     (∑ i, p i * (w i + 3 * outgoing D w i)) = ∑ i, w i * (p i + 3 * incoming D p i) := by
   simp only [outgoing, incoming, outN, inN, sum_filter, mul_sum, mul_add, sum_add_distrib]
   congr 1
@@ -33,7 +33,7 @@ theorem small_row [Nonempty V] (hf : IsQFree D 3) (pos : ∀ i, 0 < w i) (base :
   obtain ⟨q, qp, qu, law⟩ := shifted_certificate hf pos base
   by_contra! bad
   have le : (∑ i, q i * (z i + 3 * outgoing D z i)) ≤ ∑ i, z i := by
-    rw [transpose]
+    rw [transpose_load]
     exact sum_le_sum fun i _ => mul_le_of_le_one_right (nn i) (law i).1
   obtain ⟨i, hi, ne⟩ := exists_ne_zero_of_sum_ne_zero (qu.trans_ne one_ne_zero)
   have lt : (∑ i, q i * ∑ j, z j) < ∑ i, q i * (z i + 3 * outgoing D z i) :=
@@ -42,33 +42,41 @@ theorem small_row [Nonempty V] (hf : IsQFree D 3) (pos : ∀ i, 0 < w i) (base :
   rw [← sum_mul, qu, one_mul] at lt
   exact lt.not_ge le
 
+omit [DecidableEq V] in
 /-- At equality in the shifted test on strictly positive prices,
 all coordinates of the certificate are positive. -/
-theorem everywhere [Nonempty V] (hf : IsQFree D 3) (pos : ∀ i, 0 < w i) (base : Base D w)
-    (z : V → ℝ) (zp : ∀ i, 0 < z i)
-    (fit : ∀ i, (∑ j, z j) ≤ z i + 3 * outgoing D z i) :
-    ∀ i, z i + 3 * outgoing D z i = ∑ j, z j := by
-  obtain ⟨q, qp, qu, law⟩ := shifted_certificate hf pos base
+theorem paired_equality {q z : V → ℝ} (qp : ∀ i, 0 ≤ q i) (qu : ∑ i, q i = 1)
+    (law : ∀ i, q i + 3 * incoming D q i ≤ 1 ∧ (q i + 3 * incoming D q i = 1 ↔ 0 < q i))
+    (zp : ∀ i, 0 < z i) (fit : ∀ i, (∑ j, z j) ≤ z i + 3 * outgoing D z i) :
+    (∀ i, 0 < q i) ∧ ∀ i, z i + 3 * outgoing D z i = ∑ j, z j := by
   have lo : (∑ j, z j) ≤ ∑ i, q i * (z i + 3 * outgoing D z i) := by
     have le := sum_le_sum (s := univ) fun i _ => mul_le_mul_of_nonneg_left (fit i) (qp i)
     rwa [← sum_mul, qu, one_mul] at le
   have hi : (∑ i, q i * (z i + 3 * outgoing D z i)) ≤ ∑ j, z j := by
-    rw [transpose]
+    rw [transpose_load]
     exact sum_le_sum fun i _ => mul_le_of_le_one_right (zp i).le (law i).1
   have eq := le_antisymm hi lo
   have posq (i) : 0 < q i := by
     apply (law i).2.mp
     by_contra no
     have h := (law i).1.lt_of_ne no
-    rw [transpose] at eq
+    rw [transpose_load] at eq
     exact (sum_lt_sum (s := univ) (fun j _ => mul_le_of_le_one_right (zp j).le (law j).1)
       ⟨i, mem_univ i, mul_lt_of_lt_one_right (zp i) h⟩).ne eq
+  refine ⟨posq, ?_⟩
   intro i
   refine le_antisymm (le_of_not_gt fun gt => ?_) (fit i)
   have h := sum_lt_sum (s := univ) (fun j _ => mul_le_mul_of_nonneg_left (fit j) (qp j))
     ⟨i, mem_univ i, mul_lt_mul_of_pos_left gt (posq i)⟩
   rw [← sum_mul, qu, one_mul, eq] at h
   exact lt_irrefl _ h
+
+theorem everywhere [Nonempty V] (hf : IsQFree D 3) (pos : ∀ i, 0 < w i) (base : Base D w)
+    (z : V → ℝ) (zp : ∀ i, 0 < z i)
+    (fit : ∀ i, (∑ j, z j) ≤ z i + 3 * outgoing D z i) :
+    ∀ i, z i + 3 * outgoing D z i = ∑ j, z j := by
+  obtain ⟨q, qp, qu, law⟩ := shifted_certificate hf pos base
+  exact (paired_equality qp qu law zp fit).2
 
 end
 end LeanCH.DirectCapstone.Contact

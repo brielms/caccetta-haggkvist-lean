@@ -22,7 +22,7 @@ variable {V : Type u} [Fintype V] [DecidableEq V] {D : V → V → Prop} [Decida
 variable {d : ℕ} {c : V → Label d} {R : Finset V} {m : ℝ} {a : Label d} {x : V}
 
 omit [Fintype V] [DecidableEq V] in
-private lemma outgoing_part (L : Level D w S c m) (A : Assigned D S c x a) :
+lemma outgoing_part (L : Level D w S c m) (A : Assigned D S c x a) :
     (∑ i ∈ children D S x, w i) =
       (∑ i ∈ children D (cell S c a) x, w i) + d * m := by
   rw [← L.offset_mass a 1 d (by omega)]
@@ -81,11 +81,9 @@ theorem coupled_cap (C : Coupled D p w) (x : V) :
   rwa [eq, show children D (active w) x = active w ∩ outN D x by ext; simp [mem_outN],
     restrict_weight C.nn] at h
 
-/-- No normalization is required of the input prices. -/
-theorem shifted_certificate [Nonempty V] (hf : IsQFree D 3)
+theorem coupled_reverse [Nonempty V] (hf : IsQFree D 3)
     (pos : ∀ i, 0 < w i) (base : Base D w) :
-    ∃ p : V → ℝ, (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 ∧
-      ∀ i, p i + 3 * incoming D p i ≤ 1 ∧ (p i + 3 * incoming D p i = 1 ↔ 0 < p i) := by
+    ∃ p q, Coupled (revAdj D) p q := by
   let M := ∑ i, w i
   have gt : 0 < M := sum_pos (fun i _ => pos i) univ_nonempty
   let z (i : V) := w i / M
@@ -97,6 +95,14 @@ theorem shifted_certificate [Nonempty V] (hf : IsQFree D 3)
     simp only [z, ← sum_div]
     exact div_le_div_of_nonneg_right (base i) gt.le
   obtain ⟨q, C⟩ := weak_coupled (isQFree_revAdj hf) (fun i => div_pos (pos i) gt) unit b
+  exact ⟨z, q, C⟩
+
+/-- No normalization is required of the input prices. -/
+theorem shifted_certificate [Nonempty V] (hf : IsQFree D 3)
+    (pos : ∀ i, 0 < w i) (base : Base D w) :
+    ∃ p : V → ℝ, (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 ∧
+      ∀ i, p i + 3 * incoming D p i ≤ 1 ∧ (p i + 3 * incoming D p i = 1 ↔ 0 < p i) := by
+  obtain ⟨_, q, C⟩ := coupled_reverse hf pos base
   exact ⟨q, C.nn, C.unit, coupled_cap C⟩
 
 end

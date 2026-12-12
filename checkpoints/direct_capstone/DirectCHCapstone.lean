@@ -115,6 +115,10 @@ import checkpoints.direct_capstone.DirectCH.SeymourSetCuts
 import checkpoints.direct_capstone.DirectCH.ContactClosure
 import checkpoints.direct_capstone.DirectCH.ContactCertificate
 import checkpoints.direct_capstone.DirectCH.ContactWeighted
+import checkpoints.direct_capstone.DirectCH.ContactExtremal
+import checkpoints.direct_capstone.DirectCH.ContactReweight
+import checkpoints.direct_capstone.DirectCH.ContactRegular
+import checkpoints.direct_capstone.DirectCH.ContactSaddle
 import checkpoints.direct_capstone.DirectCH.ArcBalls
 import checkpoints.direct_capstone.DirectCH.ArcBoundary
 import checkpoints.direct_capstone.DirectCH.SignedSlice
@@ -256,6 +260,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    The independent price test in `ContactWeighted` gives the full
    shifted bound at three whenever a positive weighting makes each
    outgoing mass at least the corresponding nonneighbor mass.
+   At order 3r + 1, `ContactRegular` classifies the equality cases
+   under the price hypothesis and forces all positive weak prices
+   to be constant. `ContactSaddle` proves that both shifted tests
+   have the same unique optimal distribution.
    `ArcBalls` counts joint successor sets at every cutoff. `ArcBoundary`
    proves the triangle bound when their induced minimum outdegrees
    average at most one, without any lower bound on indegrees.
@@ -5774,6 +5782,138 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_degree_balance' depends on axioms: [
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_degree_balance
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Primitive.shift_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Primitive.shift_unique
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.outgoing_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.outgoing_part
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.coupled_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.coupled_reverse
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.transpose_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.transpose_load
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.paired_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.paired_equality
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Tree.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Tree.scale
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Tree.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Tree.price
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Tree.loads' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Tree.loads
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Tree.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Tree.weak
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.proportional
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.tree_of_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.tree_of_fit
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.tree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.tree_iff
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Tree.reweight_parents' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Tree.reweight_parents
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Tree.reweight' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Tree.reweight
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Tree.of_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Tree.of_base
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.rigidity
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.tree_iff_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.tree_iff_both
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.extremal
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.regular_iff_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.regular_iff_tree
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.saddle_of_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.saddle_of_base
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Saddle.unique_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Saddle.unique_forward
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Saddle.unique_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Saddle.unique_reverse
 
 /--
 info: 'LeanCH.DirectCapstone.ArcBalls.arcSum_add' depends on axioms: [propext, Classical.choice, Quot.sound]

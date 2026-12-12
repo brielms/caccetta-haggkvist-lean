@@ -98,7 +98,7 @@ theorem nonpositive (l : V) (S : Finset V) (sub : S ⊆ holes D l) :
   rwa [P.full_defect, P.balanced, sub_self] at h
 
 omit P in
-private lemma unique {x y : V → ℝ}
+lemma shift_unique {x y : V → ℝ}
     (left : ∀ i, x i + 3 * outgoing D x i = 1)
     (right : ∀ i, y i + 3 * outgoing D y i = 1) : x = y := by
   let B : Matrix V V ℤ := Matrix.of fun i j => if D i j then 1 else 0
@@ -117,7 +117,7 @@ private lemma unique {x y : V → ℝ}
 /-- The two laws coincide. The proof uses invertibility modulo 3 of
 the integer shift, with no irreducibility hypothesis. -/
 theorem same : p = w := by
-  apply unique (D := D) _ P.triple
+  apply shift_unique (D := D) _ P.triple
   intro i
   have h : incoming D p i = outgoing D p i := P.reverse.balanced i
   have eq := P.left.tie i
