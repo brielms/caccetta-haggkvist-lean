@@ -157,6 +157,15 @@ import checkpoints.direct_capstone.DirectCH.SquareBand
 import checkpoints.direct_capstone.DirectCH.SquarePlan
 import checkpoints.direct_capstone.DirectCH.SquareInverse
 import checkpoints.direct_capstone.DirectCH.SquareClose
+import checkpoints.direct_capstone.DirectCH.RankProfile
+import checkpoints.direct_capstone.DirectCH.RankCross
+import checkpoints.direct_capstone.DirectCH.RankArea
+import checkpoints.direct_capstone.DirectCH.RankSlots
+import checkpoints.direct_capstone.DirectCH.RankWalk
+import checkpoints.direct_capstone.DirectCH.RankRepeat
+import checkpoints.direct_capstone.DirectCH.RankMidpoint
+import checkpoints.direct_capstone.DirectCH.RankBlocks
+import checkpoints.direct_capstone.DirectCH.RankLiteral
 import checkpoints.direct_capstone.DirectCH.ArcBalls
 import checkpoints.direct_capstone.DirectCH.ArcBoundary
 import checkpoints.direct_capstone.DirectCH.SignedSlice
@@ -318,6 +327,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `SquarePlan` adds the costs on disjoint distance layers for every
    cutoff. `SquareClose` gives the literal conclusion under a quadratic
    error bound and a separate test on the shifted inverse vectors.
+   `RankMidpoint` bounds the two deviations of the missing counts
+   between cyclic lists in every graph without a return at the given
+   length. `RankLiteral` gives the ceiling bound from upper bounds
+   on exits outside the next list, including the ordered block test.
    `ArcBalls` counts joint successor sets at every cutoff. `ArcBoundary`
    proves the triangle bound when their induced minimum outdegrees
    average at most one, without any lower bound on indegrees.
@@ -6922,6 +6935,252 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_square_error' depends on axioms: [pr
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_square_error
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.grid_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.grid_mem
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.high_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.high_mem
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.low_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.low_mem
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.high_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.high_total
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.low_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.low_total
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.high_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.high_round
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.low_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.low_round
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.Crossing.high_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.Crossing.high_count
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.Crossing.low_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.Crossing.low_count
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.Crossing.plus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.Crossing.plus_bound
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.Crossing.minus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.Crossing.minus_bound
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.area
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.grid_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.grid_count
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.balance
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.Crossing.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.Crossing.score
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.miss_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.miss_cap
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.incoming_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.incoming_cap
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.totals
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.exit_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.exit_below
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.crossing_of_no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.crossing_of_no_return
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.profile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.profile_bound
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.closed_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.closed_walk
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.split_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.split_range
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.quo' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.quo
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.repeat_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.repeat_miss
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.Ceiling.repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.Ceiling.repeat
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.above_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.above_repeat
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.below_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.below_repeat
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.plus_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.plus_scaled
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.minus_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.minus_scaled
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.midpoint
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.midpoint_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.midpoint_walk
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.odd_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.odd_sum
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.above_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.above_block
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.below_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.below_block
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.Blocks.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.Blocks.envelope
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.miss_le_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.miss_le_outside
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.outside_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.outside_walk
+
+/--
+info: 'LeanCH.DirectCapstone.RankPath.block_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankPath.block_walk
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_rank_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_rank_area
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_rank_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_rank_blocks
 
 /--
 info: 'LeanCH.DirectCapstone.ArcBalls.arcSum_add' depends on axioms: [propext, Classical.choice, Quot.sound]

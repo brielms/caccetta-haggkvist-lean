@@ -16,6 +16,8 @@
 
 [Matching positions on closed walks](CycleTransport.md) gives an all-cutoff test. The two marginal errors over all internal separations on $(q+1)$-walks must total at least $2n(1+qr-n)$ in any $q$-free graph of minimum outdegree $r$. [SquareClose](DirectCH/SquareClose.lean) proves the literal bound when a symmetric assignment to opposite arcs of squares has total squared error below $n$ at $n\le3r$.
 
+[Cyclic lists](RankProfiles.md) give a sharp rank inequality for every prescribed walk length. [RankLiteral](DirectCH/RankLiteral.lean) proves literal CH under a bound on exits outside the next list, including cyclic classes assembled from ordered blocks. The lists may overlap.
+
 - The module uses mathlib, `LeanCH.BR.CH.Conjecture`, the vendored OAI second-neighborhood theorem, the finite minimax theorem in `LeanCH.BR.BRFiniteDual`, and the weighted and two-vertex Seymour results in `checkpoints.shen_extension.TiedDual`.
 - **Axioms:** `[propext, Classical.choice, Quot.sound]` (`#guard_msgs`-checked), 0 `sorry`, 0 `native_decide`, CI-strict clean.
 
