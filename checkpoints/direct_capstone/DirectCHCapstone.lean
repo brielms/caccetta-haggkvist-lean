@@ -172,6 +172,12 @@ import checkpoints.direct_capstone.DirectCH.GapPrices
 import checkpoints.direct_capstone.DirectCH.GapLinked
 import checkpoints.direct_capstone.DirectCH.GapFloor
 import checkpoints.direct_capstone.DirectCH.GapLiteral
+import checkpoints.direct_capstone.DirectCH.GapMultiplier
+import checkpoints.direct_capstone.DirectCH.GapAllowance
+import checkpoints.direct_capstone.DirectCH.GapOpposite
+import checkpoints.direct_capstone.DirectCH.GapCap
+import checkpoints.direct_capstone.DirectCH.GapSupport
+import checkpoints.direct_capstone.DirectCH.GapDensity
 import checkpoints.direct_capstone.DirectCH.ArcBalls
 import checkpoints.direct_capstone.DirectCH.ArcBoundary
 import checkpoints.direct_capstone.DirectCH.SignedSlice
@@ -339,6 +345,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    on exits outside the next list, including the ordered block test.
    `GapLiteral` proves a minimum count of nonedges linked by two
    steps and gives weighted and integer cycle tests from this count.
+   `GapDensity` combines the two path estimates at a minimum to
+   bound all ordered nonedges below by 2.384699 times the square
+   of the minimum outdegree and prove a literal arc count test.
    `ArcBalls` counts joint successor sets at every cutoff. `ArcBoundary`
    proves the triangle bound when their induced minimum outdegrees
    average at most one, without any lower bound on indegrees.
@@ -7273,6 +7282,168 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_few_gaps' depends on axioms: [propex
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_few_gaps
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.child_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.child_row
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.gap_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.gap_symm
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.sum_chargeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.sum_chargeAt
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.self_chargeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.self_chargeAt
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.flip_chargeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.flip_chargeAt
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.dual_at_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.dual_at_minimum
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.rev_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.rev_gaps
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.Dual.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.Dual.combined
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.Dual.reverse_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.Dual.reverse_subset
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.Dual.reverse_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.Dual.reverse_cover
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.pair_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.pair_square
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.Dual.total_reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.Dual.total_reversed
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.Dual.gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.Dual.gap_identity
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.Dual.reverse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.Dual.reverse_bound
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.forward_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.forward_bound
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.clears.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.clears.mono
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.Dual.clears_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.Dual.clears_price
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.clears.numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.clears.numeric
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.induced_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.induced_price
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.restrict_or_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.restrict_or_positive
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.price_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.price_nonneg
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.unit_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.unit_cost
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.density
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.weighted_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.weighted_missing
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.missing_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.missing_count
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.density_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.density_order
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_dense_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_dense_arcs
 
 /--
 info: 'LeanCH.DirectCapstone.ArcBalls.arcSum_add' depends on axioms: [propext, Classical.choice, Quot.sound]

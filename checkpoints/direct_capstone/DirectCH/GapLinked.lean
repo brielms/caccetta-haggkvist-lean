@@ -26,7 +26,7 @@ lemma linked_subset (D : V → V → Prop) [DecidableRel D] : linked D ⊆ gaps 
   obtain ⟨ne, x, y⟩ := mem_gaps.mp (second_subset b)
   exact mem_gaps.mpr ⟨ne.symm, y, x⟩
 
-private lemma child_row (hf : IsQFree D 3) (nn : ∀ i, 0 ≤ w i) (ha : 0 ≤ a)
+theorem child_row (hf : IsQFree D 3) (nn : ∀ i, 0 ≤ w i) (ha : 0 ≤ a)
     (lt : a < 1) (sg : 0 ≤ cubic a) (T : Finset V) (ne : T.Nonempty) :
     ∃ j ∈ T, (∑ k ∈ outN D j ∩ T, w k) ≤ a * ((∑ k ∈ T, w k) - w j) := by
   let _ : Nonempty T := ⟨⟨ne.choose, ne.choose_spec⟩⟩

@@ -20,6 +20,8 @@
 
 [Nonedges linked by two steps](LinkedGaps.md) must number more than $328649r^2/342702$ unordered pairs in every 3-free digraph of minimum outdegree $r>0$. [GapLiteral](DirectCH/GapLiteral.lean) gives the exact polynomial bound, a weighted version on any nonempty support and two literal cycle tests.
 
+[Counting all nonedges](GapDensity.md) gives a stronger lower bound of more than $1.1923495r^2$ unordered pairs. [GapDensity](DirectCH/GapDensity.lean) proves it for arbitrary nonnegative weights and gives the literal cycle conclusion when the arc count $m$ satisfies $2m+2.384699r^2\ge n(n-1)$.
+
 - The module uses mathlib, `LeanCH.BR.CH.Conjecture`, the vendored OAI second-neighborhood theorem, the finite minimax theorem in `LeanCH.BR.BRFiniteDual`, and the weighted and two-vertex Seymour results in `checkpoints.shen_extension.TiedDual`.
 - **Axioms:** `[propext, Classical.choice, Quot.sound]` (`#guard_msgs`-checked), 0 `sorry`, 0 `native_decide`, CI-strict clean.
 
