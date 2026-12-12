@@ -18,6 +18,8 @@
 
 [Cyclic lists](RankProfiles.md) give a sharp rank inequality for every prescribed walk length. [RankLiteral](DirectCH/RankLiteral.lean) proves literal CH under a bound on exits outside the next list, including cyclic classes assembled from ordered blocks. The lists may overlap.
 
+[Nonedges linked by two steps](LinkedGaps.md) must number more than $328649r^2/342702$ unordered pairs in every 3-free digraph of minimum outdegree $r>0$. [GapLiteral](DirectCH/GapLiteral.lean) gives the exact polynomial bound, a weighted version on any nonempty support and two literal cycle tests.
+
 - The module uses mathlib, `LeanCH.BR.CH.Conjecture`, the vendored OAI second-neighborhood theorem, the finite minimax theorem in `LeanCH.BR.BRFiniteDual`, and the weighted and two-vertex Seymour results in `checkpoints.shen_extension.TiedDual`.
 - **Axioms:** `[propext, Classical.choice, Quot.sound]` (`#guard_msgs`-checked), 0 `sorry`, 0 `native_decide`, CI-strict clean.
 

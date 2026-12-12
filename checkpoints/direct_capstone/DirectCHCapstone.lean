@@ -166,6 +166,12 @@ import checkpoints.direct_capstone.DirectCH.RankRepeat
 import checkpoints.direct_capstone.DirectCH.RankMidpoint
 import checkpoints.direct_capstone.DirectCH.RankBlocks
 import checkpoints.direct_capstone.DirectCH.RankLiteral
+import checkpoints.direct_capstone.DirectCH.GapMinimum
+import checkpoints.direct_capstone.DirectCH.GapDirection
+import checkpoints.direct_capstone.DirectCH.GapPrices
+import checkpoints.direct_capstone.DirectCH.GapLinked
+import checkpoints.direct_capstone.DirectCH.GapFloor
+import checkpoints.direct_capstone.DirectCH.GapLiteral
 import checkpoints.direct_capstone.DirectCH.ArcBalls
 import checkpoints.direct_capstone.DirectCH.ArcBoundary
 import checkpoints.direct_capstone.DirectCH.SignedSlice
@@ -331,6 +337,8 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
    on exits outside the next list, including the ordered block test.
+   `GapLiteral` proves a minimum count of nonedges linked by two
+   steps and gives weighted and integer cycle tests from this count.
    `ArcBalls` counts joint successor sets at every cutoff. `ArcBoundary`
    proves the triangle bound when their induced minimum outdegrees
    average at most one, without any lower bound on indegrees.
@@ -7181,6 +7189,90 @@ info: 'LeanCH.DirectCapstone.literal_CH_of_rank_blocks' depends on axioms: [prop
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH_of_rank_blocks
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.Feasible.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.Feasible.total
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.Feasible.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.Feasible.cap
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.minimum
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.optimal_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.optimal_direction
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.on_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.on_rows
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.linked_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.linked_sym
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.linked_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.linked_subset
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.row_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.row_cost
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.linked_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.linked_bound
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.gap_bound
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.polynomial
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Cost.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Cost.count
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_weighted_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_weighted_gaps
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_few_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_few_gaps
 
 /--
 info: 'LeanCH.DirectCapstone.ArcBalls.arcSum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
