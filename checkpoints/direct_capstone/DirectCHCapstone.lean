@@ -237,6 +237,7 @@ import checkpoints.direct_capstone.DirectCH.SelectorPacking
 import checkpoints.direct_capstone.DirectCH.SelectorSix
 import checkpoints.direct_capstone.DirectCH.SelectorBlocks
 import checkpoints.direct_capstone.DirectCH.SelectorRadius
+import checkpoints.direct_capstone.DirectCH.FracDomNonedge
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -11077,3 +11078,93 @@ info: 'LeanCH.DirectCapstone.SelectorBlocks.full_radius' depends on axioms: [pro
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.SelectorBlocks.full_radius
+
+/--
+info: 'LeanCH.DirectCapstone.fracDomNonedge_of_deficitFDN' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.fracDomNonedge_of_deficitFDN
+
+/--
+info: 'LeanCH.DirectCapstone.oneVecCH_of_fracDomNonedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.oneVecCH_of_fracDomNonedge
+
+/--
+info: 'LeanCH.DirectCapstone.fracDomNonedge_sharp_of_deficitFDN' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.fracDomNonedge_sharp_of_deficitFDN
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_fracDomNonedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_fracDomNonedge
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_deficitFDN' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_deficitFDN
+
+/--
+info: 'LeanCH.DirectCapstone.deficitFDN_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.deficitFDN_mono
+
+/--
+info: 'LeanCH.DirectCapstone.deficitFDN_oneWayCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.deficitFDN_oneWayCut
+
+/--
+info: 'LeanCH.DirectCapstone.deficitFDN_support_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.deficitFDN_support_mono
+
+/--
+info: 'LeanCH.DirectCapstone.deficitFDN_subst' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.deficitFDN_subst
+
+/--
+info: 'LeanCH.DirectCapstone.deficitFDN_vertex_delete_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.deficitFDN_vertex_delete_cancel
+
+/--
+info: 'LeanCH.DirectCapstone.fracDomNonedge_of_seymourDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.fracDomNonedge_of_seymourDual
+
+/--
+info: 'LeanCH.DirectCapstone.fracDomNonedge_z_equalized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.fracDomNonedge_z_equalized_bound
+
+/--
+info: 'LeanCH.DirectCapstone.weighted_CH3_of_fourFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.weighted_CH3_of_fourFree
+
+/--
+info: 'LeanCH.DirectCapstone.fourFree_oneVecCH_q3_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.fourFree_oneVecCH_q3_sharp
+
+/--
+info: 'LeanCH.DirectCapstone.oneVecCH_q3_of_fourFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.oneVecCH_q3_of_fourFree
