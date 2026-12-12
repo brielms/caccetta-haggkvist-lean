@@ -8,6 +8,8 @@
 
 [Equality and uniqueness](ContactRegular.md) classifies the extremal 3-free graphs at $n=3r+1$ with both minimum degrees at least $r$. They are exactly the recursive substitutions into tight intervals with equal class sizes. [ContactSaddle](DirectCH/ContactSaddle.lean) also proves uniqueness of both shifted probability solutions under the positive weak law.
 
+[Allowing zero prices](ContactZeros.md) rules out a first shifted failure at cutoff three whenever a nonzero weak law exists on any support. [The literal bound](DirectCH/ContactZeros.lean) also follows directly when the unpriced successors of each priced vertex induce an acyclic graph.
+
 - The module uses mathlib, `LeanCH.BR.CH.Conjecture`, the vendored OAI second-neighborhood theorem, the finite minimax theorem in `LeanCH.BR.BRFiniteDual`, and the weighted and two-vertex Seymour results in `checkpoints.shen_extension.TiedDual`.
 - **Axioms:** `[propext, Classical.choice, Quot.sound]` (`#guard_msgs`-checked), 0 `sorry`, 0 `native_decide`, CI-strict clean.
 

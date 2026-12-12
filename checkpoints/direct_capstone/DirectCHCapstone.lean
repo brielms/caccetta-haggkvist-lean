@@ -119,6 +119,17 @@ import checkpoints.direct_capstone.DirectCH.ContactExtremal
 import checkpoints.direct_capstone.DirectCH.ContactReweight
 import checkpoints.direct_capstone.DirectCH.ContactRegular
 import checkpoints.direct_capstone.DirectCH.ContactSaddle
+import checkpoints.direct_capstone.DirectCH.ContactBlock
+import checkpoints.direct_capstone.DirectCH.ContactBlocks
+import checkpoints.direct_capstone.DirectCH.ContactBand
+import checkpoints.direct_capstone.DirectCH.ContactLast
+import checkpoints.direct_capstone.DirectCH.ContactSpan
+import checkpoints.direct_capstone.DirectCH.ContactPair
+import checkpoints.direct_capstone.DirectCH.ContactCharge
+import checkpoints.direct_capstone.DirectCH.ContactTally
+import checkpoints.direct_capstone.DirectCH.ContactRestrict
+import checkpoints.direct_capstone.DirectCH.ContactLocate
+import checkpoints.direct_capstone.DirectCH.ContactZeros
 import checkpoints.direct_capstone.DirectCH.ArcBalls
 import checkpoints.direct_capstone.DirectCH.ArcBoundary
 import checkpoints.direct_capstone.DirectCH.SignedSlice
@@ -264,6 +275,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    under the price hypothesis and forces all positive weak prices
    to be constant. `ContactSaddle` proves that both shifted tests
    have the same unique optimal distribution.
+   The induction in `ContactLocate` permits zero prices. By
+   `ContactZeros`, even a nonzero weak law on a proper support
+   rules out a first shifted failure at cutoff three.
    `ArcBalls` counts joint successor sets at every cutoff. `ArcBoundary`
    proves the triangle bound when their induced minimum outdegrees
    average at most one, without any lower bound on indegrees.
@@ -5914,6 +5928,228 @@ info: 'LeanCH.DirectCapstone.Contact.Saddle.unique_reverse' depends on axioms: [
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.Contact.Saddle.unique_reverse
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.block_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.block_projection
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.exists_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.exists_block
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.band_of_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.band_of_many
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.band_parents' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.band_parents
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.band_parents_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.band_parents_short
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.advantage_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.advantage_split
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.saturated_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.saturated_subset
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.ahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.ahead
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.behind' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.behind
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Block.next_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Block.next_mass
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Block.farCells_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Block.farCells_mass
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Block.no_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Block.no_cross
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Block.last_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Block.last_cost
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.EndsAt.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.EndsAt.unique
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Block.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Block.ends
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Block.restrict_advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Block.restrict_advantage
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Block.exact_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Block.exact_contacts
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Represents.incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Represents.incomplete
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Block.two_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Block.two_cells
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.district_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.district_iff
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.district_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.district_disjoint
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Block.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Block.included
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Block.external_parents' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Block.external_parents
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.before_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.before_count
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.tally
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.locate_receiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.locate_receiver
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.locate_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.locate_one
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.locate_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.locate_restrict
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Block.proper_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Block.proper_cell
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Block.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Block.combine
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.locate
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.active_advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.active_advantage
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.small_row_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.small_row_nonnegative
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.below_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.below_acyclic
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.below_of_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.below_of_first
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.ShiftFirst.no_nonzero_base_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.ShiftFirst.no_nonzero_base_three
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_nonnegative_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_nonnegative_balance
 
 /--
 info: 'LeanCH.DirectCapstone.ArcBalls.arcSum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
