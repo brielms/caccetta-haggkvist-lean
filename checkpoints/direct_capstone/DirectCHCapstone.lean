@@ -188,6 +188,15 @@ import checkpoints.direct_capstone.DirectCH.AdaptiveRow
 import checkpoints.direct_capstone.DirectCH.AdaptiveScalar
 import checkpoints.direct_capstone.DirectCH.AdaptiveSum
 import checkpoints.direct_capstone.DirectCH.AdaptiveDensity
+import checkpoints.direct_capstone.DirectCH.Reciprocal
+import checkpoints.direct_capstone.DirectCH.RadiusShortcut
+import checkpoints.direct_capstone.DirectCH.RadiusPeel
+import checkpoints.direct_capstone.DirectCH.RadiusColumns
+import checkpoints.direct_capstone.DirectCH.RadiusPrice
+import checkpoints.direct_capstone.DirectCH.RadiusRates
+import checkpoints.direct_capstone.DirectCH.RadiusLog
+import checkpoints.direct_capstone.DirectCH.RadiusGrowth
+import checkpoints.direct_capstone.DirectCH.RadiusGirth
 import checkpoints.direct_capstone.DirectCH.ArcBalls
 import checkpoints.direct_capstone.DirectCH.ArcBoundary
 import checkpoints.direct_capstone.DirectCH.SignedSlice
@@ -361,6 +370,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `AdaptiveDensity` raises the bound to five quarters of the squared
    minimum outdegree in unordered pairs linked by two steps. It
    gives a weighted test and two literal counting tests.
+   `RadiusGirth` proves a cycle bound of the ceiling of n/r plus ten
+   at every positive minimum outdegree. It uses a two-level extension
+   of the reciprocal outdegree bound and controls all forward balls
+   through half the cutoff.
    `ArcBalls` counts joint successor sets at every cutoff. `ArcBoundary`
    proves the triangle bound when their induced minimum outdegrees
    average at most one, without any lower bound on indegrees.
@@ -7799,6 +7812,246 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_arc_count' depends on axioms: [prope
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_arc_count
+
+/--
+info: 'LeanCH.DirectCapstone.Reciprocal.unweighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Reciprocal.unweighted
+
+/--
+info: 'LeanCH.DirectCapstone.Reciprocal.of_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Reciprocal.of_nat
+
+/--
+info: 'LeanCH.DirectCapstone.Reciprocal.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Reciprocal.weighted
+
+/--
+info: 'LeanCH.DirectCapstone.Reciprocal.weightedSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Reciprocal.weightedSet
+
+/--
+info: 'LeanCH.DirectCapstone.Reciprocal.smallRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Reciprocal.smallRow
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.shortcut_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.shortcut_free
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.sum_le
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.exits_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.exits_avoid
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.shortcut_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.shortcut_floor
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.tail_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.tail_price
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.loss_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.loss_nn
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.loss_le
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.loss_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.loss_floor
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.mem_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.mem_ball
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.loss_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.loss_two
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.mem_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.mem_column
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.transpose
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.priced_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.priced_le
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.mean_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.mean_loss
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.Floors.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.Floors.positive
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.Floors.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.Floors.basic
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.Floors.reprice' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.Floors.reprice
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.Floors.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.Floors.remove
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.Floors.two_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.Floors.two_rates
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.charge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.charge_zero
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.charge_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.charge_step
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.charge_lt_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.charge_lt_five
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.volume_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.volume_zero
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.ball_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.ball_inc
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.volume_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.volume_inc
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.first_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.first_inside
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.next_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.next_inside
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.prefix_floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.prefix_floors
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.layer_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.layer_charge
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.prefix_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.prefix_charge
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.prefix_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.prefix_growth
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.ball_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.ball_budget
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.weighted_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.weighted_order
+
+/--
+info: 'LeanCH.DirectCapstone.ShortCycle.order_add_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortCycle.order_add_ten
+
+/--
+info: 'LeanCH.DirectCapstone.girth_add_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.girth_add_ten
 
 /--
 info: 'LeanCH.DirectCapstone.ArcBalls.arcSum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
