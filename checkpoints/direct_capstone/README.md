@@ -5,6 +5,10 @@
 - The module uses mathlib, `LeanCH.BR.CH.Conjecture`, the vendored OAI second-neighborhood theorem, the finite minimax theorem in `LeanCH.BR.BRFiniteDual`, and the weighted and two-vertex Seymour results in `checkpoints.shen_extension.TiedDual`.
 - **Axioms:** `[propext, Classical.choice, Quot.sound]` (`#guard_msgs`-checked), 0 `sorry`, 0 `native_decide`, CI-strict clean.
 
+## Support of the correction in the shifted form
+
+[A prime ten-vertex example](NonedgeSPN.md) rules out restricting the nonnegative part of the minimized shifted form to nonedges, even on maximal strongly connected 3-free graphs. [Lean](DirectCH/NonedgeSPN.lean) proves that under the unit cap exactly three adjacent pairs are necessary and sufficient on this graph. Ordinary SPN and the general unit-cap question remain open.
+
 ## A binary matrix test for literal CH
 
 The [least-support arguments](LeastSupport.md) retain both minimality assumptions at every order. Lowering the cutoff forces cycles through heavy sets. Lowering the order constrains signed changes of weights and forces $\det(-A)<0$, hence a strict excess of spanning covers with an odd number of directed cycles.

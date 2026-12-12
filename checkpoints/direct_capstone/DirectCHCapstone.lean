@@ -8,6 +8,7 @@ import checkpoints.direct_capstone.DirectCH.SeymourReach
 import checkpoints.direct_capstone.DirectCH.CH3SmallR
 import checkpoints.direct_capstone.DirectCH.PhiFunctional
 import checkpoints.direct_capstone.DirectCH.PhiVectorSPN
+import checkpoints.direct_capstone.DirectCH.NonedgeSPN
 import checkpoints.direct_capstone.DirectCH.CriticalCore
 import checkpoints.direct_capstone.DirectCH.PairedCuts
 import checkpoints.direct_capstone.DirectCH.ArcCoupling
@@ -89,6 +90,8 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    substitution, complete `Φ₂ ≥ 0`, extremal rigidity, `mSubMatForm` unification, and `Φ_q^+`.
 7. `DirectCH.PhiVectorSPN` (§5.5): Vector-valued `Φ_q`, `SPN` duality, doubly-stochastic
    `PA`, tight/interval circulants, Contraction-`U`, lift `C_q`, and `OneNegSPN`.
+   `NonedgeSPN` separates nonedge-only corrections and proves a
+   unit-capped repair of minimum arc support on a prime ten-vertex graph.
 8. `DirectCH.CriticalCore` (§5.6 Core): `PurePSDCriticalCore`/`Obstruction`, `GoldenDual`,
    `UniformDeletion`, fractional vertex-merge, and centered-`B` strict asymmetry.
    `DirectCH.PairedCuts` gives the equivalent weighted degree test on every
@@ -4198,6 +4201,54 @@ info: 'LeanCH.DirectCapstone.UnitLoads.ShiftMinimal.common_cuts' depends on axio
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.UnitLoads.ShiftMinimal.common_cuts
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeSPN.free' depends on axioms: [propext]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeSPN.free
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeSPN.maximal' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeSPN.maximal
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeSPN.strong' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeSPN.strong
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeSPN.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeSPN.prime
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeSPN.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeSPN.separation
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeSPN.no_nonedge_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeSPN.no_nonedge_only
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeSPN.necessary_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeSPN.necessary_budget
+
+/--
+info: 'LeanCH.DirectCapstone.NonedgeSPN.repair_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.NonedgeSPN.repair_exists
 
 /--
 info: 'LeanCH.DirectCapstone.SeymourDeletion.order_of_at_most_one_low_indegree' depends on axioms: [propext, Classical.choice, Quot.sound]
