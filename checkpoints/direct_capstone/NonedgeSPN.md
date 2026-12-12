@@ -64,3 +64,26 @@ This proves the second statement, and the third follows directly. A nonnegative 
 For $q$-free digraphs the three tests hold unconditionally through order $2q+2$. On every initial segment of orders starting at two, and every $q\ge3$, they are also equivalent to checking only $F_q(A,w)\ge0$ for binary adjacency matrices and strictly positive $w$. At a first failure the critical core gives $F_{q_0}(A,w)\le0$ with $2\le q_0<q$ and $L(w)>0$. The coefficient of $q_0^2$ is then strictly negative, so $F_q(A,w)<0$.
 
 The quantifier on $N$ matters. In the second statement one cut works for a whole orthant and every thinning. A unit-capped SPN decomposition of a fixed matrix requires one correction that works for **all** orthants at once. The proof leaves that simultaneous choice open.
+
+## Finite square lists can miss a binary repair
+
+A separate [integer checker](check_sparse_squares.py) tests a simultaneous construction on a maximal, strongly connected, prime 3-free graph with 27 vertices. The rows form an antichain under inclusion, as do the columns. This example limits a possible way of choosing one correction on all orthants.
+
+Start with the circulant on seven labels with steps one and two. Replace label zero by the circulant on 19 vertices with steps one through six. Delete the arc from outer label six to inner label zero. Two additional vertices restore maximality. The function `graph()` specifies their arcs and checks the resulting bit masks against the supplied list.
+
+Write $A_i$ for row $i$, $e_i$ for a coordinate vector, $d_{ij}=A_i-A_j$ and $f_{ij}=e_i-e_j$. Consider the proposal to write the reduced matrix as $N+\sum_v c_v vv^\top$ with $N$ entrywise nonnegative, $c_v\ge0$, and $v$ in the following list over all indices, taking distinct $i,j$ for differences.
+
+$$
+e_i,\quad A_i,\quad 3A_i\pm e_k,\quad
+d_{ij},\quad f_{ij},\quad 3d_{ij}+f_{ij},\quad 3d_{ij}\pm e_k.
+$$
+
+The checker uses an entrywise nonnegative symmetric integer matrix $G$. The minimum of $v^\top G v$ over this list is one, but the entrywise pairing of $G$ with $26\widetilde M$ is $-80593$. This rules out the entire list even without any upper bound on $N$. A negative principal minor of order two shows why $G$ cannot separate the full PSD cone.
+
+On the same graph, put ones on the following pairs in both orders, with all other entries zero.
+
+$$
+(0,20),\ (0,22),\ (0,24),\ (20,25),\ (20,26),\ (22,26),\ (24,26).
+$$
+
+Fraction-free elimination verifies that all leading principal minors of $26(\widetilde M-N)$ are strictly positive. Thus a binary repair exists. This example is checked in Python with integer arithmetic and has no role in the Lean axiom audit.
