@@ -1,5 +1,7 @@
 # How many nonedges are linked by two steps?
 
+[AdaptiveDensity](AdaptiveDensity.md) strengthens the lower bound here to more than $5r^2/4$ unordered linked pairs.
+
 Let $D$ be an orientation with no directed triangle. Count a pair of
 distinct nonadjacent vertices if one endpoint reaches the other in
 two steps. Write $X$ for **both orders** of the counted pairs.

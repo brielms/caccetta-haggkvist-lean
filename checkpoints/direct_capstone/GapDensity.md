@@ -1,5 +1,7 @@
 # A lower bound for all missing pairs
 
+[AdaptiveDensity](AdaptiveDensity.md) strengthens this result by varying the intermediate prices. It gives more than $5r^2/4$ unordered pairs even when counting only those linked by two steps.
+
 In an orientation with no directed triangle and minimum outdegree
 $r>0$, let $\gamma$ count unordered pairs of distinct nonadjacent
 vertices. Then

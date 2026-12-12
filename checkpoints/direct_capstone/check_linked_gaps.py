@@ -33,7 +33,7 @@ def check(rows, w, free=True):
     if free:
         assert score >= 0
         if r:
-            assert score > 0 and poly > 0
+            assert score > 0 and poly > 0 and 2 * price > 5 * r**2
             assert min(g for x, g, d in zip(w, gap, out) if x and d == r) > (1 - B) * r
     return r, price, score
 
@@ -51,6 +51,7 @@ def run():
     d, g, s = check(tight(2), [1]*7)
     assert B*g > (1-B)*(scaled*d)**2
     assert g < 7*(scaled*d)
+    assert 2*g > 5*(scaled*d)**2
     bank = [130816, 433921, 290689, 233221, 240449, 30477, 355105, 317201, 261632,
             523264, 116817920, 116477952, 116556800, 116721664, 83006464, 116793344,
             116413440, 133439488, 133695488, 511, 34078974, 72876154, 43516028,

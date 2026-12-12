@@ -44,12 +44,35 @@ theorem induced_price (D : V → V → Prop) [DecidableRel D] (nn : ∀ i, 0 ≤
   rw [sum_map] at le
   exact le
 
-theorem restrict_or_positive (hf : IsQFree D 3) (f : Feasible D 1 w) :
-    ((∀ i, 0 < w i) ∧ ∀ i, 0 < chargeAt D w i) ∨
+theorem induced_linked (D : V → V → Prop) [DecidableRel D] (nn : ∀ i, 0 ≤ w i)
+    (T : Finset V) :
+    pairMass (fun j : T => w j.1) (linked (fun x y : T => D x.1 y.1)) ≤
+      pairMass w (linked D) := by
+  let R := fun x y : T => D x.1 y.1
+  let u : T ↪ V := ⟨Subtype.val, Subtype.val_injective⟩
+  let e := Function.Embedding.prodMap u u
+  have lift (i j : T) (h : (i, j) ∈ second R (arrows R)) :
+      (i.1, j.1) ∈ second D (arrows D) := by
+    obtain ⟨g, k, edge, kj⟩ := mem_second.mp h
+    obtain ⟨d, a, b⟩ := mem_gaps.mp g
+    have step := mem_arrows.mp edge
+    exact mem_second.mpr ⟨mem_gaps.mpr ⟨fun q => d (Subtype.ext q), a, b⟩,
+      k.1, mem_arrows.mpr step, kj⟩
+  have sub : (linked R).map e ⊆ linked D := by
+    intro k hk
+    obtain ⟨⟨i, j⟩, pair, rfl⟩ := mem_map.mp hk
+    exact mem_filter.mpr ⟨mem_univ _, (mem_filter.mp pair).2.imp (lift i j) (lift j i)⟩
+  have le := sum_le_sum_of_subset_of_nonneg (f := fun i : V × V => w i.1 * w i.2)
+    sub (fun i _ _ => mul_nonneg (nn i.1) (nn i.2))
+  rw [sum_map] at le
+  exact le
+
+theorem restrict_or_linked (hf : IsQFree D 3) (f : Feasible D 1 w) :
+    ((∀ i, 0 < w i) ∧ ∀ i, 0 < ∑ j ∈ rowSet (linked D) i, w j) ∨
       ∃ T : Finset V, T.card < Fintype.card V ∧
         Feasible (fun i j : T => D i.1 j.1) 1 (fun i => w i.1) := by
   by_cases pos : ∀ i, 0 < w i
-  · by_cases paid : ∀ i, 0 < chargeAt D w i
+  · by_cases paid : ∀ i, 0 < ∑ j ∈ rowSet (linked D) i, w j
     · exact Or.inl ⟨pos, paid⟩
     push Not at paid
     obtain ⟨i, small⟩ := paid
@@ -58,9 +81,10 @@ theorem restrict_or_positive (hf : IsQFree D 3) (f : Feasible D 1 w) :
       by_contra miss
       have ij := mem_outN.mp hj
       have jk := mem_outN.mp hk
-      have gap : k ∈ rowSet (gaps D) i := by
+      have gap : k ∈ rowSet (linked D) i := by
         apply row_mem.mpr
-        exact mem_gaps.mpr ⟨fun eq => isQFree_asym (by decide) hf ij (eq.symm ▸ jk),
+        refine mem_filter.mpr ⟨mem_univ _, Or.inl (mem_second.mpr ⟨?_, j, mem_arrows.mpr ij, jk⟩)⟩
+        exact mem_gaps.mpr ⟨fun (eq : i = k) => isQFree_asym (by decide) hf ij (eq.symm ▸ jk),
           fun ik => miss (mem_outN.mpr ik), isQFree_no_tri le_rfl hf ij jk⟩
       exact (pos k).not_ge ((single_le_sum (fun y _ => f.1 y) gap).trans small)
     have ne : (outN D i).Nonempty := by
@@ -84,6 +108,16 @@ theorem restrict_or_positive (hf : IsQFree D 3) (f : Feasible D 1 w) :
   intro y hy out
   exact le_antisymm (le_of_not_gt fun yp =>
     out (mem_inter.mpr ⟨hy, mem_filter.mpr ⟨mem_univ _, yp⟩⟩)) (f.1 y)
+
+theorem restrict_or_positive (hf : IsQFree D 3) (f : Feasible D 1 w) :
+    ((∀ i, 0 < w i) ∧ ∀ i, 0 < chargeAt D w i) ∨
+      ∃ T : Finset V, T.card < Fintype.card V ∧
+        Feasible (fun i j : T => D i.1 j.1) 1 (fun i => w i.1) := by
+  rcases restrict_or_linked hf f with ⟨pos, paid⟩ | cut
+  · refine Or.inl ⟨pos, fun i => (paid i).trans_le ?_⟩
+    refine sum_le_sum_of_subset_of_nonneg ?_ (fun j _ _ => f.1 j)
+    exact fun j hj => row_mem.mpr (linked_subset D (row_mem.mp hj))
+  exact Or.inr cut
 
 end
 end LeanCH.DirectCapstone.PathPrune.Cost
