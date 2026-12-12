@@ -73,6 +73,8 @@ import checkpoints.direct_capstone.DirectCH.TiedRotation
 import checkpoints.direct_capstone.DirectCH.TiedRigidity
 import checkpoints.direct_capstone.DirectCH.TiedOrientation
 import checkpoints.direct_capstone.DirectCH.TiedClosure
+import checkpoints.direct_capstone.DirectCH.ArcBalls
+import checkpoints.direct_capstone.DirectCH.ArcBoundary
 import checkpoints.direct_capstone.DirectCH.SpectralRefutations
 import checkpoints.direct_capstone.DirectCH.PsiFunctional
 import checkpoints.direct_capstone.DirectCH.OrientedClosure
@@ -157,6 +159,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `TiedNeighborhoods` through `TiedClosure` prove the near-regular
    bound at all orders if the tied vertices have acyclic incoming
    neighborhoods or tournament outgoing neighborhoods.
+   `ArcBalls` counts joint successor sets at every cutoff. `ArcBoundary`
+   proves the triangle bound when their induced minimum outdegrees
+   average at most one, without any lower bound on indegrees.
    `IndependentPair`, `SeymourPressure` and `SeymourLayers` restrict
    large prices, force adjacency at every two-out row, and quantify
    the separation of the two inverse price vectors at cutoff three.
@@ -4491,6 +4496,126 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_tied_neighborhoods' depends on axiom
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_tied_neighborhoods
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.arcSum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.arcSum_add
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.arcSum_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.arcSum_const
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.arcSum_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.arcSum_mono
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.arcSum_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.arcSum_last
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.count_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.count_in
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.size_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.size_ge
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.transitive_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.transitive_triples
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.end_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.end_count
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.disjoint_parents' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.disjoint_parents
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.count_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.count_arc
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.count
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.order_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.order_of_growth
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.three_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.three_cost
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.localMin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.localMin_le
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.choose_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.choose_min
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.pays
+
+/--
+info: 'LeanCH.DirectCapstone.ArcBalls.three_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcBalls.three_min
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_arc_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_arc_growth
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_arc_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_arc_boundaries
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_common_exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_common_exits
 
 /--
 info: 'LeanCH.DirectCapstone.UnitLoads.Pressure.closedMissing_add' depends on axioms: [propext, Classical.choice, Quot.sound]

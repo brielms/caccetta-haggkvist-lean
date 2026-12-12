@@ -53,6 +53,8 @@ At cutoff three, [the square count](SquareFamily.md) forces more than $17nr^3/16
 
 ## Indegree deficits and common successors
 
+[Common-successor cuts](ArcBoundaries.md) give the triangle bound for every positive minimum outdegree, with no indegree assumption, if the minimum outdegrees inside the common successors of the two endpoints average at most one over the arcs. The [proof](DirectCH/ArcBoundary.lean) combines transitive-triple cancellation with the Seymour deficit theorem. It also gives a sufficient mean growth test at every cutoff.
+
 [Tied neighborhoods](TiedNeighborhoods.md) give an all-orders case of literal CH at cutoff three. Suppose the outdegrees are at least $r$ and the indegrees at least $r-1$. Restrict to vertices with outdegree $r$ and indegree $r-1$. It suffices for every incoming neighborhood there to be acyclic, or for every outgoing neighborhood there to be a tournament. [Lean](DirectCH/TiedClosure.lean) uses the subset expansion law to force a uniform price and an incompatible count of all incoming loads.
 
 [One expanding probability](ExpandingProbability.md) gives $p(S)\le p(N^-(S)\setminus S)$ simultaneously for all subsets of every incoming neighborhood of an oriented graph. At a first shifted failure with essential arcs at cutoff three, the same distribution sees more than a third of every nonzero mixture of forward and reverse weak loads on a vertex and its nonneighbors, in expectation.
