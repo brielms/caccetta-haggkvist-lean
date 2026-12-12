@@ -51,6 +51,8 @@ At cutoff three, [the square count](SquareFamily.md) forces more than $17nr^3/16
 
 ## Indegree deficits and common successors
 
+[Tied neighborhoods](TiedNeighborhoods.md) give an all-orders case of literal CH at cutoff three. Suppose the outdegrees are at least $r$ and the indegrees at least $r-1$. Restrict to vertices with outdegree $r$ and indegree $r-1$. It suffices for every incoming neighborhood there to be acyclic, or for every outgoing neighborhood there to be a tournament. [Lean](DirectCH/TiedClosure.lean) uses the subset expansion law to force a uniform price and an incompatible count of all incoming loads.
+
 [One expanding probability](ExpandingProbability.md) gives $p(S)\le p(N^-(S)\setminus S)$ simultaneously for all subsets of every incoming neighborhood of an oriented graph. At a first shifted failure with essential arcs at cutoff three, the same distribution sees more than a third of every nonzero mixture of forward and reverse weak loads on a vertex and its nonneighbors, in expectation.
 
 [`literal_CH3_of_total_deficit`](DirectCH/SeymourReach.lean) proves the literal ceiling bound for every positive degree when \(n\le 3r\) and
