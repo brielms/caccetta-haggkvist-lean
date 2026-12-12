@@ -9,6 +9,8 @@
 
 [A prime ten-vertex example](NonedgeSPN.md) rules out restricting the nonnegative part of the minimized shifted form to nonedges, even on maximal strongly connected 3-free graphs. [Lean](DirectCH/NonedgeSPN.lean) proves that under the unit cap exactly three adjacent pairs are necessary and sufficient on this graph. Ordinary SPN and the general unit-cap question remain open.
 
+[One correction per orthant](NonedgeSPN.md#one-cut-per-orthant) settles the signed rank-one part of the unit-cap question exactly. On any fixed nonnegative matrix, these tests throughout its fractional box are equivalent to the nonnegative scalar tests there. [Lean](DirectCH/UnitCap.lean) also proves that on initial segments of orders at any cutoff $q\ge3$, it suffices to check strictly positive vectors on the binary adjacencies.
+
 ## A binary matrix test for literal CH
 
 The [least-support arguments](LeastSupport.md) retain both minimality assumptions at every order. Lowering the cutoff forces cycles through heavy sets. Lowering the order constrains signed changes of weights and forces $\det(-A)<0$, hence a strict excess of spanning covers with an odd number of directed cycles.

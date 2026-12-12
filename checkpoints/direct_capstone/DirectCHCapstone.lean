@@ -36,6 +36,7 @@ import checkpoints.direct_capstone.DirectCH.ForkUnique
 import checkpoints.direct_capstone.DirectCH.ForkSaving
 import checkpoints.direct_capstone.DirectCH.ForkThree
 import checkpoints.direct_capstone.DirectCH.DoubleBoundary
+import checkpoints.direct_capstone.DirectCH.UnitCap
 import checkpoints.direct_capstone.DirectCH.SuccessorCover
 import checkpoints.direct_capstone.DirectCH.BlockCovers
 import checkpoints.direct_capstone.DirectCH.ExteriorOrder
@@ -92,6 +93,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `PA`, tight/interval circulants, Contraction-`U`, lift `C_q`, and `OneNegSPN`.
    `NonedgeSPN` separates nonedge-only corrections and proves a
    unit-capped repair of minimum arc support on a prime ten-vertex graph.
+   `UnitCap` proves that one correction per orthant suffices for all
+   signed rank-one tests in the fractional box exactly when the scalar
+   tests pass, and reduces these tests to positive binary ones on initial segments.
 8. `DirectCH.CriticalCore` (§5.6 Core): `PurePSDCriticalCore`/`Obstruction`, `GoldenDual`,
    `UniformDeletion`, fractional vertex-merge, and centered-`B` strict asymmetry.
    `DirectCH.PairedCuts` gives the equivalent weighted degree test on every
@@ -4249,6 +4253,66 @@ info: 'LeanCH.DirectCapstone.NonedgeSPN.repair_exists' depends on axioms: [prope
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.NonedgeSPN.repair_exists
+
+/--
+info: 'LeanCH.DirectCapstone.UnitCap.cut_capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitCap.cut_capped
+
+/--
+info: 'LeanCH.DirectCapstone.UnitCap.reduce_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitCap.reduce_signed
+
+/--
+info: 'LeanCH.DirectCapstone.UnitCap.BoxTests.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitCap.BoxTests.cuts
+
+/--
+info: 'LeanCH.DirectCapstone.UnitCap.CutTests.rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitCap.CutTests.rankOne
+
+/--
+info: 'LeanCH.DirectCapstone.UnitCap.RankOneTests.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitCap.RankOneTests.box
+
+/--
+info: 'LeanCH.DirectCapstone.UnitCap.cut_iff_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitCap.cut_iff_rankOne
+
+/--
+info: 'LeanCH.DirectCapstone.UnitCap.box_iff_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitCap.box_iff_rankOne
+
+/--
+info: 'LeanCH.DirectCapstone.UnitCap.frac_iff_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitCap.frac_iff_rankOne
+
+/--
+info: 'LeanCH.DirectCapstone.UnitCap.cuts_le_twice_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitCap.cuts_le_twice_add_two
+
+/--
+info: 'LeanCH.DirectCapstone.UnitCap.frac_iff_positive_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitCap.frac_iff_positive_binary
 
 /--
 info: 'LeanCH.DirectCapstone.SeymourDeletion.order_of_at_most_one_low_indegree' depends on axioms: [propext, Classical.choice, Quot.sound]

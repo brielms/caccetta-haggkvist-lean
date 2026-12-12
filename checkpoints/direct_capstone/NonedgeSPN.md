@@ -42,3 +42,25 @@ $$
 8,\ 64,\ 792,\ 8576,\ 124432,\ 1621984,\ 8730238,\ 60821053,\ 224153044,\ 137587947.
 $$
 Lean checks a sum of ten squares with positive coefficients after clearing denominators. The proof establishes the unit-capped decomposition for this example. Universal validity of the unit cap remains open.
+
+## One cut per orthant
+
+[UnitCap.lean](DirectCH/UnitCap.lean) gives an exact result on all signed rank-one tests. Write $F_q(B,x)$ for the reduced form with adjacency replaced by $B$, and $L(x)=(\sum x_i)^2-\sum x_i^2$. Fix any nonnegative matrix $A$. The following statements are equivalent.
+
+1. For every $0\le B\le A$ and $w\ge0$, we have $F_q(B,w)\ge0$.
+2. For every partition of the vertices into two parts, put $N_{ij}=1$ across the partition and zero elsewhere. Then $F_q(B,x)\ge x^\top N x$ for every $0\le B\le A$ and every $x$ nonnegative on the first part and nonpositive on the second.
+3. For each $0\le B\le A$ and signed $x$, there exists some symmetric $0\le N\le J-I$ with $F_q(B,x)\ge x^\top N x$.
+
+For the forward implication replace $x$ by $-x$ if necessary so that $\sum_i (Bx)_i\ge0$. Swapping the parts leaves $N$ unchanged. Write $x=u-v$ for its disjoint positive and negative parts. The cut cancels precisely the crossing terms, leaving $L(u)+L(v)$ as the pair contribution. Scale row $i$ of $B$ by
+$$
+\frac{\max((Bx)_i,0)}{(Bu)_i}
+$$
+with ratio zero when the denominator vanishes. The resulting $C$ satisfies $0\le C\le B$. The vector $Cu=(Bx)_+$ has smaller or equal sum of squares and larger or equal squared sum. Thus
+$$
+F_q(B,x)-x^\top N x\ \ge\ F_q(C,u)+L(v).
+$$
+This proves the second statement, and the third follows directly. A nonnegative vector gives the converse since its charge against any admissible $N$ is nonnegative.
+
+For $q$-free digraphs the three tests hold unconditionally through order $2q+2$. On every initial segment of orders starting at two, and every $q\ge3$, they are also equivalent to checking only $F_q(A,w)\ge0$ for binary adjacency matrices and strictly positive $w$. At a first failure the critical core gives $F_{q_0}(A,w)\le0$ with $2\le q_0<q$ and $L(w)>0$. The coefficient of $q_0^2$ is then strictly negative, so $F_q(A,w)<0$.
+
+The quantifier on $N$ matters. In the second statement one cut works for a whole orthant and every thinning. A unit-capped SPN decomposition of a fixed matrix requires one correction that works for **all** orthants at once. The proof leaves that simultaneous choice open.
