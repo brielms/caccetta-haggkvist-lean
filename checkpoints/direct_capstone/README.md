@@ -7,7 +7,9 @@
 
 ## Support of the correction in the shifted form
 
-[A prime ten-vertex example](NonedgeSPN.md) rules out restricting the nonnegative part of the minimized shifted form to nonedges, even on maximal strongly connected 3-free graphs. [Lean](DirectCH/NonedgeSPN.lean) proves that under the unit cap exactly three adjacent pairs are necessary and sufficient on this graph. Ordinary SPN and the general unit-cap question remain open.
+[Signed tests at proportional shifts](AlignedShifts.md) give an exact equivalence on initial segments of orders for every $q\ge3$. It suffices to use the binary adjacency, signed prices with nonnegative products on nonedges, and only shifts $t=\lambda W$ with $\lambda^2+1\le q\lambda$. The vector form holds for every oriented graph at both endpoints and throughout the interval if there is a sink or a universal source.
+
+[A prime ten-vertex example](NonedgeSPN.md) rules out restricting the nonnegative part of the minimized shifted form to nonedges, even on maximal strongly connected 3-free graphs. [Lean](DirectCH/NonedgeSPN.lean) proves that under the unit cap exactly three adjacent pairs are necessary and sufficient on this graph. Ordinary SPN and the unit-cap question at $q\ge3$ remain open.
 
 [One correction per orthant](NonedgeSPN.md#one-cut-per-orthant) settles the signed rank-one part of the unit-cap question exactly. On any fixed nonnegative matrix, these tests throughout its fractional box are equivalent to the nonnegative scalar tests there. [Lean](DirectCH/UnitCap.lean) also proves that on initial segments of orders at any cutoff $q\ge3$, it suffices to check strictly positive vectors on the binary adjacencies.
 

@@ -75,6 +75,10 @@ import checkpoints.direct_capstone.DirectCH.TiedOrientation
 import checkpoints.direct_capstone.DirectCH.TiedClosure
 import checkpoints.direct_capstone.DirectCH.ArcBalls
 import checkpoints.direct_capstone.DirectCH.ArcBoundary
+import checkpoints.direct_capstone.DirectCH.SignedSlice
+import checkpoints.direct_capstone.DirectCH.AlignedScalar
+import checkpoints.direct_capstone.DirectCH.AlignedVector
+import checkpoints.direct_capstone.DirectCH.AlignedClosure
 import checkpoints.direct_capstone.DirectCH.SpectralRefutations
 import checkpoints.direct_capstone.DirectCH.PsiFunctional
 import checkpoints.direct_capstone.DirectCH.OrientedClosure
@@ -162,6 +166,11 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `ArcBalls` counts joint successor sets at every cutoff. `ArcBoundary`
    proves the triangle bound when their induced minimum outdegrees
    average at most one, without any lower bound on indegrees.
+   `SignedSlice` and `AlignedScalar` identify the fractional condition
+   with signed binary tests at shifts lW satisfying l² + 1 ≤ ql.
+   `AlignedVector` and `AlignedClosure` handle vector prices at the
+   endpoints and on graphs with a sink or a universal source, and
+   compare positive tests and PSD on a first fractional obstruction.
    `IndependentPair`, `SeymourPressure` and `SeymourLayers` restrict
    large prices, force adjacency at every two-out row, and quantify
    the separation of the two inverse price vectors at cutoff three.
@@ -4616,6 +4625,168 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_common_exits' depends on axioms: [pr
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_common_exits
+
+/--
+info: 'LeanCH.DirectCapstone.SignedSlice.exists_window_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SignedSlice.exists_window_failure
+
+/--
+info: 'LeanCH.DirectCapstone.SignedSlice.exists_clipped_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SignedSlice.exists_clipped_failure
+
+/--
+info: 'LeanCH.DirectCapstone.SignedSlice.exists_proper_clipped_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SignedSlice.exists_proper_clipped_failure
+
+/--
+info: 'LeanCH.DirectCapstone.SignedSlice.nonneg_of_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SignedSlice.nonneg_of_smaller
+
+/--
+info: 'LeanCH.DirectCapstone.alignedScalar_of_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.alignedScalar_of_frac
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.ratio_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.ratio_window
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.aligned_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.aligned_failure
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.not_alignedScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.not_alignedScalar
+
+/--
+info: 'LeanCH.DirectCapstone.frac_iff_alignedScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.frac_iff_alignedScalar
+
+/--
+info: 'LeanCH.DirectCapstone.alignedScalar_le_twice_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.alignedScalar_le_twice_add_two
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedVector.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedVector.expand
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedVector.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedVector.identity
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedVector.nonneg_of_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedVector.nonneg_of_product
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedVector.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedVector.endpoint
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedVector.trace_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedVector.trace_lt
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedVector.residual_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedVector.residual_lt
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedVector.of_sink' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedVector.of_sink
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedVector.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedVector.slice
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedVector.source_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedVector.source_barrier
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedVector.of_universal_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedVector.of_universal_source
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedVector.row_projection_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedVector.row_projection_pos
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedVector.source_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedVector.source_witness
+
+/--
+info: 'LeanCH.DirectCapstone.AlignedVector.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.AlignedVector.scalar
+
+/--
+info: 'LeanCH.DirectCapstone.frac_of_alignedVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.frac_of_alignedVector
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_alignedScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_alignedScalar
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.vector_failure_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.vector_failure_coordinate
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalCore.vector_of_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalCore.vector_of_positive
 
 /--
 info: 'LeanCH.DirectCapstone.UnitLoads.Pressure.closedMissing_add' depends on axioms: [propext, Classical.choice, Quot.sound]

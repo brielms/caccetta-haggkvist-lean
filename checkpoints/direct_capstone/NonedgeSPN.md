@@ -41,7 +41,7 @@ Put ones in both orders of the three arc pairs $\{0,2\},\{0,3\},\{0,4\}$ and the
 $$
 8,\ 64,\ 792,\ 8576,\ 124432,\ 1621984,\ 8730238,\ 60821053,\ 224153044,\ 137587947.
 $$
-Lean checks a sum of ten squares with positive coefficients after clearing denominators. The proof establishes the unit-capped decomposition for this example. Universal validity of the unit cap remains open.
+Lean checks a sum of ten squares with positive coefficients after clearing denominators. The proof establishes the unit-capped decomposition for this example. Universal validity of the cap at $q\ge3$ remains open.
 
 ## One cut per orthant
 
@@ -63,7 +63,7 @@ This proves the second statement, and the third follows directly. A nonnegative 
 
 For $q$-free digraphs the three tests hold unconditionally through order $2q+2$. On every initial segment of orders starting at two, and every $q\ge3$, they are also equivalent to checking only $F_q(A,w)\ge0$ for binary adjacency matrices and strictly positive $w$. At a first failure the critical core gives $F_{q_0}(A,w)\le0$ with $2\le q_0<q$ and $L(w)>0$. The coefficient of $q_0^2$ is then strictly negative, so $F_q(A,w)<0$.
 
-The quantifier on $N$ matters. In the second statement one cut works for a whole orthant and every thinning. A unit-capped SPN decomposition of a fixed matrix requires one correction that works for **all** orthants at once. The proof leaves that simultaneous choice open.
+The quantifier on $N$ matters. In the second statement one cut works for a whole orthant and every thinning. A unit-capped SPN decomposition of a fixed matrix requires one correction that works for **all** orthants at once. [An eight-vertex example](SliceNonedgeSPN.md) refutes that simultaneous choice at $q=2$. [Signed tests at proportional shifts](AlignedShifts.md) address the nonedge restriction at $q\ge3$.
 
 ## Finite square lists can miss a binary repair
 
