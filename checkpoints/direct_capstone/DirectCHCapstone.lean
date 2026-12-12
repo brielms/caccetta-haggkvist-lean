@@ -174,6 +174,7 @@ import checkpoints.direct_capstone.DirectCH.TransportEleven
 import checkpoints.direct_capstone.DirectCH.TransportMix
 import checkpoints.direct_capstone.DirectCH.TransportEndpoints
 import checkpoints.direct_capstone.DirectCH.TransportVariance
+import checkpoints.direct_capstone.DirectCH.TransportPrime
 import checkpoints.direct_capstone.DirectCH.RankProfile
 import checkpoints.direct_capstone.DirectCH.RankCross
 import checkpoints.direct_capstone.DirectCH.RankArea
@@ -385,6 +386,8 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    vertices. `TransportMove` tests a reversal using three inverse columns.
    `TransportVariance` uses the difference between incoming and outgoing
    loads to pay for unequal transport requests at opposite endpoints.
+   `TransportPrime` excludes uniform joins by transferring mass within
+   a proper subset and retains the contact gap at cutoff three.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -7347,6 +7350,42 @@ info: 'LeanCH.DirectCapstone.literal_CH_of_endpoint_variance' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH_of_endpoint_variance
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.ShiftFirst.lost_heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.ShiftFirst.lost_heads
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.ShiftFirst.split_heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.ShiftFirst.split_heads
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.ShiftFirst.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.ShiftFirst.prime
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.ShiftFirst.unequal_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.ShiftFirst.unequal_three
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.ShiftFirst.contact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.ShiftFirst.contact_gap
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_separated_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_separated_variance
 
 /--
 info: 'LeanCH.DirectCapstone.SquareRate.Eleven.free' depends on axioms: [propext]

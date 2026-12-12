@@ -6,6 +6,10 @@ positive forward and reverse equalizers. This refutes the extension to
 arbitrary positive equalizers. The version on first shifted failures
 remains open. The counterexample has negative shifted margin.
 
+[Endpoint variance](TransportVariance.md) gives a different choice of
+requests that passes all ten controls below. A four-block example
+forces a restriction on the proposed extension to larger graph classes.
+
 ## Computing the sharp score
 
 Fix one separation. Let $X,Y$ be the two sets of arcs, $R$ the partner
