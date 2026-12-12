@@ -40,7 +40,7 @@ private lemma full_pay (pos : ∀ i, 0 < a i) (i : V) (S : Finset V)
 
 /-- The weighted internal arc count, retaining the full diagonal
 deficit from every positive price. -/
-theorem internal_bound [DecidableEq V] (hf : IsQFree D 3) (pos : ∀ i, 0 < a i)
+theorem internal_bound_nonneg [DecidableEq V] (hf : IsQFree D 3) (nn : ∀ i, 0 ≤ a i)
     (S : Finset V) :
     2 * (∑ i ∈ S, a i * ∑ j ∈ S, pay D a i j) + (∑ i ∈ S, a i ^ 2) ≤ (∑ i ∈ S, a i) ^ 2 := by
   let e := fun i j => a i * pay D a i j
@@ -52,7 +52,10 @@ theorem internal_bound [DecidableEq V] (hf : IsQFree D 3) (pos : ∀ i, 0 < a i)
     rw [ite_eq_right eq, add_zero]
     by_cases h : D i j
     · simp [e, pay, h, isQFree_asym (by decide) hf h]
-    have h' := mul_le_mul_of_nonneg_left (pay_le (D := D) pos j i) (pos j).le
+    have cap : pay D a j i ≤ a i := by
+      unfold pay
+      split <;> first | exact le_rfl | exact nn i
+    have h' := mul_le_mul_of_nonneg_left cap (nn j)
     simpa only [e, pay, h, ↓reduceIte, mul_zero, zero_add, mul_comm (a i) (a j)] using h'
   have row (i : V) (hi : i ∈ S) :
       (∑ j ∈ S, e i j) + (∑ j ∈ S, e j i) + a i ^ 2 ≤ ∑ j ∈ S, a i * a j := by
@@ -65,6 +68,11 @@ theorem internal_bound [DecidableEq V] (hf : IsQFree D 3) (pos : ∀ i, 0 < a i)
   simp only [sum_add_distrib] at bound
   rw [sum_comm (f := fun i j => e j i)] at bound
   rwa [two_mul]
+
+theorem internal_bound [DecidableEq V] (hf : IsQFree D 3) (pos : ∀ i, 0 < a i)
+    (S : Finset V) :
+    2 * (∑ i ∈ S, a i * ∑ j ∈ S, pay D a i j) + (∑ i ∈ S, a i ^ 2) ≤ (∑ i ∈ S, a i) ^ 2 :=
+  internal_bound_nonneg hf (fun i => (pos i).le) S
 
 /-- An oriented induced subgraph on positive weights has strictly
 less than half the square of its mass in weighted arcs. -/
