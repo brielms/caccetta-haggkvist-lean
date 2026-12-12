@@ -12,6 +12,8 @@
 
 [Pruning two families of paths](PathPrune.md) gives a weighted inequality for two compatible selections of ordered nonedges. At order $3r$ and constant outdegree $r$, a counterexample would have at least half a unit of total matching shortfall per low-indegree vertex. [PathFirst](DirectCH/PathFirst.lean) connects the open upper bound on the row deficits directly to cutoff three.
 
+[Two prices on a path](PathCubic.md) prove an unconditional bound at cutoff three. In a 3-free digraph some vertex has outgoing weight at most $0.342702$ times the weight of all other vertices. [PathDegree](DirectCH/PathDegree.lean) gives the corresponding integer cubic test and the literal cycle bound for $r>0.342702(n-1)$, without any indegree hypothesis.
+
 - The module uses mathlib, `LeanCH.BR.CH.Conjecture`, the vendored OAI second-neighborhood theorem, the finite minimax theorem in `LeanCH.BR.BRFiniteDual`, and the weighted and two-vertex Seymour results in `checkpoints.shen_extension.TiedDual`.
 - **Axioms:** `[propext, Classical.choice, Quot.sound]` (`#guard_msgs`-checked), 0 `sorry`, 0 `native_decide`, CI-strict clean.
 

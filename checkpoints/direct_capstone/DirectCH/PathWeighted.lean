@@ -1,4 +1,4 @@
-import checkpoints.direct_capstone.DirectCH.PathInteger
+import checkpoints.direct_capstone.DirectCH.PathCost
 
 /-! # Two compatible families of cuts with real weights
 
@@ -89,6 +89,36 @@ theorem weighted_gaps (hf : IsQFree D 3)
     exact mem_gaps.mpr ⟨ne.symm, back, no⟩
   exact weighted hf (fun _ _ _ _ _ h => h) sx sy (fun _ _ h => rev _ _ (sx h))
     (fun _ _ h => rev _ _ (sy h)) sep nn bound
+
+/-- Different masks on the two diagonals. The row tests only charge
+endpoints in the first mask. -/
+theorem Corners.weighted {S F : Finset (V × V)} (h : Corners D S E F)
+    (sym : ∀ i j, (i, j) ∈ E → (j, i) ∈ E)
+    (nn : ∀ i, 0 ≤ w i) (bound : RowBound D S E w b) :
+    2 * pairMass w S ≤ pairMass w E + pairMass w F + 2 * budget w b := by
+  let f (k : ℕ) (i : V) := b i + Fintype.card V * extra k
+  have test (k : ℕ) : RowBound D S E (up w k) (f k) := by
+    intro i T st
+    have l := sum_le_sum (s := T) fun j _ => (rounded nn k j).2
+    rw [sum_add_distrib, sum_const, nsmul_eq_mul] at l
+    have pos : 0 ≤ extra k := by unfold extra; positivity
+    have m := mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (card_le_univ T)) pos
+    have t := sum_le_sum (s := targets D E i T) fun j _ => (rounded nn k j).1
+    dsimp only [f]
+    linarith only [bound i T st, l, m, t]
+  have tw (T : Finset (V × V)) :
+      Tendsto (fun k => pairMass (up w k) T) atTop (𝓝 (pairMass w T)) :=
+    tendsto_finsetSum T fun x _ => (approx nn x.1).mul (approx nn x.2)
+  have te : Tendsto extra atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+  have tf (i) : Tendsto (fun k => f k i) atTop (𝓝 (b i)) := by
+    simpa [f] using (tendsto_const_nhds (x := b i)).add (te.const_mul (Fintype.card V : ℝ))
+  have tb : Tendsto (fun k => budget (up w k) (f k)) atTop (𝓝 (budget w b)) :=
+    tendsto_finsetSum univ fun i _ => (approx nn i).mul (tf i)
+  refine le_of_tendsto_of_tendsto' ((tw S).const_mul 2) (((tw E).add (tw F)).add (tb.const_mul 2))
+    (fun k => ?_)
+  have cp : 0 < (k : ℝ) + 1 := by positivity
+  exact h.scaled sym cp (fun i => ⌈((k : ℝ) + 1) * w i⌉₊)
+    (fun i => (mul_div_cancel₀ _ cp.ne').symm) (test k)
 
 end
 end LeanCH.DirectCapstone.PathPrune
