@@ -4,6 +4,8 @@
 
 **The one-unit indegree theorem at cutoff three is proved.** [`literal_CH3_near_regular`](DirectCH/ContactClosure.lean) gives a directed cycle of length at most $\lceil n/r\rceil$ whenever $n\le 3r$, $\delta^+\ge r$ and $\delta^-\ge r-1$ for positive $n,r$. [Proof guide](ContactClosure.md) includes the classification of prime expanding equality graphs and the argument excluding a least exception. The general conjecture remains open in this capstone.
 
+[Independent positive prices](ContactClosure.md#independent-positive-prices-in-place-of-an-indegree-bound) suffice in place of the indegree requirement. [ContactWeighted](DirectCH/ContactWeighted.lean) gives the shifted inequality for every nonnegative test weighting. In particular, $2d^+(i)+d^-(i)\ge n-1$ at every vertex suffices.
+
 - The module uses mathlib, `LeanCH.BR.CH.Conjecture`, the vendored OAI second-neighborhood theorem, the finite minimax theorem in `LeanCH.BR.BRFiniteDual`, and the weighted and two-vertex Seymour results in `checkpoints.shen_extension.TiedDual`.
 - **Axioms:** `[propext, Classical.choice, Quot.sound]` (`#guard_msgs`-checked), 0 `sorry`, 0 `native_decide`, CI-strict clean.
 

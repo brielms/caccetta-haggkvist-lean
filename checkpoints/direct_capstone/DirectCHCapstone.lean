@@ -113,6 +113,8 @@ import checkpoints.direct_capstone.DirectCH.ContactModule
 import checkpoints.direct_capstone.DirectCH.SeymourCommon
 import checkpoints.direct_capstone.DirectCH.SeymourSetCuts
 import checkpoints.direct_capstone.DirectCH.ContactClosure
+import checkpoints.direct_capstone.DirectCH.ContactCertificate
+import checkpoints.direct_capstone.DirectCH.ContactWeighted
 import checkpoints.direct_capstone.DirectCH.ArcBalls
 import checkpoints.direct_capstone.DirectCH.ArcBoundary
 import checkpoints.direct_capstone.DirectCH.SignedSlice
@@ -251,6 +253,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    common-parent module (`ContactModule`) finish the classification.
    `literal_CH3_near_regular` in `ContactClosure` proves the ceiling
    bound for n ≤ 3r with minimum indegree ≥ r - 1.
+   The independent price test in `ContactWeighted` gives the full
+   shifted bound at three whenever a positive weighting makes each
+   outgoing mass at least the corresponding nonneighbor mass.
    `ArcBalls` counts joint successor sets at every cutoff. `ArcBoundary`
    proves the triangle bound when their induced minimum outdegrees
    average at most one, without any lower bound on indegrees.
@@ -5721,6 +5726,54 @@ info: 'LeanCH.DirectCapstone.literal_CH3_near_regular' depends on axioms: [prope
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_near_regular
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.Tree.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.Tree.cap
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.coupled_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.coupled_cap
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.shifted_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.shifted_certificate
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.small_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.small_row
+
+/--
+info: 'LeanCH.DirectCapstone.Contact.everywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Contact.everywhere
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.ShiftFirst.no_base_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.ShiftFirst.no_base_three
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_weighted_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_weighted_balance
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_degree_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_degree_balance
 
 /--
 info: 'LeanCH.DirectCapstone.ArcBalls.arcSum_add' depends on axioms: [propext, Classical.choice, Quot.sound]

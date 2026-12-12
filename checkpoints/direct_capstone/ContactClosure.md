@@ -130,6 +130,37 @@ it, so it is a sink in $O_l$. This holds for every $l$, contradicting
 This proves `Primitive.impossible`, closes the induction and gives the
 stated literal cycle theorem.
 
-The minimum indegree assumption is used in the original degree
-reduction. The general cutoff-three case without it and the higher
-cutoffs are separate questions.
+## Independent positive prices in place of an indegree bound
+
+[ContactCertificate](DirectCH/ContactCertificate.lean) and
+[ContactWeighted](DirectCH/ContactWeighted.lean) use the classification
+without any degree hypothesis. Assume $D$ is nonempty and 3-free.
+Suppose there are positive prices $w$ with $w(O_i)\ge w(Z_i)$
+for every vertex. Then there is a probability $p$ such that
+\[
+            p_i+3p(I_i)\le1
+            \quad\text{with equality exactly when }p_i>0.
+\]
+The reversed cut law gives a tree on its positive support. At an
+interval split with cell mass $m$, passage to the assigned cell
+subtracts $3dm$ from each side. A vertex without local contacts
+in the tested direction has strict slack. At a singleton the active
+vertex has equality, while every outside vertex has strict slack.
+
+For **any** nonnegative weights $z$, multiply the certificate by
+$z_i$ and sum. Transposition gives
+\[
+           \sum_i p_i\bigl(z_i+3z(O_i)\bigr)\le\sum_i z_i .
+\]
+Thus some row satisfies the shifted bound. If $z>0$ and every
+row meets or exceeds the right side, every row has equality.
+The witness prices $w$ and the test weights $z$ are independent.
+
+Taking $z$ constant gives `literal_CH3_of_weighted_balance`.
+Taking both weights constant gives `literal_CH3_of_degree_balance`
+under the pointwise condition
+$2d^+(i)+d^-(i)\ge n-1$. This allows extra outdegree to
+compensate for an indegree below $r-1$.
+
+The general cutoff-three case without a price hypothesis and the
+higher cutoffs are separate questions.
