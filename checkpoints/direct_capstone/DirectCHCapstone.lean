@@ -256,6 +256,9 @@ import checkpoints.direct_capstone.DirectCH.SelectorSix
 import checkpoints.direct_capstone.DirectCH.SelectorBlocks
 import checkpoints.direct_capstone.DirectCH.SelectorRadius
 import checkpoints.direct_capstone.DirectCH.FracDomNonedge
+import checkpoints.direct_capstone.DirectCH.SeymourMinimum
+import checkpoints.direct_capstone.DirectCH.DomPriceKernel
+import checkpoints.direct_capstone.DirectCH.DomPriceDan27
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -11623,3 +11626,123 @@ info: 'LeanCH.DirectCapstone.oneVecCH_q3_of_fourFree' depends on axioms: [propex
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.oneVecCH_q3_of_fourFree
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourCapExample.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourCapExample.stationary
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourCapExample.no_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourCapExample.no_third
+
+/--
+info: 'LeanCH.DirectCapstone.SeymourCapExample.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SeymourCapExample.attained
+
+/--
+info: 'LeanCH.DirectCapstone.fracDomNonedge_of_averagedSeymour' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.fracDomNonedge_of_averagedSeymour
+
+/--
+info: 'LeanCH.DirectCapstone.fdnMinimum_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.fdnMinimum_multiplier
+
+/--
+info: 'LeanCH.DirectCapstone.fracDomNonedge_of_averagedMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.fracDomNonedge_of_averagedMin
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_averagedMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_averagedMin
+
+/--
+info: 'LeanCH.DirectCapstone.fdnMinimum_kkt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.fdnMinimum_kkt
+
+/--
+info: 'LeanCH.DirectCapstone.DomPrices.Cert.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DomPrices.Cert.bound
+
+/--
+info: 'LeanCH.DirectCapstone.DomPrices.Covers.fdn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DomPrices.Covers.fdn
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_domPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_domPrices
+
+/--
+info: 'LeanCH.DirectCapstone.DomPrices.Exterior.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DomPrices.Exterior.cover
+
+/--
+info: 'LeanCH.DirectCapstone.DomPrices.Dan27Rev.free' depends on axioms: [propext]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DomPrices.Dan27Rev.free
+
+/--
+info: 'LeanCH.DirectCapstone.DomPrices.Dan27Rev.fdn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DomPrices.Dan27Rev.fdn
+
+/--
+info: 'LeanCH.DirectCapstone.DomPrices.Dan27Rev.oneVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DomPrices.Dan27Rev.oneVec
+
+/--
+info: 'LeanCH.DirectCapstone.SquareFreeFDN.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareFreeFDN.strict
+
+/--
+info: 'LeanCH.DirectCapstone.fracDomNonedge_three_of_fourFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.fracDomNonedge_three_of_fourFree
+
+/--
+info: 'LeanCH.DirectCapstone.DomPrices.erase_of_not_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DomPrices.erase_of_not_rigid
+
+/--
+info: 'LeanCH.DirectCapstone.DomPrices.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DomPrices.reduce
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_residualPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_residualPrices

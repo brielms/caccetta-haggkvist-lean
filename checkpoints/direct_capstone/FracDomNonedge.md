@@ -1,5 +1,9 @@
 # Prime-Reduced Deficit Non-Edge Program (`DEFICIT-FDN`) and Fractional Domination Bridge
 
+[Two prices for fractional domination](DomPrices.md) proves the strict floor three on every nonempty 4-free graph, proves the floor three on `dan27_rev`, and gives a graph-only LP sufficient for the remaining all-cutoff problem.
+
+**Update.** [The Seymour cap at a minimum](SeymourCap.md) gives an exact KKT counterexample to the pointwise cap in (5) and an 80-vertex prime obstruction to the degree-two certificate. The implication in (5) remains valid. [SeymourMinimum.lean](DirectCH/SeymourMinimum.lean) reduces literal CH to a single multiplier-weighted cap at positive global minima below the target. Existence of that certificate remains open.
+
 This guide accompanies [`DirectCH/FracDomNonedge.lean`](DirectCH/FracDomNonedge.lean) and the exact/LP check script [`check_frac_dom_nonedge.py`](check_frac_dom_nonedge.py). It directly bridges the proved weighted non-edge floor $w^\top E w > \tfrac{5}{2} r^2$ in [`AdaptiveDensity.md`](AdaptiveDensity.md) to the exact Caccetta–Häggkvist threshold $q(q-2)$ (i.e., $3$ at $q = 3$, $8$ at $q = 4$, $15$ at $q = 5$) via an unconstrained, modular-substitution-closed $C^1$ functional.
 
 ## 1. The Master Targets (`DEFICIT-FDN(q)` and `FRAC-DOM-NONEDGE(q)`)
