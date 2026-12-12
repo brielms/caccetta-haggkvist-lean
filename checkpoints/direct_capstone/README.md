@@ -5,6 +5,12 @@
 - The module uses mathlib, `LeanCH.BR.CH.Conjecture`, the vendored OAI second-neighborhood theorem, the finite minimax theorem in `LeanCH.BR.BRFiniteDual`, and the weighted and two-vertex Seymour results in `checkpoints.shen_extension.TiedDual`.
 - **Axioms:** `[propext, Classical.choice, Quot.sound]` (`#guard_msgs`-checked), 0 `sorry`, 0 `native_decide`, CI-strict clean.
 
+## Local choices of shifted rows
+
+[Selectors](Selectors.md) gives a common matrix certificate for the shifted inequalities. For each row allow a walk of at most $q-2$ steps. The sum of the minimum allowed scores on an entrywise nonnegative Gram matrix is nonpositive exactly when a single row-stochastic matrix works for all such tests. [SelectorRadius](DirectCH/SelectorRadius.lean) proves closure under complete substitutions and the implication to literal CH. The universal test remains open.
+
+[SelectorFibers](DirectCH/SelectorFibers.lean) handles every 3-free graph with a sink in each nonempty outgoing neighborhood, including repeated choices. [SelectorPacking](DirectCH/SelectorPacking.lean) covers interval circulants of every order above $qr$. [SelectorBlocks](DirectCH/SelectorBlocks.lean) allows partial joins. The [six-cycle](DirectCH/SelectorSix.lean) separates immediate successors from the longer walk test at five. The [27-vertex integer certificate](check_selector27.py) works despite a cyclic outgoing neighborhood without a sink.
+
 ## Support of the correction in the shifted form
 
 [Unit-capped nonedge thinning](NonedgeThinning.md) would imply literal CH if proved on every strongly connected $q$-free graph for $q\ge3$. [ThinningDual](DirectCH/ThinningDual.lean) proves the equivalence between a single matrix $0\le W\le E$ for all signed prices and the vector inequality with no sign restrictions. [VectorPacking](DirectCH/VectorPacking.lean) constructs this matrix on every interval circulant with $n\ge qr+1$. [BrownianThinning](DirectCH/BrownianThinning.lean) constructs it for every bipartite orientation at $q=3$.

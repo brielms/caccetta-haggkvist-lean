@@ -107,6 +107,13 @@ import checkpoints.direct_capstone.DirectCH.CriticalBCCT
 import checkpoints.direct_capstone.DirectCH.ThinningDual
 import checkpoints.direct_capstone.DirectCH.BrownianThinning
 import checkpoints.direct_capstone.DirectCH.MixedExample
+import checkpoints.direct_capstone.DirectCH.Selector
+import checkpoints.direct_capstone.DirectCH.SelectorDual
+import checkpoints.direct_capstone.DirectCH.SelectorFibers
+import checkpoints.direct_capstone.DirectCH.SelectorPacking
+import checkpoints.direct_capstone.DirectCH.SelectorSix
+import checkpoints.direct_capstone.DirectCH.SelectorBlocks
+import checkpoints.direct_capstone.DirectCH.SelectorRadius
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -214,6 +221,12 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `VectorPacking` constructs these weights on interval circulants and
    `BrownianThinning` on all bipartite orientations at three. `MixedExample`
    refutes the two unrestricted mixed-neighborhood hypotheses.
+   `SelectorDual` converts pointwise minima over allowed shifted rows
+   into one stochastic matrix for all nonnegative Gram tests.
+   `SelectorFibers` allows repeated choices of local sinks at three.
+   `SelectorPacking` and `SelectorRadius` handle interval circulants and
+   substitutions at every cutoff. `SelectorSix` shows why immediate
+   successors alone fail at five. `SelectorBlocks` allows partial joins.
    `IndependentPair`, `SeymourPressure` and `SeymourLayers` restrict
    large prices, force adjacency at every two-out row, and quantify
    the separation of the two inverse price vectors at cutoff three.
@@ -7339,3 +7352,237 @@ info: 'LeanCH.DirectCapstone.NonedgeEnergy.thinning_interval' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.NonedgeEnergy.thinning_interval
+
+/--
+info: 'LeanCH.DirectCapstone.selectorCost_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.selectorCost_smul
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorBound.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorBound.scalar
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorBound.smallRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorBound.smallRow
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorBound.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorBound.law
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.ShiftFirst.no_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.ShiftFirst.no_selector
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_selector
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorBound.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorBound.lower
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorTest.exists_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorTest.exists_bound
+
+/--
+info: 'LeanCH.DirectCapstone.selectorLocal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.selectorLocal_iff
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorFiber.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorFiber.collision
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorFiber.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorFiber.row
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorFiber.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorFiber.test
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorFiber.exists_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorFiber.exists_local
+
+/--
+info: 'LeanCH.DirectCapstone.selector_of_local_sinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.selector_of_local_sinks
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorPacking.vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorPacking.vector
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorPacking.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorPacking.bound
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorPacking.pack_of_permutations' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorPacking.pack_of_permutations
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorPacking.radius_of_permutations' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorPacking.radius_of_permutations
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorPacking.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorPacking.interval
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorSix.free' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorSix.free
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorSix.no_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorSix.no_local
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorSix.radius_works' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorSix.radius_works
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorBlocks.saving_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorBlocks.saving_nn
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorBlocks.split_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorBlocks.split_cost
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorBlocks.combine_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorBlocks.combine_local
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorBlocks.combine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorBlocks.combine_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorBlocks.restricted_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorBlocks.restricted_law
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorBlocks.budget_of_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorBlocks.budget_of_covered
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorBlocks.covered_of_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorBlocks.covered_of_diagonal
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorBlocks.covered_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorBlocks.covered_of_uniform
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorBlocks.of_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorBlocks.of_restricted
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorBlocks.partial_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorBlocks.partial_targets
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorBlocks.full_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorBlocks.full_targets
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorLocal.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorLocal.radius
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorRadius.local_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorRadius.local_three
+
+/--
+info: 'LeanCH.DirectCapstone.selectorRadius_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.selectorRadius_iff
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.ShiftFirst.strongly_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.ShiftFirst.strongly_connected
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_radius_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_radius_test
+
+/--
+info: 'LeanCH.DirectCapstone.SelectorBlocks.full_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SelectorBlocks.full_radius
