@@ -40,3 +40,17 @@ $$
 But $|V_a|+L_a+L_{a+d}+L_{a+2d}\le3r$, so $L_{a+d}\le L_a$. At a minimum $L_a=L_{a+d}=L_{a+2d}$. Thus $s=r-L_a>0$, $|V_a|\le3s$ and the internal degrees meet the two bounds for $s$. Every vertex tied inside this class was tied in the parent graph, since even completing all permitted joins leaves no room to exceed a parent bound. [TiedPartition.lean](DirectCH/TiedPartition.lean) proves this step even for incomplete joins.
 
 The class is a smaller counterexample and the corresponding subtree still covers its tied vertices. At a leaf the existing theorem gives the contradiction. In particular, in a least near-regular failure **even an interval quotient just on the positive support is impossible**. No proof that every such support admits a quotient is assumed here.
+
+## What a general failure would give
+
+[TiedPrime.lean](DirectCH/TiedPrime.lean) and [TiedQuotient.lean](DirectCH/TiedQuotient.lean) remove any requirement that the positive support itself be prime. `exceptional_of_near_regular` proves that a failure under the two degree bounds forces a finite graph $Q$ with all the following properties.
+
+* $Q$ is strongly connected, 3-free and prime. Every ordered nonedge has a two-step path and every arc lies on a directed square.
+* There is a strictly positive probability $w$ on all its vertices. At each $i$ one has $w(I_i)=w(Z_i)$, and $w(U)\le w(I(U)\setminus U)$ holds simultaneously for every $U\subseteq I_i$.
+* $Q$ is not isomorphic to any $C_{3d+1}(1,\ldots,d)$ with $d\ge1$.
+
+Indeed take a smallest quotient of the positive vertices with at least two classes and complete joins. A proper module would permit another contraction. Give each class its total probability. The expansion inequality on the quotient follows by applying expansion upstairs to all vertices of the chosen classes. In particular the incoming mass of a class is at most the nonneighbor mass. Reversed weighted Seymour inside the class gives a member whose internal incoming mass is at most its internal nonneighbor mass. The equality at that member gives the reverse inequality on exterior masses. Thus the quotient has exact balance even when the class sizes and the internal graphs vary.
+
+The nonedge path property descends from active two-step paths. If $a\to b$ and all exits of $b$ were also exits of $a$, a representative of $a$ would cover a representative of $b$ and all of its active children. Hence there is an exit $b\to k$ with $k$ nonadjacent to $a$, and the two-step return to $a$ completes a square. A cyclic labelling of the quotient permits the preceding projection and descent. The theorem follows by strong induction.
+
+The open classification question is whether such a noninterval prime graph exists. `literal_CH3_near_regular_of_prime_classification` gives the literal CH implication if there is none. Finding such a graph would refute the classification proposed here and would leave the original degree problem open.

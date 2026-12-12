@@ -79,6 +79,8 @@ import checkpoints.direct_capstone.DirectCH.TiedLift
 import checkpoints.direct_capstone.DirectCH.TiedPartition
 import checkpoints.direct_capstone.DirectCH.TiedSpread
 import checkpoints.direct_capstone.DirectCH.TiedNested
+import checkpoints.direct_capstone.DirectCH.TiedPrime
+import checkpoints.direct_capstone.DirectCH.TiedQuotient
 import checkpoints.direct_capstone.DirectCH.ArcBalls
 import checkpoints.direct_capstone.DirectCH.ArcBoundary
 import checkpoints.direct_capstone.DirectCH.SignedSlice
@@ -203,6 +205,8 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `TiedGaps` through `TiedNested` allow repeated substitution into
    intervals on the tied set. The local conditions are needed only at
    the leaves. The projection reaches all vertices at each split.
+   `TiedPrime` and `TiedQuotient` then reduce the general near-regular
+   case to classifying prime equality supports for the subset law.
    `ArcBalls` counts joint successor sets at every cutoff. `ArcBoundary`
    proves the triangle bound when their induced minimum outdegrees
    average at most one, without any lower bound on indegrees.
@@ -4791,6 +4795,96 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_nested_ties' depends on axioms: [pro
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_nested_ties
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Representation.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Representation.lift
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Representation.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Representation.paths
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Representation.no_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Representation.no_absorption
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Representation.bypass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Representation.bypass
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Representation.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Representation.strong
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Data.prime_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Data.prime_quotient
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Representation.price_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Representation.price_sum
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Representation.price_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Representation.price_pos
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Representation.price_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Representation.price_total
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Representation.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Representation.expansion
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Representation.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Representation.balance
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Representation.prime_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Representation.prime_tie
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Representation.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Representation.cyclic
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.exceptional_of_near_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.exceptional_of_near_regular
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_near_regular_of_prime_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_near_regular_of_prime_classification
 
 /--
 info: 'LeanCH.DirectCapstone.ArcBalls.arcSum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
