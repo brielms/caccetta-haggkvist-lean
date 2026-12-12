@@ -74,6 +74,11 @@ import checkpoints.direct_capstone.DirectCH.TiedRotation
 import checkpoints.direct_capstone.DirectCH.TiedRigidity
 import checkpoints.direct_capstone.DirectCH.TiedOrientation
 import checkpoints.direct_capstone.DirectCH.TiedClosure
+import checkpoints.direct_capstone.DirectCH.TiedGaps
+import checkpoints.direct_capstone.DirectCH.TiedLift
+import checkpoints.direct_capstone.DirectCH.TiedPartition
+import checkpoints.direct_capstone.DirectCH.TiedSpread
+import checkpoints.direct_capstone.DirectCH.TiedNested
 import checkpoints.direct_capstone.DirectCH.ArcBalls
 import checkpoints.direct_capstone.DirectCH.ArcBoundary
 import checkpoints.direct_capstone.DirectCH.SignedSlice
@@ -195,6 +200,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `TiedNeighborhoods` through `TiedClosure` prove the near-regular
    bound at all orders if the tied vertices have acyclic incoming
    neighborhoods or tournament outgoing neighborhoods.
+   `TiedGaps` through `TiedNested` allow repeated substitution into
+   intervals on the tied set. The local conditions are needed only at
+   the leaves. The projection reaches all vertices at each split.
    `ArcBalls` counts joint successor sets at every cutoff. `ArcBoundary`
    proves the triangle bound when their induced minimum outdegrees
    average at most one, without any lower bound on indegrees.
@@ -4561,6 +4569,228 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_tied_neighborhoods' depends on axiom
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_tied_neighborhoods
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.far_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.far_iff
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.free
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.Far.symm' does not depend on any axioms
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.Far.symm
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.Far.no_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.Far.no_parent
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.Far.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.Far.disjoint
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.split_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.split_gaps
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.Gap.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.Gap.far
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.Gap.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.Gap.cross
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.before_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.before_start
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.before_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.before_twice
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.three_starts' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.three_starts
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.unique_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.unique_end
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.start_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.start_step
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.Far.to_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.Far.to_start
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.to_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.to_next
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.Gap.to_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.Gap.to_next
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.clique_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.clique_end
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Interval.gap_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Interval.gap_clique
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.mem_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.mem_hits
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.reverse_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.reverse_inside
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.class_mass_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.class_mass_on
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.class_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.class_mass
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.no_common_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.no_common_head
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.outside_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.outside_pair
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.parents_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.parents_clique
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.place
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.placed_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.placed_arc
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.ActiveInterval.project
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Partition.reverse_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Partition.reverse_arc
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Partition.windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Partition.windows
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.partition_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.partition_descent
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.IntervalOn.equal_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.IntervalOn.equal_mass
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.IntervalOn.on_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.IntervalOn.on_active
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.IntervalOn.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.IntervalOn.extend
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.Nested.order_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.Nested.order_inside
+
+/--
+info: 'LeanCH.DirectCapstone.TiedNeighborhoods.order_of_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.TiedNeighborhoods.order_of_nested
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_nested_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_nested_ties
 
 /--
 info: 'LeanCH.DirectCapstone.ArcBalls.arcSum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
