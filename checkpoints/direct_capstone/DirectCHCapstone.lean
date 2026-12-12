@@ -62,6 +62,8 @@ import checkpoints.direct_capstone.DirectCH.ShiftMinimal
 import checkpoints.direct_capstone.DirectCH.SquareMass
 import checkpoints.direct_capstone.DirectCH.SquareFamily
 import checkpoints.direct_capstone.DirectCH.SquareReturns
+import checkpoints.direct_capstone.DirectCH.SeymourClones
+import checkpoints.direct_capstone.DirectCH.CommonCuts
 import checkpoints.direct_capstone.DirectCH.SpectralRefutations
 import checkpoints.direct_capstone.DirectCH.PsiFunctional
 import checkpoints.direct_capstone.DirectCH.OrientedClosure
@@ -129,6 +131,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `ShiftMinimal` tests arc deletion on that inverse. `SquareMass`,
    `SquareFamily` and `SquareReturns` force many directed squares and
    many rotations inside a common family of opposite pairs.
+   `SeymourClones` chooses one expanding probability for all subsets
+   of incoming neighborhoods. `CommonCuts` uses it for weak shifted
+   loads on both orientations at once.
    `IndependentPair`, `SeymourPressure` and `SeymourLayers` restrict
    large prices, force adjacency at every two-out row, and quantify
    the separation of the two inverse price vectors at cutoff three.
@@ -4115,6 +4120,84 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_sparse_squares' depends on axioms: [
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_sparse_squares
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.ShiftFirst.has_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.ShiftFirst.has_exit
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.Pressure.mem_freshParents' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.Pressure.mem_freshParents
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.Pressure.exists_expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.Pressure.exists_expanding
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.Pressure.Expanding.incoming_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.Pressure.Expanding.incoming_le
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.Pressure.Expanding.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.Pressure.Expanding.dual
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.Pressure.exists_expanding_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.Pressure.exists_expanding_dual
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.Pressure.exists_dual_incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.Pressure.exists_dual_incoming
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.Pressure.closedMissing_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.Pressure.closedMissing_add
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.Pressure.Dual.forward_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.Pressure.Dual.forward_cut
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.Pressure.Dual.reverse_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.Pressure.Dual.reverse_budget
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.Pressure.Dual.reverse_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.Pressure.Dual.reverse_cut
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.ShiftFirst.positive_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.ShiftFirst.positive_test
+
+/--
+info: 'LeanCH.DirectCapstone.UnitLoads.ShiftMinimal.common_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.UnitLoads.ShiftMinimal.common_cuts
 
 /--
 info: 'LeanCH.DirectCapstone.SeymourDeletion.order_of_at_most_one_low_indegree' depends on axioms: [propext, Classical.choice, Quot.sound]

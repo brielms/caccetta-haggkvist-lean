@@ -79,6 +79,14 @@ namespace ShiftFirst
 variable (F : ShiftFirst D q)
 include F
 
+theorem has_exit (i : V) : ∃ j, D i j := by
+  obtain ⟨w, pos, bad⟩ := F.strict
+  by_contra! none
+  have empty : outN D i = ∅ := by ext j; simp [mem_outN, none j]
+  have b := bad i
+  rw [empty, sum_empty, mul_zero, add_zero] at b
+  exact b.not_ge (single_le_sum (s := univ) (f := w) (fun j _ => (pos j).le) (mem_univ i))
+
 /-- Every nonzero nonnegative weighting on a proper support has a
 nonpositive slack at some vertex of its support. -/
 theorem boundary (w : V → ℝ) (nn : ∀ i, 0 ≤ w i)

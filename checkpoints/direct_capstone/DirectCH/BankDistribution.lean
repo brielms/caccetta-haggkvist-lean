@@ -140,15 +140,6 @@ namespace ShiftFirst
 variable [Nonempty V] (F : ShiftFirst D 3)
 include F
 
-omit [DecidableEq V] [Nonempty V] in
-private lemma exit (i : V) : ∃ j, D i j := by
-  obtain ⟨w, pos, bad⟩ := F.strict
-  by_contra! none
-  have empty : outN D i = ∅ := by ext j; simp [mem_outN, none j]
-  have b := bad i
-  rw [empty, sum_empty, mul_zero, add_zero] at b
-  exact b.not_ge (single_le_sum (s := univ) (f := w) (fun j _ => (pos j).le) (mem_univ i))
-
 private lemma test_load (x : V → ℝ) (nn : ∀ j, 0 ≤ x j) (nz : x ≠ 0) :
     ∃ e : Missing D,
       (3 * (Fintype.card V : ℝ) + 1) * (∑ j, (shiftInverse D 3 *ᵥ x) j) <
@@ -165,7 +156,7 @@ private lemma test_load (x : V → ℝ) (nn : ∀ j, 0 ≤ x j) (nz : x ≠ 0) :
       (le.antisymm (sum_nonneg (fun j _ => nonneg j)))
     have zero : z = 0 := funext fun j => eq j (mem_univ j)
     exact nz (by rw [← hz, zero, Matrix.mulVec_zero])
-  obtain ⟨i, j, ne, h⟩ := BankCount.scaled_pair F.free F.exit _ nonneg pos weak
+  obtain ⟨i, j, ne, h⟩ := BankCount.scaled_pair F.free F.has_exit _ nonneg pos weak
   exact ⟨⟨(i, j), ne⟩, h⟩
 
 /-- A common distribution covers more than a third of every inverse
