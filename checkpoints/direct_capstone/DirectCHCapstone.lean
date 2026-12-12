@@ -9,6 +9,7 @@ import checkpoints.direct_capstone.DirectCH.CH3SmallR
 import checkpoints.direct_capstone.DirectCH.PhiFunctional
 import checkpoints.direct_capstone.DirectCH.PhiVectorSPN
 import checkpoints.direct_capstone.DirectCH.SliceNonedgeSPN
+import checkpoints.direct_capstone.DirectCH.NonedgeThinning
 import checkpoints.direct_capstone.DirectCH.NonedgeSPN
 import checkpoints.direct_capstone.DirectCH.CriticalCore
 import checkpoints.direct_capstone.DirectCH.PairedCuts
@@ -102,6 +103,7 @@ import checkpoints.direct_capstone.DirectCH.EnergyPartitions
 import checkpoints.direct_capstone.DirectCH.SpectralRefutations
 import checkpoints.direct_capstone.DirectCH.PsiFunctional
 import checkpoints.direct_capstone.DirectCH.OrientedClosure
+import checkpoints.direct_capstone.DirectCH.CriticalBCCT
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -7036,3 +7038,171 @@ info: 'LeanCH.DirectCapstone.exists_not_simultaneous_unitCap_q2_n8' depends on a
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.exists_not_simultaneous_unitCap_q2_n8
+
+/--
+info: 'LeanCH.DirectCapstone.nonedgeThinningVec_of_primal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.nonedgeThinningVec_of_primal
+
+/--
+info: 'LeanCH.DirectCapstone.hasNonedgeThinning_iff_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.hasNonedgeThinning_iff_affine
+
+/--
+info: 'LeanCH.DirectCapstone.nonedgeThinningEnergy_outClosed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.nonedgeThinningEnergy_outClosed_le
+
+/--
+info: 'LeanCH.DirectCapstone.nonedgeThinningVec_of_outClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.nonedgeThinningVec_of_outClosed
+
+/--
+info: 'LeanCH.DirectCapstone.hasNonedgeThinning_of_outClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.hasNonedgeThinning_of_outClosed
+
+/--
+info: 'LeanCH.DirectCapstone.hasNonedgeThinning_of_sink' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.hasNonedgeThinning_of_sink
+
+/--
+info: 'LeanCH.DirectCapstone.hasNonedgeThinning_transitiveTournament' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.hasNonedgeThinning_transitiveTournament
+
+/--
+info: 'LeanCH.DirectCapstone.hasNonedgeThinning_of_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.hasNonedgeThinning_of_source
+
+/--
+info: 'LeanCH.DirectCapstone.hasNonedgeThinning_tightCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.hasNonedgeThinning_tightCycle
+
+/--
+info: 'LeanCH.DirectCapstone.nonedgeThinningVec_subst' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.nonedgeThinningVec_subst
+
+/--
+info: 'LeanCH.DirectCapstone.hasNonedgeThinning_subst' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.hasNonedgeThinning_subst
+
+/--
+info: 'LeanCH.DirectCapstone.sliceNonedgeSPN_of_nonedgeThinningVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.sliceNonedgeSPN_of_nonedgeThinningVec
+
+/--
+info: 'LeanCH.DirectCapstone.exists_terminal_outClosed_scc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.exists_terminal_outClosed_scc
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_strong_nonedgeThinningVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_strong_nonedgeThinningVec
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_strong_hasNonedgeThinning' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_strong_hasNonedgeThinning
+
+/--
+info: 'LeanCH.DirectCapstone.residualPlus_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.residualPlus_extends
+
+/--
+info: 'LeanCH.DirectCapstone.residualPlus_isQFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.residualPlus_isQFree
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.residual_self_eq_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.residual_self_eq_singleton
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.phiW_residual_self_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.phiW_residual_self_eq
+
+/--
+info: 'LeanCH.DirectCapstone.phiW_self_eq_secondN' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.phiW_self_eq_secondN
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.plusG_closedOutN_eq_compl_inN_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.plusG_closedOutN_eq_compl_inN_q3
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.expW_union_nonNeighbors_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.expW_union_nonNeighbors_q3
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.not_isWSaturated_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.not_isWSaturated_q3
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.exists_nonSaturation_cut_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.exists_nonSaturation_cut_q3
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.exists_nonSaturation_cut_rev_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.exists_nonSaturation_cut_rev_q3
+
+/--
+info: 'LeanCH.DirectCapstone.PurePSDCriticalObstruction.exists_strict_minimizing_extension_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PurePSDCriticalObstruction.exists_strict_minimizing_extension_q3
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_mixed_neighborhood_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_mixed_neighborhood_bound
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_weighted_mixed_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_weighted_mixed_neighborhood
