@@ -316,6 +316,7 @@ import checkpoints.direct_capstone.DirectCH.RowLower
 import checkpoints.direct_capstone.DirectCH.RowWitness
 import checkpoints.direct_capstone.DirectCH.RowThree
 import checkpoints.direct_capstone.DirectCH.CutStraddle
+import checkpoints.direct_capstone.DirectCH.SkewPencil
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -13713,3 +13714,117 @@ info: 'LeanCH.DirectCapstone.cheapSet_inN_avoids_twoStep' depends on axioms: [pr
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.cheapSet_inN_avoids_twoStep
+
+/--
+info: 'LeanCH.DirectCapstone.skew30_isQFree3' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.skew30_isQFree3
+
+/--
+info: 'LeanCH.DirectCapstone.skew30_shortReturnComplete3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.skew30_shortReturnComplete3
+
+/--
+info: 'LeanCH.DirectCapstone.pencilMat_zero_isUnit_of_card_mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.pencilMat_zero_isUnit_of_card_mod_three
+
+/--
+info: 'LeanCH.DirectCapstone.exists_skewCrossing_s1_n30' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.exists_skewCrossing_s1_n30
+
+/--
+info: 'LeanCH.DirectCapstone.pencil_transpose_null_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.pencil_transpose_null_eq
+
+/--
+info: 'LeanCH.DirectCapstone.skew_live_forces_neg_Ku' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.skew_live_forces_neg_Ku
+
+/--
+info: 'LeanCH.DirectCapstone.skew_live_forces_neg_vK' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.skew_live_forces_neg_vK
+
+/--
+info: 'LeanCH.DirectCapstone.pencil_inv_seymour_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.pencil_inv_seymour_ge
+
+/--
+info: 'LeanCH.DirectCapstone.pencil_mass_pole_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.pencil_mass_pole_floor
+
+/--
+info: 'LeanCH.DirectCapstone.shiftInv_seymour_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.shiftInv_seymour_ge_two
+
+/--
+info: 'LeanCH.DirectCapstone.shiftInv_sub_two_in_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.shiftInv_sub_two_in_cone
+
+/--
+info: 'LeanCH.DirectCapstone.twoEqualizer_seymour_gap_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.twoEqualizer_seymour_gap_three
+
+/--
+info: 'LeanCH.DirectCapstone.seymour_mass_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.seymour_mass_floor
+
+/--
+info: 'LeanCH.DirectCapstone.shiftEqualizer_outExcess_mass_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.shiftEqualizer_outExcess_mass_ge_one
+
+/--
+info: 'LeanCH.DirectCapstone.strictE_kills_live_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.strictE_kills_live_pencil
+
+/--
+info: 'LeanCH.DirectCapstone.strictE_oneWayCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.strictE_oneWayCut
+
+/--
+info: 'LeanCH.DirectCapstone.strictE_of_arcSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.strictE_of_arcSub
+
+/--
+info: 'LeanCH.DirectCapstone.strictE_subst' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.strictE_subst
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_strictE' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_strictE
