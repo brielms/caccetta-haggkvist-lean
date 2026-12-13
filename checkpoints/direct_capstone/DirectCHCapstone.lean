@@ -352,6 +352,11 @@ import checkpoints.direct_capstone.DirectCH.UniformChildren
 import checkpoints.direct_capstone.DirectCH.NonedgePayment
 import checkpoints.direct_capstone.DirectCH.PaymentThree
 import checkpoints.direct_capstone.DirectCH.AffinePayment
+import checkpoints.direct_capstone.DirectCH.RowProduct
+import checkpoints.direct_capstone.DirectCH.ProductTest
+import checkpoints.direct_capstone.DirectCH.ProductCone
+import checkpoints.direct_capstone.DirectCH.ProductPrime
+import checkpoints.direct_capstone.DirectCH.ProductThree
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -549,6 +554,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    positive game on the uniform interpolation interval.
    `AffinePayment` gives a sufficient test with only three linear
    inequalities per quadratic in the parameter.
+   `RowProduct` through `ProductThree` isolate a negative product
+   of the two row slacks on a prime strongly connected graph. All
+   other products vanish. A weighted quadratic certificate on the
+   cone of Seymour slacks suffices to exclude this obstruction.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -14766,6 +14775,108 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_affine_payments' depends on axioms: 
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_affine_payments
+
+/--
+info: 'LeanCH.DirectCapstone.RowProduct.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowProduct.isolate
+
+/--
+info: 'LeanCH.DirectCapstone.RowProduct.Isolated.wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowProduct.Isolated.wins
+
+/--
+info: 'LeanCH.DirectCapstone.RowProduct.Test.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowProduct.Test.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.RowProduct.through_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowProduct.through_iff
+
+/--
+info: 'LeanCH.DirectCapstone.RowProduct.Through.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowProduct.Through.switch
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_row_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_row_products
+
+/--
+info: 'LeanCH.DirectCapstone.RowProduct.Bound.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowProduct.Bound.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.RowProduct.test_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowProduct.test_of_bounds
+
+/--
+info: 'LeanCH.DirectCapstone.RowProduct.Certificate.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowProduct.Certificate.bound
+
+/--
+info: 'LeanCH.DirectCapstone.RowProduct.Certificate.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowProduct.Certificate.test
+
+/--
+info: 'LeanCH.DirectCapstone.RowProduct.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowProduct.child
+
+/--
+info: 'LeanCH.DirectCapstone.RowProduct.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowProduct.prime
+
+/--
+info: 'LeanCH.DirectCapstone.RowProduct.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowProduct.strong
+
+/--
+info: 'LeanCH.DirectCapstone.RowProduct.Strict.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowProduct.Strict.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.RowProduct.prime_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowProduct.prime_iff
+
+/--
+info: 'LeanCH.DirectCapstone.RowProduct.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowProduct.route
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_product_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_product_certificates
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
