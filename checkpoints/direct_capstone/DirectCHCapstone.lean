@@ -298,6 +298,7 @@ import checkpoints.direct_capstone.DirectCH.DomPriceStructure
 import checkpoints.direct_capstone.DirectCH.StarPlusReduction
 import checkpoints.direct_capstone.DirectCH.StarPlusGraph
 import checkpoints.direct_capstone.DirectCH.SeymourPack
+import checkpoints.direct_capstone.DirectCH.CutStraddle
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -13151,3 +13152,87 @@ info: 'LeanCH.DirectCapstone.twoEqualizer_cut_variance_floor' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.twoEqualizer_cut_variance_floor
+
+/--
+info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.reciprocal_hinge_le
+
+/--
+info: 'LeanCH.DirectCapstone.price_min_spread_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.price_min_spread_floor
+
+/--
+info: 'LeanCH.DirectCapstone.doublyCheap_arc_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.doublyCheap_arc_floor
+
+/--
+info: 'LeanCH.DirectCapstone.doublyCheap_twoEqualizer_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.doublyCheap_twoEqualizer_floor
+
+/--
+info: 'LeanCH.DirectCapstone.doublyCheap_mass_gt_three_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.doublyCheap_mass_gt_three_W
+
+/--
+info: 'LeanCH.DirectCapstone.exists_doublyCheap_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.exists_doublyCheap_arc
+
+/--
+info: 'LeanCH.DirectCapstone.straddle_obstruction_with_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.straddle_obstruction_with_floor
+
+/--
+info: 'LeanCH.DirectCapstone.no_monotone_row_cutPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.no_monotone_row_cutPrices
+
+/--
+info: 'LeanCH.DirectCapstone.twoEqualizer_seymourFisher_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.twoEqualizer_seymourFisher_gap
+
+/--
+info: 'LeanCH.DirectCapstone.twoEqualizer_l1_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.twoEqualizer_l1_ge_two
+
+/--
+info: 'LeanCH.DirectCapstone.no_selfDual_shiftEqualizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.no_selfDual_shiftEqualizer
+
+/--
+info: 'LeanCH.DirectCapstone.cheapSet_saturation_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.cheapSet_saturation_identity
+
+/--
+info: 'LeanCH.DirectCapstone.cheapSet_saturation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.cheapSet_saturation_bound
+
+/--
+info: 'LeanCH.DirectCapstone.cheapSet_inN_avoids_twoStep' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.cheapSet_inN_avoids_twoStep
