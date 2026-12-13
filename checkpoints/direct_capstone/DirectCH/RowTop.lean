@@ -81,9 +81,10 @@ private theorem improve (win : Wins D T) (nx : ∀ i, 0 ≤ x i)
 
 /-- Both sets of caps may vary independently. A single winning policy
 attains the componentwise minimum over all winning inverse responses. -/
-theorem greatest (C : Core D S) (na : ∀ i, 0 ≤ a i) (nb : ∀ i, 0 ≤ b i) :
+theorem attained (C : Core D S) (na : ∀ i, 0 ≤ a i) (nb : ∀ i, 0 ≤ b i) :
     ∃ x, (∀ i, 0 ≤ x i) ∧ AtTop D a b x ∧ (∀ y, Capped D a b y → y ≤ x) ∧
-      ∀ T, Wins D T → x ≤ (pick D T)⁻¹ *ᵥ bill T a b := by
+      (∀ T, Wins D T → x ≤ (pick D T)⁻¹ *ᵥ bill T a b) ∧
+      ∃ T, Wins D T ∧ x = (pick D T)⁻¹ *ᵥ bill T a b := by
   classical
   let R (U : Finset V) := (pick D U)⁻¹ *ᵥ bill U a b
   let W := univ.filter (Wins D)
@@ -121,12 +122,18 @@ theorem greatest (C : Core D S) (na : ∀ i, 0 ≤ a i) (nb : ∀ i, 0 ≤ b i) 
     split
     · exact (c i).1
     exact (c i).2
-  refine ⟨R T, nn, ⟨cap, fun i => ?_⟩, fun y h => pay y h T win, pay _ cap⟩
+  refine ⟨R T, nn, ⟨cap, fun i => ?_⟩, fun y h => pay y h T win, pay _ cap, T, win, rfl⟩
   have e := congrFun eq i
   rw [pick_load, bill] at e
   split at e
   · exact .inl e
   exact .inr e
+
+theorem greatest (C : Core D S) (na : ∀ i, 0 ≤ a i) (nb : ∀ i, 0 ≤ b i) :
+    ∃ x, (∀ i, 0 ≤ x i) ∧ AtTop D a b x ∧ (∀ y, Capped D a b y → y ≤ x) ∧
+      ∀ T, Wins D T → x ≤ (pick D T)⁻¹ *ᵥ bill T a b := by
+  obtain ⟨x, nx, top, big, low, _⟩ := attained C na nb
+  exact ⟨x, nx, top, big, low⟩
 
 /-- Any nonempty intersection of signed caps has a greatest element.
 At every vertex at least one of its two caps is attained. -/

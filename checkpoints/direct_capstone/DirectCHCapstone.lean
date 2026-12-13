@@ -372,6 +372,8 @@ import checkpoints.direct_capstone.DirectCH.RowCounter
 import checkpoints.direct_capstone.DirectCH.RowCoins
 import checkpoints.direct_capstone.DirectCH.RowSquares
 import checkpoints.direct_capstone.DirectCH.RowRefutation
+import checkpoints.direct_capstone.DirectCH.RowPeak
+import checkpoints.direct_capstone.DirectCH.PeakSquares
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -587,6 +589,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    of that system at order 62. The single semidefinite test of
    `RowSquares` excludes the obstruction and every 3-free graph
    satisfying the reverse norm comparison.
+   `RowPeak` lowers the Seymour cap to zero and raises it at just
+   one vertex with a negative shifted score. `PeakSquares` rules out
+   the resulting prices by a quadratic certificate on the shifted cap.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -15224,6 +15229,42 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_row_squares' depends on axioms: [pro
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_row_squares
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.attained
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.spike
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.peak
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.Separation.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.Separation.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.PeakCertificate.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.PeakCertificate.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_peak_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_peak_certificates
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
