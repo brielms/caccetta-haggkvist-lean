@@ -14,7 +14,7 @@ def Separated : Prop :=
     ∀ (V : Type) [Fintype V] [DecidableEq V] (D : V → V → Prop) [DecidableRel D]
       (w : V → ℝ) (b d : ℝ), ¬ Frame D w b δ d
 
-private def OrderBound (c : ℝ) : Prop :=
+def OrderBound (c : ℝ) : Prop :=
   ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V] (D : V → V → Prop)
     [DecidableRel D] (r : ℕ), IsQFree D 3 → (∀ i, r ≤ (outN D i).card) →
       (r : ℝ) ≤ c * Fintype.card V
@@ -109,7 +109,7 @@ end Product
 the same coefficient works with the root removed. A violating graph as
 the outer factor of a lexicographic product yields a uniform additive
 improvement to any previous bound. Iterating makes that impossible. -/
-private theorem drop_root {c : ℝ} (h : OrderBound c) (V : Type)
+theorem drop_root {c : ℝ} (h : OrderBound c) (V : Type)
     [Fintype V] [DecidableEq V] [Nonempty V] (D : V → V → Prop)
     [DecidableRel D] (r : ℕ) (hf : IsQFree D 3) (deg : ∀ i, r ≤ (outN D i).card) :
     (r : ℝ) ≤ c * ((Fintype.card V : ℝ) - 1) := by

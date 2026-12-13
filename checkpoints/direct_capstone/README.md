@@ -2,6 +2,8 @@
 
 [`DirectCHCapstone.lean`](DirectCHCapstone.lean) imports the [proof modules](DirectCH/) and checks their public results with `#print axioms`.
 
+**[Explicit degree bound at cutoff three](DuplexDegree.md).** [DuplexDegree](DirectCH/DuplexDegree.lean) proves the literal cycle bound whenever $r>0.34270185(n-1)$, as well as the corresponding weighted outdegree theorem. The proof charges a missing pair when both orders escape the selected two-step paths. There is no indegree assumption. The range down to $1/3$ remains open.
+
 **[Independent triples at cutoff three](ForkLiteral.md).** [ForkLiteral](DirectCH/ForkLiteral.lean) proves the literal cycle bound for constant outdegree $r>0$, $0<n\le3r$ and independence number at most three. An irregular version tests indegrees only at vertices with outdegree above $r$. A quantitative form counts independent triples that extend to four-sets.
 
 **[Overlapping independent four-sets](QuarterThree.md).** [QuarterThree](DirectCH/QuarterThree.lean) extends the constant-outdegree result to graphs where no two independent four-sets share a triple. No assumption on common nonneighborhoods is needed.

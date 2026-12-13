@@ -72,7 +72,7 @@ private lemma product_row {U : Type} [Fintype U] [DecidableEq U]
   rw [eq, sum_union dis, sum_product, sum_product]
   simp only [← mul_sum, tv, mul_one, sum_singleton]
 
-private lemma remove_atom [Nonempty V] (hc : 0 ≤ c) (bound : Bound c)
+lemma remove_atom [Nonempty V] (hc : 0 ≤ c) (bound : Bound c)
     (free : IsQFree D 3) (nn : ∀ i, 0 ≤ w i) (tot : ∑ i, w i = 1) :
     ∃ i, (∑ j ∈ outN D i, w j) ≤ c * (1 - w i) := by
   classical

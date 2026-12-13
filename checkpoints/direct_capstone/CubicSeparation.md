@@ -1,5 +1,8 @@
 # The cubic threshold cannot be approached
 
+**Update.** [DuplexDegree](DuplexDegree.md) gives the explicit coefficient
+$0.34270185$ by counting the two directions of uncovered nonedges.
+
 **Lean proves a uniform strict improvement at cutoff three.** The
 coefficient is separated from the old cubic root by an absolute
 positive amount. The proof does not give a useful new decimal
