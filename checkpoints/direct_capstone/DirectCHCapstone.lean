@@ -361,6 +361,11 @@ import checkpoints.direct_capstone.DirectCH.RowSplit
 import checkpoints.direct_capstone.DirectCH.SplitDepth
 import checkpoints.direct_capstone.DirectCH.SplitThree
 import checkpoints.direct_capstone.DirectCH.SplitDual
+import checkpoints.direct_capstone.DirectCH.SplitShares
+import checkpoints.direct_capstone.DirectCH.SplitRates
+import checkpoints.direct_capstone.DirectCH.RateLift
+import checkpoints.direct_capstone.DirectCH.RateScores
+import checkpoints.direct_capstone.DirectCH.RateThree
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -566,6 +571,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    by linear decompositions of the same vector. Testing blocks of
    any size suffices. The full block is exact for the simultaneous
    row problem, and singleton blocks admit linear score certificates.
+   `SplitShares` through `RateThree` couple the branch weights across
+   all nonnegative demands. Coordinate demands suffice for a common
+   solution. Incompatible linear bounds on the same weights rule it out.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -14969,6 +14977,126 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_split_scores' depends on axioms: [pr
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_split_scores
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.atom_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.atom_shares
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.core_play' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.core_play
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Slice.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Slice.combine
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Choice.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Choice.combine
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Play.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Play.combine
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.all_rates_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.all_rates_iff
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Slice.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Slice.cone
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Play.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Play.lift
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Shared.at_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Shared.at_rate
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.shared_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.shared_of_core
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Quota.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Quota.bound
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.quota_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.quota_collision
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.AllPivots.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.AllPivots.uniform
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Eliminates.removes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Eliminates.removes
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Uniform.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Uniform.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Removes.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Removes.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.uniform_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.uniform_through
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.uniform_iff
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.rate_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.rate_switch
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_shared_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_shared_rates
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]

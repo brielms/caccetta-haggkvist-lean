@@ -4,7 +4,7 @@ Run on Colab with NumPy, SciPy and SymPy. HiGHS selects supports.
 Only integer checks on nonnegative coefficients decide acceptance.
 """
 from fractions import Fraction
-from math import lcm
+from math import isqrt, lcm
 
 import numpy as np
 import scipy.optimize as opt
@@ -27,8 +27,14 @@ def equations(A, i, rate):
     n = len(A)
     H = 3*A + np.eye(n, dtype=int) - 1
     F = H - A + A.T
-    G = rate.denominator * F - rate.numerator * H[i]
-    C = rate.denominator * H - rate.numerator * H[i]
+    if isinstance(rate, Fraction):
+        num, den = rate.numerator, rate.denominator
+    else:
+        assert rate.shape == (n,) and np.issubdtype(rate.dtype, np.integer)
+        assert min(rate) >= 0 and rate[i] == 1
+        num, den = rate[:, None], 1
+    G = den * F - num * H[i]
+    C = den * H - num * H[i]
     # The common inequalities are Lx <= 0. At row j attach either
     # -G[j] or the three inequalities C[j], -C[j], F[j].
     L = np.vstack([G, F[i], -np.eye(n, dtype=int), -H[i]])
@@ -56,11 +62,15 @@ def verified(M, b, ids, values, den):
 
 def prove(A, i, rate):
     M, b = equations(A, i, rate)
+    return certify(M, b, (len(A), i))
+
+
+def certify(M, b, label):
     res = opt.linprog(np.ones(M.shape[1]), A_eq=M, b_eq=b,
                       options={"primal_feasibility_tolerance": 1e-9,
                                "dual_feasibility_tolerance": 1e-9})
     if not res.success:
-        raise ArithmeticError((len(A), i, res.message))
+        raise ArithmeticError((label, res.message))
     ids = np.flatnonzero(res.x > 1e-10)
     for bound in (1000, 100000, 10000000):
         v = [Fraction(float(res.x[k])).limit_denominator(bound) for k in ids]
@@ -73,27 +83,30 @@ def prove(A, i, rate):
     exact = DomainMatrix.from_list_sympy(*B.shape, B.tolist()).to_sparse()
     reduced, den, piv = exact.rref_den()
     if tuple(piv) != tuple(range(len(ids))):
-        raise ArithmeticError((len(A), i, "basis"))
+        raise ArithmeticError((label, "basis"))
     values = [int(reduced.rep[j].get(len(ids), 0)) for j in range(len(ids))]
     den = int(den)
     if den < 0:
         den, values = -den, [-v for v in values]
     if not verified(M, b, ids, values, den):
-        raise ArithmeticError((len(A), i, "not certified"))
+        raise ArithmeticError((label, "not certified"))
     return len(values)
 
 
-def check_obstruction(A):
+def primal(M, b, extra=None):
     # x is the first block. Other blocks are the negatives of the
     # shifted pieces. Transposing the certificate equations checks
     # membership in every branch, independently at the same x.
-    M, b = equations(A, 0, Fraction(1, 2))
-    n = len(A)
+    n = isqrt(len(b))
+    target = [b] if extra is None else [b, extra]
+    rhs = [1] if extra is None else [1, 0]
     sol = opt.linprog(np.r_[np.ones(n), np.zeros(n*n-n)], A_ub=M.T,
-                      b_ub=np.zeros(M.shape[1]), A_eq=[b], b_eq=[1],
+                      b_ub=np.zeros(M.shape[1]), A_eq=target, b_eq=rhs,
                       bounds=(None, None))
     assert sol.success
     active = M.T[np.abs(M.T @ sol.x) < 1e-9].toarray()
+    if extra is not None:
+        active = np.vstack([active, extra])
     L = DomainMatrix.from_list_sympy(*active.shape, active.tolist()).to_sparse()
     N = L.nullspace()
     assert N.shape == (1, n*n)
@@ -101,7 +114,34 @@ def check_obstruction(A):
     if b @ q < 0:
         q = -q
     assert b @ q > 0 and max(M.T.toarray() @ q) <= 0
+    if extra is not None:
+        assert extra @ q == 0
+
+
+def check_obstruction(A):
+    primal(*equations(A, 0, Fraction(1, 2)))
     print("15-vertex pivot 0 survives rate 1/2", flush=True)
+
+
+def check_shares(A):
+    # Compare the shifted share at row 1, keeping the pivot at 0.
+    n = len(A)
+    I = np.eye(n, dtype=int)
+    for j in (4, 1):
+        r = I[0] + 2*I[j]
+        M, b = equations(A, 0, r)
+        # b.q is the pivot level. The second block is minus the
+        # shifted piece for row 1, so c.q is its pivot level.
+        c = np.zeros_like(b)
+        c[n:2*n] = -b[:n]
+        # First prove individual feasibility with share 1 or 0.
+        primal(M, b, c - b if j == 4 else c)
+        # Bound every possible share using a nonnegative combination
+        # of inequalities. The first demand forces 2 b.q <= 5 c.q.
+        # The second demand forces c.q <= 0.
+        count = certify(M, 2*b - 5*c if j == 4 else c, ("share", j))
+        print("Demand e0 + 2 e" + str(j), "certified with", count,
+              "multipliers", flush=True)
 
 
 def main():
@@ -115,6 +155,7 @@ def main():
         assert (A + A @ A + A.T + np.eye(n, dtype=int) > 0).all()
         if rows == PRIME15:
             check_obstruction(A)
+            check_shares(A)
         if rows == SKEW30:
             x = np.r_[np.ones(4, dtype=int), np.zeros(26, dtype=int)]
             H = 3*A + np.eye(n, dtype=int) - 1

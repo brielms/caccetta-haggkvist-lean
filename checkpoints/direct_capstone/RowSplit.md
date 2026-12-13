@@ -6,6 +6,11 @@ simultaneous row problem. The smallest nontrivial test uses two pieces
 per row and suffices on all three controls below, including the 15-vertex
 example left unresolved by the [quadratic test](RowProduct.md).
 
+[Shared demands](RateThree.md) now tests all nonnegative right hand
+sides together in one linear program per pivot. On the 15-vertex
+example two individually feasible demands give incompatible bounds
+on the same row choice.
+
 ## Where the shared price comes from
 
 Write $H=I+3A-J$ and $F=I+2A+A^\top-J$. At a least failure of the
