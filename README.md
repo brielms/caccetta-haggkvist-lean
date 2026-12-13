@@ -2,7 +2,7 @@
 
 **Conjecture (open):** every loopless digraph on `n ≥ 1` vertices with minimum outdegree `r ≥ 1` has a directed cycle of length at most `q = ⌈n / r⌉`.
 
-Every theorem below is formally verified in Lean 4 with **zero `sorry`**, **zero `native_decide`**, and axioms strictly within `[propext, Classical.choice, Quot.sound]`, pinned by `#guard_msgs`. Proof details are in the accompanying paper ([`paper/main.pdf`](paper/main.pdf) · [LaTeX source](paper/main.tex)); this README indexes the main verified entry points.
+Every theorem below is formally verified in Lean 4 with **zero `sorry`**, **zero `native_decide`**, and axioms strictly within `[propext, Classical.choice, Quot.sound]`, pinned by `#guard_msgs`. Proof details are in the accompanying papers — above the diagonal ([`paper/above_diagonal/upper_half_plane.pdf`](paper/above_diagonal/upper_half_plane.pdf) · [LaTeX source](paper/above_diagonal/upper_half_plane.tex)) and the subdiagonal frontier ([`paper/main.pdf`](paper/main.pdf) · [LaTeX source](paper/main.tex)); this README indexes the main verified entry points.
 
 ---
 
@@ -10,7 +10,7 @@ Every theorem below is formally verified in Lean 4 with **zero `sorry`**, **zero
 
 | Region | Verified range | Entry point |
 |---|---|---|
-| **Above the diagonal** | 100% closed for every `r ≥ 1` and `n ≥ r² − r + 1` (`q = ⌈n / r⌉ ≥ r`, 0 open cells) | [`AboveDiagonalAll.lean`](checkpoints/above_diagonal/AboveDiagonalAll.lean) |
+| **Above the diagonal** | 100% closed for every `r ≥ 1` and `n ≥ r² − r + 1` (`q = ⌈n / r⌉ ≥ r`, 0 open cells) | [`AboveDiagonalAll.lean`](checkpoints/above_diagonal/AboveDiagonalAll.lean) · [paper](paper/above_diagonal/upper_half_plane.pdf) |
 | **First subdiagonal** | 100% closed unconditionally for every `q ≥ 1` (`r = q + 1`, 0 open cells) | [`SubdiagonalAll.lean`](checkpoints/subdiagonal/SubdiagonalAll.lean) |
 | **Second subdiagonal** | Closed unconditionally for every `q ≥ 65` (`r = q + 2`, odd & even, zero lookup tables, `chdegAt_subdiag2_ge_65`; plus `1 ≤ q ≤ 7`; finite gap `8 ≤ q ≤ 64`) | [`UniformSubdiagDelta.lean`](checkpoints/subdiagonal/UniformSubdiagDelta.lean) · [`SubdiagonalAll.lean`](checkpoints/subdiagonal/SubdiagonalAll.lean) |
 | **Third subdiagonal (odd `q`)** | Closed unconditionally for every odd `q ≥ 77` (`r = q + 3`, zero lookup tables, zero `TightPair`, `chdegAt_subdiag3_odd_ge_77`; plus `1 ≤ q ≤ 6`) | [`TiltedBallWalkQ3Odd.lean`](checkpoints/subdiagonal/TiltedBallWalkQ3Odd.lean) · [`SubdiagonalAll.lean`](checkpoints/subdiagonal/SubdiagonalAll.lean) |

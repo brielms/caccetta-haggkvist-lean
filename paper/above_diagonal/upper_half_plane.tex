@@ -1,0 +1,1508 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=2em
+\renewcommand{\_}{\textunderscore\allowbreak}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\outN}{N^+}
+\newcommand{\inN}{N^-}
+\newcommand{\dout}{d^+}
+\newcommand{\din}{d^-}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\Reach}{R}
+\newcommand{\outR}{R^+}
+\newcommand{\inR}{R^-}
+\newcommand{\step}{\sigma}
+\newcommand{\iter}{\Sigma}
+\newcommand{\dpRaw}{\Phi_0}
+\newcommand{\dpMono}{\Phi}
+\newcommand{\bill}{\beta}
+\newcommand{\Tl}{\mathrm{Tl}}
+\newcommand{\safe}{\mathrm{safe}}
+\newcommand{\anc}{\mathrm{anc}}
+\newcommand{\within}{\mathrm{within}}
+\newcommand{\pospart}[1]{(#1)_+}
+
+\title{\textbf{The Caccetta--H\"aggkvist Conjecture Above the Diagonal}}
+\author{Matthew Briel}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Caccetta--H\"aggkvist conjecture asserts that every simple loopless directed graph on $n \ge 1$ vertices with minimum out-degree at least $r \ge 1$ contains a directed cycle of length at most $\lceil n/r \rceil$.
+In 2000, Shen proved that the conjecture holds whenever $n \ge 2r^2 - 3r + 1$ (equivalently, $q = \lceil n/r \rceil \ge 2r - 2$).
+In this paper we lower this quadratic threshold by a factor of two and resolve the entire above-the-diagonal half-plane $q \ge r$: every loopless digraph on $n \ge 1$ vertices with minimum out-degree $r \ge 1$ and $n \ge r^2 - r + 1$ (equivalently $r \le \lceil n/r \rceil$) contains a directed cycle of length at most $\lceil n/r \rceil$.
+
+Our proof proceeds by strong induction on $r$ and reduces each pair $(q, r)$ to half-depth breadth-first ball growth floors via a tight-pair application of Seymour's second-neighborhood theorem on reverse reachability.
+Shallow layers up to depth $K(q, r) \approx 2 + \lfloor d_0(q - d_0)/r \rfloor$ (with $d_0 = \min(r - 1, \lfloor (q + 1)/2 \rfloor)$) are established directly using deficiency completions and greedy retained-segment peeling.
+Deep layers are controlled by a double-counting inequality on $b$-step reachability, coupled with a multi-step dynamic programming puncture floor incorporating a $(t+1)$-step free jump, and reduced via Abel summation using a universal $2r$-step monotonicity bound.
+A two-piece linear minorant closes the entire infinite tail $r \ge 90 \lor q \ge r + 13 \lor q^3 > 89 r^2$, including a completely symbolic, table-free proof for all $q \ge 232$.
+Tight zero-excess configurations on and near the diagonal $q = r$ are handled by a wide-top excursion analysis, complete-fan forcing, and shaved-suffix detachment.
+The remaining bounded region of $722$ integer pairs ($10 \le r \le 89$, $r \le q \le \min(r + 12, 2r - 6)$, $q^3 \le 89 r^2$) is closed by explicit arithmetic certificates.
+The complete proof and all finite certificate checks have been formally verified in Lean~4.
+
+\medskip
+\noindent\textbf{MSC 2020:} 05C20, 05C35, 05C38.\\
+\noindent\textbf{Keywords:} Caccetta--H\"aggkvist conjecture, directed girth, breadth-first search, Seymour's second-neighborhood theorem, extremal digraphs.
+\end{abstract}
+
+%=============================================================================
+\section{Introduction}
+\label{sec:intro}
+%=============================================================================
+
+A \emph{digraph} $D = (V, A)$ in this paper is finite, simple, and loopless: its vertex set $V$ is finite and its arc set $A \subseteq V \times V$ contains no loops $(v, v)$ and no parallel arcs.
+For a vertex $v \in V$ and a subset $W \subseteq V$, we write $\outN_W(v) = \{w \in W : (v, w) \in A\}$ and $\dout_W(v) = |\outN_W(v)|$, abbreviating $\outN(v) = \outN_V(v)$ and $\dout(v) = \dout_V(v)$.
+The minimum out-degree of $D$ is $\delta^+(D) = \min_{v \in V} \dout(v)$, and the \emph{girth} of $D$ is the length of its shortest directed cycle.
+
+Extending an earlier conjecture of Behzad, Chartrand, and Wall~\cite{BCW70} for regular digraphs, Caccetta and H\"aggkvist~\cite{CH78} proposed the following fundamental problem in extremal digraph theory.
+
+\begin{conjecture}[Caccetta--H\"aggkvist~\cite{CH78}]
+\label{conj:ch}
+Every loopless digraph on $n \ge 1$ vertices with minimum out-degree at least $r \ge 1$ contains a directed cycle of length at most $\lceil n/r \rceil$.
+\end{conjecture}
+
+It is natural to parameterize Conjecture~\ref{conj:ch} by the pair $(q, r) \in \N \times \N$, where $q = \lceil n/r \rceil$ is the target girth cutoff and $r$ is the minimum out-degree.
+Call a digraph $(D, W)$ \emph{$q$-free} if its induced subdigraph $D[W]$ contains no directed cycle of length $m$ with $1 \le m \le q$.
+We define the vertex-set predicate
+\begin{equation}
+\label{eq:chdegat}
+  \CH(q, r) \;:\Longleftrightarrow\;
+  \text{every nonempty $q$-free digraph $(D, W)$ with $\delta^+(D[W]) \ge r$ satisfies $|W| > qr$.}
+\end{equation}
+For positive integers $n, r$, the assertion $\CH(q, r)$ is equivalent to saying that every loopless digraph on $1 \le n \le qr$ vertices with $\delta^+(D) \ge r$ contains a directed cycle of length at most $q$; this matches Conjecture~\ref{conj:ch} whenever $\lceil n/r \rceil = q$, so proving $\CH(q, r)$ for all $q \ge r$ is equivalent to establishing Conjecture~\ref{conj:ch} for every $n \ge r^2 - r + 1$.
+
+Conjecture~\ref{conj:ch} has attracted sustained attention for nearly half a century; see Sullivan~\cite{Sullivan06} for a comprehensive survey.
+Progress has fallen along three principal fronts:
+\begin{itemize}[nosep]
+  \item \emph{Fixed small cutoffs $q$ (dense regime).}
+    The case $q = 3$ (forcing a directed triangle when $\delta^+(D) \ge n/3$) is perhaps the most famous special case.
+    Following Bondy's subgraph-counting framework~\cite{Bondy97}, successive bounds on the threshold constant $\delta^+(D)/n$ were obtained by Shen~\cite{Shen98} ($3 - \sqrt{7} \approx 0.3542$), Hamburger, Haxell, and Kostochka~\cite{HHK07} ($0.3531$), and Hladk\'y, Kr\'al', and Norin~\cite{HKN17} ($0.3465$); see also Chudnovsky, Seymour, and Sullivan~\cite{CSS08} and Razborov~\cite{Razborov13} for related density and flag-algebra results.
+  \item \emph{Additive-error bounds.}
+    Chv\'atal and Szemer\'edi~\cite{CS83} proved that every $n$-vertex digraph with $\delta^+(D) \ge r$ has girth at most $n/r + 2500$.
+    This additive constant was lowered to $304$ by Nishimura~\cite{Nishimura88} and to $73$ by Shen~\cite{Shen02}.
+  \item \emph{Small out-degrees $r$ and large cutoffs $q$ (sparse regime).}
+    Conjecture~\ref{conj:ch} was established for $r = 2$ by Caccetta and H\"aggkvist~\cite{CH78}, for $r = 3$ by Hamidoune~\cite{Hamidoune87}, and for $r = 4, 5$ by Ho\`ang and Reed~\cite{HoangReed87}.
+    For arbitrary $r$, Shen~\cite{Shen00} proved that the girth is at most $\max\{\lceil n/r \rceil, 2r - 2\}$, thereby establishing Conjecture~\ref{conj:ch} whenever $n \ge 2r^2 - 3r + 1$ (equivalently $q \ge 2r - 2$).
+\end{itemize}
+
+In the $(q, r)$-plane, Shen's theorem~\cite{Shen00} closes the wedge $q \ge 2r - 2$.
+Our main theorem lowers this quadratic threshold by a factor of two, closing the entire \emph{above-the-diagonal half-plane} $q \ge r$ with no exceptional pairs.
+
+\begin{theorem}[Main Theorem]
+\label{thm:main}
+For all integers $q, r \ge 0$ with $r \le q$, the property $\CH(q, r)$ holds.
+Equivalently, every loopless digraph on $n \ge 1$ vertices with minimum out-degree at least $r \ge 1$ satisfying
+\[
+  n \ge r^2 - r + 1 \qquad \bigl(\text{equivalently } r \le \lceil n/r \rceil\bigr)
+\]
+contains a directed cycle of length at most $\lceil n/r \rceil$.
+\end{theorem}
+
+\subsection{Proof Overview and Base Inputs}
+\label{sec:overview}
+
+Theorem~\ref{thm:main} is proved by strong induction on $r$ (simultaneously for all $q \ge r$): when establishing $\CH(q, r)$ for a pair $r \le q$, we have $\CH(q, m)$ available for every $1 \le m < r$.
+Because the inductive hypothesis covers all $1 \le m < r$ at the same cutoff $q$ (with no upper cap such as $2m - 5 \le q$), every $q$-free subdigraph of minimum out-degree $m < r$ must contain strictly more than $qm$ vertices.
+
+The proof partitions the half-plane $r \le q$ into four complementary regimes, shown in Figure~\ref{fig:plane}:
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Small out-degrees ($r \le 9$).}
+    The cases $r = 0, 1$ are immediate, $2 \le r \le 5$ are classical~\cite{CH78,Hamidoune87,HoangReed87}, and $6 \le r \le 9$ are supplied from our companion formalization~\cite{Repo} (above the diagonal and below the strip $q > 2r - 6$, this regime contributes only the ten pairs $6 \le r \le 9$, $r \le q \le 2r - 6$).
+  \item \textbf{Upper strip ($q > 2r - 6$).}
+    For $q \ge 2r - 2$ this is Shen's theorem~\cite{Shen00}, extended by three diagonals to $q > 2r - 6$ in~\cite{Repo} and lifted to all orders $n \le qr$ via an elementary vertex-duplication pullback (Lemma~\ref{lem:strip}).
+  \item \textbf{Infinite analytic tail ($r \ge 90 \lor q \ge r + 13 \lor q^3 > 89 r^2$).}
+    Closed unconditionally by Theorem~\ref{thm:analytic_tail}.
+    In particular, for every $q \ge 232$ and $r \le q$, Theorem~\ref{thm:q232} gives a completely symbolic, table-free proof using a single auxiliary degree $d = \lfloor q/4 \rfloor + 1$ and fixed moment indices $(t, z) = (16, 29)$.
+    For $16 \le q \le 231$, a finite two-piece polynomial verification covers every depth uniformly across $r \le R_{\mathrm{tail}}(q)$.
+  \item \textbf{Finite box ($10 \le r \le 89$, $r \le q \le \min(r + 12, 2r - 6)$, $q^3 \le 89 r^2$).}
+    This bounded region contains exactly $722$ integer pairs $(q, r)$, each closed by explicit arithmetic certificates invoking the soundness theorems proved in Sections~\ref{sec:dp}--\ref{sec:excursion}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.042]
+  % Axes
+  \draw[->,thick] (0,0) -- (260,0) node[right,font=\small] {$q = \lceil n/r \rceil$};
+  \draw[->,thick] (0,0) -- (0,145) node[above,font=\small] {$r = \delta^+$};
+
+  % Clip to upper half-plane q >= r inside box [0,255] x [0,140]
+  \begin{scope}
+    \clip (0,0) -- (255,0) -- (255,140) -- (140,140) -- cycle;
+
+    % Symbolic tail q >= 232
+    \fill[blue!10] (232,0) rectangle (255,140);
+
+    % Analytic tail q < 232 (r >= 90 or q >= r+13 or q^3 > 89 r^2)
+    \fill[teal!14] (0,9) rectangle (232,140);
+
+    % Upper strip q > 2r - 6 (so r < (q+6)/2)
+    \fill[cyan!16] (0,9) -- (12,9) -- (255,130.5) -- (255,9) -- cycle;
+
+    % Shen's region q >= 2r - 2 (so r <= (q+2)/2)
+    \fill[cyan!28] (0,9) -- (16,9) -- (255,128.5) -- (255,9) -- cycle;
+
+    % Small degrees r <= 9
+    \fill[blue!22] (0,0) rectangle (255,9);
+
+    % Finite box: 10 <= r <= 89, r <= q <= min(r+12, 2r-6), q^3 <= 89 r^2
+    % Exact boundary points tapering along q^3 = 89 r^2 to (89,89)
+    \fill[orange!65,draw=orange!80!black,thick]
+      (10,10) -- (14,10) -- (22,14) -- (30,18) -- (42,30) -- (52,40) --
+      (60,50) -- (68,60) -- (75,70) -- (82,80) -- (86,85) -- (89,89) -- cycle;
+  \end{scope}
+
+  % Boundary lines
+  \draw[very thick,black] (0,0) -- (140,140) node[pos=0.92,above left,sloped,font=\footnotesize] {$q = r$ (diagonal)};
+  \draw[dashed,cyan!60!black,thick] (16,9) -- (255,128.5) node[pos=0.58,below,sloped,font=\scriptsize] {Shen (2000): $q = 2r - 2$};
+  \draw[dotted,blue!70!black,thick] (232,0) -- (232,140);
+  \draw[thin,black!60] (0,9) -- (255,9);
+  \draw[thin,black!60,dashed] (89,89) -- (232,89);
+
+  % Ticks
+  \foreach \x in {50,100,150,200,232} {
+    \draw (\x,0) -- (\x,-2.5) node[below,font=\scriptsize] {$\x$};
+  }
+  \foreach \y in {9,50,89,130} {
+    \draw (0,\y) -- (-2.5,\y) node[left,font=\scriptsize] {$\y$};
+  }
+
+  % Labels
+  \node[font=\scriptsize,blue!70!black] at (165,4.5) {$1 \le r \le 9$ (all $n$)};
+  \node[font=\scriptsize,cyan!55!black] at (172,48) {Shen ($q \ge 2r-2$) \& strip ($q > 2r-6$)};
+  \node[font=\scriptsize,teal!60!black,align=center] at (160,115) {Analytic tail\\$r \ge 90 \lor q \ge r+13 \lor q^3 > 89 r^2$};
+  \node[font=\scriptsize,blue!70!black,rotate=90] at (243.5,85) {Symbolic $q \ge 232$};
+  \node[font=\scriptsize,orange!70!black,align=center] (boxlbl) at (22,92) {Finite box\\($722$ cells)};
+  \draw[->,orange!80!black,thick] (boxlbl) -- (46,42);
+  \node[font=\scriptsize,gray,align=center] at (45,122) {Subdiagonal\\($q < r$)};
+\end{tikzpicture}
+\caption{Decomposition of the above-the-diagonal half-plane $q \ge r$ in the $(q, r)$-plane. Every pair $(q, r)$ with $r \le q$ is closed unconditionally.}
+\label{fig:plane}
+\end{figure}
+
+In addition to the small-degree and strip base cases noted in~(i)--(ii), our argument invokes two external structural ingredients:
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{Seymour's second-neighborhood theorem} (posed by Seymour in 1990~\cite{DeanLatka95,Fisher96}, proved in general in~\cite{SNC26}): every oriented graph contains a vertex whose second out-neighborhood is at least as large as its first.
+    We use this solely in Lemma~\ref{lem:tight_pair} to gain a single vertex on tight pairs of balls, which allows a $1$-vertex slack at the top radius $j = \lceil q/2 \rceil$ when $q$ is odd.
+  \item \emph{Flat-layer tail structure} (Section~\ref{sec:excursion}): in a flat BFS prefix of width $r \le q$, any layer containing a vertex with a back-arc has at most one such vertex, whose predecessors form a complete fan onto the remaining $r - 1$ vertices~\cite{Repo}.
+\end{enumerate}
+Crucially, every external and base ingredient listed above --- including a vendored Lean~4 proof of Seymour's second-neighborhood theorem~\cite{SNC26}, the small-degree base $1 \le r \le 9$, the three-diagonal strip extension $2r - 5 \le q \le 2r - 3$, and the flat-layer tail dichotomy --- is formally verified end-to-end inside the single Lean~4 check of Theorem~\ref{thm:main} in~\cite{Repo}, with zero \texttt{sorry} and no axioms beyond the standard Lean~4 foundation (Section~\ref{sec:verification}).
+
+The remainder of the paper is organized as follows.
+Section~\ref{sec:prelim} develops the tight-pair reduction to half-depth BFS floors, deficiency completions, greedy retained-segment peeling, and the shallow floor through depth $K(q, r)$.
+Section~\ref{sec:dp} establishes the multi-step dynamic programming puncture floor with $(t+1)$-step free jump and its two-piece linear minorant.
+Section~\ref{sec:relv} presents the $b$-step reachability double-counting engine, universal $2r$-step monotonicity, standard and shaved-suffix Abel summation, and the uniform shifted-bill bound.
+Section~\ref{sec:tail} proves the two-piece moment criterion and closes the entire infinite tail, including the symbolic proof for $q \ge 232$.
+Section~\ref{sec:excursion} develops wide-top excursion analysis, complete-fan forcing, shaved-suffix detachment, and the zero-recursion first-excursion split for tight diagonal configurations.
+Section~\ref{sec:assembly} assembles the proof of Theorem~\ref{thm:main}, and Section~\ref{sec:verification} documents the finite certificate breakdown and the Lean~4 formal verification.
+
+%=============================================================================
+\section{Tight-Pair Reduction, Deficiency Completions, and Shallow Floors}
+\label{sec:prelim}
+%=============================================================================
+
+Throughout this section, let $D = (V, A)$ be a $q$-free digraph ($q \ge 1$).
+For $u \in V$ and $i \ge 0$, let $B_i(u) = B_i^{D,V}(u)$ denote the set of vertices $x \in V$ reachable from $u$ by a directed walk of length at most $i$ inside $V$.
+We define the \emph{$i$-th BFS layer} and \emph{punctured ball of radius $k$} by
+\[
+  L_0(u) = \{u\}, \qquad
+  L_i(u) = B_i(u) \setminus B_{i-1}(u) \quad (i \ge 1), \qquad
+  P_k(u) = \bigcup_{i=1}^k L_i(u) = B_k(u) \setminus \{u\}.
+\]
+The layers $L_0(u), L_1(u), \dots$ are pairwise disjoint, $|B_k(u)| = 1 + |P_k(u)|$, and every $v \in L_i(u)$ satisfies $\outN_V(v) \subseteq \bigcup_{j=0}^{i+1} L_j(u)$.
+Moreover, if $k + 1 \le q$, then no vertex of $P_k(u)$ has an arc back to $u$ (otherwise a directed cycle of length at most $k + 1 \le q$ would arise), so
+\begin{equation}
+\label{eq:punc_step}
+  \forall v \in P_k(u),\quad \outN_V(v) \subseteq P_{k+1}(u) \qquad (k + 1 \le q).
+\end{equation}
+By deleting excess out-arcs from each vertex, any $q$-free digraph with $\delta^+(D) \ge r$ contains a spanning $q$-free $r$-out-regular subdigraph on the same vertex set $V$; thus, to prove $\CH(q, r)$ we may always assume $\dout_V(v) = r$ for all $v \in V$.
+
+We also define the \emph{odd-cutoff half-depth allowance}
+\[
+  \alpha(q, j) := \begin{cases} 1 & \text{if $q$ is odd and $j = \lceil q/2 \rceil = q - \lfloor q/2 \rfloor$,} \\ 0 & \text{otherwise.} \end{cases}
+\]
+
+\subsection{Tight-Pair Assembly via Seymour's Second-Neighborhood Theorem}
+
+Let $B_k^-(v)$ denote the reverse ball of radius $k$ at $v$, consisting of all $w \in V$ having a directed walk of length at most $k$ to $v$.
+Because $D$ is $q$-free, for any $i, j \ge 0$ with $i + j \le q$ and any $v \in V$, we have $B_i(v) \cap B_j^-(v) = \{v\}$, hence
+\begin{equation}
+\label{eq:rev_ball_sum}
+  |B_i(v)| + |B_j^-(v)| \le |V| + 1.
+\end{equation}
+If $|B_i(v)| \ge a$ and $|B_j(v)| \ge b$ for all $v \in V$, then double-counting pairs $(u, v)$ with $v \in B_j(u)$ gives $\sum_{v \in V} |B_j^-(v)| = \sum_{u \in V} |B_j(u)| \ge |V| b$, while \eqref{eq:rev_ball_sum} gives $|B_j^-(v)| \le |V| + 1 - a$ for all $v$.
+Thus $a + b \ge |V| + 2$ is already impossible.
+When $a + b = |V| + 1$, every reverse ball $B_j^-(v)$ is forced to have size \emph{exactly} $b$, and Seymour's second-neighborhood theorem yields an additional vertex of gain.
+
+\begin{lemma}[Tight-Pair Host Lemma]
+\label{lem:tight_pair}
+Let $(D, V)$ be a nonempty $q$-free digraph with $|V| \le q s$, and let $k \ge 0$ satisfy $2k \le q$.
+Suppose that for every $v \in V$:
+\[
+  |B_k(v)| \ge sk + 1, \qquad
+  |B_{q-2k}(v)| \ge s(q - 2k) + 1, \qquad
+  |B_{q-k}(v)| \ge b.
+\]
+Then $|V| > sk + b$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $|V| \le sk + b$, and set $a = sk + 1$ and $c = s(q - 2k) + 1$.
+Then $a + b \ge |V| + 1$ and
+\[
+  2a + c = 2(sk + 1) + s(q - 2k) + 1 = qs + 3 \ge |V| + 3.
+\]
+Applying \eqref{eq:rev_ball_sum} with $(i, j) = (q - k, k)$ gives $|B_k^-(v)| \le |V| + 1 - |B_{q-k}(v)| \le |V| + 1 - b \le a$ for every $v \in V$.
+On the other hand, $\sum_{v \in V} |B_k^-(v)| = \sum_{v \in V} |B_k(v)| \ge |V| a$, so $|B_k^-(v)| = a$ for every $v \in V$.
+Consider the auxiliary digraph $H$ on $V$ in which $(v, w)$ is an arc iff $w \in B_k^-(v) \setminus \{v\}$ (i.e., $w$ reaches $v$ in $D$ in $1$ to $k$ steps).
+Since $2k \le q$ and $D$ is $q$-free, $H$ is an oriented graph (loopless and without $2$-cycles) in which every vertex has out-degree $a - 1$.
+By Seymour's second-neighborhood theorem~\cite{SNC26}, some vertex $v_0 \in V$ has at least $a - 1$ vertices in $H$ at distance $2$ from $v_0$ (disjoint from $\{v_0\}$ and $\outN_H(v_0)$).
+Every vertex at distance $1$ or $2$ from $v_0$ in $H$ lies in $B_{2k}^-(v_0) \setminus \{v_0\}$, so
+\[
+  |B_{2k}^-(v_0)| \ge 1 + (a - 1) + (a - 1) = 2a - 1.
+\]
+However, \eqref{eq:rev_ball_sum} with $(i, j) = (q - 2k, 2k)$ yields
+\[
+  |B_{2k}^-(v_0)| \le |V| + 1 - |B_{q-2k}(v_0)| \le |V| + 1 - c \le (2a + c - 3) + 1 - c = 2a - 2,
+\]
+a contradiction.
+\end{proof}
+
+Applying Lemma~\ref{lem:tight_pair} with $k = \lfloor q/2 \rfloor$ and $s = r$ reduces $\CH(q, r)$ to proving a single-layer successor inequality across depths $k + 2 \in (K(q, r), \lceil q/2 \rceil]$.
+
+\begin{proposition}[Successor Assembly]
+\label{prop:successors}
+Let $2 \le r \le q$, and assume $\CH(q, m)$ holds for all $1 \le m < r$.
+Let $K(q, r)$ be the shallow floor depth of Proposition~\ref{prop:shallow_K} below.
+Suppose that for every $k \ge 0$ with $K(q, r) < k + 2 \le q - \lfloor q/2 \rfloor$, every $r$-out-regular $q$-free digraph $(D, V)$, every $u \in V$, and every $e \ge 0$ such that
+\begin{enumerate}[label=(\alph*),nosep]
+  \item $|P_j(v)| \ge rj$ for all $v \in V$ and all $j < k + 2$, and
+  \item $|P_{k+1}(u)| = r(k + 1) + e$,
+\end{enumerate}
+we have
+\begin{equation}
+\label{eq:succ_goal}
+  |L_{k+2}(u)| + e + \alpha(q, k + 2) \ge r.
+\end{equation}
+Then $\CH(q, r)$ holds.
+\end{proposition}
+
+\begin{proof}
+Let $(D, V)$ be a nonempty $q$-free digraph with $\delta^+(D) \ge r$; passing to a spanning subdigraph we may assume $D$ is $r$-out-regular.
+By strong induction on $j \le q - \lfloor q/2 \rfloor$, we claim that
+\begin{equation}
+\label{eq:half_floor}
+  |P_j(u)| + \alpha(q, j) \ge rj \qquad \text{for all } u \in V.
+\end{equation}
+For $j \le K(q, r)$ this holds with $\alpha = 0$ by Proposition~\ref{prop:shallow_K}; for $j = 0, 1$ it holds trivially since $|P_0(u)| = 0$ and $|P_1(u)| = |\outN_V(u)| = r$.
+For $j = k + 2 > \max(1, K(q, r))$ with $j \le q - \lfloor q/2 \rfloor$, every strictly smaller $t < j$ satisfies $\alpha(q, t) = 0$, so the induction hypothesis gives $|P_t(v)| \ge rt$ for all $v \in V$ and $t < k + 2$.
+Writing $|P_{k+1}(u)| = r(k+1) + e$ with $e \ge 0$, hypothesis~\eqref{eq:succ_goal} yields
+\[
+  |P_{k+2}(u)| + \alpha(q, k+2) = |P_{k+1}(u)| + |L_{k+2}(u)| + \alpha(q, k+2) \ge r(k+1) + r = r(k+2).
+\]
+Now suppose for contradiction that $|V| \le qr$, and set $m = \lfloor q/2 \rfloor$.
+Since $2m \le q$, \eqref{eq:half_floor} gives for every $v \in V$:
+\begin{itemize}[nosep]
+  \item $|B_m(v)| = 1 + |P_m(v)| \ge rm + 1$ (since $\alpha(q, m) = 0$);
+  \item $|B_{q-2m}(v)| = r(q - 2m) + 1$ (since $q - 2m \in \{0, 1\}$ and $D$ is $r$-out-regular);
+  \item $|B_{q-m}(v)| = 1 + |P_{q-m}(v)| \ge r(q - m) + (1 - \alpha(q, q-m)) \ge r(q - m)$.
+\end{itemize}
+Since $|V| \le qr = rm + r(q - m)$, Lemma~\ref{lem:tight_pair} with $(k, s, b) = (m, r, r(q-m))$ yields a contradiction.
+\end{proof}
+
+\subsection{Deficiency Completions and Greedy Retained-Segment Peeling}
+
+The bridge connecting the inductive hypothesis $\CH(q, d)$ ($d < r$) to local BFS geometry is the \emph{deficiency completion}, which raises all vertices of out-degree $< d$ up to out-degree $\ge d$ without creating short cycles.
+
+\begin{lemma}[Deficiency Completion with Projection]
+\label{lem:def_comp}
+Let $(D, V)$ be a $q$-free digraph with $\dout_V(v) \ge 1$ for every $v \in V$, and let $d \ge 1$.
+Then there exist a $q$-free digraph $(F, U)$, an injection $e : V \hookrightarrow U$, and a surjection $p : U \to V$ such that:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item $p(e(v)) = v$ for all $v \in V$, and $(x, y) \in A(F) \iff (p(x), p(y)) \in A(D)$ for all $x, y \in U$;
+  \item $\dout_U(x) \ge d$ for every $x \in U$;
+  \item $|U| = |V| + \sum_{v \in V} \pospart{d - \dout_V(v)}$, where $\pospart{t} = \max(0, t)$.
+\end{enumerate}
+Consequently, if $V$ is nonempty and $\CH(q, d)$ holds, then
+\begin{equation}
+\label{eq:def_bound}
+  qd < |V| + \sum_{v \in V} \pospart{d - \dout_V(v)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each $v \in V$, choose an arbitrary out-neighbor $f(v) \in \outN_V(v)$ and set $g(v) = \pospart{d - \dout_V(v)}$.
+Define
+\[
+  U = \{(v, i) : v \in V,\; 0 \le i \le g(v)\}, \qquad e(v) = (v, 0), \qquad
+  p(v, i) = \begin{cases} v & i = 0, \\ f(v) & i \ge 1, \end{cases}
+\]
+and put an arc $((v, i), (w, j))$ in $F$ iff $(p(v, i), p(w, j)) \in A(D)$.
+Then $|U| = |V| + \sum_{v \in V} g(v)$.
+Every directed walk in $(F, U)$ projects via $p$ to a directed walk of the same length in $(D, V)$, so $(F, U)$ is $q$-free.
+For any $x \in U$ with $v = p(x) \in V$, every vertex in $\{(w, 0) : w \in \outN_V(v)\} \cup \{(v, i) : 1 \le i \le g(v)\}$ is an out-neighbor of $x$ in $F$ (since $p(v, i) = f(v) \in \outN_V(v)$ for $i \ge 1$), and these two sets are disjoint of total size $\dout_V(v) + g(v) \ge d$.
+Finally, \eqref{eq:def_bound} follows immediately from $\CH(q, d)$ applied to $(F, U)$.
+\end{proof}
+
+An immediate special case is the \emph{local puncture deficit bound}:
+
+\begin{lemma}[Local Puncture Deficit]
+\label{lem:punc_deficit}
+Let $(D, V)$ be $q$-free with $\delta^+(D) \ge d$, $u \in V$, $k + 1 \le q$, and $1 \le m$.
+If $\CH(q, m)$ holds and $0 < |P_k(u)| \le qm$, then $|L_{k+1}(u)| + m > d$.
+\end{lemma}
+
+\begin{proof}
+If $|L_{k+1}(u)| + m \le d$, then by \eqref{eq:punc_step} every $v \in P_k(u)$ satisfies $\outN_V(v) \subseteq \outN_{P_k(u)}(v) \cup L_{k+1}(u)$, whence $\dout_{P_k(u)}(v) \ge d - |L_{k+1}(u)| \ge m$.
+Applying $\CH(q, m)$ to $P_k(u)$ yields $|P_k(u)| > qm$, a contradiction.
+\end{proof}
+
+To apply Lemma~\ref{lem:def_comp} to a closed prefix $U$ augmented by a carefully chosen subset $S$ of its boundary shell $N$, we peel $N$ greedily using only acyclicity on at most $q$ vertices and the Caccetta--H\"aggkvist bound $\CH(q, 2)$~\cite{CH78}.
+
+\begin{lemma}[Cheap Retained Segment]
+\label{lem:cheap_seg}
+Let $q \ge 1$ and let $(D, N)$ be a $q$-free digraph with $|N| \le 2q$.
+For every integer $h$ with $0 \le h \le |N|$, there exists $S \subseteq N$ with $|S| = h$ such that
+\[
+  \dout_{N \setminus S}(z) \le 1 \quad (\forall z \in S)
+  \qquad\text{and}\qquad
+  \sum_{z \in S} \dout_{N \setminus S}(z) \le \pospart{|N| - q}.
+\]
+\end{lemma}
+
+\begin{proof}
+Induct on $h$. The base $h = 0$ takes $S = \emptyset$.
+Given $S \subseteq N$ of size $h < |N|$, let $R = N \setminus S$ (nonempty).
+If $|R| \le q$, then $D[R]$ is acyclic and therefore contains a sink $x \in R$ with $\dout_R(x) = 0$.
+If $|R| > q$, then since $|R| \le |N| \le 2q$ and $\CH(q, 2)$ holds, $D[R]$ cannot have minimum out-degree $\ge 2$, so some $x \in R$ has $\dout_R(x) \le 1$.
+Setting $S' = S \cup \{x\}$, removing $x$ from $R$ cannot increase out-degrees into $N \setminus S' \subsetneq R$, so $\dout_{N \setminus S'}(z) \le 1$ for all $z \in S'$.
+Moreover, when $|R| > q$ we have $h = |N| - |R| < |N| - q$, so the sum over $S$ is at most $h$ and adding $\dout_{N \setminus S'}(x) \le 1$ keeps the total at most $h + 1 \le |N| - q$; when $|R| \le q$ we add $\dout_{N \setminus S'}(x) = 0$, preserving the bound $\pospart{|N| - q}$.
+\end{proof}
+
+\begin{theorem}[Unified Retained-Segment Budget]
+\label{thm:retained_budget}
+Let $(D, V)$ be a $q$-free digraph ($q \ge 1$), and let $U, N, T \subseteq V$ with $U \cap N = \emptyset$ satisfy
+\[
+  \outN_V(v) \subseteq U \cup N \;(\forall v \in U), \qquad
+  \outN_V(z) \subseteq U \cup N \cup T \;(\forall z \in N), \qquad
+  \dout_V(v) \ge r \;(\forall v \in U \cup N).
+\]
+Let $d \ge 1$, $\ell \ge 0$, and $0 \le h \le |N|$ satisfy:
+$|N| \le 2q$, $|N| + d \le r + h$, $(\ell \ge 1 \lor |N| \le q)$, and $|T| + \ell < r$.
+Then there exists $S \subseteq N$ with $|S| = h$ such that $\dout_{U \cup S}(v) \ge 1$ for all $v \in U \cup S$ and
+\begin{equation}
+\label{eq:retained_budget}
+  |U \cup S| + \sum_{v \in U \cup S} \pospart{d - \dout_{U \cup S}(v)}
+  \;\le\;
+  |U| + h + h\,\pospart{d - \ell - 1} + \pospart{|N| - q}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:cheap_seg} to $N$ to obtain $S \subseteq N$ with $|S| = h$, $\dout_{N \setminus S}(z) \le 1$ for all $z \in S$, and $\sum_{z \in S} \dout_{N \setminus S}(z) \le \pospart{|N| - q}$.
+For every $v \in U$, all out-neighbors of $v$ lie in $U \cup N$, so at most $|N \setminus S| = |N| - h$ lie outside $U \cup S$; hence
+\[
+  \dout_{U \cup S}(v) \ge r - (|N| - h) \ge d \ge 1.
+\]
+In particular, $U$ contributes $0$ to the deficiency sum on the left of \eqref{eq:retained_budget}.
+For every $z \in S$, $\outN_V(z) \subseteq \outN_{U \cup S}(z) \cup \outN_{N \setminus S}(z) \cup T$, so $|T| \le r - \ell - 1$ implies
+\[
+  \dout_{U \cup S}(z) + \dout_{N \setminus S}(z) \ge r - |T| \ge \ell + 1.
+\]
+If $\ell \ge 1$, then $\dout_{N \setminus S}(z) \le 1$ gives $\dout_{U \cup S}(z) \ge \ell \ge 1$; if $|N| \le q$, then $\sum_{w \in S} \dout_{N \setminus S}(w) = 0$ gives $\dout_{N \setminus S}(z) = 0$ and $\dout_{U \cup S}(z) \ge \ell + 1 \ge 1$.
+Finally, for each $z \in S$,
+\[
+  \pospart{d - \dout_{U \cup S}(z)} \le \pospart{d - \ell - 1} + \dout_{N \setminus S}(z),
+\]
+and summing over $z \in S$ yields \eqref{eq:retained_budget}.
+\end{proof}
+
+\begin{remark}
+The exact same argument yields the \emph{mixed-degree failure cost} (used at the transition shell in Section~\ref{sec:dp}): if $U = P_k(u)$, $N = L_{k+1}(u)$, $T = L_{k+2}(u)$ with $k + 2 \le q$, $\dout_V(v) \ge r$ on $U$, $\dout_V(z) \ge d$ on $N$, $1 \le h \le |N| \le 2q$, $|N| + d \le r + h$, $(e \ge 1 \lor |N| \le q)$, $|T| + e < d$, and $\CH(q, d)$ holds, then combining the retained-segment budget with Lemma~\ref{lem:def_comp} gives
+\begin{equation}
+\label{eq:mixed_failure}
+  qd < |P_k(u)| + h + h\,\pospart{d - e - 1} + \pospart{|L_{k+1}(u)| - q}.
+\end{equation}
+\end{remark}
+
+\subsection{Shallow Ball Floor Through Depth \texorpdfstring{$K(q, r)$}{K(q, r)}}
+
+Define
+\[
+  \mathrm{depth}(q, r, d) := \min\Bigl(q,\; 2 + \Bigl\lfloor \frac{d(q - d)}{r} \Bigr\rfloor\Bigr),
+\]
+and set $d_0 = \min(r - 1, \lfloor (q + 1)/2 \rfloor)$ and
+\begin{equation}
+\label{eq:K_def}
+  K(q, r) := \begin{cases}
+    \min\bigl(q - \lfloor q/2 \rfloor,\; \mathrm{depth}(q, r, d_0)\bigr) & \text{if } 2 \le d_0 < r \text{ and } 2r - 1 \le d_0^2, \\
+    0 & \text{otherwise.}
+  \end{cases}
+\end{equation}
+
+\begin{proposition}[Shallow BFS Floor]
+\label{prop:shallow_K}
+Let $2 \le r \le q$ and assume $\CH(q, m)$ holds for all $1 \le m < r$.
+Then for every $r$-out-regular $q$-free digraph $(D, V)$, every $u \in V$, and every $j \le K(q, r)$, we have $|P_j(u)| \ge rj$.
+\end{proposition}
+
+\begin{proof}
+For $j = 0, 1$ this is immediate; for $j = 2$, $L_1(u)$ has size $r \le q$ and is therefore acyclic, so its sink sends all $r$ of its out-arcs into $L_2(u)$, giving $|L_2(u)| \ge r$ and $|P_2(u)| \ge 2r$.
+
+For $j = k + 2$ with $1 \le k$ and $k + 2 \le K(q, r)$, let $d = d_0$.
+Then $2 \le d < r$, $2r - 1 \le d^2$, and $kr + d^2 \le qd$ (since $k \le d(q - d)/r$).
+By induction on $j$, we may write $|P_k(u)| = kr + p$ with $p \ge 0$ and $|L_{k+1}(u)| + p = r + e$ with $e \ge 0$, so $|P_{k+1}(u)| = (k+1)r + e$.
+Assume for contradiction that $|L_{k+2}(u)| + e < r$ (so $e < r$).
+
+\emph{Case 1: $e + 1 \ge d$.}
+Then $|P_{k+1}(u)| = kr + r + e \le kr + 2r - 1 \le kr + d^2 \le qd$, so Lemma~\ref{lem:punc_deficit} with $m = d$ gives $|L_{k+2}(u)| + d > r$, contradicting $|L_{k+2}(u)| + e < r$ and $d \le e + 1$.
+
+\emph{Case 2: $e + 1 < d$ and $p < d + e$.}
+Set $h = d + e - p \ge 1$ and $a = d - e - 1 \ge 0$.
+Then $h \le |L_{k+1}(u)|$ (since $|L_{k+1}(u)| = r + e - p > d + e - p = h$), $|L_{k+1}(u)| + d = r + h$, $|L_{k+1}(u)| \le r + e < 2q$, and $e \ge 1 \lor |L_{k+1}(u)| \le q$ (when $e = 0$, $|L_{k+1}(u)| = r - p \le r \le q$).
+Applying Theorem~\ref{thm:retained_budget} and Lemma~\ref{lem:def_comp} to $(U, N, T) = (P_k(u), L_{k+1}(u), L_{k+2}(u))$ gives
+\[
+  qd < kr + p + h + ha + \pospart{|N| - q}.
+\]
+Observe the exact algebraic identity
+\begin{equation}
+\label{eq:shallow_ident}
+  p + h + ha + e^2 + pa = (h + p)(a + 1) + e^2 = (d + e)(d - e) + e^2 = d^2.
+\end{equation}
+If $|N| \le q$, then \eqref{eq:shallow_ident} gives $kr + p + h + ha \le kr + d^2 \le qd$, a contradiction.
+If $|N| > q$, then $|N| - q = r + e - p - q \le e - p \le e \le e^2$, so again $kr + p + h + ha + (|N| - q) \le kr + p + h + ha + e^2 \le kr + d^2 \le qd$, a contradiction.
+
+\emph{Case 3: $e + 1 < d$ and $p \ge d + e$.}
+If $|N| = 0$, then $P_k(u)$ is closed with $\dout_{P_k(u)} \ge r > d$, so $\CH(q, d)$ forces $qd < |P_k(u)| = kr + r + e < kr + 2r - 1 \le kr + d^2 \le qd$, a contradiction.
+If $|N| \ge 1$, then $|N| = r + e - p \le r - d < q$ and $|N| + d \le r + 1$.
+Applying Theorem~\ref{thm:retained_budget} with $h = 1$ and Lemma~\ref{lem:def_comp} yields
+\[
+  qd < kr + p + 1 + (d - e - 1) = kr + p + d - e \le kr + (r + e - 1) + d - e = kr + r + d - 1 < kr + 2r - 1 \le qd,
+\]
+a contradiction.
+\end{proof}
+
+%=============================================================================
+\section{Multi-Step Puncture Growth with a \texorpdfstring{$(t+1)$}{(t+1)}-Step Free Jump}
+\label{sec:dp}
+%=============================================================================
+
+To lower-bound the size of punctured balls inside a $d$-deficiency completion $(F, U)$ of minimum out-degree $d < r$, we construct a closed-form recurrence advancing one BFS layer at a time, combining three local growth mechanisms with a $(t+1)$-step \emph{free jump}.
+
+\begin{definition}[One-Layer Growth Operator]
+For integers $q, d, M_{\mathrm{prev}}, M_{\mathrm{curr}} \ge 0$ and a transition indicator $\tau \in \{0, 1\}$, define $\step(q, d, M_{\mathrm{prev}}, M_{\mathrm{curr}}, \tau)$ as $d$ if $M_{\mathrm{curr}} = 0$, and otherwise as $\max(s_1, s_2, s_3)$ where, writing $dM = \pospart{M_{\mathrm{curr}} - M_{\mathrm{prev}}}$:
+\begin{align*}
+  s_1 &:= \min\Bigl(d,\; \pospart{d + 1 - \lceil M_{\mathrm{curr}} / q \rceil}\Bigr), \\
+  s_2 &:= \begin{cases}
+    \min\bigl(d,\; dM,\; 1 + \lfloor (qd - M_{\mathrm{curr}}) / dM \rfloor\bigr) & \text{if } M_{\mathrm{curr}} \le qd \text{ and } dM > 0, \\
+    0 & \text{otherwise,}
+  \end{cases} \\
+  s_3 &:= \begin{cases}
+    \min\bigl(d,\; qd - M_{\mathrm{curr}},\; \lfloor (qd - M_{\mathrm{prev}}) / d \rfloor\bigr) & \text{if } \tau = 1 \text{ and } M_{\mathrm{prev}} \le M_{\mathrm{curr}} \le qd, \\
+    0 & \text{otherwise.}
+  \end{cases}
+\end{align*}
+\end{definition}
+
+Clearly $\step(q, d, M_{\mathrm{prev}}, M_{\mathrm{curr}}, \tau) \le d$.
+
+\begin{theorem}[Soundness of One-Layer Growth]
+\label{thm:dpStep}
+Let $2 \le d < r \le q$ and assume $\CH(q, m)$ holds for all $1 \le m < r$.
+Let $(F, U)$ be a $q$-free digraph with $\delta^+(F) \ge d$, $z_0 \in U$, and $j + 1 \le q$.
+Suppose $M_{\mathrm{prev}} \le M_{\mathrm{curr}} \le |P_j(z_0)|$, $M_{\mathrm{prev}} \le |P_{j-1}(z_0)|$ (if $j \ge 1$), and whenever $\tau = 1$ we have $j \ge 1$, $M_{\mathrm{curr}} - M_{\mathrm{prev}} = r$, and $\dout_U(x) \ge r$ for all $x \in P_{j-1}(z_0)$.
+Then
+\[
+  M_{\mathrm{curr}} + \step(q, d, M_{\mathrm{prev}}, M_{\mathrm{curr}}, \tau) \le |P_{j+1}(z_0)|.
+\]
+\end{theorem}
+
+\begin{proof}
+If $M_{\mathrm{curr}} = 0$, the claim is $|P_{j+1}(z_0)| \ge d$, which holds for $j = 0$ since $|P_1(z_0)| \ge d$, and for $j \ge 1$ by monotonicity $P_1(z_0) \subseteq P_{j+1}(z_0)$.
+Assume now $M_{\mathrm{curr}} > 0$ (so $j \ge 1$ and $P_j(z_0) \neq \emptyset$).
+We verify each of $s_1, s_2, s_3$ separately by contradiction, writing $e_0 = |P_j(z_0)| - M_{\mathrm{curr}} \ge 0$.
+
+\emph{Branch $s_1$.}
+Suppose $|P_{j+1}(z_0)| < M_{\mathrm{curr}} + s_1$; then $s_1 \ge 1$, $e_0 < s_1$, and $|L_{j+1}(z_0)| < s_1 - e_0$.
+Set $m = d - (s_1 - 1 - e_0)$. Then $1 \le m \le d < r$, and by definition of $s_1$ we have $\lceil M_{\mathrm{curr}}/q \rceil + e_0 \le m$, so
+\[
+  |P_j(z_0)| = M_{\mathrm{curr}} + e_0 \le q \lceil M_{\mathrm{curr}}/q \rceil + q e_0 \le qm.
+\]
+Lemma~\ref{lem:punc_deficit} gives $|L_{j+1}(z_0)| + m > d$, contradicting $|L_{j+1}(z_0)| \le s_1 - 1 - e_0 = d - m$.
+
+\emph{Branch $s_2$.}
+Suppose $M_{\mathrm{curr}} \le qd$, $dM > 0$, and $|P_{j+1}(z_0)| < M_{\mathrm{curr}} + s_2$, with $s = s_2$.
+Then $e_0 < s \le dM$ and $|L_{j+1}(z_0)| \le s - 1 - e_0$.
+Since $|P_{j-1}(z_0)| \ge M_{\mathrm{prev}}$, we have $|L_j(z_0)| = |P_j(z_0)| - |P_{j-1}(z_0)| \le dM + e_0$.
+Inside $P = P_j(z_0) = P_{j-1}(z_0) \cup L_j(z_0)$, every vertex of $P_{j-1}(z_0)$ retains out-degree $\ge d$ inside $P$, while every vertex of $L_j(z_0)$ retains out-degree $\ge d - |L_{j+1}(z_0)| \ge d - (s - 1 - e_0) \ge 1$.
+By Lemma~\ref{lem:def_comp} applied to $(F, P)$ with degree $d$,
+\[
+  qd < |P| + |L_j(z_0)| (s - 1 - e_0) \le (M_{\mathrm{curr}} + e_0) + (dM + e_0)(s - 1 - e_0).
+\]
+However, for $0 \le e_0 < s \le dM$,
+\[
+  (M_{\mathrm{curr}} + e_0) + (dM + e_0)(s - 1 - e_0)
+  = M_{\mathrm{curr}} + dM(s - 1) - e_0(dM - s + e_0)
+  \le M_{\mathrm{curr}} + dM(s - 1) \le qd,
+\]
+where the last step uses $s - 1 \le \lfloor (qd - M_{\mathrm{curr}}) / dM \rfloor$. Contradiction.
+
+\emph{Branch $s_3$.}
+Suppose $\tau = 1$, $M_{\mathrm{prev}} \le M_{\mathrm{curr}} \le qd$, and $|P_{j+1}(z_0)| < M_{\mathrm{curr}} + s_3$, with $s = s_3$.
+Then $e_0 < s \le d$, $|L_{j+1}(z_0)| < s - e_0$, and $|L_j(z_0)| \le r + e_0$.
+Set $h = \max(1, |L_j(z_0)| + d - r) \le d + e_0$.
+If $|L_j(z_0)| = 0$, then $P_{j-1}(z_0)$ is closed of size $M_{\mathrm{curr}} + e_0 < M_{\mathrm{curr}} + (qd - M_{\mathrm{curr}}) = qd$ and minimum out-degree $\ge d$, contradicting $\CH(q, d)$.
+Otherwise $1 \le h \le |L_j(z_0)| \le r + e_0 < 2q$, and with $e = d - (s - e_0)$ we have $e \ge 1 \lor |L_j(z_0)| \le q$ (if $e = 0$, then $s = d$ and $e_0 = 0$, so $|L_j(z_0)| \le r \le q$); applying the mixed-degree failure cost~\eqref{eq:mixed_failure} gives
+\[
+  qd < |P_{j-1}(z_0)| + h + h(s - 1 - e_0) + \pospart{|L_j(z_0)| - q}.
+\]
+If $|L_j(z_0)| + d \le r$, then $h = 1$, $|L_j(z_0)| < q$, and the right-hand side is at most $(M_{\mathrm{curr}} + e_0) + 1 + (s - 1 - e_0) = M_{\mathrm{curr}} + s \le qd$, a contradiction.
+If $|L_j(z_0)| + d > r$, then $|P_{j-1}(z_0)| + h = |P_j(z_0)| + d - r = M_{\mathrm{prev}} + d + e_0$ and $\pospart{|L_j(z_0)| - q} \le e_0$, so the right-hand side is at most
+\[
+  M_{\mathrm{prev}} + (d + e_0) + (d + e_0)(s - 1 - e_0) + e_0
+  = M_{\mathrm{prev}} + ds - e_0(d - s + e_0 - 1) \le M_{\mathrm{prev}} + ds \le qd
+\]
+(if $e_0 = 0$ the expression is $M_{\mathrm{prev}} + ds$; if $e_0 \ge 1$ then $d - s + e_0 - 1 \ge 0$), contradicting $qd < \text{RHS}$.
+\end{proof}
+
+Define the iterated floor $\iter(q, d, s, M_{\mathrm{prev}}, M_{\mathrm{curr}}, \tau)$ recursively for $s \ge 0$ by
+\begin{align*}
+  \iter(q, d, 0, M_{\mathrm{prev}}, M_{\mathrm{curr}}, \tau) &:= M_{\mathrm{curr}}, \\
+  \iter(q, d, s + 1, M_{\mathrm{prev}}, M_{\mathrm{curr}}, \tau) &:= \begin{cases}
+    M_{\mathrm{curr}} & \text{if } q > 0 \text{ and } M_{\mathrm{curr}} > qd, \\
+    \iter(q, d, s, M_{\mathrm{curr}}, M'_{\mathrm{curr}}, 0) & \text{otherwise,}
+  \end{cases}
+\end{align*}
+where $M'_{\mathrm{curr}} := M_{\mathrm{curr}} + \step(q, d, M_{\mathrm{prev}}, M_{\mathrm{curr}}, \tau)$.
+Now suppose a vertex $z_0 \in U$ enjoys exact $r$-growth up to depth $t$ (with $r$-degree on $P_{t-1}(z_0)$) and a $(t+1)$-step \emph{free jump} $|P_{t+1}(z_0)| \ge tr + \gamma$ with $\gamma \le r$.
+Set $M_p := (t - 1)r$ if $t \ge 1$ (and $0$ if $t = 0$) and
+\[
+  M_1 := \max\bigl(tr + \step(q, d, M_p, tr, \mathbf{1}_{t \ge 1}),\; tr + \gamma\bigr),
+\]
+and define the raw floor and its monotone envelope
+\begin{align*}
+  \dpRaw(q, r, d, a, \gamma, t) &:= \begin{cases}
+    ar & \text{if } a \le t, \\
+    \iter(q, d, a - t - 1, tr, M_1, 0) & \text{if } t + 1 \le a,
+  \end{cases} \\
+  \dpMono(q, r, d, a, \gamma, t) &:= \max_{0 \le s \le t} \dpRaw(q, r, d, a, \gamma, s).
+\end{align*}
+By induction on $s$ using Theorem~\ref{thm:dpStep}, $\dpRaw(q, r, d, a, \gamma, t) \le |P_a(z_0)|$ whenever $a \le q$.
+Moreover, because $\gamma \le r$, any $s < t$ with $s + 1 \le a$ automatically satisfies $|P_{s+1}(z_0)| \ge (s + 1)r \ge sr + \gamma$, so taking the maximum over $0 \le s \le t$ yields $\dpMono(q, r, d, a, \gamma, t) \le |P_a(z_0)|$.
+
+When $\gamma = d \le r$, this bound requires neither $r$-degree on $P_{t-1}(z_0)$ nor $\CH(q, m)$ above $d$:
+
+\begin{corollary}[Retained-Jump Puncture Floor at $\gamma = d$]
+\label{cor:dp_d}
+Let $2 \le d \le r \le q$, $a \le q$, and assume $\CH(q, m)$ holds for all $1 \le m \le d$.
+Let $(F, U)$ be a $q$-free digraph with $\delta^+(F) \ge d$ and $z_0 \in U$.
+Suppose $|P_s(z_0)| \ge rs$ for all $s \le \min(t, a)$ and $|P_{t+1}(z_0)| \ge tr + d$ whenever $t + 1 \le a$.
+Then $\dpMono(q, r, d, a, d, t) \le |P_a(z_0)|$.
+\end{corollary}
+
+\begin{proof}
+Because $\step \le d$, at $\gamma = d$ we have $M_1 = sr + d$ identically for every $0 \le s \le t$, bypassing $\step(\dots, \mathbf{1}_{s \ge 1})$ entirely; every subsequent call to $\step$ inside $\iter$ has $\tau = 0$ and uses only branches $s_1$ and $s_2$ of Theorem~\ref{thm:dpStep}, which depend solely on $\delta^+(F) \ge d$ and $\CH(q, m)$ for $1 \le m \le d$.
+\end{proof}
+
+For the analytic tail (Section~\ref{sec:tail}), we extract a clean, closed-form two-piece linear minorant of $\dpMono$.
+
+\begin{proposition}[Two-Piece Linear Minorant]
+\label{prop:dp_twoPiece}
+Let $2 \le d \le r \le q$ and $a, t_{\mathrm{cap}} \ge 0$ satisfy $t_{\mathrm{cap}} + 1 \le a$ and
+\begin{equation}
+\label{eq:tcap_reach}
+  t_{\mathrm{cap}}(r - d) + (a - 2)d + d^2 \le qd.
+\end{equation}
+Then for every $t \ge 0$,
+\begin{equation}
+\label{eq:dp_twoPiece}
+  \dpMono(q, r, d, a, d, t) \ge \min(t, t_{\mathrm{cap}})(r - d) + ad.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first prove by induction on $s \ge 0$ that whenever $M_{\mathrm{curr}} = M_{\mathrm{prev}} + d$ and either $s = 0$ or $M_{\mathrm{curr}} + (s - 1)d + (d - 1)d \le qd$, we have
+\begin{equation}
+\label{eq:dpIter_lin}
+  \iter(q, d, s, M_{\mathrm{prev}}, M_{\mathrm{curr}}, 0) \ge M_{\mathrm{curr}} + sd.
+\end{equation}
+For $s = 0$ this is equality. For $s + 1$, the hypothesis gives $M_{\mathrm{curr}} + sd + (d - 1)d \le qd$, so $M_{\mathrm{curr}} \le qd$ and $(qd - M_{\mathrm{curr}})/d \ge d - 1$; hence $s_2 = \min(d, d, 1 + \lfloor (qd - M_{\mathrm{curr}})/d \rfloor) = d$, so $\step = d$ and the induction step adds $d$.
+
+Now let $s = \min(t, t_{\mathrm{cap}})$. Then $s + 1 \le a$ and $s(r - d) + (a - 2)d + d^2 \le qd$.
+In $\dpRaw(q, r, d, a, d, s)$, since $\step \le d$, the starting state after the $(s+1)$-step free jump has $M_{\mathrm{prev}} = sr$ and $M_{\mathrm{curr}} = sr + d$.
+If $a = s + 1$, there are $0$ remaining iterations and $\dpRaw(q, r, d, a, d, s) = sr + d = s(r - d) + ad$.
+If $a \ge s + 2$, the condition for \eqref{eq:dpIter_lin} across the $a - (s + 1) \ge 1$ remaining iterations is
+\[
+  (sr + d) + (a - s - 2)d + (d - 1)d = s(r - d) + (a - 2)d + d^2 \le qd,
+\]
+which holds by \eqref{eq:tcap_reach}. Thus \eqref{eq:dpIter_lin} gives
+\[
+  \dpRaw(q, r, d, a, d, s) \ge sr + d + (a - s - 1)d = s(r - d) + ad.
+\]
+Finally, since $\dpMono$ is nondecreasing in $t$ and $\dpMono \ge \dpRaw$, we obtain $\dpMono(q, r, d, a, d, t) \ge \dpMono(q, r, d, a, d, s) \ge s(r - d) + ad$.
+\end{proof}
+
+%=============================================================================
+\section{Reachability Double Counting and Abel Summation}
+\label{sec:relv}
+%=============================================================================
+
+We now present the core engine that closes deep BFS layers $K(q, r) < k + 2 \le q - \lfloor q/2 \rfloor$.
+It applies uniformly to any pairwise-disjoint closed layer family $L_1, \dots, L_{k+2} \subseteq V$ --- both standard BFS layers $L_i = L_i(u)$ and the shaved suffix layers $L'_a = L_{m_0 + 1 + a}(u)$ of Section~\ref{sec:excursion}.
+
+\subsection{Setup and Definitions}
+
+Fix a $q$-free digraph $(D, V)$ with $\delta^+(D) \ge r$ ($r \le q$) and pairwise-disjoint subsets $L_1, \dots, L_{k+2} \subseteq V$ ($k \ge 1$) such that
+\begin{equation}
+\label{eq:stepL}
+  \forall i \in \{1, \dots, k + 1\},\; \forall v \in L_i, \quad \outN_V(v) \subseteq \bigcup_{a=1}^{i+1} L_a.
+\end{equation}
+Write $U = \bigcup_{j=1}^k L_j$, $N = L_{k+1}$, and $T = L_{k+2}$.
+Assume $|P_s(v)| \ge rs$ for all $v \in V$ and $s \le k + 1$, and suppose for contradiction that $|T| + \ell < r$ for a given loss parameter $\ell \ge 0$.
+Fix a reachability horizon $b$ with $1 \le b \le k$ and $2b \le q$, and define the \emph{$b$-step host-reachability relation} $\Reach_b$ on $U$:
+\[
+  \Reach_b(y, x) \;:\Longleftrightarrow\; y \neq x \;\land\; \exists m \le b,\; \text{there is a walk in $(D, V)$ from $y$ to $x$ of length $m$.}
+\]
+Because $D$ is $q$-free and $2b \le q$, $\Reach_b$ is irreflexive and asymmetric: $\Reach_b(y, x)$ and $\Reach_b(x, y)$ cannot both hold.
+For $z \in U$, write $\outR_b(z) = \{x \in U : \Reach_b(z, x)\}$ and $\inR_b(z) = \{y \in U : \Reach_b(y, z)\}$.
+Double counting gives $\sum_{y \in U} |\outR_b(y)| = \sum_{z \in U} |\inR_b(z)|$.
+
+For an auxiliary degree $d \in [2, r - 1]$, define the \emph{deficiency completion bill}
+\begin{equation}
+\label{eq:bill_def}
+  \bill_N(q, r, \ell, |N|, d) := h + h\,\pospart{d - \ell - 1} + \pospart{|N| - q}, \qquad h := \max(1,\; |N| + d - r).
+\end{equation}
+For each layer index $j \in \{1, \dots, k\}$, let $t = k - j$ and define the \emph{out-reach floor}
+\begin{equation}
+\label{eq:ellRelV}
+  \ell_b(j) := \begin{cases}
+    rb & \text{if } t \ge b, \\
+    \pospart{r(t + 1) - |N|} & \text{if } t = b - 1, \\
+    \pospart{r(t + 1) + \ell + 1 - |N|} & \text{if } t \le b - 2,
+  \end{cases}
+\end{equation}
+the \emph{net puncture reach gain} at auxiliary degree $d$,
+\begin{equation}
+\label{eq:deltaAtD}
+  \delta_d(j) := \pospart{\dpMono(q, r, d, q - b, d, k - j) - \bill_N(q, r, \ell, |N|, d)},
+\end{equation}
+its maximum $\delta_{\mathcal{D}}(j) := \max_{d \in \mathcal{D}} \delta_d(j)$ over a finite list $\mathcal{D}$ of auxiliary degrees (taking $0$ if $\mathcal{D} = \emptyset$), and the \emph{layer surplus}
+\begin{equation}
+\label{eq:fRelVZ}
+  f(j) := \max\bigl(\ell_b(j),\; \delta_{\mathcal{D}}(j)\bigr) + \ell_b(j) - 2\bigl(r(k - j + 1) - |N|\bigr) \in \Z.
+\end{equation}
+
+\subsection{Master Closed-Layer Reachability Inequality}
+
+\begin{theorem}[Master Closed-Layer Reachability Sum]
+\label{thm:relv_master}
+Under the setup above (in particular $r \le q$), suppose $|N| \le 2q$, $(\ell \ge 1 \lor |N| \le q)$, and every $d \in \mathcal{D}$ satisfies $2 \le d < r$, $\max(1, |N| + d - r) \le |N|$, and $\CH(q, m)$ holds for all $1 \le m \le d$.
+Then
+\begin{equation}
+\label{eq:relv_master}
+  \sum_{j=1}^k |L_j| \Bigl(\max\bigl(\ell_b(j),\; \delta_{\mathcal{D}}(j)\bigr) + \ell_b(j)\Bigr)
+  \;\le\; |U|(|U| - 1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We establish three pointwise bounds for every $j \in \{1, \dots, k\}$ and $z \in L_j$ (writing $t = k - j$):
+
+\emph{Step 1: $|\outR_b(z)| \ge \ell_b(j)$.}
+By \eqref{eq:stepL}, any walk of length $m$ starting at $z \in L_j$ remains inside $\bigcup_{a=1}^{j+m} L_a$.
+\begin{itemize}[nosep]
+  \item If $t \ge b$, then $j + b \le k$, so $P_b(z) \subseteq \outR_b(z)$ and $|\outR_b(z)| \ge |P_b(z)| \ge rb$.
+  \item If $t = b - 1$, then $j + (t + 1) = k + 1$, so $P_{t+1}(z) \setminus N \subseteq \outR_b(z)$ and $|\outR_b(z)| \ge r(t+1) - |N|$.
+  \item If $t \le b - 2$, then $t + 2 \le b$ and $j + (t + 2) = k + 2$, so $P_{t+2}(z) \setminus (N \cup T) \subseteq \outR_b(z)$.
+    Using $|T| \le r - \ell - 1$, we obtain
+    \[
+      |\outR_b(z)| \ge |P_{t+2}(z)| - |N| - |T| \ge r(t + 2) - |N| - (r - \ell - 1) = r(t + 1) + \ell + 1 - |N|.
+    \]
+\end{itemize}
+This extra $+(\ell + 1)$ boost on all layers $t \le b - 2$ comes directly from the hypothesis $|T| + \ell < r$.
+
+\emph{Step 2: $|\inR_b(z)| + 1 + \ell_b(j) \le |U|$.}
+Since $2b \le q$, $\Reach_b$ is irreflexive and asymmetric, so $\{z\}$, $\inR_b(z)$, and $\outR_b(z)$ are pairwise disjoint subsets of $U$.
+Hence $|\inR_b(z)| + 1 + \ell_b(j) \le |\inR_b(z)| + 1 + |\outR_b(z)| \le |U|$.
+
+\emph{Step 3: $|\inR_b(z)| + 1 + \delta_d(j) \le |U|$ for every $d \in \mathcal{D}$.}
+Fix $d \in \mathcal{D}$ and $h = \max(1, |N| + d - r) \le |N|$.
+By Theorem~\ref{thm:retained_budget} and Lemma~\ref{lem:def_comp}, there exist $S \subseteq N$ of size $h$ and a $q$-free $d$-deficiency completion $(F, U_c)$ of $U \cup S$ with embedding $e : U \cup S \hookrightarrow U_c$, projection $p : U_c \to U \cup S$, minimum out-degree $\delta^+(F) \ge d$, and
+\[
+  |U_c| \le |U| + \bill_N(q, r, \ell, |N|, d).
+\]
+Set $a = q - b$.
+Every walk of length $m \le s \le \min(t, a)$ in $(D, V)$ from $z \in L_j$ stays inside $\bigcup_{c=1}^{j+s} L_c \subseteq U \subseteq U \cup S$, so $e(P_s^D(z)) \subseteq P_s^F(e(z))$ and therefore $|P_s^F(e(z))| \ge rs$.
+Furthermore, if $t + 1 \le a$, then every walk of length $m \le t + 1$ from $z$ to a vertex $w \in P_{t+1}^D(z) \setminus (N \setminus S)$ visits only $U$ on its internal vertices and ends in $U \cup S$, so it lifts via $e$ to a walk in $(F, U_c)$.
+Since $|N \setminus S| = |N| - h$ and $r + h - |N| \ge d$, this yields the $(t+1)$-step \emph{free jump}:
+\[
+  |P_{t+1}^F(e(z))| \ge |P_{t+1}^D(z)| - (|N| - h) \ge r(t + 1) - |N| + h \ge tr + d.
+\]
+Hence Corollary~\ref{cor:dp_d} yields
+\[
+  |P_{q-b}^F(e(z))| \ge \dpMono(q, r, d, q - b, d, t).
+\]
+Inside $U_c$, the three sets $e(\inR_b(z))$, $\{e(z)\}$, and $P_{q-b}^F(e(z))$ are pairwise disjoint.
+Indeed, if $e(y) \in P_{q-b}^F(e(z))$ for some $y \in \inR_b(z)$, then projecting the $F$-walk from $e(z)$ to $e(y)$ via $p$ gives a walk in $(D, V)$ from $z$ to $y$ of length $m_1 \in [1, q - b]$, which concatenates with the walk from $y$ to $z$ of length $m_2 \in [1, b]$ (from $\Reach_b(y, z)$) to form a directed cycle in $(D, V)$ of length $m_1 + m_2 \le q$, contradicting $q$-freeness.
+Therefore
+\[
+  |\inR_b(z)| + 1 + \dpMono(q, r, d, q - b, d, t) \le |U_c| \le |U| + \bill_N(q, r, \ell, |N|, d),
+\]
+so $|\inR_b(z)| + 1 + \delta_d(j) \le |U|$.
+
+\emph{Conclusion.}
+Combining Steps~2 and~3 gives $|\inR_b(z)| \le |U| - 1 - \max(\ell_b(j), \delta_{\mathcal{D}}(j))$ for every $z \in L_j$.
+Summing over $z \in U = \bigsqcup_{j=1}^k L_j$ and using $\sum_{z \in U} |\inR_b(z)| = \sum_{y \in U} |\outR_b(y)| \ge \sum_{j=1}^k |L_j| \ell_b(j)$ yields
+\[
+  \sum_{j=1}^k |L_j| \ell_b(j) \le \sum_{j=1}^k |L_j| \Bigl(|U| - 1 - \max\bigl(\ell_b(j), \delta_{\mathcal{D}}(j)\bigr)\Bigr),
+\]
+which rearranges directly to \eqref{eq:relv_master}.
+\end{proof}
+
+\subsection{Universal \texorpdfstring{$2r$}{2r}-Step Monotonicity and Abel Summation}
+
+A key structural feature of the layer surplus $f(j)$ in \eqref{eq:fRelVZ} is that its discrete derivative is universally bounded.
+
+\begin{lemma}[Universal $2r$-Step Monotonicity]
+\label{lem:step_2r}
+If $\ell + 1 \le r$, then for every $1 \le j < k$,
+\[
+  f(j + 1) \le f(j) + 2r.
+\]
+\end{lemma}
+
+\begin{proof}
+As $j$ increases to $j + 1$, $t = k - j$ decreases by $1$, so $\dpMono(\dots, t)$ is nonincreasing and hence $\delta_{\mathcal{D}}(j + 1) \le \delta_{\mathcal{D}}(j)$.
+Likewise $\ell_b(j + 1) \le \ell_b(j)$: the only transitions to check are from $t + 1 = b$ (value $rb$) to $t = b - 1$ (value $\pospart{rb - |N|} \le rb$), and from $t + 1 = b - 1$ (value $\pospart{rb - |N|}$) to $t = b - 2$ (value $\pospart{r(b - 1) + \ell + 1 - |N|} \le \pospart{rb - |N|}$ since $\ell + 1 \le r$).
+Therefore $\max(\ell_b, \delta_{\mathcal{D}}) + \ell_b$ is nonincreasing in $j$, while $-2(r(k - j + 1) - |N|)$ increases by exactly $2r$.
+\end{proof}
+
+Define the cumulative layer excesses $X_j := \sum_{i=1}^j |L_i| - rj$ (standard prefix, $c = 0$) or $Y_j := \sum_{i=1}^j |L_i| - (rj - 1)$ (shaved suffix, $c = 1$).
+
+\begin{theorem}[Abel-Summation Ramp Inequalities]
+\label{thm:abel_ramp}
+Under the hypotheses of Theorem~\ref{thm:relv_master} with $\ell + 1 \le r$:
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Standard prefix, $c = 0$.)}
+    Suppose $\sum_{i=1}^j |L_i| \ge rj$ for $1 \le j \le k$, $|U| = rk + x$, and $|N| + x = r + e$. Then
+    \begin{equation}
+    \label{eq:ramp_budget}
+      r \sum_{j=1}^k f(j) + x f(k) + \sum_{j=1}^{k-1} X_j \bigl(2r + f(j) - f(j + 1)\bigr)
+      \;\le\; rk(r - 1 + 2e) + x(x - 1) + 2(|N| - r)x.
+    \end{equation}
+    In particular, since $X_j \ge 0$ and $2r + f(j) - f(j + 1) \ge 0$ by Lemma~\ref{lem:step_2r},
+    \begin{equation}
+    \label{eq:ramp_close}
+      r \sum_{j=1}^k f(j) + x f(k) \;\le\; rk(r - 1 + 2e) + x(x - 1) + 2(|N| - r)x.
+    \end{equation}
+  \item \emph{(Shaved suffix, $c = 1$.)}
+    Suppose $\sum_{i=1}^j |L_i| \ge rj - 1$ for $1 \le j \le k$, $|U| = rk - 1$, and $|N| = r + e$. Then
+    \begin{equation}
+    \label{eq:utail_close}
+      r \sum_{j=1}^k f(j) - f(1) \;\le\; rk(r - 1 + 2e) - 2r + 2 - 2e.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $S_j = \sum_{i=1}^j |L_i|$.
+Substituting $\max(\ell_b(j), \delta_{\mathcal{D}}(j)) + \ell_b(j) = f(j) + 2(r(k - j + 1) - |N|)$ into Theorem~\ref{thm:relv_master} gives
+\[
+  \sum_{j=1}^k |L_j| f(j) + 2 \sum_{j=1}^k |L_j|\bigl(r(k - j + 1) - |N|\bigr) \le |U|(|U| - 1).
+\]
+By discrete Abel summation $\sum_{j=1}^k a_j g_j = \bigl(\sum_{i=1}^k a_i\bigr) g_k + \sum_{j=1}^{k-1} \bigl(\sum_{i=1}^j a_i\bigr)(g_j - g_{j+1})$ applied to both sums:
+For part~(a), $S_j = rj + X_j$ and $S_k = rk + x$, so
+\begin{align*}
+  \sum_{j=1}^k |L_j| f(j) &= r \sum_{j=1}^k f(j) + x f(k) + \sum_{j=1}^{k-1} X_j\bigl(f(j) - f(j + 1)\bigr), \\
+  2 \sum_{j=1}^k |L_j|\bigl(r(k - j + 1) - |N|\bigr) &= 2(rk + x)(r - |N|) + r^2 k(k - 1) + 2r \sum_{j=1}^{k-1} X_j.
+\end{align*}
+Using $|U| = rk + x$ and $|N| + x = r + e$, subtracting the second identity from $|U|(|U| - 1)$ yields
+\begin{align*}
+  (rk + x)(rk + x - 1) &- r^2 k(k - 1) - 2(rk + x)(r - |N|) \\
+  &= rk\bigl(r - 1 + 2(x + |N| - r)\bigr) + x(x - 1) + 2(|N| - r)x \\
+  &= rk(r - 1 + 2e) + x(x - 1) + 2(|N| - r)x,
+\end{align*}
+which is \eqref{eq:ramp_budget}; dropping the nonnegative $\sum X_j (2r + f(j) - f(j+1))$ term gives \eqref{eq:ramp_close}.
+
+For part~(b), $S_j = rj - 1 + Y_j$ with $Y_j \ge 0$ and $S_k = rk - 1$.
+Abel summation gives
+\begin{align*}
+  \sum_{j=1}^k |L_j| f(j) &= r \sum_{j=1}^k f(j) - f(1) + \sum_{j=1}^{k-1} Y_j\bigl(f(j) - f(j + 1)\bigr), \\
+  2 \sum_{j=1}^k |L_j|\bigl(r(k - j + 1) - |N|\bigr) &= 2(rk - 1)(r - |N|) + r^2 k(k - 1) - 2r(k - 1) + 2r \sum_{j=1}^{k-1} Y_j.
+\end{align*}
+Substituting $|U| = rk - 1$ and $|N| = r + e$ into $|U|(|U| - 1)$ and dropping $\sum_{j=1}^{k-1} Y_j(2r + f(j) - f(j+1)) \ge 0$ yields \eqref{eq:utail_close}.
+\end{proof}
+
+\subsection{Uniform Shifted-Bill Bound}
+
+To eliminate the unknown split $(|N|, x)$ with $|N| + x = r + e$ uniformly over intervals of $e$, we bound the shifted bill $\bill_N + x - e$.
+
+\begin{lemma}[Uniform Shifted-Bill Bound]
+\label{lem:bill_shift}
+Let $1 \le d < r \le q$, $0 \le e_{\mathrm{lo}} \le e < r$, $\alpha \ge 0$, $|N| \ge 1$, $x \ge 0$, and $|N| + x = r + e$.
+Then
+\begin{equation}
+\label{eq:bill_shift}
+  \bill_N(q, r, e + \alpha, |N|, d) + x - e \;\le\; \max\bigl(\pospart{d^2 - e_{\mathrm{lo}}^2},\; d + r\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\ell = e + \alpha$ and $h = \max(1, |N| + d - r)$.
+Note that $x - e = r - |N| \le r - 1$.
+
+\emph{Case 1: $d \le \ell + 1$.}
+Then $\pospart{d - \ell - 1} = 0$, so $\bill_N = h + \pospart{|N| - q}$.
+If $|N| \le q$: either $h = 1$ (giving $1 + x - e \le r < d + r$) or $h = |N| + d - r$ (giving $h + x - e = d < d + r$).
+If $|N| > q$: then $h = |N| + d - r$ and $|N| - q \le |N| - r$, so $h + (|N| - q) + x - e = d + |N| - q \le d + e < d + r$.
+
+\emph{Case 2: $\ell + 1 < d$ (so $e + 1 < d$).}
+Then $h + h(d - \ell - 1) \le h(d - e)$.
+If $|N| + d \le r$, then $h = 1$, $|N| < r \le q$, and $h(d - e) + x - e \le (d - e) + r \le d + r$.
+If $|N| + d > r$, then $h = |N| + d - r = d + e - x$.
+\begin{itemize}[nosep]
+  \item If $|N| \le q$, then $\pospart{|N| - q} = 0$ and
+    \[
+      h(d - e) + x - e = (d + e - x)(d - e) + x - e = d^2 - e^2 - x(d - e - 1) - e \le d^2 - e^2 \le d^2 - e_{\mathrm{lo}}^2.
+    \]
+  \item If $|N| > q$, then $|N| - q + x - e = r - q \le 0$, so
+    \[
+      h(d - e) + (|N| - q) + x - e \le (d + e - x)(d - e) = d^2 - e^2 - x(d - e) \le d^2 - e_{\mathrm{lo}}^2. \qedhere
+    \]
+\end{itemize}
+\end{proof}
+
+When $b = k$ and $e$ ranges over an interval $[e_{\mathrm{lo}}, e_{\mathrm{hi}}]$, substituting Lemma~\ref{lem:bill_shift} into Theorem~\ref{thm:abel_ramp}(a) and completing the square in $x$ yields an $O(k)$ sufficient condition closing the entire interval $e \in [e_{\mathrm{lo}}, e_{\mathrm{hi}}]$ and all $|N| \in [1, r + e]$ simultaneously.
+
+%=============================================================================
+\section{Analytic Closure of the Infinite Tail}
+\label{sec:tail}
+%=============================================================================
+
+Combining Proposition~\ref{prop:dp_twoPiece}, Theorem~\ref{thm:abel_ramp}(a), and Lemma~\ref{lem:bill_shift} yields a two-piece polynomial margin criterion that eliminates every $(e, |N|, x)$ simultaneously.
+This gives a purely symbolic proof for all $q \ge 232$ and closes the entire infinite tail $r \ge 90 \lor q \ge r + 13 \lor q^3 > 89 r^2$.
+
+\subsection{The Two-Piece Margin Criterion}
+
+Fix $q, r, R, k, d, t_{\mathrm{cap}}$ with $2 \le d < r \le R \le q$, $1 \le k$, $k + 2 \le q - \lfloor q/2 \rfloor$, and $d < a := q - k$.
+Given $|N| \ge 1$, $0 \le e < r$, $x \ge 0$, and $|N| + x = r + e$, set
+\begin{align*}
+  H &:= da - \bill_N(q, r, e, |N|, d) + |N| - r \in \Z, \\
+  \rho(j) &:= \max\Bigl(0,\; H + \min(k - j, t_{\mathrm{cap}})(r - d) - r(k - j)\Bigr).
+\end{align*}
+By Proposition~\ref{prop:dp_twoPiece} (at $b = k$), whenever $t_{\mathrm{cap}} + 1 \le a$ and $t_{\mathrm{cap}}(r - d) + (a - 2)d + d^2 \le qd$, we have $\rho(j) \le f(j)$ for every $1 \le j \le k$.
+Indeed, $f(j) \ge 0$ trivially, and using $\ell_k(j) \ge r(k - j + 1) - |N|$ and $\delta_d(j) \ge \min(k-j, t_{\mathrm{cap}})(r-d) + da - \bill_N$,
+\begin{align*}
+  f(j) &\ge \delta_d(j) - \bigl(r(k - j + 1) - |N|\bigr) \\
+       &\ge \min(k - j, t_{\mathrm{cap}})(r - d) + da - \bill_N - r(k - j) + |N| - r \\
+       &= H + \min(k - j, t_{\mathrm{cap}})(r - d) - r(k - j).
+\end{align*}
+Moreover, applying Lemma~\ref{lem:bill_shift} with $e_{\mathrm{lo}} = e$ and $\alpha = 0$ (noting $|N| - r = e - x$) gives $da - \max(\pospart{d^2 - e^2}, d + r) \le H$, which splits into the two-case lower bound:
+\begin{equation}
+\label{eq:H_two_cases}
+  \text{either}\quad H \ge B + e^2 \qquad \text{or}\qquad H \ge C,
+\end{equation}
+where $B := d(a - d)$ and $C := da - d - R$ (valid whenever $d + R \le da$).
+
+For any $t \in [1, k]$ and $m_1 = \min(t, t_{\mathrm{cap}} + 1)$, define the \emph{two-piece penalty}
+\begin{equation}
+\label{eq:two_piece_pen}
+  P_2(d, R, t, m_1) := d(m_1 - 1)(2t - m_1) + R(t - m_1)(t - m_1 + 1).
+\end{equation}
+Summing the last $t$ layers $s = k - j \in \{0, 1, \dots, t - 1\}$ of $\rho(j)$ gives:
+for $0 \le s \le m_1 - 1 \le t_{\mathrm{cap}}$, the term is at least $H - ds$; for $m_1 \le s \le t - 1$, it is at least $H - d(m_1 - 1) - R(s - m_1 + 1)$ (since $r \le R$ and $d \le r$).
+Summing over $s = 0, \dots, t - 1$ yields
+\begin{equation}
+\label{eq:last_layers_2p}
+  2 \sum_{j=1}^k \rho(j) \;\ge\; 2t H - P_2(d, R, t, m_1).
+\end{equation}
+
+\begin{lemma}[Two-Piece Level Margin]
+\label{lem:level_margin}
+Let $2 \le d < r \le R \le q$, $1 \le t, z \le k$, $d < a = q - k$, $|N| \ge 1$, $0 \le e < r$, $x \ge 0$, and $|N| + x = r + e$.
+Set $B = d(a - d)$, $C = da - d - R$, $m_t = \min(t, t_{\mathrm{cap}} + 1)$, and $m_z = \min(z, t_{\mathrm{cap}} + 1)$.
+Suppose $B \ge 2R$, $da \ge d + R$, $C \ge 2R$, and the two moment inequalities hold:
+\begin{align}
+  t\,P_2(d, R, t, m_t) + 2tk(R - 1) + 2k^2 &< 2t^2 B, \label{eq:hp1} \\
+  P_2(d, R, z, m_z) + 2k(3R - 3) &< 2z C. \label{eq:hp2}
+\end{align}
+Then
+\[
+  rk(r - 1 + 2e) + x(x - 1) + 2(|N| - r)x \;<\; r \sum_{j=1}^k \rho(j) + x\,\rho(k).
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:H_two_cases} and $B, C \ge 2R \ge 2r$, we have $H \ge 2r$.
+Since $\rho(k) = \max(0, H) = H$ and $(x - 1) + 2(|N| - r) = 2e - x - 1 < 2r \le H$, we have $x\,\rho(k) \ge x(x - 1) + 2(|N| - r)x$.
+It therefore suffices to prove $S := \sum_{j=1}^k \rho(j) > k(r - 1 + 2e)$.
+
+Suppose for contradiction that $S \le k(r - 1 + 2e) \le k(R - 1 + 2e)$.
+\begin{itemize}
+  \item If $H \ge B + e^2$: multiplying \eqref{eq:last_layers_2p} (at $t$) by $t$ and using $2t S \le 2tk(R - 1) + 4tke$ gives
+    \[
+      2t^2 B + 2t^2 e^2 - t P_2(d, R, t, m_t) \le 2t^2 H - t P_2(d, R, t, m_t) \le 2t S \le 2tk(R - 1) + 4tke.
+    \]
+    Completing the square via $4tke - 2t^2 e^2 = 2k^2 - 2(te - k)^2 \le 2k^2$ yields
+    \[
+      2t^2 B \le t P_2(d, R, t, m_t) + 2tk(R - 1) + 2k^2,
+    \]
+    contradicting \eqref{eq:hp1}.
+  \item If $H \ge C$: since $e \le r - 1 \le R - 1$, we have $R - 1 + 2e \le 3R - 3$, so \eqref{eq:last_layers_2p} (at $z$) gives
+    \[
+      2z C - P_2(d, R, z, m_z) \le 2z H - P_2(d, R, z, m_z) \le 2S \le 2k(3R - 3),
+    \]
+    contradicting \eqref{eq:hp2}. \qedhere
+\end{itemize}
+\end{proof}
+
+Combining Lemma~\ref{lem:level_margin} with Theorem~\ref{thm:abel_ramp}(a) immediately closes level $k + 2$: if $|L_{k+2}(u)| + e < r$, then $e < r$ and $|L_{k+1}(u)| \ge 1$ (since if $L_{k+1}(u) = \emptyset$, $P_k(u)$ would be a closed $q$-free subdigraph with $\delta^+ \ge r > r - 1$ of size $r(k + 1) + e \le r(q - \lfloor q/2 \rfloor) - 1 \le q(r - 1)$, contradicting $\CH(q, r - 1)$), so $\rho(j) \le f(j)$ contradicts \eqref{eq:ramp_close}.
+
+\subsection{Purely Symbolic Closure for All \texorpdfstring{$q \ge 232$}{q >= 232}}
+
+We now close the entire half-plane for $q \ge 232$ explicitly, with zero lookup tables and zero finite case checks.
+
+\begin{theorem}[Symbolic Tail $q \ge 232$]
+\label{thm:q232}
+Let $q \ge 232$ and $r \le q$, and assume $\CH(q, m)$ holds for all $1 \le m < r$.
+Then $\CH(q, r)$ holds.
+\end{theorem}
+
+\begin{proof}
+If $r \le 1$ or $q > 2r - 6$, the result follows from the base cases (Lemma~\ref{lem:strip}).
+Assume $2 \le r \le q \le 2r - 6$.
+By Proposition~\ref{prop:successors}, it suffices to close every depth $k + 2$ with $K(q, r) < k + 2 \le q - \lfloor q/2 \rfloor$.
+Since $q \le 2r - 6$, we have $m := \lfloor (q + 1)/2 \rfloor < r$ and $m^2 \ge 2r - 1$, so $d_0 = m$ in \eqref{eq:K_def} and
+\[
+  k \ge 1 + \Bigl\lfloor \frac{m \lfloor q/2 \rfloor}{r} \Bigr\rfloor \ge 1 + \Bigl\lfloor \frac{m \lfloor q/2 \rfloor}{q} \Bigr\rfloor \ge \lfloor q/4 \rfloor + 1,
+\]
+because $2\lfloor q/4 \rfloor \le \lfloor q/2 \rfloor \le m$ and $m + \lfloor q/2 \rfloor = q$ imply $\lfloor q/4 \rfloor \cdot q \le m \lfloor q/2 \rfloor$.
+We also have $k \le k_{\max} := q - \lfloor q/2 \rfloor - 2$, so $a = q - k \ge a_{\min} := \lfloor q/2 \rfloor + 2$.
+
+Set $R = q$, $d = \lfloor q/4 \rfloor + 1$, $t_{\mathrm{cap}} = 0$, $t = 16$, and $z = 29$.
+Then $2 \le d \le k < r \le q$, $d < a$, $t \le k$, $z \le k$ (since $k \ge 59$), and the reach condition \eqref{eq:tcap_reach} at $t_{\mathrm{cap}} = 0$ is $(q - k - 2 + d)d \le qd$, which holds because $d \le k$.
+Moreover, $m_t = m_z = 1$, so \eqref{eq:two_piece_pen} simplifies to
+\[
+  P_2(d, q, 16, 1) = 16 \cdot 15 \, q = 240 q, \qquad P_2(d, q, 29, 1) = 29 \cdot 28 \, q = 812 q.
+\]
+Write $q = 4v + 232 + c$ with $v \ge 0$ and $c \in \{0, 1, 2, 3\}$.
+Then $d = v + 59$, $a_{\min} = 2v + 118 + \lfloor c/2 \rfloor$, and $k_{\max} = 2v + 114 + \lfloor (c + 1)/2 \rfloor$.
+Replacing $a$ by $a_{\min}$ and $k$ by $k_{\max}$ only strengthens the inequalities $B \ge 2q$, $C \ge 2q$, \eqref{eq:hp1}, and \eqref{eq:hp2}.
+Evaluating $\text{RHS} - \text{LHS}$ for \eqref{eq:hp1} ($512 d(a_{\min} - d) - 3840q - 32 k_{\max}(q - 1) - 2 k_{\max}^2$) and \eqref{eq:hp2} ($58(d a_{\min} - d - q) - 812q - 2 k_{\max}(3q - 3)$) across the four residue classes yields strictly positive-coefficient quadratics in $v \ge 0$:
+\begin{center}
+\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$c$ & $\text{RHS} - \text{LHS}$ of \eqref{eq:hp1} at $(a_{\min}, k_{\max})$ & $\text{RHS} - \text{LHS}$ of \eqref{eq:hp2} at $(a_{\min}, k_{\max})$ \\
+\midrule
+$0$ & $248 v^2 + 14768 v + 22712 > 0$ & $68 v^2 + 4642 v + 40530 > 0$ \\
+$1$ & $248 v^2 + 14568 v + \phantom{0}7342 > 0$ & $68 v^2 + 4606 v + 37584 > 0$ \\
+$2$ & $248 v^2 + 15016 v + 30030 > 0$ & $68 v^2 + 4652 v + 39446 > 0$ \\
+$3$ & $248 v^2 + 14816 v + 14560 > 0$ & $68 v^2 + 4616 v + 36482 > 0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Likewise $B \ge d(a_{\min} - d) \ge (v + 59)^2 > 2q$ and $C \ge d a_{\min} - d - q \ge 2v^2 + 231v + 6670 > 2q$.
+Hence Lemma~\ref{lem:level_margin} closes every depth $k + 2 \in (K(q, r), q - \lfloor q/2 \rfloor]$, and Proposition~\ref{prop:successors} yields $\CH(q, r)$.
+\end{proof}
+
+\subsection{Extension to the Full Analytic Tail}
+
+For $16 \le q \le 231$, define the uniform degree cap
+\[
+  R_{\mathrm{tail}}(q) := \begin{cases}
+    q & \text{if } q \ge 90, \\
+    \max\Bigl(\min\bigl(q, \lfloor \sqrt{(q^3 - 1)/89} \rfloor\bigr),\; q - 13\Bigr) & \text{if } q < 90.
+  \end{cases}
+\]
+Every $(q, r)$ with $r \le q$, $16 \le q \le 231$, and $(r \ge 90 \lor q \ge r + 13 \lor q^3 > 89 r^2)$ satisfies $r \le R_{\mathrm{tail}}(q)$ (while any tail pair with $q < 16$ already satisfies $r \le 1$ or $q > 2r - 6$).
+Setting $k_0(q, R) := 1 + \lfloor \lfloor (q + 1)/2 \rfloor \lfloor q/2 \rfloor / R \rfloor \le k$, for each $16 \le q \le 231$ with $q \le 2 R_{\mathrm{tail}}(q) - 3$ and each depth $k \in [k_0(q, R_{\mathrm{tail}}(q)),\; q - \lfloor q/2 \rfloor - 2]$, an explicit integer triple $(d, t, z)$ satisfying $2 \le d \le \min(\lfloor (q + 1)/2 \rfloor, k + 2, a - 1)$ (so $d < r$ whenever $q \le 2r - 3$ and $k + 2 - d \ge 0$) together with
+\[
+  t_{\mathrm{cap}} := \begin{cases}
+    \min(k - 1, a - 1) & \text{if } R \le d, \\
+    \min\bigl(k - 1,\; a - 1,\; \lfloor d(k + 2 - d)/(R - d) \rfloor\bigr) & \text{if } R > d
+  \end{cases}
+\]
+satisfies \eqref{eq:tcap_reach} uniformly for all $r \le R$ (since $t_{\mathrm{cap}}(r - d) \le t_{\mathrm{cap}}(R - d) \le d(k + 2 - d)$ and $d(k + 2 - d) + (q - k - 2)d + d^2 = qd$).
+Direct arithmetic verification of \eqref{eq:hp1}--\eqref{eq:hp2} for each $q \le 231$ (verified in the Lean~4 kernel; see Section~\ref{sec:verification}) yields:
+
+\begin{theorem}[Full Analytic Tail]
+\label{thm:analytic_tail}
+Let $r \le q$ satisfy $r \ge 90 \lor q \ge r + 13 \lor q^3 > 89 r^2$, and assume $\CH(q, m)$ holds for all $1 \le m < r$.
+Then $\CH(q, r)$ holds.
+\end{theorem}
+
+%=============================================================================
+\section{Wide-Top Excursions, Complete Fans, and Shaved Suffixes}
+\label{sec:excursion}
+%=============================================================================
+
+Inside the remaining $722$-cell finite box ($10 \le r \le 89$, $r \le q \le \min(r + 12, 2r - 6)$, $q^3 \le 89 r^2$), the overwhelming majority of pairs $(e, |N|)$ at every depth $k + 2$ are closed directly by Lemma~\ref{lem:level_margin}, the grouped interval bound from Lemma~\ref{lem:bill_shift}, or direct evaluation of Theorem~\ref{thm:abel_ramp}(a).
+The sole obstructions occur at \emph{zero prefix excess} ($x = 0$, i.e., $|P_k(u)| = rk$ and $|L_{k+1}(u)| = r + e$) on and immediately above the diagonal $q = r$.
+We resolve these configurations via three structural results: short access and strict properness of the in-layer tail closure above a flat prefix, complete-fan forcing on the diagonal, and a zero-recursion first-excursion split.
+
+\subsection{Tail Closure, Short Access, and Strict Properness}
+
+Fix an $r$-out-regular $q$-free digraph $(D, V)$ and $u \in V$ with BFS layers $L_i = L_i(u)$.
+Say a vertex $v \in L_i$ is \emph{non-tail} (written $v \in \safe(i)$) if $\outN_V(v) \subseteq L_i \cup L_{i+1}$, i.e., $v$ has no back-arc to $L_0 \cup \dots \cup L_{i-1}$.
+Define the \emph{in-layer tail closure} of $L_k$ by
+\[
+  \Tl(k) := \bigl\{x \in L_k : \exists b \in L_k \setminus \safe(k) \text{ reachable from $x$ by a directed walk inside $L_k$}\bigr\}.
+\]
+Its complement $G_k := L_k \setminus \Tl(k)$ is the \emph{closed core} of $L_k$: every $v \in G_k$ satisfies
+\begin{equation}
+\label{eq:core_closed}
+  \outN_V(v) \subseteq G_k \cup L_{k+1}.
+\end{equation}
+
+We begin with two elementary ranked-reachability lemmas on an acyclic set $A$ equipped with a topological ordering $\mathrm{rank} : A \to \N$ (strictly increasing along arcs of $D[A]$).
+For $a \in A$, let $\mathrm{above}(a) = \{w \in A : \mathrm{rank}(w) > \mathrm{rank}(a)\}$.
+
+\begin{lemma}[Ranked Hit and Return-Cap Width]
+\label{lem:ranked_hit}
+Let $A, B \subseteq V$ with $A$ acyclic under $\mathrm{rank}$, $\outN_V(x) \subseteq A \cup B$, and $\dout_V(x) \ge r$ for all $x \in A$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{(Ranked hit.)} Let $P \subseteq B$ and $m \ge 1$ satisfy $|B \setminus P| + m \le r$.
+    For any $t \ge 0$ and $a \in A$ with $|\mathrm{above}(a)| < mt$, some $z \in P$ is reachable from $a$ in $(D, V)$ in at most $t$ steps.
+  \item \emph{(Return-cap width.)} Let $b \in B$ reach $a \in A$ by a walk of length $s \ge 1$ in $(D, V)$.
+    If $s + t + j \le q$, $|A| \le mt$, $m \ge 1$, and $|B| + m \le r + j + 1$, then the ancestor set $\anc_B(b) = \{x \in B : x \text{ reaches } b \text{ inside } B\}$ has size at most $j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Induct on $t$ ($t = 0$ is vacuous). For $t \ge 1$, if $a$ has an out-neighbor in $P$ we are done in $1$ step.
+Otherwise $\outN_V(a) \subseteq (\outN_V(a) \cap A) \cup (B \setminus P)$, so $|\outN_V(a) \cap A| \ge r - |B \setminus P| \ge m$.
+Let $w \in \outN_V(a) \cap A$ maximize $\mathrm{rank}(w)$ among these $\ge m$ vertices (all strictly above $a$); then $|\mathrm{above}(w)| \le |\mathrm{above}(a)| - m < m(t - 1)$, and the induction hypothesis from $w$ reaches $P$ in at most $t - 1$ steps.
+
+(b) Suppose $|\anc_B(b)| \ge j + 1$.
+Let $P = \within_B(b, j)$ be the vertices of $B$ reaching $b$ inside $B$ in at most $j$ steps.
+Since $\within_B(b, 0) = \{b\}$ and $\within_B(b, i + 1) = \within_B(b, i)$ forces $\within_B(b, i) = \anc_B(b)$, we have $|P| \ge \min(|\anc_B(b)|, j + 1) = j + 1$.
+Hence $|B \setminus P| + m = |B| - |P| + m \le r$.
+Since $|\mathrm{above}(a)| < |A| \le mt$, part~(a) yields a walk from $a$ to some $x \in P$ of length $n \le t$.
+Concatenating $b \to^s a \to^n x \to^{\le j} b$ produces a directed cycle of length in $[1, s + t + j] \subseteq [1, q]$, contradicting $q$-freeness.
+\end{proof}
+
+Now suppose the prefix $L_1, \dots, L_{k_{\mathrm{top}}-1}$ is \emph{flat}, meaning $|L_i| = r$ for all $1 \le i < k_{\mathrm{top}}$, with $10 \le r \le q$ and $2 \le k_{\mathrm{top}} \le (r + 1)/2$.
+In a flat prefix of width $r \le q$, each layer $L_i$ is acyclic, and the flat-layer tail dichotomy~\cite{Repo} states that if a layer $L_i$ ($1 \le i < k_{\mathrm{top}}$) contains a tail vertex $v \in L_i \setminus \safe(i)$, then:
+(1)~$v$ is the unique tail vertex of $L_i$ (so $|\safe(i)| \ge r - 1$);
+(2)~no vertex of $\safe(i)$ sends an arc to $v$ (so $\outN_V(x) \subseteq \safe(i) \cup L_{i+1}$ for all $x \in \safe(i)$); and
+(3)~$v$ has an out-neighbor $w \in L_{i-1}$ and every vertex of $L_{i-1}$ has arcs to all vertices of $L_i \setminus \{v\}$.
+In particular, every $x \in \safe(i)$ ($i + 1 < k_{\mathrm{top}}$) has an out-neighbor in $\safe(i + 1)$ (either because $L_{i+1} = \safe(i + 1)$ and $x$ cannot send all $r$ arcs into $L_i \setminus \{x\}$, or via the fan from $L_i$ onto $L_{i+1} \setminus \{s\}$); iterating gives a \emph{safe march} of length $j - i$ from $\safe(i)$ to $\safe(j)$ for any $1 \le i \le j < k_{\mathrm{top}}$.
+
+\begin{lemma}[Short Access Above a Flat Prefix]
+\label{lem:short_access}
+Let $10 \le r \le q$ and $2 \le k_{\mathrm{top}} \le (r + 1)/2$, and suppose $|L_i| = r$ for all $1 \le i < k_{\mathrm{top}}$.
+Then every vertex $b \in L_{k_{\mathrm{top}}} \setminus \safe(k_{\mathrm{top}})$ admits a walk of length $s \in \{1, 2\}$ in $(D, V)$ to some $a \in \safe(k_{\mathrm{top}} - 1)$.
+\end{lemma}
+
+\begin{proof}
+Since $b \notin \safe(k_{\mathrm{top}})$ and $k_{\mathrm{top}} < q$, $b$ has a back-arc $(b, y)$ to some $y \in L_j$ with $1 \le j < k_{\mathrm{top}}$.
+First, we claim $y \in \safe(j)$: otherwise, let $v \in L_j$ be an ancestor of $b$ along a BFS parent chain of length $k_{\mathrm{top}} - j$.
+If $v = y$, then $b \to y \to^{k_{\mathrm{top}} - j} b$ is a cycle of length $k_{\mathrm{top}} - j + 1 \le k_{\mathrm{top}} < q$; if $v \neq y$, then by property~(3) above, $y$ steps in $1$ hop to $w \in L_{j-1}$ and then to $v \in L_j \setminus \{y\}$, forming a cycle $b \to y \to w \to v \to^{k_{\mathrm{top}} - j} b$ of length $k_{\mathrm{top}} - j + 3 \le k_{\mathrm{top}} + 2 \le q$, contradiction.
+
+Next, we claim $k_{\mathrm{top}} \le j + 2$.
+Suppose for contradiction that $j + 3 \le k_{\mathrm{top}}$, and let $p \in L_{k_{\mathrm{top}} - 1}$ be a BFS parent of $b$.
+If $y$ could reach $p$ in at most $r - 2$ steps, then $b \to y \to^{\le r - 2} p \to b$ would form a cycle of length at most $r \le q$, impossible.
+Thus $p$ is at distance $> r - 2$ from $y$.
+Equip each acyclic safe set $Y_\ell := \safe(\ell)$ ($j \le \ell \le k_{\mathrm{top}} - 2$) with a topological ranking $h_\ell$.
+By backward induction on $i = (k_{\mathrm{top}} - 2) - \ell \ge 0$, every $v \in Y_\ell$ reachable from $y$ in at most $n$ steps satisfies
+\begin{equation}
+\label{eq:far_prop}
+  r - 2 \le n + i + |\mathrm{above}_{h_\ell}(Y_\ell, v)|,
+  \qquad\text{and for } i \ge 1:\quad r - 2 \le n + i + |\outN_V(v) \cap Y_\ell|.
+\end{equation}
+For the base $i = 0$ ($\ell = k_{\mathrm{top}} - 2$), any $v \in Y_{k_{\mathrm{top}} - 2}$ reachable from $y$ in at most $n < r - 2$ steps cannot reach $p \in L_{k_{\mathrm{top}} - 1}$ in $1$ step, so $v$ sends at most $|L_{k_{\mathrm{top}} - 1}| - 1 = r - 1$ arcs into $L_{k_{\mathrm{top}} - 1}$, forcing at least $1$ arc inside $Y_{k_{\mathrm{top}} - 2}$ to a higher-ranked vertex reachable in at most $n + 1$ steps; iterating $r - 2 - n$ times yields \eqref{eq:far_prop}.
+For the induction step from $\ell + 1$ (index $i - 1 \ge 0$) to $\ell$ (index $i \ge 1$), every $w \in S := \outN_V(v) \cap Y_{\ell + 1}$ is reachable from $y$ in at most $n + 1$ steps, so the induction hypothesis gives $|\mathrm{above}_{h_{\ell + 1}}(Y_{\ell + 1}, w)| \ge r - 2 - ((n + 1) + (i - 1)) = r - 2 - (n + i)$.
+Maximizing $h_{\ell + 1}$ over $S$ therefore yields $|S| + \pospart{r - 2 - (n + i)} \le |Y_{\ell + 1}|$ (also valid if $S = \emptyset$, since $i \ge 1$ implies $r - 2 - (n + i) \le r - 3 < r - 1 \le |Y_{\ell + 1}|$).
+Using $\outN_V(v) \subseteq (\outN_V(v) \cap Y_\ell) \cup S \cup (L_{\ell + 1} \setminus Y_{\ell + 1})$ and $|L_{\ell + 1}| = r$ yields $|\outN_V(v) \cap Y_\ell| \ge r - 2 - (n + i)$, and since $\outN_V(v) \cap Y_\ell \subseteq \mathrm{above}_{h_\ell}(Y_\ell, v)$, both inequalities of \eqref{eq:far_prop} follow.
+
+At $\ell = j$ (where $i = k_{\mathrm{top}} - 2 - j \ge 1$ and $k_{\mathrm{top}} \le (r + 1)/2$), we have $r - 2 - i \ge \lfloor r/2 \rfloor =: C$.
+Thus every $v \in Y_j$ reachable from $y$ in at most $n$ steps has $|\outN_V(v) \cap Y_j| \ge C - n$.
+Starting from $v_0 = y$ and stepping $C$ times to the \emph{highest-ranked} out-neighbor $v_{m+1} \in \outN_V(v_m) \cap Y_j$, the sets $\outN_V(v_m) \cap Y_j$ and $\mathrm{above}_{h_j}(Y_j, v_{m+1})$ are disjoint subsets of $\mathrm{above}_{h_j}(Y_j, v_m)$, so
+\[
+  |\mathrm{above}_{h_j}(Y_j, v_m)| \ge |\mathrm{above}_{h_j}(Y_j, v_{m+1})| + (C - m) \qquad (0 \le m < C).
+\]
+Telescoping from $m = 0$ to $C - 1$ gives $|\mathrm{above}_{h_j}(Y_j, y)| \ge C + (C - 1) + \dots + 1 = C(C + 1)/2$.
+Hence $C(C + 1) \le 2|\mathrm{above}_{h_j}(Y_j, y)| < 2|Y_j| \le 2r$, contradicting $r \ge 10$ (as $\lfloor r/2 \rfloor (\lfloor r/2 \rfloor + 1) \ge 5 \lfloor r/2 \rfloor \ge 2r$ for $r \ge 10$).
+
+Therefore $j \in \{k_{\mathrm{top}} - 2, k_{\mathrm{top}} - 1\}$.
+Since $y \in \safe(j)$, a safe march of length $(k_{\mathrm{top}} - 1) - j \in \{0, 1\}$ takes $y$ to some $a \in \safe(k_{\mathrm{top}} - 1)$, giving a walk $b \to y \to a$ of length $s \in \{1, 2\}$.
+\end{proof}
+
+\begin{theorem}[Strict Properness of Tail Closure]
+\label{thm:e_excess_proper}
+Let $10 \le r \le q$, $2 \le k_{\mathrm{top}} \le (r + 1)/2$, and $e \ge 0$ with $R_{\max} := \lfloor (r + e - 1)/2 \rfloor < r$.
+Set $m' = r - R_{\max}$ and $t' = \lceil r/m' \rceil$.
+Suppose there exists $m \in \{1, \dots, r\}$ such that, with $t_{\mathrm{anc}} = \lceil r/m \rceil$ and $j = \max(1, e + m - 1)$,
+\begin{equation}
+\label{eq:e_excess_cond}
+  2 + t_{\mathrm{anc}} + j \le q \qquad\text{and}\qquad 2(j + 1 + t') \le q.
+\end{equation}
+Then above any flat prefix $|L_1| = \dots = |L_{k_{\mathrm{top}}-1}| = r$ with $|L_{k_{\mathrm{top}}}| = r + e$, we have $|\Tl(k_{\mathrm{top}})| < |L_{k_{\mathrm{top}}}|$.
+In particular, at $e = 1$, taking $m = 2$ verifies \eqref{eq:e_excess_cond} analytically for \emph{every} $10 \le r \le q$ and $2 \le k_{\mathrm{top}} \le (r + 1)/2$.
+\end{theorem}
+
+\begin{proof}
+Set $A = \safe(k_{\mathrm{top}} - 1)$ and $B = L_{k_{\mathrm{top}}}$.
+Then $|A| \le r \le q$ (so $A$ is acyclic with a topological ranking $\mathrm{rank}$), $\outN_V(x) \subseteq A \cup B$ for all $x \in A$, and $|B| = r + e$.
+Suppose for contradiction that $\Tl(k_{\mathrm{top}}) = B$.
+Set $T_{\mathrm{clk}} = j + 1 + t'$.
+By \eqref{eq:e_excess_cond}, $2 T_{\mathrm{clk}} \le q$, so $\Reach_{T_{\mathrm{clk}}}$ is asymmetric on $B$; by double counting, some $z \in B$ satisfies $|R| \le R_{\max}$, where $R = \{x \in B : \Reach_{T_{\mathrm{clk}}}(z, x)\}$.
+
+Since $z \in \Tl(k_{\mathrm{top}})$, there is $b \in B \setminus \safe(k_{\mathrm{top}})$ reachable from $z$ inside $B$.
+By Lemma~\ref{lem:short_access}, there exist $a \in A$ and a walk from $b$ to $a$ of length $s \in \{1, 2\}$.
+Since $s + t_{\mathrm{anc}} + j \le 2 + t_{\mathrm{anc}} + j \le q$, $|A| \le r \le m t_{\mathrm{anc}}$, and $|B| + m = r + e + m \le r + j + 1$, Lemma~\ref{lem:ranked_hit}(b) gives $|\anc_B(b)| \le j$.
+Hence every ancestor of $b$ in $B$ --- in particular $z$ --- reaches $b$ inside $B$ in at most $j - 1$ steps.
+
+Now let $P = B \setminus R$.
+Then $|B \setminus P| + m' = |R| + (r - R_{\max}) \le r$ and $|\mathrm{above}(a)| < |A| \le r \le m' t'$, so Lemma~\ref{lem:ranked_hit}(a) gives a walk from $a$ to some $x \in P$ of length $\ell \le t'$.
+Concatenating $z \to^{\le j - 1} b \to^s a \to^\ell x$ produces a walk from $z$ to $x$ in $(D, V)$ of length at least $1$ and at most $(j - 1) + 2 + t' = T_{\mathrm{clk}}$.
+Since $T_{\mathrm{clk}} \le q/2 < q$, $q$-freeness forces $z \neq x$, so $x \in R$, contradicting $x \in P = B \setminus R$.
+
+At $e = 1$, $R_{\max} = \lfloor r/2 \rfloor$, $m' = \lceil r/2 \rceil$, so $t' = 2$; choosing $m = 2$ gives $j = 2$ and $t_{\mathrm{anc}} = \lceil r/2 \rceil$, whence $2 + \lceil r/2 \rceil + 2 \le r \le q$ and $2(2 + 1 + 2) = 10 \le r \le q$.
+\end{proof}
+
+\begin{proposition}[Flat-Prefix Dip Killer]
+\label{prop:flat_killed}
+Assume $\CH(q, m)$ holds for all $1 \le m < r$.
+If $L_1, \dots, L_k$ is flat ($|L_i| = r$), $|L_{k+1}| = r + e$, and the hypotheses of Theorem~\ref{thm:e_excess_proper} hold at $k_{\mathrm{top}} = k + 1$, then $|L_{k+2}| + \ell \ge r$ whenever either $r + e \le q + \ell$ or $(r + e \le 2q \land \ell \ge 1)$.
+\end{proposition}
+
+\begin{proof}
+Suppose $|L_{k+2}| + \ell < r$.
+By Theorem~\ref{thm:e_excess_proper}, the closed core $G = L_{k+1} \setminus \Tl(k + 1)$ is nonempty.
+By \eqref{eq:core_closed}, every $v \in G$ has $\dout_G(v) \ge r - |L_{k+2}| \ge m := \min(r - 1, \ell + 1)$.
+Applying $\CH(q, m)$ to $G$ gives $qm < |G| \le r + e$.
+If $\ell = 0$ and $r + e \le q$, then $m \ge 1$ gives $q < r + e \le q$.
+If $\ell \ge 1$, then $m \ge 2$ (as $r \ge 10$), and since $\ell < r \le q$ we have $q + \ell < 2q$, so either hypothesis yields $r + e \le 2q$, contradicting $2q \le qm < r + e$.
+\end{proof}
+
+\subsection{Complete-Fan Forcing and Shaved-Suffix Detachment on the Diagonal}
+
+When $q = r$, a flat prefix followed by a $+1$ bump $|L_{m_0 + 1}| = r + 1$ and a $-1$ drop $|L_{m_0 + 2}| = r - 1$ escapes Proposition~\ref{prop:flat_killed} at $\ell = 0$ because $r + 1 > q$.
+Instead, it forces a rigid \emph{complete fan}, which detaches the suffix $U_{\mathrm{tail}} = L_{m_0 + 2} \cup \dots \cup L_k$ cleanly from the prefix.
+
+\begin{theorem}[Complete-Fan Forcing and Shaved-Suffix Detachment]
+\label{thm:shaved_suffix}
+Let $q = r \ge 10$ and assume $\CH(r, m)$ holds for all $1 \le m < r$.
+Suppose $1 \le m_0$, $m_0 + 2 \le k$, $2(m_0 + 1) \le r + 1$, and $k + 3 \le r$.
+Suppose $L_1, \dots, L_{m_0}$ is flat ($|L_i| = r$), $|L_{m_0 + 1}| = r + 1$, and $|L_{m_0 + 2}| = r - 1$.
+Then:
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Complete fan.)} Every vertex of $L_{m_0 + 1}$ has an arc to every vertex of $L_{m_0 + 2}$.
+  \item \emph{(Shaved-suffix closure.)} Defining $L'_a := L_{m_0 + 1 + a}$ for $1 \le a \le k - m_0 + 1$, every $v \in L'_a$ ($1 \le a \le k - m_0$) satisfies
+    \[
+      \outN_V(v) \subseteq \bigcup_{c=1}^{a+1} L'_c.
+    \]
+    Consequently, $L'_1, \dots, L'_{k'+2}$ (with $k' = k - m_0 - 1$) satisfies \eqref{eq:stepL}; whenever in addition $|P_j(v)| \ge rj$ for $j < k + 2$, $|P_k(u)| = rk$, $|L_{k+1}| = r + e$, and $|L_{k+2}| + \ell < r$, we have $\sum_{a=1}^{j'} |L'_a| \ge rj' - 1$ for $1 \le j' \le k'$ and $|\bigcup_{a=1}^{k'} L'_a| = rk' - 1$, so Theorem~\ref{thm:abel_ramp}(b) applies to $L'_1, \dots, L'_{k'}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) By Theorem~\ref{thm:e_excess_proper} at $e = 1$, $G = L_{m_0 + 1} \setminus \Tl(m_0 + 1)$ is nonempty.
+By \eqref{eq:core_closed} and $|L_{m_0 + 2}| = r - 1$, every $v \in G$ satisfies $\dout_G(v) \ge r - (r - 1) = 1$, so $\CH(r, 1)$ gives $|G| > r$.
+Since $|G| \le |L_{m_0 + 1}| = r + 1$, we must have $G = L_{m_0 + 1}$ and $|G| = r + 1$.
+
+Now any $r$-free digraph $G$ on $r + 1$ vertices with $\delta^+(G) \ge 1$ is $1$-out-regular: starting from any $v \in G$ and following an arbitrary out-neighbor map $\nu : G \to G$, the vertices $f_i = \nu^i(v)$ ($0 \le i \le r$) are pairwise distinct (otherwise a cycle of length $\le r$ occurs), hence exhaust $G$, and $f_{r+1} = v$.
+No $v$ can have an arc to $f_i$ for $2 \le i \le r$, as that would close a cycle $v \to f_i \to \dots \to f_{r+1} = v$ of length $r + 2 - i \le r$.
+Thus $\dout_G(v) = 1$ for every $v \in G = L_{m_0 + 1}$.
+Since $\outN_V(v) \subseteq G \cup L_{m_0 + 2}$, $\dout_V(v) \ge r$, and $|L_{m_0 + 2}| = r - 1$, every $v \in L_{m_0 + 1}$ must point to every vertex of $L_{m_0 + 2}$.
+
+(b) Let $v \in L'_a = L_{m_0 + 1 + a}$ ($1 \le a \le k - m_0$) and $y \in \outN_V(v)$, with $y \in L_j$ ($j \le m_0 + 2 + a$).
+We must show $j \ge m_0 + 2$.
+Suppose for contradiction that $j \le m_0 + 1$.
+A chain of BFS parents descends from $v$ to some $z \in L_{m_0 + 2}$ via a walk of length $a - 1$.
+\begin{itemize}[nosep]
+  \item If $j = 0$ ($y = u$): the BFS walk $u \to v \to u$ has length $m_0 + 2 + a \le k + 2 < r$, impossible.
+  \item If $j = m_0 + 1$: by part~(a), $(y, z) \in A$, giving a cycle $y \to z \to^{a-1} v \to y$ of length $a + 1 \le k - m_0 + 1 \le r$, impossible.
+  \item If $1 \le j \le m_0$: in a flat prefix $L_1, \dots, L_{m_0}$, every vertex $y \in L_j$ reaches $\safe(j)$ in at most $2$ steps (in $0$ steps if $y \in \safe(j)$, or via $y \to w \to z'$ through the fan from $L_{j-1}$ if $y \notin \safe(j)$), marches forward through safe layers to $\safe(m_0)$ in $m_0 - j$ steps, and steps in $1$ hop into $L_{m_0 + 1}$ (since $\safe(m_0)$ has size $\le r$ and no loops, every vertex of $\safe(m_0)$ has an out-neighbor in $L_{m_0 + 1}$).
+    Thus $y$ reaches some $w \in L_{m_0 + 1}$ in $n \le (m_0 + 1 - j) + 2$ steps.
+    By part~(a), $(w, z) \in A$, so concatenating $y \to^n w \to z \to^{a-1} v \to y$ forms a directed cycle of length
+    \[
+      n + 1 + (a - 1) + 1 \le (m_0 + 1 - j + 2) + a + 1 = (m_0 + 1 + a) + 3 - j \le (k + 1) + 2 = k + 3 \le r,
+    \]
+    contradicting $r$-freeness. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Zero-Recursion First-Excursion Split (\texorpdfstring{$x = 0$}{x = 0})}
+
+Suppose at depth $k + 2$ we are in the tight zero-excess state $x = 0$, so $|P_k(u)| = rk$ and $|L_{k+1}(u)| = r + e$, and assume $|L_{k+2}(u)| + \ell < r$.
+First, if the prefix $L_1, \dots, L_k$ is flat ($X_1 = \dots = X_{k-1} = 0$), Proposition~\ref{prop:flat_killed} closes the configuration directly (automatically handling $k < 3$ as well, since $|L_1| = r$ and $|P_2| = 2r$ force flatness).
+
+Otherwise, $X_i > 0$ for some $i \in \{1, \dots, k - 1\}$, while $X_k = 0$.
+In Theorem~\ref{thm:abel_ramp}(a), let $\mathrm{LHS} = r \sum_{j=1}^k f(j)$ and $\mathrm{RHS} = rk(r - 1 + 2e)$.
+If $\mathrm{RHS} < \mathrm{LHS}$, \eqref{eq:ramp_close} already yields a contradiction.
+Otherwise, set $\mathrm{gap} := \mathrm{RHS} - \mathrm{LHS} \ge 0$ and $\mathrm{fee}(j) := 2r + f(j) - f(j + 1) \ge 0$; then \eqref{eq:ramp_budget} enforces
+\begin{equation}
+\label{eq:fee_budget}
+  \sum_{j=1}^{k-1} X_j\,\mathrm{fee}(j) \le \mathrm{gap}.
+\end{equation}
+Let $j_{\mathrm{pos}} := \min\{j \ge 1 : X_j > 0\}$ (note $j_{\mathrm{pos}} \ge 2$ since $|L_1| = r$, so $X_1 = 0$) and let $m_0 + 2 := \min\{i > j_{\mathrm{pos}} : X_i = 0\} \le k$.
+Then $m_0 \in \{1, \dots, k - 2\}$, $X_j = 0$ for all $j < j_{\mathrm{pos}}$, $A := X_{m_0 + 1} \ge 1$, $X_{m_0 + 2} = 0$, and $|L_{m_0 + 2}| = r - A$.
+Note that $A \le r - 1$: if $A = r$, then $L_{m_0 + 2} = \emptyset$, so $P_{m_0 + 1}(u)$ would be a closed $q$-free subdigraph with $\delta^+ \ge r > r - 1$ of size $r(m_0 + 2) \le rk \le q(r - 1)$, contradicting $\CH(q, r - 1)$.
+Moreover, $p := X_{m_0} = 0$ forces $j_{\mathrm{pos}} = m_0 + 1$ (so $L_1, \dots, L_{m_0}$ is flat), whereas $p \ge 1$ forces $m_0 \ge j_{\mathrm{pos}} \ge 2$.
+By \eqref{eq:fee_budget}, $A \cdot \mathrm{fee}(m_0 + 1) \le \mathrm{gap}$, yielding an explicit bound $A \le \min(r - 1, \lfloor \mathrm{gap}/\mathrm{fee}(m_0 + 1) \rfloor)$ whenever $\mathrm{fee}(m_0 + 1) > 0$.
+Moreover, if $r(m_0 + 1) + A \le q A$, Lemma~\ref{lem:punc_deficit} applied to $P_{m_0 + 1}(u)$ with $m = A$ yields $|L_{m_0 + 2}| + A > r$, contradicting $|L_{m_0 + 2}| = r - A$.
+For the remaining bounded pairs $(m_0, A)$:
+\begin{itemize}[nosep]
+  \item \emph{Case 1 ($p = 0$, flat prefix $L_1, \dots, L_{m_0}$, drop $A \to 0$).}
+    If $A = 1$ and $q \ge r + 1$, Proposition~\ref{prop:flat_killed} (with $e = 1, \ell = 0$) closes $(m_0, 1)$.
+    If $A = 1$ and $q = r$, Theorem~\ref{thm:shaved_suffix} detaches the shaved suffix $U_{\mathrm{tail}}$ of length $k' = k - m_0 - 1$ with $|U_{\mathrm{tail}}| = rk' - 1$ and $|N| = r + e$, which is closed by Theorem~\ref{thm:abel_ramp}(b).
+    If $A \ge 2$, the sub-configuration at depth $m_0 + 2$ has loss $A - 1 \ge 1$ and is closed either by Proposition~\ref{prop:flat_killed} or by Theorem~\ref{thm:abel_ramp}(a).
+  \item \emph{Case 2 ($m_0 \ge 2$, $p = X_{m_0} \ge 1$).}
+    Then \eqref{eq:fee_budget} also forces $p \cdot \mathrm{fee}(m_0) \le \mathrm{gap} - A \cdot \mathrm{fee}(m_0 + 1)$, bounding $p$ explicitly; every resulting triple $(m_0, A, p)$ has $|L_{m_0 + 1}| = r + A - p$ and loss $A - 1$, and is closed by Theorem~\ref{thm:abel_ramp}(a).
+\end{itemize}
+Because every branch terminates without recursing on $k$, this yields a finite, non-recursive reduction closing every tight $x = 0$ configuration in the finite box.
+
+%=============================================================================
+\section{Assembly of the Main Theorem}
+\label{sec:assembly}
+%=============================================================================
+
+We first record the elementary padding lemma bridging the vertex-set predicate $\CH(q, r)$ with the upper-strip theorem $q > 2r - 6$.
+
+\begin{lemma}[Upper Strip Bridge]
+\label{lem:strip}
+If Conjecture~\ref{conj:ch} holds for all digraphs with $r \ge 1$ and $\lceil n/r \rceil > 2r - 6$, then $\CH(q, r)$ holds for every $r \ge 1$ and $q \ge 1$ with $q > 2r - 6$.
+\end{lemma}
+
+\begin{proof}
+Let $(D, W)$ be nonempty and $q$-free with $\delta^+(D[W]) \ge r$, and suppose $n = |W| \le qr$.
+If $\lceil n/r \rceil > 2r - 6$, the strip theorem directly gives a cycle of length $\le \lceil n/r \rceil \le q$.
+Otherwise, set $n' = \max(n, (q - 1)r + 1)$ and define a digraph $D'$ on $\{0, \dots, n' - 1\}$ via the pullback $D'(i, j) \iff D(p(i), p(j))$ where $p(i) = i$ for $i < n$ and $p(i) = 0$ for $i \ge n$ (identifying $W$ with $\{0, \dots, n - 1\}$).
+Then $D'$ is loopless, has $\delta^+(D') \ge r$, and satisfies $\lceil n'/r \rceil = q > 2r - 6$, so $D'$ contains a directed cycle of length $\le q$.
+Projecting this cycle via $p$ yields a closed directed walk in $D$ of length $\le q$, contradicting $q$-freeness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We prove $\CH(q, r)$ for all $r \le q$ by strong induction on $r$ (simultaneously for all $q \ge r$).
+Fix $r \le q$ and assume $\CH(q, m)$ holds for all $1 \le m < r$.
+\begin{enumerate}[label=\arabic*.,nosep]
+  \item If $r = 0$, every nonempty set has $|W| \ge 1 > 0$.
+  \item If $1 \le r \le 9$, then $\CH(q, r)$ holds by the small-degree theorem ($1 \le r \le 9$, all $n \ge 1$)~\cite{CH78,Hamidoune87,HoangReed87,Repo}.
+  \item If $q > 2r - 6$, then $\CH(q, r)$ holds by Lemma~\ref{lem:strip} and the strip theorem~\cite{Shen00,Repo}.
+  \item If $r \ge 90 \lor q \ge r + 13 \lor q^3 > 89 r^2$, then $\CH(q, r)$ holds by Theorem~\ref{thm:analytic_tail} (with Theorem~\ref{thm:q232} covering all $q \ge 232$ symbolically).
+  \item Otherwise, $(q, r)$ lies in the bounded finite box
+    \[
+      \mathcal{B} := \bigl\{(q, r) \in \N^2 : 10 \le r \le 89,\; r \le q \le \min(r + 12, 2r - 6),\; q^3 \le 89 r^2\bigr\}.
+    \]
+    Direct enumeration confirms $|\mathcal{B}| = 722$.
+    For every $(q, r) \in \mathcal{B}$ and every depth $k + 2 \in (K(q, r), q - \lfloor q/2 \rfloor]$, an explicit arithmetic certificate closes all $e \in \{0, \dots, r - 1\}$ via one of three verified modes:
+    \begin{itemize}[nosep]
+      \item a single two-piece moment witness $(d, t, z)$ satisfying Lemma~\ref{lem:level_margin};
+      \item a grouped partition of $e \in [0, r - 1]$ into two-piece intervals; or
+      \item a mixed partition combining two-piece intervals, $O(k)$ DP intervals (via Lemma~\ref{lem:bill_shift}), pointwise exact ramp ranges (via Theorem~\ref{thm:abel_ramp}(a)), and zero-excess first-excursion witnesses (via Section~\ref{sec:excursion}).
+    \end{itemize}
+    By Proposition~\ref{prop:successors}, each verified cell implies $\CH(q, r)$.
+\end{enumerate}
+Finally, for any loopless digraph $D$ on $n \ge 1$ vertices with $\delta^+(D) \ge r \ge 1$ and $r(r - 1) < n$, we have $r^2 \le n + r - 1$, so $q := \lceil n/r \rceil = \lfloor (n + r - 1)/r \rfloor \ge r$.
+If $D$ had no directed cycle of length $\le q$, then $(D, \{0, \dots, n - 1\})$ would be $q$-free with $n \le qr$, contradicting $\CH(q, r)$.
+\end{proof}
+
+%=============================================================================
+\section{Computer-Assisted Verification and Lean 4 Formalization}
+\label{sec:verification}
+%=============================================================================
+
+Because the proof combines a symbolic asymptotic tail with finite arithmetic certificates for $q \le 231$ and for the $722$-cell box $\mathcal{B}$, the entire proof --- including the combinatorial theorems of Sections~\ref{sec:prelim}--\ref{sec:assembly}, all finite certificate checks, and every base or external dependency listed in Section~\ref{sec:overview} (specifically, a vendored Lean~4 formalization of Seymour's second-neighborhood theorem~\cite{SNC26}, the small-degree base $1 \le r \le 9$, the strip extension $q > 2r - 6$, and the flat-layer tail dichotomy) --- has been formally verified end-to-end in Lean~4 (\texttt{Lean~4.35.0}) in the public repository~\cite{Repo}.
+
+The finite box $\mathcal{B}$ of $722$ cells is partitioned into $8$ zero-Mathlib certificate shards (\texttt{Shard01.lean} through \texttt{Shard08.lean}, totaling $6{,}967$ lines), verified purely inside the Lean~4 kernel by \texttt{decide +kernel} (without \texttt{native\_decide}).
+Table~\ref{tab:shards} gives the exact distribution of the $6{,}405$ level certificates across all $8$ shards: $86.6\%$ of all levels ($5{,}547 / 6{,}405$) close via the two-piece minorant alone, and only $94$ hard-$e$ entries across the entire half-plane invoke the first-excursion split of Section~\ref{sec:excursion}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Shard & Cells & Levels & Two-piece & Grouped & Mixed & Excursion \\
+\midrule
+\texttt{Shard01} & 87 & 737 & 513 & 115 & 109 & 6 \\
+\texttt{Shard02} & 89 & 836 & 604 & 136 & 96 & 8 \\
+\texttt{Shard03} & 90 & 769 & 512 & 151 & 106 & 4 \\
+\texttt{Shard04} & 91 & 845 & 593 & 149 & 103 & 9 \\
+\texttt{Shard05} & 91 & 798 & 551 & 137 & 110 & 16 \\
+\texttt{Shard06} & 91 & 774 & 535 & 132 & 107 & 16 \\
+\texttt{Shard07} & 92 & 839 & 589 & 137 & 113 & 14 \\
+\texttt{Shard08} & 91 & 807 & 556 & 137 & 114 & 21 \\
+\midrule
+\textbf{Total} & \textbf{722} & \textbf{6{,}405} & \textbf{4{,}453} & \textbf{1{,}094} & \textbf{858} & \textbf{94} \\
+\bottomrule
+\end{tabular}
+\caption{Certificate counts across the $8$ finite-box shards in \texttt{checkpoints/above\_diagonal/certs/}. The three mode columns (\texttt{.dtz}, \texttt{.fastTwoPiece}, \texttt{.full}) partition the $6{,}405$ levels; the \texttt{Excursion} column counts individual hard-$e$ entries inside \texttt{Mixed} levels invoking \texttt{dropZeroCheck}.}
+\label{tab:shards}
+\end{table}
+
+Table~\ref{tab:lean_map} records the correspondence between the mathematical results in this paper and their formally verified Lean~4 declarations in~\cite{Repo}.
+All three public entry points in \texttt{AboveDiagonalAll.lean} --- \texttt{LeanCH.Results.above\_diagonal\_all}, \texttt{ch\_of\_deg\_le\_ceilDiv}, and \texttt{ch\_above\_diagonal} --- compile with zero \texttt{sorry}, zero \texttt{native\_decide}, and \texttt{\#guard\_msgs}-enforced \texttt{\#print axioms} output strictly contained in \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{8.0cm}@{}}
+\toprule
+Paper Result & Lean~4 Module & Declaration Name \\
+\midrule
+Theorem~\ref{thm:main} & \texttt{AboveDiagonalAll.lean} & \texttt{above\_diagonal\_all}, \texttt{ch\_above\_diagonal} \\
+Lemma~\ref{lem:tight_pair} & \texttt{TightPair.lean} & \texttt{tight\_pair\_false}, \texttt{tight\_pair\_host} \\
+Proposition~\ref{prop:successors} & \texttt{Core.lean} & \texttt{ch\_of\_successors} \\
+Lemmas~\ref{lem:def_comp}--\ref{lem:cheap_seg} & \texttt{Core.lean} & \texttt{exists\_deficiency\_completion\_proj}, \texttt{puncture\_deficit\_local}, \texttt{cheap\_segment} \\
+Theorem~\ref{thm:retained_budget} & \texttt{Core.lean} & \texttt{closed\_shell\_retained\_budget}, \texttt{mixed\_failure\_cost} \\
+Proposition~\ref{prop:shallow_K} & \texttt{Core.lean} & \texttt{floor\_step\_ind}, \texttt{floor\_through\_K} \\
+Theorem~\ref{thm:dpStep}, Cor.~\ref{cor:dp_d} & \texttt{DPFloor.lean} & \texttt{dpStep\_sound}, \texttt{dpRawT1\_sound}, \texttt{dpMonotone\_of\_retained\_jump} \\
+Proposition~\ref{prop:dp_twoPiece} & \texttt{AnalyticTail.lean} & \texttt{dpMonotoneT1\_ge\_twoPiece} \\
+Theorem~\ref{thm:relv_master} & \texttt{RelV.lean} & \texttt{closed\_layer\_relV\_sum} \\
+Lemma~\ref{lem:step_2r}, Thm.~\ref{thm:abel_ramp} & \texttt{RelV.lean} & \texttt{fRelVZ\_step\_le}, \texttt{rampV3\_close}, \texttt{utail\_rampV3\_close} \\
+Lemma~\ref{lem:bill_shift} & \texttt{RelV.lean} & \texttt{bill\_shift\_le}, \texttt{checkFastEBkRelV\_sound} \\
+Lemma~\ref{lem:level_margin} & \texttt{AnalyticTail.lean} & \texttt{level\_margin\_twoPiece}, \texttt{tail\_level\_close} \\
+Theorems~\ref{thm:q232}--\ref{thm:analytic_tail} & \texttt{AnalyticTail.lean} & \texttt{ch\_q\_ge\_232}, \texttt{ch\_analytic\_tail} \\
+Lemmas~\ref{lem:ranked_hit}--\ref{lem:short_access} & \texttt{WideTopExcursion.lean} & \texttt{ranked\_hit}, \texttt{return\_cap\_width}, \texttt{short\_access} (private helpers) \\
+Thm.~\ref{thm:e_excess_proper}, Prop.~\ref{prop:flat_killed} & \texttt{WideTopExcursion.lean} & \texttt{e\_excess\_proper}, \texttt{flat\_killed\_sound} \\
+Theorem~\ref{thm:shaved_suffix} & \texttt{WideTopExcursion.lean} & \texttt{proper\_core\_fans}, \texttt{shaved\_suffix\_closed} \\
+Section~\ref{sec:excursion} split & \texttt{WideTopExcursion.lean} & \texttt{dropZeroCheck\_sound}, \texttt{utailCheckZ\_sound} \\
+Finite box coverage & \texttt{FiniteCerts.lean} & \texttt{allCells\_ok}, \texttt{finite\_box\_covered} \\
+\bottomrule
+\end{tabular}
+\caption{Correspondence between paper results and Lean~4 declarations in~\cite{Repo} (all under \texttt{checkpoints/above\_diagonal/}, except \texttt{TightPair.lean} in \texttt{checkpoints/shen\_extension/} and \texttt{dpMonotone\_of\_retained\_jump} in \texttt{checkpoints/subdiagonal/RetainedJump.lean}).}
+\label{tab:lean_map}
+\end{table}
+
+To independently verify Theorem~\ref{thm:main} from a fresh clone of the public repository~\cite{Repo}, run:
+\begin{verbatim}
+lake exe cache get
+bash checkpoints/shen_extension/check_capstone.sh --build-only
+lake env lean checkpoints/above_diagonal/AboveDiagonalAll.lean
+\end{verbatim}
+
+\clearpage
+%=============================================================================
+{\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{BCW70}
+M.~Behzad, G.~Chartrand, and C.~E.~Wall,
+\emph{On minimal regular digraphs with given girth},
+Fund.\ Math.\ \textbf{69} (1970), 227--231.
+
+\bibitem{Bondy97}
+J.~A.~Bondy,
+\emph{Counting subgraphs: a new approach to the Caccetta--H\"aggkvist conjecture},
+Discrete Math.\ \textbf{165/166} (1997), 71--80.
+
+\bibitem{CH78}
+L.~Caccetta and R.~H\"aggkvist,
+\emph{On minimal digraphs with given girth},
+in Proceedings of the Ninth Southeastern Conference on Combinatorics, Graph Theory, and Computing (Boca Raton, FL, 1978), Congressus Numerantium XXI, Utilitas Math., Winnipeg, 1978, pp.~181--187.
+
+\bibitem{CSS08}
+M.~Chudnovsky, P.~Seymour, and B.~D.~Sullivan,
+\emph{Cycles in dense digraphs},
+Combinatorica \textbf{28} (2008), no.~1, 1--18.
+
+\bibitem{CS83}
+V.~Chv\'atal and E.~Szemer\'edi,
+\emph{Short cycles in directed graphs},
+J.~Combin.\ Theory Ser.~B \textbf{35} (1983), no.~3, 323--327.
+
+\bibitem{DeanLatka95}
+N.~Dean and B.~J.~Latka,
+\emph{Squaring the tournament---an open problem},
+Congressus Numerantium \textbf{109} (1995), 73--80.
+
+\bibitem{Fisher96}
+D.~C.~Fisher,
+\emph{Squaring a tournament: a proof of Dean's conjecture},
+J.~Graph Theory \textbf{23} (1996), no.~1, 43--48.
+
+\bibitem{HHK07}
+P.~Hamburger, P.~Haxell, and A.~Kostochka,
+\emph{On directed triangles in digraphs},
+Electron.\ J.\ Combin.\ \textbf{14} (2007), no.~1, Note~19, 9~pp.
+
+\bibitem{Hamidoune87}
+Y.~O.~Hamidoune,
+\emph{A note on minimal directed graphs with given girth},
+J.~Combin.\ Theory Ser.~B \textbf{43} (1987), no.~3, 343--348.
+
+\bibitem{HKN17}
+J.~Hladk\'y, D.~Kr\'al', and S.~Norin,
+\emph{Counting flags in triangle-free digraphs},
+Combinatorica \textbf{37} (2017), no.~1, 49--76.
+
+\bibitem{HoangReed87}
+C.~T.~Ho\`ang and B.~A.~Reed,
+\emph{A note on short cycles in digraphs},
+Discrete Math.\ \textbf{66} (1987), no.~1--2, 103--107.
+
+\bibitem{Nishimura88}
+T.~Nishimura,
+\emph{Short cycles in digraphs},
+Discrete Math.\ \textbf{72} (1988), 295--298.
+
+\bibitem{SNC26}
+OpenAI,
+\emph{A proof of Seymour's second-neighborhood conjecture},
+preprint, 23 September 2026,
+\url{https://github.com/openai/math/tree/main/preprints/A-proof-of-Seymours-second-neighborhood-conjecture-September-23-2026}.
+
+\bibitem{Razborov13}
+A.~A.~Razborov,
+\emph{On the Caccetta--H\"aggkvist conjecture with forbidden subgraphs},
+J.~Graph Theory \textbf{74} (2013), no.~2, 236--248.
+
+\bibitem{Shen98}
+J.~Shen,
+\emph{Directed triangles in digraphs},
+J.~Combin.\ Theory Ser.~B \textbf{74} (1998), no.~2, 405--407.
+
+\bibitem{Shen00}
+J.~Shen,
+\emph{On the girth of digraphs},
+Discrete Math.\ \textbf{211} (2000), no.~1--3, 167--181.
+
+\bibitem{Shen02}
+J.~Shen,
+\emph{On the Caccetta--H\"aggkvist conjecture},
+Graphs Combin.\ \textbf{18} (2002), no.~3, 645--654.
+
+\bibitem{Sullivan06}
+B.~D.~Sullivan,
+\emph{A summary of problems and results related to the Caccetta--H\"aggkvist conjecture},
+arXiv:math/0605646 (2006).
+
+\bibitem{Repo}
+M.~Briel,
+\texttt{brielms/caccetta-haggkvist-lean}: Lean~4 formalization of the Caccetta--H\"aggkvist conjecture above the diagonal and on the subdiagonal frontier,
+\url{https://github.com/brielms/caccetta-haggkvist-lean}, 2026.
+
+\end{thebibliography}
+}
+
+\end{document}
