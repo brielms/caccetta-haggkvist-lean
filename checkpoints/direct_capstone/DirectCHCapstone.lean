@@ -305,6 +305,16 @@ import checkpoints.direct_capstone.DirectCH.SkewContrast
 import checkpoints.direct_capstone.DirectCH.SkewLimit
 import checkpoints.direct_capstone.DirectCH.SkewContact
 import checkpoints.direct_capstone.DirectCH.SkewThree
+import checkpoints.direct_capstone.DirectCH.RowChoice
+import checkpoints.direct_capstone.DirectCH.RowSwitch
+import checkpoints.direct_capstone.DirectCH.JointRows
+import checkpoints.direct_capstone.DirectCH.RowChildren
+import checkpoints.direct_capstone.DirectCH.RowTree
+import checkpoints.direct_capstone.DirectCH.RowBalance
+import checkpoints.direct_capstone.DirectCH.RowCollision
+import checkpoints.direct_capstone.DirectCH.RowLower
+import checkpoints.direct_capstone.DirectCH.RowWitness
+import checkpoints.direct_capstone.DirectCH.RowThree
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
@@ -471,6 +481,11 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    distinct nonnegative left and right null vectors and a prescribed
    sign on the difference of the two directed arc sums. Exclusion of
    these crossings, or a bounded energy ratio there, remains open.
+   `RowChoice` through `RowThree` force another test strictly below
+   the Seymour endpoint. At interior parameters the two null supports
+   must fail simultaneous linear inequalities in opposite orientations.
+   `JointRows` identifies the exact same-vertex assertion equivalent to
+   having a simultaneous certificate on every principal restriction.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -13362,6 +13377,258 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_skew' depends on axioms: [propext, C
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_skew
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.pick_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.pick_load
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.from_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.from_shift
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.minimal
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.support
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.nonneg
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.unit
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.solve
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.inverse_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.inverse_nn
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.lock
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.inverse_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.inverse_lock
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.nonempty
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.reverse_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.reverse_gain
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.proper
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.no_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.no_joint
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Same.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Same.common
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Same.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Same.restrict
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.same_iff_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.same_iff_common
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Joint.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Joint.mix
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Joint.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Joint.bounded
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.reverse_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.reverse_bounded
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Joint.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Joint.rigid
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.small_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.small_joint
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.child
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.flat_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.flat_tree
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.shift_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.shift_pos
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.tree_of_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.tree_of_joint
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.self_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.self_support
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.interior_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.interior_support
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.cut_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.cut_balance
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.no_child_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.no_child_price
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.lower
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.shifted
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.no_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.no_endpoint
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.full_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.full_zero
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.witness
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.force
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.no_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.no_same
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.no_null_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.no_null_child
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Through.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Through.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.SwitchThrough.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.SwitchThrough.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_row_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_row_choice
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_row_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_row_switch
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
