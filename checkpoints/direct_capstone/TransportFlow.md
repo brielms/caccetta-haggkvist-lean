@@ -6,6 +6,10 @@ then credits the part of the row budget that the matching leaves unused.
 The result is conditional. Constructing the flows on the remaining
 first failures is open.
 
+[Alternating endpoint prices](TransportIteration.md) describes how to
+choose the next budgets directly from minimum cuts, with an exact
+lower bound on the gain at each update.
+
 ## The first-band floor
 
 Take a completed first shifted failure. Write $H=\mathrm{Id}+qA-J$,
