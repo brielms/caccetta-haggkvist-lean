@@ -274,6 +274,7 @@ import checkpoints.direct_capstone.DirectCH.SeymourMinimum
 import checkpoints.direct_capstone.DirectCH.DomPriceKernel
 import checkpoints.direct_capstone.DirectCH.DomPriceDan27
 import checkpoints.direct_capstone.DirectCH.DomPriceStructure
+import checkpoints.direct_capstone.DirectCH.StarPlusReduction
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -12286,3 +12287,81 @@ info: 'LeanCH.DirectCapstone.deficitHessian_meanZero_norm_bound' depends on axio
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.deficitHessian_meanZero_norm_bound
+
+/--
+info: 'LeanCH.DirectCapstone.maxFree3_nonEdge_twoPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.maxFree3_nonEdge_twoPath
+
+/--
+info: 'LeanCH.DirectCapstone.twoPathLock' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.twoPathLock
+
+/--
+info: 'LeanCH.DirectCapstone.maxFree_mem_J_fourCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.maxFree_mem_J_fourCycle
+
+/--
+info: 'LeanCH.DirectCapstone.quadExcess_neg_of_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.quadExcess_neg_of_sum_le
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_quadOneVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_quadOneVec
+
+/--
+info: 'LeanCH.DirectCapstone.starPlus_of_starPlusYP' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.starPlus_of_starPlusYP
+
+/--
+info: 'LeanCH.DirectCapstone.starPlus_of_starPlusDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.starPlus_of_starPlusDual
+
+/--
+info: 'LeanCH.DirectCapstone.quadOneVec_of_starPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.quadOneVec_of_starPlus
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_starPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_starPlus
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_starPlusDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_starPlusDual
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_starPlusYP' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_starPlusYP
+
+/--
+info: 'LeanCH.DirectCapstone.starPlus_of_source_and_sink' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.starPlus_of_source_and_sink
+
+/--
+info: 'LeanCH.DirectCapstone.starPlusDual_of_diregular' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.starPlusDual_of_diregular
