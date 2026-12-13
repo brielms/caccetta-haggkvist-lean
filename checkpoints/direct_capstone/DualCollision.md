@@ -1,5 +1,12 @@
 # Dual Price Collisions: Falsifications, Sharpness Boundaries, and Surviving Conjectures
 
+**Follow-up.** [CrossPivot](CrossPivot.md) gives an exact order-16
+prime obstruction to extending the 19 canonical tests in section 4
+to a fixed choice of forward weights. Changing the equalizer repairs
+the obstruction. Both A and B pass that example. The suffix assertion
+in section 1 and the implications of A and B for cutoff three are now
+formalized in Lean.
+
 This note records a systematic falsification sweep of the dual combinatorial
 collision program around [TransportLimit](DirectCH/TransportLimit.lean),
 [TransportThreshold](DirectCH/TransportThreshold.lean),
