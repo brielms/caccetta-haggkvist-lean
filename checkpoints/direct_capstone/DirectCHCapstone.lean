@@ -327,6 +327,10 @@ import checkpoints.direct_capstone.DirectCH.TangentDescent
 import checkpoints.direct_capstone.DirectCH.TangentThree
 import checkpoints.direct_capstone.DirectCH.TangentActions
 import checkpoints.direct_capstone.DirectCH.TangentLinear
+import checkpoints.direct_capstone.DirectCH.RestoreMix
+import checkpoints.direct_capstone.DirectCH.RestorePrices
+import checkpoints.direct_capstone.DirectCH.RestorePeel
+import checkpoints.direct_capstone.DirectCH.RestoreThree
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -506,6 +510,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `TangentActions` and `TangentLinear` eliminate that parameter
    from a sufficient test using two signed matrix multipliers.
    The second matrix image may have entries of both signs.
+   `RestoreMix` through `RestoreThree` balance deletion prices
+   by transfers of slack. Pruning finds the largest set of deletions
+   satisfying the two aggregate endpoint bounds.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -14009,6 +14016,138 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_linear_test' depends on axioms: [pro
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_linear_test
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.balance
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.settle
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.mixture
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.mixed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.mixed_le
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.cover
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.probability
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.restore_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.restore_one
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.restore_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.restore_joint
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.interpolate
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.Family.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.Family.combine
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.mem_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.mem_keep
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.shrink
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.monotone
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.persistent
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.stable
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.Family.subset_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.Family.subset_pool
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.pool_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.pool_iff
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.no_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.no_left
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.Through.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.Through.restrict
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.no_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.no_strict
+
+/--
+info: 'LeanCH.DirectCapstone.Restore.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Restore.degree
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_restoration' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_restoration
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
