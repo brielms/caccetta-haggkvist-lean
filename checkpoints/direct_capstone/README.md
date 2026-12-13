@@ -14,6 +14,8 @@
 
 **[Dense sets meeting cycles](DenseThree.md).** [DenseThree](DirectCH/DenseThree.lean) proves the literal bound for $n\le3r$ if a tournament meets every directed cycle. The quantitative bound also applies to sets with missing pairs and forces cycles among the external successors of a single center.
 
+**[Two outgoing layers](LayerThree.md).** [LayerThree](DirectCH/LayerThree.lean) proves the literal bound for $n\le3r$ if some nonempty set $Y$ spans fewer than $|Y|$ arcs and the vertices reached from $Y$ in one or two steps outside $Y$ induce an acyclic graph. For strongly connected $Y$ of size at least two, fewer than $3|Y|/2$ arcs suffice.
+
 **The one-unit indegree theorem at cutoff three is proved.** [`literal_CH3_near_regular`](DirectCH/ContactClosure.lean) gives a directed cycle of length at most $\lceil n/r\rceil$ whenever $n\le 3r$, $\delta^+\ge r$ and $\delta^-\ge r-1$ for positive $n,r$. [Proof guide](ContactClosure.md) includes the classification of prime expanding equality graphs and the argument excluding a least exception. The general conjecture remains open in this capstone.
 
 [Independent positive prices](ContactClosure.md#independent-positive-prices-in-place-of-an-indegree-bound) suffice in place of the indegree requirement. [ContactWeighted](DirectCH/ContactWeighted.lean) gives the shifted inequality for every nonnegative test weighting. In particular, $2d^+(i)+d^-(i)\ge n-1$ at every vertex suffices.

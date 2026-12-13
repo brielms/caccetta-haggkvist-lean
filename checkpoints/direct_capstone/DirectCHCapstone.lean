@@ -423,6 +423,13 @@ import checkpoints.direct_capstone.DirectCH.DenseCut
 import checkpoints.direct_capstone.DirectCH.DenseForce
 import checkpoints.direct_capstone.DirectCH.DenseLimits
 import checkpoints.direct_capstone.DirectCH.DenseThree
+import checkpoints.direct_capstone.DirectCH.LayerStep
+import checkpoints.direct_capstone.DirectCH.LayerBudget
+import checkpoints.direct_capstone.DirectCH.LayerCut
+import checkpoints.direct_capstone.DirectCH.LayerProfile
+import checkpoints.direct_capstone.DirectCH.LayerStrong
+import checkpoints.direct_capstone.DirectCH.LayerShell
+import checkpoints.direct_capstone.DirectCH.LayerThree
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -555,6 +562,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `DenseEnergy` through `DenseThree` use weighted Seymour on the
    other side. Every feedback vertex set must also span nonedges.
    Dense sets force high internal degrees in the successors outside.
+   `LayerStep` through `LayerThree` count targets at complementary
+   thresholds. They constrain every subset of a feedback vertex set
+   and force cycles in the first two outgoing layers of sparse groups.
    `PathTags` allows different prices at the ends and in the middle
    of a path. `PathCubic` uses induction inside each row to give
    an unconditional weighted bound. `PathDegree` proves the exact
@@ -16025,6 +16035,144 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_tournament_feedback' depends on axio
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_tournament_feedback
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.Peel.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.Peel.front
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.tier_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.tier_closed
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.tier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.tier_bound
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.tier_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.tier_sum
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.tier_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.tier_budget
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.acyclic_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.acyclic_budget
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.leak_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.leak_sum
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.sink_toll' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.sink_toll
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.group_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.group_cut
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.profile_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.profile_budget
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.entered_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.entered_budget
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.strong_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.strong_budget
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.in_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.in_shell
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.shell_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.shell_fee
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.shell_lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.shell_lost
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.shell_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.shell_cycle
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.terminal_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.terminal_shell
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.strong_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.strong_cut
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.strong_small_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.strong_small_cut
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_group_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_group_cut
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_strong_group_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_strong_group_cut
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_acyclic_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_acyclic_shell
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_terminal_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_terminal_group
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
