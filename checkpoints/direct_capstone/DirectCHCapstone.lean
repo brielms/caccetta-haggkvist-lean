@@ -189,6 +189,9 @@ import checkpoints.direct_capstone.DirectCH.TransportMaximin
 import checkpoints.direct_capstone.DirectCH.TransportCompare
 import checkpoints.direct_capstone.DirectCH.TransportThreshold
 import checkpoints.direct_capstone.DirectCH.TransportRepeat
+import checkpoints.direct_capstone.DirectCH.CrossCut
+import checkpoints.direct_capstone.DirectCH.CrossPayment
+import checkpoints.direct_capstone.DirectCH.CrossOverlap
 import checkpoints.direct_capstone.DirectCH.RankProfile
 import checkpoints.direct_capstone.DirectCH.RankCross
 import checkpoints.direct_capstone.DirectCH.RankArea
@@ -416,6 +419,11 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `TransportLimit` identifies the limiting ratio of simultaneous
    updates. `TransportMaximin` gives an attaining endpoint distribution
    and `TransportRepeat` lifts certificates through identical blocks.
+   `CrossCut` prunes different families of roots with independent prices.
+   `CrossPayment` uses the resulting column cuts to pay the backward
+   deficits across all separations. Finding the cuts remains open.
+   `CrossOverlap` cancels the two full budgets and proves the small
+   row bound when complementary maximum cuts can be chosen disjoint.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -7816,6 +7824,96 @@ info: 'LeanCH.DirectCapstone.SquareRate.Repeat.radius_bound' depends on axioms: 
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.SquareRate.Repeat.radius_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.CrossCut.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.CrossCut.bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.CrossCut.Pays.band_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.CrossCut.Pays.band_le
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.CrossCut.Paid.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.CrossCut.Paid.density
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.CrossCut.EitherWay.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.CrossCut.EitherWay.small
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.CrossCut.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.CrossCut.exclude
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_cross_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_cross_cuts
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.CrossCut.small_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.CrossCut.small_of_density
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.CrossCut.best_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.CrossCut.best_exists
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.CrossCut.Best.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.CrossCut.Best.total
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.CrossCut.Best.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.CrossCut.Best.restrict
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.CrossCut.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.CrossCut.compare
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.CrossCut.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.CrossCut.overlap
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.CrossCut.disjoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.CrossCut.disjoint_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.CrossCut.Split.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.CrossCut.Split.small
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.CrossCut.exclude_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.CrossCut.exclude_split
 
 /--
 info: 'LeanCH.DirectCapstone.SquareRate.Eleven.free' depends on axioms: [propext]
