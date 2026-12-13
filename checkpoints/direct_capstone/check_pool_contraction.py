@@ -1,5 +1,6 @@
 """Exact examples of gains from simultaneous contractions. Run on Colab."""
 
+from fractions import Fraction
 from itertools import combinations
 from math import gcd, lcm
 
@@ -51,6 +52,42 @@ def check(rows):
     print(n, "mass", sum(w), "load", scale, "best individual", best, "joint", gains)
 
 
+def triangle_control():
+    rows = [130816, 433921, 290689, 233221, 240449, 30477, 355105, 317201, 261632,
+               523264, 116817920, 116477952, 116556800, 116721664, 83006464, 116793344,
+               116413440, 133439488, 133695488, 511, 34078974, 72876154, 43516028,
+               35127518, 67633279, 17301758, 5243134]
+    A = graph(rows)
+    assert A * sp.ones(27, 1) == 9 * sp.ones(27, 1)
+    assert sp.trace(A**3) == 573
+    S = {20, 25}
+    T = set(range(1, 8)) | {19}
+    assert all(A[i, j] for i in S for j in T)
+    assert len(S) + 3 * len(T) < 27 < len(S) + 3 * len(T) + 2
+    print("triangle control", len(S) + 3 * len(T), "plus reserve > 27")
+
+
+def perturbed_controls():
+    # Stress the numerical analogue with coefficient c in place of 3.
+    # Rotate one member of the source set to 0, then use all parents.
+    c = 3 * (1 + Fraction(1, 10000))
+    for r in range(2, 9):
+        n = 3 * r + 1
+        delta = 1 + c * r - n
+        out = [{(i + j) % n for j in range(1, r + 1)} for i in range(n)]
+        margins = []
+        for k in range(1, r + 1):
+            for R in combinations(out[0], k):
+                S = [i for i in range(n) if set(R) <= out[i]]
+                if len(S) >= 2:
+                    reserve = delta * (c - 1 + 1 / ((c - 1) * k))
+                    margins.append(n - len(S) - c * k - reserve)
+        assert min(margins) > 0
+        print(n, "minimum reserve excess", min(margins))
+
+
 if __name__ == "__main__":
+    perturbed_controls()
+    triangle_control()
     for index in (3, 6):
         check(CASES[index][0])
