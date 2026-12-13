@@ -329,6 +329,7 @@ import checkpoints.direct_capstone.DirectCH.TangentActions
 import checkpoints.direct_capstone.DirectCH.TangentLinear
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
+import checkpoints.direct_capstone.DirectCH.TangentStructure
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -14206,3 +14207,135 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_strictE' depends on axioms: [propext
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_strictE
+
+/--
+info: 'LeanCH.DirectCapstone.nonEdgeShift_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.nonEdgeShift_isUnit
+
+/--
+info: 'LeanCH.DirectCapstone.pair_sym_skew_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.pair_sym_skew_system
+
+/--
+info: 'LeanCH.DirectCapstone.pair_T_orth_and_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.pair_T_orth_and_energy
+
+/--
+info: 'LeanCH.DirectCapstone.stationary_isotropic_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.stationary_isotropic_plane
+
+/--
+info: 'LeanCH.DirectCapstone.stationary_boundary_isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.stationary_boundary_isotropic
+
+/--
+info: 'LeanCH.DirectCapstone.pair_skew_entry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.pair_skew_entry_bound
+
+/--
+info: 'LeanCH.DirectCapstone.pair_seymour_sign_coincidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.pair_seymour_sign_coincidence
+
+/--
+info: 'LeanCH.DirectCapstone.arc_diff_nine_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.arc_diff_nine_cell
+
+/--
+info: 'LeanCH.DirectCapstone.arc_diff_le_nonedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.arc_diff_le_nonedge
+
+/--
+info: 'LeanCH.DirectCapstone.arc_diff_avg_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.arc_diff_avg_identity
+
+/--
+info: 'LeanCH.DirectCapstone.global_nonedge_l2_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.global_nonedge_l2_budget
+
+/--
+info: 'LeanCH.DirectCapstone.outN_sub_floor_and_l2_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.outN_sub_floor_and_l2_bound
+
+/--
+info: 'LeanCH.DirectCapstone.oneSidedMerge_isQFree3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.oneSidedMerge_isQFree3
+
+/--
+info: 'LeanCH.DirectCapstone.shift_pos_mod3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.shift_pos_mod3
+
+/--
+info: 'LeanCH.DirectCapstone.zero_merge_max_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.zero_merge_max_bound
+
+/--
+info: 'LeanCH.DirectCapstone.zero_pair_strict_incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.zero_pair_strict_incomparable
+
+/--
+info: 'LeanCH.DirectCapstone.rigidBelow_no_oneSided_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.rigidBelow_no_oneSided_twins
+
+/--
+info: 'LeanCH.DirectCapstone.rigidBelow_neighborhood_floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.rigidBelow_neighborhood_floors
+
+/--
+info: 'LeanCH.DirectCapstone.inverseMass_mirror_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.inverseMass_mirror_symm
+
+/--
+info: 'LeanCH.DirectCapstone.joint_implies_inverse_symmetry_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.joint_implies_inverse_symmetry_zero
+
+/--
+info: 'LeanCH.DirectCapstone.core_dual_block_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.core_dual_block_identities
+
+/--
+info: 'LeanCH.DirectCapstone.core_exists_pureT_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.core_exists_pureT_dual
