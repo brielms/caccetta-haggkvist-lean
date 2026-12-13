@@ -18,14 +18,14 @@ def onSupport (D : V → V → Prop) (x : V → ℝ) (i j : active x) := D i.val
 instance instDecidableOnSupport : DecidableRel (onSupport D x) :=
   fun i j => inferInstanceAs (Decidable (D i.val j.val))
 
-private lemma active_sum (nn : ∀ i, 0 ≤ x i) (U : Finset V) :
+lemma active_sum (nn : ∀ i, 0 ≤ x i) (U : Finset V) :
     (∑ j ∈ univ.filter (fun j : active x => j.val ∈ U), x j.val) = ∑ j ∈ U, x j := by
   rw [sum_filter, sum_coe_sort (active x) (fun j => if j ∈ U then x j else 0),
     ← sum_filter, filter_mem_eq_inter]
   exact sum_subset inter_subset_right fun j hj miss =>
     (le_of_not_gt fun h => miss (mem_inter.mpr ⟨mem_active.mpr h, hj⟩)).antisymm (nn j)
 
-private lemma restrict_null (nn : ∀ i, 0 ≤ x i) (ker : game D t *ᵥ x = 0) :
+lemma restrict_null (nn : ∀ i, 0 ≤ x i) (ker : game D t *ᵥ x = 0) :
     game (onSupport D x) t *ᵥ (fun j => x j.val) = 0 := by
   ext i
   have eq : (game D t *ᵥ x) i = 0 := congrFun ker i.val

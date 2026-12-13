@@ -315,6 +315,16 @@ import checkpoints.direct_capstone.DirectCH.RowCollision
 import checkpoints.direct_capstone.DirectCH.RowLower
 import checkpoints.direct_capstone.DirectCH.RowWitness
 import checkpoints.direct_capstone.DirectCH.RowThree
+import checkpoints.direct_capstone.DirectCH.TangentGame
+import checkpoints.direct_capstone.DirectCH.TangentSupport
+import checkpoints.direct_capstone.DirectCH.TangentSimple
+import checkpoints.direct_capstone.DirectCH.TangentCompletion
+import checkpoints.direct_capstone.DirectCH.TangentPair
+import checkpoints.direct_capstone.DirectCH.TangentRigid
+import checkpoints.direct_capstone.DirectCH.TangentPrime
+import checkpoints.direct_capstone.DirectCH.TangentCurvature
+import checkpoints.direct_capstone.DirectCH.TangentDescent
+import checkpoints.direct_capstone.DirectCH.TangentThree
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 
@@ -487,6 +497,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    must fail simultaneous linear inequalities in opposite orientations.
    `JointRows` identifies the exact same-vertex assertion equivalent to
    having a simultaneous certificate on every principal restriction.
+   `TangentGame` through `TangentThree` pass to a prime graph with
+   positive null vectors spanning both kernels. The remaining inverse
+   symmetry test has a single real parameter strictly below one.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -13630,6 +13643,270 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_row_switch' depends on axioms: [prop
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_row_switch
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.active_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.active_sum
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.restrict_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.restrict_null
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.no_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.no_rise
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.stationary
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.turn_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.turn_rev
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.null_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.null_rev
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.turn_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.turn_load
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.common_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.common_of_balanced
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.active_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.active_joint
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.boundary_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.boundary_sign
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.simple_of_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.simple_of_boundary
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.boundary_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.boundary_excluded
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.simple_of_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.simple_of_live
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.subset_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.subset_game
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.strict_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.strict_entry
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.completion
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.rev_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.rev_dot
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.uneven_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.uneven_ne
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.stationary_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.stationary_pair
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.full_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.full_pair
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.rigid_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.rigid_below
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.on_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.on_active
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.small_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.small_row
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.RigidBelow.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.RigidBelow.support
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.collapse
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.live_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.live_prime
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.tangent_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.tangent_prime
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.loads_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.loads_apply
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.Pair.load_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.Pair.load_sum
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.Pair.invertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.Pair.invertible
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.Pair.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.Pair.solve
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.Pair.inverse_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.Pair.inverse_prices
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.Pair.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.Pair.curvature
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.Pair.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.Pair.strong
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.descend
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.extract
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.Pair.no_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.Pair.no_joint
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.Pair.no_reverse_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.Pair.no_reverse_joint
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.Critical.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.Critical.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.necessary
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.InverseTest.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.InverseTest.restrict
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.Through.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.Through.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_tangent
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_inverse_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_inverse_symmetry
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
