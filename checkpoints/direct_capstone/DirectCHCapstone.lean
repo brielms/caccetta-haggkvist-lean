@@ -357,6 +357,10 @@ import checkpoints.direct_capstone.DirectCH.ProductTest
 import checkpoints.direct_capstone.DirectCH.ProductCone
 import checkpoints.direct_capstone.DirectCH.ProductPrime
 import checkpoints.direct_capstone.DirectCH.ProductThree
+import checkpoints.direct_capstone.DirectCH.RowSplit
+import checkpoints.direct_capstone.DirectCH.SplitDepth
+import checkpoints.direct_capstone.DirectCH.SplitThree
+import checkpoints.direct_capstone.DirectCH.SplitDual
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -558,6 +562,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    of the two row slacks on a prime strongly connected graph. All
    other products vanish. A weighted quadratic certificate on the
    cone of Seymour slacks suffices to exclude this obstruction.
+   `RowSplit` through `SplitDual` replace separate row alternatives
+   by linear decompositions of the same vector. Testing blocks of
+   any size suffices. The full block is exact for the simultaneous
+   row problem, and singleton blocks admit linear score certificates.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -14877,6 +14885,90 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_product_certificates' depends on axi
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_product_certificates
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.unsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.unsplit
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.response
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Lift.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Lift.enlarge
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Lift.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Lift.failure
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.AllPivots.eliminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.AllPivots.eliminates
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Eliminates.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Eliminates.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Eliminates.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Eliminates.mono
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.through
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.exact_iff
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_row_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_row_splits
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Scores.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Scores.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Scored.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Scored.all
+
+/--
+info: 'LeanCH.DirectCapstone.RowSplit.Scored.or_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowSplit.Scored.or_route
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_split_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_split_scores
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
