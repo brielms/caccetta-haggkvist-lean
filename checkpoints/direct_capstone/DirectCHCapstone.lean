@@ -404,6 +404,9 @@ import checkpoints.direct_capstone.DirectCH.WheelLocal
 import checkpoints.direct_capstone.DirectCH.WheelCosts
 import checkpoints.direct_capstone.DirectCH.WheelBound
 import checkpoints.direct_capstone.DirectCH.WheelThree
+import checkpoints.direct_capstone.DirectCH.WheelCross
+import checkpoints.direct_capstone.DirectCH.WheelMeet
+import checkpoints.direct_capstone.DirectCH.WheelPair
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -526,6 +529,8 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `WheelLocal` through `WheelThree` give the literal cycle bound
    when short directed cycles in all outgoing neighborhoods can
    be hit by a small common set, without an indegree hypothesis.
+   `WheelPair` further shows that pairwise intersection of all
+   outgoing neighborhood cycles suffices for the same conclusion.
    `PathTags` allows different prices at the ends and in the middle
    of a path. `PathCubic` uses induction inside each row to give
    an unconditional weighted bound. `PathDegree` proves the exact
@@ -15660,6 +15665,42 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_short_rim_hits' depends on axioms: [
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_short_rim_hits
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.cross
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.Hits.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.Hits.smaller
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.extract
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.Hits.smaller_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.Hits.smaller_set
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.two
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_intersecting_rims' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_intersecting_rims
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]

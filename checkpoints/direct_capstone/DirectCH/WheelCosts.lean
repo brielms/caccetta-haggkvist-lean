@@ -39,7 +39,7 @@ private lemma inside (hf : IsQFree D 3) (H : Finset V) :
   rw [gap_mass hf, ar, d]
   ring
 
-private lemma row_cap (thin : Thin D H a) (hf : IsQFree D 3)
+lemma row_cap (thin : Thin D H a) (hf : IsQFree D 3)
     (ha : 0 ≤ a) (deg : ∀ i, r ≤ (outN D i).card) (i : V) :
     ((inN D i).card : ℝ) - a * (holes D i).card ≤
       (2 - a - a^2) * r - (1 + 3 * (r : ℝ) - Fintype.card V) +

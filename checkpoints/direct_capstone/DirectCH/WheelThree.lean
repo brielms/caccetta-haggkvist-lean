@@ -80,7 +80,7 @@ end LeanCH.DirectCapstone.Wheel
 
 namespace LeanCH.DirectCapstone
 
-private theorem wheel_bridge {G : CH.Digraph} {n r : ℕ}
+theorem wheel_bridge {G : CH.Digraph} {n r : ℕ}
     (hn : 0 < n) (hr : 0 < r) (hloop : CH.Loopless G n)
     (hmin : CH.MinOutdegreeAtLeast G n r)
     (block : ∀ [Nonempty (Fin n)], IsQFree (chAdj G n) 3 →
