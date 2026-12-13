@@ -16,7 +16,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 
 /-- A proper positive support satisfying all weak inequalities is
 tight everywhere. The distinguished row absorbs the mass correction. -/
-private lemma rigid [Nonempty V] (no : ¬ ShiftFailure q (Fintype.card V))
+theorem rigid [Nonempty V] (no : ¬ ShiftFailure q (Fintype.card V))
     (hq : 2 ≤ q) (hf : IsQFree D q) (pos : ∀ i, 0 < w i)
     (weak : ∀ i, (∑ j, w j) ≤ w i + q * ∑ j ∈ outN D i, w j)
     (v : V) : w v + q * (∑ j ∈ outN D v, w j) ≤ ∑ j, w j := by

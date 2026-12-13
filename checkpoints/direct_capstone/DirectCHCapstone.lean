@@ -205,6 +205,11 @@ import checkpoints.direct_capstone.DirectCH.CrossTwenty
 import checkpoints.direct_capstone.DirectCH.CrossParity
 import checkpoints.direct_capstone.DirectCH.CrossBandCheck
 import checkpoints.direct_capstone.DirectCH.CrossRefutation
+import checkpoints.direct_capstone.DirectCH.PoolContraction
+import checkpoints.direct_capstone.DirectCH.PoolHall
+import checkpoints.direct_capstone.DirectCH.PoolDual
+import checkpoints.direct_capstone.DirectCH.PoolDeletion
+import checkpoints.direct_capstone.DirectCH.PoolThree
 import checkpoints.direct_capstone.DirectCH.RankProfile
 import checkpoints.direct_capstone.DirectCH.RankCross
 import checkpoints.direct_capstone.DirectCH.RankArea
@@ -447,6 +452,12 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `CrossThree` supplies simultaneous links and a common pivot for the
    two price tests. `CrossRefutation` disproves the unrestricted price
    test on a 20-vertex circulant. The first-failure test stays open.
+   `PoolContraction` contracts several blocks with shared successors.
+   `PoolHall` bounds complete rectangles on every inverse column.
+   `PoolDual` finds one distribution on the merged rows for all columns.
+   `PoolDeletion` quantifies the reserve by deleting the targets in reverse.
+   `PoolThree` combines the strict rectangle bound with terminal prices
+   and reduces the three-cycle bound to finding a repair.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -8267,6 +8278,144 @@ info: 'LeanCH.DirectCapstone.SquareRate.Twenty.not_through' depends on axioms: [
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.SquareRate.Twenty.not_through
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.CrossCut.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.CrossCut.rigid
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.lift' does not depend on any axioms
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.lift
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.free' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.free
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.mem_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.mem_block
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.mem_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.mem_hits
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.total
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.exterior
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.exclude
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.Pays.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.Pays.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.Pays.clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.Pays.clash
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.strict_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.strict_rectangle
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.rectangle
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.reserve
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.hall
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.column_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.column_hall
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.weak_exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.weak_exclude
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.distribution
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.deletion
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.quantitative
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.terminal_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.terminal_reserve
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.Repair.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.Repair.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.Pool.RepairThrough.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.Pool.RepairThrough.restrict
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_pool
 
 /--
 info: 'LeanCH.DirectCapstone.SquareRate.Eleven.free' depends on axioms: [propext]
