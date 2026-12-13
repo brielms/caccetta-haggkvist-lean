@@ -368,6 +368,10 @@ import checkpoints.direct_capstone.DirectCH.RateScores
 import checkpoints.direct_capstone.DirectCH.RateThree
 import checkpoints.direct_capstone.DirectCH.RowTop
 import checkpoints.direct_capstone.DirectCH.RowDiscount
+import checkpoints.direct_capstone.DirectCH.RowCounter
+import checkpoints.direct_capstone.DirectCH.RowCoins
+import checkpoints.direct_capstone.DirectCH.RowSquares
+import checkpoints.direct_capstone.DirectCH.RowRefutation
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -579,6 +583,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `RowTop` proves that each feasible pair of cap vectors has a greatest
    response on a first failure. At least one cap per vertex is tight.
    `RowDiscount` uses this to exclude all choices with one linear system.
+   `RowCounter` through `RowRefutation` disprove universal feasibility
+   of that system at order 62. The single semidefinite test of
+   `RowSquares` excludes the obstruction and every 3-free graph
+   satisfying the reverse norm comparison.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -15168,6 +15176,54 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_row_discounts' depends on axioms: [p
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_row_discounts
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.not_discount_of_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.not_discount_of_splits
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.Counter.not_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.Counter.not_through
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.Counter.repaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.Counter.repaired
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.Squares.no_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.Squares.no_top
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.Comparison.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.Comparison.squares
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.comparison_of_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.comparison_of_normal
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.comparison_of_translations' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.comparison_of_translations
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_row_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_row_squares
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]

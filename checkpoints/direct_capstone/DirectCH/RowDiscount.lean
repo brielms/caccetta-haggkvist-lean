@@ -27,7 +27,7 @@ def Discount (D : V → V → Prop) [DecidableRel D] : Prop :=
     (∀ i j, w i * game D 1 i j ≤ B i j + (L * menu D) i j) ∧
     (∀ j, ∑ i, B i j ≤ 0) ∧ (∑ i, c i) < ∑ i, w i
 
-private theorem charge (cap : Capped D 1 1 x) {R : Matrix V (Bool × V) ℝ}
+theorem charge (cap : Capped D 1 1 x) {R : Matrix V (Bool × V) ℝ}
     {B : Matrix V V ℝ} {i : V} {w c t : ℝ}
     (nn : ∀ k, 0 ≤ R i k) (cost : ∑ k, R i k ≤ c)
     (bound : ∀ j, w * game D t i j ≤ B i j + (R * menu D) i j)

@@ -1,12 +1,14 @@
 # One certificate for all row choices
 
-**CH(3) is open.** [RowTop](DirectCH/RowTop.lean) and
+**CH(3) is open.** [RowSquares](RowSquares.md) now gives a prime
+62-vertex counterexample to the universal LP below and a quadratic
+certificate that handles that graph.
+
+[RowTop](DirectCH/RowTop.lean) and
 [RowDiscount](DirectCH/RowDiscount.lean) reduce the simultaneous
 row problem to an equation with one unknown per vertex. The sufficient
 LP below has quadratic size, runs once per graph, and needs no pivot
-or choice of rate. The missing step is a construction for arbitrary
-completed strongly connected prime 3-free graphs, or another argument
-excluding the equation on the graphs where the construction fails.
+or choice of rate. Other arguments are needed on graphs where it fails.
 
 ## From inequalities to an exact equation
 
