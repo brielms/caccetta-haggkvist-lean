@@ -6,6 +6,10 @@ condition for a small shifted row. The condition survives all ten
 [reversal controls](TransportReversal.md) in both orientations. The
 universal inequality required for literal CH remains open.
 
+[Matched and unused requests](TransportFlow.md) uses a lower bound on
+first-band prices and permits independent endpoint budgets. It handles
+the 44-vertex example below in both directions.
+
 ## The bound for independent weights
 
 Let $D$ be $q$-free, $q\ge3$, and write $A$ for adjacency and $E$ for

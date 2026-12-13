@@ -175,6 +175,8 @@ import checkpoints.direct_capstone.DirectCH.TransportMix
 import checkpoints.direct_capstone.DirectCH.TransportEndpoints
 import checkpoints.direct_capstone.DirectCH.TransportVariance
 import checkpoints.direct_capstone.DirectCH.TransportPrime
+import checkpoints.direct_capstone.DirectCH.TransportFloor
+import checkpoints.direct_capstone.DirectCH.TransportFlow
 import checkpoints.direct_capstone.DirectCH.RankProfile
 import checkpoints.direct_capstone.DirectCH.RankCross
 import checkpoints.direct_capstone.DirectCH.RankArea
@@ -391,6 +393,8 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    loads to pay for unequal transport requests at opposite endpoints.
    `TransportPrime` excludes uniform joins by transferring mass within
    a proper subset and retains the contact gap at cutoff three.
+   `TransportFloor` prices the unused first-band requests using
+   minimality. `TransportFlow` combines this with a linear flow test.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -7389,6 +7393,60 @@ info: 'LeanCH.DirectCapstone.literal_CH_of_separated_variance' depends on axioms
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH_of_separated_variance
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.endpoint_slack_of_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.endpoint_slack_of_bands
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.first_band_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.first_band_cut
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.price_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.price_floor
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.BudgetFlow.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.BudgetFlow.payment
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.BudgetFlow.band_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.BudgetFlow.band_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.BudgetFlow.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.BudgetFlow.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.FlowPass.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.FlowPass.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.SquareRate.FlowPass.excludes_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareRate.FlowPass.excludes_reverse
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_budget_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_budget_flow
 
 /--
 info: 'LeanCH.DirectCapstone.SquareRate.Eleven.free' depends on axioms: [propext]

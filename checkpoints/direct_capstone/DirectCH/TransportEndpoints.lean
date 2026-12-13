@@ -79,13 +79,17 @@ private lemma mixed_holes_aux (D : V → V → Prop) [DecidableRel D]
   rw [crossMass, split_rows]
   simp only [row, ← mul_sum]
 
-theorem endpoint_slack {d : ℕ → ℝ} (hf : IsQFree D q) (hq : 3 ≤ q)
+theorem endpoint_slack_of_bands {d : ℕ → ℝ} (hf : IsQFree D q) (hq : 3 ≤ q)
     (na : ∀ i, 0 ≤ a i) (pw : ∀ i, 0 < w i) (nb : ∀ i, 0 ≤ b i)
-    (pay : ∀ t ∈ positions q, EndpointPays D q t a w w b (d t)) :
+    (pay : ∀ t ∈ positions q, d t ≤ crossMass a w (band D q t) +
+      crossMass w b (band D q t)) :
     (∑ t ∈ positions q, d t) +
       (∑ i, (a i + b i) * (w i + q * (∑ j ∈ outN D i, w j) - ∑ j, w j)) ≤
       ∑ i, (a i + b i) * allowance D q w i := by
-  have bound := endpoint_total hf na pw pw nb pay
+  have h := sum_le_sum (s := positions q) pay
+  rw [sum_add_distrib] at h
+  have bound := h.trans (add_le_add (mixed_bands hf na fun i => (pw i).le)
+    (mixed_bands hf (fun i => (pw i).le) nb))
   have sym : flipSet (gaps D) = gaps D := by
     ext ⟨i, j⟩
     rw [flip_mem, mem_gaps, mem_gaps]
@@ -99,6 +103,14 @@ theorem endpoint_slack {d : ℕ → ℝ} (hf : IsQFree D q) (hq : 3 ≤ q)
   have free : IsQFree D 3 := fun k hk le => hf k hk (le.trans hq)
   unfold allowance
   linarith only [congrArg (fun z => (a i + b i) * z) (mass free w i)]
+
+theorem endpoint_slack {d : ℕ → ℝ} (hf : IsQFree D q) (hq : 3 ≤ q)
+    (na : ∀ i, 0 ≤ a i) (pw : ∀ i, 0 < w i) (nb : ∀ i, 0 ≤ b i)
+    (pay : ∀ t ∈ positions q, EndpointPays D q t a w w b (d t)) :
+    (∑ t ∈ positions q, d t) +
+      (∑ i, (a i + b i) * (w i + q * (∑ j ∈ outN D i, w j) - ∑ j, w j)) ≤
+      ∑ i, (a i + b i) * allowance D q w i :=
+  endpoint_slack_of_bands hf hq na pw nb fun t ht => endpoint_bound (pay t ht) hf ht pw pw na nb
 
 /-- Sufficient endpoint payments force a nonpositive shifted row on their support. -/
 theorem endpoint_row {d : ℕ → ℝ} (hf : IsQFree D q) (hq : 3 ≤ q)
