@@ -437,6 +437,13 @@ import checkpoints.direct_capstone.DirectCH.ForkFourth
 import checkpoints.direct_capstone.DirectCH.ForkOrders
 import checkpoints.direct_capstone.DirectCH.ForkLoss
 import checkpoints.direct_capstone.DirectCH.ForkLiteral
+import checkpoints.direct_capstone.DirectCH.QuarterPay
+import checkpoints.direct_capstone.DirectCH.QuarterLow
+import checkpoints.direct_capstone.DirectCH.QuarterSpace
+import checkpoints.direct_capstone.DirectCH.QuarterLedger
+import checkpoints.direct_capstone.DirectCH.QuarterCut
+import checkpoints.direct_capstone.DirectCH.QuarterOverlap
+import checkpoints.direct_capstone.DirectCH.QuarterThree
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -576,6 +583,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    pairs of nonadjacent parents. They prove the literal bound for
    constant outdegree and independence number at most three, and
    quantify how many triples must extend in the remaining cases.
+   `QuarterPay` through `QuarterThree` split the cost across all
+   three pairs. In a regular failure many independent triples must
+   have at least two extensions, even with cyclic common nonneighborhoods.
    `PathTags` allows different prices at the ends and in the middle
    of a path. `PathCubic` uses induction inside each row to give
    an unconditional weighted bound. `PathDegree` proves the exact
@@ -16358,6 +16368,168 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_few_double_extensions' depends on ax
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_few_double_extensions
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.coins_cap' does not depend on any axioms
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.coins_cap
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.paid_in_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.paid_in_full
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.total_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.total_payment
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.gapsOne.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.gapsOne.subset
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.low
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.follow
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.four_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.four_low
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.two_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.two_more
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.spare
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.Fits.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.Fits.bill
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.Fits.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.Fits.bound
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.Fits.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.Fits.exact
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.keep_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.keep_fits
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.keep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.keep_eq
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.debt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.debt_bound
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.double_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.double_bound
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.regular_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.regular_double
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.local_debt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.local_debt
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.UniqueExtension.localTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.UniqueExtension.localTest
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.overlap
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.overdrawn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.overdrawn
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_unique_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_unique_extension
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_quarter_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_quarter_local
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_quarter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_quarter_bound
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_quarter_debt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_quarter_debt
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_quarter_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_quarter_trim
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_quarter_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_quarter_cover
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]

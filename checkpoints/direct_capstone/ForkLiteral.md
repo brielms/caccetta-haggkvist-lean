@@ -13,9 +13,10 @@ $\lceil n/r\rceil$. There is no indegree assumption in this case.
 * With independence number at most three, variable outdegrees $d_x$
   also work provided $3r+d_x+3+2e_x\ge 2n$ at each vertex with
   $d_x>r$, where $e_x$ denotes indegree.
-* For constant outdegree, if every pair of nonadjacent vertices has
-  an acyclic set of common nonneighbors, it suffices that every
-  independent triple extend to at most one independent four-set.
+* For constant outdegree it suffices that every independent triple
+  extend to at most one independent four-set. The later
+  [fractional count](QuarterThree.md) removes the acyclicity
+  assumption used in the proof below.
 * The quantitative tests below allow more four-sets. A test on an
   out-regular spanning subgraph must use the nonadjacencies of that
   same subgraph. Removing arcs can increase the independence number.
