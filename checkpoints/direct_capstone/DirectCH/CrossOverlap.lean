@@ -46,10 +46,10 @@ theorem Best.total (h : Best P S E w X b) :
   rw [pair_rows, pair_rows, budget]
   simp_rw [row, h.tight, mul_add, sum_add_distrib]
 
-/-- The worst deficit on a restricted family occurs inside its
-intersection with any maximizing family. -/
-theorem Best.restrict (h : Best P S E w X b) (nn : ∀ i, 0 ≤ w i) (us : U ⊆ S)
-    (cost : TwoPrices P (U ∩ X) E w w c) : TwoPrices P U E w w c := by
+/-- Cutting the source prices can only reduce the cost of the part
+outside a maximizing family. -/
+theorem Best.discount {p : V → ℝ} (low : ∀ i, p i ≤ w i) (h : Best P S E w X b) (nn : ∀ i, 0 ≤ w i) (us : U ⊆ S)
+    (cost : TwoPrices P (U ∩ X) E w p c) : TwoPrices P U E w p c := by
   intro i T st
   let R := rowSet X i
   let f := targets P E i
@@ -72,10 +72,18 @@ theorem Best.restrict (h : Best P S E w X b) (nn : ∀ i, 0 ≤ w i) (us : U ⊆
   have add (A B : Finset V) : (∑ j ∈ A ∪ B, w j) + (∑ j ∈ A ∩ B, w j) =
       (∑ j ∈ A, w j) + ∑ j ∈ B, w j := sum_union_inter
   have le := sum_le_sum_of_subset_of_nonneg inc (f := w) (fun j _ _ => nn j)
-  change (∑ j ∈ T, w j) ≤ (∑ j ∈ f T, w j) + c i
-  change (∑ j ∈ T ∩ R, w j) ≤ (∑ j ∈ f (T ∩ R), w j) + c i at z
+  change (∑ j ∈ T, p j) ≤ (∑ j ∈ f T, w j) + c i
+  change (∑ j ∈ T ∩ R, p j) ≤ (∑ j ∈ f (T ∩ R), w j) + c i at z
   have tight : (∑ j ∈ R, w j) = (∑ j ∈ f R, w j) + b i := h.tight i
-  linarith only [a, z, tight, le, add T R, add (f T) (f R)]
+  have loss := sum_le_sum (s := T \ R) (fun j _ => low j)
+  linarith only [a, z, tight, le, add T R, add (f T) (f R), loss,
+    sum_inter_add_sum_sdiff T R p, sum_inter_add_sum_sdiff T R w]
+
+/-- The worst deficit on a restricted family occurs inside its
+intersection with any maximizing family. -/
+theorem Best.restrict (h : Best P S E w X b) (nn : ∀ i, 0 ≤ w i) (us : U ⊆ S)
+    (cost : TwoPrices P (U ∩ X) E w w c) : TwoPrices P U E w w c :=
+  h.discount (fun _ => le_rfl) nn us cost
 
 omit [Fintype V] [DecidableEq V] in
 private lemma twice (S : Finset (V × V)) : flipSet (flipSet S) = S := by

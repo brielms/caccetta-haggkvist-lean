@@ -132,3 +132,7 @@ The objective is the weighted sum of their target capacities. A lower
 bound on every such fractional cover would avoid dependence on the
 greedy order. Neither that lower bound nor universal success of the
 greedy rule is assumed by the unconditional overlap theorem.
+
+[CrossCover](CrossCover.md) proves the duality statement with column
+overloads, gives a quantitative exclusion at three using the first-band
+bound and records a case that requires increasing prices.
