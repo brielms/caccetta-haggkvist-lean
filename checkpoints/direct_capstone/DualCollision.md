@@ -1,4 +1,10 @@
-# Dual Price Collisions: Falsifications, Sharpness Boundaries, and Surviving Conjectures
+# Dual price collisions and their limits
+
+**Update.** [CrossTwenty](CrossTwenty.md) disproves both A and B on
+the same 20-vertex circulant, even with strict first-band inequalities.
+The original 43-graph sweep below records the scope of the earlier
+tests. The counterexample uses unequal shifted row margins. It does
+not refute the first-failure test or the three-cycle bound.
 
 **Follow-up.** [CrossPivot](CrossPivot.md) gives an exact order-16
 prime obstruction to extending the 19 canonical tests in section 4
@@ -35,8 +41,8 @@ mutations, `BLOCK`, all 10 `CASES`/`NO_MOVE` controls, and non-prime blowups).
 | 6 | Linear AM-GM ($h_t+g_t \ge 2$, even per-band scaled $h_t/c_t + c_t g_t \ge 2$) at $q \ge 4$ | **Falsified** | $q=4,5,6$ substituted cycles: unscaled AM-GM $=0.9990, 0.9994, 0.9996$; per-band scaled $=0.9990, 0.9985, 0.9961$; conic $\rho = 1.0016, 1.0005, 1.0003 > 1$. |
 | 7 | `CrossCover` pure price reductions ($0 \le a \le w$, $d \ge 0$) under `FBC` on **prime** graphs | **Falsified** (general `FBC` $w$) | On prime `CASE4_n17`, 1/15 extreme points of its `FBC` polytope fails reductions in both directions (unrestricted $a\ge 0$ still passes 15/15). On canonical $w=(I+3A)^{-1}\mathbf 1$, 19/19 prime graphs tested still pass reductions. |
 | 8 | Unrestricted `CrossCover` ($a \ge 0, d \ge 0$) under `FBC` without `Prime` / equalizer | **Falsified** | On non-prime `BLOCK` ($n=14$), 9/15 `FBC` extreme points fail reductions and 4/15 fail even unrestricted `CrossCover` in both directions ($\min=-0.001996$). |
-| **A** | **Survivor A (linear at $q=3$):** `3-free + ShortReturnComplete + first_band_cut + price_floor` $\implies \rho_{\mathrm{AMGM}} \ge 1$ | **Unbroken** | 0 counterexamples across all 43 graphs tested ($\min = 1.000000$; `1.0289` on `BLOCK`; $\ge 1.019$ on all irregular controls). |
-| **B** | **Survivor B (conic at $q=3$, no `price_floor`):** `3-free + ShortReturnComplete + first_band_cut` $\implies \rho_{\mathrm{conic}} \ge 1$ | **Unbroken** | 0 counterexamples across all 43 graphs tested ($\min = 1.000000$; `1.0346` on `BLOCK`; $\ge 1.032$ on all irregular controls). |
+| **A** | **Survivor A (linear at $q=3$):** `3-free + ShortReturnComplete + first_band_cut + price_floor` $\implies \rho_{\mathrm{AMGM}} \ge 1$ | **Refuted** | [Order 20](CrossTwenty.md). The original sweep found no counterexamples in 43 graphs. |
+| **B** | **Survivor B (conic at $q=3$, no `price_floor`):** `3-free + ShortReturnComplete + first_band_cut` $\implies \rho_{\mathrm{conic}} \ge 1$ | **Refuted** | [Order 20](CrossTwenty.md). The original sweep found no counterexamples in 43 graphs. |
 
 ---
 
@@ -224,10 +230,10 @@ weights prevent the `CASE4_n17` reduction failure.
 
 ---
 
-## 5. Two unbroken universal conjectures at $q = 3$
+## 5. Original formulations of the two refuted conjectures at $q = 3$
 
-In sharp contrast to `CrossCover`, both `Joint.radius` formulations below
-remained **$\ge 1.000000$ on every graph tested**—including `BLOCK` (where
+In the original sweep both formulations below
+remained **$\ge 1.000000$ on the 43 tested graphs**, including `BLOCK` (where
 unrestricted `CrossCover` failed on 4/15 `FBC` vertices), all 16 sparse $3$-free
 `ShortReturnComplete` circulants with $d \le n/3$ (where `first_band_cut` has
 large slack, e.g. $C_8(1,3)$, $C_{11}(1,2,4)$, $C_{12}(1,3,5)$, $C_{14}(1,2,3,5)$,
@@ -267,7 +273,6 @@ $$
 \int_0^2 w\bigl(B_l(u)\bigr)\,du < s_l = 2O_l - I_l \quad (\forall l \in V),
 $$
 with $X_i(u) = \emptyset$ for $u \le L_i = \frac{2O_i + w_i}{3O_i}$.
-By integrality of bipartite vertex cover, proving Survivor A already implies
-full $q=3$ Caccetta–Häggkvist via [TransportFloor.lean](DirectCH/TransportFloor.lean)
-and [TransportFlow.lean](DirectCH/TransportFlow.lean), using only `3-free`,
-`ShortReturnComplete`, and `first_band_cut`.
+The implication from this test to the three-cycle bound is formalized
+in [CrossThree](DirectCH/CrossThree.lean). The order-20 example
+prevents discharging its unrestricted premise.

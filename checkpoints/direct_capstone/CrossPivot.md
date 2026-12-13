@@ -138,8 +138,8 @@ row. Taking the whole outgoing mass recovers the earlier floor.
 with the simultaneous one-unit budget margin, floor, linear and
 product links. The reverse price on $k\to l$ is written `g l k`.
 [CrossThree](DirectCH/CrossThree.lean) connects these to the literal
-cycle conclusion at cutoff three. Either survivor A or B would imply
-`CollisionThrough`. The weaker `NoPairThrough` only needs to exclude
+cycle conclusion at cutoff three. Either A or B would imply
+`CollisionThrough`, which [CrossTwenty](CrossTwenty.md) disproves
+for every bound of at least 20. The weaker `NoPairThrough` only needs to exclude
 the actual cut prices at a completed first failure, with a shared
-pivot and the terminal inequalities available. Both universal tests
-are open.
+pivot and the terminal inequalities available. This test remains open.

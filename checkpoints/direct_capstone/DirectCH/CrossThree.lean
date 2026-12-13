@@ -46,8 +46,8 @@ theorem CutPrices.terminal [Nonempty V] (P : ShiftFirst D 3) (sat : ShortReturnC
   simp only [cost, Nat.cast_ofNat, B.tight i, add_sub_cancel_left] at a
   exact a
 
-/-- This is a common sufficient test for the two q=3 conjectures
-in DualCollision.md. Proving it for general inputs remains open. -/
+/-- This sufficient test for the two q=3 conjectures in DualCollision.md
+fails for n ≥ 20 by Twenty.not_through in CrossRefutation. -/
 def CollisionThrough (n : ℕ) : Prop :=
   ∀ m, 0 < m → m ≤ n → ∀ (G : Fin m → Fin m → Prop) [DecidableRel G],
     IsQFree G 3 → ShortReturnComplete G 3 → ∀ w, (∀ i, 0 < w i) →
