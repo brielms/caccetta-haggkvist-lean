@@ -392,6 +392,10 @@ import checkpoints.direct_capstone.DirectCH.CubicLevels
 import checkpoints.direct_capstone.DirectCH.CubicDegree
 import checkpoints.direct_capstone.DirectCH.CubicWeighted
 import checkpoints.direct_capstone.DirectCH.CubicExclusion
+import checkpoints.direct_capstone.DirectCH.ShortArcProduct
+import checkpoints.direct_capstone.DirectCH.ShortArcBound
+import checkpoints.direct_capstone.DirectCH.ShortArcThree
+import checkpoints.direct_capstone.DirectCH.ShortArcOriented
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -515,6 +519,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `CubicFrame` through `CubicExclusion` rule out approaching the
    cubic root. They prove a uniform positive improvement in the
    degree coefficient and the corresponding literal cycle theorem.
+   `ShortArcProduct` through `ShortArcOriented` transfer the coefficient
+   to the number of outgoing arcs on digons or triangles in arbitrary
+   loopless digraphs. The sharp incidence inequality is equivalent
+   to the literal conjecture at cutoff three.
    `SquarePrice` proves reciprocal inequalities for opposite pairs.
    `SquarePlan` adds the costs on disjoint distance layers for every
    cutoff. `SquareClose` gives the literal conclusion under a quadratic
@@ -15416,6 +15424,96 @@ info: 'LeanCH.DirectCapstone.PathPrune.Separation.strict_weighted' depends on ax
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.PathPrune.Separation.strict_weighted
+
+/--
+info: 'LeanCH.DirectCapstone.ShortArc.iterate_free' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortArc.iterate_free
+
+/--
+info: 'LeanCH.DirectCapstone.ShortArc.iterate_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortArc.iterate_out
+
+/--
+info: 'LeanCH.DirectCapstone.ShortArc.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortArc.amplify
+
+/--
+info: 'LeanCH.DirectCapstone.ShortArc.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortArc.transfer
+
+/--
+info: 'LeanCH.DirectCapstone.ShortArc.discount_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortArc.discount_iff
+
+/--
+info: 'LeanCH.DirectCapstone.ShortArc.counts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortArc.counts_iff
+
+/--
+info: 'LeanCH.DirectCapstone.ShortArc.strict_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortArc.strict_discount
+
+/--
+info: 'LeanCH.DirectCapstone.ShortArc.strict_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortArc.strict_returns
+
+/--
+info: 'LeanCH.DirectCapstone.ShortArc.literal_iff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortArc.literal_iff_bound
+
+/--
+info: 'LeanCH.DirectCapstone.ShortArc.literal_iff_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortArc.literal_iff_discount
+
+/--
+info: 'LeanCH.DirectCapstone.ShortArc.literal_iff_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortArc.literal_iff_incidence
+
+/--
+info: 'LeanCH.DirectCapstone.ShortArc.Discount.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortArc.Discount.half
+
+/--
+info: 'LeanCH.DirectCapstone.ShortArc.Half.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortArc.Half.degree
+
+/--
+info: 'LeanCH.DirectCapstone.ShortArc.literal_iff_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortArc.literal_iff_half
+
+/--
+info: 'LeanCH.DirectCapstone.ShortArc.strict_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ShortArc.strict_half
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]

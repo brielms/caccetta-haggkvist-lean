@@ -18,6 +18,8 @@
 
 **[Uniform improvement over the cubic](CubicSeparation.md).** For the root $b$ of $2b^3-7b^2+8b-2=0$ in $[0.342,0.343]$, [CubicExclusion](DirectCH/CubicExclusion.lean) proves that some fixed $\eta>0$ gives the literal cycle conclusion for $r>(b-\eta)(n-1)$. It also proves the improved weighted bound. The proof uses two price changes and three disjoint sets of forbidden targets. The improvement is too small to change the displayed six-decimal threshold.
 
+[Outgoing arcs on short cycles](ShortArc.md) transfers every degree coefficient $c$ to all loopless digraphs. In oriented graphs of minimum outdegree $r$, some vertex has at least $2(r-c(n-1))$ outgoing arcs on triangles. [ShortArcOriented](DirectCH/ShortArcOriented.lean) proves the weighted theorem and the equivalence at $c=1/3$ to literal CH at cutoff three.
+
 [Matching positions on closed walks](CycleTransport.md) gives an all-cutoff test. The two marginal errors over all internal separations on $(q+1)$-walks must total at least $2n(1+qr-n)$ in any $q$-free graph of minimum outdegree $r$. [SquareClose](DirectCH/SquareClose.lean) proves the literal bound when a symmetric assignment to opposite arcs of squares has total squared error below $n$ at $n\le3r$.
 
 [Cyclic lists](RankProfiles.md) give a sharp rank inequality for every prescribed walk length. [RankLiteral](DirectCH/RankLiteral.lean) proves literal CH under a bound on exits outside the next list, including cyclic classes assembled from ordered blocks. The lists may overlap.

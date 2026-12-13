@@ -9,7 +9,7 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {D : V → V → Prop} [DecidableRel D]
     {w : V → ℝ} {b δ d : ℝ} {T : V → Finset V}
 
-private def Bound (c : ℝ) : Prop :=
+def Bound (c : ℝ) : Prop :=
   ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V] (D : V → V → Prop)
     [DecidableRel D] (r : ℕ), IsQFree D 3 → (∀ i, r ≤ (outN D i).card) →
       (r : ℝ) ≤ c * ((Fintype.card V : ℝ) - 1)
@@ -17,7 +17,7 @@ private def Bound (c : ℝ) : Prop :=
 variable {c : ℝ}
 
 /-- Round only after obtaining one common strictly positive margin. -/
-private lemma probability [Nonempty V] (hc : 0 ≤ c) (bound : Bound c)
+lemma probability [Nonempty V] (hc : 0 ≤ c) (bound : Bound c)
     (free : IsQFree D 3) (nn : ∀ i, 0 ≤ w i) (tot : ∑ i, w i = 1) :
     ∃ i, (∑ j ∈ outN D i, w j) ≤ c := by
   classical
