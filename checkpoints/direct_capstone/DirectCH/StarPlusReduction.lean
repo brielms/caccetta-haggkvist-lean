@@ -435,7 +435,7 @@ theorem starPlus_of_starPlusDual [Nonempty V] {q : ℕ} (hq : 3 ≤ q)
     linarith
 
 /-- Existence of a global minimizer for `quadExcess q D` on `{x ≥ 0 : Aᵀ x ≥ 1}`. -/
-private theorem quadExcess_minimum_exists {q : ℕ} (hq : 3 ≤ q) {x0 : V → ℝ}
+theorem quadExcess_minimum_exists {q : ℕ} (hq : 3 ≤ q) {x0 : V → ℝ}
     (hx0 : ∀ i, 0 ≤ x0 i) (hdom0 : ∀ j, 1 ≤ inLoad D x0 j) :
     ∃ x : V → ℝ, (∀ i, 0 ≤ x i) ∧ (∀ j, 1 ≤ inLoad D x j) ∧
       ∀ y : V → ℝ, (∀ i, 0 ≤ y i) → (∀ j, 1 ≤ inLoad D y j) →
@@ -502,7 +502,7 @@ private theorem quadExcess_minimum_exists {q : ℕ} (hq : 3 ≤ q) {x0 : V → �
     exact (hleast hx0_mem).trans hbig
 
 /-- First-order KKT multiplier at a strictly positive global minimizer of `quadExcess q D`. -/
-private theorem quadExcess_kkt [Nonempty V] {q : ℕ} (hq : 3 ≤ q) {x : V → ℝ}
+theorem quadExcess_kkt [Nonempty V] {q : ℕ} (hq : 3 ≤ q) {x : V → ℝ}
     (hpos : ∀ i, 0 < x i) (hdom : ∀ j, 1 ≤ inLoad D x j)
     (hbest : ∀ y : V → ℝ, (∀ i, 0 ≤ y i) → (∀ j, 1 ≤ inLoad D y j) →
       quadExcess q D x ≤ quadExcess q D y) :
