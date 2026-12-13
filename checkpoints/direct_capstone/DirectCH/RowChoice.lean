@@ -62,7 +62,9 @@ theorem minimal {n : ℕ} (bad : Fails n) :
     G, inferInstance, S, fg, sat, fun m lt => Nat.find_min ex (lt.trans_eq size), ok,
     fun T h => eq.trans_le (Nat.find_min' some ⟨T, h, rfl⟩)⟩
 
-theorem Core.support (F : Core D S)
+variable {R : Finset V}
+
+theorem Core.support_at (F : Core D R)
     (nn : ∀ i, 0 ≤ x i) (some : ∃ i, 0 < x i)
     (rows : ∀ i, 0 < (pick D S *ᵥ x) i) (i : V) : 0 < x i := by
   by_contra! no
@@ -88,9 +90,9 @@ theorem Core.support (F : Core D S)
     keep _ (fun j h => by simp [h]), keep _ (fun j h => by simp [h]), keep _ (fun _ h => h)]
   simpa only [pick_load, Skew.load, outN, inN, sum_filter, mem_filter, mem_univ, true_and] using rows i.val
 
-theorem Core.nonneg (F : Core D S) (z : V → ℝ)
+theorem Core.nonneg_at (F : Core D R) (win : Wins D S) (z : V → ℝ)
     (hz : ∀ i, 0 ≤ (pick D S *ᵥ z) i) (i) : 0 ≤ z i := by
-  obtain ⟨w, pos, rows⟩ := F.live
+  obtain ⟨w, pos, rows⟩ := win
   by_contra! bad
   obtain ⟨j, _, best⟩ := exists_max_image univ (fun k => -(z k) / w k) ⟨i, mem_univ _⟩
   let a := -(z j) / w j
@@ -110,19 +112,35 @@ theorem Core.nonneg (F : Core D S) (z : V → ℝ)
     have eq : u = 0 := funext fun k => le_antisymm (none k) (nn k)
     have h := high j
     simp [eq] at h
-  exact (F.support nn ne high j).ne' zero
+  exact (F.support_at nn ne high j).ne' zero
 
-theorem Core.unit (F : Core D S) : IsUnit (pick D S) := by
+theorem Core.unit_at (F : Core D R) (win : Wins D S) : IsUnit (pick D S) := by
   apply Matrix.mulVec_injective_iff_isUnit.mp
   intro x y e
-  have a := F.nonneg (x - y) (fun i => by simp [Matrix.mulVec_sub, e])
-  have b := F.nonneg (y - x) (fun i => by simp [Matrix.mulVec_sub, e])
+  have a := F.nonneg_at win (x - y) (fun i => by simp [Matrix.mulVec_sub, e])
+  have b := F.nonneg_at win (y - x) (fun i => by simp [Matrix.mulVec_sub, e])
   exact funext fun i => le_antisymm (sub_nonneg.mp (b i)) (sub_nonneg.mp (a i))
 
-theorem Core.solve (F : Core D S) (b : V → ℝ) :
+theorem Core.solve_at (F : Core D R) (win : Wins D S) (b : V → ℝ) :
     pick D S *ᵥ ((pick D S)⁻¹ *ᵥ b) = b := by
   rw [Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _
-    ((pick D S).isUnit_iff_isUnit_det.mp (F.unit)), Matrix.one_mulVec]
+    ((pick D S).isUnit_iff_isUnit_det.mp (F.unit_at win)), Matrix.one_mulVec]
+
+theorem Core.support (F : Core D S)
+    (nn : ∀ i, 0 ≤ x i) (some : ∃ i, 0 < x i)
+    (rows : ∀ i, 0 < (pick D S *ᵥ x) i) (i : V) : 0 < x i :=
+  F.support_at nn some rows i
+
+theorem Core.nonneg (F : Core D S) (z : V → ℝ)
+    (hz : ∀ i, 0 ≤ (pick D S *ᵥ z) i) (i) : 0 ≤ z i :=
+  F.nonneg_at F.live z hz i
+
+theorem Core.unit (F : Core D S) : IsUnit (pick D S) :=
+  F.unit_at F.live
+
+theorem Core.solve (F : Core D S) (b : V → ℝ) :
+    pick D S *ᵥ ((pick D S)⁻¹ *ᵥ b) = b :=
+  F.solve_at F.live b
 
 theorem Core.inverse_nn (F : Core D S) (i j : V) :
     0 ≤ (pick D S)⁻¹ i j := by

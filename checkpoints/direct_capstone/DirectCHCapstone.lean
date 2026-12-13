@@ -366,6 +366,8 @@ import checkpoints.direct_capstone.DirectCH.SplitRates
 import checkpoints.direct_capstone.DirectCH.RateLift
 import checkpoints.direct_capstone.DirectCH.RateScores
 import checkpoints.direct_capstone.DirectCH.RateThree
+import checkpoints.direct_capstone.DirectCH.RowTop
+import checkpoints.direct_capstone.DirectCH.RowDiscount
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -574,6 +576,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `SplitShares` through `RateThree` couple the branch weights across
    all nonnegative demands. Coordinate demands suffice for a common
    solution. Incompatible linear bounds on the same weights rule it out.
+   `RowTop` proves that each feasible pair of cap vectors has a greatest
+   response on a first failure. At least one cap per vertex is tight.
+   `RowDiscount` uses this to exclude all choices with one linear system.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -15097,6 +15102,72 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_shared_rates' depends on axioms: [pr
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_shared_rates
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.support_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.support_at
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.nonneg_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.nonneg_at
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.unit_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.unit_at
+
+/--
+info: 'LeanCH.DirectCapstone.RowChoice.Core.solve_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowChoice.Core.solve_at
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.greatest
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.signed
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.Discount.no_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.Discount.no_top
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.Discount.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.Discount.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.top_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.top_switch
+
+/--
+info: 'LeanCH.DirectCapstone.RowTop.top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RowTop.top_iff
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_row_discounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_row_discounts
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
