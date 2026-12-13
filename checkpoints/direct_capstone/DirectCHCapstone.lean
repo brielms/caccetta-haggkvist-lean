@@ -298,6 +298,13 @@ import checkpoints.direct_capstone.DirectCH.DomPriceStructure
 import checkpoints.direct_capstone.DirectCH.StarPlusReduction
 import checkpoints.direct_capstone.DirectCH.StarPlusGraph
 import checkpoints.direct_capstone.DirectCH.SeymourPack
+import checkpoints.direct_capstone.DirectCH.SkewFirst
+import checkpoints.direct_capstone.DirectCH.SkewBarrier
+import checkpoints.direct_capstone.DirectCH.SkewStep
+import checkpoints.direct_capstone.DirectCH.SkewContrast
+import checkpoints.direct_capstone.DirectCH.SkewLimit
+import checkpoints.direct_capstone.DirectCH.SkewContact
+import checkpoints.direct_capstone.DirectCH.SkewThree
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
@@ -459,6 +466,11 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `PoolDeletion` quantifies the reserve by deleting the targets in reverse.
    `PoolThree` combines the strict rectangle bound with terminal prices
    and reduces the three-cycle bound to finding a repair.
+   `SkewFirst` through `SkewThree` interpolate from the shifted matrix
+   to weighted Seymour. A failure forces a singular parameter with
+   distinct nonnegative left and right null vectors and a prescribed
+   sign on the difference of the two directed arc sums. Exclusion of
+   these crossings, or a bounded energy ratio there, remains open.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -13152,6 +13164,204 @@ info: 'LeanCH.DirectCapstone.twoEqualizer_cut_variance_floor' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.twoEqualizer_cut_variance_floor
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.load
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.first
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.First.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.First.support
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.First.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.First.nonneg
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.First.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.First.unit
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.First.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.First.solve
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.First.inverse_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.First.inverse_nn
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.First.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.First.pair
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.stop
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.last
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.First.at_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.First.at_last
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.First.large_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.First.large_turn
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.mass
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.flip_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.flip_turn
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.invariant
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.skew_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.skew_part
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.difference
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.midpoint
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.First.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.First.unbounded
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.First.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.First.normalized
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.First.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.First.zero
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.First.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.First.singular
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.reverse
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.no_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.no_base
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.boundary
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.First.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.First.back
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.First.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.First.endpoint
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.signed_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.signed_arcs
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.null_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.null_sign
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.First.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.First.crossing
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.First.not_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.First.not_bounded
+
+/--
+info: 'LeanCH.DirectCapstone.Skew.Through.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Skew.Through.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_skew
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
