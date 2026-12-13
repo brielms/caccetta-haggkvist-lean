@@ -292,6 +292,7 @@ import checkpoints.direct_capstone.DirectCH.DomPriceDan27
 import checkpoints.direct_capstone.DirectCH.DomPriceStructure
 import checkpoints.direct_capstone.DirectCH.StarPlusReduction
 import checkpoints.direct_capstone.DirectCH.StarPlusGraph
+import checkpoints.direct_capstone.DirectCH.SeymourPack
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -12887,3 +12888,117 @@ info: 'LeanCH.DirectCapstone.maxFree3_j_triangle_unlock' depends on axioms: [pro
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.maxFree3_j_triangle_unlock
+
+/--
+info: 'LeanCH.DirectCapstone.weighted_secondNeighborhood_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.weighted_secondNeighborhood_real
+
+/--
+info: 'LeanCH.DirectCapstone.weighted_secondNeighborhood_real_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.weighted_secondNeighborhood_real_rev
+
+/--
+info: 'LeanCH.DirectCapstone.seymourFisher_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.seymourFisher_forward
+
+/--
+info: 'LeanCH.DirectCapstone.seymourFisher_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.seymourFisher_reverse
+
+/--
+info: 'LeanCH.DirectCapstone.starPlusGraph_of_seymourPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.starPlusGraph_of_seymourPack
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_seymourPack_sc_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_seymourPack_sc_rigid
+
+/--
+info: 'LeanCH.DirectCapstone.seymourPack_oneWayCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.seymourPack_oneWayCut
+
+/--
+info: 'LeanCH.DirectCapstone.oneVecRev_vertex_imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.oneVecRev_vertex_imbalance
+
+/--
+info: 'LeanCH.DirectCapstone.quadExcess_kkt_ws1' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.quadExcess_kkt_ws1
+
+/--
+info: 'LeanCH.DirectCapstone.quadExcess_kkt_ws3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.quadExcess_kkt_ws3
+
+/--
+info: 'LeanCH.DirectCapstone.quadExcess_kkt_ws_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.quadExcess_kkt_ws_fwd
+
+/--
+info: 'LeanCH.DirectCapstone.quadExcess_kkt_ws_fwd1' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.quadExcess_kkt_ws_fwd1
+
+/--
+info: 'LeanCH.DirectCapstone.reciprocal_threshold_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.reciprocal_threshold_sandwich
+
+/--
+info: 'LeanCH.DirectCapstone.reciprocal_stochastic_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.reciprocal_stochastic_dom
+
+/--
+info: 'LeanCH.DirectCapstone.reciprocal_prod_sum_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.reciprocal_prod_sum_ge
+
+/--
+info: 'LeanCH.DirectCapstone.reciprocal_entropy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.reciprocal_entropy_nonneg
+
+/--
+info: 'LeanCH.DirectCapstone.twoEqualizer_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.twoEqualizer_sum_eq
+
+/--
+info: 'LeanCH.DirectCapstone.twoEqualizer_cross_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.twoEqualizer_cross_budget
+
+/--
+info: 'LeanCH.DirectCapstone.twoEqualizer_cut_variance_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.twoEqualizer_cut_variance_floor
