@@ -444,6 +444,11 @@ import checkpoints.direct_capstone.DirectCH.QuarterLedger
 import checkpoints.direct_capstone.DirectCH.QuarterCut
 import checkpoints.direct_capstone.DirectCH.QuarterOverlap
 import checkpoints.direct_capstone.DirectCH.QuarterThree
+import checkpoints.direct_capstone.DirectCH.PoolCredit
+import checkpoints.direct_capstone.DirectCH.PoolTotal
+import checkpoints.direct_capstone.DirectCH.PoolSpread
+import checkpoints.direct_capstone.DirectCH.PoolBalance
+import checkpoints.direct_capstone.DirectCH.PoolSides
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -586,6 +591,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `QuarterPay` through `QuarterThree` split the cost across all
    three pairs. In a regular failure many independent triples must
    have at least two extensions, even with cyclic common nonneighborhoods.
+   `PoolCredit` through `PoolSides` cancel the two ends of every arc
+   among common nonneighbors. This gives the literal bound at constant
+   outdegree when the counts of vertices adjacent to just one member
+   of an independent triple satisfy the three side inequalities.
    `PathTags` allows different prices at the ends and in the middle
    of a path. `PathCubic` uses induction inside each row to give
    an unconditional weighted bound. `PathDegree` proves the exact
@@ -16530,6 +16539,72 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_quarter_cover' depends on axioms: [p
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_quarter_cover
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.credit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.credit_sum
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.total_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.total_margin
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.room_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.room_le
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.global_bound
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.regular_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.regular_bound
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.unbalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.unbalanced
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.regular_unbalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.regular_unbalanced
+
+/--
+info: 'LeanCH.DirectCapstone.Forks.side_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Forks.side_iff
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_even_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_even_sides
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_pool_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_pool_balance
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_pool_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_pool_trim
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]

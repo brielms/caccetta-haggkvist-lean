@@ -6,6 +6,8 @@
 
 **[Overlapping independent four-sets](QuarterThree.md).** [QuarterThree](DirectCH/QuarterThree.lean) extends the constant-outdegree result to graphs where no two independent four-sets share a triple. No assumption on common nonneighborhoods is needed.
 
+**[Common nonneighbors at cutoff three](PoolSides.md).** [PoolSides](DirectCH/PoolSides.lean) proves the literal bound for constant outdegree if, at each independent triple, the numbers $a,b,c$ of vertices adjacent to just one specified member satisfy $3a\le 2(b+c)+4$ in every order. The global version allows imbalances to offset each other and places no cap on the number of extensions.
+
 **Uniform bound for all positive degrees.** [`girth_add_ten`](DirectCH/RadiusGirth.lean) proves a directed cycle of length at most $\lceil n/r\rceil+10$. The [proof guide](RadiusGirth.md) gives the weighted two-level outdegree bound and the estimate on the growth of every forward ball up to half the cutoff.
 
 **[Local cycle conditions at cutoff three](WheelThree.md).** For $n\le 3r$, [WheelThree](DirectCH/WheelThree.lean) proves the literal cycle bound if deleting the same $k$ vertices from every outgoing neighborhood makes each acyclic and $k^2<n+2k$. It also gives a version requiring only short cycles to be hit, without an indegree assumption.
