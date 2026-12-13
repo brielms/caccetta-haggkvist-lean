@@ -414,6 +414,10 @@ import checkpoints.direct_capstone.DirectCH.WheelCover
 import checkpoints.direct_capstone.DirectCH.WheelRegion
 import checkpoints.direct_capstone.DirectCH.WheelScale
 import checkpoints.direct_capstone.DirectCH.WheelPack
+import checkpoints.direct_capstone.DirectCH.RankStep
+import checkpoints.direct_capstone.DirectCH.RankCuts
+import checkpoints.direct_capstone.DirectCH.RankGirth
+import checkpoints.direct_capstone.DirectCH.RankThree
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -540,6 +544,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    outgoing neighborhood cycles suffices for the same conclusion.
    `WheelPack` forces a growing number of vertex-disjoint cycles
    of this kind by coloring and pricing deficient sets at three scales.
+   `RankStep` through `RankThree` bound the arcs into one side of
+   a partition using an order of that side. Every set hitting all
+   short cycles must itself contain many arcs.
    `PathTags` allows different prices at the ends and in the middle
    of a path. `PathCubic` uses induction inside each row to give
    an unconditional weighted bound. `PathDegree` proves the exact
@@ -15812,6 +15819,96 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_few_disjoint_rims' depends on axioms
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_few_disjoint_rims
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.ordered_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.ordered_sum
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.incoming_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.incoming_bound
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.partition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.partition_bound
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.peel_of_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.peel_of_girth
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.uniform_bound
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.core_after_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.core_after_sparse
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.short_after_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.short_after_sparse
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.after_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.after_feedback
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.short_after_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.short_after_independent
+
+/--
+info: 'LeanCH.DirectCapstone.RankOrder.short_after_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.RankOrder.short_after_more
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_rank_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_rank_cost
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_sparse_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_sparse_feedback
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_sparse_short_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_sparse_short_hits
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_independent_short_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_independent_short_hits
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_sparse_hits_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_sparse_hits_extra
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]

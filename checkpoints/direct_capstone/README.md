@@ -10,6 +10,8 @@
 
 [WheelPack](DirectCH/WheelPack.lean) forces **at least $k$ such disjoint cycles** whenever $nk<2^b$ and $4\,000\,000\,k^8b^4\le n$ for positive integers $k,b$. [Proof and growth rate](WheelPack.md).
 
+**[Sparse sets meeting cycles](RankThree.md).** [RankThree](DirectCH/RankThree.lean) proves the literal bound for $n\le3r$ when a set spanning at most $n^2/165$ arcs meets every directed cycle of length at most 82. An independent set need only meet the cycles of length at most 46.
+
 **The one-unit indegree theorem at cutoff three is proved.** [`literal_CH3_near_regular`](DirectCH/ContactClosure.lean) gives a directed cycle of length at most $\lceil n/r\rceil$ whenever $n\le 3r$, $\delta^+\ge r$ and $\delta^-\ge r-1$ for positive $n,r$. [Proof guide](ContactClosure.md) includes the classification of prime expanding equality graphs and the argument excluding a least exception. The general conjecture remains open in this capstone.
 
 [Independent positive prices](ContactClosure.md#independent-positive-prices-in-place-of-an-indegree-bound) suffice in place of the indegree requirement. [ContactWeighted](DirectCH/ContactWeighted.lean) gives the shifted inequality for every nonnegative test weighting. In particular, $2d^+(i)+d^-(i)\ge n-1$ at every vertex suffices.
