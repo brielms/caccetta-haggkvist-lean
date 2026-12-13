@@ -338,6 +338,13 @@ import checkpoints.direct_capstone.DirectCH.RectangleThrough
 import checkpoints.direct_capstone.DirectCH.RectangleBalls
 import checkpoints.direct_capstone.DirectCH.RectangleLiteral
 import checkpoints.direct_capstone.DirectCH.RectangleDeletion
+import checkpoints.direct_capstone.DirectCH.DeletionFrame
+import checkpoints.direct_capstone.DirectCH.DeletionSigns
+import checkpoints.direct_capstone.DirectCH.DeletionMinor
+import checkpoints.direct_capstone.DirectCH.DeletionChoice
+import checkpoints.direct_capstone.DirectCH.DeletionCards
+import checkpoints.direct_capstone.DirectCH.DeletionCriterion
+import checkpoints.direct_capstone.DirectCH.DeletionInduction
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -524,6 +531,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    equivalent to simultaneous prices on all directed rectangles
    and to the weighted positive ball law on completed graphs.
    Smaller orders supply the rectangle prices in both directions.
+   `DeletionFrame` through `DeletionInduction` prove that any choice
+   of rectangle prices on the deletions suffices whenever a parent
+   price exists. A nonpositive principal minor of the matrix of
+   shifted errors is necessary and sufficient for such a mixture.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -14327,6 +14338,246 @@ info: 'LeanCH.DirectCapstone.Rectify.unit_exposure' depends on axioms: [propext,
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.Rectify.unit_exposure
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Prices.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Prices.mass
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Prices.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Prices.mix
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.clip
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Prices.positive_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Prices.positive_part
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Prices.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Prices.singular
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Prices.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Prices.recover
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Prices.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Prices.level
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.blend_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.blend_apply
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.blend_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.blend_row
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Prices.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Prices.blend
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.crossing
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Keeps.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Keeps.pay
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.recover_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.recover_joint
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.joint_of_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.joint_of_singular
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.child_blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.child_blend
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.joint_of_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.joint_of_crossing
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.paid_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.paid_singular
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.paid_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.paid_det
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.paid_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.paid_minor
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.interpolate_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.interpolate_positive
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Paid.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Paid.minor
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.paid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.paid_iff
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.pad
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.exists_cards' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.exists_cards
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Cards.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Cards.off
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Cards.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Cards.full
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.errors_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.errors_apply
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.errors_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.errors_pay
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Cards.of_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Cards.of_minor
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Cards.of_shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Cards.of_shifted
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Cards.iff_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Cards.iff_minor
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Cards.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Cards.sign
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Cards.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Cards.cross
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Cards.of_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Cards.of_level
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Cards.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Cards.forced
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Through.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Through.step
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.Step.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.Step.below
+
+/--
+info: 'LeanCH.DirectCapstone.DeletionFrame.through_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DeletionFrame.through_iff
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_iff_deletion_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_iff_deletion_minors
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_deletion_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_deletion_minors
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
