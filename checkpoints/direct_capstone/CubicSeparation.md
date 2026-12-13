@@ -10,7 +10,7 @@ $$
  t=1-b,\qquad a=\frac{t^2}{1+t}.
 $$
 The cubic says $2tb=(1+t^2)(1-2b)$. In particular
-$b-t(1-2b)>0$ and $2t^2<1<3t^2$.
+$b-t(1-2b)>0$ and $t^2+t>1$.
 
 **Claim.** Some absolute $\eta>0$ satisfies
 $\delta^+(D)\le (b-\eta)(n-1)$ on every nonempty $n$-vertex
@@ -19,8 +19,9 @@ digraph without closed directed walks of lengths one, two or three.
 The proof examines the sets that must absorb small changes in the
 two prices. Changing the intermediate price identifies vertices
 outside these sets. Changing the endpoint price forces the sets at
-those vertices to have size $a$. Their geometry would partition the
-graph into an integer number of parts of measure $t^2$.
+those vertices to have size $a$. A successor outside that set then
+has three disjoint sets of forbidden targets, leaving too little
+space for its outdegree.
 
 ## Setting and two consequences of the cubic
 
@@ -144,52 +145,33 @@ $T\cup C$ and $O_j\cup Y_j$. Since $O_j$ misses only $o(1)$ of
 $C$ and is disjoint from $Y_j$, this forces $|Y_j\setminus T|=o(1)$.
 If $U\cap T$ is empty then $|Y_j|=o(1)$ directly.
 
-A second fact is that **two selected sets of size $a+o(1)$ are
-asymptotically disjoint or equal up to $o(1)$**. Write $T,U$ for
-the sets and $C_T,C_U$ for their exterior sets. At least one of
-$C_T\cap U,C_U\cap T$ has measure $o(1)$, since otherwise the
-nearly complete arcs in both directions give a digon. Suppose
-$|C_U\cap T|=o(1)$. Every member of $T\cap U$ sends to at least
-$ba-o(1)$ of $T$, and all but $o(1)$ of that mass lies in $U$.
-If nonempty, the intersection has size at least $a-o(1)$ by the
-cubic. The other case interchanges the sets.
 
 ## The part outside the selected sets
 
 After taking a subsequence, choose a partition $P,R$ with
-$\int_P l=o(1)$ and the following property:
+$\int_P l=o(1)$ and the following implication along all further
+subsequences.
 $$
  Q\subseteq R,\quad \int_Q l=o(1)\quad\Longrightarrow\quad |Q|=o(1).
  \tag{2}
 $$
-This works along all further subsequences. Indeed, by a diagonal
-subsequence let the masses of $\{l\le 1/m\}$ converge for all positive
-integers $m$. Let $p$ be the decreasing limit of these limits.
-Choose $P=\{l\le 1/m_n\}$ with $m_n\to\infty$ sufficiently slowly
-that $|P|\to p$. Split $Q$ at the fixed threshold $1/m$ and then
-let $m$ tend to infinity. This proves (2). In particular for bounded
-nonnegative functions on $R$, a vanishing integral against $l$
-implies a vanishing unweighted integral, by testing level sets.
+Indeed, by a diagonal subsequence let the masses of $\{l\le 1/m\}$
+converge for all positive integers $m$. Let $p$ be the decreasing
+limit of these limits. Choose $P=\{l\le 1/m_n\}$ with $m_n\to\infty$
+sufficiently slowly that $|P|\to p$. Split $Q$ at the fixed threshold
+$1/m$ and then let $m$ tend to infinity. This proves (2).
+For bounded nonnegative functions on $R$, a vanishing integral
+against $l$ thus implies a vanishing unweighted integral, by testing
+level sets.
 
-Here is a useful consequence of (1) and (2). **No subset $Q$ of
-$R$ of positive limiting measure can receive negligible selected
-mass from outside**, meaning
-$$
- \int_{V\setminus Q}|T_i\cap Q|\,di=o(1).                   \tag{3}
-$$
-Otherwise $\int_Q l$ stays bounded away from zero by (2) and
-$\int_Q s\ge\int_Q l-o(1)$. Pass to a subsequence along which
-the masses $|Q\cap\{s>q\}|$ converge for each rational $q$.
-Let $M>0$ be the supremum of the rational thresholds with positive
-limiting mass. Choose rational $bM<q<M<q'$ with $bq'<q$.
-The vertices $j\in Q$ with $s_j>q$ receive negligible selected mass.
-Indeed roots outside $Q$ contribute negligibly by (3), roots in
-$Q$ with $s_i>q'$ have vanishing mass, and (1) precludes all but
-negligible contributions from the rest. In using (1), rows of size
-below a fixed $\rho>0$ contribute at most $\rho$ in total, and
-then $\rho$ can tend to zero. This contradicts (2) for the set of
-those $j$. In particular $p>0$, by applying this argument to $Q=R$
-if $p=0$.
+In fact $p>0$. We have $b-t(1-2b)>b^2$ because $b>1/3$.
+Fix $\gamma$ strictly between $b^2$ and $b-t(1-2b)$.
+The second price test gives a positive lower bound on
+$|\{s>\gamma\}|$. But (1) and $s_i\le d$ give
+$\int_{\{s>\gamma\}} l=o(1)$. Indeed for every fixed $\rho>0$,
+rows of size at least $\rho$ send negligible selected mass there,
+and all smaller rows together send at most $\rho$. Now apply (2)
+to the intersection with $R$.
 
 Also, $\int_R |Y_j\cap P|\,dj=o(1)$. Indeed
 $$
@@ -200,70 +182,42 @@ $$
 The first term is $\int_P l$, and the second vanishes by (1), again
 discarding small rows first. Now apply (2).
 
-## Saturation and the integer contradiction
+## Three disjoint forbidden sets for one vertex
 
 The first two perturbations on arbitrary subsets of $P$ give
 $h_i=a+o(1)$ in $L^1(P)$ because $h_i-te_i=(1+t)h_i-t^2+o(1)$.
-The third gives
-$$
- \int_P (ta-y_i)_+=o(1)
-$$
-since $e_i-td=t^2-h_i+o(1)$ and $t^2-a=ta$. Thus
+Since $t^2-a=ta$, the third perturbation gives
 $$
  ta|P|-o(1)\le\int_P y=\int_P |Y_i\cap P|\,di+o(1).
 $$
+Choose $i\in P$ with $h_i=a+o(1)$ and $|Y_i\cap P|\ge ta-o(1)$.
+This is possible since $p>0$ and we may discard a negligible set
+of atypical indegrees before averaging.
 
-For any fixed $\xi>0$, rows with $s_i>a+\xi$ have
-$|Y_i\cap P|=o(1)$ uniformly. Almost every target of $Y_i$
-receives from all but $o(1)$ of $T_i$, while almost every vertex
-of $P$ has indegree $a+o(1)$. For the other rows $|Y_i|\le
-t(a+\xi)+o(1)$. Letting $\xi$ decrease to zero shows that the
-last integral saturates its upper bound. In detail, the positive
-part of $|Y_i\cap P|-ta$ tends uniformly to zero, so its negative
-part tends to zero in $L^1(P)$. Since $|Y_i|=ts_i+o(1)$,
-the oversized rows have negligible mass and the undersized rows
-do too. We conclude that, off a set of vanishing measure in $P$,
+Since $|Y_i|=ts_i+o(1)$ we have $s_i\ge a-o(1)$.
+For $T=T_i$ and $C=(O_i\setminus T)\cup Y_i$, almost every
+vertex of $Y_i\cap P$ receives from all but $o(1)$ of $T$ and
+has indegree $a+o(1)$. Thus $s_i=a+o(1)$. Moreover, writing
+$Z=Y_i\cap P$, the arc mass from $V\setminus T$ to $Z$ is $o(1)$.
+
+Now $|O_i\setminus T|=b-a+o(1)$ has positive limit. Choose
+$k\in O_i\setminus T$ receiving from all but $o(1)$ of $T$
+and sending only $o(1)$ to $Z$. The first property holds off
+a negligible set by near completeness from $T$ to $C$. The
+second follows from the preceding arc count.
+
+* $k$ cannot send to $I_i$ because $i\to k$.
+* $k$ cannot send to $T$ because every member of $T$ has at
+  least $ba-o(1)$ of its exits in $T$, as proved above.
+* Its exits in $Z$ have negligible mass.
+
+These three sets are disjoint subsets of the predecessors,
+successors and nonneighbors of $i$, respectively. Consequently
 $$
- s_i=a+o(1),\quad |Y_i\cap P|=ta+o(1),\quad |T_i\cap P|=o(1).
- \tag{4}
+  1\ge d+|I_i|+|T|+|Z|-o(1)\ge b+(2+t)a-o(1).
 $$
-The last assertion uses $\int_P l=o(1)$. All these estimates can
-be made uniform on the retained rows by choosing tolerances tending
-to zero slowly.
-
-There are asymptotically no arcs within $P$. For a retained row $i$,
-almost all $k\in Y_i\cap P$ have $|I_k\triangle T_i|=o(1)$ by
-the near completeness and the indegree estimate. Hence
-$\int_P y_k |I_k\cap P|\,dk=o(1)$, integrating over rows and using
-the negligible contribution from $R$. Since $y_k$ is at least
-$ta-o(1)$ off a negligible set in $P$, this proves the assertion.
-We may discard a further negligible set of rows so $|O_i\cap P|=o(1)$
-uniformly in (4).
-
-Greedily select representative sets among these $T_i$, adding one
-when its intersection with every previous representative is less
-than $a/2$. By the pairwise dichotomy, these are disjoint up to
-$o(1)$ and every retained set differs by $o(1)$ from a representative.
-There are boundedly many representatives, since any fixed number
-greater than $1/a$ would exceed the available mass for large $n$.
-Pass to a subsequence with constant count $k\ge 1$ and let $W$ be
-their union. Thus $|W|=ka+o(1)$ and $|W\cap P|=o(1)$.
-
-In fact $Q=R\setminus W$ has vanishing measure. The rows of $P$
-send negligible selected mass to $Q$ by construction. Rows of $W$
-do too by (1) on the bounded family of representatives. This is
-exactly (3), so (2) and the supremum argument give $|Q|=o(1)$.
-
-For each representative $T_i$, its exterior set
-$C=(O_i\setminus T_i)\cup Y_i$ meets $P$ in mass $ta+o(1)$ by
-(4) and the absence of appreciable arcs within $P$. Almost every
-member of $T_i$ sends to virtually all of $C$ and has no exits
-outside $T_i\cup C$. Hence $|O_j\cap P|=ta+o(1)$ for all but
-a vanishing mass of $j\in R$. Count arcs entering $P$ by both ends:
-$$
- ap=ta(1-p),\qquad 1-p=ka.
-$$
-Therefore $1=ka(1+t)=kt^2$, impossible since $2t^2<1<3t^2$.
+This is impossible. In fact $b+(2+t)a-1=t(t^2+t-1)/(1+t)>0$
+because $t>13/20$.
 
 ## Scope
 
