@@ -2,6 +2,8 @@
 
 [`DirectCHCapstone.lean`](DirectCHCapstone.lean) imports the [proof modules](DirectCH/) and checks their public results with `#print axioms`.
 
+**[Independent triples at cutoff three](ForkLiteral.md).** [ForkLiteral](DirectCH/ForkLiteral.lean) proves the literal cycle bound for constant outdegree $r>0$, $0<n\le3r$ and independence number at most three. An irregular version tests indegrees only at vertices with outdegree above $r$. A quantitative form counts independent triples that extend to four-sets.
+
 **Uniform bound for all positive degrees.** [`girth_add_ten`](DirectCH/RadiusGirth.lean) proves a directed cycle of length at most $\lceil n/r\rceil+10$. The [proof guide](RadiusGirth.md) gives the weighted two-level outdegree bound and the estimate on the growth of every forward ball up to half the cutoff.
 
 **[Local cycle conditions at cutoff three](WheelThree.md).** For $n\le 3r$, [WheelThree](DirectCH/WheelThree.lean) proves the literal cycle bound if deleting the same $k$ vertices from every outgoing neighborhood makes each acyclic and $k^2<n+2k$. It also gives a version requiring only short cycles to be hit, without an indegree assumption.
