@@ -325,6 +325,8 @@ import checkpoints.direct_capstone.DirectCH.TangentPrime
 import checkpoints.direct_capstone.DirectCH.TangentCurvature
 import checkpoints.direct_capstone.DirectCH.TangentDescent
 import checkpoints.direct_capstone.DirectCH.TangentThree
+import checkpoints.direct_capstone.DirectCH.TangentActions
+import checkpoints.direct_capstone.DirectCH.TangentLinear
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 
@@ -500,6 +502,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `TangentGame` through `TangentThree` pass to a prime graph with
    positive null vectors spanning both kernels. The remaining inverse
    symmetry test has a single real parameter strictly below one.
+   `TangentActions` and `TangentLinear` eliminate that parameter
+   from a sufficient test using two signed matrix multipliers.
+   The second matrix image may have entries of both signs.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -13907,6 +13912,102 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_inverse_symmetry' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_inverse_symmetry
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.action_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.action_zero
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.action_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.action_affine
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.reflect_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.reflect_game
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.Pair.two_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.Pair.two_actions
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.weight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.weight_le
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.weight_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.weight_lt
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.pay_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.pay_skew
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.collision
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.Pair.no_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.Pair.no_repair
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.Pair.no_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.Pair.no_pass
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.pass_of_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.pass_of_signed
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.pass_of_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.pass_of_joint
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.pass_of_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.pass_of_symmetric
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.Pair.reverse_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.Pair.reverse_pair
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.LinearTest.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.LinearTest.restrict
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_linear_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_linear_test
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
