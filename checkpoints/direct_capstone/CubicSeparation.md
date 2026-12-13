@@ -1,9 +1,9 @@
 # The cubic threshold cannot be approached
 
-**Proof draft, not Lean checked.** This gives a strict improvement in
-principle, with no numerical value for the improvement. It does not
-reach CH(3). The Lean inputs are the [mixed path inequality](DirectCH/PathRatio.lean)
-and the [cubic bound](DirectCH/PathCubic.lean).
+**Lean proves a uniform strict improvement at cutoff three.** The
+coefficient is separated from the old cubic root by an absolute
+positive amount. The proof does not give a useful new decimal
+threshold. CH(3) remains open.
 
 Let $b$ be the root in $(1/3,7/20)$ of $2b^3-7b^2+8b-2=0$. Put
 $$
@@ -12,7 +12,7 @@ $$
 The cubic says $2tb=(1+t^2)(1-2b)$. In particular
 $b-t(1-2b)>0$ and $t^2+t>1$.
 
-**Claim.** Some absolute $\eta>0$ satisfies
+**Theorem.** Some absolute $\eta>0$ satisfies
 $\delta^+(D)\le (b-\eta)(n-1)$ on every nonempty $n$-vertex
 digraph without closed directed walks of lengths one, two or three.
 
@@ -22,6 +22,25 @@ outside these sets. Changing the endpoint price forces the sets at
 those vertices to have size $a$. A successor outside that set then
 has three disjoint sets of forbidden targets, leaving too little
 space for its outdegree.
+
+## Lean statements
+
+[CubicExclusion](DirectCH/CubicExclusion.lean) proves the following
+results in `LeanCH.DirectCapstone.PathPrune.Separation`.
+
+* `root_exists` places a zero of the cubic in $[0.342,0.343]$.
+* `strict_degree` gives the theorem above.
+* `strict_weighted` gives a vertex $i$ with
+  $w(O_i)\le(b-\eta)(\sum_j w_j-w_i)$ for every nonnegative weighting.
+* `strict_cycle` gives a directed cycle of length at most
+  $\lceil n/r\rceil$ in every loopless digraph of order $n>0$
+  and minimum outdegree at least $r>0$ when $r>(b-\eta)(n-1)$.
+
+Each statement uses one $\eta>0$ independent of the graph, order and
+root in the indicated interval. A common value can be taken by
+decreasing the constants. The proof below uses limiting language
+for clarity. The [finite version](#finite-counting-argument-in-lean)
+uses explicit estimates and induction on a natural number.
 
 ## Setting and two consequences of the cubic
 
@@ -219,11 +238,59 @@ $$
 This is impossible. In fact $b+(2+t)a-1=t(t^2+t-1)/(1+t)>0$
 because $t>13/20$.
 
+## Finite counting argument in Lean
+
+[CubicFrame](DirectCH/CubicFrame.lean) specifies a regular graph
+with vertex prices summing to one, each at most $\delta^{16}$,
+and $b-\delta^{16}\le d\le b$, with $0<\delta\le10^{-6}$.
+The proof finds **one** $\delta$ excluding every such graph.
+
+1. [CubicPrice](DirectCH/CubicPrice.lean) uses $\lambda=\delta^6$
+   and $\epsilon=\delta^{10}$. The three integral tests hold with
+   error $\delta$. In fact the perturbed local comparisons in
+   [CubicPriceChoice](DirectCH/CubicPriceChoice.lean) have no error.
+   Optimality at $T_i$ applied to $S\cup T_i$ gives
+   $|B_i(S)\setminus Y_i|\ge(t+\lambda)|S\setminus T_i|$, and
+   $|B_i(S)\cap Y_i|\ge t|S\cap T_i|$. Use
+   $(1-\epsilon)(t+\lambda)\ge t$ on the first part.
+2. [CubicArea](DirectCH/CubicArea.lean) bounds the missing mass
+   from $T_i$ to its exterior by $10\delta^6$ in each row.
+   [CubicTrap](DirectCH/CubicTrap.lean) then gives
+   $|T_i\cap\{s\ge0.121\}|\le\delta$ and
+   $\int_{T_i}|Y_j\cap Z|\,dj\le |T_i\cap Z|+\delta$ for every $Z$.
+3. [CubicPivot](DirectCH/CubicPivot.lean) implements the three
+   forbidden sets with fixed constants. If $h_i\ge0.259$ and
+   $h_j\le0.262$ on $Z$, then $|Y_i\cap Z|\le0.168$.
+4. Write $P_x=\{j:l_j\le x\}$. For $0<x\le10^{-12}$ and
+   $\delta\le x/10^8$, [CubicDemand](DirectCH/CubicDemand.lean)
+   gives $\int s\ge0.134$ and $|P_x|\ge0.01$.
+   On $Z=P_x\cap\{h\le0.262\}$ the third test requires at least
+   $0.169|Z|-\delta$ of incoming $Y$ mass. The first two tests
+   control the exceptional indegrees. For $y\ge10^8 x$ the trapping
+   estimate limits the supply from outside $P_y$ to $(x+\delta)/y$.
+   The pivot limits supply from inside $P_y$ to
+   $0.168|P_y|+1000\delta$. Combining the estimates gives
+   [CubicLevels.gain](DirectCH/CubicLevels.lean),
+   $
+      |P_y|\ \ge\ |P_x|+10^{-5}.
+   $
+5. Starting at a final threshold $10^{-12}$, choose earlier
+   thresholds successively smaller by a factor $10^8$. Induction
+   gives a positive common tolerance for any finite number of steps.
+   With $100001$ steps the last set would have mass greater than one.
+   This accounts for the extremely small improvement obtained here.
+6. [CubicDegree](DirectCH/CubicDegree.lean) first deduces the
+   coefficient $b-\delta^{16}/4$ with the full order $n$. Indeed
+   the old bound $r\le b(n-1)$ makes $1/n\le\delta^{16}$ automatic
+   in any violation. A lexicographic product argument then gives
+   the same coefficient with $n-1$. [CubicWeighted](DirectCH/CubicWeighted.lean)
+   uses independent copies with integer multiplicities and weighted
+   products to obtain the weighted theorem.
+
 ## Scope
 
-The same improvement applies to the weighted fraction with the root
-weight removed. If a nonnegative weighting violates it strictly at
-every vertex, pass to its positive support, normalize, and approximate
+For the weighted implication with the root weight removed, suppose a nonnegative weighting violates it strictly at
+every vertex. Pass to its positive support, normalize, and approximate
 by positive rationals preserving strictness. A singleton cannot
 violate it. Let $c>b-\eta$ be the minimum outgoing fraction there.
 In a lexicographic power use independent product prices. For any word

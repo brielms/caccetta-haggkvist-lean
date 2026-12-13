@@ -378,6 +378,20 @@ import checkpoints.direct_capstone.DirectCH.ChargeMatrix
 import checkpoints.direct_capstone.DirectCH.ChargeCut
 import checkpoints.direct_capstone.DirectCH.ChargeDual
 import checkpoints.direct_capstone.DirectCH.ChargeThree
+import checkpoints.direct_capstone.DirectCH.CubicFrame
+import checkpoints.direct_capstone.DirectCH.CubicPriceForms
+import checkpoints.direct_capstone.DirectCH.CubicPriceChoice
+import checkpoints.direct_capstone.DirectCH.CubicPrice
+import checkpoints.direct_capstone.DirectCH.CubicArea
+import checkpoints.direct_capstone.DirectCH.CubicTrapBase
+import checkpoints.direct_capstone.DirectCH.CubicTrapRow
+import checkpoints.direct_capstone.DirectCH.CubicTrap
+import checkpoints.direct_capstone.DirectCH.CubicPivot
+import checkpoints.direct_capstone.DirectCH.CubicDemand
+import checkpoints.direct_capstone.DirectCH.CubicLevels
+import checkpoints.direct_capstone.DirectCH.CubicDegree
+import checkpoints.direct_capstone.DirectCH.CubicWeighted
+import checkpoints.direct_capstone.DirectCH.CubicExclusion
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -498,6 +512,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    of a path. `PathCubic` uses induction inside each row to give
    an unconditional weighted bound. `PathDegree` proves the exact
    cubic test and the rational threshold `0.342702 · (n - 1)`.
+   `CubicFrame` through `CubicExclusion` rule out approaching the
+   cubic root. They prove a uniform positive improvement in the
+   degree coefficient and the corresponding literal cycle theorem.
    `SquarePrice` proves reciprocal inequalities for opposite pairs.
    `SquarePlan` adds the costs on disjoint distance layers for every
    cutoff. `SquareClose` gives the literal conclusion under a quadratic
@@ -15327,6 +15344,78 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_charge' depends on axioms: [propext,
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_charge
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Separation.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Separation.prices
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Separation.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Separation.area
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Separation.traps' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Separation.traps
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Separation.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Separation.pivot
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Separation.average_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Separation.average_size
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Separation.first_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Separation.first_level
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Separation.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Separation.gain
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Separation.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Separation.exclusion
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Separation.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Separation.root_exists
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Separation.strict_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Separation.strict_degree
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Separation.strict_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Separation.strict_cycle
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Separation.strict_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Separation.strict_weighted
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
