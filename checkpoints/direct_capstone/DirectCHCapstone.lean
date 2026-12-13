@@ -331,6 +331,13 @@ import checkpoints.direct_capstone.DirectCH.RestoreMix
 import checkpoints.direct_capstone.DirectCH.RestorePrices
 import checkpoints.direct_capstone.DirectCH.RestorePeel
 import checkpoints.direct_capstone.DirectCH.RestoreThree
+import checkpoints.direct_capstone.DirectCH.RectangleSupport
+import checkpoints.direct_capstone.DirectCH.RectangleGame
+import checkpoints.direct_capstone.DirectCH.RectangleCover
+import checkpoints.direct_capstone.DirectCH.RectangleThrough
+import checkpoints.direct_capstone.DirectCH.RectangleBalls
+import checkpoints.direct_capstone.DirectCH.RectangleLiteral
+import checkpoints.direct_capstone.DirectCH.RectangleDeletion
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -513,6 +520,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `RestoreMix` through `RestoreThree` balance deletion prices
    by transfers of slack. Pruning finds the largest set of deletions
    satisfying the two aggregate endpoint bounds.
+   `RectangleSupport` through `RectangleDeletion` prove literal CH
+   equivalent to simultaneous prices on all directed rectangles
+   and to the weighted positive ball law on completed graphs.
+   Smaller orders supply the rectangle prices in both directions.
    `RankMidpoint` bounds the two deviations of the missing counts
    between cyclic lists in every graph without a return at the given
    length. `RankLiteral` gives the ceiling bound from upper bounds
@@ -14148,6 +14159,174 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_restoration' depends on axioms: [pro
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_restoration
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.extract
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.total_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.total_gain
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.failed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.failed
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.Pack.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.Pack.blocks
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.follow
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.next_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.next_free
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.transpose_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.transpose_cover
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.restrict_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.restrict_cover
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.singles
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.first
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.below_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.below_iff
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.mem_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.mem_reach
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.reach_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.reach_row
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.avoided' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.avoided
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.Pack.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.Pack.expand
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.of_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.of_expansion
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.Expansion.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.Expansion.row
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.shifted_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.shifted_children
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.skew_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.skew_children
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.outside
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.weighted
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.balls_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.balls_iff
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.all_iff
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_iff_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_iff_rectangles
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_iff_completed_balls' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_iff_completed_balls
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.project
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.expose' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.expose
+
+/--
+info: 'LeanCH.DirectCapstone.Rectify.unit_exposure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Rectify.unit_exposure
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
