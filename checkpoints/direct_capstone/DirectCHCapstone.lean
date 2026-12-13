@@ -461,6 +461,7 @@ import checkpoints.direct_capstone.DirectCH.DuplexDegree
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
+import checkpoints.direct_capstone.DirectCH.TangentInterior
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -17025,3 +17026,63 @@ info: 'LeanCH.DirectCapstone.core_exists_pureT_dual' depends on axioms: [propext
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.core_exists_pureT_dual
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.Pair.perturb_single_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.Pair.perturb_single_neg
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.Pair.no_nonzero_base_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.Pair.no_nonzero_base_zero
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.necessary_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.necessary_interior
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.InverseTestOpen.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.InverseTestOpen.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.CriticalAll.no_interior_boundary_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.CriticalAll.no_interior_boundary_null
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.CriticalAll.no_interior_boundary_null_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.CriticalAll.no_interior_boundary_null_left
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.CriticalAll.no_boundary_superharmonic_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.CriticalAll.no_boundary_superharmonic_above
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.CriticalAll.det_pencil_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.CriticalAll.det_pencil_ne_zero
+
+/--
+info: 'LeanCH.DirectCapstone.Tangent.CriticalAll.no_vertex_deletion_superharmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Tangent.CriticalAll.no_vertex_deletion_superharmonic
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_inverse_symmetry_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_inverse_symmetry_open
