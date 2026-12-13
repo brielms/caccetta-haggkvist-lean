@@ -8,6 +8,10 @@ proves two competing bounds on successive budgets.
 a completed first failure and proves a conditional implication to literal CH.
 Ruling out sustained contraction remains open.
 
+[Simultaneous updates](TransportLimit.md) have an exact limiting
+value. Its square bounds the alternating ratios from above. A two-link
+certificate handles the entire delayed family in the final section.
+
 ## An update from one optimum
 
 Let $A$ be adjacency, $H=\mathrm{Id}+qA-J$, $w>0$ and
