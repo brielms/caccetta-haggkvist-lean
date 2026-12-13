@@ -14,6 +14,8 @@
 
 [Pruning two families of paths](PathPrune.md) gives a weighted inequality for two compatible selections of ordered nonedges. At order $3r$ and constant outdegree $r$, a counterexample would have at least half a unit of total matching shortfall per low-indegree vertex. [PathFirst](DirectCH/PathFirst.lean) connects the open upper bound on the row deficits directly to cutoff three.
 
+[The joint pruning inequality](PathContest.md) retains the excluded arcs and the disjointness of opposite targets at real vertex weights. On a completed prime graph at order eleven, each restriction alone lowers the certified cost from 2,536 to 2,272 against a maximum saving of 2,278. [PathContest](DirectCH/PathContest.lean) gives the corresponding sufficient condition for literal CH at three.
+
 [Two prices on a path](PathCubic.md) prove an unconditional bound at cutoff three. In a 3-free digraph some vertex has outgoing weight at most $0.342702$ times the weight of all other vertices. [PathDegree](DirectCH/PathDegree.lean) gives the corresponding integer cubic test and the literal cycle bound for $r>0.342702(n-1)$, without any indegree hypothesis.
 
 **[Uniform improvement over the cubic](CubicSeparation.md).** For the root $b$ of $2b^3-7b^2+8b-2=0$ in $[0.342,0.343]$, [CubicExclusion](DirectCH/CubicExclusion.lean) proves that some fixed $\eta>0$ gives the literal cycle conclusion for $r>(b-\eta)(n-1)$. It also proves the improved weighted bound. The proof uses two price changes and three disjoint sets of forbidden targets. The improvement is too small to change the displayed six-decimal threshold.

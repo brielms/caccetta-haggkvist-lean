@@ -111,12 +111,13 @@ private lemma center_count (hf : IsQFree D 3)
 /-- A directed mask suffices, provided both orientations of each
 selected pair are present. Opposite corners use its intersection with
 its transpose, and centers use their union. -/
-theorem prune_directed (hf : IsQFree D 3)
+theorem prune_linked (hf : IsQFree D 3)
     (closed : ∀ i j k, D i j → D j k → (i, k) ∈ gaps D → (i, k) ∈ E)
     (sx : X ⊆ E) (sy : Y ⊆ E)
     (sx' : ∀ i j, (i, j) ∈ X → (j, i) ∈ E)
     (sy' : ∀ i j, (i, j) ∈ Y → (j, i) ∈ E) (sep : separate X Y) :
-    ∃ U W, U ⊆ arrows D ∧ W ⊆ arrows D ∧
+    ∃ U W, U ⊆ arrows D \ charge D X ∧ W ⊆ arrows D \ charge D Y ∧
+      separate (second D U) (second D W) ∧
       2 * (arrows D).card + X.card + Y.card + (second D U).card + (second D W).card ≤
         2 * E.card + (charge D X).card + (charge D Y).card + U.card + W.card := by
   let L := turn (arrows D \ charge D X)
@@ -126,9 +127,13 @@ theorem prune_directed (hf : IsQFree D 3)
     rintro ⟨_, _⟩ h
     exact (mem_sdiff.mp (mem_turn.mp (mem_turn.mp h))).1
   have sr : R ⊆ arrows D := sdiff_subset
-  refine ⟨turn L', R', ?_, p.subset_right.trans sr, ?_⟩
+  refine ⟨turn L', R', ?_, p.subset_right, ?_, ?_⟩
   · rintro ⟨_, _⟩ h
-    exact sl (mem_turn.mpr (p.subset_left (mem_turn.mp h)))
+    exact mem_turn.mp (p.subset_left (mem_turn.mp h))
+  · intro i k ik ki
+    obtain ⟨_, j, ij, jk⟩ := mem_second.mp ik
+    obtain ⟨_, l, kl, li⟩ := mem_second.mp ki
+    exact p.no_conflicts (j,i) (mem_turn.mp ij) (k,l) kl ⟨jk, li⟩
   have left : L.card + (charge D X).card = (arrows D).card := by
     rw [show L = turn (arrows D \ charge D X) from rfl, turn_card]
     exact card_sdiff_add_card_eq_card charge_subset
@@ -156,6 +161,17 @@ theorem prune_directed (hf : IsQFree D 3)
   have b := card_sdiff_add_card_eq_card p.subset_right
   rw [turn_card L']
   omega
+
+theorem prune_directed (hf : IsQFree D 3)
+    (closed : ∀ i j k, D i j → D j k → (i, k) ∈ gaps D → (i, k) ∈ E)
+    (sx : X ⊆ E) (sy : Y ⊆ E)
+    (sx' : ∀ i j, (i, j) ∈ X → (j, i) ∈ E)
+    (sy' : ∀ i j, (i, j) ∈ Y → (j, i) ∈ E) (sep : separate X Y) :
+    ∃ U W, U ⊆ arrows D ∧ W ⊆ arrows D ∧
+      2 * (arrows D).card + X.card + Y.card + (second D U).card + (second D W).card ≤
+        2 * E.card + (charge D X).card + (charge D Y).card + U.card + W.card := by
+  obtain ⟨U, W, su, sw, _, bound⟩ := prune_linked hf closed sx sy sx' sy' sep
+  exact ⟨U, W, su.trans sdiff_subset, sw.trans sdiff_subset, bound⟩
 
 /-- The two path costs with any symmetric mask containing all missing
 endpoints of two-step paths. -/

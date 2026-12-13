@@ -396,6 +396,10 @@ import checkpoints.direct_capstone.DirectCH.ShortArcProduct
 import checkpoints.direct_capstone.DirectCH.ShortArcBound
 import checkpoints.direct_capstone.DirectCH.ShortArcThree
 import checkpoints.direct_capstone.DirectCH.ShortArcOriented
+import checkpoints.direct_capstone.DirectCH.PathReply
+import checkpoints.direct_capstone.DirectCH.PathReserve
+import checkpoints.direct_capstone.DirectCH.PathBank
+import checkpoints.direct_capstone.DirectCH.PathContest
 import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
@@ -512,6 +516,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    the graph. `PathLiteral` forces a total shortfall on partial
    cuts, and `PathFirst` reduces cutoff three to covering the
    row deficits in either orientation of a first failure.
+   `PathReply` through `PathContest` retain charge exclusions and
+   disjoint opposite targets for real weights. An extra allowance
+   on an ordered gap is shared across both surviving families.
    `PathTags` allows different prices at the ends and in the middle
    of a path. `PathCubic` uses induction inside each row to give
    an unconditional weighted bound. `PathDegree` proves the exact
@@ -15514,6 +15521,54 @@ info: 'LeanCH.DirectCapstone.ShortArc.strict_half' depends on axioms: [propext, 
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.ShortArc.strict_half
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.prune_linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.prune_linked
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Copies.reserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Copies.reserved
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.reserve_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.reserve_bound
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Paid.backed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Paid.backed
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Backed.wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Backed.wins
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Wins.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Wins.small
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.force_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.force_reply
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_path_contest' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_path_contest
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
