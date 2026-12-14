@@ -494,6 +494,7 @@ import checkpoints.direct_capstone.DirectCH.SquareMargins
 import checkpoints.direct_capstone.DirectCH.SquareExit
 import checkpoints.direct_capstone.DirectCH.PotentialFlow
 import checkpoints.direct_capstone.DirectCH.PotentialTen
+import checkpoints.direct_capstone.DirectCH.RazborovIncidence
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -661,6 +662,8 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    on any number of blocks using the square roots of the dual weights.
    `PotentialTen` separates the four-state arc dual from stationary
    measures on a maximal 3-free graph.
+   `RazborovIncidence` refutes the universal negative-cycle premise
+   using the exact cycle sum from `CH3Capstone`.
    `ShortArcProduct` through `ShortArcOriented` transfer the coefficient
    to the number of outgoing arcs on digons or triangles in arbitrary
    loopless digraphs. The sharp incidence inequality is equivalent
@@ -18440,3 +18443,51 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_block_scores' depends on axioms: [pr
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_block_scores
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.razborov_twoPath_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.razborov_twoPath_identity
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.razborov_cycle_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.razborov_cycle_identity
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.pair_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.pair_margin
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Incidence.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Incidence.free
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Incidence.complete' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Incidence.complete
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Incidence.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Incidence.degree
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Incidence.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Incidence.zero
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.not_universal_negative_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.not_universal_negative_cycle

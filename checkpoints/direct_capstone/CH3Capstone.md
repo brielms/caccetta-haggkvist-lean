@@ -58,9 +58,59 @@ Let `HasRazborovForbidden D` denote the presence of at least one of Razborov's t
 * [`hasPiece4_of_oneVertex_inSplit`](DirectCH/CH3Capstone.lean), [`piece4_spawns_two_inSplits`](DirectCH/CH3Capstone.lean), [`not_pendants_of_shortReturnComplete_not_tc_of_no_piece4`](DirectCH/CH3Capstone.lean), and [`ch3_of_shortReturnComplete_not_tc_of_no_piece4`](DirectCH/CH3Capstone.lean): reduces every `1-vertex in-split` to `HasPiece4 D` (spawning two fresh `1-vertex in-splits` inside `O_1`), reducing the 1-subgraph Razborov collapse to refuting `HasPiece4 D`.
 * **Unconditional Single-Forbidden-Subgraph Razborov Theorem (`¬TC` alone closes `CH(3)`):** [`common_witness_in_inN`](DirectCH/CH3Capstone.lean), [`dominates_cycle_of_two_hits_adj`](DirectCH/CH3Capstone.lean), [`dominated_by_cycle_of_two_hits_adj`](DirectCH/CH3Capstone.lean), [`exists_z_of_oneVertex_inSplit`](DirectCH/CH3Capstone.lean), [`no_piece4_of_local_free`](DirectCH/CH3Capstone.lean), [`not_pendants_of_shortReturnComplete_not_tc`](DirectCH/CH3Capstone.lean), [`ch3_of_shortReturnComplete_not_tc`](DirectCH/CH3Capstone.lean), [`literal_CH3_of_shortReturnComplete_not_tc`](DirectCH/CH3Capstone.lean), and [`exists_tc_of_least3`](DirectCH/CH3Capstone.lean) refute `HasPiece4 D` unconditionally for all finite `n`, proving that every finite maximal 3-free `¬TC` digraph avoids BOTH `Out-Pendant` and `In-Pendant` and satisfies full literal `CH(3)`, and forcing every `LeastLiteralCHCounterexample 3 r n` to contain an induced `Twisted Circle`.
 
-## 8. Tip-top `CH(3)` open goals: modularly prime extreme-point `LeastSharpWeightedCH3` & weighted Razborov negative-cycle target
+## 8. The prime extreme-point problem for CH(3)
 
 * **Upgraded unweighted anatomy bundle:** [`order_pinched_q3_of_least3`](DirectCH/CH3Capstone.lean), [`exists_transitiveTriangle_of_least3`](DirectCH/CH3Capstone.lean), and [`anatomy_q3_of_least3`](DirectCH/CH3Capstone.lean) package the tight order pinch ($3r - 1 \le n \le 3r$, $r \ge 9$, $n \ge 26$), strong connectivity of BOTH `O.adjTrim` (`r`-out-regular) and `O.adj` (`ShortReturnComplete`), `TC`, directed 4-cycle, transitive triangle, independent triple, and strict low-indegree vertex in one theorem.
 * **`C_{3L+1}(1..L)` sharp real-weighted lifting engine:** [`sharpWeighted_ch3_of_circBlowup`](DirectCH/CH3Capstone.lean), [`sharpWeighted_ch3_of_not_hasRazborovForbidden`](DirectCH/CH3Capstone.lean), [`sharpWeighted_ch3_of_shortReturnComplete_not_tc`](DirectCH/CH3Capstone.lean), [`sharpWeighted_ch3_of_fourFree`](DirectCH/CH3Capstone.lean), [`weighted_sqrt_sullivan2_exact_identity`](DirectCH/CH3Capstone.lean), and [`sharpWeighted_ch3_of_no_transitiveTriangle`](DirectCH/CH3Capstone.lean) lift Razborov's theorem, the 1-subgraph `¬TC` theorem, 4-free `CH(3)`, and triangle-free `CH(3)` to the sharp real-weighted inequality $\exists v,\, 3\,w(O_v) + w_v \le \sum_u w_u$.
 * **Modularly prime extreme-point target (`LeastSharpWeightedCH3`):** [`literal_CH3_of_no_leastSharpWeighted3`](DirectCH/CH3Capstone.lean) proves full literal `CaccettaHaggkvistFixedQ 3` is 100% equivalent to refuting `LeastSharpWeightedCH3 n` (maximal 3-free `ShortReturnComplete`, $w > 0$, $\sum w = 1$, uniform margin $\lambda > 1$, extreme-point non-degeneracy via maximizing $\sum w_v^2$). Its pre-proved anatomy bundle [`LeastSharpWeightedCH3.anatomy_summary`](DirectCH/CH3Capstone.lean) exposes **100% modular primeness** ([`no_nontrivial_module`](DirectCH/CH3Capstone.lean) — ZERO modules of size $2 \le |M| < n$, hence [`no_twins`](DirectCH/CH3Capstone.lean)), **at least $n - 1$ exact tight rows** $3\,w(O_v) + w_v = \lambda$ ([`tight_card_ge_n_sub_one`](DirectCH/CH3Capstone.lean)), strong connectivity ([`stronglyConnected`](DirectCH/CH3Capstone.lean)), induced `Twisted Circle` ([`exists_tc`](DirectCH/CH3Capstone.lean)), directed 4-cycle ([`exists_fourCycle`](DirectCH/CH3Capstone.lean)), transitive triangle ([`exists_transitiveTriangle`](DirectCH/CH3Capstone.lean)), and strict non-Eulerianity ([`exists_inLoad_lt_outLoad`](DirectCH/CH3Capstone.lean)).
-* **Weighted zero-forbidden-subgraph Razborov cycle target:** [`exact_razborov_twoPath_bound_weighted`](DirectCH/CH3Capstone.lean) and [`literal_CH3_of_razborov_neg_cycle`](DirectCH/CH3Capstone.lean) wire the exact 2-path excess `razTwoPathW` directly to literal `CaccettaHaggkvistFixedQ 3`.
+* **The universal negative-cycle premise is false.** See [RazborovIncidence](DirectCH/RazborovIncidence.lean) and the identity below. The implication `literal_CH3_of_razborov_neg_cycle` remains correct.
+
+## 9. Exact cycle sum and an unweighted maximal obstruction
+
+[CH3Capstone](DirectCH/CH3Capstone.lean) proves `razborov_twoPath_identity`
+for all real weights, including signed weights. The five Boolean variables
+in the original comparison give equality in every admissible configuration.
+For $u\to v\to z$ the identity is
+$$
+  R(u,v,z)+w_v-w_u
+   = w(O_u)+w(O_v)+w(O_z)-W+\Phi(u,v)-\Phi(v,z),
+$$
+where $R$ denotes `razTwoPathW` and $\Phi$ denotes `razPhiW`.
+Both differences telescope. Thus `razborov_cycle_identity` gives, for
+any directed closed walk $c$ of positive length,
+$$
+  \boxed{\sum_i R(c_i,c_{i+1},c_{i+2})
+                  =\sum_i (3w(O_{c_i})-W).}
+$$
+In particular, the sign for unit weights depends only on the average
+outdegree along the walk.
+
+Take $s$ points and all their two-element subsets as another class.
+Direct a pair toward each of its members, and each point toward every
+pair missing it. There are no edges inside either class. The graph is
+oriented and bipartite. For distinct points $p,q$, a pair containing $q$
+and missing $p$ gives a two-step path from $p$ to $q$. For distinct pairs
+$S,T$, a point of $S\setminus T$ gives a path from $S$ to $T$.
+Hence the graph is maximal 3-free for $s\ge3$.
+
+Every closed walk alternates between outdegrees $\binom{s-1}{2}$ and
+$2$. With $n=s+\binom{s}{2}$, the total score per two steps is
+$$
+       3\left(\binom{s-1}{2}+2\right)-2n = (s-2)(s-9)/2 .
+$$
+For $s=9$, the graph has 45 vertices and every cycle scores exactly
+zero. Lean verifies 3-freeness, maximality, both degrees and the
+universal quantifier over closed walks. `not_universal_negative_cycle`
+refutes exactly the unweighted hypothesis in `literal_CH3_of_razborov_neg_cycle`.
+The graph has minimum outdegree two, so it does not violate CH(3).
+
+The same construction gives strictly positive scores at $s=10$.
+For a smaller weighted example take four points of weight one and
+their four **singletons** of weight six, with the same incidence rule.
+The alternating out-loads are 18 and one. The total weight is 28,
+giving score one per two steps. [Exact checks](check_razborov_incidence.py)
+evaluate the original two-path expression directly in all three examples.
+
+Replacing a vertex by an independent set would not by itself verify the
+maximality hypothesis. Two clones of one vertex have no directed two-step
+path between them in a blowup of an oriented graph.

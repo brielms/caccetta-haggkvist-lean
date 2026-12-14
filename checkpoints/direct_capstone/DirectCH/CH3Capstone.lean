@@ -5035,17 +5035,13 @@ def razTwoPathW {V : Type*} [Fintype V] [DecidableEq V]
     + (∑ x ∈ (outN D u ∩ outN D v) \ (outN D z ∪ inN D z), w x))
   - (if D u z then w u else 0)
 
-/-- **Weighted Zero-Forbidden-Subgraph Exact Razborov 2-Path Bound:**
-    For EVERY 3-free digraph `D`, EVERY nonnegative weight `w : Fin n → ℝ`, and EVERY 2-path
-    `u → v → z`,
-    `(outLoad u + outLoad v + outLoad z - ∑ w) + (razPhiW u v - razPhiW v z)
-      ≤ razTwoPathW D w u v z + (w u - w v)`. -/
-theorem exact_razborov_twoPath_bound_weighted {n : ℕ}
+/-- The pointwise comparison is an equality. It also holds for signed weights. -/
+theorem razborov_twoPath_identity {n : ℕ}
     {D : Fin n → Fin n → Prop} [DecidableRel D] (hfree : IsQFree D 3)
-    {w : Fin n → ℝ} (hw : ∀ x : Fin n, 0 ≤ w x)
+    {w : Fin n → ℝ}
     {u v z : Fin n} (huv : D u v) (hvz : D v z) :
     (outLoad D w u + outLoad D w v + outLoad D w z - ∑ x : Fin n, w x) +
-      (razPhiW D w u v - razPhiW D w v z) ≤
+      (razPhiW D w u v - razPhiW D w v z) =
       razTwoPathW D w u v z + (w v - w u) := by
   let ind (S : Finset (Fin n)) (x : Fin n) : ℝ := if x ∈ S then w x else 0
   let L (x : Fin n) : ℝ :=
@@ -5108,7 +5104,7 @@ theorem exact_razborov_twoPath_bound_weighted {n : ℕ}
       (if bu then (1 : ℤ) else 0) + (if bv then 1 else 0) + (if bz then 1 else 0) +
       (if bvi && !bu then 1 else 0) - 2 * (if bu && bv then 1 else 0) -
       (if bv && bz then 1 else 0) - (if bzi && !bv then 1 else 0) +
-      (if bu && bzi then 1 else 0) ≤
+      (if bu && bzi then 1 else 0) =
       1 + (if bu && (!bv && !bvi) && bz then (1 : ℤ) else 0)
         - (if (!bv && !bvi) && !(bu || bz) then 1 else 0)
         - (if ((!bv && !bvi) && !bu) && bzi then 1 else 0)
@@ -5117,7 +5113,7 @@ theorem exact_razborov_twoPath_bound_weighted {n : ℕ}
         - (if (bu && bv) && !(bz || bzi) then 1 else 0) := by
     intro bu bv bvi bz bzi h1 h2 h3
     cases bu <;> cases bv <;> cases bvi <;> cases bz <;> cases bzi <;> simp_all
-  have hpt : ∀ x : Fin n, x ≠ u → x ≠ v → x ≠ z → L x ≤ R x := by
+  have hpt : ∀ x : Fin n, x ≠ u → x ≠ v → x ≠ z → L x = R x := by
     intro x hxu hxv _hxz
     let bu : Bool := decide (D u x)
     let bv : Bool := decide (D v x)
@@ -5133,7 +5129,7 @@ theorem exact_razborov_twoPath_bound_weighted {n : ℕ}
     have hZ : (((if bu then (1 : ℤ) else 0) + (if bv then 1 else 0) + (if bz then 1 else 0) +
         (if bvi && !bu then 1 else 0) - 2 * (if bu && bv then 1 else 0) -
         (if bv && bz then 1 else 0) - (if bzi && !bv then 1 else 0) +
-        (if bu && bzi then 1 else 0)) : ℝ) ≤
+        (if bu && bzi then 1 else 0)) : ℝ) =
         ((1 + (if bu && (!bv && !bvi) && bz then (1 : ℤ) else 0)
           - (if (!bv && !bvi) && !(bu || bz) then 1 else 0)
           - (if ((!bv && !bvi) && !bu) && bzi then 1 else 0)
@@ -5168,7 +5164,7 @@ theorem exact_razborov_twoPath_bound_weighted {n : ℕ}
         not_false_eq_true, true_and, Int.cast_ite, Int.cast_one,
         Int.cast_zero, add_mul, sub_mul, one_mul, hite]
     rw [hL_eq, hR_eq]
-    exact mul_le_mul_of_nonneg_right hZ (hw x)
+    rw [hZ]
   let T : Finset (Fin n) := {u, v, z}
   have h1 : u ∉ ({v, z} : Finset (Fin n)) := by simp [hne_uv, hne_uz]
   have h2 : v ∉ ({z} : Finset (Fin n)) := by simp [hne_vz]
@@ -5178,8 +5174,8 @@ theorem exact_razborov_twoPath_bound_weighted {n : ℕ}
   have hT_R : ∑ x ∈ T, R x = w u + w v + (if D u z then 0 else w z) := by
     simp only [T, Finset.sum_insert h1, Finset.sum_insert h2, Finset.sum_singleton, hRu, hRv, hRz]
     ring
-  have hcompl : ∑ x ∈ Tᶜ, L x ≤ ∑ x ∈ Tᶜ, R x := by
-    refine Finset.sum_le_sum fun x hx => ?_
+  have hcompl : ∑ x ∈ Tᶜ, L x = ∑ x ∈ Tᶜ, R x := by
+    refine Finset.sum_congr rfl fun x hx => ?_
     have hnotT : x ∉ T := Finset.mem_compl.mp hx
     simp only [T, Finset.mem_insert, Finset.mem_singleton, not_or] at hnotT
     exact hpt x hnotT.1 hnotT.2.1 hnotT.2.2
@@ -5192,11 +5188,37 @@ theorem exact_razborov_twoPath_bound_weighted {n : ℕ}
   rw [hT_R] at hR_split
   split_ifs at hL_split hR_split ⊢ <;> linarith
 
-/-- **Single-Leaf Weighted Razborov Cycle Closure (`∃ cycle c, ∑ razTwoPathW < 0 ⇒ CH(3)`):**
-    Directly exposes the zero-forbidden-subgraph negative-mean-cycle target on `razTwoPathW`:
-    if every maximal 3-free digraph admits a directed cycle `c : Fin l → Fin n` with
-    `∑ i, razTwoPathW D (fun _ => 1) (c i) (c (i + 1)) (c (i + 2)) < 0`, then full literal
-    `CaccettaHaggkvistFixedQ 3` holds! -/
+/-- One-sided version with the original nonnegative weight hypothesis. -/
+theorem exact_razborov_twoPath_bound_weighted {n : ℕ}
+    {D : Fin n → Fin n → Prop} [DecidableRel D] (hfree : IsQFree D 3)
+    {w : Fin n → ℝ} (_hw : ∀ x : Fin n, 0 ≤ w x)
+    {u v z : Fin n} (huv : D u v) (hvz : D v z) :
+    (outLoad D w u + outLoad D w v + outLoad D w z - ∑ x : Fin n, w x) +
+      (razPhiW D w u v - razPhiW D w v z) ≤
+      razTwoPathW D w u v z + (w v - w u) :=
+  (razborov_twoPath_identity hfree (w := w) huv hvz).le
+
+/-- On a closed walk the total Razborov score depends only on the out-loads. -/
+theorem razborov_cycle_identity {n : ℕ}
+    {D : Fin n → Fin n → Prop} [DecidableRel D] (free : IsQFree D 3)
+    (w : Fin n → ℝ) {l : ℕ} [NeZero l] (c : Fin l → Fin n)
+    (arc : ∀ i, D (c i) (c (i + 1))) :
+    (∑ i, razTwoPathW D w (c i) (c (i + 1)) (c (i + 2))) =
+      ∑ i, (3 * outLoad D w (c i) - ∑ x, w x) := by
+  have step (i : Fin l) := razborov_twoPath_identity free (w := w) (arc i) (arc (i+1))
+  have two (i : Fin l) : i + 1 + 1 = i + 2 := by ext; simp [Fin.val_add, Nat.add_assoc]
+  simp only [two] at step
+  have sum := congrArg (fun f : Fin l → ℝ => ∑ i, f i) (funext step)
+  have a := Equiv.sum_comp (Equiv.addRight (1 : Fin l)) (fun i => outLoad D w (c i))
+  have b := Equiv.sum_comp (Equiv.addRight (2 : Fin l)) (fun i => outLoad D w (c i))
+  have p := Equiv.sum_comp (Equiv.addRight (1 : Fin l)) (fun i => razPhiW D w (c i) (c (i + 1)))
+  have q := Equiv.sum_comp (Equiv.addRight (1 : Fin l)) (fun i => w (c i))
+  simp only [Equiv.coe_addRight, two] at a b p q
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum] at sum ⊢
+  linarith only [a,b,p,q,sum]
+
+/-- The implication is retained for compatibility. The universal hypothesis
+is refuted in `RazborovIncidence`. -/
 theorem literal_CH3_of_razborov_neg_cycle
     (hcyc : ∀ n : ℕ, 0 < n → ∀ (D : Fin n → Fin n → Prop) [DecidableRel D],
       IsQFree D 3 → ShortReturnComplete D 3 → (∀ v, 0 < (outN D v).card) →
@@ -5208,45 +5230,12 @@ theorem literal_CH3_of_razborov_neg_cycle
   have hpos : ∀ v : Fin n, 0 < (outN O.adj v).card := fun v => by
     have := O.hdeg v; omega
   obtain ⟨l, hl, c, harc, hneg⟩ := hcyc n O.hn O.adj O.hfree O.hcomplete hpos
-  have hstep : ∀ i : Fin l,
-      (outLoad O.adj (fun _ => (1 : ℝ)) (c i) +
-       outLoad O.adj (fun _ => (1 : ℝ)) (c (i + 1)) +
-       outLoad O.adj (fun _ => (1 : ℝ)) (c (i + 2)) - (n : ℝ)) +
-      (razPhiW O.adj (fun _ => (1 : ℝ)) (c i) (c (i + 1)) -
-       razPhiW O.adj (fun _ => (1 : ℝ)) (c (i + 1)) (c (i + 2))) ≤
-      razTwoPathW O.adj (fun _ => (1 : ℝ)) (c i) (c (i + 1)) (c (i + 2)) := fun i => by
-    have h1 := harc i
-    have h2 := harc (i + 1)
-    rw [show i + 1 + 1 = i + 2 by ext; simp [Fin.val_add, Nat.add_assoc]] at h2
-    have hb := exact_razborov_twoPath_bound_weighted O.hfree (w := fun _ => (1 : ℝ))
-      (fun _ => zero_le_one) h1 h2
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one,
-      sub_self, add_zero] at hb
-    exact hb
-  have hsum_le := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => hstep i
-  have hshift : ∀ f : Fin l → ℝ, ∑ i : Fin l, f (i + 1) = ∑ i : Fin l, f i := fun f =>
-    Equiv.sum_comp (Equiv.addRight (1 : Fin l)) f
-  have hshift2 : ∀ f : Fin l → ℝ, ∑ i : Fin l, f (i + 2) = ∑ i : Fin l, f i := fun f =>
-    Equiv.sum_comp (Equiv.addRight (2 : Fin l)) f
-  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
-    Fintype.card_fin, nsmul_eq_mul] at hsum_le
-  have hs1 := hshift (fun i => outLoad O.adj (fun _ => (1 : ℝ)) (c i))
-  have hs2 := hshift2 (fun i => outLoad O.adj (fun _ => (1 : ℝ)) (c i))
-  have hs3 : ∑ i : Fin l, razPhiW O.adj (fun _ => (1 : ℝ)) (c (i + 1)) (c (i + 2)) =
-      ∑ i : Fin l, razPhiW O.adj (fun _ => (1 : ℝ)) (c i) (c (i + 1)) := by
-    convert hshift (fun i => razPhiW O.adj (fun _ => (1 : ℝ)) (c i) (c (i + 1))) using 2 with i
-    rw [show i + 1 + 1 = i + 2 by ext; simp [Fin.val_add, Nat.add_assoc]]
-  rw [hs1, hs2, hs3] at hsum_le
-  have hdeg_ge : (l : ℝ) * (n : ℝ) ≤ 3 * ∑ i : Fin l, outLoad O.adj (fun _ => (1 : ℝ)) (c i) := by
-    rw [Finset.mul_sum]
-    calc (l : ℝ) * (n : ℝ) = ∑ _i : Fin l, (n : ℝ) := by simp
-      _ ≤ ∑ i : Fin l, 3 * outLoad O.adj (fun _ => (1 : ℝ)) (c i) :=
-        Finset.sum_le_sum fun i _ => by
-          unfold outLoad
-          simp only [Finset.sum_const, nsmul_eq_mul, mul_one]
-          have h1 := O.hdeg (c i); have h2 := O.hnq
-          exact_mod_cast (by omega : n ≤ 3 * (outN O.adj (c i)).card)
-  linarith
+  rw [razborov_cycle_identity O.hfree _ c harc] at hneg
+  refine hneg.not_ge (Finset.sum_nonneg fun i _ => sub_nonneg.mpr ?_)
+  simp only [outLoad, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+  have hd := O.hdeg (c i)
+  have hnr := O.hnq
+  exact_mod_cast (show n ≤ 3 * (outN O.adj (c i)).card by omega)
 
 end
 
