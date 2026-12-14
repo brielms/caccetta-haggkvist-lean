@@ -486,6 +486,7 @@ import checkpoints.direct_capstone.DirectCH.EchoMixed
 import checkpoints.direct_capstone.DirectCH.EchoBalance
 import checkpoints.direct_capstone.DirectCH.EchoFirst
 import checkpoints.direct_capstone.DirectCH.EchoLiteral
+import checkpoints.direct_capstone.DirectCH.PriceCore
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -17768,3 +17769,75 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_split_prices' depends on axioms: [pr
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_split_prices
+
+/--
+info: 'LeanCH.DirectCapstone.PriceCore.ec_layerCake_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PriceCore.ec_layerCake_credit
+
+/--
+info: 'LeanCH.DirectCapstone.PriceCore.ec_credit_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PriceCore.ec_credit_global
+
+/--
+info: 'LeanCH.DirectCapstone.PriceCore.both_quote_gt_one_forces_ce' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PriceCore.both_quote_gt_one_forces_ce
+
+/--
+info: 'LeanCH.DirectCapstone.PriceCore.cheapCore_fourFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PriceCore.cheapCore_fourFree
+
+/--
+info: 'LeanCH.DirectCapstone.PriceCore.cheapCore_threeFold_seymour' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PriceCore.cheapCore_threeFold_seymour
+
+/--
+info: 'LeanCH.DirectCapstone.PriceCore.cheap_twoStep_disjoint_backHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PriceCore.cheap_twoStep_disjoint_backHigh
+
+/--
+info: 'LeanCH.DirectCapstone.PriceCore.weighted_snc_threeFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PriceCore.weighted_snc_threeFree
+
+/--
+info: 'LeanCH.DirectCapstone.PriceCore.weighted_CH3_of_eulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PriceCore.weighted_CH3_of_eulerian
+
+/--
+info: 'LeanCH.DirectCapstone.PriceCore.literal_CH3_of_eulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PriceCore.literal_CH3_of_eulerian
+
+/--
+info: 'LeanCH.DirectCapstone.PriceCore.weighted_CH3_of_equitable_twoBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PriceCore.weighted_CH3_of_equitable_twoBlock
+
+/--
+info: 'LeanCH.DirectCapstone.PriceCore.harmonic_laws_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PriceCore.harmonic_laws_exist
+
+/--
+info: 'LeanCH.DirectCapstone.PriceCore.literal_CH3_of_harmonic_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PriceCore.literal_CH3_of_harmonic_split
