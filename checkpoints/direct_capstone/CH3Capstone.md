@@ -1,0 +1,34 @@
+# Unified `CH(q = 3)` Capstone: Minimal Anatomy, `SNC` Tail, Razborov Theorem 3.1, Universal Cycle Identity, and the `Psi2Arc` / 4-State Automaton Dual Leaf
+
+**Full `CH(3)` remains open.** [CH3Capstone](DirectCH/CH3Capstone.lean) collects a fast, self-contained `q = 3` closure hub targeting literal `CaccettaHaggkvistFixedQ 3` directly, uniting `CH3SmallR`, `MultiResidualBCCT`, Razborov's forbidden-subgraph theorem (`arXiv:1107.2247`, Theorem 3.1), the universal 3-free cycle identity, and the single-arc / 4-state automaton dual leaf.
+
+## 1. Minimal `CH(3)` counterexample anatomy and `SNC`-deletion tail
+
+* [`literal_CH3_of_no_least3`](DirectCH/CH3Capstone.lean) reduces full literal `CaccettaHaggkvistFixedQ 3` to refuting `LeastLiteralCHCounterexample 3 r n` with $r \ge 9$ and $n \ge 25$.
+* [`literal_CH3_of_fourFree`](DirectCH/CH3Capstone.lean) and [`exists_fourCycle_of_least3`](DirectCH/CH3Capstone.lean) close every 4-free digraph directly from `MultiResidualBCCT` ($k = 3$), forcing a directed 4-cycle in every minimal `CH(3)` counterexample.
+* [`snc_deletion_tail_bound`](DirectCH/CH3Capstone.lean) proves weighted `SNC`-deletion stochastic dominance: in every 3-free digraph $(D, w)$ ($w > 0$) with $w(O_v) \ge d W$ for all $v$, the low-indegree set
+  $$S_t := \{v : w(I_v) \le (1 - 2d) W + t\}$$
+  satisfies $w(S_t) > t$ whenever $S_t \neq V$. Specialized to a minimal counterexample, [`low_indegree_tail_card`](DirectCH/CH3Capstone.lean) yields $|S_k| \ge k + 1$ for every $k$ with $S_k \neq V$, and [`exists_inDeg_lt_r_of_least3`](DirectCH/CH3Capstone.lean) forces a vertex with $|I_v| < r \le |O_v|$.
+
+## 2. Exact universal 2-path and cycle `CH(3)` identity
+
+For every arc $u \to v$, define the single-arc functional
+$$\psi_2(u, v) := 2\, w(O_u \cap O_v) - w\bigl(I_v \setminus (O_u \cup \{u\})\bigr).$$
+With zero forbidden subgraphs, [`universal_twoPath_ch3_identity`](DirectCH/CH3Capstone.lean) proves the exact pointwise identity on every 2-path $u \to v \to z$ of a 3-free digraph:
+$$\bigl(w(O_u) + w(O_v) + w(O_z) - W\bigr) + \bigl(w(O_u \cap O_v) - w(O_v \cap O_z)\bigr) = \psi_2(u, v) - w_u + w(O_u \cap Z_v \cap O_z) - w\bigl(Z_v \setminus (O_u \cup O_z)\bigr).$$
+Summing around any directed cycle $c : \mathrm{Fin}\, l \to V$ ($l \ge 1$) cancels the telescoping term identically ([`universal_cycle_ch3_identity`](DirectCH/CH3Capstone.lean)).
+
+## 3. Unconditional Razborov Theorem 3.1 inside `CH(q = 3)`
+
+Let `HasRazborovForbidden D` denote the presence of at least one of Razborov's three 4-vertex induced subgraphs (`Twisted Circle`, `In-Pendant`, `Out-Pendant`, `arXiv:1107.2247`, Fig. 1). Using critical arcs $u \to v$ minimizing $|O_u \cap O_v|$ and an exact integer indicator sum over all $x \in \mathrm{Fin}\, n$ (zero density rescaling; $L(u) + L(v) + L(w) = 0 + 2 + 1 = 3$ and $L(x) \le 1$ outside $\{u, v, w\}$):
+
+* [`exists_razborov_forbidden_of_least3`](DirectCH/CH3Capstone.lean): every `LeastLiteralCHCounterexample 3 r n` must contain an induced `Twisted Circle`, `In-Pendant`, or `Out-Pendant`.
+* [`ch3_of_not_hasRazborovForbidden`](DirectCH/CH3Capstone.lean) and [`literal_CH3_of_razborov_forbidden_free`](DirectCH/CH3Capstone.lean): full literal `CH(3)` holds for every 3-free digraph avoiding all three induced subgraphs.
+
+## 4. Single-leaf `CH(q = 3)` closure: `Psi2Arc` and the 4-state automaton dual
+
+* [`literal_CH3_of_psi2Arc_unweighted`](DirectCH/CH3Capstone.lean): via the lexicographic blowup $C_4[H]$ on $\mathrm{Fin}\, 4 \times \mathrm{Fin}\, n$, full literal `CaccettaHaggkvistFixedQ 3` reduces to the single unweighted arc statement `Psi2ArcUnweighted`:
+  $$\exists (u \to v) \in A(D),\qquad 2\,|O_u \cap O_v| \;\le\; |I_v \setminus (O_u \cup \{u\})|.$$
+* [`psi2Arc_of_automatonDual`](DirectCH/CH3Capstone.lean) and [`literal_CH3_of_automatonDual`](DirectCH/CH3Capstone.lean): full literal `CaccettaHaggkvistFixedQ 3` reduces directly to the 3-free 4-state automaton dual `Psi2AutomatonDual`: there exists a nonzero nonnegative arc measure $\mu$ on $A(D)$ such that for every vertex $x$,
+  $$2\,\mu(I_x \to I_x) \;\le\; \mu(O_x \to O_x) + \mu(Z_x \to O_x).$$
+* **Proved frontier of the leaf:** [`psi2Arc_of_eulerian`](DirectCH/CH3Capstone.lean) closes every weighted-Eulerian 3-free digraph (`argmin (w(O_u) + w u)` + weighted `SNC` in $D[O_u]$), [`psi2Arc_of_sink_in_outN`](DirectCH/CH3Capstone.lean) closes every digraph with a sink in some $O_u$, and [`psi1Arc_unconditional`](DirectCH/CH3Capstone.lean) proves the exact factor-1 bound $w(O_u \cap O_v) \le w(I_v \setminus (O_u \cup \{u\}))$ unconditionally for every oriented graph via $\sum_{u \to v} w_u w_v \psi_1 = -\vec{K}_{2,1,w} \le 0$.

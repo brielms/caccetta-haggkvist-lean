@@ -1,0 +1,1815 @@
+import checkpoints.direct_capstone.DirectCH.CH3SmallR
+import checkpoints.direct_capstone.DirectCH.MultiResidualBCCT
+
+/-! # `CH3Capstone` — Unified `CH(q = 3)` Capstone: Minimal Anatomy, `SNC` Tail, Razborov Theorem 3.1, Universal Cycle Identity, and `Psi2Arc` / Automaton-Dual Single-Leaf Closure
+
+Directly targets `CaccettaHaggkvistFixedQ 3` (literal Caccetta–Häggkvist at cutoff `q = 3`)
+with zero `sorry`, zero `native_decide`, and standard axioms `[propext, Classical.choice, Quot.sound]`:
+
+1. **Minimal `CH(3)` Counterexample Extraction & Anatomy:**
+   - `literal_CH3_of_no_least3`: refuting `LeastLiteralCHCounterexample 3 r n` (with `9 ≤ r`,
+     `25 ≤ n` from `CH3SmallR`) closes full literal `CaccettaHaggkvistFixedQ 3`.
+   - `literal_CH3_of_fourFree` & `LeastLiteralCHCounterexample.exists_fourCycle`: every `CH(3)`
+     counterexample contains a directed 4-cycle (direct from `MultiResidualBCCT` `k = 3`).
+   - `weighted_snc_threeFree_direct`, `snc_deletion_tail_bound`, &
+     `LeastLiteralCHCounterexample.low_indegree_tail_card`: unconditional weighted `SNC`-deletion
+     stochastic dominance (`t < w(S_t)` whenever `S_t ≠ V`), forcing
+     `k + 1 ≤ |{v : |I_v| + 2 * r ≤ n + k - 1}|` for every `k < r` (and strict non-Eulerianity
+     `∃ v, |I_v| < |O_v|` at `k = 0`).
+
+2. **Exact Universal 2-Path & Cycle `CH(3)` Identity (`universal_twoPath_ch3_identity`,
+   `universal_cycle_ch3_identity`):**
+   For every 3-free digraph `D`, every weight `w : V → ℝ`, and every directed cycle
+   `c : Fin l → V` (`l ≥ 1`):
+   `∑ i, (3 * outLoad D w (c i) - W) = ∑ i, (psi2Weight D w (c i) (c (i+1)) - w (c i)
+     + w(O_{c_i} ∩ Z_{c_{i+1}} ∩ O_{c_{i+2}}) - w(Z_{c_{i+1}} \ (O_{c_i} ∪ O_{c_{i+2}})))`.
+
+3. **Unconditional Razborov Theorem 3.1 (`arXiv:1107.2247`) Inside the `CH(3)` Capstone:**
+   - `LeastLiteralCHCounterexample.exists_razborov_forbidden`: every minimal `CH(3)` counterexample
+     must contain an induced `Twisted Circle`, `In-Pendant`, or `Out-Pendant` (exact integer
+     proof via critical arcs `argmin_{v ∈ O_u} |O_u ∩ O_v|` with zero density rescaling!).
+   - `literal_CH3_of_razborov_forbidden_free`: full literal `CH(3)` for every 3-free digraph
+     avoiding those three 4-vertex induced subgraphs.
+
+4. **Sharpest Single-Leaf `CH(q = 3)` Closure Target (`Psi2Arc` & `Psi2AutomatonDual`):**
+   - `literal_CH3_of_psi2Arc_unweighted`: 4-line `C_4[H]` blowup proving that unweighted
+     `∃ u → v, 2 * |O_u ∩ O_v| ≤ |I_v \ (O_u ∪ {u})|` on all 3-free digraphs implies full
+     literal `CaccettaHaggkvistFixedQ 3`.
+   - `psi2Arc_of_automatonDual` & `literal_CH3_of_automatonDual`: direct sufficiency of the
+     3-free 4-state automaton dual `2 * μ(I_x → I_x) ≤ μ(O_x → O_x) + μ(Z_x → O_x)` for all `x`,
+     closing full literal `CaccettaHaggkvistFixedQ 3`.
+   - Proved frontier of the leaf: `psi2Arc_of_eulerian` (all weighted-Eulerian 3-free digraphs),
+     `psi2Arc_of_sink_in_outN` (whenever some `O_u` has a sink), and `psi1Arc_unconditional`
+     (exact factor-1 bound `∃ u → v, w(O_u ∩ O_v) ≤ w(I_v \ (O_u ∪ {u}))` for all oriented graphs).
+-/
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace LeanCH.DirectCapstone.CH3Capstone
+
+open scoped BigOperators
+open Finset
+
+noncomputable section
+
+/-! ### Part 1: Minimal `CH(3)` Extraction, 4-Cycle Existence, & `SNC`-Deletion Tail Bound -/
+
+/-- Weighted in-neighborhood load `∑_{u ∈ inN D v} w u`. -/
+def inLoadW {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (v : V) : ℝ :=
+  ∑ u ∈ inN D v, w u
+
+/-- Non-neighborhood of `v` in `D`: `{x | x ≠ v ∧ ¬ D v x ∧ ¬ D x v}`. -/
+def nonN {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (v : V) : Finset V :=
+  Finset.univ.filter (fun x => x ≠ v ∧ ¬ D v x ∧ ¬ D x v)
+
+lemma mem_nonN {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} [DecidableRel D] {v x : V} :
+    x ∈ nonN D v ↔ x ≠ v ∧ ¬ D v x ∧ ¬ D x v := by
+  simp [nonN]
+
+/-- Pairwise non-adjacency predicate `x ≠ y ∧ ¬ D x y ∧ ¬ D y x`. -/
+def NonAdj {V : Type*} (D : V → V → Prop) (x y : V) : Prop :=
+  x ≠ y ∧ ¬ D x y ∧ ¬ D y x
+
+lemma NonAdj.symm {V : Type*} {D : V → V → Prop} {x y : V} (h : NonAdj D x y) :
+    NonAdj D y x :=
+  ⟨h.1.symm, h.2.2, h.2.1⟩
+
+/-- **Minimal `CH(3)` Counterexample Extraction:**
+    Refuting `LeastLiteralCHCounterexample 3 r n` (for `9 ≤ r`, `25 ≤ n`) proves full
+    literal `CaccettaHaggkvistFixedQ 3`. -/
+theorem literal_CH3_of_no_least3
+    (hno : ∀ r n : ℕ, 9 ≤ r → 25 ≤ n → ¬ Nonempty (LeastLiteralCHCounterexample 3 r n)) :
+    CaccettaHaggkvistFixedQ 3 := by
+  classical
+  by_contra hnot
+  let badOrder : ℕ → Prop := fun n =>
+    ∃ r : ℕ, ∃ G : CH.Digraph,
+      0 < n ∧ 0 < r ∧ n ≤ 3 * r ∧ CH.Loopless G n ∧ CH.MinOutdegreeAtLeast G n r ∧
+      ¬ CH.HasDirectedCycleAtMost G n 3
+  have hex : ∃ n, badOrder n := by
+    unfold CaccettaHaggkvistFixedQ at hnot
+    push Not at hnot
+    obtain ⟨n, r, G, hn, hr, hnr, hloop, hmin, hnocyc⟩ := hnot
+    exact ⟨n, r, G, hn, hr, hnr, hloop, hmin, hnocyc⟩
+  let n : ℕ := Nat.find hex
+  have hn_spec : badOrder n := Nat.find_spec hex
+  have hn_min : ∀ m < n, ¬ badOrder m := fun m hm => Nat.find_min hex hm
+  obtain ⟨r, G, hn, hr, hnr, hloop, hmin, hnocyc⟩ := hn_spec
+  have hgt2r : 2 * r < n := by
+    by_contra hle
+    have hle2 : n ≤ 2 * r := by omega
+    have hcyc2 := ch_q_le_two hn hr hloop hmin hle2
+    have hceil : CH.ceilDiv n r ≤ 3 := by
+      dsimp [CH.ceilDiv]
+      have hmul_eq : 4 * r = 3 * r + r := by ring
+      have hlt : n + r - 1 < 4 * r := by omega
+      have hdiv_lt : (n + r - 1) / r < 4 := Nat.div_lt_of_lt_mul (by rwa [Nat.mul_comm])
+      omega
+    rcases hcyc2 with ⟨verts, hcyc, hlen⟩
+    exact hnocyc ⟨verts, hcyc, hlen.trans hceil⟩
+  have hf0 : IsQFree (chAdj G n) 3 := ch_noCycle_to_isQFree hloop hnocyc
+  have hdeg0 : ∀ v : Fin n, r ≤ (outN (chAdj G n) v).card := ch_minOutdeg_to_finset_card hmin
+  let trimOut : Fin n → Finset (Fin n) :=
+    fun v => Classical.choose (Finset.exists_subset_card_eq (hdeg0 v))
+  have htrim_spec : ∀ v : Fin n, trimOut v ⊆ outN (chAdj G n) v ∧ (trimOut v).card = r :=
+    fun v => Classical.choose_spec (Finset.exists_subset_card_eq (hdeg0 v))
+  let adjTrim : Fin n → Fin n → Prop := fun u v => v ∈ trimOut u
+  have hsub0 : ∀ u v, adjTrim u v → chAdj G n u v :=
+    fun u v h => mem_outN.mp ((htrim_spec u).1 h)
+  have hfTrim : IsQFree adjTrim 3 := isQFree_mono hsub0 hf0
+  have hreg_trim : ∀ v : Fin n, (outN adjTrim v).card = r := by
+    intro v
+    have heq : outN adjTrim v = trimOut v := by ext u; simp [outN, adjTrim]
+    rw [heq]; exact (htrim_spec v).2
+  obtain ⟨adj, hsub, hfree, hcomplete⟩ := exists_shortReturnComplete adjTrim hfTrim
+  have hdeg : ∀ v : Fin n, r ≤ (outN adj v).card := by
+    intro v
+    rw [← hreg_trim v]
+    exact Finset.card_le_card fun u hu => mem_outN.mpr (hsub v u (mem_outN.mp hu))
+  have hindep : HasIndepTriple adj := by
+    by_contra hnot_tri
+    have hsum1 : 0 < ∑ _ : Fin n, (1 : ℕ) := by simpa using hn
+    obtain ⟨i, _, hi⟩ :=
+      oneSided_integer_of_not_indepTriple (le_rfl : 3 ≤ 3) adj hfree hnot_tri (fun _ => 1) hsum1
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_one] at hi
+    have hqmul := Nat.mul_le_mul_left 3 (hdeg i)
+    omega
+  have hchild_fwd : ∀ (E : Fin n → Fin n → Prop) [DecidableRel E], IsQFree E 3 →
+      ∀ S : Finset (Fin n), S.Nonempty → S.card < n →
+        ∃ x ∈ S, 3 * (outN E x ∩ S).card < S.card := by
+    intro E _ hfE S hSne hSlt
+    by_contra hbad
+    push Not at hbad
+    let m : ℕ := S.card
+    have hm_pos : 0 < m := Finset.card_pos.mpr hSne
+    obtain ⟨x0, hx0S, hx0min⟩ :=
+      Finset.exists_min_image S (fun x => (outN E x ∩ S).card) hSne
+    let r' : ℕ := (outN E x0 ∩ S).card
+    have hmr' : m ≤ 3 * r' := hbad x0 hx0S
+    have hr'_pos : 0 < r' := by
+      by_contra hz
+      have h0 : r' = 0 := by omega
+      rw [h0, Nat.mul_zero] at hmr'
+      omega
+    let e : Fin m ≃ {x : Fin n // x ∈ S} := (Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
+    let E' : Fin m → Fin m → Prop := fun a b => E (e a).1 (e b).1
+    have hfE' : IsQFree E' 3 := by
+      simpa [E'] using isQFree_transport e.symm (isQFree_subtype hfE (· ∈ S))
+    let G' : CH.Digraph := fun a b =>
+      if ha : a < m then if hb : b < m then decide (E' ⟨a, ha⟩ ⟨b, hb⟩) else false else false
+    obtain ⟨hloop', hnocyc'⟩ := noDirectedCycle_of_isQFree (by omega : 1 ≤ 3) E' hfE'
+    have hmin' : CH.MinOutdegreeAtLeast G' m r' := by
+      intro v hv
+      let a : Fin m := ⟨v, hv⟩
+      have hcard_eq : (outN E' a).card = (outN E (e a).1 ∩ S).card := by
+        have himg : (outN E' a).image (fun b : Fin m => (e b).1) = outN E (e a).1 ∩ S := by
+          ext y
+          simp only [Finset.mem_image, mem_outN, Finset.mem_inter]
+          constructor
+          · rintro ⟨b, hab, rfl⟩; exact ⟨hab, (e b).2⟩
+          · rintro ⟨hay, hyS⟩
+            exact ⟨e.symm ⟨y, hyS⟩, by simpa [E'] using hay, by simp⟩
+        rw [← himg, Finset.card_image_of_injective _ (fun b1 b2 h => e.injective (Subtype.ext h))]
+      have hge : r' ≤ (outN E' a).card := by rw [hcard_eq]; exact hx0min (e a).1 (e a).2
+      obtain ⟨T', hT'sub, hT'card⟩ := Finset.exists_subset_card_eq hge
+      refine ⟨T'.toList.map Fin.val, ?_, ?_, ?_⟩
+      · rw [List.length_map, Finset.length_toList, hT'card]
+      · exact (Finset.nodup_toList T').map Fin.val_injective
+      · intro w hw
+        obtain ⟨b, hb, rfl⟩ := List.mem_map.mp hw
+        have hb' : b ∈ outN E' a := hT'sub (Finset.mem_toList.mp hb)
+        refine ⟨b.isLt, ?_⟩
+        simp only [G', hv, b.isLt, ↓reduceDIte, decide_eq_true_eq]
+        exact mem_outN.mp hb'
+    exact hn_min m hSlt ⟨r', G', hm_pos, hr'_pos, hmr', hloop', hmin', hnocyc'⟩
+  have hchild_rev : ∀ (E : Fin n → Fin n → Prop) [DecidableRel E], IsQFree E 3 →
+      ∀ S : Finset (Fin n), S.Nonempty → S.card < n →
+        ∃ x ∈ S, 3 * (inN E x ∩ S).card < S.card := by
+    intro E _ hfE S hSne hSlt
+    obtain ⟨x, hxS, hlt⟩ := hchild_fwd (revAdj E) (isQFree_revAdj hfE) S hSne hSlt
+    have heq : outN (revAdj E) x = inN E x := by ext y; simp [mem_outN, mem_inN, revAdj]
+    rw [heq] at hlt
+    exact ⟨x, hxS, hlt⟩
+  let O : LeastLiteralCHCounterexample 3 r n := {
+    hq := le_rfl
+    hr := hr
+    hn := hn
+    hnq := hnr
+    hn_gt := hgt2r
+    adjTrim := adjTrim
+    decTrim := inferInstance
+    adj := adj
+    decAdj := inferInstance
+    hsub := hsub
+    hfree := hfree
+    hcomplete := hcomplete
+    hreg_trim := hreg_trim
+    hdeg := hdeg
+    hindep := hindep
+    hchild_fwd := hchild_fwd
+    hchild_rev := hchild_rev
+  }
+  have ⟨hr9, hn25⟩ := O.r_ge_nine_q3
+  exact hno r n hr9 hn25 ⟨O⟩
+
+/-- **Unconditional 4-Free `CH(3)`** (direct 1-line corollary of `MultiResidualBCCT` `k = 3`). -/
+theorem literal_CH3_of_fourFree {n r : ℕ} {G : CH.Digraph}
+    (hn : 0 < n) (_hr : 0 < r) (hnr : n ≤ 3 * r)
+    (_hloop : CH.Loopless G n) (hmin : CH.MinOutdegreeAtLeast G n r)
+    (hfour : IsQFree (chAdj G n) 4) :
+    CH.HasDirectedCycleAtMost G n 3 := by
+  exfalso
+  have hdeg : ∀ v : Fin n, r ≤ (outImage (chAdj G n) {v}).card := by
+    intro v
+    rw [outImage_singleton_eq_outN]
+    exact ch_minOutdeg_to_finset_card hmin v
+  have hord := order_ge_of_twoKSubTwoFree (k := 3) (by decide) hn hfour hdeg
+  omega
+
+/-- Every `LeastLiteralCHCounterexample 3 r n` must contain a directed 4-cycle. -/
+theorem exists_fourCycle_of_least3 {r n : ℕ} (O : LeastLiteralCHCounterexample 3 r n) :
+    ∃ a b c d : Fin n, O.adj a b ∧ O.adj b c ∧ O.adj c d ∧ O.adj d a := by
+  by_contra hno4
+  have hfour : IsQFree O.adj 4 := by
+    intro l hl1 hl4 v hw
+    by_cases hl3 : l ≤ 3
+    · exact O.hfree l hl1 hl3 v hw
+    · have hl_eq : l = 4 := by omega
+      subst hl_eq
+      rcases hw with ⟨b, hab, c, hbc, d, hcd, a', hda, ha'⟩
+      rw [ha'] at hda
+      exact hno4 ⟨v, b, c, d, hab, hbc, hcd, hda⟩
+  have hdeg : ∀ v : Fin n, r ≤ (outImage O.adj {v}).card := by
+    intro v
+    rw [outImage_singleton_eq_outN]
+    exact O.hdeg v
+  have hord := order_ge_of_twoKSubTwoFree (k := 3) (by decide) O.hn hfour hdeg
+  have := O.hnq
+  omega
+
+/-- Weighted `SNC` bound (`2 * outLoad + inLoad + w v ≤ ∑ w`) on any 3-free digraph on `Fin m`,
+    proved directly from `MultiResidualBCCT` (`k = 2`). -/
+theorem weighted_snc_threeFree_direct {m : ℕ} (hm : 1 ≤ m)
+    {D : Fin m → Fin m → Prop} [DecidableRel D] (free : IsQFree D 3)
+    (w : Fin m → ℝ) (hw : ∀ x, 0 ≤ w x) :
+    ∃ v : Fin m, 2 * outLoad D w v + inLoadW D w v + w v ≤ ∑ x : Fin m, w x := by
+  have free2 : IsQFree D (2 * 2 - 2) := fun l hl1 hl2 v hw' => free l hl1 (by omega) v hw'
+  obtain ⟨v, hv⟩ := kFoldSeymour_realWeighted_of_twoKSubTwoFree (k := 2) le_rfl hm free2 w hw
+  let R := reachLe D 2 v
+  let I := inN D v
+  have hR_not_v : v ∉ R := by
+    intro hmem
+    simp only [R, reachLe, mem_filter, mem_univ, true_and] at hmem
+    obtain ⟨l, hl1, hl2, hwalk⟩ := hmem
+    exact free l hl1 (by omega) v hwalk
+  have hI_not_v : v ∉ I := by
+    intro hmem
+    exact free 1 le_rfl (by omega) v ⟨v, mem_inN.mp hmem, rfl⟩
+  have hRI_disj : Disjoint R I := by
+    rw [Finset.disjoint_left]
+    intro u huR huI
+    simp only [R, reachLe, mem_filter, mem_univ, true_and] at huR
+    obtain ⟨l, hl1, hl2, hwalk⟩ := huR
+    exact free (l + 1) (by omega) (by omega) v (hasWalk_trans hwalk ⟨v, mem_inN.mp huI, rfl⟩)
+  have hdisj_v : Disjoint (R ∪ I) {v} := by
+    rw [Finset.disjoint_singleton_right, mem_union]
+    exact not_or.mpr ⟨hR_not_v, hI_not_v⟩
+  have hsum : ∑ x ∈ (R ∪ I) ∪ {v}, w x = reachLeLoad D 2 w v + inLoadW D w v + w v := by
+    rw [sum_union hdisj_v, sum_union hRI_disj, sum_singleton]
+    rfl
+  have hle := sum_le_sum_of_subset_of_nonneg (subset_univ ((R ∪ I) ∪ {v})) (fun x _ _ => hw x)
+  rw [hsum] at hle
+  refine ⟨v, ?_⟩
+  norm_num at hv
+  linarith
+
+/-- **4-Line Global `SNC`-Deletion Stochastic Dominance / Tail Bound:**
+    In every 3-free digraph `(D, w)` (`w > 0`) with `∀ v, d * W ≤ w(O_v)` (where `W = ∑ w`),
+    for every threshold `t ∈ ℝ`, letting `S_t := {v | w(I_v) ≤ (1 - 2 * d) * W + t}`,
+    whenever `S_t ≠ univ` we have the strict mass lower bound `t < ∑_{v ∈ S_t} w v`. -/
+theorem snc_deletion_tail_bound {m : ℕ}
+    {D : Fin m → Fin m → Prop} [DecidableRel D] (free : IsQFree D 3)
+    {w : Fin m → ℝ} (hw : ∀ x, 0 < w x) {d t : ℝ}
+    (hdeg : ∀ v : Fin m, d * (∑ x : Fin m, w x) ≤ outLoad D w v) :
+    let W := ∑ x : Fin m, w x
+    let S := Finset.univ.filter (fun v : Fin m => inLoadW D w v ≤ (1 - 2 * d) * W + t)
+    S ≠ Finset.univ → t < ∑ v ∈ S, w v := by
+  intro W S hne
+  have hcompl_ne : Sᶜ.Nonempty := by
+    by_contra hemp
+    rw [Finset.not_nonempty_iff_eq_empty, Finset.compl_eq_empty_iff] at hemp
+    exact hne hemp
+  let e : Fin Sᶜ.card ≃ {x : Fin m // x ∈ Sᶜ} :=
+    (Fintype.equivFinOfCardEq (Fintype.card_coe Sᶜ)).symm
+  let D' : Fin Sᶜ.card → Fin Sᶜ.card → Prop := fun a b => D (e a).1 (e b).1
+  have hfree' : IsQFree D' 3 := by
+    simpa [D'] using isQFree_transport e.symm (isQFree_subtype free (· ∈ Sᶜ))
+  let w' : Fin Sᶜ.card → ℝ := fun a => w (e a).1
+  have hw'_pos : ∀ a, 0 < w' a := fun a => hw (e a).1
+  obtain ⟨a, ha⟩ := weighted_snc_threeFree_direct hcompl_ne.card_pos hfree' w'
+    (fun a => (hw'_pos a).le)
+  let v : Fin m := (e a).1
+  have hv_mem : v ∈ Sᶜ := (e a).2
+  have hv_notS : v ∉ S := Finset.mem_compl.mp hv_mem
+  have hv_in_gt : (1 - 2 * d) * W + t < inLoadW D w v := by
+    have : ¬ inLoadW D w v ≤ (1 - 2 * d) * W + t := fun h =>
+      hv_notS (Finset.mem_filter.mpr ⟨Finset.mem_univ v, h⟩)
+    linarith
+  have hsum_compl : ∑ b : Fin Sᶜ.card, w' b = ∑ x ∈ Sᶜ, w x := by
+    rw [← Finset.sum_attach Sᶜ w]
+    exact Equiv.sum_comp e (fun x : {y : Fin m // y ∈ Sᶜ} => w x.1)
+  have hout_eq : outLoad D' w' a = ∑ u ∈ outN D v ∩ Sᶜ, w u := by
+    unfold outLoad
+    have hbij : ∑ b ∈ outN D' a, w' b = ∑ u ∈ (outN D' a).image (fun b => (e b).1), w u := by
+      rw [Finset.sum_image (fun b1 _ b2 _ h => e.injective (Subtype.ext h))]
+    rw [hbij]
+    congr 1
+    ext u
+    simp only [Finset.mem_image, mem_outN, Finset.mem_inter]
+    constructor
+    · rintro ⟨b, hab, rfl⟩; exact ⟨hab, (e b).2⟩
+    · rintro ⟨hvu, hu⟩; exact ⟨e.symm ⟨u, hu⟩, by simpa [D', v] using hvu, by simp⟩
+  have hin_eq : inLoadW D' w' a = ∑ u ∈ inN D v ∩ Sᶜ, w u := by
+    unfold inLoadW
+    have hbij : ∑ b ∈ inN D' a, w' b = ∑ u ∈ (inN D' a).image (fun b => (e b).1), w u := by
+      rw [Finset.sum_image (fun b1 _ b2 _ h => e.injective (Subtype.ext h))]
+    rw [hbij]
+    congr 1
+    ext u
+    simp only [Finset.mem_image, mem_inN, Finset.mem_inter]
+    constructor
+    · rintro ⟨b, hab, rfl⟩; exact ⟨hab, (e b).2⟩
+    · rintro ⟨huv, hu⟩; exact ⟨e.symm ⟨u, hu⟩, by simpa [D', v] using huv, by simp⟩
+  -- Since `outN D v` and `inN D v` are disjoint, `(outN D v ∩ S) ⊔ (inN D v ∩ S) ⊆ S`!
+  have hO_split : outLoad D w v = (∑ u ∈ outN D v ∩ Sᶜ, w u) + (∑ u ∈ outN D v ∩ S, w u) := by
+    unfold outLoad
+    have hdisj : Disjoint (outN D v ∩ Sᶜ) (outN D v ∩ S) :=
+      Finset.disjoint_left.mpr fun u h1 h2 =>
+        Finset.mem_compl.mp (Finset.mem_inter.mp h1).2 (Finset.mem_inter.mp h2).2
+    rw [← Finset.sum_union hdisj]
+    congr 1; ext u; simp [Finset.mem_compl]; tauto
+  have hI_split : inLoadW D w v = (∑ u ∈ inN D v ∩ Sᶜ, w u) + (∑ u ∈ inN D v ∩ S, w u) := by
+    unfold inLoadW
+    have hdisj : Disjoint (inN D v ∩ Sᶜ) (inN D v ∩ S) :=
+      Finset.disjoint_left.mpr fun u h1 h2 =>
+        Finset.mem_compl.mp (Finset.mem_inter.mp h1).2 (Finset.mem_inter.mp h2).2
+    rw [← Finset.sum_union hdisj]
+    congr 1; ext u; simp [Finset.mem_compl]; tauto
+  have hOI_disj : Disjoint (outN D v ∩ S) (inN D v ∩ S) := by
+    rw [Finset.disjoint_left]
+    intro u hu1 hu2
+    exact isQFree_asym (by decide) free
+      (mem_outN.mp (Finset.mem_inter.mp hu1).1) (mem_inN.mp (Finset.mem_inter.mp hu2).1)
+  have hOI_sub : (outN D v ∩ S) ∪ (inN D v ∩ S) ⊆ S :=
+    Finset.union_subset Finset.inter_subset_right Finset.inter_subset_right
+  have hOI_sum : (∑ u ∈ outN D v ∩ S, w u) + (∑ u ∈ inN D v ∩ S, w u) ≤ ∑ u ∈ S, w u := by
+    rw [← Finset.sum_union hOI_disj]
+    exact Finset.sum_le_sum_of_subset_of_nonneg hOI_sub (fun x _ _ => (hw x).le)
+  have hO_inS_le : ∑ u ∈ outN D v ∩ S, w u ≤ ∑ u ∈ S, w u :=
+    Finset.sum_le_sum_of_subset_of_nonneg Finset.inter_subset_right (fun x _ _ => (hw x).le)
+  have hW_split : (∑ u ∈ S, w u) + (∑ u ∈ Sᶜ, w u) = W := Finset.sum_add_sum_compl S w
+  have hdeg_v : d * W ≤ outLoad D w v := hdeg v
+  have hwa : 0 < w' a := hw'_pos a
+  rw [hout_eq, hin_eq, hsum_compl] at ha
+  linarith
+
+/-- **Unconditional Cardinality Low-Indegree Tail on Every Minimal `CH(3)` Counterexample:**
+    For every `k : ℕ`, if the set `S_k := {v | (inN O.adj v).card + 2 * r ≤ n + k}` is not all
+    of `Fin n`, then `k + 1 ≤ S_k.card`. In particular (`k = 0`), every `CH(3)` counterexample
+    is strictly non-Eulerian (`∃ v, (inN O.adj v).card < (outN O.adj v).card`). -/
+theorem low_indegree_tail_card {r n : ℕ} (O : LeastLiteralCHCounterexample 3 r n) (k : ℕ) :
+    let S := Finset.univ.filter (fun v : Fin n => (inN O.adj v).card + 2 * r ≤ n + k)
+    S ≠ Finset.univ → k + 1 ≤ S.card := by
+  intro S hne
+  have htail := snc_deletion_tail_bound O.hfree (w := fun _ => (1 : ℝ)) (fun _ => one_pos)
+    (d := (r : ℝ) / (n : ℝ)) (t := (k : ℝ)) (fun v => by
+      have hn_pos : (0 : ℝ) < n := by exact_mod_cast O.hn
+      simp only [outLoad, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+        mul_one, div_mul_cancel₀ _ hn_pos.ne']
+      exact_mod_cast O.hdeg v)
+  have hS_eq : Finset.univ.filter (fun v : Fin n =>
+      inLoadW O.adj (fun _ => (1 : ℝ)) v ≤
+        (1 - 2 * ((r : ℝ) / (n : ℝ))) * (∑ _ : Fin n, (1 : ℝ)) + (k : ℝ)) = S := by
+    ext v
+    have hn_pos : (0 : ℝ) < n := by exact_mod_cast O.hn
+    simp only [S, inLoadW, Finset.mem_filter, Finset.mem_univ, true_and, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+    have hsimp : (1 - 2 * ((r : ℝ) / (n : ℝ))) * (n : ℝ) + (k : ℝ) =
+        (n : ℝ) - 2 * (r : ℝ) + (k : ℝ) := by
+      field_simp [hn_pos.ne']
+    rw [hsimp]
+    constructor <;> intro h
+    · exact_mod_cast (show ((inN O.adj v).card : ℝ) + 2 * (r : ℝ) ≤ (n : ℝ) + (k : ℝ) by linarith)
+    · have h' : ((inN O.adj v).card : ℝ) + 2 * (r : ℝ) ≤ (n : ℝ) + (k : ℝ) := by exact_mod_cast h
+      linarith
+  dsimp only at htail
+  rw [hS_eq] at htail
+  have hlt := htail hne
+  simp only [Finset.sum_const, nsmul_eq_mul, mul_one] at hlt
+  have hlt_nat : k < S.card := by exact_mod_cast hlt
+  omega
+
+/-- Direct 3-line proof that every `LeastLiteralCHCounterexample 3 r n` is strictly non-Eulerian:
+    some vertex satisfies `(inN O.adj v).card < r ≤ (outN O.adj v).card`. -/
+theorem exists_inDeg_lt_r_of_least3 {r n : ℕ} (O : LeastLiteralCHCounterexample 3 r n) :
+    ∃ v : Fin n, (inN O.adj v).card < r := by
+  obtain ⟨x, hx⟩ := weighted_snc_threeFree_direct O.hn O.hfree (fun _ => (1 : ℝ))
+    (fun _ => zero_le_one)
+  simp only [outLoad, inLoadW, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+    nsmul_eq_mul, mul_one] at hx
+  have hx_nat : 2 * (outN O.adj x).card + (inN O.adj x).card + 1 ≤ n := by exact_mod_cast hx
+  have hox : r ≤ (outN O.adj x).card := O.hdeg x
+  have hnr := O.hnq
+  exact ⟨x, by omega⟩
+
+/-! ### Part 2: Exact Universal 2-Path & Cycle `CH(3)` Identity -/
+
+/-- The single-arc quantity `ψ₂(u, v) = 2 * w(O_u ∩ O_v) - w(I_v \ (O_u ∪ {u}))`. -/
+def psi2Weight {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (u v : V) : ℝ :=
+  2 * (∑ x ∈ outN D u ∩ outN D v, w x) - ∑ x ∈ inN D v \ (outN D u ∪ {u}), w x
+
+/-- Equivalent expansion `ψ₂(u, v) = 2 * w(O_u ∩ O_v) + w(O_u ∩ I_v) + w u - w(I_v)` for `u → v`. -/
+lemma psi2Weight_eq_expanded {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} [DecidableRel D] (hf : IsQFree D 3) (w : V → ℝ)
+    {u v : V} (huv : D u v) :
+    psi2Weight D w u v =
+      2 * (∑ x ∈ outN D u ∩ outN D v, w x) + (∑ x ∈ outN D u ∩ inN D v, w x) + w u -
+        inLoadW D w v := by
+  unfold psi2Weight inLoadW
+  have hsub : (outN D u ∩ inN D v) ∪ {u} ⊆ inN D v := by
+    intro x hx
+    rcases Finset.mem_union.mp hx with hx1 | hx2
+    · exact (Finset.mem_inter.mp hx1).2
+    · rw [Finset.mem_singleton.mp hx2]; exact mem_inN.mpr huv
+  have hdisj : Disjoint (outN D u ∩ inN D v) {u} := by
+    rw [Finset.disjoint_singleton_right]
+    intro hu
+    exact isQFree_irrefl (by decide) hf u (mem_outN.mp (Finset.mem_inter.mp hu).1)
+  have hsdiff_eq : inN D v \ (outN D u ∪ {u}) = inN D v \ ((outN D u ∩ inN D v) ∪ {u}) := by
+    ext x
+    simp only [Finset.mem_sdiff, Finset.mem_union, Finset.mem_inter, Finset.mem_singleton]
+    tauto
+  rw [hsdiff_eq, Finset.sum_sdiff_eq_sub hsub, Finset.sum_union hdisj, Finset.sum_singleton]
+  ring
+
+/-- **Exact Universal 2-Path `CH(3)` Identity** (zero forbidden subgraphs, arbitrary 3-free `D`,
+    arbitrary `w : V → ℝ`, arbitrary 2-path `u → v → z`):
+    `(w(O_u) + w(O_v) + w(O_z) - W) + (w(O_u ∩ O_v) - w(O_v ∩ O_z)) =
+      ψ₂(u, v) - w u + w(O_u ∩ Z_v ∩ O_z) - w(Z_v \ (O_u ∪ O_z))`. -/
+theorem universal_twoPath_ch3_identity {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} [DecidableRel D] (hf : IsQFree D 3) (w : V → ℝ)
+    {u v z : V} (huv : D u v) (hvz : D v z) :
+    (outLoad D w u + outLoad D w v + outLoad D w z - ∑ x : V, w x) +
+      ((∑ x ∈ outN D u ∩ outN D v, w x) - (∑ x ∈ outN D v ∩ outN D z, w x)) =
+      psi2Weight D w u v - w u +
+        (∑ x ∈ outN D u ∩ nonN D v ∩ outN D z, w x) -
+        (∑ x ∈ nonN D v \ (outN D u ∪ outN D z), w x) := by
+  rw [psi2Weight_eq_expanded hf w huv]
+  -- Pointwise indicator identity over every `x : V`!
+  have hind : ∀ S : Finset V, ∑ x ∈ S, w x = ∑ x : V, if x ∈ S then w x else 0 := fun S => by
+    rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
+  unfold outLoad inLoadW
+  simp_rw [hind]
+  have hcombine : ∀ (f g : V → ℝ), (∑ x : V, f x) + (∑ x : V, g x) = ∑ x : V, (f x + g x) :=
+    fun f g => (Finset.sum_add_distrib).symm
+  have hsub_sum : ∀ (f g : V → ℝ), (∑ x : V, f x) - (∑ x : V, g x) = ∑ x : V, (f x - g x) :=
+    fun f g => by rw [Finset.sum_sub_distrib]
+  have hmul_sum : ∀ (c : ℝ) (f : V → ℝ), c * (∑ x : V, f x) = ∑ x : V, (c * f x) :=
+    fun c f => Finset.mul_sum _ _ _
+  have hw_u : w u = ∑ x : V, if x = u then w x else 0 := by simp
+  have hwu_cancel : ∀ a b : ℝ, a + b - b = a := fun _ _ => by ring
+  rw [show (2 * ∑ x : V, if x ∈ outN D u ∩ outN D v then w x else 0) +
+      (∑ x : V, if x ∈ outN D u ∩ inN D v then w x else 0) + w u -
+      (∑ x : V, if x ∈ inN D v then w x else 0) - w u =
+      (2 * ∑ x : V, if x ∈ outN D u ∩ outN D v then w x else 0) +
+      (∑ x : V, if x ∈ outN D u ∩ inN D v then w x else 0) -
+      (∑ x : V, if x ∈ inN D v then w x else 0) by ring]
+  simp only [hcombine, hsub_sum, hmul_sum]
+  refine Finset.sum_congr rfl fun x _ => ?_
+  have hnot_both : ¬ (D v x ∧ D x v) := fun h => isQFree_asym (by decide) hf h.1 h.2
+  have hno_c3 : ¬ (D x v ∧ D z x) := fun h =>
+    hf 3 (by decide) le_rfl v ⟨z, hvz, ⟨x, h.2, ⟨v, h.1, rfl⟩⟩⟩
+  have hnot_v_v : ¬ D v v := isQFree_irrefl (by decide) hf v
+  have hnot_z_v : ¬ D z v := fun h => isQFree_asym (by decide) hf hvz h
+  simp only [mem_outN, mem_inN, mem_nonN, Finset.mem_inter, Finset.mem_sdiff, Finset.mem_union]
+  by_cases hxv : x = v
+  · subst hxv
+    simp [huv, hnot_v_v, hnot_z_v]
+  · by_cases hvx : D v x
+    · have hnvx : ¬ D x v := fun h => hnot_both ⟨hvx, h⟩
+      by_cases hux : D u x <;> by_cases hzx : D z x <;> simp [hxv, hvx, hnvx, hux, hzx] <;> ring
+    · by_cases hxv_arc : D x v
+      · have hnzx : ¬ D z x := fun h => hno_c3 ⟨hxv_arc, h⟩
+        by_cases hux : D u x <;> simp [hxv, hvx, hxv_arc, hnzx, hux]
+      · by_cases hux : D u x <;> by_cases hzx : D z x <;>
+          simp [hxv, hvx, hxv_arc, hux, hzx]
+
+lemma fin_add_one_add_one {l : ℕ} [NeZero l] (i : Fin l) :
+    i + 1 + 1 = i + 2 := by
+  apply Fin.ext
+  have h1 : (1 : Fin l).val = 1 % l := Fin.val_one' l
+  have h2 : (2 : Fin l).val = 2 % l := rfl
+  simp only [Fin.val_add, h1, h2]
+  by_cases hl : l = 1
+  · subst hl; simp
+  · have h1lt : 1 < l := by have := NeZero.pos l; omega
+    rw [Nat.mod_eq_of_lt h1lt, Nat.mod_add_mod, Nat.add_assoc,
+      show (1 : ℕ) + 1 = 2 from rfl, Nat.add_mod, Nat.mod_eq_of_lt i.isLt]
+
+/-- **Exact Universal Cycle `CH(3)` Identity:**
+    For every 3-free digraph `D`, every weight `w : V → ℝ`, and every directed cycle
+    `c : Fin l → V` (`l ≥ 1`, `∀ i, D (c i) (c (i + 1))`), summing `universal_twoPath_ch3_identity`
+    cancels the telescoping `O_u ∩ O_v` term identically. -/
+theorem universal_cycle_ch3_identity {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} [DecidableRel D] (hf : IsQFree D 3) (w : V → ℝ)
+    {l : ℕ} [NeZero l] (c : Fin l → V) (hc : ∀ i : Fin l, D (c i) (c (i + 1))) :
+    ∑ i : Fin l, (3 * outLoad D w (c i) - ∑ x : V, w x) =
+      ∑ i : Fin l,
+        (psi2Weight D w (c i) (c (i + 1)) - w (c i) +
+          (∑ x ∈ outN D (c i) ∩ nonN D (c (i + 1)) ∩ outN D (c (i + 2)), w x) -
+          (∑ x ∈ nonN D (c (i + 1)) \ (outN D (c i) ∪ outN D (c (i + 2))), w x)) := by
+  have hshift : ∀ f : Fin l → ℝ, ∑ i : Fin l, f (i + 1) = ∑ i : Fin l, f i := fun f =>
+    Equiv.sum_comp (Equiv.addRight (1 : Fin l)) f
+  have hshift2 : ∀ f : Fin l → ℝ, ∑ i : Fin l, f (i + 2) = ∑ i : Fin l, f i := fun f =>
+    Equiv.sum_comp (Equiv.addRight (2 : Fin l)) f
+  have hstep : ∀ i : Fin l,
+      (outLoad D w (c i) + outLoad D w (c (i + 1)) + outLoad D w (c (i + 2)) - ∑ x : V, w x) +
+        ((∑ x ∈ outN D (c i) ∩ outN D (c (i + 1)), w x) -
+          (∑ x ∈ outN D (c (i + 1)) ∩ outN D (c (i + 2)), w x)) =
+      psi2Weight D w (c i) (c (i + 1)) - w (c i) +
+        (∑ x ∈ outN D (c i) ∩ nonN D (c (i + 1)) ∩ outN D (c (i + 2)), w x) -
+        (∑ x ∈ nonN D (c (i + 1)) \ (outN D (c i) ∪ outN D (c (i + 2))), w x) := fun i => by
+    have h1 := hc i
+    have h2 := hc (i + 1)
+    rw [fin_add_one_add_one] at h2
+    exact universal_twoPath_ch3_identity hf w h1 h2
+  rw [← Finset.sum_congr rfl (fun i _ => hstep i)]
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  have h1 := hshift (fun i => outLoad D w (c i))
+  have h2 := hshift2 (fun i => outLoad D w (c i))
+  have h3 := hshift (fun i => ∑ x ∈ outN D (c i) ∩ outN D (c (i + 1)), w x)
+  have h3' : ∑ i : Fin l, ∑ x ∈ outN D (c (i + 1)) ∩ outN D (c (i + 2)), w x =
+      ∑ i : Fin l, ∑ x ∈ outN D (c i) ∩ outN D (c (i + 1)), w x := by
+    convert h3 using 2 with i
+    rw [fin_add_one_add_one]
+  have hmul3 : ∑ i : Fin l, 3 * outLoad D w (c i) = 3 * ∑ i : Fin l, outLoad D w (c i) := by
+    rw [Finset.mul_sum]
+  rw [hmul3, h1, h2, h3']
+  ring
+
+/-! ### Part 3: Unconditional Razborov Theorem 3.1 (`arXiv:1107.2247`) Inside `CH(q = 3)` Capstone -/
+
+/-- Induced `Twisted Circle` (Razborov Fig. 1): `u → v → w`, `u → x`, `w → x`, `u ⊥ w`, `v ⊥ x`. -/
+def HasInducedTwistedCircle {V : Type*} (D : V → V → Prop) : Prop :=
+  ∃ u v w x : V, D u v ∧ D v w ∧ D u x ∧ D w x ∧ NonAdj D u w ∧ NonAdj D v x
+
+/-- Induced `In-Pendant` (Razborov Fig. 1): transitive triangle `a → b → c, a → c`,
+    pendant `y → b` with `y ⊥ a` and `y ⊥ c`. -/
+def HasInducedInPendant {V : Type*} (D : V → V → Prop) : Prop :=
+  ∃ a b c y : V, D a b ∧ D b c ∧ D a c ∧ D y b ∧ NonAdj D y a ∧ NonAdj D y c
+
+/-- Induced `Out-Pendant` (Razborov Fig. 1): transitive triangle `a → b → c, a → c`,
+    pendant `b → y` with `y ⊥ a` and `y ⊥ c`. -/
+def HasInducedOutPendant {V : Type*} (D : V → V → Prop) : Prop :=
+  ∃ a b c y : V, D a b ∧ D b c ∧ D a c ∧ D b y ∧ NonAdj D y a ∧ NonAdj D y c
+
+/-- Union of Razborov's three 4-vertex forbidden induced subgraphs (`arXiv:1107.2247`, Fig. 1). -/
+def HasRazborovForbidden {V : Type*} (D : V → V → Prop) : Prop :=
+  HasInducedTwistedCircle D ∨ HasInducedInPendant D ∨ HasInducedOutPendant D
+
+/-- A critical edge `u → v` minimizes `|outN D u ∩ outN D v|` over all `v ∈ outN D u`. -/
+def IsCriticalArc {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (u v : V) : Prop :=
+  D u v ∧ ∀ v' ∈ outN D u, (outN D u ∩ outN D v).card ≤ (outN D u ∩ outN D v').card
+
+/-- Every vertex in a `LeastLiteralCHCounterexample 3 r n` has an outgoing critical arc. -/
+lemma exists_criticalArc_of_least3 {r n : ℕ} (O : LeastLiteralCHCounterexample 3 r n) (u : Fin n) :
+    ∃ v : Fin n, IsCriticalArc O.adj u v := by
+  have hne : (outN O.adj u).Nonempty := Finset.card_pos.mp (lt_of_lt_of_le O.hr (O.hdeg u))
+  obtain ⟨v, hv, hmin⟩ := Finset.exists_min_image (outN O.adj u)
+    (fun v => (outN O.adj u ∩ outN O.adj v).card) hne
+  exact ⟨v, mem_outN.mp hv, hmin⟩
+
+/-- **Razborov Claim 5.1:** On a critical arc `v → w` avoiding `In-Pendant` and `Twisted Circle`,
+    there is no pair `x, y` with `v → x`, `w → x`, `w → y`, `y → x`, `v ⊥ y`. -/
+lemma razborov_claim_5_1 {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} [DecidableRel D] (hf : IsQFree D 3)
+    (hnoTC : ¬ HasInducedTwistedCircle D) (hnoIn : ¬ HasInducedInPendant D)
+    {v w : V} (hcrit : IsCriticalArc D v w) :
+    ∀ x y : V, ¬ (D v x ∧ D w x ∧ D w y ∧ D y x ∧ NonAdj D v y) := by
+  intro x y ⟨hvx, hwx, hwy, hyx, hvy⟩
+  have hsub : outN D v ∩ outN D x ⊆ (outN D v ∩ outN D w).erase x := by
+    intro z hz
+    have hvz : D v z := mem_outN.mp (Finset.mem_inter.mp hz).1
+    have hxz : D x z := mem_outN.mp (Finset.mem_inter.mp hz).2
+    have hzx_ne : z ≠ x := fun h => isQFree_irrefl (by decide) hf x (h ▸ hxz)
+    -- `y` and `z` cannot be independent (else `(v, x, z, y)` is an induced In-Pendant).
+    have hyz : D y z := by
+      have hzy : ¬ D z y := fun h => hf 3 (by decide) le_rfl x ⟨z, hxz, ⟨y, h, ⟨x, hyx, rfl⟩⟩⟩
+      have hne_yz : y ≠ z := fun h => hvy.2.1 (h ▸ hvz)
+      by_contra hnyz
+      exact hnoIn ⟨v, x, z, y, hvx, hxz, hvz, hyx, hvy.symm, ⟨hne_yz, hnyz, hzy⟩⟩
+    -- `w` and `z` cannot be independent (else `(v, w, y, z)` is an induced Twisted Circle).
+    have hwz : D w z := by
+      have hzw : ¬ D z w := fun h => hf 3 (by decide) le_rfl w ⟨y, hwy, ⟨z, hyz, ⟨w, h, rfl⟩⟩⟩
+      have hne_wz : w ≠ z := fun h => isQFree_asym (by decide) hf hwx (h ▸ hxz)
+      by_contra hnwz
+      exact hnoTC ⟨v, w, y, z, hcrit.1, hwy, hvz, hyz, hvy, ⟨hne_wz, hnwz, hzw⟩⟩
+    exact Finset.mem_erase.mpr ⟨hzx_ne, Finset.mem_inter.mpr ⟨mem_outN.mpr hvz, mem_outN.mpr hwz⟩⟩
+  have hx_mem : x ∈ outN D v ∩ outN D w := Finset.mem_inter.mpr ⟨mem_outN.mpr hvx, mem_outN.mpr hwx⟩
+  have hlt : (outN D v ∩ outN D x).card < (outN D v ∩ outN D w).card := by
+    have h1 := Finset.card_le_card hsub
+    have h2 := Finset.card_erase_of_mem hx_mem
+    have hpos : 0 < (outN D v ∩ outN D w).card := Finset.card_pos.mpr ⟨x, hx_mem⟩
+    omega
+  have hge := hcrit.2 x (mem_outN.mpr hvx)
+  omega
+
+/-- **Razborov Claim 5.2:** On a `LeastLiteralCHCounterexample 3 r n`, every critical arc `v → w`
+    has a vertex `x ∈ outN O.adj w` independent of `v`. -/
+lemma razborov_claim_5_2 {r n : ℕ} (O : LeastLiteralCHCounterexample 3 r n)
+    {v w : Fin n} (hcrit : IsCriticalArc O.adj v w) :
+    ∃ x : Fin n, O.adj w x ∧ NonAdj O.adj v x := by
+  have hne : (outN O.adj v).Nonempty := ⟨w, mem_outN.mpr hcrit.1⟩
+  have hlt_n : (outN O.adj v).card < n := by
+    have hsub : outN O.adj v ⊆ Finset.univ.erase v := by
+      intro y hy
+      exact Finset.mem_erase.mpr
+        ⟨fun h => isQFree_irrefl (by decide) O.hfree v (by subst h; exact mem_outN.mp hy),
+          Finset.mem_univ y⟩
+    have h1 := Finset.card_le_card hsub
+    have h2 : (Finset.univ.erase v : Finset (Fin n)).card = n - 1 := by simp
+    have := O.hn
+    omega
+  obtain ⟨w', hw'O, hw'_lt⟩ := O.hchild_fwd O.adj O.hfree (outN O.adj v) hne hlt_n
+  have hle_min := hcrit.2 w' hw'O
+  have hcomm_eq : (outN O.adj w' ∩ outN O.adj v).card = (outN O.adj v ∩ outN O.adj w').card := by
+    rw [Finset.inter_comm]
+  have h3lt : 3 * (outN O.adj v ∩ outN O.adj w).card < n := by
+    omega
+  have hw_deg : n ≤ 3 * (outN O.adj w).card := by
+    have := O.hnq; have := O.hdeg w; omega
+  have hlt_w : (outN O.adj v ∩ outN O.adj w).card < (outN O.adj w).card := by omega
+  have hsdiff_ne : (outN O.adj w \ outN O.adj v).Nonempty := by
+    rw [Finset.nonempty_iff_ne_empty]
+    intro hemp
+    have hsub : outN O.adj w ⊆ outN O.adj v ∩ outN O.adj w := by
+      intro x hx
+      refine Finset.mem_inter.mpr ⟨?_, hx⟩
+      by_contra hnot
+      have : x ∈ outN O.adj w \ outN O.adj v := Finset.mem_sdiff.mpr ⟨hx, hnot⟩
+      rw [hemp] at this; exact Finset.notMem_empty x this
+    have := Finset.card_le_card hsub
+    omega
+  obtain ⟨x, hx⟩ := hsdiff_ne
+  have hwx : O.adj w x := mem_outN.mp (Finset.mem_sdiff.mp hx).1
+  have hnvx : ¬ O.adj v x := fun h => (Finset.mem_sdiff.mp hx).2 (mem_outN.mpr h)
+  have hnxv : ¬ O.adj x v := fun h =>
+    O.hfree 3 (by decide) le_rfl v ⟨w, hcrit.1, ⟨x, hwx, ⟨v, h, rfl⟩⟩⟩
+  have hne_vx : v ≠ x := fun h => isQFree_asym (by decide) O.hfree hcrit.1 (h ▸ hwx)
+  exact ⟨x, hwx, ⟨hne_vx, hnvx, hnxv⟩⟩
+
+/-- **Razborov Claim 5.3:** If `u → v` and `v → w` are critical arcs in a
+    `LeastLiteralCHCounterexample 3 r n` avoiding the three forbidden subgraphs, then `u ⊥ w`. -/
+lemma razborov_claim_5_3 {r n : ℕ} (O : LeastLiteralCHCounterexample 3 r n)
+    (hno : ¬ HasRazborovForbidden O.adj)
+    {u v w : Fin n} (huv : IsCriticalArc O.adj u v) (hvw : IsCriticalArc O.adj v w) :
+    NonAdj O.adj u w := by
+  have hnoTC : ¬ HasInducedTwistedCircle O.adj := fun h => hno (Or.inl h)
+  have hnoIn : ¬ HasInducedInPendant O.adj := fun h => hno (Or.inr (Or.inl h))
+  have hnoOut : ¬ HasInducedOutPendant O.adj := fun h => hno (Or.inr (Or.inr h))
+  have hnwu : ¬ O.adj w u := fun h =>
+    O.hfree 3 (by decide) le_rfl u ⟨v, huv.1, ⟨w, hvw.1, ⟨u, h, rfl⟩⟩⟩
+  have hne_uw : u ≠ w := fun h => isQFree_asym (by decide) O.hfree huv.1 (h ▸ hvw.1)
+  refine ⟨hne_uw, ?_, hnwu⟩
+  intro huw
+  obtain ⟨x, hvx, hux⟩ := razborov_claim_5_2 O huv
+  -- `w` and `x` cannot be independent (else `(u, v, w, x)` is an Out-Pendant), and `¬(x → w)` by 5.1.
+  have hwx : O.adj w x := by
+    have hxw : ¬ O.adj x w := fun h =>
+      razborov_claim_5_1 O.hfree hnoTC hnoIn huv w x ⟨huw, hvw.1, hvx, h, hux⟩
+    have hne_wx : w ≠ x := fun h => hux.2.1 (h ▸ huw)
+    by_contra hnwx
+    exact hnoOut ⟨u, v, w, x, huv.1, hvw.1, huw, hvx, hux.symm, ⟨hne_wx.symm, hxw, hnwx⟩⟩
+  -- Show `|O_v ∩ O_x| < |O_v ∩ O_w|`, contradicting criticality of `v → w`!
+  have hsub : outN O.adj v ∩ outN O.adj x ⊆ (outN O.adj v ∩ outN O.adj w).erase x := by
+    intro z hz
+    have hvz : O.adj v z := mem_outN.mp (Finset.mem_inter.mp hz).1
+    have hxz : O.adj x z := mem_outN.mp (Finset.mem_inter.mp hz).2
+    have hzx_ne : z ≠ x := fun h => isQFree_irrefl (by decide) O.hfree x (h ▸ hxz)
+    have hzu : ¬ O.adj z u := fun h =>
+      O.hfree 3 (by decide) le_rfl u ⟨v, huv.1, ⟨z, hvz, ⟨u, h, rfl⟩⟩⟩
+    have huz : ¬ O.adj u z := fun h =>
+      razborov_claim_5_1 O.hfree hnoTC hnoIn huv z x ⟨h, hvz, hvx, hxz, hux⟩
+    have hne_uz : u ≠ z := fun h => isQFree_asym (by decide) O.hfree huv.1 (h ▸ hvz)
+    have huz_na : NonAdj O.adj u z := ⟨hne_uz, huz, hzu⟩
+    have hwz : O.adj w z := by
+      have hzw : ¬ O.adj z w := fun h =>
+        O.hfree 3 (by decide) le_rfl w ⟨x, hwx, ⟨z, hxz, ⟨w, h, rfl⟩⟩⟩
+      have hne_wz : w ≠ z := fun h => huz (h ▸ huw)
+      by_contra hnwz
+      exact hnoOut ⟨u, v, w, z, huv.1, hvw.1, huw, hvz, huz_na.symm, ⟨hne_wz.symm, hzw, hnwz⟩⟩
+    exact Finset.mem_erase.mpr ⟨hzx_ne, Finset.mem_inter.mpr ⟨mem_outN.mpr hvz, mem_outN.mpr hwz⟩⟩
+  have hx_mem : x ∈ outN O.adj v ∩ outN O.adj w :=
+    Finset.mem_inter.mpr ⟨mem_outN.mpr hvx, mem_outN.mpr hwx⟩
+  have hlt : (outN O.adj v ∩ outN O.adj x).card < (outN O.adj v ∩ outN O.adj w).card := by
+    have h1 := Finset.card_le_card hsub
+    have h2 := Finset.card_erase_of_mem hx_mem
+    have hpos : 0 < (outN O.adj v ∩ outN O.adj w).card := Finset.card_pos.mpr ⟨x, hx_mem⟩
+    omega
+  have hge := hvw.2 x (mem_outN.mpr hvx)
+  omega
+
+/-- **Razborov Claim 5.4:** If `u → v` and `v → w` are critical arcs avoiding the forbidden
+    subgraphs, then `outN O.adj u ∩ outN O.adj w = ∅`. -/
+lemma razborov_claim_5_4 {r n : ℕ} (O : LeastLiteralCHCounterexample 3 r n)
+    (hno : ¬ HasRazborovForbidden O.adj)
+    {u v w : Fin n} (huv : IsCriticalArc O.adj u v) (hvw : IsCriticalArc O.adj v w) :
+    ∀ x : Fin n, ¬ (O.adj u x ∧ O.adj w x) := by
+  have hnoTC : ¬ HasInducedTwistedCircle O.adj := fun h => hno (Or.inl h)
+  have hnoIn : ¬ HasInducedInPendant O.adj := fun h => hno (Or.inr (Or.inl h))
+  have huw : NonAdj O.adj u w := razborov_claim_5_3 O hno huv hvw
+  intro x ⟨hux, hwx⟩
+  have hxv : ¬ O.adj x v := fun h =>
+    O.hfree 3 (by decide) le_rfl v ⟨w, hvw.1, ⟨x, hwx, ⟨v, h, rfl⟩⟩⟩
+  have hvx : ¬ O.adj v x := fun h =>
+    razborov_claim_5_1 O.hfree hnoTC hnoIn huv x w ⟨hux, h, hvw.1, hwx, huw⟩
+  have hne_vx : v ≠ x := fun h => isQFree_asym (by decide) O.hfree hvw.1 (h ▸ hwx)
+  exact hnoTC ⟨u, v, w, x, huv.1, hvw.1, hux, hwx, huw, ⟨hne_vx, hvx, hxv⟩⟩
+
+/-- **Razborov Claim 5.5:** If `u → v` and `v → w` are critical arcs avoiding the forbidden
+    subgraphs, then `3 * |O_u ∩ O_v| < |O_u ∩ I_w|`. -/
+lemma razborov_claim_5_5 {r n : ℕ} (O : LeastLiteralCHCounterexample 3 r n)
+    (hno : ¬ HasRazborovForbidden O.adj)
+    {u v w : Fin n} (huv : IsCriticalArc O.adj u v) (hvw : IsCriticalArc O.adj v w) :
+    3 * (outN O.adj u ∩ outN O.adj v).card < (outN O.adj u ∩ inN O.adj w).card := by
+  have hnoOut : ¬ HasInducedOutPendant O.adj := fun h => hno (Or.inr (Or.inr h))
+  have huw : NonAdj O.adj u w := razborov_claim_5_3 O hno huv hvw
+  have h54 := razborov_claim_5_4 O hno huv hvw
+  let U : Finset (Fin n) := outN O.adj u ∩ inN O.adj w
+  have hUne : U.Nonempty := ⟨v, Finset.mem_inter.mpr ⟨mem_outN.mpr huv.1, mem_inN.mpr hvw.1⟩⟩
+  have hUlt : U.card < n := by
+    have hsub : U ⊆ Finset.univ.erase u := by
+      intro x hx
+      exact Finset.mem_erase.mpr
+        ⟨fun h => isQFree_irrefl (by decide) O.hfree u
+            (by subst h; exact mem_outN.mp (Finset.mem_inter.mp hx).1),
+          Finset.mem_univ x⟩
+    have h1 := Finset.card_le_card hsub
+    have h2 : (Finset.univ.erase u : Finset (Fin n)).card = n - 1 := by simp
+    have := O.hn
+    omega
+  obtain ⟨v', hv'U, hv'_lt⟩ := O.hchild_fwd O.adj O.hfree U hUne hUlt
+  have hv'u : O.adj u v' := mem_outN.mp (Finset.mem_inter.mp hv'U).1
+  have hv'w : O.adj v' w := mem_inN.mp (Finset.mem_inter.mp hv'U).2
+  -- Show `outN u ∩ outN v' ⊆ outN v' ∩ U`!
+  have hsub : outN O.adj u ∩ outN O.adj v' ⊆ outN O.adj v' ∩ U := by
+    intro x hx
+    have hux : O.adj u x := mem_outN.mp (Finset.mem_inter.mp hx).1
+    have hv'x : O.adj v' x := mem_outN.mp (Finset.mem_inter.mp hx).2
+    have hxw : O.adj x w := by
+      have hwx : ¬ O.adj w x := fun h => h54 x ⟨hux, h⟩
+      have hne_xw : x ≠ w := fun h => huw.2.1 (h ▸ hux)
+      by_contra hnxw
+      exact hnoOut ⟨u, v', x, w, hv'u, hv'x, hux, hv'w, huw.symm, ⟨hne_xw.symm, hwx, hnxw⟩⟩
+    exact Finset.mem_inter.mpr ⟨mem_outN.mpr hv'x,
+      Finset.mem_inter.mpr ⟨mem_outN.mpr hux, mem_inN.mpr hxw⟩⟩
+  have hle1 : (outN O.adj u ∩ outN O.adj v).card ≤ (outN O.adj u ∩ outN O.adj v').card :=
+    huv.2 v' (mem_outN.mpr hv'u)
+  have hle2 : (outN O.adj u ∩ outN O.adj v').card ≤ (outN O.adj v' ∩ U).card :=
+    Finset.card_le_card hsub
+  change 3 * (outN O.adj u ∩ outN O.adj v).card < U.card
+  omega
+
+/-- Razborov's telescoping arc potential `Φ(a, b) = |O_a ∩ O_b| + |I_b \ (O_a ∪ {a})|`. -/
+def razPhi {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (a b : V) : ℤ :=
+  ((outN D a ∩ outN D b).card : ℤ) + ((inN D b \ (outN D a ∪ {a})).card : ℤ)
+
+/-- **Razborov Claim 5.6 Pointwise Core (Exact Integer Form, Zero Density Rescaling!):**
+    For any 3-free `D` on `Fin n` avoiding `Twisted Circle` and any 2-path `u → v → w` with
+    `u ⊥ w` and `3 * |O_u ∩ O_v| < |O_u ∩ I_w|`, we have
+    `|O_u| + |O_v| + |O_w| + Φ(u, v) - Φ(v, w) ≤ n - 1`. -/
+lemma razborov_claim_5_6_core {n : ℕ} {D : Fin n → Fin n → Prop} [DecidableRel D]
+    (hfree : IsQFree D 3) (hnoTC : ¬ HasInducedTwistedCircle D)
+    {u v w : Fin n} (huv : D u v) (hvw : D v w) (huw : NonAdj D u w)
+    (h55 : 3 * (outN D u ∩ outN D v).card < (outN D u ∩ inN D w).card) :
+    ((outN D u).card : ℤ) + ((outN D v).card : ℤ) + ((outN D w).card : ℤ) +
+      razPhi D u v - razPhi D v w ≤ (n : ℤ) - 1 := by
+  let ind (S : Finset (Fin n)) (x : Fin n) : ℤ := if x ∈ S then 1 else 0
+  let L (x : Fin n) : ℤ :=
+    ind (outN D u) x + ind (outN D v) x + ind (outN D w) x +
+    ind (inN D v \ (outN D u ∪ {u})) x - 2 * ind (outN D u ∩ outN D v) x -
+    ind (outN D v ∩ outN D w) x - ind (inN D w \ (outN D v ∪ {v})) x +
+    ind (outN D u ∩ inN D w) x
+  have hsum_ind : ∀ S : Finset (Fin n), ∑ x : Fin n, ind S x = (S.card : ℤ) := fun S => by
+    simp [ind]
+  have hL_sum : ∑ x : Fin n, L x =
+      ((outN D u).card : ℤ) + ((outN D v).card : ℤ) + ((outN D w).card : ℤ) +
+      razPhi D u v - razPhi D v w +
+      (((outN D u ∩ inN D w).card : ℤ) - 3 * ((outN D u ∩ outN D v).card : ℤ)) := by
+    unfold L razPhi
+    simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hsum_ind]
+    ring
+  have hne_uv : u ≠ v := fun h => isQFree_irrefl (by decide) hfree u (h ▸ huv)
+  have hne_vw : v ≠ w := fun h => isQFree_irrefl (by decide) hfree v (h ▸ hvw)
+  have hne_uw : u ≠ w := huw.1
+  have hnot_uu : ¬ D u u := isQFree_irrefl (by decide) hfree u
+  have hnot_vv : ¬ D v v := isQFree_irrefl (by decide) hfree v
+  have hnot_ww : ¬ D w w := isQFree_irrefl (by decide) hfree w
+  have hnot_vu : ¬ D v u := fun h => isQFree_asym (by decide) hfree huv h
+  have hnot_wv : ¬ D w v := fun h => isQFree_asym (by decide) hfree hvw h
+  have hLu : L u = 0 := by
+    simp [L, ind, mem_outN, mem_inN, hnot_uu, hnot_vu, huw.2.2, huw.2.1, huv]
+  have hLv : L v = 2 := by
+    simp [L, ind, mem_outN, mem_inN, huv, hvw, hnot_vv, hnot_wv]
+  have hLw : L w = 1 := by
+    simp [L, ind, mem_outN, mem_inN, hvw, hnot_ww, hnot_wv, huw.2.1]
+  have hLx : ∀ x : Fin n, x ≠ u → x ≠ v → x ≠ w → L x ≤ 1 := by
+    intro x hxu hxv hxw
+    -- Clean 4-case split following Razborov p. 14 (no 32-way branch blowup!):
+    have hi_le1 : ∀ S : Finset (Fin n), ind S x ≤ 1 := fun S => by dsimp [ind]; split_ifs <;> omega
+    have hi_nn : ∀ S : Finset (Fin n), 0 ≤ ind S x := fun S => by dsimp [ind]; split_ifs <;> omega
+    by_cases h1 : x ∈ inN D v \ (outN D u ∪ {u})
+    · -- `x → v`, `¬(u → x)` ⇒ `x ∉ O_u, x ∉ O_v, x ∉ O_w, x ∉ O_u ∩ I_w`!
+      have hxv_a : D x v := mem_inN.mp (Finset.mem_sdiff.mp h1).1
+      have hnux : ¬ D u x := fun h => (Finset.mem_sdiff.mp h1).2 (Finset.mem_union_left _ (mem_outN.mpr h))
+      have hnvx : ¬ D v x := fun h => isQFree_asym (by decide) hfree hxv_a h
+      have hnwx : ¬ D w x := fun h => hfree 3 (by decide) le_rfl v ⟨w, hvw, ⟨x, h, ⟨v, hxv_a, rfl⟩⟩⟩
+      have h0u : ind (outN D u) x = 0 := by simp [ind, mem_outN, hnux]
+      have h0v : ind (outN D v) x = 0 := by simp [ind, mem_outN, hnvx]
+      have h0w : ind (outN D w) x = 0 := by simp [ind, mem_outN, hnwx]
+      have h0uw : ind (outN D u ∩ inN D w) x = 0 := by simp [ind, mem_outN, hnux]
+      dsimp only [L]
+      linarith [hi_le1 (inN D v \ (outN D u ∪ {u})), hi_nn (outN D u ∩ outN D v),
+        hi_nn (outN D v ∩ outN D w), hi_nn (inN D w \ (outN D v ∪ {v}))]
+    · have h0_iv : ind (inN D v \ (outN D u ∪ {u})) x = 0 :=
+        ite_eq_right_iff.mpr (fun h => absurd h h1)
+      by_cases h2 : x ∈ outN D u ∩ inN D w
+      · -- `u → x → w`: so `x ∉ O_w`!
+        have hux : D u x := mem_outN.mp (Finset.mem_inter.mp h2).1
+        have hxw_a : D x w := mem_inN.mp (Finset.mem_inter.mp h2).2
+        have hnwx : ¬ D w x := fun h => isQFree_asym (by decide) hfree hxw_a h
+        have h0w : ind (outN D w) x = 0 := by simp [ind, mem_outN, hnwx]
+        by_cases hvx : D v x
+        · have h1uv : ind (outN D u ∩ outN D v) x = 1 := by simp [ind, mem_outN, hux, hvx]
+          dsimp only [L]
+          linarith [hi_le1 (outN D u), hi_le1 (outN D v), hi_le1 (outN D u ∩ inN D w),
+            hi_nn (outN D v ∩ outN D w), hi_nn (inN D w \ (outN D v ∪ {v}))]
+        · have h0v : ind (outN D v) x = 0 := by simp [ind, mem_outN, hvx]
+          have h1iw : ind (inN D w \ (outN D v ∪ {v})) x = 1 := by
+            simp [ind, mem_inN, mem_outN, hxw_a, hvx, hxv]
+          dsimp only [L]
+          linarith [hi_le1 (outN D u), hi_le1 (outN D u ∩ inN D w),
+            hi_nn (outN D u ∩ outN D v), hi_nn (outN D v ∩ outN D w)]
+      · have h0_p3 : ind (outN D u ∩ inN D w) x = 0 := by simp [ind, h2]
+        by_cases hux : D u x
+        · by_cases hvx : D v x
+          · have h1uv : ind (outN D u ∩ outN D v) x = 1 := by simp [ind, mem_outN, hux, hvx]
+            dsimp only [L]
+            linarith [hi_le1 (outN D u), hi_le1 (outN D v), hi_le1 (outN D w),
+              hi_nn (outN D v ∩ outN D w), hi_nn (inN D w \ (outN D v ∪ {v}))]
+          · have h0v : ind (outN D v) x = 0 := by simp [ind, mem_outN, hvx]
+            by_cases hwx : D w x
+            · -- `u → x`, `w → x`, `¬(v → x)`: 3-free gives `¬(x → v)` ⇒ Twisted Circle!
+              exfalso
+              have hnxv : ¬ D x v := fun h => hfree 3 (by decide) le_rfl v ⟨w, hvw, ⟨x, hwx, ⟨v, h, rfl⟩⟩⟩
+              exact hnoTC ⟨u, v, w, x, huv, hvw, hux, hwx, huw, ⟨hxv.symm, hvx, hnxv⟩⟩
+            · have h0w : ind (outN D w) x = 0 := by simp [ind, mem_outN, hwx]
+              dsimp only [L]
+              linarith [hi_le1 (outN D u), hi_nn (outN D u ∩ outN D v),
+                hi_nn (outN D v ∩ outN D w), hi_nn (inN D w \ (outN D v ∪ {v}))]
+        · have h0u : ind (outN D u) x = 0 := by simp [ind, mem_outN, hux]
+          by_cases hvx : D v x
+          · by_cases hwx : D w x
+            · have h1vw : ind (outN D v ∩ outN D w) x = 1 := by simp [ind, mem_outN, hvx, hwx]
+              dsimp only [L]
+              linarith [hi_le1 (outN D v), hi_le1 (outN D w),
+                hi_nn (outN D u ∩ outN D v), hi_nn (inN D w \ (outN D v ∪ {v}))]
+            · have h0w : ind (outN D w) x = 0 := by simp [ind, mem_outN, hwx]
+              dsimp only [L]
+              linarith [hi_le1 (outN D v), hi_nn (outN D u ∩ outN D v),
+                hi_nn (outN D v ∩ outN D w), hi_nn (inN D w \ (outN D v ∪ {v}))]
+          · have h0v : ind (outN D v) x = 0 := by simp [ind, mem_outN, hvx]
+            dsimp only [L]
+            linarith [hi_le1 (outN D w), hi_nn (outN D u ∩ outN D v),
+              hi_nn (outN D v ∩ outN D w), hi_nn (inN D w \ (outN D v ∪ {v}))]
+  let T : Finset (Fin n) := {u, v, w}
+  have h1 : u ∉ ({v, w} : Finset (Fin n)) := by simp [hne_uv, hne_uw]
+  have h2 : v ∉ ({w} : Finset (Fin n)) := by simp [hne_vw]
+  have hT_sum : ∑ x ∈ T, L x = 3 := by
+    simp only [T, Finset.sum_insert h1, Finset.sum_insert h2, Finset.sum_singleton, hLu, hLv, hLw]
+    norm_num
+  have hT_card : T.card = 3 := by simp [T, h1, h2]
+  have hrest_le : ∑ x ∈ Tᶜ, L x ≤ (Tᶜ.card : ℤ) := by
+    calc ∑ x ∈ Tᶜ, L x ≤ ∑ _x ∈ Tᶜ, (1 : ℤ) := by
+          refine Finset.sum_le_sum fun x hx => ?_
+          have hnotT : x ∉ T := Finset.mem_compl.mp hx
+          simp only [T, Finset.mem_insert, Finset.mem_singleton, not_or] at hnotT
+          exact hLx x hnotT.1 hnotT.2.1 hnotT.2.2
+      _ = (Tᶜ.card : ℤ) := by simp
+  have htot_le : ∑ x : Fin n, L x ≤ (n : ℤ) := by
+    rw [← Finset.sum_add_sum_compl T L, hT_sum]
+    have hcard_tot : T.card + Tᶜ.card = n := by
+      rw [Finset.card_add_card_compl, Fintype.card_fin]
+    omega
+  have h55_int : 3 * ((outN D u ∩ outN D v).card : ℤ) + 1 ≤
+      ((outN D u ∩ inN D w).card : ℤ) := by omega
+  linarith
+
+/-- **Razborov Claim 5.6 (Exact Integer Form — Zero Density Rescaling!):**
+    If `u → v` and `v → w` are critical arcs avoiding the three forbidden subgraphs, then
+    `|O_u| + |O_v| + |O_w| + Φ(u, v) - Φ(v, w) ≤ n - 1`. -/
+lemma razborov_claim_5_6 {r n : ℕ} (O : LeastLiteralCHCounterexample 3 r n)
+    (hno : ¬ HasRazborovForbidden O.adj)
+    {u v w : Fin n} (huv : IsCriticalArc O.adj u v) (hvw : IsCriticalArc O.adj v w) :
+    ((outN O.adj u).card : ℤ) + ((outN O.adj v).card : ℤ) + ((outN O.adj w).card : ℤ) +
+      razPhi O.adj u v - razPhi O.adj v w ≤ (n : ℤ) - 1 :=
+  razborov_claim_5_6_core O.hfree (fun h => hno (Or.inl h)) huv.1 hvw.1
+    (razborov_claim_5_3 O hno huv hvw) (razborov_claim_5_5 O hno huv hvw)
+
+/-- Helper: every function `f : Fin n → Fin n` on a nonempty `Fin n` admits a directed cycle
+    `c : Fin l → Fin n` (`1 ≤ l`) with `∀ i, f (c i) = c (i + 1)`. -/
+lemma exists_cycle_of_fn {n : ℕ} (hn : 0 < n) (f : Fin n → Fin n) :
+    ∃ l : ℕ, ∃ _ : NeZero l, ∃ c : Fin l → Fin n, ∀ i : Fin l, f (c i) = c (i + 1) := by
+  let x0 : Fin n := ⟨0, hn⟩
+  let seq : ℕ → Fin n := fun k => f^[k] x0
+  have hnotinj : ¬ Function.Injective (fun k : Fin (n + 1) => seq k.1) := by
+    intro hinj
+    have hle := Fintype.card_le_of_injective _ hinj
+    simp at hle
+  rw [Function.Injective] at hnotinj
+  push Not at hnotinj
+  obtain ⟨a, b, hab_eq, hab_ne⟩ := hnotinj
+  -- WLOG `a < b`:
+  obtain ⟨p, q, hpq_lt, hpq_eq⟩ : ∃ p q : ℕ, p < q ∧ seq p = seq q := by
+    rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hab_ne) with h | h
+    · exact ⟨a.1, b.1, h, hab_eq⟩
+    · exact ⟨b.1, a.1, h, hab_eq.symm⟩
+  let l : ℕ := q - p
+  have hl_pos : 0 < l := by omega
+  let _ : NeZero l := ⟨by omega⟩
+  let c : Fin l → Fin n := fun i => seq (p + i.1)
+  refine ⟨l, ⟨by omega⟩, c, fun i => ?_⟩
+  have hstep : f (seq (p + i.1)) = seq (p + i.1 + 1) := by
+    dsimp only [seq]
+    rw [show p + i.1 + 1 = (p + i.1) + 1 from rfl, Function.iterate_succ_apply']
+  have hval_add : (i + 1 : Fin l).1 = (i.1 + 1) % l := by
+    rw [Fin.val_add, Fin.val_one']
+    simp [Nat.add_mod]
+  by_cases hlast : i.1 + 1 < l
+  · have hi1 : (i + 1 : Fin l).1 = i.1 + 1 := by
+      rw [hval_add, Nat.mod_eq_of_lt hlast]
+    dsimp only [c]
+    rw [hi1, hstep, add_assoc]
+  · have hi_last : i.1 + 1 = l := by omega
+    have hi1 : (i + 1 : Fin l).1 = 0 := by
+      rw [hval_add, hi_last, Nat.mod_self]
+    dsimp only [c]
+    rw [hi1, hstep, show p + i.1 + 1 = q by omega, ← hpq_eq, add_zero]
+
+/-- **RAZBOROV THEOREM 3.1 (`arXiv:1107.2247`, UNCONDITIONAL IN `CH(q = 3)` CAPSTONE):**
+    Every `LeastLiteralCHCounterexample 3 r n` MUST contain an induced `Twisted Circle`,
+    `In-Pendant`, or `Out-Pendant`. -/
+theorem exists_razborov_forbidden_of_least3 {r n : ℕ}
+    (O : LeastLiteralCHCounterexample 3 r n) :
+    HasRazborovForbidden O.adj := by
+  by_contra hno
+  let next : Fin n → Fin n := fun u => Classical.choose (exists_criticalArc_of_least3 O u)
+  have hnext : ∀ u : Fin n, IsCriticalArc O.adj u (next u) :=
+    fun u => Classical.choose_spec (exists_criticalArc_of_least3 O u)
+  obtain ⟨l, hl_nz, c, hc⟩ := exists_cycle_of_fn O.hn next
+  have hcrit_c : ∀ i : Fin l, IsCriticalArc O.adj (c i) (c (i + 1)) := fun i => by
+    rw [← hc i]; exact hnext (c i)
+  have hstep : ∀ i : Fin l,
+      ((outN O.adj (c i)).card : ℤ) + ((outN O.adj (c (i + 1))).card : ℤ) +
+      ((outN O.adj (c (i + 2))).card : ℤ) +
+      razPhi O.adj (c i) (c (i + 1)) - razPhi O.adj (c (i + 1)) (c (i + 2)) ≤ (n : ℤ) - 1 := by
+    intro i
+    have h1 := hcrit_c i
+    have h2 := hcrit_c (i + 1)
+    rw [fin_add_one_add_one] at h2
+    exact razborov_claim_5_6 O hno h1 h2
+  have hsum_le : ∑ i : Fin l,
+      (((outN O.adj (c i)).card : ℤ) + ((outN O.adj (c (i + 1))).card : ℤ) +
+      ((outN O.adj (c (i + 2))).card : ℤ) +
+      razPhi O.adj (c i) (c (i + 1)) - razPhi O.adj (c (i + 1)) (c (i + 2))) ≤
+      ∑ _i : Fin l, ((n : ℤ) - 1) :=
+    Finset.sum_le_sum fun i _ => hstep i
+  have hshift : ∀ f : Fin l → ℤ, ∑ i : Fin l, f (i + 1) = ∑ i : Fin l, f i := fun f =>
+    Equiv.sum_comp (Equiv.addRight (1 : Fin l)) f
+  have hshift2 : ∀ f : Fin l → ℤ, ∑ i : Fin l, f (i + 2) = ∑ i : Fin l, f i := fun f =>
+    Equiv.sum_comp (Equiv.addRight (2 : Fin l)) f
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, nsmul_eq_mul] at hsum_le
+  have hs1 := hshift (fun i => ((outN O.adj (c i)).card : ℤ))
+  have hs2 := hshift2 (fun i => ((outN O.adj (c i)).card : ℤ))
+  have hs3 : ∑ i : Fin l, razPhi O.adj (c (i + 1)) (c (i + 2)) =
+      ∑ i : Fin l, razPhi O.adj (c i) (c (i + 1)) := by
+    convert hshift (fun i => razPhi O.adj (c i) (c (i + 1))) using 2 with i
+    rw [fin_add_one_add_one]
+  rw [hs1, hs2, hs3] at hsum_le
+  have hdeg_sum : (l : ℤ) * (n : ℤ) ≤ 3 * ∑ i : Fin l, ((outN O.adj (c i)).card : ℤ) := by
+    rw [Finset.mul_sum]
+    calc (l : ℤ) * (n : ℤ) = ∑ _i : Fin l, (n : ℤ) := by simp
+      _ ≤ ∑ i : Fin l, 3 * ((outN O.adj (c i)).card : ℤ) := by
+          refine Finset.sum_le_sum fun i _ => ?_
+          have h1 := O.hnq; have h2 := O.hdeg (c i); omega
+  have hl_pos : (0 : ℤ) < (l : ℤ) := by
+    have := NeZero.pos l
+    exact_mod_cast this
+  nlinarith
+
+/-- **Literal `CH(3)` for All Digraphs Avoiding Razborov's Three Forbidden Induced Subgraphs:**
+    If a loopless digraph `G` on `n > 0` vertices with minimum outdegree `r > 0`, `n ≤ 3 * r`,
+    avoids induced `Twisted Circle`, `In-Pendant`, and `Out-Pendant` on every subgraph of
+    `chAdj G n`? More directly: any 3-free digraph avoiding all three induced subgraphs has
+    a vertex of outdegree `< n / 3` (`3 * |outN D v| < n`)! -/
+theorem ch3_of_not_hasRazborovForbidden :
+    ∀ n : ℕ, 0 < n → ∀ (D : Fin n → Fin n → Prop) [DecidableRel D],
+      IsQFree D 3 → ¬ HasRazborovForbidden D →
+      ∃ v : Fin n, 3 * (outN D v).card < n := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    intro hn D _ hfree hno
+    by_contra hall
+    push Not at hall
+    have hdeg_all : ∀ v : Fin n, (n + 2) / 3 ≤ (outN D v).card := fun v => by
+      have := hall v; omega
+    let r : ℕ := (n + 2) / 3
+    have hr_pos : 0 < r := by omega
+    have hnr : n ≤ 3 * r := by omega
+    -- Every proper induced subgraph also avoids `HasRazborovForbidden`, hence obeys `CH(3)` by `ih`!
+    have hchild_ind : ∀ S : Finset (Fin n), S.Nonempty → S.card < n →
+        ∃ x ∈ S, 3 * (outN D x ∩ S).card < S.card := by
+      intro S hSne hSlt
+      let m := S.card
+      let e : Fin m ≃ {x : Fin n // x ∈ S} := (Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
+      let D' : Fin m → Fin m → Prop := fun a b => D (e a).1 (e b).1
+      have hfree' : IsQFree D' 3 := by
+        simpa [D'] using isQFree_transport e.symm (isQFree_subtype hfree (· ∈ S))
+      have hno' : ¬ HasRazborovForbidden D' := by
+        intro hforb
+        apply hno
+        rcases hforb with ⟨u, v, w, x, h1, h2, h3, h4, h5, h6⟩ |
+          ⟨a, b, c, y, h1, h2, h3, h4, h5, h6⟩ | ⟨a, b, c, y, h1, h2, h3, h4, h5, h6⟩
+        · exact Or.inl ⟨(e u).1, (e v).1, (e w).1, (e x).1, h1, h2, h3, h4,
+            ⟨fun h => h5.1 (e.injective (Subtype.ext h)), h5.2.1, h5.2.2⟩,
+            ⟨fun h => h6.1 (e.injective (Subtype.ext h)), h6.2.1, h6.2.2⟩⟩
+        · exact Or.inr (Or.inl ⟨(e a).1, (e b).1, (e c).1, (e y).1, h1, h2, h3, h4,
+            ⟨fun h => h5.1 (e.injective (Subtype.ext h)), h5.2.1, h5.2.2⟩,
+            ⟨fun h => h6.1 (e.injective (Subtype.ext h)), h6.2.1, h6.2.2⟩⟩)
+        · exact Or.inr (Or.inr ⟨(e a).1, (e b).1, (e c).1, (e y).1, h1, h2, h3, h4,
+            ⟨fun h => h5.1 (e.injective (Subtype.ext h)), h5.2.1, h5.2.2⟩,
+            ⟨fun h => h6.1 (e.injective (Subtype.ext h)), h6.2.1, h6.2.2⟩⟩)
+      obtain ⟨a, ha⟩ := ih m hSlt hSne.card_pos D' hfree' hno'
+      have hcard_eq : (outN D' a).card = (outN D (e a).1 ∩ S).card := by
+        have himg : (outN D' a).image (fun b : Fin m => (e b).1) = outN D (e a).1 ∩ S := by
+          ext y
+          simp only [Finset.mem_image, mem_outN, Finset.mem_inter]
+          constructor
+          · rintro ⟨b, hab, rfl⟩; exact ⟨hab, (e b).2⟩
+          · rintro ⟨hay, hyS⟩; exact ⟨e.symm ⟨y, hyS⟩, by simpa [D'] using hay, by simp⟩
+        rw [← himg, Finset.card_image_of_injective _ (fun b1 b2 h => e.injective (Subtype.ext h))]
+      rw [hcard_eq] at ha
+      exact ⟨(e a).1, (e a).2, ha⟩
+    -- Run the exact same critical-cycle contradiction directly on `(D, hchild_ind)`!
+    have hcrit_ex : ∀ u : Fin n, ∃ v : Fin n, IsCriticalArc D u v := fun u => by
+      have hne : (outN D u).Nonempty := Finset.card_pos.mp (lt_of_lt_of_le hr_pos (hdeg_all u))
+      obtain ⟨v, hv, hmin⟩ := Finset.exists_min_image (outN D u)
+        (fun v => (outN D u ∩ outN D v).card) hne
+      exact ⟨v, mem_outN.mp hv, hmin⟩
+    have hnoTC : ¬ HasInducedTwistedCircle D := fun h => hno (Or.inl h)
+    have hnoIn : ¬ HasInducedInPendant D := fun h => hno (Or.inr (Or.inl h))
+    have hnoOut : ¬ HasInducedOutPendant D := fun h => hno (Or.inr (Or.inr h))
+    have hc52 : ∀ {v w : Fin n}, IsCriticalArc D v w → ∃ x, D w x ∧ NonAdj D v x := by
+      intro v w hcrit
+      have hne : (outN D v).Nonempty := ⟨w, mem_outN.mpr hcrit.1⟩
+      have hlt_n : (outN D v).card < n := by
+        have hsub : outN D v ⊆ Finset.univ.erase v := fun y hy => Finset.mem_erase.mpr
+          ⟨fun h => isQFree_irrefl (by decide) hfree v (by subst h; exact mem_outN.mp hy),
+            Finset.mem_univ y⟩
+        have h1 := Finset.card_le_card hsub
+        have h2 : (Finset.univ.erase v : Finset (Fin n)).card = n - 1 := by simp
+        omega
+      obtain ⟨w', hw'O, hw'_lt⟩ := hchild_ind (outN D v) hne hlt_n
+      have hle_min := hcrit.2 w' hw'O
+      rw [Finset.inter_comm] at hw'_lt
+      have hlt_w : (outN D v ∩ outN D w).card < (outN D w).card := by
+        have := hall w; omega
+      have hsdiff_ne : (outN D w \ outN D v).Nonempty := by
+        rw [Finset.nonempty_iff_ne_empty]
+        intro hemp
+        have hsub : outN D w ⊆ outN D v ∩ outN D w := fun x hx =>
+          Finset.mem_inter.mpr ⟨by
+            by_contra hnot
+            have : x ∈ outN D w \ outN D v := Finset.mem_sdiff.mpr ⟨hx, hnot⟩
+            rw [hemp] at this; exact Finset.notMem_empty x this, hx⟩
+        have := Finset.card_le_card hsub; omega
+      obtain ⟨x, hx⟩ := hsdiff_ne
+      have hwx : D w x := mem_outN.mp (Finset.mem_sdiff.mp hx).1
+      have hnvx : ¬ D v x := fun h => (Finset.mem_sdiff.mp hx).2 (mem_outN.mpr h)
+      have hnxv : ¬ D x v := fun h => hfree 3 (by decide) le_rfl v ⟨w, hcrit.1, ⟨x, hwx, ⟨v, h, rfl⟩⟩⟩
+      have hne_vx : v ≠ x := fun h => isQFree_asym (by decide) hfree hcrit.1 (h ▸ hwx)
+      exact ⟨x, hwx, ⟨hne_vx, hnvx, hnxv⟩⟩
+    have hc53 : ∀ {u v w : Fin n}, IsCriticalArc D u v → IsCriticalArc D v w → NonAdj D u w := by
+      intro u v w huv hvw
+      have hnwu : ¬ D w u := fun h => hfree 3 (by decide) le_rfl u ⟨v, huv.1, ⟨w, hvw.1, ⟨u, h, rfl⟩⟩⟩
+      have hne_uw : u ≠ w := fun h => isQFree_asym (by decide) hfree huv.1 (h ▸ hvw.1)
+      refine ⟨hne_uw, ?_, hnwu⟩
+      intro huw
+      obtain ⟨x, hvx, hux⟩ := hc52 huv
+      have hwx : D w x := by
+        have hxw : ¬ D x w := fun h =>
+          razborov_claim_5_1 hfree hnoTC hnoIn huv w x ⟨huw, hvw.1, hvx, h, hux⟩
+        have hne_wx : w ≠ x := fun h => hux.2.1 (h ▸ huw)
+        by_contra hnwx
+        exact hnoOut ⟨u, v, w, x, huv.1, hvw.1, huw, hvx, hux.symm, ⟨hne_wx.symm, hxw, hnwx⟩⟩
+      have hsub : outN D v ∩ outN D x ⊆ (outN D v ∩ outN D w).erase x := by
+        intro z hz
+        have hvz : D v z := mem_outN.mp (Finset.mem_inter.mp hz).1
+        have hxz : D x z := mem_outN.mp (Finset.mem_inter.mp hz).2
+        have hzx_ne : z ≠ x := fun h => isQFree_irrefl (by decide) hfree x (h ▸ hxz)
+        have hzu : ¬ D z u := fun h => hfree 3 (by decide) le_rfl u ⟨v, huv.1, ⟨z, hvz, ⟨u, h, rfl⟩⟩⟩
+        have huz : ¬ D u z := fun h =>
+          razborov_claim_5_1 hfree hnoTC hnoIn huv z x ⟨h, hvz, hvx, hxz, hux⟩
+        have hne_uz : u ≠ z := fun h => isQFree_asym (by decide) hfree huv.1 (h ▸ hvz)
+        have hwz : D w z := by
+          have hzw : ¬ D z w := fun h => hfree 3 (by decide) le_rfl w ⟨x, hwx, ⟨z, hxz, ⟨w, h, rfl⟩⟩⟩
+          have hne_wz : w ≠ z := fun h => huz (h ▸ huw)
+          by_contra hnwz
+          exact hnoOut ⟨u, v, w, z, huv.1, hvw.1, huw, hvz, ⟨hne_uz.symm, hzu, huz⟩,
+            ⟨hne_wz.symm, hzw, hnwz⟩⟩
+        exact Finset.mem_erase.mpr ⟨hzx_ne, Finset.mem_inter.mpr ⟨mem_outN.mpr hvz, mem_outN.mpr hwz⟩⟩
+      have hx_mem : x ∈ outN D v ∩ outN D w := Finset.mem_inter.mpr ⟨mem_outN.mpr hvx, mem_outN.mpr hwx⟩
+      have hlt : (outN D v ∩ outN D x).card < (outN D v ∩ outN D w).card := by
+        have h1 := Finset.card_le_card hsub
+        have h2 := Finset.card_erase_of_mem hx_mem
+        have hpos : 0 < (outN D v ∩ outN D w).card := Finset.card_pos.mpr ⟨x, hx_mem⟩
+        omega
+      have hge := hvw.2 x (mem_outN.mpr hvx)
+      omega
+    have hc54 : ∀ {u v w : Fin n}, IsCriticalArc D u v → IsCriticalArc D v w →
+        ∀ x, ¬ (D u x ∧ D w x) := by
+      intro u v w huv hvw x ⟨hux, hwx⟩
+      have huw := hc53 huv hvw
+      have hxv : ¬ D x v := fun h => hfree 3 (by decide) le_rfl v ⟨w, hvw.1, ⟨x, hwx, ⟨v, h, rfl⟩⟩⟩
+      have hvx : ¬ D v x := fun h =>
+        razborov_claim_5_1 hfree hnoTC hnoIn huv x w ⟨hux, h, hvw.1, hwx, huw⟩
+      have hne_vx : v ≠ x := fun h => isQFree_asym (by decide) hfree hvw.1 (h ▸ hwx)
+      exact hnoTC ⟨u, v, w, x, huv.1, hvw.1, hux, hwx, huw, ⟨hne_vx, hvx, hxv⟩⟩
+    have hc55 : ∀ {u v w : Fin n}, IsCriticalArc D u v → IsCriticalArc D v w →
+        3 * (outN D u ∩ outN D v).card < (outN D u ∩ inN D w).card := by
+      intro u v w huv hvw
+      have huw := hc53 huv hvw
+      let U := outN D u ∩ inN D w
+      have hUne : U.Nonempty := ⟨v, Finset.mem_inter.mpr ⟨mem_outN.mpr huv.1, mem_inN.mpr hvw.1⟩⟩
+      have hUlt : U.card < n := by
+        have hsub : U ⊆ Finset.univ.erase u := fun x hx => Finset.mem_erase.mpr
+          ⟨fun h => isQFree_irrefl (by decide) hfree u
+              (by subst h; exact mem_outN.mp (Finset.mem_inter.mp hx).1),
+            Finset.mem_univ x⟩
+        have h1 := Finset.card_le_card hsub
+        have h2 : (Finset.univ.erase u : Finset (Fin n)).card = n - 1 := by simp
+        omega
+      obtain ⟨v', hv'U, hv'_lt⟩ := hchild_ind U hUne hUlt
+      have hv'u : D u v' := mem_outN.mp (Finset.mem_inter.mp hv'U).1
+      have hv'w : D v' w := mem_inN.mp (Finset.mem_inter.mp hv'U).2
+      have hsub : outN D u ∩ outN D v' ⊆ outN D v' ∩ U := by
+        intro x hx
+        have hux : D u x := mem_outN.mp (Finset.mem_inter.mp hx).1
+        have hv'x : D v' x := mem_outN.mp (Finset.mem_inter.mp hx).2
+        have hxw : D x w := by
+          have hwx : ¬ D w x := fun h => hc54 huv hvw x ⟨hux, h⟩
+          have hne_xw : x ≠ w := fun h => huw.2.1 (h ▸ hux)
+          by_contra hnxw
+          exact hnoOut ⟨u, v', x, w, hv'u, hv'x, hux, hv'w, huw.symm, ⟨hne_xw.symm, hwx, hnxw⟩⟩
+        exact Finset.mem_inter.mpr ⟨mem_outN.mpr hv'x,
+          Finset.mem_inter.mpr ⟨mem_outN.mpr hux, mem_inN.mpr hxw⟩⟩
+      have hle1 := huv.2 v' (mem_outN.mpr hv'u)
+      have hle2 := Finset.card_le_card hsub
+      change 3 * (outN D u ∩ outN D v).card < U.card
+      omega
+    have hc56 : ∀ {u v w : Fin n}, IsCriticalArc D u v → IsCriticalArc D v w →
+        ((outN D u).card : ℤ) + ((outN D v).card : ℤ) + ((outN D w).card : ℤ) +
+          razPhi D u v - razPhi D v w ≤ (n : ℤ) - 1 := fun huv hvw =>
+      razborov_claim_5_6_core hfree hnoTC huv.1 hvw.1 (hc53 huv hvw) (hc55 huv hvw)
+    let next : Fin n → Fin n := fun u => Classical.choose (hcrit_ex u)
+    have hnext : ∀ u, IsCriticalArc D u (next u) := fun u => Classical.choose_spec (hcrit_ex u)
+    obtain ⟨l, hl_nz, c, hc⟩ := exists_cycle_of_fn hn next
+    have hcrit_c : ∀ i : Fin l, IsCriticalArc D (c i) (c (i + 1)) := fun i => by
+      rw [← hc i]; exact hnext (c i)
+    have hstep : ∀ i : Fin l,
+        ((outN D (c i)).card : ℤ) + ((outN D (c (i + 1))).card : ℤ) +
+        ((outN D (c (i + 2))).card : ℤ) +
+        razPhi D (c i) (c (i + 1)) - razPhi D (c (i + 1)) (c (i + 2)) ≤ (n : ℤ) - 1 := fun i => by
+      have h1 := hcrit_c i
+      have h2 := hcrit_c (i + 1)
+      rw [fin_add_one_add_one] at h2
+      exact hc56 h1 h2
+    have hsum_le := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => hstep i
+    have hshift : ∀ f : Fin l → ℤ, ∑ i : Fin l, f (i + 1) = ∑ i : Fin l, f i := fun f =>
+      Equiv.sum_comp (Equiv.addRight (1 : Fin l)) f
+    have hshift2 : ∀ f : Fin l → ℤ, ∑ i : Fin l, f (i + 2) = ∑ i : Fin l, f i := fun f =>
+      Equiv.sum_comp (Equiv.addRight (2 : Fin l)) f
+    simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+      Fintype.card_fin, nsmul_eq_mul] at hsum_le
+    have hs1 := hshift (fun i => ((outN D (c i)).card : ℤ))
+    have hs2 := hshift2 (fun i => ((outN D (c i)).card : ℤ))
+    have hs3 : ∑ i : Fin l, razPhi D (c (i + 1)) (c (i + 2)) =
+        ∑ i : Fin l, razPhi D (c i) (c (i + 1)) := by
+      convert hshift (fun i => razPhi D (c i) (c (i + 1))) using 2 with i
+      rw [fin_add_one_add_one]
+    rw [hs1, hs2, hs3] at hsum_le
+    have hdeg_sum : (l : ℤ) * (n : ℤ) ≤ 3 * ∑ i : Fin l, ((outN D (c i)).card : ℤ) := by
+      rw [Finset.mul_sum]
+      calc (l : ℤ) * (n : ℤ) = ∑ _i : Fin l, (n : ℤ) := by simp
+        _ ≤ ∑ i : Fin l, 3 * ((outN D (c i)).card : ℤ) := Finset.sum_le_sum fun i _ => by
+            have := hall (c i); omega
+    have hl_pos : (0 : ℤ) < (l : ℤ) := by exact_mod_cast NeZero.pos l
+    nlinarith
+
+/-- **Literal `CH(3)` Corollary of Razborov Theorem 3.1:**
+    Every loopless digraph `G` on `n > 0` vertices with minimum outdegree `r > 0`, `n ≤ 3 * r`,
+    avoiding Razborov's three 4-vertex induced subgraphs contains a directed cycle of length `≤ 3`. -/
+theorem literal_CH3_of_razborov_forbidden_free {n r : ℕ} {G : CH.Digraph}
+    (hn : 0 < n) (_hr : 0 < r) (hnr : n ≤ 3 * r)
+    (hloop : CH.Loopless G n) (hmin : CH.MinOutdegreeAtLeast G n r)
+    (hno : ¬ HasRazborovForbidden (chAdj G n)) :
+    CH.HasDirectedCycleAtMost G n 3 := by
+  by_contra hnocyc
+  have hfree := ch_noCycle_to_isQFree hloop hnocyc
+  obtain ⟨v, hv⟩ := ch3_of_not_hasRazborovForbidden n hn (chAdj G n) hfree hno
+  have hdeg := ch_minOutdeg_to_finset_card hmin v
+  omega
+
+/-! ### Part 4: Sharpest Single-Leaf `CH(q = 3)` Closure Target — `Psi2Arc` & `Psi2AutomatonDual` -/
+
+/-- Unweighted single-arc conjecture `Psi2ArcUnweighted`: every 3-free digraph with at least
+    one arc has an arc `u → v` with `2 * |O_u ∩ O_v| ≤ |I_v \ (O_u ∪ {u})|`. -/
+def Psi2ArcUnweighted {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] : Prop :=
+  (∃ u v : V, D u v) →
+    ∃ u v : V, D u v ∧
+      2 * (outN D u ∩ outN D v).card ≤ (inN D v \ (outN D u ∪ {u})).card
+
+/-- Weighted single-arc property `Psi2ArcWeighted D w`: `∃ u → v, psi2Weight D w u v ≤ 0`. -/
+def Psi2ArcWeighted {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) : Prop :=
+  (∃ u v : V, D u v) → ∃ u v : V, D u v ∧ psi2Weight D w u v ≤ 0
+
+/-- **Exact 3-Free 4-State Automaton Dual (`Psi2AutomatonDual D`):**
+    There exists a nonzero nonnegative arc measure `μ : V → V → ℝ` supported on `A(D)` such that
+    for EVERY vertex `x : V`, `2 * μ(I_x → I_x) ≤ μ(O_x → O_x) + μ(Z_x → O_x)`. -/
+def Psi2AutomatonDual {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] : Prop :=
+  (∃ u v : V, D u v) →
+    ∃ μ : V → V → ℝ,
+      (∀ u v, 0 ≤ μ u v) ∧
+      (∀ u v, ¬ D u v → μ u v = 0) ∧
+      (0 < ∑ u : V, ∑ v : V, μ u v) ∧
+      ∀ x : V,
+        2 * (∑ u ∈ inN D x, ∑ v ∈ inN D x, μ u v) ≤
+          (∑ u ∈ outN D x, ∑ v ∈ outN D x, μ u v) +
+          (∑ u ∈ nonN D x, ∑ v ∈ outN D x, μ u v)
+
+/-- **Exact Sufficiency of the 4-State Automaton Dual (`Psi2AutomatonDual D ⇒ ∀ w ≥ 0, Psi2ArcWeighted D w`):**
+    Double-counting `∑_{u, v} μ(u, v) * psi2Weight D w u v` directly yields `≤ 0` for EVERY
+    nonnegative weight vector `w : V → ℝ`. -/
+theorem psi2Arc_of_automatonDual {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} [DecidableRel D] (hf : IsQFree D 3)
+    (hdual : Psi2AutomatonDual D) (w : V → ℝ) (hw : ∀ x, 0 ≤ w x) :
+    Psi2ArcWeighted D w := by
+  intro harc
+  obtain ⟨μ, hμ_nn, hμ_supp, hμ_pos, hμ_auto⟩ := hdual harc
+  -- Compute `∑ u, ∑ v, μ u v * psi2Weight D w u v` by swapping sums with `x : V`:
+  have hswap : ∑ u : V, ∑ v : V, μ u v * psi2Weight D w u v =
+      ∑ x : V, w x * (2 * (∑ u ∈ inN D x, ∑ v ∈ inN D x, μ u v) -
+        ((∑ u ∈ outN D x, ∑ v ∈ outN D x, μ u v) +
+         (∑ u ∈ nonN D x, ∑ v ∈ outN D x, μ u v))) := by
+    have h1 : ∀ u v : V, μ u v * psi2Weight D w u v =
+        ∑ x : V, w x * (2 * (if x ∈ outN D u ∩ outN D v then μ u v else 0) -
+          (if x ∈ inN D v \ (outN D u ∪ {u}) then μ u v else 0)) := by
+      intro u v
+      unfold psi2Weight
+      have hs1 : ∑ x ∈ outN D u ∩ outN D v, w x =
+          ∑ x : V, if x ∈ outN D u ∩ outN D v then w x else 0 := by
+        rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
+      have hs2 : ∑ x ∈ inN D v \ (outN D u ∪ {u}), w x =
+          ∑ x : V, if x ∈ inN D v \ (outN D u ∪ {u}) then w x else 0 := by
+        rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
+      rw [hs1, hs2, mul_sub, ← mul_assoc, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun x _ => ?_
+      split_ifs <;> ring
+    simp_rw [h1]
+    rw [Finset.sum_comm]
+    have hcomm2 : ∀ u : V,
+        ∑ v : V, ∑ x : V, w x * (2 * (if x ∈ outN D u ∩ outN D v then μ u v else 0) -
+          (if x ∈ inN D v \ (outN D u ∪ {u}) then μ u v else 0)) =
+        ∑ x : V, ∑ v : V, w x * (2 * (if x ∈ outN D u ∩ outN D v then μ u v else 0) -
+          (if x ∈ inN D v \ (outN D u ∪ {u}) then μ u v else 0)) := fun u => Finset.sum_comm
+    -- Swap `(u, v)` and `x` directly:
+    calc ∑ v : V, ∑ u : V, ∑ x : V, w x *
+            (2 * (if x ∈ outN D u ∩ outN D v then μ u v else 0) -
+              (if x ∈ inN D v \ (outN D u ∪ {u}) then μ u v else 0))
+        = ∑ x : V, ∑ u : V, ∑ v : V, w x *
+            (2 * (if x ∈ outN D u ∩ outN D v then μ u v else 0) -
+              (if x ∈ inN D v \ (outN D u ∪ {u}) then μ u v else 0)) := by
+            rw [Finset.sum_comm]
+            simp_rw [hcomm2]
+            rw [Finset.sum_comm]
+      _ = ∑ x : V, w x * (2 * (∑ u ∈ inN D x, ∑ v ∈ inN D x, μ u v) -
+            ((∑ u ∈ outN D x, ∑ v ∈ outN D x, μ u v) +
+             (∑ u ∈ nonN D x, ∑ v ∈ outN D x, μ u v))) := by
+            refine Finset.sum_congr rfl fun x _ => ?_
+            simp_rw [← Finset.mul_sum]
+            congr 1
+            simp only [Finset.sum_sub_distrib, ← Finset.mul_sum]
+            congr 1
+            · congr 1
+              have hfilter_eq : Finset.univ.filter (fun u => u ∈ inN D x) = inN D x := by
+                ext u; simp
+              have hinner : ∀ u : V,
+                  (∑ v : V, if x ∈ outN D u ∩ outN D v then μ u v else 0) =
+                  if u ∈ inN D x then ∑ v ∈ inN D x, μ u v else 0 := by
+                intro u
+                by_cases hu : D u x
+                · simp only [mem_inN, hu, ↓reduceIte, Finset.mem_inter, mem_outN, true_and]
+                  rw [← Finset.sum_filter]
+                  rfl
+                · simp only [mem_inN, hu, ↓reduceIte, Finset.mem_inter, mem_outN, false_and]
+                  simp
+              simp_rw [hinner]
+              rw [← Finset.sum_filter, hfilter_eq]
+            · have hdisj_OZ : Disjoint (outN D x) (nonN D x) := by
+                rw [Finset.disjoint_left]
+                intro u hu1 hu2
+                exact (mem_nonN.mp hu2).2.1 (mem_outN.mp hu1)
+              rw [← Finset.sum_union hdisj_OZ]
+              have hinner : ∀ u : V,
+                  (∑ v : V, if x ∈ inN D v \ (outN D u ∪ {u}) then μ u v else 0) =
+                  if u ∈ outN D x ∪ nonN D x then ∑ v ∈ outN D x, μ u v else 0 := by
+                intro u
+                have hcond : (u ≠ x ∧ ¬ D u x) ↔ u ∈ outN D x ∪ nonN D x := by
+                  simp only [Finset.mem_union, mem_outN, mem_nonN]
+                  constructor
+                  · rintro ⟨hne, hnux⟩
+                    by_cases hxu : D x u
+                    · exact Or.inl hxu
+                    · exact Or.inr ⟨hne, hxu, hnux⟩
+                  · rintro (hxu | ⟨hne, _, hnux⟩)
+                    · exact ⟨fun h => isQFree_irrefl (by decide) hf x (h ▸ hxu),
+                        fun h => isQFree_asym (by decide) hf hxu h⟩
+                    · exact ⟨hne, hnux⟩
+                by_cases hu : u ∈ outN D x ∪ nonN D x
+                · have ⟨hne, hnux⟩ := hcond.mpr hu
+                  simp only [hu, ↓reduceIte, Finset.mem_sdiff, Finset.mem_union,
+                    Finset.mem_singleton, mem_inN, mem_outN]
+                  have hfilt : ∀ v : V, (D x v ∧ ¬ (D u x ∨ x = u)) ↔ D x v := fun v => by
+                    constructor
+                    · exact fun h => h.1
+                    · exact fun h => ⟨h, fun hor => hor.elim hnux (fun heq => hne heq.symm)⟩
+                  simp_rw [hfilt]
+                  rw [← Finset.sum_filter]
+                  rfl
+                · simp only [hu, ↓reduceIte]
+                  refine Finset.sum_eq_zero fun v _ => ?_
+                  rw [ite_eq_right_iff]
+                  intro hmem
+                  exfalso
+                  have h1 := Finset.mem_sdiff.mp hmem
+                  have hne : u ≠ x := fun h => h1.2 (Finset.mem_union_right _ (by simp [h]))
+                  have hnux : ¬ D u x := fun h => h1.2 (Finset.mem_union_left _ (mem_outN.mpr h))
+                  exact hu (hcond.mp ⟨hne, hnux⟩)
+              simp_rw [hinner]
+              rw [← Finset.sum_filter]
+              congr 1; ext u; simp
+  have hsum_nonpos : ∑ u : V, ∑ v : V, μ u v * psi2Weight D w u v ≤ 0 := by
+    rw [hswap]
+    exact Finset.sum_nonpos fun x _ => mul_nonpos_of_nonneg_of_nonpos (hw x) (by linarith [hμ_auto x])
+  by_contra hall
+  push Not at hall
+  have hstrict : 0 < ∑ u : V, ∑ v : V, μ u v * psi2Weight D w u v := by
+    -- Exists `(u0, v0)` with `0 < μ u0 v0` (since `0 < ∑ u, ∑ v, μ u v`), hence `D u0 v0`!
+    obtain ⟨u0, v0, hv0_pos⟩ : ∃ u0 v0 : V, 0 < μ u0 v0 := by
+      by_contra hno
+      push Not at hno
+      have hle0 : ∑ u : V, ∑ v : V, μ u v ≤ 0 :=
+        Finset.sum_nonpos fun u _ => Finset.sum_nonpos fun v _ => hno u v
+      linarith
+    have hdu0v0 : D u0 v0 := by
+      by_contra hno
+      have := hμ_supp u0 v0 hno
+      linarith
+    have hnn_all : ∀ u v : V, 0 ≤ μ u v * psi2Weight D w u v := fun u v => by
+      by_cases huv : D u v
+      · exact mul_nonneg (hμ_nn u v) (hall u v huv).le
+      · rw [hμ_supp u v huv, zero_mul]
+    have hpos_term : 0 < μ u0 v0 * psi2Weight D w u0 v0 := mul_pos hv0_pos (hall u0 v0 hdu0v0)
+    have h1 : μ u0 v0 * psi2Weight D w u0 v0 ≤ ∑ v : V, μ u0 v * psi2Weight D w u0 v :=
+      Finset.single_le_sum (fun v _ => hnn_all u0 v) (Finset.mem_univ v0)
+    have h2 : ∑ v : V, μ u0 v * psi2Weight D w u0 v ≤
+        ∑ u : V, ∑ v : V, μ u v * psi2Weight D w u v :=
+      Finset.single_le_sum (fun u _ => Finset.sum_nonneg fun v _ => hnn_all u v) (Finset.mem_univ u0)
+    linarith
+  linarith
+
+/-- **2-Line Proof of Weighted-Eulerian `Psi2Arc`:**
+    If `outLoad D w x = inLoadW D w x` for every `x` (`w > 0`), pick `u* = argmin (w(O_u) + w u)`
+    and apply weighted `SNC` on `D[O_{u*}]`! -/
+theorem psi2Arc_of_eulerian {m : ℕ}
+    {D : Fin m → Fin m → Prop} [DecidableRel D] (hf : IsQFree D 3)
+    {w : Fin m → ℝ} (hw : ∀ x, 0 < w x)
+    (heul : ∀ x : Fin m, outLoad D w x = inLoadW D w x) :
+    Psi2ArcWeighted D w := by
+  intro ⟨u0, v0, hu0v0⟩
+  let S : Finset (Fin m) := Finset.univ.filter (fun u => (outN D u).Nonempty)
+  have hSne : S.Nonempty := ⟨u0, Finset.mem_filter.mpr ⟨Finset.mem_univ u0, ⟨v0, mem_outN.mpr hu0v0⟩⟩⟩
+  obtain ⟨u, huS, humin⟩ := Finset.exists_min_image S (fun x => outLoad D w x + w x) hSne
+  have hOu_ne : (outN D u).Nonempty := (Finset.mem_filter.mp huS).2
+  -- Apply weighted `SNC` to `D[outN D u]`!
+  let k := (outN D u).card
+  let e : Fin k ≃ {x : Fin m // x ∈ outN D u} :=
+    (Fintype.equivFinOfCardEq (Fintype.card_coe (outN D u))).symm
+  let D' : Fin k → Fin k → Prop := fun a b => D (e a).1 (e b).1
+  have hf' : IsQFree D' 3 := by
+    simpa [D'] using isQFree_transport e.symm (isQFree_subtype hf (· ∈ outN D u))
+  let w' : Fin k → ℝ := fun a => w (e a).1
+  obtain ⟨a, ha⟩ := weighted_snc_threeFree_direct hOu_ne.card_pos hf' w' (fun a => (hw _).le)
+  let v : Fin m := (e a).1
+  have huv : D u v := mem_outN.mp (e a).2
+  have hsum_eq : ∑ b : Fin k, w' b = outLoad D w u := by
+    unfold outLoad
+    rw [← Finset.sum_attach (outN D u) w]
+    exact Equiv.sum_comp e (fun x : outN D u => w x.1)
+  have hout_eq : outLoad D' w' a = ∑ x ∈ outN D u ∩ outN D v, w x := by
+    unfold outLoad
+    have hbij : ∑ b ∈ outN D' a, w' b = ∑ x ∈ (outN D' a).image (fun b => (e b).1), w x := by
+      rw [Finset.sum_image (fun b1 _ b2 _ h => e.injective (Subtype.ext h))]
+    rw [hbij]; congr 1; ext x
+    simp only [Finset.mem_image, Finset.mem_inter, mem_outN]
+    constructor
+    · rintro ⟨b, hab, rfl⟩; exact ⟨mem_outN.mp (e b).2, hab⟩
+    · rintro ⟨hux, hvx⟩; exact ⟨e.symm ⟨x, mem_outN.mpr hux⟩, by simpa [D', v] using hvx, by simp⟩
+  have hin_eq : inLoadW D' w' a = ∑ x ∈ outN D u ∩ inN D v, w x := by
+    unfold inLoadW
+    have hbij : ∑ b ∈ inN D' a, w' b = ∑ x ∈ (inN D' a).image (fun b => (e b).1), w x := by
+      rw [Finset.sum_image (fun b1 _ b2 _ h => e.injective (Subtype.ext h))]
+    rw [hbij]; congr 1; ext x
+    simp only [Finset.mem_image, Finset.mem_inter, mem_outN, mem_inN]
+    constructor
+    · rintro ⟨b, hab, rfl⟩; exact ⟨mem_outN.mp (e b).2, hab⟩
+    · rintro ⟨hux, hxv⟩; exact ⟨e.symm ⟨x, mem_outN.mpr hux⟩, by simpa [D', v] using hxv, by simp⟩
+  rw [hout_eq, hin_eq, hsum_eq] at ha
+  have hv_mem_S : v ∈ S := by
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ v, ?_⟩
+    by_contra hemp
+    rw [Finset.not_nonempty_iff_eq_empty] at hemp
+    have hO0 : outLoad D w v = 0 := by simp [outLoad, hemp]
+    have hIpos : 0 < inLoadW D w v := by
+      unfold inLoadW
+      exact Finset.sum_pos (fun x _ => hw x) ⟨u, mem_inN.mpr huv⟩
+    linarith [heul v]
+  have hmin_v : outLoad D w u + w u ≤ outLoad D w v + w v := humin v hv_mem_S
+  refine ⟨u, v, huv, ?_⟩
+  rw [psi2Weight_eq_expanded hf w huv]
+  have hv_w' : w' a = w v := rfl
+  linarith [heul v]
+
+/-- **2-Line Closure Whenever Some `O_u` Has a Sink (`O_u ∩ O_v = ∅`):** -/
+theorem psi2Arc_of_sink_in_outN {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} [DecidableRel D] {w : V → ℝ} (hw : ∀ x, 0 ≤ w x)
+    {u v : V} (_huv : D u v) (hsink : outN D u ∩ outN D v = ∅) :
+    psi2Weight D w u v ≤ 0 := by
+  unfold psi2Weight
+  rw [hsink, Finset.sum_empty, mul_zero, zero_sub]
+  exact neg_nonpos.mpr (Finset.sum_nonneg fun x _ => hw x)
+
+/-- **1-Line Unconditional Factor-1 Theorem (`ψ₁(u, v) ≤ 0`):**
+    For EVERY oriented graph `D` with an arc and EVERY `w > 0`, there exists an arc `u → v`
+    with `w(O_u ∩ O_v) ≤ w(I_v \ (O_u ∪ {u}))`, via `∑_{u→v} w_u w_v ψ₁ = -K_{2,1,w} ≤ 0`! -/
+theorem psi1Arc_unconditional {V : Type*} [Fintype V] [DecidableEq V]
+    {D : V → V → Prop} [DecidableRel D] (hf : IsQFree D 2)
+    {w : V → ℝ} (hw : ∀ x, 0 < w x) (harc : ∃ u v : V, D u v) :
+    ∃ u v : V, D u v ∧
+      (∑ x ∈ outN D u ∩ outN D v, w x) ≤ (∑ x ∈ inN D v \ (outN D u ∪ {u}), w x) := by
+  -- Double count: `∑_{u→v} w u * w v * w(O_u ∩ O_v) = ∑_{u→v} w u * w v * w(I_u ∩ I_v)`!
+  have htri : ∑ u : V, ∑ v ∈ outN D u, w u * w v * (∑ x ∈ outN D u ∩ outN D v, w x) =
+      ∑ u : V, ∑ v ∈ outN D u, w u * w v * (∑ x ∈ inN D u ∩ inN D v, w x) := by
+    have hL : ∑ u : V, ∑ v ∈ outN D u, w u * w v * (∑ x ∈ outN D u ∩ outN D v, w x) =
+        ∑ a : V, ∑ b : V, ∑ c : V,
+          if D a b ∧ D b c ∧ D a c then w a * w b * w c else 0 := by
+      refine Finset.sum_congr rfl fun a _ => ?_
+      have hfilt_a : Finset.univ.filter (fun b => D a b) = outN D a := by ext b; simp [outN]
+      rw [← hfilt_a, Finset.sum_filter]
+      refine Finset.sum_congr rfl fun b _ => ?_
+      by_cases hab : D a b
+      · simp only [hab, ↓reduceIte, true_and]
+        rw [Finset.mul_sum, hfilt_a]
+        have hfilt_c : Finset.univ.filter (fun c => D b c ∧ D a c) = outN D a ∩ outN D b := by
+          ext c; simp [mem_outN, and_comm]
+        rw [← hfilt_c, Finset.sum_filter]
+      · simp only [hab, ↓reduceIte, false_and, Finset.sum_const_zero]
+    have hR : ∑ u : V, ∑ v ∈ outN D u, w u * w v * (∑ x ∈ inN D u ∩ inN D v, w x) =
+        ∑ b : V, ∑ c : V, ∑ a : V,
+          if D a b ∧ D b c ∧ D a c then w a * w b * w c else 0 := by
+      refine Finset.sum_congr rfl fun b _ => ?_
+      have hfilt_b : Finset.univ.filter (fun c => D b c) = outN D b := by ext c; simp [outN]
+      rw [← hfilt_b, Finset.sum_filter]
+      refine Finset.sum_congr rfl fun c _ => ?_
+      by_cases hbc : D b c
+      · simp only [hbc, ↓reduceIte]
+        rw [Finset.mul_sum]
+        have hfilt_a : Finset.univ.filter (fun a => D a b ∧ True ∧ D a c) = inN D b ∩ inN D c := by
+          ext a; simp [mem_inN]
+        have hcongr : ∑ a : V, (if D a b ∧ True ∧ D a c then w a * w b * w c else 0) =
+            ∑ a : V, (if D a b ∧ True ∧ D a c then w b * w c * w a else 0) :=
+          Finset.sum_congr rfl fun a _ => by split_ifs <;> ring
+        rw [hcongr, ← hfilt_a, Finset.sum_filter]
+      · simp only [hbc, ↓reduceIte, false_and, and_false, Finset.sum_const_zero]
+    rw [hL, hR]
+    -- Reorder `(a, b, c) ↔ (b, c, a)`:
+    calc ∑ a : V, ∑ b : V, ∑ c : V,
+            (if D a b ∧ D b c ∧ D a c then w a * w b * w c else 0)
+        = ∑ b : V, ∑ a : V, ∑ c : V,
+            (if D a b ∧ D b c ∧ D a c then w a * w b * w c else 0) := Finset.sum_comm
+      _ = ∑ b : V, ∑ c : V, ∑ a : V,
+            (if D a b ∧ D b c ∧ D a c then w a * w b * w c else 0) :=
+          Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+  -- Since `inN D u ∩ inN D v ⊆ inN D v \ (outN D u ∪ {u})`, LHS ≤ RHS!
+  have hsub : ∀ u v : V, inN D u ∩ inN D v ⊆ inN D v \ (outN D u ∪ {u}) := by
+    intro u v x hx
+    have hxu : D x u := mem_inN.mp (Finset.mem_inter.mp hx).1
+    have hxv : D x v := mem_inN.mp (Finset.mem_inter.mp hx).2
+    refine Finset.mem_sdiff.mpr ⟨mem_inN.mpr hxv, ?_⟩
+    simp only [Finset.mem_union, mem_outN, Finset.mem_singleton, not_or]
+    exact ⟨fun hux => isQFree_asym le_rfl hf hxu hux,
+      fun h => isQFree_irrefl (by decide) hf u (h ▸ hxu)⟩
+  have hsum_le : ∑ u : V, ∑ v ∈ outN D u, w u * w v * (∑ x ∈ outN D u ∩ outN D v, w x) ≤
+      ∑ u : V, ∑ v ∈ outN D u, w u * w v * (∑ x ∈ inN D v \ (outN D u ∪ {u}), w x) := by
+    rw [htri]
+    refine Finset.sum_le_sum fun u _ => Finset.sum_le_sum fun v _ => ?_
+    exact mul_le_mul_of_nonneg_left
+      (Finset.sum_le_sum_of_subset_of_nonneg (hsub u v) (fun x _ _ => (hw x).le))
+      (mul_nonneg (hw u).le (hw v).le)
+  by_contra hall
+  push Not at hall
+  obtain ⟨u0, v0, hu0v0⟩ := harc
+  have hstrict : ∑ u : V, ∑ v ∈ outN D u, w u * w v * (∑ x ∈ inN D v \ (outN D u ∪ {u}), w x) <
+      ∑ u : V, ∑ v ∈ outN D u, w u * w v * (∑ x ∈ outN D u ∩ outN D v, w x) := by
+    refine Finset.sum_lt_sum (fun u _ => Finset.sum_le_sum fun v hv => ?_) ⟨u0, Finset.mem_univ u0, ?_⟩
+    · exact mul_le_mul_of_nonneg_left (hall u v (mem_outN.mp hv)).le
+        (mul_nonneg (hw u).le (hw v).le)
+    · refine Finset.sum_lt_sum (fun v hv => ?_) ⟨v0, mem_outN.mpr hu0v0, ?_⟩
+      · exact mul_le_mul_of_nonneg_left (hall u0 v (mem_outN.mp hv)).le
+          (mul_nonneg (hw u0).le (hw v).le)
+      · exact mul_lt_mul_of_pos_left (hall u0 v0 hu0v0) (mul_pos (hw u0) (hw v0))
+  linarith
+
+/-- Lexicographic `C_4[H]` blowup on `Fin 4 × Fin n`. -/
+def c4Blowup {n : ℕ} (H : Fin n → Fin n → Prop) (p q : Fin 4 × Fin n) : Prop :=
+  (p.1 = q.1 ∧ H p.2 q.2) ∨ (p.1 + 1 = q.1)
+
+instance {n : ℕ} (H : Fin n → Fin n → Prop) [DecidableRel H] : DecidableRel (c4Blowup H) :=
+  fun _ _ => inferInstanceAs (Decidable (_ ∨ _))
+
+lemma isQFree_c4Blowup {n : ℕ} {H : Fin n → Fin n → Prop} (hf : IsQFree H 3) :
+    IsQFree (c4Blowup H) 3 := by
+  have hfin4 : ∀ (x c : Fin 4), c ≠ 0 → x + c ≠ x := by
+    intro x c hc h
+    apply hc
+    have h0 : x + c = x + 0 := by simpa using h
+    exact add_left_cancel h0
+  have h1ne : (1 : Fin 4) ≠ 0 := by decide
+  have h2ne : (2 : Fin 4) ≠ 0 := by decide
+  have h3ne : (3 : Fin 4) ≠ 0 := by decide
+  intro l hl1 hl3 p hw
+  have hnot1 : ¬ c4Blowup H p p := by
+    rintro (⟨_, h⟩ | h)
+    · exact isQFree_irrefl (by decide) hf p.2 h
+    · exact hfin4 p.1 1 h1ne h
+  have hnot2 : ∀ a b : Fin 4 × Fin n, c4Blowup H a b → c4Blowup H b a → False := by
+    intro a b hab hba
+    rcases hab with ⟨h1, h2⟩ | h1 <;> rcases hba with ⟨h3, h4⟩ | h3
+    · exact isQFree_asym (by decide) hf h2 h4
+    · rw [← h1] at h3; exact hfin4 a.1 1 h1ne h3
+    · rw [h3] at h1; exact hfin4 a.1 1 h1ne h1
+    · rw [← h1, add_assoc] at h3; exact hfin4 a.1 2 h2ne h3
+  by_cases hl_eq1 : l = 1
+  · subst hl_eq1; rcases hw with ⟨q, hpq, hq⟩; rw [hq] at hpq; exact hnot1 hpq
+  · by_cases hl_eq2 : l = 2
+    · subst hl_eq2; rcases hw with ⟨q, hpq, r, hqr, hr⟩; rw [hr] at hqr; exact hnot2 p q hpq hqr
+    · have hl_eq3 : l = 3 := by omega
+      subst hl_eq3
+      rcases hw with ⟨q, hpq, r, hqr, p', hrp, hp'⟩
+      rw [hp'] at hrp
+      rcases hpq with ⟨h1, h1'⟩ | h1 <;> rcases hqr with ⟨h2, h2'⟩ | h2 <;>
+        rcases hrp with ⟨h3, h3'⟩ | h3
+      · exact hf 3 (by decide) le_rfl p.2 ⟨q.2, h1', ⟨r.2, h2', ⟨p.2, h3', rfl⟩⟩⟩
+      · exact hfin4 p.1 1 h1ne (by calc p.1 + 1 = r.1 + 1 := by rw [h1, h2]
+                                        _ = p.1 := h3)
+      · exact hfin4 p.1 1 h1ne (by calc p.1 + 1 = q.1 + 1 := by rw [h1]
+                                        _ = r.1 := h2
+                                        _ = p.1 := h3)
+      · exact hfin4 p.1 2 h2ne (by calc p.1 + 2 = (q.1 + 1) + 1 := by rw [show (2 : Fin 4) = 1 + 1 from rfl, ← add_assoc, h1]
+                                        _ = r.1 + 1 := by rw [h2]
+                                        _ = p.1 := h3)
+      · exact hfin4 p.1 1 h1ne (by calc p.1 + 1 = q.1 := h1
+                                        _ = r.1 := h2
+                                        _ = p.1 := h3)
+      · exact hfin4 p.1 2 h2ne (by calc p.1 + 2 = (p.1 + 1) + 1 := by rw [show (2 : Fin 4) = 1 + 1 from rfl, ← add_assoc]
+                                        _ = r.1 + 1 := by rw [h1, h2]
+                                        _ = p.1 := h3)
+      · exact hfin4 p.1 2 h2ne (by calc p.1 + 2 = (p.1 + 1) + 1 := by rw [show (2 : Fin 4) = 1 + 1 from rfl, ← add_assoc]
+                                        _ = q.1 + 1 := by rw [h1]
+                                        _ = r.1 := h2
+                                        _ = p.1 := h3)
+      · exact hfin4 p.1 3 h3ne (by calc p.1 + 3 = ((p.1 + 1) + 1) + 1 := by rw [show (3 : Fin 4) = (1 + 1) + 1 from rfl, ← add_assoc, ← add_assoc]
+                                        _ = (q.1 + 1) + 1 := by rw [h1]
+                                        _ = r.1 + 1 := by rw [h2]
+                                        _ = p.1 := h3)
+
+/-- **4-Line `C_4[H]` Single-Leaf Closure (`Psi2ArcUnweighted ⇒ CaccettaHaggkvistFixedQ 3`):**
+    If every finite 3-free digraph on `Fin m` satisfies unweighted `Psi2ArcUnweighted`, then
+    full literal `CaccettaHaggkvistFixedQ 3` holds! -/
+theorem literal_CH3_of_psi2Arc_unweighted
+    (hpsi : ∀ m : ℕ, ∀ (D : Fin m → Fin m → Prop) [DecidableRel D],
+      IsQFree D 3 → Psi2ArcUnweighted D) :
+    CaccettaHaggkvistFixedQ 3 := by
+  classical
+  intro n r G hn hr hnr hloop hmin
+  by_contra hnocyc
+  have hfH : IsQFree (chAdj G n) 3 := ch_noCycle_to_isQFree hloop hnocyc
+  have hdegH : ∀ v : Fin n, r ≤ (outN (chAdj G n) v).card := ch_minOutdeg_to_finset_card hmin
+  let D : Fin 4 × Fin n → Fin 4 × Fin n → Prop := c4Blowup (chAdj G n)
+  have hfD : IsQFree D 3 := isQFree_c4Blowup hfH
+  let e : Fin (4 * n) ≃ Fin 4 × Fin n := finProdFinEquiv.symm
+  let D' : Fin (4 * n) → Fin (4 * n) → Prop := fun a b => D (e a) (e b)
+  have hfD' : IsQFree D' 3 := isQFree_transport e.symm hfD
+  have harc' : ∃ a b : Fin (4 * n), D' a b := by
+    let p0 : Fin 4 × Fin n := (0, ⟨0, hn⟩)
+    let p1 : Fin 4 × Fin n := (1, ⟨0, hn⟩)
+    exact ⟨e.symm p0, e.symm p1, by simp [D', D, c4Blowup, p0, p1]⟩
+  obtain ⟨a, b, hab', hle'⟩ := hpsi (4 * n) D' hfD' harc'
+  let p := e a
+  let q := e b
+  have hpq : D p q := hab'
+  -- Transport cardinalities back from `Fin (4 * n)` to `Fin 4 × Fin n`:
+  have hO_eq : (outN D' a ∩ outN D' b).card = (outN D p ∩ outN D q).card := by
+    have himg : (outN D' a ∩ outN D' b).image e = outN D p ∩ outN D q := by
+      ext z; simp only [Finset.mem_image, Finset.mem_inter, mem_outN]
+      constructor
+      · rintro ⟨c, ⟨h1, h2⟩, rfl⟩; exact ⟨h1, h2⟩
+      · rintro ⟨h1, h2⟩; exact ⟨e.symm z, ⟨by simpa [D', p] using h1, by simpa [D', q] using h2⟩, by simp⟩
+    rw [← himg, Finset.card_image_of_injective _ e.injective]
+  have hI_eq : (inN D' b \ (outN D' a ∪ {a})).card = (inN D q \ (outN D p ∪ {p})).card := by
+    have himg : (inN D' b \ (outN D' a ∪ {a})).image e = inN D q \ (outN D p ∪ {p}) := by
+      ext z; simp only [Finset.mem_image, Finset.mem_sdiff, Finset.mem_union, Finset.mem_singleton,
+        mem_inN, mem_outN]
+      constructor
+      · rintro ⟨c, ⟨h1, h2⟩, rfl⟩
+        exact ⟨h1, fun hor => h2 (hor.imp id (fun heq => e.injective heq))⟩
+      · rintro ⟨h1, h2⟩
+        refine ⟨e.symm z, ⟨by simpa [D', q] using h1, fun hor => h2 ?_⟩, by simp⟩
+        rcases hor with h | h
+        · exact Or.inl (by simpa [D', p] using h)
+        · exact Or.inr (by rw [← e.apply_symm_apply z, h])
+    rw [← himg, Finset.card_image_of_injective _ e.injective]
+  rw [hO_eq, hI_eq] at hle'
+  -- Case split on whether `p → q` is intra-block (`p.1 = q.1`) or inter-block (`p.1 + 1 = q.1`):
+  rcases hpq with ⟨hblk, hHpq⟩ | hblk
+  · -- Intra-block: `B_{p.1 + 1} ⊆ outN D p ∩ outN D q` gives `|O_p ∩ O_q| ≥ n`,
+    -- while `inN D q \ (outN D p ∪ {p}) ⊆ B_{q.1 - 1} ∪ (B_{q.1} \ {q})` has size `≤ 2n - 1`!
+    have hO_ge : n ≤ (outN D p ∩ outN D q).card := by
+      let B : Finset (Fin 4 × Fin n) := Finset.univ.image (fun x : Fin n => (p.1 + 1, x))
+      have hB_card : B.card = n := by
+        rw [Finset.card_image_of_injective _ (fun x y h => (Prod.mk.inj h).2),
+          Finset.card_univ, Fintype.card_fin]
+      have hB_sub : B ⊆ outN D p ∩ outN D q := by
+        intro z hz
+        obtain ⟨x, _, rfl⟩ := Finset.mem_image.mp hz
+        exact Finset.mem_inter.mpr ⟨mem_outN.mpr (Or.inr rfl), mem_outN.mpr (Or.inr (by rw [← hblk]))⟩
+      linarith [Finset.card_le_card hB_sub]
+    have hI_le : (inN D q \ (outN D p ∪ {p})).card < 2 * n := by
+      let U : Finset (Fin 4 × Fin n) :=
+        Finset.univ.image (fun x : Fin n => (q.1, x)) ∪
+        Finset.univ.image (fun x : Fin n => (q.1 - 1, x))
+      have hsub : inN D q \ (outN D p ∪ {p}) ⊆ U.erase q := by
+        intro z hz
+        have hzq : D z q := mem_inN.mp (Finset.mem_sdiff.mp hz).1
+        have hne_q : z ≠ q := fun h => isQFree_irrefl (by decide) hfD q (h ▸ hzq)
+        refine Finset.mem_erase.mpr ⟨hne_q, ?_⟩
+        rcases hzq with ⟨hz1, _⟩ | hz1
+        · exact Finset.mem_union_left _ (Finset.mem_image.mpr ⟨z.2, Finset.mem_univ _, by ext <;> simp [hz1]⟩)
+        · exact Finset.mem_union_right _ (Finset.mem_image.mpr ⟨z.2, Finset.mem_univ _, by
+            ext
+            · simp [← hz1]
+            · rfl⟩)
+      have hU_le : U.card ≤ 2 * n := by
+        calc U.card ≤ (Finset.univ.image (fun x : Fin n => (q.1, x))).card +
+              (Finset.univ.image (fun x : Fin n => (q.1 - 1, x))).card := Finset.card_union_le _ _
+          _ = n + n := by
+              rw [Finset.card_image_of_injective _ (fun x y h => (Prod.mk.inj h).2),
+                Finset.card_image_of_injective _ (fun x y h => (Prod.mk.inj h).2),
+                Finset.card_univ, Fintype.card_fin]
+          _ = 2 * n := by omega
+      have hq_mem : q ∈ U := Finset.mem_union_left _
+        (Finset.mem_image.mpr ⟨q.2, Finset.mem_univ _, by ext <;> rfl⟩)
+      have h1 := Finset.card_le_card hsub
+      have h2 := Finset.card_erase_of_mem hq_mem
+      have hU_pos : 0 < U.card := Finset.card_pos.mpr ⟨q, hq_mem⟩
+      omega
+    omega
+  · -- Inter-block (`p.1 + 1 = q.1`):
+    -- `outN D p ∩ outN D q` contains `{(q.1, y) | y ∈ outN H q.2}` (size `≥ r`),
+    -- while `inN D q \ (outN D p ∪ {p})` is `{(p.1, x) | x ∉ outN H p.2 ∪ {p.2}}` (size `≤ n - r - 1`)!
+    have hO_ge : r ≤ (outN D p ∩ outN D q).card := by
+      let S : Finset (Fin 4 × Fin n) := (outN (chAdj G n) q.2).image (fun y => (q.1, y))
+      have hS_card : S.card = (outN (chAdj G n) q.2).card :=
+        Finset.card_image_of_injective _ (fun x y h => (Prod.mk.inj h).2)
+      have hS_sub : S ⊆ outN D p ∩ outN D q := by
+        intro z hz
+        obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp hz
+        exact Finset.mem_inter.mpr
+          ⟨mem_outN.mpr (Or.inr hblk), mem_outN.mpr (Or.inl ⟨rfl, mem_outN.mp hy⟩)⟩
+      calc r ≤ (outN (chAdj G n) q.2).card := hdegH q.2
+        _ = S.card := hS_card.symm
+        _ ≤ (outN D p ∩ outN D q).card := Finset.card_le_card hS_sub
+    have hI_le : (inN D q \ (outN D p ∪ {p})).card + (outN (chAdj G n) p.2).card + 1 ≤ n := by
+      let B0 : Finset (Fin 4 × Fin n) := Finset.univ.image (fun x : Fin n => (p.1, x))
+      let Out0 : Finset (Fin 4 × Fin n) := (outN (chAdj G n) p.2).image (fun x => (p.1, x))
+      have hsub : inN D q \ (outN D p ∪ {p}) ⊆ B0 \ (Out0 ∪ {p}) := by
+        intro z hz
+        have hzq : D z q := mem_inN.mp (Finset.mem_sdiff.mp hz).1
+        have hnot : z ∉ outN D p ∪ {p} := (Finset.mem_sdiff.mp hz).2
+        have hz1 : z.1 = p.1 := by
+          rcases hzq with ⟨h1, _⟩ | h1
+          · exfalso
+            apply hnot
+            exact Finset.mem_union_left _ (mem_outN.mpr (Or.inr (by rw [hblk, h1])))
+          · have : z.1 + 1 = p.1 + 1 := by rw [h1, hblk]
+            exact add_right_cancel this
+        refine Finset.mem_sdiff.mpr ⟨Finset.mem_image.mpr ⟨z.2, Finset.mem_univ _, by ext <;> simp [hz1]⟩, ?_⟩
+        intro hbad
+        apply hnot
+        rcases Finset.mem_union.mp hbad with h1 | h2
+        · obtain ⟨x, hx, hzx⟩ := Finset.mem_image.mp h1
+          exact Finset.mem_union_left _ (mem_outN.mpr (Or.inl ⟨by rw [← hzx], by
+            have hx2 : x = z.2 := (Prod.mk.inj hzx).2
+            rw [← hx2]; exact mem_outN.mp hx⟩))
+        · exact Finset.mem_union_right _ h2
+      have hOut_sub : Out0 ∪ {p} ⊆ B0 := by
+        intro z hz
+        rcases Finset.mem_union.mp hz with h1 | h2
+        · obtain ⟨x, _, rfl⟩ := Finset.mem_image.mp h1
+          exact Finset.mem_image.mpr ⟨x, Finset.mem_univ _, rfl⟩
+        · rw [Finset.mem_singleton.mp h2]
+          exact Finset.mem_image.mpr ⟨p.2, Finset.mem_univ _, by ext <;> rfl⟩
+      have hdisj : Disjoint Out0 {p} := by
+        rw [Finset.disjoint_singleton_right]
+        intro hp
+        obtain ⟨x, hx, hpx⟩ := Finset.mem_image.mp hp
+        have hx2 : x = p.2 := (Prod.mk.inj hpx).2
+        exact isQFree_irrefl (by decide) hfH p.2 (by subst hx2; exact mem_outN.mp hx)
+      have hB0_card : B0.card = n := by
+        rw [Finset.card_image_of_injective _ (fun x y h => (Prod.mk.inj h).2),
+          Finset.card_univ, Fintype.card_fin]
+      have hOut0_card : Out0.card = (outN (chAdj G n) p.2).card :=
+        Finset.card_image_of_injective _ (fun x y h => (Prod.mk.inj h).2)
+      have h1 := Finset.card_le_card hsub
+      rw [Finset.card_sdiff_of_subset hOut_sub, Finset.card_union_of_disjoint hdisj,
+        Finset.card_singleton, hB0_card, hOut0_card] at h1
+      have hbound : (outN (chAdj G n) p.2).card + 1 ≤ n := by
+        have := Finset.card_le_card hOut_sub
+        rw [Finset.card_union_of_disjoint hdisj, Finset.card_singleton, hB0_card, hOut0_card] at this
+        exact this
+      omega
+    have hdeg_p := hdegH p.2
+    omega
+
+/-- **Single-Leaf Automaton-Dual Closure (`Psi2AutomatonDual ⇒ CaccettaHaggkvistFixedQ 3`):**
+    Proving `Psi2AutomatonDual D` (`∃ μ ≥ 0, ∑ μ > 0, ∀ x, 2 * μ(I_x → I_x) ≤ μ(O_x → O_x) + μ(Z_x → O_x)`)
+    for every finite 3-free digraph proves full literal `CaccettaHaggkvistFixedQ 3`! -/
+theorem literal_CH3_of_automatonDual
+    (hdual : ∀ m : ℕ, ∀ (D : Fin m → Fin m → Prop) [DecidableRel D],
+      IsQFree D 3 → Psi2AutomatonDual D) :
+    CaccettaHaggkvistFixedQ 3 := by
+  refine literal_CH3_of_psi2Arc_unweighted fun m D _ hfree harc => ?_
+  obtain ⟨u, v, huv, hle⟩ := psi2Arc_of_automatonDual hfree (hdual m D hfree)
+    (fun _ => (1 : ℝ)) (fun _ => zero_le_one) harc
+  refine ⟨u, v, huv, ?_⟩
+  unfold psi2Weight at hle
+  simp only [Finset.sum_const, nsmul_eq_mul, mul_one] at hle
+  have hle_real : (2 : ℝ) * ((outN D u ∩ outN D v).card : ℝ) ≤
+      ((inN D v \ (outN D u ∪ {u})).card : ℝ) := by linarith
+  exact_mod_cast hle_real
+
+end
+
+end LeanCH.DirectCapstone.CH3Capstone

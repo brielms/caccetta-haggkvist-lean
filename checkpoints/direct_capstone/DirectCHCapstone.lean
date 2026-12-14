@@ -487,6 +487,7 @@ import checkpoints.direct_capstone.DirectCH.EchoBalance
 import checkpoints.direct_capstone.DirectCH.EchoFirst
 import checkpoints.direct_capstone.DirectCH.EchoLiteral
 import checkpoints.direct_capstone.DirectCH.PriceCore
+import checkpoints.direct_capstone.DirectCH.CH3Capstone
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -17841,3 +17842,111 @@ info: 'LeanCH.DirectCapstone.PriceCore.literal_CH3_of_harmonic_split' depends on
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.PriceCore.literal_CH3_of_harmonic_split
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_no_least3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_no_least3
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_fourFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_fourFree
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.exists_fourCycle_of_least3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.exists_fourCycle_of_least3
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.weighted_snc_threeFree_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.weighted_snc_threeFree_direct
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.snc_deletion_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.snc_deletion_tail_bound
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.low_indegree_tail_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.low_indegree_tail_card
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.exists_inDeg_lt_r_of_least3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.exists_inDeg_lt_r_of_least3
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.universal_twoPath_ch3_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.universal_twoPath_ch3_identity
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.universal_cycle_ch3_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.universal_cycle_ch3_identity
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.exists_razborov_forbidden_of_least3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.exists_razborov_forbidden_of_least3
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.ch3_of_not_hasRazborovForbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.ch3_of_not_hasRazborovForbidden
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_razborov_forbidden_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_razborov_forbidden_free
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.psi2Arc_of_automatonDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.psi2Arc_of_automatonDual
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.psi2Arc_of_eulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.psi2Arc_of_eulerian
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.psi2Arc_of_sink_in_outN' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.psi2Arc_of_sink_in_outN
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.psi1Arc_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.psi1Arc_unconditional
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_psi2Arc_unweighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_psi2Arc_unweighted
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_automatonDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_automatonDual
