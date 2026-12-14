@@ -18124,3 +18124,57 @@ info: 'LeanCH.DirectCapstone.CH3Capstone.ch3_of_shortReturnComplete_not_tc_of_no
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.CH3Capstone.ch3_of_shortReturnComplete_not_tc_of_no_piece4
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.common_witness_in_inN' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.common_witness_in_inN
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.dominates_cycle_of_two_hits_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.dominates_cycle_of_two_hits_adj
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.dominated_by_cycle_of_two_hits_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.dominated_by_cycle_of_two_hits_adj
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.exists_z_of_oneVertex_inSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.exists_z_of_oneVertex_inSplit
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.no_piece4_of_local_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.no_piece4_of_local_free
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.not_pendants_of_shortReturnComplete_not_tc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.not_pendants_of_shortReturnComplete_not_tc
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.ch3_of_shortReturnComplete_not_tc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.ch3_of_shortReturnComplete_not_tc
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_shortReturnComplete_not_tc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_shortReturnComplete_not_tc
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.exists_tc_of_least3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.exists_tc_of_least3
