@@ -465,6 +465,7 @@ import checkpoints.direct_capstone.DirectCH.TangentInterior
 import checkpoints.direct_capstone.DirectCH.QuadHinge
 import checkpoints.direct_capstone.DirectCH.BiSeymour3Free
 import checkpoints.direct_capstone.DirectCH.NoOtoISeymour
+import checkpoints.direct_capstone.DirectCH.AllQFoldSeymour
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -17347,3 +17348,69 @@ info: 'LeanCH.DirectCapstone.cutFreeBiSeymourFarkasDual_of_singleton_T_sink_nonE
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.cutFreeBiSeymourFarkasDual_of_singleton_T_sink_nonEdge
+
+/--
+info: 'LeanCH.DirectCapstone.kFoldSeymour_q2' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.kFoldSeymour_q2
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_fixedQ_of_allQFoldSeymour' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_fixedQ_of_allQFoldSeymour
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_allQFoldSeymour' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_allQFoldSeymour
+
+/--
+info: 'LeanCH.DirectCapstone.kFoldSeymour_natWeighted_of_unweighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.kFoldSeymour_natWeighted_of_unweighted
+
+/--
+info: 'LeanCH.DirectCapstone.kFoldSeymour_realWeighted_of_unweighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.kFoldSeymour_realWeighted_of_unweighted
+
+/--
+info: 'LeanCH.DirectCapstone.psiQ_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.psiQ_submodular
+
+/--
+info: 'LeanCH.DirectCapstone.psiQ_step_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.psiQ_step_identity
+
+/--
+info: 'LeanCH.DirectCapstone.kFold_subsetDeficit_of_arcMinimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.kFold_subsetDeficit_of_arcMinimal
+
+/--
+info: 'LeanCH.DirectCapstone.kFoldSeymour_of_psiQNoStrictDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.kFoldSeymour_of_psiQNoStrictDrop
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_fixedQ_of_psiQNoStrictDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_fixedQ_of_psiQNoStrictDrop
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_psiQNoStrictDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_psiQNoStrictDrop
