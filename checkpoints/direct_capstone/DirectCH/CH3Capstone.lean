@@ -1249,6 +1249,224 @@ theorem literal_CH3_of_razborov_forbidden_free {n r : ℕ} {G : CH.Digraph}
   have hdeg := ch_minOutdeg_to_finset_card hmin v
   omega
 
+/-- Extract a 2-path `u → z → v` between any non-adjacent pair in a maximal 3-free digraph. -/
+lemma exists_twoPath_of_shortReturnComplete_nonAdj {V : Type*} {D : V → V → Prop}
+    (hcomplete : ShortReturnComplete D 3) {u v : V} (hna : NonAdj D u v) :
+    ∃ z : V, D u z ∧ D z v := by
+  rcases hcomplete u v with hvu | ⟨k, hk, hwalk⟩
+  · exact absurd hvu hna.2.2
+  · match k with
+    | 0 => exact absurd hwalk hna.1
+    | 1 =>
+      rcases hwalk with ⟨z, huz, hzv⟩
+      exact absurd (hzv ▸ huz) hna.2.1
+    | 2 =>
+      rcases hwalk with ⟨z, huz, w, hzw, hwv⟩
+      exact ⟨z, huz, hwv ▸ hzw⟩
+
+/-- Transpose invariance of `ShortReturnComplete · 3`. -/
+lemma shortReturnComplete_revAdj {V : Type*} {D : V → V → Prop}
+    (hcomplete : ShortReturnComplete D 3) :
+    ShortReturnComplete (revAdj D) 3 := by
+  intro i j
+  rcases hcomplete j i with hij | ⟨k, hk, hwalk⟩
+  · exact Or.inl hij
+  · right
+    match k with
+    | 0 => exact ⟨0, by omega, hwalk.symm⟩
+    | 1 =>
+      rcases hwalk with ⟨w, hjw, hwi⟩
+      exact ⟨1, by omega, ⟨j, hwi ▸ hjw, rfl⟩⟩
+    | 2 =>
+      rcases hwalk with ⟨w, hjw, z, hwz, hzi⟩
+      exact ⟨2, by omega, ⟨w, hzi ▸ hwz, ⟨j, hjw, rfl⟩⟩⟩
+
+/-- Self-duality of `HasInducedTwistedCircle` under arc reversal. -/
+lemma hasInducedTwistedCircle_revAdj_iff {V : Type*} {D : V → V → Prop} :
+    HasInducedTwistedCircle (revAdj D) ↔ HasInducedTwistedCircle D := by
+  constructor
+  · rintro ⟨u, v, w, x, huv, hvw, hux, hwx, huw, hvx⟩
+    exact ⟨x, w, v, u, hwx, hvw, hux, huv,
+      ⟨hvx.1.symm, hvx.2.1, hvx.2.2⟩, ⟨huw.1.symm, huw.2.1, huw.2.2⟩⟩
+  · rintro ⟨u, v, w, x, huv, hvw, hux, hwx, huw, hvx⟩
+    exact ⟨x, w, v, u, hwx, hvw, hux, huv,
+      ⟨hvx.1.symm, hvx.2.1, hvx.2.2⟩, ⟨huw.1.symm, huw.2.1, huw.2.2⟩⟩
+
+/-- Transpose duality between `HasInducedInPendant` and `HasInducedOutPendant`. -/
+lemma hasInducedOutPendant_revAdj_iff {V : Type*} {D : V → V → Prop} :
+    HasInducedOutPendant (revAdj D) ↔ HasInducedInPendant D := by
+  constructor
+  · rintro ⟨a, b, c, y, hab, hbc, hac, hby, hya, hyc⟩
+    exact ⟨c, b, a, y, hbc, hab, hac, hby,
+      ⟨hyc.1, hyc.2.2, hyc.2.1⟩, ⟨hya.1, hya.2.2, hya.2.1⟩⟩
+  · rintro ⟨a, b, c, y, hab, hbc, hac, hyb, hya, hyc⟩
+    exact ⟨c, b, a, y, hbc, hab, hac, hyb,
+      ⟨hyc.1, hyc.2.2, hyc.2.1⟩, ⟨hya.1, hya.2.2, hya.2.1⟩⟩
+
+/-- **Collapse of Razborov's 3-Subgraph Barrier on Maximal 3-Free Digraphs (`¬{TC, OutPend} ⇒ ¬InPend`):**
+    In every maximal 3-free digraph (`IsQFree D 3 ∧ ShortReturnComplete D 3`), avoiding just
+    `Twisted Circle` and `Out-Pendant` automatically forbids `In-Pendant` (7-vertex elementary proof). -/
+theorem not_inPendant_of_shortReturnComplete_not_tc_outPendant {V : Type*}
+    {D : V → V → Prop} (hfree : IsQFree D 3) (hcomplete : ShortReturnComplete D 3)
+    (hnoTC : ¬ HasInducedTwistedCircle D) (hnoOut : ¬ HasInducedOutPendant D) :
+    ¬ HasInducedInPendant D := by
+  have hirrefl : ∀ u : V, ¬ D u u := isQFree_irrefl (by decide) hfree
+  have hasym : ∀ {u v : V}, D u v → ¬ D v u := fun h => isQFree_asym (by decide) hfree h
+  have hno3 : ∀ {p q r : V}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  rintro ⟨a, b, c, y, hab, hbc, hac, hyb, hya, hyc⟩
+  -- 1. By maximality on `a ⊥ y`, pick `a → w → y` and `y → x → a`.
+  obtain ⟨w, haw, hwy⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomplete hya.symm
+  obtain ⟨x, hyx, hxa⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomplete hya
+  have hne_wb : w ≠ b := fun h => hasym hyb (h ▸ hwy)
+  have hne_wc : w ≠ c := fun h => hyc.2.2 (h ▸ hwy)
+  have hne_xb : x ≠ b := fun h => hasym hab (h ▸ hxa)
+  have hne_xc : x ≠ c := fun h => hyc.2.1 (h ▸ hyx)
+  have hne_xw : x ≠ w := fun h => hasym haw (h ▸ hxa)
+  -- 2. `w → b`: `b → w` gives C3(b,w,y); `w ⊥ b` gives TC(a,w,y,b).
+  have hwb : D w b := by
+    by_contra hnwb
+    have hnbw : ¬ D b w := fun h => hno3 h hwy hyb
+    exact hnoTC ⟨a, w, y, b, haw, hwy, hab, hyb, hya.symm, ⟨hne_wb, hnwb, hnbw⟩⟩
+  -- 3. `w ⊥ c`: `c → w` gives C3(b,c,w); `w → c` gives OutPend(a,w,c,y).
+  have hwc : NonAdj D w c := by
+    refine ⟨hne_wc, ?_, fun hcw => hno3 hbc hcw hwb⟩
+    intro hwc_a
+    exact hnoOut ⟨a, w, c, y, haw, hwc_a, hac, hwy, hya, hyc⟩
+  -- 4. `x → b`: `b → x` gives C3(a,b,x); `x ⊥ b` gives TC(y,x,a,b).
+  have hxb : D x b := by
+    by_contra hnxb
+    have hnbx : ¬ D b x := fun h => hno3 hab h hxa
+    exact hnoTC ⟨y, x, a, b, hyx, hxa, hyb, hab, hya, ⟨hne_xb, hnxb, hnbx⟩⟩
+  -- 5. `x ⊥ w`: `x → w` gives C3(y,x,w); `w → x` gives C3(a,w,x).
+  have hxw : NonAdj D x w :=
+    ⟨hne_xw, fun hxw_a => hno3 hyx hxw_a hwy, fun hwx_a => hno3 haw hwx_a hxa⟩
+  -- 6. `x ⊥ c`: `c → x` gives C3(a,c,x); `x → c` gives OutPend(x,a,c,w).
+  have hxc : NonAdj D x c := by
+    refine ⟨hne_xc, ?_, fun hcx => hno3 hac hcx hxa⟩
+    intro hxc_a
+    exact hnoOut ⟨x, a, c, w, hxa, hac, hxc_a, haw, hxw.symm, hwc⟩
+  -- 7. By maximality on `c ⊥ w`, pick `c → t → w`.
+  obtain ⟨t, hct, htw⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomplete hwc.symm
+  have hne_ta : t ≠ a := fun h => hasym hac (h ▸ hct)
+  have hne_tb : t ≠ b := fun h => hasym hbc (h ▸ hct)
+  have hne_tx : t ≠ x := fun h => hxc.2.2 (h ▸ hct)
+  -- 8. `t ⊥ b`: `b → t` gives C3(b,t,w); `t → b` gives C3(b,c,t).
+  have htb : NonAdj D t b :=
+    ⟨hne_tb, fun htb_a => hno3 hbc hct htb_a, fun hbt_a => hno3 hbt_a htw hwb⟩
+  -- 9. `a → t`: `t → a` gives C3(a,c,t); `a ⊥ t` gives TC(a,c,t,w).
+  have hat : D a t := by
+    by_contra hnat
+    have hnta : ¬ D t a := fun h => hno3 hac hct h
+    exact hnoTC ⟨a, c, t, w, hac, hct, haw, htw, ⟨hne_ta.symm, hnat, hnta⟩, hwc.symm⟩
+  -- 10. Final trichotomy on `(x, t)`:
+  have hntx : ¬ D t x := fun h => hno3 hxa hat h
+  by_cases hxt : D x t
+  · -- `x → t` gives TC(x, t, w, b)!
+    exact hnoTC ⟨x, t, w, b, hxt, htw, hxb, hwb, hxw, htb⟩
+  · -- `x ⊥ t` gives OutPend(x, a, b, t)!
+    exact hnoOut ⟨x, a, b, t, hxa, hab, hxb, hat, ⟨hne_tx, hntx, hxt⟩, htb⟩
+
+/-- **Transpose Collapse (`¬{TC, InPend} ⇒ ¬OutPend` on Maximal 3-Free Digraphs):**
+    In every maximal 3-free digraph, avoiding `Twisted Circle` and `In-Pendant` automatically
+    forbids `Out-Pendant`. -/
+theorem not_outPendant_of_shortReturnComplete_not_tc_inPendant {V : Type*}
+    {D : V → V → Prop} (hfree : IsQFree D 3) (hcomplete : ShortReturnComplete D 3)
+    (hnoTC : ¬ HasInducedTwistedCircle D) (hnoIn : ¬ HasInducedInPendant D) :
+    ¬ HasInducedOutPendant D := by
+  intro hout
+  have hfree_rev : IsQFree (revAdj D) 3 := isQFree_revAdj hfree
+  have hcomp_rev : ShortReturnComplete (revAdj D) 3 := shortReturnComplete_revAdj hcomplete
+  have hnoTC_rev : ¬ HasInducedTwistedCircle (revAdj D) := fun h =>
+    hnoTC (hasInducedTwistedCircle_revAdj_iff.mp h)
+  have hnoOut_rev : ¬ HasInducedOutPendant (revAdj D) := fun h =>
+    hnoIn (hasInducedOutPendant_revAdj_iff.mp h)
+  have hnoIn_rev :=
+    not_inPendant_of_shortReturnComplete_not_tc_outPendant hfree_rev hcomp_rev hnoTC_rev hnoOut_rev
+  -- `OutPend D` is `InPend (revAdj D)`:
+  rcases hout with ⟨a, b, c, y, hab, hbc, hac, hby, hya, hyc⟩
+  exact hnoIn_rev ⟨c, b, a, y, hbc, hab, hac, hby,
+    ⟨hyc.1, hyc.2.2, hyc.2.1⟩, ⟨hya.1, hya.2.2, hya.2.1⟩⟩
+
+/-- **Unconditional `CH(3)` for Maximal 3-Free Digraphs Avoiding Just Two Subgraphs `{TC, OutPend}`:**
+    Strictly strengthens Razborov Theorem 3.1 on maximal 3-free digraphs by dropping `In-Pendant`. -/
+theorem ch3_of_shortReturnComplete_not_tc_outPendant (n : ℕ) (hn : 0 < n)
+    (D : Fin n → Fin n → Prop) [DecidableRel D]
+    (hfree : IsQFree D 3) (hcomplete : ShortReturnComplete D 3)
+    (hnoTC : ¬ HasInducedTwistedCircle D) (hnoOut : ¬ HasInducedOutPendant D) :
+    ∃ v : Fin n, 3 * (outN D v).card < n := by
+  have hnoIn := not_inPendant_of_shortReturnComplete_not_tc_outPendant hfree hcomplete hnoTC hnoOut
+  exact ch3_of_not_hasRazborovForbidden n hn D hfree fun h => by
+    rcases h with h1 | h2 | h3
+    · exact hnoTC h1
+    · exact hnoIn h2
+    · exact hnoOut h3
+
+/-- **Unconditional `CH(3)` for Maximal 3-Free Digraphs Avoiding Just Two Subgraphs `{TC, InPend}`:**
+    Strictly strengthens Razborov Theorem 3.1 on maximal 3-free digraphs by dropping `Out-Pendant`. -/
+theorem ch3_of_shortReturnComplete_not_tc_inPendant (n : ℕ) (hn : 0 < n)
+    (D : Fin n → Fin n → Prop) [DecidableRel D]
+    (hfree : IsQFree D 3) (hcomplete : ShortReturnComplete D 3)
+    (hnoTC : ¬ HasInducedTwistedCircle D) (hnoIn : ¬ HasInducedInPendant D) :
+    ∃ v : Fin n, 3 * (outN D v).card < n := by
+  have hnoOut := not_outPendant_of_shortReturnComplete_not_tc_inPendant hfree hcomplete hnoTC hnoIn
+  exact ch3_of_not_hasRazborovForbidden n hn D hfree fun h => by
+    rcases h with h1 | h2 | h3
+    · exact hnoTC h1
+    · exact hnoIn h2
+    · exact hnoOut h3
+
+/-- **Literal `CH(3)` for Maximal 3-Free Digraphs Avoiding `{TC, OutPend}`.** -/
+theorem literal_CH3_of_shortReturnComplete_not_tc_outPendant {n r : ℕ} {G : CH.Digraph}
+    (hn : 0 < n) (_hr : 0 < r) (hnr : n ≤ 3 * r)
+    (hloop : CH.Loopless G n) (hmin : CH.MinOutdegreeAtLeast G n r)
+    (hcomplete : ShortReturnComplete (chAdj G n) 3)
+    (hnoTC : ¬ HasInducedTwistedCircle (chAdj G n))
+    (hnoOut : ¬ HasInducedOutPendant (chAdj G n)) :
+    CH.HasDirectedCycleAtMost G n 3 := by
+  by_contra hnocyc
+  have hfree := ch_noCycle_to_isQFree hloop hnocyc
+  obtain ⟨v, hv⟩ := ch3_of_shortReturnComplete_not_tc_outPendant n hn (chAdj G n)
+    hfree hcomplete hnoTC hnoOut
+  have hdeg := ch_minOutdeg_to_finset_card hmin v
+  omega
+
+/-- **Literal `CH(3)` for Maximal 3-Free Digraphs Avoiding `{TC, InPend}`.** -/
+theorem literal_CH3_of_shortReturnComplete_not_tc_inPendant {n r : ℕ} {G : CH.Digraph}
+    (hn : 0 < n) (_hr : 0 < r) (hnr : n ≤ 3 * r)
+    (hloop : CH.Loopless G n) (hmin : CH.MinOutdegreeAtLeast G n r)
+    (hcomplete : ShortReturnComplete (chAdj G n) 3)
+    (hnoTC : ¬ HasInducedTwistedCircle (chAdj G n))
+    (hnoIn : ¬ HasInducedInPendant (chAdj G n)) :
+    CH.HasDirectedCycleAtMost G n 3 := by
+  by_contra hnocyc
+  have hfree := ch_noCycle_to_isQFree hloop hnocyc
+  obtain ⟨v, hv⟩ := ch3_of_shortReturnComplete_not_tc_inPendant n hn (chAdj G n)
+    hfree hcomplete hnoTC hnoIn
+  have hdeg := ch_minOutdeg_to_finset_card hmin v
+  omega
+
+/-- **Upgraded Minimal Counterexample Dichotomy (`TC ∨ (InPend ∧ OutPend)`):**
+    Every `LeastLiteralCHCounterexample 3 r n` (already maximal 3-free via `O.hcomplete`) MUST
+    contain either an induced `Twisted Circle`, OR BOTH an induced `In-Pendant` AND an induced
+    `Out-Pendant`. -/
+theorem exists_tc_or_both_pendants_of_least3 {r n : ℕ}
+    (O : LeastLiteralCHCounterexample 3 r n) :
+    HasInducedTwistedCircle O.adj ∨
+      (HasInducedInPendant O.adj ∧ HasInducedOutPendant O.adj) := by
+  by_cases htc : HasInducedTwistedCircle O.adj
+  · exact Or.inl htc
+  · right
+    have hraz := exists_razborov_forbidden_of_least3 O
+    rcases hraz with h1 | hin | hout
+    · exact absurd h1 htc
+    · refine ⟨hin, ?_⟩
+      by_contra hnoOut
+      exact not_inPendant_of_shortReturnComplete_not_tc_outPendant O.hfree O.hcomplete htc hnoOut hin
+    · refine ⟨?_, hout⟩
+      by_contra hnoIn
+      exact not_outPendant_of_shortReturnComplete_not_tc_inPendant O.hfree O.hcomplete htc hnoIn hout
+
 /-! ### Part 4: Sharpest Single-Leaf `CH(q = 3)` Closure Target — `Psi2Arc` & `Psi2AutomatonDual` -/
 
 /-- Unweighted single-arc conjecture `Psi2ArcUnweighted`: every 3-free digraph with at least
@@ -1809,6 +2027,72 @@ theorem literal_CH3_of_automatonDual
   have hle_real : (2 : ℝ) * ((outN D u ∩ outN D v).card : ℝ) ≤
       ((inN D v \ (outN D u ∪ {u})).card : ℝ) := by linarith
   exact_mod_cast hle_real
+
+/-! ### Part 5: General 2-Free `Forward-Sullivan` Closure Target (`2 |O_v| ≤ |I_v| + |N^{++}_v|`) -/
+
+/-- Standard Seymour second out-neighborhood `N^{++}(v) = (⋃_{y ∈ O_v} O_y) \ (O_v ∪ {v})`. -/
+def secondOutN {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (v : V) : Finset V :=
+  ((outN D v).biUnion (outN D)) \ (outN D v ∪ {v})
+
+/-- Unweighted `Forward-Sullivan` target: on a nonempty oriented (2-free) digraph `D`, there exists
+    a vertex `v` with `2 * |O_v| ≤ |I_v| + |N^{++}_v|`. -/
+def ForwardSullivanUnweighted {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] : Prop :=
+  Nonempty V → ∃ v : V, 2 * (outN D v).card ≤ (inN D v).card + (secondOutN D v).card
+
+/-- **1-Line Bridge (`ForwardSullivanUnweighted` on 3-free digraphs ⇒ Full Literal `CH(3)`):**
+    In any 3-free digraph, `{v}`, `O_v`, `I_v`, and `N^{++}_v` are pairwise disjoint, so
+    `2 * |O_v| ≤ |I_v| + |N^{++}_v|` immediately forces `3 * |O_v| + 1 ≤ n`. -/
+theorem ch3_of_forwardSullivan_threeFree {n : ℕ} (hn : 0 < n)
+    {D : Fin n → Fin n → Prop} [DecidableRel D] (hfree : IsQFree D 3)
+    (hfs : ForwardSullivanUnweighted D) :
+    ∃ v : Fin n, 3 * (outN D v).card < n := by
+  obtain ⟨v, hv⟩ := hfs ⟨⟨0, hn⟩⟩
+  refine ⟨v, ?_⟩
+  have hdisj_OI : Disjoint (outN D v) (inN D v) := by
+    rw [Finset.disjoint_left]
+    intro x hxo hxi
+    exact isQFree_asym (by decide) hfree (mem_outN.mp hxo) (mem_inN.mp hxi)
+  have hdisj_O2 : Disjoint (outN D v) (secondOutN D v) := by
+    rw [Finset.disjoint_left]
+    intro x hxo hx2
+    exact (Finset.mem_sdiff.mp hx2).2 (Finset.mem_union_left _ hxo)
+  have hdisj_I2 : Disjoint (inN D v) (secondOutN D v) := by
+    rw [Finset.disjoint_left]
+    intro x hxi hx2
+    obtain ⟨y, hyO, hyx⟩ := Finset.mem_biUnion.mp (Finset.mem_sdiff.mp hx2).1
+    exact hfree 3 (by decide) le_rfl v
+      ⟨y, mem_outN.mp hyO, ⟨x, mem_outN.mp hyx, ⟨v, mem_inN.mp hxi, rfl⟩⟩⟩
+  have hv_not_O : v ∉ outN D v := fun h => isQFree_irrefl (by decide) hfree v (mem_outN.mp h)
+  have hv_not_I : v ∉ inN D v := fun h => isQFree_irrefl (by decide) hfree v (mem_inN.mp h)
+  have hv_not_2 : v ∉ secondOutN D v := fun h =>
+    (Finset.mem_sdiff.mp h).2 (Finset.mem_union_right _ (Finset.mem_singleton_self v))
+  let U := outN D v ∪ (inN D v ∪ secondOutN D v)
+  have hv_not_U : v ∉ U := by
+    simp [U, hv_not_O, hv_not_I, hv_not_2]
+  have hU_card : U.card = (outN D v).card + (inN D v).card + (secondOutN D v).card := by
+    have hdisj_OU : Disjoint (outN D v) (inN D v ∪ secondOutN D v) :=
+      Finset.disjoint_union_right.mpr ⟨hdisj_OI, hdisj_O2⟩
+    rw [Finset.card_union_of_disjoint hdisj_OU, Finset.card_union_of_disjoint hdisj_I2, add_assoc]
+  have hsub : insert v U ⊆ Finset.univ := Finset.subset_univ _
+  have hle := Finset.card_le_card hsub
+  rw [Finset.card_insert_of_notMem hv_not_U, hU_card, Finset.card_univ, Fintype.card_fin] at hle
+  omega
+
+/-- **Full Literal `CH(3)` Closure From General 2-Free `Forward-Sullivan`:**
+    Proving `ForwardSullivanUnweighted` for every finite oriented (2-free) digraph (even with
+    3-cycles!) closes full literal `CaccettaHaggkvistFixedQ 3`. -/
+theorem literal_CH3_of_forwardSullivan
+    (hfs : ∀ m : ℕ, ∀ (D : Fin m → Fin m → Prop) [DecidableRel D],
+      IsQFree D 2 → ForwardSullivanUnweighted D) :
+    CaccettaHaggkvistFixedQ 3 := by
+  refine literal_CH3_of_no_least3 fun r n _ _ ⟨O⟩ => ?_
+  have hfree2 : IsQFree O.adj 2 := fun k hk1 hk2 u => O.hfree k hk1 (by omega) u
+  obtain ⟨v, hv⟩ := ch3_of_forwardSullivan_threeFree O.hn O.hfree (hfs n O.adj hfree2)
+  have hdeg := O.hdeg v
+  have hnq := O.hnq
+  omega
 
 end
 

@@ -17950,3 +17950,57 @@ info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_automatonDual' depends o
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_automatonDual
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.not_inPendant_of_shortReturnComplete_not_tc_outPendant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.not_inPendant_of_shortReturnComplete_not_tc_outPendant
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.not_outPendant_of_shortReturnComplete_not_tc_inPendant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.not_outPendant_of_shortReturnComplete_not_tc_inPendant
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.ch3_of_shortReturnComplete_not_tc_outPendant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.ch3_of_shortReturnComplete_not_tc_outPendant
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.ch3_of_shortReturnComplete_not_tc_inPendant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.ch3_of_shortReturnComplete_not_tc_inPendant
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_shortReturnComplete_not_tc_outPendant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_shortReturnComplete_not_tc_outPendant
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_shortReturnComplete_not_tc_inPendant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_shortReturnComplete_not_tc_inPendant
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.exists_tc_or_both_pendants_of_least3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.exists_tc_or_both_pendants_of_least3
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.ch3_of_forwardSullivan_threeFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.ch3_of_forwardSullivan_threeFree
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_forwardSullivan' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_forwardSullivan

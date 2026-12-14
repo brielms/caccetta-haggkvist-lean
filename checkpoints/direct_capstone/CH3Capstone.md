@@ -24,6 +24,10 @@ Let `HasRazborovForbidden D` denote the presence of at least one of Razborov's t
 
 * [`exists_razborov_forbidden_of_least3`](DirectCH/CH3Capstone.lean): every `LeastLiteralCHCounterexample 3 r n` must contain an induced `Twisted Circle`, `In-Pendant`, or `Out-Pendant`.
 * [`ch3_of_not_hasRazborovForbidden`](DirectCH/CH3Capstone.lean) and [`literal_CH3_of_razborov_forbidden_free`](DirectCH/CH3Capstone.lean): full literal `CH(3)` holds for every 3-free digraph avoiding all three induced subgraphs.
+* **Collapse of Razborov's 3-subgraph barrier on maximal 3-free digraphs (7-vertex elementary proof):**
+  [`not_inPendant_of_shortReturnComplete_not_tc_outPendant`](DirectCH/CH3Capstone.lean) proves that in every maximal 3-free digraph (`ShortReturnComplete D 3`), avoiding just **`{Twisted Circle, Out-Pendant}`** automatically forbids `In-Pendant` (and by exact arc-reversal duality [`not_outPendant_of_shortReturnComplete_not_tc_inPendant`](DirectCH/CH3Capstone.lean), avoiding **`{Twisted Circle, In-Pendant}`** automatically forbids `Out-Pendant`).
+* [`ch3_of_shortReturnComplete_not_tc_outPendant`](DirectCH/CH3Capstone.lean), [`ch3_of_shortReturnComplete_not_tc_inPendant`](DirectCH/CH3Capstone.lean), [`literal_CH3_of_shortReturnComplete_not_tc_outPendant`](DirectCH/CH3Capstone.lean), and [`literal_CH3_of_shortReturnComplete_not_tc_inPendant`](DirectCH/CH3Capstone.lean): full literal `CH(3)` holds unconditionally for maximal 3-free digraphs avoiding just two forbidden subgraphs (`{TC, OutPend}` or `{TC, InPend}`).
+* [`exists_tc_or_both_pendants_of_least3`](DirectCH/CH3Capstone.lean): upgrades the minimal counterexample anatomy to a strict dichotomy — every `LeastLiteralCHCounterexample 3 r n` must contain **either an induced `Twisted Circle`, or BOTH an induced `In-Pendant` and an induced `Out-Pendant`**.
 
 ## 4. Single-leaf `CH(q = 3)` closure: `Psi2Arc` and the 4-state automaton dual
 
@@ -32,3 +36,9 @@ Let `HasRazborovForbidden D` denote the presence of at least one of Razborov's t
 * [`psi2Arc_of_automatonDual`](DirectCH/CH3Capstone.lean) and [`literal_CH3_of_automatonDual`](DirectCH/CH3Capstone.lean): full literal `CaccettaHaggkvistFixedQ 3` reduces directly to the 3-free 4-state automaton dual `Psi2AutomatonDual`: there exists a nonzero nonnegative arc measure $\mu$ on $A(D)$ such that for every vertex $x$,
   $$2\,\mu(I_x \to I_x) \;\le\; \mu(O_x \to O_x) + \mu(Z_x \to O_x).$$
 * **Proved frontier of the leaf:** [`psi2Arc_of_eulerian`](DirectCH/CH3Capstone.lean) closes every weighted-Eulerian 3-free digraph (`argmin (w(O_u) + w u)` + weighted `SNC` in $D[O_u]$), [`psi2Arc_of_sink_in_outN`](DirectCH/CH3Capstone.lean) closes every digraph with a sink in some $O_u$, and [`psi1Arc_unconditional`](DirectCH/CH3Capstone.lean) proves the exact factor-1 bound $w(O_u \cap O_v) \le w(I_v \setminus (O_u \cup \{u\}))$ unconditionally for every oriented graph via $\sum_{u \to v} w_u w_v \psi_1 = -\vec{K}_{2,1,w} \le 0$.
+
+## 5. General 2-free `Forward-Sullivan` closure target
+
+* [`ch3_of_forwardSullivan_threeFree`](DirectCH/CH3Capstone.lean) and [`literal_CH3_of_forwardSullivan`](DirectCH/CH3Capstone.lean): full literal `CaccettaHaggkvistFixedQ 3` reduces in one line to `ForwardSullivanUnweighted` on general 2-free oriented digraphs (allowing 3-cycles):
+  $$\exists v \in V,\qquad 2\,|O_v| \;\le\; |I_v| + |N^{++}_v|,$$
+  since `{v}`, `O_v`, `I_v`, and `N^{++}_v` are pairwise disjoint in every 3-free digraph.
