@@ -488,6 +488,12 @@ import checkpoints.direct_capstone.DirectCH.EchoFirst
 import checkpoints.direct_capstone.DirectCH.EchoLiteral
 import checkpoints.direct_capstone.DirectCH.PriceCore
 import checkpoints.direct_capstone.DirectCH.CH3Capstone
+import checkpoints.direct_capstone.DirectCH.SquareComparison
+import checkpoints.direct_capstone.DirectCH.SquareBlocks
+import checkpoints.direct_capstone.DirectCH.SquareMargins
+import checkpoints.direct_capstone.DirectCH.SquareExit
+import checkpoints.direct_capstone.DirectCH.PotentialFlow
+import checkpoints.direct_capstone.DirectCH.PotentialTen
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -651,6 +657,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `EchoMass` through `EchoLiteral` conserve the reciprocal prices and
    allow two independent assignments on opposite paths. They give a
    signed score test on the input and a separate test on a least failure.
+   `SquareComparison` through `SquareExit` compare Seymour and CH scores
+   on any number of blocks using the square roots of the dual weights.
+   `PotentialTen` separates the four-state arc dual from stationary
+   measures on a maximal 3-free graph.
    `ShortArcProduct` through `ShortArcOriented` transfer the coefficient
    to the number of outgoing arcs on digons or triangles in arbitrary
    loopless digraphs. The sharp incidence inequality is equivalent
@@ -18304,3 +18314,129 @@ info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_razborov_neg_cycle' depe
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_razborov_neg_cycle
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.cost_eq
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.comparison
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.dual_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.dual_exists
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Dual.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Dual.loss
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Dual.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Dual.low
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Dual.metzler' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Dual.metzler
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.metzler_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.metzler_row
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Lower.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Lower.dual
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.drift_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.drift_total
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.weighted_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.weighted_margin
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.weighted_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.weighted_uniform
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.excess
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.least_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.least_loss
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.bill_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.bill_real
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.no_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.no_stationary
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ten.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ten.eight
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ten.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ten.feasible
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ten.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ten.blocked
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.separation
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_block_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_block_margin
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_block_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_block_scores
