@@ -156,45 +156,45 @@ structure ClosedExt {V : Type*} [Fintype V] [DecidableEq V]
   oriented : ∀ u v, H u v → H v u → u = v
 
 /-- The closed out-neighborhood `H_v = { y | H v y }`. -/
-def rowSet {V : Type*} [Fintype V] [DecidableEq V]
+def multiRowSet {V : Type*} [Fintype V] [DecidableEq V]
     (H : V → V → Prop) (v : V) : Finset V := by
   classical
   exact Finset.univ.filter (fun y => H v y)
 
-@[simp] lemma mem_rowSet {V : Type*} [Fintype V] [DecidableEq V]
+@[simp] lemma mem_multiRowSet {V : Type*} [Fintype V] [DecidableEq V]
     {H : V → V → Prop} {v y : V} :
-    y ∈ rowSet H v ↔ H v y := by
+    y ∈ multiRowSet H v ↔ H v y := by
   classical
-  simp [rowSet]
+  simp [multiRowSet]
 
 /-- The `i`-step residual `R^{(i)}_v = ⋂_{w ∈ N_D^{≤i,-}[v]} H_w`. -/
-def residualSet {V : Type*} [Fintype V] [DecidableEq V]
+def multiResidualSet {V : Type*} [Fintype V] [DecidableEq V]
     (D : V → V → Prop) (H : V → V → Prop) (i : ℕ) (v : V) : Finset V := by
   classical
   exact Finset.univ.filter (fun y => ∀ w, v ∈ closedReachLe D i {w} → H w y)
 
-@[simp] lemma mem_residualSet {V : Type*} [Fintype V] [DecidableEq V]
+@[simp] lemma mem_multiResidualSet {V : Type*} [Fintype V] [DecidableEq V]
     {D : V → V → Prop} {H : V → V → Prop} {i : ℕ} {v y : V} :
-    y ∈ residualSet D H i v ↔ ∀ w, v ∈ closedReachLe D i {w} → H w y := by
+    y ∈ multiResidualSet D H i v ↔ ∀ w, v ∈ closedReachLe D i {w} → H w y := by
   classical
-  simp [residualSet]
+  simp [multiResidualSet]
 
 /-- Total `Ψ_k`-potential of a relation `H`: `Φ_{Ψ_k}(H) = ∑ v, Ψ_k(H_v)`. -/
 def phiPsi {V : Type*} [Fintype V] [DecidableEq V]
     (D : V → V → Prop) (k : ℕ) (H : V → V → Prop) : ℕ :=
-  ∑ v : V, psiQ D k (rowSet H v)
+  ∑ v : V, psiQ D k (multiRowSet H v)
 
 /-- Total `Ψ_k`-potential of the `i`-th residual family `R^{(i)}`. -/
 def phiResidual {V : Type*} [Fintype V] [DecidableEq V]
     (D : V → V → Prop) (k : ℕ) (H : V → V → Prop) (i : ℕ) : ℕ :=
-  ∑ v : V, psiQ D k (residualSet D H i v)
+  ∑ v : V, psiQ D k (multiResidualSet D H i v)
 
 /-- Saturation of `H` with respect to `Ψ_k`: adding any set of orientation-preserving
     outgoing arcs at any vertex `u` cannot decrease `Ψ_k(H_u)`. -/
 def SaturatedExt {V : Type*} [Fintype V] [DecidableEq V]
     (D : V → V → Prop) (k : ℕ) (H : V → V → Prop) : Prop :=
   ∀ u : V, ∀ S : Finset V, (∀ w ∈ S, ¬ H w u) →
-    psiQ D k (rowSet H u) ≤ psiQ D k (rowSet H u ∪ S)
+    psiQ D k (multiRowSet H u) ≤ psiQ D k (multiRowSet H u ∪ S)
 
 /-- Number of unordered (or ordered) non-adjacent pairs in `H`. -/
 def nonAdjCount {V : Type*} [Fintype V] [DecidableEq V]
@@ -202,17 +202,17 @@ def nonAdjCount {V : Type*} [Fintype V] [DecidableEq V]
   classical
   exact (Finset.univ.filter (fun p : V × V => ¬ H p.1 p.2 ∧ ¬ H p.2 p.1)).card
 
-lemma residualSet_subset_rowSet {V : Type*} [Fintype V] [DecidableEq V]
+lemma multiResidualSet_subset_multiRowSet {V : Type*} [Fintype V] [DecidableEq V]
     (D H : V → V → Prop) (i : ℕ) (v : V) :
-    residualSet D H i v ⊆ rowSet H v := by
+    multiResidualSet D H i v ⊆ multiRowSet H v := by
   intro y hy
-  rw [mem_rowSet]
-  exact (mem_residualSet.mp hy) v (mem_closedReachLe_singleton_iff.mpr (Or.inl rfl))
+  rw [mem_multiRowSet]
+  exact (mem_multiResidualSet.mp hy) v (mem_closedReachLe_singleton_iff.mpr (Or.inl rfl))
 
-lemma self_mem_residualSet {V : Type*} [Fintype V] [DecidableEq V]
+lemma self_mem_multiResidualSet {V : Type*} [Fintype V] [DecidableEq V]
     {D H : V → V → Prop} {k i : ℕ} (hH : ClosedExt D k H) (hi : i ≤ k - 1) (v : V) :
-    v ∈ residualSet D H i v := by
-  rw [mem_residualSet]
+    v ∈ multiResidualSet D H i v := by
+  rw [mem_multiResidualSet]
   intro w hw
   exact hH.contains_reach w v (closedReachLe_mono_radius D hi {w} hw)
 
@@ -236,17 +236,17 @@ theorem closedExt_base_of_twoKSubTwoFree {V : Type*} [Fintype V] [DecidableEq V]
     is again a valid `ClosedExt D k` relation. -/
 theorem residual_expand_closedExt {V : Type*} [Fintype V] [DecidableEq V]
     {D H : V → V → Prop} {k i : ℕ} (hH : ClosedExt D k H) (hi1 : 1 ≤ i) (hi2 : i ≤ k - 1) :
-    ClosedExt D k (fun u v => v ∈ closedReachLe D i (residualSet D H i u)) where
-  refl v := Finset.subset_union_left (self_mem_residualSet hH hi2 v)
+    ClosedExt D k (fun u v => v ∈ closedReachLe D i (multiResidualSet D H i u)) where
+  refl v := Finset.subset_union_left (self_mem_multiResidualSet hH hi2 v)
   contains_reach u v huv := by
     -- Split a walk of length `l ≤ k - 1` into prefix of length `≤ k - 1 - i` (lands in `R^{(i)}_u`)
     -- and suffix of length `≤ i`.
     rw [mem_closedReachLe_singleton_iff] at huv
     rcases huv with rfl | ⟨l, hl1, hl2, hw⟩
-    · exact Finset.subset_union_left (self_mem_residualSet hH hi2 u)
+    · exact Finset.subset_union_left (self_mem_multiResidualSet hH hi2 u)
     · by_cases hli : l ≤ i
       · rw [mem_closedReachLe_iff]
-        exact Or.inr ⟨u, self_mem_residualSet hH hi2 u, l, hl1, hli, hw⟩
+        exact Or.inr ⟨u, self_mem_multiResidualSet hH hi2 u, l, hl1, hli, hw⟩
       · -- Split `hw` of length `l > i` into length `l - i` followed by length `i`.
         have hsplit : ∀ (m₁ m₂ : ℕ) (a c : V), hasWalk D (m₁ + m₂) a c →
             ∃ b : V, hasWalk D m₁ a b ∧ hasWalk D m₂ b c := by
@@ -263,8 +263,8 @@ theorem residual_expand_closedExt {V : Type*} [Fintype V] [DecidableEq V]
             exact ⟨b, ⟨x, hax, hxb⟩, hbc⟩
         have hl_eq : l - i + i = l := by omega
         obtain ⟨b, hub, hbv⟩ := hsplit (l - i) i u v (hl_eq.symm ▸ hw)
-        have hb_mem : b ∈ residualSet D H i u := by
-          rw [mem_residualSet]
+        have hb_mem : b ∈ multiResidualSet D H i u := by
+          rw [mem_multiResidualSet]
           intro w hw_u
           have hwu_b : b ∈ closedReachLe D (k - 1) {w} := by
             have h1 : b ∈ closedReachLe D (l - i) {u} :=
@@ -275,8 +275,8 @@ theorem residual_expand_closedExt {V : Type*} [Fintype V] [DecidableEq V]
         rw [mem_closedReachLe_iff]
         exact Or.inr ⟨b, hb_mem, i, hi1, le_rfl, hbv⟩
   oriented x y hxy hyx := by
-    have hstep : ∀ a b : V, b ∈ closedReachLe D i (residualSet D H i a) →
-        ∃ c ∈ residualSet D H i a, b ∈ closedReachLe D i {c} := by
+    have hstep : ∀ a b : V, b ∈ closedReachLe D i (multiResidualSet D H i a) →
+        ∃ c ∈ multiResidualSet D H i a, b ∈ closedReachLe D i {c} := by
       intro a b hab
       rw [mem_closedReachLe_iff] at hab
       rcases hab with hb | ⟨c, hc, l, hl1, hl2, hw⟩
@@ -284,15 +284,15 @@ theorem residual_expand_closedExt {V : Type*} [Fintype V] [DecidableEq V]
       · exact ⟨c, hc, mem_closedReachLe_singleton_iff.mpr (Or.inr ⟨l, hl1, hl2, hw⟩)⟩
     obtain ⟨b, hbRx, hby⟩ := hstep x y hxy
     obtain ⟨a, haRy, hax⟩ := hstep y x hyx
-    have hab : H a b := (mem_residualSet.mp hbRx) a hax
-    have hba : H b a := (mem_residualSet.mp haRy) b hby
+    have hab : H a b := (mem_multiResidualSet.mp hbRx) a hax
+    have hba : H b a := (mem_multiResidualSet.mp haRy) b hby
     have ha_eq_b : a = b := hH.oriented a b hab hba
     subst ha_eq_b
     have hax_H : H a x := hH.contains_reach a x (closedReachLe_mono_radius D hi2 {a} hax)
-    have hxa_H : H x a := (mem_residualSet.mp hbRx) x (mem_closedReachLe_singleton_iff.mpr (Or.inl rfl))
+    have hxa_H : H x a := (mem_multiResidualSet.mp hbRx) x (mem_closedReachLe_singleton_iff.mpr (Or.inl rfl))
     have hxa : x = a := hH.oriented x a hxa_H hax_H
     have hay_H : H a y := hH.contains_reach a y (closedReachLe_mono_radius D hi2 {a} hby)
-    have hya_H : H y a := (mem_residualSet.mp haRy) y (mem_closedReachLe_singleton_iff.mpr (Or.inl rfl))
+    have hya_H : H y a := (mem_multiResidualSet.mp haRy) y (mem_closedReachLe_singleton_iff.mpr (Or.inl rfl))
     have hya : y = a := hH.oriented y a hya_H hay_H
     exact hxa.trans hya.symm
 
@@ -306,19 +306,19 @@ theorem tournament_pair_bound {V : Type*} [Fintype V] [DecidableEq V]
     (hH : ClosedExt D k H)
     (htour : ∀ u v, H u v ∨ H v u)
     (hi : i ≤ k - 1) (hj : j ≤ k - 1) :
-    (∑ v : V, (closedReachLe D j (residualSet D H i v) \ residualSet D H i v).card) +
-      (∑ v : V, (closedReachLe D i (residualSet D H j v) \ residualSet D H j v).card) ≤
-    (∑ v : V, (closedReachLe D j (rowSet H v) \ rowSet H v).card) +
-      (∑ v : V, (closedReachLe D i (rowSet H v) \ rowSet H v).card) := by
+    (∑ v : V, (closedReachLe D j (multiResidualSet D H i v) \ multiResidualSet D H i v).card) +
+      (∑ v : V, (closedReachLe D i (multiResidualSet D H j v) \ multiResidualSet D H j v).card) ≤
+    (∑ v : V, (closedReachLe D j (multiRowSet H v) \ multiRowSet H v).card) +
+      (∑ v : V, (closedReachLe D i (multiRowSet H v) \ multiRowSet H v).card) := by
   classical
   let BRi : Finset (V × V) :=
-    Finset.univ.filter fun p => p.2 ∈ closedReachLe D j (residualSet D H i p.1) \ residualSet D H i p.1
+    Finset.univ.filter fun p => p.2 ∈ closedReachLe D j (multiResidualSet D H i p.1) \ multiResidualSet D H i p.1
   let BRj : Finset (V × V) :=
-    Finset.univ.filter fun p => p.2 ∈ closedReachLe D i (residualSet D H j p.1) \ residualSet D H j p.1
+    Finset.univ.filter fun p => p.2 ∈ closedReachLe D i (multiResidualSet D H j p.1) \ multiResidualSet D H j p.1
   let BHi : Finset (V × V) :=
-    Finset.univ.filter fun p => p.2 ∈ closedReachLe D j (rowSet H p.1) \ rowSet H p.1
+    Finset.univ.filter fun p => p.2 ∈ closedReachLe D j (multiRowSet H p.1) \ multiRowSet H p.1
   let BHj : Finset (V × V) :=
-    Finset.univ.filter fun p => p.2 ∈ closedReachLe D i (rowSet H p.1) \ rowSet H p.1
+    Finset.univ.filter fun p => p.2 ∈ closedReachLe D i (multiRowSet H p.1) \ multiRowSet H p.1
   have hcard_sum : ∀ (f : V → Finset V),
       (Finset.univ.filter fun p : V × V => p.2 ∈ f p.1).card = ∑ v : V, (f v).card := by
     intro f
@@ -346,13 +346,13 @@ theorem tournament_pair_bound {V : Type*} [Fintype V] [DecidableEq V]
     | Sum.inr p => if H p.1 p.2 then Sum.inl (p.2, p.1) else Sum.inr p
   -- Helper: no cross-collision `y ∈ (R^{(i)}_v)^{≤j} \ R^{(i)}_v` and `v ∈ (R^{(j)}_y)^{≤i} \ R^{(j)}_y`
   have hno_cross : ∀ (v y : V),
-      y ∈ closedReachLe D j (residualSet D H i v) \ residualSet D H i v →
-      v ∈ closedReachLe D i (residualSet D H j y) \ residualSet D H j y → False := by
+      y ∈ closedReachLe D j (multiResidualSet D H i v) \ multiResidualSet D H i v →
+      v ∈ closedReachLe D i (multiResidualSet D H j y) \ multiResidualSet D H j y → False := by
     intro v y hvy hyv
-    have hvy1 : y ∈ closedReachLe D j (residualSet D H i v) := (Finset.mem_sdiff.mp hvy).1
-    have hvy2 : y ∉ residualSet D H i v := (Finset.mem_sdiff.mp hvy).2
-    have hyv1 : v ∈ closedReachLe D i (residualSet D H j y) := (Finset.mem_sdiff.mp hyv).1
-    have hyv2 : v ∉ residualSet D H j y := (Finset.mem_sdiff.mp hyv).2
+    have hvy1 : y ∈ closedReachLe D j (multiResidualSet D H i v) := (Finset.mem_sdiff.mp hvy).1
+    have hvy2 : y ∉ multiResidualSet D H i v := (Finset.mem_sdiff.mp hvy).2
+    have hyv1 : v ∈ closedReachLe D i (multiResidualSet D H j y) := (Finset.mem_sdiff.mp hyv).1
+    have hyv2 : v ∉ multiResidualSet D H j y := (Finset.mem_sdiff.mp hyv).2
     rw [mem_closedReachLe_iff] at hvy1 hyv1
     obtain ⟨b, hb, l₁, hl1a, hl1b, hw1⟩ := hvy1.resolve_left hvy2
     obtain ⟨a, ha, l₂, hl2a, hl2b, hw2⟩ := hyv1.resolve_left hyv2
@@ -360,37 +360,37 @@ theorem tournament_pair_bound {V : Type*} [Fintype V] [DecidableEq V]
       mem_closedReachLe_singleton_iff.mpr (Or.inr ⟨l₂, hl2a, hl2b, hw2⟩)
     have hby : y ∈ closedReachLe D j {b} :=
       mem_closedReachLe_singleton_iff.mpr (Or.inr ⟨l₁, hl1a, hl1b, hw1⟩)
-    have hab : H a b := (mem_residualSet.mp hb) a hax
-    have hba : H b a := (mem_residualSet.mp ha) b hby
+    have hab : H a b := (mem_multiResidualSet.mp hb) a hax
+    have hba : H b a := (mem_multiResidualSet.mp ha) b hby
     have hab_eq : a = b := hH.oriented a b hab hba
     subst hab_eq
     have hav : H a v := hH.contains_reach a v (closedReachLe_mono_radius D hi {a} hax)
-    have hva : H v a := (mem_residualSet.mp hb) v (mem_closedReachLe_singleton_iff.mpr (Or.inl rfl))
+    have hva : H v a := (mem_multiResidualSet.mp hb) v (mem_closedReachLe_singleton_iff.mpr (Or.inl rfl))
     have hav_eq : a = v := hH.oriented a v hav hva
     subst hav_eq
     exact hyv2 ha
   -- Helper: case 2 maps into the partner boundary
   have hcase2 : ∀ {a b : ℕ} {v y : V}, a ≤ k - 1 →
-      y ∉ residualSet D H a v → H v y →
-      v ∈ closedReachLe D a (rowSet H y) \ rowSet H y := by
+      y ∉ multiResidualSet D H a v → H v y →
+      v ∈ closedReachLe D a (multiRowSet H y) \ multiRowSet H y := by
     intro a b v y ha hy_not Hvy
     have hne : v ≠ y := by
       rintro rfl
-      exact hy_not (self_mem_residualSet hH ha v)
-    have hv_notHy : v ∉ rowSet H y := by
-      rw [mem_rowSet]
+      exact hy_not (self_mem_multiResidualSet hH ha v)
+    have hv_notHy : v ∉ multiRowSet H y := by
+      rw [mem_multiRowSet]
       intro Hyv
       exact hne (hH.oriented v y Hvy Hyv)
-    rw [mem_residualSet] at hy_not
+    rw [mem_multiResidualSet] at hy_not
     push Not at hy_not
     obtain ⟨u, huv, hnotHuy⟩ := hy_not
     have hHyu : H y u := (htour u y).resolve_left hnotHuy
-    have hv_reach : v ∈ closedReachLe D a (rowSet H y) := by
+    have hv_reach : v ∈ closedReachLe D a (multiRowSet H y) := by
       rw [mem_closedReachLe_singleton_iff] at huv
       rw [mem_closedReachLe_iff]
       rcases huv with rfl | ⟨l, hl1, hl2, hw⟩
-      · exact Or.inl (mem_rowSet.mpr hHyu)
-      · exact Or.inr ⟨u, mem_rowSet.mpr hHyu, l, hl1, hl2, hw⟩
+      · exact Or.inl (mem_multiRowSet.mpr hHyu)
+      · exact Or.inr ⟨u, mem_multiRowSet.mpr hHyu, l, hl1, hl2, hw⟩
     exact Finset.mem_sdiff.mpr ⟨hv_reach, hv_notHy⟩
   -- Apply `Finset.card_le_card_of_injOn`
   refine Finset.card_le_card_of_injOn f ?_ ?_
@@ -406,8 +406,8 @@ theorem tournament_pair_bound {V : Type*} [Fintype V] [DecidableEq V]
       · exact Or.inl ⟨p, by
           simp only [BHi, Finset.mem_filter, Finset.mem_univ, true_and]
           exact Finset.mem_sdiff.mpr
-            ⟨closedReachLe_mono_set D j (residualSet_subset_rowSet D H i p.1) (Finset.mem_sdiff.mp hp).1,
-             by simpa [mem_rowSet] using hH12⟩, rfl⟩
+            ⟨closedReachLe_mono_set D j (multiResidualSet_subset_multiRowSet D H i p.1) (Finset.mem_sdiff.mp hp).1,
+             by simpa [mem_multiRowSet] using hH12⟩, rfl⟩
     · simp only [BRj, Finset.mem_filter, Finset.mem_univ, true_and] at hp
       dsimp only [f]
       split_ifs with hH12
@@ -417,8 +417,8 @@ theorem tournament_pair_bound {V : Type*} [Fintype V] [DecidableEq V]
       · exact Or.inr ⟨p, by
           simp only [BHj, Finset.mem_filter, Finset.mem_univ, true_and]
           exact Finset.mem_sdiff.mpr
-            ⟨closedReachLe_mono_set D i (residualSet_subset_rowSet D H j p.1) (Finset.mem_sdiff.mp hp).1,
-             by simpa [mem_rowSet] using hH12⟩, rfl⟩
+            ⟨closedReachLe_mono_set D i (multiResidualSet_subset_multiRowSet D H j p.1) (Finset.mem_sdiff.mp hp).1,
+             by simpa [mem_multiRowSet] using hH12⟩, rfl⟩
   · intro s₁ hs₁ s₂ hs₂ hfeq
     simp only [Finset.mem_coe, Finset.mem_disjSum] at hs₁ hs₂
     rcases hs₁ with ⟨p₁, hp₁, rfl⟩ | ⟨p₁, hp₁, rfl⟩ <;>
@@ -476,33 +476,33 @@ theorem tournament_multiResidual_le {V : Type*} [Fintype V] [DecidableEq V]
   -- Sum `tournament_pair_bound` over all `(i, j) ∈ I × I`
   have hdouble :
       ∑ i ∈ I, ∑ j ∈ I,
-        ((∑ v : V, (closedReachLe D j (residualSet D H i v) \ residualSet D H i v).card) +
-         (∑ v : V, (closedReachLe D i (residualSet D H j v) \ residualSet D H j v).card)) ≤
+        ((∑ v : V, (closedReachLe D j (multiResidualSet D H i v) \ multiResidualSet D H i v).card) +
+         (∑ v : V, (closedReachLe D i (multiResidualSet D H j v) \ multiResidualSet D H j v).card)) ≤
       ∑ i ∈ I, ∑ j ∈ I,
-        ((∑ v : V, (closedReachLe D j (rowSet H v) \ rowSet H v).card) +
-         (∑ v : V, (closedReachLe D i (rowSet H v) \ rowSet H v).card)) := by
+        ((∑ v : V, (closedReachLe D j (multiRowSet H v) \ multiRowSet H v).card) +
+         (∑ v : V, (closedReachLe D i (multiRowSet H v) \ multiRowSet H v).card)) := by
     refine Finset.sum_le_sum fun i hi => Finset.sum_le_sum fun j hj => ?_
     exact tournament_pair_bound hH htour (Finset.mem_Icc.mp hi).2 (Finset.mem_Icc.mp hj).2
   have hlhs_eq :
       ∑ i ∈ I, ∑ j ∈ I,
-        ((∑ v : V, (closedReachLe D j (residualSet D H i v) \ residualSet D H i v).card) +
-         (∑ v : V, (closedReachLe D i (residualSet D H j v) \ residualSet D H j v).card)) =
+        ((∑ v : V, (closedReachLe D j (multiResidualSet D H i v) \ multiResidualSet D H i v).card) +
+         (∑ v : V, (closedReachLe D i (multiResidualSet D H j v) \ multiResidualSet D H j v).card)) =
       2 * ∑ i ∈ I, phiResidual D k H i := by
     have hsplit : ∀ i ∈ I,
         ∑ j ∈ I,
-          ((∑ v : V, (closedReachLe D j (residualSet D H i v) \ residualSet D H i v).card) +
-           (∑ v : V, (closedReachLe D i (residualSet D H j v) \ residualSet D H j v).card)) =
-        (∑ j ∈ I, ∑ v : V, (closedReachLe D j (residualSet D H i v) \ residualSet D H i v).card) +
-        (∑ j ∈ I, ∑ v : V, (closedReachLe D i (residualSet D H j v) \ residualSet D H j v).card) :=
+          ((∑ v : V, (closedReachLe D j (multiResidualSet D H i v) \ multiResidualSet D H i v).card) +
+           (∑ v : V, (closedReachLe D i (multiResidualSet D H j v) \ multiResidualSet D H j v).card)) =
+        (∑ j ∈ I, ∑ v : V, (closedReachLe D j (multiResidualSet D H i v) \ multiResidualSet D H i v).card) +
+        (∑ j ∈ I, ∑ v : V, (closedReachLe D i (multiResidualSet D H j v) \ multiResidualSet D H j v).card) :=
       fun _ _ => Finset.sum_add_distrib
     rw [Finset.sum_congr rfl hsplit, Finset.sum_add_distrib]
     have hswap :
-        ∑ i ∈ I, ∑ j ∈ I, ∑ v : V, (closedReachLe D i (residualSet D H j v) \ residualSet D H j v).card =
-        ∑ j ∈ I, ∑ i ∈ I, ∑ v : V, (closedReachLe D i (residualSet D H j v) \ residualSet D H j v).card :=
+        ∑ i ∈ I, ∑ j ∈ I, ∑ v : V, (closedReachLe D i (multiResidualSet D H j v) \ multiResidualSet D H j v).card =
+        ∑ j ∈ I, ∑ i ∈ I, ∑ v : V, (closedReachLe D i (multiResidualSet D H j v) \ multiResidualSet D H j v).card :=
       Finset.sum_comm
     rw [hswap]
     have hphi : ∀ i : ℕ,
-        ∑ j ∈ I, ∑ v : V, (closedReachLe D j (residualSet D H i v) \ residualSet D H i v).card =
+        ∑ j ∈ I, ∑ v : V, (closedReachLe D j (multiResidualSet D H i v) \ multiResidualSet D H i v).card =
         phiResidual D k H i := by
       intro i
       unfold phiResidual psiQ
@@ -511,26 +511,26 @@ theorem tournament_multiResidual_le {V : Type*} [Fintype V] [DecidableEq V]
     omega
   have hrhs_eq :
       ∑ i ∈ I, ∑ j ∈ I,
-        ((∑ v : V, (closedReachLe D j (rowSet H v) \ rowSet H v).card) +
-         (∑ v : V, (closedReachLe D i (rowSet H v) \ rowSet H v).card)) =
+        ((∑ v : V, (closedReachLe D j (multiRowSet H v) \ multiRowSet H v).card) +
+         (∑ v : V, (closedReachLe D i (multiRowSet H v) \ multiRowSet H v).card)) =
       2 * ((k - 1) * phiPsi D k H) := by
     have hsplit : ∀ i ∈ I,
         ∑ j ∈ I,
-          ((∑ v : V, (closedReachLe D j (rowSet H v) \ rowSet H v).card) +
-           (∑ v : V, (closedReachLe D i (rowSet H v) \ rowSet H v).card)) =
-        (∑ j ∈ I, ∑ v : V, (closedReachLe D j (rowSet H v) \ rowSet H v).card) +
-        (∑ j ∈ I, ∑ v : V, (closedReachLe D i (rowSet H v) \ rowSet H v).card) :=
+          ((∑ v : V, (closedReachLe D j (multiRowSet H v) \ multiRowSet H v).card) +
+           (∑ v : V, (closedReachLe D i (multiRowSet H v) \ multiRowSet H v).card)) =
+        (∑ j ∈ I, ∑ v : V, (closedReachLe D j (multiRowSet H v) \ multiRowSet H v).card) +
+        (∑ j ∈ I, ∑ v : V, (closedReachLe D i (multiRowSet H v) \ multiRowSet H v).card) :=
       fun _ _ => Finset.sum_add_distrib
     rw [Finset.sum_congr rfl hsplit, Finset.sum_add_distrib]
-    have hphi : ∑ j ∈ I, ∑ v : V, (closedReachLe D j (rowSet H v) \ rowSet H v).card =
+    have hphi : ∑ j ∈ I, ∑ v : V, (closedReachLe D j (multiRowSet H v) \ multiRowSet H v).card =
         phiPsi D k H := by
       unfold phiPsi psiQ
       rw [Finset.sum_comm]
-    have h1 : ∑ _i ∈ I, ∑ j ∈ I, ∑ v : V, (closedReachLe D j (rowSet H v) \ rowSet H v).card =
+    have h1 : ∑ _i ∈ I, ∑ j ∈ I, ∑ v : V, (closedReachLe D j (multiRowSet H v) \ multiRowSet H v).card =
         (k - 1) * phiPsi D k H := by
       simp_rw [hphi]
       rw [Finset.sum_const, hcardI, smul_eq_mul]
-    have h2 : ∑ i ∈ I, ∑ _j ∈ I, ∑ v : V, (closedReachLe D i (rowSet H v) \ rowSet H v).card =
+    have h2 : ∑ i ∈ I, ∑ _j ∈ I, ∑ v : V, (closedReachLe D i (multiRowSet H v) \ multiRowSet H v).card =
         (k - 1) * phiPsi D k H := by
       rw [Finset.sum_comm]
       exact h1
@@ -550,16 +550,16 @@ lemma residual_interval_min {V : Type*} [Fintype V] [DecidableEq V]
     (hsub : ∀ a b, H a b → H' a b)
     (hsat : SaturatedExt D k H)
     (i : ℕ) (x : V) :
-    ∀ T : Finset V, residualSet D H i x ⊆ T → T ⊆ residualSet D H' i x →
-      psiQ D k (residualSet D H i x) ≤ psiQ D k T := by
+    ∀ T : Finset V, multiResidualSet D H i x ⊆ T → T ⊆ multiResidualSet D H' i x →
+      psiQ D k (multiResidualSet D H i x) ≤ psiQ D k T := by
   classical
   let interval : Finset (Finset V) :=
-    Finset.univ.filter fun T => residualSet D H i x ⊆ T ∧ T ⊆ residualSet D H' i x
-  have hsubR : residualSet D H i x ⊆ residualSet D H' i x := by
+    Finset.univ.filter fun T => multiResidualSet D H i x ⊆ T ∧ T ⊆ multiResidualSet D H' i x
+  have hsubR : multiResidualSet D H i x ⊆ multiResidualSet D H' i x := by
     intro y hy
-    rw [mem_residualSet] at hy ⊢
+    rw [mem_multiResidualSet] at hy ⊢
     exact fun w hw => hsub w y (hy w hw)
-  have hmemR : residualSet D H i x ∈ interval :=
+  have hmemR : multiResidualSet D H i x ∈ interval :=
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, Finset.Subset.refl _, hsubR⟩
   obtain ⟨Tmin, hTmin_mem, hTmin_le⟩ :=
     Finset.exists_min_image interval (fun T => psiQ D k T) ⟨_, hmemR⟩
@@ -571,54 +571,54 @@ lemma residual_interval_min {V : Type*} [Fintype V] [DecidableEq V]
     Finset.exists_min_image minSet Finset.card hminSet_ne
   have hT0_int : T0 ∈ interval := (Finset.mem_filter.mp hT0_mem).1
   have hT0_psi : psiQ D k T0 = psiQ D k Tmin := (Finset.mem_filter.mp hT0_mem).2
-  have hT0_ge : residualSet D H i x ⊆ T0 := (Finset.mem_filter.mp hT0_int).2.1
-  have hT0_le : T0 ⊆ residualSet D H' i x := (Finset.mem_filter.mp hT0_int).2.2
-  -- Show `T0 ⊆ rowSet H y` for every `y ∈ N_D^{≤i,-}[x]`.
-  have hT0_sub_Hy : ∀ y : V, x ∈ closedReachLe D i {y} → T0 ⊆ rowSet H y := by
+  have hT0_ge : multiResidualSet D H i x ⊆ T0 := (Finset.mem_filter.mp hT0_int).2.1
+  have hT0_le : T0 ⊆ multiResidualSet D H' i x := (Finset.mem_filter.mp hT0_int).2.2
+  -- Show `T0 ⊆ multiRowSet H y` for every `y ∈ N_D^{≤i,-}[x]`.
+  have hT0_sub_Hy : ∀ y : V, x ∈ closedReachLe D i {y} → T0 ⊆ multiRowSet H y := by
     intro y hyx
-    have hT0_Hy' : T0 ⊆ rowSet H' y := by
+    have hT0_Hy' : T0 ⊆ multiRowSet H' y := by
       intro w hw
-      rw [mem_rowSet]
-      exact (mem_residualSet.mp (hT0_le hw)) y hyx
-    have hS_valid : ∀ w ∈ T0 \ rowSet H y, ¬ H w y := by
+      rw [mem_multiRowSet]
+      exact (mem_multiResidualSet.mp (hT0_le hw)) y hyx
+    have hS_valid : ∀ w ∈ T0 \ multiRowSet H y, ¬ H w y := by
       intro w hw Hwy
       have hwT0 : w ∈ T0 := (Finset.mem_sdiff.mp hw).1
-      have hwnot : ¬ H y w := by simpa [mem_rowSet] using (Finset.mem_sdiff.mp hw).2
-      have hH'yw : H' y w := mem_rowSet.mp (hT0_Hy' hwT0)
+      have hwnot : ¬ H y w := by simpa [mem_multiRowSet] using (Finset.mem_sdiff.mp hw).2
+      have hH'yw : H' y w := mem_multiRowSet.mp (hT0_Hy' hwT0)
       have hH'wy : H' w y := hsub w y Hwy
       have hwy_eq : w = y := hH'.oriented w y hH'wy hH'yw
       subst hwy_eq
       exact hwnot Hwy
-    have hsat_y : psiQ D k (rowSet H y) ≤ psiQ D k (rowSet H y ∪ T0) := by
-      have hunion : rowSet H y ∪ (T0 \ rowSet H y) = rowSet H y ∪ T0 := by
+    have hsat_y : psiQ D k (multiRowSet H y) ≤ psiQ D k (multiRowSet H y ∪ T0) := by
+      have hunion : multiRowSet H y ∪ (T0 \ multiRowSet H y) = multiRowSet H y ∪ T0 := by
         ext w; simp only [Finset.mem_union, Finset.mem_sdiff]; tauto
       rw [← hunion]
-      exact hsat y (T0 \ rowSet H y) hS_valid
-    have hsubmod := psiQ_submodular D k T0 (rowSet H y)
-    rw [Finset.union_comm T0 (rowSet H y)] at hsubmod
-    have hle_inter : psiQ D k (T0 ∩ rowSet H y) ≤ psiQ D k T0 := by omega
-    have hinter_int : T0 ∩ rowSet H y ∈ interval := by
+      exact hsat y (T0 \ multiRowSet H y) hS_valid
+    have hsubmod := psiQ_submodular D k T0 (multiRowSet H y)
+    rw [Finset.union_comm T0 (multiRowSet H y)] at hsubmod
+    have hle_inter : psiQ D k (T0 ∩ multiRowSet H y) ≤ psiQ D k T0 := by omega
+    have hinter_int : T0 ∩ multiRowSet H y ∈ interval := by
       refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_,
         Finset.Subset.trans Finset.inter_subset_left hT0_le⟩
       refine Finset.subset_inter hT0_ge ?_
       intro w hw
-      rw [mem_rowSet]
-      exact (mem_residualSet.mp hw) y hyx
-    have hge_inter : psiQ D k Tmin ≤ psiQ D k (T0 ∩ rowSet H y) := hTmin_le _ hinter_int
-    have heq_inter : psiQ D k (T0 ∩ rowSet H y) = psiQ D k Tmin := by omega
-    have hcard_ge : T0.card ≤ (T0 ∩ rowSet H y).card :=
+      rw [mem_multiRowSet]
+      exact (mem_multiResidualSet.mp hw) y hyx
+    have hge_inter : psiQ D k Tmin ≤ psiQ D k (T0 ∩ multiRowSet H y) := hTmin_le _ hinter_int
+    have heq_inter : psiQ D k (T0 ∩ multiRowSet H y) = psiQ D k Tmin := by omega
+    have hcard_ge : T0.card ≤ (T0 ∩ multiRowSet H y).card :=
       hT0_card_le _ (Finset.mem_filter.mpr ⟨hinter_int, heq_inter⟩)
-    have hcard_eq : (T0 ∩ rowSet H y).card = T0.card :=
+    have hcard_eq : (T0 ∩ multiRowSet H y).card = T0.card :=
       le_antisymm (Finset.card_le_card Finset.inter_subset_left) hcard_ge
-    have heq_set : T0 ∩ rowSet H y = T0 :=
+    have heq_set : T0 ∩ multiRowSet H y = T0 :=
       Finset.eq_of_subset_of_card_le Finset.inter_subset_left (by omega)
     rw [← heq_set]
     exact Finset.inter_subset_right
-  have hT0_eq_R : T0 = residualSet D H i x := by
+  have hT0_eq_R : T0 = multiResidualSet D H i x := by
     refine Finset.Subset.antisymm ?_ hT0_ge
     intro w hw
-    rw [mem_residualSet]
-    exact fun y hyx => mem_rowSet.mp (hT0_sub_Hy y hyx hw)
+    rw [mem_multiResidualSet]
+    exact fun y hyx => mem_multiRowSet.mp (hT0_sub_Hy y hyx hw)
   intro T hRT hTR'
   have hT_int : T ∈ interval := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hRT, hTR'⟩
   have h1 : psiQ D k Tmin ≤ psiQ D k T := hTmin_le T hT_int
@@ -660,7 +660,7 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
         intro _; exact hH.refl z
       have hU_ne : U.Nonempty := ⟨u₀, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hzu₀⟩⟩
       -- Minimize `phiPsi D k H'` among `ClosedExt D k H'` with `H ⊆ H'`,
-      -- `rowSet H' v = rowSet H v` for `v ∉ U`, and `H' u z` for `u ∈ U`.
+      -- `multiRowSet H' v = multiRowSet H v` for `v ∉ U`, and `H' u z` for `u ∈ U`.
       let decRel : (V → V → Bool) → (V → V → Prop) := fun B a b => B a b = true
       let isComp : (V → V → Prop) → Prop := fun H' =>
         ClosedExt D k H' ∧
@@ -735,22 +735,22 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
               simp only [H'', hne, false_and, or_false]
               exact hH'_eq_notU v hv b
           have hphi_le := hH'_min H'' hH''_comp
-          have hrow_u : rowSet H'' u = rowSet H' u ∪ S := by
-            ext w; simp [H'', mem_rowSet]
-          have hrow_ne : ∀ v : V, v ≠ u → rowSet H'' v = rowSet H' v := by
-            intro v hv; ext w; simp [H'', hv, mem_rowSet]
+          have hrow_u : multiRowSet H'' u = multiRowSet H' u ∪ S := by
+            ext w; simp [H'', mem_multiRowSet]
+          have hrow_ne : ∀ v : V, v ≠ u → multiRowSet H'' v = multiRowSet H' v := by
+            intro v hv; ext w; simp [H'', hv, mem_multiRowSet]
           unfold phiPsi at hphi_le
           rw [← Finset.add_sum_erase _ _ (Finset.mem_univ u),
               ← Finset.add_sum_erase _ _ (Finset.mem_univ u)] at hphi_le
           have hsum_eq :
-              ∑ v ∈ Finset.univ.erase u, psiQ D k (rowSet H'' v) =
-              ∑ v ∈ Finset.univ.erase u, psiQ D k (rowSet H' v) :=
+              ∑ v ∈ Finset.univ.erase u, psiQ D k (multiRowSet H'' v) =
+              ∑ v ∈ Finset.univ.erase u, psiQ D k (multiRowSet H' v) :=
             Finset.sum_congr rfl fun v hv => by rw [hrow_ne v (Finset.ne_of_mem_erase hv)]
           rw [hsum_eq, hrow_u] at hphi_le
           omega
-        · -- `u ∉ U`: `rowSet H' u = rowSet H u`, and `∀ w ∈ S, ¬ H w u` since `H ⊆ H'`.
-          have hrow_eq : rowSet H' u = rowSet H u := by
-            ext w; simp [mem_rowSet, hH'_eq_notU u huU]
+        · -- `u ∉ U`: `multiRowSet H' u = multiRowSet H u`, and `∀ w ∈ S, ¬ H w u` since `H ⊆ H'`.
+          have hrow_eq : multiRowSet H' u = multiRowSet H u := by
+            ext w; simp [mem_multiRowSet, hH'_eq_notU u huU]
           rw [hrow_eq]
           exact hsat u S fun w hw Hwu => hS w hw (hH_sub_H' w u Hwu)
       -- Apply IH to `H'`!
@@ -759,7 +759,7 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
       let ι := { u : V // u ∈ U } × Fin (k - 1)
       let t : ι → Finset (Fin (k - 1) × V) := fun p =>
         (Finset.univ : Finset (Fin (k - 1))).biUnion fun i =>
-          (closedReachLe D (i.val + 1) {p.1.1} \ closedReachLe D (i.val + 1) (rowSet H z)).image
+          (closedReachLe D (i.val + 1) {p.1.1} \ closedReachLe D (i.val + 1) (multiRowSet H z)).image
             (fun x => (i, x))
       have hHall : ∀ Q : Finset ι, Q.card ≤ (Q.biUnion t).card := by
         intro Q
@@ -790,7 +790,7 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
         -- Step 2: `(Q.biUnion t).card = ∑ i : Fin (k - 1), |S^{≤i+1} \ H_z^{≤i+1}|`
         have hbi_eq : Q.biUnion t =
             (Finset.univ : Finset (Fin (k - 1))).biUnion fun i =>
-              (closedReachLe D (i.val + 1) S \ closedReachLe D (i.val + 1) (rowSet H z)).image
+              (closedReachLe D (i.val + 1) S \ closedReachLe D (i.val + 1) (multiRowSet H z)).image
                 (fun x => (i, x)) := by
           ext ⟨i, x⟩
           simp only [t, Finset.mem_biUnion, Finset.mem_image, Finset.mem_univ, true_and,
@@ -809,7 +809,7 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
             exact ⟨p, hpQ, i, x, ⟨hxu, hx2⟩, rfl, rfl⟩
         have hbi_card : (Q.biUnion t).card =
             ∑ i : Fin (k - 1),
-              (closedReachLe D (i.val + 1) S \ closedReachLe D (i.val + 1) (rowSet H z)).card := by
+              (closedReachLe D (i.val + 1) S \ closedReachLe D (i.val + 1) (multiRowSet H z)).card := by
           rw [hbi_eq, Finset.card_biUnion]
           · refine Finset.sum_congr rfl fun i _ => ?_
             rw [Finset.card_image_of_injective]
@@ -821,51 +821,51 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
             obtain ⟨_, _, h2⟩ := hp2
             exact hne (congrArg Prod.fst h2).symm
         -- Step 3: Saturation of `H` at `z` gives `(k - 1) * S.card ≤ ∑ |S^{≤j} \ H_z^{≤j}|`
-        have hsat_z : psiQ D k (rowSet H z) ≤ psiQ D k (rowSet H z ∪ S) :=
+        have hsat_z : psiQ D k (multiRowSet H z) ≤ psiQ D k (multiRowSet H z ∪ S) :=
           hsat z S fun w hw => (Finset.mem_filter.mp (hS_sub_U hw)).2.2
-        have hdisj_zS : Disjoint (rowSet H z) S :=
+        have hdisj_zS : Disjoint (multiRowSet H z) S :=
           Finset.disjoint_left.mpr fun w hwz hwS =>
-            (Finset.mem_filter.mp (hS_sub_U hwS)).2.1 (mem_rowSet.mp hwz)
-        have hcard_zS : (rowSet H z ∪ S).card = (rowSet H z).card + S.card :=
+            (Finset.mem_filter.mp (hS_sub_U hwS)).2.1 (mem_multiRowSet.mp hwz)
+        have hcard_zS : (multiRowSet H z ∪ S).card = (multiRowSet H z).card + S.card :=
           Finset.card_union_of_disjoint hdisj_zS
         have hterm_eq : ∀ j : ℕ,
-            (closedReachLe D j (rowSet H z ∪ S) \ (rowSet H z ∪ S)).card + S.card =
-            (closedReachLe D j (rowSet H z) \ rowSet H z).card +
-              (closedReachLe D j S \ closedReachLe D j (rowSet H z)).card := by
+            (closedReachLe D j (multiRowSet H z ∪ S) \ (multiRowSet H z ∪ S)).card + S.card =
+            (closedReachLe D j (multiRowSet H z) \ multiRowSet H z).card +
+              (closedReachLe D j S \ closedReachLe D j (multiRowSet H z)).card := by
           intro j
-          have hsub1 : rowSet H z ∪ S ⊆ closedReachLe D j (rowSet H z ∪ S) :=
+          have hsub1 : multiRowSet H z ∪ S ⊆ closedReachLe D j (multiRowSet H z ∪ S) :=
             Finset.subset_union_left
-          have hsub2 : rowSet H z ⊆ closedReachLe D j (rowSet H z) :=
+          have hsub2 : multiRowSet H z ⊆ closedReachLe D j (multiRowSet H z) :=
             Finset.subset_union_left
           have h1 := Finset.card_sdiff_add_card_eq_card hsub1
           have h2 := Finset.card_sdiff_add_card_eq_card hsub2
-          have h3 : (closedReachLe D j (rowSet H z) ∪ closedReachLe D j S).card =
-              (closedReachLe D j (rowSet H z)).card +
-                (closedReachLe D j S \ closedReachLe D j (rowSet H z)).card := by
-            have hd : Disjoint (closedReachLe D j (rowSet H z))
-                (closedReachLe D j S \ closedReachLe D j (rowSet H z)) :=
+          have h3 : (closedReachLe D j (multiRowSet H z) ∪ closedReachLe D j S).card =
+              (closedReachLe D j (multiRowSet H z)).card +
+                (closedReachLe D j S \ closedReachLe D j (multiRowSet H z)).card := by
+            have hd : Disjoint (closedReachLe D j (multiRowSet H z))
+                (closedReachLe D j S \ closedReachLe D j (multiRowSet H z)) :=
               Finset.disjoint_sdiff
-            have hu : closedReachLe D j (rowSet H z) ∪
-                (closedReachLe D j S \ closedReachLe D j (rowSet H z)) =
-                closedReachLe D j (rowSet H z) ∪ closedReachLe D j S := by
+            have hu : closedReachLe D j (multiRowSet H z) ∪
+                (closedReachLe D j S \ closedReachLe D j (multiRowSet H z)) =
+                closedReachLe D j (multiRowSet H z) ∪ closedReachLe D j S := by
               ext w; simp only [Finset.mem_union, Finset.mem_sdiff]; tauto
             rw [← hu, Finset.card_union_of_disjoint hd]
-          have h1' : (closedReachLe D j (rowSet H z ∪ S) \ (rowSet H z ∪ S)).card +
-              ((rowSet H z).card + S.card) =
-              (closedReachLe D j (rowSet H z)).card +
-                (closedReachLe D j S \ closedReachLe D j (rowSet H z)).card := by
+          have h1' : (closedReachLe D j (multiRowSet H z ∪ S) \ (multiRowSet H z ∪ S)).card +
+              ((multiRowSet H z).card + S.card) =
+              (closedReachLe D j (multiRowSet H z)).card +
+                (closedReachLe D j S \ closedReachLe D j (multiRowSet H z)).card := by
             rw [← hcard_zS, ← h3, ← closedReachLe_union]
             exact h1
           omega
         have hsum_Icc :
             (k - 1) * S.card ≤
             ∑ j ∈ Finset.Icc 1 (k - 1),
-              (closedReachLe D j S \ closedReachLe D j (rowSet H z)).card := by
+              (closedReachLe D j S \ closedReachLe D j (multiRowSet H z)).card := by
           have hsum_eq :
-              psiQ D k (rowSet H z ∪ S) + (k - 1) * S.card =
-              psiQ D k (rowSet H z) +
+              psiQ D k (multiRowSet H z ∪ S) + (k - 1) * S.card =
+              psiQ D k (multiRowSet H z) +
                 ∑ j ∈ Finset.Icc 1 (k - 1),
-                  (closedReachLe D j S \ closedReachLe D j (rowSet H z)).card := by
+                  (closedReachLe D j S \ closedReachLe D j (multiRowSet H z)).card := by
             unfold psiQ
             have hconst : (k - 1) * S.card = ∑ _j ∈ Finset.Icc 1 (k - 1), S.card := by
               rw [Finset.sum_const, show (Finset.Icc 1 (k - 1)).card = k - 1 by simp, smul_eq_mul]
@@ -874,9 +874,9 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
           omega
         have hIcc_eq_fin :
             ∑ j ∈ Finset.Icc 1 (k - 1),
-              (closedReachLe D j S \ closedReachLe D j (rowSet H z)).card =
+              (closedReachLe D j S \ closedReachLe D j (multiRowSet H z)).card =
             ∑ i : Fin (k - 1),
-              (closedReachLe D (i.val + 1) S \ closedReachLe D (i.val + 1) (rowSet H z)).card := by
+              (closedReachLe D (i.val + 1) S \ closedReachLe D (i.val + 1) (multiRowSet H z)).card := by
           refine (Finset.sum_bij (fun (i : Fin (k - 1)) _ => i.val + 1)
             (fun i _ => Finset.mem_Icc.mpr ⟨by omega, by omega⟩)
             (fun i₁ _ i₂ _ h => Fin.ext (by omega))
@@ -890,8 +890,8 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
         (Finset.all_card_le_biUnion_card_iff_exists_injective t).mp hHall
       -- Per-slot submodularity bound for each `p = (⟨u, hu⟩, r) : ι` with `f p = (i, x)`
       have hslot_le : ∀ p : ι,
-          psiQ D k (residualSet D H ((f p).1.val + 1) (f p).2) + psiQ D k (rowSet H' p.1.1) ≤
-          psiQ D k (residualSet D H' ((f p).1.val + 1) (f p).2) + psiQ D k (rowSet H p.1.1) := by
+          psiQ D k (multiResidualSet D H ((f p).1.val + 1) (f p).2) + psiQ D k (multiRowSet H' p.1.1) ≤
+          psiQ D k (multiResidualSet D H' ((f p).1.val + 1) (f p).2) + psiQ D k (multiRowSet H p.1.1) := by
         intro p
         set i := (f p).1
         set x := (f p).2
@@ -903,40 +903,40 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
         obtain ⟨i', x', hx'_mem, hi'_eq, hx'_eq⟩ := hfp
         subst hi'_eq; subst hx'_eq
         have hxu : x ∈ closedReachLe D (i.val + 1) {u} := (Finset.mem_sdiff.mp hx'_mem).1
-        have hxnotz : x ∉ closedReachLe D (i.val + 1) (rowSet H z) := (Finset.mem_sdiff.mp hx'_mem).2
+        have hxnotz : x ∉ closedReachLe D (i.val + 1) (multiRowSet H z) := (Finset.mem_sdiff.mp hx'_mem).2
         -- 1. `z ∈ (R')^{(i+1)}_x`
-        have hz_mem_R' : z ∈ residualSet D H' (i.val + 1) x := by
-          rw [mem_residualSet]
+        have hz_mem_R' : z ∈ multiResidualSet D H' (i.val + 1) x := by
+          rw [mem_multiResidualSet]
           intro w hwx
           have hw_notHz : ¬ H z w := by
             intro hHzw
             apply hxnotz
             rw [closedReachLe_biUnion_singleton]
-            exact Finset.mem_biUnion.mpr ⟨w, mem_rowSet.mpr hHzw, hwx⟩
+            exact Finset.mem_biUnion.mpr ⟨w, mem_multiRowSet.mpr hHzw, hwx⟩
           by_cases hHwz : H w z
           · exact hH_sub_H' w z hHwz
           · exact hH'_U_z w (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hw_notHz, hHwz⟩)
         -- 2. `R^{(i+1)}_x ⊆ (R')^{(i+1)}_x ∩ H_u ⊆ (R')^{(i+1)}_x`
-        have hR_sub_Hu : residualSet D H (i.val + 1) x ⊆ rowSet H u := by
-          intro y hy; rw [mem_rowSet]; exact (mem_residualSet.mp hy) u hxu
-        have hR_sub_R' : residualSet D H (i.val + 1) x ⊆ residualSet D H' (i.val + 1) x := by
-          intro y hy; rw [mem_residualSet] at hy ⊢; exact fun w hw => hH_sub_H' w y (hy w hw)
-        have hR'_sub_H'u : residualSet D H' (i.val + 1) x ⊆ rowSet H' u := by
-          intro y hy; rw [mem_rowSet]; exact (mem_residualSet.mp hy) u hxu
+        have hR_sub_Hu : multiResidualSet D H (i.val + 1) x ⊆ multiRowSet H u := by
+          intro y hy; rw [mem_multiRowSet]; exact (mem_multiResidualSet.mp hy) u hxu
+        have hR_sub_R' : multiResidualSet D H (i.val + 1) x ⊆ multiResidualSet D H' (i.val + 1) x := by
+          intro y hy; rw [mem_multiResidualSet] at hy ⊢; exact fun w hw => hH_sub_H' w y (hy w hw)
+        have hR'_sub_H'u : multiResidualSet D H' (i.val + 1) x ⊆ multiRowSet H' u := by
+          intro y hy; rw [mem_multiRowSet]; exact (mem_multiResidualSet.mp hy) u hxu
         have hclaim := residual_interval_min hH'_ext hH_sub_H' hsat (i.val + 1) x
-          (residualSet D H' (i.val + 1) x ∩ rowSet H u)
+          (multiResidualSet D H' (i.val + 1) x ∩ multiRowSet H u)
           (Finset.subset_inter hR_sub_R' hR_sub_Hu) Finset.inter_subset_left
         -- 3. `H_u ∪ (R')^{(i+1)}_x` is a valid replacement for `H'_u` in `isComp`!
         let H'' : V → V → Prop := fun a b =>
-          if a = u then b ∈ rowSet H u ∪ residualSet D H' (i.val + 1) x else H' a b
+          if a = u then b ∈ multiRowSet H u ∪ multiResidualSet D H' (i.val + 1) x else H' a b
         have hH''_sub_H' : ∀ a b, H'' a b → H' a b := by
           intro a b hab
           dsimp only [H''] at hab
           split_ifs at hab with ha
           · subst ha
             rcases Finset.mem_union.mp hab with h1 | h2
-            · exact hH_sub_H' u b (mem_rowSet.mp h1)
-            · exact mem_rowSet.mp (hR'_sub_H'u h2)
+            · exact hH_sub_H' u b (mem_multiRowSet.mp h1)
+            · exact mem_multiRowSet.mp (hR'_sub_H'u h2)
           · exact hab
         have hH''_comp : isComp H'' := by
           refine ⟨⟨fun v => ?_, fun a b hab => ?_, fun a b hab hba =>
@@ -944,15 +944,15 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
                   fun a b hab => ?_, fun v hv b => ?_, fun w hw => ?_⟩
           · dsimp only [H'']
             split_ifs with hv
-            · subst hv; exact Finset.mem_union_left _ (mem_rowSet.mpr (hH.refl u))
+            · subst hv; exact Finset.mem_union_left _ (mem_multiRowSet.mpr (hH.refl u))
             · exact hH'_ext.refl v
           · dsimp only [H'']
             split_ifs with ha
-            · subst ha; exact Finset.mem_union_left _ (mem_rowSet.mpr (hH.contains_reach u b hab))
+            · subst ha; exact Finset.mem_union_left _ (mem_multiRowSet.mpr (hH.contains_reach u b hab))
             · exact hH'_ext.contains_reach a b hab
           · dsimp only [H'']
             split_ifs with ha
-            · subst ha; exact Finset.mem_union_left _ (mem_rowSet.mpr hab)
+            · subst ha; exact Finset.mem_union_left _ (mem_multiRowSet.mpr hab)
             · exact hH_sub_H' a b hab
           · have hne : v ≠ u := fun heq => hv (heq ▸ huU)
             simp only [H'', hne, ↓reduceIte]
@@ -962,40 +962,40 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
             · exact Finset.mem_union_right _ hz_mem_R'
             · exact hH'_U_z w hw
         have hphi_le := hH'_min H'' hH''_comp
-        have hrow_u : rowSet H'' u = rowSet H u ∪ residualSet D H' (i.val + 1) x := by
-          ext w; simp [H'', mem_rowSet]
-        have hrow_ne : ∀ v : V, v ≠ u → rowSet H'' v = rowSet H' v := by
-          intro v hv; ext w; simp [H'', hv, mem_rowSet]
+        have hrow_u : multiRowSet H'' u = multiRowSet H u ∪ multiResidualSet D H' (i.val + 1) x := by
+          ext w; simp [H'', mem_multiRowSet]
+        have hrow_ne : ∀ v : V, v ≠ u → multiRowSet H'' v = multiRowSet H' v := by
+          intro v hv; ext w; simp [H'', hv, mem_multiRowSet]
         unfold phiPsi at hphi_le
         rw [← Finset.add_sum_erase _ _ (Finset.mem_univ u),
             ← Finset.add_sum_erase _ _ (Finset.mem_univ u)] at hphi_le
         have hsum_eq :
-            ∑ v ∈ Finset.univ.erase u, psiQ D k (rowSet H'' v) =
-            ∑ v ∈ Finset.univ.erase u, psiQ D k (rowSet H' v) :=
+            ∑ v ∈ Finset.univ.erase u, psiQ D k (multiRowSet H'' v) =
+            ∑ v ∈ Finset.univ.erase u, psiQ D k (multiRowSet H' v) :=
           Finset.sum_congr rfl fun v hv => by rw [hrow_ne v (Finset.ne_of_mem_erase hv)]
         rw [hsum_eq, hrow_u] at hphi_le
-        have hmin_u : psiQ D k (rowSet H' u) ≤
-            psiQ D k (rowSet H u ∪ residualSet D H' (i.val + 1) x) := by omega
+        have hmin_u : psiQ D k (multiRowSet H' u) ≤
+            psiQ D k (multiRowSet H u ∪ multiResidualSet D H' (i.val + 1) x) := by omega
         -- 4. Submodularity of `Ψ_k`!
-        have hsubm := psiQ_submodular D k (residualSet D H' (i.val + 1) x) (rowSet H u)
-        rw [Finset.union_comm (residualSet D H' (i.val + 1) x) (rowSet H u)] at hsubm
+        have hsubm := psiQ_submodular D k (multiResidualSet D H' (i.val + 1) x) (multiRowSet H u)
+        rw [Finset.union_comm (multiResidualSet D H' (i.val + 1) x) (multiRowSet H u)] at hsubm
         omega
       -- Every slot `(i, x)` has `Ψ_k(R^{(i+1)}_x) ≤ Ψ_k((R')^{(i+1)}_x)` by `residual_interval_min`
       have hslot_mono : ∀ q : Fin (k - 1) × V,
-          psiQ D k (residualSet D H (q.1.val + 1) q.2) ≤
-          psiQ D k (residualSet D H' (q.1.val + 1) q.2) := by
+          psiQ D k (multiResidualSet D H (q.1.val + 1) q.2) ≤
+          psiQ D k (multiResidualSet D H' (q.1.val + 1) q.2) := by
         intro q
-        have hsubR : residualSet D H (q.1.val + 1) q.2 ⊆ residualSet D H' (q.1.val + 1) q.2 := by
-          intro y hy; rw [mem_residualSet] at hy ⊢; exact fun w hw => hH_sub_H' w y (hy w hw)
+        have hsubR : multiResidualSet D H (q.1.val + 1) q.2 ⊆ multiResidualSet D H' (q.1.val + 1) q.2 := by
+          intro y hy; rw [mem_multiResidualSet] at hy ⊢; exact fun w hw => hH_sub_H' w y (hy w hw)
         exact residual_interval_min hH'_ext hH_sub_H' hsat (q.1.val + 1) q.2
-          (residualSet D H' (q.1.val + 1) q.2) hsubR (Finset.Subset.refl _)
+          (multiResidualSet D H' (q.1.val + 1) q.2) hsubR (Finset.Subset.refl _)
       -- Sum `hslot_le` over `p : ι` and `hslot_mono` over `q ∉ univ.image f`
       let imgF : Finset (Fin (k - 1) × V) := Finset.univ.image f
       have hsum_img :
-          (∑ q ∈ imgF, psiQ D k (residualSet D H (q.1.val + 1) q.2)) +
-            (k - 1) * (∑ u ∈ U, psiQ D k (rowSet H' u)) ≤
-          (∑ q ∈ imgF, psiQ D k (residualSet D H' (q.1.val + 1) q.2)) +
-            (k - 1) * (∑ u ∈ U, psiQ D k (rowSet H u)) := by
+          (∑ q ∈ imgF, psiQ D k (multiResidualSet D H (q.1.val + 1) q.2)) +
+            (k - 1) * (∑ u ∈ U, psiQ D k (multiRowSet H' u)) ≤
+          (∑ q ∈ imgF, psiQ D k (multiResidualSet D H' (q.1.val + 1) q.2)) +
+            (k - 1) * (∑ u ∈ U, psiQ D k (multiRowSet H u)) := by
         have h1 := Finset.sum_le_sum fun p (_ : p ∈ (Finset.univ : Finset ι)) => hslot_le p
         rw [Finset.sum_add_distrib, Finset.sum_add_distrib] at h1
         have himg_eq : ∀ g : Fin (k - 1) × V → ℕ,
@@ -1011,14 +1011,14 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
           simp_rw [hinner, ← Finset.mul_sum]
           congr 1
           exact Finset.sum_coe_sort U g
-        rw [himg_eq (fun q => psiQ D k (residualSet D H (q.1.val + 1) q.2)),
-            himg_eq (fun q => psiQ D k (residualSet D H' (q.1.val + 1) q.2)),
-            hU_eq (fun u => psiQ D k (rowSet H' u)),
-            hU_eq (fun u => psiQ D k (rowSet H u))] at h1
+        rw [himg_eq (fun q => psiQ D k (multiResidualSet D H (q.1.val + 1) q.2)),
+            himg_eq (fun q => psiQ D k (multiResidualSet D H' (q.1.val + 1) q.2)),
+            hU_eq (fun u => psiQ D k (multiRowSet H' u)),
+            hU_eq (fun u => psiQ D k (multiRowSet H u))] at h1
         exact h1
       have hsum_rest :
-          ∑ q ∈ Finset.univ \ imgF, psiQ D k (residualSet D H (q.1.val + 1) q.2) ≤
-          ∑ q ∈ Finset.univ \ imgF, psiQ D k (residualSet D H' (q.1.val + 1) q.2) :=
+          ∑ q ∈ Finset.univ \ imgF, psiQ D k (multiResidualSet D H (q.1.val + 1) q.2) ≤
+          ∑ q ∈ Finset.univ \ imgF, psiQ D k (multiResidualSet D H' (q.1.val + 1) q.2) :=
         Finset.sum_le_sum fun q _ => hslot_mono q
       have hsplit_all : ∀ g : Fin (k - 1) × V → ℕ,
           (∑ q ∈ imgF, g q) + (∑ q ∈ Finset.univ \ imgF, g q) = ∑ q : Fin (k - 1) × V, g q := by
@@ -1027,16 +1027,16 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
           Finset.union_sdiff_of_subset (Finset.subset_univ imgF)
         rw [← Finset.sum_union Finset.disjoint_sdiff, hunion]
       have htotal_slots :
-          (∑ q : Fin (k - 1) × V, psiQ D k (residualSet D H (q.1.val + 1) q.2)) +
-            (k - 1) * (∑ u ∈ U, psiQ D k (rowSet H' u)) ≤
-          (∑ q : Fin (k - 1) × V, psiQ D k (residualSet D H' (q.1.val + 1) q.2)) +
-            (k - 1) * (∑ u ∈ U, psiQ D k (rowSet H u)) := by
-        have ha := hsplit_all (fun q => psiQ D k (residualSet D H (q.1.val + 1) q.2))
-        have hb := hsplit_all (fun q => psiQ D k (residualSet D H' (q.1.val + 1) q.2))
+          (∑ q : Fin (k - 1) × V, psiQ D k (multiResidualSet D H (q.1.val + 1) q.2)) +
+            (k - 1) * (∑ u ∈ U, psiQ D k (multiRowSet H' u)) ≤
+          (∑ q : Fin (k - 1) × V, psiQ D k (multiResidualSet D H' (q.1.val + 1) q.2)) +
+            (k - 1) * (∑ u ∈ U, psiQ D k (multiRowSet H u)) := by
+        have ha := hsplit_all (fun q => psiQ D k (multiResidualSet D H (q.1.val + 1) q.2))
+        have hb := hsplit_all (fun q => psiQ D k (multiResidualSet D H' (q.1.val + 1) q.2))
         omega
       -- Convert `∑ q : Fin (k - 1) × V` to `∑ i ∈ Icc 1 (k - 1), phiResidual`
       have hconv_res : ∀ R : V → V → Prop,
-          ∑ q : Fin (k - 1) × V, psiQ D k (residualSet D R (q.1.val + 1) q.2) =
+          ∑ q : Fin (k - 1) × V, psiQ D k (multiResidualSet D R (q.1.val + 1) q.2) =
           ∑ i ∈ Finset.Icc 1 (k - 1), phiResidual D k R i := by
         intro R
         rw [Fintype.sum_prod_type]
@@ -1051,29 +1051,29 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
       -- Relate `∑ u ∈ U, Ψ_k(H'_u)` and `∑ u ∈ U, Ψ_k(H_u)` to `phiPsi H'` and `phiPsi H`
       have hphi_split : ∀ R : V → V → Prop,
           phiPsi D k R =
-            (∑ u ∈ U, psiQ D k (rowSet R u)) + (∑ v ∈ Finset.univ \ U, psiQ D k (rowSet R v)) := by
+            (∑ u ∈ U, psiQ D k (multiRowSet R u)) + (∑ v ∈ Finset.univ \ U, psiQ D k (multiRowSet R v)) := by
         intro R
         unfold phiPsi
         have hunion : U ∪ (Finset.univ \ U) = Finset.univ :=
           Finset.union_sdiff_of_subset (Finset.subset_univ U)
         rw [← Finset.sum_union Finset.disjoint_sdiff, hunion]
       have hnotU_eq :
-          ∑ v ∈ Finset.univ \ U, psiQ D k (rowSet H' v) =
-          ∑ v ∈ Finset.univ \ U, psiQ D k (rowSet H v) := by
+          ∑ v ∈ Finset.univ \ U, psiQ D k (multiRowSet H' v) =
+          ∑ v ∈ Finset.univ \ U, psiQ D k (multiRowSet H v) := by
         refine Finset.sum_congr rfl fun v hv => ?_
         have hvn : v ∉ U := (Finset.mem_sdiff.mp hv).2
-        have hrow : rowSet H' v = rowSet H v := by ext w; simp [mem_rowSet, hH'_eq_notU v hvn]
+        have hrow : multiRowSet H' v = multiRowSet H v := by ext w; simp [mem_multiRowSet, hH'_eq_notU v hvn]
         rw [hrow]
       have hphiH := hphi_split H
       have hphiH' := hphi_split H'
       rw [hnotU_eq] at hphiH'
       have hmulH : (k - 1) * phiPsi D k H =
-          (k - 1) * (∑ u ∈ U, psiQ D k (rowSet H u)) +
-            (k - 1) * (∑ v ∈ Finset.univ \ U, psiQ D k (rowSet H v)) := by
+          (k - 1) * (∑ u ∈ U, psiQ D k (multiRowSet H u)) +
+            (k - 1) * (∑ v ∈ Finset.univ \ U, psiQ D k (multiRowSet H v)) := by
         rw [hphiH, Nat.mul_add]
       have hmulH' : (k - 1) * phiPsi D k H' =
-          (k - 1) * (∑ u ∈ U, psiQ D k (rowSet H' u)) +
-            (k - 1) * (∑ v ∈ Finset.univ \ U, psiQ D k (rowSet H v)) := by
+          (k - 1) * (∑ u ∈ U, psiQ D k (multiRowSet H' u)) +
+            (k - 1) * (∑ v ∈ Finset.univ \ U, psiQ D k (multiRowSet H v)) := by
         rw [hphiH', Nat.mul_add]
       omega
 
@@ -1142,15 +1142,15 @@ theorem psiQNoStrictDrop_twoKSubTwoFree {k : ℕ} (hk : 2 ≤ k) :
          · exact absurd h2 (hS b hbS)
          · rfl⟩
     have hphi_le := hH_min H' hH'_ext
-    have hrow_u : rowSet H' u = rowSet H u ∪ S := by ext w; simp [H', mem_rowSet]
-    have hrow_ne : ∀ v : Fin m, v ≠ u → rowSet H' v = rowSet H v := by
-      intro v hv; ext w; simp [H', hv, mem_rowSet]
+    have hrow_u : multiRowSet H' u = multiRowSet H u ∪ S := by ext w; simp [H', mem_multiRowSet]
+    have hrow_ne : ∀ v : Fin m, v ≠ u → multiRowSet H' v = multiRowSet H v := by
+      intro v hv; ext w; simp [H', hv, mem_multiRowSet]
     unfold phiPsi at hphi_le
     rw [← Finset.add_sum_erase _ _ (Finset.mem_univ u),
         ← Finset.add_sum_erase _ _ (Finset.mem_univ u)] at hphi_le
     have hsum_eq :
-        ∑ v ∈ Finset.univ.erase u, psiQ D k (rowSet H' v) =
-        ∑ v ∈ Finset.univ.erase u, psiQ D k (rowSet H v) :=
+        ∑ v ∈ Finset.univ.erase u, psiQ D k (multiRowSet H' v) =
+        ∑ v ∈ Finset.univ.erase u, psiQ D k (multiRowSet H v) :=
       Finset.sum_congr rfl fun v hv => by rw [hrow_ne v (Finset.ne_of_mem_erase hv)]
     rw [hsum_eq, hrow_u] at hphi_le
     omega
@@ -1183,26 +1183,26 @@ theorem psiQNoStrictDrop_twoKSubTwoFree {k : ℕ} (hk : 2 ≤ k) :
     intro i hi
     have hi1 : 1 ≤ i := (Finset.mem_Icc.mp hi).1
     have hi2 : i ≤ k - 1 := (Finset.mem_Icc.mp hi).2
-    let Ei : Fin m → Fin m → Prop := fun u v => v ∈ closedReachLe D i (residualSet D H i u)
+    let Ei : Fin m → Fin m → Prop := fun u v => v ∈ closedReachLe D i (multiResidualSet D H i u)
     have hEi_ext : ClosedExt D k Ei := residual_expand_closedExt hH_ext hi1 hi2
     have hle_Ei : phiPsi D k H ≤ phiPsi D k Ei := hH_min Ei hEi_ext
-    have hrow_Ei : ∀ v : Fin m, rowSet Ei v = closedReachLe D i (residualSet D H i v) := by
-      intro v; ext w; simp [Ei, mem_rowSet]
+    have hrow_Ei : ∀ v : Fin m, multiRowSet Ei v = closedReachLe D i (multiResidualSet D H i v) := by
+      intro v; ext w; simp [Ei, mem_multiRowSet]
     have hlt_Ei : phiPsi D k Ei < phiResidual D k H i := by
       unfold phiPsi phiResidual
       simp_rw [hrow_Ei]
       refine Finset.sum_lt_sum_of_nonempty (Finset.univ_nonempty_iff.mpr ⟨⟨0, by omega⟩⟩) fun v _ => ?_
-      have hRne : (residualSet D H i v).Nonempty := ⟨v, self_mem_residualSet hH_ext hi2 v⟩
-      have hRuniv : residualSet D H i v ≠ Finset.univ := by
+      have hRne : (multiResidualSet D H i v).Nonempty := ⟨v, self_mem_multiResidualSet hH_ext hi2 v⟩
+      have hRuniv : multiResidualSet D H i v ≠ Finset.univ := by
         obtain ⟨u, huv_ne, huv⟩ := hex_in v
         intro heq
-        have hu_mem : u ∈ residualSet D H i v := heq ▸ Finset.mem_univ u
+        have hu_mem : u ∈ multiResidualSet D H i v := heq ▸ Finset.mem_univ u
         have hHvu : H v u :=
-          (mem_residualSet.mp hu_mem) v (mem_closedReachLe_singleton_iff.mpr (Or.inl rfl))
+          (mem_multiResidualSet.mp hu_mem) v (mem_closedReachLe_singleton_iff.mpr (Or.inl rfl))
         have hHuv : H u v := hH_ext.contains_reach u v
           (mem_closedReachLe_singleton_iff.mpr (Or.inr ⟨1, le_rfl, by omega, ⟨v, huv, rfl⟩⟩))
         exact huv_ne (hH_ext.oriented u v hHuv hHvu)
-      exact psiQ_closedReachLe_lt_of_strictDrop hdrop i hi1 (residualSet D H i v) hRne hRuniv
+      exact psiQ_closedReachLe_lt_of_strictDrop hdrop i hi1 (multiResidualSet D H i v) hRne hRuniv
     omega
   -- Sum `hstrict_i` over `Icc 1 (k - 1)` and contradict `multiResidual_bcct`!
   have hIne : (Finset.Icc 1 (k - 1)).Nonempty := ⟨1, Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩⟩
