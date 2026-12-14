@@ -464,6 +464,7 @@ import checkpoints.direct_capstone.DirectCH.TangentStructure
 import checkpoints.direct_capstone.DirectCH.TangentInterior
 import checkpoints.direct_capstone.DirectCH.QuadHinge
 import checkpoints.direct_capstone.DirectCH.BiSeymour3Free
+import checkpoints.direct_capstone.DirectCH.NoOtoISeymour
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -17286,3 +17287,63 @@ info: 'LeanCH.DirectCapstone.cutFreeBiSeymourFarkasDual_of_singleton_T_no_nonEdg
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.cutFreeBiSeymourFarkasDual_of_singleton_T_no_nonEdge
+
+/--
+info: 'LeanCH.DirectCapstone.weighted_secondOutLoad_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.weighted_secondOutLoad_real
+
+/--
+info: 'LeanCH.DirectCapstone.seymourForwardDual_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.seymourForwardDual_oriented
+
+/--
+info: 'LeanCH.DirectCapstone.exists_seymourForwardDual_le_inN_of_commonOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.exists_seymourForwardDual_le_inN_of_commonOut
+
+/--
+info: 'LeanCH.DirectCapstone.exists_seymourForwardDual_le_inN_of_nonSink' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.exists_seymourForwardDual_le_inN_of_nonSink
+
+/--
+info: 'LeanCH.DirectCapstone.noOtoISeymourDual_of_singleton_E_outToO' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.noOtoISeymourDual_of_singleton_E_outToO
+
+/--
+info: 'LeanCH.DirectCapstone.noOtoISeymourDual_of_singleton_E_of_seymour_rIx_le_rx' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.noOtoISeymourDual_of_singleton_E_of_seymour_rIx_le_rx
+
+/--
+info: 'LeanCH.DirectCapstone.cutFreeBiSeymourFarkasDual_of_singleton_T_allQ_of_noOtoI' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.cutFreeBiSeymourFarkasDual_of_singleton_T_allQ_of_noOtoI
+
+/--
+info: 'LeanCH.DirectCapstone.cutFreeBiSeymourFarkasDual_q3_of_singleton_T_of_noOtoI' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.cutFreeBiSeymourFarkasDual_q3_of_singleton_T_of_noOtoI
+
+/--
+info: 'LeanCH.DirectCapstone.cutFreeBiSeymourFarkasDual_q3_of_singleton_T_single_nonEdge_outToO' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.cutFreeBiSeymourFarkasDual_q3_of_singleton_T_single_nonEdge_outToO
+
+/--
+info: 'LeanCH.DirectCapstone.cutFreeBiSeymourFarkasDual_of_singleton_T_sink_nonEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.cutFreeBiSeymourFarkasDual_of_singleton_T_sink_nonEdge
