@@ -2607,6 +2607,615 @@ theorem literal_CH3_of_no_transitiveTriangle {n r : ℕ} {G : CH.Digraph}
   have hdeg := ch_minOutdeg_to_finset_card hmin v
   omega
 
+/-! ### Part 7: 1-Subgraph Razborov Collapse Reduction (`Maximal 3-Free ∧ ¬TC ⟹ HasPiece4`) -/
+
+/-- Local Razborov-freeness on every out-neighborhood `O_v` (obtained automatically on any
+    minimum-order counterexample by hereditary maximality `relay_mem_outN_of_not_tc`). -/
+def LocalOutPendantFree {V : Type*} (D : V → V → Prop) : Prop :=
+  (∀ v a b c y : V, D v a → D v b → D v c → D v y →
+    ¬ (D a b ∧ D b c ∧ D a c ∧ D y b ∧ NonAdj D y a ∧ NonAdj D y c)) ∧
+  (∀ v a b c y : V, D v a → D v b → D v c → D v y →
+    ¬ (D a b ∧ D b c ∧ D a c ∧ D b y ∧ NonAdj D y a ∧ NonAdj D y c))
+
+/-- **Common-Witness Lemma inside `O_v`:**
+    In a maximal 3-free `¬TC` digraph `D` with `LocalOutPendantFree D`, for any `v` and
+    `a, b, c, w ∈ O_v` with `a → b`, `a ⊥ c`, `b ⊥ c`, `a → w → c`, we have `b → w`. -/
+lemma common_witness_in_outN {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoTC : ¬ HasInducedTwistedCircle D) (hloc : LocalOutPendantFree D)
+    {v a b c w : V} (hva : D v a) (hvb : D v b) (hvc : D v c) (hvw : D v w)
+    (hab : D a b) (hac : NonAdj D a c) (hbc : NonAdj D b c)
+    (haw : D a w) (hwc : D w c) :
+    D b w := by
+  have hne_wb : w ≠ b := fun h => hbc.2.1 (h ▸ hwc)
+  have hnwb : ¬ D w b := fun hwb =>
+    hloc.2 v a w b c hva hvw hvb hvc ⟨haw, hwb, hab, hwc, hac.symm, hbc.symm⟩
+  by_contra hnbw
+  have hwb_na : NonAdj D w b := ⟨hne_wb, hnwb, hnbw⟩
+  obtain ⟨x, hwx, hxb⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hwb_na
+  have hax : D a x := relay_mem_outN_of_not_tc hfree hnoTC haw hab hwb_na hwx hxb
+  have hvx : D v x := relay_mem_outN_of_not_tc hfree hnoTC hvw hvb hwb_na hwx hxb
+  have hne_xc : x ≠ c := fun h => hbc.2.2 (h ▸ hxb)
+  by_cases hxc : D x c
+  · exact hloc.2 v a x b c hva hvx hvb hvc ⟨hax, hxb, hab, hxc, hac.symm, hbc.symm⟩
+  · by_cases hcx : D c x
+    · exact hloc.1 v a x b c hva hvx hvb hvc ⟨hax, hxb, hab, hcx, hac.symm, hbc.symm⟩
+    · exact hloc.2 v a w x c hva hvw hvx hvc ⟨haw, hwx, hax, hwc, hac.symm, ⟨hne_xc.symm, hcx, hxc⟩⟩
+
+/-- Induced 4-cycle `v1 → v2 → v3 → v4 → v1` inside `O_h` with `s → h` hitting `v1, v2` only. -/
+def HasTwoVertexInSplit {V : Type*} (D : V → V → Prop) : Prop :=
+  ∃ s h v1 v2 v3 v4 : V,
+    D s h ∧ D h v1 ∧ D h v2 ∧ D h v3 ∧ D h v4 ∧
+    D v1 v2 ∧ D v2 v3 ∧ D v3 v4 ∧ D v4 v1 ∧
+    NonAdj D v1 v3 ∧ NonAdj D v2 v4 ∧
+    D s v1 ∧ D s v2 ∧ NonAdj D s v3 ∧ NonAdj D s v4
+
+/-- Induced 4-cycle `v1 → v2 → v3 → v4 → v1` inside `O_h` with `s → h` hitting `v1` only. -/
+def HasOneVertexInSplit {V : Type*} (D : V → V → Prop) : Prop :=
+  ∃ s h v1 v2 v3 v4 : V,
+    D s h ∧ D h v1 ∧ D h v2 ∧ D h v3 ∧ D h v4 ∧
+    D v1 v2 ∧ D v2 v3 ∧ D v3 v4 ∧ D v4 v1 ∧
+    NonAdj D v1 v3 ∧ NonAdj D v2 v4 ∧
+    D s v1 ∧ NonAdj D s v2 ∧ NonAdj D s v3 ∧ NonAdj D s v4
+
+/-- Every induced `Out-Pendant` in a maximal 3-free `¬TC` digraph produces either a
+    `2-vertex in-split` or a `1-vertex in-split`. -/
+lemma exists_inSplit_of_outPendant {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoTC : ¬ HasInducedTwistedCircle D) (hout : HasInducedOutPendant D) :
+    HasTwoVertexInSplit D ∨ HasOneVertexInSplit D := by
+  have hasym : ∀ {a b}, D a b → ¬ D b a := fun h => isQFree_asym (by decide) hfree h
+  have hno3 : ∀ {a b c}, D a b → D b c → ¬ D c a :=
+    fun {a b c} hab hbc hca => hfree 3 (by decide) le_rfl a ⟨b, hab, ⟨c, hbc, ⟨a, hca, rfl⟩⟩⟩
+  rcases hout with ⟨s, h, v1, v3, hsh, hv1, hsv1, hv3, hv3s, hv31⟩
+  have hv13 : NonAdj D v1 v3 := hv31.symm
+  obtain ⟨v2, h12, h23⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hv13
+  obtain ⟨v4, h34, h41⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hv31
+  have hv2 : D h v2 := relay_mem_outN_of_not_tc hfree hnoTC hv1 hv3 hv13 h12 h23
+  have hv4 : D h v4 := relay_mem_outN_of_not_tc hfree hnoTC hv3 hv1 hv31 h34 h41
+  have hv24 : NonAdj D v2 v4 :=
+    ⟨fun heq => hasym h12 (heq ▸ h41),
+     fun h24 => hno3 h12 h24 h41,
+     fun h42 => hno3 h23 h34 h42⟩
+  have hne_s2 : s ≠ v2 := fun heq => hasym hsh (heq ▸ hv2)
+  have hne_s4 : s ≠ v4 := fun heq => hasym hsh (heq ▸ hv4)
+  have hn2s : ¬ D v2 s := fun h => hno3 hsh hv2 h
+  have hn4s : ¬ D v4 s := fun h => hno3 hsh hv4 h
+  by_cases hs2 : D s v2
+  · have hns4 : ¬ D s v4 := fun hs4 =>
+      hnoTC ⟨s, v2, v3, v4, hs2, h23, hs4, h34, hv3s.symm, hv24⟩
+    exact Or.inl ⟨s, h, v1, v2, v3, v4, hsh, hv1, hv2, hv3, hv4, h12, h23, h34, h41,
+      hv13, hv24, hsv1, hs2, hv3s.symm, ⟨hne_s4, hns4, hn4s⟩⟩
+  · by_cases hs4 : D s v4
+    · exact Or.inl ⟨s, h, v4, v1, v2, v3, hsh, hv4, hv1, hv2, hv3, h41, h12, h23, h34,
+        hv24.symm, hv13, hs4, hsv1, ⟨hne_s2, hs2, hn2s⟩, hv3s.symm⟩
+    · exact Or.inr ⟨s, h, v1, v2, v3, v4, hsh, hv1, hv2, hv3, hv4, h12, h23, h34, h41,
+        hv13, hv24, hsv1, ⟨hne_s2, hs2, hn2s⟩, hv3s.symm, ⟨hne_s4, hs4, hn4s⟩⟩
+
+/-- **No 2-Vertex `in-split` under `LocalOutPendantFree`:**
+    In any maximal 3-free `¬TC` digraph whose proper out-neighborhoods avoid `In-Pendant` and
+    `Out-Pendant`, NO `2-vertex in-split` exists (`|O_s ∩ C| ∈ {0, 1, 4}` for every `s → h`
+    and induced 4-cycle `C ⊆ O_h`). -/
+theorem no_twoVertex_inSplit_of_local_free {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoTC : ¬ HasInducedTwistedCircle D) (hloc : LocalOutPendantFree D) :
+    ¬ HasTwoVertexInSplit D := by
+  have hasym : ∀ {a b}, D a b → ¬ D b a := fun h => isQFree_asym (by decide) hfree h
+  have hno3 : ∀ {a b c}, D a b → D b c → ¬ D c a :=
+    fun {a b c} hab hbc hca => hfree 3 (by decide) le_rfl a ⟨b, hab, ⟨c, hbc, ⟨a, hca, rfl⟩⟩⟩
+  rintro ⟨v5, v0, v1, v2, v3, v4, h50, h01, h02, h03, h04, h12, h23, h34, h41,
+    h13, h24, h51, h52, h53, h54⟩
+  obtain ⟨q, h3q, hq5⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp h53.symm
+  have hq0 : NonAdj D q v0 :=
+    ⟨fun h => hasym h50 (h ▸ hq5), fun h => hno3 h03 h3q h, fun h => hno3 h50 h hq5⟩
+  have hq2 : NonAdj D q v2 :=
+    ⟨fun h => hasym h52 (h ▸ hq5), fun h => hno3 h23 h3q h, fun h => hno3 h52 h hq5⟩
+  have hq1 : NonAdj D q v1 := by
+    refine ⟨fun h => hasym h51 (h ▸ hq5), ?_, fun h => hno3 h51 h hq5⟩
+    intro hq1_a
+    exact hnoTC ⟨v0, v3, q, v1, h03, h3q, h01, hq1_a, hq0.symm, h13.symm⟩
+  have hq4 : NonAdj D q v4 := by
+    refine ⟨fun h => h54.2.2 (h ▸ hq5), ?_, ?_⟩
+    · intro hq4_a; exact hnoTC ⟨q, v5, v0, v4, hq5, h50, hq4_a, h04, hq0, h54⟩
+    · intro h4q_a; exact hnoTC ⟨v4, q, v5, v1, h4q_a, hq5, h41, h51, h54.symm, hq1⟩
+  obtain ⟨b, hqb, hb4⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hq4
+  have h3b : D v3 b := by
+    have hnb3 : ¬ D b v3 := fun h => hno3 h3q hqb h
+    have hne_3b : v3 ≠ b := fun h => hasym h3q (h ▸ hqb)
+    by_contra hn3b
+    exact hnoTC ⟨v3, q, b, v4, h3q, hqb, h34, hb4, ⟨hne_3b, hn3b, hnb3⟩, hq4⟩
+  have h5b : NonAdj D v5 b := by
+    have hne_5b : v5 ≠ b := fun h => h54.2.1 (h ▸ hb4)
+    refine ⟨hne_5b, ?_, ?_⟩
+    · intro h5b_a
+      have h2b : D v2 b := by
+        have hnb2 : ¬ D b v2 := fun h => hno3 h23 h3b h
+        have hne_2b : v2 ≠ b := fun h => h24.2.1 (h ▸ hb4)
+        by_contra hn2b
+        exact hnoTC ⟨v5, v2, v3, b, h52, h23, h5b_a, h3b, h53, ⟨hne_2b, hn2b, hnb2⟩⟩
+      have h1b : NonAdj D v1 b :=
+        ⟨fun h => hasym h41 (h ▸ hb4), fun h => hno3 hb4 h41 h, fun h => hno3 h12 h2b h⟩
+      exact hnoTC ⟨v5, b, v4, v1, h5b_a, hb4, h51, h41, h54, h1b.symm⟩
+    · intro hb5_a
+      have hb0 : NonAdj D b v0 :=
+        ⟨fun h => hasym h50 (h ▸ hb5_a), fun h => hno3 h03 h3b h, fun h => hno3 h50 h hb5_a⟩
+      exact hnoTC ⟨b, v5, v0, v4, hb5_a, h50, hb4, h04, hb0, h54⟩
+  have h0b : NonAdj D v0 b := by
+    refine ⟨fun h => hasym h03 (h ▸ h3b), ?_, fun h => hno3 h03 h3b h⟩
+    intro h0b_a
+    exact hnoTC ⟨q, v5, v0, b, hq5, h50, hqb, h0b_a, hq0, h5b⟩
+  have h2b : NonAdj D v2 b := by
+    refine ⟨fun h => h24.2.1 (h ▸ hb4), ?_, fun h => hno3 h23 h3b h⟩
+    intro h2b_a
+    exact hnoTC ⟨v0, v2, b, v4, h02, h2b_a, h04, hb4, h0b, h24⟩
+  obtain ⟨bp, h5bp, hbpb⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp h5b
+  have hqbp : D q bp := by
+    have hnbpq : ¬ D bp q := fun h => hno3 hq5 h5bp h
+    have hne_qbp : q ≠ bp := fun h => hasym hq5 (h ▸ h5bp)
+    by_contra hnqbp
+    exact hnoTC ⟨q, v5, bp, b, hq5, h5bp, hqb, hbpb, ⟨hne_qbp, hnqbp, hnbpq⟩, h5b⟩
+  have hnbp3 : ¬ D bp v3 := fun h => hno3 h3q hqbp h
+  have hnbp0 : ¬ D bp v0 := by
+    intro hbp0
+    have hn3bp : ¬ D v3 bp := fun h => hno3 h03 h hbp0
+    have hne_bp3 : bp ≠ v3 := fun h => hasym h03 (h ▸ hbp0)
+    exact hnoTC ⟨bp, v0, v3, b, hbp0, h03, hbpb, h3b, ⟨hne_bp3, hnbp3, hn3bp⟩, h0b⟩
+  have hne_0bp : v0 ≠ bp := fun h => h0b.2.1 (h ▸ hbpb)
+  have hne_3bp : v3 ≠ bp := fun h => h53.2.1 (h ▸ h5bp)
+  have h0bp_iff_3bp : D v0 bp ↔ D v3 bp := by
+    constructor
+    · intro h0bp; by_contra hn3bp
+      exact hnoTC ⟨v0, v3, q, bp, h03, h3q, h0bp, hqbp, hq0.symm, ⟨hne_3bp, hn3bp, hnbp3⟩⟩
+    · intro h3bp; by_contra hn0bp
+      exact hnoTC ⟨v5, v0, v3, bp, h50, h03, h5bp, h3bp, h53, ⟨hne_0bp, hn0bp, hnbp0⟩⟩
+  have hn0bp : ¬ D v0 bp := by
+    intro h0bp
+    have h3bp : D v3 bp := h0bp_iff_3bp.mp h0bp
+    have hbp4 : D bp v4 := by
+      have hn4bp : ¬ D v4 bp := fun h => hno3 hbpb hb4 h
+      have hne_bp4 : bp ≠ v4 := fun h => hasym hb4 (h ▸ hbpb)
+      by_contra hnbp4
+      exact hnoTC ⟨v0, bp, b, v4, h0bp, hbpb, h04, hb4, h0b, ⟨hne_bp4, hnbp4, hn4bp⟩⟩
+    have h2bp : D v2 bp := by
+      have hnbp2 : ¬ D bp v2 := fun h => hno3 h23 h3bp h
+      have hne_2bp : v2 ≠ bp := fun h => h2b.2.1 (h ▸ hbpb)
+      by_contra hn2bp
+      exact hnoTC ⟨v5, v2, v3, bp, h52, h23, h5bp, h3bp, h53, ⟨hne_2bp, hn2bp, hnbp2⟩⟩
+    have h1bp : NonAdj D v1 bp :=
+      ⟨fun h => hasym h41 (h ▸ hbp4), fun h => hno3 hbp4 h41 h, fun h => hno3 h12 h2bp h⟩
+    exact hnoTC ⟨v5, bp, v4, v1, h5bp, hbp4, h51, h41, h54, h1bp.symm⟩
+  have hn3bp : ¬ D v3 bp := fun h => hn0bp (h0bp_iff_3bp.mpr h)
+  have h0bp : NonAdj D v0 bp := ⟨hne_0bp, hn0bp, hnbp0⟩
+  have h3bp : NonAdj D v3 bp := ⟨hne_3bp, hn3bp, hnbp3⟩
+  have h2bp : NonAdj D v2 bp := by
+    refine ⟨fun h => h2b.2.1 (h ▸ hbpb), ?_, ?_⟩
+    · intro h2bp_a; exact hnoTC ⟨v2, v3, q, bp, h23, h3q, h2bp_a, hqbp, hq2.symm, h3bp⟩
+    · intro hbp2_a; exact hnoTC ⟨bp, v2, v3, b, hbp2_a, h23, hbpb, h3b, h3bp.symm, h2b⟩
+  have h1bp : NonAdj D v1 bp := by
+    have hne_1bp : v1 ≠ bp := fun h => h0bp.2.1 (h ▸ h01)
+    refine ⟨hne_1bp, ?_, ?_⟩
+    · intro h1bp_a
+      exact hloc.2 v5 v0 v1 v2 bp h50 h51 h52 h5bp ⟨h01, h12, h02, h1bp_a, h0bp.symm, h2bp.symm⟩
+    · intro hbp1_a
+      exact hloc.1 v5 v0 v1 v2 bp h50 h51 h52 h5bp ⟨h01, h12, h02, hbp1_a, h0bp.symm, h2bp.symm⟩
+  obtain ⟨w, h0w, hwbp⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp h0bp
+  have h5w : D v5 w := relay_mem_outN_of_not_tc hfree hnoTC h50 h5bp h0bp h0w hwbp
+  have h1w : D v1 w :=
+    common_witness_in_outN hfree hcomp hnoTC hloc h50 h51 h5bp h5w h01 h0bp h1bp h0w hwbp
+  have h2w : D v2 w :=
+    common_witness_in_outN hfree hcomp hnoTC hloc h50 h52 h5bp h5w h02 h0bp h2bp h0w hwbp
+  have hnw3 : ¬ D w v3 := by
+    intro hw3
+    have hwq : NonAdj D w q :=
+      ⟨fun h => hasym h3q (h ▸ hw3), fun h => hno3 hq5 h5w h, fun h => hno3 hw3 h3q h⟩
+    exact hnoTC ⟨w, v3, q, bp, hw3, h3q, hwbp, hqbp, hwq, h3bp⟩
+  have h3w : D v3 w := by
+    have hne_3w : v3 ≠ w := fun h => h3bp.2.1 (h ▸ hwbp)
+    by_contra hn3w
+    exact hloc.2 v0 v1 v2 w v3 h01 h02 h0w h03 ⟨h12, h2w, h1w, h23, h13.symm, ⟨hne_3w, hn3w, hnw3⟩⟩
+  have h4w : D v4 w := by
+    have hnw4 : ¬ D w v4 := fun h => hno3 h41 h1w h
+    have hne_4w : v4 ≠ w := fun h => hasym h1w (h ▸ h41)
+    by_contra hn4w
+    exact hloc.2 v0 v2 v3 w v4 h02 h03 h0w h04 ⟨h23, h3w, h2w, h34, h24.symm, ⟨hne_4w, hn4w, hnw4⟩⟩
+  have hwb : NonAdj D w b :=
+    ⟨fun h => h0b.2.1 (h ▸ h0w), fun h => hno3 h hb4 h4w, fun h => hno3 hwbp hbpb h⟩
+  exact hnoTC ⟨v3, w, bp, b, h3w, hwbp, h3b, hbpb, h3bp, hwb⟩
+
+/-- Corollary (`|O_s ∩ C| ∈ {0, 1, 4}`): under `LocalOutPendantFree D`, if `s → h`,
+    `C = (v1, v2, v3, v4) ⊆ O_h` is an induced 4-cycle, `s → v1`, and `s ⊥ v3`, then
+    necessarily `s ⊥ v2` and `s ⊥ v4`. -/
+lemma oneVertex_inSplit_of_hit_and_miss {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoTC : ¬ HasInducedTwistedCircle D) (hloc : LocalOutPendantFree D)
+    {s h v1 v2 v3 v4 : V}
+    (hsh : D s h) (hv1 : D h v1) (hv2 : D h v2) (hv3 : D h v3) (hv4 : D h v4)
+    (h12 : D v1 v2) (h23 : D v2 v3) (h34 : D v3 v4) (h41 : D v4 v1)
+    (h13 : NonAdj D v1 v3) (h24 : NonAdj D v2 v4)
+    (hs1 : D s v1) (hs3 : NonAdj D s v3) :
+    NonAdj D s v2 ∧ NonAdj D s v4 := by
+  have hasym : ∀ {a b}, D a b → ¬ D b a := fun h => isQFree_asym (by decide) hfree h
+  have hno3 : ∀ {a b c}, D a b → D b c → ¬ D c a :=
+    fun {a b c} hab hbc hca => hfree 3 (by decide) le_rfl a ⟨b, hab, ⟨c, hbc, ⟨a, hca, rfl⟩⟩⟩
+  have hno2 := no_twoVertex_inSplit_of_local_free hfree hcomp hnoTC hloc
+  have hne_s2 : s ≠ v2 := fun e => hasym hsh (e ▸ hv2)
+  have hne_s4 : s ≠ v4 := fun e => hasym hsh (e ▸ hv4)
+  have hn2s : ¬ D v2 s := fun e => hno3 hsh hv2 e
+  have hn4s : ¬ D v4 s := fun e => hno3 hsh hv4 e
+  have hns2 : ¬ D s v2 := by
+    intro hs2
+    have hns4 : ¬ D s v4 := fun hs4 => hnoTC ⟨s, v2, v3, v4, hs2, h23, hs4, h34, hs3, h24⟩
+    exact hno2 ⟨s, h, v1, v2, v3, v4, hsh, hv1, hv2, hv3, hv4, h12, h23, h34, h41,
+      h13, h24, hs1, hs2, hs3, ⟨hne_s4, hns4, hn4s⟩⟩
+  have hns4 : ¬ D s v4 := by
+    intro hs4
+    exact hno2 ⟨s, h, v4, v1, v2, v3, hsh, hv4, hv1, hv2, hv3, h41, h12, h23, h34,
+      h24.symm, h13, hs4, hs1, ⟨hne_s2, hns2, hn2s⟩, hs3⟩
+  exact ⟨⟨hne_s2, hns2, hn2s⟩, ⟨hne_s4, hns4, hn4s⟩⟩
+
+/-- Transpose corollary (`|I_t ∩ C| ∈ {0, 1, 4}`): under `LocalOutPendantFree (revAdj D)`,
+    if `h → t`, `C = (v1, v2, v3, v4) ⊆ I_h` is an induced 4-cycle, `v1 → t`, and `v3 ⊥ t`,
+    then `v2 ⊥ t` and `v4 ⊥ t`. -/
+lemma oneVertex_outSplit_of_hit_and_miss {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoTC : ¬ HasInducedTwistedCircle D) (hloc_in : LocalOutPendantFree (revAdj D))
+    {h t v1 v2 v3 v4 : V}
+    (hht : D h t) (hv1 : D v1 h) (hv2 : D v2 h) (hv3 : D v3 h) (hv4 : D v4 h)
+    (h12 : D v1 v2) (h23 : D v2 v3) (h34 : D v3 v4) (h41 : D v4 v1)
+    (h13 : NonAdj D v1 v3) (h24 : NonAdj D v2 v4)
+    (h1t : D v1 t) (h3t : NonAdj D v3 t) :
+    NonAdj D v2 t ∧ NonAdj D v4 t := by
+  have hres := oneVertex_inSplit_of_hit_and_miss (D := revAdj D)
+    (isQFree_revAdj hfree) (shortReturnComplete_revAdj hcomp)
+    (fun htc => hnoTC (hasInducedTwistedCircle_revAdj_iff.mp htc)) hloc_in
+    (s := t) (h := h) (v1 := v1) (v2 := v4) (v3 := v3) (v4 := v2)
+    hht hv1 hv4 hv3 hv2 h41 h34 h23 h12
+    ⟨h13.1, h13.2.2, h13.2.1⟩ ⟨h24.1.symm, h24.2.1, h24.2.2⟩
+    h1t ⟨h3t.1.symm, h3t.2.1, h3t.2.2⟩
+  exact ⟨⟨hres.2.1.symm, hres.2.2.1, hres.2.2.2⟩, ⟨hres.1.1.symm, hres.1.2.1, hres.1.2.2⟩⟩
+
+/-- The single remaining configuration `HasPiece4 D` for collapsing Razborov's 3-subgraph barrier
+    to `¬TC` alone on maximal 3-free digraphs. -/
+def HasPiece4 {V : Type*} (D : V → V → Prop) : Prop :=
+  ∃ v5 v0 v1 v2 v3 v4 q b bp : V,
+    D v5 v0 ∧ D v0 v1 ∧ D v0 v2 ∧ D v0 v3 ∧ D v0 v4 ∧
+    D v1 v2 ∧ D v2 v3 ∧ D v3 v4 ∧ D v4 v1 ∧
+    NonAdj D v1 v3 ∧ NonAdj D v2 v4 ∧
+    D v5 v1 ∧ NonAdj D v5 v2 ∧ NonAdj D v5 v3 ∧ NonAdj D v5 v4 ∧
+    D v3 q ∧ D q v5 ∧ D q b ∧ D b v4 ∧ D v5 bp ∧ D bp b ∧
+    D v3 b ∧ D q bp ∧
+    NonAdj D v0 bp ∧ NonAdj D v3 bp ∧ NonAdj D v2 bp ∧ D v1 bp
+
+/-- **Complete Reduction of `1-Vertex in-split` to `HasPiece4`:**
+    In any maximal 3-free `¬TC` digraph with `LocalOutPendantFree D`, any `HasOneVertexInSplit D`
+    forces `HasPiece4 D`. -/
+theorem hasPiece4_of_oneVertex_inSplit {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoTC : ¬ HasInducedTwistedCircle D) (hloc : LocalOutPendantFree D)
+    (h1v : HasOneVertexInSplit D) :
+    HasPiece4 D := by
+  have hasym : ∀ {a b}, D a b → ¬ D b a := fun h => isQFree_asym (by decide) hfree h
+  have hno3 : ∀ {a b c}, D a b → D b c → ¬ D c a :=
+    fun {a b c} hab hbc hca => hfree 3 (by decide) le_rfl a ⟨b, hab, ⟨c, hbc, ⟨a, hca, rfl⟩⟩⟩
+  have hno2 := no_twoVertex_inSplit_of_local_free hfree hcomp hnoTC hloc
+  rcases h1v with ⟨v5, v0, v1, v2, v3, v4, h50, h01, h02, h03, h04, h12, h23, h34, h41,
+    h13, h24, h51, h52, h53, h54⟩
+  obtain ⟨q, h3q, hq5⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp h53.symm
+  have hq0 : NonAdj D q v0 :=
+    ⟨fun h => hasym h50 (h ▸ hq5), fun h => hno3 h03 h3q h, fun h => hno3 h50 h hq5⟩
+  have hq1 : NonAdj D q v1 := by
+    refine ⟨fun h => hasym h51 (h ▸ hq5), ?_, fun h => hno3 h51 h hq5⟩
+    intro hq1_a
+    exact hnoTC ⟨v0, v3, q, v1, h03, h3q, h01, hq1_a, hq0.symm, h13.symm⟩
+  have hq4 : NonAdj D q v4 := by
+    refine ⟨fun h => h54.2.2 (h ▸ hq5), ?_, ?_⟩
+    · intro hq4_a; exact hnoTC ⟨q, v5, v0, v4, hq5, h50, hq4_a, h04, hq0, h54⟩
+    · intro h4q_a; exact hnoTC ⟨v4, q, v5, v1, h4q_a, hq5, h41, h51, h54.symm, hq1⟩
+  obtain ⟨b, hqb, hb4⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hq4
+  have h3b : D v3 b := by
+    have hnb3 : ¬ D b v3 := fun h => hno3 h3q hqb h
+    have hne_3b : v3 ≠ b := fun h => hasym h3q (h ▸ hqb)
+    by_contra hn3b
+    exact hnoTC ⟨v3, q, b, v4, h3q, hqb, h34, hb4, ⟨hne_3b, hn3b, hnb3⟩, hq4⟩
+  have hnb0 : ¬ D b v0 := fun h => hno3 h03 h3b h
+  have hne_0b : v0 ≠ b := fun h => hasym h03 (h ▸ h3b)
+  have hne_5b : v5 ≠ b := fun h => h54.2.1 (h ▸ hb4)
+  have hnb5 : ¬ D b v5 := by
+    intro hb5
+    have hn0b : ¬ D v0 b := fun h => hno3 h50 h hb5
+    exact hnoTC ⟨b, v5, v0, v4, hb5, h50, hb4, h04, ⟨hne_0b.symm, hnb0, hn0b⟩, h54⟩
+  have hn5b : ¬ D v5 b := by
+    intro h5b
+    have hn1b : ¬ D v1 b := fun h => hno3 hb4 h41 h
+    have hne_1b : v1 ≠ b := fun h => hasym h41 (h ▸ hb4)
+    by_cases hb1 : D b v1
+    · have h2b : NonAdj D v2 b :=
+        ⟨fun h => h24.2.1 (h ▸ hb4), fun h => hno3 hb1 h12 h, fun h => hno3 h23 h3b h⟩
+      by_cases h0b : D v0 b
+      · exact hno2 ⟨v5, v0, b, v1, v2, v3, h50, h0b, h01, h02, h03, hb1, h12, h23, h3b,
+          h2b.symm, h13, h5b, h51, h52, h53⟩
+      · exact hnoTC ⟨v5, v0, v3, b, h50, h03, h5b, h3b, h53, ⟨hne_0b, h0b, hnb0⟩⟩
+    · exact hnoTC ⟨v5, b, v4, v1, h5b, hb4, h51, h41, h54, ⟨hne_1b.symm, hb1, hn1b⟩⟩
+  have h5b : NonAdj D v5 b := ⟨hne_5b, hn5b, hnb5⟩
+  have h0b : NonAdj D v0 b := by
+    refine ⟨hne_0b, ?_, hnb0⟩
+    intro h0b
+    exact hnoTC ⟨q, v5, v0, b, hq5, h50, hqb, h0b, hq0, h5b⟩
+  have h2b : NonAdj D v2 b := by
+    refine ⟨fun h => h24.2.1 (h ▸ hb4), ?_, fun h => hno3 h23 h3b h⟩
+    intro h2b_a
+    exact hnoTC ⟨v0, v2, b, v4, h02, h2b_a, h04, hb4, h0b, h24⟩
+  obtain ⟨bp, h5bp, hbpb⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp h5b
+  have hqbp : D q bp := by
+    have hnbpq : ¬ D bp q := fun h => hno3 hq5 h5bp h
+    have hne_qbp : q ≠ bp := fun h => hasym hq5 (h ▸ h5bp)
+    by_contra hnqbp
+    exact hnoTC ⟨q, v5, bp, b, hq5, h5bp, hqb, hbpb, ⟨hne_qbp, hnqbp, hnbpq⟩, h5b⟩
+  have hnbp3 : ¬ D bp v3 := fun h => hno3 h3q hqbp h
+  have hnbp0 : ¬ D bp v0 := by
+    intro hbp0
+    have hn3bp : ¬ D v3 bp := fun h => hno3 h03 h hbp0
+    have hne_bp3 : bp ≠ v3 := fun h => hasym h03 (h ▸ hbp0)
+    exact hnoTC ⟨bp, v0, v3, b, hbp0, h03, hbpb, h3b, ⟨hne_bp3, hnbp3, hn3bp⟩, h0b⟩
+  have hne_0bp : v0 ≠ bp := fun h => h0b.2.1 (h ▸ hbpb)
+  have hne_3bp : v3 ≠ bp := fun h => h53.2.1 (h ▸ h5bp)
+  have h0bp_iff_3bp : D v0 bp ↔ D v3 bp := by
+    constructor
+    · intro h0bp; by_contra hn3bp
+      exact hnoTC ⟨v0, v3, q, bp, h03, h3q, h0bp, hqbp, hq0.symm, ⟨hne_3bp, hn3bp, hnbp3⟩⟩
+    · intro h3bp; by_contra hn0bp
+      exact hnoTC ⟨v5, v0, v3, bp, h50, h03, h5bp, h3bp, h53, ⟨hne_0bp, hn0bp, hnbp0⟩⟩
+  have hn0bp : ¬ D v0 bp := by
+    intro h0bp
+    have h3bp : D v3 bp := h0bp_iff_3bp.mp h0bp
+    have hbp4 : D bp v4 := by
+      have hn4bp : ¬ D v4 bp := fun h => hno3 hbpb hb4 h
+      have hne_bp4 : bp ≠ v4 := fun h => hasym hb4 (h ▸ hbpb)
+      by_contra hnbp4
+      exact hnoTC ⟨v0, bp, b, v4, h0bp, hbpb, h04, hb4, h0b, ⟨hne_bp4, hnbp4, hn4bp⟩⟩
+    have hn1bp : ¬ D v1 bp := fun h => hno3 hbp4 h41 h
+    have hne_1bp : v1 ≠ bp := fun h => hasym h41 (h ▸ hbp4)
+    by_cases hbp1 : D bp v1
+    · have h2bp : NonAdj D v2 bp :=
+        ⟨fun h => h2b.2.1 (h ▸ hbpb), fun h => hno3 hbp1 h12 h, fun h => hno3 h23 h3bp h⟩
+      exact hno2 ⟨v5, v0, bp, v1, v2, v3, h50, h0bp, h01, h02, h03, hbp1, h12, h23, h3bp,
+        h2bp.symm, h13, h5bp, h51, h52, h53⟩
+    · exact hnoTC ⟨v5, bp, v4, v1, h5bp, hbp4, h51, h41, h54, ⟨hne_1bp.symm, hbp1, hn1bp⟩⟩
+  have hn3bp : ¬ D v3 bp := fun h => hn0bp (h0bp_iff_3bp.mpr h)
+  have h0bp : NonAdj D v0 bp := ⟨hne_0bp, hn0bp, hnbp0⟩
+  have h3bp : NonAdj D v3 bp := ⟨hne_3bp, hn3bp, hnbp3⟩
+  have hnbp1 : ¬ D bp v1 := by
+    intro hbp1
+    have h1b : NonAdj D v1 b := by
+      refine ⟨fun h => hasym h41 (h ▸ hb4), fun h => hno3 hb4 h41 h, ?_⟩
+      intro hb1
+      exact hnoTC ⟨v0, v3, b, v1, h03, h3b, h01, hb1, h0b, h13.symm⟩
+    have hbp4 : D bp v4 := by
+      have hn4bp : ¬ D v4 bp := fun h => hno3 hbpb hb4 h
+      have hne_bp4 : bp ≠ v4 := fun h => hasym hb4 (h ▸ hbpb)
+      by_contra hnbp4
+      exact hnoTC ⟨bp, b, v4, v1, hbpb, hb4, hbp1, h41, ⟨hne_bp4, hnbp4, hn4bp⟩, h1b.symm⟩
+    exact hnoTC ⟨v3, q, bp, v4, h3q, hqbp, h34, hbp4, h3bp, hq4⟩
+  have h2bp : NonAdj D v2 bp := by
+    have hne_2bp : v2 ≠ bp := fun h => h2b.2.1 (h ▸ hbpb)
+    have hn2bp : ¬ D v2 bp := fun h => hnoTC ⟨v5, v0, v2, bp, h50, h02, h5bp, h, h52, h0bp⟩
+    have hnbp2 : ¬ D bp v2 := fun h => hnoTC ⟨bp, v2, v3, b, h, h23, hbpb, h3b, h3bp.symm, h2b⟩
+    exact ⟨hne_2bp, hn2bp, hnbp2⟩
+  by_cases h1bp : D v1 bp
+  · exact ⟨v5, v0, v1, v2, v3, v4, q, b, bp, h50, h01, h02, h03, h04, h12, h23, h34, h41,
+      h13, h24, h51, h52, h53, h54, h3q, hq5, hqb, hb4, h5bp, hbpb, h3b, hqbp, h0bp, h3bp, h2bp, h1bp⟩
+  · have hne_1bp : v1 ≠ bp := fun h => h0bp.2.1 (h ▸ h01)
+    have h1bp_na : NonAdj D v1 bp := ⟨hne_1bp, h1bp, hnbp1⟩
+    obtain ⟨w, h0w, hwbp⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp h0bp
+    have h5w : D v5 w := relay_mem_outN_of_not_tc hfree hnoTC h50 h5bp h0bp h0w hwbp
+    have h1w : D v1 w :=
+      common_witness_in_outN hfree hcomp hnoTC hloc h50 h51 h5bp h5w h01 h0bp h1bp_na h0w hwbp
+    have hnw3 : ¬ D w v3 := by
+      intro hw3
+      have hwq : NonAdj D w q :=
+        ⟨fun h => hasym h3q (h ▸ hw3), fun h => hno3 hq5 h5w h, fun h => hno3 hw3 h3q h⟩
+      exact hnoTC ⟨w, v3, q, bp, hw3, h3q, hwbp, hqbp, hwq, h3bp⟩
+    have hn2w : ¬ D v2 w := by
+      intro h2w
+      have h3w : D v3 w := by
+        have hne_3w : v3 ≠ w := fun h => h3bp.2.1 (h ▸ hwbp)
+        by_contra hn3w
+        exact hloc.2 v0 v1 v2 w v3 h01 h02 h0w h03 ⟨h12, h2w, h1w, h23, h13.symm, ⟨hne_3w, hn3w, hnw3⟩⟩
+      have h4w : D v4 w := by
+        have hnw4 : ¬ D w v4 := fun h => hno3 h41 h1w h
+        have hne_4w : v4 ≠ w := fun h => hasym h1w (h ▸ h41)
+        by_contra hn4w
+        exact hloc.2 v0 v2 v3 w v4 h02 h03 h0w h04 ⟨h23, h3w, h2w, h34, h24.symm, ⟨hne_4w, hn4w, hnw4⟩⟩
+      have hwb : NonAdj D w b :=
+        ⟨fun h => h0b.2.1 (h ▸ h0w), fun h => hno3 h hb4 h4w, fun h => hno3 hwbp hbpb h⟩
+      exact hnoTC ⟨v3, w, bp, b, h3w, hwbp, h3b, hbpb, h3bp, hwb⟩
+    have hw2 : D w v2 := by
+      have hne_w2 : w ≠ v2 := fun h => h2bp.2.1 (h ▸ hwbp)
+      by_contra hnw2
+      have h2w_na : NonAdj D v2 w := ⟨hne_w2.symm, hn2w, hnw2⟩
+      obtain ⟨z, h2z, hzw⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp h2w_na
+      have h0z : D v0 z := relay_mem_outN_of_not_tc hfree hnoTC h02 h0w h2w_na h2z hzw
+      have h1z : D v1 z := by
+        have hnz1 : ¬ D z v1 := fun h => hno3 h12 h2z h
+        have hne_1z : v1 ≠ z := fun h => hasym h12 (h ▸ h2z)
+        by_contra hn1z
+        exact hnoTC ⟨v1, v2, z, w, h12, h2z, h1w, hzw, ⟨hne_1z, hn1z, hnz1⟩, h2w_na⟩
+      have hn3w : ¬ D v3 w := fun h3w => hnoTC ⟨v1, v2, v3, w, h12, h23, h1w, h3w, h13, h2w_na⟩
+      have h3w_na : NonAdj D v3 w := ⟨fun h => h3bp.2.1 (h ▸ hwbp), hn3w, hnw3⟩
+      have h3z : D v3 z :=
+        common_witness_in_outN hfree hcomp hnoTC hloc h02 h03 h0w h0z h23 h2w_na h3w_na h2z hzw
+      exact hloc.1 v0 v1 z w v3 h01 h0z h0w h03 ⟨h1z, hzw, h1w, h3z, h13.symm, h3w_na⟩
+    have hw3 : NonAdj D w v3 :=
+      ⟨fun h => h3bp.2.1 (h ▸ hwbp), hnw3, fun h => hno3 hw2 h23 h⟩
+    have h4w : D v4 w := by
+      have hnw4 : ¬ D w v4 := fun h => hno3 h41 h1w h
+      have hne_4w : v4 ≠ w := fun h => hasym h1w (h ▸ h41)
+      by_contra hn4w
+      have hw4_na : NonAdj D w v4 := ⟨hne_4w.symm, hnw4, hn4w⟩
+      obtain ⟨y, hwy, hy4⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hw4_na
+      have h0y : D v0 y := relay_mem_outN_of_not_tc hfree hnoTC h0w h04 hw4_na hwy hy4
+      have h1y : NonAdj D v1 y :=
+        ⟨fun h => hasym h41 (h ▸ hy4), fun h => hno3 hy4 h41 h, fun h => hno3 h1w hwy h⟩
+      have h5y : NonAdj D v5 y := by
+        have hny5 : ¬ D y v5 := fun h => hno3 h50 h0y h
+        have hne_5y : v5 ≠ y := fun h => hasym h50 (h ▸ h0y)
+        refine ⟨hne_5y, ?_, hny5⟩
+        intro h5y_a
+        exact hnoTC ⟨v5, y, v4, v1, h5y_a, hy4, h51, h41, h54, h1y.symm⟩
+      exact hno2 ⟨v5, v0, v1, w, y, v4, h50, h01, h0w, h0y, h04, h1w, hwy, hy4, h41,
+        h1y, hw4_na, h51, h5w, h5y, h54⟩
+    exact ⟨v5, v0, w, v2, v3, v4, q, b, bp, h50, h0w, h02, h03, h04, hw2, h23, h34, h4w,
+      hw3, h24, h5w, h52, h53, h54, h3q, hq5, hqb, hb4, h5bp, hbpb, h3b, hqbp, h0bp, h3bp, h2bp, hwbp⟩
+
+/-- **Double-Cascade of `Piece 4` Inside `O_1`:**
+    Spawns an induced 4-cycle `v2 → vv → bp → uu → v2` inside `O_1`, yielding two new
+    `1-vertex in-splits` at `(v0, v1)` and `(v5, v1)`. -/
+theorem piece4_spawns_two_inSplits {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoTC : ¬ HasInducedTwistedCircle D) (hloc : LocalOutPendantFree D)
+    {v5 v0 v1 v2 bp : V}
+    (h01 : D v0 v1) (h02 : D v0 v2) (h51 : D v5 v1)
+    (h12 : D v1 v2) (h52 : NonAdj D v5 v2) (h5bp : D v5 bp)
+    (h0bp : NonAdj D v0 bp) (h2bp : NonAdj D v2 bp) (h1bp : D v1 bp) :
+    ∃ vv uu : V,
+      D v1 vv ∧ D v1 uu ∧ D v2 vv ∧ D vv bp ∧ D bp uu ∧ D uu v2 ∧
+      NonAdj D vv uu ∧
+      NonAdj D v0 vv ∧ NonAdj D v0 uu ∧
+      NonAdj D v5 vv ∧ NonAdj D v5 uu := by
+  have hasym : ∀ {a b}, D a b → ¬ D b a := fun h => isQFree_asym (by decide) hfree h
+  have hno3 : ∀ {a b c}, D a b → D b c → ¬ D c a :=
+    fun {a b c} hab hbc hca => hfree 3 (by decide) le_rfl a ⟨b, hab, ⟨c, hbc, ⟨a, hca, rfl⟩⟩⟩
+  obtain ⟨vv, h2v, hvbp⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp h2bp
+  obtain ⟨uu, hbpu, hu2⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp h2bp.symm
+  have h1v : D v1 vv := relay_mem_outN_of_not_tc hfree hnoTC h12 h1bp h2bp h2v hvbp
+  have h1u : D v1 uu := relay_mem_outN_of_not_tc hfree hnoTC h1bp h12 h2bp.symm hbpu hu2
+  have hvu : NonAdj D vv uu :=
+    ⟨fun e => hasym h2v (e ▸ hu2), fun h => hno3 h2v h hu2, fun h => hno3 hvbp hbpu h⟩
+  have ⟨h0v, h0u⟩ := oneVertex_inSplit_of_hit_and_miss hfree hcomp hnoTC hloc
+    h01 h12 h1v h1bp h1u h2v hvbp hbpu hu2 h2bp hvu h02 h0bp
+  have ⟨h5u, h5v⟩ := oneVertex_inSplit_of_hit_and_miss hfree hcomp hnoTC hloc
+    h51 h1bp h1u h12 h1v hbpu hu2 h2v hvbp h2bp.symm hvu.symm h5bp h52
+  exact ⟨vv, uu, h1v, h1u, h2v, hvbp, hbpu, hu2, hvu, h0v, h0u, h5v, h5u⟩
+
+/-- **Complete Single-Leaf Strong-Induction Reduction of 1-Subgraph Razborov Collapse:**
+    Refuting `HasPiece4 D` under `LocalOutPendantFree D ∧ LocalOutPendantFree (revAdj D)`
+    immediately proves `¬ HasInducedOutPendant D ∧ ¬ HasInducedInPendant D` for EVERY finite
+    maximal 3-free `¬TC` digraph. -/
+theorem not_pendants_of_shortReturnComplete_not_tc_of_no_piece4
+    (hnoP4 : ∀ m : ℕ, ∀ (D : Fin m → Fin m → Prop) [DecidableRel D],
+      IsQFree D 3 → ShortReturnComplete D 3 → ¬ HasInducedTwistedCircle D →
+      LocalOutPendantFree D → LocalOutPendantFree (revAdj D) → ¬ HasPiece4 D) :
+    ∀ n : ℕ, ∀ (D : Fin n → Fin n → Prop) [DecidableRel D],
+      IsQFree D 3 → ShortReturnComplete D 3 → ¬ HasInducedTwistedCircle D →
+      ¬ HasInducedOutPendant D ∧ ¬ HasInducedInPendant D := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    intro D _ hfree hcomp hnoTC
+    have hloc_of : ∀ (E : Fin n → Fin n → Prop) [DecidableRel E],
+        IsQFree E 3 → ShortReturnComplete E 3 → ¬ HasInducedTwistedCircle E →
+        LocalOutPendantFree E := by
+      intro E _ hfE hcE htcE
+      have hcard_lt : ∀ v : Fin n, (outN E v).card < n := fun v => by
+        have hsub : outN E v ⊆ Finset.univ.erase v := fun x hx =>
+          Finset.mem_erase.mpr
+            ⟨fun h => by subst h; exact isQFree_irrefl (by decide) hfE x (mem_outN.mp hx),
+             Finset.mem_univ x⟩
+        have h1 := Finset.card_le_card hsub
+        have h2 : (Finset.univ.erase v : Finset (Fin n)).card = n - 1 := by simp
+        have hpos : 0 < n := Nat.lt_of_le_of_lt (Nat.zero_le v.1) v.isLt
+        omega
+      have hsub_free : ∀ v : Fin n,
+          ∀ (e : Fin (outN E v).card ≃ {x : Fin n // x ∈ outN E v}),
+          let E' : Fin (outN E v).card → Fin (outN E v).card → Prop := fun a b => E (e a).1 (e b).1
+          ¬ HasInducedOutPendant E' ∧ ¬ HasInducedInPendant E' := by
+        intro v e E'
+        have hfE' : IsQFree E' 3 := by
+          simpa [E'] using isQFree_transport e.symm (isQFree_subtype hfE (· ∈ outN E v))
+        have hcE' : ShortReturnComplete E' 3 := by
+          intro a b
+          have hva : E v (e a).1 := mem_outN.mp (e a).2
+          have hvb : E v (e b).1 := mem_outN.mp (e b).2
+          by_cases hab_eq : a = b
+          · subst hab_eq; exact Or.inr ⟨0, by decide, rfl⟩
+          · by_cases hba : E (e b).1 (e a).1
+            · exact Or.inl hba
+            · by_cases hab : E (e a).1 (e b).1
+              · exact Or.inr ⟨1, by decide, ⟨b, hab, rfl⟩⟩
+              · have hna : NonAdj E (e a).1 (e b).1 :=
+                  ⟨fun h => hab_eq (e.injective (Subtype.ext h)), hab, hba⟩
+                obtain ⟨c, hac, hcb⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcE hna
+                have hvc : E v c := relay_mem_outN_of_not_tc hfE htcE hva hvb hna hac hcb
+                let c' : Fin (outN E v).card := e.symm ⟨c, mem_outN.mpr hvc⟩
+                have hc' : (e c').1 = c := by simp [c']
+                exact Or.inr ⟨2, by decide,
+                  ⟨c', by simpa [E', hc'] using hac, ⟨b, by simpa [E', hc'] using hcb, rfl⟩⟩⟩
+        have htcE' : ¬ HasInducedTwistedCircle E' := by
+          rintro ⟨a, b, c, d, h1, h2, h3, h4, h5, h6⟩
+          exact htcE ⟨(e a).1, (e b).1, (e c).1, (e d).1, h1, h2, h3, h4,
+            ⟨fun h => h5.1 (e.injective (Subtype.ext h)), h5.2.1, h5.2.2⟩,
+            ⟨fun h => h6.1 (e.injective (Subtype.ext h)), h6.2.1, h6.2.2⟩⟩
+        exact ih (outN E v).card (hcard_lt v) E' hfE' hcE' htcE'
+      constructor
+      · intro v a b c y hva hvb hvc hvy ⟨h1, h2, h3, h4, h5, h6⟩
+        let e : Fin (outN E v).card ≃ {x : Fin n // x ∈ outN E v} :=
+          (Fintype.equivFinOfCardEq (Fintype.card_coe (outN E v))).symm
+        let fa := e.symm ⟨a, mem_outN.mpr hva⟩
+        let fb := e.symm ⟨b, mem_outN.mpr hvb⟩
+        let fc := e.symm ⟨c, mem_outN.mpr hvc⟩
+        let fy := e.symm ⟨y, mem_outN.mpr hvy⟩
+        have hfa : (e fa).1 = a := by simp [fa]
+        have hfb : (e fb).1 = b := by simp [fb]
+        have hfc : (e fc).1 = c := by simp [fc]
+        have hfy : (e fy).1 = y := by simp [fy]
+        exact (hsub_free v e).2 ⟨fa, fb, fc, fy,
+          by simpa [hfa, hfb] using h1, by simpa [hfb, hfc] using h2,
+          by simpa [hfa, hfc] using h3, by simpa [hfy, hfb] using h4,
+          ⟨fun h => h5.1 (by rw [← hfy, ← hfa, h]), by simpa [hfy, hfa] using h5.2.1,
+            by simpa [hfy, hfa] using h5.2.2⟩,
+          ⟨fun h => h6.1 (by rw [← hfy, ← hfc, h]), by simpa [hfy, hfc] using h6.2.1,
+            by simpa [hfy, hfc] using h6.2.2⟩⟩
+      · intro v a b c y hva hvb hvc hvy ⟨h1, h2, h3, h4, h5, h6⟩
+        let e : Fin (outN E v).card ≃ {x : Fin n // x ∈ outN E v} :=
+          (Fintype.equivFinOfCardEq (Fintype.card_coe (outN E v))).symm
+        let fa := e.symm ⟨a, mem_outN.mpr hva⟩
+        let fb := e.symm ⟨b, mem_outN.mpr hvb⟩
+        let fc := e.symm ⟨c, mem_outN.mpr hvc⟩
+        let fy := e.symm ⟨y, mem_outN.mpr hvy⟩
+        have hfa : (e fa).1 = a := by simp [fa]
+        have hfb : (e fb).1 = b := by simp [fb]
+        have hfc : (e fc).1 = c := by simp [fc]
+        have hfy : (e fy).1 = y := by simp [fy]
+        exact (hsub_free v e).1 ⟨fa, fb, fc, fy,
+          by simpa [hfa, hfb] using h1, by simpa [hfb, hfc] using h2,
+          by simpa [hfa, hfc] using h3, by simpa [hfb, hfy] using h4,
+          ⟨fun h => h5.1 (by rw [← hfy, ← hfa, h]), by simpa [hfy, hfa] using h5.2.1,
+            by simpa [hfy, hfa] using h5.2.2⟩,
+          ⟨fun h => h6.1 (by rw [← hfy, ← hfc, h]), by simpa [hfy, hfc] using h6.2.1,
+            by simpa [hfy, hfc] using h6.2.2⟩⟩
+    have hloc := hloc_of D hfree hcomp hnoTC
+    have hloc_in := hloc_of (revAdj D) (isQFree_revAdj hfree) (shortReturnComplete_revAdj hcomp)
+      (fun htc => hnoTC (hasInducedTwistedCircle_revAdj_iff.mp htc))
+    have hnoOut : ¬ HasInducedOutPendant D := by
+      intro hout
+      rcases exists_inSplit_of_outPendant hfree hcomp hnoTC hout with h2v | h1v
+      · exact no_twoVertex_inSplit_of_local_free hfree hcomp hnoTC hloc h2v
+      · exact hnoP4 n D hfree hcomp hnoTC hloc hloc_in
+          (hasPiece4_of_oneVertex_inSplit hfree hcomp hnoTC hloc h1v)
+    exact ⟨hnoOut, not_inPendant_of_shortReturnComplete_not_tc_outPendant hfree hcomp hnoTC hnoOut⟩
+
+/-- **Single-Leaf Literal `CH(3)` Corollary (`¬ HasPiece4 ⟹ Maximal 3-Free ∧ ¬TC ⟹ CH(3)`):** -/
+theorem ch3_of_shortReturnComplete_not_tc_of_no_piece4
+    (hnoP4 : ∀ m : ℕ, ∀ (D : Fin m → Fin m → Prop) [DecidableRel D],
+      IsQFree D 3 → ShortReturnComplete D 3 → ¬ HasInducedTwistedCircle D →
+      LocalOutPendantFree D → LocalOutPendantFree (revAdj D) → ¬ HasPiece4 D)
+    (n : ℕ) (hn : 0 < n) (D : Fin n → Fin n → Prop) [DecidableRel D]
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoTC : ¬ HasInducedTwistedCircle D) :
+    ∃ v : Fin n, 3 * (outN D v).card < n := by
+  have hnoOut := (not_pendants_of_shortReturnComplete_not_tc_of_no_piece4 hnoP4 n D hfree hcomp hnoTC).1
+  exact ch3_of_shortReturnComplete_not_tc_outPendant n hn D hfree hcomp hnoTC hnoOut
+
 end
 
 end LeanCH.DirectCapstone.CH3Capstone

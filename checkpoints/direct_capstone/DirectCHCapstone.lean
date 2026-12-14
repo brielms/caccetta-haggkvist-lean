@@ -18070,3 +18070,57 @@ info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_no_transitiveTriangle' d
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_no_transitiveTriangle
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.common_witness_in_outN' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.common_witness_in_outN
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.exists_inSplit_of_outPendant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.exists_inSplit_of_outPendant
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.no_twoVertex_inSplit_of_local_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.no_twoVertex_inSplit_of_local_free
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.oneVertex_inSplit_of_hit_and_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.oneVertex_inSplit_of_hit_and_miss
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.oneVertex_outSplit_of_hit_and_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.oneVertex_outSplit_of_hit_and_miss
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.hasPiece4_of_oneVertex_inSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.hasPiece4_of_oneVertex_inSplit
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.piece4_spawns_two_inSplits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.piece4_spawns_two_inSplits
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.not_pendants_of_shortReturnComplete_not_tc_of_no_piece4' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.not_pendants_of_shortReturnComplete_not_tc_of_no_piece4
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.ch3_of_shortReturnComplete_not_tc_of_no_piece4' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.ch3_of_shortReturnComplete_not_tc_of_no_piece4
