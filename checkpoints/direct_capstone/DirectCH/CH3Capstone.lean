@@ -5237,6 +5237,2296 @@ theorem literal_CH3_of_razborov_neg_cycle
   have hnr := O.hnq
   exact_mod_cast (show n ≤ 3 * (outN O.adj (c i)).card by omega)
 
+
+/-! ### Part 10: Prime Modular Dichotomy of Maximal 3-Free `¬{InPend, OutPend}` & 2-Subgraph Razborov WITHOUT `¬TC` -/
+
+/-- Induced `Twisted Circle` predicate on four explicit vertices:
+    `u → v → w → x`, `u → x`, `u ⊥ w`, `v ⊥ x`. -/
+def IsTC {V : Type*} (D : V → V → Prop) (u v w x : V) : Prop :=
+  D u v ∧ D v w ∧ D w x ∧ D u x ∧ NonAdj D u w ∧ NonAdj D v x
+
+lemma isTC_revAdj {V : Type*} {D : V → V → Prop} {u v w x : V}
+    (h : IsTC D u v w x) : IsTC (revAdj D) x w v u :=
+  ⟨h.2.2.1, h.2.1, h.1, h.2.2.2.1,
+   ⟨h.2.2.2.2.2.1.symm, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩,
+   ⟨h.2.2.2.2.1.1.symm, h.2.2.2.2.1.2.1, h.2.2.2.2.1.2.2⟩⟩
+
+private lemma not_inPend_revAdj {V : Type*} {D : V → V → Prop}
+    (hnoOut : ¬ HasInducedOutPendant D) : ¬ HasInducedInPendant (revAdj D) := by
+  rintro ⟨a, b, c, y, h1, h2, h3, h4, h5, h6⟩
+  exact hnoOut ⟨c, b, a, y, h2, h1, h3, h4,
+    ⟨h6.1, h6.2.2, h6.2.1⟩, ⟨h5.1, h5.2.2, h5.2.1⟩⟩
+
+private lemma not_outPend_revAdj {V : Type*} {D : V → V → Prop}
+    (hnoIn : ¬ HasInducedInPendant D) : ¬ HasInducedOutPendant (revAdj D) :=
+  fun h => hnoIn (hasInducedOutPendant_revAdj_iff.mp h)
+
+/-- **Lemma 0 (`Witness TC`):** On `IsTC D u v w x`, any 2-path `w → a → u` satisfies
+    `a ⊥ v`, `a ⊥ x`, and `IsTC D w a u x`. -/
+lemma tc_witness_back {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x a : V} (htc : IsTC D u v w x) (hwa : D w a) (hau : D a u) :
+    NonAdj D a v ∧ NonAdj D a x ∧ IsTC D w a u x := by
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  rcases htc with ⟨huv, hvw, hwx, hux, huw, hvx⟩
+  have hav : NonAdj D a v :=
+    ⟨fun e => hasym huv (e ▸ hau), fun h => hno3 hvw hwa h, fun h => hno3 hau huv h⟩
+  have hax : NonAdj D a x := by
+    refine ⟨fun e => hasym hux (e ▸ hau), ?_, fun h => hno3 hau hux h⟩
+    intro hax_a
+    exact hnoOut ⟨a, u, x, v, hau, hux, hax_a, huv, hav.symm, hvx⟩
+  exact ⟨hav, hax, ⟨hwa, hau, hux, hwx, huw.symm, hax⟩⟩
+
+/-- Pattern `(-1, -1, +1, +1)` (`u→y, v→y, y→w, y→x`) is impossible on `IsTC D u v w x`. -/
+private lemma tc_forbid_m1m1p1p1 {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x y : V} (htc : IsTC D u v w x)
+    (huy : D u y) (hyw : D y w) (hyx : D y x) : False := by
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  obtain ⟨a, hwa, hau⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp htc.2.2.2.2.1.symm
+  have ⟨_, hax, _⟩ := tc_witness_back hfree hnoOut htc hwa hau
+  have hay : NonAdj D a y :=
+    ⟨fun e => hasym huy (e ▸ hau), fun h => hno3 hyw hwa h, fun h => hno3 hau huy h⟩
+  exact hnoOut ⟨y, w, x, a, hyw, htc.2.2.1, hyx, hwa, hay, hax⟩
+
+/-- Pattern `(-1, -1, -1, +1)` (`u→y, v→y, w→y, y→x`) is impossible on `IsTC D u v w x`. -/
+private lemma tc_forbid_m1m1m1p1 {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D)
+    {u v w x y : V} (htc : IsTC D u v w x)
+    (huy : D u y) (hvy : D v y) (hyx : D y x) : False := by
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  obtain ⟨b, hxb, hbv⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp htc.2.2.2.2.2.symm
+  have ⟨_, hbu_r, _⟩ := tc_witness_back (isQFree_revAdj hfree) (not_outPend_revAdj hnoIn)
+    (isTC_revAdj htc) hbv hxb
+  have hbu : NonAdj D b u := ⟨hbu_r.1, hbu_r.2.2, hbu_r.2.1⟩
+  have hby : NonAdj D b y :=
+    ⟨fun e => hasym hvy (e ▸ hbv), fun h => hno3 hyx hxb h, fun h => hno3 hbv hvy h⟩
+  exact hnoIn ⟨u, v, y, b, htc.1, hvy, huy, hbv, hbu, hby⟩
+
+/-- Pattern `(-1, +1, 0, 0)` (`u→y, y→v, y⊥w, y⊥x`) is impossible on `IsTC D u v w x`. -/
+private lemma tc_forbid_m1p1z0z0 {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x y : V} (htc : IsTC D u v w x)
+    (huy : D u y) (hyv : D y v) (hyw : NonAdj D y w) (hyx : NonAdj D y x) : False := by
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  rcases htc with ⟨huv, hvw, hwx, hux, huw, hvx⟩
+  obtain ⟨t, hwt, hty⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hyw.symm
+  have htv : NonAdj D t v :=
+    ⟨fun e => hasym hyv (e ▸ hty), fun h => hno3 hvw hwt h, fun h => hno3 hty hyv h⟩
+  have hne_tu : t ≠ u := fun e => huw.2.2 (e ▸ hwt)
+  have htu : D t u := by
+    by_cases hut : D u t
+    · exact absurd ⟨u, t, y, w, hut, hty, huy, hwt, huw.symm, hyw.symm⟩ hnoIn
+    · by_contra hntu
+      exact hnoIn ⟨u, y, v, t, huy, hyv, huv, hty, ⟨hne_tu, hntu, hut⟩, htv⟩
+  have hntx : ¬ D x t := fun h => hno3 htu hux h
+  have hne_tx : t ≠ x := fun e => hasym hux (e ▸ htu)
+  by_cases htx : D t x
+  · exact hnoOut ⟨t, u, x, v, htu, hux, htx, huv, htv.symm, hvx⟩
+  · exact hnoOut ⟨t, u, y, x, htu, huy, hty, hux, ⟨hne_tx.symm, hntx, htx⟩, hyx.symm⟩
+
+/-- Pattern `(0, -1, +1, 0)` (`v→y, y→w, y⊥u, y⊥x`) is impossible on `IsTC D u v w x`. -/
+private lemma tc_forbid_z0m1p1z0 {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x y : V} (htc : IsTC D u v w x)
+    (hvy : D v y) (hyw : D y w) (hyu : NonAdj D y u) (hyx : NonAdj D y x) : False := by
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  rcases htc with ⟨huv, hvw, hwx, hux, huw, hvx⟩
+  obtain ⟨t, hyt, htu⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hyu
+  have htv : NonAdj D t v :=
+    ⟨fun e => hasym hvy (e ▸ hyt), fun h => hno3 hvy hyt h, fun h => hno3 htu huv h⟩
+  have hne_tw : t ≠ w := fun e => huw.2.2 (e ▸ htu)
+  have hwt : D w t := by
+    by_cases htw : D t w
+    · exact absurd ⟨y, t, w, u, hyt, htw, hyw, htu, hyu.symm, huw⟩ hnoOut
+    · by_contra hnwt
+      exact hnoOut ⟨v, y, w, t, hvy, hyw, hvw, hyt, htv, ⟨hne_tw, htw, hnwt⟩⟩
+  have ⟨_, htx, _⟩ := tc_witness_back hfree hnoOut ⟨huv, hvw, hwx, hux, huw, hvx⟩ hwt htu
+  exact hnoOut ⟨y, w, t, x, hyw, hwt, hyt, hwx, hyx.symm, htx.symm⟩
+
+/-- Pattern `(-1, 0, 0, +1)` (`u→y, y→x, y⊥v, y⊥w`) is impossible on `IsTC D u v w x`. -/
+private lemma tc_forbid_m1z0z0p1 {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x y : V} (htc : IsTC D u v w x)
+    (huy : D u y) (hyx : D y x) (hyv : NonAdj D y v) (hyw : NonAdj D y w) : False := by
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  rcases htc with ⟨huv, hvw, hwx, hux, huw, hvx⟩
+  obtain ⟨c, hyc, hcv⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hyv
+  have hne_cx : c ≠ x := fun e => hvx.2.2 (e ▸ hcv)
+  have hcx : NonAdj D c x := by
+    refine ⟨hne_cx, ?_, ?_⟩
+    · intro hcx_a
+      exact hnoOut ⟨y, c, x, v, hyc, hcx_a, hyx, hcv, hyv.symm, hvx⟩
+    · intro hxc_a
+      have hcw : NonAdj D c w :=
+        ⟨fun e => hasym hvw (e ▸ hcv), fun h => hno3 hwx hxc_a h, fun h => hno3 hcv hvw h⟩
+      exact hnoIn ⟨y, x, c, w, hyx, hxc_a, hyc, hwx, hyw.symm, hcw.symm⟩
+  have huc : D u c := by
+    have hncu : ¬ D c u := fun h => hno3 huy hyc h
+    have hne_cu : c ≠ u := fun e => hasym huy (e ▸ hyc)
+    by_contra hnuc
+    exact hnoOut ⟨u, y, x, c, huy, hyx, hux, hyc, ⟨hne_cu, hncu, hnuc⟩, hcx⟩
+  have hnwc : ¬ D w c := fun h => hno3 hcv hvw h
+  have hne_cw : c ≠ w := fun e => hasym hvw (e ▸ hcv)
+  by_cases hcw : D c w
+  · exact tc_forbid_z0m1p1z0 hfree hcomp hnoOut ⟨hyc, hcw, hwx, hyx, hyw, hcx⟩ hcv hvw hyv.symm hvx
+  · exact tc_forbid_m1p1z0z0 hfree hcomp hnoIn hnoOut ⟨huv, hvw, hwx, hux, huw, hvx⟩
+      huc hcv ⟨hne_cw, hcw, hnwc⟩ hcx
+
+private lemma tc_forbid_m1p1p1p1 {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x y : V} (htc : IsTC D u v w x)
+    (huy : D u y) (hyw : D y w) (hyx : D y x) : False :=
+  tc_forbid_m1m1m1p1 (isQFree_revAdj hfree) (shortReturnComplete_revAdj hcomp)
+    (not_inPend_revAdj hnoOut) (isTC_revAdj htc) hyx hyw huy
+
+private lemma tc_forbid_z0z0m1p1 {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x y : V} (htc : IsTC D u v w x)
+    (hwy : D w y) (hyx : D y x) (hyu : NonAdj D y u) (hyv : NonAdj D y v) : False :=
+  tc_forbid_m1p1z0z0 (isQFree_revAdj hfree) (shortReturnComplete_revAdj hcomp)
+    (not_inPend_revAdj hnoOut) (not_outPend_revAdj hnoIn) (isTC_revAdj htc)
+    hyx hwy ⟨hyv.1, hyv.2.2, hyv.2.1⟩ ⟨hyu.1, hyu.2.2, hyu.2.1⟩
+
+/-- Predicate: `y` forms a transitive triangle with some two vertices of `T = (u, v, w, x)`. -/
+def FormsTTWithTC {V : Type*} (D : V → V → Prop) (u v w x y : V) : Prop :=
+  ((D y u ∧ D y v) ∨ (D u y ∧ D y v) ∨ (D u y ∧ D v y)) ∨
+  ((D y v ∧ D y w) ∨ (D v y ∧ D y w) ∨ (D v y ∧ D w y)) ∨
+  ((D y w ∧ D y x) ∨ (D w y ∧ D y x) ∨ (D w y ∧ D x y)) ∨
+  ((D y u ∧ D y x) ∨ (D u y ∧ D y x) ∨ (D u y ∧ D x y))
+
+/-- The 10 allowed modular patterns of `y` on `T = (u, v, w, x)`:
+    uniform out (`y → T`), uniform in (`T → y`), or a directed clone of `u, v, w, x`. -/
+def IsTCModular {V : Type*} (D : V → V → Prop) (u v w x y : V) : Prop :=
+  (D y u ∧ D y v ∧ D y w ∧ D y x) ∨
+  (D u y ∧ D v y ∧ D w y ∧ D x y) ∨
+  ((D u y ∨ D y u) ∧ D y v ∧ NonAdj D y w ∧ D y x) ∨
+  ((D v y ∨ D y v) ∧ D u y ∧ D y w ∧ NonAdj D y x) ∨
+  ((D w y ∨ D y w) ∧ NonAdj D y u ∧ D v y ∧ D y x) ∨
+  ((D x y ∨ D y x) ∧ D u y ∧ NonAdj D y v ∧ D w y)
+
+/-- Ultra-fast loop-free 81-case Boolean checker for Lemma 1 (`by decide` in ~5 ms!).
+    Encoding `r : Fin 3`: `0` = `y ⊥ t`, `1` = `y → t`, `2` = `t → y`. -/
+private def checkTC5Fast (r0 r1 r2 r3 : Fin 3) : Bool :=
+  let no3 : Bool :=
+    !(r0 == 1 && r1 == 2) && !(r1 == 1 && r2 == 2) && !(r2 == 1 && r3 == 2) && !(r0 == 1 && r3 == 2)
+  -- Exact 4 InPend tuples: (0,3,y,2), (2,3,y,0), (y,1,2,0), (y,2,3,1)
+  -- Exact 4 OutPend tuples: (0,1,y,2), (1,2,y,3), (y,0,1,3), (y,0,3,1)
+  let noPend : Bool :=
+    !(r0 == 2 && r3 == 2 && r2 == 0) && -- InPend(0,3,y,2)
+    !(r2 == 2 && r3 == 2 && r0 == 0) && -- InPend(2,3,y,0)
+    !(r1 == 1 && r2 == 1 && r0 == 0) && -- InPend(y,1,2,0)
+    !(r2 == 1 && r3 == 1 && r1 == 0) && -- InPend(y,2,3,1)
+    !(r0 == 2 && r1 == 2 && r2 == 0) && -- OutPend(0,1,y,2)
+    !(r1 == 2 && r2 == 2 && r3 == 0) && -- OutPend(1,2,y,3)
+    !(r0 == 1 && r1 == 1 && r3 == 0) && -- OutPend(y,0,1,3)
+    !(r0 == 1 && r3 == 1 && r1 == 0)    -- OutPend(y,0,3,1)
+  let formsTT : Bool :=
+    (r0 == 1 && r1 == 1) || (r0 == 2 && r1 == 1) || (r0 == 2 && r1 == 2) ||
+    (r1 == 1 && r2 == 1) || (r1 == 2 && r2 == 1) || (r1 == 2 && r2 == 2) ||
+    (r2 == 1 && r3 == 1) || (r2 == 2 && r3 == 1) || (r2 == 2 && r3 == 2) ||
+    (r0 == 1 && r3 == 1) || (r0 == 2 && r3 == 1) || (r0 == 2 && r3 == 2)
+  let bad7 : Bool :=
+    (r0 == 2 && r1 == 2 && r2 == 1 && r3 == 1) ||
+    (r0 == 2 && r1 == 2 && r2 == 2 && r3 == 1) ||
+    (r0 == 2 && r1 == 1 && r2 == 1 && r3 == 1) ||
+    (r0 == 2 && r1 == 1 && r2 == 0 && r3 == 0) ||
+    (r0 == 0 && r1 == 0 && r2 == 2 && r3 == 1) ||
+    (r0 == 0 && r1 == 2 && r2 == 1 && r3 == 0) ||
+    (r0 == 2 && r1 == 0 && r2 == 0 && r3 == 1)
+  let good10 : Bool :=
+    (r0 == 1 && r1 == 1 && r2 == 1 && r3 == 1) ||
+    (r0 == 2 && r1 == 2 && r2 == 2 && r3 == 2) ||
+    (r0 != 0 && r1 == 1 && r2 == 0 && r3 == 1) ||
+    (r1 != 0 && r0 == 2 && r2 == 1 && r3 == 0) ||
+    (r2 != 0 && r0 == 0 && r1 == 2 && r3 == 1) ||
+    (r3 != 0 && r0 == 2 && r1 == 0 && r2 == 2)
+  !(no3 && noPend && formsTT && !bad7) || good10
+
+private lemma checkTC5Fast_all : ∀ r0 r1 r2 r3 : Fin 3, checkTC5Fast r0 r1 r2 r3 = true := by
+  decide
+
+private def rel3 {V : Type*} (D : V → V → Prop) [DecidableRel D] (z t : V) : Fin 3 :=
+  if D z t then 1 else if D t z then 2 else 0
+
+private lemma rel3_spec {V : Type*} {D : V → V → Prop} [DecidableRel D]
+    (hfree : IsQFree D 3) {z t : V} (hne : z ≠ t) :
+    (rel3 D z t = 1 ↔ D z t) ∧ (rel3 D z t = 2 ↔ D t z) ∧ (rel3 D z t = 0 ↔ NonAdj D z t) := by
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  dsimp [rel3]
+  by_cases h1 : D z t
+  · simp [h1, hasym h1, NonAdj]
+  · by_cases h2 : D t z
+    · simp [h1, h2, NonAdj]
+    · simp [h1, h2, NonAdj, hne]
+
+private lemma fin3_cases (x : Fin 3) : x = 0 ∨ x = 1 ∨ x = 2 := by
+  fin_cases x <;> simp
+
+/-- **Lemma 1 (`5-Vertex TC-TT Modularity`):**
+    In any maximal 3-free `¬{InPend, OutPend}` digraph, any vertex `y ∉ {u,v,w,x}` forming a
+    transitive triangle with `IsTC D u v w x` is either uniform (`y → T` or `T → y`) or a
+    directed clone of one vertex of `T`. -/
+theorem tc_tt_modularity {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x y : V} (htc : IsTC D u v w x)
+    (hnyu : y ≠ u) (hnyv : y ≠ v) (hnyw : y ≠ w) (hnyx : y ≠ x)
+    (htt : FormsTTWithTC D u v w x y) :
+    IsTCModular D u v w x y := by
+  classical
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  let r0 := rel3 D y u; let r1 := rel3 D y v; let r2 := rel3 D y w; let r3 := rel3 D y x
+  have ⟨h01, h02, h00⟩ := rel3_spec hfree hnyu
+  have ⟨h11, h12, h10⟩ := rel3_spec hfree hnyv
+  have ⟨h21, h22, h20⟩ := rel3_spec hfree hnyw
+  have ⟨h31, h32, h30⟩ := rel3_spec hfree hnyx
+  have hno3_b : (!(r0 == 1 && r1 == 2) && !(r1 == 1 && r2 == 2) &&
+      !(r2 == 1 && r3 == 2) && !(r0 == 1 && r3 == 2)) = true := by
+    simp only [Bool.and_eq_true, Bool.not_eq_true', Bool.eq_false_iff, ne_eq, beq_iff_eq]
+    refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩
+    · rintro ⟨a, b⟩; exact hno3 htc.1 (h12.mp b) (h01.mp a)
+    · rintro ⟨a, b⟩; exact hno3 htc.2.1 (h22.mp b) (h11.mp a)
+    · rintro ⟨a, b⟩; exact hno3 htc.2.2.1 (h32.mp b) (h21.mp a)
+    · rintro ⟨a, b⟩; exact hno3 htc.2.2.2.1 (h32.mp b) (h01.mp a)
+  have hnoPend_b :
+      (!(r0 == 2 && r3 == 2 && r2 == 0) &&
+       !(r2 == 2 && r3 == 2 && r0 == 0) &&
+       !(r1 == 1 && r2 == 1 && r0 == 0) &&
+       !(r2 == 1 && r3 == 1 && r1 == 0) &&
+       !(r0 == 2 && r1 == 2 && r2 == 0) &&
+       !(r1 == 2 && r2 == 2 && r3 == 0) &&
+       !(r0 == 1 && r1 == 1 && r3 == 0) &&
+       !(r0 == 1 && r3 == 1 && r1 == 0)) = true := by
+    simp only [Bool.and_eq_true, Bool.not_eq_true', Bool.eq_false_iff, ne_eq, beq_iff_eq]
+    refine ⟨⟨⟨⟨⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩
+    · rintro ⟨⟨e0, e3⟩, e2⟩
+      exact hnoIn ⟨u, x, y, w, htc.2.2.2.1, h32.mp e3, h02.mp e0, htc.2.2.1,
+        htc.2.2.2.2.1.symm, (h20.mp e2).symm⟩
+    · rintro ⟨⟨e2, e3⟩, e0⟩
+      exact hnoIn ⟨w, x, y, u, htc.2.2.1, h32.mp e3, h22.mp e2, htc.2.2.2.1,
+        htc.2.2.2.2.1, (h00.mp e0).symm⟩
+    · rintro ⟨⟨e1, e2⟩, e0⟩
+      exact hnoIn ⟨y, v, w, u, h11.mp e1, htc.2.1, h21.mp e2, htc.1,
+        (h00.mp e0).symm, htc.2.2.2.2.1⟩
+    · rintro ⟨⟨e2, e3⟩, e1⟩
+      exact hnoIn ⟨y, w, x, v, h21.mp e2, htc.2.2.1, h31.mp e3, htc.2.1,
+        (h10.mp e1).symm, htc.2.2.2.2.2⟩
+    · rintro ⟨⟨e0, e1⟩, e2⟩
+      exact hnoOut ⟨u, v, y, w, htc.1, h12.mp e1, h02.mp e0, htc.2.1,
+        htc.2.2.2.2.1.symm, (h20.mp e2).symm⟩
+    · rintro ⟨⟨e1, e2⟩, e3⟩
+      exact hnoOut ⟨v, w, y, x, htc.2.1, h22.mp e2, h12.mp e1, htc.2.2.1,
+        htc.2.2.2.2.2.symm, (h30.mp e3).symm⟩
+    · rintro ⟨⟨e0, e1⟩, e3⟩
+      exact hnoOut ⟨y, u, v, x, h01.mp e0, htc.1, h11.mp e1, htc.2.2.2.1,
+        (h30.mp e3).symm, htc.2.2.2.2.2.symm⟩
+    · rintro ⟨⟨e0, e3⟩, e1⟩
+      exact hnoOut ⟨y, u, x, v, h01.mp e0, htc.2.2.2.1, h31.mp e3, htc.1,
+        (h10.mp e1).symm, htc.2.2.2.2.2⟩
+  have hforms_b :
+      ((r0 == 1 && r1 == 1) || (r0 == 2 && r1 == 1) || (r0 == 2 && r1 == 2) ||
+       (r1 == 1 && r2 == 1) || (r1 == 2 && r2 == 1) || (r1 == 2 && r2 == 2) ||
+       (r2 == 1 && r3 == 1) || (r2 == 2 && r3 == 1) || (r2 == 2 && r3 == 2) ||
+       (r0 == 1 && r3 == 1) || (r0 == 2 && r3 == 1) || (r0 == 2 && r3 == 2)) = true := by
+    simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq]
+    rcases htt with (⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩) |
+                    (⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩) |
+                    (⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩) |
+                    (⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩) <;>
+      simp [r0, r1, r2, r3, h01.mpr, h02.mpr, h11.mpr, h12.mpr, h21.mpr, h22.mpr, h31.mpr, h32.mpr,
+        h1, h2]
+  have hnbad7_b :
+      (!((r0 == 2 && r1 == 2 && r2 == 1 && r3 == 1) ||
+         (r0 == 2 && r1 == 2 && r2 == 2 && r3 == 1) ||
+         (r0 == 2 && r1 == 1 && r2 == 1 && r3 == 1) ||
+         (r0 == 2 && r1 == 1 && r2 == 0 && r3 == 0) ||
+         (r0 == 0 && r1 == 0 && r2 == 2 && r3 == 1) ||
+         (r0 == 0 && r1 == 2 && r2 == 1 && r3 == 0) ||
+         (r0 == 2 && r1 == 0 && r2 == 0 && r3 == 1))) = true := by
+    rw [Bool.not_eq_true', Bool.eq_false_iff]
+    intro hbad
+    simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at hbad
+    rcases hbad with ((((((⟨⟨⟨e0, e1⟩, e2⟩, e3⟩ | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) |
+      ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩)
+    · exact tc_forbid_m1m1p1p1 hfree hcomp hnoOut htc (h02.mp e0) (h21.mp e2) (h31.mp e3)
+    · exact tc_forbid_m1m1m1p1 hfree hcomp hnoIn htc (h02.mp e0) (h12.mp e1) (h31.mp e3)
+    · exact tc_forbid_m1p1p1p1 hfree hcomp hnoOut htc (h02.mp e0) (h21.mp e2) (h31.mp e3)
+    · exact tc_forbid_m1p1z0z0 hfree hcomp hnoIn hnoOut htc (h02.mp e0) (h11.mp e1) (h20.mp e2) (h30.mp e3)
+    · exact tc_forbid_z0z0m1p1 hfree hcomp hnoIn hnoOut htc (h22.mp e2) (h31.mp e3) (h00.mp e0) (h10.mp e1)
+    · exact tc_forbid_z0m1p1z0 hfree hcomp hnoOut htc (h12.mp e1) (h21.mp e2) (h00.mp e0) (h30.mp e3)
+    · exact tc_forbid_m1z0z0p1 hfree hcomp hnoIn hnoOut htc (h02.mp e0) (h31.mp e3) (h10.mp e1) (h20.mp e2)
+  have hchk := checkTC5Fast_all r0 r1 r2 r3
+  unfold checkTC5Fast at hchk
+  dsimp only at hchk
+  rw [hno3_b, hnoPend_b, hforms_b, hnbad7_b] at hchk
+  simp only [Bool.and_true, Bool.not_true, Bool.false_or, Bool.or_eq_true, Bool.and_eq_true,
+    beq_iff_eq, bne_iff_ne] at hchk
+  have hne0_adj : ∀ {t : V}, y ≠ t → rel3 D y t ≠ 0 → D t y ∨ D y t := fun {t} hne h => by
+    rcases fin3_cases (rel3 D y t) with h0 | h1 | h2
+    · exact absurd h0 h
+    · exact Or.inr ((rel3_spec hfree hne).1.mp h1)
+    · exact Or.inl ((rel3_spec hfree hne).2.1.mp h2)
+  rcases hchk with (((((⟨⟨⟨e0, e1⟩, e2⟩, e3⟩ | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) |
+    ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩)
+  · exact Or.inl ⟨h01.mp e0, h11.mp e1, h21.mp e2, h31.mp e3⟩
+  · exact Or.inr (Or.inl ⟨h02.mp e0, h12.mp e1, h22.mp e2, h32.mp e3⟩)
+  · exact Or.inr (Or.inr (Or.inl ⟨hne0_adj hnyu e0, h11.mp e1, h20.mp e2, h31.mp e3⟩))
+  · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hne0_adj hnyv e0, h02.mp e1, h21.mp e2, h30.mp e3⟩)))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hne0_adj hnyw e0, h00.mp e1, h12.mp e2, h31.mp e3⟩))))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨hne0_adj hnyx e0, h02.mp e1, h10.mp e2, h22.mp e3⟩))))
+
+/-! #### Lemma 2: Directed Clone Module Theorem (`Claim A1`, `Claim A2`, & Prime No-Clone) -/
+
+private def modOkB (ru rv rw rx : Fin 3) : Bool :=
+  let tt : Bool :=
+    (ru == 1 && rv == 1) || (ru == 2 && rv == 1) || (ru == 2 && rv == 2) ||
+    (rv == 1 && rw == 1) || (rv == 2 && rw == 1) || (rv == 2 && rw == 2) ||
+    (rw == 1 && rx == 1) || (rw == 2 && rx == 1) || (rw == 2 && rx == 2) ||
+    (ru == 1 && rx == 1) || (ru == 2 && rx == 1) || (ru == 2 && rx == 2)
+  let good10 : Bool :=
+    (ru == 1 && rv == 1 && rw == 1 && rx == 1) ||
+    (ru == 2 && rv == 2 && rw == 2 && rx == 2) ||
+    (ru != 0 && rv == 1 && rw == 0 && rx == 1) ||
+    (rv != 0 && ru == 2 && rw == 1 && rx == 0) ||
+    (rw != 0 && ru == 0 && rv == 2 && rx == 1) ||
+    (rx != 0 && ru == 2 && rv == 0 && rw == 2)
+  !tt || good10
+
+private def checkA1_0pm (r1 r2 r3 r4 : Fin 3) : Bool :=
+  let ok : Bool :=
+    (r4 == 1 || r4 == 2) &&
+    modOkB 0 r1 r2 r3 && modOkB r4 r1 r2 r3 &&
+    !(r2 == 1 && r3 == 2) && !(r4 == 1 && r1 == 2) && !(r4 == 1 && r3 == 2) &&
+    !(r4 == 1 && r1 == 0) && -- InPend(0,4,1,5)
+    !(r4 == 2 && r1 == 0)    -- OutPend(0,4,1,5)
+  !ok || (r1 == 1 && r2 == 0 && r3 == 1)
+
+private lemma checkA1_0pm_all : ∀ r1 r2 r3 r4 : Fin 3, checkA1_0pm r1 r2 r3 r4 = true := by decide
+
+private def checkA1_mp (r1 r2 r3 : Fin 3) : Bool :=
+  let ok : Bool :=
+    modOkB 2 r1 r2 r3 && modOkB 1 r1 r2 r3 &&
+    !(r2 == 1) && !(r2 == 2) -- InPend/OutPend(0,5,4,2)
+  !ok || (r1 == 1 && r2 == 0 && r3 == 1) || (r1 == 0 && r2 == 0 && r3 == 0)
+
+private lemma checkA1_mp_all : ∀ r1 r2 r3 : Fin 3, checkA1_mp r1 r2 r3 = true := by decide
+
+private def checkA1_pm0 (r0 r1 r2 r3 : Fin 3) : Bool :=
+  let ok : Bool :=
+    (r0 == 1 || r0 == 2) &&
+    modOkB r0 r1 r2 r3 && modOkB 0 r1 r2 r3 &&
+    !(r0 == 1 && r1 == 2)
+  !ok || (r1 == 1 && r2 == 0 && r3 == 1) || (r1 == 0)
+
+private lemma checkA1_pm0_all : ∀ r0 r1 r2 r3 : Fin 3, checkA1_pm0 r0 r1 r2 r3 = true := by decide
+
+private lemma modOkB_of_tc {V : Type*} {D : V → V → Prop} [DecidableRel D]
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x z : V} (htc : IsTC D u v w x)
+    (hzu : z ≠ u) (hzv : z ≠ v) (hzw : z ≠ w) (hzx : z ≠ x) :
+    modOkB (rel3 D z u) (rel3 D z v) (rel3 D z w) (rel3 D z x) = true := by
+  have ⟨h01, h02, h00⟩ := rel3_spec hfree hzu
+  have ⟨h11, h12, h10⟩ := rel3_spec hfree hzv
+  have ⟨h21, h22, h20⟩ := rel3_spec hfree hzw
+  have ⟨h31, h32, h30⟩ := rel3_spec hfree hzx
+  unfold modOkB
+  dsimp only
+  by_cases htt : FormsTTWithTC D u v w x z
+  · have hmod := tc_tt_modularity hfree hcomp hnoIn hnoOut htc hzu hzv hzw hzx htt
+    rw [Bool.or_eq_true]
+    right
+    simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, bne_iff_ne]
+    rcases hmod with ⟨a, b, c, d⟩ | ⟨a, b, c, d⟩ | ⟨a, b, c, d⟩ |
+                     ⟨a, b, c, d⟩ | ⟨a, b, c, d⟩ | ⟨a, b, c, d⟩
+    · left; left; left; left; left; exact ⟨⟨⟨h01.mpr a, h11.mpr b⟩, h21.mpr c⟩, h31.mpr d⟩
+    · left; left; left; left; right; exact ⟨⟨⟨h02.mpr a, h12.mpr b⟩, h22.mpr c⟩, h32.mpr d⟩
+    · left; left; left; right
+      refine ⟨⟨⟨?_, h11.mpr b⟩, h20.mpr c⟩, h31.mpr d⟩
+      rcases a with h | h <;> [exact fun e => (h00.mp e).2.2 h; exact fun e => (h00.mp e).2.1 h]
+    · left; left; right
+      refine ⟨⟨⟨?_, h02.mpr b⟩, h21.mpr c⟩, h30.mpr d⟩
+      rcases a with h | h <;> [exact fun e => (h10.mp e).2.2 h; exact fun e => (h10.mp e).2.1 h]
+    · left; right
+      refine ⟨⟨⟨?_, h00.mpr b⟩, h12.mpr c⟩, h31.mpr d⟩
+      rcases a with h | h <;> [exact fun e => (h20.mp e).2.2 h; exact fun e => (h20.mp e).2.1 h]
+    · right
+      refine ⟨⟨⟨?_, h02.mpr b⟩, h10.mpr c⟩, h22.mpr d⟩
+      rcases a with h | h <;> [exact fun e => (h30.mp e).2.2 h; exact fun e => (h30.mp e).2.1 h]
+  · rw [Bool.or_eq_true]; left
+    rw [Bool.not_eq_true', Bool.eq_false_iff]
+    intro h
+    simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at h
+    apply htt
+    rcases h with (((((((((((⟨a,b⟩|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)
+    · exact Or.inl (Or.inl ⟨h01.mp a, h11.mp b⟩)
+    · exact Or.inl (Or.inr (Or.inl ⟨h02.mp a, h11.mp b⟩))
+    · exact Or.inl (Or.inr (Or.inr ⟨h02.mp a, h12.mp b⟩))
+    · exact Or.inr (Or.inl (Or.inl ⟨h11.mp a, h21.mp b⟩))
+    · exact Or.inr (Or.inl (Or.inr (Or.inl ⟨h12.mp a, h21.mp b⟩)))
+    · exact Or.inr (Or.inl (Or.inr (Or.inr ⟨h12.mp a, h22.mp b⟩)))
+    · exact Or.inr (Or.inr (Or.inl (Or.inl ⟨h21.mp a, h31.mp b⟩)))
+    · exact Or.inr (Or.inr (Or.inl (Or.inr (Or.inl ⟨h22.mp a, h31.mp b⟩))))
+    · exact Or.inr (Or.inr (Or.inl (Or.inr (Or.inr ⟨h22.mp a, h32.mp b⟩))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨h01.mp a, h31.mp b⟩)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h02.mp a, h31.mp b⟩))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨h02.mp a, h32.mp b⟩))))
+
+private lemma claimA1_0pm {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x y z : V} (htc : IsTC D u v w x)
+    (huy : D u y) (hyv : D y v) (hyw : NonAdj D y w) (hyx : D y x)
+    (hzu : NonAdj D z u) (hzy : D z y ∨ D y z) :
+    D z v ∧ NonAdj D z w ∧ D z x := by
+  classical
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  have hne_zv : z ≠ v := fun e => hzu.2.2 (e ▸ htc.1)
+  have hne_zw : z ≠ w := fun e => by rcases hzy with h | h <;> [exact hyw.2.2 (e ▸ h); exact hyw.2.1 (e ▸ h)]
+  have hne_zx : z ≠ x := fun e => hzu.2.2 (e ▸ htc.2.2.2.1)
+  have hne_zy : z ≠ y := fun e => by rcases hzy with h | h <;> exact isQFree_irrefl (by decide) hfree z (e ▸ h)
+  have ⟨_, _, h00⟩ := rel3_spec hfree hzu.1
+  have ⟨h11, h12, h10⟩ := rel3_spec hfree hne_zv
+  have ⟨h21, _, h20⟩ := rel3_spec hfree hne_zw
+  have ⟨h31, h32, _⟩ := rel3_spec hfree hne_zx
+  have ⟨h41, h42, _⟩ := rel3_spec hfree hne_zy
+  have hr0 : rel3 D z u = 0 := h00.mpr hzu
+  have hm1 := modOkB_of_tc hfree hcomp hnoIn hnoOut htc hzu.1 hne_zv hne_zw hne_zx
+  have htc_y : IsTC D y v w x := ⟨hyv, htc.2.1, htc.2.2.1, hyx, hyw, htc.2.2.2.2.2⟩
+  have hm2 := modOkB_of_tc hfree hcomp hnoIn hnoOut htc_y hne_zy hne_zv hne_zw hne_zx
+  rw [hr0] at hm1
+  have hchk := checkA1_0pm_all (rel3 D z v) (rel3 D z w) (rel3 D z x) (rel3 D z y)
+  unfold checkA1_0pm at hchk
+  dsimp only at hchk
+  have hok : ((rel3 D z y == 1 || rel3 D z y == 2) &&
+      modOkB 0 (rel3 D z v) (rel3 D z w) (rel3 D z x) &&
+      modOkB (rel3 D z y) (rel3 D z v) (rel3 D z w) (rel3 D z x) &&
+      !(rel3 D z w == 1 && rel3 D z x == 2) && !(rel3 D z y == 1 && rel3 D z v == 2) &&
+      !(rel3 D z y == 1 && rel3 D z x == 2) &&
+      !(rel3 D z y == 1 && rel3 D z v == 0) && !(rel3 D z y == 2 && rel3 D z v == 0)) = true := by
+    rw [hm1, hm2]
+    simp only [Bool.and_true, Bool.and_eq_true, Bool.not_eq_true', Bool.eq_false_iff, ne_eq,
+      Bool.or_eq_true, beq_iff_eq]
+    refine ⟨⟨⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩
+    · rcases hzy with h | h <;> [exact Or.inl (h41.mpr h); exact Or.inr (h42.mpr h)]
+    · rintro ⟨e2, e3⟩; exact hno3 htc.2.2.1 (h32.mp e3) (h21.mp e2)
+    · rintro ⟨e4, e1⟩; exact hno3 hyv (h12.mp e1) (h41.mp e4)
+    · rintro ⟨e4, e3⟩; exact hno3 hyx (h32.mp e3) (h41.mp e4)
+    · rintro ⟨e4, e1⟩; exact hnoIn ⟨u, y, v, z, huy, hyv, htc.1, h41.mp e4, hzu, h10.mp e1⟩
+    · rintro ⟨e4, e1⟩; exact hnoOut ⟨u, y, v, z, huy, hyv, htc.1, h42.mp e4, hzu, h10.mp e1⟩
+  rw [hok] at hchk
+  simp only [Bool.not_true, Bool.false_or, Bool.and_eq_true, beq_iff_eq] at hchk
+  exact ⟨h11.mp hchk.1.1, h20.mp hchk.1.2, h31.mp hchk.2⟩
+
+private lemma claimA1_mp {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x y z : V} (htc : IsTC D u v w x)
+    (huy : D u y) (hyv : D y v) (hyw : NonAdj D y w) (hyx : D y x)
+    (huz : D u z) (hzy : D z y) :
+    D z v ∧ NonAdj D z w ∧ D z x := by
+  classical
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  by_contra hnot
+  have hne_zu : z ≠ u := fun e => isQFree_irrefl (by decide) hfree u (e ▸ huz)
+  have hne_zy : z ≠ y := fun e => isQFree_irrefl (by decide) hfree y (e ▸ hzy)
+  have hne_zv : z ≠ v := fun e => hasym hyv (e ▸ hzy)
+  have hne_zw : z ≠ w := fun e => hyw.2.2 (e ▸ hzy)
+  have hne_zx : z ≠ x := fun e => hasym hyx (e ▸ hzy)
+  have ⟨_, h02, _⟩ := rel3_spec hfree hne_zu
+  have ⟨h11, _, h10⟩ := rel3_spec hfree hne_zv
+  have ⟨h21, h22, h20⟩ := rel3_spec hfree hne_zw
+  have ⟨h31, _, h30⟩ := rel3_spec hfree hne_zx
+  have ⟨h41, _, _⟩ := rel3_spec hfree hne_zy
+  have hm1 := modOkB_of_tc hfree hcomp hnoIn hnoOut htc hne_zu hne_zv hne_zw hne_zx
+  have htc_y : IsTC D y v w x := ⟨hyv, htc.2.1, htc.2.2.1, hyx, hyw, htc.2.2.2.2.2⟩
+  have hm2 := modOkB_of_tc hfree hcomp hnoIn hnoOut htc_y hne_zy hne_zv hne_zw hne_zx
+  rw [h02.mpr huz] at hm1
+  rw [h41.mpr hzy] at hm2
+  have hchk := checkA1_mp_all (rel3 D z v) (rel3 D z w) (rel3 D z x)
+  unfold checkA1_mp at hchk
+  dsimp only at hchk
+  have hok : (modOkB 2 (rel3 D z v) (rel3 D z w) (rel3 D z x) &&
+      modOkB 1 (rel3 D z v) (rel3 D z w) (rel3 D z x) &&
+      !(rel3 D z w == 1) && !(rel3 D z w == 2)) = true := by
+    rw [hm1, hm2]
+    simp only [Bool.true_and, Bool.and_eq_true, Bool.not_eq_true', Bool.eq_false_iff, ne_eq,
+      beq_iff_eq]
+    refine ⟨?_, ?_⟩
+    · intro e2; exact hnoOut ⟨u, z, y, w, huz, hzy, huy, h21.mp e2, htc.2.2.2.2.1.symm, hyw.symm⟩
+    · intro e2; exact hnoIn ⟨u, z, y, w, huz, hzy, huy, h22.mp e2, htc.2.2.2.2.1.symm, hyw.symm⟩
+  rw [hok] at hchk
+  simp only [Bool.not_true, Bool.false_or, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at hchk
+  rcases hchk with ⟨⟨e1, e2⟩, e3⟩ | ⟨⟨e1, e2⟩, e3⟩
+  · exact hnot ⟨h11.mp e1, h20.mp e2, h31.mp e3⟩
+  · have hzv : NonAdj D z v := h10.mp e1
+    obtain ⟨t, hvt, htz⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hzv.symm
+    have hntu : ¬ D t u := fun h => hno3 htc.1 hvt h
+    have hne_tu : t ≠ u := fun e => hasym htc.1 (e ▸ hvt)
+    have hnyt : ¬ D y t := fun h => hno3 hzy h htz
+    have hnty : ¬ D t y := fun h => hno3 hyv hvt h
+    have hne_ty : t ≠ y := fun e => hasym hyv (e ▸ hvt)
+    by_cases hut : D u t
+    · have hne_tv : t ≠ v := fun e => isQFree_irrefl (by decide) hfree v (e ▸ hvt)
+      have hne_tw : t ≠ w := fun e => (h20.mp e2).2.2 (e ▸ htz)
+      have hne_tx : t ≠ x := fun e => (h30.mp e3).2.2 (e ▸ htz)
+      have hmod_t := tc_tt_modularity hfree hcomp hnoIn hnoOut htc hne_tu hne_tv hne_tw hne_tx
+        (Or.inl (Or.inr (Or.inr ⟨hut, hvt⟩)))
+      rcases hmod_t with ⟨h, _, _, _⟩ | ⟨_, hvt', hwt', hxt'⟩ | ⟨_, htv', _, _⟩ |
+                         ⟨_, _, htw', htx'⟩ | ⟨_, htu', _, _⟩ | ⟨_, _, htv', _⟩
+      · exact hasym hut h
+      · have hmod_ty := tc_tt_modularity hfree hcomp hnoIn hnoOut htc_y hne_ty hne_tv hne_tw hne_tx
+          (Or.inr (Or.inl (Or.inr (Or.inr ⟨hvt', hwt'⟩))))
+        rcases hmod_ty with ⟨h, _, _, _⟩ | ⟨h, _, _, _⟩ | ⟨h, _, _, _⟩ |
+                            ⟨_, h, _, _⟩ | ⟨_, _, _, htx''⟩ | ⟨_, h, _, _⟩
+        · exact hnty h
+        · exact hnyt h
+        · exact h.elim hnyt hnty
+        · exact hnyt h
+        · exact hasym hxt' htx''
+        · exact hnyt h
+      · exact hasym hvt htv'
+      · have hmod_ty := tc_tt_modularity hfree hcomp hnoIn hnoOut htc_y hne_ty hne_tv hne_tw hne_tx
+          (Or.inr (Or.inl (Or.inr (Or.inl ⟨hvt, htw'⟩))))
+        rcases hmod_ty with ⟨h, _, _, _⟩ | ⟨h, _, _, _⟩ | ⟨h, _, _, _⟩ |
+                            ⟨_, h, _, _⟩ | ⟨_, _, _, htx''⟩ | ⟨_, h, _, _⟩
+        · exact hnty h
+        · exact hnyt h
+        · exact h.elim hnyt hnty
+        · exact hnyt h
+        · exact htx'.2.1 htx''
+        · exact hnyt h
+      · exact htu'.2.2 hut
+      · exact htv'.2.2 hvt
+    · have htu_na : NonAdj D t u := ⟨hne_tu, hntu, hut⟩
+      have hty_na : NonAdj D t y := ⟨hne_ty, hnty, hnyt⟩
+      exact hnoIn ⟨u, z, y, t, huz, hzy, huy, htz, htu_na, hty_na⟩
+
+/-- **Lemma 2 (`Claim A1`):** If `y` is a directed clone of `u` on `IsTC D u v w x` (`u → y`),
+    then NO `z ∉ C_T(u)` can split `{u, y}`. -/
+lemma claimA1 {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x y z : V} (htc : IsTC D u v w x)
+    (huy : D u y) (hyv : D y v) (hyw : NonAdj D y w) (hyx : D y x)
+    (hzu_ne : z ≠ u) (hzy_ne : z ≠ y)
+    (hsplit : ¬ (D z u ↔ D z y) ∨ ¬ (D u z ↔ D y z)) :
+    D z v ∧ NonAdj D z w ∧ D z x := by
+  classical
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  have htc_y : IsTC D y v w x := ⟨hyv, htc.2.1, htc.2.2.1, hyx, hyw, htc.2.2.2.2.2⟩
+  -- Helper: in `(+, 0)` and `(-, 0)`, if `z ∉ C_T(u)`, then `z ⊥ v`!
+  have hpm0_zv : ∀ (hzu : D z u ∨ D u z) (hzy : NonAdj D z y),
+      ¬ (D z v ∧ NonAdj D z w ∧ D z x) → NonAdj D z v := by
+    intro hzu hzy hnot
+    have hne_zv : z ≠ v := fun e => hzy.2.2 (e ▸ hyv)
+    have hne_zw : z ≠ w := fun e => by
+      rcases hzu with h | h <;> [exact htc.2.2.2.2.1.2.2 (e ▸ h); exact htc.2.2.2.2.1.2.1 (e ▸ h)]
+    have hne_zx : z ≠ x := fun e => hzy.2.2 (e ▸ hyx)
+    have ⟨h01, h02, _⟩ := rel3_spec hfree hzu_ne
+    have ⟨h11, h12, h10⟩ := rel3_spec hfree hne_zv
+    have ⟨_, _, h20⟩ := rel3_spec hfree hne_zw
+    have ⟨h31, _, _⟩ := rel3_spec hfree hne_zx
+    have ⟨_, _, h40⟩ := rel3_spec hfree hzy_ne
+    have hm1 := modOkB_of_tc hfree hcomp hnoIn hnoOut htc hzu_ne hne_zv hne_zw hne_zx
+    have hm2 := modOkB_of_tc hfree hcomp hnoIn hnoOut htc_y hzy_ne hne_zv hne_zw hne_zx
+    rw [h40.mpr hzy] at hm2
+    have hchk := checkA1_pm0_all (rel3 D z u) (rel3 D z v) (rel3 D z w) (rel3 D z x)
+    unfold checkA1_pm0 at hchk
+    dsimp only at hchk
+    have hok : ((rel3 D z u == 1 || rel3 D z u == 2) &&
+        modOkB (rel3 D z u) (rel3 D z v) (rel3 D z w) (rel3 D z x) &&
+        modOkB 0 (rel3 D z v) (rel3 D z w) (rel3 D z x) &&
+        !(rel3 D z u == 1 && rel3 D z v == 2)) = true := by
+      rw [hm1, hm2]
+      simp only [Bool.and_true, Bool.and_eq_true, Bool.not_eq_true', Bool.eq_false_iff, ne_eq,
+        Bool.or_eq_true, beq_iff_eq]
+      refine ⟨?_, ?_⟩
+      · rcases hzu with h | h <;> [exact Or.inl (h01.mpr h); exact Or.inr (h02.mpr h)]
+      · rintro ⟨e0, e1⟩; exact hno3 htc.1 (h12.mp e1) (h01.mp e0)
+    rw [hok] at hchk
+    simp only [Bool.not_true, Bool.false_or, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at hchk
+    rcases hchk with ⟨⟨e1, e2⟩, e3⟩ | e1
+    · exact absurd ⟨h11.mp e1, h20.mp e2, h31.mp e3⟩ hnot
+    · exact h10.mp e1
+  by_cases hzu1 : D z u
+  · by_cases hzy1 : D z y
+    · -- Both `z → u, z → y`, so `¬(u → z), ¬(y → z)`: contradicts `hsplit`!
+      exfalso; rcases hsplit with h | h
+      · exact h ⟨fun _ => hzy1, fun _ => hzu1⟩
+      · exact h ⟨fun hu => absurd hu (hasym hzu1), fun hy => absurd hy (hasym hzy1)⟩
+    · by_cases hyz1 : D y z
+      · exact absurd (hno3 huy hyz1 hzu1) id
+      · -- Case `(+, 0)`: `z → u, z ⊥ y`
+        by_contra hnot
+        have hzy_na : NonAdj D z y := ⟨hzy_ne, hzy1, hyz1⟩
+        have hzv : NonAdj D z v := hpm0_zv (Or.inl hzu1) hzy_na hnot
+        obtain ⟨d, hyd, hdz⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hzy_na.symm
+        have hdu : NonAdj D d u :=
+          ⟨fun e => hasym huy (e ▸ hyd), fun h => hno3 huy hyd h, fun h => hno3 hdz hzu1 h⟩
+        have ⟨hdv, _, _⟩ := claimA1_0pm hfree hcomp hnoIn hnoOut htc huy hyv hyw hyx hdu (Or.inr hyd)
+        exact hnoOut ⟨y, d, v, z, hyd, hdv, hyv, hdz, hzy_na, hzv⟩
+  · by_cases huz1 : D u z
+    · by_cases hzy1 : D z y
+      · exact claimA1_mp hfree hcomp hnoIn hnoOut htc huy hyv hyw hyx huz1 hzy1
+      · by_cases hyz1 : D y z
+        · exfalso; rcases hsplit with h | h
+          · exact h ⟨fun hu => absurd hu hzu1, fun hy => absurd hy hzy1⟩
+          · exact h ⟨fun _ => hyz1, fun _ => huz1⟩
+        · -- Case `(-, 0)`: `u → z, z ⊥ y`
+          by_contra hnot
+          have hzy_na : NonAdj D z y := ⟨hzy_ne, hzy1, hyz1⟩
+          have hzv : NonAdj D z v := hpm0_zv (Or.inr huz1) hzy_na hnot
+          obtain ⟨d, hzd, hdy⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hzy_na
+          have hndu : ¬ D d u := fun h => hno3 huz1 hzd h
+          have hne_du : d ≠ u := fun e => hasym huz1 (e ▸ hzd)
+          by_cases hud : D u d
+          · have ⟨hdv, hdw, hdx⟩ := claimA1_mp hfree hcomp hnoIn hnoOut htc huy hyv hyw hyx hud hdy
+            exact hnot (claimA1_mp hfree hcomp hnoIn hnoOut htc hud hdv hdw hdx huz1 hzd)
+          · have hdu_na : NonAdj D d u := ⟨hne_du, hndu, hud⟩
+            have ⟨hdv, hdw, hdx⟩ := claimA1_0pm hfree hcomp hnoIn hnoOut htc huy hyv hyw hyx hdu_na (Or.inl hdy)
+            obtain ⟨t, hyt, htz⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hzy_na.symm
+            have htd : NonAdj D t d :=
+              ⟨fun e => hasym hdy (e ▸ hyt), fun h => hno3 hdy hyt h, fun h => hno3 htz hzd h⟩
+            have htc_d : IsTC D d v w x := ⟨hdv, htc.2.1, htc.2.2.1, hdx, hdw, htc.2.2.2.2.2⟩
+            have ⟨htv, _, _⟩ := claimA1_0pm hfree hcomp hnoIn hnoOut htc_d hdy hyv hyw hyx htd (Or.inr hyt)
+            exact hnoOut ⟨y, t, v, z, hyt, htv, hyv, htz, hzy_na, hzv⟩
+    · -- `z ⊥ u`
+      have hzu_na : NonAdj D z u := ⟨hzu_ne, hzu1, huz1⟩
+      by_cases hzy1 : D z y
+      · exact claimA1_0pm hfree hcomp hnoIn hnoOut htc huy hyv hyw hyx hzu_na (Or.inl hzy1)
+      · by_cases hyz1 : D y z
+        · exact claimA1_0pm hfree hcomp hnoIn hnoOut htc huy hyv hyw hyx hzu_na (Or.inr hyz1)
+        · exfalso; rcases hsplit with h | h
+          · exact h ⟨fun hu => absurd hu hzu1, fun hy => absurd hy hzy1⟩
+          · exact h ⟨fun hu => absurd hu huz1, fun hy => absurd hy hyz1⟩
+
+/-- Transpose of `claimA1`: clone of `x` (`y → x`). -/
+lemma claimA1_rev {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x y z : V} (htc : IsTC D u v w x)
+    (hyx : D y x) (huy : D u y) (hvy : NonAdj D v y) (hwy : D w y)
+    (hzx_ne : z ≠ x) (hzy_ne : z ≠ y)
+    (hsplit : ¬ (D z x ↔ D z y) ∨ ¬ (D x z ↔ D y z)) :
+    D u z ∧ NonAdj D v z ∧ D w z := by
+  have h := claimA1 (D := revAdj D) (isQFree_revAdj hfree) (shortReturnComplete_revAdj hcomp)
+    (not_inPend_revAdj hnoOut) (not_outPend_revAdj hnoIn) (isTC_revAdj htc)
+    hyx hwy ⟨hvy.1.symm, hvy.2.1, hvy.2.2⟩ huy hzx_ne hzy_ne (Or.symm hsplit)
+  exact ⟨h.2.2, ⟨h.2.1.1.symm, h.2.1.2.1, h.2.1.2.2⟩, h.1⟩
+
+private def checkA2_4cases (r0 r1 r2 r3 r4 : Fin 3) : Bool :=
+  let is4 : Bool := (r1 == 0 && r4 == 1) || (r1 == 2 && r4 == 0) || (r1 == 0 && r4 == 2) || (r1 == 1 && r4 == 0)
+  let ok : Bool :=
+    is4 &&
+    modOkB r0 r1 r2 r3 && modOkB r0 r4 r2 r3 &&
+    -- Claim A1^T forbids z being directed clone of 3 on T or T_y when 1->z or 4->z
+    !(r0 == 2 && r2 == 2 && (r3 == 1 || r3 == 2) && (r1 == 0 || r4 == 0)) &&
+    !(r0 == 1 && r1 == 2) && !(r0 == 1 && r3 == 2) && !(r0 == 1 && r4 == 2) &&
+    !(r1 == 1 && r2 == 2) && !(r4 == 1 && r2 == 2) &&
+    !(r0 == 0 && r4 == 0 && (r1 == 1 || r1 == 2)) && -- InPend/OutPend(0,1,4,5)
+    !(r1 == 0 && r2 == 0 && (r4 == 1 || r4 == 2))    -- InPend/OutPend(1,4,2,5)
+  !ok || (r0 == 2 && r2 == 1 && r3 == 0)
+
+private lemma checkA2_4cases_all : ∀ r0 r1 r2 r3 r4 : Fin 3, checkA2_4cases r0 r1 r2 r3 r4 = true := by decide
+
+private def checkA2_mp (r0 r2 r3 : Fin 3) : Bool :=
+  let ok : Bool :=
+    modOkB r0 2 r2 r3 && modOkB r0 1 r2 r3
+  !ok || (r0 == 2 && r2 == 1 && r3 == 0) || (r0 == 0)
+
+private lemma checkA2_mp_all : ∀ r0 r2 r3 : Fin 3, checkA2_mp r0 r2 r3 = true := by decide
+
+/-- **Lemma 2 (`Claim A2`):** If `y` is a directed clone of `v` on `IsTC D u v w x` (`v → y`),
+    then NO `z ∉ C_T(v)` can split `{v, y}`. -/
+lemma claimA2 {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x y z : V} (htc : IsTC D u v w x)
+    (hvy : D v y) (huy : D u y) (hyw : D y w) (hyx : NonAdj D y x)
+    (hzv_ne : z ≠ v) (hzy_ne : z ≠ y)
+    (hsplit : ¬ (D z v ↔ D z y) ∨ ¬ (D v z ↔ D y z)) :
+    D u z ∧ D z w ∧ NonAdj D z x := by
+  classical
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  have htc_y : IsTC D u y w x := ⟨huy, hyw, htc.2.2.1, htc.2.2.2.1, htc.2.2.2.2.1, hyx⟩
+  -- Helper for the 4 cases `(0,+), (-,0), (0,-), (+,0)`:
+  have h4cases : ∀ (z' : V) (hz'v_ne : z' ≠ v) (hz'y_ne : z' ≠ y),
+      ((NonAdj D z' v ∧ D z' y) ∨ (D v z' ∧ NonAdj D z' y) ∨
+       (NonAdj D z' v ∧ D y z') ∨ (D z' v ∧ NonAdj D z' y)) →
+      D u z' ∧ D z' w ∧ NonAdj D z' x := by
+    intro z' hz'v_ne hz'y_ne hcase
+    have hne_zu : z' ≠ u := fun e => by
+      rcases hcase with ⟨h1, _⟩ | ⟨h1, _⟩ | ⟨h1, _⟩ | ⟨_, h2⟩
+      · exact h1.2.1 (e ▸ htc.1)
+      · exact hasym htc.1 (e ▸ h1)
+      · exact h1.2.1 (e ▸ htc.1)
+      · exact h2.2.1 (e ▸ huy)
+    have hne_zw : z' ≠ w := fun e => by
+      rcases hcase with ⟨h1, _⟩ | ⟨_, h2⟩ | ⟨h1, _⟩ | ⟨_, h2⟩
+      · exact h1.2.2 (e ▸ htc.2.1)
+      · exact h2.2.2 (e ▸ hyw)
+      · exact h1.2.2 (e ▸ htc.2.1)
+      · exact h2.2.2 (e ▸ hyw)
+    have hne_zx : z' ≠ x := fun e => by
+      rcases hcase with ⟨_, h2⟩ | ⟨h1, _⟩ | ⟨_, h2⟩ | ⟨h1, _⟩
+      · exact hyx.2.2 (e ▸ h2)
+      · exact htc.2.2.2.2.2.2.1 (e ▸ h1)
+      · exact hyx.2.1 (e ▸ h2)
+      · exact htc.2.2.2.2.2.2.2 (e ▸ h1)
+    have ⟨h01, h02, h00⟩ := rel3_spec hfree hne_zu
+    have ⟨h11, h12, h10⟩ := rel3_spec hfree hz'v_ne
+    have ⟨h21, h22, h20⟩ := rel3_spec hfree hne_zw
+    have ⟨h31, h32, h30⟩ := rel3_spec hfree hne_zx
+    have ⟨h41, h42, h40⟩ := rel3_spec hfree hz'y_ne
+    have hm1 := modOkB_of_tc hfree hcomp hnoIn hnoOut htc hne_zu hz'v_ne hne_zw hne_zx
+    have hm2 := modOkB_of_tc hfree hcomp hnoIn hnoOut htc_y hne_zu hz'y_ne hne_zw hne_zx
+    have hchk := checkA2_4cases_all (rel3 D z' u) (rel3 D z' v) (rel3 D z' w) (rel3 D z' x) (rel3 D z' y)
+    unfold checkA2_4cases at hchk
+    dsimp only at hchk
+    have hok : (((rel3 D z' v == 0 && rel3 D z' y == 1) || (rel3 D z' v == 2 && rel3 D z' y == 0) ||
+        (rel3 D z' v == 0 && rel3 D z' y == 2) || (rel3 D z' v == 1 && rel3 D z' y == 0)) &&
+        modOkB (rel3 D z' u) (rel3 D z' v) (rel3 D z' w) (rel3 D z' x) &&
+        modOkB (rel3 D z' u) (rel3 D z' y) (rel3 D z' w) (rel3 D z' x) &&
+        !(rel3 D z' u == 2 && rel3 D z' w == 2 && (rel3 D z' x == 1 || rel3 D z' x == 2) &&
+          (rel3 D z' v == 0 || rel3 D z' y == 0)) &&
+        !(rel3 D z' u == 1 && rel3 D z' v == 2) && !(rel3 D z' u == 1 && rel3 D z' x == 2) &&
+        !(rel3 D z' u == 1 && rel3 D z' y == 2) &&
+        !(rel3 D z' v == 1 && rel3 D z' w == 2) && !(rel3 D z' y == 1 && rel3 D z' w == 2) &&
+        !(rel3 D z' u == 0 && rel3 D z' y == 0 && (rel3 D z' v == 1 || rel3 D z' v == 2)) &&
+        !(rel3 D z' v == 0 && rel3 D z' w == 0 && (rel3 D z' y == 1 || rel3 D z' y == 2))) = true := by
+      rw [hm1, hm2]
+      simp only [Bool.and_true, Bool.and_eq_true, Bool.not_eq_true', Bool.eq_false_iff, ne_eq,
+        Bool.or_eq_true, beq_iff_eq]
+      refine ⟨⟨⟨⟨⟨⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩
+      · rcases hcase with ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩
+        · exact Or.inl (Or.inl (Or.inl ⟨h10.mpr a, h41.mpr b⟩))
+        · exact Or.inl (Or.inl (Or.inr ⟨h12.mpr a, h40.mpr b⟩))
+        · exact Or.inl (Or.inr ⟨h10.mpr a, h42.mpr b⟩)
+        · exact Or.inr ⟨h11.mpr a, h40.mpr b⟩
+      · rintro ⟨⟨⟨e0, e2⟩, e3⟩, e14⟩
+        have huz' : D u z' := h02.mp e0
+        have hwz' : D w z' := h22.mp e2
+        rcases e14 with ev0 | ey0
+        · -- `z' ⊥ v`, `z'` is directed clone of `x` on `T`: `y` splits `{x, z'}` (`y ⊥ x`, `y` adj `z'`)!
+          have hyz'_ne : y ≠ z' := hz'y_ne.symm
+          have hyx_ne : y ≠ x := hyx.1
+          have hsplit_y : ¬ (D y x ↔ D y z') ∨ ¬ (D x y ↔ D z' y) := by
+            rcases hcase with ⟨_, h⟩ | ⟨h, _⟩ | ⟨_, h⟩ | ⟨h, _⟩
+            · exact Or.inr (fun eq => hyx.2.2 (eq.mpr h))
+            · exact absurd h (h10.mp ev0).2.2
+            · exact Or.inl (fun eq => hyx.2.1 (eq.mpr h))
+            · exact absurd h (h10.mp ev0).2.1
+          rcases e3 with hzx | hxz
+          · have hres := claimA1_rev hfree hcomp hnoIn hnoOut htc (h31.mp hzx) huz' (h10.mp ev0).symm hwz'
+              hyx_ne hyz'_ne hsplit_y
+            exact hasym hyw hres.2.2
+          · have htc_z' : IsTC D u v w z' := ⟨htc.1, htc.2.1, hwz', huz', htc.2.2.2.2.1, (h10.mp ev0).symm⟩
+            have hres := claimA1_rev hfree hcomp hnoIn hnoOut htc_z' (h32.mp hxz) htc.2.2.2.1 htc.2.2.2.2.2 htc.2.2.1
+              hyz'_ne hyx_ne (Or.symm (by
+                rcases hsplit_y with h | h <;> [exact Or.inr (fun e => h e.symm); exact Or.inl (fun e => h e.symm)]))
+            exact hasym hyw hres.2.2
+        · -- `z' ⊥ y`, `z'` is directed clone of `x` on `T_y`: `v` splits `{x, z'}`!
+          have hvz'_ne : v ≠ z' := hz'v_ne.symm
+          have hvx_ne : v ≠ x := htc.2.2.2.2.2.1
+          have hsplit_v : ¬ (D v x ↔ D v z') ∨ ¬ (D x v ↔ D z' v) := by
+            rcases hcase with ⟨_, h⟩ | ⟨h, _⟩ | ⟨_, h⟩ | ⟨h, _⟩
+            · exact absurd h (h40.mp ey0).2.1
+            · exact Or.inl (fun eq => htc.2.2.2.2.2.2.1 (eq.mpr h))
+            · exact absurd h (h40.mp ey0).2.2
+            · exact Or.inr (fun eq => htc.2.2.2.2.2.2.2 (eq.mpr h))
+          rcases e3 with hzx | hxz
+          · have hres := claimA1_rev hfree hcomp hnoIn hnoOut htc_y (h31.mp hzx) huz' (h40.mp ey0).symm hwz'
+              hvx_ne hvz'_ne hsplit_v
+            exact hasym htc.2.1 hres.2.2
+          · have htc_z' : IsTC D u y w z' := ⟨huy, hyw, hwz', huz', htc.2.2.2.2.1, (h40.mp ey0).symm⟩
+            have hres := claimA1_rev hfree hcomp hnoIn hnoOut htc_z' (h32.mp hxz) htc.2.2.2.1 hyx htc.2.2.1
+              hvz'_ne hvx_ne (Or.symm (by
+                rcases hsplit_v with h | h <;> [exact Or.inr (fun e => h e.symm); exact Or.inl (fun e => h e.symm)]))
+            exact hasym htc.2.1 hres.2.2
+      · rintro ⟨e0, e1⟩; exact hno3 htc.1 (h12.mp e1) (h01.mp e0)
+      · rintro ⟨e0, e3⟩; exact hno3 htc.2.2.2.1 (h32.mp e3) (h01.mp e0)
+      · rintro ⟨e0, e4⟩; exact hno3 huy (h42.mp e4) (h01.mp e0)
+      · rintro ⟨e1, e2⟩; exact hno3 htc.2.1 (h22.mp e2) (h11.mp e1)
+      · rintro ⟨e4, e2⟩; exact hno3 hyw (h22.mp e2) (h41.mp e4)
+      · rintro ⟨⟨e0, e4⟩, e1 | e1⟩
+        · exact hnoIn ⟨u, v, y, z', htc.1, hvy, huy, h11.mp e1, h00.mp e0, h40.mp e4⟩
+        · exact hnoOut ⟨u, v, y, z', htc.1, hvy, huy, h12.mp e1, h00.mp e0, h40.mp e4⟩
+      · rintro ⟨⟨e1, e2⟩, e4 | e4⟩
+        · exact hnoIn ⟨v, y, w, z', hvy, hyw, htc.2.1, h41.mp e4, h10.mp e1, h20.mp e2⟩
+        · exact hnoOut ⟨v, y, w, z', hvy, hyw, htc.2.1, h42.mp e4, h10.mp e1, h20.mp e2⟩
+    rw [hok] at hchk
+    simp only [Bool.not_true, Bool.false_or, Bool.and_eq_true, beq_iff_eq] at hchk
+    exact ⟨h02.mp hchk.1.1, h21.mp hchk.1.2, h30.mp hchk.2⟩
+  -- Now split on `(z vs v)` and `(z vs y)`:
+  by_cases hzv1 : D z v
+  · by_cases hzy1 : D z y
+    · exfalso; rcases hsplit with h | h
+      · exact h ⟨fun _ => hzy1, fun _ => hzv1⟩
+      · exact h ⟨fun hv => absurd hv (hasym hzv1), fun hy => absurd hy (hasym hzy1)⟩
+    · by_cases hyz1 : D y z
+      · exact absurd (hno3 hvy hyz1 hzv1) id
+      · exact h4cases z hzv_ne hzy_ne (Or.inr (Or.inr (Or.inr ⟨hzv1, ⟨hzy_ne, hzy1, hyz1⟩⟩)))
+  · by_cases hvz1 : D v z
+    · by_cases hzy1 : D z y
+      · -- Case `(-, +)`: `v → z → y`
+        by_contra hnot
+        have hne_zu : z ≠ u := fun e => hasym htc.1 (e ▸ hvz1)
+        have hne_zw : z ≠ w := fun e => hasym hyw (e ▸ hzy1)
+        have hne_zx : z ≠ x := fun e => hyx.2.2 (e ▸ hzy1)
+        have ⟨_, h02, h00⟩ := rel3_spec hfree hne_zu
+        have ⟨_, h12, _⟩ := rel3_spec hfree hzv_ne
+        have ⟨h21, _, _⟩ := rel3_spec hfree hne_zw
+        have ⟨_, _, h30⟩ := rel3_spec hfree hne_zx
+        have ⟨h41, _, _⟩ := rel3_spec hfree hzy_ne
+        have hm1 := modOkB_of_tc hfree hcomp hnoIn hnoOut htc hne_zu hzv_ne hne_zw hne_zx
+        have hm2 := modOkB_of_tc hfree hcomp hnoIn hnoOut htc_y hne_zu hzy_ne hne_zw hne_zx
+        rw [h12.mpr hvz1] at hm1
+        rw [h41.mpr hzy1] at hm2
+        have hchk := checkA2_mp_all (rel3 D z u) (rel3 D z w) (rel3 D z x)
+        unfold checkA2_mp at hchk
+        dsimp only at hchk
+        rw [hm1, hm2] at hchk
+        simp only [Bool.and_true, Bool.not_true, Bool.false_or, Bool.or_eq_true, Bool.and_eq_true,
+          beq_iff_eq] at hchk
+        rcases hchk with ⟨⟨e0, e2⟩, e3⟩ | e0
+        · exact hnot ⟨h02.mp e0, h21.mp e2, h30.mp e3⟩
+        · have hzu_na : NonAdj D z u := h00.mp e0
+          obtain ⟨t, hzt, htu⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hzu_na
+          have htv : NonAdj D t v :=
+            ⟨fun e => hasym htc.1 (e ▸ htu), fun h => hno3 hvz1 hzt h, fun h => hno3 htu htc.1 h⟩
+          have hnyt : ¬ D y t := fun h => hno3 htu huy h
+          have hne_ty : t ≠ y := fun e => hasym huy (e ▸ htu)
+          have hty : D t y := by
+            by_contra hnty
+            exact hnoOut ⟨v, z, y, t, hvz1, hzy1, hvy, hzt, htv, ⟨hne_ty, hnty, hnyt⟩⟩
+          have ⟨hut, _, _⟩ := h4cases t htv.1 hne_ty (Or.inl ⟨htv, hty⟩)
+          exact hasym htu hut
+      · by_cases hyz1 : D y z
+        · exfalso; rcases hsplit with h | h
+          · exact h ⟨fun hv => absurd hv hzv1, fun hy => absurd hy hzy1⟩
+          · exact h ⟨fun _ => hyz1, fun _ => hvz1⟩
+        · exact h4cases z hzv_ne hzy_ne (Or.inr (Or.inl ⟨hvz1, ⟨hzy_ne, hzy1, hyz1⟩⟩))
+    · have hzv_na : NonAdj D z v := ⟨hzv_ne, hzv1, hvz1⟩
+      by_cases hzy1 : D z y
+      · exact h4cases z hzv_ne hzy_ne (Or.inl ⟨hzv_na, hzy1⟩)
+      · by_cases hyz1 : D y z
+        · exact h4cases z hzv_ne hzy_ne (Or.inr (Or.inr (Or.inl ⟨hzv_na, hyz1⟩)))
+        · exfalso; rcases hsplit with h | h
+          · exact h ⟨fun hv => absurd hv hzv1, fun hy => absurd hy hzy1⟩
+          · exact h ⟨fun hv => absurd hv hvz1, fun hy => absurd hy hyz1⟩
+
+/-- Transpose of `claimA2`: clone of `w` (`y → w`). -/
+lemma claimA2_rev {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x y z : V} (htc : IsTC D u v w x)
+    (hyw : D y w) (hvy : D v y) (hyx : D y x) (huy : NonAdj D u y)
+    (hzw_ne : z ≠ w) (hzy_ne : z ≠ y)
+    (hsplit : ¬ (D z w ↔ D z y) ∨ ¬ (D w z ↔ D y z)) :
+    NonAdj D u z ∧ D v z ∧ D z x := by
+  have h := claimA2 (D := revAdj D) (isQFree_revAdj hfree) (shortReturnComplete_revAdj hcomp)
+    (not_inPend_revAdj hnoOut) (not_outPend_revAdj hnoIn) (isTC_revAdj htc)
+    hyw hyx hvy ⟨huy.1.symm, huy.2.1, huy.2.2⟩ hzw_ne hzy_ne (Or.symm hsplit)
+  exact ⟨⟨h.2.2.1.symm, h.2.2.2.1, h.2.2.2.2⟩, h.2.1, h.1⟩
+
+/-- **Prime Modularity on `TC`s (Consequence of Lemma 1 + Lemma 2):**
+    In a prime maximal 3-free `¬{InPend, OutPend}` digraph, NO `TC` admits a directed clone;
+    hence EVERY vertex `y ∉ T` forming a `TT` with `T` is **UNIFORM** on `T` (`y → T` or `T → y`)! -/
+theorem tc_tt_uniform_of_prime {n : ℕ} {D : Fin n → Fin n → Prop} [DecidableRel D]
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    (hprime : ∀ M : Finset (Fin n), 2 ≤ M.card → M.card < n →
+      ¬ (∀ z : Fin n, z ∉ M →
+          (∀ a ∈ M, ∀ b ∈ M, D z a ↔ D z b) ∧
+          (∀ a ∈ M, ∀ b ∈ M, D a z ↔ D b z)))
+    {u v w x y : Fin n} (htc : IsTC D u v w x)
+    (hnyu : y ≠ u) (hnyv : y ≠ v) (hnyw : y ≠ w) (hnyx : y ≠ x)
+    (htt : FormsTTWithTC D u v w x y) :
+    (D y u ∧ D y v ∧ D y w ∧ D y x) ∨ (D u y ∧ D v y ∧ D w y ∧ D x y) := by
+  classical
+  -- Generic module extraction from an undirected connected component inside a clone class `C`:
+  have hkill_clone : ∀ (C : Finset (Fin n)) (t y0 : Fin n) (s_out : Fin n),
+      t ∈ C → y0 ∈ C → t ≠ y0 → s_out ∉ C → (D t y0 ∨ D y0 t) →
+      (∀ p ∈ C, ∀ q ∈ C, (D p q ∨ D q p) → ∀ z : Fin n, z ∉ C →
+        (D z p ↔ D z q) ∧ (D p z ↔ D q z)) → False := by
+    intro C t y0 s_out htC hyC hty_ne hs_not hty_adj hnosplit
+    let step (p q : Fin n) : Prop := p ∈ C ∧ q ∈ C ∧ (D p q ∨ D q p)
+    let M : Finset (Fin n) := Finset.univ.filter (fun a => Relation.ReflTransGen step t a)
+    have htM : t ∈ M := Finset.mem_filter.mpr ⟨Finset.mem_univ t, Relation.ReflTransGen.refl⟩
+    have hyM : y0 ∈ M := Finset.mem_filter.mpr
+      ⟨Finset.mem_univ y0, Relation.ReflTransGen.single ⟨htC, hyC, hty_adj⟩⟩
+    have hM_sub_C : M ⊆ C := by
+      intro a ha
+      have hreach := (Finset.mem_filter.mp ha).2
+      induction hreach with
+      | refl => exact htC
+      | tail _ hstep _ => exact hstep.2.1
+    have hM2 : 2 ≤ M.card := by
+      have hsub : ({t, y0} : Finset (Fin n)) ⊆ M := by
+        intro a ha; simp only [Finset.mem_insert, Finset.mem_singleton] at ha
+        rcases ha with rfl | rfl <;> assumption
+      calc 2 = ({t, y0} : Finset (Fin n)).card := (Finset.card_pair hty_ne).symm
+        _ ≤ M.card := Finset.card_le_card hsub
+    have hMlt : M.card < n := by
+      have hsub : M ⊆ Finset.univ.erase s_out := fun a ha =>
+        Finset.mem_erase.mpr ⟨fun h => hs_not (h ▸ hM_sub_C ha), Finset.mem_univ a⟩
+      have h1 := Finset.card_le_card hsub
+      have h2 : (Finset.univ.erase s_out : Finset (Fin n)).card = n - 1 := by simp
+      have hpos : 0 < n := Nat.lt_of_le_of_lt (Nat.zero_le t.1) t.isLt
+      omega
+    refine hprime M hM2 hMlt fun z hzM => ?_
+    have hstep_pres : ∀ a : Fin n, Relation.ReflTransGen step t a →
+        (D z t ↔ D z a) ∧ (D t z ↔ D a z) := by
+      intro a hreach
+      induction hreach with
+      | refl => exact ⟨Iff.rfl, Iff.rfl⟩
+      | @tail p q hrp hstep ih =>
+        have hstep_eq : (D z p ↔ D z q) ∧ (D p z ↔ D q z) := by
+          by_cases hzC : z ∈ C
+          · have hz_na_p : ¬ D z p ∧ ¬ D p z := by
+              constructor <;> intro h
+              · exact hzM (Finset.mem_filter.mpr ⟨Finset.mem_univ z,
+                  Relation.ReflTransGen.tail hrp ⟨hstep.1, hzC, Or.inr h⟩⟩)
+              · exact hzM (Finset.mem_filter.mpr ⟨Finset.mem_univ z,
+                  Relation.ReflTransGen.tail hrp ⟨hstep.1, hzC, Or.inl h⟩⟩)
+            have hz_na_q : ¬ D z q ∧ ¬ D q z := by
+              constructor <;> intro h
+              · exact hzM (Finset.mem_filter.mpr ⟨Finset.mem_univ z,
+                  Relation.ReflTransGen.tail (Relation.ReflTransGen.tail hrp hstep)
+                    ⟨hstep.2.1, hzC, Or.inr h⟩⟩)
+              · exact hzM (Finset.mem_filter.mpr ⟨Finset.mem_univ z,
+                  Relation.ReflTransGen.tail (Relation.ReflTransGen.tail hrp hstep)
+                    ⟨hstep.2.1, hzC, Or.inl h⟩⟩)
+            exact ⟨⟨fun h => absurd h hz_na_p.1, fun h => absurd h hz_na_q.1⟩,
+                   ⟨fun h => absurd h hz_na_p.2, fun h => absurd h hz_na_q.2⟩⟩
+          · exact hnosplit p hstep.1 q hstep.2.1 hstep.2.2 z hzC
+        exact ⟨ih.1.trans hstep_eq.1, ih.2.trans hstep_eq.2⟩
+    constructor
+    · intro a ha b hb
+      exact (hstep_pres a (Finset.mem_filter.mp ha).2).1.symm.trans
+        (hstep_pres b (Finset.mem_filter.mp hb).2).1
+    · intro a ha b hb
+      exact (hstep_pres a (Finset.mem_filter.mp ha).2).2.symm.trans
+        (hstep_pres b (Finset.mem_filter.mp hb).2).2
+  have hmod := tc_tt_modularity hfree hcomp hnoIn hnoOut htc hnyu hnyv hnyw hnyx htt
+  rcases hmod with hunif1 | hunif2 | ⟨huy, hyv, hyw, hyx⟩ | ⟨hvy, huy, hyw, hyx⟩ |
+                   ⟨hwy, hyu, hvy, hyx⟩ | ⟨hxy, huy, hyv, hwy⟩
+  · exact Or.inl hunif1
+  · exact Or.inr hunif2
+  · -- Directed clone of `u`:
+    exfalso
+    let C : Finset (Fin n) := Finset.univ.filter (fun a => D a v ∧ NonAdj D a w ∧ D a x)
+    refine hkill_clone C u y v
+      (Finset.mem_filter.mpr ⟨Finset.mem_univ u, htc.1, htc.2.2.2.2.1, htc.2.2.2.1⟩)
+      (Finset.mem_filter.mpr ⟨Finset.mem_univ y, hyv, hyw, hyx⟩)
+      hnyu.symm
+      (fun h => isQFree_irrefl (by decide) hfree v (Finset.mem_filter.mp h).2.1)
+      huy fun p hp q hq hpq z hz => ?_
+    have hp' := (Finset.mem_filter.mp hp).2
+    have hq' := (Finset.mem_filter.mp hq).2
+    have hzp : z ≠ p := fun e => hz (e ▸ hp)
+    have hzq : z ≠ q := fun e => hz (e ▸ hq)
+    by_contra hsp
+    push Not at hsp
+    rcases hpq with hpq1 | hqp1
+    · have hres := claimA1 hfree hcomp hnoIn hnoOut
+        ⟨hp'.1, htc.2.1, htc.2.2.1, hp'.2.2, hp'.2.1, htc.2.2.2.2.2⟩
+        hpq1 hq'.1 hq'.2.1 hq'.2.2 hzp hzq (by tauto)
+      exact hz (Finset.mem_filter.mpr ⟨Finset.mem_univ z, hres⟩)
+    · have hres := claimA1 hfree hcomp hnoIn hnoOut
+        ⟨hq'.1, htc.2.1, htc.2.2.1, hq'.2.2, hq'.2.1, htc.2.2.2.2.2⟩
+        hqp1 hp'.1 hp'.2.1 hp'.2.2 hzq hzp (by tauto)
+      exact hz (Finset.mem_filter.mpr ⟨Finset.mem_univ z, hres⟩)
+  · -- Directed clone of `v`:
+    exfalso
+    let C : Finset (Fin n) := Finset.univ.filter (fun a => D u a ∧ D a w ∧ NonAdj D a x)
+    refine hkill_clone C v y u
+      (Finset.mem_filter.mpr ⟨Finset.mem_univ v, htc.1, htc.2.1, htc.2.2.2.2.2⟩)
+      (Finset.mem_filter.mpr ⟨Finset.mem_univ y, huy, hyw, hyx⟩)
+      hnyv.symm
+      (fun h => isQFree_irrefl (by decide) hfree u (Finset.mem_filter.mp h).2.1)
+      hvy fun p hp q hq hpq z hz => ?_
+    have hp' := (Finset.mem_filter.mp hp).2
+    have hq' := (Finset.mem_filter.mp hq).2
+    have hzp : z ≠ p := fun e => hz (e ▸ hp)
+    have hzq : z ≠ q := fun e => hz (e ▸ hq)
+    by_contra hsp
+    push Not at hsp
+    rcases hpq with hpq1 | hqp1
+    · have hres := claimA2 hfree hcomp hnoIn hnoOut
+        ⟨hp'.1, hp'.2.1, htc.2.2.1, htc.2.2.2.1, htc.2.2.2.2.1, hp'.2.2⟩
+        hpq1 hq'.1 hq'.2.1 hq'.2.2 hzp hzq (by tauto)
+      exact hz (Finset.mem_filter.mpr ⟨Finset.mem_univ z, hres⟩)
+    · have hres := claimA2 hfree hcomp hnoIn hnoOut
+        ⟨hq'.1, hq'.2.1, htc.2.2.1, htc.2.2.2.1, htc.2.2.2.2.1, hq'.2.2⟩
+        hqp1 hp'.1 hp'.2.1 hp'.2.2 hzq hzp (by tauto)
+      exact hz (Finset.mem_filter.mpr ⟨Finset.mem_univ z, hres⟩)
+  · -- Directed clone of `w`:
+    exfalso
+    let C : Finset (Fin n) := Finset.univ.filter (fun a => NonAdj D u a ∧ D v a ∧ D a x)
+    refine hkill_clone C w y v
+      (Finset.mem_filter.mpr ⟨Finset.mem_univ w, htc.2.2.2.2.1, htc.2.1, htc.2.2.1⟩)
+      (Finset.mem_filter.mpr ⟨Finset.mem_univ y, hyu.symm, hvy, hyx⟩)
+      hnyw.symm
+      (fun h => isQFree_irrefl (by decide) hfree v (Finset.mem_filter.mp h).2.2.1)
+      hwy fun p hp q hq hpq z hz => ?_
+    have hp' := (Finset.mem_filter.mp hp).2
+    have hq' := (Finset.mem_filter.mp hq).2
+    have hzp : z ≠ p := fun e => hz (e ▸ hp)
+    have hzq : z ≠ q := fun e => hz (e ▸ hq)
+    by_contra hsp
+    push Not at hsp
+    rcases hpq with hpq1 | hqp1
+    · have hres := claimA2_rev hfree hcomp hnoIn hnoOut
+        ⟨htc.1, hq'.2.1, hq'.2.2, htc.2.2.2.1, hq'.1, htc.2.2.2.2.2⟩
+        hpq1 hp'.2.1 hp'.2.2 hp'.1 hzq hzp (by tauto)
+      exact hz (Finset.mem_filter.mpr ⟨Finset.mem_univ z, hres⟩)
+    · have hres := claimA2_rev hfree hcomp hnoIn hnoOut
+        ⟨htc.1, hp'.2.1, hp'.2.2, htc.2.2.2.1, hp'.1, htc.2.2.2.2.2⟩
+        hqp1 hq'.2.1 hq'.2.2 hq'.1 hzp hzq (by tauto)
+      exact hz (Finset.mem_filter.mpr ⟨Finset.mem_univ z, hres⟩)
+  · -- Directed clone of `x`:
+    exfalso
+    let C : Finset (Fin n) := Finset.univ.filter (fun a => D u a ∧ NonAdj D v a ∧ D w a)
+    refine hkill_clone C x y w
+      (Finset.mem_filter.mpr ⟨Finset.mem_univ x, htc.2.2.2.1, htc.2.2.2.2.2, htc.2.2.1⟩)
+      (Finset.mem_filter.mpr ⟨Finset.mem_univ y, huy, hyv.symm, hwy⟩)
+      hnyx.symm
+      (fun h => isQFree_irrefl (by decide) hfree w (Finset.mem_filter.mp h).2.2.2)
+      hxy fun p hp q hq hpq z hz => ?_
+    have hp' := (Finset.mem_filter.mp hp).2
+    have hq' := (Finset.mem_filter.mp hq).2
+    have hzp : z ≠ p := fun e => hz (e ▸ hp)
+    have hzq : z ≠ q := fun e => hz (e ▸ hq)
+    by_contra hsp
+    push Not at hsp
+    rcases hpq with hpq1 | hqp1
+    · have hres := claimA1_rev hfree hcomp hnoIn hnoOut
+        ⟨htc.1, htc.2.1, hq'.2.2, hq'.1, htc.2.2.2.2.1, hq'.2.1⟩
+        hpq1 hp'.1 hp'.2.1 hp'.2.2 hzq hzp (by tauto)
+      exact hz (Finset.mem_filter.mpr ⟨Finset.mem_univ z, hres⟩)
+    · have hres := claimA1_rev hfree hcomp hnoIn hnoOut
+        ⟨htc.1, htc.2.1, hp'.2.2, hp'.1, htc.2.2.2.2.1, hp'.2.1⟩
+        hqp1 hq'.1 hq'.2.1 hq'.2.2 hzp hzq (by tauto)
+      exact hz (Finset.mem_filter.mpr ⟨Finset.mem_univ z, hres⟩)
+
+/-! #### Lemma 3: 1-Hop `TC` Splitter -/
+
+/-- Vertices `a` and `b` lie in a common induced `TC`. -/
+def TCRel {V : Type*} (D : V → V → Prop) (a b : V) : Prop :=
+  ∃ u v w x : V, IsTC D u v w x ∧
+    (a = u ∨ a = v ∨ a = w ∨ a = x) ∧ (b = u ∨ b = v ∨ b = w ∨ b = x)
+
+lemma tcRel_revAdj {V : Type*} {D : V → V → Prop} {a b : V}
+    (h : TCRel (revAdj D) a b) : TCRel D a b := by
+  rcases h with ⟨u, v, w, x, htc, ha, hb⟩
+  refine ⟨x, w, v, u, isTC_revAdj htc, ?_, ?_⟩ <;> tauto
+
+private def checkSplit (r0 r1 r2 r3 : Fin 3) : Bool :=
+  let no3 : Bool :=
+    !(r0 == 1 && r1 == 2) && !(r1 == 1 && r2 == 2) && !(r2 == 1 && r3 == 2) && !(r0 == 1 && r3 == 2)
+  let tt : Bool :=
+    (r0 == 1 && r1 == 1) || (r0 == 2 && r1 == 1) || (r0 == 2 && r1 == 2) ||
+    (r1 == 1 && r2 == 1) || (r1 == 2 && r2 == 1) || (r1 == 2 && r2 == 2) ||
+    (r2 == 1 && r3 == 1) || (r2 == 2 && r3 == 1) || (r2 == 2 && r3 == 2) ||
+    (r0 == 1 && r3 == 1) || (r0 == 2 && r3 == 1) || (r0 == 2 && r3 == 2)
+  let nonz : Bool := !(r0 == 0 && r1 == 0 && r2 == 0 && r3 == 0)
+  let imm8 : Bool :=
+    (r0 == 0 && r1 == 1 && r2 == 0 && r3 == 1) ||
+    (r0 == 0 && r1 == 1 && r2 == 0 && r3 == 2) ||
+    (r0 == 0 && r1 == 2 && r2 == 0 && r3 == 1) ||
+    (r0 == 0 && r1 == 2 && r2 == 0 && r3 == 2) ||
+    (r0 == 1 && r1 == 0 && r2 == 1 && r3 == 0) ||
+    (r0 == 1 && r1 == 0 && r2 == 2 && r3 == 0) ||
+    (r0 == 2 && r1 == 0 && r2 == 1 && r3 == 0) ||
+    (r0 == 2 && r1 == 0 && r2 == 2 && r3 == 0)
+  let sng8 : Bool :=
+    (r0 == 2 && r1 == 0 && r2 == 0 && r3 == 0) ||
+    (r0 == 0 && r1 == 2 && r2 == 0 && r3 == 0) ||
+    (r0 == 0 && r1 == 1 && r2 == 0 && r3 == 0) ||
+    (r0 == 1 && r1 == 0 && r2 == 0 && r3 == 0) ||
+    (r0 == 0 && r1 == 0 && r2 == 0 && r3 == 1) ||
+    (r0 == 0 && r1 == 0 && r2 == 1 && r3 == 0) ||
+    (r0 == 0 && r1 == 0 && r2 == 2 && r3 == 0) ||
+    (r0 == 0 && r1 == 0 && r2 == 0 && r3 == 2)
+  !(no3 && !tt && nonz) || imm8 || sng8
+
+private lemma checkSplit_all : ∀ r0 r1 r2 r3 : Fin 3, checkSplit r0 r1 r2 r3 = true := by decide
+
+private lemma tc_split_2000 {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x z : V} (htc : IsTC D u v w x)
+    (huz : D u z) (hzv : NonAdj D z v) (hzw : NonAdj D z w) :
+    TCRel D u z := by
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  rcases htc with ⟨huv, hvw, hwx, hux, huw, hvx⟩
+  obtain ⟨t, hvt, htz⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hzv.symm
+  have hntu : ¬ D t u := fun h => hno3 huv hvt h
+  have hne_tu : t ≠ u := fun e => hasym huv (e ▸ hvt)
+  by_cases hut : D u t
+  · exfalso
+    have hne_tw : t ≠ w := fun e => hzw.2.2 (e ▸ htz)
+    by_cases htw : D t w
+    · exact hnoOut ⟨v, t, w, z, hvt, htw, hvw, htz, hzv, hzw⟩
+    · by_cases hwt : D w t
+      · exact hnoIn ⟨u, t, z, w, hut, htz, huz, hwt, huw.symm, hzw.symm⟩
+      · exact hnoOut ⟨u, v, t, w, huv, hvt, hut, hvw, huw.symm, ⟨hne_tw.symm, hwt, htw⟩⟩
+  · exact ⟨u, v, t, z, ⟨huv, hvt, htz, huz, ⟨hne_tu.symm, hut, hntu⟩, hzv.symm⟩,
+      Or.inl rfl, Or.inr (Or.inr (Or.inr rfl))⟩
+
+private lemma tc_split_0200 {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x z : V} (htc : IsTC D u v w x)
+    (hvz : D v z) (hzw : NonAdj D z w) (hzx : NonAdj D z x) :
+    TCRel D v z := by
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  rcases htc with ⟨huv, hvw, hwx, hux, huw, hvx⟩
+  obtain ⟨t, hwt, htz⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hzw.symm
+  have hntv : ¬ D t v := fun h => hno3 hvw hwt h
+  have hne_tv : t ≠ v := fun e => hasym hvw (e ▸ hwt)
+  by_cases hvt : D v t
+  · exfalso
+    have hne_tx : t ≠ x := fun e => hzx.2.2 (e ▸ htz)
+    by_cases htx : D t x
+    · exact hnoOut ⟨w, t, x, z, hwt, htx, hwx, htz, hzw, hzx⟩
+    · by_cases hxt : D x t
+      · exact hnoIn ⟨v, t, z, x, hvt, htz, hvz, hxt, hvx.symm, hzx.symm⟩
+      · exact hnoOut ⟨v, w, t, x, hvw, hwt, hvt, hwx, hvx.symm, ⟨hne_tx.symm, hxt, htx⟩⟩
+  · exact ⟨v, w, t, z, ⟨hvw, hwt, htz, hvz, ⟨hne_tv.symm, hvt, hntv⟩, hzw.symm⟩,
+      Or.inl rfl, Or.inr (Or.inr (Or.inr rfl))⟩
+
+private lemma tc_split_0100 {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x z : V} (htc : IsTC D u v w x)
+    (hzv : D z v) (hzu : NonAdj D z u) (hzx : NonAdj D z x) :
+    TCRel D u z := by
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  rcases htc with ⟨huv, hvw, hwx, hux, huw, hvx⟩
+  obtain ⟨t, hzt, htu⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hzu
+  have hnv_t : ¬ D v t := fun h => hno3 htu huv h
+  have hne_tv : t ≠ v := fun e => hasym huv (e ▸ htu)
+  by_cases htv : D t v
+  · exfalso
+    have hnxt : ¬ D x t := fun h => hno3 htu hux h
+    have hne_tx : t ≠ x := fun e => hasym hux (e ▸ htu)
+    by_cases htx : D t x
+    · exact hnoOut ⟨z, t, v, x, hzt, htv, hzv, htx, hzx.symm, hvx.symm⟩
+    · exact hnoOut ⟨t, u, v, x, htu, huv, htv, hux, ⟨hne_tx.symm, hnxt, htx⟩, hvx.symm⟩
+  · exact ⟨z, t, u, v, ⟨hzt, htu, huv, hzv, hzu, ⟨hne_tv, htv, hnv_t⟩⟩,
+      Or.inr (Or.inr (Or.inl rfl)), Or.inl rfl⟩
+
+private lemma tc_split_1000 {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x z : V} (htc : IsTC D u v w x)
+    (hzu : D z u) (_hzv : NonAdj D z v) (hzw : NonAdj D z w) (hzx : NonAdj D z x) :
+    TCRel D u z := by
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  rcases htc with ⟨huv, hvw, hwx, hux, huw, hvx⟩
+  obtain ⟨a, hwa, hau⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp huw.symm
+  have ⟨_, hax, htc_a⟩ := tc_witness_back hfree hnoOut ⟨huv, hvw, hwx, hux, huw, hvx⟩ hwa hau
+  have hza : NonAdj D z a := by
+    refine ⟨fun e => hzw.2.2 (e ▸ hwa), ?_, ?_⟩
+    · intro hza_a; exact hnoIn ⟨z, a, u, w, hza_a, hau, hzu, hwa, hzw.symm, huw.symm⟩
+    · intro haz_a; exact tc_forbid_z0m1p1z0 hfree hcomp hnoOut htc_a haz_a hzu hzw hzx
+  obtain ⟨t, hzt, hta⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hza
+  have hnut : ¬ D u t := fun h => hno3 hta hau h
+  have hne_tu : t ≠ u := fun e => by subst e; exact hasym hau hta
+  by_cases htu : D t u
+  · exfalso
+    have hne_tw : t ≠ w := fun e => hzw.2.1 (e ▸ hzt)
+    by_cases htw : D t w
+    · exact hnoOut ⟨z, t, u, w, hzt, htu, hzu, htw, hzw.symm, huw.symm⟩
+    · by_cases hwt : D w t
+      · exact hnoIn ⟨z, t, u, w, hzt, htu, hzu, hwt, hzw.symm, huw.symm⟩
+      · exact hnoIn ⟨t, a, u, w, hta, hau, htu, hwa, ⟨hne_tw.symm, hwt, htw⟩, huw.symm⟩
+  · exact ⟨z, t, a, u, ⟨hzt, hta, hau, hzu, hza, ⟨hne_tu, htu, hnut⟩⟩,
+      Or.inr (Or.inr (Or.inr rfl)), Or.inl rfl⟩
+
+/-- **Lemma 3 (`1-Hop TC Splitter`):**
+    If `z ∉ {u, v, w, x}` splits `IsTC D u v w x` without forming a `TT` with it, then
+    `∃ s ∈ {u, v, w, x}, TCRel D s z`. -/
+theorem tc_splitter_oneHop {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x z : V} (htc : IsTC D u v w x)
+    (hzu : z ≠ u) (hzv : z ≠ v) (hzw : z ≠ w) (hzx : z ≠ x)
+    (hnott : ¬ FormsTTWithTC D u v w x z)
+    (hnotall0 : ¬ (NonAdj D z u ∧ NonAdj D z v ∧ NonAdj D z w ∧ NonAdj D z x)) :
+    TCRel D u z ∨ TCRel D v z ∨ TCRel D w z ∨ TCRel D x z := by
+  classical
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  have ⟨h01, h02, h00⟩ := rel3_spec hfree hzu
+  have ⟨h11, h12, h10⟩ := rel3_spec hfree hzv
+  have ⟨h21, h22, h20⟩ := rel3_spec hfree hzw
+  have ⟨h31, h32, h30⟩ := rel3_spec hfree hzx
+  have hchk := checkSplit_all (rel3 D z u) (rel3 D z v) (rel3 D z w) (rel3 D z x)
+  unfold checkSplit at hchk
+  dsimp only at hchk
+  have hok : ((!(rel3 D z u == 1 && rel3 D z v == 2) && !(rel3 D z v == 1 && rel3 D z w == 2) &&
+      !(rel3 D z w == 1 && rel3 D z x == 2) && !(rel3 D z u == 1 && rel3 D z x == 2)) &&
+      !((rel3 D z u == 1 && rel3 D z v == 1) || (rel3 D z u == 2 && rel3 D z v == 1) || (rel3 D z u == 2 && rel3 D z v == 2) ||
+        (rel3 D z v == 1 && rel3 D z w == 1) || (rel3 D z v == 2 && rel3 D z w == 1) || (rel3 D z v == 2 && rel3 D z w == 2) ||
+        (rel3 D z w == 1 && rel3 D z x == 1) || (rel3 D z w == 2 && rel3 D z x == 1) || (rel3 D z w == 2 && rel3 D z x == 2) ||
+        (rel3 D z u == 1 && rel3 D z x == 1) || (rel3 D z u == 2 && rel3 D z x == 1) || (rel3 D z u == 2 && rel3 D z x == 2)) &&
+      !(rel3 D z u == 0 && rel3 D z v == 0 && rel3 D z w == 0 && rel3 D z x == 0)) = true := by
+    simp only [Bool.and_eq_true, Bool.not_eq_true', Bool.eq_false_iff, ne_eq,
+      Bool.or_eq_true, beq_iff_eq]
+    refine ⟨⟨⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩
+    · rintro ⟨a, b⟩; exact hno3 htc.1 (h12.mp b) (h01.mp a)
+    · rintro ⟨a, b⟩; exact hno3 htc.2.1 (h22.mp b) (h11.mp a)
+    · rintro ⟨a, b⟩; exact hno3 htc.2.2.1 (h32.mp b) (h21.mp a)
+    · rintro ⟨a, b⟩; exact hno3 htc.2.2.2.1 (h32.mp b) (h01.mp a)
+    · intro h; apply hnott
+      rcases h with (((((((((((⟨a,b⟩|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)
+      · exact Or.inl (Or.inl ⟨h01.mp a, h11.mp b⟩)
+      · exact Or.inl (Or.inr (Or.inl ⟨h02.mp a, h11.mp b⟩))
+      · exact Or.inl (Or.inr (Or.inr ⟨h02.mp a, h12.mp b⟩))
+      · exact Or.inr (Or.inl (Or.inl ⟨h11.mp a, h21.mp b⟩))
+      · exact Or.inr (Or.inl (Or.inr (Or.inl ⟨h12.mp a, h21.mp b⟩)))
+      · exact Or.inr (Or.inl (Or.inr (Or.inr ⟨h12.mp a, h22.mp b⟩)))
+      · exact Or.inr (Or.inr (Or.inl (Or.inl ⟨h21.mp a, h31.mp b⟩)))
+      · exact Or.inr (Or.inr (Or.inl (Or.inr (Or.inl ⟨h22.mp a, h31.mp b⟩))))
+      · exact Or.inr (Or.inr (Or.inl (Or.inr (Or.inr ⟨h22.mp a, h32.mp b⟩))))
+      · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨h01.mp a, h31.mp b⟩)))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h02.mp a, h31.mp b⟩))))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨h02.mp a, h32.mp b⟩))))
+    · rintro ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩; exact hnotall0 ⟨h00.mp e0, h10.mp e1, h20.mp e2, h30.mp e3⟩
+  rw [hok] at hchk
+  simp only [Bool.not_true, Bool.false_or, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at hchk
+  rcases hchk with himm | hsng
+  · rcases himm with (((((((⟨⟨⟨e0, e1⟩, e2⟩, e3⟩ | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) |
+      ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) |
+      ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩)
+    · exact Or.inr (Or.inl ⟨z, v, w, x, ⟨h11.mp e1, htc.2.1, htc.2.2.1, h31.mp e3, h20.mp e2, htc.2.2.2.2.2⟩,
+        Or.inr (Or.inl rfl), Or.inl rfl⟩)
+    · exact Or.inl ⟨u, x, z, v, ⟨htc.2.2.2.1, h32.mp e3, h11.mp e1, htc.1, (h00.mp e0).symm, htc.2.2.2.2.2.symm⟩,
+        Or.inl rfl, Or.inr (Or.inr (Or.inl rfl))⟩
+    · exact Or.inl ⟨u, v, z, x, ⟨htc.1, h12.mp e1, h31.mp e3, htc.2.2.2.1, (h00.mp e0).symm, htc.2.2.2.2.2⟩,
+        Or.inl rfl, Or.inr (Or.inr (Or.inl rfl))⟩
+    · exact Or.inr (Or.inl ⟨v, w, x, z, ⟨htc.2.1, htc.2.2.1, h32.mp e3, h12.mp e1, htc.2.2.2.2.2, (h20.mp e2).symm⟩,
+        Or.inl rfl, Or.inr (Or.inr (Or.inr rfl))⟩)
+    · exact Or.inl ⟨z, u, v, w, ⟨h01.mp e0, htc.1, htc.2.1, h21.mp e2, h10.mp e1, htc.2.2.2.2.1⟩,
+        Or.inr (Or.inl rfl), Or.inl rfl⟩
+    · exact Or.inl ⟨w, z, u, x, ⟨h22.mp e2, h01.mp e0, htc.2.2.2.1, htc.2.2.1, htc.2.2.2.2.1.symm, h30.mp e3⟩,
+        Or.inr (Or.inr (Or.inl rfl)), Or.inr (Or.inl rfl)⟩
+    · exact Or.inl ⟨u, z, w, x, ⟨h02.mp e0, h21.mp e2, htc.2.2.1, htc.2.2.2.1, htc.2.2.2.2.1, h30.mp e3⟩,
+        Or.inl rfl, Or.inr (Or.inl rfl)⟩
+    · exact Or.inl ⟨u, v, w, z, ⟨htc.1, htc.2.1, h22.mp e2, h02.mp e0, htc.2.2.2.2.1, (h10.mp e1).symm⟩,
+        Or.inl rfl, Or.inr (Or.inr (Or.inr rfl))⟩
+  · have hfr := isQFree_revAdj hfree
+    have hcr := shortReturnComplete_revAdj hcomp
+    have hnir := not_inPend_revAdj hnoOut
+    have hnor := not_outPend_revAdj hnoIn
+    have htcr := isTC_revAdj htc
+    rcases hsng with (((((((⟨⟨⟨e0, e1⟩, e2⟩, e3⟩ | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) |
+      ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) |
+      ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩) | ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩)
+    · exact Or.inl (tc_split_2000 hfree hcomp hnoIn hnoOut htc (h02.mp e0) (h10.mp e1) (h20.mp e2))
+    · exact Or.inr (Or.inl (tc_split_0200 hfree hcomp hnoIn hnoOut htc (h12.mp e1) (h20.mp e2) (h30.mp e3)))
+    · exact Or.inl (tc_split_0100 hfree hcomp hnoOut htc (h11.mp e1) (h00.mp e0) (h30.mp e3))
+    · exact Or.inl (tc_split_1000 hfree hcomp hnoIn hnoOut htc (h01.mp e0) (h10.mp e1) (h20.mp e2) (h30.mp e3))
+    · exact Or.inr (Or.inr (Or.inr (tcRel_revAdj (tc_split_2000 hfr hcr hnir hnor htcr
+        (h31.mp e3) ⟨(h20.mp e2).1, (h20.mp e2).2.2, (h20.mp e2).2.1⟩
+        ⟨(h10.mp e1).1, (h10.mp e1).2.2, (h10.mp e1).2.1⟩))))
+    · exact Or.inr (Or.inr (Or.inl (tcRel_revAdj (tc_split_0200 hfr hcr hnir hnor htcr
+        (h21.mp e2) ⟨(h10.mp e1).1, (h10.mp e1).2.2, (h10.mp e1).2.1⟩
+        ⟨(h00.mp e0).1, (h00.mp e0).2.2, (h00.mp e0).2.1⟩))))
+    · exact Or.inr (Or.inr (Or.inr (tcRel_revAdj (tc_split_0100 hfr hcr hnor htcr
+        (h22.mp e2) ⟨(h30.mp e3).1, (h30.mp e3).2.2, (h30.mp e3).2.1⟩
+        ⟨(h00.mp e0).1, (h00.mp e0).2.2, (h00.mp e0).2.1⟩))))
+    · exact Or.inr (Or.inr (Or.inr (tcRel_revAdj (tc_split_1000 hfr hcr hnir hnor htcr
+        (h32.mp e3) ⟨(h20.mp e2).1, (h20.mp e2).2.2, (h20.mp e2).2.1⟩
+        ⟨(h10.mp e1).1, (h10.mp e1).2.2, (h10.mp e1).2.1⟩
+        ⟨(h00.mp e0).1, (h00.mp e0).2.2, (h00.mp e0).2.1⟩))))
+
+/-! #### Lemma 4 (`Link 1`): Uniformity Propagates Across Non-`TT` Splitters -/
+
+private def checkLink1 (r0 r1 r2 r3 r4 : Fin 3) : Bool :=
+  let noTT : Bool :=
+    !((r0 == 1 && r1 == 1) || (r0 == 2 && r1 == 1) || (r0 == 2 && r1 == 2) ||
+      (r1 == 1 && r2 == 1) || (r1 == 2 && r2 == 1) || (r1 == 2 && r2 == 2) ||
+      (r2 == 1 && r3 == 1) || (r2 == 2 && r3 == 1) || (r2 == 2 && r3 == 2) ||
+      (r0 == 1 && r3 == 1) || (r0 == 2 && r3 == 1) || (r0 == 2 && r3 == 2))
+  let nonz : Bool := !(r0 == 0 && r1 == 0 && r2 == 0 && r3 == 0)
+  let no3 : Bool :=
+    !(r0 == 1 && r1 == 2) && !(r1 == 1 && r2 == 2) && !(r2 == 1 && r3 == 2) && !(r0 == 1 && r3 == 2) &&
+    !(r0 == 1 && r4 == 2) && !(r1 == 1 && r4 == 2) && !(r2 == 1 && r4 == 2) && !(r3 == 1 && r4 == 2)
+  -- Exact 7 InPend + 3 OutPend tuples from audit:
+  let noPend : Bool :=
+    !(r0 == 0 && r4 == 0 && (r1 == 1 || r1 == 2)) && -- InPend/OutPend(0,1,4,5)
+    !(r0 == 0 && r4 == 0 && (r3 == 1 || r3 == 2)) && -- InPend/OutPend(0,3,4,5)
+    !(r1 == 0 && r4 == 0 && (r2 == 1 || r2 == 2)) && -- InPend/OutPend(1,2,4,5)
+    !(r0 == 2 && r4 == 2 && r2 == 0) &&              -- InPend(0,4,5,2)
+    !(r1 == 2 && r4 == 2 && r3 == 0) &&              -- InPend(1,4,5,3)
+    !(r2 == 2 && r4 == 2 && r0 == 0) &&              -- InPend(2,4,5,0)
+    !(r3 == 2 && r4 == 2 && r1 == 0)                 -- InPend(3,4,5,1)
+  let surv4 : Bool :=
+    (r0 == 2 && r1 == 0 && r2 == 2 && r3 == 0 && r4 == 2) ||
+    (r0 == 0 && r1 == 2 && r2 == 0 && r3 == 2 && r4 == 2) ||
+    (r0 == 2 && r1 == 0 && r2 == 0 && r3 == 0 && r4 == 0) ||
+    (r0 == 1 && r1 == 0 && r2 == 0 && r3 == 0 && r4 == 0)
+  !(noTT && nonz && no3 && noPend) || (r4 == 1) || surv4
+
+private lemma checkLink1_all : ∀ r0 r1 r2 r3 r4 : Fin 3, checkLink1 r0 r1 r2 r3 r4 = true := by decide
+
+/-- **Lemma 4 (`Link 1`):** If `T → y` (`u, v, w, x → y`) and `z ∉ T ∪ {y}` splits `T`
+    without forming a `TT` with `T`, then `z → y`. -/
+theorem tc_link1_propagate {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x y z : V} (htc : IsTC D u v w x)
+    (huy : D u y) (hvy : D v y) (hwy : D w y) (hxy : D x y)
+    (hzu : z ≠ u) (hzv : z ≠ v) (hzw : z ≠ w) (hzx : z ≠ x) (hzy : z ≠ y)
+    (hnott : ¬ FormsTTWithTC D u v w x z)
+    (hnotall0 : ¬ (NonAdj D z u ∧ NonAdj D z v ∧ NonAdj D z w ∧ NonAdj D z x)) :
+    D z y := by
+  classical
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  have hno3 : ∀ {p q r}, D p q → D q r → ¬ D r p :=
+    fun {p q r} hpq hqr hrp => hfree 3 (by decide) le_rfl p ⟨q, hpq, ⟨r, hqr, ⟨p, hrp, rfl⟩⟩⟩
+  have ⟨h01, h02, h00⟩ := rel3_spec hfree hzu
+  have ⟨h11, h12, h10⟩ := rel3_spec hfree hzv
+  have ⟨h21, h22, h20⟩ := rel3_spec hfree hzw
+  have ⟨h31, h32, h30⟩ := rel3_spec hfree hzx
+  have ⟨h41, h42, h40⟩ := rel3_spec hfree hzy
+  have hchk := checkLink1_all (rel3 D z u) (rel3 D z v) (rel3 D z w) (rel3 D z x) (rel3 D z y)
+  unfold checkLink1 at hchk
+  dsimp only at hchk
+  have hok : (!((rel3 D z u == 1 && rel3 D z v == 1) || (rel3 D z u == 2 && rel3 D z v == 1) || (rel3 D z u == 2 && rel3 D z v == 2) ||
+        (rel3 D z v == 1 && rel3 D z w == 1) || (rel3 D z v == 2 && rel3 D z w == 1) || (rel3 D z v == 2 && rel3 D z w == 2) ||
+        (rel3 D z w == 1 && rel3 D z x == 1) || (rel3 D z w == 2 && rel3 D z x == 1) || (rel3 D z w == 2 && rel3 D z x == 2) ||
+        (rel3 D z u == 1 && rel3 D z x == 1) || (rel3 D z u == 2 && rel3 D z x == 1) || (rel3 D z u == 2 && rel3 D z x == 2)) &&
+      !(rel3 D z u == 0 && rel3 D z v == 0 && rel3 D z w == 0 && rel3 D z x == 0) &&
+      (!(rel3 D z u == 1 && rel3 D z v == 2) && !(rel3 D z v == 1 && rel3 D z w == 2) &&
+       !(rel3 D z w == 1 && rel3 D z x == 2) && !(rel3 D z u == 1 && rel3 D z x == 2) &&
+       !(rel3 D z u == 1 && rel3 D z y == 2) && !(rel3 D z v == 1 && rel3 D z y == 2) &&
+       !(rel3 D z w == 1 && rel3 D z y == 2) && !(rel3 D z x == 1 && rel3 D z y == 2)) &&
+      (!(rel3 D z u == 0 && rel3 D z y == 0 && (rel3 D z v == 1 || rel3 D z v == 2)) &&
+       !(rel3 D z u == 0 && rel3 D z y == 0 && (rel3 D z x == 1 || rel3 D z x == 2)) &&
+       !(rel3 D z v == 0 && rel3 D z y == 0 && (rel3 D z w == 1 || rel3 D z w == 2)) &&
+       !(rel3 D z u == 2 && rel3 D z y == 2 && rel3 D z w == 0) &&
+       !(rel3 D z v == 2 && rel3 D z y == 2 && rel3 D z x == 0) &&
+       !(rel3 D z w == 2 && rel3 D z y == 2 && rel3 D z u == 0) &&
+       !(rel3 D z x == 2 && rel3 D z y == 2 && rel3 D z v == 0))) = true := by
+    simp only [Bool.and_eq_true, Bool.not_eq_true', Bool.eq_false_iff, ne_eq,
+      Bool.or_eq_true, beq_iff_eq]
+    refine ⟨⟨⟨?_, ?_⟩, ⟨⟨⟨⟨⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩⟩, ⟨⟨⟨⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩⟩
+    · intro h; apply hnott
+      rcases h with (((((((((((⟨a,b⟩|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)|⟨a,b⟩)
+      · exact Or.inl (Or.inl ⟨h01.mp a, h11.mp b⟩)
+      · exact Or.inl (Or.inr (Or.inl ⟨h02.mp a, h11.mp b⟩))
+      · exact Or.inl (Or.inr (Or.inr ⟨h02.mp a, h12.mp b⟩))
+      · exact Or.inr (Or.inl (Or.inl ⟨h11.mp a, h21.mp b⟩))
+      · exact Or.inr (Or.inl (Or.inr (Or.inl ⟨h12.mp a, h21.mp b⟩)))
+      · exact Or.inr (Or.inl (Or.inr (Or.inr ⟨h12.mp a, h22.mp b⟩)))
+      · exact Or.inr (Or.inr (Or.inl (Or.inl ⟨h21.mp a, h31.mp b⟩)))
+      · exact Or.inr (Or.inr (Or.inl (Or.inr (Or.inl ⟨h22.mp a, h31.mp b⟩))))
+      · exact Or.inr (Or.inr (Or.inl (Or.inr (Or.inr ⟨h22.mp a, h32.mp b⟩))))
+      · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨h01.mp a, h31.mp b⟩)))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h02.mp a, h31.mp b⟩))))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨h02.mp a, h32.mp b⟩))))
+    · rintro ⟨⟨⟨e0, e1⟩, e2⟩, e3⟩; exact hnotall0 ⟨h00.mp e0, h10.mp e1, h20.mp e2, h30.mp e3⟩
+    · rintro ⟨a, b⟩; exact hno3 htc.1 (h12.mp b) (h01.mp a)
+    · rintro ⟨a, b⟩; exact hno3 htc.2.1 (h22.mp b) (h11.mp a)
+    · rintro ⟨a, b⟩; exact hno3 htc.2.2.1 (h32.mp b) (h21.mp a)
+    · rintro ⟨a, b⟩; exact hno3 htc.2.2.2.1 (h32.mp b) (h01.mp a)
+    · rintro ⟨a, b⟩; exact hno3 huy (h42.mp b) (h01.mp a)
+    · rintro ⟨a, b⟩; exact hno3 hvy (h42.mp b) (h11.mp a)
+    · rintro ⟨a, b⟩; exact hno3 hwy (h42.mp b) (h21.mp a)
+    · rintro ⟨a, b⟩; exact hno3 hxy (h42.mp b) (h31.mp a)
+    · rintro ⟨⟨e0, e4⟩, e1 | e1⟩
+      · exact hnoIn ⟨u, v, y, z, htc.1, hvy, huy, h11.mp e1, h00.mp e0, h40.mp e4⟩
+      · exact hnoOut ⟨u, v, y, z, htc.1, hvy, huy, h12.mp e1, h00.mp e0, h40.mp e4⟩
+    · rintro ⟨⟨e0, e4⟩, e3 | e3⟩
+      · exact hnoIn ⟨u, x, y, z, htc.2.2.2.1, hxy, huy, h31.mp e3, h00.mp e0, h40.mp e4⟩
+      · exact hnoOut ⟨u, x, y, z, htc.2.2.2.1, hxy, huy, h32.mp e3, h00.mp e0, h40.mp e4⟩
+    · rintro ⟨⟨e1, e4⟩, e2 | e2⟩
+      · exact hnoIn ⟨v, w, y, z, htc.2.1, hwy, hvy, h21.mp e2, h10.mp e1, h40.mp e4⟩
+      · exact hnoOut ⟨v, w, y, z, htc.2.1, hwy, hvy, h22.mp e2, h10.mp e1, h40.mp e4⟩
+    · rintro ⟨⟨e0, e4⟩, e2⟩
+      exact hnoIn ⟨u, y, z, w, huy, h42.mp e4, h02.mp e0, hwy, htc.2.2.2.2.1.symm, (h20.mp e2).symm⟩
+    · rintro ⟨⟨e1, e4⟩, e3⟩
+      exact hnoIn ⟨v, y, z, x, hvy, h42.mp e4, h12.mp e1, hxy, htc.2.2.2.2.2.symm, (h30.mp e3).symm⟩
+    · rintro ⟨⟨e2, e4⟩, e0⟩
+      exact hnoIn ⟨w, y, z, u, hwy, h42.mp e4, h22.mp e2, huy, htc.2.2.2.2.1, (h00.mp e0).symm⟩
+    · rintro ⟨⟨e3, e4⟩, e1⟩
+      exact hnoIn ⟨x, y, z, v, hxy, h42.mp e4, h32.mp e3, hvy, htc.2.2.2.2.2, (h10.mp e1).symm⟩
+  rw [hok] at hchk
+  simp only [Bool.not_true, Bool.false_or, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at hchk
+  rcases hchk with e4 | (((⟨⟨⟨⟨e0, e1⟩, e2⟩, _⟩, e4⟩ | ⟨⟨⟨⟨_, e1⟩, e2⟩, e3⟩, e4⟩) |
+    ⟨⟨⟨⟨e0, e1⟩, e2⟩, _⟩, e4⟩) | ⟨⟨⟨⟨e0, e1⟩, e2⟩, _⟩, e4⟩)
+  · exact h41.mp e4
+  · -- `y→z`, `u→z, w→z, z⊥v`: pick `z → t → v`!
+    exfalso
+    have huz' := h02.mp e0; have hzv' := h10.mp e1; have hwz' := h22.mp e2; have hyz' := h42.mp e4
+    obtain ⟨t, hzt, htv⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hzv'
+    have hty : NonAdj D t y :=
+      ⟨fun e => hasym hvy (e ▸ htv), fun h => hno3 hyz' hzt h, fun h => hno3 htv hvy h⟩
+    have htw : NonAdj D t w :=
+      ⟨fun e => hasym htc.2.1 (e ▸ htv), fun h => hno3 hwz' hzt h, fun h => hno3 htv htc.2.1 h⟩
+    have hntu : ¬ D t u := fun h => hno3 huz' hzt h
+    have hne_tu : t ≠ u := fun e => hasym huz' (e ▸ hzt)
+    have hut : D u t := by
+      by_contra hnut
+      exact hnoIn ⟨u, v, y, t, htc.1, hvy, huy, htv, ⟨hne_tu, hntu, hnut⟩, hty⟩
+    exact hnoIn ⟨u, z, t, w, huz', hzt, hut, hwz', htc.2.2.2.2.1.symm, htw.symm⟩
+  · -- `y→z`, `v→z, x→z, z⊥w`: pick `z → t → w`!
+    exfalso
+    have hvz' := h12.mp e1; have hzw' := h20.mp e2; have hxz' := h32.mp e3; have hyz' := h42.mp e4
+    obtain ⟨t, hzt, htw⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hzw'
+    have hty : NonAdj D t y :=
+      ⟨fun e => hasym hwy (e ▸ htw), fun h => hno3 hyz' hzt h, fun h => hno3 htw hwy h⟩
+    have htx : NonAdj D t x :=
+      ⟨fun e => hasym htc.2.2.1 (e ▸ htw), fun h => hno3 hxz' hzt h, fun h => hno3 htw htc.2.2.1 h⟩
+    have hntv : ¬ D t v := fun h => hno3 hvz' hzt h
+    have hne_tv : t ≠ v := fun e => hasym hvz' (e ▸ hzt)
+    have hvt : D v t := by
+      by_contra hnvt
+      exact hnoIn ⟨v, w, y, t, htc.2.1, hwy, hvy, htw, ⟨hne_tv, hntv, hnvt⟩, hty⟩
+    exact hnoIn ⟨v, z, t, x, hvz', hzt, hvt, hxz', htc.2.2.2.2.2.symm, htx.symm⟩
+  · -- `z⊥y`, `u→z, z⊥{v,w}`: pick `w → a → u`!
+    exfalso
+    have huz' := h02.mp e0; have hzv' := h10.mp e1; have hzw' := h20.mp e2; have hzy' := h40.mp e4
+    obtain ⟨a, hwa, hau⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp htc.2.2.2.2.1.symm
+    have ⟨hav, _, _⟩ := tc_witness_back hfree hnoOut htc hwa hau
+    have hay : D a y := by
+      have hnya : ¬ D y a := fun h => hno3 hau huy h
+      have hne_ay : a ≠ y := fun e => hasym huy (e ▸ hau)
+      by_contra hnay
+      exact hnoOut ⟨v, w, y, a, htc.2.1, hwy, hvy, hwa, hav, ⟨hne_ay, hnay, hnya⟩⟩
+    have haz : NonAdj D a z := by
+      refine ⟨fun e => hzw'.2.2 (e ▸ hwa), ?_, fun h => hno3 hau huz' h⟩
+      intro haz_a
+      exact hnoOut ⟨a, u, z, v, hau, huz', haz_a, htc.1, hav.symm, hzv'.symm⟩
+    exact hnoOut ⟨a, u, y, z, hau, huy, hay, huz', haz.symm, hzy'⟩
+  · -- `z⊥y`, `z→u, z⊥{v,w}`: pick `w → a → u`!
+    exfalso
+    have hzu' := h01.mp e0; have hzw' := h20.mp e2; have hzy' := h40.mp e4
+    obtain ⟨a, hwa, hau⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp htc.2.2.2.2.1.symm
+    have ⟨hav, _, _⟩ := tc_witness_back hfree hnoOut htc hwa hau
+    have hay : D a y := by
+      have hnya : ¬ D y a := fun h => hno3 hau huy h
+      have hne_ay : a ≠ y := fun e => hasym huy (e ▸ hau)
+      by_contra hnay
+      exact hnoOut ⟨v, w, y, a, htc.2.1, hwy, hvy, hwa, hav, ⟨hne_ay, hnay, hnya⟩⟩
+    have hne_za : z ≠ a := fun e => hzw'.2.2 (e ▸ hwa)
+    by_cases hza : D z a
+    · exact hnoIn ⟨z, a, u, w, hza, hau, hzu', hwa, hzw'.symm, htc.2.2.2.2.1.symm⟩
+    · by_cases haz : D a z
+      · exact hnoOut ⟨w, a, y, z, hwa, hay, hwy, haz, hzw', hzy'⟩
+      · exact hnoIn ⟨a, u, y, z, hau, huy, hay, hzu', ⟨hne_za, hza, haz⟩, hzy'⟩
+
+/-- Transpose of `tc_link1_propagate`: `y → T` and `z` splits `T` without `TT` ⇒ `y → z`. -/
+theorem tc_link1_propagate_rev {V : Type*} {D : V → V → Prop}
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    {u v w x y z : V} (htc : IsTC D u v w x)
+    (hyu : D y u) (hyv : D y v) (hyw : D y w) (hyx : D y x)
+    (hzu : z ≠ u) (hzv : z ≠ v) (hzw : z ≠ w) (hzx : z ≠ x) (hzy : z ≠ y)
+    (hnott : ¬ FormsTTWithTC D u v w x z)
+    (hnotall0 : ¬ (NonAdj D z u ∧ NonAdj D z v ∧ NonAdj D z w ∧ NonAdj D z x)) :
+    D y z := by
+  refine tc_link1_propagate (D := revAdj D) (isQFree_revAdj hfree) (shortReturnComplete_revAdj hcomp)
+    (not_inPend_revAdj hnoOut) (not_outPend_revAdj hnoIn) (isTC_revAdj htc)
+    hyx hyw hyv hyu hzx hzw hzv hzu hzy ?_ ?_
+  · intro h; apply hnott
+    rcases h with (⟨a,b⟩|⟨a,b⟩|⟨a,b⟩) | (⟨a,b⟩|⟨a,b⟩|⟨a,b⟩) | (⟨a,b⟩|⟨a,b⟩|⟨a,b⟩) | (⟨a,b⟩|⟨a,b⟩|⟨a,b⟩)
+    · exact Or.inr (Or.inr (Or.inl (Or.inr (Or.inr ⟨b, a⟩))))
+    · exact Or.inr (Or.inr (Or.inl (Or.inr (Or.inl ⟨b, a⟩))))
+    · exact Or.inr (Or.inr (Or.inl (Or.inl ⟨b, a⟩)))
+    · exact Or.inr (Or.inl (Or.inr (Or.inr ⟨b, a⟩)))
+    · exact Or.inr (Or.inl (Or.inr (Or.inl ⟨b, a⟩)))
+    · exact Or.inr (Or.inl (Or.inl ⟨b, a⟩))
+    · exact Or.inl (Or.inr (Or.inr ⟨b, a⟩))
+    · exact Or.inl (Or.inr (Or.inl ⟨b, a⟩))
+    · exact Or.inl (Or.inl ⟨b, a⟩)
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨b, a⟩))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨b, a⟩))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨b, a⟩)))
+  · rintro ⟨h3, h2, h1, h0⟩
+    exact hnotall0 ⟨⟨h0.1, h0.2.2, h0.2.1⟩, ⟨h1.1, h1.2.2, h1.2.1⟩,
+      ⟨h2.1, h2.2.2, h2.2.1⟩, ⟨h3.1, h3.2.2, h3.2.1⟩⟩
+
+/-! #### Assembly: `Prime Max3Free ∧ ¬InPend ∧ ¬OutPend ⟹ ¬TC ∨ ¬TT` & Corollaries -/
+
+private lemma tc_has_no_tt {V : Type*} {D : V → V → Prop} (hfree : IsQFree D 3)
+    {u v w x a b c : V} (htc : IsTC D u v w x)
+    (ha : a = u ∨ a = v ∨ a = w ∨ a = x)
+    (hb : b = u ∨ b = v ∨ b = w ∨ b = x)
+    (hc : c = u ∨ c = v ∨ c = w ∨ c = x)
+    (hab : D a b) (hbc : D b c) (hac : D a c) : False := by
+  have hirr : ∀ p, ¬ D p p := isQFree_irrefl (by decide) hfree
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  rcases htc with ⟨huv, hvw, hwx, hux, huw, hvx⟩
+  rcases ha with rfl | rfl | rfl | rfl <;>
+  rcases hb with rfl | rfl | rfl | rfl <;>
+  rcases hc with rfl | rfl | rfl | rfl <;>
+    first
+    | exact hirr _ hab | exact hirr _ hbc | exact hirr _ hac
+    | exact hasym huv hab | exact hasym huv hbc | exact hasym huv hac
+    | exact hasym hvw hab | exact hasym hvw hbc | exact hasym hvw hac
+    | exact hasym hwx hab | exact hasym hwx hbc | exact hasym hwx hac
+    | exact hasym hux hab | exact hasym hux hbc
+    | exact huw.2.1 hab | exact huw.2.2 hab | exact huw.2.1 hac
+    | exact hvx.2.1 hbc | exact hvx.2.2 hbc | exact hvx.2.1 hac
+
+private lemma formsTTWithTC_of_edge {V : Type*} {D : V → V → Prop} (hfree : IsQFree D 3)
+    {u v w x p q y : V} (htc : IsTC D u v w x)
+    (hp : p = u ∨ p = v ∨ p = w ∨ p = x) (hq : q = u ∨ q = v ∨ q = w ∨ q = x)
+    (hpq : D p q)
+    (htri : (D y p ∧ D y q) ∨ (D p y ∧ D y q) ∨ (D p y ∧ D q y)) :
+    FormsTTWithTC D u v w x y := by
+  have hirr : ∀ a, ¬ D a a := isQFree_irrefl (by decide) hfree
+  have hasym : ∀ {a b}, D a b → ¬ D b a := fun e => isQFree_asym (by decide) hfree e
+  rcases htc with ⟨huv, hvw, hwx, hux, huw, hvx⟩
+  rcases hp with rfl | rfl | rfl | rfl <;> rcases hq with rfl | rfl | rfl | rfl
+  · exact absurd hpq (hirr _)
+  · exact Or.inl htri
+  · exact absurd hpq huw.2.1
+  · exact Or.inr (Or.inr (Or.inr htri))
+  · exact absurd hpq (hasym huv)
+  · exact absurd hpq (hirr _)
+  · exact Or.inr (Or.inl htri)
+  · exact absurd hpq hvx.2.1
+  · exact absurd hpq huw.2.2
+  · exact absurd hpq (hasym hvw)
+  · exact absurd hpq (hirr _)
+  · exact Or.inr (Or.inr (Or.inl htri))
+  · exact absurd hpq (hasym hux)
+  · exact absurd hpq hvx.2.2
+  · exact absurd hpq (hasym hwx)
+  · exact absurd hpq (hirr _)
+
+private lemma tc_dom_not_mem_overlap {n : ℕ} (E : Fin n → Fin n → Prop) [DecidableRel E]
+    (hfE : IsQFree E 3) (hcE : ShortReturnComplete E 3)
+    (hniE : ¬ HasInducedInPendant E) (hnoE : ¬ HasInducedOutPendant E)
+    (hprE : ∀ M : Finset (Fin n), 2 ≤ M.card → M.card < n →
+      ¬ (∀ z : Fin n, z ∉ M →
+          (∀ a ∈ M, ∀ b ∈ M, E z a ↔ E z b) ∧
+          (∀ a ∈ M, ∀ b ∈ M, E a z ↔ E b z)))
+    {u v w x u' v' w' x' y s : Fin n}
+    (htc : IsTC E u v w x) (htc' : IsTC E u' v' w' x')
+    (huy : E u y) (hvy : E v y) (hwy : E w y) (hxy : E x y)
+    (hsT : s = u ∨ s = v ∨ s = w ∨ s = x)
+    (hsT' : s = u' ∨ s = v' ∨ s = w' ∨ s = x') :
+    ¬ (y = u' ∨ y = v' ∨ y = w' ∨ y = x') := by
+  intro hyT'
+  have hasymE : ∀ {p q}, E p q → ¬ E q p := fun e => isQFree_asym (by decide) hfE e
+  have hkill_st : ∀ {t : Fin n}, E s t → E t y → False := fun {t} hst hty => by
+    have hsy : E s y := by rcases hsT with rfl | rfl | rfl | rfl <;> assumption
+    have ht_not : ¬ (t = u' ∨ t = v' ∨ t = w' ∨ t = x') := fun htT' =>
+      tc_has_no_tt hfE htc' hsT' htT' hyT' hst hty hsy
+    have htt_t : FormsTTWithTC E u' v' w' x' t :=
+      formsTTWithTC_of_edge hfE htc' hsT' hyT' hsy (Or.inr (Or.inl ⟨hst, hty⟩))
+    rcases tc_tt_uniform_of_prime hfE hcE hniE hnoE hprE htc'
+        (fun e => ht_not (Or.inl e)) (fun e => ht_not (Or.inr (Or.inl e)))
+        (fun e => ht_not (Or.inr (Or.inr (Or.inl e)))) (fun e => ht_not (Or.inr (Or.inr (Or.inr e))))
+        htt_t with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
+    · have hts : E t s := by rcases hsT' with rfl | rfl | rfl | rfl <;> assumption
+      exact hasymE hst hts
+    · have hyt : E y t := by rcases hyT' with rfl | rfl | rfl | rfl <;> assumption
+      exact hasymE hty hyt
+  rcases hsT with rfl | rfl | rfl | rfl
+  · exact hkill_st htc.1 hvy
+  · exact hkill_st htc.2.1 hwy
+  · exact hkill_st htc.2.2.1 hxy
+  · -- `s = x`: `w` dominates `T'`!
+    have hdom : ∀ {r : Fin n}, E r s → E r y → (E r u' ∧ E r v' ∧ E r w' ∧ E r x') := fun {r} hrs hry => by
+      have hr_not : ¬ (r = u' ∨ r = v' ∨ r = w' ∨ r = x') := fun hrT' =>
+        tc_has_no_tt hfE htc' hrT' hsT' hyT' hrs hxy hry
+      have htt_r : FormsTTWithTC E u' v' w' x' r :=
+        formsTTWithTC_of_edge hfE htc' hsT' hyT' hxy (Or.inl ⟨hrs, hry⟩)
+      rcases tc_tt_uniform_of_prime hfE hcE hniE hnoE hprE htc'
+          (fun e => hr_not (Or.inl e)) (fun e => hr_not (Or.inr (Or.inl e)))
+          (fun e => hr_not (Or.inr (Or.inr (Or.inl e)))) (fun e => hr_not (Or.inr (Or.inr (Or.inr e))))
+          htt_r with h1 | ⟨h1, h2, h3, h4⟩
+      · exact h1
+      · exfalso
+        have hsr : E s r := by rcases hsT' with rfl | rfl | rfl | rfl <;> assumption
+        exact hasymE hrs hsr
+    have ⟨hwu', hwv', hww', hwx'⟩ := hdom htc.2.2.1 hwy
+    have hv_not : ¬ (v = u' ∨ v = v' ∨ v = w' ∨ v = x') := fun hvT' => by
+      have hwv : E w v := by rcases hvT' with rfl | rfl | rfl | rfl <;> assumption
+      exact hasymE htc.2.1 hwv
+    have hvu' : v ≠ u' := fun e => hv_not (Or.inl e)
+    have hvv' : v ≠ v' := fun e => hv_not (Or.inr (Or.inl e))
+    have hvw' : v ≠ w' := fun e => hv_not (Or.inr (Or.inr (Or.inl e)))
+    have hvx' : v ≠ x' := fun e => hv_not (Or.inr (Or.inr (Or.inr e)))
+    have hvw_ne : v ≠ w := fun e => isQFree_irrefl (by decide) hfE v (e ▸ htc.2.1)
+    have hv_nott : ¬ FormsTTWithTC E u' v' w' x' v := fun htt_v => by
+      rcases tc_tt_uniform_of_prime hfE hcE hniE hnoE hprE htc' hvu' hvv' hvw' hvx' htt_v with
+        ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
+      · have hvs : E v s := by rcases hsT' with rfl | rfl | rfl | rfl <;> assumption
+        exact htc.2.2.2.2.2.2.1 hvs
+      · have hyv : E y v := by rcases hyT' with rfl | rfl | rfl | rfl <;> assumption
+        exact hasymE hvy hyv
+    have hv_not0 : ¬ (NonAdj E v u' ∧ NonAdj E v v' ∧ NonAdj E v w' ∧ NonAdj E v x') := fun h0 => by
+      rcases hyT' with rfl | rfl | rfl | rfl
+      · exact h0.1.2.1 hvy
+      · exact h0.2.1.2.1 hvy
+      · exact h0.2.2.1.2.1 hvy
+      · exact h0.2.2.2.2.1 hvy
+    have hwv := tc_link1_propagate_rev hfE hcE hniE hnoE htc' hwu' hwv' hww' hwx'
+      hvu' hvv' hvw' hvx' hvw_ne hv_nott hv_not0
+    exact hasymE htc.2.1 hwv
+
+private lemma tc_dom_propagate_overlap {n : ℕ} (E : Fin n → Fin n → Prop) [DecidableRel E]
+    (hfE : IsQFree E 3) (hcE : ShortReturnComplete E 3)
+    (hniE : ¬ HasInducedInPendant E) (hnoE : ¬ HasInducedOutPendant E)
+    (hprE : ∀ M : Finset (Fin n), 2 ≤ M.card → M.card < n →
+      ¬ (∀ z : Fin n, z ∉ M →
+          (∀ a ∈ M, ∀ b ∈ M, E z a ↔ E z b) ∧
+          (∀ a ∈ M, ∀ b ∈ M, E a z ↔ E b z)))
+    {u v w x u' v' w' x' y s : Fin n}
+    (htc : IsTC E u v w x) (htc' : IsTC E u' v' w' x')
+    (huy : E u y) (hvy : E v y) (hwy : E w y) (hxy : E x y)
+    (hsT : s = u ∨ s = v ∨ s = w ∨ s = x)
+    (hsT' : s = u' ∨ s = v' ∨ s = w' ∨ s = x') :
+    E u' y ∧ E v' y ∧ E w' y ∧ E x' y := by
+  have hy_not := tc_dom_not_mem_overlap E hfE hcE hniE hnoE hprE htc htc' huy hvy hwy hxy hsT hsT'
+  have hsy : E s y := by rcases hsT with rfl | rfl | rfl | rfl <;> assumption
+  have hex_nbr : ∃ t : Fin n, (t = u' ∨ t = v' ∨ t = w' ∨ t = x') ∧ (E s t ∨ E t s) := by
+    rcases hsT' with rfl | rfl | rfl | rfl
+    · exact ⟨v', Or.inr (Or.inl rfl), Or.inl htc'.1⟩
+    · exact ⟨u', Or.inl rfl, Or.inr htc'.1⟩
+    · exact ⟨v', Or.inr (Or.inl rfl), Or.inr htc'.2.1⟩
+    · exact ⟨w', Or.inr (Or.inr (Or.inl rfl)), Or.inr htc'.2.2.1⟩
+  obtain ⟨t, htT', hst_adj⟩ := hex_nbr
+  have hty : E t y := by
+    by_cases htT : t = u ∨ t = v ∨ t = w ∨ t = x
+    · rcases htT with rfl | rfl | rfl | rfl <;> assumption
+    · have htu : t ≠ u := fun e => htT (Or.inl e)
+      have htv : t ≠ v := fun e => htT (Or.inr (Or.inl e))
+      have htw : t ≠ w := fun e => htT (Or.inr (Or.inr (Or.inl e)))
+      have htx : t ≠ x := fun e => htT (Or.inr (Or.inr (Or.inr e)))
+      have hty_ne : t ≠ y := fun e => hy_not (e ▸ htT')
+      have ht_nott : ¬ FormsTTWithTC E u v w x t := fun htt_t => by
+        rcases tc_tt_uniform_of_prime hfE hcE hniE hnoE hprE htc htu htv htw htx htt_t with
+          ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
+        · have hprE_r : ∀ M : Finset (Fin n), 2 ≤ M.card → M.card < n →
+              ¬ (∀ z : Fin n, z ∉ M →
+                  (∀ a ∈ M, ∀ b ∈ M, revAdj E z a ↔ revAdj E z b) ∧
+                  (∀ a ∈ M, ∀ b ∈ M, revAdj E a z ↔ revAdj E b z)) := fun M h2 hlt hmod =>
+            hprE M h2 hlt fun z hz => ⟨(hmod z hz).2, (hmod z hz).1⟩
+          have hrev4 : ∀ {p a b c d : Fin n}, p = a ∨ p = b ∨ p = c ∨ p = d →
+              p = d ∨ p = c ∨ p = b ∨ p = a := fun h => by
+            rcases h with rfl | rfl | rfl | rfl
+            · exact Or.inr (Or.inr (Or.inr rfl))
+            · exact Or.inr (Or.inr (Or.inl rfl))
+            · exact Or.inr (Or.inl rfl)
+            · exact Or.inl rfl
+          exact tc_dom_not_mem_overlap (revAdj E) (isQFree_revAdj hfE) (shortReturnComplete_revAdj hcE)
+            (not_inPend_revAdj hnoE) (not_outPend_revAdj hniE) hprE_r
+            (isTC_revAdj htc) (isTC_revAdj htc') h4 h3 h2 h1
+            (hrev4 hsT) (hrev4 hsT') (hrev4 htT')
+        · exact tc_dom_not_mem_overlap E hfE hcE hniE hnoE hprE htc htc' h1 h2 h3 h4 hsT hsT' htT'
+      have ht_not0 : ¬ (NonAdj E t u ∧ NonAdj E t v ∧ NonAdj E t w ∧ NonAdj E t x) := fun h0 => by
+        rcases hsT with rfl | rfl | rfl | rfl <;> rcases hst_adj with h | h
+        · exact h0.1.2.2 h
+        · exact h0.1.2.1 h
+        · exact h0.2.1.2.2 h
+        · exact h0.2.1.2.1 h
+        · exact h0.2.2.1.2.2 h
+        · exact h0.2.2.1.2.1 h
+        · exact h0.2.2.2.2.2 h
+        · exact h0.2.2.2.2.1 h
+      exact tc_link1_propagate hfE hcE hniE hnoE htc huy hvy hwy hxy htu htv htw htx hty_ne ht_nott ht_not0
+  have htt_y : FormsTTWithTC E u' v' w' x' y := by
+    rcases hst_adj with hst | hts
+    · exact formsTTWithTC_of_edge hfE htc' hsT' htT' hst (Or.inr (Or.inr ⟨hsy, hty⟩))
+    · exact formsTTWithTC_of_edge hfE htc' htT' hsT' hts (Or.inr (Or.inr ⟨hty, hsy⟩))
+  rcases tc_tt_uniform_of_prime hfE hcE hniE hnoE hprE htc'
+      (fun e => hy_not (Or.inl e)) (fun e => hy_not (Or.inr (Or.inl e)))
+      (fun e => hy_not (Or.inr (Or.inr (Or.inl e)))) (fun e => hy_not (Or.inr (Or.inr (Or.inr e))))
+      htt_y with ⟨h1, h2, h3, h4⟩ | h2
+  · exfalso
+    have hasymE : ∀ {p q}, E p q → ¬ E q p := fun e => isQFree_asym (by decide) hfE e
+    have hys : E y s := by rcases hsT' with rfl | rfl | rfl | rfl <;> assumption
+    exact hasymE hsy hys
+  · exact h2
+
+/-- **Prime Modular Dichotomy of Maximal 3-Free `¬{InPend, OutPend}` Digraphs:**
+    Every finite prime maximal 3-free `¬{InPend, OutPend}` digraph avoids EITHER `Twisted Circle`
+    OR transitive triangles! -/
+theorem prime_dichotomy_not_pendants {n : ℕ} {D : Fin n → Fin n → Prop} [DecidableRel D]
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D)
+    (hprime : ∀ M : Finset (Fin n), 2 ≤ M.card → M.card < n →
+      ¬ (∀ z : Fin n, z ∉ M →
+          (∀ a ∈ M, ∀ b ∈ M, D z a ↔ D z b) ∧
+          (∀ a ∈ M, ∀ b ∈ M, D a z ↔ D b z))) :
+    ¬ HasInducedTwistedCircle D ∨ (∀ a b c : Fin n, ¬ (D a b ∧ D b c ∧ D a c)) := by
+  classical
+  by_contra hboth
+  push Not at hboth
+  rcases hboth with ⟨⟨u0, v0, w0, x0, huv0, hvw0, hux0, hwx0, huw0, hvx0⟩, ⟨ta, tb, tc, htab, htbc, htac⟩⟩
+  have htc0 : IsTC D u0 v0 w0 x0 := ⟨huv0, hvw0, hwx0, hux0, huw0, hvx0⟩
+  have hirr : ∀ p, ¬ D p p := isQFree_irrefl (by decide) hfree
+  have hasym : ∀ {p q}, D p q → ¬ D q p := fun e => isQFree_asym (by decide) hfree e
+  -- Step 1: `TC`-connected component `K` of `u0` is a module of size `≥ 4`, hence `K = univ`!
+  let K : Finset (Fin n) := Finset.univ.filter (fun z => Relation.ReflTransGen (TCRel D) u0 z)
+  have hu0K : u0 ∈ K := Finset.mem_filter.mpr ⟨Finset.mem_univ u0, Relation.ReflTransGen.refl⟩
+  have hv0K : v0 ∈ K := Finset.mem_filter.mpr ⟨Finset.mem_univ v0,
+    Relation.ReflTransGen.single ⟨u0, v0, w0, x0, htc0, Or.inl rfl, Or.inr (Or.inl rfl)⟩⟩
+  have hK2 : 2 ≤ K.card := by
+    have hne : u0 ≠ v0 := fun e => hirr u0 (e ▸ huv0)
+    calc 2 = ({u0, v0} : Finset (Fin n)).card := (Finset.card_pair hne).symm
+      _ ≤ K.card := Finset.card_le_card (by
+          intro a ha; simp only [Finset.mem_insert, Finset.mem_singleton] at ha
+          rcases ha with rfl | rfl <;> assumption)
+  have hK_univ : K = Finset.univ := by
+    by_contra hne_u
+    have hKlt : K.card < n := lt_of_le_of_ne
+      (by simpa using Finset.card_le_card (Finset.subset_univ K))
+      (fun h => hne_u (Finset.eq_univ_of_card K (by simpa using h)))
+    refine hprime K hK2 hKlt fun z hzK => ?_
+    -- Show `z` is uniform on every `TCRel`-step inside `K`!
+    have hstep_unif : ∀ {p q : Fin n}, p ∈ K → TCRel D p q → (D z p ↔ D z q) ∧ (D p z ↔ D q z) := by
+      intro p q hpK ⟨u, v, w, x, htc, hp, hq⟩
+      have h_inK : ∀ s, (s = u ∨ s = v ∨ s = w ∨ s = x) → s ∈ K := fun s hs =>
+        Finset.mem_filter.mpr ⟨Finset.mem_univ s,
+          Relation.ReflTransGen.tail (Finset.mem_filter.mp hpK).2 ⟨u, v, w, x, htc, hp, hs⟩⟩
+      have hzu : z ≠ u := fun e => hzK (e ▸ h_inK u (Or.inl rfl))
+      have hzv : z ≠ v := fun e => hzK (e ▸ h_inK v (Or.inr (Or.inl rfl)))
+      have hzw : z ≠ w := fun e => hzK (e ▸ h_inK w (Or.inr (Or.inr (Or.inl rfl))))
+      have hzx : z ≠ x := fun e => hzK (e ▸ h_inK x (Or.inr (Or.inr (Or.inr rfl))))
+      have hall_unif : (D z u ∧ D z v ∧ D z w ∧ D z x) ∨ (D u z ∧ D v z ∧ D w z ∧ D x z) ∨
+          (NonAdj D z u ∧ NonAdj D z v ∧ NonAdj D z w ∧ NonAdj D z x) := by
+        by_cases htt : FormsTTWithTC D u v w x z
+        · rcases tc_tt_uniform_of_prime hfree hcomp hnoIn hnoOut hprime htc hzu hzv hzw hzx htt with h1 | h2
+          · exact Or.inl h1
+          · exact Or.inr (Or.inl h2)
+        · by_cases hall0 : NonAdj D z u ∧ NonAdj D z v ∧ NonAdj D z w ∧ NonAdj D z x
+          · exact Or.inr (Or.inr hall0)
+          · exfalso
+            rcases tc_splitter_oneHop hfree hcomp hnoIn hnoOut htc hzu hzv hzw hzx htt hall0 with h | h | h | h
+            · exact hzK (Finset.mem_filter.mpr ⟨Finset.mem_univ z,
+                Relation.ReflTransGen.tail (Finset.mem_filter.mp (h_inK u (Or.inl rfl))).2 h⟩)
+            · exact hzK (Finset.mem_filter.mpr ⟨Finset.mem_univ z,
+                Relation.ReflTransGen.tail (Finset.mem_filter.mp (h_inK v (Or.inr (Or.inl rfl)))).2 h⟩)
+            · exact hzK (Finset.mem_filter.mpr ⟨Finset.mem_univ z,
+                Relation.ReflTransGen.tail (Finset.mem_filter.mp (h_inK w (Or.inr (Or.inr (Or.inl rfl))))).2 h⟩)
+            · exact hzK (Finset.mem_filter.mpr ⟨Finset.mem_univ z,
+                Relation.ReflTransGen.tail (Finset.mem_filter.mp (h_inK x (Or.inr (Or.inr (Or.inr rfl))))).2 h⟩)
+      have hmk_out : ∀ {a b : Fin n}, D z a → D z b → (D z a ↔ D z b) ∧ (D a z ↔ D b z) :=
+        fun ha hb => ⟨⟨fun _ => hb, fun _ => ha⟩, ⟨fun h => absurd h (hasym ha), fun h => absurd h (hasym hb)⟩⟩
+      have hmk_in : ∀ {a b : Fin n}, D a z → D b z → (D z a ↔ D z b) ∧ (D a z ↔ D b z) :=
+        fun ha hb => ⟨⟨fun h => absurd h (hasym ha), fun h => absurd h (hasym hb)⟩, ⟨fun _ => hb, fun _ => ha⟩⟩
+      have hmk_na : ∀ {a b : Fin n}, NonAdj D z a → NonAdj D z b → (D z a ↔ D z b) ∧ (D a z ↔ D b z) :=
+        fun ha hb => ⟨⟨fun h => absurd h ha.2.1, fun h => absurd h hb.2.1⟩,
+          ⟨fun h => absurd h ha.2.2, fun h => absurd h hb.2.2⟩⟩
+      rcases hall_unif with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
+      · have hp1 : D z p := by rcases hp with rfl | rfl | rfl | rfl <;> assumption
+        have hq1 : D z q := by rcases hq with rfl | rfl | rfl | rfl <;> assumption
+        exact hmk_out hp1 hq1
+      · have hp1 : D p z := by rcases hp with rfl | rfl | rfl | rfl <;> assumption
+        have hq1 : D q z := by rcases hq with rfl | rfl | rfl | rfl <;> assumption
+        exact hmk_in hp1 hq1
+      · have hp1 : NonAdj D z p := by rcases hp with rfl | rfl | rfl | rfl <;> assumption
+        have hq1 : NonAdj D z q := by rcases hq with rfl | rfl | rfl | rfl <;> assumption
+        exact hmk_na hp1 hq1
+    have hreach_eq : ∀ a : Fin n, Relation.ReflTransGen (TCRel D) u0 a →
+        (D z u0 ↔ D z a) ∧ (D u0 z ↔ D a z) := by
+      intro a hr
+      induction hr with
+      | refl => exact ⟨Iff.rfl, Iff.rfl⟩
+      | @tail p q hrp hpq ih =>
+        have hs := hstep_unif (Finset.mem_filter.mpr ⟨Finset.mem_univ p, hrp⟩) hpq
+        exact ⟨ih.1.trans hs.1, ih.2.trans hs.2⟩
+    constructor
+    · intro a ha b hb
+      exact (hreach_eq a (Finset.mem_filter.mp ha).2).1.symm.trans
+        (hreach_eq b (Finset.mem_filter.mp hb).2).1
+    · intro a ha b hb
+      exact (hreach_eq a (Finset.mem_filter.mp ha).2).2.symm.trans
+        (hreach_eq b (Finset.mem_filter.mp hb).2).2
+  -- Step 2: Since `tb ∈ K = univ`, `tb` lies in some `TC` `T_b`, so some `y` satisfies `T_b → y` or `y → T_b`!
+  have htb_tc : ∃ u v w x : Fin n, IsTC D u v w x ∧ (tb = u ∨ tb = v ∨ tb = w ∨ tb = x) := by
+    have htbK : tb ∈ K := hK_univ ▸ Finset.mem_univ tb
+    have hr := (Finset.mem_filter.mp htbK).2
+    cases hr with
+    | refl => exact ⟨u0, v0, w0, x0, htc0, Or.inl rfl⟩
+    | tail _ hstep =>
+      rcases hstep with ⟨u, v, w, x, htc, _, hb⟩
+      exact ⟨u, v, w, x, htc, hb⟩
+  obtain ⟨ub, vb, wb, xb, htc_b, htb_mem⟩ := htb_tc
+  -- Find a vertex `y ∉ T_b` forming a `TT` with `T_b`:
+  have hex_y : ∃ y : Fin n, (D ub y ∧ D vb y ∧ D wb y ∧ D xb y) ∨ (D y ub ∧ D y vb ∧ D y wb ∧ D y xb) := by
+    have hex_t : ∃ t : Fin n, (t = ub ∨ t = vb ∨ t = wb ∨ t = xb) ∧ (D tb t ∨ D t tb) := by
+      rcases htb_mem with rfl | rfl | rfl | rfl
+      · exact ⟨vb, Or.inr (Or.inl rfl), Or.inl htc_b.1⟩
+      · exact ⟨ub, Or.inl rfl, Or.inr htc_b.1⟩
+      · exact ⟨vb, Or.inr (Or.inl rfl), Or.inr htc_b.2.1⟩
+      · exact ⟨wb, Or.inr (Or.inr (Or.inl rfl)), Or.inr htc_b.2.2.1⟩
+    obtain ⟨t, ht_mem, hbt_adj⟩ := hex_t
+    have hfrom_tri : ∀ {p q y : Fin n},
+        (p = ub ∨ p = vb ∨ p = wb ∨ p = xb) → (q = ub ∨ q = vb ∨ q = wb ∨ q = xb) →
+        ¬ (y = ub ∨ y = vb ∨ y = wb ∨ y = xb) →
+        ((D y p ∧ D p q ∧ D y q) ∨ (D p y ∧ D y q ∧ D p q) ∨ (D p q ∧ D q y ∧ D p y)) →
+        ∃ y' : Fin n, (D ub y' ∧ D vb y' ∧ D wb y' ∧ D xb y') ∨ (D y' ub ∧ D y' vb ∧ D y' wb ∧ D y' xb) := by
+      intro p q y hp hq hy_not htri
+      have htt_y : FormsTTWithTC D ub vb wb xb y := by
+        rcases htri with ⟨h1, h2, h3⟩ | ⟨h1, h2, h3⟩ | ⟨h1, h2, h3⟩
+        · exact formsTTWithTC_of_edge hfree htc_b hp hq h2 (Or.inl ⟨h1, h3⟩)
+        · exact formsTTWithTC_of_edge hfree htc_b hp hq h3 (Or.inr (Or.inl ⟨h1, h2⟩))
+        · exact formsTTWithTC_of_edge hfree htc_b hp hq h1 (Or.inr (Or.inr ⟨h3, h2⟩))
+      rcases tc_tt_uniform_of_prime hfree hcomp hnoIn hnoOut hprime htc_b
+          (fun e => hy_not (Or.inl e)) (fun e => hy_not (Or.inr (Or.inl e)))
+          (fun e => hy_not (Or.inr (Or.inr (Or.inl e)))) (fun e => hy_not (Or.inr (Or.inr (Or.inr e))))
+          htt_y with h1 | h2
+      · exact ⟨y, Or.inr h1⟩
+      · exact ⟨y, Or.inl h2⟩
+    by_cases ha_in : ta = ub ∨ ta = vb ∨ ta = wb ∨ ta = xb
+    · have hc_not : ¬ (tc = ub ∨ tc = vb ∨ tc = wb ∨ tc = xb) := fun hc_in =>
+        tc_has_no_tt hfree htc_b ha_in htb_mem hc_in htab htbc htac
+      exact hfrom_tri ha_in htb_mem hc_not (Or.inr (Or.inr ⟨htab, htbc, htac⟩))
+    · by_cases hc_in : tc = ub ∨ tc = vb ∨ tc = wb ∨ tc = xb
+      · exact hfrom_tri htb_mem hc_in ha_in (Or.inl ⟨htab, htbc, htac⟩)
+      · -- Neither `ta` nor `tc` is in `T_b`; by `¬InPend`/`¬OutPend(ta, tb, tc, t)`, `t` is adj to `ta` or `tc`!
+        have hta_ne : t ≠ ta := fun e => ha_in (e ▸ ht_mem)
+        have htc_ne : t ≠ tc := fun e => hc_in (e ▸ ht_mem)
+        by_cases h1 : D t ta
+        · rcases hbt_adj with hbt | htb
+          · exact absurd (hfree 3 (by decide) le_rfl ta ⟨tb, htab, ⟨t, hbt, ⟨ta, h1, rfl⟩⟩⟩) id
+          · exact hfrom_tri ht_mem htb_mem ha_in (Or.inr (Or.inl ⟨h1, htab, htb⟩))
+        · by_cases h2 : D ta t
+          · rcases hbt_adj with hbt | htb
+            · exact hfrom_tri htb_mem ht_mem ha_in (Or.inl ⟨htab, hbt, h2⟩)
+            · exact hfrom_tri ht_mem htb_mem ha_in (Or.inl ⟨h2, htb, htab⟩)
+          · by_cases h3 : D t tc
+            · rcases hbt_adj with hbt | htb
+              · exact hfrom_tri htb_mem ht_mem hc_in (Or.inr (Or.inr ⟨hbt, h3, htbc⟩))
+              · exact hfrom_tri ht_mem htb_mem hc_in (Or.inr (Or.inr ⟨htb, htbc, h3⟩))
+            · by_cases h4 : D tc t
+              · rcases hbt_adj with hbt | htb
+                · exact hfrom_tri htb_mem ht_mem hc_in (Or.inr (Or.inl ⟨htbc, h4, hbt⟩))
+                · exact absurd (hfree 3 (by decide) le_rfl tb ⟨tc, htbc, ⟨t, h4, ⟨tb, htb, rfl⟩⟩⟩) id
+              · exfalso
+                rcases hbt_adj with hbt | htb
+                · exact hnoOut ⟨ta, tb, tc, t, htab, htbc, htac, hbt, ⟨hta_ne, h1, h2⟩, ⟨htc_ne, h3, h4⟩⟩
+                · exact hnoIn ⟨ta, tb, tc, t, htab, htbc, htac, htb, ⟨hta_ne, h1, h2⟩, ⟨htc_ne, h3, h4⟩⟩
+  -- Step 4: Propagate `T_b → y` (or `y → T_b` in `revAdj`) across ALL of `K = univ` to get `y → y`!
+  have hcontra_dir : ∀ (E : Fin n → Fin n → Prop) [DecidableRel E],
+      IsQFree E 3 → ShortReturnComplete E 3 →
+      ¬ HasInducedInPendant E → ¬ HasInducedOutPendant E →
+      (∀ M : Finset (Fin n), 2 ≤ M.card → M.card < n →
+        ¬ (∀ z : Fin n, z ∉ M →
+            (∀ a ∈ M, ∀ b ∈ M, E z a ↔ E z b) ∧
+            (∀ a ∈ M, ∀ b ∈ M, E a z ↔ E b z))) →
+      ∀ (u1 v1 w1 x1 y : Fin n),
+        IsTC E u1 v1 w1 x1 → E u1 y → E v1 y → E w1 y → E x1 y →
+        (∀ z : Fin n, Relation.ReflTransGen (TCRel E) u1 z) → False := by
+    intro E _ hfE hcE hniE hnoE hprE u1 v1 w1 x1 y htc1 hu1y hv1y hw1y hx1y hallE
+    have hdom_all : ∀ z : Fin n, Relation.ReflTransGen (TCRel E) u1 z →
+        ∃ u' v' w' x' : Fin n, IsTC E u' v' w' x' ∧
+          (z = u' ∨ z = v' ∨ z = w' ∨ z = x') ∧ E u' y ∧ E v' y ∧ E w' y ∧ E x' y := by
+      intro z hrz
+      induction hrz with
+      | refl => exact ⟨u1, v1, w1, x1, htc1, Or.inl rfl, hu1y, hv1y, hw1y, hx1y⟩
+      | @tail p q _ hpq ih =>
+        rcases ih with ⟨ua, va, wa, xa, htca, hpA, h1, h2, h3, h4⟩
+        rcases hpq with ⟨u', v', w', x', htc', hp', hq'⟩
+        have ⟨h1', h2', h3', h4'⟩ := tc_dom_propagate_overlap E hfE hcE hniE hnoE hprE htca htc' h1 h2 h3 h4 hpA hp'
+        exact ⟨u', v', w', x', htc', hq', h1', h2', h3', h4'⟩
+    obtain ⟨u', v', w', x', _, hy_mem, h1, h2, h3, h4⟩ := hdom_all y (hallE y)
+    have hyy : E y y := by rcases hy_mem with rfl | rfl | rfl | rfl <;> assumption
+    exact isQFree_irrefl (by decide) hfE y hyy
+  have hall_from_ub : ∀ z : Fin n, Relation.ReflTransGen (TCRel D) ub z := fun z => by
+    have hu0_ub : Relation.ReflTransGen (TCRel D) u0 ub := (Finset.mem_filter.mp (hK_univ ▸ Finset.mem_univ ub)).2
+    have hsym_rtg : ∀ {a b : Fin n}, Relation.ReflTransGen (TCRel D) a b →
+        Relation.ReflTransGen (TCRel D) b a := by
+      intro a b hr
+      induction hr with
+      | refl => exact Relation.ReflTransGen.refl
+      | @tail p q _ hpq ih =>
+        rcases hpq with ⟨u, v, w, x, htc, hp, hq⟩
+        exact Relation.ReflTransGen.head ⟨u, v, w, x, htc, hq, hp⟩ ih
+    exact (hsym_rtg hu0_ub).trans (Finset.mem_filter.mp (hK_univ ▸ Finset.mem_univ z)).2
+  rcases hex_y with ⟨y, ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩⟩
+  · exact hcontra_dir D hfree hcomp hnoIn hnoOut hprime ub vb wb xb y htc_b h1 h2 h3 h4 hall_from_ub
+  · have hpr_r : ∀ M : Finset (Fin n), 2 ≤ M.card → M.card < n →
+        ¬ (∀ z : Fin n, z ∉ M →
+            (∀ a ∈ M, ∀ b ∈ M, revAdj D z a ↔ revAdj D z b) ∧
+            (∀ a ∈ M, ∀ b ∈ M, revAdj D a z ↔ revAdj D b z)) := fun M h2 hlt hmod =>
+      hprime M h2 hlt fun z hz => ⟨(hmod z hz).2, (hmod z hz).1⟩
+    have hall_r : ∀ z : Fin n, Relation.ReflTransGen (TCRel (revAdj D)) xb z := fun z => by
+      have hxb_ub : TCRel D xb ub := ⟨ub, vb, wb, xb, htc_b, Or.inr (Or.inr (Or.inr rfl)), Or.inl rfl⟩
+      have hreach := (Relation.ReflTransGen.single hxb_ub).trans (hall_from_ub z)
+      have hrev4 : ∀ {p a b c d : Fin n}, p = a ∨ p = b ∨ p = c ∨ p = d →
+          p = d ∨ p = c ∨ p = b ∨ p = a := fun h => by
+        rcases h with rfl | rfl | rfl | rfl
+        · exact Or.inr (Or.inr (Or.inr rfl))
+        · exact Or.inr (Or.inr (Or.inl rfl))
+        · exact Or.inr (Or.inl rfl)
+        · exact Or.inl rfl
+      induction hreach with
+      | refl => exact Relation.ReflTransGen.refl
+      | @tail p q _ hpq ih =>
+        rcases hpq with ⟨u, v, w, x, htc, ha, hb⟩
+        exact Relation.ReflTransGen.tail ih ⟨x, w, v, u, isTC_revAdj htc, hrev4 ha, hrev4 hb⟩
+    exact hcontra_dir (revAdj D) (isQFree_revAdj hfree) (shortReturnComplete_revAdj hcomp)
+      (not_inPend_revAdj hnoOut) (not_outPend_revAdj hnoIn) hpr_r
+      xb wb vb ub y (isTC_revAdj htc_b) h4 h3 h2 h1 hall_r
+
+/-- **Upgraded `LeastSharpWeightedCH3` Anatomy (`TC` AND `InPend ∨ OutPend`):**
+    Every `LeastSharpWeightedCH3 n` MUST contain an induced `In-Pendant` or `Out-Pendant`
+    (in addition to an induced `Twisted Circle`, directed 4-cycle, and transitive triangle!). -/
+theorem LeastSharpWeightedCH3.exists_pendant {n : ℕ} (O : LeastSharpWeightedCH3 n) :
+    HasInducedInPendant O.adj ∨ HasInducedOutPendant O.adj := by
+  by_contra hno
+  push Not at hno
+  rcases prime_dichotomy_not_pendants O.hfree O.hcomplete hno.1 hno.2
+      (fun M hM2 hMlt hmod => O.no_nontrivial_module M hM2 hMlt hmod) with hnoTC | hnoTT
+  · exact hnoTC O.exists_tc
+  · obtain ⟨a, b, c, h1, h2, h3⟩ := O.exists_transitiveTriangle
+    exact hnoTT a b c ⟨h1, h2, h3⟩
+
+/-- **2-Subgraph Razborov WITHOUT `¬TC` (Sharp Real-Weighted `CH(3)`):**
+    Every finite maximal 3-free digraph avoiding BOTH `In-Pendant` and `Out-Pendant` (allowing
+    arbitrary `Twisted Circle`s!) satisfies `∃ v, 3 * outLoad D w v + w v ≤ ∑ u, w u` for EVERY
+    nonnegative weight `w : Fin n → ℝ`! -/
+theorem sharpWeighted_ch3_of_shortReturnComplete_not_pendants :
+    ∀ n : ℕ, 0 < n → ∀ (D : Fin n → Fin n → Prop) [DecidableRel D],
+      IsQFree D 3 → ShortReturnComplete D 3 →
+      ¬ HasInducedInPendant D → ¬ HasInducedOutPendant D →
+      ∀ (w : Fin n → ℝ), (∀ v, 0 ≤ w v) →
+        ∃ v : Fin n, 3 * outLoad D w v + w v ≤ ∑ u : Fin n, w u := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    intro hn D _ hfree hcomp hnoIn hnoOut w hw
+    by_cases hmod_ex : ∃ M : Finset (Fin n), 2 ≤ M.card ∧ M.card < n ∧
+        ∀ z : Fin n, z ∉ M →
+          (∀ a ∈ M, ∀ b ∈ M, D z a ↔ D z b) ∧
+          (∀ a ∈ M, ∀ b ∈ M, D a z ↔ D b z)
+    · -- Non-trivial module `M`: both `D[M]` and quotient `D / M` inherit `ShortReturnComplete ∧ ¬InPend ∧ ¬OutPend`!
+      obtain ⟨M, hM2, hMlt, hmod⟩ := hmod_ex
+      have hMpos : 0 < M.card := by omega
+      let eM : Fin M.card ≃ {x : Fin n // x ∈ M} :=
+        (Fintype.equivFinOfCardEq (Fintype.card_coe M)).symm
+      let EM : Fin M.card → Fin M.card → Prop := fun a b => D (eM a).1 (eM b).1
+      have hfEM : IsQFree EM 3 := by
+        simpa [EM] using isQFree_transport eM.symm (isQFree_subtype hfree (· ∈ M))
+      have hcEM : ShortReturnComplete EM 3 := by
+        intro a b
+        by_cases hab_eq : a = b
+        · subst hab_eq; exact Or.inr ⟨0, by decide, rfl⟩
+        · by_cases hba : D (eM b).1 (eM a).1
+          · exact Or.inl hba
+          · by_cases hab : D (eM a).1 (eM b).1
+            · exact Or.inr ⟨1, by decide, ⟨b, hab, rfl⟩⟩
+            · have hna : NonAdj D (eM a).1 (eM b).1 :=
+                ⟨fun h => hab_eq (eM.injective (Subtype.ext h)), hab, hba⟩
+              obtain ⟨c, hac, hcb⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hna
+              have hcM : c ∈ M := by
+                by_contra hc_not
+                have hca : D c (eM a).1 := ((hmod c hc_not).1 (eM b).1 (eM b).2 (eM a).1 (eM a).2).mp hcb
+                exact isQFree_asym (by decide) hfree hac hca
+              let c' := eM.symm ⟨c, hcM⟩
+              exact Or.inr ⟨2, by decide, ⟨c', by simpa [EM, c'] using hac,
+                ⟨b, by simpa [EM, c'] using hcb, rfl⟩⟩⟩
+      have hniEM : ¬ HasInducedInPendant EM := fun ⟨a, b, c, y, h1, h2, h3, h4, h5, h6⟩ =>
+        hnoIn ⟨(eM a).1, (eM b).1, (eM c).1, (eM y).1, h1, h2, h3, h4,
+          ⟨fun e => h5.1 (eM.injective (Subtype.ext e)), h5.2.1, h5.2.2⟩,
+          ⟨fun e => h6.1 (eM.injective (Subtype.ext e)), h6.2.1, h6.2.2⟩⟩
+      have hnoEM : ¬ HasInducedOutPendant EM := fun ⟨a, b, c, y, h1, h2, h3, h4, h5, h6⟩ =>
+        hnoOut ⟨(eM a).1, (eM b).1, (eM c).1, (eM y).1, h1, h2, h3, h4,
+          ⟨fun e => h5.1 (eM.injective (Subtype.ext e)), h5.2.1, h5.2.2⟩,
+          ⟨fun e => h6.1 (eM.injective (Subtype.ext e)), h6.2.1, h6.2.2⟩⟩
+      obtain ⟨a0_i, ha0_i⟩ := ih M.card hMlt hMpos EM hfEM hcEM hniEM hnoEM (fun a => w (eM a).1) (fun a => hw _)
+      let a0 : Fin n := (eM a0_i).1
+      have ha0M : a0 ∈ M := (eM a0_i).2
+      have hM_out : outLoad EM (fun a => w (eM a).1) a0_i = ∑ y ∈ outN D a0 ∩ M, w y := by
+        unfold outLoad
+        have hbij : ∑ b ∈ outN EM a0_i, w (eM b).1 =
+            ∑ y ∈ (outN EM a0_i).image (fun b => (eM b).1), w y := by
+          rw [Finset.sum_image (fun b1 _ b2 _ h => eM.injective (Subtype.ext h))]
+        rw [hbij]; congr 1; ext y
+        simp only [Finset.mem_image, Finset.mem_inter, mem_outN]
+        constructor
+        · rintro ⟨b, hab, rfl⟩; exact ⟨hab, (eM b).2⟩
+        · rintro ⟨hay, hyM⟩; exact ⟨eM.symm ⟨y, hyM⟩, by simpa [EM, a0] using hay, by simp⟩
+      have hM_sum : ∑ b : Fin M.card, w (eM b).1 = ∑ y ∈ M, w y := by
+        rw [← Finset.sum_attach M w]; exact Equiv.sum_comp eM (fun x : M => w x.1)
+      rw [hM_out, hM_sum] at ha0_i
+      let S : Finset (Fin n) := insert a0 (Finset.univ \ M)
+      have ha0_not : a0 ∉ Finset.univ \ M := by simp [ha0M]
+      have hScard : S.card = n - M.card + 1 := by
+        rw [Finset.card_insert_of_notMem ha0_not, Finset.card_sdiff_of_subset (Finset.subset_univ M),
+          Finset.card_univ, Fintype.card_fin]
+      have hSlt : S.card < n := by omega
+      have hSpos : 0 < S.card := by omega
+      let eS : Fin S.card ≃ {x : Fin n // x ∈ S} :=
+        (Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
+      let ES : Fin S.card → Fin S.card → Prop := fun a b => D (eS a).1 (eS b).1
+      have hfES : IsQFree ES 3 := by
+        simpa [ES] using isQFree_transport eS.symm (isQFree_subtype hfree (· ∈ S))
+      have hcES : ShortReturnComplete ES 3 := by
+        intro a b
+        by_cases hab_eq : a = b
+        · subst hab_eq; exact Or.inr ⟨0, by decide, rfl⟩
+        · by_cases hba : D (eS b).1 (eS a).1
+          · exact Or.inl hba
+          · by_cases hab : D (eS a).1 (eS b).1
+            · exact Or.inr ⟨1, by decide, ⟨b, hab, rfl⟩⟩
+            · have hna : NonAdj D (eS a).1 (eS b).1 :=
+                ⟨fun h => hab_eq (eS.injective (Subtype.ext h)), hab, hba⟩
+              obtain ⟨c, hac, hcb⟩ := exists_twoPath_of_shortReturnComplete_nonAdj hcomp hna
+              by_cases hcM : c ∈ M
+              · -- Replace `c ∈ M` by `a0 ∈ S`!
+                have ha_notM : (eS a).1 ∉ M := fun h => by
+                  have h1 : (eS a).1 = a0 := by
+                    have hm := (eS a).2; simp only [S, Finset.mem_insert, Finset.mem_sdiff,
+                      Finset.mem_univ, true_and] at hm
+                    exact hm.resolve_right (fun hn => hn h)
+                  have hb_notM : (eS b).1 ∉ M := fun hbM => by
+                    have h2 : (eS b).1 = a0 := by
+                      have hm := (eS b).2; simp only [S, Finset.mem_insert, Finset.mem_sdiff,
+                        Finset.mem_univ, true_and] at hm
+                      exact hm.resolve_right (fun hn => hn hbM)
+                    exact hab_eq (eS.injective (Subtype.ext (h1.trans h2.symm)))
+                  have hab' := ((hmod (eS b).1 hb_notM).2 c hcM (eS a).1 (h1 ▸ ha0M)).mp hcb
+                  exact hna.2.1 hab'
+                have hb_notM : (eS b).1 ∉ M := fun hbM => by
+                  have h2 : (eS b).1 = a0 := by
+                    have hm := (eS b).2; simp only [S, Finset.mem_insert, Finset.mem_sdiff,
+                      Finset.mem_univ, true_and] at hm
+                    exact hm.resolve_right (fun hn => hn hbM)
+                  have hab' := ((hmod (eS a).1 ha_notM).1 c hcM (eS b).1 (h2 ▸ ha0M)).mp hac
+                  exact hna.2.1 hab'
+                have haa0 : D (eS a).1 a0 := ((hmod (eS a).1 ha_notM).1 c hcM a0 ha0M).mp hac
+                have ha0b : D a0 (eS b).1 := ((hmod (eS b).1 hb_notM).2 c hcM a0 ha0M).mp hcb
+                let c' := eS.symm ⟨a0, Finset.mem_insert_self _ _⟩
+                exact Or.inr ⟨2, by decide, ⟨c', by simpa [ES, c'] using haa0,
+                  ⟨b, by simpa [ES, c'] using ha0b, rfl⟩⟩⟩
+              · let c' := eS.symm ⟨c, Finset.mem_insert_of_mem (Finset.mem_sdiff.mpr ⟨Finset.mem_univ c, hcM⟩)⟩
+                exact Or.inr ⟨2, by decide, ⟨c', by simpa [ES, c'] using hac,
+                  ⟨b, by simpa [ES, c'] using hcb, rfl⟩⟩⟩
+      have hniES : ¬ HasInducedInPendant ES := fun ⟨a, b, c, y, h1, h2, h3, h4, h5, h6⟩ =>
+        hnoIn ⟨(eS a).1, (eS b).1, (eS c).1, (eS y).1, h1, h2, h3, h4,
+          ⟨fun e => h5.1 (eS.injective (Subtype.ext e)), h5.2.1, h5.2.2⟩,
+          ⟨fun e => h6.1 (eS.injective (Subtype.ext e)), h6.2.1, h6.2.2⟩⟩
+      have hnoES : ¬ HasInducedOutPendant ES := fun ⟨a, b, c, y, h1, h2, h3, h4, h5, h6⟩ =>
+        hnoOut ⟨(eS a).1, (eS b).1, (eS c).1, (eS y).1, h1, h2, h3, h4,
+          ⟨fun e => h5.1 (eS.injective (Subtype.ext e)), h5.2.1, h5.2.2⟩,
+          ⟨fun e => h6.1 (eS.injective (Subtype.ext e)), h6.2.1, h6.2.2⟩⟩
+      let wS : Fin S.card → ℝ := fun a =>
+        if (eS a).1 = a0 then ∑ y ∈ M, w y else w (eS a).1
+      have hwS_nn : ∀ a : Fin S.card, 0 ≤ wS a := fun a => by
+        dsimp [wS]; split_ifs
+        · exact Finset.sum_nonneg fun y _ => hw y
+        · exact hw _
+      obtain ⟨b, hb⟩ := ih S.card hSlt hSpos ES hfES hcES hniES hnoES wS hwS_nn
+      have hsum_wS : ∑ a : Fin S.card, wS a = ∑ x : Fin n, w x := by
+        have h1 : ∑ a : Fin S.card, wS a = ∑ x ∈ S, (if x = a0 then ∑ y ∈ M, w y else w x) := by
+          rw [← Finset.sum_attach S (fun x => if x = a0 then ∑ y ∈ M, w y else w x)]
+          exact Equiv.sum_comp eS (fun x : S => if x.1 = a0 then ∑ y ∈ M, w y else w x.1)
+        rw [h1, Finset.sum_insert ha0_not, ite_eq_left_iff.mpr (fun h => absurd rfl h)]
+        have h2 : ∑ x ∈ Finset.univ \ M, (if x = a0 then ∑ y ∈ M, w y else w x) =
+            ∑ x ∈ Finset.univ \ M, w x :=
+          Finset.sum_congr rfl fun x hx => by
+            have hne : x ≠ a0 := fun h => ha0_not (h ▸ hx)
+            simp [hne]
+        rw [h2, ← Finset.sum_union (Finset.disjoint_sdiff), Finset.union_sdiff_of_subset (Finset.subset_univ M)]
+      rw [hsum_wS] at hb
+      have hout_eq : outLoad ES wS b =
+          ∑ x ∈ outN D (eS b).1 ∩ S, (if x = a0 then ∑ y ∈ M, w y else w x) := by
+        unfold outLoad
+        have hbij : ∑ a ∈ outN ES b, wS a =
+            ∑ x ∈ (outN ES b).image (fun a => (eS a).1), (if x = a0 then ∑ y ∈ M, w y else w x) := by
+          rw [Finset.sum_image (fun a1 _ a2 _ h => eS.injective (Subtype.ext h))]
+        rw [hbij]; congr 1; ext x
+        simp only [Finset.mem_image, Finset.mem_inter, mem_outN]
+        constructor
+        · rintro ⟨a, hab, rfl⟩; exact ⟨hab, (eS a).2⟩
+        · rintro ⟨hbx, hxS⟩; exact ⟨eS.symm ⟨x, hxS⟩, by simpa [ES] using hbx, by simp⟩
+      rw [hout_eq] at hb
+      by_cases hb0 : (eS b).1 = a0
+      · refine ⟨a0, ?_⟩
+        have hset : outN D a0 ∩ S = outN D a0 \ M := by
+          ext x; simp only [Finset.mem_inter, Finset.mem_sdiff, Finset.mem_insert, Finset.mem_univ,
+            true_and, S, mem_outN]
+          constructor
+          · rintro ⟨h1, rfl | h2⟩
+            · exact absurd h1 (isQFree_irrefl (by decide) hfree a0)
+            · exact ⟨h1, h2⟩
+          · rintro ⟨h1, h2⟩; exact ⟨h1, Or.inr h2⟩
+        have hsum_out :
+            (∑ x ∈ outN D a0 ∩ S, (if x = a0 then ∑ y ∈ M, w y else w x)) =
+            ∑ x ∈ outN D a0 \ M, w x := by
+          rw [hset]
+          exact Finset.sum_congr rfl fun x hx => by
+            have hne : x ≠ a0 := fun h => (Finset.mem_sdiff.mp hx).2 (h ▸ ha0M)
+            simp [hne]
+        rw [hb0, hsum_out] at hb
+        have hwSb : wS b = ∑ y ∈ M, w y := by dsimp [wS]; simp [hb0]
+        rw [hwSb] at hb
+        have hsplit : outLoad D w a0 =
+            (∑ x ∈ outN D a0 \ M, w x) + (∑ x ∈ outN D a0 ∩ M, w x) := by
+          unfold outLoad
+          rw [← Finset.sum_union (Finset.disjoint_sdiff_inter _ _), Finset.sdiff_union_inter]
+        dsimp [a0] at ha0_i hsplit hb
+        linarith
+      · refine ⟨(eS b).1, ?_⟩
+        have hb_notM : (eS b).1 ∉ M := by
+          have hmem := (eS b).2
+          simp only [S, Finset.mem_insert, Finset.mem_sdiff, Finset.mem_univ, true_and] at hmem
+          exact hmem.resolve_left hb0
+        have hwSb : wS b = w (eS b).1 := by dsimp [wS]; simp [hb0]
+        rw [hwSb] at hb
+        have hout_same :
+            (∑ x ∈ outN D (eS b).1 ∩ S, (if x = a0 then ∑ y ∈ M, w y else w x)) =
+            outLoad D w (eS b).1 := by
+          unfold outLoad
+          by_cases hba0 : D (eS b).1 a0
+          · have hM_sub : M ⊆ outN D (eS b).1 := fun y hy =>
+              mem_outN.mpr (((hmod (eS b).1 hb_notM).1 a0 ha0M y hy).mp hba0)
+            have ha0_mem : a0 ∈ outN D (eS b).1 ∩ S :=
+              Finset.mem_inter.mpr ⟨mem_outN.mpr hba0, Finset.mem_insert_self _ _⟩
+            have herase : (outN D (eS b).1 ∩ S).erase a0 = outN D (eS b).1 \ M := by
+              ext x; simp only [Finset.mem_erase, Finset.mem_inter, Finset.mem_sdiff, S,
+                Finset.mem_insert, Finset.mem_univ, true_and]
+              constructor
+              · rintro ⟨hne, h1, rfl | h2⟩
+                · exact absurd rfl hne
+                · exact ⟨h1, h2⟩
+              · rintro ⟨h1, h2⟩; exact ⟨fun h => h2 (h ▸ ha0M), h1, Or.inr h2⟩
+            rw [← Finset.add_sum_erase _ _ ha0_mem, ite_eq_left_iff.mpr (fun h => absurd rfl h), herase]
+            have hcongr : ∑ x ∈ outN D (eS b).1 \ M, (if x = a0 then ∑ y ∈ M, w y else w x) =
+                ∑ x ∈ outN D (eS b).1 \ M, w x :=
+              Finset.sum_congr rfl fun x hx => by
+                have hne : x ≠ a0 := fun h => (Finset.mem_sdiff.mp hx).2 (h ▸ ha0M)
+                simp [hne]
+            rw [hcongr, ← Finset.sum_union (Finset.disjoint_sdiff), Finset.union_sdiff_of_subset hM_sub]
+          · have hdisj_M : Disjoint (outN D (eS b).1) M := by
+              rw [Finset.disjoint_left]; intro y hyO hyM
+              exact hba0 (((hmod (eS b).1 hb_notM).1 a0 ha0M y hyM).mpr (mem_outN.mp hyO))
+            have hset : outN D (eS b).1 ∩ S = outN D (eS b).1 := by
+              ext x; simp only [Finset.mem_inter, S, Finset.mem_insert, Finset.mem_sdiff,
+                Finset.mem_univ, true_and]
+              constructor
+              · exact fun h => h.1
+              · intro hx; exact ⟨hx, Or.inr (Finset.disjoint_left.mp hdisj_M hx)⟩
+            rw [hset]
+            exact Finset.sum_congr rfl fun x hx => by
+              have hne : x ≠ a0 := fun h => hba0 (h ▸ mem_outN.mp hx)
+              simp [hne]
+        rw [hout_same] at hb
+        exact hb
+    · -- Prime case: `D` is `¬TC` OR `¬TT`!
+      have hprime : ∀ M : Finset (Fin n), 2 ≤ M.card → M.card < n →
+          ¬ (∀ z : Fin n, z ∉ M →
+              (∀ a ∈ M, ∀ b ∈ M, D z a ↔ D z b) ∧
+              (∀ a ∈ M, ∀ b ∈ M, D a z ↔ D b z)) := fun M h2 hlt hmod =>
+        hmod_ex ⟨M, h2, hlt, hmod⟩
+      rcases prime_dichotomy_not_pendants hfree hcomp hnoIn hnoOut hprime with hnoTC | hnoTT
+      · exact sharpWeighted_ch3_of_shortReturnComplete_not_tc hn hfree hcomp hnoTC hw
+      · -- `¬TT`: if some `w v = 0`, perturb or induct; even simpler: if `∃ v, w v = 0` check `n = 1` or drop `v`?
+        -- Actually `w_ε v = w v + ε > 0` for `ε > 0` gives `3*outLoad D w_ε v + w_ε v ≤ ∑ w_ε`, take `ε → 0`!
+        by_contra hall
+        push Not at hall
+        have hne : (Finset.univ : Finset (Fin n)).Nonempty := ⟨⟨0, hn⟩, Finset.mem_univ _⟩
+        let δ : ℝ := Finset.univ.inf' hne (fun v => 3 * outLoad D w v + w v - ∑ u, w u)
+        have hδ_pos : 0 < δ := (Finset.lt_inf'_iff hne).mpr fun v _ => sub_pos.mpr (hall v)
+        let ε : ℝ := δ / (2 * (n : ℝ))
+        have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn
+        have hε_pos : 0 < ε := div_pos hδ_pos (by linarith)
+        let w' : Fin n → ℝ := fun v => w v + ε
+        have hw'_pos : ∀ v, 0 < w' v := fun v => by dsimp [w']; linarith [hw v]
+        obtain ⟨v, hv⟩ := sharpWeighted_ch3_of_no_transitiveTriangle n hn D hfree hnoTT w' hw'_pos
+        have hout_ge : outLoad D w v ≤ outLoad D w' v :=
+          Finset.sum_le_sum fun u _ => by dsimp [w']; linarith
+        have hsum_w' : ∑ u : Fin n, w' u = (∑ u : Fin n, w u) + (n : ℝ) * ε := by
+          dsimp [w']; rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+        have hgap : δ ≤ 3 * outLoad D w v + w v - ∑ u, w u :=
+          Finset.inf'_le (fun x => 3 * outLoad D w x + w x - ∑ u, w u) (Finset.mem_univ v)
+        have hne_eps : (n : ℝ) * ε = δ / 2 := by dsimp [ε]; field_simp [hn_pos.ne']
+        dsimp [w'] at hv
+        linarith
+
+/-- **Unweighted `CH(3)` for Maximal 3-Free `¬{InPend, OutPend}` Digraphs (WITHOUT `¬TC`!):** -/
+theorem ch3_of_shortReturnComplete_not_pendants
+    (n : ℕ) (hn : 0 < n) (D : Fin n → Fin n → Prop) [DecidableRel D]
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoIn : ¬ HasInducedInPendant D) (hnoOut : ¬ HasInducedOutPendant D) :
+    ∃ v : Fin n, 3 * (outN D v).card < n := by
+  obtain ⟨v, hv⟩ := sharpWeighted_ch3_of_shortReturnComplete_not_pendants n hn D hfree hcomp hnoIn hnoOut
+    (fun _ => (1 : ℝ)) (fun _ => zero_le_one)
+  unfold outLoad at hv
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one] at hv
+  have hv_nat : 3 * (outN D v).card + 1 ≤ n := by exact_mod_cast hv
+  exact ⟨v, by omega⟩
+
+/-- **Literal `CH(3)` for Maximal 3-Free `¬{InPend, OutPend}` Digraphs (WITHOUT `¬TC`!):** -/
+theorem literal_CH3_of_shortReturnComplete_not_pendants
+    {G : CH.Digraph} {n r : ℕ}
+    (hn : 0 < n) (_hr : 0 < r) (hnr : n ≤ 3 * r)
+    (hloop : CH.Loopless G n) (hmin : CH.MinOutdegreeAtLeast G n r)
+    (hcomp : ShortReturnComplete (chAdj G n) 3)
+    (hnoIn : ¬ HasInducedInPendant (chAdj G n))
+    (hnoOut : ¬ HasInducedOutPendant (chAdj G n)) :
+    CH.HasDirectedCycleAtMost G n 3 := by
+  by_contra hnocyc
+  have hfree := ch_noCycle_to_isQFree hloop hnocyc
+  obtain ⟨v, hv⟩ := ch3_of_shortReturnComplete_not_pendants n hn (chAdj G n) hfree hcomp hnoIn hnoOut
+  have hdeg := ch_minOutdeg_to_finset_card hmin v
+  omega
+
+/-- **Upgraded Unweighted LeastLiteralCHCounterexample 3 r n Anatomy (TC AND InPend ∨ OutPend):**
+    Every LeastLiteralCHCounterexample 3 r n MUST contain an induced In-Pendant or Out-Pendant
+    (in addition to an induced Twisted Circle, directed 4-cycle, and transitive triangle!). -/
+theorem exists_pendant_of_least3 {r n : ℕ} (O : LeastLiteralCHCounterexample 3 r n) :
+    HasInducedInPendant O.adj ∨ HasInducedOutPendant O.adj := by
+  by_contra hno
+  push Not at hno
+  obtain ⟨v, hv⟩ := ch3_of_shortReturnComplete_not_pendants n O.hn O.adj O.hfree O.hcomplete hno.1 hno.2
+  have hd := O.hdeg v
+  have hnr := O.hnq
+  omega
+
 end
 
 end LeanCH.DirectCapstone.CH3Capstone

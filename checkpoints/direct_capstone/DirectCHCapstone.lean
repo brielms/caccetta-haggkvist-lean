@@ -18491,3 +18491,99 @@ info: 'LeanCH.DirectCapstone.SquareLift.not_universal_negative_cycle' depends on
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.SquareLift.not_universal_negative_cycle
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.tc_witness_back' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.tc_witness_back
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.tc_tt_modularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.tc_tt_modularity
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.claimA1' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.claimA1
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.claimA1_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.claimA1_rev
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.claimA2' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.claimA2
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.claimA2_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.claimA2_rev
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.tc_tt_uniform_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.tc_tt_uniform_of_prime
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.tc_splitter_oneHop' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.tc_splitter_oneHop
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.tc_link1_propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.tc_link1_propagate
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.tc_link1_propagate_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.tc_link1_propagate_rev
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.prime_dichotomy_not_pendants' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.prime_dichotomy_not_pendants
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.exists_pendant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.exists_pendant
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.sharpWeighted_ch3_of_shortReturnComplete_not_pendants' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.sharpWeighted_ch3_of_shortReturnComplete_not_pendants
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.ch3_of_shortReturnComplete_not_pendants' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.ch3_of_shortReturnComplete_not_pendants
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_shortReturnComplete_not_pendants' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_shortReturnComplete_not_pendants
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.exists_pendant_of_least3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.exists_pendant_of_least3
