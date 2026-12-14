@@ -18004,3 +18004,69 @@ info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_forwardSullivan' depends
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_forwardSullivan
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.secondOutN_eq_nonN_of_shortReturnComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.secondOutN_eq_nonN_of_shortReturnComplete
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.exact_razborov_twoPath_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.exact_razborov_twoPath_bound
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.outN_inter_nonN_mono_of_not_outPendant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.outN_inter_nonN_mono_of_not_outPendant
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.relay_mem_outN_of_not_tc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.relay_mem_outN_of_not_tc
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.relay_mem_inN_of_not_tc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.relay_mem_inN_of_not_tc
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.ch3_of_not_tc_sink_in_outN' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.ch3_of_not_tc_sink_in_outN
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_not_tc_sink_in_outN' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_not_tc_sink_in_outN
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.exists_tc_or_sinkless_outN_of_least3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.exists_tc_or_sinkless_outN_of_least3
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.sqrt_sullivan2_exact_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.sqrt_sullivan2_exact_identity
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.ch3_of_no_transitiveTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.ch3_of_no_transitiveTriangle
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_no_transitiveTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_no_transitiveTriangle

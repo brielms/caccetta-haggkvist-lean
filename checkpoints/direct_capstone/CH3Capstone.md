@@ -41,4 +41,12 @@ Let `HasRazborovForbidden D` denote the presence of at least one of Razborov's t
 
 * [`ch3_of_forwardSullivan_threeFree`](DirectCH/CH3Capstone.lean) and [`literal_CH3_of_forwardSullivan`](DirectCH/CH3Capstone.lean): full literal `CaccettaHaggkvistFixedQ 3` reduces in one line to `ForwardSullivanUnweighted` on general 2-free oriented digraphs (allowing 3-cycles):
   $$\exists v \in V,\qquad 2\,|O_v| \;\le\; |I_v| + |N^{++}_v|,$$
-  since `{v}`, `O_v`, `I_v`, and `N^{++}_v` are pairwise disjoint in every 3-free digraph.
+  since `{v}`, `O_v`, `I_v`, and `N^{++}_v` are pairwise disjoint in every 3-free digraph. On maximal 3-free digraphs, [`secondOutN_eq_nonN_of_shortReturnComplete`](DirectCH/CH3Capstone.lean) proves `secondOutN D v = nonN D v` identically.
+
+## 6. Zero-forbidden-subgraph Razborov 2-path bound, `¬TC` relay closure, sink-in-`O_u` `CH(3)`, and `√d`-Sullivan-2 triangle-free `CH(3)`
+
+* [`exact_razborov_twoPath_bound`](DirectCH/CH3Capstone.lean): removes all forbidden-subgraph assumptions from Razborov Claim 5.6, proving the zero-slack exact 2-path inequality exposing the sole excess set `O_u ∩ Z_v ∩ O_w` and all six integer savings sets.
+* [`relay_mem_outN_of_not_tc`](DirectCH/CH3Capstone.lean) and [`relay_mem_inN_of_not_tc`](DirectCH/CH3Capstone.lean): in every 3-free `¬TC` digraph, every 2-step relay between non-adjacent pairs of `O_v` (or `I_v`) stays inside `O_v` (resp. `I_v`); on maximal 3-free `¬TC` digraphs, every `O_v` and `I_v` is itself `ShortReturnComplete`.
+* [`ch3_of_not_tc_sink_in_outN`](DirectCH/CH3Capstone.lean), [`literal_CH3_of_not_tc_sink_in_outN`](DirectCH/CH3Capstone.lean), and [`exists_tc_or_sinkless_outN_of_least3`](DirectCH/CH3Capstone.lean): full literal `CH(3)` holds unconditionally for every 3-free `¬TC` digraph where every `O_u` has a sink (including every locally acyclic 3-free `¬TC` digraph — with zero `¬InPend`, zero `¬OutPend`, and zero maximality hypotheses). Every `LeastLiteralCHCounterexample 3 r n` must contain either a `Twisted Circle` or a vertex `u` with sinkless `O_u`.
+* [`sqrt_sullivan2_exact_identity`](DirectCH/CH3Capstone.lean), [`ch3_of_no_transitiveTriangle`](DirectCH/CH3Capstone.lean), and [`literal_CH3_of_no_transitiveTriangle`](DirectCH/CH3Capstone.lean): exact `√|I_x|`-weighted Sullivan-2 identity and full literal `CH(3)` for every 3-free digraph without transitive triangles (allowing arbitrary `Twisted Circle`s).
+* [`outN_inter_nonN_mono_of_not_outPendant`](DirectCH/CH3Capstone.lean): exact monotonicity `O_v ∩ Z_w ⊆ O_x ∩ Z_w` along every arc `x → v` inside `I_w` under `¬OutPend` alone.
