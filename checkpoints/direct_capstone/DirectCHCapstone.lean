@@ -466,6 +466,7 @@ import checkpoints.direct_capstone.DirectCH.QuadHinge
 import checkpoints.direct_capstone.DirectCH.BiSeymour3Free
 import checkpoints.direct_capstone.DirectCH.NoOtoISeymour
 import checkpoints.direct_capstone.DirectCH.AllQFoldSeymour
+import checkpoints.direct_capstone.DirectCH.MultiResidualBCCT
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -17414,3 +17415,57 @@ info: 'LeanCH.DirectCapstone.literal_CH_of_psiQNoStrictDrop' depends on axioms: 
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH_of_psiQNoStrictDrop
+
+/--
+info: 'LeanCH.DirectCapstone.closedExt_base_of_twoKSubTwoFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.closedExt_base_of_twoKSubTwoFree
+
+/--
+info: 'LeanCH.DirectCapstone.residual_expand_closedExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.residual_expand_closedExt
+
+/--
+info: 'LeanCH.DirectCapstone.tournament_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.tournament_pair_bound
+
+/--
+info: 'LeanCH.DirectCapstone.tournament_multiResidual_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.tournament_multiResidual_le
+
+/--
+info: 'LeanCH.DirectCapstone.multiResidual_bcct' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.multiResidual_bcct
+
+/--
+info: 'LeanCH.DirectCapstone.psiQNoStrictDrop_twoKSubTwoFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.psiQNoStrictDrop_twoKSubTwoFree
+
+/--
+info: 'LeanCH.DirectCapstone.kFoldSeymour_of_twoKSubTwoFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.kFoldSeymour_of_twoKSubTwoFree
+
+/--
+info: 'LeanCH.DirectCapstone.kFoldSeymour_realWeighted_of_twoKSubTwoFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.kFoldSeymour_realWeighted_of_twoKSubTwoFree
+
+/--
+info: 'LeanCH.DirectCapstone.order_ge_of_twoKSubTwoFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.order_ge_of_twoKSubTwoFree
