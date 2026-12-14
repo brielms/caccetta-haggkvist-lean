@@ -47,11 +47,14 @@ private lemma column (hf : IsQFree D 3) (μ : V → V → ℝ) (x : V) :
   · simp [hu,isQFree_asym (by decide) hf hu]
   by_cases xu : D x u <;> simp [eq,Ne.symm eq,hu,xu]
 
-theorem no_stationary (hf : IsQFree D 3) (w h : V → ℤ) (nn : ∀ x, 0 ≤ w x)
-    (edge : ∀ u v, D u v → 1 ≤ bill D w u v + h u - h v) : ¬Stationary D := by
-  rintro ⟨μ,pos,supp,total,bal,ok⟩
-  let W (x : V) : ℝ := w x
-  let H (x : V) : ℝ := h x
+def Pays (D : V → V → Prop) [DecidableRel D] (μ : V → V → ℝ) : Prop :=
+  ∀ x, 2 * (∑ u ∈ inN D x, ∑ v ∈ inN D x, μ u v) ≤
+      (∑ u ∈ outN D x, ∑ v ∈ outN D x, μ u v) +
+      (∑ u ∈ nonN D x, ∑ v ∈ outN D x, μ u v)
+
+theorem Pays.test (hf : IsQFree D 3) {μ : V → V → ℝ} (ok : Pays D μ)
+    (W : V → ℝ) (nn : ∀ x, 0 ≤ W x) :
+    (∑ u, ∑ v, μ u v * psi2Weight D W u v) ≤ 0 := by
   let f (u v x : V) : ℝ := 2 * (if x ∈ outN D u ∩ outN D v then μ u v else 0) -
     (if x ∈ inN D v \ (outN D u ∪ {u}) then μ u v else 0)
   have cap (x) : (∑ u, ∑ v, f u v x) ≤ 0 := by
@@ -65,14 +68,21 @@ theorem no_stationary (hf : IsQFree D 3) (w h : V → ℤ) (nn : ∀ x, 0 ≤ w 
     refine sum_congr rfl fun x _ => ?_
     unfold f
     split_ifs <;> ring
-  have nonpos : (∑ u, ∑ v, μ u v * psi2Weight D W u v) ≤ 0 := by
+  suffices (∑ x, W x * (∑ u, ∑ v, f u v x)) ≤ 0 by
     simp_rw [unit]
     have swap (u) : (∑ v, ∑ x, W x * f u v x) = ∑ x, ∑ v, W x * f u v x := sum_comm
     simp_rw [swap]
     rw [sum_comm]
     simp only [← mul_sum]
-    exact sum_nonpos fun x _ => mul_nonpos_of_nonneg_of_nonpos
-      (show 0 ≤ W x by unfold W; exact_mod_cast nn x) (cap x)
+    exact this
+  exact sum_nonpos fun x _ => mul_nonpos_of_nonneg_of_nonpos (nn x) (cap x)
+
+theorem no_stationary (hf : IsQFree D 3) (w h : V → ℤ) (nn : ∀ x, 0 ≤ w x)
+    (edge : ∀ u v, D u v → 1 ≤ bill D w u v + h u - h v) : ¬Stationary D := by
+  rintro ⟨μ,pos,supp,total,bal,ok⟩
+  let W (x : V) : ℝ := w x
+  let H (x : V) : ℝ := h x
+  have nonpos := Pays.test hf (μ := μ) ok W (fun x => by unfold W; exact_mod_cast nn x)
   have zero : (∑ u, ∑ v, μ u v * H u) = ∑ u, ∑ v, μ u v * H v := by
     rw [sum_comm (f := fun u v => μ u v * H v)]
     simp only [← sum_mul,bal]
