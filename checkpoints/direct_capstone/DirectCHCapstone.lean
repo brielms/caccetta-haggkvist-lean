@@ -18178,3 +18178,129 @@ info: 'LeanCH.DirectCapstone.CH3Capstone.exists_tc_of_least3' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.CH3Capstone.exists_tc_of_least3
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.order_pinched_q3_of_least3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.order_pinched_q3_of_least3
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.exists_transitiveTriangle_of_least3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.exists_transitiveTriangle_of_least3
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.anatomy_q3_of_least3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.anatomy_q3_of_least3
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.sharpWeighted_ch3_of_circBlowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.sharpWeighted_ch3_of_circBlowup
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.sharpWeighted_ch3_of_not_hasRazborovForbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.sharpWeighted_ch3_of_not_hasRazborovForbidden
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.sharpWeighted_ch3_of_shortReturnComplete_not_tc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.sharpWeighted_ch3_of_shortReturnComplete_not_tc
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.sharpWeighted_ch3_of_fourFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.sharpWeighted_ch3_of_fourFree
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.weighted_sqrt_sullivan2_exact_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.weighted_sqrt_sullivan2_exact_identity
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.sharpWeighted_ch3_of_no_transitiveTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.sharpWeighted_ch3_of_no_transitiveTriangle
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_no_leastSharpWeighted3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_no_leastSharpWeighted3
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.no_nontrivial_module' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.no_nontrivial_module
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.tight_card_ge_n_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.tight_card_ge_n_sub_one
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.no_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.no_twins
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.stronglyConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.stronglyConnected
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.exists_tc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.exists_tc
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.exists_fourCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.exists_fourCycle
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.exists_transitiveTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.exists_transitiveTriangle
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.exists_inLoad_lt_outLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.exists_inLoad_lt_outLoad
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.anatomy_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.LeastSharpWeightedCH3.anatomy_summary
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.exact_razborov_twoPath_bound_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.exact_razborov_twoPath_bound_weighted
+
+/--
+info: 'LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_razborov_neg_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.CH3Capstone.literal_CH3_of_razborov_neg_cycle

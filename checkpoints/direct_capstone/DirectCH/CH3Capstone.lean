@@ -1,5 +1,7 @@
 import checkpoints.direct_capstone.DirectCH.CH3SmallR
 import checkpoints.direct_capstone.DirectCH.MultiResidualBCCT
+import Mathlib.Topology.Order.Compact
+import Mathlib.LinearAlgebra.Dimension.Finrank
 
 /-! # `CH3Capstone` — Unified `CH(q = 3)` Capstone: Minimal Anatomy, `SNC` Tail, Razborov Theorem 3.1, Universal Cycle Identity, and `Psi2Arc` / Automaton-Dual Single-Leaf Closure
 
@@ -3573,6 +3575,1678 @@ theorem exists_tc_of_least3 {r n : ℕ}
   have hdeg := O.hdeg v
   have hnq := O.hnq
   omega
+
+
+/-! ### Part 9: Tip-Top `CH(3)` Capstone — Tight Unweighted Anatomy, `C_{3L+1}(1..L)` Sharp-Weighted Lift, Modularly Prime Extreme-Point `LeastSharpWeightedCH3`, & Weighted Razborov Cycle Target -/
+
+/-- Tight order pinch for `LeastLiteralCHCounterexample 3 r n`:
+    `3 * r - 1 ≤ n ∧ n ≤ 3 * r ∧ 9 ≤ r ∧ 26 ≤ n`. -/
+theorem order_pinched_q3_of_least3 {r n : ℕ} (O : LeastLiteralCHCounterexample 3 r n) :
+    3 * r - 1 ≤ n ∧ n ≤ 3 * r ∧ 9 ≤ r ∧ 26 ≤ n := by
+  have ⟨hpinch, hnq, _, _⟩ := O.order_pinched
+  have ⟨hr9, _⟩ := O.r_ge_nine_q3
+  refine ⟨by omega, hnq, hr9, by omega⟩
+
+/-- Every `LeastLiteralCHCounterexample 3 r n` contains a transitive triangle in `O.adj`. -/
+theorem exists_transitiveTriangle_of_least3 {r n : ℕ} (O : LeastLiteralCHCounterexample 3 r n) :
+    ∃ a b c : Fin n, O.adj a b ∧ O.adj b c ∧ O.adj a c := by
+  by_contra hnotri
+  push Not at hnotri
+  obtain ⟨v, hv⟩ := ch3_of_no_transitiveTriangle n O.hn O.adj O.hfree
+    (fun a b c ⟨hab, hbc, hac⟩ => hnotri a b c hab hbc hac)
+  have hdeg := O.hdeg v
+  have hnq := O.hnq
+  omega
+
+/-- **Complete Tip-Top Anatomy Bundle on `LeastLiteralCHCounterexample 3 r n`:**
+    Exposes every proved structural fact on BOTH `O.adjTrim` (`r`-out-regular) and `O.adj`
+    (`ShortReturnComplete`) in one single theorem. -/
+theorem anatomy_q3_of_least3 {r n : ℕ} (O : LeastLiteralCHCounterexample 3 r n) :
+    (3 * r - 1 ≤ n ∧ n ≤ 3 * r ∧ 9 ≤ r ∧ 26 ≤ n) ∧
+    StronglyConnected O.adjTrim ∧
+    StronglyConnected O.adj ∧
+    HasInducedTwistedCircle O.adj ∧
+    (∃ a b c d : Fin n, O.adj a b ∧ O.adj b c ∧ O.adj c d ∧ O.adj d a) ∧
+    (∃ a b c : Fin n, O.adj a b ∧ O.adj b c ∧ O.adj a c) ∧
+    HasIndepTriple O.adj ∧
+    (∃ v : Fin n, (inN O.adj v).card < r) :=
+  ⟨order_pinched_q3_of_least3 O,
+   O.strongly_connected_trim,
+   O.strongly_connected,
+   exists_tc_of_least3 O,
+   exists_fourCycle_of_least3 O,
+   exists_transitiveTriangle_of_least3 O,
+   O.hindep,
+   exists_inDeg_lt_r_of_least3 O⟩
+
+/-! #### Part 9B: `C_{3L+1}(1..L)` Substitution Engine & Sharp Real-Weighted `CH(3)` Lifts -/
+
+/-- Interval circulant `C_{3L+1}(1..L)` on `Fin (3 * L + 1)`. -/
+def circ3 (L : ℕ) (i j : Fin (3 * L + 1)) : Prop :=
+  let d := (j.val + (3 * L + 1) - i.val) % (3 * L + 1)
+  1 ≤ d ∧ d ≤ L
+
+instance decRelCirc3 (L : ℕ) : DecidableRel (circ3 L) := fun _ _ => by
+  unfold circ3; infer_instance
+
+private lemma circ3_step_add {L : ℕ} (a b c : Fin (3 * L + 1)) :
+    ((b.val + (3 * L + 1) - a.val) % (3 * L + 1) +
+     (c.val + (3 * L + 1) - b.val) % (3 * L + 1)) % (3 * L + 1) =
+    (c.val + (3 * L + 1) - a.val) % (3 * L + 1) := by
+  have ha := a.isLt; have hb := b.isLt; have hc := c.isLt
+  rw [Nat.add_mod_mod, Nat.mod_add_mod]
+  have heq : (b.val + (3 * L + 1) - a.val) + (c.val + (3 * L + 1) - b.val) =
+      (c.val + (3 * L + 1) - a.val) + (3 * L + 1) := by omega
+  rw [heq, Nat.add_mod_right]
+
+lemma isQFree_circ3 (L : ℕ) : IsQFree (circ3 L) 3 := by
+  intro k hk1 hk3 v hw
+  match k with
+  | 0 => omega
+  | 1 =>
+    rcases hw with ⟨u, hvu, huv⟩
+    rw [huv] at hvu
+    dsimp [circ3] at hvu
+    have h0 : (v.val + (3 * L + 1) - v.val) % (3 * L + 1) = 0 := by
+      rw [show v.val + (3 * L + 1) - v.val = 3 * L + 1 by omega, Nat.mod_self]
+    omega
+  | 2 =>
+    rcases hw with ⟨u, hvu, w, huw, hwv⟩
+    rw [hwv] at huw
+    dsimp [circ3] at hvu huw
+    have hsum := circ3_step_add v u v
+    have h0 : (v.val + (3 * L + 1) - v.val) % (3 * L + 1) = 0 := by
+      rw [show v.val + (3 * L + 1) - v.val = 3 * L + 1 by omega, Nat.mod_self]
+    rw [h0] at hsum
+    have hlt : (u.val + (3 * L + 1) - v.val) % (3 * L + 1) +
+               (v.val + (3 * L + 1) - u.val) % (3 * L + 1) < 3 * L + 1 := by omega
+    rw [Nat.mod_eq_of_lt hlt] at hsum
+    omega
+  | 3 =>
+    rcases hw with ⟨u, hvu, w, huw, z, hwz, hzv⟩
+    rw [hzv] at hwz
+    dsimp [circ3] at hvu huw hwz
+    set d1 := (u.val + (3 * L + 1) - v.val) % (3 * L + 1)
+    set d2 := (w.val + (3 * L + 1) - u.val) % (3 * L + 1)
+    set d3 := (v.val + (3 * L + 1) - w.val) % (3 * L + 1)
+    have h12 : (d1 + d2) % (3 * L + 1) = (w.val + (3 * L + 1) - v.val) % (3 * L + 1) :=
+      circ3_step_add v u w
+    have h123 : ((w.val + (3 * L + 1) - v.val) % (3 * L + 1) + d3) % (3 * L + 1) =
+        (v.val + (3 * L + 1) - v.val) % (3 * L + 1) := circ3_step_add v w v
+    have h0 : (v.val + (3 * L + 1) - v.val) % (3 * L + 1) = 0 := by
+      rw [show v.val + (3 * L + 1) - v.val = 3 * L + 1 by omega, Nat.mod_self]
+    rw [← h12, Nat.mod_add_mod, h0] at h123
+    have hlt : d1 + d2 + d3 < 3 * L + 1 := by omega
+    rw [Nat.mod_eq_of_lt hlt] at h123
+    omega
+  | k + 4 => omega
+
+lemma outN_card_circ3 (L : ℕ) (i : Fin (3 * L + 1)) :
+    (outN (circ3 L) i).card = L := by
+  let f : Fin L → Fin (3 * L + 1) :=
+    fun s => ⟨(i.val + s.val + 1) % (3 * L + 1), Nat.mod_lt _ (by omega)⟩
+  have hfinj : Function.Injective f := by
+    intro s1 s2 h
+    have hv := congrArg Fin.val h
+    dsimp [f] at hv
+    have hi := i.isLt; have h1 := s1.isLt; have h2 := s2.isLt
+    have hm : (i.val + s1.val + 1) % (3 * L + 1) = (i.val + s2.val + 1) % (3 * L + 1) := hv
+    apply Fin.ext
+    by_cases hlt1 : i.val + s1.val + 1 < 3 * L + 1 <;>
+    by_cases hlt2 : i.val + s2.val + 1 < 3 * L + 1
+    · rw [Nat.mod_eq_of_lt hlt1, Nat.mod_eq_of_lt hlt2] at hm; omega
+    · rw [Nat.mod_eq_of_lt hlt1,
+          show (i.val + s2.val + 1) % (3 * L + 1) = i.val + s2.val + 1 - (3 * L + 1) by
+            rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]] at hm
+      omega
+    · rw [Nat.mod_eq_of_lt hlt2,
+          show (i.val + s1.val + 1) % (3 * L + 1) = i.val + s1.val + 1 - (3 * L + 1) by
+            rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]] at hm
+      omega
+    · rw [show (i.val + s1.val + 1) % (3 * L + 1) = i.val + s1.val + 1 - (3 * L + 1) by
+            rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)],
+          show (i.val + s2.val + 1) % (3 * L + 1) = i.val + s2.val + 1 - (3 * L + 1) by
+            rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]] at hm
+      omega
+  have himg : Finset.univ.image f = outN (circ3 L) i := by
+    ext j
+    simp only [Finset.mem_image, Finset.mem_univ, true_and, mem_outN, circ3]
+    constructor
+    · rintro ⟨s, rfl⟩
+      have hi := i.isLt; have hs := s.isLt
+      have hdiff : ((i.val + s.val + 1) % (3 * L + 1) + (3 * L + 1) - i.val) % (3 * L + 1) = s.val + 1 := by
+        by_cases hlt : i.val + s.val + 1 < 3 * L + 1
+        · rw [Nat.mod_eq_of_lt hlt,
+              show i.val + s.val + 1 + (3 * L + 1) - i.val = (s.val + 1) + (3 * L + 1) by omega,
+              Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
+        · rw [show (i.val + s.val + 1) % (3 * L + 1) = i.val + s.val + 1 - (3 * L + 1) by
+                rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)],
+              show i.val + s.val + 1 - (3 * L + 1) + (3 * L + 1) - i.val = s.val + 1 by omega,
+              Nat.mod_eq_of_lt (by omega)]
+      rw [hdiff]; omega
+    · rintro ⟨h1, h2⟩
+      set d := (j.val + (3 * L + 1) - i.val) % (3 * L + 1)
+      refine ⟨⟨d - 1, by omega⟩, Fin.ext ?_⟩
+      dsimp [f]
+      have hi := i.isLt; have hj := j.isLt
+      have hd_eq : i.val + (d - 1) + 1 = i.val + d := by omega
+      rw [hd_eq]
+      by_cases hji : i.val ≤ j.val
+      · have hd' : d = j.val - i.val := by
+          dsimp [d]
+          rw [show j.val + (3 * L + 1) - i.val = (j.val - i.val) + (3 * L + 1) by omega,
+              Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
+        rw [hd', show i.val + (j.val - i.val) = j.val by omega, Nat.mod_eq_of_lt hj]
+      · have hd' : d = j.val + (3 * L + 1) - i.val := by
+          dsimp [d]; exact Nat.mod_eq_of_lt (by omega)
+        rw [hd', show i.val + (j.val + (3 * L + 1) - i.val) = j.val + (3 * L + 1) by omega,
+            Nat.add_mod_right, Nat.mod_eq_of_lt hj]
+  rw [← himg, Finset.card_image_of_injective _ hfinj, Finset.card_univ, Fintype.card_fin]
+
+lemma not_hasRazborovForbidden_circ3 (L : ℕ) : ¬ HasRazborovForbidden (circ3 L) := by
+  rintro (⟨u, v, w, x, huv, hvw, hux, hwx, huw, _hvx⟩ |
+          ⟨a, b, c, y, hab, hbc, hac, hyb, hya, hyc⟩ |
+          ⟨a, b, c, y, hab, hbc, hac, hby, hya, hyc⟩)
+  · dsimp [circ3] at huv hvw hux hwx
+    set d1 := (v.val + (3 * L + 1) - u.val) % (3 * L + 1)
+    set d2 := (w.val + (3 * L + 1) - v.val) % (3 * L + 1)
+    set d3 := (x.val + (3 * L + 1) - w.val) % (3 * L + 1)
+    have h12 : (w.val + (3 * L + 1) - u.val) % (3 * L + 1) = d1 + d2 := by
+      rw [← circ3_step_add u v w, Nat.mod_eq_of_lt (by omega)]
+    have h123 : (x.val + (3 * L + 1) - u.val) % (3 * L + 1) = d1 + d2 + d3 := by
+      rw [← circ3_step_add u w x, h12, Nat.mod_eq_of_lt (by omega)]
+    have huw_a : circ3 L u w := by dsimp [circ3]; rw [h12]; omega
+    exact huw.2.1 huw_a
+  · dsimp [circ3] at hab hbc hac hyb
+    set d1 := (b.val + (3 * L + 1) - a.val) % (3 * L + 1)
+    set d2 := (c.val + (3 * L + 1) - b.val) % (3 * L + 1)
+    set d3 := (b.val + (3 * L + 1) - y.val) % (3 * L + 1)
+    have hac_eq : (c.val + (3 * L + 1) - a.val) % (3 * L + 1) = d1 + d2 := by
+      rw [← circ3_step_add a b c, Nat.mod_eq_of_lt (by omega)]
+    have hyc_eq : (c.val + (3 * L + 1) - y.val) % (3 * L + 1) = d3 + d2 := by
+      rw [← circ3_step_add y b c, Nat.mod_eq_of_lt (by omega)]
+    by_cases hle : d3 + d2 ≤ L
+    · exact hyc.2.1 (by dsimp [circ3]; rw [hyc_eq]; omega)
+    · have hd1_lt : d1 < d3 := by omega
+      have hya_mod : (a.val + (3 * L + 1) - y.val) % (3 * L + 1) = d3 - d1 := by
+        have hstep := circ3_step_add y a b
+        set dy := (a.val + (3 * L + 1) - y.val) % (3 * L + 1)
+        have hlt : dy < 3 * L + 1 := Nat.mod_lt _ (by omega)
+        by_cases hsum : dy + d1 < 3 * L + 1
+        · rw [Nat.mod_eq_of_lt hsum] at hstep; omega
+        · rw [show (dy + d1) % (3 * L + 1) = dy + d1 - (3 * L + 1) by
+                rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]] at hstep
+          omega
+      exact hya.2.1 (by dsimp [circ3]; rw [hya_mod]; omega)
+  · dsimp [circ3] at hab hbc hac hby
+    set d1 := (b.val + (3 * L + 1) - a.val) % (3 * L + 1)
+    set d2 := (c.val + (3 * L + 1) - b.val) % (3 * L + 1)
+    set d3 := (y.val + (3 * L + 1) - b.val) % (3 * L + 1)
+    have hac_eq : (c.val + (3 * L + 1) - a.val) % (3 * L + 1) = d1 + d2 := by
+      rw [← circ3_step_add a b c, Nat.mod_eq_of_lt (by omega)]
+    have hay_eq : (y.val + (3 * L + 1) - a.val) % (3 * L + 1) = d1 + d3 := by
+      rw [← circ3_step_add a b y, Nat.mod_eq_of_lt (by omega)]
+    by_cases hle : d1 + d3 ≤ L
+    · exact hya.2.2 (by dsimp [circ3]; rw [hay_eq]; omega)
+    · have hd2_lt : d2 < d3 := by omega
+      have hcy_mod : (y.val + (3 * L + 1) - c.val) % (3 * L + 1) = d3 - d2 := by
+        have hstep := circ3_step_add b c y
+        set dy := (y.val + (3 * L + 1) - c.val) % (3 * L + 1)
+        have hlt : dy < 3 * L + 1 := Nat.mod_lt _ (by omega)
+        by_cases hsum : d2 + dy < 3 * L + 1
+        · rw [Nat.mod_eq_of_lt hsum] at hstep; omega
+        · rw [show (d2 + dy) % (3 * L + 1) = d2 + dy - (3 * L + 1) by
+                rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]] at hstep
+          omega
+      exact hyc.2.2 (by dsimp [circ3]; rw [hcy_mod]; omega)
+
+/-- Lexicographic blowup `D[C_{3L+1}(1..L)[I_{m_v}]]`: replaces each vertex `v` by `m v`
+    independent copies of each vertex of `C_{3L+1}(1..L)`. -/
+def circBlowup {n : ℕ} (D : Fin n → Fin n → Prop) (m : Fin n → ℕ) (L : ℕ)
+    (x y : (v : Fin n) × Fin (m v) × Fin (3 * L + 1)) : Prop :=
+  D x.1 y.1 ∨ (x.1 = y.1 ∧ circ3 L x.2.2 y.2.2)
+
+instance decRelCircBlowup {n : ℕ} (D : Fin n → Fin n → Prop) [DecidableRel D]
+    (m : Fin n → ℕ) (L : ℕ) : DecidableRel (circBlowup D m L) := fun _ _ => by
+  unfold circBlowup; infer_instance
+
+lemma isQFree_circBlowup {n : ℕ} {D : Fin n → Fin n → Prop}
+    (hfree : IsQFree D 3) (m : Fin n → ℕ) (L : ℕ) :
+    IsQFree (circBlowup D m L) 3 := by
+  have hirr : ∀ a, ¬ D a a := isQFree_irrefl (by decide) hfree
+  have hasym : ∀ {a b}, D a b → ¬ D b a := fun e => isQFree_asym (by decide) hfree e
+  have hno3 : ∀ {a b c}, D a b → D b c → ¬ D c a :=
+    fun {a b c} hab hbc hca => hfree 3 (by decide) le_rfl a ⟨b, hab, ⟨c, hbc, ⟨a, hca, rfl⟩⟩⟩
+  have hfc := isQFree_circ3 L
+  intro k hk1 hk3 x hw
+  match k with
+  | 0 => omega
+  | 1 =>
+    rcases hw with ⟨y, hxy, hyx⟩
+    rw [hyx] at hxy
+    rcases hxy with hD | ⟨_, hC⟩
+    · exact hirr x.1 hD
+    · exact isQFree_irrefl (by decide) hfc x.2.2 hC
+  | 2 =>
+    rcases hw with ⟨y, hxy, z, hyz, hzx⟩
+    rw [hzx] at hyz
+    rcases hxy with hD1 | ⟨heq1, hC1⟩ <;> rcases hyz with hD2 | ⟨heq2, hC2⟩
+    · exact hasym hD1 hD2
+    · exact hirr x.1 (heq2 ▸ hD1)
+    · exact hirr y.1 (heq1 ▸ hD2)
+    · exact isQFree_asym (by decide) hfc hC1 hC2
+  | 3 =>
+    rcases hw with ⟨y, hxy, z, hyz, w, hzw, hwx⟩
+    rw [hwx] at hzw
+    rcases hxy with hD1 | ⟨heq1, hC1⟩ <;>
+    rcases hyz with hD2 | ⟨heq2, hC2⟩ <;>
+    rcases hzw with hD3 | ⟨heq3, hC3⟩
+    · exact hno3 hD1 hD2 hD3
+    · exact hasym hD1 (heq3 ▸ hD2)
+    · exact hasym hD1 (heq2.symm ▸ hD3)
+    · exact hirr x.1 ((heq2.trans heq3) ▸ hD1)
+    · exact hasym (heq1 ▸ hD2) hD3
+    · exact hirr y.1 ((heq3.trans heq1) ▸ hD2)
+    · exact hirr z.1 ((heq1.trans heq2) ▸ hD3)
+    · exact hfc 3 (by decide) le_rfl x.2.2 ⟨y.2.2, hC1, ⟨z.2.2, hC2, ⟨x.2.2, hC3, rfl⟩⟩⟩
+  | k + 4 => omega
+
+/-- Universal preservation of `¬ HasRazborovForbidden` under `circBlowup D m L`. -/
+lemma not_hasRazborovForbidden_circBlowup {n : ℕ} {D : Fin n → Fin n → Prop}
+    (hfree : IsQFree D 3) (hno : ¬ HasRazborovForbidden D) (m : Fin n → ℕ) (L : ℕ) :
+    ¬ HasRazborovForbidden (circBlowup D m L) := by
+  have hirr : ∀ a, ¬ D a a := isQFree_irrefl (by decide) hfree
+  have hfreeB := isQFree_circBlowup hfree m L
+  have hasymB : ∀ {x y}, circBlowup D m L x y → ¬ circBlowup D m L y x :=
+    fun e => isQFree_asym (by decide) hfreeB e
+  have hnoC := not_hasRazborovForbidden_circ3 L
+  have hsep_out : ∀ {x y z : (v : Fin n) × Fin (m v) × Fin (3 * L + 1)},
+      x.1 = y.1 → circBlowup D m L x z → ¬ circBlowup D m L y z → x.1 = z.1 ∧ x.2.2 ≠ y.2.2 := by
+    intro x y z hxy hxz hnyz
+    have hxz1 : x.1 = z.1 := by
+      by_contra hne
+      have hD : D x.1 z.1 := hxz.elim id (fun h => absurd h.1 hne)
+      exact hnyz (Or.inl (hxy ▸ hD))
+    refine ⟨hxz1, fun heq => hnyz ?_⟩
+    rcases hxz with hD | ⟨_, hC⟩
+    · exact Or.inl (hxy ▸ hD)
+    · exact Or.inr ⟨hxy.symm.trans hxz1, heq ▸ hC⟩
+  have hsep_in : ∀ {x y z : (v : Fin n) × Fin (m v) × Fin (3 * L + 1)},
+      x.1 = y.1 → circBlowup D m L z x → ¬ circBlowup D m L z y → x.1 = z.1 ∧ x.2.2 ≠ y.2.2 := by
+    intro x y z hxy hzx hnzy
+    have hxz1 : x.1 = z.1 := by
+      by_contra hne
+      have hD : D z.1 x.1 := hzx.elim id (fun h => absurd h.1.symm hne)
+      exact hnzy (Or.inl (hxy ▸ hD))
+    refine ⟨hxz1, fun heq => hnzy ?_⟩
+    rcases hzx with hD | ⟨_, hC⟩
+    · exact Or.inl (hxy ▸ hD)
+    · exact Or.inr ⟨hxz1.symm.trans hxy, heq ▸ hC⟩
+  have hne_of_arc : ∀ {x y : (v : Fin n) × Fin (m v) × Fin (3 * L + 1)},
+      circBlowup D m L x y → x.1 ≠ y.1 → D x.1 y.1 := fun h hne =>
+    h.elim id (fun h2 => absurd h2.1 hne)
+  have hna_of_ne : ∀ {x y : (v : Fin n) × Fin (m v) × Fin (3 * L + 1)},
+      NonAdj (circBlowup D m L) x y → x.1 ≠ y.1 → NonAdj D x.1 y.1 := fun hna hne =>
+    ⟨hne, fun h => hna.2.1 (Or.inl h), fun h => hna.2.2 (Or.inl h)⟩
+  have hC_of_eq : ∀ {x y : (v : Fin n) × Fin (m v) × Fin (3 * L + 1)},
+      circBlowup D m L x y → x.1 = y.1 → circ3 L x.2.2 y.2.2 := fun {x _} h heq =>
+    h.elim (fun hD => absurd (heq ▸ hD) (hirr x.1)) (fun h2 => h2.2)
+  have hnaC_of_eq : ∀ {x y : (v : Fin n) × Fin (m v) × Fin (3 * L + 1)},
+      NonAdj (circBlowup D m L) x y → x.1 = y.1 → x.2.2 ≠ y.2.2 → NonAdj (circ3 L) x.2.2 y.2.2 :=
+    fun hna heq hne =>
+      ⟨hne, fun h => hna.2.1 (Or.inr ⟨heq, h⟩), fun h => hna.2.2 (Or.inr ⟨heq.symm, h⟩)⟩
+  rintro (⟨u, v, w, x, huv, hvw, hux, hwx, huw, hvx⟩ |
+          ⟨a, b, c, y, hab, hbc, hac, hyb, hya, hyc⟩ |
+          ⟨a, b, c, y, hab, hbc, hac, hby, hya, hyc⟩)
+  · -- Case 1: `TC(u, v, w, x)`
+    by_cases hall : u.1 = v.1 ∧ v.1 = w.1 ∧ w.1 = x.1
+    · rcases hall with ⟨h1, h2, h3⟩
+      have huw_ne : u.2.2 ≠ w.2.2 := (hsep_out (h1.trans h2) huv (hasymB hvw)).2
+      have hvx_ne : v.2.2 ≠ x.2.2 := (hsep_out (h2.trans h3) hvw (hasymB hwx)).2
+      exact hnoC (Or.inl ⟨u.2.2, v.2.2, w.2.2, x.2.2,
+        hC_of_eq huv h1, hC_of_eq hvw h2, hC_of_eq hux (h1.trans (h2.trans h3)), hC_of_eq hwx h3,
+        hnaC_of_eq huw (h1.trans h2) huw_ne, hnaC_of_eq hvx (h2.trans h3) hvx_ne⟩)
+    · have h_uv : u.1 = v.1 → False := fun h => by
+        have hvw' := (hsep_out h.symm hvw huw.2.1).1
+        have hux' := (hsep_out h hux hvx.2.1).1
+        exact hall ⟨h, hvw', hvw'.symm.trans (h.symm.trans hux')⟩
+      have h_vw : v.1 = w.1 → False := fun h => by
+        have hvu' := (hsep_in h huv huw.2.1).1
+        exact h_uv hvu'.symm
+      have h_wx : w.1 = x.1 → False := fun h => by
+        have hwv' := (hsep_in h hvw hvx.2.1).1
+        exact h_vw hwv'.symm
+      have h_ux : u.1 = x.1 → False := fun h => by
+        have huv' := (hsep_out h huv hvx.2.2).1
+        exact h_uv huv'
+      have h_uw : u.1 = w.1 → False := fun h => by
+        have huv' := (hsep_out h huv (hasymB hvw)).1
+        exact h_uv huv'
+      have h_vx : v.1 = x.1 → False := fun h => by
+        have hvw' := (hsep_out h hvw (hasymB hwx)).1
+        exact h_vw hvw'
+      exact hno (Or.inl ⟨u.1, v.1, w.1, x.1,
+        hne_of_arc huv h_uv, hne_of_arc hvw h_vw, hne_of_arc hux h_ux, hne_of_arc hwx h_wx,
+        hna_of_ne huw h_uw, hna_of_ne hvx h_vx⟩)
+  · -- Case 2: `InPend(a, b, c, y)`
+    by_cases hall : a.1 = b.1 ∧ b.1 = c.1 ∧ c.1 = y.1
+    · rcases hall with ⟨h1, h2, h3⟩
+      have hya_ne : y.2.2 ≠ a.2.2 := (hsep_out (h1.trans (h2.trans h3)) hac hyc.2.1).2.symm
+      have hyc_ne : y.2.2 ≠ c.2.2 := (hsep_out h3.symm hyb (hasymB hbc)).2
+      exact hnoC (Or.inr (Or.inl ⟨a.2.2, b.2.2, c.2.2, y.2.2,
+        hC_of_eq hab h1, hC_of_eq hbc h2, hC_of_eq hac (h1.trans h2), hC_of_eq hyb (h2.trans h3).symm,
+        hnaC_of_eq hya (h1.trans (h2.trans h3)).symm hya_ne,
+        hnaC_of_eq hyc h3.symm hyc_ne⟩))
+    · have h_yb : y.1 = b.1 → False := fun h => by
+        have hba := (hsep_in h.symm hab hya.2.2).1
+        have hbc' := (hsep_out h.symm hbc hyc.2.1).1
+        exact hall ⟨hba.symm, hbc', hbc'.symm.trans h.symm⟩
+      have h_ab : a.1 = b.1 → False := fun h => by
+        have hby := (hsep_in h.symm hyb hya.2.1).1
+        exact h_yb hby.symm
+      have h_bc : b.1 = c.1 → False := fun h => by
+        have hby := (hsep_in h hyb hyc.2.1).1
+        exact h_yb hby.symm
+      have h_ac : a.1 = c.1 → False := fun h => by
+        have hab' := (hsep_out h hab (hasymB hbc)).1
+        exact h_ab hab'
+      have h_ya : y.1 = a.1 → False := fun h => by
+        have hac' := (hsep_out h.symm hac hyc.2.1).1
+        exact h_ac hac'
+      have h_yc : y.1 = c.1 → False := fun h => by
+        have hca := (hsep_in h.symm hac hya.2.2).1
+        exact h_ac hca.symm
+      exact hno (Or.inr (Or.inl ⟨a.1, b.1, c.1, y.1,
+        hne_of_arc hab h_ab, hne_of_arc hbc h_bc, hne_of_arc hac h_ac, hne_of_arc hyb h_yb,
+        hna_of_ne hya h_ya, hna_of_ne hyc h_yc⟩))
+  · -- Case 3: `OutPend(a, b, c, y)`
+    by_cases hall : a.1 = b.1 ∧ b.1 = c.1 ∧ c.1 = y.1
+    · rcases hall with ⟨h1, h2, h3⟩
+      have hya_ne : y.2.2 ≠ a.2.2 := (hsep_in (h1.trans (h2.trans h3)).symm hby (hasymB hab)).2
+      have hyc_ne : y.2.2 ≠ c.2.2 := (hsep_in h3 hac hya.2.2).2.symm
+      exact hnoC (Or.inr (Or.inr ⟨a.2.2, b.2.2, c.2.2, y.2.2,
+        hC_of_eq hab h1, hC_of_eq hbc h2, hC_of_eq hac (h1.trans h2), hC_of_eq hby (h2.trans h3),
+        hnaC_of_eq hya (h1.trans (h2.trans h3)).symm hya_ne,
+        hnaC_of_eq hyc h3.symm hyc_ne⟩))
+    · have h_by : b.1 = y.1 → False := fun h => by
+        have hba := (hsep_in h hab hya.2.2).1
+        have hbc' := (hsep_out h hbc hyc.2.1).1
+        exact hall ⟨hba.symm, hbc', hbc'.symm.trans h⟩
+      have h_ab : a.1 = b.1 → False := fun h => by
+        have hby' := (hsep_out h.symm hby hya.2.2).1
+        exact h_by hby'
+      have h_bc : b.1 = c.1 → False := fun h => by
+        have hby' := (hsep_out h hby hyc.2.2).1
+        exact h_by hby'
+      have h_ac : a.1 = c.1 → False := fun h => by
+        have hab' := (hsep_out h hab (hasymB hbc)).1
+        exact h_ab hab'
+      have h_ya : y.1 = a.1 → False := fun h => by
+        have hac' := (hsep_out h.symm hac hyc.2.1).1
+        exact h_ac hac'
+      have h_yc : y.1 = c.1 → False := fun h => by
+        have hca := (hsep_in h.symm hac hya.2.2).1
+        exact h_ac hca.symm
+      exact hno (Or.inr (Or.inr ⟨a.1, b.1, c.1, y.1,
+        hne_of_arc hab h_ab, hne_of_arc hbc h_bc, hne_of_arc hac h_ac, hne_of_arc hby h_by,
+        hna_of_ne hya h_ya, hna_of_ne hyc h_yc⟩))
+
+/-- Exact out-degree formula in `circBlowup D m L`. -/
+lemma outN_card_circBlowup {n : ℕ} {D : Fin n → Fin n → Prop} [DecidableRel D]
+    (hirr : ∀ a, ¬ D a a) (m : Fin n → ℕ) (L : ℕ)
+    (x : (v : Fin n) × Fin (m v) × Fin (3 * L + 1)) :
+    (outN (circBlowup D m L) x).card =
+      (3 * L + 1) * (∑ u ∈ outN D x.1, m u) + L * m x.1 := by
+  let S1 : Finset ((v : Fin n) × Fin (m v) × Fin (3 * L + 1)) :=
+    Finset.univ.filter (fun y => D x.1 y.1)
+  let S2 : Finset ((v : Fin n) × Fin (m v) × Fin (3 * L + 1)) :=
+    Finset.univ.filter (fun y => x.1 = y.1 ∧ circ3 L x.2.2 y.2.2)
+  have hunion : outN (circBlowup D m L) x = S1 ∪ S2 := by
+    ext y; simp [mem_outN, circBlowup, S1, S2]
+  have hdisj : Disjoint S1 S2 := by
+    rw [Finset.disjoint_left]
+    intro y hy1 hy2
+    have hD : D x.1 y.1 := (Finset.mem_filter.mp hy1).2
+    have heq : x.1 = y.1 := (Finset.mem_filter.mp hy2).2.1
+    exact hirr x.1 (heq ▸ hD)
+  rw [hunion, Finset.card_union_of_disjoint hdisj]
+  have hcard1 : S1.card = (3 * L + 1) * (∑ u ∈ outN D x.1, m u) := by
+    have hS1 : S1 = (outN D x.1).sigma (fun u => (Finset.univ : Finset (Fin (m u) × Fin (3 * L + 1)))) := by
+      ext y; simp [S1, mem_outN]
+    rw [hS1, Finset.card_sigma]
+    simp only [Finset.card_univ, Fintype.card_prod, Fintype.card_fin, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun u _ => by ring
+  have hcard2 : S2.card = L * m x.1 := by
+    let f : Fin (m x.1) × outN (circ3 L) x.2.2 → (v : Fin n) × Fin (m v) × Fin (3 * L + 1) :=
+      fun p => ⟨x.1, p.1, p.2.1⟩
+    have hfinj : Function.Injective f := by
+      rintro ⟨i1, ⟨j1, hj1⟩⟩ ⟨i2, ⟨j2, hj2⟩⟩ h
+      have h2 : (i1, j1) = (i2, j2) := eq_of_heq (Sigma.mk.inj h).2
+      cases h2; rfl
+    have himg : Finset.univ.image f = S2 := by
+      ext y
+      simp only [Finset.mem_image, Finset.mem_univ, true_and, S2, Finset.mem_filter]
+      constructor
+      · rintro ⟨p, rfl⟩; exact ⟨rfl, mem_outN.mp p.2.2⟩
+      · rintro ⟨heq, hC⟩
+        rcases y with ⟨vy, iy, jy⟩
+        dsimp at heq hC
+        subst heq
+        exact ⟨(iy, ⟨jy, mem_outN.mpr hC⟩), rfl⟩
+    rw [← himg, Finset.card_image_of_injective _ hfinj, Finset.card_univ,
+      Fintype.card_prod, Fintype.card_fin, Fintype.card_coe, outN_card_circ3, mul_comm]
+  rw [hcard1, hcard2]
+
+/-- **Universal Sharp Real-Weighted Lift via `circBlowup`:**
+    Whenever unweighted `∃ x, 3 * |O x| < N` holds on every `circBlowup D m L` (`m > 0, L ≥ 1`),
+    sharp real-weighted `CH(3)` (`∃ v, 3 * outLoad D w v + w v ≤ ∑ u, w u`) holds for EVERY
+    nonnegative weight `w : Fin n → ℝ`. -/
+theorem sharpWeighted_ch3_of_circBlowup {n : ℕ} (hn : 0 < n)
+    {D : Fin n → Fin n → Prop} [DecidableRel D] (hirr : ∀ a, ¬ D a a)
+    (hU : ∀ (m : Fin n → ℕ), (∀ v, 0 < m v) → ∀ L : ℕ, 1 ≤ L →
+      ∃ x : (v : Fin n) × Fin (m v) × Fin (3 * L + 1),
+        3 * (outN (circBlowup D m L) x).card <
+          Fintype.card ((v : Fin n) × Fin (m v) × Fin (3 * L + 1)))
+    {w : Fin n → ℝ} (hw : ∀ v, 0 ≤ w v) :
+    ∃ v : Fin n, 3 * outLoad D w v + w v ≤ ∑ u : Fin n, w u := by
+  by_contra hall
+  push Not at hall
+  have hne : (Finset.univ : Finset (Fin n)).Nonempty := ⟨⟨0, hn⟩, Finset.mem_univ _⟩
+  let gap : Fin n → ℝ := fun v => 3 * outLoad D w v + w v - ∑ u : Fin n, w u
+  let δ : ℝ := Finset.univ.inf' hne gap
+  have hδ_pos : 0 < δ := by
+    rw [Finset.lt_inf'_iff]
+    intro v _; exact sub_pos.mpr (hall v)
+  have hδ_le : ∀ v : Fin n, δ ≤ gap v := fun v => Finset.inf'_le gap (Finset.mem_univ v)
+  let W : ℝ := ∑ u : Fin n, w u
+  have hW_nn : 0 ≤ W := Finset.sum_nonneg fun u _ => hw u
+  let K : ℕ := Nat.floor (((n : ℝ) + W) / δ) + 1
+  have hK_ge1 : 1 ≤ K := Nat.succ_le_succ (Nat.zero_le _)
+  have hK_gt : ((n : ℝ) + W) / δ < (K : ℝ) := by
+    dsimp [K]; push_cast; exact Nat.lt_floor_add_one _
+  have hKδ : (n : ℝ) + W < (K : ℝ) * δ := (div_lt_iff₀ hδ_pos).mp hK_gt
+  let m : Fin n → ℕ := fun u => Nat.floor ((K : ℝ) * w u) + 1
+  have hm_pos : ∀ u, 0 < m u := fun u => Nat.succ_pos _
+  obtain ⟨x, hx⟩ := hU m hm_pos K hK_ge1
+  rw [outN_card_circBlowup hirr m K x] at hx
+  have hcard_tot : Fintype.card ((v : Fin n) × Fin (m v) × Fin (3 * K + 1)) =
+      (3 * K + 1) * (∑ u : Fin n, m u) := by
+    rw [Fintype.card_sigma]
+    simp only [Fintype.card_prod, Fintype.card_fin, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun u _ => by ring
+  rw [hcard_tot] at hx
+  have hx_real :
+      3 * ((3 * (K : ℝ) + 1) * (∑ u ∈ outN D x.1, (m u : ℝ)) + (K : ℝ) * (m x.1 : ℝ)) <
+      (3 * (K : ℝ) + 1) * (∑ u : Fin n, (m u : ℝ)) := by
+    exact_mod_cast hx
+  have hm_lo : ∀ u : Fin n, (K : ℝ) * w u < (m u : ℝ) := fun u => by
+    dsimp [m]; push_cast; exact Nat.lt_floor_add_one _
+  have hm_hi : ∀ u : Fin n, (m u : ℝ) ≤ (K : ℝ) * w u + 1 := fun u => by
+    dsimp [m]; push_cast
+    have hfl : (Nat.floor ((K : ℝ) * w u) : ℝ) ≤ (K : ℝ) * w u :=
+      Nat.floor_le (mul_nonneg (Nat.cast_nonneg K) (hw u))
+    linarith
+  have hsum_out_lo : (K : ℝ) * outLoad D w x.1 ≤ ∑ u ∈ outN D x.1, (m u : ℝ) := by
+    unfold outLoad
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun u _ => (hm_lo u).le
+  have hsum_tot_hi : ∑ u : Fin n, (m u : ℝ) ≤ (K : ℝ) * W + (n : ℝ) := by
+    calc ∑ u : Fin n, (m u : ℝ)
+        ≤ ∑ u : Fin n, ((K : ℝ) * w u + 1) := Finset.sum_le_sum fun u _ => hm_hi u
+      _ = (K : ℝ) * W + (n : ℝ) := by
+          rw [Finset.sum_add_distrib, ← Finset.mul_sum]; simp [W]
+  have hwx_le_W : w x.1 ≤ W := Finset.single_le_sum (fun u _ => hw u) (Finset.mem_univ x.1)
+  have hK_pos : (0 : ℝ) < (K : ℝ) := Nat.cast_pos.mpr hK_ge1
+  have h3K1_pos : (0 : ℝ) < 3 * (K : ℝ) + 1 := by linarith
+  have hmx_lo := (hm_lo x.1).le
+  have hgap_x : δ ≤ 3 * outLoad D w x.1 + w x.1 - W := hδ_le x.1
+  have h1 : (3 * (K : ℝ) + 1) * ((K : ℝ) * (3 * outLoad D w x.1 + w x.1)) - (K : ℝ) * w x.1 ≤
+      3 * ((3 * (K : ℝ) + 1) * (∑ u ∈ outN D x.1, (m u : ℝ)) + (K : ℝ) * (m x.1 : ℝ)) := by
+    nlinarith
+  have h2 : (3 * (K : ℝ) + 1) * (∑ u : Fin n, (m u : ℝ)) ≤
+      (3 * (K : ℝ) + 1) * ((K : ℝ) * W + (n : ℝ)) :=
+    mul_le_mul_of_nonneg_left hsum_tot_hi h3K1_pos.le
+  have hkw : (K : ℝ) * w x.1 ≤ (3 * (K : ℝ) + 1) * W := by nlinarith
+  have hstep : (3 * (K : ℝ) + 1) * ((K : ℝ) * δ) ≤
+      (3 * (K : ℝ) + 1) * ((K : ℝ) * (3 * outLoad D w x.1 + w x.1 - W)) :=
+    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hgap_x hK_pos.le) h3K1_pos.le
+  have h3 : (3 * (K : ℝ) + 1) * ((K : ℝ) * δ) < (3 * (K : ℝ) + 1) * ((n : ℝ) + W) := by
+    nlinarith
+  nlinarith
+
+/-- **Sharp Real-Weighted Razborov Theorem 3.1:**
+    Every 3-free digraph avoiding `{TC, InPend, OutPend}` satisfies
+    `∃ v, 3 * outLoad D w v + w v ≤ ∑ u, w u` for EVERY real weight `w ≥ 0`. -/
+theorem sharpWeighted_ch3_of_not_hasRazborovForbidden {n : ℕ} (hn : 0 < n)
+    {D : Fin n → Fin n → Prop} [DecidableRel D]
+    (hfree : IsQFree D 3) (hno : ¬ HasRazborovForbidden D)
+    {w : Fin n → ℝ} (hw : ∀ v, 0 ≤ w v) :
+    ∃ v : Fin n, 3 * outLoad D w v + w v ≤ ∑ u : Fin n, w u := by
+  refine sharpWeighted_ch3_of_circBlowup hn (isQFree_irrefl (by decide) hfree) ?_ hw
+  intro m hm L hL
+  let T := (v : Fin n) × Fin (m v) × Fin (3 * L + 1)
+  let N : ℕ := Fintype.card T
+  have hN_pos : 0 < N := by
+    have hv0 : Fin n := ⟨0, hn⟩
+    exact Fintype.card_pos_iff.mpr ⟨⟨hv0, ⟨0, hm hv0⟩, ⟨0, by omega⟩⟩⟩
+  let e : Fin N ≃ T := (Fintype.equivFin T).symm
+  let B : Fin N → Fin N → Prop := fun a b => circBlowup D m L (e a) (e b)
+  have hfB : IsQFree B 3 := by
+    simpa [B] using isQFree_transport e.symm (isQFree_circBlowup hfree m L)
+  have hnoB : ¬ HasRazborovForbidden B := by
+    have hno0 := not_hasRazborovForbidden_circBlowup hfree hno m L
+    rintro (⟨a, b, c, d, h1, h2, h3, h4, h5, h6⟩ |
+            ⟨a, b, c, d, h1, h2, h3, h4, h5, h6⟩ |
+            ⟨a, b, c, d, h1, h2, h3, h4, h5, h6⟩)
+    · exact hno0 (Or.inl ⟨e a, e b, e c, e d, h1, h2, h3, h4,
+        ⟨fun h => h5.1 (e.injective h), h5.2.1, h5.2.2⟩,
+        ⟨fun h => h6.1 (e.injective h), h6.2.1, h6.2.2⟩⟩)
+    · exact hno0 (Or.inr (Or.inl ⟨e a, e b, e c, e d, h1, h2, h3, h4,
+        ⟨fun h => h5.1 (e.injective h), h5.2.1, h5.2.2⟩,
+        ⟨fun h => h6.1 (e.injective h), h6.2.1, h6.2.2⟩⟩))
+    · exact hno0 (Or.inr (Or.inr ⟨e a, e b, e c, e d, h1, h2, h3, h4,
+        ⟨fun h => h5.1 (e.injective h), h5.2.1, h5.2.2⟩,
+        ⟨fun h => h6.1 (e.injective h), h6.2.1, h6.2.2⟩⟩))
+  obtain ⟨a, ha⟩ := ch3_of_not_hasRazborovForbidden N hN_pos B hfB hnoB
+  refine ⟨e a, ?_⟩
+  have hcard : (outN (circBlowup D m L) (e a)).card = (outN B a).card := by
+    have himg : (outN B a).image e = outN (circBlowup D m L) (e a) := by
+      ext y; simp only [Finset.mem_image, mem_outN]
+      constructor
+      · rintro ⟨b, hab, rfl⟩; exact hab
+      · intro h; exact ⟨e.symm y, by simpa [B] using h, by simp⟩
+    rw [← himg, Finset.card_image_of_injective _ e.injective]
+  rw [hcard]; exact ha
+
+/-- **Sharp Real-Weighted Single-Forbidden-Subgraph Razborov Theorem:**
+    Every finite maximal 3-free `¬TC` digraph satisfies `∃ v, 3 * outLoad D w v + w v ≤ ∑ u, w u`
+    for EVERY real weight `w ≥ 0`! -/
+theorem sharpWeighted_ch3_of_shortReturnComplete_not_tc {n : ℕ} (hn : 0 < n)
+    {D : Fin n → Fin n → Prop} [DecidableRel D]
+    (hfree : IsQFree D 3) (hcomp : ShortReturnComplete D 3)
+    (hnoTC : ¬ HasInducedTwistedCircle D)
+    {w : Fin n → ℝ} (hw : ∀ v, 0 ≤ w v) :
+    ∃ v : Fin n, 3 * outLoad D w v + w v ≤ ∑ u : Fin n, w u := by
+  have ⟨hnoOut, hnoIn⟩ := not_pendants_of_shortReturnComplete_not_tc n D hfree hcomp hnoTC
+  refine sharpWeighted_ch3_of_not_hasRazborovForbidden hn hfree ?_ hw
+  rintro (h1 | h2 | h3)
+  · exact hnoTC h1
+  · exact hnoIn h2
+  · exact hnoOut h3
+
+/-- **Sharp Real-Weighted 4-Free `CH(3)`** (direct from `MultiResidualBCCT` `k = 3`). -/
+theorem sharpWeighted_ch3_of_fourFree {n : ℕ} (hn : 0 < n)
+    {D : Fin n → Fin n → Prop} [DecidableRel D]
+    (hfour : IsQFree D 4) {w : Fin n → ℝ} (hw : ∀ v, 0 ≤ w v) :
+    ∃ v : Fin n, 3 * outLoad D w v + w v ≤ ∑ u : Fin n, w u := by
+  obtain ⟨v, hv⟩ := kFoldSeymour_realWeighted_of_twoKSubTwoFree (k := 3) (by decide) hn hfour w hw
+  refine ⟨v, ?_⟩
+  have hv_not : v ∉ reachLe D 3 v :=
+    not_mem_reachLe_self_of_isQFree (fun k hk1 hk3 => hfour k hk1 (by omega)) v
+  have hsub : reachLe D 3 v ⊆ Finset.univ.erase v := fun x hx =>
+    Finset.mem_erase.mpr ⟨fun h => hv_not (h ▸ hx), Finset.mem_univ x⟩
+  have hle : reachLeLoad D 3 w v ≤ ∑ u ∈ Finset.univ.erase v, w u :=
+    Finset.sum_le_sum_of_subset_of_nonneg hsub fun u _ _ => hw u
+  have herase : (∑ u ∈ Finset.univ.erase v, w u) + w v = ∑ u : Fin n, w u :=
+    Finset.sum_erase_add Finset.univ w (Finset.mem_univ v)
+  norm_num at hv
+  linarith
+
+/-- **Weighted `√d`-Sullivan-2 Exact Identity** (arbitrary positive weights `w > 0`). -/
+theorem weighted_sqrt_sullivan2_exact_identity {n : ℕ} {D : Fin n → Fin n → Prop} [DecidableRel D]
+    {w : Fin n → ℝ} (hin : ∀ x : Fin n, 0 < inLoadW D w x) :
+    let d : Fin n → ℝ := fun x => inLoadW D w x
+    let e : Fin n → ℝ := fun x => outLoad D w x
+    let b : Fin n → ℝ := fun x => inLoadW D w x + ∑ z ∈ secondOutN (revAdj D) x, w z
+    ∑ x : Fin n, w x * Real.sqrt (d x) * (b x - 2 * e x) =
+      ∑ x : Fin n, ∑ y ∈ inN D x,
+        (w x * w y / Real.sqrt (d x)) * ((Real.sqrt (d x) - Real.sqrt (d y)) ^ 2 + (b x - d x - d y)) := by
+  intro d e b
+  have hsq_pos : ∀ x : Fin n, 0 < Real.sqrt (d x) := fun x => Real.sqrt_pos.mpr (hin x)
+  have hterm : ∀ x : Fin n, ∀ y ∈ inN D x,
+      (w x * w y / Real.sqrt (d x)) * ((Real.sqrt (d x) - Real.sqrt (d y)) ^ 2 + (b x - d x - d y)) =
+      w x * w y * b x / Real.sqrt (d x) - 2 * (w x * w y * Real.sqrt (d y)) := by
+    intro x y _
+    have hsx : Real.sqrt (d x) ≠ 0 := (hsq_pos x).ne'
+    have hdx : Real.sqrt (d x) ^ 2 = d x := Real.sq_sqrt (hin x).le
+    have hdy : Real.sqrt (d y) ^ 2 = d y := Real.sq_sqrt (hin y).le
+    have hexp : (Real.sqrt (d x) - Real.sqrt (d y)) ^ 2 + (b x - d x - d y) =
+        b x - 2 * Real.sqrt (d x) * Real.sqrt (d y) := by
+      have h1 : (Real.sqrt (d x) - Real.sqrt (d y)) ^ 2 =
+          Real.sqrt (d x) ^ 2 - 2 * Real.sqrt (d x) * Real.sqrt (d y) + Real.sqrt (d y) ^ 2 := by ring
+      rw [h1, hdx, hdy]; ring
+    rw [hexp]; field_simp [hsx]
+  have hrhs :
+      ∑ x : Fin n, ∑ y ∈ inN D x,
+        (w x * w y / Real.sqrt (d x)) * ((Real.sqrt (d x) - Real.sqrt (d y)) ^ 2 + (b x - d x - d y)) =
+      (∑ x : Fin n, ∑ y ∈ inN D x, w x * w y * b x / Real.sqrt (d x)) -
+        2 * (∑ x : Fin n, ∑ y ∈ inN D x, w x * w y * Real.sqrt (d y)) := by
+    calc ∑ x : Fin n, ∑ y ∈ inN D x,
+            (w x * w y / Real.sqrt (d x)) * ((Real.sqrt (d x) - Real.sqrt (d y)) ^ 2 + (b x - d x - d y))
+        = ∑ x : Fin n, ∑ y ∈ inN D x,
+            (w x * w y * b x / Real.sqrt (d x) - 2 * (w x * w y * Real.sqrt (d y))) :=
+          Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y hy => hterm x y hy
+      _ = (∑ x : Fin n, ∑ y ∈ inN D x, w x * w y * b x / Real.sqrt (d x)) -
+            ∑ x : Fin n, ∑ y ∈ inN D x, 2 * (w x * w y * Real.sqrt (d y)) := by
+          simp only [Finset.sum_sub_distrib]
+      _ = (∑ x : Fin n, ∑ y ∈ inN D x, w x * w y * b x / Real.sqrt (d x)) -
+            2 * (∑ x : Fin n, ∑ y ∈ inN D x, w x * w y * Real.sqrt (d y)) := by
+          congr 1; simp only [← Finset.mul_sum]
+  rw [hrhs]
+  have hpart1 : ∑ x : Fin n, ∑ y ∈ inN D x, w x * w y * b x / Real.sqrt (d x) =
+      ∑ x : Fin n, w x * Real.sqrt (d x) * b x := by
+    refine Finset.sum_congr rfl fun x _ => ?_
+    have hsx : Real.sqrt (d x) ≠ 0 := (hsq_pos x).ne'
+    have hdx : Real.sqrt (d x) ^ 2 = d x := Real.sq_sqrt (hin x).le
+    have hpull : ∑ y ∈ inN D x, w x * w y * b x / Real.sqrt (d x) =
+        (∑ y ∈ inN D x, w y) * (w x * b x / Real.sqrt (d x)) := by
+      rw [Finset.sum_mul]
+      refine Finset.sum_congr rfl fun y _ => by ring
+    rw [hpull]
+    have hd_eq : ∑ y ∈ inN D x, w y = d x := rfl
+    rw [hd_eq]
+    have hdiv : d x / Real.sqrt (d x) = Real.sqrt (d x) := by
+      rw [div_eq_iff hsx, ← sq, hdx]
+    calc d x * (w x * b x / Real.sqrt (d x))
+        = w x * (d x / Real.sqrt (d x)) * b x := by ring
+      _ = w x * Real.sqrt (d x) * b x := by rw [hdiv]
+  have hpart2 : ∑ x : Fin n, ∑ y ∈ inN D x, w x * w y * Real.sqrt (d y) =
+      ∑ y : Fin n, w y * Real.sqrt (d y) * e y := by
+    have hswap : ∑ x : Fin n, ∑ y ∈ inN D x, w x * w y * Real.sqrt (d y) =
+        ∑ x : Fin n, ∑ y : Fin n, if D y x then w x * w y * Real.sqrt (d y) else 0 := by
+      refine Finset.sum_congr rfl fun x _ => ?_
+      rw [← Finset.sum_filter]
+      exact Finset.sum_congr (by ext y; simp [mem_inN]) (fun _ _ => rfl)
+    rw [hswap, Finset.sum_comm]
+    refine Finset.sum_congr rfl fun y _ => ?_
+    have hfilt : (∑ x : Fin n, if D y x then w x * w y * Real.sqrt (d y) else 0) =
+        ∑ x ∈ outN D y, w x * w y * Real.sqrt (d y) := by
+      rw [← Finset.sum_filter]
+      exact Finset.sum_congr (by ext x; simp [mem_outN]) (fun _ _ => rfl)
+    rw [hfilt]
+    unfold e outLoad
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun x _ => by ring
+  rw [hpart1, hpart2, Finset.mul_sum, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun x _ => by ring
+
+/-- **Sharp Real-Weighted `CH(3)` Without Transitive Triangles (Allowing Arbitrary `TC`):** -/
+theorem sharpWeighted_ch3_of_no_transitiveTriangle :
+    ∀ n : ℕ, 0 < n → ∀ (D : Fin n → Fin n → Prop) [DecidableRel D],
+      IsQFree D 3 → (∀ a b c : Fin n, ¬ (D a b ∧ D b c ∧ D a c)) →
+      ∀ (w : Fin n → ℝ), (∀ x, 0 < w x) →
+        ∃ v : Fin n, 3 * outLoad D w v + w v ≤ ∑ u : Fin n, w u := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    intro hn D _ hfree hnotri w hw
+    by_cases hsrc : ∃ v : Fin n, (inN D v).card = 0
+    · obtain ⟨v0, hv0⟩ := hsrc
+      by_cases hn1 : n = 1
+      · refine ⟨v0, ?_⟩
+        have h0 : outN D v0 = ∅ := by
+          rw [Finset.eq_empty_iff_forall_notMem]
+          intro u hu
+          have hvu : D v0 u := mem_outN.mp hu
+          have hne : v0 ≠ u := fun h => isQFree_irrefl (by decide) hfree v0 (h ▸ hvu)
+          have h1 := v0.isLt; have h2 := u.isLt; exact hne (Fin.ext (by omega))
+        have hout0 : outLoad D w v0 = 0 := by simp [outLoad, h0]
+        rw [hout0, mul_zero, zero_add]
+        exact Finset.single_le_sum (fun u _ => (hw u).le) (Finset.mem_univ v0)
+      · let S : Finset (Fin n) := Finset.univ.erase v0
+        have hScard : S.card = n - 1 := by simp [S]
+        let e : Fin S.card ≃ {x : Fin n // x ∈ S} :=
+          (Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
+        let D' : Fin S.card → Fin S.card → Prop := fun a b => D (e a).1 (e b).1
+        have hfree' : IsQFree D' 3 := by
+          simpa [D'] using isQFree_transport e.symm (isQFree_subtype hfree (· ∈ S))
+        let w' : Fin S.card → ℝ := fun a => w (e a).1
+        obtain ⟨a, ha⟩ := ih S.card (by omega) (by omega) D' hfree'
+          (fun a b c h => hnotri (e a).1 (e b).1 (e c).1 h) w' (fun a => hw _)
+        have hout_eq : outLoad D' w' a = outLoad D w (e a).1 := by
+          unfold outLoad
+          have hbij : ∑ b ∈ outN D' a, w' b = ∑ u ∈ (outN D' a).image (fun b => (e b).1), w u := by
+            rw [Finset.sum_image (fun b1 _ b2 _ h => e.injective (Subtype.ext h))]
+          rw [hbij]; congr 1; ext u
+          simp only [Finset.mem_image, mem_outN]
+          constructor
+          · rintro ⟨b, hab, rfl⟩; exact hab
+          · intro hau
+            have hu_ne : u ≠ v0 := by
+              intro hEq; subst hEq
+              have := Finset.card_pos.mpr ⟨(e a).1, mem_inN.mpr hau⟩
+              omega
+            exact ⟨e.symm ⟨u, Finset.mem_erase.mpr ⟨hu_ne, Finset.mem_univ u⟩⟩,
+              by simpa [D'] using hau, by simp⟩
+        have hsum_lt : ∑ b : Fin S.card, w' b ≤ ∑ u : Fin n, w u := by
+          have hsum_S : ∑ b : Fin S.card, w' b = ∑ u ∈ S, w u := by
+            rw [← Finset.sum_attach S w]; exact Equiv.sum_comp e (fun x : S => w x.1)
+          rw [hsum_S]
+          exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ S) fun u _ _ => (hw u).le
+        rw [hout_eq] at ha
+        exact ⟨(e a).1, le_trans ha hsum_lt⟩
+    · push Not at hsrc
+      have hin : ∀ x : Fin n, 0 < inLoadW D w x := fun x => by
+        obtain ⟨y, hy⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero (hsrc x))
+        exact Finset.sum_pos (fun u _ => hw u) ⟨y, hy⟩
+      have hid := weighted_sqrt_sullivan2_exact_identity (w := w) hin
+      dsimp only at hid
+      have hsub : ∀ x : Fin n, ∀ y ∈ inN D x, inN D y ⊆ secondOutN (revAdj D) x := by
+        intro x y hy z hz
+        have hyx : D y x := mem_inN.mp hy
+        have hzy : D z y := mem_inN.mp hz
+        refine Finset.mem_sdiff.mpr ⟨Finset.mem_biUnion.mpr ⟨y, mem_outN.mpr hyx, mem_outN.mpr hzy⟩, ?_⟩
+        simp only [Finset.mem_union, mem_outN, Finset.mem_singleton, revAdj, not_or]
+        exact ⟨fun hzx => hnotri z y x ⟨hzy, hyx, hzx⟩,
+          fun hzx => isQFree_asym (by decide) hfree hzy (hzx ▸ hyx)⟩
+      have hnn : 0 ≤ ∑ x : Fin n,
+          w x * Real.sqrt (inLoadW D w x) *
+            ((inLoadW D w x + ∑ z ∈ secondOutN (revAdj D) x, w z) - 2 * outLoad D w x) := by
+        rw [hid]
+        refine Finset.sum_nonneg fun x _ => Finset.sum_nonneg fun y hy => ?_
+        have h1 : 0 ≤ w x * w y / Real.sqrt (inLoadW D w x) :=
+          div_nonneg (mul_nonneg (hw x).le (hw y).le) (Real.sqrt_nonneg _)
+        have h2 : 0 ≤ (Real.sqrt (inLoadW D w x) - Real.sqrt (inLoadW D w y)) ^ 2 := sq_nonneg _
+        have h3 : inLoadW D w y ≤ ∑ z ∈ secondOutN (revAdj D) x, w z :=
+          Finset.sum_le_sum_of_subset_of_nonneg (hsub x y hy) fun u _ _ => (hw u).le
+        exact mul_nonneg h1 (by linarith)
+      have hex : ∃ x : Fin n,
+          2 * outLoad D w x ≤ inLoadW D w x + ∑ z ∈ secondOutN (revAdj D) x, w z := by
+        by_contra hall
+        push Not at hall
+        have hlt_zero :
+            ∑ x : Fin n, w x * Real.sqrt (inLoadW D w x) *
+              ((inLoadW D w x + ∑ z ∈ secondOutN (revAdj D) x, w z) - 2 * outLoad D w x) <
+            ∑ _x : Fin n, (0 : ℝ) := by
+          refine Finset.sum_lt_sum_of_nonempty ⟨⟨0, hn⟩, Finset.mem_univ _⟩ fun x _ => ?_
+          have hpos : 0 < w x * Real.sqrt (inLoadW D w x) :=
+            mul_pos (hw x) (Real.sqrt_pos.mpr (hin x))
+          have hneg : (inLoadW D w x + ∑ z ∈ secondOutN (revAdj D) x, w z) - 2 * outLoad D w x < 0 := by
+            linarith [hall x]
+          exact mul_neg_of_pos_of_neg hpos hneg
+        simp only [Finset.sum_const_zero] at hlt_zero
+        linarith
+      obtain ⟨x, hx⟩ := hex
+      refine ⟨x, ?_⟩
+      have hdisj_OI : Disjoint (outN D x) (inN D x) := by
+        rw [Finset.disjoint_left]; intro z h1 h2
+        exact isQFree_asym (by decide) hfree (mem_outN.mp h1) (mem_inN.mp h2)
+      have hdisj_I2 : Disjoint (inN D x) (secondOutN (revAdj D) x) := by
+        rw [Finset.disjoint_left]; intro z h1 h2
+        exact (Finset.mem_sdiff.mp h2).2
+          (Finset.mem_union_left _ ((mem_outN (adj := revAdj D)).mpr ((mem_inN (adj := D)).mp h1)))
+      have hdisj_O2 : Disjoint (outN D x) (secondOutN (revAdj D) x) := by
+        rw [Finset.disjoint_left]; intro z h1 h2
+        obtain ⟨y, hyI, hzy⟩ := Finset.mem_biUnion.mp (Finset.mem_sdiff.mp h2).1
+        exact hfree 3 (by decide) le_rfl x
+          ⟨z, mem_outN.mp h1, ⟨y, (mem_outN (adj := revAdj D)).mp hzy, ⟨x, (mem_outN (adj := revAdj D)).mp hyI, rfl⟩⟩⟩
+      have hx_not : x ∉ outN D x ∪ (inN D x ∪ secondOutN (revAdj D) x) := by
+        simp only [Finset.mem_union, mem_outN, mem_inN, not_or]
+        refine ⟨isQFree_irrefl (by decide) hfree x, isQFree_irrefl (by decide) hfree x, ?_⟩
+        intro hx2; exact (Finset.mem_sdiff.mp hx2).2 (Finset.mem_union_right _ (by simp))
+      have hsum_le :
+          w x + outLoad D w x + (inLoadW D w x + ∑ z ∈ secondOutN (revAdj D) x, w z) ≤
+          ∑ u : Fin n, w u := by
+        have hdisj1 : Disjoint (outN D x) (inN D x ∪ secondOutN (revAdj D) x) :=
+          Finset.disjoint_union_right.mpr ⟨hdisj_OI, hdisj_O2⟩
+        have htot :
+            w x + (∑ u ∈ outN D x ∪ (inN D x ∪ secondOutN (revAdj D) x), w u) =
+            ∑ u ∈ insert x (outN D x ∪ (inN D x ∪ secondOutN (revAdj D) x)), w u :=
+          (Finset.sum_insert hx_not).symm
+        rw [Finset.sum_union hdisj1, Finset.sum_union hdisj_I2] at htot
+        have hle := Finset.sum_le_sum_of_subset_of_nonneg
+          (Finset.subset_univ (insert x (outN D x ∪ (inN D x ∪ secondOutN (revAdj D) x))))
+          fun u _ _ => (hw u).le
+        unfold outLoad inLoadW; linarith
+      linarith
+
+/-! #### Part 9C: Modularly Prime Extreme-Point Weighted `CH(3)` Obstruction (`LeastSharpWeightedCH3`) -/
+
+/-- **THE TIP-TOP WEIGHTED-MINIMAL `CH(3)` CAPSTONE TARGET (`LeastSharpWeightedCH3 n`):**
+    100% equivalent to full literal `CaccettaHaggkvistFixedQ 3`, while carrying maximal 3-freeness
+    (`ShortReturnComplete`), strict positive weights `w > 0`, uniform margin `lam > 1`, universal
+    smaller-order sharp weighted `CH(3)`, AND extreme-point non-degeneracy (`h_extremal`). -/
+structure LeastSharpWeightedCH3 (n : ℕ) where
+  hn : 0 < n
+  adj : Fin n → Fin n → Prop
+  decAdj : DecidableRel adj
+  hfree : IsQFree adj 3
+  hcomplete : ShortReturnComplete adj 3
+  w : Fin n → ℝ
+  hw_pos : ∀ v : Fin n, 0 < w v
+  hW : ∑ v : Fin n, w v = 1
+  lam : ℝ
+  hlam : 1 < lam
+  hdeg : ∀ v : Fin n, lam ≤ 3 * outLoad adj w v + w v
+  hmin_sharp : ∀ m : ℕ, m < n → 0 < m → ∀ (E : Fin m → Fin m → Prop) [DecidableRel E],
+    IsQFree E 3 → ∀ (u : Fin m → ℝ), (∀ x, 0 ≤ u x) →
+      ∃ x : Fin m, 3 * outLoad E u x + u x ≤ ∑ y : Fin m, u y
+  h_extremal : ∀ d : Fin n → ℝ,
+    (∑ v : Fin n, d v = 0) →
+    (∀ v : Fin n, 3 * outLoad adj w v + w v = lam → 3 * outLoad adj d v + d v = 0) →
+    d = 0
+
+attribute [instance] LeastSharpWeightedCH3.decAdj
+
+/-- **100% Equivalence (`¬ LeastSharpWeightedCH3 ⇒ Full Literal CH(3)`):**
+    Extracts a minimum-order sharp-weighted counterexample `(adj, w, lam)` with `ShortReturnComplete`
+    and extreme-point non-degeneracy `h_extremal` (via maximizing `∑ (w v)^2` on the optimal-margin
+    polytope `P`). -/
+theorem literal_CH3_of_no_leastSharpWeighted3
+    (hno : ∀ n : ℕ, ¬ Nonempty (LeastSharpWeightedCH3 n)) :
+    CaccettaHaggkvistFixedQ 3 := by
+  classical
+  have hsharp : ∀ n : ℕ, 0 < n → ∀ (D : Fin n → Fin n → Prop) [DecidableRel D],
+      IsQFree D 3 → ∀ (w : Fin n → ℝ), (∀ v, 0 ≤ w v) →
+        ∃ v : Fin n, 3 * outLoad D w v + w v ≤ ∑ u : Fin n, w u := by
+    by_contra hfail
+    let bad : ℕ → Prop := fun n =>
+      0 < n ∧ ∃ (D : Fin n → Fin n → Prop) (_ : DecidableRel D),
+        IsQFree D 3 ∧ ∃ (w : Fin n → ℝ), (∀ v, 0 ≤ w v) ∧
+          ∀ v : Fin n, ∑ u : Fin n, w u < 3 * outLoad D w v + w v
+    have hex : ∃ n, bad n := by
+      push Not at hfail
+      rcases hfail with ⟨n, hn, D, hdec, hf, w, hw, hall⟩
+      exact ⟨n, hn, D, hdec, hf, w, hw, hall⟩
+    let n : ℕ := Nat.find hex
+    have hspec : bad n := Nat.find_spec hex
+    have hmin : ∀ m < n, ¬ bad m := fun m hm => Nat.find_min hex hm
+    rcases hspec with ⟨hn, D0, _, hf0, w0, hw0, hall0⟩
+    have hmin_sharp : ∀ m : ℕ, m < n → 0 < m → ∀ (E : Fin m → Fin m → Prop) [DecidableRel E],
+        IsQFree E 3 → ∀ (u : Fin m → ℝ), (∀ x, 0 ≤ u x) →
+          ∃ x : Fin m, 3 * outLoad E u x + u x ≤ ∑ y : Fin m, u y := by
+      intro m hm hm_pos E _ hfE u hu
+      by_contra hbad
+      push Not at hbad
+      exact hmin m hm ⟨hm_pos, E, inferInstance, hfE, u, hu, hbad⟩
+    obtain ⟨adj, hsub, hfree, hcomplete⟩ := exists_shortReturnComplete D0 hf0
+    have hW0_pos : 0 < ∑ u : Fin n, w0 u := by
+      have hv0 : Fin n := ⟨0, hn⟩
+      by_contra hle
+      have h0 : ∑ u : Fin n, w0 u = 0 :=
+        le_antisymm (not_lt.mp hle) (Finset.sum_nonneg fun u _ => hw0 u)
+      have hall_zero : ∀ u : Fin n, w0 u = 0 := fun u =>
+        le_antisymm (by
+          have h1 : w0 u ≤ ∑ v : Fin n, w0 v := Finset.single_le_sum (fun v _ => hw0 v) (Finset.mem_univ u)
+          linarith) (hw0 u)
+      have hlt := hall0 hv0
+      simp [outLoad, hall_zero] at hlt
+    let W0 : ℝ := ∑ u : Fin n, w0 u
+    let w1 : Fin n → ℝ := fun u => w0 u / W0
+    have hw1_nn : ∀ u, 0 ≤ w1 u := fun u => div_nonneg (hw0 u) hW0_pos.le
+    have hw1_sum : ∑ u : Fin n, w1 u = 1 := by
+      dsimp [w1]; rw [← Finset.sum_div]; exact div_self hW0_pos.ne'
+    have hw1_deg : ∀ v : Fin n, 1 < 3 * outLoad adj w1 v + w1 v := fun v => by
+      have hout_mono : outLoad D0 w0 v ≤ outLoad adj w0 v :=
+        Finset.sum_le_sum_of_subset_of_nonneg (fun u hu => mem_outN.mpr (hsub v u (mem_outN.mp hu)))
+          fun u _ _ => hw0 u
+      have hscale : 3 * outLoad adj w1 v + w1 v = (3 * outLoad adj w0 v + w0 v) / W0 := by
+        dsimp [w1, outLoad]; rw [← Finset.sum_div]; ring
+      rw [hscale, lt_div_iff₀ hW0_pos, one_mul]
+      linarith [hall0 v]
+    -- Compact simplex `Δ` in `Fin n → ℝ`
+    let Δ : Set (Fin n → ℝ) := {u | (∀ v, 0 ≤ u v) ∧ ∑ v : Fin n, u v = 1}
+    have hΔ_compact : IsCompact Δ := by
+      have hsub_box : Δ ⊆ Set.pi Set.univ (fun _ : Fin n => Set.Icc (0 : ℝ) 1) := by
+        intro u ⟨hnn, hsum⟩ v _
+        refine ⟨hnn v, ?_⟩
+        calc u v ≤ ∑ x : Fin n, u x := Finset.single_le_sum (fun x _ => hnn x) (Finset.mem_univ v)
+          _ = 1 := hsum
+      have hclosed : IsClosed Δ := by
+        have h1 : IsClosed {u : Fin n → ℝ | ∀ v, 0 ≤ u v} := by
+          have heq : {u : Fin n → ℝ | ∀ v, 0 ≤ u v} = ⋂ v : Fin n, {u : Fin n → ℝ | 0 ≤ u v} := by
+            ext u; simp
+          rw [heq]
+          exact isClosed_iInter fun v => isClosed_le continuous_const (continuous_apply v)
+        have h2 : IsClosed {u : Fin n → ℝ | ∑ v : Fin n, u v = 1} :=
+          isClosed_eq (continuous_finsetSum _ fun v _ => continuous_apply v) continuous_const
+        exact h1.inter h2
+      exact (isCompact_univ_pi fun _ => isCompact_Icc).of_isClosed_subset hclosed hsub_box
+    have hne_fin : (Finset.univ : Finset (Fin n)).Nonempty := ⟨⟨0, hn⟩, Finset.mem_univ _⟩
+    let rowVal : (Fin n → ℝ) → Fin n → ℝ := fun u v => 3 * outLoad adj u v + u v
+    have hrow_cont : ∀ v : Fin n, Continuous (fun u : Fin n → ℝ => rowVal u v) := fun v => by
+      dsimp [rowVal, outLoad]
+      exact (continuous_const.mul (continuous_finsetSum _ fun x _ => continuous_apply x)).add
+        (continuous_apply v)
+    let g : (Fin n → ℝ) → ℝ := fun u => Finset.univ.inf' hne_fin (fun v => rowVal u v)
+    have hg_cont : Continuous g := by
+      -- `inf'` of finite continuous functions is continuous
+      have haux : ∀ (S : Finset (Fin n)) (hS : S.Nonempty),
+          Continuous (fun u : Fin n → ℝ => S.inf' hS (fun v => rowVal u v)) := by
+        intro S
+        induction S using Finset.induction_on with
+        | empty => intro hS; exact absurd hS Finset.not_nonempty_empty
+        | insert a s ha ih =>
+          intro _
+          by_cases hs : s.Nonempty
+          · have heq : (fun u : Fin n → ℝ => (insert a s).inf' (Finset.insert_nonempty a s) (fun v => rowVal u v)) =
+                fun u => min (rowVal u a) (s.inf' hs (fun v => rowVal u v)) := by
+              ext u; exact Finset.inf'_insert hs (fun v => rowVal u v)
+            rw [heq]; exact (hrow_cont a).min (ih hs)
+          · rw [Finset.not_nonempty_iff_eq_empty] at hs
+            subst hs; simpa using hrow_cont a
+      exact haux Finset.univ hne_fin
+    obtain ⟨u0, hu0Δ, hu0max⟩ := hΔ_compact.exists_isMaxOn ⟨w1, hw1_nn, hw1_sum⟩ hg_cont.continuousOn
+    let lam : ℝ := g u0
+    have hlam_gt1 : 1 < lam := by
+      have hw1_le : g w1 ≤ lam := hu0max ⟨hw1_nn, hw1_sum⟩
+      have h1_lt : 1 < g w1 := (Finset.lt_inf'_iff hne_fin).mpr fun v _ => hw1_deg v
+      linarith
+    -- Maximize `f(u) = ∑ (u v)^2` on the optimal-margin polytope `P = {u ∈ Δ | lam ≤ g u}`
+    let P : Set (Fin n → ℝ) := {u | u ∈ Δ ∧ lam ≤ g u}
+    have hP_closed : IsClosed P :=
+      hΔ_compact.isClosed.inter (isClosed_le continuous_const hg_cont)
+    have hP_compact : IsCompact P := hΔ_compact.of_isClosed_subset hP_closed (fun _ h => h.1)
+    let f : (Fin n → ℝ) → ℝ := fun u => ∑ v : Fin n, (u v) ^ 2
+    have hf_cont : Continuous f :=
+      continuous_finsetSum _ fun v _ => (continuous_apply v).pow 2
+    obtain ⟨w, hwP, hwmax⟩ := hP_compact.exists_isMaxOn ⟨u0, hu0Δ, le_rfl⟩ hf_cont.continuousOn
+    have hw_nn : ∀ v, 0 ≤ w v := hwP.1.1
+    have hw_sum : ∑ v : Fin n, w v = 1 := hwP.1.2
+    have hw_deg : ∀ v : Fin n, lam ≤ 3 * outLoad adj w v + w v := fun v =>
+      le_trans hwP.2 (Finset.inf'_le (fun x => rowVal w x) (Finset.mem_univ v))
+    have hw_pos : ∀ v : Fin n, 0 < w v := by
+      intro v
+      by_contra hle
+      have hv0 : w v = 0 := le_antisymm (not_lt.mp hle) (hw_nn v)
+      by_cases hn1 : n = 1
+      · have hsum0 : ∑ x : Fin n, w x = 0 := by
+          refine Finset.sum_eq_zero fun x _ => ?_
+          have h1 := x.isLt; have h2 := v.isLt
+          have heq : x = v := Fin.ext (by omega)
+          rw [heq, hv0]
+        linarith
+      · let S : Finset (Fin n) := Finset.univ.erase v
+        have hScard : S.card = n - 1 := by simp [S]
+        let e : Fin S.card ≃ {x : Fin n // x ∈ S} :=
+          (Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
+        let E' : Fin S.card → Fin S.card → Prop := fun a b => adj (e a).1 (e b).1
+        have hfE' : IsQFree E' 3 := by
+          simpa [E'] using isQFree_transport e.symm (isQFree_subtype hfree (· ∈ S))
+        let u' : Fin S.card → ℝ := fun a => w (e a).1
+        obtain ⟨a, ha⟩ := hmin_sharp S.card (by omega) (by omega) E' hfE' u' (fun a => hw_nn _)
+        have hsum_eq : ∑ b : Fin S.card, u' b = 1 := by
+          have h1 : ∑ b : Fin S.card, u' b = ∑ x ∈ S, w x := by
+            rw [← Finset.sum_attach S w]; exact Equiv.sum_comp e (fun x : S => w x.1)
+          rw [h1]
+          have h2 := Finset.sum_erase_add Finset.univ w (Finset.mem_univ v)
+          dsimp [S]; linarith
+        have hout_eq : outLoad E' u' a = outLoad adj w (e a).1 := by
+          unfold outLoad
+          have hbij : ∑ b ∈ outN E' a, u' b = ∑ x ∈ (outN E' a).image (fun b => (e b).1), w x := by
+            rw [Finset.sum_image (fun b1 _ b2 _ h => e.injective (Subtype.ext h))]
+          rw [hbij]
+          have himg : (outN E' a).image (fun b => (e b).1) = (outN adj (e a).1).erase v := by
+            ext x; simp only [Finset.mem_image, Finset.mem_erase, mem_outN]
+            constructor
+            · rintro ⟨b, hab, rfl⟩
+              exact ⟨(Finset.mem_erase.mp (e b).2).1, hab⟩
+            · rintro ⟨hne, hax⟩
+              exact ⟨e.symm ⟨x, Finset.mem_erase.mpr ⟨hne, Finset.mem_univ x⟩⟩,
+                by simpa [E'] using hax, by simp⟩
+          rw [himg]
+          by_cases hv_in : v ∈ outN adj (e a).1
+          · have h2 := Finset.sum_erase_add (outN adj (e a).1) w hv_in; linarith
+          · rw [Finset.erase_eq_of_notMem hv_in]
+        rw [hout_eq, hsum_eq] at ha
+        have hdeg_a := hw_deg (e a).1
+        dsimp [u'] at ha
+        linarith
+    have h_extremal : ∀ d : Fin n → ℝ,
+        (∑ v : Fin n, d v = 0) →
+        (∀ v : Fin n, 3 * outLoad adj w v + w v = lam → 3 * outLoad adj d v + d v = 0) →
+        d = 0 := by
+      intro d hd0 hdtight
+      by_contra hd_ne
+      have hd_sq_pos : 0 < ∑ v : Fin n, (d v) ^ 2 := by
+        have hex_nz : ∃ v : Fin n, d v ≠ 0 := by
+          by_contra hall0; push Not at hall0; exact hd_ne (funext hall0)
+        obtain ⟨v0, hv0⟩ := hex_nz
+        have hpos0 : 0 < (d v0) ^ 2 := sq_pos_of_ne_zero hv0
+        have hle0 := Finset.single_le_sum (fun v _ => sq_nonneg (d v)) (Finset.mem_univ v0)
+        linarith
+      -- Pick a uniform `ε > 0` keeping both `w + ε d` and `w - ε d` inside `P`!
+      let M : ℝ := 1 + ∑ v : Fin n, (|d v| + |3 * outLoad adj d v + d v|)
+      have hM_pos : 0 < M := by
+        have hnn : 0 ≤ ∑ v : Fin n, (|d v| + |3 * outLoad adj d v + d v|) :=
+          Finset.sum_nonneg fun v _ => add_nonneg (abs_nonneg _) (abs_nonneg _)
+        linarith
+      let margin : Fin n → ℝ := fun v =>
+        min (w v) (if 3 * outLoad adj w v + w v = lam then w v else (3 * outLoad adj w v + w v) - lam)
+      have hmargin_pos : ∀ v : Fin n, 0 < margin v := fun v => by
+        dsimp [margin]
+        refine lt_min (hw_pos v) ?_
+        split_ifs with h
+        · exact hw_pos v
+        · exact sub_pos.mpr (lt_of_le_of_ne (hw_deg v) (Ne.symm h))
+      let m0 : ℝ := Finset.univ.inf' hne_fin margin
+      have hm0_pos : 0 < m0 := (Finset.lt_inf'_iff hne_fin).mpr fun v _ => hmargin_pos v
+      let ε : ℝ := m0 / M
+      have hε_pos : 0 < ε := div_pos hm0_pos hM_pos
+      have hstep_mem : ∀ s : ℝ, |s| = ε → (fun v => w v + s * d v) ∈ P := by
+        intro s hs
+        have hnn_s : ∀ v : Fin n, 0 ≤ w v + s * d v := fun v => by
+          have hd_le_M : |d v| ≤ M := by
+            have h1 : |d v| ≤ |d v| + |3 * outLoad adj d v + d v| := le_add_of_nonneg_right (abs_nonneg _)
+            have h2 := Finset.single_le_sum
+              (fun x _ => add_nonneg (abs_nonneg (d x)) (abs_nonneg (3 * outLoad adj d x + d x)))
+              (Finset.mem_univ v)
+            linarith
+          have hprod : |s * d v| ≤ m0 := by
+            rw [abs_mul, hs]
+            calc (m0 / M) * |d v| ≤ (m0 / M) * M := mul_le_mul_of_nonneg_left hd_le_M hε_pos.le
+              _ = m0 := div_mul_cancel₀ m0 hM_pos.ne'
+          have hm0_le : m0 ≤ w v := le_trans (Finset.inf'_le margin (Finset.mem_univ v)) (min_le_left _ _)
+          linarith [neg_abs_le (s * d v)]
+        have hsum_s : ∑ v : Fin n, (w v + s * d v) = 1 := by
+          rw [Finset.sum_add_distrib, ← Finset.mul_sum, hw_sum, hd0, mul_zero, add_zero]
+        have hdeg_s : lam ≤ g (fun v => w v + s * d v) := by
+          rw [Finset.le_inf'_iff]
+          intro v _
+          have hlin : rowVal (fun x => w x + s * d x) v =
+              (3 * outLoad adj w v + w v) + s * (3 * outLoad adj d v + d v) := by
+            dsimp [rowVal, outLoad]
+            rw [Finset.sum_add_distrib, ← Finset.mul_sum]; ring
+          rw [hlin]
+          by_cases htight : 3 * outLoad adj w v + w v = lam
+          · rw [htight, hdtight v htight, mul_zero, add_zero]
+          · have hdv_le_M : |3 * outLoad adj d v + d v| ≤ M := by
+              have h1 : |3 * outLoad adj d v + d v| ≤ |d v| + |3 * outLoad adj d v + d v| :=
+                le_add_of_nonneg_left (abs_nonneg _)
+              have h2 := Finset.single_le_sum
+                (fun x _ => add_nonneg (abs_nonneg (d x)) (abs_nonneg (3 * outLoad adj d x + d x)))
+                (Finset.mem_univ v)
+              linarith
+            have hprod : |s * (3 * outLoad adj d v + d v)| ≤ m0 := by
+              rw [abs_mul, hs]
+              calc (m0 / M) * |3 * outLoad adj d v + d v| ≤ (m0 / M) * M :=
+                    mul_le_mul_of_nonneg_left hdv_le_M hε_pos.le
+                _ = m0 := div_mul_cancel₀ m0 hM_pos.ne'
+            have hm0_le : m0 ≤ (3 * outLoad adj w v + w v) - lam := by
+              have h1 := le_trans (Finset.inf'_le margin (Finset.mem_univ v)) (min_le_right _ _)
+              dsimp [margin] at h1; simp only [htight, ↓reduceIte] at h1; exact h1
+            linarith [neg_abs_le (s * (3 * outLoad adj d v + d v))]
+        exact ⟨⟨hnn_s, hsum_s⟩, hdeg_s⟩
+      have hplus : f (fun v => w v + ε * d v) ≤ f w :=
+        hwmax (hstep_mem ε (abs_of_pos hε_pos))
+      have hminus : f (fun v => w v + (-ε) * d v) ≤ f w :=
+        hwmax (hstep_mem (-ε) (by rw [abs_neg, abs_of_pos hε_pos]))
+      have hid : f (fun v => w v + ε * d v) + f (fun v => w v + (-ε) * d v) =
+          2 * f w + 2 * ε ^ 2 * (∑ v : Fin n, (d v) ^ 2) := by
+        dsimp [f]
+        rw [← Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun v _ => by ring
+      have hstrict : 0 < 2 * ε ^ 2 * (∑ v : Fin n, (d v) ^ 2) :=
+        mul_pos (mul_pos (by norm_num) (sq_pos_of_pos hε_pos)) hd_sq_pos
+      linarith
+    exact hno n ⟨⟨hn, adj, inferInstance, hfree, hcomplete, w, hw_pos, hw_sum,
+      lam, hlam_gt1, hw_deg, hmin_sharp, h_extremal⟩⟩
+  -- Deduce literal `CaccettaHaggkvistFixedQ 3` by putting `w ≡ 1`!
+  intro n r G hn _hr hnr hloop hmin
+  by_contra hnocyc
+  have hfree := ch_noCycle_to_isQFree hloop hnocyc
+  obtain ⟨v, hv⟩ := hsharp n hn (chAdj G n) hfree (fun _ => (1 : ℝ)) (fun _ => zero_le_one)
+  unfold outLoad at hv
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one] at hv
+  have hv_nat : 3 * (outN (chAdj G n) v).card + 1 ≤ n := by exact_mod_cast hv
+  have hdeg := ch_minOutdeg_to_finset_card hmin v
+  omega
+
+/-- **100% Modular Primeness of `LeastSharpWeightedCH3`:**
+    NO non-trivial module `M` (`2 ≤ |M| < n`, of ANY internal structure!) can exist in `O.adj`.
+    In particular, `O.adj` has ZERO adjacent twins, ZERO non-adjacent twins, ZERO independent
+    modules, and ZERO transitive-tournament modules! -/
+theorem LeastSharpWeightedCH3.no_nontrivial_module {n : ℕ} (O : LeastSharpWeightedCH3 n)
+    (M : Finset (Fin n)) (hM2 : 2 ≤ M.card) (hMlt : M.card < n)
+    (hmod : ∀ x : Fin n, x ∉ M →
+      (∀ a ∈ M, ∀ b ∈ M, O.adj x a ↔ O.adj x b) ∧
+      (∀ a ∈ M, ∀ b ∈ M, O.adj a x ↔ O.adj b x)) :
+    False := by
+  have hMpos : 0 < M.card := by omega
+  let eM : Fin M.card ≃ {x : Fin n // x ∈ M} :=
+    (Fintype.equivFinOfCardEq (Fintype.card_coe M)).symm
+  let EM : Fin M.card → Fin M.card → Prop := fun a b => O.adj (eM a).1 (eM b).1
+  have hfEM : IsQFree EM 3 := by
+    simpa [EM] using isQFree_transport eM.symm (isQFree_subtype O.hfree (· ∈ M))
+  obtain ⟨a0_i, ha0_i⟩ := O.hmin_sharp M.card hMlt hMpos EM hfEM
+    (fun a => O.w (eM a).1) (fun a => (O.hw_pos _).le)
+  let a0 : Fin n := (eM a0_i).1
+  have ha0M : a0 ∈ M := (eM a0_i).2
+  have hM_out : outLoad EM (fun a => O.w (eM a).1) a0_i = ∑ y ∈ outN O.adj a0 ∩ M, O.w y := by
+    unfold outLoad
+    have hbij : ∑ b ∈ outN EM a0_i, O.w (eM b).1 =
+        ∑ y ∈ (outN EM a0_i).image (fun b => (eM b).1), O.w y := by
+      rw [Finset.sum_image (fun b1 _ b2 _ h => eM.injective (Subtype.ext h))]
+    rw [hbij]; congr 1; ext y
+    simp only [Finset.mem_image, Finset.mem_inter, mem_outN]
+    constructor
+    · rintro ⟨b, hab, rfl⟩; exact ⟨hab, (eM b).2⟩
+    · rintro ⟨hay, hyM⟩; exact ⟨eM.symm ⟨y, hyM⟩, by simpa [EM, a0] using hay, by simp⟩
+  have hM_sum : ∑ b : Fin M.card, O.w (eM b).1 = ∑ y ∈ M, O.w y := by
+    rw [← Finset.sum_attach M O.w]; exact Equiv.sum_comp eM (fun x : M => O.w x.1)
+  rw [hM_out, hM_sum] at ha0_i
+  -- Collapse `M` to single representative `a0` with weight `w(M)` on `S = (univ \ M) ∪ {a0}`!
+  let S : Finset (Fin n) := insert a0 (Finset.univ \ M)
+  have ha0_not : a0 ∉ Finset.univ \ M := by simp [ha0M]
+  have hScard : S.card = n - M.card + 1 := by
+    rw [Finset.card_insert_of_notMem ha0_not, Finset.card_sdiff_of_subset (Finset.subset_univ M),
+      Finset.card_univ, Fintype.card_fin]
+  have hSlt : S.card < n := by omega
+  have hSpos : 0 < S.card := by omega
+  let eS : Fin S.card ≃ {x : Fin n // x ∈ S} :=
+    (Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
+  let ES : Fin S.card → Fin S.card → Prop := fun a b => O.adj (eS a).1 (eS b).1
+  have hfES : IsQFree ES 3 := by
+    simpa [ES] using isQFree_transport eS.symm (isQFree_subtype O.hfree (· ∈ S))
+  let wS : Fin S.card → ℝ := fun a =>
+    if (eS a).1 = a0 then ∑ y ∈ M, O.w y else O.w (eS a).1
+  have hwS_nn : ∀ a : Fin S.card, 0 ≤ wS a := fun a => by
+    dsimp [wS]; split_ifs
+    · exact Finset.sum_nonneg fun y _ => (O.hw_pos y).le
+    · exact (O.hw_pos _).le
+  obtain ⟨b, hb⟩ := O.hmin_sharp S.card hSlt hSpos ES hfES wS hwS_nn
+  have hsum_wS : ∑ a : Fin S.card, wS a = 1 := by
+    have h1 : ∑ a : Fin S.card, wS a = ∑ x ∈ S, (if x = a0 then ∑ y ∈ M, O.w y else O.w x) := by
+      rw [← Finset.sum_attach S (fun x => if x = a0 then ∑ y ∈ M, O.w y else O.w x)]
+      exact Equiv.sum_comp eS (fun x : S => if x.1 = a0 then ∑ y ∈ M, O.w y else O.w x.1)
+    rw [h1, Finset.sum_insert ha0_not, ite_eq_left_iff.mpr (fun h => absurd rfl h)]
+    have h2 : ∑ x ∈ Finset.univ \ M, (if x = a0 then ∑ y ∈ M, O.w y else O.w x) =
+        ∑ x ∈ Finset.univ \ M, O.w x :=
+      Finset.sum_congr rfl fun x hx => by
+        have hne : x ≠ a0 := fun h => ha0_not (h ▸ hx)
+        simp [hne]
+    rw [h2, ← Finset.sum_union (Finset.disjoint_sdiff)]
+    have hunion : M ∪ (Finset.univ \ M) = Finset.univ := Finset.union_sdiff_of_subset (Finset.subset_univ M)
+    rw [hunion, O.hW]
+  rw [hsum_wS] at hb
+  have hout_eq : outLoad ES wS b =
+      ∑ x ∈ outN O.adj (eS b).1 ∩ S, (if x = a0 then ∑ y ∈ M, O.w y else O.w x) := by
+    unfold outLoad
+    have hbij : ∑ a ∈ outN ES b, wS a =
+        ∑ x ∈ (outN ES b).image (fun a => (eS a).1), (if x = a0 then ∑ y ∈ M, O.w y else O.w x) := by
+      rw [Finset.sum_image (fun a1 _ a2 _ h => eS.injective (Subtype.ext h))]
+    rw [hbij]; congr 1; ext x
+    simp only [Finset.mem_image, Finset.mem_inter, mem_outN]
+    constructor
+    · rintro ⟨a, hab, rfl⟩; exact ⟨hab, (eS a).2⟩
+    · rintro ⟨hbx, hxS⟩; exact ⟨eS.symm ⟨x, hxS⟩, by simpa [ES] using hbx, by simp⟩
+  rw [hout_eq] at hb
+  by_cases hb0 : (eS b).1 = a0
+  · -- Case `b` is the collapsed vertex `a0`:
+    have ha0_not_in : a0 ∉ outN O.adj a0 ∩ S := fun h =>
+      isQFree_irrefl (by decide) O.hfree a0 (mem_outN.mp (Finset.mem_inter.mp h).1)
+    have hset : outN O.adj a0 ∩ S = outN O.adj a0 \ M := by
+      ext x; simp only [Finset.mem_inter, Finset.mem_sdiff, Finset.mem_insert, Finset.mem_univ,
+        true_and, S, mem_outN]
+      constructor
+      · rintro ⟨h1, rfl | h2⟩
+        · exact absurd h1 (isQFree_irrefl (by decide) O.hfree a0)
+        · exact ⟨h1, h2⟩
+      · rintro ⟨h1, h2⟩; exact ⟨h1, Or.inr h2⟩
+    have hsum_out :
+        (∑ x ∈ outN O.adj a0 ∩ S, (if x = a0 then ∑ y ∈ M, O.w y else O.w x)) =
+        ∑ x ∈ outN O.adj a0 \ M, O.w x := by
+      rw [hset]
+      exact Finset.sum_congr rfl fun x hx => by
+        have hne : x ≠ a0 := fun h => (Finset.mem_sdiff.mp hx).2 (h ▸ ha0M)
+        simp [hne]
+    rw [hb0] at hb
+    rw [hsum_out] at hb
+    have hwSb : wS b = ∑ y ∈ M, O.w y := by dsimp [wS]; simp [hb0]
+    rw [hwSb] at hb
+    have hsplit : outLoad O.adj O.w a0 =
+        (∑ x ∈ outN O.adj a0 \ M, O.w x) + (∑ x ∈ outN O.adj a0 ∩ M, O.w x) := by
+      unfold outLoad
+      rw [← Finset.sum_union (Finset.disjoint_sdiff_inter _ _), Finset.sdiff_union_inter]
+    have hdeg_a0 := O.hdeg a0
+    have hlam := O.hlam
+    dsimp [a0] at ha0_i hdeg_a0 hsplit hb
+    linarith
+  · -- Case `b` is outside `M`:
+    have hb_notM : (eS b).1 ∉ M := by
+      have hmem := (eS b).2
+      simp only [S, Finset.mem_insert, Finset.mem_sdiff, Finset.mem_univ, true_and] at hmem
+      exact hmem.resolve_left hb0
+    have hwSb : wS b = O.w (eS b).1 := by dsimp [wS]; simp [hb0]
+    rw [hwSb] at hb
+    have hout_same :
+        (∑ x ∈ outN O.adj (eS b).1 ∩ S, (if x = a0 then ∑ y ∈ M, O.w y else O.w x)) =
+        outLoad O.adj O.w (eS b).1 := by
+      unfold outLoad
+      by_cases hba0 : O.adj (eS b).1 a0
+      · have hM_sub : M ⊆ outN O.adj (eS b).1 := fun y hy =>
+          mem_outN.mpr (((hmod (eS b).1 hb_notM).1 a0 ha0M y hy).mp hba0)
+        have ha0_mem : a0 ∈ outN O.adj (eS b).1 ∩ S :=
+          Finset.mem_inter.mpr ⟨mem_outN.mpr hba0, Finset.mem_insert_self _ _⟩
+        have herase : (outN O.adj (eS b).1 ∩ S).erase a0 = outN O.adj (eS b).1 \ M := by
+          ext x; simp only [Finset.mem_erase, Finset.mem_inter, Finset.mem_sdiff, S,
+            Finset.mem_insert, Finset.mem_univ, true_and]
+          constructor
+          · rintro ⟨hne, h1, rfl | h2⟩
+            · exact absurd rfl hne
+            · exact ⟨h1, h2⟩
+          · rintro ⟨h1, h2⟩; exact ⟨fun h => h2 (h ▸ ha0M), h1, Or.inr h2⟩
+        rw [← Finset.add_sum_erase _ _ ha0_mem, ite_eq_left_iff.mpr (fun h => absurd rfl h), herase]
+        have hcongr : ∑ x ∈ outN O.adj (eS b).1 \ M, (if x = a0 then ∑ y ∈ M, O.w y else O.w x) =
+            ∑ x ∈ outN O.adj (eS b).1 \ M, O.w x :=
+          Finset.sum_congr rfl fun x hx => by
+            have hne : x ≠ a0 := fun h => (Finset.mem_sdiff.mp hx).2 (h ▸ ha0M)
+            simp [hne]
+        rw [hcongr, ← Finset.sum_union (Finset.disjoint_sdiff), Finset.union_sdiff_of_subset hM_sub]
+      · have hdisj_M : Disjoint (outN O.adj (eS b).1) M := by
+          rw [Finset.disjoint_left]; intro y hyO hyM
+          exact hba0 (((hmod (eS b).1 hb_notM).1 a0 ha0M y hyM).mpr (mem_outN.mp hyO))
+        have hset : outN O.adj (eS b).1 ∩ S = outN O.adj (eS b).1 := by
+          ext x; simp only [Finset.mem_inter, S, Finset.mem_insert, Finset.mem_sdiff,
+            Finset.mem_univ, true_and]
+          constructor
+          · exact fun h => h.1
+          · intro hx; exact ⟨hx, Or.inr (Finset.disjoint_left.mp hdisj_M hx)⟩
+        rw [hset]
+        exact Finset.sum_congr rfl fun x hx => by
+          have hne : x ≠ a0 := fun h => hba0 (h ▸ mem_outN.mp hx)
+          simp [hne]
+    rw [hout_same] at hb
+    have hdeg_b := O.hdeg (eS b).1
+    have hlam := O.hlam
+    linarith
+
+/-- **Extreme-Point Tightness (`n - 1` Exact Equalities `3 * outLoad + w = lam`):** -/
+theorem LeastSharpWeightedCH3.tight_card_ge_n_sub_one {n : ℕ} (O : LeastSharpWeightedCH3 n) :
+    n - 1 ≤ (Finset.univ.filter (fun v : Fin n => 3 * outLoad O.adj O.w v + O.w v = O.lam)).card := by
+  let T : Finset (Fin n) := Finset.univ.filter (fun v => 3 * outLoad O.adj O.w v + O.w v = O.lam)
+  let L : (Fin n → ℝ) →ₗ[ℝ] (ℝ × (T → ℝ)) :=
+    { toFun := fun d => (∑ v : Fin n, d v, fun v => 3 * outLoad O.adj d v.1 + d v.1)
+      map_add' := fun d1 d2 => by
+        ext
+        · simp [Finset.sum_add_distrib]
+        · dsimp [outLoad]; rw [Finset.sum_add_distrib]; ring
+      map_smul' := fun c d => by
+        ext
+        · simp [Finset.mul_sum]
+        · dsimp [outLoad]; rw [← Finset.mul_sum]; ring }
+  have hinj : Function.Injective L := by
+    rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
+    intro d hd
+    have h0 : L d = 0 := LinearMap.mem_ker.mp hd
+    have hsum0 : ∑ v : Fin n, d v = 0 := congrArg Prod.fst h0
+    have htight0 : ∀ v : Fin n, 3 * outLoad O.adj O.w v + O.w v = O.lam →
+        3 * outLoad O.adj d v + d v = 0 := fun v hv => by
+      have hvT : v ∈ T := Finset.mem_filter.mpr ⟨Finset.mem_univ v, hv⟩
+      exact congrFun (congrArg Prod.snd h0) ⟨v, hvT⟩
+    exact O.h_extremal d hsum0 htight0
+  have hrank := LinearMap.finrank_le_finrank_of_injective hinj
+  simp only [Module.finrank_pi, Module.finrank_prod, Module.finrank_self, Fintype.card_fin,
+    Fintype.card_coe] at hrank
+  change n - 1 ≤ T.card
+  omega
+
+/-- Every `LeastSharpWeightedCH3 n` has ZERO adjacent or non-adjacent twins. -/
+theorem LeastSharpWeightedCH3.no_twins {n : ℕ} (O : LeastSharpWeightedCH3 n)
+    (hn3 : 2 < n) {a b : Fin n} (hab : a ≠ b) :
+    ¬ (∀ x : Fin n, x ≠ a → x ≠ b → (O.adj x a ↔ O.adj x b) ∧ (O.adj a x ↔ O.adj b x)) := by
+  intro htwin
+  have hM2 : 2 ≤ ({a, b} : Finset (Fin n)).card := by
+    rw [Finset.card_pair hab]
+  have hMlt : ({a, b} : Finset (Fin n)).card < n := by
+    rw [Finset.card_pair hab]; omega
+  refine O.no_nontrivial_module {a, b} hM2 hMlt fun x hx => ?_
+  have hxa : x ≠ a := fun h => hx (Finset.mem_insert.mpr (Or.inl h))
+  have hxb : x ≠ b := fun h => hx (Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton.mpr h)))
+  have ⟨h1, h2⟩ := htwin x hxa hxb
+  constructor
+  · intro u hu v hv
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hu hv
+    rcases hu with rfl | rfl <;> rcases hv with rfl | rfl
+    · exact Iff.rfl
+    · exact h1
+    · exact h1.symm
+    · exact Iff.rfl
+  · intro u hu v hv
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hu hv
+    rcases hu with rfl | rfl <;> rcases hv with rfl | rfl
+    · exact Iff.rfl
+    · exact h2
+    · exact h2.symm
+    · exact Iff.rfl
+
+/-- Every `LeastSharpWeightedCH3 n` is strongly connected. -/
+theorem LeastSharpWeightedCH3.stronglyConnected {n : ℕ} (O : LeastSharpWeightedCH3 n) :
+    StronglyConnected O.adj := by
+  classical
+  intro u v
+  let R : Finset (Fin n) := Finset.univ.filter (fun y => ∃ k, hasWalk O.adj k u y)
+  have hRne : R.Nonempty := ⟨u, Finset.mem_filter.mpr ⟨Finset.mem_univ u, 0, rfl⟩⟩
+  have hRcard : R.card = n := by
+    by_contra hne
+    have hlt : R.card < n := lt_of_le_of_ne (by simpa using Finset.card_le_card (Finset.subset_univ R)) hne
+    have hRpos : 0 < R.card := hRne.card_pos
+    let e : Fin R.card ≃ {x : Fin n // x ∈ R} :=
+      (Fintype.equivFinOfCardEq (Fintype.card_coe R)).symm
+    let ER : Fin R.card → Fin R.card → Prop := fun a b => O.adj (e a).1 (e b).1
+    have hfER : IsQFree ER 3 := by
+      simpa [ER] using isQFree_transport e.symm (isQFree_subtype O.hfree (· ∈ R))
+    obtain ⟨a, ha⟩ := O.hmin_sharp R.card hlt hRpos ER hfER (fun b => O.w (e b).1) (fun b => (O.hw_pos _).le)
+    have hout_eq : outLoad ER (fun b => O.w (e b).1) a = outLoad O.adj O.w (e a).1 := by
+      unfold outLoad
+      have hbij : ∑ b ∈ outN ER a, O.w (e b).1 = ∑ y ∈ (outN ER a).image (fun b => (e b).1), O.w y := by
+        rw [Finset.sum_image (fun b1 _ b2 _ h => e.injective (Subtype.ext h))]
+      rw [hbij]; congr 1; ext y
+      simp only [Finset.mem_image, mem_outN]
+      constructor
+      · rintro ⟨b, hab, rfl⟩; exact hab
+      · intro hay
+        obtain ⟨_, k, huk⟩ := Finset.mem_filter.mp (e a).2
+        have hyR : y ∈ R := Finset.mem_filter.mpr
+          ⟨Finset.mem_univ y, k + 1, hasWalk_append huk ⟨y, hay, rfl⟩⟩
+        exact ⟨e.symm ⟨y, hyR⟩, by simpa [ER] using hay, by simp⟩
+    have hsum_le : ∑ b : Fin R.card, O.w (e b).1 ≤ 1 := by
+      have h1 : ∑ b : Fin R.card, O.w (e b).1 = ∑ x ∈ R, O.w x := by
+        rw [← Finset.sum_attach R O.w]; exact Equiv.sum_comp e (fun x : R => O.w x.1)
+      rw [h1, ← O.hW]
+      exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ R) fun x _ _ => (O.hw_pos x).le
+    rw [hout_eq] at ha
+    linarith [O.hdeg (e a).1, O.hlam]
+  have hRuniv : R = Finset.univ := Finset.eq_univ_of_card R (by simpa using hRcard)
+  have hvR : v ∈ R := hRuniv ▸ Finset.mem_univ v
+  exact (Finset.mem_filter.mp hvR).2
+
+/-- Every `LeastSharpWeightedCH3 n` MUST contain an induced `Twisted Circle`. -/
+theorem LeastSharpWeightedCH3.exists_tc {n : ℕ} (O : LeastSharpWeightedCH3 n) :
+    HasInducedTwistedCircle O.adj := by
+  by_contra hnoTC
+  obtain ⟨v, hv⟩ := sharpWeighted_ch3_of_shortReturnComplete_not_tc O.hn O.hfree O.hcomplete hnoTC
+    (fun u => (O.hw_pos u).le)
+  rw [O.hW] at hv
+  linarith [O.hdeg v, O.hlam]
+
+/-- Every `LeastSharpWeightedCH3 n` MUST contain a directed 4-cycle. -/
+theorem LeastSharpWeightedCH3.exists_fourCycle {n : ℕ} (O : LeastSharpWeightedCH3 n) :
+    ∃ a b c d : Fin n, O.adj a b ∧ O.adj b c ∧ O.adj c d ∧ O.adj d a := by
+  by_contra hno4
+  have hfour : IsQFree O.adj 4 := by
+    intro k hk1 hk4 v hw
+    by_cases hk3 : k ≤ 3
+    · exact O.hfree k hk1 hk3 v hw
+    · have hk4' : k = 4 := by omega
+      subst hk4'
+      rcases hw with ⟨b, hab, c, hbc, d, hcd, a', hda, ha'⟩
+      rw [ha'] at hda
+      exact hno4 ⟨v, b, c, d, hab, hbc, hcd, hda⟩
+  obtain ⟨v, hv⟩ := sharpWeighted_ch3_of_fourFree O.hn hfour (fun u => (O.hw_pos u).le)
+  rw [O.hW] at hv
+  linarith [O.hdeg v, O.hlam]
+
+/-- Every `LeastSharpWeightedCH3 n` MUST contain a transitive triangle. -/
+theorem LeastSharpWeightedCH3.exists_transitiveTriangle {n : ℕ} (O : LeastSharpWeightedCH3 n) :
+    ∃ a b c : Fin n, O.adj a b ∧ O.adj b c ∧ O.adj a c := by
+  by_contra hnotri
+  push Not at hnotri
+  obtain ⟨v, hv⟩ := sharpWeighted_ch3_of_no_transitiveTriangle n O.hn O.adj O.hfree
+    (fun a b c ⟨h1, h2, h3⟩ => hnotri a b c h1 h2 h3) O.w O.hw_pos
+  rw [O.hW] at hv
+  linarith [O.hdeg v, O.hlam]
+
+/-- Every `LeastSharpWeightedCH3 n` is strictly non-Eulerian (`∃ v, inLoadW < outLoad`). -/
+theorem LeastSharpWeightedCH3.exists_inLoad_lt_outLoad {n : ℕ} (O : LeastSharpWeightedCH3 n) :
+    ∃ v : Fin n, inLoadW O.adj O.w v < outLoad O.adj O.w v := by
+  obtain ⟨v, hv⟩ := weighted_snc_threeFree_direct O.hn O.hfree O.w (fun u => (O.hw_pos u).le)
+  rw [O.hW] at hv
+  exact ⟨v, by linarith [O.hdeg v, O.hlam]⟩
+
+/-- **Complete Tip-Top Anatomy Bundle on `LeastSharpWeightedCH3 n`:**
+    Bundles maximal 3-freeness, strong connectivity, `n - 1` exact tight equalities,
+    100% modular primeness, induced `TC`, directed 4-cycle, transitive triangle, and
+    strict non-Eulerianity in one theorem. -/
+theorem LeastSharpWeightedCH3.anatomy_summary {n : ℕ} (O : LeastSharpWeightedCH3 n) :
+    ShortReturnComplete O.adj 3 ∧
+    StronglyConnected O.adj ∧
+    n - 1 ≤ (Finset.univ.filter (fun v : Fin n => 3 * outLoad O.adj O.w v + O.w v = O.lam)).card ∧
+    (∀ M : Finset (Fin n), 2 ≤ M.card → M.card < n →
+      ¬ (∀ x : Fin n, x ∉ M →
+          (∀ a ∈ M, ∀ b ∈ M, O.adj x a ↔ O.adj x b) ∧
+          (∀ a ∈ M, ∀ b ∈ M, O.adj a x ↔ O.adj b x))) ∧
+    HasInducedTwistedCircle O.adj ∧
+    (∃ a b c d : Fin n, O.adj a b ∧ O.adj b c ∧ O.adj c d ∧ O.adj d a) ∧
+    (∃ a b c : Fin n, O.adj a b ∧ O.adj b c ∧ O.adj a c) ∧
+    (∃ v : Fin n, inLoadW O.adj O.w v < outLoad O.adj O.w v) :=
+  ⟨O.hcomplete, O.stronglyConnected, O.tight_card_ge_n_sub_one,
+   fun M hM2 hMlt hmod => O.no_nontrivial_module M hM2 hMlt hmod,
+   O.exists_tc, O.exists_fourCycle, O.exists_transitiveTriangle, O.exists_inLoad_lt_outLoad⟩
+
+/-! #### Part 9D: Weighted Zero-Forbidden-Subgraph Razborov 2-Path Bound & Cycle Closure -/
+
+/-- Weighted Razborov arc potential `razPhiW D w u v = w(O_u ∩ O_v) + w(I_v \ (O_u ∪ {u}))`. -/
+def razPhiW {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (u v : V) : ℝ :=
+  (∑ x ∈ outN D u ∩ outN D v, w x) + (∑ x ∈ inN D v \ (outN D u ∪ {u}), w x)
+
+/-- Weighted 2-path excess `razTwoPathW D w u v w'` on `u → v → w'`:
+    telescoping `razPhiW` around any directed cycle `c` with `∑_i razTwoPathW < 0`
+    forces `∃ i, 3 * outLoad D w (c i) < ∑ w`! -/
+def razTwoPathW {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (u v z : V) : ℝ :=
+  (3 * (∑ x ∈ outN D u ∩ outN D v, w x) - ∑ x ∈ outN D u ∩ inN D z, w x)
+  + (∑ x ∈ outN D u ∩ nonN D v ∩ outN D z, w x)
+  - ((∑ x ∈ nonN D v \ (outN D u ∪ outN D z), w x)
+    + (∑ x ∈ (nonN D v \ outN D u) ∩ inN D z, w x)
+    + (∑ x ∈ (inN D v \ (outN D u ∪ {u})) ∩ inN D z, w x)
+    + (∑ x ∈ outN D u ∩ outN D v ∩ outN D z, w x)
+    + (∑ x ∈ (outN D u ∩ outN D v) \ (outN D z ∪ inN D z), w x))
+  - (if D u z then w u else 0)
+
+/-- **Weighted Zero-Forbidden-Subgraph Exact Razborov 2-Path Bound:**
+    For EVERY 3-free digraph `D`, EVERY nonnegative weight `w : Fin n → ℝ`, and EVERY 2-path
+    `u → v → z`,
+    `(outLoad u + outLoad v + outLoad z - ∑ w) + (razPhiW u v - razPhiW v z)
+      ≤ razTwoPathW D w u v z + (w u - w v)`. -/
+theorem exact_razborov_twoPath_bound_weighted {n : ℕ}
+    {D : Fin n → Fin n → Prop} [DecidableRel D] (hfree : IsQFree D 3)
+    {w : Fin n → ℝ} (hw : ∀ x : Fin n, 0 ≤ w x)
+    {u v z : Fin n} (huv : D u v) (hvz : D v z) :
+    (outLoad D w u + outLoad D w v + outLoad D w z - ∑ x : Fin n, w x) +
+      (razPhiW D w u v - razPhiW D w v z) ≤
+      razTwoPathW D w u v z + (w v - w u) := by
+  let ind (S : Finset (Fin n)) (x : Fin n) : ℝ := if x ∈ S then w x else 0
+  let L (x : Fin n) : ℝ :=
+    ind (outN D u) x + ind (outN D v) x + ind (outN D z) x +
+    ind (inN D v \ (outN D u ∪ {u})) x - 2 * ind (outN D u ∩ outN D v) x -
+    ind (outN D v ∩ outN D z) x - ind (inN D z \ (outN D v ∪ {v})) x +
+    ind (outN D u ∩ inN D z) x
+  let R (x : Fin n) : ℝ :=
+    w x + ind (outN D u ∩ nonN D v ∩ outN D z) x
+      - ind (nonN D v \ (outN D u ∪ outN D z)) x
+      - ind ((nonN D v \ outN D u) ∩ inN D z) x
+      - ind ((inN D v \ (outN D u ∪ {u})) ∩ inN D z) x
+      - ind (outN D u ∩ outN D v ∩ outN D z) x
+      - ind ((outN D u ∩ outN D v) \ (outN D z ∪ inN D z)) x
+  have hsum_ind : ∀ S : Finset (Fin n), ∑ x : Fin n, ind S x = ∑ x ∈ S, w x := fun S => by
+    simp [ind]
+  have hL_sum : ∑ x : Fin n, L x =
+      outLoad D w u + outLoad D w v + outLoad D w z +
+      razPhiW D w u v - razPhiW D w v z +
+      ((∑ x ∈ outN D u ∩ inN D z, w x) - 3 * (∑ x ∈ outN D u ∩ outN D v, w x)) := by
+    unfold L razPhiW outLoad
+    simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hsum_ind]
+    ring
+  have hR_sum : ∑ x : Fin n, R x =
+      (∑ x : Fin n, w x) + (∑ x ∈ outN D u ∩ nonN D v ∩ outN D z, w x)
+      - ((∑ x ∈ nonN D v \ (outN D u ∪ outN D z), w x)
+        + (∑ x ∈ (nonN D v \ outN D u) ∩ inN D z, w x)
+        + (∑ x ∈ (inN D v \ (outN D u ∪ {u})) ∩ inN D z, w x)
+        + (∑ x ∈ outN D u ∩ outN D v ∩ outN D z, w x)
+        + (∑ x ∈ (outN D u ∩ outN D v) \ (outN D z ∪ inN D z), w x)) := by
+    unfold R
+    simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, hsum_ind]
+    ring
+  have hirr : ∀ a, ¬ D a a := isQFree_irrefl (by decide) hfree
+  have hasym : ∀ {a b}, D a b → ¬ D b a := fun h => isQFree_asym (by decide) hfree h
+  have hno3 : ∀ {a b c}, D a b → D b c → ¬ D c a :=
+    fun {a b c} hab hbc hca => hfree 3 (by decide) le_rfl a ⟨b, hab, ⟨c, hbc, ⟨a, hca, rfl⟩⟩⟩
+  have hne_uv : u ≠ v := fun h => hirr u (h ▸ huv)
+  have hne_vz : v ≠ z := fun h => hirr v (h ▸ hvz)
+  have hne_uz : u ≠ z := fun h => hasym huv (h ▸ hvz)
+  have hnzu : ¬ D z u := fun h => hno3 huv hvz h
+  have hLu : L u = if D u z then -w u else 0 := by
+    by_cases huz : D u z <;>
+      simp [L, ind, mem_outN, mem_inN, hirr u, hasym huv, hnzu, huv, hne_uv, huz]
+  have hRu : R u = w u := by
+    simp [R, ind, mem_outN, mem_inN, mem_nonN, hirr u, hasym huv, huv]
+  have hLv : L v = 2 * w v := by
+    simp [L, ind, mem_outN, mem_inN, huv, hvz, hirr v, hasym hvz]; ring
+  have hRv : R v = w v := by
+    simp [R, ind, mem_outN, mem_inN, mem_nonN, hirr v]
+  have hLz : L z = if D u z then 0 else w z := by
+    by_cases huz : D u z
+    · simp [L, ind, mem_outN, mem_inN, hvz, hirr z, hasym hvz, huz]; ring
+    · simp [L, ind, mem_outN, mem_inN, hvz, hirr z, hasym hvz, huz]
+  have hRz : R z = if D u z then 0 else w z := by
+    by_cases huz : D u z <;>
+      simp [R, ind, mem_outN, mem_inN, mem_nonN, hvz, hirr z, hasym hvz, huz]
+  have hbool5 : ∀ (bu bv bvi bz bzi : Bool),
+      ¬ (bv = true ∧ bvi = true) → ¬ (bz = true ∧ bzi = true) → ¬ (bvi = true ∧ bz = true) →
+      (if bu then (1 : ℤ) else 0) + (if bv then 1 else 0) + (if bz then 1 else 0) +
+      (if bvi && !bu then 1 else 0) - 2 * (if bu && bv then 1 else 0) -
+      (if bv && bz then 1 else 0) - (if bzi && !bv then 1 else 0) +
+      (if bu && bzi then 1 else 0) ≤
+      1 + (if bu && (!bv && !bvi) && bz then (1 : ℤ) else 0)
+        - (if (!bv && !bvi) && !(bu || bz) then 1 else 0)
+        - (if ((!bv && !bvi) && !bu) && bzi then 1 else 0)
+        - (if (bvi && !bu) && bzi then 1 else 0)
+        - (if bu && bv && bz then 1 else 0)
+        - (if (bu && bv) && !(bz || bzi) then 1 else 0) := by
+    intro bu bv bvi bz bzi h1 h2 h3
+    cases bu <;> cases bv <;> cases bvi <;> cases bz <;> cases bzi <;> simp_all
+  have hpt : ∀ x : Fin n, x ≠ u → x ≠ v → x ≠ z → L x ≤ R x := by
+    intro x hxu hxv _hxz
+    let bu : Bool := decide (D u x)
+    let bv : Bool := decide (D v x)
+    let bvi : Bool := decide (D x v)
+    let bz : Bool := decide (D z x)
+    let bzi : Bool := decide (D x z)
+    have h1 : ¬ (bv = true ∧ bvi = true) := by
+      rintro ⟨h1, h2⟩; exact hasym (of_decide_eq_true h1) (of_decide_eq_true h2)
+    have h2 : ¬ (bz = true ∧ bzi = true) := by
+      rintro ⟨h1, h2⟩; exact hasym (of_decide_eq_true h1) (of_decide_eq_true h2)
+    have h3 : ¬ (bvi = true ∧ bz = true) := by
+      rintro ⟨h1, h2⟩; exact hno3 hvz (of_decide_eq_true h2) (of_decide_eq_true h1)
+    have hZ : (((if bu then (1 : ℤ) else 0) + (if bv then 1 else 0) + (if bz then 1 else 0) +
+        (if bvi && !bu then 1 else 0) - 2 * (if bu && bv then 1 else 0) -
+        (if bv && bz then 1 else 0) - (if bzi && !bv then 1 else 0) +
+        (if bu && bzi then 1 else 0)) : ℝ) ≤
+        ((1 + (if bu && (!bv && !bvi) && bz then (1 : ℤ) else 0)
+          - (if (!bv && !bvi) && !(bu || bz) then 1 else 0)
+          - (if ((!bv && !bvi) && !bu) && bzi then 1 else 0)
+          - (if (bvi && !bu) && bzi then 1 else 0)
+          - (if bu && bv && bz then 1 else 0)
+          - (if (bu && bv) && !(bz || bzi) then 1 else 0)) : ℝ) := by
+      exact_mod_cast hbool5 bu bv bvi bz bzi h1 h2 h3
+    have hite : ∀ (p : Prop) [Decidable p],
+        (if p then w x else 0) = ((if p then (1 : ℝ) else 0) * w x) := by
+      intro p _; by_cases hp : p <;> simp [hp]
+    have hL_eq : L x =
+        (((if bu then (1 : ℤ) else 0) + (if bv then 1 else 0) + (if bz then 1 else 0) +
+        (if bvi && !bu then 1 else 0) - 2 * (if bu && bv then 1 else 0) -
+        (if bv && bz then 1 else 0) - (if bzi && !bv then 1 else 0) +
+        (if bu && bzi then 1 else 0)) : ℝ) * w x := by
+      simp only [L, ind, Finset.mem_inter, Finset.mem_sdiff, Finset.mem_union,
+        Finset.mem_singleton, mem_outN, mem_inN, hxu, hxv, or_false, bu, bv, bvi, bz, bzi,
+        Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq, decide_eq_false_iff_not,
+        Int.cast_ite, Int.cast_one, Int.cast_zero, add_mul, sub_mul, mul_assoc, hite]
+    have hR_eq : R x =
+        ((1 + (if bu && (!bv && !bvi) && bz then (1 : ℤ) else 0)
+          - (if (!bv && !bvi) && !(bu || bz) then 1 else 0)
+          - (if ((!bv && !bvi) && !bu) && bzi then 1 else 0)
+          - (if (bvi && !bu) && bzi then 1 else 0)
+          - (if bu && bv && bz then 1 else 0)
+          - (if (bu && bv) && !(bz || bzi) then 1 else 0)) : ℝ) * w x := by
+      have hxvT : (x ≠ v) = True := propext (iff_true_intro hxv)
+      simp only [R, ind, Finset.mem_inter, Finset.mem_sdiff, Finset.mem_union,
+        Finset.mem_singleton, mem_outN, mem_inN, mem_nonN, hxu, hxvT,
+        bu, bv, bvi, bz, bzi, Bool.and_eq_true, Bool.or_eq_false_iff, Bool.not_eq_true',
+        decide_eq_true_eq, decide_eq_false_iff_not, not_or, and_assoc,
+        not_false_eq_true, true_and, Int.cast_ite, Int.cast_one,
+        Int.cast_zero, add_mul, sub_mul, one_mul, hite]
+    rw [hL_eq, hR_eq]
+    exact mul_le_mul_of_nonneg_right hZ (hw x)
+  let T : Finset (Fin n) := {u, v, z}
+  have h1 : u ∉ ({v, z} : Finset (Fin n)) := by simp [hne_uv, hne_uz]
+  have h2 : v ∉ ({z} : Finset (Fin n)) := by simp [hne_vz]
+  have hT_L : ∑ x ∈ T, L x = (if D u z then -w u else 0) + 2 * w v + (if D u z then 0 else w z) := by
+    simp only [T, Finset.sum_insert h1, Finset.sum_insert h2, Finset.sum_singleton, hLu, hLv, hLz]
+    ring
+  have hT_R : ∑ x ∈ T, R x = w u + w v + (if D u z then 0 else w z) := by
+    simp only [T, Finset.sum_insert h1, Finset.sum_insert h2, Finset.sum_singleton, hRu, hRv, hRz]
+    ring
+  have hcompl : ∑ x ∈ Tᶜ, L x ≤ ∑ x ∈ Tᶜ, R x := by
+    refine Finset.sum_le_sum fun x hx => ?_
+    have hnotT : x ∉ T := Finset.mem_compl.mp hx
+    simp only [T, Finset.mem_insert, Finset.mem_singleton, not_or] at hnotT
+    exact hpt x hnotT.1 hnotT.2.1 hnotT.2.2
+  have hR_split : ∑ x : Fin n, R x = ∑ x ∈ T, R x + ∑ x ∈ Tᶜ, R x :=
+    (Finset.sum_add_sum_compl T R).symm
+  have hL_split : ∑ x : Fin n, L x = ∑ x ∈ T, L x + ∑ x ∈ Tᶜ, L x :=
+    (Finset.sum_add_sum_compl T L).symm
+  unfold razTwoPathW
+  rw [hT_L] at hL_split
+  rw [hT_R] at hR_split
+  split_ifs at hL_split hR_split ⊢ <;> linarith
+
+/-- **Single-Leaf Weighted Razborov Cycle Closure (`∃ cycle c, ∑ razTwoPathW < 0 ⇒ CH(3)`):**
+    Directly exposes the zero-forbidden-subgraph negative-mean-cycle target on `razTwoPathW`:
+    if every maximal 3-free digraph admits a directed cycle `c : Fin l → Fin n` with
+    `∑ i, razTwoPathW D (fun _ => 1) (c i) (c (i + 1)) (c (i + 2)) < 0`, then full literal
+    `CaccettaHaggkvistFixedQ 3` holds! -/
+theorem literal_CH3_of_razborov_neg_cycle
+    (hcyc : ∀ n : ℕ, 0 < n → ∀ (D : Fin n → Fin n → Prop) [DecidableRel D],
+      IsQFree D 3 → ShortReturnComplete D 3 → (∀ v, 0 < (outN D v).card) →
+      ∃ (l : ℕ) (_ : NeZero l) (c : Fin l → Fin n),
+        (∀ i : Fin l, D (c i) (c (i + 1))) ∧
+        ∑ i : Fin l, razTwoPathW D (fun _ => (1 : ℝ)) (c i) (c (i + 1)) (c (i + 2)) < 0) :
+    CaccettaHaggkvistFixedQ 3 := by
+  refine literal_CH3_of_no_least3 fun r n hr9 _h25 ⟨O⟩ => ?_
+  have hpos : ∀ v : Fin n, 0 < (outN O.adj v).card := fun v => by
+    have := O.hdeg v; omega
+  obtain ⟨l, hl, c, harc, hneg⟩ := hcyc n O.hn O.adj O.hfree O.hcomplete hpos
+  have hstep : ∀ i : Fin l,
+      (outLoad O.adj (fun _ => (1 : ℝ)) (c i) +
+       outLoad O.adj (fun _ => (1 : ℝ)) (c (i + 1)) +
+       outLoad O.adj (fun _ => (1 : ℝ)) (c (i + 2)) - (n : ℝ)) +
+      (razPhiW O.adj (fun _ => (1 : ℝ)) (c i) (c (i + 1)) -
+       razPhiW O.adj (fun _ => (1 : ℝ)) (c (i + 1)) (c (i + 2))) ≤
+      razTwoPathW O.adj (fun _ => (1 : ℝ)) (c i) (c (i + 1)) (c (i + 2)) := fun i => by
+    have h1 := harc i
+    have h2 := harc (i + 1)
+    rw [show i + 1 + 1 = i + 2 by ext; simp [Fin.val_add, Nat.add_assoc]] at h2
+    have hb := exact_razborov_twoPath_bound_weighted O.hfree (w := fun _ => (1 : ℝ))
+      (fun _ => zero_le_one) h1 h2
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one,
+      sub_self, add_zero] at hb
+    exact hb
+  have hsum_le := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => hstep i
+  have hshift : ∀ f : Fin l → ℝ, ∑ i : Fin l, f (i + 1) = ∑ i : Fin l, f i := fun f =>
+    Equiv.sum_comp (Equiv.addRight (1 : Fin l)) f
+  have hshift2 : ∀ f : Fin l → ℝ, ∑ i : Fin l, f (i + 2) = ∑ i : Fin l, f i := fun f =>
+    Equiv.sum_comp (Equiv.addRight (2 : Fin l)) f
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, nsmul_eq_mul] at hsum_le
+  have hs1 := hshift (fun i => outLoad O.adj (fun _ => (1 : ℝ)) (c i))
+  have hs2 := hshift2 (fun i => outLoad O.adj (fun _ => (1 : ℝ)) (c i))
+  have hs3 : ∑ i : Fin l, razPhiW O.adj (fun _ => (1 : ℝ)) (c (i + 1)) (c (i + 2)) =
+      ∑ i : Fin l, razPhiW O.adj (fun _ => (1 : ℝ)) (c i) (c (i + 1)) := by
+    convert hshift (fun i => razPhiW O.adj (fun _ => (1 : ℝ)) (c i) (c (i + 1))) using 2 with i
+    rw [show i + 1 + 1 = i + 2 by ext; simp [Fin.val_add, Nat.add_assoc]]
+  rw [hs1, hs2, hs3] at hsum_le
+  have hdeg_ge : (l : ℝ) * (n : ℝ) ≤ 3 * ∑ i : Fin l, outLoad O.adj (fun _ => (1 : ℝ)) (c i) := by
+    rw [Finset.mul_sum]
+    calc (l : ℝ) * (n : ℝ) = ∑ _i : Fin l, (n : ℝ) := by simp
+      _ ≤ ∑ i : Fin l, 3 * outLoad O.adj (fun _ => (1 : ℝ)) (c i) :=
+        Finset.sum_le_sum fun i _ => by
+          unfold outLoad
+          simp only [Finset.sum_const, nsmul_eq_mul, mul_one]
+          have h1 := O.hdeg (c i); have h2 := O.hnq
+          exact_mod_cast (by omega : n ≤ 3 * (outN O.adj (c i)).card)
+  linarith
 
 end
 
