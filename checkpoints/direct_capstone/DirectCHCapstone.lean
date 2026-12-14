@@ -467,6 +467,19 @@ import checkpoints.direct_capstone.DirectCH.BiSeymour3Free
 import checkpoints.direct_capstone.DirectCH.NoOtoISeymour
 import checkpoints.direct_capstone.DirectCH.AllQFoldSeymour
 import checkpoints.direct_capstone.DirectCH.MultiResidualBCCT
+import checkpoints.direct_capstone.DirectCH.DiagonalRows
+import checkpoints.direct_capstone.DirectCH.DiagonalRaw
+import checkpoints.direct_capstone.DirectCH.DiagonalOptimum
+import checkpoints.direct_capstone.DirectCH.DiagonalMask
+import checkpoints.direct_capstone.DirectCH.DiagonalCharge
+import checkpoints.direct_capstone.DirectCH.DiagonalThree
+import checkpoints.direct_capstone.DirectCH.DiagonalCore
+import checkpoints.direct_capstone.DirectCH.DiagonalPrices
+import checkpoints.direct_capstone.DirectCH.DiagonalInduction
+import checkpoints.direct_capstone.DirectCH.DiagonalCover
+import checkpoints.direct_capstone.DirectCH.DiagonalLiteral
+import checkpoints.direct_capstone.DirectCH.DiagonalProduct
+import checkpoints.direct_capstone.DirectCH.DiagonalSigned
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -620,6 +633,13 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `DuplexTransfer` through `DuplexDegree` prove the explicit bound
    `0.34270185 · (n - 1)` by counting uncovered nonedges in both
    orders and bounding the mass of the resulting selected arcs.
+   `DiagonalRows` through `DiagonalCore` allow the last residual to
+   lose its root and bound the cost of restoring prescribed directions.
+   `DiagonalPrices` through `DiagonalLiteral` prove literal CH at three
+   when a set of size at most the order divided by the square root of
+   eight meets both diagonals of each directed square.
+   `DiagonalProduct` and `DiagonalSigned` restrict the second price
+   budget to those diagonals and retain signed residuals at cutoff three.
    `ShortArcProduct` through `ShortArcOriented` transfer the coefficient
    to the number of outgoing arcs on digons or triangles in arbitrary
    loopless digraphs. The sharp incidence inequality is equivalent
@@ -17469,3 +17489,183 @@ info: 'LeanCH.DirectCapstone.order_ge_of_twoKSubTwoFree' depends on axioms: [pro
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.order_ge_of_twoKSubTwoFree
+
+/--
+info: 'LeanCH.DirectCapstone.kFold_subsetDeficit_of_deletionMinimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.kFold_subsetDeficit_of_deletionMinimal
+
+/--
+info: 'LeanCH.DirectCapstone.kFoldSeymour_of_noDrop_subgraphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.kFoldSeymour_of_noDrop_subgraphs
+
+/--
+info: 'LeanCH.DirectCapstone.residual_return_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.residual_return_eq
+
+/--
+info: 'LeanCH.DirectCapstone.tournament_pair_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.tournament_pair_radius
+
+/--
+info: 'LeanCH.DirectCapstone.tournament_multiResidual_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.tournament_multiResidual_radius
+
+/--
+info: 'LeanCH.DirectCapstone.multiResidual_bcct_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.multiResidual_bcct_radius
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.restore_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.restore_size
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.restore_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.restore_cost
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.raw_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.raw_oriented
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.steps
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.exists_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.exists_best
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.price
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.protect_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.protect_ext
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.unexposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.unexposed
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.obstruction
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.price_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.price_three
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.square_bound
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.degree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.degree_two
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.three_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.three_fold
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.weighted_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.weighted_cost
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.priced_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.priced_degree
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.price_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.price_floor
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.fractional_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.fractional_bound
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.cover_bound
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.no_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.no_squares
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_diagonal_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_diagonal_repair
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_square_diagonal_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_square_diagonal_cover
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_fractional_diagonals' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_fractional_diagonals
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.signed_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.signed_product
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.signed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.signed_gap

@@ -296,14 +296,53 @@ theorem residual_expand_closedExt {V : Type*} [Fintype V] [DecidableEq V]
     have hya : y = a := hH.oriented y a hya_H hay_H
     exact hxa.trans hya.symm
 
+/-- A point in a residual cannot return to its root in the residual radius.
+The extension needs only the first step of the path. -/
+theorem residual_return_eq {V : Type*} [Fintype V] [DecidableEq V]
+    {D H : V → V → Prop} {m i : ℕ} {v x : V} (hH : ClosedExt D m H)
+    (hm : 2 ≤ m) (hx : x ∈ multiResidualSet D H i v)
+    (back : v ∈ closedReachLe D i {x}) : x = v := by
+  rcases mem_closedReachLe_singleton_iff.mp back with e | ⟨l, _, le, walk⟩
+  · exact e
+  suffices ∀ n, n ≤ i → hasWalk D n x v → x = v from this l le walk
+  intro n
+  induction n with
+  | zero => exact fun _ h => h
+  | succ n ih =>
+    rintro hn ⟨z, xz, r⟩
+    have back' : v ∈ closedReachLe D i {z} := by
+      cases n with
+      | zero => exact mem_closedReachLe_singleton_iff.mpr (.inl r)
+      | succ n => exact mem_closedReachLe_singleton_iff.mpr (.inr ⟨n+1, by omega, by omega, r⟩)
+    have e := hH.oriented x z (hH.contains_reach x z
+      (mem_closedReachLe_singleton_iff.mpr (.inr ⟨1, le_rfl, by omega, z, xz, rfl⟩)))
+      (mem_multiResidualSet.mp hx z back')
+    subst z
+    exact ih (by omega) r
+
+/-- In the last layer a self entry can be missing, but it can never
+appear in the boundary used in the tournament comparison. -/
+private theorem residual_no_diagonal {V : Type*} [Fintype V] [DecidableEq V]
+    {D H : V → V → Prop} {m i j : ℕ} {v : V} (hH : ClosedExt D m H)
+    (hm : 2 ≤ m) (hj : j ≤ m)
+    (h : v ∈ closedReachLe D j (multiResidualSet D H i v)) :
+    v ∈ multiResidualSet D H i v := by
+  by_cases hi : i ≤ m - 1
+  · exact self_mem_multiResidualSet hH hi v
+  rcases mem_closedReachLe_iff.mp h with e | ⟨x, hx, l, hl, le, walk⟩
+  · exact e
+  have eq := residual_return_eq hH hm hx (mem_closedReachLe_singleton_iff.mpr
+    (.inr ⟨l, hl, by omega, walk⟩))
+  subst x; exact hx
+
 /-! ### Part 3: Tournament Base Case (`∂_j R^{(i)} ⊔ ∂_i R^{(j)} ↪ ∂_j H ⊔ ∂_i H`) -/
 
 /-- For any tournament `ClosedExt D k H` (`nonAdjCount H = 0`) and any `1 ≤ i, j ≤ k - 1`,
     `∑ v, (b_j(R^{(i)}_v) + b_i(R^{(j)}_v)) ≤ ∑ v, (b_j(H_v) + b_i(H_v))`.
     This single symmetric inequality handles both `i = j` and `i ≠ j` simultaneously! -/
-theorem tournament_pair_bound {V : Type*} [Fintype V] [DecidableEq V]
+theorem tournament_pair_radius {V : Type*} [Fintype V] [DecidableEq V]
     {D H : V → V → Prop} {k i j : ℕ}
-    (hH : ClosedExt D k H)
+    {radius : ℕ} (hr : 2 ≤ radius) (hk : k ≤ radius + 1) (hH : ClosedExt D radius H)
     (htour : ∀ u v, H u v ∨ H v u)
     (hi : i ≤ k - 1) (hj : j ≤ k - 1) :
     (∑ v : V, (closedReachLe D j (multiResidualSet D H i v) \ multiResidualSet D H i v).card) +
@@ -364,19 +403,18 @@ theorem tournament_pair_bound {V : Type*} [Fintype V] [DecidableEq V]
     have hba : H b a := (mem_multiResidualSet.mp ha) b hby
     have hab_eq : a = b := hH.oriented a b hab hba
     subst hab_eq
-    have hav : H a v := hH.contains_reach a v (closedReachLe_mono_radius D hi {a} hax)
-    have hva : H v a := (mem_multiResidualSet.mp hb) v (mem_closedReachLe_singleton_iff.mpr (Or.inl rfl))
-    have hav_eq : a = v := hH.oriented a v hav hva
+    have hav_eq := residual_return_eq hH hr hb hax
     subst hav_eq
     exact hyv2 ha
   -- Helper: case 2 maps into the partner boundary
-  have hcase2 : ∀ {a b : ℕ} {v y : V}, a ≤ k - 1 →
+  have hcase2 : ∀ {a b : ℕ} {v y : V}, b ≤ k - 1 →
+      y ∈ closedReachLe D b (multiResidualSet D H a v) →
       y ∉ multiResidualSet D H a v → H v y →
       v ∈ closedReachLe D a (multiRowSet H y) \ multiRowSet H y := by
-    intro a b v y ha hy_not Hvy
+    intro a b v y hb hy_in hy_not Hvy
     have hne : v ≠ y := by
       rintro rfl
-      exact hy_not (self_mem_multiResidualSet hH ha v)
+      exact hy_not (residual_no_diagonal hH hr (by omega) hy_in)
     have hv_notHy : v ∉ multiRowSet H y := by
       rw [mem_multiRowSet]
       intro Hyv
@@ -402,7 +440,7 @@ theorem tournament_pair_bound {V : Type*} [Fintype V] [DecidableEq V]
       split_ifs with hH12
       · exact Or.inr ⟨(p.2, p.1), by
           simp only [BHj, Finset.mem_filter, Finset.mem_univ, true_and]
-          exact hcase2 (b := j) hi (Finset.mem_sdiff.mp hp).2 hH12, rfl⟩
+          exact hcase2 (b := j) hj (Finset.mem_sdiff.mp hp).1 (Finset.mem_sdiff.mp hp).2 hH12, rfl⟩
       · exact Or.inl ⟨p, by
           simp only [BHi, Finset.mem_filter, Finset.mem_univ, true_and]
           exact Finset.mem_sdiff.mpr
@@ -413,7 +451,7 @@ theorem tournament_pair_bound {V : Type*} [Fintype V] [DecidableEq V]
       split_ifs with hH12
       · exact Or.inl ⟨(p.2, p.1), by
           simp only [BHi, Finset.mem_filter, Finset.mem_univ, true_and]
-          exact hcase2 (b := i) hj (Finset.mem_sdiff.mp hp).2 hH12, rfl⟩
+          exact hcase2 (b := i) hi (Finset.mem_sdiff.mp hp).1 (Finset.mem_sdiff.mp hp).2 hH12, rfl⟩
       · exact Or.inr ⟨p, by
           simp only [BHj, Finset.mem_filter, Finset.mem_univ, true_and]
           exact Finset.mem_sdiff.mpr
@@ -464,10 +502,30 @@ theorem tournament_pair_bound {V : Type*} [Fintype V] [DecidableEq V]
       · cases hfeq
       · exact hfeq
 
-/-- Tournament base case for the full `Φ_{Ψ_k}` sum across all `k - 1` residuals. -/
-theorem tournament_multiResidual_le {V : Type*} [Fintype V] [DecidableEq V]
-    {D H : V → V → Prop} {k : ℕ}
+theorem tournament_pair_bound {V : Type*} [Fintype V] [DecidableEq V]
+    {D H : V → V → Prop} {k i j : ℕ}
     (hH : ClosedExt D k H)
+    (htour : ∀ u v, H u v ∨ H v u)
+    (hi : i ≤ k - 1) (hj : j ≤ k - 1) :
+    (∑ v : V, (closedReachLe D j (multiResidualSet D H i v) \ multiResidualSet D H i v).card) +
+      (∑ v : V, (closedReachLe D i (multiResidualSet D H j v) \ multiResidualSet D H j v).card) ≤
+    (∑ v : V, (closedReachLe D j (multiRowSet H v) \ multiRowSet H v).card) +
+      (∑ v : V, (closedReachLe D i (multiRowSet H v) \ multiRowSet H v).card) := by
+  by_cases hk : 2 ≤ k
+  · exact tournament_pair_radius hk (by omega) hH htour hi hj
+  have eqi : i = 0 := by omega
+  have eqj : j = 0 := by omega
+  subst i j
+  have zero (X : Finset V) : closedReachLe D 0 X = X := by
+    ext x
+    rw [mem_closedReachLe_iff]
+    exact ⟨fun e => e.elim id (by rintro ⟨_,_,_,_,_,_⟩; omega), Or.inl⟩
+  simp [zero]
+
+/-- Tournament base case for the full `Φ_{Ψ_k}` sum across all `k - 1` residuals. -/
+theorem tournament_multiResidual_radius {V : Type*} [Fintype V] [DecidableEq V]
+    {D H : V → V → Prop} {k : ℕ}
+    {radius : ℕ} (hr : 2 ≤ radius) (hk : k ≤ radius + 1) (hH : ClosedExt D radius H)
     (htour : ∀ u v, H u v ∨ H v u) :
     ∑ i ∈ Finset.Icc 1 (k - 1), phiResidual D k H i ≤ (k - 1) * phiPsi D k H := by
   classical
@@ -482,7 +540,7 @@ theorem tournament_multiResidual_le {V : Type*} [Fintype V] [DecidableEq V]
         ((∑ v : V, (closedReachLe D j (multiRowSet H v) \ multiRowSet H v).card) +
          (∑ v : V, (closedReachLe D i (multiRowSet H v) \ multiRowSet H v).card)) := by
     refine Finset.sum_le_sum fun i hi => Finset.sum_le_sum fun j hj => ?_
-    exact tournament_pair_bound hH htour (Finset.mem_Icc.mp hi).2 (Finset.mem_Icc.mp hj).2
+    exact tournament_pair_radius hr hk hH htour (Finset.mem_Icc.mp hi).2 (Finset.mem_Icc.mp hj).2
   have hlhs_eq :
       ∑ i ∈ I, ∑ j ∈ I,
         ((∑ v : V, (closedReachLe D j (multiResidualSet D H i v) \ multiResidualSet D H i v).card) +
@@ -542,11 +600,20 @@ theorem tournament_multiResidual_le {V : Type*} [Fintype V] [DecidableEq V]
 
 /-! ### Part 4: Submodularity Interval Lemma & Downward Induction (All-`k` Multi-Residual BCCT) -/
 
+theorem tournament_multiResidual_le {V : Type*} [Fintype V] [DecidableEq V]
+    {D H : V → V → Prop} {k : ℕ}
+    (hH : ClosedExt D k H)
+    (htour : ∀ u v, H u v ∨ H v u) :
+    ∑ i ∈ Finset.Icc 1 (k - 1), phiResidual D k H i ≤ (k - 1) * phiPsi D k H := by
+  by_cases hk : 2 ≤ k
+  · exact tournament_multiResidual_radius hk (by omega) hH htour
+  simp [show k - 1 = 0 by omega]
+
 /-- Submodularity interval claim: if `H ⊆ H'` are `ClosedExt` with `H` saturated, then for every
     `x`, every `i`, and every `T` with `R^{(i)}_x ⊆ T ⊆ (R')^{(i)}_x`, `Ψ_k(R^{(i)}_x) ≤ Ψ_k(T)`. -/
 lemma residual_interval_min {V : Type*} [Fintype V] [DecidableEq V]
-    {D H H' : V → V → Prop} {k : ℕ}
-    (hH' : ClosedExt D k H')
+    {D H H' : V → V → Prop} {k radius : ℕ}
+    (hH' : ClosedExt D radius H')
     (hsub : ∀ a b, H a b → H' a b)
     (hsat : SaturatedExt D k H)
     (i : ℕ) (x : V) :
@@ -628,10 +695,11 @@ lemma residual_interval_min {V : Type*} [Fintype V] [DecidableEq V]
 /-- **All-`k` Multi-Residual BCCT Theorem:**
     For EVERY finite digraph `D`, EVERY `k ≥ 2`, and EVERY saturated `ClosedExt D k H`,
     `∑_{i=1}^{k-1} Φ_{Ψ_k}(R^{(i)}) ≤ (k - 1) * Φ_{Ψ_k}(H)`. -/
-theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
-    (D : V → V → Prop) (k : ℕ) :
+theorem multiResidual_bcct_radius {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) (k radius : ℕ)
+    (hr : 2 ≤ radius) (hk : k ≤ radius + 1) :
     ∀ n : ℕ, ∀ H : V → V → Prop, nonAdjCount H = n →
-      ClosedExt D k H → SaturatedExt D k H →
+      ClosedExt D radius H → SaturatedExt D k H →
       ∑ i ∈ Finset.Icc 1 (k - 1), phiResidual D k H i ≤ (k - 1) * phiPsi D k H := by
   classical
   intro n
@@ -648,7 +716,7 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
           unfold nonAdjCount
           exact Finset.card_pos.mpr ⟨(u, v), Finset.mem_filter.mpr ⟨Finset.mem_univ _, hneither⟩⟩
         omega
-      exact tournament_multiResidual_le hH htour
+      exact tournament_multiResidual_radius hr hk hH htour
     · -- Inductive step: pick `z` with nonempty non-neighbor set `U`.
       have hpos : 0 < nonAdjCount H := by omega
       unfold nonAdjCount at hpos
@@ -659,11 +727,11 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
         simp only [U, Finset.mem_filter, Finset.mem_univ, true_and, not_and, not_not]
         intro _; exact hH.refl z
       have hU_ne : U.Nonempty := ⟨u₀, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hzu₀⟩⟩
-      -- Minimize `phiPsi D k H'` among `ClosedExt D k H'` with `H ⊆ H'`,
+      -- Minimize `phiPsi D k H'` among `ClosedExt D radius H'` with `H ⊆ H'`,
       -- `multiRowSet H' v = multiRowSet H v` for `v ∉ U`, and `H' u z` for `u ∈ U`.
       let decRel : (V → V → Bool) → (V → V → Prop) := fun B a b => B a b = true
       let isComp : (V → V → Prop) → Prop := fun H' =>
-        ClosedExt D k H' ∧
+        ClosedExt D radius H' ∧
         (∀ a b, H a b → H' a b) ∧
         (∀ v, v ∉ U → ∀ b, H' v b ↔ H v b) ∧
         (∀ u ∈ U, H' u z)
@@ -1076,6 +1144,16 @@ theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
             (k - 1) * (∑ v ∈ Finset.univ \ U, psiQ D k (multiRowSet H v)) := by
         rw [hphiH', Nat.mul_add]
       omega
+
+theorem multiResidual_bcct {V : Type*} [Fintype V] [DecidableEq V]
+    (D : V → V → Prop) (k : ℕ) :
+    ∀ n : ℕ, ∀ H : V → V → Prop, nonAdjCount H = n →
+      ClosedExt D k H → SaturatedExt D k H →
+      ∑ i ∈ Finset.Icc 1 (k - 1), phiResidual D k H i ≤ (k - 1) * phiPsi D k H := by
+  by_cases hk : 2 ≤ k
+  · exact multiResidual_bcct_radius D k k hk (by omega)
+  intro n H _ _ _
+  simp [show k - 1 = 0 by omega]
 
 /-! ### Part 5: Unconditional Closure of `PsiQNoStrictDrop (2 * k - 2) k` & All-`k` Corollaries -/
 

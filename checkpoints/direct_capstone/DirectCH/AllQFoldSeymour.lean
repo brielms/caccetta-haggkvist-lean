@@ -513,11 +513,11 @@ theorem psiQ_step_identity {V : Type*} [Fintype V] [DecidableEq V]
     In ANY arc-minimal `q`-free counterexample `r` to `KFoldSeymour k`
     (`∀ v, |R_{≤k}(v)| < k * |N₁⁺(v)|`), every subset `S` with nonempty out-boundary
     `E = N₁⁺(S) \ S` satisfies `|R_{≤k}(S) \ N₁⁺(S)| < (k - 1) * |N₁⁺(S) \ S|`. -/
-theorem kFold_subsetDeficit_of_arcMinimal {V : Type*} [Fintype V] [DecidableEq V]
+theorem kFold_subsetDeficit_of_deletionMinimal {V : Type*} [Fintype V] [DecidableEq V]
     {q k : ℕ} (hk : 2 ≤ k) {r : V → V → Prop}
     (hfq : IsQFree r q)
     (hcounter : KFoldCounterexample k r)
-    (hmin : KFoldArcMinimal q k r)
+    (hmin : ∀ s, (∀ x y, s x y → r x y) → IsQFree s q → KFoldCounterexample k s → arcCard r ≤ arcCard s)
     (S : Finset V) (hE : (outImage r S \ S).Nonempty) :
     (reachLeSet r k S \ outImage r S).card < (k - 1) * (outImage r S \ S).card := by
   classical
@@ -553,7 +553,7 @@ theorem kFold_subsetDeficit_of_arcMinimal {V : Type*} [Fintype V] [DecidableEq V
         simp only [Finset.mem_filter, Finset.mem_univ, true_and, s] at hmem
         exact hmem.2 ⟨ha₀S, hb₀⟩
       · intro p hp; simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hp ⊢; exact hp.1
-    have hnotc : ¬ KFoldCounterexample k s := fun hc => not_lt_of_ge (hmin s hs_qfree hc) hcard_lt
+    have hnotc : ¬ KFoldCounterexample k s := fun hc => not_lt_of_ge (hmin s (fun _ _ h => h.1) hs_qfree hc) hcard_lt
     unfold KFoldCounterexample at hnotc; push Not at hnotc
     obtain ⟨v, hv_good⟩ := hnotc
     have hreach_sub : reachLe s k v ⊆ reachLe r k v := by
@@ -735,6 +735,15 @@ theorem kFold_subsetDeficit_of_arcMinimal {V : Type*} [Fintype V] [DecidableEq V
   dsimp only [E] at hpot_lt hmul
   omega
 
+theorem kFold_subsetDeficit_of_arcMinimal {V : Type*} [Fintype V] [DecidableEq V]
+    {q k : ℕ} (hk : 2 ≤ k) {r : V → V → Prop}
+    (hfq : IsQFree r q)
+    (hcounter : KFoldCounterexample k r)
+    (hmin : KFoldArcMinimal q k r)
+    (S : Finset V) (hE : (outImage r S \ S).Nonempty) :
+    (reachLeSet r k S \ outImage r S).card < (k - 1) * (outImage r S \ S).card := by
+  exact kFold_subsetDeficit_of_deletionMinimal hk hfq hcounter (fun s _ => hmin s) S hE
+
 /-- **Single Purely Combinatorial Open Leaf (`PsiQNoStrictDrop q k`):**
     No finite `q`-free digraph `D` on `m ≥ 2` vertices satisfies `Ψ_k(X⁺) < Ψ_k(X)` for every
     nonempty proper subset `X ⊂neq univ` (which automatically forces strong connectivity!). -/
@@ -743,42 +752,47 @@ def PsiQNoStrictDrop (q k : ℕ) : Prop :=
     ¬ (∀ X : Finset (Fin m), X.Nonempty → X ≠ Finset.univ →
         psiQ D k (closedOut D X) < psiQ D k X)
 
-/-- **Half 1 Master Reduction `PsiQNoStrictDrop q k` ⇒ `KFoldSeymour k` on all `q`-free digraphs
-    (`q ≥ 1, k ≥ 2`):** Extracts a `(vertex, arc)`-minimal counterexample, proves strong
-    connectivity from vertex-minimality, and applies `kFold_subsetDeficit_of_arcMinimal` +
-    `psiQ_step_identity` to obtain strict `Ψ_k(X⁺) < Ψ_k(X)` on every nonempty proper subset `X`! -/
-theorem kFoldSeymour_of_psiQNoStrictDrop {q k : ℕ} (hq : 1 ≤ q) (hk : 2 ≤ k)
-    (hLeaf : PsiQNoStrictDrop q k) :
-    ∀ m : ℕ, 1 ≤ m → ∀ (D : Fin m → Fin m → Prop), IsQFree D q → KFoldSeymour k D := by
+/-- It suffices to test subgraphs of the input. Vertices and arcs may both
+be discarded, so the inclusion of the surviving arcs is one-way. -/
+theorem kFoldSeymour_of_noDrop_subgraphs {q k : ℕ} (hq : 1 ≤ q) (hk : 2 ≤ k) :
+    ∀ m : ℕ, 1 ≤ m → ∀ (D : Fin m → Fin m → Prop), IsQFree D q →
+      (∀ n : ℕ, 2 ≤ n → ∀ (E : Fin n → Fin n → Prop), IsQFree E q →
+        ∀ f : Fin n ↪ Fin m, (∀ x y, E x y → D (f x) (f y)) →
+        ¬ (∀ X : Finset (Fin n), X.Nonempty → X ≠ Finset.univ →
+          psiQ E k (closedOut E X) < psiQ E k X)) → KFoldSeymour k D := by
   classical
   intro m
   induction m using Nat.strong_induction_on with
   | h m ih =>
-    intro hm D hfq
+    intro hm D hfq hLeaf
     by_contra hnot
     -- Collect all q-free counterexample relations on `Fin m` encoded as Bool matrices
     let decRel : (Fin m → Fin m → Bool) → (Fin m → Fin m → Prop) :=
       fun B a b => B a b = true
     let cands : Finset (Fin m → Fin m → Bool) :=
-      Finset.univ.filter fun B => IsQFree (decRel B) q ∧ KFoldCounterexample k (decRel B)
+      Finset.univ.filter fun B => IsQFree (decRel B) q ∧ KFoldCounterexample k (decRel B) ∧
+        ∀ x y, decRel B x y → D x y
     have hD_counter : KFoldCounterexample k D := by
       intro v; by_contra hge; exact hnot ⟨v, by omega⟩
     let B0 : Fin m → Fin m → Bool := fun a b => decide (D a b)
     have hB0_eq : decRel B0 = D := by
       funext a b; simp [decRel, B0]
     have hcands_ne : cands.Nonempty :=
-      ⟨B0, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hB0_eq ▸ hfq, hB0_eq ▸ hD_counter⟩⟩
+      ⟨B0, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hB0_eq ▸ hfq, hB0_eq ▸ hD_counter,
+        fun x y h => by rwa [hB0_eq] at h⟩⟩
     obtain ⟨Bmin, hBmin_mem, hBmin_le⟩ :=
       Finset.exists_min_image cands (fun B => arcCard (decRel B)) hcands_ne
     set r : Fin m → Fin m → Prop := decRel Bmin
     have hr_qfree : IsQFree r q := (Finset.mem_filter.mp hBmin_mem).2.1
-    have hr_counter : KFoldCounterexample k r := (Finset.mem_filter.mp hBmin_mem).2.2
-    have hr_min : KFoldArcMinimal q k r := by
-      intro s hs_q hs_c
+    have hr_counter : KFoldCounterexample k r := (Finset.mem_filter.mp hBmin_mem).2.2.1
+    have hr_sub : ∀ x y, r x y → D x y := (Finset.mem_filter.mp hBmin_mem).2.2.2
+    have hr_min : ∀ s, (∀ x y, s x y → r x y) → IsQFree s q → KFoldCounterexample k s → arcCard r ≤ arcCard s := by
+      intro s hs_sub hs_q hs_c
       let Bs : Fin m → Fin m → Bool := fun a b => decide (s a b)
       have hBs_eq : decRel Bs = s := by funext a b; simp [decRel, Bs]
       have hBs_mem : Bs ∈ cands :=
-        Finset.mem_filter.mpr ⟨Finset.mem_univ _, hBs_eq ▸ hs_q, hBs_eq ▸ hs_c⟩
+        Finset.mem_filter.mpr ⟨Finset.mem_univ _, hBs_eq ▸ hs_q, hBs_eq ▸ hs_c,
+          fun x y h => hr_sub x y (hs_sub x y (by rwa [hBs_eq] at h))⟩
       simpa [r, hBs_eq] using hBmin_le Bs hBs_mem
     have hm2 : 2 ≤ m := by
       by_contra hlt
@@ -835,7 +849,11 @@ theorem kFoldSeymour_of_psiQNoStrictDrop {q k : ℕ} (hq : 1 ≤ q) (hk : 2 ≤ 
           simpa [eX.symm_apply_apply, cx] using hac
       have hrX_qfree : IsQFree rX q := fun l hl1 hl2 a hcyc =>
         hr_qfree l hl1 hl2 (eX.symm a).1 (hwalk_to hcyc)
+      let inc : Fin m' ↪ Fin m :=
+        ⟨fun y => (eX.symm y).1, fun _ _ h => eX.symm.injective (Subtype.ext h)⟩
       obtain ⟨v0, hv0⟩ := ih m' hm'_lt hm'_pos rX hrX_qfree
+        (fun n hn E he f sub => hLeaf n hn E he (f.trans inc)
+          (fun x y h => hr_sub _ _ (sub x y h)))
       let x0 : {v : Fin m // v ∈ X} := eX.symm v0
       have hout_eq : (outImage rX {v0}).card = (outImage r {x0.1}).card := by
         refine Finset.card_bij (fun b _ => (eX.symm b).1) (fun b hb => ?_)
@@ -872,9 +890,9 @@ theorem kFoldSeymour_of_psiQNoStrictDrop {q k : ℕ} (hq : 1 ≤ q) (hk : 2 ≤ 
       have hbad := hr_counter x0.1
       omega
     -- Apply `hLeaf` to `(r, hr_qfree)` via `kFold_subsetDeficit_of_arcMinimal` + `psiQ_step_identity`
-    refine hLeaf m hm2 r hr_qfree fun X hXne hXuniv => ?_
+    refine hLeaf m hm2 r hr_qfree (Function.Embedding.refl _) hr_sub fun X hXne hXuniv => ?_
     have hEne : (outImage r X \ X).Nonempty := hstrong X hXne hXuniv
-    have hdef := kFold_subsetDeficit_of_arcMinimal hk hr_qfree hr_counter hr_min X hEne
+    have hdef := kFold_subsetDeficit_of_deletionMinimal hk hr_qfree hr_counter hr_min X hEne
     have htele := psiQ_step_identity r hk X
     have hE_eq : closedOut r X \ X = outImage r X \ X := by
       ext x; simp only [closedOut, Finset.mem_sdiff, Finset.mem_union]; tauto
@@ -885,6 +903,17 @@ theorem kFoldSeymour_of_psiQNoStrictDrop {q k : ℕ} (hq : 1 ≤ q) (hk : 2 ≤ 
     have hR_le := Finset.card_le_card hR_sub
     rw [hE_eq] at htele
     omega
+
+/-- **Half 1 Master Reduction `PsiQNoStrictDrop q k` ⇒ `KFoldSeymour k` on all `q`-free digraphs
+    (`q ≥ 1, k ≥ 2`):** Extracts a `(vertex, arc)`-minimal counterexample, proves strong
+    connectivity from vertex-minimality, and applies `kFold_subsetDeficit_of_arcMinimal` +
+    `psiQ_step_identity` to obtain strict `Ψ_k(X⁺) < Ψ_k(X)` on every nonempty proper subset `X`! -/
+theorem kFoldSeymour_of_psiQNoStrictDrop {q k : ℕ} (hq : 1 ≤ q) (hk : 2 ≤ k)
+    (hLeaf : PsiQNoStrictDrop q k) :
+    ∀ m : ℕ, 1 ≤ m → ∀ (D : Fin m → Fin m → Prop), IsQFree D q → KFoldSeymour k D := by
+  intro m hm D hfq
+  exact kFoldSeymour_of_noDrop_subgraphs hq hk m hm D hfq
+    (fun n hn E he _ _ => hLeaf n hn E he)
 
 /-- **SINGLE-LEAF DIRECT CLOSURE OF FIXED-`q` `CH(q)` (`q ≥ 2`):**
     Proving `PsiQNoStrictDrop q q` proves **FULL LITERAL `CaccettaHaggkvistFixedQ q`**! -/
