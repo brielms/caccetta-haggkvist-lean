@@ -359,7 +359,8 @@ theorem cheapCore_fourFree {V : Type} [Fintype V] [DecidableEq V]
   · exact free l hl1 hl3 a (lift hw)
   have hl_eq : l = 4 := by omega
   subst hl_eq
-  rcases hw with ⟨b, hab, c, hbc, d, hcd, a', hda, rfl⟩
+  rcases hw with ⟨b, hab, c, hbc, d, hcd, a', hda, ha'⟩
+  rw [ha'] at hda
   have r1 : 1 ≤ h c d * g b a :=
     square_opposite_reciprocal free pw pv H G hab.1 hbc.1 hcd.1 hda.1
   have r2 : 1 ≤ h a b * g d c :=
@@ -388,8 +389,9 @@ theorem cheapCore_threeFold_seymour {m : ℕ} (hm : 1 ≤ m)
     (μ : Fin m → ℝ) (hμ : ∀ x, 0 ≤ μ x) :
     ∃ x : Fin m,
       3 * outLoad (cheapCore D h g) μ x ≤ reachLeLoad (cheapCore D h g) 3 μ x := by
-  exact kFoldSeymour_realWeighted_of_twoKSubTwoFree (k := 3) (by omega) hm
+  obtain ⟨x, hx⟩ := kFoldSeymour_realWeighted_of_twoKSubTwoFree (k := 3) (by omega) hm
     (cheapCore_fourFree free pw pv H G) μ hμ
+  exact ⟨x, by simpa using hx⟩
 
 /-- **Unconditional Cheap-2-Path Exclusion Lemma:**
     In any 3-free digraph, on any directed 4-cycle `i → j → k → l → i`, an arc `j → k` with
@@ -410,7 +412,7 @@ theorem cheap_twoStep_disjoint_backHigh {V : Type} [Fintype V] [DecidableEq V]
     intro heq
     rw [← heq, mul_zero] at hrec
     linarith)
-  rw [div_lt_iff₀ hτ]
+  rw [div_lt_iff₀ hτ, mul_comm]
   have hmul : h j k * g i l < τ * g i l := mul_lt_mul_of_pos_right hcheap hgpos
   linarith
 
@@ -786,7 +788,8 @@ lemma CanPayHarmonic.toCanPay {V : Type} [Fintype V] [DecidableEq V]
   rcases hp with ⟨h, f, hplus, hminus, hpay⟩
   refine ⟨harmonicShiftX (forward (revAdj D)) (forward D),
     harmonicShiftY (forward (revAdj D)) (forward D), h, f, hplus, ?_, hpay⟩
-  simpa [harmonic_minus_u_eq, harmonic_minus_w_eq] using hminus
+  rw [harmonic_minus_u_eq, harmonic_minus_w_eq]
+  exact hminus
 
 /-- Direct reduction of literal `CH(3)` to the harmonic-mean split score (annihilating the
     `C_∞` period-`1/3` sawtooth null-mode identically). -/
