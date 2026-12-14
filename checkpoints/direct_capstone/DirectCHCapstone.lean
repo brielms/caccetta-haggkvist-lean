@@ -480,6 +480,12 @@ import checkpoints.direct_capstone.DirectCH.DiagonalCover
 import checkpoints.direct_capstone.DirectCH.DiagonalLiteral
 import checkpoints.direct_capstone.DirectCH.DiagonalProduct
 import checkpoints.direct_capstone.DirectCH.DiagonalSigned
+import checkpoints.direct_capstone.DirectCH.EchoMass
+import checkpoints.direct_capstone.DirectCH.EchoTest
+import checkpoints.direct_capstone.DirectCH.EchoMixed
+import checkpoints.direct_capstone.DirectCH.EchoBalance
+import checkpoints.direct_capstone.DirectCH.EchoFirst
+import checkpoints.direct_capstone.DirectCH.EchoLiteral
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -640,6 +646,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    eight meets both diagonals of each directed square.
    `DiagonalProduct` and `DiagonalSigned` restrict the second price
    budget to those diagonals and retain signed residuals at cutoff three.
+   `EchoMass` through `EchoLiteral` conserve the reciprocal prices and
+   allow two independent assignments on opposite paths. They give a
+   signed score test on the input and a separate test on a least failure.
    `ShortArcProduct` through `ShortArcOriented` transfer the coefficient
    to the number of outgoing arcs on digons or triangles in arbitrary
    loopless digraphs. The sharp incidence inequality is equivalent
@@ -17669,3 +17678,93 @@ info: 'LeanCH.DirectCapstone.DiagonalRepair.signed_gap' depends on axioms: [prop
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.DiagonalRepair.signed_gap
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.quote_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.quote_mass
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.quote_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.quote_test
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.quote_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.quote_pair
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.quote_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.quote_bill
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.pair_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.pair_flip
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.mixed_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.mixed_product
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.split_bound
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.law_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.law_exists
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.strict_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.strict_split
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.strict_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.strict_product
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.dense_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.dense_split
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.no_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.no_split
+
+/--
+info: 'LeanCH.DirectCapstone.DiagonalRepair.SplitThrough.no_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.DiagonalRepair.SplitThrough.no_shift
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_signed_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_signed_score
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_split_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_split_prices
