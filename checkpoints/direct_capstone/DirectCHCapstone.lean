@@ -462,6 +462,7 @@ import checkpoints.direct_capstone.DirectCH.CutStraddle
 import checkpoints.direct_capstone.DirectCH.SkewPencil
 import checkpoints.direct_capstone.DirectCH.TangentStructure
 import checkpoints.direct_capstone.DirectCH.TangentInterior
+import checkpoints.direct_capstone.DirectCH.QuadHinge
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -17086,3 +17087,111 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_inverse_symmetry_open' depends on ax
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_inverse_symmetry_open
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_quadHinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_quadHinge
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_levelBiSeymour' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_levelBiSeymour
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_levelBiSeymourStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_levelBiSeymourStrict
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_farkasDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_farkasDual
+
+/--
+info: 'LeanCH.DirectCapstone.quadHinge_of_hingeCH' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.quadHinge_of_hingeCH
+
+/--
+info: 'LeanCH.DirectCapstone.quadHinge_of_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.quadHinge_of_cut
+
+/--
+info: 'LeanCH.DirectCapstone.quadHinge_subst' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.quadHinge_subst
+
+/--
+info: 'LeanCH.DirectCapstone.quadHinge_oneWayCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.quadHinge_oneWayCut
+
+/--
+info: 'LeanCH.DirectCapstone.quadHinge_of_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.quadHinge_of_acyclic
+
+/--
+info: 'LeanCH.DirectCapstone.levelBiSeymourAlpha_of_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.levelBiSeymourAlpha_of_acyclic
+
+/--
+info: 'LeanCH.DirectCapstone.levelBiSeymourStrict_of_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.levelBiSeymourStrict_of_acyclic
+
+/--
+info: 'LeanCH.DirectCapstone.levelBiSeymourAlpha_of_monotoneBiSeymour' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.levelBiSeymourAlpha_of_monotoneBiSeymour
+
+/--
+info: 'LeanCH.DirectCapstone.monotoneBiSeymour_of_farkasDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.monotoneBiSeymour_of_farkasDual
+
+/--
+info: 'LeanCH.DirectCapstone.quadHinge_biSeymour_master_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.quadHinge_biSeymour_master_le
+
+/--
+info: 'LeanCH.DirectCapstone.quadHinge_nonEdge_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.quadHinge_nonEdge_conservation
+
+/--
+info: 'LeanCH.DirectCapstone.quadHinge_min_kkt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.quadHinge_min_kkt
+
+/--
+info: 'LeanCH.DirectCapstone.quadHinge_of_levelBiSeymour' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.quadHinge_of_levelBiSeymour
+
+/--
+info: 'LeanCH.DirectCapstone.levelBiSeymourStrict_of_biSeymourPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.levelBiSeymourStrict_of_biSeymourPack
