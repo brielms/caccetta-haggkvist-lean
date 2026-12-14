@@ -209,7 +209,6 @@ theorem ec_layerCake_credit {V : Type} [Fintype V] [DecidableEq V]
       have hjL : h i j = L := (mem_filter.mp hj).2
       rw [hjL]
       field_simp [hLpos.ne', hτ.ne']
-      ring
     have hrhs :
         ∑ k ∈ U L, (1 / τ - 1 / L) * (w k * max 0 (τ - quote D h k i)) =
           ∑ k ∈ U L, w k * (1 / τ - quote D h i k) * max 0 (τ - quote D h k i) := by
