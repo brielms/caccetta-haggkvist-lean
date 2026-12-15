@@ -528,6 +528,8 @@ import checkpoints.direct_capstone.DirectCH.MaskedPrice
 import checkpoints.direct_capstone.DirectCH.MaskedBands
 import checkpoints.direct_capstone.DirectCH.MaskedExit
 import checkpoints.direct_capstone.DirectCH.DeletionExit
+import checkpoints.direct_capstone.DirectCH.TailLiteral
+import checkpoints.direct_capstone.DirectCH.RowOrders
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -724,6 +726,11 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `DeletionExit` gives two equivalent forms of literal CH at cutoff
    three by induction on the number of deleted vertices. The rule
    for a single deletion holds within an explicit outdegree range.
+   `TailLiteral` bounds the lowest 52 percent of the outgoing mass
+   and uses the full degree list to detect short cycles. `RowOrders`
+   uses integer bounds inside successor sets and proves literal CH
+   at cutoff three through order 47, through 83 for orders congruent
+   to two modulo three and through 121 for orders congruent to one.
    `ShortArcProduct` through `ShortArcOriented` transfer the coefficient
    to the number of outgoing arcs on digons or triangles in arbitrary
    loopless digraphs. The sharp incidence inequality is equivalent
@@ -19439,3 +19446,147 @@ info: 'LeanCH.DirectCapstone.literal_CH3_iff_deletion_rule' depends on axioms: [
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_iff_deletion_rule
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Tail.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Tail.mass
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Tail.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Tail.floor
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Tail.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Tail.minimum
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Tail.at_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Tail.at_minimum
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Tail.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Tail.transfer
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Tail.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Tail.fraction
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Tail.mixed_of_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Tail.mixed_of_free
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Tail.outgoing' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Tail.outgoing
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Tail.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Tail.counts
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Tail.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Tail.distribution
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Tail.many_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Tail.many_low
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.RowRatio.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.RowRatio.row
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.RowRatio.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.RowRatio.order_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.RowRatio.through_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.RowRatio.through_fifteen
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.RowRatio.through_twenty_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.RowRatio.through_twenty_eight
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.RowRatio.through_forty_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.RowRatio.through_forty_seven
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.RowRatio.through_forty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.RowRatio.through_forty_one
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.RowRatio.small_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.RowRatio.small_order
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_degree_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_degree_list
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_many_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_many_high
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_mixed_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_mixed_tail
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_integer_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_integer_ratio
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_rounded_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_rounded_orders
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_through_47' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_through_47

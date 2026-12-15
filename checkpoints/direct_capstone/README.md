@@ -2,6 +2,8 @@
 
 [`DirectCHCapstone.lean`](DirectCHCapstone.lean) imports the [proof modules](DirectCH/) and checks their public results with `#print axioms`.
 
+**[CH at cutoff three through order 47](DegreeTail.md).** [RowOrders](DirectCH/RowOrders.lean) proves the literal cycle bound for every $n\le 3r$ through $n=47$, also through 83 for $n\equiv2\pmod3$ and 121 for $n\equiv1\pmod3$. [TailLiteral](DirectCH/TailLiteral.lean) gives a separate test on the degree list at arbitrary orders. It suffices that at least 85 percent of the vertices have outdegree at least $26r/25$. The general case remains open.
+
 **[Induction on deletion count](DeletionSteps.md).** [DeletionExit](DirectCH/DeletionExit.lean) proves that literal CH(3) is equivalent to either a single-vertex inequality or a rule allowing deletion of any nonempty proper set. The price of a surviving row increases with every lost arc. Weighted Seymour gives the next deletion for a bounded range of outdegrees. The general step remains open.
 
 **[Deleting one matching per join](MaskedArcs.md).** [MaskedExit](DirectCH/MaskedExit.lean) reduces CH(3) to the unweighted arc inequality on regular graphs of order $3d+1$ or $3d+2$. Every subset of every incoming or outgoing neighborhood has a weak degree bound, and common successor counts lie in two separated ranges. The restricted arc inequality remains open.
