@@ -541,6 +541,7 @@ import checkpoints.direct_capstone.DirectCH.GroupTurns
 import checkpoints.direct_capstone.DirectCH.ReleaseRanks
 import checkpoints.direct_capstone.DirectCH.FocusLiteral
 import checkpoints.direct_capstone.DirectCH.RimLiteral
+import checkpoints.direct_capstone.DirectCH.RimSquare
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -706,6 +707,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    disjoint cycle counts with discounts at successive sizes.
    At n ≤ 3r a counterexample has k disjoint rims whenever
    k > 0, b ≥ 16, nk < 2^b and (240(kb)²)² ≤ n.
+   `RimDebt` through `RimSquare` average covers on parent rows and
+   charge each size range to a maximum weight disjoint family.
+   For positive k,b with nk < 2^b the packing conclusion also holds
+   whenever ((30 + 488b)kb)² ≤ n.
    `DiagonalRows` through `DiagonalCore` allow the last residual to
    lose its root and bound the cost of restoring prescribed directions.
    `DiagonalPrices` through `DiagonalLiteral` prove literal CH at three
@@ -20728,3 +20733,51 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_rim_packing_bound' depends on axioms
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_rim_packing_bound
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.Graded.Context.disjoint_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.Graded.Context.disjoint_cost
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.Graded.Context.parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.Graded.Context.parent
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.Graded.Context.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.Graded.Context.diff
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.Graded.Context.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.Graded.Context.average
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.Graded.Context.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.Graded.Context.band
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.Graded.Context.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.Graded.Context.schedule
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.Graded.square_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.Graded.square_root
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_square_root_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_square_root_packing

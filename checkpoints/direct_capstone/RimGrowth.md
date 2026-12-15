@@ -1,5 +1,9 @@
 # Fractional discounts and a fourth-root bound for disjoint rims
 
+**Update.** [Averaging parent covers](RimSquare.md) increases the
+asymptotic lower bound on the number of disjoint rims in a
+counterexample to $\Omega(\sqrt n/\log^2 n)$.
+
 A rim is a directed cycle all of whose vertices are successors of
 one vertex. The center need not be different from the centers of
 other rims and may belong to another rim. Only the cycle vertices

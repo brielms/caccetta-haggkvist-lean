@@ -26,7 +26,7 @@ lemma rim_member {T : Finset V} (h : HasRim D T) : T.Nonempty := by
 
 /-- Restrict just the heads of arcs. The center still sees all of S,
 and every rim on this graph lies inside S. -/
-private lemma local_sparse (no : ¬ Packed D k) (colors : Fintype.card V * k < 2 ^ b)
+lemma local_sparse (no : ¬ Packed D k) (colors : Fintype.card V * k < 2 ^ b)
     {i : V} (sub : S ⊆ outN D i) (rim : HasRim D S) :
     ∃ F, Inside D S F ∧ ∃ j ∈ S, (outN D j ∩ S).card ≤ 2 * b * F.card := by
   have ne : (univ.filter (Inside D S)).Nonempty :=
@@ -75,7 +75,7 @@ theorem convert (hf : IsQFree D 3) (deg : ∀ i, r ≤ (outN D i).card)
   have := deg j
   omega
 
-private lemma join {F A : Finset (Finset V)} (one : Inside D H F) (two : Inside D S A)
+lemma join {F A : Finset (Finset V)} (one : Inside D H F) (two : Inside D S A)
     (dis : Disjoint S H) :
     Inside D (H ∪ S) (F ∪ A) ∧ (F ∪ A).card = F.card + A.card := by
   have both (U) (a : U ∈ F) (W) (b : W ∈ A) : Disjoint U W :=
