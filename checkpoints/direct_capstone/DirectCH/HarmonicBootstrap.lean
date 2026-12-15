@@ -306,6 +306,22 @@ theorem wmf1_and_thomasse635_of_psiGfp {D : V → V → Prop} [DecidableRel D] {
 
 end UnifiedGfp
 
+/-- Direct 1-line capstone bridge from `psiGfp` (at ANY finite `M ≥ 0`) to full literal `CH(3)`! -/
+theorem literal_CH3_of_psiGfp {G : CH.Digraph} {n r : ℕ}
+    (hn : 0 < n) (hr : 0 < r)
+    (hloop : CH.Loopless G n) (hdeg : CH.MinOutdegreeAtLeast G n r) (hsize : n ≤ 3 * r)
+    (hpsi : ∀ (D' : Fin n → Fin n → Prop) [DecidableRel D'],
+      IsQFree D' 3 → IsOutRegular D' r →
+      ∃ M : ℝ, 0 ≤ M ∧ ∀ v : Fin n,
+        (0 : ℝ) ≤ (((secondOutN D' v).card : ℝ) - (r : ℝ)) +
+          (∑ w ∈ outN D' v, psiGfp D' r M w) / (r : ℝ)) :
+    CH.HasDirectedCycleAtMost G n (CH.ceilDiv n r) := by
+  refine literal_CH3_of_bounded_potential hn hr hloop hdeg hsize ?_
+  intro D' _ hfree' hreg'
+  obtain ⟨M, hM, hnn⟩ := hpsi D' hfree' hreg'
+  obtain ⟨p, hp0, hpM, hpineq⟩ := (boundedPotential_iff_psiGfp (D := D') (r := r) hM).mpr hnn
+  exact ⟨M, p, hp0, hpM, hpineq⟩
+
 /-! ## Section 2: Exact One-Line Farkas Dual of `M* ≤ M` and `M* ≤ r` (via Sion Minimax) -/
 
 section ExactFarkasDual
@@ -1324,9 +1340,394 @@ theorem clean_trap_harmonic_floor_bootstrap {D : V → V → Prop} [DecidableRel
 
 end HarmonicTrapBootstrap
 
+/-! ## Section 6: All-`r` Oriented Zero-Set & Argmax Layering Theorems (Zero `3`-Freeness Needed!) -/
+
+section LayeringTheorems
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- BFS reachability sets `R k` to `V_bad ∩ Z0` inside `Z0`. -/
+def layerReach (D : V → V → Prop) [DecidableRel D] (r : ℕ) (Z0 : Finset V) : ℕ → Finset V
+  | 0 => Z0.filter fun u => (secondOutN D u).card < r
+  | k + 1 => layerReach D r Z0 k ∪ Z0.filter fun x => (outN D x ∩ layerReach D r Z0 k).Nonempty
+
+/-- Strict BFS layers `L 0 = R 0`, `L (k + 1) = R (k + 1) \ R k` inside `Z0`. -/
+def layerSet (D : V → V → Prop) [DecidableRel D] (r : ℕ) (Z0 : Finset V) : ℕ → Finset V
+  | 0 => layerReach D r Z0 0
+  | k + 1 => layerReach D r Z0 (k + 1) \ layerReach D r Z0 k
+
+private lemma layerReach_sub_Z0 {D : V → V → Prop} [DecidableRel D] {r : ℕ} {Z0 : Finset V} :
+    ∀ k, layerReach D r Z0 k ⊆ Z0
+  | 0 => filter_subset _ _
+  | k + 1 => union_subset (layerReach_sub_Z0 k) (filter_subset _ _)
+
+private lemma layerReach_mono {D : V → V → Prop} [DecidableRel D] {r : ℕ} {Z0 : Finset V}
+    (k : ℕ) : layerReach D r Z0 k ⊆ layerReach D r Z0 (k + 1) :=
+  subset_union_left
+
+private lemma layerReach_mono_le {D : V → V → Prop} [DecidableRel D] {r : ℕ} {Z0 : Finset V}
+    {j k : ℕ} (hjk : j ≤ k) : layerReach D r Z0 j ⊆ layerReach D r Z0 k := by
+  induction hjk with
+  | refl => exact Subset.refl _
+  | @step m _ ih => exact ih.trans (layerReach_mono m)
+
+private lemma layerReach_stabilizes {D : V → V → Prop} [DecidableRel D] {r : ℕ} {Z0 : Finset V} :
+    layerReach D r Z0 (Fintype.card V + 1) = layerReach D r Z0 (Fintype.card V) := by
+  by_contra hne
+  -- If `R k ⊂ R (k + 1)` for all `k ≤ |V|`, then `k ≤ |R k|` for all `k ≤ |V| + 1`, contradicting `|R(|V|+1)| ≤ |V|`!
+  have hstrict : ∀ k ≤ Fintype.card V, layerReach D r Z0 k ≠ layerReach D r Z0 (k + 1) := fun k hk heq => by
+    have hconst : ∀ m, layerReach D r Z0 (k + m) = layerReach D r Z0 k := fun m => by
+      induction m with
+      | zero => rfl
+      | succ m ihm =>
+        have hstep : layerReach D r Z0 (k + m + 1) = layerReach D r Z0 (k + 1) := by
+          dsimp only [layerReach]; rw [ihm]
+        rw [← Nat.add_assoc, hstep, heq]
+    have h1 := hconst (Fintype.card V - k)
+    have h2 := hconst (Fintype.card V + 1 - k)
+    have he1 : k + (Fintype.card V - k) = Fintype.card V := by omega
+    have he2 : k + (Fintype.card V + 1 - k) = Fintype.card V + 1 := by omega
+    rw [he1] at h1; rw [he2] at h2
+    exact hne (h2.trans h1.symm)
+  have hcard_ge : ∀ k ≤ Fintype.card V + 1, k ≤ (layerReach D r Z0 k).card := fun k => by
+    induction k with
+    | zero => intro _; omega
+    | succ k ih =>
+      intro hk
+      have hsub := layerReach_mono (D := D) (r := r) (Z0 := Z0) k
+      have hneq := hstrict k (by omega)
+      have hss : layerReach D r Z0 k ⊂ layerReach D r Z0 (k + 1) := Finset.ssubset_iff_subset_ne.mpr ⟨hsub, hneq⟩
+      have hlt := card_lt_card hss
+      have := ih (by omega)
+      omega
+  have hbig := hcard_ge (Fintype.card V + 1) le_rfl
+  have hle : (layerReach D r Z0 (Fintype.card V + 1)).card ≤ Fintype.card V := card_le_univ _
+  omega
+
+/-- **Abstract All-`r` Oriented Layering Theorem (Zero `3`-Freeness Needed!):**
+Any subset `Z0` of an `r`-out-regular oriented digraph where:
+1. every `x ∈ Z0 \ V_bad` has `|N₂⁺(x)| = r` and `N⁺(x) ⊆ Z0`,
+2. `N⁺(Z0 ∩ V_bad) ∩ Z0 = ∅`, and
+3. `Z0` contains no nonempty `V_bad`-free out-closed subset,
+partitions strictly into BFS layers `L_0, L_1, ..., L_{|V|}` with `N⁺(L_{k+1}) ⊆ L_k`,
+so every `x ∈ Z0 \ V_bad` has an INDEPENDENT out-neighborhood `D[N⁺(x)] ≅ I_r` and
+`D[Z0]` is a strictly layered transitive-triangle-free DAG! -/
+theorem layering_of_zero_set {D : V → V → Prop} [DecidableRel D] {r : ℕ}
+    (hf2 : IsQFree D 2) (hreg : IsOutRegular D r) (Z0 : Finset V)
+    (hgood : ∀ x ∈ Z0, r ≤ (secondOutN D x).card → (secondOutN D x).card = r ∧ outN D x ⊆ Z0)
+    (hsep : ∀ u ∈ Z0, (secondOutN D u).card < r → ∀ v ∈ outN D u, v ∉ Z0)
+    (hno_outClosed : ∀ U : Finset V, U ⊆ Z0 → U.Nonempty →
+      (∀ x ∈ U, r ≤ (secondOutN D x).card) → ¬ (∀ x ∈ U, outN D x ⊆ U)) :
+    (Z0 ⊆ layerReach D r Z0 (Fintype.card V)) ∧
+    (∀ k : ℕ, ∀ x ∈ layerSet D r Z0 (k + 1), outN D x ⊆ layerSet D r Z0 k) ∧
+    (∀ x ∈ Z0, r ≤ (secondOutN D x).card → ∀ y ∈ outN D x, ∀ y' ∈ outN D x, ¬ D y y') ∧
+    (∀ x ∈ Z0, ∀ y ∈ Z0, ∀ z ∈ Z0, D x y → D y z → ¬ D x z) := by
+  let R := layerReach D r Z0
+  let L := layerSet D r Z0
+  -- 1. `Z0 ⊆ R (card V)`:
+  have hcover : Z0 ⊆ R (Fintype.card V) := by
+    by_contra hnot
+    let U := Z0 \ R (Fintype.card V)
+    have hU_ne : U.Nonempty := by
+      rw [Finset.nonempty_iff_ne_empty]
+      intro hemp; apply hnot
+      intro x hx; by_contra hnx
+      have : x ∈ U := mem_sdiff.mpr ⟨hx, hnx⟩
+      rw [hemp] at this; exact notMem_empty x this
+    have hU_sub : U ⊆ Z0 := sdiff_subset
+    have hU_nobad : ∀ x ∈ U, r ≤ (secondOutN D x).card := fun x hx => by
+      by_contra hlt; push Not at hlt
+      have hxR0 : x ∈ R 0 := mem_filter.mpr ⟨(mem_sdiff.mp hx).1, hlt⟩
+      exact (mem_sdiff.mp hx).2 (layerReach_mono_le (Nat.zero_le _) hxR0)
+    have hU_closed : ∀ x ∈ U, outN D x ⊆ U := fun x hx y hy => by
+      have hxZ : x ∈ Z0 := (mem_sdiff.mp hx).1
+      have hyZ : y ∈ Z0 := (hgood x hxZ (hU_nobad x hx)).2 hy
+      refine mem_sdiff.mpr ⟨hyZ, fun hyR => ?_⟩
+      have hxR1 : x ∈ R (Fintype.card V + 1) :=
+        mem_union_right _ (mem_filter.mpr ⟨hxZ, ⟨y, mem_inter.mpr ⟨hy, hyR⟩⟩⟩)
+      dsimp only [R] at hxR1
+      rw [layerReach_stabilizes] at hxR1
+      exact (mem_sdiff.mp hx).2 hxR1
+    exact hno_outClosed U hU_sub hU_ne hU_nobad hU_closed
+  -- 2. By induction on `k`, `∀ x ∈ L (k + 1), outN D x ⊆ L k`!
+  have hlayer : ∀ k : ℕ, ∀ x ∈ L (k + 1), outN D x ⊆ L k := by
+    intro k
+    induction k with
+    | zero =>
+      intro x hx y hy
+      obtain ⟨hxR1, hx_notR0⟩ := mem_sdiff.mp hx
+      have hxZ : x ∈ Z0 := layerReach_sub_Z0 1 hxR1
+      have hx_nobad : r ≤ (secondOutN D x).card := by
+        by_contra hlt; push Not at hlt; exact hx_notR0 (mem_filter.mpr ⟨hxZ, hlt⟩)
+      obtain ⟨hxN2_r, hx_outZ⟩ := hgood x hxZ hx_nobad
+      have hx_hit : (outN D x ∩ R 0).Nonempty := by
+        rcases mem_union.mp hxR1 with h0 | h1
+        · exact absurd h0 hx_notR0
+        · exact (mem_filter.mp h1).2
+      obtain ⟨z, hz⟩ := hx_hit
+      have hz_outx : z ∈ outN D x := (mem_inter.mp hz).1
+      obtain ⟨hzZ, hz_bad⟩ := mem_filter.mp (mem_inter.mp hz).2
+      have hz_disjZ : ∀ w ∈ outN D z, w ∉ Z0 := hsep z hzZ hz_bad
+      have hz_sub_N2 : outN D z ⊆ secondOutN D x := fun w hw =>
+        mem_secondOutN.mpr ⟨fun h => hz_disjZ w hw (h ▸ hxZ),
+          fun hxw => hz_disjZ w hw (hx_outZ (mem_outN.mpr hxw)), z, mem_outN.mp hz_outx, mem_outN.mp hw⟩
+      have hN2_eq : secondOutN D x = outN D z :=
+        (Finset.eq_of_subset_of_card_le hz_sub_N2 (by rw [hreg z, hxN2_r])).symm
+      by_contra hy_notL0
+      have hyZ : y ∈ Z0 := hx_outZ hy
+      have hy_nobad : r ≤ (secondOutN D y).card := by
+        by_contra hlt; push Not at hlt; exact hy_notL0 (mem_filter.mpr ⟨hyZ, hlt⟩)
+      have hy_outZ : outN D y ⊆ Z0 := (hgood y hyZ hy_nobad).2
+      have hy_sub_x : outN D y ⊆ outN D x := fun w hw => by
+        by_contra hw_notx
+        have hw_N2 : w ∈ secondOutN D x :=
+          mem_secondOutN.mpr ⟨fun h => isQFree_asymm (le_refl 2) hf2 (mem_outN.mp hy) (h ▸ mem_outN.mp hw),
+            fun hxw => hw_notx (mem_outN.mpr hxw), y, mem_outN.mp hy, mem_outN.mp hw⟩
+        rw [hN2_eq] at hw_N2
+        exact hz_disjZ w hw_N2 (hy_outZ hw)
+      have hy_sub_er : outN D y ⊆ (outN D x).erase y := fun w hw =>
+        mem_erase.mpr ⟨fun h => by have hDy : D y w := mem_outN.mp hw; exact isQFree_irrefl (by omega) hf2 y (h ▸ hDy), hy_sub_x hw⟩
+      have hle := card_le_card hy_sub_er
+      rw [card_erase_of_mem hy, hreg y, hreg x] at hle
+      have hpos : 1 ≤ (outN D x).card := Finset.card_pos.mpr ⟨y, hy⟩
+      rw [hreg x] at hpos; omega
+    | succ k ih =>
+      intro x hx y hy
+      obtain ⟨hxR2, hx_notR1⟩ := mem_sdiff.mp hx
+      have hxZ : x ∈ Z0 := layerReach_sub_Z0 (k + 2) hxR2
+      have hx_nobad : r ≤ (secondOutN D x).card := by
+        by_contra hlt; push Not at hlt
+        exact hx_notR1 (layerReach_mono_le (Nat.zero_le _) (mem_filter.mpr ⟨hxZ, hlt⟩))
+      obtain ⟨hxN2_r, hx_outZ⟩ := hgood x hxZ hx_nobad
+      have hx_not_hit_Rk : ∀ w ∈ outN D x, w ∉ R k := fun w hw hwRk =>
+        hx_notR1 (mem_union_right _ (mem_filter.mpr ⟨hxZ, ⟨w, mem_inter.mpr ⟨hw, hwRk⟩⟩⟩))
+      have hx_hit : (outN D x ∩ R (k + 1)).Nonempty := by
+        rcases mem_union.mp hxR2 with h1 | h2
+        · exact absurd h1 hx_notR1
+        · exact (mem_filter.mp h2).2
+      obtain ⟨z, hz⟩ := hx_hit
+      have hz_outx : z ∈ outN D x := (mem_inter.mp hz).1
+      have hz_Lk1 : z ∈ L (k + 1) := mem_sdiff.mpr ⟨(mem_inter.mp hz).2, hx_not_hit_Rk z hz_outx⟩
+      have hz_out_Lk : outN D z ⊆ L k := ih z hz_Lk1
+      have hz_out_Rk : outN D z ⊆ R k := fun w hw => by
+        have hwL := hz_out_Lk hw
+        cases k with
+        | zero => exact hwL
+        | succ m => exact (mem_sdiff.mp hwL).1
+      have hz_sub_N2 : outN D z ⊆ secondOutN D x := fun w hw =>
+        mem_secondOutN.mpr ⟨fun h => hx_notR1 (layerReach_mono k (h ▸ hz_out_Rk hw)),
+          fun hxw => hx_not_hit_Rk w (mem_outN.mpr hxw) (hz_out_Rk hw), z, mem_outN.mp hz_outx, mem_outN.mp hw⟩
+      have hN2_eq : secondOutN D x = outN D z :=
+        (Finset.eq_of_subset_of_card_le hz_sub_N2 (by rw [hreg z, hxN2_r])).symm
+      refine mem_sdiff.mpr ⟨?_, hx_not_hit_Rk y hy⟩
+      by_contra hy_notR1
+      have hyZ : y ∈ Z0 := hx_outZ hy
+      have hy_not_hit_Rk : ∀ w ∈ outN D y, w ∉ R k := fun w hw hwRk =>
+        hy_notR1 (mem_union_right _ (mem_filter.mpr ⟨hyZ, ⟨w, mem_inter.mpr ⟨hw, hwRk⟩⟩⟩))
+      have hy_sub_x : outN D y ⊆ outN D x := fun w hw => by
+        by_contra hw_notx
+        have hw_N2 : w ∈ secondOutN D x :=
+          mem_secondOutN.mpr ⟨fun h => isQFree_asymm (le_refl 2) hf2 (mem_outN.mp hy) (h ▸ mem_outN.mp hw),
+            fun hxw => hw_notx (mem_outN.mpr hxw), y, mem_outN.mp hy, mem_outN.mp hw⟩
+        rw [hN2_eq] at hw_N2
+        exact hy_not_hit_Rk w hw (hz_out_Rk hw_N2)
+      have hy_sub_er : outN D y ⊆ (outN D x).erase y := fun w hw =>
+        mem_erase.mpr ⟨fun h => by have hDy : D y w := mem_outN.mp hw; exact isQFree_irrefl (by omega) hf2 y (h ▸ hDy), hy_sub_x hw⟩
+      have hle := card_le_card hy_sub_er
+      rw [card_erase_of_mem hy, hreg y, hreg x] at hle
+      have hpos : 1 ≤ (outN D x).card := Finset.card_pos.mpr ⟨y, hy⟩
+      rw [hreg x] at hpos; omega
+  -- Helper: every `x ∈ Z0` belongs to a unique layer `L k`:
+  have hex_layer : ∀ x ∈ Z0, ∃ k, x ∈ L k := fun x hx => by
+    have hxR : x ∈ R (Fintype.card V) := hcover hx
+    have hstep : ∀ m, x ∈ R m → ∃ k, x ∈ L k := fun m => by
+      induction m with
+      | zero => intro h0; exact ⟨0, h0⟩
+      | succ m ihm =>
+        intro hm1
+        by_cases hm : x ∈ R m
+        · exact ihm hm
+        · exact ⟨m + 1, mem_sdiff.mpr ⟨hm1, hm⟩⟩
+    exact hstep (Fintype.card V) hxR
+  have hlayer_disj : ∀ j k, j ≠ k → Disjoint (L j) (L k) := fun j k hjk =>
+    Finset.disjoint_left.mpr fun x hj hk => by
+      wlog hlt : j < k generalizing j k
+      · exact this k j hjk.symm hk hj (by omega)
+      cases k with
+      | zero => omega
+      | succ m =>
+        have hjRm : x ∈ R m := by
+          cases j with
+          | zero => exact layerReach_mono_le (by omega) hj
+          | succ j' => exact layerReach_mono_le (by omega) (mem_sdiff.mp hj).1
+        exact (mem_sdiff.mp hk).2 hjRm
+  -- 3. Every `x ∈ Z0 \ V_bad` has an independent out-neighborhood!
+  have hindep : ∀ x ∈ Z0, r ≤ (secondOutN D x).card → ∀ y ∈ outN D x, ∀ y' ∈ outN D x, ¬ D y y' := by
+    intro x hxZ hx_nobad y hy y' hy' hyy'
+    obtain ⟨k, hxLk⟩ := hex_layer x hxZ
+    cases k with
+    | zero => exact absurd (mem_filter.mp hxLk).2 (not_lt.mpr hx_nobad)
+    | succ k =>
+      have hyLk : y ∈ L k := hlayer k x hxLk hy
+      have hy'Lk : y' ∈ L k := hlayer k x hxLk hy'
+      cases k with
+      | zero =>
+        obtain ⟨hyZ, hy_bad⟩ := mem_filter.mp hyLk
+        exact hsep y hyZ hy_bad y' (mem_outN.mpr hyy') (mem_filter.mp hy'Lk).1
+      | succ m =>
+        have hy'Lm : y' ∈ L m := hlayer m y hyLk (mem_outN.mpr hyy')
+        exact Finset.disjoint_left.mp (hlayer_disj m (m + 1) (by omega)) hy'Lm hy'Lk
+  -- 4. `D[Z0]` has NO transitive triangle!
+  have hno_tt : ∀ x ∈ Z0, ∀ y ∈ Z0, ∀ z ∈ Z0, D x y → D y z → ¬ D x z := by
+    intro x hxZ y hyZ z _ hxy hyz hxz
+    have hx_nobad : r ≤ (secondOutN D x).card := by
+      by_contra hlt; push Not at hlt
+      exact hsep x hxZ hlt y (mem_outN.mpr hxy) hyZ
+    exact hindep x hxZ hx_nobad y (mem_outN.mpr hxy) z (mem_outN.mpr hxz) hyz
+  exact ⟨hcover, hlayer, hindep, hno_tt⟩
+
+/-- **All-`r` Oriented Zero-Set Layering Theorem for `psiGfp` (`Z0 = {v : psiGfp D r M v = 0}`):**
+Whenever `N⁺(V_bad) ∩ Z0 = ∅` (zero `3`-freeness assumed!), `Z0` strictly layers into
+`L_K → ... → L_1 → L_0` (`L_0 = Z0 ∩ V_bad`), every `x ∈ Z0 \ V_bad` has independent `D[N⁺(x)] ≅ I_r`,
+and `D[Z0]` is transitive-triangle-free! -/
+theorem zero_set_layering_theorem {D : V → V → Prop} [DecidableRel D] {r : ℕ}
+    (hr : 0 < r) (hf2 : IsQFree D 2) (hreg : IsOutRegular D r) {M : ℝ} (hM : 0 < M)
+    (hsep : ∀ u : V, (secondOutN D u).card < r → psiGfp D r M u = 0 →
+      ∀ v ∈ outN D u, psiGfp D r M v ≠ 0) :
+    let Z0 : Finset V := univ.filter fun v => psiGfp D r M v = 0
+    (Z0 ⊆ layerReach D r Z0 (Fintype.card V)) ∧
+    (∀ k : ℕ, ∀ x ∈ layerSet D r Z0 (k + 1), outN D x ⊆ layerSet D r Z0 k) ∧
+    (∀ x ∈ Z0, r ≤ (secondOutN D x).card → ∀ y ∈ outN D x, ∀ y' ∈ outN D x, ¬ D y y') ∧
+    (∀ x ∈ Z0, ∀ y ∈ Z0, ∀ z ∈ Z0, D x y → D y z → ¬ D x z) := by
+  intro Z0
+  have hrp : (0 : ℝ) < (r : ℝ) := by exact_mod_cast hr
+  refine layering_of_zero_set hf2 hreg Z0 ?_ ?_ ?_
+  · intro x hxZ hx_nobad
+    have hx0 : psiGfp D r M x = 0 := (mem_filter.mp hxZ).2
+    have hge := psiGfp_ge_of_lt_M (D := D) (r := r) hM.le (by rw [hx0]; exact hM)
+    rw [hx0] at hge
+    have hcard_ge : (0 : ℝ) ≤ ((secondOutN D x).card : ℝ) - (r : ℝ) := by
+      have : (r : ℝ) ≤ ((secondOutN D x).card : ℝ) := by exact_mod_cast hx_nobad
+      linarith
+    have hsum_nn : 0 ≤ (∑ w ∈ outN D x, psiGfp D r M w) / (r : ℝ) :=
+      div_nonneg (sum_nonneg fun w _ => psiGfp_nonneg hM.le w) hrp.le
+    have hcard_eqR : ((secondOutN D x).card : ℝ) = (r : ℝ) := by linarith
+    have hsum_zero : ∑ w ∈ outN D x, psiGfp D r M w = 0 := by
+      have hdiv0 : (∑ w ∈ outN D x, psiGfp D r M w) / (r : ℝ) = 0 := by linarith
+      exact (div_eq_zero_iff.mp hdiv0).resolve_right hrp.ne'
+    have hall0 := (sum_eq_zero_iff_of_nonneg fun w _ => psiGfp_nonneg hM.le w).mp hsum_zero
+    exact ⟨by exact_mod_cast hcard_eqR, fun w hw => mem_filter.mpr ⟨mem_univ w, hall0 w hw⟩⟩
+  · intro u huZ hu_bad v hv hvZ
+    exact hsep u hu_bad (mem_filter.mp huZ).2 v hv (mem_filter.mp hvZ).2
+  · intro U hUZ hUne hUnobad hUclosed
+    let g : V → ℝ := fun v => if v ∈ U then M else psiGfp D r M v
+    have hgM : ∀ v, g v ≤ M := fun v => by
+      dsimp only [g]; split_ifs; exact le_rfl; exact psiGfp_le_M hM.le v
+    have hge_d : ∀ v, psiGfp D r M v ≤ g v := fun v => by
+      dsimp only [g]; split_ifs; exact psiGfp_le_M hM.le v; exact le_rfl
+    have hg_post : ∀ v, g v ≤ psiOp D r M g v := fun v => by
+      by_cases hvU : v ∈ U
+      · have hsumM : (∑ w ∈ outN D v, g w) / (r : ℝ) = M := by
+          have hpt : ∀ w ∈ outN D v, g w = M := fun w hw => by
+            have hwU := hUclosed v hvU hw
+            dsimp only [g]; simp only [hwU, ↓reduceIte]
+          rw [sum_congr rfl hpt, sum_const, nsmul_eq_mul, hreg v, mul_div_cancel_left₀ _ hrp.ne']
+        have hcard_ge : (0 : ℝ) ≤ ((secondOutN D v).card : ℝ) - (r : ℝ) := by
+          have : (r : ℝ) ≤ ((secondOutN D v).card : ℝ) := by exact_mod_cast hUnobad v hvU
+          linarith
+        dsimp only [g, psiOp]
+        simp only [hvU, ↓reduceIte]
+        rw [hsumM]
+        exact le_min le_rfl (le_max_of_le_right (by linarith))
+      · have hv_eq : g v = psiGfp D r M v := by dsimp only [g]; simp only [hvU, ↓reduceIte]
+        rw [hv_eq, psiGfp_fixed (D := D) (r := r) hM.le v]
+        exact psiOp_mono hge_d v
+    obtain ⟨u0, hu0U⟩ := hUne
+    have hcontr := psiGfp_greatest (D := D) (r := r) hgM hg_post u0
+    have hu0_0 : psiGfp D r M u0 = 0 := (mem_filter.mp (hUZ hu0U)).2
+    dsimp only [g] at hcontr
+    simp only [hu0U, ↓reduceIte] at hcontr
+    linarith
+
+/-- **All-`r` Oriented Argmax Layering Theorem for the Snell Envelope (`A* = argmax q*`):**
+For ANY minimal Snell-envelope fixed point `q* : V → [0, M]` (`M > 0`), whenever
+`N⁺(A* ∩ V_bad) ∩ A* = ∅`, `A*` strictly layers into `L_K → ... → L_1 → L_0` (`L_0 = A* ∩ V_bad`),
+every `x ∈ A* \ V_bad` has independent `D[N⁺(x)] ≅ I_r`, and `D[A*]` is transitive-triangle-free! -/
+theorem argmax_layering_theorem {D : V → V → Prop} [DecidableRel D] {r : ℕ}
+    (hr : 0 < r) (hf2 : IsQFree D 2) (hreg : IsOutRegular D r) {M : ℝ} (hM : 0 < M)
+    {q : V → ℝ} (hq0 : ∀ v, 0 ≤ q v) (hqM : ∀ v, q v ≤ M)
+    (hq_fix : ∀ v, q v = max (0 : ℝ) (((r : ℝ) - ((secondOutN D v).card : ℝ)) + (∑ w ∈ outN D v, q w) / (r : ℝ)))
+    (hq_min : ∀ q' : V → ℝ, (∀ v, 0 ≤ q' v) →
+      (∀ v, ((r : ℝ) - ((secondOutN D v).card : ℝ)) + (∑ w ∈ outN D v, q' w) / (r : ℝ) ≤ q' v) →
+      ∀ v, q v ≤ q' v)
+    (hsep : ∀ u : V, (secondOutN D u).card < r → q u = M → ∀ v ∈ outN D u, q v ≠ M) :
+    let Astar : Finset V := univ.filter fun v => q v = M
+    (Astar ⊆ layerReach D r Astar (Fintype.card V)) ∧
+    (∀ k : ℕ, ∀ x ∈ layerSet D r Astar (k + 1), outN D x ⊆ layerSet D r Astar k) ∧
+    (∀ x ∈ Astar, r ≤ (secondOutN D x).card → ∀ y ∈ outN D x, ∀ y' ∈ outN D x, ¬ D y y') ∧
+    (∀ x ∈ Astar, ∀ y ∈ Astar, ∀ z ∈ Astar, D x y → D y z → ¬ D x z) := by
+  intro Astar
+  have hrp : (0 : ℝ) < (r : ℝ) := by exact_mod_cast hr
+  refine layering_of_zero_set hf2 hreg Astar ?_ ?_ ?_
+  · intro x hxA hx_nobad
+    have hxM : q x = M := (mem_filter.mp hxA).2
+    have hfix := hq_fix x
+    rw [hxM] at hfix
+    have hmax_pos : M = ((r : ℝ) - ((secondOutN D x).card : ℝ)) + (∑ w ∈ outN D x, q w) / (r : ℝ) := by
+      rcases le_total (0 : ℝ) (((r : ℝ) - ((secondOutN D x).card : ℝ)) + (∑ w ∈ outN D x, q w) / (r : ℝ)) with h | h
+      · rw [max_eq_right h] at hfix; exact hfix
+      · rw [max_eq_left h] at hfix; linarith
+    have hsum_le : (∑ w ∈ outN D x, q w) / (r : ℝ) ≤ M := by
+      have hs : ∑ w ∈ outN D x, q w ≤ ∑ _w ∈ outN D x, M := sum_le_sum fun w _ => hqM w
+      rw [sum_const, nsmul_eq_mul, hreg x] at hs
+      have := div_le_div_of_nonneg_right hs hrp.le
+      rwa [mul_div_cancel_left₀ _ hrp.ne'] at this
+    have hcard_le : (r : ℝ) - ((secondOutN D x).card : ℝ) ≤ 0 := by
+      have : (r : ℝ) ≤ ((secondOutN D x).card : ℝ) := by exact_mod_cast hx_nobad
+      linarith
+    have hcard_eqR : ((secondOutN D x).card : ℝ) = (r : ℝ) := by linarith
+    have hsum_eq : ∑ w ∈ outN D x, q w = (r : ℝ) * M := by
+      have hdivM : (∑ w ∈ outN D x, q w) / (r : ℝ) = M := by linarith
+      calc ∑ w ∈ outN D x, q w = ((∑ w ∈ outN D x, q w) / (r : ℝ)) * (r : ℝ) := (div_mul_cancel₀ _ hrp.ne').symm
+        _ = (r : ℝ) * M := by rw [hdivM]; ring
+    have hdiff0 : ∑ w ∈ outN D x, (M - q w) = 0 := by
+      rw [sum_sub_distrib, sum_const, nsmul_eq_mul, hreg x, hsum_eq, sub_self]
+    have hallM := (sum_eq_zero_iff_of_nonneg fun w _ => sub_nonneg.mpr (hqM w)).mp hdiff0
+    exact ⟨by exact_mod_cast hcard_eqR, fun w hw => mem_filter.mpr ⟨mem_univ w, by linarith [hallM w hw]⟩⟩
+  · intro u huA hu_bad v hv hvA
+    exact hsep u hu_bad (mem_filter.mp huA).2 v hv (mem_filter.mp hvA).2
+  · intro U hUA hUne hUnobad hUclosed
+    let q' : V → ℝ := fun v => if v ∈ U then 0 else q v
+    have hq'0 : ∀ v, 0 ≤ q' v := fun v => by dsimp only [q']; split_ifs; exact le_rfl; exact hq0 v
+    have hq'_le : ∀ v, q' v ≤ q v := fun v => by dsimp only [q']; split_ifs; exact hq0 v; exact le_rfl
+    have hq'_super : ∀ v, ((r : ℝ) - ((secondOutN D v).card : ℝ)) + (∑ w ∈ outN D v, q' w) / (r : ℝ) ≤ q' v := by
+      intro v
+      by_cases hvU : v ∈ U
+      · have hsum0 : ∑ w ∈ outN D v, q' w = 0 := sum_eq_zero fun w hw => by
+          have hwU := hUclosed v hvU hw
+          dsimp only [q']; simp only [hwU, ↓reduceIte]
+        have hcard_le : (r : ℝ) - ((secondOutN D v).card : ℝ) ≤ 0 := by
+          have : (r : ℝ) ≤ ((secondOutN D v).card : ℝ) := by exact_mod_cast hUnobad v hvU
+          linarith
+        dsimp only [q']; simp only [hvU, ↓reduceIte]; rw [hsum0, zero_div, add_zero]; exact hcard_le
+      · have hv_eq : q' v = q v := by dsimp only [q']; simp only [hvU, ↓reduceIte]
+        have hsum_le : (∑ w ∈ outN D v, q' w) / (r : ℝ) ≤ (∑ w ∈ outN D v, q w) / (r : ℝ) :=
+          div_le_div_of_nonneg_right (sum_le_sum fun w _ => hq'_le w) hrp.le
+        have hq_ge : ((r : ℝ) - ((secondOutN D v).card : ℝ)) + (∑ w ∈ outN D v, q w) / (r : ℝ) ≤ q v := by
+          rw [hq_fix v]; exact le_max_right _ _
+        linarith
+    obtain ⟨u0, hu0U⟩ := hUne
+    have hcontr := hq_min q' hq'0 hq'_super u0
+    have hu0M : q u0 = M := (mem_filter.mp (hUA hu0U)).2
+    dsimp only [q'] at hcontr
+    simp only [hu0U, ↓reduceIte] at hcontr
+    linarith
+
+end LayeringTheorems
+
 end
 
-/-! ## Section 6: Axiom Guards -/
+/-! ## Section 7: Axiom Guards -/
 
 /--
 info: 'LeanCH.DirectCapstone.HarmonicBootstrap.boundedPotential_iff_psiGfp' depends on axioms: [propext,
@@ -1343,6 +1744,14 @@ info: 'LeanCH.DirectCapstone.HarmonicBootstrap.wmf1_and_thomasse635_of_psiGfp' d
 -/
 #guard_msgs in
 #print axioms wmf1_and_thomasse635_of_psiGfp
+
+/--
+info: 'LeanCH.DirectCapstone.HarmonicBootstrap.literal_CH3_of_psiGfp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms literal_CH3_of_psiGfp
 
 /--
 info: 'LeanCH.DirectCapstone.HarmonicBootstrap.boundedPotential_r_iff_min_inflow' depends on axioms: [propext,
@@ -1399,5 +1808,21 @@ info: 'LeanCH.DirectCapstone.HarmonicBootstrap.clean_trap_harmonic_floor_bootstr
 -/
 #guard_msgs in
 #print axioms clean_trap_harmonic_floor_bootstrap
+
+/--
+info: 'LeanCH.DirectCapstone.HarmonicBootstrap.zero_set_layering_theorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms zero_set_layering_theorem
+
+/--
+info: 'LeanCH.DirectCapstone.HarmonicBootstrap.argmax_layering_theorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms argmax_layering_theorem
 
 end LeanCH.DirectCapstone.HarmonicBootstrap
