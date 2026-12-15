@@ -2,6 +2,8 @@
 
 [`DirectCHCapstone.lean`](DirectCHCapstone.lean) imports the [proof modules](DirectCH/) and checks their public results with `#print axioms`.
 
+**[Signed reserves and local degree three](GapBalance.md).** [GapLocal](DirectCH/GapLocal.lean) proves literal CH(3) if every nonempty subset of every outgoing neighborhood has a vertex of internal outdegree at most three. [GapMatching](DirectCH/GapMatching.lean) also allows one vertex unmatched on the smaller side at each row, with a maximum indegree bound at the exact order $3r$. The [weighted comparison](DirectCH/GapTarget.lean) applies on a minimal shifted failure. Full CH(3) remains open.
+
 **[Expansion and one high indegree at cutoff three](FocusBounds.md).** [FocusLiteral](DirectCH/FocusLiteral.lean) gives the literal bound when $n\le3r$ and some indegree $h$ satisfies $400(h+1)+1267r\ge600n$. At $n=3r$ every $r$-set in a 3-free graph of minimum outdegree $r$ must have more than $0.6675r$ external successors. The proof uses [arc-specific prices](DirectCH/ArcLayers.lean) and the lower-tail theorem. Full CH(3) remains open.
 
 **[Terminal classes and adaptive discounts](GroupExits.md).** [GroupTurns](DirectCH/GroupTurns.lean) proves the literal cycle bound at all orders for oriented class layouts with a last reachable class at every vertex and small internal outdegrees. Classes may contain cycles and the class graph may contain triangles. [PriceRelease](DirectCH/PriceRelease.lean) optimizes which vertices leave a fixed price assignment. [ReleaseRanks](DirectCH/ReleaseRanks.lean) allows larger internal outdegrees by checking the mean and the mass of cheaper rows. The universal step remains open.

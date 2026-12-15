@@ -542,6 +542,8 @@ import checkpoints.direct_capstone.DirectCH.ReleaseRanks
 import checkpoints.direct_capstone.DirectCH.FocusLiteral
 import checkpoints.direct_capstone.DirectCH.RimLiteral
 import checkpoints.direct_capstone.DirectCH.RimSquare
+import checkpoints.direct_capstone.DirectCH.GapTarget
+import checkpoints.direct_capstone.DirectCH.GapMatching
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -711,6 +713,15 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    charge each size range to a maximum weight disjoint family.
    For positive k,b with nk < 2^b the packing conclusion also holds
    whenever ((30 + 488b)kb)² ≤ n.
+   `GapClip` through `GapTarget` bound signed reserves by row
+   shortfalls. They prove the literal result at n ≤ 3r when every
+   nonempty subset of an outgoing neighborhood has a vertex of
+   internal outdegree at most three. They also give a test for
+   unequal local bounds and a linear comparison on a first failure.
+   `GapExtra` and `GapMatching` charge just the shortfall on the
+   smaller side. One unmatched vertex per row suffices for CH at
+   n ≤ 3r, with maximum indegree ≤ r + 13 required only at n = 3r
+   on the selected spanning r-out-regular graph.
    `DiagonalRows` through `DiagonalCore` allow the last residual to
    lose its root and bound the cost of restoring prescribed directions.
    `DiagonalPrices` through `DiagonalLiteral` prove literal CH at three
@@ -20781,3 +20792,165 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_square_root_packing' depends on axio
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_square_root_packing
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.Limit.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.Limit.law
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.Limit.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.Limit.retained
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.Limit.unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.Limit.unused
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.mixed
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.linear
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.total
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.mean
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.common
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.capped
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.Local.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.Local.trim
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.RowCaps.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.RowCaps.exclude
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.three
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.Transfer.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.Transfer.small
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.first_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.first_cost
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.no_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.no_transfer
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_gap_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_gap_caps
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_local_degree_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_local_degree_list
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_local_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_local_three
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_shortfall_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_shortfall_transfer
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.first_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.first_limit
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.extra
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.first_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.first_extra
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.adjusted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.adjusted
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.almost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.almost
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.near
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_adjusted_shortfalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_adjusted_shortfalls
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_one_unmatched' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_one_unmatched
