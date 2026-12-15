@@ -17,13 +17,13 @@ variable {V : Type} [Fintype V] [DecidableEq V] {D : V → V → Prop} [Decidabl
 variable {I : Type} [Fintype I] [Nonempty I] {Z : Finset V} {s : V → ℝ}
 
 omit [DecidableEq V] in
-private theorem mix_interval (R : I → V → ℝ)
+theorem mix_interval (R : I → V → ℝ) (pay : I → ℝ)
     (pick : ∀ y : V → ℝ, (∀ k ∈ Z, min 0 (s k) ≤ y k ∧ y k ≤ max 0 (s k)) →
-      ∃ r, ∑ k ∈ Z, R r k * y k ≤ c) :
+      ∃ r, ∑ k ∈ Z, R r k * y k ≤ pay r) :
     ∃ p : I → ℝ, (∀ r, 0 ≤ p r) ∧ (∑ r, p r) = 1 ∧
-      ∑ k ∈ Z, max 0 ((∑ r, p r * R r k) * s k) ≤ c := by
+      ∑ k ∈ Z, max 0 ((∑ r, p r * R r k) * s k) ≤ ∑ r, p r * pay r := by
   let e (t : Finset V) (k : V) := if k ∈ t then s k else 0
-  let M (r : I) (t : Finset V) := c - ∑ k ∈ Z, R r k * e t k
+  let M (r : I) (t : Finset V) := pay r - ∑ k ∈ Z, R r k * e t k
   have fair (x : Finset V → ℝ) (nn : ∀ t, 0 ≤ x t) (one : ∑ t, x t = 1) :
       ∃ r, 0 ≤ ∑ t, M r t * x t := by
     let y k := ∑ t, e t k * x t
@@ -55,7 +55,7 @@ private theorem mix_interval (R : I → V → ℝ)
   obtain ⟨p,np,one,ok⟩ := (Endpoint.minimax M).mp test
   let t := Z.filter fun k => 0 ≤ (∑ r, p r * R r k) * s k
   have le := ok t
-  simp only [M,mul_sub,sum_sub_distrib,← sum_mul,one,one_mul,mul_sum,← mul_assoc] at le
+  simp only [M,mul_sub,sum_sub_distrib,mul_sum,← mul_assoc] at le
   rw [sum_comm] at le
   refine ⟨p,np,one,le_trans (le_of_eq ?_) (sub_nonneg.mp le)⟩
   refine sum_congr rfl fun k hk => ?_
@@ -67,7 +67,7 @@ private theorem mix_interval (R : I → V → ℝ)
 
 variable {i : V} {b : V → ℝ}
 
-private lemma live_gap (L : Law D w w h) (i j : V) (ij : j ∈ outN D i) :
+lemma live_gap (L : Law D w w h) (i j : V) (ij : j ∈ outN D i) :
     ((rowSet (gaps D) i).filter (fun k => D j k)).Nonempty := by
   have t := (canonical L).cover i {j} (singleton_subset_iff.mpr ij)
   have eq : reached D i {j} = (rowSet (gaps D) i).filter (fun k => D j k) := by
@@ -116,7 +116,9 @@ theorem Tariff.row (H : Tariff D w a i s b) (L : Law D w w h) (na : ∀ j, 0 ≤
     rw [sum_congr (s₂ := O) rfl (fun j hj => ite_eq_left (inside f j hj))]
     exact H.dual L.pw box (z := fun j => y (f.val j)) (fun j hj k hk e =>
       hf j hj k (mem_filter.mpr ⟨hk,e⟩))
-  obtain ⟨p,np,one,ok⟩ := mix_interval (fun f k => R f k - w k) pick
+  obtain ⟨p,np,one,ok⟩ := mix_interval (fun f k => R f k - w k)
+    (fun _ => ∑ k ∈ Z, b k * |s k|) pick
+  rw [← sum_mul,one,one_mul] at ok
   let r k := ∑ f, p f * R f k
   have calcSum (U : Finset V) :
       (∑ k ∈ U, r k) = ∑ f : M, p f * ∑ j ∈ O, if f.val j ∈ U then a j else 0 := by

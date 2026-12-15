@@ -546,6 +546,7 @@ import checkpoints.direct_capstone.DirectCH.GapTarget
 import checkpoints.direct_capstone.DirectCH.GapMatching
 import checkpoints.direct_capstone.DirectCH.GapRepair
 import checkpoints.direct_capstone.DirectCH.GapDrift
+import checkpoints.direct_capstone.DirectCH.GapHead
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -731,6 +732,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    by two families of cuts and give a deterministic assignment of
    head mass with credit proportional to weighted degree variance.
    The universal cut budget on a first failure remains open.
+   `GapAdapt` through `GapHead` exchange quantifiers by finite
+   minimax. One fixed mass repair exists exactly when one can pick
+   a single head after seeing the interval charges. For an equalizer
+   this compares the incoming charge to twice the degree imbalance.
    `DiagonalRows` through `DiagonalCore` allow the last residual to
    lose its root and bound the cost of restoring prescribed directions.
    `DiagonalPrices` through `DiagonalLiteral` prove literal CH at three
@@ -21077,3 +21082,57 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_degree_tilt' depends on axioms: [pro
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_degree_tilt
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.mix_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.mix_interval
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.charge_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.repair_of_responses' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.repair_of_responses
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.Route.value_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.Route.value_le
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.responds_of_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.responds_of_route
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.responds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.responds_iff
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.repairs_iff_responds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.repairs_iff_responds
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.head_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.head_iff
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_head_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_head_test

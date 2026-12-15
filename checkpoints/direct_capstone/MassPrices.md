@@ -107,7 +107,9 @@ $$
        \max_{k\in O_j\cap Z_i}y_{ik}\right)
       -\sum_{ik\in E} w_iw_k y_{ik}-g^\top w\right].            \tag{5}
 $$
-This is a paper calculation. Assume each arc can continue to a gap,
+[HeadResponse](HeadResponse.md) proves the nonnegative-margin
+equivalence in Lean with the opposite sign convention for the box.
+For the value formula, assume each arc can continue to a gap,
 as it can on a first shifted failure. Replace each negative maximum in
 the objective by the minimum of $y_{ik}(p_{ik}-1)$ over its interval.
 The prices and flows form a compact convex polytope and the intervals
