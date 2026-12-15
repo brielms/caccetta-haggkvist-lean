@@ -514,6 +514,14 @@ import checkpoints.direct_capstone.DirectCH.ArcAlternative
 import checkpoints.direct_capstone.DirectCH.ArcSlack
 import checkpoints.direct_capstone.DirectCH.ArcPivot
 import checkpoints.direct_capstone.DirectCH.WalkSlack
+import checkpoints.direct_capstone.DirectCH.BlockTransit
+import checkpoints.direct_capstone.DirectCH.TransitPaths
+import checkpoints.direct_capstone.DirectCH.TransitCycle
+import checkpoints.direct_capstone.DirectCH.TransitMatching
+import checkpoints.direct_capstone.DirectCH.TransitSub
+import checkpoints.direct_capstone.DirectCH.TransitTen
+import checkpoints.direct_capstone.DirectCH.TransitFour
+import checkpoints.direct_capstone.DirectCH.TransitExit
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -695,6 +703,15 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    against an independent subsystem of at most n tight arcs.
    `WalkSlack` gives sparse certificates for both outcomes at each
    positive walk length, counting the strictly paid columns as well.
+   `TransitPaths` allows a step inside a block with different entry
+   and exit vertices. `TransitCycle` recovers four links on substitutions
+   of the thirteen-vertex obstruction with a closed cycle in block eight.
+   `TransitSub` identifies the two local degree errors under substitution.
+   `TransitTen` uses the ten-vertex stationary obstruction itself in
+   block eight to obtain a four-step solution.
+   `TransitExit` proves that the internal inequality on four copies
+   around a directed square is equivalent to the sharp positive-weight
+   degree bound on the original graph.
    `ShortArcProduct` through `ShortArcOriented` transfer the coefficient
    to the number of outgoing arcs on digons or triangles in arbitrary
    loopless digraphs. The sharp incidence inequality is equivalent
@@ -19020,3 +19037,201 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_arc_pivot' depends on axioms: [prope
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_arc_pivot
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.separator
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.group
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.cross
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.internal
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.weighted
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.representative
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.cost
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.open_of_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.open_of_through
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Thirteen.detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Thirteen.detour
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Thirteen.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Thirteen.restored
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.discount
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.of_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.of_perm
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.of_cycle
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Thirteen.restored_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Thirteen.restored_of_cycle
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.of_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.of_three
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.out_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.out_split
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.price_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.price_split
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.Good.subst' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.Good.subst
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.Good.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.Good.through
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.expand
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.good_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.good_of_rows
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ten.transit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ten.transit
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ten.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ten.repair
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.Four.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.Four.across
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.Four.rotated' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.Four.rotated
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.Four.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.Four.split
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.Four.off' depends on axioms: [propext]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.Four.off
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.Four.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.Four.lower
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.Four.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.Four.turn
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.Four.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.Four.test
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.Four.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.Four.sharp
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Transit.Four.iff_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Transit.Four.iff_sharp
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_four_transit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_four_transit
