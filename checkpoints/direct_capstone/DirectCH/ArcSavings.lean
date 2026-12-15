@@ -41,7 +41,7 @@ theorem regroup (D : V → V → Prop) [DecidableRel D] (w γ : V → ℝ) (h : 
 
 /-- The lower bound keeps the mass of every choice, so the prices
 at different heads no longer need to balance each other. -/
-theorem core_bound [Nonempty V] (C : ShiftCore D w) (R : Rates D w h)
+theorem core_bound (C : ShiftCore D w) (R : Rates D w h)
     (nn : ∀ j, 0 ≤ γ j) :
     (∑ i, w i) ≤ ∑ j, w j * cost D w h j (γ j) := by
   rw [regroup,le_sub_iff_add_le,le_sub_iff_add_le]
@@ -61,7 +61,7 @@ theorem best_le {j : V} {t : ℝ} (mem : t ∈ knots D h j) :
     best D w h j ≤ cost D w h j t :=
   inf'_le _ mem
 
-theorem core_best [Nonempty V] (C : ShiftCore D w) (R : Rates D w h) :
+theorem core_best (C : ShiftCore D w) (R : Rates D w h) :
     (∑ i, w i) ≤ ∑ j, w j * best D w h j := by
   have pick (j : V) : ∃ t, t ∈ knots D h j ∧ best D w h j = cost D w h j t :=
     exists_mem_eq_inf' (s := knots D h j) ⟨0,origin D h j⟩ (cost D w h j)

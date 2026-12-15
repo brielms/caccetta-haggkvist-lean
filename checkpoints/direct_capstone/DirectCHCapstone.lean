@@ -755,6 +755,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    head prices in `Q3ArcHeadClosure`. The minimum over incoming rates
    and zero is computed independently at each vertex. It suffices
    to beat the total mass on one orientation of a prime first failure.
+   `peak_compare` improves every price choice by retaining credits
+   below zero. `peak_floor` uses a single Hall transfer per row.
+   `literal_CH3_of_signed_peaks` leaves a comparison without prices.
    `GapPotential` through `GapRecursion` let the retained vertices
    depend on the row prices. Each retained vertex may omit up to
    47 successors. Larger omissions can be handled recursively.
@@ -21541,6 +21544,48 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_arc_choices' depends on axioms: [pro
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_arc_choices
+
+/--
+info: 'LeanCH.DirectCapstone.Q3ArcHeadClosure.peak_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Q3ArcHeadClosure.peak_cap
+
+/--
+info: 'LeanCH.DirectCapstone.Q3ArcHeadClosure.peak_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Q3ArcHeadClosure.peak_compare
+
+/--
+info: 'LeanCH.DirectCapstone.Q3ArcHeadClosure.peak_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Q3ArcHeadClosure.peak_floor
+
+/--
+info: 'LeanCH.DirectCapstone.Q3ArcHeadClosure.shift_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Q3ArcHeadClosure.shift_peak
+
+/--
+info: 'LeanCH.DirectCapstone.ArcSavings.no_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcSavings.no_payment
+
+/--
+info: 'LeanCH.DirectCapstone.ArcSavings.pays_of_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcSavings.pays_of_win
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_signed_peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_signed_peaks
 
 /--
 info: 'LeanCH.DirectCapstone.GapPotential.drift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

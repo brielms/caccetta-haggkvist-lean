@@ -77,11 +77,67 @@ theorem win_of_saving (pos : ∀ i, 0 < w i) (R : Rates D w h)
   simp only [mul_sub,sum_sub_distrib]
   exact sub_lt_iff_lt_add.mpr ok
 
+/-- The signed charge and the comparison of a head's two
+incoming sums against its outgoing mass. Both use the same rates. -/
+def Pays (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (h : V → V → ℝ) : Prop :=
+  (∑ j, w j * peakCharge D w h j) < (∑ j, w j) ∨
+    ∃ j, 2 * (∑ k ∈ outN D j, w k) ≤
+      (∑ i ∈ inN D j, w i) + ∑ i ∈ inN D j, w i * arcPeak D h i j
+
+theorem no_payment (C : ShiftCore D w) (R : Rates D w h) : ¬ Pays D w h := by
+  rintro (lt|⟨j,le⟩)
+  · exact (shift_peak C R).not_gt lt
+  have hf2 : IsQFree D 2 := fun t ht hle => C.hf t ht (by omega)
+  linarith only [le,peak_cap C.hf C.hw_pos R j,four_way_sum hf2 w j,C.heq j]
+
+theorem pays_of_win (C : ShiftCore D w) (R : Rates D w h) (ok : Wins D w h) :
+    Pays D w h := by
+  left
+  refine lt_of_le_of_lt (sum_le_sum (fun j _ => mul_le_mul_of_nonneg_left ?_
+    (C.hw_pos j).le)) ok
+  obtain ⟨t,mem,e⟩ := exists_mem_eq_inf' (s := knots D h j)
+    ⟨0,origin D h j⟩ (cost D w h j)
+  have nt : 0 ≤ t := by
+    rcases mem_insert.mp mem with z|s
+    · exact z.ge
+    obtain ⟨i,_,eq⟩ := mem_image.mp s
+    exact (R i).nn j |>.trans_eq eq
+  have hp (i k) (hk : k ∈ outN D i) : 0 < h i k := by
+    linarith [shiftCore_rates_gt_two_thirds C i (R i) hk]
+  have le := peak_compare C.hf C.hw_pos R hp j nt
+  have hf2 : IsQFree D 2 := fun u hu hle => C.hf u hu (by omega)
+  have iden : (∑ i ∈ inN D j, w i) - (∑ k ∈ gapN D j, w k) = 2 * diff D w j + 1 := by
+    unfold diff
+    linarith only [four_way_sum hf2 w j, C.heq j]
+  rw [iden] at le
+  rw [best,e,cost]
+  unfold toll
+  linarith only [le]
+
 end
 end LeanCH.DirectCapstone.ArcSavings
 
 namespace LeanCH.DirectCapstone
 open Finset ArcSavings UnitLoads PathPrune TiedNeighborhoods
+
+/-- Both directions use the same minimal graph. Only one has to win. -/
+theorem literal_CH3_of_signed_peaks
+    (test : ∀ m, 0 < m → ∀ (D : Fin m → Fin m → Prop) [DecidableRel D],
+      ShiftFirst D 3 → ShortReturnComplete D 3 → Prime D →
+      ∀ h g, Rates D (forward D) h → Rates (revAdj D) (forward (revAdj D)) g →
+      (∀ i, ∀ j ∈ outN D i, (2 : ℝ) / 3 < h i j) →
+      (∀ i, ∀ j ∈ outN (revAdj D) i, (2 : ℝ) / 3 < g i j) →
+      Pays D (forward D) h ∨ Pays (revAdj D) (forward (revAdj D)) g) :
+    CaccettaHaggkvistFixedQ 3 := by
+  apply literal_CH3_of_discount_rule
+  intro n m hm _ D _ first sat
+  let _ : Nonempty (Fin m) := ⟨⟨0,hm⟩⟩
+  have C := of_first first sat
+  have B := of_first first.reverse (CH3Capstone.shortReturnComplete_revAdj sat)
+  obtain ⟨h,R,lo⟩ := rates C
+  obtain ⟨g,S,lb⟩ := rates B
+  exact False.elim ((test m hm D first sat first.prime h g R S lo lb).elim
+    (no_payment C R) (no_payment B S))
 
 /-- Both directions use the same minimal graph. Only one has to win. -/
 theorem literal_CH3_of_arc_choices
@@ -92,14 +148,11 @@ theorem literal_CH3_of_arc_choices
       (∀ i, ∀ j ∈ outN (revAdj D) i, (2 : ℝ) / 3 < g i j) →
       Wins D (forward D) h ∨ Wins (revAdj D) (forward (revAdj D)) g) :
     CaccettaHaggkvistFixedQ 3 := by
-  apply literal_CH3_of_discount_rule
-  intro n m hm _ D _ first sat
+  apply literal_CH3_of_signed_peaks
+  intro m hm D _ first sat prime h g R S lo lb
   let _ : Nonempty (Fin m) := ⟨⟨0,hm⟩⟩
-  have C := of_first first sat
-  have B := of_first first.reverse (CH3Capstone.shortReturnComplete_revAdj sat)
-  obtain ⟨h,R,lo⟩ := rates C
-  obtain ⟨g,S,lb⟩ := rates B
-  exact False.elim ((test m hm D first sat first.prime h g R S lo lb).elim
-    (core_best C R).not_gt (core_best B S).not_gt)
+  exact (test m hm D first sat prime h g R S lo lb).imp
+    (pays_of_win (of_first first sat) R)
+    (pays_of_win (of_first first.reverse (CH3Capstone.shortReturnComplete_revAdj sat)) S)
 
 end LeanCH.DirectCapstone

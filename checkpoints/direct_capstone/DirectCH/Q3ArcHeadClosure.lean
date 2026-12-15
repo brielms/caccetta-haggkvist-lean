@@ -875,10 +875,201 @@ lemma shiftCore_quadratic_gap {D : V → V → Prop} [DecidableRel D] {w : V →
   rw [← sum_sub_distrib]
   simp_rw [hrow, sum_add_distrib, mul_sub, sum_sub_distrib, hsym, sub_self, zero_add]
 
+/-- Largest opposite quote on a continuation of an arc. In particular
+we retain the credit when every opposite quote is below one. -/
+def arcPeak (D : V → V → Prop) [DecidableRel D] (h : V → V → ℝ) (i j : V) : ℝ :=
+  if ne : ((gapN D i).filter (D j)).Nonempty then
+    ((gapN D i).filter (D j)).sup' ne (fun k => arcQuote D h k i)
+  else 0
+
+private lemma peak_mem {D : V → V → Prop} [DecidableRel D] (h : V → V → ℝ) {i j : V}
+    (ne : ((gapN D i).filter (D j)).Nonempty) :
+    ∃ k ∈ gapN D i, D j k ∧ arcPeak D h i j = arcQuote D h k i := by
+  obtain ⟨k,hk,e⟩ := exists_mem_eq_sup' ne (fun k => arcQuote D h k i)
+  exact ⟨k,(mem_filter.mp hk).1,(mem_filter.mp hk).2,by rw [arcPeak,dite_eq_left ne,e]⟩
+
+private lemma quote_le_peak {D : V → V → Prop} [DecidableRel D] (h : V → V → ℝ) {i j k : V}
+    (hk : k ∈ gapN D i) (jk : D j k) : arcQuote D h k i ≤ arcPeak D h i j := by
+  have mem : k ∈ (gapN D i).filter (D j) := mem_filter.mpr ⟨hk,jk⟩
+  rw [arcPeak,dite_eq_left ⟨k,mem⟩]
+  exact le_sup' (fun k => arcQuote D h k i) mem
+
+variable {D : V → V → Prop} [DecidableRel D] {w : V → ℝ} {h : V → V → ℝ}
+
+/-- The use of triangle freeness. Every predecessor can take its best
+continuation separately without exceeding the reverse coverage budget. -/
+theorem peak_cap (hf : IsQFree D 3) (pos : ∀ i, 0 < w i)
+    (R : ∀ i, RowRates (fun S => ∑ y ∈ reachGap D i S, w y) w (outN D i) (h i)) (j : V) :
+    (∑ i ∈ inN D j, w i * arcPeak D h i j) ≤ ∑ k ∈ gapN D j, w k := by
+  have ex (v : V) : ∃ g, RowRates (fun S => ∑ y ∈ revReachGap D v S, w y) w (inN D v) g :=
+    exists_rowRates _ (by
+      have : revReachGap D v ∅ = ∅ := by ext k; simp [mem_revReachGap]
+      simp [this]) (fun _ _ sub => sum_le_sum_of_subset_of_nonneg (fun _ hk => by
+        obtain ⟨kg,x,hx,kx⟩ := mem_revReachGap.mp hk
+        exact mem_revReachGap.mpr ⟨kg,x,sub hx,kx⟩) (fun k _ _ => (pos k).le)) pos (inN D v)
+  choose g G using ex
+  have cmp (i) (hi : i ∈ inN D j) : arcPeak D h i j ≤ g j i := by
+    by_cases ne : ((gapN D i).filter (D j)).Nonempty
+    · obtain ⟨k,_,jk,e⟩ := peak_mem h ne
+      rw [e]
+      exact reciprocal_four_cycle hf pos R G (mem_inN.mp hi) jk
+    rw [arcPeak,dite_eq_right ne]
+    exact (G j).nn i
+  refine (sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (cmp i hi) (pos i).le).trans ?_
+  rw [(G j).total]
+  exact sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun k _ _ => (pos k).le)
+
+/-- The signed charge at one head. -/
+def peakCharge (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (h : V → V → ℝ) (j : V) :=
+  ∑ i ∈ inN D j, w i * (h i j * (arcPeak D h i j - 1))
+
+private lemma rate_cut (pos : ∀ i, 0 < w i)
+    (R : ∀ i, RowRates (fun S => ∑ y ∈ reachGap D i S, w y) w (outN D i) (h i))
+    (i : V) {S : Finset V} (sub : S ⊆ outN D i) :
+    (∑ j ∈ S, w j * h i j) ≤ ∑ k ∈ reachGap D i S, w k := by
+  refine rowRates_dominated (R i) pos (fun A B => ?_) sub
+  simp_rw [reachGap_eq_biUnion]
+  exact coverage_submodular (fun k => (pos k).le) _ A B
+
+private lemma continuation (pos : ∀ i, 0 < w i)
+    (R : ∀ i, RowRates (fun S => ∑ y ∈ reachGap D i S, w y) w (outN D i) (h i))
+    {i j : V} (ij : D i j) (hp : 0 < h i j) : ((gapN D i).filter (D j)).Nonempty := by
+  have le := rate_cut pos R i (singleton_subset_iff.mpr (mem_outN.mpr ij))
+  rw [sum_singleton,reachGap_eq_biUnion,singleton_biUnion] at le
+  by_contra no
+  rw [not_nonempty_iff_eq_empty.mp no,sum_empty] at le
+  exact le.not_gt (mul_pos (pos j) hp)
+
+/-- Direct comparison before any choice of prices. This bound also applies
+to ordinary completed graphs without a positive shifted margin. -/
+theorem peak_compare (hf : IsQFree D 3) (pos : ∀ i, 0 < w i)
+    (R : ∀ i, RowRates (fun S => ∑ y ∈ reachGap D i S, w y) w (outN D i) (h i))
+    (hp : ∀ i, ∀ j ∈ outN D i, 0 < h i j) (j : V) {t : ℝ} (nt : 0 ≤ t) :
+    peakCharge D w h j + t * ((∑ i ∈ inN D j, w i) - ∑ k ∈ gapN D j, w k) ≤
+      ∑ i ∈ inN D j, w i * (max 0 (t - h i j) * arcUpper D h i j +
+        max 0 (h i j - t) * (-arcLower D h i j)) := by
+  have cap := peak_cap hf pos R j
+  refine (add_le_add_right (mul_le_mul_of_nonneg_left (sub_le_sub_left cap _) nt) _).trans ?_
+  rw [peakCharge,← sum_sub_distrib,mul_sum,← sum_add_distrib]
+  refine sum_le_sum fun i hi => ?_
+  have ij := mem_inN.mp hi
+  obtain ⟨k,hk,jk,eq⟩ := peak_mem h (continuation pos R ij (hp i j (mem_outN.mpr ij)))
+  rw [show w i * (h i j * (arcPeak D h i j - 1)) +
+      t * (w i - w i * arcPeak D h i j) =
+      w i * ((t-h i j) * (1-arcPeak D h i j)) by ring,eq]
+  apply mul_le_mul_of_nonneg_left _ (pos i).le
+  rcases le_total (h i j) t with lo|lo
+  · rw [max_eq_right (sub_nonneg.mpr lo),max_eq_left (sub_nonpos.mpr lo),zero_mul,add_zero]
+    exact mul_le_mul_of_nonneg_left ((le_max_right _ _).trans (le_arcUpper h hk jk))
+      (sub_nonneg.mpr lo)
+  rw [max_eq_left (sub_nonpos.mpr lo),max_eq_right (sub_nonneg.mpr lo),zero_mul,zero_add,
+    show t - h i j = -(h i j-t) by ring,neg_mul,← mul_neg]
+  exact mul_le_mul_of_nonneg_left
+    (neg_le_neg ((arcLower_le h hk jk).trans (min_le_right _ _))) (sub_nonneg.mpr lo)
+
+/-- Compare forward and backward quotes in one Hall transfer per row.
+The additive constant cancels by the total-mass identity. -/
+private lemma peak_row (pos : ∀ i, 0 < w i)
+    (R : ∀ i, RowRates (fun S => ∑ y ∈ reachGap D i S, w y) w (outN D i) (h i))
+    (hp : ∀ i, ∀ j ∈ outN D i, 0 < h i j) (i : V)
+    (full : reachGap D i (outN D i) = gapN D i) :
+    (∑ j ∈ outN D i, w j) - (∑ k ∈ gapN D i, w k) ≤
+      (∑ j ∈ outN D i, w j * (h i j * (arcPeak D h i j - 1))) +
+      ∑ k ∈ gapN D i, w k * (arcQuote D h i k - arcQuote D h k i) := by
+  obtain ⟨x,_,mx⟩ := exists_max_image univ
+    (fun v => max (arcPeak D h i v) (arcQuote D h v i)) ⟨i,mem_univ _⟩
+  let M := max (arcPeak D h i x) (arcQuote D h x i)
+  let f (j) := 1 / h i j + (M - arcPeak D h i j)
+  let u (k) := arcQuote D h i k + (M - arcQuote D h k i)
+  have nnf (j) (hj : j ∈ outN D i) : 0 ≤ f j :=
+    add_nonneg (div_nonneg zero_le_one (hp i j hj).le)
+      (sub_nonneg.mpr ((le_max_left _ _).trans (mx j (mem_univ _))))
+  have nnu (k) : 0 ≤ u k := by
+    apply add_nonneg _ (sub_nonneg.mpr ((le_max_right _ _).trans (mx k (mem_univ _))))
+    rcases arcQuote_cases (D := D) h i k with e|⟨j,hj,_,e⟩
+    · exact e.ge
+    rw [e]
+    exact div_nonneg zero_le_one (hp i j hj).le
+  have tr : (∑ j ∈ outN D i, w j * h i j * f j) ≤ ∑ k ∈ gapN D i, w k * u k := by
+    refine hall_transfer (fun j hj => mul_nonneg (pos j).le (hp i j hj).le)
+      (fun k _ => (pos k).le) nnf (fun k _ => nnu k) (fun S sub => ?_)
+    apply (rate_cut pos R i sub).trans
+    refine sum_le_sum_of_subset_of_nonneg ?_ (fun k _ _ => (pos k).le)
+    intro k hk
+    obtain ⟨kg,j,hj,jk⟩ := mem_reachGap.mp hk
+    refine mem_filter.mpr ⟨kg,j,hj,add_le_add ?_ (sub_le_sub_left (quote_le_peak h kg jk) _)⟩
+    have mem : j ∈ outN D i ∩ inN D k := mem_inter.mpr ⟨sub hj,mem_inN.mpr jk⟩
+    rw [arcQuote,dite_eq_left ⟨j,mem⟩]
+    exact le_max' _ _ (mem_image_of_mem (fun j => 1 / h i j) mem)
+  have total := (R i).total
+  rw [full] at total
+  have row (j) (hj : j ∈ outN D i) : w j * h i j * f j =
+      w j + (w j * h i j) * (M-1) - w j * (h i j * (arcPeak D h i j - 1)) := by
+    have hh := hp i j hj
+    unfold f
+    field_simp
+    ring
+  have col (k) (_ : k ∈ gapN D i) : w k * u k =
+      w k * (arcQuote D h i k - arcQuote D h k i) + w k * M := by unfold u; ring
+  rw [sum_congr rfl row,sum_congr rfl col,sum_sub_distrib,sum_add_distrib,sum_add_distrib,
+    ← sum_mul,← sum_mul,total] at tr
+  linarith only [tr]
+
+omit [DecidableEq V] in
+private lemma across (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (f : V → V → ℝ) :
+    (∑ i, w i * ∑ j ∈ outN D i, w j * f i j) =
+      ∑ j, w j * ∑ i ∈ inN D j, w i * f i j := by
+  simp only [inN,outN,sum_filter,mul_sum]
+  rw [sum_comm]
+  refine sum_congr rfl fun j _ => sum_congr rfl fun i _ => ?_
+  split <;> ring
+
+/-- Signed bound with no head prices. No shifted minimality is used. -/
+theorem peak_floor (pos : ∀ i, 0 < w i)
+    (R : ∀ i, RowRates (fun S => ∑ y ∈ reachGap D i S, w y) w (outN D i) (h i))
+    (hp : ∀ i, ∀ j ∈ outN D i, 0 < h i j)
+    (full : ∀ i, reachGap D i (outN D i) = gapN D i) :
+    (∑ i, w i * ∑ j ∈ outN D i, w j) - (∑ i, w i * ∑ k ∈ gapN D i, w k) ≤
+      ∑ j, w j * peakCharge D w h j := by
+  have cmp := sum_le_sum (s := univ) fun i _ =>
+    mul_le_mul_of_nonneg_left (peak_row pos R hp i (full i)) (pos i).le
+  have swap (i : V) : w i * ∑ k ∈ gapN D i, w k * (arcQuote D h i k - arcQuote D h k i) =
+      w i * (∑ k ∈ gapN D i, w k * arcQuote D h i k) -
+        w i * (∑ k ∈ gapN D i, w k * arcQuote D h k i) := by
+    simp only [mul_sub,sum_sub_distrib]
+  simp only [mul_add,swap,show ∀ i : V, w i * ((∑ j ∈ outN D i, w j) - ∑ k ∈ gapN D i, w k) =
+    w i * (∑ j ∈ outN D i, w j) - w i * (∑ k ∈ gapN D i, w k) from fun _ => mul_sub _ _ _,
+    sum_add_distrib,sum_sub_distrib] at cmp
+  have flip :
+      (∑ i, w i * ∑ k ∈ gapN D i, w k * arcQuote D h i k) =
+      ∑ i, w i * ∑ k ∈ gapN D i, w k * arcQuote D h k i := by
+    simp only [gapN,sum_filter,mul_sum]
+    rw [sum_comm]
+    refine sum_congr rfl fun i _ => sum_congr rfl fun k _ => ?_
+    by_cases kg : k ≠ i ∧ ¬D i k ∧ ¬D k i
+    · simp only [ite_eq_left kg,ite_eq_left (show i ≠ k ∧ ¬D k i ∧ ¬D i k from
+        ⟨kg.1.symm,kg.2.2,kg.2.1⟩)]
+      ring
+    have no : ¬(i ≠ k ∧ ¬D k i ∧ ¬D i k) := fun o => kg ⟨o.1.symm,o.2.2,o.2.1⟩
+    simp only [ite_eq_right kg,ite_eq_right no,mul_zero]
+  rw [flip,sub_self,add_zero] at cmp
+  exact cmp.trans_eq (across D w (fun i j => h i j * (arcPeak D h i j - 1)))
+
+theorem shift_peak (C : ShiftCore D w)
+    (R : ∀ i, RowRates (fun S => ∑ y ∈ reachGap D i S, w y) w (outN D i) (h i)) :
+    (∑ i, w i) ≤ ∑ j, w j * peakCharge D w h j := by
+  rw [← shiftCore_quadratic_gap C]
+  refine peak_floor C.hw_pos R (fun i j hj => ?_) (fun i => ?_)
+  · linarith [shiftCore_rates_gt_two_thirds C i (R i) hj]
+  ext k
+  refine ⟨fun hk => (mem_reachGap.mp hk).1,fun hk => mem_reachGap.mpr ⟨hk,?_⟩⟩
+  rw [gapN_eq_secondOutN C.hB i] at hk
+  obtain ⟨_,_,j,ij,jk⟩ := mem_secondOutN.mp hk
+  exact ⟨j,mem_outN.mpr ij,jk⟩
+
 /-- The Hall comparison before normalizing the head prices. Keeping
 their actual mass allows independent choices at different heads. -/
-theorem pure_arc_bound [Nonempty V] {D : V → V → Prop} [DecidableRel D]
-    {w : V → ℝ} (C : ShiftCore D w) {h : V → V → ℝ}
+theorem pure_arc_bound (C : ShiftCore D w)
     (hH : ∀ i, RowRates (fun S => ∑ y ∈ reachGap D i S, w y) w (outN D i) (h i))
     {γ : V → ℝ} (hγ_nn : ∀ j, 0 ≤ γ j) :
     (∑ i, w i) + (∑ j, w j * γ j) +
@@ -887,258 +1078,23 @@ theorem pure_arc_bound [Nonempty V] {D : V → V → Prop} [DecidableRel D]
           (max (0 : ℝ) (γ j - h i j) * arcUpper D h i j +
            max (0 : ℝ) (h i j - γ j) * (-arcLower D h i j)) := by
   have hf2 : IsQFree D 2 := fun t ht hle => C.hf t ht (by omega)
-  -- Construct reverse coverage rates `g` on `revReachGap D j`!
-  have hg_ex : ∀ j : V, ∃ g_j, RowRates (fun S => ∑ y ∈ revReachGap D j S, w y) w (inN D j) g_j := fun j =>
-    exists_rowRates _ (by
-      have : revReachGap D j ∅ = ∅ := by ext k; simp [mem_revReachGap]
-      simp [this]) (fun A B hAB => sum_le_sum_of_subset_of_nonneg (fun k hk => by
-        obtain ⟨kg, x, hx, hkx⟩ := mem_revReachGap.mp hk
-        exact mem_revReachGap.mpr ⟨kg, x, hAB hx, hkx⟩) (fun k _ _ => (C.hw_pos k).le)) C.hw_pos (inN D j)
-  choose g hG using hg_ex
-  -- Maximality gives `reachGap D i (outN D i) = gapN D i` and `revReachGap D j (inN D j) = gapN D j`!
-  have hreach_full : ∀ i : V, reachGap D i (outN D i) = gapN D i := fun i => by
-    ext k
-    constructor
-    · intro hk; exact (mem_reachGap.mp hk).1
-    · intro hk
-      refine mem_reachGap.mpr ⟨hk, ?_⟩
-      rw [gapN_eq_secondOutN C.hB i] at hk
-      obtain ⟨_, _, j, hij, hjk⟩ := mem_secondOutN.mp hk
-      exact ⟨j, mem_outN.mpr hij, hjk⟩
-  have hrevReach_full : ∀ j : V, revReachGap D j (inN D j) = gapN D j := fun j => by
-    ext k
-    constructor
-    · intro hk; exact (mem_revReachGap.mp hk).1
-    · intro hk
-      refine mem_revReachGap.mpr ⟨hk, ?_⟩
-      have hkj : j ∈ secondOutN D k := by
-        rw [← gapN_eq_secondOutN C.hB k, gapN_symm]; exact hk
-      obtain ⟨_, _, i, hki, hij⟩ := mem_secondOutN.mp hkj
-      exact ⟨i, mem_inN.mpr hij, hki⟩
-  -- For every row `i`, `gapN D i` is nonempty (since `w i + 3 w(outN i) = W + 1` implies `outN i` nonempty,
-  -- and `shiftCore_coverage_floor` gives `w(reachGap i (outN i)) > 0`)!
-  have hgap_pos : ∀ i : V, 0 < ∑ k ∈ gapN D i, w k := fun i => by
-    have hOne : (outN D i).Nonempty := by
-      by_contra hempty
-      have heqi := C.heq i
-      rw [not_nonempty_iff_eq_empty.mp hempty, sum_empty, mul_zero, add_zero] at heqi
-      have hle : w i ≤ ∑ v : V, w v := single_le_sum (fun v _ => (C.hw_pos v).le) (mem_univ i)
-      linarith
-    have hfl := shiftCore_coverage_floor C i hOne Subset.rfl
-    rw [hreach_full i] at hfl
-    have hOpos : 0 < ∑ j ∈ outN D i, w j := sum_pos (fun j _ => C.hw_pos j) hOne
-    linarith [C.hw_pos i]
-  -- Construct exact nonnegative row transport `τ i` for every row `i`!
-  have hτ_ex : ∀ i : V, ∃ τ_i : V → V → ℝ,
-      (∀ j k, 0 ≤ τ_i j k) ∧
-      (∀ j k, τ_i j k ≠ 0 → j ∈ outN D i ∧ k ∈ gapN D i ∧ D j k) ∧
-      (∀ j ∈ outN D i, (∑ k ∈ gapN D i, τ_i j k) = w j * h i j) ∧
-      (∀ k ∈ gapN D i, (∑ j ∈ outN D i, τ_i j k) = w k) := fun i => by
-    have htot : (∑ j ∈ outN D i, w j * h i j) = ∑ k ∈ gapN D i, w k := by
-      rw [(hH i).total, hreach_full i]
-    refine exists_hall_transport (A := outN D i) (B := gapN D i) (E := D)
-      (fun j _ => mul_nonneg (C.hw_pos j).le ((hH i).nn j)) (fun k _ => (C.hw_pos k).le)
-      htot (by rw [htot]; exact hgap_pos i) (fun S hSO => ?_)
-    have hsubm : ∀ A B : Finset V,
-        (∑ k ∈ reachGap D i (A ∪ B), w k) + (∑ k ∈ reachGap D i (A ∩ B), w k) ≤
-          (∑ k ∈ reachGap D i A, w k) + (∑ k ∈ reachGap D i B, w k) := fun A B => by
-      simp_rw [reachGap_eq_biUnion]
-      exact coverage_submodular (fun k => (C.hw_pos k).le) _ A B
-    exact rowRates_dominated (hH i) C.hw_pos hsubm hSO
-  choose τ hτ_nn hτ_supp hτ_out hτ_gap using hτ_ex
-  -- Define routed mass `r i k := ∑ j ∈ outN D i, (γ j / h i j) * τ i j k` on `k ∈ gapN D i`!
-  let r : V → V → ℝ := fun i k => ∑ j ∈ outN D i, (γ j / h i j) * τ i j k
-  -- Fact 1: Row mass conservation `∑_{k ∈ gapN D i} r i k = ∑_{j ∈ outN D i} w j * γ j`!
-  have hr_sum : ∀ i : V, ∑ k ∈ gapN D i, r i k = ∑ j ∈ outN D i, w j * γ j := fun i => by
-    dsimp only [r]
-    rw [sum_comm]
-    refine sum_congr rfl fun j hj => ?_
-    rw [← mul_sum, hτ_out i j hj]
-    have hhpos : 0 < h i j := by linarith [shiftCore_rates_gt_two_thirds C i (hH i) hj]
-    field_simp
-  -- Fact 2: 4-cycle reciprocal product bound `∑_i w_i ∑_{k ∈ gapN D i} r i k * Q k i ≤ ∑_j w_j γ_j * w(gapN D j)`!
-  have hprod_le :
-      (∑ i : V, w i * ∑ k ∈ gapN D i, r i k * arcQuote D h k i) ≤
-        ∑ j : V, w j * γ j * ∑ k ∈ gapN D j, w k := by
-    have hrow : ∀ i : V,
-        (∑ k ∈ gapN D i, r i k * arcQuote D h k i) ≤ ∑ j ∈ outN D i, w j * γ j * g j i := fun i => by
-      dsimp only [r]
-      simp_rw [sum_mul]
-      rw [sum_comm]
-      refine sum_le_sum fun j hj => ?_
-      have hhpos : 0 < h i j := by linarith [shiftCore_rates_gt_two_thirds C i (hH i) hj]
-      have hterm : ∀ k ∈ gapN D i, (γ j / h i j) * τ i j k * arcQuote D h k i ≤
-          (γ j / h i j) * τ i j k * g j i := fun k _ => by
-        by_cases h0 : τ i j k = 0
-        · simp [h0]
-        · have hjk : D j k := (hτ_supp i j k h0).2.2
-          have hq := reciprocal_four_cycle C.hf C.hw_pos hH hG (mem_outN.mp hj) hjk
-          exact mul_le_mul_of_nonneg_left hq (mul_nonneg (div_nonneg (hγ_nn j) hhpos.le) (hτ_nn i j k))
-      refine (sum_le_sum hterm).trans ?_
-      rw [← sum_mul, ← mul_sum, hτ_out i j hj]
-      have hsimp : γ j / h i j * (w j * h i j) * g j i = w j * γ j * g j i := by field_simp
-      rw [hsimp]
-    have hsum1 := sum_le_sum (s := univ) fun i _ =>
-      mul_le_mul_of_nonneg_left (hrow i) (C.hw_pos i).le
-    have hswap : (∑ i : V, w i * ∑ j ∈ outN D i, w j * γ j * g j i) =
-        ∑ j : V, w j * γ j * ∑ i ∈ inN D j, w i * g j i := by
-      have ha : ∀ i : V, w i * ∑ j ∈ outN D i, w j * γ j * g j i =
-          ∑ j : V, if D i j then w i * (w j * γ j * g j i) else 0 := fun i => by
-        rw [mul_sum, outN, sum_filter]
-      have hb : ∀ j : V, w j * γ j * ∑ i ∈ inN D j, w i * g j i =
-          ∑ i : V, if D i j then w i * (w j * γ j * g j i) else 0 := fun j => by
-        rw [mul_sum, inN, sum_filter]; refine sum_congr rfl fun i _ => by split_ifs <;> ring
-      simp_rw [ha, hb]; rw [sum_comm]
-    refine hsum1.trans ?_
-    rw [hswap]
-    refine le_of_eq (sum_congr rfl fun j _ => ?_)
-    rw [(hG j).total, hrevReach_full j]
-  -- Fact 3: Cost lower bound `∑_i w_i ∑_{k ∈ gapN D i} (w_k - r i k) * (1 - Q k i) ≥ -PureArcCost`!
-  have hcost_bound :
-      -(∑ i : V, w i * ∑ j ∈ outN D i, w j *
-          (max (0 : ℝ) (γ j - h i j) * arcUpper D h i j +
-           max (0 : ℝ) (h i j - γ j) * (-arcLower D h i j))) ≤
-        ∑ i : V, w i * ∑ k ∈ gapN D i, (w k - r i k) * (1 - arcQuote D h k i) := by
-    rw [← sum_neg_distrib]
-    refine sum_le_sum fun i _ => ?_
-    rw [← mul_neg]
-    refine mul_le_mul_of_nonneg_left ?_ (C.hw_pos i).le
-    have hrow_c :
-        ∑ k ∈ gapN D i, (r i k - w k) * (1 - arcQuote D h k i) ≤
-          ∑ j ∈ outN D i, w j *
-            (max (0 : ℝ) (γ j - h i j) * arcUpper D h i j +
-             max (0 : ℝ) (h i j - γ j) * (-arcLower D h i j)) := by
-      have hdecomp : ∀ k ∈ gapN D i,
-          (r i k - w k) * (1 - arcQuote D h k i) =
-            ∑ j ∈ outN D i, (τ i j k / h i j) * ((γ j - h i j) * (1 - arcQuote D h k i)) := fun k hk => by
-        dsimp only [r]
-        rw [← hτ_gap i k hk, ← sum_sub_distrib, sum_mul]
-        refine sum_congr rfl fun j hj => ?_
-        have hhpos : 0 < h i j := by linarith [shiftCore_rates_gt_two_thirds C i (hH i) hj]
-        field_simp
-      rw [sum_congr rfl hdecomp, sum_comm]
-      refine sum_le_sum fun j hj => ?_
-      have hhpos : 0 < h i j := by linarith [shiftCore_rates_gt_two_thirds C i (hH i) hj]
-      have hpt : ∀ k ∈ gapN D i,
-          (τ i j k / h i j) * ((γ j - h i j) * (1 - arcQuote D h k i)) ≤
-            (τ i j k / h i j) *
-              (max (0 : ℝ) (γ j - h i j) * arcUpper D h i j +
-               max (0 : ℝ) (h i j - γ j) * (-arcLower D h i j)) := fun k hk => by
-        by_cases h0 : τ i j k = 0
-        · simp [h0]
-        · have hjk : D j k := (hτ_supp i j k h0).2.2
-          have hnn : 0 ≤ τ i j k / h i j := div_nonneg (hτ_nn i j k) hhpos.le
-          refine mul_le_mul_of_nonneg_left ?_ hnn
-          have hU := le_arcUpper (D := D) h hk hjk
-          have hL := arcLower_le (D := D) h hk hjk
-          rcases le_total (h i j) (γ j) with hle | hle
-          · have h1 : max (0 : ℝ) (γ j - h i j) = γ j - h i j := max_eq_right (sub_nonneg.mpr hle)
-            have h2 : max (0 : ℝ) (h i j - γ j) = 0 := max_eq_left (sub_nonpos.mpr hle)
-            rw [h1, h2, zero_mul, add_zero]
-            exact mul_le_mul_of_nonneg_left ((le_max_right 0 _).trans hU) (sub_nonneg.mpr hle)
-          · have h1 : max (0 : ℝ) (γ j - h i j) = 0 := max_eq_left (sub_nonpos.mpr hle)
-            have h2 : max (0 : ℝ) (h i j - γ j) = h i j - γ j := max_eq_right (sub_nonneg.mpr hle)
-            rw [h1, h2, zero_mul, zero_add]
-            have hneg : -(1 - arcQuote D h k i) ≤ -arcLower D h i j :=
-              neg_le_neg (hL.trans (min_le_right 0 _))
-            have hmul := mul_le_mul_of_nonneg_left hneg (sub_nonneg.mpr hle)
-            linarith
-      refine (sum_le_sum hpt).trans ?_
-      rw [← sum_mul, ← sum_div, hτ_out i j hj]
-      have hsimp : (w j * h i j) / h i j = w j := by field_simp
-      rw [hsimp]
-    have hneg : ∑ k ∈ gapN D i, (w k - r i k) * (1 - arcQuote D h k i) =
-        -(∑ k ∈ gapN D i, (r i k - w k) * (1 - arcQuote D h k i)) := by
-      rw [← sum_neg_distrib]; refine sum_congr rfl fun k _ => by ring
-    linarith
-  -- Fact 4: Lower bound `∑_i w_i * w(outN D i) ≤ ∑_i w_i ∑_{k ∈ gapN D i} w_k * Q k i` (4 lines via `τ`!)
-  have hQ_ge : (∑ i : V, w i * ∑ j ∈ outN D i, w j) ≤
-      ∑ i : V, w i * ∑ k ∈ gapN D i, w k * arcQuote D h k i := by
-    have hswap : (∑ i : V, w i * ∑ k ∈ gapN D i, w k * arcQuote D h k i) =
-        ∑ k : V, w k * ∑ i ∈ gapN D k, w i * arcQuote D h k i := by
-      have ha' : ∀ i : V, w i * ∑ k ∈ gapN D i, w k * arcQuote D h k i =
-          ∑ k : V, if k ∈ gapN D i then w k * (w i * arcQuote D h k i) else 0 := fun i => by
-        rw [mul_sum, ← sum_filter]; refine sum_congr (by ext k; simp) fun k _ => by ring
-      have hb' : ∀ k : V, w k * ∑ i ∈ gapN D k, w i * arcQuote D h k i =
-          ∑ i : V, if i ∈ gapN D k then w k * (w i * arcQuote D h k i) else 0 := fun k => by
-        rw [mul_sum, ← sum_filter]; refine sum_congr (by ext i; simp) fun i _ => rfl
-      simp_rw [ha', hb']; rw [sum_comm]
-      refine sum_congr rfl fun k _ => sum_congr rfl fun i _ => by
-        by_cases h : k ∈ gapN D i
-        · simp [h, gapN_symm.mp h]
-        · simp [h, mt gapN_symm.mpr h]
-    rw [hswap]
-    refine sum_le_sum fun k _ => mul_le_mul_of_nonneg_left ?_ (C.hw_pos k).le
-    have hlow : ∀ i ∈ gapN D k, (∑ j ∈ outN D k, τ k j i * (1 / h k j)) ≤ w i * arcQuote D h k i := fun i hi => by
-      rw [← hτ_gap k i hi, sum_mul]
-      refine sum_le_sum fun j hj => ?_
-      by_cases h0 : τ k j i = 0
-      · simp [h0]
-      · have hji : D j i := (hτ_supp k j i h0).2.2
-        have hmem : j ∈ outN D k ∩ inN D i := mem_inter.mpr ⟨hj, mem_inN.mpr hji⟩
-        have hqle : 1 / h k j ≤ arcQuote D h k i := by
-          have hne : (outN D k ∩ inN D i).Nonempty := ⟨j, hmem⟩
-          unfold arcQuote
-          simp only [hne, ↓reduceDIte]
-          exact le_max' _ _ (mem_image_of_mem (fun j => 1 / h k j) hmem)
-        exact mul_le_mul_of_nonneg_left hqle (hτ_nn k j i)
-    refine le_trans ?_ (sum_le_sum hlow)
-    rw [sum_comm]
-    refine le_of_eq (sum_congr rfl fun j hj => ?_)
-    rw [← sum_mul, hτ_out k j hj]
-    have hhpos : 0 < h k j := by linarith [shiftCore_rates_gt_two_thirds C k (hH k) hj]
-    field_simp
-  -- Fact 5: Expand `∑_i w_i ∑_{k ∈ gapN D i} (w_k - r i k) * (1 - Q k i)` and conclude `2 * W ≤ 0`!
-  have hexpand :
-      (∑ i : V, w i * ∑ k ∈ gapN D i, (w k - r i k) * (1 - arcQuote D h k i)) =
-        (∑ i : V, w i * ∑ k ∈ gapN D i, w k) -
-        (∑ i : V, w i * ∑ k ∈ gapN D i, w k * arcQuote D h k i) -
-        (∑ i : V, w i * ∑ k ∈ gapN D i, r i k) +
-        (∑ i : V, w i * ∑ k ∈ gapN D i, r i k * arcQuote D h k i) := by
-    have hpt : ∀ i : V,
-        w i * ∑ k ∈ gapN D i, (w k - r i k) * (1 - arcQuote D h k i) =
-          w i * (∑ k ∈ gapN D i, w k) -
-          w i * (∑ k ∈ gapN D i, w k * arcQuote D h k i) -
-          w i * (∑ k ∈ gapN D i, r i k) +
-          w i * (∑ k ∈ gapN D i, r i k * arcQuote D h k i) := fun i => by
-      have hinner : ∑ k ∈ gapN D i, (w k - r i k) * (1 - arcQuote D h k i) =
-          (∑ k ∈ gapN D i, w k) - (∑ k ∈ gapN D i, w k * arcQuote D h k i) -
-          (∑ k ∈ gapN D i, r i k) + (∑ k ∈ gapN D i, r i k * arcQuote D h k i) := by
-        have h1 : ∀ k, (w k - r i k) * (1 - arcQuote D h k i) =
-            ((w k - w k * arcQuote D h k i) - r i k) + r i k * arcQuote D h k i := fun _ => by ring
-        simp_rw [h1, sum_add_distrib, sum_sub_distrib]
-      rw [hinner]; ring
-    simp_rw [hpt, sum_add_distrib, sum_sub_distrib]
-  have hAr_eq : (∑ i : V, w i * ∑ k ∈ gapN D i, r i k) = ∑ j : V, w j * γ j * ∑ i ∈ inN D j, w i := by
-    simp_rw [hr_sum]
-    have ha : ∀ i : V, w i * ∑ j ∈ outN D i, w j * γ j =
-        ∑ j : V, if D i j then w i * (w j * γ j) else 0 := fun i => by
-      rw [mul_sum, outN, sum_filter]
-    have hb : ∀ j : V, w j * γ j * ∑ i ∈ inN D j, w i =
-        ∑ i : V, if D i j then w i * (w j * γ j) else 0 := fun j => by
-      rw [mul_sum, inN, sum_filter]; refine sum_congr rfl fun i _ => by split_ifs <;> ring
-    simp_rw [ha, hb]; rw [sum_comm]
-  have hgap_in_id : ∀ j : V,
-      (∑ k ∈ gapN D j, w k) - (∑ i ∈ inN D j, w i) =
-        -2 * ((∑ i ∈ inN D j, w i) - ∑ k ∈ outN D j, w k) - 1 := fun j => by
-    have h4 := four_way_sum hf2 w j
-    have heq := C.heq j
-    linarith
-  have hcomb_gamma :
-      (∑ j : V, w j * γ j * ∑ k ∈ gapN D j, w k) - (∑ j : V, w j * γ j * ∑ i ∈ inN D j, w i) =
-        -2 * (∑ j : V, w j * γ j * ((∑ i ∈ inN D j, w i) - ∑ k ∈ outN D j, w k)) - ∑ j : V, w j * γ j := by
-    rw [← sum_sub_distrib]
-    have hpt : ∀ j : V,
-        w j * γ j * (∑ k ∈ gapN D j, w k) - w j * γ j * (∑ i ∈ inN D j, w i) =
-          -2 * (w j * γ j * ((∑ i ∈ inN D j, w i) - ∑ k ∈ outN D j, w k)) - w j * γ j := fun j => by
-      have h1 := hgap_in_id j
-      calc w j * γ j * (∑ k ∈ gapN D j, w k) - w j * γ j * (∑ i ∈ inN D j, w i)
-          = w j * γ j * ((∑ k ∈ gapN D j, w k) - (∑ i ∈ inN D j, w i)) := by ring
-        _ = w j * γ j * (-2 * ((∑ i ∈ inN D j, w i) - ∑ k ∈ outN D j, w k) - 1) := by rw [h1]
-        _ = -2 * (w j * γ j * ((∑ i ∈ inN D j, w i) - ∑ k ∈ outN D j, w k)) - w j * γ j := by ring
-    simp_rw [hpt, sum_sub_distrib, ← mul_sum]
-  have hquad := shiftCore_quadratic_gap C
-  linarith
+  have hp (i) (j) (hj : j ∈ outN D i) : 0 < h i j := by
+    linarith [shiftCore_rates_gt_two_thirds C i (hH i) hj]
+  have cmp := sum_le_sum (s := univ) fun j _ =>
+    mul_le_mul_of_nonneg_left (peak_compare C.hf C.hw_pos hH hp j (hγ_nn j)) (C.hw_pos j).le
+  have row (j) : w j * (peakCharge D w h j +
+      γ j * ((∑ i ∈ inN D j, w i) - ∑ k ∈ gapN D j, w k)) =
+      w j * peakCharge D w h j + w j * γ j +
+      2 * (w j * γ j * ((∑ i ∈ inN D j, w i) - ∑ k ∈ outN D j, w k)) := by
+    have e : (∑ i ∈ inN D j, w i) - (∑ k ∈ gapN D j, w k) =
+        1 + 2 * ((∑ i ∈ inN D j, w i) - ∑ k ∈ outN D j, w k) := by
+      linarith only [four_way_sum hf2 w j,C.heq j]
+    rw [e]
+    ring
+  simp_rw [row,sum_add_distrib,← mul_sum] at cmp
+  rw [across D w (fun i j => max 0 (γ j - h i j) * arcUpper D h i j +
+    max 0 (h i j - γ j) * (-arcLower D h i j))]
+  exact le_trans (add_le_add_left (add_le_add_left (shift_peak C hH) _) _) cmp
 
 /-- **Pure Arc-Only Primal Implies `False` on `ShiftCore`:**
 Given ANY `ShiftCore D w` and coverage rates `h` (`RowRates` on `reachGap D i`), if there exists

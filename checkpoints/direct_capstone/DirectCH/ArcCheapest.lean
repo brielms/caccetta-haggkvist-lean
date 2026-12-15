@@ -56,7 +56,7 @@ theorem cheapest (R : Rates D w h) (j : V) :
   rw [leastRate,dite_eq_left ⟨i,hi⟩]
   exact inf'_le _ hi
 
-theorem core_shortfall [Nonempty V] (C : ShiftCore D w) (R : Rates D w h) :
+theorem core_shortfall (C : ShiftCore D w) (R : Rates D w h) :
     (∑ j, w j) + ∑ j, w j * saving D w h j ≤ ∑ j, w j * initial D w h j := by
   have h := (core_best C R).trans (sum_le_sum fun j _ =>
     mul_le_mul_of_nonneg_left (cheapest R j) (C.hw_pos j).le)
