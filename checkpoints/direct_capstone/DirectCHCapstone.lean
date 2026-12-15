@@ -530,6 +530,7 @@ import checkpoints.direct_capstone.DirectCH.MaskedExit
 import checkpoints.direct_capstone.DirectCH.DeletionExit
 import checkpoints.direct_capstone.DirectCH.TailLiteral
 import checkpoints.direct_capstone.DirectCH.RowOrders
+import checkpoints.direct_capstone.DirectCH.HeadExit
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -731,6 +732,12 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    uses integer bounds inside successor sets and proves literal CH
    at cutoff three through order 47, through 83 for orders congruent
    to two modulo three and through 121 for orders congruent to one.
+   `DiscountExit` gives a cycle test using two vertex discounts and
+   separate reserves on ordered nonedges. `LocalDiscount` proves
+   that the coverage prices give the largest simultaneous reserves
+   once the discounts have been chosen. `HeadPrices` computes
+   discounts strictly below one third on a first shifted failure.
+   `HeadExit` tests their total cost on a regular spanning subgraph.
    `ShortArcProduct` through `ShortArcOriented` transfer the coefficient
    to the number of outgoing arcs on digons or triangles in arbitrary
    loopless digraphs. The sharp incidence inequality is equivalent
@@ -19590,3 +19597,183 @@ info: 'LeanCH.DirectCapstone.literal_CH3_through_47' depends on axioms: [propext
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_through_47
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.Fits.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.Fits.realize
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.Plan.le_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.Plan.le_price
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.Plan.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.Plan.realize
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.comparison
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.linear_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.linear_sum
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.bill_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.bill_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.first_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.same_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.same_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.count
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.no_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.no_pass
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.Through.no_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.Through.no_shift
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.Fits.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.Fits.simple
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.Fits.plan_of_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.Fits.plan_of_law
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.Fits.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.Fits.plan
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.Plan.le_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.Plan.le_reserve
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.best_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.best_credit
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.meets_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.meets_iff
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_discounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_discounts
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_discount_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_discount_rule
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.keep_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.keep_le
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.keep_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.keep_bounds
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.cutback_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.cutback_fits
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.cutback_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.cutback_plan
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.retained_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.retained_floor
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.cutback_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.cutback_bounds
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.automatic_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.automatic_plan
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.regular_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.regular_law
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Concessions.Good.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Concessions.Good.pass
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_priced_subgraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_priced_subgraph
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_automatic_discounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_automatic_discounts
