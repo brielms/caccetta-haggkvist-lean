@@ -47,11 +47,11 @@ failed, it is less than 0.4 percent of $-g^\top w$.
 prove a stronger test in Lean. Keep the first rates fixed. On the second
 side let $a_j\ge0$ and give every ordered gap a variable $p_{ik}\ge0$.
 Require
-$
+$$
  \sum_j a_j=W,\qquad
  \sum_{k\in Z_i}w_k p_{ik}=a(O_i),\qquad
  \sum_{k\in B_i(T)} w_kp_{ik}\ge a(T) \quad(T\subseteq O_i).     \tag{3}
-$
+$$
 Here $B_i(T)=Z_i\cap\bigcup_{j\in T}O_j$. The original choice
 $p_{ik}=1-s_{ik}(a)$ is admissible by **canonical**. More generally
 one can split $a_j$ for each $i\to j$ among endpoints
@@ -60,10 +60,10 @@ Such splits imply (3) and conversely exist by the capacitated Hall
 criterion. The Lean proof uses (3) directly.
 
 The sufficient inequality becomes
-$
+$$
        g^\top(a-w)\ge
        \sum_{ik\in E}w_iw_k\max(0,(p_{ik}-1)s_{ki}(w)).          \tag{4}
-$
+$$
 Use one upper-bound variable per maximum with two linear constraints.
 There is no second price calculation inside this linear program.
 Theorem **Route.bound** proves that (1) holds with these new
@@ -77,17 +77,19 @@ the reverse rates gives the product bound.
 **literal_CH3_of_mass_routing** would close cutoff three if a solution
 could always be constructed in one orientation of a completed first
 failure. The existence assertion is the missing step.
+[DegreeTilt](DegreeTilt.md) computes the exact minimum over second
+routes by two families of cuts and tests a formula for the demands.
 
 ### An exact separation at fixed prices
 
 For the 8-vertex graph with bit rows $(4,9,56,144,224,194,3,65)$
 take
-$
+$$
  \begin{aligned}
  w&=(2621,923,2771,716,1241,764,302,2165),\\
  a&=(2623,921,2771,716,1241,764,302,2165).
  \end{aligned}
-$
+$$
 Here $g^\top(a-w)=11560$. At the canonical second prices the right
 side of (4) is $54379617925/2410806$. With the explicit twenty
 path payments in [the checker](check_mass_prices.py) it is
@@ -99,12 +101,12 @@ $a$. A different $a$ can already pass the canonical test.
 
 With the first quotes fixed, write $y_{ik}$ in the closed interval
 between zero and $-s_{ki}(w)$. The maximum margin in (4) equals
-$
+$$
  \min_y\left[
  W\max_j\left(g_j+\sum_{i\in I_j}w_i
        \max_{k\in O_j\cap Z_i}y_{ik}\right)
       -\sum_{ik\in E} w_iw_k y_{ik}-g^\top w\right].            \tag{5}
-$
+$$
 This is a paper calculation. Assume each arc can continue to a gap,
 as it can on a first shifted failure. Replace each negative maximum in
 the objective by the minimum of $y_{ik}(p_{ik}-1)$ over its interval.

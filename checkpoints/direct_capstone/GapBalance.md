@@ -126,14 +126,14 @@ shortfall. For each row in an $r$-out-regular spanning subgraph,
 match $O_i$ to $Z_i$ using arcs from the first set to the second.
 Let $e_i$ now bound the number left unmatched on the **smaller**
 side by a maximum matching. Equivalently,
-$
+$$
         D_i\le (r-|Z_i|)_+ + e_i.
-$
+$$
 Let $L=\{i:r\le |Z_i|\}$. At $n\le3r$, any counterexample must satisfy
-$
+$$
        2\sum_i e_i\ \ge\
        \delta\left(\frac{657301}{342699}n+|L|\right).          \tag{5}
-$
+$$
 The earlier result gave just $\delta |L|$ on the right.
 If $D_i\le15$ for every row, replace the fraction in (5) by $31/15$.
 See [GapMatching](DirectCH/GapMatching.lean).
@@ -147,10 +147,10 @@ the conclusion at $n=3r$ with no upper limit on indegrees if
 $342699|L|>28097n$ and each $e_i\le1$.
 
 Here is the weighted proof. Write
-$
+$$
  u_i=w(O_i)-w(Z_i),\qquad \sigma_i=w_i+3w(O_i)-\sum_jw_j,\qquad
  P=\sum_i w_i (u_i)_+,\qquad S=\sum_i w_i e_i .
-$
+$$
 Take $x_i=(u_i)_++e_i$ in (1) with $v=w$ and $0\le c\le1$.
 Put $L=\{i:u_i\le0\}$ and $Y=\sum_{i\in L}w_i\sigma_i$.
 Equation (3) gives $(1+c)\Delta\le c(P+S)$.
@@ -159,9 +159,9 @@ the full weights with allowances $x_i$ in one direction.
 In the other direction keep $w_i/(1+c)$ outside $L$ and zero
 on $L$, requiring no allowances. Since
 $w(I_i)-w(Z_i)=2u_i-\sigma_i$, this gives
-$
+$$
               2P-\Delta+Y\le(1+c)(P+S-\Delta).
-$
+$$
 Eliminating $P$ yields $2cS\ge\Delta+cY$.
 On the first shifted failure $\sigma_i=1$ and $c<1/2$, hence
 $2S>2W+w(L)$. On regular rows at unit weights,
