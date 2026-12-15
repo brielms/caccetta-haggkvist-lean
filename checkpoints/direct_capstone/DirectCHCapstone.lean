@@ -532,6 +532,7 @@ import checkpoints.direct_capstone.DirectCH.TailLiteral
 import checkpoints.direct_capstone.DirectCH.RowOrders
 import checkpoints.direct_capstone.DirectCH.HeadExit
 import checkpoints.direct_capstone.DirectCH.RankedReturns
+import checkpoints.direct_capstone.DirectCH.DonorExit
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -751,6 +752,14 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `RankedReturns` eliminates the order when the choice may
    depend on the weights. It suffices to cover vertices using
    one reply to each arc entering a single pivot.
+   `DonorPrices` and `DonorCover` convert adaptive responses on the
+   successors of one deletion into a single signed transfer plan.
+   `SourceCycle` and `SoleEscape` prove that one can choose a lightest
+   vertex while preserving a missed successor for every surviving arc.
+   `LightChild` replaces the restored column by total slack for exactly
+   those weights minimized at that vertex. `DonorExit` reduces CH(3)
+   to finding a transfer plan or passing this total slack test on
+   every such deletion in one orientation. The general test is open.
    `ShortArcProduct` through `ShortArcOriented` transfer the coefficient
    to the number of outgoing arcs on digons or triangles in arbitrary
    loopless digraphs. The sharp incidence inequality is equivalent
@@ -20066,3 +20075,129 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_return_laws' depends on axioms: [pro
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_return_laws
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.move_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.move_mass
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.plan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.plan_iff
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.Plan.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.Plan.certificate
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.weighted
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.Plan.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.Plan.discount
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.Plan.all_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.Plan.all_weights
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.Plan.respond' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.Plan.respond
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.Respond.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.Respond.plan
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.respond_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.respond_iff
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.Closed.spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.Closed.spans
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.Closed.clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.Closed.clique
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.Closed.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.Closed.regular
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.no_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.no_closed
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.sole_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.sole_min
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.minimum_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.minimum_safe
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.aggregate_iff_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.aggregate_iff_degree
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.aggregate_iff_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.aggregate_iff_away
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.first_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.first_children
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.ready
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Donor.Lift.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Donor.Lift.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_deletion_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_deletion_lift

@@ -2,6 +2,8 @@
 
 [`DirectCHCapstone.lean`](DirectCHCapstone.lean) imports the [proof modules](DirectCH/) and checks their public results with `#print axioms`.
 
+**[Restoring a lightest deletion](DonorPrices.md).** [SoleEscape](DirectCH/SoleEscape.lean) selects a minimum-weight vertex in any nonempty set while protecting the last missed successors of internal arcs. [LightChild](DirectCH/LightChild.lean) turns the restored column into a bound on average parent outdegree for exactly the weights minimized there. [DonorCover](DirectCH/DonorCover.lean) allows a separate adaptive choice of price and donor. [DonorExit](DirectCH/DonorExit.lean) gives the open alternative sufficient for literal CH(3).
+
 **[Priority choices on short closed walks](RankedCorners.md).** [RankedLaw](DirectCH/RankedLaw.lean) gives linear certificates for fixed and adaptive orders. [RankedSullivan](DirectCH/RankedSullivan.lean) proves a weighted Sullivan inequality and sharp weighted CH at the same vertex. [RankedReturns](DirectCH/RankedReturns.lean) reduces the adaptive case to covering vertices by squares with one reply per incoming arc. Constructing a distribution of these replies for every remaining prime graph is open.
 
 **[Graph-specific discounts](GraphDiscounts.md).** [HeadExit](DirectCH/HeadExit.lean) gives a cycle test on any spanning $r$-out-regular subgraph using two rounds of coverage prices. [HeadPrices](DirectCH/HeadPrices.lean) proves that on a minimal shifted failure every vertex retains more than two thirds of its forward weight. Bounding the total cost remains open.
