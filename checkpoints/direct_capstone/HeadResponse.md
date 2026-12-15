@@ -118,6 +118,29 @@ These examples are two vertices beyond $n=3r$. They disprove
 a bounded-list shortcut on prime equalizers, without exhibiting
 a CH counterexample.
 
+## A switch from positive to negative imbalance
+
+For a concrete example use base control 11 with sixteen vertices,
+$W=183731747$ and $C=153103385$. Label the vertices from zero.
+Use $z$ at its upper limit for each arc. At $t=0$ the only successful
+heads in (1) are $0,2,4,10$, precisely the four with $D_j>0$.
+
+Now give 47 ordered gaps positive charges with denominator 30, leaving
+all other charges zero. The list in **switch** in the checker below
+is verified directly against the first rates. Define the margin
+$$
+   m_j=B+W\left(2D_j-\sum_{i\to j} w_i z_{ij}\right).
+$$
+Here $30B=57928075773952166$. In the same order as above,
+$$
+ (30m_0,30m_2,30m_4,30m_{10})
+ =(-116238178850169,-271604316357827,-80456053658425,-464789429204471).
+$$
+All the other heads except 8 succeed. Each has $D_j<0$.
+Thus restricting attention to heads with nonnegative imbalance
+would lose even the adaptive response. This calculation uses
+integer margins and needs no optimization solver.
+
 ## Finite checks
 
 [check_head_response.py](check_head_response.py) checks the family

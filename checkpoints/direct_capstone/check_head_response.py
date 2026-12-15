@@ -9,6 +9,7 @@ from check_graph_discounts import data, levels
 from check_neighborhood_weights import matrix
 from check_pivot_routing import flat_weights, square_candidates
 
+
 def family(r):
     # Unit demands can always use j -> j+r+1 on every row.
     n=3*r+2
@@ -62,7 +63,42 @@ def best_fixed(g, w):
     return max(M)/W**2
 
 
+def switch():
+    """Two allowed price systems with disjoint sets of successful heads."""
+    g = matrix(BASE[11])
+    w,c = flat_weights(g,3)
+    n = len(w)
+    W = sum(w)
+    E,diag = data(g)
+    assert n==16 and W==183731747 and c==153103385
+    assert np.array_equal(E,diag) and np.trace(g@g@g)==0
+    _,s = levels(g,w,w)
+    # Each entry lists a row, a price numerator, and all columns at that price.
+    marks = [(0,9,[7,12,13,14,15]), (1,16,[3,7,13,14,15]), (1,8,[5,6,9]),
+             (4,9,[2,3]), (5,9,[1,3,7,12,13,14,15]), (6,2,[1,2]),
+             (7,4,[0,1]), (7,12,[5,6]), (9,7,[0,1,6]), (11,8,[0,6]),
+             (12,11,[5,9]), (13,9,[0,1]), (13,12,[5,6]), (14,9,[0,1]),
+             (14,12,[5,6]), (15,8,[0,1]), (15,12,[5,6])]
+    t = {(i,k):a for i,a,keys in marks for k in keys}
+    assert len(t)==47 and all(0<F(a,30)<=s[k,i] for (i,k),a in t.items())
+    B = sum(w[i]*w[k]*a for (i,k),a in t.items())
+    d,margin = [],[]
+    for j in range(n):
+        parents = np.flatnonzero(g[:,j])
+        d.append(sum(w[i] for i in parents)-sum(w[k] for k in np.flatnonzero(g[j])))
+        z = sum(w[i]*min(t.get((i,k),0) for k in np.flatnonzero(E[i]*g[j]))
+                for i in parents)
+        margin.append(B+W*(60*d[j]-z))
+    high = [j for j in range(n) if d[j]>=0]
+    winners = [j for j in range(n) if margin[j]>=0]
+    assert high==[0,2,4,10] and min(d[j] for j in high)>0
+    assert set(winners)==set(range(n))-set(high)-{8}
+    assert max(d[j] for j in winners)<0
+    print('30 * base',B,'30 * margins at old winners',[margin[j] for j in high],flush=True)
+
+
 def main(sample):
+    switch()
     for r in [2,3,4,5,6,7,8,9,10,11,12,17,23,35,51]:
         family(r)
     missed = []
