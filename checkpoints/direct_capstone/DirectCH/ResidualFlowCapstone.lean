@@ -8996,6 +8996,1798 @@ theorem bwdTriOnly_of_regular_girth_ge_sub_one [Nonempty V] {D : V → V → Pro
 
 end GirthRMinusOne
 
+/-! ## Section 5.12: Unified `WMF-c` / Bounded-Potential Engine (`thm:wmf-master`)
+    and Non-Regular `r = 6` `3`-Free Structure (`thm:r6-vbad-indep`) -/
+
+section WMFMasterAndR6
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- `TargetB`: stationary-weighted average second out-neighborhood is at least `r`.
+Implies `TargetC` via Theorem J and hence full literal `CH(3)`. -/
+def TargetB (D : V → V → Prop) [DecidableRel D] (r : ℕ) (α : V → ℝ) : Prop :=
+  (r : ℝ) ≤ ∑ v, α v * ((secondOutN D v).card : ℝ)
+
+/-- Stationary-weighted capacity-`c` Gale relay (`WMF-c`):
+for every `U ⊆ V`, `∑ u ∈ U, α u * (r - |N₂⁺(u)|) ≤ c * ∑ u ∈ U, α u * |outN D u \ U|`. -/
+def WMFc (D : V → V → Prop) [DecidableRel D] (r : ℕ) (c : ℝ) (α : V → ℝ) : Prop :=
+  ∀ U : Finset V,
+    ∑ u ∈ U, α u * ((r : ℝ) - ((secondOutN D u).card : ℝ)) ≤
+      c * ∑ u ∈ U, α u * ((outN D u \ U).card : ℝ)
+
+/-- Unified stationary-weighted unit-capacity relay (`WMF-1`):
+for every `U ⊆ V`, `∑ u ∈ U, α u * |outN D u ∩ U| ≤ ∑ u ∈ U, α u * |N₂⁺(u)|`.
+At `U = univ` this IS `TargetB` (`⇒ TargetC ⇒ CH(3)`); on `r`-regular digraphs this IS `MF-1`. -/
+def WMF1 (D : V → V → Prop) [DecidableRel D] (α : V → ℝ) : Prop :=
+  ∀ U : Finset V,
+    (∑ u ∈ U, α u * ((outN D u ∩ U).card : ℝ)) ≤
+      ∑ u ∈ U, α u * ((secondOutN D u).card : ℝ)
+
+/-- **Universal 3-Line Bounded-Potential Criterion (`thm:wmf-master`(ii)):**
+If there exist `M ≥ 0` and a bounded nonnegative potential `p : V → [0, M]` such that
+`p v - (1 / r) * ∑ w ∈ outN D v, p w ≤ |N₂⁺(v)| - r` for all `v`, then `WMF-(M / r)` holds
+for EVERY stationary distribution `α`. -/
+theorem wmf_of_bounded_potential {D : V → V → Prop} [DecidableRel D] {r : ℕ}
+    (hr : 0 < r) {α : V → ℝ} (hst : IsStationary D r α)
+    {M : ℝ} (p : V → ℝ) (hp_lo : ∀ v, 0 ≤ p v) (hp_hi : ∀ v, p v ≤ M)
+    (hp_ineq : ∀ v, p v - (∑ w ∈ outN D v, p w) / (r : ℝ) ≤
+      ((secondOutN D v).card : ℝ) - (r : ℝ)) :
+    WMFc D r (M / (r : ℝ)) α := by
+  intro U
+  have hr_pos : (0 : ℝ) < (r : ℝ) := by exact_mod_cast hr
+  have hpt : ∀ u ∈ U,
+      α u * ((r : ℝ) - ((secondOutN D u).card : ℝ)) ≤
+      α u * ((∑ w ∈ outN D u, p w) / (r : ℝ) - p u) := fun u _ =>
+    mul_le_mul_of_nonneg_left (by linarith [hp_ineq u]) (hst.1 u)
+  have hsum := sum_le_sum hpt
+  have hrhs_split :
+      (∑ u ∈ U, α u * ((∑ w ∈ outN D u, p w) / (r : ℝ) - p u)) =
+      (∑ u ∈ U, α u * (∑ w ∈ outN D u ∩ U, p w)) / (r : ℝ) +
+      (∑ u ∈ U, α u * (∑ w ∈ outN D u \ U, p w)) / (r : ℝ) -
+      ∑ u ∈ U, α u * p u := by
+    have h1 : ∀ u ∈ U, α u * ((∑ w ∈ outN D u, p w) / (r : ℝ) - p u) =
+        (α u * (∑ w ∈ outN D u ∩ U, p w)) / (r : ℝ) +
+        (α u * (∑ w ∈ outN D u \ U, p w)) / (r : ℝ) - α u * p u := fun u _ => by
+      have hsp := sum_sdiff_add_inter (outN D u) U p
+      rw [← hsp]; ring
+    rw [sum_congr rfl h1, sum_sub_distrib, sum_add_distrib, ← sum_div, ← sum_div]
+  have h_in_le : (∑ u ∈ U, α u * (∑ w ∈ outN D u ∩ U, p w)) / (r : ℝ) ≤
+      ∑ u ∈ U, α u * p u := by
+    rw [div_le_iff₀ hr_pos]
+    have hswap : (∑ u ∈ U, α u * (∑ w ∈ outN D u ∩ U, p w)) =
+        ∑ w ∈ U, p w * (∑ u ∈ inN D w ∩ U, α u) := by
+      have hA : (∑ u ∈ U, α u * (∑ w ∈ outN D u ∩ U, p w)) =
+          ∑ u ∈ U, ∑ w ∈ U, if D u w then α u * p w else 0 := by
+        refine sum_congr rfl fun u _ => ?_
+        rw [mul_sum, ← sum_filter]
+        refine sum_congr ?_ fun _ _ => rfl
+        ext w; simp [mem_filter, mem_inter, mem_outN, and_comm]
+      have hB : (∑ w ∈ U, p w * (∑ u ∈ inN D w ∩ U, α u)) =
+          ∑ w ∈ U, ∑ u ∈ U, if D u w then α u * p w else 0 := by
+        refine sum_congr rfl fun w _ => ?_
+        rw [mul_sum, ← sum_filter]
+        refine sum_congr ?_ fun u _ => by ring
+        ext u; simp [mem_filter, mem_inter, mem_inN, and_comm]
+      rw [hA, hB, sum_comm]
+    rw [hswap, sum_mul]
+    refine sum_le_sum fun w _ => ?_
+    have hstat_le : (∑ u ∈ inN D w ∩ U, α u) ≤ (r : ℝ) * α w := by
+      rw [← hst.2.2 w]
+      exact sum_le_sum_of_subset_of_nonneg inter_subset_left fun u _ _ => hst.1 u
+    have hmul := mul_le_mul_of_nonneg_left hstat_le (hp_lo w)
+    linarith
+  have h_out_le : (∑ u ∈ U, α u * (∑ w ∈ outN D u \ U, p w)) / (r : ℝ) ≤
+      (M / (r : ℝ)) * ∑ u ∈ U, α u * ((outN D u \ U).card : ℝ) := by
+    rw [div_mul_eq_mul_div]
+    refine div_le_div_of_nonneg_right ?_ hr_pos.le
+    rw [mul_sum]
+    refine sum_le_sum fun u _ => ?_
+    have hle : (∑ w ∈ outN D u \ U, p w) ≤ ((outN D u \ U).card : ℝ) * M := by
+      calc (∑ w ∈ outN D u \ U, p w)
+          ≤ ∑ _w ∈ outN D u \ U, M := sum_le_sum fun w _ => hp_hi w
+        _ = ((outN D u \ U).card : ℝ) * M := by rw [sum_const, nsmul_eq_mul]
+    have hmul := mul_le_mul_of_nonneg_left hle (hst.1 u)
+    linarith
+  linarith
+
+/-- Any bounded nonnegative potential certifies `TargetB` directly (`U = univ`). -/
+theorem targetB_of_bounded_potential {D : V → V → Prop} [DecidableRel D] {r : ℕ}
+    (hr : 0 < r) {α : V → ℝ} (hst : IsStationary D r α)
+    {M : ℝ} (p : V → ℝ) (hp_lo : ∀ v, 0 ≤ p v) (hp_hi : ∀ v, p v ≤ M)
+    (hp_ineq : ∀ v, p v - (∑ w ∈ outN D v, p w) / (r : ℝ) ≤
+      ((secondOutN D v).card : ℝ) - (r : ℝ)) :
+    TargetB D r α := by
+  have h := wmf_of_bounded_potential hr hst p hp_lo hp_hi hp_ineq univ
+  have hrhs : (∑ u : V, α u * ((outN D u \ univ).card : ℝ)) = 0 :=
+    sum_eq_zero fun u _ => by simp
+  have hlhs : (∑ u : V, α u * ((r : ℝ) - ((secondOutN D u).card : ℝ))) =
+      (r : ℝ) - ∑ u : V, α u * ((secondOutN D u).card : ℝ) := by
+    simp only [mul_sub, sum_sub_distrib, ← sum_mul, hst.2.1, one_mul]
+  rw [hlhs, hrhs, mul_zero] at h
+  unfold TargetB
+  linarith
+
+/-- Any bounded nonnegative potential with `M ≤ r` certifies `WMF-1` unconditionally. -/
+theorem wmf1_of_bounded_potential {D : V → V → Prop} [DecidableRel D] {r : ℕ}
+    (hr : 0 < r) {α : V → ℝ} (hreg : IsOutRegular D r) (hst : IsStationary D r α)
+    {M : ℝ} (hMr : M ≤ (r : ℝ)) (p : V → ℝ) (hp_lo : ∀ v, 0 ≤ p v) (hp_hi : ∀ v, p v ≤ M)
+    (hp_ineq : ∀ v, p v - (∑ w ∈ outN D v, p w) / (r : ℝ) ≤
+      ((secondOutN D v).card : ℝ) - (r : ℝ)) :
+    WMF1 D α := by
+  intro U
+  have hr_pos : (0 : ℝ) < (r : ℝ) := by exact_mod_cast hr
+  have h := wmf_of_bounded_potential hr hst p hp_lo hp_hi hp_ineq U
+  have hc_le : M / (r : ℝ) ≤ 1 := (div_le_one hr_pos).mpr hMr
+  have hnn : 0 ≤ ∑ u ∈ U, α u * ((outN D u \ U).card : ℝ) :=
+    sum_nonneg fun u _ => mul_nonneg (hst.1 u) (Nat.cast_nonneg _)
+  have h1 : (M / (r : ℝ)) * ∑ u ∈ U, α u * ((outN D u \ U).card : ℝ) ≤
+      ∑ u ∈ U, α u * ((outN D u \ U).card : ℝ) := by nlinarith
+  have hsplit : (∑ u ∈ U, α u * ((outN D u \ U).card : ℝ)) +
+      (∑ u ∈ U, α u * ((outN D u ∩ U).card : ℝ)) = ∑ u ∈ U, α u * (r : ℝ) := by
+    rw [← sum_add_distrib]
+    refine sum_congr rfl fun u _ => ?_
+    rw [← mul_add]; congr 1
+    have hnat := card_sdiff_add_card_inter (outN D u) U
+    rw [hreg u] at hnat
+    exact_mod_cast hnat
+  have hsub : (∑ u ∈ U, α u * ((r : ℝ) - ((secondOutN D u).card : ℝ))) =
+      (∑ u ∈ U, α u * (r : ℝ)) - (∑ u ∈ U, α u * ((secondOutN D u).card : ℝ)) := by
+    simp only [mul_sub, sum_sub_distrib]
+  linarith
+
+/-- Any bounded nonnegative potential certifies `TargetC` via Theorem J. -/
+theorem targetC_of_bounded_potential {D : V → V → Prop} [DecidableRel D] {r : ℕ}
+    (hr : 0 < r) (hreg : IsOutRegular D r) {α : V → ℝ} (hst : IsStationary D r α)
+    {M : ℝ} (p : V → ℝ) (hp_lo : ∀ v, 0 ≤ p v) (hp_hi : ∀ v, p v ≤ M)
+    (hp_ineq : ∀ v, p v - (∑ w ∈ outN D v, p w) / (r : ℝ) ≤
+      ((secondOutN D v).card : ℝ) - (r : ℝ)) :
+    TargetC D r α := by
+  have hJ := theoremJ_stationary_inDeg hr hreg hst
+  have hB := targetB_of_bounded_potential hr hst p hp_lo hp_hi hp_ineq
+  unfold TargetC TargetB at *
+  have hsp : (∑ v, α v * (((inN D v).card : ℝ) + ((secondOutN D v).card : ℝ))) =
+      (∑ v, α v * ((inN D v).card : ℝ)) + (∑ v, α v * ((secondOutN D v).card : ℝ)) := by
+    simp only [mul_add, sum_add_distrib]
+  linarith
+
+/-- **3-Line Bounded-Potential Closure of Thomassé Conjecture 6.35 (`thm:wmf-master`(ii) Farkas corollary):**
+On ANY finite `r`-out-regular digraph (`r ≥ 1`), any bounded nonnegative potential `p : V → [0, M]`
+satisfies `(M / r) * ∑ v, max 0 (d⁻(v) - r) + ∑ v, (|N₂⁺(v)| - r) ≥ 0`!
+In particular, whenever `M ≤ r`, Thomassé's functional `∑ v, |d⁺(v) - d⁻(v)| + |N₂(D)| - |A| - |{v : d⁺(v) > d⁻(v)}|`
+(here `∑ v, max 0 (d⁻(v) - r) + ∑ v, (|N₂⁺(v)| - r)`) is unconditionally nonnegative! -/
+theorem thomasse635_of_bounded_potential {D : V → V → Prop} [DecidableRel D] {r : ℕ}
+    (hr : 0 < r) {M : ℝ} (p : V → ℝ) (hp_lo : ∀ v, 0 ≤ p v) (hp_hi : ∀ v, p v ≤ M)
+    (hp_ineq : ∀ v, p v - (∑ w ∈ outN D v, p w) / (r : ℝ) ≤
+      ((secondOutN D v).card : ℝ) - (r : ℝ)) :
+    (0 : ℝ) ≤ (M / (r : ℝ)) * (∑ v, max (0 : ℝ) (((inN D v).card : ℝ) - (r : ℝ))) +
+      ∑ v, (((secondOutN D v).card : ℝ) - (r : ℝ)) := by
+  have hr_pos : (0 : ℝ) < (r : ℝ) := by exact_mod_cast hr
+  have hsum := sum_le_sum fun v (_ : v ∈ (univ : Finset V)) => hp_ineq v
+  have hswap : (∑ v : V, ∑ w ∈ outN D v, p w) = ∑ w : V, ((inN D w).card : ℝ) * p w := by
+    have hA : (∑ v : V, ∑ w ∈ outN D v, p w) = ∑ v : V, ∑ w : V, if D v w then p w else 0 :=
+      sum_congr rfl fun v _ => by rw [← sum_filter]; refine sum_congr ?_ fun _ _ => rfl; ext w; simp [mem_outN]
+    have hB : (∑ w : V, ((inN D w).card : ℝ) * p w) = ∑ w : V, ∑ v : V, if D v w then p w else 0 :=
+      sum_congr rfl fun w _ => by
+        rw [← sum_filter, sum_const, nsmul_eq_mul]; rfl
+    rw [hA, hB, sum_comm]
+  have hdiff : (∑ v : V, (p v - (∑ w ∈ outN D v, p w) / (r : ℝ))) =
+      -((∑ w : V, (((inN D w).card : ℝ) - (r : ℝ)) * p w) / (r : ℝ)) := by
+    rw [sum_sub_distrib, ← sum_div, hswap]
+    have hr_ne : (r : ℝ) ≠ 0 := hr_pos.ne'
+    have h1 : (∑ w : V, (((inN D w).card : ℝ) - (r : ℝ)) * p w) =
+        (∑ w : V, ((inN D w).card : ℝ) * p w) - (r : ℝ) * (∑ w : V, p w) := by
+      simp only [sub_mul, sum_sub_distrib, ← mul_sum]
+    rw [h1]; field_simp [hr_ne]; ring
+  have hpos_bnd : (∑ w : V, (((inN D w).card : ℝ) - (r : ℝ)) * p w) ≤
+      M * ∑ w : V, max (0 : ℝ) (((inN D w).card : ℝ) - (r : ℝ)) := by
+    rw [mul_sum]
+    refine sum_le_sum fun w _ => ?_
+    have hle1 : (((inN D w).card : ℝ) - (r : ℝ)) * p w ≤
+        max (0 : ℝ) (((inN D w).card : ℝ) - (r : ℝ)) * p w :=
+      mul_le_mul_of_nonneg_right (le_max_right _ _) (hp_lo w)
+    have hle2 : max (0 : ℝ) (((inN D w).card : ℝ) - (r : ℝ)) * p w ≤
+        max (0 : ℝ) (((inN D w).card : ℝ) - (r : ℝ)) * M :=
+      mul_le_mul_of_nonneg_left (hp_hi w) (le_max_left _ _)
+    linarith
+  have hdiv := div_le_div_of_nonneg_right hpos_bnd hr_pos.le
+  rw [mul_div_right_comm] at hdiv
+  linarith
+
+/-- **One-Shot Bounded-Potential Bridge to Full Literal `CH(3)`:**
+If every `r`-out-regular `3`-free digraph on `Fin n` admits a bounded nonnegative potential `p`,
+then every loopless digraph on `n ≤ 3r` vertices with minimum out-degree `≥ r` contains a
+directed cycle of length at most `⌈n / r⌉`! -/
+theorem literal_CH3_of_bounded_potential {G : CH.Digraph} {n r : ℕ}
+    (hn : 0 < n) (hr : 0 < r)
+    (hloop : CH.Loopless G n) (hdeg : CH.MinOutdegreeAtLeast G n r) (hsize : n ≤ 3 * r)
+    (hpot : ∀ (D' : Fin n → Fin n → Prop) [DecidableRel D'],
+      IsQFree D' 3 → IsOutRegular D' r →
+      ∃ (M : ℝ) (p : Fin n → ℝ), (∀ v, 0 ≤ p v) ∧ (∀ v, p v ≤ M) ∧
+        ∀ v, p v - (∑ w ∈ outN D' v, p w) / (r : ℝ) ≤
+          ((secondOutN D' v).card : ℝ) - (r : ℝ)) :
+    CH.HasDirectedCycleAtMost G n (CH.ceilDiv n r) := by
+  by_cases h2 : n ≤ 2 * r
+  · exact ch_q_le_two hn hr hloop hdeg h2
+  have hq : 3 ≤ CH.ceilDiv n r := (Nat.le_div_iff_mul_le hr).mpr (by omega)
+  have : NeZero n := ⟨hn.ne'⟩
+  by_contra hbad
+  have hfree : IsQFree (chAdj G n) 3 :=
+    fun k hk h => ch_noCycle_to_isQFree hloop hbad k hk (h.trans hq)
+  obtain ⟨D', _, hfree', hreg'⟩ :=
+    exists_outReg_sub_q3 (chAdj G n) hfree (ch_minOutdeg_to_finset_card hdeg)
+  obtain ⟨α, hst⟩ := exists_stationary_of_outReg hreg'
+  obtain ⟨M, p, hp_lo, hp_hi, hp_ineq⟩ := hpot D' hfree' hreg'
+  have hTC : TargetC D' r α := targetC_of_bounded_potential hr hreg' hst p hp_lo hp_hi hp_ineq
+  have hgt := order_gt_three_mul_of_targetC hfree' hreg' hst.1 hst.2.1 hTC
+  rw [Fintype.card_fin] at hgt
+  omega
+
+/-- **Non-Regular Acyclic/Sparse Closure of `WMF-1` (`thm:wmf-master`(iii)(a)):**
+On any finite `r`-out-regular oriented digraph with stationary distribution `α`,
+`WMF-1` holds on any `U ⊆ V` where every `u ∈ U` has `D[outN D u ∩ U]` acyclic (has a sink). -/
+theorem wmf1_of_acyclic_outN_subset {D : V → V → Prop} [DecidableRel D] {r : ℕ}
+    (hf : IsQFree D 2) (hreg : IsOutRegular D r) {α : V → ℝ} (hnn : ∀ v, 0 ≤ α v)
+    (U : Finset V)
+    (hacyc : ∀ u ∈ U, (outN D u ∩ U).Nonempty →
+      ∃ y ∈ outN D u ∩ U, outN D y ∩ (outN D u ∩ U) = ∅) :
+    (∑ u ∈ U, α u * ((outN D u ∩ U).card : ℝ)) ≤
+      ∑ u ∈ U, α u * ((secondOutN D u).card : ℝ) := by
+  refine sum_le_sum fun u hu => ?_
+  refine mul_le_mul_of_nonneg_left ?_ (hnn u)
+  by_cases hne : (outN D u ∩ U).Nonempty
+  · obtain ⟨y, hy, hsink⟩ := hacyc u hu hne
+    have hpt := pointwise_subset_secondOutN hf hreg U u hy
+    rw [hsink, card_empty, add_zero] at hpt
+    exact_mod_cast hpt
+  · simp [Finset.not_nonempty_iff_eq_empty.mp hne]
+
+/-- **Non-Regular Minimal-Subset Peeling for `WMF-1` (`thm:wmf-master`(iii)(b)):**
+Every inclusion-minimal `U ⊆ V` violating `WMF-1` satisfies `α v > 0` for all `v ∈ U`,
+and at `uMax ∈ argmax_{v ∈ U} α v`, `|N₂⁺(uMax)| + 2 ≤ |U|`. -/
+theorem wmf1_minimal_subset_peeling {D : V → V → Prop} [DecidableRel D] {r : ℕ}
+    (hf : IsQFree D 2) {α : V → ℝ} (hst : IsStationary D r α)
+    (U : Finset V)
+    (hfail : (∑ u ∈ U, α u * ((secondOutN D u).card : ℝ)) <
+      ∑ u ∈ U, α u * ((outN D u ∩ U).card : ℝ))
+    (hmin : ∀ W ⊂ U,
+      (∑ u ∈ W, α u * ((outN D u ∩ W).card : ℝ)) ≤
+        ∑ u ∈ W, α u * ((secondOutN D u).card : ℝ)) :
+    (∀ v ∈ U, 0 < α v) ∧
+      ∃ uMax ∈ U, (secondOutN D uMax).card + 2 ≤ U.card := by
+  have hU_ne : U.Nonempty := by
+    by_contra hemp
+    rw [Finset.not_nonempty_iff_eq_empty.mp hemp] at hfail
+    simp at hfail
+  have hpeel : ∀ v ∈ U,
+      α v * ((secondOutN D v).card : ℝ) <
+      α v * ((outN D v ∩ U).card : ℝ) + ∑ u ∈ inN D v ∩ U, α u := by
+    intro v hv
+    let W := U.erase v
+    have hWss : W ⊂ U := Finset.erase_ssubset hv
+    have hWok := hmin W hWss
+    have hlhs_sp : (∑ u ∈ U, α u * ((secondOutN D u).card : ℝ)) =
+        α v * ((secondOutN D v).card : ℝ) + ∑ u ∈ W, α u * ((secondOutN D u).card : ℝ) := by
+      rw [← add_sum_erase U (fun u => α u * ((secondOutN D u).card : ℝ)) hv]
+    have hrhs_sp : (∑ u ∈ U, α u * ((outN D u ∩ U).card : ℝ)) =
+        α v * ((outN D v ∩ U).card : ℝ) +
+        (∑ u ∈ W, α u * ((outN D u ∩ W).card : ℝ)) +
+        ∑ u ∈ inN D v ∩ U, α u := by
+      rw [← add_sum_erase U (fun u => α u * ((outN D u ∩ U).card : ℝ)) hv]
+      have hdiff : (∑ u ∈ W, α u * ((outN D u ∩ U).card : ℝ)) =
+          (∑ u ∈ W, α u * ((outN D u ∩ W).card : ℝ)) + ∑ u ∈ inN D v ∩ U, α u := by
+        have hstep : ∀ u ∈ W, α u * ((outN D u ∩ U).card : ℝ) =
+            α u * ((outN D u ∩ W).card : ℝ) + if D u v then α u else 0 := fun u hu => by
+          have huv_ne : u ≠ v := (mem_erase.mp hu).1
+          by_cases hduv : D u v
+          · have hset : outN D u ∩ U = insert v (outN D u ∩ W) := by
+              ext x; simp only [mem_inter, mem_outN, mem_insert, W, mem_erase]
+              constructor
+              · rintro ⟨hux, hxU⟩
+                by_cases hxv : x = v
+                · exact Or.inl hxv
+                · exact Or.inr ⟨hux, hxv, hxU⟩
+              · rintro (rfl | ⟨hux, _, hxU⟩)
+                · exact ⟨hduv, hv⟩
+                · exact ⟨hux, hxU⟩
+            have hvnot : v ∉ outN D u ∩ W := fun h => (mem_erase.mp (mem_inter.mp h).2).1 rfl
+            rw [hset, card_insert_of_notMem hvnot, Nat.cast_add, Nat.cast_one]
+            simp only [hduv, ↓reduceIte]; ring
+          · have hset : outN D u ∩ U = outN D u ∩ W := by
+              ext x; simp only [mem_inter, mem_outN, W, mem_erase]
+              constructor
+              · rintro ⟨hux, hxU⟩
+                exact ⟨hux, fun hxv => hduv (hxv ▸ hux), hxU⟩
+              · rintro ⟨hux, _, hxU⟩; exact ⟨hux, hxU⟩
+            rw [hset]; simp only [hduv, ↓reduceIte, add_zero]
+        rw [sum_congr rfl hstep, sum_add_distrib]
+        congr 1
+        rw [← sum_filter]
+        refine sum_congr ?_ fun _ _ => rfl
+        ext u; simp only [mem_filter, W, mem_erase, mem_inter, mem_inN]
+        constructor
+        · rintro ⟨⟨_, huU⟩, hduv⟩; exact ⟨hduv, huU⟩
+        · rintro ⟨hduv, huU⟩
+          exact ⟨⟨fun heq => isQFree_irrefl (by omega) hf v (heq ▸ hduv), huU⟩, hduv⟩
+      linarith
+    linarith
+  have hpos : ∀ v ∈ U, 0 < α v := by
+    intro v hv
+    rcases (hst.1 v).lt_or_eq with hlt | heq0
+    · exact hlt
+    · exfalso
+      have hsum0 : (∑ u ∈ inN D v, α u) = 0 := by rw [hst.2.2 v, ← heq0, mul_zero]
+      have hβ0 : (∑ u ∈ inN D v ∩ U, α u) = 0 := by
+        have hle : (∑ u ∈ inN D v ∩ U, α u) ≤ ∑ u ∈ inN D v, α u :=
+          sum_le_sum_of_subset_of_nonneg inter_subset_left fun u _ _ => hst.1 u
+        have hge : 0 ≤ ∑ u ∈ inN D v ∩ U, α u := sum_nonneg fun u _ => hst.1 u
+        linarith
+      have hp := hpeel v hv
+      rw [← heq0, zero_mul, zero_mul, hβ0, add_zero] at hp
+      exact lt_irrefl 0 hp
+  refine ⟨hpos, ?_⟩
+  obtain ⟨uMax, huMax, hmax⟩ := U.exists_max_image α hU_ne
+  refine ⟨uMax, huMax, ?_⟩
+  have hβ_le : (∑ u ∈ inN D uMax ∩ U, α u) ≤ α uMax * ((inN D uMax ∩ U).card : ℝ) := by
+    calc (∑ u ∈ inN D uMax ∩ U, α u)
+        ≤ ∑ _u ∈ inN D uMax ∩ U, α uMax := sum_le_sum fun u hu => hmax u (mem_inter.mp hu).2
+      _ = ((inN D uMax ∩ U).card : ℝ) * α uMax := by rw [sum_const, nsmul_eq_mul]
+      _ = α uMax * ((inN D uMax ∩ U).card : ℝ) := mul_comm _ _
+  have hp := hpeel uMax huMax
+  have hα_pos := hpos uMax huMax
+  have hdeg_lt : ((secondOutN D uMax).card : ℝ) <
+      ((outN D uMax ∩ U).card : ℝ) + ((inN D uMax ∩ U).card : ℝ) := by
+    nlinarith
+  have hdeg_nat : (secondOutN D uMax).card < (outN D uMax ∩ U).card + (inN D uMax ∩ U).card := by
+    exact_mod_cast hdeg_lt
+  have hdisj : Disjoint (outN D uMax ∩ U) (inN D uMax ∩ U) := by
+    rw [Finset.disjoint_left]; intro x hx1 hx2
+    exact isQFree_asymm (le_refl 2) hf (mem_outN.mp (mem_inter.mp hx1).1) (mem_inN.mp (mem_inter.mp hx2).1)
+  have hsub : (outN D uMax ∩ U) ∪ (inN D uMax ∩ U) ⊆ U.erase uMax := by
+    intro x hx
+    rcases mem_union.mp hx with h1 | h2
+    · exact mem_erase.mpr ⟨fun heq => by rw [heq] at h1; exact isQFree_irrefl (by omega) hf uMax (mem_outN.mp (mem_inter.mp h1).1),
+        (mem_inter.mp h1).2⟩
+    · exact mem_erase.mpr ⟨fun heq => by rw [heq] at h2; exact isQFree_irrefl (by omega) hf uMax (mem_inN.mp (mem_inter.mp h2).1),
+        (mem_inter.mp h2).2⟩
+  have hle := card_le_card hsub
+  rw [card_union_of_disjoint hdisj, card_erase_of_mem huMax] at hle
+  omega
+
+/-! ### Private Structural Helpers for Small `3`-Free Induced Subdigraphs (`|S| ≤ 5`) -/
+
+private lemma oriented_edges_le_choose_two {D : V → V → Prop} [DecidableRel D]
+    (hf2 : IsQFree D 2) (S : Finset V) :
+    2 * (∑ x ∈ S, (outN D x ∩ S).card) ≤ S.card * (S.card - 1) := by
+  have h1 : (∑ x ∈ S, (outN D x ∩ S).card) = ∑ x ∈ S, ∑ y ∈ S, if D x y then 1 else 0 := by
+    refine sum_congr rfl fun x _ => ?_
+    rw [← sum_filter, sum_const, smul_eq_mul, mul_one]
+    congr 1; ext y; simp [mem_inter, mem_outN, and_comm]
+  have h2 : (∑ x ∈ S, (outN D x ∩ S).card) = ∑ x ∈ S, ∑ y ∈ S, if D y x then 1 else 0 := by
+    rw [h1, sum_comm]
+  have hadd : 2 * (∑ x ∈ S, (outN D x ∩ S).card) =
+      ∑ x ∈ S, ∑ y ∈ S, ((if D x y then 1 else 0) + (if D y x then 1 else 0)) := by
+    have htwo : 2 * (∑ x ∈ S, (outN D x ∩ S).card) =
+        (∑ x ∈ S, ∑ y ∈ S, if D x y then 1 else 0) + (∑ x ∈ S, ∑ y ∈ S, if D y x then 1 else 0) := by
+      rw [two_mul]; exact congrArg₂ (· + ·) h1 h2
+    rw [htwo, ← sum_add_distrib]
+    exact sum_congr rfl fun x _ => (sum_add_distrib).symm
+  rw [hadd]
+  have hle : (∑ x ∈ S, ∑ y ∈ S, ((if D x y then 1 else 0) + (if D y x then 1 else 0))) ≤
+      ∑ x ∈ S, ∑ y ∈ S, (if x = y then 0 else 1) := by
+    refine sum_le_sum fun x _ => sum_le_sum fun y _ => ?_
+    by_cases hxy : x = y
+    · subst hxy
+      have hirr := isQFree_irrefl (by omega) hf2 x
+      simp [hirr]
+    · simp only [hxy, ↓reduceIte]
+      by_cases h1 : D x y
+      · have h2 : ¬ D y x := isQFree_asymm (le_refl 2) hf2 h1
+        simp [h1, h2]
+      · split_ifs <;> omega
+  have hrhs : (∑ x ∈ S, ∑ y ∈ S, (if x = y then 0 else 1)) = S.card * (S.card - 1) := by
+    have hinner : ∀ x ∈ S, (∑ y ∈ S, (if x = y then 0 else 1)) = S.card - 1 := fun x hx => by
+      rw [← add_sum_erase S (fun y => if x = y then 0 else 1) hx]
+      simp only [↓reduceIte, zero_add]
+      have h1 : ∀ y ∈ S.erase x, (if x = y then 0 else 1) = 1 := fun y hy => by
+        have hne : x ≠ y := Ne.symm (mem_erase.mp hy).1
+        simp only [hne, ↓reduceIte]
+      rw [sum_congr rfl h1, sum_const, smul_eq_mul, mul_one, card_erase_of_mem hx]
+    rw [sum_congr rfl hinner, sum_const, smul_eq_mul]
+  omega
+
+private lemma threeFree_card_le_three_exists_sink {D : V → V → Prop} [DecidableRel D]
+    (hf : IsQFree D 3) {S : Finset V} (hne : S.Nonempty) (hle : S.card ≤ 3) :
+    ∃ x ∈ S, outN D x ∩ S = ∅ := by
+  by_contra h
+  push Not at h
+  obtain ⟨L, _, hLge, hLle, _, _, _, _⟩ := exists_min_cycle_in_noSink hf hne h
+  omega
+
+private lemma threeFree_card_four_noSink_edges {D : V → V → Prop} [DecidableRel D]
+    (hf : IsQFree D 3) {S : Finset V} (hcard : S.card = 4)
+    (hns : ∀ x ∈ S, (outN D x ∩ S).Nonempty) :
+    (∑ x ∈ S, (outN D x ∩ S).card) = 4 := by
+  have hne : S.Nonempty := Finset.card_pos.mp (by omega)
+  obtain ⟨L, cyc, hLge, hLle, hinj, hcycS, hcycD, _⟩ := exists_min_cycle_in_noSink hf hne hns
+  have hLeq : L = 4 := by omega
+  subst hLeq
+  have hSeq : univ.image cyc = S :=
+    Finset.eq_of_subset_of_card_le
+      (fun z hz => by obtain ⟨i, _, rfl⟩ := mem_image.mp hz; exact hcycS i)
+      (by rw [card_image_of_injective _ hinj, card_univ, Fintype.card_fin, hcard])
+  have hf2 : IsQFree D 2 := fun k hk h => hf k hk (by omega)
+  have hdeg1 : ∀ i : Fin 4, (outN D (cyc i) ∩ S).card = 1 := by
+    intro i
+    let nxt : Fin 4 := ⟨(i.1 + 1) % 4, Nat.mod_lt _ (by omega)⟩
+    have hsub : outN D (cyc i) ∩ S = {cyc nxt} := by
+      ext z; simp only [mem_inter, mem_outN, mem_singleton]
+      constructor
+      · rintro ⟨hiz, hzS⟩
+        rw [← hSeq] at hzS; obtain ⟨j, _, rfl⟩ := mem_image.mp hzS
+        have hne0 : j ≠ i := fun heq => isQFree_irrefl (by omega) hf2 (cyc i) (heq ▸ hiz)
+        let p3 : Fin 4 := ⟨(i.1 + 3) % 4, Nat.mod_lt _ (by omega)⟩
+        let p2 : Fin 4 := ⟨(i.1 + 2) % 4, Nat.mod_lt _ (by omega)⟩
+        have hp3_next : (p3.1 + 1) % 4 = i.1 := by dsimp only [p3]; omega
+        have hp2_next : (p2.1 + 1) % 4 = p3.1 := by dsimp only [p2, p3]; omega
+        have hne3 : j ≠ p3 := fun heq => by
+          have hd1 := hcycD p3
+          have heq1 : (⟨(p3.1 + 1) % 4, Nat.mod_lt _ (by omega)⟩ : Fin 4) = i := Fin.ext hp3_next
+          rw [heq1] at hd1
+          exact isQFree_asymm (le_refl 2) hf2 (heq ▸ hiz) hd1
+        have hne2 : j ≠ p2 := fun heq => by
+          have hd2 := hcycD p2
+          have hd3 := hcycD p3
+          have heq2 : (⟨(p2.1 + 1) % 4, Nat.mod_lt _ (by omega)⟩ : Fin 4) = p3 := Fin.ext hp2_next
+          have heq3 : (⟨(p3.1 + 1) % 4, Nat.mod_lt _ (by omega)⟩ : Fin 4) = i := Fin.ext hp3_next
+          rw [heq2] at hd2; rw [heq3] at hd3
+          exact isQFree_no_tri hf (heq ▸ hiz) hd2 hd3
+        have hjval : j.1 = nxt.1 := by
+          have h1 : j.1 ≠ i.1 := fun h => hne0 (Fin.ext h)
+          have h2 : j.1 ≠ p2.1 := fun h => hne2 (Fin.ext h)
+          have h3 : j.1 ≠ p3.1 := fun h => hne3 (Fin.ext h)
+          dsimp only [nxt, p2, p3] at *; omega
+        exact congrArg cyc (Fin.ext hjval)
+      · rintro rfl; exact ⟨hcycD i, hcycS nxt⟩
+    rw [hsub, card_singleton]
+  have hSsum : (∑ x ∈ S, (outN D x ∩ S).card) = ∑ i : Fin 4, (outN D (cyc i) ∩ S).card := by
+    rw [sum_congr hSeq.symm fun _ _ => rfl, sum_image (fun a _ b _ h => hinj h)]
+  rw [hSsum, sum_congr rfl fun i _ => hdeg1 i, sum_const, card_univ, Fintype.card_fin, smul_eq_mul, mul_one]
+
+private lemma threeFree_card_three_edges_three {D : V → V → Prop} [DecidableRel D]
+    (hf : IsQFree D 3) {S : Finset V} (hcard : S.card = 3)
+    (he : (∑ x ∈ S, (outN D x ∩ S).card) = 3) :
+    ∃ w1 w2 w3 : V, S = {w1, w2, w3} ∧ w1 ≠ w2 ∧ w1 ≠ w3 ∧ w2 ≠ w3 ∧
+      D w1 w2 ∧ D w1 w3 ∧ D w2 w3 ∧
+      (outN D w3 ∩ S).card = 0 ∧ (outN D w2 ∩ S).card = 1 ∧ (outN D w1 ∩ S).card = 2 := by
+  have hf2 : IsQFree D 2 := fun k hk h => hf k hk (by omega)
+  obtain ⟨w3, hw3S, hw30⟩ := threeFree_card_le_three_exists_sink hf (Finset.card_pos.mp (by rw [hcard]; omega)) (by rw [hcard])
+  let S2 := S.erase w3
+  have hS2_card : S2.card = 2 := by rw [card_erase_of_mem hw3S, hcard]
+  obtain ⟨w2, hw2S2, hw20⟩ := threeFree_card_le_three_exists_sink hf (Finset.card_pos.mp (by rw [hS2_card]; omega)) (by rw [hS2_card]; omega)
+  let S1 := S2.erase w2
+  have hS1_card : S1.card = 1 := by rw [card_erase_of_mem hw2S2, hS2_card]
+  obtain ⟨w1, hS1_eq⟩ := Finset.card_eq_one.mp hS1_card
+  have hw1S1 : w1 ∈ S1 := hS1_eq ▸ mem_singleton_self w1
+  have hw2S : w2 ∈ S := (mem_erase.mp hw2S2).2
+  have hw2_ne3 : w2 ≠ w3 := (mem_erase.mp hw2S2).1
+  have hw1_ne2 : w1 ≠ w2 := (mem_erase.mp hw1S1).1
+  have hw1S2 : w1 ∈ S2 := (mem_erase.mp hw1S1).2
+  have hw1_ne3 : w1 ≠ w3 := (mem_erase.mp hw1S2).1
+  have hw1S : w1 ∈ S := (mem_erase.mp hw1S2).2
+  have hSeq : S = {w1, w2, w3} := by
+    ext z; simp only [mem_insert, mem_singleton]
+    constructor
+    · intro hz
+      by_cases h3 : z = w3
+      · exact Or.inr (Or.inr h3)
+      · by_cases h2 : z = w2
+        · exact Or.inr (Or.inl h2)
+        · have hz1 : z ∈ S1 := mem_erase.mpr ⟨h2, mem_erase.mpr ⟨h3, hz⟩⟩
+          rw [hS1_eq, mem_singleton] at hz1; exact Or.inl hz1
+    · rintro (rfl | rfl | rfl) <;> assumption
+  have hd3 : (outN D w3 ∩ S).card = 0 := by rw [hw30, card_empty]
+  have hd2_le : (outN D w2 ∩ S).card ≤ 1 := by
+    have hsub : outN D w2 ∩ S ⊆ {w3} := fun z hz => by
+      by_contra hne3
+      have hzS2 : z ∈ S2 := mem_erase.mpr ⟨mt mem_singleton.mpr hne3, (mem_inter.mp hz).2⟩
+      have : z ∈ outN D w2 ∩ S2 := mem_inter.mpr ⟨(mem_inter.mp hz).1, hzS2⟩
+      rw [hw20] at this; exact Finset.notMem_empty z this
+    exact (card_le_card hsub).trans (by simp)
+  have hd1_le : (outN D w1 ∩ S).card ≤ 2 := by
+    have hsub : outN D w1 ∩ S ⊆ {w2, w3} := fun z hz => by
+      have hzS := (mem_inter.mp hz).2
+      rw [hSeq] at hzS; simp only [mem_insert, mem_singleton] at hzS ⊢
+      rcases hzS with hzw1 | h2 | h3
+      · rw [hzw1] at hz
+        exact absurd (mem_outN.mp (mem_inter.mp hz).1) (isQFree_irrefl (by omega) hf2 w1)
+      · exact Or.inl h2
+      · exact Or.inr h3
+    exact (card_le_card hsub).trans (card_le_two)
+  have hsum_eq : (∑ x ∈ S, (outN D x ∩ S).card) =
+      (outN D w1 ∩ S).card + (outN D w2 ∩ S).card + (outN D w3 ∩ S).card := by
+    rw [hSeq, sum_insert (by simp [hw1_ne2, hw1_ne3]), sum_insert (by simp [hw2_ne3]), sum_singleton]
+    omega
+  have hd1 : (outN D w1 ∩ S).card = 2 := by omega
+  have hd2 : (outN D w2 ∩ S).card = 1 := by omega
+  have h23 : D w2 w3 := by
+    have hsub : outN D w2 ∩ S ⊆ {w3} := fun z hz => by
+      by_contra hne3
+      have hzS2 : z ∈ S2 := mem_erase.mpr ⟨mt mem_singleton.mpr hne3, (mem_inter.mp hz).2⟩
+      have : z ∈ outN D w2 ∩ S2 := mem_inter.mpr ⟨(mem_inter.mp hz).1, hzS2⟩
+      rw [hw20] at this; exact Finset.notMem_empty z this
+    have heq : outN D w2 ∩ S = {w3} := Finset.eq_of_subset_of_card_le hsub (by rw [hd2, card_singleton])
+    exact mem_outN.mp (mem_inter.mp (heq.symm ▸ mem_singleton_self w3)).1
+  have h1_eq : outN D w1 ∩ S = {w2, w3} := by
+    have hsub : outN D w1 ∩ S ⊆ {w2, w3} := fun z hz => by
+      have hzS := (mem_inter.mp hz).2
+      rw [hSeq] at hzS; simp only [mem_insert, mem_singleton] at hzS ⊢
+      rcases hzS with hzw1 | h2 | h3
+      · rw [hzw1] at hz
+        exact absurd (mem_outN.mp (mem_inter.mp hz).1) (isQFree_irrefl (by omega) hf2 w1)
+      · exact Or.inl h2
+      · exact Or.inr h3
+    exact Finset.eq_of_subset_of_card_le hsub (by rw [hd1, card_pair hw2_ne3])
+  have h12 : D w1 w2 := mem_outN.mp (mem_inter.mp (h1_eq.symm ▸ mem_insert_self w2 {w3})).1
+  have h13 : D w1 w3 := mem_outN.mp (mem_inter.mp (h1_eq.symm ▸ mem_insert_of_mem (mem_singleton_self w3))).1
+  exact ⟨w1, w2, w3, hSeq, hw1_ne2, hw1_ne3, hw2_ne3, h12, h13, h23, hd3, hd2, hd1⟩
+
+private lemma threeFree_card_four_edges_six {D : V → V → Prop} [DecidableRel D]
+    (hf : IsQFree D 3) {S : Finset V} (hcard : S.card = 4)
+    (he : (∑ x ∈ S, (outN D x ∩ S).card) = 6) :
+    ∃ z1 z2 z3 z4 : V, S = {z1, z2, z3, z4} ∧
+      z1 ≠ z2 ∧ z1 ≠ z3 ∧ z1 ≠ z4 ∧ z2 ≠ z3 ∧ z2 ≠ z4 ∧ z3 ≠ z4 ∧
+      (outN D z4 ∩ S).card = 0 ∧ (outN D z3 ∩ S).card = 1 ∧
+      (outN D z2 ∩ S).card = 2 ∧ (outN D z1 ∩ S).card = 3 := by
+  have hf2 : IsQFree D 2 := fun k hk h => hf k hk (by omega)
+  have hex_sink : ∃ z4 ∈ S, outN D z4 ∩ S = ∅ := by
+    by_contra h
+    push Not at h
+    have h4 := threeFree_card_four_noSink_edges hf hcard h
+    omega
+  obtain ⟨z4, hz4S, hz40⟩ := hex_sink
+  let S3 := S.erase z4
+  have hS3_card : S3.card = 3 := by rw [card_erase_of_mem hz4S, hcard]
+  have hS3_le : (∑ x ∈ S3, (outN D x ∩ S3).card) ≤ 3 := by
+    have h := oriented_edges_le_choose_two hf2 S3; rw [hS3_card] at h; omega
+  have hsplit : (∑ x ∈ S, (outN D x ∩ S).card) =
+      (∑ x ∈ S3, (outN D x ∩ S3).card) + ∑ x ∈ S3, if D x z4 then 1 else 0 := by
+    rw [← add_sum_erase S (fun x => (outN D x ∩ S).card) hz4S, hz40, card_empty, zero_add]
+    rw [← sum_add_distrib]
+    refine sum_congr rfl fun x hx => ?_
+    by_cases hxz : D x z4
+    · have hset : outN D x ∩ S = insert z4 (outN D x ∩ S3) := by
+        ext y; simp only [mem_inter, mem_outN, mem_insert, S3, mem_erase]
+        constructor
+        · rintro ⟨hxy, hyS⟩
+          by_cases hyz : y = z4
+          · exact Or.inl hyz
+          · exact Or.inr ⟨hxy, hyz, hyS⟩
+        · rintro (rfl | ⟨hxy, _, hyS⟩)
+          · exact ⟨hxz, hz4S⟩
+          · exact ⟨hxy, hyS⟩
+      have hnot : z4 ∉ outN D x ∩ S3 := fun h => (mem_erase.mp (mem_inter.mp h).2).1 rfl
+      rw [hset, card_insert_of_notMem hnot]; simp only [hxz, ↓reduceIte]
+    · have hset : outN D x ∩ S = outN D x ∩ S3 := by
+        ext y; simp only [mem_inter, mem_outN, S3, mem_erase]
+        constructor
+        · rintro ⟨hxy, hyS⟩; exact ⟨hxy, fun hyz => hxz (hyz ▸ hxy), hyS⟩
+        · rintro ⟨hxy, _, hyS⟩; exact ⟨hxy, hyS⟩
+      rw [hset]; simp only [hxz, ↓reduceIte, add_zero]
+  have hto4_le : (∑ x ∈ S3, if D x z4 then 1 else 0) ≤ 3 := by
+    calc (∑ x ∈ S3, if D x z4 then 1 else 0) ≤ ∑ _x ∈ S3, 1 := sum_le_sum fun _ _ => by split_ifs <;> omega
+      _ = 3 := by rw [sum_const, smul_eq_mul, mul_one, hS3_card]
+  have hS3_eq : (∑ x ∈ S3, (outN D x ∩ S3).card) = 3 := by omega
+  have hto4_eq : (∑ x ∈ S3, if D x z4 then 1 else 0) = 3 := by omega
+  have hall_to4 : ∀ x ∈ S3, D x z4 := by
+    intro x hx
+    by_contra hnot
+    have hlt : (∑ y ∈ S3, if D y z4 then 1 else 0) < ∑ _y ∈ S3, 1 :=
+      sum_lt_sum (fun _ _ => by split_ifs <;> omega) ⟨x, hx, by simp [hnot]⟩
+    rw [sum_const, smul_eq_mul, mul_one, hS3_card] at hlt
+    omega
+  obtain ⟨z1, z2, z3, hS3eq, h12, h13, h23, _, _, _, hd3, hd2, hd1⟩ :=
+    threeFree_card_three_edges_three hf hS3_card hS3_eq
+  have hz1S3 : z1 ∈ S3 := hS3eq.symm ▸ mem_insert_self z1 _
+  have hz2S3 : z2 ∈ S3 := hS3eq.symm ▸ mem_insert_of_mem (mem_insert_self z2 _)
+  have hz3S3 : z3 ∈ S3 := hS3eq.symm ▸ mem_insert_of_mem (mem_insert_of_mem (mem_singleton_self z3))
+  have h14 : z1 ≠ z4 := (mem_erase.mp hz1S3).1
+  have h24 : z2 ≠ z4 := (mem_erase.mp hz2S3).1
+  have h34 : z3 ≠ z4 := (mem_erase.mp hz3S3).1
+  have hSeq : S = {z1, z2, z3, z4} := by
+    rw [← insert_erase hz4S, show S.erase z4 = S3 from rfl, hS3eq]
+    ext y; simp only [mem_insert, mem_singleton]; tauto
+  have hadd1 : ∀ x ∈ S3, (outN D x ∩ S).card = (outN D x ∩ S3).card + 1 := fun x hx => by
+    have hset : outN D x ∩ S = insert z4 (outN D x ∩ S3) := by
+      ext y; simp only [mem_inter, mem_outN, mem_insert, S3, mem_erase]
+      constructor
+      · rintro ⟨hxy, hyS⟩
+        by_cases hyz : y = z4
+        · exact Or.inl hyz
+        · exact Or.inr ⟨hxy, hyz, hyS⟩
+      · rintro (rfl | ⟨hxy, _, hyS⟩)
+        · exact ⟨hall_to4 x hx, hz4S⟩
+        · exact ⟨hxy, hyS⟩
+    have hnot : z4 ∉ outN D x ∩ S3 := fun h => (mem_erase.mp (mem_inter.mp h).2).1 rfl
+    rw [hset, card_insert_of_notMem hnot]
+  refine ⟨z1, z2, z3, z4, hSeq, h12, h13, h14, h23, h24, h34,
+    by rw [hz40, card_empty], by rw [hadd1 z3 hz3S3, hd3],
+    by rw [hadd1 z2 hz2S3, hd2], by rw [hadd1 z1 hz1S3, hd1]⟩
+
+private lemma threeFree_card_five_noSink_props {D : V → V → Prop} [DecidableRel D]
+    (hf : IsQFree D 3) {F : Finset V} (hcard : F.card = 5)
+    (hns : ∀ x ∈ F, (outN D x ∩ F).Nonempty) :
+    (∑ x ∈ F, (outN D x ∩ F).card) ≤ 8 ∧
+    (F.filter fun x => 2 ≤ (outN D x ∩ F).card).card ≤ 2 ∧
+    ((∑ x ∈ F, (outN D x ∩ F).card) = 8 →
+      ∃ y ∈ F, ∀ x ∈ F, x ≠ y → (outN D x ∩ F).card = 1) := by
+  have hf2 : IsQFree D 2 := fun k hk h => hf k hk (by omega)
+  by_cases hC5 : ∃ cyc : Fin 5 → V, Function.Injective cyc ∧ (∀ i, cyc i ∈ F) ∧
+      (∀ i : Fin 5, D (cyc i) (cyc ⟨(i.1 + 1) % 5, Nat.mod_lt _ (by omega)⟩))
+  · obtain ⟨cyc, hinj, hcycF, hcycD⟩ := hC5
+    have hFeq : univ.image cyc = F :=
+      Finset.eq_of_subset_of_card_le
+        (fun z hz => by obtain ⟨i, _, rfl⟩ := mem_image.mp hz; exact hcycF i)
+        (by rw [card_image_of_injective _ hinj, card_univ, Fintype.card_fin, hcard])
+    let P : Fin 5 → Prop := fun i => D (cyc i) (cyc ⟨(i.1 + 2) % 5, Nat.mod_lt _ (by omega)⟩)
+    have hdeg_i : ∀ i : Fin 5, (outN D (cyc i) ∩ F).card = 1 + if P i then 1 else 0 := by
+      intro i
+      let p1 : Fin 5 := ⟨(i.1 + 1) % 5, Nat.mod_lt _ (by omega)⟩
+      let p2 : Fin 5 := ⟨(i.1 + 2) % 5, Nat.mod_lt _ (by omega)⟩
+      let p3 : Fin 5 := ⟨(i.1 + 3) % 5, Nat.mod_lt _ (by omega)⟩
+      let p4 : Fin 5 := ⟨(i.1 + 4) % 5, Nat.mod_lt _ (by omega)⟩
+      have hp4_1 : (⟨(p4.1 + 1) % 5, Nat.mod_lt _ (by omega)⟩ : Fin 5) = i := Fin.ext (by dsimp [p4]; omega)
+      have hp3_1 : (⟨(p3.1 + 1) % 5, Nat.mod_lt _ (by omega)⟩ : Fin 5) = p4 := Fin.ext (by dsimp [p3, p4]; omega)
+      have hsub : outN D (cyc i) ∩ F ⊆ {cyc p1, cyc p2} := fun z hz => by
+        have hzF := (mem_inter.mp hz).2
+        rw [← hFeq] at hzF; obtain ⟨j, _, rfl⟩ := mem_image.mp hzF
+        have hiz : D (cyc i) (cyc j) := mem_outN.mp (mem_inter.mp hz).1
+        have hne0 : j ≠ i := fun h => isQFree_irrefl (by omega) hf2 (cyc i) (h ▸ hiz)
+        have hne4 : j ≠ p4 := fun h => by
+          have hd := hcycD p4; rw [hp4_1] at hd
+          exact isQFree_asymm (le_refl 2) hf2 (h ▸ hiz) hd
+        have hne3 : j ≠ p3 := fun h => by
+          have hd3 := hcycD p3; rw [hp3_1] at hd3
+          have hd4 := hcycD p4; rw [hp4_1] at hd4
+          exact isQFree_no_tri hf (h ▸ hiz) hd3 hd4
+        have hj : j = p1 ∨ j = p2 := by
+          have h0 : j.1 ≠ i.1 := fun h => hne0 (Fin.ext h)
+          have h3 : j.1 ≠ p3.1 := fun h => hne3 (Fin.ext h)
+          have h4 : j.1 ≠ p4.1 := fun h => hne4 (Fin.ext h)
+          by_cases h1 : j.1 = p1.1
+          · exact Or.inl (Fin.ext h1)
+          · exact Or.inr (Fin.ext (by dsimp only [p1, p2, p3, p4] at *; omega))
+        rcases hj with rfl | rfl
+        · exact mem_insert_self _ _
+        · exact mem_insert_of_mem (mem_singleton_self _)
+      have hp1_mem : cyc p1 ∈ outN D (cyc i) ∩ F := mem_inter.mpr ⟨mem_outN.mpr (hcycD i), hcycF p1⟩
+      have hp12_ne : cyc p1 ≠ cyc p2 := fun h => by
+        have hval := congrArg Fin.val (hinj h); dsimp only [p1, p2] at hval; omega
+      by_cases hPi : P i
+      · have hp2_mem : cyc p2 ∈ outN D (cyc i) ∩ F := mem_inter.mpr ⟨mem_outN.mpr hPi, hcycF p2⟩
+        have heq : outN D (cyc i) ∩ F = {cyc p1, cyc p2} :=
+          Finset.eq_of_subset_of_card_le hsub
+            (card_le_card (insert_subset hp1_mem (singleton_subset_iff.mpr hp2_mem)))
+        rw [heq, card_pair hp12_ne]; simp only [hPi, ↓reduceIte]
+      · have heq : outN D (cyc i) ∩ F = {cyc p1} := by
+          ext z; constructor
+          · intro hz
+            rcases mem_insert.mp (hsub hz) with rfl | hz2
+            · exact mem_singleton_self _
+            · rw [mem_singleton.mp hz2] at hz
+              exact absurd (mem_outN.mp (mem_inter.mp hz).1) hPi
+          · intro hz; rw [mem_singleton.mp hz]; exact hp1_mem
+        rw [heq, card_singleton]; simp only [hPi, ↓reduceIte]
+    have hno_consec : ∀ i : Fin 5, ¬ (P i ∧ P ⟨(i.1 + 2) % 5, Nat.mod_lt _ (by omega)⟩) := by
+      intro i ⟨h1, h2⟩
+      let p2 : Fin 5 := ⟨(i.1 + 2) % 5, Nat.mod_lt _ (by omega)⟩
+      let p4 : Fin 5 := ⟨(i.1 + 4) % 5, Nat.mod_lt _ (by omega)⟩
+      have hp22 : (⟨(p2.1 + 2) % 5, Nat.mod_lt _ (by omega)⟩ : Fin 5) = p4 := Fin.ext (by dsimp [p2, p4]; omega)
+      have hp41 : (⟨(p4.1 + 1) % 5, Nat.mod_lt _ (by omega)⟩ : Fin 5) = i := Fin.ext (by dsimp [p4]; omega)
+      have hd2 : D (cyc p2) (cyc p4) := hp22 ▸ h2
+      have hd3 : D (cyc p4) (cyc i) := hp41 ▸ hcycD p4
+      exact isQFree_no_tri hf h1 hd2 hd3
+    have hP_le : (∑ i : Fin 5, if P i then 1 else 0) ≤ 2 := by
+      let b : Fin 5 → ℕ := fun i => if P i then 1 else 0
+      have hpair : ∀ i : Fin 5, b i + b ⟨(i.1 + 2) % 5, Nat.mod_lt _ (by omega)⟩ ≤ 1 := fun i => by
+        dsimp only [b]; have := hno_consec i; split_ifs <;> tauto
+      have h02 : b 0 + b 2 ≤ 1 := hpair 0
+      have h24 : b 2 + b 4 ≤ 1 := hpair 2
+      have h41 : b 4 + b 1 ≤ 1 := hpair 4
+      have h13 : b 1 + b 3 ≤ 1 := hpair 1
+      have h30 : b 3 + b 0 ≤ 1 := hpair 3
+      have hsum5 : (∑ i : Fin 5, b i) = b 0 + b 1 + b 2 + b 3 + b 4 := Fin.sum_univ_five b
+      change ∑ i : Fin 5, b i ≤ 2
+      omega
+    have hsumF : (∑ x ∈ F, (outN D x ∩ F).card) = 5 + ∑ i : Fin 5, if P i then 1 else 0 := by
+      have hFsum : (∑ x ∈ F, (outN D x ∩ F).card) = ∑ i : Fin 5, (outN D (cyc i) ∩ F).card := by
+        rw [sum_congr hFeq.symm fun _ _ => rfl, sum_image (fun a _ b _ h => hinj h)]
+      have h1 : (∑ i : Fin 5, (outN D (cyc i) ∩ F).card) = ∑ i : Fin 5, (1 + if P i then 1 else 0) :=
+        sum_congr rfl fun i _ => hdeg_i i
+      rw [hFsum, h1, sum_add_distrib, sum_const, card_univ, Fintype.card_fin, smul_eq_mul, mul_one]
+    have hge2 : (F.filter fun x => 2 ≤ (outN D x ∩ F).card).card = ∑ i : Fin 5, if P i then 1 else 0 := by
+      have hfilt : (F.filter fun x => 2 ≤ (outN D x ∩ F).card) =
+          (univ.filter fun i : Fin 5 => P i).image cyc := by
+        ext z; simp only [mem_filter, mem_image, mem_univ, true_and]
+        constructor
+        · rintro ⟨hzF, h2⟩
+          rw [← hFeq] at hzF; obtain ⟨i, _, rfl⟩ := mem_image.mp hzF
+          refine ⟨i, ?_, rfl⟩
+          rw [hdeg_i i] at h2; by_contra hn; simp only [hn, ↓reduceIte] at h2; omega
+        · rintro ⟨i, hPi, rfl⟩
+          exact ⟨hcycF i, by rw [hdeg_i i]; simp only [hPi, ↓reduceIte]; omega⟩
+      rw [hfilt, card_image_of_injective _ hinj, ← sum_filter, sum_const, smul_eq_mul, mul_one]
+    exact ⟨by omega, by omega, fun h8 => by omega⟩
+  · -- No `C_5` in `F`: shortest cycle has length `4`, so `F = insert y (image cyc)` with chordless `C_4`.
+    obtain ⟨L, cyc, hLge, hLle, hinj, hcycF, hcycD, _⟩ :=
+      exists_min_cycle_in_noSink hf (Finset.card_pos.mp (by omega)) hns
+    have hLeq : L = 4 := by
+      by_contra hne4
+      have hL5 : L = 5 := by omega
+      subst hL5
+      exact hC5 ⟨cyc, hinj, hcycF, hcycD⟩
+    subst hLeq
+    let C4 : Finset V := univ.image cyc
+    have hC4_card : C4.card = 4 := by rw [card_image_of_injective _ hinj, card_univ, Fintype.card_fin]
+    have hC4_sub : C4 ⊆ F := fun z hz => by obtain ⟨i, _, rfl⟩ := mem_image.mp hz; exact hcycF i
+    have hsdiff_card : (F \ C4).card = 1 := by rw [card_sdiff_of_subset hC4_sub, hcard, hC4_card]
+    obtain ⟨y, hy_eq⟩ := Finset.card_eq_one.mp hsdiff_card
+    have hyF : y ∈ F := (mem_sdiff.mp (hy_eq ▸ mem_singleton_self y)).1
+    have hy_notC4 : y ∉ C4 := (mem_sdiff.mp (hy_eq ▸ mem_singleton_self y)).2
+    have hFeq : insert y C4 = F := by
+      ext z; simp only [mem_insert]
+      constructor
+      · rintro (rfl | hz); exact hyF; exact hC4_sub hz
+      · intro hz
+        by_cases hC : z ∈ C4
+        · exact Or.inr hC
+        · left; exact mem_singleton.mp (hy_eq ▸ mem_sdiff.mpr ⟨hz, hC⟩)
+    -- `C4` is chordless: `outN D (cyc i) ∩ C4 = {cyc (i+1)}`.
+    have hC4_deg1 : ∀ i : Fin 4, (outN D (cyc i) ∩ C4).card = 1 := by
+      intro i
+      let p1 : Fin 4 := ⟨(i.1 + 1) % 4, Nat.mod_lt _ (by omega)⟩
+      let p2 : Fin 4 := ⟨(i.1 + 2) % 4, Nat.mod_lt _ (by omega)⟩
+      let p3 : Fin 4 := ⟨(i.1 + 3) % 4, Nat.mod_lt _ (by omega)⟩
+      have hp3_1 : (⟨(p3.1 + 1) % 4, Nat.mod_lt _ (by omega)⟩ : Fin 4) = i := Fin.ext (by dsimp [p3]; omega)
+      have hp2_1 : (⟨(p2.1 + 1) % 4, Nat.mod_lt _ (by omega)⟩ : Fin 4) = p3 := Fin.ext (by dsimp [p2, p3]; omega)
+      have hset : outN D (cyc i) ∩ C4 = {cyc p1} := by
+        ext z; simp only [mem_inter, mem_outN, mem_singleton]
+        constructor
+        · rintro ⟨hiz, hzC⟩
+          obtain ⟨j, _, rfl⟩ := mem_image.mp hzC
+          have hne0 : j ≠ i := fun h => isQFree_irrefl (by omega) hf2 (cyc i) (h ▸ hiz)
+          have hne3 : j ≠ p3 := fun h => by
+            have hd := hcycD p3; rw [hp3_1] at hd
+            exact isQFree_asymm (le_refl 2) hf2 (h ▸ hiz) hd
+          have hne2 : j ≠ p2 := fun h => by
+            have hd2 := hcycD p2; rw [hp2_1] at hd2
+            have hd3 := hcycD p3; rw [hp3_1] at hd3
+            exact isQFree_no_tri hf (h ▸ hiz) hd2 hd3
+          have hj : j.1 = p1.1 := by
+            have h0 : j.1 ≠ i.1 := fun h => hne0 (Fin.ext h)
+            have h2 : j.1 ≠ p2.1 := fun h => hne2 (Fin.ext h)
+            have h3 : j.1 ≠ p3.1 := fun h => hne3 (Fin.ext h)
+            dsimp only [p1, p2, p3] at *; omega
+          exact congrArg cyc (Fin.ext hj)
+        · rintro rfl; exact ⟨hcycD i, mem_image_of_mem cyc (mem_univ p1)⟩
+      rw [hset, card_singleton]
+    have hdeg_cyc : ∀ i : Fin 4, (outN D (cyc i) ∩ F).card = 1 + if D (cyc i) y then 1 else 0 := by
+      intro i
+      rw [← hFeq]
+      by_cases hiy : D (cyc i) y
+      · have hset : outN D (cyc i) ∩ insert y C4 = insert y (outN D (cyc i) ∩ C4) := by
+          ext z; simp only [mem_inter, mem_outN, mem_insert]
+          constructor
+          · rintro ⟨hiz, rfl | hzC⟩; exact Or.inl rfl; exact Or.inr ⟨hiz, hzC⟩
+          · rintro (rfl | ⟨hiz, hzC⟩); exact ⟨hiy, Or.inl rfl⟩; exact ⟨hiz, Or.inr hzC⟩
+        have hnot : y ∉ outN D (cyc i) ∩ C4 := fun h => hy_notC4 (mem_inter.mp h).2
+        rw [hset, card_insert_of_notMem hnot, hC4_deg1 i]; simp only [hiy, ↓reduceIte]
+      · have hset : outN D (cyc i) ∩ insert y C4 = outN D (cyc i) ∩ C4 := by
+          ext z; simp only [mem_inter, mem_outN, mem_insert]
+          constructor
+          · rintro ⟨hiz, rfl | hzC⟩; exact absurd hiz hiy; exact ⟨hiz, hzC⟩
+          · rintro ⟨hiz, hzC⟩; exact ⟨hiz, Or.inr hzC⟩
+        rw [hset, hC4_deg1 i]; simp only [hiy, ↓reduceIte, add_zero]
+    have hy_deg_le : (outN D y ∩ F).card ≤ 4 := by
+      have hsub : outN D y ∩ F ⊆ C4 := fun z hz => by
+        have hzF := (mem_inter.mp hz).2
+        rw [← hFeq] at hzF
+        rcases mem_insert.mp hzF with hzy | hzC
+        · rw [hzy] at hz
+          exact absurd (mem_outN.mp (mem_inter.mp hz).1) (isQFree_irrefl (by omega) hf2 y)
+        · exact hzC
+      exact (card_le_card hsub).trans hC4_card.le
+    by_cases hsrc : ∀ i : Fin 4, ¬ D (cyc i) y
+    · -- Subcase B1: `y` has NO in-arcs from `C4`.
+      have hall1 : ∀ x ∈ C4, (outN D x ∩ F).card = 1 := fun x hx => by
+        obtain ⟨i, _, rfl⟩ := mem_image.mp hx
+        rw [hdeg_cyc i]; simp only [hsrc i, ↓reduceIte, add_zero]
+      have hsumF : (∑ x ∈ F, (outN D x ∩ F).card) = (outN D y ∩ F).card + 4 := by
+        have hsp : (∑ x ∈ F, (outN D x ∩ F).card) = (outN D y ∩ F).card + ∑ x ∈ C4, (outN D x ∩ F).card := by
+          rw [sum_congr hFeq.symm fun _ _ => rfl, sum_insert hy_notC4]
+        rw [hsp, sum_congr rfl hall1, sum_const, smul_eq_mul, mul_one, hC4_card]
+      have hge2_sub : (F.filter fun x => 2 ≤ (outN D x ∩ F).card) ⊆ {y} := fun x hx => by
+        obtain ⟨hxF, h2⟩ := mem_filter.mp hx
+        rw [← hFeq] at hxF
+        rcases mem_insert.mp hxF with hxy | hxC
+        · exact mem_singleton.mpr hxy
+        · have := hall1 x hxC; omega
+      refine ⟨by omega, (card_le_card hge2_sub).trans (by simp), fun _ => ⟨y, hyF, fun x hxF hxy => ?_⟩⟩
+      rw [← hFeq] at hxF
+      rcases mem_insert.mp hxF with hxy' | hxC
+      · exact absurd hxy' hxy
+      · exact hall1 x hxC
+    · -- Subcase B2: `∃ a, D (cyc a) y`. Unique in-arc and unique out-arc `y → cyc (a+2)`!
+      push Not at hsrc
+      obtain ⟨a, ha_y⟩ := hsrc
+      obtain ⟨z0, hz0⟩ := hns y hyF
+      have hz0C : z0 ∈ C4 := by
+        have hF := (mem_inter.mp hz0).2; rw [← hFeq] at hF
+        rcases mem_insert.mp hF with hz0y | hC
+        · rw [hz0y] at hz0
+          exact absurd (mem_outN.mp (mem_inter.mp hz0).1) (isQFree_irrefl (by omega) hf2 y)
+        · exact hC
+      obtain ⟨b0, _, rfl⟩ := mem_image.mp hz0C
+      have hy_b0 : D y (cyc b0) := mem_outN.mp (mem_inter.mp hz0).1
+      -- Helper: for ANY `i, j : Fin 4`, `D (cyc i) y → D y (cyc j) → j.1 = (i.1 + 2) % 4`!
+      have hforce : ∀ i j : Fin 4, D (cyc i) y → D y (cyc j) → j.1 = (i.1 + 2) % 4 := by
+        intro i j hiy hyj
+        have hne0 : j ≠ i := fun h => isQFree_asymm (le_refl 2) hf2 hiy (h ▸ hyj)
+        let p1 : Fin 4 := ⟨(i.1 + 1) % 4, Nat.mod_lt _ (by omega)⟩
+        let p3 : Fin 4 := ⟨(i.1 + 3) % 4, Nat.mod_lt _ (by omega)⟩
+        have hp3_1 : (⟨(p3.1 + 1) % 4, Nat.mod_lt _ (by omega)⟩ : Fin 4) = i := Fin.ext (by dsimp [p3]; omega)
+        have hne3 : j ≠ p3 := fun h => by
+          have hd := hcycD p3; rw [hp3_1] at hd
+          exact isQFree_no_tri hf hiy (h ▸ hyj) hd
+        have hne1 : j ≠ p1 := fun h => by
+          -- Would build a `C_5`: `cyc i → y → cyc p1 → cyc p2 → cyc p3 → cyc i`!
+          let p2 : Fin 4 := ⟨(i.1 + 2) % 4, Nat.mod_lt _ (by omega)⟩
+          let seq5 : Fin 5 → V := fun k =>
+            match k.1 with
+            | 0 => cyc i
+            | 1 => y
+            | 2 => cyc p1
+            | 3 => cyc p2
+            | _ => cyc p3
+          have h5_ne : ∀ r s : Fin 5, r ≠ s → seq5 r ≠ seq5 s := by
+            intro r s hrs
+            have hC_ne : ∀ u v : Fin 4, u ≠ v → cyc u ≠ cyc v := fun u v h heq => h (hinj heq)
+            have hy_ne : ∀ u : Fin 4, y ≠ cyc u := fun u heq => hy_notC4 (heq ▸ mem_image_of_mem cyc (mem_univ u))
+            have hp01 : i ≠ p1 := fun h0 => by have := congrArg Fin.val h0; dsimp [p1] at this; omega
+            have hp02 : i ≠ p2 := fun h0 => by have := congrArg Fin.val h0; dsimp [p2] at this; omega
+            have hp03 : i ≠ p3 := fun h0 => by have := congrArg Fin.val h0; dsimp [p3] at this; omega
+            have hp12 : p1 ≠ p2 := fun h0 => by have := congrArg Fin.val h0; dsimp [p1, p2] at this; omega
+            have hp13 : p1 ≠ p3 := fun h0 => by have := congrArg Fin.val h0; dsimp [p1, p3] at this; omega
+            have hp23 : p2 ≠ p3 := fun h0 => by have := congrArg Fin.val h0; dsimp [p2, p3] at this; omega
+            fin_cases r <;> fin_cases s <;> simp only [seq5] at *
+            all_goals try exact absurd rfl hrs
+            all_goals try exact (hy_ne _).symm
+            all_goals try exact hy_ne _
+            all_goals try exact hC_ne _ _ hp01
+            all_goals try exact (hC_ne _ _ hp01).symm
+            all_goals try exact hC_ne _ _ hp02
+            all_goals try exact (hC_ne _ _ hp02).symm
+            all_goals try exact hC_ne _ _ hp03
+            all_goals try exact (hC_ne _ _ hp03).symm
+            all_goals try exact hC_ne _ _ hp12
+            all_goals try exact (hC_ne _ _ hp12).symm
+            all_goals try exact hC_ne _ _ hp13
+            all_goals try exact (hC_ne _ _ hp13).symm
+            all_goals try exact hC_ne _ _ hp23
+            all_goals try exact (hC_ne _ _ hp23).symm
+          have hinj5 : Function.Injective seq5 := fun r s h => by
+            by_contra hrs; exact h5_ne r s hrs h
+          have hmem5 : ∀ k : Fin 5, seq5 k ∈ F := fun k => by
+            fin_cases k <;> simp only [seq5] <;> first | exact hcycF _ | exact hyF
+          have hD5 : ∀ k : Fin 5, D (seq5 k) (seq5 ⟨(k.1 + 1) % 5, Nat.mod_lt _ (by omega)⟩) := fun k => by
+            fin_cases k <;> dsimp only [seq5]
+            · exact hiy
+            · exact h ▸ hyj
+            · have heq : (⟨(p1.1 + 1) % 4, Nat.mod_lt _ (by omega)⟩ : Fin 4) = p2 :=
+                Fin.ext (by dsimp [p1, p2]; omega)
+              exact heq ▸ hcycD p1
+            · have heq : (⟨(p2.1 + 1) % 4, Nat.mod_lt _ (by omega)⟩ : Fin 4) = p3 :=
+                Fin.ext (by dsimp [p2, p3]; omega)
+              exact heq ▸ hcycD p2
+            · exact hp3_1 ▸ hcycD p3
+          exact hC5 ⟨seq5, hinj5, hmem5, hD5⟩
+        have h0 : j.1 ≠ i.1 := fun h => hne0 (Fin.ext h)
+        have h1 : j.1 ≠ p1.1 := fun h => hne1 (Fin.ext h)
+        have h3 : j.1 ≠ p3.1 := fun h => hne3 (Fin.ext h)
+        dsimp only [p1, p3] at *; omega
+      have hb0_eq : b0.1 = (a.1 + 2) % 4 := hforce a b0 ha_y hy_b0
+      have hy_out_eq : outN D y ∩ F = {cyc b0} := by
+        ext z; simp only [mem_inter, mem_outN, mem_singleton]
+        constructor
+        · rintro ⟨hyz, hzF⟩
+          rw [← hFeq] at hzF
+          rcases mem_insert.mp hzF with hzy | hzC
+          · rw [hzy] at hyz
+            exact absurd hyz (isQFree_irrefl (by omega) hf2 y)
+          · obtain ⟨j, _, rfl⟩ := mem_image.mp hzC
+            have hj := hforce a j ha_y hyz
+            exact congrArg cyc (Fin.ext (by omega))
+        · rintro rfl; exact ⟨hy_b0, hcycF b0⟩
+      have ha_uniq : ∀ i : Fin 4, D (cyc i) y → i = a := fun i hiy => by
+        have h1 := hforce i b0 hiy hy_b0
+        exact Fin.ext (by omega)
+      have hdeg_cyc' : ∀ i : Fin 4, (outN D (cyc i) ∩ F).card = if i = a then 2 else 1 := fun i => by
+        rw [hdeg_cyc i]
+        by_cases hia : i = a
+        · subst hia; simp only [ha_y, ↓reduceIte]
+        · have hnot : ¬ D (cyc i) y := fun h => hia (ha_uniq i h)
+          simp only [hnot, hia, ↓reduceIte, add_zero]
+      have hsumF : (∑ x ∈ F, (outN D x ∩ F).card) = 6 := by
+        have hsp : (∑ x ∈ F, (outN D x ∩ F).card) = (outN D y ∩ F).card + ∑ i : Fin 4, (outN D (cyc i) ∩ F).card := by
+          rw [sum_congr hFeq.symm fun _ _ => rfl, sum_insert hy_notC4,
+            show C4 = univ.image cyc from rfl, sum_image (fun i _ j _ h => hinj h)]
+        have hsumC4 : (∑ i : Fin 4, (outN D (cyc i) ∩ F).card) = 5 := by
+          rw [sum_congr rfl fun i _ => hdeg_cyc' i]
+          rw [← add_sum_erase univ (fun i : Fin 4 => if i = a then 2 else 1) (mem_univ a)]
+          simp only [↓reduceIte]
+          have hrest : ∀ i ∈ univ.erase a, (if i = a then 2 else 1) = 1 := fun i hi => by
+            have hne := (mem_erase.mp hi).1; simp only [hne, ↓reduceIte]
+          rw [sum_congr rfl hrest, sum_const, smul_eq_mul, mul_one,
+            card_erase_of_mem (mem_univ a), card_univ, Fintype.card_fin]
+        rw [hsp, hy_out_eq, card_singleton, hsumC4]
+      have hge2_sub : (F.filter fun x => 2 ≤ (outN D x ∩ F).card) ⊆ {cyc a} := fun x hx => by
+        obtain ⟨hxF, h2⟩ := mem_filter.mp hx
+        rw [← hFeq] at hxF
+        rcases mem_insert.mp hxF with hxy | hxC
+        · rw [hxy, hy_out_eq, card_singleton] at h2; omega
+        · obtain ⟨i, _, rfl⟩ := mem_image.mp hxC
+          rw [hdeg_cyc' i] at h2
+          by_cases hia : i = a
+          · subst hia; exact mem_singleton_self _
+          · simp only [hia, ↓reduceIte] at h2; omega
+      exact ⟨by omega, (card_le_card hge2_sub).trans (by simp), fun h8 => by omega⟩
+
+/-- **Non-Regular `r = 6` `3`-Free Minimum Out-Degree (`thm:r6-vbad-indep`(i) core):**
+Every `6`-vertex `3`-free induced subdigraph `H` has a vertex of out-degree `≤ 1` inside `H`. -/
+theorem r6_exists_deg_le_one {D : V → V → Prop} [DecidableRel D]
+    (hf : IsQFree D 3) {H : Finset V} (hcard : H.card = 6) :
+    ∃ x ∈ H, (outN D x ∩ H).card ≤ 1 := by
+  have hf2 : IsQFree D 2 := fun k hk h => hf k hk (by omega)
+  by_contra h
+  push Not at h
+  have hge2 : ∀ x ∈ H, 2 ≤ (outN D x ∩ H).card := fun x hx => h x hx
+  have hin_le1 : ∀ x ∈ H, (inN D x ∩ H).card ≤ 1 := by
+    intro x hx
+    let Ox := outN D x ∩ H
+    let Ix := inN D x ∩ H
+    let N2x := (H \ insert x Ox).filter fun w => ∃ y ∈ Ox, D y w
+    have hdisj1 : Disjoint ({x} : Finset V) Ox := by
+      rw [disjoint_singleton_left]; intro hxO
+      exact isQFree_irrefl (by omega) hf2 x (mem_outN.mp (mem_inter.mp hxO).1)
+    have hdisj2 : Disjoint ({x} ∪ Ox) Ix := by
+      rw [Finset.disjoint_union_left]
+      refine ⟨by rw [disjoint_singleton_left]; intro hI; exact isQFree_irrefl (by omega) hf2 x (mem_inN.mp (mem_inter.mp hI).1),
+        by rw [Finset.disjoint_left]; intro w hO hI; exact isQFree_asymm (le_refl 2) hf2 (mem_outN.mp (mem_inter.mp hO).1) (mem_inN.mp (mem_inter.mp hI).1)⟩
+    have hdisj3 : Disjoint (({x} ∪ Ox) ∪ Ix) N2x := by
+      rw [Finset.disjoint_left]; intro w hw hN2
+      obtain ⟨hw_sd, y, hyO, hyw⟩ := mem_filter.mp hN2
+      have hw_not_xO := (mem_sdiff.mp hw_sd).2
+      rcases mem_union.mp hw with h1 | hI
+      · rcases mem_union.mp h1 with hx' | hO
+        · exact hw_not_xO (mem_insert.mpr (Or.inl (mem_singleton.mp hx')))
+        · exact hw_not_xO (mem_insert.mpr (Or.inr hO))
+      · exact isQFree_no_tri hf (mem_outN.mp (mem_inter.mp hyO).1) hyw (mem_inN.mp (mem_inter.mp hI).1)
+    have hsub : (({x} ∪ Ox) ∪ Ix) ∪ N2x ⊆ H :=
+      union_subset (union_subset (union_subset (singleton_subset_iff.mpr hx) inter_subset_right) inter_subset_right)
+        ((filter_subset _ _).trans sdiff_subset)
+    have hpack := card_le_card hsub
+    rw [card_union_of_disjoint hdisj3, card_union_of_disjoint hdisj2,
+      card_union_of_disjoint hdisj1, card_singleton, hcard] at hpack
+    have hOx_ge2 : 2 ≤ Ox.card := hge2 x hx
+    have hOx_N2 : 4 ≤ Ox.card + N2x.card := by
+      by_cases h4 : 4 ≤ Ox.card
+      · omega
+      · have hOx_ne : Ox.Nonempty := Finset.card_pos.mp (by omega)
+        obtain ⟨yStar, hyStarO, hsink⟩ := threeFree_card_le_three_exists_sink hf hOx_ne (by omega)
+        have hsubN2 : outN D yStar ∩ H ⊆ N2x := fun w hw => by
+          have hyw : D yStar w := mem_outN.mp (mem_inter.mp hw).1
+          have hwH : w ∈ H := (mem_inter.mp hw).2
+          refine mem_filter.mpr ⟨mem_sdiff.mpr ⟨hwH, ?_⟩, yStar, hyStarO, hyw⟩
+          intro hmem
+          rcases mem_insert.mp hmem with rfl | hwO
+          · exact isQFree_asymm (le_refl 2) hf2 (mem_outN.mp (mem_inter.mp hyStarO).1) hyw
+          · have : w ∈ outN D yStar ∩ Ox := mem_inter.mpr ⟨(mem_inter.mp hw).1, hwO⟩
+            rw [hsink] at this; exact Finset.notMem_empty w this
+        have hN2_ge2 : 2 ≤ N2x.card := (hge2 yStar (mem_inter.mp hyStarO).2).trans (card_le_card hsubN2)
+        omega
+    change Ix.card ≤ 1
+    omega
+  have hsum_out : 12 ≤ ∑ x ∈ H, (outN D x ∩ H).card := by
+    calc 12 = ∑ _x ∈ H, 2 := by rw [sum_const, smul_eq_mul, hcard]
+      _ ≤ ∑ x ∈ H, (outN D x ∩ H).card := sum_le_sum hge2
+  have hsum_in : (∑ x ∈ H, (inN D x ∩ H).card) ≤ 6 := by
+    calc (∑ x ∈ H, (inN D x ∩ H).card) ≤ ∑ _x ∈ H, 1 := sum_le_sum hin_le1
+      _ = 6 := by rw [sum_const, smul_eq_mul, mul_one, hcard]
+  have hsum_eq : (∑ x ∈ H, (outN D x ∩ H).card) = ∑ x ∈ H, (inN D x ∩ H).card := by
+    have hA : (∑ x ∈ H, (outN D x ∩ H).card) = ∑ x ∈ H, ∑ y ∈ H, if D x y then 1 else 0 := by
+      refine sum_congr rfl fun x _ => ?_
+      rw [← sum_filter, sum_const, smul_eq_mul, mul_one]; congr 1; ext y; simp [mem_inter, mem_outN, and_comm]
+    have hB : (∑ y ∈ H, (inN D y ∩ H).card) = ∑ y ∈ H, ∑ x ∈ H, if D x y then 1 else 0 := by
+      refine sum_congr rfl fun y _ => ?_
+      rw [← sum_filter, sum_const, smul_eq_mul, mul_one]; congr 1; ext x; simp [mem_inter, mem_inN, and_comm]
+    rw [hA, hB, sum_comm]
+  omega
+
+/-- **Non-Regular `r = 6` `3`-Free Minimum Second Neighborhood (`thm:r6-vbad-indep`(i)):**
+Every finite `6`-out-regular `3`-free digraph `D` (ZERO in-regularity!) satisfies `|N₂⁺(u)| ≥ 5`
+for every vertex `u`. -/
+theorem r6_min_secondOutN {D : V → V → Prop} [DecidableRel D]
+    (hf : IsQFree D 3) (hreg : IsOutRegular D 6) (u : V) :
+    5 ≤ (secondOutN D u).card := by
+  have hf2 : IsQFree D 2 := fun k hk h => hf k hk (by omega)
+  obtain ⟨yStar, hyStar, hdeg⟩ := r6_exists_deg_le_one hf (hreg u)
+  have hsub : outN D yStar \ outN D u ⊆ secondOutN D u := fun w hw => by
+    obtain ⟨hyw, hnot⟩ := mem_sdiff.mp hw
+    refine mem_secondOutN.mpr ⟨?_, fun h => hnot (mem_outN.mpr h), yStar, mem_outN.mp hyStar, mem_outN.mp hyw⟩
+    rintro rfl
+    exact isQFree_asymm (le_refl 2) hf2 (mem_outN.mp hyStar) (mem_outN.mp hyw)
+  have hsd := card_sdiff_add_card_inter (outN D yStar) (outN D u)
+  rw [hreg yStar] at hsd
+  have hle := card_le_card hsub
+  omega
+
+/-- **FLAGSHIP NON-REGULAR `r = 6` `3`-FREE INDEPENDENCE OF `V_bad` (`thm:r6-vbad-indep`(ii)):**
+For EVERY finite `6`-out-regular `3`-free digraph `D` (ZERO in-regularity assumed!),
+`V_bad := {u : |N₂⁺(u)| = 5}` is an INDEPENDENT SET in `D`:
+whenever `|N₂⁺(u)| = 5` and `D u v`, we have `|N₂⁺(v)| ≥ 6`. -/
+theorem r6_vbad_independent {D : V → V → Prop} [DecidableRel D]
+    (hf : IsQFree D 3) (hreg : IsOutRegular D 6) {u v : V}
+    (hu : (secondOutN D u).card = 5) (huv : D u v) :
+    6 ≤ (secondOutN D v).card := by
+  have hf2 : IsQFree D 2 := fun k hk h => hf k hk (by omega)
+  let H : Finset V := outN D u
+  let B : Finset V := secondOutN D u
+  have hH_card : H.card = 6 := hreg u
+  have hB_card : B.card = 5 := hu
+  have hvH : v ∈ H := mem_outN.mpr huv
+  have hHB_disj : Disjoint H B := by
+    rw [Finset.disjoint_left]; intro w hwH hwB
+    exact (mem_secondOutN.mp hwB).2.1 (mem_outN.mp hwH)
+  have hout_H_sub : ∀ x ∈ H, outN D x ⊆ H ∪ B := fun x hx w hw => by
+    by_cases hwH : w ∈ H
+    · exact mem_union_left _ hwH
+    · refine mem_union_right _ (mem_secondOutN.mpr ⟨?_, fun h => hwH (mem_outN.mpr h), x, mem_outN.mp hx, mem_outN.mp hw⟩)
+      rintro rfl
+      exact isQFree_asymm (le_refl 2) hf2 (mem_outN.mp hx) (mem_outN.mp hw)
+  have hH_nosink : ∀ x ∈ H, 1 ≤ (outN D x ∩ H).card := by
+    intro x hx
+    by_contra h0
+    have hemp : outN D x ∩ H = ∅ := Finset.card_eq_zero.mp (by omega)
+    have hsubB : outN D x ⊆ B := fun w hw => by
+      rcases mem_union.mp (hout_H_sub x hx hw) with hwH | hwB
+      · have : w ∈ outN D x ∩ H := mem_inter.mpr ⟨hw, hwH⟩
+        rw [hemp] at this; exact (Finset.notMem_empty w this).elim
+      · exact hwB
+    have hle := card_le_card hsubB
+    rw [hreg x, hB_card] at hle; omega
+  let Av : Finset V := outN D v ∩ H
+  let Sv : Finset V := outN D v ∩ B
+  let NH : Finset V := secondOutN D v ∩ H
+  let NB : Finset V := secondOutN D v ∩ B
+  let Next : Finset V := secondOutN D v \ (H ∪ B)
+  let H' : Finset V := Av ∪ NH
+  let RB : Finset V := B \ Sv
+  let a : ℕ := Av.card
+  let s : ℕ := Sv.card
+  let h : ℕ := H'.card
+  let nB : ℕ := NB.card
+  let nE : ℕ := Next.card
+  have hAvSv_disj : Disjoint Av Sv := Disjoint.mono inter_subset_right inter_subset_right hHB_disj
+  have hAvSv_eq : Av ∪ Sv = outN D v := by
+    ext w; simp only [Av, Sv, mem_union, mem_inter]
+    constructor
+    · rintro (⟨hw, _⟩ | ⟨hw, _⟩) <;> exact hw
+    · intro hw
+      rcases mem_union.mp (hout_H_sub v hvH hw) with hH | hB
+      · exact Or.inl ⟨hw, hH⟩
+      · exact Or.inr ⟨hw, hB⟩
+  have has_eq : a + s = 6 := by
+    have := card_union_of_disjoint hAvSv_disj
+    rw [hAvSv_eq, hreg v] at this; exact this.symm
+  have ha_ge1 : 1 ≤ a := hH_nosink v hvH
+  have ha_le5 : a ≤ 5 := by
+    have hsub : Av ⊆ H.erase v := fun w hw =>
+      mem_erase.mpr ⟨fun heq => by rw [heq] at hw; exact isQFree_irrefl (by omega) hf2 v (mem_outN.mp (mem_inter.mp hw).1),
+        (mem_inter.mp hw).2⟩
+    have := card_le_card hsub
+    rw [card_erase_of_mem hvH, hH_card] at this; exact this
+  have hAvNH_disj : Disjoint Av NH := by
+    rw [Finset.disjoint_left]; intro w h1 h2
+    exact (mem_secondOutN.mp (mem_inter.mp h2).1).2.1 (mem_outN.mp (mem_inter.mp h1).1)
+  have hh_eq : h = a + NH.card := card_union_of_disjoint hAvNH_disj
+  have hH'_sub : H' ⊆ H.erase v := union_subset
+    (fun w hw => mem_erase.mpr ⟨fun heq => by rw [heq] at hw; exact isQFree_irrefl (by omega) hf2 v (mem_outN.mp (mem_inter.mp hw).1),
+      (mem_inter.mp hw).2⟩)
+    (fun w hw => mem_erase.mpr ⟨(mem_secondOutN.mp (mem_inter.mp hw).1).1, (mem_inter.mp hw).2⟩)
+  have hh_le5 : h ≤ 5 := by
+    have := card_le_card hH'_sub
+    rw [card_erase_of_mem hvH, hH_card] at this; exact this
+  have hN2v_card : (secondOutN D v).card = (h - a) + (nB + nE) := by
+    have hd1 : Disjoint NH NB := Disjoint.mono inter_subset_right inter_subset_right hHB_disj
+    have hd2 : Disjoint (NH ∪ NB) Next := by
+      rw [Finset.disjoint_left]; intro w h1 h2
+      have hnot := (mem_sdiff.mp h2).2
+      rcases mem_union.mp h1 with hH | hB
+      · exact hnot (mem_union_left _ (mem_inter.mp hH).2)
+      · exact hnot (mem_union_right _ (mem_inter.mp hB).2)
+    have hcov : (NH ∪ NB) ∪ Next = secondOutN D v := by
+      ext w; simp only [NH, NB, Next, mem_union, mem_inter, mem_sdiff]
+      by_cases hH : w ∈ H <;> by_cases hB : w ∈ B <;> tauto
+    have hc := congrArg Finset.card hcov
+    rw [card_union_of_disjoint hd2, card_union_of_disjoint hd1] at hc
+    omega
+  have hRB_card : RB.card = a - 1 := by
+    have hsub : Sv ⊆ B := inter_subset_right
+    rw [card_sdiff_of_subset hsub, hB_card]; omega
+  -- Key properties of `H'` and `Sv`:
+  have hH'_not_v : ∀ z ∈ H', ¬ D z v := fun z hz hzv => by
+    rcases mem_union.mp hz with hA | hN
+    · exact isQFree_asymm (le_refl 2) hf2 (mem_outN.mp (mem_inter.mp hA).1) hzv
+    · obtain ⟨_, _, y, hvy, hyz⟩ := mem_secondOutN.mp (mem_inter.mp hN).1
+      exact isQFree_no_tri hf hvy hyz hzv
+  have hAv_closed : ∀ z ∈ Av, outN D z ∩ H ⊆ H' := fun z hz w hw => by
+    by_cases hwA : w ∈ Av
+    · exact mem_union_left _ hwA
+    · refine mem_union_right _ (mem_inter.mpr ⟨mem_secondOutN.mpr ⟨?_, fun hvw => hwA (mem_inter.mpr ⟨mem_outN.mpr hvw, (mem_inter.mp hw).2⟩),
+        z, mem_outN.mp (mem_inter.mp hz).1, mem_outN.mp (mem_inter.mp hw).1⟩, (mem_inter.mp hw).2⟩)
+      rintro rfl
+      exact isQFree_asymm (le_refl 2) hf2 (mem_outN.mp (mem_inter.mp hz).1) (mem_outN.mp (mem_inter.mp hw).1)
+  have hSv_out_sub : ∀ w ∈ Sv, outN D w ⊆ Sv ∪ H' ∪ (NB ∪ Next) := fun w hw q hq => by
+    have hv_w : D v w := mem_outN.mp (mem_inter.mp hw).1
+    have hw_q : D w q := mem_outN.mp hq
+    have hq_nev : q ≠ v := fun heq => isQFree_asymm (le_refl 2) hf2 hv_w (heq ▸ hw_q)
+    by_cases hq_out : D v q
+    · rcases mem_union.mp (hout_H_sub v hvH (mem_outN.mpr hq_out)) with hH | hB
+      · exact mem_union_left _ (mem_union_right _ (mem_union_left _ (mem_inter.mpr ⟨mem_outN.mpr hq_out, hH⟩)))
+      · exact mem_union_left _ (mem_union_left _ (mem_inter.mpr ⟨mem_outN.mpr hq_out, hB⟩))
+    · have hqN2 : q ∈ secondOutN D v := mem_secondOutN.mpr ⟨hq_nev, hq_out, w, hv_w, hw_q⟩
+      by_cases hqH : q ∈ H
+      · exact mem_union_left _ (mem_union_right _ (mem_union_right _ (mem_inter.mpr ⟨hqN2, hqH⟩)))
+      · by_cases hqB : q ∈ B
+        · exact mem_union_right _ (mem_union_left _ (mem_inter.mpr ⟨hqN2, hqB⟩))
+        · exact mem_union_right _ (mem_union_right _ (mem_sdiff.mpr ⟨hqN2, fun hm => by
+            rcases mem_union.mp hm with h1 | h2; exact hqH h1; exact hqB h2⟩))
+  -- Helper: any single `w ∈ Sv` gives `nB + nE ≥ 6 - (outN D w ∩ Sv).card - (outN D w ∩ H').card`!
+  have hpt_Sv : ∀ w ∈ Sv, 6 ≤ (outN D w ∩ Sv).card + (outN D w ∩ H').card + (nB + nE) := by
+    intro w hw
+    have hsub := hSv_out_sub w hw
+    have h1 : outN D w ⊆ (outN D w ∩ Sv) ∪ (outN D w ∩ H') ∪ (NB ∪ Next) := fun q hq => by
+      rcases mem_union.mp (hsub hq) with h12 | h3
+      · rcases mem_union.mp h12 with h1 | h2
+        · exact mem_union_left _ (mem_union_left _ (mem_inter.mpr ⟨hq, h1⟩))
+        · exact mem_union_left _ (mem_union_right _ (mem_inter.mpr ⟨hq, h2⟩))
+      · exact mem_union_right _ h3
+    have hle := card_le_card h1
+    rw [hreg w] at hle
+    have hle2 := card_union_le ((outN D w ∩ Sv) ∪ (outN D w ∩ H')) (NB ∪ Next)
+    have hle3 := card_union_le (outN D w ∩ Sv) (outN D w ∩ H')
+    have hle4 := card_union_le NB Next
+    omega
+  -- Master edge counts `e(H')`, `e(Sv)`, `e(Sv → H')`, `e(H' → Sv)`:
+  let eH' : ℕ := ∑ z ∈ H', (outN D z ∩ H').card
+  let eSv : ℕ := ∑ w ∈ Sv, (outN D w ∩ Sv).card
+  let eSvH' : ℕ := ∑ w ∈ Sv, (outN D w ∩ H').card
+  let eH'Sv : ℕ := ∑ z ∈ H', (outN D z ∩ Sv).card
+  -- **Inequality (eq:r6-e1):** `e(Sv → H') ≤ e(H') + (h - a) * (5 - h) - h` (in `ℕ`: `+ h ≤ ...`)
+  have he_e1 : eSvH' + h ≤ eH' + (h - a) * (5 - h) := by
+    -- Lower bound on `eH'Sv`:
+    have hlow : 6 * h ≤ eH' + (h - a) * (5 - h) + h * (a - 1) + eH'Sv := by
+      let Hrest : Finset V := H.erase v \ H'
+      have hHrest_card : Hrest.card = 5 - h := by
+        rw [card_sdiff_of_subset hH'_sub, card_erase_of_mem hvH, hH_card]
+      have hpt_z : ∀ z ∈ H', 6 ≤ (outN D z ∩ H').card +
+          (outN D z ∩ Hrest).card + (outN D z ∩ RB).card + (outN D z ∩ Sv).card := fun z hz => by
+        have hzH : z ∈ H := (mem_erase.mp (hH'_sub hz)).2
+        have hsub : outN D z ⊆ (outN D z ∩ H') ∪ (outN D z ∩ Hrest) ∪ (outN D z ∩ RB) ∪ (outN D z ∩ Sv) :=
+          fun q hq => by
+            rcases mem_union.mp (hout_H_sub z hzH hq) with hqH | hqB
+            · have hq_nev : q ≠ v := fun heq => hH'_not_v z hz (heq ▸ mem_outN.mp hq)
+              by_cases hqH' : q ∈ H'
+              · exact mem_union_left _ (mem_union_left _ (mem_union_left _ (mem_inter.mpr ⟨hq, hqH'⟩)))
+              · exact mem_union_left _ (mem_union_left _ (mem_union_right _
+                  (mem_inter.mpr ⟨hq, mem_sdiff.mpr ⟨mem_erase.mpr ⟨hq_nev, hqH⟩, hqH'⟩⟩)))
+            · by_cases hqSv : q ∈ Sv
+              · exact mem_union_right _ (mem_inter.mpr ⟨hq, hqSv⟩)
+              · exact mem_union_left _ (mem_union_right _ (mem_inter.mpr ⟨hq, mem_sdiff.mpr ⟨hqB, hqSv⟩⟩))
+        have hle := card_le_card hsub; rw [hreg z] at hle
+        have := card_union_le ((outN D z ∩ H') ∪ (outN D z ∩ Hrest) ∪ (outN D z ∩ RB)) (outN D z ∩ Sv)
+        have := card_union_le ((outN D z ∩ H') ∪ (outN D z ∩ Hrest)) (outN D z ∩ RB)
+        have := card_union_le (outN D z ∩ H') (outN D z ∩ Hrest)
+        omega
+      have hsum := sum_le_sum hpt_z
+      simp only [sum_const, smul_eq_mul, sum_add_distrib] at hsum
+      have hrest_le : (∑ z ∈ H', (outN D z ∩ Hrest).card) ≤ (h - a) * (5 - h) := by
+        rw [show H' = Av ∪ NH from rfl, sum_union hAvNH_disj]
+        have hA0 : (∑ z ∈ Av, (outN D z ∩ Hrest).card) = 0 := sum_eq_zero fun z hz => by
+          refine Finset.card_eq_zero.mpr ?_
+          ext q; simp only [mem_inter, Hrest, mem_sdiff, Finset.notMem_empty, iff_false, not_and]
+          intro hqz hq1 hqnot
+          exact hqnot (hAv_closed z hz (mem_inter.mpr ⟨hqz, (mem_erase.mp hq1).2⟩))
+        rw [hA0, zero_add]
+        have hNH_eq : NH.card = h - a := by omega
+        calc (∑ z ∈ NH, (outN D z ∩ Hrest).card)
+            ≤ ∑ _z ∈ NH, Hrest.card := sum_le_sum fun z _ => card_le_card inter_subset_right
+          _ = NH.card * Hrest.card := by rw [sum_const, smul_eq_mul]
+          _ = (h - a) * (5 - h) := by rw [hHrest_card, hNH_eq]
+      have hRB_le : (∑ z ∈ H', (outN D z ∩ RB).card) ≤ h * (a - 1) := by
+        calc (∑ z ∈ H', (outN D z ∩ RB).card)
+            ≤ ∑ _z ∈ H', RB.card := sum_le_sum fun z _ => card_le_card inter_subset_right
+          _ = h * (a - 1) := by rw [sum_const, smul_eq_mul, hRB_card]
+      have h6h : h * 6 = 6 * h := Nat.mul_comm h 6
+      omega
+    -- Orientedness between `Sv` and `H'`: `eSvH' + eH'Sv ≤ s * h`.
+    have horient : eSvH' + eH'Sv ≤ s * h := by
+      have hA : eSvH' = ∑ w ∈ Sv, ∑ z ∈ H', if D w z then 1 else 0 := by
+        refine sum_congr rfl fun w _ => ?_
+        rw [← sum_filter, sum_const, smul_eq_mul, mul_one]; congr 1; ext z; simp [mem_inter, mem_outN, and_comm]
+      have hB : eH'Sv = ∑ w ∈ Sv, ∑ z ∈ H', if D z w then 1 else 0 := by
+        have h1 : eH'Sv = ∑ z ∈ H', ∑ w ∈ Sv, if D z w then 1 else 0 := by
+          refine sum_congr rfl fun z _ => ?_
+          rw [← sum_filter, sum_const, smul_eq_mul, mul_one]; congr 1; ext w; simp [mem_inter, mem_outN, and_comm]
+        rw [h1, sum_comm]
+      rw [hA, hB, ← sum_add_distrib]
+      calc (∑ w ∈ Sv, ((∑ z ∈ H', if D w z then 1 else 0) + ∑ z ∈ H', if D z w then 1 else 0))
+          = ∑ w ∈ Sv, ∑ z ∈ H', ((if D w z then 1 else 0) + (if D z w then 1 else 0)) :=
+            sum_congr rfl fun _ _ => (sum_add_distrib).symm
+        _ ≤ ∑ _w ∈ Sv, ∑ _z ∈ H', 1 := sum_le_sum fun w _ => sum_le_sum fun z _ => by
+            by_cases h1 : D w z
+            · have h2 : ¬ D z w := isQFree_asymm (le_refl 2) hf2 h1
+              simp only [h1, h2, ↓reduceIte]; omega
+            · simp only [h1, ↓reduceIte]; split_ifs <;> omega
+        _ = s * h := by simp [sum_const, smul_eq_mul, s, h]
+    have hmul : s * h + h * (a - 1) + h = 6 * h := by
+      have : s + (a - 1) + 1 = 6 := by omega
+      calc s * h + h * (a - 1) + h = (s + (a - 1) + 1) * h := by ring
+        _ = 6 * h := by rw [this]
+    omega
+  -- **Inequality (eq:r6-club):** `6 * s ≤ eSv + eSvH' + s * (nB + nE)`
+  have he_club0 : 6 * s ≤ eSv + eSvH' + s * (nB + nE) := by
+    have hsum := sum_le_sum hpt_Sv
+    simp only [sum_const, smul_eq_mul, sum_add_distrib] at hsum
+    change s * 6 ≤ eSv + eSvH' + s * (nB + nE) at hsum
+    have h6s : s * 6 = 6 * s := Nat.mul_comm s 6
+    omega
+  -- Combined `(eq:r6-club)`: `6 * s + h ≤ eSv + eH' + (h - a) * (5 - h) + s * (nB + nE)`
+  have he_club : 6 * s + h ≤ eSv + eH' + (h - a) * (5 - h) + s * (nB + nE) := by omega
+  -- Helper: when `h = 5`, `H' = H.erase v` has `δ⁺(H') ≥ 1`, so `eH' ≤ 8` and `threeFree_card_five_noSink_props` applies!
+  have h5_nosink : h = 5 → ∀ z ∈ H', (outN D z ∩ H').Nonempty := by
+    intro hh5 z hz
+    have hH'eq : H' = H.erase v :=
+      Finset.eq_of_subset_of_card_le hH'_sub (by rw [card_erase_of_mem hvH, hH_card]; exact hh5.ge)
+    have hzH : z ∈ H := (mem_erase.mp (hH'_sub hz)).2
+    obtain ⟨w, hw⟩ := Finset.card_pos.mp (hH_nosink z hzH)
+    refine ⟨w, mem_inter.mpr ⟨(mem_inter.mp hw).1, ?_⟩⟩
+    rw [hH'eq]
+    exact mem_erase.mpr ⟨fun heq => hH'_not_v z hz (heq ▸ mem_outN.mp (mem_inter.mp hw).1), (mem_inter.mp hw).2⟩
+  -- General upper bounds `2 * eSv ≤ s * (s - 1)` and `2 * eH' ≤ h * (h - 1)`:
+  have heSv_ub : 2 * eSv ≤ s * (s - 1) := oriented_edges_le_choose_two hf2 Sv
+  have heH'_ub : 2 * eH' ≤ h * (h - 1) := oriented_edges_le_choose_two hf2 H'
+  -- Split into the five cases `a ∈ {1, 2, 3, 4, 5}`!
+  have ha_cases : a = 1 ∨ a = 2 ∨ a = 3 ∨ a = 4 ∨ a = 5 := by omega
+  rcases ha_cases with ha1 | ha2 | ha3 | ha4 | ha5
+  · -- **Case `a = 1` (`s = 5`, `Sv = B`):**
+    have hs5 : s = 5 := by omega
+    have hSvB : Sv = B := Finset.eq_of_subset_of_card_le inter_subset_right (by rw [hB_card]; exact hs5.ge)
+    have hh_ge2 : 2 ≤ h := by
+      obtain ⟨x, hxAv⟩ := Finset.card_eq_one.mp ha1
+      have hxA : x ∈ Av := hxAv ▸ mem_singleton_self x
+      have hxH : x ∈ H := (mem_inter.mp hxA).2
+      obtain ⟨y, hy⟩ := Finset.card_pos.mp (hH_nosink x hxH)
+      have hyH' : y ∈ H' := hAv_closed x hxA hy
+      have hy_nex : y ≠ x := fun heq => by rw [heq] at hy; exact isQFree_irrefl (by omega) hf2 x (mem_outN.mp (mem_inter.mp hy).1)
+      have hsub2 : {x, y} ⊆ H' := insert_subset (mem_union_left _ hxA) (singleton_subset_iff.mpr hyH')
+      have := card_le_card hsub2; rw [card_pair hy_nex.symm] at this; exact this
+    have hh_cases : h = 5 ∨ h = 4 ∨ h = 3 ∨ h = 2 := by omega
+    rcases hh_cases with hh5 | hh4 | hh3 | hh2
+    · have heH'8 := (threeFree_card_five_noSink_props hf hh5 (h5_nosink hh5)).1
+      simp only [ha1, hs5, hh5] at he_club heSv_ub heH'_ub; omega
+    · simp only [ha1, hs5, hh4] at he_club heSv_ub heH'_ub; omega
+    · simp only [ha1, hs5, hh3] at he_club heSv_ub heH'_ub; omega
+    · -- `h = 2`: `Av = {x}`, `NH = {x'}`, `outN D x ∩ H = {x'}`, so `x → B` complete!
+      simp only [ha1, hs5, hh2] at he_e1 he_club heSv_ub heH'_ub
+      obtain ⟨x, hxAv⟩ := Finset.card_eq_one.mp ha1
+      have hxA : x ∈ Av := hxAv ▸ mem_singleton_self x
+      have hxH : x ∈ H := (mem_inter.mp hxA).2
+      have hNH1 : NH.card = 1 := by omega
+      obtain ⟨x', hx'NH⟩ := Finset.card_eq_one.mp hNH1
+      have hx'N : x' ∈ NH := hx'NH ▸ mem_singleton_self x'
+      have hx'H : x' ∈ H := (mem_inter.mp hx'N).2
+      have hH'eq : H' = {x, x'} := by rw [show H' = Av ∪ NH from rfl, hxAv, hx'NH]; ext z; simp
+      have hx_ne : x ≠ x' := fun heq =>
+        Finset.disjoint_left.mp hAvNH_disj hxA (heq ▸ hx'N)
+      have hx_degH : (outN D x ∩ H).card = 1 := by
+        have hsub : outN D x ∩ H ⊆ {x'} := fun z hz => by
+          have hzH' := hAv_closed x hxA hz
+          rw [hH'eq] at hzH'
+          rcases mem_insert.mp hzH' with hzx | hz'
+          · rw [hzx] at hz
+            exact absurd (mem_outN.mp (mem_inter.mp hz).1) (isQFree_irrefl (by omega) hf2 x)
+          · exact hz'
+        have hle := card_le_card hsub; rw [card_singleton] at hle
+        have hge := hH_nosink x hxH; omega
+      have hx_allB : ∀ w ∈ B, D x w := by
+        have hsubB : outN D x \ (outN D x ∩ H) ⊆ B := fun w hw => by
+          rcases mem_union.mp (hout_H_sub x hxH (mem_sdiff.mp hw).1) with hH | hB
+          · exact absurd (mem_inter.mpr ⟨(mem_sdiff.mp hw).1, hH⟩) (mem_sdiff.mp hw).2
+          · exact hB
+        have hsd := card_sdiff_add_card_inter (outN D x) H
+        rw [hreg x, hx_degH] at hsd
+        have heqB : outN D x \ (outN D x ∩ H) = B := by
+          have hsd' : (outN D x \ (outN D x ∩ H)).card = 5 := by
+            have h1 : outN D x \ (outN D x ∩ H) = outN D x \ H := by ext z; simp
+            rw [h1]; omega
+          exact Finset.eq_of_subset_of_card_le hsubB (by rw [hsd', hB_card])
+        intro w hwB
+        exact mem_outN.mp (mem_sdiff.mp (heqB.symm ▸ hwB)).1
+      have hno_Bx : ∀ w ∈ B, ¬ D w x := fun w hwB => isQFree_asymm (le_refl 2) hf2 (hx_allB w hwB)
+      by_cases hBsink : ∃ wStar ∈ B, outN D wStar ∩ B = ∅
+      · obtain ⟨wStar, hwStarB, hwStar0⟩ := hBsink
+        have hsubN2 : outN D wStar ⊆ secondOutN D v := fun q hq => by
+          have hwq : D wStar q := mem_outN.mp hq
+          have hvw : D v wStar := mem_outN.mp (mem_inter.mp (hSvB.symm ▸ hwStarB)).1
+          refine mem_secondOutN.mpr ⟨fun heq => isQFree_asymm (le_refl 2) hf2 hvw (heq ▸ hwq), ?_, wStar, hvw, hwq⟩
+          intro hvq
+          rcases mem_union.mp (hout_H_sub v hvH (mem_outN.mpr hvq)) with hqH | hqB
+          · have hqA : q ∈ Av := mem_inter.mpr ⟨mem_outN.mpr hvq, hqH⟩
+            rw [hxAv, mem_singleton] at hqA; exact hno_Bx wStar hwStarB (hqA ▸ hwq)
+          · have : q ∈ outN D wStar ∩ B := mem_inter.mpr ⟨hq, hqB⟩
+            rw [hwStar0] at this; exact Finset.notMem_empty q this
+        have := card_le_card hsubN2; rw [hreg wStar] at this; exact this
+      · push Not at hBsink
+        have hBge2 := (threeFree_card_five_noSink_props hf hB_card hBsink).2.1
+        have hB1_ge3 : 3 ≤ (B.filter fun w => (outN D w ∩ B).card = 1).card := by
+          have hcov : (B.filter fun w => (outN D w ∩ B).card = 1) ∪
+              (B.filter fun w => 2 ≤ (outN D w ∩ B).card) = B := by
+            ext w; simp only [mem_union, mem_filter]
+            constructor
+            · rintro (⟨h, _⟩ | ⟨h, _⟩) <;> exact h
+            · intro hw
+              have hpos := Finset.card_pos.mpr (hBsink w hw)
+              by_cases h1 : (outN D w ∩ B).card = 1
+              · exact Or.inl ⟨hw, h1⟩
+              · exact Or.inr ⟨hw, by omega⟩
+          have hdj : Disjoint (B.filter fun w => (outN D w ∩ B).card = 1)
+              (B.filter fun w => 2 ≤ (outN D w ∩ B).card) := by
+            rw [Finset.disjoint_left]; intro w h1 h2
+            have := (mem_filter.mp h1).2; have := (mem_filter.mp h2).2; omega
+          have hc := congrArg Finset.card hcov
+          rw [card_union_of_disjoint hdj, hB_card] at hc; omega
+        have heH'_le1 : eH' ≤ 1 := by omega
+        have heSvH'_le2 : eSvH' ≤ 2 := by omega
+        have hBx'_le2 : (B.filter fun w => D w x').card ≤ 2 := by
+          have hcard_f : (B.filter fun w => D w x').card = ∑ w ∈ B, if D w x' then 1 else 0 := by
+            rw [← sum_filter, sum_const, smul_eq_mul, mul_one]
+          have hle : (B.filter fun w => D w x').card ≤ eSvH' := by
+            rw [hcard_f]
+            have h1 : (∑ w ∈ B, if D w x' then 1 else 0) ≤ ∑ w ∈ B, (outN D w ∩ H').card :=
+              sum_le_sum fun w _ => by
+                split_ifs with hwx'
+                · exact Finset.card_pos.mpr ⟨x', mem_inter.mpr ⟨mem_outN.mpr hwx', mem_union_right _ hx'N⟩⟩
+                · exact Nat.zero_le _
+            simpa [eSvH', hSvB] using h1
+          omega
+        have hex_w : ∃ w ∈ B, (outN D w ∩ B).card = 1 ∧ ¬ D w x' := by
+          by_contra hall
+          push Not at hall
+          have hsub : (B.filter fun w => (outN D w ∩ B).card = 1) ⊆ (B.filter fun w => D w x') := fun w hw =>
+            mem_filter.mpr ⟨(mem_filter.mp hw).1, hall w (mem_filter.mp hw).1 (mem_filter.mp hw).2⟩
+          have := card_le_card hsub; omega
+        obtain ⟨w, hwB, hw1, hnot_x'⟩ := hex_w
+        have hwH'0 : (outN D w ∩ H').card = 0 := by
+          refine Finset.card_eq_zero.mpr ?_
+          ext z; simp only [mem_inter, mem_outN, hH'eq, mem_insert, mem_singleton, Finset.notMem_empty, iff_false, not_and]
+          intro hwz hz
+          rcases hz with rfl | rfl
+          · exact hno_Bx w hwB hwz
+          · exact hnot_x' hwz
+        have hpt := hpt_Sv w (hSvB.symm ▸ hwB)
+        rw [hSvB] at hpt
+        omega
+  · -- **Case `a = 2` (`s = 4`):**
+    have hs4 : s = 4 := by omega
+    have hh_ge3 : 3 ≤ h := by
+      have hAv2 : Av.card = 2 := ha2
+      obtain ⟨x, hxA, hxsink⟩ := threeFree_card_le_three_exists_sink hf (Finset.card_pos.mp (by rw [hAv2]; omega)) (by rw [hAv2]; omega)
+      have hxH : x ∈ H := (mem_inter.mp hxA).2
+      obtain ⟨y, hy⟩ := Finset.card_pos.mp (hH_nosink x hxH)
+      have hyH' : y ∈ H' := hAv_closed x hxA hy
+      have hy_notA : y ∉ Av := fun hyA => by
+        have : y ∈ outN D x ∩ Av := mem_inter.mpr ⟨(mem_inter.mp hy).1, hyA⟩
+        rw [hxsink] at this; exact Finset.notMem_empty y this
+      have hNH_pos : 1 ≤ NH.card := Finset.card_pos.mpr ⟨y, by
+        rcases mem_union.mp hyH' with h1 | h2; exact absurd h1 hy_notA; exact h2⟩
+      omega
+    have hh_cases : h = 5 ∨ h = 4 ∨ h = 3 := by omega
+    rcases hh_cases with hh5 | hh4 | hh3
+    · have heH'8 := (threeFree_card_five_noSink_props hf hh5 (h5_nosink hh5)).1
+      simp only [ha2, hs4, hh5] at he_club heSv_ub heH'_ub; omega
+    · simp only [ha2, hs4, hh4] at he_club heSv_ub heH'_ub; omega
+    · simp only [ha2, hs4, hh3] at he_e1 he_club heSv_ub heH'_ub
+      by_cases hle8 : eSv + eH' ≤ 8
+      · omega
+      · have heSv6 : eSv = 6 := by omega
+        have heH'3 : eH' = 3 := by omega
+        obtain ⟨_, _, w3, w4, hSveq, _, _, _, _, _, h34, hd4, hd3, _, _⟩ :=
+          threeFree_card_four_edges_six hf hs4 heSv6
+        have hw3S : w3 ∈ Sv := hSveq.symm ▸ mem_insert_of_mem (mem_insert_of_mem (mem_insert_self w3 _))
+        have hw4S : w4 ∈ Sv := hSveq.symm ▸ mem_insert_of_mem (mem_insert_of_mem (mem_insert_of_mem (mem_singleton_self w4)))
+        have hd34_le : (outN D w3 ∩ H').card + (outN D w4 ∩ H').card ≤ eSvH' := by
+          have hsub : {w3, w4} ⊆ Sv := insert_subset hw3S (singleton_subset_iff.mpr hw4S)
+          have hle := sum_le_sum_of_subset hsub (f := fun w => (outN D w ∩ H').card)
+          rw [sum_pair h34] at hle; exact hle
+        have hpt4 := hpt_Sv w4 hw4S
+        have hpt3 := hpt_Sv w3 hw3S
+        omega
+  · -- **Case `a = 3` (`s = 3`):**
+    have hs3 : s = 3 := by omega
+    have hh_cases : h = 5 ∨ h = 4 ∨ h = 3 := by omega
+    rcases hh_cases with hh5 | hh4 | hh3
+    · have heH'8 := (threeFree_card_five_noSink_props hf hh5 (h5_nosink hh5)).1
+      simp only [ha3, hs3, hh5] at he_club heSv_ub heH'_ub; omega
+    · simp only [ha3, hs3, hh4] at he_e1 he_club heSv_ub heH'_ub
+      by_cases hle8 : eSv + eH' ≤ 8
+      · omega
+      · have heSv3 : eSv = 3 := by omega
+        have heH'6 : eH' = 6 := by omega
+        obtain ⟨w1, w2, w3, hSveq, hw12, hw13, hw23, _, _, hw2w3, hdw3, hdw2, _⟩ :=
+          threeFree_card_three_edges_three hf hs3 heSv3
+        obtain ⟨z1, z2, z3, z4, hH'eq, hz12, hz13, hz14, hz23, hz24, hz34, hdz4, hdz3, hdz2, _⟩ :=
+          threeFree_card_four_edges_six hf hh4 heH'6
+        have hw1S : w1 ∈ Sv := hSveq.symm ▸ mem_insert_self w1 _
+        have hw2S : w2 ∈ Sv := hSveq.symm ▸ mem_insert_of_mem (mem_insert_self w2 _)
+        have hw3S : w3 ∈ Sv := hSveq.symm ▸ mem_insert_of_mem (mem_insert_of_mem (mem_singleton_self w3))
+        have hsum_d : (outN D w1 ∩ H').card + (outN D w2 ∩ H').card + (outN D w3 ∩ H').card = eSvH' := by
+          dsimp only [eSvH']
+          rw [hSveq, sum_insert (by simp [hw12, hw13]), sum_insert (by simp [hw23]), sum_singleton]; omega
+        have hpt3 := hpt_Sv w3 hw3S
+        have hpt2 := hpt_Sv w2 hw2S
+        by_cases hok : (outN D w3 ∩ H').card ≤ 1 ∨ (outN D w2 ∩ H').card = 0
+        · rcases hok with h1 | h0 <;> omega
+        · -- Forced: `d3 = 2, d2 = 1, d1 = 0` → `w2 → w3 → z2 → w2` 3-cycle contradiction!
+          exfalso
+          have hd3_eq : (outN D w3 ∩ H').card = 2 := by omega
+          have hz1H' : z1 ∈ H' := hH'eq.symm ▸ mem_insert_self z1 _
+          have hz2H' : z2 ∈ H' := hH'eq.symm ▸ mem_insert_of_mem (mem_insert_self z2 _)
+          have hz3H' : z3 ∈ H' := hH'eq.symm ▸ mem_insert_of_mem (mem_insert_of_mem (mem_insert_self z3 _))
+          have hz4H' : z4 ∈ H' := hH'eq.symm ▸ mem_insert_of_mem (mem_insert_of_mem (mem_insert_of_mem (mem_singleton_self z4)))
+          have hz4_notA : z4 ∉ Av := fun hz4A => by
+            have hsubB : outN D z4 ⊆ B := fun q hq => by
+              rcases mem_union.mp (hout_H_sub z4 (mem_inter.mp hz4A).2 hq) with hqH | hqB
+              · have hqH' := hAv_closed z4 hz4A (mem_inter.mpr ⟨hq, hqH⟩)
+                have hpos : 0 < (outN D z4 ∩ H').card := Finset.card_pos.mpr ⟨q, mem_inter.mpr ⟨hq, hqH'⟩⟩
+                omega
+              · exact hqB
+            have := card_le_card hsubB; rw [hreg z4, hB_card] at this; omega
+          have hz4N : z4 ∈ NH := by
+            rcases mem_union.mp hz4H' with hA | hN; exact absurd hA hz4_notA; exact hN
+          have hNHeq : NH = {z4} :=
+            (Finset.eq_of_subset_of_card_le (singleton_subset_iff.mpr hz4N) (by rw [card_singleton]; omega)).symm
+          have hz2A : z2 ∈ Av := by
+            rcases mem_union.mp hz2H' with hA | hN
+            · exact hA
+            · rw [hNHeq, mem_singleton] at hN; exact absurd hN hz24
+          have hz3A : z3 ∈ Av := by
+            rcases mem_union.mp hz3H' with hA | hN
+            · exact hA
+            · rw [hNHeq, mem_singleton] at hN; exact absurd hN hz34
+          -- Both `z3` and `z4` send all 5 arcs to `B`, so `w3` cannot point to `z3` or `z4`!
+          have hz3_allB : ∀ w ∈ B, D z3 w := by
+            have hsub : outN D z3 \ (outN D z3 ∩ H') ⊆ B := fun q hq => by
+              rcases mem_union.mp (hout_H_sub z3 (mem_inter.mp hz3A).2 (mem_sdiff.mp hq).1) with hqH | hqB
+              · exact absurd (mem_inter.mpr ⟨(mem_sdiff.mp hq).1, hAv_closed z3 hz3A (mem_inter.mpr ⟨(mem_sdiff.mp hq).1, hqH⟩)⟩)
+                  (mem_sdiff.mp hq).2
+              · exact hqB
+            have hsd := card_sdiff_add_card_inter (outN D z3) H'
+            rw [hreg z3, hdz3] at hsd
+            have heqB : outN D z3 \ (outN D z3 ∩ H') = B := by
+              have h1 : outN D z3 \ (outN D z3 ∩ H') = outN D z3 \ H' := by ext q; simp
+              exact Finset.eq_of_subset_of_card_le hsub (by rw [h1, hB_card]; omega)
+            intro w hwB; exact mem_outN.mp (mem_sdiff.mp (heqB.symm ▸ hwB)).1
+          have hz4_allB : ∀ w ∈ B, D z4 w := by
+            have hz4H : z4 ∈ H := (mem_inter.mp hz4N).2
+            let Hrest := H.erase v \ H'
+            have hHr1 : Hrest.card = 1 := by
+              rw [card_sdiff_of_subset hH'_sub, card_erase_of_mem hvH, hH_card]
+              have hH'4 : H'.card = 4 := hh4; omega
+            have hsub : outN D z4 ⊆ Hrest ∪ B := fun q hq => by
+              rcases mem_union.mp (hout_H_sub z4 hz4H hq) with hqH | hqB
+              · have hq_nev : q ≠ v := fun heq => hH'_not_v z4 hz4H' (heq ▸ mem_outN.mp hq)
+                have hq_notH' : q ∉ H' := fun hqH' => by
+                  have hpos : 0 < (outN D z4 ∩ H').card := Finset.card_pos.mpr ⟨q, mem_inter.mpr ⟨hq, hqH'⟩⟩
+                  omega
+                exact mem_union_left _ (mem_sdiff.mpr ⟨mem_erase.mpr ⟨hq_nev, hqH⟩, hq_notH'⟩)
+              · exact mem_union_right _ hqB
+            have hsubB : outN D z4 \ Hrest ⊆ B := fun q hq => by
+              rcases mem_union.mp (hsub (mem_sdiff.mp hq).1) with h1 | h2
+              · exact absurd h1 (mem_sdiff.mp hq).2
+              · exact h2
+            have hsd := card_sdiff_add_card_inter (outN D z4) Hrest
+            have hinter_le := (card_le_card (inter_subset_right : outN D z4 ∩ Hrest ⊆ Hrest)).trans hHr1.le
+            rw [hreg z4] at hsd
+            have heqB : outN D z4 \ Hrest = B :=
+              Finset.eq_of_subset_of_card_le hsubB (by rw [hB_card]; omega)
+            intro w hwB; exact mem_outN.mp (mem_sdiff.mp (heqB.symm ▸ hwB)).1
+          have hw3_B : w3 ∈ B := (mem_inter.mp hw3S).2
+          have hw2_B : w2 ∈ B := (mem_inter.mp hw2S).2
+          have hw3_not3 : ¬ D w3 z3 := isQFree_asymm (le_refl 2) hf2 (hz3_allB w3 hw3_B)
+          have hw3_not4 : ¬ D w3 z4 := isQFree_asymm (le_refl 2) hf2 (hz4_allB w3 hw3_B)
+          have hw3_sub : outN D w3 ∩ H' ⊆ {z1, z2} := fun q hq => by
+            have hqH' := (mem_inter.mp hq).2; rw [hH'eq] at hqH'
+            simp only [mem_insert, mem_singleton] at hqH' ⊢
+            rcases hqH' with rfl | rfl | rfl | rfl
+            · exact Or.inl rfl
+            · exact Or.inr rfl
+            · exact absurd (mem_outN.mp (mem_inter.mp hq).1) hw3_not3
+            · exact absurd (mem_outN.mp (mem_inter.mp hq).1) hw3_not4
+          have hw3_eq : outN D w3 ∩ H' = {z1, z2} :=
+            Finset.eq_of_subset_of_card_le hw3_sub (by rw [hd3_eq, card_pair hz12])
+          have hw3_z2 : D w3 z2 := mem_outN.mp (mem_inter.mp (hw3_eq.symm ▸ mem_insert_of_mem (mem_singleton_self z2))).1
+          -- Now `z2 ∈ Av` has `outN D z2 ∩ H' = 2` and `¬ D z2 w3`, so `z2 → B.erase w3` is complete!
+          have hz2_subB : outN D z2 \ H' ⊆ B.erase w3 := fun q hq => by
+            rcases mem_union.mp (hout_H_sub z2 (mem_inter.mp hz2A).2 (mem_sdiff.mp hq).1) with hqH | hqB
+            · exact absurd (hAv_closed z2 hz2A (mem_inter.mpr ⟨(mem_sdiff.mp hq).1, hqH⟩)) (mem_sdiff.mp hq).2
+            · exact mem_erase.mpr ⟨fun heq => isQFree_asymm (le_refl 2) hf2 hw3_z2 (heq ▸ mem_outN.mp (mem_sdiff.mp hq).1), hqB⟩
+          have hsd2 := card_sdiff_add_card_inter (outN D z2) H'
+          rw [hreg z2, hdz2] at hsd2
+          have hz2_eq : outN D z2 \ H' = B.erase w3 :=
+            Finset.eq_of_subset_of_card_le hz2_subB (by rw [card_erase_of_mem hw3_B, hB_card]; omega)
+          have hz2_w2 : D z2 w2 :=
+            mem_outN.mp (mem_sdiff.mp (hz2_eq.symm ▸ mem_erase.mpr ⟨hw23, hw2_B⟩)).1
+          exact isQFree_no_tri hf hw2w3 hw3_z2 hz2_w2
+    · -- `h = 3`:
+      simp only [ha3, hs3, hh3] at he_e1 he_club heSv_ub heH'_ub
+      by_cases hle5 : eSv + eH' ≤ 5
+      · omega
+      · have heSv3 : eSv = 3 := by omega
+        have heH'3 : eH' = 3 := by omega
+        have heSvH'0 : eSvH' = 0 := by omega
+        obtain ⟨_, _, w3, hSveq, _, _, _, _, _, _, hdw3, _, _⟩ :=
+          threeFree_card_three_edges_three hf hs3 heSv3
+        have hw3S : w3 ∈ Sv := hSveq.symm ▸ mem_insert_of_mem (mem_insert_of_mem (mem_singleton_self w3))
+        have hdH'0 : (outN D w3 ∩ H').card = 0 := by
+          have hle : (outN D w3 ∩ H').card ≤ eSvH' :=
+            Finset.single_le_sum (f := fun w => (outN D w ∩ H').card) (fun _ _ => Nat.zero_le _) hw3S
+          omega
+        have hpt3 := hpt_Sv w3 hw3S
+        omega
+  · -- **Case `a = 4` (`s = 2`):**
+    have hs2 : s = 2 := by omega
+    have hh_cases : h = 4 ∨ h = 5 := by omega
+    rcases hh_cases with hh4 | hh5
+    · -- `h = 4` (`H' = Av`): every `x ∈ Av` has `≥ 1` out-arc in `Av`, so `eH' = 4`, `eSvH' = 0`!
+      simp only [ha4, hs2, hh4] at he_e1 he_club heSv_ub heH'_ub
+      have hAv_eq : H' = Av := (Finset.eq_of_subset_of_card_le subset_union_left (show H'.card ≤ Av.card by dsimp only [a, h] at ha4 hh4; omega)).symm
+      have hAv_ns : ∀ x ∈ H', (outN D x ∩ H').Nonempty := fun x hx => by
+        have hxA : x ∈ Av := hAv_eq ▸ hx
+        obtain ⟨y, hy⟩ := Finset.card_pos.mp (hH_nosink x (mem_inter.mp hxA).2)
+        exact ⟨y, mem_inter.mpr ⟨(mem_inter.mp hy).1, hAv_closed x hxA hy⟩⟩
+      have heH'4 : eH' = 4 := threeFree_card_four_noSink_edges hf hh4 hAv_ns
+      have heSvH'0 : eSvH' = 0 := by omega
+      have hSv2 : Sv.card = 2 := hs2
+      obtain ⟨wStar, hwStarS, hwStar0⟩ := threeFree_card_le_three_exists_sink hf (Finset.card_pos.mp (by rw [hSv2]; omega)) (by rw [hSv2]; omega)
+      have hdH'0 : (outN D wStar ∩ H').card = 0 := by
+        have hle : (outN D wStar ∩ H').card ≤ eSvH' :=
+          Finset.single_le_sum (f := fun w => (outN D w ∩ H').card) (fun _ _ => Nat.zero_le _) hwStarS
+        omega
+      have hpt := hpt_Sv wStar hwStarS
+      rw [hwStar0, card_empty] at hpt
+      omega
+    · -- `h = 5`: `eSvH' ≤ 2` whether `eH' ≤ 7` or `eH' = 8`!
+      simp only [ha4, hs2, hh5] at he_e1 he_club he_club0 heSv_ub heH'_ub
+      have hprops := threeFree_card_five_noSink_props hf hh5 (h5_nosink hh5)
+      have heSvH'_le2 : eSvH' ≤ 2 := by
+        by_cases h7 : eH' ≤ 7
+        · omega
+        · have heH'8 : eH' = 8 := by omega
+          obtain ⟨y, hyH', hy_rest1⟩ := hprops.2.2 heH'8
+          have hno_rest : ∀ x ∈ H', x ≠ y → ∀ w ∈ Sv, ¬ D w x := fun x hxH' hxy w hwS => by
+            have hxH : x ∈ H := (mem_erase.mp (hH'_sub hxH')).2
+            have hH'eq : H' = H.erase v :=
+              Finset.eq_of_subset_of_card_le hH'_sub (by rw [card_erase_of_mem hvH, hH_card]; exact hh5.ge)
+            have hx_degH : (outN D x ∩ H).card = 1 := by
+              have hset : outN D x ∩ H = outN D x ∩ H' := by
+                rw [hH'eq]; ext q; simp only [mem_inter, mem_outN, mem_erase]
+                constructor
+                · rintro ⟨hxq, hqH⟩; exact ⟨hxq, fun heq => hH'_not_v x hxH' (heq ▸ hxq), hqH⟩
+                · rintro ⟨hxq, _, hqH⟩; exact ⟨hxq, hqH⟩
+              rw [hset]; exact hy_rest1 x hxH' hxy
+            have hsubB : outN D x \ H ⊆ B := fun q hq => by
+              rcases mem_union.mp (hout_H_sub x hxH (mem_sdiff.mp hq).1) with hH | hB
+              · exact absurd hH (mem_sdiff.mp hq).2
+              · exact hB
+            have hsd := card_sdiff_add_card_inter (outN D x) H
+            rw [hreg x, hx_degH] at hsd
+            have heqB : outN D x \ H = B :=
+              Finset.eq_of_subset_of_card_le hsubB (by rw [hB_card]; omega)
+            have hxw : D x w := mem_outN.mp (mem_sdiff.mp (heqB.symm ▸ (mem_inter.mp hwS).2)).1
+            exact isQFree_asymm (le_refl 2) hf2 hxw
+          have hpt_le1 : ∀ w ∈ Sv, (outN D w ∩ H').card ≤ 1 := fun w hwS => by
+            have hsub : outN D w ∩ H' ⊆ {y} := fun x hx => by
+              by_contra hne
+              exact hno_rest x (mem_inter.mp hx).2 (mt mem_singleton.mpr hne) w hwS (mem_outN.mp (mem_inter.mp hx).1)
+            exact (card_le_card hsub).trans (by simp)
+          calc eSvH' ≤ ∑ _w ∈ Sv, 1 := sum_le_sum hpt_le1
+            _ = 2 := by rw [sum_const, smul_eq_mul, mul_one]; exact hs2
+      omega
+  · -- **Case `a = 5` (`s = 1`, `h = 5`, `Sv = {w0}`, `H' = Av = H.erase v`):**
+    have hs1 : s = 1 := by omega
+    have hh5 : h = 5 := by omega
+    obtain ⟨w0, hw0_eq⟩ := Finset.card_eq_one.mp hs1
+    have hw0S : w0 ∈ Sv := hw0_eq ▸ mem_singleton_self w0
+    have hw0B : w0 ∈ B := (mem_inter.mp hw0S).2
+    have hAv_eq : H' = Av := (Finset.eq_of_subset_of_card_le subset_union_left (show H'.card ≤ Av.card by dsimp only [a, h] at ha5 hh5; omega)).symm
+    by_cases h0 : (outN D w0 ∩ H').card = 0
+    · have hw0_Sv0 : (outN D w0 ∩ Sv).card = 0 := by
+        refine Finset.card_eq_zero.mpr ?_
+        ext z; simp only [mem_inter, mem_outN, hw0_eq, mem_singleton, Finset.notMem_empty, iff_false, not_and]
+        intro hwz hzw0; rw [hzw0] at hwz; exact isQFree_irrefl (by omega) hf2 w0 hwz
+      have hpt := hpt_Sv w0 hw0S
+      omega
+    · exfalso
+      obtain ⟨x1, hx1⟩ := Finset.card_pos.mp (by omega : 0 < (outN D w0 ∩ H').card)
+      have hw0_x1 : D w0 x1 := mem_outN.mp (mem_inter.mp hx1).1
+      have hx1H' : x1 ∈ H' := (mem_inter.mp hx1).2
+      have hdeg_ge2 : ∀ x ∈ H', ¬ D x w0 → 2 ≤ (outN D x ∩ H').card := fun x hxH' hnot => by
+        have hxA : x ∈ Av := hAv_eq ▸ hxH'
+        have hxH : x ∈ H := (mem_inter.mp hxA).2
+        have hsub : outN D x \ H' ⊆ B.erase w0 := fun q hq => by
+          rcases mem_union.mp (hout_H_sub x hxH (mem_sdiff.mp hq).1) with hqH | hqB
+          · exact absurd (hAv_closed x hxA (mem_inter.mpr ⟨(mem_sdiff.mp hq).1, hqH⟩)) (mem_sdiff.mp hq).2
+          · exact mem_erase.mpr ⟨fun heq => hnot (heq ▸ mem_outN.mp (mem_sdiff.mp hq).1), hqB⟩
+        have hle := card_le_card hsub
+        rw [card_erase_of_mem hw0B, hB_card] at hle
+        have hsd := card_sdiff_add_card_inter (outN D x) H'
+        rw [hreg x] at hsd; omega
+      have hx1_ge2 : 2 ≤ (outN D x1 ∩ H').card :=
+        hdeg_ge2 x1 hx1H' (isQFree_asymm (le_refl 2) hf2 hw0_x1)
+      obtain ⟨x2, hx2, x3, hx3, hx23⟩ := Finset.one_lt_card.mp (by omega : 1 < (outN D x1 ∩ H').card)
+      have hx1_x2 : D x1 x2 := mem_outN.mp (mem_inter.mp hx2).1
+      have hx1_x3 : D x1 x3 := mem_outN.mp (mem_inter.mp hx3).1
+      have hx2H' : x2 ∈ H' := (mem_inter.mp hx2).2
+      have hx3H' : x3 ∈ H' := (mem_inter.mp hx3).2
+      have hx2_ge2 : 2 ≤ (outN D x2 ∩ H').card := hdeg_ge2 x2 hx2H' (isQFree_no_tri hf hw0_x1 hx1_x2)
+      have hx3_ge2 : 2 ≤ (outN D x3 ∩ H').card := hdeg_ge2 x3 hx3H' (isQFree_no_tri hf hw0_x1 hx1_x3)
+      have hx12 : x1 ≠ x2 := fun heq => isQFree_irrefl (by omega) hf2 x1 (heq ▸ hx1_x2)
+      have hx13 : x1 ≠ x3 := fun heq => isQFree_irrefl (by omega) hf2 x1 (heq ▸ hx1_x3)
+      have hsub3 : {x1, x2, x3} ⊆ H'.filter (fun x => 2 ≤ (outN D x ∩ H').card) :=
+        insert_subset (mem_filter.mpr ⟨hx1H', hx1_ge2⟩)
+          (insert_subset (mem_filter.mpr ⟨hx2H', hx2_ge2⟩)
+            (singleton_subset_iff.mpr (mem_filter.mpr ⟨hx3H', hx3_ge2⟩)))
+      have hle3 := card_le_card hsub3
+      rw [card_insert_of_notMem (by simp [hx12, hx13]), card_pair hx23] at hle3
+      have hge2_le2 := (threeFree_card_five_noSink_props hf hh5 (h5_nosink hh5)).2.1
+      omega
+
+/-- **Unconditional Closure of Thomassé Conjecture 6.35 for ALL Non-Regular Girth `≥ r - 1` (`r ≥ 5`)
+(Including ALL `5`-Out-Regular `3`-Free Digraphs!) via the 2-Valued Tight-Ring Potential
+(`thm:wmf-master`(ii)(b) + `thm:nonreg-girth-r-minus-1`):**
+`(1 / (r - 1)) * ∑ v, max 0 (d⁻(v) - r) + ∑ v, (|N₂⁺(v)| - r) ≥ 0`! -/
+theorem thomasse635_of_nonreg_girth_ge_sub_one {D : V → V → Prop} [DecidableRel D] {r : ℕ}
+    (hr : 5 ≤ r) (hf : IsQFree D (r - 2)) (hreg : IsOutRegular D r) :
+    (0 : ℝ) ≤ ((1 : ℝ) / ((r - 1 : ℕ) : ℝ)) *
+        (∑ v, max (0 : ℝ) (((inN D v).card : ℝ) - (r : ℝ))) +
+      ∑ v, (((secondOutN D v).card : ℝ) - (r : ℝ)) := by
+  classical
+  have hmin : ∀ u : V, r - 1 ≤ (secondOutN D u).card :=
+    fun u => girth_r_minus_1_min_secondOutN (by omega) hf hreg u
+  let Vbad : Finset V := univ.filter fun u => (secondOutN D u).card = r - 1
+  let Tplus : Finset V := univ.filter fun v => r + 1 ≤ (secondOutN D v).card
+  let K : Finset V := univ.filter fun v => InTightRing D r v
+  have hC_ex : ∀ u : V, ∃ C : Finset V,
+      u ∈ Vbad → C ⊆ outN D u ∧ r - 1 ≤ C.card ∧
+        (∀ x ∈ C, r ≤ (secondOutN D x).card) ∧
+        (∀ x ∈ C, (outN D x ∩ C).Nonempty) ∧
+        (∀ x ∈ C, (secondOutN D x).card = r → ∀ w ∈ outN D x, w ∈ C ∨ InTightRing D r w) := by
+    intro u
+    by_cases hu : u ∈ Vbad
+    · obtain ⟨C, h1, h2, h3, h4, h5⟩ := girth_r_minus_1_nonreg_vbad_cycle hr hf hreg (mem_filter.mp hu).2
+      exact ⟨C, fun _ => ⟨h1, h2, h3, h4, h5⟩⟩
+    · exact ⟨∅, fun h => absurd h hu⟩
+  choose C hC using hC_ex
+  let W : Finset V := K ∪ Vbad.biUnion C
+  have hW_ge_r : ∀ v ∈ W, r ≤ (secondOutN D v).card := by
+    intro v hvW
+    rcases mem_union.mp hvW with hvK | hvU
+    · exact (girth_r_minus_1_tightRing_self_closure hr hf hreg (mem_filter.mp hvK).2).1
+    · obtain ⟨u, huB, hvC⟩ := mem_biUnion.mp hvU
+      exact (hC u huB).2.2.1 v hvC
+  have hW_disj_bad : ∀ v ∈ W, v ∉ Vbad := fun v hvW hvB => by
+    have h1 := hW_ge_r v hvW; have h2 := (mem_filter.mp hvB).2; omega
+  have hC_sub_W : ∀ u ∈ Vbad, C u ⊆ W := fun u huB x hx =>
+    mem_union_right _ (mem_biUnion.mpr ⟨u, huB, hx⟩)
+  have hW_closed_zero : ∀ v ∈ W, v ∉ Tplus → outN D v ⊆ W := by
+    intro v hvW hvNT w hwO
+    have hvEq : (secondOutN D v).card = r := by
+      have h1 := hW_ge_r v hvW
+      have h2 : ¬ (r + 1 ≤ (secondOutN D v).card) := fun h => hvNT (mem_filter.mpr ⟨mem_univ v, h⟩)
+      omega
+    rcases mem_union.mp hvW with hvK | hvU
+    · exact mem_union_left _ (mem_filter.mpr ⟨mem_univ w,
+        (girth_r_minus_1_tightRing_self_closure hr hf hreg (mem_filter.mp hvK).2).2.2 hvEq w hwO⟩)
+    · obtain ⟨u, huB, hvC⟩ := mem_biUnion.mp hvU
+      rcases (hC u huB).2.2.2.2 v hvC hvEq w hwO with hwC | hwK
+      · exact hC_sub_W u huB hwC
+      · exact mem_union_left _ (mem_filter.mpr ⟨mem_univ w, hwK⟩)
+  have hW_succ : ∀ v ∈ W, ∃ s ∈ outN D v, s ∈ W := by
+    intro v hvW
+    rcases mem_union.mp hvW with hvK | hvU
+    · obtain ⟨s, hsO, hsK⟩ := (girth_r_minus_1_tightRing_self_closure hr hf hreg (mem_filter.mp hvK).2).2.1
+      exact ⟨s, hsO, mem_union_left _ (mem_filter.mpr ⟨mem_univ s, hsK⟩)⟩
+    · obtain ⟨u, huB, hvC⟩ := mem_biUnion.mp hvU
+      obtain ⟨s, hs⟩ := (hC u huB).2.2.2.1 v hvC
+      exact ⟨s, (mem_inter.mp hs).1, hC_sub_W u huB (mem_inter.mp hs).2⟩
+  have hr_pos : (0 : ℝ) < (r : ℝ) := by exact_mod_cast (by omega : 0 < r)
+  have hrm1_pos : (0 : ℝ) < ((r - 1 : ℕ) : ℝ) := by exact_mod_cast (by omega : 0 < r - 1)
+  let M : ℝ := (r : ℝ) / ((r - 1 : ℕ) : ℝ)
+  have hM_nn : 0 ≤ M := by dsimp only [M]; positivity
+  let p : V → ℝ := fun v => if v ∈ W then M else 0
+  have hp_lo : ∀ v, 0 ≤ p v := fun v => by dsimp only [p]; split_ifs <;> linarith
+  have hp_hi : ∀ v, p v ≤ M := fun v => by dsimp only [p]; split_ifs <;> linarith
+  have hp_ineq : ∀ v, p v - (∑ w ∈ outN D v, p w) / (r : ℝ) ≤
+      ((secondOutN D v).card : ℝ) - (r : ℝ) := by
+    intro v
+    by_cases hvB : v ∈ Vbad
+    · have hvNW : v ∉ W := fun hW => hW_disj_bad v hW hvB
+      have hpv : p v = 0 := by dsimp only [p]; simp only [hvNW, ↓reduceIte]
+      have hCsub : C v ⊆ outN D v := (hC v hvB).1
+      have hsum_ge : (r : ℝ) ≤ ∑ w ∈ outN D v, p w := by
+        calc (r : ℝ) = ((r - 1 : ℕ) : ℝ) * M := by dsimp only [M]; field_simp [hrm1_pos.ne']
+          _ ≤ ((C v).card : ℝ) * M :=
+              mul_le_mul_of_nonneg_right (by exact_mod_cast (hC v hvB).2.1) hM_nn
+          _ = ∑ w ∈ C v, p w := by
+              rw [← nsmul_eq_mul, ← sum_const]
+              exact sum_congr rfl fun w hw => by dsimp only [p]; simp only [hC_sub_W v hvB hw, ↓reduceIte]
+          _ ≤ ∑ w ∈ outN D v, p w := sum_le_sum_of_subset_of_nonneg hCsub fun w _ _ => hp_lo w
+      have hdiv_ge : (1 : ℝ) ≤ (∑ w ∈ outN D v, p w) / (r : ℝ) := (le_div_iff₀ hr_pos).mpr (by linarith)
+      have hcard_eq : ((secondOutN D v).card : ℝ) = (r : ℝ) - 1 := by
+        have h1 : (secondOutN D v).card = r - 1 := (mem_filter.mp hvB).2
+        rw [h1]; rw [Nat.cast_sub (by omega)]; norm_num
+      linarith
+    · by_cases hvW : v ∈ W
+      · have hpv : p v = M := by dsimp only [p]; simp only [hvW, ↓reduceIte]
+        by_cases hvTp : v ∈ Tplus
+        · obtain ⟨s, hsO, hsW⟩ := hW_succ v hvW
+          have hsum_ge : M ≤ ∑ w ∈ outN D v, p w := by
+            have h1 := single_le_sum (f := p) (fun w _ => hp_lo w) hsO
+            dsimp only [p] at h1; simp only [hsW, ↓reduceIte] at h1; exact h1
+          have hdiv_ge : M / (r : ℝ) ≤ (∑ w ∈ outN D v, p w) / (r : ℝ) :=
+            div_le_div_of_nonneg_right hsum_ge hr_pos.le
+          have hM_sub : M - M / (r : ℝ) = 1 := by
+            dsimp only [M]
+            have hrm1_cast : ((r - 1 : ℕ) : ℝ) = (r : ℝ) - 1 := by rw [Nat.cast_sub (by omega)]; norm_num
+            rw [hrm1_cast]
+            have hr1_ne : (r : ℝ) - 1 ≠ 0 := by linarith [hrm1_pos, hrm1_cast]
+            field_simp [hr_pos.ne', hr1_ne]
+          have hge_tp : (r : ℝ) + 1 ≤ ((secondOutN D v).card : ℝ) := by
+            exact_mod_cast (mem_filter.mp hvTp).2
+          linarith
+        · have hallW : outN D v ⊆ W := hW_closed_zero v hvW hvTp
+          have hsum_eq : (∑ w ∈ outN D v, p w) = (r : ℝ) * M := by
+            have h1 : ∀ w ∈ outN D v, p w = M := fun w hw => by dsimp only [p]; simp only [hallW hw, ↓reduceIte]
+            rw [sum_congr rfl h1, sum_const, nsmul_eq_mul, hreg v]
+          have hdiv_eq : (∑ w ∈ outN D v, p w) / (r : ℝ) = M := by
+            rw [hsum_eq, mul_div_cancel_left₀ M hr_pos.ne']
+          have hge_r : (r : ℝ) ≤ ((secondOutN D v).card : ℝ) := by exact_mod_cast hW_ge_r v hvW
+          linarith
+      · have hpv : p v = 0 := by dsimp only [p]; simp only [hvW, ↓reduceIte]
+        have hsum_nn : 0 ≤ (∑ w ∈ outN D v, p w) / (r : ℝ) :=
+          div_nonneg (sum_nonneg fun w _ => hp_lo w) hr_pos.le
+        have hge_r : (r : ℝ) ≤ ((secondOutN D v).card : ℝ) := by
+          have h1 := hmin v
+          have hne : (secondOutN D v).card ≠ r - 1 := fun h => hvB (mem_filter.mpr ⟨mem_univ v, h⟩)
+          exact_mod_cast (by omega : r ≤ (secondOutN D v).card)
+        linarith
+  have hth := thomasse635_of_bounded_potential (by omega : 0 < r) p hp_lo hp_hi hp_ineq
+  have hcoef : M / (r : ℝ) = (1 : ℝ) / ((r - 1 : ℕ) : ℝ) := by
+    dsimp only [M]; field_simp [hr_pos.ne', hrm1_pos.ne']
+  rwa [hcoef] at hth
+
+end WMFMasterAndR6
+
 end
 
 /-! ## Section 6: Axiom Guards -/
@@ -9391,5 +11183,85 @@ info: 'LeanCH.DirectCapstone.ResidualFlow.bwdTriOnly_of_regular_girth_ge_sub_one
 -/
 #guard_msgs in
 #print axioms bwdTriOnly_of_regular_girth_ge_sub_one
+
+/-- info: 'LeanCH.DirectCapstone.ResidualFlow.wmf_of_bounded_potential' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms wmf_of_bounded_potential
+
+/--
+info: 'LeanCH.DirectCapstone.ResidualFlow.targetB_of_bounded_potential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms targetB_of_bounded_potential
+
+/--
+info: 'LeanCH.DirectCapstone.ResidualFlow.wmf1_of_bounded_potential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms wmf1_of_bounded_potential
+
+/--
+info: 'LeanCH.DirectCapstone.ResidualFlow.targetC_of_bounded_potential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms targetC_of_bounded_potential
+
+/--
+info: 'LeanCH.DirectCapstone.ResidualFlow.thomasse635_of_bounded_potential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms thomasse635_of_bounded_potential
+
+/--
+info: 'LeanCH.DirectCapstone.ResidualFlow.literal_CH3_of_bounded_potential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms literal_CH3_of_bounded_potential
+
+/--
+info: 'LeanCH.DirectCapstone.ResidualFlow.wmf1_of_acyclic_outN_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms wmf1_of_acyclic_outN_subset
+
+/--
+info: 'LeanCH.DirectCapstone.ResidualFlow.wmf1_minimal_subset_peeling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms wmf1_minimal_subset_peeling
+
+/-- info: 'LeanCH.DirectCapstone.ResidualFlow.r6_exists_deg_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms r6_exists_deg_le_one
+
+/-- info: 'LeanCH.DirectCapstone.ResidualFlow.r6_min_secondOutN' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms r6_min_secondOutN
+
+/-- info: 'LeanCH.DirectCapstone.ResidualFlow.r6_vbad_independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms r6_vbad_independent
+
+/--
+info: 'LeanCH.DirectCapstone.ResidualFlow.thomasse635_of_nonreg_girth_ge_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms thomasse635_of_nonreg_girth_ge_sub_one
 
 end LeanCH.DirectCapstone.ResidualFlow
