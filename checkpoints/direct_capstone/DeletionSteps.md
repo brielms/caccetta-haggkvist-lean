@@ -98,3 +98,78 @@ The [exact checker](check_deletion_steps.py) ran on Colab.
   order $1\le m<81$ has mean outdegree $(m-1)/2$. AM–GM gives
   $P\ge m(4/3)^m2^{-(m-1)/2}>1$, checked by squaring for each $m$.
   No batch works there.
+
+## How soon the outdegree range can grow
+
+The following obstruction concerns the strategy of preserving (3)
+at every affordable singleton deletion. The examples start with
+$P>1$, so they do not settle the case $P<1$ required in the proof.
+
+Take $C_8(1,2)$, replacing $0\to2$ by $0\to3$. Replace each label by
+256 independent copies. Use $t=1/64$. At any of the first 29 deletions
+the current order $m$ lies between 2019 and 2048. Condition (3) with
+$n=m$ allows outdegree range at most one.
+
+While the range is at most one, let $c$ be the least price. Every
+price is at most $zc$. Each copy of label 3 has at least $768-29$
+predecessors. Since
+$$
+        3(768-29) > (2048+64)z,
+$$
+it fails (1). Let $x_j$ count the copies deleted from class $j$.
+Each class still has representatives. With $x_3=0$, the eight row
+losses are
+$$
+ (x_1, x_2, x_4, x_4+x_5, x_5+x_6, x_6+x_7, x_7+x_0, x_0+x_1).
+$$
+If these belong to $\{L,L+1\}$ with $L$ the least loss, subtract
+the first equation from the last, the third from the fourth, and the
+fifth from the sixth. This gives $x_0,x_5\le1$ and $x_7\le2$.
+Thus $L\le3$, and $x_1,x_2,x_4,x_6\le4$. Already this bounds the
+total by 20. The checker solves the 256 possible systems exactly,
+giving a maximum of **16**. An affordable sequence must therefore
+leave (3) by step 17 if it continues that far.
+
+A batch bypasses this obstruction. With $K>1$ copies per label,
+remove one copy of each of the eight labels. All degrees fall by two
+and the energy ratio is $(1-1/K)z^2/a^8<1$. This can be iterated down
+to the eight-vertex base.
+
+## Families approaching the degree threshold
+
+Here is a general version of the obstruction. Let $A$ be the invertible
+adjacency matrix of a fixed $n$-vertex $r$-out-regular graph with one
+head of indegree $h>n/3$. Use $K$ independent copies per label and
+rates $0<t\le 1$ with $Kt\to\infty$. Fix $0<\alpha<\min(1,h-n/3)$.
+No sequence of $\lfloor\alpha K\rfloor$ affordable singletons can
+preserve (3) through all prefixes for sufficiently large $K$.
+
+Indeed, all labels survive. At a prefix with $s$ deletions the degree
+range $k$ satisfies
+$$
+  3tk\le z^k-1\le \frac{3t+2}{t(nK-s)}=o(1).
+$$
+Hence $k=o(K)$ and the ratio of the greatest and least prices tends
+to one uniformly in the prefix. Each copy of the exceptional head
+retains at least $(h-\alpha)K$ predecessors. Since $1/t=o(K)$,
+(1) precludes deleting any of them. But for the vector $x$ of class
+deletion counts the losses $Ax$ all lie within $o(K)$ of a common
+value. Applying the fixed inverse and $A^{-1}\mathbf1=\mathbf1/r$
+shows that the counts all lie within $o(K)$ of one another. The
+untouched class forces $s=o(K)$, a contradiction at the last prefix.
+
+For every even $r\ge2$, take $n=3r+2$ and switch $0\to r$ to
+$0\to r+1$ in the circulant with steps $1,\ldots,r$. A shortest
+cycle of length at most three could use the special arc only once,
+so its total forward displacement would be at most $3r+1<n$.
+The exceptional head has indegree $r+1$. For a kernel vector,
+subtract consecutive unmodified rows. This yields $x_j=x_{j+r}$
+for every label except $0,1$ modulo $n$. The step-$r$ permutation
+has two parity cycles with one equation omitted on each, so the
+vector is constant on each parity. An unmodified row forces the
+two values to sum to zero. The changed row forces equality.
+
+Thus the obstruction persists as $r/n$ approaches $1/3$ from below.
+For each of these bases a complete transversal is again affordable
+since $z^r\le a^{3r}<a^n$. These arguments are outside Lean. The
+checker verifies the switched circulants through $r=20$.
