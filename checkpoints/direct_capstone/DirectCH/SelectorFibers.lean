@@ -98,7 +98,7 @@ private lemma split_group (sep : Separated D f) (i : V)
   simp [e]
   split_ifs <;> linarith
 
-private lemma light (hf : IsQFree D 3) {S : Finset V} (ne : S.Nonempty)
+theorem light (hf : IsQFree D 3) {S : Finset V} (ne : S.Nonempty)
     (x : V → ℝ) (nn : ∀ k, 0 ≤ x k) :
     ∃ i ∈ S, x i + 2 * (∑ j ∈ S ∩ outN D i, x j) ≤ ∑ j ∈ S, x j := by
   have path (i : V) : (∑ j ∈ S ∩ outN D i, x j) =
