@@ -161,6 +161,85 @@ given orientation. Trying that ordering on the reverse gave another
 11. The remaining input was repaired by the second priority in the
 given orientation. The samples are not necessarily distinct.
 
+## Choosing the order after seeing the weights
+
+The quantifiers matter even for a prescribed numerical priority with
+a few ties. Fix a finite list of actions. An action $a$ consists of
+a pivot $l_a$ and a priority order $p_a$ at each head. The same pivot
+can have multiple actions. The condition
+$$
+            \forall w\ge0\quad\exists a,\quad B_{l_a}(p_a,w)\ge0
+$$
+is `Flexible` in [RankedLaw](DirectCH/RankedLaw.lean).
+`flexible_iff` proves that (1) extends exactly to this setting. Give
+each action a mass $z_a$ with total one, and a separate split of
+at most $z_a$ for each arc entering $l_a$. Add the signed column
+contributions over actions before requiring them to be nonnegative.
+No single ordering has to satisfy all columns by itself.
+
+### A strict separation on a prime graph
+
+Use the outgoing bitmasks, numbered from zero,
+`[12,3077,3592,896,7,1041,2065,272,114,480,200,168]`. This is
+`PRIME12B` in the checker. It is 3-free, completed, prime and
+distinguished from outside on both sides. Both orientations have
+a strictly positive equalizer with common shifted row $1624$ and
+total weight $1716$.
+
+The first priority $R/(bd)$ above allows exactly four distinct
+routing patterns after all possible tie breaks. **Every pattern
+fails alone. Every pair succeeds together.** This holds separately
+in each orientation. Explicit separating prices for the four
+patterns in the given orientation start from
+$$
+ (87,75,130,169,169,18,43,87,130,75,18,43).
+$$
+Independently swap coordinates 5 and 6 and coordinates 10 and 11.
+For each pattern one of these four weights gives $B_l=-1$ at all
+12 vertices. The checker verifies these equalities and integer
+joint certificates for all six pairs. The separation is within
+the class of density orders. The second priority $R/b$ also works
+as a single fixed order. At the forward equalizer itself the best
+balance under the first priority with index tie breaking is $92$.
+
+A second example, `PRIME12A`, has 64 distinct routing patterns
+compatible with density. Exactly 44 pass the all-weights test in
+each orientation. Here choosing the tie break in advance does work
+provided one chooses it well.
+
+### Removing the orders altogether
+
+For a pivot $l$, choose a function $f$ giving one reply $f(k)$ for
+each $k\to l$. Let
+$$
+ C_l(f)=\bigcup_{k\in I_l,\,f(k)\in O_l}
+                  (O_{f(k)}\cap I_k).
+$$
+Each vertex in the union is counted once. By
+[RankedReturns](DirectCH/RankedReturns.lean), for any 3-free graph
+the adaptive test over unrestricted orders is equivalent to
+$$
+ \forall w\ge0\quad\exists l,f,\qquad
+                  2w(O_l)\le w(I_l)+w(C_l(f)).
+ \tag{2}
+$$
+Indeed the maximizing replies for an ordering collect disjoint
+subsets of this union. Conversely, for each covered $j$ select
+one $k$ witnessing its coverage. Put this $k$ first at $j$.
+The square forces $k$ to be a nonneighbor of $f(k)$, so the
+choice is available. This realizes the entire union at that pivot.
+
+`adaptive_iff_return` converts (2) to a distribution on $(l,f)$.
+For every fixed vertex $j$ it must satisfy
+$$
+  2\Pr[l\to j]\le\Pr[j\to l]+\Pr[j\in C_l(f)].
+ \tag{3}
+$$
+This removes both the priority orders and the weights from the
+target. `literal_CH3_of_return_laws` suffices for full CH(3) if one
+can construct such a law in either orientation of every graph in
+the prime reduction above. That universal construction remains open.
+
 ## Combining orders under substitution
 
 This calculation is on paper. Replace every vertex of a 3-free graph

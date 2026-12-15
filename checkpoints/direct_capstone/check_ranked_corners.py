@@ -3,7 +3,7 @@ import argparse
 import json
 from collections import Counter
 from fractions import Fraction
-from itertools import permutations, product
+from itertools import combinations, permutations, product
 from math import lcm
 from random import Random
 
@@ -20,6 +20,8 @@ from check_transport_reversal import CASES
 
 COMPOSITE = [12300, 15365, 15880, 13184, 12295, 13329, 14353, 12560, 12402,
             12768, 12488, 12456, 24576, 49152, 98304, 196608, 135167, 8191]
+PRIME12A = [14, 3076, 3592, 896, 7, 1041, 2065, 784, 114, 352, 200, 168]
+PRIME12B = [12, 3077, 3592, 896, 7, 1041, 2065, 272, 114, 480, 200, 168]
 PRIME22 = [196878, 201732, 258184, 256896, 196675, 198661, 196649, 206608,
            205826, 198704, 197216, 200978, 517312, 214544, 230928, 198544,
            393216, 786432, 1572864, 3145728, 2158591, 131071]
@@ -66,7 +68,8 @@ def columns(a, choices, z, y):
     n = len(a)
     if min(z) < 0 or sum(z) <= 0 or any(t < 0 for t in y):
         return None
-    slack = [sum(z[l]*(int(a[j,l])-2*int(a[l,j])) for l in range(n)) for j in range(n)]
+    assert len(z) == len(choices)
+    slack = [sum(t*(int(a[j,i%n])-2*int(a[i%n,j])) for i,t in enumerate(z)) for j in range(n)]
     source = iter(y)
     for l, row in enumerate(choices):
         for _, opts in row:
@@ -91,9 +94,19 @@ def exact(values):
 
 def classify(a, order):
     """Return a verified certificate or a verified separating weight."""
-    choices = packets(a, order)
+    return joint(a, [order])
+
+
+def joint(a, orders):
+    """Allow the choice of order and pivot to depend on the prices."""
+    assert orders
+    choices = [row for order in orders for row in packets(a,order)]
+    N = len(choices)
     n = len(a)
     m = sum(map(len, choices))
+
+    def tests(w):
+        return [b for i in range(0,N,n) for b in balances(a,choices[i:i+n],w)]
     row, col, val = [], [], []
 
     def put(i, j, x):
@@ -105,13 +118,14 @@ def classify(a, order):
     # Maximize the minimum of minus the pivot balances over probabilities.
     # Each incoming arc has a separate variable for its best reply.
     block = n
-    r = n
-    for l, arcs in enumerate(choices):
+    r = N
+    for h, arcs in enumerate(choices):
+        l = h % n
         for j in range(n):
-            put(l, j, int(a[j,l])-2*int(a[l,j]))
-        put(l, n+m, 1)
+            put(h, j, int(a[j,l])-2*int(a[l,j]))
+        put(h, n+m, 1)
         for _, opts in arcs:
-            put(l, block, 1)
+            put(h, block, 1)
             for _, packet in opts:
                 for j in packet:
                     put(r, j, 1)
@@ -128,25 +142,25 @@ def classify(a, order):
     # On a strict certificate give each pivot room for rounding the
     # splits. Every candidate is subsequently checked over the integers.
     for scale in (10**8, 10**12):
-        y = [max(0, int(t*scale)) for t in dual[n:]]
-        z = [max(0, int(t*scale)+n) for t in dual[:n]]
+        y = [max(0, int(t*scale)) for t in dual[N:]]
+        z = [max(0, int(t*scale)+n) for t in dual[:N]]
         slack = columns(a, choices, z, y)
         if slack is not None and min(slack) >= 0:
             return True, (z, y, slack)
         w = [max(0, int(t*scale)) for t in opt.x[:n]]
-        b = balances(a, choices, w)
+        b = tests(w)
         if sum(w)>0 and max(b)<0:
             return False, (w,b)
     for v in exact(dual):
-        z, y = v[:n], v[n:]
+        z, y = v[:N], v[N:]
         slack = columns(a, choices, z, y)
         if slack is not None and min(slack) >= 0:
             return True, (z, y, slack)
     for w in exact(opt.x[:n]):
-        b = balances(a, choices, w)
+        b = tests(w)
         if min(w) >= 0 and sum(w) > 0 and max(b) < 0:
             return False, (w, b)
-    raise ArithmeticError(f"No exact decision certified at {-opt.fun} for {order}")
+    raise ArithmeticError(f"No exact decision certified at {-opt.fun} for {orders}")
 
 
 def order_by(a, merit):
@@ -328,6 +342,69 @@ def substitution():
     print("additivity on three templates passed")
 
 
+def density_orders(a):
+    """All density ties, identifying orders with identical assignments."""
+    gap, _ = data(a)
+    width = a.T @ gap
+    paths = (a @ a @ a).T
+    degree = a.sum(1)
+
+    def options(j):
+        parents = np.flatnonzero(a[:,j])
+        merit = {k: Fraction(int(paths[j,k]),max(1,int(width[j,k]*degree[k])))
+                 for k in map(int,np.flatnonzero(a[j]))}
+        seen = set()
+        for order in permutations(merit):
+            if any(merit[x]<merit[y] for x,y in zip(order,order[1:])):
+                continue
+            key = tuple(next((k for k in order if gap[i,k]),None) for i in parents)
+            if key not in seen:
+                seen.add(key)
+                yield order
+    return product(*(options(j) for j in range(len(a))))
+
+
+def twelve():
+    for rows in (PRIME12A, PRIME12B):
+        a = matrix(rows)
+        assert not np.trace(a @ a @ a)
+        assert np.all(a+a.T+np.eye(12)+(a@a>0) > 0)
+        assert is_prime(a)
+        for b in (a, a.T):
+            w, c = flat_weights(b,3)
+            assert min(w)>0 and c<sum(w)
+            # Every proper nonsingleton set is split by an exterior row.
+            masks = [sum(1<<int(k) for k in np.flatnonzero(row)) for row in b]
+            for m in range(1, 2**12-1):
+                if m & (m-1):
+                    assert any(0 < (t & m) < m for j,t in enumerate(masks) if not (m >> j)&1)
+            orders = list(density_orders(b))
+            good = sum(classify(b,p)[0] for p in orders)
+            assert (good,len(orders)) == ((44,64) if rows == PRIME12A else (0,4))
+            initial, alternative = list(priorities(b))[:2]
+            assert not classify(b,initial)[0] and classify(b,alternative)[0]
+            assert max(balances(b, packets(b,initial), w)) == sum(w)-c
+            print("density ties", rows[:2], "passes", good, "of", len(orders))
+            if rows == PRIME12B:
+                # Any two distinct routing patterns jointly suffice.
+                for pair in combinations(orders, 2):
+                    assert joint(b,pair)[0]
+                # Small exact counterprices for each single pattern.
+                bad = ([87,75,130,169,169,18,43,87,130,75,18,43] if b is a
+                       else [75,87,169,130,130,18,43,75,169,87,18,43])
+                prices = []
+                for left, right in product((False,True),repeat=2):
+                    price = bad.copy()
+                    if left:
+                        price[5], price[6] = price[6], price[5]
+                    if right:
+                        price[10], price[11] = price[11], price[10]
+                    prices.append(price)
+                for p in orders:
+                    assert any(balances(b, packets(b,p), w) == [-1]*12 for w in prices)
+                print("all six pairs of orders certified")
+
+
 def controls():
     count = Counter()
     for rows in [c[0] for c in CASES]+[NINE,SIXTEEN,EIGHT,GREEDY,PRIME22,COMPOSITE]:
@@ -382,6 +459,7 @@ def main():
                 break
         return
     controls()
+    twelve()
     eight()
     wave()
     substitution()

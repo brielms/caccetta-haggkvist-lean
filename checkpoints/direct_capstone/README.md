@@ -2,7 +2,7 @@
 
 [`DirectCHCapstone.lean`](DirectCHCapstone.lean) imports the [proof modules](DirectCH/) and checks their public results with `#print axioms`.
 
-**[Priority choices on short closed walks](RankedCorners.md).** [RankedLaw](DirectCH/RankedLaw.lean) gives a linear certificate for a single ordering to work for every nonnegative weighting. [RankedSullivan](DirectCH/RankedSullivan.lean) proves a weighted Sullivan inequality and sharp weighted CH at the same vertex from that certificate. Finding orders and certificates on all remaining prime graphs is open.
+**[Priority choices on short closed walks](RankedCorners.md).** [RankedLaw](DirectCH/RankedLaw.lean) gives linear certificates for fixed and adaptive orders. [RankedSullivan](DirectCH/RankedSullivan.lean) proves a weighted Sullivan inequality and sharp weighted CH at the same vertex. [RankedReturns](DirectCH/RankedReturns.lean) reduces the adaptive case to covering vertices by squares with one reply per incoming arc. Constructing a distribution of these replies for every remaining prime graph is open.
 
 **[Graph-specific discounts](GraphDiscounts.md).** [HeadExit](DirectCH/HeadExit.lean) gives a cycle test on any spanning $r$-out-regular subgraph using two rounds of coverage prices. [HeadPrices](DirectCH/HeadPrices.lean) proves that on a minimal shifted failure every vertex retains more than two thirds of its forward weight. Bounding the total cost remains open.
 
