@@ -141,6 +141,56 @@ Thus restricting attention to heads with nonnegative imbalance
 would lose even the adaptive response. This calculation uses
 integer margins and needs no optimization solver.
 
+## How small could the coefficient be for arbitrary weights?
+
+This is a separate stress test. Change the coefficient of $D_j$
+in (1) to a constant $\lambda$ and allow arbitrary positive
+weights. Any positive universal constant for this stronger problem is
+**at least $3/2$**. The example below uses weights that do not
+satisfy the equalizer condition. It does not set a lower bound for
+the narrow CH(3) application.
+
+Take bit rows
+$(1282,268,1696,496,1313,1089,1409,1041,1028,249,2048,522)$.
+Put mass $M\ge 4$ on vertices $0,4,7,10$ and one on the rest.
+The heavy vertices form a transitive tournament. Use the following
+charges and zero elsewhere.
+
+| Ordered gaps | Charge |
+|---|---:|
+| $(1,4),(11,0),(11,4),(11,7)$ | $1-M$ |
+| $(1,7),(5,7),(8,7)$ | $1-2M/3$ |
+| $(0,11),(4,11),(7,11)$ | $1-1/M$ |
+
+To verify the intervals, in row 4 the heavy head 0 reaches only 1.
+In rows 0, 4 and 7, head 10 reaches only 11. These singletons
+force reciprocal rate at least $M$ for the indicated targets.
+In row 7 the two heads 0 and 4 reach respectively $\{1,8\}$ and
+$\{5,8\}$. Each has weight $M$ and head 10 reaches a disjoint
+target. Their joint rate is $3/(2M)$. In row 11 the heads are
+1, 3 and 9. Only 3 and 9 reach heavy gaps. Each of the two reaches
+at least two heavy gaps, and their union contains three. When a
+cheapest group first includes one of them, removing that head or
+both such heads from the group would save at least $M$ per removed
+head. The first such rate is therefore at least $M$. Subsequent rates
+are no smaller.
+
+For the largest possible arc charges write $L_j=\sum_{i\to j}w_i z_{ij}$.
+Here $W=4M+8$, $B=-6M^2+10M-3$ and, in vertex order,
+$$
+\begin{aligned}
+ \lim D/M &= (1,1,-2,-2,-1,-1,-3,-3,1,-3,3,1),\\
+ \lim L/M &= (0,0,-4/3,-2,0,0,-2/3,0,0,-1,3,0).
+\end{aligned}
+$$
+For any $1\le\lambda<3/2$ every limit of
+$(\lambda D_j-L_j+B/W)/M$ is strictly negative. For $0<\lambda<1$
+multiply the charges at $\lambda=1$ by $\lambda$, preserving strict
+failure. With $M=1000$
+and $\lambda=149/100$ even the largest margin
+$B+W(\lambda D_j-L_j)$ is $-153479/25$. The integer and rational
+checks in **concentrated** use the actual coverage rates.
+
 ## Finite checks
 
 [check_head_response.py](check_head_response.py) checks the family

@@ -97,7 +97,33 @@ def switch():
     print('30 * base',B,'30 * margins at old winners',[margin[j] for j in high],flush=True)
 
 
+def concentrated():
+    """Stress the coefficient away from the equalizer locus."""
+    g = matrix([1282,268,1696,496,1313,1089,1409,1041,1028,249,2048,522])
+    e,diag = data(g)
+    assert np.array_equal(e,diag) and np.trace(g@g@g)==0
+    M = 1000
+    w = [M if i in [0,4,7,10] else 1 for i in range(12)]
+    _,s = levels(g,w,w)
+    t = {(1,4):1-M, (11,0):1-M, (11,4):1-M, (11,7):1-M}
+    t.update({(i,7):1-F(2*M,3) for i in [1,5,8]})
+    t.update({(i,11):1-F(1,M) for i in [0,4,7]})
+    assert all(min(0,s[k,i])<=v<=max(0,s[k,i]) for (i,k),v in t.items())
+    B = sum(w[i]*w[k]*v for (i,k),v in t.items())
+    assert B == -6*M*M+10*M-3
+    margin = []
+    for j in range(12):
+        parents = np.flatnonzero(g[:,j])
+        d = sum(w[i] for i in parents)-sum(w[k] for k in np.flatnonzero(g[j]))
+        z = sum(w[i]*min(t.get((i,k),0) for k in np.flatnonzero(e[i]*g[j]))
+                for i in parents)
+        margin.append(B+sum(w)*(F(149,100)*d-z))
+    assert max(margin)==F(-153479,25)
+    print('concentrated',max(margin),flush=True)
+
+
 def main(sample):
+    concentrated()
     switch()
     for r in [2,3,4,5,6,7,8,9,10,11,12,17,23,35,51]:
         family(r)
