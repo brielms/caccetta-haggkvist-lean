@@ -540,6 +540,7 @@ import checkpoints.direct_capstone.DirectCH.TurnPairs
 import checkpoints.direct_capstone.DirectCH.GroupTurns
 import checkpoints.direct_capstone.DirectCH.ReleaseRanks
 import checkpoints.direct_capstone.DirectCH.FocusLiteral
+import checkpoints.direct_capstone.DirectCH.RimLiteral
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -700,6 +701,11 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    lower-tail bound to control every pair of disjoint sets with
    no arcs from the first to the second. At n ≤ 3r, one indegree
    h with 400(h + 1) + 1267r ≥ 600n gives the literal conclusion.
+   `LocalRebates` and `RimCost` bound the total fractional discount
+   required by all cuts. `RimPrices` through `RimLiteral` combine
+   disjoint cycle counts with discounts at successive sizes.
+   At n ≤ 3r a counterexample has k disjoint rims whenever
+   k > 0, b ≥ 16, nk < 2^b and (240(kb)²)² ≤ n.
    `DiagonalRows` through `DiagonalCore` allow the last residual to
    lose its root and bound the cost of restoring prescribed directions.
    `DiagonalPrices` through `DiagonalLiteral` prove literal CH at three
@@ -20662,3 +20668,63 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_one_indegree' depends on axioms: [pr
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_one_indegree
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.CycleDiscount.Fits.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.CycleDiscount.Fits.weighted
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.Graded.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.Graded.threshold
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.Graded.convert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.Graded.convert
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.Graded.dense_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.Graded.dense_cover
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.Graded.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.Graded.tail
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.Graded.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.Graded.many
+
+/--
+info: 'LeanCH.DirectCapstone.Wheel.Graded.fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Wheel.Graded.fractional
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_fractional_shortfalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_fractional_shortfalls
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_fractional_rim_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_fractional_rim_hits
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_rim_packing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_rim_packing_bound

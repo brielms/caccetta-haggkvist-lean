@@ -50,7 +50,7 @@
 
 [WheelPair](DirectCH/WheelPair.lean) proves that any counterexample at three needs **two vertex-disjoint directed cycles**, each inside an outgoing neighborhood. In fact every shortest such cycle has a disjoint partner. [Proof](WheelThree.md#pairwise-intersection-is-enough).
 
-[WheelPack](DirectCH/WheelPack.lean) forces **at least $k$ such disjoint cycles** whenever $nk<2^b$ and $4\,000\,000\,k^8b^4\le n$ for positive integers $k,b$. [Proof and growth rate](WheelPack.md).
+[RimLiteral](DirectCH/RimLiteral.lean) forces **at least $k$ such disjoint cycles** whenever $k>0$, $b\ge16$, $nk<2^b$ and $57\,600\,k^4b^4\le n$. The [fractional discounts and fourth-root bound](RimGrowth.md) improve the [earlier eighth-root bound](WheelPack.md) and give separate CH(3) tests using the actual shortfalls or a fractional cover of the cycles.
 
 **[Sparse sets meeting cycles](RankThree.md).** [RankThree](DirectCH/RankThree.lean) proves the literal bound for $n\le3r$ when a set spanning at most $n^2/165$ arcs meets every directed cycle of length at most 82. An independent set need only meet the cycles of length at most 46.
 

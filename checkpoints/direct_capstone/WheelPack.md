@@ -1,5 +1,8 @@
 # A growing number of disjoint cycles in outgoing neighborhoods
 
+**Update.** The [fourth-root bound](RimGrowth.md) improves the order
+requirement to $57\,600\,k^4b^4\le n$ for $b\ge16$ and $nk<2^b$.
+
 Let $D$ be loopless on $n>0$ vertices, with minimum outdegree at
 least $r>0$ and $n\le 3r$. A rim is a directed cycle contained in
 some outgoing neighborhood. In a packing the vertex sets of the
