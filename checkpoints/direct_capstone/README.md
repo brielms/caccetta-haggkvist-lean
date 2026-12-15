@@ -2,6 +2,8 @@
 
 [`DirectCHCapstone.lean`](DirectCHCapstone.lean) imports the [proof modules](DirectCH/) and checks their public results with `#print axioms`.
 
+**[Induction on deletion count](DeletionSteps.md).** [DeletionExit](DirectCH/DeletionExit.lean) proves that literal CH(3) is equivalent to either a single-vertex inequality or a rule allowing deletion of any nonempty proper set. The price of a surviving row increases with every lost arc. Weighted Seymour gives the next deletion for a bounded range of outdegrees. The general step remains open.
+
 **[Deleting one matching per join](MaskedArcs.md).** [MaskedExit](DirectCH/MaskedExit.lean) reduces CH(3) to the unweighted arc inequality on regular graphs of order $3d+1$ or $3d+2$. Every subset of every incoming or outgoing neighborhood has a weak degree bound, and common successor counts lie in two separated ranges. The restricted arc inequality remains open.
 
 **[Using a step inside a block](Transit.md).** Two routes restore four links on substitutions of the 13-vertex obstruction. [TransitTen](DirectCH/TransitTen.lean) uses the ten-vertex stationary obstruction as the stepping block. [TransitExit](DirectCH/TransitExit.lean) proves that the internal edge test on $C_4[H]$ is exactly the sharp positive-weight degree bound on $H$. Establishing that test on the remaining class is open.

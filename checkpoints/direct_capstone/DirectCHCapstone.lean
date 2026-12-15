@@ -527,6 +527,7 @@ import checkpoints.direct_capstone.DirectCH.MaskedSquare
 import checkpoints.direct_capstone.DirectCH.MaskedPrice
 import checkpoints.direct_capstone.DirectCH.MaskedBands
 import checkpoints.direct_capstone.DirectCH.MaskedExit
+import checkpoints.direct_capstone.DirectCH.DeletionExit
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -720,6 +721,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `MaskedExit` removes one matching per join. The resulting arc
    test needs only regular graphs with two ranges of overlaps and
    a weak degree bound throughout both types of neighborhoods.
+   `DeletionExit` gives two equivalent forms of literal CH at cutoff
+   three by induction on the number of deleted vertices. The rule
+   for a single deletion holds within an explicit outdegree range.
    `ShortArcProduct` through `ShortArcOriented` transfer the coefficient
    to the number of outgoing arcs on digons or triangles in arbitrary
    loopless digraphs. The sharp incidence inequality is equivalent
@@ -19351,3 +19355,87 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_masked_arcs' depends on axioms: [pro
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_masked_arcs
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Peel.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Peel.start
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Peel.reprice' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Peel.reprice
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Peel.charge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Peel.charge_one
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Peel.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Peel.descend
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Peel.One.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Peel.One.step
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Peel.Stuck.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Peel.Stuck.reverse
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Peel.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Peel.dense
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Peel.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Peel.deficit
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Peel.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Peel.spread
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Peel.step_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Peel.step_band
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Peel.step_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Peel.step_regular
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Peel.rule_of_ch' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Peel.rule_of_ch
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_iff_batch_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_iff_batch_deletion
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_iff_deletion_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_iff_deletion_rule
