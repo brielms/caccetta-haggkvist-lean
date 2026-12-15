@@ -119,3 +119,25 @@ by $C_7(1,2)$ and lifting each vector uniformly multiplies this value
 by seven, exceeding even 2. Both graphs have $n>3r$. These examples
 rule out the proposal on the unrestricted domain. They leave the
 CH(3) range open.
+
+## A limit for unequal positive unit loads
+
+A different proposed estimate replaces the drift by the common mass
+$W$ of strictly positive vectors $x,y$ satisfying $Ax=A^\top y=\mathbf1$.
+The estimate is $W\min_j m_j(p)\le W-3$ for every probability $p$.
+It fails on a strongly connected maximal 3-free graph even with
+$x_i+(A^\top x)_i<4/3$ and $y_i+(Ay)_i<4/3$ at every vertex.
+
+Use row masks $(18,132,200,17,32,70,137,24)$ on eight vertices.
+Replace vertex $i$ by $C_{3k_i+1}(1,\ldots,k_i)$, with
+$k=(2,2,2,1,9,7,6,4)$. Join the fibers completely along each original
+arc. Distribute respective masses $(55,34,13,18,67,69,58,13)/327$
+uniformly inside the fibers to obtain $p$. On the resulting 107 vertices
+the exact checker gives
+$$
+ W=\frac{78824101}{24748906},\qquad
+ \min_j m_j(p)=\frac{19}{327},\qquad
+ W\min_j m_j(p)-(W-3)=\frac{60977}{578063733}>0 .
+$$
+The graph has nontrivial modules and $W>3$. This does not refute a bound
+restricted to prime graphs or the minimal case $W\le3$.

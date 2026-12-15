@@ -103,6 +103,41 @@ def two_sets():
     print("No fixed nonempty set. Search nodes", no_fixed_set(m))
 
 
+def unequal_load_counterexample():
+    # C_(3k+1)(1,...,k) fibers, with the same total assigned to each
+    # fiber as in the eight-variable reduced system.
+    rows = [18, 132, 200, 17, 32, 70, 137, 24]
+    sizes = [2, 2, 2, 1, 9, 7, 6, 4]
+    labels = [(i, j) for i, k in enumerate(sizes) for j in range(3*k+1)]
+    n = len(labels)
+    g = np.array([[int(0 < (l-j) % (3*sizes[i]+1) <= sizes[i]) if i == h
+                   else rows[i] >> h & 1 for h, l in labels] for i, j in labels])
+    e = 1 - g - g.T - np.eye(n, dtype=int)
+    assert not (np.diag(g).any() or (g*g.T).any() or ((g @ g)*g.T).any())
+    assert ((g @ g)[e > 0] > 0).all()
+    assert (np.linalg.matrix_power(g.astype(object)+np.eye(n, dtype=object), n) > 0).all()
+
+    def lift(masses):
+        return np.array([Fraction(masses[i]) / (3*sizes[i]+1) for i, _ in labels],
+                        dtype=object)
+
+    x = lift(["13966001/56568928", "5569025/28284464", "19329891/56568928",
+              "1162335/14142232", "2590037/3535558", "75685291/98995624",
+              "649475/2977312", "2619749/4351456"])
+    y = lift(["17973/93041", "430135/1767779", "7051/103987", "213406/651287",
+              "1353062/1767779", "9123774/12374453", "401935/651287", "443837/1903762"])
+    p = lift([55, 34, 13, 18, 67, 69, 58, 13]) / 327
+    assert min(x) > 0 and min(y) > 0 and (g @ x == 1).all() and (g.T @ y == 1).all()
+    assert 3*max(x + g.T @ x) < 4 and 3*max(y + g @ y) < 4
+    assert sum(p) == 1 and min(p) > 0
+    w = sum(x)
+    assert sum(y) == w == Fraction(78824101, 24748906)
+    m = min((e-g.T) @ p)
+    assert m == Fraction(19, 327) and w*m - (w-3) == Fraction(60977, 578063733)
+    print(n, w, m, w*m-(w-3))
+
+
 if __name__ == "__main__":
     two_sets()
     drift_counterexample()
+    unequal_load_counterexample()
