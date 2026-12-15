@@ -5,7 +5,10 @@ Plots cutoff q = ceil(n/r) (x-axis) against minimum outdegree r (y-axis) for
 unconditionally proved Caccetta-Haggkvist regions verified on main (no
 intermediate collar-floor or ball-growth scaffolding wedges):
   - Small degrees: 1 <= r <= 9 (all n; PublicResults.lean)
-  - Cutoff q = 3: r <= 17 (all n <= 3r) and r = 18 through n <= 53 (FlagSOSN6T4_17_50.lean)
+  - Cutoff q = 3 (elementary, cert-free): n <= 47 (all n <= 3r for r <= 15, plus n <= 47 at r = 16;
+    and rounded orders n <= 83 for n = 2 mod 3, n <= 121 for n = 1 mod 3; PublicCH3Through47.lean)
+  - Cutoff q = 3 (Flag-SOS): 17(n - 1) <= 50r (all n <= 3r for r <= 17, and n <= 53 at r = 18;
+    FlagSOSN6T4_17_50.lean)
   - Above the diagonal (q >= r): 100% closed for all r >= 1 (AboveDiagonalAll.lean)
   - First subdiagonal (r = q + 1): 100% closed for all q >= 1 (SubdiagonalAll.lean)
   - Second subdiagonal (r = q + 2): closed for 1 <= q <= 7 and all q >= 65 (UniformSubdiagDelta.lean)
@@ -19,7 +22,7 @@ here = Path(__file__).resolve().parent
 
 MAX_N = 620
 CELL = 1.05
-X0, Y0 = 58, 108
+X0, Y0 = 58, 112
 W = MAX_N * CELL
 H = MAX_N * CELL
 WIDTH = int(X0 + W + 24)
@@ -37,10 +40,11 @@ def cy(r):
 LEGEND = [
     ("Shen (2000): q ≥ 2r − 2", "#3fa9b5", "solid"),
     ("Above diagonal (q ≥ r): 100% closed (AboveDiagonalAll)", "#188256", "solid"),
-    ("First subdiagonal (r = q + 1): 100% closed, all q ≥ 1", "#ff3b7f", "solid"),
-    ("Second subdiagonal (r = q + 2): all q ≥ 65 (+ 1 ≤ q ≤ 7)", "#f59e0b", "solid"),
-    ("Third subdiagonal (r = q + 3): all odd q ≥ 77 (+ 1 ≤ q ≤ 6)", "#65a30d", "dashed"),
-    ("Small degrees (1 ≤ r ≤ 9, all n) & q = 3 (r ≤ 17)", "#397aba", "solid"),
+    ("First subdiag (r = q + 1): 100% closed, all q ≥ 1", "#ff3b7f", "solid"),
+    ("Second subdiag (r = q + 2): all q ≥ 65 (+ 1 ≤ q ≤ 7)", "#f59e0b", "solid"),
+    ("Third subdiag (r = q + 3): odd q ≥ 77 (+ 1 ≤ q ≤ 6)", "#65a30d", "dashed"),
+    ("Small degrees (1 ≤ r ≤ 9) & q = 3 Flag-SOS (r ≤ 17)", "#397aba", "solid"),
+    ("Elementary q = 3 (cert-free): n ≤ 47 (r ≤ 15; 83, 121)", "#7c3aed", "solid"),
     ("Open cells (q < r, not yet closed in Lean)", None, "open"),
 ]
 
@@ -79,7 +83,7 @@ for idx, (label, fill, kind) in enumerate(LEGEND):
                    f'stroke="{fill}" stroke-width="2.4" stroke-dasharray="3.5,1.5"/>')
     else:
         out.append(f'<rect x="{lx}" y="{ly - 9.2}" width="11" height="11" rx="2" class="ob"/>')
-    out.append(f'<text class="t" x="{lx + 16}" y="{ly}">{escape(label)}</text>')
+    out.append(f'<text class="t" x="{lx + 16}" y="{ly}" font-size="10.5">{escape(label)}</text>')
 
 # Main canvas background (open region — strictly unproved cells!)
 out.append(f'<rect x="{X0}" y="{Y0}" width="{W:.1f}" height="{H:.1f}" class="open"/>')
@@ -100,8 +104,9 @@ out.append(f'<polygon points="{pts_shen}" fill="#3fa9b5"/>')
 # 3. Small degrees 1 <= r <= 9 (full horizontal band across all q)
 out.append(f'<rect x="{cx(1):.1f}" y="{cy(9):.1f}" width="{W:.1f}" height="{9 * CELL:.1f}" fill="#397aba"/>')
 
-# 4. q = 3 vertical bar for r = 1..17
-out.append(f'<rect x="{cx(3):.1f}" y="{cy(17):.1f}" width="{CELL + 1.1:.1f}" height="{17 * CELL:.1f}" fill="#397aba"/>')
+# 4. q = 3 vertical bar: r = 10..15 elementary cert-free (n <= 47), r = 16..17 Flag-SOS
+out.append(f'<rect x="{cx(3):.1f}" y="{cy(15):.1f}" width="{CELL + 1.1:.1f}" height="{6 * CELL:.1f}" fill="#7c3aed"/>')
+out.append(f'<rect x="{cx(3):.1f}" y="{cy(17):.1f}" width="{CELL + 1.1:.1f}" height="{2 * CELL:.1f}" fill="#397aba"/>')
 
 # 5. First subdiagonal r = q + 1 (100% closed, ALL q >= 1)
 out.append(
@@ -111,7 +116,6 @@ out.append(
 )
 
 # 6. Second subdiagonal r = q + 2 (closed for ALL q >= 65 via UniformSubdiagDelta.chdegAt_subdiag2_ge_65)
-# Drawn with a slight visual offset above r = q + 1 so all three parallel subdiagonals stay distinct.
 out.append(
     f'<line x1="{cx(65)+CELL/2 - 1.6:.1f}" y1="{cy(67)+CELL/2 - 1.6:.1f}" '
     f'x2="{cx(MAX_N - 2)+CELL/2 - 1.6:.1f}" y2="{cy(MAX_N)+CELL/2 - 1.6:.1f}" '
@@ -152,7 +156,7 @@ out.append(f'<line x1="{cx(424):.1f}" y1="{cy(549):.1f}" x2="{cx(535):.1f}" y2="
 out.append(f'<text class="s3t" x="{cx(396):.1f}" y="{cy(524):.1f}" font-size="10.5" font-weight="700" text-anchor="end">'
            'r = q + 3 (closed, all odd q ≥ 77)</text>')
 out.append(f'<line x1="{cx(400):.1f}" y1="{cy(521):.1f}" x2="{cx(505):.1f}" y2="{cy(511):.1f}" stroke="#65a30d" stroke-width="1.2"/>')
-out.append(f'<text class="t" x="{cx(265):.1f}" y="{cy(435):.1f}" font-size="12" font-weight="600" text-anchor="middle">'
+out.append(f'<text class="t" x="{cx(305):.1f}" y="{cy(430):.1f}" font-size="12" font-weight="600" text-anchor="middle">'
            'Open (q &lt; r)</text>')
 
 # Main border
@@ -168,13 +172,13 @@ out.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" 
 
 # Compact zoom inset card in top-left open region
 IX, IY = X0 + 12, Y0 + 12
-ZCELL = 5.6
+ZCELL = 5.8
 ZW = ZMAX * ZCELL
 ZH = ZMAX * ZCELL
 ZX0 = IX + 28
 ZY0 = IY + 24
-IW = int(28 + ZW + 14)
-IH = int(24 + ZH + 32)
+IW = int(28 + ZW + 22)
+IH = int(24 + ZH + 46)
 
 out.append(f'<line x1="{bx:.1f}" y1="{by:.1f}" x2="{IX + 8:.1f}" y2="{IY + IH:.1f}" class="ax" stroke-dasharray="3,3"/>')
 out.append(f'<line x1="{bx + bw:.1f}" y1="{by:.1f}" x2="{IX + IW - 8:.1f}" y2="{IY + IH:.1f}" class="ax" stroke-dasharray="3,3"/>')
@@ -187,7 +191,11 @@ out.append(f'<rect x="{ZX0:.1f}" y="{ZY0:.1f}" width="{ZW:.1f}" height="{ZH:.1f}
 for r in range(1, ZMAX + 1):
     for q in range(1, ZMAX + 1):
         fill = None
-        if r <= 9 or (q == 3 and r <= 17):
+        if r <= 9:
+            fill = "#397aba"
+        elif q == 3 and r <= 15:
+            fill = "#7c3aed"
+        elif q == 3 and r <= 17:
             fill = "#397aba"
         elif q >= 2 * r - 2:
             fill = "#3fa9b5"
@@ -212,12 +220,14 @@ for v in [1, 5, 10, 15, 20, 25, 30]:
     out.append(f'<text class="t" x="{ZX0 - 4:.1f}" y="{y + 2.8:.1f}" text-anchor="end" font-size="8.8">{v}</text>')
 
 out.append(f'<rect x="{ZX0:.1f}" y="{ZY0:.1f}" width="{ZW:.1f}" height="{ZH:.1f}" fill="none" class="ax"/>')
-out.append(f'<text class="t" x="{IX + IW / 2:.1f}" y="{IY + IH - 6:.1f}" text-anchor="middle" font-size="8.8">'
-           'q = 3, r = 18: n ≤ 53 proved (n = 54 open)</text>')
+out.append(f'<text class="t" x="{IX + IW / 2:.1f}" y="{IY + IH - 18.5:.1f}" text-anchor="middle" font-size="8.4">'
+           'q = 3: r ≤ 15 (n ≤ 47) elem. · r ≤ 17 Flag-SOS</text>')
+out.append(f'<text class="t" x="{IX + IW / 2:.1f}" y="{IY + IH - 6.5:.1f}" text-anchor="middle" font-size="8.4">'
+           'r = 18: n ≤ 53 (n = 54 open); elem. mod 3: 83, 121</text>')
 
 # Axis titles
 out.append(f'<text class="t" x="{X0 + W / 2:.1f}" y="{Y0 + H + 38:.1f}" text-anchor="middle" font-weight="600">'
-           'cutoff q = ⌈n / r⌉  (proved CH regions only: q ≥ r &amp; r = q + 1: 100%; r = q + 2: q ≥ 65; r = q + 3: odd q ≥ 77)</text>')
+           'cutoff q = ⌈n / r⌉  (proved regions: q ≥ r &amp; r = q + 1: 100%; r = q + 2: q ≥ 65; r = q + 3: odd q ≥ 77; q = 3: n ≤ 47 elem.)</text>')
 out.append(f'<text class="t" x="16" y="{Y0 + H / 2:.1f}" text-anchor="middle" '
            f'transform="rotate(-90 16 {Y0 + H / 2:.1f})" font-weight="600">degree r</text>')
 out.append('</svg>')

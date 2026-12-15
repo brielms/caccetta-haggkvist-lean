@@ -15,7 +15,8 @@ Every theorem below is formally verified in Lean 4 with **zero `sorry`**, **zero
 | **Second subdiagonal** | Closed unconditionally for every `q ≥ 65` (`r = q + 2`, odd & even, zero lookup tables, `chdegAt_subdiag2_ge_65`; plus `1 ≤ q ≤ 7`; finite gap `8 ≤ q ≤ 64`) | [`UniformSubdiagDelta.lean`](checkpoints/subdiagonal/UniformSubdiagDelta.lean) · [`SubdiagonalAll.lean`](checkpoints/subdiagonal/SubdiagonalAll.lean) |
 | **Third subdiagonal (odd `q`)** | Closed unconditionally for every odd `q ≥ 77` (`r = q + 3`, zero lookup tables, zero `TightPair`, `chdegAt_subdiag3_odd_ge_77`; plus `1 ≤ q ≤ 6`) | [`TiltedBallWalkQ3Odd.lean`](checkpoints/subdiagonal/TiltedBallWalkQ3Odd.lean) · [`SubdiagonalAll.lean`](checkpoints/subdiagonal/SubdiagonalAll.lean) |
 | **Small degrees** | All orders `n ≥ 1` for `1 ≤ r ≤ 9` | [`PublicResults.lean`](checkpoints/shen_extension/PublicResults.lean) |
-| **Cutoff `q = 3` finite orders** | `17(n − 1) ≤ 50r` (all `n ≤ 3r` for `r ≤ 17`, and `n ≤ 53` at `r = 18`; `n = 54` open) | [`FlagSOSN6T4_17_50.lean`](checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean) |
+| **Cutoff `q = 3` (elementary, cert-free)** | All `n ≤ 47` (`n ≤ 3r`, `literal_CH3_through_47`), plus `n ≤ 83` (`n ≡ 2 mod 3`) and `n ≤ 121` (`n ≡ 1 mod 3`, `literal_CH3_of_rounded_orders`); zero certificates or lookup tables | [`PublicCH3Through47.lean`](checkpoints/ch3_through_47/PublicCH3Through47.lean) · [note](checkpoints/ch3_through_47/README.md) |
+| **Cutoff `q = 3` (Flag-SOS)** | `17(n − 1) ≤ 50r` (all `n ≤ 3r` for `r ≤ 17`, and `n ≤ 53` at `r = 18`; `n = 54` open) | [`FlagSOSN6T4_17_50.lean`](checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean) |
 | **All-`q` weighted growth** | `1 + R(2m + 1) δ⁺ ≤ n` with `R(2m + 1) = 2^(1/m) / (2^(1/m) − 1)`, `m = ⌊q / 2⌋ ≥ 1` | [`AllQGrowth.lean`](checkpoints/fisher_ssnc/AllQGrowth.lean) · [`OutdegreeGrowth.lean`](checkpoints/fisher_ssnc/OutdegreeGrowth.lean) |
 | **Extremizer-class closure** | All `(q, r)` on digraphs with modular terminal cyclic clusters and twin-closed walk-sink out-forks | [`ClusterNonModularity.lean`](checkpoints/graph_classes_20261130/ClusterNonModularity.lean) |
 | **Full conjecture status** | [Capstone](checkpoints/shen_extension/Capstone.lean) replay leaves [16 open Lean contexts](evidence/README.md) | [`evidence/README.md`](evidence/README.md) |
@@ -39,6 +40,7 @@ Intermediate ball-growth floors and general frameworks verified in Lean (prerequ
 |---|---|---|---|---|
 | `q = 3` | `(17 / 50)(1 − 1 / n)` (`r ≥ 1`) | `50 / 17 + 1 / r` | `1 / 3` | [`FlagSOSN6T4_17_50.lean`](checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean) |
 | `q = 3` | `171 / 500 = 0.342` (5-vertex, all `n`) | `2.92398` | `1 / 3` | [`FiveBound.lean`](checkpoints/fisher_ssnc/FiveBound.lean) |
+| `q = 3` | `(171351 / 500000)(1 − 1 / n) = 0.342702(1 − 1 / n)` (elementary, cert-free) | `500000 / 171351 + 1 / r` | `1 / 3` | [`PublicCH3Through47.lean`](checkpoints/ch3_through_47/PublicCH3Through47.lean) |
 | `q = 4` | `21 / 80 = 0.26250` | `3.8095` | `0.25000` | [`PublicDistFlagN4.lean`](checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean) |
 | `q = 5` | `43 / 200 = 0.21500` | `4.6512` | `0.20000` | [`PublicDistFlagUniv.lean`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean) |
 | `q = 6` | `9 / 50 = 0.18000` | `5.5556` | `0.16667` | [`PublicDistFlagUniv.lean`](checkpoints/dist_flag_univ_20261203/PublicDistFlagUniv.lean) |
@@ -49,7 +51,7 @@ Intermediate ball-growth floors and general frameworks verified in Lean (prerequ
 
 ## Coverage maps
 
-![Caccetta–Häggkvist Lean 4 proved regions across (q, r): above diagonal and first subdiagonal 100% closed, second subdiagonal q ≥ 65 closed, third subdiagonal odd q ≥ 77 closed, small degrees 1 ≤ r ≤ 9, and q = 3 through r ≤ 17](docs/frontier-q-r.svg)
+![Caccetta–Häggkvist Lean 4 proved regions across (q, r): above diagonal and first subdiagonal 100% closed, second subdiagonal q ≥ 65 closed, third subdiagonal odd q ≥ 77 closed, small degrees 1 ≤ r ≤ 9, and q = 3 elementary n ≤ 47 (r ≤ 15; mod 3: 83, 121) + Flag-SOS r ≤ 17 (n ≤ 53)](docs/frontier-q-r.svg)
 
 ![Who closes each order n, by cutoff q = ⌈n/r⌉ and degree r (r = 1..12)](docs/coverage-q-r.svg)
 
@@ -62,6 +64,7 @@ Certified by [`CoverageMap.lean`](docs/CoverageMap.lean) ([interactive map](docs
 <details>
 <summary><strong>Module index (subdiagonal, weighted laws, digraph classes, notes)</strong></summary>
 
+- **Elementary `CH(3)` through order 47:** [`PublicCH3Through47.lean`](checkpoints/ch3_through_47/PublicCH3Through47.lean), [`RowOrders.lean`](checkpoints/ch3_through_47/RowOrders.lean), [`IntegralRows.lean`](checkpoints/ch3_through_47/IntegralRows.lean), [`PathDegree.lean`](checkpoints/ch3_through_47/PathDegree.lean) ([note](checkpoints/ch3_through_47/README.md)).
 - **Above-diagonal & strip extensions:** [`AboveDiagonalAll.lean`](checkpoints/above_diagonal/AboveDiagonalAll.lean), [`PublicResults.lean`](checkpoints/shen_extension/PublicResults.lean).
 - **Subdiagonal engine & sparse deletion:** [`SubdiagonalAll.lean`](checkpoints/subdiagonal/SubdiagonalAll.lean), [`GeneralSubdiagAll.lean`](checkpoints/subdiagonal/GeneralSubdiagAll.lean), [`UniformSubdiagDelta.lean`](checkpoints/subdiagonal/UniformSubdiagDelta.lean), [`Subdiag3Struct.lean`](checkpoints/subdiagonal/Subdiag3Struct.lean), [`TiltedBallWalkQ3Odd.lean`](checkpoints/subdiagonal/TiltedBallWalkQ3Odd.lean), [`TiltedBallWalkDelta.lean`](checkpoints/subdiagonal/TiltedBallWalkDelta.lean), [`ParabolaCollarRelV.lean`](checkpoints/subdiagonal/ParabolaCollarRelV.lean), [`BallQuadratic.lean`](checkpoints/subdiagonal/BallQuadratic.lean), [`BallQuadraticBridge.lean`](checkpoints/subdiagonal/BallQuadraticBridge.lean), [`Order.lean`](checkpoints/subdiagonal/Order.lean), [`FanRing.lean`](checkpoints/subdiagonal/FanRing.lean), [`FanRingOne.lean`](checkpoints/subdiagonal/FanRingOne.lean), [`ExteriorExcursion.lean`](checkpoints/subdiagonal/ExteriorExcursion.lean), [`CycleSpliceDescent.lean`](checkpoints/subdiagonal/CycleSpliceDescent.lean).
 - **Weighted neighborhood laws & certificates:** [`checkpoints/fisher_ssnc/README.md`](checkpoints/fisher_ssnc/README.md), [`FiveResults.md`](checkpoints/fisher_ssnc/FiveResults.md), [`CdfResults.md`](checkpoints/fisher_ssnc/CdfResults.md), [`Pivot.md`](checkpoints/fisher_ssnc/Pivot.md), [`ReductionResults.md`](checkpoints/fisher_ssnc/ReductionResults.md).
@@ -79,6 +82,7 @@ lake exe cache get
 bash checkpoints/shen_extension/check_capstone.sh --build-only
 lake env lean checkpoints/above_diagonal/AboveDiagonalAll.lean
 lake env lean checkpoints/subdiagonal/SubdiagonalAll.lean
+lake env lean checkpoints/ch3_through_47/PublicCH3Through47.lean
 lake env lean checkpoints/flag_sos_20261202/FlagSOSN6T4_17_50.lean
 lake env lean checkpoints/fisher_ssnc/FiveBound.lean
 lake env lean checkpoints/dist_flag_n4_20261203/PublicDistFlagN4.lean

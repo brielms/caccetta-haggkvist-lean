@@ -6,6 +6,7 @@ coverage.html; writes coverage-q-r.svg. Static SVG, so it renders in a GitHub RE
 """
 import contextlib, io, json, re
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 here = Path(__file__).resolve().parent
 ns = {"__file__": str(here / "attribution_grids.py"), "__name__": "attribution_grids"}
@@ -45,7 +46,11 @@ def closed_on_main(n, r):
     q = -(-n // r)
     if q >= r or r == q + 1:
         return True
-    if r == q + 2 and (q <= 7 or q >= 395):
+    if r == q + 2 and (q <= 7 or q >= 65):
+        return True
+    if r == q + 3 and (q <= 6 or (q >= 77 and q % 2 == 1)):
+        return True
+    if q == 3 and (n <= 47 or (n % 3 == 2 and n <= 83) or (n % 3 == 1 and n <= 121)):
         return True
     if q == 3 and 17 * (n - 1) <= 50 * r:
         return True
@@ -67,6 +72,8 @@ def effective_source(n, r):
     if sid == "none" and closed_on_main(n, r):
         return "cap"
     return sid
+
+
 X0, Y0, W, H = 46, 78, (36 if R <= 12 else 32), (30 if R <= 12 else 28)
 width, height = X0 + Q * W + 16, Y0 + R * H + 58
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
@@ -83,6 +90,9 @@ for k, (label, fill) in SRC.items():
     box = f'<rect x="{x}" y="{y - 10}" width="11" height="11" rx="2" ' + (f'fill="{fill}"/>' if fill else 'class="o"/>')
     out.append(box + f'<text class="t" x="{x + 16}" y="{y}">{label}</text>')
     x += wlab
+out.append(f'<text class="t" x="{X0}" y="60" font-size="10.2">'
+           'Lean 4 overlay: r ≤ 9 · q ≥ r &amp; r = q + 1 (100%) · r = q + 2 (q ≥ 65) · '
+           'r = q + 3 (odd q ≥ 77) · q = 3 elem. n ≤ 47 &amp; Flag-SOS r ≤ 17</text>')
 for r in range(1, R + 1):
     yy = Y0 + (R - r) * H
     out.append(f'<text class="t" x="{X0 - 8}" y="{yy + H / 2 + 4}" text-anchor="end">{r}</text>')
@@ -106,6 +116,8 @@ out.append(f'<text class="t" x="{X0 + Q * W / 2}" y="{Y0 + R * H + 36}" text-anc
            'cutoff q = ⌈n/r⌉ · each square holds the r orders n = (q − 1)r + 1 … qr, left to right</text>')
 out.append(f'<text class="t" x="14" y="{Y0 + R * H / 2}" text-anchor="middle" transform="rotate(-90 14 {Y0 + R * H / 2})">degree r</text>')
 out.append('</svg>')
-(here / "coverage-q-r.svg").write_text("\n".join(out), encoding="utf-8", newline="\n")
+svg_text = "\n".join(out) + "\n"
+ET.fromstring(svg_text)
+(here / "coverage-q-r.svg").write_text(svg_text, encoding="utf-8", newline="\n")
 opn = sum(1 for r in range(1, R + 1) for n in range(1, len(data[r - 1]) + 1) if effective_source(n, r) == "none")
-print("wrote coverage-q-r.svg", width, height, "open cells in data:", opn)
+print("wrote & validated coverage-q-r.svg", width, height, "open cells in data:", opn)
