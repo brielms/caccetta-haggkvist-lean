@@ -544,6 +544,7 @@ import checkpoints.direct_capstone.DirectCH.RimLiteral
 import checkpoints.direct_capstone.DirectCH.RimSquare
 import checkpoints.direct_capstone.DirectCH.GapTarget
 import checkpoints.direct_capstone.DirectCH.GapMatching
+import checkpoints.direct_capstone.DirectCH.GapRepair
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -722,6 +723,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    smaller side. One unmatched vertex per row suffices for CH at
    n ≤ 3r, with maximum indegree ≤ r + 13 required only at n = 3r
    on the selected spanning r-out-regular graph.
+   `GapRoute` and `GapRepair` allow an arbitrary second routing and
+   charge only the negative opposite products. The remaining price
+   and routing constraints are linear once the first rates are fixed.
    `DiagonalRows` through `DiagonalCore` allow the last residual to
    lose its root and bound the cost of restoring prescribed directions.
    `DiagonalPrices` through `DiagonalLiteral` prove literal CH at three
@@ -20954,3 +20958,51 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_one_unmatched' depends on axioms: [p
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_one_unmatched
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.canonical
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.Route.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.Route.test
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.Route.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.Route.pair
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.Route.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.Route.bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.Repairs.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.Repairs.small
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.no_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.no_repair
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_gap_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_gap_repair
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_mass_routing' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_mass_routing

@@ -70,7 +70,7 @@ def bounds(rows, w):
     return cap, K
 
 
-def linear_program(rows, G, W, cap, K):
+def linear_program(rows, G, W, cap, K, unit=False):
     n = len(G)
     A, b = [], []
     for i, (_, z, cuts, g) in enumerate(rows):
@@ -87,7 +87,8 @@ def linear_program(rows, G, W, cap, K):
             A.append(v)
             b.append(f/W)
     cost = [-x/W for x in G]+[float(cap[g]*q/W) for q,_,_,g in rows]+[k/W**2 for k in K]
-    sol = linprog(cost,A,b,bounds=(0,None),options={'dual_feasibility_tolerance':1e-9})
+    eq = (np.r_[np.ones(n),np.zeros(len(rows)+2)][None,:],[1.]) if unit else (None,None)
+    sol = linprog(cost,A,b,*eq,bounds=(0,None),options={'dual_feasibility_tolerance':1e-9})
     assert sol.success, sol.message
     return sol
 

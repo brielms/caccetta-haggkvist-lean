@@ -1,5 +1,9 @@
 # Signed reserves and total shortfalls at cutoff three
 
+[Mass-preserving routing](MassPrices.md) retains the individual
+opposite losses in a linear program, including when the aggregate
+penalties below are too large.
+
 **Theorem.** Let $G$ be a loopless digraph on $0<n\le3r$ vertices
 with minimum outdegree at least $r>0$. Assume that every nonempty
 subset $S$ of an outgoing neighborhood contains a vertex with at
