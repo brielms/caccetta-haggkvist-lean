@@ -551,6 +551,7 @@ import checkpoints.direct_capstone.DirectCH.GapMoment
 import checkpoints.direct_capstone.DirectCH.HingeCover
 import checkpoints.direct_capstone.DirectCH.HingeTilt
 import checkpoints.direct_capstone.DirectCH.ArcChoice
+import checkpoints.direct_capstone.DirectCH.PeriodFin
 import checkpoints.direct_capstone.DirectCH.GapColumnBound
 import checkpoints.direct_capstone.DirectCH.GapRecursion
 import checkpoints.direct_capstone.DirectCH.GapFractionalPlay
@@ -758,6 +759,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `peak_compare` improves every price choice by retaining credits
    below zero. `peak_floor` uses a single Hall transfer per row.
    `literal_CH3_of_signed_peaks` leaves a comparison without prices.
+   `PeriodFour` through `PeriodFin` refute the universal stationary
+   Target C at order `3*r+4`. These strong regular examples exclude
+   every choice of stationary law. The literal cutoff is unaffected.
    `GapPotential` through `GapRecursion` let the retained vertices
    depend on the row prices. Each retained vertex may omit up to
    47 successors. Larger omissions can be handled recursively.
@@ -21586,6 +21590,96 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_signed_peaks' depends on axioms: [pr
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_signed_peaks
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.free
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.second_bound
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.order
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.regular
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.weight_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.weight_in
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.local_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.local_upper
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.stationary
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.shortfall
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.not_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.not_target
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.no_flows' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.no_flows
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.strong
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.unique
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.stationary_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.stationary_fails
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.counterexample
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.not_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.not_universal
 
 /--
 info: 'LeanCH.DirectCapstone.GapPotential.drift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

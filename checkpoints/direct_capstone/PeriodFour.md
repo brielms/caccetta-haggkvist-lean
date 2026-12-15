@@ -14,6 +14,22 @@ CH(3), since the order is above $3r$. The graphs have modules and are
 not maximal. They do not refute restricted tests for prime maximal
 first failures.
 
+### Lean proof
+
+* [PeriodFour](DirectCH/PeriodFour.lean) proves 3-freeness and
+  bounds the first two layers by the twice-widened cyclic intervals.
+* [PeriodSum](DirectCH/PeriodSum.lean) and
+  [PeriodCounts](DirectCH/PeriodCounts.lean) sum the four types and
+  prove regularity, the order, and the upper bound in the last
+  column of the table below. An upper bound suffices for refutation.
+* [PeriodTarget](DirectCH/PeriodTarget.lean) checks the stationary
+  equations and proves the strict shortfall and four exclusions.
+* [PeriodStrong](DirectCH/PeriodStrong.lean) proves strong connectivity
+  and derives uniqueness from the exact Poisson theorem.
+  [PeriodFin](DirectCH/PeriodFin.lean) transports to the literal
+  `Fin n` vertex types. `PeriodFour.not_universal` is the negation
+  of the premise of the original bridge, using `n = 196`.
+
 ## Construction
 
 Use the directed interval circulant on $12t+4$ slots with steps
