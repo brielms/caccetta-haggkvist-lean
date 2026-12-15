@@ -26,6 +26,11 @@ theorem gain {b : ℝ} (hi : b ≤ 343 / 1000) (root : cubic b = 0) :
   unfold cubic at root neg
   linarith only [neg, root, mul_nonneg ge pos.le]
 
+/-- The new gap from the cubic root is more than 0.00000289. -/
+theorem gain_cap {b : ℝ} (hi : b ≤ 343 / 1000) (root : cubic b = 0) :
+    342699 / 1000000 + 289 / 100000000 < b := by
+  linarith only [gain hi root]
+
 theorem order_bound : OrderBound goal := by
   intro U _ _ _ E _ r hf deg
   by_contra! bad
@@ -48,13 +53,13 @@ theorem order_bound : OrderBound goal := by
     linarith only [h,beta_pos]
   exact (le_div_iff₀ np).mpr bad.le
 
-theorem degree : Bound (34270185 / 100000000) := drop_root order_bound
+theorem degree_cap : Bound (342699 / 1000000) := drop_root order_bound
 
-theorem weighted [Nonempty V] (hf : IsQFree D 3) (nn : ∀ i, 0 ≤ w i) :
-    ∃ i, (∑ j ∈ outN D i, w j) ≤ 34270185 / 100000000 * ((∑ j, w j) - w i) := by
-  let c : ℝ := 34270185 / 100000000
+theorem weighted_cap [Nonempty V] (hf : IsQFree D 3) (nn : ∀ i, 0 ≤ w i) :
+    ∃ i, (∑ j ∈ outN D i, w j) ≤ 342699 / 1000000 * ((∑ j, w j) - w i) := by
+  let c : ℝ := 342699 / 1000000
   have hc : 0 ≤ c := by norm_num [c]
-  have bound : Bound c := degree
+  have bound : Bound c := degree_cap
   let W := ∑ j, w j
   rcases (show 0 ≤ W from sum_nonneg fun j _ => nn j).eq_or_lt with e | p
   · obtain ⟨i⟩ := ‹Nonempty V›
@@ -69,16 +74,27 @@ theorem weighted [Nonempty V] (hf : IsQFree D 3) (nn : ∀ i, 0 ≤ w i) :
   rw [← div_le_div_iff_of_pos_right p, mul_div_assoc, sub_div, div_self p.ne']
   exact row
 
+/-- Preserve the former constants for clients of the earlier bound. -/
+theorem degree : Bound (34270185 / 100000000) := by
+  intro U _ _ _ E _ r hf deg
+  have n : (1 : ℝ) ≤ Fintype.card U := by exact_mod_cast Fintype.card_pos (α := U)
+  linarith only [n,degree_cap U E r hf deg]
+
+theorem weighted [Nonempty V] (hf : IsQFree D 3) (nn : ∀ i, 0 ≤ w i) :
+    ∃ i, (∑ j ∈ outN D i, w j) ≤ 34270185 / 100000000 * ((∑ j, w j) - w i) := by
+  obtain ⟨i,h⟩ := weighted_cap hf nn
+  exact ⟨i,by linarith only [h,single_le_sum (s := univ) (f := w) (fun j _ => nn j) (mem_univ i)]⟩
+
 end
 end LeanCH.DirectCapstone.PathPrune.Duplex
 
 namespace LeanCH.DirectCapstone
 
 /-- The bound applies at all orders with no indegree condition. -/
-theorem literal_CH3_of_duplex {G : CH.Digraph} {n r : ℕ}
+theorem literal_CH3_of_duplex_cap {G : CH.Digraph} {n r : ℕ}
     (hn : 0 < n) (hr : 0 < r) (hloop : CH.Loopless G n)
     (hmin : CH.MinOutdegreeAtLeast G n r)
-    (dense : 34270185 * (n - 1) < 100000000 * r) :
+    (dense : 342699 * (n - 1) < 1000000 * r) :
     CH.HasDirectedCycleAtMost G n (CH.ceilDiv n r) := by
   by_cases le : n ≤ 2 * r
   · exact ch_q_le_two hn hr hloop hmin le
@@ -87,11 +103,18 @@ theorem literal_CH3_of_duplex {G : CH.Digraph} {n r : ℕ}
   by_contra bad
   have free : IsQFree (chAdj G n) 3 :=
     fun k hk h => ch_noCycle_to_isQFree hloop bad k hk (h.trans hq)
-  have u := PathPrune.Duplex.degree (Fin n) (chAdj G n) r free (ch_minOutdeg_to_finset_card hmin)
+  have u := PathPrune.Duplex.degree_cap (Fin n) (chAdj G n) r free (ch_minOutdeg_to_finset_card hmin)
   rw [Fintype.card_fin] at u
-  have a : 34270185 * ((n : ℝ) - 1) < 100000000 * r := by
-    have h : 34270185 * ((n - 1 : ℕ) : ℝ) < 100000000 * r := by exact_mod_cast dense
+  have a : 342699 * ((n : ℝ) - 1) < 1000000 * r := by
+    have h : 342699 * ((n - 1 : ℕ) : ℝ) < 1000000 * r := by exact_mod_cast dense
     rwa [Nat.cast_sub hn, Nat.cast_one] at h
   linarith only [a,u]
+
+theorem literal_CH3_of_duplex {G : CH.Digraph} {n r : ℕ}
+    (hn : 0 < n) (hr : 0 < r) (hloop : CH.Loopless G n)
+    (hmin : CH.MinOutdegreeAtLeast G n r)
+    (dense : 34270185 * (n - 1) < 100000000 * r) :
+    CH.HasDirectedCycleAtMost G n (CH.ceilDiv n r) := by
+  exact literal_CH3_of_duplex_cap hn hr hloop hmin (by omega)
 
 end LeanCH.DirectCapstone

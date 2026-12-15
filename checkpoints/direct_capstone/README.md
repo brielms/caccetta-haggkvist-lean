@@ -34,7 +34,7 @@
 
 **[Square diagonals at cutoff three](DiagonalRepair.md).** [DiagonalLiteral](DirectCH/DiagonalLiteral.lean) proves the literal bound at $n\le3r$ if a single set of size at most $n/\sqrt8$ meets both diagonals of each directed square. A fractional cover of cost at most $207n/614$ also suffices. [DiagonalCore](DirectCH/DiagonalCore.lean) gives a separate three-fold Seymour test using balls in subgraphs, via a version of multi-residual BCCT that needs one fewer layer in the extension.
 
-**[Explicit degree bound at cutoff three](DuplexDegree.md).** [DuplexDegree](DirectCH/DuplexDegree.lean) proves the literal cycle bound whenever $r>0.34270185(n-1)$, as well as the corresponding weighted outdegree theorem. The proof charges a missing pair when both orders escape the selected two-step paths. There is no indegree assumption. The range down to $1/3$ remains open.
+**[Explicit degree bound at cutoff three](DuplexDegree.md).** [DuplexDegree](DirectCH/DuplexDegree.lean) proves the literal cycle bound whenever $r>0.342699(n-1)$ and the corresponding weighted outdegree theorem. [DuplexRaise](DirectCH/DuplexRaise.lean) and [DuplexCap](DirectCH/DuplexCap.lean) limit every selected row by changing the prices on its well-covered exterior. There is no indegree assumption. The range down to $1/3$ remains open.
 
 **[Independent triples at cutoff three](ForkLiteral.md).** [ForkLiteral](DirectCH/ForkLiteral.lean) proves the literal cycle bound for constant outdegree $r>0$, $0<n\le3r$ and independence number at most three. An irregular version tests indegrees only at vertices with outdegree above $r$. A quantitative form counts independent triples that extend to four-sets.
 

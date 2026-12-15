@@ -13,7 +13,9 @@ variable {V : Type} [Fintype V] [DecidableEq V] {D : V → V → Prop} [Decidabl
 open Adaptive
 
 theorem supply (F : Data D w d) :
-    ∃ T, Selection D w T ∧ 232 / 1000 < size w T := by
+    ∃ T, Selection D w T ∧
+      (∃ h, Front D w h ∧ ∀ i, T i = (outN D i).filter fun j => h i j < cutoff) ∧
+      213 / 1000 < size w T := by
   obtain ⟨h,H⟩ := prices D (arrows D) (gaps D) F.pos F.nn
   obtain ⟨g,G⟩ := prices (revAdj D) (flipSet (arrows D)) (gaps D) F.pos F.nn
   let T (i) := (outN D i).filter fun j => h i j < cutoff
@@ -25,7 +27,7 @@ theorem supply (F : Data D w d) :
     rw [← e, mul_sum]
     exact sum_le_sum fun j hj => (mul_le_mul_of_nonneg_left (mem_filter.mp hj).2.le
       (F.nn j)).trans_eq (mul_comm _ _)
-  refine ⟨T,s,?_⟩
+  refine ⟨T,s,⟨h,H,fun _ => rfl⟩,?_⟩
   have a := (add_le_add_left (low_product F H s (fun _ => rfl))
     (2 * c * pairMass w (arrows D))).trans (product F.free F.pos H G c_pos (F.floor H))
   have m : pairMass w (arrows D) = d := by

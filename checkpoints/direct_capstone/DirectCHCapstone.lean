@@ -456,6 +456,8 @@ import checkpoints.direct_capstone.DirectCH.DuplexCut
 import checkpoints.direct_capstone.DirectCH.DuplexSupply
 import checkpoints.direct_capstone.DirectCH.DuplexInterior
 import checkpoints.direct_capstone.DirectCH.DuplexBoundary
+import checkpoints.direct_capstone.DirectCH.DuplexRaise
+import checkpoints.direct_capstone.DirectCH.DuplexCap
 import checkpoints.direct_capstone.DirectCH.DuplexCollision
 import checkpoints.direct_capstone.DirectCH.DuplexDegree
 import checkpoints.direct_capstone.DirectCH.CutStraddle
@@ -688,8 +690,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    cubic root. They prove a uniform positive improvement in the
    degree coefficient and the corresponding literal cycle theorem.
    `DuplexTransfer` through `DuplexDegree` prove the explicit bound
-   `0.34270185 · (n - 1)` by counting uncovered nonedges in both
+   `0.342699 · (n - 1)` by counting uncovered nonedges in both
    orders and bounding the mass of the resulting selected arcs.
+   `DuplexRaise` and `DuplexCap` use a price increase on the
+   well-covered exterior to limit every selected row individually.
    `DiagonalRows` through `DiagonalCore` allow the last residual to
    lose its root and bound the cost of restoring prescribed directions.
    `DiagonalPrices` through `DiagonalLiteral` prove literal CH at three
@@ -16866,6 +16870,48 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_duplex' depends on axioms: [propext,
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_duplex
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Duplex.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Duplex.pressure
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Duplex.exceptional_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Duplex.exceptional_small
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Duplex.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Duplex.cap
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Duplex.gain_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Duplex.gain_cap
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Duplex.degree_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Duplex.degree_cap
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Duplex.weighted_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Duplex.weighted_cap
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_duplex_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_duplex_cap
 
 /--
 info: 'LeanCH.DirectCapstone.reciprocal_hinge_le' depends on axioms: [propext, Classical.choice, Quot.sound]

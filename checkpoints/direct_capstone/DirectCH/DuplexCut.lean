@@ -12,8 +12,8 @@ variable {V : Type} [Fintype V] [DecidableEq V] {D : V → V → Prop} [Decidabl
 
 open Adaptive
 
-def cutoff : ℝ := c + 4 / 1000
-def goal : ℝ := 34270185 / 100000000
+def cutoff : ℝ := c + 15 / 1000
+def goal : ℝ := 342699 / 1000000
 
 structure Data (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (d : ℝ) : Prop where
   free : IsQFree D 3
@@ -68,10 +68,10 @@ theorem mark_bound (F : Data D w d) (S : Selection D w T) :
 
 theorem low_product (F : Data D w d) (H : Front D w h) (S : Selection D w T)
     (pick : ∀ i, T i = (outN D i).filter fun j => h i j < cutoff) :
-    36 / 1000000 * (pairMass w (gaps D) - 2 * cutoff * size w T) ≤
+    484 / 1000000 * (pairMass w (gaps D) - 2 * cutoff * size w T) ≤
       ledger D w (fun i k => residual D h c i k * residual D h c k i) := by
   have away (i k) (hk : k ∈ rowSet (gaps D) i) (no : k ∉ reached D i (T i)) :
-      6 / 1000 ≤ residual D h c i k := by
+      22 / 1000 ≤ residual D h c i k := by
     unfold residual
     rcases quote_cases D h i k with e|⟨j,hj,jk,e⟩
     · rw [e]; norm_num
@@ -83,7 +83,7 @@ theorem low_product (F : Data D w d) (H : Front D w h) (S : Selection D w T)
     unfold c beta at ge ⊢
     linarith only [ge]
   have point (i k : V) (hk : k ∈ rowSet (gaps D) i) :
-      36 / 1000000 * (1 - mark D T i k - mark D T k i) ≤
+      484 / 1000000 * (1 - mark D T i k - mark D T k i) ≤
         residual D h c i k * residual D h c k i := by
     have nn := mul_nonneg (nonneg c_pos (F.floor H) i k).2 (nonneg c_pos (F.floor H) k i).2
     have rev := row_mem.mpr (Cost.gap_symm D _ _ (row_mem.mp hk))
@@ -92,15 +92,15 @@ theorem low_product (F : Data D w d) (H : Front D w h) (S : Selection D w T)
     · linarith only [nn]
     · linarith only [nn]
     · linarith only [nn]
-    exact le_trans (by norm_num : (36:ℝ) / 1000000 * (1-0-0) ≤ 6/1000 * (6/1000))
+    exact le_trans (by norm_num : (484:ℝ) / 1000000 * (1-0-0) ≤ 22/1000 * (22/1000))
       (mul_le_mul (away _ _ hk a) (away _ _ rev e) (by norm_num) (nonneg c_pos (F.floor H) i k).2)
   have main := sum_le_sum (s := univ) fun i _ => mul_le_mul_of_nonneg_left
     (sum_le_sum fun k hk => mul_le_mul_of_nonneg_left (point i k hk) (F.nn k)) (F.nn i)
   have flip := ledger_swap D w (mark D T)
   have cap := mark_bound F S
   rw [← Cost.self_chargeAt]
-  simp only [ledger, Cost.chargeAt, mul_left_comm (w _) (36 / 1000000 : ℝ), mul_sub,
-    sum_sub_distrib, mul_one, mul_comm (w _) (36 / 1000000 : ℝ), ← mul_sum] at main flip cap ⊢
+  simp only [ledger, Cost.chargeAt, mul_left_comm (w _) (484 / 1000000 : ℝ), mul_sub,
+    sum_sub_distrib, mul_one, mul_comm (w _) (484 / 1000000 : ℝ), ← mul_sum] at main flip cap ⊢
   linarith only [main, flip, cap]
 
 end

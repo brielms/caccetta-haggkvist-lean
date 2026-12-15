@@ -1,7 +1,8 @@
 # The cubic threshold cannot be approached
 
 **Update.** [DuplexDegree](DuplexDegree.md) gives the explicit coefficient
-$0.34270185$ by counting the two directions of uncovered nonedges.
+$0.342699$ by counting the two directions of uncovered nonedges and
+raising the intermediate prices on a set of exterior targets.
 
 **Lean proves a uniform strict improvement at cutoff three.** The
 coefficient is separated from the old cubic root by an absolute

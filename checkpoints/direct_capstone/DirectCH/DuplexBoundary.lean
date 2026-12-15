@@ -23,7 +23,7 @@ private lemma growth (F : Data D w d) (sel : Selection D w T)
     {j : V} {B R : Finset V} (ne : B.Nonempty)
     (sub : B ⊆ T j) (dis : Disjoint B R)
     (hide : ∀ k ∈ B, ∀ m ∈ R, ¬ D k m) :
-    mass w (outN D j ∩ R) ≤ Adaptive.c * (mass w (T j) - mass w B) + 4/1000 * mass w (T j) := by
+    mass w (outN D j ∩ R) ≤ Adaptive.c * (mass w (T j) - mass w B) + 15/1000 * mass w (T j) := by
   obtain ⟨k, hk, low⟩ := Cost.child_row F.free F.nn
     beta_pos.le beta_lt beta_cubic B ne
   have full : Disjoint (outN D j) (reached D j (T j)) :=
@@ -58,27 +58,43 @@ private lemma growth (F : Data D w d) (sel : Selection D w T)
     mul_nonneg beta_pos.le (F.nn k)]
 
 
-lemma small_child (F : Data D w d) (S : Selection D w T) (big : 16 / 1000 ≤ mass w (T i))
-    (hj : j ∈ T i) :
-    mass w (T j) ≤ inside D w (T i) j + 24 / 1000 * mass w (T i) := by
-  let B := (T j \ T i).filter fun k => mass w (T i \ inN D k) ≤ 1/3 * mass w (T i)
-  let R := (extSet D T i).filter fun k => 1/3 * mass w (T i) < mass w (T i \ inN D k)
-  have sm : mass w R ≤ 24 / 1000 * mass w (T i) := by
-    have a : mass w R * (1/3 * mass w (T i)) ≤ 8/1000 * mass w (T i) ^ 2 := by
-      unfold mass
-      rw [sum_mul]
-      apply le_trans _ (totals F S i).2
-      apply le_trans (sum_le_sum fun k hk =>
-        mul_le_mul_of_nonneg_left (mem_filter.mp hk).2.le (F.nn k))
-      exact sum_le_sum_of_subset_of_nonneg (filter_subset _ _)
-        (fun k _ _ => mul_nonneg (F.nn k) (sum_nonneg fun j _ => F.nn j))
-    apply le_of_mul_le_mul_right _ (by linarith only [big] : 0 < mass w (T i))
-    linarith only [a]
+def exceptional (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (T : V → Finset V)
+    (i : V) :=
+  (extSet D T i).filter fun k => 327 / 1000 * mass w (T i) < mass w (T i \ inN D k)
+
+def good (D : V → V → Prop) [DecidableRel D] (w : V → ℝ) (T : V → Finset V)
+    (i : V) := extSet D T i \ exceptional D w T i
+
+lemma exceptional_small (F : Data D w d) (S : Selection D w T) (big : 0 < mass w (T i)) :
+    mass w (exceptional D w T i) ≤ 89 / 1000 * mass w (T i) := by
+  let R := exceptional D w T i
+  have a : mass w R * (327/1000 * mass w (T i)) ≤ 29/1000 * mass w (T i) ^ 2 := by
+    unfold mass
+    rw [sum_mul]
+    apply le_trans _ (totals F S i).2
+    apply le_trans (sum_le_sum fun k hk =>
+      mul_le_mul_of_nonneg_left (mem_filter.mp hk).2.le (F.nn k))
+    exact sum_le_sum_of_subset_of_nonneg (filter_subset _ _)
+      (fun k _ _ => mul_nonneg (F.nn k) (sum_nonneg fun j _ => F.nn j))
+  apply le_of_mul_le_mul_right _ big
+  change mass w R * _ ≤ _
+  linarith only [a,sq_nonneg (mass w (T i))]
+
+/-- A repeated cheap row cannot reach a well-covered exterior target
+when its size is controlled relative to its parent's selection. -/
+lemma small_child (F : Data D w d) (S : Selection D w T) (big : 0 < mass w (T i))
+    (hj : j ∈ T i) (rel : 15 / 1000 * mass w (T j) ≤ 535 / 10000 * mass w (T i)) :
+    mass w (T j) ≤ inside D w (T i) j + 89 / 1000 * mass w (T i) ∧
+    Disjoint (T j) (good D w T i) := by
+  let B := (T j \ T i).filter fun k => mass w (T i \ inN D k) ≤
+    327 / 1000 * mass w (T i)
+  let R := exceptional D w T i
+  have sm : mass w R ≤ 89 / 1000 * mass w (T i) := exceptional_small F S big
   have cover : T j ⊆ ((outN D j ∩ T i) ∪ R) ∪ B := by
     intro k hk
     by_cases ki : k ∈ T i
     · exact mem_union_left _ (mem_union_left _ (mem_inter.mpr ⟨S.sub j hk,ki⟩))
-    by_cases no : mass w (T i \ inN D k) ≤ 1/3 * mass w (T i)
+    by_cases no : mass w (T i \ inN D k) ≤ 327/1000 * mass w (T i)
     · exact mem_union_right _ (mem_filter.mpr ⟨mem_sdiff.mpr ⟨hk,ki⟩,no⟩)
     exact mem_union_left _ (mem_union_right _ (mem_filter.mpr
       ⟨escape F S hj (mem_outN.mp (S.sub j hk)) ki,lt_of_not_ge no⟩))
@@ -86,11 +102,20 @@ lemma small_child (F : Data D w d) (S : Selection D w T) (big : 16 / 1000 ≤ ma
     unfold mass
     linarith only [sum_union_inter (f := w) (s₁ := A) (s₂ := C),
       show 0 ≤ ∑ k ∈ A ∩ C, w k from sum_nonneg fun _ _ => F.nn _]
-  have m : mass w (T j) ≤ inside D w (T i) j + 24/1000 * mass w (T i) + mass w B :=
+  have m : mass w (T j) ≤ inside D w (T i) j + 89/1000 * mass w (T i) + mass w B :=
     (inc F cover).trans ((union _ B).trans (add_le_add_left
       ((union _ R).trans (add_le_add_right sm _)) _))
   rcases B.eq_empty_or_nonempty with e|ne
-  · simpa [e,mass] using m
+  · refine ⟨by simpa [e,mass] using m, disjoint_left.mpr ?_⟩
+    intro k kj ki
+    obtain ⟨out,no⟩ := mem_sdiff.mp ki
+    have miss : k ∉ T i := by
+      rcases mem_union.mp out with a | a
+      · exact (mem_sdiff.mp a).2
+      exact fun kT => (mem_gaps.mp (reach_mem.mp a).1).2.1 (mem_outN.mp (S.sub i kT))
+    have inB : k ∈ B := mem_filter.mpr ⟨mem_sdiff.mpr ⟨kj,miss⟩,
+      le_of_not_gt fun gt => no (mem_filter.mpr ⟨out,gt⟩)⟩
+    simp [e] at inB
   have sub : B ⊆ T j := (filter_subset _ _).trans sdiff_subset
   have dis : Disjoint B (T i) :=
     disjoint_left.mpr fun _ hk => (mem_sdiff.mp (mem_filter.mp hk).1).2
@@ -105,13 +130,11 @@ lemma small_child (F : Data D w d) (S : Selection D w T) (big : 16 / 1000 ≤ ma
     linarith only [big,a]
   have a := growth F S ne sub dis hide
   have b := floor_in F S hj
-  have x := (inc F (S.sub j)).trans ((F.reg j).le.trans F.hi)
   unfold inside at b m
   unfold cutoff c beta at b
   unfold c beta at a
-  unfold beta at x
   exfalso
-  linarith only [a,b,x,m,big]
+  linarith only [a,b,rel,m,big]
 
 end
 end LeanCH.DirectCapstone.PathPrune.Duplex

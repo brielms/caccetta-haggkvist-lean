@@ -51,15 +51,15 @@ lemma floor_in (F : Data D w d) (S : Selection D w T) (hj : j ∈ T i) :
     sum_nonneg fun _ _ => F.nn _)).trans (interior F S hj)
 
 theorem totals (F : Data D w d) (S : Selection D w T) (i : V) :
-    (∑ j ∈ T i, w j * inside D w (T i) j) ≤ 347 / 1000 * mass w (T i) ^ 2 ∧
-    (∑ k ∈ extSet D T i, w k * mass w (T i \ inN D k)) ≤ 8 / 1000 * mass w (T i) ^ 2 := by
+    (∑ j ∈ T i, w j * inside D w (T i) j) ≤ 357 / 1000 * mass w (T i) ^ 2 ∧
+    (∑ k ∈ extSet D T i, w k * mass w (T i \ inN D k)) ≤ 29 / 1000 * mass w (T i) ^ 2 := by
   let f := (1 - cutoff) * mass w (T i)
   let z j := inside D w (T i) j - f
   have nz (j) (hj : j ∈ T i) : 0 ≤ z j := sub_nonneg.mpr (floor_in F S hj)
   have paid := subset_surplus F.free (T i) (fun j _ => F.pos j) nz (f := f) (by
     intro j _
     dsimp [z, inside, mass]; linarith)
-  have bound : (∑ j ∈ T i, w j * z j) ≤ 8 / 1000 * mass w (T i) ^ 2 := by
+  have bound : (∑ j ∈ T i, w j * z j) ≤ 29 / 1000 * mass w (T i) ^ 2 := by
     apply le_trans _ (le_trans paid _)
     · exact sum_le_sum fun j _ => mul_le_mul_of_nonneg_left
         (le_add_of_nonneg_right (div_nonneg (F.nn j) (by norm_num))) (F.nn j)
