@@ -548,6 +548,7 @@ import checkpoints.direct_capstone.DirectCH.GapRepair
 import checkpoints.direct_capstone.DirectCH.GapDrift
 import checkpoints.direct_capstone.DirectCH.GapHead
 import checkpoints.direct_capstone.DirectCH.GapMoment
+import checkpoints.direct_capstone.DirectCH.HingeCover
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -738,6 +739,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    minimax. One fixed mass repair exists exactly when one can pick
    a single head after seeing the interval charges. For an equalizer
    this compares the incoming charge to twice the degree imbalance.
+   `HingePair` through `HingeCover` characterize failure of QuadHinge 3
+   by linear inequalities with equality on occupied coordinates.
+   Signed certificates may depend on which coordinates are occupied.
+   It suffices to supply them on strong, completed 3-free digraphs.
    `DiagonalRows` through `DiagonalCore` allow the last residual to
    lose its root and bound the cost of restoring prescribed directions.
    `DiagonalPrices` through `DiagonalLiteral` prove literal CH at three
@@ -21240,3 +21245,105 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_one_unmatched_per_row' depends on ax
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_one_unmatched_per_row
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.difference
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.Obstruction.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.Obstruction.recover
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.conserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.conserve
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.Obstruction.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.Obstruction.negative
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.Obstruction.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.Obstruction.reject
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.at_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.at_minimum
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.exists_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.exists_obstruction
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.iff_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.iff_obstruction
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.symmetric
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.Obstruction.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.Obstruction.conflict
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.SignedCover.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.SignedCover.exclude
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.signedCover_of_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.signedCover_of_pivot
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.Obstruction.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.Obstruction.live
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.of_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.of_deletions
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.of_strong_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.of_strong_covers
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_no_hinge_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_no_hinge_pair
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_signed_hinge_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_signed_hinge_covers
