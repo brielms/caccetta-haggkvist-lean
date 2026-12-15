@@ -1,5 +1,6 @@
 import checkpoints.direct_capstone.DirectCH.HarmonicBootstrap
 import Mathlib.LinearAlgebra.Dimension.Finrank
+import OAI.Combinatorics.SecondNeighborhood.Main
 
 /-! # All-`r` `n ≤ 3r` Closure Core for Full Literal `CH(3)`
 
@@ -173,6 +174,132 @@ theorem exists_exact_poisson_potential [Nonempty V] {D : V → V → Prop} [Deci
   change h0 v - (∑ w ∈ outN D v, h0 w) / (r : ℝ) = b v at hv
   linarith
 
+private lemma four_layer_bound_3r {D : V → V → Prop} [DecidableRel D] {r : ℕ}
+    (hf : IsQFree D 3) (hreg : IsOutRegular D r) (hsize : Fintype.card V ≤ 3 * r) (v : V) :
+    (inN D v).card + (secondOutN D v).card + 1 ≤ 2 * r := by
+  have hf2 : IsQFree D 2 := fun k hk h => hf k hk (by omega)
+  have hdisj1 : Disjoint ({v} : Finset V) (outN D v) :=
+    Finset.disjoint_left.mpr fun z hz1 hz2 => by
+      have hvz : D v z := mem_outN.mp hz2
+      exact isQFree_irrefl (by omega) hf2 v ((mem_singleton.mp hz1) ▸ hvz)
+  have hdisj2 : Disjoint (insert v (outN D v)) (inN D v) :=
+    Finset.disjoint_left.mpr fun z hz1 hz2 => by
+      rcases mem_insert.mp hz1 with rfl | hzo
+      · exact isQFree_irrefl (by omega) hf2 z (mem_inN.mp hz2)
+      · exact isQFree_asymm (le_refl 2) hf2 (mem_outN.mp hzo) (mem_inN.mp hz2)
+  have hdisj3 : Disjoint (insert v (outN D v) ∪ inN D v) (secondOutN D v) :=
+    Finset.disjoint_left.mpr fun z hz1 hz2 => by
+      obtain ⟨hne, hnvz, y, hvy, hyz⟩ := mem_secondOutN.mp hz2
+      rcases mem_union.mp hz1 with h1 | hzi
+      · rcases mem_insert.mp h1 with rfl | hzo
+        · exact hne rfl
+        · exact hnvz (mem_outN.mp hzo)
+      · exact isQFree_no_tri hf hvy hyz (mem_inN.mp hzi)
+  have hle : ((insert v (outN D v) ∪ inN D v) ∪ secondOutN D v).card ≤ Fintype.card V := card_le_univ _
+  rw [card_union_of_disjoint hdisj3, card_union_of_disjoint hdisj2,
+    card_insert_of_notMem (Finset.disjoint_left.mp hdisj1 (mem_singleton_self v)), hreg v] at hle
+  omega
+
+private lemma inReg_of_c_eq_one [Nonempty V] {D : V → V → Prop} [DecidableRel D] {r : ℕ}
+    (hr : 0 < r) (hf : IsQFree D 3) (hreg : IsOutRegular D r) (hsc : IsStronglyConnected D)
+    (hsize : Fintype.card V ≤ 3 * r) {α : V → ℝ} (hst : IsStationary D r α)
+    (hc1 : (∑ v : V, α v * ((r : ℝ) - ((secondOutN D v).card : ℝ))) = 1) :
+    (∀ v : V, 0 < α v) ∧ (∀ v : V, (inN D v).card = r) := by
+  have hfour := four_layer_bound_3r hf hreg hsize
+  have hJ := theoremJ_stationary_inDeg hr hreg hst
+  have hle : ∑ v : V, α v * (((inN D v).card : ℝ) + ((secondOutN D v).card : ℝ)) ≤ (2 * (r : ℝ) - 1) := by
+    calc ∑ v : V, α v * (((inN D v).card : ℝ) + ((secondOutN D v).card : ℝ))
+        ≤ ∑ v : V, α v * (2 * (r : ℝ) - 1) := sum_le_sum fun v _ => by
+          apply mul_le_mul_of_nonneg_left _ (hst.1 v)
+          have hR : ((inN D v).card : ℝ) + ((secondOutN D v).card : ℝ) + 1 ≤ 2 * (r : ℝ) := by
+            exact_mod_cast hfour v
+          linarith
+      _ = (2 * (r : ℝ) - 1) := by rw [← sum_mul, hst.2.1, one_mul]
+  have hsp : ∑ v : V, α v * (((inN D v).card : ℝ) + ((secondOutN D v).card : ℝ)) =
+      (∑ v : V, α v * ((inN D v).card : ℝ)) + (∑ v : V, α v * ((secondOutN D v).card : ℝ)) := by
+    simp only [mul_add, sum_add_distrib]
+  have hc_eq : (∑ v : V, α v * ((r : ℝ) - ((secondOutN D v).card : ℝ))) =
+      (r : ℝ) - ∑ v : V, α v * ((secondOutN D v).card : ℝ) := by
+    simp only [mul_sub, sum_sub_distrib, ← sum_mul, hst.2.1, one_mul]
+  have hJ_eq : (∑ v : V, α v * ((inN D v).card : ℝ)) = (r : ℝ) := by linarith
+  have hα_pos : ∀ v : V, 0 < α v := fun v => by
+    have hex_pos : ∃ u : V, 0 < α u := by
+      by_contra hall
+      push Not at hall
+      have hsum0 : ∑ u : V, α u ≤ 0 := sum_nonpos fun u _ => hall u
+      linarith [hst.2.1]
+    obtain ⟨u, hu⟩ := hex_pos
+    obtain ⟨k, hwalk⟩ := hsc u v
+    have hprop : ∀ {m : ℕ} {x y : V}, hasWalk D m x y → 0 < α x → 0 < α y := by
+      intro m; induction m with
+      | zero => intro x y h0 hx; subst h0; exact hx
+      | succ m ih => intro x y ⟨z, hxz, hzy⟩ hx; exact ih hzy (stationary_support_outClosed hr hst hx hxz)
+    exact hprop hwalk hu
+  have hlog_nn : ∀ u : V, ∀ v ∈ outN D u,
+      0 ≤ (α v - α u) - (α u * Real.log (α v) - α u * Real.log (α u)) := fun u v _ => by
+    have hup := hα_pos u; have hvp := hα_pos v
+    have hratio := Real.log_le_sub_one_of_pos (div_pos hvp hup)
+    rw [Real.log_div hvp.ne' hup.ne'] at hratio
+    have hmul := mul_le_mul_of_nonneg_left hratio hup.le
+    have hmul' : α u * (α v / α u - 1) = α v - α u := by field_simp [hup.ne']
+    linarith
+  have hlog_sum0 : ∑ u : V, ∑ v ∈ outN D u, (α u * Real.log (α v) - α u * Real.log (α u)) = 0 := by
+    simp only [sum_sub_distrib]
+    have h1 : (∑ u : V, ∑ v ∈ outN D u, α u * Real.log (α v)) =
+        ∑ v : V, (r : ℝ) * α v * Real.log (α v) := by
+      have hp : (∑ u : V, ∑ v ∈ outN D u, α u * Real.log (α v)) =
+          ∑ u : V, ∑ v : V, if D u v then α u * Real.log (α v) else 0 :=
+        sum_congr rfl fun u _ => by simp [outN, sum_filter]
+      rw [hp, sum_comm]
+      refine sum_congr rfl fun v _ => ?_
+      rw [← sum_filter, ← sum_mul]
+      change (∑ u ∈ inN D v, α u) * Real.log (α v) = _
+      rw [hst.2.2 v]
+    have h2 : (∑ u : V, ∑ _v ∈ outN D u, α u * Real.log (α u)) =
+        ∑ u : V, (r : ℝ) * α u * Real.log (α u) :=
+      sum_congr rfl fun u _ => by rw [sum_const, nsmul_eq_mul, hreg u]; ring
+    rw [h1, h2, sub_self]
+  have hlin_sum0 : ∑ u : V, ∑ v ∈ outN D u, (α v - α u) = 0 := by
+    simp only [sum_sub_distrib]
+    have h1 : (∑ u : V, ∑ v ∈ outN D u, α v) = ∑ v : V, α v * ((inN D v).card : ℝ) := by
+      simp only [outN, inN, sum_filter]; rw [sum_comm]
+      refine sum_congr rfl fun v _ => by rw [← sum_filter, sum_const, nsmul_eq_mul, mul_comm]
+    have h2 : (∑ u : V, ∑ _v ∈ outN D u, α u) = (r : ℝ) := by
+      have : ∀ u : V, (∑ _v ∈ outN D u, α u) = (r : ℝ) * α u := fun u => by rw [sum_const, nsmul_eq_mul, hreg u]
+      rw [sum_congr rfl fun u _ => this u, ← mul_sum, hst.2.1, mul_one]
+    rw [h1, h2, hJ_eq, sub_self]
+  have htot0 : ∑ u : V, ∑ v ∈ outN D u, ((α v - α u) - (α u * Real.log (α v) - α u * Real.log (α u))) = 0 := by
+    have h1 : ∀ u : V, ∑ v ∈ outN D u, ((α v - α u) - (α u * Real.log (α v) - α u * Real.log (α u))) =
+        (∑ v ∈ outN D u, (α v - α u)) - ∑ v ∈ outN D u, (α u * Real.log (α v) - α u * Real.log (α u)) :=
+      fun u => by rw [sum_sub_distrib]
+    rw [sum_congr rfl fun u _ => h1 u, sum_sub_distrib, hlin_sum0, hlog_sum0, sub_self]
+  have hall_u := (sum_eq_zero_iff_of_nonneg fun u _ => sum_nonneg fun v hv => hlog_nn u v hv).mp htot0
+  have hα_arc : ∀ u v : V, D u v → α u = α v := fun u v huv => by
+    have hall_v := (sum_eq_zero_iff_of_nonneg fun w hw => hlog_nn u w hw).mp (hall_u u (mem_univ u))
+    have heq0 := hall_v v (mem_outN.mpr huv)
+    have hup := hα_pos u; have hvp := hα_pos v
+    by_contra hne
+    have hdiv_ne1 : α v / α u ≠ 1 := fun h1 => hne (by have := (div_eq_one_iff_eq hup.ne').mp h1; exact this.symm)
+    have hlt := Real.log_lt_sub_one_of_pos (div_pos hvp hup) hdiv_ne1
+    rw [Real.log_div hvp.ne' hup.ne'] at hlt
+    have hmul := mul_lt_mul_of_pos_left hlt hup
+    have hmul' : α u * (α v / α u - 1) = α v - α u := by field_simp [hup.ne']
+    linarith
+  have hα_const : ∀ u v : V, α u = α v := fun u v => by
+    obtain ⟨k, hwalk⟩ := hsc u v
+    have hprop : ∀ {m : ℕ} {x y : V}, hasWalk D m x y → α x = α y := by
+      intro m; induction m with
+      | zero => intro x y h0; subst h0; rfl
+      | succ m ih => intro x y ⟨z, hxz, hzy⟩; exact (hα_arc x z hxz).trans (ih hzy)
+    exact hprop hwalk
+  refine ⟨hα_pos, fun v => ?_⟩
+  have hsum := hst.2.2 v
+  have hrew : ∑ u ∈ inN D v, α u = ((inN D v).card : ℝ) * α v := by
+    rw [sum_congr rfl fun u _ => hα_const u v, sum_const, nsmul_eq_mul]
+  rw [hrew] at hsum
+  have hcast_eq : ((inN D v).card : ℝ) = (r : ℝ) := mul_right_cancel₀ (hα_pos v).ne' hsum
+  exact_mod_cast hcast_eq
+
 /-- **Exact `n ≤ 3r` Poisson Minimizer Dichotomy:**
 On ANY strongly connected `r`-out-regular `3`-free digraph on `n ≤ 3r` vertices (`r ≥ 1`),
 with stationary `α` and `c := ∑ v, α v * (r - |N₂⁺(v)|)`:
@@ -195,30 +322,7 @@ theorem poisson_minimizer_dichotomy_at_3r [Nonempty V] {D : V → V → Prop} [D
         c = 1 ∧ (∀ v, (inN D v).card = r) ∧ (∀ v, h v = 0) ∧ (∀ v, (secondOutN D v).card = r - 1)) := by
   intro c
   have hrp : (0 : ℝ) < (r : ℝ) := by exact_mod_cast hr
-  have hf2 : IsQFree D 2 := fun k hk h => hf k hk (by omega)
-  -- Four-layer disjointness at `n ≤ 3r`: `1 + d⁻(v) + r + |N₂⁺(v)| ≤ 3r`, so `d⁻(v) + |N₂⁺(v)| ≤ 2r - 1`!
-  have hfour : ∀ v : V, (inN D v).card + (secondOutN D v).card + 1 ≤ 2 * r := fun v => by
-    have hdisj1 : Disjoint ({v} : Finset V) (outN D v) :=
-      Finset.disjoint_left.mpr fun z hz1 hz2 => by
-        have hvz : D v z := mem_outN.mp hz2
-        exact isQFree_irrefl (by omega) hf2 v ((mem_singleton.mp hz1) ▸ hvz)
-    have hdisj2 : Disjoint (insert v (outN D v)) (inN D v) :=
-      Finset.disjoint_left.mpr fun z hz1 hz2 => by
-        rcases mem_insert.mp hz1 with rfl | hzo
-        · exact isQFree_irrefl (by omega) hf2 z (mem_inN.mp hz2)
-        · exact isQFree_asymm (le_refl 2) hf2 (mem_outN.mp hzo) (mem_inN.mp hz2)
-    have hdisj3 : Disjoint (insert v (outN D v) ∪ inN D v) (secondOutN D v) :=
-      Finset.disjoint_left.mpr fun z hz1 hz2 => by
-        obtain ⟨hne, hnvz, y, hvy, hyz⟩ := mem_secondOutN.mp hz2
-        rcases mem_union.mp hz1 with h1 | hzi
-        · rcases mem_insert.mp h1 with rfl | hzo
-          · exact hne rfl
-          · exact hnvz (mem_outN.mp hzo)
-        · exact isQFree_no_tri hf hvy hyz (mem_inN.mp hzi)
-    have hle : ((insert v (outN D v) ∪ inN D v) ∪ secondOutN D v).card ≤ Fintype.card V := card_le_univ _
-    rw [card_union_of_disjoint hdisj3, card_union_of_disjoint hdisj2,
-      card_insert_of_notMem (Finset.disjoint_left.mp hdisj1 (mem_singleton_self v)), hreg v] at hle
-    omega
+  have hfour := four_layer_bound_3r hf hreg hsize
   have hc_ge1 : (1 : ℝ) ≤ c := by
     have hJ := theoremJ_stationary_inDeg hr hreg hst
     have hle : ∑ v : V, α v * (((inN D v).card : ℝ) + ((secondOutN D v).card : ℝ)) ≤ (2 * (r : ℝ) - 1) := by
@@ -250,100 +354,7 @@ theorem poisson_minimizer_dichotomy_at_3r [Nonempty V] {D : V → V → Prop} [D
     have hsum_nn : 0 ≤ (∑ w ∈ outN D u0, h w) / (r : ℝ) :=
       div_nonneg (sum_nonneg fun w _ => hh0 w) hrp.le
     have hc1 : c = 1 := by linarith
-    have hJ := theoremJ_stationary_inDeg hr hreg hst
-    have hle : ∑ v : V, α v * (((inN D v).card : ℝ) + ((secondOutN D v).card : ℝ)) ≤ (2 * (r : ℝ) - 1) := by
-      calc ∑ v : V, α v * (((inN D v).card : ℝ) + ((secondOutN D v).card : ℝ))
-          ≤ ∑ v : V, α v * (2 * (r : ℝ) - 1) := sum_le_sum fun v _ => by
-            apply mul_le_mul_of_nonneg_left _ (hst.1 v)
-            have hR : ((inN D v).card : ℝ) + ((secondOutN D v).card : ℝ) + 1 ≤ 2 * (r : ℝ) := by
-              exact_mod_cast hfour v
-            linarith
-        _ = (2 * (r : ℝ) - 1) := by rw [← sum_mul, hst.2.1, one_mul]
-    have hsp : ∑ v : V, α v * (((inN D v).card : ℝ) + ((secondOutN D v).card : ℝ)) =
-        (∑ v : V, α v * ((inN D v).card : ℝ)) + (∑ v : V, α v * ((secondOutN D v).card : ℝ)) := by
-      simp only [mul_add, sum_add_distrib]
-    have hc_eq : c = (r : ℝ) - ∑ v : V, α v * ((secondOutN D v).card : ℝ) := by
-      dsimp only [c]; simp only [mul_sub, sum_sub_distrib, ← sum_mul, hst.2.1, one_mul]
-    have hJ_eq : (∑ v : V, α v * ((inN D v).card : ℝ)) = (r : ℝ) := by linarith
-    -- Strong connectivity forces `α v > 0` for EVERY `v ∈ V`!
-    have hα_pos : ∀ v : V, 0 < α v := fun v => by
-      have hex_pos : ∃ u : V, 0 < α u := by
-        by_contra hall
-        push Not at hall
-        have hsum0 : ∑ u : V, α u ≤ 0 := sum_nonpos fun u _ => hall u
-        linarith [hst.2.1]
-      obtain ⟨u, hu⟩ := hex_pos
-      obtain ⟨k, hwalk⟩ := hsc u v
-      have hprop : ∀ {m : ℕ} {x y : V}, hasWalk D m x y → 0 < α x → 0 < α y := by
-        intro m; induction m with
-        | zero => intro x y h0 hx; subst h0; exact hx
-        | succ m ih => intro x y ⟨z, hxz, hzy⟩ hx; exact ih hzy (stationary_support_outClosed hr hst hx hxz)
-      exact hprop hwalk hu
-    -- Equality in Theorem J (`log (α v / α u) ≤ α v / α u - 1`) forces `α v = α u` on every arc!
-    have hlog_nn : ∀ u : V, ∀ v ∈ outN D u,
-        0 ≤ (α v - α u) - (α u * Real.log (α v) - α u * Real.log (α u)) := fun u v _ => by
-      have hup := hα_pos u; have hvp := hα_pos v
-      have hratio := Real.log_le_sub_one_of_pos (div_pos hvp hup)
-      rw [Real.log_div hvp.ne' hup.ne'] at hratio
-      have hmul := mul_le_mul_of_nonneg_left hratio hup.le
-      have hmul' : α u * (α v / α u - 1) = α v - α u := by field_simp [hup.ne']
-      linarith
-    have hlog_sum0 : ∑ u : V, ∑ v ∈ outN D u, (α u * Real.log (α v) - α u * Real.log (α u)) = 0 := by
-      simp only [sum_sub_distrib]
-      have h1 : (∑ u : V, ∑ v ∈ outN D u, α u * Real.log (α v)) =
-          ∑ v : V, (r : ℝ) * α v * Real.log (α v) := by
-        have hp : (∑ u : V, ∑ v ∈ outN D u, α u * Real.log (α v)) =
-            ∑ u : V, ∑ v : V, if D u v then α u * Real.log (α v) else 0 :=
-          sum_congr rfl fun u _ => by simp [outN, sum_filter]
-        rw [hp, sum_comm]
-        refine sum_congr rfl fun v _ => ?_
-        rw [← sum_filter, ← sum_mul]
-        change (∑ u ∈ inN D v, α u) * Real.log (α v) = _
-        rw [hst.2.2 v]
-      have h2 : (∑ u : V, ∑ _v ∈ outN D u, α u * Real.log (α u)) =
-          ∑ u : V, (r : ℝ) * α u * Real.log (α u) :=
-        sum_congr rfl fun u _ => by rw [sum_const, nsmul_eq_mul, hreg u]; ring
-      rw [h1, h2, sub_self]
-    have hlin_sum0 : ∑ u : V, ∑ v ∈ outN D u, (α v - α u) = 0 := by
-      simp only [sum_sub_distrib]
-      have h1 : (∑ u : V, ∑ v ∈ outN D u, α v) = ∑ v : V, α v * ((inN D v).card : ℝ) := by
-        simp only [outN, inN, sum_filter]; rw [sum_comm]
-        refine sum_congr rfl fun v _ => by rw [← sum_filter, sum_const, nsmul_eq_mul, mul_comm]
-      have h2 : (∑ u : V, ∑ _v ∈ outN D u, α u) = (r : ℝ) := by
-        have : ∀ u : V, (∑ _v ∈ outN D u, α u) = (r : ℝ) * α u := fun u => by rw [sum_const, nsmul_eq_mul, hreg u]
-        rw [sum_congr rfl fun u _ => this u, ← mul_sum, hst.2.1, mul_one]
-      rw [h1, h2, hJ_eq, sub_self]
-    have htot0 : ∑ u : V, ∑ v ∈ outN D u, ((α v - α u) - (α u * Real.log (α v) - α u * Real.log (α u))) = 0 := by
-      have h1 : ∀ u : V, ∑ v ∈ outN D u, ((α v - α u) - (α u * Real.log (α v) - α u * Real.log (α u))) =
-          (∑ v ∈ outN D u, (α v - α u)) - ∑ v ∈ outN D u, (α u * Real.log (α v) - α u * Real.log (α u)) :=
-        fun u => by rw [sum_sub_distrib]
-      rw [sum_congr rfl fun u _ => h1 u, sum_sub_distrib, hlin_sum0, hlog_sum0, sub_self]
-    have hall_u := (sum_eq_zero_iff_of_nonneg fun u _ => sum_nonneg fun v hv => hlog_nn u v hv).mp htot0
-    have hα_arc : ∀ u v : V, D u v → α u = α v := fun u v huv => by
-      have hall_v := (sum_eq_zero_iff_of_nonneg fun w hw => hlog_nn u w hw).mp (hall_u u (mem_univ u))
-      have heq0 := hall_v v (mem_outN.mpr huv)
-      have hup := hα_pos u; have hvp := hα_pos v
-      by_contra hne
-      have hdiv_ne1 : α v / α u ≠ 1 := fun h1 => hne (by have := (div_eq_one_iff_eq hup.ne').mp h1; exact this.symm)
-      have hlt := Real.log_lt_sub_one_of_pos (div_pos hvp hup) hdiv_ne1
-      rw [Real.log_div hvp.ne' hup.ne'] at hlt
-      have hmul := mul_lt_mul_of_pos_left hlt hup
-      have hmul' : α u * (α v / α u - 1) = α v - α u := by field_simp [hup.ne']
-      linarith
-    have hα_const : ∀ u v : V, α u = α v := fun u v => by
-      obtain ⟨k, hwalk⟩ := hsc u v
-      have hprop : ∀ {m : ℕ} {x y : V}, hasWalk D m x y → α x = α y := by
-        intro m; induction m with
-        | zero => intro x y h0; subst h0; rfl
-        | succ m ih => intro x y ⟨z, hxz, hzy⟩; exact (hα_arc x z hxz).trans (ih hzy)
-      exact hprop hwalk
-    have hin_reg : ∀ v : V, (inN D v).card = r := fun v => by
-      have hsum := hst.2.2 v
-      have hrew : ∑ u ∈ inN D v, α u = ((inN D v).card : ℝ) * α v := by
-        rw [sum_congr rfl fun u _ => hα_const u v, sum_const, nsmul_eq_mul]
-      rw [hrew] at hsum
-      have hcast_eq : ((inN D v).card : ℝ) = (r : ℝ) := mul_right_cancel₀ (hα_pos v).ne' hsum
-      exact_mod_cast hcast_eq
+    obtain ⟨hα_pos, hin_reg⟩ := inReg_of_c_eq_one hr hf hreg hsc hsize hst hc1
     have hN2_all : ∀ v : V, (secondOutN D v).card = r - 1 := by
       have hle_pt : ∀ v : V, (1 : ℝ) ≤ (r : ℝ) - ((secondOutN D v).card : ℝ) := fun v => by
         have h4 := hfour v; rw [hin_reg v] at h4
@@ -1138,6 +1149,129 @@ theorem literal_CH3_of_regular_and_poisson_3r
       exact hRegCore r hr S DS hcard3r hfreeS hregS hinS hSsc hN2S hCH_sub
     · exact hPoisCore r hr S DS hcardS_le hfreeS hregS hSsc hCH_sub α hst h u0 hh0 hu0 hpois (by omega)
 
+/-- **Unconditional All-`r` Closure of `δ⁺ ≥ r, δ⁻ ≥ r` (Regular / Behzad–Chartrand–Wall Girth-4 `CH(3)`):**
+By `OAI.SeymourSecondNeighborhood.exists_goodVertex`, EVERY finite nonempty oriented digraph has
+a vertex `v` with `|N₂⁺(v)| ≥ |N⁺(v)|`. On any `3`-free digraph on `n ≤ 3r` vertices with
+`∀ v, r ≤ |N⁺(v)|`, that vertex forces `d⁻(v) ≤ r - 1 < r`! In particular, NO `3`-free digraph on
+`n ≤ 3r` vertices can satisfy `δ⁺ ≥ r` and `δ⁻ ≥ r` (killing ALL `r`-regular `n = 3r` cores!). -/
+theorem ch3_of_minInDeg_ge_r_3r {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
+    {D : V → V → Prop} [DecidableRel D] {r : ℕ}
+    (hf : IsQFree D 3) (hdeg_out : ∀ v : V, r ≤ (outN D v).card)
+    (hsize : Fintype.card V ≤ 3 * r) :
+    ∃ v : V, r ≤ (secondOutN D v).card ∧ (inN D v).card < r := by
+  have hf2 : IsQFree D 2 := fun k hk h => hf k hk (by omega)
+  have hori : OAI.SeymourSecondNeighborhood.IsOriented D :=
+    ⟨fun v hv => isQFree_irrefl (by omega) hf2 v hv,
+     fun {_ _} huv hvu => isQFree_asymm (le_refl 2) hf2 huv hvu⟩
+  obtain ⟨v, hv⟩ := OAI.SeymourSecondNeighborhood.exists_goodVertex D hori
+  have h1 : OAI.SeymourSecondNeighborhood.firstNeighbors D v = outN D v := by
+    ext x; simp [OAI.SeymourSecondNeighborhood.mem_firstNeighbors, mem_outN]
+  have h2 : OAI.SeymourSecondNeighborhood.secondNeighbors D v = secondOutN D v := by
+    ext x; simp [OAI.SeymourSecondNeighborhood.mem_secondNeighbors, mem_secondOutN]
+  dsimp only [OAI.SeymourSecondNeighborhood.GoodVertex] at hv
+  rw [h1, h2] at hv
+  have hN2_ge : r ≤ (secondOutN D v).card := (hdeg_out v).trans hv
+  have hdisj1 : Disjoint ({v} : Finset V) (outN D v) :=
+    Finset.disjoint_left.mpr fun z hz1 hz2 => by
+      have hvz : D v z := mem_outN.mp hz2
+      exact isQFree_irrefl (by omega) hf2 v ((mem_singleton.mp hz1) ▸ hvz)
+  have hdisj2 : Disjoint (insert v (outN D v)) (inN D v) :=
+    Finset.disjoint_left.mpr fun z hz1 hz2 => by
+      rcases mem_insert.mp hz1 with rfl | hzo
+      · exact isQFree_irrefl (by omega) hf2 z (mem_inN.mp hz2)
+      · exact isQFree_asymm (le_refl 2) hf2 (mem_outN.mp hzo) (mem_inN.mp hz2)
+  have hdisj3 : Disjoint (insert v (outN D v) ∪ inN D v) (secondOutN D v) :=
+    Finset.disjoint_left.mpr fun z hz1 hz2 => by
+      obtain ⟨hne, hnvz, y, hvy, hyz⟩ := mem_secondOutN.mp hz2
+      rcases mem_union.mp hz1 with h1 | hzi
+      · rcases mem_insert.mp h1 with rfl | hzo
+        · exact hne rfl
+        · exact hnvz (mem_outN.mp hzo)
+      · exact isQFree_no_tri hf hvy hyz (mem_inN.mp hzi)
+  have hle : ((insert v (outN D v) ∪ inN D v) ∪ secondOutN D v).card ≤ Fintype.card V := card_le_univ _
+  rw [card_union_of_disjoint hdisj3, card_union_of_disjoint hdisj2,
+    card_insert_of_notMem (Finset.disjoint_left.mp hdisj1 (mem_singleton_self v))] at hle
+  have hvo := hdeg_out v
+  exact ⟨v, hN2_ge, by omega⟩
+
+/-- **Strict Non-Regularity & `c > 1` on EVERY `n ≤ 3r` Poisson Core:**
+Combining `poisson_minimizer_dichotomy_at_3r` with `ch3_of_minInDeg_ge_r_3r` eliminates `c = 1`
+and `|N₂⁺(u0)| = r - 1` unconditionally: EVERY strongly connected `r`-out-regular `3`-free digraph
+on `n ≤ 3r` vertices has `1 < c` STRICTLY, `|N₂⁺(u0)| + 2 ≤ r`, and a Seymour witness `v_snc`
+with `|N₂⁺(v_snc)| ≥ r`, `d⁻(v_snc) < r`, and `h(v_snc) ≥ c > 1`! -/
+theorem poisson_strict_nonregular_at_3r {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
+    {D : V → V → Prop} [DecidableRel D] {r : ℕ}
+    (hr : 0 < r) (hf : IsQFree D 3) (hreg : IsOutRegular D r) (hsc : IsStronglyConnected D)
+    (hsize : Fintype.card V ≤ 3 * r) {α : V → ℝ} (hst : IsStationary D r α) :
+    let c : ℝ := ∑ v : V, α v * ((r : ℝ) - ((secondOutN D v).card : ℝ))
+    (1 : ℝ) < c ∧
+    ∃ h : V → ℝ, ∃ u0 v_snc : V,
+      (∀ v, 0 ≤ h v) ∧ h u0 = 0 ∧
+      (∀ v, h v - (∑ w ∈ outN D v, h w) / (r : ℝ) = (((secondOutN D v).card : ℝ) - (r : ℝ)) + c) ∧
+      (secondOutN D u0).card + 2 ≤ r ∧
+      r ≤ (secondOutN D v_snc).card ∧ (inN D v_snc).card < r ∧ c ≤ h v_snc := by
+  intro c
+  obtain ⟨hc_ge1, h, u0, hh0, hu0, hpois, hu0_eq, _⟩ :=
+    poisson_minimizer_dichotomy_at_3r hr hf hreg hsc hsize hst
+  obtain ⟨v_snc, hv_N2, hv_in⟩ := ch3_of_minInDeg_ge_r_3r hf (fun v => (hreg v).ge) hsize
+  have hc_gt1 : (1 : ℝ) < c := by
+    by_contra hle1
+    have hc1 : c = 1 := le_antisymm (not_lt.mp hle1) hc_ge1
+    have hin_all := (inReg_of_c_eq_one hr hf hreg hsc hsize hst hc1).2 v_snc
+    omega
+  have hu0_gap : (secondOutN D u0).card + 2 ≤ r := by
+    have hsum_nn : 0 ≤ (∑ w ∈ outN D u0, h w) / (r : ℝ) :=
+      div_nonneg (sum_nonneg fun w _ => hh0 w) (Nat.cast_nonneg r)
+    have hlt : ((secondOutN D u0).card : ℝ) + 1 < (r : ℝ) := by linarith
+    have hltN : (secondOutN D u0).card + 1 < r := by exact_mod_cast hlt
+    omega
+  have hv_h : c ≤ h v_snc := by
+    have hp := hpois v_snc
+    have hsum_nn : 0 ≤ (∑ w ∈ outN D v_snc, h w) / (r : ℝ) :=
+      div_nonneg (sum_nonneg fun w _ => hh0 w) (Nat.cast_nonneg r)
+    have hN2R : (r : ℝ) ≤ ((secondOutN D v_snc).card : ℝ) := by exact_mod_cast hv_N2
+    linarith
+  exact ⟨hc_gt1, h, u0, v_snc, hh0, hu0, hpois, hu0_gap, hv_N2, hv_in, hv_h⟩
+
+/-- **Single-Subgoal Master Reduction of Full Literal `CH(3)` (`n ≤ 3r`, ALL `r ≥ 1`):**
+Eliminates the entire regular `n = 3r` core unconditionally via `OAI.SeymourSecondNeighborhood`!
+Full literal Caccetta–Häggkvist at `q = 3` reduces to ruling out ONE SINGLE non-regular regime:
+a strongly connected `r`-out-regular `3`-free digraph on `n ≤ 3r` vertices with full proper-subset
+inductive `CH(3)`, stationary `α`, strict drift `c > 1`, exact uncapped Poisson potential `h ≥ 0`
+(`h u0 = 0`, `|N₂⁺(u0)| + 2 ≤ r`), and an explicit Seymour witness `v_snc` (`|N₂⁺(v_snc)| ≥ r`,
+`d⁻(v_snc) < r`, `h(v_snc) ≥ c > 1`)! -/
+theorem literal_CH3_of_poisson_core_3r
+    (hPoisCore : ∀ (r : ℕ), 0 < r →
+      ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V] (D : V → V → Prop) [DecidableRel D],
+        Fintype.card V ≤ 3 * r →
+        IsQFree D 3 →
+        IsOutRegular D r →
+        IsStronglyConnected D →
+        (∀ X : Finset V, X.Nonempty → X.card < Fintype.card V →
+          ∃ y ∈ X, 3 * (outN D y ∩ X).card + 1 ≤ X.card) →
+        ∀ (α : V → ℝ), IsStationary D r α →
+        let c : ℝ := ∑ x : V, α x * ((r : ℝ) - ((secondOutN D x).card : ℝ))
+        (1 : ℝ) < c →
+        ∀ (h : V → ℝ) (u0 v_snc : V),
+          (∀ v, 0 ≤ h v) → h u0 = 0 →
+          (∀ v, h v - (∑ w ∈ outN D v, h w) / (r : ℝ) =
+            (((secondOutN D v).card : ℝ) - (r : ℝ)) + c) →
+          (secondOutN D u0).card + 2 ≤ r →
+          r ≤ (secondOutN D v_snc).card → (inN D v_snc).card < r → c ≤ h v_snc →
+        False) :
+    ∀ (n r : ℕ) (G : CH.Digraph),
+      0 < n → 0 < r → n ≤ 3 * r →
+      CH.Loopless G n → CH.MinOutdegreeAtLeast G n r →
+      CH.HasDirectedCycleAtMost G n (CH.ceilDiv n r) := by
+  refine literal_CH3_of_regular_and_poisson_3r ?_ ?_
+  · intro r _ V _ _ _ D _ hcard3r hf hreg hin _ _ _
+    obtain ⟨v, _, hv_in⟩ := ch3_of_minInDeg_ge_r_3r hf (fun w => (hreg w).ge) hcard3r.le
+    have := hin v; omega
+  · intro r hr V _ _ _ D _ hsize hf hreg hsc hCH α hst _ _ _ _ _ _
+    obtain ⟨hc_gt1, h', u0', v_snc, hh0', hu0', hpois', hu0_gap, hv_N2, hv_in, hv_h⟩ :=
+      poisson_strict_nonregular_at_3r hr hf hreg hsc hsize hst
+    exact hPoisCore r hr V D hsize hf hreg hsc hCH α hst hc_gt1 h' u0' v_snc hh0' hu0' hpois' hu0_gap hv_N2 hv_in hv_h
+
 end MasterQ3Reduction
 
 end
@@ -1213,5 +1347,27 @@ info: 'LeanCH.DirectCapstone.Q3ClosureCore.literal_CH3_of_regular_and_poisson_3r
 -/
 #guard_msgs in
 #print axioms literal_CH3_of_regular_and_poisson_3r
+
+/--
+info: 'LeanCH.DirectCapstone.Q3ClosureCore.ch3_of_minInDeg_ge_r_3r' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ch3_of_minInDeg_ge_r_3r
+
+/--
+info: 'LeanCH.DirectCapstone.Q3ClosureCore.poisson_strict_nonregular_at_3r' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms poisson_strict_nonregular_at_3r
+
+/--
+info: 'LeanCH.DirectCapstone.Q3ClosureCore.literal_CH3_of_poisson_core_3r' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms literal_CH3_of_poisson_core_3r
 
 end LeanCH.DirectCapstone.Q3ClosureCore
