@@ -6,6 +6,12 @@ Research checkpoint recording the proved reductions, base cases, and certified c
 
 ## 1. Stationary-Walk Target (`Target C`) and 1-Line Bridge to `CH(3)`
 
+**Update.** [PeriodFour](PeriodFour.md) refutes Target C for a family
+of strongly connected 3-free graphs of order $3r+4$. In particular
+the universal supplies for `res_bwd_tri`, `bwd_tri_only`, `MFTC` and
+`MFTC2` are false. The successful tests below are historical. The
+conditional implications and the restricted positive results still hold.
+
 Let $D = (V, A)$ be a strongly connected $r$-out-regular oriented digraph ($r \ge 1$), and let $\alpha \in \Delta(V)$ be the unique stationary distribution of the uniform outgoing random walk $P_{uv} = \frac{1}{r}[u \to v]$, satisfying
 $$r \alpha_v \;=\; \sum_{u \in I_D(v)} \alpha_u \qquad (\forall v \in V).$$
 
@@ -98,5 +104,5 @@ Keep these exact witnesses in mind so none of the refuted strengthenings are re-
 ## 5. Next Steps When Resuming
 
 1. **Prove Eulerian `Q` / Eulerian `Target A` (Step 1 core)** using Eulerian cycle deletion, vertex splitting, and the zero-slack max-eigenvector identity (and/or the `sym_2path` LP dual).
-2. **Lift directly to `res_bwd_tri` (Step 2 $\to$ full `CH(3)`)** exploiting the fact that the residual supply $\alpha_u$ on $(u \to v) \in A$ is an exact weighted Eulerian circulation.
+2. Restrict any proposed lift to a class that excludes the [period-four obstruction](PeriodFour.md). The residual supply being Eulerian is insufficient.
 3. Formalize `f_BWD`, `Theorem BWD`, and the proved base cases (`r <= 3` oriented and `r = 4` 3-free `Q-reg`) in Lean once the all-$r$ proof architecture closes.
