@@ -149,3 +149,28 @@ has total slack $579/351$ and nonnegative individual slacks away
 from 11. The circular certificate for a child can need adjustment
 to pay for an insertion. This example concerns the two prices in
 one order, and does not obstruct the weighted bound on the child.
+
+## Why the layouts alone do not suffice
+
+With `--limits`, [check_three_steps.py](check_three_steps.py)
+checks two saturated prime graphs with positive equalizers in both
+directions. In each orientation it enumerates every cyclic order up to
+rotation. From the vertices satisfying the three-step bound it removes
+any vertex whose farthest successor is no longer present. The survivors
+are nonempty exactly when there is an eligible cycle. The search also
+enumerates the ordered three-pair choices independently of the cyclic
+order.
+
+Neither graph admits either layout, even after reversing all arcs.
+The table gives alternative nonnegative column prices on the original
+orientation, before normalization.
+
+| Outgoing row masks | Price vector |
+|---|---|
+| `78,148,136,208,288,69,130,272,33` | `1,0,1,0,1,1,1,1,1` |
+| `2,396,552,736,37,513,17,880,628,65` | `3,2,1,2,0,0,3,0,1,0` |
+
+The checker verifies these prices and corresponding reverse prices
+using integer arithmetic. Thus absence of these layouts does not
+prevent a weighted CH certificate. The tests leave open other
+reductions, including the use of blocks.

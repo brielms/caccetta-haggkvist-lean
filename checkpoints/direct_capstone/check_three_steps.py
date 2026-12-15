@@ -1,10 +1,13 @@
 """Integer checks for ThreeSteps.md. Run on Colab without -O."""
-from itertools import product
+import argparse
+from itertools import permutations, product
 import numpy as np
 
 from check_common_child import separated
 from check_cyclic_width import circle, read_rule
+from check_graph_discounts import NINE
 from check_neighborhood_weights import matrix
+from check_pivot_routing import flat_weights
 from check_prime_transfers import is_prime
 from check_restore_prices import safe, saturated
 
@@ -112,9 +115,77 @@ def insertion():
     print("insertion", candidates, "alternative", sum(gaps), sum(q))
 
 
+def has_turn_order(a):
+    """Remove rotations by placing vertex zero first."""
+    n = len(a)
+    out = [set(np.flatnonzero(row)) for row in a]
+    assert all(out)
+    for rest in permutations(range(1, n)):
+        order = (0,) + rest
+        # The first successor encountered walking backward is farthest.
+        f, d = [], []
+        for i, v in enumerate(order):
+            k = next(k for k in range(1, n) if order[i-k] in out[v])
+            f.append((i-k) % n)
+            d.append(n-k)
+        live = {i for i in range(n) if d[i]+d[f[i]]+d[f[f[i]]] <= n+1}
+        while live:
+            keep = {i for i in live if f[i] in live}
+            if keep == live:
+                return True
+            live = keep
+    return False
+
+
+def has_pair_chart(a):
+    n = len(a)
+    out = [set(np.flatnonzero(row)) for row in a]
+    for t in permutations(range(n), 6):
+        if t[0] > min(t[2], t[4]):
+            continue  # rotation of the three pairs
+        if any(t[i] in out[t[i+1]] for i in (0, 2, 4)):
+            continue
+        if any(t[v] in out[t[u]] for i in (0, 2, 4) for u in (i, i+1)
+               for v in ((i+4) % 6, (i+5) % 6)):
+            continue
+        if any(sum(t[v] in out[t[u]] for v in ((i+2) % 6, (i+3) % 6)) > 1
+               for i in (0, 2, 4) for u in (i, i+1)):
+            continue
+        if any(sum(t[v] in out[t[u]] for u in (i, i+1)) > 1
+               for i in (0, 2, 4) for v in ((i+2) % 6, (i+3) % 6)):
+            continue
+        if all(sum(v in out[t[i]] or v in out[t[i+1]] for i in (0, 2, 4)) <= 1
+               for v in set(range(n))-set(t)):
+            return True
+    return False
+
+
+def limits():
+    cases = [
+        (NINE, [1, 0, 1, 0, 1, 1, 1, 1, 1], [1, 1, 0, 1, 1, 1, 0, 1, 1]),
+        ([2, 396, 552, 736, 37, 513, 17, 880, 628, 65],
+         [3, 2, 1, 2, 0, 0, 3, 0, 1, 0], [2, 3, 0, 3, 1, 1, 2, 0, 0, 0])
+    ]
+    for rows, p, v in cases:
+        a = matrix(rows)
+        saturated(a)
+        assert is_prime(a)
+        for b, z in ((a, p), (a.T, v)):
+            assert min(flat_weights(b, 3)[0]) > 0
+            assert not has_turn_order(b) and not has_pair_chart(b)
+            assert min(z) >= 0 and sum(z) > 0
+            assert max(np.array(z) @ (np.eye(len(a), dtype=int) + 3*b - 1)) <= 0
+        print("neither layout in either orientation", len(rows))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Assertions required")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--limits", action="store_true")
+    options = parser.parse_args()
     pairs()
     rotations(131)
     insertion()
+    if options.limits:
+        limits()
