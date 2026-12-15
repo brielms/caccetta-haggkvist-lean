@@ -550,6 +550,7 @@ import checkpoints.direct_capstone.DirectCH.GapHead
 import checkpoints.direct_capstone.DirectCH.GapMoment
 import checkpoints.direct_capstone.DirectCH.HingeCover
 import checkpoints.direct_capstone.DirectCH.HingeTilt
+import checkpoints.direct_capstone.DirectCH.ArcChoice
 import checkpoints.direct_capstone.DirectCH.GapColumnBound
 import checkpoints.direct_capstone.DirectCH.GapRecursion
 import checkpoints.direct_capstone.DirectCH.GapFractionalPlay
@@ -750,6 +751,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `HingeTilt` reduces the supply to prime, strong, completed graphs.
    A certificate in either direction suffices. Alternatively both
    directions can use the relaxed bounds from the mass comparison.
+   `ArcSavings` through `ArcChoice` remove the normalization on the
+   head prices in `Q3ArcHeadClosure`. The minimum over incoming rates
+   and zero is computed independently at each vertex. It suffices
+   to beat the total mass on one orientation of a prime first failure.
    `GapPotential` through `GapRecursion` let the retained vertices
    depend on the row prices. Each retained vertex may omit up to
    47 successors. Larger omissions can be handled recursively.
@@ -21476,6 +21481,66 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_prime_hinge_strategy' depends on axi
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_prime_hinge_strategy
+
+/--
+info: 'LeanCH.DirectCapstone.Q3ArcHeadClosure.pure_arc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.Q3ArcHeadClosure.pure_arc_bound
+
+/--
+info: 'LeanCH.DirectCapstone.ArcSavings.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcSavings.regroup
+
+/--
+info: 'LeanCH.DirectCapstone.ArcSavings.core_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcSavings.core_bound
+
+/--
+info: 'LeanCH.DirectCapstone.ArcSavings.core_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcSavings.core_best
+
+/--
+info: 'LeanCH.DirectCapstone.ArcSavings.cheapest' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcSavings.cheapest
+
+/--
+info: 'LeanCH.DirectCapstone.ArcSavings.core_shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcSavings.core_shortfall
+
+/--
+info: 'LeanCH.DirectCapstone.ArcSavings.of_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcSavings.of_first
+
+/--
+info: 'LeanCH.DirectCapstone.ArcSavings.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcSavings.rates
+
+/--
+info: 'LeanCH.DirectCapstone.ArcSavings.win_of_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.ArcSavings.win_of_saving
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_arc_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_arc_choices
 
 /--
 info: 'LeanCH.DirectCapstone.GapPotential.drift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -875,23 +875,18 @@ lemma shiftCore_quadratic_gap {D : V → V → Prop} [DecidableRel D] {w : V →
   rw [← sum_sub_distrib]
   simp_rw [hrow, sum_add_distrib, mul_sub, sum_sub_distrib, hsym, sub_self, zero_add]
 
-/-- **Pure Arc-Only Primal Implies `False` on `ShiftCore`:**
-Given ANY `ShiftCore D w` and coverage rates `h` (`RowRates` on `reachGap D i`), if there exists
-a single nonnegative vector `γ : V → ℝ` with `∑ j, w j * γ j = ∑ j, w j` satisfying
-$$\sum_{i \to j} w_i w_j \Bigl[\max(0, \gamma_j - h_{ij}) \cdot U_{ij} + \max(0, h_{ij} - \gamma_j) \cdot (-L_{ij})\Bigr] \le 2 \sum_j w_j \gamma_j D_j,$$
-then `False` (yielding `2 * ∑ w ≤ 0`)! -/
-theorem pure_arc_primal_implies_false [Nonempty V] {D : V → V → Prop} [DecidableRel D]
+/-- The Hall comparison before normalizing the head prices. Keeping
+their actual mass allows independent choices at different heads. -/
+theorem pure_arc_bound [Nonempty V] {D : V → V → Prop} [DecidableRel D]
     {w : V → ℝ} (C : ShiftCore D w) {h : V → V → ℝ}
     (hH : ∀ i, RowRates (fun S => ∑ y ∈ reachGap D i S, w y) w (outN D i) (h i))
-    {γ : V → ℝ} (hγ_nn : ∀ j, 0 ≤ γ j) (hγ_mass : (∑ j : V, w j * γ j) = ∑ j : V, w j)
-    (hprimal :
-      (∑ i : V, w i * ∑ j ∈ outN D i, w j *
+    {γ : V → ℝ} (hγ_nn : ∀ j, 0 ≤ γ j) :
+    (∑ i, w i) + (∑ j, w j * γ j) +
+        2 * (∑ j, w j * γ j * ((∑ i ∈ inN D j, w i) - ∑ k ∈ outN D j, w k)) ≤
+      ∑ i, w i * ∑ j ∈ outN D i, w j *
           (max (0 : ℝ) (γ j - h i j) * arcUpper D h i j +
-           max (0 : ℝ) (h i j - γ j) * (-arcLower D h i j))) ≤
-        2 * ∑ j : V, w j * γ j * ((∑ i ∈ inN D j, w i) - ∑ k ∈ outN D j, w k)) :
-    False := by
+           max (0 : ℝ) (h i j - γ j) * (-arcLower D h i j)) := by
   have hf2 : IsQFree D 2 := fun t ht hle => C.hf t ht (by omega)
-  have hWpos : 0 < ∑ v : V, w v := sum_pos (fun v _ => C.hw_pos v) univ_nonempty
   -- Construct reverse coverage rates `g` on `revReachGap D j`!
   have hg_ex : ∀ j : V, ∃ g_j, RowRates (fun S => ∑ y ∈ revReachGap D j S, w y) w (inN D j) g_j := fun j =>
     exists_rowRates _ (by
@@ -1131,7 +1126,7 @@ theorem pure_arc_primal_implies_false [Nonempty V] {D : V → V → Prop} [Decid
     linarith
   have hcomb_gamma :
       (∑ j : V, w j * γ j * ∑ k ∈ gapN D j, w k) - (∑ j : V, w j * γ j * ∑ i ∈ inN D j, w i) =
-        -2 * (∑ j : V, w j * γ j * ((∑ i ∈ inN D j, w i) - ∑ k ∈ outN D j, w k)) - ∑ v : V, w v := by
+        -2 * (∑ j : V, w j * γ j * ((∑ i ∈ inN D j, w i) - ∑ k ∈ outN D j, w k)) - ∑ j : V, w j * γ j := by
     rw [← sum_sub_distrib]
     have hpt : ∀ j : V,
         w j * γ j * (∑ k ∈ gapN D j, w k) - w j * γ j * (∑ i ∈ inN D j, w i) =
@@ -1141,9 +1136,27 @@ theorem pure_arc_primal_implies_false [Nonempty V] {D : V → V → Prop} [Decid
           = w j * γ j * ((∑ k ∈ gapN D j, w k) - (∑ i ∈ inN D j, w i)) := by ring
         _ = w j * γ j * (-2 * ((∑ i ∈ inN D j, w i) - ∑ k ∈ outN D j, w k) - 1) := by rw [h1]
         _ = -2 * (w j * γ j * ((∑ i ∈ inN D j, w i) - ∑ k ∈ outN D j, w k)) - w j * γ j := by ring
-    simp_rw [hpt, sum_sub_distrib, ← mul_sum, hγ_mass]
+    simp_rw [hpt, sum_sub_distrib, ← mul_sum]
   have hquad := shiftCore_quadratic_gap C
   linarith
+
+/-- **Pure Arc-Only Primal Implies `False` on `ShiftCore`:**
+Given ANY `ShiftCore D w` and coverage rates `h` (`RowRates` on `reachGap D i`), if there exists
+a single nonnegative vector `γ : V → ℝ` with `∑ j, w j * γ j = ∑ j, w j` satisfying
+$$\sum_{i \to j} w_i w_j \Bigl[\max(0, \gamma_j - h_{ij}) \cdot U_{ij} + \max(0, h_{ij} - \gamma_j) \cdot (-L_{ij})\Bigr] \le 2 \sum_j w_j \gamma_j D_j,$$
+then `False` (yielding `2 * ∑ w ≤ 0`)! -/
+theorem pure_arc_primal_implies_false [Nonempty V] {D : V → V → Prop} [DecidableRel D]
+    {w : V → ℝ} (C : ShiftCore D w) {h : V → V → ℝ}
+    (hH : ∀ i, RowRates (fun S => ∑ y ∈ reachGap D i S, w y) w (outN D i) (h i))
+    {γ : V → ℝ} (hγ_nn : ∀ j, 0 ≤ γ j) (hγ_mass : (∑ j : V, w j * γ j) = ∑ j : V, w j)
+    (hprimal :
+      (∑ i : V, w i * ∑ j ∈ outN D i, w j *
+          (max (0 : ℝ) (γ j - h i j) * arcUpper D h i j +
+           max (0 : ℝ) (h i j - γ j) * (-arcLower D h i j))) ≤
+        2 * ∑ j : V, w j * γ j * ((∑ i ∈ inN D j, w i) - ∑ k ∈ outN D j, w k)) :
+    False := by
+  have hWpos : 0 < ∑ v : V, w v := sum_pos (fun v _ => C.hw_pos v) univ_nonempty
+  linarith only [pure_arc_bound C hH hγ_nn, hγ_mass, hprimal, hWpos]
 
 /-- **Pure Arc-Only Dual Implies Pure Arc-Only Primal (via Sion Minimax on `Δ(V) × ∏ [L, U]`):**
 If for every arc charge `z : V → V → ℝ` in `[arcLower D h i j, arcUpper D h i j]` there is a
