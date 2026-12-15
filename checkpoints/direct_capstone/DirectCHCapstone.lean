@@ -508,6 +508,12 @@ import checkpoints.direct_capstone.DirectCH.LinkSub
 import checkpoints.direct_capstone.DirectCH.LinkBill
 import checkpoints.direct_capstone.DirectCH.LinkClosure
 import checkpoints.direct_capstone.DirectCH.LinkPath
+import checkpoints.direct_capstone.DirectCH.ArcProjection
+import checkpoints.direct_capstone.DirectCH.RowSupport
+import checkpoints.direct_capstone.DirectCH.ArcAlternative
+import checkpoints.direct_capstone.DirectCH.ArcSlack
+import checkpoints.direct_capstone.DirectCH.ArcPivot
+import checkpoints.direct_capstone.DirectCH.WalkSlack
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -685,6 +691,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `MixDual` proves the converse for walk mixtures. `OpenTwentyEight`
    gives a strict separation from stationary solutions. `LinkClosure`
    lifts the arc inequalities with a correction at the endpoints.
+   `ArcPivot` reduces the unrestricted case to finding a cheaper arc
+   against an independent subsystem of at most n tight arcs.
+   `WalkSlack` gives sparse certificates for both outcomes at each
+   positive walk length, counting the strictly paid columns as well.
    `ShortArcProduct` through `ShortArcOriented` transfer the coefficient
    to the number of outgoing arcs on digons or triangles in arbitrary
    loopless digraphs. The sharp incidence inequality is equivalent
@@ -18860,3 +18870,153 @@ info: 'LeanCH.DirectCapstone.SquareLift.Eleven.family' depends on axioms: [prope
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.SquareLift.Eleven.family
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Table.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Table.exchange
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Table.closest' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Table.closest
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Table.Frame.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Table.Frame.strict
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Table.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Table.compress
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Table.neutral_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Table.neutral_of_zero
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Table.basis_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Table.basis_of_pos
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Table.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Table.alternative
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Table.Basis.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Table.Basis.pair
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Table.Basis.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Table.Basis.energy_eq
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Table.Basis.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Table.Basis.nearest
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Table.Basis.not_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Table.Basis.not_neutral
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Table.unit_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Table.unit_frame
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Table.Neutral.vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Table.Neutral.vector
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Table.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Table.unpack
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Table.forbid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Table.forbid
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.ArcCore.neutral_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.ArcCore.neutral_pays
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.ArcCore.active_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.ArcCore.active_cover
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.ArcCore.PivotTest.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.ArcCore.PivotTest.test
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.WalkTable.valid' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.WalkTable.valid
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.WalkTable.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.WalkTable.lift
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.WalkTable.pay_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.WalkTable.pay_open
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.WalkTable.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.WalkTable.exclude
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.WalkTable.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.WalkTable.alternative
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.WalkTable.sparse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.WalkTable.sparse_iff
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_arc_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_arc_pivot
