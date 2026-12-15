@@ -46,6 +46,9 @@ $$
 This test has no size condition (1). Each row can also be checked by
 flow, connecting its successors with demand $1-x_j$ to their reachable
 nonneighbors of unit capacity, with an extra shared capacity $|O_i|-r$.
+The [overlap construction](RimOverlap.md) shows that forcing all
+prices to be zero or one can increase the minimum total by an
+unbounded factor on strongly connected out-regular 3-free graphs.
 
 For a direct construction it suffices to assign any nonnegative
 tentative prices $z$. Clip at one. When checking a cut $T$, remove
