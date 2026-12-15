@@ -539,6 +539,7 @@ import checkpoints.direct_capstone.DirectCH.WindowExit
 import checkpoints.direct_capstone.DirectCH.TurnPairs
 import checkpoints.direct_capstone.DirectCH.GroupTurns
 import checkpoints.direct_capstone.DirectCH.ReleaseRanks
+import checkpoints.direct_capstone.DirectCH.FocusLiteral
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -694,6 +695,11 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    orders and bounding the mass of the resulting selected arcs.
    `DuplexRaise` and `DuplexCap` use a price increase on the
    well-covered exterior to limit every selected row individually.
+   `ArcLayers` charges a separate price per arc. `FocusPressure`
+   through `FocusLiteral` use one target and the 52 percent
+   lower-tail bound to control every pair of disjoint sets with
+   no arcs from the first to the second. At n ≤ 3r, one indegree
+   h with 400(h + 1) + 1267r ≥ 600n gives the literal conclusion.
    `DiagonalRows` through `DiagonalCore` allow the last residual to
    lose its root and bound the cost of restoring prescribed directions.
    `DiagonalPrices` through `DiagonalLiteral` prove literal CH at three
@@ -20566,3 +20572,93 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_adjusted_charge' depends on axioms: 
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_adjusted_charge
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.ArcLayer.scale_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.ArcLayer.scale_of
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.ArcLayer.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.ArcLayer.bound
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Focus.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Focus.single
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Focus.Zone.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Focus.Zone.grow
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Focus.Zone.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Focus.Zone.cuts
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Focus.Zone.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Focus.Zone.point
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Focus.Zone.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Focus.Zone.total
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Focus.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Focus.constants
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Focus.diff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Focus.diff_pos
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Focus.pool_zone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Focus.pool_zone
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Focus.Pool.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Focus.Pool.expansion
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Focus.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Focus.rectangle
+
+/--
+info: 'LeanCH.DirectCapstone.PathPrune.Focus.indegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PathPrune.Focus.indegree
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_missed_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_missed_rectangle
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_one_indegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_one_indegree

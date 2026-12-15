@@ -202,6 +202,12 @@ $377.996997$. This comparison concerns the two coefficient tests alone.
 
 ## Extension using one large indegree
 
+**Update.** The [arc-price argument](FocusBounds.md) proves a stronger
+statement in Lean. The original two hypotheses below imply
+$400(h+1)+1267r\ge600n$ for the specified indegree $h$, so the
+literal conclusion now follows from `literal_CH3_of_one_indegree`.
+The proof below records the earlier method.
+
 **Paper argument.** This extension is separate from the Lean bound above.
 Suppose the minimum outdegree is at least $r\ge0.342n$ and some vertex
 has indegree at least $0.427492n$. Then there is a directed cycle
