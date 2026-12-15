@@ -2,6 +2,8 @@
 
 [`DirectCHCapstone.lean`](DirectCHCapstone.lean) imports the [proof modules](DirectCH/) and checks their public results with `#print axioms`.
 
+**[Sharp weighted CH from a cyclic order](CyclicWidth.md).** [CyclicWidth](DirectCH/CyclicWidth.lean) proves the weighted bound at every order for 3-free graphs in which each arc advances at most `(n + 1) / 3` positions around the circle. [WindowBits](DirectCH/WindowBits.lean) verifies the local integer rule for the extra position at order `3r + 2`. [WindowFamily](DirectCH/WindowFamily.lean) allows repeatedly substituting graphs or choosing one row per block. The general problem of finding a suitable reduction remains open.
+
 **[Restoring a lightest deletion](DonorPrices.md).** [SoleEscape](DirectCH/SoleEscape.lean) selects a minimum-weight vertex in any nonempty set while protecting the last missed successors of internal arcs. [LightChild](DirectCH/LightChild.lean) turns the restored column into a bound on average parent outdegree for exactly the weights minimized there. [DonorCover](DirectCH/DonorCover.lean) allows a separate adaptive choice of price and donor. [DonorExit](DirectCH/DonorExit.lean) gives the open alternative sufficient for literal CH(3).
 
 **[Priority choices on short closed walks](RankedCorners.md).** [RankedLaw](DirectCH/RankedLaw.lean) gives linear certificates for fixed and adaptive orders. [RankedSullivan](DirectCH/RankedSullivan.lean) proves a weighted Sullivan inequality and sharp weighted CH at the same vertex. [RankedReturns](DirectCH/RankedReturns.lean) reduces the adaptive case to covering vertices by squares with one reply per incoming arc. Constructing a distribution of these replies for every remaining prime graph is open.

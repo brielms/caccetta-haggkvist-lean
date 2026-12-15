@@ -533,6 +533,7 @@ import checkpoints.direct_capstone.DirectCH.RowOrders
 import checkpoints.direct_capstone.DirectCH.HeadExit
 import checkpoints.direct_capstone.DirectCH.RankedReturns
 import checkpoints.direct_capstone.DirectCH.DonorExit
+import checkpoints.direct_capstone.DirectCH.WindowExit
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -760,6 +761,14 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    those weights minimized at that vertex. `DonorExit` reduces CH(3)
    to finding a transfer plan or passing this total slack test on
    every such deletion in one orientation. The general test is open.
+   `CyclicWidth` proves sharp weighted CH(3) whenever every arc of
+   a 3-free graph advances at most (n + 1)/3 places in a cyclic order.
+   `ArcTurns` counts crossings along farthest choices. At n = 3r + 2
+   `WindowBits` through `WindowOrder` give a common price by signed
+   coefficients on overlapping triples. `WindowFamily` lifts through
+   substitutions and allows one selected row per block. `WindowExit`
+   combines smaller quotients and the circular case with the open
+   deletion test. The circular order hypothesis is substantive.
    `ShortArcProduct` through `ShortArcOriented` transfer the coefficient
    to the number of outgoing arcs on digons or triangles in arbitrary
    loopless digraphs. The sharp incidence inequality is equivalent
@@ -20201,3 +20210,141 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_deletion_lift' depends on axioms: [p
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_deletion_lift
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.table' does not depend on any axioms
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.table
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.rates
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.sum_price_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.sum_price_mul
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.Frame.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.Frame.base
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.Frame.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.Frame.bill
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.Frame.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.Frame.column
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.Frame.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.Frame.law
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.Law.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.Law.weighted
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.frame_of_narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.frame_of_narrow
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.narrow_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.narrow_law
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.law_of_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.law_of_third
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.law_of_narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.law_of_narrow
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.weighted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.weighted_iff
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.Picks.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.Picks.compare
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.Picks.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.Picks.row
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.Law.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.Law.blocks
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.Picks.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.Picks.narrow
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.Picks.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.Picks.descend
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Window.Reduction.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Window.Reduction.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Turns.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Turns.subset
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Turns.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Turns.law
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_circular_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_circular_blocks
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_window_or_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_window_or_lift
