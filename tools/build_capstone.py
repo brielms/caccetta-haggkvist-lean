@@ -165,6 +165,7 @@ def entry_files() -> list[str]:
         "checkpoints/direct_capstone/DirectCH/Q3DualMaximalCore.lean",
         "checkpoints/direct_capstone/DirectCH/Q3ArcHeadClosure.lean",
         "checkpoints/direct_capstone/DirectCH/Q3KirchhoffClosure.lean",
+        "checkpoints/direct_capstone/DirectCH/Q3BoxGapCore.lean",
         "checkpoints/direct_capstone/TightTwoStepWitness.lean",
     ]
     reg_path = ROOT / here / "check_regressions.sh"
