@@ -9353,9 +9353,9 @@ theorem wmf1_minimal_subset_peeling {D : V → V → Prop} [DecidableRel D] {r :
   rw [card_union_of_disjoint hdisj, card_erase_of_mem huMax] at hle
   omega
 
-/-! ### Private Structural Helpers for Small `3`-Free Induced Subdigraphs (`|S| ≤ 5`) -/
+/-! ### Structural Helpers for Small `3`-Free Induced Subdigraphs (`|S| ≤ 5`) -/
 
-private lemma oriented_edges_le_choose_two {D : V → V → Prop} [DecidableRel D]
+lemma oriented_edges_le_choose_two {D : V → V → Prop} [DecidableRel D]
     (hf2 : IsQFree D 2) (S : Finset V) :
     2 * (∑ x ∈ S, (outN D x ∩ S).card) ≤ S.card * (S.card - 1) := by
   have h1 : (∑ x ∈ S, (outN D x ∩ S).card) = ∑ x ∈ S, ∑ y ∈ S, if D x y then 1 else 0 := by
@@ -9395,7 +9395,7 @@ private lemma oriented_edges_le_choose_two {D : V → V → Prop} [DecidableRel 
     rw [sum_congr rfl hinner, sum_const, smul_eq_mul]
   omega
 
-private lemma threeFree_card_le_three_exists_sink {D : V → V → Prop} [DecidableRel D]
+lemma threeFree_card_le_three_exists_sink {D : V → V → Prop} [DecidableRel D]
     (hf : IsQFree D 3) {S : Finset V} (hne : S.Nonempty) (hle : S.card ≤ 3) :
     ∃ x ∈ S, outN D x ∩ S = ∅ := by
   by_contra h
@@ -9403,7 +9403,7 @@ private lemma threeFree_card_le_three_exists_sink {D : V → V → Prop} [Decida
   obtain ⟨L, _, hLge, hLle, _, _, _, _⟩ := exists_min_cycle_in_noSink hf hne h
   omega
 
-private lemma threeFree_card_four_noSink_edges {D : V → V → Prop} [DecidableRel D]
+lemma threeFree_card_four_noSink_edges {D : V → V → Prop} [DecidableRel D]
     (hf : IsQFree D 3) {S : Finset V} (hcard : S.card = 4)
     (hns : ∀ x ∈ S, (outN D x ∩ S).Nonempty) :
     (∑ x ∈ S, (outN D x ∩ S).card) = 4 := by
@@ -9453,7 +9453,7 @@ private lemma threeFree_card_four_noSink_edges {D : V → V → Prop} [Decidable
     rw [sum_congr hSeq.symm fun _ _ => rfl, sum_image (fun a _ b _ h => hinj h)]
   rw [hSsum, sum_congr rfl fun i _ => hdeg1 i, sum_const, card_univ, Fintype.card_fin, smul_eq_mul, mul_one]
 
-private lemma threeFree_card_three_edges_three {D : V → V → Prop} [DecidableRel D]
+lemma threeFree_card_three_edges_three {D : V → V → Prop} [DecidableRel D]
     (hf : IsQFree D 3) {S : Finset V} (hcard : S.card = 3)
     (he : (∑ x ∈ S, (outN D x ∩ S).card) = 3) :
     ∃ w1 w2 w3 : V, S = {w1, w2, w3} ∧ w1 ≠ w2 ∧ w1 ≠ w3 ∧ w2 ≠ w3 ∧
@@ -9531,7 +9531,7 @@ private lemma threeFree_card_three_edges_three {D : V → V → Prop} [Decidable
   have h13 : D w1 w3 := mem_outN.mp (mem_inter.mp (h1_eq.symm ▸ mem_insert_of_mem (mem_singleton_self w3))).1
   exact ⟨w1, w2, w3, hSeq, hw1_ne2, hw1_ne3, hw2_ne3, h12, h13, h23, hd3, hd2, hd1⟩
 
-private lemma threeFree_card_four_edges_six {D : V → V → Prop} [DecidableRel D]
+lemma threeFree_card_four_edges_six {D : V → V → Prop} [DecidableRel D]
     (hf : IsQFree D 3) {S : Finset V} (hcard : S.card = 4)
     (he : (∑ x ∈ S, (outN D x ∩ S).card) = 6) :
     ∃ z1 z2 z3 z4 : V, S = {z1, z2, z3, z4} ∧
@@ -9613,7 +9613,7 @@ private lemma threeFree_card_four_edges_six {D : V → V → Prop} [DecidableRel
     by rw [hz40, card_empty], by rw [hadd1 z3 hz3S3, hd3],
     by rw [hadd1 z2 hz2S3, hd2], by rw [hadd1 z1 hz1S3, hd1]⟩
 
-private lemma threeFree_card_five_noSink_props {D : V → V → Prop} [DecidableRel D]
+lemma threeFree_card_five_noSink_props {D : V → V → Prop} [DecidableRel D]
     (hf : IsQFree D 3) {F : Finset V} (hcard : F.card = 5)
     (hns : ∀ x ∈ F, (outN D x ∩ F).Nonempty) :
     (∑ x ∈ F, (outN D x ∩ F).card) ≤ 8 ∧
