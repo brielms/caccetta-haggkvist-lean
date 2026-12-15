@@ -4,6 +4,7 @@ import json
 from collections import Counter
 from fractions import Fraction as F
 from math import lcm
+from random import Random
 
 import networkx as nx
 import numpy as np
@@ -84,6 +85,11 @@ def automatic(a, w, u=None):
     for (i,j), p in h.items():
         c[j] = min(c[j], p)
     v = [p*t for p,t in zip(c,w)]
+    bill, raw, s = account(a, w, u, v)
+    return bill, raw, [1-z for z in c], s
+
+
+def account(a, w, u, v):
     x = [z-t for z,t in zip(w,v)]
     _, s = levels(a, u, v)
     assert all(0 <= z <= 1 for z in s.values())
@@ -91,12 +97,98 @@ def automatic(a, w, u=None):
     credit = sum((u[i]*u[j]*s[i,j]*s[j,i] for i,j in s), F(0))
     raw = 2*sum(u[int(i)]*x[int(j)] for i,j in zip(*np.nonzero(a)))
     raw += sum(x[i]*x[j] - 2*w[i]*x[j] - (0 if diag[i,j] else v[i]*v[j]) for i,j in s)
-    return raw-credit, raw, [1-z for z in c], s
+    return raw-credit, raw, s
 
 
 NINE = [78, 148, 136, 208, 288, 69, 130, 272, 33]
 SIXTEEN = [2062, 7184, 20498, 41476, 20672, 4099, 905, 41, 163, 59648,
            8392, 58368, 3648, 33076, 1440, 16692]
+
+
+BANKS = (130816, 433921, 290689, 233221, 240449, 30477, 355105, 317201, 261632,
+         523264, 116817920, 116477952, 116556800, 116721664, 83006464, 116793344,
+         116413440, 133439488, 133695488, 511, 34078974, 72876154, 43516028,
+         35127518, 67633279, 17301758, 5243134)
+
+
+def obstruction(a):
+    """A regular oriented row with no good second arc forces a triangle."""
+    gaps, _ = data(a)
+    for i, j in zip(*np.nonzero(a)):
+        if not np.any(gaps[i]*a[j]):
+            return int(i), int(j)
+    return None
+
+
+def boundaries():
+    for r in range(1, 10):
+        a = circulant(3*r+1, r)
+        bill, _, discounts, _ = automatic(a, [1]*len(a))
+        assert bill == 0 and max(discounts) == 0
+        if r >= 2:
+            a = circulant(3*r, r)
+            n = len(a)
+            assert np.trace(a @ a @ a) > 0 and obstruction(a) is None
+            bill, _, discounts, _ = automatic(a, [1]*n)
+            assert discounts == [F(1, r)]*n
+            assert bill == F(n*(3*r-1), r*r) < 2*n
+    a = matrix(BANKS)
+    assert np.all(a.sum(axis=1) == 9)
+    i, j = obstruction(a)
+    k = next(k for k in range(len(a)) if a[j,k] and a[k,i])
+    print('regular controls passed, bank triangle', i, j, k)
+
+
+def check_template(base, cells):
+    """Check both price rounds after substitution and the additive bill."""
+    a = substitute(base, cells)
+    assert not np.trace(a @ a @ a)
+    w, _ = flat_weights(a, 3)
+    assert min(w) > 0
+    bill, _, x, _ = automatic(a, w)
+    v = [wi*(1-d) for wi,d in zip(w,x)]
+    blocks = []
+    start = 0
+    for b in cells:
+        blocks.append(slice(start, start+len(b)))
+        start += len(b)
+    W = [sum(w[t]) for t in blocks]
+    V = [sum(v[t]) for t in blocks]
+    _, _, top, _ = automatic(base, W)
+    outside = account(base, W, W, V)[0]
+    total = outside
+    for i, (part, t) in enumerate(zip(cells, blocks)):
+        _, _, inner, _ = automatic(part, w[t])
+        assert x[t] == [max(d,top[i]) for d in inner]
+        total += account(part, w[t], w[t], v[t])[0]
+    assert total == bill
+    return W, V, outside
+
+
+def templates():
+    unit = np.zeros((1,1),int)
+    for r in range(1, 5):
+        n = 3*r+1
+        a = circulant(n,r)
+        cells = [unit]*n
+        cells[0] = matrix(NINE)
+        cells[r] = matrix(CASES[0][0])
+        W, V, outside = check_template(a, cells)
+        z = [W[(j+r) % n] - V[j] for j in range(n)]
+        assert min(z) >= 0
+        gaps, _ = data(a)
+        lower = 2*sum(W[i]*W[j]*(int(a[i,j])-int(gaps[i,j]))
+                      for i in range(n) for j in range(n))
+        _, raw, _ = account(a, W, W, V)
+        assert raw-lower == sum(z[int(i)]*z[int(j)] for i,j in zip(*np.nonzero(gaps)))
+        assert lower <= outside <= raw
+        if r == 1:
+            assert lower == outside
+    base = matrix(NINE)
+    cells = [unit]*len(base)
+    cells[3] = matrix(CASES[0][0])
+    check_template(base, cells)
+    print('template identities passed')
 
 
 def nested():
@@ -142,6 +234,29 @@ def replay(number):
         print(seed, dict(count))
 
 
+def extensions():
+    """Stress the reserve term at one, two or three substituted vertices."""
+    rng = Random(1045)
+    cases = [c[0] for c in CASES]+[NINE, SIXTEEN]
+    unit = np.zeros((1,1), int)
+    stats = Counter()
+    for k in range(280):
+        r = 1+k%10 if k < 90 else rng.randrange(1,8)
+        base = circulant(3*r+1, r)
+        cells = [unit]*len(base)
+        size = 1 if k < 90 else rng.randrange(1,4)
+        for i in rng.sample(range(len(base)), size):
+            cells[i] = matrix(cases[k//10 if k < 90 else rng.randrange(len(cases))])
+        a = substitute(base, cells)
+        w, _ = flat_weights(a, 3)
+        assert min(w) > 0 and not np.trace(a @ a @ a)
+        bill, raw, _, _ = automatic(a, w)
+        stats['tested'] += 1
+        stats['raw > 0'] += int(raw > 0)
+        stats['bill > 0'] += int(bill > 0)
+    print('extensions', dict(stats))
+
+
 def inspect(rows, mode):
     if not isinstance(rows, list) or not rows or not all(
             type(v) is int and 0 <= v < (1 << len(rows)) for v in rows):
@@ -157,6 +272,14 @@ def inspect(rows, mode):
             u, w = [sum(w)*v for v in back], [sum(back)*v for v in w]
     if min(u+w) <= 0:
         raise ValueError("The requested equalizers are not strictly positive")
+    off = obstruction(a)
+    if off is not None:
+        i, j = off
+        print('no continuation to a gap on arc', i, j)
+        if np.all(a.sum(axis=1) == a.sum(axis=1)[0]):
+            k = next(k for k in range(len(a)) if a[j,k] and a[k,i])
+            print('directed triangle', i, j, k)
+        return
     bill, raw, discounts, spare = automatic(a, w, u)
     print('relative discounts', list(map(str, discounts)))
     print('gap reserves', {k: str(v) for k,v in spare.items() if v})
@@ -170,17 +293,24 @@ def inspect(rows, mode):
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("Run without -O")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--rows', type=json.loads, help='JSON list of outgoing bitmasks')
     parser.add_argument('--mode', choices=['forward', 'reverse', 'unit'], default='forward')
     parser.add_argument('--draws', type=int, default=0, help='attempts per seed')
+    parser.add_argument('--extensions', action='store_true', help='280 circulant substitutions')
     args = parser.parse_args()
     if args.rows is None:
+        boundaries()
+        templates()
         nested()
     else:
         inspect(args.rows, args.mode)
     if args.draws:
         replay(args.draws)
+    if args.extensions:
+        extensions()
 
 
 if __name__ == '__main__':

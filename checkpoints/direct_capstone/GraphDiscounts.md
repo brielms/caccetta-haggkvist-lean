@@ -46,8 +46,10 @@ $$
 $$
 Assume the initial prices are positive on arcs. Lean proves this
 under the 3-free assumption for regular rows and for a first shifted
-failure with the weights below. On an input containing a short cycle
-a zero price can make the numerical procedure inapplicable.
+failure with the weights below. If a first arc has no continuation
+to a gap, the checker reports the arc. On an oriented regular input
+it also reports a triangle through that arc. The head has as many
+successors as the tail, so at least one lies outside the tail's row.
 
 Compute prices $h'_{ij}$ again with demand $v$, keeping $u$ fixed.
 For $ik\in E$ take
@@ -114,9 +116,56 @@ to get $3w(B_i(T))\ge 2w(T)+w_i$. Applying this to the price witness
 gives $h_{ij}>2/3$. This part needs no completion assumption.
 The individual bounds alone do not supply the required total cost.
 
+## Substitution into an arbitrary template
+
+Here is a way to locate exactly what can change under substitution.
+This calculation and the square specialization below are on paper.
+Replace each vertex $a$ of a loopless oriented template by a nonempty
+oriented graph $D_a$, with all arcs between blocks prescribed by the
+template. Suppose all initial prices are positive on arcs. Use block
+sums $U_a,W_a,V_a$ of $u,w,v$.
+
+At a source in block $a$, the reached gaps from internal heads
+are internal. External heads reach a disjoint set, made of entire gap
+blocks. All heads in an exterior block have identical gap targets.
+In the threshold minimization $c_i(T)-t w(T)$ for $t>0$, one can
+minimize internal and external parts separately. An external block
+entered by the minimizer is used in full, since adding any remaining
+members costs nothing and strictly decreases the objective. Therefore
+the first round gives, for $j$ in block $a$,
+$$
+        m_j=\min(m^{\rm inside}_j,m^{\rm template}_a).
+$$
+The template uses weights $U,W$. In round two the same argument
+applies to $U,V$. Internal reserves are computed with the actual
+retained weights in each block. External reserves are constant on
+each ordered pair of blocks.
+
+Every pair counted by $E$ or $F$ is either internal or comes from a
+template pair of the same kind. In particular, a two-step path leaving
+a block cannot return to it because the template has no digons.
+Hence the bill is exactly the sum of the internal bills and the
+template bill, all using the actual discounts. One cannot simply add
+the charges computed on the blocks in isolation, since the first
+round above can decrease the retained weights.
+
+For a tight template with steps $1,\ldots,r$ modulo $3r+1$ and
+$U=W$, put $z_i=U_{i+r}-V_i$. Each $z_i\ge0$ by the single-head cut
+at $i-1$ through $i$. The template has $E=F$ with gap steps
+$r+1,\ldots,2r$. The template contribution to the bill **above its
+lower bound** reduces to
+$$
+                      z^\top E z-R_{\rm template}.
+$$
+Indeed, with $P U$ the vector $U_{i+r}$, one has
+$(P U)^\top E V=U^\top A V$ and $(P U)^\top E(P U)=U^\top E U$.
+In particular this excess vanishes if the support of $z$ has no
+internal gaps, since both the excess and the reserve credit are
+nonnegative. The template lower bound itself must still be included.
+
 ## A check at arbitrary square depth
 
-The following calculation is on paper. Start with positive weights
+Start with positive weights
 on a 3-free graph with positive prices and $w_i+3w(O_i)=C$.
 Set $W=\sum_i w_i$, $\delta=W-C\ge0$ and $u=w$. Replace one vertex
 of a directed square by this graph, keeping the original weights
@@ -158,12 +207,24 @@ It does not cover arbitrary prime graphs.
 [check_graph_discounts.py](check_graph_discounts.py) computes the
 prices by integer min cuts and checks the retained masses and reserves
 using fractions. Run it with its sibling imports on Colab, with assertions
-enabled. By default it checks ten base graphs and three successive
+enabled. The boundary checks use unit weights. On $C_{3r+1}(1,\ldots,r)$
+the cost is zero for $1\le r\le9$. On $C_{3r}(1,\ldots,r)$ for
+$2\le r\le9$, every head receives discount $1/r$ and the cost is
+$n(3r-1)/r^2<2n$, so the test detects the cycle. The 27-vertex
+9-out-regular control has no continuation to a gap on $6\to13$.
+The checker returns $6\to13\to20\to6$, numbering from zero.
+
+By default the script also checks ten base graphs and three successive
 square extensions of each, including the displayed cost recurrence.
 On four of the 40 inputs the cost is positive before reserves and
 negative after them. For the nine-vertex base with one square extension
 the cost divided by squared total mass changes from about
 $+0.00003092$ to $-0.00050288$.
+
+Use `--extensions` for 280 substitutions at one to three vertices
+of tight circulants. The cost before reserves was positive on 188
+inputs. With reserves all 280 costs were nonpositive. These examples
+are composite by construction, so they test how prices combine.
 
 Use `--draws 4800` to run three seeds of the existing prime graph
 generator. It yielded 530 positive forward equalizers across the
