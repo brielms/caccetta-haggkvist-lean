@@ -522,6 +522,11 @@ import checkpoints.direct_capstone.DirectCH.TransitSub
 import checkpoints.direct_capstone.DirectCH.TransitTen
 import checkpoints.direct_capstone.DirectCH.TransitFour
 import checkpoints.direct_capstone.DirectCH.TransitExit
+import checkpoints.direct_capstone.DirectCH.StrictOrder
+import checkpoints.direct_capstone.DirectCH.MaskedSquare
+import checkpoints.direct_capstone.DirectCH.MaskedPrice
+import checkpoints.direct_capstone.DirectCH.MaskedBands
+import checkpoints.direct_capstone.DirectCH.MaskedExit
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -712,6 +717,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `TransitExit` proves that the internal inequality on four copies
    around a directed square is equivalent to the sharp positive-weight
    degree bound on the original graph.
+   `MaskedExit` removes one matching per join. The resulting arc
+   test needs only regular graphs with two ranges of overlaps and
+   a weak degree bound throughout both types of neighborhoods.
    `ShortArcProduct` through `ShortArcOriented` transfer the coefficient
    to the number of outgoing arcs on digons or triangles in arbitrary
    loopless digraphs. The sharp incidence inequality is equivalent
@@ -19235,3 +19243,111 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_four_transit' depends on axioms: [pr
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_four_transit
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.strict_of_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.strict_of_failure
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.proper_of_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.proper_of_least
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.obtain_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.obtain_seed
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.free
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.degree
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.low_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.low_slice
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.local_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.local_pair
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.local_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.local_both
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.sum_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.sum_count
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.crossing
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.internal
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.Seed.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.Seed.near
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.across_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.across_common
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.within_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.within_common
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.Seed.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.Seed.profile
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.Seed.expensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.Seed.expensive
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Masked.Seed.not_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Masked.Seed.not_arc
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_masked_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_masked_arcs
