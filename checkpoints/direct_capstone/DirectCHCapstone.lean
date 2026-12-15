@@ -549,6 +549,8 @@ import checkpoints.direct_capstone.DirectCH.GapDrift
 import checkpoints.direct_capstone.DirectCH.GapHead
 import checkpoints.direct_capstone.DirectCH.GapMoment
 import checkpoints.direct_capstone.DirectCH.HingeCover
+import checkpoints.direct_capstone.DirectCH.GapColumnBound
+import checkpoints.direct_capstone.DirectCH.GapRecursion
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -743,6 +745,12 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    by linear inequalities with equality on occupied coordinates.
    Signed certificates may depend on which coordinates are occupied.
    It suffices to supply them on strong, completed 3-free digraphs.
+   `GapPotential` through `GapRecursion` let the retained vertices
+   depend on the row prices. Each retained vertex may omit up to
+   47 successors. Larger omissions can be handled recursively.
+   On a first failure the all-nonneighbor Poisson equation converts
+   the same price comparison into an allocation between predecessors
+   and nonneighbors. The universal allocation remains open.
    `DiagonalRows` through `DiagonalCore` allow the last residual to
    lose its root and bound the cost of restoring prescribed directions.
    `DiagonalPrices` through `DiagonalLiteral` prove literal CH at three
@@ -21347,3 +21355,123 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_signed_hinge_covers' depends on axio
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_signed_hinge_covers
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.drift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.drift_eq
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.drift_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.drift_floor
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.solution
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.no_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.no_base
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.Equation.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.Equation.balance
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.Equation.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.Equation.close
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.Equation.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.Equation.clipped
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.response_iff_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.response_iff_mixture
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.response_iff_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.response_iff_base
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.strict
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.exists_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.exists_violation
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.mixture_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.mixture_below
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.SmallOmissions.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.SmallOmissions.below
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.adaptive
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.masks
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.Plan.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.Plan.sound
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_gap_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_gap_column
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_gap_discounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_gap_discounts
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_adaptive_omissions' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_adaptive_omissions
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_gap_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_gap_plan
