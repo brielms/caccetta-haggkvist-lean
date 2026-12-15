@@ -93,7 +93,7 @@ def search():
     return q
 
 
-def circle(bits, q):
+def circle(bits, q, return_price=False):
     """Build the largest graph for these long arcs and check every column."""
     n = len(bits)
     assert n % 3 == 2 and n >= 5
@@ -115,7 +115,7 @@ def circle(bits, q):
         p[(h*k) % n] = coeff[k] + coeff[k-1] + coeff[k-2]
     assert min(p) >= 0 and sum(p) > 0
     assert all(p[j]+3*sum(p[i] for i in range(n) if a[i,j]) <= sum(p) for j in range(n))
-    return a
+    return (a, p) if return_price else a
 
 
 def examples(q):

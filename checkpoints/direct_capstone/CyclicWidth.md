@@ -154,6 +154,11 @@ The example certifies the choices at that weight. The inequalities
 for those same representatives would have to be checked again for
 different weights.
 
+The [three-step argument](ThreeSteps.md) lets individual arcs go
+farther by controlling the sum of three consecutive advances. Its
+six-vertex price certificate is checked in Lean. The geometric
+reduction is currently on paper.
+
 ## The universal step still needed
 
 [WindowExit](DirectCH/WindowExit.lean) also permits any strictly

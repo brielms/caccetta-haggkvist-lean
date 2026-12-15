@@ -534,6 +534,7 @@ import checkpoints.direct_capstone.DirectCH.HeadExit
 import checkpoints.direct_capstone.DirectCH.RankedReturns
 import checkpoints.direct_capstone.DirectCH.DonorExit
 import checkpoints.direct_capstone.DirectCH.WindowExit
+import checkpoints.direct_capstone.DirectCH.TurnPairs
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -769,6 +770,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    substitutions and allows one selected row per block. `WindowExit`
    combines smaller quotients and the circular case with the open
    deletion test. The circular order hypothesis is substantive.
+   `TurnPairs` gives a second certificate supported on three ordered
+   pairs with partial matchings to the next pair. The six rows may
+   share external targets within each pair. This proves the weighted
+   bound without assumptions on the other outgoing rows.
    `ShortArcProduct` through `ShortArcOriented` transfer the coefficient
    to the number of outgoing arcs on digons or triangles in arbitrary
    loopless digraphs. The sharp incidence inequality is equivalent
@@ -20348,3 +20353,21 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_window_or_lift' depends on axioms: [
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_window_or_lift
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.TurnPairs.Chart.integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.TurnPairs.Chart.integer
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.TurnPairs.Chart.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.TurnPairs.Chart.law
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.TurnPairs.Chart.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.TurnPairs.Chart.excludes
