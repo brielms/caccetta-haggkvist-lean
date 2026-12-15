@@ -70,6 +70,56 @@ its own last-class condition. `Layout.plan` verifies both requirements.
 The two differences in $B_i$ now use the internal scores at $i$ and
 $f(i)$, respectively. Both are nonpositive under the internal bound.
 
+## A simultaneous choice computed from the current graph and weights
+
+[PriceRelease](DirectCH/PriceRelease.lean) proves that any subset of
+vertices can leave the shared price labels simultaneously. Give each
+departing vertex $i$ a fresh label used by no other vertex, of class
+mass zero, and enlarge its $E_i$ to $E_i\cup L_i$. Keep $c$ and $f$
+fixed. Such a vertex has no repeated tails. The other vertices can
+only lose repeated tails. Neither change invalidates the plan.
+
+The exact saving at $i$ is
+$
+                 5w(L_i)-2b_{p_i}.
+$
+The added targets save $6w(L_i)$, the old credit for unused targets
+costs $w(L_i)$, and the forgone label costs $2b_{p_i}$. Hence take
+all vertices with positive saving. `optimal` proves this one choice
+minimizes **every** row charge among all subsets of departures from
+the given plan. It leaves open the choice of initial plan.
+`literal_CH3_of_adjusted_charge` uses the same cutoff as before on
+the adjusted sum.
+
+## Allowing high internal rows
+
+[ReleaseRanks](DirectCH/ReleaseRanks.lean) replaces the individual
+caps in the layout theorem by the following conditions. Denote by
+$u_y$ the mass of vertices of the same class as $y$ with internal
+score strictly below $\alpha_y$.
+
+* Any vertex with no external successor already has $\alpha_i\le W$.
+* $\sum_i w_i(\alpha_i-b_{c_i})\le0$.
+* For every $y$, at least one of the following holds.
+  $
+        2(\alpha_y-b_{c_y})\le u_y,\qquad \alpha_y\le3u_y.
+  $
+
+To prove this, first return any vertex with no external successor.
+Otherwise every last class must be external. Choose the reachable
+member $y$ of that class with smallest internal score. Every cheaper
+member of its class was missed, cannot point back by asymmetry, and
+is outside $E_i$ by construction. Thus $u_y\le w(L_i)$.
+Staying costs $2(\alpha_y-b_{c_y})-w(L_i)$ above the term
+$4(\alpha_i-b_{c_i})$. Leaving costs $2\alpha_y-6w(L_i)$ above
+that same term. One is nonpositive by the third condition. Sum and
+use the second condition. This is `Layout.ranked`, with the literal
+unit-weight conclusion in `literal_CH3_of_ranked_classes`.
+
+At unit weights the second condition compares the sum of all
+internal scores to the sum of squared class sizes. The third can
+be checked by sorting each class separately.
+
 ## How the repeated choices are paid for
 
 Let $m_i$ be any common lower bound for $s_i,s_{f(i)}$ and the $s_j$
@@ -149,6 +199,17 @@ The checker verifies primeness, absence of short cycles and the
 claims about outgoing neighborhoods on both versions at
 $n=60,90,120,180$. The regular version has outdegree $10k-2$.
 These are controls below the conjectured degree threshold.
+
+Two additional tests at 60, 90 and 120 vertices fix the comparison
+rows during the release. In the first, split the classes into 3 and
+7 at the farthest distance and permute two internal labels. At
+60 vertices, releasing 42 rows changes the charge from $12$ to
+$-618$. In the second, add internal arrows from 0 to 4, 5 and 6
+and remove all arrows from those three vertices to 7, 8 and 9.
+The highest score is now 19 in a class of mass 10. Its cheaper
+mass is 9, so only the second of the two rank tests passes at this
+vertex. At 60 vertices all rows leave, changing $24$ to $-276$.
+The checker verifies both tests with integer arithmetic.
 
 **Limit of this test on graphs with triangles.** For $r\ge2$ take
 $C_{3r}(1,\ldots,r)$ with unit weights. For any choice of classes

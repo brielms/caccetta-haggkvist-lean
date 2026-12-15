@@ -536,6 +536,7 @@ import checkpoints.direct_capstone.DirectCH.DonorExit
 import checkpoints.direct_capstone.DirectCH.WindowExit
 import checkpoints.direct_capstone.DirectCH.TurnPairs
 import checkpoints.direct_capstone.DirectCH.GroupTurns
+import checkpoints.direct_capstone.DirectCH.ReleaseRanks
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -780,6 +781,9 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    proves the literal bound for oriented class layouts with a terminal
    class at each vertex and small internal rows. The classes may
    contain cycles, and the class graph may have directed triangles.
+   `PriceRelease` minimizes the cost over simultaneous departures
+   from a fixed price assignment. `ReleaseRanks` replaces the
+   individual caps by a mean and a bound on the cheaper mass.
    The general charge bound on a first failure remains open.
    `ShortArcProduct` through `ShortArcOriented` transfer the coefficient
    to the number of outgoing arcs on digons or triangles in arbitrary
@@ -20468,3 +20472,51 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_group_or_lift' depends on axioms: [p
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_group_or_lift
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.GroupExits.Layout.at_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.GroupExits.Layout.at_rows
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.GroupExits.Plan.release' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.GroupExits.Plan.release
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.GroupExits.release_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.GroupExits.release_bill
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.GroupExits.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.GroupExits.optimal
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.GroupExits.Plan.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.GroupExits.Plan.adaptive
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.GroupExits.Layout.ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.GroupExits.Layout.ranked
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_ranked_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_ranked_classes
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_adjusted_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_adjusted_charge

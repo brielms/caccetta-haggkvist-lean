@@ -67,6 +67,66 @@ def check(k, modify):
     print(n, int(modify), high[0], low[0])
 
 
+def rank_example(k, high):
+    a, c, f = example(k, not high)
+    if high:
+        # Increase the score at vertex zero to 19 within every class.
+        for i in range(0, len(a), 10):
+            a[i, i+4:i+7] = 1
+            a[i+4:i+7, i+7:i+10] = 0
+    else:
+        # Change the two sets at distance k from 5+5 to 3+7.
+        # Relabel the interior to put a high-score vertex in each set.
+        u = np.arange(len(a)) % 10
+        far = (c[None, :] - c[:, None]) % (3*k) == k
+        a[far] = ((u[:, None] < 3) != (u[None, :] < 3))[far]
+        perm = np.array([0, 3, 2, 1, 4, 5, 6, 7, 8, 9])
+        for i in range(0, len(a), 10):
+            a[i:i+10, i:i+10] = a[np.ix_(i+perm, i+perm)]
+        f = ((c+k) % (3*k))*10 + 3*(u < 3)
+    return a, c, f
+
+
+def rank_check(k, high):
+    a, c, f = rank_example(k, high)
+    n = len(a)
+    assert is_prime(a)
+    assert not (np.trace(a) or np.trace(a@a) or np.trace(a@a@a))
+    same = np.equal.outer(c, c)
+    holes = 1 - a - a.T - np.eye(n, dtype=int)
+    alpha = 1 + 3*(a*same).sum(axis=1)
+    b = same.sum(axis=1)
+    u = (same*(alpha[None, :] < alpha[:, None])).sum(axis=1)
+    assert np.all((a*(~same)).sum(axis=1) > 0)
+    assert alpha.sum() <= b.sum() and alpha.max() > 10
+    assert np.all((2*(alpha-b) <= u) | (alpha <= 3*u))
+    if high:
+        assert np.all((alpha == 19) == (2*(alpha-b) > u))
+
+    def price(p, e):
+        repeat = np.equal.outer(p, p)
+        tails = a*(~same)*repeat
+        assert np.all(e <= holes*(~same)*(~repeat))
+        assert not ((tails@a)*(1-a)*(same | e.astype(bool))).any()
+        left = (holes*(~same)-e).sum(axis=1)
+        dest = (p[:, None] == c[None, :]).sum(axis=1)
+        score = 1 + 3*a[f].sum(axis=1)
+        charge = 4*(alpha-b) + 2*(score-3*e.sum(axis=1)-dest) - left
+        return charge, 5*left - 2*dest
+
+    p = c[f].copy()
+    e = a[f, :]*(c[None, :] != p[:, None])
+    initial, gain = price(p, e)
+    leave = gain > 0
+    p[leave] = n + np.flatnonzero(leave)
+    e[leave] = (holes*(~same))[leave]
+    final, _ = price(p, e)
+    assert np.array_equal(initial-final, np.maximum(0, gain))
+    stats = (int(initial.sum()), int(final.sum()), int(leave.sum()))
+    assert stats == ((12*k, -138*k, 30*k) if high else (6*k, -309*k, 21*k))
+    print(n, int(alpha.max()), *stats)
+
+
 def critical(r):
     """Check the exit count in the proof for the triangular circulant."""
     a = circulant(3*r, r)
@@ -82,6 +142,10 @@ if __name__ == "__main__":
     for k in (2, 3, 4, 6):
         for variant in (False, True):
             check(k, variant)
+    print("order max-score before after released")
+    for k in (2, 3, 4):
+        for high in (False, True):
+            rank_check(k, high)
     for r in range(2, 31):
         critical(r)
     print("critical exit counts verified")

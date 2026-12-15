@@ -2,7 +2,7 @@
 
 [`DirectCHCapstone.lean`](DirectCHCapstone.lean) imports the [proof modules](DirectCH/) and checks their public results with `#print axioms`.
 
-**[Terminal classes and adaptive discounts](GroupExits.md).** [GroupTurns](DirectCH/GroupTurns.lean) proves the literal cycle bound at all orders for oriented class layouts with a last reachable class at every vertex and small internal outdegrees. Classes may contain cycles and the class graph may contain triangles. [GroupExits](DirectCH/GroupExits.lean) gives the weighted charge and a half-weight comparison under a local hypothesis. The universal step remains open.
+**[Terminal classes and adaptive discounts](GroupExits.md).** [GroupTurns](DirectCH/GroupTurns.lean) proves the literal cycle bound at all orders for oriented class layouts with a last reachable class at every vertex and small internal outdegrees. Classes may contain cycles and the class graph may contain triangles. [PriceRelease](DirectCH/PriceRelease.lean) optimizes which vertices leave a fixed price assignment. [ReleaseRanks](DirectCH/ReleaseRanks.lean) allows larger internal outdegrees by checking the mean and the mass of cheaper rows. The universal step remains open.
 
 **[Sharp weighted CH from a cyclic order](CyclicWidth.md).** [CyclicWidth](DirectCH/CyclicWidth.lean) proves the weighted bound at every order for 3-free graphs in which each arc advances at most `(n + 1) / 3` positions around the circle. [WindowBits](DirectCH/WindowBits.lean) verifies the local integer rule for the extra position at order `3r + 2`. [WindowFamily](DirectCH/WindowFamily.lean) allows repeatedly substituting graphs or choosing one row per block. The general problem of finding a suitable reduction remains open.
 

@@ -31,12 +31,12 @@ private theorem from_class (h : Layout D c R) {i j : V} (a : i = j ∨ D i j) :
   exact h.asymm g (h.across i j b ne)
 
 omit [DecidableEq V] in
-theorem Layout.plan (h : Layout D c R) (hf : IsQFree D 3) :
-    ∃ f : V → V, Plan D c (c ∘ f) (fun i => outer D c (f i)) := by
-  choose f hit stop using h.last
+theorem Layout.at_rows (h : Layout D c R) (hf : IsQFree D 3) (f : V → V)
+    (hit : ∀ i, i = f i ∨ D i (f i)) (stop : ∀ i k, D i k → ¬ R (c (f i)) (c k)) :
+    Plan D c (c ∘ f) (fun i => outer D c (f i)) := by
   have after (i k : V) (hk : k ∈ outer D c (f i)) : R (c (f i)) (c k) :=
     h.across _ _ (mem_outN.mp (mem_filter.mp hk).1) (mem_filter.mp hk).2
-  refine ⟨f, ?_, ?_⟩
+  constructor
   · intro i k hk
     have g := after i k hk
     refine ⟨fun eq => from_class h (hit i) (eq ▸ g), fun a => stop i k a g, ?_, ?_⟩
@@ -55,6 +55,12 @@ theorem Layout.plan (h : Layout D c R) (hf : IsQFree D 3) :
     refine ⟨?_,fun hk => stop j k edge (eq.symm ▸ after i k hk)⟩
     intro same
     exact h.asymm r (same ▸ h.across j k edge (by rw [same]; exact Ne.symm diff))
+
+omit [DecidableEq V] in
+theorem Layout.plan (h : Layout D c R) (hf : IsQFree D 3) :
+    ∃ f : V → V, Plan D c (c ∘ f) (fun i => outer D c (f i)) := by
+  choose f hit stop using h.last
+  exact ⟨f,h.at_rows hf f hit stop⟩
 
 /-- Arbitrarily many ordered classes within each of three banks.
 All cross-bank arrows go to the next bank. -/
