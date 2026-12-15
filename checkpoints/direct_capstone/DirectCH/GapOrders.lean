@@ -55,7 +55,7 @@ theorem mean (hf : IsQFree D 3) (reg : ∀ i, (outN D i).card = r)
 
 /-- Every positive shortfall forces at least that much minimum
 outdegree in the induced graph on its own cut. -/
-private theorem inside (hf : IsQFree D 3) (reg : ∀ i, (outN D i).card = r)
+theorem deficit_degree (hf : IsQFree D 3) (reg : ∀ i, (outN D i).card = r)
     {i : V} {T : Finset V} (sub : T ⊆ outN D i) (j : T) :
     T.card - (reached D i T).card ≤ (outN (fun x y : T => D x.val y.val) j).card := by
   let E (x y : T) := D x.val y.val
@@ -83,7 +83,7 @@ theorem common (hf : IsQFree D 3) (reg : ∀ i, (outN D i).card = r) :
   · simp [emp]
   let _ : Nonempty T := ne.to_subtype
   have h := Duplex.degree_cap T (fun x y : T => D x.val y.val)
-    (T.card - (reached D i T).card) (isQFree_subtype hf (· ∈ T)) (inside hf reg sub)
+    (T.card - (reached D i T).card) (isQFree_subtype hf (· ∈ T)) (deficit_degree hf reg sub)
   rw [Fintype.card_coe] at h
   have le : 1000000 * (T.card - (reached D i T).card) ≤ 342699 * T.card :=
     by exact_mod_cast (show 1000000 * ((T.card - (reached D i T).card : ℕ) : ℝ) ≤
@@ -99,7 +99,7 @@ theorem capped (hf : IsQFree D 3) (reg : ∀ i, (outN D i).card = r)
   let _ : Nonempty T := ne.to_subtype
   let d := T.card - (reached D i T).card
   have dm : d ≤ m := (Nat.sub_le_iff_le_add'.mpr (caps i T sub)).trans (up i)
-  have low := RowRatio.through_fifteen (isQFree_subtype hf (· ∈ T)) (inside hf reg sub)
+  have low := RowRatio.through_fifteen (isQFree_subtype hf (· ∈ T)) (deficit_degree hf reg sub)
     (dm.trans sm)
   rw [Fintype.card_coe] at low
   have le : 3 * d + 1 ≤ T.card := low

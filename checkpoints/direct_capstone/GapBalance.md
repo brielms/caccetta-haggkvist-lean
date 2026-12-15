@@ -120,6 +120,12 @@ bounds must satisfy $\sum_i w_i x_i>3W$. See
 
 ## Only the unmatched part of the smaller side
 
+[UnmatchedMoments](UnmatchedMoments.md) removes the indegree
+restriction at $n=3r$. It proves the cycle conclusion if a
+maximum matching misses at most one vertex on the smaller side
+in each row. It also allows varying counts via their first two
+moments. The first-moment bound below remains useful for $n<3r$.
+
 [GapExtra](DirectCH/GapExtra.lean) improves the
 [earlier bound](DirectCH/PathLiteral.lean) on the additional
 shortfall. For each row in an $r$-out-regular spanning subgraph,

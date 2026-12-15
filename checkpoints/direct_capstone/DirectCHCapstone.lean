@@ -547,6 +547,7 @@ import checkpoints.direct_capstone.DirectCH.GapMatching
 import checkpoints.direct_capstone.DirectCH.GapRepair
 import checkpoints.direct_capstone.DirectCH.GapDrift
 import checkpoints.direct_capstone.DirectCH.GapHead
+import checkpoints.direct_capstone.DirectCH.GapMoment
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -721,10 +722,11 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    nonempty subset of an outgoing neighborhood has a vertex of
    internal outdegree at most three. They also give a test for
    unequal local bounds and a linear comparison on a first failure.
-   `GapExtra` and `GapMatching` charge just the shortfall on the
-   smaller side. One unmatched vertex per row suffices for CH at
-   n ≤ 3r, with maximum indegree ≤ r + 13 required only at n = 3r
-   on the selected spanning r-out-regular graph.
+   `GapExtra` and `GapMatching` charge the shortfall on the smaller
+   side. `GapHinge` through `GapMoment` bound each parent's share of
+   the reverse shortfall. One unmatched vertex per row suffices for
+   CH at n ≤ 3r with no indegree restriction. A more general test
+   uses the first two moments of the unmatched counts.
    `GapRoute` and `GapRepair` allow an arbitrary second routing and
    charge only the negative opposite products. The remaining price
    and routing constraints are linear once the first rates are fixed.
@@ -21136,3 +21138,105 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_head_test' depends on axioms: [prope
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_head_test
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.deficit_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.deficit_degree
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.hinge
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.overlap
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.row_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.row_max
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.attains
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.reverse_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.reverse_min
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.parent_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.parent_share
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.forward_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.forward_fraction
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.square_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.square_budget
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.share_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.share_column
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.per_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.per_arc
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.priced_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.priced_row
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.priced_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.priced_meet
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.boundary
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Shortfall.MatchCost.moment
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_unmatched_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_unmatched_moments
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_one_unmatched_per_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_one_unmatched_per_row
