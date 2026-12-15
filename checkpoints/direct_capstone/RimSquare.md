@@ -148,3 +148,8 @@ the exchange inequalities. Those examples have $n>3r$, so the
 checker includes the additional $n-3r$ in the local indegree deficit.
 A triangle control breaks the initial comparison $f_i(T)\le h(T)$.
 The numerical checks are separate from the Lean proof.
+
+The [alternating family](RimAlternating.md) shows a limit of using
+only total price. Even at $n=3r+4$ the minimum total can be $n/5$
+on prime graphs. Arc prices and shared prices with explicit gap
+reserves both remove the quadratic cost in this example.

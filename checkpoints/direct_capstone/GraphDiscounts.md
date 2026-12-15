@@ -1,5 +1,9 @@
 # Discounts computed from the graph
 
+[Alternating quartets and singletons](RimAlternating.md) give a
+prime family at $n=3r+4$ where an explicit reserve of $1/5$ on
+almost every gap offsets a quadratic cost of vertex discounts.
+
 **The test works at any order. Whether it always succeeds at cutoff three is open.**
 [HeadExit](DirectCH/HeadExit.lean) gives two Lean theorems.
 
