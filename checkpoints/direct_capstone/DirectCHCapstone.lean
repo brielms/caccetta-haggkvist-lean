@@ -549,6 +549,7 @@ import checkpoints.direct_capstone.DirectCH.GapDrift
 import checkpoints.direct_capstone.DirectCH.GapHead
 import checkpoints.direct_capstone.DirectCH.GapMoment
 import checkpoints.direct_capstone.DirectCH.HingeCover
+import checkpoints.direct_capstone.DirectCH.HingeTilt
 import checkpoints.direct_capstone.DirectCH.GapColumnBound
 import checkpoints.direct_capstone.DirectCH.GapRecursion
 import checkpoints.direct_capstone.DirectCH.GapFractionalPlay
@@ -745,7 +746,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `HingePair` through `HingeCover` characterize failure of QuadHinge 3
    by linear inequalities with equality on occupied coordinates.
    Signed certificates may depend on which coordinates are occupied.
-   It suffices to supply them on strong, completed 3-free digraphs.
+   `HingeReverse` proves invariance under arc reversal on each graph.
+   `HingeTilt` reduces the supply to prime, strong, completed graphs.
+   A certificate in either direction suffices. Alternatively both
+   directions can use the relaxed bounds from the mass comparison.
    `GapPotential` through `GapRecursion` let the retained vertices
    depend on the row prices. Each retained vertex may omit up to
    47 successors. Larger omissions can be handled recursively.
@@ -21358,6 +21362,120 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_signed_hinge_covers' depends on axio
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_signed_hinge_covers
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.Obstruction.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.Obstruction.cost
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.Children.deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.Children.deletions
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.of_strong_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.of_strong_steps
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.split_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.split_value
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.exchange
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.Obstruction.reverse_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.Obstruction.reverse_cut
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.Obstruction.reverse_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.Obstruction.reverse_value
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.Obstruction.reverse_reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.Obstruction.reverse_reject
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.reversal
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.Floor.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.Floor.homogeneous
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.Obstruction.mass_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.Obstruction.mass_gap
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.heavy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.heavy_iff
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.Children.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.Children.prime
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.SignedCover.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.SignedCover.tilt
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.Tilt.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.Tilt.conflict
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.TiltCover.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.TiltCover.exclude
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.Children.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.Children.reverse
+
+/--
+info: 'LeanCH.DirectCapstone.HingePair.Strategy.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.HingePair.Strategy.close
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_prime_hinge_strategy' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_prime_hinge_strategy
 
 /--
 info: 'LeanCH.DirectCapstone.GapPotential.drift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

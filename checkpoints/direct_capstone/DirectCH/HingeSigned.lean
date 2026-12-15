@@ -39,22 +39,24 @@ structure Certificate (D : V → V → Prop) [DecidableRel D] (S T : V → Prop)
   low : ∀ i, S i → lower D p q i ≤ 0
   high : ∀ i, T i → upper D p q i ≤ 0
 
+theorem Obstruction.cost (a : Obstruction D x y c) (live : ∀ i, 0 < x i + y i)
+    {p q : V → ℝ} (lp : ∀ i, ¬0 < x i → 0 ≤ p i) (uq : ∀ i, ¬0 < y i → 0 ≤ q i) :
+    (∑ i, (p i + q i)) * c ≤ ∑ i, (x i * lower D p q i + y i * upper D p q i) := by
+  rw [symmetric,sum_mul]
+  refine sum_le_sum fun i _ => ?_
+  rw [add_mul]
+  apply add_le_add
+  · by_cases hp : 0 < x i
+    · rw [(a.left i hp).1]
+    exact mul_le_mul_of_nonneg_left (a.right i (by linarith [live i])).2 (lp i hp)
+  by_cases hp : 0 < y i
+  · rw [(a.right i hp).1]
+  exact mul_le_mul_of_nonneg_left (a.left i (by linarith [live i])).2 (uq i hp)
+
 theorem Obstruction.conflict (a : Obstruction D x y c) (live : ∀ i, 0 < x i + y i)
     {p q : V → ℝ} (d : Certificate D (fun i => 0 < x i) (fun i => 0 < y i) p q) :
     False := by
-  have cost : 0 < ∑ i, (p i * lower D x y i + q i * upper D x y i) := by
-    apply lt_of_lt_of_le (mul_pos d.mass a.pos)
-    rw [sum_mul]
-    refine sum_le_sum fun i _ => ?_
-    rw [add_mul]
-    apply add_le_add
-    · by_cases hp : 0 < x i
-      · rw [(a.left i hp).1]
-      exact mul_le_mul_of_nonneg_left (a.right i (by linarith [live i])).2 (d.lp i hp)
-    by_cases hp : 0 < y i
-    · rw [(a.right i hp).1]
-    exact mul_le_mul_of_nonneg_left (a.left i (by linarith [live i])).2 (d.uq i hp)
-  rw [symmetric] at cost
+  have cost := (mul_pos d.mass a.pos).trans_le (a.cost live d.lp d.uq)
   apply cost.not_ge
   refine sum_nonpos fun i _ => add_nonpos ?_ ?_
   · rcases (a.nx i).eq_or_lt with z|pos

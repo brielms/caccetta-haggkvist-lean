@@ -32,11 +32,23 @@ theorem of_deletions (d : SignedCover D) (hf : IsQFree D 2)
   obtain ⟨_,_,_,a⟩ := exists_obstruction hf bad
   exact d.exclude a (a.live hf child)
 
-theorem of_strong_covers (n : ℕ)
+def Children (D : V → V → Prop) [DecidableRel D] : Prop :=
+  ∀ (S : V → Prop) [Fintype (Subtype S)], Fintype.card (Subtype S) < Fintype.card V →
+    QuadHinge 3 (fun i j : Subtype S => D i j)
+
+theorem Children.deletions (child : Children D) (i : V) :
+    QuadHinge 3 (fun a b : {j : V // j ≠ i} => D a b) := by
+  have : Nonempty V := ⟨i⟩
+  have pos := Fintype.card_pos (α := V)
+  apply @child (fun j => j ≠ i) inferInstance
+  rw [show Fintype.card {j : V // j ≠ i} = Fintype.card V - 1 by simp]
+  omega
+
+theorem of_strong_steps (n : ℕ)
     (supply : ∀ (U : Type) [Fintype U] [DecidableEq U],
       2 ≤ Fintype.card U → Fintype.card U ≤ n →
       ∀ H : U → U → Prop, ∀ [DecidableRel H], IsQFree H 3 →
-      StronglyConnected H → ShortReturnComplete H 3 → SignedCover H)
+      StronglyConnected H → ShortReturnComplete H 3 → Children H → QuadHinge 3 H)
     (U : Type) [Fintype U] [DecidableEq U] (le : Fintype.card U ≤ n)
     (H : U → U → Prop) [DecidableRel H] (free : IsQFree H 3) : QuadHinge 3 H := by
   classical
@@ -46,7 +58,7 @@ theorem of_strong_covers (n : ℕ)
     · obtain ⟨F, sub, hf, complete⟩ := exists_shortReturnComplete H free
       apply quadHinge_mono (by decide : 2 ≤ 3) sub
       have hf2 : IsQFree F 2 := fun k hk lk => hf k hk (by omega)
-      have smaller (S : U → Prop) [DecidablePred S]
+      have smaller (S : U → Prop) [Fintype (Subtype S)]
           (lt : Fintype.card (Subtype S) < Fintype.card U) :
           QuadHinge 3 (fun i j : Subtype S => F i j) := by
         apply ih (Fintype.card (Subtype S)) (lt_of_lt_of_le lt le) _ _ le_rfl _
@@ -54,10 +66,7 @@ theorem of_strong_covers (n : ℕ)
         intro W _ _ hw bound
         exact supply W hw (bound.trans (lt.le.trans le))
       by_cases strong : StronglyConnected F
-      · apply of_deletions (supply U hm le F hf strong complete) hf2
-        intro i
-        have card : Fintype.card {j : U // j ≠ i} = Fintype.card U - 1 := by simp
-        exact smaller (fun j => j ≠ i) (by omega)
+      · exact supply U hm le F hf strong complete smaller
       unfold StronglyConnected at strong
       push Not at strong
       obtain ⟨a, b, miss⟩ := strong
@@ -75,6 +84,18 @@ theorem of_strong_covers (n : ℕ)
       exact hv ⟨k + 1, hasWalk_append w (show hasWalk F 1 u v from ⟨v,edge,rfl⟩)⟩
     have : Subsingleton U := ⟨Fintype.card_le_one_iff.mp (by omega : Fintype.card U ≤ 1)⟩
     exact quadHinge_of_subsingleton (by decide) (fun k hk lk => free k hk (by omega))
+
+theorem of_strong_covers (n : ℕ)
+    (supply : ∀ (U : Type) [Fintype U] [DecidableEq U],
+      2 ≤ Fintype.card U → Fintype.card U ≤ n →
+      ∀ H : U → U → Prop, ∀ [DecidableRel H], IsQFree H 3 →
+      StronglyConnected H → ShortReturnComplete H 3 → SignedCover H)
+    (U : Type) [Fintype U] [DecidableEq U] (le : Fintype.card U ≤ n)
+    (H : U → U → Prop) [DecidableRel H] (free : IsQFree H 3) : QuadHinge 3 H := by
+  refine of_strong_steps n ?_ U le H free
+  intro W _ _ hm small F _ hf strong complete child
+  exact of_deletions (supply W hm small F hf strong complete)
+    (fun k hk lk => hf k hk (by omega)) child.deletions
 
 end
 end LeanCH.DirectCapstone.HingePair
