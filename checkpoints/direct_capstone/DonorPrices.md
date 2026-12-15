@@ -168,3 +168,66 @@ control. Among the 361, the 272 with both equalizers positive gave
 order. All 1,280 safe first deletions in these orientations passed
 the induced-child total-slack test. These counts include repetitions.
 They establish no universal bound.
+
+## Why the parent hypotheses matter
+
+A further test asks for a single price $z$ on a smaller graph $C$
+that pays total slack for multiple ways of inserting a new vertex
+$x$. Let $K=O_x$ and $A=I_x$. The child conditions are fixed. Each
+extension costs just one extra inequality
+
+$$3z(A)\le 1+\sum_{j\in C}(1-z_j-3z(I^C_j)).$$
+
+Saturation of the **parent** forces $A$ to be the complement in $C$
+of $K\cup O_C(K)$ and $K$ to be the complement of $A\cup I_C(A)$.
+A missing return in the child has to pass through $x$. In particular
+these constraints also allow extensions of children that are not
+themselves saturated.
+
+[check_common_child.py](check_common_child.py) enumerates the unions
+of closed outgoing neighborhoods, checks the return constraints,
+and requires both $A$ and $K$ to be nonempty. It discards a common
+predecessor of all $K$ or a common successor of all $A$, and tests
+separation in both orientations. Every child arc must already have
+a missed successor. With `--draws 3000` it verified common prices on
+188 sampled **saturated** children having eligible extensions,
+9,546 extensions in all. One LP solution needed exact basis recovery.
+These tests include repeated inputs.
+
+### An unsaturated child where even one extension fails
+
+Delete vertex 4 of the nine-vertex control, replace the last surviving
+vertex by a directed square, and restore the deleted vertex as 11
+with new incidences. The resulting 3-free prime saturated parent has
+row masks
+
+`(46, 2116, 72, 2144, 37, 66, 3968, 273, 529, 1041, 2193, 400)`.
+
+It has both separation properties and no arc without a missed
+successor in either orientation. Vertex 11 is safe. Yet the maximum
+total slack at this deletion is **$-1/16$**. Here is the exact
+separation with $H=I+3A_D-J$.
+
+$$
+\begin{aligned}
+w&=(1750,610,370,610,160,370,1810,313,529,457,481,160),\\
+Hw&=(10,10,10,10,10,10,10,10,10,10,10,-4454).
+\end{aligned}
+$$
+
+For every child price $z$, $s=-H^\top z$ has $s_j\ge0$ off 11.
+Consequently
+$160\sum s_j\le s^\top w=-10$. Equality is attained by
+$16z=(4,1,1,1,0,1,4,1,1,1,1,0)$.
+The same $w$ rules out every donor plan at 11. The four possible
+credits $2w_{11}-3w(L(u,11))$ are $-2686,-2686,-160,-1267$.
+Even the best reply, sending nothing, leaves the weighted slack
+negative. This separates the two tests at a **fixed deletion** from
+a universal statement about all safe deletions on arbitrary parents.
+
+The other safe deletions 2, 5 and 7 have respective best total slacks
+$127/104,127/104,65/41$. Both flat systems have mixed signs, verified
+by solving the integer equations. The normalized equalizer is unique
+since $\det(I+3A_D)$ is 1 modulo 3. Thus this parent lies outside the
+two-sided positive-equalizer hypothesis. Neither the reduction nor
+CH(3) is refuted.
