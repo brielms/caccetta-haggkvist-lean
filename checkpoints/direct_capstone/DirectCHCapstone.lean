@@ -551,6 +551,7 @@ import checkpoints.direct_capstone.DirectCH.GapMoment
 import checkpoints.direct_capstone.DirectCH.HingeCover
 import checkpoints.direct_capstone.DirectCH.GapColumnBound
 import checkpoints.direct_capstone.DirectCH.GapRecursion
+import checkpoints.direct_capstone.DirectCH.GapFractionalPlay
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -748,6 +749,8 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `GapPotential` through `GapRecursion` let the retained vertices
    depend on the row prices. Each retained vertex may omit up to
    47 successors. Larger omissions can be handled recursively.
+   `GapFractionalPlay` allows real discounts chosen after the prices,
+   with one fixed local budget strictly below 48.
    On a first failure the all-nonneighbor Poisson equation converts
    the same price comparison into an allocation between predecessors
    and nonneighbors. The universal allocation remains open.
@@ -21475,3 +21478,21 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_gap_plan' depends on axioms: [propex
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_gap_plan
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.round
+
+/--
+info: 'LeanCH.DirectCapstone.GapPotential.Fractional.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.GapPotential.Fractional.row
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_fractional_omissions' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_fractional_omissions

@@ -59,6 +59,30 @@ to $w$ with test vector $\mathbf 1$ then gives a row with
 $3|O_i|+1\le n$, a contradiction. The usual cutoff argument
 handles $n\le 2r$.
 
+## Continuous discounts
+
+[GapFractionalPlay](DirectCH/GapFractionalPlay.lean) proves
+**literal_CH3_of_fractional_omissions**. Fix any real budget $b<48$.
+For each nonnegative price vector $p$, choose arbitrary real discounts
+$0\le d_j\le1$ with at least one zero. Require only
+$$
+ \sum_j(1-d_j)m_j(p)\le0,\qquad
+ \sum_{j\in O_i}d_j\le b\quad\text{whenever }d_i<1.
+$$
+No finite list of choices is required. The same budget must work
+for all prices.
+
+To see why this suffices, write $w=1-d$ and choose a fixed
+$0<t\le1$ with $b<48(1-t)$. Keep zero weights at zero. For a positive
+weight with nonpositive margin, round up to one. For a positive
+margin, round down to $t$ if $w_j\ge t$ and down to zero otherwise.
+Each product $w_jm_j(p)$ can only decrease. At least one weight
+survives. In any surviving row each omitted successor originally
+cost more than $1-t$ in discounts, so there are at most 47. The
+rounded vectors form a finite family on three levels, to which the
+mixture argument applies. The rounded vector only needs the bound
+on the number omitted. Its total discount can change.
+
 ## Two sets can beat every fixed set
 
 [check_gap_omissions.py](check_gap_omissions.py) gives a strongly
