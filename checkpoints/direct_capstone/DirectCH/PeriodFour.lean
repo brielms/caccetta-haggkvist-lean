@@ -113,5 +113,43 @@ lemma second_bound (x : Vertex t) :
   obtain ⟨_,_,y,xy,yz⟩ := ResidualFlow.mem_secondOutN.mp h
   exact mem_outN.mpr (two xy yz)
 
+private lemma midway {n a b d : ℕ} (ha : a < n) (hb : b < n) (hd : 3 * d < n)
+    (greater : d < dist n a b) (small : dist n a b ≤ 2 * d) :
+    ∃ c : Fin n, (0 < dist n a c.val ∧ dist n a c.val ≤ d) ∧
+      (0 < dist n c.val b ∧ dist n c.val b ≤ d) := by
+  refine ⟨⟨if a + d < n then a + d else a + d - n, by split <;> omega⟩,?_⟩
+  dsimp [dist] at *
+  split_ifs at * <;> omega
+
+private lemma fill {x z : Vertex t} (two_steps : band 2 x z) (miss : ¬ graph t x z) :
+    ∃ y, graph t x y ∧ graph t y z := by
+  obtain ⟨i,a⟩ := x
+  obtain ⟨j,b⟩ := z
+  by_cases ij : i = j
+  · subst j
+    simp only [graph, band, ite_true, one_mul] at two_steps miss
+    obtain ⟨c,ac,cb⟩ := midway a.isLt b.isLt (widths (tag i)) (by omega) two_steps.2
+    exact ⟨⟨i,c⟩,by simpa [graph,band] using ac,by simpa [graph,band] using cb⟩
+  simp only [graph,band,ite_eq_right ij,one_mul] at two_steps miss
+  obtain ⟨k,ik,kj⟩ := midway i.isLt j.isLt (d := 4 * t + 1) (by omega)
+    (by omega) two_steps.2
+  have ne : i ≠ k := by intro eq; subst k; simp [dist] at ik
+  have ne' : k ≠ j := by intro eq; subst k; simp [dist] at kj
+  let c : Fin (width (tag k)) := ⟨0,lt_of_le_of_lt (Nat.zero_le _) (widths _)⟩
+  exact ⟨⟨k,c⟩,by simpa [graph,band,ne] using ik,by simpa [graph,band,ne'] using kj⟩
+
+lemma second_exact (x : Vertex t) :
+    (outN (graph t) x).card + (ResidualFlow.secondOutN (graph t) x).card =
+      (outN (band 2) x).card := by
+  refine le_antisymm (second_bound x) ?_
+  apply le_trans _ (card_union_le _ _)
+  apply card_le_card
+  intro z hz
+  have near := mem_outN.mp hz
+  by_cases xz : graph t x z
+  · exact mem_union_left _ (mem_outN.mpr xz)
+  have ne : z ≠ x := by intro eq; subst z; simp [band,dist] at near
+  exact mem_union_right _ (ResidualFlow.mem_secondOutN.mpr ⟨ne,xz,fill near xz⟩)
+
 end
 end LeanCH.DirectCapstone.PeriodFour

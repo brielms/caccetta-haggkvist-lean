@@ -552,6 +552,7 @@ import checkpoints.direct_capstone.DirectCH.HingeCover
 import checkpoints.direct_capstone.DirectCH.HingeTilt
 import checkpoints.direct_capstone.DirectCH.ArcChoice
 import checkpoints.direct_capstone.DirectCH.PeriodFin
+import checkpoints.direct_capstone.DirectCH.LevelRepair
 import checkpoints.direct_capstone.DirectCH.GapColumnBound
 import checkpoints.direct_capstone.DirectCH.GapRecursion
 import checkpoints.direct_capstone.DirectCH.GapFractionalPlay
@@ -762,6 +763,10 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    `PeriodFour` through `PeriodFin` refute the universal stationary
    Target C at order `3*r+4`. These strong regular examples exclude
    every choice of stationary law. The literal cutoff is unaffected.
+   `StationaryLevel` through `LevelRepair` let the graph choose one
+   upper level of the same law. The proof covers the four-periodic
+   obstruction for all orders in the family. Existence of a paying
+   level in a first failure is open.
    `GapPotential` through `GapRecursion` let the retained vertices
    depend on the row prices. Each retained vertex may omit up to
    47 successors. Larger omissions can be handled recursively.
@@ -21680,6 +21685,66 @@ info: 'LeanCH.DirectCapstone.PeriodFour.not_universal' depends on axioms: [prope
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.PeriodFour.not_universal
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.second_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.second_exact
+
+/--
+info: 'LeanCH.DirectCapstone.PeriodFour.local_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.PeriodFour.local_exact
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryLevel.of_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryLevel.of_transform
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryLevel.iff_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryLevel.iff_transform
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryLevel.of_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryLevel.of_target
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryLevel.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryLevel.order
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryLevel.four_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryLevel.four_types
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryLevel.pays_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryLevel.pays_period
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryLevel.strict_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryLevel.strict_repair
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_stationary_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_stationary_level
 
 /--
 info: 'LeanCH.DirectCapstone.GapPotential.drift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

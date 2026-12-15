@@ -88,9 +88,9 @@ theorem regular (t : ℕ) : IsOutRegular (graph t) (28*t+8) := by
 def excess (i : Fin 4) : ℝ :=
   if i = 0 then -1 else if i = 1 then 3 else if i = 2 then 1 else -3
 
-theorem local_upper (x : Vertex t) :
+theorem local_exact (x : Vertex t) :
     ((inN (graph t) x).card : ℝ) + ((ResidualFlow.secondOutN (graph t) x).card : ℝ) -
-      2 * ((28*t+8 : ℕ) : ℝ) ≤ excess (kind x) := by
+      2 * ((28*t+8 : ℕ) : ℝ) = excess (kind x) := by
   have c : ((outN (band 2) x).card : ℝ) =
       ∑ y, if link false 2 x y then (1 : ℝ) else 0 := by
     rw [← sum_filter]
@@ -98,9 +98,9 @@ theorem local_upper (x : Vertex t) :
   have inc := weight_in x (fun _ => 1)
   rw [sum_const, nsmul_eq_mul, mul_one] at inc
   rw [link_sum false (m := 2) (by omega) x (fun _ => 1)] at c
-  have w : ((28*t+8 : ℕ) : ℝ) + (ResidualFlow.secondOutN (graph t) x).card ≤
+  have w : ((28*t+8 : ℕ) : ℝ) + (ResidualFlow.secondOutN (graph t) x).card =
       ((outN (band 2) x).card : ℝ) := by
-    have h := second_bound x
+    have h := second_exact x
     rw [regular t x] at h
     exact_mod_cast h
   rw [c] at w
@@ -109,6 +109,11 @@ theorem local_upper (x : Vertex t) :
   fin_cases i <;>
     norm_num [period,sizeSum,shift,inner,width,excess,sum_range_succ] at w ⊢ <;>
     linarith only [w]
+
+theorem local_upper (x : Vertex t) :
+    ((inN (graph t) x).card : ℝ) + ((ResidualFlow.secondOutN (graph t) x).card : ℝ) -
+      2 * ((28 * t + 8 : ℕ) : ℝ) ≤ excess (kind x) :=
+  (local_exact x).le
 
 end
 end LeanCH.DirectCapstone.PeriodFour

@@ -14,14 +14,17 @@ CH(3), since the order is above $3r$. The graphs have modules and are
 not maximal. They do not refute restricted tests for prime maximal
 first failures.
 
+[Stationary levels](StationaryLevel.md) gives a prime variant at
+812 vertices and a weaker test proved in Lean on this entire family.
+
 ### Lean proof
 
 * [PeriodFour](DirectCH/PeriodFour.lean) proves 3-freeness and
   bounds the first two layers by the twice-widened cyclic intervals.
 * [PeriodSum](DirectCH/PeriodSum.lean) and
   [PeriodCounts](DirectCH/PeriodCounts.lean) sum the four types and
-  prove regularity, the order, and the upper bound in the last
-  column of the table below. An upper bound suffices for refutation.
+  prove regularity, the order and the exact values in the last
+  column of the table below.
 * [PeriodTarget](DirectCH/PeriodTarget.lean) checks the stationary
   equations and proves the strict shortfall and four exclusions.
 * [PeriodStrong](DirectCH/PeriodStrong.lean) proves strong connectivity
