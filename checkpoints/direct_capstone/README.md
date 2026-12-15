@@ -2,6 +2,8 @@
 
 [`DirectCHCapstone.lean`](DirectCHCapstone.lean) imports the [proof modules](DirectCH/) and checks their public results with `#print axioms`.
 
+**[Priority choices on short closed walks](RankedCorners.md).** [RankedLaw](DirectCH/RankedLaw.lean) gives a linear certificate for a single ordering to work for every nonnegative weighting. [RankedSullivan](DirectCH/RankedSullivan.lean) proves a weighted Sullivan inequality and sharp weighted CH at the same vertex from that certificate. Finding orders and certificates on all remaining prime graphs is open.
+
 **[Graph-specific discounts](GraphDiscounts.md).** [HeadExit](DirectCH/HeadExit.lean) gives a cycle test on any spanning $r$-out-regular subgraph using two rounds of coverage prices. [HeadPrices](DirectCH/HeadPrices.lean) proves that on a minimal shifted failure every vertex retains more than two thirds of its forward weight. Bounding the total cost remains open.
 
 **[CH at cutoff three through order 47](DegreeTail.md).** [RowOrders](DirectCH/RowOrders.lean) proves the literal cycle bound for every $n\le 3r$ through $n=47$, also through 83 for $n\equiv2\pmod3$ and 121 for $n\equiv1\pmod3$. [TailLiteral](DirectCH/TailLiteral.lean) gives a separate test on the degree list at arbitrary orders. It suffices that at least 85 percent of the vertices have outdegree at least $26r/25$. The general case remains open.

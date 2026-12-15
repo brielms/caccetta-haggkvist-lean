@@ -531,6 +531,7 @@ import checkpoints.direct_capstone.DirectCH.DeletionExit
 import checkpoints.direct_capstone.DirectCH.TailLiteral
 import checkpoints.direct_capstone.DirectCH.RowOrders
 import checkpoints.direct_capstone.DirectCH.HeadExit
+import checkpoints.direct_capstone.DirectCH.RankedSullivan
 
 /-! # Direct Minimal Capstone for Literal `CH.CaccettaHaggkvistConjecture`
 
@@ -738,6 +739,15 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    once the discounts have been chosen. `HeadPrices` computes
    discounts strictly below one third on a first shifted failure.
    `HeadExit` tests their total cost on a regular spanning subgraph.
+   `RankedCorners` through `RankedExit` give independent replies
+   to priority choices on short closed walks for every cutoff.
+   `RankedPivot` uses one vertex at three. `RankedLaw` proves the
+   equivalence between one fixed ordering working for every weight
+   and a linear certificate with separate budgets at incoming arcs.
+   `RankedSullivan` obtains a weighted Sullivan inequality using
+   the intersection of both exact second neighborhoods, and sharp
+   weighted CH at the same vertex. It reduces the universal target
+   to certificates on prime graphs with two positive equalizers.
    `ShortArcProduct` through `ShortArcOriented` transfer the coefficient
    to the number of outgoing arcs on digons or triangles in arbitrary
    loopless digraphs. The sharp incidence inequality is equivalent
@@ -19777,3 +19787,201 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_automatic_discounts' depends on axio
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_automatic_discounts
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.unique
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.reward_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.reward_max
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.column_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.score_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.total_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.loss_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.loss_three
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.pressure
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.unit
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.first_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.first_loss
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.no_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.no_pay
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.Rule.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.Rule.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.pivot_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.pivot_bound
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.first_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.first_pivot
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.balance_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.balance_sum
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.enough_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.enough_one
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.PivotRule.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.PivotRule.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.base_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.base_sum
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.mark_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.mark_sum
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.Certificate.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.Certificate.test
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.robust_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.robust_iff
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.Robust.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.Robust.one
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_ranked_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_ranked_corners
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_ranked_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_ranked_corners
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_ranked_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_ranked_pivot
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_rank_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_rank_rule
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH_of_rank_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH_of_rank_rule
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_pivot_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_pivot_rule
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_ranked_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_ranked_laws
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.both_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.both_second
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.Robust.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.Robust.weighted
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.Certificate.forward_sullivan' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.Certificate.forward_sullivan
+
+/--
+info: 'LeanCH.DirectCapstone.SquareLift.Ranked.first_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SquareLift.Ranked.first_flat
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_prime_ranked_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_prime_ranked_laws
