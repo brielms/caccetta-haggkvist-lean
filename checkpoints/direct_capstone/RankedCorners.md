@@ -240,6 +240,72 @@ target. `literal_CH3_of_return_laws` suffices for full CH(3) if one
 can construct such a law in either orientation of every graph in
 the prime reduction above. That universal construction remains open.
 
+### Seven actions, including partial covers
+
+On `PRIME12B` in the displayed orientation, choose a row of this
+table uniformly. Each list specifies $f(k)$ in order of increasing
+label of the incoming neighbor $k$ of the pivot.
+
+| Pivot $l$ | Replies |
+|---|---|
+| 0 | 3, 3, 2, 2 |
+| 2 | 9, 9, 11 |
+| 3 | 8, 9, 9, 9 |
+| 9 | 8, 5 |
+| 8 | 1, 6, 6 |
+| 6 | 11, 4, 4 |
+| 4 | 2, 2, 2, 2 |
+
+The pivots in this order induce $C_7(1,2)$. Adding the seven
+right sides of (3) minus the seven left sides, before dividing by
+seven, gives the vector $(0,1,0,0,0,0,0,1,0,0,4,0)$.
+Thus this is an integer certificate for **all** vertex weights.
+
+It is essential to permit $C_l(f)\subsetneq Z_l$. The pivots with
+an available full cover are exactly $0,2,3,4,7,8$. Give the vertices
+weights $(1,11,21,21,21,1,1,1,21,11,1,1)$. Even crediting every
+nonneighbor at each of these six pivots, the best balance is $-8$.
+No distribution supported on full covers can meet (3). The table
+uses partial covers at pivots 6 and 9.
+
+The checker verifies the table directly and finds the full-cover
+pivots by processing incoming neighbors successively. For each $k$
+extend every current set by $O_i\cap I_k$ in turn for each
+$i\in O_l$. Retain only inclusion-maximal unions. This preserves
+every possible maximal final union, since taking a union with the
+same additional set preserves inclusion.
+
+### Unequal pivot probabilities are necessary
+
+Consider the oriented 3-free graph with bitmasks
+`[44,1,24,176,130,208,6,66]`. Suppose $z$ is the distribution of
+the pivot in (3). Since every covered $j$ is a nonneighbor of the
+pivot, one necessarily has
+$$
+     z_j+3(A^\top z)_j\le1\quad\text{for every }j.
+$$
+For each of the 255 nonempty subsets $S$, the checker finds a $j$
+with $[j\in S]+3|I_j\cap S|\ge |S|+1$. This holds for the reversed
+graph as well. Thus even allowing random replies, no uniform choice
+of the pivot from a subset works in either orientation.
+
+Here is a certificate in the displayed orientation with total
+multiplicity 12. Each reply list again follows the incoming labels
+in increasing order.
+
+| Pivot | Multiplicity | Replies |
+|---|---|---|
+| 0 | 3 | 5 |
+| 1 | 3 | 0, 0, 0 |
+| 2 | 1 | 4, 3 |
+| 4 | 1 | 7, 1, 7 |
+| 5 | 2 | 7, 6 |
+| 7 | 2 | 1, 6, 6 |
+
+The column slacks before normalization are $(0,0,2,0,2,1,0,1)$.
+This example requires unequal masses across pivots. It uses just
+one reply list per pivot in its support.
+
 ## Combining orders under substitution
 
 This calculation is on paper. Replace every vertex of a 3-free graph

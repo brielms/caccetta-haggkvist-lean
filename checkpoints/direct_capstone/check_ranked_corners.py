@@ -405,6 +405,77 @@ def twelve():
                 print("all six pairs of orders certified")
 
 
+def menus(a):
+    """All inclusion-maximal cover sets, one actual reply vector per set."""
+    out = [sum(1<<int(j) for j in np.flatnonzero(r)) for r in a]
+    inc = [sum(1<<int(j) for j in np.flatnonzero(r)) for r in a.T]
+    for l in range(len(a)):
+        rows = {0: ()}
+        for k in np.flatnonzero(a[:,l]):
+            options = {out[i]&inc[k]: int(i) for i in np.flatnonzero(a[l])}
+            if not options:
+                continue
+            candidates = {s|t: replies+(i,) for s,replies in rows.items()
+                          for t,i in options.items()}
+            rows = {}
+            for s in sorted(candidates,key=int.bit_count,reverse=True):
+                if all(s & t != s for t in rows):
+                    rows[s] = candidates[s]
+        for mask, response in rows.items():
+            yield l, mask, response
+
+
+def rowmatrix(a,acts):
+    return np.array([[int(a[j,l])-2*int(a[l,j])+((s>>j)&1) for j in range(len(a))]
+                     for l,s,_ in acts])
+
+
+def partial_example():
+    """A seven-action ReturnLaw and an obstruction to using only full covers."""
+    a = matrix(PRIME12B)
+    acts = list(menus(a))
+    m = rowmatrix(a,acts)
+    gaps, _ = data(a)
+    full = [i for i,(l,s,f) in enumerate(acts) if s.bit_count() == sum(gaps[l])]
+    assert {acts[i][0] for i in full} == {0,2,3,4,7,8}
+    w = np.array([1,11,21,21,21,1,1,1,21,11,1,1])
+    assert max(m[full] @ w) == -8
+    law = [(0,(3,3,2,2)), (2,(9,9,11)), (3,(8,9,9,9)),
+           (9,(8,5)), (8,(1,6,6)), (6,(11,4,4)), (4,(2,2,2,2))]
+    support = [l for l,_ in law]
+    assert np.array_equal(a[np.ix_(support,support)],circulant(7,2))
+    slack = check_actions(a, law, [1]*len(law))
+    assert slack == [0,1,0,0,0,0,0,1,0,0,4,0]
+    print("seven-action cover certificate",slack)
+
+
+def unequal_example():
+    """Even the unrestricted nonedge bound cannot use a uniform subset."""
+    a = matrix([44,1,24,176,130,208,6,66])
+    assert not np.trace(a @ a @ a)
+    for b in (a, a.T):
+        data(b)
+        for mask in range(1, 1<<len(a)):
+            z = np.array([(mask>>i)&1 for i in range(len(a))])
+            assert max(z+3*b.T@z-sum(z)) >= 1
+    acts = [(0, (5,)), (1, (0,0,0)), (2, (4,3)), (4, (7,1,7)), (5, (7,6)), (7, (1,6,6))]
+    slack = check_actions(a, acts, [3,3,1,1,2,2])
+    assert slack == [0,0,2,0,2,1,0,1]
+    print("unequal pivot weights", slack)
+
+
+def check_actions(a, actions, multipliers):
+    assert len(multipliers) == len(actions) and all(t>0 for t in multipliers)
+    slack = [0]*len(a)
+    for (l, f), t in zip(actions,multipliers):
+        incoming = np.flatnonzero(a[:,l])
+        assert len(f)==len(incoming) and all(a[l,i] for i in f)
+        covered = {j for k,i in zip(incoming,f) for j in range(len(a)) if a[i,j] and a[j,k]}
+        slack = [b+t*(int(a[j,l])-2*int(a[l,j])+int(j in covered))
+                 for j,b in enumerate(slack)]
+    return slack
+
+
 def controls():
     count = Counter()
     for rows in [c[0] for c in CASES]+[NINE,SIXTEEN,EIGHT,GREEDY,PRIME22,COMPOSITE]:
@@ -460,6 +531,8 @@ def main():
         return
     controls()
     twelve()
+    partial_example()
+    unequal_example()
     eight()
     wave()
     substitution()
