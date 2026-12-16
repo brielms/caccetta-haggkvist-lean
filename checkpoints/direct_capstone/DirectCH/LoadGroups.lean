@@ -74,7 +74,7 @@ theorem energy (hf : IsQFree D 3) (S : Finset V) (w : V → ℝ) :
   by_cases b : D j i <;> simp [eq,a,b]
 
 omit [Fintype I] in
-private theorem compare (hf : IsQFree D 3) (nw : ∀ i, 0 ≤ w i)
+theorem Safe.compare (hf : IsQFree D 3) (nw : ∀ i, 0 ≤ w i)
     (safe : Safe D S p e) {a : I} {i j : V}
     (hi : i ∈ group S p a) (hj : j ∈ group S p a) (link : i = j ∨ D i j) :
     score D w S j - score D w (group S p a) j + charge w e i ≤
@@ -120,7 +120,7 @@ private theorem source (hf : IsQFree D 3) (nw : ∀ i, 0 ≤ w i)
   have small : Local D w P u := by
     intro i hi j hj arc
     have old := rows i (mem_filter.mp hi).1 j (mem_filter.mp hj).1 arc
-    have le := compare hf nw safe hi hj arc
+    have le := safe.compare hf nw hi hj arc
     unfold u P
     linarith only [old, le]
   have eq : (∑ i ∈ group S p a, w i *

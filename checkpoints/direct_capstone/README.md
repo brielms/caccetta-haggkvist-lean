@@ -2,6 +2,8 @@
 
 [`DirectCHCapstone.lean`](DirectCHCapstone.lean) imports the [proof modules](DirectCH/) and checks their public results with `#print axioms`.
 
+**[One-step transport and the shifted inverse](GramTransport.md).** [GramClash](DirectCH/GramClash.lean) excludes a first shifted failure if a scaled transport matrix exists in either direction. [GramKernel](DirectCH/GramKernel.lean) also bounds the shifted-ball slice through scale two. A completed prime on 128 vertices excludes every scale in both directions. It violates the positive flat-law condition on first failures. Existence under the remaining hypotheses is open.
+
 **[Two bounds on local loads](LoadPrices.md).** [LoadCycles](DirectCH/LoadCycles.lean) proves $(1+3r)^2+2n+6e\le 3n^2$ on 3-free graphs admitting a recursive choice of groups. [LoadCut](DirectCH/LoadCut.lean) removes all one-way cuts from the local average problem. [LoadPrices](DirectCH/LoadPrices.lean) gives a sufficient price inequality for strongly connected induced sets using unit weights. Its general proof remains open.
 
 **[Two bounds on one deletion](ThirdClash.md).** [ThirdPressure](DirectCH/ThirdPressure.lean) compares the exact load from the inverse with a cover on a smaller graph. [ThirdBounds](DirectCH/ThirdBounds.lean) rules out covers of the deleted vertex’s parents with cost at most $1+1/(w_k-P_{kk})$ on their surviving successors. The general upper bound remains open.

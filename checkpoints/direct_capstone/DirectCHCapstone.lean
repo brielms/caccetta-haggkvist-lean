@@ -574,6 +574,11 @@ import checkpoints.direct_capstone.DirectCH.LoadDescent
 import checkpoints.direct_capstone.DirectCH.LoadCycles
 import checkpoints.direct_capstone.DirectCH.LoadCut
 import checkpoints.direct_capstone.DirectCH.LoadPrices
+import checkpoints.direct_capstone.DirectCH.GramLoads
+import checkpoints.direct_capstone.DirectCH.GramTargets
+import checkpoints.direct_capstone.DirectCH.GramPressure
+import checkpoints.direct_capstone.DirectCH.GramKernel
+import checkpoints.direct_capstone.DirectCH.GramClash
 import checkpoints.direct_capstone.DirectCH.GapColumnBound
 import checkpoints.direct_capstone.DirectCH.GapRecursion
 import checkpoints.direct_capstone.DirectCH.GapFractionalPlay
@@ -22468,6 +22473,174 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_load_prices' depends on axioms: [pro
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_load_prices
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Safe.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Safe.compare
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.Test.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.Test.form
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.sources
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.targets
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.combine
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.uncovered
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.test_of_repairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.test_of_repairs
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.test_of_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.test_of_acyclic
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.Test.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.Test.shift
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.Test.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.Test.slice
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.Kernel.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.Kernel.test
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.Test.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.Test.kernel
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.test_iff
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.Kernel.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.Kernel.quadratic
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.Quadratic.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.Quadratic.kernel
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.quadratic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.quadratic_iff
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.Kernel.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.Kernel.scaled
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.Scaled.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.Scaled.slice
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.Scaled.phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.Scaled.phi
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.Scaled.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.Scaled.pressure
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.Scaled.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.Scaled.flat
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.Scaled.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.Scaled.stationary
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.Scaled.eulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.Scaled.eulerian
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.Scaled.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.Scaled.excludes
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.FlatLaw.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.FlatLaw.escape
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.flat_of_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.flat_of_first
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Transport.Scaled.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Transport.Scaled.diagonal
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_transport
 
 /--
 info: 'LeanCH.DirectCapstone.GapPotential.drift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
