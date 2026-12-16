@@ -559,6 +559,7 @@ import checkpoints.direct_capstone.DirectCH.PaymentFirst
 import checkpoints.direct_capstone.DirectCH.ShiftContact
 import checkpoints.direct_capstone.DirectCH.VertexExchange
 import checkpoints.direct_capstone.DirectCH.VertexPivot
+import checkpoints.direct_capstone.DirectCH.VertexLocal
 import checkpoints.direct_capstone.DirectCH.GapColumnBound
 import checkpoints.direct_capstone.DirectCH.GapRecursion
 import checkpoints.direct_capstone.DirectCH.GapFractionalPlay
@@ -22111,6 +22112,18 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_vertex_pivot' depends on axioms: [pr
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_vertex_pivot
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.Local.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.Local.pivot
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_nonedge_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_nonedge_pivot
 
 /--
 info: 'LeanCH.DirectCapstone.GapPotential.drift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

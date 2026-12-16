@@ -12,8 +12,25 @@ ORDERED_NINE = [14, 132, 24, 48, 96, 322, 387, 268, 5]
 # The actual parents are recomputed on the surviving support.
 WITNESSES = [519, 704, 10264, 1094, 58944, 12294, 1045, 3664, 87176, 4881, 200]
 
+# (head, extra parent, omitted parent).  A missing omission means
+# that the original incoming neighborhood stays intact.
+NEIGHBORHOODS = [
+    (7, 5, None), (3, 10, None), (10, 11, None), (4, 1, None),
+    (11, 15, None), (7, 12, None), (3, 10, None), (1, 9, 8),
+    (1, 3, None), (0, 7, None), (1, 3, 5),
+]
 
-def check(rows, mask):
+
+def neighborhood(rows, i, j, a):
+    mask = sum(1 << k for k, row in enumerate(rows) if row & (1 << i))
+    assert i != j and not rows[i] & (1 << j) and not mask & (1 << j)
+    if a is not None:
+        assert mask & (1 << a)
+        mask ^= 1 << a
+    return mask | (1 << j)
+
+
+def check(rows, mask, pair=None):
     n = len(rows)
     eye, one = sp.eye(n), sp.ones(n, 1)
     a = sp.Matrix(n, n, lambda i, j: (rows[i] >> int(j)) & 1)
@@ -37,6 +54,12 @@ def check(rows, mask):
     assert all(old[i] + 3 * t >= 1 for i in parents)
     room = {i for i in range(n) if y[i] > 0 and i not in parents
             and all(not a[i, j] for j in parents)}
+    if pair is not None:
+        i, j = pair
+        mid = {h for h in range(n) if a[i, h] and a[h, j]}
+        local_slack = t + 2 * y[i] - 3 * sum(y[h] for h in mid)
+        assert not y[j] or local_slack >= 0
+        print('nonedge', pair, 'local slack', local_slack, 'target vanishes', not y[j])
     status = t + 3 * sum(y[j] for j in room) - 1
     assert status >= 0
     e = a.copy()
@@ -109,5 +132,8 @@ if __name__ == '__main__':
     controls = [row for row, *_ in CASES] + NO_MOVE + [ORDERED_NINE]
     for rows, m in zip(controls, WITNESSES, strict=True):
         check(rows, m)
+    print('incoming neighborhood changes')
+    for rows, triple in zip(controls, NEIGHBORHOODS, strict=True):
+        check(rows, neighborhood(rows, *triple), triple[:2])
     nine()
     balanced_control()

@@ -48,6 +48,45 @@ avoid edges to all of $L$ can exclude legal arcs to the new vertex's
 successors. A vanished parent never receives an edge from a successor
 in the relevant triangle, since it has no edge to the new vertex.
 
+## A polynomial number of candidate subsets
+
+[VertexLocal](DirectCH/VertexLocal.lean) gives a sufficient test at
+one ordered nonedge $i,j$. Start with $I_i$, omit at most one member
+$a$, and add $j$. In Lean use $a=i$ for no omission. Test $3v(L)>1$
+and compute $t,y$ as above. It suffices to prove
+$$
+ y_j=0\qquad\text{or}\qquad
+             3y(O_i\cap I_j)\le t+2y_i.                         \tag{1}
+$$
+This replaces the search over subsets by at most $n^3$ triples in
+each orientation. The restriction is only sufficient. The theorem
+`literal_CH3_of_nonedge_pivot` keeps the shared payment alternative.
+
+To see why the factor two appears, note that $i\notin L$, so
+$y_i+3y(O_i)=1$. Neither $i$ nor any successor of $i$ can point to a
+parent of $i$, by three-freeness. Among the positive members of
+$\{i\}\cup O_i$ only vertices pointing to $j$ can be lost from $X$.
+If $j$ has vanished, even that loss is zero. Thus the new load is
+at least $1+t+2y_i$ minus three times the lost mass, proving (1)
+suffices.
+
+The criterion uses at most three inverse columns. Write $K=B^{-1}$
+and $e_i$ for a unit column. With $a$ omitted from $I_i$ the response is
+$$
+          d=e_i-Ke_i+3Ke_j-3Ke_a.
+$$
+Ignore the final term when there is no omission. Indeed
+$3\mathbf1_{I_i}=(B-I)e_i$. The qualifying inequality reduces to
+$3v_j>v_i+3v_a$ with the same convention. These formulas use the
+inverse of $I+3A$, which exists on every graph.
+
+The checker gives a second list of witnesses satisfying (1) for all
+eleven controls. Nine use one extra parent alone. The other two change
+one parent. On the nine-vertex graph the triple $(1,3,5)$ gives
+$L=\{0,3,6\}$ and $y_3=0$. The second inequality in (1) misses by
+$36269/45660$ but the first condition holds. The new row has slack
+$3137/22830$. Keeping the first condition is essential for that witness.
+
 ## Why the order stays fixed
 
 Start with a minimum-order strict shifted failure. Let
