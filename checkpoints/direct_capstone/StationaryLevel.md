@@ -10,6 +10,10 @@ of a paying level for general first failures remains open.
 to rule out all thresholds on one sparse strongly connected graph.
 The argument also gives a prime extension. The small-set expansion
 forced by $n\le3r$ excludes the sparse construction.
+[StationaryFlux](StationaryFlux.md) proves a one-fifth bound on
+stationary flow and tests one upper level inside one incoming
+neighborhood. The local test repairs this example and a second
+connected obstruction to weighting by internal outdegree.
 
 ## What changes in the proof
 

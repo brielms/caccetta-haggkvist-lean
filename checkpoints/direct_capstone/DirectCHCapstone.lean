@@ -553,6 +553,7 @@ import checkpoints.direct_capstone.DirectCH.HingeTilt
 import checkpoints.direct_capstone.DirectCH.ArcChoice
 import checkpoints.direct_capstone.DirectCH.PeriodFin
 import checkpoints.direct_capstone.DirectCH.LevelRepair
+import checkpoints.direct_capstone.DirectCH.FluxScore
 import checkpoints.direct_capstone.DirectCH.GapColumnBound
 import checkpoints.direct_capstone.DirectCH.GapRecursion
 import checkpoints.direct_capstone.DirectCH.GapFractionalPlay
@@ -767,6 +768,11 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    upper level of the same law. The proof covers the four-periodic
    obstruction for all orders in the family. Existence of a paying
    level in a first failure is open.
+   `FluxPeel` through `FluxScore` restrict the level to the
+   predecessors of a single vertex. Weighted Seymour gives a
+   one-fifth stationary cut bound and two sufficient comparisons
+   against the second-neighborhood deficit. Finding a paying
+   predecessor set in every first failure remains open.
    `GapPotential` through `GapRecursion` let the retained vertices
    depend on the row prices. Each retained vertex may omit up to
    47 successors. Larger omissions can be handled recursively.
@@ -21745,6 +21751,72 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_stationary_level' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_stationary_level
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryFlux.internal_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryFlux.internal_energy
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryFlux.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryFlux.reserve
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryFlux.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryFlux.fifth
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryFlux.local_of_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryFlux.local_of_price
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryFlux.local_of_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryFlux.local_of_internal
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryFlux.local_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryFlux.local_of_global
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryFlux.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryFlux.order
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryFlux.local_of_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryFlux.local_of_charge
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryFlux.order_of_peeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryFlux.order_of_peeling
+
+/--
+info: 'LeanCH.DirectCapstone.StationaryFlux.order_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.StationaryFlux.order_of_small
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_stationary_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_stationary_head
 
 /--
 info: 'LeanCH.DirectCapstone.GapPotential.drift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
