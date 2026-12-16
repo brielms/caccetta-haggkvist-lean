@@ -92,6 +92,60 @@ The missing argument is to force one paying predecessor set in every
 first failure. The two sufficient comparisons can both fail, for
 example if no level has a positive internal price.
 
+### What this estimate cannot supply
+
+The exact loss in the comparison can be read off before applying any
+bound on internal arcs. Put $a_i=\sum_{j\notin H,\ j\to i}(b-p_j)$.
+Stationarity gives $r(p_i-b)=y_i+b(d_i^- -r)-a_i$. Hence
+$$
+ rX-E-bQ=b\sum_{i\in H} L_i f_i-\sum_{i\in H} L_i a_i.
+$$
+The last sum is nonnegative. Even evaluating $E$ exactly leaves the
+original local score with a deduction. In a putative first failure the
+right side is at most $-b\sum_H L_i$. Thus improving only the one-fifth
+constant or optimizing prices cannot supply the missing upper bound on
+$Q$. A proof along this route needs an independent estimate involving
+the actual two-step reach sets.
+
+There is also an obstruction to using weighted Seymour as a black box
+to choose the head. Let $G$ be the nonedge matrix minus the adjacency
+matrix. It is false that for each $x\ge0$ some nonempty local level has
+nonnegative sum of $Gx$, even allowing the head to depend on $x$.
+Here are exact reproduction data. Take the directed four-cycle, replace
+its first vertex by the 15-slot graph with the following outgoing bit
+masks (bit zero denotes slot zero), and number the remaining cycle
+vertices 15 through 17, in order.
+
+```text
+126 228 232 496 482 960 1920 3840 7680 15360 30720 28673 24583 16415 63
+```
+
+Write $A$ for this 18-slot adjacency matrix. Use the following slot
+sizes $w$ and total prices $z$, respectively.
+
+```text
+2787880 739540 1048240 945340 636640 2270440 2700820 3004300 343000 2465380 2557360 2903140 1230100 1757920 2526700 27953851 27906214 27922093
+43350 0 6581 1391 0 16021 49646 16093 0 10392 39028 33534 590 2782 30634 249858 250051 250047
+```
+
+Use complete joins and the internal interval graph of degree
+$d_i=(w_i-1)/3$ in each slot. The base is 3-free and
+$(I+3A)w=111672493\,\mathbf1$, so the order is 111698958 and the
+outdegree is 37224164. With price $x=z_i/w_i$ per vertex the internal
+contributions cancel, giving $g=(J-I-2A-A^\top)z$ on the slots.
+For $P=A^\top\operatorname{diag}(w)+\operatorname{diag}(d)$ the
+positive solution of $Pp=37224164p$ has decreasing slot order
+
+```text
+13 8 5 2 10 0 11 16 7 17 6 14 15 1 9 12 3 4
+```
+
+For each row $j$ of $P$, sum $P_{ji}g_i$ in this order, recording a
+prefix only when $P_{ji}>0$. The largest of the 119 recorded sums is
+$-457332$ by exact arithmetic on Colab. This specifically rules out
+the arbitrary-price approach. The actual CH score includes the
+indegree term, and the example lies above the CH threshold.
+
 ### Where the quadratic correction matters
 
 Start with the cyclic interval graph on 7 slots with steps 1 and 2.
