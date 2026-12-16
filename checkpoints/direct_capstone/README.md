@@ -2,6 +2,8 @@
 
 [`DirectCHCapstone.lean`](DirectCHCapstone.lean) imports the [proof modules](DirectCH/) and checks their public results with `#print axioms`.
 
+**[Replacing one vertex at the first zero](VertexPivot.md).** [VertexExchange](DirectCH/VertexExchange.lean) characterizes all improvements by changing arcs incident to one vertex of a first shifted failure. [VertexPivot](DirectCH/VertexPivot.lean) constructs such an improvement from one subset. Finding a passing subset or a shared payment on every remaining asymmetric pair is open.
+
 **[Mass-preserving routing](MassPrices.md).** [GapRoute](DirectCH/GapRoute.lean) and [GapRepair](DirectCH/GapRepair.lean) allow arbitrary payments along each two-step path on the second side of the reserve inequality. The loss is linearizable with one variable per ordered gap. Existence of a paying routing on first failures remains open.
 
 **[Signed reserves and local degree three](GapBalance.md).** [GapLocal](DirectCH/GapLocal.lean) proves literal CH(3) if every nonempty subset of every outgoing neighborhood has a vertex of internal outdegree at most three. [GapMatching](DirectCH/GapMatching.lean) also allows one vertex unmatched on the smaller side at each row, with a maximum indegree bound at the exact order $3r$. The [weighted comparison](DirectCH/GapTarget.lean) applies on a minimal shifted failure. Full CH(3) remains open.

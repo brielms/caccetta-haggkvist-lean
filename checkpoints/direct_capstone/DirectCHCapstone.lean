@@ -557,6 +557,8 @@ import checkpoints.direct_capstone.DirectCH.FluxScore
 import checkpoints.direct_capstone.DirectCH.PaymentPeriod
 import checkpoints.direct_capstone.DirectCH.PaymentFirst
 import checkpoints.direct_capstone.DirectCH.ShiftContact
+import checkpoints.direct_capstone.DirectCH.VertexExchange
+import checkpoints.direct_capstone.DirectCH.VertexPivot
 import checkpoints.direct_capstone.DirectCH.GapColumnBound
 import checkpoints.direct_capstone.DirectCH.GapRecursion
 import checkpoints.direct_capstone.DirectCH.GapFractionalPlay
@@ -22025,6 +22027,90 @@ info: 'LeanCH.DirectCapstone.SharedPayment.strict_columns' depends on axioms: [p
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.SharedPayment.strict_columns
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.realize
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.cheaper' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.cheaper
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.of_edit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.of_edit
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.flat
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.saves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.saves_iff
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.unique_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.unique_response
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.Response.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.Response.total
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.first_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.first_zero
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.Pivot.saves' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.Pivot.saves
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.minimum
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.asymmetric
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.no_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.no_pass
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.no_pair
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_vertex_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_vertex_pivot
 
 /--
 info: 'LeanCH.DirectCapstone.GapPotential.drift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
