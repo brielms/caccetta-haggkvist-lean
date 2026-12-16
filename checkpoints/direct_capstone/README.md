@@ -2,6 +2,8 @@
 
 [`DirectCHCapstone.lean`](DirectCHCapstone.lean) imports the [proof modules](DirectCH/) and checks their public results with `#print axioms`.
 
+**[Two bounds on one deletion](ThirdClash.md).** [ThirdPressure](DirectCH/ThirdPressure.lean) compares the exact load from the inverse with a cover on a smaller graph. [ThirdBounds](DirectCH/ThirdBounds.lean) rules out covers of the deleted vertex’s parents with cost at most $1+1/(w_k-P_{kk})$ on their surviving successors. The general upper bound remains open.
+
 **[An exact degree inequality one order lower](DegreeThird.md).** For a set holding more than one third of the weight, let $h$ be the least shifted load on it and its successors, and $b$ the global minimum. [DegreeThirdExit](DirectCH/DegreeThirdExit.lean) proves that $b+2h\le3Z$ for total weight $Z$ on all such graphs is equivalent to literal CH(3). The universal inequality is open. [DegreeReserve](DirectCH/DegreeReserve.lean) applies the recurrence to any number of deletions.
 
 **[Replacing one vertex at the first zero](VertexPivot.md).** [VertexExchange](DirectCH/VertexExchange.lean) characterizes all improvements by changing arcs incident to one vertex of a first shifted failure. [VertexPivot](DirectCH/VertexPivot.lean) constructs such an improvement from one subset. Finding a passing subset or a shared payment on every remaining asymmetric pair is open.

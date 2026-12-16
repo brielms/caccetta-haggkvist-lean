@@ -563,6 +563,10 @@ import checkpoints.direct_capstone.DirectCH.VertexLocal
 import checkpoints.direct_capstone.DirectCH.DegreeThird
 import checkpoints.direct_capstone.DirectCH.DegreeThirdExit
 import checkpoints.direct_capstone.DirectCH.DegreeReserve
+import checkpoints.direct_capstone.DirectCH.ThirdClash
+import checkpoints.direct_capstone.DirectCH.ThirdCenter
+import checkpoints.direct_capstone.DirectCH.ThirdPressure
+import checkpoints.direct_capstone.DirectCH.ThirdBounds
 import checkpoints.direct_capstone.DirectCH.GapColumnBound
 import checkpoints.direct_capstone.DirectCH.GapRecursion
 import checkpoints.direct_capstone.DirectCH.GapFractionalPlay
@@ -22229,6 +22233,126 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_sweep' depends on axioms: [propext, 
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_sweep
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.swap_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.swap_load
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.Center.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.Center.lower
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.Caps.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.Caps.upper
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.Center.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.Center.gap
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.Center.clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.Center.clash
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.Center.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.Center.attains
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.deletion_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.deletion_center
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.deletedMass_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.deletedMass_reverse
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.cap_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.cap_optimum
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.Center.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.Center.pressure
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.Price.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.Price.cover
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.Center.cover_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.Center.cover_floor
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.deletion_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.deletion_price
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.cover_clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.cover_clash
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.Center.strict_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.Center.strict_floor
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.fractional_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.fractional_target
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.sink_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.sink_floor
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.two_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.two_targets
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.Upper.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.Upper.eliminate
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_third_clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_third_clash
 
 /--
 info: 'LeanCH.DirectCapstone.GapPotential.drift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
