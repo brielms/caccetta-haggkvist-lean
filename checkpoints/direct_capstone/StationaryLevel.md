@@ -6,6 +6,11 @@ and [LevelRepair](DirectCH/LevelRepair.lean) prove the new comparison on
 the entire [period-four obstruction](PeriodFour.md) to Target C. Existence
 of a paying level for general first failures remains open.
 
+**Scope.** [LevelLimits](LevelLimits.md) combines two kinds of failures
+to rule out all thresholds on one sparse strongly connected graph.
+The argument also gives a prime extension. The small-set expansion
+forced by $n\le3r$ excludes the sparse construction.
+
 ## What changes in the proof
 
 On an $r$-out-regular digraph write
