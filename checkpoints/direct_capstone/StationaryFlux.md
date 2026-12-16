@@ -146,6 +146,67 @@ $-457332$ by exact arithmetic on Colab. This specifically rules out
 the arbitrary-price approach. The actual CH score includes the
 indegree term, and the example lies above the CH threshold.
 
+## How much variation actually breaks the local test?
+
+[Exact certificates](check_anchored_prices.py) give the following
+separation on the 18-slot graph above and on a strongly connected prime
+extension. The bounds below apply to these two examples. Write
+$D_i=d_i^--r$ and take $G=B-A$, where $B$ is the second-neighborhood
+matrix. The same results hold with the nonedge matrix in place of $B$.
+Use the original stationary order throughout.
+
+| Quantity summed on a local level | Allowed prices per vertex | Conclusion on each graph |
+| --- | --- | --- |
+| $Gx$ | $0.03\le x_i\le1.97$ | Some level pays for every choice |
+| $Gx$ | $0.019\le x_i\le1.981$ | One price makes every level strictly negative |
+| $Gx+D$ | $0\le x_i\le2$ | Some level pays for every choice |
+
+Thus for the unadjusted test the first radius around the counting
+price at which failure can occur lies between $0.97$ and $0.981$.
+The third row retains the actual indegree contribution. Its value at
+$x=\mathbf1$ is the CH score $f$.
+
+**Checking all prices.** Let $C$ be the matrix whose rows indicate the
+nonempty local levels. For a nonnegative combination $\gamma^\top=u^\top C$,
+the least value of $\gamma^\top(Gx+D)$ over $|x_i-1|\le a$ is exactly
+$$
+  \gamma^\top(G\mathbf1+D)-a\|G^\top\gamma\|_1.
+$$
+Each coordinate independently takes the endpoint opposite to its
+coefficient's sign. The checker supplies 15 multipliers for the first
+row with $D$ omitted, an explicit price vector for the second, and
+14 multipliers for the last row. Positive margins in rows one and
+three imply an actual paying level. Equivalently the last certificate
+uses the indegree contribution to pay twice the sum of the negative
+parts of $G^\top\gamma$.
+
+**Why the quotient check suffices.** Cyclic rotations inside each slot
+act transitively on its vertices. The same holds in the lift by lifting
+these rotations and rotating every new fiber by the same amount.
+These automorphisms preserve the stationary values and permute the
+local levels. If a price made every level strictly negative, its average
+over the group would still do so and would be constant on each slot.
+This proves the claims for prices that may vary within a slot as well.
+
+**Prime extension.** Use the [matching deletion](LevelLimits.md#optional-prime-extension)
+with $k=10^9$, $s=3k+1$. On slot-constant prices let $O,P,B$ now denote
+the quotient out-, in- and second-neighborhood counts before the lift.
+The new counts are
+$$
+ O'=(s-1)O+kI,\qquad P'=(s-1)P+kI,\qquad B'=sB+O+kI .
+$$
+The omitted matched successor is reached through an internal step.
+Every original second neighbor contributes all $s$ copies, since an
+intermediate index can avoid both endpoint indices. The internal
+interval graph contributes $k$ second neighbors. The same stationary
+vector therefore works up to normalization, since $P'p=((s-1)r+k)p$.
+The nonedge matrix on the lifted slots is the total slot-size matrix
+minus $I+O'+P'$. The two versions of the test are checked separately.
+
+The obstruction rules out removing the indegree term while allowing
+arbitrary prices even if the proof assumes primeness. Constructing the
+last certificate on a general first failure remains open.
+
 ### Where the quadratic correction matters
 
 Start with the cyclic interval graph on 7 slots with steps 1 and 2.
