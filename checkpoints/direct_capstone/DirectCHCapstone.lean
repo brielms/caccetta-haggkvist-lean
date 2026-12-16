@@ -560,6 +560,9 @@ import checkpoints.direct_capstone.DirectCH.ShiftContact
 import checkpoints.direct_capstone.DirectCH.VertexExchange
 import checkpoints.direct_capstone.DirectCH.VertexPivot
 import checkpoints.direct_capstone.DirectCH.VertexLocal
+import checkpoints.direct_capstone.DirectCH.DegreeThird
+import checkpoints.direct_capstone.DirectCH.DegreeThirdExit
+import checkpoints.direct_capstone.DirectCH.DegreeReserve
 import checkpoints.direct_capstone.DirectCH.GapColumnBound
 import checkpoints.direct_capstone.DirectCH.GapRecursion
 import checkpoints.direct_capstone.DirectCH.GapFractionalPlay
@@ -22124,6 +22127,108 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_nonedge_pivot' depends on axioms: [p
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_nonedge_pivot
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.Levels.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.Levels.extension
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.Sharp.twoLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.Sharp.twoLevels
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.delete_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.delete_one
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.sharp_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.sharp_succ_iff
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.sharp_succ_iff_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.sharp_succ_iff_third
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.two_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.two_deletions
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.sharp_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.sharp_of_fixed
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.literal_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.literal_third
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.global_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.global_floor
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.TwoLevels.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.TwoLevels.reserve
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.all_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.all_smaller
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.clipped_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.clipped_floor
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.no_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.no_sweep
+
+/--
+info: 'LeanCH.DirectCapstone.VertexExchange.of_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.VertexExchange.of_failure
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_iff_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_iff_third
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_iff_two_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_iff_two_levels
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_sweep
 
 /--
 info: 'LeanCH.DirectCapstone.GapPotential.drift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

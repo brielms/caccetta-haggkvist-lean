@@ -2,6 +2,8 @@
 
 [`DirectCHCapstone.lean`](DirectCHCapstone.lean) imports the [proof modules](DirectCH/) and checks their public results with `#print axioms`.
 
+**[An exact degree inequality one order lower](DegreeThird.md).** For a set holding more than one third of the weight, let $h$ be the least shifted load on it and its successors, and $b$ the global minimum. [DegreeThirdExit](DirectCH/DegreeThirdExit.lean) proves that $b+2h\le3Z$ for total weight $Z$ on all such graphs is equivalent to literal CH(3). The universal inequality is open. [DegreeReserve](DirectCH/DegreeReserve.lean) applies the recurrence to any number of deletions.
+
 **[Replacing one vertex at the first zero](VertexPivot.md).** [VertexExchange](DirectCH/VertexExchange.lean) characterizes all improvements by changing arcs incident to one vertex of a first shifted failure. [VertexPivot](DirectCH/VertexPivot.lean) constructs such an improvement from one subset. Finding a passing subset or a shared payment on every remaining asymmetric pair is open.
 
 **[Mass-preserving routing](MassPrices.md).** [GapRoute](DirectCH/GapRoute.lean) and [GapRepair](DirectCH/GapRepair.lean) allow arbitrary payments along each two-step path on the second side of the reserve inequality. The loss is linearizable with one variable per ordered gap. Existence of a paying routing on first failures remains open.
