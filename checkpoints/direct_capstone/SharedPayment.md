@@ -182,6 +182,54 @@ It remains open whether this system is possible. In the smaller
 graph the original unit weights need not survive, and a general
 price $x$ need not equal $w$.
 
+## Contact and the shifted equality case
+
+[PaymentContact.lean](DirectCH/PaymentContact.lean) proves the following
+stronger result for graphs admitting a positive weak law. Assume there
+is a strictly positive $z$ with $z(O_i)\ge z(Z_i)$ at every vertex,
+where $Z_i$ is the set of distinct nonneighbors. Then a single
+probability $p$ satisfies
+$$
+          G^\top p=0,\qquad Kp\ge0,\qquad
+          (Kp)_j=0\ \Longleftrightarrow\ p_j>0 .
+$$
+Consequently $p^\top((A^\top-A)w+Gx)$ is nonnegative for every
+$w\ge0$ and every **signed** price $x$. It is independent of $x$.
+The weights $z$ witnessing the hypothesis need not equal either
+$w$ or $x$.
+
+The proof uses the [contact classification](ContactClosure.md) through
+`Contact.coupled_reverse` and `Contact.coupled_cap`. They give
+$p(I_j)=p(Z_j)$ and $p_j+3p(I_j)\le1$, with equality exactly on the
+support. The four-way partition now gives the assertion about $Kp$.
+For $G$ one must check actual reachability. The coupled expansion on
+$I_j$ bounds its mass by the mass of outside parents of $I_j$. These
+are second predecessors of $j$, and every second predecessor is a
+nonneighbor by 3-freeness. Both inclusions are exact in mass. No
+maximality assumption is used.
+
+[ShiftContact.lean](DirectCH/ShiftContact.lean) rules out the **entire**
+hypothesis of the support-size argument in
+[Q3FarkasSeymourCore](DirectCH/Q3FarkasSeymourCore.lean).
+This is an application of the existing [zero-weight contact
+theorem](ContactZeros.md) to `ShiftCore`. In this separate setting
+$w_i+3w(O_i)=W+1$ everywhere. The proper-set condition supplies
+`Contact.Below` for every nonzero $z\ge0$. If $z(O_i)\ge z(Z_i)$
+everywhere, `Contact.small_row_nonnegative` gives
+$w_j+3w(O_j)\le W$ at some $j$, a contradiction.
+
+For $z=w$ the identity
+$$
+ w(O_i)-w(Z_i)=1+w(I_i)-w(O_i)
+$$
+therefore gives $w(I_i)-w(O_i)<-1$ at some vertex. This conclusion
+is strict for every order. More generally, completion gives $B_i=Z_i$,
+so every nonzero $z\ge0$ satisfies $(Gz)_i>0$ somewhere. Finite minimax
+gives one probability $p$ with $G^\top p>0$ in every column.
+The strict distribution does not itself pay (1). Indeed
+$p^\top(A^\top-A)w=-1-w^\top G^\top p<-1$ at the shifted equalizer.
+The general case with a deficit larger than one remains open.
+
 ## A 36-vertex seed
 
 Use the graph in `seed` of the checker. The first 15 vertices consist
