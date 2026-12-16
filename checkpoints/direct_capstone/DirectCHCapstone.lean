@@ -554,6 +554,8 @@ import checkpoints.direct_capstone.DirectCH.ArcChoice
 import checkpoints.direct_capstone.DirectCH.PeriodFin
 import checkpoints.direct_capstone.DirectCH.LevelRepair
 import checkpoints.direct_capstone.DirectCH.FluxScore
+import checkpoints.direct_capstone.DirectCH.PaymentPeriod
+import checkpoints.direct_capstone.DirectCH.PaymentFirst
 import checkpoints.direct_capstone.DirectCH.GapColumnBound
 import checkpoints.direct_capstone.DirectCH.GapRecursion
 import checkpoints.direct_capstone.DirectCH.GapFractionalPlay
@@ -773,6 +775,14 @@ The theorems live in `namespace LeanCH.DirectCapstone` under `checkpoints/direct
    one-fifth stationary cut bound and two sufficient comparisons
    against the second-neighborhood deficit. Finding a paying
    predecessor set in every first failure remains open.
+   `SharedPayment` through `PaymentPeriod` prove the exact minimum
+   over bounded prices, its minimax converse and a composition
+   theorem for arbitrary complete joins over an oriented graph.
+   Equal mass per slot gives zero in every column on the full
+   period-four family where every stationary law fails Target C.
+   `PaymentWindow` and `PaymentFirst` descend to a prime, strongly
+   connected first failure with one common bounded price and the
+   degree window preserved. Ruling out this failure remains open.
    `GapPotential` through `GapRecursion` let the retained vertices
    depend on the row prices. Each retained vertex may omit up to
    47 successors. Larger omissions can be handled recursively.
@@ -21817,6 +21827,138 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_stationary_head' depends on axioms: 
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_stationary_head
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.lower
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.sharp
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.iff_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.iff_prices
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.weighted
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.order
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.Blocks.product_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.Blocks.product_law
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.Blocks.margin_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.Blocks.margin_ge
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.Blocks.order_of_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.Blocks.order_of_total
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.slot_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.slot_columns
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.slot_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.slot_margin
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.slot_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.slot_exact
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.slot_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.slot_separation
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.slot_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.slot_order
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.Failure.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.Failure.relabel
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.Blocks.split_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.Blocks.split_load
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.Blocks.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.Blocks.descend
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.Failure.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.Failure.smaller
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.Failure.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.Failure.closed
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.Failure.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.Failure.strong
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.prime_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.prime_obstruction
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.start
+
+/--
+info: 'LeanCH.DirectCapstone.SharedPayment.of_not_CH3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.SharedPayment.of_not_CH3
 
 /--
 info: 'LeanCH.DirectCapstone.GapPotential.drift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

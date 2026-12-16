@@ -4,6 +4,14 @@
 to select a distribution. Only the middle requirement below is the
 proposed general target.
 
+[SharedPayment.lean](DirectCH/SharedPayment.lean) proves the weighted
+criterion and its minimax converse. [PaymentBlocks.lean](DirectCH/PaymentBlocks.lean)
+proves the margin bound under substitution. [PaymentPeriod.lean](DirectCH/PaymentPeriod.lean)
+constructs a common distribution on every original
+[period-four graph](PeriodFour.md), including all the stationary
+counterexamples. The prime lift and the combined example below remain
+paper arguments.
+
 * Requiring a separate budget at every vertex fails.
 * A single total budget works on the examples below. It composes
   under substitution and survives deletion of a matching per join.
@@ -33,6 +41,20 @@ $d_i^-+|N^{++}(i)|-2r\le n-1-3r$. Thus (1) implies $n>3r$.
 for $0\le x\le2$. Its examples did not require testing the necessity
 of the restriction on $\gamma$.
 
+The weighted version replaces $\mathbf1$ by $w\ge0$ in both $D$
+and the upper bound on $x$. The margin is then
+$$
+ m(\gamma,w)=\sum_j w_j\left[(K\gamma)_j+\min(0,(G^\top\gamma)_j)\right],
+ \qquad K=A-A^\top.
+$$
+The theorem `iff_prices` says that a distribution with
+nonnegative margin exists exactly when **each** price has some
+nonnegative row. Indeed, use the corners of the price box as columns
+in finite minimax. Every mixture of corners evaluates the original
+matrix at its mean price, and one corner realizes the minimum against
+any fixed distribution. The theorem `weighted` then gives
+$w_i+3(Aw)_i\le\sum_j w_j$ at some vertex.
+
 A stronger, pointwise budget would require
 $$
         ((A-A^\top)\gamma)_j\ge (-(G^\top\gamma)_j)_+
@@ -54,7 +76,23 @@ nonnegative combination of their indicators can satisfy (1).
 
 For a probability $\gamma$, call $\gamma^\top D-N(\gamma)$ its margin.
 
-**Substitution.** Use a 3-free outer graph with $K\pi=G^\top\pi=0$ for a
+**Substitution.** More generally, take any oriented outer graph.
+Give piece $i$ weights $w^i$ of total $W_i$ and a probability
+$\gamma_i$. For complete joins according to the outer graph,
+the product law $\gamma(i,v)=\pi_i\gamma_i(v)$ satisfies
+$$
+ m_{\rm full}(\gamma,w)\ \ge\
+ m_{\rm outer}(\pi,W)+\sum_i\pi_i\,m_i(\gamma_i,w^i).
+$$
+Each column receives the outer contribution plus the internal
+contribution times $\pi_i$. Taking the negative part after addition
+can only reduce the cost. This comparison allows some negative
+internal margins. For the period-four family, equal total mass per
+slot makes both outer columns vanish individually. In particular
+the same distribution has mean score zero even for signed prices,
+while every stationary law on that family fails Target C for $t\ge2$.
+
+For the construction below use a 3-free outer graph with $K\pi=G^\top\pi=0$ for a
 probability $\pi$, and replace each vertex $i$ by any nonempty 3-free
 graph $F_i$. Use complete joins on the outer arcs. For distributions
 $\gamma_i$ on the pieces, the distribution giving each vertex $v$ of
@@ -104,6 +142,45 @@ $|n'/r'-3|$, $\max_i|d_i^-/r'-1|$, and $\max_i|p_i-1|$ are less
 than $\epsilon$ on this prime graph. This transfers a **strict
 failure** of (1), with the same price range, into the near-regular
 dense regime.
+
+## Descent and the remaining inequality
+
+[PaymentWindow](DirectCH/PaymentWindow.lean) and
+[PaymentFirst](DirectCH/PaymentFirst.lean) keep the degree window
+$$
+       3(Aw)_i\le t < 3(Aw)_i+w_i \quad\text{for every }i.           \tag{5}
+$$
+The unit weights and $t=3r$ are available after trimming to outdegree
+$r$. A failure of literal CH(3) would therefore give a failure of
+the shared bound in this window. The converse is not claimed.
+
+Here is why the window survives a module contraction. For a block
+with external outgoing mass $e_i$, each internal row satisfies (5)
+at threshold $t_i=t-3e_i$. If the block fails the shared bound, keep
+just that smaller graph. Otherwise `weighted` gives an internal row
+with $w_v+3(A_iw)_v\le W_i$, the whole block mass. At that row
+$t_i<W_i$. Also $t_i\ge0$ by the lower inequality in (5). Thus
+the quotient satisfies (5) with weights $W_i$ and threshold $t$.
+If every block pays, the margin inequality above forces the quotient
+to fail. For a nontrivial module, taking it as one block and all
+remaining vertices as singletons strictly decreases the order in
+both branches.
+
+A closed set keeps all outgoing paths and so keeps (5). Restoring
+its exterior can only increase the indegree part of each retained
+row. Hence a failure descends to every nonempty successor-closed
+restriction. A least failure is strongly connected.
+
+In particular, `of_not_CH3` followed by `prime_obstruction` would give
+a nonempty **prime strongly connected** 3-free graph with positive
+weights satisfying (5) and a single $0\le x\le w$ such that
+$$
+      (Bx)_i+(A^\top w)_i < (Ax)_i+(Aw)_i \quad\text{for every }i.
+$$
+Every smaller 3-free graph pays at every weight in its own window.
+It remains open whether this system is possible. In the smaller
+graph the original unit weights need not survive, and a general
+price $x$ need not equal $w$.
 
 ## A 36-vertex seed
 
