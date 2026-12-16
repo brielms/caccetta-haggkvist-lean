@@ -567,6 +567,13 @@ import checkpoints.direct_capstone.DirectCH.ThirdClash
 import checkpoints.direct_capstone.DirectCH.ThirdCenter
 import checkpoints.direct_capstone.DirectCH.ThirdPressure
 import checkpoints.direct_capstone.DirectCH.ThirdBounds
+import checkpoints.direct_capstone.DirectCH.LoadSquares
+import checkpoints.direct_capstone.DirectCH.LoadGroups
+import checkpoints.direct_capstone.DirectCH.LoadTargets
+import checkpoints.direct_capstone.DirectCH.LoadDescent
+import checkpoints.direct_capstone.DirectCH.LoadCycles
+import checkpoints.direct_capstone.DirectCH.LoadCut
+import checkpoints.direct_capstone.DirectCH.LoadPrices
 import checkpoints.direct_capstone.DirectCH.GapColumnBound
 import checkpoints.direct_capstone.DirectCH.GapRecursion
 import checkpoints.direct_capstone.DirectCH.GapFractionalPlay
@@ -22353,6 +22360,114 @@ info: 'LeanCH.DirectCapstone.literal_CH3_of_third_clash' depends on axioms: [pro
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeanCH.DirectCapstone.literal_CH3_of_third_clash
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Accounts.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Accounts.average
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Accounts.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Accounts.square
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.energy
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Safe.accounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Safe.accounts
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Average.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Average.bound
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Q_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Q_mono
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Layout.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Layout.combine
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.sink_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.sink_step
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Built.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Built.bounds
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.OutAcyclic.built' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.OutAcyclic.built
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Built.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Built.density
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Built.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Built.count
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.average_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.average_join
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.average_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.average_cut
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.Paid.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.Paid.average
+
+/--
+info: 'LeanCH.DirectCapstone.LoadCollision.average_of_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.LoadCollision.average_of_prices
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_load_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_load_groups
+
+/--
+info: 'LeanCH.DirectCapstone.literal_CH3_of_load_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms LeanCH.DirectCapstone.literal_CH3_of_load_prices
 
 /--
 info: 'LeanCH.DirectCapstone.GapPotential.drift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
