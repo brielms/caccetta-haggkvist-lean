@@ -207,6 +207,13 @@ The obstruction rules out removing the indegree term while allowing
 arbitrary prices even if the proof assumes primeness. Constructing the
 last certificate on a general first failure remains open.
 
+[Shared payment](SharedPayment.md) determines the coefficient needed
+for CH and gives a limit on this repair. Even with the indegree term,
+stationary local levels cannot handle an arbitrarily small fixed
+price interval around one on all strong prime examples. An explicit
+distribution outside that restriction pays the full interval from
+zero to one on the same family.
+
 ### Where the quadratic correction matters
 
 Start with the cyclic interval graph on 7 slots with steps 1 and 2.
