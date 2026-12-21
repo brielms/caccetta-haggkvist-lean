@@ -12,35 +12,9 @@ name: Replay the CH research frontier
 #           via workflow_dispatch (nanoda: true) OR automatically on main once Capstone
 #           closes Caccetta-Haggkvist in full (exit 0).
 #
-# To verify a branch without touching main: git push origin HEAD:verify/<name>
+# Manual-click-only on the DATG branch: automatic push and pull_request triggers
+# are disabled so GitHub Actions only runs when triggered via "Run workflow".
 on:
-  push:
-    branches: [main, "verify/**"]
-    paths:
-      - "**/*.lean"
-      - lakefile.toml
-      - lake-manifest.json
-      - lean-toolchain
-      - "checkpoints/**/*.sh"
-      - "checkpoints/**/*.py"
-      - "tools/build_capstone.py"
-      - "evidence/**"
-      - docs/check_map.py
-      - docs/coverage.html
-      - .github/workflows/replay.yml
-  pull_request:
-    paths:
-      - "**/*.lean"
-      - lakefile.toml
-      - lake-manifest.json
-      - lean-toolchain
-      - "checkpoints/**/*.sh"
-      - "checkpoints/**/*.py"
-      - "tools/build_capstone.py"
-      - "evidence/**"
-      - docs/check_map.py
-      - docs/coverage.html
-      - .github/workflows/replay.yml
   workflow_dispatch:
     inputs:
       full:
