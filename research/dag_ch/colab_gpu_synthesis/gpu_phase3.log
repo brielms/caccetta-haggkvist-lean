@@ -1,0 +1,80 @@
+[GPU] Tesla T4, FP64 enabled
+
+================================================================================
+TEST 1: HEAVY ADVERSARIAL STRESS OF UNEQUALIZED CXCXGX CONJECTURE
+  Psi_CX(C, x) = g(1 - 2g) + S_out - 2 tr(CXCXGX) = 2 T_3 - Cov(s, r) - (3 sbar - 1)^2 >= 0
+================================================================================
+  [n= 4, B=1024x500] min Psi_CX = +0.00013896 | g=0.00200 T3=0.10214 Cov(s,r)=-0.01428 Var(s)=0.01431 sig2=0.00006 | id_err=7.5e-02
+  [n= 5, B=1024x500] min Psi_CX = +0.00015982 | g=0.00200 T3=0.10125 Cov(s,r)=-0.01489 Var(s)=0.01490 sig2=0.00005 | id_err=8.3e-02
+  [n= 6, B=1024x500] min Psi_CX = +0.00018799 | g=0.00250 T3=0.09979 Cov(s,r)=-0.01561 Var(s)=0.01565 sig2=0.00008 | id_err=8.7e-02
+  [n= 8, B=1024x500] min Psi_CX = +0.00015074 | g=0.00200 T3=0.10158 Cov(s,r)=-0.01466 Var(s)=0.01468 sig2=0.00006 | id_err=7.6e-02
+  [n=12, B=1024x500] min Psi_CX = +0.00020240 | g=0.00250 T3=0.09884 Cov(s,r)=-0.01625 Var(s)=0.01628 sig2=0.00008 | id_err=8.1e-02
+  [n=16, B= 512x500] min Psi_CX = +0.00024386 | g=0.00301 T3=0.09791 Cov(s,r)=-0.01662 Var(s)=0.01668 sig2=0.00011 | id_err=8.6e-02
+  [n=20, B= 512x500] min Psi_CX = +0.00013842 | g=0.00200 T3=0.10260 Cov(s,r)=-0.01397 Var(s)=0.01400 sig2=0.00006 | id_err=8.3e-02
+
+--- Testing Sharp alpha in [2 T_3 - alpha * Cov(s, r) - (3 sbar - 1)^2 >= 0] (n=8, B=1024) ---
+  alpha=0.50 | min=-0.19686241 (g=0.00200, T3=0.00527, Cov=-0.07921)
+  alpha=1.00 | min=-0.15730066 (g=0.00200, T3=0.00532, Cov=-0.07907)
+  alpha=1.25 | min=-0.13745803 (g=0.00200, T3=0.00538, Cov=-0.07903)
+  alpha=1.50 | min=-0.11754016 (g=0.00232, T3=0.00520, Cov=-0.07906)
+  alpha=2.00 | min=-0.07801505 (g=0.00232, T3=0.00521, Cov=-0.07904)
+  alpha=2.25 | min=-0.05824111 (g=0.00232, T3=0.00524, Cov=-0.07902)
+  alpha=3.00 | min=-0.00523508 (g=0.33331, T3=0.00648, Cov=+0.00606)
+  [Free-Diag C_ii in [0,1/2], n=8] valid=1024/1024 | min(2 T3 - Cov(s,r) - (3 sbar-1)^2) = -0.15932285
+
+================================================================================
+TEST 2: APPELL-UNIFIED ALL-q U-SC(q) & SHARP CONSTANT c_q STRESS (q = 3..8)
+  Phi_q^Appell = G_q(h; T) + A_q(h)*Var(s)  [A_q'(h) = A_{q-1}(h) IDENTICALLY!]
+  Phi_q^Const  = G_q(h; T) + (12/q!) * ((q-2)/2)^{q-1} * Var(s)
+================================================================================
+  [q=3 Appell       ] min q!*Phi_3 = +6.748303e-05 (sbar=0.4995, var_s=0.00663, cov_sr=-0.00686)
+  [q=3 SharpConst   ] min q!*Phi_3 = +6.695618e-05 (sbar=0.4995, var_s=0.00571, cov_sr=-0.00593)
+  [q=3 NegCov_Appell] min q!*Phi_3 = -1.619834e-01 (sbar=0.4995, var_s=0.08136, cov_sr=-0.08138)
+  [q=4 Appell       ] min q!*Phi_4 = +1.131523e-03 (sbar=0.2576, var_s=0.00000, cov_sr=-0.00001)
+  [q=4 SharpConst   ] min q!*Phi_4 = +2.207278e-03 (sbar=0.2515, var_s=0.00000, cov_sr=+0.00001)
+  [q=4 NegCov_Appell] min q!*Phi_4 = -5.688972e-01 (sbar=0.4993, var_s=0.08178, cov_sr=-0.08180)
+  [q=5 Appell       ] min q!*Phi_5 = +8.576387e-04 (sbar=0.2083, var_s=0.00000, cov_sr=-0.00001)
+  [q=5 SharpConst   ] min q!*Phi_5 = +4.464808e-03 (sbar=0.2462, var_s=0.00000, cov_sr=+0.00000)
+  [q=5 NegCov_Appell] min q!*Phi_5 = -2.398205e+00 (sbar=0.4989, var_s=0.08129, cov_sr=-0.08128)
+  [q=6 Appell       ] min q!*Phi_6 = +1.730778e-03 (sbar=0.1722, var_s=0.00000, cov_sr=-0.00001)
+  [q=6 SharpConst   ] min q!*Phi_6 = +2.801188e-03 (sbar=0.1677, var_s=0.00000, cov_sr=-0.00000)
+  [q=6 NegCov_Appell] min q!*Phi_6 = -1.215589e+01 (sbar=0.4995, var_s=0.08171, cov_sr=-0.08170)
+  [q=7 Appell       ] min q!*Phi_7 = +7.583041e-04 (sbar=0.1439, var_s=0.00005, cov_sr=-0.00051)
+  [q=7 SharpConst   ] min q!*Phi_7 = +9.725269e-04 (sbar=0.1439, var_s=0.00000, cov_sr=-0.00000)
+  [q=7 NegCov_Appell] min q!*Phi_7 = -6.862379e+01 (sbar=0.4995, var_s=0.08170, cov_sr=-0.08170)
+  [q=8 Appell       ] min q!*Phi_8 = +3.240876e-04 (sbar=0.1260, var_s=0.00001, cov_sr=-0.00010)
+  [q=8 SharpConst   ] min q!*Phi_8 = +3.470651e-04 (sbar=0.1260, var_s=0.00000, cov_sr=-0.00000)
+  [q=8 NegCov_Appell] min q!*Phi_8 = -3.979494e+02 (sbar=0.4929, var_s=0.07633, cov_sr=-0.07600)
+
+================================================================================
+TEST 3: EXACT IRREGULAR ACYCLIC VARIANCE MINIMIZER AT sbar = 0.40 (WHY var_s = 0.0325 < 2/3 sbar^3?)
+================================================================================
+  At sbar=0.4 (n=20, strictly acyclic T_3=0): min Var(s) = 0.000000 (vs 2/3*sbar^3 = 0.042667, vs (3*sbar-1)^2/3 = 0.013333)
+  Ratio (3*sbar-1)^2 / min_Var_acyc = 33814617879366074368000.000000 (<= 3.000!)
+  Sorted (x_i, s_i, d_i) profile (top weights):
+    i= 2: x=0.0178, s=0.4000, d=0.5874
+    i= 3: x=0.0186, s=0.4000, d=0.5801
+    i= 6: x=0.0168, s=0.4000, d=0.5719
+    i= 7: x=0.0128, s=0.4000, d=0.5683
+    i= 8: x=0.0106, s=0.4000, d=0.5652
+    i=10: x=0.0115, s=0.4000, d=0.5558
+    i=12: x=0.0122, s=0.4000, d=0.5491
+    i=15: x=0.0198, s=0.4000, d=0.5383
+    i=16: x=0.0173, s=0.4000, d=0.5232
+    i=17: x=0.0110, s=0.4000, d=0.5326
+    i=19: x=0.8000, s=0.4000, d=0.1098
+
+================================================================================
+TEST 4: HEAVY GPU ADVERSARIAL STRESS OF NEON #1 THEOREMS 35 & 37
+  (4A) N_self(C,x) = <min(P, P^T), W>_X - (3a - 1)^2 >= 0  (RowEqualized, regular & irregular)
+  (4B) Master (SUB): <E, min(P, P^T)>_X >= (rho/2 - g)_+^2  for ALL 0 <= E = E^T <= W
+  (4C) Tournament Co-Degree Majorization (g=0): |tr(E_tilde U_tilde^T U_tilde)| <= rho*(1 - rho)
+================================================================================
+  [4C Tournament SUB n= 8] valid=511/512 | min(<E,min(P,Pt)> - rho^2/4) = -0.00007629 (rho=0.9989)
+  [4C Tournament SUB n=12] valid=510/512 | min(<E,min(P,Pt)> - rho^2/4) = -0.00005055 (rho=0.9989)
+  [4C Tournament SUB n=16] valid=512/512 | min(<E,min(P,Pt)> - rho^2/4) = -0.00006164 (rho=0.9986)
+  [4A/4B General SUB & N_self n= 8] valid=512/512 | min N_self=+0.00520670 | min SUB=+0.00009676
+  [4A/4B General SUB & N_self n=12] valid=511/512 | min N_self=+0.00536104 | min SUB=+0.00016462
+  [4A/4B General SUB & N_self n=16] valid=512/512 | min N_self=+0.00541649 | min SUB=+0.00015034
+
+PHASE 3 COMPLETE in 158.9s!

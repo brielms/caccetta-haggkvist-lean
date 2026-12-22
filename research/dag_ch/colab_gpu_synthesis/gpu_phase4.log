@@ -1,0 +1,53 @@
+[GPU] Tesla T4, FP64 enabled
+
+================================================================================
+TEST 4A: NEON #2 G-FREE Psi_tilde_C & Psi_C (UNEQUALIZED & ROWEQUALIZED)
+================================================================================
+  [Unequalized_Psi_tilde  n= 8] valid=512/512 | min=-0.00527510 (g=0.3255, var_s=5.58e-03)
+  [Unequalized_Psi_tilde  n=14] valid=512/512 | min=-0.00514726 (g=0.3198, var_s=9.56e-03)
+  [Unequalized_Psi_C      n= 8] valid=512/512 | min=-0.09029092 (g=0.3272, var_s=2.33e-02)
+  [Unequalized_Psi_C      n=14] valid=512/512 | min=-0.09018865 (g=0.3266, var_s=2.35e-02)
+  [RowEq_Psi_tilde        n= 8] valid=512/512 | min=+0.00251179 (g=0.0040, var_s=1.05e-11)
+  [RowEq_Psi_tilde        n=14] valid=512/512 | min=+0.00283131 (g=0.0040, var_s=4.08e-12)
+  [RowEq_Psi_C            n= 8] valid=512/512 | min=+0.00088137 (g=0.0040, var_s=1.32e-12)
+  [RowEq_Psi_C            n=14] valid=511/512 | min=+0.00096528 (g=0.0040, var_s=4.48e-13)
+
+================================================================================
+TESTS 4B & 4C: DIRECTED LAYER-CAKE & POINTWISE PER-VERTEX LAYER-CAKE
+================================================================================
+  [T=0.25*tau] valid=512/512 | min DirLC=+0.003225 | min SymLC=+0.003225 | min PerVtx_Sym=+0.002506 | min PerVtx_Dir=-0.004608
+  [T=0.50*tau] valid=511/512 | min DirLC=+0.006500 | min SymLC=+0.006500 | min PerVtx_Sym=-0.005843 | min PerVtx_Dir=-0.012694
+  [T=0.75*tau] valid=512/512 | min DirLC=+0.009825 | min SymLC=+0.009825 | min PerVtx_Sym=-0.018515 | min PerVtx_Dir=-0.001757
+  [T=1.00*tau] valid=512/512 | min DirLC=+0.002839 | min SymLC=+0.002588 | min PerVtx_Sym=-0.021588 | min PerVtx_Dir=-0.002265
+
+================================================================================
+TEST 4D: UNEQUALIZED N_self (<min(P,P^T), W>_X + c*Var(s) - (3 sbar - 1)^2 >= 0) & STRICT TOURNAMENT SUB
+================================================================================
+  [Unequalized N_self + 3.0*Var(s)] min=-0.04017244 (g=0.0020, var_s=0.02053)
+  [Unequalized N_self + 4.0*Var(s)] min=-0.02646989 (g=0.0020, var_s=0.00913)
+  [Unequalized N_self + 6.0*Var(s)] min=-0.01540276 (g=0.0020, var_s=0.00328)
+
+  [4D-Strict] Exact Ux = 0 (var_s == 0 to 1e-15!) Tournament Co-Degree Majorization:
+    n= 9 (exact Ux=0 to <1e-10, valid=512/512): min(<E,P>-rho^2/4) = +3.46157230e-04 (rho=0.5555)
+    n=13 (exact Ux=0 to <1e-10, valid=512/512): min(<E,P>-rho^2/4) = +4.92509196e-04 (rho=0.0791)
+    n=17 (exact Ux=0 to <1e-10, valid=512/512): min(<E,P>-rho^2/4) = +5.37710735e-04 (rho=0.0606)
+
+================================================================================
+TEST 4E: TOURNAMENT CO-DEGREE PROOF MECHANISMS (BALANCED CUTS vs ANTISYMMETRY + BALL INTEGRAL)
+================================================================================
+  [4E-i] Testing Hypercube {0,1}^d balanced-cut metric (NO antisymmetry C+C^T=J):
+    Hypercube d=2 (n=  4): mean(P)=0.2500 | min_T (E[min(T,P)] - T(1-T)) = -0.015624 at T=0.124
+    Hypercube d=3 (n=  8): mean(P)=0.2500 | min_T (E[min(T,P)] - T(1-T)) = -0.003903 at T=0.436
+    Hypercube d=4 (n= 16): mean(P)=0.2500 | min_T (E[min(T,P)] - T(1-T)) = -0.000974 at T=0.030
+    Hypercube d=6 (n= 64): mean(P)=0.2500 | min_T (E[min(T,P)] - T(1-T)) = -0.000057 at T=0.490
+    Hypercube d=8 (n=256): mean(P)=0.2500 | min_T (E[min(T,P)] - T(1-T)) = +0.000000 at T=0.500
+
+  [4E-ii] Exact Per-Vertex Layer-Cake & Ball-Integral Floor on Regular Tournaments (g=0, n=13):
+    T=0.15 (exact Ux=0, valid=512/512): min PerVertex_LC=+0.006822 | min Avg_LC=+1.334442e-02
+    T=0.25 (exact Ux=0, valid=512/512): min PerVertex_LC=+0.000404 | min Avg_LC=+6.158327e-03
+    T=0.35 (exact Ux=0, valid=512/512): min PerVertex_LC=+0.005405 | min Avg_LC=+1.571270e-02
+
+  [4E-iii] General-g Clique Subgraph Bound <1_{SxS} * W, min(P,P^T)>_X vs (rho_S/2 - g)_+^2:
+    General-g clique SUB (valid=512/512): min gap = +0.00000779
+
+PHASE 4 COMPLETE in 49.5s!

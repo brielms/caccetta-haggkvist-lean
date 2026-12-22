@@ -1,0 +1,127 @@
+[GPU] Device: Tesla T4 (14.6 GB VRAM), PyTorch 2.14.1+cu130, FP64 enabled
+
+[Sanity] Checking exact Hodge identity Phi_3 = 3 S_out + 3 sig2 - Z on benchmarks:
+  C4               | g=0.250000 | Phi3=+0.00000000 | err=0.0e+00 | 24*G4=+0.00585938
+  C7_12            | g=0.285714 | Phi3=+0.00000000 | err=3.5e-17 | 24*G4=+0.00109329
+  C16=C4[C4]       | g=0.312500 | Phi3=+0.00000000 | err=0.0e+00 | 24*G4=+0.04403687
+  C28=C4[C7_12]    | g=0.321429 | Phi3=+0.00000000 | err=1.7e-17 | 24*G4=+0.04976198
+  C28=C7_12[C4]    | g=0.321429 | Phi3=+0.00000000 | err=1.7e-17 | 24*G4=+0.02516286
+  C36=C4[C9_123]   | g=0.305556 | Phi3=+0.00000000 | err=1.2e-17 | 24*G4=+0.03996003
+  PsiBarrier5v     | g=0.333333 | Phi3=+0.03058972 | err=6.9e-18 | 24*G4=+0.05822223
+  GapK6_Dust       | g=0.333333 | Phi3=+0.42071174 | err=0.0e+00 | 24*G4=-0.01102305
+
+================================================================================
+WEAPON 1: GLOBAL MATRIX HADAMARD-SOS & RESOLVENT-OPERATOR SYNTHESIZER
+================================================================================
+
+--- Part 1A: Testing Exact Global Degree-4 Matrix-Hadamard SOS for Phi_3 ---
+  Generated 1024 kernels (n=10): 1020 satisfy g <= 1/3, min Phi3 on g<=1/3 = +0.036432
+  Adversarial near-tight pool (n=12): 943/1024 have g<=1/3, min Phi3=+0.00000595, median=+0.000036
+  [1A-Identity step    1] RMSE_rand=3.018e-02 RMSE_adv=1.254e-01 max_err=1.340e-01
+  [1A-Identity step  300] RMSE_rand=4.030e-03 RMSE_adv=3.362e-03 max_err=2.854e-02
+  [1A-Identity step  600] RMSE_rand=3.571e-03 RMSE_adv=2.745e-03 max_err=2.260e-02
+  [1A-Identity step  900] RMSE_rand=3.387e-03 RMSE_adv=2.551e-03 max_err=2.205e-02
+  [1A-Identity step 1200] RMSE_rand=3.349e-03 RMSE_adv=2.516e-03 max_err=2.191e-02
+  [1A-OOS n=16] Exact identity fit: RMSE=2.609e-03, max_err=5.926e-03
+    bench C4               | Phi3=+0.000000 | SOS_fit=+0.003834 | diff=+3.834e-03
+    bench C7_12            | Phi3=+0.000000 | SOS_fit=+0.004179 | diff=+4.179e-03
+    bench C16=C4[C4]       | Phi3=+0.000000 | SOS_fit=+0.020126 | diff=+2.013e-02
+    bench C28=C4[C7_12]    | Phi3=+0.000000 | SOS_fit=+0.024380 | diff=+2.438e-02
+    bench C28=C7_12[C4]    | Phi3=+0.000000 | SOS_fit=+0.009924 | diff=+9.924e-03
+    bench C36=C4[C9_123]   | Phi3=+0.000000 | SOS_fit=+0.017116 | diff=+1.712e-02
+    bench PsiBarrier5v     | Phi3=+0.030590 | SOS_fit=+0.027930 | diff=-2.660e-03
+    bench GapK6_Dust       | Phi3=+0.420712 | SOS_fit=+0.559351 | diff=+1.386e-01
+
+--- Part 1B: Exact Linear-Span Diagnostic (Does Phi_3 lie in deg-4 Matrix-Hadamard span?) ---
+  Linear span WITHOUT (1-3g): train_max_err=5.547e-03, OOS(n=12)_max_err=3.507e-03
+  Linear span WITH    (1-3g): train_max_err=2.844e-03, OOS(n=12)_max_err=9.922e-04
+
+--- Part 1C: Resolvent / hAccretive Real-Axis & Complex-Strip Wall Probe ---
+  On 943 adversarial g<=1/3 kernels: min eig((Ctilde+Ctilde^T)/2) = -0.125327 (accretive at R=3 iff > -1/3 = -0.333333)
+  R=0.5 | min det>0=True | min[logdet-(1/amin)log(1+amin*R)]=-0.273818 | min tr(M^2(I+RM)^-1)=+0.028486 | min tr(M^3(I+RM)^-1)=-0.001867
+  R=1.0 | min det>0=True | min[logdet-(1/amin)log(1+amin*R)]=-0.583795 | min tr(M^2(I+RM)^-1)=+0.006470 | min tr(M^3(I+RM)^-1)=-0.003994
+  R=2.0 | min det>0=True | min[logdet-(1/amin)log(1+amin*R)]=-1.271053 | min tr(M^2(I+RM)^-1)=-0.005923 | min tr(M^3(I+RM)^-1)=-0.005942
+  R=3.0 | min det>0=True | min[logdet-(1/amin)log(1+amin*R)]=-2.012999 | min tr(M^2(I+RM)^-1)=-0.001748 | min tr(M^3(I+RM)^-1)=-0.005821
+  R=4.0 | min det>0=True | min[logdet-(1/amin)log(1+amin*R)]=-2.787555 | min tr(M^2(I+RM)^-1)=+0.005094 | min tr(M^3(I+RM)^-1)=-0.005342
+  R=6.0 | min det>0=True | min[logdet-(1/amin)log(1+amin*R)]=-4.395962 | min tr(M^2(I+RM)^-1)=+0.014125 | min tr(M^3(I+RM)^-1)=-0.007875
+
+  [1C-Exact] Comparing -log det(I - R M) - R T1 - R^2/2 T2 on C16, C28, PsiBarrier vs rank-1:
+    C4               | a=0.3750 R=1.333 | F_M(R)=+0.032997 | rank1=+0.068147 | 2T3-(3a-1)^2=+0.000000
+    C7_12            | a=0.3571 R=1.400 | F_M(R)=+0.028410 | rank1=+0.068147 | 2T3-(3a-1)^2=+0.000000
+    C16=C4[C4]       | a=0.3438 R=1.455 | F_M(R)=+0.032782 | rank1=+0.068147 | 2T3-(3a-1)^2=+0.000000
+    C28=C4[C7_12]    | a=0.3393 R=1.474 | F_M(R)=+0.033369 | rank1=+0.068147 | 2T3-(3a-1)^2=+0.000000
+    C28=C7_12[C4]    | a=0.3393 R=1.474 | F_M(R)=+0.029564 | rank1=+0.068147 | 2T3-(3a-1)^2=+0.000000
+    C36=C4[C9_123]   | a=0.3472 R=1.440 | F_M(R)=+0.032538 | rank1=+0.068147 | 2T3-(3a-1)^2=+0.000000
+[Weapon 1 done in 100.6s]
+
+================================================================================
+WEAPON 2: GLOBAL MONOTONE LYAPUNOV FLOW & DIRECTED ZYKOV COLLAPSE DISCOVERY
+================================================================================
+
+--- Part 2A: Testing Exact Directed Zykov Merge (n -> n-1) & Twin-Clone on 1,024 Kernels ---
+  Testing 427 near-tight g<=1/3 kernels (n=10, min Phi3=+0.000024):
+  [Zykov Merge u->v (n->n-1)] Feasible g'<=1/3 & dPhi<=0 exists on: 426/427 kernels (max best dPhi = +0.000027)
+    - via GAP pair (G_uv>0.5):    227/427
+    - via ACTIVE pair (G_uv<=0.5):426/427
+  [1-Vertex Deletion (n->n-1)] Feasible g'<=1/3 & dPhi<=0 exists on: 426/427 kernels (max best dPhi = +0.000283)
+  [Zykov Merge on Exact Benchmarks]:
+    C4               | Phi3=+0.000000 | best feas Zykov merge dPhi=+0.046875 | best gap-merge=+0.046875
+    C7_12            | Phi3=+0.000000 | best feas Zykov merge dPhi=+0.017493 | best gap-merge=+0.029988
+    C16=C4[C4]       | Phi3=+0.000000 | best feas Zykov merge dPhi=+0.001282 | best gap-merge=+0.001282
+    C28=C4[C7_12]    | Phi3=+0.000000 | best feas Zykov merge dPhi=+0.000273 | best gap-merge=+0.000527
+    C28=C7_12[C4]    | Phi3=+0.000000 | best feas Zykov merge dPhi=+0.000254 | best gap-merge=+0.000254
+    C36=C4[C9_123]   | Phi3=+0.000000 | best feas Zykov merge dPhi=+0.000129 | best gap-merge=+0.000250
+    PsiBarrier5v     | Phi3=+0.030590 | best feas Zykov merge dPhi=-0.028666 | best gap-merge=-0.028666
+    GapK6_Dust       | Phi3=+0.420712 | best feas Zykov merge dPhi=-0.042739 | best gap-merge=-0.016676
+
+--- Part 2B: Universal Lyapunov Flow Search (Simplex x-flow + Skew U-flow) ---
+  Pool size=765: pure skew-flow (fixed G, fixed x) steepest dPhi_U <= 0: frac(dPhi_U < -1e-6) = 1.000, max=-8.476e-06
+  [Replicator x-flow (no autograd)] dPhi<=0 & dg<=0 simultaneously on 466/765 (60.9%), max_dPhi=+9.0058e-03, max_dg=+6.6486e-05
+  Top replicator flow weights: d=-0.289, s=+0.289, r=+0.289, d^2=-0.289, GXd=-0.289, CXd=+0.289, CtXd=+0.289, CXs=+0.289, z_k=-0.289, eO_k=+0.289, eI_k=+0.289, sum_G_min=-0.289
+  [Projected gradient x-flow] dPhi < -1e-7 & dg <= 1e-9 on 733/765 kernels!
+[Weapon 2 done in 5.9s]
+
+================================================================================
+WEAPON 3: EXACT UNEQUALIZED ALL-q PHI_q (q = 3, 4, 5, 6, 7) & APPELL LAW
+================================================================================
+
+--- Weapon 3 (q = 3): Discovering Exact Unequalized Correction for 6 * G_3 ---
+  Raw unequalized 6*G_3(q*sbar-1) worst violation (no correction): -0.244136
+    [q=3 outer 20] worst_phi=+3.863067e-06 | L1(c)=3.574
+    [q=3 outer 40] worst_phi=+9.634860e-07 | L1(c)=3.554
+    [q=3 outer 60] worst_phi=+4.661425e-07 | L1(c)=3.484
+    [q=3 outer 80] worst_phi=+2.937524e-07 | L1(c)=3.440
+  [q=3 DISCOVERED TERMS (raw & snapped)]:
+    mu2           :    +3.4380  (~ 55/16)
+    [Fresh Stress learned   ] n=12, 512 starts x 300 steps -> min Phi_3 = +5.896534e-05
+    [Fresh Stress snapped   ] n=12, 512 starts x 300 steps -> min Phi_3 = +5.066743e-05
+
+--- Weapon 3 (q = 4): Discovering Exact Unequalized Correction for 24 * G_4 ---
+  Raw unequalized 24*G_4(q*sbar-1) worst violation (no correction): -0.975852
+    [q=4 outer 20] worst_phi=+6.082211e-03 | L1(c)=22.031
+    [q=4 outer 40] worst_phi=+5.887374e-03 | L1(c)=18.762
+    [q=4 outer 60] worst_phi=+2.506783e-03 | L1(c)=16.577
+    [q=4 outer 80] worst_phi=+2.145803e-03 | L1(c)=15.368
+  [q=4 DISCOVERED TERMS (raw & snapped)]:
+    h*mu2         :   +12.6189  (~ 265/21)
+    sbar*mu2      :    +0.9075  (~ 10/11)
+    mu2           :    +1.3485  (~ 31/23)
+    h*dd_ds       :    +0.4516  (~ 9/20)
+    [Fresh Stress learned   ] n=12, 512 starts x 300 steps -> min Phi_4 = +1.746540e-03
+    [Fresh Stress snapped   ] n=12, 512 starts x 300 steps -> min Phi_4 = +1.878459e-03
+    [Fresh Stress 12*h*mu2  ] n=12, 512 starts x 300 steps -> min Phi_4 = -4.721465e-02
+      (candidate formula: 12*h*mu2)
+Traceback (most recent call last):
+  File "/content/coffee_drop_gpu_weapons.py", line 1174, in <module>
+    main()
+    ~~~~^^
+  File "/content/coffee_drop_gpu_weapons.py", line 1166, in main
+    out["weapon3"] = run_weapon3(dev)
+                     ~~~~~~~~~~~^^^^^
+  File "/content/coffee_drop_gpu_weapons.py", line 1143, in run_weapon3
+    stress_test_c(desc[:10], cv)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/content/coffee_drop_gpu_weapons.py", line 1123, in stress_test_c
+    wmin = phi[valid].min().item()
+           ~~~~~~~~~~~~~~^^
+RuntimeError: min(): Expected reduction dim to be specified for input.numel() == 0. Specify the reduction dim with the 'dim' argument.
