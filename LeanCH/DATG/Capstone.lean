@@ -10538,6 +10538,741 @@ theorem sharp_cubic_equalized_residual_s54_implies_literal_CH3
     hNotQ hHeavyTri hNotP hPosZ hLowVar hNotSym h21 h24 hDCNeg)
 
 /-! ==========================================================================
+    §5.5. Exact `ψ_CX` Quadratic Form, Gershgorin `Z ≤ 2σ²` Closure,
+          Weighted Simplicial Bochner–Weitzenböck Identity (`Neon #1 Thm 45`),
+          and Exact `q = 3 ↔ q = 4` Coupling (`Neon #1 Thm 40`)
+    *(Note: Pure vector-relaxed `VSG`/`VSG-CX` without the 2-coboundary floor
+     was falsified at `n = 992` by Barrier 13 in Neon #1 Round 10; only the
+     100%-true theorems and exact Bochner–Weitzenböck identity appear below.)*
+    ========================================================================== -/
+
+/-- Colab's unequalized 2-term trace functional `Ψ_CX(C, x)` (`Neon #2 Thm R5-1(4)`). -/
+noncomputable def psiCX {n : ℕ} (C : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) : ℝ :=
+  meanGap C x * (1 - 2 * meanGap C x) + SOut C x -
+    2 * ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+      x i * x j * x k * C i j * C j k * gapMat C k i
+
+/-- Symmetrized partner `Ψ_CX^sym(C, x) = (3/2)(S_out + S_in) + 2σ² - Z`. -/
+noncomputable def psiCXSym {n : ℕ} (C : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) : ℝ :=
+  (3 / 2) * (SOut C x + SIn C x) + 2 * gapVar C x - gapTriple C x
+
+/-- Pure-graph symmetric gap kernel `(G, x)` (no orientation matrix `C`!). -/
+structure IsGapKernel {n : ℕ} (G : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) : Prop where
+  symm : ∀ i j : Fin n, G j i = G i j
+  nonneg : ∀ i j : Fin n, 0 ≤ G i j
+  le_one : ∀ i j : Fin n, G i j ≤ 1
+  diag_zero : ∀ i : Fin n, G i i = 0
+  x_nonneg : ∀ i : Fin n, 0 ≤ x i
+  x_sum : ∑ i : Fin n, x i = 1
+
+/-- Pure-graph gap degree `d_i = (Gx)_i`. -/
+def gapDegG {n : ℕ} (G : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) (i : Fin n) : ℝ :=
+  ∑ j : Fin n, G i j * x j
+
+/-- Pure-graph mean gap `g = xᵀ G x`. -/
+def meanGapG {n : ℕ} (G : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) : ℝ :=
+  ∑ i : Fin n, x i * gapDegG G x i
+
+/-- Pure-graph gap variance `σ² = ∑ x_i (d_i - g)²`. -/
+def gapVarG {n : ℕ} (G : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) : ℝ :=
+  ∑ i : Fin n, x i * (gapDegG G x i - meanGapG G x) ^ 2
+
+/-- Pure-graph gap triangle density `Z = ∑ x_i x_j x_k G_ij G_jk G_ki`. -/
+def gapTripleG {n : ℕ} (G : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) : ℝ :=
+  ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+    x i * x j * x k * G i j * G j k * G k i
+
+/-- Off-diagonal complement kernel `Woff i j = if i = j then 0 else 1 - G i j`. -/
+noncomputable def Woff {n : ℕ} (G : Matrix (Fin n) (Fin n) ℝ) (i j : Fin n) : ℝ :=
+  if i = j then 0 else 1 - G i j
+
+/-- Pure-graph dual SDP certificate `VSG` (symmetric, no irregular linear term). -/
+def VSGDualHolds {n : ℕ} (G : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) : Prop :=
+  ∃ d : Fin n → Fin n → ℝ,
+    (∀ i j : Fin n, 0 ≤ d i j) ∧
+    (∀ u : Fin n → Fin n → ℝ, (∀ i j : Fin n, u j i = -u i j) →
+      -∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+          x k * x i * x j * G i j * (1 - G k i) * (1 - G k j) * u k i * u k j ≤
+        (1 / 2) * ∑ i : Fin n, ∑ j : Fin n, d i j * u i j ^ 2) ∧
+    (1 / 2) * ∑ i : Fin n, ∑ j : Fin n, d i j ≤
+      meanGapG G x * (1 - 2 * meanGapG G x) + (2 / 3) * gapVarG G x - (1 / 3) * gapTripleG G x
+
+/-- Helper: exact pure-graph expansion `∑ k i j, x_k x_i x_j G_ij W_ki W_kj = g(1 - 2g) - 2σ² + Z`. -/
+private lemma trWWG_eq {n : ℕ} {G : Matrix (Fin n) (Fin n) ℝ} {x : Fin n → ℝ}
+    (hG : IsGapKernel G x) :
+    ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+      x k * x i * x j * G i j * (1 - G k i) * (1 - G k j) =
+    meanGapG G x * (1 - 2 * meanGapG G x) - 2 * gapVarG G x + gapTripleG G x := by
+  have hvar : gapVarG G x = (∑ i : Fin n, x i * gapDegG G x i ^ 2) - meanGapG G x ^ 2 := by
+    unfold gapVarG
+    have hpt : ∀ i, x i * (gapDegG G x i - meanGapG G x) ^ 2 =
+        x i * gapDegG G x i ^ 2 - 2 * meanGapG G x * (x i * gapDegG G x i) +
+          meanGapG G x ^ 2 * x i := fun _ => by ring
+    simp_rw [hpt, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    have hm : ∑ i : Fin n, x i * gapDegG G x i = meanGapG G x := rfl
+    rw [hm, hG.x_sum]; ring
+  have h1 : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n, x k * x i * x j * G i j = meanGapG G x := by
+    calc _ = (∑ k, x k) * ∑ i, x i * ∑ j, G i j * x j := by
+              rw [Finset.sum_mul]; refine Finset.sum_congr rfl fun k _ => ?_
+              rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun i _ => ?_
+              rw [Finset.mul_sum, Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => by ring
+      _ = meanGapG G x := by rw [hG.x_sum, one_mul]; rfl
+  have h2 : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n, x k * x i * x j * G i j * G k i =
+      ∑ i : Fin n, x i * gapDegG G x i ^ 2 := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    unfold gapDegG
+    calc ∑ k : Fin n, ∑ j : Fin n, x k * x i * x j * G i j * G k i
+        = ∑ k : Fin n, (x i * (G i k * x k)) * ∑ j : Fin n, G i j * x j :=
+            Finset.sum_congr rfl fun k _ => by
+              rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by rw [hG.symm i k]; ring
+      _ = (x i * ∑ k : Fin n, G i k * x k) * ∑ j : Fin n, G i j * x j := by
+            rw [← Finset.sum_mul, ← Finset.mul_sum]
+      _ = x i * (∑ j : Fin n, G i j * x j) ^ 2 := by ring
+  have h3 : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n, x k * x i * x j * G i j * G k j =
+      ∑ i : Fin n, x i * gapDegG G x i ^ 2 := by
+    have hsw : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n, x k * x i * x j * G i j * G k j =
+        ∑ k : Fin n, ∑ j : Fin n, ∑ i : Fin n, x k * x j * x i * G j i * G k j :=
+      Finset.sum_congr rfl fun k _ => by
+        rw [Finset.sum_comm]; exact Finset.sum_congr rfl fun j _ =>
+          Finset.sum_congr rfl fun i _ => by rw [hG.symm i j]; ring
+    rw [hsw]; exact h2
+  have h4 : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n, x k * x i * x j * G i j * G k i * G k j =
+      gapTripleG G x := by
+    unfold gapTripleG
+    refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ =>
+      Finset.sum_congr rfl fun j _ => by rw [hG.symm j k]; ring
+  have hexp : ∀ k i j : Fin n,
+      x k * x i * x j * G i j * (1 - G k i) * (1 - G k j) =
+      x k * x i * x j * G i j - x k * x i * x j * G i j * G k i -
+      x k * x i * x j * G i j * G k j + x k * x i * x j * G i j * G k i * G k j := fun _ _ _ => by ring
+  simp_rw [hexp, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  rw [h1, h2, h3, h4, hvar]; ring
+
+/-- Helper: `SoftKernel` + `IsHalfDiag` gives `IsGapKernel (gapMat C) x`. -/
+private lemma isGapKernel_of_softKernel {n : ℕ} {C : Matrix (Fin n) (Fin n) ℝ} {x : Fin n → ℝ}
+    (h : SoftKernel C x) (hHalf : IsHalfDiag C) : IsGapKernel (gapMat C) x :=
+  { symm := gapMat_symm C
+    nonneg := gapMat_nonneg h
+    le_one := fun i j => by
+      dsimp only [gapMat, Matrix.of_apply]; linarith [h.C_nonneg i j, h.C_nonneg j i]
+    diag_zero := fun i => by
+      dsimp only [gapMat, Matrix.of_apply]; linarith [hHalf i]
+    x_nonneg := h.x_nonneg
+    x_sum := h.x_sum }
+
+/-- **Exact `W/U` Quadratic Identities for `ψ_CX^sym` and `ψ_CX` (`Neon #2 Thm R5-1(4) & R5-2(1)`):**
+    For any `SoftKernel C x` with `IsHalfDiag C`:
+    1. `psiCX C x = 2 * SOut C x + SIn C x + 2 * gapVar C x - gapTriple C x`.
+    2. `(4/3) * psiCXSym C x = g(1 - 2g) + (2/3)σ² - (1/3)Z + ∑ k i j, x_k x_i x_j G_ij U_ki U_kj`.
+    3. `(4/3) * psiCX C x = g(1 - 2g) + (2/3)σ² - (1/3)Z + ∑ k i j, x_k x_i x_j G_ij U_ki U_kj - (1/3) ∑ i j, x_i x_j U_ij (d_i - d_j)`. -/
+theorem psiCX_WU_identities {n : ℕ} {C : Matrix (Fin n) (Fin n) ℝ} {x : Fin n → ℝ}
+    (h : SoftKernel C x) (hHalf : IsHalfDiag C) :
+    (psiCX C x = 2 * SOut C x + SIn C x + 2 * gapVar C x - gapTriple C x) ∧
+    ((4 / 3 : ℝ) * psiCXSym C x =
+      meanGap C x * (1 - 2 * meanGap C x) + (2 / 3) * gapVar C x - (1 / 3) * gapTriple C x -
+      (-∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+        x k * x i * x j * gapMat C i j * skewFull C k i * skewFull C k j)) ∧
+    ((4 / 3 : ℝ) * psiCX C x =
+      meanGap C x * (1 - 2 * meanGap C x) + (2 / 3) * gapVar C x - (1 / 3) * gapTriple C x -
+      (-∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+        x k * x i * x j * gapMat C i j * skewFull C k i * skewFull C k j) -
+      (1 / 3) * ∑ i : Fin n, ∑ j : Fin n,
+        x i * x j * skewFull C i j * (gapDeg C x i - gapDeg C x j)) := by
+  have hG := isGapKernel_of_softKernel h hHalf
+  have hWWG : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+      x k * x i * x j * gapMat C i j * (1 - gapMat C k i) * (1 - gapMat C k j) =
+    meanGap C x * (1 - 2 * meanGap C x) - 2 * gapVar C x + gapTriple C x := trWWG_eq hG
+  set S_UU := ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+    x k * x i * x j * gapMat C i j * skewFull C k i * skewFull C k j
+  -- Rewrite `SOut`, `SIn`, and `T_CCG` using `C = (W + U)/2`
+  have hSOut_eq : SOut C x = ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+      x k * x i * x j * gapMat C i j * C k i * C k j := by
+    unfold SOut commonInMat
+    calc ∑ i, ∑ j, x i * x j * gapMat C i j * Matrix.of (fun v w => ∑ k, x k * C k v * C k w) i j
+        = ∑ i, ∑ k, ∑ j, x k * x i * x j * gapMat C i j * C k i * C k j :=
+            Finset.sum_congr rfl fun i _ => by
+              rw [show ∑ j, x i * x j * gapMat C i j *
+                    Matrix.of (fun v w => ∑ k, x k * C k v * C k w) i j =
+                  ∑ j, ∑ k, x k * x i * x j * gapMat C i j * C k i * C k j from
+                Finset.sum_congr rfl fun _ _ => by
+                  dsimp only [Matrix.of_apply]
+                  rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => by ring]
+              exact Finset.sum_comm
+      _ = _ := Finset.sum_comm
+  have hSIn_eq : SIn C x = ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+      x k * x i * x j * gapMat C i j * C i k * C j k := by
+    unfold SIn commonOutMat
+    calc ∑ i, ∑ j, x i * x j * gapMat C i j * Matrix.of (fun v w => ∑ k, x k * C v k * C w k) i j
+        = ∑ i, ∑ k, ∑ j, x k * x i * x j * gapMat C i j * C i k * C j k :=
+            Finset.sum_congr rfl fun i _ => by
+              rw [show ∑ j, x i * x j * gapMat C i j *
+                    Matrix.of (fun v w => ∑ k, x k * C v k * C w k) i j =
+                  ∑ j, ∑ k, x k * x i * x j * gapMat C i j * C i k * C j k from
+                Finset.sum_congr rfl fun _ _ => by
+                  dsimp only [Matrix.of_apply]
+                  rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => by ring]
+              exact Finset.sum_comm
+      _ = _ := Finset.sum_comm
+  have hTCCG_eq : (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+      x i * x j * x k * C i j * C j k * gapMat C k i) =
+      ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+      x k * x i * x j * gapMat C i j * C i k * C k j := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ =>
+      Finset.sum_congr rfl fun j _ => by rw [gapMat_symm C j i]; ring
+  have hsum_pair : SOut C x + SIn C x =
+      (1 / 2) * (∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+        x k * x i * x j * gapMat C i j * (1 - gapMat C k i) * (1 - gapMat C k j) + S_UU) := by
+    rw [hSOut_eq, hSIn_eq]; dsimp only [S_UU]
+    simp_rw [← Finset.sum_add_distrib]
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun k _ => by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => by
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun j _ => by
+          dsimp only [gapMat, skewFull, Matrix.of_apply]; ring
+  have hTCCG_WU : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+      x k * x i * x j * gapMat C i j * C i k * C k j =
+      (1 / 4) * (∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+        x k * x i * x j * gapMat C i j * (1 - gapMat C k i) * (1 - gapMat C k j) - S_UU) := by
+    have hsw : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+          x k * x i * x j * gapMat C i j * C i k * C k j =
+        ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+          x k * x i * x j * gapMat C i j * C j k * C k i :=
+      Finset.sum_congr rfl fun k _ => by
+        rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun j _ =>
+          Finset.sum_congr rfl fun i _ => by rw [gapMat_symm C j i]; ring
+    have h2 : 2 * ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+          x k * x i * x j * gapMat C i j * C i k * C k j =
+        (1 / 2) * (∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+          x k * x i * x j * gapMat C i j * (1 - gapMat C k i) * (1 - gapMat C k j) - S_UU) := by
+      have hadd : 2 * ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+            x k * x i * x j * gapMat C i j * C i k * C k j =
+          ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+            x k * x i * x j * gapMat C i j * (C i k * C k j + C j k * C k i) := by
+        calc _ = (∑ k, ∑ i, ∑ j, x k * x i * x j * gapMat C i j * C i k * C k j) +
+                 (∑ k, ∑ i, ∑ j, x k * x i * x j * gapMat C i j * C j k * C k i) := by rw [← hsw]; ring
+          _ = _ := by
+                simp_rw [← Finset.sum_add_distrib]
+                exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
+                  Finset.sum_congr rfl fun _ _ => by ring
+      rw [hadd, ← Finset.sum_sub_distrib, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun k _ => by
+        rw [← Finset.sum_sub_distrib, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun i _ => by
+          rw [← Finset.sum_sub_distrib, Finset.mul_sum]
+          refine Finset.sum_congr rfl fun j _ => by
+            dsimp only [gapMat, skewFull, Matrix.of_apply]; ring
+    linarith [h2]
+  have hdiff_pair : SOut C x - SIn C x =
+      -(1 / 2) * ∑ i : Fin n, ∑ j : Fin n,
+        x i * x j * skewFull C i j * (gapDeg C x i - gapDeg C x j) := by
+    have hdiff_raw : SOut C x - SIn C x =
+        ∑ k : Fin n, ∑ i : Fin n, x k * x i * skewFull C k i * gapDeg C x i := by
+      rw [hSOut_eq, hSIn_eq]
+      have hsub : (∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+            x k * x i * x j * gapMat C i j * C k i * C k j) -
+          (∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+            x k * x i * x j * gapMat C i j * C i k * C j k) =
+          (1 / 2) * (∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+            x k * x i * x j * gapMat C i j *
+              ((1 - gapMat C k i) * skewFull C k j + (1 - gapMat C k j) * skewFull C k i)) := by
+        rw [Finset.mul_sum]; simp_rw [← Finset.sum_sub_distrib, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ =>
+          Finset.sum_congr rfl fun j _ => by
+            dsimp only [gapMat, skewFull, Matrix.of_apply]; ring
+      rw [hsub]
+      have hsym_terms : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+            x k * x i * x j * gapMat C i j * ((1 - gapMat C k i) * skewFull C k j) =
+          ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+            x k * x i * x j * gapMat C i j * ((1 - gapMat C k j) * skewFull C k i) :=
+        Finset.sum_congr rfl fun k _ => by
+          rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun i _ =>
+            Finset.sum_congr rfl fun j _ => by rw [gapMat_symm C j i]; ring
+      have hadd_W : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+          x k * x i * x j * gapMat C i j * ((1 - gapMat C k j) * skewFull C k i) =
+          ∑ k : Fin n, ∑ i : Fin n, x k * x i * skewFull C k i * gapDeg C x i := by
+        -- Use `∑_j x_j G_ij (1 - G_kj) = d_i - ∑_j x_j G_ij G_kj` and skew-symmetry of `U_ki`!
+        have hsym_GG : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+            x k * x i * x j * gapMat C i j * gapMat C k j * skewFull C k i = 0 := by
+          have hneg : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+              x k * x i * x j * gapMat C i j * gapMat C k j * skewFull C k i =
+              -(∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+              x k * x i * x j * gapMat C i j * gapMat C k j * skewFull C k i) := by
+            conv_lhs => rw [Finset.sum_comm]
+            rw [← Finset.sum_neg_distrib]
+            refine Finset.sum_congr rfl fun k _ => by
+              rw [← Finset.sum_neg_distrib]; refine Finset.sum_congr rfl fun i _ => by
+                rw [← Finset.sum_neg_distrib]; refine Finset.sum_congr rfl fun j _ => by
+                  have hU : skewFull C i k = -skewFull C k i := by
+                    dsimp only [skewFull, Matrix.of_apply]; ring
+                  rw [hU]; ring
+          linarith
+        have hsplit : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+              x k * x i * x j * gapMat C i j * ((1 - gapMat C k j) * skewFull C k i) =
+            (∑ k : Fin n, ∑ i : Fin n, x k * x i * skewFull C k i * gapDeg C x i) -
+            (∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+              x k * x i * x j * gapMat C i j * gapMat C k j * skewFull C k i) := by
+          simp_rw [← Finset.sum_sub_distrib]
+          refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => ?_
+          unfold gapDeg
+          rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+          exact Finset.sum_congr rfl fun _ _ => by ring
+        rw [hsplit, hsym_GG, sub_zero]
+      have hsimp : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+            x k * x i * x j * gapMat C i j *
+              ((1 - gapMat C k i) * skewFull C k j + (1 - gapMat C k j) * skewFull C k i) =
+          (∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+            x k * x i * x j * gapMat C i j * ((1 - gapMat C k i) * skewFull C k j)) +
+          (∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+            x k * x i * x j * gapMat C i j * ((1 - gapMat C k j) * skewFull C k i)) := by
+        simp_rw [mul_add, Finset.sum_add_distrib]
+      rw [hsimp, hsym_terms, hadd_W]; ring
+    rw [hdiff_raw]
+    have hflip : ∑ i : Fin n, ∑ j : Fin n, x i * x j * skewFull C i j * gapDeg C x i =
+        -(∑ i : Fin n, ∑ j : Fin n, x i * x j * skewFull C i j * gapDeg C x j) := by
+      rw [Finset.sum_comm, ← Finset.sum_neg_distrib]
+      refine Finset.sum_congr rfl fun j _ => by
+        rw [← Finset.sum_neg_distrib]; refine Finset.sum_congr rfl fun i _ => by
+          have hU : skewFull C j i = -skewFull C i j := by
+            dsimp only [skewFull, Matrix.of_apply]; ring
+          rw [hU]; ring
+    have hsub : ∑ i : Fin n, ∑ j : Fin n,
+          x i * x j * skewFull C i j * (gapDeg C x i - gapDeg C x j) =
+        (∑ i : Fin n, ∑ j : Fin n, x i * x j * skewFull C i j * gapDeg C x i) -
+        (∑ i : Fin n, ∑ j : Fin n, x i * x j * skewFull C i j * gapDeg C x j) := by
+      simp_rw [mul_sub, Finset.sum_sub_distrib]
+    rw [hsub, hflip]; ring
+  have h1 : psiCX C x = 2 * SOut C x + SIn C x + 2 * gapVar C x - gapTriple C x := by
+    unfold psiCX; rw [hTCCG_eq, hTCCG_WU, hWWG]
+    linarith [hsum_pair, hWWG]
+  have h2 : (4 / 3 : ℝ) * psiCXSym C x =
+      meanGap C x * (1 - 2 * meanGap C x) + (2 / 3) * gapVar C x - (1 / 3) * gapTriple C x - (-S_UU) := by
+    unfold psiCXSym; linarith [hsum_pair, hWWG]
+  have h3 : (4 / 3 : ℝ) * psiCX C x =
+      meanGap C x * (1 - 2 * meanGap C x) + (2 / 3) * gapVar C x - (1 / 3) * gapTriple C x -
+      (-S_UU) - (1 / 3) * ∑ i : Fin n, ∑ j : Fin n,
+        x i * x j * skewFull C i j * (gapDeg C x i - gapDeg C x j) := by
+    have hpsi_sym : psiCX C x = psiCXSym C x + (1 / 2) * (SOut C x - SIn C x) := by
+      unfold psiCXSym; linarith [h1]
+    rw [hpsi_sym]; linarith [h2, hdiff_pair]
+  exact ⟨h1, h2, h3⟩
+
+/-- On every `RowEqualized` half-diagonal kernel, `psiCX C x = 2 T_3 - (3a - 1)²`. -/
+theorem psiCX_eq_two_T3_sub_sq {n : ℕ} {C : Matrix (Fin n) (Fin n) ℝ} {x : Fin n → ℝ} {a : ℝ}
+    (h : SoftKernel C x) (hHalf : IsHalfDiag C) (heq : RowEqualized C x a) :
+    psiCX C x = 2 * tracePow C x 3 - (3 * a - 1) ^ 2 := by
+  have h1 := (psiCX_WU_identities h hHalf).1
+  have ⟨hIO, _, hD, _⟩ := hodge_theorem1_identities h heq
+  linarith [h1, hIO, hD]
+
+/-- **2-Line Gershgorin Theorem (`Neon #2 Thm R5-2(3)`):**
+    For every pure-graph gap kernel `(G, x)` with `Z ≤ 2 σ²`, `VSGDualHolds G x` holds unconditionally. -/
+theorem vsg_dual_holds_of_gapTriple_le_two_gapVar {n : ℕ}
+    {G : Matrix (Fin n) (Fin n) ℝ} {x : Fin n → ℝ}
+    (hG : IsGapKernel G x) (hZ : gapTripleG G x ≤ 2 * gapVarG G x) :
+    VSGDualHolds G x := by
+  let d : Fin n → Fin n → ℝ := fun k i =>
+    x k * x i * (1 - G k i) *
+      ((∑ j : Fin n, x j * G i j * (1 - G k j)) + (∑ j : Fin n, x j * G k j * (1 - G i j)))
+  refine ⟨d, ?_, ?_, ?_⟩
+  · intro k i
+    exact mul_nonneg (mul_nonneg (mul_nonneg (hG.x_nonneg k) (hG.x_nonneg i)) (by linarith [hG.le_one k i]))
+      (add_nonneg
+        (Finset.sum_nonneg fun j _ =>
+          mul_nonneg (mul_nonneg (hG.x_nonneg j) (hG.nonneg i j)) (by linarith [hG.le_one k j]))
+        (Finset.sum_nonneg fun j _ =>
+          mul_nonneg (mul_nonneg (hG.x_nonneg j) (hG.nonneg k j)) (by linarith [hG.le_one i j])))
+  · intro u hu
+    have hpt : ∀ k i j : Fin n,
+        -(x k * x i * x j * G i j * (1 - G k i) * (1 - G k j) * u k i * u k j) ≤
+        (1 / 2) * (x k * x i * x j * G i j * (1 - G k i) * (1 - G k j) * (u k i ^ 2 + u k j ^ 2)) :=
+      fun k i j => by
+        have hw : 0 ≤ x k * x i * x j * G i j * (1 - G k i) * (1 - G k j) :=
+          mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (hG.x_nonneg k) (hG.x_nonneg i))
+            (hG.x_nonneg j)) (hG.nonneg i j)) (by linarith [hG.le_one k i])) (by linarith [hG.le_one k j])
+        nlinarith [sq_nonneg (u k i + u k j)]
+    have hsum_le : -∑ k, ∑ i, ∑ j, x k * x i * x j * G i j * (1 - G k i) * (1 - G k j) * u k i * u k j ≤
+        (1 / 2) * ∑ k, ∑ i, ∑ j, x k * x i * x j * G i j * (1 - G k i) * (1 - G k j) * (u k i ^ 2 + u k j ^ 2) := by
+      simp_rw [← Finset.sum_neg_distrib, Finset.mul_sum]
+      exact Finset.sum_le_sum fun k _ => Finset.sum_le_sum fun i _ =>
+        Finset.sum_le_sum fun j _ => hpt k i j
+    have hRHS_eq : (1 / 2) * ∑ k, ∑ i, ∑ j,
+          x k * x i * x j * G i j * (1 - G k i) * (1 - G k j) * (u k i ^ 2 + u k j ^ 2) =
+        (1 / 2) * ∑ k, ∑ i, d k i * u k i ^ 2 := by
+      have hsym_sq : ∑ k, ∑ i, ∑ j,
+            x k * x i * x j * G i j * (1 - G k i) * (1 - G k j) * u k j ^ 2 =
+          ∑ k, ∑ i, ∑ j,
+            x k * x i * x j * G i j * (1 - G k i) * (1 - G k j) * u k i ^ 2 :=
+        Finset.sum_congr rfl fun k _ => by
+          rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun i _ =>
+            Finset.sum_congr rfl fun j _ => by rw [hG.symm j i]; ring
+      have hhalf : (1 / 2) * ∑ k, ∑ i, ∑ j,
+            x k * x i * x j * G i j * (1 - G k i) * (1 - G k j) * (u k i ^ 2 + u k j ^ 2) =
+          ∑ k, ∑ i, x k * x i * (1 - G k i) * (∑ j, x j * G i j * (1 - G k j)) * u k i ^ 2 := by
+        simp_rw [mul_add, Finset.sum_add_distrib]
+        rw [hsym_sq]
+        have h2 : ∑ k, ∑ i, ∑ j,
+            x k * x i * x j * G i j * (1 - G k i) * (1 - G k j) * u k i ^ 2 =
+            ∑ k, ∑ i, x k * x i * (1 - G k i) * (∑ j, x j * G i j * (1 - G k j)) * u k i ^ 2 :=
+          Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => by
+            rw [Finset.mul_sum, Finset.sum_mul]; exact Finset.sum_congr rfl fun _ _ => by ring
+        rw [h2]; ring
+      have hswap : ∑ k, ∑ i, x k * x i * (1 - G k i) * (∑ j, x j * G k j * (1 - G i j)) * u k i ^ 2 =
+          ∑ k, ∑ i, x k * x i * (1 - G k i) * (∑ j, x j * G i j * (1 - G k j)) * u k i ^ 2 := by
+        rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun i _ =>
+          Finset.sum_congr rfl fun k _ => by
+            have hu2 : u i k ^ 2 = u k i ^ 2 := by rw [hu k i]; ring
+            rw [hG.symm i k, hu2]; ring
+      have hd_exp : ∑ k, ∑ i, d k i * u k i ^ 2 =
+          (∑ k, ∑ i, x k * x i * (1 - G k i) * (∑ j, x j * G i j * (1 - G k j)) * u k i ^ 2) +
+          (∑ k, ∑ i, x k * x i * (1 - G k i) * (∑ j, x j * G k j * (1 - G i j)) * u k i ^ 2) := by
+        simp_rw [← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => by dsimp only [d]; ring
+      rw [hhalf, hd_exp, hswap]; ring
+    linarith [hsum_le, hRHS_eq]
+  · have hd_sum : (1 / 2) * ∑ k, ∑ i, d k i =
+        ∑ k, ∑ i, ∑ j, x k * x i * x j * G i j * (1 - G k i) * (1 - G k j) := by
+      have hswap : ∑ k, ∑ i, x k * x i * (1 - G k i) * (∑ j, x j * G k j * (1 - G i j)) =
+          ∑ k, ∑ i, x k * x i * (1 - G k i) * (∑ j, x j * G i j * (1 - G k j)) := by
+        rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun i _ =>
+          Finset.sum_congr rfl fun k _ => by rw [hG.symm i k]; ring
+      have hd_exp : ∑ k, ∑ i, d k i =
+          (∑ k, ∑ i, x k * x i * (1 - G k i) * (∑ j, x j * G i j * (1 - G k j))) +
+          (∑ k, ∑ i, x k * x i * (1 - G k i) * (∑ j, x j * G k j * (1 - G i j))) := by
+        simp_rw [← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => by dsimp only [d]; ring
+      have hcoll : ∑ k, ∑ i, x k * x i * (1 - G k i) * (∑ j, x j * G i j * (1 - G k j)) =
+          ∑ k, ∑ i, ∑ j, x k * x i * x j * G i j * (1 - G k i) * (1 - G k j) :=
+        Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => by
+          rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => by ring
+      rw [hd_exp, hswap, hcoll]; ring
+    rw [hd_sum, trWWG_eq hG]; linarith
+
+/-- **2-Line Gershgorin Closure on `Ψ_CX^sym` (`Neon #2 Thm R5-2(3)`):**
+    For every `SoftKernel C x` with `IsHalfDiag C` and `Z ≤ 2 σ²`, `0 ≤ psiCXSym C x`
+    (closes all triangle-free gap graphs `Z = 0` unconditionally, sharper than `3σ² < Z`!). -/
+theorem psiCXSym_nonneg_of_gapTriple_le_two_gapVar {n : ℕ}
+    {C : Matrix (Fin n) (Fin n) ℝ} {x : Fin n → ℝ}
+    (h : SoftKernel C x) (hHalf : IsHalfDiag C) (hZ : gapTriple C x ≤ 2 * gapVar C x) :
+    0 ≤ psiCXSym C x := by
+  have hG := isGapKernel_of_softKernel h hHalf
+  have hWWG := trWWG_eq hG
+  have hquad : -∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+        x k * x i * x j * gapMat C i j * skewFull C k i * skewFull C k j ≤
+      ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+        x k * x i * x j * gapMat C i j * (1 - gapMat C k i) * (1 - gapMat C k j) := by
+    simp_rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_le_sum fun k _ => Finset.sum_le_sum fun i _ =>
+      Finset.sum_le_sum fun j _ => ?_
+    have h1 : -skewFull C k i ≤ 1 - gapMat C k i := by
+      dsimp only [skewFull, gapMat, Matrix.of_apply]; linarith [h.C_nonneg k i]
+    have h2 : skewFull C k i ≤ 1 - gapMat C k i := by
+      dsimp only [skewFull, gapMat, Matrix.of_apply]; linarith [h.C_nonneg i k]
+    have h3 : -skewFull C k j ≤ 1 - gapMat C k j := by
+      dsimp only [skewFull, gapMat, Matrix.of_apply]; linarith [h.C_nonneg k j]
+    have h4 : skewFull C k j ≤ 1 - gapMat C k j := by
+      dsimp only [skewFull, gapMat, Matrix.of_apply]; linarith [h.C_nonneg j k]
+    have hprod : -(skewFull C k i * skewFull C k j) ≤ (1 - gapMat C k i) * (1 - gapMat C k j) := by
+      nlinarith [mul_nonneg (sub_nonneg.mpr h1) (sub_nonneg.mpr h4),
+                 mul_nonneg (sub_nonneg.mpr h2) (sub_nonneg.mpr h3)]
+    have hw : 0 ≤ x k * x i * x j * gapMat C i j :=
+      mul_nonneg (mul_nonneg (mul_nonneg (h.x_nonneg k) (h.x_nonneg i)) (h.x_nonneg j))
+        (gapMat_nonneg h i j)
+    nlinarith [hprod, hw]
+  have hid := (psiCX_WU_identities h hHalf).2.1
+  have hWWG' : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+        x k * x i * x j * gapMat C i j * (1 - gapMat C k i) * (1 - gapMat C k j) =
+      meanGap C x * (1 - 2 * meanGap C x) - 2 * gapVar C x + gapTriple C x := hWWG
+  linarith [hid, hquad, hWWG', hZ]
+
+/-- **Exact Weighted Simplicial Bochner–Weitzenböck Identity (`Neon #1 Thm 45`):**
+    For EVERY pure-graph gap kernel `(G, x)` and EVERY skew 1-cochain `u` (`u j i = -u i j`),
+    letting `V i j := Woff G i j * u i j`:
+    `-∑_{k,i,j} x_k x_i x_j G_{ij} V_{ki} V_{kj}
+      = ∑_{k,i} x_k x_i² Woff_{ki}² u_{ki}²
+        + (1/2) ∑_{i,j,k} x_i x_j x_k Woff_{ij} Woff_{jk} Woff_{ki} u_{ij}²
+        - ∑_k x_k (∑_i x_i V_{ki})²
+        - (1/6) ∑_{i,j,k} x_i x_j x_k Woff_{ij} Woff_{jk} Woff_{ki} (u_{ij} + u_{jk} + u_{ki})²`.
+    *(Zero remainder, arbitrary fractional `G` and irregular `x`, exact Hodge decomposition
+     `A_VSG = D_tot(W) - Δ_1^down(W) - Δ_1^up(W)`!)* -/
+theorem weighted_simplicial_bochner_weitzenbock {n : ℕ}
+    {G : Matrix (Fin n) (Fin n) ℝ} {x : Fin n → ℝ}
+    (hG : IsGapKernel G x) (u : Fin n → Fin n → ℝ) (hu : ∀ i j : Fin n, u j i = -u i j) :
+    let V (i j : Fin n) : ℝ := Woff G i j * u i j;
+    -(∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+        x k * x i * x j * G i j * V k i * V k j) =
+      (∑ k : Fin n, ∑ i : Fin n, x k * x i ^ 2 * Woff G k i ^ 2 * u k i ^ 2) +
+      (1 / 2) * (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+        x i * x j * x k * Woff G i j * Woff G j k * Woff G k i * u i j ^ 2) -
+      (∑ k : Fin n, x k * (∑ i : Fin n, x i * V k i) ^ 2) -
+      (1 / 6) * (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+        x i * x j * x k * Woff G i j * Woff G j k * Woff G k i *
+          (u i j + u j k + u k i) ^ 2) := by
+  intro V
+  have hW_sym : ∀ i j : Fin n, Woff G j i = Woff G i j := fun i j => by
+    dsimp only [Woff]
+    by_cases h : i = j
+    · simp [h]
+    · simp [h, Ne.symm h, hG.symm i j]
+  have hpart : ∀ i j : Fin n, (if i = j then (1 : ℝ) else 0) + Woff G i j + G i j = 1 :=
+    fun i j => by
+      dsimp only [Woff]
+      by_cases h : i = j
+      · subst h; simp [hG.diag_zero i]
+      · simp [h]
+  -- Step 1: Down-Laplacian expansion via `1 = δ_{ij} + Woff_{ij} + G_{ij}`
+  have hdown : ∑ k : Fin n, x k * (∑ i : Fin n, x i * V k i) ^ 2 =
+      (∑ k : Fin n, ∑ i : Fin n, x k * x i ^ 2 * Woff G k i ^ 2 * u k i ^ 2) +
+      (∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+        x k * x i * x j * Woff G i j * V k i * V k j) +
+      (∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+        x k * x i * x j * G i j * V k i * V k j) := by
+    have hsq : ∑ k : Fin n, x k * (∑ i : Fin n, x i * V k i) ^ 2 =
+        ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n, x k * x i * x j * V k i * V k j :=
+      Finset.sum_congr rfl fun k _ => by
+        rw [sq, Finset.sum_mul, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [Finset.mul_sum, Finset.mul_sum]
+        exact Finset.sum_congr rfl fun _ _ => by ring
+    rw [hsq]
+    have hsplit : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n, x k * x i * x j * V k i * V k j =
+        (∑ k, ∑ i, ∑ j, x k * x i * x j * (if i = j then (1 : ℝ) else 0) * V k i * V k j) +
+        (∑ k, ∑ i, ∑ j, x k * x i * x j * Woff G i j * V k i * V k j) +
+        (∑ k, ∑ i, ∑ j, x k * x i * x j * G i j * V k i * V k j) := by
+      simp_rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ =>
+        Finset.sum_congr rfl fun j _ => by
+          have hp := hpart i j
+          calc x k * x i * x j * V k i * V k j
+              = x k * x i * x j * ((if i = j then (1 : ℝ) else 0) + Woff G i j + G i j) *
+                  V k i * V k j := by rw [hp, mul_one]
+            _ = _ := by ring
+    have hdiag : ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+          x k * x i * x j * (if i = j then (1 : ℝ) else 0) * V k i * V k j =
+        ∑ k : Fin n, ∑ i : Fin n, x k * x i ^ 2 * Woff G k i ^ 2 * u k i ^ 2 :=
+      Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => by
+        have hif : ∑ j : Fin n,
+              x k * x i * x j * (if i = j then (1 : ℝ) else 0) * V k i * V k j =
+            x k * x i * x i * V k i * V k i := by
+          trans (∑ j : Fin n, if i = j then x k * x i * x j * V k i * V k j else 0)
+          · exact Finset.sum_congr rfl fun j _ => by split_ifs <;> ring
+          · simp
+        rw [hif]; dsimp only [V]; ring
+    rw [hsplit, hdiag]
+  -- Step 2: Up-Laplacian expansion via cyclic symmetry & skew-symmetry of `u`
+  have hup : (1 / 6 : ℝ) * (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+        x i * x j * x k * Woff G i j * Woff G j k * Woff G k i * (u i j + u j k + u k i) ^ 2) =
+      (1 / 2 : ℝ) * (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+        x i * x j * x k * Woff G i j * Woff G j k * Woff G k i * u i j ^ 2) -
+      (∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+        x k * x i * x j * Woff G i j * V k i * V k j) := by
+    let wt (i j k : Fin n) : ℝ := x i * x j * x k * Woff G i j * Woff G j k * Woff G k i
+    have hcyc_wt : ∀ i j k : Fin n, wt j k i = wt i j k := fun _ _ _ => by dsimp only [wt]; ring
+    have hsq_u : ∑ i, ∑ j, ∑ k, wt i j k * u j k ^ 2 = ∑ i, ∑ j, ∑ k, wt i j k * u i j ^ 2 := by
+      calc ∑ i, ∑ j, ∑ k, wt i j k * u j k ^ 2
+          = ∑ j, ∑ i, ∑ k, wt i j k * u j k ^ 2 := Finset.sum_comm
+        _ = ∑ j, ∑ k, ∑ i, wt j k i * u j k ^ 2 :=
+              Finset.sum_congr rfl fun j _ => by
+                rw [Finset.sum_comm]; exact Finset.sum_congr rfl fun k _ =>
+                  Finset.sum_congr rfl fun i _ => by rw [hcyc_wt i j k]
+    have hsq_u2 : ∑ i, ∑ j, ∑ k, wt i j k * u k i ^ 2 = ∑ i, ∑ j, ∑ k, wt i j k * u i j ^ 2 := by
+      have h1 : ∑ i, ∑ j, ∑ k, wt i j k * u k i ^ 2 = ∑ j, ∑ k, ∑ i, wt j k i * u k i ^ 2 := by
+        rw [Finset.sum_comm]; exact Finset.sum_congr rfl fun j _ => by
+          rw [Finset.sum_comm]; exact Finset.sum_congr rfl fun k _ =>
+            Finset.sum_congr rfl fun i _ => by rw [hcyc_wt i j k]
+      rw [h1]; exact hsq_u
+    have hcross_eq : ∀ i j k : Fin n,
+        wt i j k * (u i j * u j k) = -(x j * x i * x k * Woff G i k * V j i * V j k) :=
+      fun i j k => by
+        dsimp only [wt, V]
+        rw [hW_sym j i, hW_sym k i, hu i j]; ring
+    have hcr1 : ∑ i, ∑ j, ∑ k, wt i j k * (u i j * u j k) =
+        -(∑ k, ∑ i, ∑ j, x k * x i * x j * Woff G i j * V k i * V k j) := by
+      simp_rw [hcross_eq, Finset.sum_neg_distrib]
+      congr 1; rw [Finset.sum_comm]
+    have hcr2 : ∑ i, ∑ j, ∑ k, wt i j k * (u j k * u k i) =
+        ∑ i, ∑ j, ∑ k, wt i j k * (u i j * u j k) := by
+      rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun j _ => ?_
+      rw [Finset.sum_comm]; exact Finset.sum_congr rfl fun k _ =>
+        Finset.sum_congr rfl fun i _ => by rw [hcyc_wt i j k]
+    have hcr3 : ∑ i, ∑ j, ∑ k, wt i j k * (u k i * u i j) =
+        ∑ i, ∑ j, ∑ k, wt i j k * (u j k * u k i) := by
+      rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun j _ => ?_
+      rw [Finset.sum_comm]; exact Finset.sum_congr rfl fun k _ =>
+        Finset.sum_congr rfl fun i _ => by rw [hcyc_wt i j k]
+    have hexp : ∑ i, ∑ j, ∑ k, wt i j k * (u i j + u j k + u k i) ^ 2 =
+        (∑ i, ∑ j, ∑ k, wt i j k * u i j ^ 2) +
+        (∑ i, ∑ j, ∑ k, wt i j k * u j k ^ 2) +
+        (∑ i, ∑ j, ∑ k, wt i j k * u k i ^ 2) +
+        2 * (∑ i, ∑ j, ∑ k, wt i j k * (u i j * u j k)) +
+        2 * (∑ i, ∑ j, ∑ k, wt i j k * (u j k * u k i)) +
+        2 * (∑ i, ∑ j, ∑ k, wt i j k * (u k i * u i j)) := by
+      rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+      simp_rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun i _ => by
+        rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+        simp_rw [← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun j _ => by
+          rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+          simp_rw [← Finset.sum_add_distrib]
+          exact Finset.sum_congr rfl fun k _ => by ring
+    change (1 / 6 : ℝ) * (∑ i, ∑ j, ∑ k, wt i j k * (u i j + u j k + u k i) ^ 2) =
+      (1 / 2 : ℝ) * (∑ i, ∑ j, ∑ k, wt i j k * u i j ^ 2) -
+      (∑ k, ∑ i, ∑ j, x k * x i * x j * Woff G i j * V k i * V k j)
+    rw [hexp, hsq_u, hsq_u2, hcr3, hcr2, hcr1]; ring
+  linarith [hdown, hup]
+
+/-- **Exact 4-Line `q = 3 ↔ q = 4` Coupling Identity (`Neon #1 Thm 40(2)`):**
+    For every `RowEqualized` `SoftKernel C x` (regular OR irregular, any `a`):
+    `T_4 + 2 a T_3 = a² (3a - 1) + a S_out + ⟨W, P ∘ Pᵀ⟩_X + ⟨G, (A + F) ∘ (A + Fᵀ)⟩_X`. -/
+theorem q3_q4_exact_coupling_identity {n : ℕ} {C : Matrix (Fin n) (Fin n) ℝ} {x : Fin n → ℝ} {a : ℝ}
+    (h : SoftKernel C x) (hHalf : IsHalfDiag C) (heq : RowEqualized C x a) :
+    let P (i j : Fin n) : ℝ := ∑ k : Fin n, C i k * x k * C k j
+    let A (i j : Fin n) : ℝ := ∑ k : Fin n, C i k * x k * C j k
+    let F (i j : Fin n) : ℝ := ∑ k : Fin n, C i k * x k * gapMat C k j
+    tracePow C x 4 + 2 * a * tracePow C x 3 =
+      a ^ 2 * (3 * a - 1) + a * SOut C x +
+      (∑ i : Fin n, ∑ j : Fin n, x i * x j * (1 - gapMat C i j) * P i j * P j i) +
+      (∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j * (A i j + F i j) * (A j i + F j i)) := by
+  intro P A F
+  have hPAF : ∀ i j : Fin n, P i j + A i j + F i j = a := fun i j => by
+    dsimp only [P, A, F]
+    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    have hpt : ∀ k : Fin n, C i k * x k * C k j + C i k * x k * C j k +
+        C i k * x k * gapMat C k j = C i k * x k := fun k => by
+      dsimp only [gapMat, Matrix.of_apply]; ring
+    simp_rw [hpt]; exact heq i
+  have hT4_eq : tracePow C x 4 = ∑ i : Fin n, ∑ j : Fin n, x i * x j * P i j * P j i := by
+    unfold tracePow
+    have hsq : ∀ (M : Matrix (Fin n) (Fin n) ℝ) (i j : Fin n),
+        (M ^ 2) i j = ∑ k : Fin n, M i k * M k j := fun M i j => by
+      rw [sq, Matrix.mul_apply]
+    have hpow4 : (C * Matrix.diagonal x) ^ 4 =
+        ((C * Matrix.diagonal x) ^ 2) * ((C * Matrix.diagonal x) ^ 2) := by
+      rw [← pow_add]
+    rw [hpow4, Matrix.trace]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    simp only [Matrix.diag_apply, Matrix.mul_apply]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [hsq, hsq]
+    have hM : ∀ u v : Fin n, (C * Matrix.diagonal x) u v = C u v * x v := fun u v => by
+      simp [Matrix.mul_apply, Matrix.diagonal_apply]
+    simp_rw [hM]; dsimp only [P]
+    rw [show (∑ k : Fin n, C i k * x k * (C k j * x j)) = (∑ k, C i k * x k * C k j) * x j by
+          rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun _ _ => by ring]
+    rw [show (∑ k : Fin n, C j k * x k * (C k i * x i)) = (∑ k, C j k * x k * C k i) * x i by
+          rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun _ _ => by ring]
+    ring
+  have hsplit : ∑ i : Fin n, ∑ j : Fin n, x i * x j * P i j * P j i =
+      (∑ i : Fin n, ∑ j : Fin n, x i * x j * (1 - gapMat C i j) * P i j * P j i) +
+      (∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j * P i j * P j i) := by
+    simp_rw [← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+  have hGP_sym : ∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j * (P i j + P j i) =
+      2 * ∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j * P i j := by
+    have hsw : ∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j * P j i =
+        ∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j * P i j := by
+      rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun j _ =>
+        Finset.sum_congr rfl fun i _ => by rw [gapMat_symm C j i]; ring
+    simp_rw [mul_add, Finset.sum_add_distrib]; rw [hsw]; ring
+  have hGP_id : ∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j * P i j * P j i =
+      2 * a * (∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j * P i j) -
+      a ^ 2 * meanGap C x +
+      (∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j * (A i j + F i j) * (A j i + F j i)) := by
+    have hpt : ∀ i j : Fin n,
+        P i j * P j i = a * (P i j + P j i) - a ^ 2 + (A i j + F i j) * (A j i + F j i) :=
+      fun i j => by
+        have h1 : P i j = a - (A i j + F i j) := by linarith [hPAF i j]
+        have h2 : P j i = a - (A j i + F j i) := by linarith [hPAF j i]
+        rw [h1, h2]; ring
+    have hrew : ∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j * P i j * P j i =
+        a * (∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j * (P i j + P j i)) -
+        a ^ 2 * (∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j) +
+        (∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j * (A i j + F i j) * (A j i + F j i)) := by
+      rw [Finset.mul_sum, Finset.mul_sum]
+      simp_rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun i _ => by
+        rw [Finset.mul_sum, Finset.mul_sum]
+        simp_rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun j _ => by
+          rw [show x i * x j * gapMat C i j * P i j * P j i =
+            x i * x j * gapMat C i j * (P i j * P j i) by ring, hpt i j]; ring
+    have hmg : ∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j = meanGap C x := by
+      unfold meanGap gapDeg
+      exact Finset.sum_congr rfl fun i _ => by
+        rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => by ring
+    rw [hrew, hGP_sym, hmg]; ring
+  have h2GP : 2 * ∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j * P i j =
+      a ^ 2 + SOut C x - 2 * tracePow C x 3 := by
+    have hpsi := psiCX_eq_two_T3_sub_sq h hHalf heq
+    unfold psiCX at hpsi
+    have hg_eq := meanGap_eq_of_rowEq h.x_sum heq
+    have hmatch : ∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j * P i j =
+        ∑ i : Fin n, ∑ k : Fin n, ∑ j : Fin n,
+          x i * x k * x j * C i k * C k j * gapMat C j i :=
+      Finset.sum_congr rfl fun i _ => by
+        rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun j _ => ?_
+        dsimp only [P]
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl fun k _ => by rw [gapMat_symm C j i]; ring
+    have hmatch2 : ∑ i : Fin n, ∑ k : Fin n, ∑ j : Fin n,
+          x i * x k * x j * C i k * C k j * gapMat C j i =
+        ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+          x i * x j * x k * C i j * C j k * gapMat C k i := rfl
+    rw [hmatch, hmatch2]; rw [hg_eq] at hpsi; linarith
+  have hg_eq := meanGap_eq_of_rowEq h.x_sum heq
+  have ha2GP := congrArg (a * ·) h2GP
+  rw [hT4_eq, hsplit, hGP_id, hg_eq]
+  linarith [ha2GP]
+
+/-- **Unconditional Supercritical `q = 4` Closure (`Neon #1 Cor 40A`):**
+    For every `RowEqualized` `SoftKernel C x` with `IsHalfDiag C` and `1/3 < a`:
+    `a² (3a - 1) ≤ T_4 + 2 a T_3`, and in particular `0 < T_3 ∨ 0 < T_4`! -/
+theorem rowEqualized_q4_supercritical_closure {n : ℕ}
+    {C : Matrix (Fin n) (Fin n) ℝ} {x : Fin n → ℝ} {a : ℝ}
+    (h : SoftKernel C x) (hHalf : IsHalfDiag C) (heq : RowEqualized C x a) (ha : 1 / 3 < a) :
+    a ^ 2 * (3 * a - 1) ≤ tracePow C x 4 + 2 * a * tracePow C x 3 ∧
+    (0 < tracePow C x 3 ∨ 0 < tracePow C x 4) := by
+  have hid := q3_q4_exact_coupling_identity h hHalf heq
+  dsimp only at hid
+  have hSOut_nn : 0 ≤ SOut C x :=
+    Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ =>
+      mul_nonneg (mul_nonneg (mul_nonneg (h.x_nonneg i) (h.x_nonneg j)) (gapMat_nonneg h i j))
+        (by
+          dsimp only [commonInMat, Matrix.of_apply]
+          exact Finset.sum_nonneg fun k _ =>
+            mul_nonneg (mul_nonneg (h.x_nonneg k) (h.C_nonneg k i)) (h.C_nonneg k j))
+  have hP_nn : ∀ i j : Fin n, 0 ≤ ∑ k : Fin n, C i k * x k * C k j := fun i j =>
+    Finset.sum_nonneg fun k _ => mul_nonneg (mul_nonneg (h.C_nonneg i k) (h.x_nonneg k)) (h.C_nonneg k j)
+  have hAF_nn : ∀ i j : Fin n, 0 ≤ (∑ k : Fin n, C i k * x k * C j k) +
+      (∑ k : Fin n, C i k * x k * gapMat C k j) := fun i j =>
+    add_nonneg
+      (Finset.sum_nonneg fun k _ => mul_nonneg (mul_nonneg (h.C_nonneg i k) (h.x_nonneg k)) (h.C_nonneg j k))
+      (Finset.sum_nonneg fun k _ => mul_nonneg (mul_nonneg (h.C_nonneg i k) (h.x_nonneg k)) (gapMat_nonneg h k j))
+  have hW_term : 0 ≤ ∑ i : Fin n, ∑ j : Fin n, x i * x j * (1 - gapMat C i j) *
+      (∑ k : Fin n, C i k * x k * C k j) * (∑ k : Fin n, C j k * x k * C k i) :=
+    Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ =>
+      mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (h.x_nonneg i) (h.x_nonneg j))
+        (by dsimp only [gapMat, Matrix.of_apply]; linarith [h.C_nonneg i j, h.C_nonneg j i]))
+        (hP_nn i j)) (hP_nn j i)
+  have hG_term : 0 ≤ ∑ i : Fin n, ∑ j : Fin n, x i * x j * gapMat C i j *
+      ((∑ k : Fin n, C i k * x k * C j k) + (∑ k : Fin n, C i k * x k * gapMat C k j)) *
+      ((∑ k : Fin n, C j k * x k * C i k) + (∑ k : Fin n, C j k * x k * gapMat C k i)) :=
+    Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ =>
+      mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (h.x_nonneg i) (h.x_nonneg j))
+        (gapMat_nonneg h i j)) (hAF_nn i j)) (hAF_nn j i)
+  have hlb : a ^ 2 * (3 * a - 1) ≤ tracePow C x 4 + 2 * a * tracePow C x 3 := by
+    have haS : 0 ≤ a * SOut C x := mul_nonneg (by linarith) hSOut_nn
+    linarith [hid, haS, hW_term, hG_term]
+  have hpos : 0 < a ^ 2 * (3 * a - 1) := mul_pos (sq_pos_of_pos (by linarith)) (by linarith)
+  refine ⟨hlb, ?_⟩
+  by_contra hneg; push Not at hneg
+  nlinarith [hlb, hpos, hneg.1, hneg.2]
+
+/-! ==========================================================================
     §6. Live Unclosed CH Closure Goals (`done` — ZERO `sorry`!)
     Everything in §§1–5 above is 100% proved with ZERO `sorry`, ZERO warnings,
     and axioms strictly within `[propext, Classical.choice, Quot.sound]`.

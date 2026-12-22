@@ -1,0 +1,29 @@
+[GPU] Tesla T4, FP64 enabled
+
+================================================================================
+PART 6A: HIGH-Z-FORCED (Z >= 0.025, g in [0.28, 1/3]) ADVERSARIAL STRESS OF VSG & VSG-CX
+================================================================================
+  [VSG    n= 8 high-Z] valid=509/512 | min margin=+0.00361070 | g=0.33020 Z=0.02435 sig2=0.00973
+  [VSG    n=12 high-Z] valid=496/512 | min margin=+0.00246841 | g=0.33153 Z=0.02710 sig2=0.00939
+  [VSG    n=16 high-Z] valid=491/512 | min margin=+0.00244424 | g=0.33162 Z=0.02801 sig2=0.00971
+  [VSG-CX n= 8 high-Z] valid=510/512 | min margin=+0.00237472 | g=0.33124 Z=0.02320 sig2=0.00845
+  [VSG-CX n=12 high-Z] valid=494/512 | min margin=+0.00151815 | g=0.33295 Z=0.02642 sig2=0.00896
+  [VSG-CX n=16 high-Z] valid=498/512 | min margin=+0.00128935 | g=0.33115 Z=0.02714 sig2=0.00642
+
+================================================================================
+PART 6C: EXPLICIT GLOBAL HODGE-SOS (STAR-SOS + TRIANGLE-CURL-SOS + GERSHGORIN) ON ALL 12 BENCHMARKS
+================================================================================
+  C4               | n= 4 Z=0.0000 | Gersh=+0.000000 | StarSOS=+0.000000 | CurlSOS=+0.000000 | Star+Curl=+0.000000
+  Cyc(7,2)         | n= 7 Z=0.0000 | Gersh=-0.000000 | StarSOS=-0.000000 | CurlSOS=-0.000036 | Star+Curl=-0.000021
+  Petersen         | n=10 Z=0.0000 | Gersh=-0.000000 | StarSOS=-0.000000 | CurlSOS=-0.000155 | Star+Curl=-0.000026
+  2xK3             | n= 6 Z=0.0556 | Gersh=-0.074074 | StarSOS=+0.008912 | CurlSOS=-0.074074 | Star+Curl=+0.008678
+  3xK4             | n=12 Z=0.0417 | Gersh=-0.055556 | StarSOS=+0.053385 | CurlSOS=-0.055885 | Star+Curl=+0.052975
+  K4+dust          | n= 5 Z=0.1111 | Gersh=-0.000000 | StarSOS=+0.073909 | CurlSOS=-0.000000 | Star+Curl=+0.074011
+  PsiBarrier5v     | n= 5 Z=0.0396 | Gersh=+0.009592 | StarSOS=+0.009592 | CurlSOS=+0.009592 | Star+Curl=+0.009592
+  C16=C4[C4]       | n=16 Z=0.0469 | Gersh=-0.062500 | StarSOS=-0.001130 | CurlSOS=-0.063159 | Star+Curl=-0.001058
+  18v_K7_eclipse   | n=18 Z=0.0514 | Gersh=-0.068587 | StarSOS=+0.010286 | CurlSOS=-0.069473 | Star+Curl=+0.009720
+  Twin_C6_book     | n=18 Z=0.0521 | Gersh=-0.069444 | StarSOS=-0.002286 | CurlSOS=-0.070464 | Star+Curl=-0.002066
+  K4xK3_U_K6       | n=18 Z=0.0370 | Gersh=-0.049383 | StarSOS=+0.019715 | CurlSOS=-0.050619 | Star+Curl=+0.019475
+  Irreg_K9_K6_K3   | n=18 Z=0.1080 | Gersh=-0.102881 | StarSOS=+0.048569 | CurlSOS=-0.103715 | Star+Curl=+0.048195
+
+PHASE 6 COMPLETE in 65.4s!

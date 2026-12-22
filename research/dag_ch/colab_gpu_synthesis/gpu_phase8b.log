@@ -1,0 +1,23 @@
+[GPU] Tesla T4, FP64 enabled — PHASE 8B-FIX
+
+=== FINITE POINTWISE VSG-Tri & VSG-Tri-CX ===
+  [FINITE    VSG-Tri    n= 6] feas=256/256 | min=+0.00043478 | g=0.25065 sig2=0.00001 maxTriV=0.00e+00
+  [FINITE    VSG-Tri    n= 8] feas=256/256 | min=+0.00036716 | g=0.25033 sig2=0.00000 maxTriV=0.00e+00
+  [FINITE    VSG-Tri    n=10] feas=256/256 | min=+0.00044561 | g=0.25065 sig2=0.00001 maxTriV=0.00e+00
+  [FINITE    VSG-Tri    n=12] feas=256/256 | min=+0.00033200 | g=0.25000 sig2=0.00000 maxTriV=0.00e+00
+  [FINITE    VSG-Tri-CX n= 6] feas=255/256 | min=+0.00046878 | g=0.25065 sig2=0.00000 maxTriV=0.00e+00
+  [FINITE    VSG-Tri-CX n= 8] feas=255/256 | min=+0.00050388 | g=0.25065 sig2=0.00000 maxTriV=0.00e+00
+  [FINITE    VSG-Tri-CX n=10] feas=255/256 | min=+0.00040472 | g=0.25000 sig2=0.00001 maxTriV=0.00e+00
+  [FINITE    VSG-Tri-CX n=12] feas=255/256 | min=+0.00047980 | g=0.25065 sig2=0.00001 maxTriV=0.00e+00
+
+=== CONT-Kbar POINTWISE VSG-Tri & VSG-Tri-CX ===
+  [CONT-Kbar VSG-Tri    n= 6] feas=255/256 | min=+0.07676471 | g=0.33193 sig2=0.00000 maxTriV=0.00e+00
+  [CONT-Kbar VSG-Tri    n= 8] feas=256/256 | min=+0.05595872 | g=0.33225 sig2=0.00366 maxTriV=0.00e+00
+  [CONT-Kbar VSG-Tri    n=10] feas=252/256 | min=+0.05068861 | g=0.33062 sig2=0.00091 maxTriV=0.00e+00
+  [CONT-Kbar VSG-Tri    n=12] feas=249/256 | min=+0.04917454 | g=0.32932 sig2=0.00295 maxTriV=0.00e+00
+  [CONT-Kbar VSG-Tri-CX n= 6] feas=255/256 | min=+0.08051771 | g=0.32932 sig2=0.00002 maxTriV=0.00e+00
+  [CONT-Kbar VSG-Tri-CX n= 8] feas=254/256 | min=+0.05959870 | g=0.33095 sig2=0.00401 maxTriV=0.00e+00
+  [CONT-Kbar VSG-Tri-CX n=10] feas=251/256 | min=+0.04770543 | g=0.32866 sig2=0.00082 maxTriV=0.00e+00
+  [CONT-Kbar VSG-Tri-CX n=12] feas=249/256 | min=+0.05174948 | g=0.33258 sig2=0.00409 maxTriV=0.00e+00
+
+PHASE 8B-FIX COMPLETE in 57.1s!

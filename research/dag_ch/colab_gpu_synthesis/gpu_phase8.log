@@ -1,0 +1,23 @@
+[GPU] Tesla T4, FP64 enabled
+
+================================================================================
+PART 8A: LEFT-PERRON `y-SNC-LC` & LEGENDRE DUAL ADVERSARIAL STRESS (IRREGULAR)
+================================================================================
+  [y-SNC-LC n= 6] valid= 78/512 | min_LC=+0.00000036 (a=0.3216, T=0.3216, max(y/x)=1.55) | min_yAvg=+0.138043 | min_KL=+0.045031
+  [y-SNC-LC n= 8] valid= 66/512 | min_LC=+0.00000042 (a=0.1906, T=0.1906, max(y/x)=2.62) | min_yAvg=+0.106341 | min_KL=+0.036329
+  [y-SNC-LC n=12] valid= 44/512 | min_LC=+0.00000036 (a=0.2234, T=0.2234, max(y/x)=2.24) | min_yAvg=+0.196164 | min_KL=+0.048049
+  [y-SNC-LC n=16] valid= 51/512 | min_LC=+0.00000043 (a=0.1896, T=0.1896, max(y/x)=2.64) | min_yAvg=+0.236321 | min_KL=+0.068588
+
+================================================================================
+PART 8B: CONTINUUM POINTWISE `VSG-Tri` & `VSG-Tri-CX` ADVERSARIAL STRESS (ZERO x_i^3 GIFT!)
+================================================================================
+  [VSG-Tri    n= 6 cont] feas=256/256 | min=-0.33228800 | g=0.00057 sig2=0.00028 maxTriViol=0.00e+00
+  [VSG-Tri    n= 8 cont] feas=256/256 | min=-0.33230398 | g=0.00056 sig2=0.00028 maxTriViol=0.00e+00
+  [VSG-Tri    n=10 cont] feas=256/256 | min=-0.33231012 | g=0.00056 sig2=0.00028 maxTriViol=0.00e+00
+  [VSG-Tri    n=12 cont] feas=256/256 | min=-0.33231165 | g=0.00056 sig2=0.00028 maxTriViol=0.00e+00
+  [VSG-Tri-CX n= 6 cont] feas=256/256 | min=-0.33228283 | g=0.00057 sig2=0.00029 maxTriViol=0.00e+00
+  [VSG-Tri-CX n= 8 cont] feas=256/256 | min=-0.33229632 | g=0.00057 sig2=0.00028 maxTriViol=0.00e+00
+  [VSG-Tri-CX n=10 cont] feas=256/256 | min=-0.33232475 | g=0.00055 sig2=0.00027 maxTriViol=0.00e+00
+  [VSG-Tri-CX n=12 cont] feas=256/256 | min=-0.33232190 | g=0.00055 sig2=0.00028 maxTriViol=0.00e+00
+
+PHASE 8 COMPLETE in 97.9s!
