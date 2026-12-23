@@ -13956,6 +13956,1355 @@ theorem sl_defect_two_thirds_bound {n r : ℕ}
   linarith [hsum_v]
 
 /-! ==========================================================================
+    §5.8. Saturated Gap-Product Identity, Mod-3 Non-Singularity, Sharp Coupling
+          Margin, Pruning-Slack Lock, Regular-Core Region, & KL Closure
+    ========================================================================== -/
+
+/-! ### Part 1 — Exact Saturated Gap-Product Identity & Goal-2 Reduction (`astra_geom` §8.1) -/
+
+/-- Gap neighborhood `G_i` of vertex `i`: all vertices `j ≠ i` with no arc in either direction. -/
+def OrientedDigraph.gapNbrs {n : ℕ} (D : OrientedDigraph n) (i : Fin n) : Finset (Fin n) :=
+  Finset.univ.filter fun j => j ≠ i ∧ D.adj i j = false ∧ D.adj j i = false
+
+/-- Exact vertex-partition sum `p_i + p(O_i) + p(I_i) + p(G_i) = ∑_k p_k`. -/
+lemma gapNbrs_partition_sum {n : ℕ} (D : OrientedDigraph n) (p : Fin n → ℝ) (i : Fin n) :
+    p i + (∑ j ∈ D.outNbrs i, p j) + (∑ j ∈ D.inNbrs i, p j) + (∑ j ∈ D.gapNbrs i, p j) =
+    ∑ k : Fin n, p k := by
+  have hOI : Disjoint (D.outNbrs i) (D.inNbrs i) :=
+    Finset.disjoint_left.mpr fun j hj1 hj2 => by
+      have h1 := (Finset.mem_filter.mp hj1).2
+      have h2 := (Finset.mem_filter.mp hj2).2
+      rw [D.antisymm i j h1] at h2; exact Bool.false_ne_true h2
+  have hOG : Disjoint (D.outNbrs i) (D.gapNbrs i) :=
+    Finset.disjoint_left.mpr fun j hj1 hj2 => by
+      have h1 := (Finset.mem_filter.mp hj1).2
+      have h2 := (Finset.mem_filter.mp hj2).2.2.1
+      rw [h1] at h2; cases h2
+  have hIG : Disjoint (D.inNbrs i) (D.gapNbrs i) :=
+    Finset.disjoint_left.mpr fun j hj1 hj2 => by
+      have h1 := (Finset.mem_filter.mp hj1).2
+      have h2 := (Finset.mem_filter.mp hj2).2.2.2
+      rw [h1] at h2; cases h2
+  have hi_not : i ∉ D.outNbrs i ∪ D.inNbrs i ∪ D.gapNbrs i := by
+    intro hi
+    simp only [Finset.mem_union, OrientedDigraph.outNbrs, OrientedDigraph.inNbrs,
+      OrientedDigraph.gapNbrs, Finset.mem_filter, Finset.mem_univ, true_and] at hi
+    rcases hi with (h1 | h2) | h3
+    · rw [D.irrefl i] at h1; exact Bool.false_ne_true h1
+    · rw [D.irrefl i] at h2; exact Bool.false_ne_true h2
+    · exact h3.1 rfl
+  have huniv : insert i (D.outNbrs i ∪ D.inNbrs i ∪ D.gapNbrs i) = Finset.univ := by
+    ext j
+    simp only [Finset.mem_insert, Finset.mem_union, OrientedDigraph.outNbrs,
+      OrientedDigraph.inNbrs, OrientedDigraph.gapNbrs, Finset.mem_filter, Finset.mem_univ,
+      true_and, iff_true]
+    by_cases hji : j = i
+    · exact Or.inl hji
+    · right
+      by_cases hij : D.adj i j = true
+      · exact Or.inl (Or.inl hij)
+      · by_cases hji_a : D.adj j i = true
+        · exact Or.inl (Or.inr hji_a)
+        · exact Or.inr ⟨hji, Bool.eq_false_iff.mpr hij, Bool.eq_false_iff.mpr hji_a⟩
+  calc p i + (∑ j ∈ D.outNbrs i, p j) + (∑ j ∈ D.inNbrs i, p j) + (∑ j ∈ D.gapNbrs i, p j)
+      = ∑ j ∈ insert i (D.outNbrs i ∪ D.inNbrs i ∪ D.gapNbrs i), p j := by
+          rw [Finset.sum_insert hi_not,
+              Finset.sum_union (Finset.disjoint_union_left.mpr ⟨hOG, hIG⟩),
+              Finset.sum_union hOI]
+          ring
+    _ = ∑ k : Fin n, p k := by rw [huniv]
+
+/-- **Exact Gap-Product Identity (`astra_geom` §8.1 Eq. (6)):**
+    For every oriented digraph `D`, arbitrary weight vector `p`, and vertex `i`,
+    with `K_i = 3 d_i + p_i - ∑ p`:
+    `K_i = 2 d_i - l_i - g_i` and `4 (d_i² - l_i g_i) = K_i (2 d_i + l_i + g_i) + (l_i - g_i)²`. -/
+theorem gap_product_exact_identity {n : ℕ} (D : OrientedDigraph n) (p : Fin n → ℝ) (i : Fin n) :
+    let d := ∑ j ∈ D.outNbrs i, p j
+    let l := ∑ j ∈ D.inNbrs i, p j
+    let g := ∑ j ∈ D.gapNbrs i, p j
+    let P := ∑ k : Fin n, p k
+    let K := 3 * d + p i - P
+    K = 2 * d - l - g ∧
+    4 * (d ^ 2 - l * g) = K * (2 * d + l + g) + (l - g) ^ 2 := by
+  intro d l g P K
+  have hpart : p i + d + l + g = P := gapNbrs_partition_sum D p i
+  have hK : K = 2 * d - l - g := by dsimp only [K]; linarith
+  exact ⟨hK, by rw [hK]; ring⟩
+
+/-- **Saturation Set Equality (`astra_geom` §8.1):**
+    At triangle-free saturation (`IsSaturatedTF D`), the strict second out-neighborhood
+    equals the full gap neighborhood: `S_i = G_i` for every vertex `i`. -/
+theorem isSaturatedTF_secondOutNbrs_eq_gapNbrs {n : ℕ} {D : OrientedDigraph n}
+    (_hfree : ¬D.hasDirectedTriangle) (hSat : IsSaturatedTF D) (i : Fin n) :
+    D.secondOutNbrs i = D.gapNbrs i := by
+  ext k
+  constructor
+  · intro hk
+    simp only [OrientedDigraph.secondOutNbrs, OrientedDigraph.outNbrs, OrientedDigraph.inNbrs,
+      Finset.mem_filter, Finset.mem_univ, true_and] at hk
+    simp only [OrientedDigraph.gapNbrs, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact ⟨hk.1, Bool.eq_false_iff.mpr hk.2.1, Bool.eq_false_iff.mpr hk.2.2.1⟩
+  · intro hk
+    simp only [OrientedDigraph.gapNbrs, Finset.mem_filter, Finset.mem_univ, true_and] at hk
+    exact hSat i k hk.1.symm hk.2.1 hk.2.2
+
+/-- A vertex with `d_i² ≤ l_i g_i` under nonnegative weights necessarily obeys `3 d_i + p_i ≤ ∑ p`. -/
+theorem gap_product_le_implies_row_le {n : ℕ} (D : OrientedDigraph n) (p : Fin n → ℝ)
+    (hp_nn : ∀ k : Fin n, 0 ≤ p k) (i : Fin n)
+    (hgp : (∑ j ∈ D.outNbrs i, p j) ^ 2 ≤
+      (∑ j ∈ D.inNbrs i, p j) * (∑ j ∈ D.gapNbrs i, p j)) :
+    3 * (∑ j ∈ D.outNbrs i, p j) + p i ≤ ∑ k : Fin n, p k := by
+  obtain ⟨hK, hid⟩ := gap_product_exact_identity D p i
+  set d := ∑ j ∈ D.outNbrs i, p j
+  set l := ∑ j ∈ D.inNbrs i, p j
+  set g := ∑ j ∈ D.gapNbrs i, p j
+  set P := ∑ k : Fin n, p k
+  set K := 3 * d + p i - P
+  have hd_nn : 0 ≤ d := Finset.sum_nonneg fun j _ => hp_nn j
+  have hl_nn : 0 ≤ l := Finset.sum_nonneg fun j _ => hp_nn j
+  have hg_nn : 0 ≤ g := Finset.sum_nonneg fun j _ => hp_nn j
+  have hK_le : K ≤ 0 := by
+    by_cases hsum0 : 2 * d + l + g = 0
+    · linarith
+    · have hpos : 0 < 2 * d + l + g := lt_of_le_of_ne (by linarith) (Ne.symm hsum0)
+      have hmul : K * (2 * d + l + g) ≤ 0 := by nlinarith [hid, hgp, sq_nonneg (l - g)]
+      nlinarith
+  linarith
+
+/-- **Saturated Gap-Product Goal-2 Reduction (`astra_geom` §8.1):**
+    Proving `∃ i, d_i² ≤ l_i g_i` on every `SaturatedPrimeMinimalCH3CE` implies `LiteralCH3`. -/
+theorem saturated_gap_product_implies_literal_CH3
+    (hgp : ∀ (n : ℕ) (D : OrientedDigraph n) (p : Fin n → ℝ),
+      SaturatedPrimeMinimalCH3CE n D p →
+      ∃ i : Fin n,
+        (∑ j ∈ D.outNbrs i, p j) ^ 2 ≤
+          (∑ j ∈ D.inNbrs i, p j) * (∑ j ∈ D.gapNbrs i, p j)) :
+    LiteralCH3 := by
+  refine no_saturated_prime_minimal_CH3_CE_implies_literal_CH3 ?_
+  intro n D p hsp
+  obtain ⟨i, hi⟩ := hgp n D p hsp
+  have hle := gap_product_le_implies_row_le D p (fun k => le_of_lt (hsp.1.1.2.2.1 k)) i hi
+  have hrow := hsp.1.1.2.2.2.1 i
+  have hP_lt := hsp.1.1.2.2.2.2
+  linarith
+
+/-- **Strict Gap-Product Failure on Every Vertex of a `SaturatedPrimeMinimalCH3CE`:**
+    Every vertex `i` satisfies `l_i g_i < d_i²` and
+    `4 (d_i² - l_i g_i) = K_i (2 d_i + l_i + g_i) + (l_i - g_i)² > 0`. -/
+theorem saturated_prime_minimal_CE_strict_gap_product {n : ℕ}
+    {D : OrientedDigraph n} {p : Fin n → ℝ}
+    (hMin : MinimalWeightedCH3CE n D p) (_hSat : IsSaturatedTF D) :
+    ∀ i : Fin n,
+      let d := ∑ j ∈ D.outNbrs i, p j
+      let l := ∑ j ∈ D.inNbrs i, p j
+      let g := ∑ j ∈ D.gapNbrs i, p j
+      let P := ∑ k : Fin n, p k
+      let K := 3 * d + p i - P
+      l * g < d ^ 2 ∧
+      4 * (d ^ 2 - l * g) = K * (2 * d + l + g) + (l - g) ^ 2 ∧
+      0 < 4 * (d ^ 2 - l * g) := by
+  intro i d l g P K
+  obtain ⟨_, _, hp, hrow, hP_lt⟩ := hMin.1
+  obtain ⟨_, hid⟩ := gap_product_exact_identity D p i
+  have hK_pos : 0 < K := by dsimp only [K]; linarith [hrow i, hP_lt]
+  have hpi_le_P : p i ≤ P :=
+    Finset.single_le_sum (fun k _ => le_of_lt (hp k)) (Finset.mem_univ i)
+  have hd_pos : 0 < d := by linarith [hrow i, hpi_le_P, hP_lt]
+  have hl_nn : 0 ≤ l := Finset.sum_nonneg fun j _ => le_of_lt (hp j)
+  have hg_nn : 0 ≤ g := Finset.sum_nonneg fun j _ => le_of_lt (hp j)
+  have hpos : 0 < 4 * (d ^ 2 - l * g) := by nlinarith [hid, hK_pos, hd_pos, hl_nn, hg_nn, sq_nonneg (l - g)]
+  exact ⟨by linarith, hid, hpos⟩
+
+/-- **Tight-Row Gap-Product Identity (`astra_geom` §8.1):**
+    At any tight row `3 d_i + p_i = ∑ p` (`K_i = 0`),
+    `4 (d_i² - l_i g_i) = (l_i - g_i)²`, `l_i - g_i = 2 (l_i - d_i)`,
+    and `d_i² - l_i g_i = (l_i - d_i)² ≥ 0` with equality iff `l_i = d_i`. -/
+theorem tight_row_gap_product_eq_sq_imbal {n : ℕ} (D : OrientedDigraph n) (p : Fin n → ℝ)
+    (i : Fin n) (hK : 3 * (∑ j ∈ D.outNbrs i, p j) + p i = ∑ k : Fin n, p k) :
+    let d := ∑ j ∈ D.outNbrs i, p j
+    let l := ∑ j ∈ D.inNbrs i, p j
+    let g := ∑ j ∈ D.gapNbrs i, p j
+    4 * (d ^ 2 - l * g) = (l - g) ^ 2 ∧
+    l - g = 2 * (l - d) ∧
+    d ^ 2 - l * g = (l - d) ^ 2 ∧
+    0 ≤ d ^ 2 - l * g ∧
+    (d ^ 2 - l * g = 0 ↔ l = d) := by
+  intro d l g
+  obtain ⟨hKeq, hid⟩ := gap_product_exact_identity D p i
+  have hK0 : 3 * d + p i - ∑ k : Fin n, p k = 0 := sub_eq_zero.mpr hK
+  have h1 : 4 * (d ^ 2 - l * g) = (l - g) ^ 2 := by rw [hK0] at hid; linarith
+  have h2 : l - g = 2 * (l - d) := by linarith
+  have h3 : d ^ 2 - l * g = (l - d) ^ 2 := by
+    have : 4 * (d ^ 2 - l * g) = 4 * (l - d) ^ 2 := by rw [h1, h2]; ring
+    linarith
+  have h4 : 0 ≤ d ^ 2 - l * g := by rw [h3]; exact sq_nonneg (l - d)
+  have h5 : d ^ 2 - l * g = 0 ↔ l = d := by rw [h3, sq_eq_zero_iff, sub_eq_zero]
+  exact ⟨h1, h2, h3, h4, h5⟩
+
+/-! ### Part 2 — Mod-3 Non-Singularity of `I + 3 A` (`astra_skew_oai` §7 & `astra_geom` §8.1) -/
+
+/-- For every integer matrix `M`, `det(I + 3 M) ≡ 1 (mod 3)`. -/
+theorem det_one_add_three_smul_int_mod_three {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) :
+    (1 + (3 : ℤ) • M).det % 3 = 1 := by
+  let f : ℤ →+* ZMod 3 := Int.castRingHom (ZMod 3)
+  have hmap : f.mapMatrix (1 + (3 : ℤ) • M) = (1 : Matrix (Fin n) (Fin n) (ZMod 3)) := by
+    ext i j
+    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.one_apply,
+      Matrix.smul_apply, smul_eq_mul, map_add, map_mul]
+    have h3 : f 3 = 0 := by show ((3 : ℤ) : ZMod 3) = 0; decide
+    rw [h3, zero_mul, add_zero]
+    split_ifs <;> simp
+  have hdet : (((1 + (3 : ℤ) • M).det : ℤ) : ZMod 3) = 1 := by
+    have h := f.map_det (1 + (3 : ℤ) • M)
+    rw [hmap, Matrix.det_one] at h
+    simpa [f] using h
+  have hdvd : ((3 : ℕ) : ℤ) ∣ (1 + (3 : ℤ) • M).det - 1 := by
+    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd, Int.cast_sub, Int.cast_one, hdet, sub_self]
+  obtain ⟨q, hq⟩ := hdvd
+  omega
+
+/-- For every integer matrix `M`, `I + 3 M` has nonzero real determinant (universally invertible). -/
+theorem det_one_add_three_smul_real_ne_zero {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) :
+    ((1 : Matrix (Fin n) (Fin n) ℝ) + (3 : ℝ) • M.map (Int.cast : ℤ → ℝ)).det ≠ 0 := by
+  let f : ℤ →+* ℝ := Int.castRingHom ℝ
+  have hmap : f.mapMatrix (1 + (3 : ℤ) • M) =
+      (1 : Matrix (Fin n) (Fin n) ℝ) + (3 : ℝ) • M.map (Int.cast : ℤ → ℝ) := by
+    ext i j
+    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.one_apply,
+      Matrix.smul_apply, smul_eq_mul, map_add, map_mul, map_ofNat]
+    split_ifs <;> simp [f]
+  have hdet : ((1 : Matrix (Fin n) (Fin n) ℝ) + (3 : ℝ) • M.map (Int.cast : ℤ → ℝ)).det =
+      ((1 + (3 : ℤ) • M).det : ℝ) := by
+    rw [← hmap]
+    exact (f.map_det (1 + (3 : ℤ) • M)).symm
+  rw [hdet]
+  intro h0
+  have h0_int : (1 + (3 : ℤ) • M).det = 0 := Int.cast_eq_zero.mp h0
+  have hmod := det_one_add_three_smul_int_mod_three M
+  rw [h0_int] at hmod
+  norm_num at hmod
+
+/-- For every finite oriented digraph `D`, `I + 3 A` has nonzero real determinant. -/
+theorem det_one_add_three_adjMat_ne_zero {n : ℕ} (D : OrientedDigraph n) :
+    ((1 : Matrix (Fin n) (Fin n) ℝ) + (3 : ℝ) • D.adjMat).det ≠ 0 := by
+  let M : Matrix (Fin n) (Fin n) ℤ := Matrix.of fun i j => if D.adj i j = true then 1 else 0
+  have hEq : D.adjMat = M.map (Int.cast : ℤ → ℝ) := by
+    ext i j
+    simp only [OrientedDigraph.adjMat, M, Matrix.map_apply, Matrix.of_apply]
+    split_ifs <;> simp
+  rw [hEq]
+  exact det_one_add_three_smul_real_ne_zero M
+
+/-! ### Part 3 — Exact Coupling Matrix Identities, Trace Margin Bound (`neon_ch3_proof` Thm 2),
+          and Pruning-Slack Lock (`neon_ch3_proof` Thm 1) -/
+
+/-- **Exact Coupling-Matrix Trace Identity (`neon_ch3_proof` Thm 2(3)):**
+    If `(C_t - J) Π = (lam - 1) I` with row/column sums `Π 1 = x`, `∑ x = 1`, then
+    `(2 + t) ∑_{i,j} A_{ij} Π_{ji} + (1 - t) ∑_{i,j} A_{ji} Π_{ji} + tr(Π) = 1 + n (lam - 1)`. -/
+theorem coupling_matrix_trace_identity {n : ℕ} (D : OrientedDigraph n)
+    (t lam : ℝ) (P : Matrix (Fin n) (Fin n) ℝ)
+    (hsum : ∑ i : Fin n, ∑ j : Fin n, P i j = 1)
+    (hinv : (ctOp D.adjMat t - Matrix.of fun _ _ => (1 : ℝ)) * P =
+      (lam - 1) • (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    (2 + t) * (∑ i : Fin n, ∑ j : Fin n, D.adjMat i j * P j i) +
+      (1 - t) * (∑ i : Fin n, ∑ j : Fin n, D.adjMat j i * P j i) + P.trace =
+    1 + (n : ℝ) * (lam - 1) := by
+  have htr := congrArg Matrix.trace hinv
+  have hrhs : ((lam - 1) • (1 : Matrix (Fin n) (Fin n) ℝ)).trace = (n : ℝ) * (lam - 1) := by
+    simp [Matrix.trace, Matrix.diag]; ring
+  rw [hrhs] at htr
+  have hsum_swap : ∑ i : Fin n, ∑ j : Fin n, P j i = 1 := by
+    rw [Finset.sum_comm]; exact hsum
+  have hdiag_sum : ∑ i : Fin n, ∑ j : Fin n,
+      (if i = j then (1 : ℝ) else 0) * P j i = ∑ i : Fin n, P i i :=
+    Finset.sum_congr rfl fun i _ => by simp
+  have hlhs : ((ctOp D.adjMat t - Matrix.of fun _ _ => (1 : ℝ)) * P).trace =
+      P.trace + (2 + t) * (∑ i : Fin n, ∑ j : Fin n, D.adjMat i j * P j i) +
+      (1 - t) * (∑ i : Fin n, ∑ j : Fin n, D.adjMat j i * P j i) -
+      ∑ i : Fin n, ∑ j : Fin n, P j i := by
+    dsimp only [Matrix.trace, Matrix.diag]
+    simp only [Matrix.mul_apply, Matrix.sub_apply, ctOp, Matrix.of_apply]
+    rw [← hdiag_sum, Finset.mul_sum, Finset.mul_sum,
+      ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum, Finset.mul_sum,
+      ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  rw [hlhs, hsum_swap] at htr
+  linarith
+
+/-- **Sharp Finite-Order Coupling Margin Bound (`neon_ch3_proof` Thm 2(3)):**
+    For any `n > 0`, `t ≥ -1 / 2`, nonnegative coupling matrix `P ≥ 0` with `∑_{i,j} P_{ij} = 1`,
+    and `(C_t - J) P = (lam - 1) I`:
+    `lam ≤ 1 + (1 + t) * (1 - tr P) / n ≤ 1 + (1 + t) / n`. -/
+theorem coupling_matrix_lambda_bound {n : ℕ} (hn : 0 < n) (D : OrientedDigraph n)
+    (t lam : ℝ) (ht : -1 / 2 ≤ t) (P : Matrix (Fin n) (Fin n) ℝ)
+    (hP_nn : ∀ i j : Fin n, 0 ≤ P i j)
+    (hsum : ∑ i : Fin n, ∑ j : Fin n, P i j = 1)
+    (hinv : (ctOp D.adjMat t - Matrix.of fun _ _ => (1 : ℝ)) * P =
+      (lam - 1) • (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    lam ≤ 1 + (1 + t) * (1 - P.trace) / (n : ℝ) ∧
+    1 + (1 + t) * (1 - P.trace) / (n : ℝ) ≤ 1 + (1 + t) / (n : ℝ) := by
+  have htr_id := coupling_matrix_trace_identity D t lam P hsum hinv
+  have hsum_swap : ∑ i : Fin n, ∑ j : Fin n, P j i = 1 := by
+    rw [Finset.sum_comm]; exact hsum
+  have hoff_sum : ∑ i : Fin n, ∑ j : Fin n, (if i = j then (0 : ℝ) else 1) * P j i =
+      1 - P.trace := by
+    have hsplit : ∑ i : Fin n, ∑ j : Fin n, (if i = j then (0 : ℝ) else 1) * P j i +
+        P.trace = ∑ i : Fin n, ∑ j : Fin n, P j i := by
+      have hdiag : P.trace = ∑ i : Fin n, ∑ j : Fin n, (if i = j then (1 : ℝ) else 0) * P j i :=
+        (Finset.sum_congr rfl fun i _ => by simp [Matrix.diag]).symm
+      rw [hdiag]
+      simp_rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by
+        split_ifs <;> ring
+    linarith [hsplit, hsum_swap]
+  have hbound : (2 + t) * (∑ i : Fin n, ∑ j : Fin n, D.adjMat i j * P j i) +
+      (1 - t) * (∑ i : Fin n, ∑ j : Fin n, D.adjMat j i * P j i) ≤
+      (2 + t) * (1 - P.trace) := by
+    rw [← hoff_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+    simp_rw [← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun i _ => ?_
+    rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+    simp_rw [← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun j _ => ?_
+    have hcoeff : (2 + t) * D.adjMat i j + (1 - t) * D.adjMat j i ≤
+        (2 + t) * (if i = j then (0 : ℝ) else 1) := by
+      by_cases hij : i = j
+      · subst hij; simp [D.adjMat_diag i]
+      · simp only [hij, ↓reduceIte, mul_one]
+        have h1 := D.adjMat_nonneg i j
+        have h2 := D.adjMat_nonneg j i
+        have hpair := D.adjMat_pair_le_one i j
+        nlinarith
+    have hmul := mul_le_mul_of_nonneg_right hcoeff (hP_nn j i)
+    linarith
+  have hn_pos : (0 : ℝ) < n := by exact_mod_cast hn
+  have h1 : lam ≤ 1 + (1 + t) * (1 - P.trace) / (n : ℝ) := by
+    have hstep : (n : ℝ) * (lam - 1) ≤ (1 + t) * (1 - P.trace) := by linarith [htr_id, hbound]
+    have hdiv : lam - 1 ≤ (1 + t) * (1 - P.trace) / (n : ℝ) :=
+      (le_div_iff₀ hn_pos).mpr (by linarith)
+    linarith
+  have htr_nn : 0 ≤ P.trace := Finset.sum_nonneg fun i _ => hP_nn i i
+  have h2 : 1 + (1 + t) * (1 - P.trace) / (n : ℝ) ≤ 1 + (1 + t) / (n : ℝ) := by
+    have hnum : (1 + t) * (1 - P.trace) ≤ 1 + t := by nlinarith
+    have hdiv : (1 + t) * (1 - P.trace) / (n : ℝ) ≤ (1 + t) / (n : ℝ) :=
+      div_le_div_of_nonneg_right hnum (le_of_lt hn_pos)
+    linarith
+  exact ⟨h1, h2⟩
+
+/-- **Sharp `t = 1` Coupling Margin Bound (`neon_ch3_proof` Thm 2(3)):**
+    `λ(1) ≤ 1 + 2 (1 - tr P) / n ≤ 1 + 2 / n` (sharpening the classical `9 / 8` ceiling). -/
+theorem coupling_matrix_lambda_bound_one {n : ℕ} (hn : 0 < n) (D : OrientedDigraph n)
+    (lam : ℝ) (P : Matrix (Fin n) (Fin n) ℝ)
+    (hP_nn : ∀ i j : Fin n, 0 ≤ P i j)
+    (hsum : ∑ i : Fin n, ∑ j : Fin n, P i j = 1)
+    (hinv : (ctOp D.adjMat 1 - Matrix.of fun _ _ => (1 : ℝ)) * P =
+      (lam - 1) • (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    lam ≤ 1 + 2 * (1 - P.trace) / (n : ℝ) ∧ lam ≤ 1 + 2 / (n : ℝ) := by
+  have ⟨h1, h2⟩ := coupling_matrix_lambda_bound hn D 1 lam (by norm_num) P hP_nn hsum hinv
+  norm_num at h1 h2
+  exact ⟨h1, by linarith⟩
+
+/-- **Exact `t`-Independent Symmetric & Skew Coupling Congruences (`neon_ch3_proof` Thm 2(2)):**
+    `Pᵀ (I + 3 G) P = p pᵀ - δ (P + Pᵀ)` and `(1 + 2 t) Pᵀ (A - Aᵀ) P = δ (Pᵀ - P)`. -/
+theorem coupling_matrix_congruences {n : ℕ} (D : OrientedDigraph n)
+    (t δ : ℝ) (P : Matrix (Fin n) (Fin n) ℝ)
+    (p : Fin n → ℝ) (hp : ∀ i : Fin n, p i = ∑ k : Fin n, P k i)
+    (hinv : (ctOp D.adjMat t - Matrix.of fun _ _ => (1 : ℝ)) * P =
+      δ • (1 : Matrix (Fin n) (Fin n) ℝ)) :
+    let G : Matrix (Fin n) (Fin n) ℝ :=
+      Matrix.of (fun i j => if i = j then 0 else 1 - D.adjMat i j - D.adjMat j i);
+    let U : Matrix (Fin n) (Fin n) ℝ := D.adjMat - D.adjMat.transpose;
+    P.transpose * ((1 : Matrix (Fin n) (Fin n) ℝ) + (3 : ℝ) • G) * P =
+      Matrix.vecMulVec p p - δ • (P + P.transpose) ∧
+    (1 + 2 * t) • (P.transpose * U * P) = δ • (P.transpose - P) := by
+  intro G U
+  let J : Matrix (Fin n) (Fin n) ℝ := Matrix.of fun _ _ => (1 : ℝ)
+  let K : Matrix (Fin n) (Fin n) ℝ := ctOp D.adjMat t - J
+  have hK_add : K + K.transpose = J - ((1 : Matrix (Fin n) (Fin n) ℝ) + (3 : ℝ) • G) := by
+    ext i j
+    simp only [K, J, G, Matrix.add_apply, Matrix.sub_apply, Matrix.transpose_apply,
+      Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, ctOp, Matrix.of_apply]
+    by_cases hij : i = j
+    · subst hij; simp [D.adjMat_diag i]
+    · simp only [hij, Ne.symm hij, ↓reduceIte]; ring
+  have hK_sub : K - K.transpose = (1 + 2 * t) • U := by
+    ext i j
+    simp only [K, J, U, Matrix.sub_apply, Matrix.transpose_apply, Matrix.smul_apply,
+      smul_eq_mul, ctOp, Matrix.of_apply]
+    by_cases hij : i = j
+    · subst hij; simp [D.adjMat_diag i]
+    · simp only [hij, Ne.symm hij, ↓reduceIte]; ring
+  have hPJP : P.transpose * J * P = Matrix.vecMulVec p p := by
+    ext i j
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, J, Matrix.of_apply, mul_one,
+      Matrix.vecMulVec_apply, hp i, hp j]
+    rw [← Finset.mul_sum]
+  have hPTKP : P.transpose * K * P = δ • P.transpose := by
+    rw [Matrix.mul_assoc, show K * P = δ • (1 : Matrix (Fin n) (Fin n) ℝ) from hinv,
+      Matrix.mul_smul, Matrix.mul_one]
+  have hPTKTP : P.transpose * K.transpose * P = δ • P := by
+    have ht := congrArg Matrix.transpose hPTKP
+    simpa [Matrix.mul_assoc, Matrix.transpose_mul, Matrix.transpose_smul,
+      Matrix.transpose_transpose] using ht
+  constructor
+  · have hcong : P.transpose * (K + K.transpose) * P = δ • (P.transpose + P) := by
+      rw [Matrix.mul_add, Matrix.add_mul, hPTKP, hPTKTP, smul_add]
+    rw [hK_add, Matrix.mul_sub, Matrix.sub_mul, hPJP] at hcong
+    ext i j
+    have h := congrFun (congrFun hcong i) j
+    simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul] at h ⊢
+    linarith
+  · have hcong : P.transpose * (K - K.transpose) * P = δ • (P.transpose - P) := by
+      rw [Matrix.mul_sub, Matrix.sub_mul, hPTKP, hPTKTP, smul_sub]
+    rw [hK_sub, Matrix.mul_smul, Matrix.smul_mul] at hcong
+    exact hcong
+
+/-- **Exact Pruning-Slack Decomposition & Bilateral Lock (`neon_ch3_proof` Thm 1):**
+    With `Δ_fwd = R_fwd - pᵀ(Ax - Gp)`, `Δ_rev = R_rev - xᵀ(Aᵀp - Gx)`,
+    and `Δ_self = R_self - zᵀ(Ax - Gx)`, we have
+    `(R_fwd + R_rev)/2 - B = (lam - 1) + (Δ_fwd + Δ_rev)/2`,
+    `R_self + t zᵀ U x = (lam - 1) + Δ_self`, and single-vertex floor
+    `max (t (Ux)_i) (lam - 1) ≤ a_i + t (Ux)_i`. -/
+theorem pruning_slack_bilateral_lock_and_floor {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (hdiag : ∀ i : Fin n, A i i = 0)
+    (t lam : ℝ) (x p z : Fin n → ℝ)
+    (hx : ∑ i : Fin n, x i = 1) (hp : ∑ i : Fin n, p i = 1) (hz : ∑ i : Fin n, z i = 1)
+    (heq_x : ∀ i : Fin n, ∑ j : Fin n, ctOp A t i j * x j = lam)
+    (heq_p : ∀ i : Fin n, ∑ j : Fin n, ctOp A t j i * p j = lam)
+    (R_fwd R_rev R_self : ℝ) :
+    let G (i j : Fin n) : ℝ := if i = j then 0 else 1 - A i j - A j i
+    let d (i : Fin n) : ℝ := p i - x i
+    let s : ℝ := ∑ i : Fin n, ∑ j : Fin n, p i * (A i j - A j i) * x j
+    let B : ℝ := (1 - t) * s / 3 + (∑ i : Fin n, d i ^ 2) / 6
+    let Δ_fwd : ℝ := R_fwd - (∑ i : Fin n, ∑ j : Fin n, p i * A i j * x j -
+      ∑ i : Fin n, ∑ j : Fin n, p i * G i j * p j)
+    let Δ_rev : ℝ := R_rev - (∑ i : Fin n, ∑ j : Fin n, x i * A j i * p j -
+      ∑ i : Fin n, ∑ j : Fin n, x i * G i j * x j)
+    let Δ_self : ℝ := R_self - (∑ i : Fin n, ∑ j : Fin n, z i * A i j * x j -
+      ∑ i : Fin n, ∑ j : Fin n, z i * G i j * x j)
+    (1 / 2) * (R_fwd + R_rev) - B = (lam - 1) + (1 / 2) * (Δ_fwd + Δ_rev) ∧
+    R_self + t * (∑ i : Fin n, ∑ j : Fin n, z i * (A i j - A j i) * x j) = (lam - 1) + Δ_self ∧
+    (∀ (i : Fin n) (a_i : ℝ), 0 ≤ a_i →
+      (∑ j : Fin n, A i j * x j) - (∑ j : Fin n, G i j * x j) ≤ a_i →
+      max (t * ∑ j : Fin n, (A i j - A j i) * x j) (lam - 1) ≤
+        a_i + t * ∑ j : Fin n, (A i j - A j i) * x j) := by
+  intro G d s B Δ_fwd Δ_rev Δ_self
+  have hlock := astra3_bilateral_lock_identity A hdiag t lam x p hx hp heq_x heq_p
+  have hswap : ∑ i : Fin n, ∑ j : Fin n, x i * A j i * p j =
+      ∑ i : Fin n, ∑ j : Fin n, p i * A i j * x j := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+  have hrow_id : ∀ i : Fin n,
+      (∑ j : Fin n, A i j * x j) - (∑ j : Fin n, G i j * x j) +
+      t * (∑ j : Fin n, (A i j - A j i) * x j) = lam - 1 := fun i => by
+    have hct_eq := heq_x i
+    have hct_exp : ∑ j : Fin n, ctOp A t i j * x j =
+        x i + (2 + t) * (∑ j : Fin n, A i j * x j) + (1 - t) * (∑ j : Fin n, A j i * x j) := by
+      dsimp only [ctOp, Matrix.of_apply]
+      rw [Finset.mul_sum, Finset.mul_sum]
+      have h1 : x i = ∑ j : Fin n, (if i = j then (1 : ℝ) else 0) * x j := by simp
+      rw [h1]
+      simp_rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun _ _ => by ring
+    have hG_exp : ∑ j : Fin n, G i j * x j =
+        1 - x i - (∑ j : Fin n, A i j * x j) - (∑ j : Fin n, A j i * x j) := by
+      have hG_ent : ∀ j : Fin n, G i j = 1 - (if i = j then (1 : ℝ) else 0) - A i j - A j i :=
+        fun j => by
+          dsimp only [G]
+          by_cases hij : i = j
+          · subst hij; simp [hdiag i]
+          · simp [hij]
+      have h1 : ∑ j : Fin n, (if i = j then (1 : ℝ) else 0) * x j = x i := by simp
+      rw [← hx, ← h1]
+      simp_rw [hG_ent, ← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun _ _ => by ring
+    have hU_exp : ∑ j : Fin n, (A i j - A j i) * x j =
+        (∑ j : Fin n, A i j * x j) - (∑ j : Fin n, A j i * x j) := by
+      simp_rw [← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun _ _ => by ring
+    rw [hct_exp] at hct_eq
+    have halg : (2 + t) * (∑ j : Fin n, A i j * x j) + (1 - t) * (∑ j : Fin n, A j i * x j) =
+        2 * (∑ j : Fin n, A i j * x j) + (∑ j : Fin n, A j i * x j) +
+        t * ((∑ j : Fin n, A i j * x j) - (∑ j : Fin n, A j i * x j)) := by ring
+    rw [hG_exp, hU_exp]
+    linarith [hct_eq, halg]
+  refine ⟨by dsimp only [Δ_fwd, Δ_rev, B, s, d, G] at hlock ⊢; linarith [hlock, hswap], ?_, ?_⟩
+  · have hz_avg : ∑ i : Fin n, z i *
+        ((∑ j : Fin n, A i j * x j) - (∑ j : Fin n, G i j * x j) +
+         t * (∑ j : Fin n, (A i j - A j i) * x j)) = lam - 1 := by
+      simp_rw [hrow_id, ← Finset.sum_mul, hz, one_mul]
+    have hlin : ∑ i : Fin n, z i *
+        ((∑ j : Fin n, A i j * x j) - (∑ j : Fin n, G i j * x j) +
+         t * (∑ j : Fin n, (A i j - A j i) * x j)) =
+        (∑ i : Fin n, ∑ j : Fin n, z i * A i j * x j -
+         ∑ i : Fin n, ∑ j : Fin n, z i * G i j * x j) +
+        t * (∑ i : Fin n, ∑ j : Fin n, z i * (A i j - A j i) * x j) := by
+      rw [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      have hL : z i * ((∑ j : Fin n, A i j * x j) - (∑ j : Fin n, G i j * x j) +
+          t * (∑ j : Fin n, (A i j - A j i) * x j)) =
+          ∑ j : Fin n, (z i * A i j * x j - z i * G i j * x j + t * (z i * (A i j - A j i) * x j)) := by
+        rw [mul_add, mul_sub, Finset.mul_sum, Finset.mul_sum,
+          show z i * (t * ∑ j : Fin n, (A i j - A j i) * x j) =
+            t * (z i * ∑ j : Fin n, (A i j - A j i) * x j) by ring,
+          Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun _ _ => by ring
+      have hR : (∑ j : Fin n, z i * A i j * x j) - (∑ j : Fin n, z i * G i j * x j) +
+          t * (∑ j : Fin n, z i * (A i j - A j i) * x j) =
+          ∑ j : Fin n, (z i * A i j * x j - z i * G i j * x j + t * (z i * (A i j - A j i) * x j)) := by
+        rw [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+      rw [hL, hR]
+    dsimp only [Δ_self]; linarith [hz_avg, hlin]
+  · intro i a_i ha0 hale
+    exact max_le (by linarith) (by linarith [hrow_id i])
+
+/-- Exact split-mass positive-part identity used in `neon_ch3_proof` Thm 1(1). -/
+lemma pruning_slack_split_sum_identity {n : ℕ} (D : OrientedDigraph n)
+    (x y : Fin n → ℝ) (k : Fin n) (ℓ : Fin n → ℝ)
+    (hsplit : ∑ j ∈ D.outNbrs k, ℓ j = ∑ i ∈ D.gapNbrs k, y i) :
+    (∑ j ∈ D.outNbrs k, max 0 (x j - ℓ j)) - (∑ j ∈ D.outNbrs k, max 0 (ℓ j - x j)) =
+      (∑ j ∈ D.outNbrs k, x j) - (∑ i ∈ D.gapNbrs k, y i) := by
+  rw [← hsplit, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  by_cases h : x j ≥ ℓ j
+  · rw [max_eq_right (sub_nonneg.mpr h), max_eq_left (sub_nonpos.mpr h)]; ring
+  · push Not at h
+    rw [max_eq_left (sub_nonpos.mpr (le_of_lt h)), max_eq_right (sub_nonneg.mpr (le_of_lt h))]; ring
+
+/-! ### Part 4 — Explicit Regular-Core Weighted `CH(3)` Region (`astra_geom` §8.2) -/
+
+/-- `J` is `k`-vertex-strongly-connected in `D`: deleting any `R ⊆ J` with `|R| < k`
+    leaves every nonempty proper subset of `J \ R` with at least one outgoing arc in `J \ R`. -/
+def IsKStronglyConnectedOn {n : ℕ} (D : OrientedDigraph n) (J : Finset (Fin n)) (k : ℕ) : Prop :=
+  ∀ R : Finset (Fin n), R ⊆ J → R.card < k →
+    ∀ S : Finset (Fin n), S.Nonempty → S ⊂ J \ R →
+      ∃ u ∈ S, ∃ v ∈ (J \ R) \ S, D.adj u v = true
+
+/-- **Explicit Regular-Core Weighted `CH(3)` Region (`astra_geom` §8.2):**
+    For any `k`-regular `k`-SC induced core `J` of order `m = 3k + 1` (`k ≥ 1`) inside a
+    triangle-free oriented digraph `D`, with nonnegative weights `x` of core mass `1`,
+    exterior mass `ε`, and core deviation `θ ≥ 0` (`∀ i ∈ J, |x_i - 1/m| ≤ θ`):
+    if `k (1 / m + θ) + ε ≤ 1 / 3`, then some vertex satisfies `3 d_i + x_i ≤ 1 + ε`. -/
+theorem regular_core_weighted_CH3_region {n k : ℕ} (hk : 1 ≤ k)
+    (D : OrientedDigraph n) (hfree : ¬D.hasDirectedTriangle)
+    (J : Finset (Fin n)) (hJ_card : J.card = 3 * k + 1)
+    (_hJ_out : ∀ i ∈ J, (D.outNbrs i ∩ J).card = k)
+    (hJ_in : ∀ i ∈ J, (D.inNbrs i ∩ J).card = k)
+    (hJ_ksc : IsKStronglyConnectedOn D J k)
+    (x : Fin n → ℝ) (hx_nn : ∀ i : Fin n, 0 ≤ x i)
+    (hJ_mass : ∑ i ∈ J, x i = 1)
+    (θ : ℝ) (hθ_nn : 0 ≤ θ)
+    (hdev : ∀ i ∈ J, |x i - 1 / ((3 * k + 1 : ℕ) : ℝ)| ≤ θ)
+    (hreg : (k : ℝ) * (1 / ((3 * k + 1 : ℕ) : ℝ) + θ) + (∑ v ∈ Jᶜ, x v) ≤ 1 / 3) :
+    ∃ i : Fin n, 3 * (∑ j ∈ D.outNbrs i, x j) + x i ≤ 1 + ∑ v ∈ Jᶜ, x v := by
+  set m : ℕ := 3 * k + 1
+  set ε : ℝ := ∑ v ∈ Jᶜ, x v
+  have hε_nn : 0 ≤ ε := Finset.sum_nonneg fun v _ => hx_nn v
+  have hm_pos : (0 : ℝ) < (m : ℝ) := by positivity
+  by_contra hall
+  push Not at hall
+  -- Step 1: Every exterior vertex `v ∈ Jᶜ` has at most `k` in-neighbors in `J`.
+  have hext_in : ∀ v ∈ Jᶜ, (D.inNbrs v ∩ J).card ≤ k := by
+    intro v hv
+    set P : Finset (Fin n) := D.outNbrs v ∩ J
+    set Q : Finset (Fin n) := D.inNbrs v ∩ J
+    have hxv_le : x v ≤ ε := Finset.single_le_sum (fun u _ => hx_nn u) hv
+    have hdv_gt : 1 / 3 < ∑ j ∈ D.outNbrs v, x j := by linarith [hall v, hxv_le]
+    have hdv_le : ∑ j ∈ D.outNbrs v, x j ≤
+        (P.card : ℝ) * (1 / (m : ℝ) + θ) + ε := by
+      have hpart : ∑ j ∈ D.outNbrs v, x j =
+          (∑ j ∈ P, x j) + (∑ j ∈ D.outNbrs v ∩ Jᶜ, x j) := by
+        have hdisj : Disjoint P (D.outNbrs v ∩ Jᶜ) :=
+          Finset.disjoint_left.mpr fun j hj1 hj2 =>
+            (Finset.mem_compl.mp (Finset.mem_inter.mp hj2).2) (Finset.mem_inter.mp hj1).2
+        rw [← Finset.sum_union hdisj]
+        congr 1; ext j
+        simp only [Finset.mem_union, Finset.mem_inter, Finset.mem_compl, P]
+        tauto
+      have hP_le : ∑ j ∈ P, x j ≤ (P.card : ℝ) * (1 / (m : ℝ) + θ) := by
+        calc ∑ j ∈ P, x j
+            ≤ ∑ _j ∈ P, (1 / (m : ℝ) + θ) := Finset.sum_le_sum fun j hj => by
+                have hd := (abs_le.mp (hdev j (Finset.mem_inter.mp hj).2)).2
+                linarith
+          _ = (P.card : ℝ) * (1 / (m : ℝ) + θ) := by rw [Finset.sum_const, nsmul_eq_mul]
+      have hE_le : ∑ j ∈ D.outNbrs v ∩ Jᶜ, x j ≤ ε :=
+        Finset.sum_le_sum_of_subset_of_nonneg Finset.inter_subset_right fun u _ _ => hx_nn u
+      linarith [hpart, hP_le, hE_le]
+    have hP_ge : k + 1 ≤ P.card := by
+      by_contra hlt
+      push Not at hlt
+      have hP_le_k : (P.card : ℝ) ≤ (k : ℝ) := by exact_mod_cast Nat.lt_succ_iff.mp hlt
+      have hbase_nn : 0 ≤ 1 / (m : ℝ) + θ := by positivity
+      have hmul := mul_le_mul_of_nonneg_right hP_le_k hbase_nn
+      linarith [hdv_gt, hdv_le, hmul, hreg]
+    by_cases hQ : Q.Nonempty
+    · have hPQ_disj : Disjoint P Q :=
+        Finset.disjoint_left.mpr fun j hj1 hj2 => by
+          have h1 := (Finset.mem_filter.mp (Finset.mem_inter.mp hj1).1).2
+          have h2 := (Finset.mem_filter.mp (Finset.mem_inter.mp hj2).1).2
+          rw [D.antisymm v j h1] at h2; exact Bool.false_ne_true h2
+      have hPQ_sub : P ∪ Q ⊆ J := Finset.union_subset Finset.inter_subset_right Finset.inter_subset_right
+      set R : Finset (Fin n) := J \ (P ∪ Q)
+      have hR_ge : k ≤ R.card := by
+        by_contra hR_lt
+        push Not at hR_lt
+        have hJR : J \ R = P ∪ Q := by
+          ext u
+          simp only [R, Finset.mem_sdiff]
+          constructor
+          · rintro ⟨huJ, hnot⟩
+            by_contra hnotPQ; exact hnot ⟨huJ, hnotPQ⟩
+          · intro huPQ; exact ⟨hPQ_sub huPQ, fun h => h.2 huPQ⟩
+        have hP_ssub : P ⊂ J \ R := by
+          rw [hJR]
+          refine Finset.ssubset_iff_subset_ne.mpr ⟨Finset.subset_union_left, ?_⟩
+          intro heq
+          obtain ⟨q, hq⟩ := hQ
+          have hqP : q ∈ P := heq ▸ Finset.mem_union_right P hq
+          exact Finset.disjoint_left.mp hPQ_disj hqP hq
+        have hP_ne : P.Nonempty := Finset.card_pos.mp (by omega)
+        obtain ⟨u, hu, w, hw, huw⟩ := hJ_ksc R Finset.sdiff_subset hR_lt P hP_ne hP_ssub
+        rw [hJR] at hw
+        have hwQ : w ∈ Q := by
+          rcases Finset.mem_union.mp (Finset.mem_sdiff.mp hw).1 with hP | hQ'
+          · exact absurd hP (Finset.mem_sdiff.mp hw).2
+          · exact hQ'
+        have hvu : D.adj v u = true := (Finset.mem_filter.mp (Finset.mem_inter.mp hu).1).2
+        have hwv : D.adj w v = true := (Finset.mem_filter.mp (Finset.mem_inter.mp hwQ).1).2
+        exact hfree ⟨v, u, w, hvu, huw, hwv⟩
+      have hcard_split : R.card + (P ∪ Q).card = J.card :=
+        Finset.card_sdiff_add_card_eq_card hPQ_sub
+      rw [Finset.card_union_of_disjoint hPQ_disj, hJ_card] at hcard_split
+      omega
+    · rw [Finset.not_nonempty_iff_eq_empty.mp hQ, Finset.card_empty]; exact Nat.zero_le k
+  -- Step 2: Sum `3 d_i + x_i` over the core `J` and double-count arcs.
+  have hJ_ne : J.Nonempty := Finset.card_pos.mp (by omega)
+  have hsum_gt : (m : ℝ) * (1 + ε) < ∑ i ∈ J, (3 * (∑ j ∈ D.outNbrs i, x j) + x i) := by
+    calc (m : ℝ) * (1 + ε)
+        = ∑ _i ∈ J, (1 + ε) := by rw [Finset.sum_const, hJ_card, nsmul_eq_mul]
+      _ < ∑ i ∈ J, (3 * (∑ j ∈ D.outNbrs i, x j) + x i) :=
+          Finset.sum_lt_sum_of_nonempty hJ_ne fun i _ => hall i
+  have hswap_count : ∀ T : Finset (Fin n),
+      ∑ i ∈ J, ∑ j ∈ D.outNbrs i ∩ T, x j =
+      ∑ j ∈ T, x j * ((D.inNbrs j ∩ J).card : ℝ) := fun T => by
+    have hL : ∑ i ∈ J, ∑ j ∈ D.outNbrs i ∩ T, x j =
+        ∑ i ∈ J, ∑ j ∈ T, if D.adj i j = true then x j else 0 :=
+      Finset.sum_congr rfl fun i _ => by
+        rw [← Finset.sum_filter]
+        congr 1; ext j
+        simp only [Finset.mem_inter, Finset.mem_filter, OrientedDigraph.outNbrs, Finset.mem_univ,
+          true_and, and_comm]
+    have hR : ∑ j ∈ T, x j * ((D.inNbrs j ∩ J).card : ℝ) =
+        ∑ j ∈ T, ∑ i ∈ J, if D.adj i j = true then x j else 0 :=
+      Finset.sum_congr rfl fun j _ => by
+        rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_comm]
+        have hEq : D.inNbrs j ∩ J = J.filter (fun i => D.adj i j = true) := by
+          ext i
+          simp only [Finset.mem_inter, Finset.mem_filter, OrientedDigraph.inNbrs, Finset.mem_univ,
+            true_and, and_comm]
+        rw [hEq]
+    rw [hL, Finset.sum_comm, ← hR]
+  have hcore_sum : ∑ i ∈ J, ∑ j ∈ D.outNbrs i, x j =
+      (∑ i ∈ J, ∑ j ∈ D.outNbrs i ∩ J, x j) + (∑ i ∈ J, ∑ j ∈ D.outNbrs i ∩ Jᶜ, x j) := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have hdisj : Disjoint (D.outNbrs i ∩ J) (D.outNbrs i ∩ Jᶜ) :=
+      Finset.disjoint_left.mpr fun j hj1 hj2 =>
+        (Finset.mem_compl.mp (Finset.mem_inter.mp hj2).2) (Finset.mem_inter.mp hj1).2
+    rw [← Finset.sum_union hdisj]
+    congr 1; ext j
+    simp only [Finset.mem_union, Finset.mem_inter, Finset.mem_compl]
+    tauto
+  have hJJ : ∑ i ∈ J, ∑ j ∈ D.outNbrs i ∩ J, x j = (k : ℝ) := by
+    rw [hswap_count J]
+    calc ∑ j ∈ J, x j * ((D.inNbrs j ∩ J).card : ℝ)
+        = ∑ j ∈ J, x j * (k : ℝ) := Finset.sum_congr rfl fun j hj => by rw [hJ_in j hj]
+      _ = (∑ j ∈ J, x j) * (k : ℝ) := (Finset.sum_mul _ _ _).symm
+      _ = (k : ℝ) := by rw [hJ_mass, one_mul]
+  have hJE : ∑ i ∈ J, ∑ j ∈ D.outNbrs i ∩ Jᶜ, x j ≤ (k : ℝ) * ε := by
+    rw [hswap_count Jᶜ]
+    calc ∑ v ∈ Jᶜ, x v * ((D.inNbrs v ∩ J).card : ℝ)
+        ≤ ∑ v ∈ Jᶜ, x v * (k : ℝ) := Finset.sum_le_sum fun v hv =>
+            mul_le_mul_of_nonneg_left (by exact_mod_cast hext_in v hv) (hx_nn v)
+      _ = (k : ℝ) * ε := by rw [← Finset.sum_mul, mul_comm]
+  have hsum_le : ∑ i ∈ J, (3 * (∑ j ∈ D.outNbrs i, x j) + x i) ≤
+      (m : ℝ) + 3 * (k : ℝ) * ε := by
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, hJ_mass, hcore_sum, hJJ]
+    have hm_eq : (m : ℝ) = 3 * (k : ℝ) + 1 := by exact_mod_cast rfl
+    linarith [hJE, hm_eq]
+  have hm_eq : (m : ℝ) = 3 * (k : ℝ) + 1 := by exact_mod_cast rfl
+  nlinarith [hsum_gt, hsum_le, hε_nn, hm_eq]
+
+/-! ### Part 5 — Transitive-Triple-Free Global KL / Entropy Closure (`astra_skew_oai` §9) -/
+
+/-- Seymour strict second out-neighborhood `S_i = {k ≠ i | ¬(i → k) ∧ ∃ j, i → j → k}`
+    (allowing `k → i` when directed triangles are present; equals `D.secondOutNbrs i`
+    whenever `¬D.hasDirectedTriangle`). -/
+def OrientedDigraph.strictSecondOutNbrs {n : ℕ} (D : OrientedDigraph n) (i : Fin n) :
+    Finset (Fin n) :=
+  Finset.univ.filter fun k =>
+    k ≠ i ∧ D.adj i k = false ∧ ∃ j : Fin n, D.adj i j = true ∧ D.adj j k = true
+
+lemma strictSecondOutNbrs_eq_secondOutNbrs {n : ℕ} (D : OrientedDigraph n)
+    (hfree : ¬D.hasDirectedTriangle) (i : Fin n) :
+    D.strictSecondOutNbrs i = D.secondOutNbrs i := by
+  ext k
+  simp only [OrientedDigraph.strictSecondOutNbrs, OrientedDigraph.secondOutNbrs,
+    OrientedDigraph.outNbrs, OrientedDigraph.inNbrs, Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor
+  · rintro ⟨hne, hno, j, hij, hjk⟩
+    refine ⟨hne, by simp [hno], ?_, j, hij, hjk⟩
+    intro hki; exact hfree ⟨i, j, k, hij, hjk, hki⟩
+  · rintro ⟨hne, hno, _, j, hij, hjk⟩
+    exact ⟨hne, Bool.eq_false_iff.mpr hno, j, hij, hjk⟩
+
+/-- Existence of a stationary probability distribution for any row-stochastic matrix
+    on a nonempty finite state space (compactness + Cesàro averages). -/
+lemma exists_stationary_dist_of_stochastic {n : ℕ} (hn : 0 < n)
+    (P : Fin n → Fin n → ℝ)
+    (hP_nn : ∀ i j : Fin n, 0 ≤ P i j)
+    (hP_row : ∀ i : Fin n, ∑ j : Fin n, P i j = 1) :
+    ∃ π : Fin n → ℝ, (∀ i : Fin n, 0 ≤ π i) ∧ (∑ i : Fin n, π i = 1) ∧
+      (∀ j : Fin n, ∑ i : Fin n, π i * P i j = π j) := by
+  let T : (Fin n → ℝ) → (Fin n → ℝ) := fun ν j => ∑ i : Fin n, ν i * P i j
+  let μ0 : Fin n → ℝ := Pi.single ⟨0, hn⟩ (1 : ℝ)
+  have hiter : ∀ k : ℕ, (∀ i : Fin n, 0 ≤ T^[k] μ0 i) ∧ ∑ i : Fin n, T^[k] μ0 i = 1 := by
+    intro k
+    induction k with
+    | zero =>
+        refine ⟨fun i => ?_, ?_⟩
+        · simp only [Function.iterate_zero, id_eq, μ0, Pi.single_apply]
+          split_ifs <;> norm_num
+        · simp [μ0]
+    | succ k ih =>
+        refine ⟨fun j => ?_, ?_⟩
+        · rw [Function.iterate_succ_apply']
+          exact Finset.sum_nonneg fun i _ => mul_nonneg (ih.1 i) (hP_nn i j)
+        · rw [Function.iterate_succ_apply']
+          dsimp only [T]
+          rw [Finset.sum_comm]
+          calc ∑ i : Fin n, ∑ j : Fin n, T^[k] μ0 i * P i j
+              = ∑ i : Fin n, T^[k] μ0 i * (∑ j : Fin n, P i j) :=
+                  Finset.sum_congr rfl fun i _ => (Finset.mul_sum _ _ _).symm
+            _ = ∑ i : Fin n, T^[k] μ0 i := by simp_rw [hP_row, mul_one]
+            _ = 1 := ih.2
+  let c : ℕ → Fin n → ℝ := fun N j => (∑ k ∈ Finset.range (N + 1), T^[k] μ0 j) / ((N + 1 : ℕ) : ℝ)
+  have hc_mem : ∀ N : ℕ, c N ∈ Set.pi Set.univ fun _ : Fin n => Set.Icc (0 : ℝ) 1 := by
+    intro N j _
+    have hpos : (0 : ℝ) < ((N + 1 : ℕ) : ℝ) := by positivity
+    constructor
+    · exact div_nonneg (Finset.sum_nonneg fun k _ => (hiter k).1 j) (le_of_lt hpos)
+    · rw [div_le_one hpos]
+      calc ∑ k ∈ Finset.range (N + 1), T^[k] μ0 j
+          ≤ ∑ k ∈ Finset.range (N + 1), (1 : ℝ) := Finset.sum_le_sum fun k _ => by
+              have hle : T^[k] μ0 j ≤ ∑ i : Fin n, T^[k] μ0 i :=
+                Finset.single_le_sum (fun i _ => (hiter k).1 i) (Finset.mem_univ j)
+              linarith [(hiter k).2]
+        _ = ((N + 1 : ℕ) : ℝ) := by simp
+  have hc_sum : ∀ N : ℕ, ∑ j : Fin n, c N j = 1 := fun N => by
+    dsimp only [c]
+    rw [← Finset.sum_div, Finset.sum_comm]
+    simp_rw [(hiter _).2]
+    simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
+    exact div_self (by positivity)
+  have hcomp : IsCompact (Set.pi Set.univ fun _ : Fin n => Set.Icc (0 : ℝ) 1) :=
+    isCompact_univ_pi fun _ => isCompact_Icc
+  obtain ⟨π, hπ_mem, φ, hφ_mono, hφ_lim⟩ := hcomp.tendsto_subseq hc_mem
+  have hπ_nn : ∀ i : Fin n, 0 ≤ π i := fun i => (hπ_mem i (Set.mem_univ i)).1
+  have hcoord : ∀ j : Fin n, Filter.Tendsto (fun m => c (φ m) j) Filter.atTop (nhds (π j)) :=
+    fun j => (tendsto_pi_nhds.mp hφ_lim) j
+  have hπ_sum : ∑ i : Fin n, π i = 1 := by
+    have h1 : Filter.Tendsto (fun m => ∑ i : Fin n, c (φ m) i) Filter.atTop (nhds (∑ i : Fin n, π i)) :=
+      tendsto_finsetSum Finset.univ fun i _ => hcoord i
+    have h2 : Filter.Tendsto (fun m => ∑ i : Fin n, c (φ m) i) Filter.atTop (nhds 1) := by
+      simp_rw [hc_sum]; exact tendsto_const_nhds
+    exact tendsto_nhds_unique h1 h2
+  have hstat : ∀ j : Fin n, ∑ i : Fin n, π i * P i j = π j := fun j => by
+    have hT_lim : Filter.Tendsto (fun m => T (c (φ m)) j - c (φ m) j) Filter.atTop
+        (nhds (T π j - π j)) :=
+      (tendsto_finsetSum Finset.univ fun i _ => (hcoord i).mul_const (P i j)).sub (hcoord j)
+    have hdiff_eq : ∀ N : ℕ, T (c N) j - c N j =
+        (T^[N + 1] μ0 j - μ0 j) / ((N + 1 : ℕ) : ℝ) := fun N => by
+      have hTc : T (c N) j =
+          (∑ k ∈ Finset.range (N + 1), T^[k + 1] μ0 j) / ((N + 1 : ℕ) : ℝ) := by
+        dsimp only [T, c]
+        calc ∑ i : Fin n, ((∑ k ∈ Finset.range (N + 1), T^[k] μ0 i) / ((N + 1 : ℕ) : ℝ)) * P i j
+            = (∑ i : Fin n, ∑ k ∈ Finset.range (N + 1), T^[k] μ0 i * P i j) / ((N + 1 : ℕ) : ℝ) := by
+                rw [Finset.sum_div]
+                exact Finset.sum_congr rfl fun i _ => by rw [div_mul_eq_mul_div, Finset.sum_mul]
+          _ = (∑ k ∈ Finset.range (N + 1), ∑ i : Fin n, T^[k] μ0 i * P i j) / ((N + 1 : ℕ) : ℝ) := by
+                rw [Finset.sum_comm]
+          _ = (∑ k ∈ Finset.range (N + 1), T^[k + 1] μ0 j) / ((N + 1 : ℕ) : ℝ) := by
+                congr 1; exact Finset.sum_congr rfl fun k _ => by
+                  rw [Function.iterate_succ_apply']
+      rw [hTc]
+      dsimp only [c]
+      rw [← sub_div, ← Finset.sum_sub_distrib, Finset.sum_range_sub (fun k => T^[k] μ0 j) (N + 1)]
+      rfl
+    have hzero_lim : Filter.Tendsto (fun m => T (c (φ m)) j - c (φ m) j) Filter.atTop (nhds 0) := by
+      have hbd : ∀ m : ℕ, |T (c (φ m)) j - c (φ m) j| ≤ 1 / ((φ m + 1 : ℕ) : ℝ) := fun m => by
+        rw [hdiff_eq (φ m), abs_div, abs_of_pos (by positivity : (0 : ℝ) < ((φ m + 1 : ℕ) : ℝ))]
+        refine div_le_div_of_nonneg_right ?_ (by positivity)
+        have h1_nn : 0 ≤ T^[φ m + 1] μ0 j := (hiter (φ m + 1)).1 j
+        have h1_le : T^[φ m + 1] μ0 j ≤ 1 := by
+          have := Finset.single_le_sum (fun i _ => (hiter (φ m + 1)).1 i) (Finset.mem_univ j)
+          linarith [(hiter (φ m + 1)).2]
+        have h0_nn : 0 ≤ μ0 j := (hiter 0).1 j
+        have h0_le : μ0 j ≤ 1 := by
+          have h := Finset.single_le_sum (fun i _ => (hiter 0).1 i) (Finset.mem_univ j)
+          rw [Function.iterate_zero, id_eq] at h
+          have hs := (hiter 0).2; rw [Function.iterate_zero, id_eq] at hs
+          linarith
+        rw [abs_le]; constructor <;> linarith
+      have hinv0 : Filter.Tendsto (fun m => 1 / ((φ m + 1 : ℕ) : ℝ)) Filter.atTop (nhds 0) := by
+        have hnat : Filter.Tendsto (fun m => ((φ m + 1 : ℕ) : ℝ)) Filter.atTop Filter.atTop := by
+          have h1 : Filter.Tendsto (fun m => (φ m : ℝ) + 1) Filter.atTop Filter.atTop :=
+            (tendsto_natCast_atTop_atTop.comp hφ_mono.tendsto_atTop).atTop_add tendsto_const_nhds
+          exact h1.congr fun m => by push_cast; rfl
+        exact tendsto_const_nhds.div_atTop hnat
+      exact squeeze_zero_norm hbd hinv0
+    have heq := tendsto_nhds_unique hT_lim hzero_lim
+    linarith
+  exact ⟨π, hπ_nn, hπ_sum, hstat⟩
+
+/-- On a strongly connected (`HasNoSinkCut`) oriented digraph, every stationary distribution
+    of a strictly-positive-on-arcs random walk is strictly positive everywhere. -/
+lemma stationary_dist_pos_of_noSinkCut {n : ℕ} (D : OrientedDigraph n)
+    (hSC : HasNoSinkCut D) (P : Fin n → Fin n → ℝ)
+    (hP_nn : ∀ i j : Fin n, 0 ≤ P i j)
+    (hP_pos : ∀ i j : Fin n, D.adj i j = true → 0 < P i j)
+    (π : Fin n → ℝ) (hπ_nn : ∀ i : Fin n, 0 ≤ π i) (hπ_sum : ∑ i : Fin n, π i = 1)
+    (hstat : ∀ j : Fin n, ∑ i : Fin n, π i * P i j = π j) :
+    ∀ i : Fin n, 0 < π i := by
+  let supp : Finset (Fin n) := Finset.univ.filter fun i => 0 < π i
+  have hsupp_ne : supp.Nonempty := by
+    by_contra hempty
+    rw [Finset.not_nonempty_iff_eq_empty] at hempty
+    have hall0 : ∀ i : Fin n, π i = 0 := fun i => by
+      by_contra hne
+      have hpos : 0 < π i := lt_of_le_of_ne (hπ_nn i) (Ne.symm hne)
+      have : i ∈ supp := Finset.mem_filter.mpr ⟨Finset.mem_univ i, hpos⟩
+      rw [hempty] at this; simp at this
+    simp_rw [hall0, Finset.sum_const_zero] at hπ_sum; norm_num at hπ_sum
+  have hsupp_full : supp.card = n := by
+    by_contra hne
+    have hlt : supp.card < n := lt_of_le_of_ne ((Finset.card_le_univ supp).trans (by simp)) hne
+    obtain ⟨u, hu, v, hv, huv⟩ := hSC supp hsupp_ne hlt
+    have hu_pos : 0 < π u := (Finset.mem_filter.mp hu).2
+    have hv_zero : π v = 0 := by
+      have hnot : ¬(0 < π v) := fun hp => hv (Finset.mem_filter.mpr ⟨Finset.mem_univ v, hp⟩)
+      exact le_antisymm (not_lt.mp hnot) (hπ_nn v)
+    have hge : π u * P u v ≤ ∑ i : Fin n, π i * P i v :=
+      Finset.single_le_sum (fun i _ => mul_nonneg (hπ_nn i) (hP_nn i v)) (Finset.mem_univ u)
+    rw [hstat v, hv_zero] at hge
+    linarith [mul_pos hu_pos (hP_pos u v huv)]
+  have huniv : supp = Finset.univ := Finset.eq_univ_of_card supp (by simpa using hsupp_full)
+  intro i
+  have hi : i ∈ supp := by rw [huniv]; exact Finset.mem_univ i
+  exact (Finset.mem_filter.mp hi).2
+
+/-- **KL Entropy Inequality (`astra_skew_oai` §9 Eq. (15), part 1):**
+    For any positive law `x`, positive out/in sums `d, l`, and positive stationary law `π`
+    of `P_{ij} = A_{ij} x_j / d_i`, we have `0 ≤ ∑_i π_i log(l_i / d_i)`. -/
+theorem kl_entropy_in_over_out_nonneg {n : ℕ} (D : OrientedDigraph n)
+    (x : Fin n → ℝ) (hx_pos : ∀ i : Fin n, 0 < x i)
+    (hd_pos : ∀ i : Fin n, 0 < ∑ j ∈ D.outNbrs i, x j)
+    (hl_pos : ∀ i : Fin n, 0 < ∑ j ∈ D.inNbrs i, x j)
+    (π : Fin n → ℝ) (hπ_pos : ∀ i : Fin n, 0 < π i)
+    (hstat : ∀ j : Fin n,
+      ∑ i ∈ D.inNbrs j, π i * (x j / ∑ k ∈ D.outNbrs i, x k) = π j) :
+    0 ≤ ∑ i : Fin n, π i * Real.log
+      ((∑ j ∈ D.inNbrs i, x j) / (∑ j ∈ D.outNbrs i, x j)) := by
+  let d (i : Fin n) : ℝ := ∑ j ∈ D.outNbrs i, x j
+  let l (i : Fin n) : ℝ := ∑ j ∈ D.inNbrs i, x j
+  let P (i j : Fin n) : ℝ := x j / d i
+  let R (j i : Fin n) : ℝ := π i * P i j / π j
+  let Q (j i : Fin n) : ℝ := x i / l j
+  have hsum_R : ∀ j : Fin n, ∑ i ∈ D.inNbrs j, R j i = 1 := fun j => by
+    dsimp only [R, P, d]
+    rw [← Finset.sum_div, hstat j, div_self (ne_of_gt (hπ_pos j))]
+  have hsum_Q : ∀ j : Fin n, ∑ i ∈ D.inNbrs j, Q j i = 1 := fun j => by
+    dsimp only [Q, l]
+    rw [← Finset.sum_div, div_self (ne_of_gt (hl_pos j))]
+  have hsum_P : ∀ i : Fin n, ∑ j ∈ D.outNbrs i, P i j = 1 := fun i => by
+    dsimp only [P, d]
+    rw [← Finset.sum_div, div_self (ne_of_gt (hd_pos i))]
+  have hD_nn : ∀ j : Fin n, 0 ≤ ∑ i ∈ D.inNbrs j, R j i * Real.log (R j i / Q j i) := fun j => by
+    have hpt : ∀ i ∈ D.inNbrs j, R j i - Q j i ≤ R j i * Real.log (R j i / Q j i) := fun i _ => by
+      have hR_pos : 0 < R j i := div_pos (mul_pos (hπ_pos i) (div_pos (hx_pos j) (hd_pos i))) (hπ_pos j)
+      have hQ_pos : 0 < Q j i := div_pos (hx_pos i) (hl_pos j)
+      have hlog := Real.log_le_sub_one_of_pos (div_pos hQ_pos hR_pos)
+      have hmul := mul_le_mul_of_nonneg_left hlog (le_of_lt hR_pos)
+      have hinv : Real.log (Q j i / R j i) = -Real.log (R j i / Q j i) := by
+        rw [← Real.log_inv, inv_div]
+      rw [hinv] at hmul
+      have hsimp : R j i * (Q j i / R j i - 1) = Q j i - R j i := by
+        field_simp [ne_of_gt hR_pos]
+      linarith
+    have hsum := Finset.sum_le_sum hpt
+    rw [Finset.sum_sub_distrib, hsum_R j, hsum_Q j, sub_self] at hsum
+    exact hsum
+  have htot_nn : 0 ≤ ∑ j : Fin n, π j * ∑ i ∈ D.inNbrs j, R j i * Real.log (R j i / Q j i) :=
+    Finset.sum_nonneg fun j _ => mul_nonneg (le_of_lt (hπ_pos j)) (hD_nn j)
+  have hswap : ∀ f : Fin n → Fin n → ℝ,
+      ∑ j : Fin n, ∑ i ∈ D.inNbrs j, f i j = ∑ i : Fin n, ∑ j ∈ D.outNbrs i, f i j := fun f => by
+    have h1 : ∑ j : Fin n, ∑ i ∈ D.inNbrs j, f i j =
+        ∑ j : Fin n, ∑ i : Fin n, if D.adj i j = true then f i j else 0 :=
+      Finset.sum_congr rfl fun j _ => by
+        rw [← Finset.sum_filter]; rfl
+    have h2 : ∑ i : Fin n, ∑ j ∈ D.outNbrs i, f i j =
+        ∑ i : Fin n, ∑ j : Fin n, if D.adj i j = true then f i j else 0 :=
+      Finset.sum_congr rfl fun i _ => by
+        rw [← Finset.sum_filter]; rfl
+    rw [h1, Finset.sum_comm, ← h2]
+  have htot_eq :
+      ∑ j : Fin n, π j * ∑ i ∈ D.inNbrs j, R j i * Real.log (R j i / Q j i) =
+      ∑ i : Fin n, π i * Real.log (l i / d i) := by
+    have hstep1 : ∑ j : Fin n, π j * ∑ i ∈ D.inNbrs j, R j i * Real.log (R j i / Q j i) =
+        ∑ j : Fin n, ∑ i ∈ D.inNbrs j, (π i * P i j) *
+          ((Real.log (π i / x i) - Real.log (d i)) + (Real.log (l j) - Real.log (π j / x j))) := by
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      have hπR : π j * R j i = π i * P i j := by
+        dsimp only [R]; field_simp [ne_of_gt (hπ_pos j)]
+      have hRQ_eq : R j i / Q j i = ((π i / x i) / d i) * (l j / (π j / x j)) := by
+        dsimp only [R, P, Q]
+        field_simp [ne_of_gt (hx_pos i), ne_of_gt (hx_pos j),
+          ne_of_gt (hπ_pos j), ne_of_gt (hd_pos i), ne_of_gt (hl_pos j)]
+      have hlog_eq : Real.log (R j i / Q j i) =
+          (Real.log (π i / x i) - Real.log (d i)) + (Real.log (l j) - Real.log (π j / x j)) := by
+        rw [hRQ_eq,
+          Real.log_mul (ne_of_gt (div_pos (div_pos (hπ_pos i) (hx_pos i)) (hd_pos i)))
+                       (ne_of_gt (div_pos (hl_pos j) (div_pos (hπ_pos j) (hx_pos j)))),
+          Real.log_div (ne_of_gt (div_pos (hπ_pos i) (hx_pos i))) (ne_of_gt (hd_pos i)),
+          Real.log_div (ne_of_gt (hl_pos j)) (ne_of_gt (div_pos (hπ_pos j) (hx_pos j)))]
+      rw [← mul_assoc, hπR, hlog_eq]
+    have hA : ∑ j : Fin n, ∑ i ∈ D.inNbrs j,
+        (π i * P i j) * (Real.log (π i / x i) - Real.log (d i)) =
+        ∑ i : Fin n, π i * (Real.log (π i / x i) - Real.log (d i)) := by
+      rw [hswap (fun i j => (π i * P i j) * (Real.log (π i / x i) - Real.log (d i)))]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [← Finset.sum_mul, ← Finset.mul_sum, hsum_P i, mul_one]
+    have hB : ∑ j : Fin n, ∑ i ∈ D.inNbrs j,
+        (π i * P i j) * (Real.log (l j) - Real.log (π j / x j)) =
+        ∑ j : Fin n, π j * (Real.log (l j) - Real.log (π j / x j)) := by
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [← Finset.sum_mul]
+      dsimp only [P, d]; rw [hstat j]
+    rw [hstep1]
+    simp_rw [mul_add, Finset.sum_add_distrib]
+    rw [hA, hB, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Real.log_div (ne_of_gt (hl_pos i)) (ne_of_gt (hd_pos i))]
+    ring
+  rw [htot_eq] at htot_nn
+  exact htot_nn
+
+/-- **Second-Neighborhood Entropy Inequality (`astra_skew_oai` §9 Eq. (15), part 2):**
+    For any transitive-triple-free oriented digraph `D`, positive law `x`, positive out-sums `d`,
+    and stationary law `π` of `P_{ij} = A_{ij} x_j / d_i`,
+    `0 ≤ ∑_i π_i log(s_i / d_i)` where `s_i = x(strictSecondOutNbrs i)`. -/
+theorem kl_entropy_second_over_out_nonneg {n : ℕ} (D : OrientedDigraph n)
+    (htf : ∀ a b c : Fin n, D.adj a b = true → D.adj b c = true → D.adj a c = false)
+    (x : Fin n → ℝ) (hx_pos : ∀ i : Fin n, 0 < x i)
+    (hd_pos : ∀ i : Fin n, 0 < ∑ j ∈ D.outNbrs i, x j)
+    (π : Fin n → ℝ) (hπ_nn : ∀ i : Fin n, 0 ≤ π i)
+    (hstat : ∀ j : Fin n,
+      ∑ i ∈ D.inNbrs j, π i * (x j / ∑ k ∈ D.outNbrs i, x k) = π j) :
+    0 ≤ ∑ i : Fin n, π i * Real.log
+      ((∑ j ∈ D.strictSecondOutNbrs i, x j) / (∑ j ∈ D.outNbrs i, x j)) := by
+  let d (i : Fin n) : ℝ := ∑ j ∈ D.outNbrs i, x j
+  let s (i : Fin n) : ℝ := ∑ j ∈ D.strictSecondOutNbrs i, x j
+  let P (i j : Fin n) : ℝ := x j / d i
+  have hsub : ∀ i j : Fin n, D.adj i j = true → D.outNbrs j ⊆ D.strictSecondOutNbrs i := by
+    intro i j hij k hk
+    have hjk : D.adj j k = true := (Finset.mem_filter.mp hk).2
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ k, ?_, htf i j k hij hjk, j, hij, hjk⟩
+    intro hki; rw [hki] at hjk; rw [D.antisymm i j hij] at hjk; cases hjk
+  have hd_le_s : ∀ i : Fin n, ∀ j ∈ D.outNbrs i, d j ≤ s i := fun i j hj =>
+    Finset.sum_le_sum_of_subset_of_nonneg (hsub i j (Finset.mem_filter.mp hj).2)
+      fun k _ _ => le_of_lt (hx_pos k)
+  have hs_pos : ∀ i : Fin n, 0 < s i := fun i => by
+    have hne : (D.outNbrs i).Nonempty := by
+      by_contra h
+      rw [Finset.not_nonempty_iff_eq_empty] at h
+      have := hd_pos i; rw [h, Finset.sum_empty] at this; linarith
+    obtain ⟨j, hj⟩ := hne
+    exact lt_of_lt_of_le (hd_pos j) (hd_le_s i j hj)
+  have hsum_P : ∀ i : Fin n, ∑ j ∈ D.outNbrs i, P i j = 1 := fun i => by
+    dsimp only [P, d]; rw [← Finset.sum_div, div_self (ne_of_gt (hd_pos i))]
+  have hswap : ∀ f : Fin n → Fin n → ℝ,
+      ∑ i : Fin n, ∑ j ∈ D.outNbrs i, f i j = ∑ j : Fin n, ∑ i ∈ D.inNbrs j, f i j := fun f => by
+    have h1 : ∑ i : Fin n, ∑ j ∈ D.outNbrs i, f i j =
+        ∑ i : Fin n, ∑ j : Fin n, if D.adj i j = true then f i j else 0 :=
+      Finset.sum_congr rfl fun i _ => by rw [← Finset.sum_filter]; rfl
+    have h2 : ∑ j : Fin n, ∑ i ∈ D.inNbrs j, f i j =
+        ∑ j : Fin n, ∑ i : Fin n, if D.adj i j = true then f i j else 0 :=
+      Finset.sum_congr rfl fun j _ => by rw [← Finset.sum_filter]; rfl
+    rw [h1, Finset.sum_comm, ← h2]
+  have hineq : ∑ i : Fin n, ∑ j ∈ D.outNbrs i, (π i * P i j) * Real.log (d j) ≤
+      ∑ i : Fin n, ∑ j ∈ D.outNbrs i, (π i * P i j) * Real.log (s i) :=
+    Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j hj =>
+      mul_le_mul_of_nonneg_left (Real.log_le_log (hd_pos j) (hd_le_s i j hj))
+        (mul_nonneg (hπ_nn i) (div_nonneg (le_of_lt (hx_pos j)) (le_of_lt (hd_pos i))))
+  have hlhs : ∑ i : Fin n, ∑ j ∈ D.outNbrs i, (π i * P i j) * Real.log (d j) =
+      ∑ j : Fin n, π j * Real.log (d j) := by
+    rw [hswap (fun i j => (π i * P i j) * Real.log (d j))]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [← Finset.sum_mul]; dsimp only [P, d]; rw [hstat j]
+  have hrhs : ∑ i : Fin n, ∑ j ∈ D.outNbrs i, (π i * P i j) * Real.log (s i) =
+      ∑ i : Fin n, π i * Real.log (s i) := by
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← Finset.sum_mul, ← Finset.mul_sum, hsum_P i, mul_one]
+  rw [hlhs, hrhs] at hineq
+  have heq : ∑ i : Fin n, π i * Real.log (s i / d i) =
+      (∑ i : Fin n, π i * Real.log (s i)) - (∑ i : Fin n, π i * Real.log (d i)) := by
+    rw [← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun i _ => by
+      rw [Real.log_div (ne_of_gt (hs_pos i)) (ne_of_gt (hd_pos i))]; ring
+  linarith [hineq, heq]
+
+/-- **KL Product Inequality Given a Positive Stationary Law (`astra_skew_oai` §9):**
+    For every real `t ≥ 0`, `∃ i, d_i ^ (1 + t) ≤ l_i ^ t * s_i`. -/
+theorem no_transitive_triple_kl_product_of_stat {n : ℕ} (D : OrientedDigraph n)
+    (htf : ∀ a b c : Fin n, D.adj a b = true → D.adj b c = true → D.adj a c = false)
+    (x : Fin n → ℝ) (hx_pos : ∀ i : Fin n, 0 < x i)
+    (hd_pos : ∀ i : Fin n, 0 < ∑ j ∈ D.outNbrs i, x j)
+    (hl_pos : ∀ i : Fin n, 0 < ∑ j ∈ D.inNbrs i, x j)
+    (π : Fin n → ℝ) (hπ_pos : ∀ i : Fin n, 0 < π i) (hπ_sum : ∑ i : Fin n, π i = 1)
+    (hstat : ∀ j : Fin n,
+      ∑ i ∈ D.inNbrs j, π i * (x j / ∑ k ∈ D.outNbrs i, x k) = π j)
+    (t : ℝ) (ht : 0 ≤ t) :
+    ∃ i : Fin n,
+      (∑ j ∈ D.outNbrs i, x j) ^ (1 + t) ≤
+        (∑ j ∈ D.inNbrs i, x j) ^ t * (∑ j ∈ D.strictSecondOutNbrs i, x j) := by
+  let d (i : Fin n) : ℝ := ∑ j ∈ D.outNbrs i, x j
+  let l (i : Fin n) : ℝ := ∑ j ∈ D.inNbrs i, x j
+  let s (i : Fin n) : ℝ := ∑ j ∈ D.strictSecondOutNbrs i, x j
+  have hkl1 := kl_entropy_in_over_out_nonneg D x hx_pos hd_pos hl_pos π hπ_pos hstat
+  have hkl2 := kl_entropy_second_over_out_nonneg D htf x hx_pos hd_pos π
+    (fun i => le_of_lt (hπ_pos i)) hstat
+  have hcomb : 0 ≤ ∑ i : Fin n, π i * (t * Real.log (l i / d i) + Real.log (s i / d i)) := by
+    have heq : ∑ i : Fin n, π i * (t * Real.log (l i / d i) + Real.log (s i / d i)) =
+        t * (∑ i : Fin n, π i * Real.log (l i / d i)) +
+        (∑ i : Fin n, π i * Real.log (s i / d i)) := by
+      rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    rw [heq]; nlinarith [hkl1, hkl2, ht]
+  have hs_pos : ∀ i : Fin n, 0 < s i := fun i => by
+    have hne : (D.outNbrs i).Nonempty := by
+      by_contra h; rw [Finset.not_nonempty_iff_eq_empty] at h
+      have := hd_pos i; rw [h, Finset.sum_empty] at this; linarith
+    obtain ⟨j, hj⟩ := hne
+    have hsub : D.outNbrs j ⊆ D.strictSecondOutNbrs i := fun k hk => by
+      have hij : D.adj i j = true := (Finset.mem_filter.mp hj).2
+      have hjk : D.adj j k = true := (Finset.mem_filter.mp hk).2
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ k, ?_, htf i j k hij hjk, j, hij, hjk⟩
+      intro hki; rw [hki] at hjk; rw [D.antisymm i j hij] at hjk; cases hjk
+    exact lt_of_lt_of_le (hd_pos j)
+      (Finset.sum_le_sum_of_subset_of_nonneg hsub fun k _ _ => le_of_lt (hx_pos k))
+  have hne_univ : (Finset.univ : Finset (Fin n)).Nonempty := by
+    by_contra h; rw [Finset.not_nonempty_iff_eq_empty] at h
+    rw [h, Finset.sum_empty] at hπ_sum; norm_num at hπ_sum
+  have hex : ∃ i : Fin n, 0 ≤ t * Real.log (l i / d i) + Real.log (s i / d i) := by
+    by_contra hall; push Not at hall
+    have hneg : ∑ i : Fin n, π i * (t * Real.log (l i / d i) + Real.log (s i / d i)) <
+        ∑ _i : Fin n, (0 : ℝ) :=
+      Finset.sum_lt_sum_of_nonempty hne_univ fun i _ => mul_neg_of_pos_of_neg (hπ_pos i) (hall i)
+    simp only [Finset.sum_const_zero] at hneg
+    linarith
+  obtain ⟨i, hi⟩ := hex
+  refine ⟨i, ?_⟩
+  have hl_log := Real.log_rpow (div_pos (hl_pos i) (hd_pos i)) t
+  have hsum_log : Real.log (((l i / d i) ^ t) * (s i / d i)) =
+      t * Real.log (l i / d i) + Real.log (s i / d i) := by
+    rw [Real.log_mul (ne_of_gt (Real.rpow_pos_of_pos (div_pos (hl_pos i) (hd_pos i)) t))
+                     (ne_of_gt (div_pos (hs_pos i) (hd_pos i))), hl_log]
+  have hge1 : 1 ≤ ((l i / d i) ^ t) * (s i / d i) := by
+    calc (1 : ℝ) = Real.exp 0 := Real.exp_zero.symm
+      _ ≤ Real.exp (t * Real.log (l i / d i) + Real.log (s i / d i)) := Real.exp_le_exp.mpr hi
+      _ = Real.exp (Real.log (((l i / d i) ^ t) * (s i / d i))) := by rw [hsum_log]
+      _ = ((l i / d i) ^ t) * (s i / d i) :=
+          Real.exp_log (mul_pos (Real.rpow_pos_of_pos (div_pos (hl_pos i) (hd_pos i)) t)
+            (div_pos (hs_pos i) (hd_pos i)))
+  have hrpow_div : (l i / d i) ^ t * (s i / d i) = (l i ^ t * s i) / d i ^ (1 + t) := by
+    rw [Real.div_rpow (le_of_lt (hl_pos i)) (le_of_lt (hd_pos i)),
+      Real.rpow_add (hd_pos i) 1 t, Real.rpow_one]
+    dsimp only [d, l]
+    field_simp [ne_of_gt (hd_pos i), ne_of_gt (Real.rpow_pos_of_pos (hd_pos i) t)]
+  rw [hrpow_div, one_le_div (Real.rpow_pos_of_pos (hd_pos i) (1 + t))] at hge1
+  exact hge1
+
+/-- **Unconditional Transitive-Triple-Free Weighted `Skew-OAI` Theorem (`astra_skew_oai` §9):**
+    For every transitive-triple-free oriented digraph `D` (directed triangles allowed!),
+    every probability law `x ∈ Δ_n`, and every real `t ≥ 0`, some vertex `i` in the support
+    of `x` satisfies `d_i ^ (1 + t) ≤ l_i ^ t * s_i` (with `s_i = x(strictSecondOutNbrs i)`),
+    and hence `(1 + t) d_i ≤ t l_i + s_i`. -/
+theorem no_transitive_triple_weighted_skew_oai {n : ℕ}
+    (D : OrientedDigraph n)
+    (htf : ∀ a b c : Fin n, D.adj a b = true → D.adj b c = true → D.adj a c = false)
+    (x : Fin n → ℝ) (hx_nn : ∀ i : Fin n, 0 ≤ x i) (hx_sum : ∑ i : Fin n, x i = 1)
+    (t : ℝ) (ht : 0 ≤ t) :
+    ∃ i : Fin n, 0 < x i ∧
+      (∑ j ∈ D.outNbrs i, x j) ^ (1 + t) ≤
+        (∑ j ∈ D.inNbrs i, x j) ^ t * (∑ j ∈ D.strictSecondOutNbrs i, x j) ∧
+      (1 + t) * (∑ j ∈ D.outNbrs i, x j) ≤
+        t * (∑ j ∈ D.inNbrs i, x j) + (∑ j ∈ D.strictSecondOutNbrs i, x j) := by
+  let supp : Finset (Fin n) := Finset.univ.filter fun i => 0 < x i
+  have hsupp_ne : supp.Nonempty := by
+    by_contra h; rw [Finset.not_nonempty_iff_eq_empty] at h
+    have hall0 : ∀ i : Fin n, x i = 0 := fun i => by
+      by_contra hne
+      have : i ∈ supp := Finset.mem_filter.mpr
+        ⟨Finset.mem_univ i, lt_of_le_of_ne (hx_nn i) (Ne.symm hne)⟩
+      rw [h] at this; simp at this
+    simp_rw [hall0, Finset.sum_const_zero] at hx_sum; norm_num at hx_sum
+  let IsClosedInSupp (S : Finset (Fin n)) : Prop :=
+    S ⊆ supp ∧ S.Nonempty ∧ ∀ u ∈ S, ∀ v ∈ supp, D.adj u v = true → v ∈ S
+  have hclosed_ex : ∃ k : ℕ, ∃ S : Finset (Fin n), IsClosedInSupp S ∧ S.card = k :=
+    ⟨supp.card, supp, ⟨Subset.rfl, hsupp_ne, fun _ _ _ hv _ => hv⟩, rfl⟩
+  let k0 := Nat.find hclosed_ex
+  obtain ⟨S, ⟨hS_sub, hS_ne, hS_closed⟩, hS_card⟩ := Nat.find_spec hclosed_ex
+  change S.card = k0 at hS_card
+  have hk0_pos : 0 < k0 := by rw [← hS_card]; exact Finset.card_pos.mpr hS_ne
+  by_cases h1 : k0 = 1
+  · rw [h1] at hS_card
+    obtain ⟨u, rfl⟩ := Finset.card_eq_one.mp hS_card
+    have hu_pos : 0 < x u := (Finset.mem_filter.mp (hS_sub (Finset.mem_singleton_self u))).2
+    have hdu_zero : ∑ j ∈ D.outNbrs u, x j = 0 :=
+      Finset.sum_eq_zero fun j hj => by
+        by_contra hne
+        have hj_supp : j ∈ supp := Finset.mem_filter.mpr
+          ⟨Finset.mem_univ j, lt_of_le_of_ne (hx_nn j) (Ne.symm hne)⟩
+        have hj_in : j ∈ ({u} : Finset (Fin n)) :=
+          hS_closed u (Finset.mem_singleton_self u) j hj_supp (Finset.mem_filter.mp hj).2
+        rw [Finset.mem_singleton.mp hj_in] at hj
+        have hself := (Finset.mem_filter.mp hj).2
+        rw [D.irrefl u] at hself; exact Bool.false_ne_true hself
+    refine ⟨u, hu_pos, ?_, ?_⟩
+    · rw [hdu_zero, Real.zero_rpow (by linarith : 1 + t ≠ 0)]
+      exact mul_nonneg (Real.rpow_nonneg (Finset.sum_nonneg fun j _ => hx_nn j) t)
+        (Finset.sum_nonneg fun j _ => hx_nn j)
+    · rw [hdu_zero, mul_zero]
+      exact add_nonneg (mul_nonneg ht (Finset.sum_nonneg fun j _ => hx_nn j))
+        (Finset.sum_nonneg fun j _ => hx_nn j)
+  · have hk0_ge2 : 2 ≤ k0 := by omega
+    let e : S ≃ Fin k0 := S.equivFin.trans (finCongr hS_card)
+    let DS : OrientedDigraph k0 :=
+      { adj := fun a b => D.adj (e.symm a).1 (e.symm b).1
+        irrefl := fun a => D.irrefl (e.symm a).1
+        antisymm := fun a b h => D.antisymm (e.symm a).1 (e.symm b).1 h }
+    have hDS_tf : ∀ a b c : Fin k0, DS.adj a b = true → DS.adj b c = true → DS.adj a c = false :=
+      fun a b c hab hbc => htf _ _ _ hab hbc
+    have hDS_sc : HasNoSinkCut DS := by
+      intro T hT_ne hT_lt
+      by_contra hno_out
+      push Not at hno_out
+      let S' : Finset (Fin n) := T.image fun a => (e.symm a).1
+      have hS'_card : S'.card = T.card := by
+        refine Finset.card_image_of_injective T fun a b hab => ?_
+        have hsub_eq : e.symm a = e.symm b := Subtype.ext hab
+        exact e.symm.injective hsub_eq
+      have hS'_closed : IsClosedInSupp S' := by
+        refine ⟨?_, hT_ne.image _, ?_⟩
+        · intro u hu
+          obtain ⟨a, _, rfl⟩ := Finset.mem_image.mp hu
+          exact hS_sub (e.symm a).2
+        · intro u hu v hv huv
+          obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hu
+          have hvS : v ∈ S := hS_closed (e.symm a).1 (e.symm a).2 v hv huv
+          let b : Fin k0 := e ⟨v, hvS⟩
+          have hb_eq : (e.symm b).1 = v := by simp [b]
+          by_cases hbT : b ∈ T
+          · exact Finset.mem_image.mpr ⟨b, hbT, hb_eq⟩
+          · have hf := hno_out a ha b hbT
+            dsimp only [DS] at hf
+            rw [hb_eq, huv] at hf; exact absurd hf (by decide)
+      exact Nat.find_min hclosed_ex (hS'_card ▸ hT_lt) ⟨S', hS'_closed, rfl⟩
+    let M : ℝ := ∑ u ∈ S, x u
+    have hM_pos : 0 < M := Finset.sum_pos (fun u hu => (Finset.mem_filter.mp (hS_sub hu)).2) hS_ne
+    let y : Fin k0 → ℝ := fun a => x (e.symm a).1 / M
+    have hy_pos : ∀ a : Fin k0, 0 < y a := fun a =>
+      div_pos (Finset.mem_filter.mp (hS_sub (e.symm a).2)).2 hM_pos
+    have hdy_pos : ∀ a : Fin k0, 0 < ∑ b ∈ DS.outNbrs a, y b := fun a => by
+      have hlt : ({a} : Finset (Fin k0)).card < k0 := by simp; omega
+      obtain ⟨u, hu, b, _, hub⟩ := hDS_sc {a} (Finset.singleton_nonempty a) hlt
+      rw [Finset.mem_singleton.mp hu] at hub
+      exact lt_of_lt_of_le (hy_pos b)
+        (Finset.single_le_sum (fun c _ => le_of_lt (hy_pos c))
+          (Finset.mem_filter.mpr ⟨Finset.mem_univ b, hub⟩))
+    have hly_pos : ∀ a : Fin k0, 0 < ∑ b ∈ DS.inNbrs a, y b := fun a => by
+      have hne_c : ({a}ᶜ : Finset (Fin k0)).Nonempty := by
+        rw [← Finset.card_pos, Finset.card_compl, Finset.card_singleton, Fintype.card_fin]; omega
+      have hlt_c : ({a}ᶜ : Finset (Fin k0)).card < k0 := by
+        rw [Finset.card_compl, Finset.card_singleton, Fintype.card_fin]; omega
+      obtain ⟨b, _, v, hv, hbv⟩ := hDS_sc {a}ᶜ hne_c hlt_c
+      have hva : v = a := by simpa using hv
+      rw [hva] at hbv
+      exact lt_of_lt_of_le (hy_pos b)
+        (Finset.single_le_sum (fun c _ => le_of_lt (hy_pos c))
+          (Finset.mem_filter.mpr ⟨Finset.mem_univ b, hbv⟩))
+    let P : Fin k0 → Fin k0 → ℝ := fun a b =>
+      if DS.adj a b = true then y b / (∑ c ∈ DS.outNbrs a, y c) else 0
+    have hP_nn : ∀ a b : Fin k0, 0 ≤ P a b := fun a b => by
+      dsimp only [P]; split_ifs
+      · exact div_nonneg (le_of_lt (hy_pos b)) (le_of_lt (hdy_pos a))
+      · norm_num
+    have hP_row : ∀ a : Fin k0, ∑ b : Fin k0, P a b = 1 := fun a => by
+      dsimp only [P]
+      rw [← Finset.sum_filter, ← Finset.sum_div]
+      exact div_self (ne_of_gt (hdy_pos a))
+    obtain ⟨π, hπ_nn, hπ_sum, hstat⟩ := exists_stationary_dist_of_stochastic hk0_pos P hP_nn hP_row
+    have hπ_pos : ∀ a : Fin k0, 0 < π a :=
+      stationary_dist_pos_of_noSinkCut DS hDS_sc P hP_nn
+        (fun a b hab => by dsimp only [P]; rw [ite_eq_left hab]; exact div_pos (hy_pos b) (hdy_pos a))
+        π hπ_nn hπ_sum hstat
+    have hstat' : ∀ b : Fin k0,
+        ∑ a ∈ DS.inNbrs b, π a * (y b / ∑ c ∈ DS.outNbrs a, y c) = π b := fun b => by
+      rw [← hstat b]
+      dsimp only [P]
+      simp_rw [mul_ite, mul_zero]
+      rw [← Finset.sum_filter]; rfl
+    obtain ⟨a, ha⟩ := no_transitive_triple_kl_product_of_stat DS hDS_tf y hy_pos hdy_pos hly_pos
+      π hπ_pos hπ_sum hstat' t ht
+    let u : Fin n := (e.symm a).1
+    have hu_pos : 0 < x u := (Finset.mem_filter.mp (hS_sub (e.symm a).2)).2
+    have hdy_eq : ∑ b ∈ DS.outNbrs a, y b = (∑ j ∈ D.outNbrs u, x j) / M := by
+      dsimp only [y]; rw [← Finset.sum_div]; congr 1
+      have h1 : ∑ b ∈ DS.outNbrs a, x (e.symm b).1 = ∑ j ∈ D.outNbrs u ∩ S, x j :=
+        Finset.sum_bij (fun b _ => (e.symm b).1)
+          (fun b hb => Finset.mem_inter.mpr
+            ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hb).2⟩, (e.symm b).2⟩)
+          (fun b₁ _ b₂ _ h => e.symm.injective (Subtype.ext h))
+          (fun j hj => ⟨e ⟨j, (Finset.mem_inter.mp hj).2⟩,
+            Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
+              show D.adj u (e.symm (e ⟨j, (Finset.mem_inter.mp hj).2⟩)).1 = true
+              simpa using (Finset.mem_filter.mp (Finset.mem_inter.mp hj).1).2⟩, by simp⟩)
+          (fun _ _ => rfl)
+      rw [h1]
+      refine Finset.sum_subset Finset.inter_subset_left fun j hj hnot => ?_
+      by_contra hne
+      have hj_supp : j ∈ supp := Finset.mem_filter.mpr
+        ⟨Finset.mem_univ j, lt_of_le_of_ne (hx_nn j) (Ne.symm hne)⟩
+      exact hnot (Finset.mem_inter.mpr ⟨hj, hS_closed u (e.symm a).2 j hj_supp (Finset.mem_filter.mp hj).2⟩)
+    have hly_le : ∑ b ∈ DS.inNbrs a, y b ≤ (∑ j ∈ D.inNbrs u, x j) / M := by
+      dsimp only [y]; rw [← Finset.sum_div]
+      refine div_le_div_of_nonneg_right ?_ (le_of_lt hM_pos)
+      have h1 : ∑ b ∈ DS.inNbrs a, x (e.symm b).1 = ∑ j ∈ D.inNbrs u ∩ S, x j :=
+        Finset.sum_bij (fun b _ => (e.symm b).1)
+          (fun b hb => Finset.mem_inter.mpr
+            ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hb).2⟩, (e.symm b).2⟩)
+          (fun b₁ _ b₂ _ h => e.symm.injective (Subtype.ext h))
+          (fun j hj => ⟨e ⟨j, (Finset.mem_inter.mp hj).2⟩,
+            Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
+              show D.adj (e.symm (e ⟨j, (Finset.mem_inter.mp hj).2⟩)).1 u = true
+              simpa using (Finset.mem_filter.mp (Finset.mem_inter.mp hj).1).2⟩, by simp⟩)
+          (fun _ _ => rfl)
+      rw [h1]
+      exact Finset.sum_le_sum_of_subset_of_nonneg Finset.inter_subset_left fun j _ _ => hx_nn j
+    have hsy_le : ∑ b ∈ DS.strictSecondOutNbrs a, y b ≤ (∑ j ∈ D.strictSecondOutNbrs u, x j) / M := by
+      dsimp only [y]; rw [← Finset.sum_div]
+      refine div_le_div_of_nonneg_right ?_ (le_of_lt hM_pos)
+      have h1 : ∑ b ∈ DS.strictSecondOutNbrs a, x (e.symm b).1 =
+          ∑ j ∈ (DS.strictSecondOutNbrs a).image (fun b => (e.symm b).1), x j :=
+        (Finset.sum_image fun b₁ _ b₂ _ h => e.symm.injective (Subtype.ext h)).symm
+      rw [h1]
+      refine Finset.sum_le_sum_of_subset_of_nonneg (fun j hj => ?_) fun j _ _ => hx_nn j
+      obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hj
+      obtain ⟨hne, hno, c, hac, hcb⟩ := (Finset.mem_filter.mp hb).2
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_, hno, (e.symm c).1, hac, hcb⟩
+      intro heq; exact hne (e.symm.injective (Subtype.ext heq))
+    have hprod_div : ((∑ j ∈ D.outNbrs u, x j) / M) ^ (1 + t) ≤
+        ((∑ j ∈ D.inNbrs u, x j) / M) ^ t * ((∑ j ∈ D.strictSecondOutNbrs u, x j) / M) := by
+      have h1 : (∑ b ∈ DS.outNbrs a, y b) ^ (1 + t) ≤
+          ((∑ j ∈ D.inNbrs u, x j) / M) ^ t * ((∑ j ∈ D.strictSecondOutNbrs u, x j) / M) :=
+        le_trans ha (mul_le_mul
+          (Real.rpow_le_rpow (Finset.sum_nonneg fun b _ => le_of_lt (hy_pos b)) hly_le ht)
+          hsy_le
+          (Finset.sum_nonneg fun b _ => le_of_lt (hy_pos b))
+          (Real.rpow_nonneg (div_nonneg (Finset.sum_nonneg fun j _ => hx_nn j) (le_of_lt hM_pos)) t))
+      rwa [hdy_eq] at h1
+    have hdu_pos : 0 < ∑ j ∈ D.outNbrs u, x j := by
+      have := hdy_pos a; rw [hdy_eq, div_pos_iff_of_pos_right hM_pos] at this; exact this
+    have hlu_pos : 0 < ∑ j ∈ D.inNbrs u, x j := by
+      have := lt_of_lt_of_le (hly_pos a) hly_le; rw [div_pos_iff_of_pos_right hM_pos] at this; exact this
+    have hsu_pos : 0 < ∑ j ∈ D.strictSecondOutNbrs u, x j := by
+      have hsy_pos : 0 < ∑ b ∈ DS.strictSecondOutNbrs a, y b := by
+        have hpos_rhs : 0 < (∑ b ∈ DS.outNbrs a, y b) ^ (1 + t) :=
+          Real.rpow_pos_of_pos (hdy_pos a) (1 + t)
+        have hlt_mul := lt_of_lt_of_le hpos_rhs ha
+        by_contra hle; push Not at hle
+        have h0 : ∑ b ∈ DS.strictSecondOutNbrs a, y b = 0 :=
+          le_antisymm hle (Finset.sum_nonneg fun b _ => le_of_lt (hy_pos b))
+        rw [h0, mul_zero] at hlt_mul; linarith
+      have := lt_of_lt_of_le hsy_pos hsy_le; rw [div_pos_iff_of_pos_right hM_pos] at this; exact this
+    have hgeom : (∑ j ∈ D.outNbrs u, x j) ^ (1 + t) ≤
+        (∑ j ∈ D.inNbrs u, x j) ^ t * (∑ j ∈ D.strictSecondOutNbrs u, x j) := by
+      have hMpow_pos : 0 < M ^ (1 + t) := Real.rpow_pos_of_pos hM_pos (1 + t)
+      rw [Real.div_rpow (le_of_lt hdu_pos) (le_of_lt hM_pos),
+        Real.div_rpow (le_of_lt hlu_pos) (le_of_lt hM_pos)] at hprod_div
+      have hmul := mul_le_mul_of_nonneg_right hprod_div (le_of_lt hMpow_pos)
+      rw [div_mul_cancel₀ _ (ne_of_gt hMpow_pos)] at hmul
+      have hrhs_simp : (∑ j ∈ D.inNbrs u, x j) ^ t / M ^ t *
+          ((∑ j ∈ D.strictSecondOutNbrs u, x j) / M) * M ^ (1 + t) =
+          (∑ j ∈ D.inNbrs u, x j) ^ t * (∑ j ∈ D.strictSecondOutNbrs u, x j) := by
+        rw [Real.rpow_add hM_pos 1 t, Real.rpow_one]
+        field_simp [ne_of_gt hM_pos, ne_of_gt (Real.rpow_pos_of_pos hM_pos t)]
+      rwa [hrhs_simp] at hmul
+    -- Weighted AM-GM via `log(z) ≤ z - 1`
+    have harith : (1 + t) * (∑ j ∈ D.outNbrs u, x j) ≤
+        t * (∑ j ∈ D.inNbrs u, x j) + (∑ j ∈ D.strictSecondOutNbrs u, x j) := by
+      set du := ∑ j ∈ D.outNbrs u, x j
+      set lu := ∑ j ∈ D.inNbrs u, x j
+      set su := ∑ j ∈ D.strictSecondOutNbrs u, x j
+      have h1 : Real.log (lu / du) ≤ lu / du - 1 := Real.log_le_sub_one_of_pos (div_pos hlu_pos hdu_pos)
+      have h2 : Real.log (su / du) ≤ su / du - 1 := Real.log_le_sub_one_of_pos (div_pos hsu_pos hdu_pos)
+      have hlog_ge : 0 ≤ t * Real.log (lu / du) + Real.log (su / du) := by
+        have hratio : 1 ≤ (lu / du) ^ t * (su / du) := by
+          rw [Real.div_rpow (le_of_lt hlu_pos) (le_of_lt hdu_pos)]
+          have hEq : lu ^ t / du ^ t * (su / du) = (lu ^ t * su) / du ^ (1 + t) := by
+            rw [Real.rpow_add hdu_pos 1 t, Real.rpow_one]
+            field_simp [ne_of_gt hdu_pos, ne_of_gt (Real.rpow_pos_of_pos hdu_pos t)]
+          rw [hEq, one_le_div (Real.rpow_pos_of_pos hdu_pos (1 + t))]; exact hgeom
+        have hlog := Real.log_le_log one_pos hratio
+        rw [Real.log_one,
+          Real.log_mul (ne_of_gt (Real.rpow_pos_of_pos (div_pos hlu_pos hdu_pos) t))
+                       (ne_of_gt (div_pos hsu_pos hdu_pos)),
+          Real.log_rpow (div_pos hlu_pos hdu_pos) t] at hlog
+        exact hlog
+      have hbound : 0 ≤ t * (lu / du - 1) + (su / du - 1) := by nlinarith [hlog_ge, h1, h2, ht]
+      have hmul := mul_le_mul_of_nonneg_right hbound (le_of_lt hdu_pos)
+      have hsimp : (t * (lu / du - 1) + (su / du - 1)) * du = t * lu + su - (1 + t) * du := by
+        field_simp [ne_of_gt hdu_pos]; ring
+      linarith [hmul, hsimp]
+    exact ⟨u, hu_pos, hgeom, harith⟩
+
+/-- **Weighted `CH(3)` Closed Unconditionally on Transitive-Triple-Free Digraphs (`astra_skew_oai` §9):**
+    Every triangle-free, transitive-triple-free oriented digraph `D` and every `x ∈ Δ_n`
+    admits a vertex `i` with `x_i > 0` and `x_i + 3 x(O_i) ≤ 1`. -/
+theorem no_transitive_triple_TF_weighted_CH3 {n : ℕ}
+    (D : OrientedDigraph n) (hfree : ¬D.hasDirectedTriangle)
+    (htf : ∀ a b c : Fin n, D.adj a b = true → D.adj b c = true → D.adj a c = false)
+    (x : Fin n → ℝ) (hx_nn : ∀ i : Fin n, 0 ≤ x i) (hx_sum : ∑ i : Fin n, x i = 1) :
+    ∃ i : Fin n, 0 < x i ∧ x i + 3 * (∑ j ∈ D.outNbrs i, x j) ≤ 1 := by
+  obtain ⟨i, hi_pos, _, harith⟩ := no_transitive_triple_weighted_skew_oai D htf x hx_nn hx_sum 1 zero_le_one
+  have hSeq := strictSecondOutNbrs_eq_secondOutNbrs D hfree i
+  rw [hSeq] at harith
+  have hs_le_g : ∑ j ∈ D.secondOutNbrs i, x j ≤ ∑ j ∈ D.gapNbrs i, x j :=
+    Finset.sum_le_sum_of_subset_of_nonneg
+      (fun k hk => by
+        simp only [OrientedDigraph.secondOutNbrs, OrientedDigraph.outNbrs, OrientedDigraph.inNbrs,
+          Finset.mem_filter, Finset.mem_univ, true_and] at hk
+        simp only [OrientedDigraph.gapNbrs, Finset.mem_filter, Finset.mem_univ, true_and]
+        exact ⟨hk.1, Bool.eq_false_iff.mpr hk.2.1, Bool.eq_false_iff.mpr hk.2.2.1⟩)
+      fun j _ _ => hx_nn j
+  have hpart := gapNbrs_partition_sum D x i
+  exact ⟨i, hi_pos, by linarith [harith, hs_le_g, hpart, hx_sum]⟩
+
+/-! ==========================================================================
     §6. Live Unclosed CH Closure Goals (`done` — ZERO `sorry`!)
     Everything in §§1–5 above is 100% proved with ZERO `sorry`, ZERO warnings,
     and axioms strictly within `[propext, Classical.choice, Quot.sound]`.
@@ -13980,13 +15329,15 @@ theorem LiteralCH3_via_SharpCubicWall : LiteralCH3 := by
   have hPhiUSC := phiUSC_eq_two_T3_sub_sq_of_rowEqualized hSK hHalf heq
   done
 
-/-- **LIVE OPEN GOAL 2 (CH(3) via a Saturated-Prime-Minimal Weighted Equalizer CE — §5.7):**
+/-- **LIVE OPEN GOAL 2 (CH(3) via a Saturated-Prime-Minimal Weighted Equalizer CE — §5.7–5.8):**
     Fails at `done` with a vertex-minimal, arc-saturated (`IsSaturatedTF`), prime (`IsPrimeDigraph`),
     sink-cut-free (`HasNoSinkCut`) weighted triangle-free CE `p > 0`, `∑ p < 1`,
     plus the unconditionally proved second-out-neighborhood lower bound
     `1 ≤ p(O_i) + 3 p(O_i^{(2)})`, total-mass floor `8 / 9 < ∑ p`, the
     direct `OAI`-powered weighted triangle-free row bound `∃ i, p_i + 2 p(O_i) + p(I_i) ≤ ∑ p`,
-    and strict weighted irregularity `hStrictIrreg` (`∃ i, p(I_i) < p(O_i)` and `∃ j, p(O_j) < p(I_j)`). -/
+    strict weighted irregularity `hStrictIrreg` (`∃ i, p(I_i) < p(O_i)` and `∃ j, p(O_j) < p(I_j)`),
+    saturation set equality `hSatEq` (`S_i = G_i`), and strict gap-product failure
+    `hGapProdStrict` (`∀ i, l_i g_i < d_i² ∧ 4(d_i² - l_i g_i) = K_i(2 d_i + l_i + g_i) + (l_i - g_i)² > 0`). -/
 theorem LiteralCH3_via_MinimalWeightedCE : LiteralCH3 := by
   refine no_saturated_prime_minimal_CH3_CE_implies_literal_CH3 ?_
   intro n D p ⟨hMin, hSat, hPrime, hNoSinkCut⟩
@@ -14004,6 +15355,8 @@ theorem LiteralCH3_via_MinimalWeightedCE : LiteralCH3 := by
     have hpne := ne_of_gt hP_pos
     field_simp [hpne] at hmul; linarith
   have hStrictIrreg := minimal_weighted_CE_strict_irregularity hMin
+  have hSatEq := fun i => isSaturatedTF_secondOutNbrs_eq_gapNbrs hMin.1.2.1 hSat i
+  have hGapProdStrict := saturated_prime_minimal_CE_strict_gap_product hMin hSat
   done
 
 /-- **LIVE OPEN GOAL 3 (All-`q` CH via the Fredholm–Binomial Series):**

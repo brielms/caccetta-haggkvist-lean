@@ -1,0 +1,183 @@
+{
+  "results": [
+    {
+      "mode": "outreg",
+      "n": 6,
+      "N_H": 6583,
+      "c_lo_feas": 0.341887,
+      "c_hi_infeas": 0.341897,
+      "history": [
+        {
+          "iter": 1,
+          "c": 0.338767,
+          "feas": true,
+          "status": "optimal",
+          "sec": 23.8,
+          "res": 1.4164955433877572e-06
+        },
+        {
+          "iter": 2,
+          "c": 0.341483,
+          "feas": true,
+          "status": "optimal",
+          "sec": 52.2,
+          "res": 7.214973242923849e-07
+        },
+        {
+          "iter": 3,
+          "c": 0.342842,
+          "feas": false,
+          "status": "infeasible",
+          "sec": 123.8,
+          "res": null
+        },
+        {
+          "iter": 4,
+          "c": 0.342163,
+          "feas": false,
+          "status": "infeasible",
+          "sec": 152.8,
+          "res": null
+        },
+        {
+          "iter": 5,
+          "c": 0.341823,
+          "feas": true,
+          "status": "optimal",
+          "sec": 52.2,
+          "res": 1.1773710986748639e-06
+        },
+        {
+          "iter": 6,
+          "c": 0.341993,
+          "feas": false,
+          "status": "infeasible",
+          "sec": 164.0,
+          "res": null
+        },
+        {
+          "iter": 7,
+          "c": 0.341908,
+          "feas": false,
+          "status": "infeasible",
+          "sec": 175.6,
+          "res": null
+        },
+        {
+          "iter": 8,
+          "c": 0.341865,
+          "feas": true,
+          "status": "optimal",
+          "sec": 52.2,
+          "res": 1.2138367639925022e-06
+        },
+        {
+          "iter": 9,
+          "c": 0.341887,
+          "feas": true,
+          "status": "optimal",
+          "sec": 52.5,
+          "res": 1.2499009722453833e-06
+        },
+        {
+          "iter": 10,
+          "c": 0.341897,
+          "feas": false,
+          "status": "infeasible",
+          "sec": 178.1,
+          "res": null
+        }
+      ]
+    },
+    {
+      "mode": "eulerian",
+      "n": 6,
+      "N_H": 6583,
+      "c_lo_feas": 0.341345,
+      "c_hi_infeas": 0.341354,
+      "history": [
+        {
+          "iter": 1,
+          "c": 0.337917,
+          "feas": true,
+          "status": "optimal",
+          "sec": 14.3,
+          "res": 1.5996746198119118e-06
+        },
+        {
+          "iter": 2,
+          "c": 0.340208,
+          "feas": true,
+          "status": "optimal",
+          "sec": 14.2,
+          "res": 2.7431767935996695e-06
+        },
+        {
+          "iter": 3,
+          "c": 0.341354,
+          "feas": false,
+          "status": "infeasible",
+          "sec": 89.9,
+          "res": null
+        },
+        {
+          "iter": 4,
+          "c": 0.340781,
+          "feas": true,
+          "status": "optimal",
+          "sec": 14.3,
+          "res": 3.320586128621549e-06
+        },
+        {
+          "iter": 5,
+          "c": 0.341068,
+          "feas": true,
+          "status": "optimal",
+          "sec": 14.2,
+          "res": 3.4594045871397554e-06
+        },
+        {
+          "iter": 6,
+          "c": 0.341211,
+          "feas": true,
+          "status": "optimal",
+          "sec": 14.3,
+          "res": 3.524044388676725e-06
+        },
+        {
+          "iter": 7,
+          "c": 0.341283,
+          "feas": true,
+          "status": "optimal",
+          "sec": 14.2,
+          "res": 3.5547943899201477e-06
+        },
+        {
+          "iter": 8,
+          "c": 0.341318,
+          "feas": true,
+          "status": "optimal",
+          "sec": 14.2,
+          "res": 3.555295633375785e-06
+        },
+        {
+          "iter": 9,
+          "c": 0.341336,
+          "feas": true,
+          "status": "optimal",
+          "sec": 14.6,
+          "res": 3.5549212537892843e-06
+        },
+        {
+          "iter": 10,
+          "c": 0.341345,
+          "feas": true,
+          "status": "optimal",
+          "sec": 14.9,
+          "res": 3.5576997409004428e-06
+        }
+      ]
+    }
+  ],
+  "elapsed_sec": 1429.8
+}

@@ -1,0 +1,14 @@
+==============================================================================
+ATTACK 1 PHASE 2B — n = 6 PSEUDO-DIGRAPHON AUTOPSY & TT-FREE DIAGNOSTIC
+==============================================================================
+  Loaded cached n=6 tables (N_H=6583) in 0.0s.
+  Computed exact n=6 subgraph moment vectors in 1.8s.
+
+--- 1. OPTIMAL n=6 PSEUDO-DIGRAPHON MOMENT AUTOPSY ---
+  Solved n6_outreg_opt @ c=0.341887: ok=True (optimal, 51.3s)
+  [n6_outreg_opt] c=0.341755 | TT=0.057079 | C4=0.009393 | C5=0.006933 | Var(l)=0.000154 | E[lg-d^2]=-0.008798 | I3=0.008950 | supp=301
+  Solved n6_eulerian_opt @ c=0.341345: ok=True (optimal, 14.2s)
+  [n6_eulerian_opt] c=0.341079 | TT=0.053134 | C4=0.012668 | C5=0.007005 | Var(l)=0.000105 | E[lg-d^2]=-0.008063 | I3=0.030935 | supp=318
+  Solved n6_razborov_opt @ c=0.341900: ok=False (infeasible, 240.4s)
+
+--- 2. EXTREMAL MOMENT RANGES AT n=6 outreg (c = 0.34180) ---

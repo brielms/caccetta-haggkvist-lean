@@ -1,0 +1,104 @@
+{
+  "results": [
+    {
+      "mode": "razborov",
+      "n": 4,
+      "n_colors": 1,
+      "N_H": 32,
+      "num_blocks": 3,
+      "max_block_nf": 9,
+      "c_lo_feas": 0.358671,
+      "c_hi_infeas": 0.358682,
+      "best_phi_nonzero": 21
+    },
+    {
+      "mode": "outreg",
+      "n": 4,
+      "n_colors": 1,
+      "N_H": 32,
+      "num_blocks": 3,
+      "max_block_nf": 9,
+      "c_lo_feas": 0.358671,
+      "c_hi_infeas": 0.358682,
+      "best_phi_nonzero": 22
+    },
+    {
+      "mode": "bilat_xp",
+      "n": 3,
+      "n_colors": 2,
+      "N_H": 40,
+      "num_blocks": 2,
+      "max_block_nf": 6,
+      "c_lo_feas": 0.399994,
+      "c_hi_infeas": 0.400005,
+      "best_phi_nonzero": 34
+    },
+    {
+      "mode": "oai_xy",
+      "n": 3,
+      "n_colors": 2,
+      "N_H": 40,
+      "num_blocks": 2,
+      "max_block_nf": 6,
+      "c_lo_feas": 0.399994,
+      "c_hi_infeas": 0.400005,
+      "best_phi_nonzero": 37
+    },
+    {
+      "mode": "3color_xpy",
+      "n": 3,
+      "n_colors": 3,
+      "N_H": 127,
+      "num_blocks": 3,
+      "max_block_nf": 9,
+      "c_lo_feas": 0.400015,
+      "c_hi_infeas": 0.400026,
+      "best_phi_nonzero": 120
+    },
+    {
+      "mode": "bilat_xp",
+      "n": 4,
+      "n_colors": 2,
+      "N_H": 426,
+      "num_blocks": 8,
+      "max_block_nf": 18,
+      "c_lo_feas": 0.358713,
+      "c_hi_infeas": 0.358724,
+      "best_phi_nonzero": 385
+    },
+    {
+      "mode": "oai_xy",
+      "n": 4,
+      "n_colors": 2,
+      "N_H": 426,
+      "num_blocks": 8,
+      "max_block_nf": 18,
+      "c_lo_feas": 0.358745,
+      "c_hi_infeas": 0.358756,
+      "best_phi_nonzero": 406
+    },
+    {
+      "mode": "razborov",
+      "n": 5,
+      "n_colors": 1,
+      "N_H": 317,
+      "num_blocks": 7,
+      "max_block_nf": 27,
+      "c_lo_feas": 0.344389,
+      "c_hi_infeas": 0.344399,
+      "best_phi_nonzero": 181
+    },
+    {
+      "mode": "outreg",
+      "n": 5,
+      "n_colors": 1,
+      "N_H": 317,
+      "num_blocks": 7,
+      "max_block_nf": 27,
+      "c_lo_feas": 0.344103,
+      "c_hi_infeas": 0.344114,
+      "best_phi_nonzero": 192
+    }
+  ],
+  "elapsed": 216.4
+}
