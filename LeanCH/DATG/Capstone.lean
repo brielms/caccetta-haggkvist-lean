@@ -15,9 +15,12 @@
   10. `LeanCH.DATG.MEQC2AndLinialShoshani` — §5.16 Wave 10 `EQC(2) ⇔ M-EQC2`, Linial–Shoshani poset cut, `5`-regular `CH(4)`, `E_{1/2}`
   11. `LeanCH.DATG.SkewPencilAndDeletion` — §5.16 Wave 10 2D pencil `M(c,s)`, `C_DD` Fisher strip, arbitrary arc deletion (`c ≥ 1`)
   12. `LeanCH.DATG.MultiRootBounds` — §5.16 Wave 10 `MR-1`–`MR-6` multi-root bounds, Jacobsthal floors, `d ≤ 9` `CH(4)`
+  13. `LeanCH.DATG.ClosureReductions` — §5.17 pure-`CH` closure bridges (`E_1`, signed bisection cut, single-vertex `M(c)1=2e_r`, Sylvester Jacobian, `C_DD`/tournament `M-EQC2`)
+  14. `LeanCH.DATG.AllQComplementaryGames` — §5.17 all-`q` `Gbar_q`, `M_comp^(q,r)`, `(q-1)^2` clipping, Kneser Abelian Cayley, dyadic-sum VT, `Δ⁺≤2`, `lexSub`
+  15. `LeanCH.DATG.AllQPowerBall` — §5.17 all-`k` `PB(k)` blowup equivalence, DD row elimination, 2-regular pointwise ball growth & weighted `CH(k)`/`CH(k+1)`, `k`-unambiguous, `N+`
 
   See `LeanCH/DATG/CATALOG.md` for the full module index, import DAG, and theorem map.
-  Running `lean` on this file intentionally fails EXACTLY at the seven `done` open-goal lines in §6
+  Running `lean` on this file intentionally fails EXACTLY at the twelve `done` open-goal lines in §6
   (0 warnings, 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `maxHeartbeats` bumps).
 -/
 import LeanCH.DATG.Core
@@ -32,6 +35,9 @@ import LeanCH.DATG.AutoReversalL02
 import LeanCH.DATG.MEQC2AndLinialShoshani
 import LeanCH.DATG.SkewPencilAndDeletion
 import LeanCH.DATG.MultiRootBounds
+import LeanCH.DATG.ClosureReductions
+import LeanCH.DATG.AllQComplementaryGames
+import LeanCH.DATG.AllQPowerBall
 
 open scoped BigOperators
 open Finset
@@ -45,7 +51,7 @@ namespace DATG.Capstone
     Everything in §§1–5 above is 100% proved with ZERO `sorry`, ZERO warnings,
     and axioms strictly within `[propext, Classical.choice, Quot.sound]`.
     Running `lake env lean LeanCH/DATG/Capstone.lean` intentionally fails
-    EXACTLY at the seven `done` lines below, printing the live open hypothesis
+    EXACTLY at the twelve `done` lines below, printing the live open hypothesis
     set needed to close CH(3), Weighted-Eulerian CH(4), and all-`q` CH!
     ========================================================================== -/
 
@@ -247,5 +253,86 @@ theorem WeightedEulerianCH4_and_CH3_QFree4_via_Ehalf :
   intro m hm E hEfree x hx_nn hx_sum
   have hbound := qfree4_two_eHalf_ge E hEfree
   done
+
+/-- **LIVE OPEN GOAL 8 (Weighted-Eulerian & Regular `CH(4)` via Injective Sylvester Jacobian — §5.17, `Astra v11 Thm B`):**
+    Fails at `done` with an unweighted Eulerian `QFree(4)` oriented digraph `E` and target:
+    existence of a field `𝔽` and matrices `X, Y` supported on `E ∪ diag` such that the Sylvester
+    map `(P, Q) ↦ P * Y + X * Q` on arc-supported matrices `P, Q` is injective.
+    Closing this proves unconditional all-`n` Weighted-Eulerian and Regular `CH(4)`. -/
+theorem WeightedEulerianCH4_via_SylvesterJacobian
+    {n : ℕ} (hn : 0 < n) (D : OrientedDigraph n) (hfree : ¬D.hasDirectedCycleLe 4)
+    (x : Fin n → ℝ) (hx_nn : ∀ i : Fin n, 0 ≤ x i) (hx_sum : ∑ i, x i = 1)
+    (heul : ∀ i : Fin n, ∑ j ∈ D.outNbrs i, x j = ∑ j ∈ D.inNbrs i, x j) :
+    ((∑ i : Fin n, (x i) ^ 2) +
+      4 * (∑ i : Fin n, ∑ j : Fin n, x i * D.adjMat i j * x j) ≤ 1) ∧
+    (∃ i : Fin n, 0 < x i ∧ x i + 4 * (∑ j ∈ D.outNbrs i, x j) ≤ 1) := by
+  refine sylvester_jacobian_injective_on_qfree4_implies_weightedEulerianCH4 ?_ hn D hfree x hx_nn hx_sum heul
+  intro m E hEfree hEeul
+  done
+
+/-- **LIVE OPEN GOAL 9 (Unrestricted All-`q` `LiteralAllQCH q` via `Gbar_q` & `(q - 1)^2` Clipping — §5.17, `AG-2a`):**
+    Fails at `done` with a `QFree(q)` oriented digraph `D` (`q ≥ 3`) and a strictly primal
+    probability vector `w ∈ Δ_n` (`∀ i, 0 < (Gbar_q *ᵥ w)_i`), targeting the `(q - 1)^2`
+    clipping inequality `∑ w_i r_i^+ ≤ (q - 1)^2 ∑ w_i r_i^-`.
+    The minimax dual (`exists_dual_or_strict_primal`) and clipping bridge
+    (`clipping_sq_implies_compBall_nonpos_of_ge2`) are wired right inside! -/
+theorem LiteralAllQCH_via_GBar (q : ℕ) (hq : 3 ≤ q) : LiteralAllQCH q := by
+  refine gBar_le_zero_implies_literalAllQCH fun n hn D hfree => ?_
+  rcases exists_dual_or_strict_primal hn (gBarMat D q) with hdual | ⟨w, hw_nn, hw_sum, hw_pos⟩
+  · exact hdual
+  · exfalso
+    suffices hclip : ∑ i : Fin n, w i * max ((compBallMat D q (q / 2)).mulVec w i) 0 ≤
+        ((q : ℝ) - 1) ^ 2 * ∑ i : Fin n, w i * max (-(compBallMat D q (q / 2)).mulVec w i) 0 by
+      obtain ⟨y, hy_nn, hy_sum, hle⟩ :=
+        clipping_sq_implies_compBall_nonpos_of_ge2 (by omega) D w hw_nn hw_sum hclip
+      have hpos : 0 < dotProduct y ((gBarMat D q).mulVec w) := by
+        obtain ⟨i0, hi0⟩ : ∃ i0, 0 < y i0 := by
+          by_contra h0; push Not at h0
+          have : ∑ i, y i = 0 := Finset.sum_eq_zero fun i _ => le_antisymm (h0 i) (hy_nn i)
+          linarith
+        exact Finset.sum_pos' (fun i _ => mul_nonneg (hy_nn i) (hw_pos i).le)
+          ⟨i0, Finset.mem_univ _, mul_pos hi0 (hw_pos i0)⟩
+      change dotProduct y ((gBarMat D q).mulVec w) ≤ 0 at hle
+      linarith
+    done
+
+/-- **LIVE OPEN GOAL 10 (Unrestricted `LiteralAllQCH k ∧ LiteralAllQCH (k + 1)` via Unweighted `PB(k)` — §5.17, `Thm 4A`):**
+    Fails at `done` with an unweighted `QFree(k)` oriented digraph `E` (`k ≥ 2`) and pure
+    combinatorial target `∃ v : Fin m, k * (E.outNbrs v).card ≤ (E.kInBall k v).card`.
+    Closing this proves unrestricted `LiteralAllQCH k` AND `LiteralAllQCH (k + 1)` simultaneously! -/
+theorem LiteralAllQCH_via_UnweightedPBK (k : ℕ) (_hk : 2 ≤ k) :
+    LiteralAllQCH k ∧ LiteralAllQCH (k + 1) := by
+  refine unweighted_pbK_implies_literalAllQCH_k_and_succ ?_
+  intro m hm E hEfree
+  done
+
+/-- **LIVE OPEN GOAL 11 (Unrestricted `LiteralCH3` via Unweighted Single-Vertex Balance `M(3/2) 1 = 2 e_r` — §5.17, `Shot #2 §4`):**
+    Fails at `done` with an unweighted `QFree(3)` digraph `G` and vertex `r` satisfying
+    `M(3/2) 1 = 2 e_r` (equivalently `5 d⁺_i - d⁻_i - |B_2^+(i)| - |B_2^-(i)| = 4 · 1_{i = r}`),
+    targeting `False`. (See `unweighted_single_vertex_CH4_reduction` in `ClosureReductions.lean`
+    for the analogous `CH(4)` reduction with `det M(1) ≠ 0`.) -/
+theorem LiteralCH3_via_SingleVertexBalance : LiteralCH3 := by
+  refine unweighted_single_vertex_CH3_reduction ?_
+  rintro ⟨m, G, r, hGfree, hM, hdeg⟩
+  done
+
+/-- **LIVE OPEN GOAL 12 (Unrestricted `LiteralCH3 ∧ LiteralAllQCH 4` via Signed-Energy Bisection Cut — §5.17, `Shot #2 §5`):**
+    Fails at `done` with a `QFree(q)` digraph (`q = 3` or `q = 4`) and nonnegative weights `w`
+    with positive symmetric energy `wᵀ E w > 0`, targeting a fractional cut `f ∈ [0, 1]^V`
+    splitting `w_i (E w)_i` in half while capturing at least `(1/2) wᵀ E w` of `w_i ((A - Aᵀ) w)_i`. -/
+theorem LiteralCH3_and_CH4_via_SignedBisectionCut : LiteralCH3 ∧ LiteralAllQCH 4 := by
+  have hcut : ∀ (q : ℕ), (q = 3 ∨ q = 4) →
+      ∀ (n : ℕ), 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe q →
+        ∀ (w : Fin n → ℝ), (∀ i, 0 ≤ w i) →
+          0 < ∑ i, w i * (D.symCoreMat.mulVec w) i →
+          ∃ f : Fin n → ℝ, (∀ i, 0 ≤ f i ∧ f i ≤ 1) ∧
+            ∑ i, f i * (w i * (D.symCoreMat.mulVec w) i) =
+              (∑ i, w i * (D.symCoreMat.mulVec w) i) / 2 ∧
+            ∑ i, w i * (D.symCoreMat.mulVec w) i ≤
+              2 * ∑ i, f i * (w i * ((D.adjMat - D.adjMat.transpose).mulVec w) i) := by
+    intro q hq n hn D hfree w hw_nn hE_pos
+    done
+  exact ⟨signed_bisection_cut_qfree3_implies_literalCH3 (hcut 3 (Or.inl rfl)),
+         signed_bisection_cut_qfree4_implies_literalCH4 (hcut 4 (Or.inr rfl))⟩
 
 end DATG.Capstone

@@ -1,6 +1,6 @@
 # DATG Lean Theorem Catalog (`namespace DATG.Capstone`)
 
-Stage 2 modularization of the 36,408-line monolith `LeanCH/DATG/Capstone.lean` (`592de07`) into **12 zero-`sorry`, zero-warning reusable library modules** plus a **251-line thin `Capstone.lean`**, adding Carbon's `DATG v10-HR` half-radius module `HalfRadius.lean` (`§5.15`) and the **4 modular Wave 10 leaf modules** (`§5.16`: `AutoReversalL02.lean`, `MEQC2AndLinialShoshani.lean`, `SkewPencilAndDeletion.lean`, `MultiRootBounds.lean`).
+Stage 2 modularization of the 36,408-line monolith `LeanCH/DATG/Capstone.lean` (`592de07`) into **15 zero-`sorry`, zero-warning reusable library modules** plus a **338-line thin `Capstone.lean`**, adding Carbon's `DATG v10-HR` half-radius module `HalfRadius.lean` (`§5.15`), the **4 modular Wave 10 leaf modules** (`§5.16`: `AutoReversalL02.lean`, `MEQC2AndLinialShoshani.lean`, `SkewPencilAndDeletion.lean`, `MultiRootBounds.lean`), and the **3 modular pure-`CH`-closure leaf modules** (`§5.17`: `ClosureReductions.lean`, `AllQComplementaryGames.lean`, `AllQPowerBall.lean`).
 
 All declaration names remain verbatim in `namespace DATG.Capstone` (100% backwards-compatible; 16 internal helper declarations had `private` removed solely for cross-module visibility).
 
@@ -20,9 +20,12 @@ All declaration names remain verbatim in `namespace DATG.Capstone` (100% backwar
 | 10 | [`MEQC2AndLinialShoshani.lean`](MEQC2AndLinialShoshani.lean) | 2,428 | `§5.16` *(NEW — Wave 10 `EQC(2)` & `E_{1/2}`)* | `LeanCH.DATG.HalfRadius` | `rc=0`, 0 warnings | `45s` | `8.71 MB` |
 | 11 | [`SkewPencilAndDeletion.lean`](SkewPencilAndDeletion.lean) | 2,082 | `§5.16` *(NEW — Wave 10 2D pencil & deletion)* | `LeanCH.DATG.HalfRadius`, `LeanCH.DATG.CayleyPBAndL03`, `LeanCH.DATG.MEQC2AndLinialShoshani` | `rc=0`, 0 warnings | `30s` | `5.52 MB` |
 | 12 | [`MultiRootBounds.lean`](MultiRootBounds.lean) | 2,322 | `§5.16` *(NEW — Wave 10 `MR-1`–`MR-6`)* | `LeanCH.DATG.CayleyPBAndL03` | `rc=0`, 0 warnings | `63s` | `14.72 MB` |
-| — | [`Capstone.lean`](Capstone.lean) | 251 | `§6` (6 prior + 1 new `done` open goal) | All 12 modules above | `rc=1` (7 exact `done` errors, 0 warnings) | `23s` | — |
+| 13 | [`ClosureReductions.lean`](ClosureReductions.lean) | 4,783 | `§5.17` *(NEW — Astra `v11` + Shots #1–2)* | `LeanCH.DATG.SkewPencilAndDeletion`, `LeanCH.DATG.MEQC2AndLinialShoshani`, `LeanCH.DATG.HalfRadius`, `LeanCH.DATG.AutoReversalL02` | `rc=0`, 0 warnings | `52s` | `16.49 MB` |
+| 14 | [`AllQComplementaryGames.lean`](AllQComplementaryGames.lean) | 4,024 | `§5.17` *(NEW — Shot #3 `Gbar_q` & Kneser)* | `LeanCH.DATG.MEQC2AndLinialShoshani`, `LeanCH.DATG.AutoReversalL02` | `rc=0`, 0 warnings | `38s` | `11.86 MB` |
+| 15 | [`AllQPowerBall.lean`](AllQPowerBall.lean) | 2,775 | `§5.17` *(NEW — Shot #4 `PB(k)` & `N+`)* | `LeanCH.DATG.AllQOAIAndL02`, `LeanCH.DATG.CayleyPBAndL03`, `LeanCH.DATG.HalfRadius`, `LeanCH.DATG.SkewPencilAndDeletion`, `LeanCH.DATG.AutoReversalL02` | `rc=0`, 0 warnings | `34s` | `10.75 MB` |
+| — | [`Capstone.lean`](Capstone.lean) | 338 | `§6` (7 prior + 5 new `done` open goals) | All 15 modules above | `rc=1` (12 exact `done` errors, 0 warnings) | `22s` | — |
 
-> Verification standards: zero `sorry`, zero `admit`, zero `native_decide`, zero custom `axiom`, zero `maxHeartbeats` overrides across all 13 files. All 29 theorems/lemmas in `HalfRadius.lean` and all **80 public theorems/lemmas** across the 4 new Wave 10 modules (`AutoReversalL02`: 24, `MEQC2AndLinialShoshani`: 17, `SkewPencilAndDeletion`: 16, `MultiRootBounds`: 23) are verified via `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`. *(Pre-existing `Try this: ring_nf` info messages appear in `Core`, `HodgeAndFredholm`, and `GapComplex` with zero warnings.)*
+> Verification standards: zero `sorry`, zero `admit`, zero `native_decide`, zero custom `axiom`, zero `maxHeartbeats` overrides across all 16 files. All 29 theorems/lemmas in `HalfRadius.lean`, all **80 public theorems/lemmas** across the 4 Wave 10 modules (`AutoReversalL02`: 24, `MEQC2AndLinialShoshani`: 17, `SkewPencilAndDeletion`: 16, `MultiRootBounds`: 23), and all **91 public theorems/lemmas** across the 3 `§5.17` pure-`CH`-closure modules (`ClosureReductions`: 33 [incl. 2 axiom-free], `AllQComplementaryGames`: 41, `AllQPowerBall`: 17 [incl. 1 in `[propext, Quot.sound]`]) are verified via `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`. *(Pre-existing `Try this: ring_nf` info messages appear in `Core`, `HodgeAndFredholm`, and `GapComplex` with zero warnings.)*
 
 ## Import DAG
 
@@ -42,13 +45,22 @@ flowchart TD
   HR --> SPD["SkewPencilAndDeletion.lean (§5.16 NEW)"]
   CPB --> SPD
   MEQ --> SPD
-  CPB --> MRB["MultiRootBounds.lean (§5.16 NEW)"]
-  CPB --> Cap["Capstone.lean (§6 Open Goals 1–7)"]
-  HR --> Cap
-  ARL --> Cap
-  MEQ --> Cap
-  SPD --> Cap
-  MRB --> Cap
+  CPB --> MRB["MultiRootBounds.lean (§5.16)"]
+  SPD --> CR["ClosureReductions.lean (§5.17 NEW)"]
+  MEQ --> CR
+  HR --> CR
+  ARL --> CR
+  MEQ --> ACG["AllQComplementaryGames.lean (§5.17 NEW)"]
+  ARL --> ACG
+  AQO --> AQP["AllQPowerBall.lean (§5.17 NEW)"]
+  CPB --> AQP
+  HR --> AQP
+  SPD --> AQP
+  ARL --> AQP
+  MRB --> Cap["Capstone.lean (§6 Open Goals 1–12)"]
+  CR --> Cap
+  ACG --> Cap
+  AQP --> Cap
 ```
 
 ## Public Theorem & Definition Highlights by Module
@@ -134,14 +146,49 @@ Shift-symmetric Abelian Cayley closure (`iterSumset`, `sumsetUnion`, `shiftSym_a
 | `exists_minimal_oaiK_ce_with_max_outDeg`, `qfree4_unweighted_oai3_closed_le_38`, `regular_CH4_closed_d_le_9`, `regular_CH6_closed_d_le_4`, `regular_CH8_closed_d_le_3` | Unconditional `QFree(4)` `OAI(3)` (`n ≤ 38 ∨ Δ⁺ ≤ 8`), Regular `CH(4)` (`d ≤ 9`), Regular `CH(6)` (`d ≤ 4`), and Regular `CH(8)` (`d ≤ 3`) closures |
 | `mr6_supermodular_deficit` (`MR-6`) | Supermodularity of `k|X| - |Φ_{k-1}(X)|` and irredundant multi-root deficit bound |
 
-### 13. `Capstone.lean` (§6 Live Open Goals — 7 exact `done` lines)
+### 13. `ClosureReductions.lean` (3 defs, 33 theorems/lemmas — NEW, `§5.17` Astra `v11` + Shots #1–2)
+| Theorem / Definition | Summary |
+|---|---|
+| `inducedDigraph`, `arcSupportSubmodule`, `twoBallSupportSubmodule` | Induced subdigraphs & arc/`H_2`-supported matrix submodules for Sylvester Jacobian maps |
+| `exists_dual_or_strict_primal`, `exists_skew_dual_local`, `indepBlowup_cumBall_two_eq_pub`, `subdigraph_twoBallMat_le`, `inducedDigraph_hasWalk`, `inducedDigraph_not_hasDirectedCycleLe`, `inducedDigraph_twoBallMat_le`, `inducedDigraph_eLambdaMat_ge`, `one_sub_isUnit_and_inv_nonneg`, `eLambdaMat_quad_eq_symCore` | Minimax/skew-dual helpers, independent-blowup `H_2` invariance, induced subdigraph monotonicity, and resolvent positivity |
+| `qfree4_two_e1_ge_b4_sub_one`, `qfree4_e1_primal_implies_row_le_one`, `qfree4_e1_dual_implies_row_le_one`, `qfree4_e1_le_zero_implies_weightedAllQCH4`, `qfree4_e1_le_zero_implies_literalCH4`, `qfree4_e1_dual_le_zero_implies_literalCH4` | Unrestricted `CH(4)` via `E_1` (`2 E_1 = 4A - H_2 - H_2ᵀ ≥ 2(I + 4A - J)` on `QFree(4)`) |
+| `mC_exchange_iff_abs_ge`, `signed_bisection_cut_implies_exchange_ineq`, `signed_bisection_cut_implies_mC_nonpos`, `unweighted_bisection_cut_implies_mC_nonpos`, `signed_bisection_cut_qfree3_implies_literalCH3`, `signed_bisection_cut_qfree4_implies_literalCH4`, `unweighted_bisection_cut_qfree3_implies_literalCH3`, `unweighted_bisection_cut_qfree4_implies_literalCH4` | Shot #2 `§5` signed-energy & unweighted bisection cut bridges closing `v(M(c)) ≤ 0`, unrestricted `LiteralCH3`, and unrestricted `LiteralAllQCH 4` |
+| `eLambdaMat_mulVec_ones`, `minimal_mC_ce_invertible_nonneg`, `unweighted_single_vertex_CH3_reduction`, `unweighted_single_vertex_CH4_reduction` | Shot #2 `§4` perturbation/cofactor reduction to unweighted single-vertex balance `M(3/2) 1 = 2 e_r` (`CH(3)`) and `M(1) 1 = 2 e_r ∧ det M(1) ≠ 0` (`CH(4)`) |
+| `sylvester_jacobian_injective_implies_two_arc_le_twoBall`, `sylvester_jacobian_injective_on_qfree4_implies_weightedEulerianCH4`, `weighted_peeling_dom_poset`, `weighted_meqc2_cdd`, `weighted_meqc2_all_tournaments` | Astra `v11 Thm B` Sylvester Jacobian bridge to `2|A| ≤ |H_2|` & Weighted-Eulerian `CH(4)`, plus `Thm A` weighted `M-EQC2` for `C_DD` and all tournaments |
+
+### 14. `AllQComplementaryGames.lean` (7 defs, 41 theorems/lemmas — NEW, `§5.17` Shot #3 `Gbar_q` & Kneser)
+| Theorem / Definition | Summary |
+|---|---|
+| `splitGameMat`, `compBallMat`, `gBarMat`, `IsShortcutFreeUpTo`, `addStab`, `addFinset`, `cosetClos` | `G_{a,b}`, `M_comp^{(q,r)}`, `Gbar_q = M_comp^{(q, ⌊q/2⌋)}`, `(q-r)`-shortcut-free predicate, and additive-group stabilizer / Minkowski-sum / coset-closure defs |
+| `splitGameMat_apply`, `compBallMat_apply`, `gBarMat_even_eq`, `gBarMat_3_eq_mAvg3`, `gBarMat_4_eq_two_e1`, `gBarMat_2m_eq_oai_add_pb`, `compBallMat_eq_half_gBar_add`, `splitGameMat_mulVec_apply`, `compBallMat_mulVec_apply` | Exact matrix identities recovering `M_avg^(3)`, `2 E_1`, and `OAI(m) + PB(m)` |
+| `qfree_splitGame_ge_bq_sub_one`, `qfree_compBall_ge_bq_sub_one`, `compBall_le_zero_implies_weightedAllQCH`, `compBall_le_zero_implies_literalAllQCH`, `gBar_le_zero_implies_literalAllQCH`, `half_girth_gBar_2m_ge`, `half_girth_gBar_2m_implies_weightedCH_m`, `half_girth_gBar_2m_implies_literalCH_m_and_2m` | Master unrestricted all-`q` `CH(q)` bridges and half-girth `AG-C1` bridge closing both `CH(m)` and `CH(2m)` on `QFree(m)` |
+| `clipping_sq_implies_compBall_le_zero`, `clipping_sq_implies_compBall_nonpos_of_ge2`, `allQ_weighted_poset_clipping` | `AG-2a` `(q - 1)^2` clipping sufficiency & `AG-2b` 6-line all-`q` weighted poset clipping theorem (all real `s ≥ 1`) |
+| `compBall_arbitrary_subset_deletion`, `shortcutFree_compBall_nonpos`, `half_radius_shortcutFree_gBar_nonpos` | Arbitrary arc-subset deletion law & `AG-4A` half-radius `(q - r)`-shortcut-free closure |
+| `mem_addFinset`, `kneser_add`, `kneser_two`, `kneser_iterSumset_insert_zero`, `abelian_cayley_ball_ge_td`, `abelian_cayley_splitGame_nonpos`, `abelian_cayley_compBall_nonpos`, `abelian_cayley_gBar_nonpos`, `abelian_cayley_half_girth_gBar_2m_nonpos`, `abelian_cayley_oai_pb_nonpos`, `hamidoune_abelian_cayley_CH` | Self-contained universe-polymorphic Kneser addition theorem & `AG-4B` Abelian Cayley closures (`|B_t^+(0)| ≥ t d` for `1 ≤ t ≤ q`, `Gbar`, `Gbar_{2m}`, `OAI`, `PB`, Hamidoune `CH(q)`) |
+| `dyadic_sum_vt_compBall_nonpos`, `dyadic_pow_vt_gBar_nonpos`, `vt_qfree6_compBall_6_2_nonpos`, `sc_minOutDeg1_gBar_nonpos`, `maxDegOut2_unweighted_gBar_nonpos`, `lexSub_cumBall_eq`, `lexSub_compBall_dual_closure` | `AG-4C` non-Abelian VT dyadic-sum `q = 2^a + 2^b` closure, `AG-4D` all-`q` unweighted `Δ⁺ ≤ 2` closure, and `AG-4E` `lexSub` product-dual closure |
+
+### 15. `AllQPowerBall.lean` (0 defs, 17 theorems/lemmas — NEW, `§5.17` Shot #4 `PB(k)` & `N+`)
+| Theorem / Definition | Summary |
+|---|---|
+| `indepBlowup_cumBall_eq`, `unweighted_pbK_implies_weighted_pbK`, `unweighted_pbK_implies_literalAllQCH_k_and_succ` | `Thm 4A` exact weighted ⇔ unweighted blowup equivalence for all-`k` `PB(k)` and simultaneous `LiteralAllQCH k ∧ LiteralAllQCH (k + 1)` bridge |
+| `pbK_double_dom_row_elim`, `pbK_minimal_ce_no_double_dom`, `pbK_strongly_connected_delta_out_ge_two` | All-`k` `PB(k)` double-dominating arc row elimination & minimal-CE structural pruning |
+| `tree_leaf_contraction_lemma`, `key_arc_count_lemma`, `twoRegular_pointwise_kBall_ge_two_k`, `twoRegular_weighted_pbK_and_CH_allK`, `eulerian_maxDeg2_unweighted_pbK_allK` | `Thm 2` Tree-Leaf-Contraction & Key Arc-Count lemmas proving `|B_k^±(u)| ≥ 2k` and weighted `PB(k)` / `CH(k)` / `CH(k+1)` for all `k ≥ 2` on 2-regular `QFree(k)` digraphs (plus `Δ ≤ 2` Eulerian `PB(k)`) |
+| `kPartite_cyclic_is_kUnambiguous`, `kUnambiguous_master_closure`, `cdd_weighted_gmpb2` | `Thm 3` all-`k` `k`-unambiguous / `k`-partite cyclic master closure & `C_DD` weighted `GM-PB(2)` |
+| `sharpened_prefix_tail_Nplus`, `high_girth_bounded_outDeg_weighted_l02`, `qfree6_maxDegOut2_weighted_l02_3` | `Thm 5` sharpened prefix-tail `N+`, high-girth bounded-`Δ⁺` weighted `L02(q)`, and `QFree(6)` `Δ⁺ ≤ 2` weighted `L02(3)` |
+
+### 16. `Capstone.lean` (§6 Live Open Goals — 12 exact `done` lines)
 1. `LiteralCH3_via_SharpCubicWall` (original §6 Goal 1)
 2. `LiteralCH3_via_MinimalWeightedCE` (original §6 Goal 2)
 3. `LiteralAllQCH_via_FredholmBinomial` (original §6 Goal 3)
 4. `LiteralAllQCH_via_StrictSubsetGrowthK` (original §6 Goal 4)
 5. `WeightedEulerianCH4_via_UnweightedEQC2` *(reduces Weighted-Eulerian & Regular `CH(4)` to unweighted Eulerian `2|A| ≤ |H_2|` on `QFree(4)`)*
 6. `LiteralCH3_via_Mavg3` *(reduces unrestricted `LiteralCH3` to `∀ D : QFree(3), ∀ x ∈ Δ_n, ∃ i, (M_avg^(3) x)_i ≤ 0`)*
-7. `WeightedEulerianCH4_and_CH3_QFree4_via_Ehalf` *(NEW §5.16 — reduces both Weighted-Eulerian `CH(4)` and unrestricted `CH(3)` on `QFree(4)` to `v(E_{1/2}) ≤ 0`)*
+7. `WeightedEulerianCH4_and_CH3_QFree4_via_Ehalf` *(§5.16 — reduces both Weighted-Eulerian `CH(4)` and unrestricted `CH(3)` on `QFree(4)` to `v(E_{1/2}) ≤ 0`)*
+8. `WeightedEulerianCH4_via_SylvesterJacobian` *(NEW §5.17 — reduces Weighted-Eulerian & Regular `CH(4)` to an injective Sylvester Jacobian `(P, Q) ↦ P Y + X Q` on Eulerian `QFree(4)`)*
+9. `LiteralAllQCH_via_GBar` *(NEW §5.17 — reduces unrestricted `LiteralAllQCH q` (`q ≥ 3`) to `(q - 1)^2` clipping on strictly primal vectors of `Gbar_q`, with minimax dual & clipping bridge wired inside)*
+10. `LiteralAllQCH_via_UnweightedPBK` *(NEW §5.17 — reduces unrestricted `LiteralAllQCH k ∧ LiteralAllQCH (k + 1)` (`k ≥ 2`) to pure unweighted `∃ v, k * (E.outNbrs v).card ≤ (E.kInBall k v).card` on `QFree(k)`)*
+11. `LiteralCH3_via_SingleVertexBalance` *(NEW §5.17 — reduces unrestricted `LiteralCH3` to ruling out an unweighted `QFree(3)` digraph with `M(3/2) 1 = 2 e_r`)*
+12. `LiteralCH3_and_CH4_via_SignedBisectionCut` *(NEW §5.17 — reduces unrestricted `LiteralCH3 ∧ LiteralAllQCH 4` to the signed-energy bisection cut on `QFree(3)` and `QFree(4)`)*
 
 ## Local External-`.olean` Verification Recipe (Zero `.olean` in OneDrive)
 
@@ -150,9 +197,9 @@ On Windows Git Bash (strictly **one** `lean` process at a time, `;`-separated Wi
 ```bash
 export PATH="$HOME/.elan/bin:$PATH"
 mkdir -p /c/Users/briel/ch-datg-oleans/LeanCH/DATG
-for MOD in Core HodgeAndFredholm OAIAndMinimalCE GapComplex AllQTower AllQOAIAndL02 CayleyPBAndL03 HalfRadius AutoReversalL02 MEQC2AndLinialShoshani SkewPencilAndDeletion MultiRootBounds; do
+for MOD in Core HodgeAndFredholm OAIAndMinimalCE GapComplex AllQTower AllQOAIAndL02 CayleyPBAndL03 HalfRadius AutoReversalL02 MEQC2AndLinialShoshani SkewPencilAndDeletion MultiRootBounds ClosureReductions AllQComplementaryGames AllQPowerBall; do
   lake env bash -c "export LEAN_PATH=\"C:/Users/briel/ch-datg-oleans;\${LEAN_PATH}\"; lean -R . -o \"C:/Users/briel/ch-datg-oleans/LeanCH/DATG/${MOD}.olean\" \"LeanCH/DATG/${MOD}.lean\""
 done
-# Verify §6 open goals (fails strictly at the 7 `done` lines):
+# Verify §6 open goals (fails strictly at the 12 `done` lines):
 lake env bash -c 'export LEAN_PATH="C:/Users/briel/ch-datg-oleans;${LEAN_PATH}"; lean -R . "LeanCH/DATG/Capstone.lean"'
 ```
