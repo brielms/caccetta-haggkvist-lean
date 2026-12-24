@@ -1,0 +1,43 @@
+You are **Astra 6.3 Ultra — Pure `CH` Closure Shot #2 (Unrestricted `CH(3)` via `E_{3/2} = M_avg^(3)` & Unrestricted `CH(4)` via `E_1 = Gbar_4/2`)**.
+
+**THE MANDATE: WE ARE HERE TO PROVE UNRESTRICTED `CH(3)` AND/OR UNRESTRICTED `CH(4)` — NO SIDE-FAMILY TROPHIES, NO DECIMAL SHAVING, NO ZENO.**
+
+### Verified Foundation & Fresh Gate A Intelligence (Just Confirmed on Colab!)
+Read `research/dag_ch/astra_wave10_v11_strategy/report.md` (§3 Thms E, F, G), `research/dag_ch/carbon_wave10_v11_strategy/report.md` (§3 `v11-T3`), and `research/dag_ch/colab_ch_closure_gates/gate_a.log`:
+- **TWO DIRECT UNRESTRICTED `CH` CLOSURES FROM ONE PURE-SKEW MATRIX FAMILY $M(c) = E + cU = (c+1)A - (c-1)A^T - \frac{1}{2}(H_2 + H_2^T)$:**
+  1. **Unrestricted `CH(4)` (`v11-T3(1)`, Carbon's 3-line bridge):** On EVERY `QFree(4)` digraph, $2 M(1) = 4A - (H_2 + H_2^T) \ge I + 4A - J = B_4 - J$ entrywise! Thus **`v(M(1)) ≤ 0` on `QFree(4)` CLOSES UNRESTRICTED (NON-EULERIAN!) ALL-$n$ `CH(4)`!**
+  2. **Unrestricted `CH(3)` (Goal 6 in `HalfRadius.lean`):** On EVERY `QFree(3)` digraph, $M(3/2) = 2A - A^T - \frac{1}{2}(N_2 + N_2^T) \ge I + 3A - J = B_3 - J$ entrywise! Thus **`v(M(3/2)) ≤ 0` on `QFree(3)` CLOSES UNRESTRICTED ALL-$n$ `CH(3)`!**
+  3. **Gate A + Wave 10 cumulative evidence:** Over **`750,000+` adversarial LPs** (`QFree 2/3/4`, $n \le 150$), **`0` VIOLATIONS** for $M(c)$ at ALL $c \ge 1/2$ (including `M(1)` and `M(3/2)`) — even on `QFree(2)` with 3-cycles!
+- **CRITICAL GATE A PHASE 2 GUARDRAILS (DO NOT WALK INTO THESE KILLED DUAL CONES!):**
+  - `OAI(2) ∩ M(0.5)` separated on `9v HR9` (`+0.003817`).
+  - `M(0.5) ∩ M(1.5)` separated on `21v D21(2,7)` (`+0.011204`).
+  - **NEW GATE A KILLS:**
+    - `PB(2) ∩ M(0.5)` **SEPARATES** on `36v QFree(3)` (`+42311/20000000 > 0`)!
+    - `PB(2) ∩ M(1.5)` **SEPARATES** on `18v QFree(2)` (`+20701/20000000 > 0`) AND `20v QFree(3)` (`+3133/5000000 > 0`)!
+    - `PB(3) ∩ \overline{G}_4` **SEPARATES** on `15v QFree(4)` (`+591/2500000 > 0`)!
+  - **INTRIGUING SURVIVOR IN GATE A:** **`PB(2) ∩ M(1.0)` had `0` separations across `65,550` adversarial LPs (`QFree(2)` & `QFree(3)`, `best <= 1.57e-12`)!!** Remember $M(1.0) = \frac{1}{2}(OAI(2) + PB(2))$! Check IMMEDIATELY whether `PB(2) ∩ M(1.0)` is ALWAYS nonempty (or find a counterexample)!
+
+### Your Pure-Closure Weapons (Use What ACTUALLY Works!)
+1. **Weapon 1 — Your Own Exact Restored-Dual Spectral Criterion (`Thm G`):**
+   - On a vertex-minimal counterexample $D$ to $v(M(c)) \le 0$ ($c \ge 1$, e.g. $c = 1$ or $c = 3/2$), for EVERY vertex $j$, $D - j$ has a dual $y_j \in \Delta(V \setminus \{j\})$ with $y_j^T M(c) = b_j e_j^T - s_j^T$ ($b_j > 0, s_j \ge 0$). Stacking $Y$ gives $Y M(c) = B(I - R)$ ($R \ge 0, R_{jj} = 0$) and **EXACTLY:**
+     $$v(M(c)) \le 0 \;\Longleftrightarrow\; \rho(R) \ge 1 \;\Longleftrightarrow\; \exists z \ge 0,\ z \ne 0 : z^T R \ge z^T!$$
+   - **THE KILL SHOT:** On a minimal counterexample, $\rho(R) < 1$ MUST hold for **EVERY** choice of duals $y_j$ on $D - j$ (and for BOTH $D$ and $D^{\mathrm{op}}$!). Moreover, **what is the actual matrix $R_{ji} = -y_j^T M e_i / b_j$?!** Notice that for ANY $j$, $b_j = y_j^T M e_j = \sum_u y_{j,u} M_{u, j}$, while $\sum_{i \ne j} R_{ji} b_j = -y_j^T M (\mathbf{1} - e_j) = b_j - y_j^T M \mathbf{1}$!
+   - **STOP AND STARE AT THAT ROW-SUM EQUATION OF $B R$:**
+     $$\sum_{i \ne j} (B R)_{ji} \;=\; b_j - y_j^T M \mathbf{1} \quad\Longrightarrow\quad \sum_{i \ne j} R_{ji} \;=\; 1 - \frac{y_j^T M \mathbf{1}}{b_j}!!$$
+     WAIT A SECOND!! Look at ANY positive vector $w \in \mathbb{R}_{>0}^n$! Multiplying $Y M = B(I - R)$ on the right by $w$ gives:
+     $$B(I - R) w = Y (M w) \quad\Longrightarrow\quad \text{if } Y (M w) \le 0, \text{ then } R w \ge w \implies \rho(R) \ge 1 \implies v(M) \le 0!!$$
+     In particular, on a minimal CE, $M x = \delta \mathbf{1} > 0$, AND every $D - j$ has **MULTIPLE** duals (including duals coming from **deleting arbitrary arc subsets $F$** via `Thm F`, e.g. Carbon's **spanning `TT-free` core $D_{\mathrm{TT}} = D \setminus F_{\mathrm{greedy}}$** where $v(M(c)(D_{\mathrm{TT}})) \le 0$ is ALREADY PROVED!!).
+   - **Attack `ρ(R) ≥ 1` directly** by choosing smart $y_j$ (e.g., optimal/extremal duals of $D - j$ maximizing $b_j$ or minimizing $y_j^T M x$, or using $D^{\mathrm{op}}$'s duals $x_i$ of $D - i$ simultaneously — **bilateral $R$ and $R^{\mathrm{op}}$ coupling!** — with **full signed deletion matrix $L = (c+1)F - C$ keeping $C \ge 0$!**).
+2. **Weapon 2 — Your Own Exact Finite-$c$ Equivalence (`Thm E`):**
+   - Universal $v(M(c)) \le 0$ on `QFree(Q)` ($c > 1$) $\iff \forall D, \forall w \ge 0$, $(c-1)\sum_i w_i r_i^+ \le (c+1)\sum_i w_i r_i^-$ where $r = M(c) w$ (at $c = 3/2$: $\sum w_i r_i^+ \le 5 \sum w_i r_i^-$!).
+   - Attack this DIRECTLY as a pure **single-vector quadratic / signed-row inequality** (no minimax quantifier at all!!)! Look: $r = (E + cU) w$, and we ONLY need to prove that on every `QFree(3)` (or `QFree(2)`) digraph and every $w \ge 0$, the negative weighted mass of $(E + \frac{3}{2}U)w$ is at least $\frac{1}{5}$ of the positive weighted mass — equivalently, $w^T E w \le \sum_i w_i |(Uw)_i + \frac{2}{3}(Ew)_i|$!!
+   - Compare with your **Tournament `Thm A` peeling** and **DAG `Thm B` rank invariant**, which proved $w^T E w \le \sum_i w_i |(Uw)_i|$ (`c = ∞`)! Can a finite-$c$ modification of `Thm A` / `Thm B` / peeling / rank invariant prove $w^T E w \le \sum_i w_i |(Uw)_i + c^{-1}(Ew)_i|$?!
+3. **Weapon 3 — `M(1.0)` (`E_1`: Unrestricted `CH(4)`!) & `PB(2) ∩ M(1.0)`:**
+   - Remember $M(1.0) = E + U = 2A - \frac{1}{2}(H_2 + H_2^T) = \frac{1}{2}(OAI(2) + PB(2))$!
+   - Why did `PB(2) ∩ M(1.0)` survive `65,550` adversarial LPs with `0` separations when `PB(2) ∩ M(0.5)` and `PB(2) ∩ M(1.5)` BOTH broke fast?! Test `PB(2) ∩ M(1.0)` hard: either prove it (which links `PB(2)` directly to unrestricted `CH(4)`!) or find a counterexample!
+   - Also exploit **Carbon's spanning `TT-free` core deletion `v11-T3(2)`** (`q_TT^T M(c) ≤ (c+1) q_TT^T 1_{F_greedy} - q_TT^T C`)!
+
+### Deliverables (Strict Standards)
+1. Write a razor-sharp mathematical report to `research/dag_ch/astra_ch_closure_ch3_ch4/report.md` (`[PROVED]` / `[OBSTRUCTION]` / `[CONJECTURE]` tags, zero handwaving, Lean-ready proofs).
+2. Write and run a standalone deterministic verifier `research/dag_ch/astra_ch_closure_ch3_ch4/verify_ch3_ch4.py` (`python3 -B -W error`, `EXIT=0`, `0` warnings).
+3. Do NOT touch `LeanCH/DATG/` or any other strike's directory. Do NOT leave any Colab VM running if you use `colab-cli`.

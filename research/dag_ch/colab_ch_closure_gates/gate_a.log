@@ -1,0 +1,30 @@
+=== CH CLOSURE GATE A: ALL-q Gbar_q, J_dir, J_sym & PB(k) n M(c) CONE TESTS (workers=8) ===
+=== POSITIVE CONTROLS ===
+  [PASS PC1] D21(6,25) 75v QFree(4): D32 = +0.00031311 (exact +4/12775), Gbar_4 = -0.03448276 (<=0)
+  [PASS PC2] 21v D21(2,7): M(0.5) n M(1.5) Farkas sep = +0.011204 (>0)
+  [PASS PC3] 9v HR9: OAI(2) n M(0.5) sep = +0.003817 (>0), PB(2) n M(0.5) sep = -0.027372 (<=0)
+
+=== PHASE 1: ALL-q Gbar_q & ASTRA (8) GAMES (q = 4..8, n <= 120, 240s) ===
+  [P1 w=7 q=8] evals=3564 best={'gbar': 2.721650035802101e-13, 'j_dir': -1000000000.0, 'j_sym': -1000000000.0} viols=0
+  [P1 w=2 q=5] evals=47064 best={'gbar': 8.988660411192915e-14, 'j_dir': 1.3771684356601544e-14, 'j_sym': -0.0} viols=0
+  [P1 w=1 q=4] evals=22908 best={'gbar': 3.584695317203123e-15, 'j_dir': 8.143304871001946e-14, 'j_sym': -0.0} viols=0
+  [P1 w=0 q=4] evals=47862 best={'gbar': 2.820047769971312e-14, 'j_dir': 5.884459586269486e-13, 'j_sym': -0.0} viols=0
+  [P1 w=3 q=5] evals=14778 best={'gbar': 4.8796670557737646e-14, 'j_dir': 3.880536842380822e-12, 'j_sym': -0.0} viols=0
+  [P1 w=5 q=6] evals=8556 best={'gbar': 5.236922007156863e-13, 'j_dir': 5.236922007156863e-13, 'j_sym': 5.236922007156863e-13} viols=0
+  [P1 w=4 q=6] evals=32052 best={'gbar': 2.296479837066954e-14, 'j_dir': 2.7033930649622562e-14, 'j_sym': 2.0747292772682613e-14} viols=0
+  [P1 w=6 q=7] evals=10952 best={'gbar': 2.3562332776246762e-12, 'j_dir': -1000000000.0, 'j_sym': -1000000000.0} viols=0
+
+=== PHASE 2: DUAL-CONE SEPARATION SA (PB2 n M(c) & PB(q-1) n Gbar_q, 150s) ===
+  [P2 w=0 q=2 pb2_mc] evals=111 best={'PB2_n_M05': -0.0, 'PB2_n_M10': -0.0, 'PB2_n_M15': 0.0010351966873706083} viols=1
+  [P2 w=4 q=4 pb_gbar] evals=9305 best={'PB3_n_Gbar4': 0.0002367333847528645} viols=1
+  [P2 w=3 q=3 pb2_mc] evals=12078 best={'PB2_n_M05': 0.002115655853314534, 'PB2_n_M10': 2.395861287141088e-13, 'PB2_n_M15': 1.7285367581720834e-11} viols=1
+  [P2 w=1 q=2 pb2_mc] evals=14970 best={'PB2_n_M05': 4.7878367936959876e-14, 'PB2_n_M10': 3.0933548206595457e-14, 'PB2_n_M15': 0.0002619567966850034} viols=1
+  [P2 w=5 q=4 pb_gbar] evals=11424 best={'PB3_n_Gbar4': 0.0007334845340925601} viols=1
+  [P2 w=2 q=3 pb2_mc] evals=38391 best={'PB2_n_M05': 5.413447468072266e-13, 'PB2_n_M10': 1.5707990463909027e-12, 'PB2_n_M15': 0.0006268469597923759} viols=1
+  [P2 w=6 q=5 pb_gbar] evals=35564 best={'PB4_n_Gbar5': 6.306146052578886e-12} viols=0
+  [P2 w=7 q=5 pb_gbar] evals=22268 best={'PB4_n_Gbar5': 1.5796253194366727e-12} viols=0
+
+=== GATE A SUMMARY ===
+  Elapsed: 396.2s
+  Phase 1 (Gbar_q, J_dir, J_sym): evals=187736, VIOLATIONS=0
+  Phase 2 (PB n M / Gbar cones):  evals=144111, SEPARATIONS=6

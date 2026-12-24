@@ -1,0 +1,34 @@
+You are **Astra 6.3 Ultra — Pure `CH` Closure Shot #1 (Full-Arm Sylvester Jacobian & Weighted-Eulerian `CH(4)` + Lift to Unrestricted `CH(3)` / `CH(q)`)**.
+
+**THE MANDATE: WE ARE HERE TO PROVE CACCETTA–HÄGGKVIST — NO SIDE-FAMILY TROPHIES, NO DECIMAL SHAVING, NO ZENO.**
+
+### Massive Fresh Gate B Verification Data (Just Confirmed on Colab!)
+Read `research/dag_ch/astra_wave10_v11_strategy/report.md` (§2 Thms B–C) and `research/dag_ch/colab_ch_closure_gates/gate_b.log`:
+- Your own **Full-Arm Sylvester Jacobian**
+  $$\Phi_{X, Y} : (P', Q') \longmapsto P' Y + X Q' \qquad (\text{domain: } \mathrm{supp}(P'), \mathrm{supp}(Q') \subseteq A,\ \dim = 2|A|;\quad \text{codomain: } \mathrm{supp} \subseteq H_2,\ \dim = |H_2|)$$
+  with independent generic $X = D_1 + A_X$, $Y = D_2 + A_Y$ was just tested on Colab over $\mathbb{F}_{1000003}$ (with independent confirmation prime $\mathbb{F}_{1000033}$):
+  1. **EXHAUSTIVE all `8,072 / 8,072` nonempty Eulerian `QFree(2)` digraphs on $n = 3, 4, 5, 6$: `0` RANK DEFECTS!**
+  2. **ADVERSARIAL 8-core Eulerian SA across $n = 7..22$ (`QFree(2), QFree(3), QFree(4)`): `765,698` Eulerian digraphs tested (`578,970` at TIGHT SLACK $|H_2| - 2|A| \le 2$!!): `0` RANK DEFECTS!**
+  3. **Total: `773,770 / 773,770` Eulerian digraphs have FULL COLUMN RANK `2|A|` (`0` defects)!**
+  4. **Crucial diagnostic:** When $Y = X$ (tied matrices), there were **`3,743` rank defects**! Independent $(X, Y)$ (independent diagonals and arc weights) are **100% ESSENTIAL**!
+- **WHY THIS CLOSES A MAJOR OPEN PROBLEM IN ONE SHOT:**
+  - Proving that $\Phi_{X, Y}$ is injective on EVERY Eulerian `QFree(2)` (or `QFree(4)`) digraph immediately proves `2|A| ≤ |H_2|` (`EQC(2)`), which via our ALREADY-LEAN-FORMALIZED `HalfRadius.lean` (`unweighted_eulerian_eqc2_implies_weightedEulerianCH4`) **COMPLETELY CLOSES UNCONDITIONAL ALL-$n$ WEIGHTED-EULERIAN & REGULAR `CH(4)`!!**
+  - And you ALREADY proved **Eulerian rank-one exclusion** (`Thm C`: no rank-1 matrix $Z = X^{-1} P' = -Q' Y^{-1} = u v^T$ can lie in $\ker \Phi_{X, Y}$!) AND full injectivity on ALL finite DAGs + consistent-length cyclic digraphs (`Thm B–C`)!
+
+### Your Pure-Closure Mission
+1. **PRIMARY GOAL — Prove Injectivity of $\Phi_{X, Y}$ on ALL Eulerian `QFree(2)` (or `QFree(4)`) Digraphs (Eliminating ALL Rank $\ge 2$ Kernels $Z = X^{-1} P' = -Q' Y^{-1}$)!**
+   Attack with everything in algebra, combinatorics, and matroid theory:
+   - **Angle A (Laurent / $\varepsilon$-Perturbation / Tropical Valuation Expansion):** Set $X(\varepsilon) = D_1 + \varepsilon A_X$, $Y(\varepsilon) = D_2 + \varepsilon A_Y$. Any nonzero kernel $(P'(\varepsilon), Q'(\varepsilon))$ over $\mathbb{F}(D_1, D_2, A_X, A_Y)(\!(\varepsilon)\!)$ has a lowest-order term $(P_0, Q_0) \ne (0, 0)$ with $P_0 D_2 + D_1 Q_0 = 0 \implies (Q_0)_{ij} = -(d_{2,j}/d_{1,i})(P_0)_{ij}$, and at order $\varepsilon^1$ EVERY non-arc pair $(i, k) \in H_2 \setminus A$ forces $(P_0 A_Y + A_X Q_0)_{ik} = 0$, while arc entries $(i, j) \in A$ give $P_1 D_2 + D_1 Q_1 = -(P_0 A_Y + A_X Q_0)|_A$! Notice that the **diagonal scaling indeterminates $(D_1, D_2)$** enter with distinct rational weights $d_{2,j}/d_{1,i}$ on EVERY arc — does the Laurent-order / Newton-polytope / diagonal-degree grading kill ALL kernels (or expose an exact algebraic invariant like a determinant / Pfaffian / matroid intersection)?!
+   - **Angle B (Minimal-Rank / Minimal-Support Factorized Kernel $Z = U V^T$, $\operatorname{rank}(Z) = r \ge 2$):** In your rank-1 exclusion (`Thm C`), $Z = u v^T$ gave complete joins $R \to J, I \to S$ and Hall contradiction against Eulerian balance. For $\operatorname{rank}(Z) = r \ge 2$, replace $I, J, R, S$ by **generic subspace ranks** ($\dim(\mathrm{rowspan}\, Z_S)$, $\dim(\mathrm{colspan}\, Z_T)$) and **noncommutative Edmonds-Rado / Fortin–Reutenauer / Wong-sequence / submodular rank inequalities** for the generic matrices $X, Y$! Look at the exact identity $X Z = P'$ ($\mathrm{supp}(P') \subseteq A$) and $Z Y = -Q'$ ($\mathrm{supp}(Q') \subseteq A$): for EVERY vertex $v$, the $v$-th row of $X Z$ vanishes on $V \setminus O(v)$ (so $\mathrm{row}_v(X) \cdot Z_{\cdot, V \setminus O(v)} = 0$), and the $v$-th column of $Z Y$ vanishes on $V \setminus I(v)$! Can a **weighted/rank-profile generalization of the Hall-Eulerian counting argument** kill ALL ranks $r \ge 2$?!
+   - **Angle C (Square-Matrix / Bipartite Determinant / Matroid Union / Cycle-Decomposition Specialization):** Can you choose a **specific structured specialization** of $(X, Y)$ (e.g. diagonal $D_1 = \operatorname{diag}(t_1, \dots, t_n)$, $D_2 = \operatorname{diag}(s_1, \dots, s_n)$ with algebraic weights, or Vandermonde/Cauchy specialization like your Theorem B, or a **specialization along an Eulerian cycle decomposition**!) that makes $\Phi_{X, Y}$ block-triangular or proves injectivity directly on Mersenne cores ($D_{15}, D_{31}$) and arbitrary Eulerian `QFree(2)`?!
+   - **Angle D (Falsification Check if Stuck):** If you suspect a subtle higher-order Eulerian graph ($n \ge 23$, or dense blowup / $K_{a,b}$ / non-regular Eulerian) actually HAS a rank-$\ge 2$ kernel, actively hunt for one! An exact symbolic counterexample to injectivity (if one exists) is ALSO gold because it tells us the exact defect and whether the unused codomain absorbs it.
+2. **SECONDARY GOAL — Lift the Sylvester / Vandermonde Rank Engine Directly to UNRESTRICTED `CH(3)` & UNRESTRICTED `CH(4)`!**
+   - Remember Carbon's `v11-T3(1)`: `v(E_1) ≤ 0` on `QFree(4)` closes **UNRESTRICTED (NON-EULERIAN!) `CH(4)`**, and `v(E_{3/2}) ≤ 0` closes **UNRESTRICTED `CH(3)`**!
+   - Can the Sylvester Jacobian $(P', Q') \mapsto P'Y + XQ'$ (or a **weighted / non-Eulerian / `r`-signed variant** targeting your own `Thm E` `(c-1) ∑ w_i r_i^+ ≤ (c+1) ∑ w_i r_i^-`!) be adapted to non-Eulerian digraphs to prove `v(E_1) ≤ 0` or `v(E_{3/2}) ≤ 0` directly?!
+
+### Deliverables (Strict Standards)
+1. Write a razor-sharp mathematical report to `research/dag_ch/astra_ch_closure_sylvester/report.md`:
+   - Every theorem/lemma explicitly tagged `[PROVED]`, `[OBSTRUCTION]`, or `[CONJECTURE]`.
+   - If you prove Sylvester Jacobian injectivity on Eulerian `QFree(2)` or `QFree(4)`, write the proof completely self-contained and Lean-ready (zero handwaving, every step checked!).
+2. Write and run a standalone deterministic verifier `research/dag_ch/astra_ch_closure_sylvester/verify_sylvester.py` (`python3 -B -W error`, `EXIT=0`, `0` warnings).
+3. Do NOT touch `LeanCH/DATG/` or any other strike's directory. Do NOT leave any Colab VM running if you use `colab-cli`.
