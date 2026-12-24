@@ -18,9 +18,11 @@
   13. `LeanCH.DATG.ClosureReductions` — §5.17 pure-`CH` closure bridges (`E_1`, signed bisection cut, single-vertex `M(c)1=2e_r`, Sylvester Jacobian, `C_DD`/tournament `M-EQC2`)
   14. `LeanCH.DATG.AllQComplementaryGames` — §5.17 all-`q` `Gbar_q`, `M_comp^(q,r)`, `(q-1)^2` clipping, Kneser Abelian Cayley, dyadic-sum VT, `Δ⁺≤2`, `lexSub`
   15. `LeanCH.DATG.AllQPowerBall` — §5.17 all-`k` `PB(k)` blowup equivalence, DD row elimination, 2-regular pointwise ball growth & weighted `CH(k)`/`CH(k+1)`, `k`-unambiguous, `N+`
+  16. `LeanCH.DATG.SylvesterKonigHall` — §5.18 (Cycle 1) unique-monomial Leibniz, König–Hall support-cut identity, all-rank Gap A closure, reachability-refined overlap exclusion, complete-flag non-spanning
+  17. `LeanCH.DATG.ParabolicAndPKER` — §5.18 (Cycle 1 + Gate 2 + Gate 3) `PKER(c)` unification & closures, cut-minimization `G3-6A`, Parabolic Envelope `PE` & height-3 DAGs, all-`k` `δ⁺ ≥ 2` ball growth `G3-1`
 
   See `LeanCH/DATG/CATALOG.md` for the full module index, import DAG, and theorem map.
-  Running `lean` on this file intentionally fails EXACTLY at the twelve `done` open-goal lines in §6
+  Running `lean` on this file intentionally fails EXACTLY at the thirteen `done` open-goal lines in §6
   (0 warnings, 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `maxHeartbeats` bumps).
 -/
 import LeanCH.DATG.Core
@@ -38,6 +40,8 @@ import LeanCH.DATG.MultiRootBounds
 import LeanCH.DATG.ClosureReductions
 import LeanCH.DATG.AllQComplementaryGames
 import LeanCH.DATG.AllQPowerBall
+import LeanCH.DATG.SylvesterKonigHall
+import LeanCH.DATG.ParabolicAndPKER
 
 open scoped BigOperators
 open Finset
@@ -51,7 +55,7 @@ namespace DATG.Capstone
     Everything in §§1–5 above is 100% proved with ZERO `sorry`, ZERO warnings,
     and axioms strictly within `[propext, Classical.choice, Quot.sound]`.
     Running `lake env lean LeanCH/DATG/Capstone.lean` intentionally fails
-    EXACTLY at the twelve `done` lines below, printing the live open hypothesis
+    EXACTLY at the thirteen `done` lines below, printing the live open hypothesis
     set needed to close CH(3), Weighted-Eulerian CH(4), and all-`q` CH!
     ========================================================================== -/
 
@@ -334,5 +338,21 @@ theorem LiteralCH3_and_CH4_via_SignedBisectionCut : LiteralCH3 ∧ LiteralAllQCH
     done
   exact ⟨signed_bisection_cut_qfree3_implies_literalCH3 (hcut 3 (Or.inl rfl)),
          signed_bisection_cut_qfree4_implies_literalCH4 (hcut 4 (Or.inr rfl))⟩
+
+/-- **LIVE OPEN GOAL 13 (Unrestricted `LiteralCH3 ∧ LiteralAllQCH 4` via the Parabolic Energy-Cut Envelope `PE` — §5.18, `G2-T3`):**
+    Fails at `done` with a finite `QFree(q)` digraph (`q = 3` or `q = 4`) and probability vector
+    `w ∈ Δ_n`, targeting `ParabolicEnvelopeHolds D w`
+    (`∀ θ ∈ [-2, 2], (1 + θ² / 4) * wᵀ E w ≤ ∑ |w_i ((A - Aᵀ) w)_i + θ w_i (E w)_i|`).
+    Closing this directly proves BOTH unrestricted `LiteralCH3` (`θ = 2/3, s² = 4`, zero cyclic lift!)
+    AND unrestricted `LiteralAllQCH 4` (`θ = 1, s² = 9`, zero `det M(1) ≠ 0` assumption!). -/
+theorem LiteralCH3_and_CH4_via_ParabolicEnvelope : LiteralCH3 ∧ LiteralAllQCH 4 := by
+  have hPE : ∀ (q : ℕ), (q = 3 ∨ q = 4) →
+      ∀ (n : ℕ), 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe q →
+        ∀ w : Fin n → ℝ, (∀ i, 0 ≤ w i) → ∑ i, w i = 1 →
+          ParabolicEnvelopeHolds D w := by
+    intro q hq n hn D hfree w hw_nn hw_sum
+    done
+  exact ⟨parabolicEnvelope_qfree3_implies_literalCH3 (hPE 3 (Or.inl rfl)),
+         parabolicEnvelope_qfree4_implies_literalCH4 (hPE 4 (Or.inr rfl))⟩
 
 end DATG.Capstone
