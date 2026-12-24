@@ -22,6 +22,8 @@
   17. `LeanCH.DATG.ParabolicAndPKER` — §5.18 (Cycle 1 + Gate 2 + Gate 3) `PKER(c)` unification & closures, cut-minimization `G3-6A`, Parabolic Envelope `PE` & height-3 DAGs, all-`k` `δ⁺ ≥ 2` ball growth `G3-1`
   18. `LeanCH.DATG.BHallAndDetuning` — §5.19 (Cycle 2 Slot 3 + Carbon `Lemma D2`) pure combinatorial `($\mathcal{B}$-HALL)`/`($\mathcal{B}^{(m)}$-HALL)`, unconditional TT-free `M-EQC2`, Eulerian rectangle `($\mathcal{B}$-HALL)`, Carbon `Lemma D2`, single-scalar detuning all-rank TT-free closure
   19. `LeanCH.DATG.InRegularPKERAndIsotonePE` — §5.19 (Cycle 2 Slot 2 + Gate 3 `G3-2`/`G3-3`) `d`-in-regular `QFree(d)` `PKER(c)`, all-`d` `2d` 2-ball & `d=3, k=3` `9` 3-ball closures, weak-order/star/`θ=2`/weighted `P_4` `PE`
+  20. `LeanCH.DATG.SixRegularCH4AndBHall` — §5.20 (Cycle 3 Slot 1 + Slot 2) `d`-regular `QFree(d-2)` `EQC(2)` & unconditional `6`-regular `CH(4)` (`n ≥ 25`), `HallPred`/`HallSucc ⇒ B-HALL`/`BM-HALL`, Kneser Abelian `QFree(2)` Cayley `B-HALL`/`EQC(2)` & `QFree(4)` `WeightedCHAt 4`/uniform-Eulerian `CH(4)`, `d`-in-regular acyclic-nbr & `n ≤ 9` regular tournament `HallPred`, poset strict Linial–Shoshani & `BM-HALL`, reg-tournament/`Δ≤2`/`d`-reg `QFree(d-1)` `B-HALL`, `L-DEL1`
+  21. `LeanCH.DATG.IrregularPKERAndStrongPE` — §5.20 (Cycle 3 Slot 3) irregular & beyond-girth `PKER(Q, c)` (`Δ⁻ ≤ 2`, `δ⁺ ≥ δ⁻`, `d`-in-reg `∀ c ≥ 1/2`, near-in-reg, spread/boundary, `(Q+1)`-in-reg `∀ c > 1/2`, `d ≤ 2Q` & `{Q, Q+1}` `∀ c > 1`) and Strong-Quadratic Sion Push-Down `S2-C1b++` on `Gen(⊕, ⊔, N[·])`
 
   See `LeanCH/DATG/CATALOG.md` for the full module index, import DAG, and theorem map.
   Running `lean` on this file intentionally fails EXACTLY at the fourteen `done` open-goal lines in §6
@@ -46,6 +48,8 @@ import LeanCH.DATG.SylvesterKonigHall
 import LeanCH.DATG.ParabolicAndPKER
 import LeanCH.DATG.BHallAndDetuning
 import LeanCH.DATG.InRegularPKERAndIsotonePE
+import LeanCH.DATG.SixRegularCH4AndBHall
+import LeanCH.DATG.IrregularPKERAndStrongPE
 
 open scoped BigOperators
 open Finset

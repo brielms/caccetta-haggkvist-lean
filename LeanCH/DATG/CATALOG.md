@@ -1,6 +1,6 @@
 # DATG Lean Theorem Catalog (`namespace DATG.Capstone`)
 
-Stage 2 modularization of the 36,408-line monolith `LeanCH/DATG/Capstone.lean` (`592de07`) into **19 zero-`sorry`, zero-warning reusable library modules** plus a **377-line thin `Capstone.lean`**, adding Carbon's `DATG v10-HR` half-radius module `HalfRadius.lean` (`§5.15`), the **4 modular Wave 10 leaf modules** (`§5.16`: `AutoReversalL02.lean`, `MEQC2AndLinialShoshani.lean`, `SkewPencilAndDeletion.lean`, `MultiRootBounds.lean`), the **3 modular pure-`CH`-closure leaf modules** (`§5.17`: `ClosureReductions.lean`, `AllQComplementaryGames.lean`, `AllQPowerBall.lean`), the **2 modular Cycle 1 / Gate 2–3 closure leaf modules** (`§5.18`: `SylvesterKonigHall.lean`, `ParabolicAndPKER.lean`), and the **2 modular Cycle 2 closure leaf modules** (`§5.19`: `BHallAndDetuning.lean`, `InRegularPKERAndIsotonePE.lean`).
+Stage 2 modularization of the 36,408-line monolith `LeanCH/DATG/Capstone.lean` (`592de07`) into **21 zero-`sorry`, zero-warning reusable library modules** plus a **381-line thin `Capstone.lean`**, adding Carbon's `DATG v10-HR` half-radius module `HalfRadius.lean` (`§5.15`), the **4 modular Wave 10 leaf modules** (`§5.16`: `AutoReversalL02.lean`, `MEQC2AndLinialShoshani.lean`, `SkewPencilAndDeletion.lean`, `MultiRootBounds.lean`), the **3 modular pure-`CH`-closure leaf modules** (`§5.17`: `ClosureReductions.lean`, `AllQComplementaryGames.lean`, `AllQPowerBall.lean`), the **2 modular Cycle 1 / Gate 2–3 closure leaf modules** (`§5.18`: `SylvesterKonigHall.lean`, `ParabolicAndPKER.lean`), the **2 modular Cycle 2 closure leaf modules** (`§5.19`: `BHallAndDetuning.lean`, `InRegularPKERAndIsotonePE.lean`), and the **2 modular Cycle 3 closure leaf modules** (`§5.20`: `SixRegularCH4AndBHall.lean`, `IrregularPKERAndStrongPE.lean`).
 
 All declaration names remain verbatim in `namespace DATG.Capstone` (100% backwards-compatible; 16 internal helper declarations had `private` removed solely for cross-module visibility).
 
@@ -27,9 +27,11 @@ All declaration names remain verbatim in `namespace DATG.Capstone` (100% backwar
 | 17 | [`ParabolicAndPKER.lean`](ParabolicAndPKER.lean) | 3,338 | `§5.18` *(NEW — Cycle 1 + Gates 2–3 `PKER`/`PE`/`G3-1`)* | `LeanCH.DATG.ClosureReductions`, `LeanCH.DATG.AllQComplementaryGames`, `LeanCH.DATG.AllQPowerBall` | `rc=0`, 0 warnings | `65s` | `14.83 MB` |
 | 18 | [`BHallAndDetuning.lean`](BHallAndDetuning.lean) | 2,216 | `§5.19` *(NEW — Cycle 2 Slot 3 + Carbon `Lemma D2`)* | `LeanCH.DATG.SylvesterKonigHall`, `LeanCH.DATG.MEQC2AndLinialShoshani` | `rc=0`, 0 warnings | `43.0s` | `6.19 MB` |
 | 19 | [`InRegularPKERAndIsotonePE.lean`](InRegularPKERAndIsotonePE.lean) | 2,447 | `§5.19` *(NEW — Cycle 2 Slot 2 + Gate 3 `G3-2`/`G3-3`)* | `LeanCH.DATG.ParabolicAndPKER` | `rc=0`, 0 warnings | `38.8s` | `10.48 MB` |
-| — | [`Capstone.lean`](Capstone.lean) | 377 | `§6` (7 prior + 5 `§5.17` + 1 `§5.18` + 1 `§5.19` `done` open goals) | All 19 modules above | `rc=1` (14 exact `done` errors, 0 warnings) | `21.9s` | — |
+| 20 | [`SixRegularCH4AndBHall.lean`](SixRegularCH4AndBHall.lean) | 3,790 | `§5.20` *(NEW — Cycle 3 Slot 1 + Slot 2)* | `LeanCH.DATG.BHallAndDetuning`, `LeanCH.DATG.AllQComplementaryGames` | `rc=0`, 0 warnings | `40s` | `14.14 MB` |
+| 21 | [`IrregularPKERAndStrongPE.lean`](IrregularPKERAndStrongPE.lean) | 2,085 | `§5.20` *(NEW — Cycle 3 Slot 3)* | `LeanCH.DATG.InRegularPKERAndIsotonePE` | `rc=0`, 0 warnings | `56s` | `26.59 MB` |
+| — | [`Capstone.lean`](Capstone.lean) | 381 | `§6` (7 prior + 5 `§5.17` + 1 `§5.18` + 1 `§5.19` `done` open goals) | All 21 modules above | `rc=1` (14 exact `done` errors, 0 warnings) | `20s` | — |
 
-> Verification standards: zero `sorry`, zero `admit`, zero `native_decide`, zero custom `axiom`, zero `maxHeartbeats` overrides across all 20 files. All 29 theorems/lemmas in `HalfRadius.lean`, all **80 public theorems/lemmas** across the 4 Wave 10 modules (`AutoReversalL02`: 24, `MEQC2AndLinialShoshani`: 17, `SkewPencilAndDeletion`: 16, `MultiRootBounds`: 23), all **91 public theorems/lemmas** across the 3 `§5.17` pure-`CH`-closure modules (`ClosureReductions`: 33 [incl. 2 axiom-free], `AllQComplementaryGames`: 41, `AllQPowerBall`: 17 [incl. 1 in `[propext, Quot.sound]`]), all **50 public theorems/lemmas** across the 2 `§5.18` modules (`SylvesterKonigHall`: 27, `ParabolicAndPKER`: 23), and all **47 public theorems/lemmas** across the 2 `§5.19` Cycle 2 modules (`BHallAndDetuning`: 27, `InRegularPKERAndIsotonePE`: 20) are verified via `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`. *(Pre-existing `Try this: ring_nf` info messages appear in `Core`, `HodgeAndFredholm`, and `GapComplex` with zero warnings.)*
+> Verification standards: zero `sorry`, zero `admit`, zero `native_decide`, zero custom `axiom`, zero `maxHeartbeats` overrides across all 22 files. All 29 theorems/lemmas in `HalfRadius.lean`, all **80 public theorems/lemmas** across the 4 Wave 10 modules (`AutoReversalL02`: 24, `MEQC2AndLinialShoshani`: 17, `SkewPencilAndDeletion`: 16, `MultiRootBounds`: 23), all **91 public theorems/lemmas** across the 3 `§5.17` pure-`CH`-closure modules (`ClosureReductions`: 33 [incl. 2 axiom-free], `AllQComplementaryGames`: 41, `AllQPowerBall`: 17 [incl. 1 in `[propext, Quot.sound]`]), all **50 public theorems/lemmas** across the 2 `§5.18` modules (`SylvesterKonigHall`: 27, `ParabolicAndPKER`: 23), all **47 public theorems/lemmas** across the 2 `§5.19` Cycle 2 modules (`BHallAndDetuning`: 27, `InRegularPKERAndIsotonePE`: 20), and all **53 public theorems/lemmas** across the 2 `§5.20` Cycle 3 modules (`SixRegularCH4AndBHall`: 25, `IrregularPKERAndStrongPE`: 28 [incl. 2 in `[propext, Quot.sound]`]) are verified via `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`. *(Pre-existing `Try this: ring_nf` info messages appear in `Core`, `HodgeAndFredholm`, and `GapComplex` with zero warnings.)*
 
 ## Import DAG
 
@@ -76,6 +78,11 @@ flowchart TD
   PAP --> Cap
   BHall --> Cap
   InReg --> Cap
+  BHall --> SR["SixRegularCH4AndBHall.lean (§5.20 NEW)"]
+  ACG --> SR
+  InReg --> Irr["IrregularPKERAndStrongPE.lean (§5.20 NEW)"]
+  SR --> Cap
+  Irr --> Cap
 ```
 
 ## Public Theorem & Definition Highlights by Module
@@ -231,7 +238,24 @@ Shift-symmetric Abelian Cayley closure (`iterSumset`, `sumsetUnion`, `shiftSym_a
 | `ParabolicEnvelopeHoldsGen`, `ShiftedPinballPE`, `shiftedPinballPE_implies_pe`, `weakOrder_isotone_pe`, `tt_tournament_blowup_pe`, `star_skew_minimax_pe`, `theta_two_endpoint_pe` | **Theorem `S2-1`:** Shifted Pinball `PE` bridge, weak-order ordinal-sum `PE` (incl. all weighted `TT_k[T_1, …, T_k]` tournaments, closed-form clamped suffix sums), star skew-minimax `PE` (greedy threshold fill, zero ODE), and `θ = 2` endpoint closure on all finite posets via skew-averaging over `S = {b ∈ min(P) : z ≻ b}` |
 | `pathP4`, `weighted_P4_full_pe` | **Theorem `S2-4`:** explicit 4-branch monotone-cut (`{0}`, `{0,1}`, `{0,1,2}`) proof of full `PE` on all weighted directed paths `P_4` (`∀ w ≥ 0, ∀ θ ∈ [-2, 2]`) |
 
-### 20. `Capstone.lean` (§6 Live Open Goals — 14 exact `done` lines)
+### 20. `SixRegularCH4AndBHall.lean` (5 defs, 25 theorems/lemmas — NEW, `§5.20` Cycle 3 Slot 1 + Slot 2)
+| Theorem / Definition | Summary |
+|---|---|
+| `dRegular_qfree_pred2_eqc2`, `five_regular_qfree3_eqc2`, `six_regular_CH4_unconditional` | **Headline `Slot 1 Thm S1-5`:** unconditional `EQC(2)` for all `d ≥ 5` `d`-regular `QFree(d - 2)` digraphs (2-tier integer charging `d - 1` vs `d` targeting `d(d - 1)`, Case A spanning `C_d` + Case B `(d-1)`-cycle subcases), corollary `5`-regular `QFree(3)` `EQC(2)`, and **new open `CH(4)` case: every `6`-regular `QFree(4)` digraph has `25 ≤ n`** |
+| `bHall_of_capacity_split`, `bMHall_of_capacity_split`, `HasBMHallMatching`, `bMHallHolds_iff_hasBMHallMatching`, `HallPredHolds`, `HallSuccHolds`, `hallPred_implies_bHall`, `hallSucc_implies_bHall`, `hallPred_implies_bMHall`, `hallSucc_implies_bMHall` | **Capacity-split & `Prop C3-P1`:** fractional capacity-split bridges to `BHallHolds`/`BMHallHolds`, Hall-matching characterization via `Finset.all_card_le_biUnion_card_iff_exists_injective`, and In-Predecessor / Out-Successor Hall ⇒ `BHallHolds` & `BMHallHolds` |
+| `abelian_qfree2_sumset_hall`, `abelianQFree2Cayley`, `abelian_qfree2_cayley_bHall`, `abelian_qfree2_cayley_eqc2`, `abelian_qfree4_cayley_CH4` | **Headline `Slot 2 Thms 1–2` (`Thm C3-AB`):** Kneser induction via `kneser_two` proving `|S| ≤ |(D + S) \ D|` on every finite `AddCommGroup` `QFree(2)` generating set, yielding universal `BHallHolds` & `EQC(2)` on all finite Abelian `QFree(2)` Cayley digraphs, plus on `QFree(4)` `4|S| + 1 ≤ |G|`, `WeightedCHAt 4`, and uniform-Eulerian `x = 1/|G|` `CH(4)` *(honest clarification: full non-uniform Weighted-Eulerian `CH(4)` on Abelian `QFree(4)` Cayley digraphs embeds arbitrary Eulerian `QFree(4)` digraphs and so is equivalent to the open conjecture)* |
+| `dInRegular_acyclicNbr_hallPred_and_bHall`, `dOutRegular_acyclicNbr_hallSucc_and_bHall`, `dRegular_qfree_d_bHall`, `IsTournament`, `regTournament_le9_hallPred` | **`Slot 2 Thm 3` / `Slot 1 Thm S1-4(a)`:** `d`-in-regular / `d`-out-regular acyclic-neighborhood (incl. `d`-regular `QFree(d)`) `HallPred`/`HallSucc` & `BHallHolds`, plus `HallPred` on all regular tournaments with `n ≤ 9` |
+| `poset_bUnifHall_and_bMHall`, `poset_bMHall`, `poset_strict_linial_shoshani`, `regTournament_bHall`, `maxDeg2_eulerian_bHall`, `dRegular_qfree_pred_bHall`, `bMHall_L_DEL1` | **`Slot 1 Thms S1-1, S1-2, S1-3, S1-4(b), S1-6(1)`:** strict Linial–Shoshani & `BMHallHolds` on all finite posets, `BHallHolds` on regular tournaments, `Δ ≤ 2` Eulerian digraphs, and `d ≥ 3` `d`-regular `QFree(d - 1)` digraphs, plus backwards `L-DEL1` deletion law `BMHallHolds (D - e) → BMHallHolds D` |
+
+### 21. `IrregularPKERAndStrongPE.lean` (10 defs, 28 theorems/lemmas — NEW, `§5.20` Cycle 3 Slot 3)
+| Theorem / Definition | Summary |
+|---|---|
+| `deltaInLe2_qfree2_pker`, `deltaInLeQ_qfreeQ_deltaOut_ge_deltaIn`, `dInRegular_qfreeQ_pker_half`, `four_inRegular_qfree4_pker_ch4`, `nearInRegular_qfreeQ_pker`, `inDeg_3_4_qfree4_pker_ch4`, `irregular_boundedInDeg_spread_pker`, `irregular_boundedInDeg_boundary_pker`, `inDeg_1_3_qfree3_pker_ch3`, `inDeg_2_4_qfree4_pker_ch3` | **`Slot 3 Thms 3C-1, 3C-2`:** unconditional `PKER(Q, c)` closures for all `Δ⁻ ≤ 2` `QFree(2)` (`∀ c > 1/2`), universal out-degree floor `δ⁺ ≥ δ⁻` (`Δ⁻ ≤ Q, c ≥ 1/2`), all `d`-in-regular `QFree(Q)` (`d ≤ Q, ∀ c ≥ 1/2`, incl. `4`-in-reg `QFree(4)`), near-in-regular `{d-1, d}` (`∀ c > 1/2`, incl. `{3,4}` at `c=1`), and irregular spread/boundary bounds (`1≤d⁻≤3` `QFree(3)` & `2≤d⁻≤4` `QFree(4)` at `c=3/2`) |
+| `beyondGirth_inRegular_succ_pker`, `five_inRegular_qfree4_pker_ch4`, `beyondGirth_inRegular_le2Q_pker`, `beyondGirth_nearInRegular_pker`, `inDeg_4_5_qfree4_pker_ch3` | **`Slot 3 Thm 3C-3` (Beyond-Girth `PKER`):** via `deltaInGe2_pointwise_kInBall_ge_two_k`, closes all `(Q+1)`-in-regular `QFree(Q)` (`∀ c > 1/2`, incl. `5`-in-reg `QFree(4)` at `c=1`), all `d`-in-regular (`d ≤ 2Q`), and near-in-regular `{Q, Q+1}` `QFree(Q)` (`∀ c > 1`, incl. `{4,5}` `QFree(4)` at `c=3/2`) |
+| `posetQuadQ`, `IsotoneSkewConeR`, `IsUpSet`, `posetSymE`, `posetSkewU`, `StrongQuadSionPE`, `strongQuadratic_universal_identity`, `strongQuadSionPE_implies_shiftedPinballPE`, `strongQuadSionPE_implies_full_PE` | **`Slot 3 Thm 3A-1(5)` (`S2-C1b++`):** exact universal strong-quadratic identity, Shifted Pinball `PE` bridge, and full `PE` (`∀ θ ∈ [-2, 2]`) for all unbounded `C ∈ R(P)` from `S2-C1b++(P) ∧ S2-C1b++(P.rev)` |
+| `strongQuadSionPE_singleton`, `posetSeries`, `posetSeries_isTransitive`, `strongQuadSionPE_series`, `posetParallel`, `posetParallel_isTransitive`, `strongQuadSionPE_parallel`, `modSubst`, `modSubst_isTransitive`, `strongQuadSionPE_modular_subst`, `posetN`, `posetN_isTransitive`, `strongQuadSionPE_N_poset`, `strongQuadSionPE_N_poset_rev` | **`Slot 3 Thm 3A-2` (`Gen(⊕, ⊔, N[·])`):** closure of `StrongQuadSionPE` under singletons, series `⊕`, parallel `⊔`, general modular substitution `P[Q_1, …, Q_k]`, and the 4-vertex prime `N`-poset + dual `N.rev` via explicit 3-piece curve & exact 4-term SoS *(honest fix: corrected Slot 3 cone inequality typo from `C_{01} ≥ -C_{03}` to the true `C_{01} ≤ C_{03}` implied by `1 ≻ 3, 0 ∥ 1, 3`)* |
+
+### 22. `Capstone.lean` (§6 Live Open Goals — 14 exact `done` lines)
 1. `LiteralCH3_via_SharpCubicWall` (original §6 Goal 1)
 2. `LiteralCH3_via_MinimalWeightedCE` (original §6 Goal 2)
 3. `LiteralAllQCH_via_FredholmBinomial` (original §6 Goal 3)
@@ -254,7 +278,7 @@ On Windows Git Bash (strictly **one** `lean` process at a time, `;`-separated Wi
 ```bash
 export PATH="$HOME/.elan/bin:$PATH"
 mkdir -p /c/Users/briel/ch-datg-oleans/LeanCH/DATG
-for MOD in Core HodgeAndFredholm OAIAndMinimalCE GapComplex AllQTower AllQOAIAndL02 CayleyPBAndL03 HalfRadius AutoReversalL02 MEQC2AndLinialShoshani SkewPencilAndDeletion MultiRootBounds ClosureReductions AllQComplementaryGames AllQPowerBall SylvesterKonigHall ParabolicAndPKER BHallAndDetuning InRegularPKERAndIsotonePE; do
+for MOD in Core HodgeAndFredholm OAIAndMinimalCE GapComplex AllQTower AllQOAIAndL02 CayleyPBAndL03 HalfRadius AutoReversalL02 MEQC2AndLinialShoshani SkewPencilAndDeletion MultiRootBounds ClosureReductions AllQComplementaryGames AllQPowerBall SylvesterKonigHall ParabolicAndPKER BHallAndDetuning InRegularPKERAndIsotonePE SixRegularCH4AndBHall IrregularPKERAndStrongPE; do
   lake env bash -c "export LEAN_PATH=\"C:/Users/briel/ch-datg-oleans;\${LEAN_PATH}\"; lean -R . -o \"C:/Users/briel/ch-datg-oleans/LeanCH/DATG/${MOD}.olean\" \"LeanCH/DATG/${MOD}.lean\""
 done
 # Verify §6 open goals (fails strictly at the 14 `done` lines):
