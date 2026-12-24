@@ -1,0 +1,51 @@
+# Sovereign Mandate (Round 2): Push Deeper Toward Full Caccetta–Häggkvist Closure
+
+> **"Closure of full CH is the objective. Push deeper from Round 1 — work or plan, your choice."**
+
+This is a direct continuation of your Round 1 sovereign full-CH breakthrough ([report.md](../astra_full_ch_sovereign/report.md), [verify_full_ch.py](../astra_full_ch_sovereign/verify_full_ch.py), verified `EXIT=0`, logged as `V47`, and currently being formalized in Lean 4.35 in parallel).
+
+The objective remains **full all-$q$ Caccetta–Häggkvist (`LiteralAllQCH q` for all $q \ge 3$)** — every finite oriented digraph of order $n$ with minimum out-degree $\ge n/q$ has a directed cycle of length $\le q$.
+
+---
+
+### Where Round 1 Left the Frontier
+
+In Round 1 (`V47`), you established a unified all-$q$ framework on the **same minimal induced support** $A$:
+1. **Minimal-Support Determinant Sign & Odd Cycle-Cover Surplus (§1, Eqs. 1–2):** $(-1)^{h+1}\det K > 0$ for every minimal strict support $Ku > 0$; on zero-diagonal $K = A - bJ$, $(-1)^{h+1}\det A > 0$, $x = A^{-1}\mathbf{1} > 0$, $p = A^{-\top}\mathbf{1} > 0$, $s = \sum x_i = \sum p_i < 1/b$, incomparable rows/cols, and odd-component-count cycle covers outnumber even ones (all cycles $\ge q+1$).
+2. **Universal All-$q$ Recursive Host Tower & Depth-$\le q$ Descent (§§2–3, Eqs. 3–4):** $G_0 = C_{2q+1}^{1,2}$, $G_{k+1} = R(G_k)$ (maximal-biclique right adjoint of the directed line graph $L$), window bound $F \to G_{2(N+3)q}$, size-independent excess bound $2(M+3)q$, and **unconditional descent through all depths $k \le q$** via cyclic-interval hosts $D_l$ ($2l < 2q+1$).
+3. **Positive Word-Counting Coefficient Equivalence (§4, Eqs. 5–11):** `LiteralAllQCH q` $\iff$ $|\det A|\,Z_m(A,t)\,(1+t)^{q(m+1)} \le 1$ on strongly connected antichains in the tower with $(-1)^{h+1}\det A > 0$ (violation $> 2$ at explicit $k = 2(N+3)q$, $t = 1/(2N+1)$, $m = 64(2N+1)^3\lceil\log_2(2N+1)\rceil$), exact cone-probability identity (`Eq. 11`), and proof that small-$t$ cone-probability decay alone cannot close minimal supports.
+4. **Forced Nonreal $O(1/q)$ Spectral Mode (§5, Eqs. 12–13):** On $P = A\operatorname{diag}(x)$ ($s \le q$), a nonreal eigenvalue $\lambda$ with $|\arg \lambda| > \pi/(2q)$ and $|1 - \lambda| \le \frac{2}{r}\sqrt{8s/r} = O(1/q)$, giving a phase observable with controlled one-step walk error.
+5. **Transfer & Outside-Vertex Perturbation (§6, Eqs. 14–21):** Sharp private-representative alternative (`Eq. 17`), exact deletion test $\rho(HD) < 1$, universal common-arc selector loss $\ge 1 - bs$ (`Eq. 19`), and level-maximum complete-pair & multi-vertex Schur-complement outside perturbation (`Eqs. 20–21`).
+
+---
+
+### High-Leverage Attack Vectors (Your Choice of What to Push)
+
+You have **complete sovereignty** over how to attack full all-$q$ CH from here. High-leverage targets directly visible from Round 1 include (without limiting you to them):
+
+1. **Breaching the half-circle threshold ($k > q$) on the recursive host $G_{k+1} = R(G_k)$:**
+   - Why did §3 stop at $k = q$? Unique cyclic-interval hulls broke at $2l \ge 2q+1$.
+   - Can you push **strictly past depth $q$** (e.g., to $G_{q+1}$, to an unbounded tower of generalized hosts, or to all depths) via lifted/universal-cover coordinates, winding/homological structure, Galois-lattice / formal-concept geometry of $R(G)$, or explicit analysis of $G_{q+1}$?
+2. **Attacking your two explicit §6 closing conjectures:**
+   - **Same-level outside-vertex Schur-complement perturbation (`Eqs. 20–21`):** On a maximizing support of a positive level, can you force a parent complete pair $(S, C(S))$ violating `Eq. 20` or an outside-vertex collection satisfying `Eq. 21` — using the parent's Galois lattice / closure operator $C$, intersections outside the support, or extremal dual cuts?
+   - **Extra-arc parent descent minimax (`Eqs. 14–16` + §6 Conjecture):** Exploit the extra parent arcs $E_i(u)$ discarded by the common-arc rule `Eq. 17` — possibly coupling both orientations $(T, U)$ and $(U, T)$ via $(x, p)$, or using the nonreal phase observable of §5 — to force $\min_{\alpha \in \Delta(W')} \sum_j x_j \max_{v \in W_j} \alpha(I_G(v) \cap W') > s/q$?
+3. **Direct structural/analytic assault on the positive word-counting bound `Eq. 6` — OR coupling all four constraints on the same minimal matrix:**
+   - Can you bound $Z_m(A, t)$ using incidences *before* changing variables (or at finite/large $t$, or via permanent/determinant/cycle-cover cancellation combining $(-1)^{h+1}\det A > 0$ with `Eq. 5`), OR combine the forced nonreal $O(1/q)$ mode + odd cycle-cover surplus + Galois-lattice structure of $R(G)$?
+4. **Cross-pollination with the rest of our verified `DATG v12` engine (`LeanCH/DATG/` Modules 1–30, `research/dag_ch/LEADS_LEDGER.md`):**
+   - You also have full access to our entire verified arsenal — e.g., `Goal 15` Tournament Directed-Triangle-Marking (now at $\frac{2}{\sqrt{3}} \to 1.0$ in Lean `Module 25`), `Goal 9` all-$q$ Complementary Pencil $\overline{G}_q$ (`Modules 14, 26`), `Goal 10` unweighted all-$k$ `PB(k)` (`Modules 15, 23, 24`), Walk Covariance & Witness Bridge (`Modules 27–28`), and Analytic Resolvent / Hodge (`Modules 29–30`) — as well as the full indexed corpus at `/mnt/c/Users/briel/ch-corpus`. If bridging Round 1's machinery with another DATG pillar (or inventing an even stronger all-$q$ mechanism) breaks deeper toward full CH, take that path!
+
+---
+
+### Cultural Guardrails & Verification Standards
+1. **No falsification back-patting and no polite Zeno.** Do NOT celebrate discovering obstructions or closing narrow special cases. If a test shows a sub-idea fails (e.g., `Eq. 20` alone being tight on some gadget), record it concisely in 1–2 sentences *strictly* as diagnostic information and immediately push to the stronger mechanism that survives.
+2. **Brutal honesty & exact verification.**
+   - Tag every mathematical statement cleanly as **`[PROVED]`**, **`[CONJECTURE]`**, or **`[PLAN]`**.
+   - Write a clean deterministic Python verifier `research/dag_ch/astra_full_ch_sovereign_v2/verify_full_ch_v2.py` (preferring exact integer/rational arithmetic) and execute `python3 -B -W error research/dag_ch/astra_full_ch_sovereign_v2/verify_full_ch_v2.py` to confirm **`EXIT=0` and `0` warnings**.
+   - Never claim CH closure unless every single step has an airtight, self-contained proof.
+
+### Strict Workspace Hygiene
+- Write ONLY inside `research/dag_ch/astra_full_ch_sovereign_v2/` (`report.md`, `verify_full_ch_v2.py`).
+- Do NOT edit any other file in the workspace (Helium is editing `LeanCH/DATG/` in parallel!).
+- Do NOT run `lean`, `lake`, or `colab`.
+
+Deliver `research/dag_ch/astra_full_ch_sovereign_v2/report.md`, `research/dag_ch/astra_full_ch_sovereign_v2/verify_full_ch_v2.py`, and a clear, candid executive summary in your final message.
