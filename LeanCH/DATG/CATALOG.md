@@ -1,6 +1,6 @@
 # DATG Lean Theorem Catalog (`namespace DATG.Capstone`)
 
-Stage 2 modularization of the 36,408-line monolith `LeanCH/DATG/Capstone.lean` (`592de07`) into **23 zero-`sorry`, zero-warning reusable library modules** plus a **385-line thin `Capstone.lean`**, adding Carbon's `DATG v10-HR` half-radius module `HalfRadius.lean` (`§5.15`), the **4 modular Wave 10 leaf modules** (`§5.16`: `AutoReversalL02.lean`, `MEQC2AndLinialShoshani.lean`, `SkewPencilAndDeletion.lean`, `MultiRootBounds.lean`), the **3 modular pure-`CH`-closure leaf modules** (`§5.17`: `ClosureReductions.lean`, `AllQComplementaryGames.lean`, `AllQPowerBall.lean`), the **2 modular Cycle 1 / Gate 2–3 closure leaf modules** (`§5.18`: `SylvesterKonigHall.lean`, `ParabolicAndPKER.lean`), the **2 modular Cycle 2 closure leaf modules** (`§5.19`: `BHallAndDetuning.lean`, `InRegularPKERAndIsotonePE.lean`), the **2 modular Cycle 3 closure leaf modules** (`§5.20`: `SixRegularCH4AndBHall.lean`, `IrregularPKERAndStrongPE.lean`), and the **2 modular Astra 6.3 Ultra closure leaf modules** (`§5.21`: `VertexTransitiveBHallAndCommutant.lean`, `ThreeRegAllKPBAndIntervalPE.lean`).
+Stage 2 modularization of the 36,408-line monolith `LeanCH/DATG/Capstone.lean` (`592de07`) into **24 zero-`sorry`, zero-warning reusable library modules** plus a **403-line thin `Capstone.lean`**, adding Carbon's `DATG v10-HR` half-radius module `HalfRadius.lean` (`§5.15`), the **4 modular Wave 10 leaf modules** (`§5.16`: `AutoReversalL02.lean`, `MEQC2AndLinialShoshani.lean`, `SkewPencilAndDeletion.lean`, `MultiRootBounds.lean`), the **3 modular pure-`CH`-closure leaf modules** (`§5.17`: `ClosureReductions.lean`, `AllQComplementaryGames.lean`, `AllQPowerBall.lean`), the **2 modular Cycle 1 / Gate 2–3 closure leaf modules** (`§5.18`: `SylvesterKonigHall.lean`, `ParabolicAndPKER.lean`), the **2 modular Cycle 2 closure leaf modules** (`§5.19`: `BHallAndDetuning.lean`, `InRegularPKERAndIsotonePE.lean`), the **2 modular Cycle 3 closure leaf modules** (`§5.20`: `SixRegularCH4AndBHall.lean`, `IrregularPKERAndStrongPE.lean`), the **2 modular Astra 6.3 Ultra closure leaf modules** (`§5.21`: `VertexTransitiveBHallAndCommutant.lean`, `ThreeRegAllKPBAndIntervalPE.lean`), and the **purely general-graph reductions & transfer leaf module** (`§5.22`: `GeneralReductionsAndTransfer.lean`).
 
 All declaration names remain verbatim in `namespace DATG.Capstone` (100% backwards-compatible; 16 internal helper declarations had `private` removed solely for cross-module visibility).
 
@@ -31,9 +31,10 @@ All declaration names remain verbatim in `namespace DATG.Capstone` (100% backwar
 | 21 | [`IrregularPKERAndStrongPE.lean`](IrregularPKERAndStrongPE.lean) | 2,085 | `§5.20` *(NEW — Cycle 3 Slot 3)* | `LeanCH.DATG.InRegularPKERAndIsotonePE` | `rc=0`, 0 warnings | `56s` | `26.59 MB` |
 | 22 | [`VertexTransitiveBHallAndCommutant.lean`](VertexTransitiveBHallAndCommutant.lean) | 1,683 | `§5.21` *(NEW — Astra #1 Thms 2–3, Lem 4, Thm 5, Cor 5.1)* | `LeanCH.DATG.SixRegularCH4AndBHall` | `rc=0`, 0 warnings | `27.8s` | `4.56 MB` |
 | 23 | [`ThreeRegAllKPBAndIntervalPE.lean`](ThreeRegAllKPBAndIntervalPE.lean) | 4,033 | `§5.21` *(NEW — Astra #2 §1.1, §2.2–2.4, §3.1, §5)* | `LeanCH.DATG.IrregularPKERAndStrongPE` | `rc=0`, 0 warnings | `52.0s` | `22.78 MB` |
-| — | [`Capstone.lean`](Capstone.lean) | 385 | `§6` (7 prior + 5 `§5.17` + 1 `§5.18` + 1 `§5.19` `done` open goals) | All 23 modules above | `rc=1` (14 exact `done` errors, 0 warnings) | `20.5s` | — |
+| 24 | [`GeneralReductionsAndTransfer.lean`](GeneralReductionsAndTransfer.lean) | 2,545 | `§5.22` *(NEW — Astra A §1 + Astra B §§1.1, 2, 6.1)* | `LeanCH.DATG.SixRegularCH4AndBHall`, `LeanCH.DATG.MultiRootBounds` | `rc=0`, 0 warnings | `41s` | `8.95 MB` |
+| — | [`Capstone.lean`](Capstone.lean) | 403 | `§6` (7 prior + 5 `§5.17` + 1 `§5.18` + 1 `§5.19` + 1 `§5.22` `done` open goals) | All 24 modules above | `rc=1` (15 exact `done` errors, 0 warnings) | `33s` | — |
 
-> Verification standards: zero `sorry`, zero `admit`, zero `native_decide`, zero custom `axiom`, zero `maxHeartbeats` overrides across all 24 files. All 29 theorems/lemmas in `HalfRadius.lean`, all **80 public theorems/lemmas** across the 4 Wave 10 modules (`AutoReversalL02`: 24, `MEQC2AndLinialShoshani`: 17, `SkewPencilAndDeletion`: 16, `MultiRootBounds`: 23), all **91 public theorems/lemmas** across the 3 `§5.17` pure-`CH`-closure modules (`ClosureReductions`: 33 [incl. 2 axiom-free], `AllQComplementaryGames`: 41, `AllQPowerBall`: 17 [incl. 1 in `[propext, Quot.sound]`]), all **50 public theorems/lemmas** across the 2 `§5.18` modules (`SylvesterKonigHall`: 27, `ParabolicAndPKER`: 23), all **47 public theorems/lemmas** across the 2 `§5.19` Cycle 2 modules (`BHallAndDetuning`: 27, `InRegularPKERAndIsotonePE`: 20), all **53 public theorems/lemmas** across the 2 `§5.20` Cycle 3 modules (`SixRegularCH4AndBHall`: 25, `IrregularPKERAndStrongPE`: 28 [incl. 2 in `[propext, Quot.sound]`]), and all **29 public theorems/lemmas** across the 2 `§5.21` Astra 6.3 Ultra closure modules (`VertexTransitiveBHallAndCommutant`: 16, `ThreeRegAllKPBAndIntervalPE`: 13) are verified via `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`. *(Pre-existing `Try this: ring_nf` info messages appear in `Core`, `HodgeAndFredholm`, and `GapComplex` with zero warnings.)*
+> Verification standards: zero `sorry`, zero `admit`, zero `native_decide`, zero custom `axiom`, zero `maxHeartbeats` overrides across all 25 files. All 29 theorems/lemmas in `HalfRadius.lean`, all **80 public theorems/lemmas** across the 4 Wave 10 modules (`AutoReversalL02`: 24, `MEQC2AndLinialShoshani`: 17, `SkewPencilAndDeletion`: 16, `MultiRootBounds`: 23), all **91 public theorems/lemmas** across the 3 `§5.17` pure-`CH`-closure modules (`ClosureReductions`: 33 [incl. 2 axiom-free], `AllQComplementaryGames`: 41, `AllQPowerBall`: 17 [incl. 1 in `[propext, Quot.sound]`]), all **50 public theorems/lemmas** across the 2 `§5.18` modules (`SylvesterKonigHall`: 27, `ParabolicAndPKER`: 23), all **47 public theorems/lemmas** across the 2 `§5.19` Cycle 2 modules (`BHallAndDetuning`: 27, `InRegularPKERAndIsotonePE`: 20), all **53 public theorems/lemmas** across the 2 `§5.20` Cycle 3 modules (`SixRegularCH4AndBHall`: 25, `IrregularPKERAndStrongPE`: 28 [incl. 2 in `[propext, Quot.sound]`]), all **29 public theorems/lemmas** across the 2 `§5.21` Astra 6.3 Ultra closure modules (`VertexTransitiveBHallAndCommutant`: 16, `ThreeRegAllKPBAndIntervalPE`: 13), and all **29 public theorems/lemmas** in the `§5.22` general-graph module (`GeneralReductionsAndTransfer`: 29 [incl. 3 in `[propext, Quot.sound]`]) are verified via `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`. *(Pre-existing `Try this: ring_nf` info messages appear in `Core`, `HodgeAndFredholm`, and `GapComplex` with zero warnings.)*
 
 ## Import DAG
 
@@ -65,7 +66,7 @@ flowchart TD
   HR --> AQP
   SPD --> AQP
   ARL --> AQP
-  MRB --> Cap["Capstone.lean (§6 Open Goals 1–14)"]
+  MRB --> Cap["Capstone.lean (§6 Open Goals 1–15)"]
   CR --> Cap
   CR --> SKH["SylvesterKonigHall.lean (§5.18)"]
   CR --> PAP["ParabolicAndPKER.lean (§5.18)"]
@@ -89,6 +90,9 @@ flowchart TD
   Irr --> TRK["ThreeRegAllKPBAndIntervalPE.lean (§5.21 NEW)"]
   VTB --> Cap
   TRK --> Cap
+  SR --> GRT["GeneralReductionsAndTransfer.lean (§5.22 NEW)"]
+  MRB --> GRT
+  GRT --> Cap
 ```
 
 ## Public Theorem & Definition Highlights by Module
@@ -280,7 +284,15 @@ Shift-symmetric Abelian Cayley closure (`iterSumset`, `sumsetUnion`, `shiftSym_a
 | `twoBall_preserving_arcDeletion_pe`, `twoBall_preserving_strict_arcDeletion_no_nonneg_row` | **Astra #2 §3.1:** `H_2`-preserving arc deletion `D_0 ↦ D` transfers `ParabolicEnvelopeHolds`, and strict arc deletion rules out nonnegative rows |
 | `cyclePower_tightVertex_pker_regular` | **Astra #2 §1.1:** for `c > 1/2` on `QFree(2)`, a `k`-power of an `h`-cycle with `-(2 M(c) 1)_i ≤ 0` and one vertex of out-degree `k` forces every cycle vertex to have `outDeg = inDeg = k` |
 
-### 24. `Capstone.lean` (§6 Live Open Goals — 14 exact `done` lines)
+### 24. `GeneralReductionsAndTransfer.lean` (10 defs, 29 theorems/lemmas — NEW, `§5.22` Astra A §1 + Astra B §§1.1, 2, 6.1)
+| Theorem / Definition | Summary |
+|---|---|
+| `WeightedEulerianCH4`, `weightedEulerianCH4_implies_row_le_one`, `circulantBlock`, `circulantBlock_outDeg`, `circulantBlock_inDeg`, `circulantBlock_isEulerian`, `circulantBlock_not_hasDirectedCycleLe_four`, `circulantBlowup`, `circulantBlowup_not_hasDirectedCycleLe_four`, `circulantBlowup_outDeg`, `circulantBlowup_inDeg`, `circulantBlowup_arcCount`, `unweighted_eulerian_qfree4_four_arcs_le_iff_weightedEulerianCH4`, `asymptotic_eulerian_qfree4_implies_weightedEulerianCH4` | **Astra B §1.1 (Circulant-Blowup Diagonal Recovery):** replaces vertex `i` by `J(4 k a_i, k a_i - 1)` with complete joins, proving exact equivalence between unweighted Eulerian `QFree(4)` `4\|A\| ≤ m(m - 1)` and full real `WeightedEulerianCH4`, plus asymptotic `4\|A\| ≤ (1 + o(1)) m²` sufficiency |
+| `IsTriangleFreeMarking`, `triangleFreeMarking_iff_twoBall_subset`, `triangleFreeMarking_not_hasDirectedCycleLe_four`, `qfree4_exists_host_tournament`, `cyclicShiftBalanceLift`, `tournament_triangle_marking_iff_weightedEulerianCH4`, `tournament_triangle_marking_implies_weightedEulerianCH4` | **Astra B §2, Theorem 2 (Pure Tournament Directed-Triangle-Marking Equivalence):** characterizes `A ⊆ T` using ≤ 1 arc per directed 3-cycle of `T` via `A.cumBall 2 ⊆ T` (automatically `QFree(4)`), constructs host tournaments for every `QFree(4)` digraph, builds the `h = 4M + 1` cyclic-shift balance lift with exact `ℤ` identity `4\|A_lift\| - (hn)(hn-1) = h(4 ∑ min(d⁺, d⁻) - n(n-1))`, and proves exact equivalence with `WeightedEulerianCH4` |
+| `outBdry`, `outClos`, `extSet`, `IsLocalMinFragment`, `internalKOutBall`, `biUnion_outNbrs_eq_kOutImage`, `outClos_eq_closedOutBall_one`, `outClos_union`, `outBdry_add_card_eq_outClos`, `card_internalKOutBall_eq_induced`, `minFragment_exterior_expansion`, `minFragment_ball_transfer`, `minFragment_saturated_ball_identity`, `minFragment_rev_pb_transfer`, `subsetDeficitK_minFragment_exterior_lt` | **Astra A §1 (Universal Sharp Minimum-Fragment Ball Transfer):** exterior expansion `(1)`, sharp subtraction-free `ℕ` ball transfer `(2)` (plus induced-subdigraph bridge `card_internalKOutBall_eq_induced`), saturated exact partition identity `(3)`, reversal `PB(k)` transfer & `ℤ` surplus `(6)`, and unamplified `SubsetDeficitK` exterior bound `\|extSet D S\| < (k - 1) \|outBdry D S\|` |
+| `sylvesterOp`, `sylvesterOp_mem_twoBall`, `rectangle_moment_preservation_kernel_bound` | **Astra B §6.1, Eq. `(9)` (Sharp Rectangle Moment-Preservation Obstruction):** over any field `𝔽` and any `OrientedDigraph n`, rank-`p` left moment preservation `C X e_j = λ_j C e_j` on `S` (with `S × T ⊆ A(D)`, `\|U₀\| < p`, `\|V₀\| < \|T\|`) forces `(p - \|U₀\|)(\|T\| - \|V₀\|) ≤ finrank ker (sylvesterOp 𝔽 D X Y)` |
+
+### 25. `Capstone.lean` (§6 Live Open Goals — 15 exact `done` lines)
 1. `LiteralCH3_via_SharpCubicWall` (original §6 Goal 1)
 2. `LiteralCH3_via_MinimalWeightedCE` (original §6 Goal 2)
 3. `LiteralAllQCH_via_FredholmBinomial` (original §6 Goal 3)
@@ -295,6 +307,7 @@ Shift-symmetric Abelian Cayley closure (`iterSumset`, `sumsetUnion`, `shiftSym_a
 12. `LiteralCH3_and_CH4_via_SignedBisectionCut` *(NEW §5.17 — reduces unrestricted `LiteralCH3 ∧ LiteralAllQCH 4` to the signed-energy bisection cut on `QFree(3)` and `QFree(4)`)*
 13. `LiteralCH3_and_CH4_via_ParabolicEnvelope` *(NEW §5.18 — reduces unrestricted `LiteralCH3 ∧ LiteralAllQCH 4` directly to `ParabolicEnvelopeHolds D w` on `QFree(3)` and `QFree(4)`, zero cyclic lift and zero `det M(1) ≠ 0`!)*
 14. `WeightedEulerianCH4_via_CombinatorialBHall` *(NEW §5.19 — reduces Weighted-Eulerian & Regular `CH(4)` to pure combinatorial `BHallHolds E`, `∀ W ⊆ H_2(E), |F_P(W)| + |F_Q(W)| ≤ |W|`, zero matrices or determinants!)*
+15. `WeightedEulerianCH4_via_TournamentTriangleMarking` *(NEW §5.22 — reduces Weighted-Eulerian & Regular `CH(4)` to pure balance-free, girth-free tournament directed-triangle marking `∀ T A, IsTriangleFreeMarking T A → 4 ∑ min(d_A^+, d_A^-) ≤ n(n - 1)`!)*
 
 ## Local External-`.olean` Verification Recipe (Zero `.olean` in OneDrive)
 
@@ -303,9 +316,9 @@ On Windows Git Bash (strictly **one** `lean` process at a time, `;`-separated Wi
 ```bash
 export PATH="$HOME/.elan/bin:$PATH"
 mkdir -p /c/Users/briel/ch-datg-oleans/LeanCH/DATG
-for MOD in Core HodgeAndFredholm OAIAndMinimalCE GapComplex AllQTower AllQOAIAndL02 CayleyPBAndL03 HalfRadius AutoReversalL02 MEQC2AndLinialShoshani SkewPencilAndDeletion MultiRootBounds ClosureReductions AllQComplementaryGames AllQPowerBall SylvesterKonigHall ParabolicAndPKER BHallAndDetuning InRegularPKERAndIsotonePE SixRegularCH4AndBHall IrregularPKERAndStrongPE VertexTransitiveBHallAndCommutant ThreeRegAllKPBAndIntervalPE; do
+for MOD in Core HodgeAndFredholm OAIAndMinimalCE GapComplex AllQTower AllQOAIAndL02 CayleyPBAndL03 HalfRadius AutoReversalL02 MEQC2AndLinialShoshani SkewPencilAndDeletion MultiRootBounds ClosureReductions AllQComplementaryGames AllQPowerBall SylvesterKonigHall ParabolicAndPKER BHallAndDetuning InRegularPKERAndIsotonePE SixRegularCH4AndBHall IrregularPKERAndStrongPE VertexTransitiveBHallAndCommutant ThreeRegAllKPBAndIntervalPE GeneralReductionsAndTransfer; do
   lake env bash -c "export LEAN_PATH=\"C:/Users/briel/ch-datg-oleans;\${LEAN_PATH}\"; lean -R . -o \"C:/Users/briel/ch-datg-oleans/LeanCH/DATG/${MOD}.olean\" \"LeanCH/DATG/${MOD}.lean\""
 done
-# Verify §6 open goals (fails strictly at the 14 `done` lines):
+# Verify §6 open goals (fails strictly at the 15 `done` lines):
 lake env bash -c 'export LEAN_PATH="C:/Users/briel/ch-datg-oleans;${LEAN_PATH}"; lean -R . "LeanCH/DATG/Capstone.lean"'
 ```

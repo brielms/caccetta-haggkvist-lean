@@ -26,9 +26,10 @@
   21. `LeanCH.DATG.IrregularPKERAndStrongPE` — §5.20 (Cycle 3 Slot 3) irregular & beyond-girth `PKER(Q, c)` (`Δ⁻ ≤ 2`, `δ⁺ ≥ δ⁻`, `d`-in-reg `∀ c ≥ 1/2`, near-in-reg, spread/boundary, `(Q+1)`-in-reg `∀ c > 1/2`, `d ≤ 2Q` & `{Q, Q+1}` `∀ c > 1`) and Strong-Quadratic Sion Push-Down `S2-C1b++` on `Gen(⊕, ⊔, N[·])`
   22. `LeanCH.DATG.VertexTransitiveBHallAndCommutant` — §5.21 (Astra #1 Thms 2–3, Lem 4, Thm 5, Cor 5.1) universal vertex-transitive oriented `HallSucc`/`HallPred`/`B-HALL`/`EQC(2)` & all-group (incl. non-Abelian) `QFree(2)` Cayley Hall, uniform half-nonarc `BUnifHalfHall`/`BM-HALL` on all TT-free oriented graphs, all-rank/all-char generic nilpotent-chain & Eulerian commutant closure, and all-rank TT-free Eulerian detuned/untied Sylvester injectivity
   23. `LeanCH.DATG.ThreeRegAllKPBAndIntervalPE` — §5.21 (Astra #2 §1.1, §2.2–2.4, §3.1, §5) all-`k` 3-regular `QFree(k)` unweighted `PB(k)`, `StrongQuadSionPE` & full `PE` on all finite interval orders (incl. Ferrers `F_m`) and weighted crowns `Crown_m`, 2-ball-preserving arc-deletion `PE` transfer, and cycle-power tight-vertex `PKER` isolation
+  24. `LeanCH.DATG.GeneralReductionsAndTransfer` — §5.22 (Astra A §1 + Astra B §§1.1, 2, 6.1) purely general-graph circulant-blowup diagonal recovery, tournament directed-triangle-marking equivalence, universal sharp minimum-fragment ball transfer (`(1)–(3)`, `(6)`, `SubsetDeficitK` exterior bound), and sharp rectangle moment-preservation kernel obstruction
 
   See `LeanCH/DATG/CATALOG.md` for the full module index, import DAG, and theorem map.
-  Running `lean` on this file intentionally fails EXACTLY at the fourteen `done` open-goal lines in §6
+  Running `lean` on this file intentionally fails EXACTLY at the fifteen `done` open-goal lines in §6
   (0 warnings, 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `maxHeartbeats` bumps).
 -/
 import LeanCH.DATG.Core
@@ -54,6 +55,7 @@ import LeanCH.DATG.SixRegularCH4AndBHall
 import LeanCH.DATG.IrregularPKERAndStrongPE
 import LeanCH.DATG.VertexTransitiveBHallAndCommutant
 import LeanCH.DATG.ThreeRegAllKPBAndIntervalPE
+import LeanCH.DATG.GeneralReductionsAndTransfer
 
 open scoped BigOperators
 open Finset
@@ -67,7 +69,7 @@ namespace DATG.Capstone
     Everything in §§1–5 above is 100% proved with ZERO `sorry`, ZERO warnings,
     and axioms strictly within `[propext, Classical.choice, Quot.sound]`.
     Running `lake env lean LeanCH/DATG/Capstone.lean` intentionally fails
-    EXACTLY at the fourteen `done` lines below, printing the live open hypothesis
+    EXACTLY at the fifteen `done` lines below, printing the live open hypothesis
     set needed to close CH(3), Weighted-Eulerian CH(4), and all-`q` CH!
     ========================================================================== -/
 
@@ -380,6 +382,22 @@ theorem WeightedEulerianCH4_via_CombinatorialBHall
     (∃ i : Fin n, 0 < x i ∧ x i + 4 * (∑ j ∈ D.outNbrs i, x j) ≤ 1) := by
   refine bHall_qfree4_implies_weightedEulerianCH4 ?_ hn D hfree x hx_nn hx_sum heul
   intro m E hEfree hEeul
+  done
+
+/-- **LIVE OPEN GOAL 15 (Weighted-Eulerian & Regular `CH(4)` via Tournament Directed-Triangle Marking — §5.22, Astra B Thm 2):**
+    Fails at `done` with a tournament `T` and a subset `A ⊆ T` using at most one arc of every
+    directed 3-cycle of `T` (NO Eulerian/balance condition and NO `QFree(4)` test!), targeting
+    `4 * ∑ i, min (A.outDeg i) (A.inDeg i) ≤ n * (n - 1)`. Closing this proves unconditional
+    all-`n` Weighted-Eulerian and Regular `CH(4)`! -/
+theorem WeightedEulerianCH4_via_TournamentTriangleMarking
+    {n : ℕ} (hn : 0 < n) (D : OrientedDigraph n) (hfree : ¬D.hasDirectedCycleLe 4)
+    (x : Fin n → ℝ) (hx_nn : ∀ i : Fin n, 0 ≤ x i) (hx_sum : ∑ i, x i = 1)
+    (heul : ∀ i : Fin n, ∑ j ∈ D.outNbrs i, x j = ∑ j ∈ D.inNbrs i, x j) :
+    ((∑ i : Fin n, (x i) ^ 2) +
+      4 * (∑ i : Fin n, ∑ j : Fin n, x i * D.adjMat i j * x j) ≤ 1) ∧
+    (∃ i : Fin n, 0 < x i ∧ x i + 4 * (∑ j ∈ D.outNbrs i, x j) ≤ 1) := by
+  refine tournament_triangle_marking_implies_weightedEulerianCH4 ?_ hn D hfree x hx_nn hx_sum heul
+  intro m T A hM
   done
 
 end DATG.Capstone

@@ -1,0 +1,54 @@
+You are **Astra 6.3 Ultra — Zero-Fallback Closure Strike A (All-$d$, All-$k$ General-Graph `PB(k)`, `OAI(k)`, & Regular/Unrestricted `CH(q)` via Hamidoune Submodular Atoms — Goals 10 & 4)**.
+
+**HARD ZERO-FALLBACK MANDATE (READ FIRST — STRICTLY ENFORCED):**
+We are explicitly ending "infinite-family trophy drift" (polite Zeno).
+- **STRICTLY FORBIDDEN:** Do **NOT** retreat to proving another fixed small degree ($d = 4$, $d \le 10$, etc.), a fixed small girth/order, vertex-transitive/Cayley graphs, or another special poset subclass as a fallback deliverable!
+- **ONLY TWO ACCEPTABLE OUTCOMES:**
+  1. A **GENUINE ALL-$n$, ALL-DEGREE GENERAL-GRAPH THEOREM** closing (or proving a decisive all-$d$ reduction for) **All-$d$ Regular `QFree(k)` `PB(k)` / Regular `CH(q)`**, **Unrestricted Irregular `QFree(k)` `PB(k)` (`Goal 10`)**, or **Unrestricted `OAI(k)` / `¬StrictSubsetGrowthK k` (`Goal 4`)**; OR
+  2. A **SHARP ALL-$d$ STRUCTURAL OBSTRUCTION / EXACT COUNTEREXAMPLE** (either refuting `PB(k)` / a natural all-$d$ atomic strengthening at large $d$, OR proving an exact asymptotic barrier pinpointing precisely why submodular atom descent breaks at arbitrary $d$ and what genuinely all-$d$ invariant is required).
+
+### Verified Baseline (Read These First — Do NOT Re-Prove!)
+1. `research/dag_ch/astra_c4_ch3_ch4_pker_pe_allq/report.md` (§5: your own **35-line pure submodular atom proof** of ALL-$k$ 3-regular `QFree(k)` unweighted `PB(k)`: `∃ u, |B_k^+(u)| ≥ 3k` for ALL $k \ge 2$, now formalized in `LeanCH/DATG/ThreeRegAllKPBAndIntervalPE.lean`!).
+2. `research/dag_ch/astra_c4_bhall_detuning_ch4/report.md` (§2.1: your own **10-line Hamidoune submodular atom proof** closing all finite vertex-transitive oriented graphs, now formalized in `LeanCH/DATG/VertexTransitiveBHallAndCommutant.lean`!).
+3. `LeanCH/DATG/AllQPowerBall.lean` (`unweighted_pbK_implies_literalAllQCH_k_and_succ`: proving `∀ QFree(k) E, ∃ v, k * d⁺(v) ≤ |B_k^-(v)|` IMMEDIATELY closes **UNRESTRICTED `CH(k)` AND `CH(k+1)`**!) and `LeanCH/DATG/AllQOAIAndL02.lean` (`oaiK_implies_weightedCH_k`, `oaiK_implies_weightedEulerianCH_succ`, `no_strictSubsetGrowthK_implies_literalAllQCH`).
+4. `LeanCH/DATG/MultiRootBounds.lean` (`MR-1`–`MR-6`, Jacobsthal floor, `regular_CH4_closed_d_le_9`).
+
+### The Core General-Graph Barrier to Attack Head-On
+Notice the stunning pattern: **Hamidoune's submodular boundary method** on $b(S) = |O(S) \setminus S|$ simultaneously powered:
+- Hamidoune's 1981 proof of **ALL-$d$, ALL-$q$ Vertex-Transitive `CH(q)`**;
+- Your 10-line proof of **ALL-$d$ Vertex-Transitive `BHall`/`HallPred`**; AND
+- Your 35-line proof of **ALL-$k$ 3-Regular `QFree(k)` `PB(k)`**!
+
+Why did your 3-regular `PB(k)` proof stop at $d = 3$? Look at the two exact places $d = 3$ entered:
+1. **Boundary Drop:** For general $d$-regular `QFree(k)`, if every $u$ has $|B_k^+(u)| \le kd - 1$, then the last small layer $L_j(u)$ ($2 \le j \le k$) has $b(F) \le d - 1$ and $|F| + b(F) \le j d - 1$. A minimum-size $\kappa$-fragment $S$ ($b(S) = \kappa \le d - 1$) satisfies $b(S \cap F) \ge \kappa + 1$, so submodularity gives $b(S \cup F) \le \kappa + b(F) - (\kappa + 1) = b(F) - 1$ — which drops $b$ below $\kappa$ ONLY when $b(F) \le \kappa$, NOT when $\kappa < b(F) \le d - 1$!
+2. **Exterior Bound `(18)`:** For $d = 3$ and $b(S) = a \in \{1, 2\}$, $3|T| \ge 7g - 6a > 3(2k - a)$ worked because $d = 3$ forced $\le 3$ incidences per $x \in T \setminus C$ against a shortest cycle $C \subset D[T]$. For general $d$, a vertex $x \in T \setminus C$ can have up to $d$ incidences on one side (or bounded mixed incidences), while $|F \setminus S|$ can be up to $(d - 1)j - 1$ unless $|F \cap S|$ grows like $\Omega(j \cdot (d - \kappa))$ instead of just $j - 1$!
+
+### Four Concrete All-$d$, Arbitrary-Graph Attack Angles
+
+1. **Angle 1 (All-$d$ Regular `QFree(k)` `PB(k)` & Regular `CH(q)` via $\kappa$-Atom Internal Density + Induction on $d$!):**
+   - Look closely at what happens inside a global minimum-boundary atom $S$ with $b(S) = \kappa \le d - 1$ in a $d$-regular `QFree(k)` digraph!
+   - Every vertex $v \in S$ has **internal out-degree $\ge d - \kappa$** inside $D[S]$!
+   - If you run induction on $d$ (or on $|V|$, or apply `CH` / `PB` inside $D[S]$!): when $\kappa$ is small, $D[S]$ has high internal minimum out-degree $d - \kappa$, so for some $u \in S$ the internal ball $B_{j-1}^{D[S], +}(u) \subseteq F \cap S$ should have size **$\ge (j - 1)(d - \kappa)$** (NOT merely $j - 1$!!)!
+   - PLUG THAT IN: If $|F \cap S| \ge (j - 1)(d - \kappa)$ (or even better, if $S$ is a minimum-size atom minimizing $b(S)$ or the **Hamidoune $\alpha$-isoperimetric functional** $b(S) - \lambda |S|$), what happens to $|F \setminus S| = |F| - |F \cap S|$ and $b(S \cup F)$?!
+   - Specifically test **BOTH**:
+     - **(1a) Global Connectivity $\kappa$-Atom Descent:** Minimize $b(S)$ over all nonempty $S$ with nonempty exterior ($V \setminus (S \cup \partial S) \ne \emptyset$), yielding $\kappa \in \{1, \dots, d - 1\}$. Compare the internal growth in $D[S]$ (minimum out-degree $\ge d - \kappa$) with the exterior growth in $D[T]$ (minimum in-degree $\ge d - \kappa$!! Every vertex of $T = V \setminus (S \cup \partial S)$ has internal **in-degree $\ge d - \kappa$**, and only $\le \kappa d$ arcs enter/leave $T$!). Wait: if $D[T]$ has $\delta^-(D[T]) \ge d - \kappa$ AND `QFree(k)`, then by **induction on $d$** (or Shen's/Caccetta–Häggkvist lower bound on $D[T]$!), $|T| \ge k(d - \kappa) + 1$ IMMEDIATELY!! Compare $|T|$ vs $|F \setminus S|$!
+     - **(1b) Higher-Step / Iterated Submodular Boundaries $b_m(S) = |B_m^+(S) \setminus S|$ or Weighted Fractional Atoms ($b(S) - \lambda |S|$):** Notice $b_m(S) = |B_m^+(S) \setminus S|$ is ALSO submodular for every $m \ge 1$! Does a $k$-step or $\lambda$-weighted atom bypass the $b(F) > \kappa$ obstacle completely?!
+
+2. **Angle 2 (All-$d$ Direct Regular `CH(q)` / `OAI(k)` via Shen / Hamidoune Atom + Induction on $d$):**
+   - Remember: **Regular `CH(q)` (`n ≥ q d + 1` for ALL $d$-regular `QFree(q)` digraphs, ALL $d \ge 1$, ALL $q \ge 3$)** is a **FAMOUS OPEN PROBLEM** (even Regular `CH(4)` for $d \ge 10$ is WIDE OPEN!).
+   - In a minimum counterexample to Regular `CH(q)` (or to Regular `PB(k)`!), we have $n \le q d$ (or $|B_k^+(u)| < k d$ everywhere). Can an **inductive all-$d$ atom proof** using internal out-degree $\ge d - \kappa$ on $S$ AND internal in-degree $\ge d - \kappa$ on $T$ close **Regular `CH(q)`** or **Regular `PB(k)`** for **ALL $d$ and ALL $q$** (or prove a sharp all-$d$ bound like $n \ge c \cdot q d$ or pinpoint the EXACT obstruction at large $d$ where $D[S]$ & $D[T]$ interact through $\partial S$)?!
+
+3. **Angle 3 (Irregular General `QFree(k)` `PB(k)` (`Goal 10`) & `StrictSubsetGrowthK` (`Goal 4`)):**
+   - Extend the submodular-atom lens to **irregular** `QFree(k)` digraphs! Recall `Goal 10`: $\exists v, k d^+(v) \le |B_k^-(v)|$ on ALL unweighted `QFree(k)` digraphs $\implies$ **UNRESTRICTED `CH(k)` AND `CH(k+1)`**!
+   - Also recall `Goal 4`: $\neg \mathrm{StrictSubsetGrowthK}\ k$ ($\forall \emptyset \ne S \subsetneq V,\ |B_k^-(S)| > \dots$ — check exact def in `AllQOAIAndL02.lean`!) $\implies$ **UNRESTRICTED ALL-$q$ `CH(q)`**!
+   - Test normalized submodular functionals like $b(S) - \lambda \sum_{v \in S} d^+(v)$ or $b(S) / \min_{v \in S} d^+(v)$ on irregular `QFree(k)` digraphs!
+
+4. **Angle 4 (Aggressive General-$d$ Falsification Kill-Gate):**
+   - Test BOTH **(i)** whether unweighted `PB(k)` itself has any large-$d$ irregular/regular counterexample (e.g. high-degree `QFree(k)` blowups, $C_m$-substitutions, Paley/Ramanujan/circulant grafts, or the `D21`-type constructions that killed `L02(q)` at $q \ge 7$), AND **(ii)** whether the natural all-$d$ atom inequalities ($|T| > (d - 1) k - a$? $\kappa$-atom disjointness? $b_m(S)$ monotonicity?) have exact counterexamples at $d = 4, 5, 6, \dots$!
+
+### Deliverables & Strict Hygiene
+1. Write **ONLY** inside `research/dag_ch/astra_c5_atoms_allq_pb_oai/` — **DO NOT** touch `LeanCH/`, `LEADS_LEDGER.md`, or any other directory. Do **NOT** launch Colab VMs or run `lean`/`lake`.
+2. Produce:
+   - `research/dag_ch/astra_c5_atoms_allq_pb_oai/report.md`: Brutally honest, zero-trophy-drift report tagging every item `[PROVED]`, `[OBSTRUCTION]`, `[CONJECTURE]`, or `[OPEN]`, with complete proofs and Lean-formalization notes for any genuine all-$d$ / general-graph theorem or exact obstruction.
+   - `research/dag_ch/astra_c5_atoms_allq_pb_oai/verify_astra_c5_atoms.py`: Standalone deterministic Python stdlib verifier (`int` / `Fraction` arithmetic) passing `python3 -B -W error` with `EXIT=0` and `0` warnings!
+3. Run your verifier before finishing and report exact check counts and verdicts.

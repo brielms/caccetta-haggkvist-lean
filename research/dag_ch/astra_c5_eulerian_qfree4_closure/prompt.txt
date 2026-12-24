@@ -1,0 +1,52 @@
+You are **Astra 6.3 Ultra — Zero-Fallback Closure Strike B (General All-Degree Eulerian `QFree(4)` Closure — Goal 14 `($\mathcal{B}_{1/2}$-HALL)` / `($\mathcal{B}$-HALL)`, `QFree(4)`-Specific Separation from General SNC, & Coupled Detuning WITH Transitive Triangles — Goal 8)**.
+
+**HARD ZERO-FALLBACK MANDATE (READ FIRST — STRICTLY ENFORCED):**
+We are explicitly ending "infinite-family trophy drift" (polite Zeno).
+- **STRICTLY FORBIDDEN:** Do **NOT** retreat to proving another fixed small degree ($d \le 10$, etc.), vertex-transitive/Cayley graphs, TT-free graphs, posets, or rank-2-only restrictions as a fallback deliverable! We ALREADY proved & Lean-formalized ALL of those (`§5.20`–`§5.21`).
+- **ONLY TWO ACCEPTABLE OUTCOMES:**
+  1. A **GENUINE ALL-$n$, ALL-DEGREE GENERAL-GRAPH THEOREM** closing (or proving a decisive all-rank / all-degree reduction for) **All-$n$ Weighted-Eulerian `CH(4)`** (via `($\mathcal{B}_{1/2}$-HALL)` / `($\mathcal{B}$-HALL)` / `EQC(2)` on general Eulerian `QFree(4)` or `QFree(2)`, OR via a **`QFree(4)`-specific global bound** bypassing `QFree(2)` SNC, OR via **coupled detuning $P(I + tB) + (I + B)Q = 0$ WITH arbitrary transitive triangles**); OR
+  2. An **EXACT COUNTEREXAMPLE** breaking `($\mathcal{B}_{1/2}$-HALL)`, `($\mathcal{B}$-HALL)`, `EQC(2)`, or `Conj 3A-C1c` on Eulerian `QFree(2)` / `QFree(4)` — OR a **sharp all-degree structural obstruction** explaining precisely where general-graph `($\mathcal{B}_{1/2}$-HALL)` and coupled detuning resist closure!
+
+### Verified Baseline (Read These First — Do NOT Re-Prove!)
+1. `research/dag_ch/astra_c4_bhall_detuning_ch4/report.md` (your own **10-line Hamidoune vertex-transitive `B-Hall`**, **4-line TT-free `BUnifHalfHall`**, **15-line Vandermonde all-rank `Conj 3A-C1b`**, rank-2 `3A-C1c`, and `468` adversarial `S1-C1` graphs with `0` viols — now formalized in `LeanCH/DATG/VertexTransitiveBHallAndCommutant.lean`!).
+2. `research/dag_ch/cycle3_slot1_combinatorial_bhall/report.md` (`Lemma S1-L1` arc-only `($\mathcal{B}_{1/2}$-HALL)` hull, `Prop S1-O1` obstructions, `L-DEL1` monotonicity) & `research/dag_ch/cycle3_slot2_detuning_ladder/report.md` (PID SNF `R_B[t]` ladder, depth-4 `T13_t0fail`, `Prop C3-O2(a)–(d)`).
+3. `LeanCH/DATG/BHallAndDetuning.lean` & `LeanCH/DATG/HalfRadius.lean` (Goals 5, 8, 14: proving `2|A| ≤ |H_2|` OR `BHallHolds E` OR Sylvester injectivity on ALL finite Eulerian `QFree(4)` digraphs IMMEDIATELY closes **ALL-$n$ WEIGHTED-EULERIAN & REGULAR `CH(4)`**!).
+
+### The Crucial Strategic Insight (SNC Separation vs. Direct Attack)
+Notice an essential mathematical fact we must confront head-on:
+- Proving `EQC(2)` (`2|A| ≤ |H_2|`) or `BHallHolds` on **ALL Eulerian `QFree(2)`** digraphs immediately implies **Seymour's Second Neighborhood Conjecture (SNC) for ALL regular/Eulerian oriented graphs** (a 35-year-old famous open conjecture — open already for $d$-regular oriented graphs at $d \ge 7$!).
+- Therefore, closing **All-$n$ Weighted-Eulerian `CH(4)`** splits into **THREE sharply distinct general-graph avenues**:
+
+#### Avenue 1 — Direct General-Graph Attack on `($\mathcal{B}_{1/2}$-HALL)` / `($\mathcal{B}$-HALL)` (`Goal 14`) via Submodular Uncrossing or Adversarial Falsification:
+Recall `Lemma S1-L1`: on any Eulerian oriented graph $D = (V, A)$, **`($\mathcal{B}_{1/2}$-HALL)`** is equivalent to the pure **arc-only** inequality for ALL $\mathcal{A}, \mathcal{B} \subseteq A$:
+$$|\mathcal{A} \cap \mathcal{B}| \;\le\; \bigl|(R_A(\mathcal{A}) \cup C_A(\mathcal{B})) \setminus (\mathcal{A} \cup \mathcal{B})\bigr| \;+\; \frac{1}{2}\sum_{u \in V} |O(A_u) \setminus O_u| \;+\; \frac{1}{2}\sum_{w \in V} |I(B_w) \setminus I_w|.$$
+- **Notice:** Both sides are controlled by submodular neighborhood closures! And `($\mathcal{B}$-HALL)` itself (`|F_P(W)| + |F_Q(W)| ≤ |W|`) is submodular on $2^{H_2}$ (`Lemma C3-L1`), AND has `L-DEL1` monotonicity (`Thm S1-6`)!
+- **Attack:**
+  1. **First — High-Intensity Adversarial Kill-Gate on `($\mathcal{B}_{1/2}$-HALL)` & `($\mathcal{B}$-HALL)`:** Try HARD to BREAK `($\mathcal{B}_{1/2}$-HALL)` (and `($\mathcal{B}$-HALL)`!) on **non-Cayley, non-vertex-transitive** irregular & regular `QFree(2)` digraphs (e.g., dense asymmetric blowups, regular `QFree(2)` graphs with large transitive-triangle cores and small $|O(O_u) \setminus O_u|$ like SNC near-misses, $C_m$-grafts, tournaments with skewed score profiles, SA maximizing `($\mathcal{B}_{1/2}$-HALL)` deficit)! If `($\mathcal{B}_{1/2}$-HALL)` fails on some exotic graph (even while `($\mathcal{B}$-HALL)` survives), finding that exact witness is HUGE!
+  2. **Second — Submodular Minimal-Violator Uncrossing / Dual Flow Structure:** On a **minimum-order or arc-minimal** Eulerian counterexample $D$, take a **minimal maximum-deficit violator** $W^* \subseteq H_2$ (or $(\mathcal{A}^*, \mathcal{B}^*)$ for `($\mathcal{B}_{1/2}$-HALL)`). Can Hamidoune-style atomic uncrossing, Menger/Gomory–Hu cut-tree structure, or a **non-static (flow/potential-dependent) capacity split $c_P : A \to [0, 1]$** (bypassing `Prop S1-O1(b)`'s static degree-only wall!) prove `($\mathcal{B}_{1/2}$-HALL)` or `($\mathcal{B}$-HALL)` for ALL Eulerian `QFree(2)` (or `QFree(4)`) digraphs?!
+
+#### Avenue 2 — Explicitly Exploiting `QFree(4)` (`H_2 ∩ H_2^T = ∅`) to Bypass General `QFree(2)` SNC!
+Wait: to close **All-$n$ Weighted-Eulerian `CH(4)`** (`∑ x_i² + 4 xᵀ A x ≤ 1` for Eulerian `x ∈ Δ_n` on `QFree(4)`), we do **NOT** need `QFree(2)` SNC! We have TWO huge `QFree(4)`-only levers that FAIL on `QFree(2)`:
+1. **`H_2(D) ∩ H_2(D)^T = ∅` (and `A^2 ∩ (A^T)^2 = ∅`, NO 3-cycles or 4-cycles!):** Every unordered pair $\{u, w\}$ lies in AT MOST ONE of $H_2(D)$ and $H_2(D)^\top$!
+   - Notice: even the weaker unweighted Eulerian `QFree(4)` inequality **`4|A| ≤ n(n - 1)`** (average degree $\bar{d} \le (n - 1)/4$ on ALL unweighted Eulerian `QFree(4)` digraphs!) ALREADY implies **All-$d$ Regular `CH(4)`** (every $d \ge 1$!) AND `4 xᵀ A x ≤ 1` for ALL real Eulerian `x ∈ Δ_n`!
+   - And `2|A| ≤ |H_2(D)|` **specifically on Eulerian `QFree(4)`** (`Goal 5`) implies **FULL All-$n$ Weighted-Eulerian `CH(4)`** (`∑ x_i² + 4 xᵀ A x ≤ 1`)!
+   - **Key Question:** Does `QFree(4)` (no 3-cycles, no 4-cycles, disjoint forward/backward 2-balls `B_2^+(v) ∩ B_2^-(v) = ∅` at every vertex!) unlock an **all-degree** proof of `4|A| ≤ n(n - 1)` OR `2|A| ≤ |H_2|` on ALL Eulerian `QFree(4)` digraphs — e.g., via double-counting disjoint `B_2^+(v), B_2^-(v)`, Cauchy–Schwarz / spectral / Hoffman-like bounds on $A + A^2$, or a `QFree(4)`-specific capacity split?! (Check whether local `B_2^+ ∩ B_2^- = ∅` + `∑_v (|B_2^+(v)| + |B_2^-(v)|) ≤ n(n-1)` + a `QFree(4)` lower bound on $|B_2^+(v)|$ beyond $d \le 8$ can break through!)
+
+#### Avenue 3 — Lifting Your Vandermonde Specialization (`Lemma 4`) Directly to Coupled Detuning $P(I + tB) + (I + B)Q = 0$ WITH Transitive Triangles (`Goal 8`):
+Look at how devastating your 15-line Vandermonde specialization `Lemma 4` was in Strike 1:
+- For `TT`-free Eulerian digraphs, $A \cap A^2 = \emptyset$ forced $P + Q = 0$, collapsing $P(I + tB) + (I + B)Q = 0$ to $B P = t P B$ — which your Vandermonde specialization $C B_* z' = C z'$ killed in **15 lines across ALL ranks and ALL characteristics**!
+- **NOW REMOVE TT-FREE!** When $A \cap A^2 \ne \emptyset$ (arbitrary transitive triangles, even on `QFree(4)`!), the equation $P(I + tB) + (I + B)Q = 0$ (equivalently $Z(t) = -(I + B)^{-1} P(t) \in R_B[t]^{V \times V}$ with $(I + B) Z(t) \in R_B[t]^A$ and $Z(t)(I + tB) \in R_B[t]^A$) STILL has the exact same generic arc matrix $B$!
+- **Crucial Question:** Can you design a **SINGLE explicit specialization $B_*$ (or $(X_*, Y_*)$ over an extension field $\mathbb{k}(\alpha, t)$ — e.g., Vandermonde / Cauchy / diagonal-perturbed / low-rank-intertwined $C B_* = D C$ or $(I + B_*)^{-1}$ block-controlled!)** such that:
+  1. For `Conj 3A-C1c` ($\operatorname{supp}(Z), \operatorname{supp}(BZ), \operatorname{supp}(ZB) \subseteq A \implies Z = 0$ on ALL Eulerian `QFree(2)` digraphs — where you ALREADY proved rank 1 & ALL rank 2!), a Vandermonde-style specialization kills **ALL ranks $r \ge 3$** in 15 lines?!
+  2. EVEN BETTER: For full detuning **`(P, Q) ↦ P(I + tB) + (I + B)Q`** (or untied **`P(I + B_Y) + (I + B_X)Q`**) on ALL Eulerian `QFree(4)` (or `QFree(2)`) digraphs, can a **structured specialization** $(B_{X,*}, B_{Y,*})$ (NOT tied $X = Y$, NOT $t = 0$!) prove full column rank $2|A|$ directly for **ALL ranks $r \ge 1$ WITH arbitrary transitive triangles**?!
+  *(Think: why did $C B_* e_v = C e_v$ work for `B P = t P B`? Because it preserved a linear invariant $C z' = \text{const}$ on the support $W$! What specialization of $(I + B_X, I + B_Y)$ preserves a left/right linear invariant across $A \cup A^2$ when transitive triangles ARE present?!)*
+
+### Hard Anti-Waste Fence (DO NOT REPEAT!)
+- **NO** 1-step matching $A \to H_2 \setminus A$ (`Prop C3-O1`), **NO** static degree-only tournament split (`Prop S1-O1(b)`), **NO** `Conj C3-SS` (`D49`), **NO** `Conj S1-C2` (`D50`), **NO** fixed-depth $d \le 3$ open-$R_B[t]$ ladder (`T13_t0fail`), **NO** uniform $\mathcal{G}_{\mathrm{C1c}}$ harmonic flow (`Prop C3-O2(d)`), **NO** tied $X = Y$ (`Prop D1`).
+
+### Deliverables & Strict Hygiene
+1. Write **ONLY** inside `research/dag_ch/astra_c5_eulerian_qfree4_closure/` — **DO NOT** touch `LeanCH/`, `LEADS_LEDGER.md`, or any other directory. Do **NOT** launch Colab VMs or run `lean`/`lake`.
+2. Produce:
+   - `research/dag_ch/astra_c5_eulerian_qfree4_closure/report.md`: Brutally honest, zero-trophy-drift report tagging every item `[PROVED]`, `[OBSTRUCTION]`, `[CONJECTURE]`, or `[OPEN]`, with complete proofs and Lean-formalization notes for any genuine all-$n$/all-degree/all-rank theorem or exact counterexample/obstruction.
+   - `research/dag_ch/astra_c5_eulerian_qfree4_closure/verify_astra_c5_eulerian.py`: Standalone deterministic Python stdlib verifier (`int` / `Fraction` / exact modular arithmetic) passing `python3 -B -W error` with `EXIT=0` and `0` warnings!
+3. Run your verifier before finishing and report exact check counts and verdicts.
