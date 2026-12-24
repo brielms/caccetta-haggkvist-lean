@@ -1,0 +1,67 @@
+You are executing **DATG v12 — Track A (`Phase 1 + Phase 3`)**: building out the two foundational pillars you prioritized in your own architectural treatise (`research/dag_ch/astra_datg_v12_vision/report.md`, Sections I and IV) into a deep, quantitative, self-standing mathematical theory of finite directed graphs.
+
+### Context & Mandate
+We make our best progress when we push **DATG** forward as a general theory of directed graphs, with the Caccetta–Häggkvist conjecture (`CH`) purely as a motivating curiosity in the background — NOT as a closure deadline, and NOT as a hunt for obstruction lists.
+
+In `research/dag_ch/astra_datg_v12_vision/report.md`, you identified DATG's central standalone question:
+> **Which features of directed paths survive a chosen observation, and how stable is their recovery?**
+and recommended prioritizing **Section I (Walk Covariance & Spectral Path-Relation Filtration)** together with **Section IV (Distance-Decorated Dense Limits & Witness Loss)** (Phases 1 and 3 of Section VI).
+
+Since your treatise was written, four independent DATG extension dossiers have also landed and been verified in `research/dag_ch/` (read them as background context wherever helpful — do NOT edit them):
+- `research/dag_ch/astra_datg_v12_vision/report.md` (your own `DATG v12` treatise — your direct foundation!)
+- `research/dag_ch/datg_ext3_analytic_resolvent/report.md` (Riccati Markov resolvent flow $P(s)$, all-$k$ HS Lyapunov monotonicity, and binary-only resolvent sector bounds `R4a`–`R4d`)
+- `research/dag_ch/datg_ext4_complementary_gbar/report.md` (All-$q$ complementary pencil $M^{(q,r)}(\lambda)$, sharp parabolic window $|\phi| \in [2\sqrt{1-4/q}, 2]$, and Eulerian Clipped-EQC($q$))
+- `research/dag_ch/datg_ext2_tournament_flag_datg/report.md` (Huber-Tilt variational functional $\Psi(T, X, w)$, Simplicial Hodge Master Conservation, and Randomized Quicksort $\frac{1}{3}$-backward theorem)
+- `research/dag_ch/datg_ext1_cohom_prime_ch4/report.md` (All-$q$ Girth-Partition Complex $\mathcal{M}^\bullet(r_1,r_2,r_3,r_4)$ and $B_4 / B_{H_2}$ resolvent bridges)
+
+You may also inspect `LeanCH/DATG/CATALOG.md`, `research/dag_ch/LEADS_LEDGER.md`, and the indexed corpus at `C:\Users\briel\ch-corpus` (`/mnt/c/Users/briel/ch-corpus` in WSL) if helpful.
+
+---
+
+### Core Mathematical Objectives (Build Genuine, Quantitative, General-Digraph Theorems!)
+
+Push **both pillars** (and the bridge between them!) substantially past `astra_datg_v12_vision/report.md`:
+
+#### Pillar 1 — Quantitative Walk Covariance, Directed Spectral Routing, & Orientation-Sensitive Observables (`Phase 1` beyond `§I`)
+1. **Quantitative Spectral Bounds on $\mathcal{C}_t$ and Finite-Radius $\mathcal{C}^{(k)}$ from Directed Geometry:**
+   - Go beyond the qualitative $\Theta(t^k)$ spectral-order theorem (`§I.1`) and the Cauchy–Schwarz starter bound `1/L` (`§VI Phase 1`).
+   - Develop a clean, general **directed spectral-routing / path-congestion theorem** bounding the least positive eigenvalue of the finite-radius walk covariance $\mathcal{C}^{(k)}$ (on $(\ker \mathcal{C}^{(k)})^\perp$) AND of the long-time order-$\epsilon^2$ alternating-cycle operator $f \mapsto \|SBS\|_{\mathrm{HS}(\pi)}^2$ (on $\ker(\pi B)$ from `§I.2`, Eq. 1.3!) in terms of explicit directed path-routing congestion, witness weights, and directed geometry.
+   - Prove sharp **quantitative comparison inequalities** across explicit control families (cycles, diamonds, periodic chains, singly chorded squares, blown-up/weighted graphs, and non-reversible pairs $(D, D^{\mathrm{rev}})$), showing with exact families why witness weights and directedness (not merely reversible symmetrized expansion) are genuinely required.
+2. **Breaking Stationary-Reversal Symmetry (`§I.2` Limitation) & Linking to Riccati / Binary Resolvent Flow:**
+   - In `§I.2`, you proved that $\mathcal{C}_t(f)$ alone has identical unordered spectrum on $P$ and its stationary reversal $P^\leftarrow$.
+   - Construct and prove clean theorems for **orientation-sensitive walk-observation operators** (e.g., ordered two-step / endpoint-labeled cross-covariances, comparison of $P$ vs. $P^\leftarrow$ against shared external measures or binary support masks, or time-asymmetric curvature of the conditional-variance decomposition along Ext #3's Riccati flow $P(s) = e^{-s} P(I - (1-e^{-s})P)^{-1}$) that **provably distinguish $D$ from $D^{\mathrm{rev}}$** and quantify the exact information lost under reversal vs. projection.
+
+#### Pillar 2 — Quantitative Distance-Decorated Sampling, Witness Hypergraphs, Stronger Realization, & Signed-Transport Stability (`Phase 3` beyond `§IV` & `§V`)
+1. **Non-Asymptotic Witness-Hypergraph Theory & Ambient-vs-Sampled Flag Calibration:**
+   - Extend the radius-2 miss probability $(1 - c/n)^b$ (`§VI Phase 3`) to a rigorous **all-radius witness-hypergraph framework** (for $r \ge 2$): quantify the discrepancy between ambient bounded-distance flags $H_k$ and sampled-witness flags $\widehat{H}_k^{(b)}$ in terms of witness-hypergraph parameters (minimum/average witness abundance, vertex-disjoint witness packing / fractional transversal number $\tau_r(i, j)$, and witness-concentration profiles), making explicit the exact non-commutation of $n \to \infty$ vs. $b \to \infty$.
+2. **Explicit Quantitative Stability Theorem for Signed Transport & Nonlinear Directed Games (`§V.1–V.3` × `§IV.3`):**
+   - Prove a **non-asymptotic error bound** for replacing a finite signed transport / parabolic envelope problem (`§V.1`, including Ext #4's all-$q$ sharp-window $\mathrm{PE}^{(q,r)}(\phi)$ and Ext #2's Huber-Tilt $\Psi$) by a random finite sample or by an intrinsic-witness approximation, with **explicit quantitative dependence** on:
+     (i) witness abundance / low-witness ball mass,
+     (ii) sample size $b$ and sampling law, and
+     (iii) weight concentration / maximum weight $\|w\|_\infty$ (covering both uniform weights and concentrated/non-uniform weights!).
+   - Exhibit clean, explicit families demonstrating that **dropping any one of these hypotheses** causes the stability bound to fail sharply.
+3. **Stronger Distance-Decorated Realization (Regularity & Minimum Semidegree Floor Beyond `§IV.2`'s Relays):**
+   - In `§IV.2`, you proved exact Eulerian realization iff $\mathbb{E}[Z_{12} Z_{13}] = 0$, while noting that the private-chain relays have tiny degree so **minimum semidegree** or **exact regularity** does not come for free.
+   - Determine the **exact structural conditions** (necessary and sufficient, or sharp sufficient theorems + exact obstructions!) under which a distance-decorated `QFree(q)` exchangeable law admits finite `QFree(q)` approximants with a **uniform minimum-semidegree floor** (e.g., $\delta^\pm(G_n) / n \ge \alpha - o(1)$) or **exact $d$-regularity / near-regularity** without destroying the distance law! (Think carefully about replacing private relays by dense/structured witness gadgets, expander/circulant relays, or when a distance law intrinsically forces degree-drop bottlenecks!)
+
+#### Pillar 3 — The Direct Bridge Between Walk Covariance (`§I`) and Sampling Witness Loss (`§IV`)
+- Don't leave Pillars 1 and 2 as two disconnected chapters! Prove a **genuine quantitative bridge theorem** relating **Walk Covariance $\mathcal{C}_t$ / finite-radius $\mathcal{C}^{(k)}$** (analytic interior-path variance conditioned on $(X_0, X_N)$) to **witness multiplicity / sampling resilience of $H_k$** (combinatorial/probabilistic survival of short-path witnesses under vertex sampling in Pillar 2):
+  - For example: when a pair $(i, j)$ has vanishing or small conditional walk variance vs. large conditional variance across distinct intermediate vertices, what exact bounds connect $\mathcal{C}^{(k)}$ (or vertex-indicator features $f_w = \mathbf{1}_{\text{interior}(w)}$ in Eq. 0.1!) to the **effective number of vertex-disjoint / independent witnesses**, the **witness-hypergraph covering number**, and the **probability that a $b$-vertex sample preserves $H_k(i, j)$**?
+  - Note how naturally **vertex-occupancy features** (not only arc-count features!) plug straight into your Eq. (0.1) $G = J^\top \operatorname{diag}(z)^{-1} J + \mathcal{C}$ — explore whether vertex-occupancy covariance is the exact missing bridge between analytic walk variance and probabilistic witness-sampling stability!
+
+---
+
+### Rigor, Style, & Verification Standards
+1. **Honest Tagging & Zero Hand-Waving:**
+   - Tag every mathematical assertion cleanly: **`[PROVED]`** (complete, self-contained proof in `report.md`), **`[CONJECTURE]`** (precise open statement with evidence), or **`[PROGRAM]`** (next concrete theorem target).
+   - Every `[PROVED]` theorem must be genuinely general (all finite digraphs / all $q$ / all Markov kernels / all exchangeable laws — NO narrow fixed-$n$ trophies!), with complete proofs checking every edge case, quantifier, and constant.
+   - Explicitly distinguish paper proofs from finite computational checks, and make no false originality claims against the wider literature (note precedents where known).
+2. **Deterministic Independent Verifier:**
+   - Write a clean, self-contained verification script `research/dag_ch/astra_datg_v12_trackA/verify_trackA.py` that verifies EVERY quantitative formula, exact spectral routing bound, orientation-asymmetry example, witness-hypergraph stability inequality, minimum-semidegree realization construction, and covariance-to-witness bridge — using exact integer/rational (`fractions.Fraction`) arithmetic wherever possible, and explicit tolerances where floating-point/spectral checks are unavoidable.
+   - Run `python3 -B -W error research/dag_ch/astra_datg_v12_trackA/verify_trackA.py` and ensure **`EXIT=0` and `0` warnings** before finishing.
+3. **Strict Workspace Hygiene:**
+   - Write ONLY inside `research/dag_ch/astra_datg_v12_trackA/` (`report.md` and `verify_trackA.py`).
+   - Do NOT edit any other file in the repository.
+   - Do NOT run `lean`, `lake`, or `colab`.
+
+Deliver `research/dag_ch/astra_datg_v12_trackA/report.md`, `research/dag_ch/astra_datg_v12_trackA/verify_trackA.py`, and a concise executive summary in your final message.

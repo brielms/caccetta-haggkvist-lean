@@ -27,6 +27,9 @@
   22. `LeanCH.DATG.VertexTransitiveBHallAndCommutant` — §5.21 (Astra #1 Thms 2–3, Lem 4, Thm 5, Cor 5.1) universal vertex-transitive oriented `HallSucc`/`HallPred`/`B-HALL`/`EQC(2)` & all-group (incl. non-Abelian) `QFree(2)` Cayley Hall, uniform half-nonarc `BUnifHalfHall`/`BM-HALL` on all TT-free oriented graphs, all-rank/all-char generic nilpotent-chain & Eulerian commutant closure, and all-rank TT-free Eulerian detuned/untied Sylvester injectivity
   23. `LeanCH.DATG.ThreeRegAllKPBAndIntervalPE` — §5.21 (Astra #2 §1.1, §2.2–2.4, §3.1, §5) all-`k` 3-regular `QFree(k)` unweighted `PB(k)`, `StrongQuadSionPE` & full `PE` on all finite interval orders (incl. Ferrers `F_m`) and weighted crowns `Crown_m`, 2-ball-preserving arc-deletion `PE` transfer, and cycle-power tight-vertex `PKER` isolation
   24. `LeanCH.DATG.GeneralReductionsAndTransfer` — §5.22 (Astra A §1 + Astra B §§1.1, 2, 6.1) purely general-graph circulant-blowup diagonal recovery, tournament directed-triangle-marking equivalence, universal sharp minimum-fragment ball transfer (`(1)–(3)`, `(6)`, `SubsetDeficitK` exterior bound), and sharp rectangle moment-preservation kernel obstruction
+  25. `LeanCH.DATG.TournamentFlagAndHodge` — §5.23A (`Ext #2` Thms 1(3), 2(3), 3, 4, 6(1)) directed flag-complex simplicial Hodge split, hypotenuse-cycle balance, Moon identity, Eulerian DTM master conservation, unconditional all-`n` `2/√3` weighted-Eulerian `CH(4)` bound & `n ≤ 7` closure, Huber-tilt `TT_n` identity, fractional cyclic balance lift, and discrete circulation-span inequality
+  26. `LeanCH.DATG.AllQComplementaryPencil` — §5.23B (`Ext #4` E4-1, E4-2(2B), E4-3(3A–3B), E4-5(5A–5B) + `Astra v12` §V.1) all-`q` complementary pencil `M^{(q,r)}(λ)` & left endpoint `G̲_q^{(r)}`, 4-way parabolic–clipping–cut-min–tilted-cut equivalence, quadruple-coincidence deletion ceiling, growing-height-`(⌊q/2⌋+1)` DAG `PE(q)` closures, duality/shell-skew dual-cone comparison, and finite simultaneous signed transport sufficiency
+  27. `LeanCH.DATG.GirthPartitionCohomology` — §5.23C (`Ext #1` Thms 1, 2(2–3), 4, 8(1) + `Astra v12` §IV.1, Eq. 0.1) all-`q` girth-partition complex `FourCycleDiagIncl`, exact `QFree(4)` cohomological excess (`C_{21}^•`, `M_4^•`) & Gen 2 ↔ Gen 5 `H^0(C_{12}^•)` dictionary, `FAS`-deficit Hall bound & out-regular acyclic-nbr closure, universal strongly-connected `QFree(4)` gap-connectivity, all-length complementary hosts, and walk-observation conditional-variance identity
 
   See `LeanCH/DATG/CATALOG.md` for the full module index, import DAG, and theorem map.
   Running `lean` on this file intentionally fails EXACTLY at the fifteen `done` open-goal lines in §6
@@ -56,6 +59,9 @@ import LeanCH.DATG.IrregularPKERAndStrongPE
 import LeanCH.DATG.VertexTransitiveBHallAndCommutant
 import LeanCH.DATG.ThreeRegAllKPBAndIntervalPE
 import LeanCH.DATG.GeneralReductionsAndTransfer
+import LeanCH.DATG.TournamentFlagAndHodge
+import LeanCH.DATG.AllQComplementaryPencil
+import LeanCH.DATG.GirthPartitionCohomology
 
 open scoped BigOperators
 open Finset
