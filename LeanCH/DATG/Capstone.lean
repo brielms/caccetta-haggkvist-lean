@@ -24,6 +24,8 @@
   19. `LeanCH.DATG.InRegularPKERAndIsotonePE` — §5.19 (Cycle 2 Slot 2 + Gate 3 `G3-2`/`G3-3`) `d`-in-regular `QFree(d)` `PKER(c)`, all-`d` `2d` 2-ball & `d=3, k=3` `9` 3-ball closures, weak-order/star/`θ=2`/weighted `P_4` `PE`
   20. `LeanCH.DATG.SixRegularCH4AndBHall` — §5.20 (Cycle 3 Slot 1 + Slot 2) `d`-regular `QFree(d-2)` `EQC(2)` & unconditional `6`-regular `CH(4)` (`n ≥ 25`), `HallPred`/`HallSucc ⇒ B-HALL`/`BM-HALL`, Kneser Abelian `QFree(2)` Cayley `B-HALL`/`EQC(2)` & `QFree(4)` `WeightedCHAt 4`/uniform-Eulerian `CH(4)`, `d`-in-regular acyclic-nbr & `n ≤ 9` regular tournament `HallPred`, poset strict Linial–Shoshani & `BM-HALL`, reg-tournament/`Δ≤2`/`d`-reg `QFree(d-1)` `B-HALL`, `L-DEL1`
   21. `LeanCH.DATG.IrregularPKERAndStrongPE` — §5.20 (Cycle 3 Slot 3) irregular & beyond-girth `PKER(Q, c)` (`Δ⁻ ≤ 2`, `δ⁺ ≥ δ⁻`, `d`-in-reg `∀ c ≥ 1/2`, near-in-reg, spread/boundary, `(Q+1)`-in-reg `∀ c > 1/2`, `d ≤ 2Q` & `{Q, Q+1}` `∀ c > 1`) and Strong-Quadratic Sion Push-Down `S2-C1b++` on `Gen(⊕, ⊔, N[·])`
+  22. `LeanCH.DATG.VertexTransitiveBHallAndCommutant` — §5.21 (Astra #1 Thms 2–3, Lem 4, Thm 5, Cor 5.1) universal vertex-transitive oriented `HallSucc`/`HallPred`/`B-HALL`/`EQC(2)` & all-group (incl. non-Abelian) `QFree(2)` Cayley Hall, uniform half-nonarc `BUnifHalfHall`/`BM-HALL` on all TT-free oriented graphs, all-rank/all-char generic nilpotent-chain & Eulerian commutant closure, and all-rank TT-free Eulerian detuned/untied Sylvester injectivity
+  23. `LeanCH.DATG.ThreeRegAllKPBAndIntervalPE` — §5.21 (Astra #2 §1.1, §2.2–2.4, §3.1, §5) all-`k` 3-regular `QFree(k)` unweighted `PB(k)`, `StrongQuadSionPE` & full `PE` on all finite interval orders (incl. Ferrers `F_m`) and weighted crowns `Crown_m`, 2-ball-preserving arc-deletion `PE` transfer, and cycle-power tight-vertex `PKER` isolation
 
   See `LeanCH/DATG/CATALOG.md` for the full module index, import DAG, and theorem map.
   Running `lean` on this file intentionally fails EXACTLY at the fourteen `done` open-goal lines in §6
@@ -50,6 +52,8 @@ import LeanCH.DATG.BHallAndDetuning
 import LeanCH.DATG.InRegularPKERAndIsotonePE
 import LeanCH.DATG.SixRegularCH4AndBHall
 import LeanCH.DATG.IrregularPKERAndStrongPE
+import LeanCH.DATG.VertexTransitiveBHallAndCommutant
+import LeanCH.DATG.ThreeRegAllKPBAndIntervalPE
 
 open scoped BigOperators
 open Finset

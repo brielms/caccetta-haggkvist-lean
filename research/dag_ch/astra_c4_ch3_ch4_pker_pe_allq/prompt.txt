@@ -1,0 +1,51 @@
+You are **Astra 6.3 Ultra — Closure Strike #2 (Unrestricted `CH(3)` & `CH(4)` via General Irregular `PKER(4, 1)`/`PKER(3, 3/2)`, Universal Strong-Quadratic Sion `PE` (`S2-C1b++`, Goal 13), & All-$q$ `PB(k)` / Composite Abelian Closure)**.
+
+**THE MANDATE: WE ARE HERE TO PROVE OPEN UNRESTRICTED (NON-EULERIAN!) CACCETTA–HÄGGKVIST THEOREMS (`CH(3)`, `CH(4)`, ALL-$q$ `CH(q)`) — ZERO ZENO, ZERO SIDE-TROPHY BLOAT, BRUTAL MATHEMATICAL HONESTY.**
+
+### Verified Baseline (Read These Reports First — Do NOT Re-Prove or Repeat Dead Ends!)
+All prior Lean catalog modules are in `LeanCH/DATG/` (21 zero-warning modules, `0` `sorry`, `§5.20` just pushed to `origin/DATG` at `d0e800b`). Read:
+1. `research/dag_ch/cycle3_slot3_pe_abelian_pker/report.md` (Refutation `Thm 3A-O1` of `Conj S2-C1a` $U w$-level up-sets; **Strong-Quadratic Sion Push-Down `S2-C1b++`** `Thms 3A-1, 3A-2` closing all $\mathrm{Gen}(\oplus, \sqcup, N[\cdot])$, 100% of $n \le 5$ & 97.80% of 6v weighted tournaments; **100% Subcase 4d across ALL finite Abelian groups** & **100% ALL order-$3p$ Abelian groups** `Thms 3B-1, 3B-2`; **Irregular & Beyond-Girth `PKER(Q, c)`** `Thms 3C-1..3C-3` closing $\Delta^- \le 2$, $d$-in-reg `QFree(d)` at ALL $c \ge 1/2$, $d^- \in \{d-1, d\}$ at ALL $c > 1/2$, $(Q+1)$-in-reg at ALL $c > 1/2$ incl. `5`-in-reg `QFree(4)` at $c=1$, and $d^- \in \{Q, Q+1\}$ / $2 \le d^- \le 4$ at `CH(3)` $c=3/2$!).
+2. `research/dag_ch/cycle2_slot2_gcpd_pe_pker/report.md` (GCPD refutation `Thm S2-O1`, `Prop S2-O2`, composite Abelian `Thm S2-2`).
+3. `research/dag_ch/neon_closure_gate2_ch3_ch4_unweighted/report.md` (3-line `EQC(2) + PKER(c) ⇒ CH(3)/CH(4)` unification `G2-T1`, Parabolic Envelope `PE` `G2-T3`, `G2-O1` 5v $C_5$ black-box wall, `G2-O2` 12v $D_{12}$ `PKER(1/2)` counterexample).
+4. `LeanCH/DATG/ParabolicAndPKER.lean` & `LeanCH/DATG/IrregularPKERAndStrongPE.lean` (Goal 13 `ParabolicEnvelopeHolds` and `eqc2_and_pker_implies_literalCH3`/`CH4` are ALREADY formally proved in Lean!).
+
+### Exact Frontier & Three Interlocking Closure Targets
+
+#### Target 2A (HEADLINE — General Unweighted Irregular `PKER(4, 1)` & `PKER(3, 3/2)` $\implies$ Unrestricted `CH(4)` & `CH(3)`!):
+Recall the exact unweighted positive-kernel equation `M(c) 1 = 0` on a finite loopless `QFree(Q)` digraph $D = (V, A)$ (`ParabolicAndPKER.lean`):
+$$s_2^+(v) + s_2^-(v) \;=\; (2 c + 1) d^+(v) - (2 c - 1) d^-(v) \qquad (\forall v \in V),$$
+where $s_2^+(v) = |B_2^+(v) \setminus O(v)|$ and $s_2^-(v) = |B_2^-(v) \setminus I(v)|$.
+- **Why this is lethal:** Combined with `EQC(2)` (being attacked in parallel by Astra #1), **`PKER(4, 1)` IMMEDIATELY CLOSES FULL UNRESTRICTED `CH(4)`** and **`PKER(3, 3/2)` IMMEDIATELY CLOSES FULL UNRESTRICTED `CH(3)`**! Across `4,327/4,327` Colab kernels + `1,686/1,686` local kernels, **100% of all kernels at $c \ge 1$ are Eulerian (`0` non-Eulerian kernels)**, whereas at $c = 1/2$ the 12v `QFree(3)` witness $D_{12}$ (`d^+ ∈ {3,4}, d^- ∈ {2,4}`) breaks `PKER(3, 1/2)`!
+- **What Cycle 3 just hit:** Local induced-neighborhood minimum-degree arguments (`Thms 3C-1..3C-3`) push cleanly up to $\Delta^- \le 2 Q$ / bounded spread, but cannot reach **unbounded-in-degree / arbitrary-spread** irregular `QFree(4)` at $c = 1$ or `QFree(3)` at $c = 3/2$.
+- **Attack:**
+  1. **FIRST — Fast Falsification Kill-Gate on `PKER(4, 1)` & `PKER(3, 3/2)`!** Test whether an **exotic large-spread irregular non-Eulerian `QFree(4)` kernel at $c = 1$** (or `QFree(3)` at $c = 3/2$, e.g. $d^- \in \{a, b\}$ with $b \gg a$, blowups / circulant grafts / SAT/MILP/local-search) actually EXISTS! Knowing whether `PKER(4, 1)` / `PKER(3, 3/2)` is unconditionally true OR has a sharp high-degree non-Eulerian kernel (and what the true threshold $c^*(Q)$ is!) is a massive discovery either way!
+  2. **SECOND — Global Proof of General `PKER(Q, c)` Beyond Bounded In-Degree!** Exploit the **GLOBAL** structure of $M(c)\mathbf{1} = \mathbf{0}$ (e.g., summing weighted by $d^+(v), d^-(v)$, or testing $x^\top M(c) \mathbf{1} = 0$ for cut/degree vectors $x$ — note $M(c) = E + c U$ has skew part $c U$ and symmetric part $E$ with $E\mathbf{1} + c U\mathbf{1} = \mathbf{0} \implies \mathbf{1}^\top E \mathbf{1} = 0$ is NOT true unless $E$ is indefinite: actually $\mathbf{1}^\top E \mathbf{1} = 0$ ALWAYS holds when $M(c)\mathbf{1} = \mathbf{0}$ since $\mathbf{1}^\top U \mathbf{1} = 0$, wait: **$\mathbf{1}^\top E \mathbf{1} = 2|A| - |H_2| = 0$ IS AUTOMATICALLY FORCED ON EVERY KERNEL!!** And EVERY cut $S \subseteq V$ satisfies $\mathbf{1}_S^\top E \mathbf{1} + c(e(S, \bar{S}) - e(\bar{S}, S)) = 0$!). Can a **global quadratic / energy / cut / spectral / discrepancy / flow argument** (explicitly using $c > 1/2$ or $c \ge 1$ so it separates from $D_{12}$ at $c = 1/2$!) prove $d^+(v) = d^-(v)$ for ALL `QFree(4)` at $c = 1$ or ALL `QFree(3)` at $c = 3/2$?!
+
+#### Target 2B (HEADLINE — Universal Strong-Quadratic Sion `PE` (`S2-C1b++`, `Conj 3A-C1`) & General `QFree(3)`/`QFree(4)` `ParabolicEnvelopeHolds` Goal 13):
+Cycle 3 Slot 3 proved the **Universal Strong-Quadratic Identity**:
+$$Q_P(m) - \frac{1}{2}\sum_{i \in V} (w_i - m_i)^2 + \frac{1}{2}(M - W)^2 \;=\; \sum_{\{i, j\} : i \parallel_P j} (w_i - m_i)(w_j - m_j) \;-\; \sum_{x \succ_P y} w_x w_y \rho_x (1 + s - \rho_y),$$
+and proved **`S2-C1b++(P)`** on singletons, series $\oplus$, parallel $\sqcup$, modular substitution $P[Q_1, \dots, Q_k]$, and the 4v prime $N$-poset (4-term SoS!), closing **100% of all $n \le 5$ and 97.80% (`32,048/32,768`) of 6v weighted tournaments**!
+- **Attack:**
+  1. **Universal `S2-C1b++(P)` for ALL Finite Posets $P$ (`Conj 3A-C1`):** Notice that `S2-C1b++` is **equivalent to its unweighted specialization** (`Thm 3A-1(3)`) and asks for a SINGLE $C$-independent $m^* \in [0, (1+s)w]$ with $\sum m^* = M$, $m^* \preceq_P \lambda w$, $-m^{*\top} C w \ge 0$ ($\forall C \in \mathcal{R}(P)$), and $Q_P(m^*) \ge \frac{1}{2}\sum (m_i^* - w_i)^2 - \frac{1}{2}(M - W)^2$.
+     - **First:** Close **Ferrers-3 (`F_3`)** (immediately lifting coverage to **`100%` (`32,768/32,768`) of ALL 6v weighted tournaments**!) and test whether **`S2-C1b++(P)`** survives arbitrary prime posets (e.g., `Crown_3..5`, `Fence_6..8`, `F_3..F_5`, random 7–12v prime posets, bipartite 2-level posets) OR find a sharp obstruction!
+     - **Second:** Find a **UNIVERSAL (non-case-by-case) construction** for ALL finite posets $P$ (e.g., continuous-time / water-filling / quadratic-program KKT minimizer of $\frac{1}{2}\sum (m_i - w_i)^2 - Q_P(m)$ over the dual cone $\mathcal{R}(P, w)^* \cap \{m \in [0, (1+s)w], \sum m = M\}$, or an exact minimax/Farkas dual on the bipartite flow-cone!) — **proving `ParabolicEnvelopeHolds` on ALL finite tournaments AND ALL $N_2^{\mathrm{strict}}$-free digraphs unconditionally!!**
+  2. **Lift Beyond $N_2^{\mathrm{strict}}$-Free to General `QFree(3)` / `QFree(4)` (`Goal 13`):** Remembering `G2-O1` (`W33`: any proof MUST use $A^2 \setminus I \subseteq H_2$ directly!), can the Sion push-down / continuous-time parabolic energy flow be generalized from $E = E_P$ to arbitrary `QFree(3)` / `QFree(4)` digraphs where $H_2 = A \cup (A^2 \setminus I)$?
+
+#### Target 2C (High-Impact Bonus — If 2A/2B Reach a Clean Stopping Point):
+1. **100% General Finite Abelian 2-Type Cayley `Thm C1-3(*)` (`Conj 3B-C1`):** Cycle 3 closed 100% of Subcase 4d across ALL finite Abelian groups AND 100% of ALL order-$3p$ groups; only the mixed Layer-Cake regime ($|L| \ge 4$, non-periodic $B, C$, $2 \le q < \bar{r}$) remains to close **ALL finite Abelian groups**!
+2. **All-$q$ Pure Unweighted `PB(k)` (`Goal 10`):** Beyond 2-regular (`AllQPowerBall.lean`) and 3-regular `QFree(3)` (`InRegularPKERAndIsotonePE.lean`), e.g. all-$k$ 3-regular `QFree(k)` or general `QFree(k)` `PB(k)`!
+
+### Hard Anti-Waste Fence (PROVED DEAD ENDS — DO NOT REPEAT!)
+- **NO** `Conj S2-C1a` ($U w$-level up-set `PE`) or uniform layer-cake integral (`D48` / `Thm 3A-O1`: exact 6v tournament CE at $s \ge 186$ & 3v $TT_3$ CE!).
+- **NO** Greedy Capacitated Push-Down `Conj C2-C1` (`D47`: 12v Diamond-Fan `-38.90`/`-672.00` & 37v/39v pure posets!).
+- **NO** `PKER(1/2)` (`D45`: 12v `QFree(3)` $D_{12}$ fails at $c = 1/2$!).
+- **NO** black-box `OAI(2) + PB(2) + M-EQC2 ⇒ M(c)` (`W33` / `G2-O1`: 5v $C_5$ `H_fake`!).
+- **NO** Box-Fisher `PE` variants (`O2`–`O5`), median-order prefixes (`O6`), dropped-$w_L$ star (`O7`), Kakutani fractional-$Z$, Astra $\theta > 0$ peeling, fixed quantile, or monotone down-set clipping (`D46`).
+- **NO** general `QFree(q)` `L02(q)` ($q \ge 7/8$, `D42`) or forward-heavy splits $G_{a,b}$ ($a > b$, `D43`).
+
+### Deliverables & Strict Hygiene
+1. Write **ONLY** inside `research/dag_ch/astra_c4_ch3_ch4_pker_pe_allq/` — **DO NOT** touch `LeanCH/`, `LEADS_LEDGER.md`, or any other directory. Do **NOT** launch Colab VMs or run `lean`/`lake`.
+2. Produce:
+   - `research/dag_ch/astra_c4_ch3_ch4_pker_pe_allq/report.md`: Complete, self-contained, Lean-ready proofs for every `[PROVED]` theorem (explicitly tagging every item `[PROVED]`, `[OBSTRUCTION]`, `[CONJECTURE]`, or `[OPEN]` — NEVER overclaim!), with exact counterexamples for any refuted sub-conjecture.
+   - `research/dag_ch/astra_c4_ch3_ch4_pker_pe_allq/verify_astra_c4_slot2.py`: Standalone deterministic Python stdlib verifier (`int` / `Fraction` arithmetic, zero external deps beyond stdlib) that passes `python3 -B -W error` with `EXIT=0` and `0` warnings!
+3. Run your verifier before finishing and report exact check counts, exact verdicts, and Lean-formalization readiness.
