@@ -1,0 +1,44 @@
+You are **Astra 6.3 Ultra — `DATG v11` Deep Proof-Engine Strategist**.
+Your job is to synthesize the full **Wave 10 haul** (`E1`–`E5`, `HR-T1`–`HR-T4`, `MR-1`–`MR-7`, `Thms 1–5`, plus `W26`–`W28` & `D39`–`D41`) and design genuinely NEW proof primitives for **Wave 11** — strictly avoiding every known wall (`W01`–`W28`) and every disproved claim (`D01`–`D41`)!
+
+### Required Reading (Read ALL 4 Wave 10 Reports + Ledger Snapshot)
+1. `research/dag_ch/LEADS_LEDGER.md` (lines 1–200)
+2. `research/dag_ch/neon_wave10_eqc2_ch4/report.md` (`E1`–`E5`, `O-B1/B2`, `O-DEL`, `O-CS/ENT`, `O-TOURN-DOM`)
+3. `research/dag_ch/neon_wave10_mavg3_pb2_ch3/report.md` (`HR-T1`–`HR-T4`, `HR-O1`–`HR-O3`, Attack D `665k` LPs on `QFree(2)`)
+4. `research/dag_ch/neon_wave10_multiroots_allq/report.md` (`MR-1`–`MR-7`, `MR-O1`–`MR-O4`)
+5. `research/dag_ch/neon_wave10_abelian_l02_allq/report.md` (`Thms 1–5`)
+
+### The Two Core Proof-Engine Questions You Must Answer Deeply (Zero Handwaving!)
+
+#### Question 1 — Cracking `CH(3)` + Weighted-Eulerian `CH(4)` via `L23` ($E_\lambda$, $\lambda \ge 1/2$) & `L21` (`M-EQC2`)
+Wave 10 strikes #1 and #2 independently converged on the single linear matrix game $E_\lambda = E + \lambda(A - A^T)$ ($\lambda \ge 1/2$) on ALL `QFree(2)` (`665,074` LPs, `0` violations!) and its $\lambda \to \infty$ equivalence `EQC(2) ⇔ M-EQC2` ($2 \sum_v \min(d^+(v), d^-(v)) \le |H_2(D)|$, which is literally Linial & Shoshani's July 2025 theorem on posets!).
+Yet `W26`/`W27` proved ALL standard 1-step approaches fail (local 2-path matchings fail at 28v/36v, single vertex/cycle/Hamiltonian deletions fail on $C_5[\overline{K}_3]$, CS stalls at $3/4$, entropy at $0.8244$, and `OAI(2)`/`P_+` dual cones are separated from $M(1/2)$ by a 9v exact Farkas certificate `HR-O1`!).
+
+Dig deep and answer with **exact mathematics + concrete small-$n$ Python experiments** (test every new hypothesis on the hardest witnesses: 9v `HR-O1` Farkas separator, 28v/36v `D21` blowups, $C_5[\overline{K}_3]$, `T_5`, `C_7^{1,2}`, `4-layer mono`, `144v`, random tournaments & non-transitive DAGs!):
+1. **Rosetta Stone 1A — `M-EQC2` on Tournaments (`2 ∑ min(d^+, d^-) ≤ |H_2|`):**
+   - Look closely! For tournaments, $E_{1/2}$ IS proved via Fisher $p^*$, YET unweighted `M-EQC2` on tournaments is STILL open! On a tournament $T$ of order $n$: $|A| = \binom{n}{2}$, $2\sum \min(d^+, d^-) = 2|A| - \sum |d^+ - d^-| = n(n-1) - \sum |d^+ - d^-|$, and $|H_2(T)| = n(n-1) - |A_{\mathrm{noC3}}(T)|$, where $A_{\mathrm{noC3}}(T) = \{(u,v)\in A : \nexists w, v\to w\to u\}$.
+   - So on EVERY tournament $T$, `M-EQC2` is literally:
+     $$|A_{\mathrm{noC3}}(T)| \;\le\; \sum_{v \in V} |d^+(v) - d^-(v)|.$$
+   - Note that Neon #1's `O-TOURN-DOM` showed $\sum |\delta_{A_{\mathrm{dom}}}|$ can exceed $\sum |\delta_T|$ (`18 > 16` on a 9v tournament), YET $|A_{\mathrm{dom}}| = 12 \le 16$ still held!
+   - **Can you prove `M-EQC2` on ALL tournaments (`|A_noC3(T)| ≤ ∑ |d^+ - d^-|`) right now** (e.g., via strong-component condensation / Landau scores / poset structure of $A_{\mathrm{noC3}}$), and see how it lifts to general `QFree(2)`?
+2. **Rosetta Stone 1B — `M-EQC2` on Non-Transitive DAGs (Generalizing Linial–Shoshani 2025 from Posets to ALL DAGs!):**
+   - On a poset ($H_2 = A$), `L-DEL1` gave a 6-line proof of `M-EQC2`. On a general DAG ($H_2 \supsetneq A$), why does `L-DEL1` not immediately close it, and what **exact global invariant / transitive-closure-vs-H_2 charging / inductive sink-source cut** generalizes Linial–Shoshani from posets to ALL DAGs?
+3. **Exploiting Wave 10 #2's Brand-New Weapon — Arbitrary Arc-Subset Deletion (`HR-T4`, $c \ge 1$) for Global `E_\lambda` (`L23`) & `M_avg^(3)` (`L22`):**
+   - Look at `HR-T4`: for EVERY $D \in \mathrm{QFree}(2)$, EVERY $c \ge 1$ (including $E_1$ and $M_{\mathrm{avg}}^{(3)} = E_{3/2}$!), and **EVERY nonempty arc subset $F \subseteq A(D)$**:
+     $$M(c)(D) - M(c)(D \setminus F) \;\le\; (c + 1)\mathbf{1}_F \quad\text{entrywise!}$$
+   - Nobody has ever had an **arbitrary-subset** deletion law like this in `DATG` before! What happens when you choose $F$ globally — e.g. a **minimum feedback arc set** ($D \setminus F$ is a DAG, where $v(M(c)) \le 0$ is trivially `0` via any sink!), a **median-order backward-arc set**, a **cut $(S, V \setminus S)$**, a **cycle-free subgraph**, or a **max matching**? Compute exact bounds on $\delta$, $x$, $p$, and $\Pi$ from `HR-T4` + unsaturated `OAI × Π` (`HR-T4(2)`) and test whether a **new dual construction** (outside `OAI(2)` and `P_+`, dodging `HR-O1`!) emerges!
+
+#### Question 2 — What Is the True All-$q$ ($q \ge 5$) Non-Zeno Engine Now That `E5` Killed Half-Radius `EQC(r)` ($r \ge 3$)?
+Never lose sight of the ultimate goal: **unrestricted all-$q$ `CH(q)`** (`CH(3)` and `CH(4)` are stepping stones, not the finish line!).
+1. **Why did `EQC(r)` ($r \ge 3$) and `M_avg^(q)` ($q \ge 4$) die on `D21(k, 2rk+1)` (`D32`/`D40`)?** Diagnose the exact geometric reason (`D21` has huge 2-step overlap vs thin 3-step shell), AND test whether **ANY higher-$q$ pure-skew or multi-step matrix game survives `D21`**, OR whether **`PB(k)` (`kA - H_k^T`)** and **`L16-sym(q)`** are the ONLY surviving all-$q$ linear matrix games!
+2. **Does `HR-T4`'s Arbitrary Arc-Subset Deletion Generalize to All-$q$ `PB(k)` or `L16-sym(q)`?** (Check! We know single-tail deletion `L16-T3` holds for all $k$ on `PB(k)` — does arbitrary $F \subseteq A$ or multi-tail deletion hold for `PB(k)` or `L16-sym(q)`? Test it right now!)
+3. **All-$q$ Composite-Divisor Power-Descent (`MR-2`) + `L02(q)` (`L20`/`L02`):**
+   - Look at `MR-2` ($H_m(D) \in \mathrm{QFree}(q/m)$ for $m \mid q$): can `E_{1/2}` / `M_avg^(3)` / `OAI-Pow` compose through $H_m(D)$ to attack `CH(6), CH(8), CH(9), CH(12)`?
+   - On `L02(q)` (`L20`), now that `Thm 4` lifted `P28` to ALL auto-reversal digraphs with zero group theory and `Thm 3` closed ALL tight Abelian Cayley digraphs, what concrete new primitive can crack the remaining **non-tight, non-auto-reversal, lex-prime Abelian Cayley** testbeds ($C_{11}^{1,2,4}, C_{15}^{1,2,4,8}, C_{19}^{3,4,5,6,18}$) and general `QFree(q)` `L02(q)` without hitting `Thm 5b`'s normal second-moment obstruction (`0.9705`)?
+
+### Deliverable
+1. Write a razor-sharp, brutally honest strategic & mathematical report to `research/dag_ch/astra_wave10_v11_strategy/report.md`:
+   - Every proved lemma / new theorem tagged `[PROVED]`, every obstruction tagged `[OBSTRUCTION]`, every open target tagged `[CONJECTURE]`.
+   - End with a concrete, prioritized **Wave 11 Blueprint** (exact 3–4 non-overlapping Neon XHigh strike specs — zero Zeno, zero retreading `W01`–`W28`/`D01`–`D41`, balancing **unrestricted `CH(3)` / Eulerian `CH(4)`** AND **all-$q$ `CH(q)`**!).
+2. Write and run a standalone deterministic verifier `research/dag_ch/astra_wave10_v11_strategy/verify_v11_strategy.py` (`python3 -B -W error`, `EXIT=0`, `0` warnings) certifying every new theorem, counterexample, and numerical test in your report.
+3. Do NOT touch `LeanCH/DATG/` or `research/dag_ch/carbon_wave10_v11_strategy/` (Helium and Carbon are working in parallel). Do NOT leave any Colab VM running if you use `colab-cli`.

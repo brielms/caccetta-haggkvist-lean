@@ -11,9 +11,13 @@
   6. `LeanCH.DATG.AllQOAIAndL02`    — §5.13 all-`k` `OAI(k)` `SubsetDeficit`/`StrictSubsetGrowth`, `L02(q)` theorems
   7. `LeanCH.DATG.CayleyPBAndL03`   — §5.14 Wave 9 & Carbon V16 Cayley, `QFree(m)` `OAI(k)`, `PB(2)`, `L03(q)`
   8. `LeanCH.DATG.HalfRadius`       — §5.15 Carbon `DATG v10-HR` half-radius `v10-B1`/`v10-B2` & `q=3` `M_avg^(3)` bridge
+  9. `LeanCH.DATG.AutoReversalL02`  — §5.16 Wave 10 auto-reversal all-`q` gap-packing `L02(q)` & `CH(q)` closure
+  10. `LeanCH.DATG.MEQC2AndLinialShoshani` — §5.16 Wave 10 `EQC(2) ⇔ M-EQC2`, Linial–Shoshani poset cut, `5`-regular `CH(4)`, `E_{1/2}`
+  11. `LeanCH.DATG.SkewPencilAndDeletion` — §5.16 Wave 10 2D pencil `M(c,s)`, `C_DD` Fisher strip, arbitrary arc deletion (`c ≥ 1`)
+  12. `LeanCH.DATG.MultiRootBounds` — §5.16 Wave 10 `MR-1`–`MR-6` multi-root bounds, Jacobsthal floors, `d ≤ 9` `CH(4)`
 
   See `LeanCH/DATG/CATALOG.md` for the full module index, import DAG, and theorem map.
-  Running `lean` on this file intentionally fails EXACTLY at the six `done` open-goal lines in §6
+  Running `lean` on this file intentionally fails EXACTLY at the seven `done` open-goal lines in §6
   (0 warnings, 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `maxHeartbeats` bumps).
 -/
 import LeanCH.DATG.Core
@@ -24,6 +28,10 @@ import LeanCH.DATG.AllQTower
 import LeanCH.DATG.AllQOAIAndL02
 import LeanCH.DATG.CayleyPBAndL03
 import LeanCH.DATG.HalfRadius
+import LeanCH.DATG.AutoReversalL02
+import LeanCH.DATG.MEQC2AndLinialShoshani
+import LeanCH.DATG.SkewPencilAndDeletion
+import LeanCH.DATG.MultiRootBounds
 
 open scoped BigOperators
 open Finset
@@ -37,7 +45,7 @@ namespace DATG.Capstone
     Everything in §§1–5 above is 100% proved with ZERO `sorry`, ZERO warnings,
     and axioms strictly within `[propext, Classical.choice, Quot.sound]`.
     Running `lake env lean LeanCH/DATG/Capstone.lean` intentionally fails
-    EXACTLY at the six `done` lines below, printing the live open hypothesis
+    EXACTLY at the seven `done` lines below, printing the live open hypothesis
     set needed to close CH(3), Weighted-Eulerian CH(4), and all-`q` CH!
     ========================================================================== -/
 
@@ -220,6 +228,24 @@ theorem LiteralCH3_via_Mavg3 : LiteralCH3 := by
   refine qfree3_mavg3_le_zero_implies_literalCH3 ?_
   intro n hn D hfree x hx_nn hx_sum
   have hquad := qfree3_mavg3_quad_eq_eqc2 D hfree x
+  done
+
+/-- **LIVE OPEN GOAL 7 (Weighted-Eulerian `CH(4)` & Unrestricted `CH(3)` on `QFree(4)` via `E_{1/2}` — §5.16, `E4`):**
+    Fails at `done` with a `QFree(4)` oriented digraph `E` and distribution `x ∈ Δ_m`,
+    and target `∃ i : Fin m, ((E.eLambdaMat (1 / 2)).mulVec x) i ≤ 0`. Closing this
+    simultaneously closes Weighted-Eulerian `CH(4)` (and Regular `CH(4)`) AND unrestricted
+    `CH(3)` on `QFree(4)`! -/
+theorem WeightedEulerianCH4_and_CH3_QFree4_via_Ehalf :
+    (∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 4 →
+      ∀ x : Fin n → ℝ, (∀ i, 0 ≤ x i) → ∑ i, x i = 1 →
+        (∀ i, ∑ j ∈ D.outNbrs i, x j = ∑ j ∈ D.inNbrs i, x j) →
+        ∃ i : Fin n, 0 < x i ∧ x i + 4 * (∑ j ∈ D.outNbrs i, x j) ≤ 1) ∧
+    (∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 4 →
+      ∀ x : Fin n → ℝ, (∀ i, 0 ≤ x i) → ∑ i, x i = 1 →
+        ∃ i : Fin n, x i + 3 * (∑ j ∈ D.outNbrs i, x j) ≤ 1) := by
+  refine qfree4_eHalf_implies_ch4_and_ch3 ?_
+  intro m hm E hEfree x hx_nn hx_sum
+  have hbound := qfree4_two_eHalf_ge E hEfree
   done
 
 end DATG.Capstone
