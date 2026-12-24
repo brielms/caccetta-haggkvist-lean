@@ -1,0 +1,319 @@
+\section{Orientation barriers: arithmetic scaling and Hermitian phase collapse}\label{sec:barriers}
+
+Before replacing ATG's symmetric Euclidean geometry and mod-$2^q$ error comparison with ordered cones and directed walk operators, we verify precisely how two natural direct transfers behave on oriented $q$-free digraphs. The first applies Frobenius approximation and algebraic congruences to the $q$-site diagonal tensor and the Eisenstein adjacency matrix; the second replaces the symmetric cut spectrahedron of \cite{Zhou2026} with a $\Z/q\Z$-phase Hermitian spectrahedron. Both exhibit exact, informative obstructions.
+
+\begin{proposition}[Cyclic diagonal identity and exact centered arithmetic error]\label{prop:orientation-barriers}
+Let $D = (V, A)$ be a finite loopless oriented digraph on $n$ vertices and set $B = I + A$.
+\begin{enumerate}
+  \item For $q = 3$, $D \in \QFree(3)$ if and only if $B_{xy} B_{yz} B_{zx} = \delta_{xy}\delta_{yz} = (\mathrm{I}_3(n))_{xyz}$ for all $x, y, z \in V$.
+  \item More generally, let $q \ge 3$, let $D \in \QFree(q)$ be $d$-out-regular, put $p = (d+1)/n$ and $a = 1 - 2p$, and define the centered $q$-site cyclic tensor $L_{x_1,\dots,x_q} = \prod_{j=1}^q (B_{x_j, x_{j+1}} - p)$ (indices modulo $q$). Then, with no in-degree regularity assumed,
+  \begin{equation}\label{eq:centered-frob}
+    \|L\|_F^2 = \tr\!\bigl((p^2 J + a B)^q\bigr) = (np)^q\bigl((1-p)^q - a^q\bigr) + n a^q.
+  \end{equation}
+  In particular, $\|\mathrm{I}_q(n)\|_F = \sqrt{n}$, so for fixed $q$ and $d/n \to 1/q$ the relative Frobenius error $\|L\|_F / \|\mathrm{I}_q(n)\|_F$ grows as $n^{(q-1)/2}$ (with leading coefficient $\sqrt{7}/27$ at $q = 3$), whereas for fixed $d$ it tends to $1$.
+  \item For $\omega = e^{2\pi i/3}$ and $\pi = 1 - \omega$ ($|\pi|^2 = 3$), the Eisenstein matrix $M_\omega = I + \omega A + \bar{\omega}A^\top$ admits the exact decomposition $M_\omega = J + \pi(\bar{\omega}A^\top - A) - F$, where $F = J - I - A - A^\top$ is the non-edge indicator. On a $d$-out-regular oriented digraph with $d = n/3$, $\|F\|_F / \|M_\omega\|_F = \sqrt{(n-3)/(2n+3)} \to 1/\sqrt{2}$ independently of whether $D$ is $3$-free.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Cyclic identity.} Expanding $B_{xy}B_{yz}B_{zx}$ with $B = I + A$ gives $1$ when $x = y = z$ (since $B_{xx} = 1$). If exactly two vertices coincide, say $x = y \ne z$, the product is $A_{xz}A_{zx} = 0$ by orientation ($A \circ A^\top = 0$). If $x, y, z$ are pairwise distinct, the product is $A_{xy}A_{yz}A_{zx}$, which vanishes for all triples precisely when $D$ contains no directed $3$-cycle.
+
+\emph{Centered Frobenius norm.} Since $B_{uv} \in \{0,1\}$, we have
+\[(B_{uv} - p)^2 = B_{uv}(1 - 2p) + p^2 = p^2 + a B_{uv}.\]
+Writing $M = p^2 J + a B$, summing $L_{x_1,\dots,x_q}^2$ over all $(x_1,\dots,x_q) \in V^q$ yields $\|L\|_F^2 = \tr(M^q)$. Because $D$ is $d$-out-regular, $B\one = np\,\one$, so $M\one = (np^2 + np a)\one = np(1-p)\one$. Since $J$ vanishes on $\one^\perp$, every vector in $\one^\perp$ is mapped into the same quotient representation: choosing a basis with $\one$ first puts $M$ in block upper-triangular form with top-left entry $np(1-p)$ and bottom-right block representing $aB$ on $\C^n / \C\one$. Thus
+\[\tr(M^q) = \bigl(np(1-p)\bigr)^q + a^q\bigl(\tr(B^q) - (np)^q\bigr).\]
+Since $D$ is $q$-free, expanding $\tr((I+A)^q) = \sum_{j=0}^q \binom{q}{j}\tr(A^j)$ leaves only the $j = 0$ term $\tr(I) = n$. Substituting $\tr(B^q) = n$ gives \eqref{eq:centered-frob}. Dividing by $\|\mathrm{I}_q(n)\|_F^2 = n$ yields
+\[\frac{\|L\|_F^2}{n} = n^{q-1} p^q\bigl((1-p)^q - a^q\bigr) + a^q.\]
+For fixed $q$ and $p \to 1/q$, $a \to 1 - 2/q$, and at $q = 3$ we get $p^3((1-p)^3 - a^3) \to (1/27)(8/27 - 1/27) = 7/729$, whose square root is $\sqrt{7}/27$. For fixed $d$, $p = (d+1)/n \to 0$ and $a \to 1$, so $\|L\|_F^2/n \to 1$.
+
+\emph{Eisenstein decomposition.} Since $1 + \omega + \bar{\omega} = 0$, we compute
+\[\pi(\bar{\omega}A^\top - A) = (1-\omega)\bar{\omega}A^\top - (1-\omega)A = (\bar{\omega} - 1)A^\top + (\omega - 1)A.\]
+Adding $J - F = I + A + A^\top$ gives $I + \omega A + \bar{\omega}A^\top = M_\omega$ identically. Every row of a $d$-out-regular oriented digraph has $d$ entries in $A$, $d$ entries in $A^\top$ on average, and total count $\sum_{u,v} A_{uv} = \sum_{u,v} A^\top_{uv} = nd$, so $\|M_\omega\|_F^2 = n + 2nd = n(2d+1)$ and $\|F\|_F^2 = n(n-1) - 2nd = n(n - 1 - 2d)$. Substituting $d = n/3$ gives $\|F\|_F^2/\|M_\omega\|_F^2 = (n - 3)/(2n + 3) \to 1/2$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:orientation-barriers} shows why a naive centered Frobenius approximation paired with mod-$p^q$ divisibility cannot directly mirror \cite[Theorem~1.1]{ATG} at positive density $d/n \to 1/q$. It does \emph{not} exclude modular arguments that additionally exploit degrees, signs, or integrality constraints (indeed, Theorem~\ref{thm:det-sign} below relies crucially on the sign of an integer determinant, and Proposition~\ref{prop:bilateral-eq} uses $\det(I + qA) \equiv 1 \pmod q$).
+\end{remark}
+
+We next examine an asymmetric Hermitian analogue of the symmetric spectral geometry of \cite{Zhou2026}. For a digraph $D = (V, A)$ with at least one arc and an integer $q \ge 3$, put $\theta = \pi/q$, $c = \cos\theta$, and define the $\Z/q\Z$-phase Hermitian spectrahedron
+\begin{equation}\label{eq:lambda-phase}
+  \Lambda_\theta(D) := \max_{\substack{H \in \C^{V \times V},\; H \succeq 0 \\ H_{xx} = 1\;\forall x \in V}} \min_{(x,y) \in A} \operatorname{Re}\bigl(e^{-i\theta} H_{xy}\bigr).
+\end{equation}
+By Gram factorization, $H_{xy} = \langle u_x, u_y\rangle$ (linear in the second variable) for unit vectors $u_x \in \C^n$. For any probability law $w \in \Delta_A$ on arcs (encoded as a matrix $W$ supported on $A$), set $K_W = \frac{1}{2}(e^{i\theta} W + e^{-i\theta} W^\top)$. Since $H = I_n \succ 0$ is strictly feasible, strong semidefinite duality yields
+\begin{equation}\label{eq:lambda-dual}
+  \Lambda_\theta(D) = \min_{\substack{w \in \Delta_A,\; y \in \R^V \\ \diag(y) \succeq K_W}} \sum_{x \in V} y_x.
+\end{equation}
+Write $\varepsilon_D = \Lambda_\theta(D) - c$. Given a digraph $G$ and nonempty digraphs $H_v$ ($v \in V(G)$), the \emph{inhomogeneous lexicographic substitution} $G[H_v]_{v \in V(G)}$ has vertex set $\bigsqcup_{v \in V(G)} (\{v\} \times V(H_v))$, with arc $(u,x) \to (v,y)$ whenever $(u,v) \in A(G)$, or $u = v$ and $(x,y) \in A(H_u)$; when all $H_v = H$, we write $G \lex H$.
+
+\begin{proposition}[Phase spectrahedron: obstruction, blowup law, and Paley collapse]\label{prop:phase-collapse}
+Fix an integer $q \ge 3$, $\theta = \pi/q$, and $c = \cos\theta$.
+\begin{enumerate}
+  \item \emph{Lower bound and short-cycle obstruction.} Every digraph $D$ with $A \ne \emptyset$ satisfies $\Lambda_\theta(D) \ge c$. If $D$ contains a directed cycle of length $\ell \in \{1, \dots, q\}$, then $\Lambda_\theta(D) = c$.
+  \item \emph{Lexicographic blowup law.} For any $G$ and $H$ with arcs and $\varepsilon_G, \varepsilon_H > 0$,
+  \begin{equation}\label{eq:phase-blowup}
+    \varepsilon_{G \lex H} \ge \frac{\varepsilon_G \varepsilon_H}{c + \varepsilon_G + \varepsilon_H},
+  \end{equation}
+  with equality whenever the dual \eqref{eq:lambda-dual} for $H$ admits an optimal Eulerian arc law (in particular, whenever $H$ is vertex-transitive). At $q = 3$, $\Lambda_{\pi/3}(C_4) = \sqrt{3}/2$, and hence
+  \[\Lambda_{\pi/3}(C_4^{\lex 3}) = \frac{1}{2} + \frac{1/2}{\bigl(1 + 1/(\sqrt{3}-1)\bigr)^3 - 1} \approx 0.540832 > \frac{1}{2}.\]
+  \item \emph{Exact Eulerian collapse criterion at $q = 3$.} We have $\Lambda_{\pi/3}(D) = 1/2$ if and only if there exists an Eulerian probability law $w \in \Delta_A$ with common marginals $d_x = \sum_y W_{xy} = \sum_y W_{yx}$ such that
+  \begin{equation}\label{eq:phase-collapse-crit}
+    \diag(d) \succeq e^{i\pi/3} W + e^{-i\pi/3} W^\top.
+  \end{equation}
+  \item \emph{Collapse on $3$-free bipartite Paley expanders.} For every prime $p \equiv 3 \pmod{4}$ with $p \ge 7$, let $T_p$ be the Paley tournament on $\F_p$ (with arc $x \to y$ iff $y - x$ is a nonzero square) and form the bipartite digraph $D_{2p}$ with adjacency $\begin{psmallmatrix}0 & T_p \\ T_p & 0\end{psmallmatrix}$. Then $D_{2p}$ is $3$-free (indeed bipartite), has degree density $(p-1)/(4p) < 1/4$, and satisfies $\Lambda_{\pi/3}(D_{2p}) = 1/2$ identically.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Lower bound and short cycles.} Taking $H = \one\one^\top \succeq 0$ gives $\operatorname{Re}(e^{-i\theta}\cdot 1) = c$. If $v_0 \to v_1 \to \cdots \to v_{\ell-1} \to v_0$ is a directed cycle with $1 \le \ell \le q$, put $w$ equal to $1/\ell$ on each arc of the cycle and $y_x = c/\ell$ on its vertices (zero elsewhere). For any vector $f \in \C^\ell$, expanding in the discrete Fourier basis $\chi_r(k) = e^{2\pi i r k/\ell}$ ($r \in \Z/\ell\Z$) diagonalizes $K_W$ with eigenvalues $\ell^{-1}\cos(2\pi r/\ell - \theta)$. Since $1 \le \ell \le q$, we have $\pi/\ell \ge \pi/q = \theta$, so for every $r \in \{1, \dots, \ell - 1\}$ the distance from $2\pi r/\ell$ to $\theta$ (modulo $2\pi$) is at least $\min(2\pi/\ell - \theta, \theta) \ge \theta$, giving $\cos(2\pi r/\ell - \theta) \le \cos\theta = c$ (and at $r = 0$, $\cos(-\theta) = c$). Thus $\diag(y) \succeq K_W$ with $\sum_x y_x = c$, proving $\Lambda_\theta(D) \le c$.
+
+\emph{Lexicographic blowup.} Let $\{u_i\}$ and $\{v_x\}$ be optimal unit embeddings for $G$ and $H$. On $G \lex H$, assign $\Psi_{(i,x)} = \sqrt{t}\, u_i \oplus \sqrt{1-t}\, v_x^{(i)}$, using distinct mutually orthogonal copies of the inner embedding for different fibers $i$. An outer arc $(i,x) \to (j,y)$ gives $\langle \Psi_{(i,x)}, \Psi_{(j,y)}\rangle = t\langle u_i, u_j\rangle$, with score at least $t\Lambda_\theta(G) = t(c + \varepsilon_G)$. An inner arc $(i,x) \to (i,y)$ gives $t + (1-t)\langle v_x^{(i)}, v_y^{(i)}\rangle$, with score at least $tc + (1-t)(c + \varepsilon_H) = c + (1-t)\varepsilon_H$. Choosing $t = (c + \varepsilon_H)/(c + \varepsilon_G + \varepsilon_H) \in (0,1)$ equalizes the two bounds at $c + \varepsilon_G\varepsilon_H/(c + \varepsilon_G + \varepsilon_H)$, proving \eqref{eq:phase-blowup}.
+
+Suppose the dual \eqref{eq:lambda-dual} for $H$ admits an optimal Eulerian law $W_H$ with common marginals $d_x$. Complementary slackness on an optimal Gram matrix $H^*$ makes every supported arc tight, so taking real diagonal entries of $(\diag(y) - K_{W_H})H^* = 0$ gives $y_x = \Lambda_\theta(H) d_x$. Set $B = \Lambda_\theta(H)\diag(d) - K_{W_H} \succeq 0$. Since $W_H\one = W_H^\top\one = d$, we have $B\one = (\Lambda_\theta(H) - c)d = \varepsilon_H d$. For any $z \in \C^{V(H)}$, positive semidefiniteness of $B$ gives $|d^\top z|^2 \varepsilon_H^2 = |\one^* B z|^2 \le (\one^* B \one)(z^* B z) = \varepsilon_H (z^* B z)$, hence $B \succeq \varepsilon_H d d^\top$. Now take any unit embedding $\{\Psi_{(i,x)}\}$ of $G \lex H$ achieving minimum score $\lambda$. Put $m_i = \sum_x d_x \Psi_{(i,x)}$ and $t = \max_i \|m_i\|^2$. Applying $B \succeq \varepsilon_H d d^\top$ coordinatewise to the vectors $\{\Psi_{(i,x)}\}$ inside fiber $i$ yields $\Lambda_\theta(H) - \lambda \ge \varepsilon_H \|m_i\|^2$, so $\lambda \le \Lambda_\theta(H) - \varepsilon_H t$. On the outer arcs, averaging over $W_H$ yields $\operatorname{Re}(e^{-i\theta}\langle m_i, m_j\rangle) \ge \lambda$; padding shorter $m_i$ by private mutually orthogonal components to norm $\sqrt{t}$ preserves all cross inner products and gives $\lambda \le t\Lambda_\theta(G)$. Optimizing over $t \in [0,1]$ yields equality in \eqref{eq:phase-blowup}. On a vertex-transitive digraph $H$, averaging an optimal dual over $\operatorname{Aut}(H)$ yields an Eulerian optimum; for $C_4$ at $q = 3$, the four Fourier eigenvalues of $\cos(2\pi r/4 - \pi/3)$ have maximum $\cos(\pi/2 - \pi/3) = \sqrt{3}/2$, giving the displayed exact value of $\Lambda_{\pi/3}(C_4^{\lex 3})$ via multiplicativity of $1 + c/\varepsilon$ across the three levels.
+
+\emph{Eulerian collapse criterion.} If $\Lambda_{\pi/3}(D) = 1/2$, let $(w, y)$ attain the minimum in \eqref{eq:lambda-dual}. Since $\one^* K_W \one = \cos(\pi/3)\sum_e w_e = 1/2 \ge \sum_x y_x$, we have $\one^*(\diag(y) - K_W)\one = 0$. Positive semidefiniteness forces $(\diag(y) - K_W)\one = 0$, i.e., $y_x = \frac{1}{2}(e^{i\pi/3} w^+(x) + e^{-i\pi/3} w^-(x))$ for every $x \in V$. Taking imaginary parts yields $w^+(x) = w^-(x) =: d_x$, and taking real parts yields $y_x = d_x/2$. Thus $\diag(d/2) \succeq K_W$, which is \eqref{eq:phase-collapse-crit}. The converse is immediate by setting $y = d/2$ in \eqref{eq:lambda-dual}.
+
+\emph{Bipartite Paley collapse.} Put the uniform arc law $W = \frac{1}{2pd}\begin{psmallmatrix}0 & T_p \\ T_p & 0\end{psmallmatrix}$ on $D_{2p}$, where $d = (p-1)/2$. Then $W$ is Eulerian with $d_x \equiv 1/(2p)$, so \eqref{eq:phase-collapse-crit} becomes $\lambda_{\max}\!\begin{psmallmatrix}0 & X \\ X^* & 0\end{psmallmatrix} \le d$, i.e., $\|X\|_{\op} \le d$, where
+\[X = e^{i\pi/3} T_p + e^{-i\pi/3} T_p^\top = \frac{1}{2}(J_p - I_p) + i\frac{\sqrt{3}}{2} Q_p, \qquad Q_p = T_p - T_p^\top.\]
+Since $T_p$ is the Paley tournament of prime order $p \equiv 3 \pmod{4}$, the real skew-symmetric matrix $Q_p$ satisfies $Q_p\one = 0$ and $Q_p^\top Q_p = p I_p - J_p$ (so $(iQ_p)^2 = -Q_p^2 = p I_p - J_p$). Moreover $Q_p$ commutes with $J_p - I_p$. Therefore $X\one = d\one$, and on the invariant subspace $\one^\perp$ (where $J_p = 0$) the matrix $iQ_p$ is Hermitian with eigenvalues in $\{\pm\sqrt{p}\}$. Consequently, $X|_{\one^\perp} = -\frac{1}{2}I_{\one^\perp} + \frac{\sqrt{3}}{2}(iQ_p)|_{\one^\perp}$ is Hermitian with real eigenvalues $-\frac{1}{2} \pm \frac{\sqrt{3p}}{2}$, and singular values $\frac{\sqrt{3p} \pm 1}{2}$. For every $p \ge 7$, we have $\frac{\sqrt{3p} + 1}{2} \le \frac{p - 1}{2} \iff \sqrt{3p} \le p - 2 \iff p^2 - 7p + 4 \ge 0$ (since $p^2 - 7p + 4 = (p-7)p + 4 > 0$). Thus $\|X\|_{\op} = d$ and $\Lambda_{\pi/3}(D_{2p}) = 1/2$.
+\end{proof}
+
+\begin{remark}
+Even restricting to Eulerian laws supported on at most two arcs entering and leaving each vertex, \eqref{eq:phase-collapse-crit} forces $H^2 = I$ and pins the unique connected collapse graph at $q = 3$ to the $10$-vertex bipartite digraph $D_{10}$ on $\Z/5\Z \times \{0,1\}$ with $X_i \to Y_{i\pm 1}$, $Y_i \to X_{i\pm 2}$. Since $D_{10}$ embeds into the deficit-two $3$-free family $C_{3r+1}^{1..r}[C_4[D_{10}, C_{11}^{1,2,3}, C_{10}^{1,2,3}, C_{10}^{1,2,3}]]$ (order $41(3r+1)$, out-degree $41r+13$), $\Lambda_{\pi/3}$ collapses to $1/2$ even at gap $n - 3d = 2$ arbitrarily close to the $\CH(3)$ threshold.
+\end{remark}
+
+\section{Lexicographic block-substitution cocycles and bilateral equalizers}\label{sec:cocycles}
+
+Replacing symmetric phase geometry by ordered linear cones immediately yields functionals that are exact invariants of lexicographic block substitution. For any $q \ge 3$ and any oriented digraph $D = (V, A)$ with adjacency matrix $A$, introduce the two zero-diagonal matrices
+\begin{equation}\label{eq:KL-matrices}
+  K_D = I + qA - J, \qquad L_D = I + (q-1)A + A^\top - J.
+\end{equation}
+At $q = 3$, letting $F_D = J - I - A - A^\top$ be the non-edge gap matrix, we have $L_D = A - F_D$, and the simultaneous cone test ``there exists $v \in \Delta_V$ with $K_D v \le 0$ and $L_D v \le 0$'' is equivalent to the unconstrained zero-sum matrix game bound
+\begin{equation}\label{eq:phi-max-F}
+  \Phi_{\max}^F(D) := \min_{v \in \Delta_V} \max_{x \in V} \Bigl(2(Av)_x + \max\bigl((Av)_x, (A^\top v)_x\bigr) + v_x\Bigr) \le 1.
+\end{equation}
+Indeed, $(K_D v)_x = 3(Av)_x + v_x - 1$ and $(L_D v)_x = 2(Av)_x + (A^\top v)_x + v_x - 1$. At $q = 3$, let $N_2 = H_2 - A$ be the strict two-step out-neighbor indicator; we similarly consider the stronger test $K_D v \le 0$ and $(A - N_2)v \le 0$.
+
+\begin{theorem}[Block-substitution cocycle law and $\CH(3)$ implication]\label{thm:cocycle}
+Fix $q \ge 3$. Let $G$ be a finite oriented digraph and let $\{H_i\}_{i \in V(G)}$ be nonempty finite oriented digraphs. Put $D = G[H_i]_{i \in V(G)}$.
+\begin{enumerate}
+  \item \emph{Exact cocycle identity.} Decompose any $v \in \Delta_{V(D)}$ as $v_{(i,x)} = \alpha_i w^{(i)}_x$ with $\alpha \in \Delta_{V(G)}$ and $w^{(i)} \in \Delta_{V(H_i)}$ (arbitrary when $\alpha_i = 0$). For each $M \in \{K, L\}$ (and also for $M = A - N_2$ when $q = 3$),
+  \begin{equation}\label{eq:cocycle}
+    \bigl(M_D v\bigr)_{(i,x)} = (M_G \alpha)_i + \alpha_i \bigl(M_{H_i} w^{(i)}\bigr)_x.
+  \end{equation}
+  In particular, defining the achievable margin region $\mathcal{R}_D = \{(a,b) \in \R^2 : \exists v \in \Delta_{V(D)},\; K_D v \le a\one,\; L_D v \le b\one\}$, we have $(a,b) \in \mathcal{R}_D$ if and only if there exists $\alpha \in \Delta_{V(G)}$ such that $(a - (K_G\alpha)_i, b - (L_G\alpha)_i) \in \alpha_i \mathcal{R}_{H_i}$ for every $i$ with $\alpha_i > 0$ and both residuals are nonnegative when $\alpha_i = 0$.
+  \item \emph{Closure at threshold zero.} If $G$ and every $H_i$ satisfy $(0,0) \in \mathcal{R}$ (equivalently $\Phi_{\max}^F \le 1$ at $q = 3$), then so does $D = G[H_i]$.
+  \item \emph{Implication for $\CH(3)$.} If $\Phi_{\max}^F(D) \le 1$ holds for every finite $3$-free oriented digraph $D$, then Conjecture~\ref{conj:ch} holds at $q = 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Cocycle identity.} For $M \in \{K, L\}$, every diagonal entry of $M$ is $0$. Inside block $i \times i$, the submatrix of $M_D$ equals $M_{H_i}$. For distinct $i \ne j$, every entry of $M_D$ on block $i \times j$ equals $(M_G)_{ij}$ (since adjacency between $(i,x)$ and $(j,y)$ depends only on $(i,j)$). Summing over $(j,y)$ gives
+\[(M_D v)_{(i,x)} = \sum_{j \ne i} (M_G)_{ij} \sum_{y \in V(H_j)} \alpha_j w^{(j)}_y + \alpha_i \sum_{y \in V(H_i)} (M_{H_i})_{xy} w^{(i)}_y = (M_G \alpha)_i + \alpha_i (M_{H_i} w^{(i)})_x,\]
+since $(M_G)_{ii} = 0$ and $\sum_y w^{(j)}_y = 1$. For $M = A - N_2$ at $q = 3$, the same block decomposition holds for $N_2$: inside block $i$, an outer two-step walk $i \to j \to i$ is impossible because $G$ is oriented ($2$-free); across distinct $i \ne j$, if $(i,j)$ or $(j,i)$ is an arc of $G$ then $(i,x)$ and $(j,y)$ are adjacent so $(N_2(D))_{(i,x),(j,y)} = 0$, while if $i,j$ are non-adjacent in $G$ then a two-step walk $(i,x) \to (m,z) \to (j,y)$ cannot use $m \in \{i,j\}$ and hence exists iff $(N_2(G))_{ij} = 1$. The characterization of $\mathcal{R}_D$ and part~(2) follow immediately from \eqref{eq:cocycle} by separating the coordinates of $\alpha$ with $\alpha_i > 0$ from those with $\alpha_i = 0$.
+
+\emph{Implication for $\CH(3)$.} Suppose for contradiction that some finite $3$-free digraph $D_0$ violates $\CH(3)$, or more generally admits $u_0 \in \Delta_{V(D_0)}$ with $A_{D_0} u_0 \ge \frac{1}{3}\one$ (take $u_0$ uniform). Restrict to the nonempty support $S = \supp(u_0)$ and let $D_1 = D_0[S]$ and $u = u_0|_S \in \Delta_S$, so $u_x > 0$ for all $x \in S$ and $A_{D_1} u \ge \frac{1}{3}\one_S$. Its reversal $D_1^\rev$ is also finite and $3$-free, so $\Phi_{\max}^F(D_1^\rev) \le 1$ yields $w \in \Delta_S$ with $3 A_{D_1}^\top w + w \le \one_S$. Taking the inner product with $u > 0$ gives
+\[1 = \one_S^\top u \ge (3 A_{D_1}^\top w + w)^\top u = 3 w^\top (A_{D_1} u) + w^\top u \ge w^\top \one_S + \sum_{x \in S} w_x u_x = 1 + \sum_{x \in S} w_x u_x > 1,\]
+a contradiction.
+\end{proof}
+
+\begin{remark}
+In Theorem~\ref{thm:cocycle}(2), if $S$ is an initial strongly connected component of $D$ ($I_D(S) \subseteq S$), extending a witness $v_S \in \Delta_S$ by zero on $V \setminus S$ yields $(A_D v)_x = 0$ and $(A_D^\top v)_x \le 1$ for $x \notin S$, so $(K_D v)_x = -1 \le 0$ and $(L_D v)_x \le 0$. At $q = 3$, this gives $\Phi_{\max}^F(D) \le \max(1, \Phi_{\max}^F(D[S]))$ (the value $1$ cannot be dropped: adding a sink dominated by all vertices of a directed $5$-cycle lifts $\Phi_{\max}^F$ from $4/5$ to $1$). The threshold implication $\Phi_{\max}^F \le 1$ still reduces to strongly connected, arc-maximal, substitution-prime $3$-free digraphs (since $K_D$ and $L_D$ are entrywise nondecreasing in $A$, and adding arcs preserves both inequalities until every gap pair lies in $N_2 \cap N_2^\top$).
+\end{remark}
+
+We next characterize a minimum-order simultaneous failure of $(0,0) \in \mathcal{R}_D$.
+
+\begin{proposition}[Minimal simultaneous cone failure and alternating-row sign test]\label{prop:min-simul}
+Fix $q \ge 3$ and let $D = (V, A)$ be a $q$-free oriented digraph of minimum order $n = |V|$ such that $(0,0) \notin \mathcal{R}_D$.
+\begin{enumerate}
+  \item There exist $p, r \in \R_{\ge 0}^V$ with $K_D^\top p + L_D^\top r \ge \one$. Every extreme solution on the compact optimal face minimizing $\one^\top(p + r)$ selects \emph{exactly one} row of $K_D$ or $L_D$ at each vertex, producing a nonsingular row-selection matrix $R \in \R^{V \times V}$ with tight equality $R^\top y = \one$ ($y > 0$) and entrywise nonnegative inverse $H = R^{-1} \ge 0$.
+  \item Among all feasible single-row dual bases $(R, y)$ satisfying $R^\top y = \one$ ($y > 0$), choose one minimizing the set $T \subseteq V$ of selected $L_D$-rows (by cardinality). Then $H = R^{-1} \ge 0$, and for every $i \in T$, $(K_D)_i H \le 0$ entrywise.
+  \item If $T \ne \emptyset$ and $K_D$ is nonsingular, let $E \in \R^{V \times T}$ be the coordinate inclusion of $T$. Then $C := -E^\top K_D H E$ is nonnegative and invertible, and every nonnegative Perron eigenvector $u \ge 0$ of $C$ satisfies
+  \begin{equation}\label{eq:mixed-perron}
+    E^\top K_D^\top K_D^{-1} E u = \left(-(q-1) - \frac{q}{\rho(C)}\right) u, \qquad K_D^{-1} E u \le 0.
+  \end{equation}
+  In particular, at $q = 3$, the principal submatrix $E^\top K_D^\top K_D^{-1} E$ has a real eigenvalue strictly below $-2$ with a nonpositive image under $K_D^{-1} E$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Single-row basis and nonnegative inverse.} Since $(0,0) \notin \mathcal{R}_D$, the compact convex hull of the paired columns $\{(K_D e_v, L_D e_v) : v \in V\}$ misses the closed nonpositive orthant $\R_{\le 0}^{2n}$. Strict hyperplane separation yields a nonzero $(p, r) \in \R_{\ge 0}^{2n}$ with $(K_D^\top p + L_D^\top r)_v > 0$ for all $v \in V$; rescaling gives $K_D^\top p + L_D^\top r \ge \one$. (Note the feasible set is bounded below in $p + r$, and passing to the compact set minimizing $\one^\top(p + r)$ yields an extreme point.) An extreme point of a polytope defined by $n$ inequalities in $2n$ nonnegative variables has at most $n$ positive coordinates. If some vertex $u$ carried neither $p_u$ nor $r_u$, deleting $u$ would preserve $K_{D-u}^\top p' + L_{D-u}^\top r' \ge \one$ (as $K_D, L_D$ restrict by deleting rows and columns), contradicting minimality of $n$. Hence exactly one coordinate per vertex is positive, every inequality is tight, and the selected matrix $R$ satisfies $R^\top y = \one$ ($y > 0$) and is nonsingular by extremality (a nonzero kernel vector of $R^\top$ preserves $R^\top(y \pm \varepsilon z) = \one$ while reducing or preserving the sum).
+
+Set $H = R^{-1}$, so $y = H^\top \one > 0$. If $H$ had a negative entry, say $(H^\top e_i)_j < 0$, consider $y(s) = H^\top\one + s H^\top e_i$ for $s \ge 0$, and let $s_* = \min\{-y_k / (H^\top e_i)_k : (H^\top e_i)_k < 0\} > 0$. Then $y(s_*) \ge 0$ vanishes at some vertex $k$ and satisfies $R^\top y(s_*) = \one + s_* e_i > 0$ entrywise. Deleting vertex $k$ yields a strictly smaller failure of $(0,0) \in \mathcal{R}_{D-k}$, a contradiction. Hence $H \ge 0$ for every feasible single-row dual basis $(R, y)$ with $R^\top y = \one$, $y > 0$ (and the same perturbation rules out singularity of any feasible single-row selection $R$ with $R^\top y = \one$, $y > 0$, by moving along a nonzero vector in $\ker R^\top$ to zero a coordinate of $y$).
+
+\emph{Alternating-row sign test.} Choose a feasible single-row dual basis $(R, y)$ minimizing $|T|$, and write $H = R^{-1} \ge 0$. Fix $i \in T$ and put $g = (K_D)_i H$. If $g_j > 0$ for some $j$, form the perturbed nonnegative dual weights obtained by placing mass $t \ge 0$ on the unselected row $(K_D)_i$ and changing the selected weight vector from $y$ to $y - t g^\top$. Because $R^\top g^\top = (HR)^\top (K_D)_i^\top = (K_D)_i^\top$, the column total remains identically $\one$. Let $t_* = \min\{y_k / g_k : g_k > 0\} > 0$. If $y(t_*)_k = 0$ for some $k \ne i$, then vertex $k$ carries zero weight on both its $K_D$- and $L_D$-rows, so deleting $k$ leaves a valid dual certificate on $D - k$, contradicting minimality of $n$. Otherwise only coordinate $i$ vanishes at $t_*$, yielding a feasible single-row dual basis (with vertex $i$ switched from $L_D$ to $K_D$ and strictly positive weights) whose selected $L_D$-set is $T \setminus \{i\}$, contradicting minimality of $|T|$. Hence $g = (K_D)_i H \le 0$.
+
+\emph{Mixed Perron condition.} On $T^c$ the selected rows are $K_D$-rows, so the rows of $K_D H$ on $T^c$ are coordinate identity rows. On $T$, part~(2) gives $E^\top K_D H \le 0$. Thus $C = -E^\top K_D H E \ge 0$, and $K_D H E = -E C$, so $H E = -K_D^{-1} E C$. Since the selected rows on $T$ are $L_D$-rows, $E^\top L_D H E = I_T$, which implies $C$ is invertible (a nonzero vector in $\ker C$ would give $HEz = 0$ and $z = E^\top L_D HEz = 0$). From \eqref{eq:KL-matrices} we have $q L_D = (q-1) K_D + K_D^\top$ identically. Multiplying $E^\top L_D H E = I_T$ by $q$ and substituting $K_D H E = -EC$ and $HE = -K_D^{-1}EC$ gives
+\[q I_T = (q-1) E^\top (-EC) - E^\top K_D^\top K_D^{-1} E C = -(q-1)C - E^\top K_D^\top K_D^{-1} E C.\]
+Right-multiplying by $C^{-1}$ yields $E^\top K_D^\top K_D^{-1} E = -(q-1)I_T - q C^{-1}$. By Perron--Frobenius, the nonnegative invertible matrix $C$ has a nonzero eigenvector $u \ge 0$ with $Cu = \rho(C)u$ ($\rho(C) > 0$). Applying the identity to $u$ gives \eqref{eq:mixed-perron}, and $K_D^{-1} E u = -\rho(C)^{-1} H E u \le 0$ since $H \ge 0$ and $u \ge 0$.
+\end{proof}
+
+When $T = \emptyset$ (a \emph{pure} weighted obstruction), $K_D u > 0$ ($u \ge 0$) on a vertex-minimal $q$-free digraph yields strong structural rigidity, including a weighted circulation on the \emph{same} graph and a nonnegative coupling matrix $\Pi_q$.
+
+\begin{proposition}[Pure weighted obstructions, circulations, and coupling matrices]\label{prop:bilateral-eq}
+Fix $q \ge 3$ and suppose $D = (V, A)$ is a $q$-free oriented digraph of minimum order admitting $u \in \R_{\ge 0}^V$ with $K_D u > 0$ ($K_D = I + qA - J$).
+\begin{enumerate}
+  \item \emph{Invertibility, bilateral equalizers, and nonnegative coupling.} The matrix $K_D$ is invertible with $K_D^{-1} \ge 0$, and $D$ is strongly connected. Setting $L = \one^\top K_D^{-1}\one > 0$, $P_0 = L/(1+L) \in (0,1)$, $\delta = (1 - P_0)/P_0 = 1/L > 0$, and
+  \[q_{\mathrm{eq}} = \frac{K_D^{-1}\one}{1 + L}, \qquad x_{\mathrm{eq}} = \frac{K_D^{-\top}\one}{1 + L}, \qquad \Pi_q = \delta K_D^{-1},\]
+  we have $q_{\mathrm{eq}}, x_{\mathrm{eq}} > 0$, $(I + qA)q_{\mathrm{eq}} = (I + qA^\top)x_{\mathrm{eq}} = \one$, $\one^\top q_{\mathrm{eq}} = \one^\top x_{\mathrm{eq}} = P_0 < 1$, and $K_D \Pi_q = \Pi_q K_D = \delta I$ with $\Pi_q \ge 0$. Moreover, $q_{\mathrm{eq}}(u) \in (0, 1/q)$ for all $u \in V$, and $\det(I + qA) \equiv 1 \pmod{q}$ (so $I + qA$ is invertible over $\Q$).
+  \item \emph{Pair merger and mass floor.} For all distinct $u, v \in V$, $q\, q_{\mathrm{eq}}(O_D(u) \cup O_D(v)) \ge 2 - P_0 > 1$. Writing $R = q P_0 - 1$, we have $3/2 < R < q - 1$.
+  \item \emph{Same-graph weighted circulation theorem.} There exists a strictly positive flow $f_{ij}$ on every arc $(i,j) \in A$ with equal incoming and outgoing flow $d_i$ at every vertex satisfying simultaneously
+  \begin{equation}\label{eq:same-graph-circ}
+    q_{\mathrm{eq}}(i) < d_i < R\, q_{\mathrm{eq}}(i) \quad (\forall i \in V), \qquad 0 < f_{ij} < q\, q_{\mathrm{eq}}(j) \quad (\forall (i,j) \in A).
+  \end{equation}
+  \item \emph{Symmetric/skew coupling split at $q = 4$.} On any $4$-free digraph with $K_4 \Pi_4 = \delta I$ ($K_4 = I + 4A - J$, $R_A = A + A^\top$, $R_N = N_2 + N_2^\top$, $G_2 = J - I - H_2 - H_2^\top$, $S_A = A - A^\top$),
+  \begin{equation}\label{eq:pi4-split}
+    \Pi_4^\top(R_A - R_N - G_2)\Pi_4 = \frac{\delta}{2}(\Pi_4 + \Pi_4^\top), \qquad \Pi_4^\top S_A \Pi_4 = -\frac{\delta}{4}(\Pi_4 - \Pi_4^\top).
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Equalizers and coupling.} Since $K_D$ is a special case of Theorem~\ref{thm:det-sign} (proved directly below; we repeat the three-line positivity step here for independence): $u > 0$ by deleting zero coordinates; if $K_D z \ge 0$ had a negative entry, following $u + t z$ to its first zero would give a strict witness on a smaller support, impossible. Applying this to both signs of a kernel vector and to $K_D^{-1} e_i$ yields invertibility and $K_D^{-1} \ge 0$. Strong connectivity follows since a proper terminal strong component inherits $K_D u > 0$. Setting $B_q = I + qA = K_D + J$, we have $B_q K_D^{-1}\one = \one + L\one = (1+L)\one$, so $B_q q_{\mathrm{eq}} = \one$; symmetrically $B_q^\top x_{\mathrm{eq}} = \one$ and $\sum q_{\mathrm{eq}} = \sum x_{\mathrm{eq}} = L/(1+L) = P_0 < 1$. Clearly $q_{\mathrm{eq}} > 0$ (no row of $K_D^{-1}$ is zero) and $x_{\mathrm{eq}} > 0$ (no column is zero). Every vertex has a predecessor (a zero column of $A$ gives a nonpositive column of $K_D$, impossible with $K_D^{-1}K_D = I$), so $q_{\mathrm{eq}}(i) + q\, q_{\mathrm{eq}}(O_D(i)) = 1$ forces $q_{\mathrm{eq}}(i) < 1/q$. Finally, $B_q \equiv I \pmod{q}$ implies $\det(B_q) \equiv 1 \pmod{q}$.
+
+\emph{Pair merger and mass floor.} Write $p = q_{\mathrm{eq}}$ and $O_i = O_D(i)$. For distinct $u, v \in V$, merge $u$ and $v$ into a single vertex $z$ of weight $p_u + p_v$, with out-neighborhood $O_u \cap O_v$ and in-neighborhood $I_u \cup I_v$. No loop arises (neither $u$ nor $v$ points to both), and any cycle of length at most $q$ through $z$ lifts to one in $D$ by choosing the original vertex hit by its entering arc (the outgoing arc leaves both). All other vertices keep at least their old outgoing mass, so minimality forces $p_u + p_v + q\, p(O_u \cap O_v) \le P_0$. Since $p_u + q\, p(O_u) = p_v + q\, p(O_v) = 1$, adding gives $p_u + p_v + q\, p(O_u \cap O_v) = 2 - q\, p(O_u \cup O_v)$, yielding $q\, p(O_u \cup O_v) \ge 2 - P_0 > 1$.
+
+For the mass floor, by averaging with weights $p_i$ choose $v \in V$ with $p(I_v) \ge p(O_v)$ (since $\sum p_i p(I_i) = \sum p_i p(O_i)$). Similarly, inside $O_v$ choose $w \in O_v$ whose internal incoming mass is at least its internal outgoing mass, so $p(O_w \cap O_v) \le (p(O_v) - p_w)/2$. Because $D \in \QFree(q)$ ($q \ge 3$), $O_w$ is disjoint from $I_v \cup \{v\}$, so
+\[P_0 \ge p_v + p(I_v) + p(O_v) + p(O_w \setminus O_v) \ge p_v + 2p(O_v) + \frac{1-p_w}{q} - \frac{p(O_v)-p_w}{2}.\]
+Substituting $p(O_v) = (1-p_v)/q$ yields
+\[P_0 \ge \frac{5}{2q} + \left(1 - \frac{3}{2q}\right)p_v + \left(\frac{1}{2} - \frac{1}{q}\right)p_w > \frac{5}{2q},\]
+so $R = qP_0 - 1 > 3/2$. Also $P_0 < 1$ gives $R < q - 1$.
+
+\emph{Same-graph weighted circulation.} Apply Hoffman's circulation theorem on the vertex-split network: each vertex $i$ splits into $i_{\mathrm{in}} \to i_{\mathrm{out}}$ with capacity interval $[p_i, R p_i]$, and each original arc $(i,j) \in A$ becomes $i_{\mathrm{out}} \to j_{\mathrm{in}}$ with capacity interval $[0, q p_j]$. Partition $V$ into four disjoint sets $(X, Y, W, Z)$ according to whether $(i_{\mathrm{in}}, i_{\mathrm{out}})$ lies in $(S,S)$, $(S^c,S^c)$, $(S^c,S)$, or $(S,S^c)$, where $S$ is the source-side vertex cut. Let $b = \sum_{(i,j) \in A:\, i \in X\cup W,\, j \in Y\cup W} q p_j$. Feasibility holds iff every cut satisfies $p(W) \le b + R p(Z)$, and strict inequality on all nontrivial cuts allows tightening every lower and upper bound by a common positive amount to obtain \eqref{eq:same-graph-circ}.
+
+If $W = \emptyset$ and $X, Y$ are not both empty with $Z = \emptyset$: if $Z = \emptyset$ then $X, Y \ne \emptyset$ and $b > 0$ by strong connectivity; if $Z \ne \emptyset$ then $R p(Z) > 0 = p(W)$. Now assume $W \ne \emptyset$. If $p(Z) > 1/q$, then $R p(Z) = (qP_0 - 1)p(Z) > P_0 - p(Z) \ge p(W)$. Thus assume $p(Z) \le 1/q$.
+\begin{itemize}
+  \item If $X \ne \emptyset$, minimality gives $i \in X$ with $p_i + q p(O_i \cap X) \le p(X)$, so $b \ge q p(O_i \cap (Y \cup W)) = 1 - p_i - q p(O_i \cap X) - q p(O_i \cap Z) \ge 1 - p(X) - q p(Z)$. Hence
+  \[b + R p(Z) - p(W) \ge 1 - p(X) - p(W) - (1 - qP_0 + q)p(Z) = (1 - P_0)(1 - q p(Z)) + p(Y) \ge 0.\]
+  Equality forces $p(Z) = 1/q$ and $p(Y) = 0$, in which case $R p(Z) = P_0 - p(Z) = p(X) + p(W) > p(W)$ since $X \ne \emptyset$.
+  \item If $X = \emptyset$ and $|W| \ge 2$, applying the pair merger to two distinct vertices $u, v \in W$ gives $b + q p(Z) \ge q p(O_u \cup O_v) \ge 2 - P_0 > 1$. Using $p(W) \le P_0 - p(Z)$ yields $b + R p(Z) - p(W) > 1 - P_0 - (q - R - 1)p(Z) = 1 - P_0 - q(1 - P_0)p(Z) = (1 - P_0)(1 - q p(Z)) \ge 0$.
+  \item If $X = \emptyset$ and $W = \{w\}$, then $b + q p(Z) \ge q p(O_w) = 1 - p_w$, so $b + R p(Z) \ge (R/q)(1 - p_w)$ (since $R < q$). Because $R > 3/2$, $p_w < 1/q$, and $q \ge 3$, we have $(R/q)(1 - p_w) > \frac{3}{2q}\frac{q-1}{q} \ge \frac{1}{q} > p_w$.
+\end{itemize}
+
+\emph{Coupling split at $q = 4$.} Using $J - I = R_A + R_N + G_2$, we write $K_4 = I + 2(R_A + S_A) - J = (R_A - R_N - G_2) + 2S_A$, so $\frac{1}{2}(K_4 + K_4^\top) = R_A - R_N - G_2$ and $\frac{1}{4}(K_4 - K_4^\top) = S_A$. Left-multiplying by $\Pi_4^\top$ and right-multiplying by $\Pi_4$, using $K_4\Pi_4 = \delta I$ and $\Pi_4^\top K_4^\top = \delta I$, yields \eqref{eq:pi4-split}.
+\end{proof}
+
+\section{Minimal-support determinants and outside-column Schur duality}\label{sec:det-sign}
+
+We now prove the general determinant sign theorem announced in Theorem~\ref{thm:intro-det} and its companion outside-column duality theorem for minimal supports. Both arguments are entirely finite-dimensional and use no degree theory or heavy topology.
+
+\begin{theorem}[Minimal-support determinant sign]\label{thm:det-sign}
+Let $K \in \R^{h \times h}$ ($h \ge 1$) satisfy $Ku > 0$ for some $u \in \R_{\ge 0}^h$, and assume no proper nonempty principal submatrix of $K$ admits a nonnegative vector with strictly positive image. Then $H = K^{-1}$ is entrywise nonnegative,
+\begin{equation}\label{eq:det-sign}
+  (-1)^{h+1}\det K > 0,
+\end{equation}
+and for every $c \ge 0$ the matrix $B = K + cJ$ satisfies $\sgn\det B = \sgn\det K$.
+\end{theorem}
+
+\begin{proof}
+\emph{Positivity and invertibility.} By minimality, $u > 0$. If $Kz \ge 0$ for some $z \in \R^h$ with a negative coordinate, let $t_* = \min\{-u_i/z_i : z_i < 0\} > 0$. Then $u + t_* z \ge 0$ has at least one zero coordinate and satisfies $K(u + t_* z) \ge Ku > 0$, contradicting minimality on its nonzero support (which is nonempty since the image is strictly positive). Applying this to $\pm z$ shows $\ker K = \{0\}$, so $K$ is invertible; applying it to $z = K^{-1} e_j$ (which satisfies $Kz = e_j \ge 0$) shows $H = K^{-1} \ge 0$. Set $L = \one^\top H \one > 0$ and $p = H^\top\one / L > 0$, so $p^\top \one = 1$ and $p^\top K = \one^\top / L$. For any $c \ge 0$, write $B = K + cJ$. Expanding $\det(K + c\one\one^\top)$ by column multilinearity (any term replacing two columns by $\one$ vanishes) yields $\det B = (1 + c\one^\top K^{-1}\one)\det K = (1 + cL)\det K$. Thus $\sgn\det B = \sgn\det K$. Fix $c > 0$ large enough that $B > 0$ entrywise.
+
+\emph{Signed orthant-cone covering.} For each subset $S \subseteq \{1,\dots,h\}$, let $M_S \in \R^{h \times h}$ have column $B_{:j}$ for $j \in S$ and standard basis vector $e_j$ for $j \notin S$. Define the bounded measurable function on $\R_{>0}^h$
+\[f(y) = \sum_{S : \det M_S \ne 0} (-1)^{|S|}\sgn(\det M_S)\,\one_{M_S \R_{\ge 0}^h}(y).\]
+We claim that for every $r \in \R_{>0}^h$,
+\begin{equation}\label{eq:laplace-zero}
+  \int_{\R_{>0}^h} e^{-r^\top y} f(y)\,dy = 0.
+\end{equation}
+Since every column of $M_S$ is nonnegative and nonzero, $M_S \R_{\ge 0}^h \subseteq \R_{\ge 0}^h$ and $(r^\top M_S)_j > 0$ for all $j$. Changing variables $y = M_S z$ ($dy = |\det M_S|\,dz$) on each nonsingular cone yields
+\[\int_{\R_{>0}^h} e^{-r^\top y} f(y)\,dy = \sum_S (-1)^{|S|}\sgn(\det M_S)\,|\det M_S| \int_{\R_{\ge 0}^h} e^{-(r^\top M_S) z}\,dz = \sum_S \frac{(-1)^{|S|}\det M_S}{\prod_{j=1}^h (r^\top M_S)_j}.\]
+Factoring $\prod_j (r^\top M_S)_j^{-1}$ into the columns of $M_S$ and summing over all $S \subseteq \{1,\dots,h\}$ gives by column multilinearity
+\[\sum_S \frac{(-1)^{|S|}\det M_S}{\prod_{j=1}^h (r^\top M_S)_j} = \det\!\Bigl(\diag(r)^{-1} - B\diag(B^\top r)^{-1}\Bigr).\]
+Left-multiplying the matrix on the right by $r^\top$ gives $\one^\top - (r^\top B)\diag(B^\top r)^{-1} = \one^\top - \one^\top = 0$. Since $r \ne 0$, the determinant vanishes identically, proving \eqref{eq:laplace-zero}.
+
+\emph{Localization at $a = \one$.} Let $a \in \R_{>0}^h$ be any point lying in the complement of the boundaries of all cones $M_S \R_{\ge 0}^h$ (which is open, so $f$ is constant on a neighborhood $U$ of $a$). Differentiating \eqref{eq:laplace-zero} $m$ times with respect to each $r_i$ (justified by dominated convergence, since polynomials times decaying exponentials are locally uniformly integrable on $\R_{>0}^h$) gives $\int_{\R_{>0}^h} (\prod_i y_i^m) e^{-r^\top y} f(y)\,dy = 0$. Choosing $r_i = m/a_i$ and normalizing produces $\E[f(Y^{(m)})] = 0$, where $Y^{(m)}_1,\dots,Y^{(m)}_h$ are independent Gamma variables with densities proportional to $y_i^m e^{-m y_i/a_i}$. Integration by parts gives $\E[Y^{(m)}_i] = (1 + 1/m)a_i$ and $\Var(Y^{(m)}_i) = (m+1)a_i^2/m^2 \to 0$. By Chebyshev's inequality, $\Prob(Y^{(m)} \notin U) \to 0$; since $f$ is bounded and constant on $U$, letting $m \to \infty$ gives $f(a) = 0$.
+
+\emph{Evaluating at $a = \one$.} We show that only $S = \emptyset$ and $S = \{1,\dots,h\}$ contain $\one$ in $M_S\R_{\ge 0}^h$. Suppose $\one = M_S z$ for some $z \ge 0$. Replacing $z$ by its restriction to $S$ yields $z_S \ge 0$ supported in $S$ with $Bz \le \one$ and $(Bz)_i = 1$ for all $i \in S$. If $S$ is nonempty and proper, pairing $Kz = Bz - c(\one^\top z)\one \le (1 - c\one^\top z)\one$ with $p > 0$ gives
+\[\frac{\one^\top z}{L} = p^\top Kz \le 1 - c\,\one^\top z \implies \left(c + \frac{1}{L}\right)\one^\top z \le 1 \implies c\,\one^\top z < 1.\]
+Hence $(Kz)_i = 1 - c\,\one^\top z > 0$ for every $i \in S$, contradicting minimality on the proper nonempty principal submatrix $K[S,S]$. For $S = \emptyset$, $M_\emptyset = I$ and $\one \in \R_{>0}^h$ is an interior point of $\R_{\ge 0}^h$. For $S = \{1,\dots,h\}$, $M_S = B$ is invertible with $B^{-1}\one = H\one/(1+cL) > 0$, so $\one$ is an interior point of $B\R_{\ge 0}^h$. Every other cone $M_S\R_{\ge 0}^h$ is closed (its generators lie in $\R_{\ge 0}^h \setminus \{0\}$, so convergent images have bounded coefficients) and misses $\one$. Therefore $f$ is locally constant near $\one$, and
+\[0 = f(\one) = (-1)^0\sgn(\det I) + (-1)^h\sgn(\det B) = 1 + (-1)^h\sgn(\det B),\]
+whence $(-1)^{h+1}\det B > 0$ and $(-1)^{h+1}\det K > 0$.
+\end{proof}
+
+\begin{corollary}[Consequences for weighted $\CH(q)$ and cycle covers]\label{cor:det-sign-ch}
+Let $D = (V, A)$ be a $q$-free oriented digraph ($q \ge 3$).
+\begin{enumerate}
+  \item At every vertex-minimal strict weighted counterexample to $\CH(q)$ (where $K = I + qA - J$ has a nonnegative vector with $Ku > 0$), we have $(-1)^{h+1}\det(I + qA) > 0$.
+  \item Suppose $D$ is of minimum order admitting $u \in \R_{\ge 0}^V$ with $(A - bJ)u > 0$ for a fixed $b > 0$. Then $D$ is strongly connected, $(-1)^{h+1}\det A > 0$, the vectors $x = A^{-1}\one$ and $p = A^{-\top}\one$ are strictly positive with $\one^\top x = \one^\top p = s < 1/b$, no two distinct rows (or columns) of $A$ are comparable coordinatewise, and among all cycle covers of $D$ (each cycle having length at least $q+1$), those with an \emph{odd} number of cycles strictly outnumber those with an \emph{even} number of cycles.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part~(1) applies Theorem~\ref{thm:det-sign} with $K = I + qA - J$ and $c = 1$, since $K + J = I + qA$. For part~(2), apply Theorem~\ref{thm:det-sign} to $K = A - bJ$ and $c = b$, giving $(-1)^{h+1}\det A > 0$ and $H = K^{-1} \ge 0$ with $L = \one^\top H\one > 0$. Then $A^{-1}\one = H\one/(1+bL) > 0$, $A^{-\top}\one = H^\top\one/(1+bL) > 0$, and $s = L/(1+bL) < 1/b$. Strong connectivity holds because a proper terminal strong component preserves $(A - bJ)u > 0$. Row $i$ cannot be strictly contained in row $j$ (else $(Ax)_i < (Ax)_j$, contradicting $Ax = \one$), nor equal to row $j$ (contradicting invertibility of $A$); columns obey the same antichain rule via $p$. Finally, in the Leibniz expansion $\det A = \sum_\sigma \sgn(\sigma)\prod_i A_{i,\sigma(i)}$, every nonzero term is a cycle cover of $D$ whose cycles have length at least $q+1$, and a permutation on $h$ elements with $r$ cycles has sign $(-1)^{h-r}$. Thus
+\[0 < (-1)^{h+1}\det A = \sum_{\text{cycle covers}} (-1)^{r-1} = \#\{\text{odd } r\} - \#\{\text{even } r\}. \qedhere\]
+\end{proof}
+
+We conclude Part~I with the simultaneous outside-column duality and exact spectral-radius deletion test for a level-maximizing support.
+
+\begin{theorem}[Outside-column Schur duality, rigidity, and exact deletion test]\label{thm:outside-schur}
+Let $b > 0$, let $A \in \R_{\ge 0}^{h \times h}$ be minimal for the strict zero-diagonal test $(A - bJ)u > 0$ ($u \ge 0$), and put $H = (A - bJ)^{-1} \ge 0$, $x = A^{-1}\one > 0$, $p = A^{-\top}\one > 0$, and $s = \one^\top x = \one^\top p < 1/b$ (so $\beta = 1/s > b$).
+\begin{enumerate}
+  \item \emph{Exact deletion test.} For any matrix $D \in \R^{h \times h}$ with $0 \le D \le A$, the perturbed matrix $A - D$ admits a nonnegative nonzero vector with strictly positive image under $(A - D) - bJ$ on some principal submatrix if and only if there exists $a \in \R_{>0}^h$ with $a > HDa$, if and only if the spectral radius satisfies $\rho(HD) < 1$.
+  \item \emph{Simultaneous outside-column duality.} Embed $A$ as the top-left block of a larger nonnegative matrix $M = \begin{psmallmatrix}A & B \\ C & D\end{psmallmatrix}$ such that every outside row satisfies $(Cx)_i \ge 1$. Set $R = CA^{-1}$, $Q = D - RB$, and $\sigma^\top = p^\top B - \one^\top$. Then no probability law on the columns of $M$ scores strictly above $1/s$ in every row of $M$ if and only if there exists a dual vector $\lambda \ge 0$ on the outside rows satisfying
+  \begin{equation}\label{eq:outside-dual}
+    \lambda_i = 0 \;\text{ whenever }(Cx)_i > 1, \qquad p^\top - \lambda^\top R \ge 0, \qquad \sigma^\top + \lambda^\top Q \le 0.
+  \end{equation}
+  Equivalently, simultaneous strict improvement over $1/s$ exists if and only if there exist $r, z \ge 0$ with $\sigma^\top z > p^\top r$ and $(Rr + Qz)_i \ge 0$ whenever $(Cx)_i = 1$.
+  \item \emph{Homomorphism rigidity.} If $A$ is the adjacency matrix of a smallest-order support attaining the maximum $\beta = 1/s$ of the minimum supported out-mass over all probability laws on a host digraph $G$, then every digraph homomorphism from $D_A$ into $G$ is an induced embedding.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  lab/.style={font=\footnotesize}
+]
+% Left: Signed orthant-cone covering for h=2
+\begin{scope}[xshift=0cm,yshift=0cm]
+  \fill[datglight,opacity=0.85] (0,0) -- (2.9,0) -- (2.9,2.9) -- (0,2.9) -- cycle;
+  \fill[datgteal!18,opacity=0.85] (0,0) -- (2.9,0) -- (2.9,1.05) -- cycle;
+  \fill[datgteal!18,opacity=0.85] (0,0) -- (1.05,2.9) -- (0,2.9) -- cycle;
+  \fill[datgaccent!18,opacity=0.8] (0,0) -- (2.9,1.05) -- (2.9,2.9) -- (1.05,2.9) -- cycle;
+  \draw[->,thick,datgnavy] (0,0) -- (3.1,0) node[right,lab]{$y_1$};
+  \draw[->,thick,datgnavy] (0,0) -- (0,3.1) node[above,lab]{$y_2$};
+  \draw[thick,datgnavy] (0,0) -- (2.9,1.05) node[right,lab]{$B_{:1}$};
+  \draw[thick,datgnavy] (0,0) -- (1.05,2.9) node[above,lab]{$B_{:2}$};
+  \node[circle,fill=datgaccent,inner sep=1.8pt,label=right:{$\one$}] at (1.55,1.55) {};
+  \node[lab,text=datgnavy] at (2.22,0.36) {$S=\{1\}$};
+  \node[lab,text=datgnavy] at (0.42,2.45) {$S=\{2\}$};
+  \node[lab,text=datgaccent] at (2.15,2.25) {$B\R_{\ge 0}^2$};
+  \node[lab,text=datgslate] at (0.85,0.45) {$f=0$};
+  \node[lab,align=center] at (1.48,-0.65) {(a) Signed cone cover ($h=2$)\\$f(\one)=1+(-1)^2\sgn\det B=0$};
+\end{scope}
+
+% Right: Outside-column Schur block matrix
+\begin{scope}[xshift=5.9cm,yshift=0.3cm]
+  \draw[thick,datgnavy,fill=datglight] (0,1.0) rectangle (2.1,2.6);
+  \draw[thick,datgnavy,fill=datgteal!15] (2.1,1.0) rectangle (3.5,2.6);
+  \draw[thick,datgnavy,fill=datgteal!15] (0,0) rectangle (2.1,1.0);
+  \draw[thick,datgnavy,fill=datgaccent!14] (2.1,0) rectangle (3.5,1.0);
+  \node[lab] at (1.05,1.8) {$A\;(Ax=\one)$};
+  \node[lab] at (2.8,1.8) {$B$};
+  \node[lab] at (1.05,0.5) {$C\;(Cx\ge\one)$};
+  \node[lab] at (2.8,0.5) {$D$};
+  \draw[decorate,decoration={brace,amplitude=4pt}] (-0.15,1.05) -- (-0.15,2.55) node[midway,left=5pt,lab]{$p^\top$};
+  \draw[decorate,decoration={brace,amplitude=4pt}] (-0.15,0.05) -- (-0.15,0.95) node[midway,left=5pt,lab]{$\lambda^\top$};
+  \draw[decorate,decoration={brace,amplitude=4pt}] (0.05,2.75) -- (2.05,2.75) node[midway,above=4pt,lab]{$x+\varepsilon A^{-1}(r-Bz)$};
+  \draw[decorate,decoration={brace,amplitude=4pt}] (2.15,2.75) -- (3.45,2.75) node[midway,above=4pt,lab]{$\varepsilon z$};
+  \node[lab,align=center] at (1.75,-0.55) {$R = CA^{-1},\;\; Q = D - RB,$\\$\sigma^\top = p^\top B - \one^\top$};
+  \node[lab,align=center] at (1.75,-1.18) {(b) Outside-column Schur perturbation};
+\end{scope}
+\end{tikzpicture}
+\caption{Geometric mechanisms of Part~I.
+(a)~For $h=2$ with $B = K + cJ > 0$ and $\det B < 0$, the cones $M_{\{1\}}\R_{\ge 0}^2$ and $M_{\{2\}}\R_{\ge 0}^2$ (teal) carry sign $+1$ (since $B_{21} > 0, B_{12} > 0$) while $B\R_{\ge 0}^2$ (rose) carries sign $-1$ and $\R_{\ge 0}^2$ carries sign $+1$; at $\one$ the two remaining cones cancel, forcing $1 + (-1)^h\sgn\det B = 0$.
+(b)~Adding outside vertices with $(Cx)_i \ge 1$ and perturbing masses along $x + \varepsilon A^{-1}(r - Bz)$ and $\varepsilon z$ produces the Schur complement $Q = D - CA^{-1}B$ and exact dual \eqref{eq:outside-dual}.}
+\label{fig:part1-cones}
+\end{figure}
+
+\begin{proof}
+\emph{Exact deletion test.} Put $K = A - bJ$ and $H = K^{-1} \ge 0$. Suppose $(A - D - bJ)w > 0$ for some nonzero $w \ge 0$ restricted to a nonempty principal support $S \subseteq \{1,\dots,h\}$. Restricting to $S$ gives $(K - D)[S, S]w_S > 0$; since $0 \le D \le A$, adding $D[S,S]w_S \ge 0$ yields $K[S,S]w_S > 0$, so minimality of $A$ forces $S = \{1,\dots,h\}$. Thus $(K - D)w > 0$ on all $h$ rows, i.e., $Kw > Dw \ge 0$. Left-multiplying by $H \ge 0$ (which has no zero row, since $H$ is invertible) gives $w > HDw \ge 0$.
+
+Conversely, if $a > HDa \ge 0$, set $\gamma = \max_i (HDa)_i / a_i < 1$. In the weighted norm $\|v\|_a = \max_i |v_i|/a_i$, the nonnegative matrix $HD$ satisfies $\|HDv\|_a \le \gamma\|v\|_a$, so $\rho(HD) \le \gamma < 1$ and the Neumann series $w = \sum_{k=0}^\infty (HD)^k H\one$ converges to a strictly positive vector (since $H\one > 0$) satisfying $(I - HD)w = H\one$, hence $(K - D)w = \one > 0$. Finally, if $\rho(HD) < 1$, then $\sum_{k=0}^\infty (HD)^k$ converges absolutely, so $a = \sum_{k=0}^\infty (HD)^k\one$ satisfies $a \ge \one > 0$ and $(I - HD)a = \one > 0$, i.e., $a > HDa$.
+
+\emph{Simultaneous outside-column duality.} Extending $x$ by zero gives $M\binom{x}{0} \ge \one$ with total mass $\one^\top x = s$. No probability law $y \in \Delta$ on the columns of $M$ satisfies $My > \frac{1}{s}\one$ iff the compact convex set $\{My : y \in \Delta\}$ misses the open orthant $\{v : v_i > 1/s\;\forall i\}$. Separating this compact convex set from $\{v : v_i \ge 1/s + 1/\ell\}$ by closest points for each $\ell \ge 1$, normalizing the resulting nonnegative separators, and passing to a subsequential limit yields a nonzero $(a^\top, \lambda^\top) \ge 0$ with $(a^\top, \lambda^\top)M \le \gamma\one^\top$ and $(a^\top, \lambda^\top)\one \ge \gamma s$. Here $\gamma > 0$ (else $(a^\top, \lambda^\top)M\binom{x}{0} \le 0$ contradicts $(a^\top, \lambda^\top)\one > 0$), so rescaling to $\gamma = 1$ gives $(a^\top, \lambda^\top)M \le \one^\top$ and $(a^\top, \lambda^\top)\one \ge s$. Pairing with $\binom{x}{0} \ge 0$ gives
+\[s \le (a^\top, \lambda^\top)\one \le (a^\top, \lambda^\top) M\binom{x}{0} \le \one^\top x = s.\]
+Equality forces $\lambda_i = 0$ whenever $(Cx)_i > 1$, and $a^\top A + \lambda^\top C = \one^\top$ since $x > 0$. Solving for $a^\top = (\one^\top - \lambda^\top C)A^{-1} = p^\top - \lambda^\top R \ge 0$ and substituting into $a^\top B + \lambda^\top D \le \one^\top$ gives $p^\top B - \one^\top + \lambda^\top(D - RB) \le 0$, i.e., $\sigma^\top + \lambda^\top Q \le 0$. Conversely, any $\lambda \ge 0$ satisfying \eqref{eq:outside-dual} defines $a^\top = p^\top - \lambda^\top R \ge 0$, which satisfies $(a^\top, \lambda^\top)M \le \one^\top$ and $(a^\top, \lambda^\top)\one = p^\top\one - \lambda^\top Cx + \lambda^\top\one = s$ (since $\lambda_i = 0$ when $(Cx)_i > 1$), ruling out $My > \frac{1}{s}\one$.
+
+For the primal alternative, given $(r, z) \ge 0$ satisfying $\sigma^\top z > p^\top r$ and $(Rr + Qz)_i \ge 0$ whenever $(Cx)_i = 1$, set $x(\varepsilon) = x + \varepsilon A^{-1}(r - Bz)$ and $z(\varepsilon) = \varepsilon z$. For small $\varepsilon > 0$, $x(\varepsilon) > 0$, $Ax(\varepsilon) + Bz(\varepsilon) = \one + \varepsilon r \ge \one$, $Cx(\varepsilon) + Dz(\varepsilon) = Cx + \varepsilon(Rr + Qz) \ge \one$ (strict rows remain $> 1$ by continuity), and the total mass is $s + \varepsilon(p^\top r - \sigma^\top z) < s$; renormalizing gives a strict score $> 1/s$. Conversely, any law scoring $> 1/s$ scales to $\binom{x + \delta x}{z'}$ with scores $\ge \one$ and mass $< s$; setting $r = A\delta x + Bz' \ge 0$ and $z = z' \ge 0$ yields the primal conditions.
+
+\emph{Homomorphism rigidity.} Let $\varphi : D_A \to G$ be a homomorphism, and let $A'$ be the pulled-back adjacency matrix on $V(D_A)$ (so $A'_{ij} = 1$ iff $\varphi(i) \to_G \varphi(j)$). Since $\varphi$ is a homomorphism, $A' \ge A$. If $A'_{ij} > A_{ij}$ for some pair $(i,j)$, put $x(\varepsilon) = x - \varepsilon A^{-1} e_i$. Then $(Ax(\varepsilon))_k = 1$ for $k \ne i$, $(Ax(\varepsilon))_i = 1 - \varepsilon$, and $((A' - A)x(\varepsilon))_i \ge x(\varepsilon)_j$. Since $x_j > 0$, for sufficiently small $\varepsilon > 0$ we have $x(\varepsilon) > 0$, $x(\varepsilon)_j \ge \varepsilon$, $(A'x(\varepsilon))_k \ge 1$ for all $k$, and $\one^\top x(\varepsilon) = s - \varepsilon p_i < s$ (as $p_i > 0$). Pushing $x(\varepsilon)/(\one^\top x(\varepsilon))$ forward along $\varphi$ yields a probability law on $G$ with minimum supported out-mass strictly above $\beta$, a contradiction. Thus $A' = A$; since $A$ is invertible, no two rows of $A'$ coincide, so $\varphi$ is injective and therefore an induced embedding.
+\end{proof}

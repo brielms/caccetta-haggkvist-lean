@@ -1,0 +1,334 @@
+\section{Walk-observation covariance, orientation recovery, and witness survival}\label{sec:walk-cov}
+
+A recurring operation in directed graph theory is to compose directed steps and then forget the intermediate vertices. In Part~II, forming a cumulative ball matrix $H_r$ replaces the family of walks from $u$ to $v$ of length at most $r$ by a single Boolean indicator, discarding both multiplicity and interior structure. In this section we develop a comparison theory for such observations by tracking the conditional covariance of walk features given their ordered endpoints. We determine the exact small-time spectral-order filtration (Theorem~\ref{thm:walk-cov-orders}), derive the long-time expansion on the alternating cycle space together with a sharp universal constant $1/16$ and invertible finite-time orientation recovery (Theorem~\ref{thm:alt-sixteenth}), and prove two-sided finite-sample survival estimates for sampling complete path witnesses along with nonlinear stability bounds for the parabolic and Huber-tilt functionals (Theorem~\ref{thm:witness-survival}).
+
+Throughout this section, let $P$ be a finite irreducible row-stochastic Markov kernel on a vertex set $V$ of size $n$ with strictly positive stationary row vector $\pi > 0$ ($\pi^\top P = \pi^\top$, $\sum_{i \in V}\pi_i = 1$) and support arc set $A = \{(i,j) \in V \times V : P_{ij} > 0\}$ of size $m = |A|$. Periodicity is allowed. We write $D_{ij} = \pi_i P_{ij}$ for the stationary arc measure on $A$, $\|f\|_D^2 = \sum_{e \in A} D_e f_e^2$ for the corresponding weighted $\ell^2$ norm, and $D_{\min} = \min_{e \in A} D_e > 0$. For a directed walk $w = (w_0, w_1, \dots, w_\ell)$ of length $|w| = \ell \ge 0$, write $p_w = \prod_{s=0}^{\ell-1} P_{w_s w_{s+1}}$ (with $p_w = 1$ for the empty walk $\ell = 0$), $e(w) = (w_0, w_\ell)$ for its ordered endpoints, and $c(w) \in \R^A$ for its arc-count vector.
+
+Fix a geometric stopping parameter $t = 1 - \epsilon \in (0, 1)$, start at $X_0 \sim \pi$, stop after an independent random length $N$ with $\Prob(N = \ell) = (1 - t)t^\ell$ ($\ell \ge 0$), and observe only $(X_0, X_N)$. For an arc reward $f \in \R^A$ with walk sum $F_w = \langle f, c(w)\rangle$, define the endpoint-conditioned walk-arc covariance quadratic form
+\[
+  \mathcal{C}_t(f) \;:=\; \E\Bigl[\Var\bigl(\langle f, c(w)\rangle \mid X_0, X_N\bigr)\Bigr],
+\]
+and write $\mathcal{C}_t^{(k)}(f)$ for the analogous unnormalized form obtained by summing over walks of length $|w| \le k$ with weights $m_w = \pi_{w_0} t^{|w|} p_w$. Let $\partial : \R^A \to \R^V$ denote the directed boundary operator $(\partial x)_v = \sum_{(u,v)\in A} x_{uv} - \sum_{(v,u)\in A} x_{vu}$, so that $\partial^\top h$ assigns to each arc $(i,j)$ the gradient $h_j - h_i$. Define the path-relation filtration $0 = F_0 \subseteq F_1 \subseteq F_2 \subseteq \cdots \subseteq \R^A$ by letting $F_k$ be the linear span of all count differences $c(w) - c(v)$ over pairs of parallel walks $w, v$ sharing the same ordered endpoints $e(w) = e(v)$ and having lengths $|w|, |v| \le k$ (not necessarily equal). Let $\mathrm{rad}^+$ (resp.\ $\mathrm{rad}^-$) denote the minimum over all roots $o \in V$ of the maximum directed distance from $o$ to any vertex (resp.\ from any vertex to $o$).
+
+\begin{theorem}[Missing-information identity, spectral-order filtration, and routing bounds]\label{thm:walk-cov-orders}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Missing-information identity and pair-sum representation.)} Let $\mathcal{W}$ be a finite (or summable) family of walks partitioned into fibers by an endpoint map $e$, with positive weights $m_w > 0$ and vector features $x_w \in \R^p$. For each nonempty fiber $b$, let $Z_b(u) = \sum_{e(w)=b} m_w e^{\langle u, x_w\rangle}$, $z_b = Z_b(0)$, and $J_{b,:} = \nabla Z_b(0)^\top = \sum_{e(w)=b} m_w x_w^\top$. Writing $G = \sum_w m_w x_w x_w^\top$ and $\mathcal{C} = \sum_b z_b \nabla^2 \log Z_b(0)$, we have the exact identity
+  \begin{equation}\label{eq:missing-info}
+    G \;=\; J^\top \diag(z)^{-1} J \;+\; \mathcal{C},
+  \end{equation}
+  and for every $f \in \R^p$ with $F_w = \langle f, x_w\rangle$,
+  \begin{equation}\label{eq:pair-sum}
+    f^\top \mathcal{C} f
+    \;=\; \min_h \sum_w m_w\bigl(F_w - h_{e(w)}\bigr)^2
+    \;=\; \sum_b \sum_{\{v,w\}\subset e^{-1}(b)} \frac{m_v m_w}{z_b}(F_v - F_w)^2,
+  \end{equation}
+  where the inner sum runs over unordered pairs of distinct walks in fiber $b$. In particular, for the geometric-stopping walk law with $m_w = (1-t)\pi_{w_0} t^{|w|} p_w$ and features $x_w = c(w)$, \eqref{eq:missing-info} holds with $\mathcal{C} = \mathcal{C}_t$, and refining the endpoint observation strictly increases $J^\top \diag(z)^{-1} J$ in positive semidefinite order by the weighted within-cell covariance of the refined conditional means.
+
+  \item \emph{(Exact spectral-order filtration.)} For every $k \ge 0$, $F_k \subseteq \ker \partial$; moreover, $F_{1 + \min(\mathrm{rad}^+, \mathrm{rad}^-)} = \ker \partial$, and $\ker \mathcal{C}_t = \im \partial^\top = (\ker \partial)^\perp$ for every $t \in (0,1)$. As $t \downarrow 0$, exactly $\dim F_k - \dim F_{k-1}$ eigenvalues of the matrix of $\mathcal{C}_t$ (in either the ordinary arc basis or the $D$-metric) have order $\Theta(t^k)$, and all remaining $n - 1$ eigenvalues vanish identically.
+
+  \item \emph{(Finite-radius routing load and prefix congestion.)} For any positive-rank truncation $\mathcal{C}_t^{(k)}$, let $\lambda_k = \min_{f \notin F_k^\perp} \mathcal{C}_t^{(k)}(f)/\operatorname{dist}_D(f, F_k^\perp)^2$ be its least positive generalized eigenvalue in the $D$-metric.
+  \begin{itemize}
+    \item \emph{Pivot routing load:} For each source $o \in V$, choose shortest directed paths $p_i^o$ to all vertices $i$ at distance at most $k$ (with $p_o^o$ empty), and form the comparisons $b_{o,ij} = c(p_i^o\,ij) - c(p_j^o)$ for $|p_i^o| < k$ and $(i,j) \in A$. Let $B$ be a basis of columns for $F_k$, choose pivot arcs $I \subseteq A$ with $B_I$ invertible, and set $T = (B_I^\top)^{-1}$. Expanding each row $e \in I$ of $T$ into its signed pair of walks gives coefficients $K_{ew}$ supported on the walks with zero sum on every fiber. For any positive walk prices $d_w > 0$,
+    \begin{equation}\label{eq:routing-load}
+      \lambda_k \;\ge\; L^{-1},
+      \qquad
+      L \;:=\; \max_w \frac{\sum_{e \in I} D_e |K_{ew}| \sum_v |K_{ev}| d_v}{m_w d_w}.
+    \end{equation}
+    \item \emph{Prefix congestion without inversion:} Suppose every vertex is reachable within distance $k - 1$ from at least one root in a support of a probability vector $a = (a_o)_{o \in V}$. Writing $Z_{oi} = \sum_{0 \le \ell < k} t^\ell P^\ell_{oi}$ and $\beta_o = \min_{i \in V} Z_{oi}/\pi_i$, we have
+    \begin{equation}\label{eq:prefix-congestion}
+      \lambda_k \;\ge\; \frac{\sum_{o \in V} \pi_o \beta_o}{(1 + 1/\sqrt{t})^2}.
+    \end{equation}
+  \end{itemize}
+
+  \item \emph{(Geometric-time amplification and quantitative bands.)} For all $0 < u < t < 1$ and all $k \ge 1$,
+  \begin{equation}\label{eq:geom-amp}
+    (1 - t)\mathcal{C}_t \;\succeq\; (1 - u)\mathcal{C}_u \;\succeq\; (1 - u)^2 \mathcal{C}_u^{(k)}.
+  \end{equation}
+  Consequently, for every $j$ with $\dim F_{k-1} < j \le \dim F_k$, the $j$-th largest generalized eigenvalue $\lambda_j(\mathcal{C}_t)$ in the $D$-metric satisfies
+  \begin{equation}\label{eq:quant-band}
+    \frac{1 - t}{L_k(t)} \;\le\; \lambda_j(\mathcal{C}_t)
+    \;\le\; \frac{4 t^k}{D_{\min}}\!\left(k^2 + \frac{2kt}{1 - t} + \frac{t(1 + t)}{(1 - t)^2}\right),
+  \end{equation}
+  where $L_k(t)$ is the routing load \eqref{eq:routing-load} evaluated at parameter $t$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~\textup{(1)}.}
+In each nonempty fiber $b$, differentiating $\log Z_b(u)$ twice at $u = 0$ yields the conditional mean $\mu_b = z_b^{-1} \sum_{e(w)=b} m_w x_w = z_b^{-1} J_{b,:}^\top$ and the conditional covariance $\nabla^2 \log Z_b(0) = z_b^{-1}\sum_{e(w)=b} m_w x_w x_w^\top - \mu_b \mu_b^\top$. Multiplying by $z_b$ and summing over $b$ gives
+\[
+  \mathcal{C} \;=\; \sum_w m_w x_w x_w^\top - \sum_b z_b^{-1} J_{b,:}^\top J_{b,:} \;=\; G - J^\top \diag(z)^{-1} J,
+\]
+proving \eqref{eq:missing-info}. For the geometric-stopping walk law, the generating matrix is $(1-t)\bigl(I - t(P_{ij}e^{u_{ij}})\bigr)^{-1}$ weighted on rows by $\pi_i$, whose series and first two derivatives converge absolutely near $u = 0$ since $\sum_{\ell \ge 0} \ell^2 t^\ell < \infty$. For any $f \in \R^p$, putting $\bar F_b = \langle f, \mu_b\rangle$ gives $\sum_{e(w)=b} m_w (F_w - h_b)^2 = \sum_{e(w)=b} m_w (F_w - \bar F_b)^2 + z_b(\bar F_b - h_b)^2$, which is minimized at $h_b = \bar F_b$ with value $z_b f^\top \nabla^2 \log Z_b(0) f$. Moreover,
+\[
+  \sum_{v,w \in e^{-1}(b)} m_v m_w (F_v - F_w)^2
+  \;=\; 2 z_b \sum_{w \in e^{-1}(b)} m_w F_w^2 - 2\Bigl(\sum_{w \in e^{-1}(b)} m_w F_w\Bigr)^2
+  \;=\; 2 z_b \sum_{w \in e^{-1}(b)} m_w (F_w - \bar F_b)^2,
+\]
+yielding \eqref{eq:pair-sum} after dividing by $2z_b$. If $e'$ refines $e$, applying \eqref{eq:missing-info} to the $e'$-conditional means inside each $e$-fiber expresses $J'^\top \diag(z')^{-1} J' - J^\top \diag(z)^{-1} J$ as the weighted sum of their conditional covariances, hence positive semidefinite.
+
+\emph{Part~\textup{(2)}.}
+Every walk difference $c(w) - c(v)$ between parallel walks satisfies $\partial(c(w) - c(v)) = (e_j - e_i) - (e_j - e_i) = 0$, so $F_k \subseteq \ker\partial$. Suppose $o \in V$ attains $\mathrm{rad}^+$ and choose shortest paths $p_i^o$ from $o$ to each $i \in V$, of lengths at most $\mathrm{rad}^+$. If $f \in F_{1+\mathrm{rad}^+}^\perp$, then for every arc $(i,j) \in A$ the walks $p_i^o\,ij$ and $p_j^o$ are parallel of length at most $1 + \mathrm{rad}^+$, so $\langle f, c(p_i^o\,ij) - c(p_j^o)\rangle = 0$. Setting $h_i = \langle f, c(p_i^o)\rangle$ gives $f_{ij} = h_j - h_i$, i.e., $f \in \im \partial^\top$. Reversing the construction with shortest paths to an in-center attaining $\mathrm{rad}^-$ proves $F_{1+\min(\mathrm{rad}^+,\mathrm{rad}^-)} = \ker\partial$. Since every walk in the support of $P$ carries strictly positive mass at $t \in (0,1)$, \eqref{eq:pair-sum} implies $\mathcal{C}_t(f) = 0$ if and only if $f$ annihilates every parallel walk difference, so $\ker \mathcal{C}_t = (\ker\partial)^\perp = \im\partial^\top$. By irreducibility, $\ker\partial^\top = \mathrm{span}(\one)$ has dimension $1$, so $\rk\partial^\top = n - 1$.
+
+To establish the eigenvalue orders, fix a shortest reference walk $v_{ij}$ of length $d_{ij}$ (with $d_{ii} = 0$) for each ordered pair $(i,j) \in V^2$. For any $f \in F_{k-1}^\perp$, every walk $w : i \to j$ of length $|w| < k$ satisfies $d_{ij} \le |w| < k$, so $\langle f, c(w) - c(v_{ij})\rangle = 0$. Because the conditional mean minimizes expected squared error, replacing $\bar F_{ij}$ by $\langle f, c(v_{ij})\rangle$ gives
+\begin{align}
+  \mathcal{C}_t(f)
+  &\le \sum_{i,j \in V} \sum_{\substack{w:i\to j \\ |w|\ge k}} (1 - t)\pi_i t^{|w|} p_w \langle f, c(w) - c(v_{ij})\rangle^2 \notag\\
+  &\le (1 - t)\sum_{\ell=k}^\infty t^\ell \cdot 4\ell^2 \|f\|_2^2
+   \;=\; 4 t^k\!\left(k^2 + \frac{2kt}{1 - t} + \frac{t(1 + t)}{(1 - t)^2}\right)\|f\|_2^2, \label{eq:tail-upper}
+\end{align}
+using $|c(w) - c(v_{ij})|_1 \le |w| + d_{ij} \le 2|w|$, $\sum_{|w|=\ell} \pi_{w_0} p_w = 1$, and differentiating $\sum_{r=0}^\infty t^r = (1-t)^{-1}$ twice to evaluate $\sum_{r=0}^\infty (k+r)^2 t^r$. Thus $\mathcal{C}_t(f) = O(t^k)\|f\|_2^2$ on $F_{k-1}^\perp$.
+
+For the matching lower bound, retain in \eqref{eq:pair-sum} only the pairs $\{w, v_{ij}\}$ with $|w| \le k$ and $w \ne v_{ij}$. For every $(i,j)$, the fiber denominator obeys
+\[
+  z_{ij} \;=\; (1 - t)\pi_i \sum_{u:i\to j} p_u t^{|u|}
+  \;\le\; (1 - t)\pi_i t^{d_{ij}} \sum_{r=0}^\infty t^r
+  \;=\; \pi_i t^{d_{ij}},
+\]
+so the coefficient of $\langle f, c(w) - c(v_{ij})\rangle^2$ in \eqref{eq:pair-sum} is at least
+\[
+  \frac{(1 - t)^2 \pi_i^2 p_w p_{v_{ij}} t^{|w| + d_{ij}}}{\pi_i t^{d_{ij}}}
+  \;=\; (1 - t)^2 \pi_i p_w p_{v_{ij}} t^{|w|}
+  \;\ge\; c_k t^k
+\]
+for all $t \in (0, 1/2]$ and a constant $c_k > 0$ depending only on $(P, k)$. Because the differences $c(w) - c(v_{ij})$ with $|w| \le k$ span $F_k$ (for any parallel $w, w'$ of length $\le k$, write $c(w) - c(w') = (c(w) - c(v_{ij})) - (c(w') - c(v_{ij}))$), their unweighted Gram form is coercive on $F_k$, so $\mathcal{C}_t(f) \ge c_k' t^k \|f\|_2^2$ for all $f \in F_k$ and $t \in (0, 1/2]$. Applying the Courant--Fischer min-max theorem to the subspaces $F_k$ and $F_{k-1}^\perp$ shows that for $\dim F_{k-1} < j \le \dim F_k$, the $j$-th largest eigenvalue of $\mathcal{C}_t$ is $\Theta(t^k)$ as $t \downarrow 0$. The same holds in the $D$-metric since $D$ is fixed and positive definite.
+
+\emph{Part~\textup{(3)}.}
+For any walk $w : o \to j$ of length at most $k$, telescoping $c(w) - c(p_j^o)$ along the arcs of $w$ writes it as a sum of comparisons $b_{o,uv}$ with $|p_u^o| < k$; taking differences shows these comparisons span $F_k$. Given $f \in \R^A$, define $\tilde f \in \R^A$ supported on $I$ with $\tilde f_I = T B^\top f$. Then $B^\top \tilde f = B^\top f$, so $f - \tilde f \in F_k^\perp$ and hence $\operatorname{dist}_D(f, F_k^\perp)^2 \le \|\tilde f\|_D^2 = \sum_{e \in I} D_e \tilde f_e^2$. Because each row of $K$ has zero sum on every fiber, $\tilde f_e = \sum_w K_{ew} (F_w - \bar F_{e(w)})$. By Cauchy--Schwarz with weights $d_w > 0$,
+\[
+  \tilde f_e^2
+  \;\le\; \Bigl(\sum_v |K_{ev}| d_v\Bigr)\Bigl(\sum_w \frac{|K_{ew}|}{d_w}(F_w - \bar F_{e(w)})^2\Bigr).
+\]
+Multiplying by $D_e$, summing over $e \in I$, and exchanging the order of summation gives
+\[
+  \operatorname{dist}_D(f, F_k^\perp)^2
+  \;\le\; \sum_w \frac{\sum_{e \in I} D_e |K_{ew}| \sum_v |K_{ev}| d_v}{m_w d_w}\, m_w (F_w - \bar F_{e(w)})^2
+  \;\le\; L\, \mathcal{C}_t^{(k)}(f),
+\]
+proving \eqref{eq:routing-load}.
+
+For \eqref{eq:prefix-congestion}, assume $\sum_o \pi_o \beta_o > 0$ (otherwise the bound is trivial) and set $a_o = \pi_o \beta_o / \sum_{o'}\pi_{o'}\beta_{o'}$. For each root $o$ with $a_o > 0$, put $h_i^o = \bar F_{oi}$ (computed over walks of length $\le k$). For every arc $e = (i,j)$ and every walk $w : o \to i$ of length $< k$, write
+\[
+  f_{ij} - (h_j^o - h_i^o) \;=\; (F_{we} - h_j^o) - (F_w - h_i^o).
+\]
+Route probability mass $x_{oe}(w) = t^{|w|} p_w / Z_{oi}$ over such prefixes $w$ (so $\sum_w x_{oe}(w) = 1$), and weight by $a_o D_e$. Note that $h_j^o - h_i^o \in \im\partial^\top \subseteq F_k^\perp$, so $\operatorname{dist}_D(f, F_k^\perp)^2 \le \sum_o a_o \sum_{e=(i,j)} D_e (f_{ij} - (h_j^o - h_i^o))^2$. Applying the triangle inequality in weighted $\ell^2$ gives
+\begin{align*}
+  \operatorname{dist}_D(f, F_k^\perp)
+  &\;\le\; \sqrt{\sum_o \sum_{e=(i,j)} \sum_{w:o\to i,\,|w|<k} a_o D_e x_{oe}(w)(F_w - h_i^o)^2} \\
+  &\qquad +\; \sqrt{\sum_o \sum_{e=(i,j)} \sum_{w:o\to i,\,|w|<k} a_o D_e x_{oe}(w)(F_{we} - h_j^o)^2}.
+\end{align*}
+In the first sum, $\sum_{j} D_{ij} = \pi_i$, so the coefficient of $(F_w - h_i^o)^2$ divided by $m_w = \pi_o t^{|w|} p_w$ is $a_o \pi_i / (\pi_o Z_{oi}) \le a_o / (\pi_o \beta_o) = (\sum_{o'}\pi_{o'}\beta_{o'})^{-1}$. In the second sum, writing $w' = we$ determines both $w$ and $e = (i,j)$, and $m_{w'} = t P_{ij} m_w$, so the coefficient of $(F_{w'} - h_j^o)^2$ divided by $m_{w'}$ is $a_o \pi_i / (t \pi_o Z_{oi}) \le (t \sum_{o'}\pi_{o'}\beta_{o'})^{-1}$. Squaring gives $\operatorname{dist}_D(f, F_k^\perp)^2 \le (\sum_o \pi_o \beta_o)^{-1}(1 + t^{-1/2})^2 \mathcal{C}_t^{(k)}(f)$, proving \eqref{eq:prefix-congestion}.
+
+\emph{Part~\textup{(4)}.}
+Set $v = (t - u)/(1 - u) \in (0, 1)$, draw $K$ with $\Prob(K = r) = (1 - v)v^r$ ($r \ge 0$), and draw independent lengths $N_0, \dots, N_K$ with $\Prob(N_s = \ell) = (1 - u)u^\ell$ ($\ell \ge 0$). The total length $N = K + \sum_{s=0}^K N_s$ has probability generating function
+\[
+  \E[z^N] \;=\; \frac{(1 - v) g(z)}{1 - v z g(z)}
+  \;=\; \frac{\frac{1-t}{1-u}\cdot\frac{1-u}{1-uz}}{1 - \frac{(t-u)z}{1-uz}}
+  \;=\; \frac{1 - t}{1 - tz},
+\]
+where $g(z) = (1 - u)/(1 - uz)$, so $N$ has the exact geometric-$t$ law. Running the stationary chain for $N$ steps divides the walk into $K + 1$ blocks separated by $K$ single steps. Revealing $K$ and all block boundary pairs $(X_{a_s}, X_{b_s})$ (leaving the block lengths $N_s$ and interiors hidden) refines $(X_0, X_N)$: by the Markov property and factorization of geometric block weights, the blocks are conditionally independent endpoint-conditioned geometric-$u$ walks, each with stationary marginal conditional on $K$, while the separator steps are fixed. By Part~(1), conditional variances add:
+\[
+  \mathcal{C}_t(f) \;\ge\; \E\Bigl[\sum_{s=0}^K \mathcal{C}_u(f)\Bigr] \;=\; \E[K + 1]\,\mathcal{C}_u(f) \;=\; \frac{1 - u}{1 - t}\,\mathcal{C}_u(f).
+\]
+Multiplying by $1 - t$ proves the first inequality in \eqref{eq:geom-amp}. For the second, restricting the sum in $\mathcal{C}_u(f)$ to walks of length at most $k$ and replacing $\bar F_b$ by the truncated fiber minimizer yields $\mathcal{C}_u(f) \ge (1 - u)\mathcal{C}_u^{(k)}(f)$. Finally, combining \eqref{eq:geom-amp} and \eqref{eq:routing-load} on the $\dim F_k$-dimensional positive subspace of $\mathcal{C}_t^{(k)}$ gives the lower bound in \eqref{eq:quant-band}; the upper bound follows from \eqref{eq:tail-upper} using $\|f\|_2^2 \le D_{\min}^{-1}\|f\|_D^2$ and Courant--Fischer on $F_{k-1}^\perp$.
+\end{proof}
+
+We now pass to the opposite regime $\epsilon = 1 - t \downarrow 0$, where the leading drift and diffusion terms separate from a third-order term supported on the bipartite alternating cycle space.
+
+\begin{theorem}[Long-time expansion, sharp $1/16$ constant, and finite-time orientation recovery]\label{thm:alt-sixteenth}
+Let $P$ be a finite irreducible row-stochastic kernel with stationary law $\pi > 0$ and support $A$ of size $m$. Write $P^*_{ji} = \pi_i P_{ij}/\pi_j$ for the $L^2(\pi)$-adjoint (time-reversed) kernel, $L = \one\pi^\top$ for the stationary projection, $S = (I - P + L)^{-1} - L$ for the fundamental matrix, and $\|T\|_{\HS(\pi)}^2 = \sum_{i,j \in V} \pi_i T_{ij}^2 / \pi_j$ for the weighted Hilbert--Schmidt norm.
+\begin{enumerate}
+  \item \emph{(Long-time expansion.)} For any arc reward $f \in \R^A$, let $\mu = \sum_{i,j} \pi_i P_{ij} f_{ij}$, $g = (P \circ f)\one - \mu\one$, $h = Sg$, $r_{ij} = f_{ij} - \mu + h_j - h_i$, and $B = P \circ r$ (so $B\one = 0$). As $\epsilon = 1 - t \downarrow 0$,
+  \begin{equation}\label{eq:long-time}
+    \mathcal{C}_t(f)
+    \;=\; \frac{t\mu^2}{\epsilon^2} + \frac{t}{\epsilon}\|r\|_{\pi P}^2
+          - \mu^2\|S\|_{\HS(\pi)}^2 - \sum_{j \in V} \frac{(\pi^\top B S)_j^2}{\pi_j}
+          + O(\epsilon).
+  \end{equation}
+  In particular, for a mean-zero reward ($\mu = 0$), the order-one loss vanishes if and only if $\pi^\top B = 0$, i.e., $X = \diag(\pi)B$ has zero row and column sums (the alternating cycle space of the bipartite tail-head graph of $A$, of dimension $m - 2n + c$ for $c$ connected components). On this alternating cycle space,
+  \begin{equation}\label{eq:alt-expansion}
+    \mathcal{C}_t(r) \;=\; \frac{t}{\epsilon}\|r\|_{\pi P}^2 - \epsilon^2\|SBS\|_{\HS(\pi)}^2 + O(\epsilon^3)\|r\|_{\pi P}^2.
+  \end{equation}
+
+  \item \emph{(Two-sided alternating-cycle bound and sharp $1/16$ constant.)} Let $A_c \subseteq A$ be the arcs lying on undirected cycles of the bipartite tail-head graph, and suppose $A_c \ne \varnothing$. Let $\lambda_{\mathrm{alt}} = \min \|SBS\|_{\HS(\pi)}^2 / \|r\|_{\pi P}^2$ over all nonzero admissible alternating rewards ($B = P \circ r$, $B\one = 0$, $\pi^\top B = 0$).
+  \begin{itemize}
+    \item \emph{Four-corner routing:} For $z = (u,v) \in V^2$, set $m_z = \pi_u \pi_v$ and define $(J_{ij} Y) = \pi_i \pi_j \sum_{a,b} P_{ia} P^*_{jb}(Y_{ij} - Y_{aj} - Y_{ib} + Y_{ab})$. For each $e \in A_c$, take $K_e = J_e$ or any bipartite-cut substitution $K_e = -\sum_{h \in A_c \setminus \{e\}} (\sigma_h/\sigma_e) J_h$ (where $\sigma_h \in \{+1,-1,0\}$ records exit, entry, or no crossing of a cut separating the ends of $e$). For positive prices $d_z > 0$, define $L_A = \max_z (m_z d_z)^{-1} \sum_{e \in A_c} (|K_{ez}|/D_e) \sum_v |K_{ev}| d_v$.
+    \item \emph{Global walk routing:} For any assignment of each ordered pair $(i,j)$ to a distribution of directed walks $w$ of finite second length moment, let $\rho = \max_{e \in A} D_e^{-1} \sum_{i,j} \pi_i \pi_j \E[|w| c_w(e)]$.
+  \end{itemize}
+  Then
+  \begin{equation}\label{eq:alt-sandwich}
+    \max\Bigl\{L_A^{-1},\; \frac{1}{16}\min_{(i,j)\in A_c}\frac{P_{ij}}{\pi_j}\Bigr\}
+    \;\le\; \lambda_{\mathrm{alt}}
+    \;\le\; \rho^4 \max_{(i,j)\in A_c}\frac{P_{ij}}{\pi_j}.
+  \end{equation}
+  The universal constant $1/16$ is sharp: on the $4$-state chain with states $(g,s) \in \{0,1\} \times \{\pm 1\}$ that flips $s$ within the same group with probability $1 - \eta$ ($0 < \eta \le 1/2$) and jumps to the other group with a fair sign with probability $\eta$, we have $\min_{(i,j)\in A_c} P_{ij}/\pi_j = 2\eta$ and $\lambda_{\mathrm{alt}} = 2\eta/(2 - \eta)^4$, whose ratio tends to $1/16$ as $\eta \downarrow 0$.
+
+  \item \emph{(Invertible finite-time orientation recovery and reversal loss.)} For any $s \ge 0$, set $a = e^{-s} > 0$, $u = 1 - a$, $R = (I - uP)^{-1}$, and $Q = aPR$ (the transition kernel at a positive geometric step count $\Prob(N = \ell) = au^{\ell-1}$, $\ell \ge 1$). Then $P$ is recovered invertibly from $Q$ via
+  \begin{equation}\label{eq:Q-invert}
+    P \;=\; Q(aI + uQ)^{-1},
+  \end{equation}
+  and the antisymmetric orientation signal $A_s := Q - Q^*$ in $L^2(\pi)$ obeys
+  \begin{equation}\label{eq:As-identity}
+    A_s \;=\; aR(P - P^*)R^*,
+    \qquad
+    \frac{a}{(1 + u)^2}\|P - P^*\|_{\HS(\pi)}
+    \;\le\; \|A_s\|_{\HS(\pi)}
+    \;\le\; \frac{1}{a}\|P - P^*\|_{\HS(\pi)}.
+  \end{equation}
+  By contrast, $\mathcal{C}_t$ is identical for $P$ and $P^*$ upon reversing arc coordinates and swapping endpoints. For the forward and reversed positive-geometric path laws $p(w)$ and $p'(w) = p(w^{\mathrm{rev}})$, setting $m = (p + p')/2$ and $\xi = (p - p')/(p + p')$, the reversal distinguishability $I(E) = \frac{1}{2}\sum_b (p(E=b) - p'(E=b))^2/(p(E=b) + p'(E=b))$ satisfies $I(\mathrm{path}) - I(E) = \mathcal{C}_m(\xi \mid E)$, and for every irreducible nonreversible chain with $0 < u < 1$, we have $I(\mathrm{ordered\ endpoints}) > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~\textup{(1)}.}
+By irreducibility, any vector $v$ with $(I - P)v = 0$ attains a maximum and propagates constancy along positive transitions, so $I - P$ is invertible on $\ker\pi^\top$ and $I - P + L$ is invertible everywhere. Moreover, $SL = LS = 0$ and $(I - P)S = S(I - P) = I - L$, so $h = Sg$ satisfies $(I - P)h = g$ and $\pi^\top h = 0$. Replacing $f$ by $\mu + r$ changes $\langle f, c(w)\rangle$ only by the observed endpoint difference $h_{X_N} - h_{X_0}$, leaving $\mathcal{C}_t$ unchanged. For deterministic length $\ell$, the increments $r_{X_s X_{s+1}}$ are martingale differences of stationary variance $\|r\|_{\pi P}^2$ (since $B\one = 0$), so $\Var(\sum_{s=0}^{\ell-1}(\mu + r_{X_s X_{s+1}})) = \ell \|r\|_{\pi P}^2$. Conditioning on the independent geometric-$t$ length $N$ (with $\E[N] = t/\epsilon$ and $\Var(N) = t/\epsilon^2$) yields the exact total variance
+\[
+  \Var\bigl(\langle \mu + r, c(w)\rangle\bigr) \;=\; \frac{t\mu^2}{\epsilon^2} + \frac{t}{\epsilon}\|r\|_{\pi P}^2.
+\]
+Let $R_t = (I - tP)^{-1}$, $K_t = \epsilon R_t$, and $S_t = R_t - L/\epsilon = S + O(\epsilon)$ (smooth near $\epsilon = 0$ on the centered subspace). Marking one transition in the resolvent series $\sum_{\ell=0}^\infty \epsilon t^\ell P^\ell$ gives the matrix of unnormalized centered first moments
+\[
+  U_t \;=\; \epsilon t R_t(\mu P + B)R_t - \mu t R_t.
+\]
+Indeed, the drift contribution is $\sum_{\ell=1}^\infty \epsilon t^\ell (\ell\mu) P^\ell = \mu\epsilon t R_t^2 P$, the martingale contribution is $\sum_{\ell=1}^\infty \epsilon t^\ell \sum_{s=0}^{\ell-1} P^s B P^{\ell-1-s} = \epsilon t R_t B R_t$, and subtracting the grand mean $\mu\E[N] = \mu t/\epsilon$ times $K_t = \epsilon R_t$ subtracts $\mu t R_t$. Substituting $R_t = L/\epsilon + S_t$ and using $PL = LP = L$, $BL = 0$, and $LS_t = S_t L = 0$ yields the exact identity
+\[
+  U_t
+  \;=\; \mu t\Bigl(\frac{L}{\epsilon} + \epsilon S_t P S_t\Bigr) + t L B S_t + \epsilon t S_t B S_t - \mu t\Bigl(\frac{L}{\epsilon} + S_t\Bigr)
+  \;=\; -\mu t S_t + t L B S_t + \epsilon t S_t(\mu P + B)S_t.
+\]
+Therefore, applying \eqref{eq:missing-info}, the subtracted variance is
+\[
+  \sum_{i,j \in V} \pi_i \frac{(U_t)_{ij}^2}{(K_t)_{ij}}
+  \;=\; \sum_{i,j \in V} \pi_i \frac{\bigl(-\mu t S_t + t L B S_t + \epsilon t S_t(\mu P + B)S_t\bigr)_{ij}^2}{\pi_j + \epsilon (S_t)_{ij}}.
+\]
+Note that $(L B S_t)_{ij} = (\pi^\top B S_t)_j$ is independent of $i$, while $\pi^\top S_t = 0$, so the cross term between $-\mu t S_t$ and $t L B S_t$ vanishes identically after summing over $i$ weighted by $\pi_i$. Letting $\epsilon \downarrow 0$ (where $t = 1 - \epsilon$, $S_t = S + O(\epsilon)$, and $\pi_j > 0$) yields \eqref{eq:long-time}. Since $\pi^\top B \one = 0$ and $S$ is invertible on $\ker\pi^\top$ (with inverse $I - P$), $\pi^\top B S = 0$ holds if and only if $\pi^\top B = 0$. When $\mu = 0$ and $\pi^\top B = 0$, the first two terms of $U_t$ vanish identically, leaving $U_t = \epsilon t S_t B S_t$ and giving \eqref{eq:alt-expansion}. Finally, $X = \diag(\pi)B$ satisfies $X\one = 0$ and $\one^\top X = 0$ precisely when $X$ lies in the cycle space of the bipartite tail-head graph of $A$ (with $2n$ vertices and $m$ edges), whose dimension is $m - 2n + c$.
+
+\emph{Part~\textup{(2)}.}
+Every admissible $X = \diag(\pi)B$ has zero row and column sums, so removing bridges inductively forces $X_{ij} = 0$ (hence $r_{ij} = 0$) outside $A_c$. Setting $T = SBS$ and $Y_{ij} = T_{ij}/\pi_j$, the identity $(I - P)T(I - P) = B$ multiplies on the left by $\pi_i$ to give
+\[
+  X_{ij} \;=\; \pi_i\bigl(T_{ij} - (PT)_{ij} - (TP)_{ij} + (PTP)_{ij}\bigr) \;=\; J_{ij} Y,
+\]
+using $\pi_b P_{bj} = \pi_j P^*_{jb}$ and $\sum_a P_{ia} = \sum_b P^*_{jb} = 1$, which gives $(PT)_{ij} = \pi_j\sum_{a,b} P_{ia}P^*_{jb} Y_{aj}$, $(TP)_{ij} = \pi_j\sum_{a,b} P_{ia}P^*_{jb} Y_{ib}$, and $(PTP)_{ij} = \pi_j\sum_{a,b} P_{ia}P^*_{jb} Y_{ab}$. Because $X$ vanishes summed across any bipartite cut, $K_e Y = X_e$ for every $e \in A_c$. Applying Cauchy--Schwarz with weights $d_z > 0$ as in Theorem~\ref{thm:walk-cov-orders}(3) and noting $\sum_z m_z Y_z^2 = \|T\|_{\HS(\pi)}^2$ yields $\|r\|_{\pi P}^2 = \sum_{e \in A_c} X_e^2/D_e \le L_A \|T\|_{\HS(\pi)}^2$, hence $\lambda_{\mathrm{alt}} \ge L_A^{-1}$.
+
+For the universal $1/16$ bound, both $P$ and $P^*$ are contractions on $L^2(\pi)$ by Jensen's inequality and stationarity. Since left (resp.\ right) multiplication by a contraction on columns (resp.\ adjoint rows) contracts the $\HS(\pi)$ norm, $\|I - P\|_{2,\pi} \le 1 + \|P\|_{2,\pi} \le 2$ gives
+\[
+  \|B\|_{\HS(\pi)} \;=\; \|(I - P)SBS(I - P)\|_{\HS(\pi)} \;\le\; 4\|SBS\|_{\HS(\pi)}.
+\]
+Squaring and noting $\|B\|_{\HS(\pi)}^2 = \sum_{(i,j)\in A_c} \pi_i P_{ij}^2 r_{ij}^2 / \pi_j = \sum_{(i,j)\in A_c} D_{ij} r_{ij}^2 (P_{ij}/\pi_j) \ge \bigl(\min_{A_c} P_{ij}/\pi_j\bigr)\|r\|_{\pi P}^2$ yields $\lambda_{\mathrm{alt}} \ge \frac{1}{16}\min_{A_c} P_{ij}/\pi_j$.
+
+For the upper bound, take any $g \in L^2(\pi)$ with $\pi^\top g = 0$. Telescoping $g_i - g_j$ along the routed walks and applying Cauchy--Schwarz yields
+\begin{align*}
+  2\|g\|_\pi^2
+  &\;=\; \sum_{i,j \in V} \pi_i \pi_j (g_i - g_j)^2
+  \;\le\; \sum_{i,j \in V} \pi_i \pi_j \E\Bigl[|w|\sum_{e=(u,v)} c_w(e)(g_u - g_v)^2\Bigr] \\
+  &\;\le\; \rho \sum_{e=(u,v)} D_{uv}(g_u - g_v)^2
+  \;=\; 2\rho\langle g, (I - P)g\rangle_\pi.
+\end{align*}
+Hence $\|g\|_\pi \le \rho\|(I - P)g\|_\pi$, i.e., $\|S\|_{2,\pi} \le \rho$. Applying this on both sides gives $\|SBS\|_{\HS(\pi)}^2 \le \rho^4\|B\|_{\HS(\pi)}^2 \le \rho^4(\max_{A_c} P_{ij}/\pi_j)\|r\|_{\pi P}^2$.
+
+To verify sharpness on the $4$-state chain, note that $P$ is doubly stochastic (uniform $\pi_i = 1/4$) and symmetric. Its eigenvalues on $\one^\perp$ are $1 - 2\eta$ (on the group contrast $(-1)^g$) and $-(1 - \eta)$ (multiplicity $2$, on $v_0(g,s) = s\mathbf{1}_{g=0}$ and $v_1(g,s) = s\mathbf{1}_{g=1}$). Since $0 < \eta \le 1/2$, $\|I - P\|_{2,\pi} = 2 - \eta$, so the same proof replaces $16$ by $(2 - \eta)^4$ and gives $\lambda_{\mathrm{alt}} \ge 2\eta/(2 - \eta)^4$ (as $\min_{A_c} P_{ij}/\pi_j = (\eta/2)/(1/4) = 2\eta$, attained on group jumps $0 \to 1$). Conversely, the alternating reward $r((0,s),(1,s')) = ss'$ (zero elsewhere) satisfies $B = \frac{\eta}{2} v_0 v_1^\top$, $B\one = 0$, $\pi^\top B = 0$, and $SBS = (2 - \eta)^{-2} B$. Direct summation gives $\|r\|_{\pi P}^2 = \eta/2$ and $\|B\|_{\HS(\pi)}^2 = \eta^2$, so $\|SBS\|_{\HS(\pi)}^2 / \|r\|_{\pi P}^2 = 2\eta/(2 - \eta)^4$, establishing exact equality.
+
+\emph{Part~\textup{(3)}.}
+Because $aI + uQ = aI + auP(I - uP)^{-1} = a(I - uP)^{-1} = aR$, multiplying on the left by $Q = aPR$ yields $Q(aI + uQ)^{-1} = (aPR)(a^{-1}R^{-1}) = P$, proving \eqref{eq:Q-invert}. Since $Q = aRP = aPR$ and $Q^* = aP^* R^* = aR^* P^*$ with $R^* = (I - uP^*)^{-1}$, we have
+\[
+  R^{-1}(Q - Q^*)(R^*)^{-1} \;=\; aP(I - uP^*) - a(I - uP)P^* \;=\; a(P - P^*),
+\]
+yielding the identity in \eqref{eq:As-identity}. Since $\|P\|_{2,\pi}, \|P^*\|_{2,\pi} \le 1$, we have $\|R^{-1}\|_{2,\pi}, \|(R^*)^{-1}\|_{2,\pi} \le 1 + u$ and $\|R\|_{2,\pi}, \|R^*\|_{2,\pi} \le (1 - u)^{-1} = a^{-1}$; submultiplicativity of $\HS(\pi)$ against the operator norm proves both inequalities in \eqref{eq:As-identity}.
+
+For $\mathcal{C}_t$, telescoping gives $\pi_{w_0} p_w = \pi_{w_{|w|}} p^*_{w^{\mathrm{rev}}}$, so reversing paths and interchanging endpoints leaves the covariance form unchanged. For the forward/reverse path law $m = (p + p')/2$ and score $\xi = (p - p')/(p + p')$, we have $p(E = b) + p'(E = b) = 2m(E = b)$ and $p(E = b) - p'(E = b) = 2m(E = b)\E_m[\xi \mid E = b]$, so $I(E) = \sum_b m(E = b)\,\E_m[\xi \mid E = b]^2$ and $I(\mathrm{path}) = \sum_w m(w)\xi(w)^2$. Hence $I(\mathrm{path}) - I(E) = \mathcal{C}_m(\xi \mid E)$ by \eqref{eq:missing-info}. Finally, if $P$ is irreducible and nonreversible, there exists a simple directed cycle of length $\ell$ based at some vertex $i$ whose forward and backward transition products $v, v'$ differ (otherwise closed-walk products would agree in both directions, and ratios from a fixed root would define a unique stationary law satisfying detailed balance). Since the diagonal contributes zero to $I(\mathrm{ordered})$, the two directions of this cycle alone contribute at least $\pi_i a u^{\ell-1}(v - v')^2/(v + v') > 0$.
+\end{proof}
+
+We conclude this section by connecting walk-observation covariance directly to the survival of Boolean reachability flags $H_r$ under vertex sampling and to the stability of the nonlinear functionals used in Parts~II and~III. For a reachable nonarc pair $(i,j)$ at radius $r \ge 2$ on a finite digraph $D$, let $\mathcal{H}$ be the collection of distinct sets of interior vertices of simple directed paths from $i$ to $j$ of length at most $r$, and set $d = r - 1$. Given a sampled vertex subset $S \subseteq V$ (with endpoints $i, j$ supplied), the sampled flag $\widehat{H}_r(i,j)$ equals $1$ if and only if $S$ contains some member $E \in \mathcal{H}$. We write $P_b = \Prob(\widehat{H}_r(i,j) = 1)$ for the survival probability under $b$ independent draws from a vertex sampling law $\nu$.
+
+\begin{theorem}[Witness-clique reconstruction, finite-sample survival, and mask-loss stability]\label{thm:witness-survival}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Packing, fractional cover, and geodesic witness-clique reconstruction.)} Let $\gamma$ be any probability law on $\mathcal{H}$, and for a random interior set $E \sim \gamma$ put $x_v = \mathbf{1}_{v \in E}$, $p = \E_\gamma[x]$, $K = \Cov_\gamma(x)$, $l = \E_\gamma|E|$, and $D_* = l - \tr K = \sum_{v \in V} p_v^2$. Then the maximum number $\nu_{\mathrm{dis}}$ of pairwise disjoint members of $\mathcal{H}$ and the minimum fractional transversal $\tau^* = \min\{\sum_v y_v : y \ge 0,\; \sum_{v \in E} y_v \ge 1\;\forall E \in \mathcal{H}\}$ satisfy
+  \begin{equation}\label{eq:packing-cover}
+    \nu_{\mathrm{dis}} \;\ge\; \frac{1}{D_*},
+    \qquad
+    \tau^* \;=\; \frac{1}{\min_\gamma \|p\|_\infty}.
+  \end{equation}
+  Moreover, at geodesic radius $r = \operatorname{dist}_D(i,j) \ge 2$ with full support ($\gamma(E) > 0$ for every shortest path interior $E \in \mathcal{H}$), the graph on $\{v : p_v > 0\}$ joining distinct vertices $v, w$ whenever $(K + pp^\top)_{vw} > 0$ has maximal cliques equal precisely to the shortest-path interiors $\mathcal{H}$.
+
+  \item \emph{(Two-sided finite-sample survival and arc-gap bound.)} For $b$ i.i.d.\ draws from $\nu$, restrict $\gamma$ to members $E \in \mathcal{H}$ with $|E| \le b$ and $\nu_v > 0$ for all $v \in E$ (if none exist, $P_b = 0$). Writing $p_J = \Prob_\gamma(J \subseteq E)$ for nonempty $J \subseteq V$ and $(b)_j = b(b-1)\cdots(b-j+1)$, define
+  \[
+    \mathcal{E}_b(\gamma) \;:=\; 1 + \sum_{J \ne \varnothing} \frac{p_J^2}{(b)_{|J|}\prod_{v \in J}\nu_v}.
+  \]
+  Then
+  \begin{equation}\label{eq:survival-sandwich}
+    \frac{1}{\min_\gamma \mathcal{E}_b(\gamma)}
+    \;\le\; P_b
+    \;\le\; \min\!\left(1,\; \frac{2^d}{\min_\gamma \mathcal{E}_b(\gamma)}\right),
+  \end{equation}
+  with the minimum over all probability laws $\gamma$ on admissible members of $\mathcal{H}$. More generally, fix any nonempty collection of reachable nonarc cells $a = (i,j)$ with positive weights on simple paths of length at most $r$, normalized to total mass $1$ with cell weights $z_a$, mean interior size $\bar l$, arc covariance $C$ (with kernel $N$), and certified lower bound $\lambda \ge 0$ on the least positive generalized eigenvalue of $C$ in a positive arc metric $D$ (take $\lambda = 0$ if $C = 0$). Letting $h_v(u,w) = \mathbf{1}_{w=v}$, $B_D = \sum_v \operatorname{dist}_D(h_v, N)^2$, and $T_b = \frac{1}{d}\sum_{j=1}^d \binom{d}{j}\sigma^{-j}/(b)_j$, if $b \ge d$ and $\nu_v \ge \sigma > 0$ on all interior vertices, then
+  \begin{equation}\label{eq:gap-to-survival}
+    \sum_a z_a \Prob\bigl(\widehat{H}_r(a) = 1\bigr)
+    \;\ge\; \frac{1}{1 + T_b(\bar l - \lambda B_D)}.
+  \end{equation}
+
+  \item \emph{(Nonlinear mask-loss stability.)} Let $w \in \Delta_V$.
+  \begin{itemize}
+    \item \emph{All-$q$ parabolic sandwich:} For $q \ge 3$ and $1 \le r < q$, $s = q - r$, let $E = \frac{1}{q-2}(q\Sym A - \Sym H_r - \Sym H_s)$, $U = A - A^\top$, $a_i = w_i(Uw)_i$, $b_i = w_i(Ew)_i$, $\psi(\phi) = 1 + \phi^2/4$, and $D_\phi = \psi(\phi)\sum_i b_i - \sum_i |a_i + \phi b_i|$. Replacing $H_r, H_s$ by smaller masks $\widehat{H}_r \subseteq H_r$, $\widehat{H}_s \subseteq H_s$ containing $A$, and setting $m_k = \sum_{i,j} w_i w_j (H_k - \widehat{H}_k)_{ij}$ and $\delta = (m_r + m_s)/(q - 2)$, we have for every $\phi \in [-2, 2]$:
+    \begin{equation}\label{eq:parabolic-sandwich}
+      \Bigl(1 - \frac{|\phi|}{2}\Bigr)^2 \delta
+      \;\le\; \widehat{D}_\phi - D_\phi
+      \;\le\; \Bigl(1 + \frac{|\phi|}{2}\Bigr)^2 \delta.
+    \end{equation}
+    \item \emph{Huber-tilt $4$-Lipschitz stability:} On any tournament $T$ and any fractional marking $X \in [0,1]^{E(T)}$ with sum at most $1$ on each directed $3$-cycle, define the Huber penalty $H_c(z) = \max_{|v|\le 1}(cvz - c^2v^2/2)$ and functional $\Psi(T, X, w) = 2w^\top X w + \frac{1}{2}\|w\|_2^2 - \sum_{i \in V} H_{w_i}\bigl(((X - X^\top)w)_i\bigr)$. For every submask $0 \le X' \le X$,
+    \begin{equation}\label{eq:huber-lip}
+      0 \;\le\; \Psi(T, X, w) - \Psi(T, X', w) \;\le\; 4\sum_{i,j \in V} w_i w_j (X - X')_{ij}.
+    \end{equation}
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~\textup{(1)}.}
+Since $x_v^2 = x_v$, we have $\tr K = \sum_v (p_v - p_v^2) = l - \sum_v p_v^2$, so $D_* = \sum_v p_v^2$. For two independent draws $E, E' \sim \gamma$, $\Prob(E \cap E' \ne \varnothing) \le \E|E \cap E'| = \sum_v p_v^2 = D_*$. In the quadratic form $Q(\gamma) = \sum_{E,E'} \gamma_E \gamma_{E'} \mathbf{1}_{E \cap E' \ne \varnothing}$, whenever two intersecting sets $E, F$ both carry positive weight, shifting both weights onto whichever has smaller interaction $\sum_{G} \gamma_G \mathbf{1}_{E \cap G \ne \varnothing}$ leaves their self and mutual terms equal to $1$ and does not increase $Q(\gamma)$. Repeating until the support is pairwise disjoint yields $Q(\gamma) \ge \sum_{E} \tilde\gamma_E^2 \ge 1/\nu_{\mathrm{dis}}$ by Cauchy--Schwarz, proving $\nu_{\mathrm{dis}} \ge 1/D_*$.
+
+For $\tau^*$, let $\alpha = \min_\gamma \|p\|_\infty > 0$ (attained by compactness). Any fractional cover $y \ge 0$ satisfies $1 \le \E_\gamma[y^\top x] = p^\top y \le \alpha \sum_v y_v$ at a minimizer $\gamma$, so $\tau^* \ge 1/\alpha$. Conversely, for any $\varepsilon \in (0, \alpha)$, the compact convex hull $\mathrm{conv}\{\mathbf{1}_E : E \in \mathcal{H}\}$ is disjoint from the closed box $B_\varepsilon = \{z \in \R^V : z_v \le \alpha - \varepsilon\;\forall v\}$. Let $(p^*, z^*)$ be a closest pair between them in Euclidean norm, and set $u = p^* - z^* \ne 0$. Coordinate clipping shows $u \ge 0$ (if $u_v < 0$, raising $z^*_v$ to $p^*_v \le \alpha - \varepsilon$ would shorten $u$), and differentiating $\|p^* - z^* + s(p - p^*)\|_2^2$ at $s = 0$ gives $u^\top p \ge u^\top p^* = u^\top z^* + \|u\|_2^2$ for all $p$ in the hull. Dividing by $\sum_v u_v > 0$ and passing to a subsequential limit $y$ as $\varepsilon \downarrow 0$ yields $y \ge 0$, $\sum_v y_v = 1$, and $y^\top \mathbf{1}_E \ge \alpha$ for all $E \in \mathcal{H}$, so $y/\alpha$ is a feasible fractional cover of value $1/\alpha$.
+
+At geodesic radius $r = \operatorname{dist}_D(i,j)$, every interior vertex $v$ of any shortest path has a unique distance layer $\operatorname{dist}_D(i,v) \in \{1, \dots, r - 1\}$. Clearly every $E \in \mathcal{H}$ is a clique in the pair-moment graph since $(K + pp^\top)_{vw} = \Prob_\gamma(\{v,w\} \subseteq E) > 0$ for distinct $v, w \in E$. Conversely, any clique $C$ has vertices in strictly distinct layers (no shortest path visits two distinct vertices in the same layer). Ordering $C = \{v_1, \dots, v_s\}$ by increasing layer, splice a shortest path segment from $i$ to $v_1$, segments from $v_t$ to $v_{t+1}$ extracted from paths containing $\{v_t, v_{t+1}\}$ (which exist since $(K + pp^\top)_{v_t v_{t+1}} > 0$), and a suffix from $v_s$ to $j$. The segment lengths telescope to $\operatorname{dist}_D(i,j) = r$, so the spliced walk is a shortest (hence simple) path whose interior contains $C$. Therefore every clique is contained in some $E \in \mathcal{H}$, and since every $E \in \mathcal{H}$ has cardinality $r - 1$, the maximal cliques are precisely the sets in $\mathcal{H}$.
+
+\emph{Part~\textup{(2)}.}
+For each admissible $E \in \mathcal{H}$ of size $h = |E|$, let $Y_E$ be the number of injections $\phi : E \hookrightarrow \{1, \dots, b\}$ such that the $\phi(v)$-th draw equals $v$ for every $v \in E$, divided by $(b)_h \prod_{v \in E} \nu_v$. Then $\E[Y_E] = 1$. For two admissible sets $E, F$ of sizes $h, k$, two injections can agree on a subset $J \subseteq E \cap F$ of size $j = |J|$ (and disagree on all other coordinates) only if those $j$ slots take the labels in $J$. Summing over $J \subseteq E \cap F$ gives
+\[
+  \E[Y_E Y_F]
+  \;=\; \sum_{J \subseteq E \cap F} \frac{(b)_{h+k-j}}{(b)_h (b)_k} \prod_{v \in J} \nu_v^{-1}
+  \;\le\; \sum_{J \subseteq E \cap F} \frac{1}{(b)_j} \prod_{v \in J} \nu_v^{-1},
+\]
+because once $j$ slots are fixed, the remaining $k - j$ injections for $F \setminus J$ avoid the $h - j$ extra slots of $E \setminus J$, giving $(b - h)_{k-j} \le (b - j)_{k-j}$. Averaging over independent $E, F \sim \gamma$ and putting $Y = \sum_E \gamma_E Y_E$ yields $\E[Y^2] \le \mathcal{E}_b(\gamma)$. Since $Y$ vanishes when $\widehat{H}_r(i,j) = 0$, Cauchy--Schwarz gives $1 = (\E[Y])^2 \le P_b \E[Y^2] \le P_b \mathcal{E}_b(\gamma)$, proving the lower bound in \eqref{eq:survival-sandwich}.
+
+For the upper bound, fix a linear ordering of the admissible sets in $\mathcal{H}$; conditional on success, let $E^*$ be the first admissible set contained in $S$, and let $\gamma^*$ be its law. For every nonempty $J \subseteq V$,
+\[
+  P_b p_J^* \;=\; \Prob(J \subseteq E^* \text{ and success}) \;\le\; \Prob(J \subseteq S) \;\le\; (b)_{|J|}\prod_{v \in J}\nu_v
+\]
+by a union bound over injections of $J$ into $\{1, \dots, b\}$. Dividing by $(b)_{|J|}\prod_{v \in J}\nu_v$, multiplying by $p_J^*$, and summing over all $J$ (including $J = \varnothing$, which contributes $P_b$) gives
+\[
+  P_b \mathcal{E}_b(\gamma^*) \;\le\; \sum_{J} p_J^* \;=\; \E_{\gamma^*}\bigl[2^{|E|}\bigr] \;\le\; 2^d.
+\]
+Hence $P_b \le 2^d / \mathcal{E}_b(\gamma^*) \le 2^d / \min_\gamma \mathcal{E}_b(\gamma)$, completing \eqref{eq:survival-sandwich}.
+
+For \eqref{eq:gap-to-survival}, along any simple path in a cell $a = (i,j)$ the sum of the head reward $h_v$ equals $\mathbf{1}_{v \in E} + \mathbf{1}_{v = j}$, where the second term is constant on the cell. Thus $\sum_a z_a \Var_a(\mathbf{1}_{v \in E}) = C(h_v) \ge \lambda\operatorname{dist}_D(h_v, N)^2$. Summing over $v \in V$ yields
+\[
+  \sum_a z_a D_{*,a} \;=\; \bar l - \sum_{v \in V} C(h_v) \;\le\; \bar l - \lambda B_D.
+\]
+Within each cell $a$, for two independent interiors $E, E'$ with intersection size $I = |E \cap E'| \in \{0, \dots, d\}$, we have $\sum_{|J|=j} p_{J,a}^2 = \E\binom{I}{j} \le \frac{1}{d}\binom{d}{j}\E[I] = \frac{1}{d}\binom{d}{j} D_{*,a}$ for every $1 \le j \le d$ (since $\binom{r}{j}/r = \binom{r-1}{j-1}/j$ is nondecreasing for integer $r \ge 1$, and both sides vanish at $r = 0$). Because $\nu_v \ge \sigma$ on interior vertices, \eqref{eq:survival-sandwich} gives $\Prob(\widehat{H}_r(a) = 1) \ge (1 + T_b D_{*,a})^{-1}$. Averaging over $a$ and applying Jensen's inequality to the convex decreasing function $x \mapsto (1 + T_b x)^{-1}$ on $x \ge 0$ yields \eqref{eq:gap-to-survival}.
+
+\emph{Part~\textup{(3)}.}
+When $H_r, H_s$ are shrunk to $\widehat{H}_r, \widehat{H}_s$ containing $A$, the skew vector $a_i$ is unchanged while each $b_i$ increases by $\Delta b_i \ge 0$ with $\sum_i \Delta b_i = \delta$. By the triangle inequality, $|\sum_i |a_i + \phi \widehat{b}_i| - \sum_i |a_i + \phi b_i|| \le |\phi|\sum_i \Delta b_i = |\phi|\delta$. Hence $\widehat{D}_\phi - D_\phi$ lies between $(\psi(\phi) - |\phi|)\delta = (1 - |\phi|/2)^2 \delta$ and $(\psi(\phi) + |\phi|)\delta = (1 + |\phi|/2)^2 \delta$, proving \eqref{eq:parabolic-sandwich}.
+
+For \eqref{eq:huber-lip}, substituting $H_{w_i}(z) = \max_{|v|\le 1}(w_i v z - \frac{1}{2} w_i^2 v^2)$ and collecting terms rewrites
+\[
+  \Psi(T, X, w) \;=\; \sum_{i \in V} w_i F\bigl((Xw)_i, (X^\top w)_i, w_i\bigr),
+  \qquad
+  F(p, q, c) \;:=\; \min_{|v|\le 1}\Bigl[(1 - v)p + (1 + v)q + \frac{1 + v^2}{2}\,c\Bigr].
+\]
+For every $v \in [-1, 1]$, the coefficients $1 - v$ and $1 + v$ lie in $[0, 2]$. Therefore, for any $p' \le p$ and $q' \le q$, $0 \le F(p, q, c) - F(p', q', c) \le 2(p - p') + 2(q - q')$. Applying this with $p = (Xw)_i$, $p' = (X'w)_i$, $q = (X^\top w)_i$, $q' = (X'^\top w)_i$, multiplying by $w_i$, and summing over $i \in V$ gives
+\[
+  0 \;\le\; \Psi(T, X, w) - \Psi(T, X', w)
+  \;\le\; 2w^\top (X - X')w + 2w^\top (X - X')^\top w
+  \;=\; 4\sum_{i,j \in V} w_i w_j (X - X')_{ij}. \qedhere
+\]
+\end{proof}

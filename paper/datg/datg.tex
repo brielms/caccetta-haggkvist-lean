@@ -1,0 +1,174 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.08in,headsep=18pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns}
+\usepackage{hyperref}
+
+\definecolor{datgnavy}{RGB}{24,49,83}
+\definecolor{datgslate}{RGB}{88,108,132}
+\definecolor{datglight}{RGB}{234,240,247}
+\definecolor{datgaccent}{RGB}{140,45,45}
+\definecolor{datgteal}{RGB}{32,96,96}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=datgnavy,
+  citecolor=datgnavy,
+  urlcolor=datgnavy,
+  pdftitle={Directed arithmetic tensor geometry},
+  pdfauthor={Directed Arithmetic Tensor Geometry Research Project}
+}
+
+\setlength{\parskip}{0.25em}
+\setlength{\parindent}{1.5em}
+\allowdisplaybreaks[2]
+
+\setlist[enumerate]{label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=0.25em,topsep=0.35em}
+\setlist[itemize]{leftmargin=1.8em,itemsep=0.2em,topsep=0.3em}
+
+% Theorem environments mirroring ATG numbering conventions
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Custom part heading matching ATG compact monograph flow
+\makeatletter
+\newcommand{\datgpart}[2]{%
+  \clearpage
+  \refstepcounter{part}%
+  \addcontentsline{toc}{part}{\textbf{Part~\Roman{part}.}\hspace{0.5em}#2}%
+  \vspace*{0.6em}%
+  \begin{center}
+    {\normalfont\large\bfseries Part~\Roman{part}.\hspace{0.45em}#2}
+  \end{center}
+  \vspace{0.8em}%
+  \@afterindentfalse\@afterheading
+}
+\def\l@part#1#2{%
+  \ifnum \c@tocdepth >-2\relax
+    \addpenalty{-\@highpenalty}%
+    \addvspace{0.75em \@plus\p@}%
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      {\leavevmode\bfseries #1\hfil \hb@xt@\@pnumwidth{\hss #2}}\par
+      \nobreak
+      \global\@nobreaktrue
+    \endgroup
+  \fi
+}
+\def\l@section{\@tocline{1}{0pt}{1.5em}{2.2em}{}}
+\def\l@subsection{\@tocline{2}{0pt}{2.8em}{2.6em}{}}
+\makeatother
+
+% Unified mathematical macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\QFree}{\mathrm{QFree}}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\EQC}{\mathrm{EQC}}
+\newcommand{\MEQC}{\mathrm{M\text{-}EQC}}
+\newcommand{\PKER}{\mathrm{PKER}}
+\newcommand{\PE}{\mathrm{PE}}
+\newcommand{\PB}{\mathrm{PB}}
+\newcommand{\OAI}{\mathrm{OAI}}
+\newcommand{\BHall}{\mathcal{B}\text{-}\mathrm{HALL}}
+\newcommand{\BMHall}{\mathcal{B}^{(m)}\text{-}\mathrm{HALL}}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\MaxSum}{\mathrm{MaxSum}}
+\newcommand{\fas}{\mathrm{fas}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Skew}{\operatorname{Skew}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\lex}{\circ}
+\newcommand{\rev}{\mathrm{op}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\trtri}{\mathrm{tr}}
+\newcommand{\acyc}{\mathrm{acyc}}
+\newcommand{\comp}{\mathrm{comp}}
+\newcommand{\clip}[1]{(#1)_+}
+
+% Title and metadata
+\title[Directed arithmetic tensor geometry]{Directed arithmetic tensor geometry}
+\author{Directed Arithmetic Tensor Geometry Research Project}
+\date{December 24, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We develop \emph{directed arithmetic tensor geometry} (DATG), a unified theory of oriented graphs, asymmetric cones, walk-observation covariance, simplicial flag Hodge Laplacians, and recursive hosts extending the symmetric Euclidean framework of \emph{Arithmetic tensor geometry} (ATG) to settings where orientation ($A \circ A^\top = 0$) and forbidden short directed cycles of length at most $q$ break symmetry.
+
+We first show why direct transfers of ATG's symmetric tools fail at positive density: the centered $q$-cycle diagonal tensor carries relative Frobenius error of order $n^{(q-1)/2}$, and the asymmetric $\mathbb{Z}/3\mathbb{Z}$-phase Hermitian spectrahedron $\Lambda_{\pi/3}$ collapses to $1/2$ on every $3$-free bipartite Paley digraph $D_{2p}$ ($p \equiv 3 \pmod{4}$, $p \ge 7$). Replacing divisibility and phase symmetry with ordered cone inequalities, we establish an exact lexicographic block-substitution cocycle law, a minimal-support determinant sign theorem $(-1)^{h+1}\det K > 0$ via signed orthant-cone Laplace transforms, and a simultaneous outside-column Schur duality with an exact spectral-radius deletion test $\rho(HD) < 1$.
+
+We next build an all-$q$ theory of complementary-ball pencils $M^{(q,r)}(\lambda)$, proving a four-way equivalence among parabolic energy envelopes $\PE^{(q,r)}(\phi)$, two-level clipping, cut minimization, and tilted-energy cuts, together with a quadruple-coincidence critical boundary $\lambda_{\max}(q) = \frac{q-2}{2}\sqrt{q/(q-4)}$ ($q \ge 5$), finite simultaneous signed transport certificates, all-$k$ unweighted power-ball closures (including $2$- and $3$-regular digraphs and Abelian/non-Abelian Cayley graphs via Kneser's theorem), and sharp-window closures for growing-height-$(\lfloor q/2\rfloor + 1)$ acyclic digraphs.
+
+Turning to spectral and homological observables, we prove the exact walk-observation conditional-variance identity, a sharp $1/16$ alternating-cycle spectral constant, invertible finite-time orientation recovery, and a directed flag-complex simplicial Hodge split yielding an unconditional all-$n$ bound $4w^\top A w + \|w\|_2^2 \le 2/\sqrt{3}$ ($d_{\mathrm{avg}} \le n/(2\sqrt{3})$) for all weighted-Eulerian $4$-cycle-free oriented digraphs via tournament directed-triangle marking, closing all orders $n \le 7$ exactly. Finally, we introduce the maximal-biclique right adjoint $R$ and the recursive host tower $G_0 = C_{2q+1}^{1,2}$, $G_{k+1} = R(G_k)$, breaching the half-circle barrier to prove the exact optimum $\beta(G_k) = 2/(2q+1) < 1/q$ for every $k \le 2q - 1$ and $q \ge 3$, establishing a positive word-counting equivalence for the all-$q$ Caccetta--H\"aggkvist conjecture, extracting $\Omega(\log q)$ disjoint bands of nonreal modes, and proving an arbitrary-depth quantitative winding obstruction. The full Caccetta--H\"aggkvist conjecture remains open; we record its exact remaining thresholds and a partial machine-checked Lean~4.35 formalization in the appendices.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\input{sections/sec01_intro}
+
+\datgpart{I}{Asymmetric cone spectra, substitution cocycles, and minimal-support determinants}
+\input{sections/part1_cones_cocycles}
+
+\datgpart{II}{Complementary-ball pencils, parabolic energy cuts, and power-ball expansion}
+\input{sections/sec05_half_radius}
+\input{sections/sec06_complementary}
+\input{sections/sec07_power_ball}
+
+\datgpart{III}{Walk-observation covariance, simplicial Hodge theory, and analytic resolvents}
+\input{sections/sec08_covariance}
+\input{sections/sec09_hodge}
+\input{sections/sec10_resolvent}
+
+\datgpart{IV}{Universal recursive hosts, coherent walk orders, and arbitrary-depth winding}
+\input{sections/sec11_12_hosts}
+\input{sections/sec13_14_winding}
+
+\clearpage
+\appendix
+\input{sections/appendices}
+
+\clearpage
+\input{sections/references}
+
+\end{document}

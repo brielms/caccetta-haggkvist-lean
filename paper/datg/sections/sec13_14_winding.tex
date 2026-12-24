@@ -1,0 +1,496 @@
+\section{Positive word-counting equivalence and multiscale nonreal modes}\label{sec:words-modes}
+
+The host tower $\{G_k\}_{k \ge 0}$ constructed in Section~\ref{sec:hosts} reduces the all-$q$ Caccetta--H\"aggkvist conjecture to excluding a strict $1/q$-test on induced antichains of $G_k$. In this section we convert that existential vertex-law problem into a purely positive, finite word-counting inequality with no unknown vertex law and an explicit factor-$2$ separation margin, and we show that any hypothetical minimal support must carry $\Omega(\log q)$ disjoint bands of nonreal eigenvalues with mutually orthogonal walk observables.
+
+Throughout this section, let $q \ge 3$ be an integer, let $G_0 = C_{2q+1}^{1,2}$, and let $G_{k+1} = R(G_k)$ be the maximal-biclique recursive host tower of Section~\ref{sec:hosts}. For a binary adjacency matrix $A \in \{0,1\}^{h \times h}$ with out-degrees $d_i = \sum_{j=1}^h A_{ij}$, parameter $t > 0$, and integer $m \ge 0$, define the positive word-counting coefficient
+\begin{equation}\label{eq:zm-def}
+  Z_m(A, t) = [z_1^m \cdots z_h^m] \prod_{i=1}^h \frac{1}{d_i + t - \sum_{j=1}^h A_{ij} z_j}.
+\end{equation}
+Expanding each factor as a geometric series $(d_i + t)^{-1}\sum_{\ell \ge 0} \bigl((d_i+t)^{-1}\sum_j A_{ij} z_j\bigr)^\ell$, we see that $Z_m(A,t)$ sums over all $h$-tuples of (possibly empty) finite words $(w_1,\dots,w_h)$ such that every letter of $w_i$ lies in $O_i$ and each symbol $j \in \{1,\dots,h\}$ appears exactly $m$ times across the entire tuple, weighted positively by $\prod_{i=1}^h (d_i + t)^{-1 - |w_i|}$. In particular, $Z_m(A,t) \ge 0$ and the total word length is $hm$, with no constraint on individual row lengths.
+
+\begin{theorem}[Positive word-counting equivalence]\label{thm:word-counting}
+For every binary matrix $A \in \{0,1\}^{h \times h}$ with out-degrees $d_i$, every $t > 0$, and every integer $m \ge 0$,
+\begin{equation}\label{eq:zm-integral}
+  Z_m(A, t) = \int_{u \in \R_{\ge 0}^h} e^{-t\sum_{i=1}^h u_i}
+    \prod_{j=1}^h \frac{e^{-(A^\top u)_j} (A^\top u)_j^m}{m!}\,du.
+\end{equation}
+Fix an integer $q \ge 3$. Then the following three statements are equivalent:
+\begin{enumerate}
+  \item The all-$q$ Caccetta--H\"aggkvist conjecture $\CH(q)$ holds: every nonempty finite $q$-free oriented digraph on $n$ vertices has a vertex of out-degree strictly less than $n/q$.
+  \item For every depth $k \ge 0$, every nonempty induced antichain $A$ of $G_k$ (taking arbitrary nonempty induced subsets at $k=0$), every $t > 0$, and every integer $m \ge 0$,
+  \begin{equation}\label{eq:word-bound}
+    |\det A|\, Z_m(A, t)\, (1 + t)^{q(m+1)} \le 1.
+  \end{equation}
+  \item For every integer $N \ge q + 1$, putting $k = 2(N+3)q$, $K_0 = 2N + 1$, $t = 1/K_0$, and $m = 64 K_0^3 \lceil \log_2 K_0\rceil$, every strongly connected induced antichain $A$ of $G_k$ of order $h \le N$ satisfying $(-1)^{h+1}\det A > 0$ obeys
+  \[
+    Z_m(A, t)\,(1 + t)^{q(m+1)} \le 1.
+  \]
+\end{enumerate}
+More quantitatively, if a literal counterexample to $\CH(q)$ exists on $n$ vertices, then setting $N = n(q+1)$ and taking $(k, K_0, t, m)$ as in \textup{(3)} yields a strongly connected induced antichain $A$ of order $h \le N$ in $G_k$ with $(-1)^{h+1}\det A > 0$ and
+\begin{equation}\label{eq:word-violation}
+  Z_m(A, t)\,(1 + t)^{q(m+1)} > 2
+\end{equation}
+(hence $|\det A|\,Z_m(A, t)\,(1 + t)^{q(m+1)} > 2$ since $\det A \in \Z \setminus \{0\}$). Moreover, unconditionally at every depth $0 \le k \le 2q - 1$, every nonempty induced adjacency matrix $A$ of $G_k$ (without restricting to antichains) satisfies the sharpened bound
+\begin{equation}\label{eq:word-sharpened}
+  |\det A|\, Z_m(A, t) \le \bigl[(1 + t)^q(1 + t/2)\bigr]^{-(m+1)}
+\end{equation}
+for all $t > 0$ and all integers $m \ge 0$.
+\end{theorem}
+
+\begin{proof}
+We establish the integral representation, the upper bound, the quantitative lower bound, and the sharpened estimate through depth $2q-1$.
+
+\emph{Integral identity.}
+For $|z_j| \le 1$ and $t > 0$, we have $\operatorname{Re}\bigl(d_i + t - \sum_j A_{ij} z_j\bigr) \ge t > 0$ for every $i$, so the Laplace representation gives
+\[
+  \prod_{i=1}^h \frac{1}{d_i + t - \sum_{j=1}^h A_{ij} z_j}
+  = \int_{u \in \R_{\ge 0}^h} e^{-t\sum_{i=1}^h u_i}
+    \prod_{i=1}^h e^{-d_i u_i} \exp\!\Bigl(u_i \sum_{j=1}^h A_{ij} z_j\Bigr)\,du.
+\]
+Using $\sum_{i=1}^h d_i u_i = \sum_{j=1}^h (A^\top u)_j$ and $\sum_{i=1}^h u_i \sum_{j=1}^h A_{ij} z_j = \sum_{j=1}^h (A^\top u)_j z_j$, we rewrite the integrand as
+\[
+  e^{-t\sum_{i=1}^h u_i} \prod_{j=1}^h e^{-(A^\top u)_j} \sum_{\alpha_j=0}^\infty \frac{(A^\top u)_j^{\alpha_j}}{\alpha_j!}\,z_j^{\alpha_j}.
+\]
+Because the integral of the absolute value of every coefficient is bounded by the value at $z_1 = \cdots = z_h = 1$, which equals $\prod_i t^{-1} < \infty$, Fubini's theorem permits exchanging summation and integration. Extracting the coefficient of $z_1^m \cdots z_h^m$ yields~\eqref{eq:zm-integral}.
+
+\emph{Upper bound.}
+Suppose $G$ is a finite digraph whose reversal $G^\rev$ admits no strict supported test at threshold $b > 0$ (i.e., no probability law $r \in \Delta_{V(G)}$ with $(A_G^\top r)_j > b$ on $\supp r$). Let $A$ be the adjacency matrix of any nonempty induced subdigraph of $G$. If $\det A = 0$, then $|\det A|\,Z_m(A,t) = 0$ and the desired upper bound is trivial.
+
+Assume therefore that $A$ is nonsingular. Then every column of $A$ is nonzero, and the compact convex hull $\mathcal{K} \subseteq \R^h$ of the columns $\{A_{:j}\}_{j=1}^h$ must intersect the box $Q_b = \{v \in \R^h : v_i \le b \text{ for all } i\}$. Otherwise, take a closest pair $(c, d) \in \mathcal{K} \times Q_b$ in the Euclidean norm (which exists by compactness of $\mathcal{K}$ and because for fixed $c$, the closest point in $Q_b$ is obtained by coordinatewise clipping $d_i = \min(c_i, b)$). Then $r = c - d \in \R_{\ge 0}^h$ is nonzero. Differentiating $\|(1-\varepsilon)c + \varepsilon A_{:j} - d\|_2^2$ at $\varepsilon = 0^+$ yields $r^\top A_{:j} \ge r^\top c$ for every $j$, while
+\[
+  r^\top c - r^\top d = \|c - d\|_2^2 > 0
+  \qquad\text{and}\qquad
+  r^\top d = \sum_{i : r_i > 0} r_i b = b \sum_{i=1}^h r_i.
+\]
+Hence $(A^\top r)_j > b \sum_i r_i$ for every $j$; normalizing $r$ gives a strict supported test on $G^\rev$ at threshold $b$, a contradiction.
+
+Thus there exists a convex combination $v = A y' \in \mathcal{K} \cap Q_b$ with $y' \in \Delta_h$. Setting $y = y'/b \in \R_{\ge 0}^h$ gives $A y \le \one$ and $\sum_{j=1}^h y_j = 1/b$. Moreover, since $A$ is binary with no zero column, for every $j$ there exists $i$ with $A_{ij} = 1$, whence $y_j \le (Ay)_i \le 1$. Performing the linear change of variables $v = A^\top u$ in~\eqref{eq:zm-integral} gives $du = |\det A|^{-1}\,dv$ and $y^\top v = (Ay)^\top u \le \one^\top u = \sum_i u_i$. Enlarging the image cone $A^\top(\R_{\ge 0}^h)$ to the full positive orthant $\R_{\ge 0}^h$ yields
+\begin{align}
+  |\det A|\,Z_m(A, t)
+  &\le \int_{v \in \R_{\ge 0}^h} e^{-t y^\top v} \prod_{j=1}^h \frac{e^{-v_j} v_j^m}{m!}\,dv \nonumber\\
+  &= \prod_{j=1}^h \int_0^\infty \frac{v_j^m}{m!} e^{-(1+t y_j) v_j}\,dv_j
+   = \prod_{j=1}^h (1 + t y_j)^{-(m+1)}. \label{eq:zm-prod-upper}
+\end{align}
+Since $u \mapsto \log(1 + t u)$ is strictly concave on $[0, 1]$, replacing any two fractional coordinates $(y_a, y_b) \in (0,1)^2$ by $(y_a - \varepsilon, y_b + \varepsilon)$ (pushed until one hits $0$ or $1$) strictly decreases $\sum_j \log(1 + t y_j)$ while preserving $\sum_j y_j = 1/b$. Iterating finitely many times shows that:
+\begin{itemize}
+  \item If $b = 1/q$ (so $\sum_j y_j = q$), the minimum of $\prod_j (1 + t y_j)$ is attained when $q$ coordinates equal $1$ and all others equal $0$, giving $\prod_j (1 + t y_j)^{-(m+1)} \le (1 + t)^{-q(m+1)}$.
+  \item If $b = 2/(2q+1)$ (so $\sum_j y_j = q + 1/2$), the minimum is attained when $q$ coordinates equal $1$, one equals $1/2$, and all others equal $0$, giving $\prod_j (1 + t y_j)^{-(m+1)} \le \bigl[(1+t)^q(1+t/2)\bigr]^{-(m+1)}$.
+\end{itemize}
+When $\CH(q)$ holds, every $q$-free digraph (in particular $G_k^\rev$ for all $k \ge 0$, since $G_0$ is self-dual under reflection and $R$ commutes with reversal by swapping the sides of maximal pairs) admits no strict test at $b = 1/q$. This proves $\textup{(1)} \Rightarrow \textup{(2)}$.
+
+\emph{Sharpened bound through depth $2q-1$.}
+For $0 \le k \le 2q-1$, Theorem~\ref{thm:host-2q-minus-1} states that $G_k$ has no strict test at $b = 2/(2q+1)$. By reflection symmetry of $G_0$ and reversal-equivariance of $R$, $G_k^\rev$ is isomorphic to $G_k$ and therefore also admits no strict test at $b = 2/(2q+1)$. Applying~\eqref{eq:zm-prod-upper} with $b = 2/(2q+1)$ immediately yields~\eqref{eq:word-sharpened}.
+
+\emph{Lower bound and explicit factor-$2$ margin.}
+Suppose $D$ is a literal counterexample to $\CH(q)$ of order $n$ (so $D \in \QFree(q)$ and $q d_D^+(v) \ge n$ for all $v$, whence $n \ge q+1$). Construct its strictification $F$ of order $N = n(q+1)$ by replacing each vertex of $D$ with a directed $(q+1)$-cycle and each arc of $D$ with a complete directed join. Any directed cycle in $F$ of length at most $q$ must use at least one join arc (as each block is a $(q+1)$-cycle); contracting each block to a single vertex produces a nonempty closed directed walk of length at most $q$ in $D$, whose shortest positive closed subwalk is a short directed cycle, contradicting $D \in \QFree(q)$. Thus $F \in \QFree(q)$, and every vertex of $F$ has out-degree $(q+1)d_D^+(v) + 1 \ge N/q + 1$, giving uniform out-mass at least $1/q + 1/N$.
+
+By the explicit window bound of Section~\ref{sec:hosts}, $F$ admits a homomorphism into $G_k$ for $k = 2(N+3)q$. Pushing forward the uniform law preserves minimum out-mass at least $1/q + 1/N$. Set
+\[
+  b = \frac{1 + 1/(2N)}{q} < \frac{1}{q} + \frac{1}{N},
+  \qquad K_0 = 2N + 1,
+  \qquad t = \frac{1}{K_0},
+  \qquad m = 64 K_0^3 \lceil \log_2 K_0 \rceil.
+\]
+Restrict to a minimum-order induced subdigraph of $G_k$ passing the strict test at threshold $b$. By Theorem~\ref{thm:det-sign} (applied to the zero-diagonal kernel $A - bJ$) and Section~\ref{sec:hosts}, this support is a strongly connected induced antichain of order $h \le N$ satisfying $(-1)^{h+1}\det A > 0$ and admitting a positive vector $p = A^{-\top}\one > 0$ with
+\[
+  s = \sum_{i=1}^h p_i < \frac{1}{b} = \frac{2Nq}{2N+1} = q(1 - t).
+\]
+In the integral~\eqref{eq:zm-integral}, restrict the domain of integration to the axis-aligned box
+\[
+  \mathcal{B} = \prod_{i=1}^h \bigl[m p_i,\, m p_i + 1/h\bigr] \subseteq \R_{\ge 0}^h,
+\]
+which has Lebesgue volume $h^{-h}$. For every $u \in \mathcal{B}$, we have $\sum_{i=1}^h u_i \le m s + 1$, and because $A$ is binary of order $h$ with $A^\top p = \one$, every coordinate $v_j = (A^\top u)_j$ satisfies $m \le v_j \le m + 1$. On $[m, m+1]$ with $m \ge 1$, the function $v \mapsto e^{-v} v^m$ is decreasing (its derivative is $e^{-v} v^{m-1}(m-v) \le 0$), so
+\[
+  \frac{e^{-v_j} v_j^m}{m!} \ge \frac{e^{-(m+1)} (m+1)^m}{m!} > \frac{e^{-(m+1)} m^m}{m!}.
+\]
+From $\log m! = \sum_{r=2}^m \log r \le \int_1^m \log x\,dx + \log m = (m+1)\log m - m + 1$, we obtain $m! \le e\, m^{m+1} e^{-m}$ (valid for all $m \ge 1$), and hence $e^{-v_j} v_j^m / m! \ge e^{-2}/m > 1/(9m)$ since $e < 3$. Therefore
+\[
+  Z_m(A, t) \ge (9hm)^{-h} e^{-t(ms + 1)}.
+\]
+Using $\log(1+t) \ge t - t^2/2$ (valid for all $t \ge 0$, as its derivative is $t^2/(1+t) \ge 0$) together with $q - s > qt$ and $0 < t < 1$, we deduce
+\begin{align*}
+  \log\bigl(Z_m(A, t)\,(1+t)^{q(m+1)}\bigr)
+  &\ge q(m+1)\bigl(t - t^2/2\bigr) - t(ms + 1) - h\log(9hm) \\
+  &= tm(q - s) - \tfrac{1}{2}mqt^2 + qt(1 - t/2) - t - h\log(9hm) \\
+  &\ge \tfrac{1}{2}mqt^2 - h\log(9hm) - t.
+\end{align*}
+Write $\ell = \lceil \log_2 K_0 \rceil$. Since $N \ge q+1 \ge 4$, we have $K_0 \ge 9$ and $\ell \ge 4$. The first term equals $\frac{1}{2}(64 K_0^3 \ell) q K_0^{-2} = 32 q K_0 \ell$. For the remaining terms, note that $h \le N < K_0$, $576 \le 2^{10}$, $K_0 \le 2^\ell$, and $\ell \le 2^\ell$, so
+\[
+  9hm \le 9 K_0 \cdot 64 K_0^3 \ell = 576 K_0^4 \ell \le 2^{10 + 5\ell}.
+\]
+Thus $\log(9hm) \le (10 + 5\ell)\log 2 \le 15\ell$ (since $10 + 5\ell \le 15\ell$ for $\ell \ge 1$ and $\log 2 < 1$), whence $h\log(9hm) + t \le 15 K_0 \ell + 1 \le 16 K_0 \ell$. Consequently,
+\[
+  \log\bigl(Z_m(A, t)\,(1+t)^{q(m+1)}\bigr)
+  \ge (32q - 16) K_0 \ell \ge 80 K_0 \ell > 1 > \log 2.
+\]
+Exponentiating gives~\eqref{eq:word-violation}, proving $\textup{(3)} \Rightarrow \textup{(1)}$.
+
+\emph{Equivalences.}
+Since $\textup{(2)} \Rightarrow \textup{(3)}$ holds because $|\det A| \ge 1$ for every integer matrix with $\det A \ne 0$, the cycle $\textup{(1)} \Rightarrow \textup{(2)} \Rightarrow \textup{(3)} \Rightarrow \textup{(1)}$ is complete.
+\end{proof}
+
+\begin{proposition}[Cone-probability identity and small-$t$ growth rate]\label{prop:cone-prob}
+Let $A \in \{0,1\}^{h \times h}$ be invertible with $Ax = \one$ and $x > 0$. Then for every $t > 0$ and integer $m \ge 0$,
+\begin{equation}\label{eq:cone-prob}
+  |\det A|\,Z_m(A, t)
+  = \prod_{j=1}^h (1 + t x_j)^{-(m+1)}\,\Prob\bigl(A^{-\top} V \ge 0\bigr),
+\end{equation}
+where $V_1,\dots,V_h$ are independent random variables with densities $(1+tx_j)^{m+1} v^m e^{-(1+tx_j)v}/m!$ on $v \ge 0$. If in addition $p = A^{-\top}\one > 0$, then for every sufficiently small fixed $t > 0$,
+\begin{equation}\label{eq:small-t-rate}
+  \lim_{m\to\infty} \frac{-\log\bigl(|\det A|\,Z_m(A,t)\bigr)}{m+1}
+  = \sum_{j=1}^h \log(1 + t x_j),
+\end{equation}
+whose right derivative at $t = 0$ is $s = \sum_{j=1}^h x_j$.
+\end{proposition}
+
+\begin{proof}
+Since $Ax = \one$, the linear substitution $v = A^\top u$ satisfies $x^\top v = (Ax)^\top u = \sum_{i=1}^h u_i$ identically. Thus the inequality in~\eqref{eq:zm-prod-upper} becomes the exact identity
+\[
+  |\det A|\,Z_m(A, t)
+  = \int_{v \in \R^h : A^{-\top} v \ge 0} e^{-t x^\top v} \prod_{j=1}^h \frac{e^{-v_j} v_j^m}{m!}\,dv,
+\]
+which rearranges to~\eqref{eq:cone-prob} upon normalizing each Gamma density.
+
+Now suppose $p = A^{-\top}\one > 0$. Integration by parts gives
+\[
+  \E\!\left[\frac{V_j}{m+1}\right] = \frac{1}{1 + t x_j},
+  \qquad
+  \Var\!\left(\frac{V_j}{m+1}\right) = \frac{1}{(m+1)(1 + t x_j)^2}.
+\]
+Let $\mu(t)$ be the vector with entries $(1+tx_j)^{-1}$. Since $A^{-\top}\mu(0) = A^{-\top}\one = p > 0$, continuity ensures that for all sufficiently small fixed $t > 0$, every coordinate of $A^{-\top}\mu(t)$ is strictly positive. By Chebyshev's inequality and a union bound over the finitely many coordinates, $\Prob(A^{-\top} V \ge 0) = \Prob\bigl(A^{-\top}(V/(m+1)) \ge 0\bigr) \to 1$ as $m \to \infty$. Taking logarithms in~\eqref{eq:cone-prob} and dividing by $m+1$ gives~\eqref{eq:small-t-rate}. Differentiating at $t = 0$ yields $\sum_j x_j = s$.
+\end{proof}
+
+Proposition~\ref{prop:cone-prob} pinpoints why any proof of~\eqref{eq:word-bound} must exploit the combinatorial incidences before passing to the cone $A^{-\top}V \ge 0$: on a minimal support with $s < q$, exponential decay of $\Prob(A^{-\top}V \ge 0)$ fails completely at every small fixed $t > 0$.
+
+\subsection{Multiscale nonreal modes and orthogonal walk observables}\label{subsec:nonreal-modes}
+
+We now show that the same minimal-support matrices forced by Theorem~\ref{thm:det-sign} necessarily possess many nonreal eigenvalues clustered in disjoint multiscale bands near $1$, together with mutually orthogonal stationary walk observables. We first sharpen the Fej\'er-type unit-disk estimate \cite{Fejer1915}.
+
+\begin{lemma}[Sharpened Fej\'er kernel inequality]\label{lem:fejer-sharpened}
+For any integer $r \ge 1$ and $z \in \C$, define
+\[
+  T_r(z) = \frac{1}{r}\sum_{j=0}^{r-1} z^j,
+  \qquad \mu(z) = z T_r(z),
+  \qquad H_r(z) = \sum_{j=2}^{r-1} \Bigl(1 - \frac{j}{r}\Bigr) z^j.
+\]
+Then for every $z \in \C$ with $|z| \le 1$,
+\begin{equation}\label{eq:fejer-sharp}
+  r|\mu(z)|^2 \le 3|z|^2 + 2\operatorname{Re} H_r(z).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By continuity it suffices to prove~\eqref{eq:fejer-sharp} for $|z| = \rho < 1$. First, for any $w \in \C$ with $|w| = \rho < 1$, writing $\xi = \operatorname{Re} w$, $|1-w|^2 = 1 - 2\xi + \rho^2$, and $\operatorname{Re}\bigl(w^2(1-\bar{w})\bigr) = 2\xi^2 - \rho^2\xi - \rho^2$, direct expansion gives the exact identity
+\[
+  \biggl(\rho^2(1 - \operatorname{Re} w) + (1 - \rho^2)\operatorname{Re}\frac{w^2}{1-w}\biggr)|1 - w|^2
+  = 2(\operatorname{Re} w - \rho^2)^2 \ge 0.
+\]
+Divide by $|1-w|^2$, substitute $w = z e^{i\theta}$, and integrate against the nonnegative Fej\'er probability kernel $r|T_r(e^{i\theta})|^2\,\frac{d\theta}{2\pi} = \sum_{|j| < r}(1 - |j|/r) e^{ij\theta}\,\frac{d\theta}{2\pi}$. Since $\int_0^{2\pi} e^{ij\theta}\,r|T_r(e^{i\theta})|^2\,\frac{d\theta}{2\pi} = (1 - |j|/r)_+$ and $w^2/(1-w) = \sum_{j=2}^\infty z^j e^{ij\theta}$ converges absolutely, we obtain
+\begin{equation}\label{eq:hr-lower}
+  (1 - \rho^2)\operatorname{Re} H_r(z) \ge -\rho^2\Bigl(1 - \Bigl(1 - \frac{1}{r}\Bigr)\operatorname{Re} z\Bigr).
+\end{equation}
+Second, expanding both sides shows the exact Abel-summation identity
+\[
+  1 + 2\Bigl(1 - \frac{1}{r}\Bigr)\operatorname{Re} z + 2\operatorname{Re} H_r(z) - r|T_r(z)|^2
+  = \frac{1 - \rho^2}{r}\sum_{m=1}^{r-1} \Bigl|\sum_{a=0}^{m-1} z^a\Bigr|^2 \ge 0.
+\]
+Indeed, in the right-hand sum the coefficient of $\rho^{2s}$ in the diagonal term is $(1-\rho^2)(r-1-s)/r$, telescoping to $1 - \frac{1}{r}\sum_{s=0}^{r-1}\rho^{2s}$, while the coefficient of $\frac{2}{r}\operatorname{Re}(z^j)$ ($1 \le j \le r-1$) telescopes to $(r-j) - \sum_{s=0}^{r-1-j}\rho^{2s}$, matching the left-hand side term by term. Multiplying $r|T_r(z)|^2 \le 1 + 2(1-1/r)\operatorname{Re} z + 2\operatorname{Re} H_r(z)$ by $\rho^2$ and applying~\eqref{eq:hr-lower} gives
+\begin{align*}
+  r|\mu(z)|^2
+  &\le \rho^2 + 2\rho^2\Bigl(1 - \frac{1}{r}\Bigr)\operatorname{Re} z + 2\operatorname{Re} H_r(z) - 2(1-\rho^2)\operatorname{Re} H_r(z) \\
+  &\le 3\rho^2 + 2\operatorname{Re} H_r(z),
+\end{align*}
+completing the proof.
+\end{proof}
+
+\begin{theorem}[Multiscale nonreal modes and orthogonal walk observables]\label{thm:nonreal-modes}
+Let $D$ be a strongly connected $q$-free oriented digraph with adjacency matrix $A$, and assume there exists $x > 0$ with $Ax = \one$ and $s = \sum_i x_i \le q$. Set $P = A\diag(x)$, and let $\pi > 0$ be its stationary probability law. For every integer $r \ge 1$ with $8r \le q$, put $n = \lfloor q/(8r) \rfloor$. Then:
+\begin{enumerate}
+  \item Counting algebraic multiplicity, strictly more than $(n+7)/18$ eigenvalues $\lambda$ of $P$ satisfy
+  \begin{equation}\label{eq:nonreal-band}
+    |\operatorname{Im}\lambda| > \frac{1}{72(r+1)}
+    \qquad\text{and}\qquad
+    |1 - \lambda| < \frac{5}{r}.
+  \end{equation}
+  \item There exist strictly more than $(n+7)/36$ mean-zero, unit-norm, mutually orthogonal functions $f$ in $L^2(\pi)$ (obtained from a $\pi$-orthonormal Schur triangularization of $P$, even when $P$ has Jordan blocks) such that for a stationary Markov walk $(X_t)_{t \ge 0}$ with kernel $P$,
+  \[
+    \E_\pi\bigl[|f(X_j) - f(X_0)|^2\bigr] < \frac{10j}{r},
+    \qquad
+    \E_\pi\bigl[|f(X_j) - \lambda^j f(X_0)|^2\bigr] = 1 - |\lambda|^{2j}
+  \]
+  for all $j \ge 1$, and $\operatorname{Im}\E_\pi\bigl[\overline{f(X_0)}\,f(X_T)\bigr] > 1/36$ where $T$ is an independent sum of four uniform draws from $\{1,\dots,r\}$.
+  \item Along the geometric scales $r = 1, 1024, 1024^2, \dots \le q/8$, the bands~\eqref{eq:nonreal-band} are pairwise disjoint; in particular, $P$ has $\Omega(\log q)$ distinct nonreal conjugate pairs of eigenvalues.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A positive stationary law $\pi$ exists by taking a convergent subsequence of Ces\`aro averages of iterates of any starting law: its one-step defect vanishes in the limit, and its support is closed under $P$, hence full by strong connectivity \cite{Perron1907}. Because $P$ is row-stochastic, $1$ is an eigenvalue and all eigenvalues satisfy $|\lambda| \le 1$.
+
+\emph{Hilbert--Schmidt and trace bounds.}
+In the stationary inner product $\langle f, g\rangle_\pi = \sum_i \pi_i \bar{f}_i g_i$, the squared Hilbert--Schmidt norm of $P$ is
+\[
+  \|P\|_{\HS(\pi)}^2
+  = \sum_{i,j} \frac{\pi_i P_{ij}^2}{\pi_j}
+  = \sum_j \frac{x_j}{\pi_j} \sum_i \pi_i P_{ij}
+  = \sum_j x_j = s \le q < 8r(n+1),
+\]
+using $P_{ij} = A_{ij} x_j$ with $A_{ij}^2 = A_{ij}$ and $\sum_i \pi_i P_{ij} = \pi_j$. By $\pi$-orthonormal upper triangularization (Schur's theorem), $\sum_\lambda |\lambda|^2 \le \|P\|_{\HS(\pi)}^2 < 8r(n+1)$, where sums run over eigenvalues counted with algebraic multiplicity. Because $D$ is $q$-free, $\sum_\lambda \lambda^j = \tr(P^j) = 0$ for all $1 \le j \le q$. In particular, since $r \le q/8 < q$, we have $\sum_\lambda \operatorname{Re} H_r(\lambda) = 0$. Summing Lemma~\ref{lem:fejer-sharpened} over all eigenvalues yields
+\begin{equation}\label{eq:mu-l2-sum}
+  \sum_\lambda |\mu(\lambda)|^2 \le \frac{3s}{r} < 24(n+1).
+\end{equation}
+
+\emph{Formal-logarithm Perron deletion.}
+Write $\mu_\lambda = \mu(\lambda)$ and $\nu_\lambda = \mu_\lambda^8$. For every $1 \le d \le n$, the polynomial $\nu(z)^d = z^{8d} T_r(z)^{8d}$ contains only monomials of degree in $[8d, 8dr] \subseteq [1, 8rn] \subseteq [1, q]$, so $\sum_\lambda \nu_\lambda^d = 0$. Taking the formal logarithm gives $\log \prod_\lambda (1 - z\nu_\lambda) = -\sum_{d \ge 1} \frac{z^d}{d}\sum_\lambda \nu_\lambda^d \equiv 0 \pmod{z^{n+1}}$, and hence $\prod_\lambda (1 - z\nu_\lambda) \equiv 1 \pmod{z^{n+1}}$. Removing a single Perron factor $(1 - z)$ (corresponding to an eigenvalue $\lambda_0 = 1$, for which $\nu_{\lambda_0} = 1$) leaves
+\[
+  \prod_{\lambda \ne \lambda_0} (1 - z\nu_\lambda) \equiv (1 - z)^{-1} \equiv 1 + z + \cdots + z^n \pmod{z^{n+1}}.
+\]
+Comparing the degree-$n$ coefficients and bounding the $n$-th elementary symmetric polynomial by the multinomial expansion gives
+\[
+  1 = \Bigl|e_n\bigl(\{\nu_\lambda : \lambda \ne \lambda_0\}\bigr)\Bigr|
+    \le \frac{1}{n!}\Bigl(\sum_{\lambda \ne \lambda_0} |\nu_\lambda|\Bigr)^n.
+\]
+Using $\log n! = \sum_{j=2}^n \log j \ge \int_1^n \log u\,du = n\log n - n + 1 > n\log(n/e)$ and $e < 3$, we have $(n!)^{1/n} > n/3$ (valid also for $n=1$). Therefore $\sum_\lambda |\mu_\lambda|^8 = 1 + \sum_{\lambda\ne\lambda_0}|\nu_\lambda| > 1 + n/3$.
+
+\emph{Mode count and spectral band.}
+Set $I_\lambda = |\operatorname{Im}(\mu_\lambda^4)|$. Since $\sum_\lambda \mu_\lambda^8 = 0$, taking real parts gives $\sum_\lambda (\operatorname{Re}\mu_\lambda^4)^2 = \sum_\lambda (\operatorname{Im}\mu_\lambda^4)^2$, so $\sum_\lambda I_\lambda^2 = \frac{1}{2}\sum_\lambda |\mu_\lambda|^8 > \frac{1}{2} + \frac{n}{6}$. For every eigenvalue with $I_\lambda \le 1/36$, using $I_\lambda \le |\mu_\lambda|^4$ we write $I_\lambda^2 = I_\lambda^{3/2} I_\lambda^{1/2} \le (1/36)^{3/2}|\mu_\lambda|^2 = |\mu_\lambda|^2/216$. By~\eqref{eq:mu-l2-sum}, these terms contribute strictly less than $\frac{24(n+1)}{216} = \frac{n+1}{9}$. Since $|\mu_\lambda| \le 1$ implies $I_\lambda \le 1$, the number of eigenvalues with $I_\lambda > 1/36$ is strictly greater than
+\[
+  \frac{1}{2} + \frac{n}{6} - \frac{n+1}{9} = \frac{n+7}{18}.
+\]
+For each such eigenvalue, $|\mu_\lambda|^4 \ge I_\lambda > 1/36$ implies $|\mu_\lambda| > 1/\sqrt{6}$. From $|1 - \lambda|\,|\mu_\lambda| = |\lambda|\,|1 - \lambda^r|/r \le 2/r$ we obtain $|1 - \lambda| < 2\sqrt{6}/r < 5/r$. Furthermore, for $|z| \le 1$ and $j \ge 1$,
+\[
+  |\operatorname{Im}(z^j)| = \frac{1}{2}|z - \bar{z}|\,\Bigl|\sum_{a=0}^{j-1} z^a \bar{z}^{j-1-a}\Bigr| \le j|\operatorname{Im} z|.
+\]
+Writing $\mu(z)^4 = \sum_j c_j z^j$ with $c_j \ge 0$, $\sum_j c_j = 1$, and mean exponent $\sum_j j c_j = 4 \cdot \frac{r+1}{2} = 2(r+1)$, we obtain $\frac{1}{36} < I_\lambda \le 2(r+1)|\operatorname{Im}\lambda|$, hence $|\operatorname{Im}\lambda| > \frac{1}{72(r+1)}$. This proves~\textup{(1)}.
+
+\emph{Orthogonal observables and disjoint bands.}
+Because $P$ is real, eigenvalues with $\operatorname{Im}(\mu^4) > 1/36$ and those with $\operatorname{Im}(\mu^4) < -1/36$ pair by complex conjugation, yielding strictly more than $(n+7)/36$ eigenvalues (with multiplicity) satisfying $\operatorname{Im}(\mu^4) > 1/36$. Choose a $\pi$-orthonormal Schur upper-triangular basis of $\C^V$ starting with the constant function $\one$ (for $\lambda_0 = 1$), followed by those eigenvalues with $\operatorname{Im}(\mu^4) > 1/36$. Even in the presence of Jordan blocks, upper triangularity guarantees $\langle f, P^j f\rangle_\pi = \lambda^j$ for every basis vector $f$ and every $j \ge 0$. Expanding in $L^2(\pi)$ gives
+\[
+  \E_\pi\bigl[|f(X_j) - f(X_0)|^2\bigr]
+  = 2 - 2\operatorname{Re}\lambda^j \le 2|1 - \lambda^j| \le 2j|1 - \lambda| < \frac{10j}{r},
+\]
+\[
+  \E_\pi\bigl[|f(X_j) - \lambda^j f(X_0)|^2\bigr]
+  = 1 + |\lambda|^{2j} - 2\operatorname{Re}(\lambda^j \overline{\lambda^j}) = 1 - |\lambda|^{2j},
+\]
+and $\operatorname{Im}\E_\pi[\overline{f(X_0)} f(X_T)] = \operatorname{Im}\E[\lambda^T] = \operatorname{Im}(\mu(\lambda)^4) > 1/36$, proving~\textup{(2)}. Finally, for any $r \ge 1$ we have $360(r+1) < 1024r$, so $\frac{5}{1024r} < \frac{1}{72(r+1)}$. Since $|\operatorname{Im}\lambda| \le |1 - \lambda|$, a mode in band $1024r$ lies strictly below the imaginary-part floor of band $r$. Thus the bands along $r = 1, 1024, 1024^2, \dots \le q/8$ are pairwise disjoint, proving~\textup{(3)}.
+\end{proof}
+
+\begin{remark}\label{rem:single-mode}
+At the single top scale $r = \lfloor(q-2)/4\rfloor + 1$, the nonnegative polynomial $z^2 T_r(z)^4$ (of degrees in $[2, q]$) together with the weaker estimate $r|\mu(z)|^2 \le 8|z|^2 + 2\operatorname{Re} H_r(z)$ isolates a single nonreal eigenvalue satisfying $|\arg\lambda| > \pi/(2q)$ and $|1 - \lambda| \le \frac{2}{r}\sqrt{8s/r}$; this single-mode version is already machine-checked in Lean~4 (Appendix~\ref{app:lean}).
+\end{remark}
+
+\section{Common-parent energy transfer and arbitrary-depth quantitative winding}\label{sec:winding}
+
+To pass from a positive level $R(G)$ of the host tower to its parent $G$, one must reconcile the child observables with the parent's adjacency. We prove two structural laws that apply beyond the half-circle barrier $k \le 2q - 1$: an exact energy-transfer identity using a single parent mass $c_v$ in both orientations simultaneously, and an arbitrary-depth quantitative winding obstruction holding with no proper-mask assumption.
+
+\begin{proposition}[Common-parent energy transfer]\label{prop:common-parent}
+At a positive level $R(G)$ of the host tower, let $A$ be the induced adjacency matrix of a minimal support with maximal pairs $(T_i, U_i)$ satisfying $Ax = A^\top p = \one$, $x, p > 0$, and $\one^\top x = \one^\top p = s$. Choose any arc witness $v(i,j) \in U_i \cap T_j$ for each arc $i \to j$, and for every used parent vertex $v$ define
+\[
+  d_{jv} = \sum_{i : v(i,j)=v} p_i,
+  \qquad
+  r_{iv} = \sum_{j : v(i,j)=v} x_j,
+  \qquad
+  c_v = \sum_j x_j d_{jv} = \sum_i p_i r_{iv}.
+\]
+Then:
+\begin{enumerate}
+  \item For each $j$ and $i$, $d_{j,\cdot}$ and $r_{i,\cdot}$ are probability laws supported in $T_j$ and $U_i$, respectively, while $\sum_v c_v = s$ and $0 < c_v \le 1$ on every used $v$.
+  \item Setting $b_{ij} = \sum_{v \in U_i} d_{jv} \in [0, A_{ij}]$ (extending unused masses by zero) and, for any $f : V \to \C$, letting $g_v = c_v^{-1}\sum_j x_j d_{jv} f_j$ and $V_v = c_v^{-1}\sum_j x_j d_{jv}|f_j - g_v|^2$ on used $v$, every row $i$ satisfies the exact identity
+  \begin{equation}\label{eq:parent-energy}
+    \sum_{j \in O_i} x_j |f_i - f_j|^2
+    = \sum_{v \in U_i} c_v\bigl(|f_i - g_v|^2 + V_v\bigr)
+      + \sum_{j \in O_i} x_j(1 - b_{ij})|f_i - f_j|^2.
+  \end{equation}
+  In the reverse orientation, exchanging $(x, p) \leftrightarrow (p, x)$ and $(d, r) \leftrightarrow (r, d)$ yields the analogous identity with the \emph{same} parent mass $c_v$.
+  \item Under the stationary arc law $\gamma_{ij} = \pi_i A_{ij} x_j$ (where $\pi$ is stationary for $P = A\diag(x)$), writing $V = v(i,j)$ and $E_f = \E_\gamma|f_i - f_j|^2$, we have
+  \[
+    \E_\gamma\bigl[c_V |f_i - g_V|^2\bigr] \le E_f
+    \qquad\text{and}\qquad
+    \E_\gamma\bigl[c_V |f_j - g_V|^2\bigr] \le 4 E_f.
+  \]
+  \item Writing $L_i = \sum_{j \in O_i} x_j(1 - b_{ij})$ for the row loss and $\beta_-$ for the maximum supported out-mass at the parent level $G$, every $u \in T_i$ obeys $c(O_G(u)) = 1 - L_i + c(O_G(u) \setminus U_i)$. There exists a used parent vertex $u$ such that \emph{every} $i$ with $u \in T_i$ satisfies
+  \begin{equation}\label{eq:forced-loss}
+    L_i \ge 1 - s\beta_- + c(O_G(u) \setminus U_i).
+  \end{equation}
+  In particular, if $k = 2q$ is a first failing depth (so $s < q$ and $\beta_- = 2/(2q+1)$ by Theorem~\ref{thm:host-2q-minus-1}), then $L_i > \frac{1}{2q+1} + c(O_G(u) \setminus U_i)$ for every $i$ with $u \in T_i$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~\textup{(1)}, every arc $i \to j$ assigns a unique witness $v(i,j) \in U_i \cap T_j$, so $\sum_{v \in T_j} d_{jv} = \sum_{i \in I_j} p_i = (A^\top p)_j = 1$ and $\sum_{v \in U_i} r_{iv} = \sum_{j \in O_i} x_j = (Ax)_i = 1$. Summing $c_v$ gives $\sum_v c_v = \sum_j x_j = s$, and both expressions for $c_v$ equal $\sum_{i \to j : v(i,j)=v} p_i x_j$. Moreover, every arc assigned to $v$ lies in the complete rectangle $L_v \times H_v$, where $L_v = \{i : v \in U_i\}$ and $H_v = \{j : v \in T_j\}$. Since $A^\top p = \one$ and $Ax = \one$, we have $p(L_v) \le 1$ (pick any $j \in H_v$, so $L_v \subseteq I_j$) and $x(H_v) \le 1$ (pick any $i \in L_v$, so $H_v \subseteq O_i$), whence $c_v \le p(L_v) x(H_v) \le 1$.
+
+For~\textup{(2)}, if $d_{jv} > 0$ and $v \in U_i$, then $v \in U_i \cap T_j$, so $A_{ij} = 1$. Hence $0 \le b_{ij} \le A_{ij}\sum_{v \in T_j} d_{jv} = A_{ij}$. For any used $v$, the bias--variance identity gives
+\[
+  c_v\bigl(|f_i - g_v|^2 + V_v\bigr) = \sum_j x_j d_{jv} |f_i - f_j|^2.
+\]
+Summing over $v \in U_i$, interchanging the sums, and adding $\sum_{j \in O_i} x_j(1 - b_{ij})|f_i - f_j|^2$ yields~\eqref{eq:parent-energy}. Reversing the orientation swaps $T_i$ with $U_i$, $x$ with $p$, and $d$ with $r$, leaving $c_v = \sum_{i \to j : v(i,j)=v} p_i x_j$ unchanged.
+
+For~\textup{(3)}, grouping by $(i, v)$ and using $r_{iv} \le 1$ together with~\eqref{eq:parent-energy} gives
+\[
+  \E_\gamma\bigl[c_V |f_i - g_V|^2\bigr]
+  = \sum_i \pi_i \sum_{v \in U_i} r_{iv} c_v |f_i - g_v|^2
+  \le \sum_i \pi_i \sum_{j \in O_i} x_j |f_i - f_j|^2
+  = E_f.
+\]
+Using $|f_j - g_V|^2 \le 2|f_j - f_i|^2 + 2|f_i - g_V|^2$ and $c_V \le 1$, we obtain $\E_\gamma[c_V|f_j - g_V|^2] \le 2E_f + 2E_f = 4E_f$.
+
+For~\textup{(4)}, note that $\sum_{v \in U_i} c_v = \sum_{j \in O_i} x_j \sum_{v \in U_i} d_{jv} = \sum_{j \in O_i} x_j b_{ij} = 1 - L_i$. For every $u \in T_i$, maximality of the pair $(T_i, U_i)$ implies $U_i \subseteq O_G(u)$, so $c(O_G(u)) = c(U_i) + c(O_G(u) \setminus U_i) = 1 - L_i + c(O_G(u) \setminus U_i)$. Applying the definition of $\beta_-$ to the probability law $c/s$ produces a used parent vertex $u$ with $c(O_G(u)) \le s\beta_-$. Since $u$ is used, some $i$ satisfies $u \in T_i$, and every such $i$ obeys~\eqref{eq:forced-loss}. At a first failing depth $k = 2q$, Theorem~\ref{thm:host-2q-minus-1} gives $\beta_- = 2/(2q+1)$, and $s < q$ implies $1 - s\beta_- > 1 - \frac{2q}{2q+1} = \frac{1}{2q+1}$.
+\end{proof}
+
+Finally, we remove the proper-mask assumption altogether and establish a quantitative lower bound on the weight of winding-jump arcs at \emph{every} depth $k \ge 1$. Figure~\ref{fig:part4-winding} contrasts the coherent tower regime $k \le 2q-1$ with the lifted winding interval picture at arbitrary depth.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  lab/.style={font=\footnotesize},
+  smlab/.style={font=\scriptsize},
+  box/.style={draw=datgnavy,fill=datglight,rounded corners=2pt,line width=0.7pt,minimum width=1.1cm,minimum height=0.68cm},
+  tbox/.style={draw=datgaccent,fill=white,dashed,rounded corners=2pt,line width=0.8pt,minimum width=1.15cm,minimum height=0.68cm}
+]
+% Panel (a): Host tower depth 0..2q-1 vs 2q threshold
+\begin{scope}[xshift=0cm,yshift=0cm]
+  \fill[datglight!65,rounded corners=3pt] (-0.35,-0.62) rectangle (4.25,1.52);
+  \node[box] (g0) at (0.35,0.62) {$G_0$};
+  \node[box] (g1) at (1.85,0.62) {$G_1$};
+  \node[lab,text=datgslate] at (2.82,0.62) {$\cdots$};
+  \node[box] (gq) at (3.70,0.62) {$G_{2q-1}$};
+  \draw[->,thick,datgnavy] (g0) -- node[above,smlab]{$R$} (g1);
+  \draw[->,thick,datgnavy] (g1) -- (2.56,0.62);
+  \draw[->,thick,datgnavy] (3.08,0.62) -- (gq);
+
+  \draw[datgaccent,dashed,line width=1.15pt] (4.55,-0.62) -- (4.55,1.52);
+  \node[tbox] (g2q) at (5.45,0.62) {$G_{2q}$};
+  \draw[->,dashed,datgaccent,line width=0.85pt] (gq) -- (g2q);
+
+  \node[smlab,text=datgnavy,align=center] at (1.95,-0.16) {gaps $d_k = 2q-k \ge 1$,\quad $K \le q-1$\\exact $\beta(G_k) = \tfrac{2}{2q+1} < \tfrac{1}{q}$};
+  \node[smlab,text=datgaccent,align=center] at (5.45,-0.16) {$d_{2q} = 0$\\$K = q$};
+  \node[smlab,text=datgslate] at (0.35,1.22) {$C_{2q+1}^{1,2}$};
+  \node[lab,align=center] at (2.85,-1.18) {(a) Host tower ($k \le 2q-1$)\\vs.\ depth-$2q$ threshold};
+\end{scope}
+
+% Panel (b): Lifted integer winding intervals and marked jump edges B
+\begin{scope}[xshift=7.45cm,yshift=0cm]
+  % Baseline integer axis
+  \draw[->,datgslate,line width=0.7pt] (-0.2,-0.25) -- (5.85,-0.25) node[right,smlab]{$\Z$};
+  \foreach \x in {0.4,1.6,2.8,4.0,5.2} {
+    \draw[datgslate,line width=0.5pt] (\x,-0.33) -- (\x,-0.17);
+  }
+  \node[smlab,text=datgslate] at (0.4,-0.48) {$a$};
+  \node[smlab,text=datgslate] at (2.05,-0.48) {$d$};
+  \node[smlab,text=datgslate] at (3.35,-0.48) {$a{+}2$};
+  \node[smlab,text=datgslate] at (5.15,-0.48) {$d{+}2$};
+
+  % Source interval I_v
+  \draw[line width=3.2pt,datgnavy,line cap=round] (0.4,0.88) -- (2.05,0.88);
+  \node[smlab,text=datgnavy,left] at (0.32,0.88) {$I_v$};
+  \fill[datgnavy] (0.4,0.88) circle (2.0pt);
+  \fill[datgnavy] (2.05,0.88) circle (2.0pt);
+
+  % Unmarked shifted target interval I_w - m_e N
+  \draw[line width=3.2pt,datgteal,line cap=round] (1.30,0.20) -- (4.35,0.20);
+  \node[smlab,text=datgteal,right] at (4.42,0.20) {$I_w{-}m_e N$};
+  \fill[datgteal] (1.30,0.20) circle (2.0pt);
+  \fill[datgteal] (4.35,0.20) circle (2.0pt);
+
+  % Guide ticks showing c' <= a+2 and e' >= d+1
+  \draw[->,datgteal,thick] (0.72,0.83) -- node[left,smlab]{$e \notin B$} (1.30,0.26);
+  \draw[->,datgteal,thick] (1.98,0.83) -- (4.30,0.26);
+
+  % Marked jump edge e' in B splitting two histories
+  \draw[line width=2.4pt,datgaccent,line cap=round,dashed] (3.45,1.18) -- (5.25,1.18);
+  \node[smlab,text=datgaccent,above] at (4.35,1.24) {jump $\Delta m \cdot N \ne 0$};
+  \draw[->,datgaccent,dashed,line width=0.95pt] (2.10,0.92) to[bend left=18] node[above left=-2pt,smlab]{$e' \in B$} (3.40,1.18);
+
+  % Unmarked bound label cleanly above both
+  \node[smlab,text=datgteal,align=center] at (2.85,1.88) {$\beta(F \setminus B) \le b = \tfrac{2}{2q+1}$ (both orientations)};
+  \node[lab,align=center] at (2.90,-1.18) {(b) Lifted integer winding intervals\\and marked edges $B$};
+\end{scope}
+\end{tikzpicture}
+\caption{Beyond the half-circle barrier.
+(a)~Up to depth $k = 2q-1$, every mask retains a missing gap of size $d_k = 2q-k \ge 1$ and merging takes at most $K = k-q \le q-1$ steps, locking $\beta(G_k) = 2/(2q+1)$ (Theorem~\ref{thm:host-2q-minus-1}); at depth $k = 2q$ the guaranteed gap closes to zero.
+(b)~At arbitrary depth $k \ge 1$ (no proper-mask assumption), unmarked edges $e \notin B$ shift lifted integer intervals $I_v = [\min_h g_v(h), \max_h g_v(h)]$ by a history-independent multiple $m_e N$ of $N = 2q+1$ obeying the interval-host rule, forcing $\beta(F \setminus B) \le 2/N$ in both orientations; marked edges $e' \in B$ carry a nonzero jump in $N\Z$ between distinct histories and must absorb at least $\delta^2/(2(1-b))$ product mass in both $x$ and $p$ (Theorem~\ref{thm:winding}).}
+\label{fig:part4-winding}
+\end{figure}
+
+\begin{theorem}[Arbitrary-depth quantitative winding obstruction]\label{thm:winding}
+Let $N = 2q + 1$, $b = 2/N$, and $k \ge 1$ be arbitrary (with no proper-mask assumption). Given any finite digraph $F$, any homomorphism $c : L^k(F) \to C_N^{1,2}$, and any choice of reference future $f_v$ (a $k$-edge walk starting at $v$) at each vertex $v$ having a $k$-edge future, let $T_v(h, f) \in [k, 2k]$ denote the sum of the $k$ integer steps in $\{1,2\}$ taken as the $k$-edge window shifts from a $k$-edge history $h$ ending at $v$ to a $k$-edge future $f$ starting at $v$. For each edge $e = (v,w)$ whose endpoints have reference futures, let $f_e$ be the first $k$ edges of the concatenated walk $e f_w$, and let $B \subseteq E(F)$ be the set of marked edges where the integer step-sum difference
+\begin{equation}\label{eq:winding-diff}
+  T_v(h, f_e) - T_v(h, f_v)
+\end{equation}
+is nonconstant as $h$ ranges over all $k$-edge histories ending at $v$ (with edges lacking a reference future placed arbitrarily in $B$ or left unmarked, since vertices without $k$-edge histories or futures cannot sustain a strict test). Then the unmarked subgraph satisfies
+\[
+  \beta(F \setminus B) \le b
+  \qquad\text{and}\qquad
+  \beta\bigl((F \setminus B)^\rev\bigr) \le b.
+\]
+Consequently, on any minimal support satisfying $Ax = A^\top p = \one$, $x, p > 0$, and $\one^\top x = \one^\top p = s < q$, setting $\delta = 1 - bs > 1/N$, both $z = x$ and $z = p$ simultaneously satisfy
+\begin{equation}\label{eq:winding-bounds}
+  \sum_{(i,j) \in B} z_i z_j \ge \frac{\delta^2}{2(1-b)}
+  \qquad\text{and}\qquad
+  z(S) \ge \frac{\delta}{1-b}
+\end{equation}
+for every vertex cover $S$ of $B$.
+\end{theorem}
+
+\begin{proof}
+Because $c : L^k(F) \to C_N^{1,2}$ is a homomorphism, every one-edge shift along a $(k+1)$-edge walk advances the color by a step in $\{1,2\}$ modulo $N$. Thus for every $k$-edge history $h$ ending at $v$ and every $k$-edge future $f$ starting at $v$,
+\[
+  k \le T_v(h, f) \le 2k
+  \qquad\text{and}\qquad
+  T_v(h, f) \equiv c(f) - c(h) \pmod{N}.
+\]
+
+\emph{Lifted interval homomorphism on $F \setminus B$.}
+Let $H$ be any subgraph of $F \setminus B$ supporting a strict test at threshold $b$ (in either orientation). Iteratively deleting vertices of in-degree $0$ (in the forward orientation) or out-degree $0$ (in the reverse orientation) and renormalizing the surviving probability mass only increases remaining scores; the resulting nonempty subgraph $H'$ has positive in-degree and out-degree at every vertex, so every vertex of $H'$ admits at least one $k$-edge history and at least one $k$-edge future in $F$.
+
+Fix arbitrary integer lifts $\widehat{c}(f_v) \in \Z$ of $c(f_v) \in \Z/N\Z$. For each vertex $v \in V(H')$ and each $k$-edge history $h$ ending at $v$ in $F$, set
+\[
+  g_v(h) = \widehat{c}(f_v) - T_v(h, f_v) \in \Z,
+  \qquad
+  I_v = \bigl[\min_h g_v(h),\, \max_h g_v(h)\bigr].
+\]
+Each $I_v$ is a nonempty integer interval of length $\max_h g_v(h) - \min_h g_v(h) \le 2k - k = k$ (possibly exceeding $N$), and $g_v(h) \equiv c(h) \pmod{N}$.
+
+Consider any edge $e = (v,w)$ of $H'$. For any $k$-edge history $h$ ending at $v$, let $h'$ be the $k$-edge history ending at $w$ obtained by shifting $h$ along $e$. Along the $(2k+1)$-edge walk $h e f_w$, there are $k+2$ length-$k$ windows $W_0 = h$, $W_1 = h'$, $\dots$, $W_k = f_e$, $W_{k+1} = f_w$, with $k+1$ step transitions in $\{1,2\}$. Writing $a(h,e) \in \{1,2\}$ for the step $W_0 \to W_1$ and $a_e \in \{1,2\}$ for the step $W_k \to W_{k+1}$, counting the sum of all $k+1$ steps in two ways gives
+\[
+  a(h, e) + T_w(h', f_w) = T_v(h, f_e) + a_e.
+\]
+Rearranging yields
+\[
+  g_w(h') - g_v(h) - a(h, e)
+  = \bigl(\widehat{c}(f_w) - \widehat{c}(f_v) - a_e\bigr) - \bigl(T_v(h, f_e) - T_v(h, f_v)\bigr).
+\]
+Modulo $N$, we have $\widehat{c}(f_w) - a_e \equiv c(f_e) \pmod{N}$ and $c(f_e) - T_v(h, f_e) \equiv c(h) \equiv \widehat{c}(f_v) - T_v(h, f_v) \pmod{N}$, so the right-hand side is an integer multiple of $N$. Because $e \notin B$, the quantity~\eqref{eq:winding-diff} is independent of $h$; hence $g_w(h') - g_v(h) - a(h,e) = m_e N$ for a single integer $m_e$ valid for all $h$ ending at $v$.
+
+Writing $I_v = [a_v, d_v]$ and $I_w = [a_w, d_w]$, the shifted interval $[c', e'] = [a_w - m_e N, d_w - m_e N]$ obeys $g_w(h') - m_e N = g_v(h) + a(h,e) \in [g_v(h)+1, g_v(h)+2]$ for every $h$ ending at $v$. Taking $h$ attaining $a_v = \min_h g_v(h)$ gives $c' \le a_v + 2$, and taking $h$ attaining $d_v = \max_h g_v(h)$ gives $e' \ge d_v + 1$. Thus the intervals $I_v$ (considered modulo simultaneous translation of both endpoints by multiples of $N$, while keeping their full lengths) satisfy the lifted interval-host arrow rule
+\begin{equation}\label{eq:lifted-arrow}
+  [a, d] \longrightarrow [c', e']
+  \quad\Longleftrightarrow\quad
+  c' \le a + 2 \ \text{ and }\ e' \ge d + 1
+  \ \text{ in some $N\Z$-translates}.
+\end{equation}
+
+\emph{Exclusion in both orientations.}
+The rule~\eqref{eq:lifted-arrow} admits no self-loop: if $[a, d] \to [a + mN, d + mN]$, then $1 \le mN \le 2$, impossible since $N = 2q+1 \ge 7$. On the active support of a strict test at threshold $b$ mapped via~\eqref{eq:lifted-arrow}, whenever one interval is contained in another in suitable $N\Z$-translates, transferring all its mass to the container preserves all incoming arrows by~\eqref{eq:lifted-arrow}, and the container cannot point back to the smaller interval (which would yield a self-loop). Repeating until no containment remains yields a strict test on an antichain. On every edge $[a,d] \to [c',e']$ of this antichain, $c' \le a$ would force $[a,d] \subseteq [c',e']$ (since $e' \ge d+1 > d$), so $a < c' \le a + 2$. Projecting each interval to its left endpoint modulo $N$ therefore yields a strict test on $C_N^{1,2}$ at threshold $b = 2/N$, contradicting $\beta(C_N^{1,2}) = 2/N$ (Theorem~\ref{thm:host-2q-minus-1}). Thus $\beta(F \setminus B) \le b$.
+
+For the reverse orientation, assign to each vertex $v \in V(H')$ the reflected interval $I_v^\rev = [-a_v, k - d_v]$. This is nonempty because $d_v - a_v \le k$, and simultaneous translation of $(a_v, d_v)$ by $mN$ translates $(-a_v, k - d_v)$ simultaneously by $-mN$. Moreover, the inequalities $c' \le a + 2$ and $e' \ge d + 1$ are \emph{identically equivalent} to $-a \le -c' + 2$ and $k - d \ge (k - e') + 1$, so every reversed edge of $H'$ satisfies~\eqref{eq:lifted-arrow} with respect to the intervals $I_v^\rev$. Applying the identical antichain-reduction and projection argument gives $\beta\bigl((F \setminus B)^\rev\bigr) \le b$.
+
+\emph{Quantitative mass bounds.}
+Now assume $Ax = A^\top p = \one$, $x, p > 0$, and $\one^\top x = \one^\top p = s < q$, so $\delta = 1 - bs > 1 - \frac{2q}{2q+1} = 1/N$. Note that $s \ge 1$ because $A$ is binary and $\sum_j x_j \ge \sum_j A_{ij} x_j = 1$ for any row $i$, whence $\frac{\delta}{1-b} = \frac{1-bs}{1-b} \le s$.
+
+Take $z = x$ in the forward graph $F$ (or $z = p$ in the reverse graph $F^\rev$, where the same edge set $B$ is marked). Starting with $R = V$ and $u = 0$, while $R \ne \varnothing$ its total mass is $z(R) = s - u > 0$. Since the unmarked subgraph induced on $R$ has maximum supported out-mass at most $b$, renormalizing $z|_R$ yields a vertex $i \in R$ whose unmarked internal score is at most $b(s - u)$. Because $i$ has total score $1$ in the full graph and at most $u$ mass has been deleted, its marked internal score inside $R$ is at least
+\[
+  1 - u - b(s - u) = \delta - (1 - b)u.
+\]
+Delete $i$ from $R$ and increase $u$ by $z_i$. Each marked edge leaving $i$ to $R$ is charged at most once (when its tail is deleted). Writing $u_0 = 0 < u_1 < \cdots < u_h = s$ for the cumulative deleted masses and using that $t \mapsto (\delta - (1-b)t)_+$ is nonincreasing on $[0, s]$, we obtain
+\[
+  \sum_{(i,j) \in B} z_i z_j
+  \ge \sum_{r=1}^h z_{i_r}\,\bigl(\delta - (1-b)u_{r-1}\bigr)_+
+  \ge \int_0^s \bigl(\delta - (1-b)t\bigr)_+\,dt
+  = \frac{\delta^2}{2(1-b)}.
+\]
+Finally, for any vertex cover $S$ of $B$, let $R = V \setminus S$ and $u = z(S)$. If $R = \varnothing$, then $z(S) = s \ge \delta/(1-b)$. Otherwise $R$ contains no marked internal edge, so some vertex of $R$ has unmarked internal score at most $b(s - u)$ and total score $1 \le u + b(s - u)$, i.e., $\delta - (1-b)z(S) \le 0$, giving $z(S) \ge \delta/(1-b)$. Since the same marked set $B$ works in both orientations,~\eqref{eq:winding-bounds} holds simultaneously for $z = x$ and $z = p$.
+\end{proof}
+
+Notice that the proof of~\eqref{eq:winding-bounds} extends verbatim to any vertex set $S$ meeting every nonzero alternating rectangle of histories and futures (pairs $(h_1, h_2)$ and $(f_1, f_2)$ with $T(h_1, f_1) - T(h_2, f_1) \ne T(h_1, f_2) - T(h_2, f_2)$): after deleting $S$, if the remainder supported a strict $b$-test, restricting to a terminal strong component (or initial strong component in reverse) would yield a coloring with all edges unmarked for any surviving reference futures, contradicting $\beta(F \setminus B) \le b$.

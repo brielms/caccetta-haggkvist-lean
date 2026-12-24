@@ -1,0 +1,164 @@
+\section{Introduction}\label{sec:intro}
+
+In \emph{Arithmetic tensor geometry} \cite{ATG}, a tensor of shared indices is placed at finite points in Euclidean space. Its complexity is governed by the half-perimeter of the convex hull of each index's support, and that bound remains stable simultaneously under a small Euclidean error and an integral error divisible by $2^q$. Behind that stability lie three symmetric ingredients: Euclidean distances between points, flattening ranks across bipartitions, and an arithmetic congruence modulo a prime power.
+
+What survives when the underlying relation is \emph{oriented}? Fix a finite loopless oriented digraph $D = (V, A)$ on $n = |V|$ vertices with binary adjacency matrix $A \in \{0,1\}^{V \times V}$, so that $A_{uu} = 0$ and $A \circ A^\top = 0$ (where $\circ$ denotes the entrywise Hadamard product). For an integer $q \ge 3$, say that $D$ is \emph{$q$-free}, written $D \in \QFree(q)$, if it contains no directed cycle (equivalently, no positive closed directed walk) of length at most $q$. Orientation breaks symmetry at every level. Row and column measures no longer agree; the trace $\tr(A^3)$ counts rooted directed triangles while the inner product $\langle A, A^2\rangle_F$ counts transitive triangles; and exact polynomial identities valid for every oriented $q$-free adjacency matrix hold over $\Z$, hence modulo every prime power, without distinguishing low out-degree from high out-degree.
+
+This monograph develops \emph{directed arithmetic tensor geometry} (DATG) as a self-contained follow-up to \cite{ATG}. Rather than forcing orientation into symmetric Euclidean distances and mod-$2^q$ congruences, we build the asymmetric geometry dictated by directed composition: ordered cone inequalities compatible with lexicographic substitution, minimal-support determinant signs from signed orthant-cone covers, complementary-ball pencils and parabolic energy cuts, conditional covariance of directed walks observed only at their endpoints, simplicial Hodge Laplacians on directed flag complexes, analytic resolvents, and recursive maximal-biclique hosts.
+
+Throughout the paper, our motivating test problem is the classical all-$q$ Caccetta--H\"aggkvist conjecture \cite{CH1978}, which asserts that every nonempty finite $q$-free oriented digraph on $n$ vertices has a vertex of out-degree strictly less than $n/q$. That conjecture remains \emph{open} for every $q \ge 3$ (and even weighted-Eulerian $\CH(4)$ remains open). Every theorem below is proved completely and unconditionally within this paper, and every unresolved conjecture or sharp obstruction is stated explicitly as such.
+
+\subsection{A motivating miniature example}\label{subsec:miniature}
+
+In \cite[Section~1.1]{ATG}, adding a third vertex $w$ to a unit wire produces an equilateral triangle whose shared bit jumps in cost from $1$ to $3/2$, exposing an obstruction invisible to every bipartite cut rank. An analogous jump occurs when we pass from symmetric shared indices to oriented $q$-free adjacency, shown in Figure~\ref{fig:intro-mini}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  vtx/.style={circle,fill=datgnavy,inner sep=1.8pt},
+  openvtx/.style={circle,draw=datgnavy,fill=white,line width=0.8pt,inner sep=1.8pt},
+  arc/.style={->,thick,datgnavy},
+  softarc/.style={->,datgslate,line width=0.65pt},
+  markarc/.style={->,line width=1.35pt,datgaccent},
+  lab/.style={font=\footnotesize}
+]
+% Panel 1: Symmetric ATG wire & triangle
+\begin{scope}[xshift=0cm,yshift=0.1cm]
+  \node[vtx,label=below:{$x$}] (sx) at (-0.95,0) {};
+  \node[vtx,label=below:{$y$}] (sy) at (0.15,0) {};
+  \draw[datgslate,line width=0.85pt] (sx) -- node[above,lab]{$1$} (sy);
+
+  \node[vtx,label=below:{$x$}] (tx) at (1.15,0) {};
+  \node[vtx,label=below:{$y$}] (ty) at (2.25,0) {};
+  \node[vtx,label=above:{$w$}] (tw) at (1.70,0.95) {};
+  \draw[datgslate,dashed,line width=0.75pt] (tx) -- (ty) -- (tw) -- cycle;
+  \node[lab,text=datgnavy] at (1.70,0.34) {$\frac{3}{2}$};
+  \node[lab,align=center] at (0.65,-0.92) {(a) Symmetric ATG\\half-perimeter: $1$ vs.\ $\tfrac{3}{2}$};
+\end{scope}
+
+% Panel 2: Directed C_7^{1,2} (3-free, d=2, n=7)
+\begin{scope}[xshift=5.35cm,yshift=0.52cm]
+  \foreach \i in {0,...,6} {
+    \coordinate (c\i) at ({90 - \i*360/7}:1.02);
+    \node[vtx] (C\i) at (c\i) {};
+    \node[lab] at ({90 - \i*360/7}:1.27) {$\i$};
+  }
+  \foreach \i in {0,...,6} {
+    \pgfmathtruncatemacro{\j}{mod(\i+1,7)}
+    \pgfmathtruncatemacro{\k}{mod(\i+2,7)}
+    \draw[arc] (C\i) to[bend right=8] (C\j);
+    \draw[softarc] (C\i) to[bend left=12] (C\k);
+  }
+  \node[lab,align=center] at (0,-1.72) {(b) $C_7^{1,2} \in \QFree(3)$\\steps $1,2$; $\beta = \tfrac{2}{7} < \tfrac{1}{3}$};
+\end{scope}
+
+% Panel 3: Tournament directed-triangle marking (T_5^rot, A = C_5^1)
+\begin{scope}[xshift=10.35cm,yshift=0.52cm]
+  \foreach \i in {0,...,4} {
+    \coordinate (t\i) at ({90 - \i*72}:1.00);
+    \node[vtx] (T\i) at (t\i) {};
+    \node[lab] at ({90 - \i*72}:1.27) {$\i$};
+  }
+  \foreach \i in {0,...,4} {
+    \pgfmathtruncatemacro{\j}{mod(\i+1,5)}
+    \pgfmathtruncatemacro{\k}{mod(\i+2,5)}
+    \draw[markarc] (T\i) -- (T\j);
+    \draw[softarc,dashed] (T\i) -- (T\k);
+  }
+  \node[lab,align=center] at (0,-1.72) {(c) $T_5^{\mathrm{rot}}$ with marked $A=C_5^1$\\$\le 1$ marked arc per $\vec{C}_3$};
+\end{scope}
+\end{tikzpicture}
+\caption{Three miniature geometries illustrating the passage from ATG to DATG.
+(a)~In \cite{ATG}, sharing a single index over a unit segment costs $1$, while sharing it over an equilateral triangle costs $3/2$.
+(b)~The oriented circulant $C_{2q+1}^{1,2}$ (shown for $q=3$) is $q$-free with out-degree $2$ and serves as the base host $G_0$ for the recursive tower of Part~IV.
+(c)~In a tournament $T$ (shown for $T_5^{\mathrm{rot}}$), marking a subset $A \subseteq E(T)$ (crimson) using at most one arc of every directed $3$-cycle forces $A$ to be $4$-cycle-free, reducing weighted-Eulerian $\CH(4)$ to an edge-marking inequality independent of balance and girth (Part~III).}
+\label{fig:intro-mini}
+\end{figure}
+
+Take the unit diagonal tensor $\mathrm{I}_3(n) = \sum_{x=1}^n e_x \otimes e_x \otimes e_x$. A loopless oriented digraph $D$ is $3$-free if and only if $B = I + A$ satisfies the exact cubic identity
+\[B_{xy} B_{yz} B_{zx} = \delta_{xy}\delta_{yz} = (\mathrm{I}_3(n))_{xyz}.\]
+One might hope to plug $B = pJ + (B - pJ)$ into the two-error bound of \cite{ATG}. However, on a $d$-out-regular $3$-free digraph at density $p = (d+1)/n \to 1/3$, the centered cubic remainder $L_{xyz} = (B_{xy}-p)(B_{yz}-p)(B_{zx}-p)$ satisfies $\|L\|_F / \|\mathrm{I}_3(n)\|_F \sim (\sqrt{7}/27)\, n \to \infty$ (Proposition~\ref{prop:orientation-barriers}). Similarly, the Eisenstein decomposition $I + \omega A + \bar{\omega}A^\top = J + \pi(\bar{\omega}A^\top - A) - F$ ($\omega = e^{2\pi i/3}$, $\pi = 1 - \omega$) yields a norm ratio tending to $1/\sqrt{2}$ regardless of triangle-freeness. Even an oriented $\mathbb{Z}/3\mathbb{Z}$-phase Hermitian spectrahedron $\Lambda_{\pi/3}(D)$, which cleanly separates the nested blowup $C_4^{\lex 3}$ ($\Lambda_{\pi/3} > 0.5408$) from the triangle-rich circulant $C_{59}^{1..20}$ ($\Lambda_{\pi/3} = 1/2$), collapses identically to $1/2$ on every $3$-free bipartite Paley digraph $D_{2p}$ with prime $p \equiv 3 \pmod{4}$ and $p \ge 7$ (Proposition~\ref{prop:phase-collapse}).
+
+Orientation therefore forces a shift in the basic invariants. Replacing $p^q$-divisibility by the ordered nonnegative cone $\R_{\ge 0}^V$, the circulant $C_{2q+1}^{1,2}$ in Figure~\ref{fig:intro-mini}(b) encodes both the exact cycle-free base value $2/(2q+1) < 1/q$ and the universal target of iterated directed line graphs $L^k(F) \to G_0$. In the tournament $T_5^{\mathrm{rot}}$ of Figure~\ref{fig:intro-mini}(c), marking at most one arc per directed $3$-cycle converts the global $4$-cycle-free density problem into an exact Hodge-theoretic energy balance on the $2$-skeleton of the complete graph.
+
+\subsection{Main results}\label{subsec:main-results}
+
+We collect the central theorems proved in Parts~I--IV. Every statement below is proved in full in the referenced section.
+
+\begin{theorem}[Minimal-support determinant sign; Theorem~\ref{thm:det-sign}]\label{thm:intro-det}
+Let $K \in \R^{h \times h}$ satisfy $Ku > 0$ for some $u \in \R_{\ge 0}^h$, and suppose no proper nonempty principal submatrix of $K$ admits such a witness. Then $H = K^{-1}$ is entrywise nonnegative,
+\[(-1)^{h+1}\det K > 0,\]
+and $\sgn\det(K + cJ) = \sgn\det K$ for every $c \ge 0$. Consequently, at every vertex-minimal strict weighted counterexample to $\CH(q)$ we have $(-1)^{h+1}\det(I + qA) > 0$; and for the zero-diagonal test $K = A - bJ$ ($b > 0$), we have $(-1)^{h+1}\det A > 0$, positive vectors $x = A^{-1}\one$ and $p = A^{-\top}\one$ with $\sum_i x_i = \sum_i p_i < 1/b$, and strictly more odd-component than even-component cycle covers (all cycles of length at least $q+1$).
+\end{theorem}
+
+\begin{theorem}[Complementary-ball pencil and quadruple-coincidence boundary; Theorems~\ref{thm:e4-1}, \ref{thm:e4-2}, and~\ref{thm:signed-transport}]\label{thm:intro-pencil}
+For any $q \ge 3$ and $1 \le r \le \lfloor q/2\rfloor$, let $H_{\comp}^{(q,r)} = \frac{1}{2}(H_r + H_r^\top + H_{q-r} + H_{q-r}^\top)$, $E^{(q,r)} = \frac{q}{2}(A+A^\top) - H_{\comp}^{(q,r)}$, $\widetilde{E}^{(q,r)} = \frac{1}{q-2} E^{(q,r)}$, and $M^{(q,r)}(\lambda) = E^{(q,r)} + \lambda(A - A^\top)$. For every $\lambda > (q-2)/2$, setting $\phi = (q-2)/\lambda \in (0,2)$ and $s = (2+\phi)/(2-\phi)$, the parabolic energy envelope $\PE^{(q,r)}(\phi)$, two-level $s^2$-clipping, cut minimization, and the tilted-energy cut are identically equivalent, and at $\lambda = q/2$ the value $\phi(\overline{G}_q) = 2(q-2)/q$ implies unrestricted $\CH(q)$ on $\QFree(q)$ (and both $\CH(m)$ and $\CH(2m)$ on $\QFree(m)$ when $q = 2m$). Moreover:
+\begin{enumerate}
+  \item For every $q \ge 5$ and $2 \le r \le \lfloor q/2\rfloor$, the single locus $\lambda_{\max}(q) = \frac{q-2}{2}\sqrt{q/(q-4)}$ (equivalently $\phi_{\min}(q) = 2\sqrt{1 - 4/q}$) simultaneously governs the exact orbit transition of $D_{21}(k,qk+1)$, the ball-preserving arc-deletion clipping ceiling, the failure of $\PKER$ for rational $\lambda > \lambda_{\max}(q)$, and the failure of $\phi = 0$ $\PE^{(q,r)}$ on diameter-$2$ band DAGs. The target $\overline{G}_q$ sits inside this boundary with exact quadratic margin $\phi(\overline{G}_q)^2 - \phi_{\min}(q)^2 = 16/q^2 > 0$.
+  \item The envelope $\PE^{(q,r)}(\phi)$ holds unconditionally for all weighted posets and height-$3$ DAGs on $[-2,2]$, and for all weighted $H_r$-saturated DAGs (including all height-$(\lfloor q/2\rfloor + 1)$ DAGs) on $|\phi| \in [\phi_{\min}(q),2]$. For $h > 0$, the exact envelope deficit $\Delta = \max\{0,\max_{|\phi|\le 2} D_\phi\}$ equals the minimum $\ell_1$-norm of a horizontal repair vector in a finite simultaneous signed transport over the breakpoint knots.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Walk-observation covariance, sharp $1/16$ constant, and orientation recovery; Theorems~\ref{thm:walk-cov-orders}, \ref{thm:alt-sixteenth}, and~\ref{thm:witness-survival}]\label{thm:intro-walk}
+For any finite irreducible Markov kernel $P$ with stationary law $\pi > 0$ and geometric stopping parameter $t = 1 - \epsilon \in (0,1)$, the endpoint-conditioned walk-arc covariance $\mathcal{C}_t$ obeys the exact missing-information decomposition $G = J^\top\diag(z)^{-1}J + \mathcal{C}_t$. Exactly $\dim F_k - \dim F_{k-1}$ eigenvalues of $\mathcal{C}_t$ have order $\Theta(t^k)$ as $t \downarrow 0$, where $F_k$ is spanned by count differences of parallel walks of length at most $k$. As $\epsilon \downarrow 0$, on the alternating cycle space ($\mu = 0$, $\pi B = 0$, $B = P \circ r$),
+\[\mathcal{C}_t(r) = \frac{t}{\epsilon}\|r\|_{\pi P}^2 - \epsilon^2\|SBS\|_{\HS(\pi)}^2 + O(\epsilon^3)\|r\|_{\pi P}^2,\]
+with least quotient $\lambda_{\mathrm{alt}} \ge \frac{1}{16}\min_{(i,j)\in A_c} P_{ij}/\pi_j$, where the universal constant $1/16$ is sharp. At every finite resolvent time $a = e^{-s} > 0$, $P = Q(aI + uQ)^{-1}$ is recovered invertibly from $Q = aP(I-uP)^{-1}$ with antisymmetric orientation signal $A_s = Q - Q^* = aR(P - P^*)R^*$. For sampling a complete path witness, the survival probability satisfies $1/\min_\gamma \mathcal{E}_b(\gamma) \le P_b \le \min(1, 2^d/\min_\gamma \mathcal{E}_b(\gamma))$.
+\end{theorem}
+
+\begin{theorem}[Simplicial Hodge split and unconditional $2/\sqrt{3}$ bound; Theorems~\ref{thm:dtm-equiv}, \ref{thm:hodge-two-sqrt3}, and~\ref{thm:hodge-kbs}]\label{thm:intro-hodge}
+All-$n$ weighted-Eulerian $\CH(4)$ is equivalent to the tournament directed-triangle-marking inequality $2\sum_{v\in V}\min(d_A^+(v),d_A^-(v)) \le \binom{n}{2}$ for every finite tournament $T$ and subset $A \subseteq E(T)$ meeting each directed $3$-cycle in at most one arc, and equivalently to the fractional circulation bound $\LP_{\mathrm{sym}}(T) \le \binom{n}{2}$. Using the directed flag-complex Hodge split $n\|x\|_2^2 = \|\partial_1 x\|_2^2 + \|d_1^{\trtri} x\|_2^2 + \|d_1^{\cyc} x\|_2^2$ and the arc balance law $c_3(u,v) - h_T(u,v) = 1 + d_T^+(v) - d_T^+(u)$, every finite tournament $T$ on $n \ge 2$ vertices satisfies
+\[\LP_{\mathrm{sym}}(T) \le n\!\left(\sqrt{\frac{n^2 + 2}{3}} - 1\right) < \frac{2}{\sqrt{3}}\binom{n}{2}.\]
+Consequently, $\LP_{\mathrm{sym}}(T) \le \binom{n}{2}$ holds exactly for all $n \le 7$, and every weighted-Eulerian $4$-cycle-free oriented digraph $(D, w)$ satisfies
+\[4 w^\top A w + \|w\|_2^2 \le \frac{2}{\sqrt{3}}, \qquad \text{hence}\qquad d_{\mathrm{avg}}(D) \le \frac{n}{2\sqrt{3}} \approx 0.288675\,n.\]
+On general weighted simple graphs, the weighted Hodge $1$-Laplacian gives an exact generalization of the Kendall--Babington Smith identity, a two-sided harmonic-fraction sandwich, and an exact two-mode decomposition of all tight interval circulants $C_n^{1..k}$ ($n \ge 3k+1$) with harmonic fraction $(3k+3)/(4k+2)$.
+\end{theorem}
+
+\begin{theorem}[Breaching the half-circle barrier; Theorem~\ref{thm:host-2q-minus-1}]\label{thm:intro-host}
+For any integer $q \ge 3$, let $R$ be the maximal-biclique right adjoint to the directed line-graph functor ($L(F) \to G \iff F \to R(G)$), and define the universal recursive host tower $G_0 = C_{2q+1}^{1,2}$, $G_{k+1} = R(G_k)$. Every $q$-free oriented digraph on $N$ vertices admits a homomorphism into $G_{2(N+3)q}$. For every depth $0 \le k \le 2q - 1$, the maximum over probability laws on $G_k$ of the minimum out-mass on the positive support is exactly
+\[\beta(G_k) = \frac{2}{2q+1} < \frac{1}{q},\]
+and every smallest-order support attaining $2/(2q+1)$ induces $C_{2q+1}^{1,2}$ with uniform weights.
+\end{theorem}
+
+\begin{theorem}[Positive word-counting equivalence; Theorem~\ref{thm:word-counting}]\label{thm:intro-words}
+For a binary adjacency matrix $A \in \{0,1\}^{h \times h}$ with out-degrees $d_i$, $t > 0$, and integer $m \ge 0$, set
+\[Z_m(A, t) = [z_1^m \cdots z_h^m]\prod_{i=1}^h \frac{1}{d_i + t - \sum_j A_{ij} z_j} = \int_{u \ge 0} e^{-t\sum_i u_i}\prod_{j=1}^h \frac{e^{-(A^\top u)_j}(A^\top u)_j^m}{m!}\,du.\]
+For each $q \ge 3$, the all-$q$ Caccetta--H\"aggkvist conjecture at cutoff $q$ holds if and only if
+\[|\det A|\, Z_m(A, t)\,(1+t)^{q(m+1)} \le 1\]
+holds on every nonempty induced antichain at every depth $k \ge 0$ of the tower $\{G_k\}$ (even restricted to strongly connected antichains with $(-1)^{h+1}\det A > 0$ and factor $|\det A|$ replaced by $1$). Any literal counterexample of order $n$ forces a violation exceeding factor $2$ at $N = n(q+1)$, $k = 2(N+3)q$, $K_0 = 2N+1$, $t = 1/K_0$, and $m = 64 K_0^3 \lceil \log_2 K_0\rceil$.
+\end{theorem}
+
+\begin{theorem}[Arbitrary-depth quantitative winding obstruction; Theorem~\ref{thm:winding}]\label{thm:intro-winding}
+Let $N = 2q+1$, $b = 2/N$, and $k \ge 1$ be arbitrary (with no proper-mask assumption). Given any homomorphism $L^k(F) \to C_N^{1,2}$, any choice of reference future $f_v$ at each vertex $v$, and the marked edge set $B \subseteq E(F)$ where the integer step-sum difference $T_v(h, f_e) - T_v(h, f_v)$ is nonconstant over $k$-edge histories $h$ ending at $v$, the unmarked subgraph satisfies $\beta(F \setminus B) \le b$ in both orientations. Consequently, on any minimal support satisfying $Ax = A^\top p = \one$, $x,p > 0$, $\one^\top x = \one^\top p = s < q$, setting $\delta = 1 - bs > 1/N$, both $z = x$ and $z = p$ simultaneously satisfy
+\[\sum_{(i,j) \in B} z_i z_j \ge \frac{\delta^2}{2(1-b)} \qquad\text{and}\qquad z(S) \ge \frac{\delta}{1-b}\]
+for every vertex cover $S$ of $B$.
+\end{theorem}
+
+Alongside Theorems~\ref{thm:intro-det}--\ref{thm:intro-winding}, we establish an all-$q$ girth-partition cohomology theory (Theorem~\ref{thm:girth-cohom}), exact all-$q$ resolvent-cubic Taylor laws with unconditional LHP, symmetric, and open indefinite-gap RHP closures (Theorem~\ref{thm:resolvent-cubic}), binary-only resolvent separation inequalities (Proposition~\ref{prop:binary-resolvent}), all-rank Eulerian Sylvester--K\"onig--Hall and commutant closures (Theorem~\ref{thm:sylvester-commutant}), all-$k$ unweighted power-ball closures for $2$- and $3$-regular digraphs and Cayley graphs via Kneser's theorem (Theorems~\ref{thm:pb-regular} and~\ref{thm:kneser-cayley}), and multiscale nonreal mode extraction yielding $\Omega(\log q)$ disjoint spectral bands (Theorem~\ref{thm:nonreal-modes}).
+
+The unifying open conjecture motivating this theory is the following.
+
+\begin{conjecture}[Caccetta--H\"aggkvist \cite{CH1978}]\label{conj:ch}
+For every integer $q \ge 3$ and every nonempty finite $q$-free oriented digraph $D = (V, A)$ on $n$ vertices, there exists $v \in V$ with $q\, d^+(v) < n$.
+\end{conjecture}
+
+\subsection{Notation and outline of the paper}\label{subsec:outline}
+
+Unless otherwise specified, a \emph{digraph} $D = (V, A)$ is a finite loopless oriented graph on $n = |V|$ vertices with $m = |A|$ arcs, adjacency matrix $A \in \{0,1\}^{V \times V}$ satisfying $A_{uu} = 0$ and $A \circ A^\top = 0$, out-neighborhoods $O_D(u) = \{v : (u,v) \in A\}$, in-neighborhoods $I_D(u) = \{v : (v,u) \in A\}$, degrees $d_D^+(u) = |O_D(u)|$ and $d_D^-(u) = |I_D(u)|$, and skew-adjacency $U = A - A^\top$. We write $J = \one\one^\top$ for the all-ones matrix, $\Delta_V = \{w \in \R_{\ge 0}^V : \sum_{v \in V} w_v = 1\}$ for the probability simplex, $r_+ = \max(r, 0)$, and $D^\rev$ for the reversed digraph with adjacency $A^\top$. For $r \ge 1$, $H_r$ denotes the zero-diagonal Boolean matrix of pairs connected by a directed walk of length in $\{1, \dots, r\}$ (with $H_1 = A$), $N_r = H_r - A$, and $D_r = H_r \setminus (I \cup H_{r-1})$ is the exact shortest-path distance stratum. On $D \in \QFree(q)$, we have $H_r \circ H_{q-r}^\top = 0$ for all $1 \le r < q$, and we write $B_r^+(u) = \{v : H_r(u,v) = 1\}$ and $B_r^-(u) = \{v : H_r(v,u) = 1\}$ for the open out- and in-balls of radius $r$. A digraph is \emph{Eulerian} if $d_D^+(u) = d_D^-(u)$ for all $u \in V$, and a pair $(D, w)$ with $w \in \R_{\ge 0}^V$ is \emph{weighted-Eulerian} if $Aw = A^\top w$. For a matrix $M$ we write $v(M) = \min_{y \in \Delta_V} \max_{x \in \Delta_V} y^\top M x$ for the zero-sum matrix game value, so $v(M) \le 0$ means $\exists y \in \Delta_V$ with $M^\top y \le 0$, and $v(M) > 0$ means $\exists x \in \Delta_V$ with $Mx > 0$. By convention, walks follow the row-to-column direction of $A$, so $(A^k)_{uv} > 0$ means a directed walk of length $k$ from $u$ to $v$.
+
+The remainder of the monograph is organized into four parts and two appendices.
+
+\medskip
+\noindent\textbf{Part~I} (Sections~\ref{sec:barriers}--\ref{sec:det-sign}) establishes why naive transfers of ATG's Frobenius-divisibility and symmetric Hermitian phase bounds collapse on oriented expanders, constructs the exact lexicographic block-substitution cocycle and bilateral equalizer / coupling-cone machinery, proves the minimal-support determinant sign theorem via signed orthant-cone Laplace transforms, and derives simultaneous outside-column Schur duality with the exact $\rho(HD) < 1$ deletion test.
+
+\medskip
+\noindent\textbf{Part~II} (Sections~\ref{sec:half-radius}--\ref{sec:power-ball}) develops half-radius matrices ($\EQC(2)$, $\MEQC2$, $\BHall$, and all-rank Sylvester--K\"onig--Hall commutant closure), constructs the all-$q$ complementary-ball pencil $M^{(q,r)}(\lambda)$ with its four-way parabolic equivalence, quadruple-coincidence critical boundary $\lambda_{\max}(q)$, sharp-window DAG closures, and finite simultaneous signed transport certificates, and establishes all-$k$ unweighted power-ball expansion including $2$- and $3$-regular closures and Abelian/non-Abelian Cayley closures via Kneser's theorem.
+
+\medskip
+\noindent\textbf{Part~III} (Sections~\ref{sec:walk-cov}--\ref{sec:cohom-resolvent}) proves the walk-observation covariance theory (exact spectral radius orders, the sharp $1/16$ alternating-cycle bound, finite-time orientation recovery, witness survival, and mask-loss stability), the directed flag-complex simplicial Hodge theory for tournament directed-triangle marking (yielding the unconditional $2/\sqrt{3}$ theorem, exact $n \le 7$ closure, Paley binary-vs.-fractional separation, randomized quicksort closure, the general-graph Hodge--KBS law, and exact two-mode tight circulants), and the girth-partition cohomology and analytic resolvent theories (all-$q$ Taylor laws, LHP/symmetric/RHP closures, Riccati Lyapunov monotonicity, and binary-only resolvent separation).
+
+\medskip
+\noindent\textbf{Part~IV} (Sections~\ref{sec:hosts}--\ref{sec:winding}) introduces the maximal-biclique right adjoint $R$ and the universal recursive host tower $\{G_k\}$ above $C_{2q+1}^{1,2}$, proves the exact optimum $\beta(G_k) = 2/(2q+1)$ for all $k \le 2q - 1$ via subwalk factorization and the opposite-order predecessor argument, establishes the positive word-counting equivalence of full all-$q$ $\CH(q)$ and multiscale nonreal mode extraction, and proves the arbitrary-depth quantitative winding obstruction.
+
+\medskip
+\noindent\textbf{Appendices~A and~B} catalog the partial machine-checked Lean~4.35 formalization and state the exact open problems and quantitative thresholds remaining between the results proved here and Conjecture~\ref{conj:ch}.

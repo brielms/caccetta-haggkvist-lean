@@ -1,0 +1,330 @@
+\section{Power-ball expansion, regular closures, and Cayley graphs}\label{sec:power-ball}
+
+The complementary-ball pencils $M^{(q,r)}(\lambda)$ of Section~\ref{sec:complementary} treat forward and backward neighborhoods symmetrically. A strictly asymmetric specialization is the \emph{power-ball} matrix
+\[
+  P_k(D) := kA - H_k^\top \qquad (k \ge 1),
+\]
+where $D = (V, A)$ is a finite loopless oriented digraph on $n = |V|$ vertices and $H_k$ is the zero-diagonal cumulative $k$-step out-ball indicator. Writing $B_k^+(u) := \{v \ne u : \exists\text{ walk } u \to^{\le k} v\}$ and $B_k^-(u) := \{v \ne u : \exists\text{ walk } v \to^{\le k} u\}$ (with $O_D(u) := B_1^+(u)$, $I_D(u) := B_1^-(u)$, $O_D(X) := \bigcup_{u \in X} O_D(u)$, $I_D(X) := \bigcup_{u \in X} I_D(u)$, $\Gamma(X) := X \cup O_D(X)$, $\partial X := O_D(X) \setminus X$, and $b(X) := |\partial X|$), the \emph{unweighted power-ball} property $\PB(k)$ asserts that there exists $u \in V$ with $(P_k \one)_u \le 0$, i.e., $|B_k^-(u)| \ge k d_D^+(u)$. Its \emph{weighted} counterpart asserts $v(P_k) \le 0$, i.e., there exists $y \in \Delta_V$ with $P_k^\top y \le 0$. On $\QFree(k)$, we have $P_k \ge I + kA - J$ entrywise, so weighted $\PB(k)$ implies weighted $\CH(k)$ (and on $\QFree(k+1)$, weighted $\CH(k+1)$ as well, since $P_k \ge I + (k+1)A - J$ when $H_k^\top \circ A = 0$).
+
+In this section, we first establish exact blowup equivalence, double-domination elimination, and product-dual closure for $\PB(k)$, together with a sharp minimum-fragment ball transfer inequality. We then prove all-$k$ $\PB(k)$ closures for $2$-regular digraphs (via tree-leaf contraction), $3$-regular digraphs (via minimum-fragment exterior bounds), and $k$-unambiguous digraphs (via stationary-law entropy), and conclude with self-contained Kneser and Hamidoune closures for Abelian and non-Abelian Cayley graphs.
+
+\begin{proposition}[Blowup equivalence, double domination, and product duals]\label{prop:pb-reductions}
+Fix $k \ge 1$ and $q \ge 3$ with $1 \le r \le \lfloor q/2 \rfloor$.
+\begin{enumerate}
+  \item \emph{Exact blowup equivalence.} The weighted inequality $v(P_k(D)) \le 0$ holds for every finite $D \in \QFree(k)$ if and only if the unweighted property $\PB(k)$ holds for every finite $D \in \QFree(k)$.
+  \item \emph{Minimum out-degree and double-domination row dominance.} Let $D \in \QFree(k)$ be a vertex-minimal counterexample to unweighted $\PB(k)$. Then $D$ is strongly connected with $\delta^+(D) \ge 2$. Moreover, for any $D \in \QFree(k)$ and any arc $u \to v$ satisfying both $O_D(v) \subseteq O_D(u)$ and $I_D(u) \subseteq I_D(v)$, one has $B_k^-(u) \subseteq B_k^-(v) \setminus \{u, v\}$ and the row-domination inequality
+  \[
+    P_k[v, \cdot] \le P_k[u, \cdot] - k e_v^\top - e_u^\top,
+  \]
+  where $e_z$ denotes the $z$-th standard basis vector. In particular, in any weighted $\PB(k)$ dual $y \in \Delta_V$ satisfying $P_k^\top y \le 0$, shifting the mass of $u$ onto $v$ preserves feasibility, so one may take $y_u = 0$.
+  \item \emph{Product-dual substitution closure.} Let $H, B_1, \dots, B_m \in \QFree(q)$ be nonempty finite oriented digraphs ($m = |V(H)|$), and let $D = H[B_1, \dots, B_m]$ be the lexicographic substitution with arcs $(a,u) \to (b,v)$ iff $a \to b$ in $H$, or $a = b$ and $u \to v$ in $B_a$. If $p \in \Delta_{V(H)}$ satisfies $p^\top M_{\mathrm{comp}}^{(q,r)}(H) \le 0$ and each $y^{(a)} \in \Delta_{V(B_a)}$ satisfies $(y^{(a)})^\top M_{\mathrm{comp}}^{(q,r)}(B_a) \le 0$, then $Y_{(a,u)} := p_a y^{(a)}_u$ belongs to $\Delta_{V(D)}$ and satisfies $Y^\top M_{\mathrm{comp}}^{(q,r)}(D) \le 0$. The same closure holds for $P_k$ on $\QFree(k)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Blowup equivalence.} Weighted $\PB(k)$ implies unweighted $\PB(k)$ immediately upon testing $x = \frac{1}{n}\one \in \Delta_V$. Conversely, assume unweighted $\PB(k)$ holds on $\QFree(k)$, and fix $H \in \QFree(k)$ and $x \in \Delta_{V(H)}$. Set $H_0 = H[\supp(x)] \in \QFree(k)$. Suppose for contradiction that $(P_k(H_0) x|_{\supp(x)})_u > 0$ for every $u \in \supp(x)$. By continuity and density of $\Q$, choose positive integers $m_u \ge 1$ ($u \in \supp(x)$) such that $(P_k(H_0) m)_u > 0$ for every $u \in \supp(x)$. Consider the independent-set blowup $D := H_0[\overline{K}_{m_u}]$, which belongs to $\QFree(k)$ because every $D$-walk projects to an $H_0$-walk of the same length. For any two distinct vertices $(a, u)$ and $(b, v)$ in $D$, we have $A(D)_{(a,u),(b,v)} = A(H_0)_{a,b}$, and $(H_k(D))_{(a,u),(b,v)} = (H_k(H_0))_{a,b}$ (since when $a = b$, a $D$-walk of length $1 \le \ell \le k$ from $(a,u)$ to $(a,v)$ would project to a closed walk of length $\ell \le k$ in $H_0$, contradicting $H_0 \in \QFree(k)$). Thus $(P_k(D)\one)_{(u,v)} = (P_k(H_0)m)_u > 0$ for all $(u,v) \in V(D)$, contradicting unweighted $\PB(k)$ on $D$.
+
+\emph{Double domination and minimum out-degree.} Let $D \in \QFree(k)$ satisfy $|B_k^-(w)| < k d_D^+(w)$ for all $w \in V$. On any terminal strongly connected component $S$, every vertex $w \in S$ keeps $d_{D[S]}^+(w) = d_D^+(w)$ while $B_k^{D[S],-}(w) \subseteq B_k^-(w)$, so $D[S]$ is again a counterexample; minimality forces $D$ to be strongly connected. If some $u \in V$ has $d_D^+(u) = 1$, strong connectivity lets us walk backward $k$ steps from $u$ along incoming arcs; by $\QFree(k)$ all $k$ visited vertices are distinct and distinct from $u$, so $|B_k^-(u)| \ge k = k d_D^+(u)$, a contradiction. (If $d_D^+(u) = 0$, then $|B_k^-(u)| \ge 0 = k d_D^+(u)$ trivially.) Hence $\delta^+(D) \ge 2$.
+
+Now suppose $u \to v$ in $D$ satisfies $O_D(v) \subseteq O_D(u)$ and $I_D(u) \subseteq I_D(v)$. For any $w \in B_k^-(u)$, take a shortest directed walk $w = w_0 \to w_1 \to \dots \to w_\ell = u$ with $1 \le \ell \le k$. Note $w \ne v$, since otherwise $w \leadsto u \to v = w$ would be a closed walk of length $\ell + 1$ with $\ell \le k$; if $\ell \le k - 1$ this violates $\QFree(k)$, and if $\ell = k$ then $w_{k-1} \in I_D(u) \subseteq I_D(v) = I_D(w)$ yields a directed $2$-cycle (or self-loop), also impossible in an oriented digraph. If $\ell \le k - 1$, appending $u \to v$ gives $w \in B_k^-(v)$; if $\ell = k$, replacing $w_{k-1} \to u$ by $w_{k-1} \to v$ (using $I_D(u) \subseteq I_D(v)$) gives $w \in B_k^-(v)$. Hence $B_k^-(u) \subseteq B_k^-(v) \setminus \{u, v\}$. Since $O_D(v) \subseteq O_D(u)$ with $v \in O_D(u)$, we have $k A[v, \cdot] \le k A[u, \cdot] - k e_v^\top$, while $B_k^-(u) \cup \{u\} \subseteq B_k^-(v)$ gives $H_k^\top[v, \cdot] \ge H_k^\top[u, \cdot] + e_u^\top$. Subtracting yields $P_k[v, \cdot] \le P_k[u, \cdot] - k e_v^\top - e_u^\top$. If $y \in \Delta_V$ satisfies $P_k^\top y \le 0$, replacing $y$ by $y + y_u(e_v - e_u) \in \Delta_V$ changes $P_k^\top y$ by $y_u(P_k[v,\cdot] - P_k[u,\cdot])^\top \le 0$ and sets the $u$-coordinate to $0$.
+
+\emph{Product-dual substitution.} Projecting any closed walk of length $\le q$ in $D = H[B_1,\dots,B_m]$ to $H$ shows $D \in \QFree(q)$ (a non-constant projection contains a closed walk of length $\le q$ in $H$, while a constant projection lies inside one $B_a$). For distinct blocks $a \ne b$ and any $1 \le t \le q$, we have $A(D)_{(a,u),(b,v)} = A(H)_{a,b}$ and $(H_t(D))_{(a,u),(b,v)} = (H_t(H))_{a,b}$ (since each $B_c$ is nonempty, every $H$-walk of length $\le t$ lifts to $D$, and conversely). Within a single block $a = b$, for $u \ne v$ and $1 \le t \le q$, no $D$-walk of length $\le t$ can leave block $a$ and return without projecting to a short closed walk in $H$, so $(H_t(D))_{(a,u),(a,v)} = (H_t(B_a))_{u,v}$; diagonal entries vanish. Hence $M_{\mathrm{comp}}^{(q,r)}(D)$ has off-diagonal block $M_{\mathrm{comp}}^{(q,r)}(H)_{a,b}\,\one_{B_a}\one_{B_b}^\top$ and diagonal block $M_{\mathrm{comp}}^{(q,r)}(B_a)$. For $Y_{(a,u)} = p_a y^{(a)}_u$,
+\begin{align*}
+  \bigl(Y^\top M_{\mathrm{comp}}^{(q,r)}(D)\bigr)_{(b,v)}
+  &= \sum_{a \ne b} p_a \bigl(\one_{B_a}^\top y^{(a)}\bigr) M_{\mathrm{comp}}^{(q,r)}(H)_{a,b}
+    + p_b \bigl((y^{(b)})^\top M_{\mathrm{comp}}^{(q,r)}(B_b)\bigr)_v \\
+  &= \bigl(p^\top M_{\mathrm{comp}}^{(q,r)}(H)\bigr)_b
+    + p_b \bigl((y^{(b)})^\top M_{\mathrm{comp}}^{(q,r)}(B_b)\bigr)_v \le 0,
+\end{align*}
+since $M_{\mathrm{comp}}^{(q,r)}(H)_{b,b} = 0$. The identical block decomposition holds for $P_k(D)$ whenever $H, B_a \in \QFree(k)$.
+\end{proof}
+
+Before proving the regular closures, we isolate a universal boundary-expansion inequality for minimum fragments of the out-boundary function $b(X) = |\partial X|$. Notice that $b$ is submodular on subsets of $V$: for all $X, Y \subseteq V$,
+\begin{equation}\label{eq:b-submod}
+  b(X \cup Y) + b(X \cap Y) \le b(X) + b(Y),
+\end{equation}
+because $|\Gamma(X \cup Y)| = |\Gamma(X) \cup \Gamma(Y)|$, $|\Gamma(X \cap Y)| \le |\Gamma(X) \cap \Gamma(Y)|$, and $|X \cup Y| + |X \cap Y| = |X| + |Y|$. A nonempty set $S \subseteq V$ is a \emph{fragment} if $S \cup \partial S \ne V$; it is a \emph{minimum fragment} if it minimizes $b(S)$ among all fragments.
+
+\begin{proposition}[Minimum-fragment ball transfer]\label{prop:fragment-transfer}
+Let $D = (V, A)$ be a finite loopless oriented digraph, and let $S \subseteq V$ be a minimum fragment of $b$ with $C := \partial S$, $T := V \setminus (S \cup C)$, and $t := |T| \ge 1$.
+\begin{enumerate}
+  \item For every subset $Y \subseteq V \setminus S$, we have $|\Gamma(Y) \cap T| \ge \min(|Y|, t)$.
+  \item For every $u \in S$ and every integer $k \ge 2$, setting $e := |O_D(u) \setminus S|$,
+  \begin{equation}\label{eq:frag-transfer}
+    |B_k^+(u)| \ge |B_k^{D[S],+}(u)| + ke - \clip{(k-1)e - t}.
+  \end{equation}
+  Setting $Y_k := \Gamma^k(\{u\}) \setminus S$, $c_k := |Y_k \cap C|$, $\tau_k := |Y_k \cap T|$, $\sigma := |B_k^{D[S],+}(u)| - k d_{D[S]}^+(u)$, and $R := |(B_k^+(u) \cap S) \setminus B_k^{D[S],+}(u)|$, we have the exact identity
+  \begin{equation}\label{eq:frag-sat}
+    |B_k^+(u)| - k d_D^+(u) = \sigma + R + (c_k - e) - \bigl((k-1)e - \tau_k\bigr),
+  \end{equation}
+  which specializes to $\sigma + R + (c_k - e) - ((k-1)e - t)$ whenever $T \subseteq Y_k$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Expansion into $T$.} Let $Y \subseteq V \setminus S$ and suppose $|\Gamma(Y) \cap T| < t$, so that $T' := T \setminus \Gamma(Y) = V \setminus (S \cup C \cup \Gamma(Y))$ is nonempty. Set $W := S \cup Y$. Since $Y \cap S = \emptyset$ and $\Gamma(S) = S \cup C$, we have
+\[
+  \Gamma(W) = S \cup C \cup \Gamma(Y) = V \setminus T',
+\]
+so $W \cup \partial W = \Gamma(W) \ne V$; hence $W$ is a fragment. By minimality of $S$, $b(W) \ge b(S) = |C|$. On the other hand,
+\[
+  b(W) = |\Gamma(W)| - |W| = |S| + |C| + |\Gamma(Y) \cap T| - |S| - |Y| = |C| + |\Gamma(Y) \cap T| - |Y|,
+\]
+forcing $|\Gamma(Y) \cap T| \ge |Y|$. Thus $|\Gamma(Y) \cap T| \ge \min(|Y|, t)$ holds unconditionally.
+
+\emph{Ball transfer.} Fix $u \in S$ and set $Y_i := \Gamma^i(\{u\}) \setminus S$ and $y_i := |Y_i|$ for $i \ge 1$. Then $Y_1 = O_D(u) \setminus S \subseteq C$, so $y_1 = e$. For each $i \ge 1$, both $Y_1 \subseteq C$ and $\Gamma(Y_i) \cap T \subseteq T$ are contained in $Y_{i+1}$ and are disjoint (since $C \cap T = \emptyset$), so part~\textup{(1)} yields
+\[
+  y_{i+1} \ge e + |\Gamma(Y_i) \cap T| \ge e + \min(y_i, t).
+\]
+By induction on $i \ge 1$, we obtain $y_i \ge e + \min((i-1)e, t)$: the base $i = 1$ reads $y_1 = e$, and if $y_i \ge e + \min((i-1)e, t)$ then either $y_i \ge t$ (so $y_{i+1} \ge e + t$) or $y_i < t$ (so $y_i \ge ie$ and $\min(y_i, t) \ge \min(ie, t)$, giving $y_{i+1} \ge e + \min(ie, t)$). At $i = k$, since $u \in S$, we have $B_k^+(u) \setminus S = Y_k$ and $B_k^{D[S],+}(u) \subseteq B_k^+(u) \cap S$, so
+\[
+  |B_k^+(u)| \ge |B_k^{D[S],+}(u)| + y_k \ge |B_k^{D[S],+}(u)| + e + \min((k-1)e, t) = |B_k^{D[S],+}(u)| + ke - \clip{(k-1)e - t}.
+\]
+Decomposing $B_k^+(u) = B_k^{D[S],+}(u) \sqcup ((B_k^+(u) \cap S) \setminus B_k^{D[S],+}(u)) \sqcup (Y_k \cap C) \sqcup (Y_k \cap T)$ and subtracting $k d_D^+(u) = k d_{D[S]}^+(u) + ke$ gives \eqref{eq:frag-sat} directly, with $\tau_k = t$ whenever $T \subseteq Y_k$. Reversing all arcs yields the analogous $\PB(k)$ transfer bound on a reverse minimum fragment $S$ (minimizing $|I_D(X) \setminus X|$ with reverse exterior size $t$): for $u \in S$ with $f := |I_D(u) \setminus S|$ and $e := |O_D(u) \setminus S|$,
+\[
+  |B_k^-(u)| - k d_D^+(u) \ge \bigl(|B_k^{D[S],-}(u)| - k d_{D[S]}^+(u)\bigr) + k(f - e) - \clip{(k-1)f - t}. \qedhere
+\]
+\end{proof}
+
+We now prove our first main theorem, establishing all-$k$ $\PB(k)$ closures for $2$-regular digraphs, $3$-regular digraphs, and $k$-unambiguous digraphs.
+
+\begin{theorem}[All-$k$ $\PB(k)$ closures for regular and $k$-unambiguous digraphs]\label{thm:pb-regular}
+Fix an integer $k \ge 2$ and a finite loopless oriented digraph $D = (V, A) \in \QFree(k)$.
+\begin{enumerate}
+  \item \emph{$2$-regular pointwise ball growth and weighted $\PB(k)$.} If $D$ is $2$-regular, then every vertex $u \in V$ satisfies $|B_k^-(u)| \ge 2k$ and $|B_k^+(u)| \ge 2k$. Consequently, $p_0 = \frac{1}{n}\one$ certifies $P_k^\top p_0 \le 0$ (weighted $\PB(k)$, weighted $\CH(k)$, and weighted $\CH(k+1)$ when $D \in \QFree(k+1)$). In particular, weighted $\PB(k)$ holds for every $D \in \QFree(k)$ satisfying $\Delta^+(D) \le 2$ and $\delta^-(D) \ge 2$ (or $\Delta^-(D) \le 2$ and $\delta^+(D) \ge 2$, or Eulerian with $\Delta^+(D) \le 2$).
+  \item \emph{$3$-regular unweighted $\PB(k)$.} If $D$ is nonempty and $3$-regular, then there exist $u, v \in V$ such that $|B_k^+(u)| \ge 3k$ and $|B_k^-(v)| \ge 3k$. In particular, every $3$-regular $D \in \QFree(k)$ satisfies unweighted $\PB(k)$.
+  \item \emph{$k$-unambiguous and shortcut-free master closure.} Call $D$ \emph{$k$-unambiguous} if no pair $(u, v) \in V^2$ admits directed walks of two distinct lengths $1 \le r_1 < r_2 \le k$. Every $k$-unambiguous $D \in \QFree(k)$ satisfies weighted $\PB(k)$. More generally, for any $q \ge 4$ and $2 \le r \le \lfloor q/2 \rfloor$, every $D \in \QFree(q)$ that is $(q-r)$-unambiguous satisfies $v(M_{\mathrm{comp}}^{(q,r)}(D)) \le 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~\textup{(1)}: Tree-leaf contraction for $2$-regular digraphs.}
+By applying the claim to $D^\rev$, it suffices to prove $|B_k^-(u)| \ge 2k$ for every $u \in V$. If $k = 2$, orientation forbids $2$-cycles in $D[I_D(u)]$, so $I_D(u)$ contains a source $a$; then $I_D(a)$ is disjoint from $I_D(u) \cup \{u\}$, giving $|B_2^-(u)| \ge |I_D(u)| + |I_D(a)| = 4$.
+
+Assume now $k \ge 3$ and suppose for contradiction that some $u \in V$ satisfies $|B_k^-(u)| \le 2k - 1$. Put $X_r := B_r^-(u)$ for $1 \le r \le k$, $S_1 := I_D(u)$ ($|S_1| = 2$), and $S_{r+1} := X_{r+1} \setminus X_r$. For each $1 \le r \le k - 1$, $\QFree(k)$ implies $u \notin X_r$ and forbids arcs from $u$ into $X_r$. By $2$-regularity,
+\[
+  e(V \setminus X_r, X_r) = e(X_r, V \setminus X_r) \ge e(X_r, \{u\}) = 2.
+\]
+Every arc from $V \setminus X_r$ to $X_r$ originates in $S_{r+1}$, and each vertex in $S_{r+1}$ has out-degree $2$, so $|S_{r+1}| \ge 1$. Since $\sum_{r=2}^k |S_r| = |X_k| - |S_1| \le 2k - 3 < 2(k - 1)$, some $r \in \{1, \dots, k - 1\}$ satisfies $|S_{r+1}| = 1$; write $S_{r+1} = \{z\}$. Then $m := |X_r| \le |X_k| - (k - r) \le 2k - 2$, and $e(V \setminus X_r, X_r) = e(\{z\}, X_r) \le 2$, forcing equality $e(X_r, V \setminus X_r) = e(V \setminus X_r, X_r) = 2$. Thus the induced subgraph $H := D[X_r]$ has $e(H) = 2m - 2$, $\Delta^\pm(H) \le 2$, and $\delta^\pm(H) \ge 1$ (the two arcs leaving $X_r$ go from $I_D(u)$ to $u$, and the two entering $X_r$ come from $z$).
+
+Pick a shortest directed cycle $C$ in $H$, of length $L \ge k + 1 \ge 4$. Then $C$ is chordless, so $e(C) = L$, and $R := V(H) \setminus V(C)$ has size
+\[
+  |R| = m - L \le (2k - 2) - (k + 1) = k - 3 \le L - 4.
+\]
+We claim that $f(R) := e_H(C, R) + e_H(R, C) + e_H(R) \le 3|R|$. We argue by strong induction on $|R|$, the case $R = \emptyset$ being trivial. Let $H'$ be the induced subgraph on $C \cup R$. If some $w \in R$ has $d_{H'}^+(w) + d_{H'}^-(w) \le 3$, deleting $w$ reduces $f$ by at most $3$ and induction finishes. Otherwise, every $w \in R$ satisfies $d_{H'}^+(w) = d_{H'}^-(w) = 2$. Choose a weak component $K$ of $H'[R]$; its contribution to $f$ is $4|K| - e(K)$. If $e(K) \ge |K|$, deleting $K$ reduces $f$ by at most $3|K|$ and induction finishes. Otherwise $K$ is a tree of order $t := |K| \le L - 4$.
+
+Identify $V(C)$ with $\Z/L\Z$ along the directed cycle $0 \to 1 \to \dots \to L - 1 \to 0$, and write $\mathrm{dist}_C(x, y) := (y - x) \bmod L \in \{0, \dots, L-1\}$. For each $w \in V(K)$, set $I_C(w) := \{x \in C : x \to w\}$ and $O_C(w) := \{y \in C : w \to y\}$. Because each vertex of $C$ has already one in-arc and one out-arc on $C$ and $\Delta^\pm(H) \le 2$, the families $\{I_C(w)\}_{w \in V(K)}$ are pairwise disjoint, and the families $\{O_C(w)\}_{w \in V(K)}$ are pairwise disjoint. Moreover, $|I_C(w)| = 2 - d_K^-(w)$, $|O_C(w)| = 2 - d_K^+(w)$, and $I_C(w) \cap O_C(w) = \emptyset$. For any directed path $w_a \to^p w_b$ of length $p \ge 0$ in $K$, and any $x \in I_C(w_a)$ and $y \in O_C(w_b)$, we have the \emph{bounce invariant}
+\begin{equation}\label{eq:bounce}
+  1 \le \mathrm{dist}_C(x, y) \le p + 2.
+\end{equation}
+Indeed, $x = y$ gives a directed cycle $x \to w_a \to^p w_b \to x$ of length $p + 2 \le t + 1 \le L - 3 < L$, while $\mathrm{dist}_C(x, y) = d \ge p + 3$ gives a directed cycle $x \to w_a \to^p w_b \to y \leadsto_C x$ of length $p + 2 + (L - d) \le L - 1 < L$, both contradicting minimality of $L$.
+
+We show by induction on $t = |V(K)| \in [1, L - 4]$ that no tree $K$ admits pairwise disjoint families $\{I_C(w)\}, \{O_C(w)\} \subseteq \Z/L\Z$ satisfying $|I_C(w)| = 2 - d_K^-(w)$, $|O_C(w)| = 2 - d_K^+(w)$, $I_C(w) \cap O_C(w) = \emptyset$, and \eqref{eq:bounce}.
+For $t = 1$, $O_C(w) = \{y_1, y_2\}$ with $y_1 \ne y_2$, so \eqref{eq:bounce} at $p = 0$ forces $I_C(w) \subseteq \{y_1 - 1, y_1 - 2\} \cap \{y_2 - 1, y_2 - 2\} \pmod L$; since $L \ge 4$, this intersection has size at most $1$ (equality would force $y_1 - 1 \equiv y_2 - 2$ and $y_1 - 2 \equiv y_2 - 1$, hence $2 \equiv 0 \pmod L$), contradicting $|I_C(w)| = 2$.
+For $t \ge 2$ (which forces $L \ge 6$), pick a leaf $w_1$ of $K$ adjacent to a unique neighbor $u \in V(K)$, and set $K' := K - w_1$.
+If $w_1 \to u$, then $|O_C(w_1)| = 1$ (say $O_C(w_1) = \{y_0\}$) and $|I_C(w_1)| = 2$, so \eqref{eq:bounce} at $p = 0$ forces $I_C(w_1) = \{y_0 - 1, y_0 - 2\}$. Keep $O_C' := O_C|_{K'}$ and define $I_C'(u) := I_C(u) \cup \{y_0 - 1\}$ (leaving other $I_C(w)$ unchanged). Pairwise disjointness holds since $y_0 - 1 \in I_C(w_1)$, and $|I_C'(u)| = |I_C(u)| + 1 = 2 - d_{K'}^-(u)$. For any path $u \to^p w_b$ ($p \ge 0$) in $K'$ and any $y \in O_C(w_b)$, prepending $w_1 \to u$ and applying \eqref{eq:bounce} to $y_0 - 1 \in I_C(w_1)$ gives $\mathrm{dist}_C(y_0 - 1, y) \ge 1$ (at $p = 0$, this gives $y_0 - 1 \notin O_C(u)$), while applying \eqref{eq:bounce} to $y_0 - 2 \in I_C(w_1)$ gives $1 \le \mathrm{dist}_C(y_0 - 2, y) \le p + 3$; since $y \ne y_0 - 1$, we have $\mathrm{dist}_C(y_0 - 2, y) \ge 2$ and thus $1 \le \mathrm{dist}_C(y_0 - 1, y) = \mathrm{dist}_C(y_0 - 2, y) - 1 \le p + 2$, contradicting the inductive hypothesis on $K'$.
+If $u \to w_1$, the exact dual argument sets $I_C' := I_C|_{K'}$ and $O_C'(u) := O_C(u) \cup \{x_0 + 1\}$ where $I_C(w_1) = \{x_0\}$ and $O_C(w_1) = \{x_0 + 1, x_0 + 2\}$, again yielding a contradiction.
+
+Thus $f(R) \le 3|R|$ holds, whence
+\[
+  2m - 2 = e(H) = e(C) + f(R) \le L + 3(m - L) = 3m - 2L,
+\]
+so $2L \le m + 2 \le 2k$, giving $L \le k$, contradicting $\QFree(k)$. Therefore $|B_k^-(u)| \ge 2k$ and $|B_k^+(u)| \ge 2k$ for all $u \in V$. For the degree corollaries, take a vertex-minimal (hence strongly connected, with $\delta^+ \ge 2$) counterexample to unweighted $\PB(k)$: any of the three conditions forces $D$ to be $2$-regular, contradicting $|B_k^-(u)| \ge 2k$. By Proposition~\ref{prop:pb-reductions}\textup{(1)}, weighted $\PB(k)$ follows.
+
+\medskip
+\emph{Part~\textup{(2)}: $3$-regular unweighted $\PB(k)$.}
+By passing to $D^\rev$, it suffices to find $u \in V$ with $|B_k^+(u)| \ge 3k$. Restricting to a terminal strongly connected component (which has no outgoing arcs and thus remains $3$-regular in $\QFree(k)$), we may assume $D$ is strongly connected. Note that by $3$-regularity, every $X \subseteq V$ satisfies $e(V \setminus X, X) = e(X, V \setminus X)$, and $\QFree(k)$ implies that for every $u \in V$ the set $F := B_{k-1}^+(u)$ misses $u$ and $I_D(u)$, so $|F| \le |V| - 4$.
+
+We first establish an exterior-size lower bound: \emph{if $\emptyset \ne S \subsetneq V$ satisfies $a := b(S) \in \{1, 2\}$ and $T := V \setminus (S \cup \partial S) \ne \emptyset$, then $|T| > 2k - a$.} Indeed, $D[T]$ cannot be acyclic: a source $w$ of $D[T]$ would receive all $3$ of its in-arcs from $V \setminus T = S \cup \partial S$, and since $e(S, T) = 0$ all $3$ would come from $\partial S$, contradicting $|\partial S| = a \le 2$. Let $C$ be a shortest directed cycle in $D[T]$, of length $g \ge k + 1 \ge 3$. Then $C$ is chordless, so $e(C) = g$, $e(C, V \setminus C) = e(V \setminus C, C) = 2g$, and $e(S, C) = 0$. By $3$-regularity, $e(C, S) \le e(V \setminus S, S) = e(S, V \setminus S) = e(S, \partial S)$, so
+\begin{align*}
+  e(C, T \setminus C) + e(T \setminus C, C)
+  &= 4g - e(C, S) - e(C, \partial S) - e(\partial S, C) \\
+  &\ge 4g - \bigl(e(S, \partial S) + e(C, \partial S)\bigr) - e(\partial S, C)
+  \ge 4g - 3a - 3a = 4g - 6a,
+\end{align*}
+since each vertex of $\partial S$ has in-degree $3$ and out-degree $3$. Moreover, every $x \in T \setminus C$ satisfies $d_C^-(x) + d_C^+(x) \le 3$. If both $d_C^-(x)$ and $d_C^+(x)$ are positive, identify $V(C)$ with $\Z/g\Z$ along $C$; minimality of $C$ and orientation force $(j - i) \bmod g \in \{1, 2\}$ for every $i \in I_C(x)$ and $j \in O_C(x)$. If $d_C^-(x) + d_C^+(x) \ge 4$, then either $g = 3$ (contradicting $I_C(x) \cap O_C(x) = \emptyset$), or $g \ge 4$ and one of the following occurs: $d_C^+(x) \ge 2$ with $i_1 \ne i_2$ in $I_C(x)$ (forcing $O_C(x) \subseteq \{i_1+1, i_1+2\} \cap \{i_2+1, i_2+2\}$, which has size $\le 1$ since $g \ge 4$), or $d_C^-(x) = 3$ and $d_C^+(x) = 1$ with $O_C(x) = \{j\}$ (forcing $I_C(x) \subseteq \{j-1, j-2\}$, of size $2$). Thus every $x \in T \setminus C$ contributes at most $3$ incidences with $C$, giving
+\[
+  3(|T| - g) \ge 4g - 6a \implies 3|T| \ge 7g - 6a \ge 7(k + 1) - 6a = 3(2k - a) + (k + 7 - 3a) > 3(2k - a)
+\]
+for all $k \ge 2$ and $a \in \{1, 2\}$.
+
+Now suppose for contradiction that $|B_k^+(u)| \le 3k - 1$ for every $u \in V$. For any $u \in V$, put $B_r := B_r^+(u)$ ($1 \le r \le k$). Since $|B_1| = 3$ and $|B_k| \le 3k - 1$, let $j \in \{2, \dots, k\}$ be the largest index with $|B_j \setminus B_{j-1}| \le 2$, and set $F := B_{j-1}$. By strong connectivity and $B_j \setminus B_{j-1} = \partial F$, we have $1 \le b(F) \le 2$. Moreover, $|B_r \setminus B_{r-1}| \ge 3$ for all $r > j$, so
+\[
+  |F| + b(F) = |B_j| \le |B_k| - 3(k - j) \le (3k - 1) - 3(k - j) = 3j - 1,
+\]
+and hence $|F| \le 3j - 2$. Observe that if $S \subseteq V$ contains $u$, satisfies $b(S) = 2$, and has $b(X) \ge 3$ for every proper nonempty subset $X \subsetneq S$, then each layer $(B_r \setminus B_{r-1}) \cap S$ ($1 \le r \le j - 1$) is nonempty: setting $B_0 := \{u\}$, if $(B_r \setminus B_{r-1}) \cap S = \emptyset$ then $S \cap B_{r-1}$ is nonempty, proper in $S$ (since $u \in S$ and if $r = 1$, $u \in S \cap B_0$ while $O_D(u) \cap S \ne \emptyset$ by $b(S) = 2$; if $r \ge 2$, $S \cap B_{r-1} \subseteq F$ omits $u$), and has $\partial(S \cap B_{r-1}) \subseteq \partial S$ (no arc inside $S$ leaves $S \cap B_{r-1}$), giving $b(S \cap B_{r-1}) \le b(S) = 2$, a contradiction. Consequently, $|S \cap F| \ge j - 1$ (so $|F \setminus S| = |F| - |S \cap F| \le 2j - 1$), $S \cap F$ is nonempty and proper in $S$ (as $u \in S \setminus F$ by $\QFree(k)$), and hence $b(S \cap F) \ge 3$. By \eqref{eq:b-submod},
+\begin{equation}\label{eq:b-union}
+  b(S \cup F) \le b(S) + b(F) - b(S \cap F) \le 2 + 2 - 3 = 1.
+\end{equation}
+
+We split into two cases depending on whether there exists a nonempty set $W$ with $b(W) = 1$ and $T_W := V \setminus (W \cup \partial W) \ne \emptyset$.
+
+\emph{Case~1: such a $W$ exists.} Choose $W$ inclusion-minimal among all nonempty sets with $b(W) = 1$ and $T_W \ne \emptyset$. By the exterior bound, $|T_W| > 2k - 1$. Notice that every proper nonempty subset $X \subsetneq W$ satisfies $V \setminus (X \cup \partial X) \supseteq T_W \ne \emptyset$, so minimality of $W$ gives $b(X) \ge 2$. Since $|\partial W| = 1$, this forces $e(X, W \setminus X) \ge 1$ for every proper nonempty $X \subsetneq W$; hence $D[W]$ is strongly connected. Also $|W| \ge 3$ (a singleton has $b = 3$, and an oriented pair has $b \ge 2$). Picking any $w_0 \in W$, we have $\partial(W \setminus \{w_0\}) \subseteq \partial W \cup \{w_0\}$, so $b(W \setminus \{w_0\}) \le 2$. Let $S$ be an inclusion-minimal nonempty proper subset of $W$ with $b(S) \le 2$. Then $b(S) = 2$, and every proper nonempty $X \subsetneq S$ satisfies $b(X) \ge 3$. By strong connectivity of $D[W]$, pick an arc $z \to u$ with $z \in W \setminus S$ and $u \in S$, and construct $j \in \{2, \dots, k\}$ and $F := B_{j-1}^+(u)$ as above. By $\QFree(k)$, $z \notin F$, so $U := S \cup F$ omits $z$. By \eqref{eq:b-union}, $b(U) \le 1$ and $|F \setminus S| \le 2j - 1$. Now $W \cap U$ contains $S$ and omits $z$, so minimality of $W$ gives $b(W \cap U) \ge 2$. Applying \eqref{eq:b-submod} to $W$ and $U$ yields
+\[
+  b(W \cup U) \le b(W) + b(U) - b(W \cap U) \le 1 + 1 - 2 = 0.
+\]
+By strong connectivity, $W \cup U = V$, so $T_W \subseteq V \setminus W \subseteq U \setminus S = F \setminus S$. Therefore
+\[
+  2k - 1 < |T_W| \le |F \setminus S| \le 2j - 1 \le 2k - 1,
+\]
+a contradiction.
+
+\emph{Case~2: no such $W$ exists.} Pick any $u_0 \in V$ and form $F_0 := B_{j_0 - 1}^+(u_0)$ as above, so $1 \le b(F_0) \le 2$ and $|F_0| \le |V| - 4$. Let $S$ be a globally inclusion-minimal nonempty set with $b(S) \le 2$. Then $|S| \le |F_0| \le |V| - 4$, so $|S \cup \partial S| \le |V| - 2$ and $T := V \setminus (S \cup \partial S)$ is nonempty. By the Case~2 assumption, $b(S) = 2$, and every proper nonempty $X \subsetneq S$ satisfies $b(X) \ge 3$. By the exterior bound, $|T| > 2k - 2$. Pick any $u \in S$ and construct $j \in \{2, \dots, k\}$ and $F := B_{j-1}^+(u)$ as above. By \eqref{eq:b-union}, $b(S \cup F) \le 1$ and $|F \setminus S| \le 2j - 1$. By the Case~2 assumption, $S \cup F$ cannot have $b(S \cup F) = 1$ with nonempty exterior; hence either $S \cup F = V$ or $|V \setminus (S \cup F)| = 1$ (with that single vertex forming $\partial(S \cup F)$). Therefore $|V \setminus S| \le |F \setminus S| + 1 \le 2j$, and since $|\partial S| = 2$,
+\[
+  2k - 2 < |T| = |V \setminus S| - 2 \le 2j - 2 \le 2k - 2,
+\]
+a contradiction. This proves unweighted $\PB(k)$ for all $3$-regular $D \in \QFree(k)$.
+
+\medskip
+\emph{Part~\textup{(3)}: $k$-unambiguous and shortcut-free master closure.}
+Fix $x \in \Delta_V$, let $S \subseteq \supp(x)$ be a terminal strongly connected component of $D[\supp(x)]$, and work inside $D[S]$ (so $x_i > 0$ for all $i \in S$). If $|S| = 1$, then $d_i(x) = 0$ and all inequalities hold trivially; assume $|S| \ge 2$, so every $i \in S$ has $d_i := (Ax)_i > 0$ and $l_i := (A^\top x)_i > 0$. Define the irreducible row-stochastic matrix $P_{ij} := A_{ij} x_j / d_i$ on $S$, and let $\pi > 0$ ($\sum_{i \in S} \pi_i = 1$) be its unique stationary distribution ($\pi^\top P = \pi^\top$). For each $t \ge 1$, let $S_t$ be the indicator matrix of pairs $(i, j)$ joined by a directed walk of length $t$ in $D[S]$ (zero diagonal under $\QFree(t)$), and write $s_t(i) := (S_t x)_i > 0$ and $s_t^{\mathrm{rev}}(i) := (S_t^\top x)_i > 0$.
+
+First, define two probability kernels $R_{ji} := \pi_i P_{ij} / \pi_j$ and $Q_{ji} := A_{ij} x_i / l_j$ supported on incoming arcs of $j$. By nonnegativity of the Kullback--Leibler divergence,
+\begin{equation}\label{eq:ent-I}
+  \text{(I)}\qquad \sum_{i \in S} \pi_i \log\frac{l_i}{d_i}
+  = \sum_{j \in S} \pi_j \sum_{i : i \to j} R_{ji} \log\frac{R_{ji}}{Q_{ji}} \ge 0,
+\end{equation}
+using $\sum_{i, j} \pi_i P_{ij} \log(\pi_i / \pi_j) = 0$ (stationarity of $\pi$) and $\sum_{i, j} \pi_i P_{ij} \log(x_j / x_i) = 0$ (again by $\sum_i \pi_i P_{ij} = \pi_j$).
+Second, for every arc $i \to j$ in $D[S]$ and every $t \ge 1$, prepending $i \to j$ shows that every $t$-step out-neighbor of $j$ is a $(t+1)$-step out-neighbor of $i$, so $s_{t+1}(i) \ge s_t(j)$; dually, $s_{t+1}^{\mathrm{rev}}(j) \ge s_t^{\mathrm{rev}}(i)$. Taking expectations with respect to $\pi_i P_{ij}$ and using stationarity of $\pi$ gives
+\begin{equation}\label{eq:ent-II-III}
+  \text{(II)}_t\quad \sum_{i \in S} \pi_i \log\frac{s_{t+1}(i)}{s_t(i)} \ge 0,
+  \qquad
+  \text{(III)}_t\quad \sum_{i \in S} \pi_i \log\frac{s_{t+1}^{\mathrm{rev}}(i)}{s_t^{\mathrm{rev}}(i)} \ge 0.
+\end{equation}
+In particular, summing $\text{(III)}_t$ gives $\sum_{i \in S} \pi_i \log(s_t^{\mathrm{rev}}(i) / l_i) \ge 0$ for every $t \ge 1$. Adding \eqref{eq:ent-I} yields $\sum_{i \in S} \pi_i \log(s_t^{\mathrm{rev}}(i) / d_i) \ge 0$, and summing over $t = 1, \dots, k$ gives
+\[
+  \sum_{i \in S} \pi_i \log\frac{\prod_{t=1}^k s_t^{\mathrm{rev}}(i)}{d_i^k} \ge 0.
+\]
+Hence some $v \in S$ satisfies $d_v^k \le \prod_{t=1}^k s_t^{\mathrm{rev}}(v)$. By AM--GM, $k d_v \le \sum_{t=1}^k s_t^{\mathrm{rev}}(v)$. When $D$ is $k$-unambiguous, the backward shells $S_1^\top, \dots, S_k^\top$ have pairwise disjoint supports, so $\sum_{t=1}^k S_t^\top \le H_k^\top$ and thus $k d_v \le (H_k^\top x)_v$, i.e., $(P_k(D)x)_v \le 0$.
+
+For the complementary-ball assertion, fix $q \ge 4$, $2 \le r \le \lfloor q/2 \rfloor$, and set $s := q - r \ge r$. Form the nonnegative combination
+\[
+  \frac{q}{2}\text{(I)}
+  + \sum_{t=2}^r \bigl(\text{(II)}_{t-1}^{\mathrm{cum}} + \text{(III)}_{t-1}^{\mathrm{cum}}\bigr)
+  + \frac{1}{2}\sum_{t=r+1}^s \bigl(\text{(II)}_{t-1}^{\mathrm{cum}} + \text{(III)}_{t-1}^{\mathrm{cum}}\bigr) \ge 0,
+\]
+where $\text{(II)}_{t-1}^{\mathrm{cum}} := \sum_{i \in S} \pi_i \log(s_t(i)/d_i) \ge 0$ and $\text{(III)}_{t-1}^{\mathrm{cum}} := \sum_{i \in S} \pi_i \log(s_t^{\mathrm{rev}}(i)/l_i) \ge 0$. The coefficient of $\log l_i$ is $\frac{q}{2} - (r - 1) - \frac{q - 2r}{2} = 1$, and the coefficient of $\log d_i$ is $-\frac{q}{2} - (r - 1) - \frac{q - 2r}{2} = -(q - 1)$. Thus some $v \in S$ satisfies
+\[
+  d_v^{q-1} \le l_v \cdot \prod_{t=2}^r s_t(v) s_t^{\mathrm{rev}}(v) \cdot \prod_{t=r+1}^s \bigl(s_t(v) s_t^{\mathrm{rev}}(v)\bigr)^{1/2}.
+\]
+The total exponent on the right is $1 + 2(r - 1) + (s - r) = q - 1$. Weighted AM--GM yields
+\[
+  (q - 1) d_v \le l_v + \sum_{t=2}^r \bigl(s_t(v) + s_t^{\mathrm{rev}}(v)\bigr) + \frac{1}{2}\sum_{t=r+1}^s \bigl(s_t(v) + s_t^{\mathrm{rev}}(v)\bigr).
+\]
+Adding $d_v$ to both sides and using $s$-unambiguity (so $A + \sum_{t=2}^r S_t = H_r$ and $A + \sum_{t=2}^s S_t = H_s$, whence $A + \sum_{t=2}^r S_t + \frac{1}{2}\sum_{t=r+1}^s S_t = \frac{1}{2}(H_r + H_s)$) yields $q d_v \le (H_{\mathrm{comp}}^{(q,r)} x)_v$, i.e., $(M_{\mathrm{comp}}^{(q,r)}(D)x)_v \le 0$.
+\end{proof}
+
+As a direct companion to Theorem~\ref{thm:pb-regular}\textup{(1)} linking $\PB$ to the complementary-ball slice $\overline{G}_q$ of Section~\ref{sec:complementary}, we record the unweighted maximum-out-degree-$2$ closure for all $q \ge 3$.
+
+\begin{proposition}[Unweighted $\Delta^+ \le 2$ closure for $\overline{G}_q$]\label{prop:delta2-comp}
+For every $q \ge 3$ and every finite nonempty oriented digraph $D = (V, A) \in \QFree(q)$ with $\Delta^+(D) \le 2$, we have $\min_{u \in V} (\overline{G}_q(D)\one)_u \le 0$.
+\end{proposition}
+
+\begin{proof}
+Restrict to a terminal strongly connected component $S \subseteq V$; this preserves $\Delta^+ \le 2$ and $\QFree(q)$ without increasing $(\overline{G}_q \one)_u$ for $u \in S$, so assume $D$ is strongly connected. If some $u \in V$ has $d_D^+(u) = 1$, then $d_D^-(u) \ge 1$ by strong connectivity. Setting $r = \lfloor q/2 \rfloor$ and $s = \lceil q/2 \rceil$, greedy forward and backward walks of length $s$ from $u$ visit distinct vertices (by $\QFree(q)$), giving $|B_r^\pm(u)| \ge r$ and $|B_s^\pm(u)| \ge s$, so $(\overline{G}_q \one)_u \le q - \frac{1}{2}(2r + 2s) = 0$.
+
+Otherwise $D$ is $2$-out-regular. We show by induction on $1 \le t \le s$ that every $u \in V$ satisfies $|B_t^+(u)| \ge \min(2t, q + 1)$. The base $t = 1$ gives $|B_1^+(u)| = 2$. For $t < s$, if $D[B_t^+(u)]$ contains a directed cycle, that cycle has length $\ge q + 1$ by $\QFree(q)$, so $|B_{t+1}^+(u)| \ge |B_t^+(u)| \ge q + 1$. Otherwise $D[B_t^+(u)]$ is acyclic and contains a sink $w$; its two out-neighbors lie outside $B_t^+(u)$ and are distinct from $u$ (since $t + 1 \le s < q$ and $D \in \QFree(q)$), giving $|B_{t+1}^+(u)| \ge |B_t^+(u)| + 2$. Since $2r \le 2s \le q + 1$, we obtain $|B_r^+(u)| \ge 2r$ and $|B_s^+(u)| \ge 2s$ for all $u \in V$. Summing over $u \in V$ cancels forward and backward ball counts ($\sum_u |B_t^-(u)| = \sum_u |B_t^+(u)|$), yielding
+\[
+  \sum_{u \in V} (\overline{G}_q \one)_u = 2qn - \sum_{u \in V} \bigl(|B_r^+(u)| + |B_s^+(u)|\bigr) \le 2qn - (2r + 2s)n = 0,
+\]
+so some $u \in V$ satisfies $(\overline{G}_q \one)_u \le 0$.
+\end{proof}
+
+We now turn to symmetric families—Abelian and non-Abelian Cayley graphs and vertex-transitive digraphs. We first give a self-contained proof of Kneser's addition theorem \cite{Kneser1953}. For any subset $X$ of an Abelian group $G$, write $\operatorname{per}(X) := \{g \in G : g + X = X\}$ for its period subgroup.
+
+\begin{lemma}[Kneser's addition theorem]\label{lem:kneser}
+Let $G$ be a finite Abelian group and $A_1, \dots, A_t \subseteq G$ ($t \ge 2$) nonempty subsets. Putting $K := \operatorname{per}(A_1 + \dots + A_t)$, we have
+\begin{equation}\label{eq:kneser}
+  |A_1 + \dots + A_t| \ge \sum_{j=1}^t |A_j + K| - (t - 1)|K|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first prove the case $t = 2$ for nonempty $U, V \subseteq G$ by induction on $|U + V| + |U|$. Let $K := \operatorname{per}(U + V)$. If $K \ne \{0\}$, passing to the quotient $G/K$ strictly decreases $|U + V|$ while leaving the inequality unchanged after multiplying by $|K|$, so induction concludes. Assume therefore $K = \{0\}$, and suppose for contradiction that $|U + V| \le |U| + |V| - 2$. Then $|U| \ge 2$; pick distinct $u_1, u_2 \in U$. Since $K = \{0\}$, we have $u_1 - u_2 \notin \operatorname{per}(V)$, so there exists $v_1 \in V$ with $v_1 + u_1 - u_2 \notin V$. Translating $V$ by $u_2 - v_1$ (which preserves $|V|$, $|U+V|$, and $K$), we obtain $u_2 \in U \cap V$ and $u_1 \notin V$. Thus $I := U \cap V$ is nonempty and strictly contained in $U$; set $J := U \cup V$. Then $|I| + |J| = |U| + |V|$ and $I + J \subseteq U + V$.
+
+Consider the family $\mathcal{Z}$ of nonempty subsets $Z \subseteq U + V$ satisfying $|Z| + |H_Z| \ge |I| + |J + H_Z|$, where $H_Z := \operatorname{per}(Z)$. Since $|I + J| + |I| < |U + V| + |U|$, induction applied to $(I, J)$ shows that $Z = I + J$ satisfies $|I + J| + |H_Z| \ge |I + H_Z| + |J + H_Z| \ge |I| + |J + H_Z|$, so $\mathcal{Z} \ne \emptyset$. Choose $Z \in \mathcal{Z}$ minimizing $|H_Z|$, and among those maximizing $|Z|$; write $H := H_Z$. Note $|H| \ge 2$, because $|H| = 1$ would give $|U + V| \ge |Z| \ge |I| + |J| - 1 = |U| + |V| - 1$. Since $\operatorname{per}(U + V) = \{0\}$, $H$ does not stabilize $U + V$, so some $H$-coset partially meets $U + V$. Pick $a' \in U$ and $b' \in V$ with $a' + b'$ in this partial coset, and put $a := a' + H$, $b := b' + H$. Because $Z$ is a union of $H$-cosets contained in $U + V$, we have $Z \cap (a + b) = \emptyset$.
+
+Set $U_1 := U \cap a$, $V_1 := V \cap b$, $U_2 := U \cap b$, $V_2 := V \cap a$. For any index $i \in \{1, 2\}$ with $U_i, V_i$ nonempty, put $W_i := U_i + V_i \subseteq a + b$ and $K_i := \operatorname{per}(W_i)$. Since $W_i$ is a nonempty proper subset of $a + b$ (proper because $a + b \not\subseteq U + V$), the set $Z \cup W_i \subseteq U + V$ has $a + b$ as its unique partial $H$-coset, whence $\operatorname{per}(Z \cup W_i) = K_i < H$. By choice of $(Z, H)$ (as $|Z \cup W_i| > |Z|$ and $|K_i| < |H|$), we have $|Z| + |W_i| + |K_i| < |I| + |J + K_i|$. Subtracting $|Z| + |H| \ge |I| + |J + H|$ and applying the induction hypothesis to $(U_i, V_i)$ (since $W_i \cap Z = \emptyset$ gives $|W_i| < |U + V|$) yields
+\begin{equation}\label{eq:kneser-step}
+  |J + H| - |J + K_i| < |H| - |W_i| - |K_i| \le |H| - |U_i + K_i| - |V_i + K_i|.
+\end{equation}
+If $a = b$, then $(J + K_1) \cap a = (U_1 \cup V_1) + K_1$, so $|J + H| - |J + K_1| \ge |H| - |U_1 + K_1| - |V_1 + K_1|$, contradicting \eqref{eq:kneser-step}. Thus $a \ne b$. If $U_2 = \emptyset$, then $J \cap b = V_1$ and $|J + H| - |J + K_1| \ge |b \setminus (V_1 + K_1)| = |H| - |V_1 + K_1|$, contradicting \eqref{eq:kneser-step}; symmetrically $V_2 \ne \emptyset$.
+
+Hence \eqref{eq:kneser-step} holds for both $i = 1, 2$. Relabeling so that $|K_1| \ge |K_2|$, note that $|J + H| - |J + K_1| \ge 0$ implies $|H| > |U_1 + K_1| + |V_1 + K_1|$. Since $|H|$, $|U_1 + K_1|$, and $|V_1 + K_1|$ are multiples of $|K_1|$, we get
+\[
+  |H| \ge |U_1 + K_1| + |V_1 + K_1| + |K_1| \ge |U_1| + |V_1| + |K_1|.
+\]
+For $i = 2$, set $e := |(a \cup b) \setminus J| \le |J + H| - |J|$ (since $a \cup b \subseteq J + H$). Using $|Z| \le |U + V| - |W_2|$, $|U| + |V| - |U + V| \ge 2$, and induction on $(U_2, V_2)$, we obtain
+\[
+  |H| \ge |I| + |J + H| - |Z| \ge |I| + |J| + e - |U + V| + |W_2| > e + |W_2| \ge e + |U_2| + |V_2| - |K_2|.
+\]
+Adding these two inequalities and using $|K_1| \ge |K_2|$ yields
+\[
+  2|H| > e + |U_1| + |V_1| + |U_2| + |V_2| \ge e + |J \cap (a \cup b)| = |a \cup b| = 2|H|,
+\]
+a contradiction. This proves the case $t = 2$.
+
+For general $t \ge 3$, pass to the quotient $\overline{G} := G/K$ with $\overline{A}_j := (A_j + K)/K$, so that $\operatorname{per}(\overline{A}_1 + \dots + \overline{A}_t) = \{0\}$. Putting $\overline{B} := \overline{A}_1 + \dots + \overline{A}_{t-1}$, we have $\operatorname{per}(\overline{B}) \le \operatorname{per}(\overline{B} + \overline{A}_t) = \{0\}$. Applying the $t = 2$ case to $(\overline{B}, \overline{A}_t)$ and the inductive hypothesis to $\overline{B}$ gives $|\overline{A}_1 + \dots + \overline{A}_t| \ge |\overline{B}| + |\overline{A}_t| - 1 \ge \sum_{j=1}^t |\overline{A}_j| - (t - 1)$. Multiplying by $|K|$ yields \eqref{eq:kneser}.
+\end{proof}
+
+\begin{theorem}[Abelian and non-Abelian Cayley closures]\label{thm:kneser-cayley}
+Let $q \ge 2$ be an integer.
+\begin{enumerate}
+  \item \emph{Abelian Cayley closure via Kneser.} Let $G$ be a finite Abelian group, $S \subseteq G$ satisfy $0 \notin S$ and $S \cap (-S) = \emptyset$, and $D = \mathrm{Cay}(G, S)$ (arcs $g \to g + s$, $s \in S$) lie in $\QFree(q)$ with $d := |S|$. Then $|G| \ge qd + 1$, and for every $1 \le t \le q$,
+  \begin{equation}\label{eq:abelian-ball}
+    |B_t^+(0)| = |B_t^-(0)| \ge td.
+  \end{equation}
+  Consequently, the uniform dual $y = \frac{1}{|G|}\one$ certifies $v(M_{\mathrm{comp}}^{(q,r)}(D)) \le 0$ ($1 \le r \le \lfloor q/2 \rfloor$, including $\overline{G}_q$), $v(G_{a,b}(D)) \le 0$ ($a + b = q$), $v(P_t(D)) \le 0$ ($1 \le t \le q$), and half-girth $v(\overline{G}_{2q}(D)) \le 0$.
+  \item \emph{Non-Abelian vertex-transitive and Cayley Hall closure.} Let $D = (V, A)$ be a finite vertex-transitive loopless oriented digraph of degree $d$. Then for every $x \in V$,
+  \begin{equation}\label{eq:hamidoune-hall}
+    \forall S \subseteq O_D(x),\quad |O_D(S) \setminus O_D(x)| \ge |S|,
+    \qquad
+    \forall T \subseteq I_D(x),\quad |I_D(T) \setminus I_D(x)| \ge |T|.
+  \end{equation}
+  In particular, $D$ satisfies $\BHall$ and $\EQC(2)$; if $D \in \QFree(4)$, then $4d + 1 \le |V|$ (literal $\CH(4)$). For any finite (possibly non-Abelian) group $G$, $S \subseteq G$ with $S \cap S^{-1} = \emptyset$, and $T \subseteq S$, both $|ST \setminus S| \ge |T|$ and $|TS \setminus S| \ge |T|$ hold.
+  \item \emph{Dyadic-sum vertex-transitive closure.} Let $D = (V, A)$ be a finite vertex-transitive loopless oriented digraph of degree $d$. For every integer $a \ge 1$, if $D \in \QFree(2^a)$ then $|B_{2^a}^+(x)| = |B_{2^a}^-(x)| \ge 2^a d$ for all $x \in V$, so $D$ satisfies weighted $\PB(2^a)$ and $v(\overline{G}_{2^{a+1}}(D)) \le 0$. More generally, for all $a, b \ge 1$, if $D \in \QFree(2^a + 2^b)$ then $y = \frac{1}{|V|}\one$ certifies $v(M_{\mathrm{comp}}^{(2^a+2^b, 2^a)}(D)) \le 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~\textup{(1)}.} Set $S_0 := \{0\} \cup S$. Then $B_t^+(0) = (tS_0) \setminus \{0\}$ and $B_t^-(0) = -B_t^+(0)$, so $|B_t^+(0)| = |B_t^-(0)|$. First let $1 \le t \le q - 1$ and put $K := \operatorname{per}(tS_0)$. If some $s \in S$ lay in $K$, then since $0 \in tS_0$ we would have $-s \in K \subseteq tS_0$, yielding a closed walk of length at most $t + 1 \le q$ and contradicting $\QFree(q)$. Hence $S \cap K = \emptyset$, so $|S_0 + K| - |K| = |(S_0 + K) \setminus K| \ge |S| = d$. By Lemma~\ref{lem:kneser} (and trivially at $t = 1$),
+\[
+  |tS_0| \ge t|S_0 + K| - (t - 1)|K| = t\bigl(|S_0 + K| - |K|\bigr) + |K| \ge td + 1,
+\]
+giving $|B_t^+(0)| \ge td$. At $t = q - 1$, the set $-S$ is disjoint from $(q - 1)S_0$ by $\QFree(q)$, so $|G| \ge |(q - 1)S_0| + |S| \ge qd + 1$.
+
+Now let $t = q$ and put $K := \operatorname{per}(qS_0)$, $S_1 := S \cap K$, and $S_2 := S \setminus K$. The subgroup Cayley graph $\mathrm{Cay}(K, S_1)$ lies in $\QFree(q)$, so the bound just proved yields $|K| \ge q|S_1| + 1$. Moreover, $S_2 \subseteq (S_0 + K) \setminus K$ gives $|S_0 + K| - |K| \ge |S_2|$. Applying Lemma~\ref{lem:kneser} to $qS_0$ yields
+\[
+  |qS_0| \ge q\bigl(|S_0 + K| - |K|\bigr) + |K| \ge q|S_2| + q|S_1| + 1 = qd + 1,
+\]
+so $|B_q^+(0)| \ge qd$. Since $D$ is $d$-regular and every vertex has identical ball sizes, the uniform vector $y = \frac{1}{|G|}\one$ gives $(M_{\mathrm{comp}}^{(q,r)}(D)^\top y)_v = qd - \frac{1}{2}(2|B_r^+(0)| + 2|B_{q-r}^+(0)|) \le qd - (r + q - r)d = 0$, and identically for $G_{a,b}(D)$, $P_t(D)$ ($1 \le t \le q$), and $\overline{G}_{2q}(D) = 2qA - H_q - H_q^\top$.
+
+\medskip
+\emph{Part~\textup{(2)}.} We adapt Hamidoune's submodular-atom argument \cite{Hamidoune1981,Hamidoune1987}. If $d = 0$, \eqref{eq:hamidoune-hall} is trivial; assume $d \ge 1$. For each $x \in V$, call $X \subseteq V$ an \emph{$x$-set} if $x \in X$ and $X \cap I_D(x) = \emptyset$. The set $\{x\}$ is an $x$-set. Let $K_x$ be the unique inclusion-minimal $x$-set minimizing $b(X) = |\partial X|$ (uniqueness follows from \eqref{eq:b-submod}, since the intersection of two minimizers is again an $x$-set and a minimizer). By vertex-transitivity, $|K_x|$ is independent of $x$.
+
+Define an auxiliary arc set $M := \{(u, v) \in A : v \in K_u\}$. Because $M$ is invariant under $\operatorname{Aut}(D)$ and $\operatorname{Aut}(D)$ acts transitively on $V$, every vertex $x$ has equal in- and out-degree in $M$: $d_M^-(x) = d_M^+(x)$. We claim that every $(y, x) \in M$ satisfies $y \in \partial K_x$. Suppose for contradiction that $y \notin \Gamma(K_x)$. Then no vertex of $K_x$ has an arc to $y$, so $K_x \cap I_D(y) = \emptyset$; hence $K_x \cup K_y$ is a $y$-set. Also $x \in K_x \cap K_y$ (as $(y, x) \in M$) and $K_x \cap K_y \subseteq K_x$ avoids $I_D(x)$, so $K_x \cap K_y$ is an $x$-set. By \eqref{eq:b-submod} and minimality,
+\[
+  b(K_x) + b(K_y) \ge b(K_x \cup K_y) + b(K_x \cap K_y) \ge b(K_y) + b(K_x),
+\]
+forcing $b(K_x \cap K_y) = b(K_x)$. Uniqueness of $K_x$ gives $K_x \subseteq K_y$, and equal cardinality gives $K_x = K_y$. Thus $y \in K_y = K_x$, contradicting $y \in I_D(x)$ and $K_x \cap I_D(x) = \emptyset$. Hence $y \in \Gamma(K_x) \setminus K_x = \partial K_x$.
+
+By orientation, $I_D(x) \cap O_D(x) = \emptyset$, so $\{y : (y, x) \in M\} \subseteq \partial K_x \setminus O_D(x)$ and $O_D(x) \setminus K_x \subseteq \partial K_x \cap O_D(x)$ are disjoint subsets of $\partial K_x$. Therefore
+\[
+  b(K_x) = |\partial K_x| \ge d_M^-(x) + \bigl(d - d_M^+(x)\bigr) = d.
+\]
+For any $S \subseteq O_D(x)$, orientation implies $S \cap I_D(x) = \emptyset$ and $x \notin O_D(S)$, so $\{x\} \cup S$ is an $x$-set with $\partial(\{x\} \cup S) = (O_D(x) \setminus S) \sqcup (O_D(S) \setminus O_D(x))$. Hence
+\[
+  |O_D(x)| - |S| + |O_D(S) \setminus O_D(x)| = b(\{x\} \cup S) \ge b(K_x) \ge |O_D(x)|,
+\]
+giving $|O_D(S) \setminus O_D(x)| \ge |S|$. Applying this to $D^\rev$ gives the second inequality in \eqref{eq:hamidoune-hall}.
+
+Taking $S = O_D(x)$ yields $|B_2^+(x)| = |O_D(x)| + |O_D(O_D(x)) \setminus O_D(x)| \ge 2d$, so summing over $V$ gives $2|A| = \sum_x 2d \le \sum_x |B_2^+(x)| = \one^\top H_2 \one$, i.e., $\EQC(2)$; and \eqref{eq:hamidoune-hall} directly establishes $\BHall$ at every vertex (by Hall's marriage theorem, $O_D(x)$ matches into $O_D(O_D(x)) \setminus O_D(x)$ and $I_D(x)$ into $I_D(I_D(x)) \setminus I_D(x)$). If $D \in \QFree(4)$, then $\{x\}$, $I_D(x)$, $O_D(x)$, and $O_D(O_D(x)) \setminus O_D(x)$ are pairwise disjoint (an overlap between $I_D(x)$ and $O_D(O_D(x))$ yields a directed cycle of length $\le 4$), giving $|V| \ge 1 + d + d + 2d = 4d + 1$. For the Cayley graph on a finite group $G$ with arcs $g \to gs$ ($s \in S$), left translations act vertex-transitively; applying \eqref{eq:hamidoune-hall} at $x = e$ to $T \subseteq S = O_D(e)$ gives $|TS \setminus S| \ge |T|$, and applying the backward inequality to $T^{-1} \subseteq S^{-1} = I_D(e)$ followed by inversion gives $|ST \setminus S| \ge |T|$.
+
+\medskip
+\emph{Part~\textup{(3)}.} We prove $|B_{2^a}^+(x)| \ge 2^a d$ by induction on $a \ge 1$. For $a = 1$, part~\textup{(2)} gives $|B_2^+(x)| \ge 2d$. For the inductive step from $a$ to $a + 1$, let $m := 2^a$ and assume $D \in \QFree(2m)$. Form the auxiliary digraph $D^{(m)}$ on $V$ with arc $u \to v$ iff $v \in B_m^+(u)$. Since $D \in \QFree(2m)$, $D^{(m)}$ is loopless and oriented (an opposite pair of walks of lengths $\le m$ gives a closed walk of length $\le 2m$), and $\operatorname{Aut}(D) \subseteq \operatorname{Aut}(D^{(m)})$, so $D^{(m)}$ is vertex-transitive of degree $d' := |B_m^+(x)| \ge md$ (by induction). Moreover, $B_2^{D^{(m)},+}(x) = B_{2m}^+(x)$, because any walk of length $1 \le \ell \le 2m$ in $D$ decomposes into one or two steps of lengths in $\{1, \dots, m\}$. Applying the $a = 1$ bound to $D^{(m)}$ yields $|B_{2m}^+(x)| \ge 2d' \ge 2^{a+1} d$.
+
+By vertex-transitivity, $|B_t^-(x)|$ is constant across $x \in V$, so $\sum_x |B_t^-(x)| = \sum_x |B_t^+(x)|$ yields $|B_t^-(x)| = |B_t^+(x)|$ for all $t$. Thus $y = \frac{1}{|V|}\one$ certifies $P_{2^a}^\top y \le 0$ and $\overline{G}_{2^{a+1}}^\top y \le 0$ on $\QFree(2^a)$, and for $D \in \QFree(2^a + 2^b) \subseteq \QFree(2^a) \cap \QFree(2^b)$ it gives
+\[
+  \bigl(M_{\mathrm{comp}}^{(2^a+2^b, 2^a)}(D)^\top y\bigr)_v = (2^a + 2^b)d - |B_{2^a}^+(v)| - |B_{2^b}^+(v)| \le 0. \qedhere
+\]
+\end{proof}

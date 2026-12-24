@@ -1,0 +1,380 @@
+\section{Simplicial Hodge theory for tournament directed-triangle marking}\label{sec:hodge}
+
+A $4$-cycle-free oriented digraph $D = (V, A)$ satisfies $H_2 \circ H_2^\top = 0$, so its open $2$-ball $H_2$ extends to at least one tournament $T$ on $V$. Under this completion, every arc of $D$ is marked in $T$, and every directed $3$-cycle of $T$ contains at most one marked arc. In this section we show that this single combinatorial marking constraint is \emph{equivalent} to all-$n$ weighted-Eulerian $\CH(4)$—removing both balance and girth—and also equivalent to a continuous Huber-tilt variational bound and a fractional circulation polytope (Theorem~\ref{thm:dtm-equiv}). We then introduce the directed flag complex $X(T)$ on the $2$-skeleton of $K_n$, establish its exact simplicial Hodge split and hypotenuse-cycle arc balance law, and prove an unconditional all-$n$ bound $\LP_{\mathrm{sym}}(T) < \frac{2}{\sqrt{3}}\binom{n}{2}$ that closes all orders $n \le 7$ exactly and yields $d_{\mathrm{avg}}(D) \le n/(2\sqrt{3}) \approx 0.288675\,n$ for all weighted-Eulerian $4$-cycle-free oriented digraphs (Theorem~\ref{thm:hodge-two-sqrt3}), together with complete closures for quasirandom and small-feedback-arc-set tournaments. Finally, we extend the Hodge machinery to general weighted simple graphs, proving the weighted Kendall--Babington Smith identity, a two-sided harmonic-fraction sandwich, and an exact two-mode decomposition of all tight interval circulants $C_n^{1..k}$ (Theorem~\ref{thm:hodge-kbs}).
+
+\subsection{Tournament directed-triangle marking and variational equivalences}\label{subsec:dtm}
+
+Let $T = (V, E_T)$ be a finite tournament on $n = |V| \ge 2$ vertices with adjacency matrix $T \in \{0,1\}^{V \times V}$ ($T_{uu} = 0$, $T + T^\top = J - I$), skew-adjacency matrix $S_T = T - T^\top$, out- and in-neighborhoods $O_T(u)$, $I_T(u)$, and degrees $d_T^+(u) = |O_T(u)|$, $d_T^-(u) = n - 1 - d_T^+(u)$. The tournament determines a \emph{directed flag complex} $X(T)$ on the $2$-skeleton of $K_n$:
+\begin{itemize}
+  \item $0$-chains $C_0(T) = \R^V$ and $1$-chains $C_1(T) = \R^{E_T}$, with boundary $(\partial_1 x)_v = d_x^-(v) - d_x^+(v) = \sum_{u\to v} x_{uv} - \sum_{v\to u} x_{vu}$ and adjoint coboundary $(d_0 \theta)_{uv} = \theta_v - \theta_u$;
+  \item transitive $2$-simplices $\Delta_2(T) = \{(u,v,w) : u \to v \to w,\; u \to w \text{ in } T\}$ with $(d_1^{\trtri} x)(u,v,w) = x_{uv} + x_{vw} - x_{uw}$;
+  \item cyclic $2$-cells $\mathcal{C}_3(T) = \{[u \to v \to w \to u] \text{ in } T\}$ (one per undirected cyclic triple) with boundary $\partial_2^{\cyc}(C) = (u,v) + (v,w) + (w,u)$ and coboundary $(d_1^{\cyc} x)(C) = x_{uv} + x_{vw} + x_{wu}$.
+\end{itemize}
+For each arc $(u,v) \in E_T$, let $h_T(u,v) = |O_T(u) \cap I_T(v)| = (T^2)_{uv}$ count transitive triangles with hypotenuse $(u,v)$, and let $c_3(u,v) = |I_T(u) \cap O_T(v)| = (T^2)_{vu} = (\partial_2^{\cyc}\one_{\mathcal{C}_3})_{uv}$ count directed $3$-cycles containing $(u,v)$.
+
+A \emph{binary directed-triangle marking} (binary DTM) is a subset $A \subseteq E_T$ satisfying $|A \cap C| \le 1$ for every $C \in \mathcal{C}_3(T)$ (equivalently $A^2 \circ T^\top = 0$). The \emph{fractional DTM polytope} is
+\[
+  \mathcal{P}(T) \;:=\; \bigl\{x \in [0,1]^{E_T} \;:\; d_1^{\cyc} x \le \one_{\mathcal{C}_3(T)}\bigr\}.
+\]
+Identifying $x \in \mathcal{P}(T)$ with its matrix $X \in [0,1]^{V \times V}$ supported on $E_T$ and writing $S_X = X - X^\top$, $d_x^+(v) = (X\one)_v$, $d_x^-(v) = (X^\top\one)_v$, define
+\begin{align*}
+  \LP_{\mathrm{sym}}(T) &:= \max_{\substack{x \in \mathcal{P}(T)\\ \partial_1 x = 0}} 2\sum_{e \in E_T} x_e,
+  \qquad
+  \MaxSum(T) := \max_{x \in \mathcal{P}(T)} 2\sum_{e \in E_T} x_e, \\
+  \LP(T) &:= \max_{x \in \mathcal{P}(T)} 2\sum_{v \in V}\min\bigl(d_x^+(v), d_x^-(v)\bigr).
+\end{align*}
+Clearly $\LP_{\mathrm{sym}}(T) \le \LP(T) \le \MaxSum(T)$. For $w \in \Delta_V$ and $X \in \mathcal{P}(T)$, recall from Theorem~\ref{thm:witness-survival}(3) the Huber-tilt functional
+\[
+  \Psi(T, X, w) \;=\; 2w^\top X w + \frac{1}{2}\|w\|_2^2 - \sum_{v \in V} H_{w_v}\bigl((S_X w)_v\bigr),
+  \qquad
+  H_c(u) = \begin{cases} \frac{1}{2}u^2 & |u| \le c,\\ c|u| - \frac{1}{2}c^2 & |u| \ge c.\end{cases}
+\]
+
+\begin{theorem}[Equivalence of weighted-Eulerian $\CH(4)$, DTM, Huber-tilt, and $\LP_{\mathrm{sym}}$]\label{thm:dtm-equiv}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Binary equivalences.)} The following four assertions are equivalent:
+  \begin{enumerate}[label=\textup{(\roman*)}]
+    \item \emph{Weighted-Eulerian $\CH(4)$:} $4w^\top A w + \|w\|_2^2 \le 1$ for every finite $4$-cycle-free oriented digraph $D = (V, A)$ and every $w \in \Delta_V$ with $Aw = A^\top w$.
+    \item \emph{Unweighted Eulerian $\CH(4)$:} $4|A| \le n(n-1)$ for every finite Eulerian $4$-cycle-free oriented digraph on $n$ vertices.
+    \item \emph{Binary DTM:} $2\sum_{v \in V}\min(d_A^+(v), d_A^-(v)) \le \binom{n}{2}$ for every finite tournament $T$ on $n$ vertices and every binary DTM $A \subseteq E_T$.
+    \item \emph{Binary Huber-tilt:} $\Psi(T, A, w) \le \frac{1}{2}$ for every finite binary DTM $(T, A)$ and every $w \in \Delta_V$.
+  \end{enumerate}
+  Moreover, \textup{(iii)} is equivalent to its imbalance-bonus strengthening
+  \begin{equation}\label{eq:imbalance-bonus}
+    2\sum_{v \in V}\min\bigl(d_A^+(v), d_A^-(v)\bigr) + \left\lceil\frac{\#\{v \in V : d_A^+(v) \ne d_A^-(v)\}}{2}\right\rceil \;\le\; \binom{n}{2}.
+  \end{equation}
+  For every transitive tournament $TT_n$ and every $w \in \Delta_n$, $\Psi(TT_n, TT_n, w) \equiv \frac{1}{2}$ identically; at uniform weights $w = \frac{1}{n}\one$, both $(TT_n, TT_n)$ and $(T_{4d+1}^{\mathrm{rot}}, C_{4d+1}^{1..d})$ ($d \ge 1$) attain exact equality $\Psi = \frac{1}{2}$.
+
+  \item \emph{(Fractional minimax duality and cyclic balancing lift.)} For every tournament $T$ and $w \in \Delta_V$,
+  \begin{equation}\label{eq:huber-dual}
+    \begin{aligned}
+    \max_{x \in \mathcal{P}(T)} \Psi(T, X, w)
+    &\;=\; \min_{\substack{\theta \in [-1,1]^V \\ y \in \R_{\ge 0}^{\mathcal{C}_3(T)}}}
+    \biggl[\frac{1}{2}\sum_{v \in V} w_v^2(1 + \theta_v^2) + \sum_{C \in \mathcal{C}_3(T)} y_C \\
+    &\qquad\qquad\qquad + \sum_{(u,v)\in E_T}\clip{w_u w_v(2 + \theta_u - \theta_v) - (\partial_2^{\cyc} y)_{uv}}\biggr],
+    \end{aligned}
+  \end{equation}
+  and the cochain dual of $\LP(T)$ is
+  \begin{equation}\label{eq:lp-dual}
+    \LP(T)
+    \;=\; \min_{\substack{\theta \in [-1,1]^V \\ y \in \R_{\ge 0}^{\mathcal{C}_3(T)}}}
+    \left[\sum_{C \in \mathcal{C}_3(T)} y_C + \sum_{(u,v)\in E_T}\clip{2 - (d_0\theta)_{uv} - (\partial_2^{\cyc} y)_{uv}}\right],
+  \end{equation}
+  while $\LP_{\mathrm{sym}}(T)$ has the same dual with unconstrained $\theta \in \R^V$, and $\MaxSum(T)$ fixes $\theta \equiv 0$. Consequently, the following three fractional assertions are equivalent:
+  \begin{align*}
+    \LP_{\mathrm{sym}}(T) \le \binom{n}{2}\;\;(\forall T)
+    &\;\Longleftrightarrow\;
+    \LP(T) \le \binom{n}{2}\;\;(\forall T) \\
+    &\;\Longleftrightarrow\;
+    \Psi(T, X, w) \le \frac{1}{2}\;\;(\forall T,\, X \in \mathcal{P}(T),\, w \in \Delta_V).
+  \end{align*}
+  Furthermore, every odd rotational tournament $T_{2m+1}^{\mathrm{rot}}$ (steps $1, \dots, m \pmod{2m+1}$, $m \ge 1$) satisfies $\LP_{\mathrm{sym}}(T_{2m+1}^{\mathrm{rot}}) = \LP(T_{2m+1}^{\mathrm{rot}}) = \MaxSum(T_{2m+1}^{\mathrm{rot}}) = \binom{2m+1}{2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~\textup{(1)}.}
+Clearly (i)$\implies$(ii) by taking $w = \frac{1}{n}\one$. Conversely, suppose (i) fails for some $(D, w)$. Restricting to the positive support, the Eulerian equations $Aw = A^\top w$ and $\one^\top w = 1$ are rational, so by rational approximation of free variables there exists a positive rational strict violation $w_v = a_v/M$ with $a_v \in \Z_{\ge 1}$ and $M = \sum_v a_v$. Let $J(b, d)$ denote the circulant digraph on $\Z_b$ with steps $1, \dots, d$; for $b > 4d$, $J(b, d)$ is Eulerian and $4$-cycle-free. For an integer $k \ge 1$, form $D_k$ on $N = 4kM$ vertices by replacing each vertex $v$ with $J(4ka_v, ka_v - 1)$ and each arc of $D$ with a complete directed join. Any closed walk of length at most $4$ using a join contracts (after deleting internal steps) to a closed walk of length at most $4$ in $D$, so $D_k$ is $4$-cycle-free and Eulerian with
+\[
+  \frac{4|A(D_k)|}{N^2} \;=\; 4w^\top A w + \sum_{v \in V} w_v^2 - \frac{4}{N} \;>\; 1
+\]
+for large $k$, contradicting (ii). Hence (ii)$\implies$(i).
+
+For (ii)$\iff$(iii), note that a subset $A \subseteq E_T$ is a binary DTM if and only if $A \cup A^2 \subseteq T$ (a marked $2$-path $u \to v \to w$ must satisfy $u \to w$ in $T$, else $\{u,v,w\}$ is a directed $3$-cycle with two marked arcs). This immediately implies $A$ is $4$-cycle-free; conversely, every $4$-cycle-free oriented digraph $D$ has $H_2 \circ H_2^\top = 0$ and therefore embeds in a tournament $T \supseteq H_2$, making $A$ a binary DTM. Thus (iii)$\implies$(ii) immediately (when $A$ is Eulerian, $2\sum_v \min(d_A^+(v), d_A^-(v)) = 2|A|$). For (ii)$\implies$(iii), let $(T, A)$ be a binary DTM with imbalances $u_v = d_A^+(v) - d_A^-(v)$, set $M = 1 + \sum_v \clip{u_v}$ and $h = 4M + 1$, and pair positive imbalance units with negative ones as $(i_s, j_s)$ for $1 \le s \le M - 1$. Form the lifted digraph $\widehat{A}$ on $V \times \Z_h$ containing a copy of $A$ on each layer $r \in \Z_h$ and, for each $1 \le s \le M$, all arcs $(i, r) \to (j, r + s)$ except $(i_s, r) \to (j_s, r + s)$ when $s < M$. No directed walk of length at most $4$ using a positive shift can wrap around $\Z_h$ (as $4M < h$), so $\widehat{A}$ is $4$-cycle-free. Each vertex $(v, r)$ has $d_{\widehat{A}}^+(v, r) = d_A^+(v) + Mn - \clip{u_v} = Mn + \min(d_A^+(v), d_A^-(v)) = d_{\widehat{A}}^-(v, r)$, so $\widehat{A}$ is Eulerian, and
+\[
+  4|A(\widehat{A})| - hn(hn - 1) \;=\; h\Bigl(4\sum_{v \in V}\min\bigl(d_A^+(v), d_A^-(v)\bigr) - n(n - 1)\Bigr).
+\]
+Thus (ii) forces (iii).
+
+To relate (iii) and (iv), replace each vertex $v$ of a binary (or fractional) DTM $(T, X)$ by a transitive tournament $TT_{r_v}$ with internal arcs marked $1$ and cross-joins inheriting $X_{uv}$. Every directed $3$-cycle of the blowup $T' = T[TT_{r_v}]$ spans three distinct blocks (transitive blocks and one-way joins contain no $\vec{C}_3$), so $(T', X')$ remains a valid binary (resp.\ fractional) DTM on $N = \sum_v r_v$ vertices. For rational weights $w_v = a_v/M \in \Delta_V$, take $r_v = k a_v$ ($k \to \infty$). Indexing block $B_v$ by $t \in \{0, \dots, r_v - 1\}$ in topological order gives $d_{X'}^+(v, t) = kM(Xw)_v + r_v - 1 - t$ and $d_{X'}^-(v, t) = kM(X^\top w)_v + t$. Putting $p_v = (Xw)_v$ and $q_v = (X^\top w)_v$, the normalized block sum converges to
+\[
+  2\int_0^{w_v} \min(p_v + w_v - t,\; q_v + t)\,dt
+  \;=\; w_v(p_v + q_v) + \frac{1}{2}w_v^2 - H_{w_v}(p_v - q_v)
+\]
+(split according to $|p_v - q_v| \ge w_v$ or $|p_v - q_v| \le w_v$, where the two linear pieces cross at $t^* = (w_v + p_v - q_v)/2$). Summing over $v \in V$ yields
+\[
+  \lim_{k\to\infty} \frac{2\sum_{x\in V(T')} \min(d_{X'}^+(x), d_{X'}^-(x))}{(kM)^2}
+  \;=\; \Psi(T, X, w),
+\]
+while $\binom{kM}{2}/(kM)^2 \to \frac{1}{2}$. By continuity in $w$, (iii)$\implies$(iv). Conversely, evaluating (iv) at $w = \frac{1}{n}\one$ gives
+\begin{align*}
+  \Psi\!\left(T, A, \frac{1}{n}\one\right)
+  &\;=\; \frac{2|A|}{n^2} + \frac{1}{2n} - \frac{1}{n^2}\sum_{v \in V}\left(|d_A^+(v) - d_A^-(v)| - \frac{1}{2}\mathbf{1}_{d_A^+(v) \ne d_A^-(v)}\right) \\
+  &\;=\; \frac{2\sum_v \min(d_A^+(v), d_A^-(v)) + U/2 + n/2}{n^2}
+  \;\le\; \frac{1}{2},
+\end{align*}
+where $U = \#\{v \in V : d_A^+(v) \ne d_A^-(v)\}$. Multiplying by $n^2$ and using integrality yields \eqref{eq:imbalance-bonus}, which immediately implies (iii).
+
+For $TT_n$ and any $w \in \Delta_n$, set $L_i = \sum_{j<i} w_j$ and $R_i = \sum_{j>i} w_j$, so $(S_{TT_n} w)_i = R_i - L_i$ and $L_i + w_i + R_i = 1$. Pick the median index $k$ with $L_k \le \frac{1}{2} \le L_k + w_k$, and write $a = L_k$, $b = R_k$. For $i < k$, $R_i - L_i = 1 - w_i - 2L_i \ge w_i$, so $H_{w_i}(R_i - L_i) = w_i - \frac{3}{2}w_i^2 - 2w_i L_i$; summing using $2\sum_{i<k} w_i L_i = a^2 - \sum_{i<k} w_i^2$ yields $a - a^2 - \frac{1}{2}\sum_{i<k} w_i^2$. Symmetrically, summing over $i > k$ yields $b - b^2 - \frac{1}{2}\sum_{i>k} w_i^2$. At $i = k$, $|b - a| \le w_k$, so $H_{w_k}(b - a) = \frac{1}{2}(b - a)^2$. Adding all three contributions with $a + b = 1 - w_k$ gives
+\[
+  \sum_{i=1}^n H_{w_i}\bigl((S_{TT_n} w)_i\bigr)
+  \;=\; (a + b) - \frac{1}{2}(a + b)^2 - \frac{1}{2}\sum_{i\ne k} w_i^2
+  \;=\; \frac{1}{2}\Bigl(1 - \sum_{i=1}^n w_i^2\Bigr)
+  \;=\; w^\top TT_n w,
+\]
+so $\Psi(TT_n, TT_n, w) \equiv \frac{1}{2}$. For $(T_{4d+1}^{\mathrm{rot}}, C_{4d+1}^{1..d})$, every directed $3$-cycle has step sum $4d + 1$ with steps in $\{1, \dots, 2d\}$ and therefore uses at most one step $\le d$; it is Eulerian with degree $d$, so at $w = \frac{1}{4d+1}\one$ we obtain $\Psi = \frac{2nd + n/2}{n^2} = \frac{2d + 1/2}{4d+1} = \frac{1}{2}$.
+
+\emph{Part~\textup{(2)}.}
+Inserting $H_{w_v}(u) = \max_{\theta_v \in [-1,1]}(w_v u\theta_v - \frac{1}{2}w_v^2\theta_v^2)$ into $\Psi(T, X, w)$ and negating $\theta$ yields
+\[
+  \Psi(T, X, w)
+  \;=\; \min_{\theta \in [-1,1]^V}\left[\frac{1}{2}\sum_{v \in V} w_v^2(1 + \theta_v^2) + \sum_{(u,v)\in E_T} w_u w_v x_{uv}(2 + \theta_u - \theta_v)\right].
+\]
+By Sion's minimax theorem \cite{Sion1958} on the compact convex sets $\mathcal{P}(T)$ and $[-1,1]^V$, we may swap $\max_x$ and $\min_\theta$. Taking the LP dual of the inner maximization over $\mathcal{P}(T)$ (introducing $y_C \ge 0$ for each $d_1^{\cyc} x(C) \le 1$ and $z_e \ge 0$ for each $x_e \le 1$) gives \eqref{eq:huber-dual}. Likewise, writing $2\sum_v \min(d_x^+(v), d_x^-(v)) = \min_{\theta \in [-1,1]^V}\sum_{(u,v)\in E_T} x_{uv}(2 + \theta_u - \theta_v)$ and dualizing over $x \in \mathcal{P}(T)$ yields \eqref{eq:lp-dual}; adding $\partial_1 x = 0$ frees $\theta \in \R^V$, while omitting the balance term fixes $\theta \equiv 0$.
+
+For the fractional equivalence, $\Psi \le \frac{1}{2} \implies \LP(T) \le \binom{n}{2} \implies \LP_{\mathrm{sym}}(T) \le \binom{n}{2}$ is immediate (setting $w = \frac{1}{n}\one$ gives $\LP(T) \le \binom{n}{2}$), and $\LP(T) \le \binom{n}{2} \implies \Psi \le \frac{1}{2}$ follows from the rational transitive blowup above since $\mathcal{P}(T)$ is preserved. To prove $\LP_{\mathrm{sym}} \le \binom{n}{2} \implies \LP \le \binom{n}{2}$, take any $x \in \mathcal{P}(T)$ with imbalances $u_i = d_x^+(i) - d_x^-(i)$, let $M = \lceil \sum_i \clip{u_i}\rceil + 1$, and set $h = 4M + 1$. Since $\sum_i \clip{u_i} = \sum_i \clip{-u_i}$, choose a transport matrix $f_{ij} \ge 0$ with $\sum_j f_{ij} = \clip{u_i}$, $\sum_i f_{ij} = \clip{-u_j}$, and $\sum_{i,j} f_{ij} \le M - 1$. Form the lifted tournament $\widehat{T}$ on $V \times \Z_h$ with a copy of $T$ on each layer $r \in \Z_h$ and all arcs from layer $r$ to layer $r + s \pmod h$ for $1 \le s \le 2M$. Set $\widehat{x}((i,r),(j,r)) = x_{ij}$, $\widehat{x}((i,r),(j,r+s)) = 1 - f_{ij}/M \in [0,1]$ for $1 \le s \le M$, and $0$ for $M + 1 \le s \le 2M$. Any directed $3$-cycle of $\widehat{T}$ either lies inside one layer (where $\widehat{x}(\widehat{C}) = x(C) \le 1$) or has shifts $s_1 + s_2 + s_3 = 4M + 1$ with $s_\ell \le 2M$, in which case at most one shift is at most $M$, so $\widehat{x}(\widehat{C}) \le 1$. Thus $\widehat{x} \in \mathcal{P}(\widehat{T})$, $\partial_1 \widehat{x} = 0$, and $d_{\widehat{x}}^\pm(i,r) = Mn + \min(d_x^+(i), d_x^-(i))$, yielding $2\sum \widehat{x}_e - \binom{hn}{2} = h\bigl(2\sum_i \min(d_x^+(i), d_x^-(i)) - \binom{n}{2}\bigr)$.
+
+Finally, on $T_{2m+1}^{\mathrm{rot}}$ let $d = \lfloor m/2\rfloor$. Set $x(\text{step } k) = 1$ for $1 \le k \le d$, $x(\text{step } d + 1) = \frac{1}{2}$ if $m = 2d + 1$, and $0$ otherwise. Every directed $3$-cycle has step sum $2m + 1$ with steps in $\{1, \dots, m\}$, so $x(C) \le 1$, $\partial_1 x = 0$, and $2\sum x_e = (2m+1)m = \binom{2m+1}{2}$. For the matching dual ($\theta \equiv 0$), assign $y_C = 2$ to the $2m + 1$ translates of each cycle $(k, m + 1 - k, m)$ ($1 \le k \le d$), and if $m = 2d + 1$ also $y_C = 1$ to the $2m + 1$ translates of $(d+1, d+1, m)$. Every step $1, \dots, m$ receives $(\partial_2^{\cyc} y)_e \ge 2$ (step $m$ receives $m + 1 \ge 2$, the others exactly $2$) and $\sum_C y_C = (2m+1)m = \binom{2m+1}{2}$.
+\end{proof}
+
+\subsection{The simplicial Hodge split and unconditional $2/\sqrt{3}$ bound}\label{subsec:hodge-sqrt3}
+
+The geometry of the directed flag complex $X(T)$ splits the combinatorial $1$-Laplacian on $K_n^{(2)}$ into exact boundary, transitive-curl, and cyclic-curl energies (Figure~\ref{fig:part3-hodge}). Combining this with the arc balance law yields a completely elementary universal bound beating Shen's $n/3$ threshold \cite{Shen1998} for all weighted-Eulerian $4$-cycle-free oriented digraphs.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={rectangle,draw=datgnavy,fill=datglight,rounded corners=3pt,line width=0.8pt,minimum height=0.82cm,minimum width=1.65cm,font=\small},
+  boxteal/.style={rectangle,draw=datgteal,fill=white,rounded corners=3pt,line width=0.8pt,minimum height=0.70cm,minimum width=1.55cm,font=\small},
+  boxacc/.style={rectangle,draw=datgaccent,fill=white,rounded corners=3pt,line width=0.8pt,minimum height=0.70cm,minimum width=1.55cm,font=\small},
+  vtx/.style={circle,fill=datgnavy,inner sep=1.9pt},
+  lab/.style={font=\footnotesize}
+]
+% Panel (a): Directed flag-complex simplicial Hodge split
+\begin{scope}[xshift=-3.65cm,yshift=0cm]
+  \node[box] (C0) at (-2.35,0) {$C^0(T)$};
+  \node[box] (C1) at (0,0) {$C^1(T)$};
+  \node[boxteal] (Ctr) at (2.65,0.88) {$C^2_{\trtri}(T)$};
+  \node[boxacc] (Ccyc) at (2.65,-0.88) {$C^2_{\cyc}(T)$};
+
+  \draw[->,thick,datgnavy] ([yshift=4pt]C0.east) -- node[above,lab]{$d_0$} ([yshift=4pt]C1.west);
+  \draw[->,datgslate,dashed,line width=0.75pt] ([yshift=-4pt]C1.west) -- node[below,lab]{$\partial_1$} ([yshift=-4pt]C0.east);
+
+  \draw[->,thick,datgteal] ([yshift=7pt]C1.east) -- node[above,sloped,lab,pos=0.45]{$d_1^{\trtri}$} ([yshift=4pt]Ctr.west);
+  \draw[->,datgteal,dashed,line width=0.7pt] ([yshift=-5pt]Ctr.west) -- node[below,sloped,lab,pos=0.35]{$\partial_2^{\trtri}$} ([yshift=1pt]C1.east);
+
+  \draw[->,thick,datgaccent] ([yshift=-1pt]C1.east) -- node[above,sloped,lab,pos=0.65]{$d_1^{\cyc}$} ([yshift=5pt]Ccyc.west);
+  \draw[->,datgaccent,dashed,line width=0.7pt] ([yshift=-4pt]Ccyc.west) -- node[below,sloped,lab,pos=0.55]{$\partial_2^{\cyc}$} ([yshift=-7pt]C1.east);
+
+  \node[lab,text=datgnavy] at (0.15,-1.85) {$n\|x\|_2^2 = \|\partial_1 x\|_2^2 + \textcolor{datgteal}{\|d_1^{\trtri} x\|_2^2} + \textcolor{datgaccent}{\|d_1^{\cyc} x\|_2^2}$};
+  \node[lab,align=center] at (0.15,-2.42) {(a) Directed flag-complex Hodge $1$-Laplacian split};
+\end{scope}
+
+% Panel (b): Hypotenuse-cycle arc balance & directed-triangle marking
+\begin{scope}[xshift=3.85cm,yshift=0cm]
+  \node[vtx,label=left:{$u$}] (u) at (-1.35,0) {};
+  \node[vtx,label=right:{$v$}] (v) at (1.35,0) {};
+  \node[vtx,label=above:{$z \in W_{+-}(u,v)$}] (z) at (0,1.02) {};
+  \node[vtx,label=below:{$w \in W_{-+}(u,v)$}] (w) at (0,-1.02) {};
+
+  % Marked arc (u,v)
+  \draw[->,line width=1.45pt,datgaccent] (u) -- node[above,lab,text=datgaccent,pos=0.52]{marked $e$} (v);
+
+  % Transitive triangle u -> z -> v (hypotenuse h_T(u,v))
+  \draw[->,thick,datgteal] (u) -- node[above,sloped,lab,text=datgteal]{$h_T$} (z);
+  \draw[->,thick,datgteal] (z) -- (v);
+
+  % Directed 3-cycle u -> v -> w -> u (c_3(u,v))
+  \draw[->,thick,datgslate,dashed] (v) -- node[below,sloped,lab,text=datgslate]{unmarked} (w);
+  \draw[->,thick,datgslate,dashed] (w) -- node[below,sloped,lab,text=datgslate]{unmarked} (u);
+
+  \node[lab,text=datgnavy] at (0,-1.85) {$c_3(u,v) - h_T(u,v) = 1 + d_T^+(v) - d_T^+(u)$};
+  \node[lab,align=center] at (0,-2.42) {(b) Arc balance and directed-triangle marking};
+\end{scope}
+\end{tikzpicture}
+\caption{Directed flag-complex geometry for tournaments $T$.
+(a)~The combinatorial $1$-Laplacian on $K_n^{(2)}$ equals $nI_{E_T}$, splitting orthogonally into divergence ($\partial_1$), transitive-triangle curl ($d_1^{\trtri}$), and cyclic-triangle curl ($d_1^{\cyc}$).
+(b)~For each arc $e = (u,v) \in E_T$, vertices in $W_{+-}(u,v) = O_T(u)\cap I_T(v)$ form transitive triangles with hypotenuse $e$, while vertices in $W_{-+}(u,v) = I_T(u)\cap O_T(v)$ form directed $3$-cycles containing $e$. Marking $e$ forces both remaining arcs of every such $3$-cycle to stay unmarked.}
+\label{fig:part3-hodge}
+\end{figure}
+
+\begin{theorem}[Simplicial Hodge split, unconditional $2/\sqrt{3}$ bound, and regime closures]\label{thm:hodge-two-sqrt3}
+Let $T = (V, E_T)$ be any finite tournament on $n \ge 2$ vertices.
+\begin{enumerate}
+  \item \emph{(Hodge split, arc balance, and master conservation.)} Every $1$-cochain $x \in \R^{E_T}$ satisfies
+  \begin{equation}\label{eq:flag-hodge}
+    n\|x\|_2^2 \;=\; \|\partial_1 x\|_2^2 + \|d_1^{\trtri} x\|_2^2 + \|d_1^{\cyc} x\|_2^2.
+  \end{equation}
+  Every arc $(u,v) \in E_T$ obeys the exact balance law
+  \begin{equation}\label{eq:arc-balance}
+    c_3(u,v) - h_T(u,v) \;=\; 1 + d_T^+(v) - d_T^+(u),
+  \end{equation}
+  with $h_T(u,v) = d_{T[O_T(u)]}^-(v)$ for all $v \in O_T(u)$ (hence $\sum_{v \in S} h_T(u,v) \ge \binom{|S|}{2}$ for every $S \subseteq O_T(u)$). Consequently, every circulation ($\partial_1 x = 0$) satisfies $\sum_e x_e c_3(e) = \sum_e x_e h_T(e) + \sum_e x_e$, and every Eulerian binary DTM $A \subseteq E_T$ (with $B = E_T \setminus A$) obeys the master conservation identity
+  \begin{equation}\label{eq:master-cons}
+    \begin{aligned}
+    \sum_{u \in V}\frac{d_A(u)(d_A(u) + 1)}{2}
+    &+ \sum_{(u,v)\in A}\bigl|(O_T(u)\setminus O_A(u)) \cap I_T(v)\bigr| \\
+    &+ |\mathcal{C}_3(B)|
+    + \frac{1}{2}\sum_{u \in V}\!\left(d_T^+(u) - \frac{n - 1}{2}\right)^2
+    \;=\; \frac{n(n^2 - 1)}{24}.
+    \end{aligned}
+  \end{equation}
+
+  \item \emph{(Unconditional all-$n$ $2/\sqrt{3}$ bound and exact $n \le 7$ closure.)} Every finite tournament $T$ on $n \ge 2$ vertices satisfies
+  \begin{equation}\label{eq:two-sqrt3}
+    \LP_{\mathrm{sym}}(T)
+    \;\le\; \min_{t \in \Z_{\ge 1}} n\!\left(\frac{n^2 - 1}{12t} + t - 1\right)
+    \;\le\; n\!\left(\sqrt{\frac{n^2 + 2}{3}} - 1\right)
+    \;<\; \frac{2}{\sqrt{3}}\binom{n}{2}
+    \;\approx\; 1.154701\,\binom{n}{2}.
+  \end{equation}
+  In particular, $\LP_{\mathrm{sym}}(T) \le \binom{n}{2}$ holds exactly for all $n \le 7$, and every regular tournament satisfies the same bound for $\MaxSum(T)$. By Theorem~\ref{thm:dtm-equiv}, every weighted-Eulerian $4$-cycle-free oriented digraph $(D, w)$ satisfies
+  \begin{equation}\label{eq:eulerian-ch4-bound}
+    4w^\top A w + \|w\|_2^2 \;\le\; \frac{2}{\sqrt{3}},
+    \qquad\text{hence}\qquad
+    d_{\mathrm{avg}}(D) \;\le\; \frac{n}{2\sqrt{3}} \;\approx\; 0.288675\,n.
+  \end{equation}
+
+  \item \emph{(Skew-spectral trace theorem and Paley separation.)} For every binary DTM $(T, A)$ and $w \in \R_{\ge 0}^V$ with $W = \diag(w)$,
+  \begin{equation}\label{eq:skew-trace}
+    \sum_{v \in V} w_v (Aw)_v (A^\top w)_v
+    \;=\; -\tr\!\bigl((W^{1/2} S_T W^{1/2})(W^{1/2} A W^{1/2})^2\bigr)
+    \;\le\; \bigl\|W^{1/2} S_T W^{1/2}\bigr\|_{\op}\,(w^\top A w).
+  \end{equation}
+  Thus binary DTM holds for all Eulerian $A \subseteq E_T$ whenever $\|S_T\|_{\op} \le (n-1)/4$, and for all (even unbalanced) $A \subseteq E_T$ whenever $\|S_T\|_{\op} \le (n-1)/8$. On every Paley tournament $QR_p$ ($p \equiv 3 \pmod{4}$ prime) and every skew-Hadamard tournament of order $n$, we have $\|S_T\|_{\op} = \sqrt{n}$, $\LP_{\mathrm{sym}}(T) = \LP(T) = \MaxSum(T) = \frac{2}{3}\binom{n}{2}$, while every Eulerian binary DTM satisfies $|A| \le n^{3/2}$ (closed for $n \ge 19$) and every binary DTM satisfies $2\sum_v \min(d_A^+(v), d_A^-(v)) \le \sqrt{2}\,n^{7/4}$ (closed for $n \ge 67$).
+
+  \item \emph{(Circulation-span inequality and randomized tournament quicksort closure.)} For every fractional circulation $x \in [0,1]^{E(K_n)}$ ($\partial_1 x = 0$), every linear ordering $\pi$ of $V$ with backward arc weight $x(B(\pi))$, and every integer $s \in \{1, \dots, n - 1\}$,
+  \begin{equation}\label{eq:circ-span}
+    \sum_e x_e \;\le\; \frac{n(s - 1)}{2} + \frac{n}{s}\,x(B(\pi)),
+  \end{equation}
+  with equality on $C_{4d+1}^{1..d}$ at $s = d + 1$. Letting $\pi_{\mathrm{QS}}(T)$ be the random ordering from randomized tournament quicksort (choose a uniformly random pivot $p$, place $I_T(p)$ before $p$ and $O_T(p)$ after $p$, and recurse independently) and $q_C$ the probability that $C \in \mathcal{C}_3(T)$ remains intact until a pivot is drawn from $C$, we have
+  \begin{equation}\label{eq:qs-boundary}
+    \Prob\bigl(e \in B_T(\pi_{\mathrm{QS}}(T))\bigr) \;=\; \frac{1}{3}(\partial_2^{\cyc} q)_e \quad (\forall e \in E_T),
+  \end{equation}
+  so $\E[x(B_T(\pi_{\mathrm{QS}}(T)))] \le \frac{1}{3}\E[|B_T(\pi_{\mathrm{QS}}(T))|] \le \nu_3^*(T) = \tau_3^*(T) \le \fas(T)$ for all $x \in \mathcal{P}(T)$. Consequently, $\LP_{\mathrm{sym}}(T) \le \binom{n}{2}$ holds for every tournament with $\tau_3^*(T) \le (n^2 - 1)/32$ (in particular $\fas(T) \le (n^2 - 1)/32$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~\textup{(1)}.}
+On the complete $2$-skeleton $K_n^{(2)}$ \cite{Eckmann1944,Lim2020}, the combinatorial $1$-Laplacian $\Delta_1 = \partial_1^\top \partial_1 + \partial_2 \partial_2^\top$ has diagonal entries $2 + (n - 2) = n$ and zero off-diagonal entries (for two distinct edges sharing a vertex, the $0$-boundary inner product $\pm 1$ cancels the contribution $\mp 1$ from the unique triangle containing both edges). Partitioning the $\binom{n}{3}$ triangles into $\Delta_2(T) \sqcup \mathcal{C}_3(T)$ and evaluating $\langle x, \Delta_1 x\rangle = n\|x\|_2^2$ gives \eqref{eq:flag-hodge}.
+
+For any arc $(u,v) \in E_T$, partition $O_T(u) \setminus \{v\} = (O_T(u) \cap O_T(v)) \sqcup (O_T(u) \cap I_T(v))$ and $O_T(v) = (O_T(u) \cap O_T(v)) \sqcup (I_T(u) \cap O_T(v))$. Subtracting cardinalities gives $d_T^+(v) - (d_T^+(u) - 1) = c_3(u,v) - h_T(u,v)$, proving \eqref{eq:arc-balance}. For any $S \subseteq O_T(u)$, each arc of $T[S]$ contributes $+1$ to $h_T(u,v) = |O_T(u) \cap I_T(v)|$ at its head $v \in S$, so $\sum_{v \in S} h_T(u,v) \ge |E(T[S])| = \binom{|S|}{2}$. Multiplying \eqref{eq:arc-balance} by a circulation $x_{uv}$ and summing kills $\sum_{u,v} x_{uv}(d_T^+(v) - d_T^+(u)) = \sum_v d_T^+(v)(\partial_1 x)_v = 0$. Applying this to $x = \one_A$ for an Eulerian binary DTM $A$, using $|\mathcal{C}_3(T)| = \sum_{e \in A} c_3(e) + |\mathcal{C}_3(B)|$, splitting $h_T(u,v) = |O_A(u)\cap I_T(v)| + |(O_T(u)\setminus O_A(u))\cap I_T(v)|$, counting $\sum_{v\in O_A(u)} |O_A(u)\cap I_T(v)| = \binom{d_A(u)}{2}$, adding $|A| = \sum_u d_A(u)$, and substituting Moon's $3$-cycle identity \cite{Moon1968}
+\[
+  |\mathcal{C}_3(T)| + \frac{1}{2}\sum_{u \in V}\!\left(d_T^+(u) - \frac{n - 1}{2}\right)^2 \;=\; \frac{n(n^2 - 1)}{24}
+\]
+yields \eqref{eq:master-cons}.
+
+\emph{Part~\textup{(2)}.}
+Fix any real $t > 0$ and substitute the explicit dual variables $\theta_u = -\frac{2}{t} d_T^+(u) \in \R$ and $y_C = \frac{2}{t} \ge 0$ ($\forall C \in \mathcal{C}_3(T)$) into the $\LP_{\mathrm{sym}}(T)$ dual of Theorem~\ref{thm:dtm-equiv}(2). (If $T$ is regular, $\theta$ is constant so $d_0\theta = 0$, making the same certificate valid for $\MaxSum(T)$.) By \eqref{eq:arc-balance}, the degree differences cancel identically on every arc $(u,v) \in E_T$:
+\[
+  2 - (d_0\theta)_{uv} - (\partial_2^{\cyc} y)_{uv}
+  \;=\; 2 + \frac{2}{t}\bigl(d_T^+(v) - d_T^+(u) - c_3(u,v)\bigr)
+  \;=\; 2 - \frac{2}{t}\bigl(h_T(u,v) + 1\bigr).
+\]
+For each $u \in V$, let $S_u = \{v \in O_T(u) : h_T(u,v) + 1 < t\}$ and $k_u = |S_u|$. Using $\sum_{v \in S_u} h_T(u,v) \ge \binom{k_u}{2}$ and completing the square in $k_u$ gives
+\[
+  \sum_{v \in O_T(u)} \clip{2 - \tfrac{2}{t}(h_T(u,v) + 1)}
+  \;\le\; 2k_u - \frac{k_u(k_u + 1)}{t}
+  \;=\; t - 1 + \frac{1}{4t} - \frac{(k_u - t + \frac{1}{2})^2}{t}.
+\]
+For $t \in \Z_{\ge 1}$, $|k_u - t + \frac{1}{2}| \ge \frac{1}{2}$ kills the $1/(4t)$ term, leaving $t - 1$. Summing over $u \in V$ and bounding $|\mathcal{C}_3(T)| \le \frac{n(n^2-1)}{24}$ by Moon's identity yields
+\[
+  \LP_{\mathrm{sym}}(T)
+  \;\le\; \frac{2}{t}\cdot\frac{n(n^2 - 1)}{24} + n(t - 1)
+  \;=\; n\!\left(\frac{n^2 - 1}{12t} + t - 1\right)
+\]
+for every integer $t \ge 1$. For real $t = \sqrt{(n^2 + 2)/12}$, retaining $1/(4t)$ gives $n\bigl(\frac{n^2 + 2}{12t} + t - 1\bigr) = n\bigl(\sqrt{(n^2 + 2)/3} - 1\bigr)$. Since $100(n^2 + 2) < (10n + 7)^2$ for all $n \ge 2$ and $\frac{17}{10} < \sqrt{3}$, we have $\sqrt{n^2 + 2} < n - 1 + \sqrt{3}$, so $n(\sqrt{(n^2+2)/3} - 1) < \frac{n(n-1)}{\sqrt{3}} = \frac{2}{\sqrt{3}}\binom{n}{2}$, proving \eqref{eq:two-sqrt3}.
+
+Evaluating $n(\frac{n^2-1}{12t} + t - 1)$ at $t = 1$ gives $\frac{1}{2}, 2, 5, 10$ for $n = 2, 3, 4, 5$ (all $\le \binom{n}{2}$), and at $t = 2$ gives $\frac{59}{4} < 15$ for $n = 6$ and $21 = \binom{7}{2}$ for $n = 7$. Finally, given any weighted-Eulerian $4$-cycle-free oriented digraph $(D, w)$ with rational weights $w_v = a_v/M$, applying \eqref{eq:two-sqrt3} to the Eulerian blowup $D_k$ on $N = 4kM$ vertices from the proof of Theorem~\ref{thm:dtm-equiv}(1) (embedded in a tournament $T_k \supseteq H_2(D_k)$) yields $4w^\top A w + \|w\|_2^2 - \frac{4}{N} = \frac{4|A(D_k)|}{N^2} \le \frac{2}{\sqrt{3}}\frac{N-1}{N}$; sending $k \to \infty$ (and extending to real $w$ by continuity) gives \eqref{eq:eulerian-ch4-bound}. At $w = \frac{1}{n}\one$ on an Eulerian $D$, this yields $d_{\mathrm{avg}}(D) \le n/(2\sqrt{3})$.
+
+\emph{Part~\textup{(3)}.}
+Put $\widetilde{S} = W^{1/2} S_T W^{1/2}$ and $\widetilde{A} = W^{1/2} A W^{1/2}$. Because $A^2 \circ T^\top = 0$, whenever $(AWA)_{uz} > 0$ we have $(u,z) \in E_T$ and thus $(S_T)_{uz} = +1$. Hence
+\[
+  \sum_{v \in V} w_v (Aw)_v (A^\top w)_v
+  \;=\; \sum_{u,z \in V} w_u w_z (S_T)_{uz} (AWA)_{uz}
+  \;=\; \tr(\widetilde{S}^\top \widetilde{A}^2)
+  \;=\; -\tr(\widetilde{S}\widetilde{A}^2).
+\]
+By von Neumann's trace inequality, $\|\widetilde{A}^2\|_{S_1} \le \|\widetilde{A}\|_F^2$, and $A_{uv}^2 = A_{uv}$, this is bounded above by $\|\widetilde{S}\|_{\op}\|\widetilde{A}\|_F^2 = \|\widetilde{S}\|_{\op}(w^\top A w)$, proving \eqref{eq:skew-trace}. At $w = \one$, Cauchy--Schwarz gives $\frac{|A|^2}{n} \le \sum_v d_A(v)^2 \le \|S_T\|_{\op}|A|$ (so $|A| \le n\|S_T\|_{\op}$) for Eulerian $A$, and for arbitrary $A$, $\frac{1}{n}(\sum_v \min(d_A^+(v), d_A^-(v)))^2 \le \sum_v d_A^+(v) d_A^-(v) \le \|S_T\|_{\op}|A| \le \|S_T\|_{\op}\binom{n}{2}$.
+
+For any Paley or skew-Hadamard tournament of order $n = 4t - 1$, $S_T\one = 0$ and $S_T^\top S_T = nI - J$, so $\|S_T\|_{\op} = \sqrt{n}$, while every arc lies in $c_3(e) = (n+1)/4$ directed $3$-cycles. Setting $x_e \equiv \frac{1}{3}$ yields $\LP_{\mathrm{sym}}(T) \ge \frac{2}{3}\binom{n}{2}$, while $y_C \equiv 8/(n+1)$ ($\theta \equiv 0$) gives $(\partial_2^{\cyc} y)_e = 2$ and $\sum_C y_C = \frac{8}{n+1}\cdot\frac{n(n^2-1)}{24} = \frac{2}{3}\binom{n}{2}$, closing $\MaxSum(T)$ at the exact same value. Finally, for $n \equiv 3 \pmod{4}$, $\sqrt{n} \le (n-1)/4 \iff n \ge 19$ and $\sqrt{n} \le (n-1)/8 \iff n \ge 67$.
+
+\emph{Part~\textup{(4)}.}
+Label $\pi$ as $(1, \dots, n)$. Since $\partial_1 x = 0$, the signed span sum $\sum_{i<j} x_{ij}(j - i) - \sum_{j>i} x_{ji}(j - i) = \sum_{k=1}^n k(\partial_1 x)_k = 0$. Dividing by $s$ and subtracting from $\sum_e x_e$ gives
+\[
+  \sum_e x_e \;=\; \sum_{i<j} x_{ij}\!\left(1 - \frac{j - i}{s}\right) + \sum_{j>i} x_{ji}\!\left(1 + \frac{j - i}{s}\right).
+\]
+For forward arcs, dropping terms with $j - i \ge s$ and using $x_{ij} \le 1$ gives $\sum_{k=1}^{s-1}(n - k)(1 - k/s) = \frac{n(s-1)}{2} - \frac{s^2-1}{6}$. For backward arcs, writing $1 + \frac{j-i}{s} = \frac{n}{s} + \frac{(j-i)-(n-s)}{s}$, dropping nonpositive excess terms, and using $x_{ji} \le 1$ on spans $n - r$ ($1 \le r \le s - 1$, occurring $r$ times each) gives $\frac{n}{s}x(B(\pi)) + \frac{1}{s}\sum_{r=1}^{s-1} r(s - r) = \frac{n}{s}x(B(\pi)) + \frac{s^2-1}{6}$. Adding cancels $\mp\frac{s^2-1}{6}$, proving \eqref{eq:circ-span}. On $C_{4d+1}^{1..d}$ in cyclic order, $x(B(\pi)) = d(d+1)/2$, giving equality at $s = d + 1$.
+
+In randomized tournament quicksort, an arc $e = (u,v) \in E_T$ is placed backward if and only if in the unique recursive call separating $u$ and $v$, the chosen pivot $p$ satisfies $v \to p \to u$, so $C = [u \to v \to p \to u] \in \mathcal{C}_3(T)$ remained intact and $p$ was chosen from $\{u,v,p\}$. Conditioned on $C$ being resolved by a pivot inside $C$ (probability $q_C$), each of its three vertices is picked with probability $\frac{1}{3}$. Since these events are disjoint over $C \ni e$, \eqref{eq:qs-boundary} follows. Because probabilities are at most $1$, $\frac{1}{3}q$ is a fractional $3$-cycle packing, so $\frac{1}{3}\sum_C q_C \le \nu_3^*(T) = \tau_3^*(T) \le \fas(T)$. Weighting \eqref{eq:qs-boundary} by $x \in \mathcal{P}(T)$ yields $\E[x(B_T(\pi_{\mathrm{QS}}))] = \frac{1}{3}\sum_C q_C x(C) \le \frac{1}{3}\sum_C q_C = \frac{1}{3}\E[|B_T(\pi_{\mathrm{QS}})|]$. Choosing a realization with $x(B_T(\pi)) \le (n^2-1)/32$ and applying \eqref{eq:circ-span} at $s = 1$ ($n = 2, 3$), $s = d$ ($n = 4d \ge 4$), and $s = d + 1$ ($n = 4d + r$, $r \in \{1,2,3\}$, $d \ge 1$) yields $2\sum_e x_e \le n(s-1) + \frac{2n}{s}\frac{n^2-1}{32} \le \binom{n}{2}$ in every residue class modulo $4$.
+\end{proof}
+
+\subsection{General-graph Hodge--KBS identity and tight interval circulants}\label{subsec:hodge-kbs}
+
+We extend the flag-complex Hodge calculus from $K_n$ to an arbitrary weighted undirected simple graph $(W, x)$, where $W = W^\top \in \{0,1\}^{n \times n}$, $W_{ii} = 0$, and $x \in \R_{>0}^n$ with $\sum_i x_i = 1$. On its clique $2$-complex $\Sigma(W)$, equip the space of skew $1$-cochains $C^1(\Sigma(W)) = \{f : f_{ij} = -f_{ji},\; f_{ij} = 0\text{ when } W_{ij} = 0\}$ with the inner product $\|f\|_{1,W}^2 = \sum_{i<j} x_i x_j W_{ij} f_{ij}^2$. Define the weighted divergence $(\delta_0^* f)_i = \sum_j x_j W_{ij} f_{ij}$ with $\|\delta_0^* f\|_x^2 = \sum_i x_i (\delta_0^* f)_i^2 = \langle f, \Delta_1^{\mathrm{down}} f\rangle_{1,W}$, and the triangle curl $(\delta_1 f)_{ijk} = f_{ij} + f_{jk} + f_{ki}$ with $\frac{1}{6}\|\delta_1 f\|_W^2 = \frac{1}{6}\sum_{i,j,k} x_i x_j x_k W_{ij} W_{jk} W_{ki}(\delta_1 f)_{ijk}^2 = \langle f, \Delta_1^{\mathrm{up}} f\rangle_{1,W}$. The weighted Hodge $1$-Laplacian is $\mathcal{L}_1^{\mathrm{Hodge}}(\Sigma(W), x) = \Delta_1^{\mathrm{down}} + \Delta_1^{\mathrm{up}}$, giving the orthogonal decomposition $C^1(\Sigma(W)) = \im(\delta_0) \oplus \im(\delta_1^*) \oplus \mathcal{H}^1$ with first Betti number $\beta_1(\Sigma(W)) = \dim\mathcal{H}^1$, harmonic projection $P_{\mathcal{H}^1}$, and least positive eigenvalue $\Lambda_1^+(W, x)$. Put $\lambda_{\max}^{\mathrm{up}} = \lambda_{\max}(\Delta_1^{\mathrm{up}})$, $\lambda_{\max}^{\mathrm{down}} = \lambda_{\max}(\Delta_1^{\mathrm{down}})$, $\bar a = \frac{1}{2}\sum_{i,j} x_i x_j W_{ij}$, and $t_3(W, x) = \sum_{i,j,k} x_i x_j x_k W_{ij} W_{jk} W_{ki}$.
+
+\begin{theorem}[General-graph Hodge--KBS identity, harmonic sandwich, and tight circulants]\label{thm:hodge-kbs}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Binary $2$-coboundary quantization and Hodge--KBS identity.)} Let $D = (V, A)$ be any binary orientation of $(W, x)$ with skew cochain $u = A - A^\top$ ($\|u\|_{1,W}^2 = \bar a$), weighted degrees $d_k^+ = (Ax)_k$, $d_k^- = (A^\top x)_k$, and directed $3$-cycle mass $T_3(A, x) = \tr((A\diag(x))^3)$. On every triangle $\{i,j,k\}$ of $W$, $(\delta_1 u)_{ijk}^2 = 1 + 8\,\mathbf{1}[\{i,j,k\}\text{ is }\vec{C}_3]$, so $\frac{1}{6}\|\delta_1 u\|_W^2 = \frac{1}{6} t_3(W, x) + \frac{8}{3} T_3(A, x)$, and
+  \begin{equation}\label{eq:hodge-kbs}
+    \frac{8}{3} T_3(A, x)
+    \;=\; \bigl\langle u,\, \mathcal{L}_1^{\mathrm{Hodge}}(\Sigma(W), x)\, u\bigr\rangle_{1,W}
+          - \sum_{k=1}^n x_k (d_k^+ - d_k^-)^2
+          - \frac{1}{6} t_3(W, x).
+  \end{equation}
+  (On $W = K_n$ with uniform $x$, $\mathcal{L}_1^{\mathrm{Hodge}} = I$ identically, recovering the classical Kendall--Babington Smith identity \cite{KBS1940}.) In particular, if $\beta_1(\Sigma(W)) = 0$ and $\Lambda_1^+(W, x)\,\bar a > \frac{1}{6} t_3(W, x)$, then $(W, x)$ admits no weighted-Eulerian $3$-free orientation.
+
+  \item \emph{(Two-sided harmonic-fraction sandwich.)} For every binary $3$-free orientation $u$ of $(W, x)$,
+  \begin{equation}\label{eq:harmonic-sandwich}
+    1 - \frac{\frac{1}{6} t_3(W, x) + \|\delta_0^* u\|_x^2}{\Lambda_1^+(W, x)\,\bar a}
+    \;\le\; \frac{\|P_{\mathcal{H}^1} u\|_{1,W}^2}{\bar a}
+    \;\le\; 1 - \frac{t_3(W, x)}{6\,\bar a\,\lambda_{\max}^{\mathrm{up}}}
+              - \frac{\|\delta_0^* u\|_x^2}{\bar a\,\lambda_{\max}^{\mathrm{down}}}.
+  \end{equation}
+  The upper ceiling holds more generally for every vector-valued $1$-cochain $u$ with $\|u\|_{1,W}^2 \le \bar a$ and $\|(\delta_1 u)_{ijk}\|_2 \ge 1$ on every triangle of $W$.
+
+  \item \emph{(Exact two-mode Hodge decomposition of tight interval circulants.)} For every integer $k \ge 1$ and $n \ge 3k + 1$ (including all tight circulants $C_{qk+1}^{1..k}$ with $q \ge 3$), consider $W = C_n^{\pm\{1,\dots,k\}}$ with uniform weights $x = \frac{1}{n}\one$ and canonical forward orientation $u^*(i, i+s) = +1$ ($1 \le s \le k$). Define the translation-invariant cochains $h(i, i+s) = s$ and $v(i, i+s) = 2k + 1 - 3s$. Then $h \in \mathcal{H}^1$ (so $\beta_1(\Sigma(W)) \ge 1$), $\delta_0^* v = 0$, $\langle h, v\rangle_{1,W} = 0$, $\Delta_1^{\mathrm{up}} v = \frac{2k+1}{n} v$ (for $k \ge 2$), and
+  \begin{equation}\label{eq:circulant-2mode}
+    u^* \;=\; \frac{3}{2k + 1}\,h + \frac{1}{2k + 1}\,v,
+    \qquad
+    \frac{\|P_{\mathcal{H}^1} u^*\|_{1,W}^2}{\bar a} \;=\; \frac{3k + 3}{4k + 2} \;\xrightarrow{k\to\infty}\; \frac{3}{4}.
+  \end{equation}
+  Moreover, on the translation-invariant subspace $\mathcal{V}_0 = \{f(i, i+s) = c_s\}$, the scaled up-Laplacian $H(0) = n\Delta_1^{\mathrm{up}}|_{\mathcal{V}_0}$ obeys the exact sum-of-squares identity
+  \begin{equation}\label{eq:circulant-sos}
+    (2k + 1)I_k - H(0)
+    \;=\; \frac{1}{3}\sum_{\substack{1 \le a,b,c \le k\\ a+b+c = 2k+1}} (e_a + e_b + e_c)(e_a + e_b + e_c)^\top \;\succeq\; 0,
+  \end{equation}
+  so $\lambda_{\max}(\Delta_1^{\mathrm{up}}|_{\mathcal{V}_0}) = (2k+1)/n$ ($k \ge 2$) and $u^*$ saturates the upper bound in \eqref{eq:harmonic-sandwich} on $\mathcal{V}_0$ with zero slack.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~\textup{(1)}.}
+On any oriented triangle $\{i,j,k\}$ of $W$, the three signs $u_{ij}, u_{jk}, u_{ki} \in \{\pm 1\}$ sum to $\pm 3$ if $\{i,j,k\}$ is a directed $3$-cycle $\vec{C}_3$ and to $\pm 1$ if it is transitive, so $(\delta_1 u)_{ijk}^2 = 1 + 8\,\mathbf{1}[\vec{C}_3]$. Each unordered triangle corresponds to $6$ ordered triples in $t_3(W, x)$, while each unordered directed $3$-cycle contributes $3$ cyclic triples to $T_3(A, x) = \tr((A\diag(x))^3)$. Thus
+\[
+  \frac{1}{6}\|\delta_1 u\|_W^2
+  \;=\; \frac{1}{6} t_3(W, x) + 8\sum_{C \in \mathcal{C}_3(D)} x(C)
+  \;=\; \frac{1}{6} t_3(W, x) + \frac{8}{3} T_3(A, x).
+\]
+Adding $\|\delta_0^* u\|_x^2 = \sum_{k=1}^n x_k(d_k^+ - d_k^-)^2$ to both sides and rearranging gives \eqref{eq:hodge-kbs}. When $W = K_n$ and $x = \frac{1}{n}\one$, the diagonal entry of $\Delta_1^{\mathrm{down}} + \Delta_1^{\mathrm{up}}$ is $\frac{2 + (n-2)}{n^3} / \frac{1}{n^2} = 1$ and the off-diagonal terms cancel as in Theorem~\ref{thm:hodge-two-sqrt3}(1), giving $\mathcal{L}_1^{\mathrm{Hodge}} = I$. If $\beta_1(\Sigma(W)) = 0$, then $\mathcal{L}_1^{\mathrm{Hodge}} \succeq \Lambda_1^+(W, x) I$, so a weighted-Eulerian orientation ($d_k^+ = d_k^-$) has $\frac{8}{3}T_3(A, x) \ge \Lambda_1^+(W, x)\bar a - \frac{1}{6} t_3(W, x) > 0$.
+
+\emph{Part~\textup{(2)}.}
+Decompose $u = u_{\mathcal{H}} + u_{\mathrm{ex}} + u_{\mathrm{coex}}$ orthogonally in $\mathcal{H}^1 \oplus \im(\delta_0) \oplus \im(\delta_1^*)$, so $\|u_{\mathcal{H}}\|_{1,W}^2 + \|u_{\mathrm{ex}}\|_{1,W}^2 + \|u_{\mathrm{coex}}\|_{1,W}^2 = \|u\|_{1,W}^2 \le \bar a$ (with equality for binary $u$). Since $\Delta_1^{\mathrm{down}}$ acts on $\im(\delta_0)$ with spectrum at most $\lambda_{\max}^{\mathrm{down}}$ and $\Delta_1^{\mathrm{up}}$ acts on $\im(\delta_1^*)$ with spectrum at most $\lambda_{\max}^{\mathrm{up}}$, we have
+\[
+  \|u_{\mathrm{ex}}\|_{1,W}^2 \;\ge\; \frac{\|\delta_0^* u\|_x^2}{\lambda_{\max}^{\mathrm{down}}},
+  \qquad
+  \|u_{\mathrm{coex}}\|_{1,W}^2 \;\ge\; \frac{\frac{1}{6}\|\delta_1 u\|_W^2}{\lambda_{\max}^{\mathrm{up}}} \;\ge\; \frac{t_3(W, x)}{6\,\lambda_{\max}^{\mathrm{up}}},
+\]
+yielding the upper bound in \eqref{eq:harmonic-sandwich} (the same estimate applies coordinatewise to vector-valued $u$ with $\|(\delta_1 u)_{ijk}\|_2 \ge 1$). For a binary $3$-free orientation, $T_3(A, x) = 0$ gives $\langle u, \mathcal{L}_1^{\mathrm{Hodge}} u\rangle_{1,W} = \|\delta_0^* u\|_x^2 + \frac{1}{6} t_3(W, x)$, while $\langle u, \mathcal{L}_1^{\mathrm{Hodge}} u\rangle_{1,W} \ge \Lambda_1^+(W, x)(\bar a - \|u_{\mathcal{H}}\|_{1,W}^2)$; rearranging yields the lower bound in \eqref{eq:harmonic-sandwich}.
+
+\emph{Part~\textup{(3)}.}
+Because $n \ge 3k + 1$, $W = C_n^{\pm\{1,\dots,k\}}$ has no wrap-around triangles: every unordered triangle has the unique form $\{i, i+a, i+a+b\}$ with $a, b \ge 1$ and $a + b \le k$. On any translation-invariant $1$-cochain $f(i, i+s) = c_s$, we have $\delta_0^* f = 0$ identically and $(\delta_1 f)(i, i+a, i+a+b) = c_a + c_b - c_{a+b}$. In particular, $h_s = s$ satisfies $h_a + h_b - h_{a+b} = 0$, so $h \in \mathcal{H}^1$ and $\beta_1(\Sigma(W)) \ge 1$. Moreover, $u^*_s = 1 = \frac{3}{2k+1}h_s + \frac{1}{2k+1}v_s$, and
+\[
+  \sum_{s=1}^k s(2k + 1 - 3s) \;=\; (2k + 1)\frac{k(k+1)}{2} - 3\cdot\frac{k(k+1)(2k+1)}{6} \;=\; 0,
+\]
+so $h \perp v$. For every triangle $(a, b, a+b)$, $v_a + v_b - v_{a+b} = 2k + 1$. Step $r \in \{1, \dots, k\}$ enters as $a$ in $k - r$ triangles (sign $+1$), as $b$ in $k - r$ triangles (sign $+1$), and as $a + b$ in $r - 1$ triangles (sign $-1$), so
+\[
+  (H(0)v)_r \;=\; \bigl[2(k - r) - (r - 1)\bigr](2k + 1) \;=\; (2k + 1 - 3r)(2k + 1) \;=\; (2k + 1)v_r.
+\]
+Hence $\Delta_1^{\mathrm{up}} v = \frac{2k+1}{n} v$ (for $k \ge 2$, where $v \ne 0$). Using $\bar a = k/n$ and $\|h\|_{1,W}^2 = \frac{1}{n}\sum_{s=1}^k s^2 = \frac{k(k+1)(2k+1)}{6n}$, the harmonic fraction is
+\[
+  \frac{\|P_{\mathcal{H}^1} u^*\|_{1,W}^2}{\bar a}
+  \;=\; \frac{9}{(2k+1)^2}\cdot\frac{k(k+1)(2k+1)}{6k}
+  \;=\; \frac{3k + 3}{4k + 2},
+\]
+proving \eqref{eq:circulant-2mode}. Finally, on $K_{2k+1} = C_{2k+1}^{\pm\{1,\dots,k\}}$, we have $\mathcal{L}_1^{\mathrm{Hodge}}(K_{2k+1}, \frac{1}{2k+1}\one) = I$, so its scaled up-Laplacian on $\mathcal{V}_0$ (where $\Delta_1^{\mathrm{down}} = 0$) equals $(2k + 1)I_k$. Its triangles partition identically into the non-wrapping triangles ($a + b \le k$, contributing $H(0)$) and the wrapping triangles ($1 \le a, b, c \le k$, $a + b + c = 2k + 1$, each unordered wrapping triangle counted three times in the ordered sum, contributing the right-hand side of \eqref{eq:circulant-sos}). This proves \eqref{eq:circulant-sos} and confirms that $u^*$ achieves equality in the upper bound of \eqref{eq:harmonic-sandwich} on $\mathcal{V}_0$ (since $t_3/(6\bar a\lambda_{\max}^{\mathrm{up}}) = \frac{k(k-1)/2}{k(2k+1)} = \frac{k-1}{4k+2} = 1 - \frac{3k+3}{4k+2}$).
+\end{proof}

@@ -1,0 +1,209 @@
+﻿\section{Complementary-ball pencils, parabolic envelopes, and signed transport}\label{sec:complementary}
+
+At $q = 4$, the symmetric-core pencil $E_\lambda = E + \lambda U$ closes the entire skew ray $\lambda \in [1, \infty)$ under the parabolic envelope $\PE(\phi)$ for all $\phi \in [-2, 2]$. For general $q \ge 3$ and any complementary split $1 \le r \le \lfloor q/2 \rfloor$, we construct the canonical complementary-ball pencil $M^{(q,r)}(\lambda)$, prove a four-way equivalence between parabolic energy envelopes, two-level clipping, cut minimization, and tilted-energy cuts, identify the exact critical boundary $\lambda_{\max}(q) = \frac{q-2}{2}\sqrt{q/(q-4)}$ ($q \ge 5$) governing four distinct phenomena simultaneously, establish sharp-window closures for growing-height-$(\lfloor q/2\rfloor+1)$ DAGs and cyclic-block digraphs, and present the finite simultaneous signed-transport criterion.
+
+Let $D = (V, A)$ be a finite loopless oriented digraph on $n$ vertices with adjacency matrix $A$, skew-adjacency $U = A - A^\top$, zero-diagonal cumulative $t$-step out-ball indicator $H_t$ ($t \ge 1$), and $N_t = H_t - A$. For integers $q \ge 3$ and $1 \le r \le \lfloor q/2 \rfloor$ (put $s_0 = q - r \ge r$), define
+\begin{align}
+  H_{\mathrm{comp}}^{(q,r)} &:= \frac{1}{2}\bigl(H_r + H_r^\top + H_{q-r} + H_{q-r}^\top\bigr), \nonumber\\
+  E^{(q,r)} &:= \frac{q}{2}(A + A^\top) - H_{\mathrm{comp}}^{(q,r)}, \qquad
+  \widetilde{E}^{(q,r)} := \frac{1}{q-2}E^{(q,r)} = \frac{1}{2}(A+A^\top) - \frac{N_r+N_r^\top+N_{q-r}+N_{q-r}^\top}{2(q-2)}, \nonumber\\
+  M^{(q,r)}(\lambda) &:= E^{(q,r)} + \lambda U = \Bigl(\lambda + \frac{q}{2}\Bigr)A - \Bigl(\lambda - \frac{q}{2}\Bigr)A^\top - H_{\mathrm{comp}}^{(q,r)} \qquad (\lambda \in \R). \label{eq:comp-pencil}
+\end{align}
+Two slices play central roles: the \emph{midpoint} $M_{\mathrm{comp}}^{(q,r)} := M^{(q,r)}(q/2) = qA - H_{\mathrm{comp}}^{(q,r)}$, denoted $\overline{G}_q$ when $r = \lfloor q/2 \rfloor$ (recovering $M_{\mathrm{avg}}^{(3)}$ at $q=3$ and $2E_1$ at $q=4$), and the \emph{left endpoint} $\underline{G}_q^{(r)} := M^{(q,r)}((q-2)/2) = (q-1)A + A^\top - H_{\mathrm{comp}}^{(q,r)}$ (recovering $E_{1/2}$ at $q=3$ and $2E_{1/2}$ at $q=4$). We also write $G_{a,b} := qA - H_a - H_b^\top$ ($a + b = q$). For any matrix $M$, write $v(M) \le 0$ for the zero-sum minimax condition $\max_{x \in \Delta_V} \min_{i \in V} (Mx)_i \le 0$ (equivalently $\exists y \in \Delta_V,\, M^\top y \le 0$).
+
+\begin{theorem}[Four-way parabolic equivalence and left-endpoint domination]\label{thm:e4-1}
+Fix $q \ge 3$, $1 \le r \le \lfloor q/2 \rfloor$, a finite oriented digraph $D = (V, A)$, and $w \in \R_{\ge 0}^V$. Set $a_i = w_i(Uw)_i$, $\tilde{b}_i = w_i(\widetilde{E}^{(q,r)}w)_i$, and $\tilde{h} = \sum_{i \in V} \tilde{b}_i = w^\top \widetilde{E}^{(q,r)} w$.
+\begin{enumerate}
+  \item \emph{Poset invariance.} If $D$ is a finite poset (transitive DAG), then $N_r = N_{q-r} = 0$ and $\widetilde{E}^{(q,r)} = \frac{1}{2}(A + A^\top)$ independently of $q$ and $r$.
+  \item \emph{Left-endpoint domination.} If $D \in \QFree(q)$, then $\underline{G}_q^{(r)} \ge I + (q-1)A - J$ entrywise, so $v(\underline{G}_q^{(r)}) \le 0$ on $\QFree(q)$ implies weighted and literal $\CH(q-1)$ on $\QFree(q)$. If $q = 2m$, $r = m$ ($m \ge 2$), and $D \in \QFree(m)$, then $\underline{G}_{2m} \ge 2(I + mA - J) - U$ entrywise, so $v(\underline{G}_{2m}) \le 0$ on $\QFree(m)$ implies weighted-Eulerian $\CH(m)$ on $\QFree(m)$.
+  \item \emph{Four-way equivalence.} For every real $\lambda > \frac{q-2}{2}$, let $\phi = \frac{q-2}{\lambda} \in (0, 2)$, $s = \frac{2+\phi}{2-\phi} = \frac{2\lambda+q-2}{2\lambda-q+2} > 1$, $r_i = (M^{(q,r)}(\lambda)w)_i$, $S_\pm = \sum_i w_i \max(\pm r_i, 0)$, and $y^S_i = w_i(\one_{i \in S} + s^2 \one_{i \notin S})$. Then
+  \begin{equation}\label{eq:pe-identity}
+    S_+ - s^2 S_- = \frac{s^2 - 1}{2}\,\lambda\left[\Bigl(1 + \frac{\phi^2}{4}\Bigr)\tilde{h} - \sum_{i \in V}\bigl|a_i + \phi\tilde{b}_i\bigr|\right],
+  \end{equation}
+  so the following are equivalent:
+  \begin{enumerate}[label=\textup{(\roman*)}]
+    \item $\PE^{(q,r)}(\phi)$: $\sum_{i \in V} |a_i + \phi\tilde{b}_i| \ge \bigl(1 + \frac{\phi^2}{4}\bigr)\tilde{h}$;
+    \item two-level $s^2$-clipping: $S_+ \le s^2 S_-$;
+    \item cut minimization: there exists $S \subseteq V$ with $(y^S)^\top M^{(q,r)}(\lambda) w \le 0$;
+    \item tilted-energy cut: there exists $f \in [0, 1]^V$ with $A(f) + \phi B(f) \ge \bigl(1 + \frac{\phi^2}{4}\bigr)\tilde{h}$, where $A(f) = 2\sum_i f_i a_i$ and $B(f) = 2\sum_i f_i \tilde{b}_i - \tilde{h}$.
+  \end{enumerate}
+  Negative $\phi \in (-2, 0)$ corresponds to $D^\rev$, and $\PE^{(q,r)}(\pm 2)$ holds unconditionally for every $D$ and $w$.
+  \item \emph{All-$q$ and half-girth $\CH$ bridges.} At $\lambda = q/2$, we have $\phi(\overline{G}_q) = \frac{2(q-2)}{q}$ and $s = q - 1$. Thus $\PE^{(q, \lfloor q/2 \rfloor)}\bigl(\frac{2(q-2)}{q}\bigr)$ on $\QFree(q)$ implies $v(\overline{G}_q) \le 0$ and unrestricted $\CH(q)$; for $q = 2m$, the same inequality on $\QFree(m)$ implies both $\CH(m)$ and $\CH(2m)$ on $\QFree(m)$. Moreover, for $q \ge 4$, setting $\phi_{\min}(q) := 2\sqrt{1 - 4/q}$,
+  \begin{equation}\label{eq:phi-margin}
+    \phi(\overline{G}_q)^2 - \phi_{\min}(q)^2 = \frac{4(q-2)^2}{q^2} - \frac{4(q-4)}{q} = \frac{16}{q^2} > 0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Poset invariance and domination.} On a poset, transitivity collapses every walk of length $\ge 1$ to a single arc, so $H_t = A$ and $N_t = 0$. On $\QFree(q)$, diagonal entries of $\underline{G}_q^{(r)}$ vanish. If $i \to j$, then $1 + r \le q$ and $1 + (q - r) \le q$ force $(H_r)_{ji} = (H_{q-r})_{ji} = 0$ and $(H_r)_{ij} = (H_{q-r})_{ij} = 1$, so $(\underline{G}_q^{(r)})_{ij} = q - 2$. If $j \to i$, $(\underline{G}_q^{(r)})_{ij} = 0 \ge -1$. On non-adjacent pairs $i \ne j$, $\QFree(q)$ gives $(H_r)_{ij} + (H_{q-r})_{ji} \le 1$ and $(H_{q-r})_{ij} + (H_r)_{ji} \le 1$, so $(H_{\mathrm{comp}}^{(q,r)})_{ij} \le 1$ and $(\underline{G}_q^{(r)})_{ij} \ge -1$. Hence $\underline{G}_q^{(r)} \ge I + (q-1)A - J$, and $v(\underline{G}_q^{(r)}) \le 0$ gives $v(I + (q-1)A - J) \le 0$ (which rules out any strict weighted or unweighted $\CH(q-1)$ counterexample on $\QFree(q)$). On $\QFree(m)$ with $q = 2m, r = m$, $H_m + H_m^\top \le 2(J - I)$ gives $\underline{G}_{2m} = (2m-1)A + A^\top - (H_m + H_m^\top) \ge 2(I + mA - J) - U$, closing weighted-Eulerian $\CH(m)$ (since $x^\top U x = 0$).
+
+\emph{Four-way equivalence.} Skew-symmetry gives $w^\top U w = 0$, so $S_+ - S_- = w^\top M^{(q,r)}(\lambda)w = (q-2)\tilde{h} = \lambda\phi\tilde{h}$. Also $r_i = \lambda((Uw)_i + \phi(\widetilde{E}^{(q,r)}w)_i)$, so $S_+ + S_- = \lambda\sum_i |a_i + \phi\tilde{b}_i|$. Writing $S_\pm = \frac{1}{2}((S_+ + S_-) \pm (S_+ - S_-))$ and noting $\frac{s^2+1}{s^2-1} = \frac{(2+\phi)^2+(2-\phi)^2}{(2+\phi)^2-(2-\phi)^2} = \frac{1+\phi^2/4}{\phi}$ gives \eqref{eq:pe-identity} and (i)$\iff$(ii). For (ii)$\iff$(iii), observe that for any $S \subseteq V$,
+\[(y^S)^\top M^{(q,r)}(\lambda)w = \sum_{i \in S} w_i r_i + s^2 \sum_{i \notin S} w_i r_i \ge s^2\sum_{i : r_i < 0} w_i r_i + \sum_{i : r_i > 0} w_i r_i = S_+ - s^2 S_-,\]
+with equality at $S = \{i : r_i > 0\}$. For (i)$\iff$(iv), write $\sum_i |a_i + \phi\tilde{b}_i| = \max_{z \in [-1,1]^V} \sum_i z_i(a_i + \phi\tilde{b}_i)$ and substitute $z_i = 2f_i - 1$ using $\sum_i a_i = 0$. At $\phi = \pm 2$, $\sum_i |a_i \pm 2\tilde{b}_i| \ge \pm\sum_i(a_i \pm 2\tilde{b}_i) = 2\tilde{h} = (1 + (\pm 2)^2/4)\tilde{h}$.
+
+\emph{All-$q$ and half-girth bridges.} Setting $\lambda = q/2$ gives $\phi = 2(q-2)/q$ and $s = q - 1$, yielding \eqref{eq:phi-margin} directly. On $\QFree(q)$, $\overline{G}_q = qA - H_{\mathrm{comp}}^{(q,\lfloor q/2\rfloor)} \ge I + qA - J$ (since $H_{\mathrm{comp}} \le J - I$), so $v(\overline{G}_q) \le 0$ rules out strict weighted and unweighted $\CH(q)$ counterexamples. On $\QFree(m)$ with $q = 2m$, $\overline{G}_{2m} = 2mA - (H_m + H_m^\top) \ge 2(I + mA - J)$, so for any $x \in \Delta_V$ with $(I + mA - J)x > 0$ and any dual $y \in \Delta_V$ with $\overline{G}_{2m}^\top y \le 0$ we obtain $0 \ge y^\top \overline{G}_{2m} x \ge 2y^\top(I + mA - J)x > 0$, closing literal $\CH(m)$ on $\QFree(m)$ (and, since $\QFree(2m) \subseteq \QFree(m)$ and $\overline{G}_{2m} \ge I + 2mA - J$ on $\QFree(2m)$, literal $\CH(2m)$ as well).
+\end{proof}
+
+\begin{theorem}[Quadruple-coincidence critical boundary]\label{thm:e4-2}
+For every integer $q \ge 5$ (even or odd) and every interior split $2 \le r \le \lfloor q/2 \rfloor$, set
+\begin{equation}\label{eq:lambda-max}
+  \lambda_{\max}(q) := \frac{q-2}{2}\sqrt{\frac{q}{q-4}}, \qquad \phi_{\min}(q) := \frac{q-2}{\lambda_{\max}(q)} = 2\sqrt{1 - \frac{4}{q}}.
+\end{equation}
+\begin{enumerate}
+  \item \emph{Exact cyclic-orbit game-value transition.} For $k \ge 1$, let $D_{21}(k, qk+1) \in \QFree(q)$ be the $3(qk+1)$-vertex digraph on $\Z/(qk+1)\Z \times \{E, F, L\}$ with same-layer path $E \to F \to L$ and all pairs $(t_1, u) \to (t_2, v)$ for shifts $1 \le (t_2 - t_1)\bmod (qk+1) \le k$ except $(E, L)$. For every $\lambda > \alpha := \frac{q-2}{2}$, putting $A_0 = \lambda + \alpha$, $B_0 = \lambda - \alpha$, $C_0 = (\lambda + q/2)k + 1$, and $D_0 = (\lambda - q/2)k - 1$, we have $v(M^{(q,r)}(\lambda)(D_{21}(k, qk+1))) > 0$ iff $A_0^2 D_0 > B_0^2 C_0$. The leading coefficient of $k$ in $A_0^2 D_0 - B_0^2 C_0$ equals $\frac{1}{2}[(q-4)(2\lambda)^2 - q(q-2)^2]$, which is positive iff $\lambda > \lambda_{\max}(q)$. For all $\lambda \in (\alpha, \lambda_{\max}(q)]$ and all $k \ge 1$, $v \le 0$.
+  \item \emph{Ball-preserving arc-deletion ceiling.} Let $D = D_0 \setminus F$ preserve both $H_r$ and $H_{q-r}$. For any $\lambda > \frac{q-2}{2}$, $s = \frac{2\lambda+q-2}{2\lambda-q+2}$, $w \in \R_{\ge 0}^V$, and $w \le y \le s^2 w$,
+  \begin{equation}\label{eq:del-ceiling}
+    y^\top\bigl(M_D^{(q,r)}(\lambda) - M_{D_0}^{(q,r)}(\lambda)\bigr)w \le \sum_{(i,j) \in F} w_i w_j\left[\Bigl(\lambda - \frac{q}{2}\Bigr)s^2 - \Bigl(\lambda + \frac{q}{2}\Bigr)\right],
+  \end{equation}
+  where $\bigl(\lambda - \frac{q}{2}\bigr)s^2 - \bigl(\lambda + \frac{q}{2}\bigr) = \frac{(q-4)(2\lambda)^2 - q(q-2)^2}{(2\lambda - q + 2)^2} \le 0 \iff \lambda \le \lambda_{\max}(q)$ (at $q = 4$, it equals $-16/(2\lambda - 2)^2 < 0$ for all $\lambda > 1$). Thus for every $|\phi| \in [\phi_{\min}(q), 2]$, $H_r, H_{q-r}$-preserving arc deletion transfers $\PE^{(q,r)}(\phi)$ from $D_0$ to $D$.
+  \item \emph{Non-Eulerian positive-kernel failure above $\lambda_{\max}(q)$.} For every rational $\lambda > \lambda_{\max}(q)$, there exists a finite non-Eulerian unweighted digraph $F \in \QFree(q)$ with $M^{(q,r)}(\lambda)(F)\one = 0$.
+  \item \emph{Diameter-$2$ DAG refutation at $\phi = 0$.} For $d \ge 2$, let $\mathrm{Band}_d(2d)$ be the unweighted $2d$-vertex DAG with arcs $i \to j$ iff $1 \le j - i \le d$. With $w = \one$,
+  \begin{equation}\label{eq:band-dag}
+    \sum_{i=0}^{2d-1} \bigl|(U\one)_i\bigr| - \one^\top \widetilde{E}^{(q,r)}\one = \frac{d\bigl(3q - 8 - (q-4)d\bigr)}{2(q-2)} < 0 \qquad \text{for all } d > \frac{3q-8}{q-4},
+  \end{equation}
+  refuting $\PE^{(q,r)}(0)$ and unbiased energy bisection for every $q \ge 5$, while $\mathrm{Band}_d(2d)$ satisfies $\PE^{(q,r)}(\phi)$ throughout $|\phi| \in [\phi_{\min}(q), 2]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Orbit game value.} Since $r, q - r \ge 2$ and $(q - r)k < qk + 1$, neither $H_r$ nor $H_{q-r}$ wraps around $\Z/(qk+1)\Z$. Both contain the length-$2$ same-layer pair $(E, L)$ (via $E \to F \to L$) and every pair across shifts $1 \dots rk$ and $1 \dots (q-r)k$ (via two-step walks avoiding $(E, L)$). Reducing by cyclic symmetry gives the $3 \times 3$ orbit matrix
+\[M_{\mathrm{orb}}^{(q,r)}(\lambda) = \begin{pmatrix} 0 & A_0 & -C_0 \\ -B_0 & 0 & A_0 \\ D_0 & -B_0 & 0 \end{pmatrix}.\]
+A vector $x = (1, f, b)^\top > 0$ satisfies $M_{\mathrm{orb}} x > 0$ iff $A_0 f > C_0 b$, $A_0 b > B_0$, and $D_0 > B_0 f$; eliminating $b$ gives $\frac{B_0 C_0}{A_0^2} < f < \frac{D_0}{B_0}$, which is feasible iff $D_0 > 0$ and $A_0^2 D_0 > B_0^2 C_0$. Expanding $A_0^2(2\lambda - q) - B_0^2(2\lambda + q)$ gives $\frac{1}{2}[(q-4)(2\lambda)^2 - q(q-2)^2]$ (since $4A_0^2(2\lambda-q) - 4B_0^2(2\lambda+q) = 2[(q-4)(2\lambda)^2 - q(q-2)^2]$). When $A_0^2 D_0 \le B_0^2 C_0$, the nonnegative vector $y = (B_0/A_0, \max(0, D_0/B_0), 1)^\top$ satisfies $y^\top M_{\mathrm{orb}} \le 0$ directly.
+
+\emph{Deletion ceiling.} Since $H_r$ and $H_{q-r}$ are unchanged, $M_D^{(q,r)}(\lambda) - M_{D_0}^{(q,r)}(\lambda) = -(\lambda + q/2)F + (\lambda - q/2)F^\top$. For each $(i, j) \in F$ and $w \le y \le s^2 w$,
+\[-y_i(\lambda + q/2)w_j + y_j(\lambda - q/2)w_i \le w_i w_j\bigl[\max(\lambda - q/2, 0)s^2 - (\lambda + q/2)\bigr].\]
+Direct rational simplification of $(\lambda - q/2)(2\lambda+q-2)^2 - (\lambda + q/2)(2\lambda-q+2)^2$ equals $(q-4)(2\lambda)^2 - q(q-2)^2$, proving \eqref{eq:del-ceiling}. By Theorem~\ref{thm:e4-1}(3), this transfers $\PE^{(q,r)}(\phi)$ from $D_0$ to $D$ for $\phi \in [\phi_{\min}(q), 2]$; reversal handles $\phi \in [-2, -\phi_{\min}(q)]$.
+
+\emph{Non-Eulerian positive kernel.} Fix rational $\lambda > \lambda_{\max}(q)$ and choose $k \ge 1$ large enough that $A_0, B_0, C_0, D_0 > 0$ and $\Delta := A_0^2 D_0 - B_0^2 C_0 > 0$. Direct multiplication checks that
+\[x := M_{\mathrm{orb}}^{-1}\one = \frac{1}{\Delta}\begin{pmatrix} A_0^2 + A_0 B_0 + B_0 C_0 \\ A_0 D_0 + C_0 D_0 + B_0 C_0 \\ B_0^2 + A_0 B_0 + A_0 D_0 \end{pmatrix} > 0.\]
+The kernel of $U_{\mathrm{orb}}$ is spanned by $(1, k, 1)^\top$, whereas $M_{\mathrm{orb}}(1, k, 1)^\top = (-k-1, q-2, -k-1)^\top$ has opposite signs, so $U_{\mathrm{orb}} x \ne 0$. Clear denominators to positive integers $m_u \ge 2$ and $k' \ge 1$ such that the independent-set blowup $B$ of $D_{21}(k, qk+1)$ satisfies $M^{(q,r)}(\lambda)(B)\one = q k'\one$ (and $\delta^+(B) \ge 1$). Take the cyclic-layer lift $F$ on $h' = qk' + 1$ layers (internal $B$ at shift $0$; complete minus-diagonal pairs at shifts $1 \dots k'$). Because $r, q - r \ge 2$ and $h' > (q-r)k'$, $F \in \QFree(q)$ satisfies $M^{(q,r)}(\lambda)(F)\one = M^{(q,r)}(\lambda)(B)\one - qk'\one = 0$, while $U(F)\one = U(B)\one \ne 0$, so $F$ is non-Eulerian.
+
+\emph{Diameter-$2$ DAG refutation.} On $\mathrm{Band}_d(2d)$, $|A| = \sum_{j=1}^d (2d-j) = \frac{d(3d-1)}{2}$, and every non-arc ordered pair $i < j$ has $j - i > d$ and distance $2$ via $i \to i + d \to j$, so $N_r = N_{q-r} = N_2$ with $|N_2| = \binom{2d}{2} - |A| = \frac{d(d-1)}{2}$. Thus $\one^\top \widetilde{E}^{(q,r)}\one = |A| - \frac{2}{q-2}|N_2| = \frac{d[(3q-8)d - (q-4)]}{2(q-2)}$. Meanwhile $\sum_{i=0}^{2d-1} |d^+(i) - d^-(i)| = 2\sum_{j=1}^d j = d(d+1)$. Subtracting gives \eqref{eq:band-dag}. The final assertion follows immediately from Theorem~\ref{thm:e4-3}(2) below.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  lab/.style={font=\footnotesize}
+]
+% Left: All-q complementary ball partition along a directed walk
+\begin{scope}[xshift=0cm,yshift=0.35cm]
+  \draw[thick,datgnavy,fill=datglight] (0,0) rectangle (2.2,2.1);
+  \draw[thick,datgnavy,fill=datgteal!16] (2.2,0) rectangle (4.0,2.1);
+  \draw[thick,datgnavy,fill=datgaccent!14] (4.0,0) rectangle (5.6,2.1);
+  \node[lab,align=center] at (1.1,1.3) {Forward ball\\$H_r(i)$};
+  \node[lab,align=center] at (3.1,1.3) {Middle shell\\$\Delta_{r,q-r}$};
+  \node[lab,align=center] at (4.8,1.3) {Backward\\$H_r^\top(i)$};
+  \node[lab,text=datgnavy] at (1.1,0.45) {$1\le d\le r$};
+  \node[lab,text=datgteal] at (3.1,0.45) {$r<d\le q-r$};
+  \node[lab,text=datgaccent] at (4.8,0.45) {$d_{\mathrm{in}}\le r$};
+  \draw[<->,thick,datgslate] (0,2.45) -- (4.0,2.45) node[midway,above,lab]{$H_{q-r}(i)$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (0.05,-0.15) -- (5.55,-0.15) node[midway,below=4pt,lab]{disjoint under $\QFree(q)$: $(H_r)_{ij}+(H_{q-r})_{ji}\le 1$};
+  \node[lab,align=center] at (2.8,-1.1) {(a) Complementary-ball partition};
+\end{scope}
+
+% Right: Parabolic envelope window vs phi
+\begin{scope}[xshift=7.0cm,yshift=0.35cm]
+  \draw[->,thick,datgnavy] (-0.2,0) -- (5.6,0) node[right,lab]{$|\phi|$};
+  \draw[->,thick,datgnavy] (0,-0.15) -- (0,2.4) node[above,lab]{$1+\phi^2/4$};
+  % Forbidden [0, phi_min]
+  \fill[datgaccent!15] (0,0) rectangle (2.6,2.15);
+  % Valid sharp window [phi_min, 2]
+  \fill[datgteal!16] (2.6,0) rectangle (5.0,2.15);
+  % Parabola 1 + phi^2/4 (scaled: x = 2.5*phi, y = 1.0*(1 + phi^2/4))
+  \draw[very thick,datgnavy,domain=0:2,samples=50] plot ({2.5*\x},{1.0*(1 + \x*\x/4)});
+  \draw[dashed,datgaccent,thick] (2.6,0) -- (2.6,2.15);
+  \draw[dashed,datgteal,thick] (3.95,0) -- (3.95,2.15);
+  \draw[thick,datgnavy] (5.0,0) -- (5.0,2.15);
+  \node[lab,below,text=datgaccent] at (2.6,0) {$\phi_{\min}(q)$};
+  \node[lab,below,text=datgteal] at (3.95,0) {$\phi(\overline{G}_q)$};
+  \node[lab,below] at (5.0,0) {$2$};
+  \node[lab,text=datgaccent,align=center] at (1.3,1.8) {refuted\\($\mathrm{Band}_d, D_{21}$)};
+  \node[lab,text=datgteal,align=center] at (3.8,0.52) {margin\\$16/q^2$};
+  \node[lab,align=center] at (2.8,-1.1) {(b) Sharp parabolic window ($q\ge 5$)};
+\end{scope}
+\end{tikzpicture}
+\caption{Complementary-ball geometry of Part~II.
+(a)~Under $\QFree(q)$, the forward ball $H_r$ and reverse complementary ball $H_{q-r}^\top$ are disjoint, leaving the middle shell $\Delta_{r,q-r} = H_{q-r} - H_r$.
+(b)~For $q \ge 5$, the parabolic envelope $\PE^{(q,r)}(\phi)$ fails on $[0, \phi_{\min}(q))$ ($\phi_{\min}(q) = 2\sqrt{1-4/q}$, Theorem~\ref{thm:e4-2}), while the all-$q$ $\CH$ point $\phi(\overline{G}_q) = 2(q-2)/q$ sits inside the admissible window $[\phi_{\min}(q), 2]$ with quadratic margin $16/q^2$.}
+\label{fig:part2-pencil}
+\end{figure}
+
+\begin{theorem}[Sharp-window DAG closures, cyclic-block transfer, and shell-skew duality]\label{thm:e4-3}
+Fix $q \ge 4$ and $2 \le r \le \lfloor q/2 \rfloor$ ($s_0 = q - r$).
+\begin{enumerate}
+  \item \emph{Posets and height-$3$ DAGs.} Every finite weighted poset and every finite weighted height-$3$ DAG satisfies $\PE^{(q,r)}(\phi)$ for all $\phi \in [-2, 2]$.
+  \item \emph{$H_r$-saturated and growing-height-$(\lfloor q/2\rfloor + 1)$ DAGs.} Every finite weighted DAG satisfying $H_r(D) = \mathrm{TC}(D)$---in particular every weighted DAG of height at most $r + 1$ (height $\le \lfloor q/2\rfloor + 1$ for $\overline{G}_q$)---satisfies $\PE^{(q,r)}(\phi)$ for all $|\phi| \in [\phi_{\min}(q), 2]$.
+  \item \emph{Cyclic-block transfer.} Let $D$ consist of $h > q - r$ nonempty cyclic blocks $D_0, \dots, D_{h-1}$ with cross-arcs only from $D_i$ to $D_{i+1 \bmod h}$ (arbitrary omissions allowed) such that every pair from $D_i$ to $D_{i+t \bmod h}$ belongs to $H_r(D)$ for $1 \le t \le r$ and to $H_{q-r}(D)$ for $1 \le t \le q - r$. If every $D_i$ satisfies $\PE^{(q,r)}(\phi)$ on $|\phi| \in [\phi_{\min}(q), 2]$, then:
+  \begin{enumerate}[label=\textup{(\alph*)}]
+    \item $v(M_{\mathrm{comp}}^{(q,r)}(D)) \le 0$ holds for all unequal block weights;
+    \item for equal block totals $W_i \equiv W$, $D$ satisfies $\PE^{(q,r)}(\phi)$ on all of $|\phi| \in [\phi_{\min}(q), 2]$;
+    \item if $M_{\mathrm{comp}}^{(q,r)}(D)w \ge 0$ ($w > 0$), then there are no cross-omissions, all block totals $W_i$ are equal (for both even and odd $h$), and $M_{\mathrm{comp}}^{(q,r)}(D_i)w_i = 0$ for every $i$.
+  \end{enumerate}
+  \item \emph{Shell-skew dual-cone sandwich.} Let $\Delta_{r,s_0} = H_{s_0} - H_r$. Then $G_{r,s_0} = M_{\mathrm{comp}}^{(q,r)} + \frac{1}{2}(\Delta_{r,s_0} - \Delta_{r,s_0}^\top)$ and $G_{s_0,r} = M_{\mathrm{comp}}^{(q,r)} - \frac{1}{2}(\Delta_{r,s_0} - \Delta_{r,s_0}^\top)$. For every $y \in \Delta_V$ satisfying $\Delta_{r,s_0}^\top y \le \Delta_{r,s_0} y$, we have entrywise $G_{r,s_0}^\top y \le (M_{\mathrm{comp}}^{(q,r)})^\top y \le G_{s_0,r}^\top y$.
+\end{enumerate}
+\end{theorem}
+
+
+\begin{proof}
+\emph{Posets.} By Theorem~\ref{thm:e4-1}(1), $\widetilde{E}^{(q,r)}(P) = \frac{1}{2}(A_P + A_P^\top)$ is independent of $q, r$. By Theorem~\ref{thm:e4-1}(3) and reversal, it suffices to verify two-level $s^2$-clipping for all $s \ge 1$ and $w \in \R_{\ge 0}^V$, where $r_i = s d_i - l_i$ ($d_i = w(O_P(i))$, $l_i = w(I_P(i))$). For $s = 1$, $\sum_i w_i r_i = 0$ gives equality. For $s > 1$, put $P_+ = \{i \in V : r_i > 0\}$ and $P_- = \{i \in V : r_i \le 0\}$. Along every arc $u \to v$ of a poset, $O_P(v) \subseteq O_P(u)$ and $I_P(u) \subseteq I_P(v)$, so $r_v \le r_u$. Hence $e(P_-, P_+) = 0$ (where $e(X, Y) = \sum_{u \in X, v \in Y,\, u \to v} w_u w_v$). Direct expansion yields
+\[S_+ = \sum_{i \in P_+} w_i(s d_i - l_i) = (s - 1)e(P_+, P_+) + s\, e(P_+, P_-),\]
+\[S_- = \sum_{i \in P_-} w_i(l_i - s d_i) = e(P_+, P_-) - (s - 1)e(P_-, P_-),\]
+so $s^2 S_- - S_+ = (s - 1)\bigl(s\, e(P_+, P_-) - e(P_+, P_+) - s^2 e(P_-, P_-)\bigr)$. Define rescaled weights $\tilde{w}_i = w_i$ for $i \in P_+$ and $\tilde{w}_i = s w_i$ for $i \in P_-$, with $\tilde{d}_i = \tilde{w}(O_P(i))$ and $\tilde{l}_i = \tilde{w}(I_P(i))$. For any $x \in P_+$, pick a maximal element $u \in P_+$ reachable from $x$ (or $u = x$); then $O_P(u) \subseteq P_-$ and $I_P(u) \subseteq P_+$, so $\tilde{d}_u - \tilde{l}_u = s d_u - l_u = r_u > 0$, and monotonicity along $x \to u$ gives $\tilde{d}_x - \tilde{l}_x > 0$. Dually, for any $y \in P_-$, picking a minimal element $v \in P_-$ with $v \preceq y$ gives $\tilde{d}_y - \tilde{l}_y \le \tilde{d}_v - \tilde{l}_v = r_v \le 0$. Thus $P_+ = \{i : \tilde{d}_i > \tilde{l}_i\}$ and $P_- = \{i : \tilde{d}_i \le \tilde{l}_i\}$. Applying the weighted form of Proposition~\ref{prop:eqc2-equiv}(3) (via rational approximation and independent-set blowup, which preserves transitivity) to $(P, \tilde{w})$ gives $2\sum_i \tilde{w}_i \min(\tilde{d}_i, \tilde{l}_i) \le \tilde{e}(V, V)$. Since $\sum_i \tilde{w}_i \min(\tilde{d}_i, \tilde{l}_i) = \tilde{e}(P_+, P_+) + \tilde{e}(P_-, P_-)$ and $\tilde{e}(V, V) = \tilde{e}(P_+, P_+) + \tilde{e}(P_+, P_-) + \tilde{e}(P_-, P_-)$, this simplifies to $\tilde{e}(P_+, P_+) + \tilde{e}(P_-, P_-) \le \tilde{e}(P_+, P_-)$, i.e., $e(P_+, P_+) + s^2 e(P_-, P_-) \le s\, e(P_+, P_-)$, proving $S_+ \le s^2 S_-$.
+
+\emph{Height-$3$ DAGs.} Let $V = L_1 \sqcup L_2 \sqcup L_3$ with every arc strictly increasing layer. Then $N_r = N_{q-r} =: K \ge 0$ is supported strictly on $L_1 \times L_3$, so for $\lambda > \alpha = (q-2)/2$ and $s = (\lambda + \alpha)/(\lambda - \alpha) > 1$ we have $M := M^{(q,r)}(\lambda) = (\lambda - \alpha)(sA - A^\top) - (K + K^\top)$. Put $S = L_1 \cup (L_2 \cap \{j : (Mw)_j > 0\})$ and $\alpha_i = 1$ for $i \in S$, $\alpha_i = s^2$ for $i \notin S$, so $y^S_i = \alpha_i w_i$. Since $M$ vanishes on same-layer pairs, grouping ordered pairs with $\mathrm{lay}(i) < \mathrm{lay}(j)$ yields
+\[(y^S)^\top M w = \sum_{\mathrm{lay}(i) < \mathrm{lay}(j)} w_i w_j\bigl(\alpha_i M_{ij} + \alpha_j M_{ji}\bigr).\]
+For every $j \in L_2$, its incident arcs to $L_1$ and $L_3$ contribute $(\lambda - \alpha) w_j[(s - \alpha_j)l_{L_1}(j) + s(\alpha_j - s)d_{L_3}(j)]$, which equals $-(s - 1)w_j (Mw)_j < 0$ when $j \in S$ ($\alpha_j = 1$) and $s(s - 1)w_j (Mw)_j \le 0$ when $j \notin S$ ($\alpha_j = s^2$). Every pair $(i, k) \in L_1 \times L_3$ has $\alpha_i = 1, \alpha_k = s^2$ and contributes $-(\lambda - \alpha)s(s - 1)w_i w_k < 0$ if $i \to k$, or $-(1 + s^2)w_i w_k < 0$ if $K_{ik} = 1$. Summing gives $(y^S)^\top M w \le 0$, proving $\PE^{(q,r)}(\phi)$ for $\phi \in (0, 2)$ by Theorem~\ref{thm:e4-1}(3). Reversal handles $\phi \in (-2, 0)$ and continuity handles $\phi \in \{0, \pm 2\}$.
+
+\emph{$H_r$-saturated DAGs.} If $H_r(D) = \mathrm{TC}(D)$, then since $H_r \subseteq H_{q-r} \subseteq \mathrm{TC}(D)$, we have $H_r(D) = H_{q-r}(D) = H_r(P) = H_{q-r}(P)$ where $P = \mathrm{TC}(D)$ is a finite poset. Applying part~(1) to $P$ and Theorem~\ref{thm:e4-2}(2) to the ball-preserving deletion $D = P \setminus F$ yields $\PE^{(q,r)}(\phi)$ for all $|\phi| \in [\phi_{\min}(q), 2]$. Any DAG of height at most $r + 1$ has longest directed path length at most $r$, hence $H_r(D) = \mathrm{TC}(D)$.
+
+\emph{Cyclic-block transfer.} Since $h > q - r \ge r$, no cross-walk of length at most $q - r$ leaves a block and returns, so the diagonal blocks of $H_r, H_{q-r}$ are unchanged and every vertex in block $D_i$ receives the same complete-join cross contribution
+\[f_i := \Bigl(\lambda + \frac{q}{2}\Bigr)W_{i+1} - \Bigl(\lambda - \frac{q}{2}\Bigr)W_{i-1} - \frac{1}{2}\sum_{t=1}^r (W_{i+t} + W_{i-t}) - \frac{1}{2}\sum_{t=1}^{q-r} (W_{i+t} + W_{i-t}),\]
+with $\sum_{i \in \Z/h\Z} f_i = 0$ identically.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item At $\lambda = q/2$, any cross-omission set $F$ shifts $M_{\mathrm{comp}}^{(q,r)}$ by $-qF \le 0$ entrywise. For each block $D_i$, pick a $(q-1)^2$-clipping witness $y^{(i)} \in [w_i, (q-1)^2 w_i]$ and normalize to $\hat{y}^{(i)} = y^{(i)} / \one^\top y^{(i)} \in \Delta_{D_i}$. Setting $\hat{y} = (\hat{y}^{(0)}, \dots, \hat{y}^{(h-1)})$ gives
+  \[\hat{y}^\top M_{\mathrm{comp}}^{(q,r)}(D)w = \sum_i f_i + \sum_i (\hat{y}^{(i)})^\top M_{D_i} w_i - q\sum_{(u,v)\in F} \hat{y}_u w_v \le 0.\]
+  \item When $W_i \equiv W$, we have $f_i \equiv 0$, so the unnormalized witnesses $y^{(i)} \in [w_i, s^2 w_i]$ combine with Theorem~\ref{thm:e4-2}(2) to yield $y^\top M_D^{(q,r)}(\lambda)w \le 0$ for all $|\phi| \in [\phi_{\min}(q), 2]$.
+  \item If $M_{\mathrm{comp}}^{(q,r)}(D)w \ge 0$ with $w > 0$, then $\hat{y} > 0$ forces equality in~(a): $F = \emptyset$, $M_{\mathrm{comp}}^{(q,r)}(D)w = 0$, and on each block $0 = (\hat{y}^{(i)})^\top(M_{D_i}w_i + f_i\one) \le f_i$. Since $\sum_i f_i = 0$, we obtain $f_i = 0$ for every $i \in \Z/h\Z$. Pairing $f_i = 0$ with $W_{i+1} - W_{i-1}$ and summing over $i \in \Z/h\Z$, every symmetric sum $\sum_i (W_{i+t} + W_{i-t})(W_{i+1} - W_{i-1})$ vanishes by index shift, leaving
+  \[0 = \sum_{i \in \Z/h\Z} f_i(W_{i+1} - W_{i-1}) = \frac{q}{2}\sum_{i \in \Z/h\Z} (W_{i+1} - W_{i-1})^2.\]
+  Hence $W_{i+2} = W_i$ for all $i$. If $h$ is odd, all $W_i$ are equal. If $h$ is even, then $W_{i+t} + W_{i-t}$ equals $2W_i$ for even $t$ and $2W_{i+1}$ for odd $t$; writing $c_{\mathrm{even}}(t) = \lfloor t/2 \rfloor$ yields $0 = f_i = (c_{\mathrm{even}}(r) + c_{\mathrm{even}}(q-r))(W_{i+1} - W_i)$. Because $q - r \ge 2$, we have $c_{\mathrm{even}}(q-r) \ge 1$, so $W_{i+1} = W_i$ for all $i$. Finally $M_{D_i} w_i = -f_i\one = 0$.
+\end{enumerate}
+
+\emph{Shell-skew duality.} Direct subtraction gives $G_{r,s_0} - M_{\mathrm{comp}}^{(q,r)} = \frac{1}{2}(\Delta_{r,s_0} - \Delta_{r,s_0}^\top)$, and similarly for $G_{s_0,r}$. Taking transposes and applying to $y$ with $\Delta_{r,s_0}^\top y \le \Delta_{r,s_0} y$ yields the stated sandwich.
+\end{proof}
+
+\begin{remark}
+At $q = 4$, the dual cones of $\overline{G}_4$ and $\underline{G}_4 = 2E_{1/2}$ can be strictly disjoint despite differing by the pure skew matrix $U$: an explicit $15$-vertex, $35$-arc $4$-free oriented digraph admits nonnegative vectors $a_1, a_2$ with $\min_i ((\overline{G}_4 a_1 + \underline{G}_4 a_2)_i / (\one^\top a_1 + \one^\top a_2)) = 5/909 > 0$. This rules out static single-dual proofs across the pencil and highlights why weight-dependent parabolic envelopes $\PE^{(q,r)}(\phi)$ are essential. Likewise, on finite DAGs, $\PKER$ holds unconditionally for all $\lambda > (q-2)/2$ (any sink with $(M^{(q,r)}(\lambda)w)_v = 0$ has $I(v) = \emptyset$), yet fails at the exact left endpoint $\lambda = (q-2)/2$ (a $5$-vertex star-path DAG with weights $(30, 2, 6, 14, 1)$ gives $\underline{G}_4 w = 0$ with $Uw \ne 0$).
+\end{remark}
+
+We close this section with an elementary, finite-dimensional sufficient criterion for the full parabolic envelope $\PE(\theta)$ ($\theta \in [-2, 2]$) via simultaneous signed transport of the pairs $(a_i, b_i)$ onto a strictly increasing partition of $[-2, 2]$.
+
+\begin{theorem}[Finite simultaneous signed transport criterion for $\PE$]\label{thm:signed-transport}
+Let $a, b \in \R^V$ satisfy $\sum_{i \in V} a_i = 0$ and $h := \sum_{i \in V} b_i > 0$. Suppose there exist an integer $s \ge 1$, strictly increasing knots $-2 = z_0 < z_1 < \cdots < z_s = 2$, and a matrix $c \in \R^{V \times \{0,\dots,s\}}$ such that, defining the trapezoidal knot weights
+\[p_j := \frac{1}{8}\bigl((z_j - z_{j-1})\one_{j \ge 1} + (z_{j+1} - z_j)\one_{j \le s-1}\bigr) \qquad (0 \le j \le s),\]
+we have $\sum_{j=0}^s |c_{ij}| \le 1$ for all $i \in V$, and for every $j \in \{0,\dots,s\}$,
+\begin{equation}\label{eq:signed-transport}
+  \sum_{i \in V} c_{ij} a_i = h p_j z_j, \qquad \sum_{i \in V} c_{ij} b_i = h p_j.
+\end{equation}
+Then $\sum_{i \in V} |a_i + \theta b_i| \ge \bigl(1 + \frac{\theta^2}{4}\bigr)h$ holds for every $\theta \in [-2, 2]$, with equality at every knot $\theta = -z_k$ whenever the upper-bound chain is tight.
+\end{theorem}
+
+\begin{proof}
+For any function $g : \R \to \R$, grouping consecutive knot terms gives the trapezoidal identity
+\[\sum_{j=0}^s p_j g(z_j) = \frac{1}{8}\sum_{r=0}^{s-1} (z_{r+1} - z_r)\bigl(g(z_r) + g(z_{r+1})\bigr).\]
+For any real $u \le v$ and $\theta \in \R$, observe that
+\begin{equation}\label{eq:trap-seg}
+  \frac{(v - u)\bigl(|u + \theta| + |v + \theta|\bigr)}{8} \ge \frac{(v + \theta)|v + \theta| - (u + \theta)|u + \theta|}{8},
+\end{equation}
+with equality whenever $u + \theta$ and $v + \theta$ share the same sign. Indeed, if both are $\ge 0$ then both sides equal $((v+\theta)^2 - (u+\theta)^2)/8$; if both are $\le 0$ then both equal $((u+\theta)^2 - (v+\theta)^2)/8$; if $u + \theta < 0 < v + \theta$, the left side minus the right side equals $-\frac{1}{4}(u + \theta)(v + \theta) > 0$.
+
+Fix $\theta \in [-2, 2]$. Summing \eqref{eq:trap-seg} over $r = 0, \dots, s - 1$ yields a telescoping right-hand side:
+\[\sum_{j=0}^s p_j |z_j + \theta| \ge \frac{(2 + \theta)|2 + \theta| - (-2 + \theta)|-2 + \theta|}{8} = \frac{(2+\theta)^2 + (2-\theta)^2}{8} = 1 + \frac{\theta^2}{4}.\]
+(At any $\theta = -z_k$, every interval $[z_r, z_{r+1}]$ lies entirely on one side of $z_k$, so equality holds in \eqref{eq:trap-seg} for every $r$.) Finally, since $p_j > 0$, $h > 0$, and $\sum_j |c_{ij}| \le 1$, applying \eqref{eq:signed-transport} and the triangle inequality gives
+\begin{align*}
+  \Bigl(1 + \frac{\theta^2}{4}\Bigr)h &\le \sum_{j=0}^s h p_j |z_j + \theta| = \sum_{j=0}^s \Bigl|\sum_{i \in V} c_{ij}(a_i + \theta b_i)\Bigr| \\
+  &\le \sum_{i \in V} \Bigl(\sum_{j=0}^s |c_{ij}|\Bigr)|a_i + \theta b_i| \le \sum_{i \in V} |a_i + \theta b_i|. \qedhere
+\end{align*}
+\end{proof}
