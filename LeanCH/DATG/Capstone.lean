@@ -33,9 +33,11 @@
   28. `LeanCH.DATG.WalkCovarianceAndWitnessBridge` — §5.24A (`Astra DATG v12 Track A` §§1, 2.2, 4.1, 6.1–6.2, 6.5, 8.1–8.2) walk covariance pair-sum, routing load `L⁻¹`, two-slot prefix routing, universal `1/16` alternating-cycle bound, invertible finite-time orientation recovery, covariance-to-witness bridge (disjoint packing, fractional cover, low-trace, independent-energy survival & chord inequality, arc-gap survival), and sharp nonlinear mask-loss bounds (parabolic sandwich & Huber-Tilt 4-Lipschitz)
   29. `LeanCH.DATG.AnalyticResolventDATG` — §5.24B (`Ext #3` §§1–4) universal closed-form Fredholm Taylor coefficients `b_j^[q](a)` & all-`j` tail negativity (`q = 3, 4`), LHP & RHP Möbius cubic positivity + zero-subdivision Bernstein closure, Riccati all-`k` HS Lyapunov identity, bilateral accretive resolvent congruence, and binary-only resolvent separation suite `R4a`–`R4d`
   30. `LeanCH.DATG.SimplicialHodgeAndCirculants` — §5.24C (`Ext #3` §5, Thms 5.1, 5.3, 5.4) weighted simplicial Hodge 1-Laplacian, binary 2-coboundary quantization, general-graph Hodge–KBS law, spectral `QFree(3)` obstruction, two-sided harmonic-fraction sandwich, and exact 2-mode Hodge decomposition + all-`k` SOS maximality of all tight all-`q` interval circulants `C_n^{1..k}`
+  31. `LeanCH.DATG.RecursiveHostAndTransfer` — §5.25A (`V47` §§1 intro, 2, 2.1, 3, 5, 6) strictification, maximal-biclique right adjoint `R` & universal all-`q` recursive host tower `G_k`, explicit window bound `F → G_{2(N+3)q}`, unconditional descent through depth `k ≤ q`, forced nonreal `O(1/q)` spectral mode, level-to-level transfer, exact deletion test, private-representative alternative, and outside-vertex Schur perturbation obstruction
+  32. `LeanCH.DATG.MinimalDetSignAndWordBound` — §5.25B (`V47` §§1.1, 1.2, 4) minimal-support determinant sign lemma (`(-1)^{h+1} det K > 0`, `(-1)^{h+1} det(I + q A) > 0`), zero-diagonal odd cycle-cover surplus & incomparability, positive word-counting criterion `Z_m(A, t)` (`Eq. 5 = Eq. 8`), upper/lower bounds (`Eqs. 9–10`), exact `Eq. 6 ↔ LiteralAllQCH q` equivalence with quantitative factor `> 2` (`Eq. 7`), cone-probability identity (`Eq. 11`), and small-`t` growth rate
 
   See `LeanCH/DATG/CATALOG.md` for the full module index, import DAG, and theorem map.
-  Running `lean` on this file intentionally fails EXACTLY at the fifteen `done` open-goal lines in §6
+  Running `lean` on this file intentionally fails EXACTLY at the sixteen `done` open-goal lines in §6
   (0 warnings, 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `maxHeartbeats` bumps).
 -/
 import LeanCH.DATG.Core
@@ -68,6 +70,8 @@ import LeanCH.DATG.GirthPartitionCohomology
 import LeanCH.DATG.WalkCovarianceAndWitnessBridge
 import LeanCH.DATG.AnalyticResolventDATG
 import LeanCH.DATG.SimplicialHodgeAndCirculants
+import LeanCH.DATG.RecursiveHostAndTransfer
+import LeanCH.DATG.MinimalDetSignAndWordBound
 
 open scoped BigOperators
 open Finset
@@ -81,7 +85,7 @@ namespace DATG.Capstone
     Everything in §§1–5 above is 100% proved with ZERO `sorry`, ZERO warnings,
     and axioms strictly within `[propext, Classical.choice, Quot.sound]`.
     Running `lake env lean LeanCH/DATG/Capstone.lean` intentionally fails
-    EXACTLY at the fifteen `done` lines below, printing the live open hypothesis
+    EXACTLY at the sixteen `done` lines below, printing the live open hypothesis
     set needed to close CH(3), Weighted-Eulerian CH(4), and all-`q` CH!
     ========================================================================== -/
 
@@ -410,6 +414,17 @@ theorem WeightedEulerianCH4_via_TournamentTriangleMarking
     (∃ i : Fin n, 0 < x i ∧ x i + 4 * (∑ j ∈ D.outNbrs i, x j) ≤ 1) := by
   refine tournament_triangle_marking_implies_weightedEulerianCH4 ?_ hn D hfree x hx_nn hx_sum heul
   intro m T A hM
+  done
+
+/-- **LIVE OPEN GOAL 16 (Unrestricted `LiteralAllQCH q` (`q ≥ 3`) via Finite Positive Word-Counting Criterion — §5.25, `V47` §4 Eqs. 6–7):**
+    Fails at `done` with an explicit finite strongly connected induced antichain `A` of size
+    `h ≤ N` inside the recursive host tower `G_{2(N+3)q}` obeying `(-1)^{h+1} det A > 0`,
+    targeting the purely positive finite word-counting inequality
+    `wordCountZm A t m * (1 + t)^{q(m+1)} ≤ 1` at `t = 1/(2N+1)`, `m = 64(2N+1)^3 ⌈log₂(2N+1)⌉`.
+    Closing this proves unconditional unrestricted `LiteralAllQCH q` for any `q ≥ 3`! -/
+theorem LiteralAllQCH_via_PositiveWordBound {q : ℕ} (hq : 3 ≤ q) : LiteralAllQCH q := by
+  refine (wordBound_criterion_equiv_literalAllQCH hq).2.1.mpr ?_
+  intro N hN k K0 t m S hS_ne hS_le hanti A hsc hdet_sign
   done
 
 end DATG.Capstone
