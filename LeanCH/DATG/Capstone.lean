@@ -20,9 +20,11 @@
   15. `LeanCH.DATG.AllQPowerBall` — §5.17 all-`k` `PB(k)` blowup equivalence, DD row elimination, 2-regular pointwise ball growth & weighted `CH(k)`/`CH(k+1)`, `k`-unambiguous, `N+`
   16. `LeanCH.DATG.SylvesterKonigHall` — §5.18 (Cycle 1) unique-monomial Leibniz, König–Hall support-cut identity, all-rank Gap A closure, reachability-refined overlap exclusion, complete-flag non-spanning
   17. `LeanCH.DATG.ParabolicAndPKER` — §5.18 (Cycle 1 + Gate 2 + Gate 3) `PKER(c)` unification & closures, cut-minimization `G3-6A`, Parabolic Envelope `PE` & height-3 DAGs, all-`k` `δ⁺ ≥ 2` ball growth `G3-1`
+  18. `LeanCH.DATG.BHallAndDetuning` — §5.19 (Cycle 2 Slot 3 + Carbon `Lemma D2`) pure combinatorial `($\mathcal{B}$-HALL)`/`($\mathcal{B}^{(m)}$-HALL)`, unconditional TT-free `M-EQC2`, Eulerian rectangle `($\mathcal{B}$-HALL)`, Carbon `Lemma D2`, single-scalar detuning all-rank TT-free closure
+  19. `LeanCH.DATG.InRegularPKERAndIsotonePE` — §5.19 (Cycle 2 Slot 2 + Gate 3 `G3-2`/`G3-3`) `d`-in-regular `QFree(d)` `PKER(c)`, all-`d` `2d` 2-ball & `d=3, k=3` `9` 3-ball closures, weak-order/star/`θ=2`/weighted `P_4` `PE`
 
   See `LeanCH/DATG/CATALOG.md` for the full module index, import DAG, and theorem map.
-  Running `lean` on this file intentionally fails EXACTLY at the thirteen `done` open-goal lines in §6
+  Running `lean` on this file intentionally fails EXACTLY at the fourteen `done` open-goal lines in §6
   (0 warnings, 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `maxHeartbeats` bumps).
 -/
 import LeanCH.DATG.Core
@@ -42,6 +44,8 @@ import LeanCH.DATG.AllQComplementaryGames
 import LeanCH.DATG.AllQPowerBall
 import LeanCH.DATG.SylvesterKonigHall
 import LeanCH.DATG.ParabolicAndPKER
+import LeanCH.DATG.BHallAndDetuning
+import LeanCH.DATG.InRegularPKERAndIsotonePE
 
 open scoped BigOperators
 open Finset
@@ -55,7 +59,7 @@ namespace DATG.Capstone
     Everything in §§1–5 above is 100% proved with ZERO `sorry`, ZERO warnings,
     and axioms strictly within `[propext, Classical.choice, Quot.sound]`.
     Running `lake env lean LeanCH/DATG/Capstone.lean` intentionally fails
-    EXACTLY at the thirteen `done` lines below, printing the live open hypothesis
+    EXACTLY at the fourteen `done` lines below, printing the live open hypothesis
     set needed to close CH(3), Weighted-Eulerian CH(4), and all-`q` CH!
     ========================================================================== -/
 
@@ -354,5 +358,20 @@ theorem LiteralCH3_and_CH4_via_ParabolicEnvelope : LiteralCH3 ∧ LiteralAllQCH 
     done
   exact ⟨parabolicEnvelope_qfree3_implies_literalCH3 (hPE 3 (Or.inl rfl)),
          parabolicEnvelope_qfree4_implies_literalCH4 (hPE 4 (Or.inr rfl))⟩
+
+/-- **LIVE OPEN GOAL 14 (Weighted-Eulerian & Regular `CH(4)` via Pure Combinatorial `($\mathcal{B}$-HALL)` — §5.19, Cycle 2 `Thm 3A-3`):**
+    Fails at `done` with an unweighted Eulerian `QFree(4)` oriented digraph `E` and pure
+    combinatorial target `BHallHolds E` (`∀ W ⊆ H_2(E), |F_P(W)| + |F_Q(W)| ≤ |W|`, ZERO matrices
+    or determinants!). Closing this proves unconditional all-`n` Weighted-Eulerian and Regular `CH(4)`. -/
+theorem WeightedEulerianCH4_via_CombinatorialBHall
+    {n : ℕ} (hn : 0 < n) (D : OrientedDigraph n) (hfree : ¬D.hasDirectedCycleLe 4)
+    (x : Fin n → ℝ) (hx_nn : ∀ i : Fin n, 0 ≤ x i) (hx_sum : ∑ i, x i = 1)
+    (heul : ∀ i : Fin n, ∑ j ∈ D.outNbrs i, x j = ∑ j ∈ D.inNbrs i, x j) :
+    ((∑ i : Fin n, (x i) ^ 2) +
+      4 * (∑ i : Fin n, ∑ j : Fin n, x i * D.adjMat i j * x j) ≤ 1) ∧
+    (∃ i : Fin n, 0 < x i ∧ x i + 4 * (∑ j ∈ D.outNbrs i, x j) ≤ 1) := by
+  refine bHall_qfree4_implies_weightedEulerianCH4 ?_ hn D hfree x hx_nn hx_sum heul
+  intro m E hEfree hEeul
+  done
 
 end DATG.Capstone
