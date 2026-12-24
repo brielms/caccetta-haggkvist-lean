@@ -30,6 +30,9 @@
   25. `LeanCH.DATG.TournamentFlagAndHodge` — §5.23A (`Ext #2` Thms 1(3), 2(3), 3, 4, 6(1)) directed flag-complex simplicial Hodge split, hypotenuse-cycle balance, Moon identity, Eulerian DTM master conservation, unconditional all-`n` `2/√3` weighted-Eulerian `CH(4)` bound & `n ≤ 7` closure, Huber-tilt `TT_n` identity, fractional cyclic balance lift, and discrete circulation-span inequality
   26. `LeanCH.DATG.AllQComplementaryPencil` — §5.23B (`Ext #4` E4-1, E4-2(2B), E4-3(3A–3B), E4-5(5A–5B) + `Astra v12` §V.1) all-`q` complementary pencil `M^{(q,r)}(λ)` & left endpoint `G̲_q^{(r)}`, 4-way parabolic–clipping–cut-min–tilted-cut equivalence, quadruple-coincidence deletion ceiling, growing-height-`(⌊q/2⌋+1)` DAG `PE(q)` closures, duality/shell-skew dual-cone comparison, and finite simultaneous signed transport sufficiency
   27. `LeanCH.DATG.GirthPartitionCohomology` — §5.23C (`Ext #1` Thms 1, 2(2–3), 4, 8(1) + `Astra v12` §IV.1, Eq. 0.1) all-`q` girth-partition complex `FourCycleDiagIncl`, exact `QFree(4)` cohomological excess (`C_{21}^•`, `M_4^•`) & Gen 2 ↔ Gen 5 `H^0(C_{12}^•)` dictionary, `FAS`-deficit Hall bound & out-regular acyclic-nbr closure, universal strongly-connected `QFree(4)` gap-connectivity, all-length complementary hosts, and walk-observation conditional-variance identity
+  28. `LeanCH.DATG.WalkCovarianceAndWitnessBridge` — §5.24A (`Astra DATG v12 Track A` §§1, 2.2, 4.1, 6.1–6.2, 6.5, 8.1–8.2) walk covariance pair-sum, routing load `L⁻¹`, two-slot prefix routing, universal `1/16` alternating-cycle bound, invertible finite-time orientation recovery, covariance-to-witness bridge (disjoint packing, fractional cover, low-trace, independent-energy survival & chord inequality, arc-gap survival), and sharp nonlinear mask-loss bounds (parabolic sandwich & Huber-Tilt 4-Lipschitz)
+  29. `LeanCH.DATG.AnalyticResolventDATG` — §5.24B (`Ext #3` §§1–4) universal closed-form Fredholm Taylor coefficients `b_j^[q](a)` & all-`j` tail negativity (`q = 3, 4`), LHP & RHP Möbius cubic positivity + zero-subdivision Bernstein closure, Riccati all-`k` HS Lyapunov identity, bilateral accretive resolvent congruence, and binary-only resolvent separation suite `R4a`–`R4d`
+  30. `LeanCH.DATG.SimplicialHodgeAndCirculants` — §5.24C (`Ext #3` §5, Thms 5.1, 5.3, 5.4) weighted simplicial Hodge 1-Laplacian, binary 2-coboundary quantization, general-graph Hodge–KBS law, spectral `QFree(3)` obstruction, two-sided harmonic-fraction sandwich, and exact 2-mode Hodge decomposition + all-`k` SOS maximality of all tight all-`q` interval circulants `C_n^{1..k}`
 
   See `LeanCH/DATG/CATALOG.md` for the full module index, import DAG, and theorem map.
   Running `lean` on this file intentionally fails EXACTLY at the fifteen `done` open-goal lines in §6
@@ -62,6 +65,9 @@ import LeanCH.DATG.GeneralReductionsAndTransfer
 import LeanCH.DATG.TournamentFlagAndHodge
 import LeanCH.DATG.AllQComplementaryPencil
 import LeanCH.DATG.GirthPartitionCohomology
+import LeanCH.DATG.WalkCovarianceAndWitnessBridge
+import LeanCH.DATG.AnalyticResolventDATG
+import LeanCH.DATG.SimplicialHodgeAndCirculants
 
 open scoped BigOperators
 open Finset
