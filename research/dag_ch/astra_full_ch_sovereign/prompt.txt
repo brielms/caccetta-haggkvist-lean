@@ -1,0 +1,60 @@
+# Sovereign Mandate: Full Caccetta–Häggkvist Closure
+
+> **"Closure of full CH is the objective. Work or plan, your choice."**
+
+That is the user's exact, unrestricted instruction to you.
+
+The goal is **full all-$q$ Caccetta–Häggkvist (`LiteralAllQCH q` for all $q \ge 3$)** — every finite oriented digraph of order $n$ with minimum out-degree $\ge n/q$ has a directed cycle of length $\le q$. `CH(3)` and Weighted-Eulerian `CH(4)` are valuable stepping stones if they unlock general all-$q$ machinery, **never** the stopping line.
+
+You have complete freedom to decide how to spend this run:
+- **Work** (push forward and prove genuinely new, general DATG theorems directly advancing toward full all-$q$ CH — whether via a brand-new `DATG v13` mechanism or by breaking open one of our live all-$q$ / `Goal 15` / `Goal 13` / `Goal 9` / `Goal 10` / `L09-AllQ` / Walk-Covariance fronts), **OR**
+- **Plan** (stand back, inspect the entire 30-module DATG engine and 213-entry ledger with brutal honesty, diagnose what is STILL fundamentally missing to close full all-$q$ CH, and architect the decisive next-generation mathematical attack — proving any key bridge lemmas along the way), **OR**
+- **Both**, in whatever ratio you judge gives the highest mathematical leverage toward full CH.
+
+---
+
+### Complete Map of the Current Verified `DATG v12` Arsenal
+
+Everything below is already independently verified and pushed on `origin/DATG`:
+
+1. **Formalized Modular Lean 4.35 Library (`LeanCH/DATG/` — 30 zero-warning, zero-`sorry` modules, standard axioms only):**
+   - Index & import DAG: `LeanCH/DATG/CATALOG.md`
+   - Thin living capstone with all **15 live `done` open goals**: `LeanCH/DATG/Capstone.lean`
+     - **Active Reduction Spine (5 of 15 goals):**
+       - **Goal 15 (`WeightedEulerianCH4_via_TournamentTriangleMarking`):** Exact equivalence with balance-free, girth-free tournament directed-triangle marking `4 ∑ min(d_A^+, d_A^-) ≤ n(n-1)` (`Module 24`), now backed in Lean (`Module 25`) by Simplicial Hodge Master Conservation, exact $n \le 7$ fractional closure, and the 6-line unconditional all-$n$ bound $4 w^\top A w + \|w\|_2^2 \le \frac{2}{\sqrt{3}}$ ($d_{\mathrm{avg}} \le 0.2887 n$).
+       - **Goal 14 (`WeightedEulerianCH4_via_CombinatorialBHall`):** Pure combinatorial `BHallHolds` (`Modules 18, 20, 22`).
+       - **Goal 13 (`LiteralCH3_and_CH4_via_ParabolicEnvelope`):** Unrestricted `CH(3) ∧ CH(4)` via `ParabolicEnvelopeHolds` (`Modules 17, 19, 21, 23, 26` — all interval orders, Ferrers $F_n$, crowns, 100% of 6v weighted tournaments, & finite simultaneous signed transport sufficiency already in Lean).
+       - **Goal 9 (`LiteralAllQCH_via_GBar`):** Unrestricted all-$q$ `LiteralAllQCH q` via $\overline{G}_q = M_{\mathrm{comp}}^{(q, \lfloor q/2 \rfloor)}$ & $(q-1)^2$ clipping (`Modules 14, 26` — all-$q$ complementary pencil, 4-way tilted-cut equivalence, quadruple-coincidence deletion ceiling $\phi_{\min}(q) = 2\sqrt{1-4/q}$, growing-height-$(\lfloor q/2\rfloor+1)$ DAGs, Abelian Cayley Kneser/Hamidoune already in Lean).
+       - **Goal 10 (`LiteralAllQCH_via_UnweightedPBK`):** Unrestricted `LiteralAllQCH k ∧ LiteralAllQCH (k+1)` via pure unweighted `PB(k)` (`Modules 15, 23, 24` — all-$k$ 2-reg & 3-reg `QFree(k)` closed, universal minimum-fragment ball transfer formalized).
+     - **Other Live / Revived Goals:** Goal 4 (`¬StrictSubsetGrowthK k` / `OAI(k)`), Goal 3 (`FredholmBinomial` binary — newly backed by Modules 29–30: all-$q$ Taylor law, LHP/RHP Möbius cubic + Bernstein closure, Riccati all-$k$ HS Lyapunov, binary-only resolvent separation suite `R4a`–`R4d`, Hodge–KBS & exact 2-mode circulants), plus Goals 1–2, 5–8, 11–12.
+   - **Modules 25–30 (newly formalized `DATG v12` foundations):**
+     - `TournamentFlagAndHodge.lean`, `AllQComplementaryPencil.lean`, `GirthPartitionCohomology.lean` (incl. all-$q$ girth-partition complex $\mathcal{M}^\bullet$, all-$q$ complementary hosts `QFree(q) ↔ ∃` threshold host, & walk-observation conditional variance), `WalkCovarianceAndWitnessBridge.lean` (spectral routing, `1/16` alternating bound, invertible orientation recovery, arc-gap-to-witness survival, nonlinear mask-loss bounds), `AnalyticResolventDATG.lean`, `SimplicialHodgeAndCirculants.lean`.
+
+2. **Master Leads & Dispositions Ledger (`213` tracked entries):**
+   - `research/dag_ch/LEADS_LEDGER.md` (`P01`–`P58`, `V01`–`V46`, `D01`–`D52`, `W01`–`W44`, `R01`–`R05`).
+
+3. **Latest Unformalized / Research Dossiers (`research/dag_ch/`):**
+   - `astra_datg_v12_vision/report.md` (5-foundation walk-observation comparison theory)
+   - `astra_datg_v12_trackA/report.md` (Walk covariance spectral routing, invertible orientation recovery, covariance-to-witness bridge, stronger distance-decorated realization incl. exact regularity, & nonlinear stability)
+   - `datg_ext1_cohom_prime_ch4/report.md` (All-$q$ Girth-Partition Cohomology, $F_t$ functoriality, $B_4/B_{H_2}$ resolvent, $\Omega(n)$ $N_2$-connectivity)
+   - `datg_ext2_tournament_flag_datg/report.md` (Huber-Tilt, Fractional DTM `Conj 1`, Master Conservation Quarter-Split `Conj 4`, Paley skew-spectral trace, Randomized Quicksort $\frac{1}{3}$-backward theorem)
+   - `datg_ext3_analytic_resolvent/report.md` (`L09-AllQ`, LHP/sym/RHP proofs, Riccati flow, `R4a`–`R4d`, Hodge–KBS, Scalar Local Frustration)
+   - `datg_ext4_complementary_gbar/report.md` (All-$q$ pencil, Quadruple-Coincidence Boundary, `E4-C1` Eulerian Clipped-EQC($q$), Matching-Insertion `PKER`)
+   - `astra_c5_atoms_allq_pb_oai/report.md` & `astra_c5_eulerian_qfree4_closure/report.md`
+   - Full indexed CH corpus at `/mnt/c/Users/briel/ch-corpus` (`atlas/README.md`, `tools/q.py`).
+
+---
+
+### Two Firm Cultural Guardrails
+1. **No falsification back-patting and no polite Zeno.** Do NOT treat discovering another local/tactical obstruction or closing a narrow special family as progress toward full CH. Only mention a wall or counterexample briefly when it directly illuminates *what new mathematical mechanism is required* to break through on full CH.
+2. **Brutal honesty & exact verification.**
+   - Tag every mathematical statement cleanly as **`[PROVED]`** (complete self-contained proof in `report.md`), **`[CONJECTURE]`** (precise open claim), or **`[PLAN]`** (concrete strategic/architectural proposal).
+   - If you prove new theorems, discover new invariants/duals/identities, or formulate new conjectures, write a clean deterministic Python verifier `research/dag_ch/astra_full_ch_sovereign/verify_full_ch.py` and run `python3 -B -W error research/dag_ch/astra_full_ch_sovereign/verify_full_ch.py` to confirm **`EXIT=0` and `0` warnings** (use exact integer/rational arithmetic wherever possible).
+   - Never claim CH closure unless you have an airtight, completely verified proof of every single step.
+
+### Strict Workspace Hygiene
+- Write ONLY inside `research/dag_ch/astra_full_ch_sovereign/` (`report.md`, and `verify_full_ch.py` if you run computational checks).
+- Do NOT edit any other file in the workspace.
+- Do NOT run `lean`, `lake`, or `colab`.
+
+Deliver `research/dag_ch/astra_full_ch_sovereign/report.md` (plus `verify_full_ch.py` if applicable) and a clear, candid executive summary in your final message.
