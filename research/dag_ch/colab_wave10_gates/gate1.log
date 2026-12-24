@@ -1,0 +1,34 @@
+=== WAVE 10 GATE 1: EQC(2) & q=3 M_avg^(3) KILL-GATE (CPUs=8, workers=8) ===
+=== POSITIVE CONTROLS ===
+  [PASS PC1] L06 on 4-layer mono(5,2,2): v = 0.00816327 (exact +2/245 = 0.00816327)
+  [PASS PC2] PrimeNoDom_144v: L06 = +0.001026 (>0), M_avg^(3) = -0.049086 (<0)
+  [PASS PC3] Non-Eulerian T_5 EQC(2) diff = +10 > 0 (correctly detected)
+  [PASS PC4] Regular tournament T_7 EQC(2) diff = 0 (exact tight boundary)
+
+=== DETERMINISTIC MONSTER ZOO SWEEP (M_avg^(3) & EQC(2)) ===
+  Zoo LP evals: 4452, max M_avg^(3) = +0.00000000 ({'family': '6-layer-mono(21,7,0)', 'n': 126, 'v': 3.5183725791687455e-12, 'rev': False}), violations = 0
+
+=== PHASE A: PARALLEL EULERIAN EQC(2) SA (QFree 2, 3, 4; n = 9..150; 210s) ===
+  [EQC2 w=2 QFree(2)] evals=76877 w_evals=651 best_unw=0 ({'n': 15, 'm': 7, 'diff': 0}) best_w=+1.367872e-17 violations=0
+  [EQC2 w=0 QFree(2)] evals=127061 w_evals=1259 best_unw=0 ({'n': 9, 'm': 3, 'diff': 0}) best_w=+1.263870e-17 violations=0
+  [EQC2 w=5 QFree(4)] evals=26335 w_evals=585 best_unw=0 ({'n': 23, 'm': 8, 'diff': 0}) best_w=+6.938894e-18 violations=0
+  [EQC2 w=3 QFree(3)] evals=25389 w_evals=511 best_unw=0 ({'n': 25, 'm': 7, 'diff': 0}) best_w=+8.635068e-18 violations=0
+  [EQC2 w=7 QFree(2)] evals=71273 w_evals=659 best_unw=0 ({'n': 16, 'm': 6, 'diff': 0}) best_w=+1.135455e-17 violations=0
+  [EQC2 w=1 QFree(2)] evals=63530 w_evals=605 best_unw=0 ({'n': 100, 'm': 1000, 'diff': 0}) best_w=+1.804112e-17 violations=0
+  [EQC2 w=4 QFree(3)] evals=6752 w_evals=106 best_unw=0 ({'n': 30, 'm': 14, 'diff': 0}) best_w=+4.163336e-18 violations=0
+  [EQC2 w=6 QFree(4)] evals=2493 w_evals=55 best_unw=0 ({'n': 25, 'm': 10, 'diff': 0}) best_w=+2.312965e-18 violations=0
+
+=== PHASE B: PARALLEL q=3 M_avg^(3) LP-SA ON QFree(3) (n = 15..150; 240s) ===
+  [M_avg3 w=2] lp_evals=36072 best_v=+0.00000000 ({'n': 40, 'm': 338, 'v': 3.3134494441453383e-14, 'rev': False}) violations=0
+  [M_avg3 w=6] lp_evals=44462 best_v=+0.00000000 ({'n': 16, 'm': 60, 'v': 8.739041236692303e-15, 'rev': True}) violations=0
+  [M_avg3 w=0] lp_evals=56394 best_v=+0.00000000 ({'n': 28, 'm': 193, 'v': 1.5510509543403828e-13, 'rev': False}) violations=0
+  [M_avg3 w=3] lp_evals=30584 best_v=-0.00000000 ({'n': 55, 'm': 468, 'v': -0.0, 'rev': False}) violations=0
+  [M_avg3 w=7] lp_evals=27016 best_v=+0.00000000 ({'n': 24, 'm': 72, 'v': 2.6645352591004037e-15, 'rev': True}) violations=0
+  [M_avg3 w=5] lp_evals=10294 best_v=-0.00000000 ({'n': 150, 'm': 7656, 'v': -0.0, 'rev': False}) violations=0
+  [M_avg3 w=1] lp_evals=48062 best_v=+0.00000000 ({'n': 30, 'm': 165, 'v': 1.3350431871117507e-13, 'rev': False}) violations=0
+  [M_avg3 w=4] lp_evals=15614 best_v=-0.00000000 ({'n': 80, 'm': 260, 'v': -0.0, 'rev': False}) violations=0
+
+=== GATE 1 FINAL SUMMARY ===
+  Elapsed: 501.91s
+  EQC(2): evals=399710, w_evals=4431, VIOLATIONS=0
+  M_avg^(3): lp_evals=272950, VIOLATIONS=0

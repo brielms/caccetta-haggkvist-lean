@@ -1,0 +1,30 @@
+=== WAVE 10 GATE 2: EXACT CP-SAT EQC(2) & L03(3) d=6 n=19 (workers=8) ===
+
+=== CONTROLS ===
+  [PASS C1] Non-Eulerian EQC(2) n=5: OPTIMAL diff=1 (0.013s)
+  [PASS C2] L03(3) d=5 n=16 unbalanced: INFEASIBLE (1.869s)
+  [PASS C3] L03(3) d=6 n=19 balanced control: OPTIMAL (0.049s)
+
+=== PART A: EXACT SMALL-n CP-SAT FOR UNWEIGHTED EULERIAN EQC(2) ===
+  [EQC2 QFree(2) n= 5] INFEASIBLE (  0.01s) 
+  [EQC2 QFree(2) n= 6] INFEASIBLE (  0.10s) 
+  [EQC2 QFree(2) n= 7] INFEASIBLE (  6.62s) 
+  [EQC2 QFree(2) n= 8] UNKNOWN    ( 20.23s) 
+  (stopping QFree(2) small-n escalation at timeout n=8)
+  [EQC2 QFree(3) n= 6] INFEASIBLE (  0.02s) 
+  [EQC2 QFree(3) n= 7] INFEASIBLE (  0.24s) 
+  [EQC2 QFree(3) n= 8] INFEASIBLE ( 10.98s) 
+  [EQC2 QFree(3) n= 9] UNKNOWN    ( 20.02s) 
+  (stopping QFree(3) small-n escalation at timeout n=9)
+  [EQC2 QFree(4) n= 7] INFEASIBLE (  0.12s) 
+  [EQC2 QFree(4) n= 8] INFEASIBLE (  1.11s) 
+  [EQC2 QFree(4) n= 9] UNKNOWN    ( 20.02s) 
+  (stopping QFree(4) small-n escalation at timeout n=9)
+
+=== PART B: L03(3) d=6, n=19 UNBALANCED SEPARATOR ===
+  [d=6 n=19 exact_in0=7 full_OG (sanity)] -> INFEASIBLE (0.161s) 
+  [d=6 n=19 min_in0=8 (k >= 2)] -> INFEASIBLE (0.063s) 
+  [d=6 n=19 exact_in0=7 e(O_0) <= 6] -> INFEASIBLE (0.176s) 
+  [d=6 n=19 exact_in0=7 e(O_0) >= 7 (OPEN SEPARATOR!)] -> UNKNOWN (361.493s) 
+
+=== GATE 2 COMPLETE (443.47s) ===
