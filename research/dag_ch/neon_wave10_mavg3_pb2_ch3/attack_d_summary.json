@@ -1,0 +1,133 @@
+{
+  "elapsed_sec": 140.1,
+  "total_lp_evals": 326752,
+  "total_violations": 0,
+  "workers": [
+    {
+      "worker": 0,
+      "mode": "orbit_sa",
+      "q": 3,
+      "c": 0.5,
+      "lp_evals": 41212,
+      "best_v": -0.0,
+      "best_int_v": -0.0,
+      "best_meta": {
+        "L": 4,
+        "m": 6,
+        "n": 24,
+        "v_full": -0.0
+      },
+      "violations": []
+    },
+    {
+      "worker": 1,
+      "mode": "orbit_sa",
+      "q": 2,
+      "c": 0.5,
+      "lp_evals": 47212,
+      "best_v": -0.0,
+      "best_int_v": -0.0,
+      "best_meta": {
+        "L": 7,
+        "m": 6,
+        "n": 42,
+        "v_full": -0.0
+      },
+      "violations": []
+    },
+    {
+      "worker": 2,
+      "mode": "orbit_sa",
+      "q": 3,
+      "c": 1.0,
+      "lp_evals": 39900,
+      "best_v": -0.0,
+      "best_int_v": -0.012500000000000011,
+      "best_meta": {
+        "L": 7,
+        "m": 5,
+        "n": 35,
+        "v_full": -0.0
+      },
+      "violations": []
+    },
+    {
+      "worker": 3,
+      "mode": "orbit_sa",
+      "q": 2,
+      "c": 1.0,
+      "lp_evals": 47800,
+      "best_v": -0.0,
+      "best_int_v": -0.0,
+      "best_meta": {
+        "L": 5,
+        "m": 6,
+        "n": 30,
+        "v_full": -0.0
+      },
+      "violations": []
+    },
+    {
+      "worker": 4,
+      "mode": "orbit_sa",
+      "q": 3,
+      "c": 1.5,
+      "lp_evals": 39824,
+      "best_v": -0.0,
+      "best_int_v": -0.02083333333333326,
+      "best_meta": {
+        "L": 5,
+        "m": 6,
+        "n": 30,
+        "v_full": -0.0
+      },
+      "violations": []
+    },
+    {
+      "worker": 5,
+      "mode": "orbit_sa",
+      "q": 2,
+      "c": 1.5,
+      "lp_evals": 47044,
+      "best_v": -0.0,
+      "best_int_v": -0.0,
+      "best_meta": {
+        "L": 4,
+        "m": 6,
+        "n": 24,
+        "v_full": -0.0
+      },
+      "violations": []
+    },
+    {
+      "worker": 6,
+      "mode": "tight_splice_sa",
+      "q": 3,
+      "c": 1.5,
+      "lp_evals": 31428,
+      "best_v": -0.0,
+      "best_int_v": -0.0,
+      "best_meta": {
+        "n": 23,
+        "m": 155,
+        "kind": 0
+      },
+      "violations": []
+    },
+    {
+      "worker": 7,
+      "mode": "tight_splice_sa",
+      "q": 3,
+      "c": 0.5,
+      "lp_evals": 32332,
+      "best_v": 5.764833055366125e-14,
+      "best_int_v": -0.0,
+      "best_meta": {
+        "n": 20,
+        "m": 101,
+        "kind": 3
+      },
+      "violations": []
+    }
+  ]
+}
