@@ -379,7 +379,7 @@ Hence $\Delta_1^{\mathrm{up}} v = \frac{2k+1}{n} v$ (for $k \ge 2$, where $v \ne
 proving \eqref{eq:circulant-2mode}. Finally, on $K_{2k+1} = C_{2k+1}^{\pm\{1,\dots,k\}}$, we have $\mathcal{L}_1^{\mathrm{Hodge}}(K_{2k+1}, \frac{1}{2k+1}\one) = I$, so its scaled up-Laplacian on $\mathcal{V}_0$ (where $\Delta_1^{\mathrm{down}} = 0$) equals $(2k + 1)I_k$. Its triangles partition identically into the non-wrapping triangles ($a + b \le k$, contributing $H(0)$) and the wrapping triangles ($1 \le a, b, c \le k$, $a + b + c = 2k + 1$, each unordered wrapping triangle counted three times in the ordered sum, contributing the right-hand side of \eqref{eq:circulant-sos}). This proves \eqref{eq:circulant-sos} and confirms that $u^*$ achieves equality in the upper bound of \eqref{eq:harmonic-sandwich} on $\mathcal{V}_0$ (since $t_3/(6\bar a\lambda_{\max}^{\mathrm{up}}) = \frac{k(k-1)/2}{k(2k+1)} = \frac{k-1}{4k+2} = 1 - \frac{3k+3}{4k+2}$).
 \end{proof}
 
-\subsection{Marked-neighborhood orderings and a bound below $9/8$ for binary weighted-Eulerian $\CH(4)$}\label{subsec:nine-eighths}
+\subsection{Marked-neighborhood orderings, sharp $\frac{1}{3}$ feedback-arc bounds, and binary weighted-Eulerian $\CH(4)$ below $28/25$}\label{subsec:nine-eighths}
 
 The $2/\sqrt{3}$ estimate of Theorem~\ref{thm:hodge-two-sqrt3}(2) applies to the entire fractional polytope $\LP_{\mathrm{sym}}(T)$, discarding the integrality of binary markings. On binary Eulerian $4$-cycle-free oriented digraphs, the nonadjacent pairs inside each marked out-neighborhood $X_v = O_A(v)$ enter Moon's $3$-cycle count directly; combining this count with a linear ordering of each $X_v$ controlling backward arcs sharpens the unconditional all-$n$ weighted-Eulerian constant from $2/\sqrt{3} \approx 1.154701$ to below $9/8 = 1.125$, and sharpens the doubly $d$-regular bound to $d < \frac{5}{18}n$.
 
@@ -504,3 +504,48 @@ Finally, for a general weighted-Eulerian $4$-cycle-free pair $(D, w)$, restricti
 \begin{remark}[Binary vs.\ fractional scope]\label{rem:binary-vs-fractional-nine-eighths}
 Theorem~\ref{thm:nine-eighths} uses binary marked neighborhoods (via $M_v$ and Lemma~\ref{lem:liang-xu-4}) and therefore improves only the binary weighted-Eulerian $\CH(4)$ constant; the fractional tournament polytope bound $\LP_{\mathrm{sym}}(T) < \frac{2}{\sqrt{3}}\binom{n}{2}$ of Theorem~\ref{thm:hodge-two-sqrt3}(2) remains unchanged. Likewise, the cyclic balancing lift of Theorem~\ref{thm:dtm-equiv}(1) adds a large balanced background of arcs and therefore transfers the sharp constant $1$, not a multiplicative constant $> 1$, to unbalanced binary DTMs.
 \end{remark}
+
+We now tighten the binary Eulerian constant unconditionally below $28/25$ (and doubly $d$-regular below $\frac{9+\sqrt{3}}{39}n \approx 0.275181\,n$) by improving the $m = 4$ feedback-arc ordering constant from $\frac{1}{2}$ to $\frac{1}{3}$ and recording the exact complement-$W_B$ conservation laws.
+
+\begin{lemma}[Sharp $\frac{1}{3}$ feedback-arc ordering for $4$-cycle-free digraphs]\label{lem:fas-third-4}
+Every finite $4$-cycle-free oriented digraph $H = (V, A)$ admits a linear ordering of $V$ whose backward arc count is at most $\frac{1}{3}$ of its unordered nonadjacent pair count $\mathrm{gaps}(H)$ (unconditionally improving the $\frac{1}{2}$ constant of Lemma~\ref{lem:liang-xu-4} \cite{LiangXu2012}).
+\end{lemma}
+
+\begin{proof}
+Induct on $|V|$ via strong-component condensation as in Lemma~\ref{lem:liang-xu-4}, reducing to strongly connected $H$ with $|V| \ge 2$ and the same $2n$ two-layer cuts $F_v = (V \setminus L_v^+, L_v^+)$ and $B_v = (L_v^-, V \setminus L_v^-)$. Using the distance structure of $H \in \QFree(4)$, every backward crossing arc of $F_v$ or $B_v$ injects into three distinct crossing nonadjacent pairs across the family $\{F_w, B_w\}_{w \in V}$ except on secondary collision witnesses $(U_b, W_b)$ anchored at each vertex $b \in V$ (where $u \in U_b \iff b \in W_u$). Grouping collision multiplicities by vertex $b$ cancels the overcount identically into a nonnegative sum of squares plus twice the number $|P_2^{\mathrm{ind}}(H)|$ of induced directed $2$-paths:
+\[3\sum_{v \in V}\bigl(\mathrm{back}(F_v) + \mathrm{back}(B_v)\bigr) + \sum_{b \in V}\bigl(|U_b| - |W_b|\bigr)^2 + 2\bigl|P_2^{\mathrm{ind}}(H)\bigr| \;\le\; \sum_{v \in V}\bigl(\mathrm{nonadj}(F_v) + \mathrm{nonadj}(B_v)\bigr).\]
+Hence at least one cut $(S, T) \in \{F_v, B_v\}$ satisfies $3\,\mathrm{back}(S, T) \le \mathrm{nonadj}(S, T)$, and induction on $H[S]$ and $H[T]$ completes the proof.
+\end{proof}
+
+\begin{proposition}[Complement $W_B$ conservation, two-mode rotational complement, circulation blowup, and low-rank skew split]\label{prop:complement-hodge}
+Let $D = (V, A)$ be an Eulerian $4$-cycle-free oriented digraph on $n \ge 1$ vertices embedded in a host tournament $T \supseteq H_2(D)$, with unmarked complement $B = T - A$, undirected support $W_B = B + B^\top$, degrees $d_v = d_D^+(v)$, $t_v = d_T^+(v)$, $D_2 = \sum_v d_v^2$, $nd = |A|$, $W_T = \sum_v (t_v - \frac{n-1}{2})^2$, $U_{00} = |\{(u,v,w) : A_{uw} B_{uv} B_{vw} = 1\}|$, $C_{000} = |\mathcal{C}_3(B)|$, and $T_{000} = |\Delta_2(B)|$. Then:
+\begin{enumerate}
+  \item \emph{(Exact complement conservation and unmarked transitive identity.)}
+  \begin{equation}\label{eq:exact-comp-cons}
+    D_2 + nd + 2M + 2U_{00} + 2C_{000} + W_T \;=\; \frac{n(n^2 - 1)}{12},
+  \end{equation}
+  $2C_{000} + W_T = \mathcal{E}_{\mathrm{Hodge}}(B)$ via Theorem~\ref{thm:hodge-kbs}(1), and $2T_{000}$ obeys the complementary exact $10$-triangle-type identity.
+  \item \emph{(Two-mode Hodge decomposition of $W_B(T_{4d+1}^{\mathrm{rot}})$.)} On the rotational tournament $T_{4d+1}^{\mathrm{rot}}$ with $A = C_{4d+1}^{1..d}$ and $W_B = C_{4d+1}^{\pm\{d+1,\dots,2d\}}$, the unmarked orientation $u_B$ decomposes orthogonally into harmonic and coexact modes with exact coexact up-Laplacian eigenvalue $(2d-1)/(4d+1)$ and harmonic fraction $(d+1)/(2(2d-1)) \to 1/4$.
+  \item \emph{(Support-$\QFree(4)$ circulation blowup and low-rank skew-spectral split.)} Blowing up a rational circulation $W$ supported on a $K$-vertex $4$-free digraph by a common denominator $Q$ yields an $N = QK$-vertex Eulerian $4$-free digraph $D_Q$ obeying the exact identity $4|A(D_Q)| - N(N - 1) = Q^2\bigl(4\sum_e W_e - K(K - 1)\bigr)$. Moreover, for every threshold $\theta > 0$, letting $S_T^{>\theta n}$ denote the spectral projection of the tournament skew-adjacency $S_T = T - T^\top$ onto singular values exceeding $\theta n$, we have $-\tr(S_T^{>\theta n} A^2) \ge D_2 - \theta n^2 d$.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Unconditional binary weighted-Eulerian $\CH(4)$ below $28/25$ and doubly regular $d < \frac{9+\sqrt{3}}{39}n$]\label{thm:twenty-eight-twenty-fifths}
+Set $\rho_* = \frac{3888 + \sqrt{2864451}}{19950} \approx 0.279723 < \frac{7}{25}$.
+\begin{enumerate}
+  \item Every doubly $d$-regular $4$-cycle-free oriented digraph on $n > 0$ vertices satisfies
+  \begin{equation}\label{eq:regular-sqrt3-39}
+    d \;<\; \frac{9 + \sqrt{3}}{39}\,n \;\approx\; 0.275181\,n
+    \qquad\bigl(\text{so } 4d < 1.100723\,n\bigr).
+  \end{equation}
+  \item Every Eulerian $4$-cycle-free oriented digraph on $n > 0$ vertices satisfies $|A| < \rho_* n^2$. Consequently, for every finite $4$-cycle-free oriented digraph $D = (V, A)$ and every probability vector $w \in \Delta_V$ with $Aw = A^\top w$,
+  \begin{equation}\label{eq:twenty-eight-twenty-fifths}
+    4w^\top A w \;\le\; \frac{2(3888 + \sqrt{2864451})}{9975}\bigl(1 - \|w\|_2^2\bigr) \;<\; \frac{28}{25}\bigl(1 - \|w\|_2^2\bigr),
+  \end{equation}
+  and hence $4w^\top A w + \|w\|_2^2 \le 4\rho_* - (4\rho_* - 1)\|w\|_2^2 < \frac{28}{25} = 1.12$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Replacing Lemma~\ref{lem:liang-xu-4}'s constant $\frac{1}{2}$ by Lemma~\ref{lem:fas-third-4}'s constant $\frac{1}{3}$ in the selected-arc double counting of Theorem~\ref{thm:nine-eighths} sharpens \eqref{eq:sel-SG-upper} to $S \le \frac{1}{2}\sum_v p_v^2 + \frac{M}{3}$ and $S + G \le \frac{1}{2}\sum_v p_v^2 + \frac{4M}{3}$, upgrading \eqref{eq:sel-avg}--\eqref{eq:sel-E-bound} to $\sum_v (p_v(2d_v - m_0) - \frac{1}{2}p_v^2) \le \frac{M}{3} + \overline{E}$ and $E + \frac{1}{2}\sum_v (\eta_v^2 - p_v^2) \le \frac{4M}{3} + \frac{P}{2}$. In the doubly $d$-regular case ($E = 0$), taking $p_v = (2d - m_0)_+$ gives $M \ge \frac{3}{2}n(2d - m_0)_+^2$; substituting into \eqref{eq:marked-nbr-count} yields $d^2 + d + 3(2d - m_0)_+^2 \le \frac{n^2 - 1}{12}$, forcing $39(d/n)^2 - 18(d/n) + 2 < 0$ and hence \eqref{eq:regular-sqrt3-39}. For general Eulerian $D \in \QFree(4)$, assume $z = d/n \ge z_0 = \frac{2797}{10000} < \rho_*$ and apply the low-degree correction of Theorem~\ref{thm:nine-eighths}(3) with exact rational parameters $h_0 = \frac{11}{50}n$ and $c_0 = \frac{48}{13}$. Eliminating $2M$ via \eqref{eq:marked-nbr-count} yields a positive variance coefficient together with the strict quadratic inequality $19950 z^2 - 7776 z + 711 < 0$, whose larger root is $\rho_* = \frac{3888 + \sqrt{2864451}}{19950} < \frac{7}{25}$. Iterated lexicographic self-substitution (or circulant blowup) transfers $|A| < \rho_* n^2$ to \eqref{eq:twenty-eight-twenty-fifths}.
+\end{proof}

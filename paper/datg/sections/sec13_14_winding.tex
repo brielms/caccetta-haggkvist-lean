@@ -295,6 +295,46 @@ and $\operatorname{Im}\E_\pi[\overline{f(X_0)} f(X_T)] = \operatorname{Im}\E[\la
 At the single top scale $r = \lfloor(q-2)/4\rfloor + 1$, the nonnegative polynomial $z^2 T_r(z)^4$ (of degrees in $[2, q]$) together with the weaker estimate $r|\mu(z)|^2 \le 8|z|^2 + 2\operatorname{Re} H_r(z)$ isolates a single nonreal eigenvalue satisfying $|\arg\lambda| > \pi/(2q)$ and $|1 - \lambda| \le \frac{2}{r}\sqrt{8s/r}$; this single-mode version is already machine-checked in Lean~4 (Appendix~\ref{app:lean}).
 \end{remark}
 
+\subsection{Tutte--MacMahon out-forest duality and spin-twisted double-girth annihilation}\label{subsec:tutte-spin}
+
+Two exact algebraic dualities couple the word-counting denominator of Section~\ref{sec:words-modes} and the walk colorings of Section~\ref{sec:hosts} to directed out-forests and double-girth trace cancellations.
+
+\begin{theorem}[Elementary Tutte--MacMahon out-forest identity and $P_t$-slice Bernstein girth lock]\label{thm:tutte-macmahon}
+Let $W \in R^{h \times h}$ be any matrix over a commutative ring $R$ with zero diagonal, and let $z = (z_1, \dots, z_h)$ be formal indeterminates.
+\begin{enumerate}
+  \item \emph{(Denominator-free Tutte--MacMahon boson--fermion out-forest identity \cite{MacMahon1915}.)} Let $\mathcal{F}(W)$ denote the set of all partial maps $F$ on $\{1, \dots, h\}$ whose directed functional graph has no directed cycles (equivalently, rooted out-forests with edges $i \to F(i)$ for $i \in \mathrm{dom}(F)$). Then in the multivariate polynomial ring $R[z_1, \dots, z_h]$,
+  \begin{equation}\label{eq:tutte-macmahon}
+    \det\bigl(I - W\diag(z)\bigr)
+    \;=\; \sum_{F \in \mathcal{F}(W)} \biggl(\prod_{i \in \mathrm{dom}(F)} W_{i, F(i)} z_{F(i)}\biggr) \prod_{i \notin \mathrm{dom}(F)} \bigl(1 - (Wz)_i\bigr).
+  \end{equation}
+  \item \emph{(Univariate $P_t$-slice Bernstein girth-$q$ lock.)} Let $A \in \{0, 1\}^{h \times h}$ be the adjacency matrix of a $q$-free oriented digraph with $Ax = \one$ ($x > 0$) and out-degrees $d_i$, and for $t > 0$ set $D_t = \diag(d_i + t)$ and $P_t = D_t^{-1} A \diag(\one + tx)$ (a row-stochastic interpolation from $P_0 = D^{-1}A$ to $P_\infty = A\diag(x)$). Then $\det(I - u P_t) = \sum_{k=0}^{h-1} \tau_k(P_t)\, u^k (1 - u)^{h-k}$ where $\tau_k(P_t)$ sums the weights of $k$-edge rooted out-forests, and $q$-freeness forces the exact binomial lock
+  \[\tau_k(P_t) \;=\; \binom{h}{k} \qquad \text{for all } 0 \le k \le q.\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), expand the right-hand side of \eqref{eq:tutte-macmahon} into a signed sum over all pairs $(F, B)$ where $F \in \mathcal{F}(W)$ and $B$ is a partial map on $\{1, \dots, h\} \setminus \mathrm{dom}(F)$, weighted by
+\[(-1)^{|B|} \prod_{i \in \mathrm{dom}(F \cup B)} W_{i, (F \cup B)(i)} z_{(F \cup B)(i)}.\]
+Any union $G = F \cup B$ is a partial functional digraph whose vertices split into cycle vertices and acyclic tree vertices. On every $G$ containing at least one vertex outside cycles (i.e.\ any tree arc $e = (i \to G(i))$), toggling membership of the least-indexed tree arc between $F$ and $B$ is a sign-reversing involution that preserves the monomial weight and keeps $F$ acyclic. The surviving terms have $F = \emptyset$ and $B$ a disjoint union of directed cycles, which matches the Leibniz cycle expansion of $\det(I - W\diag(z))$ term by term. For~(2), specializing $W = P_t$ and $z_j \equiv u$ in \eqref{eq:tutte-macmahon} uses $(P_t \one)_i = 1$ to write $\det(I - u P_t) = \sum_{k=0}^{h-1} \tau_k(P_t) u^k (1 - u)^{h-k}$; because $P_t$ is row-stochastic and $\tr(P_t^m) = 0$ for all $1 \le m \le q$, the first $q$ derivatives of $\det(I - u P_t) = (1 - u)^h + O(u^{q+1})$ force $\tau_k(P_t) = \binom{h}{k}$ for $0 \le k \le q$.
+\end{proof}
+
+Next, given any walk coloring $c : L^k(F) \to C_p^{1,2}$ ($p = 2q + 1$) of a $q$-free digraph $F$ with row-stochastic kernel $P = A\diag(x)$ and lifted kernel $\widehat{P}$ on $L^k(F)$, define the \emph{spin-twisted walk operator} $\widehat{P}_\flat$ on $L^k(F)$ by $(\widehat{P}_\flat)_{W, W'} := \mathbf{1}_{W \to W'}\, \zeta_{2p}^{\tilde{\epsilon}(W, W')} P_{v_k, v_{k+1}}$, where $\zeta_{2p} = e^{i\pi/p}$ ($\zeta_{2p}^p = -1$) and $\tilde{\epsilon}(W, W') \in \{1, 2\}$ is the integer circle step. Every closed walk $\gamma$ of length $m$ in $F$ lifts periodically to $L^k(F)$ with total integer step sum $\widetilde{T}_c(\gamma) = p\,\operatorname{wind}_c(\gamma) \in [m, 2m] \cap p\Z$.
+
+\begin{theorem}[Spin-twisted double-girth trace annihilation, Wielandt exclusion, and Bockstein descent]\label{thm:spin-twisted-bockstein}
+Fix $q \ge 3$, $p = 2q + 1$, a $q$-free digraph $F$, and a homomorphism $c : L^k(F) \to C_p^{1,2}$.
+\begin{enumerate}
+  \item \emph{(Universal winding-$1$ lock and double-girth trace annihilation.)} Every closed walk $\gamma$ in $F$ of length $q + 1 \le m \le 2q$ has exact winding number $\operatorname{wind}_c(\gamma) = 1$ (independently of $c$ and $k$). Consequently,
+  \[\tr(P^m) + \tr(\widehat{P}_\flat^m) \;=\; 0 \qquad \text{for all } 1 \le m \le 2q.\]
+  Moreover, if $c$ is a $(q+1, 2q+1)$-ruling-set coloring (including the local-thinning and priority colorings of Section~\ref{sec:hosts}), then every closed walk of length $2q + 1$ also has winding number $1$, upgrading exact trace annihilation to $1 \le m \le 2q + 1$.
+  \item \emph{(Wielandt Perron exclusion.)} If $F$ is strongly connected with $P = A\diag(x)$ ($x > 0$) and admits any closed walk of odd winding number (in particular, any closed walk of length in $[q + 1, 2q]$), then $1 \notin \mathrm{Spec}(\widehat{P}_\flat)$.
+  \item \emph{(Constructive Bockstein persistent cohomology equivalence.)} For every $0 \le r \le k$, the integral winding $1$-cocycle $\beta_c$ of $c$ on $L^k(F)$ descends to an integral $1$-cocycle on $L^r(F)$ if and only if $\Delta_v(h, h'; f, f') = 0$ for every $r$-prefix alternating rectangle (and modulo $2$, its $\Z_2$-Bockstein class descends to $L^r(F)$ iff $\Delta_v(h, h'; f, f')/p$ is even on all $r$-prefix rectangles).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), if $\gamma$ has length $m \in [q+1, 2q]$, then $p\,\operatorname{wind}_c(\gamma) \in [m, 2m] \subseteq [q+1, 4q]$; the only multiple of $p = 2q + 1$ in $[q+1, 4q]$ is $p$ itself, forcing $\operatorname{wind}_c(\gamma) = 1$. Since $\tr(\widehat{P}_\flat^m)$ weights each closed walk $\gamma$ of length $m$ by $(-1)^{\operatorname{wind}_c(\gamma)}$ times its $P$-weight, and both traces vanish for $1 \le m \le q$, we obtain $\tr(P^m) + \tr(\widehat{P}_\flat^m) = 0$ for $1 \le m \le 2q$. On a $(q+1, 2q+1)$-ruling-set coloring, consecutive marks on the periodic lift of a $(2q+1)$-walk sit at distance at least $q + 1$, allowing at most one mark (hence winding number $1$) in period $2q + 1$. For~(2), if $\widehat{P}_\flat \psi = \psi$ with $\psi \ne 0$, the triangle inequality $|\psi| \le \widehat{P}|\psi|$ and strong connectivity force $|\psi|$ constant and equality in every step phase, making the phase product $(-1)^{\operatorname{wind}_c(\gamma)} = 1$ along every closed walk $\gamma$, contradicting the existence of an odd-winding closed walk. Part~(3) follows by evaluating the cocycle difference along two histories sharing an $r$-edge future: the edge coboundary depends only on the $r$-prefix precisely when all $r$-prefix alternating-rectangle differences vanish (resp.\ are even multiples of $p$).
+\end{proof}
+
 \section{Common-parent energy transfer and arbitrary-depth quantitative winding}\label{sec:winding}
 
 To pass from a positive level $R(G)$ of the host tower to its parent $G$, one must reconcile the child observables with the parent's adjacency. We prove two structural laws that apply beyond the half-circle barrier $k \le 2q - 1$: an exact energy-transfer identity using a single parent mass $c_v$ in both orientations simultaneously, and an arbitrary-depth quantitative winding obstruction holding with no proper-mask assumption.
@@ -591,7 +631,7 @@ For~(2), assign each $r$-edge walk $W$ the interval hull of $g_v^f(h)$ at its st
 For~(3), the farthest-successor cycle bound of Proposition~\ref{prop:depth-q} with maximum step $a$ gives $a r_{\mathrm{cyc}} \ge (qa + 1) h_{\mathrm{cyc}}$, proving $\beta(F_a) = a/(qa + 1)$ uniquely at the uniform law (coprimality forces $r_{\mathrm{cyc}} = qa + 1$). Applying~(2) yields a proper $p(q + r + 1)$-coloring of $L^r(F_a)$, and pulling back $r$ times via the outgoing-color-set map of Theorem~\ref{thm:compressed-embed}(3) produces a proper $B_r(p(q + r + 1))$-coloring of $F_a$; since $F_a$ contains a transitive clique of order $a + 1$,~\eqref{eq:memory-persistence} follows.
 \end{proof}
 
-\begin{remark}[Exact finite active-host census at $q = 3$, depths $1$--$6$]\label{rem:q3-census}
+\begin{remark}[Exact finite active-host census at $q = 3$, depths $1$--$6$, and $\Z/7$-invariant optimum]\label{rem:q3-census}
 In the recursive host construction $G_{k+1} = R(G_k)$, discarding maximal pairs $(T, U)$ with either $T = \emptyset$ or $U = \emptyset$ at every step preserves $\beta(G_k)$ identically: any positive strict test restricts to a terminal strong component with positive in- and out-degrees, whose line iterates all have positive in- and out-degrees and therefore map strictly into the nonempty-side active subhost $G_k^{\mathrm{act}}$. An exact finite combinatorial enumeration (using integer and bit-set arithmetic, separate from the Lean formalization) determines the sizes of $G_k^{\mathrm{act}}$ at $q = 3$ up to the transition depth $k = 2q = 6$:
 \[
   \begin{array}{r|cccccc}
@@ -600,5 +640,19 @@ In the recursive host construction $G_{k+1} = R(G_k)$, discarding maximal pairs 
     |A(G_k^{\mathrm{act}})| & 56 & 126 & 231 & 588 & 6{,}083 & 9{,}612{,}344
   \end{array}
 \]
-This finite census does not optimize over laws on $G_6^{\mathrm{act}}$; in particular, it proves neither $\beta(G_6) = 2/7$ nor $\beta(G_6) \le 1/3$, both of which remain open (Open Problem~\ref{op:word-winding}).
+Exact integer verification on $G_6^{\mathrm{act}}$ further proves that its full-support game value equals $v(A_{G_6}) = \frac{2}{7}$ and its $\Z/7$-invariant optimum equals $\beta_{\Z/7}(G_6) = \frac{2}{7}$ (the quotient graph of orbit blocks scoring $\ge 3/7$ is a depth-$8$ DAG). Unrestricted non-$\Z/7$-invariant $\beta(G_6) = 2/7$ and $\beta(G_6) \le 1/3$ remain open (Open Problem~\ref{op:word-winding}).
 \end{remark}
+
+We close Part~IV with two sharp coloring-free and causal structural theorems: a coloring-free $r$-jet integral cocycle obstruction that certifies non-embeddability $F \not\to G_k$ directly on the small line digraph $L^r(F)$ without enumerating $G_k$, and an exact causal barrier characterizing when priority-shielded colorings force $\Delta = 0$.
+
+\begin{theorem}[$r$-Jet integral cocycle depth obstruction and exact causal barrier]\label{thm:rjet-cocycle-barrier}
+Fix $q \ge 3$, $p = 2q + 1$, and a finite $q$-free digraph $F$.
+\begin{enumerate}
+  \item \emph{($r$-Jet integral cocycle depth-obstruction theorem.)} For any nonnegative integers $r, k$ satisfying $k \le r + q$, if $c : L^k(F) \to C_p^{1,2}$ is a homomorphism, then all $r$-prefix alternating rectangles vanish (since $|\Delta| \le 2(k - r) \le 2q < p$ by~\eqref{eq:prefix-slack}), so by Theorem~\ref{thm:spin-twisted-bockstein}(3) the winding functional $\operatorname{wind}_c$ factors through an integral $1$-cocycle $\phi : E(L^r(F)) \to \Z$ on $L^r(F)$ obeying $\phi(\gamma) = \operatorname{wind}_c(\gamma)$ on every closed walk $\gamma$. Consequently, whenever two finite nonnegative combinations of closed walks $(Z_1, Z_0)$ in $F$ have identical $(r + 1)$-edge walk marginals (matching multiplicities of every arc of $L^r(F)$) yet strictly positive winding surplus $\sum_{\gamma \in Z_1} \lfloor 2|\gamma|/p \rfloor < \sum_{\gamma \in Z_0} \lceil |\gamma|/p \rceil$ (or positive cocycle-linear-program deficit over the universal winding bounds $\lceil |\gamma|/p\rceil \le \operatorname{wind}_c(\gamma) \le \lfloor 2|\gamma|/p\rfloor$), no homomorphism $F \to G_k$ exists. (In particular, explicit integer $6$-cycle certificates on $L^r(F)$ certify $C_{10}^{1,2,3} \not\to G_6, G_7, G_8$ at $q = 3$ and $C_{16}^{1,2,3} \not\to G_{10}$ at $q = 5$ without enumerating $G_k$.)
+  \item \emph{(Exact causal barrier for priority-mark colorings.)} Let $c_\pi : L^{2R}(F) \to C_p^{1,2}$ be a priority-mark sliding-block coloring generated by an ordering $\pi$ of $V(F)$ (Section~\ref{sec:hosts}), with mark set $M_\pi(w) \subseteq \Z$ on each bi-infinite walk $w$. For any four-walk configuration $(h_1, h_2; \gamma f_1, \gamma f_2)$ sharing a $(q - 1)$-edge prefix $\gamma = (v_0, \dots, v_{q-1})$ at times $0, \dots, q - 1$, if there exists a single position $r \in \{0, \dots, q - 1\}$ marked in all four extensions ($r \in \bigcap_{a, b \in \{1, 2\}} M_\pi(w_{ab})$), then the marks to the left of $r$ depend only on $(h_a, \gamma_{[0,r]})$ and the marks to the right of $r$ depend only on $(\gamma_{[r,q-1]}, f_b)$, forcing $\Delta(h_1, h_2; \gamma f_1, \gamma f_2) = 0$ identically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), when $k \le r + q$, \eqref{eq:prefix-slack} gives $|\Delta| \le 2(k - r) \le 2q < p$ on every $r$-prefix rectangle, so $\Delta = 0$ and Theorem~\ref{thm:spin-twisted-bockstein}(3) gives a $1$-cocycle $\phi : E(L^r(F)) \to \Z$ computing $\operatorname{wind}_c(\gamma)$ on every closed walk $\gamma$. Matching arc marginals on $L^r(F)$ forces $\sum_{\gamma \in Z_1} \phi(\gamma) = \sum_{\gamma \in Z_0} \phi(\gamma)$, contradicting $\sum_{\gamma \in Z_1} \operatorname{wind}_c(\gamma) < \sum_{\gamma \in Z_0} \operatorname{wind}_c(\gamma)$. For~(2), induct on the priority stage $s$: because consecutive marks are separated by at least $q + 1$, once time $r \in [0, q - 1]$ is marked in all four walks $w_{ab}$, every site in $[r - q, r + q] \setminus \{r\}$ is permanently blocked in all four walks, severing all causal influence between times $< r$ and times $> r$ at every subsequent stage. Thus $T(h_a, \gamma f_b)$ decomposes additively into a left term depending only on $a$ and a right term depending only on $b$, canceling identically in $\Delta$.
+\end{proof}

@@ -38,9 +38,13 @@
   33. `LeanCH.DATG.WeightedEulerianNineEighths` — §5.26A (`V49` §1) self-contained `m = 4` Liang–Xu feedback-arc ordering, marked-neighborhood count `D + nd + 2M ≤ n(n²-1)/12`, selected-arc double counting, low-degree correction, doubly `d`-regular `d < 5n/18`, and unconditional all-`n` binary weighted-Eulerian `CH(4)` bound `4 wᵀ A w ≤ (2(120 + √3935)/325)(1 - ‖w‖₂²) < (9/8)(1 - ‖w‖₂²)`
   34. `LeanCH.DATG.HalfCircleBreachAndWinding` — §5.26B (`V48` §§1–4, 6 + `V49` §§2–3) simultaneous outside-column Schur duality & homomorphism rigidity, common-parent energy transfer, arbitrary-length integer interval state data, exact depth `k ≤ 2q - 1` half-circle breach `β(G_k) = 2/(2q+1)`, unique minimizer `C_{2q+1}^{1,2}`, sharpened word bound, long `(q-1)`-prefix alternating-rectangle winding obstruction, and simultaneous edge/vertex hitting-set bounds
   35. `LeanCH.DATG.CompressedHostDepthAndCriterion` — §5.26C (`V49` §§4–5) Cole–Vishkin local thinning & compressed `O(q(1 + log* N))` universal host embedding depth `F → G_{K(q,N)}`, fixed-depth non-embeddability obstruction `a ≤ B_{⌈k/r⌉}(5)`, and restricted positive word-bound equivalence at compressed depth `K(q, N)`
+  36. `LeanCH.DATG.FourFreeFASAndTwentyEightTwentyFifths` — §5.27A (`V54`) sharp `1/3` `QFree(4)` feedback-arc ordering, exact complement `W_B` conservation & `2 T_000`, support-`QFree(4)` circulation blowup & low-rank skew-spectral trace split, doubly `d`-regular `d < ((9 + √3)/39) n`, and unconditional all-`n` binary weighted-Eulerian `CH(4)` bound `4 wᵀ A w ≤ (2(3888 + √2864451)/9975)(1 - ‖w‖₂²) < (28/25)(1 - ‖w‖₂²)`
+  37. `LeanCH.DATG.SinkhornMetricScalingAndRHP` — §5.27B (`V57`) `π`-weighted entropic Sinkhorn–Schrödinger metric scaling (girth repulsion, primal–dual KL variational identity, thermodynamic `H(x)` rate integral, 1-step floor, `q = 2` Rényi-2 entropy, Abelian Cayley / diameter-2 / `q`-shortcut-free all-`β` closures, `LiteralAllQCH` bridge) and constant-3 RHP Möbius / split Schur `L09` (`q = 3, 4`) / four-sector `R4e` & all-`R` skew congruence `R4f`
+  38. `LeanCH.DATG.NerveCollapseSpinAndJetCocycle` — §5.27C (`V50`–`V53`) Grothendieck–Čech biclique nerve & Rota–Möbius factorization, barycentric nonnegativity, concept-lattice minimal-antichain collapse, all-`q` `G_{2q}` no full-to-full arc, spin-twisted `(2q+1)` trace annihilation & Wielandt exclusion & Bockstein equivalence, elementary 15-line Tutte–MacMahon boson–fermion out-forest identity & `P_t` Bernstein girth-`q` lock, `$r$-Jet Integral Cocycle Depth-Obstruction Theorem`, and Exact Causal Barrier `5.1+`
+  39. `LeanCH.DATG.FourRegPBAndSharpWindowDAG` — §5.27D (`V55`–`V56`) backward `k`-walk hypergraph Bellman–Ford LP & `k = 2` `HallPred` equivalence, multi-root reverse-fragment expectation, general `d`-regular exterior bound, all-`n` `4`-regular `QFree(2..4)` `HallPred`/`PB(3..4)`/`CH(4..5)` & weighted `3`-regular `PB(4)`, `β`-tilted excavated sharp-window transport (`Thm 3A*`), height-3/4 weighted DAG closures, universal weighted TT-free closure, arbitrary-height unweighted `Band_d(N)` closure, and single-cycle / series-chain cyclic `PE` lift
 
   See `LeanCH/DATG/CATALOG.md` for the full module index, import DAG, and theorem map.
-  Running `lean` on this file intentionally fails EXACTLY at the seventeen `done` open-goal lines in §6
+  Running `lean` on this file intentionally fails EXACTLY at the eighteen `done` open-goal lines in §6
   (0 warnings, 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `maxHeartbeats` bumps).
 -/
 import LeanCH.DATG.Core
@@ -78,6 +82,10 @@ import LeanCH.DATG.MinimalDetSignAndWordBound
 import LeanCH.DATG.WeightedEulerianNineEighths
 import LeanCH.DATG.HalfCircleBreachAndWinding
 import LeanCH.DATG.CompressedHostDepthAndCriterion
+import LeanCH.DATG.FourFreeFASAndTwentyEightTwentyFifths
+import LeanCH.DATG.SinkhornMetricScalingAndRHP
+import LeanCH.DATG.NerveCollapseSpinAndJetCocycle
+import LeanCH.DATG.FourRegPBAndSharpWindowDAG
 
 open scoped BigOperators
 open Finset
@@ -91,7 +99,7 @@ namespace DATG.Capstone
     Everything in §§1–5 above is 100% proved with ZERO `sorry`, ZERO warnings,
     and axioms strictly within `[propext, Classical.choice, Quot.sound]`.
     Running `lake env lean LeanCH/DATG/Capstone.lean` intentionally fails
-    EXACTLY at the seventeen `done` lines below, printing the live open hypothesis
+    EXACTLY at the eighteen `done` lines below, printing the live open hypothesis
     set needed to close CH(3), Weighted-Eulerian CH(4), and all-`q` CH!
     ========================================================================== -/
 
@@ -444,6 +452,20 @@ theorem LiteralAllQCH_via_PositiveWordBound {q : ℕ} (hq : 3 ≤ q) : LiteralAl
 theorem LiteralAllQCH_via_CompressedRestrictedWordBound {q : ℕ} (hq : 3 ≤ q) : LiteralAllQCH q := by
   refine (restricted_wordBound_compressed_equiv_literalAllQCH hq).1.mpr ?_
   intro N hN k B t m S hPred
+  done
+
+/-- **LIVE OPEN GOAL 18 (Unrestricted `LiteralAllQCH q` (`q ≥ 3`) via `π`-Weighted Entropic Sinkhorn–Schrödinger Metric Scaling — §5.27B, `V57` Track B):**
+    Fails at `done` with a nonempty strongly connected `QFree(q)` oriented digraph `D` of minimum
+    out-degree `≥ d` (`d ≥ 1`), its strictly positive stationary distribution `π` for the simple
+    random walk `rwMat D`, and inverse temperature `β ≥ 0`, targeting the `π`-weighted Sinkhorn
+    free-energy majorization `sinkhornBenchmark q d β ≤ sinkhornFreeEnergy D hsc π β`
+    (`log(1 + d ∑_{m=1}^q e^{-m β}) ≤ Φ_Sink(D, π; β)`).
+    Smoothly interpolates between unrestricted `LiteralAllQCH q` at `β = 0` (`H(π) ≥ log(qd + 1)`)
+    and Stationary Seymour Second Neighborhood at `β → ∞` (`E_π[|N_2^+|] ≥ d`). Closing this
+    directly proves unconditional unrestricted `LiteralAllQCH q` for any `q ≥ 3`! -/
+theorem LiteralAllQCH_via_PiSinkhornMajorization {q : ℕ} (hq : 3 ≤ q) : LiteralAllQCH q := by
+  refine piSinkhorn_majorization_implies_literalAllQCH (by omega) ?_
+  intro m d hm hd D hsc hfree hdeg π hπ_pos hπ_sum hπ_stat β hβ
   done
 
 end DATG.Capstone

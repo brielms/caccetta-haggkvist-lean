@@ -1,22 +1,22 @@
 \section{Machine-checked formalization in Lean~4}\label{app:lean}
 
-A substantial core of the theory developed in this monograph has been formalized and machine-checked in Lean~4.35 with Mathlib under \texttt{LeanCH/DATG/}. The formalization comprises \textbf{35 reusable library modules} totaling 108{,}675 lines of Lean code, together with a 449-line capstone module \texttt{LeanCH/DATG/Capstone.lean} (109{,}124 lines across all 36 files) that imports all 35 library modules and isolates the remaining open closure targets as 17 explicit \texttt{done} goals.
+A substantial core of the theory developed in this monograph has been formalized and machine-checked in Lean~4.35 with Mathlib under \texttt{LeanCH/DATG/}. The formalization comprises \textbf{39 reusable library modules} totaling 126{,}790 lines of Lean code, together with a 471-line capstone module \texttt{LeanCH/DATG/Capstone.lean} (127{,}261 lines across all 40 files) that imports all 39 library modules and isolates the remaining open closure targets as 18 explicit \texttt{done} goals.
 
-Every single one of the 35 library modules compiles with exit code~$0$, zero warnings, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero custom axioms, and no heartbeat overrides. Every public theorem in these 35 modules has been verified via \texttt{\#print axioms} to depend strictly on the standard Lean~4 axioms
+Every single one of the 39 library modules compiles with exit code~$0$, zero warnings, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero custom axioms, and no heartbeat overrides. Every public theorem in these 39 modules has been verified via \texttt{\#print axioms} to depend strictly on the standard Lean~4 axioms
 \[
   [\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}].
 \]
-The capstone file \texttt{LeanCH/DATG/Capstone.lean} compiles with zero warnings, zero \texttt{sorry}, and fails strictly at its 17 explicit \texttt{done} lines (listed in Appendix~\ref{app:open} and Table~\ref{tab:open-summary}).
+The capstone file \texttt{LeanCH/DATG/Capstone.lean} compiles with zero warnings, zero \texttt{sorry}, and fails strictly at its 18 explicit \texttt{done} lines (listed in Appendix~\ref{app:open} and Table~\ref{tab:open-summary}).
 
 \subsection{Architectural overview}
 
 {\sloppy\renewcommand{\_}{\textunderscore\allowbreak}
-All declarations reside in \texttt{namespace DATG.Capstone}. The 35 library modules are organized into four dependency layers aligned with Parts~I--IV of this monograph:
+All declarations reside in \texttt{namespace DATG.Capstone}. The 39 library modules are organized into four dependency layers aligned with Parts~I--IV of this monograph:
 \begin{itemize}
   \item \textbf{Foundations, cones, and minimal supports} (7 modules): \texttt{Core.lean}, \texttt{HodgeAndFredholm.lean}, \texttt{OAIAndMinimalCE.lean} (importing the vendored proof of Seymour's second-neighborhood conjecture), \texttt{GapComplex.lean}, \texttt{AllQTower.lean}, \texttt{AllQOAIAndL02.lean}, and \texttt{CayleyPBAndL03.lean}.
-  \item \textbf{Half-radius matrices, complementary-ball games, and power-ball expansion} (16 modules): \texttt{HalfRadius.lean}, \texttt{AutoReversalL02.lean}, \texttt{MEQC2AndLinialShoshani.lean}, \texttt{SkewPencilAndDeletion.lean}, \texttt{MultiRootBounds.lean}, \texttt{ClosureReductions.lean}, \texttt{AllQComplementaryGames.lean}, \texttt{AllQPowerBall.lean}, \texttt{SylvesterKonigHall.lean}, \texttt{ParabolicAndPKER.lean}, \texttt{BHallAndDetuning.lean}, \texttt{InRegularPKERAndIsotonePE.lean}, \texttt{SixRegularCH4AndBHall.lean}, \texttt{IrregularPKERAndStrongPE.lean}, \texttt{VertexTransitiveBHallAndCommutant.lean}, and \texttt{ThreeRegAllKPBAndIntervalPE.lean}.
-  \item \textbf{Directed flag Hodge theory, complementary pencils, walk covariance, and analytic resolvents} (8 modules): \texttt{GeneralReductionsAndTransfer.lean}, \texttt{TournamentFlagAndHodge.lean}, \texttt{AllQComplementaryPencil.lean}, \texttt{GirthPartitionCohomology.lean}, \texttt{WalkCovarianceAndWitnessBridge.lean}, \texttt{AnalyticResolventDATG.lean}, \texttt{SimplicialHodgeAndCirculants.lean}, and \texttt{WeightedEulerianNineEighths.lean}.
-  \item \textbf{Recursive hosts, determinant sign, half-circle breach, compressed depth, and winding} (4 modules): \texttt{RecursiveHostAndTransfer.lean}, \texttt{MinimalDetSignAndWordBound.lean}, \texttt{HalfCircleBreachAndWinding.lean}, and \texttt{CompressedHostDepthAndCriterion.lean}.
+  \item \textbf{Half-radius matrices, complementary-ball games, and power-ball expansion} (17 modules): \texttt{HalfRadius.lean}, \texttt{AutoReversalL02.lean}, \texttt{MEQC2AndLinialShoshani.lean}, \texttt{SkewPencilAndDeletion.lean}, \texttt{MultiRootBounds.lean}, \texttt{ClosureReductions.lean}, \texttt{AllQComplementaryGames.lean}, \texttt{AllQPowerBall.lean}, \texttt{SylvesterKonigHall.lean}, \texttt{ParabolicAndPKER.lean}, \texttt{BHallAndDetuning.lean}, \texttt{InRegularPKERAndIsotonePE.lean}, \texttt{SixRegularCH4AndBHall.lean}, \texttt{IrregularPKERAndStrongPE.lean}, \texttt{VertexTransitiveBHallAndCommutant.lean}, \texttt{ThreeRegAllKPBAndIntervalPE.lean}, and \texttt{FourRegPBAndSharpWindowDAG.lean}.
+  \item \textbf{Directed flag Hodge theory, complementary pencils, walk covariance, analytic resolvents, and Sinkhorn metric scaling} (10 modules): \texttt{GeneralReductionsAndTransfer.lean}, \texttt{TournamentFlagAndHodge.lean}, \texttt{AllQComplementaryPencil.lean}, \texttt{GirthPartitionCohomology.lean}, \texttt{WalkCovarianceAndWitnessBridge.lean}, \texttt{AnalyticResolventDATG.lean}, \texttt{SimplicialHodgeAndCirculants.lean}, \texttt{WeightedEulerianNineEighths.lean}, \texttt{FourFreeFASAndTwentyEightTwentyFifths.lean}, and \texttt{SinkhornMetricScalingAndRHP.lean}.
+  \item \textbf{Recursive hosts, determinant sign, half-circle breach, compressed depth, nerve collapse, spin-twisted annihilation, Tutte--MacMahon, and winding} (5 modules): \texttt{RecursiveHostAndTransfer.lean}, \texttt{MinimalDetSignAndWordBound.lean}, \texttt{HalfCircleBreachAndWinding.lean}, \texttt{CompressedHostDepthAndCriterion.lean}, and \texttt{NerveCollapseSpinAndJetCocycle.lean}.
 \end{itemize}
 }
 
@@ -105,6 +105,14 @@ All-$k$ $\PB(k)$ blowup equivalence, $2$-/$3$-regular, and Kneser Cayley closure
   & \texttt{AllQComplementary\allowbreak Games.lean}, \texttt{AllQPowerBall.lean}, \texttt{ThreeRegAllKPB\allowbreak AndIntervalPE.lean}
   & \texttt{unweighted\_pbK\_implies\_literalAllQCH\_k\_and\_succ}, \texttt{twoRegular\_weighted\_pbK\_and\_CH\_allK}, \texttt{threeRegular\_qfreeK\_unweighted\_pbK}, \texttt{kneser\_add}, \texttt{hamidoune\_abelian\_cayley\_CH}
   & Lean~4.35 \\
+Excavated sharp-window transport, height-$3$/$4$ DAGs, weighted TT-free, $\mathrm{Band}_d(N)$, and cyclic lifts (Thm.~\ref{thm:excavated-dag-ttfree})
+  & \texttt{FourRegPBAndSharp\allowbreak WindowDAG.lean}
+  & \texttt{excavated\_beats\_bandDAG\_allQ}, \texttt{betaTilted\_excavated\_transport\_implies\_sharpWindow\_PE}, \texttt{height3\_weighted\_dag\_PE\_allQ}, \texttt{height4\_weighted\_dag\_sharpWindow\_PE\_allQ}, \texttt{weighted\_ttFree\_minDeg\_bound}, \texttt{weighted\_ttFree\_qfree4\_meqc2\_and\_ch4}, \texttt{unweighted\_bandDAG\_sharpWindow\_PE\_allQ}, \texttt{directedCycle\_uniformFlow\_nonpos\_energy}, \texttt{seriesChain\_cyclic\_PE\_lift}
+  & Lean~4.35 \\
+Backward $k$-walk hypergraph, $d$-regular exterior bound, $4$-regular $\mathrm{HallPred}$/$\PB(3)$--$\PB(4)$/$\CH(4)$--$\CH(5)$, and weighted $3$-regular $\PB(4)$ (Thm.~\ref{thm:four-reg-pb})
+  & \texttt{FourRegPBAndSharp\allowbreak WindowDAG.lean}
+  & \texttt{backwardWalkHypergraph\_fractionalTransversal\_le\_ball}, \texttt{k2\_hypergraph\_transversal\_iff\_hallPred}, \texttt{multiRoot\_reverseFragment\_expectation\_identity}, \texttt{dRegular\_qfree\_exterior\_bound}, \texttt{fourRegular\_qfree2\_hallPred}, \texttt{fourRegular\_qfree3\_unweighted\_pb3\_and\_ch4}, \texttt{deltaOutGe3\_qfree4\_fourBall\_ge\_twelve}, \texttt{threeRegular\_qfree4\_weighted\_pb4\_ch5\_gBar8}, \texttt{fourRegular\_qfree4\_unweighted\_pb4\_and\_ch5}
+  & Lean~4.35 \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Part~III: Walk-observation covariance, simplicial Hodge theory, and resolvents}} \\
 \midrule
@@ -128,6 +136,10 @@ Binary marked-neighborhood ordering ($m=4$ Liang--Xu), $d < 5n/18$, and $< 9/8$ 
   & \texttt{WeightedEulerian\allowbreak NineEighths.lean}
   & \texttt{qfree4\_exists\_liang\_xu\_order}, \texttt{eulerian\_qfree4\_marked\_neighborhood\_count}, \texttt{doublyRegular\_qfree4\_lt\_five\_eighteenths}, \texttt{weightedEulerian\_qfree4\_nine\_eighths\_bound}
   & Lean~4.35 \\
+Sharp $\frac{1}{3}$ $4$-free FAS ordering, complement $W_B$ conservation, $d < \frac{9+\sqrt{3}}{39}n$, and $< 28/25$ weighted-Eulerian $\CH(4)$ (Lem.~\ref{lem:fas-third-4}, Prop.~\ref{prop:complement-hodge}(1,3), Thm.~\ref{thm:twenty-eight-twenty-fifths}; Prop.~\ref{prop:complement-hodge}(2) Paper)
+  & \texttt{FourFreeFASAndTwenty\allowbreak EightTwentyFifths.lean}
+  & \texttt{qfree4\_exists\_fas\_le\_third\_gaps}, \texttt{eulerian\_dtm\_exact\_complement\_conservation}, \texttt{support\_qfree4\_circulation\_blowup\_identity}, \texttt{low\_rank\_skew\_spectral\_trace\_split}, \texttt{doublyRegular\_qfree4\_lt\_nine\_add\_sqrt3\_div\_39}, \texttt{weightedEulerian\_qfree4\_twentyEight\_twentyFifths\_bound}, \texttt{weightedEulerian\_qfree4\_twentyEight\_twentyFifths\_strict\_and\_diag}
+  & Lean~4.35 + Paper \\
 Girth-partition cohomology and gap-connectivity (Thm.~\ref{thm:girth-cohom}(1,2 core,4,5 core); $F_t$ \& $\kappa_{\mathrm{vert}}$ Paper)
   & \texttt{GirthPartition\allowbreak Cohomology.lean}
   & \texttt{girthPartition\_fourCycleDiagIncl\_cumBall}, \texttt{qfree4\_excess\_eq\_C21\_cohomology}, \texttt{qfree\_iff\_exists\_complementaryHost}
@@ -136,6 +148,14 @@ Fredholm Taylor laws, LHP/RHP M\"obius cubics, Riccati flow, binary separation (
   & \texttt{AnalyticResolvent\allowbreak DATG.lean}
   & \texttt{fredholmTaylorCoeff\_diag}, \texttt{lhp\_mobius\_cubic\_nonneg}, \texttt{rhp\_mobius\_cubic\_lower\_bound}, \texttt{riccati\_allK\_hs\_lyapunov\_nonpos}, \texttt{binary\_qfree2m\_oriented\_reachability\_compression}
   & Lean~4.35 + Paper \\
+Constant-$3$ RHP M\"obius bound, split Schur closure, four-sector separation, and all-$R$ skew congruence (Prop.~\ref{prop:schur-rhp-upgrade})
+  & \texttt{SinkhornMetricScaling\allowbreak AndRHP.lean}
+  & \texttt{rhp\_mobius\_cubic\_constant\_three\_bound}, \texttt{split\_schur\_real\_imag\_budgets}, \texttt{schur\_rhp\_l09\_q3\_q4\_closure}, \texttt{four\_sector\_binary\_separation\_R4e}, \texttt{resolvent\_skew\_congruence\_allR}
+  & Lean~4.35 \\
+$\pi$-Weighted entropic Sinkhorn--Schr\"odinger scaling, variational KL/rate laws, Abelian Cayley / diam-$2$ / shortcut-free closures, and $\CH(q)$ bridge (Thms.~\ref{thm:sinkhorn-foundations}, \ref{thm:sinkhorn-closures})
+  & \texttt{SinkhornMetricScaling\allowbreak AndRHP.lean}
+  & \texttt{sinkhorn\_multiplicative\_girth\_repulsion}, \texttt{sinkhorn\_primal\_dual\_kl\_identity}, \texttt{sinkhorn\_variational\_eq\_neg\_log\_diag}, \texttt{sinkhorn\_thermodynamic\_rate\_integral}, \texttt{sinkhorn\_pi\_one\_step\_floor}, \texttt{qfree2\_stationary\_renyi2\_entropy\_ge\_log\_two\_d\_add\_one}, \texttt{sinkhorn\_abelian\_cayley\_all\_beta}, \texttt{diameter2\_sinkhorn\_pi\_all\_beta}, \texttt{shortcutFree\_sinkhorn\_pi\_all\_beta}, \texttt{piSinkhorn\_majorization\_implies\_literalAllQCH}
+  & Lean~4.35 \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Part~IV: Universal recursive hosts, word-counting equivalence, and winding}} \\
 \midrule
@@ -179,12 +199,24 @@ Arbitrary-depth marked-edge and $(q-1)$-prefix alternating-rectangle winding obs
   & \texttt{HalfCircleBreach\allowbreak AndWinding.lean}
   & \texttt{intervalStateData\_no\_strict\_test\_and\_min\_order}, \texttt{long\_prefix\_zero\_rect\_implies\_no\_strict\_test}, \texttt{winding\_hitting\_set\_quantitative\_bounds}, \texttt{marked\_edge\_winding\_quantitative\_bounds}
   & Lean~4.35 + Paper \\
+Rota--M\"obius biclique nerve, barycentric nonnegativity, concept-lattice collapse, and $G_{2q}$ no full-to-full arc (Thm.~\ref{thm:biclique-nerve-collapse})
+  & \texttt{NerveCollapseSpin\allowbreak AndJetCocycle.lean}
+  & \texttt{rotaMobius\_biclique\_nerve\_factorization}, \texttt{biclique\_nerve\_parent\_hom}, \texttt{barycentric\_nerve\_nonneg}, \texttt{conceptLattice\_minimal\_antichain\_collapse}, \texttt{depth\_2q\_no\_full\_to\_full\_arc}
+  & Lean~4.35 \\
+Tutte--MacMahon out-forest identity, $P_t$-slice Bernstein girth lock, spin-twisted $(2q+1)$ annihilation, Wielandt exclusion, and Bockstein descent (Thms.~\ref{thm:tutte-macmahon}, \ref{thm:spin-twisted-bockstein})
+  & \texttt{NerveCollapseSpin\allowbreak AndJetCocycle.lean}
+  & \texttt{tutteMacMahon\_outForest\_mvPolynomial\_identity}, \texttt{ptSlice\_bernstein\_girth\_q\_lock}, \texttt{qfree\_closed\_walk\_winding\_one\_le\_2q}, \texttt{spinTwisted\_doubleGirth\_trace\_annihilation}, \texttt{spinTwisted\_rulingSet\_trace\_annihilation\_2q\_add\_one}, \texttt{spinTwisted\_one\_not\_eigenvalue\_of\_odd\_winding}, \texttt{bockstein\_descends\_iff\_prefix\_rect\_zero}
+  & Lean~4.35 \\
+$r$-Jet integral cocycle depth obstruction and exact causal barrier (Thm.~\ref{thm:rjet-cocycle-barrier})
+  & \texttt{NerveCollapseSpin\allowbreak AndJetCocycle.lean}
+  & \texttt{rJet\_integral\_cocycle\_depth\_obstruction}, \texttt{exact\_causal\_barrier\_zero\_rect}
+  & Lean~4.35 \\
 \end{longtable}
 }
 
 \section{Open problems and exact remaining thresholds}\label{app:open}
 
-We conclude by stating the five exact unresolved problems standing between the theorems proved in this monograph and Conjecture~\ref{conj:ch}. In each case, the reduction from the problem to unrestricted or weighted-Eulerian $\CH(q)$ is proved unconditionally in the text and (except where noted) machine-checked in \texttt{LeanCH/DATG/Capstone.lean}.
+We conclude by stating the six exact unresolved problems standing between the theorems proved in this monograph and Conjecture~\ref{conj:ch}. In each case, the reduction from the problem to unrestricted or weighted-Eulerian $\CH(q)$ is proved unconditionally in the text and (except where noted) machine-checked in \texttt{LeanCH/DATG/Capstone.lean}.
 
 \begin{openproblem}[Positive word-counting bound, depth $k \ge 2q$, and long-prefix winding]\label{op:word-winding}
 For each integer $q \ge 3$, prove any one of the following equivalent statements (Theorem~\ref{thm:word-counting}, Corollary~\ref{cor:restricted-compressed}, Theorem~\ref{thm:host-2q-minus-1}, and Theorem~\ref{thm:long-prefix-winding}):
@@ -200,7 +232,7 @@ Prove that for every finite tournament $T$ on $n$ vertices and every arc subset 
 \[
   2\sum_{v \in V(T)} \min\bigl(d_A^+(v),\, d_A^-(v)\bigr) \le \binom{n}{2},
 \]
-or prove the stronger fractional circulation bound $\LP_{\mathrm{sym}}(T) \le \binom{n}{2}$. By Theorem~\ref{thm:dtm-equiv}, the binary inequality is equivalent to all-$n$ weighted-Eulerian $\CH(4)$. In the binary Eulerian setting, the marked-neighborhood ordering method currently proves the unconditional all-$n$ bound $4w^\top A w \le \frac{2(120 + \sqrt{3935})}{325}(1 - \|w\|_2^2) < \frac{9}{8}(1 - \|w\|_2^2)$ and doubly $d$-regular $d < \frac{5}{18}n$ (Theorem~\ref{thm:nine-eighths}), whereas the fractional simplicial Hodge bound currently stands at $\LP_{\mathrm{sym}}(T) < \frac{2}{\sqrt{3}}\binom{n}{2}$ with exact closure for all $n \le 7$ (Theorem~\ref{thm:hodge-two-sqrt3}).
+or prove the stronger fractional circulation bound $\LP_{\mathrm{sym}}(T) \le \binom{n}{2}$. By Theorem~\ref{thm:dtm-equiv}, the binary inequality is equivalent to all-$n$ weighted-Eulerian $\CH(4)$. In the binary Eulerian setting, upgrading the $4$-free feedback-arc ordering constant to $\frac{1}{3}$ (Lemma~\ref{lem:fas-third-4}) yields the unconditional all-$n$ bound $4w^\top A w \le \frac{2(3888 + \sqrt{2864451})}{9975}(1 - \|w\|_2^2) < \frac{28}{25}(1 - \|w\|_2^2)$ and doubly $d$-regular $d < \frac{9+\sqrt{3}}{39}n$ (Theorem~\ref{thm:twenty-eight-twenty-fifths}), whereas the fractional simplicial Hodge bound currently stands at $\LP_{\mathrm{sym}}(T) < \frac{2}{\sqrt{3}}\binom{n}{2}$ with exact closure for all $n \le 7$ (Theorem~\ref{thm:hodge-two-sqrt3}).
 \end{openproblem}
 
 \begin{openproblem}[Combinatorial $\BHall$ on Eulerian $\QFree(4)$]\label{op:bhall}
@@ -208,11 +240,15 @@ Prove that every finite unweighted Eulerian $4$-cycle-free oriented digraph $E$ 
 \end{openproblem}
 
 \begin{openproblem}[All-$q$ parabolic energy envelope and complementary-ball game $\overline{G}_q$]\label{op:pe}
-For each $q \ge 3$, prove that every finite $D \in \QFree(q)$ and every probability law $w \in \Delta_V$ satisfies the parabolic energy envelope $\PE^{(q,\lfloor q/2\rfloor)}(\phi)$ at $\phi(\overline{G}_q) = 2(q-2)/q$ (equivalently, the $(q-1)^2$ two-level clipping inequality on strictly primal vectors of $\overline{G}_q$). For $q = 3$ and $q = 4$, full $\PE$ on $[-2,2]$ directly closes unrestricted $\CH(3)$ and $\CH(4)$ with zero cyclic lift. The envelope holds unconditionally on all weighted posets, height-$3$ DAGs, interval orders, crowns, and—within $|\phi| \in [\phi_{\min}(q), 2]$—all height-$(\lfloor q/2\rfloor + 1)$ $H_r$-saturated DAGs (Theorem~\ref{thm:intro-pencil}).
+For each $q \ge 3$, prove that every finite $D \in \QFree(q)$ and every probability law $w \in \Delta_V$ satisfies the parabolic energy envelope $\PE^{(q,\lfloor q/2\rfloor)}(\phi)$ at $\phi(\overline{G}_q) = 2(q-2)/q$ (equivalently, the $(q-1)^2$ two-level clipping inequality on strictly primal vectors of $\overline{G}_q$). For $q = 3$ and $q = 4$, full $\PE$ on $[-2,2]$ directly closes unrestricted $\CH(3)$ and $\CH(4)$ with zero cyclic lift. The envelope holds unconditionally on all weighted posets, height-$3$ DAGs ($q \ge 3$), interval orders, crowns, and—within $|\phi| \in [\phi_{\min}(q), 2]$—all weighted height-$4$ DAGs ($q \ge 4$), all height-$(\lfloor q/2\rfloor + 1)$ $H_r$-saturated DAGs, all arbitrary-height unweighted band DAGs $\mathrm{Band}_d(N)$, and series-chain cyclic lifts, alongside universal weighted TT-free $\PE^{(4,2)}(0)$ (Theorems~\ref{thm:intro-pencil} and~\ref{thm:excavated-dag-ttfree}).
 \end{openproblem}
 
 \begin{openproblem}[All-$k$ unweighted power-ball expansion $\PB(k)$]\label{op:pbk}
-For each integer $k \ge 2$, prove that every nonempty finite unweighted $k$-free oriented digraph $E$ contains a vertex $v$ with $k\,d_E^+(v) \le |B_k^-(v)|$. Closing this for a single $k \ge 2$ implies unrestricted $\CH(k)$ and $\CH(k+1)$ simultaneously (via independent-set blowup equivalence). It holds unconditionally for all $k \ge 2$ on all $2$-regular and $3$-regular $k$-free digraphs, all Eulerian $\Delta^+ \le 2$ digraphs (while Proposition~\ref{prop:delta2-comp} closes unweighted $\overline{G}_q$ on all $\Delta^+ \le 2$ digraphs), and all finite Abelian Cayley digraphs (via Kneser's theorem \cite{Kneser1953}).
+For each integer $k \ge 2$, prove that every nonempty finite unweighted $k$-free oriented digraph $E$ contains a vertex $v$ with $k\,d_E^+(v) \le |B_k^-(v)|$. Closing this for a single $k \ge 2$ implies unrestricted $\CH(k)$ and $\CH(k+1)$ simultaneously (via independent-set blowup equivalence). It holds unconditionally for all $k \ge 2$ on all $2$-regular and $3$-regular $k$-free digraphs, all Eulerian $\Delta^+ \le 2$ digraphs (while Proposition~\ref{prop:delta2-comp} closes unweighted $\overline{G}_q$ on all $\Delta^+ \le 2$ digraphs), all finite Abelian Cayley digraphs (via Kneser's theorem \cite{Kneser1953}), and for $4$-regular $k$-free digraphs at $k \in \{2, 3, 4\}$ (alongside weighted $\PB(4)$ on $3$-regular $4$-free digraphs; Theorem~\ref{thm:four-reg-pb}).
+\end{openproblem}
+
+\begin{openproblem}[$\pi$-Weighted entropic Sinkhorn--Schr\"odinger majorization]\label{op:sinkhorn}
+For each integer $q \ge 3$, prove Conjecture~\ref{conj:pi-sinkhorn}: every strongly connected $q$-free oriented digraph $D$ with minimum out-degree $\delta^+(D) \ge d \ge 1$ and simple-random-walk stationary distribution $\pi > 0$ obeys $\Phi_{\mathrm{Sink}}(D, \pi; \beta) \ge \log(1 + d\sum_{r=1}^q e^{-r\beta})$ for all $\beta \ge 0$. By Theorem~\ref{thm:sinkhorn-closures}(3), this implies unrestricted $\CH(q)$ (via $\beta = 0$) while smoothly interpolating to the stationary Seymour second-neighborhood inequality as $\beta \to \infty$. It holds unconditionally for all $\beta \ge 0$ on all finite Abelian Cayley $q$-free digraphs ($q \ge 2$), all strongly connected diameter-$2$ oriented digraphs (including all irregular tournaments, at $q = 2$), and all $q$-shortcut-free $q$-free digraphs (Theorem~\ref{thm:sinkhorn-closures}(2)).
 \end{openproblem}
 
 Table~\ref{tab:open-summary} summarizes the exact threshold gap and the corresponding live \texttt{done} open goals in \texttt{LeanCH/DATG/Capstone.lean}.
@@ -220,18 +256,18 @@ Table~\ref{tab:open-summary} summarizes the exact threshold gap and the correspo
 \begin{table}[htbp]
 \centering
 {\footnotesize\sloppy\renewcommand{\_}{\textunderscore\allowbreak}\let\origtt\texttt\renewcommand{\texttt}[1]{\origtt{\scriptsize #1}}
-\caption{Summary of the five open problems, exact remaining thresholds, current proved barriers, and corresponding open goals in \texttt{LeanCH/DATG/Capstone.lean}.}\label{tab:open-summary}
+\caption{Summary of the six open problems, exact remaining thresholds, current proved barriers, and corresponding open goals in \texttt{LeanCH/DATG/Capstone.lean}.}\label{tab:open-summary}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
 \toprule
 Problem & Target threshold & Current proved barrier & \texttt{Capstone.lean} goal(s) \\
 \midrule
 Open Prob.~\ref{op:word-winding}\newline (Word bound / host depth / winding)
   & $Z_m(A,t)(1+t)^{q(m+1)} \le 1$; host depth $k \ge 2q$
-  & $\beta(G_k) = \tfrac{2}{2q+1}$ ($k \le 2q-1$); $K(q,N) = O(q(1+\log^* N))$; $1$-slack $(q-1)$-prefix rect.\ at $k=2q$
+  & $\beta(G_k) = \tfrac{2}{2q+1}$ ($k \le 2q-1$); $\beta_{\Z/7}(G_6) = \tfrac{2}{7}$; $G_{2q}$ no $F^+{\to}F^-$; $r$-jet cocycle ($F_3 \not\to G_{6..8}$)
   & \texttt{LiteralAllQCH\_via\_Positive\allowbreak WordBound} (Goal~16), \texttt{LiteralAllQCH\_via\_Compressed\allowbreak RestrictedWordBound} (Goal~17) \\[4pt]
 Open Prob.~\ref{op:dtm}\newline (Tournament DTM / w.-Eulerian $\CH(4)$)
   & Binary DTM $\le \binom{n}{2}$ (all-$n$ w.-Eulerian $\CH(4)$); fractional $\LP_{\mathrm{sym}}(T) \le \binom{n}{2}$
-  & Binary: $4w^\top A w < \tfrac{9}{8}(1-\|w\|_2^2)$, $d < \tfrac{5}{18}n$; fractional: $\LP_{\mathrm{sym}}(T) < \tfrac{2}{\sqrt{3}}\binom{n}{2}$ ($n \le 7$ exact)
+  & Binary: $\fas \le \tfrac{1}{3}\mathrm{gaps}$, $4w^\top A w < \tfrac{28}{25}(1-\|w\|_2^2)$, $d < \tfrac{9+\sqrt{3}}{39}n$; fractional: $< \tfrac{2}{\sqrt{3}}\binom{n}{2}$ ($n \le 7$)
   & \texttt{WeightedEulerianCH4\_via\_Tournament\allowbreak TriangleMarking} (Goal~15) \\[4pt]
 Open Prob.~\ref{op:bhall}\newline (Combinatorial $\BHall$)
   & $|F_P(W)| + |F_Q(W)| \le |W|$ on Eulerian $\QFree(4)$
@@ -239,12 +275,16 @@ Open Prob.~\ref{op:bhall}\newline (Combinatorial $\BHall$)
   & \texttt{WeightedEulerianCH4\_via\_Combinatorial\allowbreak BHall} (Goal~14), Goals~5, 7, 8 \\[4pt]
 Open Prob.~\ref{op:pe}\newline (Parabolic envelope / $\overline{G}_q$)
   & $\PE^{(q,\lfloor q/2\rfloor)}(\phi)$ at $\phi = 2(q-2)/q$
-  & Posets, ht.-$3$, interval orders, crowns, ht.-$(\lfloor q/2\rfloor+1)$ on $[\phi_{\min},2]$
+  & Posets, ht.-$3$/$4$, interval orders, crowns, $\mathrm{Band}_d(N)$, weighted TT-free $\PE(0)$, series chains
   & \texttt{LiteralAllQCH\_via\_GBar} (Goal~9), \texttt{LiteralCH3\_and\_CH4\_via\_Parabolic\allowbreak Envelope} (Goal~13), Goals~6, 11, 12 \\[4pt]
 Open Prob.~\ref{op:pbk}\newline (Unweighted $\PB(k)$)
   & $\exists v,\ k d^+(v) \le |B_k^-(v)|$ on $\QFree(k)$ ($k \ge 2$)
-  & Unconditional on $2$-reg, $3$-reg, Eulerian $\Delta^+ \le 2$, and Abelian Cayley for all $k$
-  & \texttt{LiteralAllQCH\_via\_UnweightedPBK} (Goal~10), Goals~1--4 \\
+  & All-$k$ $2$-/$3$-reg, Eulerian $\Delta^+ \le 2$, Abelian Cayley; $4$-reg $\PB(2..4)$ \& wtd.\ $3$-reg $\PB(4)$
+  & \texttt{LiteralAllQCH\_via\_UnweightedPBK} (Goal~10), Goals~1--4 \\[4pt]
+Open Prob.~\ref{op:sinkhorn}\newline ($\pi$-Sinkhorn majorization)
+  & $\Phi_{\mathrm{Sink}}(D,\pi;\beta) \ge B_{q,d}(\beta)$ ($\forall \beta \ge 0$) on SC $\QFree(q)$
+  & Unconditional on Abelian Cayley (all $q$), diam.-$2$ ($q=2$), $q$-shortcut-free; $q=2$ R\'enyi-$2$ entropy
+  & \texttt{LiteralAllQCH\_via\_PiSinkhorn\allowbreak Majorization} (Goal~18) \\
 \bottomrule
 \end{tabular}
 }

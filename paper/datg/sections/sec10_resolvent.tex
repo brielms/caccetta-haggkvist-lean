@@ -1,6 +1,6 @@
-\section{Girth-partition cohomology and analytic resolvents}\label{sec:cohom-resolvent}
+\section{Girth-partition cohomology, analytic resolvents, and Sinkhorn metric scaling}\label{sec:cohom-resolvent}
 
-The covariance and simplicial Hodge constructions of Sections~\ref{sec:walk-cov} and~\ref{sec:hodge} probe local transitions and triangle curls of a digraph. Here we add two complementary global tools: first, an all-$q$ girth-partition cochain complex capturing exact four-cycle diagonal rigidity and linear $N_2$-connectivity on $\QFree(4)$ digraphs; and second, an all-$q$ analytic resolvent-cubic calculus that couples all walk lengths simultaneously, proves unconditional closures on left half-plane, symmetric, and open indefinite-gap spectra, obeys an all-$k$ Hilbert--Schmidt Lyapunov law, and separates binary oriented digraphs from fractional soft kernels.
+The covariance and simplicial Hodge constructions of Sections~\ref{sec:walk-cov} and~\ref{sec:hodge} probe local transitions and triangle curls of a digraph. Here we add three complementary global tools: first, an all-$q$ girth-partition cochain complex capturing exact four-cycle diagonal rigidity and linear $N_2$-connectivity on $\QFree(4)$ digraphs; second, an all-$q$ analytic resolvent-cubic calculus upgraded with split Schur non-normality budgets, four-sector separation, and all-$R$ skew congruence; and third, a $\pi$-weighted entropic Sinkhorn--Schr\"odinger metric scaling framework that unifies the Caccetta--H\"aggkvist conjecture and stationary second-neighborhood expansion along a single inverse-temperature family.
 
 \subsection{All-$q$ girth-partition complexes and $\QFree(4)$ rigidity}\label{subsec:girth-cohom}
 
@@ -181,3 +181,95 @@ When $S(R) \le 1$, $\alpha(R) \ge \bar{a} \ge \bar{a}S(R)$, so $(\alpha(R) - \ba
 
 \emph{Part~\textup{(4)}.} If $(i,j), (j,i) \in H_m$, concatenating walks of lengths in $\{1,\dots,m\}$ gives a closed directed walk of length in $\{2,\dots,2m\}$, contradicting $\QFree(2m)$. Hence $H_m$, $H_m^\top$, and the diagonal $\Delta$ are pairwise disjoint, so $2\mu(H_m) \le 1 - \mu(\Delta) = 1 - \sum_i x_i^2$. Since $\widetilde{M}_R \ge \sum_{k=1}^m R^{k-1}\widetilde{M}^k \ge 0$ entrywise and this truncated sum is supported on $H_m$, Cauchy--Schwarz on $H_m$ gives the first display. Dividing the right inequality by $R^{2(m-1)}$ and letting $R \to \infty$ gives $\|\widetilde{M}^m\|_F^2 \ge \frac{2}{1 - \sum_i x_i^2} S_m^2$.
 \end{proof}
+
+We next sharpen the right-half-plane M\"obius cubic estimate of Theorem~\ref{thm:resolvent-cubic}(2)(c) by eliminating its $O(R)$ denominator penalty and splitting the complex Schur non-normality defect evenly between real and imaginary eigenvalue budgets, alongside two further binary resolvent separation identities.
+
+\begin{proposition}[Constant-$3$ RHP M\"obius bound, split Schur closure, four-sector separation, and all-$R$ skew congruence]\label{prop:schur-rhp-upgrade}
+Let $(C, x)$ be an equalized soft kernel of density $a$, with $v^\perp$-compression $B = -\frac{1}{2}G_P + K_P$ and complex Schur triangularization $B|_{v^\perp} = Q(\Lambda + N)Q^*$. Set $\Delta_{\mathrm{SN}} := \|N\|_F^2 / 2$ (split Schur non-normality defect) and $\tau_{\mathrm{im}} := \max(0, \max_{k \ge 2} \operatorname{Re}(\lambda_k))$ over eigenvalues $\lambda_k = x_k + iy_k$ with $y_k \ne 0$.
+\begin{enumerate}
+  \item \emph{(Constant-$3$ RHP M\"obius cubic lemma.)} For every $\lambda = x + iy \in \C$ with $x \ge 0$ and every $R \ge 0$ with $r = Rx < 1$,
+  \[\operatorname{Re}\!\left(\left(\frac{x + iy}{1 - R(x + iy)}\right)^3\right) \;\ge\; -3xy^2\biggl(1 + \frac{24(Rx)^2}{(1 - Rx)^5}\biggr),\]
+  and whenever $Rx \le \frac{1}{36}$, the factor $1$ alone suffices: $\operatorname{Re}\bigl((\frac{x+iy}{1-R(x+iy)})^3\bigr) \ge -3xy^2$.
+  \item \emph{(Split Schur budgets and upgraded RHP closure.)} The real and imaginary eigenvalue sums obey $\sum_{k \ge 2} x_k^2 \le \frac{1}{4}\|G_P\|_F^2 - \frac{1}{2}\Delta_{\mathrm{SN}}$ and $\sum_{k \ge 2} y_k^2 \le \|K_P\|_F^2 - \frac{1}{2}\Delta_{\mathrm{SN}}$ (with $[B, B^*] = [G_P, K_P]$). Consequently, $2\tr(M_R^3) \ge \mathcal{B}_q'''(R, a)$ holds for all $R \in [0, 1/a)$ whenever $\Delta_{\mathrm{SN}} < a$ and
+  \[\tau_{\mathrm{im}} \;\le\; \frac{c_0^{[q]}(a) + a\Delta_{\mathrm{SN}}}{3(a - \Delta_{\mathrm{SN}})}\]
+  for $(q, a) \in \{3\} \times [\frac{1}{3}, \frac{1}{2}) \cup \{4\} \times (\frac{1}{4}, \frac{1}{3}]$, strictly improving Theorem~\ref{thm:resolvent-cubic}(2)(c) by at least a factor $5/3$ even at $\Delta_{\mathrm{SN}} = 0$.
+  \item \emph{(Four-sector binary separation and universal all-$R$ skew congruence.)} On any binary oriented digraph $(A, x)$ (arbitrary $x > 0$), partitioning $V^2 = \Delta \sqcup \mathcal{A} \sqcup \mathcal{A}^\top \sqcup \mathcal{G}$ yields entrywise nonnegative sector norms $s_\Delta, s_{\mathcal{A}}, s_{\mathcal{A}^\top}, s_{\mathcal{G}} \ge 0$ obeying $s_{\mathcal{A}} \ge 2\tr(\widetilde{A}\widetilde{M}_R^2)$ and $s_{\mathcal{A}} + s_{\mathcal{G}} \ge 2\tr(\widetilde{M}\widetilde{M}_R^2) + 2R\tr(\widetilde{M}^2\widetilde{M}_R^2)$. Furthermore, for every kernel $M$ and every $R \in \R$ with $I - R\widetilde{M}$ invertible (with no Eulerian hypothesis),
+  \[\widetilde{M}_R - \widetilde{M}_R^\top \;=\; (I - R\widetilde{M})^{-1}(\widetilde{M} - \widetilde{M}^\top)(I - R\widetilde{M}^\top)^{-1}.\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), clearing the denominator $D^3 = ((1 - r)^2 + w)^3$ (where $r = Rx, w = R^2 y^2$) and using the calculus-free identity $3 - 18r + 96r^3 = 3(1 - 4r)^2(1 + 2r) \ge 0$ eliminates the linear term in $r$, giving both the global $24 r^2/(1 - r)^5$ bound and the exact constant-$3$ zone $r \le 1/36$. For~(2), writing $B = -\frac{1}{2}G_P + K_P$ in the Schur basis gives $\|B\|_F^2 = \sum (x_k^2 + y_k^2) + \|N\|_F^2$ and $\tr(B^2) = \sum (x_k^2 - y_k^2) = \frac{1}{4}\|G_P\|_F^2 - \|K_P\|_F^2$; adding and subtracting splits $\|N\|_F^2$ evenly into $\frac{1}{2}\|N\|_F^2$ for each budget, and inserting~(1) with zero-subdivision Bernstein bounds at the endpoints closes the upgraded $\tau_{\mathrm{im}}$ threshold. Part~(3) follows from $\widetilde{M}_R \ge \widetilde{M} + R\widetilde{M}^2$ on binary supports and the direct matrix identity $(I - R\widetilde{M})(\widetilde{M}_R - \widetilde{M}_R^\top)(I - R\widetilde{M}^\top) = \widetilde{M}(I - R\widetilde{M}^\top) - (I - R\widetilde{M})\widetilde{M}^\top = \widetilde{M} - \widetilde{M}^\top$.
+\end{proof}
+
+\subsection{$\pi$-Weighted entropic Sinkhorn--Schr\"odinger metric scaling}\label{subsec:sinkhorn}
+
+Finally, we introduce an entropic optimal-transport observable based on Sinkhorn matrix scaling \cite{Sinkhorn1964} of the directed shortest-path metric $d_D$. Unlike unweighted spectral functionals that fail on non-Eulerian out-regular digraphs, weighting by the stationary law $\pi$ of the simple random walk on $D$ yields a clean variational functional interpolating directly between the Caccetta--H\"aggkvist conjecture at $\beta = 0$ and stationary second-neighborhood expansion as $\beta \to \infty$.
+
+Let $D = (V, A)$ be a strongly connected oriented digraph on $m \ge 1$ vertices with directed shortest-path distance $d_D(i, j) \in \N$ ($d_D(i, i) = 0$, $d_D(i, j) = 1$ iff $i \to j$, and $d_D(i, j) + d_D(j, i) \ge q + 1$ for $i \ne j$ whenever $D \in \QFree(q)$). For any strictly positive probability vector $x \in \Delta_V$ and inverse temperature $\beta \ge 0$, define the \emph{Sinkhorn free energy}
+\begin{equation}\label{eq:sinkhorn-fe}
+  \Phi_{\mathrm{Sink}}(D, x; \beta) \;:=\; \sup_{\substack{Q\text{ row-stoch.}\\ x^\top Q = x^\top}}\biggl(\sum_{i \in V} x_i H(Q_{i,\cdot}) - \beta \sum_{i,j \in V} x_i Q_{ij} d_D(i, j)\biggr),
+\end{equation}
+where $H(p) = -\sum_j p_j \log p_j$ is Shannon entropy, and compare it against the tight-circulant benchmark
+\begin{equation}\label{eq:sinkhorn-bench}
+  B_{q,d}(\beta) \;:=\; \log\!\biggl(1 + d\sum_{r=1}^q e^{-r\beta}\biggr).
+\end{equation}
+Say a nonnegative matrix $S \in \R_{>0}^{V \times V}$ is a \emph{Sinkhorn scaling} of $(D, x; \beta)$ if $S_{ij} = p_i p_j (r_i/r_j) e^{-\beta d_D(i,j)}$ for positive vectors $p, r > 0$ with row and column sums $\sum_j S_{ij} = \sum_i S_{ij} = x_i$.
+
+\begin{theorem}[Foundations of weighted entropic Sinkhorn--Schr\"odinger scaling]\label{thm:sinkhorn-foundations}
+Let $D = (V, A)$ be a strongly connected oriented digraph, $x \in \Delta_V$ with $x > 0$, and $\beta \ge 0$.
+\begin{enumerate}
+  \item \emph{(Multiplicative girth repulsion.)} If $D \in \QFree(q)$ and $S$ is a Sinkhorn scaling of $(D, x; \beta)$, then for all $i \ne j$,
+  \[S_{ij} S_{ji} \;\le\; S_{ii} S_{jj}\, e^{-(q+1)\beta}.\]
+  \item \emph{(Primal--dual Kullback--Leibler variational identity with zero gauge residue.)} For any Sinkhorn scaling $S$ of $(D, x; \beta)$ and every $x$-stationary row-stochastic matrix $Q$ ($x^\top Q = x^\top$),
+  \begin{equation}\label{eq:sinkhorn-kl}
+  \begin{aligned}
+    -\sum_{i \in V} x_i \log\frac{S_{ii}}{x_i} &- \biggl(\sum_{i \in V} x_i H(Q_{i,\cdot}) - \beta\sum_{i,j \in V} x_i Q_{ij} d_D(i, j)\biggr) \\
+    &=\; \sum_{i \in V} x_i D_{\mathrm{KL}}\!\left(Q_{i,\cdot}\,\middle\|\,\frac{S_{i,\cdot}}{x_i}\right) \;\ge\; 0,
+  \end{aligned}
+  \end{equation}
+  with equality at $Q_{ij} = S_{ij}/x_i$; hence $\Phi_{\mathrm{Sink}}(D, x; \beta) = -\sum_i x_i \log(S_{ii}/x_i)$ and $\Phi_{\mathrm{Sink}}(D, x; 0) = H(x)$.
+  \item \emph{(Thermodynamic rate conservation.)} Along any smooth path of Sinkhorn scalings $\beta \mapsto S(\beta)$ on $[0, \infty)$,
+  \[-\frac{d}{d\beta}\Phi_{\mathrm{Sink}}(D, x; \beta) \;=\; \sum_{i,j \in V} S_{ij}(\beta)\, d_D(i, j), \qquad \int_0^\infty \sum_{i,j \in V} S_{ij}(\beta)\, d_D(i, j)\,d\beta \;=\; H(x).\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), the gauge factors $r_i/r_j$ cancel in
+\[S_{ij} S_{ji} \;=\; p_i^2 p_j^2 e^{-\beta(d_D(i,j) + d_D(j,i))} \;=\; S_{ii} S_{jj} e^{-\beta(d_D(i,j)+d_D(j,i))},\]
+and $D \in \QFree(q)$ gives $d_D(i, j) + d_D(j, i) \ge q + 1$. For~(2), expanding $\sum_i x_i D_{\mathrm{KL}}(Q_{i,\cdot} \| S_{i,\cdot}/x_i)$ substitutes $\log(S_{ij}/x_i) = \log(p_i/x_i) + \log p_j + \log(r_i/r_j) - \beta d_D(i,j)$; stationarity $x^\top Q = x^\top$ annihilates $\sum_{i,j} x_i Q_{ij}\log(r_i/r_j) = 0$ and reduces the remaining sum to
+\[\sum_{i,j \in V} x_i Q_{ij}\log\frac{p_i p_j}{x_i} \;=\; \sum_{i \in V} x_i \log\frac{p_i^2}{x_i} \;=\; \sum_{i \in V} x_i \log\frac{S_{ii}}{x_i},\]
+proving \eqref{eq:sinkhorn-kl} and giving $\Phi_{\mathrm{Sink}}(D, x; 0) = H(x)$ (attained at $Q_{ij} = x_j$). For~(3), differentiating $\sum_j S_{ij}(\beta) = \sum_i S_{ij}(\beta) = x_i$ yields $\sum_i x_i \frac{d}{d\beta}\log(S_{ii}(\beta)/x_i) = \sum_{i,j} S_{ij}(\beta) d_D(i,j)$ (as the $r'_i$ terms cancel by equal marginals); integrating from $0$ to $\infty$ with boundary values $H(x)$ and $0$ gives the thermodynamic conservation law.
+\end{proof}
+
+Now let $P = \mathrm{rw}(D)$ be the simple random walk kernel $P_{ij} = A_{ij}/d_D^+(i)$, with unique positive stationary distribution $\pi > 0$ ($\pi^\top P = \pi^\top$), and put $d_{\mathrm{geom}}(\pi) := \exp\bigl(\sum_i \pi_i \log d_D^+(i)\bigr) \ge \delta^+(D)$.
+
+\begin{theorem}[$\pi$-Weighted Sinkhorn closures and bridge to all-$q$ $\CH(q)$]\label{thm:sinkhorn-closures}
+Let $D = (V, A)$ be a strongly connected oriented digraph on $m \ge 1$ vertices with $\delta^+(D) \ge d \ge 1$ and stationary law $\pi > 0$ for $P = \mathrm{rw}(D)$.
+\begin{enumerate}
+  \item \emph{(Universal one-step floor and $q = 2$ R\'enyi-$2$ entropy.)} For every $\beta \ge 0$, $\Phi_{\mathrm{Sink}}(D, \pi; \beta) \ge \log\bigl(1 + d_{\mathrm{geom}}(\pi) e^{-\beta}\bigr)$. At $q = 2$ (every strongly connected oriented digraph), the R\'enyi-$2$ entropy obeys
+  \[H(\pi) \;\ge\; H_2(\pi) \;=\; -\log\sum_{i \in V} \pi_i^2 \;\ge\; \log(2d + 1).\]
+  \item \emph{(Unconditional all-$\beta$ majorization on three general families.)} The inequality $\Phi_{\mathrm{Sink}}(D, \pi; \beta) \ge B_{q,d}(\beta)$ holds for all $\beta \ge 0$:
+  \begin{enumerate}[label=\textup{(\alph*)}]
+    \item for every finite Abelian Cayley $q$-free digraph $D = \mathrm{Cay}(G, S)$ ($q \ge 2$, $\pi = \mathrm{unif}$);
+    \item at $q = 2$, for every strongly connected diameter-$2$ oriented digraph $D$ (including all irregular tournaments); and
+    \item for every $q$-shortcut-free $D \in \QFree(q)$ (with $d$ replaced by $d_{\mathrm{geom}}(\pi) \ge d$).
+  \end{enumerate}
+  \item \emph{(Bridge to unrestricted $\CH(q)$.)} Fix $q \ge 1$. If every nonempty strongly connected $D \in \QFree(q)$ with $\delta^+(D) \ge d \ge 1$ and stationary law $\pi$ for $\mathrm{rw}(D)$ obeys $\Phi_{\mathrm{Sink}}(D, \pi; \beta) \ge B_{q,d}(\beta)$ for all $\beta \ge 0$, then Conjecture~\ref{conj:ch} holds at cutoff $q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), testing the $\pi$-stationary kernel $Q_t = (1 - t)I + tP$ in \eqref{eq:sinkhorn-fe} yields the objective $-t\log t - (1 - t)\log(1 - t) + t\sum_i \pi_i \log d_D^+(i) - \beta t$, whose maximum over $t \in [0, 1]$ is $\log(1 + d_{\mathrm{geom}}(\pi) e^{-\beta})$. For $q = 2$, stationarity gives $d\,\pi_j = d\sum_{i \to j} \pi_i / d_D^+(i) \le \sum_{i \to j} \pi_i$ for every $j$, so multiplying by $\pi_j$ and summing yields $d\sum_j \pi_j^2 \le \pi^\top A\pi$. Because orientation implies $I + A + A^\top \le J$ entrywise, we obtain $(2d + 1)\sum_i \pi_i^2 \le \pi^\top(I + A + A^\top)\pi \le (\sum_i \pi_i)^2 = 1$, and Jensen's inequality gives $H(\pi) \ge -\log(\sum_i \pi_i^2) = H_2(\pi) \ge \log(2d + 1)$.
+
+For~(2)(a), on a finite Abelian Cayley $q$-free digraph $D = \mathrm{Cay}(G, S)$ ($|S| = d$), Theorem~\ref{thm:kneser-cayley}(1) (via Kneser's theorem \cite{Kneser1953}) gives $|B_r^+(0)| \ge rd$ for every $1 \le r \le q$; plugging the uniform translation-invariant kernel $Q_{g, h} \propto e^{-\beta d_D(g, h)}$ into \eqref{eq:sinkhorn-fe} and applying Abel summation over distance layers yields $\Phi_{\mathrm{Sink}}(D, \mathrm{unif}; \beta) = \log\sum_{g \in G} e^{-\beta d_D(0, g)} \ge \log(1 + d\sum_{r=1}^q e^{-r\beta}) = B_{q, d}(\beta)$. For~(2)(b), on any strongly connected diameter-$2$ oriented digraph $D$, let $P^*_{ij} = \pi_j P_{ji}/\pi_i$ be the time-reversed kernel; every arc $(j, i)$ has $d_D(i, j) = 2$ (as $D$ is oriented of diameter $2$), so mixing $I$, $P$, and $P^*$ with weights $(1, d e^{-\beta}, d e^{-2\beta}) / (1 + d e^{-\beta} + d e^{-2\beta})$ produces a $\pi$-stationary feasible kernel whose objective is bounded below by $\log(1 + d e^{-\beta} + d e^{-2\beta}) = B_{2, d}(\beta)$ via the stationary KL reversal bound \eqref{eq:ent-I}. For~(2)(c), when $D \in \QFree(q)$ is $q$-shortcut-free, the forward walk powers $P, P^2, \dots, P^q$ have pairwise disjoint supports lying on exact distance strata $d_D(i, j) = r$, so mixing $I, P, \dots, P^q$ with weights proportional to $(1, d_{\mathrm{geom}}(\pi) e^{-\beta}, \dots, d_{\mathrm{geom}}(\pi) e^{-q\beta})$ gives $\Phi_{\mathrm{Sink}}(D, \pi; \beta) \ge B_{q, d_{\mathrm{geom}}(\pi)}(\beta)$.
+
+For~(3), suppose for contradiction that $D \in \QFree(q)$ has order $n$ and $q d_D^+(v) \ge n$ for all $v$. Restricting to a terminal strongly connected component $C$ of order $m \le n$ preserves $\QFree(q)$ and gives minimum out-degree $d := \min_{v \in C} d_{D[C]}^+(v) \ge \lceil n/q \rceil \ge \lceil m/q \rceil$, so $qd \ge m$ (and $d \ge 1$). Applying the assumed majorization to $D[C]$ at $\beta = 0$ together with Theorem~\ref{thm:sinkhorn-foundations}(2) and $H(\pi) \le \log m$ yields $\log(qd + 1) = B_{q, d}(0) \le \Phi_{\mathrm{Sink}}(D[C], \pi; 0) = H(\pi) \le \log m$, forcing $qd + 1 \le m$, a contradiction.
+\end{proof}
+
+\begin{conjecture}[$\pi$-Weighted Sinkhorn--Schr\"odinger majorization]\label{conj:pi-sinkhorn}
+For every integer $q \ge 3$, every strongly connected $D \in \QFree(q)$ with minimum out-degree $\delta^+(D) \ge d \ge 1$, its simple-random-walk stationary distribution $\pi > 0$, and every $\beta \ge 0$,
+\[\Phi_{\mathrm{Sink}}(D, \pi; \beta) \;\ge\; B_{q, d}(\beta) \;=\; \log\!\biggl(1 + d\sum_{r=1}^q e^{-r\beta}\biggr).\]
+\end{conjecture}
+
+On $d$-out-regular $q$-free digraphs, the difference $\Phi_{\mathrm{Sink}}(D, \pi; \beta) - B_{q, d}(\beta)$ evaluates to $H(\pi) - \log(qd + 1)$ at $\beta = 0$ (implying $\CH(q)$ via Theorem~\ref{thm:sinkhorn-closures}(3)) and expands as $(\E_{i \sim \pi}[|N_2^+(i)|] - d) e^{-2\beta} + O(e^{-3\beta})$ as $\beta \to \infty$, thereby interpolating smoothly between Conjecture~\ref{conj:ch} and the stationary Seymour second-neighborhood conjecture.
