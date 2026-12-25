@@ -2,15 +2,15 @@
   LeanCH/DATG/Capstone.lean
   Curated Living DATG Caccetta–Häggkvist Capstone.
 
-  Re-exports the entire modularized `DATG.Capstone` theorem library (43 zero-`sorry`,
+  Re-exports the entire modularized `DATG.Capstone` theorem library (47 zero-`sorry`,
   zero-warning library modules) and organizes the top-level interface into two clean layers:
     • `§6A. Master Unconditional DATG & Caccetta–Häggkvist Achievements` (100% PROVED,
       0 `done`, 0 `sorry`, axioms strictly within `[propext, Classical.choice, Quot.sound]`).
-    • `§6B. Curated Non-Redundant Live CH Closure Gates` (EXACTLY 14 orthogonal `done`
-      gates grouped into 3 Frontiers).
+    • `§6B. Curated Non-Redundant Live CH Closure Gates` (EXACTLY 15 orthogonal, 100%
+      unrefuted `done` gates grouped into 3 Frontiers).
 
   ==============================================================================
-  FULL 43-MODULE LIBRARY CATALOG (`namespace DATG.Capstone`, 100% PROVED)
+  FULL 47-MODULE LIBRARY CATALOG (`namespace DATG.Capstone`, 100% PROVED)
   ==============================================================================
   1.  `LeanCH.DATG.Core`                        — §§1–4 canonical defs, closure bridges, Turn 56 engine, `DATG_CH3_MasterFrontier`
   2.  `LeanCH.DATG.HodgeAndFredholm`            — §§5.1–5.5 minimal CE bridges, sharp cubic walls, universal resolvent accretivity
@@ -51,34 +51,50 @@
   37. `LeanCH.DATG.SinkhornMetricScalingAndRHP` — §5.27B `π`-weighted entropic Sinkhorn–Schrödinger metric scaling (girth repulsion, primal–dual KL identity, thermodynamic rate integral, `q=2` Rényi-2, Abelian Cayley/diam-2/`q`-shortcut-free) and constant-3 RHP Möbius / `L09` / `R4e`–`R4f`
   38. `LeanCH.DATG.NerveCollapseSpinAndJetCocycle` — §5.27C Grothendieck–Čech biclique nerve & Rota–Möbius factorization, concept-lattice collapse, `G_{2q}` no full-to-full arc, spin-twisted `(2q+1)` trace annihilation & Bockstein, Tutte–MacMahon out-forest identity, `$r$-Jet Integral Cocycle` obstruction
   39. `LeanCH.DATG.FourRegPBAndSharpWindowDAG`  — §5.27D backward `k`-walk hypergraph Bellman–Ford LP, all-`n` `4`-regular `QFree(2..4)` `HallPred`/`PB(3..4)`/`CH(4..5)` & weighted `3`-regular `PB(4)`, `β`-tilted excavated sharp-window transport, height-3/4 DAG & TT-free & `Band_d(N)` & cyclic `PE` lifts
-  40. `LeanCH.DATG.SinkhornPFAndAllGroupCayley` — §5.28A canonical Gibbs–Perron free energy `Φ_max(D; β)` (`Conj B6-PF`) & `LiteralAllQCH` bridge, Universal Fixed-Marginal No-Go & Osborne uniqueness, ALL finite Cayley groups (Abelian & non-Abelian) all-`q` all-`β` closure, Out-Clone Deficit Lemma & all `δ⁺ ≥ 2` closure, Universal Stationary In-Degree Law + Bilateral Half-Girth Theorem + 5-line entropic proof of unrestricted non-Eulerian TT-free `CH(3)` & `CH(4)`, non-stationary `q`-permutation-transportable closure
+  40. `LeanCH.DATG.SinkhornPFAndAllGroupCayley` — §5.28A canonical Gibbs–Perron free energy `Φ_max(D; β)` & variational/KL foundations, Universal Fixed-Marginal No-Go & Osborne uniqueness, ALL finite Cayley groups (Abelian & non-Abelian) all-`q` all-`β` closure, Out-Clone Deficit Lemma & all `δ⁺ ≥ 2` closure, Universal Stationary In-Degree Law + Bilateral Half-Girth Theorem + 5-line entropic proof of unrestricted non-Eulerian TT-free `CH(3)` & `CH(4)`, non-stationary `q`-permutation-transportable closure
   41. `LeanCH.DATG.MengerCycleFlowerAndRegularPB` — §5.28B Bellman–Ford layer-cake & König–Ore/Menger cycle-flower integral packing, ALL finite vertex-transitive `QFree(k)` exact `ν = τ^* = d` & full all-`q` `CH(q)` closure, universal `δ⁺ ≥ 2` two-cycle flower & `2`-regular integral packing, unrestricted `δ⁻ ≤ 4` & all-`n` `5`-regular `HallPred`, Universal `2|E|` High-Vertex Theorem, pointwise `δ⁺ ≥ 3` `|B_5^+| ≥ 15` & all-`n` `4`-regular `PB(5)`/`CH(6)`, 10-line irregular weighted Shannon `(2.1)` & Adaptive-`θ` Rényi-2 tournament closure
   42. `LeanCH.DATG.HostTowerShatterAndAllQRJet` — §5.28C universal all-`q` all-`k` host-tower potential telescoping law & bilateral partition floor, 12-line all-`q` all-`a` depth-`2q` step-circle obstruction `F_a(q) ⊄ G_{2q}(q)`, exact 3-way `$r$-Jet` integral cocycle ↔ `$r$-sync` interval equivalence & width-to-depth trimming, all-`q` interval-host non-singleton depth-1 DAG law, component-collapsed & one-sided closure biclique nerves, exact line-digraph one-step obstruction, and coupled double-girth Bernstein binomial lock
-  43. `LeanCH.DATG.DoublyRegStripAndPairwiseC3` — §5.28D NEW unconditional doubly `d`-regular `CH(4)` world record (`d < ((1641 + √424328)/8442)(n - 1)` clean & `d < ((3057849 + √1504609155885)/15778698)(n - 1)` sharp), Pairwise-3-Cycle Pigeonhole ⇒ Weighted-Eulerian `CH(4)` bridge & 12-line Kneser–Hall exact 2-factor bijection on all odd Abelian Cayley tournaments, 2-line TU Integral Layering equivalence, Cyclic Coboundary Collapse (`Cob-FHT`) & Universal 1-Factor Coboundary Theorem, Zero-Potential & Rank-1 Tensor multiscale composition, and Scale-Invariant Quicksort 2-Cochain
+  43. `LeanCH.DATG.DoublyRegStripAndPairwiseC3` — §5.28D unconditional doubly `d`-regular `CH(4)` world record (`d < ((1641 + √424328)/8442)(n - 1)` clean & `d < ((3057849 + √1504609155885)/15778698)(n - 1)` sharp), Pairwise-3-Cycle Pigeonhole ⇒ Weighted-Eulerian `CH(4)` bridge & 12-line Kneser–Hall exact 2-factor bijection on all odd Abelian Cayley tournaments, 2-line TU Integral Layering equivalence, Cyclic Coboundary Collapse (`Cob-FHT`) & Universal 1-Factor Coboundary Theorem, Zero-Potential & Rank-1 Tensor multiscale composition, and Scale-Invariant Quicksort 2-Cochain
+  44. `LeanCH.DATG.NonAbelianCayleyHodgeTutte`  — §5.29A 10-line non-Abelian Kemperman–Wehn unique-representation theorem & 4-line universal asymmetric product-set bound closing Gate 12 on ALL finite Cayley tournaments (Abelian & non-Abelian, zero Feit–Thompson!), exact operator unification `Δ_1^{cyc} = (1/2) D_{G_T} + A_{G_T}`, exact Hodge–Tutte / `MASTER-12` Balinski–Nemhauser–Trotter strong duality & half-integral `Conj Half-HT` bridge (upgraded Gate 13), weighted unequal-block rank-1 corner-matching tensor composition, vertex-decoupled `B_v` deficiency `⌊(n-5)/6⌋` closing ALL regular `n ≤ 9` tournaments, `c_3^w`-ratio `≤ 2` / Skew-Hadamard closure, and Bipartisan `TT_k` expansion
+  45. `LeanCH.DATG.CondensationCommutationAndDelay` — §5.29B poset-enriched lax/oplax functoriality of `R_act` (`Φ_π ≤ Ψ_π`), all-`r` exact condensation commutation `β(R_act^r(H)) = max_c β(R_act^r(H[C_c]))`, Iterated Line-Digraph Delay Theorem (`β(L^r(F)) = 1/g`, `R_act^j(L^m(F)) ≅ L^{m-j}(F)` jumping to `β(F)` at `j = m`), general triangular condensation mass-concentration `(A1.2)`, valid 3-cycle-free `T_1`-bound cut, and dual bilinear potential law `qᵀ Ψ_f ≤ xᵀ Φ_f`
+  46. `LeanCH.DATG.StrongConnThresholdAndFourRegAllQ` — §5.29C bidirectional complementarity `κ⁺ = κ⁻`, all-arc `M = M_↓ ⊔ M_∂` submodularity drop, sharp punctured-atom floor `|R_v| ≥ 2(d - b) + 2`, ALL-`d` sharp `(d - 2)`-strong-connectivity threshold (`∃ v, d ≤ κ⁻(v)`), all-`k` strongly connected `δ⁺, δ⁻ ≥ 3` integral packing / `PB(k)` / `CH(q)`, UNCONDITIONAL ALL-`n`, ALL-`q` DOUBLY `4`-REGULAR `CH(q)` (`∀ q ≥ 2`!), general-`d` narrow-window reduction & `RegularMaxTauStarHolds` bridge (new Gate 6), exact Jacobi–Resolvent determinantal characterization of `κ⁻(v)` over arbitrary fields incl. `𝔽_2`, Bilateral Half-Girth Cauchy–Schwarz even-`q` bridge, 4-line `(2 + √2) δ⁺ + 1` floor, multi-class closures (`δ⁺ ≤ 3` `QFree(6)`), and UNCONDITIONAL ALL-`n` UNRESTRICTED NON-EULERIAN `CH(4)` FOR ALL `δ⁺ ≤ 5`
+  47. `LeanCH.DATG.PerronMetricSnellAndShannonSub` — §5.29D Perron-tilted positive-definite quasi-metric `d̃_β` & universal girth ceiling `ρ(K(β)) ≤ (n+1)/2 + ((n-1)/2) e^{-(q+1)β}`, 5 unconditional all-`q` all-`β` Gibbs–Perron closures (ALL vertex-transitive `QFree(q)`, circular DAG-grading / continuum `Greedy-Cap-TT`, `k = 1` cyclic-block `W_d^{(L)}`, diameter-`q` shortcut-free, lexicographic lifting), 4-line `QFree(3)` `PB(2) ⇒ LiteralCH3` bridge, all-`k` exact Snell-envelope Rényi-`α` stopping duality & subtree-BFS equivalence, exact 6-term Wald–Shannon stopped Markov balance & TT-confusion annihilation, 6-line zero-calculus `(2 + log 2) δ_w⁺` acyclic-`I_D` `QFree(3)` bound, 5-line heterogeneous substitution closure of Uniform-Time Shannon `(2.1)` & all-`k` `PB(k)`, and `PrimeNonTTFreeQFree3PB2Holds ⇒ LiteralCH3` bridge (new Gate 7)
 
   ==============================================================================
   CURATED GATE RETIREMENT LEDGER (100% PRESERVED IN LIBRARY MODULES!)
   ==============================================================================
-  To keep `Capstone.lean` razor-sharp and non-redundant, the following 7 former
-  `done` gates were retired from §6B (every underlying reduction theorem remains
-  100% proved and intact in its library module):
+  To keep `Capstone.lean` razor-sharp, non-redundant, and 100% free of refuted
+  conjectures, the following 8 former `done` gates were retired from §6B (every
+  underlying reduction theorem and proved positive subclass remains 100% proved
+  and intact in its library module):
     1. `LiteralAllQCH_via_PiSinkhornMajorization` (`SinkhornMetricScalingAndRHP.lean`)
-       — REFUTED for all `q ≥ 4` by ladder blowups; replaced by canonical Gibbs–Perron
-       `LiteralAllQCH_via_GibbsPerronSinkhorn` (Gate 2).
-    2. `LiteralCH3_via_SharpCubicWall` (`HodgeAndFredholm.lean`)
+       — REFUTED for all `q ≥ 4` by ladder blowups (and for `q = 2, 3` at `β > 0`
+       by Nyquist–Fourier sawtooth blowups `S_q`).
+    2. `LiteralAllQCH_via_GibbsPerronSinkhorn` (`SinkhornPFAndAllGroupCayley.lean`)
+       — REFUTED in unrestricted non-regular form for all `q ≥ 2` by Nyquist–Fourier
+       sawtooth blowups `S_q = C_{2q+1}^{1,2}[C_{s_r}^{1..a_r}]` (`D67`), while ALL
+       proved positive subclasses (ALL finite vertex-transitive, Abelian & non-Abelian
+       Cayley, `δ⁺ ≥ 2`, circular DAG-graded, `k = 1` cyclic-block `W_d^{(L)}`,
+       diameter-`q` shortcut-free, and lexicographic lifts) remain 100% intact in
+       Modules 40 & 47! Replaced in Frontier I by `RegularAllQCH_via_MaxTauStar`
+       (Gate 6, surviving `G_54, G_78, G_120` 100%).
+    3. `LiteralCH3_via_SharpCubicWall` (`HodgeAndFredholm.lean`)
        — Frozen cubic-only frontier; superseded by Frontiers I–II.
-    3. `LiteralAllQCH_via_PositiveWordBound` (`MinimalDetSignAndWordBound.lean`)
+    4. `LiteralAllQCH_via_PositiveWordBound` (`MinimalDetSignAndWordBound.lean`)
        — Strictly subsumed by compressed `O(q(1 + log* N))` depth
        `LiteralAllQCH_via_CompressedRestrictedWordBound` (Gate 1).
-    4. `LiteralCH3_and_CH4_via_SignedBisectionCut` (`ClosureReductions.lean`)
-       — Strictly subsumed by `LiteralCH3_and_CH4_via_ParabolicEnvelope` (Gate 7).
-    5. `WeightedEulerianCH4_via_UnweightedEQC2` (`HalfRadius.lean`),
+    5. `LiteralCH3_and_CH4_via_SignedBisectionCut` (`ClosureReductions.lean`)
+       — Strictly subsumed by `LiteralCH3_and_CH4_via_ParabolicEnvelope` (Gate 8).
+    6. `WeightedEulerianCH4_via_UnweightedEQC2` (`HalfRadius.lean`),
        `WeightedEulerianCH4_via_SylvesterJacobian` (`ClosureReductions.lean`), and
        `WeightedEulerianCH4_and_CH3_QFree4_via_Ehalf` (`MEQC2AndLinialShoshani.lean`)
-       — Consolidated into Frontier III's 4 orthogonal gates (Gates 11–14).
+       — Consolidated into Frontier III's 4 orthogonal gates (Gates 12–15, with
+       Gate 13 upgraded from raw `PairwiseC3Pigeonhole` to 3-level half-integral
+       Hodge–Tutte `HalfIntegralHodgeTutteHolds`, implying both `PairwiseC3Pigeonhole`
+       and `WeightedEulerianCH4`).
 
   See `LeanCH/DATG/CATALOG.md` for the full module index, import DAG, and theorem map.
-  Running `lean` on this file intentionally fails EXACTLY at the fourteen `done` open-goal
+  Running `lean` on this file intentionally fails EXACTLY at the fifteen `done` open-goal
   lines in §6B (0 warnings, 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `maxHeartbeats` bumps).
 -/
 import LeanCH.DATG.Core
@@ -124,6 +140,10 @@ import LeanCH.DATG.SinkhornPFAndAllGroupCayley
 import LeanCH.DATG.MengerCycleFlowerAndRegularPB
 import LeanCH.DATG.HostTowerShatterAndAllQRJet
 import LeanCH.DATG.DoublyRegStripAndPairwiseC3
+import LeanCH.DATG.NonAbelianCayleyHodgeTutte
+import LeanCH.DATG.CondensationCommutationAndDelay
+import LeanCH.DATG.StrongConnThresholdAndFourRegAllQ
+import LeanCH.DATG.PerronMetricSnellAndShannonSub
 
 open scoped BigOperators
 open Finset
@@ -137,17 +157,24 @@ namespace DATG.Capstone
 
 /-- **Master Unconditional All-`q` DATG Showcase (100% PROVED):**
     Bundles the strongest unconditional all-`n` / all-`q` theorems proved across the
-    43-module DATG library:
+    47-module DATG library:
     1. **All finite vertex-transitive `QFree(k)` digraphs:** exact integral `k`-path
-       packing `ν = τ^* = d`, unweighted `PB(k)` (`∀ k ≥ 1`), and full all-`q` `CH(q)` (`∀ q ≥ 2`).
-    2. **All finite Cayley digraphs (Abelian AND non-Abelian):** full all-`q`, all-`β ≥ 0`
-       Sinkhorn & Gibbs–Perron free-energy majorization.
-    3. **All strongly connected `δ⁺ ≥ 2` `QFree(q)` digraphs:** full all-`q`, all-`β ≥ 0`
-       Gibbs–Perron free-energy majorization.
-    4. **All doubly `3`-regular `QFree(k)` digraphs:** unweighted `PB(k)` for all `k ≥ 2`.
-    5. **All doubly `4`-regular `QFree(2..5)` digraphs:** `HallPred`, `PB(3..5)`, and `CH(4..6)`. -/
+       packing `ν = τ^* = d`, unweighted `PB(k)` (`∀ k ≥ 1`), full all-`q` `CH(q)` (`∀ q ≥ 2`),
+       AND full all-`q`, all-`β ≥ 0` uniform Sinkhorn & Gibbs–Perron closure (extending Cayley!).
+    2. **All finite Cayley groups (Abelian & non-Abelian) and all `δ⁺ ≥ 2` `QFree(q)` digraphs:**
+       full all-`q`, all-`β ≥ 0` Gibbs–Perron free-energy majorization.
+    3. **NEW Sharp `(d - 2)`-Strong-Connectivity Threshold & All-`k` Strongly Connected
+       `δ⁺, δ⁻ ≥ 3` Closure:** `κ_strong ≥ d - 2 ⇒ ∃ v, κ⁻(v) ≥ d` (all `d ≥ 2`), exact
+       integral `3`-path packing, `PB(k)`, and all-`q` `CH(q)` for all strongly connected
+       `δ⁺, δ⁻ ≥ 3` digraphs, plus doubly `3`-regular all-`k` unweighted `PB(k)`.
+    4. **NEW CROWN JEWEL — UNCONDITIONAL ALL-`n`, ALL-`q` DOUBLY `4`-REGULAR `CH(q)` (`∀ q ≥ 2`!):**
+       `4 * q + 1 ≤ n` for EVERY finite nonempty doubly `4`-regular `QFree(q)` digraph
+       (shattering the `q ≤ 6` ceiling to `∞`!), plus `4`-regular `QFree(2..5)` `HallPred`/`PB(3..5)`.
+    5. **NEW All-`r` Exact Condensation Commutation & Unrestricted `δ⁺ ≥ 3` `QFree(6)` (`19 ≤ n`):**
+       `β(R_act^r(H)) = max_c β(R_act^r(H[C_c]))` for every `r ≥ 1` and topological SCC map,
+       plus unrestricted non-Eulerian `δ⁺ ≥ 3` `QFree(6)` closure (`19 ≤ n`). -/
 theorem DATG_MasterUnconditional_AllQ :
-    -- (1) All finite vertex-transitive `QFree(k)` integral packing, `PB(k)`, & all-`q` `CH(q)`
+    -- (1) All finite vertex-transitive `QFree(k)`: integral packing, `PB(k)`, all-`q` `CH(q)`, & all-`β` Gibbs–Perron
     ((∀ {n d k : ℕ}, 1 ≤ k → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe k →
       (∀ u v : Fin n, ∃ σ : Equiv.Perm (Fin n),
         (∀ a b : Fin n, D.adj (σ a) (σ b) = D.adj a b) ∧ σ u = v) →
@@ -164,9 +191,18 @@ theorem DATG_MasterUnconditional_AllQ :
       (∀ u v : Fin n, ∃ σ : Equiv.Perm (Fin n),
         (∀ a b : Fin n, D.adj (σ a) (σ b) = D.adj a b) ∧ σ u = v) →
       (∀ v : Fin n, (D.outNbrs v).card = d ∧ (D.inNbrs v).card = d) →
-      q * d + 1 ≤ n)) ∧
-    -- (2) All finite Cayley groups (Abelian & non-Abelian) all-`q` all-`β` Sinkhorn & Gibbs–Perron
-    (∀ {G : Type} [Group G] [Fintype G] [DecidableEq G] {q : ℕ}, 2 ≤ q →
+      q * d + 1 ≤ n) ∧
+     (∀ {n d q : ℕ}, 0 < n → 1 ≤ q → ∀ (D : OrientedDigraph n) (hsc : IsStronglyConnected D),
+      ¬D.hasDirectedCycleLe q →
+      (∀ u v : Fin n, ∃ σ : Equiv.Perm (Fin n),
+        (∀ a b : Fin n, D.adj (σ a) (σ b) = D.adj a b) ∧ σ u = v) →
+      (∀ v : Fin n, (D.outNbrs v).card = d ∧ (D.inNbrs v).card = d) →
+      ∀ {β : ℝ}, 0 ≤ β →
+        let unif : Fin n → ℝ := fun _ => 1 / (n : ℝ)
+        sinkhornBenchmark q (d : ℝ) β ≤ sinkhornFreeEnergy D hsc unif β ∧
+        sinkhornBenchmark q (d : ℝ) β ≤ gibbsPerronFreeEnergy D hsc β)) ∧
+    -- (2) All finite Cayley groups (Abelian & non-Abelian) and all `δ⁺ ≥ 2` `QFree(q)` all-`β` Gibbs–Perron
+    ((∀ {G : Type} [Group G] [Fintype G] [DecidableEq G] {q : ℕ}, 2 ≤ q →
       ∀ (S : Finset G), (∀ k : ℕ, 1 ≤ k → k ≤ q → (1 : G) ∉ iterProdSet S k) →
       ∀ (h1 : (1 : G) ∉ S) (hanti : ∀ s ∈ S, s⁻¹ ∉ S)
         (hsc : IsStronglyConnected (cayleyDigraph S h1 hanti)) {β : ℝ}, 0 ≤ β →
@@ -174,79 +210,136 @@ theorem DATG_MasterUnconditional_AllQ :
         let unif : Fin (Fintype.card G) → ℝ := fun _ => 1 / (Fintype.card G : ℝ)
         sinkhornBenchmark q (S.card : ℝ) β ≤ sinkhornFreeEnergy D hsc unif β ∧
         sinkhornBenchmark q (S.card : ℝ) β ≤ gibbsPerronFreeEnergy D hsc β) ∧
-    -- (3) All strongly connected `δ⁺ ≥ 2` `QFree(q)` all-`q` all-`β` Gibbs–Perron closure
-    (∀ {n q : ℕ}, 0 < n → 1 ≤ q → ∀ (D : OrientedDigraph n) (hsc : IsStronglyConnected D),
+     (∀ {n q : ℕ}, 0 < n → 1 ≤ q → ∀ (D : OrientedDigraph n) (hsc : IsStronglyConnected D),
       ¬D.hasDirectedCycleLe q → (∀ v : Fin n, 2 ≤ D.outDeg v) →
-      ∀ {β : ℝ}, 0 ≤ β → sinkhornBenchmark q 2 β ≤ gibbsPerronFreeEnergy D hsc β) ∧
-    -- (4) All doubly `3`-regular `QFree(k)` unweighted `PB(k)` (`∀ k ≥ 2`)
-    (∀ {n k : ℕ}, 0 < n → 2 ≤ k → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe k →
-      D.DoublyRegular 3 → ∃ v : Fin n, k * (D.outNbrs v).card ≤ (D.kInBall k v).card) ∧
-    -- (5) All doubly `4`-regular `QFree(2..5)` closures (`HallPred`, `PB(3..5)`, `CH(4..6)`)
-    ((∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 2 →
+      ∀ {β : ℝ}, 0 ≤ β → sinkhornBenchmark q 2 β ≤ gibbsPerronFreeEnergy D hsc β)) ∧
+    -- (3) Sharp `(d - 2)`-strong-connectivity threshold, all-`k` SC `δ⁺, δ⁻ ≥ 3` integral packing, & `3`-regular `PB(k)`
+    ((∀ {n d : ℕ}, 0 < n → 2 ≤ d → ∀ (D : OrientedDigraph n), IsStronglyConnectedK D (d - 2) →
+      (∀ v : Fin n, d ≤ (D.outNbrs v).card) → (∀ v : Fin n, d ≤ (D.inNbrs v).card) →
+      ∃ v : Fin n, d ≤ revHamidouneConn D v) ∧
+     (∀ {n k : ℕ}, 0 < n → 1 ≤ k → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe k →
+      IsStronglyConnectedK D 1 →
+      (∀ v : Fin n, 3 ≤ (D.outNbrs v).card) → (∀ v : Fin n, 3 ≤ (D.inNbrs v).card) →
+      (∃ v : Fin n, 3 ≤ revHamidouneConn D v ∧
+        (∃ P : Finset (Finset (Fin n)), P ⊆ backWalkVertexSets D k v ∧
+          (∀ E₁ ∈ P, ∀ E₂ ∈ P, E₁ ≠ E₂ → Disjoint E₁ E₂) ∧ 3 ≤ P.card) ∧
+        (∀ w : Fin n → ℝ, IsFracTransversal (backWalkVertexSets D k v) w →
+          (3 : ℝ) ≤ ∑ u ∈ D.kInBall k v, w u) ∧
+        3 * k ≤ (D.kInBall k v).card) ∧
+      (2 ≤ k → 3 * k + 1 ≤ n)) ∧
+     (∀ {n k : ℕ}, 0 < n → 2 ≤ k → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe k →
+      D.DoublyRegular 3 → ∃ v : Fin n, k * (D.outNbrs v).card ≤ (D.kInBall k v).card)) ∧
+    -- (4) UNCONDITIONAL ALL-`n`, ALL-`q` DOUBLY `4`-REGULAR `CH(q)` (`∀ q ≥ 2`!) & `QFree(2..5)` `HallPred`/`PB(3..5)`
+    ((∀ {n q : ℕ}, 0 < n → 2 ≤ q → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe q →
+      D.DoublyRegular 4 → 4 * q + 1 ≤ n) ∧
+     (∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 2 →
       D.DoublyRegular 4 → ∃ v : Fin n, HallPredAt D v ∧ 8 ≤ (D.kInBall 2 v).card) ∧
      (∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 3 → D.DoublyRegular 4 →
       (∃ u : Fin n, 12 ≤ (D.kOutBall 3 u).card) ∧ (∃ v : Fin n, 12 ≤ (D.kInBall 3 v).card)) ∧
      (∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 4 → D.DoublyRegular 4 →
-      17 ≤ n) ∧
-     (∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 4 → D.DoublyRegular 4 →
       (∃ u : Fin n, 16 ≤ (D.kOutBall 4 u).card) ∧ (∃ v : Fin n, 16 ≤ (D.kInBall 4 v).card)) ∧
      (∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 5 → D.DoublyRegular 4 →
-      21 ≤ n) ∧
-     (∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 5 → D.DoublyRegular 4 →
-      (∃ u : Fin n, 20 ≤ (D.kOutBall 5 u).card) ∧ (∃ v : Fin n, 20 ≤ (D.kInBall 5 v).card)) ∧
-     (∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 6 → D.DoublyRegular 4 →
-      25 ≤ n)) :=
+      (∃ u : Fin n, 20 ≤ (D.kOutBall 5 u).card) ∧ (∃ v : Fin n, 20 ≤ (D.kInBall 5 v).card))) ∧
+    -- (5) All-`r` Exact Condensation Commutation & Unrestricted non-Eulerian `δ⁺ ≥ 3` `QFree(6)` (`19 ≤ n`)
+    ((∀ {n m : ℕ} (hm : 0 < m) (H : OrientedDigraph n) (f : Fin n → Fin m), IsTopoSCCMap H f →
+      ∀ r : ℕ, 1 ≤ r →
+        digraphBeta (activeHostIter r ⟨n, H⟩).2 =
+          (Finset.univ : Finset (Fin m)).sup' ⟨⟨0, hm⟩, Finset.mem_univ _⟩
+            (fun c => digraphBeta (activeHostIter r ⟨(Finset.univ.filter fun u => f u = c).card,
+              inducedSub H (Finset.univ.filter fun u => f u = c)⟩).2)) ∧
+     (∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 6 →
+      (∀ v : Fin n, 3 ≤ (D.outNbrs v).card) → 19 ≤ n)) :=
   ⟨⟨fun hk D hfree hvt hdeg v => vertexTransitive_qfree_allK_integral_packing_and_pbK hk D hfree hvt hdeg v,
-    fun hn hq D hfree hvt hdeg => vertexTransitive_qfree_allQ_CH hn hq D hfree hvt hdeg⟩,
-   fun hq S hfree h1 hanti hsc => fun hβ => sinkhorn_nonabelian_cayley_all_beta hq S hfree h1 hanti hsc hβ,
-   fun hn hq D hsc hfree hdeg => fun hβ => deltaOutGe2_allQ_gibbsPerron_closure hn hq D hsc hfree hdeg hβ,
-   fun hn hk D hfree hreg => threeRegular_qfreeK_unweighted_pbK hn hk D hfree hreg,
-   ⟨fun hn D hfree hreg => fourRegular_qfree2_hallPred hn D hfree hreg,
+    fun hn hq D hfree hvt hdeg => vertexTransitive_qfree_allQ_CH hn hq D hfree hvt hdeg,
+    fun hn hq D hsc hfree hvt hdeg => fun hβ => vertexTransitive_allQ_gibbsPerron_closure hn hq D hsc hfree hvt hdeg hβ⟩,
+   ⟨fun hq S hfree h1 hanti hsc => fun hβ => sinkhorn_nonabelian_cayley_all_beta hq S hfree h1 hanti hsc hβ,
+    fun hn hq D hsc hfree hdeg => fun hβ => deltaOutGe2_allQ_gibbsPerron_closure hn hq D hsc hfree hdeg hβ⟩,
+   ⟨fun hn hd D hsc hO hI => strongConn_ge_d_sub_two_exists_revHamidouneConn_ge_d hn hd D hsc hO hI,
+    fun hn hk D hfree hsc hO hI => stronglyConnected_minDeg3_allK_integral_packing_pbK_and_chQ hn hk D hfree hsc hO hI,
+    fun hn hk D hfree hreg => threeRegular_qfreeK_unweighted_pbK hn hk D hfree hreg⟩,
+   ⟨fun hn hq D hfree hreg => fourRegular_allQ_CH_unconditional hn hq D hfree hreg,
+    fun hn D hfree hreg => fourRegular_qfree2_hallPred hn D hfree hreg,
     fourRegular_qfree3_unweighted_pb3_and_ch4.1,
-    fourRegular_qfree3_unweighted_pb3_and_ch4.2,
     fourRegular_qfree4_unweighted_pb4_and_ch5.1,
-    fourRegular_qfree4_unweighted_pb4_and_ch5.2,
-    fourRegular_qfree5_pb5_and_ch6.1,
-    fourRegular_qfree5_pb5_and_ch6.2⟩⟩
+    fourRegular_qfree5_pb5_and_ch6.1⟩,
+   ⟨fun hm H f hf r hr => activeHost_allR_condensation_commutation hm H f hf r hr,
+    bhg_unconditional_multi_class_closures.2.2.1⟩⟩
 
 /-- **Master Unconditional `CH(3)` & `CH(4)` Showcase (100% PROVED):**
     Bundles the strongest unconditional `CH(3)` and `CH(4)` records proved across the
-    43-module DATG library:
-    1. **Unrestricted non-Eulerian TT-free `CH(3)` & `CH(4)`** (5-line entropic proof).
-    2. **All-`n` `5`-regular `QFree(2)` `HallPred`** (`∃ v, HallPredAt D v ∧ 10 ≤ |B_2^-(v)|`).
-    3. **NEW Doubly `d`-regular `CH(4)` world record:**
+    47-module DATG library:
+    1. **NEW CROWN JEWEL — UNCONDITIONAL ALL-`n` UNRESTRICTED NON-EULERIAN `CH(4)` FOR ALL `δ⁺ ≤ 5`**
+       (`4 * d + 1 ≤ n`, arbitrarily irregular, non-Eulerian!) + unrestricted non-Eulerian TT-free `CH(3)` & `CH(4)`.
+    2. **NEW ALL Finite Cayley Tournaments (Abelian & Non-Abelian, ZERO Feit–Thompson!)
+       Gate 12 / Goal 15 Exact 2-Factor Closure** & **ALL Regular `n ≤ 9` Tournaments Integral `D_T` 1-Factor Closure**.
+    3. **NEW Beyond-`TT-Free` Acyclic-`I_D` `(2 + log 2) δ_w⁺` Weighted `QFree(3)` Bound**
+       & **Heterogeneous Substitution Closure of Uniform-Time Shannon `(2.1)` & All-`k` `PB(k)`**.
+    4. **All-`n` `5`-regular `QFree(2)` `HallPred`** & **unconditional `6`-regular `CH(4)` (`n ≥ 25`)**.
+    5. **Doubly `d`-regular `CH(4)` world record:**
        `d < ((3057849 + √1504609155885) / 15778698)(n - 1) ≈ 0.271535 (n - 1)` (and clean
-       `d < ((1641 + √424328) / 8442)(n - 1) ≈ 0.271548 (n - 1)`).
-    4. **All-`n` Weighted-Eulerian `CH(4)` `< 28 / 25` world record:**
-       `4 wᵀ A w ≤ (2(3888 + √2864451) / 9975)(1 - ‖w‖₂²)`.
-    5. **Unconditional `6`-regular `CH(4)`** (`n ≥ 25`).
+       `d < ((1641 + √424328) / 8442)(n - 1) ≈ 0.271548 (n - 1)`), plus **Weighted-Eulerian `CH(4)` `< 28 / 25`**.
     6. **`CH(3)` Master Frontier (`a ≥ (9 - √33) / 8 ≈ 0.342702`)** & minimal weighted
        equalizer gap ceiling **`δ < 0.0023880349`**. -/
 theorem DATG_MasterUnconditional_CH3_and_CH4 :
-    -- (1) Unrestricted non-Eulerian TT-free `CH(3)` & `CH(4)`
-    ((∀ {n d : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 3 →
+    -- (1) Unrestricted non-Eulerian `CH(4)` for ALL `δ⁺ ≤ 5`, plus unrestricted TT-free `CH(3)` & `CH(4)`
+    ((∀ {n d : ℕ}, 0 < n → d ≤ 5 → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 4 →
+      (∀ v : Fin n, d ≤ (D.outNbrs v).card) → 4 * d + 1 ≤ n) ∧
+     (∀ {n d : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 3 →
       IsTTFree D → (∀ v : Fin n, d ≤ D.outDeg v) → 3 * d + 1 ≤ n) ∧
      (∀ {n d : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 4 →
       IsTTFree D → (∀ v : Fin n, d ≤ D.outDeg v) → 4 * d + 1 ≤ n)) ∧
-    -- (2) All-`n` `5`-regular `QFree(2)` `HallPred`
-    (∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), D.DoublyRegular 5 →
+    -- (2) ALL finite Cayley tournaments (Abelian & non-Abelian) & ALL regular `n ≤ 9` Gate 12 / Goal 15 closures
+    ((∀ {G : Type} [Group G] [Fintype G] [DecidableEq G] (S : Finset G), IsMulTournamentConnSet S →
+      (∃ π : Equiv.Perm { s : G // s ∈ S }, ∀ s : { s : G // s ∈ S }, (s.1 * (π s).1)⁻¹ ∈ S) ∧
+      (∀ A : G → G → ℝ,
+        (∀ x y z : G, x⁻¹ * y ∈ S → y⁻¹ * z ∈ S → z⁻¹ * x ∈ S → A x y + A y z ≤ 1) →
+        ∑ x : G, ∑ s ∈ S, A x (x * s) ≤ ((Fintype.card G * (Fintype.card G - 1) : ℕ) : ℝ) / 4)) ∧
+     (∀ {n r : ℕ} (T : OrientedDigraph n), IsTournament T → T.DoublyRegular r → n = 2 * r + 1 → n ≤ 9 →
+      (∀ v : Fin n, ∃ π : { x : Fin n // x ∈ T.inNbrs v } ≃ { y : Fin n // y ∈ T.outNbrs v },
+        ∀ x, T.adj (π x).1 x.1 = true) ∧
+      (∀ A : Fin n → Fin n → ℝ,
+        (∀ u v w, T.adj u v = true → T.adj v w = true → T.adj w u = true → A u v + A v w ≤ 1) →
+        ∑ u : Fin n, ∑ v : Fin n, (if T.adj u v = true then A u v else 0) ≤
+          ((n * (n - 1) : ℕ) : ℝ) / 4))) ∧
+    -- (3) Beyond-`TT-Free` acyclic-`I_D` `(2 + log 2) δ_w⁺` weighted `QFree(3)` bound & heterogeneous substitution closure
+    ((∀ {n : ℕ} (D : OrientedDigraph n) (w : Fin n → ℝ), (∀ u, 0 < w u) →
+      ∀ {d : ℝ}, 0 < d → (∀ u, d ≤ wOutDeg D w u) →
+      ∀ (π : Fin n → ℝ), (∀ u, 0 < π u) →
+      (∀ v, ∑ x : Fin n, π x * (if D.adj x v = true then w v / wOutDeg D w x else 0) = π v) →
+      ∀ (vstar : Fin n),
+      (∀ u, π u / (w u * wOutDeg D w u) ≤ π vstar / (w vstar * wOutDeg D w vstar)) →
+      (∀ (t : ℕ), 1 ≤ t → ∀ p : Fin (t + 1) → Fin n,
+        (∀ i, p i ∈ D.inNbrs vstar) → p (Fin.last t) = p 0 →
+        ¬∀ i : Fin t, D.adj (p i.castSucc) (p i.succ) = true) →
+      ¬D.hasDirectedCycleLe 3 →
+      w vstar + (2 + Real.log 2) * d + 2 * (wOutDeg D w vstar - d) ≤ ∑ u : Fin n, w u) ∧
+     (∀ {n m k : ℕ}, 1 ≤ k → ∀ (D : OrientedDigraph n) (H : OrientedDigraph m) (proj : Fin n → Fin m),
+      IsHeteroSubstitution D H proj → ¬H.hasDirectedCycleLe k →
+      ∀ (w : Fin n → ℝ), (∀ u, 0 < w u) →
+      let fiber (a : Fin m) : Finset (Fin n) := Finset.univ.filter fun u => proj u = a
+      let W (a : Fin m) : ℝ := ∑ u ∈ fiber a, w u
+      let wF (a : Fin m) : Fin (fiber a).card → ℝ := fun i => w ((fiber a).equivFin.symm i).1
+      ((HasWeightedShannon21 H k W ∧ ∀ a : Fin m, HasWeightedShannon21 (fiberDigraph D proj a) k (wF a)) →
+        HasWeightedShannon21 D k w) ∧
+      ((HasWeightedPBK H k W ∧ ∀ a : Fin m, HasWeightedPBK (fiberDigraph D proj a) k (wF a)) →
+        HasWeightedPBK D k w))) ∧
+    -- (4) All-`n` `5`-regular `QFree(2)` `HallPred` & unconditional `6`-regular `CH(4)` (`n ≥ 25`)
+    ((∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), D.DoublyRegular 5 →
       ∃ v : Fin n, HallPredAt D v ∧ 10 ≤ (D.kInBall 2 v).card) ∧
-    -- (3) NEW Doubly `d`-regular `CH(4)` world record (sharp & clean closed forms)
+     (∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 4 →
+      D.DoublyRegular 6 → 25 ≤ n)) ∧
+    -- (5) Doubly `d`-regular `CH(4)` world record (sharp & clean) & Weighted-Eulerian `CH(4)` `< 28 / 25`
     ((∀ {n d : ℕ}, 2 ≤ n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 4 →
       D.DoublyRegular d →
         (d : ℝ) < ((3057849 + Real.sqrt 1504609155885) / 15778698) * ((n : ℝ) - 1)) ∧
      (∀ {n d : ℕ}, 2 ≤ n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 4 →
       D.DoublyRegular d →
-        (d : ℝ) < ((1641 + Real.sqrt 424328) / 8442) * ((n : ℝ) - 1))) ∧
-    -- (4) All-`n` Weighted-Eulerian `CH(4)` `< 28 / 25` bound
-    (∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 4 →
+        (d : ℝ) < ((1641 + Real.sqrt 424328) / 8442) * ((n : ℝ) - 1)) ∧
+     (∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 4 →
       ∀ (w : Fin n → ℝ), (∀ i : Fin n, 0 ≤ w i) → (∑ i : Fin n, w i = 1) →
       (∀ i : Fin n, ∑ j ∈ D.outNbrs i, w j = ∑ j ∈ D.inNbrs i, w j) →
       4 * (∑ i : Fin n, ∑ j : Fin n, w i * D.adjMat i j * w j) ≤
-        (2 * (3888 + Real.sqrt 2864451) / 9975) * (1 - ∑ i : Fin n, (w i) ^ 2)) ∧
-    -- (5) Unconditional `6`-regular `CH(4)` (`n ≥ 25`)
-    (∀ {n : ℕ}, 0 < n → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe 4 →
-      D.DoublyRegular 6 → 25 ≤ n) ∧
+        (2 * (3888 + Real.sqrt 2864451) / 9975) * (1 - ∑ i : Fin n, (w i) ^ 2))) ∧
     -- (6) `CH(3)` Master Frontier (`a ≥ (9 - √33) / 8`) & minimal equalizer `δ < 0.0023880349`
     ((∀ (n : ℕ) (C : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) (a : ℝ),
       SoftKernel C x → HasMinScore C x a → (9 - Real.sqrt 33) / 8 ≤ a → SharpCubicHolds C x a) ∧
@@ -257,31 +350,38 @@ theorem DATG_MasterUnconditional_CH3_and_CH4 :
       (∑ i : Fin n, q i) = (∑ i : Fin n, x i) →
       let δ : ℝ := 1 / (∑ i : Fin n, q i) - 1
       δ < 23880349 / 1000000000 ∧ (1000000000 : ℝ) / 1023880349 < ∑ i : Fin n, q i)) :=
-  ⟨⟨fun hn D hfree htt hdeg => ttFree_unrestricted_ch3_entropic hn D hfree htt hdeg,
+  ⟨⟨fun hn hd5 D hfree hminOut => unrestricted_nonEulerian_CH4_delta_le_5 hn hd5 D hfree hminOut,
+    fun hn D hfree htt hdeg => ttFree_unrestricted_ch3_entropic hn D hfree htt hdeg,
     fun hn D hfree htt hdeg => ttFree_unrestricted_ch4_entropic hn D hfree htt hdeg⟩,
-   fun hn D hreg => fiveRegular_qfree2_hallPred hn D hreg,
+   ⟨fun S hT => let h := nonabelian_cayley_tournament_twoFactor_and_gate12_closure S hT; ⟨h.2.1, h.2.2⟩,
+    fun T hT hreg hn hn9 => regular_tournament_le9_oneFactor_and_gate12_closure T hT hreg hn hn9⟩,
+   ⟨fun D w hw => fun hd hdeg π hπ hstat vstar hvmax hacyc hfree =>
+      (acyclic_inNbrs_qfree3_two_add_log2_bound D w hw hd hdeg π hπ hstat vstar hvmax hacyc).2 hfree,
+    fun hk D H proj hsub hHfree w hw => heterogeneous_substitution_shannon21_and_pbK_closure hk D H proj hsub hHfree w hw⟩,
+   ⟨fun hn D hreg => fiveRegular_qfree2_hallPred hn D hreg,
+    fun hn D hfree hreg => six_regular_CH4_unconditional hn D hfree hreg⟩,
    ⟨fun hn D hfree hreg => doublyRegular_qfree4_strip_world_record_sharp hn D hfree hreg,
-    fun hn D hfree hreg => doublyRegular_qfree4_strip_world_record_clean hn D hfree hreg⟩,
-   fun hn D hfree w hw_nn hw_sum heul =>
-     weightedEulerian_qfree4_twentyEight_twentyFifths_bound hn D hfree w hw_nn hw_sum heul,
-   fun hn D hfree hreg => six_regular_CH4_unconditional hn D hfree hreg,
+    fun hn D hfree hreg => doublyRegular_qfree4_strip_world_record_clean hn D hfree hreg,
+    fun hn D hfree w hw_nn hw_sum heul =>
+      weightedEulerian_qfree4_twentyEight_twentyFifths_bound hn D hfree w hw_nn hw_sum heul⟩,
    ⟨DATG_CH3_MasterFrontier.1,
     fun hMin hq_eq hx_eq hqx_sum =>
       minimal_weighted_CE_delta_lt_0023880349 hMin hq_eq hx_eq hqx_sum⟩⟩
 
 /-! ==========================================================================
-    §6B. Curated Non-Redundant Live CH Closure Gates (EXACTLY 14 `done` lines!)
+    §6B. Curated Non-Redundant Live CH Closure Gates (EXACTLY 15 `done` lines!)
 
     Everything in §§1–5 and §6A above is 100% proved with ZERO `sorry`, ZERO
     warnings, and axioms strictly within `[propext, Classical.choice, Quot.sound]`.
     Running `lean` on `LeanCH/DATG/Capstone.lean` intentionally fails EXACTLY at
-    the fourteen `done` lines below, grouped into three orthogonal frontiers:
-      • Frontier I   (Gates  1– 6): Unrestricted All-`q` `LiteralAllQCH q` (`q ≥ 3`)
-      • Frontier II  (Gates  7–10): Unrestricted `LiteralCH3` & `LiteralAllQCH 4`
-      • Frontier III (Gates 11–14): All-`n` Weighted-Eulerian & Regular `CH(4)`
+    the fifteen 100%-unrefuted `done` lines below, grouped into three orthogonal
+    frontiers:
+      • Frontier I   (Gates  1– 6): Unrestricted All-`q` `LiteralAllQCH q` & All-Degree Regular `CH(q)`
+      • Frontier II  (Gates  7–11): Unrestricted `LiteralCH3` & `LiteralAllQCH 4`
+      • Frontier III (Gates 12–15): All-`n` Weighted-Eulerian & Regular `CH(4)`
     ========================================================================== -/
 
-/-! ### Frontier I — Unrestricted All-`q` `LiteralAllQCH q` (`q ≥ 3`) [6 Gates] -/
+/-! ### Frontier I — Unrestricted All-`q` `LiteralAllQCH q` & All-Degree Regular `CH(q)` [6 Gates] -/
 
 /-- **LIVE GATE 1 (Unrestricted All-`q` `LiteralAllQCH q` via Compressed-Depth Restricted Word Bound — §5.26C):**
     Fails at `done` with an explicit finite strongly connected induced antichain `A` of size
@@ -295,30 +395,18 @@ theorem LiteralAllQCH_via_CompressedRestrictedWordBound {q : ℕ} (hq : 3 ≤ q)
   intro N hN k B t m S hPred
   done
 
-/-- **LIVE GATE 2 (Unrestricted All-`q` `LiteralAllQCH q` via Canonical Gibbs–Perron Free Energy `Conj B6-PF` — §5.28A):**
-    Replaces the refuted `q ≥ 4` stationary `π`-Sinkhorn gate with the canonical Gibbs–Perron
-    Collatz–Wielandt free energy `Φ_max(D; β) = log ρ(e^{-β d_D})`. Fails at `done` with a
-    nonempty strongly connected `QFree(q)` oriented digraph `D` of minimum out-degree `≥ d`
-    (`d ≥ 1`) and `β ≥ 0`, targeting `sinkhornBenchmark q d β ≤ gibbsPerronFreeEnergy D hsc β`.
-    Already unconditionally proved for ALL finite Cayley groups (Abelian & non-Abelian) and
-    ALL `δ⁺ ≥ 2` `QFree(q)` digraphs in `SinkhornPFAndAllGroupCayley.lean`! -/
-theorem LiteralAllQCH_via_GibbsPerronSinkhorn {q : ℕ} (hq : 3 ≤ q) : LiteralAllQCH q := by
-  refine gibbsPerron_majorization_implies_literalAllQCH (by omega) ?_
-  intro m d hm hd D hsc hfree hdeg β hβ
-  done
-
-/-- **LIVE GATE 3 (Unrestricted `LiteralAllQCH k ∧ LiteralAllQCH (k + 1)` via Unweighted `PB(k)` — §5.17):**
+/-- **LIVE GATE 2 (Unrestricted `LiteralAllQCH k ∧ LiteralAllQCH (k + 1)` via Unweighted `PB(k)` — §5.17):**
     Fails at `done` with an unweighted `QFree(k)` oriented digraph `E` (`k ≥ 2`) and pure
     combinatorial target `∃ v : Fin m, k * (E.outNbrs v).card ≤ (E.kInBall k v).card`.
     Already unconditionally proved for all vertex-transitive `QFree(k)`, all `2`- and `3`-regular
-    `QFree(k)`, and all `4`-regular `QFree(2..5)` digraphs! -/
+    `QFree(k)` (and all SC `δ⁺, δ⁻ ≥ 3`), and all `4`-regular `QFree(2..5)` digraphs! -/
 theorem LiteralAllQCH_via_UnweightedPBK (k : ℕ) (_hk : 2 ≤ k) :
     LiteralAllQCH k ∧ LiteralAllQCH (k + 1) := by
   refine unweighted_pbK_implies_literalAllQCH_k_and_succ ?_
   intro m hm E hEfree
   done
 
-/-- **LIVE GATE 4 (Unrestricted All-`q` `LiteralAllQCH q` via `Gbar_q` & `(q - 1)^2` Clipping — §5.17):**
+/-- **LIVE GATE 3 (Unrestricted All-`q` `LiteralAllQCH q` via `Gbar_q` & `(q - 1)^2` Clipping — §5.17):**
     Fails at `done` with a `QFree(q)` oriented digraph `D` (`q ≥ 3`) and a strictly primal
     probability vector `w ∈ Δ_n` (`∀ i, 0 < (Gbar_q *ᵥ w)_i`), targeting the `(q - 1)^2`
     clipping inequality `∑ w_i r_i^+ ≤ (q - 1)^2 ∑ w_i r_i^-`. -/
@@ -342,7 +430,7 @@ theorem LiteralAllQCH_via_GBar (q : ℕ) (hq : 3 ≤ q) : LiteralAllQCH q := by
       linarith
     done
 
-/-- **LIVE GATE 5 (Unrestricted All-`q` `LiteralAllQCH k` via `¬ StrictSubsetGrowthK k` — §5.13):**
+/-- **LIVE GATE 4 (Unrestricted All-`q` `LiteralAllQCH k` via `¬ StrictSubsetGrowthK k` — §5.13):**
     Fails at `done` with a finite positive-indegree `QFree(k)` digraph (`k ≥ 3`) satisfying
     `StrictSubsetGrowthK k`: `∀ ∅ ≠ U ⊂neq V, (k - 1) * |U| + |⋃_{r=2}^k N^r(U)| < k * |N^+(U)|`. -/
 theorem LiteralAllQCH_via_StrictSubsetGrowthK (k : ℕ) (hk : 3 ≤ k) : LiteralAllQCH k := by
@@ -350,7 +438,7 @@ theorem LiteralAllQCH_via_StrictSubsetGrowthK (k : ℕ) (hk : 3 ≤ k) : Literal
   intro n hn D hfree hpos hgrowth
   done
 
-/-- **LIVE GATE 6 (Unrestricted All-`q` `LiteralAllQCH q` via the Binary Fredholm–Binomial Series — §1–§4):**
+/-- **LIVE GATE 5 (Unrestricted All-`q` `LiteralAllQCH q` via the Binary Fredholm–Binomial Series — §1–§4):**
     Fails at `done` with the universal all-`q` Fredholm–Binomial inequality for every `q ≥ 3`
     and every finite binary-off-diagonal soft kernel `(C, x)` with min score `a`, accompanied by
     the exact Turn 65 5-cutoff equivalence (`q ∈ {3..7} → ∀ q ≥ 3`) on `a ≥ 1 / 3`. -/
@@ -360,9 +448,31 @@ theorem LiteralAllQCH_via_FredholmBinomial (q : ℕ) (hq : 3 ≤ q) : LiteralAll
   have hFiveCutoff := fun (ha : 1 / 3 ≤ a) => (fredholm_five_cutoff_equiv hSK ha).2
   done
 
-/-! ### Frontier II — Unrestricted `LiteralCH3` & `LiteralAllQCH 4` [4 Gates] -/
+/-- **LIVE GATE 6 (NEW — FULL ALL-`d`, ALL-`q` Doubly-Regular `CH(q)` via `max_v τ*(ℋ_k^-(v)) ≥ d` — §5.29C):**
+    Replaces the refuted unrestricted Gibbs–Perron gate! Fails at `done` with a finite nonempty
+    doubly `d`-regular `QFree(k)` digraph `D` (`k ≥ 1`), targeting `∃ v, d ≤ τ*(ℋ_k^-(v))`.
+    Already unconditionally proved for ALL finite vertex-transitive `QFree(k)`, ALL `(d - 2)`-strongly-connected
+    doubly `d`-regular `QFree(k)`, ALL `d ≤ 3`, and survives 100% on `G_54, G_78, G_120` where `max κ⁻ < d`! -/
+theorem RegularAllQCH_via_MaxTauStar :
+    ∀ (n d q : ℕ), 0 < n → 2 ≤ q → ∀ (D : OrientedDigraph n),
+      ¬D.hasDirectedCycleLe q → D.DoublyRegular d → q * d + 1 ≤ n := by
+  refine regular_maxTauStar_implies_regularAllQCH ?_
+  intro n d k hn hk D hfree hreg
+  done
 
-/-- **LIVE GATE 7 (Unrestricted `LiteralCH3 ∧ LiteralAllQCH 4` via Parabolic Energy-Cut Envelope `PE` — §5.18):**
+/-! ### Frontier II — Unrestricted `LiteralCH3` & `LiteralAllQCH 4` [5 Gates] -/
+
+/-- **LIVE GATE 7 (NEW — Unrestricted `LiteralCH3` via Prime Non-`TT-Free` Weighted `QFree(3)` `PB(2)` — §5.29D):**
+    Fails at `done` with a finite nonempty **prime**, **non-`TT-free`**, `QFree(3)` oriented digraph `D`
+    and positive vertex weights `w > 0`, targeting weighted `PB(2)` (`∃ v, 2 d_w^+(v) ≤ |B_2^-(v)|_w`).
+    Both `TT-free` `QFree(3)` and all modularly decomposable `QFree(3)` (via heterogeneous substitution
+    closure of Uniform-Time Shannon `(2.1)` & `PB(2)`) are already 100% closed! -/
+theorem LiteralCH3_via_PrimeQFree3PB2 : LiteralCH3 := by
+  refine primeNonTTFree_qfree3_pb2_implies_literalCH3 ?_
+  intro n hn D hfree hPrime hNotTT w hw
+  done
+
+/-- **LIVE GATE 8 (Unrestricted `LiteralCH3 ∧ LiteralAllQCH 4` via Parabolic Energy-Cut Envelope `PE` — §5.18):**
     Fails at `done` with a finite `QFree(q)` digraph (`q = 3` or `q = 4`) and probability vector
     `w ∈ Δ_n`, targeting `ParabolicEnvelopeHolds D w`
     (`∀ θ ∈ [-2, 2], (1 + θ² / 4) * wᵀ E w ≤ ∑ |w_i ((A - Aᵀ) w)_i + θ w_i (E w)_i|`). -/
@@ -376,7 +486,7 @@ theorem LiteralCH3_and_CH4_via_ParabolicEnvelope : LiteralCH3 ∧ LiteralAllQCH 
   exact ⟨parabolicEnvelope_qfree3_implies_literalCH3 (hPE 3 (Or.inl rfl)),
          parabolicEnvelope_qfree4_implies_literalCH4 (hPE 4 (Or.inr rfl))⟩
 
-/-- **LIVE GATE 8 (Unrestricted `LiteralCH3` via `q = 3` Half-Radius `M_avg^(3)` — §5.15):**
+/-- **LIVE GATE 9 (Unrestricted `LiteralCH3` via `q = 3` Half-Radius `M_avg^(3)` — §5.15):**
     Fails at `done` with a `QFree(3)` oriented digraph `D` and probability distribution `x ∈ Δ_n`,
     targeting `∃ i : Fin n, (D.mAvg3Mat.mulVec x) i ≤ 0`, where
     `M_avg^(3) = 2 A - Aᵀ - (1/2) (N_2 + N_2ᵀ)`. -/
@@ -386,7 +496,7 @@ theorem LiteralCH3_via_Mavg3 : LiteralCH3 := by
   have hquad := qfree3_mavg3_quad_eq_eqc2 D hfree x
   done
 
-/-- **LIVE GATE 9 (Unrestricted `LiteralCH3` via Unweighted Single-Vertex Balance `M(3/2) 1 = 2 e_r` — §5.17):**
+/-- **LIVE GATE 10 (Unrestricted `LiteralCH3` via Unweighted Single-Vertex Balance `M(3/2) 1 = 2 e_r` — §5.17):**
     Fails at `done` with an unweighted `QFree(3)` digraph `G` and vertex `r` satisfying
     `M(3/2) 1 = 2 e_r` (`5 d⁺_i - d⁻_i - |B_2^+(i)| - |B_2^-(i)| = 4 · 1_{i = r}`), targeting `False`. -/
 theorem LiteralCH3_via_SingleVertexBalance : LiteralCH3 := by
@@ -394,7 +504,7 @@ theorem LiteralCH3_via_SingleVertexBalance : LiteralCH3 := by
   rintro ⟨m, G, r, hGfree, hM, hdeg⟩
   done
 
-/-- **LIVE GATE 10 (Unrestricted `LiteralCH3` via Saturated-Prime-Minimal Weighted Equalizer CE — §§5.7–5.11):**
+/-- **LIVE GATE 11 (Unrestricted `LiteralCH3` via Saturated-Prime-Minimal Weighted Equalizer CE — §§5.7–5.11):**
     Fails at `done` with a vertex-minimal, arc-saturated (`IsSaturatedTF`), prime (`IsPrimeDigraph`),
     sink-cut-free (`HasNoSinkCut`) weighted triangle-free CE `p > 0`, `∑ p < 1`, equipped with
     the bilateral equalizer `(q, x)`, 4-vector gap cohomology, nonnegative coupling `Pmat`,
@@ -455,7 +565,7 @@ theorem LiteralCH3_via_MinimalWeightedCE : LiteralCH3 := by
 
 /-! ### Frontier III — All-`n` Weighted-Eulerian & Regular `CH(4)` [4 Gates] -/
 
-/-- **LIVE GATE 11 (Weighted-Eulerian & Regular `CH(4)` via Tournament Directed-Triangle Marking — §5.22):**
+/-- **LIVE GATE 12 (Weighted-Eulerian & Regular `CH(4)` via Tournament Directed-Triangle Marking — §5.22):**
     Fails at `done` with a tournament `T` and a subset `A ⊆ T` using at most one arc of every
     directed 3-cycle of `T` (NO Eulerian/balance condition and NO `QFree(4)` test!), targeting
     `4 * ∑ i, min (A.outDeg i) (A.inDeg i) ≤ n * (n - 1)`. -/
@@ -470,18 +580,21 @@ theorem WeightedEulerianCH4_via_TournamentTriangleMarking
   intro m T A hM
   done
 
-/-- **LIVE GATE 12 (Weighted-Eulerian & Regular `CH(4)` via Pairwise-3-Cycle Pigeonhole — §5.28D):**
-    Fails at `done` with a tournament `T` and a balanced `[0, 1]`-circulation `A` on `T` satisfying
-    only the pairwise 3-cycle pigeonhole constraint `A(u, v) + A(v, w) ≤ 1` along every directed
-    3-cycle `(u, v, w)` of `T`, targeting `∑_{e ∈ T} A_e ≤ n(n - 1) / 4`.
-    Already unconditionally proved on ALL odd Abelian Cayley tournaments via the 12-line
-    Kneser–Hall exact 2-factor bijection in `DoublyRegStripAndPairwiseC3.lean`! -/
-theorem WeightedEulerianCH4_via_PairwiseC3Pigeonhole : WeightedEulerianCH4 := by
-  refine pairwiseC3_pigeonhole_implies_weightedEulerianCH4 ?_
-  intro n T hT A hA hC3 hEul
+/-- **LIVE GATE 13 (UPGRADED — Weighted-Eulerian & Regular `CH(4)` via Half-Integral 3-Level Hodge–Tutte `Conj Half-HT` — §5.29A):**
+    Upgrades `PairwiseC3Pigeonhole` via exact Balinski–Nemhauser–Trotter strong duality:
+    fails at `done` with a tournament `T`, targeting a 3-level half-integral potential
+    `θ : Fin n → {-1/2, 0, +1/2}` (automatically obeying `θ u - θ v ≤ 1`) such that
+    `∑_{e ∈ I} (1 - θ u + θ v) + ∑_{e ∈ D_dom(I)} (1 - θ u + θ v) ≤ n(n - 1)/2` for every
+    `I ∈ Indep(G_T)`! Implies BOTH `PairwiseC3PigeonholeHolds` AND full all-`n` `WeightedEulerianCH4`!
+    Already unconditionally proved on ALL finite Cayley tournaments (Abelian & non-Abelian!),
+    ALL regular `n ≤ 9` tournaments, Skew-Hadamard tournaments, and weighted rank-1 tensor towers! -/
+theorem WeightedEulerianCH4_via_HalfIntegralHodgeTutte :
+    PairwiseC3PigeonholeHolds ∧ WeightedEulerianCH4 := by
+  refine halfIntegral_hodgeTutte_implies_pairwiseC3_and_weightedEulerianCH4 ?_
+  intro n T hT
   done
 
-/-- **LIVE GATE 13 (Weighted-Eulerian & Regular `CH(4)` via 2-Line TU Integral Layering — §5.28D):**
+/-- **LIVE GATE 14 (Weighted-Eulerian & Regular `CH(4)` via 2-Line TU Integral Layering — §5.28D):**
     Fails at `done` with a `QFree(4)` oriented digraph `R` on `K` vertices, targeting an integer
     potential `h : Fin K → ℤ` with `4 * ∑_{(u,v) ∈ A(R)} max (1 + h u - h v) 0 ≤ K(K - 1)`.
     (Exact equivalence via total unimodularity! Also implied by the `O(n²)` Cyclic Coboundary
@@ -491,7 +604,7 @@ theorem WeightedEulerianCH4_via_IntegralLayering : WeightedEulerianCH4 := by
   intro K R hRfree
   done
 
-/-- **LIVE GATE 14 (Weighted-Eulerian & Regular `CH(4)` via Pure Combinatorial `B-HALL` — §5.19):**
+/-- **LIVE GATE 15 (Weighted-Eulerian & Regular `CH(4)` via Pure Combinatorial `B-HALL` — §5.19):**
     Fails at `done` with an unweighted Eulerian `QFree(4)` oriented digraph `E` and pure
     combinatorial target `BHallHolds E` (`∀ W ⊆ H_2(E), |F_P(W)| + |F_Q(W)| ≤ |W|`, ZERO matrices
     or determinants!). -/
