@@ -162,6 +162,22 @@ Let $\mu(t)$ be the vector with entries $(1+tx_j)^{-1}$. Since $A^{-\top}\mu(0) 
 
 Proposition~\ref{prop:cone-prob} pinpoints why any proof of~\eqref{eq:word-bound} must exploit the combinatorial incidences before passing to the cone $A^{-\top}V \ge 0$: on a minimal support with $s < q$, exponential decay of $\Prob(A^{-\top}V \ge 0)$ fails completely at every small fixed $t > 0$.
 
+Replacing the linear depth $2(N+3)q$ of Theorem~\ref{thm:word-counting}(3) by the compressed universal embedding depth $K(q, N) = O(q(1 + \log^* N))$ of Theorem~\ref{thm:compressed-embed}(1) and adding the arbitrary-depth long-prefix winding conditions of Theorem~\ref{thm:long-prefix-winding} yields a substantially smaller equivalent finite family of tests.
+
+\begin{corollary}[Compressed-depth restricted word-bound equivalence]\label{cor:restricted-compressed}
+Fix an integer $q \ge 3$, put $p = 2q + 1$, $b_0 = 2/p$, and $\delta_0 = 1/p$. For each $N \ge q + 1$, set $k = K(q, N) = O(q(1 + \log^* N))$ as in~\eqref{eq:compressed-depth}, $K_0 = 2N + 1$, $t = 1/K_0$, and $m = 64 K_0^3 \lceil \log_2 K_0\rceil$. Call a nonempty induced antichain $A$ of $G_k$ of order $1 \le h \le N$ \emph{admissible} if:
+\begin{enumerate}
+  \item $A$ is strongly connected, $(-1)^{h+1}\det A > 0$, and distinct rows (and likewise distinct columns) of $A$ are pairwise incomparable;
+  \item $Ax = A^\top y = \one$ admit strictly positive solutions $x, y > 0$; and
+  \item for every homomorphism $c : L^k(A) \to C_p^{1,2}$, there exists a nonzero $(q-1)$-prefix alternating rectangle (Theorem~\ref{thm:long-prefix-winding}), and every edge set $B$ (resp.\ vertex set $S$) hitting all nonzero $(q-1)$-prefix alternating rectangles obeys~\eqref{eq:winding-bounds} with $\delta$ replaced by $\delta_0 = 1/p$ for both $z = x$ and $z = y$.
+\end{enumerate}
+Then Conjecture~\ref{conj:ch} at cutoff $q$ holds if and only if every admissible $A$ at every $N \ge q + 1$ obeys $Z_m(A, t)(1+t)^{q(m+1)} \le 1$. Moreover, any literal counterexample of order $n$ produces an admissible $A$ at $N = n(q+1)$ violating this bound by a factor strictly greater than $2$.
+\end{corollary}
+
+\begin{proof}
+The forward implication follows directly from Theorem~\ref{thm:word-counting}(1)$\Rightarrow$(2) since $\det A \in \Z \setminus \{0\}$ gives $|\det A| \ge 1$. Conversely, given a literal counterexample of order $n$, embed its strictification $F$ of order $N = n(q+1)$ into $G_{K(q, N)}$ via Theorem~\ref{thm:compressed-embed}(1), push forward the uniform law, and take a minimum-order induced support $A$ passing the strict test at $b = (1 + 1/(2N))/q$. As in the proof of Theorem~\ref{thm:word-counting}, $A$ is a strongly connected induced antichain of order $h \le N$ satisfying conditions~(1)--(2) with $s = \one^\top x = \one^\top y < 1/b = q(1-t)$ and $Z_m(A, t)(1+t)^{q(m+1)} > 2$, while $1 - b_0 s > 1 - 2q/p = \delta_0$ implies condition~(3) by Theorem~\ref{thm:long-prefix-winding}(3).
+\end{proof}
+
 \subsection{Multiscale nonreal modes and orthogonal walk observables}\label{subsec:nonreal-modes}
 
 We now show that the same minimal-support matrices forced by Theorem~\ref{thm:det-sign} necessarily possess many nonreal eigenvalues clustered in disjoint multiscale bands near $1$, together with mutually orthogonal stationary walk observables. We first sharpen the Fej\'er-type unit-disk estimate \cite{Fejer1915}.
@@ -494,3 +510,95 @@ Finally, for any vertex cover $S$ of $B$, let $R = V \setminus S$ and $u = z(S)$
 \end{proof}
 
 Notice that the proof of~\eqref{eq:winding-bounds} extends verbatim to any vertex set $S$ meeting every nonzero alternating rectangle of histories and futures (pairs $(h_1, h_2)$ and $(f_1, f_2)$ with $T(h_1, f_1) - T(h_2, f_1) \ne T(h_1, f_2) - T(h_2, f_2)$): after deleting $S$, if the remainder supported a strict $b$-test, restricting to a terminal strong component (or initial strong component in reverse) would yield a coloring with all edges unmarked for any surviving reference futures, contradicting $\beta(F \setminus B) \le b$.
+
+\subsection{Long common-prefix alternating rectangles, realizability, and memory persistence}\label{subsec:long-prefix}
+
+Theorem~\ref{thm:winding} forces nonzero alternating rectangles at arbitrary depth $k \ge 1$, but does not constrain how closely the two futures $f, f'$ must agree. We now sharpen Theorem~\ref{thm:winding} to require that $f$ and $f'$ \emph{share their first $\min(k, q-1)$ edges}. Throughout this subsection, fix $q \ge 3$ and write $p = 2q + 1$, $b_0 = 2/p$, and $C = C_p^{1,2}$. For a homomorphism $c : L^k(F) \to C$, $k$-edge histories $h, h'$ ending at $v$, and $k$-edge futures $f, f'$ starting at $v$, define the alternating-rectangle winding difference
+\begin{equation}\label{eq:alt-rect-def}
+  \Delta(h, h'; f, f') \;=\; T_v(h, f) + T_v(h', f') - T_v(h, f') - T_v(h', f) \;\in\; p\Z.
+\end{equation}
+
+\begin{theorem}[Long common-prefix alternating-rectangle winding obstruction]\label{thm:long-prefix-winding}
+Fix $q \ge 3$, $p = 2q + 1$, $b_0 = 2/p$, and an arbitrary depth $k \ge 1$ (with no proper-mask assumption).
+\begin{enumerate}
+  \item \emph{(Arbitrary-depth vanishing criterion.)} Let $c : L^k(F) \to C$ be a coloring of a finite digraph $F$. If $\Delta(h, h'; f, f') = 0$ whenever $f$ and $f'$ share their first $\min(k, q - 1)$ edges, then $\beta(F) \le b_0$ and $\beta(F^\rev) \le b_0$.
+  \item \emph{(Transition bound and $k = 2q$ one-exception rigidity.)} Whenever $f$ and $f'$ agree on their first $r \le k$ edges,
+  \begin{equation}\label{eq:prefix-slack}
+    \bigl|\Delta(h, h'; f, f')\bigr| \;\le\; 2(k - r).
+  \end{equation}
+  In particular, for $k \le 2q - 1$ taking $r = \min(k, q - 1)$ yields $|\Delta| < p$ and hence $\Delta = 0$, giving an independent proof of $\beta(G_k) = b_0$ (Theorem~\ref{thm:host-2q-minus-1}(1)). At $k = 2q$, any strict $b_0$-test forces a $(q-1)$-prefix rectangle with $|\Delta| = p$; after swapping histories to make $\Delta = p$, comparing the two positive length-$(q+1)$ step tails with all $2$'s and the two negative tails with all $1$'s leaves total exception count $2(q + 1) - p = 1$, completely prescribing three of the four tails.
+  \item \emph{(Simultaneous hitting-set bounds.)} On any minimal support satisfying $Ax = A^\top y = \one$, $x, y > 0$, $s = \one^\top x = \one^\top y < q$, and $\delta = 1 - b_0 s > 1/p$, for any coloring $c : L^k(A) \to C$, every edge set $B$ (resp.\ vertex set $S$) intersecting all nonzero $(q-1)$-prefix alternating rectangles (even restricted to their shared $(q-1)$-edge prefix) simultaneously obeys
+  \[
+    \sum_{(i,j) \in B} z_i z_j \;\ge\; \frac{\delta^2}{2(1 - b_0)}
+    \qquad\text{and}\qquad
+    z(S) \;\ge\; \frac{\delta}{1 - b_0}
+  \]
+  for both $z = x$ and $z = y$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Unrestricted-length integer interval state data.}
+Write $W([a, b]) = [a - 2, b - 1]$ on integer intervals of arbitrary length. Consider the class $\mathcal{I}_q$ of finite digraphs $H$ equipped with: (i)~a finite nonempty state set $D_v$ at each vertex $v$, each state $i \in D_v$ carrying an integer interval $I_{vi}$; (ii)~for every arc $e : v \to w$, a transition map $\sigma_e : D_v \to D_w$ and shifts $a_e(i) \in p\Z$ satisfying $I_{vi} + a_e(i) \subseteq W(I_{w,\sigma_e(i)})$; and (iii)~every directed walk of length $\ell = q - 1$ has a constant composite state map.
+
+Every $H \in \mathcal{I}_q$ is $q$-free: along a positive closed walk of length $j \le q$, the composite self-map has a constant power by~(iii) and hence a fixed state $i$, giving $I_{vi} + a \subseteq W^j(I_{vi})$ for some $a \in p\Z$, which forces $-2j \le a \le -j$, impossible since $p = 2q + 1 > 2j$.
+
+We prove $\beta(H) \le b_0$ for all $H \in \mathcal{I}_q$. Suppose for contradiction that some member of $\mathcal{I}_q$ passes a strict $b_0$-test, and choose a smallest-order such $H \in \mathcal{I}_q$. Restricting to the positive support and a terminal strong component (renormalizing mass) yields positive in- and out-degrees at every vertex. Passing to the states reachable by arbitrarily long state-walks preserves nonemptiness over every vertex, stability under transitions, and~(i)--(iii), while ensuring that every retained state has a retained incoming predecessor.
+
+For any infinite future $f$ starting at $v$, translate each $I_{vi}$ by the sum of shifts $a_e$ along the first $\ell = q - 1$ steps of $f$, and let $H_v(f)$ be the smallest integer interval containing the resulting family (defined up to a common translation by $p\Z$). By~(iii), extending past step $\ell$ only shifts all states by a common multiple of $p$, so pulling back along any prefix of length $j$ adds the prefix shifts and places the pulled hull inside $W^j$ of the terminal hull.
+
+No translate of $H_u(f)$ can be contained in a single $I_{wi}$ for distinct $u \ne w$: otherwise redirect every arc entering $u$ to $w$ (keeping an existing arc if parallel), delete $u$, transfer $u$'s mass to $w$, and assign every redirected arc the constant state map to $i$ with shifts summing the old shift and the lift translation at $u$. This preserves~(i)--(iii), cannot create a loop by $q$-freeness, and preserves or increases every remaining row score, contradicting minimality of $|V(H)|$ in $\mathcal{I}_q$.
+
+Next, suppose two infinite futures at some vertex give lift translations differing by more than a constant. Prepending an incoming arc whenever the pullbacks still differ terminates in fewer than $\ell$ steps (by~(iii)) at a vertex $v$ carrying lift translations $F_i, G_i$ normalized so that $\min_i(F_i - G_i) = 0$ and $\max_i(F_i - G_i) = mp$ ($m \ge 1$), such that every incoming arc lands in a single level set of $F_i - G_i$. By state trimming, pick predecessors $P \to v$ at level $mp$ and $Q \to v$ at level $0$. Let $A_F, A_G$ be the minima of the lifted hulls at $v$, let $[s_F, e_F], [s_G, e_G]$ be the compatible translated single-state intervals at step $\ell$ of the two futures, and let $[P_-, P_+]$ (lifted by $F$) and $[Q_-, Q_+]$ (lifted by $G$) be the pulled hulls at $P$ and $Q$. Since $I + a \subseteq W(J)$ gives $\min(I+a) \ge \min J - 2$ and $\max(I+a) \le \max J - 1$, iterating gives
+\[
+  P_- \ge A_G + mp - 2, \quad s_G \le A_G + 2\ell, \quad e_G \ge Q_+ + 1 + \ell,
+\]
+\[
+  Q_- \ge A_F - 2, \quad s_F \le A_F + 2\ell, \quad e_F \ge P_+ + 1 + \ell.
+\]
+Because $p - 2 - 2\ell = 1$, we have $P_- > s_G + (m - 1)p$ and $Q_- > s_F - p$. The opposite step-$\ell$ endpoints lie at directed distance $\ell + 1 = q$ from $P$ and $Q$, so they are distinct vertices by $q$-freeness. Containment exclusion therefore forces $P_+ \ge e_G + (m - 1)p + 1$ and $Q_+ \ge e_F - p + 1$. Adding these two bounds and substituting the endpoint inequalities yields
+\[
+  0 \;\ge\; 2(\ell + 2) + (m - 2)p \;=\; 2(q + 1) + (m - 2)p \;\ge\; 1,
+\]
+a contradiction for every $m \ge 1$. Hence every vertex $v$ has a unique lifted hull $H_v$ up to $p\Z$-translation satisfying the lifted arrow rule~\eqref{eq:lifted-arrow}. Antichain reduction and projection to $C$ as in the proof of Theorem~\ref{thm:winding} then yield a strict $b_0$-test on $C$, contradicting $\beta(C) = b_0$. Thus $\beta(H) \le b_0$ for all $H \in \mathcal{I}_q$.
+
+\emph{Step 2: From walk colorings to $\mathcal{I}_q$ and parts~\textup{(1)}--\textup{(3)}.}
+Given $F$ and $c : L^k(F) \to C$ satisfying the hypothesis of~(1), restrict to a terminal strong component with positive in- and out-degrees. Fix integer lifts $\widehat{c}$ and define $g_v^f(h) = \widehat{c}(f) - T_v(h, f)$ for $k$-edge histories $h$ ending at $v$ and infinite futures $f$ (truncated to length $k$). Declare $h \sim h'$ at $v$ if $g_v^f(h) - g_v^f(h')$ is independent of $f$; let $D_v$ be the finite nonempty set of equivalence classes, fix one reference future per vertex, and let $I_{vi}$ be the interval hull of $g_v(h)$ across $h \in i$. For each arc $e : v \to w$, counting $k + 1$ circle steps in two ways gives $g_w^f(h_e) = g_v^{ef}(h) + \epsilon(h, e) + B(e, f)$ with $\epsilon(h, e) \in \{1, 2\}$ and $B(e, f) \in p\Z$ independent of $h$. Hence $\sim$-classes push forward along $e$ via a well-defined map $\sigma_e : D_v \to D_w$ obeying~(ii). Along any walk of length $\ell = q - 1$, iterating this formula and subtracting two histories leaves only a difference evaluated on futures sharing the first $\min(k, q-1)$ edges, which vanishes by hypothesis; this verifies~(iii). Step~1 therefore yields $\beta(F) \le b_0$. Because $\beta(A) = \beta(A^\top)$ on every finite digraph (by Lemma~\ref{lem:host-min}(2), any strict support for $A$ has $x, p > 0$ with $Ax = A^\top p = \one$ and $\sum x = \sum p < 1/b$, transferring a strict test to $A^\top$), we also obtain $\beta(F^\rev) \le b_0$, proving~(1).
+
+For~(2), when $f$ and $f'$ share their first $r \le k$ edges, the first $r$ windows of $hf$ and $hf'$ coincide (and likewise for $h'f$ and $h'f'$), so the first $r$ step differences cancel in~\eqref{eq:alt-rect-def}. Each remaining $k - r$ steps contributes at most $2 - 1 = 1$ to $T_v(h, f) - T_v(h, f')$ and $T_v(h', f') - T_v(h', f)$, yielding~\eqref{eq:prefix-slack}. At $k = 2q$ and $r = q - 1$, $|\Delta| = p = 2q + 1$ against $2(k - r) = 2(q + 1)$ leaves slack $2(q + 1) - p = 1$. Part~(3) follows from~(1) by the identical greedy deletion argument used to derive~\eqref{eq:winding-bounds} in Theorem~\ref{thm:winding}, since deleting $B$ or $S$ leaves a subgraph inheriting $c$ with all $(q-1)$-prefix rectangles vanishing.
+\end{proof}
+
+Two complementary obstructions clarify the exact scope of Theorem~\ref{thm:long-prefix-winding}: the single unit of slack at $k = 2q$ is realizable by an explicit strongly connected coloring, and increasing the window length $k$ alone cannot eliminate long-prefix winding uniformly.
+
+\begin{proposition}[Realizability at $k = 2q$, prefix compression, and memory persistence]\label{prop:obstructions-2q}
+Fix $q \ge 3$, $p = 2q + 1$, and $C = C_p^{1,2}$, and recall the exponential tower $B_0(c) = c$, $B_{j+1}(c) = 2^{B_j(c)}$.
+\begin{enumerate}
+  \item \emph{(Realizability of the one-exception pattern at $k = 2q$.)} Let $D_0 = 4q + 2$, and construct a digraph $F_0$ with one vertex at each phase $0, \dots, q - 1$, two disjoint paths of vertices at phases $q, \dots, D_0 - 1$ indexed by $i \in \{0, 1\}$, and arcs incrementing phase by $1 \pmod{D_0}$. Then $F_0$ is strongly connected and $q$-free with $\beta(F_0) = 1/D_0$, and admits a valid homomorphism $c : L^{2q}(F_0) \to C$ whose four branches across the common $(q-1)$-edge prefix from phase $0$ to phase $q - 1$ attain $\Delta = p$ with the exact one-exception pattern.
+  \item \emph{(Span compression from common prefixes.)} Say a coloring $c : L^k(F) \to C$ has \emph{prefix length at most $r$} if $\Delta(h, h'; f, f') = 0$ whenever $f, f'$ share $r$ edges. If $F$ is strongly connected with positive degrees and directed diameter $D$, then every such coloring compresses to a homomorphism $L^{D+2r}(F) \to C$ (independent of $k$), and $L^r(F)$ admits a proper $p(D + r + 1)$-coloring.
+  \item \emph{(Memory-persistence obstruction.)} For every $a \ge 1$, the circulant $F_a = C_{qa+1}^{1,\dots,a}$ is strongly connected and $q$-free of directed diameter $q$ with unique optimum $\beta(F_a) = a/(qa + 1)$. Whenever $F_a$ admits a coloring $c : L^k(F_a) \to C$ of prefix length at most $r$, one has
+  \begin{equation}\label{eq:memory-persistence}
+    a + 1 \;\le\; B_r\bigl(p(q + r + 1)\bigr).
+  \end{equation}
+  In particular, for any fixed $q$ and $r$, taking $a$ large forces a nonzero $r$-prefix alternating rectangle in every $k$-walk coloring regardless of how large $k$ is.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), $F_0$ is clearly strongly connected and $q$-free (every directed cycle has length a multiple of $D_0 > q$), and any strict test visits every phase, giving $\beta(F_0) = 1/D_0$ attained uniformly on one cycle. Label each $2q$-edge window by its ending phase modulo $D_0$ together with the visible branch indices $i \in \{0, 1\}$ (preceding) and $j \in \{0, 1\}$ (following) around phase $0$. Assign color $iq \pmod{p}$ at ending phase $q - 1$ and $1 + jq \pmod{p}$ at ending phase $2q$. Across the $q + 1$ steps from $q - 1$ to $2q$, prescribe all $2$'s for $(i, j) \in \{(0,0), (1,1)\}$, all $1$'s for $(0, 1)$, and $q$ steps of $1$ followed by one step of $2$ for $(1, 0)$; each sum hits its endpoint residue modulo $p$, every intermediate window sees both $i$ and $j$, and the endpoints depend only on the visible branch. Across the remaining $g = D_0 + q - 1 - 2q = 3q + 1 \ge p - 1$ steps from $2q$ to the next $q - 1$ (where the window sees $j$), take $x \in [0, p - 1]$ steps of $2$ followed by $g - x$ steps of $1$ with $x \equiv jq - (1 + jq) - g \pmod{p}$. All junctions match and the alternating sum across the four $(i,j)$ branches equals $2(q+1) + 2(q+1) - (q+1) - (q+2) = 2q + 1 = p$.
+
+For~(2), assign each $r$-edge walk $W$ the interval hull of $g_v^f(h)$ at its start $v$ using any continuation $f$ of $W$ (well-defined up to $p\Z$-translation by prefix length $\le r$), obeying the single-interval rule~\eqref{eq:lifted-arrow} on $L^r(F)$. Since the span $b - a$ decreases by at most $1$ per arc and $\mathrm{diam}(L^r(F)) \le D + r$, all spans lie within $D + r$ of the minimum span; subtracting the minimum span from all right endpoints keeps~\eqref{eq:lifted-arrow} intact with all spans in $[0, D + r]$. Because~\eqref{eq:lifted-arrow} is loopless, these normalized intervals mod $p\Z$ give a proper $p(D + r + 1)$-coloring of $L^r(F)$. Moreover, passing to the line graph lowers maximum span $m > 0$ by $1$ (for each arc $I \to J$, if $J$ has span $m$ then $I$ cannot use both ends of the span-$(m+1)$ window $W(J)$, so trimming the unused end yields $J' \subseteq J$ of span $m - 1$ with $I \subseteq W(J')$); repeating $D + r$ times collapses all spans to $0$ and produces $L^{D+2r}(F) \to C$.
+
+For~(3), the farthest-successor cycle bound of Proposition~\ref{prop:depth-q} with maximum step $a$ gives $a r_{\mathrm{cyc}} \ge (qa + 1) h_{\mathrm{cyc}}$, proving $\beta(F_a) = a/(qa + 1)$ uniquely at the uniform law (coprimality forces $r_{\mathrm{cyc}} = qa + 1$). Applying~(2) yields a proper $p(q + r + 1)$-coloring of $L^r(F_a)$, and pulling back $r$ times via the outgoing-color-set map of Theorem~\ref{thm:compressed-embed}(3) produces a proper $B_r(p(q + r + 1))$-coloring of $F_a$; since $F_a$ contains a transitive clique of order $a + 1$,~\eqref{eq:memory-persistence} follows.
+\end{proof}
+
+\begin{remark}[Exact finite active-host census at $q = 3$, depths $1$--$6$]\label{rem:q3-census}
+In the recursive host construction $G_{k+1} = R(G_k)$, discarding maximal pairs $(T, U)$ with either $T = \emptyset$ or $U = \emptyset$ at every step preserves $\beta(G_k)$ identically: any positive strict test restricts to a terminal strong component with positive in- and out-degrees, whose line iterates all have positive in- and out-degrees and therefore map strictly into the nonempty-side active subhost $G_k^{\mathrm{act}}$. An exact finite combinatorial enumeration (using integer and bit-set arithmetic, separate from the Lean formalization) determines the sizes of $G_k^{\mathrm{act}}$ at $q = 3$ up to the transition depth $k = 2q = 6$:
+\[
+  \begin{array}{r|cccccc}
+    \text{Depth } k & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
+    |V(G_k^{\mathrm{act}})| & 14 & 21 & 28 & 49 & 196 & 22{,}299 \\
+    |A(G_k^{\mathrm{act}})| & 56 & 126 & 231 & 588 & 6{,}083 & 9{,}612{,}344
+  \end{array}
+\]
+This finite census does not optimize over laws on $G_6^{\mathrm{act}}$; in particular, it proves neither $\beta(G_6) = 2/7$ nor $\beta(G_6) \le 1/3$, both of which remain open (Open Problem~\ref{op:word-winding}).
+\end{remark}

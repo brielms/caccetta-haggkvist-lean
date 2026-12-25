@@ -35,9 +35,12 @@
   30. `LeanCH.DATG.SimplicialHodgeAndCirculants` — §5.24C (`Ext #3` §5, Thms 5.1, 5.3, 5.4) weighted simplicial Hodge 1-Laplacian, binary 2-coboundary quantization, general-graph Hodge–KBS law, spectral `QFree(3)` obstruction, two-sided harmonic-fraction sandwich, and exact 2-mode Hodge decomposition + all-`k` SOS maximality of all tight all-`q` interval circulants `C_n^{1..k}`
   31. `LeanCH.DATG.RecursiveHostAndTransfer` — §5.25A (`V47` §§1 intro, 2, 2.1, 3, 5, 6) strictification, maximal-biclique right adjoint `R` & universal all-`q` recursive host tower `G_k`, explicit window bound `F → G_{2(N+3)q}`, unconditional descent through depth `k ≤ q`, forced nonreal `O(1/q)` spectral mode, level-to-level transfer, exact deletion test, private-representative alternative, and outside-vertex Schur perturbation obstruction
   32. `LeanCH.DATG.MinimalDetSignAndWordBound` — §5.25B (`V47` §§1.1, 1.2, 4) minimal-support determinant sign lemma (`(-1)^{h+1} det K > 0`, `(-1)^{h+1} det(I + q A) > 0`), zero-diagonal odd cycle-cover surplus & incomparability, positive word-counting criterion `Z_m(A, t)` (`Eq. 5 = Eq. 8`), upper/lower bounds (`Eqs. 9–10`), exact `Eq. 6 ↔ LiteralAllQCH q` equivalence with quantitative factor `> 2` (`Eq. 7`), cone-probability identity (`Eq. 11`), and small-`t` growth rate
+  33. `LeanCH.DATG.WeightedEulerianNineEighths` — §5.26A (`V49` §1) self-contained `m = 4` Liang–Xu feedback-arc ordering, marked-neighborhood count `D + nd + 2M ≤ n(n²-1)/12`, selected-arc double counting, low-degree correction, doubly `d`-regular `d < 5n/18`, and unconditional all-`n` binary weighted-Eulerian `CH(4)` bound `4 wᵀ A w ≤ (2(120 + √3935)/325)(1 - ‖w‖₂²) < (9/8)(1 - ‖w‖₂²)`
+  34. `LeanCH.DATG.HalfCircleBreachAndWinding` — §5.26B (`V48` §§1–4, 6 + `V49` §§2–3) simultaneous outside-column Schur duality & homomorphism rigidity, common-parent energy transfer, arbitrary-length integer interval state data, exact depth `k ≤ 2q - 1` half-circle breach `β(G_k) = 2/(2q+1)`, unique minimizer `C_{2q+1}^{1,2}`, sharpened word bound, long `(q-1)`-prefix alternating-rectangle winding obstruction, and simultaneous edge/vertex hitting-set bounds
+  35. `LeanCH.DATG.CompressedHostDepthAndCriterion` — §5.26C (`V49` §§4–5) Cole–Vishkin local thinning & compressed `O(q(1 + log* N))` universal host embedding depth `F → G_{K(q,N)}`, fixed-depth non-embeddability obstruction `a ≤ B_{⌈k/r⌉}(5)`, and restricted positive word-bound equivalence at compressed depth `K(q, N)`
 
   See `LeanCH/DATG/CATALOG.md` for the full module index, import DAG, and theorem map.
-  Running `lean` on this file intentionally fails EXACTLY at the sixteen `done` open-goal lines in §6
+  Running `lean` on this file intentionally fails EXACTLY at the seventeen `done` open-goal lines in §6
   (0 warnings, 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `maxHeartbeats` bumps).
 -/
 import LeanCH.DATG.Core
@@ -72,6 +75,9 @@ import LeanCH.DATG.AnalyticResolventDATG
 import LeanCH.DATG.SimplicialHodgeAndCirculants
 import LeanCH.DATG.RecursiveHostAndTransfer
 import LeanCH.DATG.MinimalDetSignAndWordBound
+import LeanCH.DATG.WeightedEulerianNineEighths
+import LeanCH.DATG.HalfCircleBreachAndWinding
+import LeanCH.DATG.CompressedHostDepthAndCriterion
 
 open scoped BigOperators
 open Finset
@@ -85,7 +91,7 @@ namespace DATG.Capstone
     Everything in §§1–5 above is 100% proved with ZERO `sorry`, ZERO warnings,
     and axioms strictly within `[propext, Classical.choice, Quot.sound]`.
     Running `lake env lean LeanCH/DATG/Capstone.lean` intentionally fails
-    EXACTLY at the sixteen `done` lines below, printing the live open hypothesis
+    EXACTLY at the seventeen `done` lines below, printing the live open hypothesis
     set needed to close CH(3), Weighted-Eulerian CH(4), and all-`q` CH!
     ========================================================================== -/
 
@@ -425,6 +431,19 @@ theorem WeightedEulerianCH4_via_TournamentTriangleMarking
 theorem LiteralAllQCH_via_PositiveWordBound {q : ℕ} (hq : 3 ≤ q) : LiteralAllQCH q := by
   refine (wordBound_criterion_equiv_literalAllQCH hq).2.1.mpr ?_
   intro N hN k K0 t m S hS_ne hS_le hanti A hsc hdet_sign
+  done
+
+/-- **LIVE OPEN GOAL 17 (Unrestricted `LiteralAllQCH q` (`q ≥ 3`) via Compressed-Depth Restricted Word Bound — §5.26, `V49` §5 Eq. 18):**
+    Fails at `done` with an explicit finite strongly connected induced antichain `A` of size
+    `h ≤ N` inside the compressed-depth recursive host `G_{K(q, N)}` (`K(q, N) = O(q(1 + log* N))`)
+    obeying `(-1)^{h+1} det A > 0`, pairwise incomparable rows & columns, positive solutions
+    `A x = Aᵀ y = 1`, AND (for every `k`-walk coloring) a nonzero `(q - 1)`-prefix alternating
+    rectangle with simultaneous edge/vertex hitting-set lower bounds at `δ = 1/(2q+1)`,
+    targeting `wordCountZm A t m * (1 + t)^{q(m+1)} ≤ 1`.
+    Closing this proves unconditional unrestricted `LiteralAllQCH q` for any `q ≥ 3`! -/
+theorem LiteralAllQCH_via_CompressedRestrictedWordBound {q : ℕ} (hq : 3 ≤ q) : LiteralAllQCH q := by
+  refine (restricted_wordBound_compressed_equiv_literalAllQCH hq).1.mpr ?_
+  intro N hN k B t m S hPred
   done
 
 end DATG.Capstone

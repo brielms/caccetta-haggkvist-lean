@@ -1,6 +1,6 @@
 \section{Simplicial Hodge theory for tournament directed-triangle marking}\label{sec:hodge}
 
-A $4$-cycle-free oriented digraph $D = (V, A)$ satisfies $H_2 \circ H_2^\top = 0$, so its open $2$-ball $H_2$ extends to at least one tournament $T$ on $V$. Under this completion, every arc of $D$ is marked in $T$, and every directed $3$-cycle of $T$ contains at most one marked arc. In this section we show that this single combinatorial marking constraint is \emph{equivalent} to all-$n$ weighted-Eulerian $\CH(4)$—removing both balance and girth—and also equivalent to a continuous Huber-tilt variational bound and a fractional circulation polytope (Theorem~\ref{thm:dtm-equiv}). We then introduce the directed flag complex $X(T)$ on the $2$-skeleton of $K_n$, establish its exact simplicial Hodge split and hypotenuse-cycle arc balance law, and prove an unconditional all-$n$ bound $\LP_{\mathrm{sym}}(T) < \frac{2}{\sqrt{3}}\binom{n}{2}$ that closes all orders $n \le 7$ exactly and yields $d_{\mathrm{avg}}(D) \le n/(2\sqrt{3}) \approx 0.288675\,n$ for all weighted-Eulerian $4$-cycle-free oriented digraphs (Theorem~\ref{thm:hodge-two-sqrt3}), together with complete closures for quasirandom and small-feedback-arc-set tournaments. Finally, we extend the Hodge machinery to general weighted simple graphs, proving the weighted Kendall--Babington Smith identity, a two-sided harmonic-fraction sandwich, and an exact two-mode decomposition of all tight interval circulants $C_n^{1..k}$ (Theorem~\ref{thm:hodge-kbs}).
+A $4$-cycle-free oriented digraph $D = (V, A)$ satisfies $H_2 \circ H_2^\top = 0$, so its open $2$-ball $H_2$ extends to at least one tournament $T$ on $V$. Under this completion, every arc of $D$ is marked in $T$, and every directed $3$-cycle of $T$ contains at most one marked arc. In this section we show that this single combinatorial marking constraint is \emph{equivalent} to all-$n$ weighted-Eulerian $\CH(4)$—removing both balance and girth—and also equivalent to a continuous Huber-tilt variational bound and a fractional circulation polytope (Theorem~\ref{thm:dtm-equiv}). We then introduce the directed flag complex $X(T)$ on the $2$-skeleton of $K_n$, establish its exact simplicial Hodge split and hypotenuse-cycle arc balance law, and prove an unconditional all-$n$ bound $\LP_{\mathrm{sym}}(T) < \frac{2}{\sqrt{3}}\binom{n}{2}$ that closes all orders $n \le 7$ exactly and yields $d_{\mathrm{avg}}(D) \le n/(2\sqrt{3}) \approx 0.288675\,n$ for all weighted-Eulerian $4$-cycle-free oriented digraphs (Theorem~\ref{thm:hodge-two-sqrt3}), together with complete closures for quasirandom and small-feedback-arc-set tournaments. Finally, we extend the Hodge machinery to general weighted simple graphs, proving the weighted Kendall--Babington Smith identity, a two-sided harmonic-fraction sandwich, and an exact two-mode decomposition of all tight interval circulants $C_n^{1..k}$ (Theorem~\ref{thm:hodge-kbs}), and we combine the binary marked-neighborhood count with a self-contained $m = 4$ Liang--Xu feedback-arc ordering \cite{LiangXu2012} to sharpen the unconditional binary weighted-Eulerian $\CH(4)$ bound below $9/8$ and the doubly $d$-regular bound to $d < 5n/18$ (Theorem~\ref{thm:nine-eighths}).
 
 \subsection{Tournament directed-triangle marking and variational equivalences}\label{subsec:dtm}
 
@@ -378,3 +378,129 @@ Hence $\Delta_1^{\mathrm{up}} v = \frac{2k+1}{n} v$ (for $k \ge 2$, where $v \ne
 \]
 proving \eqref{eq:circulant-2mode}. Finally, on $K_{2k+1} = C_{2k+1}^{\pm\{1,\dots,k\}}$, we have $\mathcal{L}_1^{\mathrm{Hodge}}(K_{2k+1}, \frac{1}{2k+1}\one) = I$, so its scaled up-Laplacian on $\mathcal{V}_0$ (where $\Delta_1^{\mathrm{down}} = 0$) equals $(2k + 1)I_k$. Its triangles partition identically into the non-wrapping triangles ($a + b \le k$, contributing $H(0)$) and the wrapping triangles ($1 \le a, b, c \le k$, $a + b + c = 2k + 1$, each unordered wrapping triangle counted three times in the ordered sum, contributing the right-hand side of \eqref{eq:circulant-sos}). This proves \eqref{eq:circulant-sos} and confirms that $u^*$ achieves equality in the upper bound of \eqref{eq:harmonic-sandwich} on $\mathcal{V}_0$ (since $t_3/(6\bar a\lambda_{\max}^{\mathrm{up}}) = \frac{k(k-1)/2}{k(2k+1)} = \frac{k-1}{4k+2} = 1 - \frac{3k+3}{4k+2}$).
 \end{proof}
+
+\subsection{Marked-neighborhood orderings and a bound below $9/8$ for binary weighted-Eulerian $\CH(4)$}\label{subsec:nine-eighths}
+
+The $2/\sqrt{3}$ estimate of Theorem~\ref{thm:hodge-two-sqrt3}(2) applies to the entire fractional polytope $\LP_{\mathrm{sym}}(T)$, discarding the integrality of binary markings. On binary Eulerian $4$-cycle-free oriented digraphs, the nonadjacent pairs inside each marked out-neighborhood $X_v = O_A(v)$ enter Moon's $3$-cycle count directly; combining this count with a linear ordering of each $X_v$ controlling backward arcs sharpens the unconditional all-$n$ weighted-Eulerian constant from $2/\sqrt{3} \approx 1.154701$ to below $9/8 = 1.125$, and sharpens the doubly $d$-regular bound to $d < \frac{5}{18}n$.
+
+We first record a self-contained proof of the $m = 4$ feedback-arc ordering inequality of Liang and Xu \cite{LiangXu2012}.
+
+\begin{lemma}[$m = 4$ Liang--Xu feedback-arc ordering \cite{LiangXu2012}]\label{lem:liang-xu-4}
+Every finite $4$-cycle-free oriented digraph $H = (V, A)$ admits a linear ordering of $V$ whose number of backward arcs is at most half the number of unordered nonadjacent pairs in $H$.
+\end{lemma}
+
+\begin{proof}
+We induct on $|V|$; the empty and singleton cases are vacuous. If $H$ is not strongly connected, condense $H$ into an acyclic digraph of strong components, place those components in topological order (so no arc crosses backward between distinct components), and apply the induction hypothesis inside each strong component.
+
+Assume now that $H$ is strongly connected with $|V| \ge 2$. For each $v \in V$, consider two ordered cuts of $V$:
+\begin{itemize}
+  \item the \emph{forward cut} $F_v = (V \setminus L_v^+,\; L_v^+)$, placing the union $L_v^+ = D_1^+(v) \cup D_2^+(v)$ of the first two open forward distance layers from $v$ last;
+  \item the \emph{backward cut} $B_v = (L_v^-,\; V \setminus L_v^-)$, placing the union $L_v^- = D_1^-(v) \cup D_2^-(v)$ of the first two open backward distance layers into $v$ first.
+\end{itemize}
+Because $H$ is strongly connected and $4$-cycle-free, $v \notin L_v^+$ and $D_1^+(v) \ne \emptyset$ (and symmetrically $v \notin L_v^-$, $D_1^-(v) \ne \emptyset$), so every cut $F_v$ and $B_v$ has both sides nonempty.
+
+In the forward cut $F_v$, a backward arc $y \to z$ must run from $y \in L_v^+$ to $z \notin L_v^+$. Since $y \in D_1^+(v)$ would force $z \in D_1^+(v) \cup D_2^+(v) \cup \{v\}$ (impossible as $z \notin L_v^+$ and $H$ has no $2$-cycle), we necessarily have directed distances $\mathrm{dist}(v, y) = 2$ and $\mathrm{dist}(v, z) = 3$. We charge $(v, y \to z)$ to two crossing nonadjacent pairs in the backward cuts:
+\begin{enumerate}
+  \item in $B_y$, the pair $\{v, z\}$, where $v \in D_2^-(y) \subseteq L_y^-$ and $z \in D_1^+(y)$ lies outside $L_y^-$ (otherwise $y \to z$ and a path of length $\le 2$ from $z$ to $y$ would form a directed cycle of length $\le 3$);
+  \item in $B_z$, the pair $\{v, y\}$, where $y \in D_1^-(z) \subseteq L_z^-$ and $v \in D_3^-(z)$ lies outside $L_z^-$.
+\end{enumerate}
+In (1), $v \to z$ is excluded by $\mathrm{dist}(v, z) = 3$ and $z \to v$ is excluded by $4$-freeness (with the length-$3$ walk $v \rightsquigarrow z$). In (2), $v \to y$ is excluded by $\mathrm{dist}(v, y) = 2$ and $y \to v$ is excluded by $3$-freeness. Hence both charged pairs are indeed nonadjacent and cross their respective cuts. Each charge uniquely recovers $(v, y, z)$ from the cut root and the distance roles, and the two charge types are disjoint because no vertex can belong simultaneously to $D_1^+(u)$ and $D_3^-(u)$ for the same root $u$ (which would close a directed $4$-cycle). Summing over all $v \in V$ gives $2\sum_v \mathrm{back}(F_v) \le \sum_v \mathrm{nonadj}(B_v)$. Reversing all arcs swaps forward and backward cuts, yielding $2\sum_v \mathrm{back}(B_v) \le \sum_v \mathrm{nonadj}(F_v)$. Adding the two inequalities shows that at least one cut $(S, T)$ among $\{F_v, B_v\}_{v \in V}$ has at most half as many backward crossing arcs as crossing nonadjacent pairs. Applying the induction hypothesis to $H[S]$ and $H[T]$ and concatenating $S$ before $T$ completes the proof, as internal and crossing nonadjacent pairs partition all nonadjacent pairs of $H$.
+\end{proof}
+
+\begin{theorem}[Marked-neighborhood bound below $9/8$ for binary weighted-Eulerian $\CH(4)$]\label{thm:nine-eighths}
+Let $\rho = \frac{120 + \sqrt{3935}}{650} \approx 0.281123 < \frac{9}{32}$.
+\begin{enumerate}
+  \item \emph{(Marked-neighborhood count.)} Let $D = (V, A)$ be any Eulerian $4$-cycle-free oriented digraph on $n \ge 1$ vertices with degrees $d_v = d_D^+(v) = d_D^-(v)$, mean degree $d = n^{-1}\sum_v d_v$, second moment $D_2 = \sum_v d_v^2$, and nonadjacent out-neighborhood pair sum $M = \sum_{v \in V} M_v$, where $M_v$ counts unordered pairs in $X_v = O_D(v)$ nonadjacent in $D$. Then $M(D^\rev) = M(D)$ and
+  \begin{equation}\label{eq:marked-nbr-count}
+    D_2 + nd + 2M \;\le\; \frac{n(n^2 - 1)}{12}.
+  \end{equation}
+  \item \emph{(Doubly $d$-regular bound.)} Every doubly $d$-regular $4$-cycle-free oriented digraph on $n > 0$ vertices satisfies
+  \begin{equation}\label{eq:regular-5-18}
+    d \;<\; \frac{5}{18}\,n \;\approx\; 0.277778\,n.
+  \end{equation}
+  \item \emph{(Unconditional binary weighted-Eulerian $\CH(4)$ bound below $9/8$.)} Every Eulerian $4$-cycle-free oriented digraph on $n > 0$ vertices satisfies $|A| < \rho n^2$. Consequently, for every finite $4$-cycle-free oriented digraph $D = (V, A)$ and every probability vector $w \in \Delta_V$ with $Aw = A^\top w$,
+  \begin{equation}\label{eq:nine-eighths}
+    4w^\top A w \;\le\; \frac{2(120 + \sqrt{3935})}{325}\bigl(1 - \|w\|_2^2\bigr) \;<\; \frac{9}{8}\bigl(1 - \|w\|_2^2\bigr),
+  \end{equation}
+  and hence $4w^\top A w + \|w\|_2^2 \le 4\rho - (4\rho - 1)\|w\|_2^2 < \frac{9}{8}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~\textup{(1)}.}
+Complete $H_2(D)$ to a tournament $T$ on $V$ (valid since $H_2(D) \circ H_2(D)^\top = 0$), so $A \subseteq E_T$ is a binary DTM. Put $t_v = d_T^+(v)$. Counting fully marked transitive triples of $D$ at their source gives $\sum_v \binom{d_v}{2} - M(D)$, and counting them at their sink gives $\sum_v \binom{d_v}{2} - M(D^\rev)$ (since $d_D^+(v) = d_D^-(v)$), whence $M(D^\rev) = M(D)$.
+
+For each marked arc $u \to x \in A$, the transitive triples $(u, y, x) \in \Delta_2(T)$ with hypotenuse $(u, x)$ include all pairs $\{y, x\} \subseteq X_u$ with $y \to x$ in $T$ (numbering $\sum_u \binom{d_u}{2}$ over all $u \to x$) and all pairs $\{u, y\} \subseteq I_D(x)$ with $u \to y$ in $T$ (also numbering $\sum_x \binom{d_x}{2}$); their intersection consists precisely of the fully marked transitive triples of $D$, numbering $\sum_v \binom{d_v}{2} - M$. By inclusion--exclusion, $\sum_{e \in A} h_T(e) \ge \sum_v \binom{d_v}{2} + M$. Summing the arc balance law \eqref{eq:arc-balance} over $e \in A$ cancels $\sum_{u\to x}(t_x - t_u) = 0$ by Eulerian balance, yielding
+\[
+  \frac{D_2 + nd}{2} + M \;=\; \sum_{v \in V}\binom{d_v}{2} + nd + M \;\le\; \sum_{e \in A}\bigl(h_T(e) + 1\bigr) \;=\; \sum_{e \in A} c_3(e) \;\le\; |\mathcal{C}_3(T)| \;\le\; \frac{n(n^2 - 1)}{24},
+\]
+where the last step uses Moon's identity from Theorem~\ref{thm:hodge-two-sqrt3}(1). Multiplying by $2$ gives \eqref{eq:marked-nbr-count}.
+
+\emph{Selected-arc double counting.}
+Fix real parameters $0 \le p_v \le d_v$ ($v \in V$). On each $X_v = O_D(v)$, choose a linear ordering from Lemma~\ref{lem:liang-xu-4} with at most $M_v/2$ backward arcs. If $x \in X_v$ has $i \in \{0, \dots, d_v - 1\}$ vertices after it in this ordering, assign weight $\alpha_{vx} = \max(0, \min(1, p_v - i)) \in [0, 1]$, so $\sum_{x \in X_v} \alpha_{vx} = p_v$. Put $\eta_x = \sum_{v \in I_D(x)} \alpha_{vx} \in [0, d_x]$, $P = \sum_v p_v = \sum_x \eta_x$, and $E = \sum_x d_x(p_x - \eta_x)$. For each arc $v \to x \in A$, partition $X_v \setminus \{x\}$ into $s_{vx} = |X_v \cap O_D(x)|$, $l_{vx} = |X_v \cap I_D(x)|$, and $g_{vx} = d_v - 1 - s_{vx} - l_{vx}$ (nonneighbors of $x$ in $X_v$), and write $S, L, G$ for their $\alpha$-weighted sums over all arcs $v \to x$.
+
+First, since $X_v \cup O_D(x) \subseteq O_T(v)$ (as $A \cup A^2 \subseteq T$), inclusion--exclusion gives $s_{vx} \ge d_v + d_x - t_v$, so multiplying by $\alpha_{vx}$ and summing yields
+\begin{equation}\label{eq:sel-S-lower}
+  S \;\ge\; \sum_{v \in V} p_v(2d_v - t_v) - E.
+\end{equation}
+Second, in the chosen ordering of $X_v$, a vertex $x$ with $i$ vertices after it has at most $i$ forward neighbors and nonneighbors combined after it, while backward arcs total at most $M_v/2$ and unordered nonadjacent pairs total $M_v$ (each counted at most once from its later endpoint). For $p_v = j + \delta$ with $j = \lfloor p_v \rfloor$ and $\delta \in [0, 1)$, the weighted sum of $i$ is $\binom{j}{2} + j\delta \le p_v^2/2$. Hence
+\begin{equation}\label{eq:sel-SG-upper}
+  S \;\le\; \frac{1}{2}\sum_{v \in V} p_v^2 + \frac{M}{2},
+  \qquad
+  S + G \;\le\; \frac{1}{2}\sum_{v \in V} p_v^2 + \frac{3M}{2}.
+\end{equation}
+Third, $l_{vx}$ is the out-degree of $v$ inside $I_D(x)$ (which has size $d_x$). Any $j$ vertices of $I_D(x)$ have at most $\binom{j}{2}$ internal arcs and at most $j(d_x - j)$ arcs to the remaining $d_x - j$ vertices, so the sum of the $j$ largest values of $l_{vx}$ is at most $j(d_x - \frac{1}{2}) - \frac{j^2}{2}$. Maximizing $\sum_{v \in I_D(x)} \alpha_{vx} l_{vx}$ over $\alpha_{vx} \in [0, 1]$ with $\sum_v \alpha_{vx} = \eta_x$ places weight $1$ on the largest entries first, and linear interpolation lies below the concave quadratic $\eta_x(d_x - \frac{1}{2}) - \frac{1}{2}\eta_x^2$; summing over $x$ gives
+\begin{equation}\label{eq:sel-L-upper}
+  L \;\le\; \sum_{x \in V}\!\left(\eta_x\!\left(d_x - \frac{1}{2}\right) - \frac{\eta_x^2}{2}\right).
+\end{equation}
+Combining \eqref{eq:sel-S-lower} with the first bound of \eqref{eq:sel-SG-upper} and averaging with the reversed digraph $D^\rev$ (using the same $p_v$, the identity $M(D^\rev) = M(D)$, and $t_v + (n - 1 - t_v) = n - 1 < n = 2m_0$ where $m_0 = n/2$) yields
+\begin{equation}\label{eq:sel-avg}
+  \sum_{v \in V}\!\left(p_v(2d_v - m_0) - \frac{p_v^2}{2}\right) \;\le\; \frac{M}{2} + \overline{E},
+\end{equation}
+where $\overline{E}$ denotes the average of $E$ over $D$ and $D^\rev$. On the other hand, in each orientation $S + G + L = \sum_v p_v(d_v - 1)$, so substituting the second bound of \eqref{eq:sel-SG-upper} and \eqref{eq:sel-L-upper} yields
+\begin{equation}\label{eq:sel-E-bound}
+  E + \frac{1}{2}\sum_{v \in V}(\eta_v^2 - p_v^2) \;\le\; \frac{3M + P}{2}.
+\end{equation}
+
+\emph{Part~\textup{(2)}.}
+If $D$ is doubly $d$-regular, then $E = 0$ identically. Setting $p_v = (2d - m_0)_+ \le d$ (valid since $2d \le n - 1 < 2m_0$) in \eqref{eq:sel-avg} gives $\frac{1}{2}n(2d - m_0)_+^2 \le M/2$, i.e., $M \ge n(2d - m_0)_+^2$. Inserting this into \eqref{eq:marked-nbr-count} gives
+\[
+  d^2 + d + 2(2d - m_0)_+^2 \;\le\; \frac{n^2 - 1}{12}.
+\]
+At $d = 5n/18$, we have $2d - m_0 = n/18 > 0$ and $d^2 + 2(2d - m_0)^2 = \frac{25 + 2}{324}n^2 = \frac{n^2}{12}$, leaving $d \le -1/12$, impossible. Because the left-hand side is strictly increasing in $d \ge 0$, we conclude $d < 5n/18$, proving \eqref{eq:regular-5-18}.
+
+\emph{Part~\textup{(3)}.}
+To prove $|A| < \rho n^2$ (i.e.\ $d/n < \rho$) for an arbitrary Eulerian $4$-cycle-free digraph, assume $d \ge \frac{7}{25}n$ (since $\frac{7}{25} = 0.28 < \rho$). Set $h_0 = \frac{11}{50}n$, $c_0 = \frac{15}{4}$, $p_v = (d_v - h_0)_+$, $t'_v = (h_0 - d_v)_+$, $u_v = \eta_v - p_v$, and $V_2 = D_2 - nd^2 = \sum_v (d - d_v)^2 \ge 0$. Since $\sum_v u_v = 0$, $d_v - p_v = h_0 - t'_v$, and $t'_v p_v = 0$, \eqref{eq:sel-E-bound} rewrites as $\sum_v \bigl(\frac{1}{2}u_v^2 + t'_v \eta_v\bigr) \le \frac{3M + P}{2}$. Completing squares in $E = \sum_v (d - d_v)u_v$ yields
+\begin{equation}\label{eq:low-deg-E}
+  E \;\le\; \frac{c_0 V_2}{2} + \frac{3M + P}{2c_0} - \sum_{v \in V} R_v,
+  \qquad
+  R_v = \frac{\bigl(u_v - c_0(d - d_v)\bigr)^2}{2c_0} + \frac{t'_v \eta_v}{c_0}.
+\end{equation}
+Write $\phi_v(p) = p(2d_v - m_0) - \frac{1}{2}p^2$ and $g = d - h_0 \ge \frac{3}{50}n = m_0 - 2h_0$, so $c_0 g \ge \frac{45}{200}n > h_0$. We claim that pointwise for every $v \in V$,
+\begin{equation}\label{eq:low-deg-corr}
+  \phi_v(p_v) + R_v \;\ge\; \phi_v(d_v - h_0).
+\end{equation}
+If $d_v \ge h_0$, then $p_v = d_v - h_0$ and $R_v \ge 0$. If $d_v < h_0$, set $t = h_0 - d_v > 0$, so $p_v = 0$, $u_v = \eta_v \in [0, h_0 - t]$, and direct expansion gives
+\[
+  R_v \;=\; tg + \!\left(1 - \frac{1}{2c_0}\right)\!t^2 + \frac{\bigl(\eta_v - c_0(g + t) + t\bigr)^2}{2c_0}.
+\]
+Because $\eta_v \le h_0 - t \le c_0 g - t$, we have $\eta_v - c_0(g + t) + t \le -c_0 t < 0$, so the squared term is at least $\frac{c_0}{2}t^2$; using $1 - \frac{1}{2c_0} + \frac{c_0}{2} = \frac{163}{60} > \frac{3}{2}$ and $g \ge m_0 - 2h_0$ gives $R_v \ge t(m_0 - 2h_0) + \frac{3}{2}t^2 = \phi_v(-t)$, proving \eqref{eq:low-deg-corr}.
+
+Averaging \eqref{eq:low-deg-E}--\eqref{eq:low-deg-corr} over $D$ and $D^\rev$, substituting into \eqref{eq:sel-avg}, and bounding $P \le nd$ gives
+\[
+  \frac{3}{2}D_2 - (m_0 + h_0)nd + n\!\left(m_0 h_0 - \frac{h_0^2}{2}\right)
+  \;\le\; \frac{9}{10}M + \frac{15}{8}V_2 + \frac{2}{15}nd.
+\]
+Multiplying by $\frac{20}{9}$, eliminating $2M$ via \eqref{eq:marked-nbr-count} ($2M \le \frac{n(n^2-1)}{12} - D_2 - nd$), and putting $z = d/n$ yields
+\[
+  n^3\!\left(\frac{13}{3}z^2 - \frac{8}{5}z + \frac{161}{1500}\right)
+  + \frac{1}{6}V_2 + \frac{19}{27}nd + \frac{n}{12} \;\le\; 0.
+\]
+Hence $\frac{13}{3}z^2 - \frac{8}{5}z + \frac{161}{1500} < 0$. Its larger root is $\rho = \frac{120 + \sqrt{3935}}{650}$ (at $z = \frac{9}{32}$ the quadratic equals $\frac{41}{384000} > 0$), so $d/n < \rho < \frac{9}{32}$ unconditionally.
+
+Finally, for a general weighted-Eulerian $4$-cycle-free pair $(D, w)$, restricting to $\supp(w)$ and approximating $w$ by positive rational Eulerian vectors $w_i = a_i/B$ (via rational Gaussian elimination on the linear system $Aw = A^\top w$, $\sum w_i = 1$) allows replacing vertex $i$ by $a_i$ independent clones with complete joins, yielding an unweighted Eulerian $4$-cycle-free digraph on $B$ vertices and hence $w^\top A w \le \rho$ by continuity. To recover the diagonal factor $1 - \|w\|_2^2$, iterate lexicographic self-substitution of $(D, w)$ inside every vertex with product weights (preserving both $4$-freeness and weighted-Eulerian balance): with $a = w^\top A w$ and $s = \|w\|_2^2$, the $r$-fold iterate has quadratic density $a(1 + s + \cdots + s^{r-1}) \le \rho$. If $s = 1$, then $w$ is a point mass and $a = 0$; if $s < 1$, letting $r \to \infty$ gives $a/(1 - s) \le \rho$, i.e., $4w^\top A w \le 4\rho(1 - \|w\|_2^2)$, proving \eqref{eq:nine-eighths}.
+\end{proof}
+
+\begin{remark}[Binary vs.\ fractional scope]\label{rem:binary-vs-fractional-nine-eighths}
+Theorem~\ref{thm:nine-eighths} uses binary marked neighborhoods (via $M_v$ and Lemma~\ref{lem:liang-xu-4}) and therefore improves only the binary weighted-Eulerian $\CH(4)$ constant; the fractional tournament polytope bound $\LP_{\mathrm{sym}}(T) < \frac{2}{\sqrt{3}}\binom{n}{2}$ of Theorem~\ref{thm:hodge-two-sqrt3}(2) remains unchanged. Likewise, the cyclic balancing lift of Theorem~\ref{thm:dtm-equiv}(1) adds a large balanced background of arcs and therefore transfers the sharp constant $1$, not a multiplicative constant $> 1$, to unbalanced binary DTMs.
+\end{remark}

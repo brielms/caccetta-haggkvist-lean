@@ -53,6 +53,60 @@ Assign color $0 \pmod{2q+1}$ to every mark, and across each gap of size $g$ use 
 A union bound over $i = 1, \dots, M$ gives a sample where every vertex has more than $M/q$ out-neighbors in the sample (counting multiplicity). Passing to the empirical law (or replacing repeated labels by independent twin copies, which preserves $q$-freeness) yields a strict test on at most $M$ vertices, mapping into $G_{2(M+3)q}$ by~(3).
 \end{proof}
 
+The linear window depth $2(M_0+3)q$ of Theorem~\ref{thm:window-embed}(3) arises from scanning the $M_0$ vertex labels one by one. Using Cole--Vishkin local color reduction and doubling-scale thinning on $q$-distinct words compresses the universal embedding depth exponentially to $O(q(1 + \log^* M_0))$, and an explicit subdivided-circle obstruction proves that this $O(q(1 + \log^* M_0))$ rate is sharp up to constants for general fixed-$q$ embeddings.
+
+Let $t(M_0)$ be the number of iterations of the map $M \mapsto 2\lceil \log_2 M\rceil$, starting at $M = M_0$, needed to reach $M \le 6$ (for $M \ge 7$ this strictly decreases, and $t(M_0) = O(1 + \log^* M_0)$ because two iterations at $M \ge 2^{16}$ satisfy $2\log_2(2(\log_2 M + 1)) + 2 \le \log_2 M$). Define
+\begin{equation}\label{eq:compressed-depth}
+  R_* \;=\; 3(q+1)\bigl(t(M_0) + 10\bigr) + 2q + 1,
+  \qquad
+  K(q, M_0) \;=\; 2\min\bigl\{(M_0+3)q,\; R_*\bigr\}.
+\end{equation}
+Also define the iterated exponential tower $B_0(c) = c$ and $B_{j+1}(c) = 2^{B_j(c)}$ for $j \ge 0$.
+
+\begin{theorem}[Compressed universal host depth, extremal rate, and fixed-depth obstruction]\label{thm:compressed-embed}
+Fix an integer $q \ge 3$ and let $\{G_k\}_{k \ge 0}$ be the recursive host tower above $G_0 = C_{2q+1}^{1,2}$.
+\begin{enumerate}
+  \item \emph{(Compressed universal embedding.)} Every $q$-free oriented digraph $F$ of order at most $M_0$ admits a homomorphism
+  \[
+    F \;\longrightarrow\; G_{K(q, M_0)},
+  \]
+  where $K(q, M_0) = O\bigl(q(1 + \log^* M_0)\bigr)$ is given by~\eqref{eq:compressed-depth}.
+  \item \emph{(Two-sided extremal rate.)} Let $\beta_*(q) = \sup\{\beta(F) : F \in \QFree(q)\text{ nonempty}\}$. For every $M_0 \ge q + 1$, putting $a = \lfloor (M_0 - 1)/q\rfloor$ and $k = K(q, M_0)$,
+  \begin{equation}\label{eq:two-sided-rate}
+    \frac{1}{q} - \frac{1}{q(qa + 1)}
+    \;\le\; \beta(G_k)
+    \;\le\; \beta_*(q)
+    \;\le\; \beta(G_k) + \frac{1}{M_0} + \sqrt{\frac{\log(2M_0)}{2M_0}}.
+  \end{equation}
+  \item \emph{(Fixed-depth non-embeddability obstruction.)} For every integer $a \ge 2$, set $r = \lceil q/2\rceil$ and $M_0 = (3(a - 1) + 1)(1 + (a - 1)(r - 1))$. There exists an explicit strongly connected $q$-free oriented digraph $F$ of order $M_0$ such that every homomorphism $F \to G_k$ ($k \ge 0$) forces
+  \begin{equation}\label{eq:fixed-depth-lower}
+    a \;\le\; B_{\lceil k/r\rceil}(5),
+    \qquad\text{hence}\qquad
+    k \;>\; r\bigl(\log^* a - \log^* 5 - 1\bigr).
+  \end{equation}
+  In particular, no fixed depth $k$ can universally embed all strongly connected $q$-free digraphs, and at fixed $q$ the required depth matches $O(q(1 + \log^* M_0))$ up to constants.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~\textup{(1)}.}
+When $(M_0+3)q \le R_*$, the bound is Theorem~\ref{thm:window-embed}(3). Assume therefore $M_0 \ge q + 1$ (if $M_0 \le q$, $F$ has no walk of length $q$ and $L^{K}(F)$ is empty). Because $F$ is $q$-free, any directed walk in $F$ is a finite word over $\{0, \dots, M_0 - 1\}$ in which equal symbols never appear at positive distance at most $q$; since $M_0 \ge q + 1$, any finite such word extends greedily to a bi-infinite $q$-distinct word $w : \Z \to \{0, \dots, M_0 - 1\}$ by avoiding the nearest $q$ symbols on the already-assigned side.
+
+We construct a translation-equivariant local selection on bi-infinite $q$-distinct words in doubling stages. Initially select all of $\Z$ (spacing $r = 1$: consecutive selected sites lie at distance in $[r, 2r - 1]$). Given a local selection with spacing $r < q + 1$, set $R = \min(2r, q + 1) \le 2r$, and form the directed short-edge graph joining each selected site $i$ to the unique (if any) selected site $j \in (i, i + R)$. Every site has in-degree and out-degree at most $1$, and because $R \le q + 1$, the original symbols $w(i)$ properly $M_0$-color this short-edge graph. Apply $t(M_0)$ Cole--Vishkin color-reduction rounds: in each round, replace each color $c(i)$ by the pair $(b_i, \mathrm{bit}_{b_i}(c(i)))$, where $b_i$ is the lowest bit position in which $c(i)$ differs from the color of its short-edge successor (or $b_i = 0$ if it has none). Two adjacent vertices cannot receive the same output pair, since equal bit positions would pair opposite bits; if the input palette has size $M$, the output palette has size at most $2\lceil \log_2 M\rceil$. After $t(M_0)$ rounds, all colors lie in $\{0, \dots, 5\}$.
+
+Next perform a $6$-round greedy maximal independent set scan over colors $c = 0, \dots, 5$, keeping a site of color $c$ if no previously kept site lies within distance $R - 1$. The resulting kept set has minimum spacing at least $R$ (nonconsecutive old sites are at distance $\ge 2r \ge R$) and covers every old site within distance $R - 1$, so every gap $g$ between consecutive kept sites satisfies $R \le g \le 2(R - 1) + (2r - 1) < 4R$. Finally, for every kept gap of length $g \in [2R, 4R - 1]$, insert its lower integer midpoint $\lfloor g/2\rfloor$ to the right of its left endpoint; the two resulting sub-gaps both lie in $[R, 2R - 1]$. The Cole--Vishkin rounds and $6$-color MIS scan each inspect distance $R - 1$ per round, and midpoint insertion inspects distance at most $4R$, so the stage raises the locality radius by at most $(t(M_0) + 6)(R - 1) + 4R \le (t(M_0) + 10)R$.
+
+Iterating $r \mapsto \min(2r, q + 1)$ until $r = q + 1$, the doubling sum of stage targets $R$ is at most $3(q + 1)$ (geometric doubling plus at most one truncated final step), giving a local mark set with all consecutive gaps in $[q + 1, 2q + 1]$ at radius at most $3(q + 1)(t(M_0) + 10)$. Assigning color $0 \pmod{2q+1}$ to every mark and filling each gap $g \in [q+1, 2q+1]$ with $2q+1-g$ steps of size $2$ followed by $2g - (2q+1)$ steps of size $1$ determines the color of any site from its radius-$R_*$ window. Hence coloring each $2R_*$-edge walk of $F$ by the color of its middle vertex gives a homomorphism $L^{2R_*}(F) \to G_0$, and Theorem~\ref{thm:window-embed}(1) yields $F \to G_{2R_*}$.
+
+\emph{Part~\textup{(2)}.}
+The left inequality in~\eqref{eq:two-sided-rate} follows by embedding the $q$-free circulant $F_a = C_{qa+1}^{1,\dots,a}$ (order $qa + 1 \le M_0$, $\beta(F_a) = a/(qa+1) = \frac{1}{q} - \frac{1}{q(qa+1)}$) into $G_k$ via~(1), and the middle inequality follows from $q$-freeness of $G_k$. For the right inequality, take any finite $q$-free digraph $F$ and law $w \in \Delta_{V(F)}$ scoring at least $b$ on its support, and draw $M_0$ independent samples $X_1, \dots, X_{M_0} \sim w$. Conditioned on $X_i$, the $M_0 - 1$ indicators $\mathbf{1}_{X_i \to X_j}$ ($j \ne i$) are independent Bernoulli variables with mean at least $b$. Since a centered Bernoulli variable has $\log\E e^{\theta(X - \E X)} \le \theta^2/8$ (its second derivative is a tilted Bernoulli variance $\le 1/4$), Hoeffding's Chernoff bound at $\theta = -4u/(M_0 - 1)$ bounds the probability that the sum falls below $(M_0 - 1)b - u$ by $\exp(-2u^2/(M_0 - 1)) < \exp(-2u^2/M_0)$. Taking $u = \sqrt{M_0 \log(2M_0)/2}$ gives failure probability $< 1/(2M_0)$ per $i$, so by a union bound some realization achieves empirical score at least $\frac{M_0 - 1}{M_0}b - \frac{u}{M_0} \ge b - \frac{1}{M_0} - \sqrt{\frac{\log(2M_0)}{2M_0}}$ at every sampled vertex (combining repeated labels). Embedding the induced subgraph of at most $M_0$ vertices into $G_k$ by~(1) and taking the supremum over $b < \beta_*(q)$ proves~\eqref{eq:two-sided-rate}.
+
+\emph{Part~\textup{(3)}.}
+Start with the oriented circulant $H = C_{3(a-1)+1}^{1,\dots,a-1}$ on $m_0 = 3(a - 1) + 1$ vertices with forward steps $1, \dots, a - 1$. Since $3(a - 1) < m_0$, $H$ is strongly connected and $3$-free (girth $\ge 4$), and $\{0, \dots, a - 1\}$ induces a transitive tournament of order $a$. Subdivide every arc of $H$ into a directed path of length $r = \lceil q/2\rceil$ using $r - 1$ fresh internal vertices per arc, producing a strongly connected digraph $F$ of order $M_0 = m_0(1 + (a - 1)(r - 1))$. Every directed cycle in $F$ must traverse whole $r$-edge subdivisions and therefore projects to a directed cycle in $H$ of length at least $4$, giving cycle length at least $4r > q$; thus $F \in \QFree(q)$.
+
+Now suppose $F \to G_k$, equivalently $c : L^k(F) \to C_N^{1,2}$ ($N = 2q + 1$). Put $m = \lceil k/r\rceil$, so $mr \ge k$. Every $m$-edge walk $W$ in $H$ expands to an $(mr)$-edge walk $\widetilde{W}$ in $F$; assign $W$ the block color $\lfloor c(\widetilde{W}_{[0,k]}) / r \rfloor \in \{0, 1, 2, 3, 4\}$ (well-defined since $N = 2q + 1 \le 5r$). If $W_1 \to W_2$ is an arc in $L^m(H)$, their expansions sit at offsets $0$ and $r$ inside the expansion of the joining $(m+1)$-edge walk, so $c(\widetilde{W}_2) - c(\widetilde{W}_1)$ is a sum of $r$ steps in $\{1, 2\}$ modulo $N$, lying in $[r, 2r] \pmod{N}$. Because $3r \le N$, the circular distance between $c(\widetilde{W}_1)$ and $c(\widetilde{W}_2)$ is at least $r$, preventing them from falling in the same size-$r$ block. Hence $L^m(H)$ admits a proper $5$-coloring. Finally, any proper $t$-coloring of $L(G)$ pulls back to a proper $2^t$-coloring of $G$ by assigning each vertex $u$ the set of colors on its outgoing arcs (if $u \to v$, the color of $(u,v)$ lies in $u$'s set and cannot appear on any arc leaving $v$). Iterating $m$ times yields a proper $B_m(5)$-coloring of $H$. Since $H$ contains a transitive clique of order $a$, we conclude $a \le B_m(5)$, proving~\eqref{eq:fixed-depth-lower}.
+\end{proof}
+
 \subsection{Unconditional cyclic-interval descent through depth $q$}\label{subsec:interval-descent}
 
 Recall $N = 2q+1$. For $1 \le \ell \le N - 1$, let $D_\ell$ be the digraph whose vertices are all nonempty cyclic intervals $[a, b] \subseteq \Z/N\Z$ of cardinality at most $\ell$, with an arc $[a, b] \to [c, e]$ whenever there exist integer lifts satisfying

@@ -1,22 +1,22 @@
 \section{Machine-checked formalization in Lean~4}\label{app:lean}
 
-A substantial core of the theory developed in this monograph has been formalized and machine-checked in Lean~4.35 with Mathlib under \texttt{LeanCH/DATG/}. The formalization comprises \textbf{32 reusable library modules} totaling over 98{,}000 lines of Lean code, together with a 430-line capstone module \texttt{LeanCH/DATG/Capstone.lean} that imports all 32 library modules and isolates the remaining open closure targets as 16 explicit \texttt{done} goals.
+A substantial core of the theory developed in this monograph has been formalized and machine-checked in Lean~4.35 with Mathlib under \texttt{LeanCH/DATG/}. The formalization comprises \textbf{35 reusable library modules} totaling 108{,}675 lines of Lean code, together with a 449-line capstone module \texttt{LeanCH/DATG/Capstone.lean} (109{,}124 lines across all 36 files) that imports all 35 library modules and isolates the remaining open closure targets as 17 explicit \texttt{done} goals.
 
-Every single one of the 32 library modules compiles with exit code~$0$, zero warnings, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero custom axioms, and no heartbeat overrides. Every public theorem in these 32 modules has been verified via \texttt{\#print axioms} to depend strictly on the standard Lean~4 axioms
+Every single one of the 35 library modules compiles with exit code~$0$, zero warnings, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero custom axioms, and no heartbeat overrides. Every public theorem in these 35 modules has been verified via \texttt{\#print axioms} to depend strictly on the standard Lean~4 axioms
 \[
   [\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}].
 \]
-The capstone file \texttt{LeanCH/DATG/Capstone.lean} compiles with zero warnings, zero \texttt{sorry}, and fails strictly at its 16 explicit \texttt{done} lines (listed in Appendix~\ref{app:open} and Table~\ref{tab:open-summary}).
+The capstone file \texttt{LeanCH/DATG/Capstone.lean} compiles with zero warnings, zero \texttt{sorry}, and fails strictly at its 17 explicit \texttt{done} lines (listed in Appendix~\ref{app:open} and Table~\ref{tab:open-summary}).
 
 \subsection{Architectural overview}
 
 {\sloppy\renewcommand{\_}{\textunderscore\allowbreak}
-All declarations reside in \texttt{namespace DATG.Capstone}. The 32 library modules are organized into four dependency layers aligned with Parts~I--IV of this monograph:
+All declarations reside in \texttt{namespace DATG.Capstone}. The 35 library modules are organized into four dependency layers aligned with Parts~I--IV of this monograph:
 \begin{itemize}
   \item \textbf{Foundations, cones, and minimal supports} (7 modules): \texttt{Core.lean}, \texttt{HodgeAndFredholm.lean}, \texttt{OAIAndMinimalCE.lean} (importing the vendored proof of Seymour's second-neighborhood conjecture), \texttt{GapComplex.lean}, \texttt{AllQTower.lean}, \texttt{AllQOAIAndL02.lean}, and \texttt{CayleyPBAndL03.lean}.
   \item \textbf{Half-radius matrices, complementary-ball games, and power-ball expansion} (16 modules): \texttt{HalfRadius.lean}, \texttt{AutoReversalL02.lean}, \texttt{MEQC2AndLinialShoshani.lean}, \texttt{SkewPencilAndDeletion.lean}, \texttt{MultiRootBounds.lean}, \texttt{ClosureReductions.lean}, \texttt{AllQComplementaryGames.lean}, \texttt{AllQPowerBall.lean}, \texttt{SylvesterKonigHall.lean}, \texttt{ParabolicAndPKER.lean}, \texttt{BHallAndDetuning.lean}, \texttt{InRegularPKERAndIsotonePE.lean}, \texttt{SixRegularCH4AndBHall.lean}, \texttt{IrregularPKERAndStrongPE.lean}, \texttt{VertexTransitiveBHallAndCommutant.lean}, and \texttt{ThreeRegAllKPBAndIntervalPE.lean}.
-  \item \textbf{Directed flag Hodge theory, complementary pencils, walk covariance, and analytic resolvents} (7 modules): \texttt{GeneralReductionsAndTransfer.lean}, \texttt{TournamentFlagAndHodge.lean}, \texttt{AllQComplementaryPencil.lean}, \texttt{GirthPartitionCohomology.lean}, \texttt{WalkCovarianceAndWitnessBridge.lean}, \texttt{AnalyticResolventDATG.lean}, and \texttt{SimplicialHodgeAndCirculants.lean}.
-  \item \textbf{Recursive hosts, determinant sign, and positive word-counting equivalence} (2 modules): \texttt{RecursiveHostAndTransfer.lean} and \texttt{MinimalDetSignAndWordBound.lean}.
+  \item \textbf{Directed flag Hodge theory, complementary pencils, walk covariance, and analytic resolvents} (8 modules): \texttt{GeneralReductionsAndTransfer.lean}, \texttt{TournamentFlagAndHodge.lean}, \texttt{AllQComplementaryPencil.lean}, \texttt{GirthPartitionCohomology.lean}, \texttt{WalkCovarianceAndWitnessBridge.lean}, \texttt{AnalyticResolventDATG.lean}, \texttt{SimplicialHodgeAndCirculants.lean}, and \texttt{WeightedEulerianNineEighths.lean}.
+  \item \textbf{Recursive hosts, determinant sign, half-circle breach, compressed depth, and winding} (4 modules): \texttt{RecursiveHostAndTransfer.lean}, \texttt{MinimalDetSignAndWordBound.lean}, \texttt{HalfCircleBreachAndWinding.lean}, and \texttt{CompressedHostDepthAndCriterion.lean}.
 \end{itemize}
 }
 
@@ -70,10 +70,10 @@ Exact deletion test $\rho(HD) < 1$ and private-representative dichotomy
   & \texttt{RecursiveHost\allowbreak AndTransfer.lean}
   & \texttt{exact\_deletion\_test}, \texttt{private\_representative\_alternative}, \texttt{outside\_schur\_perturbation\_impossible}
   & Lean~4.35 \\
-Simultaneous outside-column duality with old-row slack (Thm.~\ref{thm:outside-schur}(2))
-  & \emph{queued}
-  & ---
-  & Paper \\
+Simultaneous outside-column duality with old-row slack and homomorphism rigidity (Thm.~\ref{thm:outside-schur}(2--3))
+  & \texttt{HalfCircleBreach\allowbreak AndWinding.lean}
+  & \texttt{outside\_schur\_simultaneous\_duality}, \texttt{outside\_schur\_single\_tie\_bound}, \texttt{level\_maximizer\_homomorphism\_rigidity}
+  & Lean~4.35 \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Part~II: Complementary-ball pencils, parabolic cuts, and power-ball expansion}} \\
 \midrule
@@ -124,6 +124,10 @@ General-graph Hodge--KBS identity and two-mode tight circulants (Thm.~\ref{thm:h
   & \texttt{SimplicialHodge\allowbreak AndCirculants.lean}
   & \texttt{general\_graph\_hodge\_kbs\_identity}, \texttt{harmonic\_fraction\_sandwich\_upper}, \texttt{intervalCirculant\_twoMode\_split\_and\_fraction}, \texttt{intervalCirculant\_upLaplacian\_sos\_maximality}
   & Lean~4.35 \\
+Binary marked-neighborhood ordering ($m=4$ Liang--Xu), $d < 5n/18$, and $< 9/8$ weighted-Eulerian $\CH(4)$ (Lem.~\ref{lem:liang-xu-4}, Thm.~\ref{thm:nine-eighths})
+  & \texttt{WeightedEulerian\allowbreak NineEighths.lean}
+  & \texttt{qfree4\_exists\_liang\_xu\_order}, \texttt{eulerian\_qfree4\_marked\_neighborhood\_count}, \texttt{doublyRegular\_qfree4\_lt\_five\_eighteenths}, \texttt{weightedEulerian\_qfree4\_nine\_eighths\_bound}
+  & Lean~4.35 \\
 Girth-partition cohomology and gap-connectivity (Thm.~\ref{thm:girth-cohom}(1,2 core,4,5 core); $F_t$ \& $\kappa_{\mathrm{vert}}$ Paper)
   & \texttt{GirthPartition\allowbreak Cohomology.lean}
   & \texttt{girthPartition\_fourCycleDiagIncl\_cumBall}, \texttt{qfree4\_excess\_eq\_C21\_cohomology}, \texttt{qfree\_iff\_exists\_complementaryHost}
@@ -139,6 +143,10 @@ Maximal-biclique right adjoint $R$, host tower $\{G_k\}$, window bound (Thm.~\re
   & \texttt{RecursiveHost\allowbreak AndTransfer.lean}
   & \texttt{lineDigraph\_hom\_iff\_bicliqueAdj\_hom}, \texttt{qfree\_hom\_hostTower\_explicit}, \texttt{literalAllQCH\_iff\_no\_strict\_test\_on\_tower\_antichains}
   & Lean~4.35 + Paper \\
+Compressed $O(q(1+\log^* M_0))$ universal embedding and fixed-depth non-embeddability (Thm.~\ref{thm:compressed-embed}(1,3); Thm.~\ref{thm:compressed-embed}(2) Paper)
+  & \texttt{CompressedHostDepth\allowbreak AndCriterion.lean}
+  & \texttt{qfree\_hom\_hostTower\_compressed}, \texttt{fixed\_depth\_non\_embeddability}
+  & Lean~4.35 + Paper \\
 Host descent through depth $k \le q$
   & \texttt{RecursiveHost\allowbreak AndTransfer.lean}
   & \texttt{cyclicIntervalHost\_no\_strict\_test}, \texttt{hostTower\_no\_strict\_test\_le\_q}
@@ -151,22 +159,26 @@ Positive word-counting equivalence, explicit factor-$2$ margin, and cone probabi
   & \texttt{MinimalDetSign\allowbreak AndWordBound.lean}
   & \texttt{wordCountZm\_eq\_wordIntegralZm}, \texttt{wordCountZm\_upper\_bound}, \texttt{wordCountZm\_lower\_bound}, \texttt{wordBound\_criterion\_equiv\_literalAllQCH}, \texttt{wordCountZm\_cone\_prob\_identity}, \texttt{wordCountZm\_small\_t\_growth\_rate}
   & Lean~4.35 \\
-Depth $k \le 2q - 1$ half-circle breach $\beta(G_k) = 2/(2q+1)$ (Thm.~\ref{thm:intro-host}) and sharpened word bound~\eqref{eq:word-sharpened}
-  & \emph{queued}
-  & ---
-  & Paper \\
+Compressed-depth restricted word-bound equivalence (Cor.~\ref{cor:restricted-compressed})
+  & \texttt{CompressedHostDepth\allowbreak AndCriterion.lean}
+  & \texttt{restricted\_wordBound\_compressed\_equiv\_literalAllQCH}
+  & Lean~4.35 \\
+Depth $k \le 2q - 1$ half-circle breach $\beta(G_k) = 2/(2q+1)$, unique minimizer, and sharpened word bound~\eqref{eq:word-sharpened} (Thm.~\ref{thm:host-2q-minus-1}(1--2); Thm.~\ref{thm:host-2q-minus-1}(3) mask form Paper)
+  & \texttt{HalfCircleBreach\allowbreak AndWinding.lean}
+  & \texttt{hostTower\_exact\_optimum\_le\_2q\_sub\_one}, \texttt{baseHost\_exact\_optimum\_and\_unique\_minimizer}, \texttt{hostTower\_sharpened\_word\_bound\_le\_2q\_sub\_one}
+  & Lean~4.35 + Paper \\
 Multiscale nonreal modes and $\Omega(\log q)$ disjoint bands (Thm.~\ref{thm:nonreal-modes})
   & \emph{queued}
   & ---
   & Paper \\
 Common-parent energy transfer and forced loss~\eqref{eq:forced-loss} (Prop.~\ref{prop:common-parent})
-  & \emph{queued}
-  & ---
-  & Paper \\
-Arbitrary-depth quantitative winding obstruction (Thm.~\ref{thm:winding})
-  & \emph{queued}
-  & ---
-  & Paper \\
+  & \texttt{HalfCircleBreach\allowbreak AndWinding.lean}
+  & \texttt{common\_parent\_energy\_transfer}
+  & Lean~4.35 \\
+Arbitrary-depth marked-edge and $(q-1)$-prefix alternating-rectangle winding obstruction (Thms.~\ref{thm:winding}, \ref{thm:long-prefix-winding}; Prop.~\ref{prop:obstructions-2q} Paper)
+  & \texttt{HalfCircleBreach\allowbreak AndWinding.lean}
+  & \texttt{intervalStateData\_no\_strict\_test\_and\_min\_order}, \texttt{long\_prefix\_zero\_rect\_implies\_no\_strict\_test}, \texttt{winding\_hitting\_set\_quantitative\_bounds}, \texttt{marked\_edge\_winding\_quantitative\_bounds}
+  & Lean~4.35 + Paper \\
 \end{longtable}
 }
 
@@ -174,21 +186,21 @@ Arbitrary-depth quantitative winding obstruction (Thm.~\ref{thm:winding})
 
 We conclude by stating the five exact unresolved problems standing between the theorems proved in this monograph and Conjecture~\ref{conj:ch}. In each case, the reduction from the problem to unrestricted or weighted-Eulerian $\CH(q)$ is proved unconditionally in the text and (except where noted) machine-checked in \texttt{LeanCH/DATG/Capstone.lean}.
 
-\begin{openproblem}[Positive word-counting bound, depth $k \ge 2q$, and winding]\label{op:word-winding}
-For each integer $q \ge 3$, prove any one of the following equivalent statements (Theorem~\ref{thm:word-counting} and Theorem~\ref{thm:host-2q-minus-1}):
+\begin{openproblem}[Positive word-counting bound, depth $k \ge 2q$, and long-prefix winding]\label{op:word-winding}
+For each integer $q \ge 3$, prove any one of the following equivalent statements (Theorem~\ref{thm:word-counting}, Corollary~\ref{cor:restricted-compressed}, Theorem~\ref{thm:host-2q-minus-1}, and Theorem~\ref{thm:long-prefix-winding}):
 \begin{enumerate}
-  \item For every $N \ge q+1$, setting $k = 2(N+3)q$, $K_0 = 2N+1$, $t = 1/K_0$, and $m = 64 K_0^3 \lceil \log_2 K_0\rceil$, every strongly connected induced antichain $A$ of order $h \le N$ in $G_k$ satisfying $(-1)^{h+1}\det A > 0$ obeys $Z_m(A,t)(1+t)^{q(m+1)} \le 1$.
-  \item No depth $k \ge 2q$ of the recursive host tower $\{G_k\}$ admits a strict supported $1/q$-test (the range $k \le 2q-1$ is closed by Theorem~\ref{thm:host-2q-minus-1}).
-  \item On every minimal strict support at a first failing depth $k \ge 2q$ (with $Ax = A^\top p = \one$, $s < q$, and $\delta = 1 - bs > 1/(2q+1)$), construct a homomorphism $L^k(F) \to C_{2q+1}^{1,2}$ and reference futures $\{f_v\}$ whose marked jump-edge set $B$ violates~\eqref{eq:winding-bounds} for either $z = x$ or $z = p$.
+  \item For every $N \ge q+1$, setting $k = K(q, N) = O(q(1 + \log^* N))$, $K_0 = 2N+1$, $t = 1/K_0$, and $m = 64 K_0^3 \lceil \log_2 K_0\rceil$, every admissible strongly connected induced antichain $A$ of order $h \le N$ in $G_k$ (satisfying $(-1)^{h+1}\det A > 0$, row/column incomparability, $Ax = A^\top y = \one$ with $x, y > 0$, and the $(q-1)$-prefix alternating-rectangle bounds at $\delta_0 = 1/(2q+1)$) obeys $Z_m(A,t)(1+t)^{q(m+1)} \le 1$.
+  \item No depth $k \ge 2q$ of the recursive host tower $\{G_k\}$ admits a strict supported $1/q$-test (the range $k \le 2q-1$ is closed by Theorem~\ref{thm:host-2q-minus-1}, while at $k = 2q$ only a single unit of slack remains in~\eqref{eq:prefix-slack}).
+  \item On every minimal strict support at a first failing depth $k \ge 2q$ (with $Ax = A^\top y = \one$, $s < q$, and $\delta = 1 - b_0 s > 1/(2q+1)$), construct a homomorphism $L^k(F) \to C_{2q+1}^{1,2}$ and an edge or vertex hitting set of its nonzero $(q-1)$-prefix alternating rectangles violating~\eqref{eq:winding-bounds} for either $z = x$ or $z = y$.
 \end{enumerate}
 \end{openproblem}
 
-\begin{openproblem}[Tournament directed-triangle marking]\label{op:dtm}
+\begin{openproblem}[Tournament directed-triangle marking and weighted-Eulerian $\CH(4)$]\label{op:dtm}
 Prove that for every finite tournament $T$ on $n$ vertices and every arc subset $A \subseteq E(T)$ meeting each directed $3$-cycle of $T$ in at most one arc,
 \[
   2\sum_{v \in V(T)} \min\bigl(d_A^+(v),\, d_A^-(v)\bigr) \le \binom{n}{2},
 \]
-or equivalently $\LP_{\mathrm{sym}}(T) \le \binom{n}{2}$. By Theorem~\ref{thm:intro-hodge}, this is equivalent to all-$n$ weighted-Eulerian $\CH(4)$. The simplicial Hodge split currently proves the unconditional all-$n$ bound $\LP_{\mathrm{sym}}(T) < \frac{2}{\sqrt{3}}\binom{n}{2}$ and closes all orders $n \le 7$ exactly.
+or prove the stronger fractional circulation bound $\LP_{\mathrm{sym}}(T) \le \binom{n}{2}$. By Theorem~\ref{thm:dtm-equiv}, the binary inequality is equivalent to all-$n$ weighted-Eulerian $\CH(4)$. In the binary Eulerian setting, the marked-neighborhood ordering method currently proves the unconditional all-$n$ bound $4w^\top A w \le \frac{2(120 + \sqrt{3935})}{325}(1 - \|w\|_2^2) < \frac{9}{8}(1 - \|w\|_2^2)$ and doubly $d$-regular $d < \frac{5}{18}n$ (Theorem~\ref{thm:nine-eighths}), whereas the fractional simplicial Hodge bound currently stands at $\LP_{\mathrm{sym}}(T) < \frac{2}{\sqrt{3}}\binom{n}{2}$ with exact closure for all $n \le 7$ (Theorem~\ref{thm:hodge-two-sqrt3}).
 \end{openproblem}
 
 \begin{openproblem}[Combinatorial $\BHall$ on Eulerian $\QFree(4)$]\label{op:bhall}
@@ -215,11 +227,11 @@ Problem & Target threshold & Current proved barrier & \texttt{Capstone.lean} goa
 \midrule
 Open Prob.~\ref{op:word-winding}\newline (Word bound / host depth / winding)
   & $Z_m(A,t)(1+t)^{q(m+1)} \le 1$; host depth $k \ge 2q$
-  & $\beta(G_k) = \tfrac{2}{2q+1}$ for $k \le 2q-1$; factor $>2$ gap at $k = 2(N+3)q$
-  & \texttt{LiteralAllQCH\_via\_Positive\allowbreak WordBound} (Goal~16) \\[4pt]
-Open Prob.~\ref{op:dtm}\newline (Tournament DTM)
-  & $\LP_{\mathrm{sym}}(T) \le \binom{n}{2}$ (all-$n$ w.-Eulerian $\CH(4)$)
-  & $\LP_{\mathrm{sym}}(T) < \tfrac{2}{\sqrt{3}}\binom{n}{2}$; exact closure for $n \le 7$
+  & $\beta(G_k) = \tfrac{2}{2q+1}$ ($k \le 2q-1$); $K(q,N) = O(q(1+\log^* N))$; $1$-slack $(q-1)$-prefix rect.\ at $k=2q$
+  & \texttt{LiteralAllQCH\_via\_Positive\allowbreak WordBound} (Goal~16), \texttt{LiteralAllQCH\_via\_Compressed\allowbreak RestrictedWordBound} (Goal~17) \\[4pt]
+Open Prob.~\ref{op:dtm}\newline (Tournament DTM / w.-Eulerian $\CH(4)$)
+  & Binary DTM $\le \binom{n}{2}$ (all-$n$ w.-Eulerian $\CH(4)$); fractional $\LP_{\mathrm{sym}}(T) \le \binom{n}{2}$
+  & Binary: $4w^\top A w < \tfrac{9}{8}(1-\|w\|_2^2)$, $d < \tfrac{5}{18}n$; fractional: $\LP_{\mathrm{sym}}(T) < \tfrac{2}{\sqrt{3}}\binom{n}{2}$ ($n \le 7$ exact)
   & \texttt{WeightedEulerianCH4\_via\_Tournament\allowbreak TriangleMarking} (Goal~15) \\[4pt]
 Open Prob.~\ref{op:bhall}\newline (Combinatorial $\BHall$)
   & $|F_P(W)| + |F_Q(W)| \le |W|$ on Eulerian $\QFree(4)$
