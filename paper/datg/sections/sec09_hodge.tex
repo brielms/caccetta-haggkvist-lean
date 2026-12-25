@@ -125,7 +125,7 @@ By Sion's minimax theorem \cite{Sion1958} on the compact convex sets $\mathcal{P
 
 For the fractional equivalence, $\Psi \le \frac{1}{2} \implies \LP(T) \le \binom{n}{2} \implies \LP_{\mathrm{sym}}(T) \le \binom{n}{2}$ is immediate (setting $w = \frac{1}{n}\one$ gives $\LP(T) \le \binom{n}{2}$), and $\LP(T) \le \binom{n}{2} \implies \Psi \le \frac{1}{2}$ follows from the rational transitive blowup above since $\mathcal{P}(T)$ is preserved. To prove $\LP_{\mathrm{sym}} \le \binom{n}{2} \implies \LP \le \binom{n}{2}$, take any $x \in \mathcal{P}(T)$ with imbalances $u_i = d_x^+(i) - d_x^-(i)$, let $M = \lceil \sum_i \clip{u_i}\rceil + 1$, and set $h = 4M + 1$. Since $\sum_i \clip{u_i} = \sum_i \clip{-u_i}$, choose a transport matrix $f_{ij} \ge 0$ with $\sum_j f_{ij} = \clip{u_i}$, $\sum_i f_{ij} = \clip{-u_j}$, and $\sum_{i,j} f_{ij} \le M - 1$. Form the lifted tournament $\widehat{T}$ on $V \times \Z_h$ with a copy of $T$ on each layer $r \in \Z_h$ and all arcs from layer $r$ to layer $r + s \pmod h$ for $1 \le s \le 2M$. Set $\widehat{x}((i,r),(j,r)) = x_{ij}$, $\widehat{x}((i,r),(j,r+s)) = 1 - f_{ij}/M \in [0,1]$ for $1 \le s \le M$, and $0$ for $M + 1 \le s \le 2M$. Any directed $3$-cycle of $\widehat{T}$ either lies inside one layer (where $\widehat{x}(\widehat{C}) = x(C) \le 1$) or has shifts $s_1 + s_2 + s_3 = 4M + 1$ with $s_\ell \le 2M$, in which case at most one shift is at most $M$, so $\widehat{x}(\widehat{C}) \le 1$. Thus $\widehat{x} \in \mathcal{P}(\widehat{T})$, $\partial_1 \widehat{x} = 0$, and $d_{\widehat{x}}^\pm(i,r) = Mn + \min(d_x^+(i), d_x^-(i))$, yielding $2\sum \widehat{x}_e - \binom{hn}{2} = h\bigl(2\sum_i \min(d_x^+(i), d_x^-(i)) - \binom{n}{2}\bigr)$.
 
-Finally, on $T_{2m+1}^{\mathrm{rot}}$ let $d = \lfloor m/2\rfloor$. Set $x(\text{step } k) = 1$ for $1 \le k \le d$, $x(\text{step } d + 1) = \frac{1}{2}$ if $m = 2d + 1$, and $0$ otherwise. Every directed $3$-cycle has step sum $2m + 1$ with steps in $\{1, \dots, m\}$, so $x(C) \le 1$, $\partial_1 x = 0$, and $2\sum x_e = (2m+1)m = \binom{2m+1}{2}$. For the matching dual ($\theta \equiv 0$), assign $y_C = 2$ to the $2m + 1$ translates of each cycle $(k, m + 1 - k, m)$ ($1 \le k \le d$), and if $m = 2d + 1$ also $y_C = 1$ to the $2m + 1$ translates of $(d+1, d+1, m)$. Every step $1, \dots, m$ receives $(\partial_2^{\cyc} y)_e \ge 2$ (step $m$ receives $m + 1 \ge 2$, the others exactly $2$) and $\sum_C y_C = (2m+1)m = \binom{2m+1}{2}$.
+Finally, on $T_{2m+1}^{\mathrm{rot}}$ let $d = \lfloor m/2\rfloor$. Set $x(\text{step } k) = 1$ for $1 \le k \le d$, $x(\text{step } d + 1) = \frac{1}{2}$ if $m = 2d + 1$, and $0$ otherwise. Every directed $3$-cycle has step sum $2m + 1$ with steps in $\{1, \dots, m\}$, so $x(C) \le 1$, $\partial_1 x = 0$, and $2\sum x_e = (2m+1)m = \binom{2m+1}{2}$. For the matching dual ($\theta \equiv 0$), when $m = 1$ assigning $y_C = 3$ to the unique directed $3$-cycle of $T_3^{\mathrm{rot}}$ gives $(\partial_2^{\cyc} y)_e = 3 \ge 2$ and $\sum_C y_C = 3 = \binom{3}{2}$; for $m \ge 2$, assign $y_C = 2$ to the $2m + 1$ translates of each cycle $(k, m + 1 - k, m)$ ($1 \le k \le d$), and if $m = 2d + 1$ also $y_C = 1$ to the $2m + 1$ translates of $(d+1, d+1, m)$. Every step $1, \dots, m$ receives $(\partial_2^{\cyc} y)_e \ge 2$ (step $m$ receives $m + 2 \ge 4$, since the $k = 1$ cycle $(1, m, m)$ uses step $m$ twice, while steps $1, \dots, m - 1$ receive exactly $2$) and $\sum_C y_C = (2m+1)m = \binom{2m+1}{2}$.
 \end{proof}
 
 \subsection{The simplicial Hodge split and unconditional $2/\sqrt{3}$ bound}\label{subsec:hodge-sqrt3}
@@ -143,27 +143,27 @@ The geometry of the directed flag complex $X(T)$ splits the combinatorial $1$-La
   lab/.style={font=\footnotesize}
 ]
 % Panel (a): Directed flag-complex simplicial Hodge split
-\begin{scope}[xshift=-3.65cm,yshift=0cm]
+\begin{scope}[xshift=-3.85cm,yshift=0cm]
   \node[box] (C0) at (-2.35,0) {$C^0(T)$};
   \node[box] (C1) at (0,0) {$C^1(T)$};
-  \node[boxteal] (Ctr) at (2.65,0.88) {$C^2_{\trtri}(T)$};
-  \node[boxacc] (Ccyc) at (2.65,-0.88) {$C^2_{\cyc}(T)$};
+  \node[boxteal] (Ctr) at (3.10,0.92) {$C^2_{\trtri}(T)$};
+  \node[boxacc] (Ccyc) at (3.10,-0.92) {$C^2_{\cyc}(T)$};
 
   \draw[->,thick,datgnavy] ([yshift=4pt]C0.east) -- node[above,lab]{$d_0$} ([yshift=4pt]C1.west);
   \draw[->,datgslate,dashed,line width=0.75pt] ([yshift=-4pt]C1.west) -- node[below,lab]{$\partial_1$} ([yshift=-4pt]C0.east);
 
-  \draw[->,thick,datgteal] ([yshift=7pt]C1.east) -- node[above,sloped,lab,pos=0.45]{$d_1^{\trtri}$} ([yshift=4pt]Ctr.west);
-  \draw[->,datgteal,dashed,line width=0.7pt] ([yshift=-5pt]Ctr.west) -- node[below,sloped,lab,pos=0.35]{$\partial_2^{\trtri}$} ([yshift=1pt]C1.east);
+  \draw[->,thick,datgteal] ([yshift=7pt]C1.east) -- node[above,sloped,lab,pos=0.46]{$d_1^{\trtri}$} ([yshift=4pt]Ctr.west);
+  \draw[->,datgteal,dashed,line width=0.7pt] ([yshift=-5pt]Ctr.west) -- node[below,sloped,lab,pos=0.40]{$\partial_2^{\trtri}$} ([yshift=1pt]C1.east);
 
-  \draw[->,thick,datgaccent] ([yshift=-1pt]C1.east) -- node[above,sloped,lab,pos=0.65]{$d_1^{\cyc}$} ([yshift=5pt]Ccyc.west);
-  \draw[->,datgaccent,dashed,line width=0.7pt] ([yshift=-4pt]Ccyc.west) -- node[below,sloped,lab,pos=0.55]{$\partial_2^{\cyc}$} ([yshift=-7pt]C1.east);
+  \draw[->,thick,datgaccent] ([yshift=-1pt]C1.east) -- node[above,sloped,lab,pos=0.60]{$d_1^{\cyc}$} ([yshift=5pt]Ccyc.west);
+  \draw[->,datgaccent,dashed,line width=0.7pt] ([yshift=-4pt]Ccyc.west) -- node[below,sloped,lab,pos=0.54]{$\partial_2^{\cyc}$} ([yshift=-7pt]C1.east);
 
-  \node[lab,text=datgnavy] at (0.15,-1.85) {$n\|x\|_2^2 = \|\partial_1 x\|_2^2 + \textcolor{datgteal}{\|d_1^{\trtri} x\|_2^2} + \textcolor{datgaccent}{\|d_1^{\cyc} x\|_2^2}$};
-  \node[lab,align=center] at (0.15,-2.42) {(a) Directed flag-complex Hodge $1$-Laplacian split};
+  \node[lab,text=datgnavy] at (0.35,-1.85) {$n\|x\|_2^2 = \|\partial_1 x\|_2^2 + \textcolor{datgteal}{\|d_1^{\trtri} x\|_2^2} + \textcolor{datgaccent}{\|d_1^{\cyc} x\|_2^2}$};
+  \node[lab,align=center] at (0.35,-2.42) {(a) Directed flag-complex Hodge $1$-Laplacian split};
 \end{scope}
 
 % Panel (b): Hypotenuse-cycle arc balance & directed-triangle marking
-\begin{scope}[xshift=3.85cm,yshift=0cm]
+\begin{scope}[xshift=4.05cm,yshift=0cm]
   \node[vtx,label=left:{$u$}] (u) at (-1.35,0) {};
   \node[vtx,label=right:{$v$}] (v) at (1.35,0) {};
   \node[vtx,label=above:{$z \in W_{+-}(u,v)$}] (z) at (0,1.02) {};
@@ -318,7 +318,7 @@ We extend the flag-complex Hodge calculus from $K_n$ to an arbitrary weighted un
   \end{equation}
   (On $W = K_n$ with uniform $x$, $\mathcal{L}_1^{\mathrm{Hodge}} = I$ identically, recovering the classical Kendall--Babington Smith identity \cite{KBS1940}.) In particular, if $\beta_1(\Sigma(W)) = 0$ and $\Lambda_1^+(W, x)\,\bar a > \frac{1}{6} t_3(W, x)$, then $(W, x)$ admits no weighted-Eulerian $3$-free orientation.
 
-  \item \emph{(Two-sided harmonic-fraction sandwich.)} For every binary $3$-free orientation $u$ of $(W, x)$,
+  \item \emph{(Two-sided harmonic-fraction sandwich.)} Assume $\bar a > 0$ (at least one edge), with the convention $0/0 = 0$ whenever $\lambda_{\max}^{\mathrm{up}} = 0$ or $\lambda_{\max}^{\mathrm{down}} = 0$. For every binary $3$-free orientation $u$ of $(W, x)$,
   \begin{equation}\label{eq:harmonic-sandwich}
     1 - \frac{\frac{1}{6} t_3(W, x) + \|\delta_0^* u\|_x^2}{\Lambda_1^+(W, x)\,\bar a}
     \;\le\; \frac{\|P_{\mathcal{H}^1} u\|_{1,W}^2}{\bar a}

@@ -71,7 +71,7 @@ Thus there exists a convex combination $v = A y' \in \mathcal{K} \cap Q_b$ with 
   &= \prod_{j=1}^h \int_0^\infty \frac{v_j^m}{m!} e^{-(1+t y_j) v_j}\,dv_j
    = \prod_{j=1}^h (1 + t y_j)^{-(m+1)}. \label{eq:zm-prod-upper}
 \end{align}
-Since $u \mapsto \log(1 + t u)$ is strictly concave on $[0, 1]$, replacing any two fractional coordinates $(y_a, y_b) \in (0,1)^2$ by $(y_a - \varepsilon, y_b + \varepsilon)$ (pushed until one hits $0$ or $1$) strictly decreases $\sum_j \log(1 + t y_j)$ while preserving $\sum_j y_j = 1/b$. Iterating finitely many times shows that:
+Since $u \mapsto \log(1 + t u)$ is strictly concave on $[0, 1]$, for any two fractional coordinates $0 < y_a \le y_b < 1$, replacing $(y_a, y_b)$ by $(y_a - \varepsilon, y_b + \varepsilon)$ (moving them apart until one hits $0$ or $1$) strictly decreases $\sum_j \log(1 + t y_j)$ while preserving $\sum_j y_j = 1/b$. Iterating finitely many times shows that:
 \begin{itemize}
   \item If $b = 1/q$ (so $\sum_j y_j = q$), the minimum of $\prod_j (1 + t y_j)$ is attained when $q$ coordinates equal $1$ and all others equal $0$, giving $\prod_j (1 + t y_j)^{-(m+1)} \le (1 + t)^{-q(m+1)}$.
   \item If $b = 2/(2q+1)$ (so $\sum_j y_j = q + 1/2$), the minimum is attained when $q$ coordinates equal $1$, one equals $1/2$, and all others equal $0$, giving $\prod_j (1 + t y_j)^{-(m+1)} \le \bigl[(1+t)^q(1+t/2)\bigr]^{-(m+1)}$.
@@ -171,11 +171,11 @@ For any integer $r \ge 1$ and $z \in \C$, define
 \[
   T_r(z) = \frac{1}{r}\sum_{j=0}^{r-1} z^j,
   \qquad \mu(z) = z T_r(z),
-  \qquad H_r(z) = \sum_{j=2}^{r-1} \Bigl(1 - \frac{j}{r}\Bigr) z^j.
+  \qquad \Phi_r(z) = \sum_{j=2}^{r-1} \Bigl(1 - \frac{j}{r}\Bigr) z^j.
 \]
 Then for every $z \in \C$ with $|z| \le 1$,
 \begin{equation}\label{eq:fejer-sharp}
-  r|\mu(z)|^2 \le 3|z|^2 + 2\operatorname{Re} H_r(z).
+  r|\mu(z)|^2 \le 3|z|^2 + 2\operatorname{Re} \Phi_r(z).
 \end{equation}
 \end{lemma}
 
@@ -187,18 +187,18 @@ By continuity it suffices to prove~\eqref{eq:fejer-sharp} for $|z| = \rho < 1$. 
 \]
 Divide by $|1-w|^2$, substitute $w = z e^{i\theta}$, and integrate against the nonnegative Fej\'er probability kernel $r|T_r(e^{i\theta})|^2\,\frac{d\theta}{2\pi} = \sum_{|j| < r}(1 - |j|/r) e^{ij\theta}\,\frac{d\theta}{2\pi}$. Since $\int_0^{2\pi} e^{ij\theta}\,r|T_r(e^{i\theta})|^2\,\frac{d\theta}{2\pi} = (1 - |j|/r)_+$ and $w^2/(1-w) = \sum_{j=2}^\infty z^j e^{ij\theta}$ converges absolutely, we obtain
 \begin{equation}\label{eq:hr-lower}
-  (1 - \rho^2)\operatorname{Re} H_r(z) \ge -\rho^2\Bigl(1 - \Bigl(1 - \frac{1}{r}\Bigr)\operatorname{Re} z\Bigr).
+  (1 - \rho^2)\operatorname{Re} \Phi_r(z) \ge -\rho^2\Bigl(1 - \Bigl(1 - \frac{1}{r}\Bigr)\operatorname{Re} z\Bigr).
 \end{equation}
 Second, expanding both sides shows the exact Abel-summation identity
 \[
-  1 + 2\Bigl(1 - \frac{1}{r}\Bigr)\operatorname{Re} z + 2\operatorname{Re} H_r(z) - r|T_r(z)|^2
+  1 + 2\Bigl(1 - \frac{1}{r}\Bigr)\operatorname{Re} z + 2\operatorname{Re} \Phi_r(z) - r|T_r(z)|^2
   = \frac{1 - \rho^2}{r}\sum_{m=1}^{r-1} \Bigl|\sum_{a=0}^{m-1} z^a\Bigr|^2 \ge 0.
 \]
-Indeed, in the right-hand sum the coefficient of $\rho^{2s}$ in the diagonal term is $(1-\rho^2)(r-1-s)/r$, telescoping to $1 - \frac{1}{r}\sum_{s=0}^{r-1}\rho^{2s}$, while the coefficient of $\frac{2}{r}\operatorname{Re}(z^j)$ ($1 \le j \le r-1$) telescopes to $(r-j) - \sum_{s=0}^{r-1-j}\rho^{2s}$, matching the left-hand side term by term. Multiplying $r|T_r(z)|^2 \le 1 + 2(1-1/r)\operatorname{Re} z + 2\operatorname{Re} H_r(z)$ by $\rho^2$ and applying~\eqref{eq:hr-lower} gives
+Indeed, in the right-hand sum the coefficient of $\rho^{2s}$ in the diagonal term is $(1-\rho^2)(r-1-s)/r$, telescoping to $1 - \frac{1}{r}\sum_{s=0}^{r-1}\rho^{2s}$, while the coefficient of $\frac{2}{r}\operatorname{Re}(z^j)$ ($1 \le j \le r-1$) telescopes to $(r-j) - \sum_{s=0}^{r-1-j}\rho^{2s}$, matching the left-hand side term by term. Multiplying $r|T_r(z)|^2 \le 1 + 2(1-1/r)\operatorname{Re} z + 2\operatorname{Re} \Phi_r(z)$ by $\rho^2$ and applying~\eqref{eq:hr-lower} gives
 \begin{align*}
   r|\mu(z)|^2
-  &\le \rho^2 + 2\rho^2\Bigl(1 - \frac{1}{r}\Bigr)\operatorname{Re} z + 2\operatorname{Re} H_r(z) - 2(1-\rho^2)\operatorname{Re} H_r(z) \\
-  &\le 3\rho^2 + 2\operatorname{Re} H_r(z),
+  &\le \rho^2 + 2\rho^2\Bigl(1 - \frac{1}{r}\Bigr)\operatorname{Re} z + 2\operatorname{Re} \Phi_r(z) - 2(1-\rho^2)\operatorname{Re} \Phi_r(z) \\
+  &\le 3\rho^2 + 2\operatorname{Re} \Phi_r(z),
 \end{align*}
 completing the proof.
 \end{proof}
@@ -234,7 +234,7 @@ In the stationary inner product $\langle f, g\rangle_\pi = \sum_i \pi_i \bar{f}_
   = \sum_j \frac{x_j}{\pi_j} \sum_i \pi_i P_{ij}
   = \sum_j x_j = s \le q < 8r(n+1),
 \]
-using $P_{ij} = A_{ij} x_j$ with $A_{ij}^2 = A_{ij}$ and $\sum_i \pi_i P_{ij} = \pi_j$. By $\pi$-orthonormal upper triangularization (Schur's theorem), $\sum_\lambda |\lambda|^2 \le \|P\|_{\HS(\pi)}^2 < 8r(n+1)$, where sums run over eigenvalues counted with algebraic multiplicity. Because $D$ is $q$-free, $\sum_\lambda \lambda^j = \tr(P^j) = 0$ for all $1 \le j \le q$. In particular, since $r \le q/8 < q$, we have $\sum_\lambda \operatorname{Re} H_r(\lambda) = 0$. Summing Lemma~\ref{lem:fejer-sharpened} over all eigenvalues yields
+using $P_{ij} = A_{ij} x_j$ with $A_{ij}^2 = A_{ij}$ and $\sum_i \pi_i P_{ij} = \pi_j$. By $\pi$-orthonormal upper triangularization (Schur's theorem), $\sum_\lambda |\lambda|^2 \le \|P\|_{\HS(\pi)}^2 < 8r(n+1)$, where sums run over eigenvalues counted with algebraic multiplicity. Because $D$ is $q$-free, $\sum_\lambda \lambda^j = \tr(P^j) = 0$ for all $1 \le j \le q$. In particular, since $r \le q/8 < q$, we have $\sum_\lambda \operatorname{Re} \Phi_r(\lambda) = 0$. Summing Lemma~\ref{lem:fejer-sharpened} over all eigenvalues yields
 \begin{equation}\label{eq:mu-l2-sum}
   \sum_\lambda |\mu(\lambda)|^2 \le \frac{3s}{r} < 24(n+1).
 \end{equation}
@@ -373,7 +373,7 @@ Finally, we remove the proper-mask assumption altogether and establish a quantit
 \begin{scope}[xshift=7.45cm,yshift=0cm]
   % Baseline integer axis
   \draw[->,datgslate,line width=0.7pt] (-0.2,-0.25) -- (5.85,-0.25) node[right,smlab]{$\Z$};
-  \foreach \x in {0.4,1.6,2.8,4.0,5.2} {
+  \foreach \x in {0.4,2.05,3.35,5.15} {
     \draw[datgslate,line width=0.5pt] (\x,-0.33) -- (\x,-0.17);
   }
   \node[smlab,text=datgslate] at (0.4,-0.48) {$a$};
@@ -414,7 +414,7 @@ Finally, we remove the proper-mask assumption altogether and establish a quantit
 \end{figure}
 
 \begin{theorem}[Arbitrary-depth quantitative winding obstruction]\label{thm:winding}
-Let $N = 2q + 1$, $b = 2/N$, and $k \ge 1$ be arbitrary (with no proper-mask assumption). Given any finite digraph $F$, any homomorphism $c : L^k(F) \to C_N^{1,2}$, and any choice of reference future $f_v$ (a $k$-edge walk starting at $v$) at each vertex $v$ having a $k$-edge future, let $T_v(h, f) \in [k, 2k]$ denote the sum of the $k$ integer steps in $\{1,2\}$ taken as the $k$-edge window shifts from a $k$-edge history $h$ ending at $v$ to a $k$-edge future $f$ starting at $v$. For each edge $e = (v,w)$ whose endpoints have reference futures, let $f_e$ be the first $k$ edges of the concatenated walk $e f_w$, and let $B \subseteq E(F)$ be the set of marked edges where the integer step-sum difference
+Fix an integer $q \ge 3$, and let $N = 2q + 1$, $b = 2/N$, and $k \ge 1$ be arbitrary (with no proper-mask assumption). Given any finite digraph $F$, any homomorphism $c : L^k(F) \to C_N^{1,2}$, and any choice of reference future $f_v$ (a $k$-edge walk starting at $v$) at each vertex $v$ having a $k$-edge future, let $T_v(h, f) \in [k, 2k]$ denote the sum of the $k$ integer steps in $\{1,2\}$ taken as the $k$-edge window shifts from a $k$-edge history $h$ ending at $v$ to a $k$-edge future $f$ starting at $v$. For each edge $e = (v,w)$ whose endpoints have reference futures, let $f_e$ be the first $k$ edges of the concatenated walk $e f_w$, and let $B \subseteq E(F)$ be the set of marked edges where the integer step-sum difference
 \begin{equation}\label{eq:winding-diff}
   T_v(h, f_e) - T_v(h, f_v)
 \end{equation}

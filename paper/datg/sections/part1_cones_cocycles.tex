@@ -178,7 +178,7 @@ Substituting $p(O_v) = (1-p_v)/q$ yields
 \[P_0 \ge \frac{5}{2q} + \left(1 - \frac{3}{2q}\right)p_v + \left(\frac{1}{2} - \frac{1}{q}\right)p_w > \frac{5}{2q},\]
 so $R = qP_0 - 1 > 3/2$. Also $P_0 < 1$ gives $R < q - 1$.
 
-\emph{Same-graph weighted circulation.} Apply Hoffman's circulation theorem on the vertex-split network: each vertex $i$ splits into $i_{\mathrm{in}} \to i_{\mathrm{out}}$ with capacity interval $[p_i, R p_i]$, and each original arc $(i,j) \in A$ becomes $i_{\mathrm{out}} \to j_{\mathrm{in}}$ with capacity interval $[0, q p_j]$. Partition $V$ into four disjoint sets $(X, Y, W, Z)$ according to whether $(i_{\mathrm{in}}, i_{\mathrm{out}})$ lies in $(S,S)$, $(S^c,S^c)$, $(S^c,S)$, or $(S,S^c)$, where $S$ is the source-side vertex cut. Let $b = \sum_{(i,j) \in A:\, i \in X\cup W,\, j \in Y\cup W} q p_j$. Feasibility holds iff every cut satisfies $p(W) \le b + R p(Z)$, and strict inequality on all nontrivial cuts allows tightening every lower and upper bound by a common positive amount to obtain \eqref{eq:same-graph-circ}.
+\emph{Same-graph weighted circulation.} Apply Hoffman's circulation theorem \cite{Hoffman1960} on the vertex-split network: each vertex $i$ splits into $i_{\mathrm{in}} \to i_{\mathrm{out}}$ with capacity interval $[p_i, R p_i]$, and each original arc $(i,j) \in A$ becomes $i_{\mathrm{out}} \to j_{\mathrm{in}}$ with capacity interval $[0, q p_j]$. Partition $V$ into four disjoint sets $(X, Y, W, Z)$ according to whether $(i_{\mathrm{in}}, i_{\mathrm{out}})$ lies in $(S,S)$, $(S^c,S^c)$, $(S^c,S)$, or $(S,S^c)$, where $S$ is the source-side vertex cut. Let $b = \sum_{(i,j) \in A:\, i \in X\cup W,\, j \in Y\cup W} q p_j$. Feasibility holds iff every cut satisfies $p(W) \le b + R p(Z)$, and strict inequality on all nontrivial cuts allows tightening every lower and upper bound by a common positive amount to obtain \eqref{eq:same-graph-circ}.
 
 If $W = \emptyset$ and $X, Y$ are not both empty with $Z = \emptyset$: if $Z = \emptyset$ then $X, Y \ne \emptyset$ and $b > 0$ by strong connectivity; if $Z \ne \emptyset$ then $R p(Z) > 0 = p(W)$. Now assume $W \ne \emptyset$. If $p(Z) > 1/q$, then $R p(Z) = (qP_0 - 1)p(Z) > P_0 - p(Z) \ge p(W)$. Thus assume $p(Z) \le 1/q$.
 \begin{itemize}
@@ -265,19 +265,20 @@ Let $b > 0$, let $A \in \R_{\ge 0}^{h \times h}$ be minimal for the strict zero-
 % Left: Signed orthant-cone covering for h=2
 \begin{scope}[xshift=0cm,yshift=0cm]
   \fill[datglight,opacity=0.85] (0,0) -- (2.9,0) -- (2.9,2.9) -- (0,2.9) -- cycle;
-  \fill[datgteal!18,opacity=0.85] (0,0) -- (2.9,0) -- (2.9,1.05) -- cycle;
-  \fill[datgteal!18,opacity=0.85] (0,0) -- (1.05,2.9) -- (0,2.9) -- cycle;
-  \fill[datgaccent!18,opacity=0.8] (0,0) -- (2.9,1.05) -- (2.9,2.9) -- (1.05,2.9) -- cycle;
+  \fill[datgteal!18,opacity=0.85] (0,0) -- (2.9,0) -- (2.9,1.22) -- cycle;
+  \fill[datgteal!18,opacity=0.85] (0,0) -- (1.22,2.9) -- (0,2.9) -- cycle;
+  \fill[datgaccent!18,opacity=0.8] (0,0) -- (2.9,1.22) -- (2.9,2.9) -- (1.22,2.9) -- cycle;
   \draw[->,thick,datgnavy] (0,0) -- (3.1,0) node[right,lab]{$y_1$};
   \draw[->,thick,datgnavy] (0,0) -- (0,3.1) node[above,lab]{$y_2$};
-  \draw[thick,datgnavy] (0,0) -- (2.9,1.05) node[right,lab]{$B_{:1}$};
-  \draw[thick,datgnavy] (0,0) -- (1.05,2.9) node[above,lab]{$B_{:2}$};
-  \node[circle,fill=datgaccent,inner sep=1.8pt,label=right:{$\one$}] at (1.55,1.55) {};
-  \node[lab,text=datgnavy] at (2.22,0.36) {$S=\{1\}$};
-  \node[lab,text=datgnavy] at (0.42,2.45) {$S=\{2\}$};
-  \node[lab,text=datgaccent] at (2.15,2.25) {$B\R_{\ge 0}^2$};
-  \node[lab,text=datgslate] at (0.85,0.45) {$f=0$};
-  \node[lab,align=center] at (1.48,-0.65) {(a) Signed cone cover ($h=2$)\\$f(\one)=1+(-1)^2\sgn\det B=0$};
+  \draw[thick,datgnavy] (0,0) -- (1.22,2.9) node[above,lab]{$B_{:1}$};
+  \draw[thick,datgnavy] (0,0) -- (2.9,1.22) node[right,lab]{$B_{:2}$};
+  \node[circle,fill=datgaccent,inner sep=1.8pt,label=right:{$\one$}] at (1.60,1.60) {};
+  \node[lab,text=datgnavy] at (0.56,2.46) {$S{=}\{1\}$};
+  \node[lab,text=datgslate] at (0.52,2.08) {$f{=}0$};
+  \node[lab,text=datgnavy] at (2.34,0.44) {$S{=}\{2\}$};
+  \node[lab,text=datgslate] at (2.34,0.78) {$f{=}0$};
+  \node[lab,text=datgaccent] at (2.22,2.30) {$B\R_{\ge 0}^2$};
+  \node[lab,align=center] at (1.48,-0.65) {(a) Signed cone cover ($h=2$, $\det B < 0$)\\$f(\one)=1+(-1)^2\sgn\det B=0$};
 \end{scope}
 
 % Right: Outside-column Schur block matrix
@@ -299,7 +300,7 @@ Let $b > 0$, let $A \in \R_{\ge 0}^{h \times h}$ be minimal for the strict zero-
 \end{scope}
 \end{tikzpicture}
 \caption{Geometric mechanisms of Part~I.
-(a)~For $h=2$ with $B = K + cJ > 0$ and $\det B < 0$, the cones $M_{\{1\}}\R_{\ge 0}^2$ and $M_{\{2\}}\R_{\ge 0}^2$ (teal) carry sign $+1$ (since $B_{21} > 0, B_{12} > 0$) while $B\R_{\ge 0}^2$ (rose) carries sign $-1$ and $\R_{\ge 0}^2$ carries sign $+1$; at $\one$ the two remaining cones cancel, forcing $1 + (-1)^h\sgn\det B = 0$.
+(a)~For $h=2$ with $B = K + cJ > 0$ and $\det B < 0$, the cones $M_{\{1\}}\R_{\ge 0}^2$ and $M_{\{2\}}\R_{\ge 0}^2$ (teal) carry sign $-1$ (since $\det M_{\{1\}} = B_{11} > 0$, $\det M_{\{2\}} = B_{22} > 0$, and $(-1)^{|S|} = -1$), canceling $\R_{\ge 0}^2$ ($+1$) outside the rose cone; at $\one$ only $\R_{\ge 0}^2$ ($+1$) and $B\R_{\ge 0}^2$ ($(-1)^2\sgn\det B = -1$) survive, forcing $1 + (-1)^h\sgn\det B = 0$.
 (b)~Adding outside vertices with $(Cx)_i \ge 1$ and perturbing masses along $x + \varepsilon A^{-1}(r - Bz)$ and $\varepsilon z$ produces the Schur complement $Q = D - CA^{-1}B$ and exact dual \eqref{eq:outside-dual}.}
 \label{fig:part1-cones}
 \end{figure}

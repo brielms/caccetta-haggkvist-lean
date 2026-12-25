@@ -1,12 +1,12 @@
 \section{Machine-checked formalization in Lean~4}\label{app:lean}
 
-A substantial core of the theory developed in this monograph has been formalized and machine-checked in Lean~4.35 with Mathlib under \texttt{LeanCH/DATG/}. The formalization comprises \textbf{32 reusable library modules} totaling over 90{,}000 lines of Lean code, together with a 430-line capstone module \texttt{LeanCH/DATG/Capstone.lean} that imports all 32 library modules and isolates the remaining open closure targets as 16 explicit \texttt{done} goals.
+A substantial core of the theory developed in this monograph has been formalized and machine-checked in Lean~4.35 with Mathlib under \texttt{LeanCH/DATG/}. The formalization comprises \textbf{32 reusable library modules} totaling over 98{,}000 lines of Lean code, together with a 430-line capstone module \texttt{LeanCH/DATG/Capstone.lean} that imports all 32 library modules and isolates the remaining open closure targets as 16 explicit \texttt{done} goals.
 
 Every single one of the 32 library modules compiles with exit code~$0$, zero warnings, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero custom axioms, and no heartbeat overrides. Every public theorem in these 32 modules has been verified via \texttt{\#print axioms} to depend strictly on the standard Lean~4 axioms
 \[
   [\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}].
 \]
-The capstone file \texttt{LeanCH/DATG/Capstone.lean} compiles with zero warnings, zero \texttt{sorry}, and fails strictly at its 16 explicit \texttt{done} lines (listed in Section~\ref{app:open} and Table~\ref{tab:lean-index}).
+The capstone file \texttt{LeanCH/DATG/Capstone.lean} compiles with zero warnings, zero \texttt{sorry}, and fails strictly at its 16 explicit \texttt{done} lines (listed in Appendix~\ref{app:open} and Table~\ref{tab:open-summary}).
 
 \subsection{Architectural overview}
 
@@ -27,8 +27,8 @@ Table~\ref{tab:lean-index} maps the principal proved theorems of Parts~I--IV to 
 {\footnotesize\sloppy\renewcommand{\_}{\textunderscore\allowbreak}\let\origtt\texttt\renewcommand{\texttt}[1]{\origtt{\scriptsize #1}}
 \setlength{\LTpre}{6pt}
 \setlength{\LTpost}{6pt}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}@{}}
-\caption{Cross-reference of principal results to \texttt{LeanCH/DATG/} modules and declarations (all checked theorems use only \texttt{[propext, Classical.choice, Quot.sound]}).}\label{tab:lean-index}\\
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\caption{Cross-reference of principal results to \texttt{LeanCH/DATG/} modules and declarations (all checked theorems use only \texttt{[propext, Classical.choice, Quot.sound]}; rows combining formalized theorems with unformalized paper-only sub-parts are explicitly marked \emph{Lean~4.35 + Paper}).}\label{tab:lean-index}\\
 \toprule
 Monograph result & Lean module & Key declaration(s) & Status \\
 \midrule
@@ -42,11 +42,15 @@ Monograph result & Lean module & Key declaration(s) & Status \\
 
 \multicolumn{4}{@{}l}{\emph{Part~I: Cones, cocycles, minimal supports, and determinant signs}} \\
 \midrule
+Orientation barriers, Eisenstein split, and Paley $\Lambda_{\pi/3}$ collapse (Props.~\ref{prop:orientation-barriers}, \ref{prop:phase-collapse})
+  & \emph{queued}
+  & ---
+  & Paper \\
 Canonical $\CH(q)$, Fredholm--binomial bridges, and 5-cutoff equivalence
   & \texttt{Core.lean}, \texttt{HodgeAndFredholm.lean}
   & \texttt{fredholm\_binomial\_implies\_literal\_allQCH}, \texttt{fredholm\_five\_cutoff\_equiv}
   & Lean~4.35 \\
-Lexicographic substitution and tight repulsion
+Lexicographic substitution and tight repulsion (Thm.~\ref{thm:cocycle})
   & \texttt{Core.lean}
   & \texttt{allQ\_scalar\_transfer}, \texttt{allQ\_tight\_substitution\_repulsion}
   & Lean~4.35 \\
@@ -54,10 +58,10 @@ Direct Seymour OAI bridge, weighted-Eulerian $\CH(3)$
   & \texttt{OAIAndMinimalCE.lean}
   & \texttt{weighted\_eulerian\_ch3\_closed\_via\_OAI}, \texttt{regular\_ch3\_closed\_via\_OAI}
   & Lean~4.35 \\
-Bilateral equalizer, coupling cone, and 4-vector gap complex
+Bilateral equalizer, coupling cone, and 4-vector gap complex (Prop.~\ref{prop:bilateral-eq}(1--2,4); Prop.~\ref{prop:min-simul} \& \ref{prop:bilateral-eq}(3) Paper)
   & \texttt{GapComplex.lean}, \texttt{AllQTower.lean}
   & \texttt{four\_vector\_gap\_complex\_exact\_cohomology}, \texttt{coupling\_cone\_congruence\_allQ}, \texttt{minimal\_weighted\_CE\_delta\_lt\_0023880349}
-  & Lean~4.35 \\
+  & Lean~4.35 + Paper \\
 Minimal-support determinant sign $(-1)^{h+1}\det K > 0$ and odd cycle-cover surplus (Thm.~\ref{thm:intro-det})
   & \texttt{MinimalDetSign\allowbreak AndWordBound.lean}
   & \texttt{minimalStrictKernel\_det\_sign}, \texttt{minimalStrictKernel\_I\_add\_qA\_det\_sign}, \texttt{minimalStrictSupport\_zeroDiag\_properties}
@@ -66,7 +70,7 @@ Exact deletion test $\rho(HD) < 1$ and private-representative dichotomy
   & \texttt{RecursiveHost\allowbreak AndTransfer.lean}
   & \texttt{exact\_deletion\_test}, \texttt{private\_representative\_alternative}, \texttt{outside\_schur\_perturbation\_impossible}
   & Lean~4.35 \\
-Simultaneous outside-column duality with old-row slack
+Simultaneous outside-column duality with old-row slack (Thm.~\ref{thm:outside-schur}(2))
   & \emph{queued}
   & ---
   & Paper \\
@@ -82,21 +86,21 @@ Linial--Shoshani poset cut and $5$-/$6$-regular $\CH(4)$
   & \texttt{linial\_shoshani\_poset\_large\_cut}, \texttt{five\_regular\_CH4\_unconditional}, \texttt{six\_regular\_CH4\_unconditional}
   & Lean~4.35 \\
 All-rank Sylvester--K\"onig--Hall and Eulerian commutant closures
-  & \texttt{SylvesterKonigHall.lean}, \texttt{BHallAndDetuning.lean}, \texttt{VertexTransitive\allowbreak BHallAndCommutant.lean}
+  & \texttt{SylvesterKonigHall.lean}, \texttt{VertexTransitive\allowbreak BHallAndCommutant.lean}
   & \texttt{generic\_matrix\_det\_ne\_zero\_iff\_matching}, \texttt{eulerian\_sylvester\_disjoint\_support\_impossible}, \texttt{ttFree\_eulerian\_untied\_sylvester\_injective}
   & Lean~4.35 \\
 Combinatorial $\BHall$ on VT, TT-free, and Cayley digraphs
-  & \texttt{BHallAndDetuning.lean}, \texttt{SixRegular\allowbreak CH4AndBHall.lean}, \texttt{VertexTransitive\allowbreak BHallAndCommutant.lean}
+  & \texttt{BHallAndDetuning.lean}, \texttt{VertexTransitive\allowbreak BHallAndCommutant.lean}
   & \texttt{bHall\_qfree4\_implies\_weightedEulerianCH4}, \texttt{vertexTransitive\_oriented\_bHall}, \texttt{nonabelian\_group\_qfree2\_cayley\_hall}, \texttt{ttFree\_oriented\_bMHall}
   & Lean~4.35 \\
-Complementary-ball pencil $M^{(q,r)}(\lambda)$, 4-way $\PE$ equivalence, and $\lambda_{\max}(q)$ boundary (Thm.~\ref{thm:intro-pencil})
+Complementary-ball pencil $M^{(q,r)}(\lambda)$, 4-way $\PE$, deletion ceiling (Thm.~\ref{thm:e4-1}, \ref{thm:e4-2}(2); \ref{thm:e4-2}(1,3,4) Paper)
   & \texttt{AllQComplementary\allowbreak Pencil.lean}
   & \texttt{allQ\_parabolic\_iff\_clipping}, \texttt{allQ\_parabolic\_iff\_cutMin}, \texttt{allQ\_parabolic\_iff\_tiltedCut}, \texttt{phi\_gBar\_sq\_sub\_phiMin\_sq\_eq}
-  & Lean~4.35 \\
-Poset, height-$3$, and sharp-window height-$(\lfloor q/2\rfloor+1)$ DAG $\PE$, plus signed transport
-  & \texttt{AllQComplementary\allowbreak Pencil.lean}, \texttt{IrregularPKER\allowbreak AndStrongPE.lean}, \texttt{ThreeRegAllKPB\allowbreak AndIntervalPE.lean}
+  & Lean~4.35 + Paper \\
+Poset, height-$3$, sharp-window DAG $\PE$, signed transport (Thm.~\ref{thm:e4-3}(1,2,4), \ref{thm:signed-transport}; \ref{thm:e4-3}(3) Paper)
+  & \texttt{AllQComplementary\allowbreak Pencil.lean}, \texttt{ThreeRegAllKPB\allowbreak AndIntervalPE.lean}
   & \texttt{allQ\_PE\_all\_weighted\_posets}, \texttt{allQ\_PE\_boundedHeight\_dags\_sharpWindow}, \texttt{signedTransport\_implies\_parabolicEnvelope}, \texttt{strongQuadSionPE\_intervalOrder}, \texttt{crownPoset\_full\_PE}
-  & Lean~4.35 \\
+  & Lean~4.35 + Paper \\
 All-$k$ $\PB(k)$ blowup equivalence, $2$-/$3$-regular, and Kneser Cayley closures
   & \texttt{AllQComplementary\allowbreak Games.lean}, \texttt{AllQPowerBall.lean}, \texttt{ThreeRegAllKPB\allowbreak AndIntervalPE.lean}
   & \texttt{unweighted\_pbK\_implies\_literalAllQCH\_k\_and\_succ}, \texttt{twoRegular\_weighted\_pbK\_and\_CH\_allK}, \texttt{threeRegular\_qfreeK\_unweighted\_pbK}, \texttt{kneser\_add}, \texttt{hamidoune\_abelian\_cayley\_CH}
@@ -104,37 +108,37 @@ All-$k$ $\PB(k)$ blowup equivalence, $2$-/$3$-regular, and Kneser Cayley closure
 \midrule
 \multicolumn{4}{@{}l}{\emph{Part~III: Walk-observation covariance, simplicial Hodge theory, and resolvents}} \\
 \midrule
-Walk-observation covariance, sharp $1/16$ bound, and orientation recovery (Thm.~\ref{thm:intro-walk})
+Walk-observation covariance, $1/16$ lower bound, $A_s$ identity (Thm.~\ref{thm:walk-cov-orders}(1,3), \ref{thm:alt-sixteenth}(2--3 core); \ref{thm:walk-cov-orders}(2,4), \ref{thm:alt-sixteenth}(1), sharpness Paper)
   & \texttt{GirthPartition\allowbreak Cohomology.lean}, \texttt{WalkCovariance\allowbreak AndWitnessBridge.lean}
   & \texttt{walk\_observation\_covariance\_decomp}, \texttt{walkCov\_routing\_load\_lower\_bound}, \texttt{markov\_alternating\_sixteenth\_bound}, \texttt{resolvent\_skew\_factorization}
-  & Lean~4.35 \\
-Witness survival and sharp Huber-Tilt mask-loss bounds
+  & Lean~4.35 + Paper \\
+Witness survival lower bound and Huber-Tilt mask-loss bounds (Thm.~\ref{thm:witness-survival}; clique \& $2^d$ upper Paper)
   & \texttt{WalkCovariance\allowbreak AndWitnessBridge.lean}
   & \texttt{occupancy\_independent\_energy\_survival\_bound}, \texttt{allQ\_parabolic\_mask\_loss\_sandwich}, \texttt{huberTilt\_monotone\_and\_four\_lipschitz}
-  & Lean~4.35 \\
-Tournament DTM equivalence, Hodge split, unconditional $2/\sqrt{3}$, and $n \le 7$ closure (Thm.~\ref{thm:intro-hodge})
+  & Lean~4.35 + Paper \\
+Tournament DTM equiv., Hodge split, $2/\sqrt{3}$, $n \le 7$ (Thm.~\ref{thm:dtm-equiv}(1), \ref{thm:hodge-two-sqrt3}(1--2); \ref{thm:dtm-equiv}(2), \ref{thm:hodge-two-sqrt3}(3--4) Paper)
   & \texttt{GeneralReductions\allowbreak AndTransfer.lean}, \texttt{TournamentFlag\allowbreak AndHodge.lean}
   & \texttt{tournament\_triangle\_marking\_iff\_weightedEulerianCH4}, \texttt{tournament\_simplicial\_hodge\_split}, \texttt{tournament\_moon\_three\_cycle\_identity}, \texttt{weightedEulerianCH4\_unconditional\_two\_div\_sqrt3}, \texttt{fractional\_dtm\_circulation\_closed\_le\_7}
-  & Lean~4.35 \\
-General-graph Hodge--KBS identity and two-mode tight circulants
+  & Lean~4.35 + Paper \\
+General-graph Hodge--KBS identity and two-mode tight circulants (Thm.~\ref{thm:hodge-kbs})
   & \texttt{SimplicialHodge\allowbreak AndCirculants.lean}
   & \texttt{general\_graph\_hodge\_kbs\_identity}, \texttt{harmonic\_fraction\_sandwich\_upper}, \texttt{intervalCirculant\_twoMode\_split\_and\_fraction}, \texttt{intervalCirculant\_upLaplacian\_sos\_maximality}
   & Lean~4.35 \\
-Girth-partition cohomology and all-length complementary hosts
+Girth-partition cohomology and gap-connectivity (Thm.~\ref{thm:girth-cohom}(1,2 core,4,5 core); $F_t$ \& $\kappa_{\mathrm{vert}}$ Paper)
   & \texttt{GirthPartition\allowbreak Cohomology.lean}
   & \texttt{girthPartition\_fourCycleDiagIncl\_cumBall}, \texttt{qfree4\_excess\_eq\_C21\_cohomology}, \texttt{qfree\_iff\_exists\_complementaryHost}
-  & Lean~4.35 \\
-Fredholm Taylor laws, LHP/RHP M\"obius cubics, Riccati Lyapunov, and binary separation
+  & Lean~4.35 + Paper \\
+Fredholm Taylor laws, LHP/RHP M\"obius cubics, Riccati flow, binary separation (Thm.~\ref{thm:resolvent-cubic} core, Prop.~\ref{prop:binary-resolvent}(2--4); roots, Goodman, full RHP Paper)
   & \texttt{AnalyticResolvent\allowbreak DATG.lean}
   & \texttt{fredholmTaylorCoeff\_diag}, \texttt{lhp\_mobius\_cubic\_nonneg}, \texttt{rhp\_mobius\_cubic\_lower\_bound}, \texttt{riccati\_allK\_hs\_lyapunov\_nonpos}, \texttt{binary\_qfree2m\_oriented\_reachability\_compression}
-  & Lean~4.35 \\
+  & Lean~4.35 + Paper \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Part~IV: Universal recursive hosts, word-counting equivalence, and winding}} \\
 \midrule
-Maximal-biclique right adjoint $R$, host tower $\{G_k\}$, and window bound $F \to G_{2(N+3)q}$
+Maximal-biclique right adjoint $R$, host tower $\{G_k\}$, window bound (Thm.~\ref{thm:window-embed}(1--3); Thm.~\ref{thm:window-embed}(4) Paper)
   & \texttt{RecursiveHost\allowbreak AndTransfer.lean}
   & \texttt{lineDigraph\_hom\_iff\_bicliqueAdj\_hom}, \texttt{qfree\_hom\_hostTower\_explicit}, \texttt{literalAllQCH\_iff\_no\_strict\_test\_on\_tower\_antichains}
-  & Lean~4.35 \\
+  & Lean~4.35 + Paper \\
 Host descent through depth $k \le q$
   & \texttt{RecursiveHost\allowbreak AndTransfer.lean}
   & \texttt{cyclicIntervalHost\_no\_strict\_test}, \texttt{hostTower\_no\_strict\_test\_le\_q}
@@ -196,7 +200,7 @@ For each $q \ge 3$, prove that every finite $D \in \QFree(q)$ and every probabil
 \end{openproblem}
 
 \begin{openproblem}[All-$k$ unweighted power-ball expansion $\PB(k)$]\label{op:pbk}
-For each integer $k \ge 2$, prove that every nonempty finite unweighted $k$-free oriented digraph $E$ contains a vertex $v$ with $k\,d_E^+(v) \le |B_k^-(v)|$. Closing this for a single $k \ge 2$ implies unrestricted $\CH(k)$ and $\CH(k+1)$ simultaneously (via independent-set blowup equivalence). It holds unconditionally for all $k \ge 2$ on all $2$-regular and $3$-regular $k$-free digraphs, all $\Delta^+ \le 2$ digraphs, and all finite Abelian Cayley digraphs (via Kneser's theorem \cite{Kneser1953}).
+For each integer $k \ge 2$, prove that every nonempty finite unweighted $k$-free oriented digraph $E$ contains a vertex $v$ with $k\,d_E^+(v) \le |B_k^-(v)|$. Closing this for a single $k \ge 2$ implies unrestricted $\CH(k)$ and $\CH(k+1)$ simultaneously (via independent-set blowup equivalence). It holds unconditionally for all $k \ge 2$ on all $2$-regular and $3$-regular $k$-free digraphs, all Eulerian $\Delta^+ \le 2$ digraphs (while Proposition~\ref{prop:delta2-comp} closes unweighted $\overline{G}_q$ on all $\Delta^+ \le 2$ digraphs), and all finite Abelian Cayley digraphs (via Kneser's theorem \cite{Kneser1953}).
 \end{openproblem}
 
 Table~\ref{tab:open-summary} summarizes the exact threshold gap and the corresponding live \texttt{done} open goals in \texttt{LeanCH/DATG/Capstone.lean}.
@@ -227,7 +231,7 @@ Open Prob.~\ref{op:pe}\newline (Parabolic envelope / $\overline{G}_q$)
   & \texttt{LiteralAllQCH\_via\_GBar} (Goal~9), \texttt{LiteralCH3\_and\_CH4\_via\_Parabolic\allowbreak Envelope} (Goal~13), Goals~6, 11, 12 \\[4pt]
 Open Prob.~\ref{op:pbk}\newline (Unweighted $\PB(k)$)
   & $\exists v,\ k d^+(v) \le |B_k^-(v)|$ on $\QFree(k)$ ($k \ge 2$)
-  & Unconditional on $2$-reg, $3$-reg, $\Delta^+ \le 2$, and Abelian Cayley for all $k$
+  & Unconditional on $2$-reg, $3$-reg, Eulerian $\Delta^+ \le 2$, and Abelian Cayley for all $k$
   & \texttt{LiteralAllQCH\_via\_UnweightedPBK} (Goal~10), Goals~1--4 \\
 \bottomrule
 \end{tabular}
