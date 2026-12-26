@@ -1,0 +1,37 @@
+# Sovereign Astra 6.3 Ultra Strike #4 — Close Unrestricted All-$d$ Non-Eulerian `CH(4)` via `(GLOBAL-BIDIR-EXACT)` & All-$d$ Doubly-Regular `CH(q)` (`Live Gate 7`)
+
+## Sovereign Mission
+You are **Astra 6.3 Ultra #4**. You own two tightly coupled all-$d$ global connectivity/packing fronts that are each **one structural step away from unconditional all-$d$ closure**:
+1. **Unrestricted Non-Eulerian `CH(4)` (`LiteralAllQCH 4`, ALL $d \ge 1$) via Global Bidirectional + In-Degree Convergence Packing `(GLOBAL-BIDIR-EXACT)`**, AND
+2. **All-$d$ Doubly-Regular `CH(q)` (`Live Gate 7`, especially $q = 3$ across `[0.6805 d, d - 3]` & $q = 4$ via `(*_Q4)` Degree-Turán)!**
+
+**Why both fronts are primed for a sovereign breakthrough:**
+- **Front 1 (`(GLOBAL-BIDIR-EXACT)`):** Wave 16 S1 permanently killed ALL finite-radius $K$-step forward hub charging (`D78`). In response, Wave 17 S3 proved **`BRANCH A`: `0 / 16,367` violations** on `(GLOBAL-BIDIR-LP)` (even across maximally diluted $d^-(w) = d + 1$ funnels up to `703v` and `9,352` Eulerian SA evals, `min LB_res = +32.0 > 0`!), proved exact zero-loss **`(GAP-TT-CONV-EXACT)`**, closed ALL return-rich killers & positive-far-cut source-trapped killers, AND narrowed 100% unrestricted all-$d$ `LiteralAllQCH 4` to **literally TWO remaining cores**:
+  - **Core 1:** Eulerian TT-rich core ($d^-(w) \equiv d$, $t_v(x) > 0$, where $\Delta_{\mathrm{bidir}} \ge +32.0$ empirically);
+  - **Core 2:** Zero-far-cut condensation buffers ($d_{\mathrm{far}}^{\min} = 0$ on shrinking terminal SCCs, where `LB_res >= +9,178`).
+  - Plus Wave 17 S3 proved **3-line SCC-Localization & Zero-Source Immunity for `CH(3)` `UNIF-4-on-QF3`**!
+- **Front 2 (`Live Gate 7` Doubly-Regular All-$d$):** Wave 16 S5 jumped `q = 3` strong-cut closure to **`0.6775 d` uncond / `0.6805 d` min-CE** (90.7% of the proved `0.7500 d` continuous ceiling `Prop 1`!) and proved All-$k$ `(BF-Cut)` & Universal Far-$Y$ Menger (`Thm 4`). Cycle 5 Carbon B proved **reversal-symmetry WLOG $|Y^*| \ge s$ up to `0.97238 d`** (`Thm C5-B2.1`, eliminating $(a_v - |Y^*|)_+$ identically!) AND discovered the sharp single-side `QFree(4)` Degree-Turán bound **`(*_Q4)`** ($e(H) \le \binom{x}{2} - rx + \binom{d-3r}{2}_+$), which jumps `q = 4` strong-cut from `0.6149 d` straight to **`0.725+ d`**!
+
+## Mandatory Dossier (Read Locally First!)
+1. `research/dag_ch/wave17_s3_global_bidir_conv_ch4_closure/report.md`
+2. `research/dag_ch/wave16_s5_doubly_reg_cutatom_window_closure/report.md`
+3. `research/dag_ch/cycle5_carbon_gate15_doublyreg_and_quadpe/report.md` (Section 2: `Thms C5-B2.1, C5-B2.2, C5-B2.3`)
+4. `research/dag_ch/LEADS_LEDGER.md` (top 50 lines + `D78`, `D81`, `W71`).
+
+## Sovereign Targets (Full Authority to Prove ALL-$d$ Closure!)
+1. **Target A (Close Unrestricted All-$d$ Non-Eulerian `CH(4)` via `(GLOBAL-BIDIR-EXACT)` Cores 1 & 2):**
+   - Solve **Core 1** (Eulerian TT-rich `QFree(4)`: does `(UNIF-BACK-BOUND)` $\sum_w \Phi^-(w) \ge 0$ hold on all Eulerian `QFree(4)`, or what exact $(\alpha, \mu)$ packing closes every Eulerian TT-rich `QFree(4)`?) AND **Core 2** (shrinking zero-far-cut condensation buffers, where $d_{\mathrm{far}}^{\min} = 0$ yet global out-twins force `LB_res >> 0`!) — closing **100% Unrestricted All-$d$ Non-Eulerian `CH(4)`** (or proving an exact counterexample to `(GLOBAL-BIDIR-LP)` if one hides in Core 1/2)!
+   - Also check how `UNIF-4-on-QF3`'s zero-source immunity (`Thm W17-S3.5`) transfers this global proof to **unrestricted `LiteralCH3`**!
+2. **Target B (Close Doubly-Regular All-$d$ `CH(3)` Across `[0.6805 d, d - 3]` & Prove `(*_Q4)` for `QFree(4)`):**
+   - Seal the top window `s \in [0.6805 d, d - 3]` at $q = 3$ (crossing the `0.7500 d` continuous cut-flux barrier!) by proving **$k = 3$ `OutDom-Max-TauStar-3`** ($\max_{v \in X^*}(\tau^*(\mathcal{H}_3^-(v; D[X^*])) - d_{X^*}^-(v)) \ge 0$) + back-arc shortcut repair (`e(X^*, S) > 0`), closing **ALL-$d$ Doubly-Regular `CH(3)`**!
+   - Prove the single-side `QFree(4)` Degree-Turán bound **`(*_Q4)`** ($e(H) \le \binom{x}{2} - r x + \binom{d-3r}{2}_+$ for $d \le 3r + 1$ and general $d$) unconditionally for ALL $d \ge 1$!
+
+## Strict Non-Overlap & Deliverable Rules
+- **Write ONLY inside `research/dag_ch/astra_u4_non_eulerian_ch4_and_doubly_reg_allq/`:**
+  1. `report.md` — complete, self-contained, publication-/Lean-ready mathematical proofs + brutally honest pass/fail verdicts and exact zero-float `Fraction` certificates.
+  2. `verify_astra_u4.py` — standalone, deterministic local Python verifier (`python3 -u -B -W error`, `EXIT=0`, `0` warnings, `< 90s` runtime, zero `__pycache__/`).
+- **STRICTLY FORBIDDEN:** Do NOT edit any file outside `research/dag_ch/astra_u4_non_eulerian_ch4_and_doubly_reg_allq/`. Do NOT run `lean`, `lake`, `git`, or `colab`. Do NOT pursue fixed-$K$ forward hub charging (`D78`), Mantel-TT-RMS (`D81`), or fixed-$d$ climbing.
+- **Anti-Zeno Rule:** Every theorem must hold for **all $d \ge 1$**.
+
+### Exact Working Scientific Python Path (Save Time!)
+Use the native Linux venv `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` (preinstalled with `numpy 2.5.5`, `scipy 1.18.1`, `sympy 1.14.0`, runs natively inside the Linux sandbox with zero WSL interop errors!). Do NOT call Windows `.exe` binaries from inside Linux. Write your verifier script so it runs cleanly under `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` in `< 90s`.

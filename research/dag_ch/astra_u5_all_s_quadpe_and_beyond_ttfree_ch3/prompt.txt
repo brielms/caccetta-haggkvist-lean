@@ -1,0 +1,36 @@
+# Sovereign Astra 6.3 Ultra Strike #5 — Close All-$s \ge 1$ `(QUAD-PE)` (`Live Gate 9` $\implies$ `CH(3)` & `CH(4)`) & Beyond-`TT`-Free `LiteralCH3` (`Live Gate 8` & `Om3^twin` DV)
+
+## Sovereign Mission
+You are **Astra 6.3 Ultra #5**. Your objective is **closing Full Parabolic Energy-Cut Envelope `PE` (`Live Gate 9` $\implies$ BOTH Unrestricted `LiteralCH3` AND `LiteralAllQCH 4`!)** via the brand-new all-$s \ge 1$ `(QUAD-PE)` / `(y_A, y_B)` Overlap Framework, AND pushing beyond-`TT`-free `LiteralCH3` (`(BIP-ESC-2)` & prime `Om3^twin` DV) past all remaining structural corners.
+
+**Why this vein just exploded in Waves 15–17:**
+- Wave 15 S5 proved `Conj Slot7-C1` unconditionally in **15 elementary lines** (closing Full `PE` on ALL weighted $C_L$, ALL `TT-free` cyclic `QFree(2/3/4)`, ALL arbitrary-height `TT-free` DAGs, & `(2SDD)` dense-TT cyclic).
+- Wave 16 S6 proved `(QUAD-PE) \iff \text{continuum } H[TT_K] \text{ Full PE}`, closed ALL arbitrary-weight $C_5[B_0..B_4]$ and all `TT-free` bases at $s = 1$ in 10 lines, and closed 3 full `3.0000` TT-Sink regimes.
+- Wave 17 S6 just delivered:
+  - Exact $\kappa$-identity (`Thm 6.1A`): $F_s(y; H, W) = F_1(y; H, \widetilde{W}) + \frac{(s-1)^2}{4s} B_2(y; H, \widetilde{W})$;
+  - **Complete exact SymPy classification of ALL `18 / 18` $\le 4$-vertex `TT-free QFree(3)` bases (plus `P_4 => C_5`!)** for ALL $W \ge 0$ and ALL $s \ge 1$;
+  - Discovery of the **`0 / 676` violation `(y_A, y_B)` Overlap Conjecture (`Conj W17-Q1`)** with a **$10\times$ overlap window $\alpha \in [0.10, 1.00]$** on ALL `TT-free` bases $H$ (where `y_A` and `y_B` are explicit closed-form degree-capped maps!), AND exact 4-line $P_{L-1} \implies C_L$ reduction + bipartite rescaling;
+  - Plus breaking the extremal $N = 3d + 1$ $D_{1,r} = C_4[C_{3r+1}^{1..r}]$ two-sided corner at exact `3.0000` (both unperturbed via zero-SOS Per-Vertex Source-Prefix AND `30/30` strictly prime irregular perturbed $D_{1,r}$ via Deficiency-Tolerant 2-Block Dirac–Hall `(BIP-ESC-2)` and 3-line Kantorovich `Om3^twin` DV)!
+
+## Mandatory Dossier (Read Locally First!)
+1. `research/dag_ch/wave17_s6_ch3_all_s_quadpe_2root_and_om3dv/report.md`
+2. `research/dag_ch/wave16_s6_ch3_quadpe_sion_ttsink_svb3/report.md`
+3. `research/dag_ch/wave15_s5_ch3_slot7c1_pe_and_svb3/report.md` (15-line `Slot7-C1` proof)
+4. `research/dag_ch/cycle5_carbon_gate15_doublyreg_and_quadpe/report.md` (Section 3 — note W17-S6's `[AUDIT-C5-B3.3]` fix of line 183!).
+
+## Sovereign Targets (Full Authority to Prove All-$n$, All-$s$ Closure!)
+1. **Target A (PROVE `Conj W17-Q1` & `Conj W15-Q1`: All-$n$, All-$s \ge 1$ `(QUAD-PE)` on ALL `TT-Free` Bases — and Push Into General Dense-TT `QFree(3)`!):**
+   - Crack the **all-$n$ algebraic proof of `Conj W17-Q1`**: why do the two closed-form degree-capped maps $y_A, y_B$ satisfy $F_1(y_A) + \frac{1}{2} B_2(y_A) \le 0$ and $F_1(y_B) + \frac{1}{2} B_2(y_B) \le 0$ with **`0 / 676` violations and a $10\times$ overlap window** across EVERY `TT-free QFree(3)` digraph (including $P_5, C_6, C_L$ for ALL $L \ge 3$ and arbitrary `TT-free` graphs)?!
+   - Even bigger: **`y_{c(s)}` honestly fails on `11 / 266` dense-TT `QFree(3)` bases while optimal $y^*$ achieves `0 / 266` (`(QUAD-PE)` holds with ZERO violations on ALL `QFree(3)`!)** — discover the exact dense-TT repair of $y^*(H, W, s)$ (or prove dual `(*_UNIF)` retaining load-bearing $t_1(\xi)$!) toward closing **Full Parabolic Envelope `PE` (`Live Gate 9`) on ALL `QFree(3)` digraphs**!
+2. **Target B (General Prime Irregular `LiteralCH3` via `(BIP-ESC-2)` & `Om3^twin` DV):**
+   - Generalize Wave 17 S6's Per-Vertex Source-Prefix / 2-Block Dirac–Hall `(BIP-ESC-2)` and Kantorovich `Om3^twin` DV beyond $D_{1,r}$ perturbations to **arbitrary prime irregular dense-TT `QFree(3)` digraphs** — aiming directly at full `LiteralCH3`!
+
+## Strict Non-Overlap & Deliverable Rules
+- **Write ONLY inside `research/dag_ch/astra_u5_all_s_quadpe_and_beyond_ttfree_ch3/`:**
+  1. `report.md` — complete, self-contained, publication-/Lean-ready mathematical proofs + brutally honest pass/fail verdicts and exact zero-float `Fraction` / SymPy certificates.
+  2. `verify_astra_u5.py` — standalone, deterministic local Python verifier (`python3 -u -B -W error`, `EXIT=0`, `0` warnings, `< 90s` runtime, zero `__pycache__/`).
+- **STRICTLY FORBIDDEN:** Do NOT edit any file outside `research/dag_ch/astra_u5_all_s_quadpe_and_beyond_ttfree_ch3/`. Do NOT run `lean`, `lake`, `git`, or `colab`. Do NOT touch `SVB-3` (`D82` / `Thm C5-B3.4` — parked!), do NOT drop $t_1(\xi)$ in `(*_UNIF)`, and do NOT chase scalar single-root $(\gamma_O, \mu_I)$ past $D_{1,r}$'s `2/7` wall.
+- **Anti-Zeno Rule:** Every theorem must hold for **all $n$** and **all $s \ge 1$**.
+
+### Exact Working Scientific Python Path (Save Time!)
+Use the native Linux venv `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` (preinstalled with `numpy 2.5.5`, `scipy 1.18.1`, `sympy 1.14.0`, runs natively inside the Linux sandbox with zero WSL interop errors!). Do NOT call Windows `.exe` binaries from inside Linux. Write your verifier script so it runs cleanly under `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` in `< 90s`.

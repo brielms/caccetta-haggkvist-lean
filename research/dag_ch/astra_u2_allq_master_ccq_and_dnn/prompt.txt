@@ -1,0 +1,34 @@
+# Sovereign Astra 6.3 Ultra Strike #2 — Close Full All-$q$ `LiteralAllQCH q` via Rational 3-Scale `(MASTER-CC-Q-LP)`, `(MASTER-DNN)`, & 3-Line `(SINGLE-CLIQUE-ESCAPE-LAW)`
+
+## Sovereign Mission
+You are **Astra 6.3 Ultra #2**. Your single objective is **actual all-$q$, arbitrary-rank mathematical closure** of full Caccetta–Häggkvist (`LiteralAllQCH q`, $\forall q \ge 3$) via the twin-completed conic/pure-LP hierarchy **`(MASTER-CC-Q-LP) ⇒ (MASTER-DNN) ⇒ UNIF-TWIN-q ⇒ LiteralAllQCH q`**.
+
+**Why this vein is white-hot right now:**
+- **`(MASTER-DNN)`** ($\mathcal{PSD}\cap\mathcal{NN}$) survived `~4,800+` `CLARABEL` SDPs across $q=3..8$ (`0` viols) and is proved blowup-invariant (`W69` also proved unbounded rank on $R_k(q)$, permanently killing any fixed-rank PSD proof, while `D75` killed `DD`/`SDD` and `Thm C5-A2.1(1)` killed nonnegative primal $P \in \mathcal{PSD}\cap\mathcal{NN}$).
+- In Wave 17 S2 (`44,570` Colab LPs), we caught 4 exact `Fraction` blowup/scaling traps in naive pure-LP cones and discovered the **exact lex-substitution-invariant, parameter-free 3-scale ($r \in \{q, 1, 1/q\}$) pure-LP engine `(MASTER-CC-Q-LP)`**:
+  - Uses ONLY $\Omega$-row-closed neighborhood cliques $\overline{N^-[w]}^{\,\Omega}$ (`plus`) $\cup\; \overline{N^+[w]}^{\,\Omega}$ (`twin`) with $r \in \{q, 1, 1/q\}$, **zero matrix eigenvalues, zero `Real.sqrt`**, and survived **`0 / 24,831` direct LPs** across $q = 3..8$, BOTH `twin` & `plus`!
+  - Wave 17 S2 ALSO proved the **3-line `(SINGLE-CLIQUE-ESCAPE-LAW)` (`Thm W17-S2.2A`)**: on ANY girth-$(q+1)$ digraph, inductive Weighted `CH(q)` on $H[S_i^{\mathrm{twin}}]$ gives a SINGLE $\Omega_q^{\mathrm{twin}}$-clique $K_i^*$ obeying $B_i^{\mathrm{full}} + q\sum_{v \in K_i^*} X_{i,v} \ge y_i$ with **ZERO backward interference and ZERO PSD**!
+  - Plus Wave 17 S2 closed `MergedF_q(K)` ($\chi(\overline{\Omega_s}) \to \infty$) & `R_k(q)` analytically on ONE-SIDED $\Omega_q^+$ and proved Pythagorean Centroid-Peeling beating $1 - c_q^{\mathrm{peel}}$ for $q \le 28$ (and $2(1-c_q^{\mathrm{peel}})$ for ALL $q \ge 3$ when forward balls are $\le 2$-clique-covered).
+
+## Mandatory Dossier (Read Locally First!)
+1. `research/dag_ch/wave17_s2_allq_master_nhd_lp_bessel/report.md`
+2. `research/dag_ch/wave16_s2_allq_master_dnn_gram_bessel/report.md`
+3. `research/dag_ch/cycle5_carbon_masterq4on3_dnn_and_global_ch4/report.md` (Section 2: `Thms C5-A2.1 & C5-A2.2`)
+4. `research/dag_ch/LEADS_LEDGER.md` (top 50 lines + `D75`, `W69`).
+
+## Sovereign Targets (Full Authority to Prove OR Refute in Exact `Fraction`!)
+1. **Target A (Unifying `(SINGLE-CLIQUE-ESCAPE-LAW)` + 3-Scale `(MASTER-CC-Q-LP)` / `(MASTER-DNN)` for ALL $q \ge 3$):**
+   - Attack the **exact multi-bottleneck overlap amortization** when deficit rows $i_1, \dots, i_K$ share vertices across their single-clique escapes $K_{i_r}^*$ (handling arbitrary $\chi(\overline{\Omega_s}) \ge 3$, internal transitive triples, AND $\Theta(q)$-branching forward balls for ALL $q \ge 3$ without any $q \le 28$ cap!).
+   - Either **PROVE `(MASTER-CC-Q-LP)` or `(MASTER-DNN)` for ALL `QFree(q)` digraphs (closing full all-$q$ `LiteralAllQCH q`!)**, OR prove it on **100% of girth-$(q+1)$ digraphs / all outerplanar/treewidth-bounded digraphs / arbitrary $\chi(\overline{\Omega_s})$ families** with zero `q <= 28` or $\le 2$-clique ceiling!
+2. **Target B (Brutal Adversarial Audit of `(MASTER-CC-Q-LP)` & `(MASTER-DNN)`):**
+   - Check whether **3-scale `(MASTER-CC-Q-LP)`** ($r \in \{q, 1, 1/q\}$) is genuinely equivalent to `(MASTER-DNN)` at threshold $1$, OR if a subtle non-CP / Horn-like / asymmetric multi-scale digraph separates $c_{\mathrm{CC\text{-}Q\text{-}LP}}^* < 1 \le c_{\mathrm{DNN}}^*$ (or even breaks `(MASTER-DNN)` itself!). Any separation or refutation must carry an exact zero-float `Fraction` Farkas dual!
+
+## Strict Non-Overlap & Deliverable Rules
+- **Write ONLY inside `research/dag_ch/astra_u2_allq_master_ccq_and_dnn/`:**
+  1. `report.md` — complete, self-contained, publication-/Lean-ready mathematical proofs + brutally honest pass/fail verdicts and exact zero-float `Fraction` certificates.
+  2. `verify_astra_u2.py` — standalone, deterministic local Python verifier (`python3 -u -B -W error`, `EXIT=0`, `0` warnings, `< 90s` runtime, zero `__pycache__/`).
+- **STRICTLY FORBIDDEN:** Do NOT edit any file outside `research/dag_ch/astra_u2_allq_master_ccq_and_dnn/`. Do NOT run `lean`, `lake`, `git`, or `colab`. Use local Python/NumPy/SciPy/SymPy/OR-Tools only.
+- **Anti-Zeno Rule:** Zero fixed-rank `rank(P) <= r`, zero `DD`/`SDD`, zero nonnegative primal $P \ge 0$, zero fixed-$q$ tricks. Every theorem must hold for **all $q$ and all $n$**.
+
+### Exact Working Scientific Python Path (Save Time!)
+Use the native Linux venv `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` (preinstalled with `numpy 2.5.5`, `scipy 1.18.1`, `sympy 1.14.0`, runs natively inside the Linux sandbox with zero WSL interop errors!). Do NOT call Windows `.exe` binaries from inside Linux. Write your verifier script so it runs cleanly under `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` in `< 90s`.

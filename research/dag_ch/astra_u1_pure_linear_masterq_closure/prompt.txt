@@ -1,0 +1,33 @@
+# Sovereign Astra 6.3 Ultra Strike #1 — Close Unrestricted `LiteralCH3` & All-$q$ `LiteralAllQCH q` via Pure-Linear Zero-PSD `Conj MASTER-Q-(q+1)-on-q`
+
+## Sovereign Mission
+You are **Astra 6.3 Ultra #1**. Your single objective is **actual all-$n$ / all-$q$ mathematical closure** of unrestricted Caccetta–Häggkvist (`LiteralCH3` and full all-$q$ `LiteralAllQCH q`) via the explosive **pure-linear, zero-PSD, zero-spectral, zero-entropy, lex-substitution-invariant** twin-completed conjecture **`Conj MASTER-Q-(q+1)-on-q`** (and specifically **`Conj MASTER-Q-4on3`** / minimal `B_1 + Q_4` / one-sided $\Omega_{q+1}^+$).
+
+**Why this vein is white-hot right now:**
+- Across Waves 16–17, `Conj MASTER-Q-4on3` (implying **full unrestricted `LiteralCH3` in 3 lines with ZERO PSD!**) survived **`0 / 238,000+` LPs**, including **100% exhaustive `0 / 16,189` on $m \le 7$** across ALL FOUR modes (`B1_Q4 (twin)`, `B1_Q4 (in_twin)`, `B1_Q4 (out_twin)`, and `full (out_twin)`!).
+- Even more remarkably, the brand-new all-$q$ generalization **`Conj MASTER-Q-(q+1)-on-q`** ($\forall q \ge 2$: replacing $\Omega_q^{\mathrm{twin}}$ by $\operatorname{Sym}(\Omega_{q+1}^{\mathrm{twin}}(H)) \le J_m$ or even one-sided $\Omega_{q+1}^+(H)$ against $I_m + q A(H)$ on $H \in \mathrm{QFree}(q), \delta^+(H) \ge 1$) implies **full Weighted `CH(q)` and `LiteralAllQCH q` in 3 lines for EVERY $q \ge 2$**, and just survived **`0 / 39,196` remote LPs** across $q \in \{4, 5, 6, 7\}$ up to `30v` Tutte–Coxeter & `26v` $PG(2,3)$!
+- Wave 17 S1 already closed ALL `QFree(5)` for `CH(4)` in 6 lines on bare $\Omega_5$ (`65/64`), ALL bipartite digraphs for Weighted `CH(3)` in 6 lines, ALL oriented $K_{a,b}$, ALL varying-degree Eulerian $(q+1)$-partite/$r_{\mathrm{hi}}$-shortcut-free digraphs, ALL extremal circulants $C_{qd+1}^{1..d}$, and ALL acyclic-ball `QFree(q+1)` digraphs at exact $c_q^{\mathrm{alt}} > 1$!
+
+## Mandatory Dossier (Read Locally First!)
+1. `research/dag_ch/wave17_s1_pure_linear_masterq_4on3_and_allq/report.md`
+2. `research/dag_ch/wave16_s3_ch3_master_q_4on3_linear_strike/report.md`
+3. `research/dag_ch/cycle5_carbon_masterq4on3_dnn_and_global_ch4/report.md` (Section 1: `Thms C5-A1.1 & C5-A1.2`)
+4. `research/dag_ch/LEADS_LEDGER.md` (top 50 lines + `D78–D82`, `W69–W72` — zero re-hitting dead walls!).
+
+## Sovereign Targets (Full Authority to Prove OR Refute in Exact `Fraction`!)
+1. **Target A (Close Unrestricted `LiteralCH3` via `Conj MASTER-Q-4on3` — Primal $Q$ OR Farkas Dual `X >= 0`):**
+   - Dissect the EXACT remaining frontier isolated by Wave 17 S1: *non-Eulerian `QFree(3)` digraphs with $\Omega_4^+ \ne J_m$ coupling Motif A ($v \to i \to u, v \to u$) chained into $Q_4(i)$ with partial $K(i) \cap Q_4(i)$ drops* (the `G_6^*` mechanism where `B_1 = 917/918 < 1` while `B_1 + Q_4 = 235/219 > 1`).
+   - Either **PROVE `Conj MASTER-Q-4on3`** unconditionally for ALL `QFree(3)` digraphs (closing unrestricted `LiteralCH3`!), OR isolate a decisive new universal all-$n$ structural theorem (e.g., closing arbitrary-motif non-Eulerian `QFree(3)`, or proving an explicit recursive/flow/potential construction of $Q$ / exact Farkas inequality), OR produce an exact zero-float `Fraction` counterexample if one exists!
+2. **Target B (Close ALL `QFree(q+1)` for ALL $q \ge 2$ & General All-$q$ `Conj MASTER-Q-(q+1)-on-q`):**
+   - Crack Wave 17 S1's SINGLE remaining open lemma **`Target 1.2c3`** at $q \ge 5$: Case-3 strongly-connected cross-shell `QFree(q+1)` sink SCCs $C_t \subseteq B_t^*(i)$ with $\theta_i^* > C_r/q$ (`0` viols across `36,000+` SA steps, `min == c_q^{alt}` exact!) — closing **100% of `QFree(q+1)` for EVERY $q \ge 2$** on bare $\Omega_{q+1}$!
+   - Attack the general all-$q$ `Conj MASTER-Q-(q+1)-on-q` (`\forall q \ge 2`, zero PSD!): why does one-sided $\Omega_{q+1}^+$ survive `100%` even on `30v` cages and `EulVar1(q=4)` where uniform walk polynomials die at `373/384`? Construct an explicit all-$q$ non-uniform primal $Q$ or Farkas dual proof!
+
+## Strict Non-Overlap & Deliverable Rules
+- **Write ONLY inside `research/dag_ch/astra_u1_pure_linear_masterq_closure/`:**
+  1. `report.md` — complete, self-contained, publication-/Lean-ready mathematical proofs + brutally honest pass/fail verdicts and exact zero-float `Fraction` certificates.
+  2. `verify_astra_u1.py` — standalone, deterministic local Python verifier (`python3 -u -B -W error`, `EXIT=0`, `0` warnings, `< 90s` runtime, zero `__pycache__/`).
+- **STRICTLY FORBIDDEN:** Do NOT edit any file outside `research/dag_ch/astra_u1_pure_linear_masterq_closure/`. Do NOT run `lean`, `lake`, `git`, or `colab` (other agents own Lean compilation and Colab). Use local Python/NumPy/SciPy/SymPy/OR-Tools only.
+- **Anti-Zeno Rule:** Zero fixed-$m$ enumeration climbing, zero $\varepsilon$-shaving. Every proved theorem must hold for **all $n$** (and **all $q$** where applicable).
+
+### Exact Working Scientific Python Path (Save Time!)
+Use the native Linux venv `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` (preinstalled with `numpy 2.5.5`, `scipy 1.18.1`, `sympy 1.14.0`, runs natively inside the Linux sandbox with zero WSL interop errors!). Do NOT call Windows `.exe` binaries from inside Linux. Write your verifier script so it runs cleanly under `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` in `< 90s`.

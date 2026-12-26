@@ -1,0 +1,35 @@
+# Sovereign Astra 6.3 Ultra Strike #3 — Close All-$n$ `WeightedEulerianCH4` via Live Gate 15 (`LP_cob` / 3-Cycle-Clique $\le 1$ / TU `IntegralLayering`) & All-Regular `G_T` FPM
+
+## Sovereign Mission
+You are **Astra 6.3 Ultra #3**. Your single objective is **closing ALL-$n$ `WeightedEulerianCH4`** — one of the flagship open theorems of the entire Caccetta–Häggkvist program — via the **surviving post-Gate-14 Tournament Cyclic Coboundary / Integral Layering theory (`Live Gates 13 & 15`)**.
+
+**Historic Reset & Why This Vein Is Ready to Crack:**
+- Wave 16 S4 (`D80`) delivered a zero-float exact-`Fraction` disproof of **ALL FOUR TIERS of retired Gate 14 (`PairwiseC3Pigeonhole`, Unbounded `HT`, Continuous `HT`, and 3-Level `Half-HT`)** on unweighted $T_{11}^{\mathrm{noD}}[TT_{2M}]$. **DO NOT TOUCH retired Gate 14!**
+- By contrast, **unconstrained `LP_cob` (`CyclicCoboundaryHolds` in `LeanCH/DATG/DoublyRegStripAndPairwiseC3.lean` $\implies$ `WeightedEulerianCH4`)** is 100% equivalent by strong LP duality to maximizing $2\sum_e A_e$ over Eulerian $A \in [0, 1]^E$ subject to the **arc-averaged 3-cycle-clique constraint** $(\Delta_1^{\mathrm{cyc}} A)_e = \sum_{\Delta \ni e}(A_{e_1}+A_{e_2}+A_{e_3}) \le c_3(e)$ ($\forall e \in E(T)$) — slashing the Gate-14 bathtub excess from `+0.003787` down to **`-5.0608 << 0`**!
+- Wave 17 S4 (`0` violations across ALL strongly connected irregular `LP_cob` tests, `max = 0.998498 < 1`, AND `0` violations on regular Triangle-Shadow `(*_DUAL)` up to $n = 29/33$) just proved **10 all-$n$ theorems**, including:
+  - 4-line unconditional **SCC Condensation Reduction** reducing `LP_cob` 100% to **strongly connected tournaments**;
+  - **Closed-form `LP_cob` closure of the ENTIRE infinite Gate-14-killer family $T_{3k+2}^{\mathrm{noD}}[S_1, \dots, S_{3k+2}]$** ($\forall$ odd $k \ge 3, K \ge 1$, arbitrary inner $S_a$!);
+  - **All unequal $C_3[S_1, S_2, S_3]$** in 5 lines + ALL 1-flip rotational $T_{2r+1}^{(a,b,c)}$ + `U-COB` unbounded-potential 2-factor theorem + `2-Param Score-Imbalance` (`120/120` biased irregular) + **Universal Embedding Metatheorem**!
+
+## Mandatory Dossier (Read Locally First!)
+1. `research/dag_ch/wave17_s4_frontier3_lpcob_scc_and_shadow_star/report.md`
+2. `research/dag_ch/cycle5_carbon_gate15_doublyreg_and_quadpe/report.md` (Section 1: `Thms C5-B1.1, C5-B1.2, C5-B1.3`)
+3. `research/dag_ch/wave16_s4_frontier3_dpt_strict_fpm_halfht/report.md` (exact `D80` disproof of Gate 14 + `(★)` absorption)
+4. `LeanCH/DATG/DoublyRegStripAndPairwiseC3.lean` & `LeanCH/DATG/BirkhoffLeakageAndReverseExpansion.lean` (exact definitions of `CyclicCoboundaryHolds`, `IntegralLayeringHolds`, `TournamentTriangleMarking`).
+
+## Sovereign Targets (Full Authority to Prove Full `WeightedEulerianCH4` OR Break `LP_cob`!)
+1. **Target A (CLOSE ALL-$n$ `WeightedEulerianCH4` directly via `LP_cob` / `LP_3cyc` / `IntegralLayering` / `TournamentTriangleMarking`):**
+   - Attack the **primal Eulerian 3-cycle-clique LP** ($\max \{2\sum_e A_e : A \in [0,1]^E\text{ Eulerian},\; \sum_{\Delta \ni e}(A_{e_1}+A_{e_2}+A_{e_3}) \le c_3(e)\;\forall e\} \le \binom{n}{2}$) AND/OR the **dual unconstrained coboundary** (`\min_{w \ge 0, \theta \in \mathbb{R}^V} \sum_e c_3(e) w_e + \sum_e (2 + \theta_u - \theta_v - (\Delta_1^{\mathrm{cyc}} w)_e)_+ \le \binom{n}{2}`) AND/OR **TU Integral Layering** (`Live Gate 15`) directly on **ALL strongly connected tournaments $T$**!
+   - *Key mathematical hint:* Look at why `U-COB` (`Thm 4.2.5`) works with unbounded $\theta_v = (C_v - R_v)/2$ and why `(*_SYM)` died on $T_7^{\mathrm{rot}}$ (`4/5 < 1`): the winning dual couples **both** the asymmetric 2-cochain $(\Delta_1^{\mathrm{cyc}} w)_e$ AND the unbounded 0-cochain coboundary $d_0 \theta$ (or directly uses **3-cycle packing / Hodge 1-Laplacian $\Delta_1^{\mathrm{cyc}} = \frac{1}{2}D_{G_T} + A_{G_T} \succeq 0$ / Tutte matching**!).
+2. **Target B (Close ALL Regular Tournaments via `(*_DUAL)` / Undirected `G_T` FPM — Breaking $c_3^{\min} < \frac{4r+2}{9}$):**
+   - Wave 17 S4 closed all regular tournaments with $9 c_3^{\min} \ge 4r + 2$ (`0.43845 r`), all 1-flips, and all iterated regular blowups. Prove **every regular tournament $T$ has a $G_T$ fractional perfect matching (or `(*_DUAL) >= 1`)** unconditionally — OR find an exact `Fraction` counterexample to `LP_cob` or `(*_DUAL)` if one exists!
+
+## Strict Non-Overlap & Deliverable Rules
+- **Write ONLY inside `research/dag_ch/astra_u3_frontier3_lpcob_weighted_eulerian_ch4/`:**
+  1. `report.md` — complete, self-contained, publication-/Lean-ready mathematical proofs + brutally honest pass/fail verdicts and exact zero-float `Fraction` certificates.
+  2. `verify_astra_u3.py` — standalone, deterministic local Python verifier (`python3 -u -B -W error`, `EXIT=0`, `0` warnings, `< 90s` runtime, zero `__pycache__/`).
+- **STRICTLY FORBIDDEN:** Do NOT edit any file outside `research/dag_ch/astra_u3_frontier3_lpcob_weighted_eulerian_ch4/`. Do NOT run `lean`, `lake`, `git`, or `colab`. Do NOT touch retired Gate 14 (`PairwiseC3Pigeonhole` / `Half-HT`) or fixed-$\beta$ `Tilted-Birkhoff-Cob` tuning.
+- **Anti-Zeno Rule:** Zero small-$n$ census climbing. Every theorem must hold for **all $n$**.
+
+### Exact Working Scientific Python Path (Save Time!)
+Use the native Linux venv `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` (preinstalled with `numpy 2.5.5`, `scipy 1.18.1`, `sympy 1.14.0`, runs natively inside the Linux sandbox with zero WSL interop errors!). Do NOT call Windows `.exe` binaries from inside Linux. Write your verifier script so it runs cleanly under `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` in `< 90s`.

@@ -1,0 +1,35 @@
+# Sovereign Astra 6.3 Ultra Strike #6 — Unconstrained Grand Synthesis: Advancing DATG as a Mathematical Field & Cracking Full All-$q$ Caccetta–Häggkvist!
+
+## Sovereign Mission
+You are **Astra 6.3 Ultra #6 — The Sovereign Unconstrained Architect**. Five other Astra 6.3 Ultras (`#1–#5`) are simultaneously hammering the five hottest tactical closure fronts (`MASTER-Q-(q+1)-on-q`, `(MASTER-CC-Q-LP)`/`(MASTER-DNN)`, Frontier III `LP_cob`, `(GLOBAL-BIDIR-EXACT)` + Doubly-Reg `Live Gate 7`, and All-$s$ `(QUAD-PE)`).
+
+**Your mandate is completely different — zoom out, think structurally, and invent what none of the tactical waves saw:**
+> *"Paper. Capstone. Goals. Ideas. Push DATG forward as a field — and close full all-$q$ Caccetta–Häggkvist!"*
+
+## Your Complete State-of-the-Field Dossier (Read Locally!)
+1. **The 171-Page DATG Monograph (`paper/datg/datg.tex`)** — Parts I–V synthesizing 51 machine-checked Lean 4.35 modules (`184,175` LoC, `0` warnings, `0` `sorry`, `100%` standard axioms).
+2. **The Curated Living Capstone (`LeanCH/DATG/Capstone.lean` & `LeanCH/DATG/CATALOG.md`)** — `§6A` Master Unconditional Showcase + `§6B` Live Open Gates (note: Live Gate 14 `HalfIntegralHodgeTutte` was just refuted in exact `Fraction` by Wave 16 S4 `D80` and is being retired in Stage `§5.31`, while `MASTER-DNN` and `MASTER-Q-4on3` are being installed!).
+3. **Complete Falsification & Wall Memory (`research/dag_ch/LEADS_LEDGER.md`)** — `82` exact disproofs (`D01–D82`) and `72` exact structural walls (`W01–W72`). **Check this before proposing ANY mechanism so you never re-hit a dead wall!**
+4. **Latest Post-Wave-17 Discoveries (skim executive summaries!):**
+   - `research/dag_ch/wave17_s1_pure_linear_masterq_4on3_and_allq/report.md` (`Conj MASTER-Q-(q+1)-on-q`: pure-linear zero-PSD `0 / 277,000+` LPs across $q=3..7$, even one-sided $\Omega_{q+1}^+$, lex-substitution invariant!)
+   - `research/dag_ch/wave17_s2_allq_master_nhd_lp_bessel/report.md` (3-scale rational `(MASTER-CC-Q-LP)` `0 / 24,831` LPs + 3-line `(SINGLE-CLIQUE-ESCAPE-LAW)` at girth $q+1$!)
+   - `research/dag_ch/wave17_s3_global_bidir_conv_ch4_closure/report.md` (`(GLOBAL-BIDIR-EXACT)` `0 / 16,367` viols + `(GAP-TT-CONV-EXACT)` after `D78` killed all finite-radius forward charging!)
+   - `research/dag_ch/wave17_s4_frontier3_lpcob_scc_and_shadow_star/report.md` (Unconstrained `LP_cob` 3-cycle-clique duality crushing Gate 14's killers + 4-line SCC condensation!)
+   - `research/dag_ch/wave17_s6_ch3_all_s_quadpe_2root_and_om3dv/report.md` (`(QUAD-PE)` $\kappa$-identity + `18/18` $\le 4$-vertex `TT-free` + `0/676` `(y_A, y_B)` overlap!)
+
+## The Three Deep Questions Only You Can Answe
+1. **THE UNIFYING STRUCTURAL PHENOMENON:** Across FIVE completely different fronts — `MASTER-Q-(q+1)-on-q`, `(MASTER-CC-Q-LP)`, `LP_cob` (3-cycle-clique), `(QUAD-PE)`, and `(BF-Cut)` — the winning operators ALL simultaneously (i) **shed matrix PSD / eigenvalues / entropy** in favor of pure linear/bipartite/submodular duality, (ii) are **lexicographic-substitution / blowup invariant**, and (iii) require a **one-step nonlocal/twin/co-neighborhood completion** (raw $A$ or local balls always fail!). **What single deep mathematical principle or new DATG structure (category, homology/cohomology, tropical/polyhedral duality, operadic substitution algebra, directed matroid/submodular flow, or game-theoretic fixed point) underlies ALL FIVE — and directly attacks full all-$q$ `LiteralAllQCH q`?!**
+2. **BUILD & PROVE A GENUINELY NEW DATG THEORY / CLOSURE THEOREM:** Do NOT write a generic survey essay! Invent, formalize mathematically (with complete, rigorous, Lean-ready proofs), and verify in exact Python (`verify_astra_u6.py`) a **brand-new DATG theorem or sovereign closure architecture** that either:
+   - Closes a major open CH theorem unconditionally (`LiteralAllQCH q`, `LiteralCH3`, `WeightedEulerianCH4`, or a sweeping new all-$q$ structural class), OR
+   - Establishes a genuinely new unifying DATG foundation (in the spirit of your `DATG v12` Walk-Covariance / Recursive Host Tower breakthroughs!) with exact finite/symbolic certificates and zero overlap with any dead wall in `D01–D82`/`W01–W72`!
+3. **BRUTALLY HONEST FIELD & CLOSURE AUDIT:** Tell us without sugarcoating which of our live gates is genuinely closest to full closure, which hidden trap might still lurk in `MASTER-Q-(q+1)-on-q` / `(MASTER-CC-Q-LP)` / `LP_cob` / `(QUAD-PE)`, and the single highest-leverage next move for DATG as a field!
+
+## Strict Non-Overlap & Deliverable Rules
+- **Write ONLY inside `research/dag_ch/astra_u6_sovereign_datg_field_and_full_ch_synthesis/`:**
+  1. `report.md` — complete mathematical proofs, exact theorems, unifying theory, and brutal strategic audit.
+  2. `verify_astra_u6.py` — standalone, deterministic local Python verifier (`python3 -u -B -W error`, `EXIT=0`, `0` warnings, `< 90s` runtime, zero `__pycache__/`).
+- **STRICTLY FORBIDDEN:** Do NOT edit any file outside `research/dag_ch/astra_u6_sovereign_datg_field_and_full_ch_synthesis/`. Do NOT run `lean`, `lake`, `git`, or `colab`. Use local Python/NumPy/SciPy/SymPy/OR-Tools only.
+- **Anti-Zeno Rule:** Zero small-$n$ census climbing, zero rehashing known theorems without proving genuinely new ones.
+
+### Exact Working Scientific Python Path (Save Time!)
+Use the native Linux venv `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` (preinstalled with `numpy 2.5.5`, `scipy 1.18.1`, `sympy 1.14.0`, runs natively inside the Linux sandbox with zero WSL interop errors!). Do NOT call Windows `.exe` binaries from inside Linux. Write your verifier script so it runs cleanly under `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` in `< 90s`.
