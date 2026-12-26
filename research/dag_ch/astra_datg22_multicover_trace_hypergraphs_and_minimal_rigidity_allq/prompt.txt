@@ -1,0 +1,66 @@
+You are Astra 6.3 Ultra working on **PURE, SOVEREIGN DATG (Directed Algebraic & Topological Graph Theory)** and **NATIVELY ALL-$q$ ($q \ge 2$) Caccetta--Haggkvist (`LiteralAllQCH q`: $n \ge q\delta^+ + 1$ and weighted $\min_v(w_v + q w(O(v))) \le \sum_v w_v$)**.
+
+## HARD SCOPE & ANTI-ZENO RULES (READ FIRST)
+- **100% PURE SOVEREIGN DATG + ALL-$q$ ($q \ge 2$) ONLY.** Every theorem, invariant, construction, and obstruction must be formulated natively for **all $q \ge 2$** (and general digraphs).
+- **STRICTLY FORBIDDEN:** No $q=3$ or $q=4$ non-Eulerian micro-casework, no constant-chiseling or decimal-nudging, no single-rung climbing ($q \to q+1$, $d \to d+1$, $\kappa \to \kappa - 1$).
+- **RIGOR & HONESTY:** Clearly separate (a) unconditionally proved theorems, (b) exact finite computations, (c) explicit counterexamples/obstructions killing overly strong intermediate claims, and (d) remaining mathematical obstructions. Never overclaim unrestricted all-$q$ CH closure unless actually proved end-to-end.
+- **REPO CONTEXT:** Read our audited Pure DATG pillars first — especially `research/dag_ch/astra_datg9_directed_sheaves_and_gammoids_allq/report.md` (§§9--10, Lem 9.1, Thms 9.2--9.4, Prop 10.1), `research/dag_ch/astra_datg4_beyond_hamidoune_submodular_isoperimetry_allq/report.md` (§§4--9), `research/dag_ch/astra_datg12_tropical_geometry_chip_firing_and_directed_sandpiles_allq/report.md` (§6.3), and `LeanCH/DATG/ParabolicAndPKER.lean` + `LeanCH/DATG/StrongConnThresholdAndFourRegAllQ.lean`.
+
+---
+
+## PILLAR 22 MISSION: Universal Rooted Multicover Thresholds $\tau_b(r) \ge bq$, Trace-Hypergraph Matroid/Minor Theory, & Global Two-Sided Minimal-Failure Rigidity ($\forall q \ge 2$)
+
+In Pillar 9 (`§9`), we discovered a striking phenomenon at EVERY root $r$ of a sinkless `QFree(q)` digraph: letting $\mathcal{T}_r$ be the maximal incoming traces on $C_r = \{r\} \cup B_{q-1}^+(r)$ and $\tau_b(r)$ be the minimum integral $b$-fold hitting number of $\mathcal{T}_r$:
+- $\tau_1(r) \ge q$ unconditionally (`Pillar 4`);
+- $\tau_2(r) \ge 2q$ unconditionally (`Pillar 9 Lem 9.1`, via pointwise $\delta^+ \ge 2 \implies |B_q^+(r)| \ge 2q$), which via double-cover partition matroid intersection **unconditionally proves weighted all-$q$ CH whenever every center lies in $\le 2$ maximal traces** (`Thm 9.2`, even with odd cycles of traces!);
+- Yet `Pillar 9 Thm 9.4` showed $\tau_{q+1}(r) = q(q+1) - 1 < (q+1)q$ (and $\nu_r = q - 1/L$ for any $L \ge q+1$)!
+- Meanwhile, on a **minimal-order failure** of weighted all-$q$ CH (`Pillar 4` + `Pillar 9 Prop 10.1` + `Pillar 12 Thm 6.3`), EVERY high-weight root in BOTH $D$ and $D^{\mathrm{rev}}$ must simultaneously exhibit $\nu_r < q$, a primitive circuit $H^{-1}\mathbf{1} > 0$ of denominator $b \ge 3 \mid |\det H|$ on $\ge q+2$ cyclic columns, pairwise incomparable neighborhoods, AND two-sided positive equalizers $Mw = v\mathbf{1}, M^\top p = v\mathbf{1}$ with $T = (M-J)^{-1} > 0$ off-diagonal and $qT_{ji} \ge 1$ on arcs!
+
+Attack this exact structural fault line natively for ALL $q \ge 2$:
+
+1. **The Exact Universal Multicover Threshold $b_*(q)$ & Pointwise Ball-Growth Hierarchy ($\forall q \ge 2$):**
+   - For each $q \ge 2$ and integer multiplicity $b \ge 1$, determine the **exact relationship** between:
+     (A) **Pointwise $b$-out-degree ball growth**: does $\delta^+(D) \ge b$ in `QFree(q)` force $|B_q^+(r)| \ge bq$ at **every** root $r$?
+     (B) **Universal rooted $b$-multicover bound**: does $\tau_b(r) \ge bq$ hold at every root of every sinkless `QFree(q)` digraph?
+   - **CRITICAL QUESTION:** Pillar 9 proved $b = 1, 2$ ALWAYS hold and $b = q+1$ FAILS (`\tau_{q+1}(r) = q^2 + q - 1`). **What is the exact threshold $b_*(q)$?** Specifically:
+     - Prove or disprove $\tau_3(r) \ge 3q$ for ALL $q \ge 2$ (and check $b = 3$ at $q = 2$ where $b = q+1$ ALREADY fails — giving the exact sharp failure at $q=2, b=3$, and check whether $\tau_3(r) \ge 3q$ holds for ALL $q \ge 3$, or what the exact universal function $f(q, b) = \inf_{D \in \mathrm{QFree}(q)} \tau_b(r)$ is!!)!
+     - Determine **for every $q \ge 2$ and $b \ge 1$** the sharp lower bound on $\tau_b(r)$ (or pointwise $|B_q^+(r)|$ at $\delta^+ \ge b$)! Note: if $\tau_b(r) \ge bq$ fails for some $b \le q$, construct the explicit **smallest-order strong `QFree(q)` counterexample**; if it holds for all $b \le q$ (or $b \le c(q)$), PROVE IT!
+
+2. **New Unconditional All-$q$ Weighted CH Theorems from Higher Trace-Hypergraph Structure ($\forall q \ge 2$):**
+   - Extend Pillar 9's `Thm 9.2` (centers of degree $\le 2$ in $\mathcal{T}_r$) using your exact $\tau_b(r)$ bounds, **balanced / totally unimodular / unimodular-minor / $k$-balanced hypergraph theory**, and **fractional Helly / matroid-parity / Seymour decomposition**!
+   - Specifically: prove clean all-$q$ weighted CH theorems for:
+     (i) bounded trace-minor determinant $|\det H| \le B(q)$,
+     (ii) **3-regular / degree-$\le 3$ center trace hypergraphs** (when $\tau_3(r) \ge 3q$ holds, or characterizing the exact forbidden trace-hypergraph minors!),
+     (iii) **local-to-global root selection**: instead of requiring $\nu_r \ge q$ at *every* root (which fails on `Thm 9.4`), prove weighted all-$q$ CH from a **weak global condition** (e.g., $\max_r \nu_r \ge q$ is false or insufficient? Wait — prove which subset of roots suffices, e.g., an **averaged / stationary-weighted root packing** $\sum_r p_r \nu_r \ge q$ or existence of a single good high-weight root $r$ with $w_r \ge \text{threshold}$)!
+
+3. **Coupling Forward & Reverse Equalizers ($Mw = v\mathbf{1}$, $M^\top p = v\mathbf{1}$) on a Minimal Failure ($\forall q \ge 2$):**
+   - On Pillar 9 `Thm 9.4`, $\nu_r = q - 1/L < q$ at root $r$, **precisely because $r$ is NOT in the support of any weighted CH violation**!
+   - Analyze what happens when **EVERY** high-weight vertex in BOTH $D$ and $D^{\mathrm{rev}}$ simultaneously satisfies $\nu_r < q$ (`Prop 10.1`)!
+   - Prove the strongest possible **all-$q$ global structural theorems** forced on ANY vertex-minimal and arc-minimal weighted all-$q$ CH counterexample $D$:
+     - Exact coupling between the forward trace circuits $H_r$ (at high-$w_r$ roots) and the reverse trace circuits $H_s^{\mathrm{rev}}$ (at high-$p_s$ roots),
+     - Sharp lower bounds on $|V(D)|$, $\delta^+(D)$, $\delta^-(D)$, directed girth vs. diameter, arc-connectivity, and the exact slack $v - 1$ vs. the minimum fractional deficit $q - \nu_r$!
+     - Test whether **globally uniform $\nu_r < q$ at ALL roots simultaneously** (`\max_r \nu_r < q`) is EVEN POSSIBLE in a strongly connected `QFree(q)` digraph! **THIS IS HUGE:** Construct an explicit strong `QFree(q)` digraph (for all $q \ge 2$, or small $q$) with **$\nu_r < q$ at EVERY SINGLE ROOT $r \in V$** (a "universal local-packing killer" that STILL satisfies weighted CH globally!), OR prove that $\exists r: \nu_r \ge q$ ALWAYS holds in every `QFree(q)` digraph! (Think how MASSIVE either answer is: proving $\exists r: \nu_r \ge q$ vs. building a strong `QFree(q)` graph with $\max_r \nu_r < q$!!)
+
+4. **Sharp Rooted-Packing vs. Global Dual Separation Hierarchy ($\forall q \ge 2$):**
+   - Compare the four exact all-$q$ predicates on strongly connected `QFree(q)` digraphs:
+     (1) $\forall r,\ \nu_r \ge q$ (every root has fractional $q$-ball packing),
+     (2) $\exists r,\ \nu_r \ge q$ (at least one root has fractional $q$-ball packing),
+     (3) $\exists T \ge 0,\ T\mathbf{1} = q\mathbf{1},\ TA \le J-I$ (Pillar 6 global unanchored fractional packing), and
+     (4) $\exists p \in \Delta_V,\ (I + qA)^T p \le \mathbf{1}$ (weighted all-$q$ CH!).
+   - Prove every implication and construct explicit strong prime all-$q$ witnesses for EVERY strict separation!
+
+5. **Exact Inverse Matrix $T = (M-J)^{-1}$ Positivity & Arc-Criticality Obstructions ($\forall q \ge 2$):**
+   - Combine Pillar 4's pairwise-incomparable neighborhood reduction (`TightTwinFree q`), Pillar 9's `Prop 10.1`, and Pillar 12's $T = (M-J)^{-1} > 0$, $qT_{ji} \ge 1$ (`Eq. 27`) into the sharpest known **all-$q$ necessary conditions** on a minimal weighted CH failure, clearly identifying the exact remaining gap to a contradiction!
+
+---
+
+## DELIVERABLES & STRICT VERIFICATION STANDARDS
+Create inside `research/dag_ch/astra_datg22_multicover_trace_hypergraphs_and_minimal_rigidity_allq/`:
+1. `report.md`: Complete, publication-grade mathematical paper with full proofs, clear theorem/proposition/counterexample statements, exact formulas for all $q \ge 2$, and an explicit "What remains open" section.
+2. `verify_astra_datg22.py`: Standalone Python 3 verification script (standard library / exact integer & `fractions.Fraction` LP/determinant/flow arithmetic — **ZERO float-only proofs!**) independently certifying EVERY $\tau_b(r)$ formula/counterexample, trace-hypergraph theorem, $\max_r \nu_r$ test/construction, separation witness, and minimal-failure inequality across multiple $q$.
+3. `final_msg.md`: Concise summary of proved all-$q$ results, counterexamples, verification stats, and honest statement of remaining open gaps.
+
+**Mandatory runtime checks before finishing:**
+- Run:
+  `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /usr/bin/time -v /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg22_multicover_trace_hypergraphs_and_minimal_rigidity_allq/verify_astra_datg22.py`
+- Require: **exit code `0`**, **`0` warnings**, **peak RSS `< 600 MB`**, **zero `__pycache__`**, and clean fast runtime (`< 60s`).
