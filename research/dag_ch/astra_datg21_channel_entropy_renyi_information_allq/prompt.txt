@@ -1,0 +1,57 @@
+You are Astra 6.3 Ultra working on **PURE, SOVEREIGN DATG (Directed Algebraic & Topological Graph Theory)** and **NATIVELY ALL-$q$ ($q \ge 2$) Caccetta--Haggkvist (`LiteralAllQCH q`: $n \ge q\delta^+ + 1$ and weighted $\min_v(w_v + q w(O(v))) \le \sum_v w_v$)**.
+
+## HARD SCOPE & ANTI-ZENO RULES (READ FIRST)
+- **100% PURE SOVEREIGN DATG + ALL-$q$ ($q \ge 2$) ONLY.** Every theorem, invariant, construction, and obstruction must be formulated natively for **all $q \ge 2$** (and general digraphs).
+- **STRICTLY FORBIDDEN:** No $q=3$ or $q=4$ non-Eulerian micro-casework, no constant-chiseling or decimal-nudging, no single-rung climbing ($q \to q+1$, $d \to d+1$, $\kappa \to \kappa - 1$).
+- **RIGOR & HONESTY:** Clearly separate (a) unconditionally proved theorems, (b) exact finite computations, (c) explicit counterexamples/obstructions killing overly strong intermediate claims, and (d) remaining mathematical obstructions. Never overclaim unrestricted all-$q$ CH closure unless actually proved end-to-end.
+- **REPO CONTEXT:** Read our audited Pure DATG pillars first — especially `research/dag_ch/astra_datg8_directed_zeta_functions_and_dynamical_entropy_allq/report.md` (Theorem 11, Prop 12, Eq. 27--29, §8), `research/dag_ch/astra_datg6_first_return_cohomology_and_positive_cocycles_allq/report.md` (§§5--6), and `research/dag_ch/astra_datg2_nonnormal_operators_lovasz_and_stationary_allq/report.md`.
+
+---
+
+## PILLAR 21 MISSION: Information-Theoretic DATG — The $\log q$ Channel-Entropy Equivalence, Rényi-$f$-Divergence Duality, Time-Inhomogeneous Random-Time Channels & Directed Shearer/Han Submodularity ($\forall q \ge 2$)
+
+In Pillar 8 (`Theorem 11`), we discovered an exact information-theoretic reformulation of **full weighted all-$q$ Caccetta--Häggkvist**: on any sinkless simple digraph $D$ with adjacency $A$ and off-diagonal complete matrix $C = \mathbf{1}\mathbf{1}^T - I$,
+$$\text{Weighted All-}q\text{ CH} \iff \forall P \prec A,\ \exists \mu \in \Delta_V,\ Q \prec C:\quad \mu Q = \mu P \ \text{ and }\ h_\mu(Q) - h_\mu(P) \ge \log q.$$
+Crucially, Pillar 8 proved that forcing $\mu$ to be **stationary** ($\mu P = \mu$) is strictly too strong (refuted by $C_{q+1}[T_2]$ for every $q \ge 3$), whereas allowing **free input $\mu$** is **100% equivalent** to full weighted all-$q$ CH!
+
+Develop a deep, self-contained information-theoretic chapter of DATG attacking this exact free-input channel-entropy equivalence across five core fronts:
+
+1. **Non-Stationary & Time-Inhomogeneous Random-Time Channels ($\forall q \ge 2$):**
+   - Generalize Pillar 8's random-time channel identity $h_\mu(Q) - h_\mu(P) = \log q + I(Z; Y \mid X, T) - H(T \mid X, Y)$ (`Eq. 28`) to **arbitrary non-stationary input distributions $\mu$** and **time-inhomogeneous / adaptive prefix transitions $(R_1, \dots, R_{q-1})$** (or general couplings of $q$-step admissible walks $(X_0, X_1, \dots, X_{q-1}, Y)$ where $X_0 \sim \mu$ and $Y \mid X_T \sim P$)!
+   - Prove the exact **chain-rule / mutual-information identity** for general non-stationary couplings, and determine when optimizing the input $\mu$ (e.g., Sinkhorn-balanced $\mu$, maximal-entropy-gain $\mu$, or terminal-layer / sink-biased $\mu$) **provably overcomes** Pillar 8's stationary obstruction $C_{q+1}[T_m]$ and broader non-normal / irregular families!
+
+2. **Rényi-$\alpha$, Tsallis & General $f$-Divergence Channel Equivalences ($\forall q \ge 2$):**
+   - Lift Pillar 8 `Theorem 11` from Shannon conditional entropy ($h_\mu(Q) - h_\mu(P) \ge \log q$) to the **full one-parameter family of Rényi-$\alpha$ / Sibson / Arimoto conditional entropies** ($\alpha \in (0, \infty]$) and general **$f$-divergences**!
+   - Prove exact equivalences or sharp hierarchies across $\alpha$: specifically identify what $\alpha \to \infty$ (min-entropy / Hall-packing / Pillar 4--6 fractional balls), $\alpha = 1$ (Shannon `Thm 11`), $\alpha = 2$ (collision entropy / Hilbert--Schmidt / Pillar 2 non-normal operators!), and $\alpha \to 0$ (support cardinality / ordinary CH) correspond to in DATG!
+   - Test rigorously whether some $\alpha \ne 1$ or coupled Rényi functional gives strictly cleaner convexity / minimax / subadditivity properties than Shannon $\alpha = 1$!
+
+3. **Directed Shearer / Han Submodularity & Trajectory-Entropy Inequalities on `QFree(q)` ($\forall q \ge 2$):**
+   - For any joint distribution on $q$-step admissible trajectories $(X_0, X_1, \dots, X_q)$ in a `QFree(q)` digraph, **all $q+1$ random variables $X_0, \dots, X_q$ are pairwise distinct almost surely**!
+   - Establish exact **directed Shearer / Han / entropy-submodularity inequalities** exploiting almost-sure trajectory injectivity ($X_i \ne X_j$ for $0 \le i < j \le q$) — bounding joint entropy $H(X_0, \dots, X_q)$, conditional output entropy $H(X_q \mid X_0)$, and average neighborhood-overlap entropy!
+   - Derive **brand-new unconditional all-$q$ weighted CH theorems** from trajectory-entropy / strong data-processing ($\eta_{\mathrm{KL}}$) / directed mutual-information contraction hypotheses (e.g., bounded multi-step backtracking / bounded path-overlap mutual information $H(T \mid X, Y) \le I(Z; Y \mid X, T)$, or bounded conditional collision entropy)!
+
+4. **Exact Optimal Channel Pairs $(\mu, Q)$ Under Lexicographic Substitution & On Tight / Extremal Families ($\forall q \ge 2$):**
+   - Prove the exact **lexicographic substitution law** for the channel-entropy minimax gap
+     $$\Gamma_q(D) := \inf_{P \prec A} \sup_{\substack{\mu \in \Delta_V,\ Q \prec C \\ \mu Q = \mu P}} \bigl(h_\mu(Q) - h_\mu(P)\bigr)$$
+     (note weighted all-$q$ CH $\iff \Gamma_q(D) \ge \log q$!) on arbitrary heterogeneous substitutions $G[H_1,\dots,H_m]$!
+   - Compute $\Gamma_q(D)$ and the exact saddle-point triple $(P^*, \mu^*, Q^*)$ on tight interval circulants $I(qd+1, d)$, tight cycle modules $I(qt+1,t)[C_{q+1}]$, transitive-cell $C_{q+1}[T_m]$, and Haight--Ruzsa / binary-step Cayley graphs!
+   - Determine whether **equality $\Gamma_q(D) = \log q$ with strictly positive equalizer** forces a sharp structural / rigidity law on $D$ and $(P^*, \mu^*, Q^*)$!
+
+5. **Exact Information-Theoretic Obstructions & Limits of Random-Time Prefixes:**
+   - Pinpoint cleanly what fails and what survives: construct explicit strong prime `QFree(q)` digraphs (for all $q \ge 2$ or $q \ge 3$) showing exact separations between:
+     (a) stationary-input channel gain ($\mu P = \mu$) vs. free-input channel gain ($\mu Q = \mu P$),
+     (b) homogeneous Markov random-time prefixes vs. time-inhomogeneous prefixes vs. unrestricted off-diagonal couplings $Q \prec C$, and
+     (c) exact characterization of the worst-case channel $P^w$ on a hypothetical minimal weighted all-$q$ CH counterexample!
+
+---
+
+## DELIVERABLES & STRICT VERIFICATION STANDARDS
+Create inside `research/dag_ch/astra_datg21_channel_entropy_renyi_information_allq/`:
+1. `report.md`: Complete, publication-grade mathematical paper with full proofs, clear theorem/proposition/counterexample statements, exact formulas for all $q \ge 2$, and an explicit "What remains open" section.
+2. `verify_astra_datg21.py`: Standalone Python 3 verification script (standard library / exact integer & `fractions.Fraction` arithmetic — exponentiating log-entropy identities to exact rational product inequalities so there are **ZERO float-only proofs!**) independently certifying EVERY entropy/Rényi theorem, substitution law, random-time channel certificate, tight-family saddle point, and separation example across multiple $q, d$.
+3. `final_msg.md`: Concise summary of proved all-$q$ results, counterexamples, verification stats, and honest statement of remaining open gaps.
+
+**Mandatory runtime checks before finishing:**
+- Run:
+  `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /usr/bin/time -v /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg21_channel_entropy_renyi_information_allq/verify_astra_datg21.py`
+- Require: **exit code `0`**, **`0` warnings**, **peak RSS `< 600 MB`**, **zero `__pycache__`**, and clean fast runtime (`< 60s`).
