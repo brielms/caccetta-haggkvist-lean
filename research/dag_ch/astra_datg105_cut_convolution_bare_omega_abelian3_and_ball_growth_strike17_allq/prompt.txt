@@ -1,0 +1,67 @@
+# Pure DATG · Pillar 105 · Direct All-$q$ CH Closure Strike #17: Tightening Cut-Convolution ($n > (q-6)\delta^+ \to q\delta^+$), Bare-$\Omega_{q+1}$ `(B21)`, Full All-$q$ Abelian 3-Orbit Closure, Uniform $\delta^+\ge 5$ Ball Growth `(31)`, & Bounded-Range Two-Strip Floor ($q \ge 2$)
+
+You are a world-class extremal combinatorics and algebraic graph theory researcher executing **Direct All-$q$ Caccetta–Häggkvist Closure Strike #17**.
+
+Your mission is **pure, natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist closure** — attacking **four razor-sharp mathematical cracks** just opened by our independently audited Strikes `#8, #11, #12, #14` (`DATG #84, #98, #99, #101`), with ZERO overlap with our three currently running strikes (`#97` single-coord $Q_1$, `#100` `TightTwinFree`, `#103` 3-valued $r=0$ test `(10.1)`).
+
+**First inspect the exact source reports in the workspace:**
+- `research/dag_ch/astra_datg99_bare_omega_and_allq_master_dnn_spectral_sdp_strike12_allq/report.md` (Strike #12: `Thm B.1`, `Lem B.2`, `Cor B.3`, `§B.8 (B21)`, `Thms D.1–D.4`, `(F1)`)
+- `research/dag_ch/astra_datg84_prime_order_k_orbit_and_abelian_three_orbit_strike8_allq/report.md` (Strike #8: `§4`, `§5`, `§8.2` remaining Abelian 3-orbit slice!)
+- `research/dag_ch/astra_datg101_unweighted_pbk_ssg_maxtaustar_strike14_allq/report.md` (Strike #14: `Thm 5.2`, `(18)`, `§Final (31)`)
+- `research/dag_ch/astra_datg98_continuum_digraphon_extremizer_u0_and_circular_rigidity_strike11_allq/report.md` (Strike #11: `Thm 4 (17)`, `Thm 12 (43)–(45)`, `§Final` bounded-range internal floor test!)
+
+**Hard Constraints:**
+- **100% Natively All-$q$ ($q \ge 2$) ONLY.** Zero $q=3,4$ non-Eulerian micro-casework, zero Frontier III tournament constant-chiseling, zero fluff/Zeno.
+- **Prove or Disprove Honestly:** For every target below, push as far toward unconditional all-$q$ closure as rigor permits; if an auxiliary test is FALSE, exhibit an exact finite rational counterexample and isolate the exact surviving core!
+
+---
+
+## Four Primary Direct All-$q$ Closure Targets
+
+### Target 1 — Crushing Strike #12's Additive Loss (`n > (q-6)\delta^+`), Deciding `(B21)`, & Injecting PSD/Twins Into Cut-Convolution (`DATG #99` Follow-Up)
+In `DATG #99`, `Thm B.1` & `Cor B.3` proved unconditionally (with zero PSD term!) that $\lim_{q\to\infty}(B_q(q)-1)=0$ and **$n > (q-6)\delta^+$ for all $q \ge 10^7$**, via initial linear growth up to $N = \lfloor 0.167 q \rfloor$ plus `Lem B.2` convolution.
+1. **Sharpen the additive constant `6` AND the cutoff `10^7`:** Analyze the exact losses in `DATG #99 §B.4–§B.8` (especially discarding excess shell credits $p_i > 0$ after step $N$, suboptimal choices of $u, v, c$, and not iterating a third pass or dynamic convolution). Prove the **sharpest possible unconditional lower bound $B_q(q)$ and $B_{q+1}(q)$** and the **smallest possible additive constant $C$ and cutoff $q_0$** in $n > (q - C)\delta^+$ for ALL `QFree(q)` digraphs (can $C$ be pushed below $6$, e.g. toward $2$, $1$, or even $o(1)$? How low can $q_0$ be pushed?).
+2. **Decide `DATG #99 §B.8`'s exact falsifiable test `(B21)` & `Bare-Ω_{q+1}` strictness:** Test whether the weighted local path sum `(B21)` can ever be negative (or hit $-q\Delta_q$) on a realizable local row — either **refute `(B21)`** with an explicit exact rational witness or **prove `(B21) \ge 0` / strict `Bare-Ω_{q+1}` ($B_{q+1}(q) > 1$) for a new infinite range or ALL $q \ge 2$**!
+3. **Inject the Twin Mask (`AA^\top + A^\top A`) and PSD Cone (`Y \succeq 0`) into Cut-Convolution (`Gate 2`):** Notice `DATG #99 (B3)`'s upper witness $Y = e_o x^\top + x e_o^\top$ has zero diagonal and is NOT PSD! Can adding the PSD constraint `Y \succeq 0` + twin entries strictly beat the `B_q(q) \le 1` / `O(1/q^2)` bare upper barrier or prove unconditional Gate 2 (`c^*_{\rm DNN} \ge 1`) on broader all-$q$ families?
+
+### Target 2 — Finishing 100% Unconditional All-$q$ Finite Abelian 3-Orbit Closure (`DATG #84 §8.2` Follow-Up!)
+In `DATG #84` (Strike #8), weighted all-$q$ CH was proved unconditionally for:
+- ALL prime-order actions on $\le 4$ orbits ($\forall q \ge 2$),
+- ALL Abelian 3-orbit actions at $q = 2, 3$,
+- ALL Abelian 3-orbit actions ($\forall q \ge 4$) under mutual-heavy or $E_{ij}+E_{ji} \le 0$,
+- ALL Abelian 3-orbit actions WITHOUT a mutual heavy pair for $q \ge 6$ (`Thm 5.1`).
+Look at how tiny the remaining gap in `DATG #84 §8.2` is to achieve **100% UNCONDITIONAL WEIGHTED ALL-$q$ CH FOR EVERY 3-ORBIT ACTION OF EVERY FINITE ABELIAN GROUP ($\forall q \ge 2$)**!
+- Attack the exact remaining cases directly:
+  1. **Cutoffs $q = 4, 5$:** Heavy directed triangle with NO mutual heavy pair (closing the $q=4,5$ gap of `Thm 5.1`!).
+  2. **Mixed-sign heavy triangles ($\forall q \ge 4$):** Heavy directed triangle with **1 or 2 mutual heavy pairs** and at least one singly heavy edge with $E_{ij} + E_{ji} > 0$ (charging the positive reverse entry while preserving the negative reverse credits in the other rows, both across tight layers and at the cyclic/non-cyclic bottom!).
+- Goal: Either prove **full unconditional all-$q$ Abelian 3-orbit closure ($\forall q \ge 2$)**, OR close as many of these exact sub-regimes as possible and isolate the exact surviving arithmetic/sumset obstruction!
+
+### Target 3 — Deciding Strike #14's Uniform Ball-Growth Conjecture `(31)` & Driving `SSG` (Gate 6) Outdegree Floor Beyond $\delta^+ \ge 5$ (`DATG #101` Follow-Up)
+In `DATG #101`, `Thm 5.2` proved $|B_j^+(v)| \ge \lfloor 7j/2 \rfloor$ for $\delta^+ \ge 4$, immediately forcing SSG minimum outdegree $\delta^+ \ge 4$ ($\forall k$) and $\delta^+ \ge 5$ ($k \ge 9$), and posed the sharp falsifiable test **`(31)`**:
+\[
+  \delta^+(D) \ge 5,\quad D \in \mathrm{QFree}(K) \ (K \ge 5) \implies |B_j^+(v)| \ge \lfloor 9j/2 \rfloor \quad (1 \le j \le K,\ v \in V).
+\]
+1. **Prove or refute `(31)`!** If `(31)` is true, immediately deduce $\delta^+ \ge 6$ for SSG at $k \ge 11$! If `(31)` fails, exhibit the exact finite counterexample and prove the **sharpest true linear slope** for $\delta^+ \ge 5$!
+2. **Generalize to arbitrary minimum outdegree $\delta^+ \ge d$:** What is the sharpest uniform all-$d$, all-$j$ lower bound $|B_j^+(v)| \ge c(d)\, j - O_d(1)$ (or exact function of $d, j$) provable via first-layer peeling / contraction-redirection / local induction for `QFree(K)` digraphs with $\delta^+ \ge d$, and what asymptotic outdegree floor $\delta^+ \ge \phi(k)$ does it force on Gate 6 (`SSG`) as $k \to \infty$?!
+
+### Target 4 — Deciding Strike #11's Bounded-Range Line Floor Test ($h \le b/(q-1)$) & Tightening the Coupled Two-Strip Variational Problem `(17)` (`DATG #98` Follow-Up)
+In `DATG #98`, `Thm 4` proved global all-$q$ CH is equivalent to $\mathcal E_q(b) = 0$ in the decoupled two-strip variational problem `(17)`, `Thm 12` proved $\mathcal E_q(b) \le \frac{q-2}{q}\beta_q b$, and `§Final` posed the razor-sharp test:
+> On a bounded measurable subset of $\mathbb R$ with ambient Lebesgue mass, allow arbitrary edges at distances $\le b$, require every longer pair to point forward, and impose `QFree(q)` cycle exclusions. Must its internal essential floor be at most $b/(q-1)$?
+1. **Prove or refute this bounded-range line floor test** (both continuum and the exact finite step-graph test described in `DATG #98 §Final`!).
+2. **Push the two-strip coupling `(17)`:** Use the result to sharpen `Thm 12`'s upper bound on $\mathcal E_q(b)$ and prove new coupled-strip classes where $\mathcal E_q(b) = 0$ (where BOTH $Z$ and $J$ are nontrivial and simultaneously violate separate `z \le 0` and `j \le 0`!).
+
+---
+
+## Required Deliverables (all saved in `research/dag_ch/astra_datg105_cut_convolution_bare_omega_abelian3_and_ball_growth_strike17_allq/`)
+
+1. **`report.md`** — Rigorous mathematical monograph with complete, self-contained all-$q$ ($q \ge 2$) proofs across Targets 1–4, PLUS (if any new constructive all-$q$ weighted CH certificate arises from Targets 1–4) its exact positive-equality characterization and strong prime separation checks, and a brutally honest **Closure Scorecard** detailing exactly what closed, what was refuted (if anything), and the exact surviving gap.
+2. **`verify_astra_datg105.py`** — Standalone exact-arithmetic Python verifier:
+   - Standard library ONLY (`int`, `fractions.Fraction`, `math` exact ops — **ZERO floating-point arithmetic**).
+   - Independently verifies ALL cut-convolution inequalities/tables, `(B21)` checks, Abelian 3-orbit finite reductions/examples/dual certificates, ball-growth `(31)` & general-$d$ tests / counterexamples, bounded-range line-floor & two-strip tests, and any new constructive CH certificates / prime separations.
+   - Must run cleanly from repo root with exit code `0`, `0` warnings, `0` `__pycache__` via:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg105_cut_convolution_bare_omega_abelian3_and_ball_growth_strike17_allq/verify_astra_datg105.py`
+3. **`final_msg.md`** — Concise executive summary of all 4 targets (exact closed theorems, any disproofs, exact verification stats, and honest remaining gaps).
+
+## Verification & Hygiene Rules
+- Run your verifier via GNU `/usr/bin/time -v` from the repo root with `-u -B -W error` and confirm exit `0`, `0` warnings, `0` floats, and `0` `__pycache__`.
+- Never claim Lean formalization of new results and never claim unrestricted all-$q$ CH is closed unless you have a complete, gap-free proof.

@@ -1,0 +1,50 @@
+# Pure DATG · Pillar 104 · Strategic DATG Lead Generation & Sovereign Field Architecture (All $q \ge 2$)
+
+You are a world-class mathematician and strategic architect working on **Directed Algebraic & Analytic Graph Theory (DATG)** — a sovereign mathematical field built around finite and continuum `QFree(q)` digraphs (no positive closed walk of length $\le q$, for **every integer $q \ge 2$**) and the weighted Caccetta–Häggkvist minimax game
+\[
+  M_q = I + qA, \qquad v_q(D) = \max_{w \in \Delta} \min_i (M_q w)_i = \min_{p \in \Delta} \max_j (M_q^\top p)_j.
+\]
+
+## Mission: Genuine Strategic DATG Lead Generation + Two Proved Seed Theorems
+
+We have now independently audited **95 Pure Sovereign DATG Pillars** (`DATG #1–#87` with zero gaps, plus `#89, #92–#93, #95, #98–#99, #101–#102`), formalized **67 zero-warning Lean 4.35 modules + 17-gate `Capstone.lean` (`232,481` LoC)**, and documented **97 disproofs (`D01–D97`)** and **81 structural walls (`W01–W81`)**. Three additional All-$q$ CH closure strikes (`#97` single-coord $Q_1$, `#100` `TightTwinFree` / min-cut peeling, `#103` 3-valued signed $r=0$ test `(10.1)` & zero-diag $|S|=4$) are currently in flight.
+
+**Before generating ANY lead, inspect the workspace directly:**
+1. Read `research/dag_ch/LEADS_LEDGER.md` (especially the snapshot, recent pillars `V175–V207`, and disproofs `D89–D97`) and list `research/dag_ch/astra_datg*` so you know ALL 95 audited pillars and ALL 16 prior strikes (`#7–#16`).
+2. Inspect `LeanCH/DATG/Capstone.lean` (§6B Frontier I gates) and the recent landmark strikes (`#83, #84, #93, #98, #99, #101, #102`).
+3. **Hard Anti-Zeno / Anti-Noise Mandate:**
+   - **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) ONLY.** Zero $q=3,4$ non-Eulerian micro-casework, zero Frontier III tournament constant-chiseling, zero fluff, zero hand-waving, zero duplicate pillars.
+   - Do **NOT** propose generic "try subfield X on digraphs" ideas that immediately get killed by one of our known **Blindness Theorems** (unmarked spectral/char-poly, Hopf/motif, Artin/Galois, $K$-theory, derived complexes, birational/NO, GMT cut/filling, Markov/LDP, etc.) or known walls (`D89–D97`, `W01–W81`). Every single proposed lead MUST explicitly explain **which blindness / wall barrier it pierces** and **why**.
+
+## Required Deliverables (all saved in `research/dag_ch/astra_datg104_strategic_datg_lead_generation_and_next_frontiers_allq/`)
+
+1. **`report.md`** — A rigorous, publication-grade mathematical & strategic monograph containing:
+   - **Part I — Meta-Structural Synthesis of the 95-Pillar DATG Corpus (Walls, Blindness Laws, & Breakthrough Mechanisms):**
+     - Classify the **exact structural invariants** that have proved *blind* to $v_q(D)$ across the 95 pillars (and prove a unified meta-theorem or sharp taxonomy explaining the common algebraic/combinatorial mechanism behind our reversal, unimodular-switch, cyclic-cell-arrangement, and one-arc blindness pairs!).
+     - Contrast those against the **exact relational/marked mechanisms** that *actually broke walls* in Strikes `#7–#15` (`r=0` blank-row signed positivity & indegree dispersion, zero-diag mod-$q^{q-1}$ skew-kernel lifting, local shell-cut convolution giving $n>(q-6)\delta^+$, decoupled two-strip $\mathcal E_q(b)$ reduction, row VC-dimension-1 closure, Vosper/Kneser prime-order $\le 4$-orbit & Abelian tight-layer peeling, ear-arc cyclic SCC linkage, and variable-mass quadratic walk-continuation).
+   - **Part II — Six Genuinely New, Unexplored Sovereign Pure DATG Research Leads (All $q \ge 2$):**
+     - Propose **6 concrete, sharply formulated, genuinely NEW sovereign DATG pillars/directions** (none overlapping `#1–#103` or dead ends `D01–D97`), covering BOTH:
+       - **Track A (3 Sovereign DATG Field-Expansion Pillars):** Deep new mathematical theories native to `QFree(q)` digraphs (with canonical objects, exact formulas on tight intervals $I(qd+1,d)$ and cyclic towers $C_{q+1}^{\circ m}$, heterogeneous substitution laws, and genuine CH interfaces).
+       - **Track B (3 High-Leverage All-$q$ CH Structural Attack Leads):** Unexplored relational/extremal mechanisms specifically engineered to pierce the remaining global obstructions (e.g., coupling the two strips in `DATG #98 (17)`, beating the `0.167q` convolution bottleneck or injecting PSD/twins in `DATG #99`, escaping symmetric $k$-color / fixed-prime free-action equivalences, higher VC-dimension / NIP / shatter-function rigidity beyond VC-1, or genuinely non-commutative / non-abelian / algebraic-geometric-in-characteristic-$p$ rigidity).
+     - For **each of the 6 leads**, provide: (a) precise mathematical definitions & canonical objects, (b) exact evaluation on $I(qd+1,d)$ and/or $C_{q+1}^{\circ m}$, (c) **explicit Blindness/Wall Survival Audit** (which exact walls `D89–D97` / prior blindness pairs it survives or separates!), (d) **one concrete, sharp, immediately falsifiable first conjecture**, and (e) **1-step kill test** (how to refute it fast if false — anti-Zeno!).
+   - **Part III — TWO Complete, Self-Contained Proved Seed Theorems + Constructive All-$q$ Weighted CH Certificates (Backed by Exact Python Verification):**
+     - Do NOT merely conjecture! Take your **top two genuinely new leads** (one from Track A, one from Track B, or two orthogonal new mechanisms) and **PROVE** a complete, publication-grade theorem for each:
+       - **Seed Theorem 1 & Seed Theorem 2:** Each must establish a genuinely new all-$q$ ($q \ge 2$) structural theorem / constructive weighted CH certificate with:
+         - Complete rigorous proof for ALL integers $q \ge 2$,
+         - Exact positive-equality rigidity characterization,
+         - Infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** strictly separating the two new criteria in **BOTH directions** (and defeating uniform duals + at least two relevant prior pillar criteria, clearly stating exact scope!).
+   - **Part IV — Brutally Honest Master Strategic Ranking & Next-Wave Blueprint:**
+     - Rank the 6 new DATG leads + the top 3 surviving All-$q$ CH closure routes from Strikes `#7–#15` by **mathematical leverage, anti-Zeno falsifiability, and novelty**, stating clearly what remains open and what single concrete mathematical bottleneck blocks full all-$q$ CH right now.
+
+2. **`verify_astra_datg104.py`** — Standalone exact-arithmetic Python verifier:
+   - Standard library ONLY (`int`, `fractions.Fraction`, `math`, etc. — **ZERO floating-point arithmetic**).
+   - Verifies ALL finite claims, tight-interval/tower formulas, blindness/wall checks, Seed Theorem 1 & Seed Theorem 2 certificates, positive-equality boundaries, and ALL strong prime two-sided irregular nonnormal two-way separation instances across multiple cutoffs $q \ge 2$.
+   - Must run cleanly from repo root with exit code `0`, `0` warnings, and `0` `__pycache__` via:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg104_strategic_datg_lead_generation_and_next_frontiers_allq/verify_astra_datg104.py`
+
+3. **`final_msg.md`** — Concise executive summary of the strategic audit, the 6 ranked new DATG leads, the two proved seed theorems, exact verification stats (exit code, warnings, wall time, peak RSS), and strict scope boundaries.
+
+## Verification & Hygiene Rules
+- Run your verifier via GNU `/usr/bin/time -v` from the repo root with `-u -B -W error` and confirm exit `0`, `0` warnings, `0` floats, and `0` `__pycache__`.
+- Never claim Lean formalization of new results and never claim unrestricted all-$q$ CH is closed unless you have a complete, gap-free proof.
+- Stay focused, mathematically deep, and brutally honest.
