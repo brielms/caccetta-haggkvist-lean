@@ -1,0 +1,69 @@
+# Pure DATG · Pillar 106 · Direct All-$q$ CH Closure Strike #18: Degree-5 Counting-Boundary Closure ($|B_{q-1}|\ge 5(q-1)$ at $n\le 5q+1$), Prime Tight 1-Arc Gate 17 Obstruction (`κ = D-2, D-3`), Exact Decision of All 4 Discrepant $d=5$ Two-Equitable Matrices, & Full $q\ge 3$ Zero-Diag $E \ge 3q$ Closure
+
+You are a world-class extremal graph theorist and algebraic combinatorics researcher executing **Direct All-$q$ Caccetta–Häggkvist Closure Strike #18**.
+
+Your mission is **100% natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist closure** — attacking **four razor-sharp newly-opened closure targets** directly following our independently audited Strikes `#13` (`DATG #100`) and `#16` (`DATG #103`), with ZERO overlap with our two other currently live runs (`#104` strategic DATG lead gen, `#105` cut-convolution / Abelian 3-orbit / arbitrary-$n$ $\delta^+\ge 5$ growth / two-strip).
+
+**First inspect the exact source reports in the workspace:**
+- `research/dag_ch/astra_datg103_signed_three_value_r0_and_phi_max_strike16_allq/report.md` (Strike #16: `Thm 2.1`, `Cor 2.2`, `Thm 4.2`, `Thm 5.1`, `Thm 6.4 (6.12)`, `§Final (10.1)`)
+- `research/dag_ch/astra_datg100_tight_twin_free_mincut_peeling_strike13_allq/report.md` (Strike #13: `Thm 2.1 (3)–(6)`, `Thm C.3`, `Thm C.5`, `Thm A.3`, `§Final`)
+- `research/dag_ch/astra_datg93_one_inverse_r0_obstruction_and_modq_zerodiag_strike9_allq/report.md` (Strike #9)
+
+**Hard Constraints:**
+- **100% Natively All-$q$ ($q \ge 2$) ONLY.** Zero $q=3,4$ non-Eulerian micro-casework, zero Frontier III tournament constant-chiseling, zero fluff/Zeno.
+- **Prove or Disprove Honestly:** Never claim an unrestricted gate or conjecture closed unless proved without gaps; if a sub-target fails (e.g., if one of the 4 matrices in `DATG #103 (6.12)` IS realizable as a prime discrepant positive tight graph for $q \ge 3$!), construct it explicitly with exact arithmetic!
+
+---
+
+## Four Primary Direct All-$q$ Closure Targets
+
+### Target 1 — Closing Degree 5 on the Counting Boundary (`DATG #103 §Final (10.1)`): Multi-Contraction Ball Growth at $n \le 5q+1$
+In `DATG #103 Thm 2.1`, keeping one extra step of girth ($k \le Q-1$) enabled counting first and second predecessors and performing **two simultaneous contractions**, proving $|B_k(v)| \ge 4k$ ($1 \le k \le q-1$) for all $\delta^+ \ge 4$ (`QFree(q)`, $q \ge 4$ or $n \le 13$), which unconditionally closed ALL of $d=4$ on the $r=0$ counting boundary ($n \le 4q+1 \implies n = 4q+1$ doubly 4-regular!).
+1. **Attack `DATG #103 (10.1)` directly:** For every `QFree(q)` digraph ($q \ge 3$) with $\delta^+ \ge 5$ and order **$n \le 5q+1$**, prove or refute:
+   \[
+     |B_{q-1}(x)| \ge 5(q-1) \quad (\forall x \in V).
+   \]
+   - Note that a positive proof **immediately forces $n = 5q+1$ and BOTH degrees identically $5$ everywhere**, **UNCONDITIONALLY ELIMINATING ALL OF $d = 5$** from the $r=0$ counting-boundary minimum-failure branch (pushing $r=0$ minimum failures to **$d \ge 6, n \ge 6q+1$**!) AND proving every $n=5q+1$ positive tight graph with a uniform law on either side is doubly 5-regular with both laws uniform!
+   - Test both full ball-induction $|B_k(v)| \ge 5k$ ($1 \le k \le q-1$, e.g., using 3 contractions / 3rd predecessors / peeled-source surgery for $q \ge 5$) AND the direct global $n \le 5q+1$ constraint (which bounds the complement of $B_k(v)$ and caps indegrees globally!).
+2. **Push the multi-contraction engine to general degree $d$:** Determine the exact structural threshold of $m$-contraction ball growth for general $\delta^+ \ge d$ at $n \le dq+1$ (does 3-contraction work for $d=5$? Does $m$-contraction extend to $d=6$ or arbitrary $d$ for $q \ge q_0(d)$? Identify the exact combinatorial obstruction if it stops at some $d$!).
+
+### Target 2 — Attacking Strike #13's Prime Tight 1-Arc Gate 17 Configuration `(3)` (`DATG #100 Thm 2.1 & §Final`)
+In `DATG #100 Thm 2.1`, full literal all-$q$ CH (`Gate 17`) was proved equivalent to excluding a **single 1-arc configuration** inside **prime tight $n = qD+1$ graphs with BOTH open neighborhood maps injective**:
+\[
+  x \to y, \qquad I(y) = I(x) \cup \{x\}, \qquad O(x) = R \cup \{y\}, \qquad O(y) = R \cup \{z\},
+\]
+equivalently proving $|O(x)\cap O(y)| \le D-2$ whenever $x\to y$ and $I(y)=I(x)\cup\{x\}$ (even restricting to $\liminf \kappa/n > 0$).
+1. **Resolve `DATG #100 §Final`'s exact falsifiable test:** Under the additional hypothesis **$\kappa = D-2$ WITHOUT any indegree floor**, prove (or refute with an explicit witness!) that any prime tight $n=qD+1$ graph with configuration `(3)` must violate `(6)` — i.e., for some split $0 \le i \le q-2$, $|P| - \kappa + e_i \ge (q-1)(D-\kappa)$ (a single unit beyond `(6)`'s allowance!).
+2. **Push deeper on `(3)`:**
+   - Extend the exclusion of `(3)` to **$\kappa = D-3$** (with or without an indegree floor) and to **bounded $D$** (using Target 1's $D=5$ bound and `DATG #100`'s `40h^2 \le D` Shen window!).
+   - Exploit the **strict weighted-CH incompatibility** of `(3)` (`I(y)=I(x)\cup\{x\}` makes $M^\top p = \mathbf 1, p > 0$ impossible since $1 = p_y + q p(I(y)) = 1 + p_y + (q-1)p_x > 1$, so EVERY prime tight graph realizing `(3)` MUST have $v_q(D) > 1$ strictly!): combine `DATG #100 (6)` with weighted-failure centered inverse $T = N^{-1}$ / minimum-fragment uncrossing to derive new all-$\kappa$, all-$D$ obstructions to `(3)`!
+
+### Target 3 — Deciding ALL FOUR Surviving $d=5$ Discrepant Two-Equitable Positive-Tight Matrices (`DATG #103 Thm 6.4 (6.12)`)
+In `DATG #103 Thm 6.4`, every strong `QFree(q)` ($q \ge 3$) graph of order $n = qd+1$ having a **discrepant** ($p \ne w$) positive tight pair and 2 two-sided equitable classes was proved to require $d \ge 5$, with **EXACTLY FOUR candidate exit-count matrices at $d=5$** (after orientation/relabeling so the right law is uniform):
+- $(a,b) = (1,1)$ with $\begin{pmatrix} 5-c & c \\ e & 5-e \end{pmatrix}$ for $(c,e) \in \{(3,4), (3,5), (4,5)\}$, and
+- $(a,b) = (1,2)$ with $\begin{pmatrix} 1 & 4 \\ 3 & 2 \end{pmatrix}$.
+**Decide the realizability of ALL FOUR matrices for EVERY $q \ge 3$!**
+- Remember: **NO prime irregular positive tight graph is known for ANY $q \ge 3$!**
+- If ALL FOUR are unrealizable for every $q \ge 3$, prove it rigorously (unconditionally pushing discrepant 2-equitable positive tight graphs to **$d \ge 6$**!).
+- If ANY ONE of the four IS realizable for some $q \ge 3$, **explicitly construct it and verify its exact discrepant positive tight pair** — that would be a landmark first prime/2-cell discrepant positive tight example for $q \ge 3$!
+
+### Target 4 — Eliminating the Sole Surviving $q=3, E=6$ Zero-Diagonal Profile (`DATG #103 Thm 5.1`) & Pushing Zero-Diag $|S|=4$ Moment $B$
+In `DATG #103 Thm 5.1`, simultaneous zero-diagonal ($T_{ii}\equiv 0$) equal-minima minimum failures were proved to satisfy $E \ge 3q$ for **EVERY $q \ge 4$**, leaving **ONLY ONE surviving degree profile at $q=3, E=6$** ($u_S = (1,1,2,2), k=0$, with either `0` internal arcs at $t = 12+27j$ or a transitive triple + isolated point at $t = 30+27j$).
+1. **Attack that sole surviving $q=3, E=6$ profile** using full higher-order congruences (modulo $q^4$ / ordinary-to-ordinary constraints / deletion equations `(5.9)` + `DATG #103 Prop 4.3` primality/module constraints) to either **close $E \ge 3q$ unconditionally for ALL $q \ge 3$** OR isolate the exact minimal realizability test!
+2. **Push `DATG #103 Thm 4.2` ($|S|=4$ lifting, $L \le 88$):** Determine when the single missing rational moment $B = w^\top(u-v)_S$ `(4.5)` can be forced to vanish or bounded via higher-order $F \pmod{q^q}$ equations, and test whether the 51 surviving hyperplanes can be narrowed further!
+
+---
+
+## Required Deliverables (all saved in `research/dag_ch/astra_datg106_deg5_counting_boundary_gate17_onearc_and_two_equit_d5_strike18_allq/`)
+
+1. **`report.md`** — Rigorous mathematical monograph with complete, self-contained all-$q$ proofs across Targets 1–4, PLUS (if any new constructive all-$q$ weighted CH certificate emerges from the multi-contraction / 1-arc / 2-equitable analysis) its exact positive-equality characterization and strong prime two-way separations, and a brutally honest **Closure Scorecard**.
+2. **`verify_astra_datg106.py`** — Standalone exact-arithmetic Python verifier:
+   - Standard library ONLY (`int`, `fractions.Fraction`, `math` exact ops — **ZERO floating-point arithmetic**).
+   - Verifies all finite local-pattern / contraction checks, `(3)` / `(6)` Gate 17 controls, ALL 4 `(6.12)` matrix analyses (or explicit graph realization if any exists!), all $q=3, E=6$ & $|S|=4$ sieves/equations, and any new CH certificates / prime separations.
+   - Must run cleanly from repo root with exit code `0`, `0` warnings, `0` `__pycache__` via:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg106_deg5_counting_boundary_gate17_onearc_and_two_equit_d5_strike18_allq/verify_astra_datg106.py`
+3. **`final_msg.md`** — Concise executive summary of all 4 targets, exact verification stats (exit code, warnings, wall time, peak RSS), and strict scope boundaries.
+
+## Verification & Hygiene Rules
+- Run your verifier via GNU `/usr/bin/time -v` from the repo root with `-u -B -W error` and confirm exit `0`, `0` warnings, `0` floats, and `0` `__pycache__`.
+- Never claim Lean formalization of new results and never claim unrestricted all-$q$ CH is closed unless proved without gaps.
