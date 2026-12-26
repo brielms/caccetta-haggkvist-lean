@@ -1,0 +1,48 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# ALL-$q$ CLOSURE STRIKE #9 (`DATG #93`) — THE ONE-INVERSE $r=0$ BLANK-ROW POSITIVITY OBSTRUCTION `(12.1)`, ZERO-DIAGONAL MOD-$q^{q-1}$ SKEW KERNELS, & PRIME DISCREPANT TIGHT RIGIDITY ($\forall q \ge 3$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Read and build directly on **Strike #5** (`research/dag_ch/astra_datg74_prime_positive_tight_rigidity_and_woodbury_strike5_allq/report.md`) and **Strike #7** (`research/dag_ch/astra_datg83_prime_discrepant_tight_and_cover_bottleneck_strike7_allq/report.md`), especially `§12` of Pillar 83!
+- Every theorem, identity, separation, and obstruction must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, exact search, separation family, and algebraic control MUST be verified by a standalone pure-exact Python script `verify_astra_datg93.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg93_one_inverse_r0_obstruction_and_modq_zerodiag_strike9_allq/verify_astra_datg93.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Core Direct All-$q$ Closure Targets (Attack Pillar 83 `§12` Head-On!)
+
+1. **DIRECT ATTACK ON THE ONE-INVERSE $r=0$ BLANK-ROW POSITIVITY OBSTRUCTION (`Pillar 83, §12 (12.1)`):**
+   - Recall Pillar 83 `§12`: Fix $q \ge 3$, $d \ge 4$, $n = qd+1$. Leave one row $i$ blank in a `QFree(q)` graph $A_0$ whose other $n-1$ rows all have size $d$ (and form an open antichain, with no short cycles). Let $P_i = \{j \ne i : \operatorname{dist}_{A_0}(j, i) \ge q\}$ be the legal heads for row $i$. Set $H_0 = (I + qA_0)^{-1}$, $b^\top = \mathbf 1^\top H_0$, and $c_{jk} = q((b_k/b_i)(H_0)_{ji} - (H_0)_{jk})$.
+   - By Pillar 83 `§7.1 & §12`, **ALL $d$-subsets of $P_i$ ($|P_i| \ge d+1$) give strictly positive $M^\top p = \mathbf 1$ $\iff$ $b_k/b_i + \sum_{\nu=1}^d c_{(\nu)k} > 0$ for EVERY $k \ne i$ (`(12.1)`)**. A negative answer for all $A_0$ **ELIMINATES THE ENTIRE $r=0$ ($n = q\delta+1$) MINIMUM-FAILURE BRANCH FOR ALL $q \ge 3$**!
+   - **Your mission:**
+     - Derive exact structural/algebraic/signed-sum identities on $b$, $H_0$, $c_{jk}$, and the degree/antichain/connectivity structure of $A_0$ (e.g., exact conservation laws $\sum_k c_{jk}$, $\sum_j c_{jk}$, minimum-column/sink-shell/distance-layer bounds on $P_i$, exact $|P_i|$ upper bounds, and mod-$q^m$ congruences on $H_0$ and $b_k/b_i$!).
+     - Prove as broad an **UNCONDITIONAL ALL-$q$ EXCLUSION** of `(12.1)` as possible (e.g., closing new classes of $A_0$: large $|P_i|$, small indegree variation, bounded distance layers from/to $i$, low-color/equitable/symmetric $A_0$, or general $(q, d)$ thresholds beyond $d=4$ and beyond Pillar 83's `Thm 5.1` interval backbone!).
+     - Run an exact deterministic search (fraction-free exact rational arithmetic, pure stdlib) probing the tightest candidate blank-row antichain geometries for `(12.1)` to measure exact minimum values of $b_k/b_i + \sum_{\nu=1}^d c_{(\nu)k}$ and identify whether ANY structural obstruction closes the whole $r=0$ branch or pins down the sharpest surviving extremal profile!
+
+2. **DIRECT ATTACK ON THE ZERO-DIAGONAL ($T_{ii} \equiv 0$) ITERATED MOD-$q^{q-1}$ SKEW-KERNEL OBSTRUCTION (`Pillar 83, §7.2`):**
+   - Recall Pillar 83 `Thms 7.2–7.4`: At a global minimum with $T_{ii} \equiv 0$, $q^2 \mid 2(n-2)$, $r^\pm \equiv 1 \bmod q$, $\delta^\pm \ge 3$, $E \ge 2q$ when $\delta^+ = \delta^-$, and whenever $K[V\setminus S, S]u \equiv \text{const} \pmod q \implies u = 0$, we get **$q^{q-1} \mid z_i^+, z_i^-$** (`(7.3)`)!
+   - **Your mission:**
+     - Attack the surviving case where $K[V\setminus S, S]u \equiv \text{const} \pmod q$ HAS a nonzero solution $u$ (remember Pillar 83 `§12`: the first surviving layer of `(7.4)` prescribes $u \equiv z^+ \equiv -z^- \pmod q$!).
+     - Push `Thm 7.2` to **$|S| = 3, 4, \dots, k$** (what is the largest $|S|$ unconditionally forced to have trivial mod-$q$ skew kernel, or forced to satisfy $q^{q-1} \mid z_i^\pm$ / higher-order congruences $\bmod q^3, q^4$ from expanding `(7.4)` to order $q^3$?!).
+     - Push `Thm 7.4` beyond $E \ge 2q$ (both for equal minima $\delta^+ = \delta^-$ AND unequal minima $\delta^+ \ne \delta^-$!) and exploit the interaction with `Thm 6.2` of Pillar 74 ($\ge g - \gcd(g,2)$ discrepant deletions!).
+
+3. **DEEPENING PRIME POSITIVE-TIGHT RIGIDITY & DISCREPANCY FOR $q \ge 3$ (`Pillar 83, §§2–4`):**
+   - Push Pillar 83 `Thms 2.1, 3.2–3.4, 4.1–4.2`:
+     - Can you close **2-color discrepant positive tight pairs** (`Thm 4.2`, currently open for $n \ge 4q+1$) or tighten `(4.3)` dramatically?
+     - Can you push the **common-law irregular prime threshold** ($n \ge 3q+1$, $\ge 3$ levels by `Thm 3.4`) to rule out 3 successive levels at $3q+1$, or attack **arbitrary prime discrepant existence at $n = 2q+1$** (e.g., 3 arbitrary levels $b < b+q t_1 < b+q t_2$, or exact determinant/skew-rank obstructions on `2q+1`)?
+     - Can you construct ANY genuine **strong prime irregular positive tight `QFree(q)` graph for $q \ge 3$** (either $p = w$ or $p \ne w$, including unsaturated or non-interval-seeded constructions!), OR prove a deeper universal rigidity barrier ruling out broad new classes?
+
+4. **TWO GENUINELY NEW CONSTRUCTIVE ALL-$q$ WEIGHTED CH CERTIFICATES (`v_q(D) <= 1`, $\forall q \ge 2$) FROM BLANK-ROW INVERSE / CAPACITATED COVER-REPAIR COUPLING:**
+   - Prove at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH criteria arising naturally from your blank-row one-inverse / signed-cover / capacitated-repair machinery (e.g., coupling Pillar 83's `Thm 8.1` selected-root cover `(8.4)` with `Thm 9.1` capacitated contraction repair `(9.5)`, or an explicit one-inverse / Schur-complement / skew-mod-$q$ dual certificate!), with **exact positive-equality rigidity characterizations**!
+   - Prove **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (comparing cleanly against uniform duals, Pillar 74 `Thms 7.1, 8.1`, and Pillar 83 `Thms 8.1, 9.1` on stated menus, AND separating your two criteria from each other in BOTH directions!).
+
+5. **HONEST OBSTRUCTION MAP & NEXT FALSIFIABLE STRIKE TARGET (`§Final`):**
+   - Summarize brutally honestly what was unconditionally closed, what exact algebraic/combinatorial obstructions remain for $r=0$, $T_{ii}\equiv 0$, and prime $q\ge 3$ positive-tight graphs, and formulate the single sharpest next falsifiable test for Strike #10!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg93_one_inverse_r0_obstruction_and_modq_zerodiag_strike9_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg93.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
