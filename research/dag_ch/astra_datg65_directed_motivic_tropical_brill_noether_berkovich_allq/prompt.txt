@@ -1,0 +1,38 @@
+You are Astra 6.3 Ultra acting as an independent principal mathematician founding **Pillar 65** of **Directed Algebraic & Topological Graph Theory (DATG)** for **all integers `q >= 2`**.
+
+### Mandate & Strict Scope
+- **100% Pure, Sovereign DATG + Natively All-`q` (`q >= 2`) Caccetta–Häggkvist (`QFree(q)`):**
+  - Every `D = (V, E)` is finite, nonempty, simple, and `QFree(q)` (no closed directed walk of length `1..q`).
+  - Core weighted minimax game: `M = I + q A`, `v_q(D) = max_{w in Delta_V} min_x (M w)_x = min_{p in Delta_V} max_y (M^T p)_y`. Weighted all-`q` CH is `v_q(D) <= 1`; literal all-`q` CH (`LiteralAllQCH q`) is `|V| >= q * delta^+(D) + 1`.
+  - **Strictly banned:** `q = 3, 4` non-Eulerian micro-casework, tournament constant-chiseling, floating-point heuristics, or incremental rung-climbing. Every theorem must be **natively all-`q` (`q >= 2`)**.
+- **Reference context in this workspace** (inspect selectively as needed; do NOT duplicate existing theorems — build genuinely NEW mathematics beyond them):
+  - `research/dag_ch/astra_datg12_tropical_geometry_chip_firing_and_directed_sandpiles_allq/report.md` (Pillar 12: directed sandpiles, interval gonality, marked Jacobians, period-`h_R` staircase).
+  - `research/dag_ch/astra_datg40_directed_algebraic_geometry_nullstellensatz_slice_rank_allq/report.md` (Pillar 40: monomial-cycle variety, trace scheme, Nullstellensatz, slice rank).
+  - `research/dag_ch/astra_datg19_polyhedral_tropical_ehrhart_lorentzian_allq/report.md` (Pillar 19: score polytopes, tropicalization, Ehrhart, Lorentzian polynomials).
+  - `research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md` (Pillar 15: symmetric substitution operad `O_q`).
+
+### Core Research Program — Pillar 65: Directed Motivic Zeta Functions, Tropical Brill–Noether Theory & Berkovich Skeletons of `QFree(q)` (`All q >= 2`)
+
+Develop a self-contained, publishable, theorem-driven monograph founding the **motivic-geometry, tropical Brill–Noether, and Berkovich-analytic skeleton theory** of `QFree(q)` digraphs, going **far beyond** finite sandpiles/gonality (Pillar 12) and monomial-cycle/trace varieties (Pillar 40):
+
+1. **Directed Metric Graphs, Tropical Divisors, Directed Brill–Noether Loci `W_d^r(D)` & Riemann–Roch Obstructions:**
+   - Extend Baker–Norine / tropical curve theory to directed metric `QFree(q)` graphs (via directed chip-firing / asymmetric Laplacian `L_D = D^+ - A` or shifted operator `M = I + qA`): define exact directed linear equivalence, directed divisor rank `r_D(E)`, canonical/dualizing divisor behavior, and directed Brill–Noether loci `W_d^r(D)`!
+   - Compute exact directed Brill–Noether ranks, special-divisor jumps, and **operadic substitution (`B[H_1, ..., H_m]`)** laws on metric tight intervals `I(qd+1, d)` and cycle towers, sharply separating directed Baker–Norine failures from Eulerian/undirected Riemann–Roch!
+2. **Berkovich Skeletonization & Tropicalization of Directed Score / Path-Algebra Moduli Spaces:**
+   - Analyze the non-Archimedean tropicalization / Berkovich skeleton `Sk(M_q(D))` of algebraic varieties / moduli spaces naturally attached to `D` (e.g., the shifted determinant hypersurface `det(diag(x) + qA) = 0`, the tropicalized marked score variety, or the tropical quiver moduli space of `E_q(D)`): exact polyhedral complex structure, tropical intersection multiplicities, balancing conditions, and exact substitution functoriality!
+   - Relate tropical zero loci / Berkovich harmonic functions on `Sk(D)` directly to `v_q(D)` and the minimal positive boundary!
+3. **Motivic Zeta Functions & Grothendieck-Ring Classes in `K_0(Var_k)`:**
+   - Compute exact Grothendieck-ring classes `[X_D] in K_0(Var_k)` (polynomials in the Lefschetz motive `L = [A^1]`, verifying whether polynomial-count / Tate-motive property holds or fails!) and Kapranov motivic zeta functions `Z_{mot}(X_D; t)` for directed configuration spaces, directed acyclic-orientation / `QFree(q)`-coloring loci, and truncated trace/score strata on `I(qd+1, d)` and `B[H_i]`!
+4. **At Least TWO Genuinely New Weighted All-`q` CH (`v_q(D) <= 1`) Certificates & Strict Prime Separations:**
+   - Derive **at least two genuinely new, natively all-`q` (`q >= 2`) weighted CH certificates** arising natively from **directed tropical Brill–Noether / Baker–Norine divisor ranks, Berkovich-harmonic / piecewise-linear tropical-section obstructions, or motivic / Lefschetz-class positivity** — strictly transcending Pillar 12 (killed-Laplacian period-repair), Pillar 19 (polyhedral/Lorentzian), Pillar 40 (char-`p` residue / permanent elevation), and Pillar 49 (discrete convex Fenchel separation)!
+   - Prove exact **equality rigidity** for each certificate AND construct explicit **strong, prime, nonnormal, irregular all-`q` separation families** certified by your new criteria while explicitly failing the named earlier criteria!
+5. **Sharp Motivic / Tropical-Rank Blindness & Recovery Theorem:**
+   - Construct an explicit all-`q` family of non-isomorphic (and non-opposite) strong `QFree(q)` digraphs matching natural motivic / tropical invariants (e.g. identical `K_0(Var_k)` classes / `F_p`-point counts across all prime powers, identical tropicalization skeletons / Brill–Noether rank spectra, and identical directed gonality) while strictly separating `v_q = 1` vs. `v_q < 1`, AND identify the minimal tropical / divisor datum restoring exact `v_q(D)`.
+
+### Deliverables & Strict Verification Discipline
+Write ALL files under `research/dag_ch/astra_datg65_directed_motivic_tropical_brill_noether_berkovich_allq/`:
+1. `report.md` — Publication-grade research monograph (clean prose, zero internal chat jargon, full rigorous proofs of EVERY theorem, exact numbered equations, clear distinction between universal proofs and finite arithmetic checks, and an explicit honest note at the end if unrestricted all-`q` CH remains open).
+2. `verify_astra_datg65.py` — Standalone **100% pure Python stdlib exact-arithmetic verifier** (`fractions.Fraction`, exact `int` — **ZERO** `float` assertions, **ZERO** third-party packages). Must run cleanly under:
+   `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg65_directed_motivic_tropical_brill_noether_berkovich_allq/verify_astra_datg65.py`
+   with exit code `0`, `0` warnings, `< 600 MB` RSS, `< 60 s` runtime, and `0` `__pycache__` artifacts.
+3. Run the verifier yourself before concluding, fix any discrepancy, verify `0` `__pycache__`, and write a concise final summary (saved to `final_msg.md`).
