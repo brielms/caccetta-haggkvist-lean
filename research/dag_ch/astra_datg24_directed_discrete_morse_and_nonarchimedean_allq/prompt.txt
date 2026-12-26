@@ -1,0 +1,51 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 24: Directed Discrete Morse Theory, Return-Complex Acyclic Matchings, & Non-Archimedean / p-Adic Valuation Dynamics on `QFree(q)` (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every definition, theorem, structural decomposition, rigidity theorem, and obstruction MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #1** (`research/dag_ch/astra_datg1_glmy_hodge_directed_topology_allq/report.md`): GLMY path homology $\Omega_*(D)$, directed Hodge-Laplacians, lex-substitution Künneth, First-Return Complex $\mathcal{R}_x(L)$ (directed walks from $x$ back to $x$ of length $\le L$).
+- **DATG #3** (`research/dag_ch/astra_datg3_marked_cokernels_quiver_rep_allq/report.md`): Marked cokernel $M_q = I + qA$, exponential cokernel denominators, exterior-algebra packing & $I(qd+1,d)$ rigidity.
+- **DATG #5** (`research/dag_ch/astra_datg5_dowker_nerve_equivariant_topology_allq/report.md`): Circular-nerve weighted all-$q$ CH & exact $I(qd+1,d)$ rigidity, Dowker / $\mathrm{dFl}(D)$ / $\mathrm{Hom}(C_{q+1}, D)$ homotopy types, 1-Leray & Meshulam bounds.
+- **DATG #6** (`research/dag_ch/astra_datg6_directed_cochains_tropical_homology_allq/report.md`): Prime cochain resolution (minimal strong prime order $q+3$), tropical hierarchy, Loday stable cyclic return homology.
+- **DATG #13** (`research/dag_ch/astra_datg13_magnitude_homology_and_asao_spectral_seq_allq/report.md`): Exact bigraded magnitude homology $P_{I(n,d)}(x,t)$ and ALL Asao spectral-sequence pages $E^r \Rightarrow E^\infty$; exact isomorphism $MH_{k,\ell}(x,x) \cong H_{k-2}(\mathcal{R}_x(\ell), \mathcal{R}_x(\ell-1))$.
+- **DATG #14** (`research/dag_ch/astra_datg14_graph_cstar_algebras_kms_and_free_prob_allq/report.md`): Exact size-$\min(q,d)$ $K_0(I(qd+1,d))$ presentation, $|\det(I-A)| \sim (d-1)2^n/(q+1)$, prime-2 split $a(n,d+1)$ in $K_0(I(qt+1,t)[C_{q+1}])$, and $|\det(I+qA)| = \frac{n^2(q-1)^n}{\binom{q}{2}}\prod_{P_q(\alpha)=0}|1-\alpha^{-n}|$.
+
+## Core Research Agenda for Pillar 24 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Canonical Directed Discrete Morse Theory on `QFree(q)` Complexes ($\mathrm{dFl}(D)$, $\Omega_*(D)$, and $\mathcal{R}_x(L)$):**
+   - Formulate **Directed Forman Discrete Morse Theory** cleanly for the directed flag complex $\mathrm{dFl}(D)$, the regular GLMY path complex $\Omega_*(D)$ (accounting for non-simplicial regular-path boundaries!), and the First-Return Complex $\mathcal{R}_x(L)$ on `QFree(q)` digraphs.
+   - Construct **explicit optimal Forman acyclic matchings** on $\mathrm{dFl}(I(qd+1,d))$ and $\mathcal{R}_x(q+1)$ for all $q \ge 2, d \ge 1$: compute exact minimal critical cell vectors $(c_0, c_1, \dots)$, prove exact **Morse perfection vs. torsion/imperfection**, determine how optimal matchings behave under lex substitution $B[H_1,\dots,H_m]$, and link critical cells directly to Pillar 13's bigraded magnitude homology / Asao differentials!
+   - Identify an exact **Directed Morse Blindness vs. Refinement Phenomenon** (e.g., comparing Morse critical-cell polynomials / directed Euler characteristics across `QFree(q)` pairs with different $v_q$ or separating homology-blind pairs via directed Morse filtration!).
+
+2. **Directed Morse Gradient Flows, Directed Lusternik–Schnirelmann / $q$-Acyclic Category, & Weighted All-$q$ CH:**
+   - A discrete gradient vector field on $D$ (or on $\mathrm{dFl}(D)$) decomposes the digraph into critical vertices/cells plus acyclic flow regions.
+   - Define the **directed $q$-acyclic covering number / directed LS-category** $\operatorname{dcat}_q(D)$ (minimum number of induced acyclic or short-path-contractible / Morse-collapsible subsets covering $D$, or minimum critical sets of a Forman flow compatible with `QFree(q)`).
+   - Prove **genuinely new all-$q$ weighted CH theorems** (plus exact rigidity at $I(qd+1,d)$ or $C_{q+1}$!) driven by directed discrete Morse / Forman gradient decompositions, Morse-collapsible covers, or critical-cell bounds — strictly going beyond trivial acyclic-chromatic-number $q$-coloring bounds (compare carefully against Pillar 14's cyclic-projection & representative-block theorems and Pillar 5's nerve/1-Leray theorems so every theorem is genuinely new and non-redundant!).
+
+3. **Non-Archimedean / $p$-Adic Valuation Dynamics & Bruhat–Tits Tree Theory of `QFree(q)`:**
+   - Observe the deep arithmetic fact: for ANY $q$-free digraph (in fact any digraph!), $\det(I + qA) \equiv 1 \pmod q$, so $(I + qA)^{-1} \in \mathbb{Z}_q^{n \times n}$ is **integrally $q$-adic** (and for every prime $p \mid q$, $I + qA \in \mathrm{GL}_n(\mathbb{Z}_p)$)! Meanwhile the walk-generating function / characteristic polynomial $\det(I - zA)$ has a **$p$-adic Newton polygon** over $\mathbb{Q}_p$, and the infinite universal cover of a $d$-out-regular digraph is a directed regular tree carrying a **non-Archimedean / ultrametric (Bruhat–Tits-type) valuation geometry**!
+   - Compute the **exact $p$-adic / $q$-adic Newton polygons** and valuation slopes of $\det(I - zA)$ and $\det(I + qA)$ on $I(qd+1,d)$, $C_{q+1}$, and lex substitutions $B[H_1,\dots,H_m]$ for ALL primes $p$ (especially $p \mid q$, $p = 2$, and $p \mid (q-1)$)!
+   - Analyze the **$q$-adic / $p$-adic dynamics of the marked operator $M = I + qA$ and its inverse $M^{-1} = \sum_{k \ge 0} (-q)^k A^k$** in the $p$-adic Banach space $\mathbb{Q}_p^n$ (notice the Neumann series $\sum_{k \ge 0} (-q)^k A^k$ CONVERGES $p$-adically for EVERY prime $p \mid q$ even though it diverges catastrophically in $\mathbb{R}$ because $q\rho(A) \ge 1$!!).
+   - **THIS IS EXTRAORDINARY — INVESTIGATE DEEPLY!** In $\mathbb{R}$, $(I+qA)^{-1}$ has huge oscillation and $q\rho(A) > 1$ breaks Neumann convergence; in $\mathbb{Q}_p$ ($p \mid q$), $(I+qA)^{-1} = \sum_{k=0}^\infty (-q)^k A^k$ converges unconditionally with $\|M^{-1}\|_p = 1$, and `QFree(q)` means the diagonal entries of $A^1, \dots, A^q$ ALL VANISH, so:
+     $$((I+qA)^{-1})_{ii} \equiv 1 \pmod{q^{q+1}} \qquad \forall i \in V!!$$
+     What is the **exact congruence and $p$-adic valuation law** of $(I+qA)^{-1}$, the equalizer vector $x = M^{-1}\mathbf{1}$, the dual $y = M^{-\top}\mathbf{1}$, and the signed partition sum $Z_D(-q) = \mathbf{1}^\top M^{-1}\mathbf{1}$ modulo $q^k$ (for $k = 1, 2, \dots, q+1, \dots$)?
+   - Can this **$q$-adic ultrametric convergence** of $M^{-1}$ (combined with the exact rational denominator $\det M$, nonnegativity of equalizers, or ultrametric tree/Berkovich bounds) force **structural all-$q$ congruences**, **exact rigidity**, **new weighted all-$q$ CH theorems**, or prove **exact $q$-adic blindness barriers** (two `QFree(q)` graphs matching to arbitrarily high $q$-adic order yet separating $v_q$)? Be brutally honest and prove BOTH positive arithmetic/ultrametric theorems AND sharp limits/barriers!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg24_directed_discrete_morse_and_nonarchimedean_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg24.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (NO float-only proofs, NO `scipy` float approximations deciding any pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg24_directed_discrete_morse_and_nonarchimedean_allq/verify_astra_datg24.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
