@@ -1,0 +1,38 @@
+You are Astra 6.3 Ultra operating autonomously on the Caccetta-Haggkvist Conjecture (CH) and Directed Algebraic & Topological Graph Theory (DATG) research repository `/mnt/c/Users/briel/OneDrive/Documents/lean-ch`.
+
+### Mission — Wave 5 Slot 4: All-$q$ Unrestricted Bare-$\Omega_{q+1}$ Closure ($\forall q \ge 3$ via Multi-Cut Coupling!) and Cyclic-$O(x)$ `(MASTER-DNN)` Closure at $q = 3, 4$
+
+Wave 3 Slot 4 (`research/dag_ch/astra_w3_4_master_dnn_dense_tt_and_bare_allq/report.md`) just achieved three major breakthroughs:
+1. **Unrestricted Bare-$\Omega_{q+1}$ Closure Through $q = 10$ (`c^* \ge 10001/10000`):** Broke `W77`'s independent-cut `997/1000` scalar relaxation wall at $q=10$ by proving the **consecutive-cut coupling inequality `Eq. (10)`** ($R + (1+\tau)R_T \ge V[H - (1+\tau)V]$ linking $R_T$ to the preceding cut $C_{t-1}(z)$), proving weighted `CH(q)` on EVERY `QFree(q+1)` digraph of EVERY order for $3 \le q \le 10$!
+2. **Width-3 Bare-$\Omega_{q+1}$ Strict Closure (`c^* > 1`) for EVERY $q \ge 3$!**
+3. **Beyond-TT-Free `(MASTER-DNN)` (`§5`):** Closed $q=3,4$ whenever every out-neighborhood $O(x)$ has a sink **with arbitrary internal arcs in the selected fibers (dense TTs allowed!)**, PLUS a mixed criterion permitting cyclic out-neighborhoods with no sink, PLUS all-$q \ge 5$ undirected girth $> \lceil q/2 \rceil + 2$ allowing sources!
+
+Read `research/dag_ch/astra_w3_4_master_dnn_dense_tt_and_bare_allq/report.md` and `research/dag_ch/astra_w2_1_master_dnn_signed_contrasts_allq/report.md` carefully before starting.
+
+### Concrete Research Targets (Prove All-$q$ Theorems or Construct Exact Obstructions!)
+
+**Target 1 — All-$q$ (`\forall q \ge 3`) Unrestricted Bare-$\Omega_{q+1}$ Closure (`QFree(q+1) => WeightedCH(q)`):**
+- **THE BIG PRIZE:** W3 #4 proved `c^*_{bare}(\Omega_{q+1}) > 1` on EVERY finite sinkless `QFree(q+1)` graph through $q=10$ by coupling **2 consecutive shell cuts** (`Eq. 9–10`). Remember that `c^*_{bare}(\Omega_{q+1}) > 1` IMMEDIATELY implies **unconditional weighted `CH(q)` on EVERY `QFree(q+1)` digraph** ($\min_v (w_v + q w(O(v))) \le \sum w_i$, closing the 1-unit girth gap for ALL $q \ge 3$ without any regularity or degree hypothesis!).
+- **1A (Multi-Cut / All-$q$ Analytic Proof!):** Generalize W3 #4's consecutive-cut coupling `Eqs. (9)-(10)` to arbitrary $q \ge 11$ (either coupling $k$ consecutive cuts, deriving a continuous/differential-inequality limit for the shell profile $(W_1, \dots, W_r)$ as $q \to \infty$, or using a weighted potential / return-flow conservation across ALL shells $S_1, \dots, S_r$ simultaneously!).
+  - Can you prove **`c^*_{bare}(\Omega_{q+1}) > 1` (or at least weighted `CH(q)` on `QFree(q+1)`) for EVERY $q \ge 3$** analytically?!
+  - If the 2-cut coupling `Eq. (10)` hits its own scalar relaxation wall at some finite $q_0 \ge 11$ (analogous to `W77` at $q=10$), **find the EXACT smallest $q_0$ and exact rational shell profile**, AND determine whether 3-cut / full-prefix coupling breaks through it!
+- **1B (Tighten $q \le 10$ / Beyond $q = 10$):** At minimum, push exact unrestricted bare-$\Omega_{q+1}$ closure strictly beyond $q=10$ (or all the way to ALL $q \ge 3$!).
+
+**Target 2 — Pushing `(MASTER-DNN)` at $q = 3, 4$ Through Arbitrary Cyclic Out-Neighborhoods:**
+- Look at W3 #4 §5: when every $O(x)$ has a sink (allowing arbitrary transitive triangles inside fibers!), `(MASTER-DNN)` closes completely at $q=3,4$, AND a mixed criterion already handles some cyclic $O(x)$.
+- **2A (Eliminating the Sink-in-$O(x)$ Requirement at $q=3,4$):** What happens in a `QFree(3)` or `QFree(4)` digraph when EVERY vertex $x$ has a **cyclic** out-neighborhood $O(x)$ (e.g., $C_4[C_4]$, $C_5[C_5]$, $C_4^{\otimes k}$, Paley-like / circulant-blowup graphs, or arbitrary `QFree(3,4)` graphs with $\delta^+(O(x)) \ge 1$)?
+  - Note: in `C_4[C_4]` and `C_5[C_5]`, `O(x)` is a $C_4$ or $C_5$ with NO sink! How does `(MASTER-DNN)` certify $C_4[C_4]$, $C_5[C_5]$, and general cyclic-$O(x)$ `QFree(3,4)` graphs? (Remember `W2 #1` already proved full PSD-cone scalar substitution $c_D = c_G(\operatorname{diag}(t_i)+qA_G)$ — what about **prime, non-substitution** cyclic-$O(x)$ `QFree(3,4)` digraphs like $C_{3d+1}^{1..d}$ with cyclic chords, $C_4 \times C_4$ twists, or dense regular/irregular `QFree(3,4)` with $\delta^+(O(x)) \ge 1$?)
+  - Develop a **general cyclic-$O(x)$ `(MASTER-DNN)` construction** (e.g., replacing single-sink selection by a stationary distribution / minimum-feedback-arc / fractional kernel / cycle-averaged signed square $\sum_y \alpha_{xy} f_{xy} f_{xy}^\top$ on $O(x)$!) and prove broad new prime cyclic-$O(x)$ closures at $q=3,4$!
+- **2B (Adversarial `(MASTER-DNN)` Hunting on Prime Cyclic-$O(x)$ Dense-TT Graphs):** Systematically test whether ANY prime cyclic-$O(x)$ dense-TT `QFree(3)` or `QFree(4)` graph (including high-rank / non-substitution twists, `D83` variants with cyclic $O(x)$, or `W3 #4 §6` dense cores) violates level-1 `(MASTER-DNN)` (check exact rational PSD+NN duals!).
+
+### Deliverables & Strict Hygiene
+1. Write a clear, publication-grade mathematical report to:
+   `research/dag_ch/astra_w5_4_allq_bare_omega_and_cyclic_out_master_dnn/report.md`
+2. Write a standalone, deterministic, exact-arithmetic (integer / `fractions.Fraction`, zero float-only proofs) verification script to:
+   `research/dag_ch/astra_w5_4_allq_bare_omega_and_cyclic_out_master_dnn/verify_astra_w5_4.py`
+3. **Mandatory runtime & memory discipline:**
+   - Run verification with:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_w5_4_allq_bare_omega_and_cyclic_out_master_dnn/verify_astra_w5_4.py`
+   - Keep peak Python memory usage strictly under **600 MB**.
+   - Must exit with code `0`, `0` warnings, and no `__pycache__`.
+4. **Brutal honesty:** Distinguish clearly between full all-order mathematical proofs, finite exact-arithmetic checks, scalar relaxation walls, and what remains open. Never overclaim.
