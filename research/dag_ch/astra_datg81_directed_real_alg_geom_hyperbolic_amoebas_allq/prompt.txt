@@ -1,0 +1,35 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# PURE DATG PILLAR 81 — DIRECTED REAL ALGEBRAIC GEOMETRY, HYPERBOLIC POLYNOMIALS, STABILITY PRESERVERS, AMOEBAS & COAMOEBAS ON `QFree(q)` ($\forall q \ge 2$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Every theorem, identity, separation, and blindness result must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, parametric check, separation family, and blindness pair MUST be verified by a standalone pure-exact Python script `verify_astra_datg81.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg81_directed_real_alg_geom_hyperbolic_amoebas_allq/verify_astra_datg81.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Scope & Core Research Program (Build a Complete, Self-Contained Sovereign Pillar!)
+
+Develop the **Directed Real Algebraic Geometry, Borcea–Brändén Stability Preservers, Gårding Hyperbolicity Cones, Amoebas, Coamoebas, and Ronkin Functions** of `QFree(q)` ($q \ge 2$) digraphs (interfacing cleanly with Pillars 19, 45, 51, 61, and 65 without duplicating them):
+
+1. **Multivariate Directed Polynomials, Real Stability, Hyperbolicity Cones & Exact $q$-Freeness Transitions:**
+   - Study the multivariate directed polynomials associated to $D \in \mathrm{QFree}(q)$: the score-determinant $P_D(z) = \det(\mathrm{diag}(z) + q A_D)$, signed/Hermitized determinantal pencils $\det(\mathrm{diag}(z) - A_D)$, directed matching/arborescence/return-cycle polynomials, and symmetrized determinantal representations.
+   - Classify exactly when real-stability, Borcea–Brändén Rayleigh/same-phase properties, and Gårding hyperbolicity (with respect to $\mathbf{1}$ or positive diagonal directions) hold or fail on `QFree(q)`, computing exact **hyperbolicity cones $\Lambda_+(p, e)$**, **Newton polytopes**, and **real-rootedness / Hurwitz / sector-stability phase transitions** on tight intervals $I(qd+1, d)$ and cyclic towers $C_g^{\circ m}$!
+2. **Directed Amoebas, Coamoebas, Ronkin Functions & Operadic Substitution:**
+   - Compute exact **amoebas $\mathcal A(P_D) = \mathrm{Log}|V(P_D)|$**, **coamoebas $\mathcal A'(P_D) = \mathrm{Arg}(V(P_D))$**, **amoeba spines / complement components**, and **Ronkin functions $N_{P_D}(x)$ / Mahler measures** for `QFree(q)` score and cycle polynomials!
+   - Prove exact **operadic substitution laws** on arbitrary heterogeneous substitutions $G[H_1, \dots, H_m]$ for Borcea–Brändén stability preservers, hyperbolicity cones, amoeba complement orders, Ronkin functions, and coamoeba phase shells!
+3. **Real-Algebraic Positivstellensatz & Determinantal Barriers for the Weighted Score Game:**
+   - Express weighted all-$q$ CH (`v_q(D) <= 1`) in terms of **hyperbolic/spectrahedral containment**, **amoeba complement convexity**, **coamoeba phase-avoidance**, and **exact real-zero / Sturm–Habicht / Hermite quadratic-form signatures**, identifying sharp degree/rank thresholds!
+4. **At Least TWO Genuinely New Weighted All-$q$ CH Criteria from Real Algebraic Geometry / Hyperbolicity / Amoeba Structure ($\forall q \ge 2$):**
+   - Prove at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH sufficiency criteria (`v_q(D) <= 1`) arising authentically from hyperbolicity-cone / Borcea–Brändén stability-preserver bounds, Ronkin-function / Mahler-measure / amoeba-complement walls, or coamoeba phase-winding obstructions — with **exact positive-equality rigidity characterizations**!
+   - Prove **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (comparing cleanly against uniform duals, Pillar 19 Lorentzian volumes, Pillar 51 ACSV/real-rootedness, Pillar 65 Berkovich skeletons, and separating your two criteria from each other!).
+5. **Exact Amoeba / Real-Zero / Coamoeba Blindness + Minimal Recovery Theorems ($\forall q \ge 2$):**
+   - Construct an explicit all-$q$ family of non-isomorphic, non-opposite **strong `QFree(q)` digraphs** sharing identical univariate/multivariate real-zero loci, amoeba spines & Ronkin functions (or identical coamoebas & Mahler measures) while strictly separating $v_q(D^+)$ vs. $v_q(D^-)$, AND prove the exact minimal extra real-algebraic datum that recovers $v_q(D)$!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg81_directed_real_alg_geom_hyperbolic_amoebas_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg81.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
