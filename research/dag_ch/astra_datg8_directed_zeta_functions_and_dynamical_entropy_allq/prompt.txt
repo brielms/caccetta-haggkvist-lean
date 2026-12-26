@@ -1,0 +1,42 @@
+You are Astra 6.3 Ultra operating autonomously on the Directed Algebraic & Topological Graph Theory (DATG) & All-$q$ Caccetta-Haggkvist (CH) research repository `/mnt/c/Users/briel/OneDrive/Documents/lean-ch`.
+
+### Mission — Pure DATG Pillar 8: Directed Ihara-Bowen-Ruelle Zeta Functions, Artin $L$-Functions of Covering Digraphs, & Symbolic Dynamics (Parry Measure & Kac Return Times) for All-$q$ `QFree(q)` Digraphs
+
+**MANDATORY STRATEGIC FOCUS (PURE DATG + ALL-$q$ CH ONLY!):**
+- We are building **DATG (Directed Algebraic & Topological Graph Theory)** as the true directed counterpart to modern algebraic/topological graph theory (Stark-Terras Zeta functions & Artin $L$-functions, Bowen-Ruelle thermodynamic formalism, covering-space Galois theory), aiming directly at **ALL-$q$ Caccetta-Haggkvist** ($n \ge q\delta^+ + 1$ and weighted $\min_v(w_v + q w(O(v))) \le \sum w_i$ for EVERY $q \ge 2$).
+- **STRICTLY FORBIDDEN:** No `q=3` or `q=4` non-Eulerian micro-casework, no decimal-chasing constant tweaks, no single-rung climbing. Pure, deep, **natively ALL-$q$ Zeta-function, covering-space, & dynamical theory** ONLY!
+
+### Mathematical Core: Zeta Functions, Directed Artin $L$-Functions, & Symbolic Dynamics of `QFree(q)`
+Every finite strongly connected digraph $D = (V, E)$ defines:
+1. **The Directed Bowen-Lanford / Ihara Zeta Function:**
+   $$\zeta_D(u) = \prod_{[C] \text{ prime}} (1 - u^{|C|})^{-1} = \frac{1}{\det(I - uA)} = \exp\!\left(\sum_{m=1}^{\infty} \frac{\operatorname{tr}(A^m)}{m} u^m\right).$$
+   - **`QFree(q)` IS LITERALLY THE VANISHING ORDER OF $\log \zeta_D(u)$ AT $u = 0$:**
+     $$D \text{ is } q\text{-free} \iff \det(I - uA) \equiv 1 \pmod{u^{q+1}} \iff \log \zeta_D(u) = \sum_{m \ge q+1} \frac{\operatorname{tr}(A^m)}{m} u^m!$$
+   - Even sharper: **Ruelle Dynamical Zeta Function** $\zeta_D(u; \phi) = \det(I - u A_\phi)^{-1}$ with edge weights $(A_\phi)_{xy} = e^{\phi(x\to y)} A_{xy}$ (e.g., $\phi(x\to y) = \log w_y$ or stationary Markov transition weights $P_{xy}$!), AND **Directed Artin $L$-Functions** $L(u, \rho, \widetilde{D}/D) = \det(I - u A_\rho)^{-1}$ for any finite Galois/Abelian covering space $\widetilde{D} \to D$ (with exact factorization $\zeta_{\widetilde{D}}(u) = \prod_\rho L(u, \rho)^{\deg \rho}$ and **Voltage-Graph / Abelian-Cover Lifting** preserving $\delta^+$ while multiplying $n$ and lifting girth!!).
+2. **Symbolic Dynamics on the Vertex Shift $\Sigma_D$ (Parry Measure, Topological Entropy, & Kac's Return-Time Lemma!):**
+   - For a strongly connected digraph $D$ with Perron eigenvalue $\rho = \rho(A)$ (left/right Perron eigenvectors $u, v > 0$, $u^\top v = 1$), the **Parry measure** $\pi_i = u_i v_i$ with transition $P_{ij} = \frac{A_{ij} v_j}{\rho v_i}$ is the **unique shift-invariant measure of maximal entropy** $h_{\mathrm{top}}(\Sigma_D) = h_{\mathrm{KS}}(\pi) = \log \rho \ge \log \delta^+$!
+   - By **Kac's Lemma**, the expected first return time to vertex $i$ is $\mathbb{E}_i[\tau_i^+] = 1/\pi_i$, while **`QFree(q)` forces $\tau_i^+ \ge q+1$ ALMOST SURELY** (and in fact EVERY cylinder/block return time obeys exact girth floors!)!
+   - Even deeper: **What does the variance / generating function / distribution of first-return times $\mathbb{E}_i[u^{\tau_i^+}]$ (literally given by $1 - \frac{1}{((I - uP)^{-1})_{ii}}$!!)** and **Ruelle pressure $P(\beta \phi) = \log \rho(A_{\beta\phi})$** force on $n$ vs $q\rho(A) + 1$ (or $q\delta^+ + 1$) for **ALL $q \ge 2$**?!
+
+### Concrete Pure-DATG & All-$q$ Research Targets
+
+**Target 1 — Directed Zeta Functions, Artin $L$-Functions, & Covering-Space Theory of `QFree(q)` Digraphs ($\forall q \ge 2$):**
+- **1A (Exact Zeta & Artin $L$-Formulas):** Compute and **PROVE** exact closed rational forms for $\zeta_D(u)$, the prime-cycle counting asymptotics, and the **Directed Artin $L$-function factorization** on tight circulants $C_{qd+1}^{1,\dots,d}$ (viewing $C_{qd+1}^{1..d}$ as a cyclic cover of a $d$-bouquet!), tight cycle-module substitutions $C_{qt+1}^{1..t}[C_{q+1}]$, and general **lexicographic substitutions $G[H_1,\dots,H_m]$** (prove a genuine **Zeta-Function Substitution Identity**!).
+- **1B (Galois Covering-Space Lifting & Voltage-Graph Rigidity for All-$q$ CH):** Prove how finite covering maps $\widetilde{D} \to D$ (voltage graphs with group $\Gamma$) interact with all-$q$ CH, `TightTwinFree q`, and $\det(I - uA_\rho) \equiv 1 \pmod{u^{q+1}}$! In particular: when does an Abelian/Galois cover $\widetilde{D}$ of a small base digraph (or a voltage assignment in $H^1(D; \Gamma)$) satisfy **all-$q$ weighted CH** via Artin $L$-function vanishing / character orthogonality (generalizing `U6` cyclic gradings to arbitrary finite groups $\Gamma$!)?
+
+**Target 2 — Symbolic Dynamics, Parry Measure, First-Return Generating Functions, & Ruelle Pressure for All-$q$ CH ($\forall q \ge 2$):**
+- **2A (First-Return Generating Function & Kac-Parry All-$q$ Theory):** Analyze the exact first-return probability generating function $F_i(u) = \mathbb{E}_i[u^{\tau_i^+}] = 1 - ((I - uP)^{-1})_{ii}^{-1}$ on a `QFree(q)` Markov chain $P$ (where $F_i(u) = O(u^{q+1})$ for EVERY vertex $i$!) — note this is the **dynamical dual** of `DATG #1`'s First-Return Complex $\mathcal{R}_x(L)$!
+  - Prove clean, sovereign **ALL-$q$ dynamical theorems** connecting $F_i(u) = O(u^{q+1})$, the **Parry measure** $\pi_i = u_i v_i$, **Ruelle topological pressure $P(\beta\phi)$**, and **return-time concentration / mixing / hitting times** directly to **$n \ge q\rho(A) + 1$** or **weighted all-$q$ CH**!
+  - **2B (Honest Dynamical Obstructions):** Test rigorously whether **$\det(I - uA) \equiv 1 \pmod{u^{q+1}}$ alone** (or the Perron/Parry return-time spectrum alone, forgetting the binary $0/1$ entries of $A$!) can force $n \ge q\rho(A) + 1$ — recall `D13`/`D16` fractional/Fredholm matrices — and identify the **exact dynamical/symbolic-dynamics property of 0/1 vertex shifts** that separates true `QFree(q)` shifts from nonnegative real matrices with $\operatorname{tr}(A^k)=0$ ($k \le q$)!
+
+### Deliverables & Strict Hygiene
+1. Write a deep, publication-grade mathematical report (ready for the DATG Monograph!) to:
+   `research/dag_ch/astra_datg8_directed_zeta_functions_and_dynamical_entropy_allq/report.md`
+2. Write a standalone, deterministic, exact-arithmetic (integer / `fractions.Fraction`, exact polynomial determinants & return generating functions, zero float-only proofs) verification script to:
+   `research/dag_ch/astra_datg8_directed_zeta_functions_and_dynamical_entropy_allq/verify_astra_datg8.py`
+3. **Mandatory runtime & memory discipline:**
+   - Run verification with:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg8_directed_zeta_functions_and_dynamical_entropy_allq/verify_astra_datg8.py`
+   - Keep peak Python memory usage strictly under **600 MB**.
+   - Must exit with code `0`, `0` warnings, and no `__pycache__`.
+4. **Brutal honesty:** Distinguish clearly between all-$q$ proofs, exact dynamical/matrix counterexamples, finite checks, and open conjectures.
