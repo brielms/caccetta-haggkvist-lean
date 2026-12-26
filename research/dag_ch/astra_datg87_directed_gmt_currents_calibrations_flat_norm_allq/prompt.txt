@@ -1,0 +1,34 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# PURE DATG PILLAR 87 — DIRECTED GEOMETRIC MEASURE THEORY, INTEGRAL CURRENTS, FLAT NORMS, CALIBRATIONS & ISOPERIMETRIC PROFILES ON `QFree(q)` ($\forall q \ge 2$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Every theorem, identity, separation, and blindness result must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, parametric check, separation family, and blindness pair MUST be verified by a standalone pure-exact Python script `verify_astra_datg87.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg87_directed_gmt_currents_calibrations_flat_norm_allq/verify_astra_datg87.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Scope & Core Research Program (Build a Complete, Self-Contained Sovereign Pillar!)
+
+Develop the **Directed Geometric Measure Theory (GMT), Integral/Normal Currents, Whitney Flat Norms, Harvey–Lawson Calibrations, and Directed Isoperimetric/Plateau Profiles** of `QFree(q)` ($q \ge 2$) digraphs and digraphons (interfacing cleanly with Pillars 10, 26, 42, 49, and 78 without duplicating them):
+
+1. **Directed Normal & Integral $k$-Currents, Whitney Flat Norm & Filling Volume on `QFree(q)`:**
+   - Define **directed $1$- and $2$-currents** on the directed flag/GLMY chain complex of $D \in \mathrm{QFree}(q)$ with asymmetric mass norm $\mathbf M(T)$, boundary mass $\mathbf M(\partial T)$, **Whitney flat norm** $\mathbb F(T) = \inf\{\mathbf M(R) + \mathbf M(S) : T = R + \partial S\}$, and **directed Plateau filling ratio** (minimum $2$-chain mass filling a $1$-cycle of length $\ge q+1$!).
+   - Compute exact **flat norms, directed filling volumes, and isoperimetric profiles** on tight intervals $I(qd+1, d)$ and cyclic towers $C_g^{\circ m}$, proving sharp $q$-freeness bounds and exact **operadic substitution laws** on arbitrary heterogeneous substitutions $G[H_1, \dots, H_m]$!
+2. **Harvey–Lawson Directed Calibrations, Comass Duality & Continuum Digraphon Currents:**
+   - Develop **directed calibrations** (closed/sub-closed directed $1$- and $2$-cochains $\phi$ with comass $\|\phi\|^* \le 1$) certifying mass-minimizing directed cycles, circulations, and minimal directed cuts, proving exact **Federer–Fleming mass/comass duality** and exact **continuum current limits** along $I(qd+1, d) \to W_q$!
+3. **GMT / Calibration / Flat-Norm Formulation of the Weighted All-$q$ CH Score Game:**
+   - Characterize weighted all-$q$ CH (`v_q(D) <= 1`) via **directed calibration existence**, **flat-norm separation** of the uniform/weighted score current from the cone of boundary-free currents, and **exact isoperimetric defect identities**!
+4. **At Least TWO Genuinely New Weighted All-$q$ CH Criteria from Directed GMT / Calibrations / Flat Norms ($\forall q \ge 2$):**
+   - Prove at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH sufficiency criteria (`v_q(D) <= 1`) arising authentically from directed Harvey–Lawson calibrations, Whitney flat-norm / filling-volume obstructions, or directed coarea / isoperimetric-profile inequalities — with **exact positive-equality rigidity characterizations**!
+   - Prove **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (comparing cleanly against uniform duals, Pillar 26 continuum excess, Pillar 42 cut distortion, Pillar 49 submodular flows, and separating your two criteria from each other in BOTH directions!).
+5. **Exact Flat-Norm & Isoperimetric-Profile Blindness + Minimal Recovery Theorems ($\forall q \ge 2$):**
+   - Construct an explicit all-$q$ family of non-isomorphic, non-opposite **strong `QFree(q)` digraphs** sharing identical directed isoperimetric profiles, identical minimal cycle-filling volumes, and identical flat-norm spectra on vertex dipoles while strictly separating $v_q(D^+)$ vs. $v_q(D^-)$, AND prove the exact minimal extra calibration/current datum that recovers $v_q(D)$!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg87_directed_gmt_currents_calibrations_flat_norm_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg87.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
