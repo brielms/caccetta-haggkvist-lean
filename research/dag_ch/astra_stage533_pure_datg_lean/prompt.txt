@@ -1,0 +1,60 @@
+You are an autonomous pure mathematician and Lean 4.35 formalization architect working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# STAGE §5.33 — PURE SOVEREIGN DATG LEAN 4.35 MODULES 60 & 61 (ALL $q \ge 2$)
+
+## Strict Operational & Hygiene Rules (MUST FOLLOW WITHOUT EXCEPTION)
+1. **NEVER run `lake build` locally**, and **NEVER write `.olean` files inside OneDrive `LeanCH/`**.
+2. **ALL Lean 4.35 compilations and checks MUST go exclusively through the single-lock wrapper:**
+   ```bash
+   bash /mnt/c/Users/briel/OneDrive/Documents/lean-ch/research/dag_ch/_win_lean_check.sh <file>
+   bash /mnt/c/Users/briel/OneDrive/Documents/lean-ch/research/dag_ch/_win_lean_check.sh --build-olean LeanCH/DATG/<Module>.lean
+   ```
+   (This enforces strictly ONE Windows `lean.exe` process at a time via OS kernel `flock` and writes `.olean`s ONLY to `C:/Users/briel/ch-datg-oleans/LeanCH/DATG/`.)
+3. **DO NOT modify any existing Lean modules (`LeanCH/DATG/Core.lean` through `CircularNerveAndDoubleCoverMatroid.lean`, or `Capstone.lean`).** Create ONLY the two brand-new modules below.
+4. **ZERO forbidden Lean patterns:** `0` warnings, `0` `sorry`, `0` `admit`, `0` `native_decide`, `0` `maxHeartbeats` bumps, `0` custom axioms. `#print axioms` on EVERY public theorem/lemma in BOTH modules must be strictly within `[propext, Classical.choice, Quot.sound]`.
+5. **ZERO public name collisions:** Before finalizing, verify zero public declaration name collisions across all `.lean` files in `LeanCH/DATG/`.
+6. **Clean up:** Delete any temporary `_audit_*.lean` files in `C:/Users/briel/ch-datg-oleans/` before finishing, and confirm ZERO `.olean` files exist under `LeanCH/`.
+
+---
+
+## Target Modules (100% Pure Sovereign All-$q$ DATG — Formalize Exact Self-Contained Proofs!)
+
+Inspect `LeanCH/DATG/Core.lean`, `LeanCH/DATG/OperadAndTightTwinEquiv.lean`, `LeanCH/DATG/PositiveIntertwinersAndMovableDiag.lean`, `LeanCH/DATG/DirectedHomologyReturnAndForcedPassage.lean`, and `LeanCH/DATG/CircularNerveAndDoubleCoverMatroid.lean` first so you reuse existing definitions (`OrientedDigraph`, `hasDirectedCycleLe`, `WeightedBinaryCH` / `WeightedBinCH`, `LiteralAllQCH`, etc.) cleanly without duplication or name collisions!
+
+### Module 60: `LeanCH/DATG/TripleCoverRigidityAndCalibratedDiag.lean`
+Formalize the cleanest landmark all-$q$ ($q \ge 2$) theorems from **Pillar 22** (`research/dag_ch/astra_datg22_multicover_trace_hypergraphs_and_minimal_rigidity_allq/report.md`) and **Pillar 23** (`research/dag_ch/astra_datg23_one_protected_maximum_and_bilateral_coupling_allq/report.md`):
+1. **Triple-Cover & First-Layer Contraction Theorem (`Pillar 22, Thm 2.2`):**
+   - For EVERY $q \ge 3$ and every finite simple `QFree(q)` digraph with $\delta^+ \ge 3$, prove **pointwise $|B_k^+(r)| \ge 3k$** (for $1 \le k \le q$, counting $B_k^+(r) \setminus \{r\}$ or $|B_k^+(r)| \ge 3k+1$ including $r$ — match exact convention clearly!) and the **triple-cover threshold $\tau_3(r) \ge 3q$** (every fractional or integral 3-cover of the rooted trace hypergraph has weight $\ge 3q$)!
+   - Also prove the **Determinant-$3$ / Fractional $3$-Packing Weighted All-$q$ CH Theorem** (`Pillar 22, Thm 4.1`): whenever every root admits a $1/3$-integral (denominator $\le 3$) trace packing of total mass $\ge q$ (or equivalently the rooted 3-cover / fractional 3-packing condition holds uniformly), weighted all-$q$ CH (`WeightedBinaryCH q D`) holds!
+2. **Minimum-Order Counterexample Diameter-$q$ & Arc-Return Rigidity (`Pillar 22, Thm 7.2`):**
+   - For EVERY $q \ge 2$, on any minimum-order counterexample $D$ to `LiteralAllQCH q` (or induced-minimal weighted CH failure), prove that $D$ has **exact girth $q+1$**, **every arc $x \to y$ lies on a directed $(q+1)$-cycle** (so $d(y, x) = q$), and **exact diameter $\operatorname{diam}(D) = q$** (WITHOUT requiring arc saturation!).
+3. **Exact Calibrated Reciprocal-Diagonal Equivalence (`Pillar 23, §5`):**
+   - Formalize the calibrated reciprocal diagonal $E_{ii}(\rho, x) = \rho (\min_j x_j) / x_i$ on a positive vector $x > 0$ and prove that for a positive equalizer / strictly positive score game, **existence of a calibrated movable-diagonal certificate $P(M - E) + E \le \beta J$ with reciprocal diagonal $E_{ii} = \rho \min x / x_i$** implies weighted all-$q$ CH (and establish its exact equivalence with $v_q(D) \le 1$ / $W \ge 1$ for sufficiently small $\rho > 0$)!
+   - Also prove the **Cross-Join Loss Barrier** (`Pillar 23, §4`): on a `QFree(q)` digraph ($q \ge 3$) with $x \to y$ and reverse-join structure, bound the cross-join loss explicitly in terms of short-ball weights!
+
+### Module 61: `LeanCH/DATG/FundamentalCatCyclicLayerAndPathMass.lean`
+Formalize the cleanest landmark all-$q$ ($q \ge 2$) theorems from **Pillar 14** (`research/dag_ch/astra_datg14_graph_cstar_algebras_kms_and_free_prob_allq/report.md`), **Pillar 20** (`research/dag_ch/astra_datg20_directed_homotopy_dspaces_fundamental_cat_allq/report.md`), and **Pillar 25** (`research/dag_ch/astra_datg25_directed_hypergraphs_tensors_and_higher_spectral_allq/report.md`):
+1. **Cyclic-Layer ($h > q/2$) & Short-Paths-to-Representatives Weighted All-$q$ CH (`Pillar 14, Thms 8 & 9`):**
+   - Prove that if a `QFree(q)` digraph (or a terminal strong component) admits a cyclic grading into $h > q/2$ layers (each arc advancing mod $h$, or advancing within an allowed positive step range without closing in $\le q$), then weighted all-$q$ CH holds!
+   - Prove the **Short-Paths-to-Representatives Theorem** (`Pillar 14, Thm 9`): even without a global cyclic grading, if disjoint representative blocks satisfy the short-path length budget $h + \sum b_i \le q \le 2h - 1$, then weighted all-$q$ CH holds!
+2. **Universal-Cover Acyclicity / Positive Left-Ordered Group Functor & One-Sided Prefix Cancellation Weighted All-$q$ CH (`Pillar 20, Thm 9 & Cor 9.2`):**
+   - Formalize a `QFree(q)` functor into a **left-ordered group** $(G, \le)$ sending every arc to a strictly positive element (the algebraic avatar of an acyclic universal directed cover!) and prove it unconditionally implies **full weighted all-$q$ CH (`v_q(D) <= 1`)** without any ratio assumption!
+   - Also prove the **Sink-Gate Gluing Theorem** (`Pillar 20, Thm 11`): gluing `QFree(q)` digraphs with weighted CH through a sink-gate separator preserves weighted all-$q$ CH!
+3. **Sharp Path-Mass & Higher-Order Tensor Weighted All-$q$ CH Inequality (`Pillar 25, Thm 7 & §7.1`):**
+   - Formalize the exact scalar entropy concavity lemma (`Pillar 25, (22)`): for any probability distribution $\pi$ with $\max_i \pi_i \le a \le 1/3$, $v \ge 1$, and $w > 0$ on $\operatorname{supp} \pi$, $\sum \pi_i \log \frac{w_i}{\pi_i(v - w_i)} \le -\log(v - a)$.
+   - Derive the **Sharp All-$q$ Path-Mass Inequality (`Pillar 25, Thm 7`)**: on every sinkless `QFree(q)` digraph of girth $g > q$ with $v_q(D) \ge 1$, for EVERY order $k = h + 1 \ge 2$,
+     $$((v_q(D) - 1/g) / q)^h \le \Lambda_k^\circ(D) \le \Lambda_k(D)$$
+     and its immediate sufficient criterion: $\Lambda_k(D) \le ((1 - 1/g)/q)^h \implies$ weighted all-$q$ CH!
+
+---
+
+## Mandatory Final Self-Audit (Run Before Finishing)
+1. Compile both modules to external `.olean`s:
+   ```bash
+   bash research/dag_ch/_win_lean_check.sh --build-olean LeanCH/DATG/TripleCoverRigidityAndCalibratedDiag.lean
+   bash research/dag_ch/_win_lean_check.sh --build-olean LeanCH/DATG/FundamentalCatCyclicLayerAndPathMass.lean
+   ```
+   Confirm exit code `0`, `0` warnings, `0` errors for BOTH!
+2. Run a namespace-stack-aware `#print axioms` check on EVERY public theorem/lemma in BOTH modules via `_win_lean_check.sh`, confirming **100% strictly in `[propext, Classical.choice, Quot.sound]`** (then delete the temporary audit file!).
+3. Confirm `0` forbidden patterns (`sorry`, `admit`, `native_decide`, `maxHeartbeats`, `axiom `), `0` public name collisions across all `LeanCH/DATG/*.lean`, and `0` `.olean` files inside `LeanCH/`.
+4. Write a concise exact report (saved to `research/dag_ch/astra_stage533_pure_datg_lean/final_msg.md`) with exact line counts, public theorem counts, compile times, `.olean` byte sizes, and full audit confirmation!
