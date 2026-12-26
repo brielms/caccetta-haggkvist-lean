@@ -1,0 +1,41 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# PURE DATG PILLAR 83 — ALL-$q$ CLOSURE STRIKE #7: PRIME DISCREPANT POSITIVE-TIGHT EXISTENCE ($q \ge 3$), FRACTIONAL EXCESS-COVER OBSTRUCTION ($\tau > r$), & GRAPH-FORCED SPECTRAL BOTTLENECK `(10.1)`
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ non-Eulerian micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Read Pillar 70 (`research/dag_ch/astra_datg70_deletion_loss_eta_and_simplex_strike4_allq/report.md`), Pillar 71 (`research/dag_ch/astra_datg71_two_cell_bipartite_and_low_color_quotient_ch_allq/report.md`), and **Pillar 74** (`research/dag_ch/astra_datg74_prime_positive_tight_rigidity_and_woodbury_strike5_allq/report.md`) FIRST! Build directly on Pillar 74's exact theorems without re-proving them.
+- Every theorem, counterexample/construction, rigidity bound, and separation must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, exact search, construction, and separation MUST be verified by a standalone pure-exact Python script `verify_astra_datg83.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg83_prime_discrepant_tight_and_cover_bottleneck_strike7_allq/verify_astra_datg83.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Core Direct All-$q$ Closure Mandate (Follow Pillar 74's Exact Razor-Sharp Gateways!)
+
+Pillar 74 just exposed **TWO SINGLE DECISIVE GATEWAYS** controlling BOTH the $r=0$ counting threshold (`Thm 4.2`), the simultaneous zero-diagonal exception (`Thm 6.2`), AND the exact spectral bottleneck `(10.1)` ($t_i x_i > \sum_j Z_{ij} x_j$):
+
+1. **GATEWAY 1 — Prime Discrepant ($p \ne w$) & Irregular Positive-Tight `QFree(q)` Digraphs for $q \ge 3$:**
+   - Recall Pillar 74 `Thm 4.2` ($r=0 \implies$ prime nonnormal positive tight $D'$ with $p'\ne w'$) and `Thm 6.2` ($T_{ii}\equiv 0 \implies \ge g-\gcd(g,2)$ deletions descend to strictly smaller strong prime nonnormal positive tight graphs with $p'\ne w'$!). Meanwhile Pillar 70's 9v tournament only lives at $q=2$, and Pillar 74's 7,884 interval perturbations at $q=3,4,5$ found **ZERO** positive tight equalizers!
+   - **ATTACK FROM BOTH SIDES (CONSTRUCT OR OBSTRUCT!):**
+     - **(1A) Constructive Hunt ($q \ge 3$):** Can you construct an **EXPLICIT** strong, prime, nonnormal positive tight `QFree(q)` digraph for $q=3$ (and ideally an infinite all-$q$ family for EVERY $q\ge 3$!) with either **$p \ne w$** OR **nonconstant $p=w$**? Test systematically beyond simple interval perturbations: e.g. twisted/broken cyclic blowups of $C_{q+1}$ or $I(qd+1,d)$ with asymmetric cross-wiring (like modified Schläfli/Paley/circulant-coset/2-3-block non-equitable perturbations at $n = 10, 13, 16, 19, 22, \dots$ for $q=3$, or lifting Pillar 70's 9v $q=2$ construction via $q$-layer gadgets / affine planes / difference sets)!
+       - If you **CONSTRUCT** one: prove primality, $q$-freeness, nonnormality, exact positive equalizers $(p, w)$, AND immediately test Pillar 60's Target #3 ($\max(\min_{x\in\arg\min w}\eta_x^+, \min_{y\in\arg\min p}\eta_y^-) \ge q-1$) on it!
+     - **(1B) Rigidity & Structural Obstructions (ALL $q \ge 3$):** Whether or not a construction exists at larger $n$, push Pillar 74 `Thms 2.1–2.3` much further for ALL $q\ge 3$:
+       - Prove exact **small-order classification / exclusion** of prime irregular or discrepant ($p\ne w$) positive tight `QFree(q)` digraphs (e.g., for $n = q+1, 2q+1, 3q+1$, or bounded out-degree $\delta^+ \le 2, 3$, or bounded weight levels / bounded spread $\Delta^+ - \delta^+$)!
+       - Prove exact **algebraic/skew-spectral & 1-WL color-count obstructions** on any prime discrepant ($p\ne w$) positive tight graph (combining Pillar 71's 1-WL equitable theory with Pillar 74 `Thm 2.2` — e.g. what is the minimum number of 1-WL colors, minimum order $n$, minimum degree spread, and minimum $|\det M|$?).
+
+2. **GATEWAY 2 — Deepening Pillar 74's Fractional Common-Head Cover Obstruction (`Thm 4.1`: $\tau > r$) & Coupling It to Contraction Repair `(5.10)` and the Spectral Bottleneck `(10.1)`:**
+   - Pillar 74 `Thm 4.1` proved that at ANY min-order, min-arc failure (in BOTH orientations simultaneously!), the excess degree vector $z_i = d_i - \delta$ obeys $\tau(D, z) = \min\{\mathbf 1^\top u : u\ge 0, A u \ge z\} > r = n - 1 - q\delta$ (and $\tau(D^{\rm op}, z^-) > r^-$).
+   - **PUSH THIS HARD FOR ALL $q \ge 3$:**
+     - What does the LP dual of $\tau > r$ say?! By LP duality, $\tau > r \iff \exists$ a **nonnegative fractional packing** $\mu \ge 0$ on vertices with $A^\top \mu \le \mathbf 1$ (every vertex has incoming $\mu$-mass $\le 1$!) and $\mu^\top z > r$! Notice that $\mu^\top (A \mathbf 1) \ge \dots$ — explore the **EXACT interplay** between $\mu$ (the fractional excess-head packing witnessing $\tau > r$), the inverse matrix $T = (M-J)^{-1}$, AND the weighted CH dual!
+     - Derive **stronger structural eliminations of minimum failures**: e.g., what classes of degree profiles $(r, E, |H|, \Delta^+-\delta^+)$ or small-$r$ regimes ($r=1, 2, \dots$) or small-excess regimes ($E \le r + c$) or small-$\delta$ regimes are now **UNCONDITIONALLY ELIMINATED** for ALL $q \ge 3$ by combining `Thm 4.1`, `Thm 4.2`, `(3.4)–(3.9)`, `Thm 5.1`, `(5.10)`, and `Thms 6.1–6.2`?
+     - Attack **Pillar 74's exact spectral bottleneck `(10.1)`** ($t_i x_i > \sum_j Z_{ij} x_j$ at every root): derive **explicit graph-forced deletion-law selections** $u^i$ (e.g., from shortest-return/reverse-rank/forward-ball-pin/out-neighborhood duals) and prove **AT LEAST TWO genuinely new natively all-$q$ ($q \ge 2$) weighted CH certificates** that either (i) certify weighted CH directly from the **fractional excess-head cover $\tau \le r$ / dual packing obstruction** (wait: can $\tau \le r$ itself be turned into a constructive weighted CH certificate for ALL `QFree(q)` — not just minima?! CHECK AND PROVE IT!!), OR (ii) certify weighted CH via **contraction-repair / Woodbury-spectral / graph-forced deletion-law coupling** — with **exact positive-equality rigidity** and **explicit strong prime irregular nonnormal separations** (including comparing honestly against Pillar 60 Thm C and Pillar 74 Thms 7.1 & 8.1)!
+
+3. **Honest Synthesis of the Remaining Obstruction:**
+   - Clearly pinpoint what survives after your theorems and searches: exact minimum-order/degree bounds on any hypothetical prime discrepant positive tight graph for $q\ge 3$, exact status of $r=0, 1, \dots$ and $T_{ii}\equiv 0$, and the sharpest falsifiable next target for Strike #8!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg83_prime_discrepant_tight_and_cover_bottleneck_strike7_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and brutally honest scope statements.
+2. `verify_astra_datg83.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
