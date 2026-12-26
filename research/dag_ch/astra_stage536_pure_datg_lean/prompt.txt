@@ -1,0 +1,57 @@
+You are an autonomous pure mathematician and Lean 4.35 formalization architect working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# STAGE §5.36 — PURE SOVEREIGN DATG LEAN 4.35 MODULES 66 & 67 (ALL $q \ge 2$)
+
+## Strict Operational & Hygiene Rules (MUST FOLLOW WITHOUT EXCEPTION)
+1. **NEVER run `lake build` locally**, and **NEVER write `.olean` files inside OneDrive `LeanCH/`**.
+2. **ALL Lean 4.35 compilations and checks MUST go exclusively through the single-lock wrapper:**
+   ```bash
+   bash /mnt/c/Users/briel/OneDrive/Documents/lean-ch/research/dag_ch/_win_lean_check.sh <LeanFileRelativePath>
+   bash /mnt/c/Users/briel/OneDrive/Documents/lean-ch/research/dag_ch/_win_lean_check.sh LeanCH/DATG/<Module>.lean <Module>
+   ```
+   (This enforces strictly ONE Windows `lean.exe` process at a time via OS kernel `flock` and writes `.olean`s ONLY to `C:/Users/briel/ch-datg-oleans/LeanCH/DATG/`.)
+3. **DO NOT modify any existing Lean modules (`LeanCH/DATG/Core.lean` through `BallPinTowerTwoOrbitAndCapacityCH.lean`, or `Capstone.lean`).** Create ONLY the two brand-new modules below.
+4. **ZERO forbidden Lean patterns:** `0` warnings, `0` `sorry`, `0` `admit`, `0` `native_decide`, `0` `maxHeartbeats` bumps, `0` custom axioms. `#print axioms` on EVERY public theorem/lemma in BOTH modules must be strictly within `[propext, Classical.choice, Quot.sound]`.
+5. **ZERO public name collisions:** Before finalizing, verify zero public declaration name collisions across all `.lean` files in `LeanCH/DATG/`.
+6. **Clean up:** Delete any temporary `_audit_*.lean` files in `C:/Users/briel/ch-datg-oleans/` before finishing, and confirm ZERO `.olean` files exist under `LeanCH/`.
+
+---
+
+## Target Modules (100% Pure Sovereign All-$q$ DATG — Formalize Exact Self-Contained Proofs!)
+
+Inspect `LeanCH/DATG/Core.lean`, `LeanCH/DATG/OperadAndTightTwinEquiv.lean`, `LeanCH/DATG/PositiveIntertwinersAndMovableDiag.lean`, and Modules 60–65 first so you reuse existing definitions (`OrientedDigraph`, `hasDirectedCycleLe`, `WeightedBinaryCH`, `LiteralAllQCH`, etc.) cleanly without duplication or name collisions!
+
+### Module 66: `LeanCH/DATG/CutMetricQuiverMutationAndOverlapCH.lean`
+Formalize the cleanest landmark all-$q$ ($q \ge 2$) theorems from **Pillar 42** (`research/dag_ch/astra_datg42_directed_quasimetrics_cut_cones_flow_cut_allq/report.md`), **Pillar 43** (`research/dag_ch/astra_datg43_total_positivity_talaska_immanants_quiver_mutation_allq/report.md`), and **Pillar 44** (`research/dag_ch/astra_datg44_directed_additive_combinatorics_plunnecke_bsg_gowers_allq/report.md`):
+1. **Discounted Rooted Cut-Metric & Simultaneous Reversal-Flow Weighted All-$q$ CH (`Pillar 42, Thm 7`):**
+   - Formalize Pillar 42's local quasimetric relaxation $L_y(a)$ and gate-capacity concurrency $\kappa_y$ (`(23)–(26)`), prove weighted all-$q$ CH (`v_q(D) <= 1`) under cycle-cover + $L_y \kappa_y \ge q$, and prove the shared-capacity / reversal-flow criterion!
+2. **Admissible Quasi-Cartan Ball-Switching & Reddening-Word Weighted All-$q$ CH (`Pillar 43, Thms 5 & 7`):**
+   - Formalize Pillar 43's admissible quasi-Cartan companion condition and prove the **Ball-Switching Lemma** on closed forward/reverse balls of radius $\le q - 1$, yielding hereditary weighted all-$q$ CH (`v_q(D) <= 1`) for EVERY quiver admitting an admissible quasi-Cartan companion (covering all mutation-acyclic & cluster-finite-type quivers)!
+   - Formalize Pillar 43's **Reddening-Word Length Bound (`Thm 7(2)`)**: any simple `QFree(q)` quiver admitting a reddening sequence of length $L \le n + q - 1$ satisfies weighted all-$q$ CH!
+3. **Alternating Local-Hall Row-Packing, Orbital-Averaging Exceptional-Row, & Overlap-Cover Weighted All-$q$ CH (`Pillar 44, Thms 2, 3, 5`):**
+   - Prove Pillar 44's **Alternating Local-Hall Global Row-Packing CH** (`v_q <= q / ceil(sum P_x^{-1})`), **Approximate-Symmetry Orbital-Averaging CH (`(6)`)**, and **Overlap-Cover Weighted All-$q$ CH (`(11)`)**: any fractional overlap cover with $\sum t_X c_X < (q + 1) + \lceil (q + 1) / 2 \rceil$ certifies $v_q(D) \le 1$!
+
+### Module 67: `LeanCH/DATG/ShearerLLLRootedAcyclicAndBraceRackCH.lean`
+Formalize the cleanest landmark all-$q$ ($q \ge 2$) theorems from **Pillar 45** (`research/dag_ch/astra_datg45_directed_statistical_mechanics_cluster_leeyang_lll_allq/report.md`), **Pillar 46** (`research/dag_ch/astra_datg46_kippenhahn_numerical_ranges_crouzeix_allq/report.md`), **Pillar 48** (`research/dag_ch/astra_datg48_directed_coloring_dichromatic_sperner_netcoding_allq/report.md`), and **Pillar 50** (`research/dag_ch/astra_datg50_directed_braids_yang_baxter_quandles_skew_braces_allq/report.md`):
+1. **Cycle-Conflict Shearer LLL & Sunflower Weighted All-$q$ CH (`Pillar 45, Thms 6–7`):**
+   - Formalize Pillar 45's **Pair-Covered Maximizing Support Theorem** and **Cycle-Conflict Shearer LLL / Sunflower Weighted All-$q$ CH** (`(31), (34)`), plus the **Acyclic-Conditioning Sink-Distribution Dual (`(35)–(36)`)**!
+2. **Local Forward-Ball Null-Compression & Preconditioned Rank-Margin Weighted All-$q$ CH (`Pillar 46, Thms 5 & 7`):**
+   - Formalize Pillar 46's **Local Forward-Ball Null-Compression CH (`(20)–(21)`)** and **Preconditioned Rank-Margin CH (`(30)–(31)`)**, proving weighted all-$q$ CH unconditionally!
+3. **Fractional Dichromatic $\vec\chi_f \le q/(q-1)$ Strict Open-Neighborhood / Literal CH & Rooted Acyclic-Cover Weighted All-$q$ CH (`Pillar 48, Thms 4–5`):**
+   - Formalize fractional acyclic covers (`\vec\chi_f(D)`), prove `Pillar 48, Thm 4` ($\vec\chi_f \le q/(q-1) \implies$ strict open-neighborhood CH & `LiteralAllQCH q`; $\vec\chi_f \le (q+1)/q \implies v_q \le 1$), AND prove `Pillar 48, Thm 5` (rooted acyclic-cover weighted all-$q$ CH `(17)–(18)` + near-full capacity $\tau \le 1 \implies v_q \le 1$)!
+4. **Scherk–Kemperman Unique-Product Local Skew-Brace Test & Target-Dependent Positive Rack-Crossing Trace Weighted All-$q$ CH (`Pillar 50, Thms 6–7`):**
+   - Formalize the finite **Scherk–Kemperman Unique-Product Inequality** ($1 \in U \cap W$, $U \cap W^{-1} = \{1\} \implies |UW| \ge |U| + |W| - 1$) in any finite group (not assumed Abelian!), and prove `Pillar 50, Thm 6`: the local skew-brace / circle-group target product test (`(29a)–(30)`) with exact nonnegative slack identity certifies $v_q(D) \le 1$!
+   - Formalize `Pillar 50, Thm 7`: the **Target-Dependent Positive Rack-Crossing Trace Bound (`(32)`)** ($\sum_{j=1}^k U_{j,y}^{-1} D_y U_{j,y} \le C I$ on $\operatorname{supp}(\mu)$ for invariant law $\mu$) certifies $v_q(D) \le C/k$ (and weighted all-$q$ CH when $C \le k$), plus the disjoint-power inner-permutation criterion!
+
+---
+
+## Mandatory Final Self-Audit (Run Before Finishing)
+1. Compile both modules to external `.olean`s:
+   ```bash
+   bash research/dag_ch/_win_lean_check.sh LeanCH/DATG/CutMetricQuiverMutationAndOverlapCH.lean CutMetricQuiverMutationAndOverlapCH
+   bash research/dag_ch/_win_lean_check.sh LeanCH/DATG/ShearerLLLRootedAcyclicAndBraceRackCH.lean ShearerLLLRootedAcyclicAndBraceRackCH
+   ```
+   Confirm exit code `0`, `0` warnings, `0` errors for BOTH!
+2. Run a namespace-stack-aware `#print axioms` check on EVERY public theorem/lemma in BOTH modules via `_win_lean_check.sh`, confirming **100% strictly in `[propext, Classical.choice, Quot.sound]`** (then delete the temporary audit file!).
+3. Confirm `0` forbidden patterns (`sorry`, `admit`, `native_decide`, `maxHeartbeats`, `axiom `), `0` public name collisions across all `LeanCH/DATG/*.lean`, and `0` `.olean` files inside `LeanCH/`.
+4. Write a concise exact report (saved to `research/dag_ch/astra_stage536_pure_datg_lean/final_msg.md`) with exact line counts, public theorem counts, compile times, `.olean` byte sizes, and full audit confirmation!
