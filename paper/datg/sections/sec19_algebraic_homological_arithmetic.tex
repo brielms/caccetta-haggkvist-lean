@@ -1,0 +1,260 @@
+\section{Algebraic, homological, arithmetic, and quantum structures}\label{sec:p6-algebraic}
+
+The condition $A_{uu} = 0$ and $(A^k)_{uu} = 0$ ($1 \le k \le q$) is
+simultaneously a vanishing law on monomial ideals, a nilpotency relation
+on quiver path algebras, an operadic constraint on directed substitution,
+a spectral constraint on non-normal operators, and a zero-error condition
+for quantum channels. This section summarizes the algebraic, homological,
+arithmetic, and quantum frameworks built around $M = I + qA$.
+
+\subsection{Commutative, real, birational, derived, and tropical-mirror geometry}\label{subsec:p6-alg-geom}
+
+Associating polynomial ideals, varieties, and superpotentials to the
+forbidden short cycles of $D \in \QFree(q)$ converts $v_q(D) \le 1$ into
+asymptotic invariants of commutative and birational algebra.
+
+\begin{theorem}[Symbolic Rees algebras, trace schemes, and real/birational/derived/mirror invariants]\label{thm:p6-alg-geom}
+Let $D = (V, A) \in \QFree(q)$ be a finite digraph on $n$ vertices.
+\begin{enumerate}
+  \item \emph{(Squarefree $q$-clone symbolic Rees algebra and Waldschmidt identity.)}
+    Let $J_{\mathrm{cl}}(D^{[q]})$ be the squarefree edge ideal of the
+    $q$-clone hypergraph of $D$. Its Waldschmidt constant satisfies the
+    exact identity
+    \begin{equation}\label{eq:p6-waldschmidt}
+      \widehat{\alpha}\bigl(J_{\mathrm{cl}}(D^{[q]})\bigr) \;=\; \frac{q}{v_q(D)},
+    \end{equation}
+    while cyclic-window ideals have exact resurgence
+    $\rho(J_{\mathrm{cl}}) = (q+1)d/(qd+1)$. Generation of the symbolic
+    Rees algebra in degree $2$ certifies $v_q(D) \le 1$ (formalized in
+    Module~62), and multigraded Betti numbers obey an exact persistence-interval
+    composition law under lexicographic substitution.
+  \item \emph{(Monomial-cycle varieties, trace schemes, and geometric rank.)}
+    The monomial-cycle variety $\mathcal{M} = V(J)$ encodes all $q$-free
+    supports, while the trace scheme $\mathcal{T}$ defined by
+    $\tr(X^k) = 0$ ($1 \le k \le q$) is a normal, rational, irreducible
+    complete intersection for every $n \ge 3$. Over a finite field $\F_p$,
+    whenever the balanced threshold $b_* < p$, the affine zero-count
+    residue mod $p$ certifies $v_q \le 1$; moreover, the partition rank
+    and geometric rank of the $k$-cycle tensor $P_k$ coincide exactly
+    with the cycle-packing invariant $\operatorname{gr}(P_k) = \operatorname{pr}(P_k) = \mu_k$.
+  \item \emph{(Real algebraic geometry and amoeba spines.)}
+    The multivariate characteristic polynomial $\det(I + \diag(x) A)$ is
+    real-stable (equivalently hyperbolic along $\R_{>0}^n$) if and only if
+    $D$ is acyclic. For general $q$-free digraphs, Passare--Rullg\aa rd
+    spines of the polynomial amoeba and Ronkin-function slopes bound
+    $v_q(D)$; both the binary determinant-cone condition and the two-radii
+    Ronkin-slope test certify $v_q(D) \le 1$.
+  \item \emph{(Birational geometry, derived BV quantization, and tropical mirror symmetry.)}
+    The directed Cremona involution obeys an exact degree recurrence $d_t$
+    invariant under child-reversal; while the plane monomial Hilbert--Samuel
+    multiplicity is blind to higher-order cycle cancellation, the zonotope
+    Newton--Okounkov area test certifies $v_q(D) \le 1$. In derived
+    algebraic geometry, $(-1)$-shifted symplectic / Batalin--Vilkovisky
+    quantization separates cotangent restriction rank from the stronger
+    two-particle exchange-Gram criterion (which implies $v_q \le 1$).
+    Finally, for the directed Landau--Ginzburg superpotential $W_D$, the
+    palindromic $h^*$-polynomial equals the mixed volume of the flow
+    polytope, and marked-period boundary insertion certifies $v_q \le 1$
+    strictly beyond log-Hessian cut energy.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Quivers, mutation, positive geometry, Koszul operads, Hecke cells, K-theory, and higher sheaves}\label{subsec:p6-quivers-sheaves}
+
+Viewing $D$ as a quiver truncated at path length $q + 1$, or as a
+generating operation in the directed substitution operad, yields broad
+representation-theoretic and homological closures of weighted all-$q$
+Caccetta--H\"aggkvist.
+
+\begin{theorem}[Truncated path algebras, quiver mutation, and positive canonical forms]\label{thm:p6-quiver-mutation}
+Let $D = (V, A) \in \QFree(q)$ and let $E = kD / J^{q+1}$ be the
+truncated path algebra over a field $k$.
+\begin{enumerate}
+  \item \emph{(Finite and tame representation types, Cartan and Tits criteria.)}
+    King $\theta$-stability and the Euler characteristics of quiver
+    Grassmannians $\mathcal{G}_{s,K}$ link dimension vectors to score
+    duals. Every $q$-free digraph whose truncated path algebra $E$ has
+    \emph{finite} or \emph{tame} representation type satisfies $v_q(D) \le 1$.
+    The same conclusion follows from the Cartan-matrix, column-excess,
+    no-external-bypass, and fork-Tits criteria (all formalized in
+    Module~65).
+  \item \emph{(Quiver mutation, quasi-Cartan companions, and tight-interval dichotomy.)}
+    Every $q$-free quiver admitting an admissible quasi-Cartan companion
+    (in particular, every mutation-acyclic quiver and every cluster
+    finite-type quiver) satisfies $v_q(D) \le 1$, as does every
+    finite-mutation-type quiver (with sharper bound $v_q \le g/h$), every
+    quiver admitting a short reddening word of length $L \le n + q - 1$,
+    and every quiver certified by cluster-sign coherence (formalized in
+    Module~67). For tight interval circulants $I(qd+1, d)$, a sharp
+    mutation dichotomy holds: $d = 1$ (the cycle $C_{q+1}$) is
+    mutation-acyclic of Dynkin type $D_n$, whereas every $d \ge 2$ is of
+    infinite non-acyclic mutation type.
+  \item \emph{(Quantum scattering diagrams and projective canonical forms.)}
+    In the Fomin--Zelevinsky \cite{FominZelevinsky2002} scattering
+    diagram associated to $D$, flow-polytope thin walls determine the
+    chamber structure. The projective score polytope admits a unique
+    positive-geometry canonical differential form $\Omega_D$ whose first
+    pole simultaneously recovers $v_q(D)$ and $|\det(I + qA)|$; both the
+    tropical fixed-point test and the clipped-volume criterion imply
+    $v_q(D) \le 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Koszul substitution operads, $A_\infty$-obstructions, Hopf algebras, and Hecke cells]\label{thm:p6-koszul-hopf}
+Let $q \ge 2$.
+\begin{enumerate}
+  \item \emph{(Quadratic Koszulness of the substitution operad and $A_\infty$ Massey cycles.)}
+    The linearized directed substitution operad $k[\mathcal{O}_q]$ is
+    quadratically Koszul, and its bar homology on a digraph $G$ is
+    isomorphic to the reduced homology of the laminar-module lattice
+    $\mathcal{L}(G)$:
+    \begin{equation}\label{eq:p6-koszul-bar}
+      H_j(B\mathcal{P})_G \;\cong\; \widetilde{H}_{j-2}\bigl(\mathcal{L}(G)\bigr).
+    \end{equation}
+    The path algebra is $N$-Koszul if and only if $(A^q)_{yx} \le 1$ for
+    all $x, y \in V$. Kadeishvili's $A_\infty$-minimal model detects
+    directed cycles via nontrivial Massey products (yielding Heisenberg
+    nonformality), and for every $d \ge 2$ the Hochschild cohomology
+    $HH^2(T_N(I(qd+1,d)))$ contains the associative obstruction plane
+    $xy = 0$.
+  \item \emph{(Directed incidence and substitution Hopf algebras and reverse-geodesic packing.)}
+    The hereditary and substitution Hopf algebras $\mathcal{H}_q^{\mathrm{her}}$
+    and $\mathcal{H}_q^{\mathrm{sub}}$ classify chromatic-type
+    quasisymmetric invariants: $e$-positivity holds if and only if $D$ is
+    acyclic, while $T_2$ already exhibits oscillating Schur signs. For
+    tight interval circulants $T_d = I(qd+1, d)$, the exact homomorphism
+    count to $I(qe+1, e)$ is
+    \begin{equation}\label{eq:p6-tight-hom}
+      Q_{T_d, e}(1) \;=\; (qe + 1)\binom{e - d + qd}{qd}.
+    \end{equation}
+    Any digraph admitting a reverse-geodesic-chain packing satisfies
+    $v_q(D) \le 1$, with exact equality rigidity and unique optimal
+    strategies (formalized in Module~65).
+  \item \emph{(KLS polynomials, directed Hecke cells, and algebraic $K$-theory.)}
+    Clock-interval Kazhdan--Lusztig--Stanley (KLS) polynomials govern
+    directed Hecke and $0$-Hecke left cells together with Bott--Samelson
+    Hodge--Riemann signatures; the Hecke sign-cell criterion certifies
+    $v_q \le 1$ beyond parameter-free Bernstein KLS bounds. In directed
+    algebraic $K$-theory, the primitive-necklace cyclotomic spectrum
+    detects short returns: radical invariance $K(E) \simeq K(S)$ holds
+    if and only if $D$ is acyclic, and the Hattori--Stallings / Whitehead
+    trace criterion dominates the Connes-differential test.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Derived sheaves, $\infty$-categories, microlocal sheaves, $\mathrm{FI}/\mathrm{OI}$-stability, and GCT]\label{thm:p6-sheaves-gct}
+Let $D = (V, A) \in \QFree(q)$.
+\begin{enumerate}
+  \item \emph{(Derived directed sheaves and rank-$2$ flat-sheaf closure.)}
+    On the truncated path category $C_q(D)$, the functor category
+    $\mathrm{Fun}(C_q(D), \mathrm{Vect}_K)$ has global dimension $1$ on
+    hereditary interval orders and undergoes prime period-$k$ cylinder
+    splitting. Every digraph admitting a rank-$2$ positive-cone flat sheaf
+    satisfies $v_q(D) \le 1$ (formalized in Module~62), strictly
+    generalizing rank-$1$ scalar potential certificates.
+  \item \emph{(Quasicategories, microlocal sheaves, and Fukaya--Seidel stops.)}
+    In the Joyal quasicategory / complete Segal space model of directed
+    paths, truncated interval mapping spaces have the homotopy type of the
+    sphere $S^{q-1}$; degree-$\ge 2$ cyclic-link homology-image rank
+    certifies $v_q \le 1$ beyond cohomological displacement. In the
+    microlocal sheaf category with Tamarkin positive-time interleaving
+    (realized via stopped Fukaya--Seidel categories), cyclic gluing
+    obstructs full exceptional collections, and filtered return-history
+    persistence monomorphism certifies $v_q \le 1$ strictly beyond
+    non-characteristic covector tests.
+  \item \emph{($\mathrm{FI}/\mathrm{OI}$-module stability and directed GCT.)}
+    Under order-preserving injections, the path-homology modules
+    $\Omega_k(T_d)$ undergo an exact $\mathrm{OI}$-freeness transition at
+    length $q + 1$. In directed geometric complexity theory, every
+    immanant indexed by a partition $\lambda$ with
+    $\lambda_1 + \ell(\lambda) - 1 < q + 1$ collapses identically on
+    $q$-free digraphs; the tight interval $I(qd+1, d)$ is P\'olya signable
+    if and only if $d = 1$; and the exterior-power rank criterion implies
+    $v_q(D) \le 1$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Arithmetic geometry, non-Abelian harmonic analysis, skew braces, noncommutative geometry, and quantum networks}\label{subsec:p6-arith-quantum}
+
+Arithmetic covers, non-Abelian group-defect rigidity, Yang--Baxter skew
+braces, chiral spectral triples, higher-rank numerical ranges, and
+tensor-network quantum channels provide concrete bridges between discrete
+symmetry and spectral non-normality.
+
+\begin{theorem}[Directed Artin $L$-functions, rooted Jacobians, metric Picard tori, and arithmetic dynamics]\label{thm:p6-arithmetic}
+Let $D = (V, A) \in \QFree(q)$ be a finite digraph.
+\begin{enumerate}
+  \item \emph{(Artin $L$-functions, rooted class numbers, and arbitrary-group covers.)}
+    Tight interval circulants $I(qd+1, d)$ are non-Ramanujan for every
+    $d \ge 2$, and their directed Iwasawa $(\mu, \lambda, \nu)$ invariants
+    and primary Smith-factor slopes govern abelian cover growth. Whenever
+    the rooted Jacobian class number obeys $|\operatorname{Jac}(D, r)| \le 3$,
+    $D$ contains $q + 1$ pairwise disjoint out-neighborhoods (and hence
+    satisfies $v_q \le 1$; the small-denominator and determinant-$3$
+    packing theorems are formalized in Module~60). Moreover, every regular
+    cover of a circular base by an \emph{arbitrary} finite group---even
+    with unequal fiber bundles---satisfies $v_q \le 1$.
+  \item \emph{(Metric Picard tori, Berkovich skeletons, and arithmetic dynamics.)}
+    Balanced tight intervals admit no metric Riemann--Roch dualizing class
+    on their metric Picard torus; their Berkovich analytification retracts
+    onto a tripod skeleton, and their Kapranov motivic zeta function is
+    non-mixed-Tate. In arithmetic dynamics over global fields, the
+    condition $v_q(D) \le 1$ is equivalent to a Northcott finiteness bound
+    for directed canonical heights, controlled by arboreal Galois indices.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Non-Abelian harmonic defect rigidity and Yang--Baxter skew braces]\label{thm:p6-harmonic-brace}
+Let $q \ge 2$.
+\begin{enumerate}
+  \item \emph{(Vertex-transitive classification below defect $\delta < q - 2$.)}
+    Let $D \in \QFree(q)$ ($q > 2$) be a finite vertex-transitive digraph
+    of order $n$ and out-degree $d$, with additive defect
+    $\delta := n - (qd + 1) \ge 0$. Without any commutativity hypothesis,
+    every instance with $\delta < q - 2$ is a cyclic interval tower; in
+    particular, every tight ($\delta = 0$) $q$-free Cayley digraph has a
+    solvable underlying group. By contrast, at positive defect, solvability
+    fails strictly below the same threshold once $q \ge 62$: the product
+    $C_{q+1} \times A_5$ produces a non-solvable $q$-free Cayley digraph at
+    defect $\delta = 59 < q - 2$. Across all finite groups, directed
+    Fourier uncertainty enforces support product $R \ge q + 1$, and the
+    fourth-moment extremum exhibits an exact phase flip at $q = 5$.
+  \item \emph{(Incidence quandles, skew braces, and rack-crossing trace.)}
+    Assigning an involutive Garside Yang--Baxter solution to $D$ via its
+    incidence quandle yields a skew-brace transfer law forcing nilpotence
+    at zero defect. Both the local skew-brace Scherk--Kemperman increment
+    bound and the rack-crossing trace criterion certify $v_q(D) \le 1$
+    (formalized in Module~66).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Chiral spectral triples, higher-rank numerical ranges, quantum nonlocal games, and MPS networks]\label{thm:p6-ncg-quantum}
+Let $D = (V, A) \in \QFree(q)$ with $M = I + qA$.
+\begin{enumerate}
+  \item \emph{(Chiral Connes spectral triples and higher-rank numerical ranges.)}
+    The chiral Dirac operators $\mathcal{D}_B, \mathcal{D}_A, \mathcal{D}_M$
+    \cite{Connes1994} satisfy a sharp finite-termination dichotomy on
+    adjacency commutators, yield exact all-degree interval cohomology, and
+    give the exact incoming graph eikonal distance
+    $d_A(0,2) = 2/(1 + \sqrt{2})$ on tight intervals. Via Kippenhahn
+    curves and higher-rank numerical ranges $\Lambda_k$, the cycle depth
+    satisfies $\kappa(I + qA) \ge \lfloor q/2 \rfloor$, and preconditioned
+    or forward-ball null-compression certifies $v_q(D) \le 1$ (Module~66).
+  \item \emph{(Quantum nonlocal games and timed $E_7$ zero-error channels.)}
+    The classical-to-quantum score game collapses to $v_q/q$, while
+    Mermin--Peres magic-square constructions yield prime non-classical
+    separations; the level-$1$ predecessor-space SDP certifies $v_q \le 1$.
+    For the timed $E_7$ $63$-line/$945$-flag channel, the zero-error and
+    entanglement-assisted Lov\'asz capacities undergo a sharp cutoff drop
+    $(\Theta_q, \Theta_{\mathrm{EA},q}) = (7m, 9m) \to (m, m)$ at
+    horizon $2q$, governed by Petz and sandwiched R\'enyi strong
+    data-processing inequalities (SDPI).
+  \item \emph{(MPS/PEPS tensor networks and parent-Hamiltonian spectral gaps.)}
+    For matrix product states built from $I(qd+1, d)$, the injectivity
+    length equals the primitivity index $\lceil qd/(d-1)\rceil$, and
+    spatial entanglement exhibits an $\F_2$-rank nilpotent Jordan
+    transition. Along cyclic towers, the parent-Hamiltonian spectral gap
+    persists at $1 - \cos(2\pi / ((q+1)(2q+1)))$, and both polar-transfer
+    exponential bounds and one-sweep projection certify $v_q(D) \le 1$.
+\end{enumerate}
+\end{theorem}

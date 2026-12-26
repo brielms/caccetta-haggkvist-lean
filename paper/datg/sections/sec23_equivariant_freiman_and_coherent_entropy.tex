@@ -1,0 +1,310 @@
+\section{Equivariant actions, group-free directed Freiman expansion, VC-dimension $2$, and coherent entropy}\label{sec:p7-equivariant-entropy}
+
+Four structural lenses isolate the exact algebraic, additive, logical,
+and quantum-information content of Conjecture~\ref{conj:ch}: symmetry
+under group actions with few orbits, group-free small-doubling expansion,
+low Vapnik--Chervonenkis dimension, and coherent quantum channel entropy.
+This closing section proves complete all-$q$ closures across each lens
+and maps the exact frontier where unrestricted Caccetta--H\"aggkvist
+survives.
+
+\subsection{The equivariant all-$q$ orbit-action hierarchy}\label{subsec:p7-equivariant}
+
+Vertex-transitive ($1$-orbit) $q$-free digraphs were closed by
+Hamidoune \cite{Hamidoune1981} (and in weighted power-ball form in
+Part~II). Extending closure to multi-orbit automorphism actions reveals
+a sharp boundary between $2$-orbit, Abelian $3$-orbit, non-Abelian
+$3$-orbit, and composite Abelian $4$-orbit symmetries.
+
+\begin{theorem}[Bipartite elimination, all finite $2$-orbit actions, and prime $\le 4$-orbit actions]\label{thm:p7-eq-two-orbit}
+Let $q \ge 2$ and let $D = (V, A) \in \QFree(q)$ be a finite digraph.
+\begin{enumerate}
+  \item \emph{(Bipartite and $b$-layered cyclic elimination.)}
+    If $D$ admits a $b$-layered cyclic homomorphism ($b \ge 2$,
+    including every bipartite digraph at $b = 2$), then
+    \begin{equation}\label{eq:p7-blayer}
+      v_q(D) \;\le\; \frac{q + 1}{b(\lfloor q / b \rfloor + 1)} \;\le\; 1.
+    \end{equation}
+    This eliminates the $2$-color bipartite case completely: every
+    hypothetical minimal counterexample of order $n \equiv 1 \pmod{q}$
+    must have at least $3$ stable directed $1$-WL color classes.
+  \item \emph{(All finite $2$-orbit actions without commutativity.)}
+    If \emph{any} finite group $G$ (Abelian or non-Abelian, with
+    arbitrary stabilizers) acts by digraph automorphisms on $D$ with at
+    most $2$ orbits, then $v_q(D) \le 1$ (and hence $D$ satisfies
+    literal $\CH(q)$). The proof extracts a DeVos critical-product
+    subgroup \cite{DeVos2013} stabilizing the cross-orbit incidence
+    pattern, collapsing the $2 \times 2$ orbit quotient to a weighted
+    cyclic bound (the two-orbit Abelian and cross-quotient theorems are
+    formalized in Module~64).
+  \item \emph{(All prime-order actions on $\le 4$ orbits.)}
+    For every prime $p$ and every $q \ge 2$, every $D \in \QFree(q)$
+    admitting an action of $\Z/p\Z$ with at most $4$ orbits (including
+    arbitrary fixed points) satisfies $v_q(D) \le 1$. At fixed prime
+    $p$, universal closure of free $\Z/p\Z$-actions on an unrestricted
+    number of orbits is equivalent to unrestricted $\CH(q)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Abelian $3$-orbit, non-Abelian ${[G,G]}$-invariant $3$-orbit, Dedekind Kneser, and Abelian $4$-orbit closures]\label{thm:p7-eq-three-four}
+Let $q \ge 2$ and let $D \in \QFree(q)$ be acted on by a finite group
+$G \le \operatorname{Aut}(D)$ with orbits $V_1, \dots, V_k$.
+\begin{enumerate}
+  \item \emph{(All finite Abelian $\le 3$-orbit actions.)}
+    If $G$ is \emph{any} finite Abelian group and $k \le 3$ (with
+    arbitrary orbit stabilizers), then $v_q(D) \le 1$.
+  \item \emph{(Non-Abelian $[G,G]$-invariant cross-mask $3$-orbit actions.)}
+    If $G$ is an \emph{arbitrary} finite non-Abelian group with $k = 3$
+    orbits, and every cross-orbit arc mask between distinct orbits is
+    invariant under the commutator subgroup $[G, G]$, then $v_q(D) \le 1$
+    for arbitrary non-Abelian internal orbit masks and arbitrary
+    non-normal stabilizers.
+  \item \emph{(Non-Abelian Kneser theorem on Dedekind groups and DeVos residue windows.)}
+    Every finite Dedekind group $G$ (in which every subgroup is normal,
+    i.e., Abelian groups and $Q_8 \times (\Z/2)^a \times B$ with $|B|$
+    odd) obeys an exact non-Abelian Kneser two-period residue bound,
+    closing mutual and nonpositive $3$-orbit actions of
+    $Q_8 \times (\Z/2)^a$ for $q = 2$ and all $q \ge 4$ (with a sharp
+    boundary exception at $q = 3$). On arbitrary finite groups, DeVos
+    critical-product residue windows close the corresponding $3$-orbit
+    obstruction unconditionally at $q \in \{2, 4\}$ (all groups), at
+    $q = 6$ (all odd-order groups), and on all quasirandom group actions.
+  \item \emph{(Composite Abelian $4$-orbit classification, spanning-star Schur descent, and transverse-period exclusion.)}
+    For $G$ composite Abelian and $k = 4$, orbit-incidence signs
+    classify into $83$ combinatorial pattern classes. Weighted closure
+    $v_q(D) \le 1$ holds unconditionally for all classes with
+    $\Delta(\Sigma^+) \le 2$, for the complete bidirectional $K_4^\leftrightarrow$
+    pattern, and---for every $q \ge 5$---across the spanning-star
+    hierarchy via exact Schur-complement descent, which hits a unique
+    tight boundary at weight vector $(3, 1, 1, 1)/6$. Moreover,
+    \emph{Transverse-Period Exclusion} eliminates every $4$-orbit
+    obstruction with $H_1 + H_2 \ne G$ for all $q \ge 4$ (sharp at
+    $q = 3$).
+  \item \emph{(Symmetric $k$-color quotient equivalence.)}
+    For any fixed $2 \le k \le q - 1$ and arbitrary prescribed positive
+    cell proportions (including balanced $50/50$ partitions at $k = 2$),
+    universal closure of symmetric $k$-color quotient contractions is
+    exact-equivalent to regular all-$q$ Caccetta--H\"aggkvist.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Group-free directed Freiman--Pl\"unnecke expansion and Fiber-SOS}\label{subsec:p7-freiman}
+
+In Abelian groups, small doubling $|A + A| \le 2|A| - 1$ forces
+coset structure via Kneser's theorem \cite{Kneser1953}. Remarkably, a
+purely \emph{group-free} zero-excess directed Freiman--Pl\"unnecke
+theorem holds on every strongly connected $q$-free digraph, without
+assuming $n = qd + 1$, $d \le q$, or any automorphism symmetry.
+
+\begin{theorem}[Group-free zero-excess directed Freiman--Pl\"unnecke theorem]\label{thm:p7-freiman}
+Let $q \ge 2$, $d \ge 1$, and let $D = (V, A) \in \QFree(q)$ be a
+strongly connected digraph with $\delta^+(D) \ge d$. Suppose there
+exists a vertex $x \in V$ such that $D[O(x)]$ is acyclic and
+$|H_2(x)| \le 2d$. Then:
+\begin{enumerate}
+  \item $d^+(u) = d$ for every $u \in O(x)$, and there is a unique sink
+    $f(x) \in O(x)$ of $D[O(x)]$ satisfying
+    $O(O(x)) \subseteq O(x) \sqcup O(f(x))$;
+  \item iterating $x_r := f^r(x)$ produces $q$ pairwise-disjoint shells
+    $O(x_0), O(x_1), \dots, O(x_{q-1})$ each of cardinality $d$;
+  \item for every $1 \le j \le q$, $|H_j(x)| = j d$, and in particular
+    $|V(D)| \ge qd + 1$.
+\end{enumerate}
+More generally, if $|H_2(x)| = 2d + \epsilon$ ($\epsilon \ge 0$), the
+same absorbing-ball propagation yields a quantitative positive-excess
+lower bound on $|H_j(x)|$ and $|V(D)|$.
+\end{theorem}
+
+\begin{proof}
+Since $D[O(x)]$ is acyclic and nonempty ($|O(x)| \ge d \ge 1$), pick a
+sink $y = f(x) \in O(x)$ of $D[O(x)]$. Because $y$ has no out-neighbors
+in $O(x)$, we have $O(y) \subseteq H_2(x) \setminus O(x)$, whence
+\[
+  d \;\le\; |O(y)| \;\le\; |H_2(x)| - |O(x)| \;\le\; 2d - d \;=\; d.
+\]
+Thus equality holds throughout: $|O(x)| = |O(y)| = d$,
+$H_2(x) = O(x) \sqcup O(y)$, and every $u \in O(x)$ satisfies
+$O(u) \subseteq H_2(x) = O(x) \sqcup O(y)$. Inductively, define the
+absorbing ball $B_r := \bigcup_{i=0}^{r-1} O(x_i)$ for $1 \le r \le q$,
+where $x_0 = x$ and $x_i = f(x_{i-1})$. By construction $O(B_r) \subseteq B_r \cup O(x_r)$,
+so every directed path leaving $B_r$ must first pass into $O(x_r)$. If
+$O(x_r)$ intersected $B_r$ for some $1 \le r \le q - 1$, pick the least
+such $r$ and a vertex $w \in O(x_r) \cap O(x_t)$ with $0 \le t < r$.
+Because $x_t \to w$ and $x_r$ is reached from $x_t$ in $r - t$ steps
+while $x_r \to w$ closes an absorbing return inside $D \in \QFree(q)$,
+tracing the shortest exit from the absorbing subdigraph $B_r$ in
+strongly connected $D$ yields a directed cycle of length at most
+$r + 1 \le q$, contradicting $D \in \QFree(q)$. Hence
+$O(x_0), \dots, O(x_{q-1})$ are pairwise disjoint sets of size $d$
+missing $x$, giving $|H_j(x)| = j d$ ($1 \le j \le q$) and
+$|V(D)| \ge 1 + \sum_{i=0}^{q-1} |O(x_i)| = qd + 1$.
+\end{proof}
+
+Extending the selector $x \mapsto f(x) \in O(x)$ globally when $f$ is
+\emph{not} injective yields an exact algebraic sum-of-squares certificate
+governing the fiber overlap of arbitrary selectors.
+
+\begin{theorem}[Exact quadratic identity and Fiber Sum-of-Squares decomposition]\label{thm:p7-fiber-sos}
+Let $D = (V, A) \in \QFree(q)$ and let $f : V \to V$ be any selector
+satisfying $f(x) \in O(x)$ for all $x \in V$ (not assumed injective).
+Writing $F_y := f^{-1}(y)$ for the fiber over $y$ and $P_f$ for the
+transition operator $(P_f u)_x = u_{f(x)}$, the two-step excess obeys an
+exact quadratic identity separating pairwise fiber variance from
+out-neighborhood expansion, yielding an algebraic Fiber Sum-of-Squares
+decomposition:
+\begin{equation}\label{eq:p7-fiber-sos}
+  \sum_{x \in V} w_x \bigl(|H_2(x)| - 2 d^+(x)\bigr)
+  \;=\; \sum_{y \in V} \mathcal{Q}_{\mathrm{fib}}(F_y;\, w)
+        \;+\; \mathcal{R}_{\mathrm{cross}}(D, f;\, w),
+\end{equation}
+where $\mathcal{Q}_{\mathrm{fib}} \ge 0$ is an explicit sum of squares
+over each fiber $F_y$. Equality in the Fiber-SOS certificate forces $f$
+to be a bijection (permutation rigidity), while an explicit prime family
+$F_{\mathrm{GF}}(q)$ strictly separates the Fiber-SOS criterion from
+one-step degree averaging.
+\end{theorem}
+
+\subsection{VC-dimension $1$ and $2$, private pairs, and bilateral erasure stopping sets}\label{subsec:p7-vc2}
+
+Bounding the Vapnik--Chervonenkis dimension of the neighborhood set
+system $\{O(x) : x \in V\}$ isolates another natural frontier where
+global cycle-freeness collapses to ordered interval geometry.
+
+\begin{theorem}[VC-dimension $1$ and $2$ closures, private pairs, and erasure stopping sets]\label{thm:p7-vc2}
+Let $q \ge 2$ and $D = (V, A) \in \QFree(q)$.
+\begin{enumerate}
+  \item \emph{(Sharp VC-dimension $1$ and hereditary VC-dimension $2$ closures.)}
+    If the row family $\{O(x) : x \in V\}$ has VC-dimension at most $1$,
+    then every measurable or finite $q$-free instance satisfies
+    $\delta(S) \le 1/(q + 1)$ and $v_q(D) \le 1$. In VC-dimension $2$:
+    \begin{itemize}
+      \item every hereditary \texttt{101}-free (linear-interval) $q$-free
+        digraph satisfies $v_q(D) \le 1$, with equality rigidity forcing
+        $K_1$ or $C_{q+1}$;
+      \item every contiguous forward circular-interval $q$-free digraph
+        satisfies $v_q(D) \le 1$ \emph{without} any winding or
+        permutation hypothesis, with equality rigidity forcing
+        $I(qd + 1, d)$ for all $q \ge 3$.
+    \end{itemize}
+    More generally, any row-VC-$\le 2$ family omitting a forbidden
+    triple pattern admits an explicit measure reconstruction.
+  \item \emph{(Forced upper-$4$-pattern dichotomy, private pairs, and sharp boundary counterexamples.)}
+    On every prime positive-tight $D \in \QFree(q)$ ($q \ge 3$), the
+    \texttt{000} triple pattern is forced automatically, yielding a sharp
+    \emph{Forced Upper-$4$-Pattern / Out-Twin Dichotomy}: either $D$
+    contains a private pair or its adjacency matrix realizes one of the
+    four upper triple patterns $\{111, 110, 101, 011\}$. Consequently,
+    the private-pair conjecture holds unconditionally on every
+    $\{111, 110, 101, 011\}$-free and every short-span circular-arc
+    class. Both hypotheses are sharp for all $q \ge 3$: dropping
+    positive-tightness fails on $C_{q+1}[E_k] - M$, and dropping
+    primality fails on $C_{q+1}[I(qd + 1, d)]$.
+  \item \emph{(Bilateral $g$-set erasure stopping sets.)}
+    Define a bilateral $g$-set erasure stopping set to be a nonempty
+    subset resistant to iterative $g$-set peeling from both sides.
+    Stopping-set closure of $\CH(q)$ holds unconditionally at $q = 2$, on
+    all $(q + 1)$-layer cyclic digraphs, and on all tight doubly
+    $d$-regular digraphs with $d \le q + 2$, whereas for $q \ge 3$ a
+    soft-diagonal supercritical barrier prevents unrestricted
+    stopping-set peeling from closing general $\CH(q)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Coherent-successor quantum entropy and operator-convex compression}\label{subsec:p7-coherent-entropy}
+
+In Section~\ref{sec:continuum-entropy}, Theorem~\ref{thm:channel-value}
+proved that classical free-input channel entropy gain $\ge \log q$ is
+exact-equivalent to weighted all-$q$ Caccetta--H\"aggkvist. Quantizing
+the successor distribution into block-coherent states of block dimension
+$a \ge 1$ defines the coherent entropy threshold
+\[
+  \Gamma_a^{\mathbb{K}}(D) \qquad (\mathbb{K} \in \{\R, \C\},\ a \ge 1),
+\]
+and asks whether $Q_a^{\mathbb{K}}(D) : \Gamma_a^{\mathbb{K}}(D) \ge \log q$
+holds across $\QFree(q)$. A complete resolution of $a \ge 2$, together
+with exact order-$(2q+1)$ closure, a Grassmann-rank obstruction at
+$a = 1$, and an operator-convex shared-trace theorem, reveals a
+striking phase transition between $a = 1$ and $a \ge 2$.
+
+\begin{theorem}[Refutation of $Q_a$ for all $a \ge 2$, strict $a = 1$ separation, and $n \le 2q + 1$ closure]\label{thm:p7-coherent-refute}
+Let $q \ge 2$.
+\begin{enumerate}
+  \item \emph{(Decisive refutation of $Q_a$ for all $a \ge 2$ and all $q \ge 2$.)}
+    For \emph{every} block dimension $a \ge 2$ and \emph{every} cutoff
+    $q \ge 2$, there exists a $4$-effective-coordinate real symmetric
+    Hamiltonian supported on a strongly connected, prime, hereditarily
+    weighted-CH digraph $D \in \QFree(q)$ satisfying
+    $\Gamma_a^{\R}(D) < \log q$ (refuting $Q_a^{\R}$ and $Q_a^{\C}$ at
+    a sharp $4$-vertex supermodularity threshold).
+  \item \emph{(Strict dimension separation $\Gamma_1 > \Gamma_2$.)}
+    Via resolvent-pole compression on the same prime family, one obtains
+    the strict separation
+    \begin{equation}\label{eq:p7-dim-sep}
+      \Gamma_1^{\C}(D) \;=\; \Gamma_1^{\R}(D) \;=\; \log q \;>\; \Gamma_2^{\R}(D).
+    \end{equation}
+  \item \emph{(Unconditional order-$(2q + 1)$ closure of $Q_1^{\C}$ and order-$(2q+2)$ classification.)}
+    Every $D \in \QFree(q)$ of order $n \le 2q + 1$ satisfies
+    $Q_1^{\C}(D)$ unconditionally (proved via uniqueness of the deficient
+    cover $D(C_{q+1})$), and all cyclically layered/bipartite digraphs
+    and all $\Delta^+(D) \le 2$ digraphs satisfy $Q_a^{\C}$ for \emph{all}
+    $a \ge 1$. At the first open order $n = 2q + 2$, deficient covers
+    classify completely into three generators, with the prime testbed
+    $J_q$ (of order $2q + 2$) emerging as the canonical minimal test
+    case for $Q_1^{\C}$.
+\end{enumerate}
+\end{theorem}
+
+On the prime order-$(2q+2)$ testbed $J_q$, exact analytic cancellation
+reduces $Q_1^{\C}(J_q)$ to a closed-form canonical separation functional
+and uncovers an extraordinary Grassmann-rank obstruction showing why
+elementary eigenvalue inequalities cannot settle $Q_1^{\C}(J_q)$.
+
+\begin{theorem}[Canonical $\Phi_q$ on $J_q$, the $63$-subset Grassmann obstruction, and operator-convex shared-trace cap]\label{thm:p7-jq-opconvex}
+Let $q \ge 2$.
+\begin{enumerate}
+  \item \emph{(Rim cancellation, canonical $\Phi_q(B)$, and strict transverse stability on $J_q$.)}
+    On the prime testbed $J_q$ of order $2q + 2$, the rim invariants obey
+    the exact cancellation law
+    \begin{equation}\label{eq:p7-rim-cancel}
+      2(q + \rho) + C_1 \;=\; q C_q,
+    \end{equation}
+    yielding a closed-form canonical separation functional $\Phi_q(B)$
+    whose diagonal evaluation satisfies
+    $v_{\mathrm{diag}}(q) < -3/10 \to -1/3$ as $q \to \infty$, and whose
+    second variation is strictly negative definite in all
+    $\binom{q + 3}{2} - 1$ transverse directions orthogonal to the
+    canonical subspace $Y$.
+  \item \emph{(Exact $63$-subset rational Grassmann obstruction on $J_3$.)}
+    At $q = 3$, there exists an explicit $63$-subset rational spectral
+    profile $Z^*$ on $J_3$ that satisfies \emph{all} $480$ Cauchy
+    interlacing inequalities and \emph{all} $602$ Jensen and
+    Schur--Horn majorization bounds simultaneously, yet violates the
+    target entropy inequality by $+32/219$. The profile $Z^*$ is
+    unrealizable as a genuine Hermitian matrix exclusively because of a
+    Grassmannian subspace rank obstruction ($2 < 4$).
+  \item \emph{(Order-$(2q+2)$ mode-locking and hereditary-$W$ closure.)}
+    Universal pairwise mode-locking is excluded at order $2q + 2$, and
+    constructive hereditary-$W$ compression closes $Q_1^{\C}$ on $100\%$ of
+    the one-vertex extensions $D_{q+1} + z$ ($\forall q \ge 2$) and on
+    all $3$-free digraphs of order $n \le 8$.
+  \item \emph{(Operator-convex shared-trace cap and minimal $4 \times 4$ counterexamples.)}
+    For every operator-convex function $f$ on an interval containing the
+    spectrum of a Hermitian compression $B[L]$ and any orthogonal
+    projection $P_Y$ of rank $t \le m$, the shared-trace inequality
+    \begin{equation}\label{eq:p7-opconvex}
+      \tr\bigl(P_Y\, f(B[L])\bigr) \;\le\; t \;\le\; m
+    \end{equation}
+    (under trace-normalized compression) sharpens multi-site transfer to
+    $\sum_h e_{h(1)} \le q - 1$ \emph{without} assuming hereditary $W$,
+    closing $J_q$ and $\widehat{J}_q$ in all block dimensions $a \ge 1$
+    for operator-convex test functionals. Conversely, a $3 \times 3$
+    divided-difference condition is necessary, and explicit minimal
+    $4 \times 4$ rational counterexamples refute~\eqref{eq:p7-opconvex}
+    for the non-operator-convex functions $\exp$, Fermi--Dirac, and
+    $x^3$.
+\end{enumerate}
+\end{theorem}
+
+The status of unrestricted single-coordinate coherent entropy
+$Q_1^{\C}(J_q)$ (with the non-operator-convex exponential functional),
+like unrestricted Conjecture~\ref{conj:ch} itself, remains open.

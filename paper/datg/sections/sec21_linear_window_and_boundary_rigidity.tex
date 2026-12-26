@@ -1,0 +1,397 @@
+\section{Linear and quadratic degree windows, counting-boundary rigidity, and atom peeling}\label{sec:p7-linear-window}
+
+For over two decades, Shen's theorem \cite{Shen2000} established
+Conjecture~\ref{conj:ch} only in the sublinear regime
+$d = O(\sqrt{q})$ (more precisely, for $q \ge 2d^2 - 3d + 1$). Pushing
+the unconditional order bound $n \ge qd + 1$ across the $\sqrt{q}$
+barrier into linear windows $d = \Omega(q)$---and past the diagonal
+$d = q$ where $\delta^+ \le \sqrt{n}$---requires replacing single-cut
+induction by cascaded geometric prefix cuts, terminal-sample reuse, and
+multi-layer descending repairs. This section develops that machinery,
+establishes quadratic windows on trap-free digraphs, classifies the
+counting boundary through $d = q + 2$, and applies the same technology to
+the tight-twin one-arc exclusion and submodular atom peeling beyond order
+$2q + 2$.
+
+Throughout this section, for a digraph $D = (V, A) \in \QFree(q)$ and a
+vertex $x \in V$, we write $H_j(x) = B_j^+(x)$ for the open positive
+$j$-step out-ball of $x$ ($H_0(x) = \emptyset$, $H_1(x) = O(x)$), and
+$L_j(x) := H_j(x) \setminus H_{j-1}(x)$ for the $j$-th distance shell.
+
+\subsection{Cascaded geometric prefix cuts and terminal-sample reuse}\label{subsec:p7-cascade}
+
+Suppose $D \in \QFree(q)$ has minimum out-degree $\delta^+(D) \ge d$,
+and suppose $j \le \lceil q/2 \rceil$ is a first radius at which
+$|H_j(x)| < jd$ for some root $x$. Writing $X = H_{j-1}(x)$ and
+$L = L_{j-1}(x)$, every vertex of $X \setminus L$ sends all its arcs
+inside $X$, whereas vertices of $L$ lose at most $b := |L_j(x)| < d$
+arcs outside $X$. Restoring the missing out-degree on a prefix of a
+topological or low-degeneracy order of $L$ via private complete-join
+copies produces a smaller $q$-free host of preserved minimum out-degree;
+averaging across geometrically weighted cuts yields a sharp
+shared-recipient bill.
+
+\begin{theorem}[Cascaded geometric prefix cuts and terminal-sample reuse]\label{thm:p7-cascade}
+Let $D \in \QFree(q)$ have minimum out-degree $d$, and let
+$X = H_{j-1}(x)$ be a first-failure prefix ball with boundary layer
+$A = L_{j-1}(x)$, deficit $b = |L_j(x)| \in \{1, \dots, d-1\}$, and
+internal floor $v_0 = d - b$.
+\begin{enumerate}
+  \item \emph{(Cascaded geometric prefix-cut identity.)}
+    For any integer step count $L \ge 1$ and positive ratio $R_0 > 0$,
+    define the geometric cascade weights
+    \begin{equation}\label{eq:p7-cascade-weights}
+      w_i \;=\; R_0^i (R_0 + 1)^{L - 1 - i} \quad (0 \le i \le L - 1),
+      \qquad w_L \;=\; R_0^L,
+      \qquad W \;=\; \sum_{i=0}^{L} w_i \;=\; (R_0 + 1)^L.
+    \end{equation}
+    Averaging the $L + 1$ nested complete-join prefix restorations along a
+    topological or bounded-degeneracy ordering of $A$ with weights
+    $w_i/W$ eliminates intermediate boundary overlap, bounding the minimum
+    extra-vertex bill by a single ratio-controlled linear combination of
+    the prefix layer sizes and the terminal remainder.
+  \item \emph{(Higher-degeneracy peeling and terminal-sample reuse.)}
+    When $|A| \ge q$, $D[A]$ need not be acyclic. Instead, peeling
+    vertices of internal out-degree at most $s - 1$ inside $D[A]$ while
+    sampling a random prefix with retention rate $u = 1 - 1/t$ ($t \ge 2$)
+    and reusing terminal samples of depth $E = s - 1$ replaces the raw
+    repair multiplier $1 + G$ by the sharpened reuse factor
+    \begin{equation}\label{eq:p7-reuse}
+      M(t, E) \;=\; \max\!\left(2,\; \frac{1}{1 - u^E}\right),
+    \end{equation}
+    with expected extra-vertex bill strictly below $(q - j)d$ across the
+    entire linear and sub-diagonal parameter domains of
+    Theorem~\ref{thm:p7-linear-windows}.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Universal linear degree windows and super-half-radius ball growth}\label{subsec:p7-linear-results}
+
+Combining Theorem~\ref{thm:p7-cascade} with complementary positive and
+negative half-ball summation ($|H_{\lceil q/2\rceil}^+(x)| + |H_{\lfloor q/2\rfloor}^-(x)| + 1 \le n$)
+shatters the $\sqrt{q}$ barrier into universal linear windows crossing
+the diagonal $d = q$.
+
+\begin{theorem}[Universal linear windows for half-radius growth and Conjecture~\ref{conj:ch}]\label{thm:p7-linear-windows}
+Let $q \ge 2$, $d \ge 1$, and let $D = (V, A) \in \QFree(q)$ be a finite
+digraph of order $n$ and minimum out-degree $\delta^+(D) \ge d$.
+\begin{enumerate}
+  \item \emph{(Pointwise half-radius ball growth.)}
+    For every vertex $x \in V$ and every $1 \le j \le \lceil q/2 \rceil$,
+    one has $|H_j(x)| \ge j d$ whenever any of the following holds:
+    \begin{equation}\label{eq:p7-hb-window}
+      \begin{gathered}
+        d \le 5,\qquad
+        (d = 6,\ q \ge 6),\qquad
+        (d = 7,\ q \ge 8),\qquad
+        q \ge 2d - 4,\\
+        3q \ge 4d,\qquad
+        (q \ge 62,\ d \le q),\qquad
+        (q \in \{60, 61\},\ d \le 60).
+      \end{gathered}
+    \end{equation}
+    In particular, the linear slope $3q \ge 4d$ holds universally for
+    \emph{all} $q \ge 2$ without any large-$q$ threshold.
+  \item \emph{(Unconditional order bound $n \ge qd + 1$ across and beyond $d = q$.)}
+    The Caccetta--H\"aggkvist order bound $n \ge qd + 1$ holds
+    unconditionally whenever any of the following holds:
+    \begin{equation}\label{eq:p7-order-window}
+      \begin{gathered}
+        d \le 7,\qquad
+        q \ge 2d - 7,\qquad
+        3q \ge 4d,\qquad
+        (h := 2d - q \ge 5,\ 17 h^2 < 81 d),\\
+        (d \ge 10,\ 162 q \ge 277 d - 280),\qquad
+        (q \ge 62,\ d \le q),\\
+        (q \in \{72, 73\},\ d \le q + 1),\qquad
+        (q \ge 74,\ d \le q + 3).
+      \end{gathered}
+    \end{equation}
+    Consequently, Conjecture~\ref{conj:ch} holds unconditionally for
+    every digraph with $\delta^+(D) \le \sqrt{n}$ whenever
+    $n / \delta^+(D) \ge 74$.
+  \item \emph{(Super-half-radius exact zero-loss positive ball growth.)}
+    Feeding the proved order bound $n \ge qd + 1$ back into full-degree
+    ($f = 0$) shared-recipient restoration pushes exact zero-loss ball
+    growth $|H_j(x)| \ge jd$ strictly past $\lceil q/2 \rceil$:
+    \begin{itemize}
+      \item For all $d \ge 10$ with $162 q \ge 277 d - 280$,
+        \begin{equation}\label{eq:p7-super-hb-lin}
+          |H_j(x)| \;\ge\; j d
+          \qquad\text{for all } 1 \le j \le q - \left\lceil \frac{277(d - 1)^2 + 4(d - 1)}{324\, d} \right\rceil,
+        \end{equation}
+        with zero $q/d$ drift at large $q$.
+      \item For all $q \ge 180$ and $92 \le d \le q$, with the exact
+        sampling-repair constant $\beta_*(d) < 0.395\, d + O(1)$,
+        \begin{equation}\label{eq:p7-super-hb-diag}
+          |H_j(x)| \;\ge\; j d
+          \qquad\text{for all } 1 \le j \le q - \lceil \beta_*(d) \rceil,
+        \end{equation}
+        reaching beyond $0.605\, q$ even along the diagonal $d = q$.
+    \end{itemize}
+  \item \emph{(Upgraded full-ball reset and shell-size quadratic lock.)}
+    For every pair $(j, d)$ in the half-ball domain $\mathcal{W}_{\mathrm{hb}}$
+    of~\eqref{eq:p7-hb-window} (plus $(j, d) = (5,5)$ and $j \ge 2d - 6$
+    for $d \ge 8$) and every $D \in \QFree(q)$ ($q \ge j$) with
+    $\delta^+(D) \ge d$, the reset host $D_j(x)$ on
+    $H_j(x) \sqcup \{x_1, \dots, x_d\}$ forces
+    \begin{equation}\label{eq:p7-reset-lock}
+      |H_j(x)| \;\ge\; (j - 1)d + 2,
+      \qquad
+      \bigl(|H_j(x)| + d\bigr)\bigl(|H_j(x)| + d - 1 - jd\bigr)
+      \;\ge\; d(d - 1) + |L_j(x)|\bigl(|L_j(x)| - 1\bigr).
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Quadratic degree windows on trap-free digraphs and weighted peeling}\label{subsec:p7-quadratic-trapfree}
+
+Inside the proof of Theorem~\ref{thm:p7-linear-windows}, the sole
+obstruction preventing $d$ from growing superlinearly in $q$ is the
+formation of high-internal-degree ``traps'' inside the boundary layer
+$A = L_{j-1}(x)$.
+
+\begin{definition}[Intrinsic rank-$v$ trap]\label{def:p7-trap}
+Let $D \in \QFree(q)$ and $v \ge 1$. A nonempty vertex subset
+$T \subseteq V(D)$ is an \emph{intrinsic rank-$v$ trap} if every vertex
+$u \in T$ has internal out-degree $d_{D[T]}^+(u) \ge v$ (equivalently,
+$D[T]$ has minimum out-degree at least $v$). A digraph is
+\emph{multi-rank trap-free} at threshold $r$ if no boundary shell
+$L_m(x)$ contains a nonempty induced subdigraph of minimum out-degree
+$v$ violating the local degeneracy bound for $1 \le v \le r$.
+\end{definition}
+
+Excluding such multi-rank traps unlocks a quadratic degree window with
+no restriction on in-degrees, and the same peeling argument lifts to
+arbitrary vertex weights via exact $x_y$-cancellation.
+
+\begin{theorem}[Quadratic trap-free degree window and exact weighted peeling]\label{thm:p7-quadratic-weighted}
+Let $q \ge 2$.
+\begin{enumerate}
+  \item \emph{(Quadratic degree window on multi-rank trap-free digraphs.)}
+    Let $q \ge 2402$ and $1 \le d \le \lfloor q^2 / 2400 \rfloor$. Every
+    multi-rank trap-free digraph $D \in \QFree(q)$ with minimum
+    out-degree $\delta^+(D) \ge d$ (and completely unrestricted
+    in-degrees) satisfies both half-radius ball growth $|H_j(x)| \ge jd$
+    for all $1 \le j \le \lceil q/2 \rceil$ and the Caccetta--H\"aggkvist
+    order bound $n \ge qd + 1$.
+  \item \emph{(Exact Farkas weighted prefix-repair cost and $x_y$-cancellation.)}
+    Let $(D, x)$ be a weighted $q$-free digraph with $x \in \Delta_V$,
+    $Mx \ge \one$, and suppose $Y \subseteq V$ is a peeled prefix with
+    boundary mass budget $b_w$. In the Farkas dual of weighted prefix
+    restoration, the diagonal entry $x_y$ cancels identically between the
+    self-term and the complete-join copy cost, yielding the exact
+    weighted peeling law
+    \begin{equation}\label{eq:p7-weighted-peeling}
+      x\bigl(E_\prec(y)\bigr) \;\ge\; 1 - b_w - \frac{x(Y)}{q},
+    \end{equation}
+    where $E_\prec(y)$ is the predecessor-dominated out-neighborhood of
+    $y$ in the peeling order.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Multi-layer descending repairs, witness envelopes, and sharp trap excess}\label{subsec:p7-multilayer}
+
+When traps \emph{do} appear in $L_{j-1}(x)$ beyond $d = q$, stepping
+backward across three shells $L_{j-1}(x) \to L_{j-2}(x) \to L_{j-3}(x)$
+forces pairwise-disjoint witness envelopes and sharp bounds on the
+internal arc excess of every trap.
+
+\begin{theorem}[Unit records, $3$-layer disjoint witness envelopes, and sharp trap excess]\label{thm:p7-multilayer}
+Let $D \in \QFree(q)$ have minimum out-degree $d$.
+\begin{enumerate}
+  \item \emph{(Arbitrary-slope record jumps and unit records through $2q - 1$.)}
+    For any fixed slope $\lambda > 1$, every failure of $|H_j(x)| \ge jd$
+    at $d \le \lambda q$ forces a record-jump layer containing an
+    intrinsic trap of bounded rank. Specifically, across the entire
+    doubled linear range $q \ge 240$ and $1 \le d \le 2q - 1$, every
+    first-failure unit record forces a degree-$1$ trap (a directed cycle
+    of length $\ge q + 1$) inside the boundary layer, with zero
+    degree-$\ge 2$ traps possible below $d = 2q$.
+  \item \emph{(Three-layer disjoint witness envelopes capping charged traps at $K \le q$.)}
+    For $q \ge 960$ and $q + 1 \le d \le \lfloor 13q / 12 \rfloor$,
+    stepping backward through three layers
+    $L_{j-1}(x) \to L_{j-2}(x) \to L_{j-3}(x)$ assigns to each charged
+    degree-$1$ trap $T \subseteq L_{j-1}(x)$ a witness envelope
+    $U_T \supseteq T$ of cardinality $|U_T| \in \{d - 1, d\}$ such that
+    distinct charged traps receive pairwise-disjoint envelopes $U_T$.
+    Consequently, the total number $K$ of charged traps obeys the sharp
+    ceiling $K \le q$.
+  \item \emph{(Sharp trap internal-arc excess and extremal transitive-ear family.)}
+    Let $T \in \QFree(q)$ be a minimal intrinsic trap of girth
+    $g = q + 1$ and order $|T| = g + r$ ($r \ge 0$), and define its
+    internal-arc excess $M_T := |A(D[T])| - |T|$. Then
+    \begin{equation}\label{eq:p7-trap-excess}
+      M_T \;\le\; \frac{5r^2 + r}{2} \qquad (r \ge 0),
+    \end{equation}
+    with exact sharp maxima
+    \begin{equation}\label{eq:p7-trap-exact}
+      \max M_T \;=\; 0 \;\;(r = 0),\qquad
+      \max M_T \;=\; 2 \;\;(r = 1),\qquad
+      \max M_T \;=\; 5 \;\;(r = 2).
+    \end{equation}
+    For all $r \ge 0$, the explicit transitive-ear family $T^*_{g, r}$
+    attains $M_{T^*_{g, r}} = \frac{1}{2} r(r + 3)$ (matching the exact
+    maxima at $r = 0, 1, 2$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Counting-boundary rigidity and the $d = q + 2$ dichotomy}\label{subsec:p7-counting-boundary}
+
+Analyzing the equality case of Theorem~\ref{thm:p7-linear-windows} yields
+complete structural rigidity at $n = qd + 1$ up to $d = q + 1$ and an
+exact structural dichotomy at the first super-diagonal degree $d = q + 2$,
+where the nested blowup $C_{q+1}[C_{q+1}]$ emerges.
+
+\begin{theorem}[Full counting-boundary rigidity and the $d = q + 2$ dichotomy]\label{thm:p7-counting-boundary}
+Let $q \ge 2$ and let $D \in \QFree(q)$ have minimum out-degree
+$\delta^+(D) \ge d$ and order $n \le qd + 1$.
+\begin{enumerate}
+  \item \emph{(Full counting-boundary rigidity through $d = q + 1$.)}
+    Suppose
+    \[
+      d \le 5,\quad
+      q \ge 2d - 4,\quad
+      3q \ge 4d,\quad
+      (q \ge 67,\ d \le q),\quad\text{or}\quad
+      (q \ge 73,\ d \le q + 1).
+    \]
+    Then $n = qd + 1$, $D$ is doubly $d$-regular, $D$ is saturated
+    (every pair of nonadjacent vertices has a directed path of length at
+    most $q$ in one direction), and every vertex $x \in V$ satisfies
+    $|H_j(x)| = j d$ for \emph{all} $1 \le j \le q$. In particular, no
+    minimum-order failure with zero out-degree surplus ($r^+ = 0$) can
+    occur anywhere in this range.
+  \item \emph{(Exact dichotomy at $d = q + 2$.)}
+    Let $q \ge 74$, $d = q + 2$, and suppose $D \in \QFree(q)$ has
+    $\delta^+(D) \ge q + 2$ and order $n \le (q + 1)^2 = q(q + 2) + 1$.
+    Then $n = (q + 1)^2$, every vertex $x \in V$ has zero half-radius
+    gaps ($|H_j(x)| = j(q + 2)$ for $1 \le j \le \lceil q/2 \rceil$), and
+    precisely one of the following holds:
+    \begin{itemize}
+      \item $D \cong C_{q+1}[C_{q+1}]$ uniquely; or
+      \item every $(q + 2)$-out-regular trimming of $D$ is trap-free.
+    \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Tight-twin one-arc exclusion and submodular atom peeling beyond $2q + 2$}\label{subsec:p7-onearc-peeling}
+
+By Theorem~\ref{thm:operad-five}, unrestricted Conjecture~\ref{conj:ch}
+is equivalent to excluding open out-twins in strong $q$-free digraphs of
+tight order $n = qD + 1$ and constant out-degree $D$. Refining the
+minimal counterexample reduction sharpens this equivalence to a single
+one-arc configuration, which we then exclude throughout the entire
+linear window and into $D = q + 3$.
+
+\begin{theorem}[Tight-twin one-arc equivalence and exclusion through $D \le q + 3$]\label{thm:p7-onearc}
+Fix $q \ge 3$.
+\begin{enumerate}
+  \item \emph{(Refined one-arc prime injective equivalence.)}
+    Conjecture~\ref{conj:ch} at cutoff $q$ is equivalent to the
+    nonexistence of a strongly connected prime $q$-free digraph $D$ of
+    order $n = qD + 1$ and constant out-degree $D$ such that both open
+    neighborhood maps $u \mapsto O(u)$ and $u \mapsto I(u)$ are
+    injective, $\liminf \kappa(D)/n > 0$ along minimal blowup families,
+    and $D$ contains a pair of vertices $x, y$ in the exact one-arc
+    near-twin configuration
+    \begin{equation}\label{eq:p7-onearc-config}
+      I(x) = P,\qquad
+      I(y) = P \sqcup \{x\},\qquad
+      O(x) = R \sqcup \{y\},\qquad
+      O(y) = R \sqcup \{z\}
+    \end{equation}
+    for disjoint sets $P, R \subseteq V \setminus \{x, y, z\}$ and a
+    vertex $z \notin R \cup \{x, y\}$.
+  \item \emph{(Unconditional exclusion through $D \le q + 2$ and weighted-min closure at $D = q + 3$.)}
+    No configuration~\eqref{eq:p7-onearc-config} exists in any $D \in \QFree(q)$
+    of order $qD + 1$ and constant out-degree $D$ whenever
+    \begin{equation}\label{eq:p7-onearc-window}
+      \begin{gathered}
+        D \le 5,\qquad
+        q \ge 2D - 6,\qquad
+        3q \ge 4D,\\
+        (q \ge 62,\ D \le q),\qquad
+        (q \ge 72,\ D = q + 1),\qquad\text{or}\qquad
+        (q \ge 74,\ D = q + 2).
+      \end{gathered}
+    \end{equation}
+    At $D = q + 3$ ($q \ge 180$), any configuration~\eqref{eq:p7-onearc-config}
+    collapses upon contracting $\{x, y\}$ to a strict weighted
+    counterexample on $q(q + 2)$ vertices; consequently,
+    \eqref{eq:p7-onearc-config} is excluded for all $D \le q + 3$
+    whenever no strict weighted failure exists below order $qD$.
+  \item \emph{(Sharp order-$(qD + 2)$ prime injective controls.)}
+    The tight order $qD + 1$ is sharp by a single vertex: for every
+    $q \ge 3$, $D \ge 3$, and every integer $1 \le c \le D - 2$, there
+    exists a strongly connected prime $q$-free digraph of order $qD + 2$
+    with constant out-degree $D$, injective $O(\cdot)$ and $I(\cdot)$,
+    and a near-twin pair matching~\eqref{eq:p7-onearc-config} up to
+    overlap size $c$.
+\end{enumerate}
+\end{theorem}
+
+Complementary to the degree window, submodular return-cut uncrossing
+constrains the \emph{smallest possible forward fragment} of any
+hypothetical least-order counterexample to Conjecture~\ref{conj:ch}.
+
+\begin{theorem}[Submodular atom peeling and forward fragments beyond $2q + 2$]\label{thm:p7-atom-peeling}
+Let $q \ge 3$ and let $D \in \QFree(q)$ be a least-order counterexample
+to Conjecture~\ref{conj:ch}, with order $n$, minimum out-degree $d$,
+and strong vertex connectivity $\kappa(D)$.
+\begin{enumerate}
+  \item \emph{(Submodular return-cut uncrossing and exact-multiple hitting.)}
+    The return-cut boundary function on $D$ is submodular on intersecting
+    pairs whose union misses a root return ball. Whenever the
+    complemented cut surplus $Q > 0$, uncrossing forces a minimal atom
+    $W_0$ hitting an exact multiple $|W_0| = q t_0$ ($t_0 \ge 1$).
+  \item \emph{(Master six-term deficit identity and order floors beyond $2q + 2$.)}
+    Let $F$ be a forward fragment of $D$ of cardinality $a = |F|$
+    separated by a minimum vertex cut of size $c = \kappa(D)$. Expanding
+    the six-term arc-and-ball deficit across $F$, its cut boundary, and
+    the complement yields:
+    \begin{itemize}
+      \item if $c = 1$ and $q \ge 180$, then $a \ge 3q + 1$;
+      \item if $c \ge 3$, then $a \ge q c + 2$;
+      \item if $F$ is bidirectional (both a forward and a backward
+        fragment) and $q \ge 180$, then $a \ge 4q + 1$.
+    \end{itemize}
+    In every case, forward fragments of order at most $2q + 2$ are
+    excluded, while the explicit intrinsic control family $H^*_{q, 2}$
+    shows that purely local fragment counting cannot force a larger bound
+    at $c = 2$ without invoking global minimality.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Explicit obstruction map beyond the linear window}\label{subsec:p7-obstructions}
+
+Three explicit $q$-free constructions map out the exact structural
+barriers immediately beyond the linear window of
+Theorems~\ref{thm:p7-linear-windows}--\ref{thm:p7-counting-boundary}:
+\begin{enumerate}
+  \item \emph{(Envelope drop at $d = q + 4$.)}
+    The explicit family $G^{\mathrm{env}}_{q, \Delta}$ of order
+    $n = qd + \Delta - 1$ together with a $3$-layer surplus-drop gadget
+    at $d = q + 4$ demonstrates why the $3$-layer witness-envelope
+    surplus turns non-positive starting at $d = q + 4$.
+  \item \emph{(The $d = 2q + 1$ degree-$2$ trap wall.)}
+    Setting the first neighborhood to the $2$-step circulant
+    $L_1(x) = C_{2q+1}^{1, 2}$ creates an intrinsic degree-$2$ trap inside
+    a single distance shell at $d = 2q + 1$, showing that the
+    degree-$1$-only unit-record regime of
+    Theorem~\ref{thm:p7-multilayer}\textup{(1)} ($d \le 2q - 1$) is
+    sharp up to a constant additive shift.
+  \item \emph{(Higher-rank doubly-regular saturated boundary hierarchy.)}
+    For every integer $r \ge 1$, the nested lexicographic composition
+    \begin{equation}\label{eq:p7-gqr}
+      G_{q, r} \;=\; C_{q+1}\!\left[C_{rq + 1}^{1 \dots r}\right]
+    \end{equation}
+    is a doubly $d$-regular saturated $q$-free digraph of degree
+    $d = r(q + 1) + 1$ and exact tight order $n = (q + 1)(rq + 1) = qd + 1$
+    containing rank-$r$ traps inside every boundary layer. At $r = 1$
+    this recovers $G_{q, 1} = C_{q+1}[C_{q+1}]$ of
+    Theorem~\ref{thm:p7-counting-boundary}\textup{(2)}.
+\end{enumerate}
+Unrestricted Conjecture~\ref{conj:ch} at arbitrary degree $d$ remains
+open; bridging $d = q + 4$ and $d = 2q + 1$ requires controlling
+multi-rank trap hierarchies such as $G_{q, r}$.

@@ -1,0 +1,345 @@
+\section{Measurable digraphons, transport curvature, and probabilistic limits}\label{sec:p6-analytic}
+
+The finite matrix $M = I + qA$ of Parts~I--V encodes a non-symmetric
+first-step score on a finite vertex set. Passing from finite digraphs to
+measurable kernels, continuous-time Markov semigroups, random covers, and
+projective or Boolean duals reveals which aspects of the inequality
+$v_q(D) \le 1$ survive analytic limits and where genuine continuum or
+probabilistic obstructions appear. This section develops the measurable,
+transport-theoretic, stochastic, random-matrix, dynamical, and
+projective--Boolean foundations of directed arithmetic tensor geometry.
+
+\subsection{Measurable extremizers, Moser excess, and non-Abelian convolutions}\label{subsec:p6-moser}
+
+Let $(X, \mu)$ be a standard probability space and let
+$W : X \times X \to [0,1]$ be a measurable $q$-free digraphon, meaning
+that the iterated kernel powers satisfy $W^{\circ k}(x,x) = 0$ almost
+everywhere for $1 \le k \le q$ (equivalently, the positive support of $W$
+contains no measurable essential directed cycle of length at most $q$).
+In the finite setting, $v_q(D) = \max_{w \in \Delta_V}\min_i (Mw)_i$ is
+controlled by the diagonal $I$; in the continuum limit, the diagonal
+vanishes on diffuse spaces and the governing invariant becomes the
+essential minimum out-degree $\delta(W) := \operatorname{ess\,inf}_{x} \int_X W(x,y)\,d\mu(y)$
+(and its weighted minimax analogue $v_q^{\mathrm{cont}}(W)$).
+
+\begin{theorem}[Measurable extremizers, Moser excess, and compact-group convolutions]\label{thm:p6-moser-conv}
+Let $q \ge 2$.
+\begin{enumerate}
+  \item \emph{(Finite and measurable Moser excess.)} On any finite
+    $q$-free digraph $D = (V, A)$ with minimum out-degree $d$ and
+    minimum boundary profile $L(x)$, for every nonempty subset
+    $S \subseteq V$ of edge density $e(S)$ the boundary deficit obeys the
+    exact identity
+    \begin{equation}\label{eq:p6-moser-excess}
+      q\,e(S) - 1 \;=\; (q - 1)\!\left(|D| - \int L\right) - \int C,
+    \end{equation}
+    where $C \ge 0$ measures boundary overlap excess. In the measurable
+    category, every extremal sequence admits a weak-$L^2$ least minimizer
+    $K_x$, and the continuum free-input channel entropy equals
+    $-\log \alpha_q$, where $\alpha_q := \sup\{\delta(W) : W \in \QFree(q)\}$.
+    However, the na\"ive average-boundary bound $|D| \le \bar L$ fails
+    already on finite doubly $2$-regular $q$-free digraphs.
+  \item \emph{(Non-Abelian compact-group convolutions and positive intertwiners.)}
+    Let $G$ be \emph{any} compact Hausdorff group (possibly non-Abelian and
+    non-metrizable) equipped with normalized Haar measure $\mu_G$, and let
+    $W(x,y) = f(x^{-1}y)$ be a measurable $q$-free convolution kernel on
+    $G$. Then $\delta(W) \le 1/q$, and for every finite-group convolution
+    or continuum kernel admitting a transitive family of positive
+    bistochastic intertwiners, the weighted score obeys $v_q \le 1$.
+  \item \emph{(Sharp cyclic grading and uniform exponential mixing.)}
+    If a measurable $q$-free kernel $W$ admits a measurable $h$-cyclic
+    grading ($h \ge 2$), then
+    \begin{equation}\label{eq:p6-cyclic-grading}
+      \delta(W) \;\le\; \frac{1}{h(\lfloor q/h \rfloor + 1)} \;\le\; \frac{1}{q+1}
+      \qquad\text{whenever } h \nmid q,
+    \end{equation}
+    and in general $\delta(W) \le [h(\lfloor q/h\rfloor + 1)]^{-1} \le 1/q$.
+    Every regular continuum maximizer $U_0$ attaining $\alpha_q$ with
+    strictly positive spectral gap obeys uniform exponential mixing: there
+    exist constants $C(q) > 0$ and $\rho(q) \in (0,1)$ such that the
+    normalized transition kernel $P$ satisfies
+    $\|P^{[n]} - \pi\|_\infty \le C(q)\rho(q)^n$ for all $n \ge 1$.
+  \item \emph{(Circular-row inverse theorem, primality, and bilateral compactification.)}
+    Every finite or measurable $q$-free kernel whose rows are circular
+    intervals in a common cyclic order satisfies $v_q \le 1$, with
+    equality characterized by balanced cyclic blowups. Under measurable
+    substitution, extremal $q$-free digraphons obey a sharp primality
+    dichotomy (either prime or reducible to a nontrivial quotient
+    digraphon) and admit a bilateral compactification preserving both
+    $q$-freeness and the essential out-degree $\delta(W)$.
+\end{enumerate}
+\end{theorem}
+
+The finite Moser excess identity, compact-group convolution closure,
+positive-bistochastic intertwiner criterion, and circular-row weighted
+bound are formalized in Lean~4.35 in Appendix~\ref{app:lean} (Module~63).
+Extending the Moser excess calculus to decoupled primal and dual measures
+uncovers an asymmetric cut hierarchy that requires no vertex symmetry.
+
+\begin{theorem}[Supermodular ball-pin cut tower and decoupled two-measure excess]\label{thm:p6-ballpin}
+Let $D = (V, A) \in \QFree(q)$ be a finite digraph with vertex weights
+$w \in \Delta_V$.
+\begin{enumerate}
+  \item \emph{(Decoupled excess and Borel descent obstruction.)}
+    For independent primal and dual laws $(w, p)$ on $V$, the decoupled
+    two-measure excess governs the signed defect between row and column
+    pushforwards, and the Borel descent poset of measurable $q$-free
+    kernels admits an explicit lower-set export obstruction preventing
+    na\"ive monotone export of $\delta(W) \le 1/q$ across arbitrary Borel
+    quotients.
+  \item \emph{(Supermodular two-sided ball-pin cut tower.)}
+    For radii $j \ge 1$ and $s \ge 1$ with $j + s \le q$, define the
+    two-sided ball-pin functional $\lambda_{j,s}(S)$ over subsets
+    $S \subseteq V$ coupling the $j$-step forward pin and $s$-step
+    backward pin of $S$. Then $\lambda_{j,s}$ is supermodular on $2^V$,
+    satisfies exact complement duality $\lambda_{j,s}(S) = \lambda_{s,j}(V \setminus S)$,
+    and yields an exact worst-cost weighted criterion: whenever the
+    worst-cost ball-pin balance holds on $(D, w)$, $v_q(D) \le 1$ without
+    any symmetry or regularity hypothesis (formalized in Module~64).
+  \item \emph{(Sharp ratio ceiling.)} Across all finite $q$-free digraphs
+    and admissible ball-pin weights, the extremal normalized excess ratio
+    satisfies $\sup \mathcal{R} = q - 1$, attained asymptotically on
+    unbalanced star-cycle blowups.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Schr\"odinger bridges, Bakry--\'Emery curvature, Kemeny potential theory, and stochastic thermodynamics}\label{subsec:p6-transport}
+
+Viewing the binary matrix $M = I + qA$ as the Gibbs kernel of a directed
+cost structure links $v_q(D)$ directly to entropic optimal transport,
+discrete Ricci curvature, Markov potential theory, and large deviations of
+irreversible empirical flows.
+
+\begin{theorem}[Schr\"odinger-bridge minimax, DS scaling, and round-trip Wasserstein bounds]\label{thm:p6-schrodinger}
+Let $D = (V, A) \in \QFree(q)$ be a strongly connected digraph with
+directed shortest-path distance $d_D$.
+\begin{enumerate}
+  \item \emph{(Schr\"odinger-bridge minimax and DS scaling.)}
+    The logarithmic game value admits the exact Schr\"odinger-bridge
+    saddle-point representation
+    \begin{equation}\label{eq:p6-bridge-game}
+      \log v_q(D) \;=\; \min_{r \in \Delta_V}\max_{c \in \Delta_V} \Psi(r, c),
+    \end{equation}
+    where $\Psi(r, c)$ is the entropic transport potential for kernel $M$.
+    For any positive diagonal Sinkhorn--Knopp scaling $D_1 M D_2$ with
+    row and column sums bounded between $L_-$ and $L_+$ (after
+    normalization), one has the two-sided certificate
+    $L_- \le 1/v_q(D) \le L_+$; in particular $L_- \ge 1$ certifies
+    $v_q(D) \le 1$ (formalized in Module~63).
+  \item \emph{(Sharp round-trip directed Wasserstein interpolation.)}
+    For any two probability laws $\mu, \nu \in \Delta_V$ on a $q$-free
+    digraph of girth $g = q + 1$, let $W(\mu,\nu)$ be the directed
+    $L^1$-Wasserstein distance with respect to $d_D$. Writing $m$ for the
+    total variation separation and $h$ for the harmonic girth scale, the
+    symmetrized round-trip transport cost obeys the sharp universal lower
+    bound
+    \begin{equation}\label{eq:p6-roundtrip-wass}
+      W(\mu, \nu) + W(\nu, \mu) \;\ge\; h\,\widehat{B}_1(m / h),
+    \end{equation}
+    where $\widehat{B}_1$ is the convex piecewise-linear round-trip
+    envelope attained on directed cycles $C_{q+1}$ (Module~63).
+  \item \emph{(Finite-radius entropy--transport minimax.)}
+    For the finite-radius Gibbs--transport functional $G_{L_n}$ evaluated
+    on the off-diagonal uniform kernel $J - I$, every $q$-free digraph
+    satisfying the local transport decoupling condition obeys
+    $G_{L_n}(J - I) \ge \log q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Directed Bakry--\'Emery curvature, Kemeny minimum, and potential capacity]\label{thm:p6-bakry-kemeny}
+Let $D = (V, A) \in \QFree(q)$ be strongly connected with girth
+$g = q + 1$, and let $P$ be an irreducible transition matrix supported on
+$A$ with stationary distribution $\pi > 0$.
+\begin{enumerate}
+  \item \emph{(Directed Bakry--\'Emery curvature and diagonal heat rigidity.)}
+    For the non-reversible Bakry--\'Emery $\Gamma_2$-calculus associated
+    to $L = P - I$, the dimension-free curvature lower bound $\kappa_\infty(P)$
+    obeys the universal girth ceiling
+    \begin{equation}\label{eq:p6-curvature-ceiling}
+      \kappa_\infty(P) \;=\; O\!\left(\frac{\log g}{g}\right),
+    \end{equation}
+    and the diagonal heat kernel $e^{t(P-I)}(x,x)$ obeys a sharp upper
+    bound whose equality case is rigidly attained on the directed cycle
+    $C_g$. Modified log-Sobolev inequalities (MLSI) bracket the spectral
+    gap; non-negative heat/commutator bounds certify $v_q(D) \le 1$, and
+    directed hypocoercivity exhibits a sharp transition between linear
+    ($O(g)$) and quadratic ($O(g^2)$) relaxation scales.
+  \item \emph{(Sharp universal Kemeny constant minimum and $C_{q+1}$ rigidity.)}
+    Let $K(P) := \sum_{j \in V} \pi_j \E_i[\tau_j]$ be the Kemeny constant
+    of $P$ (independent of the starting vertex $i$). Then
+    \begin{equation}\label{eq:p6-kemeny}
+      K(P) \;\ge\; \frac{q}{2},
+    \end{equation}
+    with equality if and only if $D$ is isomorphic to the directed
+    $(q+1)$-cycle $C_{q+1}$ (formalized in Module~64).
+  \item \emph{(Skew-current capacity response and $p$-modulus phase transition.)}
+    Under a skew-current perturbation $tN$ of the reversible conductance
+    operator, the effective harmonic capacity obeys the exact rational
+    response identity
+    \begin{equation}\label{eq:p6-skew-capacity}
+      c(t) \;=\; c(0) + t^2 b^\top \bigl(I + t^2 N^\top N\bigr)^{-1} b.
+    \end{equation}
+    On tight interval circulants $I(qd+1, d)$, the all-$p$ directed
+    cycle-modulus $\mathrm{Mod}_p$ exhibits a single phase transition at a
+    critical exponent $p_* \in [2, q]$. On general $D \in \QFree(q)$, both
+    the last-exit harmonic-capacity bound (Module~64) and the dual
+    $p$-modulus criterion imply $v_q(D) \le 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Irreversible stochastic thermodynamics, control, mean-field games, and directed $p$-Laplacians]\label{thm:p6-thermo-control}
+Let $D = (V, A) \in \QFree(q)$ with girth $g = q + 1$.
+\begin{enumerate}
+  \item \emph{(Level-$2.5$ large deviations and chronological loop-erased uncertainty.)}
+    For the empirical pair-flow measure of a continuous-time Markov jump
+    process on $D$, the Level-$2.5$ large-deviation rate function separates
+    symmetric activity from antisymmetric current. The na\"ive
+    thermodynamic uncertainty floor $1/g$ is refuted on asymmetric
+    multi-scale $q$-free networks; the sharp chronological loop-erased
+    return-length uncertainty relation replaces $1/g$ by the exact
+    cycle-weighted current precision, and the kinetic-precision
+    stopped-martingale criterion implies $v_q(D) \le 1$ whenever empirical
+    flow dominates the girth threshold.
+  \item \emph{(Stochastic control and score-coupled mean-field games.)}
+    In the Fleming--Rishel Hamilton--Jacobi--Bellman formulation of
+    directed optimal exit, the risk-sensitive horizon strictly dominates
+    the return-free stopping horizon, and non-negativity of the latter
+    certifies $v_q(D) \le 1$. On score-coupled mean-field games over
+    cyclic hosts, the nonlinear coupling parameter $\beta$ undergoes two
+    distinct symmetry-breaking thresholds: a period-$2$ oscillation
+    bifurcation at $\beta > 4/3$ strictly preceding stationary
+    multiplicity at $\beta > 3$.
+  \item \emph{(Directed variational calculus and one-sided $p$-Laplacians.)}
+    The one-sided $p$-Laplacian energy
+    $\mathcal{E}_p^+(u) = \sum_{(i,j)\in A} (u_i - u_j)_+^p$ is convex,
+    lower semicontinuous, and stable under Mosco and $\Gamma$-convergence
+    along converging digraph sequences. While interior Dirichlet torsion
+    fails to detect long-range $q$-freeness on unbalanced blowups, the
+    exterior lower-obstacle reaction inequality certifies $v_q(D) \le 1$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Random matrices, statistical mechanics, analytic combinatorics, measurable dynamics, and projective--Boolean duality}\label{subsec:p6-prob-dyn}
+
+Non-Hermitian random lifts, polymer gases, multivariate generating
+functions, Borel graphings, random walks on groups, and projective or
+Boolean-analytic dualities each yield sharp quantitative tests for
+$v_q(D) \le 1$.
+
+\begin{theorem}[Random covers, polymer gases, Shearer LLL, and ACSV residues]\label{thm:p6-rmt-statmech}
+Let $D = (V, A) \in \QFree(q)$ be a finite digraph on $n$ vertices.
+\begin{enumerate}
+  \item \emph{(Random $m$-sheet permutation covers and Hermitized truncation.)}
+    For every $m$-sheet permutation lift $\widehat{D}$ of $D$ (with
+    normalized lift adjacency), the score game value scales exactly as
+    $v_q(\widehat{D}) = v_q(D)/m$ when unweighted sums are taken across
+    sheets (and is preserved under sheet-normalized transition scaling).
+    As $m \to \infty$, the limiting singular-value edges of $zI - A(\widehat{D})$
+    are governed by the deterministic radial profiles $F_d(|z|)$ and
+    $F_\circ(r)$; near the critical edge, independent arc deletion
+    undergoes a joint Poisson transition, and the Hermitized-inverse
+    truncation test certifies $v_q(D) \le 1$.
+  \item \emph{(Polymer gases, permanent pressure, and cycle-conflict Shearer LLL.)}
+    For the directed cycle polymer gas on $D$, the Koteck\'y--Preiss,
+    Dobrushin, and Fern\'andez--Procacci critical equations characterize
+    zero-free domains, while the permanent gas pressure on a regular
+    $q$-free kernel equals $\max(0, \log t - 1 + 1/t)$ and the zeros of
+    acyclic-arc partition functions distribute uniformly on the circle
+    $|1 + \lambda| = 1$. On finite $q$-free digraphs, every maximizing
+    support is pair-covered, and both the cycle-conflict Shearer Lov\'asz
+    Local Lemma / sunflower criterion and the acyclic-conditioning sink
+    dual imply $v_q(D) \le 1$ (formalized in Module~66).
+  \item \emph{(Analytic combinatorics in several variables and $9/8$ transition.)}
+    For the marked Bowen--Lanford renewal generating function, the
+    Pemantle--Wilson multivariate right-residue formula \cite{PemantleWilson2013}
+    yields the exact variational identity
+    \begin{equation}\label{eq:p6-acsv}
+      v_q(D) \;=\; \sup_{\substack{y > 0\\ \rho(\diag(y) A) = 1}}
+        \min_{i \in V} b_i\!\left(1 + \frac{q}{y_i}\right),
+    \end{equation}
+    where $b_i$ are the normalized Perron--Frobenius weights. On the
+    one-parameter family of cyclic-window characteristic polynomials,
+    real-rootedness undergoes a sharp phase transition at ratio $9/8$,
+    corresponding to root coalescence at the discriminant locus $u = -8/27$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Borel graphings, Martin boundaries, Gaboriau cost, and symbolic resets]\label{thm:p6-dynamics}
+Let $q \ge 2$.
+\begin{enumerate}
+  \item \emph{(Borel graphings, diameter bound, and measured hyperfiniteness.)}
+    On any finite or measurable $q$-free graphing with undirected
+    connected component $C$ of diameter $D_C$ and mass $w(C)$,
+    \begin{equation}\label{eq:p6-borel-diam}
+      (D_C + 1)\, v_q \;<\; 2q\, w(C),
+    \end{equation}
+    which is sharp up to constants and implies that the condition
+    $v_q \ge 1$ is locally recognizable within undirected radius $2q - 1$.
+    A probability-measure-preserving $q$-free graphing is hyperfinite if
+    and only if its packet total-variation energy vanishes; open-rank,
+    forced-zero-erasure, and girth criteria each imply $v_q \le 1$.
+  \item \emph{(Random walks on groups and Martin boundaries.)}
+    For a finitely supported $q$-free random walk on an amenable,
+    nilpotent, or hyperbolic group $\Gamma$, the critical Green function
+    is recurrent if and only if the commutator subgroup $[\Gamma,\Gamma]$
+    is finite and the first Betti number satisfies $b_1(\Gamma) \le 2$.
+    Whenever a descending Martin character or a harmonic-measure Jacobian
+    tiling exists, the weighted $q$-free score satisfies $v_q \le 1$.
+  \item \emph{(Orbit equivalence, Gaboriau cost, and $\ell^2$-Betti numbers.)}
+    For a p.m.p.\ directed graphing $D$, Gaboriau's cost \cite{Gaboriau2000}
+    obeys the exact defect law
+    \begin{equation}\label{eq:p6-gaboriau}
+      c(D) - 1 \;=\; \beta_1^{(2)}(D) - \beta_0^{(2)}(D) + r_2(D),
+    \end{equation}
+    compatible with local L\"uck approximation along Benjamini--Schramm
+    convergent finite sequences; both functional arborescence covers and
+    shortcut-deleted harmonic projection certify $v_q \le 1$.
+  \item \emph{(Symbolic dynamics and shortest reset lengths.)}
+    In the Williams strong shift equivalence (SSE) class and Krieger
+    dimension lattice of the edge shift of $I(qd+1, d)$, the exact
+    shortest synchronizing reset length is
+    \begin{equation}\label{eq:p6-reset}
+      \operatorname{rt}\bigl(I(qd + 1, d)\bigr) \;=\; \left\lceil \frac{qd}{d - 1} \right\rceil
+      \qquad (d \ge 3),
+    \end{equation}
+    while for $d = 2$ synchronizability is governed by the exact
+    even-doubling-order criterion for $2 \bmod (2q+1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Birkhoff--Thompson projective contraction, Burg--Gram DAD scaling, and Boolean Fourier--Walsh duality]\label{thm:p6-birkhoff-boolean}
+Let $D = (V, A) \in \QFree(q)$ on $n$ vertices with $M = I + qA$.
+\begin{enumerate}
+  \item \emph{(Birkhoff--Thompson projective contraction.)}
+    For any strictly positive weights $w \in \R_{>0}^V$, exponent
+    $\alpha \in (0,1)$, and regularization $r > 0$, the nonlinear
+    cone map $\mathcal{F}_{w,\alpha,r}(u) := (r\one + M^\top(w \oslash (Mu)))^\alpha$
+    is a strict global Banach contraction in Thompson's part metric $d_T$
+    on $\R_{>0}^V$:
+    \begin{equation}\label{eq:p6-thompson}
+      d_T\bigl(\mathcal{F}_{w,\alpha,r}(u),\, \mathcal{F}_{w,\alpha,r}(v)\bigr)
+      \;\le\; \gamma\, d_T(u, v) \qquad (\gamma = \alpha < 1).
+    \end{equation}
+  \item \emph{(Codegree-weighted Burg--Gram DAD scaling and $m$-independent hub cap.)}
+    The Burg-entropy Gram scaling equation $p_i (M M^\top p)_i = w_i$
+    ($p > 0$) admits a unique strictly positive solution for every
+    $w \in \R_{>0}^V$. At any hub vertex $x_0$ of codegree load
+    $L_{x_0} := (M^\top p)_{x_0}$ in a normalized scaling, the hub mass
+    obeys the universal $m$-independent quadratic cap
+    \begin{equation}\label{eq:p6-burg-hub}
+      L_{x_0}(L_{x_0} - p_{x_0}) \;\le\; 1,
+    \end{equation}
+    independent of the total arc count $m$ and vertex count $n$.
+  \item \emph{(Boolean Fourier--Walsh transversal, Russo--Pivotal identity, and algebraic obstruction.)}
+    Encode primal and dual subsets $(Y, Z) \in \{0,1\}^{2n}$ by the
+    $2n$-bit CH-transversal Boolean function $F_D(Y, Z)$. Its influence
+    spectrum obeys an exact Russo--Pivotal column identity incorporating
+    a multi-defect rebate, a Parseval degree-$1$ variance ceiling, and an
+    exact $2 \times 2$ transfer matrix under cyclic tower composition.
+    Nevertheless, single-coordinate Fourier--Walsh degree-$1$ truncation
+    encounters a genuine algebraic obstruction: on the heterogeneous
+    composition $C_3[C_3, I(5,2), I(7,3)]$, the characteristic polynomials
+    produce a non-trivial $\Q[\theta]$-GCD obstruction blocking pure
+    degree-$1$ spectral separation.
+\end{enumerate}
+\end{theorem}

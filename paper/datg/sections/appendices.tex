@@ -1,17 +1,21 @@
 \section{Formalization in Lean~4.35}\label{app:lean}
 
 The formalization uses Mathlib and the namespace \texttt{DATG.Capstone}.
-The 59 library modules comprise 214{,}528 lines of Lean. Each compiles
-without warnings. The 1{,}314-line file \texttt{Capstone.lean} imports
-these modules and separates proved statements from open questions.
-In \S6A the two main theorems
+The 67 numbered monograph modules comprise 231{,}167 lines of Lean
+(Modules~1--59 totaling 214{,}528 lines, plus the eight-module
+Part~VI--VII extension Modules~60--67 totaling 16{,}639 lines). Each
+compiles without warnings. The 1{,}314-line file \texttt{Capstone.lean}
+imports Modules~1--59 (bringing the numbered library plus capstone to
+232{,}481 lines across 68 files) and separates proved statements from
+open questions. In \S6A the two main theorems
 \texttt{DATG\_MasterUnconditional\_AllQ} and
 \texttt{DATG\_MasterUnconditional\_CH3\_and\_CH4}
 collect the conclusions with their hypotheses. Three auxiliary theorems
 give the rooted return packing criterion, the open out-twin equivalence
 and the simultaneous reduction of a minimal failure.
-The axiom dependencies of these five theorems and of the 149 public
-theorems and lemmas in Modules~56--59 are contained in
+The axiom dependencies of these five theorems and of the 504 public
+theorems and lemmas in Modules~56--67 (149 in Modules~56--59 and 355 in
+Modules~60--67) are contained in
 \[
  \{\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}\}.
 \]
@@ -30,7 +34,7 @@ The premise does not occur among the 17 open goals.
 \subsection{Organization of the library}
 
 {\sloppy\raggedright\renewcommand{\_}{\textunderscore\allowbreak}
-We group the 59 modules by the five parts of the monograph.
+We group the 67 modules across the parts of the monograph.
 \begin{itemize}
   \item \textbf{Foundations, cones, and minimal supports} (7 modules): \texttt{Core.lean}, \texttt{HodgeAndFredholm.lean}, \texttt{OAIAndMinimalCE.lean} (importing the vendored proof of Seymour's second-neighborhood conjecture), \texttt{GapComplex.lean}, \texttt{AllQTower.lean}, \texttt{AllQOAIAndL02.lean}, and \texttt{CayleyPBAndL03.lean}.
   \item \textbf{Half-radius matrices, complementary-ball games, power-ball expansion, strong-connectivity thresholds, far-set Menger, cycle-flower packing, Snell stopping, $\mathrm{BIP\text{-}ESC\text{-}2}$, unconditional two-step clipping $\PE$, and continuous Bernstein / RMS cut barriers} (24 modules): \texttt{HalfRadius.lean}, \texttt{AutoReversalL02.lean}, \texttt{MEQC2AndLinialShoshani.lean}, \texttt{SkewPencilAndDeletion.lean}, \texttt{MultiRootBounds.lean}, \texttt{ClosureReductions.lean}, \texttt{AllQComplementaryGames.lean}, \texttt{AllQPowerBall.lean}, \texttt{SylvesterKonigHall.lean}, \texttt{ParabolicAndPKER.lean}, \texttt{BHallAndDetuning.lean}, \texttt{InRegularPKERAndIsotonePE.lean}, \texttt{SixRegularCH4AndBHall.lean}, \texttt{IrregularPKERAndStrongPE.lean}, \texttt{VertexTransitiveBHallAndCommutant.lean}, \texttt{ThreeRegAllKPBAndIntervalPE.lean}, \texttt{FourRegPBAndSharpWindowDAG.lean}, \texttt{MengerCycleFlowerAndRegularPB.lean}, \texttt{StrongConnThresholdAndFourRegAllQ.lean}, \texttt{PerronMetricSnellAndShannonSub.lean}, \texttt{DoublyRegMengerAndCutFlux.lean}, \texttt{BipEscDualityAndOddCyclePE.lean}, Module~52 (two-step clipping), and \texttt{DoublyRegCutBernsteinAndRMS.lean}.
@@ -43,12 +47,22 @@ We group the 59 modules by the five parts of the monograph.
   \texttt{DirectedHomologyReturnAndForcedPassage.lean} and
   \texttt{CircularNerveAndDoubleCoverMatroid.lean}.
   They contain respectively 49, 33, 43 and 24 public theorems and lemmas.
+  \item \textbf{Analytic, algebraic, metric, quiver, brace, and additive foundations}
+  (Modules~60--67; 16{,}639 lines, 355 public theorems and lemmas). The eight files are
+  \texttt{TripleCoverRigidityAndCalibratedDiag.lean} (1{,}260 lines, 27 decls),
+  \texttt{FundamentalCatCyclicLayerAndPathMass.lean} (1{,}508 lines, 18 decls),
+  \texttt{SymbolicReesPooledTreesAndRankTwoSheaf.lean} (822 lines, 19 decls),
+  \texttt{MoserExcessIntertwinerAndCircularRow.lean} (1{,}323 lines, 41 decls),
+  \texttt{BallPinTowerTwoOrbitAndCapacityCH.lean} (2{,}667 lines, 70 decls),
+  \texttt{ReverseGeodesicWidthAndQuiverCH.lean} (2{,}801 lines, 61 decls),
+  \texttt{ShearerLLLRootedAcyclicAndBraceRackCH.lean} (3{,}383 lines, 57 decls), and
+  \texttt{CutMetricQuiverMutationAndOverlapCH.lean} (2{,}875 lines, 62 decls).
 \end{itemize}
 }
 
 \subsection{Formal statements and their mathematical counterparts}
 
-Table~\ref{tab:lean-index} identifies selected formal results in Parts~I--V.
+Table~\ref{tab:lean-index} identifies selected formal results in Parts~I--VII.
 A mixed entry distinguishes the theorem in Lean from additional assertions
 proved in the text. In particular the formal double-cover theorem does
 not include the triple-cover theorem, and the entropy implication gives
@@ -381,6 +395,89 @@ strong, prime, irregular, antichain and equalizer conditions
     \texttt{literalAllQCH\_iff\_tightOpenOutTwinFree},
     \texttt{simultaneousMinimal\allowbreak BinaryFailure}
   & Lean~4.35 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Parts~VI--VII. Analytic, algebraic, metric, quiver, brace, and additive foundations (Modules~60--67)}} \\
+\midrule
+60. Pointwise $\delta^+\ge 3$ growth, triple-cover / det-$3$ packing, minimal-failure diameter--girth rigidity, reverse-join barrier, calibrated diagonal equiv.\ (Thms.~\ref{thm:p6-arithmetic}, \ref{thm:p6-blindness})
+  & \texttt{TripleCoverRigidity\allowbreak AndCalibratedDiag.lean}
+  & \texttt{deltaOutGe3\_pointwise\_kBall\_ge\_three\_k},
+    \texttt{rootedTrace\_tau\_three},
+    \texttt{rootedTrace\_determinant\_three\_weightedBinaryCH},
+    \texttt{minimalBinaryFailure\_exact\_diameter\_girth},
+    \texttt{reverseJoin\_loss\_ge\_inv\_q},
+    \texttt{calibratedDiag\_equivalence}
+  & Lean~4.35 \\
+61. Prefix cancellation, positive path functor, sink-gate gluing, cyclic layers, and all-order path-mass concavity
+  & \texttt{FundamentalCatCyclic\allowbreak LayerAndPathMass.lean}
+  & \texttt{prefixCancellation\_weightedCH},
+    \texttt{acyclicGroupLift\_weightedCH},
+    \texttt{positivePathFunctor\_weightedCH},
+    \texttt{sinkGate\_gluing\_weightedCH},
+    \texttt{cyclicLayers\_weightedCH},
+    \texttt{sharp\_pathMass\_all\_orders},
+    \texttt{pathLambda\_weightedBinaryCH}
+  & Lean~4.35 \\
+62. Squarefree $q$-clone Waldschmidt \& symbolic Rees, pooled short out-trees, and rank-$2$ flat sheaves (Thms.~\ref{thm:p6-alg-geom}, \ref{thm:p6-sheaves-gct}, \ref{thm:p6-dca-comb})
+  & \texttt{SymbolicReesPooled\allowbreak TreesAndRankTwoSheaf.lean}
+  & \texttt{cloneWaldschmidt\_eq\_game},
+    \texttt{cloneRees\_strict\_game},
+    \texttt{cloneRees\_sinkless\_strict},
+    \texttt{pooledTrees\_weightedCH},
+    \texttt{RankTwoCertified.weightedCH}
+  & Lean~4.35 \\
+63. Moser excess, compact-group convolutions, positive intertwiners, circular rows, DS scaling, and round-trip Wasserstein (Thms.~\ref{thm:p6-moser-conv}, \ref{thm:p6-schrodinger})
+  & \texttt{MoserExcessIntertwiner\allowbreak AndCircularRow.lean}
+  & \texttt{MoserExcess.exact\_excess},
+    \texttt{FiniteKernel.of\_intertwiners},
+    \texttt{FiniteKernel.group\_convolution},
+    \texttt{FiniteKernel.circularRows\_weightedCH},
+    \texttt{SinkhornGame.scaling\_weightedCH},
+    \texttt{ReturnTransport.roundTrip\_interpolant}
+  & Lean~4.35 \\
+64. Supermodular ball-pin cut tower, two-orbit Abelian \& cross-quotient, operator moments, sharp Kemeny minimum $q/2$, and last-exit capacity (Thms.~\ref{thm:p6-ballpin}, \ref{thm:p6-bakry-kemeny}, \ref{thm:p7-eq-two-orbit})
+  & \texttt{BallPinTowerTwoOrbit\allowbreak AndCapacityCH.lean}
+  & \texttt{BallPin.supermodular},
+    \texttt{BallPin.weightedCH},
+    \texttt{TwoOrbit.weightedCH\_of\_crossQuotient},
+    \texttt{TwoOrbit.weightedCH\_of\_abelian},
+    \texttt{OperatorMoment.weightedCH},
+    \texttt{Chain.kemeny\_bound},
+    \texttt{Chain.kemeny\_minimum\_iff},
+    \texttt{Electrodes.lastExit\_weightedCH}
+  & Lean~4.35 \\
+65. Induced-minimal margin, width-tree / subcubic closures, finite-and-tame truncated quivers, Cartan / fork-Tits, and reverse-geodesic packing (Thms.~\ref{thm:p6-quiver-mutation}, \ref{thm:p6-koszul-hopf}, \ref{thm:p6-stability-proof})
+  & \texttt{ReverseGeodesicWidth\allowbreak AndQuiverCH.lean}
+  & \texttt{inducedGame\_margin},
+    \texttt{MarkedCore.subcubic\_weightedCH},
+    \texttt{WidthTree.weightedCH},
+    \texttt{QuiverCH.cartan\_weightedCH},
+    \texttt{QuiverCH.fork\_tits\_weightedCH},
+    \texttt{FiveBlocks.nonwild\_weightedCH},
+    \texttt{ReverseChains.Packing.weightedCH},
+    \texttt{ReverseChains.Packing.value\_eq\_one\_iff}
+  & Lean~4.35 \\
+66. Cycle-conflict Shearer LLL \& sunflower, acyclic-conditioning sink dual, null-compression numerical ranges, rooted acyclic covers, skew braces, and racks (Thms.~\ref{thm:p6-rmt-statmech}, \ref{thm:p6-harmonic-brace}, \ref{thm:p6-ncg-quantum}, \ref{thm:p6-dca-comb})
+  & \texttt{ShearerLLLRootedAcyclic\allowbreak AndBraceRackCH.lean}
+  & \texttt{Shearer.sunflower\_full\_weighted},
+    \texttt{Shearer.cycle\_conflict\_full\_weighted},
+    \texttt{Shearer.sink\_weighted},
+    \texttt{ForwardCompression.no\_null\_plane\_weightedCH},
+    \texttt{Dichromatic.rooted\_weightedCH},
+    \texttt{BraceRack.scherk\_kemperman},
+    \texttt{BraceRack.local\_circle\_weightedCH},
+    \texttt{BraceRack.rack\_weightedCH}
+  & Lean~4.35 \\
+67. Discounted cut-metric \& concurrent reversal flows, quasi-Cartan quiver ball-switching, short reddening words, cluster signs, weighted Pl\"unnecke--Petridis, orbital averaging, and overlap covers (Thms.~\ref{thm:p6-quiver-mutation}, \ref{thm:p6-metric-gmt}, \ref{thm:p6-dca-comb})
+  & \texttt{CutMetricQuiverMutation\allowbreak AndOverlapCH.lean}
+  & \texttt{Discounted.product\_weightedCH},
+    \texttt{Discounted.kappa\_weightedCH},
+    \texttt{QuiverSwitch.Admissible.weightedCH},
+    \texttt{QuiverSwitch.ReddeningWord.short\_weightedCH},
+    \texttt{Tropical.ClusterSigns.weightedCH},
+    \texttt{AlternatingHall.weightedCH},
+    \texttt{Orbital.exceptional\_rows},
+    \texttt{Overlap.fractional\_cover\_weightedCH}
+  & Lean~4.35 \\
 \end{longtable}
 }
 
@@ -390,13 +487,24 @@ We group the 17 open goals by their mathematical content. The first
 question gives an exact reformulation of Conjecture~\ref{conj:ch}.
 Some of the other questions concern only the regular or Eulerian case.
 
-\begin{openproblem}[Twins at tight order]\label{op:tight-twins}
-For $q\ge3$ and $d\ge1$, let $D$ be a strong $q$-free digraph of
-order $qd+1$ and constant outdegree $d$. Must $O(u)\ne O(v)$ hold
-whenever $u\ne v$? By Theorem~\ref{thm:operad-five} it suffices to
-exclude pairs with both $O(u)=O(v)$ and $I(u)=I(v)$. The two
-universal assertions are equivalent even though the conditions on
-a particular pair differ.
+\begin{openproblem}[Twins at tight order, one-arc exclusion, and equal-share rigidity]\label{op:tight-twins}
+For $q\ge3$ and $D\ge1$, let $D_0$ be a strong prime $q$-free digraph of
+order $qD+1$ and constant outdegree $D$. Must $O(u)\ne O(v)$ hold
+whenever $u\ne v$? By Theorem~\ref{thm:operad-five} and
+Theorem~\ref{thm:p7-onearc}, this is equivalent both to excluding
+simultaneous in- and out-twins and to excluding the single one-arc
+near-twin configuration~\eqref{eq:p7-onearc-config} in prime strong
+injective hosts. Theorem~\ref{thm:p7-onearc} unconditionally excludes
+this configuration across $D \le 5$, $q \ge 2D - 6$, $3q \ge 4D$,
+$D \le q$ ($q \ge 62$), $D = q + 1$ ($q \ge 72$), and $D = q + 2$
+($q \ge 74$), plus $D = q + 3$ at weighted minimum $qD$ ($q \ge 180$),
+while Theorem~\ref{thm:p7-inverse-pos} proves an equivalent reduction to
+excluding unsaturated prime connected constant-indegree equal-share
+rigidity. Equivalently, close the remaining additive step $C \in (0, 1/4]$
+beyond Theorem~\ref{thm:p7-quarter-step} ($n > (q - \frac{1}{4} - 16s)\delta^+$)
+or extend the linear window $d \le q + 3$ ($q \ge 74$) of
+Theorem~\ref{thm:p7-linear-windows} past the multi-rank trap hierarchy
+$G_{q,r}$ of~\eqref{eq:p7-gqr}.
 \end{openproblem}
 
 \begin{openproblem}[Positive word-counting bound, depth $k \ge 2q$, and long-prefix winding]\label{op:word-winding}
@@ -422,20 +530,20 @@ Prove that every finite unweighted Eulerian $4$-cycle-free oriented digraph $E$ 
 \end{openproblem}
 
 \begin{openproblem}[All-$q$ parabolic energy envelope and complementary-ball game $\overline{G}_q$]\label{op:pe}
-For each $q \ge 3$, prove that every finite $D \in \QFree(q)$ and every probability law $w \in \Delta_V$ satisfies the parabolic energy envelope $\PE^{(q,\lfloor q/2\rfloor)}(\phi)$ at $\phi(\overline{G}_q) = 2(q-2)/q$ (equivalently, the $(q-1)^2$ two-level clipping inequality on strictly primal vectors of $\overline{G}_q$). For $q = 3$ and $q = 4$, full $\PE$ on $[-2,2]$ directly closes unrestricted $\CH(3)$ and $\CH(4)$ with zero cyclic lift. The envelope holds unconditionally on all weighted posets, all weighted TT-free digraphs (cyclic or acyclic, via the unconditional two-step-domination clipping theorem), all weighted directed cycles $C_L$ ($L \ge 3$), all dense-TT cyclic $\QFree(3)$ towers $C_4[B_0,B_1,B_2,B_3]$ and $P_3[B_0,B_1,B_2]$ with $B_a, B_a^{\mathrm{rev}} \in \mathrm{StrongQuadSionPE}$, height-$3$ DAGs ($q \ge 3$), interval orders, crowns, all weighted $C_4$ and odd-cycle $C_5$ (and their lexicographic lifts), and—within $|\phi| \in [\phi_{\min}(q), 2]$—all weighted height-$4$ DAGs ($q \ge 4$), all height-$(\lfloor q/2\rfloor + 1)$ $H_r$-saturated DAGs, all arbitrary-height unweighted band DAGs $\mathrm{Band}_d(N)$, and series-chain cyclic lifts, alongside closed-form $D_{21}(m, h)$ $M(c)$ duals and second-order KL / union-overlap $\QFree(2)$ single-vertex balance rigidity (Theorems~\ref{thm:intro-pencil}, \ref{thm:excavated-dag-ttfree}, \ref{thm:svb-odd-cycle-pe}, and~\ref{thm:two-step-cyclic-quad-pe}).
+For each $q \ge 3$, prove that every finite $D \in \QFree(q)$ and every probability law $w \in \Delta_V$ satisfies the parabolic energy envelope $\PE^{(q,\lfloor q/2\rfloor)}(\phi)$ at $\phi(\overline{G}_q) = 2(q-2)/q$ (equivalently, the $(q-1)^2$ two-level clipping inequality on strictly primal vectors of $\overline{G}_q$, which by Theorem~\ref{thm:p7-pe-packing}\textup{(1)} reduces to supports with a single exceptional vertex). While Theorem~\ref{thm:p7-pe-packing}\textup{(1)} refutes the lower critical endpoint $\phi_{\min}(q)^2/4 = 1 - 4/q$ for every $q \ge 5$, the target strict-primal game $\overline{G}_q$ retains its positive margin $16/q^2$ and remains open. For $q = 3$ and $q = 4$, full $\PE$ on $[-2,2]$ directly closes unrestricted $\CH(3)$ and $\CH(4)$ with zero cyclic lift. The envelope holds unconditionally on all weighted posets, all weighted TT-free digraphs (cyclic or acyclic, via the unconditional two-step-domination clipping theorem), all weighted directed cycles $C_L$ ($L \ge 3$), all dense-TT cyclic $\QFree(3)$ towers $C_4[B_0,B_1,B_2,B_3]$ and $P_3[B_0,B_1,B_2]$ with $B_a, B_a^{\mathrm{rev}} \in \mathrm{StrongQuadSionPE}$, height-$3$ DAGs ($q \ge 3$), interval orders, crowns, all weighted $C_4$ and odd-cycle $C_5$ (and their lexicographic lifts), and—within $|\phi| \in [\phi_{\min}(q), 2]$—all weighted height-$4$ DAGs ($q \ge 4$), all height-$(\lfloor q/2\rfloor + 1)$ $H_r$-saturated DAGs, all arbitrary-height unweighted band DAGs $\mathrm{Band}_d(N)$, and series-chain cyclic lifts, alongside closed-form $D_{21}(m, h)$ $M(c)$ duals and second-order KL / union-overlap $\QFree(2)$ single-vertex balance rigidity (Theorems~\ref{thm:intro-pencil}, \ref{thm:excavated-dag-ttfree}, \ref{thm:svb-odd-cycle-pe}, and~\ref{thm:two-step-cyclic-quad-pe}).
 \end{openproblem}
 
-\begin{openproblem}[All-$k$ power-ball $\PB(k)$ and root-excavated $\mathrm{BIP\text{-}ESC\text{-}2}$]\label{op:pbk}
-For each integer $k \ge 2$, prove that every nonempty finite unweighted $k$-free oriented digraph $E$ contains a vertex $v$ with $k\,d_E^+(v) \le |B_k^-(v)|$ (closing unrestricted $\CH(k)$ and $\CH(k+1)$ simultaneously), or at $k = 2$ prove root-excavated $\mathrm{BIP\text{-}ESC\text{-}2}$, namely that some vertex $v \in V$ satisfies $\mathcal{E}_{\mathrm{bip}}^{(2)}(v; D, w) \ge 2 d_w^+(v)$, on every weighted $3$-free oriented digraph $(D, w)$ (which by Theorem~\ref{thm:bipesc2-motzkin-straus}\textup{(1)} closes weighted $\PB(2)$ and unrestricted $\CH(3)$ with zero time confusion, canonical Hall--isotonic duality, and exact heterogeneous substitution additivity). Unweighted $\PB(k)$ holds unconditionally for all $k \ge 1$ on all finite vertex-transitive $k$-free digraphs, all strongly connected $\delta^+, \delta^- \ge 3$ digraphs, all $(d - 2)$-strongly-connected doubly $d$-regular $k$-free digraphs, all Eulerian $\Delta^+ \le 2$ digraphs, and $4$-regular $\QFree(2..5)$ digraphs; $\mathrm{BIP\text{-}ESC\text{-}2}$ holds at R\'enyi-$\infty$ on all $\kappa(D) \ge d - 2$ regular $\QFree(3)$ and prime-order or primitive vertex-transitive digraphs alongside the full $3$ locally TT-free $I_D, O_D$ $\CH(3)$ closure, Motzkin--Straus cyclic-$I_D$ $\frac{5}{2} + \frac{1}{2k}$ ($\frac{11}{4}$ at $k = 2$, $3$ at $k = 1$), acyclic-$I_D$ $\sqrt{5} + \log\varphi$, and all-$H[TT_{s_a}]$ stationary entropy $H(\pi) \ge \log(3\delta^+ + 1)$; doubly $4$-regular $\CH(q)$ is closed unconditionally for \emph{all} $q \ge 2$; and unrestricted non-Eulerian $\CH(4)$ is closed unconditionally for \emph{all} $\delta^+(D) \le 5$, all $d \ge 5$ regular-hub and irregular-hub ($\theta_v \le \frac{7d-3}{12d}$, $TT \sqcup K$, and $H_2$-independent $V_-$) digraphs (Theorems~\ref{thm:menger-flower-pb}, \ref{thm:strongconn-fourreg-allq}, \ref{thm:farset-cutflux-ssg}, \ref{thm:bipesc2-motzkin-straus}, \ref{thm:bernstein-cut-rms-and-ch3-3000}, \ref{thm:bhg-omega-and-delta5-ch4}, \ref{thm:omega-twin-allq}, and~\ref{thm:uniftwin3-and-irreg-hubs}).
+\begin{openproblem}[All-$k$ power-ball $\PB(k)$, $\neg\mathrm{SSG}(k)$, Fredholm binomial, and $\mathrm{BIP\text{-}ESC\text{-}2}$]\label{op:pbk}
+For each integer $k \ge 2$, prove that every nonempty finite unweighted $k$-free oriented digraph $E$ contains a vertex $v$ with $k\,d_E^+(v) \le |B_k^-(v)|$ (closing unrestricted $\CH(k)$ and $\CH(k+1)$ simultaneously), or prove $\neg\mathrm{SSG}(k)$ above the sharpened linear floor $\delta^+ \ge \max\{4+\mathbf{1}_{k=2}, \min(k+1,6)+\mathbf{1}_{k=8}, \lceil(k+4)/2\rceil\}$ (Theorem~\ref{thm:p7-ssg}, which also closes universal weighted $\OAI(k)$ on all $k$-free line multigraphs), or prove the Fredholm binomial inequality on prime Hamiltonian $d$-out-regular digraphs with $d^-(v) = 1$ below density $a < 21/50$ (Theorem~\ref{thm:p7-fredholm} closes all $q \ge 3$ and all soft kernels with $a \ge 21/50$ via the universal Schur quartic bound $T_4 \ge a^2(8a - 7a^2 - 2)$ and closes $\mathcal{H}_{qd-1,d}$ in closed form), or at $k = 2$ prove root-excavated $\mathrm{BIP\text{-}ESC\text{-}2}$ on every weighted $3$-free oriented digraph $(D, w)$. Unweighted $\PB(k)$ holds unconditionally for all $k \ge 1$ on all finite vertex-transitive $k$-free digraphs, all strongly connected $\delta^+, \delta^- \ge 3$ digraphs, all $(d - 2)$-strongly-connected doubly $d$-regular $k$-free digraphs, all twisted $m$-bridge non-VT rings $\mathcal{R}_{k,d,m}$ across the entire intermediate connectivity spectrum $1 \le m \le d - 2$ (Theorem~\ref{thm:p7-pe-packing}), all Eulerian $\Delta^+ \le 2$ digraphs, and $4$-regular $\QFree(2..5)$ digraphs; doubly $4$-regular $\CH(q)$ is closed unconditionally for \emph{all} $q \ge 2$; and unrestricted non-Eulerian $\CH(4)$ is closed unconditionally for \emph{all} $\delta^+(D) \le 5$, all $d \ge 5$ regular-hub and irregular-hub ($\theta_v \le \frac{7d-3}{12d}$, $TT \sqcup K$, and $H_2$-independent $V_-$) digraphs.
 \end{openproblem}
 
-\begin{openproblem}[Blowup-invariant $\mathrm{MASTER}\text{-}\mathrm{DNN}$, $\Omega_q^{\mathrm{twin}}$, regular $\max \tau^*$, and Gibbs--Perron]\label{op:sinkhorn}
-Because Nyquist--Fourier sawtooth blowups $\mathcal{S}_q$ refute both unrestricted non-regular Gibbs--Perron majorization for all $q \ge 2$ and raw non-Eulerian $\rho(\Omega_q) \ge q\delta^+ + 1$ for all $q \ge 3$ (Theorems~\ref{thm:nyquist-sawtooth-perron-metric} and~\ref{thm:bhg-omega-and-delta5-ch4}), six-block rings $G^{(k,p)}$ refute doubly $d$-regular $\max_v \kappa^-(v) = d$ for all $k \ge 2$ (Theorem~\ref{thm:strongconn-fourreg-allq}\textup{(4)}), and the $1{,}106$-vertex family $H_g$ ($g \ge 4$) refutes universal pure-linear $\mathrm{MASTER}\text{-}\allowbreak Q_{4\mid 3}$ on $\QFree(3)$ at $\frac{1763}{1770} < 1$ via a non-PSD dual (Theorem~\ref{thm:master-dnn-and-linear-dichotomy}\textup{(5)(b)}), we ask the following four questions.
+\begin{openproblem}[Blowup-invariant $\mathrm{MASTER}\text{-}\mathrm{DNN}$, $\Omega_q^{\mathrm{twin}}$, regular $\max \tau^*$, equivariant orbits, and single-coordinate coherent entropy]\label{op:sinkhorn}
+Because Nyquist--Fourier sawtooth blowups $\mathcal{S}_q$ refute both unrestricted non-regular Gibbs--Perron majorization for all $q \ge 2$ and raw non-Eulerian $\rho(\Omega_q) \ge q\delta^+ + 1$ for all $q \ge 3$ (Theorems~\ref{thm:nyquist-sawtooth-perron-metric} and~\ref{thm:bhg-omega-and-delta5-ch4}), six-block rings $G^{(k,p)}$ refute doubly $d$-regular $\max_v \kappa^-(v) = d$ for all $k \ge 2$ (Theorem~\ref{thm:strongconn-fourreg-allq}\textup{(4)}), the $1{,}106$-vertex family $H_g$ refutes universal pure-linear $\mathrm{MASTER}\text{-}\allowbreak Q_{4\mid 3}$ via a non-PSD dual (Theorem~\ref{thm:master-dnn-and-linear-dichotomy}\textup{(5)(b)}), affine-plane $\F_k^2$ junctions refute forward-supported conic routing $c_F \ge 1$ for all $q \ge 5, d \ge 4$ (Theorem~\ref{thm:p7-conic-dnn}\textup{(3)}), and $4$-effective-coordinate Hamiltonians refute coherent block entropy $Q_a$ for every $a \ge 2, q \ge 2$ (Theorem~\ref{thm:p7-coherent-refute}\textup{(1)}), the surviving frontier problems are:
 \begin{enumerate}
-  \item \emph{(Blowup-invariant doubly-nonnegative conic closure $\mathrm{MASTER}\text{-}\allowbreak\mathrm{DNN}$ — Conjecture~\ref{conj:master-dnn}.)} Prove that every finite $H \in \QFree(q)$ with $\delta^+(H) \ge 1$ admits a row-stochastic matrix $Q \in \R_{\ge 0}^{V \times V}$ ($Q\one = \one$) and a positive-semidefinite matrix $P \in \mathcal{S}_+^V$ satisfying~\eqref{eq:master-dnn}, namely $Q(I + qA(H)) + (I + qA(H))^\top Q^\top + P \le \Omega_q^{\mathrm{twin}}(H) + \Omega_q^{\mathrm{twin}}(H)^\top$ entrywise (dual to $\mathcal{S}_+^V \cap \R_{\ge 0}^{V \times V}$; closed via lexicographic substitution invariance, symbolic all-$q$ rank-$1$ $F_q$, bare peel and nonnegative Gram--Bessel, pure-linear high-girth $\mathrm{HIGH}\text{-}\allowbreak\mathrm{GIRTH}\text{-}\allowbreak\mathrm{MQ}$, and port-bridge gluing; implies both $\mathrm{UNIF}\text{-}\allowbreak\mathrm{TWIN}\text{-}q$ and unrestricted $\CH(q)$ for all $q \ge 2$ directly and is immune to non-PSD linear refutations).
-  \item \emph{(Unrestricted twin-completed uniform pair-counting $\one^\top \Omega_q^{\mathrm{twin}}\one \ge (q\delta^+ + 1)n$ — Conjecture~\ref{conj:unif-twin}.)} Prove $\one^\top \Omega_q^{\mathrm{twin}}(D)\one \ge (q\delta^+(D) + 1)n$ (or even-$q$ Rayleigh $\lambda_{\max}(\Omega_{2r}^{\mathrm{twin}}(D)) \ge 2r\delta^+(D) + 1$) for all finite nonempty $D \in \QFree(q)$ (closed on all $C_L^{1..k}[H]$, all $\delta^+ \le 5$ $\QFree(4)$, all $d \ge 5$ regular/irregular-hub $\CH(4)$, all $\QFree(4)$ / bounded-$Q_4$ / arbitrary-cyclic-$Z_j$ $\QFree(3)$, and all-$\theta_v \in [0,1]$ irregular $4$-cycle hubs; implies unrestricted $\CH(q)$ in two lines for all $q \ge 2$).
-  \item \emph{(Regular backward-walk transversal $\max_v \tau^*(\mathcal{H}_k^-(v)) = d$.)} Prove that every finite nonempty doubly $d$-regular $D \in \QFree(k)$ ($k \ge 1$) contains a vertex $v$ with $\tau^*(\mathcal{H}_k^-(v)) = d$ (analytically closed on all finite vertex-transitive, all $d \le 3$, all $(d - 2)$-strongly-connected doubly $d$-regular digraphs, and all six-block rings $G_{6d-6}^{(d)}$ and $G^{(k,p)}$ via far-set Menger superadditivity, alongside continuous Bernstein strong/weak cut jumps $0.6404d$ / $0.6149d$ / $0.5694d$ and $0.8165d$ / $0.7977d$; implies full all-$d$, all-$q$ doubly-regular $\CH(q)$).
-  \item \emph{(Doubly $d$-regular Gibbs--Perron / $\Omega_q$ majorization — Conjecture~\ref{conj:gibbs-perron} — and $q = 3, \beta = 0$ $H(\pi)$.)} Prove $\Phi_{\max}(D; \beta) \ge B_{q, d}(\beta)$ ($\forall \beta \ge 0$) or $\rho(\Omega_q(D)) \ge qd + 1$ for every strongly connected doubly $d$-regular $D \in \QFree(q)$ (closed for all vertex-transitive, Cayley, $\delta^+ \ge 2$, circular DAG-graded, $k = 1$ cyclic-block Jensen explicit-$Q_\Omega$, and $\ell_2$/RMS TT-defect-concave $c_{\mathrm{rms}} \le e^{-\phi_{\mathrm{TT}}(\tau_{\mathrm{TT}})}d$ digraphs, alongside the sawtooth-immune $\beta = 0$ $q = 3$ stationary entropy bound $H(\pi) \ge \log(3\delta^+ + 1)$ closed on all $H[TT_{s_a}]$ blowups).
+  \item \emph{(Blowup-invariant doubly-nonnegative conic closure $\mathrm{MASTER}\text{-}\allowbreak\mathrm{DNN}$ — Conjecture~\ref{conj:master-dnn}.)} Prove $c_D(H) \ge 1$ for every sinkless $H \in \QFree(q)$ (now closed unconditionally on \emph{every} sinkless shortcut-free digraph via Theorem~\ref{thm:p7-conic-dnn}\textup{(1)}, in addition to lexicographic substitution, symbolic all-$q$ $F_q$, high-girth pure-linear, and port-bridge gluing; preserves infimum on arbitrarily high-connectivity strong primes).
+  \item \emph{(Unrestricted twin-completed uniform pair-counting $\one^\top \Omega_q^{\mathrm{twin}}\one \ge (q\delta^+ + 1)n$ — Conjecture~\ref{conj:unif-twin}.)} Prove $\one^\top \Omega_q^{\mathrm{twin}}(D)\one \ge (q\delta^+(D) + 1)n$ for all finite nonempty $D \in \QFree(q)$ (closed on all $C_L^{1..k}[H]$, twin-completed line digraphs, all $\delta^+ \le 5$ $\QFree(4)$, all $d \ge 5$ regular/irregular-hub $\CH(4)$, and odd-$q$ subclasses).
+  \item \emph{(Regular backward-walk transversal $\max_v \tau^*(\mathcal{H}_k^-(v)) = d$.)} Prove that every finite nonempty doubly $d$-regular $D \in \QFree(k)$ ($k \ge 1$) contains a vertex $v$ with $\tau^*(\mathcal{H}_k^-(v)) = d$ (closed across all vertex-transitive, $d \le 3$, $\kappa \ge d - 2$, all intermediate-connectivity twisted rings $\mathcal{R}_{k,d,m}$ [$1 \le m \le d - 2$], window-bundled incomplete interfaces, and six-block rings; at $k \ge 3$ sub-optimal hub roots exhibit $\nu = d - 1 < \tau^* = d - 1/2$ by Theorem~\ref{thm:p7-pe-packing}\textup{(3)}, while full-value root gaps remain open).
+  \item \emph{(Equivariant $3$-/$4$-orbit frontier and single-coordinate coherent entropy $Q_1^{\C}(J_q)$.)} Extend Theorems~\ref{thm:p7-eq-two-orbit}--\ref{thm:p7-eq-three-four} from all finite $2$-orbit, prime $\le 4$-orbit, Abelian $3$-orbit, and $[G,G]$-invariant non-Abelian $3$-orbit actions to unrestricted non-Abelian $3$-orbit and composite Abelian $4$-orbit actions; and decide single-coordinate coherent entropy $Q_1^{\C}(J_q)$ on the order-$(2q+2)$ prime testbed $J_q$ past the $63$-subset Grassmann-rank obstruction of Theorem~\ref{thm:p7-jq-opconvex} (where $n \le 2q + 1$, all $D_{q+1} + z$, all $3$-free $n \le 8$, and all operator-convex test functionals are now closed).
 \end{enumerate}
 \end{openproblem}
 
@@ -457,9 +565,9 @@ Question & Target & Established bounds & Declaration in \texttt{Capstone.lean} \
 \endhead
 \bottomrule
 \endfoot
-Open Prob.~\ref{op:tight-twins}\newline (Tight twins)
-  & Pairwise distinct open out-neighborhoods at $n=qd+1$
-  & Equivalent to excluding simultaneous in- and out-twins by Theorem~\ref{thm:operad-five}
+Open Prob.~\ref{op:tight-twins}\newline (Tight twins / windows / $C\to 1/4$)
+  & One-arc exclusion at $n=qD+1$; equal-share rigidity; additive step $C\to 0$
+  & Excluded for $3q \ge 4D$, $D \le q+2$ ($q\ge 74$), $D = q+3$ at weighted min $qD$; CH closed for $d \le q+3$ ($q\ge 74$) \& trap-free $d \le \lfloor q^2/2400\rfloor$; all-deg $C \to 1/4$ ($q \ge 4.096\times 10^{13}$); fragments $> 2q+2$
   & \texttt{LiteralAllQCH\_via\_TightTwinFree} \\[4pt]
 Open Prob.~\ref{op:word-winding}\newline (Word bound / host depth / winding)
   & $Z_m(A,t)(1+t)^{q(m+1)} \le 1$; host depth $k \ge 2q$
@@ -474,16 +582,16 @@ Open Prob.~\ref{op:bhall}\newline (Combinatorial $\BHall$)
   & Unconditional on TT-free, VT, $\Delta \le 2$, $d$-reg $\QFree(d-1)$; $6$-reg $\CH(4)$; unrestricted $\delta^+ \le 5$ \& all-$d \ge 5$ reg./irreg.-hub $\CH(4)$
   & \texttt{WeightedEulerianCH4\_via\_Combinatorial\allowbreak BHall} \\[4pt]
 Open Prob.~\ref{op:pe}\newline (Parabolic envelope / $\overline{G}_q$ / $\CH(3)$)
-  & $\PE^{(q,\lfloor q/2\rfloor)}(\phi)$ at $\phi = 2(q-2)/q$; $M_{\mathrm{avg}}^{(3)}$, $M(3/2)\one = 2e_r$
-  & All wtd.\ TT-free, all wtd.\ cycles $C_L$, dense-TT cyclic $C_4[B]$ / $P_3[B]$ towers, posets, ht.-$3$/$4$, interval orders, crowns, $\mathrm{Band}_d(N)$, $D_{21}(m,h)$, second-order $\mathrm{SVB}\text{-}3$ rigidity
+  & $\PE^{(q,\lfloor q/2\rfloor)}(\phi)$ at $\phi = 2(q-2)/q$ \emph{(endpoint $\phi_{\min}$ false for $q \ge 5$)}; $M_{\mathrm{avg}}^{(3)}$, $M(3/2)\one = 2e_r$
+  & Single-exceptional-vertex reduction for $\overline{G}_q$; all wtd.\ TT-free, all wtd.\ cycles $C_L$, dense-TT cyclic $C_4[B]$ / $P_3[B]$ towers, posets, ht.-$3$/$4$, interval orders, crowns, $\mathrm{Band}_d(N)$, $D_{21}(m,h)$, second-order $\mathrm{SVB}\text{-}3$ rigidity
   & \texttt{LiteralAllQCH\_via\_GBar}, \texttt{LiteralCH3\_and\_CH4\_via\_Parabolic\allowbreak Envelope}, \texttt{LiteralCH3\_via\_Mavg3}, \texttt{LiteralCH3\_via\_SingleVertexBalance} \\[4pt]
-Open Prob.~\ref{op:pbk}\newline (Unweighted $\PB(k)$ / $\mathrm{BIP\text{-}ESC\text{-}2}$ / $\neg\mathrm{SSG}_k$)
-  & $\exists v,\ k d^+(v) \le |B_k^-(v)|$ on $\QFree(k)$; root-excavated $\mathrm{BIP\text{-}ESC\text{-}2}$ on wtd.\ $\QFree(3)$
-  & All-$k$ VT \& SC $\delta^\pm \ge 3$; all-$q$ $4$-reg $\CH(q)$; cyclic-block $\neg\mathrm{SSG}_q$; $\kappa \ge d-2$ reg.\ $\QFree(3)$ \& prime/primitive VT R\'enyi-$\infty$; full $3$ locally TT-free $I_D, O_D$ \& Motzkin--Straus $\tfrac{11}{4}$ cyclic-$I_D$ $\QFree(3)$; $H[TT_{s_a}]$ $H(\pi)$
+Open Prob.~\ref{op:pbk}\newline (Unweighted $\PB(k)$ / $\neg\mathrm{SSG}_k$ / Fredholm / $\mathrm{BIP\text{-}ESC\text{-}2}$)
+  & $\exists v,\ k d^+(v) \le |B_k^-(v)|$; $\neg\mathrm{SSG}_k$; Fredholm binomial ($a < 0.42$); $\mathrm{BIP\text{-}ESC\text{-}2}$
+  & All-$k$ VT, SC $\delta^\pm \ge 3$, $1 \le \kappa \le d-2$ twisted non-VT rings $\mathcal{R}_{k,d,m}$; all-$q$ $4$-reg $\CH(q)$; linear $\mathrm{SSG}_k$ floor $\lceil(k+4)/2\rceil$ \& line-multigraph $\OAI(k)$; universal Schur quartic Fredholm ($a \ge 21/50$, all $q \ge 3$) \& prime Hamiltonian $\mathcal{H}_{qd-1,d}$
   & \texttt{LiteralAllQCH\_via\_UnweightedPBK}, \texttt{LiteralAllQCH\_via\_StrictSubset\allowbreak GrowthK}, \texttt{LiteralAllQCH\_via\_FredholmBinomial}, \texttt{LiteralCH3\_via\_BipEsc2}, \texttt{LiteralCH3\_via\_MinimalWeightedCE} \\[4pt]
-Open Prob.~\ref{op:sinkhorn}\newline ($\mathrm{MASTER}\text{-}\mathrm{DNN}$ / $\Omega_q^{\mathrm{twin}}$ / reg.\ $\max \tau^*$ / $\Phi_{\max}$)
-  & $(Q, P)$ conic $\mathrm{MASTER}\text{-}\mathrm{DNN}$~\eqref{eq:master-dnn}; $\one^\top\Omega_q^{\mathrm{twin}}\one \ge (q\delta^+ + 1)n$; $\exists v,\ \tau^*(\mathcal{H}_k^-(v)) = d$; doubly-reg $\Phi_{\max}$
-  & Symbolic all-$q$ $F_q$, high-girth $\mathrm{HIGH\text{-}GIRTH\text{-}MQ}$, lex \& port-bridge gluing; all $C_L^{1..k}[H]$; all-$d \ge 5$ reg.\ \& irreg.-hub $\CH(4)$; odd-$q$ $\QFree(4)$, cyclic-$Z_j$, \& all-$\theta_v$ $\CH(3)$; continuous Bernstein cuts ($0.6404d$, $0.6149d$, $0.5694d$; $0.8165d$, $0.7977d$) \& RMS TT-concavity
+Open Prob.~\ref{op:sinkhorn}\newline ($\mathrm{MASTER}\text{-}\mathrm{DNN}$ / $\Omega_q^{\mathrm{twin}}$ / reg.\ $\max \tau^*$ / orbits / $Q_1^{\C}$)
+  & $c_D \ge 1$ \emph{($c_F$ false for $q \ge 5, d \ge 4$)}; $\one^\top\Omega_q^{\mathrm{twin}}\one$; $\max_v \tau^* = d$; $Q_1^{\C}(J_q)$ \emph{($Q_a$ false for $a \ge 2$)}
+  & Unconditional $c_D \ge 1$ on all sinkless shortcut-free digraphs; all finite $2$-orbit, prime $\le 4$-orbit, Abelian $3$-orbit, $[G,G]$-inv.\ non-Abelian $3$-orbit; group-free Freiman \& VC-dim-$2$ intervals; $Q_1^{\C}$ for $n \le 2q+1$, $D_{q+1}+z$, \& operator-convex caps; $k=2$ zero-gap vs.\ $k \ge 3$ sub-optimal $\tau^*$ gap
   & \texttt{LiteralAllQCH\_via\_MasterDNN}, \texttt{LiteralAllQCH\_via\_UnifTwinQ}, \texttt{RegularAllQCH\_via\_MaxTauStar} \\
 \end{longtable}
 }

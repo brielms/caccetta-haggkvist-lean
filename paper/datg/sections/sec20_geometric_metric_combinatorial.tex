@@ -1,0 +1,215 @@
+\section{Directed metric geometry, discrete convexity, stability, and the blindness law}\label{sec:p6-geometric}
+
+Complementary to the analytic and algebraic theories of
+Sections~\ref{sec:p6-analytic}--\ref{sec:p6-algebraic}, directed
+quasi-metrics, discrete convex functions, additive expansion, logical
+stability, and proof complexity expose exact geometric dualities and
+pinpoint precisely what information any local or spectral certificate
+fails to see.
+
+\subsection{Coarse metric geometry, CAT(0) tight spans, geometric measure theory, causal sets, and Outer Space}\label{subsec:p6-metric-gmt}
+
+The directed shortest-path distance $d_D$ is an asymmetric quasi-metric
+obeying the oriented triangle inequality and the girth repulsion
+$d_D(u,v) + d_D(v,u) \ge q + 1$ for $u \ne v$.
+
+\begin{theorem}[Cut cones, Gromov hyperbolicity, directed tight spans, GMT, causal sets, and Outer Space]\label{thm:p6-metric-gmt}
+Let $D = (V, A) \in \QFree(q)$ be a finite strongly connected digraph.
+\begin{enumerate}
+  \item \emph{(Directed cut distortion, hypermetric facets, and discounted cut metrics.)}
+    For the $R$-truncated quasi-metric $d_R = \min(d_D, R)$, the $L_1$
+    and $L_2$ directed cut distortions coincide at
+    $c_1(d_R) = c_2(d_R) = \max(1, \min(R, q))$. Nevertheless, an explicit
+    integer hypermetric facet separates the two norms on asymmetric
+    quotients: $c_2 = h - 1$ while $c_1 = h - 1 + \frac{1}{a(h+1)}$.
+    Directed tree embeddings suffer linear stretch $\Theta(q)$, whereas
+    quasi-ultrametric embeddings achieve logarithmic stretch
+    $\log_2 q + O(1)$. Both the discounted rooted cut-metric test and the
+    simultaneous reversal-flow criterion certify $v_q(D) \le 1$
+    (formalized in Module~67).
+  \item \emph{(Ordered Gromov defect and directed Isbell tight spans.)}
+    The ordered $4$-point Gromov hyperbolicity defect of tight interval
+    circulants equals $\delta_{\mathrm{dir}}(I(qd+1, d)) = \frac{1}{2}\mathbf{1}_{d > 1}$.
+    Sageev $\mathrm{CAT}(0)$ wall-space duality yields a non-pure
+    directed Isbell tight span of exact dimension
+    \begin{equation}\label{eq:p6-tight-span}
+      \dim T\bigl(I(qd+1, d)\bigr) \;=\; n - d + 1.
+    \end{equation}
+    Digraphs with $\delta_{\mathrm{dir}} < 1/2$ are rigidly constrained
+    to tree-cycle structures, and the two-crossing-graph transverse
+    path-system criterion implies $v_q(D) \le 1$.
+  \item \emph{(Finite Federer--Fleming currents and discrete Lorentzian causal sets.)}
+    Finite asymmetric integral currents obey exact mass, flat-norm, and
+    filling-volume duality; calibrated packing, boundary-free-cone flat
+    distance, and Plateau filling each certify $v_q(D) \le 1$ strictly
+    beyond exterior-link perimeter. Viewing local $q$-free segments as
+    discrete Lorentzian causal sets, the Benincasa--Dowker flat locus is
+    empty in every odd spacetime dimension, and quadratic length-$q$ path
+    overlap certifies $v_q(D) \le 1$ beyond link-cycle external charge.
+  \item \emph{(Stallings foldings, Outer Space, and train-track turn cycles.)}
+    Automorphisms of the directed rose induced by tight shifts are fully
+    irreducible in Culler--Vogtmann Outer Space if and only if
+    $\gcd(n, s) = 1$. Multiplicity-retaining Stallings foldings reduce
+    score duality to a Hall-deficiency cycle-mixture game, and a finite
+    train-track turn-cycle test forces at least $q$ strictly slack columns.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Discrete convex analysis, greedoids, directed coloring, additive combinatorics, and games}\label{subsec:p6-dca-comb}
+
+Submodular flows, greedoids, circular homomorphisms, Pl\"unnecke--Petridis
+growth, and combinatorial or algorithmic game equilibria provide
+combinatorial duals of $v_q(D) \le 1$ that survive exponential denominator
+blowup.
+
+\begin{theorem}[Discrete convex analysis, greedoids, directed coloring, additive combinatorics, and games]\label{thm:p6-dca-comb}
+Let $D = (V, A) \in \QFree(q)$ on $n$ vertices.
+\begin{enumerate}
+  \item \emph{(Murota $L^\natural/M^\natural$ duality and Frank submodular flows.)}
+    In Murota's discrete convex analysis \cite{Murota2003}, the score
+    potentials and return-ball capacities form mutual $L^\natural/M^\natural$
+    Fenchel conjugates. Terminal return-tower submodular flows are
+    box-totally-dual-integral (box-TDI), shortest-return profiles define
+    explicit $M$-convex valuated matroids, and the integral Head-Cover
+    Frank Submodular Flow criterion certifies $v_q(D) \le 1$ even on
+    instances whose optimal LP weights require exponential denominators
+    $B = (q+1)^h$.
+  \item \emph{(Directed greedoids, pooled short out-trees, and oriented-matroid refutation.)}
+    Directed greedoid deadline-$q$ packing exhibits a sharp threshold jump
+    $0 \to 1 \to d$. Pooled short out-trees certify $v_q(D) \le 1$
+    (formalized in Module~62), with exact integral threshold $t_{\Z} = qe + 1$
+    and fractional threshold $t_{\R}(C_m[C_m]) = \lceil 2(m+1)/3\rceil$,
+    but fail on the three-level composition $C_m[C_m[C_m], 1, \dots, 1]$.
+    Furthermore, the vertex-marked oriented-matroid formulation of
+    $q$-free density is explicitly disproved.
+  \item \emph{(Directed coloring and network coding.)}
+    If the fractional dichromatic number satisfies
+    $\vec{\chi}_f(D) \le q/(q-1)$, then $D$ satisfies literal $\CH(q)$.
+    Rooted acyclic-cover closure admits a three-way exact equivalence with
+    $I(qd+1, d)$ equality rigidity (formalized in Module~66), while the
+    strict circular dichromatic inequality $\vec{\chi}_c(D) < q/(q-1)$
+    holds if and only if there exists $e \ge 1$ and a homomorphism
+    $D \to I(qe+1, e)$. Multicast and multicommodity directed network
+    coding gains grow unboundedly as $v_q(D) \to 0$.
+  \item \emph{(Directed additive combinatorics.)}
+    Weighted Pl\"unnecke--Petridis propagation, approximate-symmetry
+    orbital averaging with explicit Frobenius loss, neighborhood
+    Balog--Szemer\'edi--Gowers extraction, and fractional overlap covers
+    each yield explicit weighted all-$q$ closures (formalized in
+    Module~67), while accumulated Fej\'er kernels obey the quartic
+    concentration lower bound $(u/p)^4 \ge \frac{1}{2}\lfloor q/4\rfloor$.
+  \item \emph{(Combinatorial and algorithmic game theory.)}
+    Every $D \in \QFree(q)$ ($q \ge 3$) admits strong fractional kernels,
+    with sharp extremal ratios $\sup q_k/n = \sup \tau_k = 1/k$, exact
+    Smith--Fraenkel nimber substitution, cop number $2$ on all
+    $I(qd+1, d)$, and an equivalence between two-independent-class
+    closure and the existence of $s$ disjoint kernels. In algorithmic
+    game theory, replicator dynamics obeys a Hamiltonian dichotomy,
+    Rochet cyclic monotonicity requires horizon $\lceil |V|/q\rceil$
+    blocks, directed service guarantees satisfy
+    $h_* = q/(q + r(q-1))$, and randomized swap quadratic regret
+    certifies $v_q \le 1$ strictly beyond FTRL rate mixtures.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Extremal stability, structural width, Littlestone dimension, proof complexity, and the unified blindness architecture}\label{subsec:p6-stability-blindness}
+
+A striking lesson of directed arithmetic tensor geometry is that most
+classical graph parameters---and every fixed-horizon local profile---are
+mathematically blind to the exact difference between $v_q(D) \le 1$ and
+$v_q(D) > 1$.
+
+\begin{theorem}[Extremal localization, width closures, Littlestone stability, and proof complexity]\label{thm:p6-stability-proof}
+Let $q \ge 2$.
+\begin{enumerate}
+  \item \emph{(Supersaturation, localization equivalence, and flag-algebra wall.)}
+    Arc insertion above tight density exhibits a linear-cycle
+    supersaturation breakpoint (whereas arc reversals allow zero-cycle
+    budgets across all counts), and connected Abelian groups obey Haar
+    trace supersaturation. Although $I(qd+1, d)$ is \emph{not} globally
+    stable, global all-$q$ Caccetta--H\"aggkvist is \emph{exactly
+    equivalent} to local Caccetta--H\"aggkvist in any positive cut-norm
+    or edit-distance neighborhood of $W_q$ or tight intervals. In
+    Razborov's flag-algebra calculus \cite{Razborov2013}, fixed-size
+    $k$-vertex semidefinite relaxations hit an exact horizon wall
+    $\Lambda_{q,k} = \Lambda_{\min(k,q), k}$, admitting rational $4$-point
+    SDP phantoms ($239/714$ and $415/1656$) invisible to finite-window
+    flags.
+  \item \emph{(Structural width, directed $1$-WL, and $\mathrm{MSO}_2$ definability.)}
+    The weighted bound $v_q(D) \le 1$ holds unconditionally across six
+    bounded-width classes: twin-width $\operatorname{tww}(D) \le 1$,
+    directed cut-rank $\le 1$, Kelly-width or DAG-width $\le 2$, directed
+    treewidth $\operatorname{dtw}(D) \le 1$, underlying treewidth $\le 2$,
+    subcubic $\Delta \le 3$, and modular width $\le q + 2$ (width-tree,
+    subcubic, low-semidegree, and reducible closures are formalized in
+    Module~65, alongside the induced-minimal margin
+    $v_q(D) - 1 \le (q-1)/n$). Moreover, the stable directed $1$-WL color
+    refinement partition determines $v_q(D)$ \emph{exactly}, and
+    $\mathrm{MSO}_2$-definability of the predicate ``$v_q(D) \le 1$'' on
+    $\QFree(q)$ is equivalent to universal weighted all-$q$ CH.
+  \item \emph{(Model-theoretic stability and Littlestone dimension.)}
+    In Shelah's stability hierarchy and Littlestone's online-learning
+    theory \cite{Littlestone1988,Shelah1990}, tight interval circulants
+    $I_d = I(qd+1, d)$ are \emph{distal} with logarithmic Littlestone
+    dimension and linear threshold dimension,
+    \begin{equation}\label{eq:p6-ldim}
+      \operatorname{Ldim}^+(I_d) \;=\; 1 + \lfloor \log_2 d \rfloor,
+      \qquad \operatorname{Thr}^+(I_d) \;=\; d,
+    \end{equation}
+    whereas the cyclic blowups $M_{q+1, d} = C_{q+1}[E_d]$ are
+    \emph{stable}, satisfying
+    $\operatorname{Ldim}^+(M_{q+1, d}) = \operatorname{Thr}^+(M_{q+1, d}) = 2$.
+    The Standard Optimal Algorithm (SOA) core test separates cleanly from
+    both the Birkhoff--Burg scaling test and the Boolean Fourier--Walsh
+    criterion in a $3 \times 3$ diagonal separation matrix.
+  \item \emph{(Proof complexity and query lower bounds.)}
+    Acyclic-moment Sherali--Adams refutations of $q$-free high-degree
+    instances require width $q + \Omega(q^{2/3})$, and random-order
+    Sum-of-Squares requires degree $\Omega(\sqrt{q})$. Optimal primal LP
+    weights can require exponential denominators $B_{\min} = (q+1)^h$ even
+    under strict slack. Distributed $\mathrm{LOCAL}$ algorithms require
+    exact radius $\Theta(q)$, and adjacency-query algorithms require
+    $\Omega(n^2)$ queries.
+\end{enumerate}
+\end{theorem}
+
+The structural obstructions across Parts~V and~VI unify into a single
+exact algebraic law explaining why spectrum, walk counts, and local
+subgraphs fail simultaneously.
+
+\begin{theorem}[The Unified Blindness Law and $3$-tier blindness hierarchy]\label{thm:p6-blindness}
+Let $D = (V, A) \in \QFree(q)$ with $M = I + qA$ invertible, and set
+$x = M^{-1}\one$ and $y = M^{-\top}\one$.
+\begin{enumerate}
+  \item \emph{(Exact two-term blindness decomposition.)}
+    Whenever $H = M^{-1}$ exists, the reciprocal score game value obeys
+    the exact nonnegative correction identity
+    \begin{equation}\label{eq:p6-blindness-decomp}
+      v_q(D)^{-1} \;=\; \one^\top M^{-1}\one \;+\; C(D),
+      \qquad C(D) \;=\; \min_{\substack{s \ge 0\\ x + Hs \ge 0}} y^\top s.
+    \end{equation}
+    In particular, $\one^\top M^{-1}\one$ is invariant under all
+    walk-count-preserving deformations, whereas the exact failure or
+    validity of $v_q(D) \le 1$ is controlled by the sign-cancellation
+    correction $C(D)$.
+  \item \emph{(Four calibrated blindness collisions and zero continuous-arc gap.)}
+    Four explicit structural deformations---arc reversal, integral shears
+    $U = I + t z^\top$, cell-placement relabelings, and single missing
+    arcs---produce pairs of digraphs sharing identical walk spectra,
+    traces, and local distributions while separating $v_q(D)$ strictly
+    across $1$ (the calibrated reciprocal diagonal equivalence is
+    formalized in Module~60). Moreover, relaxing binary arcs to continuous
+    weights $A \in [0,1]^{n \times n}$ subject only to the trace
+    constraints $\sum_{k=1}^q \tr(A^k) = 0$ has \emph{zero} integrality
+    gap relative to binary $q$-free digraphs.
+  \item \emph{(Three-tier blindness hierarchy.)}
+    Invariants of $D \in \QFree(q)$ stratify into three strict tiers:
+    \textup{(i)}~1-point and spectral trace invariants (blind to all four
+    collisions);
+    \textup{(ii)}~2-point pairwise distance and pair-count matrices (blind
+    to non-local cyclic phase gluing); and
+    \textup{(iii)}~$O(n^3)$ $3$-point cyclic path holonomy, the minimal
+    local tensor order capable of separating calibrated collisions and
+    capturing global $q$-free cycle obstructions.
+\end{enumerate}
+\end{theorem}

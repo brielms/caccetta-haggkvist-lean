@@ -1,0 +1,381 @@
+\section{The last integer step, global conic closure, inverse-positive rigidity, and surviving reductions}\label{sec:p7-last-step}
+
+While Section~\ref{sec:p7-linear-window} settles Conjecture~\ref{conj:ch}
+for $d$ up to linear and quadratic windows in $q$, the classical
+asymptotic barrier for \emph{arbitrary} degree $d$ is the additive
+constant $C$ in the inequality $n > (q - C)\delta^+(D)$ (equivalently
+$x(V) > q - C$ whenever $(I + qA)x \ge q\one$ on a $q$-free digraph).
+Shen's theorem \cite{Shen2002} and subsequent refinements left the unit
+step $C = 1$ unbroken. This section breaks the $C = 1$ barrier all the
+way down to $C \to 1/4$, constructs exact two-chart and coupled-strip
+variational structures, establishes unconditional global conic closure
+together with a sharp affine-plane refutation of forward-supported
+junctions, proves exact equivalence of unrestricted all-$q$ CH to
+equal-share rigidity, and records major advances across the remaining
+all-$q$ reductions.
+
+\subsection{Breaking the unit additive barrier down to $1/4$}\label{subsec:p7-quarter-step}
+
+Let $B_k(q)$ denote the sharpest universal bare lower-bound ratio on
+$k$-step reachability across arbitrary $q$-free digraphs. First-order
+asymptotic analysis reveals an exact jump between steps $q$ and $q + 1$:
+\begin{equation}\label{eq:p7-bare-limits}
+  \lim_{q \to \infty} q\bigl(B_q(q) - 1\bigr) \;=\; -1,
+  \qquad
+  \lim_{q \to \infty} q\bigl(B_{q+1}(q) - 1\bigr) \;=\; 0.
+\end{equation}
+Thus bare $q$-step counting stalls precisely at $C = 1$ (giving an
+initial bound $C = 1 + \frac{7}{2} q^{-1/4}$ for $q \ge 32^4$). To cross
+below $C = 1$, one must exploit the residual non-overlap between an
+optimized eligible first-set $g_b$ and a random-target directed
+contraction.
+
+\begin{theorem}[Breaking the last integer step down to $C \to 1/4$]\label{thm:p7-quarter-step}
+Let $0 < s \le \frac{1}{40}$ and let $q$ be an integer satisfying
+$q \ge 10^4\, s^{-6}$. For every finite $q$-free digraph
+$D = (V, A) \in \QFree(q)$ and every nonnegative weight vector
+$x \in \R_{\ge 0}^V$ satisfying $(I + qA)x \ge q\one$ (equivalently,
+$v_q(D) \le q / x(V)$), one has
+\begin{equation}\label{eq:p7-quarter-bound}
+  x(V) \;>\; q - \frac{1}{4} - 16 s.
+\end{equation}
+In particular, taking uniform weights yields the unconditional all-degree
+Caccetta--H\"aggkvist bound
+\begin{equation}\label{eq:p7-quarter-order}
+  n \;>\; \left(q - \frac{1}{4} - 16 s\right)\delta^+(D).
+\end{equation}
+Specifically,~\eqref{eq:p7-quarter-bound}--\eqref{eq:p7-quarter-order}
+strictly breach the unit barrier $C = 1$ starting at
+$q = 4.096 \times 10^{13}$ ($s = 1/40$, giving $C = 13/20 < 1$) and cross
+$C \le 1/2$ at $q = 6.872 \times 10^{14}$ ($s = 1/64$).
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Normalize $x(V) = U \le q$. Starting from a uniformly random root and
+selecting an eligible first-set $g_b$ maximizing the conditional
+one-step forward expansion while avoiding premature return into the
+backward cone, apply a random-target directed contraction that pairs
+forward shells against the residual mass outside the union of $q - 1$
+steps. The discrepancy between the greedy $q$-step upper envelope and the
+backward exclusion strip concentrates at a single critical jump fraction
+whose quadratic area defect is at most $1/4 + O(s)$ once
+$q \ge 10^4 s^{-6}$, contradicting $U \le q - \frac{1}{4} - 16 s$.
+\end{proof}
+
+\subsection{Two-chart circular ordering, cut-norm obstruction, folding line packing, and coupled strips}\label{subsec:p7-twochart-strips}
+
+Attempting to push $C$ from $1/4$ to $0$ via continuum regularity
+immediately exposes both a quantitative two-chart structure and a sharp
+structural obstruction at equality.
+
+\begin{theorem}[Two-chart ordering, $\Omega(1/q)$ cut-norm obstruction, folding packing, and coupled strips]\label{thm:p7-twochart-strips}
+Let $q \ge 3$ and $D \in \QFree(q)$.
+\begin{enumerate}
+  \item \emph{(Quantitative two-chart circular ordering.)}
+    Whenever $x \in \R_{\ge 0}^V$ satisfies $(I + qA)x \ge q\one$ with
+    total mass $U = x(V) \le q + 1$, the vertex set admits a quantitative
+    two-chart circular ordering concentrating all but an $O(s)$ fraction
+    of arc mass inside the forward band
+    $\bigl[0,\, (2 + 2s)/(q - 1)\bigr] \subset \R/\Z$.
+  \item \emph{(Sharp $\Omega(1/q)$ cut-norm obstruction at equality.)}
+    The nested digraphon $C_{q+1}[W_q]$ attains exact tight density
+    $1/q$ yet stays at distance $\Omega(1/q)$ from the canonical
+    single-chart forward-band digraphon $W_q$ in \emph{both} $L^1$ area
+    and Frieze--Kannan cut norm under every measure-preserving
+    relabeling. Consequently, no purely single-chart stability theorem
+    with $o(1/q)$ radius can close the final $1/4$ step.
+  \item \emph{(One-intermediate folding ordered-line packing.)}
+    On ordered line packings with one intermediate folding layer, the
+    packing count $R$ satisfies
+    \begin{equation}\label{eq:p7-folding}
+      R + 1 + \left\lfloor \frac{d}{4 - \alpha_{q-2}} \right\rfloor
+      \;\ge\; \frac{d}{\alpha_{q-1}},
+      \qquad
+      L_q \;\le\; \left(\alpha_{q-1}^{-1} - (4 - \alpha_{q-2})^{-1}\right)^{-1},
+    \end{equation}
+    with a sharp $d/4$ folding loss attained on an explicit merging-jump
+    translated grid.
+  \item \emph{(Exact two-strip variational equivalence and pointwise coupled strips.)}
+    The global all-$q$ Caccetta--H\"aggkvist conjecture is equivalent to
+    vanishing of the two-strip variational functional $\mathcal{E}_q(b) = 0$.
+    Moreover, on every finite $q$-free digraph, the coupled pointwise
+    strip inequality
+    \begin{equation}\label{eq:p7-coupled-strip}
+      (q - 1)\delta + v(x) + g(x)
+      \;\le\; z(x) - j^-(x) + \sum_{i=1}^{q-2} C_i(x)
+    \end{equation}
+    passes the arbitrary-child slot substitution test as an exact
+    pointwise identity prior to taking any asymptotic limit.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Unconditional global conic closure and the affine-plane forward-support barrier}\label{subsec:p7-conic-dnn}
+
+Recall from Part~III the blowup-invariant doubly-nonnegative conic
+program $(\mathrm{MASTER}\text{-}\mathrm{DNN})$ over
+$\mathcal{S}_+^V \cap \R_{\ge 0}^{V \times V}$, whose optimal ratio is
+denoted $c_D(H)$, together with its pure-linear relaxation $c_P(H)$ and
+its forward-supported conic restriction $c_F(H)$ (requiring the primal
+routing matrix $Q$ to be supported on forward reachability sets).
+Resolving the relationship among $c_D$, $c_P$, and $c_F$ yields both an
+unconditional global closure on all shortcut-free digraphs and an exact
+refutation of forward-supported junctions at diameter $\ge 4$.
+
+\begin{theorem}[Global conic closure on shortcut-free digraphs and affine-plane refutation of $c_F$]\label{thm:p7-conic-dnn}
+Let $q \ge 2$.
+\begin{enumerate}
+  \item \emph{(Unconditional global $(\mathrm{MASTER}\text{-}\mathrm{DNN})$ closure on all sinkless shortcut-free digraphs.)}
+    Let $H \in \QFree(q)$ be \emph{any} finite sinkless digraph
+    ($\delta^+(H) \ge 1$, possibly containing sources and with no
+    junction or cycle-cover hypothesis) that is shortcut-free through
+    step $s + 1$. Then $c_D(H) \ge 1$ unconditionally, proved via an
+    explicit difference-square Gram matrix $K_u \in \mathcal{S}_+^V$
+    built from dual fractional packing and cover weights. Under bounded
+    local comparability coloring number $l$, the conic value gains a
+    first-order margin
+    \begin{equation}\label{eq:p7-comp-gain}
+      c_D(H) \;\ge\; 1 - \frac{1 + 1/(4l)}{q} + O(q^{-2}).
+    \end{equation}
+  \item \emph{(Strict prime non-cycle-cover separation $c_P < 1 < c_F \le c_D$.)}
+    For every $q \ge 3$, an initial-mass rerouting construction produces
+    strongly connected, prime, period-$1$, non-cycle-cover digraphs
+    $H \in \QFree(q)$ satisfying the strict chain
+    \begin{equation}\label{eq:p7-cp-cf-cd}
+      c_P(H) \;=\; L_q \;<\; 1 \;<\; 1 + \frac{\gamma}{4 n^3 q}
+      \;\le\; c_F(H) \;\le\; c_D(H).
+    \end{equation}
+  \item \emph{(Affine-plane refutation of forward-supported diameter-$\ge 4$ junctions.)}
+    For every $q \ge 5$ and every diameter $d \ge 4$, a construction over
+    the affine plane $\F_k^2$ paired with an exact rational
+    doubly-nonnegative Gram separator proves
+    \begin{equation}\label{eq:p7-affine-refute}
+      c_F(H) \;<\; 1 \;\le\; c_P(H) \;\le\; c_D(H),
+    \end{equation}
+    and establishes the sharp asymptotic defect
+    \begin{equation}\label{eq:p7-cf-limit}
+      \lim_{q \to \infty} q\Bigl(\inf_{H \in \QFree(q)} c_F(H) - 1\Bigr) \;=\; -1.
+    \end{equation}
+    Thus forward-supported routing fails universally at diameter
+    $\ge 4$, while full unrestricted $(\mathrm{MASTER}\text{-}\mathrm{DNN})$
+    ($c_D \ge 1$) remains completely intact.
+  \item \emph{(Universal arbitrarily-high-connectivity prime reduction.)}
+    For every $q \ge 2$ and every connectivity integer $h \ge 1$, all
+    three infima $\inf c_D$, $\inf c_P$, and $\inf c_F$ over $\QFree(q)$
+    are preserved verbatim when restricted to strongly connected prime
+    digraphs of vertex connectivity at least $h$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Inverse-positive rigidity, equal-share equivalence, and zero-diagonal congruences}\label{subsec:p7-inverse-pos}
+
+By Theorem~\ref{thm:det-sign}, every vertex-minimal strict failure of
+$v_q(D) \le 1$ has an entrywise nonnegative inverse $T = N^{-1} \ge 0$
+for the shifted score matrix $N = M - \lambda J$ (or the zero-diagonal
+matrix $A$ itself). Analyzing the exact structure of inverse-positive
+$q$-free matrices reduces unrestricted all-$q$ Caccetta--H\"aggkvist to
+a sharply constrained equal-share rigidity problem and yields global
+arithmetic and spectral obstructions valid for \emph{unbounded} support
+size $|S|$.
+
+\begin{theorem}[Equal-share rigidity equivalence and global inverse-positive obstructions]\label{thm:p7-inverse-pos}
+Fix an integer $q \ge 3$.
+\begin{enumerate}
+  \item \emph{(Inverse-positive characterization and equal-share equivalence.)}
+    A finite $q$-free digraph $D$ satisfies $v_q(D) > 1$ if and only if
+    some induced support admits an entrywise nonnegative inverse
+    $T = N^{-1} \ge 0$ with column sum $< 1$, which over all blowups is
+    equivalent to $q\delta^+ \ge n$. Moreover, \emph{unrestricted all-$q$
+    Conjecture~\ref{conj:ch} is exact-equivalent} to the nonexistence of
+    an unsaturated, prime, strongly connected, constant-indegree,
+    nonconstant-outdegree $q$-free digraph exhibiting equal-share
+    rigidity. Every such candidate arises from a finite prime-quotient
+    plus decoration generator, forces at least two distinct prime
+    sources, obeys the weight-spread inequality
+    $p_{\max} \ge (q + 1) p_{\min}$, and is attacked directly by a
+    no-oracle KKT cone-projection allocation ascent.
+  \item \emph{(Global unbounded-$|S|$ inverse-positive obstructions.)}
+    On any vertex-minimal inverse-positive support $S$ with $H = M_S^{-1}$
+    and $N = I + qA_S - \lambda J$:
+    \begin{itemize}
+      \item every row and column of $H$ has support size at least $q + 2$,
+        at least $\lfloor (q + 1)/2 \rfloor$ negative entries occur in
+        the off-diagonal sign pattern, and $2^{|S| - q - 1} \ge q$;
+      \item there is a common spectral interval $[0, \alpha]$ such that
+        $A_S$ has no real eigenvalue in $[-1/q,\, -(1 - \alpha)/q]$;
+      \item every prime divisor $p \mid \det N$ forces modular support
+        constraints, and a second-order zero-diagonal lift valid for
+        arbitrary skew nullity forces the prime-power divisibility
+        \begin{equation}\label{eq:p7-prime-power}
+          p^{a(q - 2)} \;\mid\; u_i,\; v_i'
+        \end{equation}
+        on the integral primal and lifted dual coordinates.
+    \end{itemize}
+  \item \emph{(Zero-diagonal $|S| = 4$ reduction and $2$-equitable $d \ge 6$ floor.)}
+    For the zero-diagonal inverse-positive test $Ax = A^\top y = \one$ on
+    a minimal support $S$:
+    \begin{itemize}
+      \item the case $|S| = 4$ reduces identically to three balanced
+        $(1, 1, -1, -1)$ sign patterns;
+      \item for $q \ge 4$, the equal-minima count obeys $E \ge 3q$, at
+        least $n - 1$ vertex deletions are discrepant (all $n$ deletions
+        when $q$ is even), and $3$ arbitrary weight levels are excluded
+        at order $2q + 1$;
+      \item all four discrepant $2$-equitable matrices at degree $d = 5$
+        are eliminated unconditionally, pushing the minimum degree of any
+        discrepant $2$-equitable counterexample to $d \ge 6$.
+    \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Complementary all-$q$ reductions: strict subset growth, Fredholm resolvents, parabolic endpoints, and intermediate-connectivity packing}\label{subsec:p7-other-gates}
+
+Substantial progress has simultaneously closed major regions---and
+sharply mapped refutation boundaries---across the four complementary
+all-$q$ reductions of Parts~II--III: strict subset growth
+$\mathrm{SSG}(k)$, the Fredholm binomial inequality, the complementary-ball
+game $\overline{G}_q$, and regular backward-walk packing
+$\max_v \tau^*(\mathcal{H}_k^-(v))$.
+
+\begin{theorem}[Strict subset growth floors, multi-shell rigidity, and line-multigraph closure]\label{thm:p7-ssg}
+Let $k \ge 2$ and let $D = (V, A) \in \QFree(k)$ have minimum out-degree
+$d = \delta^+(D)$.
+\begin{enumerate}
+  \item \emph{(Fixed-degree ball-growth slope and reset-slope diagnosis.)}
+    For every fixed $d \ge 2$, the exact asymptotic ball-growth slope
+    satisfies $c(d) = d$. Under strict subset growth
+    $\mathrm{SSG}(k)$ ($k|N(S)| > (k-1)|S| + |C_k(S)|$ for all
+    $\emptyset \ne S \subsetneq V$), substituting the $d$-copy reset
+    host $D_{k-1}(v)$ of order $|H_{k-1}(v)| + d \ge (k-1)d + 2$ against
+    singleton $\mathrm{SSG}(k)$ ($|C_k(v)| \le k(d - 1)$) yields
+    $2d \ge k + 4$ independently of how far the half-ball window extends
+    above $(k+4)/2$; meanwhile, transitive-tournament blowups
+    $D \otimes T_u$ absorb internal deficit arcs without creating short
+    cycles, showing that ruling out $\mathrm{SSG}(k)$ above slope $1/2$
+    is genuinely global.
+  \item \emph{(Exact multi-shell telescoping, sharpened linear floor, and five-fold frontier rigidity.)}
+    Setting $\alpha_j(v) = |O(v) \setminus C_j(v)|$ and
+    $z_j(v) = |C_{j+1}(v)| - |H_j(v)| \ge 1$, every $d$-out-degree
+    vertex $v$ obeys
+    \begin{equation}\label{eq:p7-ssg-shell}
+      |C_k(v)| \;=\; \sum_{j=1}^{k-1}\bigl(\alpha_j(v) + z_j(v)\bigr),
+      \qquad
+      |C_k(v)| \;\le\; kd - k + \min_{\emptyset \ne B \subseteq O(v)}
+      \Bigl(k\,|N(B) \setminus O(v)| - (k-1)|B|\Bigr).
+    \end{equation}
+    Every $D \in \QFree(k)$ satisfying $\mathrm{SSG}(k)$ obeys the
+    sharpened linear out-degree floor
+    \begin{equation}\label{eq:p7-ssg-floor}
+      \delta^+(D) \;\ge\; \max\!\left\{4 + \mathbf{1}_{k=2},\;
+      \min(k + 1, 6) + \mathbf{1}_{k=8},\;
+      \left\lceil \frac{k + 4}{2} \right\rceil\right\},
+    \end{equation}
+    jumping to $\delta^+ \ge 5$ at $k = 2$ and $\delta^+ \ge 7$ at
+    $k = 8$. At the even critical frontier $k = 2d - 4 \ge 10$, every
+    minimum-out-degree vertex $v$ is locked to five simultaneous
+    conditions: $|C_k(v)| = k(d-1)$, $|H_{k-1}(v)| = (k-2)d + 2$,
+    $z_{k-1}(v) = 2$, $|L_{k-1}(v)| \le d - 2$, and
+    $\alpha_k(v) \in \{d-1, d\}$.
+  \item \emph{(Universal line-multigraph weighted $\OAI(k)$ and $\neg\mathrm{SSG}(k)$.)}
+    Both forward and reverse weighted $\OAI(k)$ hold for \emph{every}
+    simplex weight law on the line digraph $L(F)$ of \emph{every}
+    $k$-free directed multigraph $F$ (arbitrary irregular degrees,
+    sources, sinks, and parallel arcs), closing $\neg\mathrm{SSG}(k)$
+    across all positive-internal-indegree multi-cell hosts with
+    target-surjective non-module cross-joins over $L(F)$ or
+    $L^{\mathrm{rev}}(F)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Fredholm binomial closures, orthonormal Schur quartic bound, and adaptive resolvents]\label{thm:p7-fredholm}
+Let $q \ge 3$.
+\begin{enumerate}
+  \item \emph{(Prime Hamiltonian indegree-$1$ equivalence and heterogeneous cycle substitution.)}
+    The universal Fredholm binomial inequality at cutoff $q$ is
+    three-way equivalent to its restriction to prime, strongly connected,
+    Hamiltonian $d$-out-regular $q$-free digraphs containing a vertex of
+    in-degree $1$, and is closed under arbitrary-depth heterogeneous
+    cycle substitution.
+  \item \emph{(Universal Goodman cubic and orthonormal Schur quartic closure for all $q \ge 3$, $a \ge 21/50$.)}
+    Every soft kernel $(C, x)$ of row sum $a$ (including zero-diagonal
+    kernels) obeys the Goodman cubic lower bound
+    $T_3(C, x) \ge \frac{1}{2} a(5a - 2)$ and the universal orthonormal
+    Schur quartic trace bound
+    \begin{equation}\label{eq:p7-schur-quartic}
+      T_4(C, x) \;\ge\; a^2\bigl(8a - 7a^2 - 2\bigr).
+    \end{equation}
+    Combining $2T_3 \ge (3a - 1)^2$ with~\eqref{eq:p7-schur-quartic} via
+    exact rational Bernstein certificates on $q \in \{3, 4, 5, 6, 7\}$
+    and lifting through the five-cutoff equivalence closes the Fredholm
+    binomial inequality unconditionally for \emph{all} $q \ge 3$ and
+    \emph{all} soft kernels with $a \ge 21/50 = 0.42$ (and from
+    Goodman $T_3$ plus Schur $T_4$ alone on $a \ge 11/25 = 0.44$ for
+    all $q \ge 4$).
+  \item \emph{(Exact closed-form trace on prime Hamiltonian $d^-(0) = 1$ hosts and adaptive resolvent cutoff.)}
+    For every $q \ge 3$ and $d \ge 3$, the explicit family
+    $\mathcal{H}_{qd - 1, d}$ of prime, strong, non-normal,
+    zero-diagonal Hamiltonian $d$-out-regular digraphs with $d^-(0) = 1$
+    is $(q - 1)$-free and satisfies the exact trace identity
+    \begin{equation}\label{eq:p7-ham-trace}
+      \tr\bigl(A(\mathcal{H}_{qd - 1, d})^q\bigr)
+      \;=\; q\!\left(\binom{q + 1}{2} d - \binom{q + 1}{2} - 1\right),
+    \end{equation}
+    closing the Fredholm binomial bound with factor
+    $> \frac{1}{2}(q + 1)(q - 1)! \ge 2$ and extending monotonically to
+    all oriented super-backbone Hamiltonian hosts of order
+    $n \le qd - 1$. Furthermore, positive-resolvent Taylor truncation
+    sharpens from degree $2q - 1$ to the adaptive cutoff
+    $D_*(a) = \lceil 2/a \rceil - 1 \le 2q - 1$, yielding zero-subdivision
+    single-interval Bernstein certificates on $[0, 1/a]$ across
+    $\mathcal{H}_{qd - 1, d}$ alongside the in-degree-$1$ first-return
+    renewal vanishing $f_{0,1} = \dots = f_{0,q} = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Parabolic lower-endpoint refutation and intermediate-connectivity packing dichotomy]\label{thm:p7-pe-packing}
+Let $q \ge 2$ and $k \ge 2$.
+\begin{enumerate}
+  \item \emph{(Single-exceptional-vertex reduction and parabolic lower-endpoint refutation for $q \ge 5$.)}
+    The complementary-ball game $\overline{G}_q$ reduces to supports with
+    a single exceptional vertex. On the parabolic energy pencil
+    $\PE^{(q, r)}(\phi)$ of Theorem~\ref{thm:intro-pencil}, the lower
+    critical endpoint $\phi_{\min}(q)^2 / 4 = 1 - 4/q$ is \emph{refuted}
+    for every $q \ge 5$ (extending the earlier $q \ge 7$ center
+    refutation), whereas the target strict-primal game $\overline{G}_q$
+    at $\phi(\overline{G}_q) = 2(q - 2)/q$ retains its positive margin
+    $16/q^2$ and remains open.
+  \item \emph{(Arbitrary intermediate connectivity $1 \le \kappa \le d - 2$ non-VT doubly regular rings and Gibbs--Perron.)}
+    Ear-arc linkage packing closes connectivity-$1$ non-vertex-transitive
+    doubly $d$-regular families ($d \ge 5, k \ge 2$). More generally, for
+    every $k \ge 2$, $d \ge 5$, and every intermediate integer
+    $1 \le m \le d - 2$, twisted $m$-bridge rings $\mathcal{R}_{k, d, m}$
+    yield non-vertex-transitive doubly $d$-regular $k$-free digraphs of
+    exact strong vertex connectivity $\kappa(\mathcal{R}_{k, d, m}) = m$
+    satisfying $\nu(\mathcal{H}_k^-(v)) = \tau^*(\mathcal{H}_k^-(v)) = d$
+    at every root $v$. The same all-root packing extends via
+    window-bundled permutation transport across bijection-free incomplete
+    interfaces with dense multi-chord interiors. In parallel,
+    periodic-block Gibbs--Perron majorization holds for arbitrary jump
+    width $h$, and twin-completed line digraphs satisfy weighted closure
+    with exact weighted--unweighted equivalence.
+  \item \emph{(Complete integrality-gap dichotomy for $\mathcal{H}_k^-(v)$.)}
+    At $k = 2$, \emph{every} oriented digraph $D$ and every root $v$
+    satisfy the universal zero-gap equivalence
+    \begin{equation}\label{eq:p7-k2-zerogap}
+      \tau^*(\mathcal{H}_2^-(v)) = d^-(v)
+      \;\iff\;
+      \nu(\mathcal{H}_2^-(v)) = d^-(v),
+    \end{equation}
+    with $\tau^*(\mathcal{H}_2^-(v)) \le d^-(v) - 1/2$ whenever
+    $\nu < d^-(v)$. By contrast, for every $k \ge 3$, explicit doubly
+    $d$-regular $k$-free splice rings of degree $d = k(k + 3)$ contain
+    hub roots $u$ with exact primal--dual certified fractional separation
+    \begin{equation}\label{eq:p7-kge3-gap}
+      \nu(\mathcal{H}_k^-(u)) \;=\; d - 1
+      \;<\; \tau^*(\mathcal{H}_k^-(u)) \;=\; d - \frac{1}{2}
+      \;<\; d,
+    \end{equation}
+    while spoke roots $v$ attain $\nu(\mathcal{H}_k^-(v)) = \tau^*(\mathcal{H}_k^-(v)) = d$.
+    Whether a full-value gap $\nu < \tau^* = d$ can occur at $k \ge 3$
+    remains open.
+\end{enumerate}
+\end{theorem}
