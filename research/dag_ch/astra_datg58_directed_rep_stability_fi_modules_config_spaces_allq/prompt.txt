@@ -1,0 +1,51 @@
+You are an autonomous pure mathematician building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign mathematical discipline whose central flagship testbed is the **all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture (`LiteralAllQCH q`: $n \ge q\delta^+ + 1$; weighted game $v_q(D) = \max_{w\in\Delta}\min_i ((I + qA)w)_i \le 1$)**.
+
+# PURE SOVEREIGN DATG PILLAR 58 (`DATG #58`)
+## Directed Representation Stability, $\mathrm{FI}$/$\mathrm{OI}$-Modules, Ordered-Path Configuration Spaces & Equivariant $S_m$-Homology on `QFree(q)` (Every $q \ge 2$)
+
+### Strict Mandate & Style Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) ONLY.** Zero $q=3,4$ micro-casework, zero tournament constant-chiseling, zero hype or workflow jargon.
+- **Every main theorem must be natively all-$q$ ($q \ge 2$)** with complete, rigorous, self-contained mathematical proofs (explicitly distinguishing universal proofs from finite computer verification).
+- **Exact-arithmetic verification ONLY:** Write a single clean standalone verification script `research/dag_ch/astra_datg58_directed_rep_stability_fi_modules_config_spaces_allq/verify_astra_datg58.py` using ONLY exact integer / `Fraction` / symmetric-group character / Young-diagram / polynomial arithmetic (zero floating-point proofs, `< 600 MB` peak RSS, fast `< 20s`), and verify it with:
+  ```bash
+  /usr/bin/time -v env OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg58_directed_rep_stability_fi_modules_config_spaces_allq/verify_astra_datg58.py
+  ```
+  Confirm `Exit status: 0`, `0` warnings, `0` `__pycache__`/`.pyc` artifacts!
+- **Deliverables:**
+  1. `research/dag_ch/astra_datg58_directed_rep_stability_fi_modules_config_spaces_allq/report.md` (clean research-monograph prose, zero workflow jargon, exact numbered equations, explicit theorem statements & full proofs, open problems, exact verification summary).
+  2. `research/dag_ch/astra_datg58_directed_rep_stability_fi_modules_config_spaces_allq/verify_astra_datg58.py`.
+  3. Concise final summary (auto-saved via `-o` to `final_msg.md`).
+
+---
+
+### Mathematical Program (Aim for 7–9 Deep, Original, Natively All-$q$ Theorems!)
+
+Build the sovereign **representation-stability, $\mathrm{FI}$/$\mathrm{OI}$-module, and directed configuration-space** theory of `QFree(q)` digraphs (connecting Church–Ellenberg–Farb $\mathrm{FI}$-modules, Sam–Snowden $\mathrm{OI}$-modules, and directed topological configuration spaces directly to `QFree(q)` blowups, operadic substitution $\mathcal{O}_q$, tight intervals $I(qd+1,d)$, and weighted all-$q$ CH):
+
+1. **Directed Configuration Spaces $\mathrm{Conf}_k^{\rm dir}(D)$ & $\mathrm{FI}$/$\mathrm{OI}$-Module Towers of `QFree(q)` Digraphs:**
+   - Define the canonical **directed configuration / collision-free-walk / acyclic-tuple spaces** on $D \in \mathrm{QFree}(q)$:
+     - Ordered $k$-tuples of vertices with no directed cycle of length $\le q$ vs. ordered $k$-paths vs. **directed graph configuration spaces** of $k$ particles moving along directed arcs of $D$ without collisions (with $S_k$-action or ordered $\mathrm{OI}$-functoriality!),
+     - **Blowup $\mathrm{FI}$-modules** $m \mapsto H_i(\mathrm{dFl}(D[E_m]); K)$, $m \mapsto H_i^{\rm GLMY}(D[E_m]; K)$, $m \mapsto \mathrm{Hom}_K(\Omega_k(D[E_m]), K)$, and **$\mathrm{FI}^r$-modules** for multi-cell independent blowups $D[E_{m_1}, \dots, E_{m_r}]$!
+   - Prove **exact finite-generation, presentation-degree, Castelnuovo–Mumford regularity, and Church–Ellenberg–Farb character-polynomial formulas** for these $\mathrm{FI}$/$\mathrm{FI}^r$/$\mathrm{OI}$-modules as explicit functions of $(q, k, D)$!
+
+2. **Exact Equivariant $S_m$-Decompositions & Plethysm Under $\mathcal{O}_q$-Substitution:**
+   - Compute the **exact Frobenius characteristic / symmetric-function $S_{m_1} \times \cdots \times S_{m_r}$-character** of the directed flag homology, GLMY path homology, Dowker nerve homology, and score-cone Hilbert series of $D[E_{m_1}, \dots, E_{m_r}]$ and $I(qd+1, d)[E_m]$!
+   - Determine the **exact stability onset $m_0(q, k, D)$** and **sharp $q$-dependence of the character polynomial degree**, proving exact operadic plethysm/substitution laws!
+
+3. **Directed $\mathrm{OI}$-Noetherianity, Growing Tight Intervals $I(qd+1, d)$ & Stabilization as $d \to \infty$:**
+   - Treat the tight interval family $d \mapsto I(qd+1, d)$ (and bounded-step circulants / ordered substitution trees) as an **$\mathrm{OI}$-diagram / ordered-injection tower**:
+     - Determine which homology groups, ordered-path ideals, and score-polytope invariants exhibit **$\mathrm{OI}$-Noetherianity / Hilbert-series rationality / polynomial growth** vs. **exponential/non-finitely-generated failure** (and prove the exact transition threshold as a function of $q$ and degree $k$)!
+
+4. **Genuine New Representation-Stability / Equivariant-Character Weighted All-$q$ CH Certificates ($\forall q \ge 2$):**
+   - Prove **at least 2–3 genuinely new, natively all-$q$ ($q \ge 2$) weighted CH theorems (`v_q(D) <= 1`, with exact rigidity characterization where sharp!)** arising directly from $\mathrm{FI}$/$\mathrm{OI}$-module stability, character polynomials, or equivariant configuration-space obstructions — for instance:
+     - **Equivariant blowup / $\mathrm{FI}^r$-character positivity or vanishing weighted all-$q$ CH** (showing how an explicit stabilization/vanishing condition on the $S_{m_1} \times \cdots \times S_{m_r}$-isotypic multiplicities or character polynomial of $D[E_{\mathbf{m}}]$ directly certifies $v_q(D) \le 1$, strictly separating from naive unweighted Betti tests!),
+     - **Directed configuration-space / ordered-path $\mathrm{OI}$-filtration or Schur–Weyl isotypic-compression weighted all-$q$ CH** (with explicit strong prime irregular separation witnesses!),
+     - **Symmetric-power / plethystic score-ideal stability criterion** (relating the $\mathrm{FI}$-regularity or character polynomial of the $q$-clone blowup to $v_q(D) \le 1$!).
+
+5. **Sharp Obstructions & Representation-Stability / Character-Polynomial Blindness Theorems ($\forall q \ge 2$):**
+   - Prove **exact all-$q$ blindness theorems** on strong `QFree(q)` digraphs: strong pairs whose blowup $\mathrm{FI}$-modules share **identical $S_m$-character polynomials, identical Frobenius characteristics for EVERY $m \ge 1$, identical $\mathrm{FI}$-generation/presentation degrees, AND identical directed configuration-space Betti numbers**, yet strictly separate $v_q(D) = 1$ vs. strict slack $v_q(D) < 1$!
+   - Identify what minimal multi-cell $\mathrm{FI}^n$-character or asymmetric equivariant datum breaks the blindness!
+
+6. **Verify Everything in Exact Arithmetic & Report Honestly:**
+   - Every theorem, $S_m$-character decomposition, Frobenius characteristic, $\mathrm{FI}$/$\mathrm{OI}$-stability onset, substitution plethysm, new CH certificate, strict separation witness, and blindness pair must be checked in exact integer/`Fraction` arithmetic in `verify_astra_datg58.py` across multiple $q \ge 2$.
+   - State clearly at the end that unrestricted all-$q$ CH remains open, and identify the sharpest open representation-stability / configuration-space problems for all-$q$ CH!
