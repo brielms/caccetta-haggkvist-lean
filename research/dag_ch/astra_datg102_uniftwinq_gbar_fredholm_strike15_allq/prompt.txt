@@ -1,0 +1,38 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# ALL-$q$ CLOSURE STRIKE #15 (`DATG #102`) — DIRECT ATTACK ON `UnifTwinQ` (`Gate 3`), `GBar` (`Gate 5`, $\overline{G}_q$), & `FredholmBinomial` (`Gate 7`) ($\forall q \ge 2$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Read `LeanCH/DATG/Capstone.lean` (`§6B` Gates `(3)`, `(5)`, `(7)`) AND the corresponding library modules declaring `UnifTwinQ`, `GBar`, and `FredholmBinomial` first so every definition matches our Lean 4.35 kernel 100% verbatim!
+- Every theorem, identity, separation, and obstruction (or disproof!) must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, exact rational certificate, and counterexample search MUST be verified by a standalone pure-exact Python script `verify_astra_datg102.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg102_uniftwinq_gbar_fredholm_strike15_allq/verify_astra_datg102.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Core Direct All-$q$ Closure Mission (Attack `Capstone.lean` Frontier-I Gates `(3)`, `(5)`, `(7)` Head-On!)
+
+1. **DIRECT ALL-$q$ ATTACK ON `Gate (3)` `UnifTwinQ`:**
+   - Inspect the exact Lean 4.35 definition of `UnifTwinQ` in `LeanCH/DATG/Capstone.lean` (and its source module)!
+   - Push `UnifTwinQ` natively for ALL $q \ge 2$: either **prove `UnifTwinQ` on broad new all-$q$ classes** (and establish exact sharp structural obstructions on any minimal `UnifTwinQ` counterexample), **OR** if `UnifTwinQ` admits an exact zero-float rational counterexample for some $q \ge 3$ (while preserving `LiteralAllQCH q`), exhibit it cleanly so `Capstone.lean` stays 100% lethal and un-stale!
+
+2. **DIRECT ALL-$q$ ATTACK ON `Gate (5)` `GBar` ($\overline{G}_q$, Complementary Split Game) & SHARP-WINDOW `PE(q)`:**
+   - Recall: `D43` killed ALL forward-heavy split games $G_{a,b}$ ($a > b$) and `D44` killed $E_\lambda^{(m)}$ above $\lambda_{\max}(m)$, leaving **$\overline{G}_q$ (`Gate 5`, `434,552` Colab LPs `0` viols!)** and backward split games $G_{b,a}$ ($b \le a$) as the unique surviving all-$q$ split games!
+   - Also recall `D52`/`V45` pinned down the sharp window $|\phi| \in [2\sqrt{1 - 4/q}, 2]$ and `D87` refuted unrestricted complementary-pencil $E(0) \le 0$ for $q \ge 7$ on weighted paths while leaving **positive-score `Gate 5` (`GBar`) 100% intact**!
+   - **Your mission:** Attack **`GBar` (`Gate 5`) directly for ALL $q \ge 2$** — prove new unconditional all-$q$ closures of `GBar` (e.g., via Sion push-down, backward-ball / distance-layer energy, equitable/substitutional/cyclic-block/bipartite/low-width/high-girth lifts, or exact unweighted single-vertex reductions analogous to `V23`), **OR** decisively stress-test `GBar` on adversarial multi-scale/irregular/sawtooth `QFree(q)` families for large $q$ ($q = 5, 6, 7, 8, \dots$) in exact rational arithmetic to see if `GBar` survives EVERY killer or breaks cleanly!
+
+3. **DIRECT ALL-$q$ ATTACK ON `Gate (7)` `FredholmBinomial` (Binary Resolvent / Order-3 `L09-AllQ`):**
+   - Inspect the exact Lean 4.35 definition of `FredholmBinomial` in `LeanCH/DATG/Capstone.lean`!
+   - Remember `D51`/`V44` proved order-3 (`2 tr(M_R^3) >= B_q'''(R, a)`) is the unique maximal derivative order (`0` violations across `q = 3..5`) and `D13`/`D16` killed fractional/half-diagonal relaxations while leaving **binary `QFree(q)` `FredholmBinomial` (`Gate 7`)** intact!
+   - **Your mission:** Attack **binary `FredholmBinomial` (`Gate 7`) directly for ALL $q \ge 2$**: prove sharp new all-$q$ closures of `FredholmBinomial` via binary trace/Gram/nonnormal resolvent inequalities (coupling with Pillar 2's nonnormal resolvent & Pillar 51's marked Bowen–Lanford renewal!), **OR** test binary `QFree(q)` sawtooth / prime irregular blowups at large $q$ in exact rational arithmetic to confirm whether `Gate 7` holds or separates from `LiteralAllQCH q`!
+
+4. **TWO GENUINELY NEW CONSTRUCTIVE ALL-$q$ WEIGHTED CH CERTIFICATES (`v_q(D) <= 1`, $\forall q \ge 2$) & HONEST GATE `(3),(5),(7)` SCORECARD:**
+   - Prove at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH criteria arising from your `UnifTwinQ` / `GBar` / `FredholmBinomial` analysis — with **exact positive-equality rigidity characterizations** and **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (comparing cleanly against uniform duals and separating the two criteria from each other in BOTH directions!).
+   - Close with a brutally honest verdict on `Capstone.lean` Gates `(3)`, `(5)`, `(7)`: which gates survived every stress test, what exact all-$q$ classes were unconditionally closed, and whether ANY gate should be retired/sharpened in the upcoming `Capstone.lean` rework!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg102_uniftwinq_gbar_fredholm_strike15_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg102.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
