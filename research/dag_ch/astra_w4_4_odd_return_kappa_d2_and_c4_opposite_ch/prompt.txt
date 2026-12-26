@@ -1,0 +1,41 @@
+You are Astra 6.3 Ultra operating autonomously on the Caccetta-Haggkvist Conjecture (CH) and Directed Algebraic & Topological Graph Theory (DATG) research repository `/mnt/c/Users/briel/OneDrive/Documents/lean-ch`.
+
+### Mission — Wave 4 Slot 4: Unconditional Connectivity ($\kappa \ge d-2$ at $q=3$ & $\kappa \ge d-1$ All-$q$), Coupled $C_4$-Opposite / Eq. (6) Out-Neighborhood Sink Obstructions, and Quantitative Odd-Return Closure
+
+Wave 3 Slot 1 (`research/dag_ch/astra_w3_1_odd_even_return_and_connectivity_ch/report.md`) and Wave 3 Slot 2 (`research/dag_ch/astra_w3_2_uniform_backward_packing_eq6_closure/report.md`) just delivered three major exact breakthroughs:
+1. **Weighted Odd-Cycle Theorem through sharp $2q-1$ (W3 #1 Thm 1):** On every $q$-free equal-score weighted digraph, $1 + \Phi(H) \ge \sigma + qp + CG \ge 1/W + (C - C_*)G$ with $C - C_* > 0$, where $H$ consists solely of pairs closing an odd directed cycle of length $\le 2q-1$.
+2. **Exact $C_4$-Opposite Identity (W3 #1 Eq. (10) & §2.2):**
+   $$(d+1)[1 - (3d+1)\sigma] = 2\sum_{x\to z}\mu_x\mu_z(d-1-a_{xz}-c_{xz}) + \sum_{N}\mu_x\mu_z(d+1-M_{xz}),$$
+   where $M_{xz} = c_{xz} + c_{zx} + a_{xz}$ (and weighted $3w(J_{xz}) \le W$). Crucially, W3 #1 §2.3 showed why the relaxed pair profile ($n=233, d=80$) fails to be a digraph: forcing $a_{xz}+c_{xz}=d-1$ on every arc makes every out-neighborhood $O(x)$ a transitive tournament with a sink!
+3. **Nonregular Connectivity & Eq. (6) Non-Eulerian Closure (W3 #1 §3 & W3 #2):**
+   - At $\kappa(D) \ge d-1$: $n \ge qd$ for ALL $q \ge 3$, full nonregular CH($q$) ($n \ge qd+1$) for $q=3,4$, and at $q \ge 5, n=qd$ every minimal forward fragment $F$ has $|F| \ge d+1$ with a vertex having no predecessor outside $\Gamma F$, and some minimal fragment has $|F| \le (q-3)d$.
+   - At $q=3, \kappa(D) \ge d-2$: full nonregular CH(3) holds whenever $\{v : d^-(v) > d\}$ is an independent set (leaving ONLY adjacent high-indegree vertices open!).
+   - Via `Eq. (6)` ($dU_q = V + (q-2)\sum B_x + [q=3]L$): non-Eulerian CH($q$) holds for ALL $d \le 2q+1$ ($d\le 7$ for $q=3$, $d\le 9$ for $q=4$) AND at arbitrary $d$ whenever $|O(x)\cap O(w)| \le \lfloor d/2 \rfloor + 1$.
+
+Read those two reports plus `research/dag_ch/astra_w2_5_grand_strategy_synthesis_and_datg_monograph_roadmap/report.md` (§1-3) for exact conventions and baselines.
+
+### Concrete Research Targets (Aim for Proofs; Kill Dead Ends with Exact Witnesses)
+
+**Target 1 — Unconditional Nonregular Connectivity Closure ($\kappa \ge d-2$ at $q=3$ & $\kappa \ge d-1$ for $q \ge 5$):**
+- **1A (Kill Adjacent Highs at $q=3, \kappa \ge d-2$):** In W3 #1 §3.5, every high vertex has $d^-(x) = d+1$, $d^+(x) = d$, and $O(x), I(x)$ are forward/reverse fragments. When two highs $x \to u$ are adjacent, the W3 #1 §3.5 identity gives $l + 1 = j + 2$ (if $j>0$) and $j + 1 = l$ (if $l>0$), i.e., **$l = j + 1$**! Analyze chains/DAGs/components of adjacent highs (remember $D$ is 3-free, so the highs themselves form a 3-free subgraph with $d^-(x)=d+1$ and bounded deficit from lows!). Can you prove **UNCONDITIONAL nonregular `LiteralCH3` ($n \ge 3d+1$) for EVERY 3-free digraph with $\kappa(D) \ge d-2$** — and test whether $\kappa(D) \ge d-3$ (or Shen-type connectivity/fragment reduction) yields a further unconditional jump?
+- **1B (Kill the $[d+1, (q-3)d]$ Fragment Window at $\kappa \ge d-1$ for $q \ge 5$):** Can you close $q=5$ (where the window is $[d+1, 2d]$!) or ALL $q \ge 5$ at $\kappa \ge d-1$, eliminating the single remaining order $n = qd$? Use submodular fragment intersections, W3 #1 §3.2 local acyclicity, and reverse fragments! If an obstruction or extremal structure exists at $n=qd$ for $q \ge 5$, characterize it sharply.
+
+**Target 2 — Coupling W3 #1 Eq. (10) ($C_4$-Opposite Identity), Out-Neighborhood Sink/Acyclicity Forcing, and W3 #2 Eq. (6) for Literal & Weighted `CH(3)`:**
+- Look directly at the obstruction exposed in W3 #1 §2.3: on any 3-free digraph, the arc surplus $s_{xz} = d - 1 - a_{xz} - c_{xz}$ equals the number of vertices in $O(x)\setminus\{z\}$ that are **nonadjacent** to $z$. Summing over $z \in O(x)$ gives $\sum_{z\in O(x)} s_{xz} = 2\binom{d}{2} - 2|E(O(x))| - \dots$ — directly coupling the arc surplus in W3 #1 Eq. (10) to the **non-edges inside $O(x)$** (i.e., to $L_x$, the number of transitive triangles at $x$ in W3 #2 Eq. (6), AND to the out-neighborhood degree sequence of $O(x)$!).
+- Even sharper: if $O(x)$ is dense (small arc surplus $s_{xz}$), then $O(x)$ has NO directed triangle, so by 3-freeness $O(x)$ has vertices of small internal outdegree (in fact if $O(x)$ is a tournament it is transitive and has a sink $z^*$ with $a_{xz^*}=0$!). When $z^* \in O(x)$ has small internal outdegree $a_{xz^*}$, what does that force on $c_{xz^*}$, on $B_x$ in W3 #2 Eq. (6), and on non-edge pairs $M_{uw}$ in W3 #1 Eq. (10)?
+- **Goal 2A:** Derive exact coupled identities combining W3 #1 Eq. (10), W3 #2 Eq. (6), and the sink/non-edge structure of $O(x)$ (both uniform and stationary-weighted $\mu$). Determine whether this yields:
+  - A **new unconditional all-$d$ `LiteralCH3` theorem** on a genuinely broad class (e.g., dense/sparse $O(x)$, bounded $C_4$-opposite excess, or large average $M_{xz}$ without pointwise $M_{xz}\le d+1$), AND/OR
+  - A **genuine improvement to the universal `CH(3)` density constant** (beating the classical $0.3465$ Shen / Hamburger-Haxell-Kostochka / Hladky-Kral-Norin benchmark, or proving exact relaxed-profile obstructions showing what higher-order 3-vertex/4-vertex compatibility is needed to beat `80/233`!).
+- **Goal 2B:** Extend the weighted $R + S + S^\top$ test of W3 #1 §2.2 ($3w(J_{xz}) \le W$) to $q=4$ (or arbitrary $q \ge 3$) and test whether coupling it with W3 #1 Thm 1 ($\Phi(H) > (C-C_*)G$) closes broader weighted all-$q$ families with controlled odd-return mass!
+
+### Deliverables & Strict Hygiene
+1. Write a clear, publication-grade mathematical report to:
+   `research/dag_ch/astra_w4_4_odd_return_kappa_d2_and_c4_opposite_ch/report.md`
+2. Write a standalone, deterministic, exact-arithmetic (integer / `fractions.Fraction`, zero float-only proofs) verification script to:
+   `research/dag_ch/astra_w4_4_odd_return_kappa_d2_and_c4_opposite_ch/verify_astra_w4_4.py`
+3. **Mandatory runtime & memory discipline:**
+   - Run verification with:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_w4_4_odd_return_kappa_d2_and_c4_opposite_ch/verify_astra_w4_4.py`
+   - Keep peak Python memory usage strictly under **700 MB** (no giant matrices or bloated caches).
+   - Must exit with code `0`, `0` warnings, and no `__pycache__`.
+4. **Brutal honesty:** Distinguish clearly between full all-order mathematical proofs, finite exact-arithmetic checks, relaxed-profile obstructions, and what remains open. Never overclaim.
