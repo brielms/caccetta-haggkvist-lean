@@ -1,0 +1,60 @@
+You are an autonomous pure mathematician and Lean 4.35 formalization architect working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# STAGE §5.34 — PURE SOVEREIGN DATG LEAN 4.35 MODULES 62 & 63 (ALL $q \ge 2$)
+
+## Strict Operational & Hygiene Rules (MUST FOLLOW WITHOUT EXCEPTION)
+1. **NEVER run `lake build` locally**, and **NEVER write `.olean` files inside OneDrive `LeanCH/`**.
+2. **ALL Lean 4.35 compilations and checks MUST go exclusively through the single-lock wrapper:**
+   ```bash
+   bash /mnt/c/Users/briel/OneDrive/Documents/lean-ch/research/dag_ch/_win_lean_check.sh <LeanFileRelativePath>
+   bash /mnt/c/Users/briel/OneDrive/Documents/lean-ch/research/dag_ch/_win_lean_check.sh LeanCH/DATG/<Module>.lean <Module>
+   ```
+   (This enforces strictly ONE Windows `lean.exe` process at a time via OS kernel `flock` and writes `.olean`s ONLY to `C:/Users/briel/ch-datg-oleans/LeanCH/DATG/`.)
+3. **DO NOT modify any existing Lean modules (`LeanCH/DATG/Core.lean` through `FundamentalCatCyclicLayerAndPathMass.lean`, or `Capstone.lean`).** Create ONLY the two brand-new modules below.
+4. **ZERO forbidden Lean patterns:** `0` warnings, `0` `sorry`, `0` `admit`, `0` `native_decide`, `0` `maxHeartbeats` bumps, `0` custom axioms. `#print axioms` on EVERY public theorem/lemma in BOTH modules must be strictly within `[propext, Classical.choice, Quot.sound]`.
+5. **ZERO public name collisions:** Before finalizing, verify zero public declaration name collisions across all `.lean` files in `LeanCH/DATG/`.
+6. **Clean up:** Delete any temporary `_audit_*.lean` files in `C:/Users/briel/ch-datg-oleans/` before finishing, and confirm ZERO `.olean` files exist under `LeanCH/`.
+
+---
+
+## Target Modules (100% Pure Sovereign All-$q$ DATG — Formalize Exact Self-Contained Proofs!)
+
+Inspect `LeanCH/DATG/Core.lean`, `LeanCH/DATG/OperadAndTightTwinEquiv.lean`, `LeanCH/DATG/PositiveIntertwinersAndMovableDiag.lean`, `LeanCH/DATG/TripleCoverRigidityAndCalibratedDiag.lean`, and `LeanCH/DATG/FundamentalCatCyclicLayerAndPathMass.lean` first so you reuse existing definitions (`OrientedDigraph`, `hasDirectedCycleLe`, `WeightedBinaryCH` / `WeightedBinCH`, `LiteralAllQCH`, etc.) cleanly without duplication or name collisions!
+
+### Module 62: `LeanCH/DATG/MoserExcessIntertwinerAndCircularRow.lean`
+Formalize the cleanest landmark all-$q$ ($q \ge 2$) theorems from **Pillar 26** (`research/dag_ch/astra_datg26_continuum_extremizer_u0_and_variational_allq_strike/report.md`) and **Pillar 28** (`research/dag_ch/astra_datg28_directed_optimal_transport_sinkhorn_schrodinger_allq/report.md`):
+1. **Finite Minimum-Boundary Exact Excess Identity (`Pillar 26, Thm 1`):**
+   - Formalize the minimum-boundary functional $e(S) = \min_{\emptyset \ne K \subseteq V} \frac{\mu(N^+(K))}{\mu(K)}$ (or the exact weighted/finite Moser boundary minimization over subsets containing $x$, with canonical minimal minimizers $K_x$), prove strict descent $K_y \subsetneq K_x$ on the descent pair set $D = \{(x,y) : y \in O(x) \cap K_x,\ x \notin N^+(K_y)\}$, AND prove the **Exact Excess Identity**:
+     $$q e(S) - 1 = (q - 1)\Big(\mu^{\otimes 2}(D) - \sum_x \mu(x) L(x)\Big) - \sum_x \mu(x) C(x)$$
+     together with its immediate all-$q$ weighted CH corollary: $\mu^{\otimes 2}(D) \le \sum \mu(x) L(x) + \frac{1}{q-1}\sum \mu(x) C(x) \implies v_q(D) \le 1$!
+2. **Finite Group Convolution (Including Non-Abelian Groups!) & Positive Bistochastic Intertwiner Weighted All-$q$ CH (`Pillar 26, Thm 2`):**
+   - For ANY finite group $G$ (not assumed Abelian!) and any `QFree(q)` right/left-invariant kernel $W(x, y) = f(x^{-1} y)$ (or general finite bistochastic intertwiner-closed kernel), prove unconditionally that $\delta(W) \le e(S) \le 1/q$ and full weighted all-$q$ CH holds!
+3. **Circular-Row Weighted All-$q$ CH (`Pillar 26, Thm 4`):**
+   - For any finite `QFree(q)` digraph whose out-neighborhoods are cyclic intervals / circular arcs along a cyclic ordering of $V$, prove full weighted all-$q$ CH (`v_q(D) <= 1`)!
+4. **Sinkhorn Doubly-Stochastic Scaling Certificate (`Pillar 28, Thm 3`) & Sharp Round-Trip Directed Wasserstein Bound (`Pillar 28, Thm 4`):**
+   - Prove the **DS-Scaling Weighted All-$q$ CH Theorem**: if $M = I + qA = \operatorname{diag}(a)\, S\, \operatorname{diag}(b)$ with $a, b > 0$ and $S$ doubly stochastic, then
+     $$\min_i (a_i b_i) \le \frac{1}{v_q(D)} \le \max_i (a_i b_i),$$
+     and in particular $\min_i (a_i b_i) \ge 1 \implies$ full weighted all-$q$ CH!
+   - Prove the **Sharp Universal Round-Trip Directed Wasserstein Inequality** on finite `QFree(q)` digraphs: for any probability distributions $\mu, \nu$ with total variation $m = \mathrm{TV}(\mu, \nu)$ and pairwise disjointness / overlap parameter $h$, $W(\mu, \nu) + W(\nu, \mu) \ge (q + 1)\,\mathrm{TV}(\mu, \nu)$ (and the sharp piecewise bound $h \widehat{B}_1(m/h)$ where $B_1(k) = \max(q+1, 2k)$)!
+
+### Module 63: `LeanCH/DATG/SymbolicReesPooledTreesAndRankTwoSheaf.lean`
+Formalize the cleanest landmark all-$q$ ($q \ge 2$) theorems from **Pillar 27** (`research/dag_ch/astra_datg27_directed_commutative_algebra_symbolic_powers_allq/report.md`), **Pillar 30** (`research/dag_ch/astra_datg30_directed_greedoids_arborescences_oriented_matroids_allq/report.md`), and **Pillar 32** (`research/dag_ch/astra_datg32_derived_directed_sheaves_and_categorified_allq/report.md`):
+1. **Degree-2 Symbolic Packing / Waldschmidt Weighted All-$q$ CH (`Pillar 27, Thm 1 & Cor 5.1`):**
+   - Formalize the combinatorial Waldschmidt constant / fractional packing dual of the $q$-clone closed-neighborhood hypergraph and prove `Pillar 27, Thm 1` ($\widehat{\alpha}(D^{[q]}) = q / v_q(D)$) and **`Cor 5.1`**: if every degree-2 symbolic cover has total weight $\ge 2q + 1$ (degree-2 symbolic Rees generation), then **$v_q(D) \le \frac{2q}{2q+1} < 1$** unconditionally!
+2. **Pooled-Root-Set Short-Out-Tree Weighted All-$q$ CH (`Pillar 30, Thm 4`):**
+   - Formalize a finite pooled family of rooted directed out-trees of depth $\le q$ (in a `QFree(q)` digraph $D$) with nonnegative weights satisfying the pooled-demand inequality `(15)` of Pillar 30, and prove that it unconditionally certifies weighted all-$q$ CH (`v_q(D) <= 1`)!
+3. **Rank-2 Positive-Cone Flat-Sheaf Weighted All-$q$ CH (`Pillar 32, Thm 7`):**
+   - Formalize a flat positive-cone representation $\rho : C_q(D) \to M_2(\mathbb{R}_{\ge 0})$ (with column-stochastic / positive-cone transitions satisfying the square and short-shortcut relations of $C_q(D)$) together with a cyclic list of (possibly overlapping!) subsets obeying Pillar 32's simplex-image separation criterion `(23)–(25)`, and prove `Pillar 32, Thm 7`: it unconditionally certifies weighted all-$q$ CH (`v_q(D) <= 1`)!
+
+---
+
+## Mandatory Final Self-Audit (Run Before Finishing)
+1. Compile both modules to external `.olean`s:
+   ```bash
+   bash research/dag_ch/_win_lean_check.sh LeanCH/DATG/MoserExcessIntertwinerAndCircularRow.lean MoserExcessIntertwinerAndCircularRow
+   bash research/dag_ch/_win_lean_check.sh LeanCH/DATG/SymbolicReesPooledTreesAndRankTwoSheaf.lean SymbolicReesPooledTreesAndRankTwoSheaf
+   ```
+   Confirm exit code `0`, `0` warnings, `0` errors for BOTH!
+2. Run a namespace-stack-aware `#print axioms` check on EVERY public theorem/lemma in BOTH modules via `_win_lean_check.sh`, confirming **100% strictly in `[propext, Classical.choice, Quot.sound]`** (then delete the temporary audit file!).
+3. Confirm `0` forbidden patterns (`sorry`, `admit`, `native_decide`, `maxHeartbeats`, `axiom `), `0` public name collisions across all `LeanCH/DATG/*.lean`, and `0` `.olean` files inside `LeanCH/`.
+4. Write a concise exact report (saved to `research/dag_ch/astra_stage534_pure_datg_lean/final_msg.md`) with exact line counts, public theorem counts, compile times, `.olean` byte sizes, and full audit confirmation!
