@@ -1,0 +1,54 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 45: Directed Statistical Mechanics, Polymer Cluster Expansions (Kotecký–Preiss / Fernández–Procacci), Lee–Yang / Barvinok Zero-Free Regions, & Shearer–Scott–Sokal LLL on `QFree(q)` (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every cluster expansion, zero-free region theorem, LLL/Shearer criterion, phase-transition calculation, and blindness construction MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #8** (`research/dag_ch/astra_datg8_directed_zeta_functions_and_dynamical_entropy_allq/report.md`): Directed Bowen–Lanford–Ruelle zeta functions $\det(I-uA)^{-1}$, Artin $L$-functions, short-alternative pressure.
+- **DATG #14** (`research/dag_ch/astra_datg14_graph_cstar_algebras_kms_and_free_prob_allq/report.md`): Graph $C^*$-algebras, KMS equilibria, Mahler bulk determinants, Fuglede–Kadison bounds.
+- **DATG #34** (`research/dag_ch/astra_datg34_directed_incidence_hopf_algebras_and_chromatic_symmetric_allq/report.md`): Restriction/substitution Hopf algebras, directed chromatic symmetric functions, target polynomial $\mathcal{Z}_{D,e}(m,z)$.
+- **DATG #37** (`research/dag_ch/astra_datg37_proof_complexity_sos_certification_barriers_allq/report.md`): SoS/SA hierarchies, exponential certificate denominators $(q+1)^h$, $\Theta(q)$ LOCAL construction.
+
+## Core Research Agenda for Pillar 45 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Directed Cycle-Gas Polymer Models & Kotecký–Preiss / Fernández–Procacci Cluster Expansions on `QFree(q)` ($\forall q \ge 2$):**
+   - On any `QFree(q)` digraph $D$, the **directed cycle-gas partition function** $Z_{\mathrm{cyc}}(D; z) = \det(I - zA) = \sum_{\mathcal{C}} (-1)^{|\mathcal{C}|} \prod_{C \in \mathcal{C}} z^{|C|}$ (summing over vertex-disjoint simple directed cycles!) and the **positive cycle-gas** $Z_{\mathrm{cyc}}^+(D; \lambda) = \sum_{\mathcal{C}} \prod_{C \in \mathcal{C}} \lambda^{|C|}$ are abstract polymer models in which **EVERY polymer has size $|C| \ge q+1$**!
+   - Compute exact **Ursell functions / Mayer cluster expansions** $\log Z_{\mathrm{cyc}}(D; z)$ and $\log Z_{\mathrm{cyc}}^+(D; \lambda)$ on $I(qd+1,d)$ and under **lexicographic substitution $G[H_1,\dots,H_m]$**!
+   - Determine the **exact Kotecký–Preiss (KP) and Fernández–Procacci (FP) cluster-expansion convergence radii** $r_{\mathrm{KP}}(D) \le r_{\mathrm{FP}}(D) \le r_{\mathrm{zero}}(D)$ on $I(qd+1,d)$ and general `QFree(q)` digraphs (comparing the exact polymer convergence radius against the spectral radius $1/\rho(A)$ and the CH evaluation point $z = -q$!).
+
+2. **Lee–Yang / Barvinok Zero-Free Regions for Directed Cycle, Acyclic-Subgraph, & Closed-Neighborhood Hard-Core Partition Functions ($\forall q \ge 2$):**
+   - Analyze the complex zero loci of three canonical `QFree(q)` partition functions:
+     1. $Z_{\mathrm{cyc}}(D; z) = \det(I - zA)$ (whose zeros are the reciprocals of nonzero eigenvalues of $A$, and whose evaluation at $z = -q$ is $\det(I + qA)$!),
+     2. The **directed acyclic-subgraph (DAG) / feedback-arc partition function** $Z_{\mathrm{DAG}}(D; \lambda) = \sum_{F \subseteq E:\, (V,F)\text{ acyclic}} \lambda^{|F|}$, and
+     3. The **directed hard-core / closed-out-neighborhood packing polynomial** $I_{\mathrm{out}}(D; \lambda)$ (counting subsets $S \subseteq V$ with pairwise disjoint closed out-neighborhoods or $q$-step non-colliding roots!).
+   - Compute **exact zero-free disks / sectors** (and exact limiting zero-accumulation curves / Lee–Yang phase transitions as $d \to \infty$!) on $I(qd+1,d)$ and under lexicographic substitution, and analyze **Barvinok polynomial truncation** of $\log Z_{\mathrm{cyc}}(D; z)$ and $\log Z_{\mathrm{DAG}}(D; \lambda)$ at degree $q$!
+
+3. **Scott–Sokal / Shearer Lovász Local Lemma (LLL) & Dobrushin Uniqueness on `QFree(q)` ($\forall q \ge 2$):**
+   - Apply **Scott–Sokal's exact identification** between the **Shearer optimal Lovász Local Lemma region** and the **zero-free polydisk of the multivariate independence polynomial** to two native `QFree(q)` dependency graphs:
+     1. The **vertex closed-out-neighborhood conflict graph** (linking directly to `WeightedAllQCH q`: packing/covering constraints $(M^\top p)_j \le 1$!), and
+     2. The **directed cycle / short-return conflict graph** (linking to `QFree(q)` random subgraphs, oriented colorings, and Pillar 33's sparse conditioning!).
+   - Prove exact **multivariate Shearer / Dobrushin uniqueness thresholds** on $I(qd+1,d)$ and substitutions, and determine precisely when Dobrushin uniqueness or the multivariate Fernández–Procacci condition holds on `QFree(q)`!
+
+4. **Cluster-Expansion / Zero-Free / Shearer-LLL Weighted All-$q$ CH Criteria, Rigidity, & Exact Partition-Function Blindness ($\forall q \ge 2$):**
+   - Derive **genuinely new all-$q$ ($q \ge 2$) weighted CH sufficient conditions** ($v_q(D) \le 1$) from:
+     1. **Multivariate Shearer / Scott–Sokal independence-polynomial zero-freeness** or **Dobrushin / Kotecký–Preiss polymer-gas convergence** (certifying genuinely irregular / prime non-normal `QFree(q)` families, with clean equality rigidity classification!), and
+     2. **Directed cycle-gas / positive-activity / DAG-entropy inequalities** (comparing cleanly with Pillar 8's short-alternative pressure and Pillar 34's chromatic/target polynomials!).
+   - **Exact Partition-Function & Zero-Locus Blindness:** Construct explicit strong `QFree(q)` digraph families (for ALL $q \ge 2$) matching BOTH the full directed cycle-gas polynomial $Z_{\mathrm{cyc}}(D; z) = \det(I-zA)$, the positive cycle-gas $Z_{\mathrm{cyc}}^+(D; \lambda)$, AND the acyclic-subgraph polynomial $Z_{\mathrm{DAG}}(D; \lambda)$ (hence identical Lee–Yang zero loci and identical Ursell cluster coefficients at ALL orders!), while strictly differing in exact $v_q(D)$ (including $v_q = 1$ vs. strict slack $v_q < 1$)!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg45_directed_statistical_mechanics_cluster_leeyang_lll_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg45.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (computing exact cycle-gas polynomials $Z_{\mathrm{cyc}}, Z_{\mathrm{cyc}}^+$, exact Ursell / cluster-expansion power series through high order, exact KP / FP / Dobrushin rational threshold checks, exact DAG partition polynomials $Z_{\mathrm{DAG}}$, exact multivariate Shearer / independence polynomial evaluations & Sturm/Routh zero-freeness certificates, exact substitution formulas, exact rational minimax $v_q(D)$ certificates, and all CH / rigidity / separation / blindness witnesses — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg45_directed_statistical_mechanics_cluster_leeyang_lll_allq/verify_astra_datg45.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).

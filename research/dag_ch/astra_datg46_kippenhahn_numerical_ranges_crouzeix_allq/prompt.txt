@@ -1,0 +1,55 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 46: Kippenhahn Algebraic Curves, Higher-Rank Numerical Ranges $\Lambda_k(A)$, Crouzeix–Palencia $K$-Spectral Sets, & Rotated-Accretive All-$q$ CH on `QFree(q)` (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every Kippenhahn curve calculation, higher-rank numerical range theorem, Crouzeix / $K$-spectral-set bound, rotated-accretive CH criterion, and blindness construction MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #2** (`research/dag_ch/astra_datg2_nonnormal_operator_resolvent_lovasz_allq/report.md`): Positive-intertwiner root transport, Schur non-normality defect, directed Lovász–Schrijver conic sandwich, tight-circulant spectral curve.
+- **DATG #10** (`research/dag_ch/astra_datg10_directed_quantum_walks_and_nonhermitian_topology_allq/report.md`): Non-Hermitian point-gap winding $\mathcal{W}(-1/q) = d$, skin rates, two-winding Bloch CH, permutation dilation.
+- **DATG #11** (`research/dag_ch/astra_datg11_directed_flag_algebras_limits_and_digraphons_allq/report.md`): Conditionally-PSD symmetric gap $\langle h, (J - W - W^\top)h\rangle \ge 0 \implies \delta(W) \le 1/q$.
+- **DATG #33** (`research/dag_ch/astra_datg33_directed_random_matrix_theory_girko_and_typical_qfree_allq/report.md`): Limiting pseudospectral edges, certified Hermitized-inverse truncation CH, orthogonal-similarity-class blindness fixing $\mathbf{1}$.
+
+## Core Research Agenda for Pillar 46 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Kippenhahn Algebraic Curves $F_A(u,v,w) = 0$ & Numerical Ranges $W(A)$ of `QFree(q)` Digraphs ($\forall q \ge 2$):**
+   - For a finite `QFree(q)` digraph $D$ with adjacency matrix $A$, define the **Kippenhahn homogeneous polynomial**
+     $$F_A(u, v, w) = \det\!\Big(u I + v H(A) + w K(A)\Big), \qquad H(A) = \tfrac{1}{2}(A + A^\top),\quad K(A) = \tfrac{1}{2i}(A - A^\top),$$
+     whose dual real algebraic curve $\mathcal{K}(A)$ has convex hull equal to the **numerical range (field of values)** $W(A) = \{x^* A x : \|x\|_2 = 1\} \subset \mathbb{C}$!
+   - Compute the **exact Kippenhahn polynomial factorization, boundary geometry, flat portions, & leftmost abscissa $\lambda_{\min}(H(A)) = \min_{z \in W(A)} \operatorname{Re}(z)$** on tight intervals $I(qd+1,d)$ (where $A$ is normal, so $F_A$ factors completely into linear forms and $W(A)$ is an explicit cyclic polygon!), on $C_{q+1}[H]$, and under **general lexicographic substitution $G[H_1,\dots,H_m]$** (determining exact Schur/block-factorization laws for $F_{G[H_i]}(u,v,w)$ and $W(G[H_i])$!).
+   - Analyze **weighted / stationary numerical ranges** $W_\pi(P)$ (in $L^2(\pi)$ for irreducible walks $P \prec A$) and **Berger's numerical-radius power inequality** $w(A^m) \le w(A)^m$ vs. `QFree(q)` short-trace vanishing $\operatorname{tr}(A^k) = 0$ ($1 \le k \le q$)!
+
+2. **Higher-Rank Numerical Ranges $\Lambda_k(A)$ (Choi–Kribs–Życzkowski / Woerdeman) & Compression Geometry on `QFree(q)` ($\forall q \ge 2$):**
+   - Recall the **rank-$k$ numerical range** $\Lambda_k(A) = \{\lambda \in \mathbb{C} : \exists\text{ rank-}k\text{ orthogonal projection } P,\ PAP = \lambda P\} = \bigcap_{\theta \in [0, 2\pi)} \{z : \operatorname{Re}(e^{i\theta} z) \le \lambda_k(\operatorname{Re}(e^{i\theta} A))\}$ (nonempty for $k \le \lceil n/3 \rceil$ by Li–Sze, and for normal matrices given by intersecting convex hulls of $(n-k+1)$-subsets of $\operatorname{Spec}(A)$!).
+   - Compute the **exact higher-rank numerical ranges $\Lambda_k(I(qd+1,d))$**, exact **threshold rank $k_{\max}(D)$** at which $-1/q \in \Lambda_k(A)$ (or $0 \in \Lambda_k(I + qA)$!) first ceases to hold, and exact **substitution laws for $\Lambda_k(G[H_i])$**!
+   - Characterize the **exact relationship between $0 \notin \Lambda_k(I + qA)$** (forbidden rank-$k$ null compressions of the score matrix $M = I + qA$!) and the `QFree(q)` structure!
+
+3. **Crouzeix–Palencia Functional Calculus ($K$-Spectral Sets), Kreiss Constants, & Rotated-Accretive Weighted All-$q$ CH Criteria ($\forall q \ge 2$):**
+   - Apply the **Crouzeix–Palencia theorem** ($\|f(A)\|_2 \le (1+\sqrt{2})\sup_{z \in W(A)} |f(z)|$, with constant $2$ conjectured and exact on $2$-nilpotent/normal/elliptical cases!) and **Badea–Crouzeix–Delyon / $K$-spectral-set inequalities** to the score resolvent $f(z) = (1 + qz)^{-1}$ and to the $q$-step shift polynomials!
+   - **Rotated-Accretive & Numerical-Range Weighted All-$q$ CH Theorems:**
+     1. Characterize when $-1/q \notin W(A)$ (equivalently, $\exists \theta \in (-\pi/2, \pi/2)$ such that $\operatorname{Re}(e^{i\theta}(I + qA)) \succ 0$, or in weighted inner product $D_w$: **diagonal-similarity rotated accretivity**!), and prove **genuinely new all-$q$ weighted CH criteria** from:
+        - **Diagonal-similarity / weighted numerical range** avoiding $-1/q$ (plus exact comparison with Pillar 11's conditionally-PSD symmetric gap $\langle h, (J - W - W^\top)h\rangle \ge 0$ and Pillar 2's spectral-gap/Schur criteria!),
+        - **Crouzeix–Palencia / Kreiss resolvent distance $\operatorname{dist}(-1/q, W(A))$** combined with Pillar 33's certified Hermitized-inverse truncation (giving explicit purely numerical-range-certified weighted all-$q$ CH criteria on irregular non-normal prime `QFree(q)` digraphs!), and
+        - **Higher-rank compression / $\Lambda_k(A)$ thresholds**!
+     2. Establish exact **positive-weight equality rigidity** (when can a tight $v_q(D) = 1$ `QFree(q)` graph sit on the boundary of rotated accretivity or numerical-range separation?!).
+
+4. **Exact Kippenhahn & Higher-Rank Numerical-Range Blindness (Beyond Global Opposition!) ($\forall q \ge 2$):**
+   - Note that for ANY real matrix $A$, $F_{A^\top}(u,v,w) = F_A(u,v,-w) = F_A(u,v,w)$, so global opposition $D \mapsto D^{\mathrm{op}}$ trivially preserves $F_A$, $W(A)$, and EVERY $\Lambda_k(A)$!
+   - Go strictly beyond opposition: construct **NON-OPPOSITE** strong `QFree(q)` digraph pairs (for EVERY $q \ge 2$, using orthogonal conjugacy fixing $\mathbf{1}$ or block isometries!) sharing the **EXACT SAME Kippenhahn polynomial $F_A(u,v,w)$** (hence identical $W(A)$ and identical $\Lambda_k(A)$ for ALL $k$, AND identical Crouzeix constants!), while strictly differing in exact $v_q(D)$ (specifically $v_q = 1$ vs. strict slack $v_q < 1$!) — AND determine precisely what vertex-cone marking restores $v_q(D)$!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg46_kippenhahn_numerical_ranges_crouzeix_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg46.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (computing exact integer Kippenhahn polynomial coefficients $F_A(u,v,w)$ via exact multivariate interpolation / Leverrier-Faddeev / fraction-free determinants, exact rational Hermitian-pencil $LDL^\top$ inertia tests certifying $W(A)$ & $\Lambda_k(A)$ half-planes without floats, exact substitution Kippenhahn identities, exact rotated-accretive / weighted numerical-range CH certificates, exact non-opposite Kippenhahn-blindness pairs with exact rational minimax $v_q(D)$ certificates — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg46_kippenhahn_numerical_ranges_crouzeix_allq/verify_astra_datg46.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
