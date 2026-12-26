@@ -1,0 +1,51 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 28: Directed Optimal Transport, Asymmetric Wasserstein Geometry, Sinkhorn / Diagonal Scaling, & Entropic Schrödinger Bridges on `QFree(q)` (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every definition, theorem, structural decomposition, rigidity theorem, and obstruction MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #2** (`research/dag_ch/astra_datg2_nonnormal_operator_resolvent_lovasz_allq/report.md`): Positive-intertwiner root transport, stationary non-normality defect identity.
+- **DATG #7** (`research/dag_ch/astra_datg7_directed_ricci_curvature_and_magnitude_allq/report.md`): Exact directed LLY Ricci curvature on $I(qd+1,d)$ and lex substitutions, stationary Bonnet–Myers $K \le 2/q$, pair-mean & terminal-path weighted CH.
+- **DATG #8** (`research/dag_ch/astra_datg8_directed_zeta_functions_and_dynamical_entropy_allq/report.md`): Exact $\log q$ free-input channel-entropy equivalence to weighted all-$q$ CH (`Thm 11`).
+- **DATG #15** (`research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md`): Bilateral Doeblin floor, movable-diagonal unification, One Protected Maximum Conjecture.
+- **DATG #18** (`research/dag_ch/astra_datg18_directed_expanders_spectral_gap_and_mixing_cutoff_allq/report.md`): Short-walk TV/$\chi^2$/KL mixing saturation equivalence, Universal Expansion Equivalence (`Thm 7.2`).
+
+## Core Research Agenda for Pillar 28 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Sinkhorn / DAD Diagonal Scaling & Entropic Schrödinger Bridges for $M = I + qA$ and $A$:**
+   - Recall Sinkhorn–Knopp / Rothblum–Schneider / Brualdi diagonal scaling: when does a nonnegative matrix $M = I + qA$ (or the pure adjacency $A$) admit positive diagonal scalings $D_1 M D_2$ that are **doubly stochastic** (or prescribed row/column marginals $(r, c)$)?
+   - **CRUCIAL OBSERVATION FOR `QFree(q)`:** Since $M = I + qA$ has a **strictly positive main diagonal**, $M$ ALWAYS has total support — in fact $M$ is ALWAYS Sinkhorn-scalable to a **unique doubly stochastic matrix** $S(M) = D_1 M D_2$ (with unique positive scaling vectors $u, v$ up to reciprocal scalar)! Even better, what about **symmetric / balanced scaling** $D M D^{-1}$ (which preserves eigenvalues and changes no closed walks!) vs. **two-sided Sinkhorn scaling** $D_1 M D_2$ vs. **entropic Schrödinger bridges** $\min_{\Pi \in \Pi(\mu,\nu)} D_{\mathrm{KL}}(\Pi \,\|\, K)$ with reference kernel $K = I + qA$ or $K_\beta = \exp(-\beta d_D)$?!
+   - Compute the **exact Sinkhorn scaling $S(M) = D_1 M D_2$**, the **Sinkhorn permanent / Bethe / matrix-scaling capacity** $\operatorname{cap}(M) = \inf_{x > 0} \frac{\prod_i (Mx)_i}{\prod_i x_i}$ (Gurvits capacity!!), and the **Schrödinger bridge free energy** on $I(qd+1,d)$, cycles, tight towers, and arbitrary lex substitutions $B[H_1,\dots,H_m]$ for ALL $q \ge 2$!
+   - **INVESTIGATE GURVITS CAPACITY $\operatorname{cap}(M)$ & SINKHORN SCALING vs. ALL-$q$ CH!**
+     - Notice: by AM–GM on $x \in \Delta_V$, $\min_i (Mx)_i \le \left(\prod_i (Mx)_i\right)^{1/n}$, while $\operatorname{cap}(M) = \inf_{x>0} \prod_i (Mx)_i / \prod_i x_i$ satisfies $\operatorname{cap}(M) = \prod_i (u_i v_i)^{-1}$ at the Sinkhorn fixed point!
+     - What is the **exact inequality chain** connecting $v_q(D)$, $\operatorname{cap}(I+qA)^{1/n}$, $\operatorname{per}(I+qA)^{1/n}$, Sinkhorn diagonal scaling $(u_i v_i)$, and the **logarithmic barrier / geometric-mean CH game** $\max_{w > 0} \min_i \dots$?!
+     - Prove **genuinely new all-$q$ weighted CH theorems** from Sinkhorn scaling, Schrödinger bridges, or Gurvits capacity (with exact rigidity at $I(qd+1,d)$!), AND test/classify exactly where naive capacity/permanent conjectures succeed vs. fail (giving exact rational witnesses!).
+
+2. **Asymmetric Optimal Transport ($W_1^{\to}$, $W_p^{\to}$), Directed Kantorovich–Rubinstein Duality, & $q$-Free Displacement Convexity:**
+   - Study the **asymmetric Wasserstein-$1$ quasimetric** $W_1^{\to}(\mu, \nu) = \inf_{\gamma \in \Pi(\mu,\nu)} \sum_{x,y} d_D(x,y) \gamma(x,y)$ on `QFree(q)` digraphs (where $d_D(x,y) + d_D(y,x) \ge q+1$ for all $x \ne y$!).
+   - Derive **exact sharp asymmetric transport inequalities** on `QFree(q)`:
+     - **Asymmetric $W_1^{\to}$ Round-Trip / Return-Cost Lower Bound:** For EVERY pair of probability measures $\mu, \nu$ (and especially $\nu = P^\top \mu$ vs. $\mu$), how does $W_1^{\to}(\mu, \nu) + W_1^{\to}(\nu, \mu)$ bound the total-variation overlap $\|\mu - \nu\|_{\mathrm{TV}}$ and diagonal collisions $\sum_x \min(\mu_x, \nu_x)$ by $(q+1)$?!
+     - **Directed Kantorovich–Rubinstein / 1-Lipschitz Potential Duality:** Connect the directed 1-Lipschitz cone ($\phi(y) - \phi(x) \le d_D(x,y)$, which is Pillar 19's distance polytrope $\mathcal{L}$!) directly to $W_1^{\to}$ and prove **new multi-step asymmetric Wasserstein contraction / transport-entropy all-$q$ weighted CH criteria** (strictly going beyond Pillar 7's local LLY Ricci curvature!).
+     - **Exact Operadic Substitution Law** for $W_1^{\to}$, Sinkhorn scaling $S(M)$, and Gurvits capacity $\operatorname{cap}(M)$ under $B[H_1,\dots,H_m]$!
+
+3. **Directed Benamou–Brenier / Asymmetric Discrete Maas–Mielke Geometry & Transport Blindness Barriers:**
+   - Investigate the discrete asymmetric **Benamou–Brenier / dynamic optimal transport action** on `QFree(q)` (comparing forward vs. backward geodesic velocities across the $q$-step horizon).
+   - Construct sharp **transport & scaling blindness pairs** on strongly connected `QFree(q)` digraphs ($\forall q \ge 2$): e.g., strong `QFree(q)` pairs with identical Sinkhorn capacities / identical $W_1^{\to}$ diameter profiles yet distinct $v_q$ or $\delta^+$, pinpointing the exact surviving transport frontier for unrestricted all-$q$ CH!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg28_directed_optimal_transport_sinkhorn_schrodinger_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg28.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (and exact algebraic polynomial/rational-certificate checks for Sinkhorn fixed points, Gurvits capacity bounds, exact $W_1^{\to}$ LP duals via exact simplex/rational certificates, substitutions, and counterexamples — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg28_directed_optimal_transport_sinkhorn_schrodinger_allq/verify_astra_datg28.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).

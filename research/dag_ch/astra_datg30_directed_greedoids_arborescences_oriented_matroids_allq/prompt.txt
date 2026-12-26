@@ -1,0 +1,48 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 30: Directed Greedoids, Arborescence Packings, Directed Tutte / Flow-Tension Polynomials, & Oriented-Matroid Duality of `QFree(q)` (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every definition, theorem, structural decomposition, rigidity theorem, and obstruction MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #4** (`research/dag_ch/astra_datg4_beyond_hamidoune_submodular_isoperimetry_allq/report.md`): Submodular boundary $b_{j,w}$, Lovász extension, base polytope, $\tau_r \ge q$ trace packing.
+- **DATG #9** (`research/dag_ch/astra_datg9_directed_sheaves_and_gammoids_allq/report.md`): Oriented-matroid holonomy, harmonic return-flow sheaf certifying simultaneous weighted `PB(k)`, tight-model gammoids, & double-cover partition matroid intersection ($\tau_2 \ge 2q \implies \nu_r \ge q$).
+- **DATG #12** (`research/dag_ch/astra_datg12_directed_gonality_chip_firing_sandpiles_allq/report.md`): Exact outgoing directed gonality, dual-interval marked Jacobian bridge, killed-Laplacian firing/repair CH certificates.
+- **DATG #19** (`research/dag_ch/astra_datg19_polyhedral_tropical_ehrhart_lorentzian_allq/report.md`): Blocking/packing integrality, Postnikov/Lorentzian mixed volumes, rooted-forest full-exponent CH.
+
+## Core Research Agenda for Pillar 30 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Directed Branching Greedoids $\mathcal{G}_r(D)$, Gordon–McMahon Greedoid Polynomials, & Directed Tutte Invariants of `QFree(q)`:**
+   - Every rooted digraph $(D, r)$ carries its **directed branching (arborescence) greedoid** $\mathcal{G}_r(D)$ (edge sets of directed trees rooted at $r$) and its **two-variable Gordon–McMahon greedoid Tutte polynomial** $f_{\mathcal{G}_r}(t, z) = \sum_{A \subseteq E} t^{\rho(E)-\rho(A)} z^{|A|-\rho(A)}$, alongside the **directed $q$-girth truncation** $\mathcal{G}_r^{(\le q)}(D)$ (depth-$\le q$ rooted arborescences)!
+   - Compute **exact closed formulas / transfer-matrix or generating-function evaluations** of the branching greedoid polynomial $f_{\mathcal{G}_r}(t, z)$, the **rooted arborescence count $\kappa_r(D)$**, the **maximum number of arc-disjoint spanning $r$-arborescences** (Edmonds' branching theorem: $\lambda_{\mathrm{arb}}(D, r) = \min_{\varnothing \ne U \not\ni r} |\delta^-(U)|$), and the **directed $k$-cut / dijoin / Lucchesi–Younger invariants** on $I(qd+1,d)$ and lex substitutions $B[H_1,\dots,H_m]$ for ALL $q \ge 2, d \ge 1$!
+   - Prove **exact operadic substitution laws** for greedoid rank, Edmonds branching packing, and rooted Tutte polynomials under $B[H_1,\dots,H_m]$!
+
+2. **Edmonds Arborescence Packing, Polymatroidal Flows, & New Weighted All-$q$ CH Theorems:**
+   - **THIS IS A MASSIVE COMBINATORIAL-ALGEBRAIC LEVER:**
+     - By **Edmonds' Branching Theorem**, a digraph has $k$ arc-disjoint spanning $r$-arborescences iff every cut $U \not\ni r$ has $|\delta^-(U)| \ge k$; by **Schrijver / Frank / Király**, fractional / capacitated arborescence packings correspond to **polymatroidal flows** and **directed $q$-cut packings**!
+     - On a `QFree(q)` digraph, EVERY directed $r$-arborescence has **zero back-edges to $r$ from depth $\le q-1$** (and in fact zero shortcut returns of length $\le q$)!
+     - Investigate **bounded-depth / $q$-free arborescence packings** (packing $r$-arborescences of depth $\le q$, or packing **edge-disjoint / vertex-disjoint short return-avoiding branchings** across all roots $r \in V$ simultaneously!):
+       - What exact **Edmonds–Frank min-max theorem** governs **fractional depth-$\le q$ arborescence packing** vs. **weighted all-$q$ CH (`v_q(D) <= 1`)**?
+       - Prove **genuinely new all-$q$ weighted CH theorems** (plus exact rigidity at $I(qd+1,d)$ or $C_{q+1}$!) driven by **arborescence / branching-greedoid packing, Lucchesi–Younger / Woodall directed-cut packing, or oriented-matroid circuit-cocircuit Minty coloring / positive covector theorems** — strictly extending Pillar 9's double-cover matroid intersection and Pillar 19's rooted-forest mixed-volume theorem!
+
+3. **Oriented Matroids, Minty's Painting Lemma, Directed $q$-Flows / $q$-Tensions, & Sharp Blindness Barriers:**
+   - Associate to $D \in \mathrm{QFree}(q)$ its **graphic oriented matroid** $\mathcal{M}(D)$ (signed circuits = cycles, signed cocircuits = directed/signed cuts) and its **positive-circuit / $q$-girth oriented-matroid axioms** (`QFree(q)` $\iff$ every positive circuit $C \in \mathcal{C}^+(\mathcal{M}(D))$ has $|C| \ge q+1$!).
+   - Lift `LiteralAllQCH q` and `WeightedAllQCH q` directly to **abstract oriented matroids $\mathcal{M}$** with positive girth $\ge q+1$ (no positive circuit of size $\le q$): what is the exact **oriented-matroid / cocircuit-packing analogue of weighted CH**, does it hold for ALL **regular / unimodular** or **uniform / realizable** oriented matroids, or does it **FAIL on non-graphic oriented matroids** (just like Pillar 17's NC-CH failed in the quantum setting!)? Answer this sharply with exact proof or exact oriented-matroid counterexample!
+   - Construct sharp **Tutte / greedoid / oriented-matroid blindness pairs** on strong `QFree(q)` digraphs ($\forall q \ge 2$): e.g., strong `QFree(q)` pairs with identical undirected Tutte polynomials or identical rooted branching greedoid polynomials yet distinct $\delta^+$ or $v_q$!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg30_directed_greedoids_arborescences_oriented_matroids_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg30.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (testing exact greedoid polynomials, Edmonds cut minima & explicit arborescence packings, exact oriented-matroid circuit/cocircuit axioms & covector checks, exact substitutions, and all separation/blindness pairs — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg30_directed_greedoids_arborescences_oriented_matroids_allq/verify_astra_datg30.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
