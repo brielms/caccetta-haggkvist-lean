@@ -1,0 +1,41 @@
+You are Astra 6.3 Ultra operating autonomously on the Caccetta-Haggkvist Conjecture (CH) and Directed Algebraic & Topological Graph Theory (DATG) research repository `/mnt/c/Users/briel/OneDrive/Documents/lean-ch`.
+
+### Mission — Wave 5 Slot 2: Attacking Our Two Longest-Surviving Unbroken Gates — Unweighted All-$k$ `PB(k)`, Pure-Skew Pencil $E_\lambda$ ($\lambda \ge 1/2$), and Single-Vertex Balance `SVB-3`
+
+Among all 16 live open gates in `LeanCH/DATG/Capstone.lean` (`§6B`), two of the cleanest, longest-surviving, zero-violation gates have NOT yet been hit by Astra 6.3 Ultra with our Wave 1–4 tools:
+1. **Unweighted All-$k$ Power-Ball `PB(k)` (`Gate 3`, `305,697` LPs `0` viols):**
+   In every finite nonempty `QFree(k)` digraph $D$ ($k \ge 2$, no directed cycle of length $\le k$), does there exist a vertex $v$ with
+   $$k \, d^+(v) \le |B_k^-(v) \setminus \{v\}|,$$
+   where $B_k^-(v)$ is the set of vertices that can reach $v$ by a directed path of length $\le k$? (Note: `PB(k)` implies BOTH `LiteralAllQCH k` AND `LiteralAllQCH (k+1)` in 3 lines! Weighted `PB(k)` is equivalent to unweighted `PB(k)` via blowups, and is ALREADY proved in Lean for all tournaments (`k=2`), all 2-regular & 3-regular `QFree(k)` ($\forall k\ge 2$), all 4-regular `QFree(2..5)`, all vertex-transitive `QFree(k)` ($\forall k\ge 2$), and all $k$-unambiguous graphs.)
+2. **Pure-Skew Matrix Game $E_\lambda = E + \lambda(A - A^\top)$ ($\lambda \ge 1/2$) & Single-Vertex Balance `SVB-3` (`Gates 10 & 11`, `665,074` LPs `0` viols):**
+   On `QFree(2)` (oriented graphs, no digons), let $H_2(v)$ be the indicator of 2-step reachability (or $H_2 = \mathbf{1}_{A^2 > 0}$ without self-loops/digons), $E = 2A - H_2$ (check exact convention in `LeanCH/DATG/HalfRadius.lean` and `LeanCH/DATG/SkewPencilAndDeletion.lean`!).
+   - `v(M_{\mathrm{avg}}^{(3)}) \le 0` (`\lambda = 3/2`) on `QFree(3)` implies **unrestricted `LiteralCH3`** and is **100% equivalent** to ruling out unweighted `QFree(3)` (or `QFree(2)`) digraphs with exact single-vertex balance `SVB-3`: $5d^+(v) - d^-(v) - h^+(v) - h^-(v) = 4 \cdot \mathbf{1}_{v=r}$ (where $h^+(v) = |\{u \ne v : (A^2)_{vu} > 0\}|$ and $h^-(v) = |\{u \ne v : (A^2)_{uv} > 0\}|$).
+   - `v(E_{1/2}) \le 0` (`\lambda = 1/2`, i.e., $2M(1) = \overline{G}_4$) on `QFree(4)` implies **unrestricted `LiteralAllQCH 4`** AND **all-$n$ `WeightedEulerianCH4`**!
+
+Read `LeanCH/DATG/HalfRadius.lean`, `LeanCH/DATG/SkewPencilAndDeletion.lean`, `research/dag_ch/astra_ch_closure_ch3_ch4/report.md`, `research/dag_ch/wave14_s6_ch3_single_vertex_pe_ssg/report.md`, and `research/dag_ch/astra_w3_1_odd_even_return_and_connectivity_ch/report.md` to verify exact matrix definitions before proving or testing anything!
+
+### Concrete Research Targets (Prove Major New Closures OR Kill with Exact Rational Counterexamples!)
+
+**Target 1 — Unweighted & Weighted All-$k$ `PB(k)` With Wave 1–4 Weapons:**
+- **1A (Kill-or-Push Large-$k$ `PB(k)`!):** Remember `D42` killed `L02(q)` at $q \ge 7/8$ using `D21(3, 3q+1)` while `PB(k)` survived all small tests. FIRST, stress-test `PB(k)` ruthlessly on adversarial non-Eulerian, irregular, high-$k$ ($k=2..12$), multi-layer funnel, sawtooth, & `D83`/`D84`/`D87`-style constructions to see whether `PB(k)` actually breaks for some large $k$ (or on `QFree(2)` vs `QFree(k)`)!
+- **1B (New Unconditional All-$k$ `PB(k)` Theorems):** Using our Wave 1–4 tools (stationary odd/even return identities `W3 #1`, variance-allocation `Eq. 6` `W3 #2`, fragment/connectivity peeling `W3 #1 §3`/`W4 #1`, and reverse-ball packing):
+  - Close **ALL 4-regular `QFree(k)` for EVERY $k \ge 2$** (currently only proved for $k \le 5$!), OR prove an all-$k$ nonregular minimum-degree / connectivity `PB(k)` theorem (e.g., $\kappa \ge d-1$ or $\delta^+ \le 3$ for all $k$, or no-odd-cycle / no-even-cycle `PB(k)` for all $k$)!
+  - Check whether `PB(k)` holds for **ALL `QFree(k)` digraphs with no odd cycle $\le 2k-1$** or **no even cycle $\le 2k$** (matching `W3 #1 Thm 1` & `U6 Thm 2`!).
+
+**Target 2 — Decisive Kill-or-Prove Strike on `E_\lambda` ($\lambda \ge 1/2$) & `SVB-3` (`Gates 10 & 11`):**
+- **2A (Adversarial Stress-Test of `E_{1/2}`, `E_{3/2}`, & `SVB-3` on `QFree(2)` vs `QFree(3)`/`QFree(4)`):** Wait — remember `D87` JUST disproved unrestricted complementary-pencil `E(0) \le 0` for $q \ge 7$ on weighted paths, and `D83`/`D84` killed long-surviving pure-linear conjectures via `1,106`v / outerplanar gadgets! Test whether `v(E_{1/2}) \le 0` or `v(E_{3/2}) \le 0` (or `SVB-3` on `QFree(2)` WITH 3-cycles, vs `QFree(3)`!) actually admits a subtle counterexample on structured asymmetric/weighted/blowup/cone/layered/outerplanar digraphs! If you find an exact rational counterexample (with exact Farkas proof $M w > 0$ or $y \ge 0$), that's a HUGE anti-Zeno win; be careful to verify whether any hit is `QFree(2)`, `QFree(3)`, or `QFree(4)`!
+- **2B (New All-$n$ Theorems for `SVB-3` & `E_\lambda`):** Assuming `SVB-3` / `E_{3/2}` / `E_{1/2}` holds on `QFree(3)`/`QFree(4)`, prove genuinely new all-$n$ closure theorems — e.g.:
+  - Couple `SVB-3` ($5d^+ - d^- - h^+ - h^- = 4e_r$) with `W3 #2 Eq. (6)` or `W3 #1 Eq. (10)` ($C_4$-opposite identity) to rule out `SVB-3` on new broad non-TT-free / irregular `QFree(3)` classes (e.g., bounded $\Delta^+$, bounded in-degree excess, $\kappa \ge d-1$, or bounded $C_4$-opposite count)!
+  - Attack the exact signed-energy bisection cut equivalent to `v(E_\lambda) \le 0` (`L23`) on tournaments (for `E_{1/2}`, wait: what is `v(E_{1/2})` on tournaments? On tournaments `H_2` is almost full — check!) and on dense `QFree(3)`/`QFree(4)` classes!
+
+### Deliverables & Strict Hygiene
+1. Write a clear, publication-grade mathematical report to:
+   `research/dag_ch/astra_w5_2_pure_pb_k_and_allq_gbar_unification/report.md`
+2. Write a standalone, deterministic, exact-arithmetic (integer / `fractions.Fraction`, zero float-only proofs) verification script to:
+   `research/dag_ch/astra_w5_2_pure_pb_k_and_allq_gbar_unification/verify_astra_w5_2.py`
+3. **Mandatory runtime & memory discipline:**
+   - Run verification with:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_w5_2_pure_pb_k_and_allq_gbar_unification/verify_astra_w5_2.py`
+   - Keep peak Python memory usage strictly under **600 MB**.
+   - Must exit with code `0`, `0` warnings, and no `__pycache__`.
+4. **Brutal honesty:** Distinguish clearly between full all-order mathematical proofs, finite exact-arithmetic checks, and what remains open. Never overclaim.
