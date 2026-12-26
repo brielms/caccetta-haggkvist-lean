@@ -1,0 +1,51 @@
+You are an autonomous pure mathematician building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign mathematical discipline whose central flagship testbed is the **all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture (`LiteralAllQCH q`: $n \ge q\delta^+ + 1$; weighted game $v_q(D) = \max_{w\in\Delta}\min_i ((I + qA)w)_i \le 1$)**.
+
+# PURE SOVEREIGN DATG PILLAR 59 (`DATG #59`)
+## Directed Subshifts of Finite Type, Williams Strong Shift Equivalence, Dimension/Bowen–Franks Groups & Synchronizing Automata on `QFree(q)` (Every $q \ge 2$)
+
+### Strict Mandate & Style Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) ONLY.** Zero $q=3,4$ micro-casework, zero tournament constant-chiseling, zero hype or workflow jargon.
+- **Every main theorem must be natively all-$q$ ($q \ge 2$)** with complete, rigorous, self-contained mathematical proofs (explicitly distinguishing universal proofs from finite computer verification).
+- **Exact-arithmetic verification ONLY:** Write a single clean standalone verification script `research/dag_ch/astra_datg59_directed_sft_williams_sse_bowen_franks_sync_allq/verify_astra_datg59.py` using ONLY exact integer / `Fraction` / Smith-normal-form / polynomial / finite-automaton arithmetic (zero floating-point proofs, `< 600 MB` peak RSS, fast `< 20s`), and verify it with:
+  ```bash
+  /usr/bin/time -v env OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg59_directed_sft_williams_sse_bowen_franks_sync_allq/verify_astra_datg59.py
+  ```
+  Confirm `Exit status: 0`, `0` warnings, `0` `__pycache__`/`.pyc` artifacts!
+- **Deliverables:**
+  1. `research/dag_ch/astra_datg59_directed_sft_williams_sse_bowen_franks_sync_allq/report.md` (clean research-monograph prose, zero workflow jargon, exact numbered equations, explicit theorem statements & full proofs, open problems, exact verification summary).
+  2. `research/dag_ch/astra_datg59_directed_sft_williams_sse_bowen_franks_sync_allq/verify_astra_datg59.py`.
+  3. Concise final summary (auto-saved via `-o` to `final_msg.md`).
+
+---
+
+### Mathematical Program (Aim for 7–9 Deep, Original, Natively All-$q$ Theorems!)
+
+Build the sovereign **symbolic-dynamical, Williams shift-equivalence, and synchronizing-automaton** theory of `QFree(q)` digraphs (complementing Pillar 8's zeta functions & Pillar 14's graph $C^*$-algebras with the deep machinery of Lind–Marcus symbolic dynamics, Krieger dimension triples, Trahtman road-coloring/synchronization, and sliding-block factor codes!):
+
+1. **Williams Out-/In-Splitting, Strong Shift Equivalence (SSE), & Girth/$v_q$ Evolution on `QFree(q)`:**
+   - Study how **Williams elementary strong shift equivalences** ($A = RS,\ B = SR$), **state out-splittings**, **in-splittings**, and **amalgamations** interact with `QFree(q)` and the weighted CH game $v_q(D)$!
+   - Prove exact **splitting/amalgamation inequalities and invariants** for $v_q(D)$: when does an out-splitting/in-splitting preserve `QFree(q)`, strictly decrease vs. preserve $v_q(D)$, and what is the **minimal-order `QFree(q)` representative** in an SSE / SE conjugacy class?
+   - Compute exact **Bowen–Franks groups $\mathrm{BF}(A) = \mathbb{Z}^n/(I-A^\top)\mathbb{Z}^n$**, **dimension triples $(G_A, G_A^+, \delta_A)$**, and **Williams lag-1/lag-2 invariants** on $I(qd+1, d)$ and operadic substitutions $B[H_1, \dots, H_m]$!
+
+2. **Krieger Embedding, Finite-to-One Factor Codes & Magic Words on `QFree(q)`:**
+   - Recall Krieger's Embedding Theorem and Boyle's Lower-Entropy Factor Theorem for mixing SFTs: a `QFree(q)` digraph has **zero periodic orbits of period $\le q$**, automatically clearing the first $q$ periodic-point obstructions!
+   - Analyze **sliding-block / right-resolving / bi-resolving factor maps** between `QFree(q)` SFTs (especially onto tight intervals $I(qd+1, d)$ and cyclic shifts!), **constant-to-one covers**, and **exact minimal magic-word length / Fischer cover** of `QFree(q)` digraphs!
+
+3. **Synchronizing Automata, Trahtman Road Coloring & Černý Reset Thresholds on `QFree(q)`:**
+   - Every aperiodic out-regular `QFree(q)` digraph $D$ admits a **synchronizing coloring** (Trahtman 2009)!
+   - Determine the **exact minimum synchronizing reset-word length $\mathrm{rt}(I(qd+1, d))$** (and optimal synchronizing edge-colorings!) on tight intervals $I(qd+1, d)$ as explicit functions of $(q, d)$, AND prove **exact operadic substitution laws** for synchronizing reset words and Černý bounds under $B[H_1, \dots, H_m]$!
+   - Establish **sharp girth-$q+1$ lower bounds on synchronizing word length** for arbitrary aperiodic `QFree(q)` automata!
+
+4. **Genuine New Symbolic-Dynamical & Synchronizing Weighted All-$q$ CH Certificates ($\forall q \ge 2$):**
+   - Prove **at least 2–3 genuinely new, natively all-$q$ ($q \ge 2$) weighted CH theorems (`v_q(D) <= 1`, with exact rigidity characterization where sharp!)** — for instance:
+     - **State-splitting / amalgamation / Williams-descent weighted all-$q$ CH** (proving how an explicit right-resolving or bi-resolving factor / out-splitting certificate into a certified base or bounded-state-split target forces $v_q(D) \le 1$, strictly extending Pillar 35's homomorphisms and Pillar 9's voltage covers!),
+     - **Synchronizing / bounded-reset-word / stable-pair (Trahtman) weighted all-$q$ CH** (proving how a short synchronizing word or balanced road-coloring with short stability-pair contractions certifies $v_q(D) \le 1$ on irregular or prime non-normal `QFree(q)` digraphs!),
+     - **Parry-measure / Krieger-dimension-group / Bowen–Franks / right-resolving-factor weighted all-$q$ CH** (with explicit strong prime separation witnesses!).
+
+5. **Sharp Symbolic-Dynamical Obstructions & SSE / Bowen–Franks / Zeta Blindness Theorems ($\forall q \ge 2$):**
+   - Prove **exact all-$q$ blindness theorems** on strong `QFree(q)` digraphs: strong `QFree(q)` pairs that are **strongly shift equivalent (SSE — hence topologically conjugate SFTs with identical Artin–Mazur zeta function, identical dimension group triple $(G_A, G_A^+, \delta_A)$, identical Bowen–Franks group, identical Parry entropy, and identical periodic-orbit counts at EVERY length $k \ge 1$!)** yet strictly separate $v_q(D) = 1$ vs. strict slack $v_q(D) < 1$ (even at equal order $n$ and primality where possible!)!
+   - Identify what minimal finite-window / one-block-code invariant breaks SSE blindness!
+
+6. **Verify Everything in Exact Arithmetic & Report Honestly:**
+   - Every theorem, Williams $R, S$ factorizations ($A=RS, B=SR$), Smith normal form Bowen–Franks group, synchronizing reset-word check, substitution law, new CH certificate, strict separation witness, and SSE blindness pair must be checked in exact arithmetic in `verify_astra_datg59.py` across multiple $q \ge 2$.
+   - State clearly at the end that unrestricted all-$q$ CH remains open, and identify the sharpest open symbolic-dynamical problems for all-$q$ CH!
