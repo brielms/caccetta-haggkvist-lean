@@ -1,0 +1,51 @@
+You are Astra 6.3 Ultra operating autonomously on the Directed Algebraic & Topological Graph Theory (DATG) & All-$q$ Caccetta-Haggkvist (CH) research repository `/mnt/c/Users/briel/OneDrive/Documents/lean-ch`.
+
+### Mission — Pure DATG Pillar 12: Directed Chip-Firing, Sandpile Critical Groups $\operatorname{Jac}(D)$ & $q$-Shifted Jacobians $\operatorname{Jac}_q(D)$, Directed Matrix-Tree Theory, & Tropical Riemann-Roch on All-$q$ `QFree(q)` Digraphs
+
+**MANDATORY STRATEGIC FOCUS (PURE DATG + ALL-$q$ CH ONLY!):**
+- We are building **DATG (Directed Algebraic & Topological Graph Theory)** as the genuine directed counterpart to Baker-Norine chip-firing, sandpile/critical groups (Biggs, Dhar, Holroyd-Levine-Meszaros-Peres-Propp-Wilson), and Tutte's directed matrix-tree theory, aiming directly at **ALL-$q$ Caccetta-Haggkvist** ($n \ge q\delta^+ + 1$ and weighted $\min_v(w_v + q w(O(v))) \le \sum w_i$ for EVERY $q \ge 2$).
+- **STRICTLY FORBIDDEN:** No `q=3` or `q=4` non-Eulerian micro-casework, no decimal-chasing constant tweaks, no single-rung climbing. Pure, deep, **natively ALL-$q$ chip-firing, sandpile, & tropical-divisor theory** ONLY!
+
+### Mathematical Core: Two Natural Chip-Firing Systems on Every `QFree(q)` Digraph
+Read `research/dag_ch/astra_datg3_quiver_path_algebra_nullstellensatz_modq_allq/report.md` (§3) briefly to see the astonishing arithmetic discovery that sparked Pillar 12!
+On ANY finite strongly connected digraph $D = (V, E)$, there are **TWO canonical chip-firing / Jacobian lattices**:
+
+1. **The Classical Directed Sandpile / Critical Group (Eulerian & General Digraphs):**
+   - Out-Laplacian $L = D_{\mathrm{out}} - A$, whose reduced determinant counts spanning **in-arborescences** rooted at $r$ ($\kappa_r(D)$) by Tutte's Directed Matrix-Tree Theorem!
+   - The **directed sandpile group** (critical group / Picard torsion) is $\operatorname{Jac}(D, r) = \mathbb{Z}^{V\setminus\{r\}} / L_r \mathbb{Z}^{V\setminus\{r\}}$ of order $\kappa_r(D)$ (independent of $r$ when Eulerian!).
+   - Firing vertex $v$ sends 1 chip along each outgoing arc $v \to u$ and removes $d^+(v)$ chips from $v$; **Dhar's burning / rotor-router / chip-firing stabilization** governs winnable divisors, the **directed Baker-Norine rank $r_D(\mathcal{D})$**, and **directed gonality $\operatorname{gon}(D)$**!
+   - **KEY QUESTION:** What are the exact spanning-arborescence counts $\kappa(C_{qd+1}^{1..d})$, sandpile group structure $\operatorname{Jac}(C_{qd+1}^{1..d})$, directed gonality $\operatorname{gon}(C_{qd+1}^{1..d})$, and **directed Riemann-Roch / chip-firing bounds** for ALL $q \ge 2$ on `QFree(q)` digraphs?!
+
+2. **The Brand-New $q$-Shifted Caccetta-Haggkvist Chip-Firing System (`M_q = I + qA`)!**
+   - Look at `M_q = I + qA` from a **chip-firing / tropical-divisor** perspective:
+     - Define the **$q$-Jacobian group** $\operatorname{Jac}_q(D) = \mathbb{Z}^n / M_q \mathbb{Z}^n$ (finite Abelian group of order $|\det(I + qA)|$, ALWAYS coprime to $q$, in fact $|\det(I+qA)| \equiv \pm 1 \pmod{q^{q+1}}$!).
+     - In `DATG #3 Thm 4`, Astra ALREADY discovered that the order $h_R$ of the canonical divisor $[\mathbf{1}] \in \operatorname{Jac}_q(D)$ obeys an **EXPONENTIAL LOWER BOUND $h_R \ge 1 + qd + q^{1+\lfloor q/s\rfloor}$** whenever $x > 0$ and $s \ge 1$ rows have excess out-degree!
+     - Even more geometrically: **Weighted All-$q$ CH is literally a NON-WINNABILITY / NON-STABILIZATION THEOREM for a $q$-amplifying chip-firing game!**
+       - Suppose a player holds a total chip budget $W < 1$ (or integer divisor $w \in \mathbb{Z}_{\ge 0}^n$ with total degree $\deg(w) < N$) and wants EVERY vertex $v$ to collect score $w_v + q w(O(v)) \ge N$!
+       - Equivalently, in the **reverse chip-firing / dual game** (`M_q^\top p <= 1`), there is a **winning dual chip allocation** $p \ge 0$ ($\sum p_i = 1$) whose $q$-dispersed load $(I + qA^\top)p \le \mathbf{1}$ everywhere!
+       - And for **integer $q$-chip-firing**, what is the exact **directed $q$-gonality**, **parking-function / $G$-parking-function / superstable configuration bijection**, and **substitution formula for $\operatorname{Jac}(G[H_1,\dots,H_m])$ and $\operatorname{Jac}_q(G[H_1,\dots,H_m])$**?!
+
+### Concrete Pure-DATG & All-$q$ Research Targets
+
+**Target 1 — Directed Critical Groups, Spanning Arborescences, & Directed Gonality of Tight `QFree(q)` Families ($\forall q \ge 2$):**
+- **1A (Exact Arborescence & Critical Group Theory of $C_{qd+1}^{1..d}$ and Substitutions):** Compute and **PROVE** exact formulas for the spanning arborescence count $\kappa(D)$, critical group invariants / Smith normal form $\operatorname{Jac}(D)$, and $q$-Jacobian $\operatorname{Jac}_q(D)$ on:
+  1. Tight interval circulants $C_{qd+1}^{1,\dots,d}$ (and general $I(n, d)$),
+  2. Arbitrary directed lexicographic substitutions $G[H_1, \dots, H_m]$ (**prove exact Matrix-Tree & $q$-Jacobian Substitution Formulas!**),
+  3. Tight cycle-module substitutions $C_{qt+1}^{1..t}[C_{q+1}]$!
+- **1B (Directed Gonality, Dhar Burning, & Chip-Firing Bounds on `QFree(q)`):** Analyze **directed chip-firing winnability, Dhar's burning algorithm, superstable / $G$-parking configurations, and directed divisorial gonality $\operatorname{gon}(D)$** on `QFree(q)` digraphs ($\forall q \ge 2$)! Prove clean all-$q$ lower bounds on directed gonality / firing-time / arborescence growth forced by girth $> q$ (and compare $\operatorname{gon}(D)$ with minimum out-degree $\delta^+$ and connectivity $\kappa$!).
+
+**Target 2 — Chip-Firing / Parking-Function / Tropical-Divisor Formulations of All-$q$ CH ($\forall q \ge 2$):**
+- **2A (Directed Rotor-Router / Dollar Game / $q$-Stabilization All-$q$ CH Theorems):** Formulate a clean **chip-firing / dollar-game / potential-stabilization** sufficient criterion for weighted all-$q$ CH (e.g., via terminating $q$-firing sequences, superstable / parking-function duals, or **directed Riemann-Roch / canonical-divisor inequalities** on Eulerian & non-Eulerian `QFree(q)` digraphs!) and prove genuinely new **ALL-$q$ theorems**!
+- **2B (Structure of $\operatorname{Jac}_q(D)$ & Honest Obstructions):** Push `DATG #3`'s $\operatorname{Jac}_q(D)$ arithmetic further — study the exact cyclic-group / Smith-factor structure of $\operatorname{Jac}_q(D)$ on tight vs. slack `QFree(q)` digraphs, test whether the **canonical divisor $[\mathbf{1}] \in \operatorname{Jac}_q(D)$** or **directed Riemann-Roch genus $g_{\mathrm{dir}}(D) = |E| - |V| + 1$** yields new all-$q$ obstructions to CH violations, and identify honestly where chip-firing alone hits barriers!
+
+### Deliverables & Strict Hygiene
+1. Write a deep, publication-grade mathematical report (ready for the DATG Monograph!) to:
+   `research/dag_ch/astra_datg12_tropical_geometry_chip_firing_and_directed_sandpiles_allq/report.md`
+2. Write a standalone, deterministic, exact-arithmetic (integer / `fractions.Fraction`, exact Smith normal forms, Kirchhoff determinants, Dhar burning & chip-firing checks, zero float-only proofs) verification script to:
+   `research/dag_ch/astra_datg12_tropical_geometry_chip_firing_and_directed_sandpiles_allq/verify_astra_datg12.py`
+3. **Mandatory runtime & memory discipline:**
+   - Run verification with:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg12_tropical_geometry_chip_firing_and_directed_sandpiles_allq/verify_astra_datg12.py`
+   - Keep peak Python memory usage strictly under **600 MB**.
+   - Must exit with code `0`, `0` warnings, and no `__pycache__`.
+4. **Brutal honesty:** Distinguish clearly between all-$q$ proofs, exact finite computations, genuine obstructions, and open conjectures.
