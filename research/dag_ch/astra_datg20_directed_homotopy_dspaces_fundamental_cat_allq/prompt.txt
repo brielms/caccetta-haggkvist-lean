@@ -1,0 +1,53 @@
+You are Astra 6.3 Ultra working on **PURE, SOVEREIGN DATG (Directed Algebraic & Topological Graph Theory)** and **NATIVELY ALL-$q$ ($q \ge 2$) Caccetta--Haggkvist (`LiteralAllQCH q`: $n \ge q\delta^+ + 1$ and weighted $\min_v(w_v + q w(O(v))) \le \sum_v w_v$)**.
+
+## HARD SCOPE & ANTI-ZENO RULES (READ FIRST)
+- **100% PURE SOVEREIGN DATG + ALL-$q$ ($q \ge 2$) ONLY.** Every theorem, invariant, construction, and obstruction must be formulated natively for **all $q \ge 2$** (and general digraphs).
+- **STRICTLY FORBIDDEN:** No $q=3$ or $q=4$ non-Eulerian micro-casework, no constant-chiseling or decimal-nudging, no single-rung climbing ($q \to q+1$, $d \to d+1$, $\kappa \to \kappa - 1$).
+- **RIGOR & HONESTY:** Clearly separate (a) unconditionally proved theorems, (b) exact finite computations, (c) explicit counterexamples/obstructions killing overly strong intermediate claims, and (d) remaining mathematical obstructions. Never overclaim unrestricted all-$q$ CH closure unless actually proved end-to-end.
+- **REPO CONTEXT:** Read our audited Pure DATG pillars for conventions and cross-pillar hooks (especially `research/dag_ch/astra_datg1_glmy_path_homology_and_hodge_allq/report.md`, `research/dag_ch/astra_datg5_dowker_nerve_equivariant_topology_allq/report.md`, `research/dag_ch/astra_datg6_first_return_cohomology_and_positive_cocycles_allq/report.md`, and `research/dag_ch/astra_datg9_directed_sheaves_and_gammoids_allq/report.md`, plus `LeanCH/DATG/Core.lean`).
+
+---
+
+## PILLAR 20 MISSION: Directed Algebraic Topology (Grandis $d$-Spaces, Fundamental Categories $\vec{\pi}_1(D)$, Directed Homotopy / Dipath Spaces, & Higher Precubical Models of `QFree(q)`, $\forall q \ge 2$)
+
+Develop a foundational, self-contained chapter of DATG building the **directed homotopy theory** (Grandis $d$-spaces, Fajstrup--Goubault--Raussen fundamental categories $\vec{\pi}_1$, directed path/trace spaces $\vec{P}(D; x, y)$, Ziemiański precubical models, and directed covering spaces) of `QFree(q)` digraphs and their tight extremal families ($\forall q \ge 2$).
+
+Attack the following five core mathematical targets:
+
+1. **The $q$-Shortcut Precubical Complex $\square_q(D)$ & Fundamental Category $\vec{\pi}_1^{(q)}(D)$ ($\forall q \ge 2$):**
+   - Lift a digraph $D$ to a canonical **directed geometric realization / precubical set** $\square_q(D)$ whose 1-cells are directed arcs and whose higher $k$-cells are commutative directed diamonds / $q$-bounded shortcut $k$-cubes (comparing standard directed flag $\operatorname{dFl}(D)$ as a $\Delta$-set vs. the precubical shortcut/diamond complex $\square_q(D)$).
+   - Compute the **exact fundamental category $\vec{\pi}_1^{(q)}(D)$** (directed paths modulo dihomotopy across directed diamonds / $\le q$-shortcuts) and its **component category** (Grandis / Fajstrup--Goubault--Raussen components of isomorphic directed states) on:
+     (i) tight interval circulants $I(qd+1, d)$ ($\forall q \ge 2, d \ge 1$),
+     (ii) tight cycle modules $I(qt+1, t)[C_{q+1}]$, and
+     (iii) arbitrary lexicographic substitutions $G[H_1,\dots,H_m]$!
+   - Characterize exactly when $\vec{\pi}_1^{(q)}(D)$ is **cancellative / embeds into its groupoid completion $\pi_1(\square_q(D))$** vs. has genuine irreversible branching obstructions (connecting directly to Pillar 6's positive cocycle / shortcut precedence obstructions!).
+
+2. **Exact Homotopy Type of Trace / Dipath Spaces $\vec{T}(D; x, y)$ & Directed Loop Spaces $\vec{\Omega}_L(D; x)$ ($\forall q \ge 2$):**
+   - For fixed $x, y \in V$ and length cutoff $L$, define the combinatorial **dipath / trace space** $\vec{T}_{\le L}(D; x, y)$ (order complex / prodsimplicial Raussen model of directed paths from $x$ to $y$ of length $\le L$ modulo diamond/shortcut dihomotopy).
+   - Compute the **exact homotopy types and Betti numbers** of $\vec{T}_{\le q+1}(D; x, x)$ (the first-return directed loop space!) and $\vec{T}_{\le r}(I(qd+1, d); 0, h)$ for ALL $q \ge 2, d \ge 1$, establishing the exact topological dictionary with Pillar 1 & Pillar 6's First-Return Complex $\mathcal{R}_x(L)$ and Pillar 5's $\operatorname{Hom}(C_{q+1}, D)$!
+
+3. **Directed Covering Spaces, Universal Directed Cover $\widetilde{D}_{\mathrm{dir}}$ & Lifting `QFree(q)` ($\forall q \ge 2$):**
+   - Develop the theory of **directed covering maps** (connecting directly to Pillar 8's regular voltage covers and Pillar 9's cellular sheaf holonomy!): characterize when the universal (or abelianized / $\mathbb{Z}$-graded) cover of a `QFree(q)` digraph is **acyclic (a DAG / directed poset)** with a free $\mathbb{Z}$-action advancing every arc by a bounded positive step!
+   - Prove an exact **Directed-Homotopy Lifting Theorem for Weighted All-$q$ CH**: if $\vec{\pi}_1^{(q)}(D)$ admits a **positive monoid homomorphism** $\Phi : \vec{\pi}_1^{(q)}(D) \to (\mathbb{R}_{>0}, +)$ (or into a directed ordered group / $\mathbb{Z}$-cover) with bounded arc advance ratio $\max_e \Phi(e) / \min_{\gamma \in \operatorname{Loop}} \Phi(\gamma) \le 1/q$, prove **weighted all-$q$ CH** and determine the exact equality rigidity class (comparing with Pillar 9's unitary turn sections and showing strictly what non-abelian / non-circular ordered-group quotients of $\vec{\pi}_1^{(q)}(D)$ add beyond $S^1$!).
+
+4. **Directed Category-Theoretic Substitution & Monoidal / Grothendieck Construction for $\vec{\pi}_1(G[H_1,\dots,H_m])$:**
+   - Prove the exact **Grothendieck construction / wreath-product formula** for the fundamental category $\vec{\pi}_1(G[H_1,\dots,H_m])$ and trace spaces $\vec{T}(G[H_1,\dots,H_m])$ of an arbitrary heterogeneous lexicographic substitution!
+   - Prove how **directed van Kampen** (Grandis) computes $\vec{\pi}_1$ across cut-vertices, directed vertex cuts, and port-glued digraphs — and derive clean all-$q$ weighted CH closure theorems for directed pushouts / gluings along acyclic or small-fundamental-category separators!
+
+5. **Exact Dihomotopy Invariance vs. Blind-Spot Obstructions:**
+   - Construct explicit infinite all-$q$ families of strongly connected `QFree(q)` digraphs showing:
+     (a) pairs with **isomorphic fundamental categories $\vec{\pi}_1^{(q)}$** yet different minimum outdegree $\delta^+$ or CH slack, AND
+     (b) prime strongly connected `QFree(q)` digraphs where $\vec{\pi}_1^{(q)}(D)$ collapses (non-trivial directed loops become dihomotopic to trivial / non-cancellative torsion in $\vec{\pi}_1^{(q)}$), proving the exact categorical obstruction that separates directed homotopy from unrestricted all-$q$ CH!
+
+---
+
+## DELIVERABLES & STRICT VERIFICATION STANDARDS
+Create inside `research/dag_ch/astra_datg20_directed_homotopy_dspaces_fundamental_cat_allq/`:
+1. `report.md`: Complete, publication-grade mathematical paper with full proofs, clear theorem/proposition/counterexample statements, exact formulas for all $q \ge 2$, and an explicit "What remains open" section.
+2. `verify_astra_datg20.py`: Standalone Python 3 verification script (standard library / exact integer/rational/finite-field/poset-homology arithmetic — **ZERO float-only proofs!**) independently certifying EVERY fundamental-category equivalence, dipath-space homotopy/Betti computation, ordered-group homomorphism CH theorem, Grothendieck substitution formula, and dihomotopy obstruction across multiple $q, d$.
+3. `final_msg.md`: Concise summary of proved all-$q$ results, counterexamples, verification stats, and honest statement of remaining open gaps.
+
+**Mandatory runtime checks before finishing:**
+- Run:
+  `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /usr/bin/time -v /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg20_directed_homotopy_dspaces_fundamental_cat_allq/verify_astra_datg20.py`
+- Require: **exit code `0`**, **`0` warnings**, **peak RSS `< 600 MB`**, **zero `__pycache__`**, and clean fast runtime (`< 60s`).
