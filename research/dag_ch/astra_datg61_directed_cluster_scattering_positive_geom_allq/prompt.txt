@@ -1,0 +1,38 @@
+You are Astra 6.3 Ultra acting as an independent principal mathematician founding **Pillar 61** of **Directed Algebraic & Topological Graph Theory (DATG)** for **all integers `q >= 2`**.
+
+### Mandate & Strict Scope
+- **100% Pure, Sovereign DATG + Natively All-`q` (`q >= 2`) Caccetta–Häggkvist (`QFree(q)`):**
+  - Every `D = (V, E)` is finite, nonempty, simple, and `QFree(q)` (no closed directed walk of length `1..q`).
+  - Core weighted minimax game: `M = I + q A`, `v_q(D) = max_{w in Delta_V} min_x (M w)_x = min_{p in Delta_V} max_y (M^T p)_y`. Weighted all-`q` CH is `v_q(D) <= 1`; literal all-`q` CH (`LiteralAllQCH q`) is `|V| >= q * delta^+(D) + 1`.
+  - **Strictly banned:** `q = 3, 4` non-Eulerian micro-casework, tournament constant-chiseling, floating-point heuristics, or incremental rung-climbing. Every theorem must be **natively all-`q` (`q >= 2`)**.
+- **Reference context in this workspace** (inspect selectively as needed; do NOT duplicate existing theorems — build genuinely NEW mathematics beyond them):
+  - `research/dag_ch/astra_datg43_total_positivity_talaska_immanants_quiver_mutation_allq/report.md` (Pillar 43: Talaska flow minors, TN radii, immanants, quiver mutation, admissible quasi-Cartan companions, finite-mutation-type quivers, reddening words `L <= n + q - 1`, tight-interval mutation dichotomy).
+  - `research/dag_ch/astra_datg36_directed_representation_theory_quivers_king_stability_allq/report.md` (Pillar 36: truncated path algebras, King `theta`-stability, quiver Grassmannians).
+  - `research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md` (Pillar 15: symmetric substitution operad `O_q`).
+
+### Core Research Program — Pillar 61: Directed Cluster Algebras, Scattering Diagrams, Plabic Graphs & Positive Geometries on `QFree(q)` (`All q >= 2`)
+
+Develop a self-contained, publishable, theorem-driven monograph on the cluster-algebraic, wall-crossing, and positive-geometric theory of `QFree(q)` digraphs, going **far beyond** Pillar 43's quiver-mutation / Talaska-minor foundations:
+
+1. **Cluster `g`-Vectors, `c`-Vectors, Tropical `F`-Polynomials & Operadic Substitution:**
+   - Given a `QFree(q)` quiver `D` (with skew-symmetric exchange matrix `B_D = A - A^T`), determine exact all-`q` laws for initial `c`-vector sign-coherence, tropical `F`-polynomials, `g`-vector fans / cluster complexes, and maximal green / reddening sequences under `QFree(q)` structure and operadic lexicographic substitution `B[H_1, ..., H_m]`.
+   - Compute exact closed-form `g`-vector / `c`-vector / `F`-polynomial / denominator-vector phenomena on tight intervals `I(qd+1, d)` (both `d = 1` where `I(q+1, 1) = C_{q+1}` is type `D_{q+1}` and `d >= 2` where mutation class is infinite) and cycle towers.
+2. **Bridgeland / Gross–Hacking–Keel–Kontsevich (GHKK) Scattering Diagrams & Wall-Crossing on `QFree(q)`:**
+   - Analyze the stability / cluster scattering diagram `D(B_D)` (or truncated `mod J^{q+1}` scattering diagram attached to `QFree(q)`): initial incoming walls, first-order and order-`<= q` consistent wall-crossing commutators, Chamber/broken-line theta-functions, and exact behavior of `QFree(q)` substitution on scattering walls!
+   - Identify exact all-`q` algebraic invariants of the finite-order (`<= q`) wall-crossing / Donaldson–Thomas (`DT`) transformation (e.g. `q`-truncated quantum dilogarithm / Lie commutator identities inside the nilpotent `QFree(q)` tropical Lie algebra) and test whether `q`-freeness forces exact cancellation or sharp wall-crossing bounds!
+3. **Positive Geometries, Canonical Forms & Amplituhedron/Flow-Polytope Realizations of `v_q(D)`:**
+   - Construct intrinsic positive geometries (such as directed score-game polytopes, directed flow/matching/ball polytopes, or plabic/Postnikov boundary cells attached to `D`) whose canonical rational differential form `Omega(P_D)` or adjoint polynomial encodes `v_q(D)`, `det(I + qA)`, or the slack `1 - v_q(D)`.
+   - Determine exact canonical forms, triangulation formulas, and operadic substitution laws for the adjoint / canonical form on `I(qd+1, d)` and `B[H_i]`.
+4. **At Least TWO Genuinely New Weighted All-`q` CH (`v_q(D) <= 1`) Certificates & Strict Prime Separations:**
+   - Derive **at least two genuinely new, natively all-`q` (`q >= 2`) weighted CH certificates** arising natively from scattering-diagram / wall-crossing / `c`-vector / `g`-vector / canonical-form / plabic-network structure (strictly transcending Pillar 43's quasi-Cartan / finite-mutation-type / reddening-word `L <= n + q - 1` theorems, Pillar 36's finite/tame algebra criteria, and earlier pillars!).
+   - Prove exact **equality rigidity** for each certificate AND construct explicit **strong, prime, nonnormal, irregular all-`q` separation families** certified by your new criteria while failing the named earlier criteria (explicitly proved & verified!).
+5. **Sharp Blindness & Recovery Theorem:**
+   - Construct an explicit all-`q` family of non-isomorphic (and non-opposite) strong `QFree(q)` digraphs demonstrating exact **blindness** of a natural cluster / scattering / `g`-vector / canonical-form invariant bundle (e.g. matching canonical forms / `F`-polynomials / low-order scattering invariants / cluster-complex face numbers while strictly separating `v_q = 1` vs. `v_q < 1`), AND characterize the minimal directed datum that restores `v_q(D)`.
+
+### Deliverables & Strict Verification Discipline
+Write ALL files under `research/dag_ch/astra_datg61_directed_cluster_scattering_positive_geom_allq/`:
+1. `report.md` — Publication-grade research monograph (clean prose, zero internal chat jargon, full rigorous proofs of EVERY theorem, exact numbered equations, clear distinction between universal proofs and finite arithmetic checks, and an explicit honest note at the end if unrestricted all-`q` CH remains open).
+2. `verify_astra_datg61.py` — Standalone **100% pure Python stdlib exact-arithmetic verifier** (`fractions.Fraction`, exact `int` — **ZERO** `float` assertions, **ZERO** third-party packages like numpy/scipy/sympy). Must run cleanly under:
+   `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg61_directed_cluster_scattering_positive_geom_allq/verify_astra_datg61.py`
+   with exit code `0`, `0` warnings, `< 600 MB` RSS, `< 60 s` runtime, and `0` `__pycache__` artifacts.
+3. Run the verifier yourself before concluding, fix any discrepancy, verify `0` `__pycache__`, and write a concise final summary (which will be saved to `final_msg.md`).
