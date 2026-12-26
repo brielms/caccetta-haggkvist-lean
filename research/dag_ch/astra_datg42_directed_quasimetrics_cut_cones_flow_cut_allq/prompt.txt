@@ -1,0 +1,53 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 42: Directed Quasimetric Geometry, Directed Cut Cones ($\mathrm{DCUT}_n$ vs. $\mathrm{QMET}_n$), Asymmetric Metric Embeddings & Directed Multicommodity Flow-Cut Duality on `QFree(q)` (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every quasimetric theorem, cut-cone separation, embedding distortion bound, flow-cut duality result, and weighted CH criterion MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #4** (`research/dag_ch/astra_datg4_beyond_hamidoune_submodular_isoperimetry_allq/report.md`): Submodular Lovász extension, base polytope, directed Cheeger, integral ball-packing transversals.
+- **DATG #7** (`research/dag_ch/astra_datg7_directed_ricci_curvature_and_magnitude_allq/report.md`): Directed Lin–Lu–Yau Ricci curvature and Leinster metric-space magnitude.
+- **DATG #19** (`research/dag_ch/astra_datg19_polyhedral_tropical_ehrhart_lorentzian_allq/report.md`): Score polytopes, unimodular min-plus distance polytropes $\mathcal{L}$, tropical rank.
+- **DATG #28** (`research/dag_ch/astra_datg28_directed_optimal_transport_sinkhorn_schrodinger_allq/report.md`): Directed optimal transport, Sinkhorn scaling, sharp round-trip Wasserstein $W+W^{\mathrm{rev}} \ge h\widehat{B}_1(m/h)$.
+
+## Core Research Agenda for Pillar 42 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **The `QFree(q)` Shortest-Path Quasimetric $d_D \in \mathrm{QMET}_n$ vs. the Directed Cut Cone $\mathrm{DCUT}_n$ ($\forall q \ge 2$):**
+   - On a strongly connected `QFree(q)` digraph $D$, the directed shortest-path distance $d_D : V \times V \to \mathbb{Z}_{\ge 0}$ is a finite **quasimetric** (satisfying $d_D(x,x)=0$, $d_D(x,z) \le d_D(x,y)+d_D(y,z)$, and the **directed girth separation** $d_D(x,y) + d_D(y,x) \ge q+1$ for all $x \ne y$!).
+   - Recall the **directed cut cone** $\mathrm{DCUT}_n = \operatorname{cone}\{ \delta_S : \emptyset \ne S \subsetneq V \}$, where $\delta_S(x,y) = \mathbf{1}[x \in S,\, y \notin S]$ is the elementary directed cut quasimetric (equivalently, $\ell_1$-embeddable quasimetrics $d(x,y) = \sum_k c_k (f_k(x) - f_k(y))_+$ with $c_k \ge 0$!).
+   - **Exact Membership & Distortion of $I(qd+1,d)$ and Substitutions in $\mathrm{DCUT}_n$:** Determine precisely **when $d_D \in \mathrm{DCUT}_n$** (for $I(qd+1,d)$, for $C_{q+1}$, for substitutions $G[H_1,\dots,H_m]$, and for truncated quasimetrics $\min(d_D, R)$!), compute the **exact directed $\ell_1$-distortion** $c_1^{\mathrm{dir}}(d_D)$ (and its exact linear-program dual, the **directed hypermetric / negative-type inequalities** separating $d_D$ from $\mathrm{DCUT}_n$!), and establish the **exact substitution law** for $\mathrm{DCUT}_n$-membership and directed $\ell_1$-distortion!
+
+2. **Asymmetric Sparsest Cut, Directed Multicommodity Flow-Cut Gaps & Seymour Feedback-Arc-Set Duality on `QFree(q)` ($\forall q \ge 2$):**
+   - For any demand matrix $R \ge 0$ (especially the **canonical arc-reversal demand** $R = A^\top$ demanding unit flow from head $y$ back to tail $x$ for every arc $x \to y$, or the **all-pairs demand** $R = J - I$!), compare:
+     - the **maximum concurrent directed multicommodity flow** $\mathrm{MCF}(D, R)$,
+     - the **fractional directed sparsest cut** over $\mathrm{QMET}_n$ (the dual LP $\min_{d \in \mathrm{QMET}_n} \frac{\sum_{e} c(e) d(e)}{\sum_{x,y} R_{xy} d(x,y)}$), and
+     - the **integral directed sparsest cut** over $\mathrm{DCUT}_n$ ($\min_{\emptyset \ne S \subsetneq V} \frac{c(\partial^+ S)}{R(S, V\setminus S)}$)!
+   - Compute the **exact flow-cut gap** on $I(qd+1,d)$, on substitutions $G[H_i]$, and on prime non-normal `QFree(q)` families; relate **directed multicut / feedback arc set (FAS) fractional-vs-integral packing** on `QFree(q)` (where every directed cycle has length $\ge q+1$, so $\tau^*_{\mathrm{FAS}}(D) \le |E|/(q+1)$!) to $v_q(D)$!
+
+3. **Asymmetric Metric Embeddings into Directed Trees, Ultrametrics & $\ell_2^2$-Negative-Type Quasimetrics ($\forall q \ge 2$):**
+   - Study **probabilistic embeddings of $(V, d_D)$ into directed trees / arborescences / hierarchical quasimetrics** (non-contracting distributions over directed tree metrics / directed ultrametrics) and **Charikar–Makarychev–Makarychev directed $\ell_2^2$ triangle-inequality SDP embeddings**!
+   - Compute exact distortion lower and upper bounds on $I(qd+1,d)$ and prime `QFree(q)` expanders (linking cleanly to Pillar 18's directed expanders!), proving sharp separation between $\mathrm{DCUT}_n$, $\mathrm{QMET}_n$, and directed $\ell_2^2$!
+
+4. **Directed Cut-Cone / Quasimetric Weighted All-$q$ CH Criteria, Rigidity, & Exact Quasimetric Blindness ($\forall q \ge 2$):**
+   - Derive **genuinely new all-$q$ ($q \ge 2$) weighted CH sufficient conditions** ($v_q(D) \le 1$) from:
+     1. **Directed cut-cone ($\mathrm{DCUT}_n$) embeddability** of the shortest-path quasimetric $d_D$ or a truncated/weighted quasimetric $d$ satisfying $d(x,y) \le 1$ on arcs $x \to y$ and $d(x,y) + d(y,x) \ge q+1$ (with exact positive-weight equality rigidity!),
+     2. **Directed multicommodity flow / sparsest-cut certificates** (expressing $v_q(D) \le 1$ via concurrent reversal flow or directed feedback-set cut bounds, certifying irregular prime `QFree(q)` families!), and
+     3. **Directed hypermetric / oriented-cut relaxation thresholds**!
+   - **Exact Quasimetric / Cut-Cone Blindness & Obstructions:** Determine whether two strong `QFree(q)` digraphs can share identical directed cut-cone distortion, identical directed sparsest cut, identical symmetrized metric $d_D(x,y) + d_D(y,x)$, OR even identical multiset of pairwise directed distances $\{d_D(x,y)\}$ while strictly differing in exact $v_q(D)$ — proving sharp blindness / reconstruction theorems with exact rational certificates!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg42_directed_quasimetrics_cut_cones_flow_cut_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg42.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (computing exact shortest-path quasimetrics $d_D$, exact $\mathrm{DCUT}_n$ membership decompositions & separating dual hypermetric / facet inequalities, exact directed $\ell_1$-distortions, exact directed multicommodity flow & sparsest-cut optima via exact rational simplex / LP dual verification, exact substitution laws, exact rational minimax $v_q(D)$ certificates, and all CH / rigidity / separation / blindness witnesses — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg42_directed_quasimetrics_cut_cones_flow_cut_allq/verify_astra_datg42.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
