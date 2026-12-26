@@ -1,0 +1,34 @@
+You are Astra 6.3 Ultra acting as an independent principal mathematician launching **DATG Pillar 69 (Focused All-`q` Strike on Pillar 60's Target #1: Single-Coordinate Coherent Entropy `Q_1` & Non-Supermodular Matrix-Exponential Bounds on `QFree(q)`, All `q >= 2`)**.
+
+### Mandate & Strict Scope
+- **100% Pure, Sovereign DATG + Natively All-`q` (`q >= 2`) Caccetta–Häggkvist (`QFree(q)`):**
+  - Every `D = (V, E)` is finite, nonempty, simple, and `QFree(q)` (no closed directed walk of length `1..q`).
+  - Core weighted minimax game: `M = I + q A`, `v_q(D) = max_{w in Delta_V} min_x (M w)_x = min_{p in Delta_V} max_y (M^T p)_y`. Weighted all-`q` CH is `v_q(D) <= 1`.
+  - **Strictly banned:** `q = 3, 4` micro-casework, floating-point heuristics, or Zeno. Every theorem must be **natively all-`q` (`q >= 2`)**.
+- **Required prior context (READ FIRST):**
+  - `research/dag_ch/astra_datg60_grand_50pillar_synthesis_and_allq_strike3/report.md` (Pillar 60, especially §3: Theorem A refuting `Q_a` for all `a >= 2`, Proposition A proving all monotone supermodular set functions and all `<= 3`-vertex summands satisfy `q f(O_i) <= f(C_i)`, and §9 Target #1!).
+  - `research/dag_ch/astra_datg52_directed_quantum_info_nonlocal_games_npa_allq/report.md` (Pillar 52, Theorem 7: coherent-successor quantum entropy game `e^{Gamma_a(D)} = inf_{H=H^*} max_i Z_H(C_i)/Z_H(O_i)`).
+
+### Core Research Mission — Decide `Q_1` (`a = 1`, Single-Coordinate `H in Herm(C^V)`) Across All `q >= 2`!
+
+In Pillar 60, Theorem A broke `Q_a` (`Z_H(C_i) < q Z_H(O_i)` for all `i`) on a hereditarily weighted-CH `QFree(q)` graph for every `q >= 2` and every block dimension `a >= 2` by placing the 4-coordinate non-supermodular kernel on coordinate 1 and an equalizer diagonal `diag(log z_j)` on coordinate 2. **Without a 2nd coordinate (`a = 1`, one scalar per vertex, `H` an `n x n` Hermitian matrix), `Q_1` asks:**
+> *For every `q >= 2` and every sinkless `QFree(q)` digraph `D` (especially hereditarily weighted-CH `D`), does every Hermitian `H in Herm(C^V)` satisfy `max_i Z_H(C_i)/Z_H(O_i) >= q`, where `Z_H(S) = tr exp(H[S])`?*
+
+Execute a decisive, publication-grade mathematical investigation:
+1. **Direct Refutation OR Proof Attempt on `Q_1` (`a = 1`):**
+   - **Path A (Refutation — test first & ruthlessly!):** Can the scalar equalizer correction of Pillar 60 `(A3)` be **absorbed directly into a single `n x n` real symmetric or complex Hermitian matrix `H` on `V` itself** (for example by using vertex-disjoint copies / block-diagonal embeddings of the 4-coordinate widget inside a larger `QFree(q)` graph, by tuning diagonal entries of a single `H` directly on the tight interval/substitution graph, or by exploiting complex Hermitian phases / cyclic symmetries on `C_{q+1}[U]` where every vertex is equivalent or only a few orbits exist)?
+   - If you find an explicit finite `a = 1` counterexample for all `q >= 2` (or for specific `q`), prove it with **100% rigorous analytic inequalities + exact rational arithmetic verification** (ZERO floats!), determine whether it holds on **strong, prime, irregular, nonnormal, hereditarily weighted-CH** graphs at both `v_q = 1` and `v_q < 1`, AND determine the **exact minimum order / vertex-interaction threshold** for an `a = 1` breach!
+   - **Path B (If `Q_1` resists refutation):** Prove sharp structural theorems bounding `Gamma_1(D)` from below on broad non-trivial classes of `QFree(q)` digraphs (beyond diagonal, nonnegative off-diagonal, and `<= 3`-vertex summands!), classify all exact classes where `Q_1` holds unconditionally (including general complex phases, banded/circulant/equitable-partition `H`, or rank-constrained `H`), and pinpoint the exact matrix-exponential submodularity obstruction!
+2. **Exact Non-Supermodularity Anatomy of `Z_H(S) = tr exp(H[S])` & Generalized Operator Functions `tr f(H[S])`:**
+   - Completely classify which convex operator functions `f` (e.g. `e^x`, `x^p`, `(1-tx)^{-1}`, matrix resolvents, log-determinant) preserve or break supermodularity on 4-vertex compressions and in the `Q_1` game `max_i tr f(H[C_i]) / tr f(H[O_i])`!
+   - Establish **at least ONE genuinely new weighted all-`q` CH (`v_q(D) <= 1`) certificate** arising from supermodular / operator-monotone / matrix-compression partition functions (using Proposition A's supermodular-majorant duality `(A14)–(A15)` directly on `QFree(q)`!) with exact equality rigidity and a strong prime nonnormal separation family!
+3. **Sharp Comparison with `Q_a`, `K`, `U`, `E`, `F_1`, and `W`:**
+   - Complete the exact implication arrows involving `Q_1` (and `a = 1` complex vs. real symmetric `H`) inside Pillar 60's §6 lattice, and identify the exact minimal strengthening/modification of `Z_H(S)` (e.g. trace of compressed inverse/resolvent, permanent, or supermodular envelope) that DOES stay valid on all hereditarily weighted-CH digraphs!
+
+### Deliverables & Strict Verification Discipline
+Write ALL files under `research/dag_ch/astra_datg69_single_coord_coherent_q1_and_operator_supermod_allq/`:
+1. `report.md` — Publication-grade research monograph (clean prose, zero internal chat jargon, full rigorous proofs of EVERY theorem, exact numbered equations, clear separation of universal proofs vs. finite exact checks, honest closing status).
+2. `verify_astra_datg69.py` — Standalone **100% pure Python stdlib exact-arithmetic verifier** (`fractions.Fraction`, exact `int` — **ZERO** `float` assertions, **ZERO** third-party packages). Must run cleanly under:
+   `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg69_single_coord_coherent_q1_and_operator_supermod_allq/verify_astra_datg69.py`
+   with exit code `0`, `0` warnings, `< 600 MB` RSS, `< 60 s` runtime, and `0` `__pycache__` artifacts.
+3. Run the verifier yourself before concluding, fix any discrepancy, verify `0` `__pycache__`, and write a concise final summary (saved to `final_msg.md`).
