@@ -1,0 +1,52 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 41: Directed Potential Theory, Non-Reversible Harmonic Capacity (Gaudillière–Landim Variational Principles), Kemeny's Constant, Group-Inverse Green Functions & $p$-Modulus Extremal Length on `QFree(q)` (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every potential-theoretic identity, hitting-time / Kemeny bound, capacity variational principle, $p$-modulus theorem, and blindness/obstruction construction MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #12** (`research/dag_ch/astra_datg12_tropical_geometry_chip_firing_and_directed_sandpiles_allq/report.md`): Directed sandpiles, chip firing, exact interval gonality, dual-interval Jacobian bridge, killed-Laplacian potentials.
+- **DATG #18** (`research/dag_ch/astra_datg18_directed_expanders_mixing_cutoff_allq/report.md`): Directed Alon–Boppana $\rho_2 = 1/d$, short-walk TV/$\chi^2$/KL mixing saturation, universal expansion equivalence (`Thm 7.2`).
+- **DATG #28** (`research/dag_ch/astra_datg28_directed_optimal_transport_sinkhorn_schrodinger_allq/report.md`): Directed optimal transport, Sinkhorn scaling, Schrödinger bridges, sharp round-trip Wasserstein $W+W^{\mathrm{rev}} \ge h\widehat{B}_1(m/h)$.
+- **DATG #29** (`research/dag_ch/astra_datg29_directed_markov_semigroups_bakry_emery_mlsi_allq/report.md`): Continuous-time Markov semigroups $e^{tL}$, directed Bakry–Émery $\Gamma_2$, Nash inequalities, MLSI, hypocoercivity.
+
+## Core Research Agenda for Pillar 41 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Exact Hitting-Time Matrix $H(x,y)$, Group-Inverse Green Matrix $Z = (I - P + \mathbf{1}\pi^\top)^{-1}$, & Kemeny's Constant $K(P)$ on `QFree(q)` ($\forall q \ge 2$):**
+   - For a strongly connected `QFree(q)` digraph $D$ and any irreducible transition kernel $P \prec A$ with stationary distribution $\pi$, recall the fundamental matrix $Z = (I - P + \mathbf{1}\pi^\top)^{-1}$, the hitting-time identity $H(x,y) = (Z_{yy} - Z_{xy})/\pi_y$ ($x \ne y$), Kac's return identity $\mathbb{E}_x[\tau_x^+] = 1/\pi_x$, and **Kemeny's constant** $K(P) = \sum_{y \ne x} \pi_y H(x,y) = \operatorname{tr}(Z) - 1 = \sum_{\lambda \ne 1} \frac{1}{1-\lambda}$ (independent of starting vertex $x$!).
+   - Compute **exact closed formulas** for $H(x,y)$, $Z$, the directed round-trip / commute matrix $C(x,y) = H(x,y) + H(y,x)$, and **Kemeny's constant $K(P)$** on tight intervals $I(qd+1,d)$ (as a function of $q$ and $d$!) and under **general heterogeneous lexicographic substitution $G[H_1,\dots,H_m]$** (with arbitrary resampling/exit probabilities)!
+   - **Universal `QFree(q)` Bounds on Kemeny's Constant & Directed Commute Times:** Prove sharp universal lower bounds on $K(P)$ and on $\min_{x\to y} H(y,x)$ / $\sum_{x\to y} \pi_x P_{xy} H(y,x)$ across ALL irreducible walks $P \prec A$ on `QFree(q)` digraphs! Determine the **exact infimum $\inf_{D \in \mathrm{QFree}(q),\, P \prec A} K(P)$** (is it $q/2$, attained with rigidity on $C_{q+1}$, or can a larger `QFree(q)` graph beat $q/2$? Prove whichever is true with complete airtight proofs!) and investigate the **exact Foster–Kac–Green inequality** $Z_{xx} - Z_{yx} \ge q\pi_x$ on every arc $x \to y$!
+
+2. **Non-Reversible Harmonic Capacity & Gaudillière–Landim Variational Principles on `QFree(q)` ($\forall q \ge 2$):**
+   - For a non-reversible irreducible kernel $P \prec A$ with stationary measure $\pi$ and time-reversal $P^*_{xy} = \frac{\pi_y}{\pi_x} P_{yx}$, let $h_{A,B}$ and $h^*_{A,B}$ be the forward and adjoint equilibrium potentials ($\mathbb{P}_x(\tau_A < \tau_B)$) and let $\mathrm{Cap}(A, B) = \sum_{x \in A} \pi_x \mathbb{P}_x(\tau_B < \tau_A^+) = \langle -L h_{A,B}, h^*_{A,B} \rangle_\pi$ be the **non-reversible capacity** (which satisfies the **Gaudillière–Landim / Slowik Dirichlet & Thomson variational principles** via the sector / antisymmetric-current optimization!).
+   - Compute exact non-reversible capacities $\mathrm{Cap}(x, y)$, $\mathrm{Cap}(x, O(x))$, $\mathrm{Cap}(B_r^+(x), B_s^-(x))$, and exact **directed effective resistance / Kirchhoff index** (comparing both the Young–Scardovi–Leonard Lyapunov resistance and the Bapat / Breen–Kirkland group-inverse resistance!) on $I(qd+1,d)$ and under lexicographic substitution!
+   - **Sector Condition & Reversibility-Defect Capacity Formulas:** Quantify precisely how the antisymmetric part $A_{\mathrm{skew}} = \frac{1}{2}(L - L^*)$ inflates non-reversible capacity above reversible Dirichlet capacity on `QFree(q)` (where cycles have length $\ge q+1$, forcing macroscopic circulating currents!).
+
+3. **Duffin's Directed Extremal Length & $p$-Modulus of Return / Cycle Families ($\mathrm{Mod}_p(\Gamma)$) ($\forall q \ge 2$):**
+   - Define the **$p$-modulus** ($1 \le p \le \infty$) of the family $\mathcal{C}(D)$ of all directed cycles of $D$ (and of the rooted return-path family $\mathcal{R}_x(D)$ and $q$-step escape families):
+     $$\mathrm{Mod}_p(\Gamma) = \inf\left\{ \sum_{v \in V} \rho(v)^p \text{ (or } \sum_{e \in E} \rho(e)^p \text{)} : \rho \ge 0,\ \sum_{\gamma} \rho \ge 1\ \forall \gamma \in \Gamma \right\}.$$
+   - Establish **exact Fulkerson $L^p/L^{p'}$ blocking duality** between vertex/arc $p$-modulus of $\mathcal{C}(D)$ (or $\mathcal{R}_x(D)$) and directed feedback / circulation packing, compute **exact all-$p$ modulus curves $\mathrm{Mod}_p(\mathcal{C}(I(qd+1,d)))$** and exact **lexicographic substitution laws** for $\mathrm{Mod}_p$, and prove **sharp monotonicity / phase transitions in $p$** relating $p=1$ (directed feedback vertex/arc fractional packing & `QFree(q)` girth), $p=2$ (directed extremal length / resistance), and $p=\infty$!
+
+4. **Potential-Theoretic Weighted All-$q$ CH Criteria, Rigidity, & Exact Green/Kemeny/Capacity Blindness ($\forall q \ge 2$):**
+   - Derive **genuinely new all-$q$ ($q \ge 2$) weighted CH sufficient conditions** ($v_q(D) \le 1$) directly from:
+     1. **Group-inverse Green / hitting-time / Kemeny inequalities** (e.g., upper/lower bounds on the diagonal Green function $Z_{xx}$, hitting-time excesses $H(y,x) - q$, or equilibrium-potential separation $h_{x,B}$),
+     2. **Non-reversible capacity / Gaudillière–Landim flow-potential certificates** (explicitly certifying strong irregular non-normal `QFree(q)` families, with clean rigidity classification at positive equality!), and
+     3. **Directed $p$-modulus / extremal-length certificates** (identifying exact regimes where $p$-modulus or $p$-harmonic potentials beat purely $p=1$ or $p=2$ reversible tests!).
+   - **Exact Potential-Theoretic Blindness & Obstructions:** Construct explicit strong `QFree(q)` digraph families (for ALL $q \ge 2$) proving exact **Kemeny/Green/capacity blindness** (e.g., matching Kemeny's constant, full directed commute-time spectrum, or diagonal Green profile while strictly differing in $v_q(D)$ — OR sharply proving which Green/capacity marking suffices for full reconstruction and exact $v_q(D)$ recovery!).
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg41_directed_potential_theory_kemeny_capacity_modulus_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg41.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (computing exact stationary laws $\pi$, exact group-inverse Green matrices $Z$, exact hitting-time & commute matrices $H, C$, exact Kemeny's constants $K(P)$, exact Gaudillière–Landim capacities & forward/adjoint equilibrium potentials, exact $p$-modulus / extremal length dual certificates, exact substitution formulas, exact rational minimax $v_q(D)$ certificates, and all CH / rigidity / separation / blindness witnesses — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg41_directed_potential_theory_kemeny_capacity_modulus_allq/verify_astra_datg41.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
