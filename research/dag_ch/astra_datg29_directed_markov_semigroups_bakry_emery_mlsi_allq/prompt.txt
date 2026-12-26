@@ -1,0 +1,53 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 29: Non-Reversible Markov Semigroups, Directed Bakry–Émery $\Gamma_2$ Curvature, Hypocoercivity, & Modified Log-Sobolev Inequalities on `QFree(q)` (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every definition, theorem, structural decomposition, rigidity theorem, and obstruction MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #2** (`research/dag_ch/astra_datg2_nonnormal_operator_resolvent_lovasz_allq/report.md`): Stationary non-normality defect identity, positive-intertwiner root transport.
+- **DATG #7** (`research/dag_ch/astra_datg7_directed_ricci_curvature_and_magnitude_allq/report.md`): Exact discrete LLY Ricci curvature on $I(qd+1,d)$ and lex substitutions, stationary Bonnet–Myers $K \le 2/q$, unbounded-diameter positive-$K$ counterexample.
+- **DATG #18** (`research/dag_ch/astra_datg18_directed_expanders_spectral_gap_and_mixing_cutoff_allq/report.md`): Exact directed Alon–Boppana $1/d$ minimum vs. $1/\sqrt{d}$ normal scale, Universal Expansion Equivalence (`Thm 7.2`), short-walk TV/$\chi^2$/KL mixing saturation.
+- **DATG #21** (`research/dag_ch/astra_datg21_channel_entropy_renyi_information_allq/report.md`): Constructive linear free-input channel-entropy solver, reverse-KL contraction & two-overlap ($qa+b\le 1$) weighted all-$q$ CH.
+
+## Core Research Agenda for Pillar 29 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Non-Reversible Carré du Champ $\Gamma$, Iterated $\Gamma_2$, & Directed Bakry–Émery Curvature on `QFree(q)`:**
+   - Given a finite strongly connected digraph $D \in \mathrm{QFree}(q)$ and a Markov generator $L = P - I$ ($P \prec A$, stationary distribution $\pi > 0$, adjoint $L^* = P^* - I$ in $L^2(\pi)$), define the **symmetric & asymmetric carré du champ** operators:
+     $$\Gamma(f,g) = \frac{1}{2}(L(fg) - f Lg - g Lf), \qquad \Gamma_2^{\mathrm{sym}}(f) \text{ vs. non-reversible } \Gamma_2^{\mathrm{NR}}(f) = \frac{1}{2}(L\Gamma(f,f) - 2\Gamma(f,Lf)),$$
+     and the **non-reversible commutator / curl-drift defect** $[L, L^*]$!
+   - Compute the **EXACT Bakry–Émery curvature $\kappa_{\mathrm{BE}}(D)$** (both $\mathrm{CD}(K,\infty)$ and finite-dimension $\mathrm{CD}(K, N)$!) on the tight interval $I(qd+1,d)$ and on lex substitutions $B[H_1,\dots,H_m]$ for ALL $q \ge 2, d \ge 1$ — compare directly with Pillar 7's LLY Ricci curvature $\kappa_{\mathrm{LLY}}(I(qd+1,d))$!
+   - Determine whether `QFree(q)` forces a **sharp universal upper bound on $\kappa_{\mathrm{BE}}$** (an analogue of Pillar 7's stationary Bonnet–Myers $K \le 2/q$, or a sharper $q$-free curvature ceiling!) and characterize the **exact sign and effect of non-reversibility** (does antisymmetric drift HELP or HURT Bakry–Émery curvature and $\Gamma_2$ on `QFree(q)`?).
+
+2. **Continuous-Time Semigroup $e^{t(P-I)}$, Modified Log-Sobolev Inequalities (MLSI), & Hypocoercivity on `QFree(q)`:**
+   - Study the **continuous-time heat semigroup** $H_t = e^{t(P-I)}$ and **modified log-Sobolev constant**
+     $$\rho_{\mathrm{MLSI}}(P) = \inf_{f > 0, \operatorname{Ent}_\pi(f) > 0} \frac{\mathcal{E}_P(f, \log f)}{\operatorname{Ent}_\pi(f)},$$
+     where $\mathcal{E}_P(f, \log f) = -\langle Lf, \log f \rangle_\pi$ is the non-reversible entropy production (note: $H_t = e^{-t}\sum_{k=0}^\infty \frac{t^k}{k!} P^k$ has **ZERO diagonal return contributions for $k = 1, \dots, q$** on `QFree(q)`!!).
+   - **CROWN-JEWEL `QFree(q)` SEMIGROUP PHENOMENON:** For $D \in \mathrm{QFree}(q)$, the heat kernel $h_t(x,x) = (e^{t(P-I)})_{xx}$ satisfies
+     $$h_t(x,x) = e^{-t}\left(1 + \sum_{k \ge q+1} \frac{t^k}{k!}(P^k)_{xx}\right) = e^{-t}\left(1 + O(t^{q+1})\right)!!$$
+     Thus the **early-time heat trace / entropy dissipation / Nash / Ultracontractivity / $L^2$-to-$L^\infty$ decay** is universally pinned to $e^{-t}$ through order $t^q$!
+   - Derive **exact sharp heat-kernel, Nash, Poincaré, and MLSI bounds** on `QFree(q)` (including exact formulas for $I(qd+1,d)$ and lex substitutions $B[H_1,\dots,H_m]$!), and investigate **non-reversible hypocoercivity** (Villani / Arnold–Erb / Chatterjee–Diaconis acceleration by lifting to non-reversible cycles vs. reversible symmetrization $\frac{1}{2}(P+P^*)$)!
+
+3. **New All-$q$ Weighted CH Theorems & Universal Semigroup / Curvature Blindness Barriers:**
+   - Prove **genuinely new all-$q$ weighted CH theorems** (plus exact rigidity at $I(qd+1,d)$ or $C_{q+1}$!) driven by:
+     - **Directed Bakry–Émery / $\Gamma_2$ curvature or entropy-production bounds**;
+     - **Short-time heat-kernel / Fisher-information / $q$-truncated semigroup dissipation** ($e^{t(P-I)}$ or resolvent $(\lambda I - L)^{-1}$);
+     - **Non-reversible commutator / hypocoercivity criteria** strictly separating from Pillar 7's LLY curvature and Pillar 18's discrete spectral gap!
+   - Establish **sharp separation & blindness theorems** on strong `QFree(q)` digraphs ($\forall q \ge 2$): separate $\kappa_{\mathrm{BE}}$, $\kappa_{\mathrm{LLY}}$, $\rho_{\mathrm{MLSI}}$, symmetrized spectral gap $\lambda_1$, and weighted game value $v_q$!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg29_directed_markov_semigroups_bakry_emery_mlsi_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg29.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (testing exact $\Gamma$/$\Gamma_2$ quadratic-form matrices via exact Sylvester/LDL/rational certificates, exact heat-kernel Taylor series through order $q+4$, exact MLSI/Poincaré/commutator identities, exact substitutions, and all separation witnesses — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg29_directed_markov_semigroups_bakry_emery_mlsi_allq/verify_astra_datg29.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
