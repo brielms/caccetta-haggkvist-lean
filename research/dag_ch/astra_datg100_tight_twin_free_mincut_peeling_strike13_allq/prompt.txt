@@ -1,0 +1,50 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# ALL-$q$ CLOSURE STRIKE #13 (`DATG #100` — CENTENNIAL ALL-$q$ CH CLOSURE STRIKE!) — DIRECT ATTACK ON `TightTwinFree q ⇔ LiteralAllQCH q` (`Gate 17`), MINIMUM-CUT ATOM PEELING ($\kappa(D) \le D - 1$), & ALL-$q$ BACKWARD PACKING ($\forall q \ge 2$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Read and build directly on **Lean Module `LeanCH/DATG/OperadAndTightTwinEquiv.lean`** (`P84`, `Capstone.lean` Gate `(17)` `LiteralAllQCH_via_TightTwinFree`), **Pillar 74** (`astra_datg74_*`), **Pillar 83** (`astra_datg83_*`), and the connectivity/odd-cycle/twin-free results (`V97`, `V100`, `V101`, `V105`).
+- Every theorem, identity, separation, and obstruction must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, exact rational certificate, separation family, and structural search MUST be verified by a standalone pure-exact Python script `verify_astra_datg100.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg100_tight_twin_free_mincut_peeling_strike13_allq/verify_astra_datg100.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Core Direct All-$q$ Closure Mission (Attack `Capstone.lean` Gate `(17)` — Our #1 Ranked Equivalence!)
+
+Recall our **#1 Ranked All-$q$ Equivalence (`P84`, `V100`)**:
+For EVERY $q \ge 3$, full literal `LiteralAllQCH q` ($D \in \mathrm{QFree}(q) \implies |V| \ge q \delta^+(D) + 1$) is **100% EQUIVALENT** to:
+> **Every strongly connected `QFree(q)` digraph on $n = qD + 1$ vertices with $\delta^+(D) \ge D$ has an open-out-twin pair (two distinct vertices $u \ne v$ with $O(u) = O(v)$) — in fact, `TightTwinFree q` (no twin-free tight counterexample exists!).**
+
+And recall our already-proved rigidity benchmarks on tight $n = qD + 1$ `QFree(q)` graphs ($\delta^+ = D$):
+- $\kappa_{\rm strong}(D) = D \implies D \cong I(qD+1, D)$ (`V97`, which IS twin-free! Wait: carefully verify the exact statement in `LeanCH/DATG/OperadAndTightTwinEquiv.lean` & `V100/V101` — `TightTwinFree q` is about `n = qD` vs `n = qD+1`! ALWAYS read `LeanCH/DATG/OperadAndTightTwinEquiv.lean` first so your definitions match the Lean kernel 100% verbatim!).
+- Doubly $D$-regular + $\kappa_{\rm strong}(D) = D - 1$ classified (`V101`); nonregular $\kappa \ge D - 1, D - 2$ closed (`V105`); and `Pillar 83 Thm 7.1` forced $\delta \ge 4$ on $r = 0$ minimum failures!
+
+1. **DIRECT ALL-$q$ MINIMUM-CUT ATOM PEELING & CONNECTIVITY LADDER ON MINIMAL COUNTEREXAMPLES (`n \le qD`, ALL $q \ge 2$!):**
+   - Take a minimum-order `QFree(q)` counterexample $D$ to `LiteralAllQCH q` ($n \le qD$, $\delta^+(D) \ge D$, strong, prime, open-out-twin-free & open-in-twin-free!).
+   - Let $S$ be a **minimum vertex cut** ($|S| = \kappa < D$), partitioning $V \setminus S = A \sqcup B$ with **NO arcs from $A$ to $B$** (or choose $A$ to be a **minimum strong fragment / out-atom**, as in Hamidoune's atomic theory!).
+   - **Your mission:**
+     - Exploit **Hamidoune's minimum-fragment / atom theory** natively for ALL $q \ge 2$ on `TightTwinFree q` (no open twins, prime, $\delta^+ \ge D$, $n \le qD$):
+       - Prove exact structural bounds on atom size $|A|$, cut size $\kappa = |S|$, internal outdegree $\delta^+(A) \ge D - |S|$, and **inductive application of `LiteralAllQCH q` on $A$ AND on $B$** (which gives $|A| \ge q(D - |S|) + 1$ AND forces massive $B \to A$ back-arc congestion and short-return collisions inside $S$)!
+       - Push the **unconditional connectivity barrier** on minimal `LiteralAllQCH q` counterexamples (both regular AND non-regular!) as far below $\kappa = D - 2$ as possible ($\kappa \ge D - c$, linear connectivity $\kappa \ge (1 - \varepsilon_q) D$, or exact small-atom exclusions $|A| \le c_q$ for ALL $q \ge 2$)!
+       - Combine with **twin-freeness / open-antichain forcing**: inside a small atom $A$ with $|S|$ exits, every vertex of $A$ has $\ge D - |A| + 1$ exits in $S$ — by Sperner / open-antichain / twin-free bounds, when does $|A|$ small IMMEDIATELY force either a twin or a short cycle?!
+
+2. **NATIVE ALL-$q$ LIFT OF SHEN'S / SEYMOUR'S / BACKWARD-PACKING / COMMON-NEIGHBOR INEQUALITIES ON MINIMAL `TightTwinFree q` COUNTEREXAMPLES!**
+   - Recall in `V99, V102`, the exact variance-allocation identity (`Eq. 6`, $U_q \ge 0$) closed unrestricted non-Eulerian $d \le 2q + 1$ and arbitrary-$d$ bounded common-out-neighborhood $|O(x) \cap O(w)| \le \lfloor d/2 \rfloor + 1$!
+   - **Your mission:** Lift this directly into a **NATIVELY ALL-$q$ ($q \ge 2$) structural theorem** on minimal `TightTwinFree q` graphs (NOT $q=3,4$ micro-casework!):
+     - Prove exact all-$q$ bounds on the **directed distance layers $L_1, \dots, L_q$** from any vertex $v$ (or from an atom $A$), **average common out-neighborhood size**, **backward packing of $q$-step paths**, and **all-$q$ degree/cut-imbalance thresholds** forcing either a short cycle $\le q$ or a violation of minimality!
+     - Specifically: what is the sharpest **UNCONDITIONAL ALL-$q$** ($q \ge 2$) minimum-degree closure $D \le f(q)$ (pushing beyond $D \le 3$ and beyond $d \le 2q+1$ where applicable!) and the sharpest **UNCONDITIONAL ALL-$q$** connectivity/common-neighborhood/odd-cycle-length closure you can prove cleanly with zero casework bloat?!
+
+3. **EXACT ALL-$q$ RIGIDITY OF NEAR-TIGHT (`n = qD + 1`) OPEN-TWIN-FREE GRAPHS & TWO NEW WEIGHTED ALL-$q$ CH CERTIFICATES (`\forall q \ge 2$):**
+   - Classify or sharply obstruct **twin-free near-tight** `QFree(q)` graphs at $n = qD + 1$ beyond $\kappa = D$ and $\kappa = D - 1$!
+   - Prove **AT LEAST TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH criteria (`v_q(D) <= 1`)** arising directly from your **minimum-cut atom-peeling / fragment-packing / twin-free antichain-capacity** machinery — with **exact positive-equality rigidity characterizations** and **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (comparing cleanly against uniform duals, Pillar 38 ball-pin cuts, Pillar 83 selected-root/contraction tests, AND separating your two criteria from each other in BOTH directions!).
+
+4. **HONEST CLOSURE SCORECARD & NEXT FALSIFIABLE STRIKE TARGET (`§Final`):**
+   - Summarize brutally honestly the exact connectivity/atom/degree/twin-free window now unconditionally closed for ALL $q \ge 2$, the exact surviving minimum-counterexample anatomy, and the sharpest next falsifiable strike target!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg100_tight_twin_free_mincut_peeling_strike13_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg100.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
