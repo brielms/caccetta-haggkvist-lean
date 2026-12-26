@@ -1,0 +1,53 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 35: Directed Finite Model Theory, Twin-Width, Homomorphism Dualities, First-Order/MSO Blindness, & Ultraproduct Transfer for `QFree(q)` (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every definition, structural-width bound, homomorphism duality, logical blindness theorem, and ultraproduct transfer MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #11** (`research/dag_ch/astra_datg11_directed_flag_algebras_limits_and_digraphons_allq/report.md`): Exact 5-way discrete/weighted/soft/continuum equivalence, cut-distance compactification, atomless-profile maximizer $U_0$, minimal twin-free quotient $U^\#$.
+- **DATG #15** (`research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md`): Symmetric substitution operad $\mathcal{O}_q$, simultaneous prime/irregular/open-antichain/positive-equalizer minimal failure reduction.
+- **DATG #18** (`research/dag_ch/astra_datg18_directed_expanders_mixing_cutoff_allq/report.md`): Universal Expansion Equivalence (`Thm 7.2`).
+- **DATG #20** (`research/dag_ch/astra_datg20_directed_homotopy_dspaces_fundamental_cat_allq/report.md`): Fundamental category $C_q(D)$, universal-cover acyclicity & prefix cancellation $\implies$ weighted all-$q$ CH.
+
+## Core Research Agenda for Pillar 35 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Directed Structural Widths (Twin-Width, Directed Tree-Width, DAG-Width, Kelly-Width, Clique-Width, & Bounded Expansion) of `QFree(q)` ($\forall q \ge 2$):**
+   - Compute exact **twin-width** $\mathrm{tww}(I(qd+1,d))$ (is it $O(1)$ uniformly in $d$ and $q$?! Prove exact upper and lower bounds!) and exact behavior of twin-width, directed clique-width, and directed tree-width under **lexicographic substitution** $B[H_1,\dots,H_m]$!
+   - **Structural-Width Weighted All-$q$ CH Theorems:**
+     - Does **bounded twin-width** (e.g. $\mathrm{tww}(D) \le t$) or **bounded directed tree-width / DAG-width / bounded rank-width / bounded linear clique-width** force weighted all-$q$ CH (or at least a quantitative gap / explicit elimination order)?!
+     - Test BOTH directions sharply: prove **unconditional weighted all-$q$ CH** on clean structural-width classes (e.g., directed tree-width / Kelly-width / DAG-width $\le k$, series-parallel / cograph-like / bounded modular-width / low-twin-width classes!) AND check via **universal-embedding equivalence** (analogous to Pillar 18 `Thm 7.2` or Pillar 15's operad!) whether bounded twin-width $t \ge t_0$ or bounded clique-width can encode an arbitrary `QFree(q)` CH counterexample (or whether bounded twin-width stays strictly tame, e.g. via Marcus–Tardos / Bonnet–Kim–Thomassé–Watrigant contraction sequences!).
+
+2. **Homomorphism Dualities, Obstruction Sets, & Rossman/Nešetřil–Tardif Preservation Inside `QFree(q)` ($\forall q \ge 2$):**
+   - Study the homomorphism preorder $(D \to H)$ inside `QFree(q)` ($\forall q \ge 2$):
+     - Exact homomorphism duality for `QFree(q)` itself ($\mathrm{Forb}(\{\vec{C}_2, \dots, \vec{C}_q\})$) vs. finite tree-duality subclasses (e.g. homomorphisms into $I(qd+1,d)$ and into $C_{q+1}$);
+     - **Homomorphism-Monotonicity of $v_q$:** If $D \to H$ is a homomorphism (or a locally injective / locally bijective / covering homomorphism) between `QFree(q)` digraphs, how do $v_q(D)$ and $v_q(H)$ compare? Prove exact pull-back / push-forward inequalities and characterize when $D \to H$ forces $v_q(D) \le v_q(H)$!
+     - Construct explicit **all-$q$ cores** (retraction-minimal `QFree(q)` digraphs) with exact $v_q = 1$ vs. $v_q < 1$, and classify cores of $I(qd+1,d)[H_i]$!
+
+3. **First-Order (FO), Counting First-Order ($C^k$), & Monadic Second-Order (MSO) Blindness to Weighted CH ($\forall q \ge 2$):**
+   - Using **Ehrenfeucht–Fraïssé games**, **Gaifman / Hanf locality**, and **Weisfeiler–Leman ($k$-WL) / $C^k$ counting logic**:
+     - Prove exact **FO & $r$-local Hanf blindness theorems**: for EVERY fixed quantifier rank $m$ (or locality radius $r$) and EVERY $q \ge 2$, construct explicit pairs of strong `QFree(q)` digraphs (even of the same order!) that are **indistinguishable in $\mathrm{FO}_m$ (or $r$-local Hanf / $2$-WL)** yet differ in $v_q(D)$ (strictly separating $v_q = 1$ from $v_q < 1$)!
+     - Determine the **exact Weisfeiler–Leman dimension** required to distinguish tight `QFree(q)` models ($I(qd+1,d)$ vs. $I(qt+1,t)[C_{q+1}]$ vs. strong irregular prime graphs) and relate $2$-WL / coherent-configuration equivalence directly back to Pillar 17's homogeneous coherent closure (`QVT ⊂ Homog Coherent`)!
+     - Analyze **MSO$_1$ / MSO$_2$ definability** of `QFree(q)` (trivial!), Hamiltonian / cycle-packing conditions, and Courcelle-type decidability vs. non-expressibility of $v_q(D) \le 1$!
+
+4. **Ultraproducts, Keisler–Loeb Measures, & Nonstandard / Pseudofinite Transfer of All-$q$ CH ($\forall q \ge 2$):**
+   - Form the **ultraproduct** $\mathcal{D}^* = \prod_{\mathcal{U}} D_n$ equipped with its canonical **Loeb probability space** $(V^*, \mathcal{L}, \mu_L)$ (comparing cleanly with Pillar 11's digraphons!):
+     - Prove exact **Łoś / Loeb transfer** of `LiteralAllQCH q` and `WeightedAllQCH q` to pseudofinite measurable `QFree(q)` digraphs $(V^*, E^*, \mu_L)$ — showing what extra first-order / internal combinatorial structure (like internal finite induction, internal minimal counterexample properties, internal vertex-outdegree uniformization, and saturation!) a **pseudofinite CH counterexample** inherits compared to a bare measurable digraphon $U_0$!
+     - Prove a sharp **nonstandard compactness / saturation theorem** translating an internal minimal pseudofinite counterexample into exact quantitative finite finitary obstructions (e.g., uniform lower bounds on the fraction of vertices with bounded-radius local properties!).
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg35_directed_model_theory_twin_width_wl_ultraproducts_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg35.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (computing exact twin-width contraction sequences & red-degree certificates on $I(qd+1,d)$ and substitutions, exact homomorphism / core / retraction checks, exact $1$-WL / $2$-WL color-refinement equivalence classes & $r$-ball Hanf type histograms, exact rational minimax $v_q(D)$ certificates, and finite structural-width CH verifications — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg35_directed_model_theory_twin_width_wl_ultraproducts_allq/verify_astra_datg35.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
