@@ -1,0 +1,44 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# ALL-$q$ CLOSURE STRIKE #12 (`DATG #99`) — ALL-$q$ `Bare-Ω_{q+1}`, UNRESTRICTED `(MASTER-DNN)`, & SYMMETRIC $k$-COLOR EQUITABLE QUOTIENT CLOSURE ($\forall q \ge 2$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Read and build directly on **Pillar 71** (`research/dag_ch/astra_datg71_two_cell_bipartite_and_low_color_quotient_ch_allq/report.md`), **Pillar 79** (`research/dag_ch/astra_datg79_nonbipartite_twocolor_mixed_walks_and_three_orbit_ch_allq/report.md`), and the Wave 2–4 `Bare-Ω_{q+1}` / `(MASTER-DNN)` breakthroughs (`V96`, `V100`, `V104`, `V105`, and `LeanCH/DATG/MasterDNNAndLinearRamp.lean` / `Capstone.lean` Gate `(2)` `MasterDNN`!).
+- Every theorem, identity, separation, and obstruction (or disproof!) must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, exact rational certificate, separation family, and algebraic check MUST be verified by a standalone pure-exact Python script `verify_astra_datg99.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg99_bare_omega_and_allq_master_dnn_spectral_sdp_strike12_allq/verify_astra_datg99.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Core Direct All-$q$ Closure Mission (Attack Two Live `Capstone.lean` All-$q$ Gates Head-On!)
+
+1. **DIRECT ALL-$q$ ATTACK ON `Bare-Ω_{q+1}` AND UNRESTRICTED `(MASTER-DNN)` (`Capstone.lean` Gate `(2)`!):**
+   - Recall what we ALREADY proved in `V96` & `V104`:
+     - Unrestricted `Bare-Ω_{q+1}` is CLOSED for EVERY order through **$q = 10$** (`c^* \ge 10001/10000`) AND width-3 for ALL $q \ge 3$, AND `LiteralAllQCH q => c*_{bare} > 1`.
+     - `(MASTER-DNN)` collapses to a pure identical-row LP at exact order $n = qD + 1$ (`V100`), AND crushed BOTH `D83` killers (`1,106v` & `2,954v`)!
+   - **Your mission:**
+     - **Push `Bare-Ω_{q+1}` to ALL $q \ge 2$ UNCONDITIONALLY!** Extract the uniform analytic/spectral/combinatorial mechanism behind the $q = 3, \dots, 10$ closures (`c^* = 10/9, 69/64, 132/125, ...`) — can you prove an explicit closed-form all-$q$ lower bound `c^*_{bare}(q) > 1` for EVERY $q \ge 2$ (or characterize the exact asymptotic limit of $c^*_{\rm bare}(q) - 1$ as $q \to \infty$)?
+     - **Stress-test AND push Unrestricted All-$q$ `(MASTER-DNN)` (`Gate 2`):** Inspect the exact definition of `MasterDNN` in `LeanCH/DATG/Capstone.lean` and `MasterDNNAndLinearRamp.lean`! Either **prove `(MASTER-DNN)` for broad new all-$q$ graph classes** (e.g., all $n \le qD + C$, all bounded-width / circular-arc / $k$-color equitable / high-connectivity / non-TT-free graphs beyond `V96`), **OR** if `(MASTER-DNN)` fails at $n > qD + 1$ for some $q \ge 3$, exhibit an **exact zero-float rational counterexample** (just as `D83` did for bare linear, cleanly pinpointing the exact surviving core)!
+
+2. **DIRECT ALL-$q$ ATTACK ON SYMMETRIC $k$-COLOR EQUITABLE QUOTIENTS ($Q = Q^\top$, `Pillar 71 Thm 7.4` & `Pillar 79 Thm 6.2`)!**
+   - Recall Pillar 71 `Thm 7.4` — ONE OF THE MOST STUNNING EQUIVALENCES IN OUR ENTIRE CORPUS:
+     - For ANY $q \ge 2$, ANY $2 \le k \le q - 1$, and ANY prescribed residue $\rho \bmod q$, **closing symmetric $k$-color equitable quotients ($Q = Q^\top$, meaning $m_i B_{ij} = m_j B_{ji}$ for all $i,j$, on strong prime irregular `QFree(q)` graphs) is 100% EQUIVALENT to the Regular All-$q$ Caccetta–Häggkvist Conjecture (`n \ge qD + 1` on doubly $D$-regular `QFree(q)`)!**
+   - And Pillar 79 `Thm 6.2` gave the exact 3-color symmetric cubic spectral test $a^2 + b^2 + c^2 + 2abc \le 1$ AND refuted Pillar 71 `(44)`'s displayed wiring!
+   - **Your mission:**
+     - Attack **2-color symmetric equitable quotients** ($k = 2$, $Q = Q^\top$ — recall by Pillar 71 `Thm 7.4`, closing EVEN JUST $k = 2$ symmetric quotients ALREADY CLOSES ALL REGULAR ALL-$q$ CH!!):
+       - What exact mixed-walk / Ning-expansion / DeVos-like / second-moment / spectral / SDP obstructions constrain a failing 2-color symmetric quotient ($m_1 a = m_2 b$, $X = qa - m_2 > 0, Y = qb - m_1 > 0, XY > df$)?
+       - Remember Pillar 71 `Thm 2.1` + `Thm 8.1` already forced $h(\alpha+\beta) < 2$ and internal edges on BOTH cells! Combine **all mixed-length traces $\operatorname{tr}(W)$ of words $W \in \{A_{11}, A_{12}, A_{21}, A_{22}\}^L$ ($L \le q$)** with **positive-semidefinite Gram / Frobenius / doubly-stochastic lift inequalities** to prove sharp new all-$q$ closures of symmetric 2-color AND 3-color quotients (e.g., closing ranges of $(r_1/m_1, r_2/m_2, a/m_2, b/m_1)$, small color imbalance $m_1/m_2$, or proving exact algebraic/spectral realizability walls!).
+     - Attack **symmetric $3$-color quotients** via higher-order polynomial / cubic / quartic symmetric trace inequalities extending Pillar 79 `Thm 6.2` ($a^2 + b^2 + c^2 + 2abc \le 1$)!
+
+3. **TWO GENUINELY NEW CONSTRUCTIVE ALL-$q$ WEIGHTED CH CERTIFICATES (`v_q(D) <= 1`, $\forall q \ge 2$) FROM SPECTRAL-SDP / SYMMETRIC-QUOTIENT / `Bare-Ω` MACHINERY:**
+   - Prove at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH criteria arising directly from your `Bare-Ω_{q+1}` / `(MASTER-DNN)` / symmetric-quotient mixed-word machinery — with **exact positive-equality rigidity characterizations** and **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (comparing cleanly against uniform duals, Pillar 71/79 quotient tests, AND separating your two criteria from each other in BOTH directions!).
+
+4. **HONEST CLOSURE SCORECARD & NEXT FALSIFIABLE STRIKE TARGET (`§Final`):**
+   - Report brutally honestly what was closed unconditionally across all $q$, what exact obstruction remains for `Gate (2)` (`MasterDNN`) and symmetric 2-color quotients (i.e. Regular All-$q$ CH!), and the sharpest next falsifiable test!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg99_bare_omega_and_allq_master_dnn_spectral_sdp_strike12_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg99.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
