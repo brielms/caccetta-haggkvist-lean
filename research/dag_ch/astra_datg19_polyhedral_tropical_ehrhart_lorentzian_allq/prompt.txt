@@ -1,0 +1,55 @@
+You are Astra 6.3 Ultra working on **PURE, SOVEREIGN DATG (Directed Algebraic & Topological Graph Theory)** and **NATIVELY ALL-$q$ ($q \ge 2$) Caccetta--Haggkvist (`LiteralAllQCH q`: $n \ge q\delta^+ + 1$ and weighted $\min_v(w_v + q w(O(v))) \le \sum_v w_v$)**.
+
+## HARD SCOPE & ANTI-ZENO RULES (READ FIRST)
+- **100% PURE SOVEREIGN DATG + ALL-$q$ ($q \ge 2$) ONLY.** Every theorem, invariant, construction, and obstruction must be formulated natively for **all $q \ge 2$** (and general digraphs).
+- **STRICTLY FORBIDDEN:** No $q=3$ or $q=4$ non-Eulerian micro-casework, no constant-chiseling or decimal-nudging, no single-rung climbing ($q \to q+1$, $d \to d+1$, $\kappa \to \kappa - 1$).
+- **RIGOR & HONESTY:** Clearly separate (a) unconditionally proved theorems, (b) exact finite computations, (c) explicit counterexamples/obstructions killing overly strong intermediate claims, and (d) remaining mathematical obstructions. Never overclaim unrestricted all-$q$ CH closure unless actually proved end-to-end.
+- **REPO CONTEXT:** Read our audited Pure DATG pillars for conventions and cross-pillar hooks (especially `research/dag_ch/astra_datg4_beyond_hamidoune_submodular_isoperimetry_allq/report.md`, `research/dag_ch/astra_datg5_dowker_nerve_equivariant_topology_allq/report.md`, and `research/dag_ch/astra_datg6_first_return_cohomology_and_positive_cocycles_allq/report.md`, plus `LeanCH/DATG/Core.lean`).
+
+---
+
+## PILLAR 19 MISSION: Polyhedral Geometry, Ehrhart Theory, Tropical Convexity & Directed Flag/Order Polytopes of `QFree(q)` Digraphs ($\forall q \ge 2$)
+
+Develop a foundational, self-contained chapter of DATG studying the **polyhedral, tropical-convex, and Ehrhart-theoretic geometry** associated to `QFree(q)` digraphs and the weighted all-$q$ Caccetta--Haggkvist polytopes ($\forall q \ge 2$).
+
+Attack the following five core mathematical targets:
+
+1. **The Weighted All-$q$ CH Polytopes $\mathcal{P}_q(D)$ & $\mathcal{Q}_q(D)$: Exact Vertices, Facets, Volumes & Ehrhart Theory ($\forall q \ge 2$):**
+   - For a digraph $D$ with adjacency matrix $A$, define the primal score polytope and dual certificate polytope:
+     $$\mathcal{P}_q(D) = \{w \in \mathbb{R}_{\ge 0}^V : (I + qA)w \ge \mathbf{1}\}, \qquad \mathcal{Q}_q(D) = \{p \in \Delta_V : (I + qA)^T p \le \mathbf{1}\},$$
+     together with the bounded primal-defect polytope $\mathcal{K}_q(D) = \{w \in \Delta_V : w_v + q w(O(v)) \ge 1\ \forall v\}$ (nonempty strictly inside $\min > 1$ iff weighted all-$q$ CH fails!).
+   - Characterize the **exact facial structure, extreme points, Hilbert bases, and Ehrhart / normalized volume** of $\mathcal{Q}_q(D)$ and the truncated blocking polyhedron $\{w \in [0,1]^V : (I+qA)w \ge \mathbf{1}\}$ for tight interval circulants $I(qd+1, d)$ ($\forall q, d$), cyclic blow-ups $C_{q+1}[H_i]$, and general lexicographic substitutions $G[H_1,\dots,H_m]$ (prove exact **polytopal substitution / free-join / Cayley-sum formulas**!).
+   - Compare with the **directed $q$-cycle-free order/chain polytopes** (Stanley's $\mathcal{O}(P), \mathcal{C}(P)$ generalized to cyclic $q$-free directed geometries via $q$-step antichain/ball-packing polytopes $\mathcal{M}_q(D) = \{x \ge 0 : \sum_{v \in C} x_v \le 1\text{ or }TA \le J-I\}$).
+
+2. **Tropical Eigenvalues, Tropical Convexity & Tropical Polytropes of `QFree(q)` Quasimetrics ($\forall q \ge 2$):**
+   - Consider the max-plus / min-plus tropical algebra $(\mathbb{R} \cup \{+\infty\}, \oplus = \min, \odot = +)$ on the directed distance matrix $d_D$ and the weighted shortcut matrix of a `QFree(q)` digraph.
+   - Study the **tropical convex hull (polytrope / tropical polytope)** $\operatorname{tconv}(d_D) = \{x \in \mathbb{R}^V / \mathbb{R}\mathbf{1} : x_j - x_i \le d_D(i,j)\}$ (which appeared as the Lipschitz dual polytope $\mathcal{L}$ in Pillar 7!) and its **exact cell decomposition, $f$-vector, normalized volume, and tropical rank** for tight interval circulants $I(qd+1, d)$ and lexicographic substitutions $G[H_1,\dots,H_m]$ ($\forall q \ge 2, d \ge 1$)!
+   - Prove exact all-$q$ theorems linking the **tropical rank / Kapranov rank / Barvinok rank / polytrope geometry** of $d_D$ or $A$ to weighted all-$q$ CH (e.g., when $\operatorname{tconv}(d_D)$ has low tropical dimension, simplicial/alcoved triangulation structure, or bounded Helly/Carathéodory number, prove weighted all-$q$ CH and test equality rigidity on $I(qd+1, d)$!).
+
+3. **Directed Blocking / Anti-Blocking Duality (Fulkerson), Lehman-Type Ideal Clutters & Weighted All-$q$ CH ($\forall q \ge 2$):**
+   - Building on Pillar 5's negative Lehman pair $AB = J - I$ and Pillar 4's integral transversal $\tau_r \ge q$, analyze the **clutter / hypergraph of closed out-neighborhoods** $\mathcal{H}_D = \{ \{v\} \cup O(v) : v \in V \}$ and the **scaled blocking polyhedron** $B_q(D) = \{w \ge 0 : w_v + q w(O(v)) \ge 1\}$.
+   - Prove exact **idealness / width-length / MFMC (max-flow min-cut) theorems** for $B_q(D)$ and its dual: when is the fractional minimum $\min\{\mathbf{1}^T w : (I+qA)w \ge \mathbf{1}, w\ge 0\}$ attained at a **sparse or integral / $1/k$-integral vertex**? Specifically, characterize **minimally non-ideal (mni) / minimally CH-violating** matrix geometries in the sense of Lehman's theorem (`AB = J + k I` vs. `I + qA`), and prove exact **Lehman-style square-submatrix structural constraints** on ANY vertex-minimal weighted all-$q$ CH counterexample!
+
+4. **Mixed Volumes, Minkowski Sums of Neighborhood Simplices & Brunn--Minkowski / Alexandrov--Fenchel Bounds ($\forall q \ge 2$):**
+   - Notice from Pillar 4 that the base polytope of the submodular function $b_{1,w}$ is a **Minkowski sum of simplices** $\sum_v w_v \Delta(B_1^-(v)) - w$, and the generalized permutohedron / polymatroid volume polynomial $V(x_1,\dots,x_n) = \operatorname{Vol}(\sum_v x_v \Delta(\{v\} \cup O(v)))$ is **Lorentzian / strongly log-concave** (Brändén--Huh)!
+   - Compute the **exact volume polynomial, mixed volumes, and Lorentzian/log-concavity inequalities** of the closed-out-neighborhood Minkowski sum $\sum_v x_v \Delta(\{v\} \cup O(v))$ (and its $r$-ball generalizations $\Delta(B_r^+(v))$) on `QFree(q)` digraphs!
+   - Test rigorously whether Postnikov's mixed-volume dragon-marriage condition / Lorentzian Hessian signature / Brunn--Minkowski inequalities yield **brand-new unconditional all-$q$ weighted CH theorems** (or pinpoint the exact geometric barrier where mixed-volume / Lorentzian inequalities stop short of $1/q$!).
+
+5. **Exact Polyhedral / Ehrhart / Tropical Blind-Spot Obstructions:**
+   - Construct explicit all-$q$ pairs of strongly connected `QFree(q)` digraphs showing exact separations between:
+     (a) Ehrhart polynomial / volume of the Lipschitz polytrope $\operatorname{tconv}(d_D)$ vs. minimum outdegree $\delta^+$,
+     (b) tropical rank of $d_D$ vs. weighted CH slack, and
+     (c) idealness of the neighborhood clutter $\mathcal{H}_D$ vs. existence of a dual certificate $p \in \mathcal{Q}_q(D)$!
+
+---
+
+## DELIVERABLES & STRICT VERIFICATION STANDARDS
+Create inside `research/dag_ch/astra_datg19_polyhedral_tropical_ehrhart_lorentzian_allq/`:
+1. `report.md`: Complete, publication-grade mathematical paper with full proofs, clear theorem/proposition/counterexample statements, exact formulas for all $q \ge 2$, and an explicit "What remains open" section.
+2. `verify_astra_datg19.py`: Standalone Python 3 verification script (standard library / exact arithmetic `fractions.Fraction`, exact rational vertex/facet/volume/Ehrhart/mixed-volume/tropical checks — **ZERO float-only proofs!**) independently certifying EVERY polyhedral formula, polytrope volume/$f$-vector, Lehman structural theorem, Lorentzian mixed-volume calculation, and obstruction pair across multiple $q, d$.
+3. `final_msg.md`: Concise summary of proved all-$q$ results, counterexamples, verification stats, and honest statement of remaining open gaps.
+
+**Mandatory runtime checks before finishing:**
+- Run:
+  `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /usr/bin/time -v /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg19_polyhedral_tropical_ehrhart_lorentzian_allq/verify_astra_datg19.py`
+- Require: **exit code `0`**, **`0` warnings**, **peak RSS `< 600 MB`**, **zero `__pycache__`**, and clean fast runtime (`< 60s`).
