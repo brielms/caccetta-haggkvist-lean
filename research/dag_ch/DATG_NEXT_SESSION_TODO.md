@@ -74,7 +74,7 @@
 
 ### Tier 1 — Dead-Center Bullseyes (Direct Fit for Existing DATG Machinery)
 
-- [ ] **C1. Erdős–Székely Small Quasi-Kernel Conjecture (1976 — 50 Years Open; `#1` Non-CH Target)**
+- [ ] **\* C1. Erdős–Székely Small Quasi-Kernel Conjecture (1976 — 50 Years Open; `#1` Non-CH Target)**
   - *Problem:* Every sink-free digraph has a quasi-kernel $Q$ (independent set with $V = Q \cup N^-(Q) \cup N^{--}(Q)$) of size $|Q| \le n/2$.
   - *DATG Weapons:* `DATG #55` (kernels/quasi-kernels/fractional kernels) + `Module 56` operadic minimal-counterexample reduction (strong, prime, twin-free, substitution-closed) + `Neon #2` absorbing-tube Freiman + weighted/fractional minimax duality (`M = I + qA` analogue).
   - *First Strike:* Formulate the **Weighted / Fractional Quasi-Kernel Minimax Game**, prove exact operadic substitution + minimal-failure rigidity, test whether fractional/LP relaxation holds or separates on strong primes, and close broad open classes (bounded Littlestone/VC, circular-arc/outerplanar, non-Abelian multi-orbit, small-excess, high-codegree regular).
