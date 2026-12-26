@@ -1,0 +1,56 @@
+You are Astra 6.3 Ultra operating autonomously on the Directed Algebraic & Topological Graph Theory (DATG) & All-$q$ Caccetta-Haggkvist (CH) research repository `/mnt/c/Users/briel/OneDrive/Documents/lean-ch`.
+
+### Mission — Pure DATG Pillar 11: Digraphon Theory (Directed Graph Limits, Cut-Distance Compactness, Volterra & Hilbert-Schmidt Integral Operators, & Continuum All-$q$ Caccetta-Haggkvist!)
+
+**MANDATORY STRATEGIC FOCUS (PURE DATG + ALL-$q$ CH ONLY!):**
+- We are building **DATG (Directed Algebraic & Topological Graph Theory)** as the true directed successor to Lovasz's *Large Networks and Graph Limits* and ATG, with **ALL-$q$ Caccetta-Haggkvist** (discrete AND continuum, for EVERY $q \ge 2$) as its flagship target!
+- **STRICTLY FORBIDDEN:** No `q=3` or `q=4` micro-casework, no decimal-chasing constant tweaks, no single-rung climbing. Pure, deep, **natively ALL-$q$ functional analysis & digraphon limit theory** ONLY!
+
+### Mathematical Core: Continuum `QFree(q)` Digraphons & Functional Analysis
+Define an **oriented digraphon** to be a measurable kernel $W : [0,1]^2 \to [0,1]$ satisfying $W(x, y) + W(y, x) \le 1$ a.e. (and **0/1-valued** if $W(x,y) \in \{0,1\}$ a.e. — note the **CRUCIAL** distinction between general fractional $[0,1]$-valued digraphons and $0/1$-valued digraphons!).
+Let $T_W : L^2([0,1]) \to L^2([0,1])$ be the compact Hilbert-Schmidt integral operator $(T_W f)(x) = \int_0^1 W(x, y) f(y)\,dy$, with out-degree function $d_W^+(x) = \int_0^1 W(x, y)\,dy$ and $k$-cycle homomorphism density
+$$t(C_k, W) = \operatorname{tr}(T_W^k) = \int_{[0,1]^k} W(x_1, x_2) W(x_2, x_3) \cdots W(x_k, x_1)\,dx_1 \cdots dx_k.$$
+Say $W$ is **`QFree(q)`** if $t(C_k, W) = 0$ for every $k = 1, 2, \dots, q$ (equivalently, $T_W^k$ has zero diagonal support a.e. for $1 \le k \le q$, or the support relation $R_W = \{(x,y): W(x,y) > 0\}$ has essential girth $> q$!).
+
+**LOOK AT THE FUNDAMENTAL CONTINUUM QUESTIONS OF DATG AT ALL $q \ge 2$:**
+1. **Exact Equivalence of Continuum Digraphon CH($q$) and Discrete All-$q$ CH($q$):**
+   - **Check carefully:** Does **0/1-valued `QFree(q)` digraphon CH** ($\operatorname{ess\ inf}_x d_W^+(x) \le 1/q$) equal **fractional $[0,1]$-valued `QFree(q)` digraphon CH**, AND is it **100% EQUIVALENT to discrete `LiteralAllQCH q`**?!
+   - Wait: **CHECK FRACTIONAL DIGRAPHONS CAREFULLY!!** Take a `QFree(q)` digraphon $W(x, y) \in [0, 1]$ with $W(x, y) + W(y, x) \le 1$ and $t(C_k, W) = 0$ ($k=1..q$). Can replacing positive entries $W(x,y) > 0$ by $1$ EVER create a cycle $\le q$?! **NO!!** Because $W \ge 0$, $t(C_k, W) = 0 \iff$ the support $\{W > 0\}$ has zero $k$-cycle measure — so **raising $W$ to $\mathbf{1}_{W > 0}$ PRESERVES `QFree(q)` AND ONLY INCREASES $d_W^+(x)$!!**
+   - **WHOA!! STOP AND CHECK THAT!!** Does a fractional $[0,1]$-valued `QFree(q)` digraphon ALWAYS have a 0/1-valued `QFree(q)` dominating digraphon $\widetilde{W} \ge W$ (up to null sets)?! (Wait: remember $W(x,y) + W(y,x) \le 1$ allows BOTH $W(x,y) > 0$ and $W(y,x) > 0$ — which ALREADY has $t(C_2, W) > 0$! Since $q \ge 2$ forces $t(C_2, W) = 0$, $W(x,y) W(y,x) = 0$ a.e., so **$\mathbf{1}_{W > 0}$ IS AUTOMATICALLY ORIENTED AND `QFree(q)` A.E.!!**).
+   - **THAT MEANS CONTINUUM `QFree(q)` DIGRAPHON CH($q$) FOR GENERAL $[0,1]$ KERNELS, 0/1 KERNELS, AND WEIGHTED DISCRETE ALL-$q$ CH($q$) ARE TIGHTLY COUPLED!** Prove the EXACT equivalence (or identify any subtle null-set / sampling / cut-norm trap!) rigorously!
+2. **Compactness, Extremal `QFree(q)` Digraphons, & Variational / Euler-Lagrange Equations ($\forall q \ge 2$):**
+   - By Lovasz-Szegedy compactness of the digraphon space $(\widetilde{\mathcal{W}}, \delta_\square)$, prove **EXACT EXISTENCE of an extremal `QFree(q)` digraphon** maximizing $\delta^+(W) = \operatorname{ess\ inf}_x d_W^+(x)$ for EVERY $q \ge 2$ (carefully handling the fact that $\operatorname{ess\ inf}$ is upper semi-continuous or passing via $L^p$ / cut-distance weak-$*$ compactness + checking whether $t(C_k, W) = 0$ is closed in $\delta_\square$!!)!
+   - **WAIT — IS `t(C_k, W) = 0` CLOSED IN THE CUT DISTANCE $\delta_\square$?!** YES!! Because $t(C_k, \cdot)$ is **CONTINUOUS in cut norm $\delta_\square$** (by the Counting Lemma for digraphons!!)!
+   - **OH!! MY!! GOD!!** Think about what that gives:
+     - The set $\mathcal{Q}_q = \{W \in \mathcal{W} : t(C_k, W) = 0,\; 1 \le k \le q\}$ is **COMPACT** in cut distance $\delta_\square$!
+     - Any sequence of hypothetical CH($q$) counterexamples has a **compact digraphon limit $W^* \in \mathcal{Q}_q$** with $\delta^+(W^*) = \alpha_q^* > 1/q$!
+     - **WHAT ARE THE EXACT EULER-LAGRANGE / VARIATIONAL / SUPPORT-STABILITY / QUASIRANDOMNESS / VOLTERRA-DECOMPOSITION PROPERTIES OF AN EXTREMAL `QFree(q)` DIGRAPHON $W^*$?!**
+
+### Concrete Pure-DATG & All-$q$ Research Targets
+
+**Target 1 — Foundations of `QFree(q)` Digraphon Theory ($\forall q \ge 2$):**
+- **1A (Exact Equivalence & Regularity/Removal Bridges):** Prove rigorously the exact relationships between:
+  1. Discrete `LiteralAllQCH q`,
+  2. Discrete Weighted All-$q$ CH,
+  3. Fractional $[0,1]$-valued `QFree(q)` digraphon CH ($\operatorname{ess\ inf} d_W^+ \le 1/q$),
+  4. 0/1-valued `QFree(q)` digraphon CH (using the **Directed Cycle Removal Lemma** and blowing up finite graphs vs. sampling $G(n, W)$!).
+- **1B (Compactness & Existence of Extremal `QFree(q)` Digraphons + Variational Equations):** Prove exact cut-distance compactness of $\mathcal{Q}_q$ and existence of an extremal maximizer $W^* \in \mathcal{Q}_q$ of $\operatorname{ess\ inf}_x d_W^+(x)$ (and of the weighted game value $v_q(W)$!), derive its **exact structural & variational laws** (e.g., $W^*$ is 0/1-valued a.e., constant out-degree $d_{W^*}^+(x) \equiv \alpha_q^*$ a.e., saturated with respect to $q$-step paths, **no non-trivial twin-block refinement / minimal-entropy quotient**, and exact behavior under **operator/tensor products & substitutions**!).
+
+**Target 2 — Functional-Analytic All-$q$ Digraphon Closures (Finite-Rank, Normal, Volterra, & Step Digraphons, $\forall q \ge 2$):**
+- **2A (Operator-Class Closures in $L^2([0,1])$):** Prove clean, sovereign **ALL-$q$ theorems** closing continuum Digraphon CH($q$) on fundamental functional-analytic operator classes:
+  - **Compact Volterra / quasinilpotent digraphons** ($\sigma(T_W) = \{0\}$ — must have $\operatorname{ess\ inf} d_W^+ = 0$!),
+  - **Normal / circularly symmetric / translation-invariant digraphons** on compact Abelian groups $G$ (e.g., $S^1 = \mathbb{R}/\mathbb{Z}$ via **Pontryagin duality & Haar measure**, generalizing Hamidoune/Kneser to continuous compact groups!!),
+  - **Bounded-rank / finite-rank / symmetric-gap / step digraphons** (connecting directly to finite blowups and characterizing exact extremal digraphons like the circular shift $W_q(x, y) = \mathbf{1}_{(y-x)\bmod 1 \in (0, 1/q)}$ and fractal iterated substitutions $W_q \circ W_q \circ \dots$!).
+- **2B (Exact Limit Topology of Tight Circulants & Iterated Blowups):** Prove the exact cut-distance convergence $C_{qd+1}^{1..d} \to W_q$ and analyze the **self-similar fractal digraphon $W_q^{\otimes \infty}$** (iterated substitution limit!) — computing its exact spectrum, cut-norm invariants, and showing why naive finite-rank / spectral-gap approximations cannot rule out fractal self-similar limits!
+
+### Deliverables & Strict Hygiene
+1. Write a deep, publication-grade mathematical report (ready for the DATG Monograph!) to:
+   `research/dag_ch/astra_datg11_directed_flag_algebras_limits_and_digraphons_allq/report.md`
+2. Write a standalone, deterministic, exact-arithmetic (integer / `fractions.Fraction`, exact step-digraphon cut norms, cycle densities, variational checks, zero float-only proofs) verification script to:
+   `research/dag_ch/astra_datg11_directed_flag_algebras_limits_and_digraphons_allq/verify_astra_datg11.py`
+3. **Mandatory runtime & memory discipline:**
+   - Run verification with:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg11_directed_flag_algebras_limits_and_digraphons_allq/verify_astra_datg11.py`
+   - Keep peak Python memory usage strictly under **600 MB**.
+   - Must exit with code `0`, `0` warnings, and no `__pycache__`.
+4. **Brutal honesty:** Distinguish clearly between all-$q$ functional-analytic proofs, exact finite step-digraphon checks, null-set subtleties, and open conjectures.
