@@ -1,0 +1,36 @@
+You are Astra 6.3 Ultra acting as an independent principal mathematician founding **Pillar 64** of **Directed Algebraic & Topological Graph Theory (DATG)** for **all integers `q >= 2`**.
+
+### Mandate & Strict Scope
+- **100% Pure, Sovereign DATG + Natively All-`q` (`q >= 2`) Caccetta–Häggkvist (`QFree(q)`):**
+  - Every `D = (V, E)` is finite, nonempty, simple, and `QFree(q)` (no closed directed walk of length `1..q`).
+  - Core weighted minimax game: `M = I + q A`, `v_q(D) = max_{w in Delta_V} min_x (M w)_x = min_{p in Delta_V} max_y (M^T p)_y`. Weighted all-`q` CH is `v_q(D) <= 1`; literal all-`q` CH (`LiteralAllQCH q`) is `|V| >= q * delta^+(D) + 1`.
+  - **Strictly banned:** `q = 3, 4` non-Eulerian micro-casework, tournament constant-chiseling, floating-point heuristics, or incremental rung-climbing. Every theorem must be **natively all-`q` (`q >= 2`)**.
+- **Reference context in this workspace** (inspect selectively as needed; do NOT duplicate existing theorems — build genuinely NEW mathematics beyond them):
+  - `research/dag_ch/astra_datg14_graph_cstar_algebras_kms_free_prob_allq/report.md` (Pillar 14: graph `C*`-algebras, Leavitt rings, `K_0`/`K_1`, KMS, Brown measure).
+  - `research/dag_ch/astra_datg32_derived_directed_sheaves_and_categorified_allq/report.md` (Pillar 32: derived directed sheaves, `K_0(Perf)`, `HH^{>=2}`).
+  - `research/dag_ch/astra_datg36_directed_representation_theory_quivers_king_stability_allq/report.md` (Pillar 36: truncated path algebra `E = kD/J^{q+1}`).
+  - `research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md` (Pillar 15: symmetric substitution operad `O_q`).
+
+### Core Research Program — Pillar 64: Directed Algebraic `K`-Theory, Waldhausen `S_bullet`, Hochschild/Cyclic Homology & Chern Characters of `QFree(q)` (`All q >= 2`)
+
+Develop a self-contained, publishable, theorem-driven monograph founding the **higher algebraic `K`-theory and Hochschild/cyclic/periodic cyclic homology theory** of `QFree(q)` digraphs, going **far beyond** `K_0`/`K_1` of graph `C*`-algebras (Pillar 14) and `K_0(Perf)` (Pillar 32):
+
+1. **Hochschild, Cyclic, Negative Cyclic & Periodic Cyclic Homology (`HH_*, HC_*, HN_*, HP_*`) of `E_q(D) = kD / J^{q+1}` and Path Algebras:**
+   - Compute exact all-degree `HH_*(E_q(D))`, `HC_*(E_q(D))`, `HP_*(E_q(D))` (over characteristic `0` and positive characteristic `p`), exact Connes `S-B-I` periodicity sequences, and exact cyclic-cycle / directed-return decomposition of Hochschild and cyclic homology for `QFree(q)` digraphs!
+   - Prove exact closed-form formulas on tight intervals `I(qd+1, d)` and exact **operadic substitution (`B[H_1, ..., H_m]`)** laws for `HH_*`, `HC_*`, and the cyclic Euler characteristic / Hattori–Stallings trace!
+2. **Higher Algebraic `K`-Theory `K_n(E_q(D))`, Waldhausen `S_bullet`-Construction & Dennis / Goodwillie–Jones Trace Maps:**
+   - Analyze Quillen / Waldhausen `K`-theory of finite-dimensional representations / perfect complexes of `E_q(D) = kD/J^{q+1}` and `C_q(D)` (including exact nilpotent-radical invariance / relative `K`-theory `K_n(E_q(D), J)` and Goodwillie's theorem connecting relative `K`-theory to relative negative cyclic homology `HN_*(E_q(D), J)`!).
+   - Compute exact `K_1` / Whitehead group determinants (connecting `det(I + qA)` and marked Bowen–Lanford determinants to `K_1` & cyclic traces!) and exact Hattori–Stallings / Dennis trace invariants on `I(qd+1, d)` and `B[H_i]`.
+3. **At Least TWO Genuinely New Weighted All-`q` CH (`v_q(D) <= 1`) Certificates & Strict Prime Separations:**
+   - Derive **at least two genuinely new, natively all-`q` (`q >= 2`) weighted CH certificates** arising natively from **Hochschild/cyclic homology (`HH_0 / HH_1 / HC_*`), Hattori–Stallings trace / Connes cyclic cocycle pairings, relative `K_1`-determinant / `K_0`-Euler-pairing obstructions, or Waldhausen exact-sequence additivity** — strictly transcending Pillar 14 (cyclic-layer / short-paths), Pillar 32 (rank-2 flat sheaves), Pillar 36 (finite/tame quiver algebras / Cartan-Tits), and Pillar 47 (Connes spectral triples)!
+   - Prove exact **equality rigidity** for each certificate AND construct explicit **strong, prime, nonnormal, irregular all-`q` separation families** certified by your new criteria while explicitly failing the named earlier criteria!
+4. **Sharp `K`-Theoretic & Cyclic-Homology Blindness & Recovery Theorem:**
+   - Construct an explicit all-`q` family of non-isomorphic (and non-opposite) strong `QFree(q)` digraphs sharing identical `K_n`, `HH_n`, `HC_n`, `HP_n` in ALL degrees `n >= 0` (and identical Connes `S-B-I` sequences / Cartan matrices where applicable) while strictly separating `v_q = 1` vs. `v_q < 1`, AND characterize the minimal cyclic-cochain / trace datum restoring exact `v_q(D)`.
+
+### Deliverables & Strict Verification Discipline
+Write ALL files under `research/dag_ch/astra_datg64_directed_algebraic_ktheory_cyclic_homology_chern_allq/`:
+1. `report.md` — Publication-grade research monograph (clean prose, zero internal chat jargon, full rigorous proofs of EVERY theorem, exact numbered equations, clear distinction between universal proofs and finite arithmetic checks, and an explicit honest note at the end if unrestricted all-`q` CH remains open).
+2. `verify_astra_datg64.py` — Standalone **100% pure Python stdlib exact-arithmetic verifier** (`fractions.Fraction`, exact `int` — **ZERO** `float` assertions, **ZERO** third-party packages). Must run cleanly under:
+   `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg64_directed_algebraic_ktheory_cyclic_homology_chern_allq/verify_astra_datg64.py`
+   with exit code `0`, `0` warnings, `< 600 MB` RSS, `< 60 s` runtime, and `0` `__pycache__` artifacts.
+3. Run the verifier yourself before concluding, fix any discrepancy, verify `0` `__pycache__`, and write a concise final summary (saved to `final_msg.md`).
