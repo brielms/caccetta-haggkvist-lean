@@ -1,0 +1,1623 @@
+\section[Continuum limits, channel entropy and movable diagonals]{Continuum digraphons, dynamical channel entropy, movable diagonals, and the unifying all-\texorpdfstring{$q$}{q} frontier}\label{sec:continuum-entropy}
+
+The diagonal of a finite score matrix counts the mass at the vertex being
+tested. A point of an atomless space carries no such mass. Nevertheless a
+finite weighted obstruction survives passage to the continuum, including
+the case in which the degree inequality fails by equality alone. The
+mechanism is substitution inside each atom. We shall meet the same
+diagonal a second time as the excluded output of a channel, and a third
+time as a quantity that can be redistributed between rows of a dual
+certificate.
+
+Throughout this section $q\ge2$, $O(i)$ and $I(i)$ are the open successor
+and predecessor sets, $J=\one\one^\top$, $C=J-I$, and $M_t=I+tA$.
+For a finite nonempty digraph let
+\[
+ v_t(D)=\max_{w\in\Delta}\min_i(M_tw)_i
+       =\min_{p\in\Delta}\max_j(M_t^\top p)_j ,
+\]
+where $\Delta$ is the probability simplex. Write $M=M_q$. The assertion
+$v_q(D)\le1$ is weighted $\CH(q)$ on this graph. When probabilities
+multiply transition matrices we write them as rows.
+
+\subsection{The missing unit in the continuum limit}
+
+On a standard atomless probability space $(X,\mu)$ let a digraphon be a
+measurable kernel $0\le U\le1$ with $U+U^\top\le1$ almost everywhere.
+Put $T_U f(x)=\int U(x,y)f(y)\,d\mu(y)$, $d_U=T_U\one$ and
+$\delta(U)=\operatorname{ess\,inf}d_U$. For $k\ge2$ put
+\[
+ t_k(U)=\int_{X^k}\prod_{i=1}^k U(x_i,x_{i+1})\,d\mu^k
+       =\tr(T_U^k),\qquad x_{k+1}=x_1.
+\]
+The trace identity is the pairing of two Hilbert--Schmidt kernels.
+The diagonal values of a representative of $U$ have no intrinsic
+integral. Denote by $\mathcal Q_q$ the class with $t_2=\cdots=t_q=0$,
+and by $\mathcal R_q$ the class with $t_3=\cdots=t_q=0$.
+
+\begin{theorem}[Five forms of the threshold]\label{thm:digraphon-threshold}
+With the finite suprema over nonempty $q$-free graphs,
+\begin{equation}\label{eq:digraphon-threshold}
+ \alpha_q:=\max_{U\in\mathcal Q_q,\ U\ {\rm binary}}\delta(U)
+ =\max_{U\in\mathcal R_q}\delta(U)
+ =\sup_D\frac{\delta^+(D)}{|D|}
+ =\frac1q\sup_D v_q(D).
+\end{equation}
+At a fixed cutoff the following assertions are equivalent.
+\begin{enumerate}
+\item Every such $D$ satisfies $q\delta^+(D)\le |D|-1$.
+\item Every such $D$ satisfies $v_q(D)\le1$.
+\item Every positive probability $p$ on such a $D$ satisfies
+$\min_i(Ap)_i<1/q$.
+\item For every finite matrix $B\ge0$ with $B+B^\top\le J$, $B_{ii}=0$,
+and every probability $p$, the condition $\min_i(Bp)_i>1/q$ implies
+$\tr((B\diag p)^j)>0$ for some $3\le j\le q$.
+\item $\alpha_q=1/q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First take suprema. Every $U\in\mathcal R_q$ has a binary lift on
+$X\times\R/\Z$ given by
+\[
+ L(U)((x,s),(y,t))=\one_{\{0<(t-s)\bmod1<U(x,y)\}} .
+\]
+Opposite phase intervals are disjoint. Longer cycles project to null
+sets, and integration in either phase preserves the respective degree
+function. This puts the lift in $\mathcal Q_q$.
+
+Sample $n$ independent points from $X$. For each unordered pair choose
+one of its two directions or absence independently given the points,
+with the respective probabilities $U(x,y),U(y,x),1-U(x,y)-U(y,x)$.
+An injected cycle of length at least three tests distinct pairs, so
+almost surely the sample is $q$-free. Given its own label $x$, each
+vertex has binomial outdegree with parameters $n-1,d_U(x)$. The chance
+that any degree is below $(n-1)(\delta(U)-\eta)$ is at most
+$n\exp(-2(n-1)\eta^2)$. The converse passage uses equal cells with
+complete joins. The matrix in (4) likewise gives a step kernel with cell
+masses $p_i$, discarding null cells. Its cycle densities are precisely
+the indicated traces.
+
+Put $a=1/q$ and let $U_q(x,y)=\one_{\{0<(y-x)\bmod1<a\}}$ on the circle.
+No sum of at most $q$ allowed increments is a positive integer. Fill
+each cell of mass $p_i>0$ of a finite $q$-free graph with a rescaled
+copy of $U_q$. A crossing cycle would contract to a forbidden return.
+The degree throughout cell $i$ is
+\begin{equation}\label{eq:internal-circle}
+ (Ap)_i+a p_i=\frac{(Mp)_i}{q}.
+\end{equation}
+Continuity in $p$ yields the last supremum in
+\eqref{eq:digraphon-threshold}, with the reverse bound from the uniform
+law. In particular a literal failure even at $q\delta^+=n$ raises the
+continuum floor by at least $1/(qn)$ above $a$. Every finite positive
+weighted degree floor is strictly below $\alpha_q$ by
+\eqref{eq:internal-circle}. These facts and the sample argument give
+all five implications, including the reverse implication from (4) by
+using binary samples of floor above $a$. Attainment follows below.
+\end{proof}
+
+\begin{proposition}[Compactification]\label{prop:digraphon-compact}
+For the cut norm $\|U\|_\square=\sup_{S,T}|\int_{S\times T}U|$,
+take distance by infimizing over simultaneous measure-preserving
+relabelings of both coordinates, identifying points at zero distance.
+Then
+\[
+ \overline{\mathcal Q_q^{\,{\rm binary}}}
+ =\overline{\mathcal Q_q}=\mathcal R_q .
+\]
+This space is compact and $\delta$ is upper semicontinuous.
+The class $\mathcal Q_q$ itself is closed exactly when $q\ge4$.
+\end{proposition}
+
+\begin{proof}
+Project onto the rectangles of a common finite partition. Whenever the
+cut error exceeds $\eta$, refining by a witnessing pair of sets raises
+the squared $L^2$ norm of the projection by at least $\eta^2$ and
+multiplies the number of cells by at most four. The energy is at most
+one. Relabeling the cells as intervals gives finite nets by compactness
+of their masses and entries. For completeness, align a subsequence
+of a cut Cauchy sequence with summable successive distances. A weak-star
+limit point in $L^\infty$ preserves all pointwise linear inequalities.
+Testing one rectangle at a time passes the uniform Cauchy bounds to the
+limit. At distance zero the $L^2$ norms agree by weak lower
+semicontinuity in both directions, since rectangle sums are dense.
+Thus aligned convergence at distance zero is also strong in $L^2$,
+so $t_2$ is well defined on the quotient.
+
+For $k\ge3$, telescoping in one edge and fixing the other vertices
+leaves a product of separate functions of its two endpoints. Layer
+integration gives $|t_k(U)-t_k(V)|\le k\|U-V\|_\square$. Also
+$\|d_U-d_V\|_1\le2\|U-V\|_\square$ by testing the two signs. This proves
+closedness of $\mathcal R_q$ and upper semicontinuity of the floor.
+Consequently a maximizer exists there, and its phase lift proves the
+attainment in Theorem~\ref{thm:digraphon-threshold}.
+
+The samples in that proof converge in cut distance in probability.
+Indeed the conditional discrepancy tends to zero by the bounded
+independent pair estimate and a union bound over $4^n$ cuts. For the
+conditional means approximate the kernel in $L^1$ by a fixed step
+kernel. The expected normalized error away from the diagonal is bounded
+by the $L^1$ error, and the sampled cell masses converge. This gives
+density. For $H=\min(U,U^\top)$, a nonzero reciprocal part would force
+$t_4(U)\ge\|T_H^2\|_{\HS}^2>0$ by self-adjointness. Conversely the
+kernel equal to $1/2$ across two equal parts in both directions and
+zero inside has $t_2=1/8$ and all odd densities zero.
+\end{proof}
+
+\begin{theorem}[Choice of an extremizer]\label{thm:regular-digraphon}
+Every maximizer is irreducible, in the sense that no proper set of
+intermediate measure is absorbing. One may choose a binary maximizer
+$U_0$ of constant outdegree $\alpha_q$ whose row and column laws in
+$L^2$ are atomless. Its joint profile quotient $U^\#$, in the sense of \cite{GraphonTopology}, is twin-free
+on a conull set and is the smallest measurable factor recovering $U_0$.
+\end{theorem}
+
+\begin{proof}
+Restriction to an absorbing set of measure $s\in(0,1)$ would give
+floor at least $\alpha_q/s$. Next maximize total edge mass among the
+maximizers in $\mathcal R_q$, then lift. The resulting binary $B$
+admits no positive addition preserving the tests. On a positive-measure
+class $S$ of identical rows, $B$ vanishes on $S^2$ by the reciprocal
+test. For $2\le j\le q$, integrate the kernel of $T_B^j$ over $S^2$.
+In the first edge one can replace the starting row by the terminal row,
+by Fubini. The integral is therefore $\mu(S)$ times the rooted cycle
+integral over $S$, hence zero. Filling $S^2$ with $U_q$ is now safe,
+since a mixed return would contain an old positive path between points
+of $S$. The gain in edge mass is impossible. The same insertion after
+transposition excludes a column atom. Set
+$U_0=L((\alpha_q/d_B)B)$, with multiplication on rows. Equality of
+lifted profiles implies equality of their phase averages, whose binary
+supports recover the corresponding profiles of $B$. Both laws remain
+atomless. The two choices $B$ and $U_0$ need not have the same maximality
+properties.
+
+Map $x$ to $Z(x)=(U_0(x,\cdot),U_0(\cdot,x))$ with its image law.
+Conditional expectation $P$ onto $\sigma(Z)$ fixes the ranges of
+$T_{U_0}$ and its adjoint. Thus $T_{U_0}=PT_{U_0}P$. Testing rectangles
+gives $U_0(x,y)=U^\#(Z(x),Z(y))$ almost everywhere. By Fubini the two
+profiles at almost every $z$, pulled back to $X$, are exactly $z$.
+This proves separation on a conull set. Any recovering factor makes
+both profiles measurable, hence contains $\sigma(Z)$ modulo null sets.
+\end{proof}
+
+\subsection{Compression and two classes of kernels}
+
+\begin{theorem}[Rank and degree]\label{thm:digraphon-rank}
+For $r\ge1$ let $\beta_r$ be the greatest value of $\min_i(Ap)_i$
+for a $q$-free graph of order at most $r$ and $p\in\Delta$. Then
+\[
+ \max_{U\in\mathcal Q_q,\ \rk T_U\le r}\delta(U)=\beta_r,\qquad
+ \alpha_q-\beta_r\ge\left(\sum_{j=1}^r\alpha_q^{-j}\right)^{-1}
+                   \ge\left(\sum_{j=1}^r q^j\right)^{-1}.
+\]
+In particular no finite rank attains the continuum maximum.
+\end{theorem}
+\begin{proof}
+Step kernels give one direction. At positive floor and actual rank $s$
+write $U(x,y)=u(x)\cdot v(y)$ by singular decomposition in $\R^s$.
+The factors are bounded since nonzero singular functions are rescaled
+images of unit vectors by the kernel and its adjoint. On the compact
+support of the joint law of $(u,v)$ the inequalities and the vanishing
+cycle products hold everywhere by continuity, even on repeated points.
+Put $b=\int v$. Every support point has $u\cdot b\ge\delta(U)>0$.
+The last point $tb$, $t\ge1$, of the ray in the convex hull of the
+$v$-coordinates lies on a supporting face of dimension at most $s-1$,
+or the whole hull already has that dimension bound. By Carath\'eodory
+use at most $s$ points and take the binary support of their matrix.
+The resulting weighted scores are at least $t\delta(U)$.
+
+Order the positive masses of an optimizer for $\beta_r$ increasingly
+and set $s_i=\sum_{j\le i}p_j$. Discard zero masses first.
+Remove the first $i-1$ cells, normalize and fill the rest with $U_0$.
+The floor is at least
+$(\beta_r-s_{i-1}+\alpha_q p_i)/(1-s_{i-1})$.
+Thus $\alpha_q s_i\le s_{i-1}+\alpha_q-\beta_r$.
+Iteration from zero to one gives the stated gap.
+\end{proof}
+
+\begin{theorem}[Convolution and a symmetric gap]\label{thm:haar-gap}
+Each of the following hypotheses on a kernel in $\mathcal Q_q$ implies
+$\delta(U)\le1/q$.
+\begin{enumerate}
+\item $U(x,y)=f(y-x)$ on a compact Abelian group with Haar probability.
+In fact $\mu\{f>0\}\le1/q$.
+\item The symmetric gap $J-U-U^\top$ is positive semidefinite on real
+mean-zero functions, where $J$ is the constant-one kernel.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In the first case let $S=\{f>0\}$. For each $2\le k\le q$ take $k-1$
+independent Haar increments and complete their sum to zero. The probability
+that all $k$ belong to $S$ vanishes by the cycle test. In a finite
+Abelian group a set $B$ admitting no such zero sum satisfies
+$1+q|B|\le |G|$. Indeed if $0\in X,Y$ and $X\cap(-Y)=\{0\}$ then
+$|X+Y|\ge |X|+|Y|-1$. For $|Y|>1$ choose $e\in X$ with
+$e+Y\not\subseteq X$, possible since otherwise $X$ contains $-Y$.
+Replace the pair by $X\cup(e+Y),Y\cap(X-e)$. The size sum is unchanged,
+the sumset shrinks weakly and zero remains uniquely represented.
+Induct on $|Y|$. Apply this to successive sums of $B\cup\{0\}$,
+since $0\notin B$ by the length-two test.
+
+Approximate $\one_S$ in $L^1$ by character polynomials. The conditional
+means on the increasing quotients generated by their frequencies converge
+in $L^1$ to $\one_S$, and the quotients are $\mathbb T^b\times F$ with
+$F$ finite. The sets where a mean exceeds $1-1/(2q)$ still have zero
+completed-tuple probabilities. Indeed, over fixed quotient increments,
+independent Haar lifts of the first $k-1$ have a completion uniform on
+the last fiber, so the conditional success probability there would be
+at least $1-k/(2q)$. In each fixed quotient partition into centered
+boxes of side $1/N$ about the finite grid, keeping the finite coordinate.
+Mark centers of relative set density greater than $1-\epsilon$,
+where $\epsilon<1/(q q^b)$. A zero sum of $k$ marked centers would
+allow independent sampling in the first $k-1$ boxes shrunk by $1/q$,
+with completion in the last full box. Marginal densities are bounded by
+$q^b$ relative to their full boxes, also for the completion by convolution.
+The union bound gives positive success probability. Apply the finite
+inequality to the marked grid, then let $N$ and subsequently the quotient
+index tend to infinity. The box averages converge in $L^1$ by continuous
+approximation, proving the claim.
+
+For the second case write $S=U+U^\top$ and use normalized dyadic cell
+indicators $u,v,w$ at three independent points. Write $S_{uv}=\langle
+u,T_Sv\rangle$. Cauchy--Schwarz for $-S$ on contrasts gives
+\[
+ S_{uu}+S_{vv}\le2S_{uv},\quad
+ |S_{uw}-S_{vw}-S_{uv}+S_{vv}|^2\le4 S_{uv}S_{wv}.
+\]
+Dyadic differentiation on distinct pairs shows that $S(x,y)=0$ forces
+$S(x,z)=S(y,z)$ for almost every such triple. Thus nonadjacency,
+including equality, is an equivalence relation in almost every finite
+sample of the binary support. Such a sample is a multipartite tournament.
+
+A triangle-free strong component with an arc uses exactly two parts.
+Indeed in a shortest cycle meeting three or more parts some consecutive
+triple meets three parts. Its chord must point forward, and removing the
+middle vertex leaves a two-part cycle. The removed vertex must see it
+uniformly to avoid a triangle, a contradiction. Two cycles through one
+vertex in parts $A,B$ and $A,C$ with $B\ne C$ are also impossible.
+Each $C$-vertex sees the first cycle uniformly, so the common vertex
+in the second cycle could be replaced by a $B$-vertex, producing a
+three-part cycle. Every arc in a nontrivial strong component lies on
+a cycle, proving the assertion. For $q\ge3$ a nonsingleton sink component
+therefore has a shortest cycle of length four by chordlessness, hence
+$q=3$, and parts of sizes $b,c$ give minimum degree at most
+$bc/(b+c)\le(b+c)/4$. A singleton sink has degree zero. At $q=2$
+averaging orientation suffices. Sampling the support, which dominates
+$U$ and has the same zero cycle tests, finishes the proof.
+\end{proof}
+
+\subsection{The circle and an infinite substitution}
+
+Let $m=qd+1$ with $d\ge1$. On $(\Z/m\Z)^{\N}$ with product Haar law
+define $F(x,y)$ by reading the first differing digit and testing the
+arc of $I(m,d)$ there. Set $F(x,x)=0$. Compressing equal runs at the
+first nonconstant digit of a putative cycle proves freeness. Both
+degrees are $\sum_{r\ge1}dm^{-r}=a=1/q$. This example and the circle
+attain the convolution bound, whether or not it is the global bound.
+
+\begin{proposition}[Centered cuts]\label{prop:fractal-cut}
+Put $k=\lfloor m/2\rfloor$ and
+\[
+ g(j)=\frac{(q-1)j(m-j)}q+e_{j\bmod q},\qquad
+ e_0=0,\qquad e_b=(b-1)(q-b)/q\quad(1\le b<q).
+\]
+Then
+\[
+ \|U_q-aJ\|_\square=\frac{a(1-a)}4,\qquad
+ \|F-aJ\|_\square=\frac{g(k)}{qm^2}.
+\]
+The values differ. The second optimum uses only the first digit.
+\end{proposition}
+
+\begin{proof}
+For a source set $S$ on the circle, $f(y)=\int_{y-a}^y\one_S(x)\,dx$
+is $1$-Lipschitz with oscillation $r\le a$. For $r>0$ rescale its
+range to $[0,1]$ and call the resulting function $h$, of mean $p$.
+The two arcs from a minimum to a maximum show that the law of $h$
+dominates $2r$ times Lebesgue measure. Integrating the nonnegative
+function $(1-p)t-(t-p)_+$ proves
+$\int(h-p)_+\le(1-r)p(1-p)$. Optimizing the target gives at most
+$r(1-r)/4$, with equality at $r=a$ for a semicircle source and the
+upper half of its range as target.
+
+For the digit calculation put $B=qA_{I(m,d)}+I-J$. Both margins and
+the diagonal vanish. For Boolean $s,t$ with $|t|=j\le k$, the maximum
+of $s^\top Bt$ is $g(j)$. Indeed for prescribed sizes the two interval
+counts in $qA+I=(q-1)\one_{[1,d]}+\one_{[0,d]}$ are simultaneously
+maximized by consecutive sets. For one interval, shift the source grid
+by the interval midpoint. Reflect the two grids by $x\mapsto c-x$
+for integral $c$, sorting indicators on each reflected pair towards
+the semicircle containing a fixed generic pole. Two points on that
+side are at least as close as either is to the other's reflection,
+so each two-by-two sum increases weakly. Every swap strictly decreases
+total distance to the pole. At termination the selected points on each
+grid are the closest ones to the pole, since every pair on one grid
+is exchangeable by such a reflection. The two desired displacements
+of centers differ by $1/2$, so an admissible integral or half-integral
+displacement is nearest to both. Taking $t$ consecutive and summing the
+positive row scores now gives
+\[
+ \sum_{\ell=1}^d (q\min(j,\ell)-j)_+
+ +\sum_{\ell=0}^{j-1}(q\min(d,\ell)+1-j)_+=g(j)
+\]
+by summing from $\lfloor j/q\rfloor+1$ and $\lceil j/q\rceil$,
+respectively. Complements and reversal handle larger sets and the
+transposed problem. The quadratic increment dominates any drop in
+$e_b$, so $g$ increases strictly through $k$. Both optimal sizes
+are $k$ or $m-k$.
+
+We need a tie exclusion. Two optima cannot differ only by changing
+a common zero to a common one at an index $i$. As $B_{ii}=0$, both
+individual changes would be optimal too. Thus $m=2k+1$, both initial
+sizes are $k$, and the two zero scores at $i$ force $q\mid k$.
+Write $d=2h$, $k=qh$. The first interval count alone is then maximal,
+equal to $kd-h^2$ by consecutive sets displaced by $h$.
+For $f_i=|[i+1,i+d]\cap\operatorname{supp}t|$ the deficits on the
+selected source and the sum off it both equal $h^2$. Write $L=\min f_i$,
+$r=\max f_i-L$. Since the sequence has steps of modulus at most one,
+each intermediate level occurs at least twice. Subtracting the baselines
+$d-L-r$ on the source and $L$ off it gives
+\[
+ 2h^2\ge k(d-r)+L+2\lfloor r^2/4\rfloor .
+\]
+Successive increments of the last term up to $d$ are at most $d\le k$,
+with equality only at the last step if $k=d$. The exception $k=d$,
+$r=d-1$, $L=0$ would require every level at least $h$ to be selected,
+costing deficit at least $2h+2\sum_{j=1}^{h-1}j>h^2$.
+Thus $r=d$. Equality gives two monotone ramps, each intermediate level
+occurring twice, and the source takes the levels above $h$ and one tie.
+Both sets are therefore consecutive by transposition. Moving the proposed
+outside index to zero, the two zero scores force the target and source
+to be $[h+1,k+h]$ and $[k+1-h,2k-h]$. Their count is $d(d-1)/2<kd-h^2$.
+
+For arbitrary measurable cuts let $s_i,t_i$ now be the conditional
+fractions. Regularity bounds the signed discrepancy multiplied by
+$m^2/a$ by
+\[
+ s^\top Bt+\sum_i\big(\min(s_i,t_i)-s_it_i\big).
+\]
+Complementing the source handles the opposite sign. Maximize this
+expression with the fewest fractional coordinates. Separate piecewise
+linearity forces each fractional pair to be $s_i=t_i=u_i$. Two such
+indices must be adjacent in some direction, since otherwise varying
+them oppositely is affine up to the boundary. Varying all $l>0$ pairs
+together then forces $(q-2)(l-1)<2$ by the quadratic coefficient.
+Round the common pairs independently to Boolean values of means $u_i$.
+The expected bilinear part is unchanged. For $l=1$ the tie exclusion
+costs at least $\min(u_i,1-u_i)$ in expected integer deficit below
+$g(k)$. For $l=2$ the optimal corners cannot be adjacent, so the cost
+is at least
+\[
+ \frac{1-|(1-2u_1)(1-2u_2)|}{2}
+ \ge u_1(1-u_1)+u_2(1-u_2).
+\]
+For $l\ge3$ one has $q=2$, $B$ skew. Interior optimality of the
+separate quadratics with integral linear coefficients forces $u_i=1/2$
+and all common roundings have the same bilinear value. Some rounding
+has source size at distance at least $l/2$ from $m/2$, costing at least
+$(l^2-1)/8\ge l/4$ by $g(j)=j(m-j)/2$. This pays the entire fractional
+term in every case. Boolean first-digit cuts attain the bound. Finally,
+for odd $m$ equality with the circle would require $4q e_{k\bmod q}=q-1$,
+where the left side is zero or $q(q-2)$. For even $m$ both $q,d$ are
+odd and $e_{k\bmod q}>0$.
+\end{proof}
+
+\begin{proposition}[Cost of rank]\label{prop:fractal-rank-cost}
+For either kernel the best rank-$R$ errors in cut distance, operator
+norm and Hilbert--Schmidt norm have respective orders $R^{-1},R^{-1}$
+and $R^{-1/2}$, with the kernel fixed.
+\end{proposition}
+\begin{proof}
+Nonconstant Fourier eigenvalues on the circle and on the product are,
+respectively,
+\[
+ e^{\pi i j a}\frac{\sin(\pi j a)}{\pi j},\qquad
+ m^{-r}\left(a+\sum_{s=1}^d e^{2\pi i js/m}\right).
+\]
+In the second formula $r$ is the last nonzero character digit,
+$1\le j<m$, with $m^{r-1}$ choices of earlier digits. Earlier differences
+average to zero and agreement through $r$ contributes the term $a m^{-r}$.
+The parenthesis cannot vanish since $-a$ is no algebraic integer.
+The product truncated after $L$ digits misses a binary tail of both
+degrees $a m^{-L}$. On the circle use the largest $qd'+1\le R$ and
+the corresponding interval step kernel. Only offsets $0,d',d'+1$
+can disagree, giving row and column error $O(R^{-1})$. This proves
+all upper bounds by the Schur estimate and binarity.
+
+Choose $N=2R$ orthonormal characters with $|\lambda_j|\ge c/R$ from
+the displayed lists. Compress a proposed approximant to these modes,
+obtaining $D$, and let $P$ project onto $\ker D$ of dimension at least
+$R$. For $\Lambda=\diag(\lambda_j)$, $(\Lambda-D)P=\Lambda P$ yields
+the two Hilbert space bounds. With $H$ the inverse phase diagonal,
+$\tr(H(\Lambda-D)P)\ge c$. After cycling this trace, its real part
+pairs the difference kernel with the real inner product of two character
+vectors of norms at most $\sqrt N$, one acted on by a contraction.
+The real Grothendieck estimate bounds this by $O(N)$ times the cut norm,
+uniformly over relabelings. Indeed, let $L(Z)$ be the supremum of such
+pairings against unit vector fields. A common Gaussian projection gives
+expected sign product $2\arcsin(t)/\pi$ at inner product $t$. Products
+of signs cost at most $4\|Z\|_\square$, while powers of $t$ are tensor
+inner products. The positive series of $\arcsin(t)-t$ therefore gives
+$L(Z)\le2\pi\|Z\|_\square+(\pi/2-1)L(Z)$. This proves the cut bound.
+\end{proof}
+
+\subsection{Artin factors and the length of an even return}
+
+For a weighted adjacency matrix $B$ let
+$\zeta_B(u)=\det(I-uB)^{-1}$. The formal identity
+$\log\zeta_B=\sum_{\ell\ge1}\tr(B^\ell)u^\ell/\ell$ counts rooted
+closed words. In a regular cover give each base arc $e$ a voltage
+$\gamma_e$ in a finite group $\Gamma$ of order $s$, acting by
+$g\mapsto g\gamma_e$. If $B_g$ records the arcs of voltage $g$, put
+$B_\sigma=\sum_g B_g\otimes\sigma(g)$ for each irreducible complex
+representation. Decomposing the regular representation gives
+\begin{align*}
+ \zeta_{\widetilde B}(u)
+ &=\prod_\sigma \det(I-uB_\sigma)^{-\dim\sigma}
+   =\prod_{[c]}(1-b(c)^{o_c}u^{o_c|c|})^{-s/o_c},\\
+ \tr(\widetilde B^\ell)
+ &=s\sum_{|w|=\ell,\ \gamma(w)=1} b(w).
+\end{align*}
+Here the last sum runs over rooted closed words downstairs, $[c]$
+over primitive cyclic words, $b$ multiplies arc weights, and $o_c$ is
+the order of the voltage product. Each primitive word closes on a sheet
+after $o_c$ turns. The separate twisted traces may cancel even when
+every short lifted trace vanishes.
+
+For unequal cells in $X=G[H_i]$ with a common voltage on each external
+arc rectangle put $T_i=I-u(H_i)_\sigma$,
+$E_i=\one_{|H_i|}\otimes I_{\dim\sigma}$ and
+$R_i=E_i^\top T_i^{-1}E_i$. Then
+\[
+ \det(I-uX_\sigma)=
+ \left(\prod_i\det T_i\right)
+ \det\big(I-u\,\diag(R_i)G_\sigma\big).
+\]
+Indeed the external operator is $EG_\sigma E^\top$ with $E=\bigoplus_i E_i$.
+Factor the internal pencil and use $\det(I-AB)=\det(I-BA)$.
+No commutation of the $R_i$ is used. In the untwisted case, putting
+$d_i=\det(I-uH_i)$ and $c_i=\one^\top\operatorname{adj}(I-uH_i)\one$
+gives the polynomial $\det(\diag(d_i)-u\diag(c_i)G)$.
+
+\begin{theorem}[Noncyclic deck groups]\label{thm:noncyclic-deck}
+Every $q$-free regular voltage cover of a finite simple directed base
+by a noncyclic finite group satisfies weighted $\CH(q)$.
+\end{theorem}
+\begin{proof}
+Fiber totals give $v_q(\widetilde D)=v_q(D)/s$. Indeed each arc lifts
+to a matching, so the sum of the scores on a fiber is its base score.
+Uniform division inside each fiber realizes the average. A sink suffices,
+so assume the base sinkless and let $2h$ be its least positive even
+return length. A word realizing it has voltage of order at most $s/2$,
+since each cyclic subgroup is proper. Hence $hs\ge q+1$.
+
+For any relation without even returns shorter than $2h$ we claim
+\[
+ h\min_x w(O(x))\le\sum_x w_x\qquad(w\ge0).
+\]
+For unit masses prune to constant outdegree $d>0$, with zero degree
+trivial. Take a stationary law $\pi$ for the uniform successor walk.
+Let $R_j(x)$ collect endpoints at odd lengths through $2j-1$.
+For $j<h$ set $U_z=\{y\mid z\in R_j(y)\}$. It misses $O(z)$ and
+\[
+ |O(z)\cap R_{j+1}(x)|
+ \ge |O(x)\cap U_z|+|O(x)\cap O(z)|.
+\]
+If the first term is positive, $O(z)$ is reached in full. Otherwise
+$O(x)\subseteq R_{j+1}(x)$ suffices. Average with $\pi_x\pi_z/d$.
+By stationarity $\sum_x\pi_x\pi(R_j(x))$ starts at $d\sum_x\pi_x^2$
+and increases by at least that amount at each step. Thus
+$1\ge hd\sum_x\pi_x^2\ge hd/|D|$. Independent copies realize integral
+masses, and homogeneity and continuity give the claim.
+
+Replace $i$ downstairs by $i^0,i^1$ of masses $qw_i,w_i$. Join $i^a$
+to $j^b$ when a walk of length $1+a-b$ goes from $i$ to $j$, using
+identity for length zero. These lengths telescope on closed walks.
+Row $i^0$ sees its own extra mass and its successors' primary masses.
+Row $i^1$ contains the row of a primary successor. The claim gives
+$h\,v_q(D)\le q+1$, as required.
+\end{proof}
+
+\subsection{Pressure and two windows of a trajectory}
+
+Suppose $D$ is strong, $n>1$, $w>0$ and $W=\sum_i w_i$.
+For $B=A\diag(qw_i/(W-w_i))$ let $P$ be the Perron transition matrix
+$P_{ij}=B_{ij}v_j/(\rho(B)v_i)$ with $v$ a positive Perron vector.
+Take a stationary trajectory with law $\pi$, and split $q=a+b$,
+$a,b\ge1$. The unions
+\[
+ U^-=\bigcup_{t=1-a}^0 I(X_t),\qquad
+ U^+=\bigcup_{t=0}^{b-1} O(X_t)
+\]
+are disjoint from one another and from $\{X_0\}$, since an intersection
+would close a walk of length at most $q$. Let $S$ be the sum of the
+$q$ neighborhood masses, $K=S-w(U^-\cup U^+)$ their repeated mass,
+and $H=W-w_{X_0}-w(U^-\cup U^+)$ the unused mass. Write $J_0$ for the
+logarithm of the arithmetic mean of the $q$ masses minus the mean of
+their logarithms. Denote by $D_+,D_-$ the $\pi$-averaged relative
+entropies of $P$ and its reversal against $w$ normalized on the
+respective successor and predecessor sets. Then
+\begin{equation}\label{eq:pressure-windows}
+ \log\rho(B)=
+ \E\log\left(1+\frac{K-H}{W-w_{X_0}}\right)
+ -\E J_0-\frac{aD_-+bD_+}{q}.
+\end{equation}
+Indeed the stationary entropy rate $h$ agrees in both directions.
+Expansion of $D_+$ gives
+\[
+ \E\log w(O(X_0))=h+\E\log w_{X_0}+D_+,
+\]
+and likewise backwards. The Perron coboundary cancels in expectation,
+giving $\log\rho(B)=h+\E\log(qw_{X_0}/(W-w_{X_0}))$. Substitution
+proves \eqref{eq:pressure-windows}.
+
+If no arc admits an alternative walk of length $2$ through
+$\lceil q/2\rceil$, choose the two window lengths as nearly equal
+as possible. Repetition on either side would give just such an
+alternative. Thus $K=0$, $\rho(B)\le1$ and $n\ge1+q\rho(A)$ by
+unit weights. A strict weighted failure would give row sums above one
+in the similar matrix $\diag(q/(W-w_i))A\diag(w_i)$. This proves
+weighted $\CH(q)$, extending to all components by the block triangular
+decomposition and to zero coordinates by continuity.
+
+The spectral conclusion fails without the alternative-walk restriction.
+On $C_{q+1}[T_2]$ with $T_2$ a single directed edge, substitution gives
+$\det(I-uA)=1-(2u+u^2)^{q+1}$ and $\rho(A)=1+\sqrt2>2+1/q$
+for $q\ge3$. The right Perron vector is proportional to $(\sqrt2,1)$
+in each cell, the left to its reciprocal. The Parry chain is thus
+doubly stochastic with unique stationary law uniform and entropy
+$\log(1+\sqrt2)$. Even the best stationary off-diagonal response gains
+only $\log((2q+1)/(1+\sqrt2))<\log q$. Yet the uniform law on last
+vertices of the cells solves both score games at value one.
+
+\subsection{Free input and a common output}
+
+For a sinkless graph let $P\prec A$ denote a stochastic matrix supported
+on arcs. Write $h_\mu(P)=\sum_i\mu_i H(P_i)$ with natural logarithms.
+Allow the input law to depend on $P$ and set
+\[
+ G(P)=\max_{\mu\in\Delta,\ Q\prec C,\ \mu Q=\mu P}
+         \big(h_\mu(Q)-h_\mu(P)\big),\qquad
+ \Gamma_q(D)=\inf_{P\prec A}G(P).
+\]
+The subscript indicates the cutoff against which the value is tested.
+The game itself is independent of that cutoff.
+
+\begin{theorem}[Entropy threshold and construction]\label{thm:channel-value}
+For a sinkless loopless digraph,
+\begin{align}
+ r:=\exp\Gamma_q(D)
+ &=\inf_{w>0}\max_i\frac{(Cw)_i}{(Aw)_i}\nonumber\\
+ &=\max\{t\ge1\mid \exists p\in\Delta,\quad t\,p(I(j))\le1-p_j
+                  \text{ for all }j\}\nonumber\\
+ &=\max\{t\ge1\mid v_t(D)\le1\}.\label{eq:channel-value}
+\end{align}
+In particular the exact gain needed for weighted $\CH(q)$ is $\log q$.
+For any feasible $t>1,p$ and arbitrary $P\prec A$, the unique solution
+of the linear system
+\begin{equation}\label{eq:free-input-solve}
+ x_j=\frac{\sum_i p_i(1-x_i)P_{ij}}{1-p_j}
+\end{equation}
+is a probability with $\max x_j\le1/t$. Put $Z=1-p\cdot x$. A response
+of gain at least $\log t$ is
+\[
+ \mu_i=p_i(1-x_i)/Z,\qquad Q_{ij}=C_{ij}x_j/(1-x_i).
+\]
+\end{theorem}
+\begin{proof}
+Minimax and continuity from positive weights identify the last three
+expressions of \eqref{eq:channel-value}. The endpoint is finite by
+testing uniform weights. Let $P^w,Q^w$ be the normalizations of $w$
+on the successor set and the complement of the starting point,
+respectively. For matched outputs, cancellation of the output average
+of $\log w$ gives
+\[
+ h_\mu(Q)-h_\mu(P)
+ =\sum_i\mu_i\big(D(P_i\Vert Q_i^w)-D(Q_i\Vert Q_i^w)\big).
+\]
+Taking $P=P^w$ gives the upper bound. Here $D$ denotes relative entropy.
+
+No point mass is a feasible $p$ by sinklessness. The right side of
+\eqref{eq:free-input-solve} maps the cube into $[0,1/t]^n$ and is a
+supremum norm contraction with constant at most $1/t$. Summing the
+cleared equations gives $\sum x_j=1$. Both outputs equal
+$\nu_j=(1-p_j)x_j/Z$. Let $U_j,V_j$ be the posterior input laws given
+output $j$ under $P,Q$. The joint table for $Q$ is $p_i C_{ij}x_j/Z$.
+Its logarithm splits into a row and a column term on the support of
+the first table. Thus the gain is the relative entropy between tables.
+Disintegrate at each active $j$ and condition $V_j=p(\cdot\mid i\ne j)$
+on $I(j)$ to obtain
+\begin{equation}\label{eq:posterior-surplus}
+ h_\mu(Q)-h_\mu(P)=
+ \sum_{\nu_j>0}\nu_j\left(
+ \log\frac{1-p_j}{p(I(j))}+D(U_j\Vert p(\cdot\mid I(j)))\right).
+\end{equation}
+Every term in parentheses is at least $\log t$. At $t=1$ use $Q=P$.
+\end{proof}
+
+\begin{proposition}[Rigidity of the entropy game]\label{prop:channel-rigidity}
+On a hypothetical induced-minimal weighted failure in $\QFree(q)$,
+$2\le r<q$. There are unique $w,p\in\Delta$, both positive, with
+$M_rw=M_r^\top p=\one$. There is a unique worst channel and optimal
+response, namely
+\[
+ P^w,\qquad \mu_i=\frac{p_i(1-w_i)}{1-p\cdot w},\qquad Q^w .
+\]
+\end{proposition}
+\begin{proof}
+Orientation gives $w^\top M_2w\le1$ on the simplex. By continuity
+$v_r=1$. Every point of $\{w\in\Delta\mid M_rw\ge\one\}$ is positive.
+A point mass is impossible by orientation, and any smaller nonsingleton
+support would be an induced failure at $q$ by the strict increase of
+each supported row. At a vertex of this polytope the active rows span
+the dual of $\one^\perp$. They are dependent upon restriction to that
+space, using an optimal dual supported on them, whose columns all bind
+by positivity. Hence all $n$ rows are active and injectivity on
+$\one^\perp$ gives a single vertex. Its image of $\one^\perp$ under
+$M_r$ is $p^\perp$. If $p_i=0$, a small perturbation towards $e_i$ in
+the image contradicts uniqueness. Thus $p>0$, and $M_r$ is invertible
+since $M_rw=\one\notin p^\perp$.
+
+For fixed $P$ one has
+\[
+ G(P)=\inf_{z>0}\max_i D(P_i\Vert Q_i^z),\qquad
+ D(P_i\Vert Q_i^z)=\log\frac{(Cz)_i}{(Az)_i}+D(P_i\Vert P_i^z).
+\]
+For the first equality separate $(0,s)$, $s>G(P)$, from the closed
+convex hypograph of the gain with output residual $\mu Q-\mu P$,
+using joint tables and concavity of conditional entropy. The gain
+coefficient is positive since residual zero is feasible. With multiplier
+$\log z$, maximization over one row gives the displayed divergence by
+Gibbs' formula, and the input selects the greatest row. The second
+identity is conditioning. For a worst $P$, every limit of normalized
+minimizing $z$ satisfies $M_r z\ge\one$, hence equals $w$. The row
+identities force $P=P^w$, and the common-output identity forces
+$Q=Q^w$ on active rows. Canceling $w_j$ in the margin equations gives
+$M_r^\top b=(\sum b_i)\one$ for $b_i=\mu_i/(1-w_i)$, proving the formula.
+\end{proof}
+
+\subsection{Which changes of entropy preserve the threshold?}
+
+For distributions $u\ll v$ write the R\'enyi divergence as
+$D_\alpha(u\Vert v)=(\alpha-1)^{-1}\log\sum_{u_j>0}u_j^\alpha v_j^{1-\alpha}$
+with the limiting conventions at $0,1,\infty$. For each order, including
+both endpoints,
+\begin{equation}\label{eq:renyi-potential}
+ \inf_{P\prec A}\ \inf_{w>0}\ \max_i D_\alpha(P_i\Vert Q_i^w)=\log r .
+\end{equation}
+Indeed the row decomposition in the last proof holds for every order,
+and $P^w$ minimizes all rows simultaneously. There is also a posterior
+version. In the product-table response of
+Theorem~\ref{thm:channel-value}, the bit $[i\in I(j)]$ has laws
+$\delta_1$ and $\operatorname{Bern}(p(I(j))/(1-p_j))$ at each active
+output. Their divergence equals the first summand of
+\eqref{eq:posterior-surplus} at every order. Conversely if such a
+matched product table exists for every $P$ with all bit divergences
+at least $\log q$, choose $P$ positive on every arc. Every column with
+$p(I(j))>0$ is then active, recovering the dual inequalities. Here both
+product factors must be probabilities of maximum coordinate less than
+one. For finite convex $f$ with $f(1)=0$, replacing the divergence in
+\eqref{eq:renyi-potential} by $\sum v_j f(u_j/v_j)$ gives
+\[
+ b_f(r),\qquad b_f(t)=t^{-1}f(t)+(1-t^{-1})f(0).
+\]
+This follows from Jensen on the arc event, with equality at $P^w$,
+and monotonicity of the secant slope from zero. The bit version gives
+the same function. The threshold $b_f(q)$ is equivalent whenever it
+strictly separates $q$ from smaller arguments, in particular for
+strictly convex $f$.
+
+There is a variational interpretation of the shared potential. Set
+$\beta=\alpha/(\alpha-1)$, with the endpoint values $0$ and $1$
+at orders zero and infinity. Let $R$ vary over channels supported by
+$P$ and write
+\[
+ F_\beta(R)=\max_{\mu Q=\mu R,\ Q\prec C}
+ \left(h_\mu(Q)-h_\mu(R)-\beta\sum_i\mu_iD(R_i\Vert P_i)\right),
+\]
+where $\mu$ is also optimized. At fixed $P$, the inner infimum in
+\eqref{eq:renyi-potential} equals $\sup_R F_\beta(R)$ above order one
+and $\inf_R F_\beta(R)$ below one. At one the auxiliary channel is
+constrained to equal $P$ and there is no penalty. To see the transition,
+extremize, on the support of row $P_i$,
+\[
+ (\beta-1)H(u)+u\cdot(\beta\log P_i-\log Q_i^w).
+\]
+Gibbs normalization gives $D_\alpha(P_i\Vert Q_i^w)$, with a supremum
+for the positive entropy coefficient, an infimum for the negative
+coefficient, and a linear maximum at infinity. Below one choose the
+rows independently before interchanging the two infima and applying
+the separation in Proposition~\ref{prop:channel-rigidity}. Above one
+the two joint tables of $R,Q$ with common input have a concave
+objective, since the conditional entropy coefficients are $\beta-1$
+and one. Separating its hypograph at zero output residual as in that
+proposition gives the same row extremum. Thus the adjustment at order
+one is dictated by the sign of a conditional entropy coefficient.
+
+Direct substitution into a conditional entropy changes the problem.
+For $\alpha>0$, $\alpha\ne1$, the Arimoto conditional entropy and forward
+Sibson information are
+\[
+ h_\alpha^A(K)=-\beta\log\sum_i\mu_i\|K_i\|_\alpha,\qquad
+ I_\alpha^S(K)=\beta\log\sum_j\left(\sum_i\mu_i K_{ij}^\alpha\right)^{1/\alpha}.
+\]
+The comparisons below keep the input free and the two outputs equal.
+
+\begin{theorem}[Failure of direct replacements]\label{thm:direct-renyi}
+For every $q\ge3$ and each fixed $0<\alpha\le\infty$, $\alpha\ne1$,
+there is a strong $q$-free substitution with positive score equalizers
+of mass one and an arc channel for which no response gives Arimoto
+gain $\log q$ or more. The forward Sibson drop
+$I_\alpha^S(P)-I_\alpha^S(Q)$ likewise fails to reach $\log q$
+on a punctured neighborhood of one, using different examples on its
+two sides.
+\end{theorem}
+
+\begin{proof}
+For Arimoto put $F(t)=(t_+)^\beta$ above one and $F(t)=t^\beta$ for
+$t>0$ below one. A sufficient obstruction consists of a common potential
+$b$ and translations $\lambda_i$ satisfying
+\[
+ \sum_{j\ne i}F(\lambda_i+b_j)=1,\qquad
+ \sum_{j\in O(i)}F(\lambda_i+b_j)>1/q\quad\text{for every }i .
+\]
+Indeed the extremum of $c\|u\|_\alpha-b\cdot u$ over probabilities
+on $S$ is the root of $\sum_{j\in S}F(\lambda+b_j)=c^\beta$,
+a minimum above one and a maximum below. This follows by H\"older
+or the tangent inequality at probabilities proportional to
+$(\lambda+b_j)^{\beta-1}$ on the positive branch, using uniform mass
+there at infinity. Choose the optimizing arc rows at $c=q^{-1/\beta}$
+and compare with the off-diagonal rows at $c=1$. The strict comparison
+of roots survives averaging because the potential cancels, giving the
+claimed failure in either direction.
+
+Write $g=q+1$ and $B=I+qA_{C_g}-J$. Let $a_i=1$ except at two
+positions where $a_i=g$, nonadjacent for $\beta>0$ and adjacent
+for $\beta<0$. Substitute the tight interval of order $Na_i$ in
+position $i$, with $N\equiv1\bmod q$ large. The law $1/(gNa_i)$
+per vertex equalizes both sides. Put
+\[
+ t_i=a_i^{1/\beta},\quad T=\sum_i t_i,\quad
+ d_i=(Bt)_i/(a_iT),\quad m=g^{-1}\sum_i d_i .
+\]
+If $l$ counts arcs between the exceptional positions then
+$gTm=(1/g-1)(g^{1/\beta}-1)(ql-2)>0$. Choose a zero-sum vector $k$
+with $Bk=m\one-d$, possible since $I+q\,\mathrm{shift}$ is invertible.
+For $e=1/N$ use potential $(1+e k_j/\beta)/t_j$ in cell $j$ and
+translation $u_i=e(1/a_i-m/(2g))/(\beta T)$ in cell $i$. Set
+$F_j=(1+u_i t_j+e k_j/\beta)^\beta$. With per-vertex powers
+$F_j/(Na_j)$ the total off-diagonal and $q$ times outgoing sums are
+\[
+ C_i=\sum_jF_j-eF_i/a_i,\qquad qO_i'=(1-e/a_i)F_i+qF_{i+1}.
+\]
+At zero both equal $g$. Their derivatives are $-m/(2g)$ and
+$m-m(t_i+qt_{i+1})/(2gT)\ge m/2$. For small $e>0$ adjust each
+translation to bring $C_i$ up to $g$, which increases every power in
+its row. A common rescaling of potentials and translations by
+$(gN)^{-1/\beta}$ gives the required obstruction.
+
+For Sibson take two cells of $C_g$ expanded to $C_g$ and the others
+singletons. Put weight $w$ of total $1/g$ uniformly in each cell.
+Fix $P=P^w$. The unique Shannon optimum has $Q=Q^w$ and
+$\mu_i=\nu_i=w_i(1-w_i)/Z$, $Z=1-w\cdot w$, by the margin calculation
+above and $M\equiv I\bmod q$. At order one the derivative of
+$I_\alpha^S(K)$ is $\tfrac12\Var_{\mu_iK_{ij}}\log(K_{ij}/\nu_j)$,
+by expansion of the column powers. The optimized drop has the same
+derivative as at this unique pair. Indeed continuity at zero columns
+is uniform near one, since for $s=\sum_i\mu_i K_{ij}^\alpha$ one has
+$|s'|\le c\sqrt{s}$ by Cauchy--Schwarz. Hence compactness gives
+convergence of optimizers, and comparing the increments at the old
+and new optima gives the derivative on the positive active columns.
+Both margins agree, so subtraction of variances leaves only the mixed
+term in $\log(1-w_i),\log(1-w_j)$. Its value is
+\[
+ \frac{[\log(1-g^{-2})-\log(1-g^{-1})]^2}{Zg^2}(ql-2).
+\]
+Indeed each internal score balances and the remaining quadratic form
+is that of $B$ on the two expanded positions. Nonadjacent positions
+give failure above one and adjacent positions below one.
+\end{proof}
+
+\begin{remark}
+At the pointwise order-zero limit the Arimoto entropy is the logarithm
+of the largest support size of an active row. There is a separate
+obstruction even to this version. On $C_{q+1}$ keep two nonconsecutive
+slots singletons and replace the others by independent sets of size
+$m\ge2$, with complete forward joins. Equal total dual masses per
+slot prove weighted $\CH(q)$. Let $P$ be uniform on each successor set.
+An active row of size $m$ rules out the gain since the largest possible
+response support has size $(q-1)m+1<qm$. All remaining rows together
+reach only the two singleton heads, again too few for $q\ge3$.
+\end{remark}
+
+\subsection{Information in a prefix of a directed walk}
+
+Start at $X\sim\mu$, take a clock $0\le T<q$ and a prefix of length
+$T$ ending at $Z$, then an arc to $Y$. Let $\lambda$ be the law of $Z$
+and suppose only that $Y$ given $Z$ has channel $P$. The output $Q$
+from $X$ to $Y$ has zero diagonal by freeness and is matched precisely
+when $(\lambda-\mu)P=0$. The chain rule gives
+\begin{align*}
+ h_\mu(Q)-h_\mu(P)
+ &=H(T\mid X)-H(T\mid X,Y)+I(Z;Y\mid X,T)\\
+ &\quad-I(X,T;Y\mid Z)+\sum_z(\lambda_z-\mu_z)H(P_z).
+\end{align*}
+A fresh draw conditional on the entire history with law $P_Z$ removes
+the negative information term. Output matching alone need not remove
+the last term.
+
+For any law of a $q$-step trajectory $X_0,\ldots,X_q$ every realization
+is injective. Given a fractional cover $a_S\ge0$ of its coordinates
+with $c_i=\sum_{S\ni i}a_S\ge1$, write $S_{<i}=S\cap[0,i)$,
+$D_i(S)=[0,i)\setminus S$. Subtracting chain rules gives the directed
+Shearer remainder for fractional covers~\cite{FractionalEntropy}
+\begin{align*}
+ \sum_S a_SH(X_S)-H(X_{0:q})
+ &=\sum_i(c_i-1)H(X_i\mid X_{<i})\\
+ &\quad+\sum_S a_S\sum_{i\in S}
+       I(X_i;X_{D_i(S)}\mid X_{S_{<i}}).
+\end{align*}
+For each conditional information use the product of the conditional
+marginals and let $b$ be its probability of reconstructing an injective
+admissible prefix. Conditioning this product on the required event
+bounds the information below by $\E[-\log b]$. For a subtuple use
+prescribed walk lengths between retained coordinates. If $A_j$ is
+the mean entropy of $j$ coordinates, applying the deletion cover of
+weight $1/j$ on each $(j+1)$-set $S$ gives the Han refinement
+\[
+ A_j/j-A_{j+1}/(j+1)\ge\E_{|S|=j+1}D(S)/(j+1),
+\]
+where $D(S)$ sums these weighted event bounds. This controls the loss
+under projection, without asserting that different histories have
+different endpoints.
+
+\begin{theorem}[Reverse contraction and two overlaps]\label{thm:two-overlaps}
+Suppose $K$ is stochastic, $KA$ has zero diagonal and $\pi K=\pi$.
+Use the reversal $K^*$ on $S=\supp\pi$. Weighted $\CH(q)$ follows if,
+for every nonempty $U_j=I(j)\cap S$,
+\[
+ \inf_{u\in\Delta(U_j)}\big[D(u\Vert\pi)-D(uK^*\Vert\pi)\big]
+ \ge\log q .
+\]
+A separate sufficient condition on a $q$-free graph is an arc
+transition $R$ with stationary law $\pi$ satisfying
+\[
+ a=\max_{x\in S,j}R_x(I(j)),\qquad
+ b=\max_{x\in S,\ j\ne x}R^*_x(I(j)),\qquad qa+b\le1 .
+\]
+\end{theorem}
+\begin{proof}
+Use $X\sim\pi$, $Z$ sampled by $K$ and a fresh $Y$ by $P$. The gain
+is $I(Z;Y)-I(X;Y)$. Disintegrate at $Y=j$ to get the first difference
+of divergences averaged over $j$, with $u$ the posterior law of $Z$.
+Alternatively the gain is $I(Z;Y\mid X)$. Its posterior cost at
+$(x,j)$ is at least $-\log K_x(I(j))$ by support. Averaging first
+over $x$ given $z,j$ and using Jensen shows that
+$(K^*K)_z(I(j))\le1/q$ on every active arc $z\to j$ suffices.
+Take $K=q^{-1}\sum_{t=0}^{q-1}R^t$. Freeness gives the diagonal
+condition and prevents a reversed walk from $z$ visiting $j$ through
+time $q-1$. Thus $K_x(I(j))\le([x\in I(j)]+(q-1)a)/q$ and
+$K_z^*(I(j))\le(1+(q-1)b)/q$. Together these give
+$(K^*K)_z(I(j))\le(1+(q-1)b+q(q-1)a)/q^2\le1/q$.
+Apply Theorem~\ref{thm:channel-value}.
+\end{proof}
+
+\begin{example}
+Modulo $2^h-1$, $h\ge3q+2$, take steps $2^i$ for $0\le i<h$ and add
+step $3$ at a single tail. Cyclic binary carrying turns any nonempty
+sum of at most $q$ steps into a nonempty proper subset of the powers,
+so there is no short return. For the uniform original walk, ordered
+sums of two powers have multiplicity at most two, and nonzero ordered
+differences have multiplicity one by their $2$-adic orders. The extra
+arc gives $a\le3/h$, $b\le2/h$. Every arc has overlapping successor
+sets, by doubling for a binary step and using displacement four for the
+extra step. The graph is strong and irregular. A proper nonsingleton
+module has an outside successor, hence size at most $h+1$. Any two rows
+intersect in at most three places, forcing at least $h-3>h/2$ internal
+successors per member, contradicting orientation. Thus it is prime.
+\end{example}
+
+\subsection{Three strict separations at the entropy threshold}
+
+The following comparisons concern a fixed arc channel $P$. In prefix
+models $T$ is uniform on $0,\ldots,q-1$ independently of the start.
+A homogeneous prefix uses a single Markov kernel at every step, and a
+time-dependent one uses an ordered list. A correlated last step is
+required to have law $P_Z$ after conditioning on $Z$, allowing dependence
+on earlier history. All comparisons impose $\mu Q=\mu P$ and optimize
+over admissible inputs. The three inclusions below refer to distinct
+pairs of constraints.
+
+\begin{theorem}\label{thm:prefix-separations}
+For each $q\ge3$ there are strong prime $q$-free examples separating
+stationary from free input, fresh from correlated final draws, and
+homogeneous from time-dependent prefixes at gain $\log q$. In each
+comparison the smaller class has maximum strictly below $\log q$.
+The larger class attains the threshold in the first two examples and
+strictly exceeds it in the third.
+\end{theorem}
+
+\begin{proof}
+Write $g=q+1$. In the first two examples join each old block $B_i$
+completely to $B_{i+1}$ around $C_g$. In the first, take a single
+edge $a_i\to b_i$ inside $B_i$ and add a marker $p_i$ entered only
+from $a_{i-1}$ and pointing to $\{b_i\}\cup B_{i+1}$. In the second,
+take $B_i=C_m$, $m\ge g$, and a marker entered only from one chosen
+vertex of $B_{i-1}$ and pointing to $B_i\cup B_{i+1}$. Every marker
+passage advances one or two blocks in two steps. This proves freeness,
+and strength follows from the joins. A module meeting two old blocks
+meets all, by looking at a missing predecessor block. Then every omitted
+old vertex distinguishes its two neighboring blocks and all markers
+are forced by their entrances. A nonsingleton old intersection in one
+block must be the whole block by primality of the directed cycle or
+its size two. This forces the next marker, distinguished by the block
+two steps ahead. A single old member cannot accompany a marker, by the
+sizes of their old exit sets in the second construction and by the
+incoming arc from $b_{i-1}$ in the first, where the exit sets force
+the same index $i$. Distinct markers have distinct old profiles.
+This proves primality.
+
+In the first example let $P$ send $a_i,p_i$ uniformly to
+$\{b_i\}\cup B_{i+1}$ and $b_i$ to $(a_{i+1},b_{i+1})$ with probabilities
+$(2/3,1/3)$. Its unique stationary law is uniform on the old vertices
+by double stochasticity there. All outputs are old, so the stationary
+maximum is
+$\log(2g-1)-\log3+\tfrac13\log2<\log q$,
+attained by the uniform off-diagonal response on old vertices. The
+inequality follows from $2\cdot7^3<9^3$. Instead start uniformly on
+the $b_i$ and follow their cycle for the prefix. The output block
+reveals the clock, giving exactly $\log q$ gain with matching.
+
+In the second example use $P$ uniform on old successors. Write $d=m+1$.
+A marker start gains at most $\log(g/2)$. An old start reaches just
+$qd$ old endpoints in the allowed times, the $q$ other blocks and
+$q$ internal successors. Equality requires uniformity on these endpoints.
+A fresh last draw already assigns $1/(qd)$ to each old successor
+at time zero. Every possible next prefix vertex has an old successor
+in common with the starting row, so time one overfills an endpoint.
+Compactness gives strict loss even for adaptive fresh prefixes.
+For correlated draws start uniformly on old vertices. With probability
+$1/d$ follow internal successors throughout, and otherwise choose
+independent uniform labels in successive blocks throughout. At each
+time both modes give the uniform old law, so even given $(Z,T)$ the
+last step has law $P_Z$. Each reachable endpoint receives $1/(qd)$.
+An unrestricted response has maximum $\log((gm-1)/d)$ by the row
+entropy bound and uniform old off-diagonal response, strictly greater
+than $\log q$ if $m>g$.
+
+For the third separation put $k=q-1$. First consider consecutive
+exceptional layers $A,B$ in a run of cyclic layers of width $m$
+with deterministic forward label preservation elsewhere. At $A$ allow
+arbitrary forward labels, and at $B$ allow label $i$ to go to $i$
+or $m$. Let the final channel preserve labels here. Suppose the
+stationary prefix flow per layer is $f>0$ and both layers have at least
+$q$ ordinary layers of separation from other exceptional transitions.
+For a homogeneous prefix write $p$ for the conditional law at $B$,
+$K$ for its transition, $S=\diag(p)K$ and $c=pK$. The contribution
+from these two layers above the clock entropy, in units $f/q$, is
+at most
+\[
+ kH(S)+\binom{k}{2}H(c).
+\]
+Indeed at length $t\ge1$ one start sees only $A$, one only $B$ and
+$t-1$ see both. Concavity bounds the three entropy contributions by
+$H(p),h_p(K),H(c)$, with equality if $A$ resets every row to $p$.
+At fixed $c$, choose uniform conditionals in the columns of $S$.
+Their sizes are $d_j=1$ for $j<m$ and $d_m=m$. Gibbs maximization gives
+$c_j\propto d_j^{2/q}$ with all allowed entries positive. Allowing the
+reset to use $p_t$ at step $t$, with mean $p$, changes the expression to
+\[
+ \sum_{t=1}^k\big(H(p_t)+(k-t)H(p_tK)\big)+k h_p(K).
+\]
+Perturb $p_1,p_k$ by opposite displacements $\pm\epsilon(e_1-e_m)$.
+The derivative is $(k-1)K_{11}\log(c_m/c_1)>0$.
+
+We now place the homogeneous optimum at the required level. Set
+\[
+ d=4q(q+2)^2,\quad m=qd+1,\quad
+ \delta=\frac1{4q^2(q+2)^2},\qquad b=6q,\quad N=bm/\delta .
+\]
+Use $b+N$ cyclic layers. Among the first $b$, take $A=q$, $B=q+1$
+as above and a further full reset layer at $3q$. The remaining $N$
+layers have internal steps $1,\ldots,d\bmod m$ and forward transitions
+to every label except the current one. No short return can wind around
+either the layers or an internal interval. The resets give strength.
+A proper module has an outside predecessor, so lies within two
+consecutive layers. A predecessor of a member of the earlier layer
+separates the two. Within a layer the forward profiles, or the incoming
+profiles at a reset, separate labels. Thus the graph is prime.
+
+Take the last channel $P_a$ to preserve labels forward in the first
+$b$ layers. Elsewhere give total mass $a$ uniformly to internal arcs,
+$1-a$ uniformly to forward arcs, $0\le a\le a_*=d/(m+d)$.
+It is invertible by solving a left null equation backwards from a
+layer without internal arcs, since all forward blocks are invertible.
+Matching for a homogeneous kernel $R$ thus says
+$\mu q^{-1}\sum_{t=0}^k R^t=\mu$, equivalently $\mu R=\mu$.
+Indeed the polynomial $\sum_{t=1}^k(z^t-1)$ has only the simple root
+one in the closed unit disk. The maximum homogeneous excess above
+$\log q$ varies continuously with $a$ on a fixed compact feasible set.
+
+Stationarity gives a common forward flow $f$. If $f=0$ the gain is
+at most $a\log q+(1-a)\log(m/(m-1))<\log q$ by the two output
+support sizes. At zero parameter a forward-only prefix with uniform
+reset at $A$, identity wherever allowed and derangements elsewhere
+decodes time and gains additional label entropy at $B$. At $a_*$,
+from an internal layer compare the output with the uniform law on
+the other $m-1$ current labels and the next $q$ layers, of total
+size $q(m+d)$. If the first prefix step stays with probability
+$\beta\ge1/2$, times zero and one already give the next layer at
+least $(1+\beta)(1-a_*)/q$ against $(1-a_*)/q$. Otherwise the current
+layer outside the start and its internal successors receives at most
+$\beta(q-1)a_*/q$ against $(q-1)a_*/q$. Binary relative entropy is
+therefore at least $2(a_*/(2q))^2\ge2\delta$ by Pinsker's inequality.
+The last-step entropy is at least
+$\log(m+d)-(1-a_*)\log(m/(m-1))\ge\log(m+d)-\delta$.
+Each internal start loses at least $\delta$. Ordinary starts gain at
+most $\log m$ above target by their support bound, so for $f>0$ the
+total excess is at most $f(b\log m-N\delta)<0$.
+
+At the last zero of the homogeneous maximum one has $f>0$.
+Replace the reset at $3q$ by its stationary output law on every row.
+This preserves balance and cannot decrease entropy by concavity.
+The local optimization at $A,B$ now changes no other contribution,
+since surrounding transitions are deterministic and the later reset
+erases the label. Install the optimal $p,K,c$ above. After the opposite
+perturbations, keep the old input outside layers $B$ through $3q$ and
+fill those layers in increasing order from
+$\mu'=k^{-1}\mu'\sum_{t=1}^k R_1\cdots R_t$. Each right side uses
+only earlier layers, retains mass $f$ and gives the same mean $p$ at
+$B$. Paths leaving this interval lose their label dependence at the
+reset, so the outside equations remain true. The positive derivative
+now gives strict excess for a time-dependent prefix. This same pair
+remains matched throughout the parameter range. By continuity one can
+choose a rational parameter just above the last zero, giving the strict
+separation.
+\end{proof}
+
+\subsection{Moving the diagonal}\label{subsec:moving-diagonal}
+
+A different way to use a common marginal is to redistribute the
+diagonal credit. For a diagonal matrix $E=\diag(a_i)$, $0<a_i\le1$,
+seek a stochastic matrix $P$ satisfying
+\begin{equation}\label{eq:movable-selector}
+ P(M-E)+E\le\beta J .
+\end{equation}
+Averaging by a stationary law $p$ gives $M^\top p\le\beta\one$ in
+column notation. More generally one may replace the added $E$ by $BE$
+if some law $\pi$ satisfies $\pi P=\pi B=p$. At $\beta=1$,
+Theorem~\ref{thm:channel-value} converts the resulting dual into a
+response for every arc channel. The selector $P$ itself has no arc
+support constraint.
+
+The choices $E=0$ and $E=I$ recover ordinary row averaging and the
+fractional packing $qPA\le C$, respectively. Every feasible $E$ can
+be scaled to $sE$, $0<s\le1$, by replacing $P$ with $LP$ for
+$L=s(I-(1-s)P)^{-1}$. Indeed $L$ is stochastic and
+$L(I-P)=s(I-LP)$. For a substitution one can retain all root charges
+at once by the profile
+\[
+ \Psi_{D,E}(t;c)=\min_{u\ge0,\ \one^\top u=t}
+              \max_j\{((M-E)^\top u)_j+c_j\}.
+\]
+For $X=G[H_i]$ it satisfies the exact recursion
+\[
+ \Psi_{X,E}(t;c)=\min_{\substack{t_i\ge0\\\sum_i t_i=t}}
+ \max_j\left\{\Psi_{H_j,E|_j}(t_j;c|_j)+q\sum_{i\to j}t_i\right\}.
+\]
+The incoming external loads are constant on each cell and all internal
+minima can be attained simultaneously. The rows of
+\eqref{eq:movable-selector} test $t=1,c=Ee_r$ separately.
+
+Since $M\equiv I\bmod q$ it is invertible. For the rest of the section
+assume, when discussing equalizers, that
+\[
+ x=M^{-1}\one>0,\qquad y=M^{-\top}\one>0,\qquad
+ W=\one^\top x=\one^\top y.
+\]
+Then $v_q=1/W$, with unique optimal laws $x/W,y/W$ by strict positivity
+and complementary slackness. For a probability column $u$ with charge
+$c\ge0$ write $\sigma=\one-c-(M-E)^\top u$. The identity
+\begin{equation}\label{eq:charged-slack}
+ W-1=\sigma^\top x+\sum_i u_i(c^\top x-a_i x_i)
+\end{equation}
+explains the role of the diagonal. A single feasible row implies
+$W\ge1$ if the charge dominates every discount in the $x$-weighted
+units. Choosing $E=eI$ and charging a maximum coordinate is a
+particularly simple sufficient test. Its converse fails sharply.
+
+\begin{theorem}[One missing arc]\label{thm:one-missing-arc}
+For every $q\ge2$, $m=q+1$, $h\ge3$, there is a strong prime $q$-free
+graph on $n=m+2hq$ vertices, irregular in both directions, with both
+open neighborhood families antichains and both equalizers positive
+with unique maxima. At the maximum $r$ let $\epsilon_*$ be the supremum
+of $0<e\le1$ for which some probability $u$ satisfies
+\[
+ (M-eI)^\top u\le\one-e e_r .
+\]
+In both orientations of this graph,
+\[
+ 0<\frac{W-1}{W}\le\epsilon_*<4q^2(q+1)^{-2h-1}<1/n .
+\]
+The graph satisfies strict weighted $\CH(q)$ for every nonzero weight.
+It has proper nonsingleton sets closed under walks of length at most $q$.
+\end{theorem}
+
+\begin{proof}
+Start with a marked singleton $T_0$ and put $T_{j-1}$ into slot zero
+of $C_m$ to form $T_j$, retaining its mark and keeping the other slots
+singletons. In an outer $C_m$ put two copies of $T_h$ at $0,1$, with
+marks $u,v$. Delete exactly $u\to v$. Figure~\ref{fig:missing-join}
+shows the resulting matrix when $q=h=3$. Reflection of the outer slots
+by $i\mapsto1-i$ and the inner ones by $i\mapsto-i$ identifies the
+reverse. Freeness follows by projection, and all required joins remain
+nonempty. The marks have different external outdegrees. Each large
+child is walk-closed since an excursion needs $m$ changes of slot.
+
+For incomparable rows in one slot use induction on internal rows.
+For different slots test the next slot of the first tail. Only a tail
+there can meet its internal part, and misses itself and, in a large
+slot, an internal predecessor. One omitted arc cannot cover both
+misses. Reflection gives the columns. A module crossing slots must
+meet them all, since otherwise an untouched next slot separates two
+members. Once all are met, every outsider distinguishes neighboring
+slots, using the intact join into slot zero or out of slot one at the
+exceptional slots. In an intact $T_j$ this argument shows recursively
+that every nonsingleton module contains the mark. In each large child
+the opposite mark distinguishes that mark from all its companions.
+This proves primality.
+
+For the intact tree let $M_0$ be the score matrix and $Z=M_0^{-1}$.
+A leaf $i$ at depth $d_i$ has common equalizer mass $s_i=m^{-d_i}$ by
+equal division at each node. Set
+\[
+ a=-1/q,\quad c=(1-a^m)^{-1},\quad t=m^{-h-1},\quad
+ \eta=1-cm^{-2h},\quad R_j=(c/q)a^{[j-1]_m},
+\]
+where brackets denote least nonnegative residues. The cycle inverse
+has first column $R$ since $R_j+qR_{j+1}=[j=0]$. For leaves $i,j$
+first separated at depth $\ell$, with row slot minus column slot $b$
+there, the inverse entry is
+\[
+ Z_{ij}=m^{2\ell-d_i-d_j}
+ \left(R_b+(R_0-1)\sum_{k=1}^{\ell-1}m^{-2k}\right).
+\]
+For equal leaves take $\ell=d_i,b=0$. To verify the recursion, pair
+the internal equations with each child's left equalizer. The block
+totals solve the cycle system with source the old inverse column sum.
+In the source child its old solution gains $(R_0-1)$ times that sum
+times the right equalizer. Elsewhere only the new total times the right
+equalizer remains. Each common ancestor thus contributes two factors
+$m^{-1}$.
+
+The geometric sum gives $-6/7\le qZ_{ij}\le8/7$, using $c\le8/7$,
+$|R_0|\le1/7$, and correction at most $8q/(7(m^2-1))\le2/7$.
+Moreover $qZ_{vu}=cm^{-2h}$. The rank-one inverse formula gives
+\[
+ x=s+\frac{qt}{\eta}Ze_u,\qquad
+ y=s+\frac{qt}{\eta}Z^\top e_v,\qquad
+ W=1+\frac{qt^2}{\eta}.
+\]
+Since $\eta>48/49$, every entry is at least $t/8$ and differs from
+$s$ by less than $2t$. Each outer singleton exceeds every entry in
+the two large children by at least $m^{-1}-m^{-2}-4t>1/(2m)$.
+The singleton values $1/m+(qt/\eta)m^{-h}R_j$, $2\le j\le q$,
+are distinct.
+
+Each feasible probability $p$ has $p_i\le1/q$ by any exit from $i$.
+The $q-1$ outer singletons therefore leave at least $1/q$ of the
+probability in the large children. By \eqref{eq:charged-slack},
+$W-1\ge e(x_r-p^\top x)\ge e/(2mq)$, giving the stated upper bound.
+For the last comparison use $n\le(2h+1)m$ and $4(2h+1)<m^{2h-2}$.
+The law $y/W$ works at $e=(W-1)/W$, proving the lower bound.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[c]{.45\textwidth}\centering
+\begin{tikzpicture}[x=.195cm,y=-.195cm,
+  every node/.style={font=\footnotesize}]
+  \fill[datgteal!75] (10,0) rectangle (20,10)
+    (20,10) rectangle (21,20)
+    (21,20) rectangle (22,21)
+    (0,21) rectangle (10,22);
+  \foreach \b in {0,10}{
+    \begin{scope}[shift={(\b,\b)}]
+    \foreach \k in {1,4,7}{
+      \fill[datgnavy] (\k,0) rectangle ({\k+1},\k)
+        ({\k+1},\k) rectangle ({\k+2},{\k+1})
+        ({\k+2},{\k+1}) rectangle ({\k+3},{\k+2})
+        (0,{\k+2}) rectangle (\k,{\k+3});
+    }
+    \end{scope}
+  }
+  \fill[white] (10,0) rectangle (11,1);
+  \draw[step=.195cm,datgslate!34,line width=.13pt] (0,0) grid (22,22);
+  \foreach \k in {0,10,20,21,22}{
+    \draw[datgslate,line width=.38pt] (\k,0)--(\k,22) (0,\k)--(22,\k);
+  }
+  \draw[datgaccent,line width=.65pt] (10.12,.12)--(10.88,.88)
+      (10.12,.88)--(10.88,.12);
+  \node[datgaccent,anchor=east] at (-.1,.5) {$u$};
+  \node[datgaccent,anchor=south] at (10.5,0) {$v$};
+  \foreach \k/\lbl in {5/0,15/1}{
+    \node[anchor=east,datgnavy] at (0,\k) {$T_3^{(\lbl)}$};
+    \node[anchor=north,datgnavy] at (\k,22) {$T_3^{(\lbl)}$};
+  }
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.52\textwidth}\small
+The outer cycle has block sizes $10,10,1,1$.
+Each diagonal copy of $T_3$ contains a copy of $T_2$ of size seven,
+itself containing $T_1=C_4$. The marked vertex comes first at every
+depth. Here $t=4^{-4}$ and $c=81/80$, so the exact excess and the
+upper bound for protection are
+\[
+ W-1=\frac{15}{327599},\qquad
+ \epsilon_*<\frac9{4096}<\frac1{22}.
+\]
+Thus even this graph of order $22$ has positive excess and fails
+the reciprocal-order test in both orientations.
+\end{minipage}
+\caption{The adjacency matrix in Theorem~\ref{thm:one-missing-arc}
+at $q=h=3$. Rows are tails. Navy entries lie inside a child and teal
+entries connect consecutive children. The cross marks the sole deletion.}
+\label{fig:missing-join}
+\end{figure}
+
+This disproves the proposed universal protection of one maximum at
+$1/n$, even when either orientation may be chosen. It also excludes
+every fixed inverse polynomial scale along sufficiently deep trees.
+The implication from that hypothesis to the degree bound remains
+valid by \eqref{eq:charged-slack} and the minimal-failure reduction of
+Section~\ref{sec:operad-homology}. A single change of scale adapted to
+the equalizer leads to an exact equivalence.
+
+\begin{theorem}[Calibrated reciprocal diagonal]\label{thm:calibrated-diagonal}
+Let $n>1$ and both equalizers be positive. Put
+\[
+ D_0=(nq)^n,\qquad \rho=\frac{1}{8n^3D_0^3},\qquad
+ a_i=\rho\frac{\min_j x_j}{x_i},\qquad E=\diag(a_i).
+\]
+Then $W\ge1$ is equivalent to \eqref{eq:movable-selector} at $\beta=1$,
+and even to feasibility of its single row at any one designated root.
+At $W=1$ every simultaneous feasible diagonal with $0<a_i\le1$ has
+$Ex$ constant.
+\end{theorem}
+\begin{proof}
+For one row $c=Ee_r$, the sum in \eqref{eq:charged-slack} vanishes.
+Conversely set $\beta=1/W$, $p=y/W$ and
+$P=(\beta J-E)(M-E)^{-1}$. With $H=M^{-1}$ in the maximum absolute
+row-sum norm, Hadamard's inequality and integrality give
+$\|H\|_\infty\le nD_0$, $\min y_i\ge1/D_0$, $W\le n^2D_0$.
+The Neumann series bounds the inverse norm by $2\|H\|_\infty$, whence
+\[
+ \|P-\one p^\top\|_\infty
+ =\|(\one p^\top-I)E(M-E)^{-1}\|_\infty
+ \le4\rho\|H\|_\infty\le\tfrac12\min p_i.
+\]
+Both $M-E$ and $\beta J-E$ send $x$ to
+$(1-\rho\min x_i)\one$, so $P$ is stochastic. Its equality at
+$\beta$ gives the desired bound when $W\ge1$.
+
+At $W=1$ a stationary law of any feasible $P$ is the unique dual $y>0$.
+Its average of the nonnegative slack vanishes columnwise, so equality
+holds. Since $J-E$ is invertible by $\sum_i1/a_i>1$, both factors on
+the left of $P(M-E)=J-E$ are invertible. A proper closed class $R$
+would have invertible stochastic restriction $P_R$ and
+$P_R M_{Rj}=\one$ for $j\notin R$, impossible since the entries of
+$M_{Rj}$ are zero or $q$. Irreducibility and $PEx=Ex$ give constancy.
+\end{proof}
+
+\subsection{The loss of a join and a prime family with a reversed arc}
+
+Consider $I(qd+1,d)[H_i]$ with strong $q$-free cells carrying positive
+probability laws $w_i$ equalizing both internal scores at one. Let
+$m=qd+1$, $s|_{H_i}=w_i/m$. Change only cross arcs, preserving freeness,
+and define
+\[
+ L=m\max_v\max\{s(O_{\rm old}(v)\setminus O_{\rm new}(v)),
+                  s(I_{\rm old}(v)\setminus I_{\rm new}(v))\}.
+\]
+If $L<1/2$, two prescribed consecutive base arcs still lift between
+arbitrary endpoints since both allowed intermediate sets have cell
+mass greater than half. Longer walks lift by reserving the final two
+steps. A new arc of displacement greater than $d$ has return displacement
+at most $(q-1)d$. At $q>2$ any return displacement at least two is a
+sum of between two and $q-1$ allowed steps, impossible. At $q=2$ the
+return displacement is at most $d$. Thus every new arc reverses an old
+arc, necessarily between consecutive slots for $q>2$. For a reversal
+$v\to u$, every old arc in
+\[
+ B_a^+(u;H_i)\times B_b^-(v;H_j),\qquad a+b\le q-2
+\]
+must disappear, or it closes a forbidden excursion. Consequently when
+a nonsingleton slot exists and every pair generates the graph under
+short walks,
+\[
+ L\ge\min\{1/2,\ \min_{i,z\in H_i,\,\pm}w_i(B_{q-2}^\pm(z;H_i))\}.
+\]
+Indeed without additions every slot remains walk-closed. For $q>2$
+even the radius-one mass is at least $1/q$ by internal equalization.
+
+\begin{proposition}[Reversed join]\label{prop:reverse-join}
+In $C_{q+1}$ replace slots zero and one by $H_0,H_1$, copies of
+$I(s,d)$, $s=qd+1$, with marked zeros $u,v$. For
+$\max(1,q-2)\le k\le q-1$ remove the cross arcs $a\to b$ with
+$\delta_0(u,a)+\delta_1(b,v)\le k$, where $\delta_i$ is internal
+directed distance, and add $v\to u$. The result is strong, prime,
+$q$-free, irregular on both sides and generated by every distinct
+pair under walks of length at most $q$. Its weighted inequality is
+strict at every nonzero weight.
+\end{proposition}
+\begin{proof}
+Tails at distance $q$ from $u$ and heads at distance $q$ to $v$
+retain the full join, giving strength and varying degrees. Reflection
+exchanges the orientations. A short simple cycle must use the new arc,
+but the remaining path from $u$ to $v$ costs at least $k+2$ steps.
+
+Any pair in an interval generates it. Indeed choose the shorter
+forward separation $h\le\lfloor s/2\rfloor$. Each intermediate
+position $b$ is forced by a walk of length
+$\lceil b/d\rceil+\lceil(h-b)/d\rceil\le q$. From a consecutive pair
+$i,i+1$ the return by $q$ steps of size $d$ forces $i+1+d$ and then
+all intermediate positions by two steps. Iterate. From one full slot
+a two-step walk using the reversal forces another slot. Between two
+distinct slots the two forward segments of the outer cycle lift
+whenever their length is at least two, since no row or column of
+the damaged join is empty. Thus every slot is represented. From
+slot $q$ through an intact tail to slot one, then through arbitrary
+heads to slot two, one forces all of $H_1$ and then $H_0$ via an
+intact head. A module would be walk-closed by freeness, proving
+primality.
+
+In the intact dual move the mass $c=1/((q+1)s)$ of $v$ to its
+immediate predecessor $v-1$. This removes the overload at $u$ and
+preserves the load at slot two. The only internal increases are $c$
+at $v-1$ and $(q-1)c$ at $v$. Yet $v$ and its $d$ internal predecessors
+each lost at least $qc$ from $u$, so all these columns have strict
+slack. A primal law at level one must vanish there and bind every row
+except possibly $v$. At $v-d$ its closed internal row has zero mass,
+so slot two has mass $1/q$. Every other binding row in $H_1$ therefore
+has zero internal mass, leaving all of $H_1$ empty. The equations in
+$H_0$ now force mass one there by internal regularity, a contradiction.
+\end{proof}
+
+\subsection{Bilateral cuts and their propagated contrasts}
+
+The reciprocal diagonal makes essential use of both equalizers.
+There is also a metric in which they govern opposite ends of one
+operator. Put $D_z=\diag(z)$ and
+\[
+ K_+=MD_x,\qquad K_-=M^\top D_y,\qquad
+ C_0=D_{\sqrt y}MD_{\sqrt x},\quad
+ a=\sqrt{x/W},\quad b=\sqrt{y/W}.
+\]
+The stochastic maps $K_+,K_-$ are adjoints between $L^2(x)$ and
+$L^2(y)$, since $D_y K_+=K_-^\top D_x$. In orthonormal coordinates
+$C_0a=b$ and $C_0^\top b=a$. Let $T$ be the restriction
+$a^\perp\to b^\perp$ and $B=TT^\top$, of dimension $d=n-1$.
+Entrywise squaring $M_{ij}^2=qM_{ij}-(q-1)[i=j]$ gives
+\begin{align}
+ U:=\tr B&=qW-1-(q-1)x^\top y,\qquad
+ P_0:=\det B=(\det M)^2\prod_i x_i y_i,\nonumber\\
+ U-(q-1)(1-x^\top y)&=q(W-1).\label{eq:bilateral-sign}
+\end{align}
+Thus a lower bound on one squared Hilbert--Schmidt norm can certify
+the sign of interest. In a strong graph the individual stationary
+metrics also give
+\[
+ U\ge dP_0^{1/d}+\tfrac12(q-1)\|x-y\|_2^2 .
+\]
+Indeed the centered squared norms of the two walks in their own
+stationary metrics are $qW-1-(q-1)\|z\|_2^2$ for $z=x,y$,
+by summing $\pi_i K_{ij}^2/\pi_j$ and using stationarity. The products
+of their squared centered singular values are
+$(\det M)^2\prod_i z_i^2$. Apply arithmetic--geometric mean to each
+spectrum and then to the two bounds.
+
+A cut supplies an explicit contrast. For $r\in S\subsetneq V$ with
+$S\cap I(r)=\varnothing$ let $\Gamma S=S\cup\bigcup_{i\in S}O(i)$,
+$Y=y(S)$, $X=x(\Gamma S)$, $t=x_r$, $h_0=y_r$. In a strong graph
+the largest eigenvalue of $B$ is at least
+\[
+ \frac{t h_0^2+(Y-t h_0)^2/(X-t)-Y^2/W}{Y(1-Y/W)} .
+\]
+Indeed in the table $D_yMD_x$ the rows of $S$ send $th_0$ to $r$ and
+the remaining mass to $\Gamma S\setminus\{r\}$. Apply Cauchy--Schwarz
+there in the squared norm of the image of
+$D_{\sqrt y}(\one_S-Y\one/W)$ under $C_0^\top$.
+
+\begin{theorem}[Propagated cut bound]\label{thm:propagated-cut}
+Take $k$ orthonormal contrasts $E$ in $b^\perp$, $1\le k<d$, and
+propagate their span to $\im(T^\top E)$ in $a^\perp$. Write
+\[
+ \begin{gathered}
+ h=d-k,\qquad H=E^\top BE,\qquad r=(P_0/\det H)^{1/h},\\
+ \tau=\tr(H^{-1}E^\top B^2E),\qquad
+ Z=\tr((I-EE^\top)B^{-1}).
+ \end{gathered}
+\]
+For any $0<g\le\lambda_{\min}(B)$,
+\[
+ U\ge\tau+hr+g^2(Z-h/r)\ge\tr H+h\max(g,r).
+\]
+The two sources of strict improvement over $\tr H+hr$ are a
+noninvariant cut space and a nonscalar residual Schur complement.
+\end{theorem}
+\begin{proof}
+In a basis beginning with $E$ write
+$B=\left(\begin{smallmatrix}H&J_0^\top\\J_0&B_0\end{smallmatrix}\right)$.
+After projecting away $\im(T^\top E)$ the residual Gram matrix on
+the remaining coordinates is $S=B_0-J_0H^{-1}J_0^\top$. Thus
+\[
+ U=\tau+\tr S,\quad \det S=r^h,\quad \tr S^{-1}=Z,\qquad
+ \tau-\tr H=\|(I-EE^\top)BEH^{-1/2}\|_{\HS}^2 .
+\]
+The inverse of $S$ is the trailing block of $B^{-1}$, so its eigenvalues
+before inversion are at least $g$. Apply Jensen to
+$u\mapsto e^u-g^2e^{-u}$ on $[\log g,\infty)$ at the logarithms of
+these eigenvalues. The reciprocal arithmetic--geometric mean gives
+$Z\ge h/r$, with equality precisely for scalar $S$.
+\end{proof}
+
+A directly evaluable floor is
+\[
+ g=\frac1{\min\{\omega((K_+K_-)^{-1}),\omega((K_-K_+)^{-1})\}},
+ \qquad \omega(R)=\tfrac12\max_{i,j}\sum_l |R_{il}-R_{jl}|.
+\]
+Indeed row sum one implies $\operatorname{osc}(Rf)\le
+\omega(R)\operatorname{osc}(f)$ even for signed $R$, by subtracting
+the midpoint of the range. Both inverse products have the reciprocal
+centered spectrum, so apply the inequality to a nonconstant eigenvector.
+When $h=1$ the Schur bound evaluates $U$ exactly. Its usefulness as
+a structural inequality rests on obtaining enough information about
+a smaller family of cuts before the full spectrum is known.
+
+\begin{example}[A single cut and its propagated image]
+Take $q=3$ on $C_4$ and use the contrast of a singleton. The laws
+$x=y=\one/4$ give $W=1$. If $R$ is cyclic shift, the operator before
+restriction is $(I+3R)/4$, so the three eigenvalues of $B$ are
+$5/8,1/4,5/8$. The normalized contrast
+$E=(2/\sqrt3)(e_0-\one/4)$ puts equal squared mass on the three
+nonconstant Fourier characters. In particular
+\[
+ H=\frac12,\qquad E^\top B^2 E=\frac9{32},\qquad
+ P_0=\frac{25}{256},\qquad Z=\frac{24}{5}.
+\]
+The loss in using $H$ alone is already visible before taking
+determinants. The image $T^\top E$ probes a direction of squared
+stretch $\tau=9/16$, gaining $1/16$ over the original cut. The
+remaining two directions have geometric mean $r=5/(8\sqrt2)$.
+With the exact floor $g=1/4$, Theorem~\ref{thm:propagated-cut} gives
+\[
+ \frac12+2r
+ < \frac9{16}+2r
+ < \frac9{16}+2r+\frac1{16}\left(\frac{24}5-\frac2r\right)
+ < U=\frac32.
+\]
+Thus both corrections can be strict even when the original degree
+inequality is sharp. To see where equality is recovered, supplement
+$E$ by any orthogonal unit contrast. The residual space is now
+one-dimensional and the determinant fixes its entire contribution.
+\end{example}
+
+\subsection{The common frontier}\label{subsec:common-frontier}
+
+The quantifiers in the preceding results determine how they can be
+combined. In the middle column of Table~\ref{tab:allq-architecture}
+each assertion, made throughout the indicated class at fixed $q$, is
+equivalent to the universal degree bound. The last column records what
+is lost by a related simplification. A failure of the simplification
+is compatible with the degree bound itself.
+
+Two distinctions help in reading the table. First, the witnesses
+to failure in different rows need not be the same graph. The reduction
+in Section~\ref{sec:operad-homology} removes vertices and then arcs.
+The construction in Theorem~\ref{thm:op-expansion} enlarges the graph
+to control the uniform walk, retaining a strict score inequality on
+a distinguished subset. There is no reason for the resulting graph
+to remain minimal. In contrast, the two equalizers, the two antichains
+and generation by short walks all hold on one minimal graph, so these
+properties may legitimately be used together.
+
+Second, equality at the continuum threshold presents a different
+difficulty from strict failure on a finite graph. Replacing vertices
+by circles turns the diagonal score into genuine outdegree by
+\eqref{eq:internal-circle}. A finite strict failure would therefore
+raise the supremum above $1/q$. In the other direction, sampling a
+kernel with minimum degree exactly $1/q$ gives no control over the
+one-vertex correction to the finite degree bound. It is the strict
+excess in the first direction that makes the equivalence possible.
+
+\clearpage
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}
+                      >{\raggedright\arraybackslash}p{.37\linewidth}
+                      >{\raggedright\arraybackslash}p{.38\linewidth}@{}}
+\caption{Equivalent assertions and the limits of the associated tests.}
+\label{tab:allq-architecture}\\
+\toprule
+Setting & Equivalent assertion & Limitation or open question\\
+\midrule
+\endfirsthead
+\toprule
+Setting & Equivalent assertion & Limitation or open question\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Finite scores &
+Every $q$-free graph has $v_q\le1$, equivalently a law $p$ with
+$M^\top p\le\one$. &
+Unlabelled Hodge spectra and unrooted return data can lose the
+distinction between equality and slack. The column inequalities
+retain the vertex labels.\\
+\addlinespace
+Tight graphs &
+Every strong $d$-out-regular $q$-free graph of order $qd+1$ excludes
+open out-twins. Equivalently the class excludes local $S_4^+$ actions
+fixing the complement. &
+Noncommutativity of the entire quantum automorphism algebra is
+compatible with tightness. The local permutation condition is
+essential.\\
+\addlinespace
+Uniform walk &
+Weighted $\CH(q)$ holds on the strong prime graphs with the simultaneous
+expansion bounds of Theorem~\ref{thm:op-expansion}, for any fixed
+positive error and conductance floor below $1/2$. &
+A hypothetical obstruction can survive arbitrarily strong prescribed
+mixing of the ordinary walk. The score weights may concentrate on a
+small part of the graph.\\
+\addlinespace
+Digraphons &
+$\alpha_q=1/q$, equivalently $\beta_r\le1/q$ for every finite rank $r$.
+One may test the regular binary extremizer of
+Theorem~\ref{thm:regular-digraphon}. &
+Every fixed rank has a strict gap from $\alpha_q$. Neither the Haar
+structure nor positivity of the symmetric gap has been established
+for a general extremizer.\\
+\addlinespace
+Channels &
+On every sinkless $q$-free graph each arc channel has a matched
+response of gain at least $\log q$. The common-potential and posterior
+bit tests give the same threshold. &
+Requiring stationarity, freshness of a prefix construction, or a direct
+Arimoto replacement can lose the threshold. The correlated path
+restriction still poses a separate question.\\
+\addlinespace
+Positive equalizers &
+On the simultaneous minimal-failure class of
+Section~\ref{sec:operad-homology}, a single calibrated reciprocal row
+is feasible, equivalently $W\ge1$. &
+Fixed protection $1/n$ fails in both orientations on the prime graphs
+of Theorem~\ref{thm:one-missing-arc}. Those examples have proper
+walk-closed sets.\\
+\addlinespace
+Bilateral cuts &
+On the same positive pairs,
+$U\ge(q-1)(1-x^\top y)$ by the sign identity
+\eqref{eq:bilateral-sign}. &
+The propagated bound retains leakage and inverse trace. A uniform
+lower estimate of the required size from the short-return constraints
+remains open.\\
+\end{longtable}
+\endgroup
+
+\begin{openproblem}
+On a strong prime $q$-free graph with both degree sequences nonconstant,
+both open neighborhood families antichains, positive equalizers and
+every distinct pair generating the graph under short walks, construct
+a law $u$ at one root $r$ with
+$(M-E)^\top u\le\one-Ee_r$ for the diagonal of
+Theorem~\ref{thm:calibrated-diagonal}.
+\end{openproblem}
+By the simultaneous reduction and \eqref{eq:charged-slack}, solving this
+problem for the indicated class would prove the universal assertion.
+The explicit inverse formula constructs a selector at level $1/W$.
+Determining its position relative to level one is precisely the
+remaining sign problem.

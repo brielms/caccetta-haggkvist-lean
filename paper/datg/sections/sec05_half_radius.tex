@@ -25,7 +25,11 @@ Let $D = (V, A)$ be a finite oriented digraph on $m = |V|$ vertices.
   \end{equation}
   In particular, $\EQC(2)$ on Eulerian $\QFree(2)$ digraphs is equivalent to $\MEQC2$ on all finite oriented digraphs, and $\EQC(2)$ on Eulerian $\QFree(4)$ digraphs implies $\MEQC2$ on all finite DAGs.
   \item \emph{Weighted-Eulerian $\CH(4)$ bridge.} If every finite Eulerian $D' \in \QFree(4)$ satisfies $2|A(D')| \le |H_2(D')|$, then every finite $D' \in \QFree(4)$ and every Eulerian law $x \in \Delta_{V(D')}$ ($Ax = A^\top x$) satisfy $\sum_v x_v^2 + 4x^\top Ax \le 1$, and in particular every $d$-regular $4$-free oriented digraph satisfies $4d + 1 \le n$.
-  \item \emph{Poset cut bound.} If $P$ is a finite poset (a transitive oriented digraph), then $2\sum_v \min(d_P^+(v), d_P^-(v)) \le |A(P)|$ (hence $\Psi(P) \le 0$), and the bipartition $B = \{v : d_P^+(v) > d_P^-(v)\}$, $U = V \setminus B$ satisfies $|A(P)| \le 2 e_P(B, U)$ \textup{\cite{LinialShoshani2025}}.
+  \item \emph{Poset cut bound.} For a finite poset $P$ regarded as a transitive oriented graph,
+  \[
+    2\sum_v\min(d_P^+(v),d_P^-(v))\le |A(P)|.
+  \]
+  Thus $\Psi(P)\le0$. The bipartition $B = \{v : d_P^+(v) > d_P^-(v)\}$, $U = V \setminus B$ satisfies $|A(P)| \le 2 e_P(B, U)$ \textup{\cite{LinialShoshani2025}}.
 \end{enumerate}
 \end{proposition}
 

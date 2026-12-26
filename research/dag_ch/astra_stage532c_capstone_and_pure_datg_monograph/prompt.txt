@@ -1,0 +1,92 @@
+You are an autonomous pure mathematician and Lean 4.35 formalization architect working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# STAGE §5.32C — PURE DATG `Capstone.lean` INTEGRATION, `CATALOG.md` UPDATE, & LANDMARK PURE DATG MONOGRAPH ELEVATION (`paper/datg/`)
+
+## Strict Operational & Hygiene Rules (MUST FOLLOW WITHOUT EXCEPTION)
+1. **NEVER run `lake build` locally**, and **NEVER write `.olean` files inside OneDrive `LeanCH/`**.
+2. **ALL Lean 4.35 checks MUST go exclusively through the single-lock wrapper:**
+   ```bash
+   bash /mnt/c/Users/briel/OneDrive/Documents/lean-ch/research/dag_ch/_win_lean_check.sh <file>
+   ```
+   (This enforces strictly ONE Windows `lean.exe` process at a time via OS kernel `flock` and reads all 59 prebuilt `.olean`s from `C:/Users/briel/ch-datg-oleans`.)
+3. **DO NOT modify any of the 59 existing library modules (`LeanCH/DATG/Core.lean` through `LeanCH/DATG/CircularNerveAndDoubleCoverMatroid.lean`).** Only edit `LeanCH/DATG/Capstone.lean`, `LeanCH/DATG/CATALOG.md`, and `paper/datg/` (`datg.tex` + `sections/*.tex` → compiled `datg.pdf`).
+4. **ZERO forbidden Lean patterns:** `0` warnings, `0` `sorry`, `0` `admit`, `0` `native_decide`, `0` `maxHeartbeats` bumps, `0` custom axioms. `#print axioms` on EVERY proved theorem in `§6A` must be strictly within `[propext, Classical.choice, Quot.sound]`.
+5. **ZERO internal jargon in `paper/datg/`:** Every `.tex` file must be pure, timeless, Fields-medal-grade mathematical monograph prose. Strictly ZERO occurrences of internal workflow terms (`Astra`, `Neon`, `Carbon`, `Helium`, `Wave `, `Cycle `, `Stage 5.`, `Shot #`, `Colab`, `subagent`, `Pillar 21`, `V111`, `V128`, `D89`, `P84`, `W81`, `LEADS_LEDGER`, `verify_astra`, `task-`, `prompt.txt`, etc. — refer to mathematical concepts, theorems, and sections cleanly!).
+
+---
+
+## PART 1: Lean 4.35 Integration (`LeanCH/DATG/Capstone.lean` & `LeanCH/DATG/CATALOG.md`)
+
+Four brand-new 100% Pure Sovereign DATG Lean 4.35 modules (`5,504` LoC, `149` public theorems/lemmas, `0` warnings, `100%` standard axioms) are already compiled with external `.olean`s in `C:\Users\briel\ch-datg-oleans\LeanCH\DATG\`:
+- **Module 56:** `LeanCH/DATG/OperadAndTightTwinEquiv.lean` (`1,680` lines, `49` public theorems/lemmas)
+- **Module 57:** `LeanCH/DATG/PositiveIntertwinersAndMovableDiag.lean` (`1,187` lines, `33` public theorems/lemmas)
+- **Module 58:** `LeanCH/DATG/DirectedHomologyReturnAndForcedPassage.lean` (`1,597` lines, `43` public theorems/lemmas)
+- **Module 59:** `LeanCH/DATG/CircularNerveAndDoubleCoverMatroid.lean` (`1,040` lines, `24` public theorems/lemmas)
+
+Inspect their public theorem signatures first, then update:
+1. **`LeanCH/DATG/Capstone.lean`:**
+   - Update header catalog comment to list all **59 zero-warning library modules** (adding 56–59 cleanly) and document the clean refutation of universal `OneProtectedMaximumHolds` at `1/n` (preserving `oneProtectedMaximum_implies_literalAllQCH` in Module 57 as a sound conditional implication while NOT installing it as a live open gate!).
+   - Add the 4 imports:
+     ```lean
+     import LeanCH.DATG.OperadAndTightTwinEquiv
+     import LeanCH.DATG.PositiveIntertwinersAndMovableDiag
+     import LeanCH.DATG.DirectedHomologyReturnAndForcedPassage
+     import LeanCH.DATG.CircularNerveAndDoubleCoverMatroid
+     ```
+   - Upgrade **`§6A. DATG_MasterUnconditional_AllQ`** (100% PROVED, `0` `done`, `0` `sorry`) to bundle the flagship all-$q$ Pure DATG theorems from Modules 56–59:
+     - Operadic `QFree(q)` lex-substitution closure (`lexSubstDigraph_qfree_iff`, `lexSubstDigraph_weightedBinaryCH`), exact all-$q$ equivalences (`literalAllQCH_iff_weightedBinaryCH`, `weightedBinaryCH_iff_hasCHDualCert`, `literalAllQCH_iff_tightTwinFree`), and simultaneous strong/prime/two-sided irregular/open-antichain/positive-equalizer minimal failure reduction;
+     - Positive-intertwiner root transport (`positiveRootIntertwiners_weightedCH`), fractional row packing (`fractionalPacking_weightedBinaryCH`), and movable-diagonal unification (`movableDiag_weightedBinaryCH`);
+     - Directed homology / positive closed cochains, forced-geodesic passage, and rooted first-return weighted all-$q$ CH theorems from Module 58;
+     - Circular-nerve weighted all-$q$ CH (`circularNerve_implies_weightedCH`), double-cover partition matroid intersection (`twoMaximalTraces_implies_weightedCH`), frustrated-sheaf positive turns (`positiveSmallTurn_implies_weightedCH`), and killed-Laplacian period repair (`periodRepair_implies_weightedCH`) from Module 59!
+   - Upgrade **`§6B. Curated Non-Redundant Live CH Closure Gates`**:
+     - Keep all 16 existing unrefuted `done` gates intact, AND add **Live Gate 17** in Frontier I: **`LiteralAllQCH_via_TightTwinFree`** using `literalAllQCH_iff_tightTwinFree` (exact all-$q$ equivalence of `LiteralAllQCH q` to forbidding open out-twins in strong tight $d$-out-regular `QFree(q)` digraphs of order $qd+1$!).
+     - Verify `Capstone.lean` via `bash research/dag_ch/_win_lean_check.sh LeanCH/DATG/Capstone.lean`: confirm **EXACTLY `17` `tactic 'done' failed` errors, `0` other errors, `0` warnings**!
+     - Independently verify `#print axioms` for `DATG.Capstone.DATG_MasterUnconditional_AllQ` and `DATG.Capstone.DATG_MasterUnconditional_CH3_and_CH4` (writing a temporary check file in `C:/Users/briel/ch-datg-oleans/_audit_532c_cap.lean` that imports the 59 modules or checks `§6A` directly, then DELETING the temp file!) — wait: since `Capstone.lean` intentionally fails at the 17 `done` lines, verify `#print axioms` on the exact flagship theorems from Modules 56–59 AND confirm `DATG_MasterUnconditional_AllQ` and `DATG_MasterUnconditional_CH3_and_CH4` compile with zero errors/warnings when checking `Capstone.lean` (plus a temporary `§6A`-only slice in `C:/Users/briel/ch-datg-oleans/_audit_532c_6a.lean` to `#print axioms` on `DATG_MasterUnconditional_AllQ` directly, then delete the temp file!).
+     - Confirm **ZERO `.olean` files exist under `LeanCH/`**.
+
+2. **`LeanCH/DATG/CATALOG.md`:**
+   - Add clean entries for Modules 56–59 (`OperadAndTightTwinEquiv.lean`, `PositiveIntertwinersAndMovableDiag.lean`, `DirectedHomologyReturnAndForcedPassage.lean`, `CircularNerveAndDoubleCoverMatroid.lean`) and renumber `Capstone.lean` as `60. Capstone.lean` (59 zero-warning library modules + 17-gate `Capstone.lean`), updating the local external-`.olean` verification command loop to include all 59 modules!
+
+---
+
+## PART 2: Landmark Pure DATG Monograph Upgrade (`paper/datg/`)
+
+Inspect `paper/datg/datg.tex` and `paper/datg/sections/*.tex`, and read the abstracts/main theorems of ALL 25 audited Pure Sovereign DATG reports under `research/dag_ch/astra_datg*/report.md` (Pillars `#1–#25`!).
+
+Elevate `paper/datg/` into the landmark **Sovereign DATG Monograph** by:
+1. Adding a cohesive, deeply rigorous **Part V: Sovereign Directed Algebraic and Topological Graph Theory** (`\datgpart{V}{...}`) composed of three clean modular sections in `paper/datg/sections/` and `\input`ted from `datg.tex` (before the appendix):
+   - **`sections/sec15_operad_homology_topology.tex`** — *The $q$-free substitution operad, directed homology, persistence, and fundamental categories*:
+     - The symmetric substitution operad $\mathcal{O}_q$, exact 5-way equivalence of literal/weighted/dual/tight-twin CH, simultaneous minimal-failure reduction (strong, prime, two-sided irregular, open antichains, positive equalizers, short-walk generation);
+     - GLMY path homology, directed Hodge Laplacians, Künneth substitution, Hodge-isospectral blindness, positive closed cochains & prime cochain resolution (minimal strong prime order $q+3$), and Loday cyclic return homology;
+     - Bigraded magnitude homology $P_{I(n,d)}(x,t)$, ALL Asao spectral-sequence pages $E^r \Rightarrow E^\infty$, exact isomorphism $MH_{k,\ell}(x,x) \cong H_{k-2}(\mathcal{R}_x(\ell),\mathcal{R}_x(\ell-1))$, unlabelled collision vs. rooted separation;
+     - Directed persistent homology (all-field barcodes of $I(qd+1,d)$, characteristic-$2$ max-Rips map splitting, derangements $!n$ in injective flags, simultaneous rectangle-splitting Dowker substitution, tight/slack Dowker blindness, injective-flag stability counterexample, five persistence weighted CH criteria incl. first-return mass integral $C_x(p)$, and $(r,\tau)$ weight-radius bifiltrations);
+     - Circular nerves & $I(qd+1,d)$ rigidity via negative Lehman pairs, directed cellular sheaves, harmonic return-flow simultaneous weighted $\PB(k)$, double-cover partition matroid intersection ($\tau_2 \ge 2q \implies \nu_r \ge q$), **triple-cover resolution ($\tau_3(r) \ge 3q$ & $|B_k^+(r)| \ge 3k$ for ALL $q \ge 3, \delta^+ \ge 3$), determinant-$3$ weighted CH, exact $f(2,b)=2b-\lfloor(b-1)/2\rfloor$, prime vertex-transitive good-root refutation in both orientations, and diameter-$q$ / $n \ge (q+1)+\lceil 2(q+1)/3\rceil$ minimal-failure rigidity**;
+     - Directed discrete Morse theory (integral perfect Forman matchings on $\mathrm{dFl}(T_d)$, GLMY $\Omega_*(I(n,d))$ normal bases, & $\mathcal{R}_o(g)$, exact all-field closed Asao $d^1$ kernel $\frac{n}{g}\binom{d-2}{g-1}$, overlapping critical-region weighted all-$q$ CH + interval-substitution rigidity separating circular-nerve and cyclic-layer criteria) and non-Archimedean / $q$-adic valuation dynamics (all-prime Newton polygons & exact $\mathbb{Z}_p$-orbit distances of $(I+qA)^s$, exact finite-precision $q$-adic residue obstruction, and arbitrary-precision joint Morse+$q$-adic blindness);
+     - Disk-enriched Grandis $d$-space fundamental category $\vec{\pi}_1^{(q)}(D)$, Grothendieck profunctor substitution, universal first-return trace dictionary, **universal-cover acyclicity & one-sided prefix cancellation $\implies$ weighted all-$q$ CH + $I(qb+1,b)$ rigidity**, strict 4-tier hierarchy (phases $\subsetneq$ bounded real $\subsetneq$ real $\subsetneq$ non-Abelian Heisenberg), Mal'cev cancellative non-embeddable separation, prime loop-period-$k$ cylinders, and sink-gate / precedence-acyclic van Kampen gluing.
+   - **`sections/sec16_operator_spectral_quantum_polyhedral.tex`** — *Non-normal operators, spectral topology, graph algebras, quantum symmetries, and polyhedral geometry*:
+     - Positive-intertwiner root transport generalizing Hamidoune beyond vertex-transitivity, stationary non-normality defect identity, optimal $O(1/q)$ spectral disk, directed Lovász–Schrijver conic sandwich;
+     - Directed Alon–Boppana eigenvalue minimum $\rho_2 = 1/d$ vs. $1/\sqrt{d}$ normal/pseudospectral scale, short-walk TV/$\chi^2$/KL mixing saturation, and the **Universal Expansion Equivalence Theorem** (any positive spectral-gap / conductance / mixing threshold $\iff$ full weighted all-$q$ CH!);
+     - Directed Ollivier/LLY Ricci curvature on $I(qd+1,d)$ and substitutions, stationary Bonnet–Myers $K \le 2/q$, fiber-capped magnitude substitution & nonpositive off-diagonal $Z(t)^{-1}$ forced-passage CH;
+     - Non-Hermitian point-gap winding $\mathcal{W}_{1+qp_d}(0) = d$, finite skin rates, two-winding Bloch voltage CH + rigidity, Szegedy Chebyshev mapping & finite permutation unitary dilation;
+     - Directed gonality $\operatorname{gon} I(n,d)$, dual-interval marked Jacobian bridge $|\operatorname{Jac}_q(I(n,d))| = n^2\kappa(I(n,q-1))$, killed-Laplacian firing/repair CH, Smith exponential cokernel denominators, exterior-algebra rigidity, & quiver $HH^1_{>0}=0$;
+     - Graph $C^*$-algebras, Leavitt rings & KMS equilibria: size-$\min(q,d)$ interval $K_0$, prime-$2$ split in $I(qt+1,t)[C_{q+1}]$, attachment-preserving integral $K_0$/KMS substitution, **cyclic-layer ($h > q/2$) & short-paths-to-representatives ($h+\sum b_i \le q \le 2h-1$) weighted all-$q$ CH + $C_{2h}$ rigidity**, joint $C^*$/Leavitt/Brown blindness, sharp Fuglede–Kadison $(1\pm r^{q+1})^{1/(q+1)}$ & linear-extension short-word bounds, Mahler bulk $\Delta(z-B_q)=\mathfrak{M}(1+zS_q)$, and block-cyclic $\Delta(z-X)^L=\Delta(z^L-P)$;
+     - Quantum digraphs & $\operatorname{QAut}(D)$: sharp all-$q$ disproof of canonical NC-CH ($v_{\rm nc}=1+(n-1)/n^2$), NC extension classification of $I(qd+1,d)$, **quantum vertex-transitivity $\implies$ classical weighted all-$q$ CH + 3 strict strong `QFree(q)` separations** (VT $\subsetneq$ QVT $\subsetneq$ homogeneous coherent $\subsetneq$ root transport), DSW directed Choi sandwich, algebraic interval shadow $\vartheta$, quantum lex substitution, $C(\operatorname{QAut}(I(n,d)[H]))$ free product, and **local $S_4^+$ exclusion $\iff$ literal all-$q$ CH**;
+     - Polyhedral, tropical & Lorentzian geometry: score polytopes, Hilbert bases & Cayley substitution, unimodular distance polytropes & Eulerian Ehrhart counts, **minimum tropical rank $=g$ characterizing complete cyclic joins and forcing weighted CH**, blocking integrality (`[q]` sole minimal nonintegral minor), simultaneous signed complementary-minor obstruction on induced-minimal failures, and Postnikov/Lorentzian neighborhood mixed volumes + rooted-forest CH;
+     - Directed path/flag/return hypergraphs & higher-order tensor spectra ($H$- and $Z$-radii): run-composition substitution laws, exact finite ordered-real-root spectral formulas, adjacency-cospectral separation across all rooted path $H$-orders $k \ge 3$ and cubic simplex $H/Z$-radii vs. simultaneous all-order $H$- and cubic-$Z$ blindness, **the sharp path-mass inequality $((v_q-1/g)/q)^{k-1} \le \Lambda_k^\circ \le \Lambda_k$ with $C_{q+1}$ rigidity** (strictly extending the $k=2$ Lagrangian and matrix tests), shortest-return packing certificates, and directed uniform hypergraph CH equivalences.
+   - **`sections/sec17_continuum_entropy_movable_frontier.tex`** — *Continuum digraphons, dynamical channel entropy, movable diagonals, and the unifying all-$q$ frontier*:
+     - Exact 5-way discrete/weighted/soft/continuum equivalence ($\alpha_q = \sup \delta^+/|D|$), cut-distance compactification $\overline{\mathcal{Q}_q}=\mathcal{R}_q$ + phase-circle binary lift, existence of irreducible binary out-regular atomless-profile maximizer $U_0$ & minimal twin-free quotient $U^\#$, **compact Abelian Haar convolution & conditionally-PSD symmetric-gap all-$q$ CH**, finite-rank compression $\beta_r$, and fractal vs. circle centered cut norms + Grothendieck $R^{-1}$ rank rates;
+     - Heterogeneous/twisted Artin zeta substitution, **weighted all-$q$ CH for EVERY $q$-free regular voltage cover of a simple base with ANY noncyclic deck group**, short-alternative pressure vs. Parry counterexample $C_{q+1}[T_2]$;
+     - **Exact $\log q$ free-input channel-entropy equivalence** ($r = \exp\Gamma_q(D)$), constructive linear free-input solver, unique optimal triple on minimal failures, coupled all-order Rényi/$f$-divergence equivalences, **refutation of direct Arimoto ($\forall q\ge 3, \alpha\ne 1$) and local forward Sibson replacements on tight substitutions**, directed fractional-cover Shearer/Han bounds, **reverse-KL contraction & two-overlap ($qa+b\le 1$) weighted all-$q$ CH** on irregular prime graphs where every arc overlaps, and the complete strong prime prefix separation hierarchy (stationary $\subsetneq$ free, fresh $\subsetneq$ correlated, homogeneous $\subsetneq$ time-dependent at $\log q$);
+     - Movable-diagonal unification $P(M-E)+E \le \beta J$, **clean refutation of the fixed-$1/n$ protected-maximum hypothesis on prime irregular graphs with proper walk-closed sets ($\forall q \ge 2$, $\epsilon_* < 4q^2(q+1)^{-2h-1}$)**, **exact calibrated reciprocal-diagonal equivalence ($E_{ii}=\rho\min x/x_i \iff W\ge 1$)**, cross-join loss barrier, prime walk-generating strict-CH reversed-join families, and propagated Schur-complement bilateral cut bounds;
+     - **Unifying Architecture Table:** Clean side-by-side synthesis of the surviving global all-$q$ equivalences, universal blindness barriers, and sharp open frontiers!
+2. Update `paper/datg/datg.tex` (abstract, date, Part V `\datgpart` + `\input` lines), `paper/datg/sections/sec01_intro.tex` (concise paragraph introducing Part V), and `paper/datg/sections/appendices.tex` (update the Lean 4.35 formalization appendix to reflect all **59 zero-warning library modules + 17-gate `Capstone.lean`**, adding Modules 56–59 and noting the new `LiteralAllQCH_via_TightTwinFree` gate!).
+3. **Compile and QA the PDF:**
+   - Run `/home/brielms/.local/bin/tectonic datg.tex` inside `paper/datg/` and verify exit code `0`, `0` LaTeX errors, `0` undefined references (`??`), `0` missing citations!
+   - Run an automated jargon grep across ALL `.tex` files in `paper/datg/` confirming **ZERO** internal workflow jargon!
+   - Check final PDF page count and file size.
+
+## Final Output
+Write a concise, exact summary (which will be saved to `research/dag_ch/astra_stage532c_capstone_and_pure_datg_monograph/final_msg.md`) listing:
+- Exact line counts & verification metrics for `Capstone.lean` (`ERR_COUNT=17`, `WARN_COUNT=0`, `0` OneDrive `.olean`s, `#print axioms` strictly in `[propext, Classical.choice, Quot.sound]`);
+- Exact updates to `CATALOG.md`;
+- Exact new `.tex` files, total PDF page count, PDF size, `0` LaTeX errors/undefined refs, and `0` jargon scan confirmation!

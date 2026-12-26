@@ -1,6 +1,6 @@
 # DATG Lean Theorem Catalog (`namespace DATG.Capstone`)
 
-Stage 2 modularization of the 36,408-line monolith `LeanCH/DATG/Capstone.lean` (`592de07`) into **55 zero-`sorry`, zero-warning reusable library modules** (**209,024 lines**) plus a **1,122-line curated living `Capstone.lean`** (**210,146 lines total across 56 files**), adding Carbon's `DATG v10-HR` half-radius module `HalfRadius.lean` (`§5.15`), the **4 modular Wave 10 leaf modules** (`§5.16`: `AutoReversalL02.lean`, `MEQC2AndLinialShoshani.lean`, `SkewPencilAndDeletion.lean`, `MultiRootBounds.lean`), the **3 modular pure-`CH`-closure leaf modules** (`§5.17`: `ClosureReductions.lean`, `AllQComplementaryGames.lean`, `AllQPowerBall.lean`), the **2 modular Cycle 1 / Gate 2–3 closure leaf modules** (`§5.18`: `SylvesterKonigHall.lean`, `ParabolicAndPKER.lean`), the **2 modular Cycle 2 closure leaf modules** (`§5.19`: `BHallAndDetuning.lean`, `InRegularPKERAndIsotonePE.lean`), the **2 modular Cycle 3 closure leaf modules** (`§5.20`: `SixRegularCH4AndBHall.lean`, `IrregularPKERAndStrongPE.lean`), the **2 modular Astra 6.3 Ultra closure leaf modules** (`§5.21`: `VertexTransitiveBHallAndCommutant.lean`, `ThreeRegAllKPBAndIntervalPE.lean`), the **purely general-graph reductions & transfer leaf module** (`§5.22`: `GeneralReductionsAndTransfer.lean`), the **3 modular `DATG v12` generic theorem leaf modules** (`§5.23`: `TournamentFlagAndHodge.lean`, `AllQComplementaryPencil.lean`, `GirthPartitionCohomology.lean`), the **3 modular `DATG v12` Track A & Ext #3 generic theorem leaf modules** (`§5.24`: `WalkCovarianceAndWitnessBridge.lean`, `AnalyticResolventDATG.lean`, `SimplicialHodgeAndCirculants.lean`), the **2 modular `V47` sovereign full-CH generic theorem leaf modules** (`§5.25`: `RecursiveHostAndTransfer.lean`, `MinimalDetSignAndWordBound.lean`), the **3 modular `V48`/`V49` sovereign full-CH generic theorem leaf modules** (`§5.26`: `WeightedEulerianNineEighths.lean`, `HalfCircleBreachAndWinding.lean`, `CompressedHostDepthAndCriterion.lean`), the **4 modular Wave 11 (`V50`–`V57`) flagship generic theorem leaf modules** (`§5.27`: `FourFreeFASAndTwentyEightTwentyFifths.lean`, `SinkhornMetricScalingAndRHP.lean`, `NerveCollapseSpinAndJetCocycle.lean`, `FourRegPBAndSharpWindowDAG.lean`), the **4 modular Stage `§5.28` / Wave 12 (`V58`–`V65`) flagship generic theorem leaf modules** (`§5.28`: `SinkhornPFAndAllGroupCayley.lean`, `MengerCycleFlowerAndRegularPB.lean`, `HostTowerShatterAndAllQRJet.lean`, `DoublyRegStripAndPairwiseC3.lean`), the **4 modular Stage `§5.29` / Wave 13 (`V66`–`V71`) flagship generic theorem leaf modules** (`§5.29`: `NonAbelianCayleyHodgeTutte.lean`, `CondensationCommutationAndDelay.lean`, `StrongConnThresholdAndFourRegAllQ.lean`, `PerronMetricSnellAndShannonSub.lean`), the **4 modular Stage `§5.30` / Wave 14 (`V72`–`V77`) flagship generic theorem leaf modules** (`§5.30`: `BirkhoffLeakageAndReverseExpansion.lean`, `DoublyRegMengerAndCutFlux.lean`, `TwinCompletedBHGAndRegularHubs.lean`, `BipEscDualityAndOddCyclePE.lean`), and the **4 modular Stage `§5.31` / Wave 15–16 (`V78`–`V83` + W16 S1–S3) flagship generic theorem leaf modules** (`§5.31`: `Slot7C1AndCyclicQuadPE.lean`, `DoublyRegCutBernsteinAndRMS.lean`, `AnalyticAllQShatterAndOddTwin3.lean`, `MasterDNNAndPureLinearCH3.lean`).
+The index covers **59 zero-warning library modules** (214,528 source lines) and **60. [`Capstone.lean`](Capstone.lean)** (1,314 lines). The 60 files contain **215,842 lines** in total, including the final unterminated line of `DoublyRegStripAndPairwiseC3.lean`. Modules 56–59 contribute 5,504 lines and 149 public theorems and lemmas. Section 6A proves two master theorems and three auxiliary results. Section 6B leaves 17 explicit `done` goals in three groups (9, 5, 3).
 
 All declaration names remain verbatim in `namespace DATG.Capstone` (100% backwards-compatible; 16 internal helper declarations had `private` removed solely for cross-module visibility).
 
@@ -19,7 +19,7 @@ All declaration names remain verbatim in `namespace DATG.Capstone` (100% backwar
 | 9 | [`AutoReversalL02.lean`](AutoReversalL02.lean) | 1,586 | `§5.16` *(NEW — Wave 10 auto-reversal `L02(q)`)* | `LeanCH.DATG.CayleyPBAndL03` | `rc=0`, 0 warnings | `46s` | `4.75 MB` |
 | 10 | [`MEQC2AndLinialShoshani.lean`](MEQC2AndLinialShoshani.lean) | 2,428 | `§5.16` *(NEW — Wave 10 `EQC(2)` & `E_{1/2}`)* | `LeanCH.DATG.HalfRadius` | `rc=0`, 0 warnings | `45s` | `8.71 MB` |
 | 11 | [`SkewPencilAndDeletion.lean`](SkewPencilAndDeletion.lean) | 2,082 | `§5.16` *(NEW — Wave 10 2D pencil & deletion)* | `LeanCH.DATG.HalfRadius`, `LeanCH.DATG.CayleyPBAndL03`, `LeanCH.DATG.MEQC2AndLinialShoshani` | `rc=0`, 0 warnings | `30s` | `5.52 MB` |
-| 12 | [`MultiRootBounds.lean`](MultiRootBounds.lean) | 2,322 | `§5.16` *(NEW — Wave 10 `MR-1`–`MR-6`)* | `LeanCH.DATG.CayleyPBAndL03` | `rc=0`, 0 warnings | `63s` | `14.72 MB` |
+| 12 | [`MultiRootBounds.lean`](MultiRootBounds.lean) | 2,328 | `§5.16` *(NEW — Wave 10 `MR-1`–`MR-6`)* | `LeanCH.DATG.CayleyPBAndL03` | `rc=0`, 0 warnings | `63s` | `14.72 MB` |
 | 13 | [`ClosureReductions.lean`](ClosureReductions.lean) | 4,783 | `§5.17` *(NEW — Astra `v11` + Shots #1–2)* | `LeanCH.DATG.SkewPencilAndDeletion`, `LeanCH.DATG.MEQC2AndLinialShoshani`, `LeanCH.DATG.HalfRadius`, `LeanCH.DATG.AutoReversalL02` | `rc=0`, 0 warnings | `52s` | `16.49 MB` |
 | 14 | [`AllQComplementaryGames.lean`](AllQComplementaryGames.lean) | 4,024 | `§5.17` *(NEW — Shot #3 `Gbar_q` & Kneser)* | `LeanCH.DATG.MEQC2AndLinialShoshani`, `LeanCH.DATG.AutoReversalL02` | `rc=0`, 0 warnings | `38s` | `11.86 MB` |
 | 15 | [`AllQPowerBall.lean`](AllQPowerBall.lean) | 2,775 | `§5.17` *(NEW — Shot #4 `PB(k)` & `N+`)* | `LeanCH.DATG.AllQOAIAndL02`, `LeanCH.DATG.CayleyPBAndL03`, `LeanCH.DATG.HalfRadius`, `LeanCH.DATG.SkewPencilAndDeletion`, `LeanCH.DATG.AutoReversalL02` | `rc=0`, 0 warnings | `34s` | `10.75 MB` |
@@ -56,16 +56,20 @@ All declaration names remain verbatim in `namespace DATG.Capstone` (100% backwar
 | 46 | [`StrongConnThresholdAndFourRegAllQ.lean`](StrongConnThresholdAndFourRegAllQ.lean) | 3,870 | `§5.29C` *(NEW — Wave 13 `V68`, `V70` Slots 3 & 5)* | `LeanCH.DATG.MengerCycleFlowerAndRegularPB` | `rc=0`, 0 warnings | `57s` | `12.34 MB` |
 | 47 | [`PerronMetricSnellAndShannonSub.lean`](PerronMetricSnellAndShannonSub.lean) | 4,150 | `§5.29D` *(Wave 13 `V69`, `V71` Slots 4 & 6)* | `LeanCH.DATG.SinkhornPFAndAllGroupCayley`, `LeanCH.DATG.MengerCycleFlowerAndRegularPB` | `rc=0`, 0 warnings | `40s` | `12.98 MB` |
 | 48 | [`BirkhoffLeakageAndReverseExpansion.lean`](BirkhoffLeakageAndReverseExpansion.lean) | 4,597 | `§5.30A` *(NEW — Wave 14 `V72` Slot 1)* | `LeanCH.DATG.NonAbelianCayleyHodgeTutte` | `rc=0`, 0 warnings | `70.0s` | `22.83 MB` |
-| 49 | [`DoublyRegMengerAndCutFlux.lean`](DoublyRegMengerAndCutFlux.lean) | 5,903 | `§5.30B` *(NEW — Wave 14 `V73`–`V74` Slots 2 & 3)* | `LeanCH.DATG.StrongConnThresholdAndFourRegAllQ`, `LeanCH.DATG.CondensationCommutationAndDelay` | `rc=0`, 0 warnings | `117.5s` | `23.04 MB` |
+| 49 | [`DoublyRegMengerAndCutFlux.lean`](DoublyRegMengerAndCutFlux.lean) | 5,903 | `§5.30B` *(NEW — Wave 14 `V73`–`V74` Slots 2 & 3)* | `LeanCH.DATG.StrongConnThresholdAndFourRegAllQ`, `LeanCH.DATG.CondensationCommutationAndDelay`, `LeanCH.DATG.PerronMetricSnellAndShannonSub` | `rc=0`, 0 warnings | `117.5s` | `23.04 MB` |
 | 50 | [`TwinCompletedBHGAndRegularHubs.lean`](TwinCompletedBHGAndRegularHubs.lean) | 3,203 | `§5.30C` *(NEW — Wave 14 `V75` Slot 4)* | `LeanCH.DATG.StrongConnThresholdAndFourRegAllQ` | `rc=0`, 0 warnings | `60.4s` | `14.23 MB` |
-| 51 | [`BipEscDualityAndOddCyclePE.lean`](BipEscDualityAndOddCyclePE.lean) | 6,580 | `§5.30D` *(Wave 14 `V76`–`V77` Slots 5 & 6)* | `LeanCH.DATG.PerronMetricSnellAndShannonSub`, `LeanCH.DATG.ParabolicAndPKER`, `LeanCH.DATG.SkewPencilAndDeletion`, `LeanCH.DATG.OAIAndMinimalCE` | `rc=0`, 0 warnings | `76.2s` | `40.24 MB` |
+| 51 | [`BipEscDualityAndOddCyclePE.lean`](BipEscDualityAndOddCyclePE.lean) | 6,580 | `§5.30D` *(Wave 14 `V76`–`V77` Slots 5 & 6)* | `LeanCH.DATG.PerronMetricSnellAndShannonSub`, `LeanCH.DATG.CondensationCommutationAndDelay` | `rc=0`, 0 warnings | `76.2s` | `40.24 MB` |
 | 52 | [`Slot7C1AndCyclicQuadPE.lean`](Slot7C1AndCyclicQuadPE.lean) | 6,464 | `§5.31A` *(NEW — Wave 15 `V81`–`V82` Slots 4 & 5)* | `LeanCH.DATG.ThreeRegAllKPBAndIntervalPE`, `LeanCH.DATG.PerronMetricSnellAndShannonSub` | `rc=0`, 0 warnings | `511s` | `71.69 MB` |
 | 53 | [`DoublyRegCutBernsteinAndRMS.lean`](DoublyRegCutBernsteinAndRMS.lean) | 8,096 | `§5.31B` *(NEW — Wave 15 `V78`–`V79` Slots 1 & 2)* | `LeanCH.DATG.BirkhoffLeakageAndReverseExpansion`, `LeanCH.DATG.DoublyRegMengerAndCutFlux`, `LeanCH.DATG.FourFreeFASAndTwentyEightTwentyFifths` | `rc=0`, 0 warnings | `227s` | `54.06 MB` |
 | 54 | [`AnalyticAllQShatterAndOddTwin3.lean`](AnalyticAllQShatterAndOddTwin3.lean) | 5,315 | `§5.31C` *(NEW — Wave 15 `V83` Slot 6)* | `LeanCH.DATG.DoublyRegMengerAndCutFlux`, `LeanCH.DATG.TwinCompletedBHGAndRegularHubs` | `rc=0`, 0 warnings | `385s` | `19.04 MB` |
 | 55 | [`MasterDNNAndPureLinearCH3.lean`](MasterDNNAndPureLinearCH3.lean) | 5,819 | `§5.31D` *(NEW — Wave 15 `V80` + Wave 16 S1–S3)* | `LeanCH.DATG.TwinCompletedBHGAndRegularHubs` | `rc=0`, 0 warnings | `158s` | `34.93 MB` |
-| — | [`Capstone.lean`](Capstone.lean) | 1,122 | `§6A` (2 master unconditional showcase thms, 100% proved) + `§6B` (16 curated unrefuted `done` gates across 3 Frontiers) | All 55 modules above | `rc=1` (16 exact `done` errors, 0 warnings) | `175.7s` | — |
+| 56 | [`OperadAndTightTwinEquiv.lean`](OperadAndTightTwinEquiv.lean) | 1,680 | Substitution and tight twins | `LeanCH.DATG.Core` | `rc=0`, 0 warnings | — | `3,528,944 B` |
+| 57 | [`PositiveIntertwinersAndMovableDiag.lean`](PositiveIntertwinersAndMovableDiag.lean) | 1,187 | Root transport and movable diagonals | `LeanCH.DATG.Core`, `LeanCH.DATG.OperadAndTightTwinEquiv` | `rc=0`, 0 warnings | — | `1,982,240 B` |
+| 58 | [`DirectedHomologyReturnAndForcedPassage.lean`](DirectedHomologyReturnAndForcedPassage.lean) | 1,597 | Cochains, forced passage, returns and entropy | `LeanCH.DATG.Core` | `rc=0`, 0 warnings | — | `3,074,168 B` |
+| 59 | [`CircularNerveAndDoubleCoverMatroid.lean`](CircularNerveAndDoubleCoverMatroid.lean) | 1,040 | Circular nerves, double covers and periods | `LeanCH.DATG.Core`, `LeanCH.DATG.ParabolicAndPKER` | `rc=0`, 0 warnings | — | `2,090,344 B` |
+| 60 | [`Capstone.lean`](Capstone.lean) | 1,314 | §6A proved, §6B open | All 59 modules above | `rc=1`, 17 expected `done` errors, 0 warnings | — | — |
 
-> Verification standards: zero `sorry`, zero `admit`, zero `native_decide`, zero custom `axiom`, zero `maxHeartbeats` overrides, and **zero cross-module public name collisions** across all 56 files (**209,024** library LoC + **1,122** `Capstone.lean` LoC = **210,146** total LoC). All 29 theorems/lemmas in `HalfRadius.lean`, all **80 public theorems/lemmas** across the 4 Wave 10 modules (`AutoReversalL02`: 24, `MEQC2AndLinialShoshani`: 17, `SkewPencilAndDeletion`: 16, `MultiRootBounds`: 23), all **91 public theorems/lemmas** across the 3 `§5.17` pure-`CH`-closure modules (`ClosureReductions`: 33 [incl. 2 axiom-free], `AllQComplementaryGames`: 41, `AllQPowerBall`: 17 [incl. 1 in `[propext, Quot.sound]`]), all **50 public theorems/lemmas** across the 2 `§5.18` modules (`SylvesterKonigHall`: 27, `ParabolicAndPKER`: 23), all **47 public theorems/lemmas** across the 2 `§5.19` Cycle 2 modules (`BHallAndDetuning`: 27, `InRegularPKERAndIsotonePE`: 20), all **53 public theorems/lemmas** across the 2 `§5.20` Cycle 3 modules (`SixRegularCH4AndBHall`: 25, `IrregularPKERAndStrongPE`: 28 [incl. 2 in `[propext, Quot.sound]`]), all **29 public theorems/lemmas** across the 2 `§5.21` Astra 6.3 Ultra closure modules (`VertexTransitiveBHallAndCommutant`: 16, `ThreeRegAllKPBAndIntervalPE`: 13), all **29 public theorems/lemmas** in the `§5.22` general-graph module (`GeneralReductionsAndTransfer`: 29 [incl. 3 in `[propext, Quot.sound]`]), all **63 public theorems/lemmas** across the 3 `§5.23` `DATG v12` modules (`TournamentFlagAndHodge`: 18, `AllQComplementaryPencil`: 30, `GirthPartitionCohomology`: 15 [incl. 6 in `[propext, Quot.sound]`]), all **52 public theorems/lemmas** across the 3 `§5.24` `DATG v12` Track A & Ext #3 modules (`WalkCovarianceAndWitnessBridge`: 24, `AnalyticResolventDATG`: 16, `SimplicialHodgeAndCirculants`: 12), all **59 public theorems/lemmas** across the 2 `§5.25` `V47` sovereign full-CH modules (`RecursiveHostAndTransfer`: 43 [incl. 2 axiom-free & 1 in `[propext, Quot.sound]`], `MinimalDetSignAndWordBound`: 16), all **44 public theorems/lemmas** across the 3 `§5.26` `V48`/`V49` sovereign full-CH modules (`WeightedEulerianNineEighths`: 16, `HalfCircleBreachAndWinding`: 21, `CompressedHostDepthAndCriterion`: 7), all **87 public theorems/lemmas** across the 4 `§5.27` Wave 11 (`V50`–`V57`) modules (`FourFreeFASAndTwentyEightTwentyFifths`: 18, `SinkhornMetricScalingAndRHP`: 29, `NerveCollapseSpinAndJetCocycle`: 21 [incl. 2 in `[propext, Quot.sound]`], `FourRegPBAndSharpWindowDAG`: 19), all **78 public theorems/lemmas** across the 4 `§5.28` Wave 12 (`V58`–`V65`) modules (`SinkhornPFAndAllGroupCayley`: 20, `MengerCycleFlowerAndRegularPB`: 25, `HostTowerShatterAndAllQRJet`: 17, `DoublyRegStripAndPairwiseC3`: 16), all **61 public theorems/lemmas** across the 4 `§5.29` Wave 13 (`V66`–`V71`) modules (`NonAbelianCayleyHodgeTutte`: 13, `CondensationCommutationAndDelay`: 11, `StrongConnThresholdAndFourRegAllQ`: 19, `PerronMetricSnellAndShannonSub`: 18), all **66 public theorems/lemmas** across the 4 `§5.30` Wave 14 (`V72`–`V77`) modules (`BirkhoffLeakageAndReverseExpansion`: 13, `DoublyRegMengerAndCutFlux`: 20, `TwinCompletedBHGAndRegularHubs`: 11, `BipEscDualityAndOddCyclePE`: 22), all **74 public theorems/lemmas** across the 4 `§5.31` Wave 15–16 (`V78`–`V83` + W16 S1–S3) modules (`Slot7C1AndCyclicQuadPE`: 28, `DoublyRegCutBernsteinAndRMS`: 19, `AnalyticAllQShatterAndOddTwin3`: 11, `MasterDNNAndPureLinearCH3`: 16), and both `§6A` Master Unconditional Showcase theorems in `Capstone.lean` (`DATG_MasterUnconditional_AllQ`, `DATG_MasterUnconditional_CH3_and_CH4`) are verified via `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`. *(Benign `Try this: ring_nf` info messages appear in `Core`, `HodgeAndFredholm`, `GapComplex`, `AnalyticResolventDATG`, `MinimalDetSignAndWordBound`, and `BipEscDualityAndOddCyclePE` with zero warnings.)*
+> The library checks exclude proof placeholders, custom axioms, native decision procedures and heartbeat overrides. The independent `#print axioms` check of all 149 public theorems and lemmas in Modules 56–59 found four axiom-free proofs. All other dependencies lie in `[propext, Classical.choice, Quot.sound]`. The §6A check uses the exact prefix of the interface before §6B and examines all five proved theorems.
 
 ## Import DAG
 
@@ -97,7 +101,18 @@ flowchart TD
   HR --> AQP
   SPD --> AQP
   ARL --> AQP
-  MRB --> Cap["Capstone.lean (§6A Master Showcase + §6B 16 Curated Unrefuted Live Gates)"]
+  MRB --> Cap["Capstone.lean (§6A Master Showcase + §6B 17 open gates)"]
+  Core --> Cap
+  HF --> Cap
+  OAI --> Cap
+  GC --> Cap
+  AQT --> Cap
+  AQO --> Cap
+  CPB --> Cap
+  HR --> Cap
+  ARL --> Cap
+  MEQ --> Cap
+  SPD --> Cap
   CR --> Cap
   CR --> SKH["SylvesterKonigHall.lean (§5.18)"]
   CR --> PAP["ParabolicAndPKER.lean (§5.18)"]
@@ -186,11 +201,10 @@ flowchart TD
   NCH --> BLR["BirkhoffLeakageAndReverseExpansion.lean (§5.30A NEW)"]
   SCT --> DMC["DoublyRegMengerAndCutFlux.lean (§5.30B NEW)"]
   CCD --> DMC
+  PMS --> DMC
   SCT --> TBR["TwinCompletedBHGAndRegularHubs.lean (§5.30C NEW)"]
   PMS --> BEO["BipEscDualityAndOddCyclePE.lean (§5.30D NEW)"]
-  PAP --> BEO
-  SPD --> BEO
-  OAI --> BEO
+  CCD --> BEO
   BLR --> Cap
   DMC --> Cap
   TBR --> Cap
@@ -207,6 +221,16 @@ flowchart TD
   DRB --> Cap
   AQS --> Cap
   MDN --> Cap
+  Core --> OTT["OperadAndTightTwinEquiv.lean"]
+  Core --> PIM["PositiveIntertwinersAndMovableDiag.lean"]
+  OTT --> PIM
+  Core --> DHR["DirectedHomologyReturnAndForcedPassage.lean"]
+  Core --> CNM["CircularNerveAndDoubleCoverMatroid.lean"]
+  PAP --> CNM
+  OTT --> Cap
+  PIM --> Cap
+  DHR --> Cap
+  CNM --> Cap
 ```
 
 ## Public Theorem & Definition Highlights by Module
@@ -643,13 +667,39 @@ Shift-symmetric Abelian Cayley closure (`iterSumset`, `sumsetUnion`, `shiftSym_a
 | `isNewTwin4`, `unifTwin4_inTwinCancel_and_irregHub_arcDensity`, `qfree4_n2Maj_and_ttk_gap1_allR`, `qfree4_3Ball_2Path_overlapRigidity_and_fracBallExact`, `unifTwin4_caroWei_allOverlap_H2Indep` | **`V80` + W16-S1 (All-`d` Non-Eulerian `CH(4)` Irregular-Hub Closures):** Universal In-Twin Cancellation Identity (`K_d ⊆ Aᵀ A`), Irregular-Hub Arc-Density Law (`θ_v ≤ (7d-3)/(12d)` ALL `d ≥ 5`, arbitrary irregular `C_v` & cyclic `Z_v`), 7-line `(N2-MAJ)` ALL-`d`, ALL-`r` closure of `TT ⊔ K`, Exact Zero-Loss `(FRAC-HUB-EXACT)`, & 5-line Caro–Wei All-Overlap Multi-Hub Closure for `H_2`-Independent `V_-` |
 | `HasMasterQ4on3Cert`, `MasterQ4on3Holds`, `masterQ4on3_implies_literalCH3`, `masterQ4on3_universal_floors_dropCost_and_four_allN_closures`, `symQF3_irregHub_allTheta_and_fracHub_closures` | **W16-S3 (Positive Pure-Linear `MASTER-Q-4on3` Subclasses & `SYM-QF3-HUB-ID`):** sound conditional bridge `masterQ4on3_implies_literalCH3`, universal `10/9` `QFree(4)` & `8/9` `QFree(3)` floors, 4 explicit all-`n` closures (Eulerian `TT`-free varying-degree `QFree(3)`, non-Eulerian `O(v*) ∩ (O(i) ∪ Q_4(i)) = ∅`, extremal `C_{3d+1}^{1..d}`, & exact lexicographic substitution lift), PLUS Gap-I-free all-`d`, all-`r_v`, all-`θ_v ∈ [0, 1]` irregular 4-cycle hub closure (`Thm 3.2A`) & `(FRAC-HUB-ID-QF3)` *(Note: universal `MasterQ4on3Holds` was formally disproved at `1,106`v `1763/1770 < 1` via a non-PSD dual and is NOT installed as a live `Capstone.lean` gate!)* |
 
-### 56. `Capstone.lean` (Reworked Curated Top-Level Interface: `§6A` Showcase + `§6B` 16 Unrefuted Live Gates)
+### 56. `OperadAndTightTwinEquiv.lean` (1,680 lines, 49 public theorems and lemmas)
+
+- `lexSubstDigraph_qfree_iff` detects short cycles in the base or a nonempty fiber. `lexSubstDigraph_weightedBinaryCH` and `lexSubstDigraph_hasCHDualCert` compose the primal and dual bounds.
+- `literalAllQCH_iff_weightedBinaryCH` uses tight interval amplification. `weightedBinaryCH_iff_hasCHDualCert` is the fixed-graph cone duality. At order `qd+1`, `literalAllQCH_iff_tightTwinFree` forbids simultaneous equality of both open neighborhoods, while `literalAllQCH_tight_no_out_domination` excludes even out-row inclusion.
+- `exists_irregular_minimalBinaryFailure`, `minimalBinaryFailure_strong`, `minimalBinaryFailure_prime`, `minimalBinaryFailure_antichains`, `minimalBinaryFailure_reverse` and `minimalBinaryFailure_equalizer` apply to the same minimum-order witness after minimizing the arc count.
+
+### 57. `PositiveIntertwinersAndMovableDiag.lean` (1,187 lines, 33 public theorems and lemmas)
+
+- `positiveRootIntertwiners_weightedCH` turns doubly stochastic transport from one root into the sharp order bound, a dual law and the weighted inequality.
+- `fractionalPacking_weightedBinaryCH` and `movableDiag_weightedBinaryCH` construct stationary certificates. `MovableDiagCert.monotone` permits a smaller diagonal allowance. `binaryEqualizer_mass` identifies the masses of the two equalizers.
+- `oneProtectedMaximum_implies_literalAllQCH` is a proved conditional implication. The universal fixed allowance in its premise is false, as described below.
+
+### 58. `DirectedHomologyReturnAndForcedPassage.lean` (1,597 lines, 43 public theorems and lemmas)
+
+- `shortcutCochain_weightedBinCH`, `superadditive_weightedBinCH`, `acyclicPrecedence_weightedBinCH` and `uniqueLocalGeodesics_weightedBinCH` give criteria via disjoint windows. `forcedGeodesicPassage_implies_weightedCH` uses the basins of a shortest cycle.
+- `PassageCycle.rotate` and `PassageCycle.card_bound` supply the rooted first-return argument in §6A. `evenReturn_stationary` and `evenReturn_columnCaps` bound weighted even returns. `noncyclicVoltageCover_implies_weightedCH` treats a simple base and a finite noncyclic deck group. `channelEntropy_implies_weightedCH` proves sufficiency of the free-input entropy gap.
+
+### 59. `CircularNerveAndDoubleCoverMatroid.lean` (1,040 lines, 24 public theorems and lemmas)
+
+- `circularNerve_deficit`, `circularNerve_implies_weightedCH` and `RealNerveArcs.weightedCH` treat common-successor nerves.
+- `rootedTrace_tau_two` bounds the cost of an integral double cover by `2q` from below. `twoMaximalTraces_halfPacking` and `twoMaximalTraces_implies_weightedCH` use the trace incidence restriction at every root.
+- `positiveSmallTurn_implies_weightedCH`, `killedLaplacian_period_bound`, `rootPotential_implies_weightedCH` and `periodRepair_implies_weightedCH` cover positive turns, potentials and period repair.
+
+### 60. `Capstone.lean` (§6A proved results and §6B with 17 open gates)
+
+The three auxiliary theorems in §6A are `rootedFirstReturnPacking_weightedCH`, `literalAllQCH_iff_tightOpenOutTwinFree` and `simultaneousMinimalBinaryFailure`. The first counts the interior capacities of a fractional family of shortest returns at each root. The second separates the out-twin formulation from the library's two-sided predicate. The third includes the common equalizer mass strictly below one.
 
 - **`§6A. Master Unconditional DATG & Caccetta–Häggkvist Achievements` (100% PROVED, 0 `done`, 0 `sorry`, `#print axioms` verified strictly in `[propext, Classical.choice, Quot.sound]`):**
   - `DATG_MasterUnconditional_AllQ`: bundles all finite vertex-transitive `QFree(k)` integral packing / `PB(k)` / all-`q` `CH(q)` / all-`β` Gibbs–Perron + Prime/Primitive VT Escaping-Hall at Rényi-`∞`, all finite Cayley groups & `δ⁺ ≥ 2` + `k = 1` doubly-regular Jensen explicit-`Q_Ω` + Linear-Ramp `MASTER-Q` `C_L^{1..k}[H_0, ..., H_{L-1}]` + **Symbolic All-`q` Rank-1 `MASTER-DNN` `F_q` Closure & Pure-Linear High-Girth `HIGH-GIRTH-MQ` (`∀ q ≥ 2`) & Lexicographic Substitution Invariance**, sharp `(d - 2)`-SC threshold / SC `δ^± ≥ 3` packing / `3`-reg `PB(k)` + Cyclic-Block `¬SSG(q)` Closure, **UNCONDITIONAL ALL-`n`, ALL-`q` DOUBLY `4`-REGULAR `CH(q)` (`∀ q ≥ 2`!)** + `4`-reg `QFree(2..5)`, and All-`r` Exact Condensation Commutation + Complete Analytic All-`q`, All-`m` Odd-Level Self-Dual Orbit Vanishing + **Complete Zero-Gap Analytic All-`q` Depth-`2q` Single-Orbit Shatter `β(G_{2q}(q) \ O_{2q}^*) = 2/(2q+1)` (`∀ q ≥ 2`)** + `δ⁺ ≥ 3` `QFree(6)` (`19 ≤ n`).
+  - Clauses 7–10 of `DATG_MasterUnconditional_AllQ` add the substitution and game equivalences, the joint minimal-failure theorem, root transport, fractional packing, movable diagonals, cochains, geodesics, first returns, noncyclic covers, entropy, circular nerves, double covers, positive turns and period repair.
   - `DATG_MasterUnconditional_CH3_and_CH4`: bundles unrestricted non-Eulerian `CH(4)` for ALL `δ⁺ ≤ 5` + All-`d ≥ 5` Regular-Hub & **Irregular-Hub (`θ_v ≤ (7d-3)/(12d)`, `TT ⊔ K`, Caro–Wei `H_2`-Indep `V_-`)** Non-Eulerian `CH(4)` + **Odd-`q` `UNIF-4-on-QF3` `Q_4`/Variance & All-`θ_v ∈ [0,1]` Irregular 4-Cycle Hub `CH(3)`** + TT-free `CH(3)`/`CH(4)`, ALL finite Cayley & regular `n ≤ 9` tournaments + `L^1`-Deviation / `tr(S^4)` Spectral Regular Closure + Dual All-`k` Exact Closure of `T_{3k+2}^{noD}` + **All 1-Triangle Flips `T_{2r+1}^{(a,b,c)}` & Linear-`k` Disjoint Flips & `β = 1` `Tilted-Birkhoff-Cob` Closures of `T_{2r+1}^{(2,r-1,r)}` / `T_{2r+1}^{(3,r-1,r-1)}`**, Golden-Square / Acyclic-`O_D` `3.0` / Acyclic-`I_D` `√5 + log φ` / Motzkin–Straus Cyclic-`I_D` `5/2 + 1/(2k)` + Heterogeneous Substitution + Weighted `C_5` Full `PE` + **15-Line Unconditional `Slot7-C1` Full `PE` on ALL Weighted `TT`-Free, ALL Weighted Cycles `C_L`, & Dense-TT Cyclic `C_4[B_0..B_3]` Towers** + **Full `3.0000` Locally `TT`-Free `I_D, O_D` `CH(3)`** + **`κ ≥ d - 2` Regular `QFree(3)` Atom Peeling** + **`H[TT_{s_a}]` Stationary Entropy `H(π) ≥ log(3δ^+ + 1)`**, **Continuous Exact-`ℚ` Bernstein Doubly-Regular Strong/Weak Cut Jumps (`0.6404d`/`0.6149d`/`0.5694d`; `0.8165d`/`0.7977d`)** + **3-Line `ℓ_2`/RMS TT-Defect Concavity** + `5`-reg `HallPred` + `6`-reg `CH(4)`, Doubly `d`-Regular `CH(4)` world record (`< 0.271535(n - 1)` sharp & `< 0.271548(n - 1)` clean) & Weighted-Eulerian `CH(4)` `< 28/25`, and `CH(3)` Master Frontier (`a ≥ (9 - √33)/8`) & minimal equalizer gap `δ < 0.0023880349`.
-- **`§6B. Curated Non-Redundant Live CH Closure Gates` (EXACTLY 16 unrefuted `done` lines, 0 warnings, grouped into 3 orthogonal Frontiers):**
-  - **Frontier I — Unrestricted All-`q` `LiteralAllQCH q` & All-Degree Regular `CH(q)` [8 Gates]:**
+- **`§6B. Curated Non-Redundant Live CH Closure Gates` (EXACTLY 17 unrefuted `done` lines, 0 warnings, grouped into 3 orthogonal Frontiers):**
+  - **Frontier I — Unrestricted All-`q` `LiteralAllQCH q` & All-Degree Regular `CH(q)` [9 Gates]:**
     1. `LiteralAllQCH_via_CompressedRestrictedWordBound` *(compressed `O(q(1 + log* N))` recursive host tower word bound; note all-depth mod-`(2q+1)` cohomology is parked via `W68`)*
     2. `LiteralAllQCH_via_MasterDNN` *(NEW — all-`q` blowup-invariant `PSD ∩ NN` conic gate `MasterDNNHolds q ⇒ UnifTwinQHolds q ∧ LiteralAllQCH q`, immune to non-PSD linear refutations and closed on all `F_q`, high-girth digraphs, lex substitutions, & port-bridge gluings!)*
     3. `LiteralAllQCH_via_UnifTwinQ` *(2-line ALL-`q` bridge from twin-completed `Ω_q^{twin}(D)` `UNIF-TWIN-q` + 3-line even-`q` CS bridge `ConjBHGTwinEvenHolds`)*
@@ -658,6 +708,7 @@ Shift-symmetric Abelian Cayley closure (`iterSumset`, `sumsetUnion`, `shiftSym_a
     6. `LiteralAllQCH_via_StrictSubsetGrowthK` *(pure expansion `¬StrictSubsetGrowthK k`, universally `δ^± ≥ 2` and closed on all cyclic-block blowups)*
     7. `LiteralAllQCH_via_FredholmBinomial` *(binary Fredholm–Binomial series + Turn 65 5-cutoff)*
     8. `RegularAllQCH_via_MaxTauStar` *(doubly `d`-regular `∃ v, d ≤ τ*(ℋ_k^-(v))` ⇒ FULL ALL-`d`, ALL-`q` doubly-regular `CH(q)`, analytically closed on all 6-block rings `G_{6d-6}^{(d)}` & `G^{(k,p)}` via Far-Set Menger!)*
+    - **17.** `LiteralAllQCH_via_TightTwinFree` uses `literalAllQCH_iff_tightTwinFree` at `q ≥ 2`. The remaining goal excludes equal open out-rows in a strong, q-free, d-out-regular graph of order qd+1.
   - **Frontier II — Unrestricted `LiteralCH3` & `LiteralAllQCH 4` [5 Gates]:**
     9. `LiteralCH3_via_BipEsc2` *(root-excavated `(BIP-ESC-2) ⇒ PB(2) ⇒ LiteralCH3`, canonical Hall–isotonic duality, heterogeneous substitution additivity, and `κ ≥ d - 2` / prime-order / primitive VT Rényi-`∞` closures)*
     10. `LiteralCH3_and_CH4_via_ParabolicEnvelope` *(Parabolic Energy-Cut Envelope `PE`, now closed on ALL weighted `TT`-free, ALL weighted cycles `C_L`, and dense-TT cyclic `C_4[B_0..B_3]` / `P_3[B_0..B_2]` towers!)*
@@ -668,21 +719,21 @@ Shift-symmetric Abelian Cayley closure (`iterSumset`, `sumsetUnion`, `shiftSym_a
     14. `WeightedEulerianCH4_via_TournamentTriangleMarking` *(pure balance-free, girth-free Tournament Directed-Triangle Marking)*
     15. `WeightedEulerianCH4_via_IntegralLayering` *(STRENGTHENED SURVIVING FRONTIER III COBOUNDARY/LAYERING GATE: 2-line TU Integral Layering equivalence & `O(n²)` Cyclic Coboundary / `Tilted-Birkhoff-Cob`, surviving the exact `T_{11,17,23}^{noD}[S_a]` killers unconditionally at `0.9437, 0.9243, 0.8890 < 1` for all `K ≥ 1` & arbitrary inner `S_a`, and closed on ALL `T_{2m+1}^{rot}[TT_k]`, `T_{3k+2}^{noD}`, `T_{2r+1}^{(2,r-1,r)}`, & `T_{2r+1}^{(3,r-1,r-1)}`!)*
     16. `WeightedEulerianCH4_via_CombinatorialBHall` *(pure combinatorial Eulerian `B-HALL`)*
-- **Retired former `done` gates & Disproved Candidates (10 retired gates + 1 excluded candidate, 100% of proved library theorems preserved intact!):**
+- **Retired former `done` gates & Disproved Candidates (10 retired gates + 2 excluded candidates, 100% of proved library theorems preserved intact!):**
+  - *Excluded fixed diagonal allowance.* For every `q ≥ 2` and `h ≥ 3`, removing one marked join arc in a nested cycle substitution gives a strong prime graph with proper walk-closed sets and unique equalizer maxima in both orientations. At each maximum `ε* < 4q²(q+1)^(-2h-1) < 1/n`. This disproves `OneProtectedMaximumHolds q` while preserving the conditional theorem in Module 57. The construction and estimate are mathematical results in Part V.
   - *Retired former Gate 14 (`§5.31`):* `WeightedEulerianCH4_via_HalfIntegralHodgeTutte` — ALL FOUR TIERS (`PairwiseC3Pigeonhole`, Unbounded `HT`, Continuous `HT`, and 3-Level `HalfIntegralHodgeTutte`) formally disproved in zero-float exact `Fraction` arithmetic on unweighted `T_{11}^{noD}[TT_{2M}]` (`N = 9,900` excess `+24.8380`; `N = 11,000` excess `+331.8800`), while ALL proved positive theorems (Cayley tournaments, regular `n ≤ 9`, 1-flips, `T_{3k+2}^{noD}`, `L^1`/`tr(S^4)`) remain 100% intact in `DoublyRegStripAndPairwiseC3.lean`, `NonAbelianCayleyHodgeTutte.lean`, `BirkhoffLeakageAndReverseExpansion.lean`, and `DoublyRegCutBernsteinAndRMS.lean`.
   - *Excluded disproved candidate (`§5.31`):* `MasterQ4on3Holds` (universal pure-linear `Conj MASTER-Q-4on3` on `QFree(3)`) — formally disproved in exact integer arithmetic on an infinite strongly connected `QFree(3)` family `H_g` (`g ≥ 4`) with `c*_{4|3}(H_g; Ω_4^{twin}) ≤ (452g - 45)/(459g - 66) < 1`, yielding `1763/1770 ≈ 0.996045 < 1` at `1,106` vertices via a violently non-PSD dual (`X_{vv} = 0 < X_{iv}`), proving that PSD/clique coupling in `(MASTER-DNN)` is strictly load-bearing! All sound conditional bridges and positive subclass theorems remain 100% intact in `MasterDNNAndPureLinearCH3.lean`.
   - *Previously retired (9):* `LiteralAllQCH_via_PiSinkhornMajorization` (`SinkhornMetricScalingAndRHP.lean`), `LiteralAllQCH_via_GibbsPerronSinkhorn` (`SinkhornPFAndAllGroupCayley.lean`), `LiteralCH3_via_PrimeQFree3PB2` (`PerronMetricSnellAndShannonSub.lean`), `LiteralCH3_via_SharpCubicWall` (`HodgeAndFredholm.lean`), `LiteralAllQCH_via_PositiveWordBound` (`MinimalDetSignAndWordBound.lean`), `LiteralCH3_and_CH4_via_SignedBisectionCut` (`ClosureReductions.lean`), `WeightedEulerianCH4_via_UnweightedEQC2` (`HalfRadius.lean`), `WeightedEulerianCH4_via_SylvesterJacobian` (`ClosureReductions.lean`), and `WeightedEulerianCH4_and_CH3_QFree4_via_Ehalf` (`MEQC2AndLinialShoshani.lean`).
 
 ## Local External-`.olean` Verification Recipe (Zero `.olean` in OneDrive)
 
-On Windows Git Bash (strictly **one** `lean` process at a time, `;`-separated Windows `LEAN_PATH`):
+From the WSL repository root, use the shared single-process lock. With the 59 external objects present, only the last command is needed. The optional loop refreshes the external objects in import order. Its second argument selects the external output path.
 
 ```bash
-export PATH="$HOME/.elan/bin:$PATH"
-mkdir -p /c/Users/briel/ch-datg-oleans/LeanCH/DATG
-for MOD in Core HodgeAndFredholm OAIAndMinimalCE GapComplex AllQTower AllQOAIAndL02 CayleyPBAndL03 HalfRadius AutoReversalL02 MEQC2AndLinialShoshani SkewPencilAndDeletion MultiRootBounds ClosureReductions AllQComplementaryGames AllQPowerBall SylvesterKonigHall ParabolicAndPKER BHallAndDetuning InRegularPKERAndIsotonePE SixRegularCH4AndBHall IrregularPKERAndStrongPE VertexTransitiveBHallAndCommutant ThreeRegAllKPBAndIntervalPE GeneralReductionsAndTransfer TournamentFlagAndHodge AllQComplementaryPencil GirthPartitionCohomology WalkCovarianceAndWitnessBridge AnalyticResolventDATG SimplicialHodgeAndCirculants RecursiveHostAndTransfer MinimalDetSignAndWordBound WeightedEulerianNineEighths HalfCircleBreachAndWinding CompressedHostDepthAndCriterion FourFreeFASAndTwentyEightTwentyFifths SinkhornMetricScalingAndRHP NerveCollapseSpinAndJetCocycle FourRegPBAndSharpWindowDAG SinkhornPFAndAllGroupCayley MengerCycleFlowerAndRegularPB HostTowerShatterAndAllQRJet DoublyRegStripAndPairwiseC3 NonAbelianCayleyHodgeTutte CondensationCommutationAndDelay StrongConnThresholdAndFourRegAllQ PerronMetricSnellAndShannonSub BirkhoffLeakageAndReverseExpansion DoublyRegMengerAndCutFlux TwinCompletedBHGAndRegularHubs BipEscDualityAndOddCyclePE Slot7C1AndCyclicQuadPE DoublyRegCutBernsteinAndRMS AnalyticAllQShatterAndOddTwin3 MasterDNNAndPureLinearCH3; do
-  lake env bash -c "export LEAN_PATH=\"C:/Users/briel/ch-datg-oleans;\${LEAN_PATH}\"; lean -R . -o \"C:/Users/briel/ch-datg-oleans/LeanCH/DATG/${MOD}.olean\" \"LeanCH/DATG/${MOD}.lean\""
+check=research/dag_ch/_win_lean_check.sh
+for MOD in Core HodgeAndFredholm OAIAndMinimalCE GapComplex AllQTower AllQOAIAndL02 CayleyPBAndL03 HalfRadius AutoReversalL02 MEQC2AndLinialShoshani SkewPencilAndDeletion MultiRootBounds ClosureReductions AllQComplementaryGames AllQPowerBall SylvesterKonigHall ParabolicAndPKER BHallAndDetuning InRegularPKERAndIsotonePE SixRegularCH4AndBHall IrregularPKERAndStrongPE VertexTransitiveBHallAndCommutant ThreeRegAllKPBAndIntervalPE GeneralReductionsAndTransfer TournamentFlagAndHodge AllQComplementaryPencil GirthPartitionCohomology WalkCovarianceAndWitnessBridge AnalyticResolventDATG SimplicialHodgeAndCirculants RecursiveHostAndTransfer MinimalDetSignAndWordBound WeightedEulerianNineEighths HalfCircleBreachAndWinding CompressedHostDepthAndCriterion FourFreeFASAndTwentyEightTwentyFifths SinkhornMetricScalingAndRHP NerveCollapseSpinAndJetCocycle FourRegPBAndSharpWindowDAG SinkhornPFAndAllGroupCayley MengerCycleFlowerAndRegularPB HostTowerShatterAndAllQRJet DoublyRegStripAndPairwiseC3 NonAbelianCayleyHodgeTutte CondensationCommutationAndDelay StrongConnThresholdAndFourRegAllQ PerronMetricSnellAndShannonSub BirkhoffLeakageAndReverseExpansion DoublyRegMengerAndCutFlux TwinCompletedBHGAndRegularHubs BipEscDualityAndOddCyclePE Slot7C1AndCyclicQuadPE DoublyRegCutBernsteinAndRMS AnalyticAllQShatterAndOddTwin3 MasterDNNAndPureLinearCH3 OperadAndTightTwinEquiv PositiveIntertwinersAndMovableDiag DirectedHomologyReturnAndForcedPassage CircularNerveAndDoubleCoverMatroid; do
+  bash "$check" "LeanCH/DATG/${MOD}.lean" "$MOD" || exit 1
 done
-# Verify §6A + §6B open gates (0 warnings, fails strictly at the 16 `done` lines):
-lake env bash -c 'export LEAN_PATH="C:/Users/briel/ch-datg-oleans;${LEAN_PATH}"; lean -R . "LeanCH/DATG/Capstone.lean"'
+# Expect exactly 17 “unsolved goals” errors, one at each §6B done, and no warnings.
+bash research/dag_ch/_win_lean_check.sh LeanCH/DATG/Capstone.lean
 ```

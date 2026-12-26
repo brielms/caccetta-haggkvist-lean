@@ -62,11 +62,14 @@ In each nonempty fiber $b$, differentiating $\log Z_b(u)$ twice at $u = 0$ yield
 \]
 proving \eqref{eq:missing-info}. For the geometric-stopping walk law, the generating matrix is $(1-t)\bigl(I - t(P_{ij}e^{u_{ij}})\bigr)^{-1}$ weighted on rows by $\pi_i$, whose series and first two derivatives converge absolutely near $u = 0$ since $\sum_{\ell \ge 0} \ell^2 t^\ell < \infty$. For any $f \in \R^p$, putting $\bar F_b = \langle f, \mu_b\rangle$ gives $\sum_{e(w)=b} m_w (F_w - h_b)^2 = \sum_{e(w)=b} m_w (F_w - \bar F_b)^2 + z_b(\bar F_b - h_b)^2$, which is minimized at $h_b = \bar F_b$ with value $z_b f^\top \nabla^2 \log Z_b(0) f$. Moreover,
 \[
-  \sum_{v,w \in e^{-1}(b)} m_v m_w (F_v - F_w)^2
-  \;=\; 2 z_b \sum_{w \in e^{-1}(b)} m_w F_w^2 - 2\Bigl(\sum_{w \in e^{-1}(b)} m_w F_w\Bigr)^2
-  \;=\; 2 z_b \sum_{w \in e^{-1}(b)} m_w (F_w - \bar F_b)^2,
+  \begin{aligned}
+    \sum_{v,w\in e^{-1}(b)} m_v m_w (F_v-F_w)^2
+    &=2z_b\sum_{w\in e^{-1}(b)}m_w F_w^2
+       -2\Bigl(\sum_{w\in e^{-1}(b)}m_w F_w\Bigr)^2 \\
+    &=2z_b\sum_{w\in e^{-1}(b)}m_w(F_w-\bar F_b)^2 .
+  \end{aligned}
 \]
-yielding \eqref{eq:pair-sum} after dividing by $2z_b$. If $e'$ refines $e$, applying \eqref{eq:missing-info} to the $e'$-conditional means inside each $e$-fiber expresses $J'^\top \diag(z')^{-1} J' - J^\top \diag(z)^{-1} J$ as the weighted sum of their conditional covariances, hence positive semidefinite.
+Dividing by $2z_b$ gives \eqref{eq:pair-sum}. If $e'$ refines $e$, applying \eqref{eq:missing-info} to the $e'$-conditional means inside each $e$-fiber expresses $J'^\top \diag(z')^{-1} J' - J^\top \diag(z)^{-1} J$ as the weighted sum of their conditional covariances, hence positive semidefinite.
 
 \emph{Part~\textup{(2)}.}
 Every walk difference $c(w) - c(v)$ between parallel walks satisfies $\partial(c(w) - c(v)) = (e_j - e_i) - (e_j - e_i) = 0$, so $F_k \subseteq \ker\partial$. Suppose $o \in V$ attains $\mathrm{rad}^+$ and choose shortest paths $p_i^o$ from $o$ to each $i \in V$, of lengths at most $\mathrm{rad}^+$. If $f \in F_{1+\mathrm{rad}^+}^\perp$, then for every arc $(i,j) \in A$ the walks $p_i^o\,ij$ and $p_j^o$ are parallel of length at most $1 + \mathrm{rad}^+$, so $\langle f, c(p_i^o\,ij) - c(p_j^o)\rangle = 0$. Setting $h_i = \langle f, c(p_i^o)\rangle$ gives $f_{ij} = h_j - h_i$, i.e., $f \in \im \partial^\top$. Reversing the construction with shortest paths to an in-center attaining $\mathrm{rad}^-$ proves $F_{1+\min(\mathrm{rad}^+,\mathrm{rad}^-)} = \ker\partial$. Since every walk in the support of $P$ carries strictly positive mass at $t \in (0,1)$, \eqref{eq:pair-sum} implies $\mathcal{C}_t(f) = 0$ if and only if $f$ annihilates every parallel walk difference, so $\ker \mathcal{C}_t = (\ker\partial)^\perp = \im\partial^\top$. By irreducibility, $\ker\partial^\top = \mathrm{span}(\one)$ has dimension $1$, so $\rk\partial^\top = n - 1$.
@@ -154,7 +157,7 @@ Let $P$ be a finite irreducible row-stochastic kernel with stationary law $\pi >
   \item \emph{(Two-sided alternating-cycle bound and sharp $1/16$ constant.)} Let $A_c \subseteq A$ be the arcs lying on undirected cycles of the bipartite tail-head graph, and suppose $A_c \ne \varnothing$. Let $\lambda_{\mathrm{alt}} = \min \|SBS\|_{\HS(\pi)}^2 / \|r\|_{\pi P}^2$ over all nonzero admissible alternating rewards ($B = P \circ r$, $B\one = 0$, $\pi^\top B = 0$).
   \begin{itemize}
     \item \emph{Four-corner routing:} For $z = (u,v) \in V^2$, set $m_z = \pi_u \pi_v$ and define $(J_{ij} Y) = \pi_i \pi_j \sum_{a,b} P_{ia} P^*_{jb}(Y_{ij} - Y_{aj} - Y_{ib} + Y_{ab})$. For each $e \in A_c$, take $K_e = J_e$ or any bipartite-cut substitution $K_e = -\sum_{h \in A_c \setminus \{e\}} (\sigma_h/\sigma_e) J_h$ (where $\sigma_h \in \{+1,-1,0\}$ records exit, entry, or no crossing of a cut separating the ends of $e$). For positive prices $d_z > 0$, define $L_A = \max_z (m_z d_z)^{-1} \sum_{e \in A_c} (|K_{ez}|/D_e) \sum_v |K_{ev}| d_v$.
-    \item \emph{Global walk routing:} For any assignment of each ordered pair $(i,j)$ to a distribution of directed walks $w$ of finite second length moment, let $\rho = \max_{e \in A} D_e^{-1} \sum_{i,j} \pi_i \pi_j \E[|w| c_w(e)]$.
+    \item \emph{Global walk routing.} For each pair $(i,j)$ choose a law on walks $w$ from $i$ to $j$ with finite second moment of length. Put $\rho = \max_{e \in A} D_e^{-1} \sum_{i,j} \pi_i \pi_j \E[|w| c_w(e)]$.
   \end{itemize}
   Then
   \begin{equation}\label{eq:alt-sandwich}
@@ -214,7 +217,13 @@ For the universal $1/16$ bound, both $P$ and $P^*$ are contractions on $L^2(\pi)
 \[
   \|B\|_{\HS(\pi)} \;=\; \|(I - P)SBS(I - P)\|_{\HS(\pi)} \;\le\; 4\|SBS\|_{\HS(\pi)}.
 \]
-Squaring and noting $\|B\|_{\HS(\pi)}^2 = \sum_{(i,j)\in A_c} \pi_i P_{ij}^2 r_{ij}^2 / \pi_j = \sum_{(i,j)\in A_c} D_{ij} r_{ij}^2 (P_{ij}/\pi_j) \ge \bigl(\min_{A_c} P_{ij}/\pi_j\bigr)\|r\|_{\pi P}^2$ yields $\lambda_{\mathrm{alt}} \ge \frac{1}{16}\min_{A_c} P_{ij}/\pi_j$.
+Squaring and using
+\[
+  \|B\|_{\HS(\pi)}^2
+  =\sum_{(i,j)\in A_c}D_{ij}r_{ij}^2\frac{P_{ij}}{\pi_j}
+  \ge \left(\min_{(i,j)\in A_c}\frac{P_{ij}}{\pi_j}\right)\|r\|_{\pi P}^2
+\]
+gives $\lambda_{\mathrm{alt}} \ge \frac{1}{16}\min_{A_c} P_{ij}/\pi_j$.
 
 For the upper bound, take any $g \in L^2(\pi)$ with $\pi^\top g = 0$. Telescoping $g_i - g_j$ along the routed walks and applying Cauchy--Schwarz yields
 \begin{align*}

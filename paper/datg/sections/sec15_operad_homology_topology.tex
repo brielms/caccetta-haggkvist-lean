@@ -1,0 +1,1357 @@
+\section[Substitution, homology and directed paths]{The $q$-free substitution operad, directed homology, persistence and fundamental categories}
+\label{sec:operad-homology}
+
+Fix $q\ge2$. Write $g=q+1$ for the first permitted return length,
+$O(x)$ and $I(x)$ for the open out- and in-neighbourhoods, and
+$\delta(x,y)$ for directed distance, possibly infinite. We use $B_j(x)$
+for the closed forward ball. The symbol $I(n,d)$ denotes the digraph on
+$\Z/n$ with steps $1,\ldots,d$. Throughout this section a graph is finite
+and nonempty. The condition $\QFree(q)$ excludes every positive closed
+walk of length at most $q$, since a shortest closed subwalk is a cycle.
+
+There are two useful ways to shorten a path. One can contract a run in a
+fibre, remembering its endpoints, or erase a vertex, recording the cost in
+directed distance. The former operation yields a composition law for the
+weighted inequality. The latter gives a filtration whose first positive
+closed terms retain the position of the root. We shall see why the root,
+the order of the vertices and even the signs of the arc coordinates matter.
+
+\subsection{An operad and its game}
+For a nonempty finite set $S$, let $\mathcal O_q[S]$ consist of the
+$q$-free digraphs on $S$, with relabelling by bijections. Put
+$\mathcal O_q[\varnothing]=\varnothing$. In $G[H_i]$ retain the arcs of
+each $H_i$ and join its whole vertex set to that of $H_j$ when $i\to j$
+in $G$. Write $\Delta_S$ for the probability simplex, $A$ for tail-row
+adjacency, $M=I+qA$ and $J=\one\one^\top$. Define
+\[
+ \Phi_D(s)=\max_{w\in\Delta_V}\min_i
+       ((\diag(s)+qA)w)_i,\qquad
+ v_q(D)=\Phi_D(\one)=\min_{p\in\Delta_V}\max_j(M^\top p)_j .
+\]
+The last equality is finite minimax.
+
+\begin{proposition}\label{prop:operad-game}
+Substitution makes $\mathcal O_q$ a unital symmetric set operad. For
+nonempty fibres, directed girth and nonnegative diagonal scores obey
+\[
+ \begin{aligned}
+ \operatorname{girth}G[H_i]&=\min\{\operatorname{girth}G,
+                                  \min_i\operatorname{girth}H_i\},\\
+ \Phi_{G[H_i]}(s)&=\Phi_G\big((\Phi_{H_i}(s|_{V_i}))_i\big).
+ \end{aligned}
+\]
+Consequently $v_q\le1$ is preserved by substitution and by deletion of arcs.
+\end{proposition}
+\begin{proof}
+A closed walk meeting several fibres projects, after cyclic compression of
+constant runs, to a positive closed walk. Base cycles lift through arbitrary
+representatives. The relation of two leaves of a substitution tree is read
+at their first separation, independently of the parentheses and compatibly
+with every relabelling. A singleton is the unit. Fix the block masses
+$a_i$. Every score in $V_i$ has the same external contribution $q(A_Ga)_i$.
+The best internal minimum is $a_i\Phi_{H_i}$, also when $a_i=0$.
+The choices are independent. Maximizing over $a$ proves the formula,
+and the assertions about inequalities follow by monotonicity.
+\end{proof}
+
+\begin{theorem}[Five forms of the universal assertion]\label{thm:operad-five}
+At a fixed $q$ the following assertions are equivalent. The first three
+range over all $q$-free graphs. The last two range over strong $q$-free
+out-regular graphs of degree $d$ and order $qd+1$.
+\begin{enumerate}
+\item $|V|\ge q\delta^++1$.
+\item For every $w\ge0$, $\min_i(Mw)_i\le w(V)$.
+\item Some $p\in\Delta_V$ satisfies $M^\top p\le\one$.
+\item Distinct vertices never have equal open out-neighbourhoods,
+equivalently the sets $O(i)$ are incomparable at this fixed degree.
+\item No distinct $u,v$ satisfy both $O(u)=O(v)$ and $I(u)=I(v)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Minimax equates (2) and (3), and counting measure gives (1).
+A strict failure of (2) persists under a small perturbation to positive
+rational weights. Clear denominators to obtain $Ma\ge(a(V)+1)\one$.
+Substitute $I(qNa_i+1,Na_i)$ at $i$. The positive steps exclude a short
+internal return. The order is $qNa(V)+|V|$ and the degree floor is at
+least $N(a(V)+1)$. Taking $qN>|V|$ contradicts (1).
+
+If $O(u)\subseteq O(v)$ for distinct vertices, adding $v\to u$ when
+absent is safe. A short return path from $u$ to $v$ would already close
+after changing its initial tail to $v$. On a tight regular input the arc
+was absent, so the new row sums are at least $|V|$ with one strict.
+By (3) a minimizing $p$ satisfies $M^\top p=\one$ for the enlarged
+graph. Each numerator in the adjugate formula, like $\det M$, is
+$1\bmod q$, so $p$ has full support. Pairing with the row sums gives a
+contradiction. Thus (4) follows and implies (5).
+
+Conversely prune a failure of (1) to constant outdegree $d$ and take a
+terminal strong component of order $m\le qd$. Fix $u\to v$ there, put
+$a=qd-m$, $t=a+3$, $s=ta+1\le(t-1)^2$, and replace each vertex by $t$
+independent copies. For $s$ distinct pairs of nonzero indices $i,j$ replace
+$u_i\to v_j$ by $u_i\to e_{ij}$ with a new vertex pointing to all copies
+of $O(v)$. Projection sends $e_{ij}$ to $v$, so freeness survives. The
+order is $qtd+1$, the degree $td$. The copies indexed by zero form a
+strong core from which all old copies, hence all new vertices, are
+reachable. Each vertex can return to that core. An old block other than
+$u,v$ supplies two-sided twins, contradicting (5).
+\end{proof}
+
+\subsection{One simultaneous obstruction}
+Call a set walk-closed if every walk of length at most $q$ with both ends
+in it stays there. A module is a set seen uniformly in each direction by
+every outside vertex. A graph with no proper nonsingleton module is prime.
+
+\begin{theorem}\label{thm:operad-minimal}
+If the assertions of Theorem~\ref{thm:operad-five} fail, choose a failure
+of (2) of minimum order, then of minimum arc count. It is strong and
+prime. Every pair of distinct vertices generates the whole graph by
+adjoining the interiors of short walks. Both open neighbourhood families
+are antichains and neither degree sequence is constant. With $N=M-J$,
+\[
+ H=N^{-1}\ge0,\qquad H_{ij}>0\ (i\ne j),\qquad
+ x=\frac{H\one}{1+\lambda},\quad y=\frac{H^\top\one}{1+\lambda},
+ \quad \lambda=\one^\top H\one .
+\]
+Thus $Mx=M^\top y=\one$, $x,y>0$ and
+$W=\one^\top x=\one^\top y=\lambda/(1+\lambda)=1/v_q<1$.
+Even before minimizing the arc count,
+\[
+ \operatorname{diam}D=q,\qquad \operatorname{girth}D=g,\qquad
+ |V|\ge g+\lceil 2g/3\rceil .
+\]
+\end{theorem}
+\begin{proof}
+A strict witness restricts to its support or to a terminal component.
+Minimality forces full support and strength. If $Nz\ge0$ and $z$ has a
+negative coordinate, move along $z$ from a strict witness until the first
+zero coordinate. This contradicts full support. Applying this to both
+signs of a null vector gives invertibility and then $H\ge0$. The identity
+$\operatorname{adj}N\equiv(1-n)I+J\bmod q$ gives the strict signs.
+Multiplication verifies the equalizers, which also make the reverse graph
+a minimum-order failure.
+
+Contracting a walk-closed set, retaining all external incidences, preserves
+freeness since a short quotient cycle would lift to an excursion. The
+quotient and the interior would both satisfy (2) for a proper nonsingleton
+set. Completing their joins contradicts Proposition~\ref{prop:operad-game}.
+Every module is walk-closed by changing the initial tail of an excursion
+to its final vertex. Any safe enlargement is still a minimum-order
+failure. The comparison insertion in Theorem~\ref{thm:operad-five} would
+force unequal scores at its positive equalizer. This proves both
+antichains by reversal. For $x\ne y$ with $x\not\to y$, adding all missing
+arcs from $y$ to $O(x)$ would force such a comparison. A simple cycle uses
+at most one added arc, so some $z\in O(x)\setminus O(y)$ has
+$\delta(z,y)\le q-1$. This gives diameter at most $q$. The return
+distance across each arc is at least $q$, proving the equalities.
+
+At minimum arc count $qH_{ji}\ge1$ on every arc $i\to j$. Otherwise
+deletion yields the nonnegative inverse
+$H+qHe_i e_j^\top H/(1-qH_{ji})$, and hence a strict witness.
+Taking the trace of $NH=I$ gives
+\[
+ \lambda=|E|-n+\tr H+\sum_{i\to j}(qH_{ji}-1)>|E|-n .
+\]
+Indeed a zero diagonal of $H$ requires $n\equiv2\bmod q$ and an arc
+equality requires $n\equiv1\bmod q$. A constant outdegree $d$ would give
+$n\le qd$ and $\lambda=n/(1+qd-n)\le n$. Girth excludes $d=1$ and
+$d\ge2$ contradicts the strict inequality. Transpose to treat indegrees.
+
+For the order bound, $q=2$ is excluded by counting oriented edges and
+Theorem~\ref{thm:operad-five}. The two antichains imply that an arc is
+the sole exit of its tail precisely when it is the sole entrance of its
+head. Call such arcs private. Any $g$ disjoint outgoing rows give a dual
+by averaging. Fix a shortest cycle $C$ indexed modulo $g$, and suppose
+$X=V\setminus C$ has size $k<2g/3$. It is acyclic and nonempty. The
+cycle is chordless. If $S$ is the set of indices sending into $X$, then
+exactly $S+1$ receive from $X$ by privacy.
+
+Record a transition $i\to j$ for each path from $i$ through $s\ge1$
+vertices of $X$ to $j+1$, keeping only positive clockwise advances
+$[j-i]_g$. Closing along $C$ bounds the advance by $s$. Every index of
+$S$ has a transition in each direction. Indeed extend an excursion to a
+sink of $X$, which has at least two exits by privacy, and argue dually
+through a source. On a simple cycle of transitions the advances sum to
+at least $g$, so two realizing paths meet. Exchanging suffixes splits
+the cyclic list into two shorter lists. A singleton may have zero advance,
+but all longer lists retain positive advances. The shortest cycle therefore
+has length two. The paths for a reciprocal pair share at least $g-k$
+vertices. Two different pairs would have intersecting shared sets since
+$2(g-k)>k$. At least three indices could then reach one another's
+successors through a common vertex. Among three indices a cyclic gap is
+at most $g/3$, making the opposite advance greater than $k$.
+
+A shortest cycle of length at least three must now be a triangle by the
+same splitting argument. If two intersecting paths have advances $b,c$,
+the third, of advance $a$, is disjoint from both, lest another reciprocal
+pair arise. Exchanging the first two gives $g-a\le k$. Hence
+$k\ge a+\max(b,c)\ge(g+a)/2\ge g-k/2>k$. The unique reciprocal pair
+therefore exhausts $S$, since every vertex lies between cyclic strong
+components. A source of $X$ receives from both indices by privacy and
+cannot send to $C$, as one positive advance of at least $g-k\ge2$ would
+then use one vertex. Its row and that of a sink are disjoint from each
+other and the $g-2$ private cycle rows, a contradiction.
+\end{proof}
+
+\subsection{Regular paths, signs and positive cochains}
+On words of $p+1$ vertices use alternating deletion, setting consecutive
+repetitions to zero. Let $A_p$ be spanned by arc walks. The regular path
+complex of Grigor'yan, Lin, Muranov and Yau (GLMY)~\cite{GLMY} is
+$\Omega_p=A_p\cap\partial^{-1}A_{p-1}$, with $\Omega_0=A_0$.
+Over the reals use the metric induced by orthonormal words. The directed
+Hodge operator is
+$L_p=\partial_{p+1}\partial_{p+1}^*+\partial_p^*\partial_p$.
+Its kernel represents homology by orthogonal projection.
+
+\begin{proposition}[K\"unneth decomposition for substitution]
+Grade by vertex count, writing $\widehat\Omega_r=\Omega_{r-1}$.
+In fibre $i$ of size $h_i$ split the singleton space into the mean
+$u_i=h_i^{-1}\sum_{v\in V_i}[v]$ and the augmentation kernel.
+Let $R_i$ be the resulting reduced complex, with that kernel in degree
+one. For a base word between fixed anchors $i,j$, count only the free
+letters and delete only those letters, starting with positive sign.
+Impose the same forbidden-face equations as for $\Omega$ to obtain
+$K_{ij}$, allowing the empty word precisely when $i\to j$. Removing the
+left or right anchor gives $P_j$ or $S_i$, both allowing the empty word.
+Give each free word squared norm $\prod_a h_{v_a}^{-1}$. Then
+\[
+\begin{aligned}
+ \widehat\Omega(G[H_i])\simeq{}&\widehat\Omega(G;\|u\|)\\
+ &{}\oplus\bigoplus_{s\ge1,\ i_1,\ldots,i_s}
+ P_{i_1}\otimes R_{i_1}\otimes K_{i_1i_2}\otimes\cdots
+       \otimes R_{i_s}\otimes S_{i_s},
+\end{aligned}
+\]
+with no middle gap for one mark. This is an orthogonal chain splitting.
+The spectra over $\R$ are multiset unions of sums of factor eigenvalues,
+with multiplicities multiplied. Over any field the homology splits
+as the corresponding sum of tensor products of homologies. For this
+algebraic assertion choose any singleton chain of augmentation one
+in place of the mean, dispensing with orthogonality.
+\end{proposition}
+\begin{proof}
+Cut a word into maximal fibre runs and split each singleton as above.
+Mark the reduced runs, leaving means between marks. A forbidden internal
+edge can arise only by deletion within its run, as returning to the same
+fibre in two external steps would require opposite arcs. An illegal
+external transition comes only from erasing a singleton, which applies
+augmentation. The marks therefore survive, and the bad transition
+specifies just one gap. The independent kernel equations give the stated
+tensor products. Concatenation has the tensor signs in vertex grading
+and the indicated norm. Cross terms cancel in the Laplacian, so tensor
+eigenvectors give the spectral assertion.
+\end{proof}
+
+This identifies an exact loss of information. Over $G=I(qt+1,t)$,
+$t\ge1$, take fibres $C_h$, $h=\max(4,g)$, or reverse one arc of every
+fibre. Both fibre complexes vanish above degree one. Negating the
+reversed arc, with the identity on vertices, intertwines the differentials
+and preserves the mean. Thus the two strong graphs are Hodge isospectral
+in every degree. Their minimum outdegrees are $th+1$ and $th$, so for
+$q\ge3$ one is tight and the other has slack $q$.
+
+For a bypass $P$ of length $2,\ldots,q$ with shortcut $e$, form the
+column $\sum_{a\in P}[a]-[e]$. Let $B$ contain these columns and the
+differences of parallel two-step paths. A positive closed cochain is
+$\alpha>0$ with $B^\top\alpha=0$. Such a cochain exists precisely when
+zero lies outside the convex hull of directed simple cycle classes in
+$\ker\partial/\im B$ over $\R$. Indeed separation from the simplex of
+nonnegative arc vectors of mass one tests whether $\im B$ contains a
+nonzero nonnegative circulation. Subtracting simple cycles decomposes
+every such circulation.
+
+\begin{lemma}[Disjoint windows]\label{lem:operad-window}
+Suppose at every nonsink one can choose an arc $e$ which cannot begin
+a bypass of any other outgoing arc of that tail. Then $v_q\le1$.
+In particular a positive closed cochain suffices, even if shortcut
+equalities are relaxed to $\alpha_e\ge\sum_{a\in P}\alpha_a$ and
+diamond equalities dropped.
+\end{lemma}
+\begin{proof}
+A sink settles the inequality. Otherwise follow the choices from a
+maximum-weight root $r$. The first $q$ tails have disjoint outgoing
+rows, since a common head gives a forbidden bypass. All rows miss $r$
+by girth. Their total score is at most $q w_r+q(w(V)-w_r)$.
+Under the cochain hypothesis choose a maximum outgoing length.
+\end{proof}
+In the relaxed case existence is equivalent to acyclicity of the
+precedence digraph with comparisons $a\prec e$ for each $a\in P$.
+A topological rank $j$ gives lengths $(q+1)^j$.
+
+\begin{proposition}
+The least order of a strong prime $q$-free graph with no positive closed
+cochain is $q+3$, also for the relaxed test.
+\end{proposition}
+\begin{proof}
+To the rim $C_g$ add $g-3,g-2,g-1\to y$ and $y\to p\to0$.
+The gaps $1,1,g-2$ give bypasses to $y$ whose columns sum to the rim,
+precluding positive superadditivity. The shortest new circuit has length
+$g$. A module meets the rim in zero, one or all vertices by the outside
+predecessor test. The whole rim forces $p$ then $y$. With a single rim
+vertex its predecessor excludes $p$, and its successor distinguishes
+it from $y$. The rim distinguishes $y,p$.
+
+Below this order a strong cyclic example is a bare cycle or a $g$-cycle
+with one extra vertex $u$. In the latter case every advance from a
+predecessor of $u$ to a successor along the rim is one or two by girth.
+After rotation the contacts lie in $[0,2]$, all predecessors before all
+successors. Assign integer phases to the rim on a circle of length $g$,
+and place $u$ at $1$, perturbed slightly upward if $1$ is a predecessor,
+downward if it is a successor. Each arc has forward length in
+$(0,1+\epsilon]$, $q\epsilon<1$. Short path lengths are uniquely
+determined by their residues, giving all the cochain equalities.
+\end{proof}
+
+\subsection{The length filtration and the closed summand}
+Filter normalized words of finite successive distance by total distance
+$\ell$, using alternating deletion, with consecutive repetitions zero.
+In homological degree $k$ the filtration ends by $k(n-1)$. In the spectral sequence of Asao and its bigraded formulation by Hepworth and Roff~\cite{Asao,HepworthRoff}, $E^0_{k,\ell}$ has length-preserving deletion,
+$E^1_{k,\ell}=MH_{k,\ell}$ is magnitude homology and
+$d^s$ has bidegree $(-1,-s)$. On the diagonal $E^1_{k,k}=\Omega_k$ because
+a forbidden regular face of an arc walk has just one jump of length two.
+Here $d^1$ is the regular path differential. Prepending a fixed vertex
+contracts the augmented reachability complex of a strong graph.
+
+\begin{theorem}[Interval pages]\label{thm:operad-asao}
+Over $\Q$ put $n-1=ad+r$, $0\le r<d<n$, $b=d-r$, $y=xt$ and $h=a+1$.
+The generating series in homological degree and length is
+\[
+ P_{I(n,d)}(x,t)=\sum_{k,\ell}\dim MH_{k,\ell}\,x^kt^\ell
+ =\frac{n(1+y)}{1-(d-1)y-x^2t^h(b-r y)} .
+\]
+For $2\le s\le a$ the page series is $(1+y)/(1-x^2t^h)$.
+For $a\ge2$ all arrows after $d^1$ vanish except the isomorphisms
+\[
+ d^a:E^a_{2m,mh}\longrightarrow E^a_{2m-1,(m-1)h+1},\quad m\ge1 .
+\]
+The series of $E^{a+1}=E^\infty$ is $1$, also for $a=1$.
+\end{theorem}
+\begin{proof}
+Here are the resolution and first-order comparison underlying the
+calculation. Write $K=\Q$ and filter $K[S]$ by exponents at most $Ld$
+at level $L$. A step of advance $jd-e$ represents $z^ju^e$,
+$0\le e<d$. Passing to the cyclic quotient $S^n=1$ gives graded algebras
+\[
+ B=K\oplus\bigoplus_{j\ge1}z^jK[u]/(u^d),\qquad
+ A_*=B/(z^h,z^hu,\ldots,z^hu^{b-1}).
+\]
+At one start the magnitude chains are the reduced bar complex of $A_*$,
+since precisely the geodesic merges multiply nontrivially. Write
+$J_B=B_{>0}$. The kernel on the $d$ generators $zu^i$ of $J_B$ is
+$d-1$ copies of $J_B$ shifted by one. Indeed coefficients have zero
+constant term and the zeroth is minus the sum of the others times $u^i$.
+The same calculation on the $b$ relations gives $b-1$ copies shifted by
+$h$. Hence the series of $\operatorname{Tor}^B(K,K)$ and of
+$U=\operatorname{Tor}^B_{>0}(A_*,K)$ are
+\[
+ F=\frac{1+y}{1-(d-1)y},\qquad P_U=xt^h(1+(b-1)F).
+\]
+Let $W_i$ be the common kernel of adjacent multiplications on $B_1^{\otimes i}$.
+The linear resolution is $B\otimes W$ with the first letter consumed
+into the coefficient. Indeed inclusion into the free bar resolution is
+an isomorphism on homology after augmentation by linearity, hence before
+augmentation by filtering in coefficient degree. The signed shuffle
+product preserves $W$ by pairwise cancellation of mixed merges.
+
+For $a\ge2$ put $C=A_*\otimes W$. Representatives $\nu(v)$ of $U$ in
+$C$ have coefficient degree $a$, so their pairwise products vanish.
+On $C\otimes T(sU)$, with $s$ raising homological degree by one,
+supplement the differential by
+$c\otimes sv\,w\mapsto(-1)^{|c|}c\nu(v)\otimes w$. Its square vanishes.
+Filtering by word count leaves the pairs $1\otimes sv\,w\mapsto v\otimes w$
+and the empty unit. This minimal resolution gives $P/n=F/(1-xP_U)$.
+For $a=1$ the only normal products of two deficit letters are $(0,j)$,
+$b\le j<d$. Reducing other pairs to these or zero decreases lexicographic
+order. No two normal pairs overlap. In the bar filtration by concatenated
+normal words, toggling the first optional cut contracts every summand
+with such a pair. Words avoiding them contribute on the diagonal with
+series $1/(1-dy+r y^2)$.
+
+For the higher pages the prism between the identity and unit translation
+raises length by at most one. Its top part gives a $d^1$ homotopy on
+$E^1$, so averaging translations suffices from page two. Orbit averages
+are the two-sided bar of $\mathcal A=K[S]/(S^n-1)$ augmented at $1$.
+Use the adapted coordinate $T=S-1$. The filtered linear resolution
+$K[T]\otimes W$ has internal merges lowering length by one, since
+larger exponents cancel by definition of $W$. Base change to $K$ gives
+a differential $\alpha$ on $W$ with homology $K$ in $(0,0),(1,1)$
+by the two-term resolution of $K$. Base change to $\mathcal A$ gives
+$d^1=\beta$ on $U$ with homology $K$ in $(1,h)$, by the two-term
+resolution with relation $(1+T)^n-1$. Indeed $U$ has constant excess
+$\ell-k=a$ and the augmentation splits off the unit, so no later
+differential can alter this calculation.
+
+To check that these computations tensor, mark a length drop of one by
+$\epsilon$, with $\epsilon^2=0$. Lift each $\nu(v)$ to satisfy
+$d\nu_1(v)=\epsilon\nu_1(\beta v)$ by subtracting $\epsilon$ times a
+filling of the graded boundary error. Pair products still vanish by
+degree except possibly for $a=2,r>0$. There the product is $\epsilon$
+times a cycle of excess three. It bounds since $U$ has excess two.
+Consume the first two letters by a filling with opposite boundary sign
+to cancel this term. Products of this correction with a representative
+vanish since $2+2>3$. The lifted resolution is exact by reduction
+modulo $\epsilon$ and the identical shifted resolution on its
+$\epsilon$-multiple. All prefix terms have positive coefficient length,
+hence vanish after augmentation. The connecting differential is therefore
+that of $(W,\alpha)\otimes T(sU,-s\beta)$. This gives the page-two
+series. Bidegrees leave only the displayed arrows, forced to be
+isomorphisms by convergence. For $a=1$ the first page is diagonal.
+\end{proof}
+
+Let $g_o$ be the shortest positive return length at $o$. Write
+$\mathcal R_o(L)$ for the complex on nonempty words avoiding $o$, of
+degree one less than their number of letters, whose length after adjoining
+$o$ at both ends is at most $L$. Use ambient distances and ordinary
+unaugmented deletion. For $k\ge2$ and $0<\ell<2g_o$,
+\begin{equation}\label{eq:operad-return}
+ MH_{k,\ell}(D;o,o)\ \cong\
+ H_{k-2}(\mathcal R_o(\ell),\mathcal R_o(\ell-1)).
+\end{equation}
+Adjoining the endpoints and multiplying by $(-1)^{k-2}$ identifies
+the differentials. At $2g_o$ the first interior visit to $o$ becomes
+possible. In general one must split at all visits and allow geodesic
+deletions merging adjacent pieces. At $g_o<\infty$ one obtains the order
+complex on $\delta(o,v)+\delta(v,o)=g_o$, $v\ne o$, ordered by
+$\delta(v,w)=\delta(o,w)-\delta(o,v)>0$ for $v<w$. In particular the first
+nonzero positive length of $MH_{2,*}(o,o)$ is $g_o$.
+
+For $u\ge1$, put $D'=ug+1$ and $N=(qu+1)g$. The graphs
+$I(qu+1,u)[C_g]$ and $I(N,D')$ have identical unlabelled page dimensions
+and differential ranks. Indeed with constant fibre $F$ of diameter
+strictly below the base return length and vertex-transitive base $G$, cutting
+a magnitude word into runs gives
+\[
+ P_{G[F]}=\frac{|G|\,a_G P_F}{1-(a_G-1)(P_F-1)},\qquad
+ a_G=P_G/|G|.
+\]
+To see the geometric series, separate the positive internal runs from
+the runs of a single vertex. Each further positive run requires a
+nonempty base segment. A geodesic deletion across two external steps
+cannot join equal indices under the strict diameter hypothesis.
+The tensor differential within the runs and intervening segments
+gives the displayed factors. Substitution of Theorem~\ref{thm:operad-asao}
+gives the claimed first page. Projection followed by unit rotation
+and a section is adjacent to the identity, so the prism gives all later
+pages. The distance spheres also agree, giving page zero. But at each
+root the first return has separate internal and external components
+in the substitution and a single component in the interval. The ranks
+at $(2,g)$ with endpoints fixed are respectively two and one.
+
+\begin{example}[Two graphs with the same unlabelled pages]
+Take $q=3$ and $u=1$. The interval $I(16,5)$ and the substitution
+$C_4[C_4]$ both have five successors at every vertex. At root zero in
+the interval, write each interior vertex of a shortest return as
+$5(i-1)+a$ with $1\le i\le3$ and $1\le a\le5$. The rank is $i$.
+A step to rank $i+1$ is possible precisely when the new label is
+at most $a$. In the substitution a return of length four either stays
+in one fibre or advances at every step. Thus the internal triangle
+is disjoint from the join of three four-point sets.
+Figure~\ref{fig:rooted-returns} displays the two orders.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.94cm,y=.95cm,
+  link/.style={line width=.36pt,draw=datgslate!68},
+  dot/.style={circle,fill=datgnavy,inner sep=1.65pt},
+  every node/.style={font=\footnotesize}]
+  \foreach \i in {0,1,2}{
+    \node[text=datgslate,anchor=east] at (-.43,\i) {rank \the\numexpr\i+1\relax};
+    \foreach \a in {1,...,5}{
+      \coordinate (A\i\a) at ({.93*(\a-1)},\i);
+      \coordinate (B\i\a) at ({5.88+.84*(\a-1)},\i);
+    }
+  }
+  \foreach \i/\j in {0/1,1/2}{
+    \foreach \a in {1,...,5}{
+      \foreach \b in {1,...,\a}{\draw[link] (A\i\a)--(A\j\b);}
+      \ifnum\a<5
+        \foreach \b in {1,...,4}{\draw[link] (B\i\a)--(B\j\b);}
+      \fi
+    }
+    \draw[datgaccent,line width=.75pt] (B\i5)--(B\j5);
+  }
+  \foreach \i in {0,1,2}{
+    \foreach \a in {1,...,5}{
+      \node[dot] at (A\i\a) {};
+      \node[dot] at (B\i\a) {};
+    }
+    \node[dot,fill=datgaccent] at (B\i5) {};
+  }
+  \node at (1.86,2.52) {$I(16,5)$};
+  \node at (7.56,2.52) {$C_4[C_4]$};
+  \node at (1.86,-.51) {$\dim MH_{2,4}(o,o)=1$};
+  \node at (7.56,-.51) {$\dim MH_{2,4}(o,o)=2$};
+\end{tikzpicture}
+\caption{Cover relations of the first-return orders, read upwards.
+The red chain at right consists of the three other vertices in the
+root fibre. Its component contributes the extra rooted class.}
+\label{fig:rooted-returns}
+\end{figure}
+
+\paragraph{Cyclic returns.}
+In degree $p$ take words of perimeter at most $L$. Impose the signed rotation relation
+\[
+[v_p,v_0,\ldots,v_{p-1}]=(-1)^p[v_0,\ldots,v_p].
+\]
+Include a singleton
+$v$ from $g_v$ and kill words with repeated cyclic neighbours.
+Alternating deletion descends since the two deletions of an adjacent
+equal pair cancel. At girth the complex is simplicial, with facets the
+shortest cycles and links the rooted return orders. In the stable range
+$L\ge(p+2)\max_S\operatorname{diam}S$, over cyclic strong components $S$,
+the rational homology is
+\[
+ \bigoplus_S
+ \begin{cases}
+ \Q &p=0,\\
+ \ker(\Q^S\xrightarrow{\sum}\Q)& p\ge3\text{ odd},\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\]
+Indeed for unrestricted words Loday's cyclic bicomplex alternates
+$1-t$ and $1+t+\cdots+t^p$ horizontally for signed rotation $t$.
+Vertically it alternates full deletion and negative deletion omitting
+the last face. Averaging contracts the positive horizontal degrees.
+Prepending a letter contracts the augmented full and the unaugmented
+truncated columns, leaving one rational class in each even total degree.
+Filter the repeated-neighbour subcomplex by cyclic runs. A run of size
+$m$ maps to the preceding size with coefficient one for odd $m\ge3$
+and zero otherwise. With at least two runs the tensors with a nonsingleton
+run contract before taking the exact finite coinvariants. Only constants
+of odd length at least three remain, one per vertex. Their maps in even
+degree are summation, proving the formula by exactness.
+
+\subsection{Discrete Morse theory and the first differential}
+In Forman's discrete Morse theory a matching on the face poset reverses
+the matched arrows in the downward Hasse diagram. If the result is
+acyclic, the unmatched faces generate the Morse complex. For a based
+chain complex the same cancellation works integrally when each matched
+incidence is a unit. We construct three such matchings.
+
+Put $T_d=I(qd+1,d)$. A directed flag is a list with every earlier vertex
+pointing to every later one. On $\mathrm{dFl}(T_d)$ each nonsingleton
+flag has unique extreme vertices $a,a+s$ of forward span $s\le d$.
+When $s\ge2$ toggle $a+1$. A gradient cycle would preserve span, hence
+both endpoints, and cannot undo this toggle. The remaining polygon
+admits a spanning-path matching leaving one vertex and one edge.
+
+For $\Omega_*(I(n,d))$, $n>2d$, the dual forbidden-face relations on
+step words reduce integrally by
+\[
+ x_dx_j\longmapsto-\sum_{a=j}^{d-1}x_a x_{d+j-a},\qquad 1\le j\le d .
+\]
+Lexicographic order decreases. The sole overlap $x_dx_dx_j$ reduces to
+zero from either side, since right-first reduction followed by the first
+pair gives $\sum_{a=j}^{d-1}x_a\sum_{b=d+j-a}^d x_bx_{2d+j-a-b}$,
+a sum of relations. Thus only the final letter may equal $d$. The dual
+normal basis $C_w$ gives dimensions $n$ in degree zero and
+$nd(d-1)^{p-1}$ in positive degree $p$. Match $C_{ws}$ to
+$C_{w(s-1)1}$ for $s\ge2$. At fixed total advance the only merge
+producing a normal lower word ending above one is the matched merge.
+An early $d$ cannot participate in a legal merge or disappear in another
+merge. Endpoint deletions lower advance. Breaking the unit rim at one
+edge again leaves one vertex and one edge.
+
+At the first return of $T_d$ the positions at ranks $j=1,\ldots,q$ are
+$o+jd-s_j$ with $0=s_0\le s_1\le\cdots\le s_q<d$. In lexicographic
+facet order the new faces are precisely those containing all strict
+jump ranks. Toggle the first remaining rank, omitting the empty-face
+pair on the first facet. The introducing facet cannot increase along
+a gradient path. The critical polynomial is $1+\binom{d-1}{q}t^{q-1}$.
+All three matchings are perfect over $\Z$, since in the only possible
+adjacent critical dimensions the single degree-zero generator survives.
+
+\begin{proposition}[Closed part of the first differential]
+Over any field define $U=\bigoplus_o MH_{g,g}(T_d;o,o)$, $n=qd+1$.
+The restriction of $d^1$ to a single summand is injective, whereas
+\[
+ \dim U=n\binom{d-1}{q},\qquad
+ \dim\ker(d^1|_U)=
+ \begin{cases}0& d\le g,\\[2pt]
+ \dfrac ng\binom{d-2}{g-1}&d>g .
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+Encode a return by $t^{-o}z_1^{a_1}\cdots z_g^{a_g}$ in the polynomial
+ring over $K[t]/(t^n-1)$, where $a_i$ are step deficits summing to $d-1$.
+An interior deletion identifies $z_i,z_{i+1}$, forcing divisibility by
+$P=\prod_{i<g}(z_i-z_{i+1})$. The two endpoint deletions are disjoint
+and recover the word at a fixed root. Across roots their cancellation
+requires $F=(-1)^{g+1}t^d SF$, where
+$SF=F(z_2,\ldots,z_g,t^{-1}z_1)$. Therefore $F=P(z_g-t^{-1}z_1)H$.
+The factors remain non-zero-divisors when needed by monicity, including
+after the last identification. Cancelling gives
+$H=(-1)^{g+1}t^{d-1}SH$ in degree $d-1-g$. A monomial of rotational
+period $l$ in the $z$-variables changes its $t$-exponent by $ln/g$
+in $l$ steps. Every orbit thus has size $g$ and admits one signed
+orbit sum. Counting gives the formula without division in the field.
+\end{proof}
+
+\subsection{Persistence over arbitrary fields}
+The row and column Dowker nerves~\cite{DowkerFunctor} $D_r^\pm$ are generated by rows and
+columns of $[\delta\le r]$. The unordered Rips complexes use respectively
+the minimum, maximum and sum of the two distances of a pair. The
+injective flag complex $F_r$ keeps each distinct-letter ordering with
+every forward distance at most $r$. In $T_d$ the distance is
+$\lceil[y-x]_n/d\rceil$, where the residue is least nonnegative, so
+opposite distances of distinct points sum to $g$. Sum-Rips thus has one
+infinite degree-zero bar from zero and $n-1$ bars $[0,g)$.
+
+For the homotopy types of circular nerves and of the Rips complexes of
+a circle see \cite{CircularArcs,CircleRips}. We give a finite formula for the remaining barcodes over any
+field $K$. It also specifies the maps in characteristics dividing $n$.
+At scale $r\le q$ put $s=rd$, $t=n-s$. List $p$-letter cells modulo
+translation. For unordered cells use clockwise cyclic gaps totalling $n$,
+choosing the least rotation and starting at zero. For either nerve one
+gap must be at least $t$, for max-Rips all must be at least $t$, and
+for min-Rips every proper consecutive gap sum $a$ must satisfy
+$\min(a,n-a)\le s$. For ordered cells take distinct words starting at
+zero satisfying the forward test. If the least gap period is $j$,
+put $h_w$ equal to the sum of its first $j$ gaps and
+$\epsilon_w=(-1)^{j(p-j)}$. For ordered cells take $(h_w,\epsilon_w)=(n,1)$.
+
+The orbit of $w$ is $K[z]/(z^{h_w}-\epsilon_w)$ with $z$ translating by
+one. Let $P_p$ be the deletion matrix over $K[z]$, using alternating
+signs and multiplying by $z^v$ and the orientation sign when the face
+is a translate by $v$ of its representative. Take $P_1=0$ with no rows.
+For a subset $U$ of its rows set
+$\mathcal M_U=[\,\diag_{w\in U}(z^{h_w}-\epsilon_w)\mid P_p|_U\,]$
+and put
+\[
+ L_p(r;U)=\sum_{w\in U}h_w-
+ \deg\gcd\{\text{minors of order }|U|\text{ of }\mathcal M_U\}.
+\]
+Take the empty value zero. This is the dimension of the projected
+boundary image, by diagonal reduction over $K[z]$. Omit $U$ for all
+rows and write $>a$ for rows born after $a$. With $f_p(a)=\sum_w h_w$
+at radius $a$, the rank in degree $p-1$ from $a$ to $b$ equals
+\[
+ R(a,b)=f_p(a)-L_p(a)-L_{p+1}(b)+L_{p+1}(b;>a).
+\]
+Indeed boundaries among the old cycles have zero projection on new cells.
+Set $R(-1,b)=0$. Subtract $R(i-1,b)$ from $R(i,b)$ to obtain the
+number born at $i$ surviving at $b$. Its drop from $j-1$ to $j$
+counts $[i,j)$ and its value at $q$ counts $[i,\infty)$.
+
+For example on $C_7$ the max-Rips map from radius four to five has
+one-dimensional source and target in degree one. The source is the
+polygon of step three. In the target the triangles with gaps $2,2,3$
+express each step three as the negative of two successive steps two.
+Every such triangle eliminates a distinct edge of step three, leaving
+the step-two polygon. The multiplier is $-2$, giving a split into two
+lifetimes in characteristic two. For injective flags the terminal
+positive homology consists of
+$!n=\sum_{j=0}^n(-1)^j\binom nj(n-j)!$ copies of $[q,\infty)$ in degree
+$n-1$. Indeed at the complete relation, successively insert missing $j$
+just after $j-1$, with an initial sentinel zero. The earliest insertion
+on a purported gradient cycle cannot be undone. Only permutations
+avoiding every prescribed succession survive, counted by inclusion and
+exclusion. No full word occurs earlier. Duplicating a vertex of $C_g$
+into two independent copies gives a correspondence of distortion $g$,
+yet changes the terminal top degree. Thus no finite correspondence
+stability bound holds for these injective flags. In the rooted filtration
+on $T_d$ prefixing $1$ at root zero contracts the augmented chains at
+cost at most one, since $\delta(1,v)\le\delta(0,v)$ for $v\ne0$.
+There is one essential $H_0[g,\infty)$ and all finite bars have length
+one, with multiplicities the reduced Betti numbers at birth.
+
+\paragraph{Simultaneous substitution of Dowker maps.}
+For a relation $E$ let $\mathcal B(E)$ have the rectangles
+$P\times C\subseteq E$ as basis in degree $|P|+|C|$, allowing empty
+sides, with augmented deletion in row-then-column order. For nonempty
+ground sets,
+$H_j\mathcal B(E)=\widetilde H_{j-2}(D^\pm(E))$ naturally. Indeed the
+subcomplex with row sets admitting a common column filters by row size
+with augmented simplices as quotients. Passing to its quotient gives the
+row simplex relative to the nerve in cardinality grading.
+
+In a substitution take the closed base relation $E$ at radius $r$ and
+the internal relations $E_i$ using fibre distances capped by the shortest
+positive base return through $i$. A set $S$ is active when its distinct
+indices are related both ways. Restrict $E$ outside $S$ to rows reaching
+all of $S$ and columns reached by all of $S$, obtaining $E_S$. Then
+\[
+ H\mathcal B(E_D)\cong H\mathcal B(E)\oplus
+ \bigoplus_{\substack{S\ne\varnothing\\S\ \mathrm{active}}}
+ H\mathcal B(E_S)\otimes\bigotimes_{i\in S}H\mathcal B(E_i).
+\]
+Indeed collapse the two label sets in each block to fixed representatives
+of the same vertex. The projections split and commute. In the summand
+with kernel factors exactly on $S$, quotient out the chains with a
+one-sided kernel factor. Filtering by the number of two-sided factors
+and remaining representative letters makes these acyclic, since a
+one-sided kernel is the split kernel of a map of augmented simplices.
+Having both sides present forces exactly the displayed residual
+relation. These operations commute with every radius inclusion, with
+each summand zero before activation.
+
+For $d\ge2q$ the strong graphs $T_d[C_g]$ and $T_d[L_g]$, with $L_g$
+the transitive tournament, have identical closed Dowker barcodes in
+either convention, although their degrees at the minimum are $dg+1$
+and $dg$. To see why, at $1\le r<q$ a gap $a$ between successive marks
+of $S$ has $a\ge t=n-rd$. The omitted pairs of the residual relation
+form in that gap the band $0\le j-i<t-1$ on two sets of size $a-t$.
+Different gaps tensor. In the independence complex of the band, fold
+columns $1,\ldots,t-2$ when present onto column zero, whose only neighbour
+is row zero. This splits off an edge. For $2\le a-t<t$ a remaining
+isolated row cones the complex. For $a-t\ge t$ fold rows $2,\ldots,t-1$
+onto row one, splitting off another edge and decreasing the size by $t$.
+Survival thus requires all gaps $0$ or $1\bmod t$, whence
+$n=kt+e$, $1\le k<q$, $0\le e\le k$. But
+$(q-k(q-r))d=k+e-1$ is impossible. At $q$ both fibre nerves are
+simplices. Only $n(g-1)$ extra bars $[0,1)$ occur beyond the base.
+
+\subsection{Five ways to retain the weighted information}
+Normalize $w(V)=1$ and exclude sinks. Write $K_r$ for the strict nerve
+on rows, requiring a common target at positive distance at most $r$.
+Let $c_q$ be the first radius at which $q$ faces cover the row labels.
+Then $c_q>1$, since at most $q$ targets meeting every row would themselves
+induce a sinkless graph. Each of the following tests gives the weighted
+inequality, with the indicated quantifier on the law.
+
+\begin{enumerate}
+\item In either closed nerve or the injective flag filtration, mark the
+simple directed cycle classes from radius one. If their images at
+$\lceil q/2\rceil$ have real convex hull avoiding zero, the inequality
+holds for every law. Indeed a shortcut difference bounds there by
+splitting the path in two and fanning each half, then filling the
+triangle on the ends and split point. Separate the cycle classes by a
+functional. Its arc lengths become positive after adding a potential,
+by taking shortest distances from an auxiliary source after subtracting
+less than every cycle mean. Lemma~\ref{lem:operad-window} applies.
+
+\item Suppose $K_1\subseteq L\subseteq K_a$ for $a<c_q$, and the facets
+of $L$ can be cyclically ordered so that those containing each row are
+consecutive. Assign each target to a containing facet of its incoming
+set, giving that position its mass on a unit circle. Row $i$ occupies
+an arc of length $b_i\ge w(O(i))$. A random translate of a regular
+$q$-gon misses it with probability $(1-qb_i)_+$. At least one row is
+missed, so
+\[
+ 1\le\sum_i(1-qb_i)_+\le\sum_i(1-qw(O(i)))_+ .
+\]
+Strict failure would make the last sum less than $\sum_i w_i$.
+
+\item For $1=t_1\le\cdots\le t_n<c_q$ set $J_r(S)=K_r[S]^{*q}$,
+the join of $q$ copies. It suffices that for every $S$ with
+$2\le s=|S|\le q\max_j |I(j)\cap S|$ the inclusion from $t_{s-1}$
+to $t_s$ vanish on $\widetilde H_{s-2}(J_r(S))$ over a fixed field.
+Indeed if all such maps for $s\ge2$ vanished, one could fill the
+boundary of each simplex on $S$ recursively at $t_s$. Projection from
+the copies to their labels sends this chain map to the identity,
+by induction on faces. A full-colour face before $c_q$ is impossible.
+Some $S$ therefore has $s>q\max_j|I(j)\cap S|$, and its uniform law
+is dual feasible.
+
+\item On each pair $i,j$ the ambient restricted flags record the two
+distances as the death of reduced $H_0$ and the birth of $H_1$, allowing
+infinity. Put $P_r=\sum_i w_i w(B_r(i)\setminus\{i\})$.
+If $P_a+P_{q-a}\ge qP_1$ for some $0<a<q$, the given law passes,
+since opposite distances have sum greater than $q$ and hence
+$\sum w_i^2+qP_1\le1$.
+
+\item At $x$ choose a family of first-level $g$-cycle facets. For a law
+$p$ retain the full facets with interior weights at least $v$, and all
+their faces. Write $c_x(v)$ for the number of components and $b_x(v)$
+for the image rank in degree $q-1$ at the full first level or a fixed
+later level. Let $\Phi_q(b)$ be the minimum sum of $q$ nonnegative
+integers with product at least $b$. Then
+\[
+ C_x(p)=\int_0^1\big(qc_x(v)+\Phi_q(b_x(v))\big)\,dv\le1-p_x .
+\]
+Indeed a component with rank sizes $l_i$ embeds in their discrete join,
+whose top cycle space has dimension $\prod_i(l_i-1)$ by augmentation
+kernels. The sum of these products is bounded by the product of the
+coordinate sums. Thus the integrand counts at most the available
+nonroot vertices. One root with $C_x(w)\ge q w(O(x))$ proves the result
+at $w$. A common $p$ with $C_x(p)\ge q p(I(x))$ at every root is dual
+feasible for all laws.
+\end{enumerate}
+
+A related sufficient condition uses fractional shortest returns directly.
+Fix one probability $p$. At each $r$ pack directed $g$-cycles through
+$r$ with total mass at least $p(I(r))$, imposing capacity $p_j$ at
+each $j\ne r$ separately for that root. Counting the $q$ interior
+vertices on each return gives $q p(I(r))\le1-p_r$. Thus $p$ is dual
+feasible, even when the chosen families vary with the root.
+
+\paragraph{Rigidity of the circular nerve.}
+The second test includes $L=K_1$. For positive equality, the row arcs
+have lengths $w(O(i))<1/q$, all scores bind and almost every translate
+misses exactly one row. No assigned column gained a row. Choose a
+generic translate missing each row $i$, and put its label counts in
+column $i$ of $B$. Thus $AB=J-I$, giving a negative Lehman pair
+$(A,B^\top)$, since invertibility forces every column into a short arc.
+For $u=A^{-1}\one$ and $c=A^\top\one$, $BA=uc^\top-I$ has zero
+diagonal by nonnegativity and the diagonal of $AB$. Hence $u_ic_i=1$
+and both $c_j/c_i$ and its reciprocal are integers. The common row and
+column sum is $d$, $n=qd+1$, and invertibility of $M$ forces uniformity.
+
+The row starts $p(i)$ of the length-$d$ intervals are distinct. For
+$d>1$, $S_j=B_j(v)$ obeys
+$|S_{j+1}|=1+|p(S_j)+[0,d-1]|\ge|S_j|+d$ for $j<q$, since the
+thickening misses $v$. All inequalities bind. At $j=1$ there can be
+only one complementary gap, so $\{s\}\cup p([s,s+d-1])$ is consecutive.
+For $q\ge3$ intersecting $[s-d,s+d]$ for $x-d+1\le s\le x$ and excluding
+loops leaves $p(x)\in\{x-d,x+1\}$. For $q=2$, $s-1,s+d$ meet every
+row except the one starting at $s$, whose tail must be among them to
+avoid a digon. This gives the same alternatives. Switching from the
+second choice to the first at consecutive points creates a digon.
+Thus the graph is $T_d$ up to relabelling, also for $d=1$ by girth.
+
+\paragraph{A bifiltration.}
+For increasing $r$ and decreasing $\tau$ take the induced closed
+source nerve on
+$A_{r,\tau}=\{x:w_x/q+w(B_r(x)\setminus\{x\})\ge\tau\}$, retaining
+all ambient targets. Keep also the ordinary $H_0$ of its zero-skeleton.
+Its rank to any later grade is $|A_{r,\tau}|$. In particular
+$\min Mw=q\max\{\tau:|A_{1,\tau}|=n\}$. The zero-skeleton retains the
+empirical score distribution even after the active vertices connect.
+
+\subsection{Directed sheaves and simultaneous return flows}
+Give an arc $u\to v$ a unit gain $e^{2\pi i t_e}$, $0<t_e<1/q$,
+and take the cellular coboundary~\cite{Sheaves} $f_v-e^{2\pi i t_e}f_u$.
+Even a frustrated line sheaf can certify positive turns. On a weakly
+connected graph with an edge let $\Delta$ be undirected diameter,
+$\beta=\min_e\min(t_e,1/q-t_e)$ and $\lambda$ the squared coboundary
+norm of a unit section. If
+\[
+ b=n^{-1/2}-\sqrt{\Delta\lambda}>0,\qquad
+ \sqrt\lambda<2b\sin(\pi\beta),
+\]
+then all moduli are at least $b$ by Cauchy--Schwarz along paths from a
+maximum. Each circular phase error $a$ costs at least
+$4b^2\sin^2(\pi a)$. The resulting forward turns lie in $(0,1/q)$.
+Their short sums are determined by residues and yield a positive cochain.
+
+For a second sheaf assign to every edge one real flow coordinate per
+root. At each vertex $x$ use the linear subspace of incident copies,
+a mass $p_x$ and slacks satisfying conservation in each channel $r$,
+with incoming flow plus slack equal to $p_x$ for $x\ne r$ and
+$f_{x\to r}^r=p_x$ whenever that arc exists. Restrictions project to
+edge coordinates. Harmonicity for the degree-zero Laplacian is agreement
+of copies. A nonzero nonnegative harmonic section normalizes to
+$p(V)=1$. In each channel decompose into cycles and discard those
+missing $r$. The return mass is $p(I(r))$. Equivalently every separator
+of $O(r)$ from $I(r)$ in $D-r$, endpoints allowed, has mass at least
+$p(I(r))$, by vertex splitting and max-flow min-cut. Counting the first
+and last $k$ interior vertices separately gives
+\[
+ k p(I(r))\le p(B_k^+(r)),\qquad k p(I(r))\le p(B_k^-(r)),
+ \qquad 1\le k\le q ,
+\]
+where superscripts now denote positive-length balls. Pairing the first
+with $w$ proves weighted $\PB(k)$ simultaneously, namely for each $k$
+some $x$ satisfies $k w(O(x))\le w(B_k^-(x))$.
+
+\subsection{Traces, double covers and triple covers}
+At a root $r$ of a sinkless graph take $C_r=B_{q-1}(r)$ and let $R$
+be the incidence matrix of centres in $C_r$ against the distinct maximal
+nonempty traces $I(y)\cap C_r$. Define
+\[
+ \tau_b(r)=\min_{a\in\Z_{\ge0}^{\,\mathrm{cols}(R)},\,Ra\ge b\one}
+ \one^\top a,\qquad
+ \nu_r=\min_{a\ge0,\,Ra\ge\one}\one^\top a
+      =\max_{\ell\ge0,\,R^\top\ell\le\one}\one^\top\ell .
+\]
+If every $\nu_r\ge q$, a packing of mass $q$ at a maximum-weight root
+charges each head at most once and misses the root. The diagonal costs
+at most $q w_r$, proving weighted CH.
+
+\begin{theorem}[Pointwise multicover bounds]\label{thm:operad-triple}
+For integers $b\ge1$ let $f(q,b)$ be the minimum of $\tau_b(r)$ over inputs and roots.
+It equals the minimum size of $B_q^+(r)$ under $\delta^+\ge b$ and
+$\QFree(q)$. Moreover
+\[
+ f(q,2)=2q,\qquad f(2,b)=2b-\lfloor(b-1)/2\rfloor,\qquad
+ f(q,3)=3q\quad(q\ge3).
+\]
+For $q\ge3$ and $\delta^+\ge3$, every root satisfies
+$|B_k^+(r)|\ge3k$ for every $1\le k\le q$.
+\end{theorem}
+\begin{proof}
+Unit prices on all positive endpoints give one direction. Conversely
+make $b$ copies of the root and $a_y$ independent copies of each priced
+head. Lift arcs by complete joins from centres. From distance $q$ return
+to all root copies. Every reset costs at least $q+1$ steps on a circuit,
+and the chosen root has at most $\sum a_y$ positive endpoints.
+Independent layers of size $b$ around $C_g$ attain $bq$.
+At cutoff two trim to degree $b$. Some first neighbour has internal
+outdegree at most $\lfloor(b-1)/2\rfloor$. For sharpness take a regular
+tournament of order $b$ for odd $b$, or delete a vertex from one of
+order $b+1$ otherwise. Use $b-\lfloor(b-1)/2\rfloor$ common new heads
+returning to the root, with unit prices off the root.
+
+For the pointwise bounds trim to degree $b=2$ or $3$ and argue by least
+failing horizon $k$ at cutoff $\max(b,k)$. Write $S_i$ for exact layers,
+$X_i=\bigcup_{1\le j\le i}S_j$, $F=D[X_{k-1}]$, $Z=S_k$, $N=|X_k|$.
+A sink of the acyclic $S_1$ gives $|S_2|\ge b$. At any least failure
+with $k\ge3$, each $a\in S_1$ reaches at least $b(k-1)$ points of
+$X_k\setminus\{a\}$ through radius $k-1$. Hence it misses at most $b-2$
+others, including its predecessors in $F$. For $b=2$ both first
+vertices would reach each other but neither could receive from $F$.
+This proves the double bound.
+
+For $b=k=3$ let $|S_2|=3+t$, $0\le t\le2$. Then $F$ has minimum
+outdegree at least $t+1$. For $t=2$ the two-step bound in $F$ plus a
+vertex and its three or more predecessors needs ten vertices. For $t=1$
+a vertex has at least three predecessors by the extra first-layer
+degrees, so the double bound needs eight. Both are impossible.
+For $t=0$ all first-layer sinks hit all of $S_2$. A sink of $S_2$
+must return to $S_1$. Every back arc must reach the start of a path of
+length at least two to a first-layer sink, by girth. This exhausts
+$S_1$ and forces the same unique source for every back arc. That source
+has no shortcut on this path and hits at least two points of $S_2$.
+Following these to a sink gives a shortest return using at most two
+second-layer vertices, again impossible.
+
+Let $b=3$, $k>3$. If $Z$ were empty, a vertex in $F$ with three
+predecessors and its $(k-1)$-ball would require $3k+1$ vertices.
+Peel first-layer vertices receiving nothing from the remaining $F$.
+A survivor misses all peeled vertices by reverse order. The last vertex
+cannot be peeled, since it would miss two others. A source $a$ among
+the remaining first-layer vertices has a predecessor in the remaining
+$F$. The missed-vertex bound thus allows no peeling and exactly one
+predecessor $p$, outside $S_1$. Delete $p$, redirect its incoming arcs
+in $F$ to $a$, and give each vertex of $Z$ outgoing set $S_1$, discarding
+the old root. No duplicate or loop arises. A simple cycle outside $Z$
+expands by at most one step. One meeting $Z$ needs at least $k$ steps
+by the layer labels. In this $(k-1)$-free graph the $(k-1)$-ball of
+a vertex of $Z$ misses all of $Z$, giving $N-1-|Z|\ge3(k-1)$.
+Thus $|Z|=1$ and the order is at most $3k-2$. The $(k-2)$-ball bound
+excludes each centre and all its predecessors, so every indegree is at
+most three and therefore exactly three. Yet the other two first vertices
+receive at most once from $F$ and once from $Z$, a contradiction.
+\end{proof}
+
+If each centre belongs to at most two maximal traces, represent it by an
+edge between those traces, adding a private dummy when needed. In the
+bipartite double cover insert both orientations. Common independence
+in the two endpoint partition matroids is a matching. Its maximum size
+is $2\nu_r$ by duplicating fractional packings, projecting matchings with
+weight one half and using bipartite integrality. A vertex cover projects
+to a double cover by replacing each dummy by its real partner. Hence
+$2\nu_r\ge\tau_2(r)\ge2q$ under this incidence hypothesis.
+More generally a fractional cover vertex on its positive columns is
+$H^{-1}\one$ for a nonsingular tight square submatrix. If every such
+determinant has magnitude at most three, clearing denominators and
+using the single, double and triple bounds gives $\nu_r\ge q$ for
+$q\ge3$. The single bound follows by walking $q$ steps into a transversal.
+At all roots this proves weighted CH, also valid directly at $q=2$.
+
+A good root need not exist even on a strong prime vertex-transitive
+graph. Put $d=4q$, $L=qd+1$ and take steps $(0,1),\ldots,(0,d)$ and
+$(1,j)$ for every nonzero $j\bmod L$ on $\Z/g\times\Z/L$. The two
+step sums prove freeness and negation identifies the opposite graph.
+A module meeting two layers forces two vertices in a predecessor layer,
+since all but one hit a specified vertex and miss the other in a suitable
+layer. A pair in one layer forces both corresponding missing labels in
+the next, propagating around the circle. An outside vertex would see
+some of the next and none of the previous layer, proving primality.
+For a root in layer zero, price each label of layer one at $1/(L-1)$
+and each label of layers two through $q$ at $1/(L+d-1)$. Every centre
+is covered, yet
+\[
+ \nu_r\le \frac{L}{L-1}+\frac{(q-1)L}{L+d-1}<q,\qquad
+ v_q=\frac{1+q(L+d-1)}{gL}<1 .
+\]
+The local deficiency holds in both orientations at every root.
+
+\subsection{Overlapping critical regions}
+In an induced graph pair vertices with chosen outgoing edges so that
+iteration ends at unmatched vertices. A minimum such forest leaves one
+vertex in each terminal strong component, arbitrarily prescribable by
+decreasing distance to the chosen set. This makes the \emph{locations}
+of possible critical vertices useful.
+
+\begin{theorem}\label{thm:operad-regions}
+Let $\mathcal F$ be a nonempty family of proper nonempty strong induced
+regions, each satisfying $v_q\le1$. For each $R\in\mathcal F$ and
+$0\le i<q$ suppose some terminal component of the graph induced by
+$B_i(R)=\bigcup_{x\in R}B_i(x)$ belongs to $\mathcal F$. Then
+$v_q(D)\le1$. More generally it suffices to have probabilities
+$p_{Ri}$ on regions $H\subseteq B_i(R)$ satisfying
+\[
+ \sum_{i,H}p_{Ri}(H)\one_{E(H)}\le\one-\one_R,\qquad
+ E(H)=\left(\bigcup_{x\in H}O(x)\right)\setminus H .
+\]
+At positive equality the maximum-mass regions partition the graph into
+a substitution over $T_b$ for some $b\ge1$, with equal block masses
+and tight conditional laws.
+\end{theorem}
+\begin{proof}
+Terminal regions have exterior targets in disjoint successive shells,
+giving the displayed condition. Maximize $w(R)$, with $w(V)=1$.
+An internal witness gives $\min Mw\le w(H)+q w(E(H))$.
+Average in each of the $q$ slots and sum to get $\min Mw\le1$.
+
+At positive equality only maximum regions occur, slot zero selects $R$
+and the load inequalities bind. In each maximum region the internal
+scores are at least its mass. A minimizing internal dual has full support
+by the adjugate argument of Theorem~\ref{thm:operad-five}. Thus all
+internal scores bind and every vertex of the region hits every exterior
+target. Distinct maxima cannot overlap, since exits from their intersection
+into the two differences would create a digon between the exit heads.
+Let $P,F$ have rows the indicators of maximum regions and their exterior
+sets, and let $T_{RH}=\sum_i p_{Ri}(H)$. Then $TF=J-P$.
+Mixing the internal dual laws by any stationary probability for $T/q$
+gives column scores identically one. Full support forces a partition.
+One column per block of $J-P$ gives $J-I$, so $T$ is invertible and
+$F$ constant within each column block. This gives complete joins.
+
+Write $A$ temporarily for quotient adjacency, of order $m$. Then
+$TA=J-I$, $T\one=q\one$ and $A\one=b\one$ with $b=(m-1)/q$.
+Also $AT=\one k^\top-I$ with $k_i\ge1$ by nonnegativity and
+$\sum k_i=m$ by row sums. Thus $AT=TA$ and the indegrees equal $b$.
+Only the last slot at $x$ can hit $I(x)$ by girth. Every last choice
+has that precise row, so invertibility gives a unique last tail $l(x)$,
+a permutation of the blocks. For its matrix $L$ one has
+$LA=A^\top$, $LAL^\top=A$, $T_{xy}=T_{y,l(x)}$ by transposing and
+using $T=J/b-A^{-1}$. The distance to $l(x)$ is $q-1$. Summing
+$\delta(x,y)+\delta(y,l(x))\ge q-1$ against $T_{xy}$ forces equality,
+since the two left sums coincide and are each at most
+$m\sum_{i<q}i$. Thus slot $i$ has exact distance $i$ on such a geodesic.
+
+If choices $y,u$ in slots $i<j$ shared a head $z$, transport
+$x\leadsto y\to z$ by $l$, follow $l(z)\to u$ and return to $l(x)$
+in $q-1-j$ steps, impossible. The $q$ unions of possible rows therefore
+partition the $qb$ nonroot vertices into sets of size $b$. Each slot
+is deterministic by invertibility. Each selected tail except the root
+has a unique selected parent. Girth and the distance of the last tail
+force one path. If its first successor is $f(x)$, every predecessor
+of $f(x)$ other than $x$ lies in $O(x)$, as a later covering tail
+would close a short walk. Thus
+$O(l(f(x)))=I(f(x))=\{x\}\cup(O(x)\setminus\{f(x)\})$.
+The map $f$ is injective by digon exclusion. Comparing head partitions
+by invertibility of $A$, the path at $f(x)$ drops $x$ and appends
+$l(f(x))$. Hence the selected tails are successive iterates of $f$.
+
+Sum the partitions over an $f$-orbit $U$. This gives
+$\one_U^\top(I+qA)=|U|\one^\top$, excluding a proper orbit modulo $q$.
+Label $f^i(x)$ by $ib\bmod m$. Subtracting consecutive partitions gives
+\begin{equation}\label{eq:operad-difference}
+ A_{f^q(x),*}-A_{x,*}=e_x^\top-e_{f(x)}^\top .
+\end{equation}
+The interval rows satisfy the same law since $qb\equiv-1\bmod m$.
+Their difference from $A$ is constant along the transitive $f^q$
+and vanishes by the diagonal. This proves the assertion.
+\end{proof}
+
+For a strict separation start with $C_g[H_i]$, $H_0=T_3$ and
+$H_i=T_2$ otherwise. In each block add an extra vertex $t_i$ with
+sole entrance $0_i\to t_i$ and exits to $1_i,H_{i+1},H_{i+2}$.
+Each step of advance two requires its own preceding zero step, and
+a local return through $t_i$ needs the long return from $1_i$ to $0_i$.
+Thus freeness holds. In $B_j(H_i)$ the last full block $H_{i+j}$ is
+terminal for $j<q$. One may add the overlapping chordless cycles in
+$H_0$ on labels $s+3j$, $0\le j\le q$, $s=0,3$, using the same terminal
+blocks at positive radii. The region theorem applies. Equal core block
+masses, uniform within blocks and zero on extras, give equality.
+Moving a small mass from smaller to larger core indegree lowers
+$\sum_i(1-qw(O(i)))_+$ below one, excluding the circular nerve.
+Laps of lengths $g,g+1$ rule out a nontrivial cyclic grading.
+Every arc has endpoint rows sharing a head. Thus in a cyclic system of
+representatives with disjoint consecutive target sets every phase
+needs at least one extra step, precluding
+$h+\sum b_i\le q\le2h-1$.
+
+\subsection{Non-Archimedean dynamics and the precision of a return}
+For an integral operator $T$, the slopes of the lower Newton polygon
+of $\det(I-zT)$ are the valuations of its nonzero eigenvalues, counted
+with multiplicities. The elementary symmetric sum has the predicted
+valuation at each end of a group of tied valuations by uniqueness of
+the smallest term. Work prime by prime, since for composite $q$ the
+$q$-adic completion is the product of the $\Z_p$ for $p\mid q$.
+
+\paragraph{All-prime slopes for $T_d$.}
+Put $n=mp^h$, $p\nmid m$, $S_j(X)=1+\cdots+X^{j-1}$, $F=S_q-q$,
+$b=v_p(q-1)$, $\phi_a=(p-1)p^{a-1}$, $e_a=1/\phi_a$.
+For $A$ there are $n-1$ zeros and $v_p(d)$. For $M$ take $h$ once,
+append the following slopes and fill the remaining places with zeros.
+\begin{itemize}
+\item If $p\mid q$ all slopes are zero.
+\item If $b>0$ put $u=\gcd(m,q-1)$. Take $u-1$ copies of $b$.
+For $1\le a\le h$ take $u\phi_a$ copies of $b$ when $a\le b$.
+When $a>b$ take $(u-1)\phi_a$ copies of $e_{a-b}$ and $\phi_a$
+copies of $e_{a-b}-e_a$.
+\item Otherwise take the positive $p$-orders of the Smith factors of
+multiplication by $F$ modulo $S_m$. If there are $l$ such orders,
+append $(l+1)\phi_a$ copies of $e_a$ for $1\le a\le h$.
+\end{itemize}
+Indeed for a nontrivial $\xi^n=1$ the shift $\xi^{-q}$ gives eigenvalues
+$-1/S_q(\xi)$ and $F(\xi)/S_q(\xi)$. The denominators multiply to one
+by permutation under the $q$th power, so all are units. Write
+$\xi=\tau\zeta$ with $\tau^m=1$ and $\zeta$ of order $p^a$.
+For $a>0$, $v_p(1-\zeta)=e_a$ by evaluating the cyclotomic polynomial
+at one. If $b>0$ only $\tau^{q-1}=1$ contributes. Use
+$(\xi-1)F(\xi)=\xi(\xi^{q-1}-1)-(q-1)(\xi-1)$.
+For $a\le b$ one gets $1-q$ for $F(\xi)$, and for $a>b$ the first
+term has smaller valuation except for the tie $p=2,b=1,a=2,\tau\ne1$,
+when the numerator $-(q+1)\xi+(q-1)$ has valuation one.
+In the last case of the list the reduced roots of $F$ among tame
+residues are simple by differentiation. The tame Vandermonde matrix
+is invertible over the unramified extension, giving the Smith orders.
+Taylor expansion at each such root, including one, gives $e_a$ on
+every nontrivial wild lift.
+
+For any graph and $p\mid q$, put $c=v_p(q)$ and let $\nu$ be the
+minimum coordinate valuation, so that the distance from $v$ to $w$
+in $\Z_p^n$ is $p^{-\nu(v-w)}$. The binomial series defines $M^s$ for
+$s\in\Z_p$. For $s\ne t$, $r=v_p(s-t)$, the exact orbit distance in
+valuation form is
+\[
+ \nu(M^sv-M^tv)=
+ \begin{cases}
+ \nu(qAv)+r &p\ne2\ \text{or }c\ge2,\\
+ \nu(qAv)&p=2,\ c=1,\ r=0,\\
+ \nu((M^2-I)v)+r-1&p=2,\ c=1,\ r\ge1 .
+ \end{cases}
+\]
+Indeed after factoring $(s-t)qA$ the remaining series is the identity
+modulo $p$ when $(j-1)c>v_p(j)$ for $j\ge2$. In the exceptional case
+factor $qA$ for an odd difference and use $M^2\equiv I\bmod4$ otherwise.
+
+\begin{proposition}[Simultaneous residue obstruction]
+On an induced graph let $R=LM^{-1}$ be integral with $L>0$,
+$X=R\one$, $Y=R^\top\one$, $r=L-\one^\top X$. Require $X,Y>0$,
+$r>0$. With $P=rq^k$ form least nonnegative residues
+\[
+ C_{ij}=\left[X_iY_j+rL\sum_{a=0}^{k-1}(-q)^a(A^a)_{ij}\right]_P.
+\]
+Require $LX-C\one$ and $LY-C^\top\one$ to be nonnegative multiples
+of $P$ entrywise. An induced-minimal failure passes at every precision.
+For $q^k>qL^2$ passage is equivalent to existence of $(M-J)^{-1}\ge0$.
+\end{proposition}
+\begin{proof}
+The inverse argument in Theorem~\ref{thm:operad-minimal} uses only
+support minimality for its signs. Rank-one inversion gives
+$N=rR+XY^\top=Lr(M-J)^{-1}$ with margins $LX,LY$. Truncation of the
+geometric series gives the stated residues. Conversely the residual
+margins divided by $P$ have equal totals. Fill them integrally by
+successively exhausting a row or column, obtaining a nonnegative lift
+$N'$ with the prescribed margins. Then
+$MN'\equiv LrI+L\one Y^\top\bmod P$. Both sides have entries between
+zero and $qL^2<P$ at the stated precision. Thus $N'=N$. Conversely
+a nonnegative inverse gives the required strict margins by the same
+rank-one identity.
+\end{proof}
+
+No fixed precision of the following summaries suffices. For $K\ge1$
+put $T=q^{2K}$, $n=2gT+1$ and take the Cartesian products
+$C_g\square I(n,d)$ for $d=T,2T$. The only $g$-returns are vertical
+laps. Horizontal flag faces collapse onto their rims and mixed triangles
+are absent, giving identical critical polynomials $1+(gn+1)t$ and
+first-return simplices. For $j\le K$ a closed horizontal walk of
+advance $ln$ contributes by inclusion and exclusion terms
+$(-1)^a\binom ja\binom{ln-ad-1}{j-1}$, $1\le l<j$, when $ln-ad\ge j$.
+The upper argument is $l-1\bmod T$, so the falling factorial contains
+a multiple of $T$. Binomial convolution with the vertical walks and
+Newton's identities lose at most $v_p(j!)$ digits for each $p\mid q$.
+Thus the rooted moments through $K$, the first $K$ coefficients of
+$\det(I-zA)$, the marked determinant, inverse diagonals and both
+equalizers agree modulo $q^K$. Yet regularity gives a game-value gap
+$qT/(gn)\ge q/[g(2g+1)]$. The full labelled inverse would already
+recover $A$ modulo $q^2$ from $M^{-1}\equiv I-qA$.
+
+\subsection{Directed disks, traces and the fundamental category}
+Attach every injectively labelled directed cube of dimension at most
+$q$ with arcs along increasing edges. Cubes alone preserve edge count
+by the winding of $\exp(2\pi i\sum t_j)$. For each bypass attach a disk
+along it and its shortcut, triangulated by a fan from the initial vertex
+with fresh internal diagonals. Give the ordered triangles coordinates
+$1\ge t_1\ge t_2\ge0$ and the product direction. The resulting Grandis~\cite{Grandis}
+$d$-space uses finite concatenations of paths nondecreasing in these
+coordinates and nondecreasing changes of time.
+
+Its vertex fundamental category $C_q(D)=\vec{\pi}_1^{(q)}(D)$ is the
+path category modulo equality of parallel two-step routes and equality
+of every bypass with its shortcut. Indeed in a piece two routes deform
+through their coordinatewise maximum. Conversely round coordinates
+at a common threshold, replacing each piece by an increasing edge path
+between its rounded ends. Refinement and change of threshold give the
+same class by squares and triangles, comparing the two rounded vertices
+at each cut inside their common face. For homotopy invariance choose a
+threshold avoiding cut coordinates and constant intervals of the
+reference path. There are finitely many crossing events. Near each,
+coordinates outside its minimal face round to constants. At a diagonal
+triangle edge the extra middle vertex can be removed by its triangle
+relation. Compactness on the intervening intervals makes the rounded
+word locally constant modulo these moves under uniform perturbation.
+Eliminating fan diagonals gives the stated presentation. No positive
+word becomes an identity, since nonemptiness maps to the monoid
+$(\{0,1\},\max)$.
+
+Put $B=C_q(G)$, $F_i=C_q(H_i)$ and denote nonidentities by $B^+$.
+For $x\in H_i,y\in H_j$ the Grothendieck construction gives
+\[
+ C_q(G[H_i])(x,y)=
+ \begin{cases}F_i(x,y)\sqcup B^+(i,i)&i=j,\\
+ B^+(i,j)&i\ne j .
+ \end{cases}
+\]
+The identity profunctor is the fibre Hom functor and every positive
+base arrow has constant singleton profunctor. In a mixed composite
+retain endpoints and compose base arrows. Indeed triangles erase all
+internal runs beside external steps and diamonds change intermediate
+representatives. A short relation wholly inside a fibre cannot leave
+and return. On $T_d$ morphisms are precisely nonnegative integer advances
+with the specified endpoint residue. Each step expands into unit steps
+by triangles and short relations preserve advance since $qd<n$.
+
+\paragraph{First returns in the trace space.}
+Use a synchronized trace complex whose cells at budget $L$ are
+$\prod_{i=0}^L\Delta(S_i)$ with prescribed singleton endpoints and
+$S_i\times S_{i+1}$ contained in the arc relation with waits added.
+Attach intervals for chordless bypass contractions of lengths
+$3,\ldots,q$, padding at the head. Suppressing waits identifies
+components in the direct limit with $C_q(D)(x,y)$, since changing a
+single coordinate performs a diamond, triangle or wait interchange,
+and chorded contractions factor into shorter ones. Higher homotopy
+here concerns this specified model.
+
+At $L=g$ the constant loop at $x$ is isolated. Every other loop uses
+all $g$ steps, so the positive part is the pinned
+$\operatorname{Hom}(\vec C_g,D)|_{S_0=\{x\}}$. Split the ranks of
+each facet of $\mathcal R_x(g)$ into odd and even tuples. The positive
+part is homotopy equivalent to the nerve of odd tuples having a common
+even neighbour under interleaving. Indeed cover by compatibility of
+the even supports with each fixed odd tuple. A nonempty intersection
+contracts first to one of those odd tuples and then to a common even
+tuple. Every nonempty finite simplicial homotopy type occurs on a strong
+graph. Use cyclic layers $x$, the vertices of the chosen complex,
+its facets, then $q-2$ singleton layers. Use incidence from vertices
+to facets and complete consecutive joins elsewhere.
+
+\begin{theorem}[Two lifting criteria]\label{thm:operad-cover}
+Either acyclicity of the directed one-skeleton in the ordinary universal
+cover of the filled space, or cancellation of common prefixes in
+$C_q(D)$, implies $v_q\le1$. At equality for a nonzero law its support
+induces $I(qb+1,b)$ with constant weights, allowing $b=0$, and each
+outside vertex hits at least $b+1$ support vertices. These conditions
+also suffice for equality.
+\end{theorem}
+\begin{proof}
+A cycle of first-arc comparisons at a fixed tail would give $e=eR$ for
+a positive loop $R$. Prefix cancellation is impossible there. In the
+groupoid completion the loop becomes trivial, so it would lift closed
+to the universal cover. Either hypothesis therefore gives maximal
+outgoing choices as in Lemma~\ref{lem:operad-window}, also on restricting
+the comparisons to the support. At positive equality every chosen tail
+from a maximum has maximum mass and its window partitions the remaining
+vertices. Summing over a periodic orbit excludes a proper orbit modulo
+$q$ as in Theorem~\ref{thm:operad-regions}. The row difference
+\eqref{eq:operad-difference} then gives the interval. The outside
+condition is exactly $q|O(v)\cap\supp w|\ge qb+1$.
+\end{proof}
+
+\paragraph{Four strictly increasing classes.}
+A phase with forward turns in $(0,1/q]$ gives positive real additive
+labels satisfying $q\max_e a_e\le\min_\gamma a(\gamma)$ over positive
+loops. Dropping this bound gives positive real labels, and allowing
+values above the identity in a left-ordered group gives a fourth class.
+Such labels forbid a trivial positive loop in completion. The following
+examples separate successive classes.
+\begin{enumerate}
+\item On $(\Z/g)^3$ take steps $e_1,e_2,e_3,h=(1,1,-2)$. Coordinate
+sum counts unit steps modulo $g$ through length $q$. A return or bypass
+to $h$ could use only $h$, and $bh=e_i-e_j$ is impossible for
+$0<b<g$. Unit lengths therefore work. Each pure generator lap would
+have phase turn one. The total turn along $e_1e_2e_3^{g-2}$ minus that
+along $h$ is integral and translation invariant by commuting diamonds,
+yet its mean is $(g-1)/g$.
+\item Modulo $16q-7$ take steps $1,2,4,8,16$. Only $q$ full steps
+can wrap through length $q$, landing at seven, neither a step nor a sum
+of two steps. Integer advances give real labels. Doubling triangles
+force the total of all $16$-step lengths to be $16P$ for unit lap
+length $P$, so $q\max a_e\ge16qP/(16q-7)>P$.
+\item In the integral Heisenberg group with central product term $ab'$
+on triples $(a,b,c)$ use lexicographic order on $(a+b,a,c)$.
+Reduce modulo $g^2$ and take right steps $x,y,z$ the three coordinate
+units, $s=yx$, $t=xy=sz$. Positive integral lifts respect every short
+relation since the central coordinate is at most $q+\binom q2<g^2$.
+Summing the three triangle identities over all origins for real labels
+would give $T=X+Y=S$ and $T=S+Z$, impossible.
+\end{enumerate}
+
+\paragraph{Cancellation without embedding.}
+A finite Mal'cev example uses length-three arms $U\to i_1\to i_2\to V$
+for $i=a,b,c,d$ and analogous arms from $V$ to $W$ for $s=x,y,u,v$.
+For each $(i,j,s,t)$ in $(a,b,x,y),(a,b,u,v),(c,d,x,y)$ add fresh
+$p,h,k,r$ and paths
+\[
+ \begin{gathered}
+ i_1\to p\to h\to r\to s_2,\qquad j_1\to p\to k\to r\to t_2,\\
+ i_2\to h\to s_1,\qquad j_2\to k\to t_1 .
+ \end{gathered}
+\]
+All arrows increase rank by one. For clarity, a finite enumeration
+checking cancellation is given by the following recurrence. Start with
+all constant words, append each outgoing neighbour once at each step,
+and group words by endpoints. In each group merge singleton classes
+whenever deleting the same interior position gives equal lists, taking
+transitive closure. For each equivalent unordered pair with common
+first edge compare the two classes after dropping the first letter,
+and likewise at the last edge. The counts by length are
+\[
+\begin{array}{c|rrrrrrr}
+ \text{length}&0&1&2&3&4&5&6\\\hline
+ \text{words}&31&60&104&148&174&140&70\\
+ \text{classes}&31&60&77&76&60&32&13\\
+ \text{pairs per end}&0&0&0&36&126&252&270\\
+ \text{unequal after deletion}&0&0&0&0&0&0&0
+\end{array}
+\]
+This exhausts paths and proves cancellation by iteration. Among the
+sixteen words through $V$ only $ax=by$, $au=bv$, $cx=dy$ identify
+distinct words. A groupoid would force $cu=dv$, proving non-embedding.
+
+\paragraph{Prime cylinders of prescribed loop period.}
+For $k\ge2$, $m>2q$, $t=m-1$, take a bottom rim $A_i$ of length $m$
+and $g$ higher rims $B_{r,j}$ of length $km$. Lift vertically from
+$A_{j\bmod m}$ to $B_{1,j}$ and through all rows in column $j$.
+Join the top to $y$, add $y\to A_0$, and join $A_t$ to every $B_{r,t}$
+and to $y$ by $e$. The graph is strong and $q$-free since a return
+through $y$ climbs the full height or first reaches $A_t$. A module
+containing a full row forces all rows by the vertical incidences and
+then $y$. Otherwise it meets each row at most once. The horizontal
+successor of a lowest member distinguishes it from higher members.
+With $y$ present, $A_1$ excludes $A_0$, and the outside $A_0$ forces
+any companion to be $A_t$, contradicted by top incidence. Thus it is prime.
+
+For the bottom lap $R$ at $A_t$, expand $e$ along its column. Diamonds
+move $km$ horizontal steps to the top, where triangles absorb them.
+Thus $R^ke=e$ and $R^{k+1}=R$ since $R$ factors through $e$.
+Modulo $km$ give horizontals and $y\to A_0$ voltage one, top spokes
+$t-j$, and other edges zero. Short paths avoiding $y$ have horizontal
+count determined modulo $m$. A short path from below through $y$ must
+use $A_t$ when starting at the bottom, or has prescribed initial sum
+$t-j$ from a higher row by telescoping. From row $r$ it cannot return
+through $y$ to row $s\ge r$ within budget, since $g-r+2+s>q$.
+Thus the voltages descend and $R$ has order $k$ in completion. Contract
+the bottom path, all verticals and $e$ as a spanning tree. Squares
+determine the other horizontals and triangles the remaining spokes,
+so the vertex group is cyclic of order $k$.
+
+\paragraph{Gluing through a separator.}
+For induced pieces $D[S\cup U_i]$ with disjoint private sets and no
+crossing private edges, directed van Kampen takes a concrete form.
+Amalgamate their categories over $C_q(D[S])$ and impose all mixed
+diamonds and shortcuts. Splitting words at the ports proves the
+universal property. Two paths through different private vertices
+between independent ports illustrate why mixed diamonds matter.
+
+If $z$ is a sink within $S$ hit by every private vertex hitting $S$,
+it suffices that all $D[U_i\cup\{z\}]$ satisfy weighted CH. Concentrate
+$w(S)$ at $z$ in each such piece. If all private scores exceeded $w(V)$,
+each smaller witness would have to be $z$, giving
+$q w(O(z)\cap U_i)\le w(U_i)$. Summing proves the bound at $z$.
+Alternatively suppose local all-arc precedence is acyclic and the union
+of its positive reachability relations on separator arcs is acyclic.
+If every private excursion of length $2,\ldots,q-1$ between ports has
+its shortcut in $S$, compress such excursions in a mixed bypass.
+Each comparison factors into local comparisons. A cycle would split
+at shared arcs into a cycle of the union relation. Hence global
+precedence is acyclic and Lemma~\ref{lem:operad-window} applies.
+These gluing rules explain how short path relations can survive a
+decomposition even when the permitted joins are incomplete.

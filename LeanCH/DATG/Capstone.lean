@@ -2,15 +2,15 @@
   LeanCH/DATG/Capstone.lean
   Curated Living DATG Caccetta–Häggkvist Capstone.
 
-  Re-exports the entire modularized `DATG.Capstone` theorem library (55 zero-`sorry`,
-  zero-warning library modules) and organizes the top-level interface into two clean layers:
+  Re-exports the entire modularized `DATG.Capstone` theorem library (59 zero-warning
+  library modules) and organizes the top-level interface into two clean layers:
     • `§6A. Master Unconditional DATG & Caccetta–Häggkvist Achievements` (100% PROVED,
       0 `done`, 0 `sorry`, axioms strictly within `[propext, Classical.choice, Quot.sound]`).
-    • `§6B. Curated Non-Redundant Live CH Closure Gates` (EXACTLY 16 orthogonal, 100%
+    • `§6B. Curated Non-Redundant Live CH Closure Gates` (EXACTLY 17 orthogonal, 100%
       unrefuted `done` gates grouped into 3 Frontiers).
 
   ==============================================================================
-  FULL 55-MODULE LIBRARY CATALOG (`namespace DATG.Capstone`, 100% PROVED)
+  FULL 59-MODULE LIBRARY CATALOG (`namespace DATG.Capstone`, 100% PROVED)
   ==============================================================================
   1.  `LeanCH.DATG.Core`                        — §§1–4 canonical defs, closure bridges, Turn 56 engine, `DATG_CH3_MasterFrontier`
   2.  `LeanCH.DATG.HodgeAndFredholm`            — §§5.1–5.5 minimal CE bridges, sharp cubic walls, universal resolvent accretivity
@@ -67,13 +67,17 @@
   53. `LeanCH.DATG.DoublyRegCutBernsteinAndRMS` — §5.31B Unified Half-Girth Sum `(UHG-q)` + Degree-Capped FAS-Gap Ceiling + `QFree(3)` Arc-Coupled Cross-Flux Continuous Exact-`ℚ` Bernstein All-`d` Strong (`0.6404d` / `0.6149d` / `0.5694d`) & Weak (`0.8165d` / `0.7977d`) Cut Jumps, Complete-Join Far-Set Menger Reduction, 3-Line `ℓ_2`/RMS Upgrades of BOTH TT-Defect Concavity & Off-Arc Twin–TT–Codegree Cancellation (all `q ≥ 2, 3`), 1-Line Cyclic-Shift `B_v` Bijection closing ALL 1-triangle flips `T_{2r+1}^{(a,b,c)}` (`∀ r ≥ 1`) & linear-`k` disjoint flips, Closed-Form `Tilted-Birkhoff-Cob` (`β = 1`) closures of `T_{2r+1}^{(2,r-1,r)}` & `T_{2r+1}^{(3,r-1,r-1)}`, `G_T` FPM `Δ^±(I*) ≥ 3, |I*| ≥ 9` & Dual Min-`c_3`-Sum Criterion, 3-Way Median-Hinge SCC Condensation, & 3-Line Bilinear Rank-1 Tensor Lift
   54. `LeanCH.DATG.AnalyticAllQShatterAndOddTwin3` — §5.31C 8-Line Analytic All-`q` Proof of `β(G_k(q)) = 2/(2q+1)` (`∀ q ≥ 2, 0 ≤ k ≤ 2q-1`) via uniform `R^{2q-1}`-orbit dual, **COMPLETE ZERO-GAP ANALYTIC ALL-`q` DEPTH-`2q` SINGLE-ORBIT SHATTER** (`β(G_{2q}(q) \ O_{2q}^*) = 2/(2q+1)` for EVERY `q ≥ 2`!), 6-Line `UNIF-PLUS-3` Disjointness Law (sharp Mantel-variance `n ≥ 4d + Var(d^-)/d` on TT-free & `Var(d^-) ≥ d(d-1)/2`), 5-Line `UNIF-4-on-QF3` `Q_4`/Variance Law, & All-`d` Arbitrary-Cyclic-`Z_j` `UNIF-TWIN-3` Hub Closures
   55. `LeanCH.DATG.MasterDNNAndPureLinearCH3`   — §5.31D All-`q` Blowup-Invariant `(MASTER-DNN)` Conic Theory (`PSD ∩ NN` duality, 4-line blowup congruence, `ZERO-MASK-LAW` & closed-neighborhood cliques, **100% Symbolic All-`q` (`∀ q ≥ 3`) Rank-1 Closure of `F_q`**, `ALL-Q-PEEL` + Nonnegative Gram–Bessel, **Zero-PSD Pure-Linear `HIGH-GIRTH-MQ`**, `LEX-SUBSTITUTION-INVARIANCE`, `PORT-BRIDGE-GLUE` — wired as **NEW Gate 2**!), All-`d` Non-Eulerian `CH(4)` `IN-TWIN-CANCEL`, Irregular-Hub Arc-Density `θ_v ≤ (7d-3)/(12d)`, 7-Line `(N2-MAJ)` All-`d`/All-`r` `TT ⊔ K`, `(FRAC-BALL2-EXACT)`, & 5-Line Caro–Wei All-Overlap `H_2`-Independent Multi-Hub Closure, Pure-Linear `MASTER-Q-4on3` Conditional Bridge & Positive Subclasses (`8/9`, `10/9`, Eulerian TT-free, `C_{3d+1}^{1..d}`, Substitution Lift) + 10-Line Gap-I-Free All-`θ_v ∈ [0, 1]` `SYM-QF3-HUB-ID` Irregular 4-Cycle Hub Closure
+  56. `LeanCH.DATG.OperadAndTightTwinEquiv` — heterogeneous substitution, weighted and dual games, minimal failure and tight twins
+  57. `LeanCH.DATG.PositiveIntertwinersAndMovableDiag` — positive root transport, fractional packing and movable diagonals
+  58. `LeanCH.DATG.DirectedHomologyReturnAndForcedPassage` — cochains, geodesic passage, even returns, voltage covers and channel entropy
+  59. `LeanCH.DATG.CircularNerveAndDoubleCoverMatroid` — circular nerves, rooted double covers, positive turns and period repair
 
   ==============================================================================
   CURATED GATE RETIREMENT & DISPROVED LEDGER (100% PRESERVED IN LIBRARY MODULES!)
   ==============================================================================
   To keep `Capstone.lean` razor-sharp, non-redundant, and 100% free of refuted
   conjectures, the following 10 former `done` gates were retired from §6B (plus
-  one disproved pure-linear candidate documented below; every underlying reduction
+  two disproved candidates documented below; every underlying reduction
   theorem and proved positive subclass remains 100% proved and intact in its
   library module):
     1. `LiteralAllQCH_via_PiSinkhornMajorization` (`SinkhornMetricScalingAndRHP.lean`)
@@ -122,8 +126,17 @@
       Eulerian TT-free, `C_{3d+1}^{1..d}`, substitution lift, and Gap-I-free all-`θ_v ∈ [0,1]`
       `SYM-QF3-HUB-ID`) remain 100% proved and intact!
 
+    • The universal `OneProtectedMaximumHolds q` at ε = 1/n is false for every q ≥ 2.
+      Delete one marked join arc between two depth-h tight substitutions in a
+      (q+1)-cycle. For h ≥ 3 both orientations have a unique maximizing root,
+      with ε* < 4q²(q+1)^(-2h-1) < 1/n. These prime, two-sided irregular examples
+      have proper short-walk-closed sets and equalizer mass strictly above one.
+      Module 57 proves the conditional `oneProtectedMaximum_implies_literalAllQCH`.
+      The counterexample is described in Part V of the monograph. The refuted
+      premise is not an open goal.
+
   See `LeanCH/DATG/CATALOG.md` for the full module index, import DAG, and theorem map.
-  Running `lean` on this file intentionally fails EXACTLY at the sixteen `done` open-goal
+  Running `lean` on this file intentionally fails EXACTLY at the seventeen `done` open-goal
   lines in §6B (0 warnings, 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `maxHeartbeats` bumps).
 -/
 import LeanCH.DATG.Core
@@ -181,6 +194,10 @@ import LeanCH.DATG.Slot7C1AndCyclicQuadPE
 import LeanCH.DATG.DoublyRegCutBernsteinAndRMS
 import LeanCH.DATG.AnalyticAllQShatterAndOddTwin3
 import LeanCH.DATG.MasterDNNAndPureLinearCH3
+import LeanCH.DATG.OperadAndTightTwinEquiv
+import LeanCH.DATG.PositiveIntertwinersAndMovableDiag
+import LeanCH.DATG.DirectedHomologyReturnAndForcedPassage
+import LeanCH.DATG.CircularNerveAndDoubleCoverMatroid
 
 open scoped BigOperators
 open Finset
@@ -192,9 +209,87 @@ namespace DATG.Capstone
          (100% PROVED — ZERO `done`, ZERO `sorry`, ZERO custom axioms!)
     ========================================================================== -/
 
+/-- A fractional packing at a root uses the interiors of shortest returns.
+Each vertex pays at most its mass, and the packed weight must cover the
+incoming mass at the root. Different roots may use different packings. -/
+def RootedFirstReturnPacking {n : ℕ} (q : ℕ) (D : OrientedDigraph n)
+    (p : Fin n → ℝ) (r : Fin n) : Prop :=
+  ∃ (t : ℕ) (C : Fin t → Finset (Fin n)) (a : Fin t → ℝ),
+    (∀ i, r ∈ C i ∧ PassageCycle D univ (C i) (q + 1)) ∧
+    (∀ i, 0 ≤ a i) ∧ (∑ j ∈ D.inNbrs r, p j) ≤ ∑ i, a i ∧
+    ∀ j, j ≠ r → (∑ i, if j ∈ C i then a i else 0) ≤ p j
+
+/-- In a shortest positive return of length q+1 there are at least q
+vertices other than the root. Sum their capacities, then dualize. -/
+theorem rootedFirstReturnPacking_weightedCH {n q : ℕ} {D : OrientedDigraph n}
+    {p : Fin n → ℝ} (hp : ∀ i, 0 ≤ p i) (hm : ∑ i, p i = 1)
+    (h : ∀ r, RootedFirstReturnPacking q D p r) : WeightedBinaryCH q D := by
+  apply hasCHDualCert_implies_weightedBinaryCH
+  refine ⟨p, hp, hm, ?_⟩
+  intro r
+  obtain ⟨t, C, a, hC, ha, hmass, hcap⟩ := h r
+  have size (i : Fin t) : q ≤ ((C i).erase r).card := by
+    obtain ⟨hr, c⟩ := hC i
+    have step : ∀ x, ∃ y, x ∈ C i → y ∈ C i ∧ D.adj x y = true := by
+      intro x
+      by_cases hx : x ∈ C i
+      · cases c.rotate hx with
+        | cons _ e tail => exact ⟨_, fun _ => ⟨tail.start, e⟩⟩
+      · exact ⟨x, fun h' => (hx h').elim⟩
+    choose s hs using step
+    have hc := c.card_bound s (fun x hx => (hs x hx).1) (fun x hx => (hs x hx).2)
+    rw [card_erase_of_mem hr]
+    omega
+  have bound : (q : ℝ) * ∑ j ∈ D.inNbrs r, p j ≤ ∑ j ∈ univ.erase r, p j := by
+    calc
+      _ ≤ (q : ℝ) * ∑ i, a i := mul_le_mul_of_nonneg_left hmass (Nat.cast_nonneg _)
+      _ ≤ ∑ i, ∑ j ∈ univ.erase r, if j ∈ C i then a i else 0 := by
+        rw [mul_sum]
+        refine sum_le_sum fun i _ => ?_
+        have he : ((univ.erase r).filter fun j => j ∈ C i) = (C i).erase r := by
+          ext j
+          simp
+        rw [← sum_filter, he, sum_const, nsmul_eq_mul]
+        exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (size i)) (ha i)
+      _ ≤ _ := by
+        rw [sum_comm]
+        exact sum_le_sum fun j hj => hcap j (mem_erase.mp hj).1
+  rw [sum_erase_eq_sub (mem_univ r), hm] at bound
+  linarith only [bound]
+
+/-- The library predicate excludes simultaneous in- and out-twins.
+At the universal cutoff even equality of the open out-rows alone is equivalent. -/
+theorem literalAllQCH_iff_tightOpenOutTwinFree {q : ℕ} (hq : 2 ≤ q) :
+    LiteralAllQCH q ↔ ∀ (n d : ℕ), 0 < d → n = q * d + 1 → ∀ D : OrientedDigraph n,
+      DATGStrong D → ¬ D.hasDirectedCycleLe q → D.Outregular d → ¬ HasOpenOutTwin D := by
+  constructor
+  · rintro hl n d _ hn D _ hf hd ⟨u, v, huv, he⟩
+    exact literalAllQCH_tight_no_out_domination hq hl hn hd hf ⟨u, v, huv, he.subset⟩
+  · intro h
+    apply (literalAllQCH_iff_tightTwinFree hq).mpr
+    rintro n d hd hn D hs hf hr ⟨u, v, huv, he, _⟩
+    exact h n d hd hn D hs hf hr ⟨u, v, huv, he⟩
+
+/-- All structural restrictions and both equalizers belong to the same witness. -/
+theorem simultaneousMinimalBinaryFailure {q : ℕ} (hq : 2 ≤ q) (h : ¬ LiteralAllQCH q) :
+    ∃ (n : ℕ) (D : OrientedDigraph n), MinimalBinaryFailure q D ∧
+      DATGStrong D ∧ BinaryPrime D ∧
+      (∀ d, ¬ D.Outregular d) ∧ (∀ d, ¬ (binaryReverse D).Outregular d) ∧
+      ¬ HasOutDomination D ∧ ¬ HasOutDomination (binaryReverse D) ∧
+      ∃ x y, PositiveBinaryEqualizer q D x ∧ PositiveBinaryEqualizer q (binaryReverse D) y ∧
+        (∑ i, x i) = ∑ i, y i ∧ (∑ i, x i) < 1 := by
+  obtain ⟨n, D, hm, ho, hi⟩ := exists_irregular_minimalBinaryFailure hq h
+  obtain ⟨hout, hin⟩ := minimalBinaryFailure_antichains hq hm
+  obtain ⟨x, hx, ex, hx1⟩ := minimalBinaryFailure_equalizer hm
+  obtain ⟨y, hy, ey, _⟩ := minimalBinaryFailure_equalizer (minimalBinaryFailure_reverse hm)
+  have px : PositiveBinaryEqualizer q D x := ⟨hx, ex⟩
+  have py : PositiveBinaryEqualizer q (binaryReverse D) y := ⟨hy, ey⟩
+  exact ⟨n, D, hm, minimalBinaryFailure_strong hm, minimalBinaryFailure_prime hm,
+    ho, hi, hout, hin, x, y, px, py, binaryEqualizer_mass px py, hx1⟩
+
 /-- **Master Unconditional All-`q` DATG Showcase (100% PROVED):**
     Bundles the strongest unconditional all-`n` / all-`q` theorems proved across the
-    55-module DATG library:
+    59-module DATG library:
     1. **All finite vertex-transitive `QFree(k)` digraphs & Prime/Primitive VT Escaping-Hall:**
        exact integral `k`-path packing `ν = τ^* = d`, unweighted `PB(k)` (`∀ k ≥ 1`), full all-`q`
        `CH(q)` (`∀ q ≥ 2`), full all-`q`, all-`β ≥ 0` uniform Sinkhorn & Gibbs–Perron closure,
@@ -224,7 +319,12 @@ namespace DATG.Capstone
        & 3-Line `ℓ_2`/RMS Off-Arc Twin–TT–Codegree Cancellation (`∀ q ≥ 2, 3`):**
        100% symbolic all-`q` (`∀ q ≥ 3`) Rank-1 `(MASTER-DNN)` closure of `F_q`, universal recursive
        lexicographic substitution invariance preserving exact PSD rank, zero-PSD pure-linear
-       `HIGH-GIRTH-MQ` (`∀ q ≥ 2`), and 3-line `ℓ_2`/RMS off-arc twin–TT–codegree cancellation! -/
+       `HIGH-GIRTH-MQ` (`∀ q ≥ 2`), and 3-line `ℓ_2`/RMS off-arc twin–TT–codegree cancellation.
+    7. Substitution, weighted and dual equivalences, tight twins and simultaneous minimal failure.
+    8. Root transport, fractional row packing and movable-diagonal certificates.
+    9. Positive cochains, local geodesics, forced passage, rooted first returns,
+       noncyclic voltage covers and free-input channel entropy.
+    10. Circular nerves, two-trace packing, positive turns and period repair. -/
 theorem DATG_MasterUnconditional_AllQ :
     -- (1) All finite vertex-transitive `QFree(k)` + Prime/Primitive VT Escaping-Hall at Rényi-`∞`
     ((∀ {n d k : ℕ}, 1 ≤ k → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe k →
@@ -408,7 +508,68 @@ theorem DATG_MasterUnconditional_AllQ :
         (n : ℝ) * ((q : ℝ) * (d : ℝ) + 1) ≤ totalOm ∧ q * d + 1 ≤ n) ∧
       (3 ≤ q → 0 < sumSqOff →
         sumSqOff / sumOff ≤ (sumOff / ((n : ℝ) * (d : ℝ) * ((d : ℝ) - 1))) * ((d : ℝ) - 1) / ((q : ℝ) - 2) →
-        (n : ℝ) * ((q : ℝ) * (d : ℝ) + 1) ≤ totalOm ∧ q * d + 1 ≤ n))) :=
+        (n : ℝ) * ((q : ℝ) * (d : ℝ) + 1) ≤ totalOm ∧ q * d + 1 ≤ n))) ∧
+    -- (7) Heterogeneous substitution, duality and one simultaneous obstruction.
+    ((∀ {m q : ℕ} {s : Fin m → ℕ} (G : OrientedDigraph m) (H : ∀ i, OrientedDigraph (s i)),
+        (∀ i, 0 < s i) → ((¬ (lexSubstDigraph G H).hasDirectedCycleLe q) ↔
+          (¬ G.hasDirectedCycleLe q) ∧ ∀ i, ¬ (H i).hasDirectedCycleLe q)) ∧
+     (∀ {m q : ℕ} {s : Fin m → ℕ} (G : OrientedDigraph m) (H : ∀ i, OrientedDigraph (s i)),
+        WeightedBinaryCH q G → (∀ i, WeightedBinaryCH q (H i)) →
+          WeightedBinaryCH q (lexSubstDigraph G H)) ∧
+     (∀ {n q : ℕ} (D : OrientedDigraph n), WeightedBinaryCH q D ↔ HasCHDualCert q D) ∧
+     (∀ {q : ℕ}, 2 ≤ q →
+        (LiteralAllQCH q ↔ ∀ n, 0 < n → ∀ D : OrientedDigraph n,
+          ¬ D.hasDirectedCycleLe q → WeightedBinaryCH q D) ∧
+        (LiteralAllQCH q ↔ TightTwinFree q) ∧
+        (LiteralAllQCH q ↔ ∀ (n d : ℕ), 0 < d → n = q * d + 1 →
+          ∀ D : OrientedDigraph n, DATGStrong D → ¬ D.hasDirectedCycleLe q →
+            D.Outregular d → ¬ HasOpenOutTwin D) ∧
+        (¬ LiteralAllQCH q → ∃ (n : ℕ) (D : OrientedDigraph n), MinimalBinaryFailure q D ∧
+          DATGStrong D ∧ BinaryPrime D ∧
+          (∀ d, ¬ D.Outregular d) ∧ (∀ d, ¬ (binaryReverse D).Outregular d) ∧
+          ¬ HasOutDomination D ∧ ¬ HasOutDomination (binaryReverse D) ∧
+          ∃ x y, PositiveBinaryEqualizer q D x ∧ PositiveBinaryEqualizer q (binaryReverse D) y ∧
+            (∑ i, x i) = ∑ i, y i ∧ (∑ i, x i) < 1))) ∧
+    -- (8) Root transport, fractional row packings and movable diagonals.
+    ((∀ {n q : ℕ} {D : OrientedDigraph n} (r : Fin n),
+        (∀ i, ∃ L, PositiveRootIntertwiner D r i L) → ¬ D.hasDirectedCycleLe q →
+        q * D.outDeg r + 1 ≤ n ∧ HasCHDualCert q D ∧ WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {T : Matrix (Fin n) (Fin n) ℝ},
+        0 < n → FractionalRowPacking q D T → WeightedBinaryCH q D) ∧
+     (∀ {m n q : ℕ} {D : OrientedDigraph n} {R : Finset (Fin m)} {P : Matrix R R ℝ}
+        {cell : Fin n → Fin m} {ε : ℝ} {u : R → Fin n → ℝ} {B : Matrix R (Fin m) ℝ},
+        MovableDiagCert q D cell R u B P ε 1 → HasCHDualCert q D ∧ WeightedBinaryCH q D)) ∧
+    -- (9) Directed cochains, passage, first returns, voltage covers and free inputs.
+    ((∀ {n q : ℕ} (D : OrientedDigraph n), 0 < n → 2 ≤ q → ¬ D.hasDirectedCycleLe q →
+        (∀ {α}, PositiveShortcutCochain q D α → WeightedBinCH q D) ∧
+        (∀ {α}, HasSuperadditiveArcField q D α → WeightedBinCH q D) ∧
+        ((∀ e, ¬ Relation.TransGen (allArcPrecedence q D) e e) → WeightedBinCH q D) ∧
+        (UniqueLocalGeodesics q D → WeightedBinCH q D)) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n}, 0 < n → ¬ D.hasDirectedCycleLe q →
+        HasForcedGeodesicPassage D → WeightedBinCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {p : Fin n → ℝ}, (∀ i, 0 ≤ p i) →
+        (∑ i, p i) = 1 → (∀ r, RootedFirstReturnPacking q D p r) → WeightedBinaryCH q D) ∧
+     (∀ {V Γ : Type} [Fintype V] [Group Γ] [Fintype Γ] {n q : ℕ}, 0 < n →
+        ∀ D : OrientedDigraph n, ¬ D.hasDirectedCycleLe q → ¬ IsCyclic Γ →
+        ∀ (G : V → V → Prop) (α : V → V → Γ) (e : V × Γ ≃ Fin n),
+          (∀ x y, D.adj (e x) (e y) = true ↔ voltageLift G Γ α x y) → WeightedBinCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n}, 2 ≤ q →
+        HasFreeInputEntropyGap q D → WeightedBinCH q D)) ∧
+    -- (10) Circular nerves, double covers, positive turns and period repair.
+    ((∀ {n q : ℕ} {D : OrientedDigraph n}, 0 < n → ¬ D.hasDirectedCycleLe q →
+        CircularSuccessorNerve D → BinaryWeightedCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n}, 2 ≤ q → ¬ D.hasDirectedCycleLe q →
+        ∀ (r : Fin n) (a : Fin n → ℕ),
+          (∀ x ∈ rootedTraceCenters q D r, 2 ≤ ∑ y ∈ D.outNbrs x, a y) → 2 * q ≤ ∑ y, a y) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n}, 0 < n → 2 ≤ q → ¬ D.hasDirectedCycleLe q →
+        (∀ r, TwoMaximalTracesAt q D r) → BinaryWeightedCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {φ : Fin n → ℝ}, 0 < n → 2 ≤ q →
+        ¬ D.hasDirectedCycleLe q → PositiveSmallTurn q D φ → BinaryWeightedCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {π : Fin n → ℝ}, IsDATGPeriod D π →
+        ∀ (r : Fin n → ℝ) {C : ℝ}, 0 < C → (∀ i, 0 ≤ r i ∧ r i ≤ π i) →
+        (∑ i, r i) ≤ (∑ i, π i) - C →
+        (∀ v, max 0 ((1 + (q : ℝ) * D.outDeg v) * π v - C) ≤ q * ∑ i ∈ D.inNbrs v, r i) →
+        BinaryWeightedCH q D)) :=
   ⟨⟨fun hk D hfree hvt hdeg v => vertexTransitive_qfree_allK_integral_packing_and_pbK hk D hfree hvt hdeg v,
     fun hn hq D hfree hvt hdeg => vertexTransitive_qfree_allQ_CH hn hq D hfree hvt hdeg,
     fun hn hq D hsc hfree hvt hdeg => fun hβ => vertexTransitive_allQ_gibbsPerron_closure hn hq D hsc hfree hvt hdeg hβ,
@@ -438,11 +599,34 @@ theorem DATG_MasterUnconditional_AllQ :
       masterDNN_lexicographicSubstitutionInvariance hq H hHmin s hs F p hp_nn hp_sum hp_ch,
     fun hq H σm σp hσm hσp hP_inj hP_noColl hAntiHit hArcBack =>
       masterQ_allQ_highGirth_pureLinear hq H σm σp hσm hσp hP_inj hP_noColl hAntiHit hArcBack,
-    fun hn hd D hreg => let h := doublyReg_rms_offArc_twin_tt hn hd D hreg; ⟨h.2.2.1, h.2.2.2.2⟩⟩⟩
+    fun hn hd D hreg => let h := doublyReg_rms_offArc_twin_tt hn hd D hreg; ⟨h.2.2.1, h.2.2.2.2⟩⟩,
+   ⟨fun G H hs => lexSubstDigraph_qfree_iff G H hs,
+    fun G H hg hh => lexSubstDigraph_weightedBinaryCH G H hg hh,
+    fun D => weightedBinaryCH_iff_hasCHDualCert (D := D),
+    fun hq => ⟨literalAllQCH_iff_weightedBinaryCH hq, literalAllQCH_iff_tightTwinFree hq,
+      literalAllQCH_iff_tightOpenOutTwinFree hq, simultaneousMinimalBinaryFailure hq⟩⟩,
+   ⟨fun r h hf => positiveRootIntertwiners_weightedCH r h hf,
+    fun hn ht => fractionalPacking_weightedBinaryCH hn ht,
+    fun h => movableDiag_weightedBinaryCH h⟩,
+   ⟨fun _ hn hq hf => ⟨fun ha => shortcutCochain_weightedBinCH hn hq hf ha,
+      fun ha => superadditive_weightedBinCH hn hq hf ha,
+      fun ha => acyclicPrecedence_weightedBinCH hn hq hf ha,
+      fun hg => uniqueLocalGeodesics_weightedBinCH hn hq hg hf⟩,
+    fun hn hf hp => forcedGeodesicPassage_implies_weightedCH hn hf hp,
+    fun hp hm h => rootedFirstReturnPacking_weightedCH hp hm h,
+    fun hn D hf hΓ G α e he => noncyclicVoltageCover_implies_weightedCH hn D hf hΓ G α e he,
+    fun hq h => channelEntropy_implies_weightedCH hq h⟩,
+   ⟨fun hn hf hc => circularNerve_implies_weightedCH hn hf hc,
+    fun hq hf r a h => rootedTrace_tau_two hq hf r a h,
+    fun hn hq hf ht => twoMaximalTraces_implies_weightedCH hn hq hf ht,
+    fun hn hq hf ht => positiveSmallTurn_implies_weightedCH hn hq hf ht,
+    by
+      intro n q D π hπ r C hc hr hm hpay
+      exact periodRepair_implies_weightedCH hπ r (C := C) hc hr hm hpay⟩⟩
 
 /-- **Master Unconditional `CH(3)` & `CH(4)` Showcase (100% PROVED):**
     Bundles the strongest unconditional `CH(3)` and `CH(4)` records proved across the
-    55-module DATG library:
+    59-module DATG library:
     1. **Unrestricted Non-Eulerian `CH(4)` & Odd-`q` `UNIF-TWIN-3` / `SYM-QF3-HUB-ID` Closures:**
        ALL `δ⁺ ≤ 5` `CH(4)`, ALL `d ≥ 5` regular-hub & irregular-hub (`θ_v ≤ (7d-3)/(12d)`) `CH(4)`,
        7-line `(N2-MAJ)` ALL-`d`/ALL-`r` `TT ⊔ K`, 5-line Caro–Wei all-overlap `H_2`-independent
@@ -828,19 +1012,19 @@ theorem DATG_MasterUnconditional_CH3_and_CH4 :
       minimal_weighted_CE_delta_lt_0023880349 hMin hq_eq hx_eq hqx_sum⟩⟩
 
 /-! ==========================================================================
-    §6B. Curated Non-Redundant Live CH Closure Gates (EXACTLY 16 `done` lines!)
+    §6B. Curated Non-Redundant Live CH Closure Gates (EXACTLY 17 `done` lines!)
 
     Everything in §§1–5 and §6A above is 100% proved with ZERO `sorry`, ZERO
     warnings, and axioms strictly within `[propext, Classical.choice, Quot.sound]`.
     Running `lean` on `LeanCH/DATG/Capstone.lean` intentionally fails EXACTLY at
-    the sixteen 100%-unrefuted `done` lines below, grouped into three orthogonal
+    the seventeen 100%-unrefuted `done` lines below, grouped into three orthogonal
     frontiers:
-      • Frontier I   (Gates  1– 8): Unrestricted All-`q` `LiteralAllQCH q` & All-Degree Regular `CH(q)`
+      • Frontier I   (Gates 1–8, 17): Unrestricted All-`q` `LiteralAllQCH q` & All-Degree Regular `CH(q)`
       • Frontier II  (Gates  9–13): Unrestricted `LiteralCH3` & `LiteralAllQCH 4`
       • Frontier III (Gates 14–16): All-`n` Weighted-Eulerian & Regular `CH(4)`
     ========================================================================== -/
 
-/-! ### Frontier I — Unrestricted All-`q` `LiteralAllQCH q` & All-Degree Regular `CH(q)` [8 Gates] -/
+/-! ### Frontier I — Unrestricted All-`q` `LiteralAllQCH q` & All-Degree Regular `CH(q)` [9 Gates] -/
 
 /-- **LIVE GATE 1 (Unrestricted All-`q` `LiteralAllQCH q` via Compressed-Depth Restricted Word Bound — §5.26C):**
     Fails at `done` with an explicit finite strongly connected induced antichain `A` of size
@@ -958,6 +1142,14 @@ theorem RegularAllQCH_via_MaxTauStar :
       ¬D.hasDirectedCycleLe q → D.DoublyRegular d → q * d + 1 ≤ n := by
   refine regular_maxTauStar_implies_regularAllQCH ?_
   intro n d k hn hk D hfree hreg
+  done
+
+/-- **LIVE GATE 17 (Tight twins at order qd+1).**
+    The library equivalence uses both open neighborhoods. The equivalent
+    out-only form in §6A lets us discard the in-neighborhood equality here. -/
+theorem LiteralAllQCH_via_TightTwinFree (q : ℕ) (hq : 2 ≤ q) : LiteralAllQCH q := by
+  apply (literalAllQCH_iff_tightTwinFree hq).mpr
+  rintro n d hd hn D hs hf hr ⟨u, v, huv, hout, hin⟩; clear hin
   done
 
 /-! ### Frontier II — Unrestricted `LiteralCH3` & `LiteralAllQCH 4` [5 Gates] -/

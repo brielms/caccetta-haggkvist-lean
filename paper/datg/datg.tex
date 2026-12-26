@@ -28,6 +28,7 @@
 \setlength{\parskip}{0.25em}
 \setlength{\parindent}{1.5em}
 \allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2.5em}
 
 \setlist[enumerate]{label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=0.25em,topsep=0.35em}
 \setlist[itemize]{leftmargin=1.8em,itemsep=0.2em,topsep=0.3em}
@@ -127,18 +128,37 @@
 % Title and metadata
 \title[Directed arithmetic tensor geometry]{Directed arithmetic tensor geometry}
 \author{Directed Arithmetic Tensor Geometry Research Project}
-\date{December 25, 2026}
+\date{December 26, 2026}
 
 \begin{document}
 
 \begin{abstract}
-We develop \emph{directed arithmetic tensor geometry} (DATG), a unified theory of oriented graphs, asymmetric cones, walk-observation covariance, simplicial flag Hodge Laplacians, entropic Sinkhorn and Gibbs--Perron scaling, and recursive hosts extending \emph{Arithmetic tensor geometry} (ATG) to settings where orientation ($A \circ A^\top = 0$) and forbidden short directed cycles of length at most $q$ break symmetry.
+How large can the minimum outdegree of a finite digraph be if no
+positive walk returns to its starting vertex in the first $q$ steps?
+For a digraph with adjacency matrix $A$, we study the score matrix
+$M=I+qA$. Its diagonal records the mass of the initial vertex. This
+single term accounts for the difference between the strict order bound
+$n>q\delta^+$ and the weak inequality in its weighted form.
 
-We first show why naive transfers of ATG's symmetric tools fail at positive density: the centered $q$-cycle tensor carries relative Frobenius error of order $n^{(q-1)/2}$, and the $\mathbb{Z}/3\mathbb{Z}$-phase spectrahedron $\Lambda_{\pi/3}$ collapses to $1/2$ on every $3$-free bipartite Paley digraph $D_{2p}$ ($p \equiv 3 \pmod{4}$, $p \ge 7$). Replacing divisibility and phase symmetry with ordered cone inequalities, we prove an exact lexicographic block-substitution cocycle law, a minimal-support determinant sign theorem $(-1)^{h+1}\det K > 0$, and simultaneous outside-column Schur duality with exact deletion test $\rho(HD) < 1$.
+We develop directed arithmetic tensor geometry around this distinction.
+Lexicographic substitution gives an exact composition law for the score
+game. On a minimal failing support, the inverse of the corresponding
+strict inequality matrix has a prescribed sign, and primal and dual
+equalizers constrain the same graph. Complementary balls give a family
+of quadratic inequalities. Walk covariance, simplicial Hodge theory and
+the iteration of a right adjoint give further tests for short returns.
 
-We next construct all-$q$ complementary-ball pencils $M^{(q,r)}(\lambda)$ with a four-way parabolic-envelope equivalence, critical boundary $\lambda_{\max}(q) = \frac{q-2}{2}\sqrt{q/(q-4)}$ ($q \ge 5$), excavated signed-transport and zero-mask-loss $\QFree(3)$ FAS-opening restoration, sharp-window closures for height-$3$/$4$ and band DAGs, unconditional weighted two-step clipping closing full $\PE$ on \emph{all} weighted cycles $C_L$ ($L \ge 3$) and \emph{all} weighted TT-free digraphs, full $\PE$ on dense-TT cyclic towers $C_4[B_0..B_3]$, $P_3[B_0..B_2]$, and $C_5[B_0..B_4]$, closed-form $D_{21}(m, h)$ duals, and second-order inclusion--exclusion $\mathrm{SVB}$-$3$ rigidity. For power-ball expansion $\PB(k)$ and strict subset growth, pairing backward $k$-walk hypergraphs and K\"onig--Ore cycle-flower packing with a $(d-2)$-strong-connectivity minimal-atom threshold, far-set Menger superadditivity, continuous exact-$\Q$ Bernstein all-$d$ cut jumps (strong: $0.6404d$/$q=3$, $0.6149d$/$q=4$, $0.5694d$/$q=5$; weak: $0.8165d$/$q=3$, $0.7977d$/$q=4$), $\ell_2$/RMS TT-concavity and off-arc twin--codegree upgrades, and Jacobi--resolvent duality over arbitrary fields (incl.\ $\F_2$) closes \emph{all} finite vertex-transitive $k$-free digraphs and all-$q$ $\CH(q)$, all-$k$ strongly connected $\delta^\pm \ge 3$ digraphs, \emph{unconditional all-$q$ doubly $4$-regular $\CH(q)$ ($\forall q \ge 2$)}, and all cyclic-block blowups against strict subset growth, while refuting regular $\max_v \kappa^-(v) = d$ for all $k \ge 2$. On irregular weighted $\QFree(3)$ digraphs, we prove all-$k$ Snell-envelope duality, root-excavated $\mathrm{BIP\text{-}ESC\text{-}2}$ canonical Hall--isotonic duality, $\kappa \ge d - 2$ two-level submodular atom peeling, zero-calculus full $3.0000$ closure for locally TT-free $I_D, O_D$, arbitrary-size $H[TT_{s_a}]$ stationary entropy $H(\pi) \ge \log(3\delta^+ + 1)$, and heterogeneous substitution closure.
-
-On the spectral, homological, and entropic fronts, we establish walk-observation covariance ($1/16$ constant), a flag-complex Hodge split ($\LP_{\mathrm{sym}}(T) < \frac{2}{\sqrt{3}}\binom{n}{2}$, $n \le 7$ exact), a sharp $\frac{1}{3}$ $4$-free FAS ordering ($4w^\top Aw < \frac{28}{25}(1-\|w\|_2^2)$), and a forbidden-strip doubly $d$-regular bound $d < 0.271536(n-1)$. Unifying $\Delta_1^{\cyc} = \frac{1}{2}D_{G_T} + A_{G_T}$ with transitive-leakage conservation, we prove a $14$-line Non-Abelian Kemperman--Wehn--Hall $2$-factor theorem closing all finite Cayley tournaments (zero Feit--Thompson), close all regular $n \le 9$, all $L^1/\tr(S^4)$-bounded regular, all $T_{3k+2}^{\mathrm{noD}}$, all $1$-triangle and linear-$k$ disjoint flips of $T_{2r+1}^{\mathrm{rot}}$, and closed-form tilted Birkhoff coboundaries on $T_{2r+1}^{(2,r-1,r)}$ and $T_{2r+1}^{(3,r-1,r-1)}$—while delivering a \emph{zero-float exact-$\Q$ four-tier refutation} of universal pairwise-$3$-cycle pigeonhole and half-integral Hodge--Tutte on $T_{11}^{\mathrm{noD}}[TT_{2M}]$ ($N = 9{,}900$, excess $+24.8380$) alongside unconditional all-$K$ survival of integral layering / tilted Birkhoff coboundaries on $T_{11,17,23}^{\mathrm{noD}}[S_a]$ ($\le 0.9437 < 1$). On the conic and half-girth front, we develop odd-$q$ $\mathrm{UNIF\text{-}TWIN\text{-}3}$ / $\mathrm{UNIF\text{-}4\text{-}on\text{-}QF3}$, all-$d$ non-Eulerian irregular-hub closures for $\CH(3)$ and $\CH(4)$ (including five-line Caro--Wei all-overlap multi-hubs and all-$\theta_v \in [0, 1]$ $4$-cycle hubs), and the blowup-invariant \emph{master doubly-nonnegative conic program} $(\mathrm{MASTER\text{-}DNN})$—proving symbolic all-$q \ge 3$ rank-$1$ closure of $F_q$, Rankin unbounded rank, zero-PSD pure-linear high-girth closure ($\forall q \ge 2$), and an exact $1{,}106$-vertex refutation ($1763/1770 < 1$) of universal pure-linear $\mathrm{MASTER\text{-}Q\text{-}4on3}$ showing PSD coupling is strictly load-bearing. Finally, on the recursive host tower $G_{k+1} = R(G_k)$ above $C_{2q+1}^{1,2}$, we compress universal depth to $O(q(1+\log^* M_0))$, prove $\beta(G_k) = 2/(2q+1)$ ($k \le 2q-1$) analytically in eight lines, establish a \emph{complete zero-gap analytic all-$q$ depth-$2q$ single-orbit shatter} $\beta(G_{2q}(q) \setminus O_{2q}^*) = \frac{2}{2q+1}$ ($\forall q \ge 2$), zero-float exact-$\Q$ certifications of $\beta(G_4(2)) = \frac{2}{5}$ and $\beta(G_6(3)) = \frac{2}{7}$, analytic all-$q$ odd-level self-dual orbit vanishing, all-$q$ $F_a(q) \not\to G_{2q}(q)$, compressed word-counting equivalence, Tutte--MacMahon duality, spin-twisted trace annihilation, and $r$-jet cocycle obstructions. The full Caccetta--H\"aggkvist conjecture remains open; its exact thresholds and a machine-checked Lean~4.35 formalization appear in the appendices.
+The final part relates these finite tests to the topology of directed
+paths, non-normal operators, quantum symmetries and measurable kernels.
+We compute the magnitude spectral sequence of interval circulants and
+show how rooting separates examples with identical page ranks.
+Positive root transport, circular nerves and noncyclic regular covers
+of simple bases each imply the weighted bound. At every cutoff the
+universal bound is equivalent to excluding twins at tight order, to an
+extremal degree problem for digraphons, and to an entropy gain of
+$\log q$ with a freely chosen input law. A family with one missing
+join arc disproves a proposed uniform diagonal allowance of $1/n$.
+The unrestricted Caccetta--H\"aggkvist conjecture remains open.
 \end{abstract}
 
 \maketitle
@@ -163,6 +183,11 @@ On the spectral, homological, and entropic fronts, we establish walk-observation
 \datgpart{IV}{Universal recursive hosts, coherent walk orders, and arbitrary-depth winding}
 \input{sections/sec11_12_hosts}
 \input{sections/sec13_14_winding}
+
+\datgpart{V}{Sovereign Directed Algebraic and Topological Graph Theory}
+\input{sections/sec15_operad_homology_topology}
+\input{sections/sec16_operator_spectral_quantum_polyhedral}
+\input{sections/sec17_continuum_entropy_movable_frontier}
 
 \clearpage
 \appendix

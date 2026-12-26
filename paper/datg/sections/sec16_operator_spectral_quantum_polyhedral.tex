@@ -1,0 +1,1195 @@
+\section[Operators, quantum symmetries, and polyhedral geometry]{Non-normal operators, spectral topology, graph algebras, quantum symmetries, and polyhedral geometry}\label{sec:operators-quantum}
+
+There are two natural normalizations of a directed adjacency matrix. One
+chooses uniformly among available successors. The other chooses in
+proportion to the mass which a proposed extremizer puts there, reserving
+a holding probability for the diagonal of the score. Their distinction
+is essential. We shall see that even very rapid mixing of the first
+walk is compatible with any hypothetical strict violation, whereas a
+single disk estimate for the second walk excludes such a violation.
+
+Throughout, $A$ has tail rows, $M=I+qA$, $q\ge2$, and the graph is
+nonempty and $q$-free unless otherwise indicated. We use the normalization
+\[
+ v_q=\max_{w\in\Delta_V}\min_i(Mw)_i
+     =\min_{p\in\Delta_V}\max_j(M^\top p)_j.
+\]
+Thus a law on rows of load at most one in every column proves $v_q\le1$.
+Write $I(n,d)$ for the directed interval on $\Z/n$ with increments
+$1,\ldots,d$.
+
+\subsection{Positive intertwiners and the rooted boundary}
+
+\begin{theorem}[Root transport]\label{thm:op-root}
+Suppose that for every $x,y$ some doubly stochastic $L$ satisfies
+$L_{yx}=1$ and commutes with both $A$ and $A^\top$. The graph is regular
+in both directions, of common degree $d$. Each of the first $q$ forward
+shells at every root has size at least $d$, and
+$v_q=(1+qd)/n\le1$.
+\end{theorem}
+
+\begin{proof}
+The hypothesis extends the permutation argument for vertex-transitive
+graphs in Hamidoune's boundary theorem. To see how to transport a set,
+mark $y,x$ in two copies and refine corresponding cells by counts of
+incoming and outgoing neighbors in each old cell. The support of $L$
+continues to match equal colors. Indeed, for corresponding indicator
+columns $u,v$ we have $Lv=u$, $L^\top u=v$. Both commutations imply
+$LAv=Au$, $L^\top Au=Av$. Equality of the two squared norms forces
+equality in every row of Jensen's inequality, and likewise for $A^\top$.
+At stabilization replace each row by the uniform law of its matching
+cell. Each nonempty arc block is biregular, so its uniform edge law
+couples the two corresponding rows along arcs. Root colors also give
+constant in- and out-degrees, equal by counting.
+
+Put $\Gamma S=S\cup O(S)$. Among sets containing $x$ and avoiding $I(x)$,
+let $K_x$ be the least minimizer of $|\Gamma S|-|S|$, with minimum
+$\kappa_x$. It exists by submodularity. For the new matrix put
+$f=L\one_{K_x}$, $g=L\one_{\Gamma K_x}$. The couplings give $f_i\le g_j$
+on arcs, $f_y=1$, $f|_{I(y)}=0$. Every positive superlevel set of $f$
+up to level one is admissible at $y$, with neighborhood contained in the
+corresponding superlevel set of $g$. Integration gives
+$\kappa_y\le\sum(g_i-f_i)=\kappa_x$. Reversing the roots gives equality,
+so almost every level minimizes and $|K_y|\le\sum f_i=|K_x|$. Hence
+all least minimizers have the same size.
+
+If $x\to y$ and $y\in K_x$, then $x\notin K_y$. Unless $x\in\Gamma K_y$,
+the union is admissible at $x$ and the intersection at $y$. Submodularity
+then forces $K_y\subsetneq K_x$, impossible. Consequently every outgoing
+arc lost inside $K_x$ is charged to an incoming tail on the boundary at
+its head, disjoint from that head's outgoing boundary by orientation.
+Summation gives $\sum\kappa_y\ge nd$. Singletons give the reverse
+inequalities individually. Apply the result to each ball of radius
+$0,\ldots,q-1$ and use uniform laws on both sides of the game.
+\end{proof}
+
+\subsection{The stationary defect and the spectral disk}
+
+On a strong graph scale $w>0$ so that $s=Mw\ge\one$, and put
+$W=\sum w_i$, $u_i=w_i/s_i$, $K=D_s^{-1}MD_w$, with $D$ denoting
+diagonal formation. In the stationary space $L^2(\pi)$ of $K$, let
+$T$ be its restriction off constants. For a real polynomial
+$f(z)=\sum_{j=2}^q a_jz^j$ with nonnegative coefficients summing to one,
+\begin{align}
+ q(W-1)&=E+\eta+(q-1)\sum_i(u_i^2-f(u_i))
+  +\sum_{\lambda\in\sigma(T)}\bigl(|\lambda|^2+(q-1)\Re f(\lambda)\bigr),
+ \label{eq:op-defect}\\
+ E&=q\sum_{ij}\frac{\pi_i}{\pi_j}w_j K_{ij}(1-1/s_i),\qquad
+ \eta=\|T\|_{\HS}^2-\sum_\lambda|\lambda|^2.\nonumber
+\end{align}
+Eigenvalues include multiplicities. Only holds contribute to
+$\tr K^j=\sum u_i^j$ through time $q$. Squaring the entries of $K$
+and summing with weights $\pi_i/\pi_j$ gives
+$1+\|T\|_{\HS}^2=qW-(q-1)\sum u_i^2-E$, proving the identity.
+In Schur form $\eta$ is the squared norm of the strictly upper triangle.
+Writing $T=D+N$ in this form and expanding
+$[T,T^*]=[N,T^*]+[D,N^*]$ gives
+$16\eta\ge\|[T,T^*]\|_{\HS}^2$ by contractivity.
+Thus non-normality contributes with a favorable sign.
+
+\begin{proposition}[Optimized autocorrelation disk]
+For $q>2$ let $R_q$ be the largest $0<R\le1$ for which the symmetric
+matrix indexed by $0,\ldots,q$ with entries
+$[|i-j|\ge2]R^{2-|i-j|}$ has top eigenvalue at least $3(q-1)$.
+If $\sigma(T)\subseteq\{|z|\le R_q\}$, then $W\ge1$. Moreover
+\[
+ q(1-R_q)\longrightarrow\beta\tanh(\beta/2),
+ \qquad \sinh\beta=3\beta,\quad \beta>0.
+\]
+The optimization here is over the indicated autocorrelation bound.
+\end{proposition}
+\begin{proof}
+For a nonnegative unit eigenvector $b$ at the top put $p(z)=\sum b_jz^j$,
+$c_k=\sum_j b_jb_{j+k}$ (zero extension), $U(z)=\sum_{k=2}^q c_kz^k$.
+On the unit disk,
+$2\Re U(z)\ge |z|^2(|p(z)|^2-3)$. Indeed for $r=|z|<1$ average
+\[
+ r^2(1-\Re w)+(1-r^2)\Re\frac{w^2}{1-w}
+ =2(\Re w-r^2)^2/|1-w|^2
+\]
+at $w=ze^{i\theta}$ against $|p(e^{i\theta})|^2\,d\theta/(2\pi)$,
+then use the Poisson majorant
+$|p(z)|^2\le1+2c_1\Re z+2\Re U(z)$. With $F(z)=2R^2U(z/R)/3$
+we have $F(1)\ge q-1$. Taking $f=F/F(1)$ makes each spectral summand
+in \eqref{eq:op-defect} nonnegative. At $R=e^{-\alpha/q}$ the matrix
+divided by $q$ converges, as a step kernel in Hilbert--Schmidt norm,
+to $e^{\alpha|x-y|}$ on the unit square. Direct integration gives the
+positive top eigenfunction $\cosh(\beta(x-1/2))$ for
+$\alpha=\beta\tanh(\beta/2)$, of eigenvalue $\sinh(\beta)/\beta$.
+Monotonicity brackets the threshold between any two nearby values of
+$\alpha$ on opposite sides of the limiting crossing.
+\end{proof}
+
+For $q=2$ take $f=z^2$, giving $2(\Re z)^2$. For a test of all
+weights it suffices to examine positive equalizers on strong induced
+subgraphs, by minimality as in Section~\ref{sec:operad-homology}.
+An estimate for one choice of $w$ alone concerns that weight.
+
+\paragraph{A directed Lov\'asz--Schrijver sandwich.}
+For a symmetric mask $I\le\Omega\le J$ entrywise let $H$ consist of its
+off-diagonal ones. Maximize $\sum_i\min_j(XM^\top)_{ij}$ subject to
+$\sum\Omega_{ij}|X_{ij}|\le1$ in the completely positive, doubly
+nonnegative and positive semidefinite cones, respectively. Then
+\[
+ v_q\le\Theta_{\rm CP}\le\Theta_{\rm DNN}\le\Theta_{\rm PSD}
+ \le v_q\vartheta(H),\qquad
+ \Theta_{\rm DNN}\le v_q\vartheta'(H),\quad
+ \Theta_{\rm CP}\le v_q\alpha(H).
+\]
+Here the two theta programs maximize $\langle J,X\rangle$ with trace
+one and zeros on edges, in the semidefinite and doubly nonnegative
+cones respectively. A maximizing law gives the lower bound by its
+outer square. A dual law gives the upper objective $\one^\top Xb$,
+$0\le b=M^\top p\le v_q\one$. Erasing an edge entry $a$ in both
+positions and adding $|a|$ to both diagonals is a positive semidefinite
+update. This proves the theta bounds by Cauchy--Schwarz applied to
+$\one,b$ in the form $X$, using the same erasure on $D_bXD_b$.
+For a nonnegative rank-one factor, merging adjacent masses at fixed sum
+can only decrease the cost for $I+A_H$ if the cheaper endpoint is
+chosen. On the remaining independent set use Cauchy--Schwarz and sum
+over factors. With $M$ replaced by $J$ and mask $I+A_H$, the three
+values are exactly $\alpha,\vartheta',\vartheta$ by their optimizers.
+
+\subsection{Expansion, short mixing, and unrestricted weights}
+
+For the uniform outgoing walk $P$ on a strong graph let $T_0$ denote
+its restriction off constants in its own stationary space, $\rho_2$ its
+centered spectral radius and $\sigma_2=\|T_0\|$.
+
+\begin{theorem}[Directed Alon--Boppana scales]
+At fixed out-degree $d\ge1$ and unrestricted order the minimum of
+$\rho_2$ is $1/d$, even with in-degree $d$. For fixed $d>1$ at growing
+order the lower limit of every fixed positive $\varepsilon$-pseudospectral
+radius is at least $1/\sqrt d$. The latter bound holds for $\rho_2$
+itself under a uniform bound on unitary block sizes, in particular for
+normal walks.
+\end{theorem}
+\begin{proof}
+Remove $X-d$ and all zero roots from the adjacency characteristic
+polynomial. The remaining monic integer polynomial has roots summing
+to $-d$ and nonzero integral constant term. For attainment take the
+shift on words of length $2q$ in $d$ letters. Its determinant
+$\det(I-uA)$ is $1-du$ by complete forgetting. The primitive orbits of
+length $\ell\le q$ are disjoint, since agreement for $2q$ letters
+identifies any two such periodic words. On each orbit make $k>q/\ell$
+copies and advance the copy index cyclically at one seam. Every
+other transition enters copy zero. Short returns disappear, and
+modulo fiber constants the determinant acquires exactly the factors
+$(1-u^{k\ell})/(1-u^\ell)$. Paths lift and circling reaches every
+copy. To balance, use positive integral left Perron weights. At a vertex
+of in-degree greater than $d$ split the incoming list into two nonempty
+groups with weights divisible by $d$, using repeated partial sums modulo
+$d$ among the first $d+1$ sums including zero. Duplicate the outgoing
+row, giving each copy its incoming weight divided by $d$. This preserves
+total integral weight and adds only a zero eigenvalue, so terminates.
+For $d=1$ take a long cycle.
+
+Stationarity and the lower bound $d^{-t}$ on positive entries give
+$1+(n-1)\|T_0^t\|^2\ge n/d^t$. Outside the $\varepsilon$-pseudospectrum
+the resolvent norm is at most $1/\varepsilon$, so a circular contour of
+radius $R$ enclosing it gives $\|T_0^t\|\le R^{t+1}/\varepsilon$.
+For blocks of size at most $b$, Schur expansion gives instead
+$\sum_{j<b}\binom tj2^j R^{t-j}$ for any $R>\rho_2$, omitting $j>t$.
+Take first the large-order limit and then $t$th roots as $t$ grows.
+\end{proof}
+
+For $F_y=\{x:1\le d(y,x)<q\}$ and a probability $p$ with $p_y<1$,
+write $f_y=p(F_y)/(1-p_y)$. The least total variation, $\chi^2$ and
+relative entropy from a law supported on $F_y$ to $p$ conditioned off
+$y$ are, when $f_y>0$,
+\[
+ 1-f_y,\qquad f_y^{-1}-1,\qquad -\log f_y .
+\]
+Conditioning on $F_y$ attains all three, by the missing mass bound,
+Cauchy--Schwarz and Jensen. The respective thresholds $1/q$, $1/(q-1)$
+and $\log(q/(q-1))$ therefore each give $p_y+q p(I(y))\le1$.
+On a sinkless graph saturated under addition of $q$-free arcs,
+$F_y=V\setminus(\{y\}\cup I(y))$ since every missing arc would close
+a short return. The optimized tests are then equivalent to weighted
+CH, allowing zero coordinates of $p$. Uniform $p$ on $I(qd+1,d)$
+attains all thresholds.
+
+\begin{theorem}[Universal expansion equivalence]\label{thm:op-expansion}
+Fix $q$, put $a=\max(q,2q-4)$ and $t=a+3$. For any $\epsilon>0$
+and $c<1/2$, weighted CH on all $q$-free digraphs is equivalent to
+weighted CH on strong prime non-normal ones satisfying simultaneously
+\[
+ \sigma_2<\epsilon,\qquad \Phi>c,\qquad
+ \max_x\chi^2(P^t_x\Vert\pi)<\epsilon ,
+\]
+where $\Phi$ is the least stationary exit probability conditional on a
+set of mass in $(0,1/2]$. One may use total variation or relative
+entropy instead, or impose any subset of these restrictions.
+\end{theorem}
+\begin{proof}
+Suppose a graph $H$ carries a strict violating law. It has no sink.
+We embed it with zero new mass. For a fixed odd prime $p>a$ and
+$d=p^m$ with $m>2a$, take the Cayley walk $R$ on $\F_d^{a+1}$ with
+steps
+\[
+ (x,1+x^2,x^{1+p},\ldots,x^{1+p^{a-1}}).
+\]
+A zero sum of $l\le a$ steps would give $X=(x_j^{p^i})_{0\le i<a}$
+with $X\one=0$, $XX^\top=-lI_a$, impossible. Every nonconstant
+character average has modulus at most $p^{a-1}/\sqrt d$. Indeed a
+nonlinear phase is a trace quadratic form plus a linear term. Its
+polar radical solves
+$2c_0 h+\sum_{j=1}^{a-1}(c_j h^{p^j}+(c_jh)^{p^{m-j}})=0$.
+Raising to $p^{a-1}$ gives a nonzero polynomial of degree at most
+$p^{2a-2}$ after reduction by Frobenius. Squaring the character sum
+and differencing leaves only this radical. Pure linear sums vanish.
+Hence the base is strong and the worst $\chi^2$ at time $a+2$ is
+at most $(d^{a+1}-1)\sigma_2(R)^{2(a+2)}=O_q(d^{-1})$.
+
+Choose centers $z_u$ for $u\in H$ with disjoint forward $(q-2)$-balls,
+leaving an uncovered point. A choice excludes only $O_q(d^{2q-4})$
+centers. Replace each base vertex by $b\ge3$ labels, joining along
+base arcs exactly when labels differ. Send $u$ to all labels of $z_u$.
+At distance $i\le q-2$ from $z_u$ choose the end $y$ of an old walk
+of length $i+1$ from $u$, and send every label there to
+$\{y\}\cup O_H(y)$. Uncovered cells send to all of $H$.
+New scores exceed one. Every short mixed return compresses to an old
+one by replacing each excursion by the chosen old walk, possibly with
+one more step. The uncovered cells give strength. A module containing
+two labels in one cell contains those labels in every predecessor cell
+by distinction, hence everywhere, forcing all remaining vertices.
+Two different cells have different predecessor sets by the first two
+coordinates of the generators, so a pair across cells forces two labels
+in a predecessor cell. Two old vertices have different destination
+cells, and a mixed pair is distinguished by at least two labels in a
+successor cell off the old destination. This proves primality.
+
+For fixed base let $b\to\infty$. The chain on cells and old vertices
+converges to $R$ with each old state entering its center immediately.
+Stationary cell masses converge to uniformity and each old mass is
+$\Theta(1/b)$ by the uncovered cell and the entry bounds. In stationary
+orthonormal coordinates both cross blocks are $O(b^{-1/2})$ and the
+old block is $O(b^{-1})$. For distinct old rows the row Gram entry
+is $O(b^{-2})$ whereas the column Gram entry is $\Omega(b^{-1})$.
+On functions of cell sum zero vanishing on $H$ the missing equal-label
+arcs give norm $O(b^{-1})$. Thus $\sigma_2\to\sigma_2(R)$, and an
+initial density of norm $O(\sqrt b)$ on this last space contributes
+$o(1)$ after one step. Old coordinates of the lumped laws at positive
+times are $O(1/b)$, so worst $\chi^2$ at $t$ tends to at most the
+base bound at $t-1$. Choose $b$ successively large as $d$ grows.
+Centered indicator mixing bounds the exit probability from $S$ between
+$(1\pm\sigma_2)(1-\pi(S))$. Vanishing maximum atom permits mass tending
+to $1/2$ from below, giving $\Phi\to1/2$. The other distances tend to
+zero by Cauchy--Schwarz and $\log x\le x-1$.
+\end{proof}
+
+\subsection{Curvature, magnitude and obligatory passage}
+
+Following the transport definition of Ollivier~\cite{Ollivier}, use directed distance as cost. Put $\mu_x^\alpha=(1-\alpha)\delta_x+
+\alpha P_x$, $\kappa_\alpha=1-W(\mu_x^\alpha,\mu_y^\alpha)/d(x,y)$
+and $\kappa=\lim_{\alpha\downarrow0}\kappa_\alpha/\alpha$.
+The limit exists by polyhedrality. Let $K$ be the minimum of this
+Lin--Lu--Yau curvature over arcs of a strong graph. Glue couplings
+along a geodesic and test with $\rho_x=d(x,\cdot)$ to get
+$Kd(x,y)\le1-(P-I)\rho_x(y)$. Integrating in $y$ against stationarity
+gives the directed Bonnet--Myers estimate $K\E_\pi d(x,Y)\le1$.
+For $K>0$, average over $x$ and reverse the pair. Since
+$\max\pi_x\le1/(q+1)$ by distinctness of consecutive states,
+\[
+ K\le 2/((q+1)(1-\|\pi\|_2^2))\le 2/q .
+\]
+
+For the uniform interval $I(qd+1,d)$ write the forward residue as
+$(k-1)d+r$, $1\le r\le d$, and set $s=d+1-r$, $c=\alpha/d$,
+$H=1-\alpha+(s-1)c$. The directed Ollivier cost and its initial
+curvature are
+\[
+ W=\begin{cases}k-(d-r)c&k<q,\\
+ \max(qH-sc,qsc-H)&k=q,\end{cases}\qquad
+ \kappa=\begin{cases}(d-r)/(kd)&k<q,\\
+ (qr+s)/(qd)&k=q.\end{cases}
+\]
+Indeed, from root zero for $k<q$ send the hold to the other root,
+and increment $i$ to $kd+i$ for $i\le r$, to $(k-1)d+i$ otherwise.
+The radial potential certifies the cost. On the last sphere cancel
+common mass at $0,\ldots,r-1$, send $i>r$ to $(q-1)d+i$, and fill
+the residual demand at the other root and zero from $r$ and zero.
+The two radial potentials $d(0,\cdot)$ and $-d(\cdot,0)$ give the
+two affine bounds. In particular the longest generator is flat.
+
+In a substitution the internal metric of fiber $i$ is
+$T_i=\min(d_i,\ell_i)$, with $\ell_i$ the shortest positive base return
+there. An excursion attaining the cap may end anywhere in the fiber.
+Transport thus minimizes
+$\sum_{i\ne j}d_G(i,j)\Gamma_{ij}+\sum_i F_i(\Gamma_{ii})$
+over couplings of fiber masses, where $F_i(z)$ is the least internal
+cost of matching mass $z$ under the two restricted marginals.
+Any residual marginals can be split across blocks at constant cost.
+For a common external move probability $\rho$ with uniform base choice
+and a fixed destination law per fiber, the preceding coupling lifts for
+$k<q$, replacing $c$ by $\rho c$. Cross-arc curvature is $\rho(d-r)/d$.
+
+The same cap governs magnitude. For $Z_{xy}=t^{d(x,y)}$ put
+$B_i=(t^{T_i(u,v)})$, $m_i=\one^\top B_i^{-1}\one$, $F=Z_G-I$.
+With fiber incidence $U$ one has formally
+\[
+ Z=\bigoplus_i B_i+UFU^\top,\qquad
+ \det Z=\det(I+D_m F)\prod_i\det B_i,\qquad
+ \one^\top Z^{-1}\one=\one^\top(I+D_m F)^{-1}m .
+\]
+These follow by the determinant lemma and summing the weighting
+equations within fibers.
+
+\begin{proposition}
+On a strong graph $Z(t)^{-1}$ has nonpositive off-diagonal entries for
+all small $t>0$ exactly when every intermediate geodesic point lies on
+every path with the same endpoints. This implies $v_q\le1$.
+\end{proposition}
+\begin{proof}
+Put $C=Z^{-1}$ and $a_r=-C_{xr}/C_{xx}$ for $r\ne x$. Subtracting
+the row identity at an intermediate $z$ times $t^{d(z,v)}$ from that
+at $v$ gives
+\[
+ \sum_{r\ne x} a_r(t^{d(r,v)}-t^{d(r,z)+d(z,v)})=0 .
+\]
+All brackets are nonnegative, and $a_r=t+O(t^2)$ on successors.
+Thus every successor other than $z$ retains $z$ as intermediate, and
+iteration forces passage. Conversely solve the row identities
+$\sum_{r\in O(x)}a_rt^{d(r,z)}=t$ on successors $z$. Their matrix
+has constant term $I$. Forced passage through the first geodesic step
+extends the identities to every nonneighbor. Normalizing the remaining
+diagonal therefore gives the desired inverse row.
+
+For completeness, passage is hereditary since a surviving path retains
+all points of an ambient geodesic. Induct in a sink component, taking
+a shortest cycle $(x_i)$ of length $g$ unless it is a singleton.
+Let $B_i$ be the outside vertices whose only possible first entrance is
+$x_i$. They are disjoint and closed up to $x_i$. A successor outside
+the cycle of $x_j$ can first enter only at $x_j,x_{j+1}$ by passage,
+so an outside vertex hit twice belongs to some $B_i$ and is hit only
+from $x_{i-1},x_i$. For each $i$ take row $x_{i-1}$ if $B_i$ is empty,
+otherwise an inductive row costing at most $w(B_i)+qw_{x_i}$.
+Each vertex is charged at most $q+1$ in total. Divide by $g\ge q+1$.
+\end{proof}
+
+\subsection{Non-Hermitian winding, boundary modes and unitary returns}
+
+For $p_d(u)=u+\cdots+u^d$ the point-gap winding on the positively
+oriented unit circle is $\mathcal W_{1+qp_d}(0)=d$.
+Indeed $(1-u)(1+qp_d)=1+(q-1)u-qu^{d+1}$ has no root outside the
+closed disk by the triangle inequality, and its sole boundary root is
+the simple root one. Cutting the seam has a quantitative effect.
+For $f=p_d-z$ with no boundary zero let $W$ count its interior roots,
+and $m,M'$ be the minimum and maximum of $|f|$ on the circle. For the
+backward shift $S$ put $C=S|_{\ker f(S)}$ and write $J_N$ for its
+open $N$-site shift. In increasing singular-value order, $N\ge W$,
+\[
+ m s_j(C^N)\le s_j(f(J_N))\le M's_j(C^N)\quad(j\le W).
+\]
+The remaining values belong to $[m,M']$. Indeed the adjoint of $f(S)$
+is Hardy multiplication, giving bounds $m,M'$ times distance to the
+kernel. Factoring $f$ gives a $W$-dimensional kernel of geometric
+sequences and their derivatives. The squared distance form on the first
+$N$ sites has the same exceptional eigenvalues as the squared tail form
+on the kernel, by exchanging the two projection factors. The tail is
+$C^N$. Applying the spectral radius formula to all exterior powers gives
+$\lim_N s_j(f(J_N))^{1/N}=|\alpha_j|$ for interior roots ordered by
+modulus, including multiplicities. These are the individual exponential
+decay rates of the boundary modes in the non-Hermitian skin effect.
+
+\begin{theorem}[Two Bloch windings]
+For $b$ base types and integral arc displacements $a_e$ put
+$B(u)_{ij}=\sum_{e:i\to j}u^{a_e}$ and $F(t,u)=\det(I-tB(u))$.
+Coalesce identical triples. For integers $m\ge1$, $L>b$ the windings
+about zero on a sufficiently large circle of
+\[
+ F(x,x^{-L}),\qquad F(x^{1-Lm},x^{Lq})
+\]
+both vanish exactly when $0<a(C)<m|C|/q$ on every simple directed
+cycle, with $a(C)$ its total displacement. The $m$-sheet lift advancing
+by $a_e\bmod m$ is then $q$-free and satisfies weighted CH. If
+$bm=1+q\delta^+>1$, its simple graph is $I(bm,\delta^+)$.
+\end{theorem}
+\begin{proof}
+Each large-circle index is the largest exponent. The replacements of
+$t^ku^h$ separate pairs since reduction modulo $L$ recovers $k$.
+The two zero tests impose the stated strict cone on nonconstant terms.
+The cycle expansion proves necessity of the support restriction, and
+$-\log F=\sum_{k\ge1}t^k\tr(B(u)^k)/k$ recovers all cycles without
+cancellation since the cone is additive. No positive return of length
+at most $q$ can have displacement divisible by $m$.
+
+Let $D$ be the maximum cycle mean, zero for an acyclic base.
+Longest and shortest path potentials give
+$\ell_j+a_e>\ell_i$, $r_j+a_e\le r_i+D$ respectively, by using costs
+$1/(2b)-a_e$ and $D-a_e$. Perturb the left ends to be distinct modulo
+one and translate the right ends to make intervals. Enlarge to all
+integral shifts satisfying both inequalities. Among all translates of
+$[\ell_i,r_i]$ keep the inclusion-minimal types. A discarded column
+injects into a surviving column by translating to a contained interval.
+On survivors both endpoint orders agree strictly. Choose the farthest
+allowed surviving successor of each type, using a singleton row if none
+exists. Along a cycle of $h$ choices the half-open right-end segments
+concatenate to integral length $H\le hD$. Every target type occurs
+$H$ times there, bounding every incoming count from those rows.
+Uniform mass on all sheets of the selected types gives
+$v_q\le(1+qH)/(mh)\le1$. In the singleton case take $H=0$.
+
+Summing the column bounds yields $\delta^+/b\le H/h\le D$. At tight
+order $1/b\ge m-qH/h\ge1/h\ge1/b$, forcing $h=b$, $H=\delta^+$.
+A maximizing simple cycle gives $m-qD\ge1/b$ too. All steps of the
+chosen tour therefore have right-end length $D=\delta^+/b$. Coprimality
+makes the endpoints a translate of $b^{-1}\Z$. All of the next
+$\delta^+$ sites must be used, giving the promised labeling.
+\end{proof}
+
+There are two distinct unitary realizations. For a stationary walk
+of positive stationary law $\pi$ set $L=D_{\sqrt\pi}PD_{\sqrt\pi}^{-1}$. In arc space let $X,Y$ be
+the isometries of square roots of the conditional outgoing and reversed
+incoming laws, so $X^*Y=L$. For the Szegedy product~\cite{SzegedyWalk}
+$U=(2XX^*-I)(2YY^*-I)$, singular planes give the Chebyshev identity
+\[
+ X^*U^kX=\mathsf T_k(2LL^*-I),\qquad
+ \mathsf T_k(\cos t)=\cos kt .
+\]
+Indeed the reflections rotate by $2\arccos\sigma$ at singular value
+$\sigma$, giving two negative lines at zero and one common fixed line
+at one. A finite permutation $U_0$ admits an isometry $J$
+with $J^*U_0^kJ=L^k$ for $0\le k\le q$. Give each stationary word of
+length $q+1$ its path probability, as an edge from prefix to suffix of
+length $q$. Decompose this circulation into weighted cycles. Advance
+around each cycle and embed $e_i$ by the indicator of first letter $i$
+divided by $\sqrt{\pi_i}$ in the weighted space. The lagged joint laws
+prove the assertion.
+
+\subsection{Firing, marked groups and exterior products}
+
+Write $L=D_{d^+}-A$ and use outgoing divisor equivalence modulo
+$L^\top\Z^n$. Gonality is the least degree of an effective divisor
+whose class can put a chip at each prescribed vertex while remaining
+effective. For $2\le d<n$,
+\[
+ \operatorname{gon} I(n,d)
+ =\min\left\{\binom{d+1}{2},\,n-\lfloor n/d\rfloor\right\}.
+\]
+For the two upper bounds fire cyclically from the configuration
+$d,d-1,\ldots,1,0,\ldots,0$, or place one chip except at
+$\lfloor n/d\rfloor$ holes of cyclic spacing at least $d$ and add
+$L^\top\one_{\rm holes}$ to cover the holes. Below the triangular
+degree stabilization is compulsory. In an infinite game all vertices
+fire, and ordering by last firing after a full cover leaves a chip for
+each backward arc, at least the triangular number by the first $d$
+vertices. For a stabilized divisor $E$ and each zero $i$, write an
+effective representative positive there as $E+L^\top u$ with
+$\min u=0$. Then $U_i=\{u>0\}$ contains $i$ and each outside $j$ has
+$E_j$ at least the number of its predecessors in $U_i$. Hence no $U_i$
+contains $d$ consecutive sites, by stability.
+
+Read $E$ periodically, marking a zero or a site with more preceding
+marks in its $d$-window than chips. Start with an empty window.
+Until the next restart at a zero with empty window, all marks belong
+modulo $n$ to the initial zero's $U_i$. In the eventually periodic
+tail of period $P$ divisible by $n$, let alternating marked and
+unmarked runs have lengths $a_i,b_i$. An unmarked site costs at least
+one, the first after run $i$ at least $a_i$, and at least $a_i+1$
+if $b_{i-1}+a_i<d$. Thus $P\deg E/n\ge P-P/d$, proving the formula
+by integrality. With no marks every site already costs one.
+
+At $n=qd+1$ the marked score group $\operatorname{Jac}_q=\Z^n/M\Z^n$
+has order
+\[
+ |\operatorname{Jac}_q(I(n,d))|=n^2\kappa(I(n,q-1)),
+\]
+where $\kappa$ counts arborescences toward a fixed root. For the cyclic
+shift $P$ put $S=A$, $Y=P^d$, $S_q(X)=\sum_{j=0}^{q-1}X^j$.
+The identities $S_q(Y)S=J-I$, $M=J+(qI-S_q(Y))S$ give a relabeled
+Laplacian $K=qI-S_q(Y)$. On the degree-zero lattice $U$, $S$ is
+unimodular by multiplying $\zeta(1-\zeta^d)/(1-\zeta)$ over
+nonconstant modes. Degree modulo $n$ gives quotient $\Z/n$ with kernel
+$U/KU$. In that kernel the map to $U/K\Z^n$ has kernel $\Z/n$ generated
+by $\one-Me_0=-KSe_0$, since $\gcd(d,n)=1$. The middle quotient is the
+ordinary critical group of the dual interval.
+
+On a strong graph let $L^\top\pi=0$ with primitive positive integral
+$\pi$ and $P_0=\sum\pi_i$. For the killed solution $u_v=0$,
+$(Lu)_i=1$ off $v$, pairing gives
+$1+\sum_{j\in O(v)}u_j=P_0/\pi_v$. Thus potentials vanishing at their
+roots with $Lf\le1$ off the root and $\sum_{O(v)}f_j\ge qd_v$ for
+each $v$ certify $\pi/P_0$ by positivity of the killed inverse.
+More generally one may remove $0\le r\le\pi$ of mass at most $P_0-C$,
+$C>0$, provided
+$q\sum_{I(v)}r_i\ge((1+qd_v)\pi_v-C)_+$ for every $v$. Indeed
+$M^\top\pi=((1+qd_v)\pi_v)_v$, so the normalized remainder is dual.
+
+The order $h$ of the mark $[\one]$ is the common denominator of
+$x=M^{-1}\one$ in lowest simultaneous terms. If $x>0$ and exactly
+$s>0$ out-degrees exceed $d=\delta^+$, then
+\[
+ h\ge 1+qd+q^{1+\lfloor q/s\rfloor}.
+\]
+Put $a=1+qd$, $c_i=d_i-d$. The equation
+$\one-ax=qM^{-1}c$ makes $h-ahx_i$ divisible by $q^{r+1}$ at distance
+$r$ from the exceptional set, by finite geometric expansion modulo that
+power. At an exceptional vertex the sum of $\one-ax$ over successors
+is $c_i-1/q+ax_i/q>0$. Choose a positive successor and return by a
+shortest path to the set, possible since infinite distance forces
+zero. A cycle of these choices has at most $s$ segments and length
+at least $q+1$. Its longest segment gives the bound at its first
+successor. This is an obstruction on the marked Smith data.
+
+\begin{proposition}[Exterior rigidity]
+Put $\omega_i=\bigwedge_{j\in O(i)}e_j$. If at each $v$ one can find
+$q$ distinct rows $S_v$ with $e_v\wedge\bigwedge_{i\in S_v}\omega_i\ne0$,
+then $v_q\le1$. Attainment by a positive law forces $I(qd+1,d)$.
+\end{proposition}
+\begin{proof}
+The selector $T$ has row sum $q$ and $TA\le J-I$ by disjointness.
+A stationary law of $T/q$ is dual. At positive equality it equalizes
+and is strictly positive, since each coordinate numerator of
+$M^{-\top}\one$ is one modulo $q$. Hence $TA=J-I$, both factors
+are invertible, and $A$ has constant row sum $d=(n-1)/q$.
+In $S_v$ each vertex except $v$ has one parent. Short cycles are
+forbidden, so $v$ belongs and is the root. A tail covering a predecessor
+of $v$ must be at depth at least $q-1$. Thus the tree is one path
+from $v$ with first successor $f(v)$ and last vertex $l(v)$, and
+$I(v)=O(l(v))$ by summing inclusions. A predecessor of $f(v)$ other
+than $v$ can only be covered by $v$, by girth. Hence
+$I(f(v))=\{v\}\cup(O(v)\setminus\{f(v)\})$, making $f$ injective by
+orientation. Invertibility of $A$ now identifies $S_{f(v)}$ by removing
+$v$ and adding $l(f(v))$. The paths concatenate. Summing $TA=J-I$
+over any $f$-orbit $C$ gives $\one_C^\top M=|C|\one^\top$, hence
+$C=V$ modulo $q$. Label $f^j(v)$ by $jd\bmod n$. Interval rows satisfy
+the same recurrence
+$\one_{O(f^q(v))}=\one_{O(v)}+e_v-e_{f(v)}$.
+Their difference is constant since $f^q$ is transitive, and vanishes
+on the diagonal.
+\end{proof}
+
+For the path algebra $E$ truncated at length $q+1$,
+$\dim HH^1(E)_j=\sum_{i\to k}(A^{j+1})_{ik}$ for $1\le j<q$.
+Indeed derivations normalized to vanish on vertex idempotents send
+arrows freely to parallel paths, and the remaining inner derivations
+have degree zero since there are no short loops. Thus
+$HH^1(E)_{>0}=0$ excludes every bypass through length $q$. In a
+sinkless graph the first $q$ tails of a walk give the exterior criterion,
+since a common successor would produce a bypass. A sink gives a dual
+directly.
+
+\subsection{Edge algebras, equilibrium and cyclic projections}
+
+The relations of the graph $C^*$-algebra and the Leavitt path algebra
+give the vertex presentation of $K_0$ by $(I-A^\top)E$, where $E$
+inserts the nonsink coordinates. In a substitution
+$A=H+UBU^\top$, with $H$ block diagonal, $B$ the base and $U$ the
+fiber incidence, an equivalent integral presentation and the equations
+for gauge-invariant KMS vertex masses~\cite{GraphKMS} at $z=e^{-\beta}$ are
+\[
+ \begin{pmatrix}(I-H^\top)E&UB^\top\\ U^\top E&I\end{pmatrix},
+ \qquad
+ (I-zH_i)m_i-z\one_i(Ba)_i=\varepsilon_i,\quad
+ a_i=\one_i^\top m_i .
+\]
+Here $m,\varepsilon\ge0$, $\sum a_i=1$, and the defects vanish at
+global nonsinks for graph states. The first formula follows by integral
+block shears and retains the unit $(\one,0)$. The second follows by
+summing the KMS cylinder weights $z^{|\gamma|}m_{r(\gamma)}$ at each
+vertex. It remains meaningful at poles of a fiber resolvent.
+
+Write $C(f)$ for the integral companion of a monic polynomial. The
+interval vertex relations give
+$\Z[Y]/(F_d,Y^n-1)$ with $F_d=Y^d-\sum_{j<d}Y^j$ using the inverse
+shift. For $n=qd+1$, $Z=2-Y$ satisfies $ZY^d=1$ in the first quotient.
+Consequently $K_0$ is presented by either $I-C(F_d)^n$ or
+$F_d(2I-C(Z^q+Z-2))$, of smaller size $\min(q,d)$.
+For $I(m,t)[C_s]$, $m=qt+1$, $s=q+1$, let
+$a=0$ unless $s\equiv2\bmod4$, in which case put
+$a=\gcd(m,t+1)-[\nu_2(m)\ge\nu_2(t+1)]$. The group is
+\[
+ (\Z/2)^a\oplus(\Z/(s^2/2))^a\oplus
+ (\Z/s^2)^{m-1-a}\oplus\Z/(s^2t),
+\]
+omitting the first two blocks when $a=0$. Indeed with first generators
+$g$ and fiber sums $h$ the cycle recursions give
+$sg=(I+\binom s2 B)h$, $sBh=0$. Successive row differences give Smith
+diagonal $1,\ldots,1,t$ for $B$. At primes dividing $s$ the first
+coefficient of $h$ is invertible except possibly at two when
+$\nu_2(s)=1$. There the nullity of $I+B$ is the degree of
+$\gcd(X^m-1,\sum_{j=0}^tX^j)$ over $\F_2$, namely $a$.
+On the part with $B$ invertible each lost pivot splits a factor of
+order four into two of order two. If $t$ is even the constants split
+off by $J/m$ at two and carry the last factor. At primes away from $s$
+one eliminates $g$ directly.
+
+\begin{theorem}[Cyclic layers and representatives]\label{thm:op-layers}
+A terminal strong component graded by $h>q/2$ cyclic layers, with all
+arcs advancing one layer, gives $v_q\le1$. On a strong graph so graded
+with $2\le h\le q$, equality forces $q=2h-1$ and $C_{2h}$.
+More generally take disjoint nonempty representative sets $S_i$,
+$i\bmod h$, $h\ge2$, and disjoint blocks $B_s\ni s$. Require that
+each $u\in B_s$ reach $s\in S_i$ within $b_i$ steps and every arc
+from $S_i$ land in a block of $S_{i+1}$. Then $v_q\le1$ if
+$h+\sum b_i\le q\le2h-1$.
+\end{theorem}
+\begin{proof}
+For $h>q$ a stationary law on a nonsingleton terminal component puts
+$1/h$ on each layer, giving the dual. Sinks are immediate. Otherwise
+assume sinklessness and let a probability have minimum score $c\ge1$.
+Each layer has at least two points since an $h$-return is forbidden,
+and its mass $W_i$ is positive. Write $m_i$ for its largest atom and
+$\alpha_i$ for the smallest outgoing mass in it divided by $W_{i+1}$.
+From $x$ in layer $i+1$ follow $h-2$ steps to $y$. Then $I(x)$ and
+$O(y)$ are disjoint. Averaging over $x$ within its layer and reversing
+the sums gives $\alpha_i+\alpha_{i-1}\le1$. Also some preceding row
+misses the largest atom, by following $h-1$ steps from it. Hence
+$c-m_i\ge c-W_i+(c-m_{i-1})/q$. Iteration gives
+\[
+ \frac h2\ge\sum_i\alpha_i\ge\sum_i\frac{c-m_i}{qW_{i+1}}
+ \ge\sum_{k\ge0}q^{-k-1}\sum_i\frac{c-W_{i-k}}{W_{i+1}}
+ \ge\frac{h(hc-1)}{q-1}.
+\]
+The last bound uses $\sum1/W_i\ge h^2$ and arithmetic--geometric
+means on cyclic ratios after expanding $1-W_{i-k}$. Thus $c=1$ and
+$q=2h-1$. Equality gives $W_i=1/h$, $m_i=1/(2h)$ and $\alpha_i=1/2$.
+Every positive tail attains the minimum outgoing mass by equality in
+averaging, hence has mass $m_i$. The two supported points per layer
+map bijectively to the next two, since a constant map gives a fixed
+point after a turn. The total permutation swaps them. Each outside
+row must hit both next supported points, so an arc leaving the support
+would close an $h$-return. Strength proves rigidity. Finally compress
+each representative arc to its target representative. An $h$-return
+would lift within $h+\sum b_i$ steps, and block masses only increase
+representative scores. Apply the preceding inequality.
+\end{proof}
+
+\paragraph{What the abstract algebras forget.}
+Blow up $C_{q+1}$ by independent sets of sizes $(1,5,8,2,\ldots,2)$
+or $(2,2,10,2,\ldots,2)$ with the same $q-2$ trailing twos.
+Writing $P=40\cdot2^{q-2}$, both have characteristic polynomial
+$X^{n-q-1}(X^{q+1}-P)$ by restriction to cell constants, hence equal
+finite Brown measures. Vertex elimination gives $K_0=\Z/(P-1)$
+with unit a generator, $K_1=0$ for the graph $C^*$-algebra and
+signed determinant $1-P$. The finite purely infinite simple graph
+classification theorems of Kirchberg--Phillips and
+Abrams--Louly--Pardo--Smith give unital $C^*$-isomorphism and ring
+isomorphism over a common field respectively. Yet minimum degrees are
+one and two. With sizes $m_i$ the game value is $1/\sum x_i$ where
+$q x_{i+1}=1-x_i/m_i$ by uniformization and the positive cyclic
+recursions in both directions. Iterating once around, the differences
+of the sums of consecutive reciprocal products of length $k$ are
+$9/40$ at one, $(15/40)2^{1-k}$ for $2\le k\le q-1$, and zero at
+zero and $q$. Their sum weighted by $(-1/q)^k$ is strictly negative,
+so the first value is larger.
+
+\paragraph{Tracial bounds.}
+For a contraction $a$ in a finite tracial von Neumann algebra with
+$\tau(a^j)=0$ through $1\le j\le q$, set $L=q+1$, $r=|z|<1$.
+The Fuglede--Kadison determinant satisfies
+\[
+ (1-r^L)^{1/L}\le\Delta(1-za)\le(1+r^L)^{1/L}.
+\]
+Indeed $H=\tau((1+za)(1-za)^{-1})$ has positive real part, so
+$f=(H-1)/(H+1)$ satisfies $|f|\le r^L$ by repeated Schwarz.
+Integrate $r\partial_r\log\Delta=-\Re(f/(1-f))$ using the two real
+extrema on that disk. The cyclic shift gives both endpoints by phase
+choice. For $T=D_{\sqrt w}AD_{\sqrt w}$, $w$ a probability, a mixed
+word of length $2\le k\le q$ has ordinary trace between zero and
+$e/k!$, where $e$ counts linear extensions of its cyclic edge
+constraints, reversing the starred steps. Indeed condition on the
+unordered independent samples in the trace expansion and distinguish
+repeated occurrences. Their induced order is acyclic, so at most $e$
+arrangements contribute. Uniform transitive tournaments attain the
+bounds simultaneously in the limit.
+
+As $d\to\infty$ at fixed $q$, the unscaled interval bulk tends weakly
+to $B_q=-1/S_q(u)$ for a Haar unitary $u$, by the dual interval identity
+off constants and Riemann sums. The poles are logarithmically integrable.
+For the Mahler measure
+$\mathfrak M(f)=\exp\int_0^1\log|f(e^{2\pi i t})|\,dt$,
+Jensen's formula gives $\mathfrak M(S_q)=1$. Consequently
+$\Delta(z-B_q)=\mathfrak M(1+zS_q)$.
+
+For a cyclic $L$-block shift $X$ with successive bounded weights $x_i$
+in the same tracial algebra and $P=x_0\cdots x_{L-1}$,
+$\Delta(z-X)^L=\Delta(z^L-P)$ in normalized block trace. Eliminate
+$L-1$ scalar pivots to leave $z-z^{1-L}P$, and use multiplicativity
+at zero on the block diagonal $X^*X$.
+
+\subsection{Quantum relations and quantum symmetries}
+
+For a matrix subspace $\mathcal V\subset M_n(\C)$ use
+$\Phi(R)=\sum_s K_sRK_s^*$ with a Hilbert--Schmidt orthonormal basis
+of $\mathcal V$. Its Choi matrix is the orthogonal projection onto
+the vectorized subspace. The superoperator trace of $\Phi^k$ sums
+squared absolute traces of length-$k$ Kraus words. Its vanishing through
+$q$ defines the noncommutative return condition. With $T=\mathrm{id}+q\Phi$,
+the density game is
+\[
+ v_{\rm nc}=\max_{\rho}\lambda_{\min}T(\rho)
+ =\min_{\sigma}\lambda_{\max}T^*(\sigma)
+\]
+over positive semidefinite trace-one matrices by bilinear minimax.
+For arc matrix units, taking diagonals recovers the classical game.
+
+\begin{theorem}[Sharp failure on a matrix factor]
+At $n=qd+1$ the largest canonical value under the return condition
+and irreducible unitary conjugation symmetry is $1+(n-1)/n^2$.
+Every proper return-free extension of the matrix-unit space of
+$I(n,d)$ already has value greater than one.
+\end{theorem}
+\begin{proof}
+Let $X$ be the backward shift and $Z$ the clock of successive $n$th
+roots of unity. Take $X^aZ^b$ for $1\le a\le d$ and arbitrary $b$,
+together with $Z,\ldots,Z^d$. Labels add up to scalar phase and no
+sum of one through $q$ labels vanishes. Shift and clock act irreducibly.
+For any such symmetry, $m=\dim\mathcal V$ gives
+$\Phi(I)=\Phi^*(I)=(m/n)I$, hence $v_{\rm nc}=1/n+qm/n^2$.
+Here $m=d(n+1)$.
+
+For the upper bound put $S=\C I+\mathcal V$ and denote bilinear trace
+annihilators by a superscript $\circ$. Minimize
+$b(L)=\dim SL-\dim L$ over $I\in L\subseteq\mathcal V^\circ$.
+Submodularity gives a least minimizer $K$ of boundary $\kappa$.
+Pairing $SK$ with $\mathcal V$, the left kernel contains $K+\mathcal V$,
+so $R=K\cap\mathcal V\cap(\mathcal V K)^\circ$ has dimension at least
+$m-\kappa$. For $a\in R$, $K+Ka$ and $H=\{x\in K:xa\in K\}$ are
+admissible. With $F=\{x:xa=0\}$, rank-nullity gives
+\[
+ b(K\cap Ka)=b(H)-\dim(SH\cap F)+\dim(K\cap F)\ge b(Ka).
+\]
+Submodularity forces equality and $H=K$. Thus $KR\subset K$ and all
+positive words in $R$ are traceless. Their span is a nil algebra by
+Newton identities. It has a nonzero common kernel, since for $u\ne0$
+minimizing the dimension of its image under this algebra, a nonzero
+$v$ in that image would have the same image and satisfy $v=Bv$ for
+some nilpotent $B$. The kernel is invariant by uniqueness of $K$.
+Irreducibility forces $R=0$. Each $S^{j-1}$ is admissible for
+$j\le q$, giving $1+qm\le n^2$.
+
+Every missing off-diagonal interval unit has a reverse path of length
+at most $q-1$, forcing its entry to vanish in any extension by trace
+pairing. The extensions are precisely $\mathcal V_D\oplus\diag W$
+with $\sum_i w_i^k=0$ for $w\in W$, $1\le k\le q$, by polarization
+and deletion of diagonal letters. The preceding dimension argument in
+the diagonal algebra gives $q\dim W\le n-1$ since it contains no
+nonzero nilpotents. The original $T$ is invertible and has faithful
+equalizers $x=y=I/n$. A proper extension adds a nonzero completely
+positive map $\Psi$. Set $F=\Psi(x)$, $a=1/\tr(yF)$ and
+$H=T^{-1}(I-aF)$. Then $\tr H=0$ and for small $\epsilon>0$,
+$x+\epsilon H\succeq x/2$ has score at least
+$(1+\epsilon)I+(1/2-\epsilon a)F$.
+\end{proof}
+
+\paragraph{Classical vertices with quantum symmetry.}
+Let $C(\operatorname{QAut}(D))$ be universal for a magic unitary
+$U=(u_{ij})$ commuting with $A$. Rows and columns are partitions of
+unity by projections~\cite{QPerm}. If every entry is nonzero, a state taking value
+one on $u_{yx}$ gives the matrix of Theorem~\ref{thm:op-root} by
+slicing $U$. Thus quantum vertex-transitivity implies classical
+weighted CH. More precisely, among strong $q$-free graphs,
+\[
+ \mathrm{VT}\subsetneq\mathrm{QVT}\subsetneq
+ \{\text{homogeneous coherent closure}\}\subsetneq
+ \{\text{root transport}\}.
+\]
+The scalar commutant satisfies
+$(B_{ij}-B_{ab})u_{ia}u_{jb}=0$, by multiplying $BU=UB$ on both
+sides by entries. This gives a coherent algebra, homogeneous under
+quantum transitivity. In a homogeneous coherent algebra the relations
+from a root form an equitable partition independent of the root by the
+intersection numbers. Matching cells uniformly gives root transport.
+
+For each symmetric regular adjacency $X$ below, of degree $r>1$, take
+$S\otimes I+S^2\otimes X+S^3\otimes J$ on $3q+1$ cyclic layers,
+where $S$ advances one layer. Step sums give girth and the joins give
+strength. Common target counts on the three arc types are $r,1,0$,
+so level sets recover each summand and hence $I\otimes X$.
+Positive symmetries lift by layer rotations.
+\begin{enumerate}
+\item Use the disjoint union of two constraint graphs of a three-by-three
+sign square with all context products positive, or just the last column
+negative. A vertex assigns signs to a row or column with prescribed
+product. Join disagreeing assignments on shared cells. The components
+differ by existence of an independent six-set. Each is transitive by
+permuting contexts and correcting signs along a spanning tree of
+$K_{3,3}$, then flipping four-cycles. With $F$ the two-point flip and
+$Z=\diag(1,-1)$, the observable array
+\[
+ \begin{pmatrix}
+ F\otimes I&I\otimes F&F\otimes F\\
+ I\otimes Z&Z\otimes I&Z\otimes Z\\
+ F\otimes Z&Z\otimes F&-FZ\otimes FZ
+ \end{pmatrix}
+\]
+has commuting contexts with exactly the second sign pattern. Between
+assignments $a,c$ of the same context take the joint projection for
+signs $a_ec_e$, zero across contexts. Orthogonality for incompatible
+signs gives a magic intertwiner exchanging the two components.
+\item Take the disjoint union of the $4$ by $4$ rook graph and the
+Shrikhande graph. Their parameters $(16,6,2,2)$ give a homogeneous
+coherent partition by equality, adjacency, other same-component pairs
+and different components. Rooted ordered four-clique counts are
+$12$ and zero, respectively. These counts are fixed by magic symmetry
+by the planar homomorphism theorem of Man\v cinska and Roberson
+applied to rooted $K_4$.
+\item Take two six-site systems, coloring a hexagon in one and two
+triangles in the other blue, all remaining pairs red. At each site use
+labels $a,b\in\F_2^2$, assigning the two blue edges coordinates $a,b$
+and the three red edges the three nonzero linear forms of $a+b$.
+Join across red edges for equal bits and across blue for two-bit symbols
+summing to $0$ or $1$ modulo four. These coordinates are pairwise
+independent. Splitting the root site into singletons, the other five
+sites by their coordinate facing it, and keeping the opposite system
+whole gives common rooted equitable partitions. Indeed translating root
+labels by bits changes each blue symbol by $s\mapsto\pm s+c$, which
+can be compensated at the other end. Yet the entries of $X^3$ on red
+and blue edges differ. After subtracting $J_{16}/2$ on each site pair,
+mixed products through three sites vanish by independence, and the
+centered test cubes are respectively $64$ and $32$ times their blocks.
+Thus coherent closure recovers blue, whose cube has diagonal zero on
+the hexagon and $64$ on the triangles.
+\end{enumerate}
+
+For $n\ge2d+1$, the level $d-1$ of $AA^\top$ on interval arcs
+recovers step one. Thus the quantum automorphism algebra is $C(\Z_n)$.
+For a doubly regular loopless fiber $H$ of size $m$,
+\[
+ C(\operatorname{QAut}(I(n,d)[H]))\cong C(\Z_n)\otimes
+ \Bigl(*_{i=0}^{n-1} C(\operatorname{QAut}(H))\Bigr).
+\]
+Indeed common target count at least $md$ recovers fibers. Block sums
+then form the rotation matrix with central entries $z_{j-i}$, and
+the universal entries factor as $z_{j-i}p^i_{ab}$ with independent
+magic symmetries $p^i$ of $H$, giving both universal maps.
+A local $S_4^+$ action fixing the complement exists precisely on four
+two-sided open twins, by specialization to transpositions and the
+converse block calculation. Its exclusion on strong tight out-regular
+graphs is equivalent to literal CH. For the reverse implication start
+from a trimmed strong regular failure, blow up independently fourfold,
+and write $n,d$ for the new order and degree. Put $l=qd-n+1$, make
+$l+1$ slots at every vertex and add $l^2$ copies of one head $v$.
+Along one arc $u\to v$ redirect from positive slot $i$ to positive
+slot $j$ into the extra copy $(i,j)$. Order is now $q(l+1)d+1$,
+projection excludes short cycles and slot zero ensures strength.
+The slot-zero clones of a third original vertex remain four two-sided
+twins. The forward implication follows from the tight-twin equivalence.
+
+\paragraph{Choi bounds and substitution.}
+For an operator system $\mathcal S$ use the stabilized theta of Duan, Severini and Winter~\cite{DSW}. Define $\widetilde\vartheta$ by
+minimizing $\|\Tr_1Y\|$ over $Y\in\mathcal S\otimes M_n$ dominating
+$|I\rangle\langle I|$ in vectorized notation. For a Hermiticity-preserving
+map $\mathcal X$ with Hilbert--Schmidt matrix $L$, maximize $\tr H$
+under
+\[
+ C_{T\circ\mathcal X}\succeq I\otimes\bar H,\qquad
+ \max_{Y\in\mathcal S\otimes M_n,\ Y\succeq0,\ \Tr_1Y\preceq I}
+ \tr(YL)\le1 .
+\]
+Take successively sums of $|W\rangle\langle W|$ for $W\succeq0$,
+then $L\succeq0$ with $C_{\mathcal X}\succeq0$, then $L\succeq0$.
+The directed Duan--Severini--Winter sandwich is
+$v_{\rm nc}\le\Xi_0\le\Xi_1\le\Xi_2\le v_{\rm nc}\widetilde\vartheta$.
+An optimal density square gives the lower bound by the partial trace
+constraint. A dual optimal $\sigma$ bounds $\tr H$ by
+$\langle T^*(\sigma)|L|I\rangle$. Apply Cauchy--Schwarz with a theta
+minimizer divided by $\widetilde\vartheta$ and its congruence by
+$I\otimes\overline{T^*(\sigma)}/v_{\rm nc}$.
+
+For the interval shadow put $e=d+1$, $N=n/\gcd(n,e)$, $D=e/\gcd(n,e)$.
+For $n\ge2e$, the cycle-power formula of Bachoc, P\^echer and Thi\'ery
+gives, with $X=\exp(2\pi i u/N)$, $Du\equiv-1\bmod N$,
+\[
+ \vartheta=N\frac{[Y^{D-1}]P(Y)}{P(1)},\qquad
+ P(Y)=\prod_{j=1}^{D-1}(Y-X^j)(Y-X^{-j}).
+\]
+For $n=2e-1$ the shadow is complete. Finally quantum substitution uses
+external rectangles $\mathcal V_{ab}\otimes\operatorname{Hom}(K_b,K_a)$
+and internal $I_{n_a}\otimes\mathcal W_a$. Traces factor after deleting
+internal identities, and matrix units lift every external return.
+The outer density game replaces its diagonal coefficient on block $a$
+by the inner value computed with $q/n_a$, since the normalized internal
+identity is $I_{n_a}/\sqrt{n_a}$. Tensoring the outer primal and dual
+strategies with the respective inner optimizers gives the two bounds,
+including against entangled competitors.
+
+\subsection{Score sections, tropical rank and neighborhood volumes}
+
+Consider the score polytopes $K=\{x\in\Delta:Mx\ge\one\}$ and
+$Q=\{y\in\Delta:M^\top y\le\one\}$. Under substitution their projections
+to fiber masses are the same sections for
+$\diag(v_q(H_i))+qA_G$. Above $s$ the first section is a product
+of nonnegative child vectors of mass $s_i$ with
+$M_i u_i\ge(1-q s(O_G(i)))\one$, and the second uses transposition,
+predecessors and reversed inequality. This proves the formula even
+at zero masses. Solving the sum constraint and all possible independent
+active equations gives affine child vertices in $s$. Each tuple of
+choices cuts out a feasibility polytope of totals. The full section is
+the convex hull of the affine images of their vertices, hence a
+projection of their Cayley polytope. For an exact Hilbert basis,
+triangulate by pulling, homogenize each vertex on its primitive integral
+ray, and list these rays and all nonzero lattice points of the half-open
+fundamental parallelepipeds. Retain those admitting no decomposition
+into two positive grades. Indeed subtracting integer parts of cone
+coordinates proves generation, and every smaller grade is bounded.
+
+The distance polytrope of a strong graph is the min-plus hull of the
+distance rows, pinned at $x_0=0$. Its description $x_j-x_i\le1$ on
+arcs follows from $x_j=\min_i(x_i+d(i,j))$. Ordering fractional parts
+within each integer translate of the unit cube gives a unimodular
+triangulation, since the walls are integral differences and consecutive
+vertex differences are coordinate vectors. For complete cyclic joins
+of independent cells of sizes $a_i$ around $C_g$, the Ehrhart count is
+\[
+ [z^{gt}](1-z)^{-n}\prod_i A_{a_i}(z),\qquad
+ A_b(z)=\sum_{\sigma\in\mathfrak S_b}z^{\operatorname{des}(\sigma)}.
+\]
+Indeed the ranges and slacks from one cell minimum to the next maximum
+sum to $gt$ and determine the minima up to translation. Range $h$ in
+a cell of size $b$ gives $(h+1)^b-2h^b+(h-1)_+^b$ possibilities by
+inclusion-exclusion. Sorting labels with ties broken by index gives the
+Eulerian series for $(h+1)^b$ and each slack contributes $(1-z)^{-1}$.
+
+\begin{theorem}[Minimum tropical rank]
+For a nonsingleton strong graph write $A^\infty$ for zero on arcs
+and $+\infty$ elsewhere. Its tropical rank is at least the girth $g$,
+with equality exactly for complete cyclic joins of independent cells.
+In that case $v_q\le(q+1)/g$.
+\end{theorem}
+\begin{proof}
+A shortest cycle $(c_i)$ gives a uniquely matched square. If no larger
+one exists put $P(v)=\{i:c_{i-1}\to v\}$, $S(v)=\{i:v\to c_i\}$.
+For each arc $u\to v$, $S(u)\cap P(v)$ is nonempty, else adjoining
+row $u$ and column $v$ gives a unique extension. For cycle endpoints
+this follows directly. Thus both sets are nonempty. For $i\in P(v)$
+and $j\in S(v)$, girth forces $j=i$ or $i+1$. A singleton intersection
+would give a unique extension by row and column $v$ for exterior $v$,
+and two common indices are impossible. Hence $P(v)=\{i\}$,
+$S(v)=\{i+1\}$. Arcs advance one layer. A missing successive arc
+gives a uniquely matched two-by-two block with the two cycle
+representatives, again extending the square. Conversely the $g$
+rectangles bound rank from above and uniform mass on representatives
+gives the load bound.
+\end{proof}
+
+For numerical blocking, $P=\{x\ge0:Mx\ge\one\}$ is integral exactly
+when every nonsink points to a sink. Then $P$ is the orthant translated
+by the sink indicator. Conversely cap an integral unit-cost optimum to
+an indicator. Complementary slackness forces every positive dual row to
+be a selected tail with no selected successor. Each selected column
+therefore receives only its own dual unit, which forbids any exit.
+Under column deletion (remove incident rows) and contraction (erase
+the column), the sole minimally nonintegral numerical minor is $[q]$
+up to redundancy. Mark singleton unit constraints and discard satisfied
+rows. On a minimal remaining support all rows have a common coefficient
+$q$ somewhere, since different unit positions would give a digon.
+Deleting outside columns and contracting the rest except that position
+gives $[q]$.
+
+For an induced-minimal failure set $C=M-J$, $B=C^{-1}$. The inverse
+is nonnegative since a direction $Cz\ge0$ with a negative coordinate
+would carry a positive strict witness to the boundary. Its off-diagonals
+are positive by $\operatorname{adj}(C)\equiv(1-n)I+J\bmod q$.
+For each deletion $i$ with $B_{ii}>0$ one common probability $\alpha$
+on the remaining indices must satisfy
+\[
+ \sum_{j\ne i}\alpha_j
+ \frac{B_{ik}B_{ji}-B_{ii}B_{jk}}{B_{ji}}\ge0\qquad(k\ne i).
+\]
+Indeed extend the deletion dual by zero and write
+$C^\top p=t e_i-z$, $z\ge0$, $z_i=0$. Pairing with a strict witness
+gives $t>0$. Solve for $p$, taking $\alpha_j=z_jB_{ji}/(tB_{ii})$.
+If $B_{ii}=0$ this forces $z=0$. Jacobi's identity identifies the
+numerators with signed complementary minors divided by $\det C$.
+Transposition gives the simultaneous opposite tests.
+
+Finally for closed balls $S_i$ take the normalized volume of the
+Minkowski sum of coordinate simplices $\sum_i x_i\Delta_{S_i}$.
+With $N=n-1$, Postnikov's mixed volume formula gives
+\[
+ \sum_{|\alpha|=N}\binom N\alpha x^\alpha
+ \left[\alpha(U)<\left|\bigcup_{i\in U}S_i\right|
+                  \text{ for all nonempty }U\right].
+\]
+The polynomial is Lorentzian by the Br\"and\'en--Huh volume theorem~\cite{BrandenHuh}.
+At radius one a supported exponent can have $\alpha_i=d_i^+$ for
+all $i\in U$ exactly when the outgoing stars there form an undirected
+forest. Indeed the star differences form bases of the individual
+direction spaces. The displayed support inequalities are precisely
+independence for generic lists of vectors of each type, by the
+independent transversal theorem applied componentwise. A forest gives
+independence by leaf elimination and extends to a spanning tree on a
+strong graph. If each root in a nonempty set admits $q$ such tails
+in the set, including itself and reachable from it within the selected
+tails, their stars are connected. Their rows must be disjoint and
+omit the root, or a cycle results. The stationary selector argument
+of exterior rigidity proves weighted CH.
+
+\subsection{Path, flag and return tensors}
+
+For $h=k-1$ let $P_k$ indicate successive arcs of a $k$-word,
+$T_k$ all forward pairs, and $R_{q,k}$ those $P_k$ words whose last
+vertex is at distance $q+1-h$ from the first, measuring back toward
+the first ($2\le k\le q$ for returns). Write $F_i(x)$ for contraction
+against $x$ in the last $h$ slots and $f=x^\top F$. For paths and
+flags in a substitution, put $L_i(z)=\sum_{a=1}^k z^a f_a(x_i)$
+in each child, with singleton form the sum of coordinates. Then
+\[
+ f_k=[z^k]\sum_b\prod_{j=1}^{|b|}L_{b_j}(z),
+\]
+summing over accepted base words of lengths one through $k$.
+Indeed compress maximal runs, allowing repeated visits for walks.
+For the rooted map fix the first block and use its rooted series in
+the first factor. Return forms simply add the internal forms and the
+base form at block masses, because a crossing $(q+1)$-cycle has only
+external steps.
+
+The $H$ and $Z$ equations are $F(x)=\lambda x^{[h]}$ and
+$F(x)=\lambda x$ respectively, with coordinate powers and Euclidean
+unit normalization. Here is a finite ordered-real-root prescription
+even for singular fibers. Sum the squares of the eigen-equations and
+normalization residual to form $G$. For nonnegative coordinates add
+squares of $x_i-y_i^2$. Denote all unknown coordinates by $X$, choose
+even $D>\deg_XG$ and reduce in the basis of exponents below $D-1$
+in each variable by
+$X_i^{D-1}=-\partial_iG/(Dt^2)$. The leading monomials are coprime.
+For $u=t-G$ put $B(u)_{\alpha\beta}=\Tr(m_{uX^{\alpha+\beta}})$,
+using multiplication in this quotient. The admissible values are
+exactly those with
+\[
+ \operatorname{sig}_{0+} B(u^2)+\operatorname{sig}_{0+} B(u)>0 .
+\]
+Indeed the trace forms count twice the distinct real critical points
+of $G+t^2\sum X_i^D$ with $G<t$ by the Hermite signature theorem.
+A zero gives such a minimum for small $t$, and conversely the
+normalization bounds approximate zeros, so a convergent subsequence
+suffices. Sort the real roots of all nonzero Laurent coefficient
+polynomials in $\lambda$ of both characteristic polynomials. The
+first nonzero coefficients at $t=0^+$ determine signatures by sign
+variations on each cell, including point cells. Take the largest
+absolute retained endpoint for each real radius. For nonnegative
+arrays the $H$-radius is attained at a nonnegative vector by positive
+perturbation and comparison at a largest coordinate ratio.
+
+\paragraph{Separation and coincidence.}
+Around $C_L$, $L>q$, use in each cell either an out-star of $e\ge2$
+arcs with $e-1$ isolates or a matching of $e$ arcs. Both give
+$\det(I-zA)=1-[z(2e+ez)]^L$ by eliminating the square-zero internal
+blocks. For $T_3$ with $t=1,e$ sources respectively, giving sources
+value $c$ and other vertices one gives
+$\rho_H=ec$, $c^3-2c=2e/t-1$, $c>\sqrt2$. With $D_2=e^2/t$,
+\[
+ (D_2+e\sqrt{D_2/(2e)})/(2L)\le\rho_Z^2\le D_2/L .
+\]
+The lower bound uses profile $1+\sqrt{2e/D_2}\,d_j$ for internal
+degrees $d_j$, then normalization. For the upper bound the common
+nonsource coordinate in each cell satisfies
+$\lambda b_i=b_{i+1}\sum_jd_jx_{i+1,j}$. Multiply cyclically and
+apply Cauchy--Schwarz and arithmetic--geometric means. These bounds
+separate even the signed radii.
+
+The star has larger rooted $P_k$ $H$-radius for every $h\ge2$.
+Indeed put $c=1+u/t$, $S=2e+u$, $T=ec$,
+$F_j=[z^j](1-Sz-Tz^2)^{-1}$, $R_j=F_j/F_{j-1}$. The two row types
+give $\rho_H=F_h$ and
+$L_0=u(\sum_{i<h}c^i)R_h=e$. Interpolate $1/t$ from $1/e$ to one.
+The root has $0<u\le e/(hS)$, $c^h\le3/2$. From
+$R_j=S+T/R_{j-1}$ one has $0<R_{j,S}\le1$,
+$0\le R_{j,T}\le1/S$. Thus $T$ increases and $u$ decreases.
+Differentiating the generating function gives
+$F_{h,S}/F_{h,T}\le Sh(1+T/S^2)/(h-1)$ by coefficient comparison.
+Pairing powers $i,h-1-i$ bounds the logarithmic derivative of
+$\sum_{i<h}c^i$ by $3(h-1)/5$. Hence
+$(F_{h,S}/F_{h,T})(L_{0,T}/L_{0,u})\le(19/16)(3/5+1/8)<1$
+in independent variables $u,T$. Thus $F_h$ increases on the level set.
+
+Conversely repeat the independent-cell triples $(1,5,8)$ and $(2,2,10)$
+each $J$ times with $L=3J>q$. The common product $40^J$ determines
+the adjacency polynomial at fixed order and every rooted path
+$H$-radius $(40^J)^{h/L}$ by multiplying cell equations. For cubic
+$Z$ the cell equations in absolute values reduce to
+$b_i=m_i b_{i+1}b_{i+2}$ after scaling by the eigenvalue and cell size.
+Taking logarithms gives a unique solution $b_i=\sqrt{m_i/40}$,
+hence $\rho_Z^2=40/(3J)$ for both. The three-step score recursion
+nevertheless distinguishes their reciprocal sums and game values.
+
+\begin{theorem}[Sharp path mass]\label{thm:op-path}
+Let $\Lambda_k=\max_\Delta f_{P_k}$, and restrict to the convex hull of
+uniform simple cycle laws for $\Lambda_k^\circ$. On a sinkless graph
+of girth $g>q$, if $v=v_q\ge1$, then
+\[
+ ((v-1/g)/q)^{k-1}\le\Lambda_k^\circ\le\Lambda_k .
+\]
+Equality between the endpoints for $2\le k\le q$ on a strong graph
+forces $C_{q+1}$, where it occurs at $k=q$.
+\end{theorem}
+\begin{proof}
+An optimal $w$ cannot be a point mass by orientation and sinklessness.
+Set $y=Aw$, $K_{ij}=A_{ij}w_j/y_i$, using $qy_i\ge v-w_i>0$.
+A stationary law $\pi$ decomposes into cycle laws by flow subtraction,
+so $\max\pi_i\le a=1/g$. We claim
+\[
+ \sum_{\pi_i>0}\pi_i\log\frac{w_i}{\pi_i(v-w_i)}\le-\log(v-a).
+\]
+Maximize the left side over $w$. The maximum is interior on the
+support of $\pi$, since near a vertex $i$ even for $v=1$ the upper
+bound is $(1-2\pi_i)\log(1-w_i)+O(1)$. Multipliers give
+$\pi_i\propto w_i(v-w_i)$. If $w_i\ge v/2$, the remaining terms
+sum to less than $v(1-w_i)\le v(v-w_i)$, forcing $\pi_i>1/3$.
+Thus at the maximum the logarithm is bounded above at $t=w_i/\pi_i$
+by the concave function $\log(t/(v-at))$ up to $v/(2a)$, continued
+by $\log(2t/v)$ thereafter. Jensen proves the claim with equality
+only for $w=\pi$ uniform on $g$ points.
+
+The one-step mutual information is
+$\sum\pi_i\log(w_i/(\pi_i y_i))\le\log(q/(v-a))$.
+The stationary $k$-word law has relative entropy $h$ times this
+amount against $\pi^{\otimes k}$. Conditioning on the event of a
+walk bounds that entropy below by $-\log f_{P_k}(\pi)$.
+Equality forces a chordless supported $g$-cycle by the scalar equality
+case and stationarity, so $v=(1+q)/g=1$. If an edge $i\to x$ leaves
+it, $x$ needs two supported successors, necessarily $i+1,i+2$ by
+girth. Replacing $i+1$ by $x$ gives $k$ words through $x$, and
+$x,i+1,\ldots,i+k-1$ gives one more. The derivative at $x$ exceeds
+the cycle derivatives $k g^{1-k}$, contradicting optimality.
+On the bare cycle $f_{P_q}$ is the elementary symmetric polynomial
+of degree $q$, maximized at uniformity.
+\end{proof}
+
+The matrix test underlying the comparison follows from the same chain.
+Its entropy rate is at most $\log\rho(A)$, since a stationary word of
+length $l$ has entropy at most $\log(\one^\top A^{l-1}\one)$ and one
+can divide by $l$ and pass to the limit. Since $H(\pi)\ge\log g$,
+the mutual information bound gives $gv\le1+q\rho(A)$ whenever $v\ge1$.
+The higher orders add examples to the quadratic and matrix tests.
+For $q>2$ add $0\to2$ to $C_L$, $L\ge3q+1$, and blow up each point
+independently $L$-fold. The pair shadow of $q$-words has clique number
+at most $q+1$ since every word lies in a cyclic interval of span $q$.
+A least-support maximizer of the squarefree path form is supported on
+a clique by merging nonadjacent masses. Hence
+$\Lambda_q\le(q+1)^{1-q}$ by equalizing on that clique.
+Yet $\Lambda_2\ge1/3$ on the transitive triple, and $\rho(A)\ge L$
+fails the matrix threshold $q\rho(A)\le g-1$.
+
+For a random shortest return $F$ of size $s=q+1$, its expected
+uniform law is dual exactly if
+\[
+ q\E[|F\cap I(j)|\one_{j\notin F}]\le s\Prob(j\notin F)
+ \quad\text{for all }j,
+\]
+since each containing cycle contributes exactly $s$ before normalization.
+This gives a linear packing certificate even if no single return works.
+
+Finally let hyperarcs have one tail and an unordered $h$-set of heads,
+a step choosing any head. Write $E_i$ for the link, $r_i=|E_i|$,
+$d_i=|\bigcup E_i|$ and $b_h(r)=\min\{b:\binom bh\ge r\}$ for
+$r>0$, $b_h(0)=0$. At fixed $q,h$ either universal assertion
+\[
+ n\ge1+q b_h(\min r_i),\qquad
+ \min_i\left(w_i+qd_i
+ \left(\frac{\sum_{S\in E_i}\prod_{j\in S}w_j}{\binom{d_i}h}\right)^{1/h}
+ \right)\le\sum w_i
+\]
+on return-free hypergraphs is equivalent to graph CH, with empty
+links contributing zero. The directed shadow has the same returns,
+and elementary symmetric means bound the nonlinear term by outgoing
+mass times $q$. Conversely blow up any literal failure independently
+until every degree is at least $h$, and take all possible head sets.
+Either inequality at unit weights contradicts the blown-up order.
+The shadow here has kept exactly the information needed for the
+universal question, even though the preceding spectral examples
+show how much a numerical invariant alone can lose.
+
