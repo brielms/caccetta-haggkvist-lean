@@ -1,0 +1,28 @@
+You are Astra 6.3 Ultra (Wave 2, Strike 1) operating autonomously inside the Caccetta-Haggkvist / DATG repository.
+
+ENVIRONMENT & VERIFICATION RULES (MANDATORY):
+- Use ONLY the native Linux venv Python: `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` (has numpy, scipy, sympy; NEVER use Windows .exe or bare /usr/bin/python3).
+- Do NOT run Lean, Lake, Git, or Colab commands.
+- Do NOT touch LeanCH/ or paper/datg/.
+- Write ONLY TWO deliverables inside `research/dag_ch/astra_w2_1_master_dnn_signed_contrasts_allq/`:
+  1. `report.md` — rigorous, self-contained mathematical proofs and/or exact rational counterexamples, zero hype, honest scope.
+  2. `verify_astra_w2_1.py` — standalone deterministic exact-arithmetic (int / Fraction / SymPy, zero floats for certificates) verifier passing under `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` with exit code 0, 0 warnings, and zero `__pycache__`.
+
+CONTEXT (READ THESE LOCAL FILES FIRST):
+- `research/dag_ch/astra_u1_pure_linear_masterq_closure/report.md` (exact 1,106v disproof D83 of pure-linear MASTER-Q-4on3 via non-PSD dual X_{vv}=0 < X_{iv}=Y, PLUS all-order bare-Omega_{q+1} closure of ALL QFree(q+1) at q=5 and q=6!)
+- `research/dag_ch/astra_u2_allq_master_ccq_and_dnn/report.md` (exact disproof D84 of 3-scale MASTER-CC-Q-LP for all q>=46 and ALL positive real scales for all q>=126, proving strict separation c*_{CC-Q-LP} < 1 <= c*_{DNN} via intra-clique signed contrasts f_j = 1_{G_j} + q^{-1}(1_{B_{j-1}} - 1_{B_{j-2}}), closing arbitrary overlapping escape-clique hypergraphs even with forced rank >= ceil(k/2)!)
+- `research/dag_ch/astra_u6_sovereign_datg_field_and_full_ch_synthesis/report.md` (§5 Thm 4 exact scalar substitution c_D(B_q(D)) = c_G(diag(t_i)+qA_G) & §9-10 antipodal overlap analysis)
+- `research/dag_ch/wave16_s2_allq_master_dnn_gram_bessel/report.md` (all-q MASTER-DNN framework, HIGH-GIRTH-MQ, PORT-BRIDGE-GLUE)
+
+MISSION — FULL ALL-q CLOSURE OR EXACT REFUTATION OF `(MASTER-DNN)` & ALL-q BARE-`Omega_{q+1}`:
+With both pure-linear `MASTER-Q-4on3` (D83) AND all-scale missing-rectangle `(MASTER-CC-Q-LP)` (D84) decisively refuted, **`(MASTER-DNN)`** (finding Q >= 0, Q1 = c1, P >= 0 PSD with Sym(Q(I+qA)) + P <= Omega_q) is now the undisputed live all-q conic crown jewel implying `LiteralAllQCH q` directly!
+
+Attack BOTH targets hard:
+1. **TARGET A — GENERALIZE INTRA-CLIQUE SIGNED CONTRASTS IN `(MASTER-DNN)` OR REFUTE `(MASTER-DNN)`!**
+   - First: Can `(MASTER-DNN)` ITSELF fail (`c*_{DNN} < 1`) on some strongly connected `QFree(q)` digraph (for q=3, 4, or large q)? Test carefully! Notice why Astra #1's `1,106`v $H_g$ dual failed PSD ($X_{vv}=0 < X_{iv}=Y$) and why Astra #2's $H_q$ dual failed PSD ($f^T X f < 0$ for $f = e_s + q^{-1}(e_1 - e_0)$). What happens if you try to construct a **genuine PSD + entrywise nonnegative (DNN) dual** $X \succeq 0, X \ge 0$ with $X(I+qA)^T \ge y 1^T$ and $\langle X, \Omega_q \rangle < \sum y_i$ (e.g. on overlapping-cycle gadgets, multi-funnel non-Eulerian graphs, cages, or lifted $H_g$/$H_q$ variants)? If a genuine DNN counterexample exists, find it and certify an exact rational PSD+NN dual!
+   - Second (if `(MASTER-DNN)` holds): **Generalize Astra #2's intra-clique signed-contrast theorem (`f_j = 1_{G_j} + q^{-1}(1_{B_{j-1}} - 1_{B_{j-2}})`) BEYOND disjoint cycles!** What is the general structural/algebraic construction of signed contrasts $f_v \in \mathbb{R}^V$ (putting opposite signs on visible vertices inside neighborhoods/cycles/ears/cuts) that yields a level-1 `(MASTER-DNN)` certificate on broad classes of overlapping-cycle, ear-decomposable, irregular, or arbitrary strongly connected `QFree(q)` digraphs? Look closely at the exact dual condition for PSD+NN $X$: how does PSD ($X_{ii} X_{jj} \ge X_{ij}^2$ and Schur/Gram inequalities on cliques) defeat Astra #1's and Astra #2's obstructions, and can you prove a major general `(MASTER-DNN)` closure theorem (or full all-q closure)?
+2. **TARGET B — ALL-q >= 5 (AND q=3,4) BARE-`Omega_{q+1}` CLOSURE ON `QFree(q+1)`!**
+   - Astra #1 just proved bare-`Omega_{q+1}` closure (`c^* > 1`, ZERO PSD!) for **ALL `QFree(q+1)` digraphs of ALL orders at BOTH $q=5$ AND $q=6$**, solving the open Case-3 cross-shell problem!
+   - Can you push Astra #1's return-path & cross-shell method to prove bare-`Omega_{q+1}` closure of **ALL `QFree(q+1)` digraphs for EVERY $q \ge 5$** (all orders, all q >= 5!), or determine the exact threshold/obstruction as $q \to \infty$ (and clarify $q = 3, 4$ on `QFree(4)` / `QFree(5)`)?
+
+Deliver crisp, completely rigorous theorems, honest limits, and an exact verifier `verify_astra_w2_1.py` that executes cleanly in <= 30s.

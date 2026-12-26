@@ -1,0 +1,38 @@
+You are Astra 6.3 Ultra (Wave 2, Strike 5 — Sovereign Grand Strategist, Cross-Frontier Synthesizer, & Monograph/Capstone Architect) operating autonomously inside the Caccetta-Haggkvist / DATG repository.
+
+ENVIRONMENT & VERIFICATION RULES (MANDATORY):
+- Use ONLY the native Linux venv Python: `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` (has numpy, scipy, sympy; NEVER use Windows .exe or bare /usr/bin/python3).
+- Do NOT run Lean, Lake, Git, or Colab commands.
+- Do NOT touch LeanCH/ or paper/datg/ (you are producing a surgical synthesis, proof, formalization blueprint, and monograph upgrade plan inside your dedicated folder!).
+- Write ONLY TWO deliverables inside `research/dag_ch/astra_w2_5_grand_strategy_synthesis_and_datg_monograph_roadmap/`:
+  1. `report.md` — rigorous cross-frontier mathematical synthesis, AT LEAST ONE genuinely new cross-engine theorem with complete proof, an exact Stage §5.32 Lean formalization & Capstone rework blueprint, and a concrete DATG Monograph (`paper/datg/datg.tex`) elevation plan.
+  2. `verify_astra_w2_5.py` — standalone deterministic exact-arithmetic (int / Fraction / SymPy, zero floats for certificates) verifier checking your new cross-engine theorem(s), separation identities, and formalization boundary conditions under `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` with exit code 0, 0 warnings, and zero `__pycache__`.
+
+CONTEXT (READ ALL SIX ASTRA WAVE 1 REPORTS + CORE REPO MAPS FIRST):
+- `research/dag_ch/astra_u1_pure_linear_masterq_closure/report.md` (D83 1,106v kill of MASTER-Q-4on3; V90 all-order q=5,6 bare-Omega_{q+1} closure)
+- `research/dag_ch/astra_u2_allq_master_ccq_and_dnn/report.md` (D84 q>=46/126 kill of 3-scale & all-scale MASTER-CC-Q-LP; V91 all-q>=3 signed-cycle MASTER-DNN closure with forced rank >= ceil(k/2))
+- `research/dag_ch/astra_u3_frontier3_lpcob_weighted_eulerian_ch4/report.md` (V92 sharp 5/16 local B_v PM + global breakthrough (5/16 - 10^{-6})r G_T FPM + palette energy + growing-band k=O(r^{2/3}) LP_cob + unequal round subs + prime diam-2 reduction)
+- `research/dag_ch/astra_u4_non_eulerian_ch4_and_doubly_reg_allq/report.md` (D85 both-regime kill of (*_Q4); V93 U_q >= ((q-2)/(q-1)) sum b_w for q=3,4 + residual-capacity back-arc repair + ordered-core s<=3d/4 cut exclusion + OutDom-Max-TauStar-3 => CH(3))
+- `research/dag_ch/astra_u5_all_s_quadpe_and_beyond_ttfree_ch3/report.md` (D86 kill of W17-Q1(iii) on weighted trees; V94 F_1(y_A)<=0 on all TT-free + prescribed-sum (P) on all P_m, C_m, nested subs, 3-layer DAGs, pure-endpoint branching + prime n=3d+3 Renyi-2 separation + variable-deg Om3^twin DV + prime cyclic-out/dense-TT equivalence)
+- `research/dag_ch/astra_u6_sovereign_datg_field_and_full_ch_synthesis/report.md` (V95 10 all-q theorems: cyclic/aperiodic selected-successor weighted all-q CH, no-short-even-cycle (<=2q) weighted all-q CH, Thm 10 exact stationary even-return identity n >= hd - Delta/2, complete substitution-invariance classification across all 5 fronts incl. E_G(r)<=0 on posets/dist-<=2 DAGs/C_4 & Eq. 12 unification with Gate 4 \overline{G}_q!)
+- `research/dag_ch/LEADS_LEDGER.md` (full 348-item ledger)
+- `LeanCH/DATG/CATALOG.md` and `LeanCH/DATG/Capstone.lean` (lines 1-900)
+- `paper/datg/datg.tex` (read structure/outline so your monograph elevation plan is 100% grounded in the real paper!)
+
+MISSION — FOUR DELIVERABLE PILLARS IN `report.md`:
+
+1. **PILLAR 1 — DEEP CROSS-FRONTIER MATHEMATICAL SYNTHESIS + AT LEAST ONE NEW CROSS-ENGINE THEOREM!**
+   - Synthesize ALL SIX Astra Wave 1 reports simultaneously (remember Astras #1-#6 ran in parallel without seeing each other!).
+   - Look closely at the hidden cross-connections they didn't see:
+     * **Astra #1 + #2 + #6:** Astra #6 flagged S1 (`MASTER-Q-(q+1)-on-q`) as its top route BEFORE Astra #1 disproved `MASTER-Q-4on3` (`1,106`v `D83`) and Astra #2 disproved `MASTER-CC-Q-LP` (`q>=46/126`, `D84`)! Now that BOTH linear `MASTER-Q` AND all-scale missing-rectangle LPs are dead, **re-rank the true surviving full-CH closure routes from scratch** with complete mathematical honesty!
+     * **Astra #5 + #6 on `QUAD-PE` / `E_G(r) <= 0` / Gate 4 `\overline{G}_q`:** Astra #5's prescribed-sum `(P)` IS IDENTICAL to Astra #6's `E_G(r) <= 0` via Eq. (10)! Combining Astra #5's paths/cycles/pure-endpoint-branching `(P)` with Astra #6's posets/dist-<=2-DAGs/$C_4$ `E(r) <= 0` + Eq. (12) immediately unlocks a massive unified substitution algebra! **Can you prove a genuinely NEW cross-engine theorem combining two or more Astra Wave 1 engines** (for example: combining Astra #5's Subtraction Lemma + Astra #6's `E_G(r)` poset/apex machinery + Eq. 12 for Gate 4 `\overline{G}_q`; OR combining Astra #6's `Thm 10` even-return identity / time-shift lift with Astra #2's `(MASTER-DNN)` or Astra #4's `U_q` or Astra #3's palette energy / multi-pivot stability; OR proving a new universal structural obstruction that sharpens the minimal counterexample profile across ALL 5 fronts simultaneously)? Prove it completely and verify it in `verify_astra_w2_5.py`!
+2. **PILLAR 2 — BRUTALLY HONEST "WHERE IS CLOSURE ACTUALLY HIDING?" STRATEGY MEMO!**
+   - After 348 tracked leads, 86 disproofs, 76 structural walls, and 6 Astra Wave 1 reports, diagnose the **EXACT unifying barrier** separating our current 5 surviving engines from unrestricted `LiteralCH3`, `WeightedEulerianCH4`, and `LiteralAllQCH q`.
+   - Give concrete, non-Zeno kill-or-prove experiments and mathematical proof strategies for **Astra Wave 3** (identifying exact dead-ends to STOP pursuing immediately and the exact 3-4 highest-leverage breakthroughs that could actually close a Capstone Gate!).
+3. **PILLAR 3 — STAGE `§5.32` LEAN 4.35 MODULARIZATION & `Capstone.lean` CURATION BLUEPRINT!**
+   - Design the exact modular Lean 4.35 architecture for **Stage `§5.32`** (which will be formalized by Astra 6.3 Ultra next!) — prioritizing the highest-value, cleanest, most reusable Astra Wave 1 theorems (e.g., Astra #6's `Thm 10` stationary even-return identity & `Thm 1` selected-successor weighted all-q CH, Astra #5+#6's unified prescribed-sum `(P)` / `E_G(r)` + poset/path/cycle/substitution calculus, Astra #2's signed-cycle `(MASTER-DNN)` & exact `H_q` separation, Astra #3's `5/16` & `5/16 - 10^{-6}` regular `G_T` FPM & growing-band `LP_cob`, Astra #1's $q=5,6$ bare-$\Omega_{q+1}$ & `H_g` disproof, Astra #4's `U_q >= 0` & residual-capacity cut).
+   - Specify exact proposed module filenames, lean theorem interfaces (reusing existing `LeanCH/DATG/Core.lean` & catalog definitions!), dependency order, which `§6B` Capstone gates should be retired/upgraded/preserved, and which theorems give the maximum mathematical power per line of Lean!
+4. **PILLAR 4 — DATG MONOGRAPH (`paper/datg/datg.tex`) ELEVATION ARCHITECTURE!**
+   - Inspect `paper/datg/datg.tex` and design how to transform `datg.pdf` into a **cohesive, landmark foundational monograph of Directed Algebraic & Topological Graph Theory** centered on its true deep pillars (Substitution Invariance Calculus, Signed-Contrast Conic Duality & Exact Program Separations, Stationary Even-Return & Time-Shift Capacity Theory, Multi-Pivot Global Tournament Stability, and Cohomological/Quadratic Envelopes) — giving exact section restructuring, theorem selection, exposition narrative, and zero-jargon discipline so an Astra Monograph Updater can execute it seamlessly!
+
+Deliver crisp, deeply insightful mathematics and architecture — zero fluff, zero Zeno, zero unproved claims — plus an exact verifier `verify_astra_w2_5.py` running in <= 30s.
