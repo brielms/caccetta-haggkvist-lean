@@ -1,0 +1,36 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# PURE DATG PILLAR 78 — DIRECTED VARIATIONAL CALCULUS, $\Gamma$-CONVERGENCE, DIRECTED $p$-LAPLACIANS & FREE-BOUNDARY OBSTACLE PROBLEMS ON `QFree(q)` ($\forall q \ge 2$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Every theorem, identity, separation, and blindness result must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, parametric check, separation family, and blindness pair MUST be verified by a standalone pure-exact Python script `verify_astra_datg78.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg78_directed_variational_gamma_convergence_free_boundary_allq/verify_astra_datg78.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Scope & Core Research Program (Build a Complete, Self-Contained Sovereign Pillar!)
+
+Develop the **Directed Variational Calculus, $\Gamma$-Convergence, Nonlinear Directed $p$-Laplacians, and Free-Boundary Coincidence Theory** for `QFree(q)` ($q \ge 2$) digraphs and digraphons (interfacing cleanly with Pillars 11, 28, 41, and 66 without duplicating them):
+
+1. **Nonlinear Directed $p$-Dirichlet Energies, Directed $p$-Laplacians & Exact Spectrum on `QFree(q)`:**
+   - Define the asymmetric/directed $p$-energy ($1 \le p \le \infty$) $\mathcal E_p^{\mathrm{dir}}(f) = \sum_{i\to j} ((f_j - f_i)_+)^p$ (and its dual/signed/score-weighted variants) and its nonlinear subdifferential / directed $p$-Laplacian $\Delta_p^{\mathrm{dir}}$ on `QFree(q)` digraphs!
+   - Compute exact nonlinear Rayleigh quotients, first nontrivial directed $p$-eigenvalues $\lambda_1^{(p)}$ (and $p=1$ Cheeger / $p=\infty$ Lipschitz-extension / tug-of-war limits!), and sharp $q$-freeness bounds on tight intervals $I(qd+1, d)$ and cyclic towers!
+2. **Exact $\Gamma$-Convergence & Operadic Variational Substitution:**
+   - Prove exact **$\Gamma$-convergence** of rescaled directed $p$-energies and score-obstacle functionals along blowup / tight-interval sequences $I(qd+1, d) \to W_q$ (as $d \to \infty$) and recursive fractal towers $I(qd+1, d)^{\circ m}$, identifying the exact continuum $\Gamma$-limit and sharp convergence rates!
+   - Prove exact **operadic substitution laws** for directed $p$-energies, Mosco/$\Gamma$-limits, and obstacle coincidence sets on arbitrary heterogeneous substitutions $G[H_1, \dots, H_m]$!
+3. **Free-Boundary / Obstacle Formulation of the Weighted All-$q$ CH Score Game:**
+   - Cast the weighted CH minimax problem $v_q(D) = \max_{w\in\Delta}\min_i (Mw)_i$ and its continuum digraphon counterpart as a **variational inequality / obstacle free-boundary problem** on the score potential (where the active binding set $\{i : (Mw)_i = v_q\}$ and active column set $\{j : (M^\top p)_j = v_q\}$ form coupled dual coincidence sets / free boundaries, with exact complementarity and non-degeneracy / stability estimates under perturbation!).
+   - Study the **regularized $p$-norm / log-sum-exp smooth approximations** $v_{q,p}(D) = \max_{w\in\Delta} \|(Mw)^{-1}\|_p^{-1}$ ($p \to \infty$), proving exact monotonicity, error rates, and Legendre–Fenchel duals!
+4. **At Least TWO Genuinely New Weighted All-$q$ CH Criteria from Variational / $p$-Laplacian / Free-Boundary Structure ($\forall q \ge 2$):**
+   - Prove at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH sufficiency criteria (`v_q(D) <= 1`) arising authentically from directed $p$-Laplacian variational inequalities, $\Gamma$-limit / finite-$p$ dual-energy bounds, or free-boundary coincidence/non-degeneracy obstructions — with **exact positive-equality rigidity characterizations**!
+   - Prove **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (comparing cleanly against uniform duals, Pillar 28 Schrödinger scaling, Pillar 41 $p$-modulus, Pillar 66 DH moments, and separating your two variational criteria from each other!).
+5. **Exact Variational-Energy & Nonlinear-Spectrum Blindness + Minimal Recovery Theorems ($\forall q \ge 2$):**
+   - Construct an explicit all-$q$ family of non-isomorphic, non-opposite **strong `QFree(q)` digraphs** sharing identical directed $p$-energy spectra / Cheeger-$1$ / $\infty$-tug-of-war values (or identical $\Gamma$-limit functionals across all $p \in [1,\infty]$) while strictly separating $v_q(D^+)$ vs. $v_q(D^-)$, AND prove the exact minimal extra variational datum (e.g. a single free-boundary contact multiplier / obstacle weight) that recovers $v_q(D)$!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg78_directed_variational_gamma_convergence_free_boundary_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg78.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
