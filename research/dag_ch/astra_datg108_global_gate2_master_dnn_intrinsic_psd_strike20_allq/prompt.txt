@@ -1,0 +1,49 @@
+You are executing **Pure DATG #108 — Direct All-$q$ CH Closure Strike #20 ("Huge Big Thoughts" I): Global Gate 2 (`MasterDNN`), Beyond-Junction Intrinsic PSD Architecture, & Lifting the Local Matrix Optimum Past $1 - 1/q$**.
+
+Read these exact workspace files first so you build directly on verified frontiers with zero rediscovery:
+1. `research/dag_ch/astra_datg104_strategic_datg_lead_generation_and_next_frontiers_allq/report.md` (especially `§B3` Prop II.2 & Cor II.3, `§9` Priority #1 & #2, and `§10.1` Experiment 1).
+2. `research/dag_ch/astra_datg105_cut_convolution_bare_omega_abelian3_and_ball_growth_strike17_allq/report.md` (especially `§1.6–1.8`, `(1.11)–(1.13)`).
+3. `research/dag_ch/astra_datg99_bare_omega_and_allq_master_dnn_spectral_sdp_strike12_allq/report.md` (especially `§D` Gate 2 `MasterDNN`, Thms D.1–D.4, `(F1)`).
+4. `research/dag_ch/astra_datg102_uniftwinq_gbar_fredholm_strike15_allq/report.md` (especially `§§2–3` Gate 3 line-digraph & functional PSD certificates).
+
+### Mission — Think Big, No Incrementalism
+Every graph below is finite, nonempty, simple, and `QFree(q)` ($q \ge 2$, no directed cycle of length $\le q$; tail-row adjacency $A$, $M = I + qA$). Let $r = \lfloor q/2 \rfloor$, $s = \lceil q/2 \rceil$, bare mask $\Omega_q = \operatorname{Sym}\mathbf 1[I + H_s + H_r^\top > 0]$, and twin-completed mask $\widehat\Omega_q = \operatorname{Sym}\mathbf 1[I + H_s + H_r^\top + AA^\top + A^\top A > 0]$ (indicator taken BEFORE symmetrization, matching `#104 §B3` and `#105 §1.8`). Gate 2 (`MasterDNN`) asks whether every sinkless `QFree(q)` digraph admits stochastic $Q \ge 0$ ($Q\mathbf 1 = \mathbf 1$) and symmetric PSD $K \succeq 0$ such that
+$$\operatorname{Sym}(QM) + K \le \widehat\Omega_q \qquad \text{(entrywise)}.$$
+Because $\widehat\Omega_q \le J$ and $K \succeq 0$, Gate 2 implies weighted AND literal all-$q$ CH in three lines (`x^\top QMx \le x^\top \widehat\Omega_q x \le (\mathbf 1^\top x)^2`).
+
+Recent breakthroughs revealed a dramatic opening:
+- `#105` proved that the **bare** optimum obeys $\lim_{q\to\infty} q(B_q(q)-1) = -1$ (so bare cannot reach $1$), YET `#105 (1.13)` exhibited an explicit family where adding twins + PSD raises the optimum strictly across $1$ (from pure twin-linear $L_q < 1$ to DNN $\ge 1 + q^{-3}$) for all $q \ge 7$!
+- `#104 Prop II.2 & Cor II.3` proved an explicit forward-supported Gate 2 certificate via junction endpoint vectors $K = \gamma\,\operatorname{Gram}\{(e_{b_i}-e_{a_i})/\sqrt 2\}$ for ALL diameter-$\le 3$ incomplete junctions and ALL line digraphs of `QFree(q)` multigraphs (including sinks), isolating the exact first wall at diameter-4 junctions (four $g$-cycles sharing one $C_8$ junction).
+- `#105 §1.8 (1.11)` produced a complementary diagonal-credit + twin residual PSD template closing period-1 non-cycle-cover strong primes.
+
+Your mandate is **BIG CONCEPTUAL ARCHITECTURE** on Gate 2 — either build a genuinely new global/structural PSD mechanism that breaks past junction labels & cycle covers, OR decisively refute forward-supported / unrestricted Gate 2 with a verified exact rational doubly-nonnegative separator $Y \succeq 0, Y \ge 0$! Specifically attack ALL FOUR pillars below for natively **all $q \ge 2$** (ZERO $q=3,4$-only micro-casework, ZERO Frontier III tournament constant-chiseling):
+
+1. **Decisive Resolution of `DATG #104` Experiment 1 (`B3` Diameter-4 Junctions & Beyond):**
+   - Settle the four-$g$-cycle $C_8$-junction testbed (`#104 §B3`, where `(11)` fails on a forced zero of $\widehat\Omega_q$) AND general connected diameter-$\ge 4$ / arbitrary-diameter incomplete junctions — testing **BOTH** forward-supported $Q$ ($\operatorname{supp} Q_{i:} \subseteq \{i\} \cup H_{s-1}(i)$) **AND** unrestricted $Q$!
+   - Either construct a **genuinely new arbitrary-diameter / diameter-4 Gram-vector + row-selection theorem** (not hardcoded to fixed petal counts!) proving Gate 2 with explicit rational PSD Gram factors, OR produce an **exact rational doubly-nonnegative witness** $Y \succeq 0, Y \ge 0$ (`Y = V V^\top` exact rational Cholesky/LDL or Gram factorization!) proving $\langle \widehat\Omega_q, Y \rangle < \sum_i \min_{j \in S_i} (M Y_{i:}^\top)_j$ (separately checking forward-supported $S_i$ vs. unrestricted $S_i = V$!).
+
+2. **Beyond Junction Labels — Intrinsic All-$q$ Graph-Theoretic PSD Constructions (`Big Thought` Core):**
+   - `#104 §9` warns that most `QFree(q)` digraphs admit NO junction labeling. Invent and prove **at least TWO genuinely new intrinsic PSD constructions** for Gate 2 (`\operatorname{Sym}(QM) + K \le \widehat\Omega_q`) that work on rich infinite families of **strong, prime, irregular, nonnormal, period-1 `QFree(q)` digraphs WITHOUT junction labelings, WITHOUT line-digraph structure, and WITHOUT directed cycle covers or cyclic partitions**!
+   - Think structurally: What intrinsic graph geometry generates PSD Gram vectors $u_i$ whose negative inner products pay for $\operatorname{Sym}(QM)$ while positive inner products land ONLY inside the twin/short-reach mask $\widehat\Omega_q$? Explore:
+     - **Bipartite / split incidence & common-neighbor clique-cover / Krausz-defect / intersection-hypergraph Gram embeddings** (generalizing junction endpoints to arbitrary incidence/cover coordinates where twin-closure controls positive overlaps!),
+     - **Multi-step forward-backward operator pencils** unifying `#105 (1.11)`'s diagonal credit $(1-2/q)I$ with `#104`'s path-walk rows $R_j$ and multi-hop twin kernels (`AA^\top`, `A^\top A`, and higher-order walk couplings),
+     - **Exact structural closure of Gate 2 under graph operations** (substitution, irregular blowups, ear additions, arc-splitting, vertex-duplication, amalgamation along cliques/antichains, etc.) — what is the **exact largest closed operadic/categorical class** on which Gate 2 is now unconditionally proved for all $q \ge 2$?
+
+3. **Breaking the $1 - 1/q$ Bare Ceiling Inside the Twin+PSD Matrix Program:**
+   - `#105` showed the bare infimum $B_q(q)$ AND even the pure twin-completed linear infimum $B_q^{\mathrm{twin}}(q)$ have first-order rescaled limit $\lim_{q\to\infty} q(B_q^{\mathrm{twin}}(q) - 1) = -1$ (because a prepended path root $v_0$ has no twins!).
+   - **HUGE QUESTION:** Let $c^*_{\mathrm{DNN}}(q)$ be the universal infimum over ALL sinkless `QFree(q)` digraphs of the maximum $c$ admitting $Q \ge 0, Q\mathbf 1 = c\mathbf 1, K \succeq 0$ with $\operatorname{Sym}(QM) + K \le \widehat\Omega_q$.
+   - Can you prove a **universal lower bound strictly beating bare $1 - 1/q$** (e.g., $c^*_{\mathrm{DNN}}(q) \ge 1 - \theta/q$ with explicit $\theta < 1$, or on all strong/minimum-indegree-$\ge 1$ graphs, or proving $c^*_{\mathrm{DNN}}(q) = 1$ on an unprecedented universal class)? Conversely, hunt aggressively for ANY strong prime `QFree(q)` graph (with $\delta^\pm \ge 2$, arbitrary connectivity, or irregular nonnormal structure) where $c_{\mathrm{DNN}}(D) < 1$! If you find a rational DNN separator $Y \succeq 0, Y \ge 0$ proving $c_{\mathrm{DNN}}(D) < 1$, verify EVERY entry and rank-1 Gram factor with 100% exact rational arithmetic — refuting Gate 2 would be a landmark theorem in its own right!
+
+4. **Dual Obstruction Geometry & Strict Separations Across All-$q$ ($q \ge 2$):**
+   - Characterize the **minimal dual obstruction** $Y \succeq 0, Y \ge 0$ to Gate 2 (rank bounds, support/zero-mask rigidity, diagonal vs. off-diagonal trade-offs, exact relation to the centered inverse obstruction $N^{-1} \ge 0$ of `#104 (24)`, and why rank-1 $Y = x x^\top$ fails to refute Gate 2 unless $x$ refutes CH itself!).
+   - Prove **strict mutual separations** on infinite families of **strong, prime, irregular, nonnormal `QFree(q)` digraphs** (all $q \ge 2$ or explicit clean threshold) comparing your new intrinsic PSD certificate(s) against: (i) `#104 Prop II.2` junction certificates, (ii) `#105 (1.11)` uniform residual certificates, (iii) pure twin-linear `MASTER-LP`, and (iv) uniform duals. Give exact positive-equality characterizations wherever applicable.
+
+### Strict Standards & Deliverables
+Write ONLY these three files in `research/dag_ch/astra_datg108_global_gate2_master_dnn_intrinsic_psd_strike20_allq/`:
+1. `report.md` — Publication-grade sovereign mathematical monograph chapter with complete self-contained proofs, sharp scope/honesty statements, and a clear closure scorecard separating **proved infinite-family/universal theorems** from **finite exact controls**.
+2. `verify_astra_datg108.py` — Standalone **pure Python standard-library exact-arithmetic** verifier (`int`, `fractions.Fraction`, `math.gcd`/`math.lcm` only — **ZERO floats**, **ZERO `numpy`/`scipy`/`sympy`/external solvers**, **ZERO precomputed files or network calls**). Every PSD matrix check MUST be certified by an **exact rational Gram factorization $K = V D V^\top$ ($D \ge 0$ rational) or exact rational Sylvester/LDL decomposition**! Run it before finishing via:
+   `OMP_NUM_THREADS=1 /usr/bin/time -v /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg108_global_gate2_master_dnn_intrinsic_psd_strike20_allq/verify_astra_datg108.py`
+   Confirm exit code `0`, `0` warnings, fast wall-clock time (ideally `< 30s`), low peak RSS, and **zero `__pycache__`** left behind.
+3. `final_msg.md` — Concise, brutally honest executive summary with closure scorecard, exact verification numbers, and what remains open.
+
+Never exaggerate or conflate finite controls with universal theorems. Never claim Lean formalization or unrestricted CH closure unless literally proved unconditionally for all $q \ge 2$. Go hunt big game.
