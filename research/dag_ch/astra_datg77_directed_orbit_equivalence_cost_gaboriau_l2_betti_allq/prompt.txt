@@ -1,0 +1,38 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# PURE DATG PILLAR 77 — DIRECTED ORBIT EQUIVALENCE, GABORIAU COST, $L^2$-BETTI NUMBERS & SOFIC ENTROPY OF `QFree(q)` ($\forall q \ge 2$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Every theorem, identity, separation, and blindness result must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, parametric check, separation family, and blindness pair MUST be verified by a standalone pure-exact Python script `verify_astra_datg77.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg77_directed_orbit_equivalence_cost_gaboriau_l2_betti_allq/verify_astra_datg77.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Scope & Core Research Program (Build a Complete, Self-Contained Sovereign Pillar!)
+
+Develop the theory of **Directed Orbit Equivalence, Directed Gaboriau Cost, Directed $L^2$-Betti Numbers & Lück Approximation, and Sofic/Microstate Entropy** for `QFree(q)` ($q \ge 2$) digraphs, finite/infinite towers, and probability-measure-preserving (p.m.p.) `QFree(q)` digraphings (building cleanly on Pillars 14, 57, and 63 without duplicating them):
+
+1. **Directed Gaboriau Cost & Directed Treeability of `QFree(q)` Graphings:**
+   - Define **directed graphing cost** $c_{\mathrm{dir}}(\mathcal R)$ (minimum integrated out-degree of a directed `QFree(q)` graphing generating a p.m.p. equivalence relation $\mathcal R$ or directed preorder/cocycle relation) and its **weighted score-cost** analogue on finite covers and p.m.p. shifts.
+   - Prove exact **Lück-approximation / tower-limit formulas** for normalized directed Betti numbers $\beta_k^{(2)}$ of GLMY path complexes, directed flag complexes, and first-return complexes along regular/Schreier cover towers of $I(qd+1, d)$ and cyclic substitutions!
+   - Characterize the **exact directed cost and $L^2$-Betti numbers** of tight-interval towers, free-group/amenable `QFree(q)` Schreier graphings, and operadic substitutions $G[H_1, \dots, H_m]$!
+2. **Exact Operadic Substitution Laws for $L^2$-Betti Numbers, Cost & Sofic Microstate Counts:**
+   - Derive exact substitution formulas on arbitrary heterogeneous substitutions $B[H_1, \dots, H_m]$ (with weighted/probability vertex measures!) for:
+     (a) normalized $L^2$-Betti numbers $\beta_k^{(2)}$ (both GLMY and directed flag) and $L^2$-Euler characteristic $\chi^{(2)}$,
+     (b) directed graphing cost and minimal spanning-arborescence / cycle-generating defect,
+     (c) Bowen's **sofic microstate / finite-model entropy** $h_\Sigma(D)$ for finite `QFree(q)` local-profile models (comparing exact growth rates of `QFree(q)` homomorphisms / factor models into $I(qd+1, d)$ and cyclic towers!).
+3. **Gaboriau-Type Cost vs. $L^2$-Betti & Novikov–Shubin Inequalities on `QFree(q)`:**
+   - Establish sharp directed analogues of Gaboriau's $c(\mathcal R) - 1 \ge \beta_1^{(2)}(\mathcal R) - \beta_0^{(2)}(\mathcal R)$ incorporating the $q$-freeness constraint (showing how forbidding $\le q$-cycles alters the balance between $L^2$-homology, directed cost, and Fuglede–Kadison torsion / Novikov–Shubin decay along cover towers!).
+4. **At Least TWO Genuinely New Weighted All-$q$ CH Criteria from Cost, $L^2$-Homology, or Sofic Microstates ($\forall q \ge 2$):**
+   - Prove at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH sufficiency criteria (`v_q(D) <= 1`, and its measurable/p.m.p. counterpart $a_q \le 1$) arising authentically from directed cost / spanning-forest-plus-excess decompositions, $L^2$-Betti / von Neumann trace-dimension projections, or finite-model sofic microstate counting — with **exact positive-equality rigidity characterizations**!
+   - Prove **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (comparing cleanly against uniform duals, Pillar 14 $C^*$/Brown tests, Pillar 57 local-rank/erasure tests, and separating your two criteria from each other!).
+5. **Exact Orbit-Equivalence & $L^2$-Betti Blindness + Minimal Recovery Theorems ($\forall q \ge 2$):**
+   - Construct an explicit all-$q$ family of non-isomorphic, non-opposite **strong `QFree(q)` digraphs** (and their corresponding p.m.p. shift/cover towers) sharing identical underlying orbit-equivalence/cost invariants AND identical all-degree $L^2$-Betti numbers $\beta_k^{(2)}$ (for BOTH GLMY and directed flag complexes!) while strictly separating $v_q(D^+)$ vs. $v_q(D^-)$, AND prove the exact minimal extra equivariant/cost datum that recovers $v_q(D)$!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg77_directed_orbit_equivalence_cost_gaboriau_l2_betti_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg77.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
