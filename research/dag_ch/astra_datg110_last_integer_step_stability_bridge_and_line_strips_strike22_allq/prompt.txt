@@ -1,0 +1,54 @@
+You are executing **Pure DATG #110 — Direct All-$q$ CH Closure Strike #22 ("Huge Big Thoughts" III): Breaking the Last Integer Step ($C < 1 \to 0$ Stability-to-Localization Bridge), Sharp Ordered-Line Packing $R_{q-1} \ge (q-1)\delta^+ - 1$, & Scale-Invariant Coupled Two-Strip Theory**.
+
+Read these exact workspace files first so you build directly on verified frontiers with zero rediscovery:
+1. `research/dag_ch/astra_datg105_cut_convolution_bare_omega_abelian3_and_ball_growth_strike17_allq/report.md` (especially `§1.1–1.6`, `Theorem (1.B)` breaking $C = 1$, and `§4` `(4.1)–(4.7)`).
+2. `research/dag_ch/astra_datg98_continuum_digraphon_extremizer_u0_and_circular_rigidity_strike11_allq/report.md` (especially `Thms 1–4`, `(15a)`, `Thm 12`).
+3. `research/dag_ch/astra_datg104_strategic_datg_lead_generation_and_next_frontiers_allq/report.md` (especially `§2` paired strips, `§9` Priority #5, and `§10.1` Continuum Rejection Test).
+
+### Mission — Attack the Actual Last Integer Step of Large-$q$ CH & the Continuum Bridge
+`DATG #105` just achieved a seismic breakthrough with ZERO twin mask, ZERO PSD, ZERO symmetry, and ZERO regularity:
+- **`Theorem (1.B)` (`#105 §1`):** For $q \ge 10^{60}$, every `QFree(q)` graph with nonzero $x \ge 0$ and $Mx \ge q\mathbf 1$ satisfies
+  $$x(V) > q - 1 + 10^{-10}, \qquad \text{hence } n > (q - 1 + 10^{-10})\delta^+ \implies g \le \lceil n/\delta^+ \rceil + 1.$$
+  That is literally **ONE SINGLE INTEGER STEP** from unrestricted all-$q$ literal CH at large $q$!
+- Even more remarkably, look at **HOW** `#105 Theorem (1.B)` broke $C=1$: on any hypothetical graph with $x(V) \le q - 1 + \delta$, a nearly tight root forces $\ge 0.45q$ consecutive shells $S_i$ to have weight $s_i \approx 1$, almost ZERO internal mass inside $S_i$ (`< 0.001`), and almost ZERO backward returns into $B_{i-1}$!
+- Meanwhile, **`DATG #98` + `DATG #105 §4`** proved:
+  - Global all-$q$ CH $\iff$ the decoupled two-strip variational optimum vanishes ($\mathcal E_q(b) = 0$ on $[-b,b]$ and $[1/q - b, 1/q + b]$ around the circle kernel $W_q$), with exact local rigidity near $W_q$ under protected/perforated strips (`#98 Thms 2–3`)!
+  - The bounded-range line constant $L_q$ is **EXACTLY EQUAL** to the finite ordered-graph supremum $\sup_{H,\prec} \frac{\delta^+(H)}{1 + R_{q-1}(H,\prec)}$ and to the finite interval-packing minimax game `(4.2a)`, leaving the crisp sharp conjecture **`#105 (4.2)`**: $R_{q-1}(H,\prec) \ge (q-1)\delta^+(H) - 1$ ($\iff L_q = 1/(q-1)$)!
+
+Your mandate is **HUGE BIG THOUGHTS** unifying these two frontiers natively for **all $q \ge 2$** (ZERO $q=3,4$-only micro-casework, ZERO Frontier III tournament constant-chiseling):
+
+1. **Smashing the Additive Constant $C$ Well Below $1$ Toward $C \to 0$ (The Last Integer Step!):**
+   - `#105 Theorem (1.B)` only harvested a tiny fixed constant $10^{-10}$ below $1$ at $q \ge 10^{60}$ because it only exploited one local threshold on the almost-independent shells!
+   - **PUSH THIS ENGINE TO ITS TRUE LIMIT!**
+     - Can you prove $x(V) > q - C$ (hence $n > (q-C)\delta^+$) with **$C$ dramatically smaller than $1$** (e.g., $C \le 1/2$, $C \le 1/4$, or even **$\lim_{q\to\infty} C(q) = 0$**, i.e. **$x(V) > q - o(1)$** or **$n > (q - \varepsilon)\delta^+$ for EVERY $\varepsilon > 0$ at $q \ge Q(\varepsilon)$**!!)?
+     - STOP AND REALIZE WHAT $x(V) > q - o(1)$ WOULD MEAN: even $C < 1/2$ would be a stunning advance over every known girth bound (`Arendacz–Grzesik–Kuc–Sikora` has $C = 3/2$; `#105` broke $C = 1$ by $10^{-10}$), and proving **$x(V) \ge q - o(1)$** (or quantifying the EXACT barrier preventing $C \to 0$!) would close the asymptotic additive constant ALL THE WAY TO ZERO!
+     - Also dramatically sharpen the cutoff $Q_0$ if possible (can you break $C = 1$ well below $10^{60}$, e.g. at concrete finite $Q_0$?) and check whether the **weighted** inequality $x(V) > q - C$ extends cleanly to $x(V) > q - o(1)$ or hits a real structural obstruction!
+
+2. **The Global-to-Local Stability Bridge (From `#105`'s Almost-Tight Shells to `#98`'s Circular $W_q$ Neighborhood!):**
+   - Suppose a `QFree(q)` graph $D$ with $Mx \ge q\mathbf 1$ has total mass $x(V) \le q$ (or $x(V) \le q + \eta$ for small $\eta$, or even $v_q(D) \ge 1$ at large $q$).
+   - **HUGE BIG THOUGHT:** Prove a **Quantitative Global Structural Stability Theorem** for ANY near-counterexample $x(V) \le q + \eta$! Specifically:
+     - Using the common-column shell decomposition around nearly tight roots (`#105 §1.B`), how close is $D$ globally (in $L^1$ / cut distance / cyclic shell ordering / strip width!) to the circular interval kernel $W_q$?!
+     - Can you order the vertices along the shells of a nearly tight root so that **almost all** arcs land inside a thin circular band $[0, 1/q + \delta]$ — explicitly measuring how close `#105`'s global decomposition gets to `#98 Thms 2–4`'s local-rigidity / two-strip regime, AND pinpointing the **EXACT single missing geometric step** (if any!) separating global stability from closing large-$q$ CH via `#98`'s local rigidity?!
+
+3. **Decisive Attack on the Sharp Bounded-Range Line Conjecture `#105 (4.2)` ($R_{q-1}(H,\prec) \ge (q-1)\delta^+(H) - 1$):**
+   - Look at this jewel of a clean, finite, all-$q$ combinatorial problem from `#105 (4.1)–(4.2a)`:
+     - Given ANY finite `QFree(q)` digraph $H$ with a linear ordering $1 < 2 < \dots < n$, let $R_{q-1}(H,\prec) = \max(\{0\} \cup \{i - j : i \leadsto j \text{ in } 1,\dots,q-1 \text{ steps}\})$.
+     - Does **$R_{q-1}(H,\prec) \ge (q-1)\delta^+(H) - 1$** hold universally (equivalently $L_q = 1/(q-1)$, or in the interval-packing game `(4.2a)` does every ordered `QFree(q)` graph admit a row law $p$ with $\sum_x p_x |O(x) \cap W| \le 1/(q-1)$ for all $\mathcal I$-packings $W$)?
+   - **EITHER PROVE IT** (for all $q \ge 2$, or for major new unbounded-degree / structural classes strictly beyond `#105 §4.2`'s layered class and strictly improving `#105 (4.4)`'s upper bound $U_q$!) **OR REFUTE IT** with an explicit exact-verified ordered `QFree(q)` digraph $(H,\prec)$ having $R_{q-1} < (q-1)\delta^+ - 1$ (or an explicit interval-packing game saddle value $> 1/(q-1)$)! Note: an affirmative proof of `(4.2)` IMMEDIATELY sharpens `#105 (4.6)` to $\mathcal E_q(b) \le \frac{q-2}{q(q-1)} b$!
+
+4. **Scale-Invariant Coupled Two-Strip Theory Passing `#104 §10.1`'s Arbitrary-Child Rejection Test:**
+   - Read `#104 §10.1`'s exact continuum rejection test carefully: *"Apply any proposed loss estimate to the slot substitutions below (5) before taking a limit. Their two oscillations must cancel at each common coordinate. Any predicted positive cost attached only to their separate sizes must survive this identity for arbitrary children."*
+   - Invent and prove **genuinely new coupled two-strip inequalities / variational certificates** for $(Z, J)$ (and discrete finite-graph analogues giving **constructive weighted all-$q$ CH certificates** on strong prime irregular nonnormal `QFree(q)` families!) that:
+     - **Explicitly PASS `#104`'s arbitrary-scale child slot-substitution cancellation test** (exact invariance/equality on arbitrary tight cyclic-slot substitutions!),
+     - Strictly extend `#105 (4.7)` (handling strip pairs where `#105 (4.7)`'s right-hand side exceeds $\bar g$, including non-monotone / oscillating boundary shifts!),
+     - Give **strict bidirectional separations** on strong prime irregular nonnormal `QFree(q)` families for all $q \ge 2$ against `#98` Certificate A, `#98` Certificate B, and `#105 (4.7)`!
+
+### Strict Standards & Deliverables
+Write ONLY these three files in `research/dag_ch/astra_datg110_last_integer_step_stability_bridge_and_line_strips_strike22_allq/`:
+1. `report.md` — Publication-grade sovereign mathematical monograph chapter with complete self-contained proofs, honest scope boundaries, and a clear closure scorecard.
+2. `verify_astra_datg110.py` — Standalone **pure Python standard-library exact-arithmetic** verifier (`int`, `fractions.Fraction`, `math.gcd`/`math.lcm` only — **ZERO floats**, **ZERO `numpy`/`scipy`/`sympy`/external solvers**, **ZERO precomputed files or network calls**). Every rational/asymptotic parameter envelope in your $C < 1$ proof MUST be verified by exact rational inequalities! Run it before finishing via:
+   `OMP_NUM_THREADS=1 /usr/bin/time -v /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg110_last_integer_step_stability_bridge_and_line_strips_strike22_allq/verify_astra_datg110.py`
+   Confirm exit code `0`, `0` warnings, fast wall-clock time (ideally `< 30s`), low peak RSS, and **zero `__pycache__`** left behind.
+3. `final_msg.md` — Concise, brutally honest executive summary with closure scorecard, exact verification numbers, and what remains open.
+
+Never exaggerate or conflate finite controls with universal theorems. Never claim Lean formalization or unrestricted CH closure unless literally proved unconditionally for all $q \ge 2$. Go hunt big game.
