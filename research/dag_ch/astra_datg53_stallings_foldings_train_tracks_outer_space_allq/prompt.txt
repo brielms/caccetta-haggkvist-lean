@@ -1,0 +1,52 @@
+You are an autonomous pure mathematician building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign mathematical discipline whose central flagship testbed is the **all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture (`LiteralAllQCH q`: $n \ge q\delta^+ + 1$; weighted game $v_q(D) = \max_{w\in\Delta}\min_i ((I + qA)w)_i \le 1$)**.
+
+# PURE SOVEREIGN DATG PILLAR 53 (`DATG #53`)
+## Directed Free Groups, Stallings Foldings, Train-Track Maps & Culler–Vogtmann Outer Space on `QFree(q)` (Every $q \ge 2$)
+
+### Strict Mandate & Style Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) ONLY.** Zero $q=3,4$ micro-casework, zero tournament constant-chiseling, zero hype or workflow jargon.
+- **Every main theorem must be natively all-$q$ ($q \ge 2$)** with complete, rigorous, self-contained mathematical proofs (explicitly distinguishing universal proofs from finite computer verification).
+- **Exact-arithmetic verification ONLY:** Write a single clean standalone verification script `research/dag_ch/astra_datg53_stallings_foldings_train_tracks_outer_space_allq/verify_astra_datg53.py` using ONLY exact integer / `Fraction` / polynomial / resultant / exact-eigenvalue-bracket arithmetic (zero floating-point proofs, `< 600 MB` peak RSS, fast `< 20s`), and verify it with:
+  ```bash
+  /usr/bin/time -v env OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg53_stallings_foldings_train_tracks_outer_space_allq/verify_astra_datg53.py
+  ```
+  Confirm `Exit status: 0`, `0` warnings, `0` `__pycache__`/`.pyc` artifacts!
+- **Deliverables:**
+  1. `research/dag_ch/astra_datg53_stallings_foldings_train_tracks_outer_space_allq/report.md` (clean research-monograph prose, zero workflow jargon, exact numbered equations, explicit theorem statements & full proofs, open problems, exact verification summary).
+  2. `research/dag_ch/astra_datg53_stallings_foldings_train_tracks_outer_space_allq/verify_astra_datg53.py`.
+  3. Concise final summary (auto-saved via `-o` to `final_msg.md`).
+
+---
+
+### Mathematical Program (Aim for 7–9 Deep, Original, Natively All-$q$ Theorems!)
+
+Build the sovereign theory connecting **Stallings subgroup foldings**, **positive/directed train-track maps**, **Whitehead graphs & free-factor dynamics**, and the **asymmetric Lipschitz metric on Culler–Vogtmann Outer Space $CV_r$** directly to `QFree(q)` digraphs, tight intervals $I(qd+1, d)$, operadic substitution $\mathcal{O}_q$, and weighted all-$q$ CH (`v_q(D) <= 1`):
+
+1. **Directed Stallings Foldings, Free-Subgroup Languages & `QFree(q)` Immersions:**
+   - Analyze **directed / positive Stallings foldings** of edge-labeled `QFree(q)` digraphs (and deterministic vs. nondeterministic finite-state graph immersions $\Gamma \looparrowright R_k$ into the $k$-petal directed rose):
+     - Characterize when a `QFree(q)` digraph admits a **girth-preserving ($q$-free) folding** vs. forced short-cycle creation, and analyze the exact **folded core, rank $\mathrm{rk}(\pi_1)$, and Nielsen–Schreier index** on tight intervals $I(qd+1,d)$ and substitutions $B[H_1,\dots,H_m]$!
+     - Compute the exact **Stallings product / pullback** $D_1 \times_{R_k} D_2$ and its effect on directed girth $g(D)$ and the weighted CH game $v_q(D)$!
+
+2. **Positive Train-Track Maps, Transition Matrices & Stretch Factors on `QFree(q)`:**
+   - Study **positive automorphisms / endomorphisms $\phi \in \mathrm{End}^+(F_n)$** whose **transition matrix $M_\phi$** has `QFree(q)` support (e.g., $M_\phi = A(D)$ or $M_\phi = A(D)^k$ with no positive cycles of length $\le q$!):
+     - Compute exact **Perron–Frobenius stretch factors $\lambda(\phi)$**, exact **expanding / fully irreducible (iwip) criteria**, **illegal turn / Whitehead graph structure**, and exact **asymmetric Lipschitz distances** $d_{\mathrm{Lip}}(\Gamma, \phi(\Gamma))$ vs. $d_{\mathrm{Lip}}(\phi(\Gamma), \Gamma)$ in Outer Space $CV_n$ for $I(qd+1, d)$ and operadic substitutions!
+     - Prove exact **operadic substitution laws** for positive train-track maps, Whitehead graphs, and Outer Space stretch ratios!
+
+3. **Asymmetric Lipschitz Metric of $CV_r$, Candidate Loops & Directed Girth Geometry:**
+   - Recall Francaviglia–Martino / Algom-Kfir–Bestvina: in Outer Space $CV_r$, the asymmetric Lipschitz distance between two marked metric graphs is achieved on a finite set of **candidate loops** (embedded circles, figure-eights, barbells).
+   - Lift this to the **directed metric-graph / positive-cone Outer Space** of `QFree(q)` digraphs (positive edge lengths $\ell_e > 0$ with every directed cycle length $\ge q+1$):
+     - Prove exact **candidate-cycle formulas**, **asymmetry ratios $d_{\mathrm{Lip}}(X,Y)/d_{\mathrm{Lip}}(Y,X)$**, **geodesic folding paths**, and exact comparison with Pillar 42's directed cut/quasimetric distortion!
+
+4. **Genuine New Weighted All-$q$ CH Certificates from Stallings Foldings, Train Tracks & Outer Space ($\forall q \ge 2$):**
+   - Prove **at least 2–3 genuinely new, natively all-$q$ ($q \ge 2$) weighted CH theorems (`v_q(D) <= 1`, with exact rigidity characterization where sharp!)** — for instance:
+     - **Stallings immersion / bounded-label-degree folding weighted all-$q$ CH** (showing how a $q$-free immersion into a certified folded target or deterministic automaton with balanced/bounded label multiplicity forces $v_q(D) \le 1$, strictly extending Pillar 35's homomorphisms and Pillar 9's voltage covers!),
+     - **Outer Space Lipschitz-stretch / train-track invariant-measure weighted all-$q$ CH** (proving how a positive train-track / folding-path certificate or metric-graph candidate-cycle bound forces $v_q(D) \le 1$ on irregular, non-normal, non-vertex-transitive `QFree(q)` digraphs!),
+     - **Whitehead-graph / Nielsen-cancellation / free-factor cut weighted all-$q$ CH** (with explicit strong prime separation witnesses!).
+
+5. **Sharp Obstructions & Outer-Space / Stallings / Stretch-Factor Blindness Theorems ($\forall q \ge 2$):**
+   - Prove **exact all-$q$ blindness theorems** on strong `QFree(q)` digraphs: e.g., strong pairs sharing identical Perron stretch factor $\lambda(\phi)$, identical characteristic/Bowen–Lanford polynomial, identical Whitehead graph & free-group rank, AND identical Outer Space asymmetric Lipschitz diameter/candidate-loop ratios, yet strictly separating $v_q(D) = 1$ vs. strict slack $v_q(D) < 1$!
+   - Identify what minimal Stallings/folded-immersion or turn-structure refinement breaks the blindness!
+
+6. **Verify Everything in Exact Arithmetic & Report Honestly:**
+   - Every theorem, Stallings folding, train-track transition, Lipschitz candidate-cycle ratio, substitution identity, new CH certificate, strict separation witness, and blindness pair must be checked in exact arithmetic in `verify_astra_datg53.py` across multiple $q \ge 2$.
+   - State clearly at the end that unrestricted all-$q$ CH remains open, and identify the sharpest open problems bridging Stallings foldings / Outer Space to all-$q$ CH!
