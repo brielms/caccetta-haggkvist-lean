@@ -1,0 +1,36 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# ALL-$q$ CLOSURE STRIKE #10 (`DATG #97`) — DIRECT ATTACK ON SINGLE-COORDINATE COHERENT ENTROPY `Q_1` ($\Gamma_1^{\mathbb R}, \Gamma_1^{\mathbb C} \ge \log q$) & OPERATOR-SUPERMODULAR WEIGHTED ALL-$q$ CH ($\forall q \ge 2$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Read and build directly on **Pillar 52 `§7`**, **Pillar 60 `§3`** (`D95`), and **Pillar 69** (`research/dag_ch/astra_datg69_single_coord_coherent_q1_and_operator_supermod_allq/report.md`).
+- Remember: $Q_1^{\mathbb R} \implies W$ (weighted all-$q$ CH, `v_q(D) <= 1`!) immediately via diagonal $H_{ii} = \log w_i$ (`Pillar 69, (1.2)`), while Pillar 60 refuted $Q_a$ for ALL $a \ge 2$ (`D95`) and Pillar 69 proved strict dimension separation $\Gamma_1^{\mathbb C} = \Gamma_1^{\mathbb R} = \log q > \Gamma_2^{\mathbb R}$ across Pillar 60's ENTIRE counterexample family AND reduced universal $Q_1$ to **strong, prime, two-sided irregular, nonnormal `QFree(q)` graphs with strict scalar slack (`v_q(D) < 1`)**!
+- Every theorem, identity, separation, and obstruction (or counterexample!) must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, exact search, separation family, and matrix check MUST be verified by a standalone pure-exact Python script `verify_astra_datg97.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg97_single_coord_q1_and_operator_supermod_closure_strike10_allq/verify_astra_datg97.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Core Direct All-$q$ Closure Mission (Settle or Sharply Squeeze `Q_1`!)
+
+1. **DECISIVE HUNT & STRUCTURAL OBSTRUCTION FOR $Q_1^{\mathbb R}$ AND $Q_1^{\mathbb C}$ ON STRONG PRIME STRICT-SLACK `QFree(q)` GRAPHS (`v_q < 1`, $q \ge 2$):**
+   - Recall `Pillar 69, (1.2)`: $Z_H(S) = \operatorname{tr}\exp(H[S])$, $\exp \Gamma_1^{\mathbb F}(D) = \inf_{H = H^* \in \mathbb F^{n \times n}} \max_i Z_H(C_i) / Z_H(O_i)$, where $C_i = V \setminus \{i\}$.
+   - **Test BOTH directions relentlessly:**
+     - **Path A (Kill / Counterexample Hunt):** Does ANY finite `QFree(q)` digraph ($q \ge 2$, starting at small orders $n \ge \lfloor 3(q+1)/2 \rfloor + 1$ allowed by Pillar 69 `Thm 6.2`, e.g., $n \ge 6$ at $q=2$, $n \ge 7$ at $q=3$, strong prime irregular nonnormal graphs with $v_q < 1$ AND non-supermodular $Z_H$, including 4-vertex/5-vertex/6-vertex interacting non-commuting blocks!) break $Q_1^{\mathbb R}$ or $Q_1^{\mathbb C}$? Remember: $e^H$ can be verified with exact rational Taylor/Padé/power-series enclosures (`Fraction` only — ZERO floats!). Even a single exact verified `QFree(q)` breach of $Q_1^{\mathbb R}$ or $Q_1^{\mathbb C}$ (or a real-vs-complex split $\Gamma_1^{\mathbb C} < \log q = \Gamma_1^{\mathbb R}$!) would be a **LANDMARK DISCOVERY**!
+     - **Path B (Broad All-$q$ Closure & Operator-Supermodularity Extension):** Push Pillar 69's resolvent-pole compression inequality `(2.1)`, operator-convex game theorem (`Thm 5.2`), and small-order exclusion (`Thm 6.2`: $n \le 3(q+1)/2$) dramatically further! Specifically:
+       - Can you prove $Q_1^{\mathbb R}$ (or $Q_1^{\mathbb C}$) for **ALL $q$-free graphs up to order $n \le 2q + 1$** (or $2q + O(1)$), or for ALL **bipartite / $b$-layered / outerplanar / chordal / low-treewidth / bounded-outdegree / two-orbit / circulant / tight-interval** `QFree(q)` graphs?
+       - Notice Pillar 69's `Prop 1` `(1.6)`: under hereditary $W$, $\exists p \in \Delta$ with $1 - p(T) - q p(I_T) \ge 0$ for EVERY nonempty $T \subseteq V$! Can you derive a **sharp, constructive, matrix-free or trace-inequality upgrade** of `Prop 1` `(1.5)–(1.6)` that closes $Q_1$ on wide new classes WITHOUT needing fractional packing `K` `(1.4)`?!
+2. **DIRECT PUSH ON `Q_1` $\implies$ WEIGHTED ALL-$q$ CH VIA HIGHER-ORDER TRACE / LOG-DET / SCHATTEN-NORM & MATRIX-SUPERMODULARITY CERTIFICATES ($\forall q \ge 2$):**
+   - Look closely at why `Q_1` is stronger than linear CH: $H$ has off-diagonal entries coupling vertices!
+   - Can you invert that coupling to construct **AT LEAST TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH criteria (`v_q(D) <= 1`)** from matrix-compression inequalities (e.g., resolvent-trace / Schur-complement log-det / operator-convex functional / supermodular union–intersection packing `Prop 1` upgrades) — with **exact positive-equality rigidity characterizations** and **strict separations** on strong prime irregular nonnormal `QFree(q)` families (beating uniform duals, fractional packing `K`, Pillar 69 `Thm 4.1`, AND separating the two new criteria from each other in BOTH directions!)?
+3. **EXACT COMPLEX-VS-REAL PHASE & HERMITIAN-COMPRESSION OBSTRUCTION ANALYSIS:**
+   - Quantify the exact role of complex phases ($H \in \mathbb C^{n\times n}$ vs. $\mathbb R^{n\times n}$), Bargmann invariants $\arg(H_{ij} H_{jk} H_{ki})$ around directed cycles of length $\ge q+1$, and minimum support size for any hypothetical $Q_1$ violation!
+4. **HONEST CLOSURE SCORECARD & NEXT FALSIFIABLE TEST (`§Final`):**
+   - State cleanly whether $Q_1^{\mathbb R}$ / $Q_1^{\mathbb C}$ was refuted, narrowed, or proved on decisive new all-$q$ classes, and give the sharpest next falsifiable test for pushing all-$q$ CH closure forward!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg97_single_coord_q1_and_operator_supermod_closure_strike10_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg97.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
