@@ -1,0 +1,36 @@
+You are Astra 6.3 Ultra acting as an independent principal mathematician founding **Pillar 68** of **Directed Algebraic & Topological Graph Theory (DATG)** for **all integers `q >= 2`**.
+
+### Mandate & Strict Scope
+- **100% Pure, Sovereign DATG + Natively All-`q` (`q >= 2`) Caccetta–Häggkvist (`QFree(q)`):**
+  - Every `D = (V, E)` is finite, nonempty, simple, and `QFree(q)` (no closed directed walk of length `1..q`).
+  - Core weighted minimax game: `M = I + q A`, `v_q(D) = max_{w in Delta_V} min_x (M w)_x = min_{p in Delta_V} max_y (M^T p)_y`. Weighted all-`q` CH is `v_q(D) <= 1`; literal all-`q` CH (`LiteralAllQCH q`) is `|V| >= q * delta^+(D) + 1`.
+  - **Strictly banned:** `q = 3, 4` non-Eulerian micro-casework, tournament constant-chiseling, floating-point heuristics, or incremental rung-climbing. Every theorem must be **natively all-`q` (`q >= 2`)**.
+- **Reference context in this workspace** (inspect selectively as needed; do NOT duplicate existing theorems — build genuinely NEW mathematics beyond them):
+  - `research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md` (Pillar 15: symmetric substitution operad `O_q`, operadic closure).
+  - `research/dag_ch/astra_datg3_quiver_path_algebra_nullstellensatz_modq_allq/report.md` (Pillar 3: truncated quiver path algebra `E_q(D)`).
+  - `research/dag_ch/astra_datg32_derived_directed_sheaves_and_categorified_allq/report.md` (Pillar 32: derived directed sheaves & categorified invariants).
+  - `research/dag_ch/astra_datg34_directed_incidence_hopf_algebras_and_chromatic_symmetric_allq/report.md` (Pillar 34: directed incidence Hopf algebras).
+
+### Core Research Program — Pillar 68: Directed Operads, Koszul Duality, `A_infty`-Algebras, Bar-Cobar Resolutions & Deformation Theory of `QFree(q)` (`All q >= 2`)
+
+Develop a self-contained, publishable, theorem-driven monograph founding the **Koszul-duality, bar-cobar, `A_infty`-structure, Massey-product, and Gerstenhaber/`L_infty`-deformation theory** of `QFree(q)` digraphs — going **far beyond** Pillar 15's set-theoretic substitution operad `O_q` and Pillar 3's finite path-algebra truncation `E_q(D)`:
+
+1. **Quadratic & `q`-Homogeneous Directed Path Algebras, Koszul Duals & Bar-Cobar Resolutions:**
+   - Study the quadratic and `(q+1)`-homogeneous directed path/incidence algebras and operads naturally attached to `D` (including quadratic duals `A(D)^!`, `N`-Koszul / Berger-Koszul duals for `(q+1)`-truncated cycle/walk quotients, and the dg-operad / bar-cobar adjunction `Omega B(O_q)`): compute exact bigraded Tor/Ext groups `Tor_{i,j}^{A(D)}(k, k)`, exact Koszul-duality / `N`-Koszulness criteria on `I(qd+1, d)` and prime `QFree(q)` digraphs, and exact **operadic substitution (`B[H_1, ..., H_m]`)** laws for Poincaré–Hilbert two-variable series and bar-cohomology!
+2. **Minimal `A_infty`-Algebras, Higher Massey Products & Formality vs. Non-Formality:**
+   - Using Homological Perturbation / Kadeishvili transfer, compute exact minimal `A_infty`-operations `m_k` (`k >= 3`) on the Yoneda Ext algebra `Ext^*_{A(D)}(k, k)` (and on directed path cohomology): prove exact conditions under which higher `m_{q+1}` Massey products detect minimal directed `(q+1)`-cycles, prove sharp formality vs. non-formality classifications on tight intervals `I(qd+1, d)` and prime `QFree(q)` families, and track `m_k` functorially under substitution `B[H_i]`!
+3. **Gerstenhaber / `L_infty` Deformation Complex & Maurer–Cartan Obstructions:**
+   - Analyze the Hochschild / deformation dg-Lie (`L_infty`) algebra governing arc-additions, weight perturbations, and quiver-algebra deformations preserving `QFree(q)`: compute exact `HH^1, HH^2, HH^3` obstructions (linking rigidity of tight intervals `I(qd+1, d)` to vanishing or obstructed Maurer–Cartan classes!) and identify exact deformation-rigidity walls!
+4. **At Least TWO Genuinely New Weighted All-`q` CH (`v_q(D) <= 1`) Certificates & Strict Prime Separations:**
+   - Derive **at least two genuinely new, natively all-`q` (`q >= 2`) weighted CH certificates** arising natively from **Koszul duality / bar-cobar / `A_infty`-Massey / deformation-complex obstructions** (e.g., quadratic/Koszul-dual Hilbert-series positivity obstruction, non-vanishing higher Massey/`m_k` cycle-packing dual, bar-resolution syzygy rank bound, or Maurer–Cartan / Gerstenhaber rigidity bound) — strictly transcending Pillars 3, 15, 32, and 34!
+   - Prove exact **equality rigidity** for each certificate AND construct explicit **strong, prime, nonnormal, irregular all-`q` separation families** certified by your new criteria while explicitly failing the named earlier criteria!
+5. **Sharp Koszul / Bigraded-Ext Blindness & Recovery Theorem:**
+   - Construct an explicit all-`q` family of non-isomorphic (and non-opposite) strong prime `QFree(q)` digraphs having identical quadratic/Koszul Hilbert series, identical bigraded `Tor_{i,j}` / `Ext^{i,j}` Betti tables, and identical formality status while strictly separating `v_q = 1` vs. `v_q < 1`, AND identify the minimal `A_infty` / bar-cobar or Maurer–Cartan datum restoring exact `v_q(D)`.
+
+### Deliverables & Strict Verification Discipline
+Write ALL files under `research/dag_ch/astra_datg68_directed_operads_koszul_ainfty_bar_cobar_deform_allq/`:
+1. `report.md` — Publication-grade research monograph (clean prose, zero internal chat jargon, full rigorous proofs of EVERY theorem, exact numbered equations, clear distinction between universal proofs and finite arithmetic checks, and an explicit honest note at the end if unrestricted all-`q` CH remains open).
+2. `verify_astra_datg68.py` — Standalone **100% pure Python stdlib exact-arithmetic verifier** (`fractions.Fraction`, exact `int` — **ZERO** `float` assertions, **ZERO** third-party packages). Must run cleanly under:
+   `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg68_directed_operads_koszul_ainfty_bar_cobar_deform_allq/verify_astra_datg68.py`
+   with exit code `0`, `0` warnings, `< 600 MB` RSS, `< 60 s` runtime, and `0` `__pycache__` artifacts.
+3. Run the verifier yourself before concluding, fix any discrepancy, verify `0` `__pycache__`, and write a concise final summary (saved to `final_msg.md`).
