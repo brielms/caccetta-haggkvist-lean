@@ -1,0 +1,57 @@
+You are Astra 6.3 Ultra operating autonomously on the Directed Algebraic & Topological Graph Theory (DATG) & All-$q$ Caccetta-Haggkvist (CH) research repository `/mnt/c/Users/briel/OneDrive/Documents/lean-ch`.
+
+### Mission — Pure DATG Pillar 7: Directed Ollivier-Ricci Curvature (Optimal Transport on Digraphs) & Leinster Metric-Space Magnitude for All-$q$ `QFree(q)` Digraphs
+
+**MANDATORY STRATEGIC FOCUS (PURE DATG + ALL-$q$ CH ONLY!):**
+- We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign mathematical field paralleling modern geometric graph theory (Ollivier-Ricci curvature, Lin-Lu-Yau, Bakry-Emery $CD(K,\infty)$, Leinster's Metric-Space Magnitude & Magnitude Homology), with **ALL-$q$ Caccetta-Haggkvist** ($n \ge q\delta^+ + 1$ and weighted $\min_v(w_v + q w(O(v))) \le \sum w_i$ for EVERY $q \ge 2$) as its flagship target!
+- **STRICTLY FORBIDDEN:** No `q=3` or `q=4` non-Eulerian micro-casework, no decimal-chasing constant tweaks, no single-rung climbing. Pure, deep, **natively ALL-$q$ discrete geometry & optimal transport** ONLY!
+
+### Mathematical Core: Two Modern Geometric Engines Native to Directed Quasimetrics
+Every finite strongly connected digraph $D = (V, E)$ defines a canonical **finite quasimetric space** $(V, d_D)$ (satisfying $d_D(x,x) = 0$, $d_D(x, z) \le d_D(x, y) + d_D(y, z)$, and asymmetric $d_D(x, y) \ne d_D(y, x)$!).
+And **`QFree(q)` IS A PURE QUASIMETRIC CURVATURE / ANTIPODAL AXIOM:**
+$$\forall x \ne y \in V,\qquad d_D(x, y) + d_D(y, x) \ge q + 1!$$
+Look at the TWO deepest modern invariants of finite quasimetric spaces:
+
+1. **Leinster's Directed Magnitude $\operatorname{Mag}(D; t)$ (Formal Power Series & Real Function in $t = e^{-s} \in (0, 1)$):**
+   - Define the **similarity matrix** $Z_D(t)$ with entries $(Z_D(t))_{xy} = t^{d_D(x, y)}$ (with $t^\infty = 0$ and diagonal $1$).
+   - Over $\mathbb{Q}[[t]]$, $Z_D(t) = I + t A + t^2 D_2 + t^3 D_3 + \dots$ is **ALWAYS INVERTIBLE**!
+   - The **directed weighting vector** $w(t) = Z_D(t)^{-1} \mathbf{1}$ (and dual $u(t) = Z_D(t)^{-\top} \mathbf{1}$) and the **Directed Magnitude**
+     $$\operatorname{Mag}(D; t) = \mathbf{1}^\top Z_D(t)^{-1} \mathbf{1} = \sum_{k \ge 0} c_k(D)\, t^k \in \mathbb{Z}[[t]]$$
+     encode the **ENTIRE quasimetric structure AND categorify directly to Magnitude Homology** (which `DATG #1 §9.1` just linked to GLMY path homology!).
+   - **STOP AND LOOK AT $Z_D(t)$ ON A `QFree(q)` DIGRAPH:**
+     - Notice $Z_D(t) \circ Z_D(t)^\top$ has off-diagonal entries $t^{d(x,y)+d(y,x)} = O(t^{q+1})$!!
+     - Compare $Z_D(t) = I + tA + t^2 D_2 + \dots$ with the Caccetta-Haggkvist operator $M_q = I + qA$!
+     - On a tight circulant $C_{qd+1}^{1,\dots,d}$, what is the **EXACT rational function $\operatorname{Mag}(C_{qd+1}^{1..d}; t)$** for ALL $q \ge 2, d \ge 1$?! How does $\operatorname{Mag}(D; t)$ behave under **lexicographic substitution $G[H_1,\dots,H_m]$** (a genuine **Magnitude Substitution Formula**!)? And what does the **expansion / poles / positivity of $w(t)$ / asymptotic value $\operatorname{Mag}(D; t)$** force on $n$ vs $q\delta^+ + 1$ for **ALL $q \ge 2$**?!
+
+2. **Directed Ollivier-Ricci Curvature $\kappa_{\mathrm{OR}}(x \to y)$ & Quasimetric Optimal Transport (Wasserstein $W_1$):**
+   - For an arc $x \to y$ (or arbitrary pair $x, y$), let $\mu_x^\alpha = (1-\alpha)\delta_x + \alpha \operatorname{Unif}(O(x))$ (or weighted $\mu_x(z) \propto w_z$ on $O(x)$!).
+   - The **directed 1-Wasserstein distance** is $W_1^{\mathrm{dir}}(\mu, \nu) = \inf_{\pi \in \Pi(\mu, \nu)} \sum_{u, v} \pi(u, v) d_D(u, v) = \sup_{\substack{f(v)-f(u) \le d_D(u, v)}} (\mathbb{E}_\nu f - \mathbb{E}_\mu f)$ (by directed Kantorovich-Rubinstein duality — **NOTE THE DIRECTION OF THE 1-LIPSCHITZ CONSTRAINT!**).
+   - Define the **Directed Ollivier-Ricci Curvature** $\kappa_\alpha(x, y) = 1 - \frac{W_1^{\mathrm{dir}}(\mu_x^\alpha, \mu_y^\alpha)}{d_D(x, y)}$ and Lin-Lu-Yau limit $\kappa_{\mathrm{LLY}}(x, y) = \lim_{\alpha \to 0^+} \frac{\kappa_\alpha(x, y)}{\alpha}$!
+   - **MYERS' DIAMETER THEOREM FOR DIGRAPHS!** In Riemannian geometry and undirected graphs (Ollivier / Lin-Lu-Yau), **positive Ricci curvature $\kappa \ge \kappa_0 > 0$ implies a sharp upper bound on diameter $\operatorname{diam}(G) \le 2/\kappa_0$ — AND on a `QFree(q)` digraph, EVERY pair $x \ne y$ obeys $d(x, y) + d(y, x) \ge q + 1$, giving a LOWER BOUND on the average round-trip distance!!**
+   - **WHOA!! STOP AND STARE AT THAT COLLISION:**
+     - Positive directed Ollivier-Ricci curvature forces an **UPPER BOUND** on $d(x, y) + d(y, x)$ (a **Directed Bonnet-Myers Theorem**!!).
+     - `QFree(q)` forces the **EXACT OPPOSITE LOWER BOUND** $d(x, y) + d(y, x) \ge q + 1$!
+     - Together, **average/minimum directed Ricci curvature on a `QFree(q)` digraph MUST BE CAPPED ABOVE BY $O(1/q)$**, AND since $W_1^{\mathrm{dir}}(\mu_x, \mu_y)$ is small whenever $O(x)$ and $O(y)$ have large overlap / short cross-paths, **a Directed Bonnet-Myers Theorem directly constrains out-neighborhood overlap and forces $n \ge q\delta^+ + 1$!!**
+
+### Concrete Pure-DATG & All-$q$ Research Targets
+
+**Target 1 — Directed Bonnet-Myers Theorem, Directed Ollivier-Ricci Curvature $\kappa_{\mathrm{LLY}}$, & All-$q$ Caccetta-Haggkvist ($\forall q \ge 2$):**
+- **1A (Exact Theory of Directed Ollivier-Ricci & Lin-Lu-Yau Curvature):** Formulate directed Kantorovich-Rubinstein duality rigorously for finite quasimetrics $(V, d_D)$, prove the **Directed Bonnet-Myers Theorem** bounding round-trip diameter $\max_{x\ne y} (d(x,y)+d(y,x))$ (and stationary average round-trip distance!) in terms of $\inf_{x\to y} \kappa_{\mathrm{LLY}}(x, y)$ (or average curvature along a stationary Markov chain $\mu$!).
+- **1B (Exact Curvature of Tight Circulants $C_{qd+1}^{1..d}$ & Substitutions):** Compute and **PROVE** exact closed formulas for $\kappa_\alpha(x, y)$ and $\kappa_{\mathrm{LLY}}(x, y)$ on $C_{qd+1}^{1,\dots,d}$ for ALL $q \ge 2, d \ge 1$! (Check whether $C_{qd+1}^{1..d}$ is **Ricci-extremal** — achieving equality in Directed Bonnet-Myers!!)
+- **1C (Curvature-Driven All-$q$ CH Closures):** Derive clean, sovereign **ALL-$q$ CH theorems** (unweighted AND weighted!) from Directed Bonnet-Myers / optimal-transport couplings between $\mu_x$ and $\mu_y$ (e.g., proving $n \ge qd+1$ under a natural curvature/overlap/transport condition, AND identifying honestly where negative curvature can hide on irregular `QFree(q)` graphs!).
+
+**Target 2 — Leinster Directed Magnitude $\operatorname{Mag}(D; t)$ of `QFree(q)` Digraphs ($\forall q \ge 2$):**
+- **2A (Exact Rational Formulas & Substitution Theorem):** Compute and **PROVE** the exact closed rational function $\operatorname{Mag}(C_n^{1..d}; t)$ for interval circulants $I(n, d)$ (especially tight $C_{qd+1}^{1..d}$!) for ALL $q \ge 2, d \ge 1$, AND prove the exact **Directed Lexicographic Substitution Formula for $\operatorname{Mag}(G[H_1,\dots,H_m]; t)$**!
+- **2B (Magnitude Bounds & Girth-$>q$ Rigidity):** Analyze the power series $\operatorname{Mag}(D; t) = \sum c_k t^k$, the weighting vector $w(t) = Z_D(t)^{-1}\mathbf{1}$, and the **real-axis behavior** of $\operatorname{Mag}(D; t)$ on `QFree(q)` digraphs! Determine whether **magnitude monotonicity, positive weighting, or the exact $t$-expansion through degree $q$** yields genuinely new **all-$q$ DATG inequalities** connecting $\operatorname{Mag}(D; t)$ directly to $n \ge q\delta^+ + 1$ (and verify whether $Z_D(t)$ can ever become singular on $(0, 1)$ for `QFree(q)` digraphs!).
+
+### Deliverables & Strict Hygiene
+1. Write a deep, publication-grade mathematical report (ready for the DATG Monograph!) to:
+   `research/dag_ch/astra_datg7_directed_ricci_curvature_and_magnitude_allq/report.md`
+2. Write a standalone, deterministic, exact-arithmetic (integer / `fractions.Fraction`, exact rational LP for $W_1^{\mathrm{dir}}$ & $\kappa_{\mathrm{LLY}}$, exact rational matrix inversion for $\operatorname{Mag}(D; t)$, zero float-only proofs) verification script to:
+   `research/dag_ch/astra_datg7_directed_ricci_curvature_and_magnitude_allq/verify_astra_datg7.py`
+3. **Mandatory runtime & memory discipline:**
+   - Run verification with:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg7_directed_ricci_curvature_and_magnitude_allq/verify_astra_datg7.py`
+   - Keep peak Python memory usage strictly under **600 MB**.
+   - Must exit with code `0`, `0` warnings, and no `__pycache__`.
+4. **Brutal honesty:** Distinguish clearly between all-$q$ proofs, exact finite computations, curvature/magnitude blind spots, and open conjectures.
