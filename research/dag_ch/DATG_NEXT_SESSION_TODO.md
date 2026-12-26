@@ -79,17 +79,14 @@
   - *DATG Weapons:* `DATG #55` (kernels/quasi-kernels/fractional kernels) + `Module 56` operadic minimal-counterexample reduction (strong, prime, twin-free, substitution-closed) + `Neon #2` absorbing-tube Freiman + weighted/fractional minimax duality (`M = I + qA` analogue).
   - *First Strike:* Formulate the **Weighted / Fractional Quasi-Kernel Minimax Game**, prove exact operadic substitution + minimal-failure rigidity, test whether fractional/LP relaxation holds or separates on strong primes, and close broad open classes (bounded Littlestone/VC, circular-arc/outerplanar, non-Abelian multi-orbit, small-excess, high-codegree regular).
 
-- [ ] **C2. Seymour's Second Neighborhood Conjecture (1990) & Sullivan's Conjectures (2006)**
-  - *Problem:* Every oriented graph has a vertex with $|N^{++}(v)| \ge |N^+(v)|$ (SNC), and Sullivan's indegree variants $|N^{++}(v)| \ge |N^-(v)|$ and $|N^+(v) \cup N^{++}(v)| \ge 2|N^-(v)|$.
-  - *DATG Weapons:* Literally the $q=2$ zero-excess boundary of `Carbon #7` + `Neon #2`'s Group-Free Directed Freiman engine + `Carbon #3`/`DATG #84` non-Abelian multi-orbit Kneser–Kemperman + `Neon #1`/`Carbon #11` VC-2/Littlestone-2/outerplanar/circular-arc closures + `Neon #4`/`Carbon #11` Lorentzian & Burg–Thompson duals.
-  - *First Strike:* Port our all-$q$ structural closures to SNC/Sullivan on bounded-Littlestone/2-stable, non-Abelian multi-orbit, small-excess, and high-codegree regular oriented graphs, and pinpoint exact fractional/conic barriers.
+- [x] ~~**C2. Seymour's Second Neighborhood Conjecture (1990)**~~ *(SOLVED by OpenAI in Sept 2026 — vendored in `checkpoints/shen_extension/vendor/seymour/OAI`! Retired from open targets.)*
 
 - [ ] **C3. Woodall's Conjecture (1978 — Packing Dicuts vs. Minimum Dijoin)**
   - *Problem:* Minimum size of a dijoin equals maximum number of pairwise disjoint dicuts (and fractional-to-integral / weighted variants).
   - *DATG Weapons:* `DATG #49` ($L^\natural/M^\natural$ discrete Fenchel & box-TDI submodular flows) + `DATG #30` (greedoids/dijoins) + `DATG #38`/`Module 65` (supermodular ball-pin cut towers) + `Neon #4` (Lorentzian / $M$-convexity) + `Carbon #6` (integrality-gap dichotomy).
   - *First Strike:* Build a dedicated DATG Dicut-Packing pillar mapping fractional vs. integral dijoin/dicut gaps under substitution, Lorentzian/M-convexity, and submodular flow obstructions.
 
-- [ ] **C4. Bermond–Thomassen Conjecture (1981 — Disjoint Directed Cycles, Open for All $k \ge 4$)**
+- [ ] **C4. Bermond–Thomassen Conjecture (1981 — Disjoint Directed Cycles; *NOTE: large-$k$ $k \ge 10^{9000}$ solved by Ai et al., Dec 2026; small $k \ge 4$ still open — deprioritized*)**
   - *Problem:* Every digraph with $\delta^+(D) \ge 2k - 1$ contains $k$ vertex-disjoint directed cycles.
   - *DATG Weapons:* `P69/P74` Menger cycle-flower packing + `DATG #100`/`Carbon #4` Hamidoune atom peeling + `DATG #101`/`Carbon #6` ear-arc linkage + `Astra #113` iterated full-radius resets.
   - *First Strike:* Attack $k = 4$ ($\delta^+ \ge 7$) and general-$k$ structural classes (doubly regular, bounded connectivity defect, small-excess / trap-free digraphs) using our exact reset + atom-peeling + cycle-flower stack.
