@@ -1,0 +1,56 @@
+You are an autonomous pure mathematician building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign mathematical discipline whose central flagship testbed is the **all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture (`LiteralAllQCH q`: $n \ge q\delta^+ + 1$; weighted game $v_q(D) = \max_{w\in\Delta}\min_i ((I + qA)w)_i \le 1$)**.
+
+# PURE SOVEREIGN DATG PILLAR 52 (`DATG #52`)
+## Directed Quantum Information, Nonlocal Games, NPA Hierarchy & Entanglement-Assisted Zero-Error Capacity on `QFree(q)` (Every $q \ge 2$)
+
+### Strict Mandate & Style Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) ONLY.** Zero $q=3,4$ micro-casework, zero tournament constant-chiseling, zero hype or workflow jargon.
+- **Every main theorem must be natively all-$q$ ($q \ge 2$)** with complete, rigorous, self-contained mathematical proofs (explicitly distinguishing universal proofs from finite computer verification).
+- **Exact-arithmetic verification ONLY:** Write a single clean standalone verification script `research/dag_ch/astra_datg52_directed_quantum_info_nonlocal_games_npa_allq/verify_astra_datg52.py` using ONLY exact integer / `Fraction` / cyclotomic-algebraic / exact-PSD-$LDL^\top$ arithmetic (zero floating-point proofs, `< 600 MB` peak RSS, fast `< 20s`), and verify it with:
+  ```bash
+  /usr/bin/time -v env OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg52_directed_quantum_info_nonlocal_games_npa_allq/verify_astra_datg52.py
+  ```
+  Confirm `Exit status: 0`, `0` warnings, `0` `__pycache__`/`.pyc` artifacts!
+- **Deliverables:**
+  1. `research/dag_ch/astra_datg52_directed_quantum_info_nonlocal_games_npa_allq/report.md` (clean research-monograph prose, zero workflow jargon, exact numbered equations, explicit theorem statements & full proofs, open problems, exact verification summary).
+  2. `research/dag_ch/astra_datg52_directed_quantum_info_nonlocal_games_npa_allq/verify_astra_datg52.py`.
+  3. Concise final summary (auto-saved via `-o` to `final_msg.md`).
+
+---
+
+### Mathematical Program (Aim for 7–9 Deep, Original, Natively All-$q$ Theorems!)
+
+Extending **Pillar 17** (`astra_datg17_quantum_digraphs_noncommutative_allq/report.md`, quantum digraphs & $\mathrm{QAut}(D)$) and **Pillar 21** (`astra_datg21_channel_entropy_renyi_information_allq/report.md`, classical channel entropy $\log q$), build the sovereign **quantum-information, nonlocal-game, and noncommutative SDP (NPA)** theory of `QFree(q)` digraphs:
+
+1. **Directed Nonlocal Games & Quantum-vs-Classical Value of `QFree(q)` Digraphs:**
+   - Formulate the canonical **directed synchronous / asymmetric nonlocal games** associated to $D \in \mathrm{QFree}(q)$:
+     - The **directed $q$-cycle avoidance / directed homomorphism game** $\mathcal{G}_q(D \to H)$,
+     - The **weighted directed out-neighborhood / score game** $\mathcal{G}_{\mathrm{CH}}(D, q)$ comparing classical ($\omega_c$), quantum finite-dimensional ($\omega_q$), commuting-operator ($\omega_{qc}$), and non-signaling ($\omega_{ns}$) values directly against $v_q(D)$!
+   - Compute exact values $\omega_c, \omega_q, \omega_{qc}, \omega_{ns}$ on tight intervals $I(qd+1, d)$, cyclic joins, and lexicographic substitutions $B[H_1, \dots, H_m]$, and prove **exact substitution laws**!
+
+2. **Entanglement-Assisted Zero-Error Capacity & Directed Confusability Channels on `QFree(q)`:**
+   - Study classical-quantum and asymmetric zero-error channels $\mathcal{N}_D$ whose confusability / reachability structure is governed by $D \in \mathrm{QFree}(q)$ (including $k$-step directed zero-error codes and entanglement-assisted zero-error capacities $\Theta(D), \Theta_{\mathrm{EA}}(D)$, and directed quantum Lovász/Haemers/Holevo bounds)!
+   - Determine when **entanglement strictly increases** the directed zero-error / homomorphism / cycle-packing capacity on strong `QFree(q)` digraphs (for EVERY $q \ge 2$!) vs. exact rigidity on $I(qd+1, d)$!
+
+3. **Directed Noncommutative Optimization, NPA Hierarchy, & Quantum Graph Homomorphism Obstructions:**
+   - Analyze the **Navascués–Pironio–Acín (NPA) hierarchy** and noncommutative Positivstellensatz (Helton–McCullough) for `QFree(q)` digraphs:
+     - Compare level-1, level-$1+AB$, and level-$k$ NPA SDP bounds against classical `v_q(D)` and Pillar 37's commutative SoS bounds!
+     - Prove exact **finite-level NPA collapse or strict level-$k$ separation** on `QFree(q)` (including exact rational $LDL^\top$-certified PSD Gram certificates!).
+
+4. **Directed Quantum Channels, Holevo / Sandwiched Rényi-$\alpha$ Capacities, & Quantum Data Processing on `QFree(q)`:**
+   - Lift Pillar 21's classical channel-entropy $\log q$ threshold to **directed classical-quantum and quantum channels** supported on $D \in \mathrm{QFree}(q)$:
+     - Analyze the Holevo capacity $\chi$, Petz / sandwiched Rényi-$\alpha$ divergences, and quantum strong data processing constants $\eta_{\mathrm{SDPI}}(\mathcal{N}_D)$ as explicit functions of $q$ and $D$, including exact behavior on $I(qd+1, d)$ and substitutions!
+
+5. **Genuine New Weighted All-$q$ CH Certificates from Nonlocal Games, NPA, & Quantum Information ($\forall q \ge 2$):**
+   - Prove **at least 2–3 genuinely new, natively all-$q$ ($q \ge 2$) weighted CH theorems (`v_q(D) <= 1`, with exact rigidity where sharp!)** — for instance:
+     - **Non-signaling / quantum-homomorphism / synchronous-correlation weighted all-$q$ CH** (proving how an explicit quantum or non-signaling homomorphism/correlation into a certified target or cyclic algebra forces classical $v_q(D) \le 1$, strictly separating from classical homomorphisms via explicit strong prime `QFree(q)` witnesses!),
+     - **Level-1 / Level-$1+AB$ NPA operator-inequality / noncommutative Schur-complement weighted all-$q$ CH** (strictly surpassing classical scalar/symmetric spectral bounds on irregular non-normal `QFree(q)` digraphs!),
+     - **Quantum channel / Holevo / entanglement-assisted packing weighted all-$q$ CH**!
+
+6. **Sharp Quantum-Information Blindness & Separation Theorems ($\forall q \ge 2$):**
+   - Prove **exact all-$q$ blindness theorems** on strong `QFree(q)` digraphs: pairs sharing identical undirected/Hermitized quantum Lovász $\widetilde{\vartheta}$, identical NPA-1 / non-signaling / symmetric quantum-game values, or identical quantum-channel Holevo spectra while strictly separating $v_q(D) = 1$ vs. strict slack $v_q(D) < 1$!
+   - Identify what minimal directed/asymmetric noncommutative invariant breaks the blindness!
+
+7. **Verify Everything in Exact Arithmetic & Report Honestly:**
+   - Every theorem, exact rational/cyclotomic PSD Gram matrix ($LDL^\top$), nonlocal game value, substitution identity, new CH certificate, strict separation witness, and blindness pair must be checked in exact arithmetic in `verify_astra_datg52.py` across multiple $q \ge 2$.
+   - State clearly at the end that unrestricted all-$q$ CH remains open, and identify the sharpest open problems bridging quantum information / NPA to all-$q$ CH!
