@@ -1,0 +1,59 @@
+You are Astra 6.3 Ultra working on **PURE, SOVEREIGN DATG (Directed Algebraic & Topological Graph Theory)** and **NATIVELY ALL-$q$ ($q \ge 2$) Caccetta--Haggkvist (`LiteralAllQCH q`: $n \ge q\delta^+ + 1$ and weighted $\min_v(w_v + q w(O(v))) \le \sum_v w_v$)**.
+
+## HARD SCOPE & ANTI-ZENO RULES (READ FIRST)
+- **100% PURE SOVEREIGN DATG + ALL-$q$ ($q \ge 2$) ONLY.** Every theorem, invariant, construction, and obstruction must be formulated natively for **all $q \ge 2$** (and general digraphs).
+- **STRICTLY FORBIDDEN:** No $q=3$ or $q=4$ non-Eulerian micro-casework, no constant-chiseling or decimal-nudging, no single-rung climbing ($q \to q+1$, $d \to d+1$, $\kappa \to \kappa - 1$).
+- **RIGOR & HONESTY:** Clearly separate (a) unconditionally proved theorems, (b) exact finite computations, (c) explicit counterexamples/obstructions killing overly strong intermediate claims, and (d) remaining mathematical obstructions. Never overclaim unrestricted all-$q$ CH closure unless actually proved end-to-end.
+- **REPO CONTEXT:** Read `research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md` (especially §§4, 6, 7, 8 — Theorem 5, Theorem 6, Eq. 19, Theorem 7, Theorem 8, Theorem 9, and the **One Protected Maximum Conjecture** Eq. 26!) and `research/dag_ch/astra_datg8_directed_zeta_functions_and_dynamical_entropy_allq/report.md` (Theorem 11).
+
+---
+
+## PILLAR 23 MISSION: Stress-Testing, Proving, or Refuting the `One Protected Maximum Conjecture` ($\psi_D(1; e_r/n) \le 1$) & Pushing Movable-Diagonal + Bilateral Coupling Toward Full All-$q$ CH ($\forall q \ge 2$)
+
+In Pillar 15 (`§8`, Eq. 26), we formulated a sharp, concrete, single-root LP conjecture that **unconditionally implies full unrestricted all-$q$ CH**:
+
+> **One Protected Maximum Conjecture (OPM):** Let $D$ be strong, $q$-free, prime, irregular in both directions, with both open-neighborhood families antichains, and positive equalizers $x = M^{-1}\mathbf{1} > 0$, $y = M^{-\top}\mathbf{1} > 0$. Then for at least one of $(D, x)$ and $(D^{\mathrm{op}}, y)$, some maximum coordinate $r$ of the indicated equalizer satisfies
+> $$\exists u \in \Delta_V:\quad \bigl((I - \epsilon I + qA)^\top u\bigr)_j \le 1 - \epsilon [j = r]\qquad (\forall j \in V),\qquad \text{with }\epsilon = \frac{1}{n}.$$
+> Equivalently, $\min_{w \ge 0} \{w(V) - \epsilon w_r : ((1-\epsilon)I + qA)w \ge \mathbf{1}\} \ge 1$ at $\epsilon = 1/n$.
+
+Attack OPM and Pillar 15's movable-diagonal + bilateral-coupling framework with surgical ruthlessness across five fronts:
+
+1. **Adversarial Stress-Test & Exact Threshold $\epsilon_*(D, r)$ of OPM ($\forall q \ge 2$):**
+   - For ANY digraph $D$ and root $r$, define the **exact maximum sustainable protection**:
+     $$\epsilon_*(D, r) := \sup\bigl\{\epsilon \in (0, 1] : \psi_D(1; \epsilon e_r) \le 1\bigr\}.$$
+   - **CRITICAL TEST — TRY HARD TO KILL OPM FIRST!** Can we construct a strong, $q$-free, prime, two-sided irregular, open-antichain, walk-closure-generating digraph $D$ with $x, y > 0$ (and $W \ge 1$, possibly even $W = 1$ with a unique maximum coordinate in BOTH $x$ and $y$, or with tiny $W - 1 \ll 1/n$!) where **BOTH $\max_{r \in \arg\max x} \epsilon_*(D, r) < 1/n$ AND $\max_{s \in \arg\max y} \epsilon_*(D^{\mathrm{op}}, s) < 1/n$**?!
+   - Specifically probe Pillar 15's own hint (`§8`, p. 612): **construct (or rule out!)** a sharp prime irregular antichain graph with **$W = 1$ and unique maximum coordinates** in $x$ and $y$ (where $\epsilon_*(D, r) = 0$!), OR nearly-sharp prime irregular antichain graphs with $W - 1 = O(q^{-m}) \ll 1/n$ (e.g., sparse perturbations of $I(qd+1, d)$ or $C_{q+1}[C_{q+1}]$ or twin-cycle rings)!
+   - **If OPM at $\epsilon = 1/n$ IS REFUTED:** Give the exact algebraic infinite all-$q$ counterexample family, identify **why** $\epsilon = 1/n$ broke (e.g., exponentially small $W - 1$), AND test whether the **scale-free / adaptive protection** (e.g. $\epsilon_*(D, r) > 0$, or movable-diagonal over a **protected subset / convex combination of roots** $\psi_D(1; \epsilon b) \le 1$, or **non-uniform diagonal protection** $(M - D_\epsilon)^\top u \le \mathbf{1} - \epsilon e_r$!) survives cleanly!
+   - **If OPM at $\epsilon = 1/n$ SURVIVES every adversarial family:** Prove exact lower bounds on $\epsilon_*(D, r)$ on broad infinite prime irregular antichain classes!
+
+2. **Exact Duality & Structural Theory of the Protection Functional $\epsilon_*(D, r)$ ($\forall q \ge 2$):**
+   - Prove the exact closed-form characterization of $\epsilon_*(D, r) = 0$ vs. $\epsilon_*(D, r) > 0$!
+   - Specifically prove: when is $\epsilon_*(D, r) > 0$? (Connect directly to the dual face $\{p \in \Delta_V : M^\top p \le \mathbf{1}\}$ and the primal sharp face $\{w \in \Delta_V : Mw \ge \mathbf{1}\}$: show that $\epsilon_*(D, r) > 0$ iff NO sharp primal law $w \in \Delta_V$ attaining $Mw \ge \mathbf{1}$ has $w_r > \min_i w_i$? Wait — compute the EXACT linear-algebraic / facial characterization of $\epsilon_*(D, r) > 0$ AND the exact derivative/slope of $\psi_D(1; \epsilon e_r)$ at $\epsilon = 0^+$!)
+   - **HUGE QUESTION:** If $D$ is prime, strong, two-sided irregular, open-antichain, and $x, y > 0$ with $W = 1$, CAN $D$ even exist?! (Think: on $I(qd+1, d)$ both degrees are regular! On $C_m[C_m]$, $D$ is NOT prime! On $C_m[C_m]$ minus a matching, $W > 1$ strictly! **CAN A PRIME, STRONG, TWO-SIDED IRREGULAR, OPEN-ANTICHAIN `QFree(q)` DIGRAPH EVER HAVE $W = 1$ WITH $x, y > 0$?!**) Resolve this completely — either construct an infinite all-$q$ family of prime irregular $W = 1$ positive-equalizer graphs OR prove $W > 1$ (strictly!) on prime irregular positive-equalizer graphs!
+
+3. **Generalized Multi-Root & Non-Uniform Movable-Diagonal Certificates ($\forall q \ge 2$):**
+   - Generalize Pillar 15's scalar $\epsilon$ to a **vector-protected / weighted movable-diagonal certificate**:
+     $$P(M - D_\epsilon) \le J - D_\epsilon\quad\text{or}\quad (M - D_\epsilon)^\top u \le \mathbf{1} - \epsilon b$$
+     with vertex-dependent protection $\epsilon_i > 0$!
+   - Prove exact composition laws under the operad $\mathcal{O}_q$, exact relation to Pillar 8's **Channel-Entropy `Thm 11`** (show explicitly how a movable-diagonal matrix $P$ induces a channel $Q \prec C$ and compute its entropy gain $h_\mu(Q) - h_\mu(P)$!), and prove new unconditional all-$q$ weighted CH theorems for prime irregular families!
+
+4. **Sharpening Pillar 15's Bilateral Spectral-Cut-Inverse Obstruction (`Eq. 19`) Beyond Single-Cut Compression:**
+   - Analyze Pillar 15 `Eq. 19`:
+     $$\max\{\mathcal{D}(L_S, P),\ \max(L_S, f_*) + (d-1)f_*,\ t_* + (d-k)\max(f_*, (P/p_*)^{1/(d-k)})\} \le U < (q-1)(1 - x^\top y).$$
+   - Test `Eq. 19` on exact non-$q$-free / small-girth positive-inverse controls AND on sharp `QFree(q)` graphs to measure how tight each term ($L_S$, multi-cut $t_*, p_*$, Doeblin $f_*$, and determinant product $P$) is, and prove new **bilateral singular-value / trace / cut inequalities** coupling $K_+$ and $K_-$ simultaneously (including exact bounds when $x \ne y$, using $2U - U_+ - U_- = (q-1)\|x - y\|_2^2$)!
+
+5. **Exact Road-Map Verdict on OPM & The Sharpest Surviving All-$q$ Closure Target:**
+   - Synthesize honestly whether OPM (`Eq. 26`), a repaired adaptive/multi-root variant, or the Prime-Irregular $W \ne 1$ Rigidity question is the cleanest next target for full all-$q$ CH!
+
+---
+
+## DELIVERABLES & STRICT VERIFICATION STANDARDS
+Create inside `research/dag_ch/astra_datg23_one_protected_maximum_and_bilateral_coupling_allq/`:
+1. `report.md`: Complete, publication-grade mathematical paper with full proofs, clear theorem/proposition/counterexample statements, exact formulas for all $q \ge 2$, and an explicit "What remains open" section.
+2. `verify_astra_datg23.py`: Standalone Python 3 verification script (standard library / exact integer & `fractions.Fraction` LP/linear-algebra arithmetic — **ZERO float-only proofs!**) independently certifying EVERY $\epsilon_*(D, r)$ calculation, prime irregular $W=1$ / small-$W-1$ construction or proof, generalized movable-diagonal theorem, bilateral bound check, and adversarial OPM test across multiple $q$.
+3. `final_msg.md`: Concise summary of proved all-$q$ results, counterexamples, verification stats, and honest statement of remaining open gaps.
+
+**Mandatory runtime checks before finishing:**
+- Run:
+  `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /usr/bin/time -v /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg23_one_protected_maximum_and_bilateral_coupling_allq/verify_astra_datg23.py`
+- Require: **exit code `0`**, **`0` warnings**, **peak RSS `< 600 MB`**, **zero `__pycache__`**, and clean fast runtime (`< 60s`).

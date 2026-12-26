@@ -1,0 +1,82 @@
+You are **Astra 6.3 Ultra** performing **Stage §5.32A — PURE SOVEREIGN DATG + ALL-$q$ ($q \ge 2$) LEAN 4.35 FORMALIZATION (Modules 56 & 57)**.
+
+## HARD SCOPE, HYGIENE & BUILD RULES (READ FIRST — ZERO EXCEPTIONS)
+1. **100% PURE SOVEREIGN DATG + NATIVELY ALL-$q$ ($q \ge 2$) ONLY.** Formalize clean, reusable, genuinely general all-$q$ theorems from our audited Pure DATG Pillars (`DATG #2`, `#4`, `#6`, `#15`, `W2 #5`). ZERO $q=3,4$ non-Eulerian micro-casework, ZERO constant-chiseling, ZERO `sorry`, ZERO `admit`, ZERO `native_decide`, ZERO `maxHeartbeats` bumps, ZERO custom `axiom`, ZERO warnings!
+2. **ONLY CREATE TWO NEW FILES** (do NOT edit `Capstone.lean`, `CATALOG.md`, `Core.lean`, or any existing module — a later Stage `§5.32C` wires them in!):
+   - `LeanCH/DATG/OperadAndTightTwinEquiv.lean` (Module 56)
+   - `LeanCH/DATG/PositiveIntertwinersAndMovableDiag.lean` (Module 57)
+3. **HOW TO COMPILE & VERIFY LEAN 4.35 (CRITICAL — MANDATORY SINGLE-LOCK WRAPPER):**
+   - **NEVER run `lake build`!**
+   - **NEVER write any `.olean` file inside `LeanCH/`!**
+   - To compile and emit an external `.olean` in `C:/Users/briel/ch-datg-oleans/LeanCH/DATG/`, ALWAYS invoke our single-process flock wrapper:
+     ```bash
+     bash /mnt/c/Users/briel/OneDrive/Documents/lean-ch/research/dag_ch/_win_lean_check.sh LeanCH/DATG/OperadAndTightTwinEquiv.lean OperadAndTightTwinEquiv
+     bash /mnt/c/Users/briel/OneDrive/Documents/lean-ch/research/dag_ch/_win_lean_check.sh LeanCH/DATG/PositiveIntertwinersAndMovableDiag.lean PositiveIntertwinersAndMovableDiag
+     ```
+   - To run a `#print axioms` audit on ALL public theorems of your two modules, write a temporary file `C:/Users/briel/ch-datg-oleans/audit_532a.lean` (accessible from WSL at `/mnt/c/Users/briel/ch-datg-oleans/audit_532a.lean`), run:
+     ```bash
+     bash /mnt/c/Users/briel/OneDrive/Documents/lean-ch/research/dag_ch/_win_lean_check.sh C:/Users/briel/ch-datg-oleans/audit_532a.lean
+     ```
+     verify EVERY theorem's axioms lie strictly inside `[propext, Classical.choice, Quot.sound]` (with `0` warnings and `0` errors), and delete the temporary audit file when done!
+4. **MINIMAL IMPORTS & ZERO NAME COLLISIONS:**
+   - Import ONLY `LeanCH.DATG.Core` in `OperadAndTightTwinEquiv.lean`, and ONLY `LeanCH.DATG.Core` (and optionally `LeanCH.DATG.OperadAndTightTwinEquiv`) in `PositiveIntertwinersAndMovableDiag.lean`!
+   - Put everything in `namespace DATG.Capstone` (matching the existing 55-module library). Before finalizing, grep existing `LeanCH/DATG/*.lean` to guarantee **ZERO cross-module public declaration name collisions**!
+   - First read `LeanCH/DATG/Core.lean` (around `OrientedDigraph`, `hasDirectedCycleLe`, `LiteralAllQCH`, `outNbrs`, `inNbrs`, `adjMat`, `rev`, etc.) so all theorems use the EXACT repository definitions cleanly!
+
+---
+
+## MODULE 56: `LeanCH/DATG/OperadAndTightTwinEquiv.lean`
+Source proofs to read & formalize faithfully:
+- `research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md` (§§1, 1.1, 1.2, 2.1, 3)
+- `research/dag_ch/astra_w2_5_grand_strategy_synthesis_and_datg_monograph_roadmap/report.md` (§1, Thm A, Cor A')
+- `research/dag_ch/astra_datg4_beyond_hamidoune_submodular_isoperimetry_allq/report.md` (§§8--9)
+
+Formalize cleanly (ALL $q \ge 2$, arbitrary finite vertex types / `Fin n`, 100% zero-`sorry`, zero-warning):
+1. **Binary Weighted All-$q$ CH & Dual Minimax Bridge (`WeightedBinaryCH q D`):**
+   - Define `WeightedBinaryCH (q : ℕ) {n : ℕ} (D : OrientedDigraph n) : Prop` as: for every `w : Fin n → ℝ` with `∀ i, 0 ≤ w i`, `∃ i, w i + (q : ℝ) * ∑ j ∈ D.outNbrs i, w j ≤ ∑ j, w j`.
+   - Define `HasCHDualCert (q : ℕ) {n : ℕ} (D : OrientedDigraph n) : Prop` as: `∃ p : Fin n → ℝ, (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 ∧ ∀ j, p j + (q : ℝ) * ∑ i ∈ D.inNbrs j, p i ≤ 1`.
+   - Prove `hasCHDualCert_implies_weightedBinaryCH`, `weightedBinaryCH_implies_literalOrder` (`q * d + 1 ≤ n` when `∀ v, d ≤ #(D.outNbrs v)`), and sink-component / isolated-sink closure!
+2. **Heterogeneous Directed Lexicographic Substitution Operad (`DATG #15 Thm 1` & `Eq. 2`):**
+   - Define heterogeneous lexicographic substitution `lexSubstDigraph` of a base `G : OrientedDigraph m` with nonempty fibers `H : (i : Fin m) → OrientedDigraph (s i)` (on `Σ i, Fin (s i)` or `Fin (∑ i, s i)` via explicit equivalence).
+   - Prove **exact `QFree(q)` preservation AND reflection**: `¬ (lexSubstDigraph G H).hasDirectedCycleLe q ↔ (¬ G.hasDirectedCycleLe q) ∧ (∀ i, ¬ (H i).hasDirectedCycleLe q)`!
+   - Prove **exact operadic closure of `WeightedBinaryCH q` and `HasCHDualCert q` under heterogeneous substitution** (`DATG #15 Eq. 2`): if base `G` and every fiber `H i` satisfy `WeightedBinaryCH q` (resp. `HasCHDualCert q`), then so does `lexSubstDigraph G H`!
+   - Define the **tight interval circulant** `tightIntervalDigraph (q d : ℕ)` on `Fin (q * d + 1)` with steps `1..d`, prove it is `QFree(q)`, doubly `d`-regular, and satisfies `HasCHDualCert q` (uniform dual) & `WeightedBinaryCH q` sharply!
+3. **Fixed-Cutoff Equivalence (`LiteralAllQCH q ↔ ∀ n (D : OrientedDigraph n), ¬D.hasDirectedCycleLe q → WeightedBinaryCH q D`):**
+   - Prove the exact tight-interval blow-up amplification (`DATG #15 §1`, `W2 #5 §1`): if `LiteralAllQCH q` holds for all finite `QFree(q)` digraphs, then `WeightedBinaryCH q D` holds for EVERY finite `QFree(q)` digraph `D` (by perturbing a strict weighted violation to positive rationals, clearing denominators to positive integers `a i`, and substituting `tightIntervalDigraph q (L * a i)` for large `L`) — and conversely!
+4. **Connectivity-Free `TightTwinFree q` & Open-Antichain Reduction (`W2 #5 Thm A`, `DATG #4 §8`, `DATG #15 Thm 5`):**
+   - Define `HasOpenOutTwin` (`u ≠ v ∧ D.outNbrs u = D.outNbrs v`), `HasOutDomination` (`u ≠ v ∧ D.outNbrs u ⊆ D.outNbrs v`), and `TightTwinFree (q : ℕ) : Prop` (every strongly connected `QFree(q)` `d`-out-regular digraph on `q * d + 1` vertices with `0 < d` has no pair of open twins `u ≠ v` with `D.outNbrs u = D.outNbrs v ∧ D.inNbrs u = D.inNbrs v`).
+   - Prove **safe arc insertion under out-domination**: if `u ≠ v` and `D.outNbrs u ⊆ D.outNbrs v` and `¬D.hasDirectedCycleLe q`, then inserting `v → u` preserves `¬hasDirectedCycleLe q`!
+   - Prove the **antichain & primality properties of a smallest-order weighted CH failure** (`DATG #15 Thm 5(1)`): any minimum-order counterexample to `WeightedBinaryCH q` is strongly connected, has no proper nontrivial module (is prime!), and has pairwise incomparable `outNbrs` and `inNbrs`!
+   - Prove **`LiteralAllQCH q ↔ TightTwinFree q`** (`∀ q ≥ 2`) completely cleanly in Lean!
+
+---
+
+## MODULE 57: `LeanCH/DATG/PositiveIntertwinersAndMovableDiag.lean`
+Source proofs to read & formalize faithfully:
+- `research/dag_ch/astra_datg2_nonnormal_operators_lovasz_and_stationary_allq/report.md` (Thm 3, Thm 5, §2)
+- `research/dag_ch/astra_datg6_first_return_cohomology_and_positive_cocycles_allq/report.md` (Thm 5.1, §5.1)
+- `research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md` (Thm 7, Thm 8, §6, §8)
+
+Formalize cleanly (ALL $q \ge 2$, 100% zero-`sorry`, zero-warning):
+1. **Positive-Intertwiner Root Transport Beyond Vertex-Transitivity (`DATG #2 Thm 3`):**
+   - Formalize nonnegative doubly-stochastic intertwiners `L : Matrix (Fin n) (Fin n) ℝ` satisfying `L * A = A * L` (or `L * A ≤ A * L` & `L * Aᵀ = Aᵀ * L`) with `L y x = 1` transporting rooted ball-shells between vertices `x` and `y`.
+   - Prove that any `QFree(q)` digraph admitting a family of positive doubly-stochastic intertwiners mapping a minimum-cut root to every vertex (generalizing vertex-transitivity & coherent configurations to non-normal digraphs!) satisfies `q * d + 1 ≤ n` and `WeightedBinaryCH q D` (`∀ q ≥ 2`)!
+2. **Fractional Distance-Ball Packing & Exact Stationary Slack (`DATG #6 Thm 5.1`):**
+   - Formalize any nonnegative row-packing matrix `T : Matrix (Fin n) (Fin n) ℝ` with `∀ x, ∑ y, T x y = q` and `∀ x z, ∑ y, T x y * A y z ≤ (if x = z then 0 else 1)`.
+   - Prove that for any stationary probability `π` (`πᵀ T = q πᵀ`), `π` certifies `HasCHDualCert q D` AND satisfies the exact slack identity `∑ w - min_x (Mw)_x ≥ ∑_x π x * ∑_z ((if x = z then 0 else 1) - (T * A) x z) * w z ≥ 0`, yielding `WeightedBinaryCH q D` (`∀ q ≥ 2`)!
+   - Also prove the direct maximum-weight-root corollary (no stationarity needed!): if at a maximum-weight vertex `x`, `∃ u ≥ 0, ∑ u = q ∧ ∀ z, (uᵀ A)_z ≤ (if z = x then 0 else 1)`, then `WeightedBinaryCH q D` at `w`!
+3. **Movable-Diagonal Unification (`DATG #15 Thm 7` & Monotonicity):**
+   - Formalize the cell-partition movable-diagonal certificate `PB + ε(I - P) ≤ β J` (`0 < ε ≤ 1`) for an active cell set `R`, stochastic selector `P`, and local cell certificates `u_i`.
+   - Prove `movableDiag_implies_weightedCH_bound` (for any stationary `π` of `P`, `∑ π_i u_i` certifies `v_q(D) ≤ β`, and at `β = 1` proves `HasCHDualCert q D` and `WeightedBinaryCH q D`)!
+   - Prove **exact monotonicity as `ε' ≤ ε` (`DATG #15 Thm 7`)**: for `0 < ε' ≤ ε`, `L = s(I - (1-s)P)⁻¹` (`s = ε'/ε`) is stochastic and `P' = L P` satisfies the certificate at `ε'`!
+4. **The `One Protected Maximum` Bridge (`DATG #15 Thm 8` & `§8`):**
+   - Define `HasProtectedMaxCert (q : ℕ) {n : ℕ} (D : OrientedDigraph n) (ε : ℝ) (r : Fin n) : Prop`: `∃ u : Fin n → ℝ, (∀ i, 0 ≤ u i) ∧ ∑ i, u i = 1 ∧ ∀ j, (1 - ε) * u j + (q : ℝ) * ∑ i ∈ D.inNbrs j, u i ≤ 1 - (if j = r then ε else 0)`.
+   - Prove **`DATG #15 Thm 8` (`protectedMaxCert_implies_weightedCH_on_posEqualizer`)**: if `x, y > 0` satisfy `M x = 1` and `Mᵀ y = 1` and for some `ε > 0` and `r ∈ argmax x` we have `HasProtectedMaxCert q D ε r`, then `∑ x ≥ 1 + ε * (x r - ∑ u i * x i) ≥ 1`, hence `y / ∑ y` certifies `HasCHDualCert q D` and `WeightedBinaryCH q D`!
+   - Define `OneProtectedMaximumHolds (q : ℕ) : Prop` (`DATG #15 §8`, `ε = 1/n` on prime, strong, two-sided irregular, open-antichain positive-equalizer digraphs) and prove **`oneProtectedMaximum_implies_literalAllQCH`**: `OneProtectedMaximumHolds q → LiteralAllQCH q` (`∀ q ≥ 2`)!
+
+---
+
+## FINAL DELIVERABLE SUMMARY
+Write a concise `research/dag_ch/astra_stage532a_pure_datg_lean/final_msg.md` (via `-o`) reporting:
+- Exact line counts, declaration counts, compile times, and external `.olean` sizes for Modules 56 & 57,
+- Confirmation of `0` errors, `0` warnings, `0` `sorry`/`admit`/`native_decide`/`maxHeartbeats`/custom axioms, `0` OneDrive `.olean`s, `0` cross-module name collisions, and `100%` `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`.
