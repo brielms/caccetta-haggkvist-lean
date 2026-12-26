@@ -1,0 +1,51 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 36: Directed Representation Theory — Path Algebras, Truncated $q$-Free Quiver Algebras, King $\theta$-Stability, Auslander–Reiten & Ringel–Hall Invariants (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every definition, quiver-algebra theorem, stability criterion, Ringel–Hall/Cartan formula, and CH theorem MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #3** (`research/dag_ch/astra_datg3_smith_exterior_quivers_allq/report.md`): Smith normal form exponential cokernels, exterior rigidity $C_{qd+1}^{1..d}$, quiver $HH^1$ (showing $HH^1_{>0}(kQ/J^{q+1}) = 0$ on `QFree(q)` quivers).
+- **DATG #14** (`research/dag_ch/astra_datg14_graph_cstar_algebras_kms_and_free_prob_allq/report.md`): Graph $C^*$-algebras, Leavitt path algebras, size-$\min(q,d)$ interval $K_0$, cyclic-layer ($h>q/2$) & representative-block weighted CH.
+- **DATG #15** (`research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md`): Symmetric `QFree(q)` substitution operad $\mathcal{O}_q$, simultaneous prime/irregular/open-antichain minimal failure reduction.
+- **DATG #20** (`research/dag_ch/astra_datg20_directed_homotopy_dspaces_fundamental_cat_allq/report.md`): Disk-enriched fundamental category $C_q(D)$, universal-cover acyclicity & prefix cancellation $\implies$ weighted all-$q$ CH.
+
+## Core Research Agenda for Pillar 36 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Truncated Path Algebras $A_q(D) = kD / J^{q+1}$, Exact Cartan Matrices, Coxeter Transformations, & Homological Dimensions ($\forall q \ge 2$):**
+   - For any finite simple `QFree(q)` digraph $D$, study the finite-dimensional bound quiver algebra $A_q(D) = kD / J^{q+1}$ (where $J$ is the arrow ideal, so `QFree(q)` says **every closed path of length $\ge 1$ lies in $J^{q+1}$, hence every diagonal entry of the Cartan matrix $C_q(D) = \sum_{\ell=0}^q A^\ell$ equals $1$!**):
+     - Compute the **exact Cartan matrix $C_q(D)$, Cartan determinant $\det C_q(D)$, Coxeter matrix $\Phi_q = -C_q^\top C_q^{-1}$, Coxeter polynomial, & Loewy/global/finitistic dimensions** explicitly on $I(qd+1,d)$ and under **lexicographic substitution** $B[H_1,\dots,H_m]$!
+     - Determine **when $A_q(D)$ has finite global dimension** vs. infinite global dimension (and compute the exact Euler–Ringel bilinear form $\langle x, y \rangle_D = x^\top (I - A) y$ vs. the truncated Euler form $x^\top C_q(D)^{-1} y$ on `QFree(q)`!).
+     - Prove exact **spectral / Mahler / root-location properties of the Coxeter transformation $\Phi_q$** on `QFree(q)` digraphs (contrasting $I(qd+1,d)$ with general prime `QFree(q)` digraphs)!
+
+2. **King $\theta$-Stability of Quiver Representations & Exact Dictionary With Weighted All-$q$ CH ($\forall q \ge 2$):**
+   - Consider representations $M$ of the quiver $D$ (and of the truncated algebra $A_q(D)$) of dimension vector $\mathbf{d} \in \mathbb{Z}_{\ge 0}^V$, equipped with **King's stability parameter** $\theta \in \mathbb{R}^V$ ($\theta \cdot \mathbf{d} = 0$, $M$ is $\theta$-semistable iff $\theta \cdot \underline{\dim}\,N \le 0$ for every subrepresentation $N \subseteq M$)!
+   - **Connect King $\theta$-stability directly to $v_q(D) \le 1$:**
+     - Using Schofield's theorem / Derksen–Weyman semi-invariant saturation, characterize the **exact stability cone $\mathcal{C}_{\mathrm{stab}}(D; \mathbf{d})$** and test whether **weighted CH ($v_q(D) \le 1$)** admits an exact **representation-theoretic / semi-invariant / Schofield-subdimension reformulation** (e.g., non-vanishing of determinantal semi-invariants, or stability of canonical dimension vectors associated with $M = I + qA$)!
+     - Prove **new representation-theoretic weighted all-$q$ CH sufficient conditions** (e.g., from existence of a $\theta$-semistable representation of a prescribed dimension vector, brick/Schur-root decompositions, or finite/tame representation type of $A_q(D)$ — proving weighted all-$q$ CH on EVERY `QFree(q)` digraph whose truncated algebra $A_q(D)$ has finite representation type or directed-tame Auslander–Reiten quiver, and sharply characterizing the boundary between tame and wild!)
+
+3. **Quiver Moduli, Generic Canonical Decompositions (Kac), & Bilinear Euler-Form Bounds ($\forall q \ge 2$):**
+   - Study the **Tits / Ringel Euler quadratic form** $q_D(x) = \sum_v x_v^2 - \sum_{u\to v} x_u x_v$ and the **$q$-weighted deformed Tits form** $Q_{D,q}(x) = x^\top (I - qA) x$ vs. $x^\top (I + qA) x$ on `QFree(q)`:
+     - Classify **positive/nonnegative Tits-form `QFree(q)` digraphs** (generalizing Gabriel's Dynkin / Euclidean classification!) and prove **exact weighted CH & rigidity theorems** whenever the Tits form or truncated Cartan symmetrization satisfies positivity / weakly-positive / hypercritical bounds!
+     - Analyze **generic Schofield canonical decompositions** of dimension vectors on $I(qd+1,d)$ and prime `QFree(q)` digraphs!
+
+4. **Ringel–Hall Algebras, Motivic/Point-Count Invariants Over $\mathbb{F}_p$, & Exact Algebraic Blindness ($\forall q \ge 2$):**
+   - Compute exact **finite-field representation / indecomposable counts** (Kac polynomials $A_{D,\mathbf{d}}(t)$ for small/canonical dimension vectors, and Ringel–Hall structure constants of $A_q(D)$) on $I(qd+1,d)$ and substitutions!
+   - **Exact Representation-Theoretic Blindness Theorem:** Construct strong `QFree(q)` pairs (for EVERY $q \ge 2$) sharing identical Cartan matrix spectrum / Coxeter polynomial / $K_0$-ring / derived-equivalence class (or identical Kac polynomials for low dimension vectors) yet differing in $v_q(D)$ — pinpointing precisely what representation-theoretic invariants see vs. miss about `WeightedAllQCH q`!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg36_directed_representation_theory_quivers_king_stability_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg36.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (computing exact truncated Cartan matrices $C_q(D)$, Cartan determinants, Coxeter characteristic polynomials, exact Schofield subdimension / King $\theta$-stability LP/flow certificates, exact Tits-form Sylvester/LDL inertia checks, finite-field $\mathbb{F}_p$ representation counts, exact rational minimax $v_q(D)$ certificates, and all CH / separation / blindness witnesses — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg36_directed_representation_theory_quivers_king_stability_allq/verify_astra_datg36.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
