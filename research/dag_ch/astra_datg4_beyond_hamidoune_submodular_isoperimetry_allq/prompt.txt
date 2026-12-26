@@ -1,0 +1,45 @@
+You are Astra 6.3 Ultra operating autonomously on the Directed Algebraic & Topological Graph Theory (DATG) & All-$q$ Caccetta-Haggkvist (CH) research repository `/mnt/c/Users/briel/OneDrive/Documents/lean-ch`.
+
+### Mission — Pure DATG Pillar 4: Beyond-Hamidoune Directed Submodular Isoperimetry (Lovasz Extensions, Directed $k$-Atoms, & Submodular Flows) + Connectivity-Free All-$q$ `TightTwinFree q`
+
+**MANDATORY STRATEGIC FOCUS (PURE DATG + ALL-$q$ CH ONLY!):**
+- We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign mathematical field aiming directly at **ALL-$q$ Caccetta-Haggkvist** (`LiteralAllQCH q`: $n \ge q\delta^+ + 1$ and weighted $\min_v(w_v + q w(O(v))) \le \sum w_i$ for EVERY $q \ge 2$).
+- **STRICTLY FORBIDDEN:** No `q=3` or `q=4` non-Eulerian micro-casework, no decimal-chasing constant tweaks, and **NO single-rung connectivity climbing** ($\kappa = D-1 \to D-2 \to D-3$)! Everything must be **natively ALL-$q$ ($q \ge 3$)** and **connectivity-free / genuinely general**!
+
+### Mathematical Core: Generalizing Hamidoune Beyond Vertex-Transitivity
+Recall why **Hamidoune's isoperimetric / atom theory** is one of the crown jewels of directed graph theory:
+- The directed exterior boundary function $b(X) = |O(X) \setminus X|$ is **submodular**: $b(X \cap Y) + b(X \cup Y) \le b(X) + b(Y)$!
+- On **vertex-transitive / Cayley** digraphs, Hamidoune's atom uncrossing theorem completely settles **ALL-$q$ Caccetta-Haggkvist** (for every $q \ge 2$, every finite group, every degree!).
+- In this repository:
+  - `research/dag_ch/astra_w2_5_grand_strategy_synthesis_and_datg_monograph_roadmap/report.md` (§1, `Cor A'`) proved the zero-matrix equivalence **`TightTwinFree q ⇔ LiteralAllQCH q`** ($\forall q \ge 3$): full all-$q$ CH is 100% equivalent to excluding two distinct vertices with identical open neighborhoods on strongly connected tight $n = qD + 1$ `QFree(q)` graphs!
+  - `research/dag_ch/astra_w4_1_tight_twin_free_and_sharp_face_dnn/report.md` (§§1-2) used Hamidoune-style fragment uncrossing to classify ALL doubly regular tight $q$-free graphs at $\kappa = D-1$ as $C_{qt+1}^{1..t}[C_{q+1}]$, ruling out twins — AND showed that on any twin class $X$ ($|X| \ge 2$), inserting ANY arc $u \to v$ inside $X$ preserves `QFree(q)` and contracting $X$ preserves `QFree(q)`!
+- **THE GRAND BEYOND-HAMIDOUNE CHALLENGE:** Why does Hamidoune's atom uncrossing work on vertex-transitive digraphs and at $\kappa \ge D-1$, yet stall on general non-vertex-transitive digraphs of **arbitrary** connectivity $\kappa \ge 1$? Because an inclusion-minimal atom $A$ can have **unequal** vertex roles, small size, and non-symmetric translates!
+
+### Concrete Pure-DATG & All-$q$ Research Targets
+
+**Target 1 — Continuous / Weighted Directed Isoperimetry: The Lovasz Extension of $b(X)$ & Submodular Polyhedra for All-$q$ `QFree(q)`:**
+- Every submodular set function $b(X) = |O(X)\setminus X|$ (and its $k$-step iterates $b_k(X) = |B_k(X) \setminus X|$, or its weighted version $b_w(X) = w(O(X)\setminus X)$) has a canonical **convex positively homogeneous Lovasz extension** $\hat{b} : \mathbb{R}^V \to \mathbb{R}$ and an associated **submodular base polyhedron** $\mathcal{B}(b) \subset \mathbb{R}^V$!
+- **Develop the Lovasz-Extension / Submodular-Polyhedron Theory of `QFree(q)` Digraphs ($\forall q \ge 2$):**
+  1. Compute exact properties of $\hat{b}_w(f)$ and the directed Cheeger / isoperimetric constant $h_{\mathrm{dir}}(D) = \min_{f \text{ nonconst}} \frac{\hat{b}_w(f)}{\operatorname{osc}(f)}$ on `QFree(q)` digraphs!
+  2. Connect **submodular flow / Edmonds-Giles polymatroid intersection / Fujishige base-polyhedron duality** to all-$q$ Caccetta-Haggkvist (specifically: when does a `QFree(q)` digraph admit a **balanced / fractional $q$-step disjoint ball-packing** via submodular flow duality, generalizing vertex-transitive Hamidoune atoms to **weighted / non-transitive** graphs for ALL $q \ge 2$?!).
+  3. Prove clean, sovereign **all-$q$ directed isoperimetric theorems** closing `LiteralAllQCH q` (or weighted all-$q$ CH) on genuinely broad non-vertex-transitive classes characterized by pure submodular/isoperimetric/cut-lattice invariants (e.g., submodular-atom-transitive, laminar cut-family, positive directed Cheeger/conductance threshold, or symmetric/self-dual base polyhedron)!
+
+**Target 2 — Connectivity-Free All-$q$ `TightTwinFree q` via Rank-1 Twin-Arc Insertion & Global Cut-Lattice Uncrossing:**
+- Suppose $D$ is a strongly connected tight $n = qD+1$ `QFree(q)` graph of **ARBITRARY connectivity** ($\kappa \ge 1$, ZERO $\kappa \approx D$ assumption!) containing two twins $u \ne v$ with $O(u) = O(v)$ (or both $O(u)=O(v)$ and $I(u)=I(v)$).
+- Inserting $u \to v$ yields $D' = D + (u, v)$, which is STILL `QFree(q)` on $n = qD+1$ with $\sum d^+(x) = nD + 1$ ($M_q' = M_q + q e_u e_v^\top$)!
+- **Explore BOTH global consequences without ANY $\kappa \approx D$ assumption:**
+  1. What does **global submodular cut-lattice / Gomory-Hu / modular-decomposition / prime-quotient contraction** of twin classes force on a minimal twin-containing tight `QFree(q)` graph for ALL $q \ge 3$?
+  2. What does the **rank-1 matrix / Markov / submodular perturbation** $A \mapsto A + e_u e_v^\top$ (and the full tournament insertion $A + T_X$) force on the stationary measure $\mu$, the shifted inverse $(I + qA)^{-1}$ (by Sherman-Morrison!), and the directed cut lattice for ALL $q \ge 3$?
+  3. Prove sharp connectivity-free all-$q$ twin-exclusion theorems AND identify honestly what exact global structural obstruction remains for full unrestricted `TightTwinFree q`!
+
+### Deliverables & Strict Hygiene
+1. Write a deep, publication-grade mathematical report (ready for the DATG Monograph!) to:
+   `research/dag_ch/astra_datg4_beyond_hamidoune_submodular_isoperimetry_allq/report.md`
+2. Write a standalone, deterministic, exact-arithmetic (integer / `fractions.Fraction`, zero float-only proofs) verification script to:
+   `research/dag_ch/astra_datg4_beyond_hamidoune_submodular_isoperimetry_allq/verify_astra_datg4.py`
+3. **Mandatory runtime & memory discipline:**
+   - Run verification with:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg4_beyond_hamidoune_submodular_isoperimetry_allq/verify_astra_datg4.py`
+   - Keep peak Python memory usage strictly under **600 MB**.
+   - Must exit with code `0`, `0` warnings, and no `__pycache__`.
+4. **Brutal honesty:** Distinguish clearly between all-$q$ proofs, exact finite verifications, and open obstructions.
