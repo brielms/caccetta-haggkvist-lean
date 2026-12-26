@@ -1,0 +1,49 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 34: Directed Algebraic Combinatorics — Hopf Algebras of `QFree(q)` Digraphs, Directed Chromatic/Cycle-Free Symmetric Functions, Directed Incidence Algebras, & Möbius Invariants (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every definition, Hopf structure, antipode formula, symmetric/quasisymmetric invariant, Möbius theorem, and CH criterion MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #3** (`research/dag_ch/astra_datg3_smith_exterior_quivers_allq/report.md`): Smith normal form exponential cokernels, exterior rigidity $C_{qd+1}^{1..d}$, quiver $HH^1$.
+- **DATG #15** (`research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md`): Symmetric `QFree(q)` substitution operad $\mathcal{O}_q$, prime/irregular/antichain reduction.
+- **DATG #19** (`research/dag_ch/astra_datg19_directed_polytopes_tropical_and_lorentzian_allq/report.md`): Score polytopes, unimodular distance polytropes, Eulerian Ehrhart counts, Postnikov/Lorentzian mixed volumes.
+- **DATG #24** (`research/dag_ch/astra_datg24_directed_discrete_morse_and_nonarchimedean_allq/report.md`): Perfect Forman matchings on $\mathrm{dFl}(T_d)$, GLMY $\Omega_*$ normal bases, $q$-adic valuation dynamics.
+
+## Core Research Agenda for Pillar 34 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **The Combinatorial Hopf Algebra $\mathcal{H}_q$ of `QFree(q)` Digraphs & Exact Cancellation-Free Antipode Formula ($\forall q \ge 2$):**
+   - Equip the vector space spanned by isomorphism classes of `QFree(q)` digraphs (and pointed / rooted `QFree(q)` digraphs) with its canonical **combinatorial Hopf algebra** structure(s) (both the Schmitt induced-subdigraph/hereditary Hopf algebra $\mathcal{H}_q^{\mathrm{her}}$ AND the **operadic substitution / quotient-contraction Hopf algebra** $\mathcal{H}_q^{\mathrm{sub}}$ induced by Pillar 15's operad $\mathcal{O}_q$!).
+   - Prove an **exact cancellation-free Takeuchi / Humpert–Martin–Benedetti–Sagan antipode formula** for $\mathcal{H}_q^{\mathrm{her}}$ and $\mathcal{H}_q^{\mathrm{sub}}$!
+   - Compute the **exact antipode $S(I(qd+1,d))$**, primitive elements (relating directly to Pillar 15's prime `QFree(q)` digraphs!), and the **Aguiar–Bergeron–Sottile (ABS) universal character morphism** $\Psi_q : \mathcal{H}_q \to \mathrm{QSym}$!
+
+2. **Directed $q$-Free Chromatic / Acyclic-Coloring Symmetric & Quasisymmetric Functions ($X_D^{(q)}$ & $\vec{X}_D^{(q)}$) ($\forall q \ge 2$):**
+   - Define the **natively directed $q$-free chromatic quasisymmetric function** (e.g., summing $\prod_v x_{c(v)}$ over proper directed colorings / acyclic-block homomorphisms / strictly-increasing-on-arcs / $q$-periodic cyclic-order colorings of $D$, generalizing Stanley's chromatic symmetric function $X_G$ and Shareshian–Wachs's $X_G(x;t)$ to arbitrary `QFree(q)` digraphs!).
+   - Derive **exact expansions in the fundamental ($F_\alpha$), monomial ($M_\alpha$), power-sum ($p_\lambda$), and Schur ($s_\lambda$) bases** on the tight interval circulants $I(qd+1,d)$ and under operadic substitution $B[H_1,\dots,H_m]$!
+   - Determine **exact $e$-positivity / Schur-positivity / unimodality / log-concavity theorems** (and sharp counterexamples!) for $I(qd+1,d)$ vs. general `QFree(q)` digraphs — AND test **exact separating power vs. blindness** (can two non-isomorphic strong `QFree(q)` digraphs have identical directed chromatic/quasisymmetric invariants yet strictly different $v_q(D)$, or vice versa?).
+
+3. **Directed Incidence Algebras, Local Ball/Return Posets, & Exact Möbius Functions ($\forall q \ge 2$):**
+   - For every `QFree(q)` digraph $D$ and root $r \in V(D)$, every short forward ball $B_{\le k}^+(r)$ ($k \le q$) is an **acyclic DAG**, hence defines a **canonical finite rooted poset $\mathcal{P}_r^{(k)}(D)$** (via reachability inside the ball, or via the shortest-return / geodesic interval poset of $D$)!
+   - Study the **directed incidence algebra $I(\mathcal{P}_r^{(k)}(D))$**, its **zeta and Möbius functions $\mu_r$**, its **order polynomial $\Omega(\mathcal{P}_r^{(k)}, m)$**, and the **global cyclic-quotient incidence algebra** of $D$:
+     - Compute $\mu_r$, Euler characteristic $\tilde{\chi}(\Delta(\mathcal{P}_r^{(k)}))$, and the $P$-partition generating function **explicitly on $I(qd+1,d)$** and under substitution!
+     - **Möbius / Poset-Linear-Extension Weighted All-$q$ CH Theorems:** Derive genuinely new **all-$q$ weighted CH sufficient conditions** from directed Möbius inversion, Greene–Kleitman / Dilworth chain-antichain decompositions of $\mathcal{P}_r^{(q)}(D)$, or ABS character positivity (e.g., proving weighted all-$q$ CH on new algebraic-combinatorial subclasses of `QFree(q)` — such as poset-homomorphic / bounded-width-ball / Sperner-regular / $P$-partition-balanced digraphs — with sharp equality characterization and explicit separation from earlier pillars!).
+
+4. **Directed Tutte / Flow / Acyclic-Orientation Polynomials & `QFree(q)` Reciprocity ($\forall q \ge 2$):**
+   - Formulate the **all-$q$ directed deletion-contraction / reciprocity polynomial** (relating acyclic orientations, totally cyclic reorientations, and $q$-free homomorphisms into $I(qd+1,d)$ via Stanley reciprocity at negative integers!), proving **exact closed formulas on $I(qd+1,d)$**, substitution laws, and exact boundary obstructions for what algebraic-combinatorial polynomials can and cannot witness about $v_q(D) \le 1$!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg34_directed_incidence_hopf_algebras_and_chromatic_symmetric_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg34.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (computing exact Hopf coproducts & cancellation-free antipodes, exact ABS quasisymmetric / fundamental / Schur expansions on finite `QFree(q)` families, exact incidence-algebra Möbius functions & order polynomials on $I(qd+1,d)$ and prime substitutions, exact rational minimax $v_q(D)$ certificates, and all CH / separation / blindness witnesses — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg34_directed_incidence_hopf_algebras_and_chromatic_symmetric_allq/verify_astra_datg34.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).

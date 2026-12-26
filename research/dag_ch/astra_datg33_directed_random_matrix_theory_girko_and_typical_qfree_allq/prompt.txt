@@ -1,0 +1,55 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 33: Directed Random Matrix Theory, Non-Hermitian Girko/Circular-Law Ensembles, Pseudospectral Radii, & Typical vs. Extremal `QFree(q)` Geometry (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every definition, theorem, random-ensemble law, pseudospectral inequality, and probabilistic construction MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #2** (`research/dag_ch/astra_datg2_nonnormal_operator_resolvent_lovasz_allq/report.md`): Non-normal resolvent / Kreiss / numerical range / positive-intertwiner root transport.
+- **DATG #10** (`research/dag_ch/astra_datg10_nonhermitian_topology_bloch_bands_and_skin_effect_allq/report.md`): Non-Hermitian point-gap winding $\mathcal{W}(-1/q)=d$, skin decay rates, two-winding Bloch CH.
+- **DATG #14** (`research/dag_ch/astra_datg14_graph_cstar_algebras_kms_and_free_prob_allq/report.md`): Brown measure, regularized Fuglede–Kadison $\det_2$, Mahler bulk $\Delta(z-B_q)=\mathfrak{M}(1+zS_q)$, block-cyclic $\Delta(z-X)^L=\Delta(z^L-P)$.
+- **DATG #18** (`research/dag_ch/astra_datg18_directed_expanders_alon_boppana_and_ramanujan_allq/report.md`): Exact directed Alon–Boppana $1/d$ minimum & Universal Expansion Equivalence (`Thm 7.2`: `LiteralAllQCH q` $\iff$ $\delta^+/n \le 1/q$ on strong bounded-spectral-gap expanders!).
+- **DATG #25** (`research/dag_ch/astra_datg25_directed_hypergraphs_tensors_and_higher_spectral_allq/report.md`): Higher-order tensor spectra, sharp path-mass inequality $((v-1/g)/q)^{k-1} \le \Lambda_k^\circ \le \Lambda_k$.
+
+## Core Research Agenda for Pillar 33 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Non-Hermitian Random Matrix Ensembles for `QFree(q)` — Exact Bulk Laws, Outliers, & Spectral Gaps ($\forall q \ge 2$):**
+   - Study **natural random digraph ensembles that stay strictly inside `QFree(q)`** for ALL $q \ge 2$:
+     - **(a) Random $n$-lifts of $I(qd+1,d)$ and $C_{q+1}$** (replacing each arc by a uniformly random $n \times n$ permutation matrix, or random regular bipartite matchings / random $k$-lifts over finite groups $G$);
+     - **(b) Random sub-digraphs of $I(qd+1,d)[E_m]$ and random oriented $(q+1)$-partite / cyclic-block digraphs** (where every arc between blocks $i \to i+1$ is included i.i.d. with probability $p$, plus random internal acyclic/oriented perturbations);
+     - **(c) Random $d$-regular / Erdős–Rényi digraphs conditioned on `QFree(q)`** (or obtained by random greedy short-cycle deletion / alteration, and random circulants on $\mathbb{Z}_n$ conditioned on `QFree(q)`).
+   - Derive **exact non-Hermitian bulk & outlier laws** (circular/ring/annular Brown measures, exact second-eigenvalue / outlier radius $|\lambda_2(A)|$, non-Hermitian singular-value gap $s_{\min}(zI - A)$, and $\varepsilon$-pseudospectrum $\Lambda_\varepsilon(A)$ vs. Perron bulk) — showing rigorously how `QFree(q)` forces **quantifiable rotational / $q$-fold phase structure** in the empirical spectral distribution (ESD) and Brown measure!
+
+2. **Exact Typical vs. Extremal `v_q(D)` Behavior & Concentration Under Random Lifts and Perturbations ($\forall q \ge 2$):**
+   - For random $n$-lifts $\widehat{D}$ of a base digraph $B \in \mathrm{QFree}(q)$:
+     - Prove exact **exact preservation vs. contraction theorems for $v_q(\widehat{D})$**: when is $v_q(\widehat{D}) = v_q(B)$ deterministically (always for $d$-regular / permutation lifts!), and what happens for **inhomogeneous / non-regular random lifts**, **random arc-deletion of $I(qd+1,d)[E_m]$**, and **random edge-reversals**?
+     - Quantify the **exact probabilistic CH threshold**: for random cyclic-block / sparse Erdős–Rényi-inside-`QFree(q)` ensembles, prove sharp concentration of $v_q(D)$ (with explicit rational / closed-form limiting $v_q$ as $n \to \infty$) and compare against the deterministic worst-case bound $1$!
+   - **Random Unitary / Doubly-Stochastic Perturbations & Pseudospectral CH Criteria:**
+     - Relate the **$\varepsilon$-pseudospectral abscissa / Kreiss constant / singular-value floor** $s_{\min}(I + qA)$ (and randomized Hermitization $\begin{pmatrix} 0 & I+qA \\ I+qA^* & 0 \end{pmatrix}$!) to weighted all-$q$ CH!
+     - Prove **new all-$q$ pseudospectral / singular-value / non-Hermitian RMT sufficient conditions** for `WeightedAllQCH q`, AND sharply characterize their **exact blindness / counterexample walls** (can a `QFree(q)` digraph have arbitrarily small $s_{\min}(I+qA)$, or identical singular-value spectrum & Brown measure yet strictly different $v_q(D)$?).
+
+3. **Probabilistic Method & Random-Lift Constructions of Extreme Prime `QFree(q)` Digraphs ($\forall q \ge 2$):**
+   - Use **probabilistic alteration / Lovász Local Lemma / random cyclic-block lifts** to construct **explicit / certified all-$q$ families of high-girth ($g > q$), prime, strongly irregular, non-substitutive, expander `QFree(q)` digraphs** with:
+     - exact controlled spectral gap / pseudospectral profile,
+     - exact high minimum out-degree / density benchmarks (comparing random `QFree(q)` density vs. the $1/q$ barrier and vs. Shen/Hamburger–Haxell–Kostochka bounds!),
+     - and test whether **random lifts of tight/near-tight prime graphs** can EVER create nontrivial $v_q$ amplification or whether **convexity/symmetry of random lift averages** forces exact monotonicity!
+
+4. **Free-Probability & Girko Logarithmic-Potential Obstructions for All-$q$ CH:**
+   - Using Girko's Hermitization / logarithmic potential $U_\mu(z) = -\int \log|z-w|\,d\mu(w)$ and free $R$/$S$-transforms (building cleanly on Pillar 14's Mahler bulk), determine **exactly what the limiting Brown measure & singular-value distribution of a `QFree(q)` sequence CAN and CANNOT detect** about $v_q(D) \le 1$!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg33_directed_random_matrix_theory_girko_and_typical_qfree_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg33.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (computing exact characteristic polynomials / Newton power sums / Hermitized singular-value determinants $\det((I+qA)(I+qA)^\top)$, exact lift/covering matrices, exact rational minimax $v_q(D)$ via exact simplex/LP or verified primal-dual rational certificates, exact moment/Brown/free-cumulant identities, and deterministic finite realizations of all probabilistic constructions — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg33_directed_random_matrix_theory_girko_and_typical_qfree_allq/verify_astra_datg33.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
