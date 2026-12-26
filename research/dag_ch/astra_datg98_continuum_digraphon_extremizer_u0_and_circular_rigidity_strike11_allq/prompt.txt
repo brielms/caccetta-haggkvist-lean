@@ -1,0 +1,44 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# ALL-$q$ CLOSURE STRIKE #11 (`DATG #98`) — CONTINUUM DIGRAPHON EXTREMIZER $U_0$, LOCAL STABILITY AROUND $W_q$, & BALL-PIN CUT-TOWER EXCESS CLOSURE ($\forall q \ge 2$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Read and build directly on **Pillar 26** (`research/dag_ch/astra_datg26_continuum_extremizer_u0_and_variational_allq_strike/report.md`), **Pillar 31** (`research/dag_ch/astra_datg31_directed_stability_supersaturation_flag_limits_allq/report.md`), and **Pillar 38** (`research/dag_ch/astra_datg38_continuum_descent_poset_and_bilateral_moser_allq/report.md`).
+- Remember TWO MASSIVE ALL-$q$ GATEWAYS already proved in our corpus:
+  1. **Pillar 31 (`V143`):** Proved **EXACT LOCALIZATION EQUIVALENCE** — local all-$q$ CH in an $L^1$ neighborhood of the circular interval digraphon $W_q(x, y) = \mathbf{1}\{0 < (y-x)\bmod 1 < 1/q\}$ (or finite tight intervals) is **100% EQUIVALENT to GLOBAL ALL-$q$ CH (`α_q = 1/q`)**!
+  2. **Pillar 26 (`V141`) & Pillar 38 (`V149`, `D93`):** Proved the measurable minimum-boundary excess identity $q e(S) - 1 = (q-1)(|D| - \int L) - \int C$, closed ALL compact-group convolutions (including non-Abelian!) & ergodic/bistochastic intertwiners, proved **uniform exponential mixing of EVERY regular maximizer $U_0$**, proved the **supermodular two-sided ball-pin cut tower $\lambda_{j,s}$** & exact worst-cost weighted CH `(27)` without symmetry, AND refuted naive $|D| \le \int L$ on doubly-regular graphs (`D93`)!
+- Every theorem, identity, perturbation bound, separation, and obstruction must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, exact step-digraphon check, perturbation test, and separation family MUST be verified by a standalone pure-exact Python script `verify_astra_datg98.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg98_continuum_digraphon_extremizer_u0_and_circular_rigidity_strike11_allq/verify_astra_datg98.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Core Direct All-$q$ Closure Mission (Attack Global All-$q$ CH Directly in Continuum Digraphon Space!)
+
+1. **DIRECT LOCAL STABILITY / SECOND-VARIATION ATTACK AROUND THE CIRCULAR INTERVAL DIGRAPHON $W_q$ (`Pillar 31` Localization Gateway!):**
+   - By Pillar 31, proving $\inf_x q(W \mu)_x \le 1$ (or $\delta(W) \le 1/q$) on EVERY $q$-free digraphon $W$ in an $L^1$-ball $\|W - W_q\|_1 < \varepsilon_q$ would **IMMEDIATELY CLOSE GLOBAL ALL-$q$ CH**!
+   - **Your mission:**
+     - Analyze **exact first- and second-order $q$-free perturbations** $W = W_q + \Delta_+ - \Delta_-$ (where $\Delta_+ \ge 0$ lives on $W_q = 0$, $\Delta_- \ge 0$ lives on $W_q = 1$, and EVERY $k$-cycle integral $t_k(W) = 0$ for $2 \le k \le q$!).
+     - Derive the **exact $q$-free linearized & quadratic deletion-forcing inequalities** linking ANY added mass $\Delta_+$ at displacement $r \in [1/q, 1)$ to mandatory deleted mass $\Delta_-$ inside the complementary forward-reach cones of $W_q$!
+     - Prove **UNCONDITIONAL LOCAL STABILITY OF $W_q$** on as broad a class of $L^1$-perturbations as possible (e.g., all perturbations supported outside a small boundary strip around displacement $1/q$, all symmetric/translation-near/finite-rank/bounded-support/block perturbations, all perturbations with bounded row-variation or bounded support measure, pushing right up to the exact **boundary-layer blow-up / fractal substitution barrier** where Pillar 31's localization embeds a scaled counterexample!).
+     - Precisely characterize **WHY** a naive first-order perturbation bound around $W_q$ works away from the jump discontinuity $y - x \equiv 1/q \pmod 1$ and pin down the EXACT local boundary-layer variational inequality that separates local stability from global CH!
+
+2. **DIRECT ATTACK ON THE REGULAR CONTINUUM MAXIMIZER $U_0$ & REPAIRING `D93` VIA BALL-PIN CUT TOWERS (`Pillar 26` + `Pillar 38`):**
+   - Remember `Pillar 26`: EVERY regular continuum maximizer $U_0$ ($\delta(U_0) = e(U_0) = \alpha_q \ge 1/q$, $t_2 = \dots = t_q = 0$) is **irreducible, primally/dually balanced, and UNIFORMLY EXPONENTIALLY MIXING** (every non-trivial cyclic grading is ruled out; $|\lambda| \le 1 - c_q < 1$ on $\mathbf 1^\perp$?). Wait: check Pillar 26's exact mixing theorem!
+   - And remember `D93` (`Pillar 38`): $|D| > \int L$ can happen EVEN on doubly-regular `QFree(q)` graphs (e.g. $m(2q+1)$v ring of split $I(2q+1, 2)$) — **BUT** that ring is NOT tight ($e(S) < 1/q$) and has massive slack $\int C > 0$!
+   - **Your mission:**
+     - Attack the **EXACT COUPLED EXCESS IDENTITY** $q e(S) - 1 = (q-1)(|D| - \int L) - \int C$: on `D93`'s doubly-regular ring (and on general high-density kernels near $1/q$), compute BOTH $(q-1)(|D| - \int L)$ AND $\int C$! Can you prove a **repaired measurable excess inequality** coupling $(q-1)(|D| - \int L)$ directly against $\int C$ or against Pillar 38's **supermodular two-sided ball-pin cut tower $\lambda_{j,s}$**, closing broad new classes of regular/non-symmetric continuum kernels WITHOUT group symmetry?!
+     - Attack **structural rigidity of ANY regular continuum maximizer $U_0$**: what new spectral, cut-tower, circular-order, or entropy-extremizer constraints hold at $\delta(U_0) = \alpha_q > 1/q$? Can you rule out broad classes of hypothetical non-circular maximizers (e.g., finite-rank / piecewise-smooth / bounded-VC-dimension / low-cut-rank / reversible-perturbation kernels)?
+
+3. **TWO GENUINELY NEW CONSTRUCTIVE ALL-$q$ WEIGHTED CH CERTIFICATES (`v_q(D) <= 1`, $\forall q \ge 2$) FROM LOCAL $W_q$-TRANSPORT & BALL-PIN EXCESS COUPLING:**
+   - Prove at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH criteria (valid on BOTH finite `QFree(q)` digraphs AND continuum `QFree(q)` digraphons!) arising from your local $W_q$-perturbation / deletion-forcing cone and your coupled ball-pin cut-tower / $\int C$-compensated excess identity — with **exact positive-equality rigidity characterizations** and **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (defeating uniform duals, Pillar 26 `|D|<=int L`, Pillar 38 worst-cost cut tower alone, AND separating the two criteria from each other in BOTH directions!).
+
+4. **HONEST CONTINUUM CLOSURE SCORECARD & NEXT FALSIFIABLE TARGET (`§Final`):**
+   - State brutally honestly what exact local perturbation regimes around $W_q$ and what continuum kernel classes are now unconditionally closed for ALL $q \ge 2$, the exact surviving boundary-layer / mixing obstruction, and the sharpest next falsifiable continuum test!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg98_continuum_digraphon_extremizer_u0_and_circular_rigidity_strike11_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg98.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
