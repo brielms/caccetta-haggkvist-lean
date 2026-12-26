@@ -1,0 +1,46 @@
+You are Astra 6.3 Ultra operating autonomously on the Directed Algebraic & Topological Graph Theory (DATG) & All-$q$ Caccetta-Haggkvist (CH) research repository `/mnt/c/Users/briel/OneDrive/Documents/lean-ch`.
+
+### Mission — Pure DATG Pillar 13: Directed Magnitude Homology $MH_{k,\ell}(D)$, the Asao-Hepworth-Roff Spectral Sequence ($MH \Rightarrow H^{\mathrm{GLMY}}$), & Multi-Scale Quasimetric Homology for All-$q$ `QFree(q)` Digraphs
+
+**MANDATORY STRATEGIC FOCUS (PURE DATG + ALL-$q$ CH ONLY!):**
+- We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign mathematical field paralleling Hepworth-Willerton Magnitude Homology, Asao's Magnitude-Path Spectral Sequence, and Hepworth-Roff Reachability Homology, with **ALL-$q$ Caccetta-Haggkvist** ($n \ge q\delta^+ + 1$ and weighted $\min_v(w_v + q w(O(v))) \le \sum w_i$ for EVERY $q \ge 2$) as its flagship target!
+- **STRICTLY FORBIDDEN:** No `q=3` or `q=4` micro-casework, no decimal-chasing constant tweaks, no single-rung climbing. Pure, deep, **natively ALL-$q$ bigraded homological algebra** ONLY!
+
+### Mathematical Core: Categorifying Directed Magnitude & Connecting to GLMY Path Homology
+Read `research/dag_ch/astra_datg1_glmy_path_homology_and_directed_hodge_allq/report.md` (§§1–4, 9) briefly to anchor directly onto `DATG Pillar 1`!
+For any finite quasimetric space $(V, d_D)$ arising from a finite simple digraph $D = (V, E)$:
+1. **Bigraded Directed Magnitude Chain Complex $MC_{k,\ell}(D)$:**
+   - For integers $k \ge 0, \ell \ge 0$, $MC_{k,\ell}(D)$ is the free vector space (or $\mathbb{Z}$-module) on tuples $(v_0, v_1, \dots, v_k)$ with $v_i \ne v_{i+1}$ and total directed length $\ell(v_0,\dots,v_k) := \sum_{i=0}^{k-1} d_D(v_i, v_{i+1}) = \ell$ (finite!).
+   - The **length-preserving magnitude differential** $\partial^{\mathrm{mag}}_{k,\ell} : MC_{k,\ell} \to MC_{k-1,\ell}$ deletes internal vertices $v_i$ ($0 < i < k$) ONLY when $d_D(v_{i-1}, v_i) + d_D(v_i, v_{i+1}) = d_D(v_{i-1}, v_{i+1})$ (geodesic triangle equality!), yielding **Directed Magnitude Homology** $MH_{k,\ell}(D)$!
+   - Its graded Euler characteristic is **EXACTLY Leinster's Directed Magnitude**:
+     $$\operatorname{Mag}(D; t) = \sum_{\ell \ge 0} \left(\sum_{k \ge 0} (-1)^k \dim MH_{k,\ell}(D)\right) t^\ell = \mathbf{1}^\top (t^{d_D})^{-1} \mathbf{1}!$$
+2. **The Asao-Hepworth-Roff Filtered Spectral Sequence ($E^1 = MH_{k,\ell} \Rightarrow H_k^{\mathrm{reach}}$):**
+   - Filtering the full finite-length reachability complex $RC_k(D)$ by $\ell(v_0,\dots,v_k) \le L$ yields a spectral sequence $(E^r_{k,\ell}, d^r)$ where:
+     - $E^1_{k,\ell}(D) = MH_{k,\ell}(D)$ (Magnitude Homology!),
+     - On the **diagonal $\ell = k$**, $E^1_{k,k}(D) = \Omega_k(D)$ (the exact GLMY chain group of `DATG #1 §9.1`!), and **$d^1 : E^1_{k,k} \to E^1_{k-1,k-1}$ IS THE GLMY DIFFERENTIAL $\partial_k^{\mathrm{GLMY}}$**, so **$E^2_{k,k}(D) \cong H_k^{\mathrm{GLMY}}(D)$!!**
+     - Off-diagonal entries $E^1_{k,\ell}$ ($\ell > k$) capture **non-geodesic detours, minimal holes, and return barriers** completely invisible to ordinary GLMY homology!
+   - **WHY `QFree(q)` IS SPECIAL IN BIGRADED $MH_{k,\ell}$:**
+     - Every geodesic loop / return has length $\ge q+1$; every tuple of total length $\ell \le q$ has **strictly distinct vertices** ($v_i \ne v_j$ for $i \ne j$)!
+     - Call $D$ **diagonally concentrated through length $L$** (generalizing "diagonal digraphs" where $MH_{k,\ell} = 0$ for $k \ne \ell$!) if off-diagonal $MH_{k,\ell}(D)$ vanishes for $\ell \le L$. When is $C_{qd+1}^{1..d}$ diagonal or off-diagonal?! What is the **EXACT bigraded Poincaré series** $P_D(x, t) = \sum_{k,\ell} \dim MH_{k,\ell}(D)\, x^k t^\ell$ of $C_{qd+1}^{1..d}$, $C_{qt+1}^{1..t}[C_{q+1}]$, and general lexicographic substitutions?!
+
+### Concrete Pure-DATG & All-$q$ Research Targets
+
+**Target 1 — Exact Bigraded Magnitude Homology $MH_{k,\ell}$ & Asao Spectral Sequence of Extremal All-$q$ `QFree(q)` Families:**
+- **1A (Exact Bigraded Poincaré Series of Interval Circulants $C_n^{1,\dots,d}$):** Compute and **PROVE** exact closed formulas for $\dim MH_{k,\ell}(I(n, d))$, the non-vanishing region in the $(k,\ell)$-plane, and the higher spectral-sequence pages $E^2, E^3, \dots, E^\infty$ on $C_{qd+1}^{1,\dots,d}$ for ALL $q \ge 2, d \ge 1$!
+- **1B (Magnitude Homology Künneth / Lexicographic Substitution Formula):** Prove an exact bigraded substitution formula for $MH_{k,\ell}(G[H_1, \dots, H_m])$ (comparing directly with `DATG #1`'s orthogonal GLMY Künneth formula, and testing whether $MH_{k,\ell}$ distinguishes $I(qd+1, d)$ from $I(qt+1, t)[C_{q+1}]$ AND distinguishes `DATG #1 Thm 8.1`'s Hodge-isospectral blind pairs!!).
+
+**Target 2 — Off-Diagonal Magnitude Homology, Spectral-Sequence Differentials, & All-$q$ Caccetta-Haggkvist ($\forall q \ge 2$):**
+- **2A (Diagnosing `QFree(q)` & Diagonal-Concentration All-$q$ CH Theorems):** Determine how `QFree(q)` constrains off-diagonal $MH_{k,\ell}$ (especially $MH_{1,2}, MH_{2,3}, \dots, MH_{k,q+1}$ and the Euler characteristic coefficients $c_\ell(D)$ of $\operatorname{Mag}(D; t)$!), and prove clean, sovereign **ALL-$q$ theorems** connecting diagonal concentration ($MH_{k,\ell}=0$ for $k\ne \ell$ in a range), vanishing of higher Asao differentials $d^r$, or **weighted / rooted magnitude homology** directly to $n \ge q\delta^+ + 1$ and weighted all-$q$ CH!
+- **2B (Comparison with `DATG #1`'s First-Return Complex & Honest Obstructions):** Establish the exact functorial relationship between $MH_{k,\ell}(D)$ and `DATG #1`'s First-Return Complex $\mathcal{R}_x(L)$ (showing how fixing start=end=$x$ produces the closed-loop summand of magnitude homology!), and identify honestly where unlabelled bigraded $MH_{k,\ell}$ alone can lose degree/CH information!
+
+### Deliverables & Strict Hygiene
+1. Write a deep, publication-grade mathematical report (ready for the DATG Monograph!) to:
+   `research/dag_ch/astra_datg13_directed_persistance_magnitude_homology_and_spectral_sequences_allq/report.md`
+2. Write a standalone, deterministic, exact-arithmetic (integer / `fractions.Fraction`, exact rational ranks of $MC_{k,\ell}$, $MH_{k,\ell}$, $E^r$ pages, & $\operatorname{Mag}(D; t)$ Euler check, zero float-only proofs) verification script to:
+   `research/dag_ch/astra_datg13_directed_persistance_magnitude_homology_and_spectral_sequences_allq/verify_astra_datg13.py`
+3. **Mandatory runtime & memory discipline:**
+   - Run verification with:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg13_directed_persistance_magnitude_homology_and_spectral_sequences_allq/verify_astra_datg13.py`
+   - Keep peak Python memory usage strictly under **600 MB**.
+   - Must exit with code `0`, `0` warnings, and no `__pycache__`.
+4. **Brutal honesty:** Distinguish clearly between all-$q$ proofs, exact finite bigraded calculations, homological blind spots, and open conjectures.

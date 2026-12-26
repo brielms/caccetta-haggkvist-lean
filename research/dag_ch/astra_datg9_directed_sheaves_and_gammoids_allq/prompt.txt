@@ -1,0 +1,45 @@
+You are Astra 6.3 Ultra operating autonomously on the Directed Algebraic & Topological Graph Theory (DATG) & All-$q$ Caccetta-Haggkvist (CH) research repository `/mnt/c/Users/briel/OneDrive/Documents/lean-ch`.
+
+### Mission — Pure DATG Pillar 9: Directed Cellular Sheaves (Cone-Preserving Sheaf Cohomology & Sheaf Laplacians) and $q$-Step Gammoids / Oriented Matroids for All-$q$ `QFree(q)` Digraphs
+
+**MANDATORY STRATEGIC FOCUS (PURE DATG + ALL-$q$ CH ONLY!):**
+- We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign mathematical field paralleling modern algebraic/topological combinatorics (Curry-Hansen-Ghrist cellular sheaves, Perfect-Mason-Schrijver gammoids & linking systems, oriented matroids), with **ALL-$q$ Caccetta-Haggkvist** ($n \ge q\delta^+ + 1$ and weighted $\min_v(w_v + q w(O(v))) \le \sum w_i$ for EVERY $q \ge 2$) as its flagship target!
+- **STRICTLY FORBIDDEN:** No `q=3` or `q=4` non-Eulerian micro-casework, no decimal-chasing constant tweaks, no single-rung climbing. Pure, deep, **natively ALL-$q$ sheaf-cohomological & matroidal theory** ONLY!
+
+### Mathematical Core: Two High-Powered Algebraic-Topological Engines for `QFree(q)`
+Read `research/dag_ch/astra_datg1_glmy_path_homology_and_directed_hodge_allq/report.md` (§§7–8) briefly to see the exact motivation for Pillar 9:
+In `DATG #1 Thm 8.1`, Astra proved that **the entire real unlabelled GLMY Hodge spectrum can be blind to arc orientation** (reversing an arc and negating its basis element produces an isometric chain isomorphism!). What broke that blindness was **preserving the positive cone of oriented arcs**!
+
+1. **Directed Cellular Sheaves, Cone-Preserving Sheaves, & Sheaf Laplacians $L_{\mathcal{F}}$:**
+   - A **cellular sheaf $\mathcal{F}$** on $D = (V, E)$ assigns vector-space (or **ordered-cone!**) stalks $\mathcal{F}(v)$ to vertices, $\mathcal{F}(e)$ to arcs $e = (u \to v)$, and directed restriction maps $\mathcal{F}_{u \triangleleft e} : \mathcal{F}(u) \to \mathcal{F}(e)$ and $\mathcal{F}_{v \triangleleft e} : \mathcal{F}(v) \to \mathcal{F}(e)$, defining a coboundary $\delta_{\mathcal{F}} : C^0(D; \mathcal{F}) \to C^1(D; \mathcal{F})$, cohomology $H^0(D; \mathcal{F}) = \ker \delta_{\mathcal{F}}$, $H^1(D; \mathcal{F}) = \operatorname{coker} \delta_{\mathcal{F}}$, and **Sheaf Laplacian** $L_{\mathcal{F}} = \delta_{\mathcal{F}}^* \delta_{\mathcal{F}}$!
+   - **WHY DIRECTED & CONE-PRESERVING SHEAVES MATTER FOR `QFree(q)`:**
+     - Using **asymmetric / Perron-weighted / holonomy-twisted** restriction maps (e.g., $\mathcal{F}_{u \triangleleft e} = \lambda$, $\mathcal{F}_{v \triangleleft e} = 1$, or **monotone / order-preserving / tropical-cone sheaves** where $x_v \ge T_e(x_u)$ along every arc $u \to v$!), $L_{\mathcal{F}}$ is **strictly orientation-sensitive** (defeating `DATG #1 Thm 8.1`!).
+     - Even sharper: **Sheaves on the Directed Flag / $q$-Path Complex** (assigning stalks to vertices, arcs, and $j$-paths $2 \le j \le q$, or to the **First-Return Complex** $\mathcal{R}_x(L)$!) naturally carry **holonomy around directed cycles**, which on `QFree(q)` has NO cycle of length $\le q$!
+     - **Example:** Placing a $U(1)$ or $\operatorname{GL}_r(\mathbb{R})$ **directed connection sheaf** with holonomy $e^{2\pi i / (q+1)}$ (or a positive-cone Frobenius-Perron sheaf) on $D$ directly lifts `U6`'s cyclic gradings and `DATG #1 Thm 7.1`'s positive cochains into a **unified Directed Sheaf Cohomology**!
+
+2. **$q$-Step Gammoids, Linking Systems, & Oriented Matroids on `QFree(q)` Digraphs ($\forall q \ge 2$):**
+   - Recall that for ANY digraph $D = (V, E)$ and target set $B \subseteq V$, the family of subsets $X \subseteq V$ linkable into $B$ by **vertex-disjoint directed paths** forms a **strict gammoid** $M(D, B)$ (a representable matroid over every sufficiently large field via Lindstrom-Gessel-Viennot / Jacobi-Resolvent determinants — already formalized over arbitrary fields in `LeanCH/DATG/StrongConnThresholdAndFourRegAllQ.lean`!)!
+   - Even deeper: the **bipartite linking system** $\Lambda_D(X, Y)$ (maximum number of vertex-disjoint directed paths from $X$ to $Y$) AND the **$q$-bounded linking system** $\Lambda_D^{(\le q)}(X, Y)$ (vertex-disjoint directed paths of length $\le q$!) encode Menger's theorem, `PB(q)`, and Hamidoune-type disjoint ball packings in pure matroidal/polyhedral language!
+   - **CRITICAL ALL-$q$ QUESTION:** On a `QFree(q)` digraph, what do **Matroid Intersection / Edmonds' Polyhedral Theorem**, **Gammoid Duality** ($M(D, B)^* = M(D^{\mathrm{rev}}, V\setminus B)$ — wait: **CHECK THAT EXACT GAMMOID DUALITY!!** The dual of a strict gammoid on $D$ is a transversal matroid, and reversing $D$ interchanges forward and backward linking!!), **Bipartite Linking-System Polymatroids**, and **Oriented-Matroid Covectors / Farkas Duality** prove for **ALL-$q$ Caccetta-Haggkvist** (`n >= q d + 1`, `PB(q)`, and weighted all-$q$ CH)?!
+
+### Concrete Pure-DATG & All-$q$ Research Targets
+
+**Target 1 — Directed Cellular Sheaves & Cone-Preserving Sheaf Cohomology on `QFree(q)` Digraphs ($\forall q \ge 2$):**
+- **1A (Orientation-Sensitive Sheaf Theory):** Construct canonical **directed cellular sheaves** on `QFree(q)` digraphs (including **flat $U(1)$/cyclic holonomy sheaves**, **scaled/discounted Markov sheaves** $(\delta_{\alpha} f)(u \to v) = f(v) - \alpha f(u)$, and **positive-cone / Tarski-fixed-point sheaves**) that strictly distinguish `DATG #1 Thm 8.1`'s Hodge-isospectral pairs!
+- **1B (Sheaf-Cohomological All-$q$ CH Theorems):** Compute exact sheaf cohomology $H^0(D; \mathcal{F})$, $H^1(D; \mathcal{F})$, and Sheaf Laplacian spectra on tight circulants $C_{qd+1}^{1..d}$ and substitutions $G[H_1,\dots,H_m]$, AND prove clean, sovereign **ALL-$q$ weighted CH theorems** from the existence/vanishing of sheaf cohomology classes, positive harmonic sections of $L_{\mathcal{F}}$, or sheaf-connection holonomy!
+
+**Target 2 — Gammoids, Linking Systems, & Oriented Matroids for All-$q$ `QFree(q)` Digraphs ($\forall q \ge 2$):**
+- **2A (Exact Gammoid & Linking-System Theory of `QFree(q)`):** Analyze the strict gammoids $M(D, O(v))$ / $M(D, I(v))$ and the **multi-layer $q$-step linking matroid** on `QFree(q)` digraphs (compute exact ranks, circuits, Tutte/characteristic invariants on $C_{qd+1}^{1..d}$ and tight cycle modules!).
+- **2B (Matroid-Intersection & Oriented-Matroid All-$q$ CH Theorems):** Prove clean, sovereign **ALL-$q$ theorems** via matroid intersection, gammoid duality, or **oriented-matroid / Farkas covector orthogonality** (linking the positive cocycle cone of `DATG #1` to oriented-matroid duality of the digraph's graphic/path matroid!) — AND pinpoint honestly where unconstrained gammoids (unbounded path length) vs. length-$\le q$ path packings separate (since length-bounded vertex-disjoint paths are NP-hard / non-matroidal in general — characterize the exact matroidal vs. non-matroidal boundary at length $q$!).
+
+### Deliverables & Strict Hygiene
+1. Write a deep, publication-grade mathematical report (ready for the DATG Monograph!) to:
+   `research/dag_ch/astra_datg9_directed_sheaves_and_gammoids_allq/report.md`
+2. Write a standalone, deterministic, exact-arithmetic (integer / `fractions.Fraction`, exact rational sheaf Laplacians & gammoid/matroid rank checks, zero float-only proofs) verification script to:
+   `research/dag_ch/astra_datg9_directed_sheaves_and_gammoids_allq/verify_astra_datg9.py`
+3. **Mandatory runtime & memory discipline:**
+   - Run verification with:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg9_directed_sheaves_and_gammoids_allq/verify_astra_datg9.py`
+   - Keep peak Python memory usage strictly under **600 MB**.
+   - Must exit with code `0`, `0` warnings, and no `__pycache__`.
+4. **Brutal honesty:** Distinguish clearly between all-$q$ proofs, exact matroidal vs. length-bounded obstructions, finite checks, and open conjectures.
