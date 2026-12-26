@@ -1,0 +1,46 @@
+You are Astra 6.3 Ultra operating autonomously on the Caccetta-Haggkvist Conjecture (CH) and Directed Algebraic & Topological Graph Theory (DATG) research repository `/mnt/c/Users/briel/OneDrive/Documents/lean-ch`.
+
+### Mission — Wave 4 Slot 5: Adversarial Completion Closure of All-$n$ `WeightedEulerianCH4` via W3 #3 §5, Smashing Regular FPM Below $r/4$, and All-Order Finite-$n$ Spectral `LP_cob`
+
+Wave 3 Slot 3 (`research/dag_ch/astra_w3_3_frontier3_spectral_and_lpcob_closure/report.md`) just delivered huge Frontier III breakthroughs:
+1. **Averaged `LP_cob` without regularity** down to $c_e \ge 237n/2000 = 0.1185n$ (with up to $\epsilon n^2$ exceptional pairs, sufficiently large $n$) via the new triangle penalty `Eqs. (1.2)-(1.3)` and skew-matrix regularity compression (`§1.2`).
+2. **Regular $G_T$ Fractional Perfect Matching** smashed down to $\mu \ge 67r/250 = 0.268r$ (sufficiently large $r$) — now just **$0.018r$ above the critical quasi-random threshold $r/4 = 0.25r$**!
+3. **All-order finite-$r$ Shadow Coverage `(*_DUAL)` and Matching** smashed down to $\mu > 8r/27 \approx 0.29630r$ for **every $r \ge 1$** (and $0.293r$ for $r \ge 1500$).
+4. **THREE NEW ALL-$n$ `WeightedEulerianCH4` SUFFICIENCY THEOREMS (W3 #3 §5):**
+   For ANY 4-free oriented graph $E$ with nonnegative vertex weights $p$ ($\sum p_i = 1$) balanced on $E$ ($p(O_E(i)) = p(I_E(i))$), let $H = E \cup E^2$ (automatically oriented!). For **ANY** tournament completion $Q \supseteq H$ with signed matrix $K^Q$, $s_i = \sum_j p_j K^Q_{ij}$, $g_{ij} = \sum_h p_h K^Q_{ih} K^Q_{jh}$, EACH of the following implies full all-$n$ `WeightedEulerianCH4` ($\sum p_i^2 + 4\sum_{ij\in E} p_i p_j \le 1$):
+   - **(Cond 1)** $\sum_i p_i s_i^2 \ge 1/9$;
+   - **(Cond 2)** $\sum_{i\ne j} p_i p_j |g_{ij}| + \frac{1}{2}\sum_i p_i^3 \le 1/3 + \sum_i p_i s_i^2$;
+   - **(Cond 3)** In some linear order, $\sum_{ij\in H\text{ back}} p_i p_j + \frac{1}{8}\sum_i p_i^2 \le 331/10125$.
+
+Read `research/dag_ch/astra_w3_3_frontier3_spectral_and_lpcob_closure/report.md` and `research/dag_ch/astra_w2_3_frontier3_global_fpm_and_lpcob/report.md` for full definitions and lemmas.
+
+### Concrete Research Targets (Aim for Proofs; Kill Dead Ends with Exact Witnesses)
+
+**Target 1 — Adversarial Tournament Completion $Q \supseteq H = E \cup E^2$ for Full All-$n$ `WeightedEulerianCH4`!**
+- **THE KEY INSIGHT:** In W3 #3 §5, we are **COMPLETELY FREE** to orient every pair $\{i,j\} \notin E \cup E^2$ to maximize $\sum_i p_i s_i^2$ (Cond 1), minimize $\sum_{i\ne j} p_i p_j |g_{ij}| - \sum_i p_i s_i^2$ (Cond 2), minimize backward $H$-weight (Cond 3), OR force the circular blowup $Q_N$ to satisfy the `< 0.1185n` averaged `LP_cob` / triangle-count condition!
+- **Analyze the density-vs-spread dichotomy on $H = E \cup E^2$:**
+  - Notice that if $E$ is a 4-free weighted Eulerian digraph with $\sum p_i^2 + 4\sum_{E} p_i p_j > 1$, then $\sum_{E} p_i p_j > (1 - \sum p_i^2)/4$, and $E, E^2$ are disjoint (by 3-freeness) and both oriented (by 4-freeness).
+  - **1A (Max-Variance Score Orientation for Cond 1):** What is the minimum possible value of $\max_{Q \supseteq H} \sum_i p_i s_i^2$ as a function of the total $H$-density $\alpha = 2\sum_{ij\in H} p_i p_j$ (or the $E$-density and $E^2$-density)? If $H$ is sparse, orienting the missing pairs according to a random/greedy/spectral linear order makes $\sum p_i s_i^2$ large (recall a transitive tournament has $\sum p_i s_i^2 = 1/3 \gg 1/9$!). Prove an exact sharp threshold on the missing-pair mass $1 - \alpha - \sum p_i^2$ (or on $H$-structure) that guarantees $\max_{Q \supseteq H} \sum p_i s_i^2 \ge 1/9$, closing `WeightedEulerianCH4` unconditionally!
+  - **1B (Dense $H = E \cup E^2$ + Spectral Cond 2 + Blowup `LP_cob`):** Conversely, when EVERY completion $Q \supseteq H$ has $\sum p_i s_i^2 < 1/9$, $H$ MUST be dense and nearly balanced (regular)! In that regime, compute the triangle-count / Gram-correlation implications on $Q$ (Cond 2) and on the blowup $Q_N$ (does a dense nearly-balanced 4-free $E$ force $c_e \ge 0.1185n$ in $Q_N$, or can you directly push the diagonal-recovery `Eq. (1.1)-(1.3)` argument on $(E, Q, p)$ without even passing through a uniform tournament, exploiting the EXTRA fact that the marked pairs are $E$ and $E^2$ is ALSO oriented and forbidden from closing $E$-triangles?!).
+  - **1C (Sharp Exact Test):** Test whether there exists ANY 4-free weighted Eulerian digraph (even a relaxed one, or a circulant/blowup near equality) that violates ALL THREE of Cond 1, Cond 2, Cond 3 simultaneously, AND push direct weighted-Eulerian spectral/LP inequalities directly on $(E, H, Q, p)$!
+
+**Target 2 — Smash Regular $G_T$ Fractional Perfect Matching STRICTLY BELOW $r/4 = 0.25r$ (and Push All-Order Shadow Coverage `(*_DUAL)` Toward $r/4$):**
+- W3 #3 §2 pushed regular $G_T$ FPM to $0.268r$ (asymptotic) and §3 pushed all-order shadow coverage `(*_DUAL)` to $8r/27 \approx 0.2963r$.
+- **2A:** Break strictly below $r/4 = 0.25r$ for regular $G_T$ FPM (remember: in a quasi-random regular tournament, $\mu \approx r/4$, so crossing $r/4$ closes ALL regular tournaments with at least quasi-random cyclic-triangle counts per arc!). Identify whether the W3 #3 §2 affine matching method (or a 2-step/multi-pivot/entropy/regularity enhancement) crosses $0.25r$ — OR prove an exact obstruction if a specific regular family with $\mu \approx r/4$ blocks the current affine/local inequalities!
+- **2B:** Push all-order finite-$r$ shadow coverage `(*_DUAL)` below $8r/27$ (toward $0.27r$ or $r/4$) and check whether the asymptotic $0.288r$ shadow bound from W2 #3 can also be beaten sharply.
+
+**Target 3 — Finite-$n$ All-Order Spectral `LP_cob` at $c_e \ge n/8$ & Sharper Asymptotic Threshold Below $0.1185n$:**
+- **3A:** Can you eliminate the Szemeredi-style regularity compression (`W3 #3 §1.2`) in favor of a direct finite-$n$ operator/spectral inequality (using only finite-$n$ matrix norms / Schatten bounds / direct triangle-pair Cauchy-Schwarz) to prove averaged `LP_cob` ($2\sum x_e \le m$) for **ALL finite orders $n$** at $c_e \ge n/8$ (or $c_e \ge (1/8 + \delta)n$ with explicit finite $n_0$)?
+- **3B:** Push the asymptotic arbitrary-score averaged `LP_cob` threshold below `0.1185n` (using sharper $\chi(H)$ bounds, multi-plane Gram constraints, or better score-variance coupling).
+
+### Deliverables & Strict Hygiene
+1. Write a clear, publication-grade mathematical report to:
+   `research/dag_ch/astra_w4_5_frontier3_break_quarter_r_and_eulerian_ch4/report.md`
+2. Write a standalone, deterministic, exact-arithmetic (integer / `fractions.Fraction`, zero float-only proofs) verification script to:
+   `research/dag_ch/astra_w4_5_frontier3_break_quarter_r_and_eulerian_ch4/verify_astra_w4_5.py`
+3. **Mandatory runtime & memory discipline:**
+   - Run verification with:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_w4_5_frontier3_break_quarter_r_and_eulerian_ch4/verify_astra_w4_5.py`
+   - Keep peak Python memory usage strictly under **700 MB**.
+   - Must exit with code `0`, `0` warnings, and no `__pycache__`.
+4. **Brutal honesty:** Distinguish clearly between full all-order mathematical proofs, finite exact-arithmetic checks, and what remains open. Never overclaim.
