@@ -1,0 +1,50 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 32: Derived Categories of Directed Sheaves, $\operatorname{Ext}$-Cohomology of Fundamental Categories $C_q(D)$, Base-Change / Leray Spectral Sequences, & Categorified `QFree(q)` Invariants (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every definition, theorem, derived functor, spectral sequence, rigidity theorem, and blindness barrier MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #1** (`research/dag_ch/astra_datg1_glmy_path_homology_and_directed_hodge_allq/report.md`): GLMY path homology, directed Hodge-Laplacians, First-Return Complex.
+- **DATG #3** (`research/dag_ch/astra_datg3_quiver_path_algebra_nullstellensatz_modq_allq/report.md`): Quiver path algebras, Hochschild cohomology $HH^1_{>0}=0$.
+- **DATG #9** (`research/dag_ch/astra_datg9_directed_sheaves_and_gammoids_allq/report.md`): Orientation-sensitive cellular sheaves on digraphs, frustrated-sheaf / positive-turn weighted CH, harmonic return-flow sheaves.
+- **DATG #13** (`research/dag_ch/astra_datg13_directed_persistance_magnitude_homology_and_spectral_sequences_allq/report.md`): Bigraded magnitude homology & ALL Asao spectral-sequence pages.
+- **DATG #20** (`research/dag_ch/astra_datg20_directed_homotopy_dspaces_fundamental_cat_allq/report.md`): Disk-enriched Grandis $d$-space fundamental category $C_q(D) = \vec{\pi}_1^{(q)}(D)$, Grothendieck profunctor substitution, universal-cover acyclicity & prefix-cancellation weighted CH, Heisenberg & Mal'cev separations, prime period-$k$ cylinders.
+
+## Core Research Agenda for Pillar 32 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **The Abelian & Derived Categories $\operatorname{Rep}(C_q(D))$ and $D^b(\mathrm{Shv}_q(D))$ of Directed Sheaves on `QFree(q)`:**
+   - By Pillar 20, every $D \in \mathrm{QFree}(q)$ carries a canonical finite-presentation fundamental category $C_q(D) = \vec{\pi}_1^{(q)}(D)$ (free path category modulo diamonds & $\le q$-bypasses), plus its disk-enriched space $\square_q(D)$ and ball-incidence poset $\mathcal{B}_r(D)$.
+   - Define the **category of $q$-flat directed sheaves / representations** $\mathrm{Shv}_q(D) := \mathrm{Fun}(C_q(D), \mathrm{Vect}_{\mathbb{k}})$ (equivalently modules over the **category algebra $\mathbb{k}[C_q(D)]$**!), alongside **cosheaves** $\mathrm{Fun}(C_q(D)^{\mathrm{op}}, \mathrm{Vect}_{\mathbb{k}})$ and **constructible sheaves on the directed flag poset $\mathrm{dFl}(D)$**!
+   - Compute **EXACT global dimension, $\operatorname{Ext}^k_{C_q(D)}(S_x, S_y)$, category-algebra cohomology $H^k(C_q(D); \mathcal{F})$ (Baues–Wirsching / Gabriel–Zisman), and Grothendieck group $K_0(D^b(\mathrm{Shv}_q(D)))$** on:
+     - The tight interval $I(qd+1,d)$ for ALL $q \ge 2, d \ge 1$ (recall from Pillar 20 that $C_q(I(qd+1,d))$ is the integer-advance monoid category — so $\mathbb{k}[C_q(I(qd+1,d))]$ is a **canonical finite-dimensional/graded matrix polynomial ring over $\mathbb{k}[t]$**, giving exact closed-form $\operatorname{Ext}^*$ and Hochschild cohomology!);
+     - General **lexicographic substitutions $B[H_1,\dots,H_m]$** via Pillar 20's Grothendieck profunctor formula `(4)`: derive an **exact derived pushforward / Grothendieck–Leray spectral sequence** (or exact recollement / semiorthogonal decomposition!) for $D^b(\mathrm{Shv}_q(B[H_i]))$ in terms of $B$ and $H_i$!
+     - Strong prime period-$k$ cylinders from Pillar 20 (`§7.3`, where $R^{k+1} = R$ creates **infinite global dimension / periodic $\operatorname{Ext}^*$-resolutions** — compute the exact periodic $\operatorname{Ext}$ cohomology!).
+
+2. **Derived Pushforward, Voltage-Cover Leray Spectral Sequences, & Categorified Obstructions to All-$q$ CH:**
+   - For a regular voltage cover $\pi : \widetilde{D} \to D$ with deck group $\Gamma$ (Pillar 8 & Pillar 20), compute the **derived pushforward $\mathbb{R}\pi_*$ and Hochschild–Serre / Leray spectral sequence** $E_2^{r,s} = H^r(\Gamma; H^s(C_q(\widetilde{D}); \mathcal{F})) \Rightarrow H^{r+s}(C_q(D); \mathcal{F})$!
+   - **Categorified Weighted All-$q$ CH Criteria:**
+     - Define **positive-cone / strictly-contracting / real-ordered representations** of $C_q(D)$ (e.g., functors $\mathcal{F} : C_q(D) \to \mathrm{Vect}_{\mathbb{R}}$ preserving a proper pointed cone $K_v \subset \mathcal{F}(v)$ with strict interior contraction, or **non-vanishing derived sections / positive $H^1$-cocycles / positive Euler-form pairings** $\chi(\mathcal{F}, \mathcal{G}) = \sum (-1)^k \dim \operatorname{Ext}^k(\mathcal{F}, \mathcal{G})$!).
+     - Prove **genuinely new categorified / cone-sheaf weighted all-$q$ CH theorems** (strictly extending Pillar 9's scalar cellular sheaves & Pillar 20's 1-dimensional ordered-group functors to **higher-rank positive-cone sheaves / Hilbert-projective-metric representations of $C_q(D)$**!) — WITH exact rigidity at $I(qd+1,d)$ wherever sharp!
+     - Investigate whether **finiteness of global dimension** of $\mathbb{k}[C_q(D)]$ (or vanishing of periodic $\operatorname{Ext}^*$, or existence of a full exceptional collection in $D^b(\mathrm{Shv}_q(D))$) forces weighted all-$q$ CH, OR construct explicit strong prime `QFree(q)` counterexamples separating finite global dimension from universal-cover acyclicity & prefix cancellation!
+
+3. **Derived Equivalence & Tilting Blindness Barriers on `QFree(q)`:**
+   - Construct explicit all-$q$ families of non-isomorphic strong `QFree(q)` digraphs that are **Morita / derived equivalent** ($D^b(\mathrm{Shv}_q(D_1)) \simeq D^b(\mathrm{Shv}_q(D_2))$ — e.g. via tilting complexes or Pillar 20's $I(qd+1,d)$ vs. $C_{qd+1}$ category blindness, AND non-trivial Morita equivalences where $C_q(D_1) \not\cong C_q(D_2)$!) yet have strictly different $\delta^+$ and $v_q$!
+   - Pinpoint what **extra marked datum** (e.g., the **arc-generated filtration** on $\mathbb{k}[C_q(D)]$, or the **marked $t$-structure / heart + arc-length grading**) breaks derived blindness and retains the CH threshold!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg32_derived_directed_sheaves_and_categorified_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg32.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (and exact finite-field / rational projective resolutions, $\operatorname{Ext}^k$ dimensions, Euler forms, Grothendieck-Leray spectral sequence ranks, positive-cone sheaf contractions, periodic resolutions on prime period-$k$ cylinders, and derived-equivalence witnesses — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg32_derived_directed_sheaves_and_categorified_allq/verify_astra_datg32.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
