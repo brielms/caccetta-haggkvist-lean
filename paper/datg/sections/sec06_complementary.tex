@@ -264,3 +264,32 @@ Let $D = (V, A)$ be a finite loopless oriented digraph.
 
 \emph{Part~\textup{(4)}.} Averaging the row inequalities of $M(c)^\top y \le 0$ over the three cyclic orbits $(A, B, C)$ of $D_{21}(m, h)$ reduces the dual system to a $3 \times 3$ linear inequality satisfied explicitly by the three-orbit probability vector with orbit weights proportional to $(2c + 1,\; 4m + 2 - 2c,\; 2m + 1)$ across every $m \ge 1$, $h \ge 3m + 1$, and $c \in [\frac{1}{2}, \frac{3}{2}]$.
 \end{proof}
+
+Finally, we close the weighted two-step clipping inequality unconditionally across all weighted transitive-triangle-free digraphs and directed cycles, lift full parabolic envelopes onto dense-TT cyclic $\QFree(3)$ towers with arbitrary internal weights, and upgrade single-vertex balance rigidity via second-order inclusion--exclusion.
+
+\begin{theorem}[Unconditional weighted two-step clipping, dense-TT cyclic quadratic $\PE$ towers, and second-order $\mathrm{SVB}$-$3$ rigidity]\label{thm:slot7c1-cyclic-quad-pe}
+Let $D = (V, A)$ be a finite loopless oriented digraph, $w \in \R_{\ge 0}^V$, $s \ge 1$, $d_u = (Aw)_u$, $l_u = (A^\top w)_u$, $m_u = \min(s d_u, l_u)$, $p_u = m_u / (s d_u)$ (if $d_u > 0$, else $0$), and $q_u = m_u / l_u$ (if $l_u > 0$, else $0$).
+\begin{enumerate}
+  \item \emph{(Fifteen-line unconditional weighted two-step clipping and universal TT-free full $\PE$.)} Suppose $D$ obeys \emph{two-step domination}—every arc $(u \to v) \in A$ satisfies $l_u \le (N_2^\top w)_v$ and $d_v \le (N_2 w)_u$ (automatic whenever $D$ is TT-free, cyclic or acyclic). Then for \emph{every} $n \ge 1$, \emph{every} $w \in \R_{\ge 0}^V$, and \emph{every} $s \ge 1$,
+  \begin{equation}\label{eq:uncond-twostep-clipping}
+    \sum_{(u, v) \in A} w_u w_v\, p_u q_v \;\le\; w^\top N_2 w.
+  \end{equation}
+  Consequently, \emph{every} weighted directed cycle $(C_L, w)$ ($L \ge 3$), \emph{every} weighted TT-free cyclic digraph, \emph{every} arbitrary-height weighted TT-free DAG, and \emph{every} weighted two-step-dominated dense-TT digraph satisfies full $\PE(\theta)$ across the entire interval $\theta \in [-2, 2]$ AND $v(M(c)) \le 0$ for every $c > \frac{1}{2}$ (in particular $M_{\mathrm{avg}}^{(3)} = M(3/2)$ and $M(1)$).
+  \item \emph{(Non-constant potential lexicographic decomposition and dense-TT cyclic $\QFree(3)$ towers.)} Under any heterogeneous substitution $D = H[B_0, \dots, B_{m-1}]$ with fiber weights $w_a$ ($W_a = \sum_{x \in B_a} w_x$) and any potential $\gamma : V(D) \to [1, s^2]$ with fiber averages $\bar{\gamma}_a$, if every fiber $B_a$ is transitive and both $B_a, B_a^\rev$ satisfy strong-quadratic Sion $\PE$, then the outer quadratic functional $\Phi_{\mathrm{quad}}(H, W, s, \gamma_H)$ transfers full $\PE(\theta)$ across $[-2, 2]$ to $D$. In particular, \emph{every} weighted dense-TT cyclic tower $C_4[B_0, B_1, B_2, B_3]$ and $P_3[B_0, B_1, B_2]$ (with arbitrary internal and external weights and $B_a, B_a^\rev \in \mathrm{StrongQuadSionPE}$; extending also to $C_5[B_0, \dots, B_4]$) satisfies full $\PE(\theta)$ across $[-2, 2]$. Moreover, FAS-coupled disjoint restoration transfers $\PE$ across arbitrary cyclic arc additions whose backward $N_2$-pairs dominate the added feedback arcs.
+  \item \emph{(Exact $-3$ KL arbitrary-kernel $\mathrm{SVB}$-$3$ identity and second-order inclusion--exclusion rigidity.)} On any finite digraph $D \in \QFree(2)$ with any irreducible positive kernel $P$ supported on $A$ and stationary law $\pi > 0$, letting $n_2^+(u) = |N_2^+(u)|$, $n_2^-(u) = |N_2^-(u)|$, $\tau^+(u) = |\{(v, w) : u \to v \to w, u \to w\}|$, $\tau^-(u) = |\{(x, y) : x \to y \to u, x \to u\}|$, and second-order inclusion--exclusion overlap defects $\Delta_2^\pm(u) = \sum_{x \in O_D(u)} (d_D^+(x) - t_x) - n_2^+(u)$ (resp.\ in-version), one obtains the exact $-3$ KL conservation identity and the second-order union-overlap circulation inequality, forcing on every $\QFree(2)$ witness with $R_i \ge 0$, $\sum_i R_i > 0$: $n_2^\pm(u) \ge 1$ everywhere, $d^+(u) = 2 \implies d^-(u) \le 2$, Eulerian $(\tau^\pm = 0)$-cycle rigidity, and closure of all locally cyclic regular digraphs.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~\textup{(1)}.} For every arc $(u \to v) \in A$ with $d_u, l_v > 0$, we have $p_u, q_v \in [0, 1]$, $m_u \le l_u \le (N_2^\top w)_v$, and $m_v \le s d_v \le s (N_2 w)_u$. Multiplying the two bounds yields
+\[(p_u q_v)^2 \;\le\; p_u q_v \;=\; \frac{m_u}{s d_u}\cdot\frac{m_v}{l_v} \;\le\; \frac{l_u}{s d_u}\cdot\frac{s d_v}{l_v} \;=\; \frac{d_v}{d_u}\cdot\frac{l_u}{l_v} \;\le\; \frac{(N_2 w)_u}{d_u}\cdot\frac{(N_2^\top w)_v}{l_v},\]
+and taking square roots followed by AM--GM gives $p_u q_v \le \frac{1}{2}\bigl(\frac{(N_2 w)_u}{d_u} + \frac{(N_2^\top w)_v}{l_v}\bigr)$ unconditionally for every $s \ge 1$. Summing against $w_u w_v A_{uv}$ cancels $d_u$ and $l_v$ to yield $\sum_{u \to v} w_u w_v p_u q_v \le \frac{1}{2}\sum_u w_u (N_2 w)_u + \frac{1}{2}\sum_v w_v (N_2^\top w)_v = w^\top N_2 w$. Substituting~\eqref{eq:uncond-twostep-clipping} into $(1 + \frac{1}{s})\sum_u w_u m_u \le w^\top A w + \sum_{u \to v} w_u w_v p_u q_v$ gives two-level $s^2$-clipping for every $s \ge 1$ on both $D$ and $D^\rev$, establishing full $\PE(\theta)$ on $[-2, 2]$ and $v(M(c)) \le 0$ for all $c > \frac{1}{2}$.
+
+\emph{Part~\textup{(2)}.} Expanding the fiber-averaged cut potential $\gamma(a, x)$ against the block structure separates the outer quadratic functional $\Phi_{\mathrm{quad}}(H, W, s, \gamma_H)$ from nonnegative internal strong-quadratic Sion penalties inside each transitive fiber $B_a$. On $C_4$ and $P_3$, shifting by the minimum block weight reduces $\Phi_{\mathrm{quad}} \le 0$ to an explicit positive-coefficient quadratic polynomial in the excess weights and $t = s - 1 \ge 0$.
+
+\emph{Part~\textup{(3)}.} Expanding $\sum_u \pi_u R_u / (2 d^+(u))$ via the logarithmic stationary balance
+\[
+  \sum_{u \to v} \pi_u P_{uv} \log \frac{\pi_u P_{uv}}{\pi_v P_{uv}^{\rev}} \;\ge\; 0
+\]
+and inclusion--exclusion on the second out- and in-neighborhoods $N_2^\pm(u)$ yields the exact $-3$ KL identity and forces the stated degree, overlap, and Eulerian cycle rigidities.
+\end{proof}

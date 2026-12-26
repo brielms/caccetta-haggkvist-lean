@@ -553,3 +553,38 @@ over the bipartite incidence graph yields KKT multipliers constant on each isoto
 \[\frac{w(I)}{d} \;=\; \sum_{y \in I} \frac{u_y}{q_y} \;\ge\; \frac{\bigl(\sum_{y \in I} u_y\bigr)^2}{\gamma\sum_{y \in I} u_y + \sum_{x' \to y \text{ in } H} u_{x'} u_y} \;\ge\; \frac{x}{\gamma + \alpha x}.\]
 Setting $t := \gamma + \alpha x$: if $t \ge 1$, then $\frac{w(I)}{d} + \gamma \ge x + (1 - \alpha x) = 1 + (1 - \alpha)x$; if $0 < t < 1$, then $(1 - t)(x - t) \ge 0$ yields $t + \frac{x}{t} \ge 1 + x$ without calculus, so again $\frac{w(I)}{d} + \gamma \ge \frac{x}{t} + t - \alpha x \ge 1 + (1 - \alpha)x$. Adding $x = w(O_D(v^*))/d$ and $w_{v^*}/d$ (pairwise disjoint from $B_2^-(v^*)$ on $\QFree(3)$) gives $\frac{|V|_w - w_{v^*}}{d} \ge 1 + (2 - \alpha)x \ge 3 - \alpha = \frac{5}{2} + \frac{1}{2k}$, proving \eqref{eq:motzkin-straus-cyclic-id}.
 \end{proof}
+
+We conclude Section~\ref{sec:power-ball} by pushing the locally TT-free $\QFree(3)$ bound all the way to literal $3.0000$ without calculus, closing all strongly connected $d$-regular $\QFree(3)$ digraphs down to $\kappa(D) \ge d - 2$ at R\'enyi-$\infty$, upgrading the doubly $d$-regular cut-flux barriers across $q \in \{3, 4, 5\}$ via continuous exact-$\Q$ Bernstein optimization, and sharpening both TT-defect concavity and off-arc twin--codegree cancellation from $\ell_\infty$ to $\ell_2$/RMS norms.
+
+\begin{theorem}[Zero-calculus $3.0000$ locally TT-free $\CH(3)$, $\kappa \ge d - 2$ atom peeling, continuous exact-$\Q$ Bernstein cut jumps, and $\ell_2$/RMS upgrades]\label{thm:bernstein-cut-rms-and-ch3-3000}
+The following unconditional bounds hold across irregular weighted $\QFree(3)$ and doubly $d$-regular $\QFree(q)$ digraphs:
+\begin{enumerate}
+  \item \emph{(Zero-calculus full $3.0000$ $\CH(3)$ for locally TT-free $I_D(v^*), O_D(v^*)$, $\kappa \ge d - 2$ atom peeling, and $H[TT_{s_a}]$ stationary entropy.)}
+  \begin{enumerate}[label=\textup{(\alph*)}]
+    \item \emph{(Shifted bilinear Motzkin--Straus and full $3.0000$ closure.)} On every weighted $D \in \QFree(3)$ with $w > 0$, $\delta_w^+(D) \ge d > 0$, and stationary density maximizer $v^* \in \arg\max_u \frac{\pi_u}{w_u d_w^+(u)}$, whenever both induced subdigraphs $D[I_D(v^*)]$ and $D[O_D(v^*)]$ are locally TT-free (allowing arbitrary directed $\ge 4$-cycles inside both neighborhoods and arbitrary transitive triangles everywhere else in $D$),
+    \[|V|_w \;\ge\; 3 d + \frac{1}{2}\,w_{v^*},\]
+    certified without calculus by a shifted bilinear Motzkin--Straus inequality on triangle-free graphs and a $54$-monomial positive-coefficient polynomial identity.
+    \item \emph{(Two-level submodular atom peeling for $\kappa \ge d - 2$.)} Every strongly connected doubly $d$-regular $D \in \QFree(3)$ ($d \ge 1$) with vertex-in-connectivity $\kappa(D) \ge d - 2$ satisfies $\mathrm{HallPred}$ on either $D$ or $D^\rev$ (closing $\mathrm{BIP\text{-}ESC\text{-}2}$ and $\PB(2)$ at R\'enyi-$\infty$ with no order floor on $n$).
+    \item \emph{(Arbitrary-size $H[TT_{s_a}]$ stationary Shannon entropy.)} For every TT-free $H \in \QFree(3)$ with $\delta^+(H) \ge 1$ and arbitrary positive transitive-tournament block sizes $s_a \ge 1$, the substitution $D = H[TT_{s_a}]$ obeys $H(\pi) \ge \log(3\delta^+(D) + 1)$ unconditionally.
+  \end{enumerate}
+  \item \emph{(Unified half-girth sum, degree-capped FAS-gap ceiling, and continuous exact-$\Q$ Bernstein all-$d$ cut jumps.)} Let $D \in \QFree(q)$ be doubly $d$-regular ($d \ge 1$) on $n$ vertices, admitting a directed cut $V = X \sqcup S \sqcup Y$ ($X, Y \ne \emptyset$, $|S| = s$, no arc $Y \to X$). Then $D$ satisfies $n \ge qd + 1$ unconditionally whenever:
+  \begin{align*}
+    \text{Strong cuts (any $e(X, Y)$):}\quad & s \le 0.6404\,d\ (q{=}3),\;\; 0.6149\,d\ (q{=}4),\;\; 0.5694\,d\ (q{=}5); \\
+    \text{Weak cuts ($e(X, Y) = 0$):}\quad & s \le 0.8165\,d\ (q{=}3),\;\; 0.7977\,d\ (q{=}4).
+  \end{align*}
+  Furthermore, any complete-join cut $X \Rightarrow Y$ on a doubly $d$-regular $\QFree(k)$ digraph obeys exact far-set Menger packing $\nu(\mathcal{H}_k^-(v)) = \tau^*(\mathcal{H}_k^-(v)) = d$ and $n \ge kd + 1$, eliminating complete-join cuts on every minimal $\CH(k)$ counterexample.
+  \item \emph{(Three-line $\ell_2$/RMS upgrades of TT-defect concavity and off-arc twin--TT--codegree cancellation.)} Let $D \in \QFree(q)$ be doubly $d$-regular ($d \ge 1$) on $n$ vertices, with root-mean-square $2$-path multiplicity $c_{\mathrm{rms}}$ across all vertex pairs, transitive-triangle fraction $\tau_{\mathrm{TT}}$ (resp.\ $\theta_{\mathrm{TT}}$), and root-mean-square off-arc out-/in-codegrees $\lambda_{\mathrm{out}}^{\mathrm{all,rms}}, \lambda_{\mathrm{in}}^{\mathrm{all,rms}}$. Then:
+  \begin{enumerate}[label=\textup{(\alph*)}]
+    \item Uniform doubly-stochastic Sinkhorn entropy (and $\Omega_q$ majorization) holds at $q \in \{3, 4\}$ whenever $c_{\mathrm{rms}} \le e^{-\phi_{\mathrm{TT}}(\tau_{\mathrm{TT}})}\,d$ (improving the $\ell_\infty$ bound $c_{\max} \le \frac{2}{3\sqrt{3}}d$ to the $\ell_2$/RMS norm);
+    \item Twin-completed pair counting $\one^\top \Omega_q^{\mathrm{twin}}(D)\one \ge (qd + 1)n$ (and hence $n \ge qd + 1$) holds unconditionally for \emph{every} $q \ge 2$ whenever $\min(\lambda_{\mathrm{out}}^{\mathrm{all,rms}}, \lambda_{\mathrm{in}}^{\mathrm{all,rms}}) \le \frac{d - 1}{q}$, and for \emph{every} $q \ge 3$ whenever $\min(\lambda_{\mathrm{out}}^{\mathrm{all,rms}}, \lambda_{\mathrm{in}}^{\mathrm{all,rms}}) \le \frac{1 - \theta_{\mathrm{TT}}}{q - 2}(d - 1)$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~\textup{(1)}.} For~(a), triangle-freeness of the underlying graphs of $D[I_D(v^*)]$ and $D[O_D(v^*)]$ gives shifted bilinear Motzkin--Straus bounds on both internal arc sums; coupling the two Cauchy--Schwarz inequalities with the stationary balance at $v^*$ reduces $|V|_w - 3d - \frac{1}{2}w_{v^*} \ge 0$ to an explicit $54$-monomial positive-coefficient polynomial identity in the normalized neighborhood masses. For~(b), submodularity of the in-boundary function $|\partial^-(U)|$ on minimal strict in-fragments shows that if $\mathrm{HallPred}$ fails on both $D$ and $D^\rev$ with $\kappa(D) \ge d - 2$, then a minimum fragment of deficiency $1$ or $2$ forces an overlap contradicting $\QFree(3)$ with no order floor on $n$. For~(c), lifting the block-weighted outer stationary distribution on $H$ via the exact $\pi$-invariant kernel inside each $TT_{s_a}$ fiber decouples the fiber entropy from the TT-free outer jump entropy, yielding $H(\pi) \ge \log(3\delta^+(D) + 1)$.
+
+\emph{Part~\textup{(2)}.} Combining the unified half-girth arc ceiling inside $X$ and $Y$, the degree-capped feedback-arc-set gap ceiling on $\QFree(q)$ ($q \in \{3, 4, 5\}$), and the arc-coupled cross-flux balance across $(X, S, Y)$ yields rational polynomial inequalities in $(s/d,\allowbreak |X|/d,\allowbreak |Y|/d,\allowbreak e(X, Y)/d^2)$ whose nonnegativity over the simplex is certified verbatim in exact $\Q$ via Bernstein-basis positivity on the parameter domain. For complete-join cuts $X \Rightarrow Y$, applying far-set Menger superadditivity across $X \sqcup S \sqcup Y$ forces a $d$-packing of backward $k$-walks.
+
+\emph{Part~\textup{(3)}.} Replacing the pointwise maximum $c_{\max}$ (resp.\ $\lambda_{\mathrm{out}}, \lambda_{\mathrm{in}}$) by Cauchy--Schwarz over all ordered pairs inside the entropy Jensen step (resp.\ the twin-pair double count) lifts both the TT-defect concavity inequality and the off-arc twin--TT--codegree cancellation directly from $\ell_\infty$ to the $\ell_2$/RMS norm in three lines.
+\end{proof}
