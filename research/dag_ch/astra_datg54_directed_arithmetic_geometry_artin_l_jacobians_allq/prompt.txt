@@ -1,0 +1,50 @@
+You are an autonomous pure mathematician building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign mathematical discipline whose central flagship testbed is the **all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture (`LiteralAllQCH q`: $n \ge q\delta^+ + 1$; weighted game $v_q(D) = \max_{w\in\Delta}\min_i ((I + qA)w)_i \le 1$)**.
+
+# PURE SOVEREIGN DATG PILLAR 54 (`DATG #54`)
+## Directed Arithmetic Geometry, Artin–Ihara $L$-Functions, Picard/Jacobian Groups & Galois Coverings of `QFree(q)` (Every $q \ge 2$)
+
+### Strict Mandate & Style Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) ONLY.** Zero $q=3,4$ micro-casework, zero tournament constant-chiseling, zero hype or workflow jargon.
+- **Every main theorem must be natively all-$q$ ($q \ge 2$)** with complete, rigorous, self-contained mathematical proofs (explicitly distinguishing universal proofs from finite computer verification).
+- **Exact-arithmetic verification ONLY:** Write a single clean standalone verification script `research/dag_ch/astra_datg54_directed_arithmetic_geometry_artin_l_jacobians_allq/verify_astra_datg54.py` using ONLY exact integer / `Fraction` / finite-field / Smith-normal-form / resultant arithmetic (zero floating-point proofs, `< 600 MB` peak RSS, fast `< 20s`), and verify it with:
+  ```bash
+  /usr/bin/time -v env OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg54_directed_arithmetic_geometry_artin_l_jacobians_allq/verify_astra_datg54.py
+  ```
+  Confirm `Exit status: 0`, `0` warnings, `0` `__pycache__`/`.pyc` artifacts!
+- **Deliverables:**
+  1. `research/dag_ch/astra_datg54_directed_arithmetic_geometry_artin_l_jacobians_allq/report.md` (clean research-monograph prose, zero workflow jargon, exact numbered equations, explicit theorem statements & full proofs, open problems, exact verification summary).
+  2. `research/dag_ch/astra_datg54_directed_arithmetic_geometry_artin_l_jacobians_allq/verify_astra_datg54.py`.
+  3. Concise final summary (auto-saved via `-o` to `final_msg.md`).
+
+---
+
+### Mathematical Program (Aim for 7–9 Deep, Original, Natively All-$q$ Theorems!)
+
+Build the sovereign **arithmetic-geometric & Galois-covering theory** of `QFree(q)` digraphs, extending Pillar 8 (directed zeta functions) and Pillar 12 (directed sandpiles/chip-firing) into **Artin–Ihara $L$-functions, directed Riemann–Roch/gonality/Picard-Jacobian arithmetic, Iwasawa $\mathbb{Z}_p$-towers of covers, and arithmetic-geometric weighted all-$q$ CH certificates**:
+
+1. **Directed Artin–Ihara $L$-Functions & Non-Abelian Galois Cover Factorization on `QFree(q)`:**
+   - For a finite Galois (regular voltage) covering $\pi : \widetilde D \to D$ with Galois group $G$ (Abelian or non-Abelian!) and irreducible unitary/linear representations $\rho \in \widehat G$, formulate the **directed Artin $L$-function** $L_D(u, \rho)^{-1} = \det(I - u A_\rho)$ (both on vertex-adjacency and Hashimoto edge-adjacency!) and prove exact **Artin factorization** $Z_{\widetilde D}(u) = \prod_{\rho \in \widehat G} L_D(u, \rho)^{\dim\rho}$ + **Frobenius reciprocity / induction laws**!
+   - Compute exact Artin $L$-functions, class-number/special-value formulas at $u = -q$ and $u = 1/d$, and **exact pole-radius & Ramanujan / zero-free strip geometry** on tight intervals $I(qd+1,d)$ and regular Galois covers!
+
+2. **Directed Picard / Jacobian Groups, Spanning-Arborescence Class Numbers & Riemann–Roch Ranks on `QFree(q)`:**
+   - Analyze the **directed Jacobian / critical group** $\mathrm{Jac}(D) = \operatorname{coker}(L_{\rm out}^{\rm red})$ (extending Pillar 12's sandpiles with **directed divisor theory, linear equivalence, directed gonality, Baker–Norine / Asimini–Backman / Farrell–Levine directed Riemann–Roch**, and **invariant factors / Sylow $p$-subgroups**):
+     - Compute exact invariant-factor decompositions, torsion exponents, and **exact Iwasawa-type growth ($\mu, \lambda, \nu$ invariants!)** of $|\mathrm{Jac}(D_n)|_p$ along $\mathbb{Z}/p^k\mathbb{Z}$-towers of `QFree(q)` digraphs (including $I(qd+1,d)$ and cyclic-voltage covers)!
+     - Prove **exact operadic substitution laws** for directed Artin $L$-functions, Jacobian orders, and directed Riemann–Roch ranks!
+
+3. **Directed Chebotarëv Density, Prime Cycle Distribution & Galois Descent of $v_q(\widetilde D)$:**
+   - Study how the weighted CH game value $v_q(\widetilde D)$ behaves across **intermediate subcovers $D \leftarrow D_H \leftarrow \widetilde D$** of a Galois covering $\widetilde D / D$:
+     - Prove exact **Galois-averaging / Artin-isotypic compression** for $v_q(\widetilde D)$ and determine when a $q$-free cover $\widetilde D$ of a NON-$q$-free base $D$ (e.g., lifting short cycles to length $> q$ via voltage $\alpha$!) inherits exact $v_q(\widetilde D) \le 1$ from the **Artin $L$-factors $L_D(-q, \rho)$**!
+
+4. **Genuine New Arithmetic-Geometric Weighted All-$q$ CH Certificates ($\forall q \ge 2$):**
+   - Prove **at least 2–3 genuinely new, natively all-$q$ ($q \ge 2$) weighted CH theorems (`v_q(D) <= 1`, with exact rigidity where sharp!)** — for instance:
+     - **Directed gonality / Riemann–Roch rank / Jacobian-divisor weighted all-$q$ CH** (proving how a low directed gonality, special effective divisor rank, or directed chip-firing/Picard obstruction forces $v_q(D) \le 1$, strictly separating from classical degree/Eulerian criteria!),
+     - **Artin $L$-function / Galois-cover / Iwasawa-tower weighted all-$q$ CH** (certifying non-Abelian Galois covers & irregular quotient-twisted `QFree(q)` families!),
+     - **Special-value / Mahler-Artin determinant weighted all-$q$ CH** (with explicit strong prime separation witnesses!).
+
+5. **Sharp Arithmetic-Geometric Obstructions & Jacobian / Artin-$L$ Blindness Theorems ($\forall q \ge 2$):**
+   - Prove **exact all-$q$ blindness theorems** on strong `QFree(q)` digraphs: e.g., strong pairs sharing identical directed Ihara–Bass zeta function $Z_D(u)$, identical directed Jacobian group $\mathrm{Jac}(D)$ (same Smith invariant factors!), AND identical Abelian Artin $L$-functions (or matching spanning-arborescence counts & Riemann–Roch rank spectra), yet strictly separating $v_q(D) = 1$ vs. strict slack $v_q(D) < 1$!
+   - Identify the minimal arithmetic/Galois refinement that breaks the blindness!
+
+6. **Verify Everything in Exact Arithmetic & Report Honestly:**
+   - Every theorem, Smith normal form, Artin $L$-factorization, Iwasawa $p$-adic valuation law, substitution identity, new CH certificate, strict separation witness, and blindness pair must be checked in exact arithmetic in `verify_astra_datg54.py` across multiple $q \ge 2$.
+   - State clearly at the end that unrestricted all-$q$ CH remains open, and highlight the sharpest open arithmetic-geometric problems for all-$q$ CH!
