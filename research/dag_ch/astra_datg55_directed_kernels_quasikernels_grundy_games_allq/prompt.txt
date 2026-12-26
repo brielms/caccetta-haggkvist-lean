@@ -1,0 +1,53 @@
+You are an autonomous pure mathematician building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign mathematical discipline whose central flagship testbed is the **all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture (`LiteralAllQCH q`: $n \ge q\delta^+ + 1$; weighted game $v_q(D) = \max_{w\in\Delta}\min_i ((I + qA)w)_i \le 1$)**.
+
+# PURE SOVEREIGN DATG PILLAR 55 (`DATG #55`)
+## Directed Combinatorial Game Theory, Small $k$-Quasi-Kernels, Richardson–Grundy Kernels & Winning-Strategy Dualities on `QFree(q)` (Every $q \ge 2$)
+
+### Strict Mandate & Style Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) ONLY.** Zero $q=3,4$ micro-casework, zero tournament constant-chiseling, zero hype or workflow jargon.
+- **Every main theorem must be natively all-$q$ ($q \ge 2$)** with complete, rigorous, self-contained mathematical proofs (explicitly distinguishing universal proofs from finite computer verification).
+- **Exact-arithmetic verification ONLY:** Write a single clean standalone verification script `research/dag_ch/astra_datg55_directed_kernels_quasikernels_grundy_games_allq/verify_astra_datg55.py` using ONLY exact integer / `Fraction` / exact-LP arithmetic (zero floating-point proofs, `< 600 MB` peak RSS, fast `< 20s`), and verify it with:
+  ```bash
+  /usr/bin/time -v env OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg55_directed_kernels_quasikernels_grundy_games_allq/verify_astra_datg55.py
+  ```
+  Confirm `Exit status: 0`, `0` warnings, `0` `__pycache__`/`.pyc` artifacts!
+- **Deliverables:**
+  1. `research/dag_ch/astra_datg55_directed_kernels_quasikernels_grundy_games_allq/report.md` (clean research-monograph prose, zero workflow jargon, exact numbered equations, explicit theorem statements & full proofs, open problems, exact verification summary).
+  2. `research/dag_ch/astra_datg55_directed_kernels_quasikernels_grundy_games_allq/verify_astra_datg55.py`.
+  3. Concise final summary (auto-saved via `-o` to `final_msg.md`).
+
+---
+
+### Mathematical Program (Aim for 7–9 Deep, Original, Natively All-$q$ Theorems!)
+
+Build the sovereign theory connecting **directed kernels (von Neumann–Morgenstern solutions)**, **Chvátal–Lovász quasi-kernels & the Erdős–Székely Small Quasi-Kernel Conjecture (SQKC)**, **$k$-step kernels / fractional kernels / kernel-perfect digraphs**, and **impartial/loopy Sprague–Grundy combinatorial games (Smith–Fraenkel)** directly to `QFree(q)` digraphs, tight intervals $I(qd+1,d)$, operadic substitution $\mathcal{O}_q$, and the weighted all-$q$ CH game $v_q(D) \le 1$:
+
+1. **Kernels, $k$-Kernels, Quasi-Kernels & Fractional Kernels on `QFree(q)` & Tight Intervals $I(qd+1,d)$:**
+   - Recall: a **kernel** $K \subseteq V$ is independent and absorbing ($\forall v \notin K,\ O(v) \cap K \ne \varnothing$); a **$k$-quasi-kernel** (or **$k$-kernel**) is an independent set $Q$ such that every vertex reaches $Q$ in $\le k$ directed steps (Chvátal–Lovász 1974 guarantees a $2$-quasi-kernel in EVERY digraph!).
+   - On `QFree(q)` digraphs, analyze the **entire radius spectrum $1 \le k \le q$** of exact minimum sizes $q_k(D) = \min |Q|$ (and weighted sizes $\min w(Q)$!) of $k$-quasi-kernels and **$(r, s)$-kernels** (independent at distance $< r$, absorbing within distance $\le s$)!
+   - Compute exact kernel / $k$-quasi-kernel / fractional-kernel / Smith–Grundy-value distributions on $I(qd+1, d)$ as explicit functions of $(q, d, k)$ — AND prove **exact operadic substitution laws** for kernels, $k$-quasi-kernels, fractional kernels, and loopy Sprague–Grundy nimbers under $B[H_1, \dots, H_m]$!
+
+2. **The Erdős–Székely Small Quasi-Kernel Conjecture (SQKC) Inside `QFree(q)` & Direct Links to All-$q$ CH:**
+   - Erdős–Székely (1976) conjectured every sinkless digraph has a $2$-quasi-kernel of size $\le n/2$ (and in general what is the sharp ratio $\sup_{D \in \mathrm{QFree}(q)} q_k(D)/n$ as a function of $(q, k)$?!).
+   - Investigate **both integral AND weighted ($w(Q) \le c$)** $k$-quasi-kernel size thresholds on `QFree(q)`!
+     - Prove exact upper bounds AND sharp lower-bound extremal constructions on strong `QFree(q)` digraphs (for EVERY $q \ge 2$ and $1 \le k \le q$)!
+     - Analyze the **exact relationship between weighted $k$-quasi-kernels / fractional kernels (Aharoni–Holzman / Boros–Gurvich)** and **weighted all-$q$ CH (`v_q(D) <= 1`)**: when does existence of a fractional kernel or a small weighted $k$-quasi-kernel (or a distribution over kernels/quasi-kernels!) directly force $v_q(D) \le 1$?
+
+3. **Kernel-Perfect, Critical Kernel-Imperfect, & Loopy Sprague–Grundy Theory on `QFree(q)`:**
+   - Richardson's theorem says no odd cycles $\implies$ kernel exists; Galeana-Sánchez / Boros–Gurvich characterize kernel-perfect digraphs.
+   - Classify **kernel-perfectness, fractional kernel existence, and Smith–Fraenkel loopy Grundy/draw zones ($\mathcal{P}, \mathcal{N}, \mathcal{D}$)** on `QFree(q)` digraphs!
+   - Prove **exact loopy-game / Sprague–Grundy / cop-win / robber-win** laws for $I(qd+1, d)$ and substitutions (including exact girth-controlled draw-set $\mathcal{D}$ structure!).
+
+4. **Genuine New Game-Theoretic & Kernel-Based Weighted All-$q$ CH Certificates ($\forall q \ge 2$):**
+   - Prove **at least 2–3 genuinely new, natively all-$q$ ($q \ge 2$) weighted CH theorems (`v_q(D) <= 1`, with exact rigidity characterization where sharp!)** — for instance:
+     - **Kernel / fractional-kernel / $(q, 1)$-packing weighted all-$q$ CH** (showing how a distribution over kernels or a **fractional absorbing-independent kernel** / **weighted quasi-kernel decomposition** certifies $v_q(D) \le 1$, strictly extending Richardson/odd-cycle-free and bipartite/layered criteria!),
+     - **Disjoint $k$-quasi-kernel / Grundy-level stratification weighted all-$q$ CH** (proving how a bounded-Grundy / bounded-remotecess / small-quasi-kernel partition certifies $v_q(D) \le 1$ on irregular, non-normal, strong prime `QFree(q)` digraphs!),
+     - **Pursuit-evasion / cops-and-robbers / parity-game attractor weighted all-$q$ CH** (with explicit strong prime separation witnesses!).
+
+5. **Sharp Obstructions, False-Conjecture Refutations, & Kernel/Grundy Blindness Theorems ($\forall q \ge 2$):**
+   - Test & expose sharp obstructions (e.g., if a single small quasi-kernel alone does NOT imply $v_q \le 1$, or if kernel-perfectness itself separates strictly from $v_q \le 1$, prove the exact all-$q$ witnesses!).
+   - Prove **exact all-$q$ blindness theorems** on strong `QFree(q)` digraphs: strong pairs sharing identical kernel count, identical $k$-quasi-kernel size profile $(q_1, \dots, q_q)$, identical loopy Sprague–Grundy $(\mathcal{P}, \mathcal{N}, \mathcal{D})$ partition & finite nimber spectrum, AND identical fractional kernel value, yet strictly separating $v_q(D) = 1$ vs. strict slack $v_q(D) < 1$!
+
+6. **Verify Everything in Exact Arithmetic & Report Honestly:**
+   - Every theorem, kernel/quasi-kernel optimum, fractional-kernel LP, Grundy/Smith evaluation, substitution identity, new CH certificate, strict separation witness, and blindness pair must be checked in exact arithmetic in `verify_astra_datg55.py` across multiple $q \ge 2$.
+   - State clearly at the end that unrestricted all-$q$ CH (and unrestricted SQKC where open!) remain open, and highlight the sharpest open problems bridging directed kernels / quasi-kernels to all-$q$ CH!
