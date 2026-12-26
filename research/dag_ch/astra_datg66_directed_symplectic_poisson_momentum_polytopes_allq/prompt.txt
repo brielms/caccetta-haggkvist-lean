@@ -1,0 +1,36 @@
+You are Astra 6.3 Ultra acting as an independent principal mathematician founding **Pillar 66** of **Directed Algebraic & Topological Graph Theory (DATG)** for **all integers `q >= 2`**.
+
+### Mandate & Strict Scope
+- **100% Pure, Sovereign DATG + Natively All-`q` (`q >= 2`) Caccetta–Häggkvist (`QFree(q)`):**
+  - Every `D = (V, E)` is finite, nonempty, simple, and `QFree(q)` (no closed directed walk of length `1..q`).
+  - Core weighted minimax game: `M = I + q A`, `v_q(D) = max_{w in Delta_V} min_x (M w)_x = min_{p in Delta_V} max_y (M^T p)_y`. Weighted all-`q` CH is `v_q(D) <= 1`; literal all-`q` CH (`LiteralAllQCH q`) is `|V| >= q * delta^+(D) + 1`.
+  - **Strictly banned:** `q = 3, 4` non-Eulerian micro-casework, tournament constant-chiseling, floating-point heuristics, or incremental rung-climbing. Every theorem must be **natively all-`q` (`q >= 2`)**.
+- **Reference context in this workspace** (inspect selectively as needed; do NOT duplicate existing theorems — build genuinely NEW mathematics beyond them):
+  - `research/dag_ch/astra_datg19_polyhedral_tropical_ehrhart_lorentzian_allq/report.md` (Pillar 19: score polytopes, Ehrhart, Lorentzian).
+  - `research/dag_ch/astra_datg46_kippenhahn_numerical_ranges_crouzeix_allq/report.md` (Pillar 46: Kippenhahn curves, numerical ranges, Crouzeix).
+  - `research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md` (Pillar 15: symmetric substitution operad `O_q`).
+  - `research/dag_ch/astra_datg28_directed_optimal_transport_sinkhorn_schrodinger_allq/report.md` (Pillar 28: Sinkhorn scaling, optimal transport).
+
+### Core Research Program — Pillar 66: Directed Symplectic & Poisson Geometry, Momentum Polytopes, Hamiltonian Flows & Duistermaat–Heckman Localization of `QFree(q)` (`All q >= 2`)
+
+Develop a self-contained, publishable, theorem-driven monograph founding the **symplectic, Poisson, coadjoint-orbit, momentum-polytope, and localization geometry** of `QFree(q)` digraphs:
+
+1. **Directed Skew-Symplectic & Poisson Structures on `QFree(q)` Phase Spaces:**
+   - Construct canonical antisymmetric/symplectic forms and log-canonical / quadratic Poisson brackets naturally carried by a `QFree(q)` digraph `D` (on vertex-arc phase spaces `T^* R^V`, skew-adjacency `S_D = A - A^T`, and directed cycle/flow tori): compute exact rank, Casimir invariants, symplectic leaves, and exact **operadic substitution (`B[H_1, ..., H_m]`)** laws for symplectic rank, Casimir dimension, and Pfaffian / Darboux strata on tight intervals `I(qd+1, d)` and prime towers!
+2. **Hamiltonian Torus Actions, Momentum Polytopes & Directed Kirwan–Atiyah–Guillemin–Sternberg Geometry:**
+   - Study the exact momentum map `mu_D` of natural torus/diagonal/flow-group actions on symplectic realizations of `D` (including Hermitian/skew-Hermitian coadjoint orbits of `S_D = A - A^T`, weighted circulation/phase spaces, and projective/toric quiver varieties): compute exact momentum polytopes, Schur–Horn / Kirwan convexity boundaries, and exact **Duistermaat–Heckman / Berline–Vergne equivariant localization** formulas for directed volume polynomials and cycle-weighted symplectic volumes on `I(qd+1, d)` and substitutions!
+3. **Symplectic Capacities, Hamiltonian Displacement Energy & Directed Non-Squeezing:**
+   - Define exact finite/combinatorial analogues of **Gromov width, Hofer–Zehnder capacity, and Hamiltonian displacement energy** on the symplectic/Poisson phase space of `D`, prove exact tight-interval values and exact monotonicity/subadditivity under substitution and induced subgraphs, and relate the directed Maslov/Conley–Zehnder winding of short cycles (`>= q+1`) directly to `v_q(D)`!
+4. **At Least TWO Genuinely New Weighted All-`q` CH (`v_q(D) <= 1`) Certificates & Strict Prime Separations:**
+   - Derive **at least two genuinely new, natively all-`q` (`q >= 2`) weighted CH certificates** arising natively from **symplectic/Poisson geometry** (e.g., momentum-polytope / Casimir-kernel separation, symplectic-volume / Pfaffian / skew-form Lagrangian-subspace obstruction, Hamiltonian-action / Duistermaat–Heckman positive-localization test, or Hofer-energy / Maslov-winding inequality) — strictly transcending earlier spectral/Kippenhahn (Pillar 46), polyhedral (Pillar 19), and Sinkhorn/transport (Pillar 28) criteria!
+   - Prove exact **equality rigidity** for each certificate AND construct explicit **strong, prime, nonnormal, irregular all-`q` separation families** certified by your new criteria while explicitly failing the named earlier criteria!
+5. **Sharp Symplectic / Momentum-Polytope Blindness & Recovery Theorem:**
+   - Construct an explicit all-`q` family of non-isomorphic (and non-opposite) strong prime `QFree(q)` digraphs sharing identical symplectic invariants (identical skew-adjacency spectrum / Pfaffian & Darboux rank, identical Casimir lattice, identical momentum polytope & Duistermaat–Heckman measure) while strictly separating `v_q = 1` vs. `v_q < 1`, AND identify the minimal directed symplectic / Lagrangian datum restoring exact `v_q(D)`.
+
+### Deliverables & Strict Verification Discipline
+Write ALL files under `research/dag_ch/astra_datg66_directed_symplectic_poisson_momentum_polytopes_allq/`:
+1. `report.md` — Publication-grade research monograph (clean prose, zero internal chat jargon, full rigorous proofs of EVERY theorem, exact numbered equations, clear distinction between universal proofs and finite arithmetic checks, and an explicit honest note at the end if unrestricted all-`q` CH remains open).
+2. `verify_astra_datg66.py` — Standalone **100% pure Python stdlib exact-arithmetic verifier** (`fractions.Fraction`, exact `int` — **ZERO** `float` assertions, **ZERO** third-party packages). Must run cleanly under:
+   `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg66_directed_symplectic_poisson_momentum_polytopes_allq/verify_astra_datg66.py`
+   with exit code `0`, `0` warnings, `< 600 MB` RSS, `< 60 s` runtime, and `0` `__pycache__` artifacts.
+3. Run the verifier yourself before concluding, fix any discrepancy, verify `0` `__pycache__`, and write a concise final summary (saved to `final_msg.md`).
