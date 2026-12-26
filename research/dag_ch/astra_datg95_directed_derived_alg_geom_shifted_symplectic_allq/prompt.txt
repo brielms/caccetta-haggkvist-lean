@@ -1,0 +1,35 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# PURE DATG PILLAR 95 — DIRECTED DERIVED ALGEBRAIC GEOMETRY, SHIFTED SYMPLECTIC STRUCTURES, COISOTROPIC CORRESPONDENCES & DEFORMATION QUANTIZATION ON `QFree(q)` ($\forall q \ge 2$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Every theorem, identity, separation, and blindness result must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, parametric check, separation family, and blindness pair MUST be verified by a standalone pure-exact Python script `verify_astra_datg95.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg95_directed_derived_alg_geom_shifted_symplectic_allq/verify_astra_datg95.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Scope & Core Research Program (Build a Complete, Self-Contained Sovereign Pillar!)
+
+Develop the **Directed Derived Algebraic Geometry, Tangent/Cotangent Complexes, $k$-Shifted Symplectic / Lagrangian Intersections, Coisotropic Correspondences & Deformation Quantization** of `QFree(q)` ($q \ge 2$) digraphs (interfacing cleanly with Pillars 40, 62, 66, 68, and 90 without duplicating them):
+
+1. **Derived Score-Game & Directed-Cycle Moduli Schemes, Cotangent Complexes $\mathbb{L}_D$ & Virtual Fundamental Dimensions on `QFree(q)`:**
+   - Construct the explicit **derived intersection / Koszul dg-algebra** of directed score equalizers, directed $q$-free zero-locus schemes, and derived directed-representation stacks $\mathbf{R}\mathcal{M}(D)$, computing exact **tangent/cotangent complex cohomology $H^i(\mathbb{T}_D), H^i(\mathbb{L}_D)$**, **virtual dimensions**, **obstruction spaces**, and **Behrend virtual-class / Euler-characteristic invariants**!
+   - Compute exact derived cotangent complexes, virtual dimensions, and derived-intersection Betti profiles on tight intervals $I(qd+1, d)$ and cyclic towers $C_g^{\circ m}$, proving exact $q$-freeness vanishing in degrees $\le q$!
+2. **Shifted Symplectic Structures, Derived Lagrangian Intersections, Coisotropic Correspondences & Operadic Substitution:**
+   - Equip the directed score/representation phase space with exact **$0$- and $(-1)$-shifted symplectic / Poisson structures** (PTVV shifted cotangent bundles $T^*[k]$ and derived critical loci of directed superpotentials/actions) and identify **exact Lagrangian / coisotropic correspondences** induced by directed arcs, short-return avoidance, and substitution gluing!
+   - Prove exact **operadic substitution laws** on arbitrary heterogeneous substitutions $G[H_1, \dots, H_m]$ for cotangent complexes, virtual dimensions, shifted symplectic forms, BV/Gerstenhaber brackets, and star-product deformation quantization obstructions!
+3. **Derived-Intersection / Shifted-Lagrangian / Deformation-Quantization Formulation of the Weighted All-$q$ CH Score Game:**
+   - Express weighted all-$q$ CH (`v_q(D) <= 1`) and positive-tight rigidity directly in terms of **derived intersection non-emptiness / virtual-class positivity**, **$(-1)$-shifted Lagrangian transversality**, and **Kontsevich/star-product deformation quantization trace bounds**!
+4. **At Least TWO Genuinely New Weighted All-$q$ CH Criteria from Derived Intersections / Shifted Symplectic Geometry / BV-Quantization ($\forall q \ge 2$):**
+   - Prove at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH sufficiency criteria (`v_q(D) <= 1`) arising authentically from derived Koszul / cotangent-complex obstruction bounds, $(-1)$-shifted Lagrangian intersection / Behrend-function inequalities, or star-product / BV-quantization trace bounds — with **exact positive-equality rigidity characterizations**!
+   - Prove **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (comparing cleanly against uniform duals, Pillar 40 classical trace schemes, Pillar 66 classical symplectic/DH bounds, and Pillar 68 $A_\infty$/Koszul bounds, AND separating your two criteria from each other in BOTH directions!).
+5. **Exact Derived-Cotangent & Virtual-Class Blindness + Minimal Recovery Theorems ($\forall q \ge 2$):**
+   - Construct an explicit all-$q$ family of non-isomorphic, non-opposite **strong `QFree(q)` digraphs** sharing identical derived cotangent cohomology dimensions $h^i(\mathbb{L}_D)$, identical virtual dimensions, identical Behrend/Euler virtual invariants, and identical shifted-symplectic deformation complexes while strictly separating $v_q(D^+)$ vs. $v_q(D^-)$, AND prove the exact minimal extra Lagrangian/coisotropic or star-product datum that recovers $v_q(D)$!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg95_directed_derived_alg_geom_shifted_symplectic_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg95.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
