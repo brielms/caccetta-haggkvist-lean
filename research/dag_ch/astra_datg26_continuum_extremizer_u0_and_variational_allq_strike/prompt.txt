@@ -1,0 +1,54 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 26: Direct All-$q$ Continuum Extremizer Attack on the Atomless Binary Maximizer $U_0$, Minimal Twin-Free Factor $U^\#$, & Variational / Ergodic / Structural Closure (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign mathematical discipline, AND executing a **direct, natively all-$q$ ($q \ge 2$) closure strike** on the Caccetta–Häggkvist conjecture via its **continuum digraphon extremizer formulation** proved in DATG Pillar 11 (`V127`)!
+
+**HARD ANTI-ZENO RULE:** Everything MUST be natively **all-$q$ ($q \ge 2$)** and genuinely deep continuum/ergodic/variational DATG. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Exact Starting Point (READ Pillar 11 & Pillar 18 Carefully First!)
+Read these directly in the workspace before proving:
+- **DATG #11** (`research/dag_ch/astra_datg11_directed_flag_algebras_limits_and_digraphons_allq/report.md`, `Thms 3–15`):
+  - Exact 5-way equivalence: `LiteralAllQCH q` $\iff$ $\alpha_q := \sup_{W \in \mathcal{Q}_q} \delta(W) = 1/q$, where $\mathcal{Q}_q$ is the class of $q$-free measurable kernels $W : [0,1]^2 \to [0,1]$ (i.e., $\int W(x_1,x_2)\cdots W(x_k,x_1)\,dx_1\cdots dx_k = 0$ for $1 \le k \le q$) and $\delta(W) = \operatorname{ess\,inf}_x \int W(x,y)\,dy$.
+  - Cut-distance compactification $\overline{\mathcal{Q}_q} = \mathcal{R}_q$ + degree-preserving phase-circle binary lift.
+  - **Existence of an Irreducible Binary Maximizer $U_0$ (`Thms 5–6`):** There exists an irreducible $\{0,1\}$-valued out-regular maximizer $U_0 \in \mathcal{Q}_q$ achieving $\delta(U_0) = \alpha_q$, with **atomless row and column profile laws** (if $\alpha_q > 1/q$, NO positive-measure twin classes can exist!), a **minimal twin-free quotient factor $U^\#$**, and **exact Euler–Lagrange variational equations**!
+  - Already closed in Pillar 11: quasinilpotent/Volterra kernels, ALL **compact Abelian Haar convolution kernels** ($\delta(W) \le m\{f>0\} \le 1/q$), and **conditionally-PSD symmetric-gap kernels** ($\langle h, (J - W - W^\top)h \rangle \ge 0 \implies \delta(W) \le 1/q$).
+- **DATG #8** (`research/dag_ch/astra_datg8_directed_zeta_functions_and_dynamical_entropy_allq/report.md`, `Thm 11`): Exact equivalence of weighted all-$q$ CH to free-input channel-entropy gap $\ge \log q$.
+- **DATG #14** (`research/dag_ch/astra_datg14_graph_cstar_algebras_kms_and_free_prob_allq/report.md`, `Thms 8–9, 12–13`): Cyclic-projection ($h > q/2$) & representative-block weighted all-$q$ CH, sharp Fuglede–Kadison & linear-extension short-word bounds.
+- **DATG #15** (`research/dag_ch/astra_datg15_operads_substitution_and_grand_synthesis_allq/report.md`): `QFree(q)` operad $\mathcal{O}_q$, simultaneous prime/irregular/open-antichain reduction, bilateral Doeblin floor, One Protected Maximum Conjecture.
+- **DATG #18** (`research/dag_ch/astra_datg18_directed_expanders_spectral_gap_and_mixing_cutoff_allq/report.md`, `Thm 7.2`): Universal Expansion Equivalence (ANY positive conductance/spectral-gap/mixing threshold $\iff$ full weighted all-$q$ CH!).
+
+## Core Research Agenda for Pillar 26 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Deep Variational, Measure-Theoretic, & Structural Anatomy of $U_0$ and $U^\#$ (Assuming $\alpha_q > 1/q$):**
+   - Push Pillar 11's Euler–Lagrange / variational optimality conditions on a hypothetical supercritical binary maximizer $U_0$ ($\delta(U_0) = \alpha_q > 1/q$) to their absolute sharpest consequences!
+   - Determine what $U_0$-optimality forces on:
+     - **Support Saturation & $q$-Return Saturation:** Must almost every non-edge $(x,y)$ with $U_0(x,y) = 0$ be blocked by a positive-measure family of return paths of length $\le q-1$ from $y$ to $x$? Make the exact **continuum $q$-saturation / blocking-measure theorem** airtight (for $U_0$ and $U^\#$, carefully handling null sets)!
+     - **Dual Measure, Bilateral Balance, & In-Degree Law:** What does Pillar 11's variational optimality + Pillar 15's bilateral Doeblin floor force on the dual equilibrium probability measure $\nu$, the in-degree distribution $d^-(y) = \int U_0(x,y)\,dx$, and the **strictly irregular / non-constant in-degree** vs. **doubly-regular** dichotomy?
+     - **No Finite-Rank / No Non-Trivial Quotient Factors / Operadic Primality:** Prove exact **continuum primality (no nontrivial measurable modular / substitution decomposition!)** of $U^\#$ when $\alpha_q > 1/q$, and prove exact **continuum twin-free metric/Hausdorff/entropy properties** of the profile map $x \mapsto (O(x), I(x)) \in L^1([0,1])^2$!
+
+2. **Ergodic, Compact-Group, & Kronecker-Factor Structural Closures of Continuum All-$q$ CH ($\delta(W) \le 1/q$):**
+   - Pillar 11 closed compact Abelian Haar convolutions. Push this dramatically further across **sovereign ergodic & harmonic-analytic classes** of $q$-free digraphons $W \in \mathcal{Q}_q$ for ALL $q \ge 2$:
+     - **Non-Abelian Compact Lie / Finite-Approximable Group Convolutions** (e.g., central/conjugacy-invariant or general left/right-invariant kernels on compact groups $G$: prove exact all-$q$ CH via Haar measure + Kemperman/Hamidoune-type or Peter–Weyl/intertwiner transport — compare directly with Pillar 2's positive-intertwiner theorem!).
+     - **Measure-Preserving / Ergodic Quotient & Kronecker-Factor Dichotomy:** What if $W \in \mathcal{Q}_q$ admits a **nontrivial compact-group / cyclic / Kronecker factor** (equivalently, a nontrivial measurable eigenfunction or finite-order periodic factor of $W$)? Combine Pillar 14's cyclic-projection theorem ($h > q/2$) with continuum quotienting to close wide classes of periodic/Kronecker-factored digraphons, and determine whether a hypothetical supercritical $U_0$ MUST be **weakly mixing** (or what exact point spectrum on the circle $|\lambda| = \alpha_q$ it can have)!
+     - **Geometric / Low-Complexity / Order-Theoretic Digraphons:** Prove $\delta(W) \le 1/q$ (for ALL $q \ge 2$) for rich geometric & structured continuum classes — e.g., **monotone / totally-positive / circular-interval / locally-ordered / bounded-VC-dimension or finite-chromatic-interval** $q$-free digraphons — WITH exact characterization of extremizers (such as the circle shift $1_{\{y-x \in (0, 1/q)\}}$ and Cantor/fractal shifts $I(qd+1,d)^{\circ\infty}$)!
+
+3. **Continuum Channel-Entropy, Continuum `PB(k)`, & Variational Obstruction Characterization:**
+   - Lift Pillar 8's exact $\log q$ channel-entropy equivalence and Pillar 15's movable-diagonal / **One Protected Maximum** principle directly to the continuum operator $U_0$ on $L^2([0,1])$!
+   - Derive the **exact continuum variational inequality** equivalent to $\alpha_q = 1/q$ in terms of the **continuum $k$-step reachability kernels** $R_k(x) = \mathrm{supp}(U_0^k(x,\cdot))$ ($1 \le k \le q-1$), the **continuum cut-norm / Grothendieck spectral decomposition**, and **continuum entropy**.
+   - **Brutally Honest Obstruction Analysis:** Identify the **exact structural barrier** that separates the closed classes (Abelian/compact-group, conditionally-PSD, cyclic/Kronecker-factored, monotone/geometric) from an arbitrary atomless, prime, twin-free, weakly-mixing supercritical $U_0$, and certify with exact finite-model / exact-rational calculations (e.g., on finite blowup/fractal/iterated-substitution approximations and exact variational test families) that every lemma, separation, and tightness bound is 100% airtight!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg26_continuum_extremizer_u0_and_variational_allq_strike/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg26.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (testing all finite-model analogues, discrete approximations of continuum variational identities, Kronecker/group/monotone/fractal families, exact blowup/quotient inequalities, and sharpness witnesses — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg26_continuum_extremizer_u0_and_variational_allq_strike/verify_astra_datg26.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).

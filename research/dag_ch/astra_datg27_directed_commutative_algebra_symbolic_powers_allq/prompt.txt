@@ -1,0 +1,51 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 27: Directed Commutative Algebra — Walk/Neighborhood Monomial Ideals, Symbolic Powers, Waldschmidt Constants, Alexander Duality, & Castelnuovo–Mumford Regularity of `QFree(q)` (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every definition, theorem, structural decomposition, rigidity theorem, and obstruction MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #3** (`research/dag_ch/astra_datg3_marked_cokernels_quiver_rep_allq/report.md`): Noncommutative quiver path algebras, Golod–Shafarevich, exterior-algebra packing.
+- **DATG #5** (`research/dag_ch/astra_datg5_dowker_nerve_equivariant_topology_allq/report.md`): Circular-nerve weighted CH, Dowker nerves $D^\pm$, directed flag complex $\mathrm{dFl}(D)$, 1-Leray & Meshulam bounds.
+- **DATG #16** (`research/dag_ch/astra_datg16_directed_persistent_homology_bifiltrations_allq/report.md`): All-field barcodes of $I(qd+1,d)$, simultaneous rectangle-splitting Dowker substitution.
+- **DATG #19** (`research/dag_ch/astra_datg19_polyhedral_tropical_ehrhart_lorentzian_allq/report.md`): Blocking/packing polyhedra $P, Q, Y$, idealness vs. nonideal clutter (`[q]` minimal minor), Postnikov mixed volumes.
+
+## Core Research Agenda for Pillar 27 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Canonical Commutative-Algebraic Ideals of a `QFree(q)` Digraph in $S = \mathbb{k}[x_1,\dots,x_n]$:**
+   - Every digraph $D \in \mathrm{QFree}(q)$ gives rise to canonical squarefree monomial ideals (and binomial/toric ideals!):
+     - The **open out-neighborhood clutter ideal** $I_{\mathrm{out}}(D) = \langle \prod_{j \in O(i)} x_j : i \in V \rangle$ and **closed out-neighborhood ideal** $I_{\mathrm{cl}}(D) = \langle x_i \prod_{j \in O(i)} x_j : i \in V \rangle$ (whose **Alexander duals** $I^\vee$ are the cover ideals of open/closed neighborhoods, linking directly to $\tau(A), \tau^*(A), \tau(H), \tau^*(H)$ in Pillar 19!);
+     - The **directed $k$-path ideal** $I_{\mathrm{path}}^{(k)}(D) = \langle x_{v_0} x_{v_1} \cdots x_{v_k} : v_0 \to \dots \to v_k \text{ directed path} \rangle$ ($1 \le k \le q$);
+     - The **Stanley–Reisner ideal of the Dowker nerve** $I_{D^-_1(D)}$ and **directed flag independence ideal**;
+     - The **binomial score-lattice / toric ideal** $I_{\mathrm{tor}}(M)$ of the marked matrix $M = I + qA$!
+   - Compute **exact minimal free resolutions, graded Betti numbers $\beta_{i,j}$, projective dimension $\operatorname{pdim}$, Castelnuovo–Mumford regularity $\operatorname{reg}$, Krull dimension, depth, Cohen–Macaulay / sequentially Cohen–Macaulay / componentwise-linear properties, and Hilbert series** on $I(qd+1,d)$ and lex substitutions $B[H_1,\dots,H_m]$ for ALL $q \ge 2, d \ge 1$!
+
+2. **Symbolic Powers, Waldschmidt Constants $\widehat{\alpha}(I)$, & Exact Equivalence to Fractional Transversals / Weighted All-$q$ CH:**
+   - **THIS IS A CROWN-JEWEL BRIDGE!** Recall the **Waldschmidt constant** of a squarefree monomial ideal $I$:
+     $$\widehat{\alpha}(I) = \lim_{m \to \infty} \frac{\alpha(I^{(m)})}{m} = \inf_{m \ge 1} \frac{\alpha(I^{(m)})}{m},$$
+     where $I^{(m)} = \bigcap_{\mathfrak{p} \in \operatorname{Min}(I)} \mathfrak{p}^m$ is the $m$-th symbolic power and $\alpha(J)$ is the minimum generator degree!
+   - By Bocci–Cooper–Guardo–Harbourne–Janssen–Nagel–Seceleanu–Van Tuyl–Vu, for a squarefree cover/clutter ideal $J = I^\vee$, $\widehat{\alpha}(J)$ equals the **exact fractional transversal / fractional packing number**!
+   - Lift this to the **weighted / diagonal-marked symbolic power** $J_q^{(m)}$ corresponding to the marked score operator $M = I + qA$ (where the diagonal vertex $x_i$ carries multiplicity $1$ and each out-neighbor $x_j$ carries multiplicity $q$ — i.e., **weighted symbolic powers** $\mathfrak{q}_i^{[m]} = \langle x_i^a \prod_{j\in O(i)} x_j^{b_j} : a + q\sum b_j \ge m \rangle$ or monomial ideals with weighted degree)!
+   - Prove the **Exact Symbolic-Power / Waldschmidt Reformulation of Weighted All-$q$ CH**: characterize $v_q(D) \le 1$ (and exact equality / rigidity at $I(qd+1,d)$!) in terms of the **weighted Waldschmidt constant**, **Chudnovsky/Bocci–Harbourne containment** $I^{(rm)} \subseteq I^m$, **resurgence** $\rho(I)$, and **idealness / Packing Property / Max-Flow Min-Cut (MFMC)** of $I_{\mathrm{out}}(D)$ and $I_{\mathrm{cl}}(D)$!
+   - Establish **genuinely new commutative-algebraic all-$q$ weighted CH theorems**: e.g., when $I_{\mathrm{out}}(D)^\vee$ or $I_{\mathrm{cl}}(D)^\vee$ satisfies **symbolic-ordinary equality $I^{(m)} = I^m$ (MFMC)**, **linear quotients / vertex-decomposability / shellability / Cohen–Macaulayness**, **bounded Castelnuovo–Mumford regularity $\operatorname{reg}(S/I)$**, or **exact $v$-number / resurgence bounds** — strictly going beyond Pillar 19's simple $\tau^*(A) \ge q+1$ and comparing carefully with Pillar 19's odd-cycle/chord separation!
+
+3. **Operadic Substitution in Commutative Algebra & Algebraic Blindness / Separation:**
+   - Prove **exact lex-substitution formulas** for the graded Betti numbers / Hilbert series / regularity / Waldschmidt constants of $I_{\mathrm{out}}(B[H_i])$, $I_{\mathrm{cl}}(B[H_i])$, and $I_{\mathrm{path}}^{(k)}(B[H_i])$.
+   - Construct sharp **commutative-algebraic blindness & separation pairs** on strong `QFree(q)` digraphs ($\forall q \ge 2$): e.g., pairs with identical Hilbert series or identical $\operatorname{reg}/\operatorname{pdim}$ of $I_{\mathrm{cl}}$ yet strictly different $v_q$, AND pairs separating $I_{\mathrm{out}}$ vs. $I_{\mathrm{cl}}$ vs. $I_{\mathrm{path}}^{(k)}$!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg27_directed_commutative_algebra_symbolic_powers_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg27.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (computing exact Taylor/minimal-resolution Betti tables over $\mathbb{F}_p/\mathbb{Q}$, exact Hilbert series, exact symbolic-power minimum degrees $\alpha(I^{(m)})$, exact Waldschmidt constants & resurgences, exact substitutions, and all sharpness/blindness pairs — NO float-only proofs, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg27_directed_commutative_algebra_symbolic_powers_allq/verify_astra_datg27.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
