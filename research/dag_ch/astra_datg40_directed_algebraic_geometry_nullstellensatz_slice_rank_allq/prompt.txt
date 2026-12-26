@@ -1,0 +1,48 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 40: Directed Algebraic Geometry & The Polynomial Method — `QFree(q)` Cycle-Vanishing Varieties, Directed Alon–Tarsi / Combinatorial Nullstellensatz, & Exact Hilbert/Gröbner Obstructions (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every variety, Gröbner basis, polynomial-method theorem, Alon–Tarsi / Nullstellensatz bound, and obstruction MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #3** (`research/dag_ch/astra_datg3_smith_exterior_quivers_allq/report.md`): Smith normal form exponential cokernel of $I + qA$, exterior rigidity $C_{qd+1}^{1..d}$, quiver $HH^1$.
+- **DATG #19** (`research/dag_ch/astra_datg19_directed_polytopes_tropical_and_lorentzian_allq/report.md`): Score polytopes, unimodular distance polytropes, simultaneous signed complementary-minor obstruction (`Thm 16`).
+- **DATG #27** (`research/dag_ch/astra_datg27_directed_commutative_algebra_symbolic_powers_allq/report.md`): Squarefree blowup Waldschmidt $\widehat{\alpha}(L) = q / v_q(D)$, degree-2 symbolic Rees weighted CH, persistence-interval multigraded Betti substitution.
+
+## Core Research Agenda for Pillar 40 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **The `QFree(q)` Configuration Variety $\mathcal{V}_q(n)$ & Exact Algebraic/Geometric Invariants ($\forall q \ge 2$):**
+   - Consider the affine algebraic variety $\mathcal{V}_q(n) \subset \mathbb{C}^{n(n-1)}$ (or over $\mathbb{F}_p$, $\mathbb{R}$, $\mathbb{Q}$) of $n \times n$ matrices $X$ with zero diagonal satisfying the **cycle-vanishing equations** $\operatorname{tr}(X^k) = 0$ (or entrywise / monomial $q$-freeness $X_{i_0 i_1} \cdots X_{i_{k-1} i_0} = 0$ for $2 \le k \le q$, with or without $X_{ij}^2 = X_{ij}$!):
+     - Compute the **exact irreducible components, Krull dimension, degree, and tangent space / Zariski smoothness** of the **monomial $q$-free variety** $\mathcal{M}_q(n) = \{X \in \mathbb{C}^{n(n-1)} : X_{i_0 i_1}\cdots X_{i_{k-1} i_0} = 0\ \forall 2 \le k \le q\}$ (whose irreducible components correspond to arc-maximal `QFree(q)` digraphs!) vs. the **trace-nilpotent variety** $\mathcal{T}_q(n) = \{\operatorname{tr}(X^k) = 0 : 1 \le k \le q\}$!
+     - Compare the **top dimension** $\dim \mathcal{M}_q(n)$ (the directed Turán number $\operatorname{ex}(n; \{\vec{C}_2,\dots,\vec{C}_q\})$ vs. regular tight intervals $I(qd+1,d)$!) and determine the **exact local Zariski tangent cone** at $I(qd+1,d)$ and $C_{q+1}[T_d]$!
+     - Study the **determinantal hypersurface** $\det(I + qX) = 1$ (remember on binary `QFree(q)` graphs $\det(I + qA) \equiv 1 \pmod{q^{q+1}}$!): classify the exact polynomial ideal relations between $\det(I + zX)$ and the cycle-vanishing ideal $J_q(n)$!
+
+2. **Directed Combinatorial Nullstellensatz, Alon–Tarsi Polynomials, & Non-Vanishing Weighted All-$q$ CH Criteria ($\forall q \ge 2$):**
+   - For a finite `QFree(q)` digraph $D$, associate the **directed graph / Alon–Tarsi polynomial** $P_D(x) = \prod_{u \to v} (x_u - x_v)$ and the **weighted score polynomial** $Q_{D,q}(x) = \prod_{u \in V} (x_u + q \sum_{v \in O(u)} x_v)$ (and its Eulerian / permanent / determinant specializations!):
+     - Compute the **exact Alon–Tarsi number $\mathrm{AT}(D)$, leading coefficients, & Eulerian orientation parity** (difference of even vs. odd Eulerian subgraphs!) of $I(qd+1,d)$ and of lexicographic substitutions $B[H_1,\dots,H_m]$!
+     - **Polynomial-Method Weighted All-$q$ CH Theorems:** Derive genuinely new **all-$q$ weighted CH sufficient conditions** from the Combinatorial Nullstellensatz, Chevalley–Warning / Ax–Katz $p$-divisibility on `QFree(q)` subgraphs, or **Alon–Tarsi / Permanental / Schauz polynomial non-vanishing** (e.g., characterizing when a polynomial certificate over $\mathbb{F}_p$ or $\mathbb{Q}$ certifies $v_q(D) \le 1$ or forces a directed cycle of length $\le q$, and cleanly comparing against Pillar 19's Lorentzian / rooted-forest CH and Pillar 27's symbolic-Rees CH!).
+
+3. **Directed Chromatic / Cycle-Free Schemes, Gröbner Bases, & Hilbert Nullstellensatz Degree Bounds ($\forall q \ge 2$):**
+   - Consider the polynomial system encoding a **strict finite counterexample** to `LiteralAllQCH q` (or to a fixed-graph dual certificate $M^\top p \le \mathbf{1}$):
+     - Prove **exact Gröbner basis / Hilbert Nullstellensatz degree lower and upper bounds** for the ideal $I_{\mathrm{free}}(D)$ of `QFree(q)` homomorphisms / colorings / linear score inequalities on $I(qd+1,d)$ and on prime `QFree(q)` digraphs!
+     - Analyze **real algebraic geometry / Schmüdgen–Putinar Positivstellensatz** representations of $1 - v_q(D) \ge 0$ as a polynomial inequality on the simplex $\Delta_V$ (computing exact minimal SOS degrees on $I(qd+1,d)$ and prime irregular `QFree(q)` families!).
+
+4. **Chevalley–Warning / Slice-Rank / Croot–Lev–Pach Polynomial Method Obstructions & Exact Algebraic Blindness ($\forall q \ge 2$):**
+   - Test whether **slice rank / analytic rank / partition rank** of the $k$-cycle tensor $C_k(x_1,\dots,x_k) = A_{x_1 x_2}\cdots A_{x_k x_1}$ (or the short-path tensor of Pillar 25!) yields an all-$q$ density upper bound on `QFree(q)` — computing the **exact slice rank** of $A$ and of short-path tensors on $I(qd+1,d)$ vs. $C_{q+1}[E_m]$, AND proving exact **algebraic/Alon–Tarsi blindness** (strong `QFree(q)` pairs sharing identical Alon–Tarsi number, identical Eulerian-subgraph parity polynomial, and identical slice-rank profile yet strictly differing in $v_q(D)$)!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg40_directed_algebraic_geometry_nullstellensatz_slice_rank_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg40.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (computing exact Alon–Tarsi coefficients & Eulerian orientation parities, exact Gröbner/Nullstellensatz normal forms over $\mathbb{Q}$ and $\mathbb{F}_p$, exact Chevalley–Warning / Ax–Katz residue checks, exact slice-rank / matrix-rank bounds on $I(qd+1,d)$ and substitutions, exact rational minimax $v_q(D)$ certificates, and all CH / separation / blindness witnesses — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg40_directed_algebraic_geometry_nullstellensatz_slice_rank_allq/verify_astra_datg40.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
