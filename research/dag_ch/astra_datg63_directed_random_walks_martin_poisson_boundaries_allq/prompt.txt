@@ -1,0 +1,38 @@
+You are Astra 6.3 Ultra acting as an independent principal mathematician founding **Pillar 63** of **Directed Algebraic & Topological Graph Theory (DATG)** for **all integers `q >= 2`**.
+
+### Mandate & Strict Scope
+- **100% Pure, Sovereign DATG + Natively All-`q` (`q >= 2`) Caccetta–Häggkvist (`QFree(q)`):**
+  - Every finite `D = (V, E)` is nonempty, simple, and `QFree(q)` (no closed directed walk of length `1..q`). Infinite covers / Cayley / Schreier graphs `tilde{D}` are locally finite and `QFree(q)`.
+  - Core weighted minimax game on finite `D`: `M = I + q A`, `v_q(D) = max_{w in Delta_V} min_x (M w)_x = min_{p in Delta_V} max_y (M^T p)_y`. Weighted all-`q` CH is `v_q(D) <= 1`; literal all-`q` CH (`LiteralAllQCH q`) is `|V| >= q * delta^+(D) + 1`.
+  - **Strictly banned:** `q = 3, 4` non-Eulerian micro-casework, tournament constant-chiseling, floating-point heuristics, or incremental rung-climbing. Every theorem must be **natively all-`q` (`q >= 2`)**.
+- **Reference context in this workspace** (inspect selectively as needed; do NOT duplicate existing theorems — build genuinely NEW mathematics beyond them):
+  - `research/dag_ch/astra_datg39_directed_nonabelian_harmonic_analysis_uncertainty_allq/report.md` (Pillar 39: finite & compact non-Abelian harmonic analysis, two-orbit CH, uncertainty).
+  - `research/dag_ch/astra_datg41_directed_potential_theory_kemeny_capacity_modulus_allq/report.md` (Pillar 41: finite Kemeny constant, non-reversible harmonic capacity, `p`-modulus).
+  - `research/dag_ch/astra_datg8_directed_zeta_functions_and_dynamical_entropy_allq/report.md` (Pillar 8: directed zeta functions, Artin `L`-functions, `log q` channel entropy).
+
+### Core Research Program — Pillar 63: Directed Random Walks on Hyperbolic, Amenable & Nilpotent Covers, Martin Boundaries & Poisson–Furstenberg Entropy for `QFree(q)` (`All q >= 2`)
+
+Develop a self-contained, publishable, theorem-driven monograph founding the **infinite-cover random-walk, Martin-boundary, and Poisson–Furstenberg boundary theory** of `QFree(q)` digraphs, going **far beyond** finite/compact harmonic analysis (Pillar 39) and finite potential theory (Pillar 41):
+
+1. **Infinite `QFree(q)` Universal / Abelian / Nilpotent / Hyperbolic Covers & Directed Green Functions:**
+   - Study infinite covering graphs `tilde{D} -> D` (universal `q`-short-loop-free cover, maximal Abelian `Z^b`-cover, Heisenberg / nilpotent covers, Gromov-hyperbolic / free-group `F_r` covers) equipped with lifted directed Markov kernels `tilde{P}` from a finite `QFree(q)` base `D`.
+   - Establish exact spectral-radius (`rho(tilde{P})`), directed Green-function `G_tilde{P}(x, y | z)`, and Kesten-amenability / Følner-profile laws for `QFree(q)` covers, including exact formulas on lifts of tight intervals `I(qd+1, d)` and exact operadic substitution (`B[H_1, ..., H_m]`) laws for cover Green kernels and Martin kernels!
+2. **Directed Martin Compactification, Minimal Harmonic Functions & Busemann Cocycle Geometry:**
+   - Compute the exact directed Martin kernel `K(x, y | z) = G(x, y | z) / G(o, y | z)`, the minimal Martin boundary `partial_M^{min}(tilde{D}, tilde{P}; z)` (for `z = 1` and critical `z = 1/rho`), and the cone of positive `tilde{P}`-harmonic functions on Abelian `Z^b` covers (Choquet–Deny / exponential harmonic functions `e^{<theta, n>}`), nilpotent covers, and hyperbolic / free-product covers of `QFree(q)` digraphs!
+   - Characterize the exact geometry of the Legendre/convexity domain of positive `z`-harmonic exponentials `Lambda_D(z)` on the maximal Abelian cover of `I(qd+1, d)` and `B[H_i]`!
+3. **Kaimanovich–Vershik / Avez Asymptotic Entropy `h(tilde{P})`, Linear Drift `ell(tilde{P})`, & Liouville vs. Non-Liouville Dichotomy:**
+   - Analyze asymptotic Avez entropy `h(tilde{P}) = lim (1/n) H(tilde{P}^n(o, .))`, directed linear drift `ell(tilde{P})`, fundamental inequality `h <= v * ell`, and the exact Liouville (`h = 0`, trivial Poisson–Furstenberg boundary) vs. non-Liouville (`h > 0`) dichotomy for lifts of `QFree(q)` bases!
+   - Establish exact quantitative connections between cover asymptotic entropy / harmonic-measure hitting distributions and Pillar 8's `log q` channel-entropy equivalence for weighted all-`q` CH!
+4. **At Least TWO Genuinely New Weighted All-`q` CH (`v_q(D) <= 1`) Certificates & Strict Prime Separations:**
+   - Derive **at least two genuinely new, natively all-`q` (`q >= 2`) weighted CH certificates** arising natively from **infinite-cover Martin-boundary / positive-harmonic-cocycle / Busemann-drift / Poisson–Furstenberg harmonic-measure / Abelian-cover exponential-harmonic-cone** theory — strictly transcending Pillar 8 (noncyclic finite voltage covers / short alternatives), Pillar 39 (two-orbit finite/compact actions), Pillar 41 (finite Kemeny/capacity/`p`-modulus), and Pillar 20 (1-categorical positive functors)!
+   - Prove exact **equality rigidity** for each certificate AND construct explicit **strong, prime, nonnormal, irregular all-`q` separation families** certified by your new criteria while explicitly failing the named earlier criteria!
+5. **Sharp Boundary / Infinite-Cover Blindness & Recovery Theorem:**
+   - Construct an explicit all-`q` family of non-isomorphic (and non-opposite) strong `QFree(q)` digraphs demonstrating exact **blindness** of natural infinite-cover / Martin / Poisson–Furstenberg invariants (e.g. identical cover spectral radii, identical Avez entropy & linear drift, isomorphic minimal Martin boundaries & exponential harmonic cones on canonical covers while strictly separating `v_q = 1` vs. `v_q < 1`), AND identify the minimal cocycle / hitting-measure datum restoring exact `v_q(D)`.
+
+### Deliverables & Strict Verification Discipline
+Write ALL files under `research/dag_ch/astra_datg63_directed_random_walks_martin_poisson_boundaries_allq/`:
+1. `report.md` — Publication-grade research monograph (clean prose, zero internal chat jargon, full rigorous proofs of EVERY theorem, exact numbered equations, clear distinction between universal proofs and finite arithmetic checks, and an explicit honest note at the end if unrestricted all-`q` CH remains open).
+2. `verify_astra_datg63.py` — Standalone **100% pure Python stdlib exact-arithmetic verifier** (`fractions.Fraction`, exact `int` — **ZERO** `float` assertions, **ZERO** third-party packages like numpy/scipy/sympy). Must run cleanly under:
+   `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg63_directed_random_walks_martin_poisson_boundaries_allq/verify_astra_datg63.py`
+   with exit code `0`, `0` warnings, `< 600 MB` RSS, `< 60 s` runtime, and `0` `__pycache__` artifacts.
+3. Run the verifier yourself before concluding, fix any discrepancy, verify `0` `__pycache__`, and write a concise final summary (which will be saved to `final_msg.md`).
