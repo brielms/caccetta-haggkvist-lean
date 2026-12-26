@@ -1,0 +1,35 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# PURE DATG PILLAR 92 — DIRECTED STOCHASTIC THERMODYNAMICS, LARGE DEVIATIONS, THERMODYNAMIC UNCERTAINTY RELATIONS & CYCLE AFFINITIES ON `QFree(q)` ($\forall q \ge 2$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Every theorem, identity, separation, and blindness result must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, parametric check, separation family, and blindness pair MUST be verified by a standalone pure-exact Python script `verify_astra_datg92.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg92_directed_stochastic_thermodynamics_ldp_tur_allq/verify_astra_datg92.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Scope & Core Research Program (Build a Complete, Self-Contained Sovereign Pillar!)
+
+Develop the **Directed Stochastic Thermodynamics, Level-2.5 Large Deviations, Schnakenberg Cycle Affinities, Thermodynamic Uncertainty Relations (TUR) & Kinetic/Martingale Entropy Production** of `QFree(q)` ($q \ge 2$) digraphs (interfacing cleanly with Pillars 8, 28, 29, 41, 63, and 82 without duplicating them):
+
+1. **Irreversible Directed Level-2.5 Large Deviations & Schnakenberg Cycle-Flux Decomposition on `QFree(q)`:**
+   - Because `QFree(q)` ($q \ge 2$) has **zero reciprocal arc pairs** ($A \circ A^\top = 0$), standard micro-reversible Gallavotti–Cohen entropy production diverges! Develop the genuine **irreversible / regularized directed stochastic thermodynamics** on `QFree(q)`: exact **Level-2.5 joint density-and-current large deviation rate functional $I_{2.5}(\mu, J)$**, **Schnakenberg fundamental-cycle current decomposition** on the oriented cycle space $Z_1(D)$ (where EVERY cycle has length $\ge q+1$!), and **$\varepsilon$-regularized / one-way dynamical activity & Martingale/Hatano–Sasa housekeeping entropy production**!
+   - Compute exact **tilted generator cumulant-generating functions $\Lambda(\lambda)$**, **dynamical-activity phase transitions**, and **exact cycle-affinity spectra** on tight intervals $I(qd+1, d)$ and cyclic towers $C_g^{\circ m}$!
+2. **Discrete Irreversible Thermodynamic Uncertainty Relations (TUR), Kinetic Uncertainty Relations (KUR) & Operadic Substitution:**
+   - Prove sharp **one-way / irreversible TUR & KUR bounds** for arbitrary antisymmetric/directed current functionals $J_c$ on `QFree(q)` (comparing dynamical activity $\mathcal{A}(D)$, first-passage-time variance $\operatorname{Var}(T)/\mathbb{E}[T]^2$, and cycle-length-weighted current fluctuations — proving the exact $q$-freeness variance floor $\ge 1/g$ or tighter!).
+   - Prove exact **operadic substitution laws** on arbitrary heterogeneous substitutions $G[H_1, \dots, H_m]$ for Level-2.5 rate functionals, Schnakenberg cycle-current decompositions, dynamical activity, and martingale first-passage-time cumulants!
+3. **Large-Deviation / Current-Fluctuation / Dynamical-Activity Formulation of the Weighted All-$q$ CH Score Game:**
+   - Express weighted all-$q$ CH (`v_q(D) <= 1`) and positive-tight rigidity directly in terms of **Level-2.5 flow-density rate barriers**, **cycle-current / dynamical-activity variational duality**, and **first-passage-time / martingale stopping bounds**!
+4. **At Least TWO Genuinely New Weighted All-$q$ CH Criteria from Stochastic Thermodynamics / LDP / KUR ($\forall q \ge 2$):**
+   - Prove at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH sufficiency criteria (`v_q(D) <= 1`) arising authentically from Level-2.5 large-deviation rate inequalities, irreversible KUR / dynamical-activity-variance bounds, or Schnakenberg cycle-current / housekeeping-dissipation inequalities — with **exact positive-equality rigidity characterizations**!
+   - Prove **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (comparing cleanly against uniform duals, Pillar 28 Schrödinger-bridge scaling, Pillar 41 Kemeny/capacity/modulus, Pillar 63 Martin/harmonic bounds, and Pillar 82 HJB/stopping criteria, AND separating your two criteria from each other in BOTH directions!).
+5. **Exact Large-Deviation / Activity-Spectrum Blindness + Minimal Recovery Theorems ($\forall q \ge 2$):**
+   - Construct an explicit all-$q$ family of non-isomorphic, non-opposite **strong `QFree(q)` digraphs** sharing identical stationary dynamical activity, identical total-current / cycle-length cumulant generating functions $\Lambda(\lambda)$, and identical global KUR/TUR envelopes while strictly separating $v_q(D^+)$ vs. $v_q(D^-)$, AND prove the exact minimal extra local current/affinity datum that recovers $v_q(D)$!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg92_directed_stochastic_thermodynamics_ldp_tur_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg92.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
