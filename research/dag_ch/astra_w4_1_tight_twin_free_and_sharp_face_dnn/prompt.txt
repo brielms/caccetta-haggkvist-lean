@@ -1,0 +1,39 @@
+You are Astra 6.3 Ultra (Wave 4, Strike 1) operating autonomously inside the Caccetta-Haggkvist / DATG repository.
+
+ENVIRONMENT & VERIFICATION RULES (MANDATORY):
+- Use ONLY the native Linux venv Python: `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` (has numpy, scipy, sympy; NEVER use Windows .exe or bare /usr/bin/python3).
+- Keep Python peak memory usage under 800 MB (`OMP_NUM_THREADS=1`).
+- Do NOT run Lean, Lake, Git, or Colab commands.
+- Do NOT touch LeanCH/ or paper/datg/.
+- Write ONLY TWO deliverables inside `research/dag_ch/astra_w4_1_tight_twin_free_and_sharp_face_dnn/`:
+  1. `report.md` — rigorous, self-contained mathematical proofs and/or exact rational counterexamples, zero hype, honest scope.
+  2. `verify_astra_w4_1.py` — standalone deterministic exact-arithmetic (int / Fraction / SymPy, zero floats for certificates) verifier passing under `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` with exit code 0, 0 warnings, and zero `__pycache__`.
+
+CONTEXT (READ THIS FRESH GRAND-STRATEGY REPORT FIRST):
+- `research/dag_ch/astra_w2_5_grand_strategy_synthesis_and_datg_monograph_roadmap/report.md` (ESPECIALLY §§1, 3.4, & §4 Experiments 1 & 2 — LANDMARK NEW REDUCTIONS JUST PROVED:
+  - **Corollary A' (`TightTwinFree q <-> LiteralAllQCH q`, ZERO MATRICES!):** For every fixed `q >= 3`, FULL LITERAL `CH(q)` is 100% EQUIVALENT to forbidding two distinct vertices with identical open in-neighborhoods `I(x) = I(y)` (or both `I(x)=I(y)` AND `O(x)=O(y)`) on every strongly connected `q`-free `D`-out-regular digraph of exact order `n = qD + 1`! Even better: equivalent to forbidding twin classes of size `b >= eta n` along sequences with **LINEAR strong vertex connectivity `kappa >= gamma n`**!
+  - **Theorem A (Invisible-Rectangle Equivalence):** At exact order `n = qD+1`, `(MASTER-DNN)` at `c=1` collapses (`Lemma 2`: `Omega_p = J` and `pi = (M^T)^{-1} 1 >= 0`), AND full literal `CH(q)` is equivalent to forbidding two disjoint sets `X, Y` of size `>= eta n` with NO path of length `<= p(n)` (`2q-3 <= p(n) = o(n)`) between them on tight `n = qD+1` graphs (`kappa >= gamma n` for constant `p`, `kappa = Theta(n / p(n)) -> infinity` for growing `p(n)`, e.g. `p(n) = floor(sqrt(n))`)!
+  - **Lemma 1 (Sharp-Face Common Row Law for `(MASTER-DNN)`):** For ANY `(MASTER-DNN)` level-1 certificate `Q, P` and ANY sharp probability vector `w in Delta` with `M w >= 1`, `u = Q^T w` MUST satisfy `M^T u <= 2 Omega_q w - 1`, full visibility on `supp(w)^2`, and `P w = 0` — SIMULTANEOUSLY for ONE fixed stochastic `Q` across ALL extreme sharp laws `w`!
+  - **Theorem C:** Any literal CH(3) or CH(4) failure produces linearly connected tight `n=qd+1` sequences with `>= gamma n` roots having `B_x <= -gamma n^2`, each with `>= gamma n` heads having `delta^+(O(x) cap O(w)) >= gamma n`!)
+- `research/dag_ch/astra_w2_2_even_return_stationary_allq_ch/report.md` (§5.2: kappa = D on tight n=qD+1 forces C_{qD+1}^{1..D}!)
+
+MISSION — EXECUTE `W2 #5 §4` EXPERIMENTS 1 & 2 (THE #1 AND #2 RANKED ROUTES FOR UNRESTRICTED ALL-`q` `CH(q)`!)
+
+1. **TARGET A — ATTACK `Corollary A'` (`TightTwinFree q`) & `Theorem A` DIRECTLY ON TIGHT `n = qD + 1` DIGRAPHS!**
+   - Start from a strongly connected `q`-free `D`-out-regular digraph `G` on `n = qD + 1` vertices containing a nonempty twin class `X` (`|X| = b >= 2`, all vertices in `X` have identical `S = I(X)` and `T = O(X)` with `|T| = D`)!
+   - **Step A1 (Exact Structural Anatomy of a Tight Twin Class `X`):** Notice:
+     * Adding ANY arc `y -> x` inside `X` preserves `q`-freeness!
+     * Contracting `X` into a single vertex `x*` drops out-degrees of vertices in `S` by `b - 1`, while leaving every vertex outside `S` at out-degree `D`!
+     * Every return from `T` to `S` takes at least `q - 1` steps, so `B_i^+(T) cap B_{q-2-i}^-(S) = empty` for every `0 <= i <= q-2`, and `sum_{i=0}^{q-3} |B_{i+1}^+(T) \ B_i^+(T)| <= (q-1)D + 1 - b - |S|`!
+     * **CRITICAL:** What can we prove UNCONDITIONALLY about tight `n = qD + 1` graphs with a twin class `X` (e.g., bounding `|S|`, bounding `kappa(G)` relative to `D` and `b`, ruling out `b >= eta n` under connectivity lower bounds `kappa >= c D` or `kappa >= D - k`, OR proving `TightTwinFree q` on large structural classes: Eulerian/regular, bounded in-degree deficit, high connectivity `kappa >= D - c`, or using `W2 #2`'s stationary odd/even return identities `Eqs. 4, 8` on the twin-weighted walk where `X` has identical rows/columns!!)?!
+     * **WAIT — CHECK REGULAR / EULERIAN TIGHT GRAPHS FIRST!** In a **doubly `D`-regular** `q`-free graph on `n = qD + 1` vertices, can two distinct vertices EVER have `I(x) = I(y)` and `O(x) = O(y)`?! Wait: if `|X| = b >= 2` and `|S| = D`, then `S` sends `b D` arcs to `X`! Check what `b` forces on `|B_i^+(T)|` or on `W2 #2`'s fragment/connectivity/return equations — can you prove `TightTwinFree q` for **ALL doubly `D`-regular `QFree(q)` digraphs (`forall q >= 3, D >= 1`)**, OR for **arbitrary non-regular `QFree(q)` with `kappa >= c D`** (finding the exact sharpest `c` below `1`, pushing past `W2 #2 §5.2`'s `kappa = D`!) or for **arbitrary `QFree(q)` with `b >= (1 - eps) ...`**?!
+   - **Step A2 (Square-Root Cut Test `Theorem A` with `p(n) = floor(sqrt(n))`):** Analyze `W2 #5 §4 Exp. 1`'s second target: excluding a directed separator of size `O(sqrt(n))` between two linear-size sets `X, Y` in tight `n = qD+1` graphs with `kappa -> infinity` (specifically `kappa = Theta(sqrt(n))`, matching `Theorem A`!) — prove what connectivity threshold `kappa(n)` rules out `X, Y` at distance `> p(n)`, and identify the exact sharp obstruction between `kappa = Theta(sqrt(n))` and `kappa = Theta(n)`!
+
+2. **TARGET B — `W2 #5 §4` EXPERIMENT 2: SHARP-FACE JOINT `Q` TEST FOR `(MASTER-DNN)` (HIGHEST-LEVERAGE DNN KILL-OR-PROVE TEST!)**
+   - Implement `W2 #5 Lemma 1`'s **EXACT FINITE LINEAR FARKAS TEST** for `(MASTER-DNN)` (`c = 1`):
+     * Given a `QFree(q)` graph `G`, collect extreme sharp probability laws `w^{(1)}, ..., w^{(m)} in Delta` satisfying `M w^{(r)} >= 1` (e.g., on attached sharp circulant cores `C_{q k + 1}^{1..k}` with overlapping entrances and independently thinned exits, plus non-Eulerian multi-core / funnel / dense-TT hybrids, with BOTH `D83` families as positive controls!).
+     * Solve the **EXACT LINEAR PROGRAM** testing whether ONE SINGLE row-stochastic matrix `Q >= 0, Q 1 = 1` simultaneously satisfies `M^T Q^T w^{(r)} <= 2 Omega_q w^{(r)} - 1` for ALL `r = 1, ..., m`!
+     * **IF THIS LINEAR PROGRAM IS EVER INFEASIBLE ON ANY `QFree(q)` DIGRAPH:** Its rational Farkas dual IMMEDIATELY gives a **100% RIGOROUS DISPROOF OF `(MASTER-DNN)` AT LEVEL 1** (via `Lemma 1`, ZERO SDP solver needed!!)!
+     * **IF IT ALWAYS PASSES:** Characterize the exact structure of the feasible joint `Q` and test whether `(MASTER-DNN)` admits a general extension theorem from the sharp span `span{w^{(r)}}` to `span{w^{(r)}}^perp` (or pinpoint the exact failed PSD completion)!
+
+Deliver completely rigorous theorems (and exact rational counterexamples/Farkas duals if `(MASTER-DNN)` falls!), zero hype, and an exact verifier `verify_astra_w4_1.py` running in <= 30s.

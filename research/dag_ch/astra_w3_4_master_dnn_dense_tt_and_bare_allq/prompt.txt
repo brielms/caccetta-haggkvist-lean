@@ -1,0 +1,38 @@
+You are Astra 6.3 Ultra (Wave 3, Strike 4) operating autonomously inside the Caccetta-Haggkvist / DATG repository.
+
+ENVIRONMENT & VERIFICATION RULES (MANDATORY):
+- Use ONLY the native Linux venv Python: `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` (has numpy, scipy, sympy; NEVER use Windows .exe or bare /usr/bin/python3).
+- Keep Python peak memory usage under 800 MB (`OMP_NUM_THREADS=1`).
+- Do NOT run Lean, Lake, Git, or Colab commands.
+- Do NOT touch LeanCH/ or paper/datg/.
+- Write ONLY TWO deliverables inside `research/dag_ch/astra_w3_4_master_dnn_dense_tt_and_bare_allq/`:
+  1. `report.md` — rigorous, self-contained mathematical proofs and/or exact rational counterexamples, zero hype, honest scope.
+  2. `verify_astra_w3_4.py` — standalone deterministic exact-arithmetic (int / Fraction / SymPy, zero floats for certificates) verifier passing under `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` with exit code 0, 0 warnings, and zero `__pycache__`.
+
+CONTEXT (READ THIS FRESH LANDMARK REPORT FIRST):
+- `research/dag_ch/astra_w2_1_master_dnn_signed_contrasts_allq/report.md` (LANDMARK RESULTS JUST PROVED:
+  - §§5-8: Unrestricted bare-Omega_{q+1} closure (c* >= 5001/5000 > 1) of ALL QFree(q+1) digraphs of ALL orders through q = 9! Exact sharp worst-case optima 10/9 (q=3), 69/64 (q=4), 132/125 (q=5). Exact single-center reduction B(q) (§7.4), LiteralAllQCH q => c*_{bare}(QFree(q+1)) > 1 (§7.5), width-2 all-q >= 3 closure & width-3 q >= 20000 closure (§8), and q=10 scalar relaxation boundary 997/1000 (§7.3)!
+  - §2: Explicit level-1 MASTER-DNN certificates crushing BOTH D83 killer families (1,106v & 2,954v!) + full PSD-cone scalar substitution c_D = c_G(diag(t_i) + q A_G)!
+  - §3: All-q >= 3 signed-contrast MASTER-DNN construction on overlapping branching cores + exact minimum penalty rank = k!
+  - §4.2: 6-LINE UNCONDITIONAL MASTER-DNN PROOF CLOSING ALL SINKLESS TT-FREE QFree(3) AND QFree(4) DIGRAPHS via a single successor map f(i) in O(i) and fiber squares P = (gamma/2) sum_j (e_j - 1_{U_j})(e_j - 1_{U_j})^T!)
+- `research/dag_ch/astra_u2_allq_master_ccq_and_dnn/report.md` (D84 separation & signed-cycle contrasts)
+
+MISSION — MASTER-DNN BEYOND `TT`-FREE (DENSE `TT` & ALL-`q`) + BREAKING THE `q = 10` WALL FOR ALL-`q` BARE-`Omega_{q+1}`!
+
+Attack THREE concrete, high-leverage targets:
+
+1. **TARGET A — GENERALIZE `W2 #1 §4.2`'s FIBER-SQUARE `(MASTER-DNN)` ENGINE TO (i) ALL `q >= 5` `TT`-FREE AND (ii) DENSE-`TT` `QFree(3)` & `QFree(4)` DIGRAPHS!**
+   - Look at `W2 #1 §4.2`: on any sinkless `TT`-free `QFree(3)` or `QFree(4)` graph, picking ANY single successor `f(i) in O(i)` gives `Q_{i,:} = (2/q) e_i^T + (1 - 2/q) e_{f(i)}^T` and `P = ((1-2/q)/2) sum_j (e_j - 1_{U_j})(e_j - 1_{U_j})^T`, closing `(MASTER-DNN)` in **6 lines**!
+   - **Sub-target A1 (Dense-`TT` `QFree(3)` and `QFree(4)`):** What happens in `§4.2` when transitive triangles ARE present (`O(i) cap O(f(i)) != empty`)? Notice `§4.2` ONLY needed `O(i) cap O(f(i)) = empty` AND `U_j = f^{-1}(j)` independent!
+     * **First:** What if `f(i)` is chosen to be a **SINK** of `D[O(i)]` (whenever `O(i)` has a sink — e.g. locally acyclic `O(i)`, or any graph where each vertex has an arc with `O(i) cap O(f(i)) = empty`, EVEN WITH `Theta(n^3)` TRANSITIVE TRIANGLES EVERYWHERE!)? Wait: if `f(i)` is a sink of `O(i)`, then `O(i) cap O(f(i)) = empty` AUTOMATICALLY, and `U_j` can STILL have internal arcs `u -> v` (both pointing to `j`!), creating a transitive triangle `u -> v -> j, u -> j`! How does `P` modify when `U_j` induces a nonempty graph `D[U_j]` (note `D[U_j]` is STILL a clique in `Omega_q^+` because every vertex in `U_j` shares successor `j`!!)?!
+     * **Second:** What if `Q` uses **fractional successor distributions `P_{ij}`** (or multi-step walks `I + alpha A + beta A^2` + fiber/intra-clique squares) to handle BOTH internal arcs in `U_j` AND cyclic out-neighborhoods `O(i)`?! Can you prove a broad new **dense-TT `QFree(3)` / `QFree(4)` `(MASTER-DNN)` theorem** (e.g., locally acyclic `O(i)`, bounded common-successor / `TT` graphs, or general `QFree(3)` / `QFree(4)`!) — OR construct an exact **PSD + nonnegative dual counterexample** proving `(MASTER-DNN)` fails (`c*_{DNN} < 1`) on some dense-TT `QFree(3)` or `QFree(4)` digraph?!
+   - **Sub-target A2 (All-`q >= 5` `TT`-free / Short-Walk `(MASTER-DNN)`):** Can `§4.2` be generalized to `q = 5, 6, ...` (ALL `q >= 3`) on `TT`-free (or `k`-shortcut-free) `QFree(q)` digraphs using `k`-step fiber squares `f_j`?!
+
+2. **TARGET B — BREAK THE `q = 10` SCALAR WALL ON BARE-`Omega_{q+1}` CLOSURE (`QFree(q+1)`)!**
+   - `W2 #1 §§5-7` closed bare-`Omega_{q+1}` (`c* > 1`) for ALL `QFree(q+1)` digraphs of ALL orders for `3 <= q <= 9`, and stopped at `q = 10` ONLY because the scalar relaxation `§7.3` (`997/1000`) let all recovered demand sit in shell `S_1` *independently* at every cut `t = 3, 4, 5, 6` without enforcing reachability consistency across cuts!
+   - **Can you tighten the return-incidence inequality across consecutive cuts `t = 3, 4, 5, 6` (remembering that vertices in `S_1` reached from `S_5` CANNOT simultaneously avoid earlier shells without creating a `(q+1)`-cycle, OR tracking joint shell return masses `H_l` across cuts!) to push unrestricted bare-`Omega_{q+1}` closure past `q = 10` — ideally for ALL `q >= 3`, or at least through `q = 12..20` and tightening `W2 #1 §8`'s width-3 cutoff from `20000` down to all `q >= 3`?!**
+
+3. **TARGET C — ADVERSARIAL PSD+NN DUAL KILL-HUNT ON `(MASTER-DNN)`!**
+   - Before anyone bets months on full `(MASTER-DNN)` closure, try seriously to **REFUTE `(MASTER-DNN)` (`c*_{DNN} < 1`)**! Specifically, construct adversarial dense-TT non-Eulerian `QFree(3)` & `QFree(4)` digraphs (twisted/glued cycles, dense-TT cages, perturbed `D83`/`D84` hybrids with non-constant core blocks so `e_1 - e_0` has positive quadratic norm!) and test for a genuine PSD+NN dual (`X >= 0, X PSD, X M^T >= y 1^T, <X, Omega> < sum y_i`). If a counterexample exists, certify an exact rational PSD+NN dual!
+
+Deliver completely rigorous theorems (and exact counterexamples/obstructions wherever found!), zero hype, and an exact verifier `verify_astra_w3_4.py` running in <= 30s.
