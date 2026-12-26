@@ -1,0 +1,51 @@
+You are an autonomous pure mathematician building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign mathematical discipline whose central flagship testbed is the **all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture (`LiteralAllQCH q`: $n \ge q\delta^+ + 1$; weighted game $v_q(D) = \max_{w\in\Delta}\min_i ((I + qA)w)_i \le 1$)**.
+
+# PURE SOVEREIGN DATG PILLAR 56 (`DATG #56`)
+## Directed Coarse & Non-Positive-Curvature Geometry, Directed Gromov Hyperbolicity, CAT(0) Cube Complexes & Helly/Injective Hulls on `QFree(q)` (Every $q \ge 2$)
+
+### Strict Mandate & Style Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) ONLY.** Zero $q=3,4$ micro-casework, zero tournament constant-chiseling, zero hype or workflow jargon.
+- **Every main theorem must be natively all-$q$ ($q \ge 2$)** with complete, rigorous, self-contained mathematical proofs (explicitly distinguishing universal proofs from finite computer verification).
+- **Exact-arithmetic verification ONLY:** Write a single clean standalone verification script `research/dag_ch/astra_datg56_directed_coarse_hyperbolic_cat0_helly_allq/verify_astra_datg56.py` using ONLY exact integer / `Fraction` arithmetic (zero floating-point proofs, `< 600 MB` peak RSS, fast `< 20s`), and verify it with:
+  ```bash
+  /usr/bin/time -v env OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg56_directed_coarse_hyperbolic_cat0_helly_allq/verify_astra_datg56.py
+  ```
+  Confirm `Exit status: 0`, `0` warnings, `0` `__pycache__`/`.pyc` artifacts!
+- **Deliverables:**
+  1. `research/dag_ch/astra_datg56_directed_coarse_hyperbolic_cat0_helly_allq/report.md` (clean research-monograph prose, zero workflow jargon, exact numbered equations, explicit theorem statements & full proofs, open problems, exact verification summary).
+  2. `research/dag_ch/astra_datg56_directed_coarse_hyperbolic_cat0_helly_allq/verify_astra_datg56.py`.
+  3. Concise final summary (auto-saved via `-o` to `final_msg.md`).
+
+---
+
+### Mathematical Program (Aim for 7–9 Deep, Original, Natively All-$q$ Theorems!)
+
+Build the sovereign **coarse, hyperbolic, and non-positively-curved metric/cubical geometry** of `QFree(q)` digraphs (complementing Pillar 7's Ollivier/Forman curvature and Pillar 42's quasimetric cut cones!):
+
+1. **Directed Gromov Hyperbolicity, Asymmetric Four-Point Defect & Tight-Interval Geometry:**
+   - Formulate the canonical **directed/asymmetric Gromov products** $(x|y)_w^{\rm dir}$ and **directed thin-triangle / four-point hyperbolicity constant $\delta_{\rm dir}(D)$** (both on shortest-path quasimetrics $d_D$ and on symmetrized round-trip metrics $d_D + d_D^\top$!).
+   - Compute exact $\delta_{\rm dir}(I(qd+1, d))$ and exact symmetrized Gromov hyperbolicity $\delta_{\rm sym}(I(qd+1, d))$ as explicit functions of $(q, d)$, and prove **exact operadic substitution laws** for directed hyperbolicity under $B[H_1, \dots, H_m]$!
+
+2. **Directed Median Spaces, CAT(0) Cube Complexes, Halfspace Wall Systems & Roller Boundaries on `QFree(q)`:**
+   - Connect `QFree(q)` digraphs directly to **Sageev dual CAT(0) cube complexes** and **directed pocsets / halfspace wall systems** (built from directed cuts, ball-intervals, or return-order cones!):
+     - Characterize when the undirected underlying graph or short-ball poset of $D \in \mathrm{QFree}(q)$ is **median / modular / Helly / weakly modular / bridged / CAT(0)-cubical** (and exact girth-$q+1$ obstructions to low-dimensional cubical embeddings!).
+     - Compute exact **cubical dimension, wall-crossing profiles, and directed Helly numbers** on $I(qd+1, d)$ and substitutions!
+
+3. **Directed Injective (Isbell–Dress) Tight Spans $T_{\rm dir}(D)$ & Directed Ball-Intersection (Helly) Geometry:**
+   - Recall Isbell's directed tight span / injective quasimetric hull $T_{\rm dir}(X, d) = \{(f, g) : f(x)+g(y) \ge d(x,y)\ \text{minimal}\}$ (Kemajou–Künzi–Otafudu):
+     - Compute the exact polyhedral structure, cell dimension, and extremal faces of the **directed tight span $T_{\rm dir}(D)$** on $I(qd+1, d)$ and cyclic joins!
+     - Analyze **directed ball-Helly properties** (when pairwise/k-wise intersecting forward/reverse balls of radii summing to $\le q$ must have a common point, and exact sharp Helly number thresholds on `QFree(q)`!).
+
+4. **Genuine New Coarse/Cubical/Helly Weighted All-$q$ CH Certificates ($\forall q \ge 2$):**
+   - Prove **at least 2–3 genuinely new, natively all-$q$ ($q \ge 2$) weighted CH theorems (`v_q(D) <= 1`, with exact rigidity characterization where sharp!)** — for instance:
+     - **Directed Helly / bounded-ball-intersection / CAT(0)-cubical-wall weighted all-$q$ CH** (proving how a directed Helly/median/cubical-wall property on short balls or halfspace cuts forces $v_q(D) \le 1$, strictly extending treewidth/dtw/partial-2-tree results from Pillar 35!),
+     - **Low directed Gromov hyperbolicity / thin-directed-triangle weighted all-$q$ CH** (determining the exact sharp threshold $\delta_{\rm dir}(D) < c(q)$ forcing weighted all-$q$ CH, with explicit rigidity and exact counterexample above the threshold!),
+     - **Directed Isbell tight-span / extremal-function packing weighted all-$q$ CH** (with explicit strong prime irregular separation witnesses!).
+
+5. **Sharp Obstructions & Coarse/Hyperbolic/Tight-Span Blindness Theorems ($\forall q \ge 2$):**
+   - Prove **exact all-$q$ blindness theorems** on strong `QFree(q)` digraphs: strong pairs sharing identical directed & symmetrized Gromov hyperbolicity $\delta_{\rm dir}, \delta_{\rm sym}$, identical Isbell tight-span $f$-vector / dimension, identical directed Helly number, AND identical wall-system / cubical dimension, yet strictly separating $v_q(D) = 1$ vs. strict slack $v_q(D) < 1$!
+   - Identify what minimal geometric/cubical orientation refinement breaks the blindness!
+
+6. **Verify Everything in Exact Arithmetic & Report Honestly:**
+   - Every theorem, four-point hyperbolicity evaluation, CAT(0) wall/Helly check, tight-span face calculation, substitution identity, new CH certificate, strict separation witness, and blindness pair must be checked in exact arithmetic in `verify_astra_datg56.py` across multiple $q \ge 2$.
+   - State clearly at the end that unrestricted all-$q$ CH remains open, and highlight the sharpest open coarse/cubical/Helly geometric problems for all-$q$ CH!
