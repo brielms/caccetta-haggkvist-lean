@@ -1,0 +1,51 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 47: Noncommutative Differential Geometry of `QFree(q)` — Directed Connes Spectral Triples, Chiral Dirac Operators, Asymmetric Connes Spectral Distances, Universal Differential Calculi $\Omega^\bullet_{\mathcal{D}}$, & Spectral-Action All-$q$ CH (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every spectral triple, Dirac commutator bound, Connes distance formula, differential-calculus theorem, weighted CH criterion, and blindness construction MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #1** (`research/dag_ch/astra_datg1_glmy_path_homology_and_directed_hodge_allq/report.md`): GLMY path homology, directed Hodge Laplacians, Künneth substitution, Hodge-spectrum blindness.
+- **DATG #14** (`research/dag_ch/astra_datg14_graph_cstar_algebras_kms_and_free_prob_allq/report.md`): Graph $C^*$-algebras $C^*(D)$, Leavitt rings, KMS equilibria, Brown measure.
+- **DATG #17** (`research/dag_ch/astra_datg17_quantum_digraphs_noncommutative_allq/report.md`): Quantum digraphs (operator systems $\mathcal{S} \subset M_n$), $\operatorname{QAut}(D)$, DSW Choi sandwich.
+- **DATG #28** (`research/dag_ch/astra_datg28_directed_optimal_transport_sinkhorn_schrodinger_allq/report.md`): Directed optimal transport, sharp round-trip Wasserstein $W+W^{\mathrm{rev}} \ge h\widehat{B}_1(m/h)$.
+
+## Core Research Agenda for Pillar 47 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Finite Directed Spectral Triples $(\mathcal{A}, \mathcal{H}, \mathcal{D}_D, \gamma, J)$ & Chiral / Asymmetric Dirac Operators on `QFree(q)` ($\forall q \ge 2$):**
+   - For a finite `QFree(q)` digraph $D = (V, E)$, construct the **canonical directed spectral triples** over the commutative algebra $\mathcal{A} = \mathbb{C}^V$ acting diagonally on:
+     1. the **vertex-arc chiral triple** $\mathcal{H} = \ell^2(V) \oplus \ell^2(E)$ with oriented incidence Dirac operator $\mathcal{D}_1 = \begin{pmatrix} 0 & B^* \\ B & 0 \end{pmatrix}$ vs. **asymmetric / shifted directed Dirac operator** $\mathcal{D}_{\mathrm{dir}}$ encoding arc orientation via a chiral grading $\gamma$ / Krein involution $J$ or phase-weighted arc bimodule $\mathcal{H}_E = \ell^2(E) \oplus \ell^2(E^{\mathrm{op}})$, and
+     2. the **vertex-only Krajewski / Connes finite spectral triple** $(\mathbb{C}^V, \mathbb{C}^V \oplus \mathbb{C}^V, \mathcal{D}_A = \begin{pmatrix} 0 & A^* \\ A & 0 \end{pmatrix})$ (and score-shifted $\mathcal{D}_M = \begin{pmatrix} 0 & M^* \\ M & 0 \end{pmatrix}$ with $M = I + qA$!).
+   - Compute the **exact Dirac spectrum, spectral action moments $\operatorname{Tr}(\mathcal{D}^{2k})$, and first-order condition failures / Krajewski diagrams** on tight intervals $I(qd+1,d)$ and under **lexicographic substitution $G[H_1,\dots,H_m]$**!
+
+2. **Connes's Noncommutative Differential Calculus $\Omega^\bullet_{\mathcal{D}}(D)$, Junk 2-Forms $J^2$, & Directed Curvature ($\forall q \ge 2$):**
+   - Recall Connes's universal differential graded algebra $\Omega^\bullet(\mathcal{A})$ represented by $\pi_{\mathcal{D}}(a_0 \, da_1 \cdots da_k) = a_0 [\mathcal{D}, a_1] \cdots [\mathcal{D}, a_k]$, and the quotient **Connes differential forms** $\Omega^k_{\mathcal{D}}(D) = \pi_{\mathcal{D}}(\Omega^k) / J^k$, where the **junk 2-forms** $J^2 = \pi_{\mathcal{D}}(d \ker \pi_{\mathcal{D}})$ encode the curvature/obstructions of the discrete geometry!
+   - Compute **exact dimensions of $\Omega^1_{\mathcal{D}}(D)$, $\Omega^2_{\mathcal{D}}(D)$, the junk ideal $J^2$, and the Connes–de Rham cohomology $H^k_{\mathcal{D}}(D)$** (comparing BOTH the Hermitian adjacency Dirac $\mathcal{D}_A$ and the chiral vertex-arc Dirac $\mathcal{D}_1$!) on $I(qd+1,d)$ and under lexicographic substitution — and determine precisely **how `QFree(q)` (absence of short cycles $\le q$) controls the junk ideals $J^2, \dots, J^q$** and compares cleanly against Pillar 1's GLMY regular path complex $\Omega_k(D)$!
+
+3. **Connes Spectral Distance $d_{\mathcal{D}}(x,y)$ & Directed / Asymmetric Connes Spectral Quasimetrics on `QFree(q)` ($\forall q \ge 2$):**
+   - Recall **Connes's spectral distance formula** $d_{\mathcal{D}}(\mu, \nu) = \sup\{|\mu(f) - \nu(f)| : f \in \mathbb{R}^V,\ \|[\mathcal{D}, f]\|_{\mathrm{op}} \le 1\}$ and its **asymmetric / directed Rieffel–Connes quasimetric** refinement replacing $\|[\mathcal{D}, f]\| \le 1$ by one-sided positivity / directed Lipschitz seminorm $L_{\mathrm{dir}}(f) = \max_{u \to v} (f(v) - f(u))_+ \le 1$ vs. operator-norm commutator seminorm $L_{\mathcal{D}}^+(f) = \|[\mathcal{D}_+, f]_+\| \le 1$!
+   - Compute **exact Connes spectral distances $d_{\mathcal{D}}(x, y)$** on $I(qd+1,d)$, on $C_{q+1}$, and under lexicographic substitution $G[H_1,\dots,H_m]$, comparing $d_{\mathcal{D}}(x,y)$ sharply against graph shortest-path distance $d_D(x,y)$ and directed Wasserstein distance (Pillar 28)!
+
+4. **Spectral-Triple / Dirac-Commutator Weighted All-$q$ CH Criteria, Rigidity, & Exact Spectral-Triple Blindness ($\forall q \ge 2$):**
+   - Derive **genuinely new all-$q$ ($q \ge 2$) weighted CH sufficient conditions** ($v_q(D) \le 1$) directly from:
+     1. **Connes spectral-distance / Rieffel seminorm bounds** (e.g., upper/lower bounds on the directed Connes diameter or Dirac-commutator Lipschitz balls certifying $v_q(D) \le 1$, with exact equality rigidity!),
+     2. **Score-Dirac $\mathcal{D}_M$ / spectral-action / Connes–de Rham $H^1_{\mathcal{D}}$ criteria** (certifying irregular non-normal prime `QFree(q)` families, and cleanly comparing with Pillar 1's Hodge projection and Pillar 33's Hermitized inverse!), and
+     3. **Noncommutative differential 1-form / junk-ideal ($J^2$–$J^q$) structural conditions**!
+   - **Exact Spectral-Triple Blindness:** Construct explicit strong `QFree(q)` digraph pairs (for ALL $q \ge 2$, beyond mere global reversal where possible!) sharing identical **Dirac spectra $\operatorname{Spec}(\mathcal{D})$**, identical **spectral action $\operatorname{Tr}(f(\mathcal{D}))$**, AND identical **Connes differential dimensions $(\dim \Omega^k_{\mathcal{D}}, \dim J^k)$**, while strictly differing in exact $v_q(D)$ ($v_q = 1$ vs. strict slack $v_q < 1$)!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg47_noncommutative_geometry_connes_spectral_triples_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg47.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (computing exact Dirac characteristic polynomials & spectral-action moments $\operatorname{Tr}(\mathcal{D}^{2k})$, exact Connes differential form spaces $\Omega^k_{\mathcal{D}}$ & junk spaces $J^k$ via exact Gaussian elimination over $\mathbb{Q}$, exact Connes spectral distances & directed quasimetrics via exact rational LP / primal-dual certificates, exact substitution formulas, exact rational minimax $v_q(D)$ certificates, and all CH / rigidity / separation / blindness witnesses — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg47_noncommutative_geometry_connes_spectral_triples_allq/verify_astra_datg47.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
