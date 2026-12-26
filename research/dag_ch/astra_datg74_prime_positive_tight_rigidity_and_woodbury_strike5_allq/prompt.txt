@@ -1,0 +1,52 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# PURE DATG PILLAR 74 — ALL-$q$ CLOSURE STRIKE #5: PRIME POSITIVE-TIGHT RIGIDITY ($q \ge 3$), WOODBURY / ARC-BUDGET INVERSE CALCULUS, & THE DELETION-SIMPLEX SPECTRAL RADIUS $\rho(D_t^{-1}Z) \ge 1$
+
+## Mandatory Context & Standing Standards
+Read `research/dag_ch/astra_datg70_deletion_loss_eta_and_simplex_strike4_allq/report.md` and `research/dag_ch/astra_datg60_grand_50pillar_synthesis_and_allq_strike3/report.md` before starting so every notation, theorem reference, and sharp boundary is exact.
+- **100% natively all-$q$ ($q \ge 2$) and Pure Sovereign DATG ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero decimal-nudging, zero hype or overclaims.
+- Every theorem must have a complete, self-contained, rigorous proof in `report.md` (no hand-waving, no "similarly" gaps).
+- Every finite witness, counterexample, separation, and parametric check MUST be independently verified by a standalone exact-arithmetic Python script `verify_astra_datg74.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers, exact rational LP/Simplex/Gauss-Jordan; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO bytecode cache**).
+- Test your verifier from the repo root with:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg74_prime_positive_tight_rigidity_and_woodbury_strike5_allq/verify_astra_datg74.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Mathematical Objectives (Solve Deeply, Prove or Refute Sharply!)
+
+Work with `QFree(q)` (finite simple digraphs with no directed cycle of length $\le q$, $q \ge 2$), $M = I + qA$, $N = M - J$, $v_q(D) = \max_{w \in \Delta_V}\min_i (Mw)_i = \min_{p\in\Delta_V}\max_j (M^\top p)_j$, $\varepsilon = v_q - 1$, and at an induced-minimal failure $T = N^{-1} \ge 0$ ($T_{ij} > 0$ for $i \ne j$, $w = \varepsilon T \mathbf 1$, $p = \varepsilon T^\top \mathbf 1$).
+
+### Part I — Prime Positive-Tight Pairs for $q \ge 3$ (Resolving Pillar 70's Open Cutoff Question!)
+Pillar 70 `Thm 1` `(7)` proved that ANY positive tight pair ($v_q = 1$, $Mw = M^\top p = \mathbf 1$, $w, p > 0$) with a unique minimum $w_i$ defeats Pillar 60's Target #3 ($\eta_i < q-1$), constructed an infinite prime irregular positive tight tournament sequence at $q = 2$, and proved `Thm 2` obstructing balanced-$q$-vertex extensions of $I(qd+1, d)$ for ALL $q \ge 3$.
+1. **Decide the existence of prime irregular (non-uniform $w$ or $p$) positive tight `QFree(q)` pairs for $q \ge 3$!**
+   - Either construct an explicit **all-$q \ge 3$** (or explicit $q=3, 4, \dots$) family of **strong, prime, irregular, nonnormal `QFree(q)` digraphs admitting a strictly positive tight pair $Mw = M^\top p = \mathbf 1$ ($w, p > 0$) with a unique minimum (or non-uniform $w$)** — thereby resolving Target #3 at EVERY cutoff $q \ge 2$! — AND prove all properties (primality, freeness, exact positive rational equalizers, exact deletion losses $\eta_i < q-1$ in one or both orientations);
+   - **OR**, if prime positive-tight irregularity encounters a genuine obstruction for $q \ge 3$, prove sharp structural classification/rigidity theorems extending Pillar 70 `Thm 2` (e.g., to arbitrary-size extensions of $I(qd+1,d)$, chorded/perturbed tight intervals, bounded-defect / near-regular / two-weight / cyclic-quotient positive tight pairs, and tangent-space deformations of $Mw = M^\top p = \mathbf 1$)!
+   - Be 100% honest: search systematically with exact rational arithmetic at $q = 3, 4, 5$ BEFORE conjecturing either direction!
+
+### Part II — Pointwise Degree-Weight Inverse Bounds & Woodbury / Arc-Budget Calculus on Global Min-Order, Min-Arc Failures
+Pillar 70 `(40)` proved that on any global minimum-order, minimum-arc failure, every arc $i \to j$ satisfies $q T_{ji} \ge 1$ (otherwise Sherman–Morrison arc deletion yields a strictly smaller-arc failure), giving $\varepsilon^{-1} = (e - n) + \operatorname{tr}(T) + \sum_{i\to j}(q T_{ji} - 1) > e - n$ and eliminating all out-regular and in-regular global min-order, min-arc failures without normality.
+1. **Derive and sharpen the pointwise diagonal/degree-weight laws from $NT = I = TN$ and $q T_{ji} \ge 1$:**
+   - Entry $(i,i)$ of $NT = I$ gives $\frac{p_i}{\varepsilon} = (d_i^+ - 1) + T_{ii} + \sum_{j \in O_i}(q T_{ji} - 1) \ge d_i^+ - 1 + T_{ii}$;
+   - Entry $(i,i)$ of $TN = I$ gives $\frac{w_i}{\varepsilon} = (d_i^- - 1) + T_{ii} + \sum_{k \in I_i}(q T_{ik} - 1) \ge d_i^- - 1 + T_{ii}$.
+   - Push these identities as far as possible! What do they imply when paired with $w_i + q w(O_i) = 1 + \varepsilon$, $p_i + q p(I_i) = 1 + \varepsilon$, Pillar 60's `Thm B.2` ($\varepsilon \le (q - 1 - \eta_*)\min w$), Pillar 70's `Cor 6` dispersion margin `(33)–(34)`, and off-diagonal $(NT)_{ik} = 0$? Derive new universal lower bounds on $1/\varepsilon$, minimum/maximum degrees, degree spreads $\Delta^\pm - \delta^\pm$, and second-neighborhood / 2-step sum bounds on any global min-order, min-arc failure!
+2. **Develop the full Multi-Arc, Star, Swap & Schur-Complement Woodbury Calculus on $T = N^{-1}$:**
+   - What exact matrix inequalities on principal/non-principal submatrices of $T$ are forced by ruling out:
+     (a) arbitrary $k$-arc deletions $D - F$,
+     (b) rank-1 arc-set swaps (deleting a subset $S \subseteq O_i$ and adding fewer safe arcs from $i$, or 2-delete + 1-safe-add),
+     (c) vertex-splitting / twin-merging / short-excursion contractions combined with arc minimality?
+   - Prove new structural exclusions for global min-order, min-arc failures (e.g., excluding near-regular failures with bounded total excess $\sum(d_i^+ - \delta^+)$ or bounded in-degree spread, or forcing explicit non-trivial lower bounds on $\sum_{i\to j}(q T_{ji} - 1)$ and $\operatorname{tr}(T)$!).
+   - Compare with Pillar 70's arithmetic exception `T_{ii} = 0 ∀i` `(39)`: can a global min-order, min-arc failure simultaneously have $T_{ii} = 0\ \forall i$ AND satisfy the pointwise degree-weight bounds + `(39)`? Derive all new forced congruences and inequalities!
+
+### Part III — Direct All-$q$ Weighted CH Certificates via Deletion-Simplex Spectral Radius $\rho(D_t^{-1}Z) \ge 1$, Stationary KL-Flows & Dual-Cone Coupling
+Pillar 70 `(51)` proved that unrestricted all-$q$ CH is equivalent to ruling out $t_i > 0\ \forall i$ with $\rho(D_t^{-1}Z) < 1$ on every `QFree(q)` graph whose proper induced subgraphs pass.
+1. **Construct at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH sufficiency certificates** derived from the deletion-simplex spectral radius $\rho(R_F) \ge 1$, stationary KL-flow `(25)`, cycle-product / geometric-mean bounds on $R = D_t^{-1}Z$, or coupled forward-reverse shore packings `(41)/(47)–(49)`:
+   - Prove exact positive-equality rigidity conditions for each certificate.
+   - Prove strict separations on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (showing your new certificates succeed where earlier single-root/uniform/simple tests fail, and cleanly charting where they separate from Pillar 70 `Thms 3–4` and Pillar 60 `Thms B.1, C`!).
+2. **Test the exact sharpest surviving boundary on formal matrix phantoms and structured graphs:**
+   - Explicitly test how tight the new pointwise degree-weight + Woodbury + $L^2$ + multi-shore bounds are against formal nonnegative-inverse matrix phantoms $T = N^{-1} \ge 0$ (clearly distinguishing formal matrix phantoms from graph counterexamples!).
+   - Conclude with a brutally honest §10 mapping the exact surviving mathematical bottleneck toward proving $\rho(D_t^{-1}Z) \ge 1$ on minimal failures.
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg74_prime_positive_tight_rigidity_and_woodbury_strike5_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, honest boundary analysis, and reproducible verification table.
+2. `verify_astra_datg74.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verification script passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise final summary (captured to `final_msg.md`) stating exact headline theorems/disproofs, what remains open, file links, and verification stats (exit code, elapsed seconds, peak RSS).
