@@ -1,0 +1,53 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel/OneDrive/Documents/lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 49: Directed Discrete Convex Analysis — Murota $L^\natural$- & $M^\natural$-Convexity, Frank's Submodular Flows, Discrete Fenchel Duality, & TDI Integrality on `QFree(q)` (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every discrete-convexity theorem, submodular-flow duality, Fenchel conjugate calculation, TDI integrality criterion, and obstruction construction MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #4** (`research/dag_ch/astra_datg4_beyond_hamidoune_submodular_isoperimetry_allq/report.md`): Submodular Lovász extension, base polytope, integral ball-packing transversals ($\tau_r \ge q$).
+- **DATG #19** (`research/dag_ch/astra_datg19_polyhedral_tropical_ehrhart_lorentzian_allq/report.md`): Score polytopes, unimodular min-plus distance polytropes $\mathcal{L}$, blocking integrality (`[q]` sole minimal minor).
+- **DATG #30** (`research/dag_ch/astra_datg30_directed_greedoids_arborescences_oriented_matroids_allq/report.md`): Directed greedoids, deadline-$q$ arborescence packings, pooled short-out-tree CH.
+- **DATG #37** (`research/dag_ch/astra_datg37_proof_complexity_sos_certification_barriers_allq/report.md`): Exponential least denominators $B_{\min} = (q+1)^h$ on strong prime `QFree(q)` families $G_h, G_h'$.
+- **DATG #38** (`research/dag_ch/astra_datg38_continuum_descent_poset_and_bilateral_moser_allq/report.md`): Supermodular two-sided ball-pin cut tower $\lambda_{j,s}$ and exact worst-cost return-position weighted CH.
+
+## Core Research Agenda for Pillar 49 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **$L^\natural$-Convex Potentials, $M^\natural$-Convex Packings & Murota Discrete Fenchel Duality on `QFree(q)` ($\forall q \ge 2$):**
+   - Recall **Murota's Discrete Convex Analysis**: $g : \mathbb{Z}^n \to \mathbb{R} \cup \{+\infty\}$ is **$L^\natural$-convex** iff $g(p) + g(q') \ge g(\lceil (p+q')/2 \rceil) + g(\lfloor (p+q')/2 \rfloor)$ (discrete midpoint convexity, closed under submodular-potential sums and min-plus distance convolutions!), and $f : \mathbb{Z}^n \to \mathbb{R} \cup \{+\infty\}$ is **$M^\natural$-convex** iff it satisfies the symmetric exchange axiom (equivalently its discrete Legendre–Fenchel conjugate $f^\bullet(p) = \sup_x (\langle p, x\rangle - f(x))$ is $L^\natural$-convex!).
+   - Identify the **exact $L^\natural$-convex and $M^\natural$-convex functionals natively associated to a `QFree(q)` digraph $D$**:
+     - The **directed shortest-path / Bellman potential cone** $\{p \in \mathbb{Z}^V : p_v - p_u \le \ell_{uv}\}$ and **directed cut-energy** $g_D(p) = \sum_{u \to v} c_{uv}(p_u - p_v)_+$ (strictly $L^\natural$-convex!),
+     - The **return-ball / out-neighborhood polymatroid rank** and **$M^\natural$-convex boundary/circulation functions** (including the **exact $M^\natural$-convex substitution law** under $G[H_1,\dots,H_m]$!),
+     - Compute exact **discrete Fenchel conjugates $f^\bullet$, $L^\natural$-convex envelopes, and discrete-vs-continuous integrality gaps** on $I(qd+1,d)$ and under lexicographic substitution $G[H_1,\dots,H_m]$!
+
+2. **Frank's Submodular Flow Theorem & Crossing-Submodular Circulations on `QFree(q)` ($\forall q \ge 2$):**
+   - Recall **András Frank's (1982) Submodular Flow Theorem**: for a digraph $D = (V, E)$, a crossing-submodular set function $b : \mathcal{F} \to \mathbb{Z}$ on a crossing family $\mathcal{F} \subseteq 2^V$, and arc bounds $l \le \varphi \le u$, a submodular flow ($\partial \varphi(S) \le b(S)\ \forall S \in \mathcal{F}$) exists iff $\sum_i b(S_i) \ge l(\delta^-(\bigcup S_i)) - u(\delta^+(\bigcup S_i))$ (and the polyhedron is **totally dual integral (TDI)**, hence integral whenever $l, u, b$ are integral!).
+   - Construct explicit **crossing-submodular families $\mathcal{F}_q(D)$ & functions $b_q$** on `QFree(q)` digraphs (built from directed ball cuts, out-neighborhood expansions, and Pillar 38's two-sided ball-pin cut tower $\lambda_{j,s}$!) and compute the **exact submodular-flow polyhedron, optimal min-cost submodular circulations, & TDI duals** on $I(qd+1,d)$ and substitutions!
+
+3. **Why the CH Polytope $\mathcal{P}_q(D) = \{p \ge 0 : M^\top p \le \mathbf{1}\}$ Breaks $M^\natural$-Convexity — Exact Proximity, Scaled $M^\natural$-Relaxations, & Valuated-Matroid / Dressian Geometry ($\forall q \ge 2$):**
+   - Contrast the **TDI / $M^\natural$-convex integrality** of submodular flows (denominator $1$) with Pillar 37's exponential least denominator $B_{\min} = (q+1)^h$ of $\mathcal{P}_q(D)$ on strong prime `QFree(q)` digraphs!
+   - Characterize **precisely which `QFree(q)` digraphs** have a **$q$-rescaled $M^\natural$-convex / $L^\natural$-convex / box-TDI score polytope** (or admit an exact **proximity theorem** $\|x^{\mathbb{Z}} - x^{\mathbb{R}}\|_\infty \le C$ between optimal integer and fractional CH packings!), and compute the **exact $M$-convex valuated matroid / tropical Plücker relations** of shortest-return path-packing weights on $I(qd+1,d)$!
+
+4. **Discrete-Convex / Submodular-Flow Weighted All-$q$ CH Criteria, Rigidity, & Exact Submodular-Flow Blindness ($\forall q \ge 2$):**
+   - Derive **genuinely new all-$q$ ($q \ge 2$) weighted CH sufficient conditions** ($v_q(D) \le 1$) directly from:
+     1. **Frank's Submodular-Flow Feasibility / TDI Dual Certificates** (explicitly certifying irregular non-normal prime `QFree(q)` digraphs via integral submodular circulations / $L^\natural$-convex potentials, with clean positive-weight equality rigidity!),
+     2. **Murota Discrete Fenchel Duality / Discrete Separation Theorem** ($\exists p^* \in \mathbb{Z}^V$ separating $f(x) \ge -g(x)$ on `QFree(q)` return packings!), and
+     3. **$L^\natural$-convex Bellman-potential / discrete-midpoint inequalities**!
+   - **Exact Discrete-Convex / Submodular-Flow Blindness:** Construct explicit strong `QFree(q)` digraph families (for ALL $q \ge 2$) sharing identical **canonical cut-potential $L^\natural$-convex functions / submodular-flow rank profiles / minimum-cost circulation values** while strictly differing in exact $v_q(D)$ (including $v_q = 1$ vs. strict slack $v_q < 1$)!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg49_discrete_convex_analysis_murota_submodular_flows_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg49.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (checking exact discrete midpoint $L^\natural$-convexity & $M^\natural$-exchange axioms, exact discrete Fenchel conjugates $f^\bullet$, exact Frank submodular-flow feasibility & integral TDI duals via exact integer/rational LP & augmenting-cycle checks, exact $I(qd+1,d)$ and substitution formulas, exact proximity / non-$M^\natural$ counterexamples, exact rational minimax $v_q(D)$ certificates, and all CH / rigidity / separation / blindness witnesses — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg49_discrete_convex_analysis_murota_submodular_flows_allq/verify_astra_datg49.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
