@@ -2,15 +2,15 @@
   LeanCH/DATG/Capstone.lean
   Curated Living DATG Caccetta–Häggkvist Capstone.
 
-  Re-exports the entire modularized `DATG.Capstone` theorem library (59 zero-warning
+  Re-exports the entire modularized `DATG.Capstone` theorem library (69 zero-warning
   library modules) and organizes the top-level interface into two clean layers:
     • `§6A. Master Unconditional DATG & Caccetta–Häggkvist Achievements` (100% PROVED,
       0 `done`, 0 `sorry`, axioms strictly within `[propext, Classical.choice, Quot.sound]`).
-    • `§6B. Curated Non-Redundant Live CH Closure Gates` (EXACTLY 17 orthogonal, 100%
+    • `§6B. Curated Non-Redundant Live CH Closure Gates` (EXACTLY 18 orthogonal, 100%
       unrefuted `done` gates grouped into 3 Frontiers).
 
   ==============================================================================
-  FULL 59-MODULE LIBRARY CATALOG (`namespace DATG.Capstone`, 100% PROVED)
+  FULL 69-MODULE LIBRARY CATALOG (`namespace DATG.Capstone`, 100% PROVED)
   ==============================================================================
   1.  `LeanCH.DATG.Core`                        — §§1–4 canonical defs, closure bridges, Turn 56 engine, `DATG_CH3_MasterFrontier`
   2.  `LeanCH.DATG.HodgeAndFredholm`            — §§5.1–5.5 minimal CE bridges, sharp cubic walls, universal resolvent accretivity
@@ -71,6 +71,16 @@
   57. `LeanCH.DATG.PositiveIntertwinersAndMovableDiag` — positive root transport, fractional packing and movable diagonals
   58. `LeanCH.DATG.DirectedHomologyReturnAndForcedPassage` — cochains, geodesic passage, even returns, voltage covers and channel entropy
   59. `LeanCH.DATG.CircularNerveAndDoubleCoverMatroid` — circular nerves, rooted double covers, positive turns and period repair
+  60. `LeanCH.DATG.TripleCoverRigidityAndCalibratedDiag` — `δ⁺ ≥ 3` pointwise `3k`-ball bound, rigid diameter-`q` minimal binary failure, calibrated-diagonal equivalence
+  61. `LeanCH.DATG.FundamentalCatCyclicLayerAndPathMass` — no-arc-absorption, acyclic group lifts, sink-gate gluing, cyclic `ZMod h` layers, `pathLambda` decay criterion
+  62. `LeanCH.DATG.SymbolicReesPooledTreesAndRankTwoSheaf` — clone Waldschmidt/packing game equality, pooled tree families, rank-two certified sheaves
+  63. `LeanCH.DATG.MoserExcessIntertwinerAndCircularRow` — Moser excess descent balance, finite-kernel circular rows, Sinkhorn doubly-stochastic game scaling
+  64. `LeanCH.DATG.BallPinTowerTwoOrbitAndCapacityCH` — ball-pin columns, Abelian two-orbit action CH, operator-moment test, last-exit capacity & modulus packing
+  65. `LeanCH.DATG.ReverseGeodesicWidthAndQuiverCH` — small-order `n ≤ q+2`, subcubic `Δ ≤ 3`, width trees, reverse-chain packings, non-wild quiver representations
+  66. `LeanCH.DATG.ShearerLLLRootedAcyclicAndBraceRackCH` — Shearer cycle-conflict & sink weights, forward-compression no-null-plane, dichromatic `feedbackNumber ≤ 1`, brace/rack trace tests
+  67. `LeanCH.DATG.CutMetricQuiverMutationAndOverlapCH` — discounted `κ`-capacity, admissible quiver switches & tropical cluster signs, alternating Hall, orbital threshold, fractional overlap covers
+  68. `LeanCH.DATG.GroupFreeFreimanAndCascadedPrefix` — §5.37 Group-Free Zero-Excess Directed Freiman–Plünnecke & sink-chain fiber SOS, `101`-free VC-2 weighted CH & tight classification, unconditional `q = 2` bilateral stopping modularity, deterministic `L`-step geometric cascaded prefix-cut identities & terminal-sample reuse, exact sharp strong-`QFree(q)` trap excess `M_T` & `T^*_{q,r}`
+  69. `LeanCH.DATG.UnrestrictedGate2AndB1Rigidity` — §5.37 Construction A incidence-packing difference-square Gram closing unrestricted Gate 2 `(MASTER-DNN)` on ALL sinkless `((q+1)/2+1)`-shortcut-free `QFree(q)` digraphs & rank-0 predecessor-rerouting closure of positive-indegree junctions, exact equivalence of unrestricted all-`q` CH to absence of unsaturated prime connected constant-indegree `B1` equal-share exceptions (NEW Gate 18), exact `J_q` rim-trace cancellation `2(q+ρ)+C_1 = q C_q`, & pairwise mode-locking quotient homomorphism `G_* → G` preserving `QFree(q)`
 
   ==============================================================================
   CURATED GATE RETIREMENT & DISPROVED LEDGER (100% PRESERVED IN LIBRARY MODULES!)
@@ -135,8 +145,16 @@
       The counterexample is described in Part V of the monograph. The refuted
       premise is not an open goal.
 
+    • *Disproved Forward-Supported Strengthening (`D98` / `DATG 108` — NOT installed in §6B):*
+      The forward-supported restriction `B3` of `(MASTER-DNN)` (`supp(Q) ⊆ B^+_{⌈q/2⌉}`)
+      is FORMALLY DISPROVED for every `q ≥ 5` on diameter-4 affine-plane junctions, where
+      `c_F < 1 ≤ c_P ≤ c_D`. Crucially, **unrestricted Live Gate 2 (`LiteralAllQCH_via_MasterDNN`)**
+      remains 100% INTACT and is now unconditionally closed via Construction A incidence-packing
+      difference-square Gram on ALL sinkless `((q+1)/2 + 1)`-shortcut-free `QFree(q)` digraphs
+      (and at PSD rank 0 on all positive-indegree shortcut-free junctions) in Module 69!
+
   See `LeanCH/DATG/CATALOG.md` for the full module index, import DAG, and theorem map.
-  Running `lean` on this file intentionally fails EXACTLY at the seventeen `done` open-goal
+  Running `lean` on this file intentionally fails EXACTLY at the eighteen `done` open-goal
   lines in §6B (0 warnings, 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `maxHeartbeats` bumps).
 -/
 import LeanCH.DATG.Core
@@ -198,8 +216,18 @@ import LeanCH.DATG.OperadAndTightTwinEquiv
 import LeanCH.DATG.PositiveIntertwinersAndMovableDiag
 import LeanCH.DATG.DirectedHomologyReturnAndForcedPassage
 import LeanCH.DATG.CircularNerveAndDoubleCoverMatroid
+import LeanCH.DATG.TripleCoverRigidityAndCalibratedDiag
+import LeanCH.DATG.FundamentalCatCyclicLayerAndPathMass
+import LeanCH.DATG.SymbolicReesPooledTreesAndRankTwoSheaf
+import LeanCH.DATG.MoserExcessIntertwinerAndCircularRow
+import LeanCH.DATG.BallPinTowerTwoOrbitAndCapacityCH
+import LeanCH.DATG.ReverseGeodesicWidthAndQuiverCH
+import LeanCH.DATG.ShearerLLLRootedAcyclicAndBraceRackCH
+import LeanCH.DATG.CutMetricQuiverMutationAndOverlapCH
+import LeanCH.DATG.GroupFreeFreimanAndCascadedPrefix
+import LeanCH.DATG.UnrestrictedGate2AndB1Rigidity
 
-open scoped BigOperators
+open scoped BigOperators Topology
 open Finset
 
 namespace DATG.Capstone
@@ -1011,20 +1039,325 @@ theorem DATG_MasterUnconditional_CH3_and_CH4 :
     fun hMin hq_eq hx_eq hqx_sum =>
       minimal_weighted_CE_delta_lt_0023880349 hMin hq_eq hx_eq hqx_sum⟩⟩
 
+/-- **Stage `§5.37` Master Unconditional All-`q` DATG Showcase (Modules 60–69, 100% PROVED):**
+    Wires in the flagship unconditional all-`q` achievements across ALL ten newly linked
+    library modules (`Modules 60–69`):
+    1. **Module 60 (`TripleCoverRigidityAndCalibratedDiag`):** `δ⁺ ≥ 3` pointwise `3k`-ball
+       expansion (`k ≤ q`), rigid diameter-`q` minimal binary failure, & calibrated-diagonal
+       equivalence (`WeightedBinaryCH ↔ 1 ≤ ∑ x ↔ ∀ᶠ ρ ∈ 𝓝[>] 0, HasCalibratedDiag`).
+    2. **Module 61 (`FundamentalCatCyclicLayerAndPathMass`):** no-arc-absorption, acyclic
+       group lifts, sink-gate gluing, cyclic `ZMod h` layers (`q < 2h`), & `pathLambda` decay.
+    3. **Module 62 (`SymbolicReesPooledTreesAndRankTwoSheaf`):** clone Waldschmidt/packing
+       game equality, pooled tree families, & rank-two certified sheaves.
+    4. **Module 63 (`MoserExcessIntertwinerAndCircularRow`):** Moser excess descent balance,
+       finite-kernel circular rows, & Sinkhorn doubly-stochastic game scaling.
+    5. **Module 64 (`BallPinTowerTwoOrbitAndCapacityCH`):** ball-pin columns, Abelian
+       two-orbit action CH, operator-moment test, & last-exit / modulus-packing capacity.
+    6. **Module 65 (`ReverseGeodesicWidthAndQuiverCH`):** small-order `n ≤ q + 2`, subcubic
+       `Δ ≤ 3`, width trees, reverse-chain packings, & non-wild quiver representations.
+    7. **Module 66 (`ShearerLLLRootedAcyclicAndBraceRackCH`):** Shearer cycle-conflict &
+       sink-weight CH, forward-compression no-null-plane, dichromatic `feedbackNumber ≤ 1`,
+       & local-circle / rack trace tests.
+    8. **Module 67 (`CutMetricQuiverMutationAndOverlapCH`):** discounted `κ`-capacity,
+       admissible quiver switches & tropical cluster signs, alternating Hall, orbital
+       threshold, & fractional overlap covers.
+    9. **Module 68 (`GroupFreeFreimanAndCascadedPrefix`):** 15-line Group-Free Zero-Excess
+       Directed Freiman–Plünnecke & sink-chain fiber SOS, `101`-free VC-2 weighted CH &
+       positive-tight classification, unconditional `q = 2` bilateral stopping modularity &
+       `(q+1)`-cycle one-sided partition, deterministic `L`-step geometric cascaded prefix
+       cuts & terminal-sample reuse, & exact sharp strong-`QFree(q)` trap excess `M_T` / `T^*_{q,r}`.
+    10. **Module 69 (`UnrestrictedGate2AndB1Rigidity`):** Construction A incidence-packing
+        difference-square Gram closing unrestricted Gate 2 `(MASTER-DNN)` on ALL sinkless
+        `((q+1)/2 + 1)`-shortcut-free `QFree(q)` digraphs (plus rank-0 predecessor-rerouting
+        on all positive-indegree shortcut-free junctions), exact equivalence of unrestricted
+        all-`q` CH to absence of unsaturated prime connected constant-indegree `B1` equal-share
+        exceptions (Gate 18), exact `J_q` rim-trace cancellation `2(q+ρ)+C_1 = q C_q`, &
+        pairwise mode-locking quotient homomorphism `G_* → G` preserving `QFree(q)`. -/
+theorem DATG_MasterUnconditional_Stage537_AllQ :
+    -- (1) Module 60: `δ⁺ ≥ 3` `3k`-ball, rigid minimal failure, calibrated-diagonal equivalence
+    ((∀ {n q k : ℕ} {D : OrientedDigraph n}, 3 ≤ q → k ≤ q → ¬D.hasDirectedCycleLe q →
+        (∀ x, 3 ≤ (D.outNbrs x).card) → ∀ r : Fin n, 3 * k ≤ (D.kOutBall k r).card) ∧
+     (∀ {q : ℕ}, 2 ≤ q → ¬LiteralAllQCH q →
+        ∃ (m : ℕ) (E : OrientedDigraph m), MinimalBinaryFailure q E ∧
+          (∀ x y, ∃ k ≤ q, E.hasWalk k x y) ∧ (∃ x y, ∀ k < q, ¬E.hasWalk k x y) ∧
+          E.hasDirectedCycleLe (q + 1) ∧
+          ∀ x y, E.adj x y = true →
+            E.hasWalk q y x ∧ (∀ k < q, ¬E.hasWalk k y x) ∧ E.hasWalk (q + 1) x x) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {x y : Fin n → ℝ} [Nonempty (Fin n)],
+        2 ≤ q → PositiveBinaryEqualizer q D x → PositiveBinaryEqualizer q (binaryReverse D) y →
+        (WeightedBinaryCH q D ↔ 1 ≤ ∑ i, x i) ∧
+        (WeightedBinaryCH q D ↔ ∃ ρ, HasCalibratedDiag q D x ρ 1) ∧
+        (WeightedBinaryCH q D ↔ ∀ᶠ ρ in 𝓝[>] (0 : ℝ), HasCalibratedDiag q D x ρ 1))) ∧
+    -- (2) Module 61: no-arc-absorption, acyclic group lifts, sink-gate gluing, cyclic layers, `pathLambda`
+    ((∀ {n q : ℕ} {D : OrientedDigraph n}, 0 < n → 2 ≤ q → ¬D.hasDirectedCycleLe q →
+        NoArcAbsorption q D → WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {G : Type} [Group G] (a : Fin n × Fin n → G),
+        0 < n → 2 ≤ q → ¬D.hasDirectedCycleLe q →
+        (∀ p r, ShortcutWordEq q D p r → (p.map a).prod = (r.map a).prod) →
+        (∀ x p, DirectedEdgeWord D x p x → p ≠ [] → ∀ s : G, s * (p.map a).prod ≠ s) →
+        WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {ι : Type} [Fintype ι]
+        (S : Finset (Fin n)) (z : Fin n) (U : ι → Finset (Fin n)),
+        z ∈ S → (∀ i, Disjoint S (U i)) →
+        Set.PairwiseDisjoint (↑(univ : Finset ι) : Set ι) U →
+        D.outNbrs z ⊆ univ.biUnion U →
+        (∀ i, ∀ x ∈ U i, D.outNbrs x ⊆ S ∪ U i) →
+        (∀ i, ∀ x ∈ U i, ∀ y ∈ S, D.adj x y = true → D.adj x z = true) →
+        (∀ i, WeightedBinaryCH q (binaryInduce D fun j => ((insert z (U i)).equivFin.symm j).val)) →
+        WeightedBinaryCH q D) ∧
+     (∀ {n h q : ℕ} {D : OrientedDigraph n}, 0 < n → 2 ≤ q → q < 2 * h →
+        ¬D.hasDirectedCycleLe q → ∀ (c : Fin n → ZMod h),
+        (∀ x y, D.adj x y = true → c y = c x + 1) → WeightedBinaryCH q D) ∧
+     (∀ {n q g h : ℕ} {D : OrientedDigraph n}, 0 < n → 2 ≤ q → q < g →
+        ¬D.hasDirectedCycleLe (g - 1) → 1 ≤ h →
+        pathLambda D h ≤ ((1 - 1 / (g : ℝ)) / q) ^ h → WeightedBinaryCH q D)) ∧
+    -- (3) Module 62: clone Waldschmidt/packing game, pooled trees, rank-two sheaves
+    ((∀ {n : ℕ} (q : ℕ) (D : OrientedDigraph n) (hn : 0 < n),
+        cloneWaldschmidt q D = q / pathGameValue q D hn ∧
+        clonePackingValue q D = q / pathGameValue q D hn) ∧
+     (∀ {n q t : ℕ} {D : OrientedDigraph n} {ι : Type} [Fintype ι] [Nonempty ι],
+        PooledTreeFamily q t D ι → 0 < t → WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n}, RankTwoCertified q D → ¬D.hasDirectedCycleLe q →
+        WeightedBinaryCH q D)) ∧
+    -- (4) Module 63: Moser excess balance, circular rows, Sinkhorn game scaling
+    ((∀ {n q : ℕ} {D : OrientedDigraph n} (hn : 0 < n), 2 ≤ q →
+        (∀ μ, PathProbability μ → MoserExcess.descentMass D μ ≤ (∑ x, μ x * MoserExcess.L D μ x) +
+          1 / ((q : ℝ) - 1) * ∑ x, μ x * MoserExcess.gameSlack q D μ x) →
+        WeightedBinaryCH q D ∧ pathGameValue q D hn ≤ 1) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} (hn : 0 < n), ¬D.hasDirectedCycleLe q →
+        FiniteKernel.CircularRows D → WeightedBinaryCH q D ∧ pathGameValue q D hn ≤ 1) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {u b : Fin n → ℝ} (hn : 0 < n),
+        (∀ i, 0 < u i) → (∀ i, 0 < b i) →
+        Matrix.diagonal u * SinkhornGame.score q D * Matrix.diagonal b ∈ doublyStochastic ℝ (Fin n) →
+        1 ≤ SinkhornGame.lower q D u b → WeightedBinaryCH q D ∧ pathGameValue q D hn ≤ 1)) ∧
+    -- (5) Module 64: ball-pin, Abelian two-orbit, operator-moment, last-exit & modulus-packing
+    ((∀ {n q : ℕ} {D : OrientedDigraph n} {last : Bool} {p : Fin n → ℝ},
+        ¬D.hasDirectedCycleLe q → 2 ≤ q → PathProbability p →
+        (∀ y, 0 ≤ BallPin.column D q last p y) → WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {A : Type} [CommGroup A] [Fintype A]
+        (σ : TwoOrbit.Action A D), 2 ≤ q → ¬D.hasDirectedCycleLe q → ∀ x y : Fin n,
+        Disjoint (TwoOrbit.orbit σ x) (TwoOrbit.orbit σ y) →
+        TwoOrbit.orbit σ x ∪ TwoOrbit.orbit σ y = univ → WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {G : Type} [Group G] [Fintype G]
+        (σ : TwoOrbit.Action G D), 0 < n → 2 ≤ q → ¬D.hasDirectedCycleLe q →
+        (∀ S : Finset (Fin n), S.Nonempty → (∀ g i, i ∈ S ↔ σ.perm g i ∈ S) →
+          ∀ (e : Fin S.card ≃ S) (w : Fin S.card → ℝ), (∀ i, 0 < w i) →
+            let H := binaryInduce D fun i => (e i).val
+            (∀ i, binaryRowScore q H w i = 1) →
+            OperatorMoment.diagonalTest q H w ∨ OperatorMoment.unitaryTest q H w) →
+        WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {I : Type} [Fintype I]
+        (E : I → ReturnClock.Electrodes D) (a : I → ℝ),
+        (∀ i, 0 ≤ a i) → ∑ i, a i = 1 →
+        (∀ y, ∑ i, a i / (E i).cap *
+          ((E i).corrected {y} + (q : ℝ) * (E i).corrected (D.inNbrs y)) ≤ 1) →
+        WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {p : ℝ} {I : Type} [Fintype I]
+        (B : ReturnClock.ModulusPacking D I p),
+        (∀ y, ∑ i, B.b i * ((q : ℝ) * ((B.carrier i ∩ D.inNbrs y).card : ℝ) +
+          (if y ∈ B.carrier i then (1 : ℝ) else 0) - (B.carrier i).card) ≤ 0) →
+        WeightedBinaryCH q D)) ∧
+    -- (6) Module 65: small-order `n ≤ q+2`, subcubic `Δ ≤ 3`, width trees, reverse chains, non-wild quivers
+    ((∀ {n q : ℕ} {D : OrientedDigraph n}, 0 < n → 2 ≤ q → ¬D.hasDirectedCycleLe q →
+        n ≤ q + 2 → WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n}, 0 < n → 2 ≤ q → ¬D.hasDirectedCycleLe q →
+        (∀ x, (D.outNbrs x ∪ D.inNbrs x).card ≤ 3) → WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n}, WidthTree q D → 2 ≤ q → WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {C : Type} [Fintype C] {a : C → Fin n},
+        ReverseChains.Packing q D a → 0 < n → WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {K : Type} [Field K] [Infinite K],
+        0 < n → 2 ≤ q → ¬D.hasDirectedCycleLe q → ¬QuiverCH.PowerWild K q D →
+        WeightedBinaryCH q D)) ∧
+    -- (7) Module 66: Shearer cycle-conflict & sink, no-null-plane, dichromatic, brace/rack trace tests
+    ((∀ {n q : ℕ} {D : OrientedDigraph n}, 0 < n → 2 ≤ q →
+        Shearer.Closed Shearer.verts (univ : Finset (Shearer.Cycle D)) (Shearer.height q) →
+        WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {t : ℝ}, 0 < n → 2 ≤ q → 0 < t → t < 1 →
+        (∀ j, binaryColumnLoad q D (Shearer.sinkWeight D t) j ≤ ∑ i, Shearer.sinkWeight D t i) →
+        WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {t : Fin n} {B : Finset (Fin n)},
+        2 ≤ q → ¬D.hasDirectedCycleLe q → t ∉ B → ForwardCompression.Contains D B t (q + 1) →
+        ¬ForwardCompression.NullPlane q D B (q / 2) → WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n}, 0 < n → ¬D.hasDirectedCycleLe q →
+        Dichromatic.feedbackNumber D ≤ 1 → WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {G : Type} [Group G] [DecidableEq G] [Fintype G]
+        (π : G → Fin n) (a : Fin n → G),
+        (∀ y, (BraceRack.fiber π y).Nonempty → π (a y) = y) →
+        (∀ y, BraceRack.Avoids q (BraceRack.mask D π y (a y)) (BraceRack.targets π y (a y))) →
+        WeightedBinaryCH q D) ∧
+     (∀ {n q k : ℕ} {D : OrientedDigraph n} {X : Type} [Fintype X] [Rack X]
+        {π : X → Fin n} {μ : X → ℝ} {C : ℝ} {w : Fin n → Fin k → List X},
+        BraceRack.Invariant μ → 0 < k → BraceRack.TraceTest q D π μ w C → C ≤ k →
+        WeightedBinaryCH q D)) ∧
+    -- (8) Module 67: discounted `κ`, quiver switches & cluster signs, alternating Hall, orbital, overlap
+    ((∀ {n q : ℕ} {D : OrientedDigraph n} {a p : Fin n → ℝ},
+        (∀ z, 0 ≤ a z) → PathProbability p →
+        (∀ r, 0 < ∑ x ∈ D.inNbrs r, p x →
+          0 < Discounted.returnLength D a r ∧
+          ENNReal.ofReal ((q : ℝ) / Discounted.returnLength D a r) ≤ Discounted.kappa D a p r) →
+        WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {s : Fin n → Fin n → Bool},
+        QuiverSwitch.Admissible D s → 0 < n → 2 ≤ q → ¬D.hasDirectedCycleLe q →
+        WeightedBinaryCH q D) ∧
+     (∀ {n q L : ℕ} {D : OrientedDigraph n} {W : QuiverSwitch.ReddeningWord D L}
+        {G : ℕ → Matrix (Fin n) (Fin n) ℤ},
+        QuiverSwitch.Tropical.ClusterSigns q W G → 0 < n → 2 ≤ q →
+        ¬D.hasDirectedCycleLe q → L ≤ n + q - 1 → WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {μ a b : Fin n → ℝ},
+        0 < n → 2 ≤ q → (∀ x, 0 < μ x) → (∀ x, AlternatingHall.Factors D μ x (a x) (b x)) →
+        (q : ℝ) - 1 < ∑ x, (AlternatingHall.P D μ a b x)⁻¹ → WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {G : Type} [Group G] [Fintype G]
+        (σ : G →* Equiv.Perm (Fin n)) (hq : 2 ≤ q), ¬D.hasDirectedCycleLe q →
+        ∀ r : Fin n, (∀ i, ∃ g, σ g r = i) →
+        1 + q * (Orbital.threshold σ hq D).outDeg r ≤ (Orbital.good D (Orbital.threshold σ hq D)).card →
+        WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ} {D : OrientedDigraph n} {I : Type} [Fintype I],
+        0 < n → 2 ≤ q → ¬D.hasDirectedCycleLe q →
+        ∀ (X : I → Finset (Fin n)) (rev : I → Bool) (t : I → ℝ),
+        (∀ i, 0 ≤ t i) → (∀ v, 1 ≤ ∑ i, if v ∈ X i then t i else 0) →
+        (∑ i, t i * Overlap.cost (if rev i then binaryReverse D else D) (X i)) <
+          ((q + 1 + (q + 2) / 2 : ℕ) : ℝ) → WeightedBinaryCH q D)) ∧
+    -- (9) Module 68: Group-Free Freiman–Plünnecke, `101`-free VC-2, `q=2` stopping module, cascaded cuts, sharp trap excess
+    ((∀ {n q d : ℕ}, 0 < n → 2 ≤ q → 1 ≤ d → ∀ (D : OrientedDigraph n),
+        DATGStrong D → ¬D.hasDirectedCycleLe q → (∀ x, d ≤ D.outDeg x) →
+        AcyclicFirstLayers D → (∀ x, (D.kOutBall 2 x).card ≤ 2 * d) →
+        ∀ f : Fin n → Fin n, (∀ x, f x ∈ D.outNbrs x ∧ Disjoint (D.outNbrs (f x)) (D.outNbrs x)) →
+        (∀ x, ∀ j, 1 ≤ j → j ≤ q → (D.kOutBall j x).card = j * d) ∧ q * d + 1 ≤ n) ∧
+     (∀ {n q : ℕ}, 0 < n → 2 ≤ q → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe q →
+        ∀ f : Fin n → Fin n, (∀ x, D.adj x (f x) = true) →
+        (∀ x y : Fin n, x ≠ y →
+          sinkChainCollisions q f x y ≤
+            (q : ℝ) * (sinkChainResidual q D f x y + sinkChainResidual q D f y x)) →
+        WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ}, 0 < n → 2 ≤ q → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe q →
+        Is101Free D → WeightedBinaryCH q D) ∧
+     (∀ {n q : ℕ}, 0 < n → 2 ≤ q → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe q →
+        Is101Free D → ∀ (w p : Fin n → ℝ), PositiveBinaryEqualizer q D w →
+        PositiveBinaryEqualizer q (binaryReverse D) p → ∑ i, w i = 1 →
+        n = 1 ∨ (n = q + 1 ∧ D.DoublyRegular 1 ∧ DATGStrong D ∧
+          ∀ i, w i = 1 / (n : ℝ) ∧ p i = 1 / (n : ℝ))) ∧
+     (∀ {n : ℕ} (D : OrientedDigraph n) (w : Fin n → ℝ),
+        PositiveBinaryEqualizer 2 D w → ∑ i, w i = 1 →
+        (∀ x y : Fin n, x ≠ y → D.adj x y = true ∨ D.adj y x = true) ∧
+        (∀ S : Finset (Fin n), S.card = 3 → IsBilateralStoppingSet D S → IsDigraphModule D S)) ∧
+     (∀ {n q : ℕ}, 2 ≤ q → ∀ (D : OrientedDigraph n), ¬D.hasDirectedCycleLe q →
+        ∀ S : Finset (Fin n), S.card = q + 1 → IsBilateralStoppingSet D S →
+        ∀ u : Fin n, u ∉ S → Disjoint (D.outNbrs u) S ∨ Disjoint (D.inNbrs u) S) ∧
+     (∀ R0 L r0 : ℕ,
+        ∑ i ∈ Finset.range (L + 1), cascadeWeight R0 L i * (r0 + i) + R0 ^ (L + 1) =
+          (R0 + 1) ^ L * (r0 + R0)) ∧
+     (∀ (u : ℝ), 0 ≤ u → u < 1 → ∀ (E L : ℕ), 1 ≤ E →
+        ∑ r ∈ Finset.range (L + 1), u ^ (r * E) + u ^ (L * E) ≤ max 2 (1 - u ^ E)⁻¹) ∧
+     (∀ {n q : ℕ}, 2 ≤ q → 2 ≤ n → ∀ (T : OrientedDigraph n), DATGStrong T → ¬T.hasDirectedCycleLe q →
+        (n = q + 1 → totalArcCount T = q + 1) ∧
+        (n = q + 2 → totalArcCount T ≤ q + 4) ∧
+        (n = q + 3 → totalArcCount T ≤ q + 8) ∧
+        (∀ r : ℕ, n = q + 1 + r → r ≤ q - 2 → 2 * (totalArcCount T - n) ≤ 5 * r ^ 2 + r)) ∧
+     (∀ (q r : ℕ) (hq : 2 ≤ q),
+        let T := sharpTrapDigraph q r hq
+        DATGStrong T ∧ ¬T.hasDirectedCycleLe q ∧
+        2 * (totalArcCount T - (q + 1 + r)) = r * (r + 3))) ∧
+    -- (10) Module 69: Unrestricted Gate 2 Construction A, `B1` equivalence, `J_q` rim cancellation, mode-locking quotient
+    ((∀ {m q : ℕ}, 2 ≤ q → ∀ (H : OrientedDigraph m), ¬H.hasDirectedCycleLe q →
+        (∀ i, (H.outNbrs i).Nonempty) → (∀ i, (H.inNbrs i).Nonempty) →
+        IsArcShortcutFreeUpTo H ((q + 1) / 2 + 1) →
+        HasMasterDNNCertOfRank H q 0 1 ∧ HasMasterDNNCert H q 1) ∧
+     (∀ {m q : ℕ}, 0 < m → 2 ≤ q → ∀ (H : OrientedDigraph m), ¬H.hasDirectedCycleLe q →
+        (∀ i, (H.outNbrs i).Nonempty) → IsArcShortcutFreeUpTo H ((q + 1) / 2 + 1) →
+        HasMasterDNNCert H q 1 ∧
+        (∀ d : ℕ, (∀ i, d ≤ H.outDeg i) →
+          (((q * d + 1) * m : ℕ) : ℝ) ≤ ∑ i, ∑ j, omegaTwin H q i j ∧ q * d + 1 ≤ m)) ∧
+     (∀ {q : ℕ}, 2 ≤ q →
+        (LiteralAllQCH q ↔ ∀ (n : ℕ) (D : OrientedDigraph n), ¬(IsB1EqualShareException q D ∧ HasSafeArc q D)) ∧
+        (LiteralAllQCH q ↔ ¬∀ (N0 : ℕ), ∃ (n : ℕ) (D : OrientedDigraph n),
+          N0 ≤ n ∧ IsUnsaturatedPrimeConnectedConstInDegB1Exception q D)) ∧
+     (∀ {q : ℕ}, 2 ≤ q →
+        2 * ((q : ℝ) + jqRho q) + jqC1 q = (q : ℝ) * jqCq q ∧ 0 < jqCq q ∧ 0 < jqBeta q) ∧
+     (∀ {n q : ℕ} (G : OrientedDigraph n) (a b : Fin n) (hab : a ≠ b),
+        let Gstar := modeLockQuotient G a b hab
+        let ι := modeLockLift a b hab
+        let φ := modeLockPhi a b hab
+        (∀ x y : Fin (n - 1), Gstar.adj x y = true → G.adj (ι x) (ι y) = true) ∧
+        (¬G.hasDirectedCycleLe q → ¬Gstar.hasDirectedCycleLe q) ∧
+        (∀ x : Fin (n - 1), Gstar.outNbrs x = φ (G.outNbrs (ι x))) ∧
+        (∀ x : Fin (n - 1), φ (Finset.univ.erase (ι x)) = Finset.univ.erase x))) :=
+  ⟨⟨fun hq hkq hf hd r => deltaOutGe3_pointwise_kBall_ge_three_k hq hkq hf hd r,
+    fun hq bad => literalFailure_has_rigid_binary_failure hq bad,
+    fun hq hx hy => calibratedDiag_equivalence hq hx hy⟩,
+   ⟨fun hn hq hf ha => noArcAbsorption_weightedCH hn hq hf ha,
+    fun a hn hq hf hfun hdag => acyclicGroupLift_weightedCH a hn hq hf hfun hdag,
+    fun S z U hz hsep hdis hexit hrows hgate hpiece =>
+      sinkGate_gluing_weightedCH S z U hz hsep hdis hexit hrows hgate hpiece,
+    fun hn hq hh hf c hstep => cyclicLayers_weightedCH hn hq hh hf c hstep,
+    fun hn hq hg hf hh htest => pathLambda_weightedBinaryCH hn hq hg hf hh htest⟩,
+   ⟨fun q D hn => cloneWaldschmidt_eq_game q D hn,
+    fun F ht => pooledTrees_weightedCH F ht,
+    fun h hf => h.weightedCH hf⟩,
+   ⟨fun hn hq hb => MoserExcess.weightedCH_of_balance hn hq hb,
+    fun hn hf rows => FiniteKernel.circularRows_weightedCH hn hf rows,
+    fun hn hu hb ds htest => SinkhornGame.scaling_weightedCH hn hu hb ds htest⟩,
+   ⟨fun hf hq hp hc => BallPin.weightedCH hf hq hp hc,
+    fun σ hq hf x y hd hu => TwoOrbit.weightedCH_of_abelian σ hq hf x y hd hu,
+    fun σ hn hq hf htest => OperatorMoment.weightedCH σ hn hq hf htest,
+    fun E a ha ha1 htest => ReturnClock.lastExit_weightedCH E a ha ha1 htest,
+    fun B htest => B.weightedCH htest⟩,
+   ⟨fun hn hq hf hle => smallOrder_weightedCH hn hq hf hle,
+    fun hn hq hf hd => subcubic_weightedCH hn hq hf hd,
+    fun h hq => h.weightedCH hq,
+    fun P hn => P.weightedCH hn,
+    fun hn hq hf hnw => QuiverCH.nonwild_weightedCH _ hn hq hf hnw⟩,
+   ⟨fun hn hq hcl => Shearer.cycle_conflict_full_weighted hn hq hcl,
+    fun hn hq ht ht' hbd => Shearer.sink_weighted hn hq ht ht' hbd,
+    fun hq hf ht hb hnn => ForwardCompression.no_null_plane_weightedCH hq hf ht hb hnn,
+    fun hn hf hfb => Dichromatic.near_full_weightedCH hn hf hfb,
+    fun π a ha h => BraceRack.local_circle_weightedCH π a ha h,
+    fun h hk ht hc => BraceRack.rack_weightedCH h hk ht hc⟩,
+   ⟨fun ha hp h => Discounted.kappa_weightedCH ha hp h,
+    fun h hn hq hf => h.weightedCH hn hq hf,
+    fun s hn hq hf hlen => s.weightedCH hn hq hf hlen,
+    fun hn hq hm h ht => AlternatingHall.weightedCH hn hq hm h ht,
+    fun _σ hq hf r ht h => Orbital.weightedCH hq hf r ht h,
+    fun hn hq hf X rev t ht hcov hlow => Overlap.fractional_cover_weightedCH hn hq hf X rev t ht hcov hlow⟩,
+   ⟨fun hn hq hd D hstr hfree hdeg hacyc h2ball f hf =>
+      let h := groupFree_zeroExcess_directed_freiman_plunnecke hn hq hd D hstr hfree hdeg hacyc h2ball f hf
+      ⟨h.2.2.2.1, h.2.2.2.2⟩,
+    fun hn hq D hfree f hf hcond =>
+      (groupFree_sinkChain_quadIdentity_and_fiberSOS hn hq D hfree f hf).2.2 hcond,
+    fun hn hq D hfree h101 => is101Free_weightedBinaryCH hn hq D hfree h101,
+    fun hn hq D hfree h101 w p hw hp hsum =>
+      is101Free_positiveTight_classification hn hq D hfree h101 w p hw hp hsum,
+    fun D w hw hsum => q2_positiveTight_isTournament_and_bilateralStopping_isModule D w hw hsum,
+    fun hq D hfree S hScard hstop => bilateralStopping_gCycle_oneSided_partition hq D hfree S hScard hstop,
+    fun R0 L r0 => (geometric_cascaded_prefix_cut_identities_and_row_bill R0 L r0).2.2.2.1,
+    fun u hu0 hu1 E L hE => (terminal_sample_reuse_algebraic_bound_and_degeneracy.1 u hu0 hu1 E L hE).2,
+    fun hq hn T hstr hfree =>
+      let h := strong_qfree_trap_excess_sharp_r0_r1_r2_and_general hq hn T hstr hfree
+      ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩,
+    fun q r hq => sharpTrapDigraph_strong_qfree_and_exact_excess q r hq⟩,
+   ⟨fun hq H hfree hsink hsrc hsf => masterDNN_predecessorRerouting_posInDeg_shortcutFree hq H hfree hsink hsrc hsf,
+    fun hm hq H hfree hsink hsf => masterDNN_constructionA_sinkless_shortcutFree_allQ hm hq H hfree hsink hsf,
+    fun hq => literalAllQCH_iff_no_unsaturated_B1_exception hq,
+    fun hq =>
+      let h := jq_exact_rim_cancellation_allQ hq
+      ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.1⟩,
+    fun G a b hab =>
+      let h := modeLockQuotient_homomorphism_qfree_and_deletion.{0} (q := _) G a b hab
+      ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩⟩⟩
+
 /-! ==========================================================================
-    §6B. Curated Non-Redundant Live CH Closure Gates (EXACTLY 17 `done` lines!)
+    §6B. Curated Non-Redundant Live CH Closure Gates (EXACTLY 18 `done` lines!)
 
     Everything in §§1–5 and §6A above is 100% proved with ZERO `sorry`, ZERO
     warnings, and axioms strictly within `[propext, Classical.choice, Quot.sound]`.
     Running `lean` on `LeanCH/DATG/Capstone.lean` intentionally fails EXACTLY at
-    the seventeen 100%-unrefuted `done` lines below, grouped into three orthogonal
+    the eighteen 100%-unrefuted `done` lines below, grouped into three orthogonal
     frontiers:
-      • Frontier I   (Gates 1–8, 17): Unrestricted All-`q` `LiteralAllQCH q` & All-Degree Regular `CH(q)`
+      • Frontier I   (Gates 1–8, 17–18): Unrestricted All-`q` `LiteralAllQCH q` & All-Degree Regular `CH(q)`
       • Frontier II  (Gates  9–13): Unrestricted `LiteralCH3` & `LiteralAllQCH 4`
       • Frontier III (Gates 14–16): All-`n` Weighted-Eulerian & Regular `CH(4)`
     ========================================================================== -/
 
-/-! ### Frontier I — Unrestricted All-`q` `LiteralAllQCH q` & All-Degree Regular `CH(q)` [9 Gates] -/
+/-! ### Frontier I — Unrestricted All-`q` `LiteralAllQCH q` & All-Degree Regular `CH(q)` [10 Gates] -/
 
 /-- **LIVE GATE 1 (Unrestricted All-`q` `LiteralAllQCH q` via Compressed-Depth Restricted Word Bound — §5.26C):**
     Fails at `done` with an explicit finite strongly connected induced antichain `A` of size
@@ -1041,16 +1374,20 @@ theorem LiteralAllQCH_via_CompressedRestrictedWordBound {q : ℕ} (hq : 3 ≤ q)
   intro N hN k B t m S hPred
   done
 
-/-- **LIVE GATE 2 (NEW — Unrestricted All-`q` `LiteralAllQCH q` via Blowup-Invariant `(MASTER-DNN)` Conic Closure — §5.31D):**
+/-- **LIVE GATE 2 (Unrestricted All-`q` `LiteralAllQCH q` via Blowup-Invariant `(MASTER-DNN)` Conic Closure — §5.31D / §5.37):**
     Blowup-invariant Doubly-Nonnegative (`PSD ∩ NN`) conic gate (`HasMasterDNNCert H q 1`):
     fails at `done` with a finite `QFree(q)` oriented digraph `H` (`q ≥ 2`, `δ⁺(H) ≥ 1`), targeting
     a row-stochastic nonnegative matrix `Q` (`Q ≥ 0, Q 1 = 1`) and symmetric PSD matrix `P ⪰ 0`
     such that `(Q(I + qA) + (I + qA)ᵀ Qᵀ + P)_{ij} ≤ Ω_q^{twin}(i, j) + Ω_q^{twin}(j, i)`!
     Implies BOTH `UnifTwinQHolds q` AND full unrestricted `LiteralAllQCH q` (`∀ q ≥ 2`) in 2 lines!
-    100% immune to the `1,106`-vertex non-PSD linear refutation of `Conj MASTER-Q-4on3` (`X_{vv} = 0 < X_{iv}`),
-    and ALREADY unconditionally proved on ALL shifted-hole cyclic blowups `C_L^{1..k}[H]`,
-    ALL `F_q` (`∀ q ≥ 3`, 100% symbolic Rank-1!), ALL high-girth `δ^± ≥ 1` digraphs (`HIGH-GIRTH-MQ`),
-    and closed under arbitrary recursive lexicographic substitution & port-bridge module gluing! -/
+    100% immune to BOTH the `1,106`-vertex non-PSD linear refutation of `Conj MASTER-Q-4on3`
+    (`X_{vv} = 0 < X_{iv}`) AND the `D98` forward-supported `B3` refutation (`q ≥ 5`), and ALREADY
+    unconditionally proved on ALL sinkless `((q+1)/2 + 1)`-shortcut-free `QFree(q)` digraphs via
+    Construction A incidence-packing difference-square Gram (and at PSD rank 0 on all
+    positive-indegree shortcut-free junctions — Module 69), ALL shifted-hole cyclic blowups
+    `C_L^{1..k}[H]`, ALL `F_q` (`∀ q ≥ 3`, 100% symbolic Rank-1!), ALL high-girth `δ^± ≥ 1`
+    digraphs (`HIGH-GIRTH-MQ`), and closed under arbitrary recursive lexicographic substitution
+    & port-bridge module gluing! -/
 theorem LiteralAllQCH_via_MasterDNN (q : ℕ) (hq : 2 ≤ q) :
     UnifTwinQHolds q ∧ LiteralAllQCH q := by
   refine masterDNN_implies_unifTwinQ_and_literalAllQCH.2 q hq ?_
@@ -1150,6 +1487,17 @@ theorem RegularAllQCH_via_MaxTauStar :
 theorem LiteralAllQCH_via_TightTwinFree (q : ℕ) (hq : 2 ≤ q) : LiteralAllQCH q := by
   apply (literalAllQCH_iff_tightTwinFree hq).mpr
   rintro n d hd hn D hs hf hr ⟨u, v, huv, hout, hin⟩; clear hin
+  done
+
+/-- **LIVE GATE 18 (NEW — Unrestricted All-`q` `LiteralAllQCH q` via `B1` Equal-Share Rigidity — §5.37 / `DATG 109` Thm 8):**
+    Exact equivalence of unrestricted all-`q` CH (`q ≥ 2`) to the absence of arbitrarily large
+    unsaturated, prime, common-successor-connected, constant-indegree, non-outregular `B1`
+    equal-share exceptions (`literalAllQCH_iff_no_unsaturated_B1_exception`, Module 69).
+    Fails at `done` with an arbitrary-order family of such exceptions (`∀ N0, ∃ n ≥ N0, ...`),
+    targeting `False`. -/
+theorem LiteralAllQCH_via_B1EqualShareRigidity (q : ℕ) (hq : 2 ≤ q) : LiteralAllQCH q := by
+  refine (literalAllQCH_iff_no_unsaturated_B1_exception hq).2.mpr ?_
+  intro hInf
   done
 
 /-! ### Frontier II — Unrestricted `LiteralCH3` & `LiteralAllQCH 4` [5 Gates] -/
