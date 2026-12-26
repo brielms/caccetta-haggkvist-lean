@@ -1,0 +1,35 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# PURE DATG PILLAR 84 — ALL-$q$ CLOSURE STRIKE #8: COMPLETE ALL-$q$ PRIME-ORDER THREE- AND FOUR-ORBIT ACTIONS, COMPOSITE ABELIAN THREE-ORBIT CLOSURE VIA KNESER TOWERS, & MULTI-WORD FROBENIUS PROJECTIONS
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ non-Eulerian micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Read Pillar 71 (`research/dag_ch/astra_datg71_two_cell_bipartite_and_low_color_quotient_ch_allq/report.md`) and **Pillar 79** (`research/dag_ch/astra_datg79_nonbipartite_twocolor_mixed_walks_and_three_orbit_ch_allq/report.md`) FIRST! Build directly on Pillar 79's exact theorems without re-proving them.
+- Every theorem, counterexample, separation, and rigidity result must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, exact search, construction, and separation MUST be verified by a standalone pure-exact Python script `verify_astra_datg84.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg84_prime_order_k_orbit_and_abelian_three_orbit_strike8_allq/verify_astra_datg84.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Core Direct All-$q$ Closure Mandate (Follow Pillar 79's Exact Breakthroughs!)
+
+Pillar 79 just proved **UNCONDITIONAL weighted all-$q$ CH for every three-orbit action of a prime-order group at $q \ge 6$** (`Thm 4.5`), closed cyclic-center full heavy stars for all $q\ge 2$ (`Thm 4.4`), pinned composite Abelian three-orbit failures into the razor-thin residue window $h \le N\bmod q < (2q+1)/3$ with $|S_{ij}+S_{ji}|/s = 2m+1$ (`Cor 4.6`), and introduced the multi-cell Ning and short-word Frobenius-projection certificates (`Thms 6.1–6.2`). NOW PUSH THESE ALL THE WAY:
+
+1. **GATEWAY 1 — Close Prime-Order Three-Orbit Actions for ALL $q \ge 2$ (Finishing $q = 3, 4, 5$!) AND Push Prime-Order Actions to $k = 4$ Orbits (and Arbitrary $k$ Orbits!) for All $q$:**
+   - **(1A) Finishing Prime-Order 3-Orbit Actions for $q = 3, 4, 5$:** Using Cauchy–Davenport + Vosper's theorem (exact characterization of $|A+B| = |A|+|B|-1$ in $\mathbb F_p$!) + Kneser/Kemperman + the interval-sum contradiction of Pillar 79 `(4.54)`, **CLOSE EVERY remaining prime-order 3-orbit action at $q = 3, 4, 5$** (making prime-order 3-orbit weighted CH 100% UNCONDITIONAL FOR EVERY $q \ge 2$!!).
+   - **(1B) Prime-Order FOUR-Orbit (and Arbitrary $k$-Orbit!) Actions ($\forall q$):** Extend Pillar 79's prime-order additive-combinatorial engine (`Thm 4.5` + Vosper interval rigidity + multi-length cycle charging) to **4-orbit actions of a group of prime order $\mathbb Z/p\mathbb Z$** (arbitrary internal and cross masks!), and determine how far the prime-order additive closure extends to **arbitrary $k$ orbits** (e.g., all $k$-orbit prime-order actions for $q \ge f(k)$, or all heavy-digraph topologies: tournaments/stars/cycles/bipartite-heavy/complete-heavy)! Give exact tight boundaries!
+2. **GATEWAY 2 — Attacking Composite-Order Finite Abelian Three-Orbit Actions (Smashing Pillar 79 `Cor 4.6`'s Narrow Residue Window via Kneser–Kemperman Quotient Towers!):**
+   - Look at Pillar 79 `Cor 4.6` & `Thm 4.2`: in ANY composite Abelian 3-orbit failure (under the mutual-heavy / $H_{ij}+H_{ji}\le 0$ regime, AND also investigate the asymmetric heavy-triangle regime!), there MUST exist a mutual heavy pair whose sumset $P = S_{ij} + S_{ji}$ has full period $H_0$ of index $N = n/s = qm + t$ with **$h \le t < (2q+1)/3$** and **$|P|/s = 2m+1$**!
+   - **PUSH KNESER/VOSPER/KEMPERMAN QUOTIENT-TOWER INDUCTION ALL THE WAY HERE!** Notice that in the quotient $\mathcal G/H_0$, $\bar P$ is APERIODIC with $|\bar P| = 2m+1 = |\bar S_{ij}| + |\bar S_{ji}| - 1$ (EXACT Kemperman criticality in $\mathcal G/H_0$!!). By **Kemperman's Structure Theorem** (or Grynkiewicz's exact classification of critical pairs in finite Abelian groups!), $\bar S_{ij}, \bar S_{ji}$ MUST be either **arithmetic progressions of the same difference**, or **quasi-periodic decompositions modulo a smaller subgroup $K_1$**, etc.!
+   - Use Kemperman's critical-pair structure + Pillar 79's Small-Defect Lemma + quotient-tower induction to **CLOSE AS LARGE A SWATH AS POSSIBLE (ideally ALL!) of composite-order Abelian 3-orbit actions** — OR pinpoint the exact surviving arithmetic/tower configuration with complete rigor and exact proofs!
+3. **GATEWAY 3 — Strengthening Multi-Word Frobenius Projections (`P79 Thm 6.2`), Nonlinear/Bilinear Tensor Projections, & Symmetric 2-Cell / 3-Cell Realizability:**
+   - Develop **AT LEAST TWO genuinely new natively all-$q$ ($q \ge 2$) weighted CH certificates** extending Pillar 79's two-cell and multi-cell equitable machinery (for instance: (i) **coupled multi-cell Frobenius-Gram / Schur-complement mixed-walk certificate** coupling multiple non-orthogonal walk-word subspaces across cells without assuming group symmetry, and (ii) **Kemperman/Kneser quotient-tower / generalized periodic-reach certificate** for non-group equitable partitions or multi-orbit actions) — with **exact positive-equality rigidity characterizations**!
+   - Prove **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (including strong primes defeating BOTH uniform vertex AND uniform color duals AND Pillar 79's single-projection / two-cross-step tests where applicable!).
+4. **Honest Scope & Next Bottleneck:**
+   - Clearly delineate what is 100% unconditionally proved across all $q \ge 2$ vs. what survives (e.g., general non-Abelian 3-orbit, unrestricted $k$-orbit prime-order, general 2-cell non-group symmetric realizability).
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg84_prime_order_k_orbit_and_abelian_three_orbit_strike8_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and brutally honest scope statements.
+2. `verify_astra_datg84.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.

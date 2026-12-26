@@ -1,0 +1,35 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# PURE DATG PILLAR 89 — DIRECTED BIRATIONAL GEOMETRY, NEWTON–OKOUNKOV BODIES, CREMONA SCORE MAPS & SEGRE CLASSES ON `QFree(q)` ($\forall q \ge 2$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Every theorem, identity, separation, and blindness result must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, parametric check, separation family, and blindness pair MUST be verified by a standalone pure-exact Python script `verify_astra_datg89.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg89_directed_birational_newton_okounkov_cremona_allq/verify_astra_datg89.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Scope & Core Research Program (Build a Complete, Self-Contained Sovereign Pillar!)
+
+Develop the **Directed Birational Geometry, Cremona / Projective Score Maps, Base-Locus Segre Classes, and Newton–Okounkov Bodies** of `QFree(q)` ($q \ge 2$) digraphs (interfacing cleanly with Pillars 19, 27, 40, 61, 75, and 81 without duplicating them):
+
+1. **Directed Projective Score Maps, Cremona Transformations, Base Loci & Segre/Chern Classes on `QFree(q)`:**
+   - Study the rational maps on $\mathbb P^{n-1}$ induced by $D \in \mathrm{QFree}(q)$: the reciprocal-score / Cremona composition $\Phi_D(x) = [((I+qA)x)_i^{-1}]$ and its adjoint/homological linear systems of directed $k$-step neighborhoods and $g$-cycles!
+   - Compute exact **birational/algebraic degrees $\deg(\Phi_D^m)$**, **indeterminacy / base-locus schemes $\operatorname{Bs}(\Phi_D)$**, **Hilbert–Samuel multiplicities**, and **Fulton–MacPherson Segre classes** of the directed score base locus on tight intervals $I(qd+1, d)$ and cyclic towers $C_g^{\circ m}$, pinpointing exact $q$-freeness obstructions!
+2. **Directed Newton–Okounkov Bodies $\Delta_\nu(D)$, Valuation Semigroups & Operadic Substitution:**
+   - Construct **valuation semigroups $S_\nu(D)$ and Newton–Okounkov bodies $\Delta_\nu(D)$** (with respect to directed topological/cyclic/flag valuations $\nu$) for the directed score-linear-series and directed walk-section rings of `QFree(q)`!
+   - Prove exact **operadic substitution laws** on arbitrary heterogeneous substitutions $G[H_1, \dots, H_m]$ for Newton–Okounkov bodies, volumes / Fujita–Kaveh–Khovanskii asymptotics, base-locus Segre degrees, and Cremona dynamical degrees!
+3. **Birational / Seshadri-Constant / Newton–Okounkov Formulation of the Weighted All-$q$ CH Score Game:**
+   - Relate weighted all-$q$ CH (`v_q(D) <= 1`) and positive-tight rigidity directly to **directed Seshadri constants**, **base-locus multiplicity / nef-threshold inequalities**, and **Newton–Okounkov slice / width projections**!
+4. **At Least TWO Genuinely New Weighted All-$q$ CH Criteria from Birational / Newton–Okounkov / Seshadri Structure ($\forall q \ge 2$):**
+   - Prove at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH sufficiency criteria (`v_q(D) <= 1`) arising authentically from directed Seshadri constants / base-locus Segre-multiplicity bounds, Newton–Okounkov body slice/volume inequalities, or Cremona contraction invariants — with **exact positive-equality rigidity characterizations**!
+   - Prove **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (comparing cleanly against uniform duals, Pillar 19 polyhedral/Lorentzian volumes, Pillar 27 Waldschmidt/symbolic powers, Pillar 75 Newton volumes, and separating your two criteria from each other in BOTH directions!).
+5. **Exact Newton–Okounkov Body & Birational-Degree Blindness + Minimal Recovery Theorems ($\forall q \ge 2$):**
+   - Construct an explicit all-$q$ family of non-isomorphic, non-opposite **strong `QFree(q)` digraphs** sharing identical Newton–Okounkov bodies $\Delta_\nu(D)$, identical Hilbert–Samuel/Segre base-locus degrees, and identical Cremona degree sequences $\deg(\Phi_D^m)$ while strictly separating $v_q(D^+)$ vs. $v_q(D^-)$, AND prove the exact minimal extra birational/valuation datum that recovers $v_q(D)$!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg89_directed_birational_newton_okounkov_cremona_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg89.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
