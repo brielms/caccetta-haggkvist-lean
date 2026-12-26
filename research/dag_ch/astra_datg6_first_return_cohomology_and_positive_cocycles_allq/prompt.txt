@@ -1,0 +1,52 @@
+You are Astra 6.3 Ultra operating autonomously on the Directed Algebraic & Topological Graph Theory (DATG) & All-$q$ Caccetta-Haggkvist (CH) research repository `/mnt/c/Users/briel/OneDrive/Documents/lean-ch`.
+
+### Mission — Pure DATG Pillar 6: Tropical / Superadditive $q$-Shortcut Cocycles, Arc-Precedence Posets, & Global First-Return Homology for All-$q$ Weighted CH
+
+**MANDATORY STRATEGIC FOCUS (PURE DATG + ALL-$q$ CH ONLY!):**
+- Build directly on **DATG Pillar 1** (`research/dag_ch/astra_datg1_glmy_path_homology_and_directed_hodge_allq/report.md`, §§7–10), staying **100% natively ALL-$q$ ($q \ge 2$)** and **purely algebraic/topological**!
+- **STRICTLY FORBIDDEN:** No `q=3` or `q=4` non-Eulerian micro-casework, no decimal-chasing constant tweaks, no single-rung climbing.
+
+### The Breakthrough Opening from DATG Pillar 1
+Read `research/dag_ch/astra_datg1_glmy_path_homology_and_directed_hodge_allq/report.md` (§§7, 9, 10) carefully!
+In `DATG #1`, two remarkable all-$q$ structures emerged:
+1. **Theorem 7.1 (5-Line Greedy Walk via Closed Cochain $\alpha > 0$):** Any strictly positive arc cochain $\alpha > 0$ satisfying linear shortcut closure $B^*\alpha = 0$ ($\alpha(x_0, x_j) = \sum_{i=0}^{j-1} \alpha(x_i, x_{i+1})$ along every $j$-path $2 \le j \le q$ with shortcut $x_0 \to x_j$) IMMEDIATELY proves **FULL WEIGHTED ALL-$q$ CH** ($\min_x(w_x + q w(O(x))) \le W$ for every $w \ge 0$) by starting at $x_0 = \arg\max w_x$ and greedily following the $\alpha$-maximum outgoing arc for $q$ steps!
+   - **CRUCIAL OBSERVATION:** In `DATG #1 §7.2`, the ONLY obstruction to linear equality $B^*\alpha = 0$ was a **coned internal cycle** (like $C_h$ inside a module sending to an external vertex $y$), where $\partial_2 \sum [x_i, x_{i+1}, y] = Z$ forces $\sum_{Z} \alpha = 0$!
+   - **YET LOOK AT THE ACTUAL PROOF OF THEOREM 7.1:** The 5-line greedy-walk proof **NEVER USED LINEAR EQUALITY $\alpha(x_0, x_j) = \sum \alpha$!!** All it used was the **TROPICAL / ORDER-THEORETIC SHORTCUT-DOMINANCE CONDITION**:
+     - **(Strong Tropical / Superadditive Cocycle):** $\alpha(x_0, x_j) > \max\{\alpha(x_0, x_1), \dots, \alpha(x_{j-1}, x_j)\}$ (or even weaker: **First-Arc Dominance** $\alpha(x_0, x_j) > \alpha(x_0, x_1)$, OR **Greedy-Path Shortcut Dominance**: along any greedy path $x_0 \to \dots \to x_k$, no shortcut $x_i \to y$ from an earlier step can lose to $x_i \to x_{i+1}$!).
+     - Notice: on a coned internal cycle $C_h \to y$, setting $\alpha(x_i, y) = 2 > 1 = \alpha(x_i, x_{i+1})$ **SATISFIES FIRST-ARC & SUPERADDITIVE DOMINANCE EFFORTLESSLY** (zero cycle conflict!) — shattering the `§7.2` linear obstruction!
+2. **Theorem 9.1 & Eq. (22) (The Filtered First-Return Complex $\mathcal{R}_x(L)$):**
+   - $D$ is $q$-free $\iff \bigoplus_x H_0(\mathcal{R}_x(q)) = 0$, and at $g_x = q+1$, $\beta_{q-1}(\mathcal{R}_x(q+1)) > (d-2)(d-1)^{q-1} \implies n \ge qd+1$!
+   - On tight interval circulants $I(qd+1, d)$, $\mathcal{R}_x(q+1)$ is shellable with $\beta_0 = 1$ and unique reduced Betti $\widetilde{\beta}_{q-1} = \binom{d-1}{q}$!
+
+### Concrete Pure-DATG & All-$q$ Research Targets
+
+**Target 1 — Tropical / Superadditive / Order-Theoretic $q$-Shortcut Cocycles for All-$q$ Weighted CH ($\forall q \ge 2$):**
+- **1A (Exact Hierarchy of Tropical Arc-Precedence Conditions):** Define the **arc-precedence digraph** $\mathcal{P}_q(D)$ on vertex set $E(D)$:
+  - **(Variant A — Strict First-Arc Dominance):** draw a precedence edge $(x_0 \to x_1) \prec (x_0 \to x_j)$ whenever there is a directed path $x_0 \to x_1 \to \dots \to x_j$ ($2 \le j \le q$) with shortcut $x_0 \to x_j$!
+    - **CHECK IMMEDIATELY:** Does acyclicity of $\mathcal{P}_q(D)$ (i.e., existence of $\alpha : E \to \mathbb{R}$ with $\alpha(x_0, x_j) > \alpha(x_0, x_1)$ — notice it's **LOCAL AT EACH VERTEX $x_0$!!** Wait: $(x_0, x_1)$ and $(x_0, x_j)$ share the SAME tail $x_0$!! So Variant A is JUST saying that for every vertex $x_0$, the out-neighborhood $O(x_0)$ has an acyclic relation "$x_1$ reaches $x_j$ in $\le q-1$ steps"! Wait: if $O(x_0)$ contains a directed cycle $C$ of length $\ge q+1$, then along $C$ each vertex reaches the next in 1 step $\le q-1$, creating a cycle in $\mathcal{P}_q(D)$ inside $O(x_0)$!!).
+    - **HOLD EVERYTHING — CHECK THAT!** What if instead we only require **AT LEAST ONE** maximal-$\alpha$ arc at each step (a **selected successor function** $\sigma : V \to V$ with $x \to \sigma(x)$!) such that $\sigma^0(x), \dots, \sigma^{q-1}(x)$ have pairwise disjoint out-neighborhoods — OR **Global Superadditive / Min-Plus / Tropical Cocycles** $\alpha(x_0, x_j) \ge \sum_{i=0}^{j-1} \alpha(x_i, x_{i+1})$ vs. **Linear $B^*\alpha = 0$ on PRIME `QFree(q)` digraphs**?!
+  - **Test BOTH rigorously:**
+    1. **Prime Linear Cochain Question (`DATG #1 §10.1`):** Does EVERY **prime** (module-free) `QFree(q)` digraph admit a strictly positive linear $q$-shortcut closed cochain $\alpha > 0$ ($B^*\alpha = 0$), OR construct the **minimal prime `QFree(q)` digraph** supporting a nonzero nonnegative circulation $z \ge 0$ in $\operatorname{im} B$ (and classify the exact topological/homological obstruction on prime graphs!)?
+    2. **Relaxed / Tropical / Weighted-Walk Generalizations of `DATG #1 Thm 7.1`:** Formulate and prove the **sharpest possible all-$q$ weighted CH theorem** generalizing `Thm 7.1` beyond $B^*\alpha = 0$ — e.g.:
+       - Superadditive cocycles ($\alpha(x_0, x_j) \ge \sum_{i=0}^{j-1} \alpha(x_i, x_{i+1})$ with $\alpha > 0$),
+       - **Vertex-local selected-successor / out-neighborhood sink-or-acyclic-subset cocycles**,
+       - **Randomized / Markovian / Fractional tropical cocycles** (replacing the deterministic greedy choice $\arg\max \alpha$ by a stochastic kernel $P_{xy}$ maximizing expected $\alpha$-drift so cycles in $O(x)$ don't deadlock!),
+       - Exact Farkas / Gale duality characterizing when a `QFree(q)` digraph admits a superadditive cocycle vs. a linear closed cocycle!
+
+**Target 2 — Global First-Return Homology $\mathcal{R}_x(L)$ & Higher-Level / Unrooted Return Complexes ($\forall q \ge 2$):**
+- Push `DATG #1 §9`'s brand-new **First-Return Complex $\mathcal{R}_x(L)$** deeper as a sovereign DATG topological invariant:
+  1. **Unrooted / Global Return Complex $\mathcal{R}(D; L)$ & Persistent Return Homology:** As $L$ increases from $q+1, q+2, \dots$, study the **persistence module** $H_*(\mathcal{R}_x(q+1)) \to H_*(\mathcal{R}_x(q+2)) \to \dots$ (and the unrooted cyclic return complex $\mathcal{R}_{\mathrm{cyc}}(D; L)$ modulo cyclic shift!).
+  2. **All-$q$ Topological CH Theorems from Return Complexes:** Can you strengthen `DATG #1 Eq. (22)` ($\beta_{q-1}(\mathcal{R}_x(q+1)) > (d-2)(d-1)^{q-1} \implies n \ge qd+1$) by summing / averaging over ALL roots $x \in V$ (or combining $\mathcal{R}_x(q+1)$ with $\mathcal{R}_x(q+2), \dots$ or with Euler characteristics / $f$-vectors / Cohen-Macaulay / shellability of the return poset)?
+  3. **Exact Return Homology of Cayley / Vertex-Transitive / Circulant Families:** Compute and prove exact closed formulas for $\mathcal{R}_x(q+1)$ on broader all-$q$ families (e.g., multi-step circulants, Cartesian/lexicographic products, $q$-free Cayley digraphs on $\mathbb{Z}_n$ or non-Abelian groups, and prime tight graphs)!
+
+### Deliverables & Strict Hygiene
+1. Write a deep, publication-grade mathematical report (ready for the DATG Monograph!) to:
+   `research/dag_ch/astra_datg6_first_return_cohomology_and_positive_cocycles_allq/report.md`
+2. Write a standalone, deterministic, exact-arithmetic (integer / `fractions.Fraction`, zero float-only proofs) verification script to:
+   `research/dag_ch/astra_datg6_first_return_cohomology_and_positive_cocycles_allq/verify_astra_datg6.py`
+3. **Mandatory runtime & memory discipline:**
+   - Run verification with:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg6_first_return_cohomology_and_positive_cocycles_allq/verify_astra_datg6.py`
+   - Keep peak Python memory usage strictly under **600 MB**.
+   - Must exit with code `0`, `0` warnings, and no `__pycache__`.
+4. **Brutal honesty:** Distinguish clearly between all-$q$ proofs, exact prime obstructions, finite checks, and open conjectures.
