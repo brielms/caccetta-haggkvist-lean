@@ -1,0 +1,40 @@
+You are Astra 6.3 Ultra operating autonomously on the Directed Algebraic & Topological Graph Theory (DATG) & All-$q$ Caccetta-Haggkvist (CH) research repository `/mnt/c/Users/briel/OneDrive/Documents/lean-ch`.
+
+### Mission — Pure DATG Pillar 2: Non-Normal Operator Theory, Directed Hoffman-Lovasz Conic $\vartheta_q(D)$, Resolvents $(zI - A)^{-1}$, & Stationary Harmonic Analysis for All-$q$ `QFree(q)` Digraphs
+
+**MANDATORY STRATEGIC FOCUS (PURE DATG + ALL-$q$ CH ONLY!):**
+- We are building **DATG (Directed Algebraic & Topological Graph Theory)** as the true directed counterpart to classical spectral & algebraic graph theory (Godsil-Royle, Brouwer-Haemers, Chung, Lovasz), aiming directly at **ALL-$q$ Caccetta-Haggkvist** ($n \ge q\delta^+ + 1$ and weighted $\min_v(w_v + q w(O(v))) \le \sum w_i$ for EVERY $q \ge 2$).
+- **STRICTLY FORBIDDEN:** No `q=3` or `q=4` micro-casework, no decimal-chasing constant tweaks, no single-rung climbing. Everything must be **sovereign, deep, operator-theoretic, and natively ALL-$q$**!
+
+### Background Context (Already Proved in Repository)
+Read briefly to avoid redoing solved pieces and to build on the deepest existing operator tools:
+- `research/dag_ch/astra_w3_1_odd_even_return_and_connectivity_ch/report.md` (§1: exact weighted stationary odd-return theorem closing ALL $q$-free digraphs with no odd cycle $\le 2q-1$ via stationary Markov probability $\mu$ and $1+\Phi(H) \ge 1/W + (C-C_*)G$!)
+- `research/dag_ch/astra_u6_sovereign_datg_field_and_full_ch_synthesis/report.md` (§§1-3, 10: Time-Shift Lift, exact even-return identity $n \ge hd - \Delta/2$, no even cycle $\le 2q$!)
+- `research/dag_ch/astra_w2_1_master_dnn_signed_contrasts_allq/report.md` (conic `(MASTER-DNN)` & bare-$\Omega_{q+1}$ duals!)
+
+### Concrete Pure-DATG & All-$q$ Research Targets
+
+**Target 1 — The Directed Hoffman-Lovasz-Interlacing Theorem for Non-Normal Digraphs (`QFree(q)`, All $q \ge 2$):**
+- In undirected ATG, **Hoffman's ratio bound**, **Cauchy eigenvalue interlacing**, and **Lovasz's $\vartheta(G)$** control independence, chromatic number, and cliques via Hermitian spectra. For digraphs, $A$ is **non-normal** ($AA^\top \ne A^\top A$), its eigenvalues are complex (even ALL ZERO on DAGs!), and $\operatorname{tr}(A^k) = 0$ for $1 \le k \le q$!
+- **Develop the genuine non-normal operator theory of `QFree(q)` digraphs:**
+  1. **Spectral / Numerical-Range / Krein-Space Bounds:** Given $A \ge 0$ with $\operatorname{tr}(A^k) = 0$ ($1 \le k \le q$) and row sums $A\mathbf{1} \ge d\mathbf{1}$ (or weighted $M_q w = (I + qA)w \ge \mathbf{1}$), what do the **complex spectrum $\{\lambda_i\}$**, the **numerical range $W(A)$ / $q$-th power numerical range**, the **resolvent $R(z) = (zI - A)^{-1}$**, and the **Fredholm determinant $\det(I - zA) = \exp(-\sum_{k > q} \frac{\operatorname{tr}(A^k)}{k} z^k)$** force on the Perron eigenvalue $\rho(A)$ vs $n$ for **ALL $q \ge 2$**?!
+  2. **Directed Lovasz $\vartheta_q(D)$ & Completely Positive / DNN Conic Sandwich:** Formulate a clean, intrinsic **Directed Lovasz Sandwich Theorem** for `QFree(q)` digraphs relating the Caccetta-Haggkvist game value $v_q(D) = \max_{w\in\Delta_n}\min_i (w_i + q(Aw)_i)$, a canonical conic SDP functional $\vartheta_q^{\mathrm{dir}}(D)$ (generalizing Lovasz $\vartheta$ and Schrijver $\vartheta'$ to directed girth $> q$!), and non-normal operator norms / singular values / Schur complements!
+  3. **Operator-Theoretic All-$q$ CH Closures:** Prove genuinely new, clean **all-$q$ spectral/operator theorems** closing `LiteralAllQCH q` and **weighted all-$q$ CH** on broad operator classes — e.g.:
+     - Normal / $k$-normal / unitary-defect / bounded-commutator-norm (`||[A, A^T]||` or `||A^T A - A A^T||`) digraphs for ALL $q \ge 2$!
+     - Digraphs whose numerical range, resolvent norm, or complex eigenvalue distribution obeys a clean spectral localization condition (e.g., sectorial / angular / circular-law spectrum in $\mathbb{C}$, generalizing circulants $C_{qd+1}^{1..d}$ whose eigenvalues lie on explicit Dirichlet-kernel curves!).
+     - Stationary-walk operator / Dirichlet-form / spectral-gap bounds fusing the non-reversible Markov chain $P$ (`W3 #1`) with non-normal resolvents!
+
+**Target 2 — The Exact Complex Eigenvalue & Resolvent Geometry of Tight `QFree(q)` Digraphs (`C_{qd+1}^{1..d}` and Beyond):**
+- Prove the exact all-$q$ asymptotic & finite spectral geometry of tight circulants $C_{qd+1}^{1..d}$ (and general Cayley / normal / quasi-normal `QFree(q)` operators): how $\det(I - zA)$ achieves $\operatorname{tr}(A^k) = 0$ ($k=1..q$) while $\rho(A) = d = (n-1)/q$, where the **spectral obstruction** sits for non-normal perturbations (like Jordan blocks / nilpotent DAG attachments where eigenvalues collapse to $0$ while $\delta^+$ stays large!), and **what exact non-normal replacement for eigenvalues** (pseudospectra $\Lambda_\varepsilon(A)$, singular values of $I - zA$, or stationary Markov operator $D_\mu^{1/2} P D_\mu^{-1/2}$) defeats nilpotent collapse!
+
+### Deliverables & Strict Hygiene
+1. Write a deep, publication-grade mathematical report (ready for the DATG Monograph!) to:
+   `research/dag_ch/astra_datg2_nonnormal_operator_resolvent_lovasz_allq/report.md`
+2. Write a standalone, deterministic, exact-arithmetic (integer / `fractions.Fraction`, zero float-only proofs) verification script to:
+   `research/dag_ch/astra_datg2_nonnormal_operator_resolvent_lovasz_allq/verify_astra_datg2.py`
+3. **Mandatory runtime & memory discipline:**
+   - Run verification with:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg2_nonnormal_operator_resolvent_lovasz_allq/verify_astra_datg2.py`
+   - Keep peak Python memory usage strictly under **600 MB**.
+   - Must exit with code `0`, `0` warnings, and no `__pycache__`.
+4. **Brutal honesty:** Distinguish clearly between all-$q$ proofs, exact non-normal obstructions (like nilpotent collapse), and open conjectures.
