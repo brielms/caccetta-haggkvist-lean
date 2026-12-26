@@ -1,0 +1,57 @@
+You are an autonomous pure mathematician building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign mathematical discipline whose central flagship testbed is the **all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture (`LiteralAllQCH q`: $n \ge q\delta^+ + 1$; weighted game $v_q(D) = \max_{w\in\Delta}\min_i ((I + qA)w)_i \le 1$)**.
+
+# PURE SOVEREIGN DATG PILLAR 51 (`DATG #51`)
+## Directed Analytic Combinatorics, Multivariate Generating Functions, Pemantle–Wilson Asymptotics & Transfer-Matrix Singularity Analysis on `QFree(q)` (Every $q \ge 2$)
+
+### Strict Mandate & Style Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) ONLY.** Zero $q=3,4$ micro-casework, zero tournament constant-chiseling, zero hype or workflow jargon.
+- **Every main theorem must be natively all-$q$ ($q \ge 2$)** with complete, rigorous, self-contained mathematical proofs (explicitly distinguishing universal proofs from finite computer verification).
+- **Exact-arithmetic verification ONLY:** Write a single clean standalone verification script `research/dag_ch/astra_datg51_directed_analytic_combinatorics_multivariate_gf_allq/verify_astra_datg51.py` using ONLY exact integer / `Fraction` / polynomial / resultant / Sturm-sequence arithmetic (zero floating-point proofs, `< 600 MB` peak RSS, fast `< 20s`), and verify it with:
+  ```bash
+  /usr/bin/time -v env OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg51_directed_analytic_combinatorics_multivariate_gf_allq/verify_astra_datg51.py
+  ```
+  Confirm `Exit status: 0`, `0` warnings, `0` `__pycache__`/`.pyc` artifacts!
+- **Deliverables:**
+  1. `research/dag_ch/astra_datg51_directed_analytic_combinatorics_multivariate_gf_allq/report.md` (clean research-monograph prose, zero workflow jargon, exact numbered equations, explicit theorem statements & full proofs, open problems, exact verification summary).
+  2. `research/dag_ch/astra_datg51_directed_analytic_combinatorics_multivariate_gf_allq/verify_astra_datg51.py`.
+  3. Concise final summary (auto-saved via `-o` to `final_msg.md`).
+
+---
+
+### Mathematical Program (Aim for 7–9 Deep, Original, Natively All-$q$ Theorems!)
+
+Build the sovereign **analytic-combinatorial & multivariate singularity theory** of `QFree(q)` digraphs, their walk/return/cover/cycle generating functions, their operadic species/substitution functional equations, and exact analytic-combinatorial weighted all-$q$ CH certificates:
+
+1. **Multivariate Walk, First-Return, & Independent-Cycle Generating Functions on `QFree(q)`:**
+   - Analyze the bivariate and multivariate rational generating functions of a `QFree(q)` digraph $D$:
+     - The walk resolvent $W_D(z; \mathbf{x}) = (I - z\,\mathrm{diag}(\mathbf{x}) A)^{-1}$ and its **diagonal first-return series** $F_i(z; \mathbf{x}) = 1 - [W_D(z; \mathbf{x})_{ii}]^{-1} = O(z^{q+1})$,
+     - The **Ihara–Bass / Bowen–Lanford cycle-determinant** $\det(I - z\,\mathrm{diag}(\mathbf{x})A) = 1 - \sum_{k \ge q+1} c_k(\mathbf{x}) z^k$ and its **multivariate critical-point / amoeba / minimal-singularity geometry** (Pemantle–Wilson ACSV!),
+     - The **chromatic / acyclic-set / independent-walk / $k$-path bivariate GFs** and their exact algebraic singularity types (polar, square-root/Airy, logarithmic, coalescing saddles!).
+   - Compute exact closed-form rational GFs, discriminant loci, dominant singularities, and **exact all-order coefficient asymptotics** (via exact algebraic/saddle/ACSV analysis) on the tight intervals $I(qd+1, d)$ as explicit functions of $(q, d)$!
+
+2. **Operadic Functional Equations, Singularity Composition, & Phase Transitions Under $\mathcal{O}_q$-Substitution:**
+   - Derive the **exact multivariate functional equations** for walk resolvents, first-return GFs, Bowen–Lanford determinants, and $k$-step path/return GFs under lexicographic substitution $B[H_1, \dots, H_m]$!
+   - Classify the **analytic singularity phase transitions** of $G_D(z) = \sum_{k \ge 0} \mathbf{1}^\top A^k \mathbf{1}\, z^k$ and the **substitution species / iterated tower $I(qd+1,d)^{\circ m}$** (criticality vs. subcriticality vs. supercriticality in Flajolet–Sedgewick composition $F(G(z))$: exact critical exponent shift $n^{-3/2}$ vs. exponential growth vs. fractal log-periodic oscillations!).
+
+3. **Pemantle–Wilson Multivariate ACSV, Minimal Critical Points, & Weighted Game $v_q(D)$:**
+   - Connect the **weighted CH game $v_q(D) = \max_{w \in \Delta} \min_i ((I+qA)w)_i$** directly to the **multivariate generating function** $Q_D(z, \mathbf{x}) = [\det(I - z\,\mathrm{diag}(\mathbf{x}) A)]^{-1}$ and to the **Lagrange–Good multivariate inversion / positive-ray saddle equations**:
+     - Express the exact critical-point system of $\Phi(\mathbf{x}, z) = \sum w_i \log x_i - \log\det(I - z\,\mathrm{diag}(\mathbf{x}) A)$ and characterize when the **minimal positive singularity** lies on the boundary of the $q$-free convergence domain!
+     - Prove exact **multivariate coefficient-extraction / Pringsheim / Vivanti–Pringsheim** identities linking $[z^m \mathbf{x}^{\mathbf{n}}]$ walk-count asymptotics to $v_q(D)$!
+
+4. **Transfer-Matrix Analytic Combinatorics of `QFree(q)` Digraph Families & Exact Growth Constants:**
+   - Study exact transfer-matrix generating functions for **structured `QFree(q)` families** (e.g., bounded-bandwidth / cyclic-window / interval-perturbation / sparse-chord extensions of $I(qd+1, d)$ and bounded-pathwidth `QFree(q)` families): compute exact rational generating functions, dominant roots, and sharp **all-$q$ asymptotic enumeration / entropy rates**!
+   - Prove exact **generating-function log-concavity / real-rootedness / zero-free sector theorems** (and sharp counterexamples where real-rootedness or unimodality breaks at explicit $q$ or $d$!).
+
+5. **Genuine New Analytic-Combinatorial Weighted All-$q$ CH Certificates ($\forall q \ge 2$):**
+   - Prove **at least 2–3 genuinely new, natively all-$q$ ($q \ge 2$) weighted CH theorems (`v_q(D) <= 1`, with exact rigidity characterization where sharp!)** derived from generating-function / singularity / Lagrange-inversion / positive-Hankel / ACSV principles — for instance:
+     - **First-return generating-function majorization / Pringsheim-radius certificate** (showing how a uniform or weighted lower bound on the multivariate convergence radius / return-series coefficients forces $v_q(D) \le 1$, strictly separating from naive spectral-radius $\rho(A)$ tests!),
+     - **Transfer-matrix / renewal-equation / bivariate saddle-point weighted all-$q$ CH certificate** (exact on irregular, non-normal, non-vertex-transitive `QFree(q)` families with explicit strong prime separation witnesses!),
+     - **Hankel-positivity / Stieltjes continued-fraction / Padé-approximant weighted CH criterion** (or exact multivariate ACSV minimal-point criterion!).
+
+6. **Sharp Analytic-Combinatorial Obstructions & Generating-Function Blindness Theorems:**
+   - Prove **exact all-$q$ blindness theorems** on strong `QFree(q)` digraphs: e.g., strong pairs sharing identical univariate walk GF $W_D(z) = \mathbf{1}^\top (I - zA)^{-1}\mathbf{1}$, identical Bowen–Lanford cycle GF $\det(I - zA)$, identical diagonal return GF $\sum_i F_i(z)$, AND identical dominant singularity type/asymptotics, yet separating $v_q(D) = 1$ vs. strict slack $v_q(D) < 1$!
+   - Determine what minimal **multivariate / marked-variable** refinement breaks the blindness and uniquely recovers $v_q(D)$!
+
+7. **Verify Everything in Exact Arithmetic & Report Honestly:**
+   - Every theorem, rational GF, transfer-matrix identity, substitution functional equation, new CH certificate, strict separation witness, and blindness pair must be checked in exact `int`/`Fraction`/exact-polynomial arithmetic in `verify_astra_datg51.py` across multiple $q \ge 2$ (e.g., $q = 2, 3, 4, 5, 6$).
+   - State clearly at the end that unrestricted all-$q$ CH remains open, and highlight the sharpest open analytic-combinatorial problems for all-$q$ CH!
