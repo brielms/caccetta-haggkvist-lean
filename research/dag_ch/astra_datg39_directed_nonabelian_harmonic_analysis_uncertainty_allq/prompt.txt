@@ -1,0 +1,53 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive/Documents/lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 39: Directed Non-Abelian Harmonic Analysis, Schreier / Homogeneous-Space Fourier Operators, Directed Uncertainty Principles, & Non-Abelian Sumset Inverse Theory for `QFree(q)` (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every theorem, harmonic-analysis bound, uncertainty principle, non-Abelian inverse theorem, and CH criterion MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #8** (`research/dag_ch/astra_datg8_directed_zeta_functions_and_dynamical_entropy_allq/report.md`): Noncyclic regular voltage covers closed for weighted all-$q$ CH; prescribed deck-group tight-twin equivalence; Artin $L$-function factorization.
+- **DATG #11** (`research/dag_ch/astra_datg11_directed_flag_algebras_limits_and_digraphons_allq/report.md`): Compact Abelian Haar convolution CH & conditionally-PSD symmetric-gap CH.
+- **DATG #17** (`research/dag_ch/astra_datg17_quantum_digraphs_noncommutative_allq/report.md`): Quantum vertex-transitivity $\implies$ weighted all-$q$ CH + strict strong separations VT $\subsetneq$ QVT $\subsetneq$ homogeneous coherent $\subsetneq$ root transport.
+- **DATG #26** (`research/dag_ch/astra_datg26_continuum_extremizer_u0_and_variational_allq_strike/report.md`): ALL compact-group convolution kernels (including non-Abelian & non-metrizable!) obey $\delta(W) \le m\{f>0\} \le 1/q$, PLUS connected stability $\|f - 1_{\chi^{-1}((0,1/q))}\|_1 = O_q(\eta)$ via Jing–Tran.
+
+## Core Research Agenda for Pillar 39 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Exact Peter–Weyl / Non-Abelian Fourier Operator Theory on `QFree(q)` Cayley, Schreier, & Coset Digraphs ($\forall q \ge 2$):**
+   - Beyond left-invariant Cayley convolutions (closed by Pillar 26), study **inhomogeneous / non-transitive / multi-orbit Schreier & coset digraphs** (and **matrix-valued / representation-valued Fourier blocks** $\widehat{A}(\pi) = \sum_{s \in S} \pi(s)$ for $\pi \in \widehat{G}$, plus **block-Cayley / $k$-orbit $G$-invariant digraphs** where $G$ acts with $k \ge 2$ orbits — e.g., bi-Cayley / metacirculant / generalized Petersen / twisted semi-direct products!):
+     - Compute exact **Peter–Weyl block decompositions** of $M = I + qA$ and of the shifted determinant / trace moments $\operatorname{tr}(A^\ell) = \sum_{\pi \in \widehat{G}} d_\pi \operatorname{tr}(\widehat{A}(\pi)^\ell)$!
+     - **Multi-Orbit $G$-Invariant Weighted All-$q$ CH Theorems:** When a finite (or compact!) group $G$ acts on $D \in \mathrm{QFree}(q)$ with $k \ge 2$ orbits (NO vertex-transitivity!), how does $G$-symmetry compress `WeightedAllQCH q` to a **$k \times k$ rational quotient game**?! Derive sharp all-$q$ closures for **$k$-orbit $G$-invariant `QFree(q)` digraphs** (e.g., $k=2$ bi-Cayley / metacirculant digraphs for ALL $q \ge 2$, arbitrary $k$ under normal-subgroup / quasirandom / Gowers-uniform cross-joins, and sharp characterizations of when orbit compression loses vs. preserves $v_q$)!
+
+2. **Directed Uncertainty Principles (Donoho–Stark, Meshulam, Tao–Chebotarëv, & Entropic Hirschman–Beckner) for `QFree(q)` ($\forall q \ge 2$):**
+   - On a finite Abelian or non-Abelian group $G$, classical uncertainty relates $|\operatorname{supp} f| \cdot |\operatorname{supp} \widehat{f}| \ge |G|$ (and Tao's prime-order Chebotarëv strengthening $|\operatorname{supp} f| + |\operatorname{supp} \widehat{f}| \ge p + 1$!).
+   - **Directed `QFree(q)` Spectral/Fourier Uncertainty:** For an asymmetric $q$-free subset $S \subset G$ ($1 \notin S, S^2, \dots, S^q$), the vanishing of $\sum_{\pi} d_\pi \operatorname{tr}(\widehat{1_S}(\pi)^j) = 0$ ($1 \le j \le q$) imposes severe **phase-cancellation & spectral-support constraints** on the non-Abelian Fourier transform $\widehat{1_S}$!
+   - Prove **sharp directed uncertainty & Fourier-support lower bounds** for `QFree(q)` subsets (and weighted non-Abelian kernels), deriving:
+     - exact lower bounds on the **number of active irreducible representations / nonzero Fourier modes** and on the **Fourier $\ell^p$-norms / Schatten $p$-norms** $\|\widehat{1_S}\|_{S_p}$ forced by `QFree(q)` (comparing $I(qd+1,d)$ with general Cayley and non-Abelian `QFree(q)` sets!),
+     - **directed Bochner / Schoenberg / Fejér spectral-positivity CH criteria** extending Pillar 11's conditionally-PSD symmetric-gap theorem to **non-Hermitian / twisted-phase / non-Abelian operator positivity**!
+
+3. **Non-Abelian Finite & Disconnected Inverse Classification of Tight `QFree(q)` Sets ($|G| = q|S| + 1$) ($\forall q \ge 2$):**
+   - Pillar 26 Theorem 2 classified tight equality ONLY on **connected** compact groups (via Jing–Tran).
+   - What is the **EXACT structural classification of ALL tight finite `QFree(q)` Cayley digraphs** ($|G| = q|S| + 1$, $1 \notin S \cup S^2 \cup \dots \cup S^q$) on **finite Abelian AND finite non-Abelian groups $G$**?!
+   - Using Vosper / Kemperman / Hamidoune isoperimetric atoms / Olson's non-Abelian addition theorem:
+     - Prove **exact structural rigidity** of tight `QFree(q)` generating sets $S \subset G$ (showing every tight finite $S$ is an **iterated arithmetic/coset progression tower** — a finite group-theoretic analogue of $I(qd+1,d)$ and its normal-subgroup extensions — OR exhibiting an explicit **non-progression non-Abelian tight witness** if one exists!)!
+     - Prove **exact stability / deficit lower bounds** when $|G| > q|S| + 1$ on prime-order $\mathbb{Z}_p$ vs. composite / non-Abelian groups!
+
+4. **Gowers $U^k$-Uniformity, Quasirandomness, & Non-Abelian Harmonic Blindness ($\forall q \ge 2$):**
+   - Compute the exact **directed Gowers box/octahedral uniformity norms** $\|A - \alpha J\|_{\square_k}$ / $\|1_S - \alpha\|_{U^k}$ on $I(qd+1,d)$ vs. quasirandom / Paley-like / quadratic-Cayley `QFree(q)` digraphs!
+   - Prove **sharp Fourier/character-spectrum blindness theorems**: construct strong `QFree(q)` pairs (for EVERY $q \ge 2$) sharing identical non-Abelian Fourier singular-value spectra / Gowers $U^2$-norm / group-algebra character traces yet strictly differing in $v_q(D)$ (or separating $v_q = 1$ from $v_q < 1$)!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg39_directed_nonabelian_harmonic_analysis_uncertainty_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg39.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (and exact cyclotomic / rational group-algebra arithmetic — computing exact multi-orbit $G$-invariant quotient games, exact finite-group tight `QFree(q)` enumerations on Abelian & non-Abelian groups, exact Schatten/Fourier power-sum & uncertainty inequalities, exact Gowers $U^2$/$C_4$ norms, exact rational minimax $v_q(D)$ certificates, and all CH / separation / blindness witnesses — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg39_directed_nonabelian_harmonic_analysis_uncertainty_allq/verify_astra_datg39.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
