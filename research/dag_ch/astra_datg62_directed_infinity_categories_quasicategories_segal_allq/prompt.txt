@@ -1,0 +1,38 @@
+You are Astra 6.3 Ultra acting as an independent principal mathematician founding **Pillar 62** of **Directed Algebraic & Topological Graph Theory (DATG)** for **all integers `q >= 2`**.
+
+### Mandate & Strict Scope
+- **100% Pure, Sovereign DATG + Natively All-`q` (`q >= 2`) Caccetta–Häggkvist (`QFree(q)`):**
+  - Every `D = (V, E)` is finite, nonempty, simple, and `QFree(q)` (no closed directed walk of length `1..q`).
+  - Core weighted minimax game: `M = I + q A`, `v_q(D) = max_{w in Delta_V} min_x (M w)_x = min_{p in Delta_V} max_y (M^T p)_y`. Weighted all-`q` CH is `v_q(D) <= 1`; literal all-`q` CH (`LiteralAllQCH q`) is `|V| >= q * delta^+(D) + 1`.
+  - **Strictly banned:** `q = 3, 4` non-Eulerian micro-casework, tournament constant-chiseling, floating-point heuristics, or incremental rung-climbing. Every theorem must be **natively all-`q` (`q >= 2`)**.
+- **Reference context in this workspace** (inspect selectively as needed; do NOT duplicate existing theorems — build genuinely NEW mathematics beyond them):
+  - `research/dag_ch/astra_datg20_directed_homotopy_dspaces_fundamental_cat_allq/report.md` (Pillar 20: 1-categorical fundamental category `C_q(D)`, d-spaces, directed homotopy, prefix-cancellation / positive-functor CH).
+  - `research/dag_ch/astra_datg32_derived_directed_sheaves_and_categorified_allq/report.md` (Pillar 32: derived directed sheaves on `C_q(D)`, comma categories, rank-2 flat-sheaf CH, Morita blindness).
+  - `research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md` (Pillar 15: symmetric substitution operad `O_q`).
+
+### Core Research Program — Pillar 62: Directed `infty`-Categories, Joyal Quasicategories, Segal Spaces & Higher-Horn Homotopy of `QFree(q)` (`All q >= 2`)
+
+Develop a self-contained, publishable, theorem-driven monograph founding the **higher-categorical (`(infty, 1)` / Joyal quasicategory / Rezk Segal space) theory** of `QFree(q)` digraphs, going **far beyond** Pillar 20's 1-categorical `C_q(D)` and Pillar 32's derived sheaves:
+
+1. **Directed Quasicategorical Nerves `N_q(D)` & Inner-Horn Lifting Profiles:**
+   - Define the intrinsic `q`-truncated / directed flag / path-simplex quasicategorical nerve(s) `N_q(D)` of a `QFree(q)` digraph `D` (where `k`-simplices are directed transitive `(k+1)`-cliques or ordered `q`-short-path simplices without `<= q`-cycles).
+   - Establish exact **inner-horn lifting (`Lambda^i_n -> Delta^n`)** and **outer-horn / left-right Kan fibration** classification theorems on `QFree(q)`: when is `N_q(D)` a Joyal quasicategory, a 1-nerve, a strict `m`-coskeletal quasicategory, or an `infty`-groupoid?
+   - Compute exact inner-horn obstruction counts, homotopy-coherent composition defects, and exact **operadic substitution (`B[H_1, ..., H_m]`)** laws for the Joyal quasicategorical nerve, its homotopy category `Ho(N_q(D))`, and its Rezk complete Segal space / mapping-space complexes `Map_{N_q(D)}(x, y)`.
+2. **Exact Higher-Categorical Invariants of Tight Intervals `I(qd+1, d)` & Cycle Towers:**
+   - Compute exact mapping spaces `Map(x, y)`, higher homotopy / homology invariants, Segal-condition defect matrices, and classifying-space / Grothendieck-construction invariants of `I(qd+1, d)` and iterated substitutions `C_{q+1}^{circ k}`, explicitly distinguishing genuine higher-homotopy information invisible to 1-categorical `C_q(D)` (Pillar 20) and `dFl(D)` (Pillar 5)!
+   - Determine exact directed homotopy colimits / Thomason–Quillen Theorem A & B fibers for morphisms `f: D -> E` in `QFree(q)`.
+3. **Directed Cobordisms, `infty`-Local Systems & Higher Functoriality:**
+   - Analyze directed cobordism / span `infty`-categories (or `(infty, 1)`-local systems / fibrations over `N_q(D)` with positive cone / weighted fibers) and characterize when a higher-coherent cocycle or Cartesian/coCartesian fibration descends to a weighted CH dual.
+4. **At Least TWO Genuinely New Weighted All-`q` CH (`v_q(D) <= 1`) Certificates & Strict Prime Separations:**
+   - Derive **at least two genuinely new, natively all-`q` (`q >= 2`) weighted CH certificates** arising natively from **higher-horn filling / Segal-space / Joyal-quasicategory / Cartesian-fibration / higher-coherent cocycle** structure — strictly transcending Pillar 20's 1-categorical positive-functor / prefix-cancellation criteria, Pillar 32's rank-1/rank-2 flat-sheaf criteria, and earlier pillars!
+   - Prove exact **equality rigidity** for each certificate AND construct explicit **strong, prime, nonnormal, irregular all-`q` separation families** certified by your new criteria while failing the named earlier 1-categorical / flat-sheaf criteria!
+5. **Sharp Categorical / Quasicategorical Blindness & Recovery Theorem:**
+   - Construct an explicit all-`q` family of non-isomorphic (and non-opposite) strong `QFree(q)` digraphs demonstrating exact **blindness** of a rich higher-categorical invariant bundle (e.g. matching Joyal/categorical equivalence classes of `N_q(D)`, homotopy categories, mapping-space Betti/homotopy profiles, and Segal defects while strictly separating `v_q = 1` vs. `v_q < 1`), AND identify the minimal labeled simplicial/horn datum restoring exact `v_q(D)`.
+
+### Deliverables & Strict Verification Discipline
+Write ALL files under `research/dag_ch/astra_datg62_directed_infinity_categories_quasicategories_segal_allq/`:
+1. `report.md` — Publication-grade research monograph (clean prose, zero internal chat jargon, full rigorous proofs of EVERY theorem, exact numbered equations, clear distinction between universal proofs and finite arithmetic checks, and an explicit honest note at the end if unrestricted all-`q` CH remains open).
+2. `verify_astra_datg62.py` — Standalone **100% pure Python stdlib exact-arithmetic verifier** (`fractions.Fraction`, exact `int` — **ZERO** `float` assertions, **ZERO** third-party packages like numpy/scipy/sympy). Must run cleanly under:
+   `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg62_directed_infinity_categories_quasicategories_segal_allq/verify_astra_datg62.py`
+   with exit code `0`, `0` warnings, `< 600 MB` RSS, `< 60 s` runtime, and `0` `__pycache__` artifacts.
+3. Run the verifier yourself before concluding, fix any discrepancy, verify `0` `__pycache__`, and write a concise final summary (which will be saved to `final_msg.md`).
