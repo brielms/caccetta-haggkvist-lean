@@ -1,0 +1,53 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 37: Proof Complexity, Sum-of-Squares / Sherali–Adams Hierarchies, & Structural Certification Complexity of All-$q$ Caccetta–Häggkvist (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every proof-complexity theorem, SoS/Sherali–Adams/Nullstellensatz/Positivstellensatz lower or upper bound, certification hierarchy, and meta-mathematical barrier MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #11** (`research/dag_ch/astra_datg11_directed_flag_algebras_limits_and_digraphons_allq/report.md`): Exact 5-way discrete/weighted/soft/continuum equivalence, finite-rank compression $\beta_r < \alpha_q$, atomless maximizer $U_0$.
+- **DATG #15** (`research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md`): Symmetric `QFree(q)` substitution operad $\mathcal{O}_q$, simultaneous minimal-failure reduction.
+- **DATG #18** (`research/dag_ch/astra_datg18_directed_expanders_mixing_cutoff_allq/report.md`): Universal Expansion Equivalence (`Thm 7.2`).
+- **DATG #19** (`research/dag_ch/astra_datg19_directed_polytopes_tropical_and_lorentzian_allq/report.md`): Simultaneous signed complementary-minor obstruction on induced-minimal failures (`Thm 16`).
+- **DATG #23** (`research/dag_ch/astra_datg23_one_protected_maximum_and_bilateral_coupling_allq/report.md`): Exact calibrated reciprocal-diagonal equivalence ($E_{ii}=\rho\min x/x_i \iff W\ge 1$) & refutation of $1/n$ OPM.
+
+## Core Research Agenda for Pillar 37 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Exact Algebraic/Semialgebraic Proof Complexity of `WeightedAllQCH q` — Positivstellensatz, Sum-of-Squares (SoS), & Sherali–Adams Degrees ($\forall q \ge 2$):**
+   - Formulate `QFree(q)` + `WeightedAllQCH q` (and `LiteralAllQCH q` at fixed $n, \delta$) cleanly as a **polynomial system** in binary arc variables $A_{ij} \in \{0,1\}$ (zero closed walks of length $\le q$: $\sum A_{i_0 i_1}\cdots A_{i_{k-1} i_0} = 0$ for $2 \le k \le q$; minimum out-degree $\sum_j A_{ij} \ge d$ with $n \le qd$, or weighted failure $w \ge 0, \sum w_i = 1, (I+qA)w \ge (1+\varepsilon)\mathbf{1}$).
+   - **Sherali–Adams (LP) & Grigoriev–Lasserre Sum-of-Squares (SoS) Lower Bounds ($\forall q \ge 2$):**
+     - Construct **explicit all-$q$ pseudo-expectations / Sherali–Adams local distributions** (symmetric under $\mathbb{Z}_n$ or $S_n$!) proving **unconditional degree lower bounds** on Sherali–Adams (and/or degree-$2$/degree-$4$ SoS!) refutations of `LiteralAllQCH q` at density $d/n > 1/q$!
+     - Specifically: what is the **exact threshold density $\alpha_{\mathrm{SA}, k}(q)$** (or $\alpha_{\mathrm{SoS}, d}(q)$) where degree-$k$ Sherali–Adams / SoS FIRST detects `LiteralAllQCH q` — AND prove **explicit pseudo-moment matrices** showing why low-degree local SoS/SA cannot certify $1/q$ uniformly in $n$!
+   - **Exact Upper Bounds (Low-Degree Positivstellensatz / SoS Refutations on Structured Classes):**
+     - Prove **explicit constant-degree (degree $2, 3, 4$, or $O(q)$!) Sum-of-Squares / Positivstellensatz certificates** proving `WeightedAllQCH q` uniformly over all $n$ on rich `QFree(q)` classes (e.g., regular / doubly-regular / Eulerian / acyclic-local / bounded-diameter / symmetric-gap / circular-order classes), cleanly separating which DATG proofs compile into **constant-degree SoS** vs. which genuinely require **non-constant / global / non-algebraic arguments** (such as Hamidoune atoms, Menger packing, or Perron–Frobenius)!
+
+2. **Combinatorial & Algorithmic Complexity of Certifying `v_q(D) <= 1` and Structured Dual Witness Hierarchies ($\forall q \ge 2$):**
+   - On a given finite digraph $D \in \mathrm{QFree}(q)$, computing $v_q(D)$ is a polynomial-time LP, so every `QFree(q)` graph with $v_q(D) \le 1$ has a rational dual certificate $p \in \Delta_V$ with $M^\top p \le \mathbf{1}$ — **but how complex (support size, bit complexity / denominator size, number of active constraints, query complexity!) MUST the simplest certificate $p$ be?!**
+   - Prove **sharp quantitative lower and upper bounds on dual-certificate complexity** for EVERY $q \ge 2$:
+     - **Support-size & sparsity lower bounds:** Construct explicit strong prime `QFree(q)` graphs (even with $v_q < 1$!) where EVERY valid dual certificate $p$ ($M^\top p \le \mathbf{1}$) has **support size $\Omega(n)$** (or full support $n$, forcing global duals!) AND analyze minimum denominator / bit-length of rational certificates (comparing tight $I(qd+1,d)$ where $p=\mathbf{1}/n$ has denominator $n$ vs. irregular prime graphs where the unique certificate has **exponential denominator $q^{\Omega(n)}$**!).
+     - **Exact Bit-Complexity Barrier:** Construct explicit strong prime `QFree(q)` graphs (for EVERY $q \ge 2$) whose **unique** (or every!) dual certificate $M^\top p \le \mathbf{1}$ requires **exponentially large integer denominators $\ge c^n$** (connecting directly to Pillar 3's Smith exponential cokernel and Pillar 24's $q$-adic precision obstruction — explaining why small-denominator combinatorial packings like Pillar 9 / Pillar 22 $\tau_2, \tau_3$ CANNOT be universal!)!
+
+3. **Query, Sublinear, & Distributed (LOCAL / CONGEST) Complexity of `QFree(q)` and Weighted CH ($\forall q \ge 2$):**
+   - Analyze `WeightedAllQCH q` in the **Linial LOCAL distributed model** (and sublinear query model):
+     - Prove that for EVERY $q \ge 2$, constructing a valid dual certificate $M^\top p \le \mathbf{1}$ (or even deciding $v_q(D) = 1$ vs. $v_q(D) < 1 - \varepsilon$!) in a `QFree(q)` digraph requires **$\Omega(\operatorname{diam} D)$ (or $\Omega(\log n)$ / $\Omega(n)$) LOCAL rounds** — proving a sharp **locality barrier** cleanly explaining why EVERY purely local ($O(1)$-radius) charging/discharging proof MUST fail on `QFree(q)`!
+     - Conversely, prove an exact **LOCAL / greedy-ball upper bound** characterizing precisely which `QFree(q)` classes admit $O(q)$-round distributed dual certificates!
+
+4. **Meta-Mathematical Synthesis of the DATG Proof Landscape ($\forall q \ge 2$):**
+   - Formulate and prove a crisp **Barrier Classification Theorem** organizing ALL known proof obstructions for `LiteralAllQCH q` into rigorously separated complexity/structural classes (constant-radius local charging, bounded-denominator integral/fractional packings, spectral/trace-only methods, fixed-order flag/SA/SoS relaxations, and finite-rank digraphon compressions), with explicit exact separating witnesses for EVERY class!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg37_proof_complexity_sos_certification_barriers_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg37.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (computing exact pseudo-expectation / Sherali–Adams moment matrices & exact PSD Sylvester/LDL checks for SoS lower bounds, exact low-degree SoS / Positivstellensatz polynomial identities, exact unique-certificate exponential denominator growth via exact rational Gaussian elimination on prime `QFree(q)` families, exact LOCAL-indistinguishable radius-$r$ pairs separating $v_q = 1$ from $v_q < 1$, and all barrier separation witnesses — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg37_proof_complexity_sos_certification_barriers_allq/verify_astra_datg37.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
