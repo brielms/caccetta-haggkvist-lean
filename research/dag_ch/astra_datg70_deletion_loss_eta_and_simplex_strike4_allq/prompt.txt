@@ -1,0 +1,48 @@
+You are Astra 6.3 Ultra acting as an independent principal mathematician launching **DATG Pillar 70 (Direct All-`q` CH Closure Strike #4: Minimum-Weight Deletion Loss `eta_x >= q - 1` & Theorem P's Simultaneous Deletion-Simplex Engine, All `q >= 2`)**.
+
+### Mandate & Strict Scope
+- **100% Pure, Sovereign DATG + Natively All-`q` (`q >= 2`) Caccetta–Häggkvist (`QFree(q)`):**
+  - Every `D = (V, E)` is finite, nonempty, simple, and `QFree(q)` (no closed directed walk of length `1..q`).
+  - Core weighted minimax game: `M = I + q A`, `v_q(D) = max_{w in Delta_V} min_x (M w)_x = min_{p in Delta_V} max_y (M^T p)_y`. Weighted all-`q` CH is `v_q(D) <= 1`.
+  - **Strictly banned:** `q = 3, 4` micro-casework, floating-point heuristics, or incremental Zeno. Every theorem must be **natively all-`q` (`q >= 2`)**.
+- **Required prior context (READ FIRST):**
+  - `research/dag_ch/astra_datg60_grand_50pillar_synthesis_and_allq_strike3/report.md` (Pillar 60, especially §4.3 Theorem B.2 (`(B4)–(B8)`), §4.4 Theorem B.3 (`(B11)–(B12)`), §7.7 Theorem P (`(P12)–(P14)`), and **§9 Target #3 (`(10)`)**!).
+  - `research/dag_ch/astra_datg22_multicover_trace_hypergraphs_and_minimal_rigidity_allq/report.md` (Pillar 22: induced-minimal rigidity & bilinear circuit coupling).
+  - `research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md` (Pillar 15: simultaneous minimal binary failure).
+
+### Core Research Mission — Attack Pillar 60's Direct All-`q` CH Closure Target #3 & Theorem P's Deletion-Simplex Engine!
+
+Pillar 60 proved that for ANY induced-minimal weighted all-`q` CH failure `D` (`v_q(D) = 1 + eps > 1`), with positive column equalizer `w` (`M w = v 1`, `m = min_x w_x`) and deletion dual polytope `P_{V\{x\}} = {alpha in Delta_{V\{x\}} : M_{V\{x\}}^T alpha <= 1}`, the deletion loss
+`eta_x = (n - 2) + q - q * min_{alpha in P_{V\{x\}}} sum_{i != x} alpha_i d^+(i)`
+satisfies:
+`0 < eps <= (q - 1 - min_x eta_x) * m`   (`(B6)`).
+Consequently, **Pillar 60 §9 Target #3 (`(10)`)** observes that **IF** every strong `QFree(q)` digraph of order `> 1` with both open neighborhood antichains, diameter `q`, weighted CH on proper induced subgraphs, and positive probability equalizers `w, p` at `v >= 1` satisfies (in at least one orientation `D` or `D^{op}`)
+`eta_x >= q - 1`  `<=>`  `exists alpha in P_{V\{x\}} : q * sum_{i != x} alpha_i d^+(i) <= n - 1`
+at some minimum-weight vertex `x in argmin w` (or `argmin p` in `D^{op}`), **THEN UNRESTRICTED WEIGHTED & LITERAL ALL-`q` CACCETTA–HÄGGKVIST IS COMPLETELY PROVED FOR EVERY `q >= 2`!!**
+
+Furthermore, Pillar 60's **Theorem P (`(P12)`)** proves that choosing ANY `u^i in P_{V\{i\}}` independently at every vertex `i` yields an invertible matrix `U` with `p^T = gamma^T U` (`gamma_i >= eps / (q u^i(I_i) - 1) >= eps / (q - 1)`) and
+`p_j >= eps * sum_{i != j} max_{u in P_{V\{i\}}} u_j / (q u(I_i) - 1)`.
+
+Execute a relentless, brutally honest, theorem-driven attack on BOTH Target #3 and Theorem P:
+
+1. **Adversarial Stress-Test & Exact Classification of Deletion Loss `eta_x` on Tight (`v_q = 1`) Prime `QFree(q)` Digraphs (`All q >= 2`):**
+   - First, try hard to **FALSIFY** `(10)` on **tight (`v_q = 1`)** strong prime irregular nonnormal `QFree(q)` digraphs with both open antichains, `diam = q`, positive equalizers `w, p`, and hereditary weighted CH!
+   - Compute exact `eta_x` (and exact dual LP value `max_{y in Delta, ...}` of `min_{alpha in P_{V\{x\}}} sum alpha_i d^+(i)`) on tight intervals `I(qd+1, d)`, tight substitutions, nonnormal prime tight graphs from Pillars 15/22/23/56/60, and systematic small/medium prime tight families!
+   - **CRITICAL:** Does `(10)` hold at `v_q = 1` across all tight prime antichain diameter-`q` graphs, OR is there an explicit all-`q` tight (`v_q = 1`) family with `eta_x < q - 1` at EVERY minimum-weight vertex in BOTH orientations?
+     - **If `(10)` FAILS at `v_q = 1`:** Prove an explicit all-`q` tight family refuting `(10)` at `v_q = 1`, compute its exact `eta_x`, AND diagnose the exact sharp replacement (e.g., weighting `eta(S, T)` over a family of shores `S` or pairing `eta_x` with Theorem P's simultaneous simplex `(P12)`!).
+     - **If `(10)` HOLDS on all tested families:** Prove `(10)` unconditionally on as broad a structural class of `QFree(q)` digraphs as possible (e.g., all graphs where `x` lies on a tight `(q+1)`-cycle, all graphs with bounded `d^+(x)` or bounded degree variance, all graphs admitting a single dual `alpha` with bounded max coordinate, etc.), AND derive the exact dual LP characterization of `eta_x < q - 1`!
+2. **Weaponizing Theorem P (`(P12)`) — Simultaneous Deletion-Simplex Inequalities & Unconditional All-`q` Closure Criteria:**
+   - Dualize Theorem P (`p_j >= eps * sum_{i != j} max_{u in P_{V\{i\}}} u_j / (q u(I_i) - 1)`) and exploit the FULL matrix equation `U N = D_t - Z`, `T = (D_t - Z)^{-1} U`, AND the simultaneous shore losses `eta(S, T)` of Theorem B.2–B.3:
+   - Derive **new, strictly sharper all-`q` lower bounds on `eps^{-1}`**, upper bounds on `eps`, and **at least TWO genuinely new weighted all-`q` CH (`v_q(D) <= 1`) certificates** derived directly from deletion-polytope couplings (`P_{V\{i\}}`), shore-loss certificates (`eta(S, T)`), or Theorem P's fixed-point-free SDR / determinant-sign obstruction — with exact equality rigidity and explicit strong prime irregular nonnormal all-`q` separation families!
+3. **Exact Global Shore-Loss Conservation & Multi-Deletion Synthesis:**
+   - What happens when you sum `(B5)` over ALL `x in V` (weighted by `p_x` or `w_x`), or over ALL `x`-rooted minimal corner cuts `K_x` (`(B11)`), or over a system of deletion duals `u^i` from Theorem P? Can averaging `eta_x` against `p` or `w` beat the worst-case single-vertex bottleneck (`min_x eta_x`), proving e.g. `sum_x p_x eta_x >= c(q)` or closing a major new subclass of induced-minimal candidates unconditionally?
+4. **Honest Synthesis & Next Closure Gate:**
+   - Clearly state whether `(10)` is proved, refuted at `v_q = 1`, or narrowed to a sharp surviving structural bottleneck, and state the exact surviving minimal-failure obstruction if unrestricted all-`q` CH remains open.
+
+### Deliverables & Strict Verification Discipline
+Write ALL files under `research/dag_ch/astra_datg70_deletion_loss_eta_and_simplex_strike4_allq/`:
+1. `report.md` — Publication-grade research monograph (clean prose, zero internal chat jargon, full rigorous proofs of EVERY theorem, exact numbered equations, clear distinction between universal proofs and finite exact checks, honest closing status).
+2. `verify_astra_datg70.py` — Standalone **100% pure Python stdlib exact-arithmetic verifier** (`fractions.Fraction`, exact `int` — **ZERO** `float` assertions, **ZERO** third-party packages). Must run cleanly under:
+   `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg70_deletion_loss_eta_and_simplex_strike4_allq/verify_astra_datg70.py`
+   with exit code `0`, `0` warnings, `< 600 MB` RSS, `< 60 s` runtime, and `0` `__pycache__` artifacts.
+3. Run the verifier yourself before concluding, fix any discrepancy, verify `0` `__pycache__`, and write a concise final summary (saved to `final_msg.md`).
