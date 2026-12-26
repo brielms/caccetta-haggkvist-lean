@@ -1,0 +1,62 @@
+# Pure DATG · Pillar 107 · Direct All-$q$ CH Closure Strike #19: Pushing Single-Coordinate Coherent Entropy $Q_1$ Past Order $2q+2$ (`DATG #97 (7.2)`) & Breaking the $\sqrt{q}$ Exponent / Constant Wall in Shen's Unconditional All-$q$ Degree Window (`DATG #100 §P`)
+
+You are a world-class mathematician working in extremal digraph theory, matrix analysis / quantum operator inequalities, and **Directed Algebraic & Analytic Graph Theory (DATG)**, executing **Direct All-$q$ Caccetta–Häggkvist Closure Strike #19**.
+
+Your mission attacks **TWO high-impact, orthogonal, natively all-$q$ ($q \ge 2$) frontiers** just opened by our independently audited Strikes `#10` (`DATG #97`) and `#13` (`DATG #100`), with ZERO overlap with our other live runs (`#104` strategic DATG lead gen, `#105` cut-convolution / Abelian 3-orbit / $\delta^+\ge 5$ growth / two-strip, `#106` $d=5$ counting boundary / Gate 17 1-arc / 4 matrices `(6.12)` / $q=3$ zero-diag).
+
+**First inspect the exact source reports in the workspace:**
+- `research/dag_ch/astra_datg97_single_coord_q1_and_operator_supermod_closure_strike10_allq/report.md` (Strike #10: `Thm 2.1`, `Thm 3.1`, `Cor 3.2`, `Thm 4.1`, `Thm 5.1`, `§7` & `(7.2)`!)
+- `research/dag_ch/astra_datg69_single_coord_coherent_q1_and_operator_supermod_allq/report.md` (Pillar 69)
+- `research/dag_ch/astra_datg100_tight_twin_free_mincut_peeling_strike13_allq/report.md` (Strike #13: `§P`, `(P1)–(P12)`, `(F1)`!)
+- `research/dag_ch/astra_datg103_signed_three_value_r0_and_phi_max_strike16_allq/report.md` (Strike #16: `Thm 2.1` two-contraction degree-4 ball growth!)
+
+**Hard Constraints:**
+- **100% Natively All-$q$ ($q \ge 2$) ONLY.** Zero $q=3,4$ non-Eulerian micro-casework, zero Frontier III tournament constant-chiseling, zero fluff/Zeno.
+- **Prove or Disprove Honestly:** If single-coordinate $Q_1$ actually FAILS at order $2q+2$ (on $J_q$ or another `QFree(q)` graph!), **EXHIBITING AN EXACT FINITE BREACH WOULD BE A LANDMARK DISPROOF (`D98`)** settling Pillar 52/60/69/97 completely! Conversely, if $Q_1$ holds at $2q+2$ (and beyond!), prove it rigorously for ALL $q \ge 2$!
+
+---
+
+## Primary Targets (Two Deep Orthogonal All-$q$ Frontiers)
+
+### Frontier A — Breaking Through Order $2q+2$ on Single-Coordinate Coherent Entropy $Q_1$ (`DATG #97` Follow-Up!)
+In `DATG #97`, Strike #10 proved the exact all-$q$ order exclusion **$n \le 2q+1 \implies \Gamma_1^{\mathbb C}(D), \Gamma_1^{\mathbb R}(D) \ge \log q$** (via `Thm 2.1`: $D(C_g)$ is the unique deficient-cover `QFree(q)` graph at $n \le 2q+1$, closed by single-coordinate resolvent `Thm 3.1`), AND isolated the **first open order $n = 2q+2$** with the canonical strong prime strict-slack family $J_q$ and exact falsifiable target **`DATG #97 (7.2)`** (`1,222,656` placements = `0` breaches!).
+1. **Decide `DATG #97 (7.2)` on the prime strict-slack family $J_q$ at order $2q+2$** (for ALL $q \ge 2$, real and complex!):
+   - Either **PROVE $Q_1^{\mathbb C}(J_q)$ (and `(7.2)`)** analytically for EVERY $q \ge 2$ (e.g., via multi-site resolvent compression / Schur-complement / Cauchy interlacing / positive-definite block pinching extending `(3.1)` to TWO shared coordinates!), OR **REFUTE $Q_1^{\mathbb R}/Q_1^{\mathbb C}$** with an explicit exact rational/algebraic Hermitian witness!
+2. **Classify ALL Deficient-Cover `QFree(q)` Digraphs at Order $n = 2q+2$ (Extending `DATG #97 Thm 2.1`) & Push the Order Exclusion Past $2q+1$:**
+   - At order $n = 2q+2$ ($\delta = 2g - n = 0$ in `DATG #97 §2`!), classify ALL `QFree(q)` digraphs admitting a deficient rooted open cover `(2.1)` (`x(V) < g, x_h = 1`) — notice at $n = 2q+2$, a cycle cover can now have TWO disjoint $g$-cycles, or a Hamiltonian cycle with $\delta = 0$!
+   - Either prove **$n \le 2q+2 \implies Q_1^{\mathbb C}, Q_1^{\mathbb R}$ for ALL $q \ge 2$** (and push as far toward $2q+3, \dots, 3q+1$ as rigor permits!), OR exhibit an explicit $Q_1$ breach at $n = 2q+2$ (or small $n > 2q+2$)!
+3. **Generalize `DATG #97 Thm 3.1` (Single-Coordinate Operator Compression) to Multi-Site / Shared-Coordinate Substitutions & Tight Intervals:**
+   - What is the sharpest multi-vertex operator-compression inequality extending `DATG #97 (3.1)` when a decorated cell $U$ is followed by a cell of size $2$ (or $k$), or when TWO cells share overlapping exits, and what new all-$q$, arbitrary-order families of `QFree(q)` digraphs (beyond `K`, beyond `Thm 3.1`, beyond $\Delta^+\le 2$ and cyclically layered graphs!) does it close for $Q_1^{\mathbb C}$?!
+
+### Frontier B — Pushing Shen's Unconditional All-$q$ Degree Window Past `40 h^2 \le d` & Attacking the $\sqrt{q}$ Exponent Barrier (`DATG #100 §P` Follow-Up!)
+In `DATG #100 §P`, Strike #13 proved literal all-$q$ CH ($n \ge qd+1$, **UNRESTRICTED indegrees!**) whenever:
+\[
+  q \ge 2d - 4 \qquad \text{OR} \qquad h = 2d - q \ge 5,\quad 40 h^2 \le d
+\]
+(i.e. $d \le q/2 + \sqrt{q/320} + O(1)$, slashing the cumulative-deficit constant by **896×** from `35,840(h+1)^2` down to `40 h^2`!).
+1. **Push the fixed-gap linear strip $q \ge 2d - C_0$ past $C_0 = 4$:** Using `DATG #100`'s same-degree completion `(P4)` + ordered-gap counting + `DATG #103 Thm 2.1`'s tighter small-degree ball bounds, how far past $q \ge 2d - 4$ (e.g., $q \ge 2d - 5, 2d - 6, \dots$) can we prove $n \ge qd+1$ unconditionally without any indegree restriction?
+2. **Crush the quadratic constant `40` AND attack the $\sqrt{q}$ exponent barrier ($h = \Theta(\sqrt{q})$):**
+   - Look at `DATG #100 (P6),(P9),(P10),(P12)`: the $\sqrt{d}$ bottleneck comes from comparing `(P9)` $\sum_{x\in A} w_x \ge c_1 d^2$ (proved via a triangle-free auxiliary graph on $Y$ requiring $3(5d/8) \le q$, which uses only 3-cycle exclusion!) against `(P12)` $\binom{a}{2} d \sum w_x = O(h^2 d) T_t$ (where jump sizes $z \le j-p-1$ sum to $\binom{a}{2}$!).
+   - **Can we BREAK the $h = O(\sqrt{q})$ exponent barrier** (to $h = \Omega(q^{1/2+\epsilon})$, $\Omega(q^{2/3})$, or even linear $h = c q$!) — e.g., by:
+     - Replacing the triangle-free bound on $Y$ with a **higher-girth / 4- or $r$-cycle-free reach graph** or **multi-scale / recursive deficit redistribution** across radii $p \le j \le l$,
+     - Coupling the **exact variance identity `(P2)`** ($V = \sum (d^-(z)-d)^2$ and $M_x$) or **forward-backward ball asymmetry** directly into `(P9)–(P12)` so high jumps cannot accumulate across all $a \le h$, OR
+     - **Sharpening the constant `40` all the way down** to the tightest possible $c_* h^2 \le d$ AND proving the **exact structural barrier** (if any) showing what a hypothetical $h = \omega(\sqrt{q})$ failure of the cumulative-deficit inequalities `(P4)–(P12)` must look like!
+
+### Frontier C — Two New Parameter-Free Constructive Weighted All-$q$ CH Certificates
+Extract **two genuinely new, parameter-free constructive weighted all-$q$ CH certificates** from Frontiers A & B (e.g., one from multi-site operator/resolvent compression or spectral-pinching, and one from weighted cumulative-deficit / backward-layer overlap variance), prove their **exact positive-equality rigidity characterizations**, and prove **opposite strict separations on infinite families of strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** ($\forall q \ge 2$) defeating uniform duals and at least two relevant prior certificates (respecting exact logical quantifiers — never claiming impossible existential separation from a CH-equivalent test!).
+
+---
+
+## Required Deliverables (all saved in `research/dag_ch/astra_datg107_single_coord_q1_order_2q2_and_shen_subquadratic_window_strike19_allq/`)
+
+1. **`report.md`** — Rigorous, publication-grade mathematical monograph covering Frontiers A, B, and C with complete all-$q$ proofs, any exact counterexamples/disproofs found, and a brutally honest **Closure Scorecard**.
+2. **`verify_astra_datg107.py`** — Standalone exact-arithmetic Python verifier:
+   - Standard library ONLY (`int`, `fractions.Fraction`, `math` exact ops — **ZERO floating-point arithmetic**).
+   - Verifies all $n = 2q+2$ deficient-cover / $J_q$ `(7.2)` / multi-site resolvent checks, all Shen strip & cumulative-deficit constant / exponent inequality checks, and both new constructive weighted CH certificates + strong prime two-way separations.
+   - Must run cleanly from repo root with exit code `0`, `0` warnings, `0` `__pycache__` via:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg107_single_coord_q1_order_2q2_and_shen_subquadratic_window_strike19_allq/verify_astra_datg107.py`
+3. **`final_msg.md`** — Concise executive summary of Frontiers A, B, C, exact verification stats (exit code, warnings, wall time, peak RSS), and strict scope boundaries.
+
+## Verification & Hygiene Rules
+- Run your verifier via GNU `/usr/bin/time -v` from the repo root with `-u -B -W error` and confirm exit `0`, `0` warnings, `0` floats, and `0` `__pycache__`.
+- Never claim Lean formalization of new results and never claim unrestricted all-$q$ CH is closed unless proved without gaps.
