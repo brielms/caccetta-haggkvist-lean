@@ -1,0 +1,54 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 25: Higher-Order Directed Algebraic Graph Theory — Directed $k$-Uniform Return Hypergraphs, Nonnegative Tensor Spectra ($H$- & $Z$-Eigenvalues), & Multilinear `QFree(q)` Bounds (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every definition, theorem, structural decomposition, rigidity theorem, and obstruction MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #2** (`research/dag_ch/astra_datg2_nonnormal_operator_resolvent_lovasz_allq/report.md`): Positive-intertwiner root transport, stationary non-normality identity, optimal $O(1/q)$ spectral disk, Directed Lovász–Schrijver sandwich.
+- **DATG #5** (`research/dag_ch/astra_datg5_dowker_nerve_equivariant_topology_allq/report.md`): Circular-nerve weighted all-$q$ CH, negative Lehman pair $AB = J - I$, $\mathrm{dFl}(D)$ & Dowker complexes.
+- **DATG #11** (`research/dag_ch/astra_datg11_directed_flag_algebras_limits_and_digraphons_allq/report.md`): Exact 5-way discrete/weighted/soft/continuum all-$q$ CH equivalence ($\alpha_q = \sup \delta^+/|D|$), atomless binary maximizer $U_0$, conditionally-PSD symmetric-gap all-$q$ CH, finite-rank compression $\beta_r$.
+- **DATG #14** (`research/dag_ch/astra_datg14_graph_cstar_algebras_kms_and_free_prob_allq/report.md`): Sharp short-word linear-extension universal bounds $0 \le \operatorname{Tr} u(T,T^*) \le e(u)/m!$ ($2 \le m \le q$), endpoint-collision CH bound.
+- **DATG #15** (`research/dag_ch/astra_datg15_operads_substitution_and_grand_synthesis_allq/report.md`): Symmetric `QFree(q)` substitution operad $\mathcal{O}_q$, movable-diagonal unification, One Protected Maximum Conjecture.
+
+## Core Research Agenda for Pillar 25 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Canonical Higher-Order Tensors & Directed $k$-Uniform Hypergraphs of a `QFree(q)` Digraph:**
+   - Every finite digraph $D$ induces canonical higher-order tensors for all $2 \le k \le q$:
+     - The **directed $k$-path tensor** $\mathcal{P}^{(k)}_{i_1,\dots,i_k} = \prod_{r=1}^{k-1} A_{i_r, i_{r+1}}$ (and its symmetrized/hypergraph projection $\widetilde{\mathcal{P}}^{(k)}$);
+     - The **directed transitive $k$-simplex tensor** $\mathcal{T}^{(k)}_{i_1,\dots,i_k} = \prod_{1 \le r < s \le k} A_{i_r, i_s}$ (recording the $(k-1)$-faces of $\mathrm{dFl}(D)$);
+     - The **ordered $k$-return-avoidance / $q$-packing hypergraph** $\mathcal{H}^{(k)}_q(D)$ on $V(D)$ whose hyperedges encode $k$-tuples of vertices constrained by `QFree(q)` (e.g., $k$-chains, $k$-branching forks, or $k$-tuples admitting no closing path of length $\le q$);
+     - The **$(k)$-th multilinear score tensor** lifting $I + qA$ to $k$-forms on $\Delta_V$!
+   - Derive **exact closed-form $H$-eigenvalues, $Z$-eigenvalues, spectral radii $\rho_H(\mathcal{P}^{(k)}), \rho_H(\mathcal{T}^{(k)})$, and Perron–Frobenius eigenvectors** (Chang–Pearson–Zhang / Friedland–Gaubert–Han) on the tight interval family $I(qd+1,d)$ and on general lex substitutions $B[H_1,\dots,H_m]$ for ALL $q \ge 2, k \ge 2, d \ge 1$!
+   - Prove **exact operadic substitution laws** for higher-order tensor spectra under $\mathcal{O}_q$ (how $\rho_H$, $\rho_Z$, and multilinear Lagrangian values compose under $B[H_1,\dots,H_m]$).
+
+2. **Higher-Order Spectral Separation & Tensor Blindness:**
+   - Recall Pillar 1 (Hodge-isospectral blindness), Pillar 13 (unlabelled magnitude-homology collision), and Pillar 14 ($C^*$/Brown-measure joint blindness).
+   - Prove **sharp higher-order tensor spectral separation**: construct explicit infinite all-$q$ families of strongly connected `QFree(q)` digraphs that are **cospectral in ordinary adjacency $A$ (identical characteristic polynomials & Brown measures)** yet **strictly separated by their 3-path tensor $\mathcal{P}^{(3)}$ or 3-simplex tensor $\mathcal{T}^{(3)}$ spectral radii $\rho_H, \rho_Z$**!
+   - Conversely, investigate **tensor spectral blindness**: can two `QFree(q)` digraphs share BOTH their $A$-spectrum and $\rho_H(\mathcal{P}^{(k)})$ yet have different weighted game values $v_q$?
+
+3. **Higher-Order / Multilinear Motzkin–Straus, Tensor Perron–Frobenius, & New All-$q$ Weighted CH Theorems:**
+   - Lift classical matrix/quadratic bounds (Motzkin–Straus, Mantel/Turán, Perron–Frobenius) to **degree-$k$ homogeneous polynomials & multilinear games on $\Delta_V$** for `QFree(q)` ($2 \le k \le q$):
+     - Study the **directed $k$-path Lagrangian** $\Lambda_k(D) = \max_{w \in \Delta_V} \sum_{i_1 \to \dots \to i_k} w_{i_1}\cdots w_{i_k}$ and the **transitive $k$-simplex Lagrangian** $\tau_k(D) = \max_{w \in \Delta_V} \sum_{i_1 < \dots < i_k \text{ trans.}} w_{i_1}\cdots w_{i_k}$ on `QFree(q)` (comparing with Pillar 14's exact short-word trace bounds $e(u)/m!$ and transitive-tournament extremality!).
+     - Prove **sharp universal upper/lower inequalities coupling $\rho_H, \rho_Z, \Lambda_k(D), \tau_k(D)$ with $\delta^+(D)/n$ and $v_q(D)$** for ALL $q \ge 2, 2 \le k \le q$ — including exact **all-$q$ weighted CH theorems** for `QFree(q)` digraphs satisfying higher-order tensor/hypergraph spectral, Lagrangian, or $k$-uniform hypergraph transversal/packing hypotheses (strictly stronger than 2-graph matrix bounds!), WITH exact rigidity at $I(qd+1,d)$ or $C_{q+1}$ wherever sharp!
+     - Explore **higher-order directed hypergraph Caccetta–Häggkvist**: formulate the natural $k$-uniform directed hypergraph generalization of `QFree(q)` and prove exact base theorems, extremizers, and comparison to ordinary `LiteralAllQCH q`.
+
+4. **Sharp Limitations & Counterexamples to Naive Tensor Conjectures:**
+   - Stress-test natural tensor conjectures (e.g., naive $\rho_H(\mathcal{P}^{(k)})$ vs. $n/q$, naive $Z$-eigenvalue concavity, naive tensor Motzkin–Straus bounds) and give exact rational counterexamples / sharpness witnesses wherever a naive lift fails, isolating the exact surviving higher-order all-$q$ CH frontier.
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg25_directed_hypergraphs_tensors_and_higher_spectral_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg25.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (and exact algebraic polynomial / Sturm / rational-witness verification where irrational eigenvalues appear — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg25_directed_hypergraphs_tensors_and_higher_spectral_allq/verify_astra_datg25.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
