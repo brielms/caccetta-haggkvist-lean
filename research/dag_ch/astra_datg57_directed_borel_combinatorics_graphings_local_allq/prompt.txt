@@ -1,0 +1,52 @@
+You are an autonomous pure mathematician building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign mathematical discipline whose central flagship testbed is the **all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture (`LiteralAllQCH q`: $n \ge q\delta^+ + 1$; weighted game $v_q(D) = \max_{w\in\Delta}\min_i ((I + qA)w)_i \le 1$)**.
+
+# PURE SOVEREIGN DATG PILLAR 57 (`DATG #57`)
+## Directed Borel & Measurable Combinatorics, `QFree(q)` Graphings, LOCAL–Borel Transfers & Descriptive Obstructions (Every $q \ge 2$)
+
+### Strict Mandate & Style Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) ONLY.** Zero $q=3,4$ micro-casework, zero tournament constant-chiseling, zero hype or workflow jargon.
+- **Every main theorem must be natively all-$q$ ($q \ge 2$)** with complete, rigorous, self-contained mathematical proofs (explicitly distinguishing universal proofs from finite computer verification).
+- **Exact-arithmetic verification ONLY:** Write a single clean standalone verification script `research/dag_ch/astra_datg57_directed_borel_combinatorics_graphings_local_allq/verify_astra_datg57.py` using ONLY exact integer / `Fraction` arithmetic on finite quotients, Schreier/shift models, local-algorithm radius checks, and exact LP certificates (zero floating-point proofs, `< 600 MB` peak RSS, fast `< 20s`), and verify it with:
+  ```bash
+  /usr/bin/time -v env OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg57_directed_borel_combinatorics_graphings_local_allq/verify_astra_datg57.py
+  ```
+  Confirm `Exit status: 0`, `0` warnings, `0` `__pycache__`/`.pyc` artifacts!
+- **Deliverables:**
+  1. `research/dag_ch/astra_datg57_directed_borel_combinatorics_graphings_local_allq/report.md` (clean research-monograph prose, zero workflow jargon, exact numbered equations, explicit theorem statements & full proofs, open problems, exact verification summary).
+  2. `research/dag_ch/astra_datg57_directed_borel_combinatorics_graphings_local_allq/verify_astra_datg57.py`.
+  3. Concise final summary (auto-saved via `-o` to `final_msg.md`).
+
+---
+
+### Mathematical Program (Aim for 7–9 Deep, Original, Natively All-$q$ Theorems!)
+
+Build the sovereign **descriptive-set-theoretic, Borel/Baire/measurable-combinatorial, and `QFree(q)` graphing** theory connecting **Pillar 26** (`astra_datg26_continuum_extremizer_u0_and_variational_allq_strike/report.md`, continuum extremizer $U_0$), **Pillar 35** (`astra_datg35_directed_model_theory_twin_width_wl_ultraproducts_allq/report.md`, ultraproducts/1-WL), and **Pillar 37** (`astra_datg37_proof_complexity_sos_certification_barriers_allq/report.md`, exact $\Theta(q)$ LOCAL round complexity):
+
+1. **`QFree(q)` Borel Digraphs, p.m.p. Graphings, & Measurable vs. Borel vs. Continuous Dichromatic/Acyclic/Kernel Numbers:**
+   - Formulate the canonical hierarchy of directed combinatorial invariants on Borel and probability-measure-preserving (p.m.p.) `QFree(q)` graphings $\mathcal{G} = (X, \mu, E)$ (finite outdegree, irrational rotations, $\mathbb{Z}^d$ Bernoulli shifts, profinite odometers, and free-group $\mathbb{F}_r$ Schreier graphings):
+     - **Borel, Baire-measurable, $\mu$-measurable, and continuous** directed chromatic (dichromatic) numbers $\vec{\chi}_B, \vec{\chi}_{\mathrm{BM}}, \vec{\chi}_\mu, \vec{\chi}_c$,
+     - **Borel / measurable acyclic-orientation, feedback-arc-set, and $k$-quasi-kernel thresholds** on `QFree(q)` graphings,
+     - Exact behavior on **compact-group / rotation / odometer limits of $I(qd+1, d)$** and under **Borel/p.m.p. lexicographic substitution**!
+
+2. **Bernshteyn LOCAL–Borel Transfer & Exact Measurable Dual Packing on `QFree(q)` Graphings:**
+   - Connect Pillar 37's exact $\Theta(q)$ LOCAL algorithm / Lovász Local Lemma / Moser–Tardos bounds directly to **Bernshteyn's continuous/Borel/measurable transfer**:
+     - When does a **finite-radius local rule** (or measurable LLL / deterministic $O(\log^* n)$ / $\Theta(q)$ LOCAL protocol) produce a **Borel, Baire-measurable, or $\mu$-measurable dual witness** $M^\top p \le 1$ (or approximate packing $M^\top p \le 1 + \varepsilon$) on an arbitrary bounded-degree `QFree(q)` Borel digraph / p.m.p. graphing?
+     - Establish **sharp Borel vs. measurable vs. classical separations** (e.g., via hyperfiniteness, Marks's determinacy/acyclic-graphing method, or $\mathbb{F}_r$ Bernoulli-shift obstructions!) showing where a Borel dual/packing/dichromatic witness fails strictly while a $\mu$-measurable or Baire-measurable witness exists!
+
+3. **Hyperfinite, Amenable, & Treeable `QFree(q)` Graphings — Exact Measure-Preserving CH & Cost/Entropy:**
+   - Analyze **hyperfinite**, **amenable**, and **treeable** p.m.p. `QFree(q)` graphings (Gaboriau cost, Bowen $f$-invariant, Benjamini–Schramm unimodular local-weak limits of finite `QFree(q)` digraphs!):
+     - Prove exact **unimodular / Benjamini–Schramm transfer** between finite `QFree(q)` sequences and unimodular random rooted `QFree(q)` digraphs (including exact mass-transport principle `(MTP)` identities for `I + qA` and return-length expectations!).
+     - Prove exact **hyperfinite / amenable / Følner-sequence weighted all-$q$ CH** and determine the sharp boundary where **non-amenable $\mathbb{F}_r$ / Kazhdan (T) `QFree(q)` graphings** separate from amenable ones!
+
+4. **Genuine New Borel / Unimodular / Mass-Transport Weighted All-$q$ CH Certificates ($\forall q \ge 2$):**
+   - Prove **at least 2–3 genuinely new, natively all-$q$ ($q \ge 2$) weighted CH theorems (`v_q(D) <= 1` on finite graphs AND measurable CH on p.m.p. graphings, with exact rigidity where sharp!)** — for instance:
+     - **Unimodular Mass-Transport Principle (MTP) / local-return-budget weighted all-$q$ CH** (proving how a local rooted mass-transport kernel on a unimodular / finite-quotient `QFree(q)` graph forces $v_q(D) \le 1$ without global symmetry, strictly separating from vertex-transitive and reversible tests!),
+     - **Borel / Baire-measurable / continuous LLL or bounded-asymptotic-dimension (Conley–Jackson–Marks–Seward–Tucker-Drob!) weighted all-$q$ CH** (proving exact weighted all-$q$ CH for finite/Borel `QFree(q)` graphs of bounded asymptotic/grid dimension or finite-radius Borel toast decompositions!),
+     - **Factor-of-i.i.d. (fiid) local-packing / randomized-LOCAL weighted all-$q$ CH** (with explicit strong prime irregular finite-graph separation witnesses!).
+
+5. **Sharp Descriptive / Local-Weak Blindness & Separation Theorems ($\forall q \ge 2$):**
+   - Prove **exact all-$q$ Benjamini–Schramm / local-weak / fiid blindness theorems**: sequences (and finite strong `QFree(q)` pairs!) converging to the **exact same unimodular local-weak limit** (matching every $r$-ball distribution through arbitrary finite radius $r$, same Gaboriau cost, same Borel/measurable dichromatic & kernel numbers) yet strictly separating $v_q(D_n) = 1$ vs. $\limsup v_q(D_n') < 1$ (and compare cleanly with Pillar 31 & Pillar 44's motif-horizon theorems!).
+
+6. **Verify Everything in Exact Arithmetic & Report Honestly:**
+   - Every finite theorem, local-rule radius check, MTP identity, Følner/toast bound, exact rational LP witness, separation family, and local-weak blindness pair must be checked in exact arithmetic in `verify_astra_datg57.py` across multiple $q \ge 2$.
+   - State clearly at the end that unrestricted all-$q$ CH remains open, and identify the sharpest open descriptive/measurable/unimodular problems for all-$q$ CH!
