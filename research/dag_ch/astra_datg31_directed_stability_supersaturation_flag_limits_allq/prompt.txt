@@ -1,0 +1,51 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 31: Extremal Directed Graph Theory, All-$q$ Supersaturation, Structural Stability of $I(qd+1,d)$, & All-$q$ Directed Flag-Algebra Limits (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every definition, theorem, stability law, supersaturation theorem, and flag-algebra limit MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #11** (`research/dag_ch/astra_datg11_directed_flag_algebras_limits_and_digraphons_allq/report.md`): Exact 5-way discrete/weighted/soft/continuum equivalence ($\alpha_q = \sup \delta^+/|D|$), cut-distance compactification $\overline{\mathcal{Q}_q}=\mathcal{R}_q$, binary atomless maximizer $U_0$, compact Abelian Haar & conditionally-PSD CH, fractal vs. circle exact centered cut norms.
+- **DATG #15** (`research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md`): Symmetric `QFree(q)` operad $\mathcal{O}_q$, simultaneous prime/irregular/antichain minimal failure reduction.
+- **DATG #22** (`research/dag_ch/astra_datg22_multicover_trace_hypergraphs_and_minimal_rigidity_allq/report.md`): Triple cover $\tau_3(r) \ge 3q$ ($\forall q \ge 3$), smallest-order failure has exact $\operatorname{diam} D = q$, $\operatorname{girth} = q+1$, $d(y,x)=q$ on every arc.
+- **DATG #23** (`research/dag_ch/astra_datg23_one_protected_maximum_and_bilateral_coupling_allq/report.md`): Cross-join loss barrier $L \ge \min(1/2, (q-2)/q)$ for $q > 2$, prime walk-generating strict-CH reversed-join families.
+
+## Core Research Agenda for Pillar 31 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Exact All-$q$ Directed Cycle Supersaturation Above $I(qd+1,d)$:**
+   - What is the **exact sharp supersaturation count** of directed cycles of length $\le q$ (and shortest directed walks / $\sum_{k=2}^q \operatorname{tr}(A^k)$) forced when:
+     - You add $e$ extra arcs (or reverse $e$ arcs) in $I(qd+1,d)$ or in a tight substitution tower $I(qd+1,d)[H_i]$?
+     - More generally, when a finite digraph (or digraphon $W$) violates weighted CH with $\delta(W) = \frac{1}{q} + \eta$ ($\eta > 0$) on a class where weighted CH holds (e.g., vertex-transitive / Cayley, compact Abelian Haar, circular-nerve, conditionally-PSD, or cyclic-layered digraphs)?
+   - Derive **sharp all-$q$ quantitative supersaturation theorems** (exact leading constants and exponents in $\eta, d, q$!), AND determine whether **weak supersaturation** (adding ONE arc to an arc-maximal tight `QFree(q)` graph) ALWAYS creates $\Omega_q(d^{q-2})$ or can create ONLY $O(1)$ short cycles! (Compare tight intervals $I(qd+1,d)$ vs. tight towers $C_{q+1}[T_d]$!)
+
+2. **All-$q$ Structural Stability vs. Non-Stability Around $I(qd+1,d)$ and $C_{q+1}$:**
+   - In undirected Turán theory, every $K_{r+1}$-free graph near maximal edge density is edit-close to the unique Turán graph (Simonovits stability).
+   - For `QFree(q)` ($\forall q \ge 2$), **does edit-distance or cut-distance stability hold near $v_q(D) = 1$ (or $\delta^+/n = 1/q$)?**
+   - **Test and prove BOTH sides sharply:**
+     - **Non-uniqueness / Multi-Basin Structure at Equality:** Pillar 11 separated the circle $W_q$ from the infinite fractal $F = I(qd+1,d)^{\circ\infty}$ in cut distance. Construct **explicit all-$q$ families of prime, non-substitutive, non-circulant `QFree(q)` digraphs** with $\delta^+/n \to 1/q$ (or exact $v_q = 1$!) that remain **uniformly bounded away in BOTH edit distance AND cut distance** from every $I(qd+1,d)$ AND from every periodic cyclic blowup! (Or prove exact cut-distance stability on a sharp subclass like arc-maximal circulants / Cayley / circular-nerve / small-spectral-defect graphs!)
+     - **Quantitative Local Stability Around $I(qd+1,d)$:** Prove an exact **all-$q$ local stability & rigidity theorem**: if $D \in \mathrm{QFree}(q)$ is within edit/cut distance $\varepsilon < \varepsilon_0(q)$ of $I(qd+1,d)$ (or of the continuum circle shift $W_q$), does `QFree(q)` force $v_q(D) \le 1$ (local maximum in edit/cut metric!) and quantify the exact deficit $1 - v_q(D)$ in terms of the structural perturbation?! (Compare directly with Pillar 23's cross-join loss barrier!)
+
+3. **Natively All-$q$ Directed Flag Algebras, Razborov Local Density Bounds, & Exact All-$q$ Local-Wall Scaling:**
+   - Extend the theory of **directed flag algebras** natively to **every $q \ge 2$**:
+     - Define the finite-horizon **$q$-free directed flag algebra** $\mathcal{A}_q$ and compute **exact symbolic all-$q$ Cauchy–Schwarz / SDP density upper bounds** on $\delta(W)$ (both general and doubly-regular / Eulerian!) from small flag orders ($k = 3, 4$) — deriving closed-form algebraic functions of $q$ (e.g., exact asymptotic behavior $c(q)/q$ as $q \to \infty$!).
+     - **Exact All-$q$ Local Flag-Algebra Phantom Wall:** Construct explicit **local $k$-flag-consistent probability distributions** (or exact fractional/blowup phantom witnesses) for ALL $q \ge 3$ proving a sharp **lower bound on the local $k$-flag relaxation optimum** strictly above $1/q$ — explaining rigorously for EVERY $q \ge 3$ why fixed-order local flag algebras cannot close $\alpha_q = 1/q$ without global `QFree(q)` constraints!
+
+4. **All-$q$ Removal Lemma & Regularity Decomposition for `QFree(q)`:**
+   - Formulate and prove an exact **quantitative directed short-cycle removal / Szemerédi-regularity bridge** for `QFree(q)` ($\forall q \ge 2$), showing precisely what happens when you apply directed regularity to a near-extremal $q$-free digraph and where the reduced digraph inherits weighted CH vs. where irregular pairs hide short cycles!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg31_directed_stability_supersaturation_flag_limits_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg31.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (computing exact cycle supersaturation counts, exact edit & cut distances on finite interval/fractal/perturbed models, exact rational flag-algebra Cauchy–Schwarz certificates & phantom density witnesses, and all stability/non-stability constructions — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg31_directed_stability_supersaturation_flag_limits_allq/verify_astra_datg31.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
