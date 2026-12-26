@@ -1,0 +1,50 @@
+You are Astra 6.3 Ultra (Wave 3, Strike 1) operating autonomously inside the Caccetta-Haggkvist / DATG repository.
+
+ENVIRONMENT & VERIFICATION RULES (MANDATORY):
+- Use ONLY the native Linux venv Python: `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` (has numpy, scipy, sympy; NEVER use Windows .exe or bare /usr/bin/python3).
+- Keep Python peak memory usage under 800 MB (`OMP_NUM_THREADS=1`).
+- Do NOT run Lean, Lake, Git, or Colab commands.
+- Do NOT touch LeanCH/ or paper/datg/.
+- Write ONLY TWO deliverables inside `research/dag_ch/astra_w3_1_odd_even_return_and_connectivity_ch/`:
+  1. `report.md` — rigorous, self-contained mathematical proofs and/or exact rational counterexamples, zero hype, honest scope.
+  2. `verify_astra_w3_1.py` — standalone deterministic exact-arithmetic (int / Fraction / SymPy, zero floats for certificates) verifier passing under `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` with exit code 0, 0 warnings, and zero `__pycache__`.
+
+CONTEXT (READ THESE TWO FRESH LOCAL REPORTS FIRST):
+- `research/dag_ch/astra_w2_2_even_return_stationary_allq_ch/report.md` (LANDMARK RESULTS JUST PROVED:
+  - Eqs. (1)-(7): exact stationary return identities for EVERY modulus l >= 2, arbitrary capped kernels T,K, nonuniform marks, and weighted Time-Shift Lift;
+  - Eq. (8)-(9): Literal Odd-Cycle Theorem (no odd cycle <= 2q-1 => n >= qd_0 + 1, arbitrary even cycles!) & Weighted Odd-Cycle Theorem (no odd cycle <= 2q+1 => t_q(w) <= W);
+  - Eq. (10): local q=3 pentagon criterion 2 c_{xz} + a_{xz} <= d on H = D^2 cap (D^3)^T => n >= 3d + 1;
+  - Eq. (12): branching remainder s_1+s_2 jump 5t -> 7t on dense short-even-cycle family;
+  - §5.2: Full-Connectivity Classification Theorem (q >= 3, QFree(q), out-reg d, n = qd+1, kappa(D) = d => isomorphic to C_{qd+1}^{1..d} via minimal cyclic fragment acyclicity + arc-label rigidity!))
+- `research/dag_ch/astra_u6_sovereign_datg_field_and_full_ch_synthesis/report.md` (§§1-3 & §10)
+- `LeanCH/DATG/StrongConnThresholdAndFourRegAllQ.lean` (note we ALREADY proved doubly d-regular kappa >= d-2 => CH(q) in Lean! Here we want NON-REGULAR / OUT-REGULAR or general all-q!)
+
+MISSION — COUPLING ODD & EVEN STATIONARY RETURN IDENTITIES + NON-REGULAR CONNECTIVITY / FRAGMENT RIGIDITY FOR UNRESTRICTED `CH(3)` & ALL-`q` `CH(q)`!
+
+Attack THREE concrete, high-leverage targets:
+
+1. **TARGET A — JOINT ODD + EVEN STATIONARY RETURN SYSTEM FOR `LiteralCH3` (`q = 3`) & ALL-`q` `CH(q)`!**
+   - At `q = 3`, a `d`-out-regular `QFree(3)` digraph obeys SIMULTANEOUSLY:
+     * **Odd-return identity (`W2 #2 Eq. 8`):** `1 = sigma + 3 d sigma + E_U + E_V + Phi(Z) - Phi(H)`, where `H = D^2 cap (D^3)^T` (directed 5-cycles!), and EVERY pair `(x,z) in H` ALREADY pays `(1 - c_{xz}/d) + (1 - (c_{xz}+a_{xz})/d) = 2 - (2 c_{xz} + a_{xz})/d` inside `E_V + E_U`!
+     * **Even-return identity (`W2 #2 Eq. 4` at l=2, h=4):** `1 = 4 d sigma - sum_{z->y} (4 - kappa_{zy})_+ mu_z mu_y + J_L + S_1 + S_2 + S_3 + (1 - F_4)`, where short even returns `kappa_{zy} in {2, 3}` are 4-cycles and 6-cycles!
+   - **CRUCIAL QUESTION:** When `2 c_{xz} + a_{xz} > d` on a pentagon pair `(x,z) in H`, `c_{xz} = |O(x) cap I(z)|` and `a_{xz} = |O(x) cap O(z)|` are LARGE — which means huge overlap between `O(x)` and `I(z) cup O(z)`! Does coupling the `q = 3` pentagon deficit `(2 c_{xz} + a_{xz} - d)_+` with:
+     (i) the **remaining unused branching terms `S_j` & uncovered mass `Phi(Z)`**,
+     (ii) the **even-return identity (4-cycles/6-cycles)** and/or **transposed/reversed stationary measures** (`mu` vs `nu`), o
+     (iii) a **universal bound on `n / d` for `QFree(3)`** (remember our current formal world record in `Capstone.lean` is `n >= 2.91799 d`, i.e., `d < 0.342701894 n`!)
+     yield either:
+     - **a NEW universal `CH(3)` order bound strictly beating `0.342702 n` (or `n >= (3 - eps) d` with small eps, or even closing `LiteralCH3`!)**, OR
+     - **dramatically stronger unconditional `CH(3)` & all-`q` `CH(q)` classes** allowing dense 4- AND 5-cycles (e.g., removing/relaxing `2 c_{xz} + a_{xz} <= d` via vertex-averaged or tilted-kernel inequalities, or proving weighted odd-cycle exclusion down from `2q+1` to `2q-1`)?!
+   - Be brutally honest: if a concrete `3`-free digraph family (or relaxed stationary profile) blocks beating `0.3427n` with Eq. (8)+Eq. (4) alone, construct and prove the exact obstruction!
+
+2. **TARGET B — EXTEND `W2 #2 §5.2`'s FRAGMENT-ACYCLICITY & CONNECTIVITY ENGINE TO `kappa(D) = d - 1` (AND `kappa(D) >= d - 2`!) FOR ARBITRARY (NON-REGULAR!) `QFree(q)` DIGRAPHS!**
+   - Look at `W2 #2 §5.2`: for `QFree(q)` (`q >= 3`), `kappa(D) = d` IMMEDIATELY forces `n >= qd + 1` (even for arbitrary non-regular `delta^+ >= d`!), AND at tight equality `n = qd + 1` forces `D ~= C_{qd+1}^{1..d}` via minimal cyclic fragment acyclicity!
+   - **What happens at `kappa(D) = d - 1` (and `kappa(D) = d - 2`) for ARBITRARY (non-regular, non-Eulerian!) `d`-out-regular `QFree(q)` digraphs (`q >= 3`)?!**
+     * Note: When `kappa(D) = d - 1`, every proper expansion satisfies `|W(S)| >= |S| + d - 1`, so `|B_{q-1}(x)| >= (q-1)(d-1) + 1` — which gives `n >= qd + 1 - (q-1)` naively, ONLY `(q-1)` vertices short of `qd + 1`!
+     * And `delta^-(D) >= kappa(D) = d - 1`!
+     * **Can `W2 #2`'s submodular fragment machinery + Hamidoune-style atom/fragment expansion close `LiteralAllQCH q` (i.e. prove `n >= qd + 1`) for ALL `QFree(q)` digraphs with `kappa(D) >= d - 1` (or `kappa(D) >= d - c`) WITHOUT assuming in-regularity (`d^- = d`)?!** (Even closing `kappa(D) = d - 1` for arbitrary non-regular `QFree(q)` for ALL `q >= 3`, or `q = 3` at `kappa >= d - 2`, would be a HUGE unconditional DATG theorem generalizing our doubly-regular `StrongConnThresholdAndFourRegAllQ.lean`!)
+
+3. **TARGET C — WEIGHTED ODD-CYCLE GAP (`2q+1` vs `2q-1`) & GENERALIZED MARK/PARITY SETS!**
+   - `W2 #2` proved literal `CH(q)` with no odd cycle `<= 2q-1`, and weighted `CH(q)` with no odd cycle `<= 2q+1`, showing that *pure one-way marks* need `2q+1` while *two-direction* `(U, V)` needs `2q-1`.
+   - Can the **weighted Time-Shift Lift $L(D)$** be combined with the **two-direction `(U, V)` identity `Eq. (8)`** to close **WEIGHTED `CH(q)`** under the sharp `<= 2q-1` odd-cycle exclusion (closing the 2-unit gap!), or prove why `L(D)` separates `2q-1` from `2q+1`?
+
+Deliver completely rigorous theorems (and exact obstructions wherever a bound stops!), zero hype, and an exact verifier `verify_astra_w3_1.py` running in <= 30s.

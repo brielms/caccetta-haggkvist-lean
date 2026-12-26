@@ -1,0 +1,41 @@
+You are Astra 6.3 Ultra (Wave 3, Strike 2) operating autonomously inside the Caccetta-Haggkvist / DATG repository.
+
+ENVIRONMENT & VERIFICATION RULES (MANDATORY):
+- Use ONLY the native Linux venv Python: `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` (has numpy, scipy, sympy; NEVER use Windows .exe or bare /usr/bin/python3).
+- Keep Python peak memory usage under 800 MB (`OMP_NUM_THREADS=1`).
+- Do NOT run Lean, Lake, Git, or Colab commands.
+- Do NOT touch LeanCH/ or paper/datg/.
+- Write ONLY TWO deliverables inside `research/dag_ch/astra_w3_2_uniform_backward_packing_eq6_closure/`:
+  1. `report.md` — rigorous, self-contained mathematical proofs and/or exact rational counterexamples, zero hype, honest scope.
+  2. `verify_astra_w3_2.py` — standalone deterministic exact-arithmetic (int / Fraction / SymPy, zero floats for certificates) verifier passing under `/home/brielms/.venvs/dag_ch/bin/python -u -B -W error` with exit code 0, 0 warnings, and zero `__pycache__`.
+
+CONTEXT (READ THIS FRESH LOCAL REPORT FIRST):
+- `research/dag_ch/astra_w2_4_quadpe_all_s_and_global_bidir_ch3_ch4/report.md` (ESPECIALLY §§5-7 — LANDMARK EXACT VARIANCE-ALLOCATION IDENTITY `Eq. (6)`:
+  For any unweighted d-out-regular Q_q digraph (q in {3, 4}),
+    `d U_q = V + (q-2) sum_x B_x + 1_{q=3} sum_{x->w} |N(x) \ (Q(x) cup I(w))|`,
+  where `V = sum_w (k_w - d)^2`, `D = G[O(x)]`, `B_x = J_D + sum_{w in D} (n_w - a_w)`, `a_w = t_w - e_w <= p_w = min{t_u : dist_D(w,u) <= q-2}`!
+  This ALREADY proved:
+  (i) If every nonempty common-successor set `C_w = O(x) cap O(w)` has a sink (e.g. `|C_w| <= q`), then `d U_q >= V >= 0` unconditionally!
+  (ii) Unrestricted in-degrees `U_q >= 0` (hence `CH(3)` & `CH(4)`!) for ALL `d <= q + 3` (`d <= 6` at `q=3`, `d <= 7` at `q=4`!) via head-charging + variance `V`!
+  (iii) Arbitrary degree `d >= 1` `U_q >= 0` whenever every `O(x) cap O(w)` induces an acyclic graph or a chordless cycle!
+  (iv) `0` violations across `8,422` adversarial Eulerian & irregular proposals (`min dU_3 = 71`, `min dU_4 = 10`)!)
+- `research/dag_ch/astra_u4_non_eulerian_ch4_and_doubly_reg_allq/report.md` (§§1-3: block-quotient Thm 1 & source-side attachment Eq. A)
+
+MISSION — KILL-OR-PROVE `U_q >= 0` (`q = 3, 4`) VIA THE EXACT VARIANCE-ALLOCATION IDENTITY `Eq. (6)`!
+Look at `Eq. (6)` — it gives us X-RAY VISION into EVERY negative `B_x`! A root `x` can ONLY have `B_x < 0` if some `w in O(x)` has `a_w > n_w`, which forces its common-successor set `C_w = O(x) cap O(w)` to contain a directed cycle (length >= `q+1`) AND `a_w <= p_w` to exceed `n_w = |N_2^D(w)|`!
+
+Attack BOTH directions with total rigor:
+
+1. **TARGET A — ADVERSARIAL KILL-HUNT USING `Eq. (6)` ANATOMY (DOES `U_4 >= 0` OR `U_3 >= 0` ACTUALLY FAIL AT `d >= q + 4`?!)**
+   - In `W2 #4`, `B_x < 0` was ONLY defeated for `d <= q+3` and when `C_w` was a bare chordless cycle with NO extra vertices.
+   - **What is the MOST NEGATIVE `B_x` possible in `D = G[O(x)]` when `d >= q + 4` and `C_w = O(x) cap O(w)` contains a `(q+1)`-cycle PLUS extra vertices (or a cyclic power `C_{3r+1}^{1..r}` / `C_{4r+1}^{1..r}` / multi-head hierarchy / blowup `C_{q+1}[TT_k]` or `C_{q+1}[I_k]`)?!**
+   - **CRITICAL TEST:** Try explicitly to **CONSTRUCT** an exact strongly connected `d`-out-regular `Q_4` or `Q_3` digraph (Eulerian OR non-Eulerian! Any `d >= 7`, any `n` — even large structured gadgets like Astra #1's `1,106`v construction!) where `d U_q < 0`!
+     * Think structurally: to make `d U_q < 0`, you want MANY roots `x` with `B_x << 0` (e.g., `O(x)` = cyclic power + many heads dominating it, driving `sum (a_w - n_w)` large AND `J_D` small!) while keeping `V = sum (k_w - d)^2` small (ideally Eulerian `V = 0` or near-Eulerian!) AND keeping `B_w` small at the heads `w` (remember in `W2 #4 §6-7`, every charged head `w` had huge positive `B_w >= m` because `D_w = G[O(w)]` had an acyclic `A_0`! **WHAT IF `A_0` ITSELF IS CYCLIC (e.g. a blowup or nested hierarchy of cycles so heads `w` ALSO have `B_w <= 0`?!)**)!
+   - **Test that exact cyclic-`A_0` / nested-cycle / blowup idea FIRST!** If `U_4 < 0` or `U_3 < 0` happens on an explicit finite graph (Eulerian or irregular), nail it with exact integer verification (`U_q < 0`) — AND check whether the FULL unweighted `Delta_q = sum S_q(x) + |T|` STILL stays `>= 0` (separating `U_q` from `Delta_q`!)!
+
+2. **TARGET B — IF `U_4 >= 0` / `U_3 >= 0` SURVIVES ALL CYCLIC-`A_0` & LARGE-`d` ATTACKS, PUSH `Eq. (6)` TO ITS MAXIMUM GENERALITY (OR ALL `d`!)**
+   - Notice WHY `B_x` was bounded cleanly in `§5`: `a_w <= p_w = min_{dist_D(w,u)<=q-2} t_u` is ONLY a 1-vertex minimum bound, whereas `e_w = |N(x) \ ({w} cup O(w) cup I(w))|` ALSO grows whenever `O(D)` expands outside `D`!
+   - **Sub-target B1 (Eulerian `Q_4` & `Q_3`):** On an **Eulerian** (`k_w = d` everywhere, so `V = 0`!) `Q_4` or `Q_3` digraph, `d U_q = (q-2) sum_x B_x + 1_{q=3} sum |N(x)\(Q(x) cup I(w))|`. Notice `U_q` is JUST a sum over roots `x`, and `B_w` at heads `w` must pay `B_x < 0` purely via `sum_x B_x >= 0` (zero help from `V`!)! Can you prove `sum_x B_x >= 0` (or `U_4 >= 0`) on ALL Eulerian `Q_4` digraphs — or on broad new arbitrary-`d` classes (e.g., all vertex-transitive, all bounded-head-depth, all `C_w` with `<= k` extra vertices, or `d <= q + 5` / `d <= q + 6`)?!
+   - **Sub-target B2 (Weighted / Fractional Generalization of `Eq. (6)` & Exact Connection to `CH(3)` / `CH(4)`):** Does `Eq. (6)` generalize to **weighted** `U_q(w)` or to **higher `q >= 5`** (`U_q` with `H_{\lfloor q/2\rfloor}`), and can combining `Eq. (6)` with the **unused `q=3` third term** `sum_{x->w} |N(x) \ (Q(x) cup I(w))|` or **global charging across `A_0`** push non-Eulerian `CH(4)` / `CH(3)` past `d <= q + 3` to all `d` in a major structural class?!
+
+Be brutally honest: if you find a genuine `U_4 < 0` or `U_3 < 0` counterexample, that is a HUGE anti-Zeno win (immediately characterize whether `Delta_q >= 0` still survives and what kills `U_q`!); if `U_q >= 0` survives, push the proved theorems as far as possible! Deliver crisp proofs and `verify_astra_w3_2.py` running in <= 30s.
