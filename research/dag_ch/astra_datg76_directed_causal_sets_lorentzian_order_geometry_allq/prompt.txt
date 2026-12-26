@@ -1,0 +1,39 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# PURE DATG PILLAR 76 — DIRECTED CAUSAL SETS, DISCRETE LORENTZIAN GEOMETRY, ALEXANDROV INTERVALS & BENINCASA–DOWKER ACTION ON `QFree(q)` ($\forall q \ge 2$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Every theorem, formula, separation, and blindness theorem must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, parametric formula, separation family, and blindness pair MUST be verified by a standalone pure-exact Python script `verify_astra_datg76.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg76_directed_causal_sets_lorentzian_order_geometry_allq/verify_astra_datg76.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record elapsed seconds and peak RSS.
+
+## Scope & Core Research Program (Build a Complete, Self-Contained Sovereign Pillar!)
+
+View a `QFree(q)` digraph ($q \ge 2$) as a **finite locally causal discrete spacetime** — a directed causal relation forbidding closed timelike curves of length $\le q$ — and develop the full discrete Lorentzian geometry of `QFree(q)` across ALL cutoffs $q \ge 2$:
+
+1. **Local Causal Posets, Directed Alexandrov Intervals & Exact Order-Interval Abundance on `QFree(q)`:**
+   - Define the **depth-$q$ local causal order** and **directed Alexandrov intervals** $A_{\le r}(x, y) = \{z : d(x,z) + d(z,y) \le r\}$ (and exact-length / link-reduced causal diamonds $I_r(x,y)$ for $r \le q$), proving exact local antisymmetry and transitivity-failure diagnostics forced by $q$-freeness!
+   - Compute the **exact order-interval abundance vector $N_k(D)$** (number of causal $k$-element intervals / $k$-chains of length $\le q$), **local Myrheim–Meyer dimension estimator** (via the exact chain-ratio curve $C_k / C_1^k$ inside depth-$q$ causal diamonds), and **longest-timelike-chain (proper-time) profiles** on tight intervals $I(qd+1, d)$ and cyclic towers $C_{q+1}[H_i]$!
+2. **Exact Operadic Substitution Laws for Causal-Set Invariants:**
+   - Prove exact composition laws on arbitrary heterogeneous lexicographic substitutions $G[H_1, \dots, H_m]$ for:
+     (a) directed Alexandrov interval cardinalities & $k$-interval abundance polynomials $N_D(t) = \sum_k N_k(D) t^k$,
+     (b) proper-time (longest $q$-local chain) distributions & causal-antichain (spacelike slice / Dilworth) parameters,
+     (c) the **discrete Benincasa–Dowker (BD) d'Alembertian $B^{(d,q)}_D$** and **Benincasa–Dowker causal action $S_{\mathrm{BD}}^{(d,q)}(D)$** (using exact alternating layer counts inside depth-$q$ past cones!).
+3. **Discrete Lorentzian Curvature, Benincasa–Dowker Action & Causal-Topology Recovery:**
+   - Compute the exact Benincasa–Dowker scalar curvature operator $B^{(d,q)}$ and action $S_{\mathrm{BD}}^{(d,q)}$ on $I(qd+1, d)$ (characterizing flat vs. curved discrete Lorentzian regimes as $(q,d)$ vary!) and on prime non-interval perturbations.
+   - Prove discrete **Alexandrov / Malament-type causal-structure recovery** theorems (when does the family of local depth-$q$ Alexandrov diamonds recover the underlying $q$-free digraph or its $v_q$ value, and when does non-transitive causal structure break Malament rigidity?).
+   - Study **timelike-vs-spacelike (chain/antichain) duality** on `QFree(q)` — generalizing Dilworth/Mirsky/Greene–Kleitman to locally $q$-acyclic relations (where global chains wrap around cycles of length $\ge q+1$!).
+4. **At Least TWO Genuinely New Weighted All-$q$ CH Criteria from Discrete Lorentzian / Causal Geometry ($\forall q \ge 2$):**
+   - Prove at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH sufficiency criteria (`v_q(D) <= 1`) arising authentically from causal-set / Lorentzian geometry (e.g., weighted causal-diamond / Alexandrov packing, Benincasa–Dowker d'Alembertian / action positivity, local spacelike-Cauchy-slice / antichain-packing duality, or proper-time foliation / Lorentzian volume-growth bounds) — with **exact positive-equality rigidity characterizations**!
+   - Prove **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (comparing cleanly against uniform duals, Pillar 48 chromatic/acyclic covers, Pillar 56 coarse hyperbolic / Isbell tight span, and separating your two causal criteria from each other!).
+5. **Exact Causal-Abundance & Benincasa–Dowker Blindness Theorems ($\forall q \ge 2$):**
+   - Construct an explicit all-$q$ family of non-isomorphic, non-opposite **strong `QFree(q)` digraphs** sharing identical depth-$q$ order-interval abundance vectors $N_k(D)$ (for ALL $k$), identical Myrheim–Meyer ratios, and identical global Benincasa–Dowker action $S_{\mathrm{BD}}^{(d,q)}(D)$ (across ALL dimensions $d$!), while strictly separating $v_q(D^+)$ vs. $v_q(D^-)$, AND identify the exact minimal local causal datum (e.g. rooted past-cone layer profile or marked Alexandrov intersections) that breaks blindness!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg76_directed_causal_sets_lorentzian_order_geometry_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg76.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.

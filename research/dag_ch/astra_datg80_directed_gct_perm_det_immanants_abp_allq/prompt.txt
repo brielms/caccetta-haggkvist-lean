@@ -1,0 +1,36 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# PURE DATG PILLAR 80 — DIRECTED GEOMETRIC COMPLEXITY THEORY, PERMANENT VS. DETERMINANT, IMMANANTS & ALGEBRAIC BRANCHING PROGRAMS ON `QFree(q)` ($\forall q \ge 2$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Every theorem, identity, separation, and blindness result must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, parametric check, separation family, and blindness pair MUST be verified by a standalone pure-exact Python script `verify_astra_datg80.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg80_directed_gct_perm_det_immanants_abp_allq/verify_astra_datg80.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Scope & Core Research Program (Build a Complete, Self-Contained Sovereign Pillar!)
+
+Develop the **Directed Geometric Complexity Theory (GCT), Immanant/Permanent–Determinant Hierarchy, Algebraic Branching Programs (ABPs), and Representation-Theoretic Positivity Theory** of `QFree(q)` ($q \ge 2$) digraphs (interfacing cleanly with Pillars 15, 25, 40, 43, 58, and 61 without duplicating them):
+
+1. **Directed Cycle-Cover Polynomials, Permanent vs. Determinant & Immanant Hierarchy on `QFree(q)`:**
+   - Study the multivariate score/cycle-cover matrix $M_D(x) = \mathrm{diag}(x) + q A_D$ (and $I - Z A_D$, $X + t A_D$) on `QFree(q)`: compute exact `det`, `perm`, **immanants** $\mathrm{imm}_\lambda(M_D(x))$, and symmetric-group **Frobenius/cycle-index characters** of `QFree(q)` cycle covers!
+   - Pinpoint the exact **girth-$g=q+1$ immanant/sign-cancellation threshold**: prove which partitions $\lambda \vdash n$ (hooks, two-row partitions, Kronecker/plethysm constituents) vanish or collapse identically on `QFree(q)` vs. separate $q$-freeness, and compute exact closed formulas on tight intervals $I(qd+1, d)$ and cyclic towers $C_g^{\circ m}$!
+   - Resolve explicitly when **Pólya/Pfaffian signings** exist on `QFree(q)` (characterizing exact `perm = det` after $\pm 1$ signing on tight intervals and substitutions, and proving sharp obstructions!).
+2. **Directed Algebraic Branching Programs (ABPs), Determinantal Complexity & Operadic Substitution:**
+   - Define the **directed $q$-free walk/cycle-cover ABP width, iterated matrix multiplication (IMM) complexity, and Waring/slice/subrank** of the directed $k$-path & $g$-cycle forms of $D$.
+   - Prove exact **operadic substitution laws** on arbitrary heterogeneous substitutions $G[H_1, \dots, H_m]$ for `perm(M_D(x))`, `det(M_D(x))`, hook/Schur immanants, Schur-positivity / Kronecker support, and directed ABP width!
+3. **Representation-Theoretic Positivity, Orbit-Closure Obstructions & GCT on Tight Intervals:**
+   - Analyze the $\mathrm{GL}_n$- and $S_n$-orbit closures of the score/cycle-cover forms and directed adjacency tensors on `QFree(q)`, identifying explicit **representation-theoretic multiplicity obstructions** (Kronecker/plethysm/shifted-partials/Jacobian-rank/apolarity invariants) distinguishing tight intervals $I(qd+1, d)$, their substitutions, and strong prime `QFree(q)` digraphs!
+4. **At Least TWO Genuinely New Weighted All-$q$ CH Criteria from Algebraic Complexity / Immanant / ABP / Representation Structure ($\forall q \ge 2$):**
+   - Prove at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH sufficiency criteria (`v_q(D) <= 1`) arising authentically from permanent/immanant/Pólya-signing inequalities, Schur/representation-theoretic positivity, or ABP/shifted-partial/Jacobian-rank obstructions — with **exact positive-equality rigidity characterizations**!
+   - Prove **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (comparing cleanly against uniform duals, Pillar 25 tensor spectra, Pillar 40 partition/slice rank, Pillar 43 Talaska/immanants, and separating your two criteria from each other in BOTH directions if possible!).
+5. **Exact Algebraic-Complexity & Immanant Blindness + Minimal Recovery Theorems ($\forall q \ge 2$):**
+   - Construct an explicit all-$q$ family of non-isomorphic, non-opposite **strong `QFree(q)` digraphs** sharing identical univariate/multivariate `det(I - z A_D)`, `perm(I + z A_D)`, all hook immanants (or entire cycle-cover Frobenius character & ABP width profile) while strictly separating $v_q(D^+)$ vs. $v_q(D^-)$, AND prove the exact minimal extra algebraic-complexity / representation-theoretic datum that recovers $v_q(D)$!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg80_directed_gct_perm_det_immanants_abp_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg80.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
