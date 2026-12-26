@@ -1,0 +1,36 @@
+You are Astra 6.3 Ultra operating autonomously on the Directed Algebraic & Topological Graph Theory (DATG) & All-$q$ Caccetta-Haggkvist (CH) research repository `/mnt/c/Users/briel/OneDrive/Documents/lean-ch`.
+
+### Mission — Pure DATG Pillar 3: Quiver Path Algebras, Combinatorial Nullstellensatz, Exterior/Clifford Wedge Rank, & $q$-Adic Determinant Theory for All-$q$ `QFree(q)` Digraphs
+
+**MANDATORY STRATEGIC FOCUS (PURE DATG + ALL-$q$ CH ONLY!):**
+- We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a genuinely deep mathematical field and driving directly toward **ALL-$q$ Caccetta-Haggkvist** ($n \ge q\delta^+ + 1$ and weighted $\min_v(w_v + q w(O(v))) \le \sum w_i$ for EVERY $q \ge 2$).
+- **STRICTLY FORBIDDEN:** No `q=3` or `q=4` non-Eulerian micro-casework, no decimal-chasing constant tweaks, no single-rung climbing. Pure, deep, **natively ALL-$q$ algebraic theory** ONLY!
+
+### Why Pure Algebra Is Virtually Untouched on All-$q$ CH
+In classical combinatorics & ATG, pure algebraic tools — **Combinatorial Nullstellensatz / Alon-Tarsi**, **polynomial method / slice rank**, **exterior & Grassmannian wedge rank**, **quiver path algebras $\mathbb{F}Q$ & Hilbert series**, **p-adic valuations**, and **Tutte/Kirchhoff matrix-tree & determinant identities** — repeatedly cracked barriers that pure counting could not touch!
+Look at the astonishing algebraic rigidity ALREADY sitting inside every `QFree(q)` digraph $D = (V, E)$:
+1. **$q$-Adic / Mod-$q$ Invertibility:** $M_q = I + qA$ satisfies $\det(M_q) \equiv 1 \pmod q$ over $\mathbb{Z}$ (hence $M_q \in \operatorname{GL}_n(\mathbb{Z}_q)$ is invertible over EVERY $\mathbb{Z}/q^m\mathbb{Z}$, and in fact $\det(I + qA) \equiv 1 \pmod{q^{q+1}}$ when $D$ is $q$-free!! Wait: **CHECK THAT!** By Newton's identities / cycle expansion of $\det(I + qA) = 1 + \sum_{k \ge 1} (-1)^? q^k e_k(A)$, every cycle of length $\le q$ vanishes, so **every term of degree $1, \dots, q$ in $\det(I + qA)$ VANISHES IDENTICALLY**, giving **$\det(I + qA) \equiv 1 \pmod{q^{q+1}}$** and **$(I + qA)^{-1} \equiv \sum_{j=0}^{q} (-qA)^j \pmod{q^{q+1}}$**!!).
+2. **Truncated Quiver Path Algebra $\mathcal{A}_{\le q}(D) = \mathbb{F}D / I_{>q}$:** Because $D$ has NO directed cycle of length $\le q$, the $q$-step quiver algebra has **ZERO diagonal loops** in degrees $1, \dots, q$, its Hochschild cohomology / Ext groups / Cartan matrix $C_D(t) = \sum_{k=0}^q A^k t^k$ have **exact diagonal $I$**, and every vertex projective module $P_v$ has a strictly graded radical filtration of length $\ge q$!
+3. **Exterior / Wedge-Product & Polynomial Method / Slice Rank:** On a `QFree(q)` digraph, what polynomial vanishes on all directed $q$-tuples that fail to form a cycle (or on the complement of arcs/paths), and what do **Alon's Combinatorial Nullstellensatz**, **Croot-Lev-Pach / Tao slice rank**, **exterior-algebra wedge powers $\Lambda^k(M_q)$ / compound matrices**, and **noncommutative / matrix-tree invariants** force on $n$ vs $q\delta^+ + 1$ for **ALL $q \ge 2$**?!
+
+### Concrete Pure-DATG & All-$q$ Research Targets
+
+**Target 1 — $q$-Adic / Mod-$q^{q+1}$ Determinant, Adjugate, & Compound-Matrix Theory of $M_q = I + qA$ ($\forall q \ge 2$):**
+- Prove the exact all-$q$ algebraic identities for $M_q = I + qA$ and $I - tA$ on ANY `QFree(q)` digraph (including $\det(I + qA) \equiv 1 \pmod{q^{q+1}}$, exact mod-$q^{q+1}$ expansion of $\operatorname{adj}(I+qA)$, signs of principal minors, compound matrices $\Lambda^k(I + qA)$, and the exact algebraic meaning of $M_q w = \mathbf{1}$ / $M_q^\top u = \mathbf{1}$!).
+- **CRITICAL QUESTION:** Earlier (`W4 #1 Thm 3`), it was proved purely from $M_q \equiv I \pmod q$ that **Literal CH($q$) $\iff$ $|\mathcal{W}| \le 1$ on every `QFree(q)` graph**! Can **higher mod-$q^{q+1}$ congruences**, **principal minor / compound-matrix positivity**, **positivity of $\det(I + qA)$**, or **Smith normal form / $q$-adic valuation bounds on $\operatorname{adj}(M_q)\mathbf{1}$** yield genuinely new **ALL-$q$ Caccetta-Haggkvist** theorems — OR prove sharp algebraic counterexamples showing where mod-$q^{q+1}$ / determinant positivity alone stops (e.g., can $\det(I + qA) < 0$ ever occur on a `QFree(q)` digraph?! Test and prove!!)?
+
+**Target 2 — Quiver Path Algebra $\mathbb{F}D$, Koszul / Cartan Matrix $C_D(t)$, & Polynomial / Slice-Rank Methods for All-$q$ CH:**
+- **2A (Quiver Cartan Matrix & Hochschild / Euler Form):** On a `QFree(q)` quiver $D$, study the **Cartan / Walk-Generating Matrix** $C_D(t) = (I - tA)^{-1} = I + tA + t^2 A^2 + \dots$ and its truncated algebra $\mathcal{A}_{\le q}(D)$. What does the **Euler-Ringel bilinear form** $\langle x, y \rangle_D = x^\top (I - A) y$ (or the $q$-step truncated Euler form / Koszul dual!) force on `QFree(q)` quivers, representation-finite / gentle / string / acyclic-filtered / graded quivers for **ALL $q \ge 2$**?
+- **2B (Combinatorial Nullstellensatz / Polynomial Method / Slice Rank / Exterior Algebra):** Formulate and test the cleanest **polynomial / slice-rank / exterior-wedge** approach to all-$q$ CH (e.g. modeling `QFree(q)` as a tensor/polynomial vanishing condition on $V^q$ or $V^{q+1}$, or Alon-Tarsi orientation / cycle-cover polynomials!). Either prove genuinely new **ALL-$q$ algebraic CH closures** (over arbitrary fields $\mathbb{F}$ or $\mathbb{Z}$), OR prove an exact **algebraic degree / slice-rank barrier theorem** clarifying why naive polynomial degrees miss $n \ge q\delta^+ + 1$ and identifying what algebraic extra structure (like nonnegativity + $q$-adic integrality) is needed!
+
+### Deliverables & Strict Hygiene
+1. Write a deep, publication-grade mathematical report (ready for the DATG Monograph!) to:
+   `research/dag_ch/astra_datg3_quiver_path_algebra_nullstellensatz_modq_allq/report.md`
+2. Write a standalone, deterministic, exact-arithmetic (integer / `fractions.Fraction`, exact polynomial & matrix algebra over $\mathbb{Z}, \mathbb{Q}, \mathbb{F}_p$, zero float-only proofs) verification script to:
+   `research/dag_ch/astra_datg3_quiver_path_algebra_nullstellensatz_modq_allq/verify_astra_datg3.py`
+3. **Mandatory runtime & memory discipline:**
+   - Run verification with:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg3_quiver_path_algebra_nullstellensatz_modq_allq/verify_astra_datg3.py`
+   - Keep peak Python memory usage strictly under **600 MB**.
+   - Must exit with code `0`, `0` warnings, and no `__pycache__`.
+4. **Brutal honesty:** Distinguish clearly between all-$q$ proofs, exact algebraic counterexamples/barriers, and open conjectures.
