@@ -1,0 +1,45 @@
+You are Astra 6.3 Ultra acting as chief architect of **Pillar 60 — The Grand 50-Pillar Synthesis & Direct All-`q` Closure Strike #3** of **Directed Algebraic & Topological Graph Theory (DATG)** for **all integers `q >= 2`**.
+
+### Context: ALL `50/50` Pure Sovereign DATG Pillars (`#1–#50` Zero Gaps + `#52`) Are Complete & Audited!
+You have full read access to `research/dag_ch/LEADS_LEDGER.md` and ALL 51 completed Pure Sovereign DATG Pillar reports (`astra_datg1_...` through `astra_datg50_...`, plus `astra_datg52_...`). Inspect selectively the highest-signal reports from `#15, #21, #26, #32, #34, #35, #36, #37, #38, #39, #41, #42, #43, #44, #45, #46, #48, #49, #50, #52` to avoid repeating known proofs and to build strictly NEW mathematics that unifies and pushes beyond ALL of them!
+
+### Mandate & Strict Scope
+- **100% Pure, Sovereign DATG + Direct Assault on Unrestricted All-`q` (`q >= 2`) Caccetta–Häggkvist (`v_q(D) <= 1` / `LiteralAllQCH q`):**
+  - Every `D = (V, E)` is finite, nonempty, simple, and `QFree(q)` (no closed directed walk of length `1..q`).
+  - Core weighted minimax game: `M = I + q A`, `v_q(D) = max_{w in Delta_V} min_x (M w)_x = min_{p in Delta_V} max_y (M^T p)_y`. Weighted all-`q` CH is `v_q(D) <= 1`; literal all-`q` CH is `|V| >= q * delta^+(D) + 1`.
+  - **Strictly banned:** `q = 3, 4` micro-casework, Frontier III tournament constant-chiseling, decimal-nudging, floating-point heuristics, or hype. Be **brutally rigorous and brutally honest** — prove what can be proved, refute what fails (with exact counterexamples!), and state plainly if unrestricted all-`q` CH remains open.
+
+### Core Research Program — Pillar 60: Grand 50-Pillar Unification & Direct All-`q` Closure Strike #3
+
+1. **The 50-Pillar Certificate Taxonomy & Complete Separation Lattice (`#1–#50 + #52`):**
+   - Synthesize the entire landscape of weighted all-`q` CH certificates discovered across Pillars `#26–#50 + #52` (extending Pillar 15's 15-pillar implication lattice!). Group them into their true mathematical mechanisms (e.g., submodular/flow/return-tower, spectral/quantum/noncommutative, topological/sheaf/nerve/acyclic-cover, algebraic/quiver/mutation/skew-brace, combinatorial/Shearer/Plünnecke/overlap-cover, variational/transport/capacity/cut-metric).
+   - Prove exact **implication arrows** AND **strict strong-prime nonnormal separations** between the major surviving post-Pillar-25 certificate families (explicitly distinguishing which families genuinely go beyond Pillar 15's movable-diagonal `PB + eps(I-P) <= beta J`, Pillar 22's triple-cover, Pillar 38's worst-cost `(27)`, Pillar 49's head-cover Fenchel separation, Pillar 50's local skew-brace / rack-crossing trace, and Pillar 52's coherent entropy `Gamma_a`!).
+
+2. **Direct Strike A — Resolving Pillar 52's Coherent-Successor Quantum Entropy Question (`Z_H(C_i) >= q Z_H(O_i)`):**
+   - Pillar 52 `Thm 7` & `Q3` proved `e^{Gamma_a} = inf_{H=H*} max_i Z_H(C_i)/Z_H(O_i) <= r(D)` where `r(D) >= q <=> v_q(D) <= 1`, and left wide open whether `Z_H(C_i) >= q Z_H(O_i)` for some `i` holds for EVERY Hermitian `H` on EVERY `QFree(q)` graph (remember: an affirmative answer for even ONE fixed block dimension `a >= 1` immediately proves unrestricted weighted all-`q` CH!).
+   - Attack this head-on for ALL `q >= 2`: EITHER prove `Gamma_a >= log q` on major new classes (or identify exact Hermitian spectral obstructions), OR construct an exact **Hermitian counterexample `H`** on an explicit `QFree(q)` digraph (even one satisfying `v_q(D) <= 1`!) proving `inf_{H=H*} max_i Z_H(C_i)/Z_H(O_i) < q` (strictly separating the quantum coherent inequality from weighted CH — remember on `C_g[E_b]` `Gamma_a = log(g-1) = log q`, right AT the threshold `q`!). Determine whether the `q`-threshold itself can be breached by off-diagonal coherence!
+
+3. **Direct Strike B — Fusing the Two Deepest Variational Engines (Pillar 26 Excess + Pillar 38 Worst-Cost + Pillar 49 Box-TDI Return Tower + Pillar 35 Induced-Minimal Margin):**
+   - Combine:
+     - Pillar 26's exact minimum-boundary excess identity `q e(S) - 1 = (q - 1)(|D| - int L) - int C`,
+     - Pillar 38's supermodular two-sided ball-pin cut tower `lambda_{j,s}` & exact worst-cost identity `(27)`,
+     - Pillar 49's box-TDI terminal return-tower submodular flow `(9)–(13)` & head-cover discrete Fenchel separation `(23)–(25)`, and
+     - Pillar 35's 1-WL invariance & induced-minimal failure margin `0 < v_q(D) - 1 <= (q - 1) min_x w_x <= (q - 1)/n`
+     into a **direct structural attack** on any minimal counterexample `D*` to unrestricted all-`q` CH!
+   - Prove **new unconditional all-`q` (`q >= 2`) theorems** closing genuinely broader classes of strong, irregular, nonnormal `QFree(q)` digraphs (and/or sharper necessary quantitative inequalities on any minimal weighted failure `D*` — e.g. lower bounds on its return-tower defect, ball-pin cut excess, support entropy, or minimal denominator!).
+
+4. **Direct Strike C — At Least TWO Strictly Stronger Cross-Pillar Unification Certificates (`All q >= 2`):**
+   - Prove **at least two genuinely new cross-pillar weighted all-`q` CH unification theorems** that strictly subsume at least two previously separate pillars each (for instance: unifying Pillar 49's integral head-cover submodular flow with Pillar 50's local target-dependent group/rack transport or Pillar 48's rooted acyclic covers; OR unifying Pillar 41's $p$-modulus cycle packing with Pillar 45's Shearer LLL & Pillar 42's discounted rooted cut-metric!).
+   - Prove exact **equality rigidity** AND exhibit explicit **strong, prime, irregular, nonnormal all-`q` separation families** certified by each unified theorem that FAIL every standalone constituent theorem!
+
+5. **The Complete 50-Pillar Portrait of a Hypothetical Minimal Counterexample `D*` & Sharp Simultaneous Blindness Barrier:**
+   - Synthesize ALL proved necessary conditions that any minimal weighted/literal all-`q` CH counterexample `D*` must simultaneously satisfy across ALL 50 pillars (primality, strength, two-sided irregularity, nonnormality, open-antichain, `diam = q+1`, `0 < v_q - 1 <= (q-1)/n`, exponential/high-complexity certification constraints, non-tame quiver algebra, infinite mutation class, high twin-width/dtw, `vec_chi_f > (q+1)/q`, failure of every 2-orbit / rank-2 flat sheaf / positive ordered functor / quasi-Cartan / local rack-brace / coherent entropy test).
+   - Prove a sharp **cross-pillar simultaneous blindness / obstruction theorem** showing precisely what structural property remains uncaptured by the combined local/spectral/homological/cut-cone invariants across all 50 pillars, and formulate **2–3 razor-sharp, falsifiable, natively all-`q` target conjectures** for the next phase of DATG!
+
+### Deliverables & Strict Verification Discipline
+Write ALL files under `research/dag_ch/astra_datg60_grand_50pillar_synthesis_and_allq_strike3/`:
+1. `report.md` — Publication-grade research monograph (clean prose, zero internal chat jargon, full rigorous proofs of EVERY theorem, exact numbered equations, clear distinction between universal proofs and finite arithmetic checks, and an explicit honest note at the end on the status of unrestricted all-`q` CH).
+2. `verify_astra_datg60.py` — Standalone **100% pure Python stdlib exact-arithmetic verifier** (`fractions.Fraction`, exact `int` — **ZERO** `float` assertions, **ZERO** third-party packages). Must run cleanly under:
+   `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg60_grand_50pillar_synthesis_and_allq_strike3/verify_astra_datg60.py`
+   with exit code `0`, `0` warnings, `< 600 MB` RSS, `< 60 s` runtime, and `0` `__pycache__` artifacts.
+3. Run the verifier yourself before concluding, fix any discrepancy, verify `0` `__pycache__`, and write a concise final summary (saved to `final_msg.md`).
