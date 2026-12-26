@@ -1,0 +1,36 @@
+You are Astra 6.3 Ultra acting as an independent principal mathematician founding **Pillar 72** of **Directed Algebraic & Topological Graph Theory (DATG)** for **all integers `q >= 2`**.
+
+### Mandate & Strict Scope
+- **100% Pure, Sovereign DATG + Natively All-`q` (`q >= 2`) Caccetta–Häggkvist (`QFree(q)`):**
+  - Every `D = (V, E)` is finite, nonempty, simple, and `QFree(q)` (no closed directed walk of length `1..q`).
+  - Core weighted minimax game: `M = I + q A`, `v_q(D) = max_{w in Delta_V} min_x (M w)_x = min_{p in Delta_V} max_y (M^T p)_y`. Weighted all-`q` CH is `v_q(D) <= 1`; literal all-`q` CH (`LiteralAllQCH q`) is `|V| >= q * delta^+(D) + 1`.
+  - **Strictly banned:** `q = 3, 4` non-Eulerian micro-casework, tournament constant-chiseling, floating-point heuristics, or incremental rung-climbing. Every theorem must be **natively all-`q` (`q >= 2`)**.
+- **Reference context in this workspace** (inspect selectively as needed; do NOT duplicate existing theorems — build genuinely NEW mathematics beyond them):
+  - `research/dag_ch/astra_datg32_derived_directed_sheaves_and_categorified_allq/report.md` (Pillar 32: derived directed sheaves on `C_q(D)`).
+  - `research/dag_ch/astra_datg24_directed_discrete_morse_and_nonarchimedean_allq/report.md` (Pillar 24: directed discrete Morse theory).
+  - `research/dag_ch/astra_datg62_directed_infinity_categories_quasicategories_segal_allq/report.md` (Pillar 62: directed infinity-categories & coherent nerves).
+  - `research/dag_ch/astra_datg15_operadic_substitution_and_grand_allq_unification/report.md` (Pillar 15: symmetric substitution operad `O_q`).
+
+### Core Research Program — Pillar 72: Directed Microlocal Sheaf Theory, Constructible Sheaves, Singular Supports & Fukaya–Seidel Categories of `QFree(q)` (`All q >= 2`)
+
+Develop a self-contained, publishable, theorem-driven monograph founding the **microlocal sheaf, Kashiwara–Schapira singular-support, characteristic-cycle, and directed Fukaya–Seidel** theory of `QFree(q)` digraphs — going **far beyond** cellular/derived sheaves (Pillar 32) and discrete Morse matchings (Pillar 24):
+
+1. **Microlocal Singular Support `SS(F)`, Characteristic Cycles `CC(F)` & Causal Propagation on `QFree(q)` Complexes:**
+   - Formulate exact combinatorial/polyhedral Kashiwara–Schapira microlocal sheaf theory on the directed flag complex / metric realization / causal stratification of a `QFree(q)` digraph `D`: compute exact singular support cones `SS(F) subset T^* X`, characteristic cycles `CC(F)`, microlocal Morse stalks (`morse` / `R Gamma_{phi >= 0}(F)_x`), and prove exact **operadic substitution (`B[H_1, ..., H_m]`)** functoriality for `SS`, `CC`, and Euler–Kashiwara index formulas on tight intervals `I(qd+1, d)` and cycle towers!
+2. **Tamarkin Non-Displaceability, Directed Sheaf Quantization & Microlocal Energy Thresholds:**
+   - Define exact finite/combinatorial directed Tamarkin categories / sheaf quantization on `D x R_t` (where `QFree(q)` forbids positive-energy closed causal loops of action `<= q`!): compute exact microlocal interleaving / displacement energy, exact tight-interval Tamarkin barcodes/shifts, and sharp phase transitions at action `q + 1`!
+3. **Directed Fukaya–Seidel / Exceptional-Collection Categories & Semiorthogonal Decompositions:**
+   - Associate canonical directed Fukaya–Seidel / exceptional-collection categories (on acyclic `<= q`-strata, cyclic covers, and stopped Liouville sectors modeled on `D`): compute exact Serre functors, mutation/braid-group actions on exceptional collections, and exact obstruction classes created by minimal `(q+1)`-cycles preventing full exceptional collections!
+4. **At Least TWO Genuinely New Weighted All-`q` CH (`v_q(D) <= 1`) Certificates & Strict Prime Separations:**
+   - Derive **at least two genuinely new, natively all-`q` (`q >= 2`) weighted CH certificates** arising natively from **microlocal sheaf theory** (e.g., characteristic-cycle Lagrangian positivity / Kashiwara–Schapira index bound, microlocal Morse-stalk non-characteristic propagation criterion, Tamarkin displacement-energy / microsupport-separation bound, or exceptional-collection / Serre-shift obstruction) — strictly transcending Pillar 24 (discrete Morse), Pillar 32 (rank-2 positive-cone flat sheaves), and Pillar 62 (cohomological displacement & homology-image ranks)!
+   - Prove exact **equality rigidity** for each certificate AND construct explicit **strong, prime, nonnormal, irregular all-`q` separation families** certified by your new criteria while explicitly failing the named earlier criteria!
+5. **Sharp Characteristic-Cycle / Singular-Support Blindness & Recovery Theorem:**
+   - Construct an explicit all-`q` family of non-isomorphic (and non-opposite) strong prime `QFree(q)` digraphs matching natural microlocal invariants (e.g., identical characteristic cycles `CC`, identical singular-support strata / microstalk Betti profiles, and identical Tamarkin shift barcodes) while strictly separating `v_q = 1` vs. `v_q < 1`, AND identify the minimal microlocal / Legendrian stop datum restoring exact `v_q(D)`.
+
+### Deliverables & Strict Verification Discipline
+Write ALL files under `research/dag_ch/astra_datg72_directed_microlocal_sheaves_singular_support_fukaya_allq/`:
+1. `report.md` — Publication-grade research monograph (clean prose, zero internal chat jargon, full rigorous proofs of EVERY theorem, exact numbered equations, clear distinction between universal proofs and finite exact checks, honest closing status).
+2. `verify_astra_datg72.py` — Standalone **100% pure Python stdlib exact-arithmetic verifier** (`fractions.Fraction`, exact `int` — **ZERO** `float` assertions, **ZERO** third-party packages). Must run cleanly under:
+   `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg72_directed_microlocal_sheaves_singular_support_fukaya_allq/verify_astra_datg72.py`
+   with exit code `0`, `0` warnings, `< 600 MB` RSS, `< 60 s` runtime, and `0` `__pycache__` artifacts.
+3. Run the verifier yourself before concluding, fix any discrepancy, verify `0` `__pycache__`, and write a concise final summary (saved to `final_msg.md`).
