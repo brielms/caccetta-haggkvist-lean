@@ -1,0 +1,53 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel/OneDrive/Documents/lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 48: Directed Coloring & Zero-Error Information Theory — Fractional & Circular Dichromatic Numbers ($\vec{\chi}_f, \vec{\chi}_c$), Gargano–Körner–Vaccaro Directed Sperner Capacity $\Theta_{\mathrm{dir}}(D)$, Cyclic Network Coding, & Acyclic-Cover All-$q$ CH on `QFree(q)` (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every dichromatic/circular coloring theorem, directed Sperner/Shannon capacity bound, network-coding duality, weighted CH criterion, and blindness construction MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #2** (`research/dag_ch/astra_datg2_nonnormal_operator_resolvent_lovasz_allq/report.md`): Directed Lovász–Schrijver conic sandwich and Hoffman bounds.
+- **DATG #17** (`research/dag_ch/astra_datg17_quantum_digraphs_noncommutative_allq/report.md`): Quantum digraphs, DSW stabilized $\widetilde{\vartheta}$, exact algebraic interval shadow $\vartheta$.
+- **DATG #21** (`research/dag_ch/astra_datg21_channel_entropy_renyi_information_allq/report.md`): Channel-entropy $\log q$ constructive solver, Rényi-$\alpha$ & $f$-divergences.
+- **DATG #34** (`research/dag_ch/astra_datg34_directed_incidence_hopf_algebras_and_chromatic_symmetric_allq/report.md`): Directed acyclic-block chromatic symmetric function $X_D^{(q)}$, directed target polynomial $\mathcal{Z}_{D,e}(m,z)$ & interval homomorphisms.
+
+## Core Research Agenda for Pillar 48 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Neumann-Lara Dichromatic Number $\vec{\chi}(D)$, Fractional Dichromatic Number $\vec{\chi}_f(D)$, & Mohar Circular Dichromatic Number $\vec{\chi}_c(D)$ on `QFree(q)` ($\forall q \ge 2$):**
+   - Recall that a **directed $k$-coloring** partitions $V(D)$ into $k$ induced DAGs ($\vec{\chi}(D)$), its LP relaxation is the **fractional dichromatic number** $\vec{\chi}_f(D) = \max_{w \in \Delta_V} \frac{1}{\alpha_{\mathrm{acyc}}(D; w)}$ (where $\alpha_{\mathrm{acyc}}(D; w)$ is the maximum $w$-weight of an induced DAG!), and **Mohar's circular dichromatic number** $\vec{\chi}_c(D) = \inf\{r/s : \exists\text{ circular }(r,s)\text{-dicoloring}\}$, obeying $1 \le \vec{\chi}_f(D) \le \vec{\chi}_c(D) \le \vec{\chi}(D)$!
+   - Compute **EXACT closed formulas** for $\alpha_{\mathrm{acyc}}(D)$, $\vec{\chi}_f(D)$, $\vec{\chi}_c(D)$, and $\vec{\chi}(D)$ on tight intervals $I(qd+1,d)$ (note $\vec{\chi}_f(I(qd+1,d)) = \frac{qd+1}{(q-1)d+1} \to \frac{q}{q-1}$!), on cyclic towers $C_{q+1}^{\circ k}$ (where $\vec{\chi}_f(C_{q+1}^{\circ k}) = (1 + 1/q)^k$ grows exponentially!), and under **general heterogeneous lexicographic substitution $G[H_1,\dots,H_m]$** (deriving the exact substitution recurrence for $\alpha_{\mathrm{acyc}}(G[H_i]; w)$, $\vec{\chi}_f(G[H_i])$, and $\vec{\chi}_c(G[H_i])$!)!
+   - Determine the **sharp universal upper and lower bounds** on $\vec{\chi}_f(D)$ and $\vec{\chi}_c(D)$ on `QFree(q)` (comparing against Erdős–Neumann-Lara / Mohar bounds and proving exact unboundedness of $\vec{\chi}_f$ on `QFree(q)` at every fixed $q \ge 2$ via $C_{q+1}^{\circ k}$ or Erdős high-girth orientations!).
+
+2. **Gargano–Körner–Vaccaro Directed Sperner Capacity $\Theta_{\mathrm{dir}}(D)$ & Directed Zero-Error Shannon Capacity on `QFree(q)` ($\forall q \ge 2$):**
+   - Recall the **strong (co-normal / Shannon) directed product** $D \boxtimes D'$ and **OR-product** $D \vee D'$ (where an induced DAG / independent set / acyclic-split code in $D^{\boxtimes k}$ avoids forbidden directed confusions), and **Gargano–Körner–Vaccaro's Sperner capacity** $\Sigma(D) = \lim_{k\to\infty} \frac{1}{k} \log \alpha_{\mathrm{split}}(D^{\boxtimes k})$ (the directed analogue of Shannon's zero-error capacity $\Theta(G)$, upper-bounded by the **Körner–Marton / Calderbank–Frankl–Graham–Li–Shepp / Alon** directed functional/matrix-rank bounds and by $\vec{\chi}_f$!).
+   - Compute exact **directed Shannon / Sperner capacities, cyclic-product powers, & Lovász / Haemers / matrix-rank sandwiches** on $I(qd+1,d)$ and under lexicographic substitution $G[H_1,\dots,H_m]$!
+   - Determine precisely how `QFree(q)` constrains $\Sigma(D)$ and whether $D \mapsto D^{\mathrm{op}}$ preserves or separates directed zero-error capacity vs. $v_q(D)$!
+
+3. **Cyclic Directed Network Coding & Delay-$\ge (q+1)$ Multicast Capacity on `QFree(q)` ($\forall q \ge 2$):**
+   - On a directed network $D \in \mathrm{QFree}(q)$, every feedback loop has delay at least $q+1$ steps!
+   - Analyze **Ahlswede–Cai–Li–Yeung linear network coding with delay** (polynomial-ring transfer matrices over $\mathbb{F}_p[[t]]$ where $(I - t M_{\mathrm{loop}})^{-1} = I + t M_{\mathrm{loop}} + \dots$ has **ZERO feedback interference through step $q$**!) on `QFree(q)` networks:
+     - Prove exact **short-horizon acyclic-equivalence & causal invertibility** theorems for linear network codes on `QFree(q)` over finite fields $\mathbb{F}_p$,
+     - Compare **fractional routing (multicommodity flow) vs. linear network coding throughput** on $I(qd+1,d)$ and prime `QFree(q)` networks (quantifying the exact **coding advantage** on `QFree(q)`!), and connect network-coding min-cut bounds directly to Pillar 4's rooted return-cuts and $v_q(D)$!
+
+4. **Acyclic-Cover / Fractional-Dichromatic Weighted All-$q$ CH Criteria, Rigidity, & Exact Dichromatic/Sperner Blindness ($\forall q \ge 2$):**
+   - Derive **genuinely new all-$q$ ($q \ge 2$) weighted CH sufficient conditions** ($v_q(D) \le 1$) directly from:
+     1. **Fractional dichromatic / acyclic-cover packing bounds** (e.g., classifying exact thresholds on $\vec{\chi}_f(D)$, weighted acyclic-set covers, or sink-weighted fractional acyclic decompositions that unconditionally force $v_q(D) \le 1$, with sharp positive-weight equality rigidity — carefully distinguishing when $\vec{\chi}_f \le \frac{q}{q-1}$ or a sink-balanced acyclic cover certifies $v_q(D) \le 1$ vs. where bare $\vec{\chi}_f \le 2$ fails to control $v_q$!),
+     2. **Circular dicoloring / Mohar $\vec{\chi}_c(D)$ & homomorphism-to-circular-clique criteria** (comparing cleanly with Pillar 34's $Q_{D,e}(1) > 0$!), and
+     3. **Directed Sperner/Shannon capacity or rank-based zero-error bounds**!
+   - **Exact Dichromatic & Sperner-Capacity Blindness:** Construct explicit strong `QFree(q)` digraph families (for ALL $q \ge 2$, including BOTH opposite and non-opposite pairs where possible!) sharing identical **$\vec{\chi}(D)$, $\vec{\chi}_f(D)$, $\vec{\chi}_c(D)$, AND directed Sperner capacity $\Sigma(D)$** (and acyclic independence polynomial!), while strictly differing in exact $v_q(D)$ (specifically $v_q = 1$ vs. strict slack $v_q < 1$)!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg48_directed_coloring_dichromatic_sperner_netcoding_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg48.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (computing exact maximum induced DAG weights $\alpha_{\mathrm{acyc}}$, exact fractional dichromatic numbers $\vec{\chi}_f$ via exact rational simplex/LP duals, exact circular dichromatic certificates $\vec{\chi}_c$, exact substitution formulas for $\vec{\chi}_f$ and $\vec{\chi}_c$, exact directed Sperner / Haemers-rank bounds over $\mathbb{Q}$ and $\mathbb{F}_p$, exact causal network-coding transfer matrices in $\mathbb{F}_p[t]/(t^{q+1})$, exact rational minimax $v_q(D)$ certificates, and all CH / rigidity / separation / blindness witnesses — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg48_directed_coloring_dichromatic_sperner_netcoding_allq/verify_astra_datg48.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
