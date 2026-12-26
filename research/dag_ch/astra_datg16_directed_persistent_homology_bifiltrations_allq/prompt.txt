@@ -1,0 +1,52 @@
+You are Astra 6.3 Ultra working on **PURE, SOVEREIGN DATG (Directed Algebraic & Topological Graph Theory)** and **NATIVELY ALL-$q$ ($q \ge 2$) Caccetta--Haggkvist (`LiteralAllQCH q`: $n \ge q\delta^+ + 1$ and weighted $\min_v(w_v + q w(O(v))) \le \sum_v w_v$)**.
+
+## HARD SCOPE & ANTI-ZENO RULES (READ FIRST)
+- **100% PURE SOVEREIGN DATG + ALL-$q$ ($q \ge 2$) ONLY.** Every theorem, invariant, construction, and obstruction must be formulated natively for **all $q \ge 2$** (and general digraphs / quasimetrics).
+- **STRICTLY FORBIDDEN:** No $q=3$ or $q=4$ non-Eulerian micro-casework, no constant-chiseling or decimal-nudging, no single-rung climbing ($q \to q+1$, $d \to d+1$, $\kappa \to \kappa - 1$).
+- **RIGOR & HONESTY:** Clearly separate (a) unconditionally proved theorems, (b) exact finite computations, (c) explicit counterexamples/obstructions killing overly strong intermediate claims, and (d) remaining mathematical obstructions. Never overclaim unrestricted all-$q$ CH closure unless actually proved end-to-end.
+- **REPO CONTEXT:** Read our audited Pure DATG pillars for conventions and cross-pillar hooks (especially `research/dag_ch/astra_datg1_glmy_path_homology_and_hodge_allq/report.md`, `research/dag_ch/astra_datg5_dowker_nerve_equivariant_topology_allq/report.md`, and `research/dag_ch/astra_datg7_directed_ricci_curvature_and_magnitude_allq/report.md`, plus `LeanCH/DATG/Core.lean` for the exact `QFree q` / weighted all-$q$ CH definitions).
+
+---
+
+## PILLAR 16 MISSION: Directed Persistent Homology, Quasimetric Interleaving Stability, and Weight-Filtered Bifiltrations for `QFree(q)` ($\forall q \ge 2$)
+
+Develop a foundational, self-contained chapter of DATG uniting **directed quasimetrics** ($d(x,y) + d(y,x) \ge q+1$ for $x \ne y$), **directed persistent homology** (Dowker persistence, directed flag / clique persistence, symmetrized max/min Vietoris--Rips persistence, and first-return persistence), and **weighted all-$q$ Caccetta--Haggkvist**.
+
+Attack the following five core mathematical targets:
+
+1. **Exact Quasimetric Persistence Barcodes of Tight Interval Circulants $I(qd+1, d)$ and Lexicographic Substitutions $G[H_1,\dots,H_m]$ ($\forall q \ge 2, d \ge 1$):**
+   - For the directed distance quasimetric $d_D$ on a digraph $D$, study the canonical scale-$r$ filtrations ($r \in \mathbb{Z}_{\ge 0}$):
+     (i) the **Dowker ball-nerve filtration** $\mathcal{D}_r^-(D)$ (simplices $\sigma \subseteq V$ with a common target within distance $\le r$, i.e., $\bigcap_{x\in\sigma} B_r^+(x) \ne \emptyset$, and its dual $\mathcal{D}_r^+(D)$),
+     (ii) the **directed flag / directed Vietoris--Rips filtration** $\operatorname{dVR}_r(D)$ (ordered tuples $(v_0,\dots,v_k)$ with $d(v_i,v_j) \le r$ for all $i < j$), and
+     (iii) the **round-trip / min-symmetrized vs max-symmetrized Vietoris--Rips filtrations** $\operatorname{VR}_r^{\min}(D)$ and $\operatorname{VR}_r^{\max}(D)$.
+   - Compute the **exact persistence modules and barcodes** (birth/death intervals in every homological degree, over arbitrary fields $\mathbb{F}$) of the tight interval circulants $I(qd+1, d)$ for ALL $q \ge 2, d \ge 1$!
+   - Prove exact **lexicographic substitution theorems** for these persistence modules (accounting for fiber return-time capping $\ell_i = \min_{i\to j}(1 + d_G(j,i))$ as in Pillar 7, and comparing with Pillar 5's single-scale Dowker/flag substitution).
+
+2. **The $q$-Free Persistence Phase Transition & Quasimetric Interleaving Theorems ($\forall q \ge 2$):**
+   - Because `QFree(q)` $\iff$ $d(x,y) + d(y,x) \ge q+1$ ($x \ne y$), prove universal structural laws governing how the persistence diagrams of $\mathcal{D}_r^-(D)$, $\operatorname{dVR}_r(D)$, $\operatorname{VR}_r^{\min}(D)$, and $\operatorname{VR}_r^{\max}(D)$ behave for $r \le \lfloor q/2 \rfloor$, $\lfloor q/2 \rfloor < r \le q$, and at the critical threshold $r = q+1$ (where the first round-trip simplices and directed $(q+1)$-cycles appear).
+   - Establish **directed Gromov--Hausdorff / tripodal correspondence / interleaving stability** for these directed filtrations: when two digraphs (or weighted quasimetrics) have small directed interleaving distance $\delta$, quantify how their persistence diagrams and CH scores relate.
+
+3. **Persistence-Driven All-$q$ Weighted CH Theorems & Exact Equality Rigidity ($\forall q \ge 2$):**
+   - Generalize Pillar 5's static circular-nerve weighted CH theorem and Pillar 1's first-return Betti criterion into **persistent homological criteria** for weighted all-$q$ CH!
+   - Specifically: what barcode / persistence-module conditions on $\mathcal{D}_r^-(D)$ or $\operatorname{dVR}_r(D)$ (e.g., short-lived higher bars, bounded interleaving distance to a circular/interval quasimetric, exact vanishing of persistence structure maps $H_k(\mathcal{D}_1^-) \to H_k(\mathcal{D}_r^-)$ or persistent Leray/Helly invariants across $1 \le r \le q-1$) unconditionally imply **weighted all-$q$ CH** $\min_v(w_v + q w(O(v))) \le 1$?
+   - Whenever an inequality is sharp on $I(qd+1, d)$, determine whether positive-weight equality forces $D \cong I(qd+1, d)$ (or its tight substitutions).
+
+4. **The Canonical Weight-Filtered $(r, \tau)$ Bifiltration & Multiparameter Persistence Directly Encoding Weighted All-$q$ CH:**
+   - Given a probability weighting $w \in \Delta_V$, define a genuine **2-parameter persistence module** (bifiltration indexed by radius $r \in \mathbb{Z}_{\ge 0}$ and mass threshold $\tau \in [0,1]$, e.g., superlevel/sublevel sets of $x \mapsto w(B_r^+(x))$ or weighted Dowker/clique subcomplexes) whose $(r=1, \tau)$ slice directly encodes the CH functional $\min_v(w_v + q w(O(v)))$ while its $r$-axis enforces the `QFree(q)` geometry!
+   - Compute its exact rank invariant / Hilbert function / multigraded Betti numbers on $I(qd+1, d)$ and non-circulant families, and prove clean all-$q$ theorems linking the multiparameter rank invariant (or Rivet/fibered barcodes along linear rays in the $(r, \tau)$ plane) to weighted CH!
+
+5. **Exact Persistence Blind-Spot Theorems & Counterexamples:**
+   - Just as Pillar 1 proved GLMY Hodge-spectrum blindness and Pillar 7 proved scalar-magnitude blindness, construct **exact infinite all-$q$ pairs of strongly connected `QFree(q)` digraphs** with **identical 1-parameter Dowker persistence barcodes** (and/or identical $\operatorname{VR}^{\min}/\operatorname{VR}^{\max}$ barcodes) in ALL homological degrees yet different $\delta^+$ or different weighted CH slacks — rigorously delineating exactly what 1-parameter persistence sees vs. what requires multiparameter/weighted persistence or additional structure!
+
+---
+
+## DELIVERABLES & STRICT VERIFICATION STANDARDS
+Create inside `research/dag_ch/astra_datg16_directed_persistent_homology_bifiltrations_allq/`:
+1. `report.md`: Complete, publication-grade mathematical paper with full proofs, clear theorem/proposition/counterexample statements, exact formulas for all $q \ge 2$, and an explicit "What remains open" section.
+2. `verify_astra_datg16.py`: Standalone Python 3 verification script (standard library / exact arithmetic `fractions.Fraction`, exact integer/rational/finite-field $\mathbb{F}_p$ persistence matrix reductions — **ZERO float-only proofs!**) independently certifying EVERY barcode formula, substitution law, persistence-CH theorem, bifiltration rank invariant, and persistence-blindness pair across multiple $q, d, p$.
+3. `final_msg.md`: Concise summary of proved all-$q$ results, counterexamples, verification stats, and honest statement of remaining open gaps.
+
+**Mandatory runtime checks before finishing:**
+- Run:
+  `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /usr/bin/time -v /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg16_directed_persistent_homology_bifiltrations_allq/verify_astra_datg16.py`
+- Require: **exit code `0`**, **`0` warnings**, **peak RSS `< 600 MB`**, **zero `__pycache__`**, and clean fast runtime (`< 60s`).
