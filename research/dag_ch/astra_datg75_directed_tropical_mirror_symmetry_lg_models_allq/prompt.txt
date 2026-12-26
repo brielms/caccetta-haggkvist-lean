@@ -1,0 +1,39 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# PURE DATG PILLAR 75 — DIRECTED MIRROR SYMMETRY, TROPICAL LANDAU–GINZBURG MODELS, JACOBIAN RINGS & MATRIX FACTORIZATIONS ON `QFree(q)` ($\forall q \ge 2$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Every theorem, identity, separation, and blindness theorem must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, parametric check, separation family, and blindness pair MUST be verified by a standalone pure-exact Python script `verify_astra_datg75.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers/polynomials; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg75_directed_tropical_mirror_symmetry_lg_models_allq/verify_astra_datg75.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record elapsed seconds and peak RSS.
+
+## Scope & Core Research Program (Build a Complete, Self-Contained Sovereign Pillar!)
+
+Develop the theory of **Directed Landau–Ginzburg (LG) Models, Laurent Superpotentials, Non-Archimedean Tropical Mirror Symmetry, Jacobian Rings, and Matrix Factorizations** on the `QFree(q)` operad ($q \ge 2$), interfacing cleanly with Pillars 12 (tropical divisors), 28 (Schrödinger bridges), 49 (discrete convex analysis), 61 (cluster scattering & positive geometries), and 64 (cyclic homology / algebraic $K$-theory).
+
+1. **Directed LG Superpotential, Newton Polytope & Tropical Critical Geometry on `QFree(q)`:**
+   - Study the canonical Laurent superpotential $W_D(x) = \sum_{i\to j} c_{ij} x_j / x_i$ (and the marked/regularized $q$-step superpotential $W_{D,q}(x)$ with diagonal / $q$-free weighting) on the torus $(\mathbb G_m)^V / \mathbb G_m$.
+   - Characterize the **existence and uniqueness of positive real critical points** of $W_D$ (and its dual/regularized variants) in terms of strong connectivity, circulation cones, and the score polytope $M^\top p \le \mathbf 1$!
+   - Compute the **exact Newton polytope $\Delta(W_D)$**, its **normalized lattice volume / BKK mixed volume**, Milnor number / dimension of the **Jacobian ring $\operatorname{Jac}(W_D) = k[x^{\pm 1}]/(\partial W_D)$** (over $\mathbb C$ and finite fields), and **exact $q$-free Ehrhart/Frobenius structure** on tight intervals $I(qd+1, d)$ and cyclic towers $C_{q+1}[H_i]$!
+2. **Exact Operadic Substitution Laws for Directed LG Models:**
+   - Derive exact substitution formulas on arbitrary heterogeneous lexicographic substitutions $G[H_1, \dots, H_m]$ for:
+     (a) the LG critical values and positive saddle weights,
+     (b) the Newton polytope volume / Milnor number / Jacobian ring decomposition (and twisted Koszul/Brieskorn-lattice / Gauss–Manin periods),
+     (c) the **tropicalized superpotential $\operatorname{trop}(W_D)$** and its Legendre–Fenchel mirror dual,
+     (d) the category of **matrix factorizations $\mathrm{MF}(W_D - \lambda)$** (Hochschild homology / Orlov singularity category / Kapustin–Li residue pairing on directed acyclic vs. $q$-free cyclic potentials).
+3. **Mirror Duality, Oscillatory Integrals & Wall-Crossing Across `QFree(q)`:**
+   - Establish the exact mirror correspondence between the B-model superpotential $((\mathbb G_m)^V/\mathbb G_m, W_D)$ (its period integrals / Givental $I$-function / quantum differential equation / Stokes walls as $\lambda$ varies) and the A-model directed-cycle / path-counting geometry of $D \in \mathrm{QFree}(q)$, including exact closed-form $I$-functions and Stokes/wall-crossing jumps on $I(qd+1, d)$ and cyclic substitutions!
+4. **At Least TWO Genuinely New Weighted All-$q$ CH Criteria from Directed LG / Mirror Geometry ($\forall q \ge 2$):**
+   - Prove at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH sufficiency criteria (`v_q(D) <= 1`) arising authentically from LG superpotentials, positive critical points / tropical Legendre duals, Jacobian/Kapustin–Li residue pairings, Newton-polytope / mixed-volume bounds, or matrix-factorization / wall-crossing obstructions — with **exact positive-equality rigidity characterizations**!
+   - Prove **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (comparing cleanly against uniform duals and earlier pillars such as Pillars 28, 49, 61, 64, and separating the two new LG criteria from each other if distinct!).
+5. **Exact Mirror / LG Blindness & Minimal Recovery Theorems ($\forall q \ge 2$):**
+   - Construct an explicit all-$q$ family of non-isomorphic, non-opposite **strong `QFree(q)` digraphs** sharing identical coarse LG/mirror invariants (e.g., identical Newton-polytope Ehrhart/volume data, critical-value spectrum / Milnor number / Jacobian Hilbert data, or B-model period series through order $q$) while strictly separating $v_q(D^+)$ vs. $v_q(D^-)$, AND prove the exact minimal extra mirror datum (e.g. a marked boundary divisor / Stokes chamber / Kapustin–Li residue class) that recovers $v_q(D)$!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg75_directed_tropical_mirror_symmetry_lg_models_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg75.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
