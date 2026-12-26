@@ -1,0 +1,58 @@
+You are an autonomous pure mathematician and Lean 4.35 formalization architect working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# STAGE §5.35 — PURE SOVEREIGN DATG LEAN 4.35 MODULES 64 & 65 (ALL $q \ge 2$)
+
+## Strict Operational & Hygiene Rules (MUST FOLLOW WITHOUT EXCEPTION)
+1. **NEVER run `lake build` locally**, and **NEVER write `.olean` files inside OneDrive `LeanCH/`**.
+2. **ALL Lean 4.35 compilations and checks MUST go exclusively through the single-lock wrapper:**
+   ```bash
+   bash /mnt/c/Users/briel/OneDrive/Documents/lean-ch/research/dag_ch/_win_lean_check.sh <LeanFileRelativePath>
+   bash /mnt/c/Users/briel/OneDrive/Documents/lean-ch/research/dag_ch/_win_lean_check.sh LeanCH/DATG/<Module>.lean <Module>
+   ```
+   (This enforces strictly ONE Windows `lean.exe` process at a time via OS kernel `flock` and writes `.olean`s ONLY to `C:/Users/briel/ch-datg-oleans/LeanCH/DATG/`.)
+3. **DO NOT modify any existing Lean modules (`LeanCH/DATG/Core.lean` through `SymbolicReesPooledTreesAndRankTwoSheaf.lean`, or `Capstone.lean`).** Create ONLY the two brand-new modules below.
+4. **ZERO forbidden Lean patterns:** `0` warnings, `0` `sorry`, `0` `admit`, `0` `native_decide`, `0` `maxHeartbeats` bumps, `0` custom axioms. `#print axioms` on EVERY public theorem/lemma in BOTH modules must be strictly within `[propext, Classical.choice, Quot.sound]`.
+5. **ZERO public name collisions:** Before finalizing, verify zero public declaration name collisions across all `.lean` files in `LeanCH/DATG/`.
+6. **Clean up:** Delete any temporary `_audit_*.lean` files in `C:/Users/briel/ch-datg-oleans/` before finishing, and confirm ZERO `.olean` files exist under `LeanCH/`.
+
+---
+
+## Target Modules (100% Pure Sovereign All-$q$ DATG — Formalize Exact Self-Contained Proofs!)
+
+Inspect `LeanCH/DATG/Core.lean`, `LeanCH/DATG/OperadAndTightTwinEquiv.lean`, `LeanCH/DATG/PositiveIntertwinersAndMovableDiag.lean`, and the newly built Modules 60–63 first so you reuse existing definitions (`OrientedDigraph`, `hasDirectedCycleLe`, `WeightedBinCH` / `WeightedBinaryCH`, `LiteralAllQCH`, etc.) cleanly without duplication or name collisions!
+
+### Module 64: `LeanCH/DATG/ReverseGeodesicWidthAndQuiverCH.lean`
+Formalize the cleanest landmark all-$q$ ($q \ge 2$) theorems from **Pillar 34** (`research/dag_ch/astra_datg34_directed_incidence_hopf_algebras_and_chromatic_symmetric_allq/report.md`), **Pillar 35** (`research/dag_ch/astra_datg35_directed_model_theory_twin_width_wl_ultraproducts_allq/report.md`), and **Pillar 36** (`research/dag_ch/astra_datg36_directed_representation_theory_quivers_king_stability_allq/report.md`):
+1. **Reverse-Geodesic-Chain Weighted All-$q$ CH & Rigidity (`Pillar 34, Thm 6`):**
+   - Formalize Pillar 34's reverse-geodesic-chain criterion on finite `QFree(q)` digraphs (`(25)–(26)`), prove full weighted all-$q$ CH (`v_q(D) <= 1`), prove exact equality rigidity at $v_q = 1$ (full $(q+1)$-cycle chain exhaustion forcing $\rho(x,r)+\rho(r,x)=q+1$), and prove preservation under substitution!
+2. **Structural-Width Core Contraction, 1-WL Game Invariance, & Induced-Minimal Margin (`Pillar 35, Thms 2, 5, 9`):**
+   - Formalize Pillar 35's $< q$ marked-path / semidegree-$\ge 2$ core contraction reduction and prove weighted all-$q$ CH for underlying max degree $\Delta \le 3$ (and semidegree-$\le 1$ reducible graphs) and modular-width $\le q + 2$ / substitution closure!
+   - Prove **Exact Directed 1-WL Game-Value Invariance (`Pillar 35, Thm 5`)**: if a partition $\Pi$ of $V(D)$ is an equitable (stable 1-WL) partition for both out- and in-degrees, then the weighted all-$q$ minimax game value $v_q(D)$ equals the exact quotient game value on $\Pi$!
+   - Prove the **Induced-Minimal Failure Margin (`Pillar 35, Thm 9`)**: if $D$ is an induced-minimal failure of weighted all-$q$ CH (so $v_q(D) > 1$ while $v_q(D - x) \le 1$ for every $x \in V$), then every optimal input $w \in \Delta(V)$ satisfies $0 < v_q(D) - 1 \le (q - 1)\min_x w_x \le (q - 1)/|V|$!
+3. **Truncated Path-Algebra Cartan / Column-Excess & No-Bypass Weighted All-$q$ CH (`Pillar 36, Thms 6–7`):**
+   - Formalize the truncated path-algebra Cartan matrix $C = \sum_{k=0}^q A^k$ on `QFree(q)`, prove `Pillar 36, Thm 7` ($C + C^\top \le 2J$, relaxed column-excess bound `(21a)`, and weakly-nonnegative Tits form $\implies$ weighted all-$q$ CH!), AND prove `Pillar 36, Thm 6` (the no-bypass + incoming-arrow structural criterion closing every finite/tame representation-type truncated quiver algebra $kD/J^{q+1}$!).
+
+### Module 65: `LeanCH/DATG/BallPinTowerTwoOrbitAndCapacityCH.lean`
+Formalize the cleanest landmark all-$q$ ($q \ge 2$) theorems from **Pillar 38** (`research/dag_ch/astra_datg38_continuum_descent_poset_and_bilateral_moser_allq/report.md`), **Pillar 39** (`research/dag_ch/astra_datg39_directed_nonabelian_harmonic_analysis_uncertainty_allq/report.md`), and **Pillar 41** (`research/dag_ch/astra_datg41_directed_potential_theory_kemeny_capacity_modulus_allq/report.md`):
+1. **Complement Duality, Two-Sided Ball-Pin Cut Tower, & Exact Worst-Cost Return-Position Weighted All-$q$ CH (`Pillar 38, Thms 4, 6–7`):**
+   - Formalize single-law complement duality ($\kappa^+ = \kappa^-$), the supermodular two-sided ball-pin cut tower $\lambda_{j,s}$, AND Pillar 38's exact worst-cost return-position identity `(27)`, proving weighted all-$q$ CH WITHOUT any symmetry assumption!
+2. **Orbit-Game Compression, Two-Orbit Weighted All-$q$ CH, & Operator Moment CH (`Pillar 39, Thms 2–3, 7`):**
+   - Formalize exact orbit-game compression $v_q(D) = v(Q)$ for any finite group $G$ acting by automorphisms on a `QFree(q)` digraph $D$.
+   - Prove **Two-Orbit Weighted All-$q$ CH (`Pillar 39, Thm 3`)**: every `QFree(q)` digraph admitting a two-orbit action by a finite Abelian group (or a finite group whose cross-masks factor through an Abelian quotient) unconditionally obeys weighted all-$q$ CH (`v_q(D) <= 1`)!
+   - Prove the **Operator Moment Weighted All-$q$ CH Theorem (`Pillar 39, Thm 7`)**!
+3. **Sharp Universal Kemeny Minimum ($K(P) \ge q/2$ w/ $C_{q+1}$ Rigidity), Last-Exit Harmonic Capacity CH, & $p$-Modulus Cycle-Packing CH (`Pillar 41, Thms 1, 7`):**
+   - Formalize finite Markov return-time / Green / Kemeny identities (`2 G_{xx} = 1 - \pi_x + \pi_x^2 \operatorname{Var}_x T_x`, `2 K = n - 1 + \sum \pi_x^2 \operatorname{Var}_x T_x`), prove the **sharp universal Kemeny minimum $K(P) \ge (n - 1)/2 \ge q/2$** with exact $C_{q+1}$ rigidity and Foster–Kac–Green $H(y,x) \ge q$ on `QFree(q)`!
+   - Prove Pillar 41's **Last-Exit Harmonic Capacity Weighted All-$q$ CH (`Thm 7(2)`)** AND **Directed $p$-Modulus Cycle-Packing Weighted All-$q$ CH (`Thm 7(3)`)**!
+
+---
+
+## Mandatory Final Self-Audit (Run Before Finishing)
+1. Compile both modules to external `.olean`s:
+   ```bash
+   bash research/dag_ch/_win_lean_check.sh LeanCH/DATG/ReverseGeodesicWidthAndQuiverCH.lean ReverseGeodesicWidthAndQuiverCH
+   bash research/dag_ch/_win_lean_check.sh LeanCH/DATG/BallPinTowerTwoOrbitAndCapacityCH.lean BallPinTowerTwoOrbitAndCapacityCH
+   ```
+   Confirm exit code `0`, `0` warnings, `0` errors for BOTH!
+2. Run a namespace-stack-aware `#print axioms` check on EVERY public theorem/lemma in BOTH modules via `_win_lean_check.sh`, confirming **100% strictly in `[propext, Classical.choice, Quot.sound]`** (then delete the temporary audit file!).
+3. Confirm `0` forbidden patterns (`sorry`, `admit`, `native_decide`, `maxHeartbeats`, `axiom `), `0` public name collisions across all `LeanCH/DATG/*.lean`, and `0` `.olean` files inside `LeanCH/`.
+4. Write a concise exact report (saved to `research/dag_ch/astra_stage535_pure_datg_lean/final_msg.md`) with exact line counts, public theorem counts, compile times, `.olean` byte sizes, and full audit confirmation!
