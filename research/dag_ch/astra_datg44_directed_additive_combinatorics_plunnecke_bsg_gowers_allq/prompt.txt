@@ -1,0 +1,51 @@
+You are an autonomous pure mathematician working inside the workspace `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` (Windows path `c:\Users\briel\OneDrive\Documents\lean-ch`).
+
+# PURE SOVEREIGN DATG PILLAR 44: Directed Additive Combinatorics — Non-Group Plünnecke–Petridis Magnification, Directed Ruzsa–BSG Structural Extraction, Directed Gowers $U^k$ Uniformity, & Additive-Energy All-$q$ CH on `QFree(q)` (ALL $q \ge 2$)
+
+## Mission & Sovereign Mathematical Mandate
+
+We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, Fields-medal-grade mathematical discipline, with the **natively all-$q$ ($q \ge 2$) Caccetta–Häggkvist conjecture** (`LiteralAllQCH q`: every finite simple $q$-free digraph has $n \ge q\delta^+ + 1$; and `WeightedAllQCH q`: $\min_v (w_v + q w(O(v))) \le \sum_v w_v$, i.e. $v_q(D) = v(I + qA) \le 1$) as its central organizing testbed.
+
+**HARD ANTI-ZENO RULE:** Every magnification theorem, directed BSG/Ruzsa bound, Gowers uniformity criterion, and blindness/obstruction construction MUST be natively **all-$q$ ($q \ge 2$)** and genuinely **sovereign DATG**. ZERO $q=3,4$ micro-casework, ZERO Frontier III tournament constant-chiseling, ZERO decimal-nudging.
+
+## Context Already Established in Earlier DATG Pillars (DO NOT Re-Prove; Build On & Cite Cleanly)
+- **DATG #4** (`research/dag_ch/astra_datg4_beyond_hamidoune_submodular_isoperimetry_allq/report.md`): Submodular Lovász extension, base polytope, integral ball-packing transversals, tight-twin reduction.
+- **DATG #18** (`research/dag_ch/astra_datg18_directed_expanders_mixing_cutoff_allq/report.md`): Directed Alon–Boppana $\rho_2 = 1/d$, short-walk mixing saturation, universal expansion equivalence (`Thm 7.2`).
+- **DATG #26** (`research/dag_ch/astra_datg26_continuum_extremizer_u0_and_variational_allq_strike/report.md`): Measurable minimum-boundary excess identity $qe(S)-1=(q-1)(|D|-\int L)-\int C$, ALL compact-group convolutions closed (incl. non-Abelian!), circular-row inverse theorem.
+- **DATG #31** (`research/dag_ch/astra_datg31_directed_stability_supersaturation_flag_limits_allq/report.md`): Supersaturation, non-stability of $I(qd+1,d)$, exact localization equivalence, flag-algebra horizon wall.
+
+## Core Research Agenda for Pillar 44 (Aim for 6–8 Deep, Airtight, Publishable Theorems)
+
+1. **Non-Group Directed Plünnecke–Petridis Magnification Theory on `QFree(q)` ($\forall q \ge 2$):**
+   - Recall that Plünnecke's classic proof of the sumset bound $|kB| \le K^k |A|$ operates purely on **commutative layered directed graphs** (via Menger's theorem and Petridis's 2012 subset-ratio compression $X^* \in \arg\min_{\emptyset \ne X} \frac{|N^+(X)|}{|X|}$), whereas a general `QFree(q)` digraph is **non-commutative** ($A$ does not commute with shifts) and **cyclic of girth $\ge q+1$**!
+   - Define the **directed Petridis magnification ratio** $\alpha_r(D) = \min_{\emptyset \ne X \subseteq V} \frac{|B_r^+(X)|}{|X|}$ (and its weighted version $\alpha_{r,w}(D)$) and the **commutation defect** measuring the failure of Plünnecke's layered commutation condition on $D$!
+   - **Exact Classification & Bounds:** Compute exact magnification profiles $(\alpha_1, \dots, \alpha_q)$ on tight intervals $I(qd+1,d)$ and under **lexicographic substitution $G[H_1,\dots,H_m]$**; prove **when a non-group `QFree(q)` digraph satisfies a Plünnecke–Petridis power/linear ball-growth inequality** (generalizing Petridis's 10-line compression beyond Cayley graphs to **weakly commutative / locally confluent / bounded-commutation-defect `QFree(q)` digraphs**!), and sharply characterize where naive non-group Plünnecke magnification breaks down with exact all-$q$ prime counterexamples!
+
+2. **Directed Additive Energy, Ruzsa Neighborhood Distance & Non-Group Balog–Szemerédi–Gowers (BSG) Extraction ($\forall q \ge 2$):**
+   - For a finite `QFree(q)` digraph $D$ with probability weight $w \in \Delta_V$, define the **out-neighborhood additive energy** $E_2^+(D; w) = \sum_{x,y} w_x w_y \langle A e_x, A e_y \rangle$ (Wait: $w$-weighted $\sum_{x,y} w_x w_y w(O(x)\cap O(y))$, and higher $k$-fold overlap energy $E_k^+(D; w) = \sum_z w_z (w(I(z)))^k$ and 2-step walk-collision energy $\|A^2\|_F^2$!) and the **directed Ruzsa neighborhood distance** $d_R(x, y) = \log \frac{|O(x) \cup O(y)|}{\sqrt{|O(x)|\,|O(y)|}}$ (or Jaccard/symmetric-difference divergence on out-sets and in-sets!).
+   - **Directed Non-Group BSG Theorem:** Prove a quantitative **non-group Balog–Szemerédi–Gowers structural extraction theorem** for `QFree(q)` digraphs: high weighted out-neighborhood overlap energy $E_2^+(D; w)$ (or small average directed Ruzsa distance among out-neighborhoods!) forces a large subset $X \subseteq V$ with **small directed neighborhood doubling** (a near-module / dense bipartite core / near-twin cluster!) — and derive its exact quantitative consequences for $v_q(D)$ (connecting cleanly to Pillar 4's tight-twin reduction and Pillar 26's primality dichotomy!).
+
+3. **Directed Gowers Uniformity Norms $U^2, U^3, \dots, U^k$ & Directed Short-Cycle Counting Lemmas ($\forall q \ge 2$):**
+   - Define the **directed $U^2$ (oriented-4-cycle / 2-path-collision) uniformity norm** and **higher-order directed $U^k$ box/cube norms** for a centered adjacency / weighted kernel $f = A - \bar{A}$ (carefully distinguishing oriented $C_4$ / transitive-diamond / alternating $K_{2,2}$ patterns from undirected 4-cycles so orientation is preserved!).
+   - Compute exact directed $U^2$ and $U^3$ norms on $I(qd+1,d)$, on cyclic joins $C_g[E_m]$, and under lexicographic substitution $G[H_1,\dots,H_m]$!
+   - **Directed $U^k$ Counting Lemma & Short-Cycle Forcing:** Prove sharp all-$q$ counting inequalities showing that sufficiently small directed $U^k$-norm (relative to edge density $\delta^+/n$) forces a directed cycle of length $\le q$ (establishing exact **directed $U^2$ & $U^3$ pseudorandomness obstructions** to `QFree(q)` and sharp lower bounds on the directed $U^2/U^3$ norms of EVERY dense `QFree(q)` digraph — comparing cleanly against Pillar 18's Alon–Boppana spectral gap and Pillar 25's tensor norms!).
+
+4. **Additive-Combinatorial Weighted All-$q$ CH Criteria, Rigidity, & Exact Energy/$U^2$ Blindness ($\forall q \ge 2$):**
+   - Derive **genuinely new all-$q$ ($q \ge 2$) weighted CH sufficient conditions** ($v_q(D) \le 1$) from:
+     1. **Generalized Petridis–Plünnecke magnification / bounded commutation defect** (with exact equality rigidity classifying $I(qd+1,d)$ or tight cyclic structures!),
+     2. **Directed additive-energy / Ruzsa-overlap / Cauchy–Schwarz–Katz–Tao bounds** (identifying exact regimes where low or high out-set overlap energy certifies $v_q(D) \le 1$ on irregular non-normal prime `QFree(q)` digraphs!), and
+     3. **Directed Gowers $U^2$/box-norm thresholds**!
+   - **Exact Additive-Energy & $U^2$ Blindness:** Construct explicit strong `QFree(q)` digraph families (for ALL $q \ge 2$) matching BOTH the full out/in-neighborhood overlap energy spectrum ($E_k^+, E_k^-$ for all $k$), the full directed $U^2$ norm, AND the exact Petridis magnification ratio $\alpha_1(D)$, while strictly differing in exact $v_q(D)$ (including $v_q = 1$ vs. strict slack $v_q < 1$)!
+
+## Deliverables & Strict Verification Standards
+
+Write two files inside `research/dag_ch/astra_datg44_directed_additive_combinatorics_plunnecke_bsg_gowers_allq/`:
+1. `report.md` — A clean, self-contained, monograph-quality mathematical paper (publication-grade prose, exact theorem statements, complete proofs, honest scope/limitations, zero hype, zero Zeno).
+2. `verify_astra_datg44.py` — Standalone exact-arithmetic Python verifier using **ONLY exact integers / `fractions.Fraction`** (computing exact Petridis magnification ratios & minimizers, exact commutation defects, exact out/in additive energies $E_k^\pm$ & directed Ruzsa/BSG core extractions, exact directed $U^2$/$U^3$ cube/diamond sums, exact substitution formulas, exact rational minimax $v_q(D)$ certificates, and all CH / rigidity / separation / blindness witnesses — NO float-only proofs deciding pass/fail, NO `__pycache__`, peak RSS `< 600 MB`, runs cleanly in `< 60s`).
+
+Before finishing, you MUST run:
+```bash
+OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg44_directed_additive_combinatorics_plunnecke_bsg_gowers_allq/verify_astra_datg44.py
+```
+and confirm exit code `0`, `0` warnings, `0` `__pycache__`, and peak RSS well under `600 MB`.
+Also write a concise summary of verified results to your final response (which will be saved to `final_msg.md`).
