@@ -1,0 +1,37 @@
+You are Astra 6.3 Ultra operating autonomously on the Caccetta-Haggkvist Conjecture (CH) and Directed Algebraic & Topological Graph Theory (DATG) research repository `/mnt/c/Users/briel/OneDrive/Documents/lean-ch`.
+
+### Mission — Wave 5 Slot 1: Pushing `TightTwinFree q` to Nonregular $\kappa = D-1$, Doubly-Regular $\kappa = D-2$, Connectivity-Free All-$q$ Twin Bounds, and General-$q$ Sharp-Face `MASTER-DNN` Extensions
+
+Wave 4 Slot 1 (`research/dag_ch/astra_w4_1_tight_twin_free_and_sharp_face_dnn/report.md`) just delivered landmark structural breakthroughs on `TightTwinFree q ⇔ LiteralAllQCH q`:
+1. **Theorem 1:** Every **doubly regular** tight $q$-free graph ($n=qD+1$, $d^+=d^-=D$, $q\ge 3$) with $\kappa = D-1 > 0$ satisfies $(q+1) \mid (D-1)$ ($D-1 = t(q+1)$) and is **isomorphic to $C_{qt+1}^{1,\dots,t}[C_{q+1}]$** — in particular ruling out ALL twin vertices (even duplicate open in- or out-neighborhoods)!
+2. **Eq. (1)–(2):** For ANY tight graph, twin class size obeys $b - 1 \le (q-1)(D-\kappa)$. At $q=3$, WITHOUT ANY connectivity hypothesis, $b - 1 \le (\sqrt{5}-2)D + (1+2\lambda)(D-\delta^-)$!
+3. **Theorem 2 & Eq. (8):** Subquadratic total indegree deficit $\sum(D-d^-(v))_+ = o(n^2)$ already excludes long-distance invisible-rectangle corridors; asymptotic cut threshold is $1 - \alpha_q - 2\eta$.
+4. **Theorems 3–4 & §5.1:** Unless a literal CH counterexample exists, the sharp-law polytope $\mathcal{W}$ is empty or a singleton on EVERY $q$-free input; pure level-1 `(MASTER-DNN)` extensions exist for ALL sharp circulant attachments at $q=4$ and all $2k$-interval attachments at $q=3$; fixed constant core rows can fail PSD completion (`§5.1`) even when alternate pure rows succeed!
+
+Read `research/dag_ch/astra_w4_1_tight_twin_free_and_sharp_face_dnn/report.md`, `research/dag_ch/astra_w3_1_odd_even_return_and_connectivity_ch/report.md` (§3), and `research/dag_ch/astra_w2_5_grand_strategy_synthesis_and_datg_monograph_roadmap/report.md` (§1) for full context.
+
+### Concrete Research Targets (Prove Theorems or Construct Exact Counterexamples/Obstructions)
+
+**Target 1 — Pushing `TightTwinFree q` Below Doubly-Regular $\kappa = D-1$:**
+- **1A (Drop In-Regularity at $\kappa = D-1$!):** In W4 #1 Eq. (1), even for **nonregular** tight $n=qD+1$ graphs with $\kappa = D-1$, any twin class $X$ has size $b \le q$ and common incoming set $S$ of size $s \le D$ with $b + s \le D + q - 1$ (and by W3 #1 Thm 3, at $\kappa \ge D-1$ we already have full nonregular CH for $q=3,4$!). Can you prove **ALL nonregular tight $q$-free graphs with $\kappa = D-1$ are twin-free** (at least for $q=3,4$, or for ALL $q \ge 3$!), OR classify all nonregular tight graphs at $\kappa = D-1$? Remember: `TightTwinFree q` ONLY needs to rule out two distinct vertices with identical open out-neighborhoods (or identical open in-neighborhoods AND out-neighborhoods) on strongly connected tight $n=qD+1$ graphs!
+- **1B (Doubly Regular Tight Graphs at $\kappa = D-2$!):** Extend the cycle-module fragment propagation of W4 #1 Thm 1 down to **doubly regular tight $n=qD+1$ graphs with $\kappa = D-2$**! What minimal fragments can occur at $k = D-2$? Can you rule out twin pairs (or classify all doubly regular tight graphs at $\kappa = D-2$ for $q=3,4$ or all $q\ge 3$)? Check whether $C_{qt+1}^{1..t}[H]$ for small doubly 2-regular $H$ (e.g., $C_{2q+1}^{1,2}$ or $(q+2)$-cycles with chords) arises, and whether twins are STILL impossible!
+
+**Target 2 — Connectivity-Free All-$q$ Twin Bounds & Deficit-Free Twin Exclusion:**
+- **2A (All-$q$ Connectivity-Free Twin-Class Bound):** Generalize W4 #1 Eq. (2) ($b-1 \le (\sqrt{5}-2)D$ at $q=3$ for regular tight graphs) to **ALL $q \ge 3$**! Can you sharpen the $q=3$ coefficient below $\sqrt{5}-2 \approx 0.23607$ (e.g., using better lower bounds on $L = \inf |H|/\delta^+(H)$ or two-step backward/forward counts from $X, S, T, U$), and determine the sharp asymptotic behavior as $q \to \infty$?
+- **2B (Contraction/Blowup Rigidity on Twin Classes):** Notice W4 #1 §1 shows that on a twin class $X$ of size $b \ge 2$, adding ANY acyclic tournament inside $X$ preserves $q$-freeness, and contracting $X$ reduces degrees in $S$ by $b-1$. Can you combine twin-class contraction + stationary return bounds (`W3 #1`) + `Eq. (6)` (`W3 #2`) to prove **twin exclusion (`TightTwinFree q`)** under a weak structural hypothesis (e.g., bounded maximum in-degree deficit $e = D - \delta^-$, small $|U|$, or bounded codegree)?
+
+**Target 3 — Generalizing W4 #1 Theorem 4 (Sharp-Face Pure & PSD `MASTER-DNN` Extensions):**
+- **3A (Remove the $2k$-interval hypothesis at $q=3$!):** In W4 #1 Thm 4, at $q=3$ with empty entrances ($E_x = \varnothing$), pure extension was proved whenever $A_x = O(x)\cap C$ lies in an interval of $2k$ consecutive positions. What happens when $E_x = \varnothing$ and $A_x$ spans more than $2k$ positions on $C_{3k+1}^{1..k}$ (remember $|A_x| \ge k+1$)? Either extend the pure level-1 witness (`P = 0`) to ALL unrestricted exterior attachments at $q=3$, OR construct an exact minimal attachment requiring $P \succ 0$ (and give its explicit rational `(MASTER-DNN)` certificate)!
+- **3B (General $q \ge 5$ Sharp Circulant Attachments):** Extend W4 #1 Thm 4's explicit sparse core-row construction (`1/6, 2/6, 3/6`) to **$q = 5$ and ALL $q \ge 5$** for sharp attachments to $C_{qk+1}^{1..k}$ (pure `P=0` if possible, or explicit rational PSD `P` if a sharp-attachment separation appears at some $q \ge 5$!).
+
+### Deliverables & Strict Hygiene
+1. Write a clear, publication-grade mathematical report to:
+   `research/dag_ch/astra_w5_1_twin_classification_kappa_d2_and_subquad_deficit/report.md`
+2. Write a standalone, deterministic, exact-arithmetic (integer / `fractions.Fraction`, zero float-only proofs) verification script to:
+   `research/dag_ch/astra_w5_1_twin_classification_kappa_d2_and_subquad_deficit/verify_astra_w5_1.py`
+3. **Mandatory runtime & memory discipline:**
+   - Run verification with:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_w5_1_twin_classification_kappa_d2_and_subquad_deficit/verify_astra_w5_1.py`
+   - Keep peak Python memory usage strictly under **600 MB**.
+   - Must exit with code `0`, `0` warnings, and no `__pycache__`.
+4. **Brutal honesty:** Distinguish clearly between full all-order mathematical proofs, finite exact-arithmetic checks, and what remains open. Never overclaim.
