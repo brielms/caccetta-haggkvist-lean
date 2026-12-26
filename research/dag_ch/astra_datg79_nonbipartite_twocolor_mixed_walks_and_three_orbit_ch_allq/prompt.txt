@@ -1,0 +1,51 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# PURE DATG PILLAR 79 — ALL-$q$ CLOSURE STRIKE #6: MIXED-WALK OBSTRUCTIONS ON NON-BIPARTITE TWO-COLOR QUOTIENTS, THREE-ORBIT FINITE GROUP ACTIONS, & SYMMETRIC EQUITABLE CH ($Q = Q^\top \Leftrightarrow \mathrm{RegularAllQCH}$)
+
+## Mandatory Context & Standing Standards
+Read `research/dag_ch/astra_datg71_two_cell_bipartite_and_low_color_quotient_ch_allq/report.md` before starting so every notation, theorem, and boundary is exact.
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero decimal-nudging, zero Zeno or hype.
+- Every theorem must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite check, exact quotient enumeration, separation family, and group calculation MUST be verified by a standalone exact-arithmetic Python script `verify_astra_datg79.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Test from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg79_nonbipartite_twocolor_mixed_walks_and_three_orbit_ch_allq/verify_astra_datg79.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Mathematical Objectives (Direct Strike on Pillar 71's Exact Surviving Frontier!)
+
+Pillar 71 (`V181`) proved:
+- Unconditional weighted all-$q$ CH on EVERY bipartite and $b$-layered cyclic `QFree(q)` digraph (`Thms 2.1–2.2`), eliminating Pillar 60's `(P9)` exception completely!
+- Unconditional weighted all-$q$ CH for **ALL finite two-orbit automorphism actions** (non-Abelian included! `Thms 3.1 & 4.1`), with exact tight quotient parametrization `(18)`.
+- Complete 3-color equitable path/triangle/star classification (`Thms 5.1–5.3`) and **exact equivalence (`Thm 7.4`)**: regular all-$q$ CH $\iff$ EVERY symmetric equitable quotient (`Q = Q^\top`) passes $\iff$ symmetric $k$-color quotients ($2 \le k \le q-1$) at any prescribed residue $\rho \bmod q$ pass!
+- Explicit formal non-bipartite 2-cell failure `Prop 7.5` `(44)` at $n \equiv 2 \pmod q$ whose internal blocks and cross graph are separately `QFree(q)` yet whose union creates a **mixed short return**!
+
+Now strike straight into the **THREE sharpest open frontiers exposed by Pillar 71**:
+
+### Part I — Three-Orbit Finite Group Actions (Abelian & Non-Abelian `QFree(q)` Digraphs, $\forall q \ge 2$)
+Pillar 71 `Thm 4.1` closed ALL finite two-orbit actions without commutativity, and `Thm 5.1` closed 3-orbit actions whose off-diagonal support is a path (missing one pair of orbits).
+1. **Attack general 3-orbit finite group actions** (`QFree(q)` digraphs admitting a finite automorphism group $\mathcal G$ with 3 orbits $O_1, O_2, O_3$, arbitrary internal and cross masks $S_{ij}$!):
+   - Combine Pillar 71's non-Abelian product-extraction lemma (`Thm 3.1`), Kneser/Kemperman/DeVos subgroup-periodicity calculus, AND Pillar 71's exact 3-color triangle & star criteria (`Thms 5.2–5.3`)!
+   - **Goal:** Prove weighted all-$q$ CH (`v_q(D) <= 1`) for the broadest possible universal classes of 3-orbit finite group actions — explicitly treating:
+     (a) **ALL finite Abelian 3-orbit actions** (can you close 100% of finite Abelian 3-orbit `QFree(q)` graphs for EVERY $q \ge 2$, including directed-triangle and complete-support heavy configurations with arbitrary internal masks?! Prove it cleanly via Kneser's theorem + exact period-stabilizer analysis, OR pinpoint the exact residual arithmetic obstruction if any survives!),
+     (b) **Non-Abelian 3-orbit actions** (explicit general criteria closing non-Abelian 3-orbit actions in both the heavy-triangle and heavy-star regimes via Pillar 71 `Thm 3.1`, characterizing tight 3-orbit equality quotients!).
+   - Verify thoroughly on finite Abelian & non-Abelian groups ($S_3, D_8, A_4, Q_8, \mathbb Z_m$, etc.) with exact arithmetic!
+
+### Part II — Mixed-Walk Coupling Between Internal & Cross Arcs in Non-Bipartite Two-Cell Equitable `QFree(q)` Digraphs
+Pillar 71 `Thm 8.1` proved that in a 2-cell equitable graph ($m, l$, internal $r, s$, cross $a, b$), $df/(ml) \ge (q/h-1)^2$ implies $v_q \le 1$, and a lexicographic minimum obeys strict $h(\alpha+\beta) < 2$. Meanwhile, `Prop 7.5` `(44)` passed all separate-block tests (with $r,s > 0$) and failed only by **mixed walks** combining internal arcs ($F, G$) and cross arcs ($P, T$)!
+1. **Derive sharp quantitative mixed-walk return-exclusion inequalities** coupling the internal degrees $(r, s)$ (or internal densities $r/m, s/l$) with the cross densities $(\alpha, \beta) = (a/l, b/m)$ under `QFree(q)` — specifically exploiting the vanishing traces of **mixed words** $\operatorname{tr}(F^{j_1} P G^{j_2} T \cdots) = 0$ for total length $\le q$ (and mixed Ning odd-walk / expansion steps that keep track of internal moves)!
+2. **Prove new unconditional 2-cell non-bipartite weighted all-$q$ CH closure theorems** strictly beating Pillar 71's `Thm 8.1` (closing wide regimes of positive internal degrees $r, s > 0$ — e.g. when the cross graph is near-extremal, when $F, G$ commute with $PT$ / satisfy equitable spectral constraints, or via mixed-expansion bounds on $P G^j T$ and $F^i P T$ — AND explicitly testing whether your new mixed-walk inequalities exclude Pillar 71 `Prop 7.5` `(44)`!).
+3. **Establish exact positive-equality rigidity** and construct explicit **strong, prime, two-sided irregular, nonnormal 2-cell separation families** showing your new mixed-walk theorems certify graphs where Pillar 71 `Thm 8.1`, uniform duals, and two-orbit symmetry all fail!
+
+### Part III — Symmetric Equitable Quotients ($Q = Q^\top$) & Mixed-Walk Realizability Walls
+By Pillar 71 `Thm 7.4`, closing all symmetric equitable quotients $Q = Q^\top$ (even for 2 stable colors at any prescribed residue!) is 100% equivalent to **Regular All-$q$ CH**!
+1. **Analyze the symmetric 2-color & $k$-color quotient regime (`Q = Q^\top`) directly:**
+   - What exact spectral, trace, and mixed-walk conditions close symmetric 2-color and 3-color quotients (e.g., when $B_{12}/m_2 = B_{21}/m_1$ and $B_{ii}/m_i$ are coupled, or when the quotient matrix $Q$ has bounded spectral spread / low-rank cross perturbation / normal block structure)?
+   - Derive **at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH certificates** for equitable / multi-cell / mixed-walk `QFree(q)` digraphs (with exact equality rigidity and strong prime irregular nonnormal separations!).
+2. **Honest Realizability & Blindness Audit:**
+   - Prove a sharp **quotient/mixed-trace blindness theorem** (showing what finite collection of separate-block + short-mixed-trace invariants still misses `v_q` or freeness on strong prime 2-/3-cell graphs) and clearly delineate the exact surviving mixed-walk obstruction separating symmetric 2-color equitable quotients from full Regular All-$q$ CH!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg79_nonbipartite_twocolor_mixed_walks_and_three_orbit_ch_allq/`:
+1. `report.md` — publication-grade pure mathematics monograph with numbered equations, complete proofs, honest scope statements, and exact verification summary.
+2. `verify_astra_datg79.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise final summary (captured to `final_msg.md`) with exact headline theorems, remaining open gaps, file links, and verification stats.
