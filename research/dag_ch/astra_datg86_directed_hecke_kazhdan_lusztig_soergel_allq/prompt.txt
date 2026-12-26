@@ -1,0 +1,34 @@
+You are an autonomous pure mathematician working inside `/mnt/c/Users/briel/OneDrive/Documents/lean-ch` on **Pure Sovereign DATG (Directed Algebraic & Topological Graph Theory) and Natively All-$q$ ($q \ge 2$) Caccetta–Häggkvist**.
+
+# PURE DATG PILLAR 86 — DIRECTED HECKE & TEMPERLEY–LIEB ALGEBRAS, KAZHDAN–LUSZTIG POLYNOMIALS & SOERGEL BIMODULES ON `QFree(q)` ($\forall q \ge 2$)
+
+## Standing Mathematical & Verification Standards
+- **100% Pure Sovereign DATG + Natively All-$q$ ($q \ge 2$) CH ONLY.** Zero $q=3,4$ micro-casework, zero Frontier III tournament constant-chiseling, zero hype or Zeno.
+- Every theorem, identity, separation, and blindness result must have a complete, self-contained, rigorous proof in `report.md`.
+- Every finite computation, parametric check, separation family, and blindness pair MUST be verified by a standalone pure-exact Python script `verify_astra_datg86.py` using ONLY Python stdlib (`fractions.Fraction`, exact integers; **ZERO floats**, **ZERO NumPy/SciPy**, **ZERO `__pycache__`**).
+- Run and verify from repo root:
+  `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg86_directed_hecke_kazhdan_lusztig_soergel_allq/verify_astra_datg86.py`
+  Confirm exit code `0`, `0` warnings, `0` `__pycache__`, and record wall time and peak RSS.
+
+## Scope & Core Research Program (Build a Complete, Self-Contained Sovereign Pillar!)
+
+Develop the **Directed Hecke/0-Hecke & Temperley–Lieb Algebras, Directed Kazhdan–Lusztig–Stanley (KLS) $P$- & $Z$-Polynomials, $R$-Polynomials, and Combinatorial Soergel-Bimodule / Local-Intersection-Form Theory** of `QFree(q)` ($q \ge 2$) digraphs (interfacing cleanly with Pillars 34, 43, 50, 58, and 80 without duplicating them):
+
+1. **Directed $R$-, Kazhdan–Lusztig–Stanley $P$-, and $Z$-Polynomials on Short-Return / Acyclic-Window Posets of `QFree(q)`:**
+   - Associate canonical **directed Eulerian/Bruhat-like posets and interval-incidence algebras** to $D \in \mathrm{QFree}(q)$ (via exact clock-window posets, directed reachability lattices up to radius $q$, and maximal-acyclic-cut / directed-flag incidence algebras!).
+   - Compute exact **KLS $R$-kernels, $P$-polynomials, $Z$-polynomials, and $\mathbf{cd}$-/$\mathbf{ab}$-indices** on tight intervals $I(qd+1, d)$ and cyclic towers $C_g^{\circ m}$, identifying sharp **non-negativity / unimodality / real-rootedness / Hodge–Riemann signature** laws & exact $q$-freeness phase transitions!
+2. **Directed 0-Hecke / Iwahori–Hecke / Temperley–Lieb Representations & Operadic Substitution:**
+   - Construct exact **directed 0-Hecke ($H_n(0)$), Iwahori–Hecke ($H_n(t)$), and Temperley–Lieb ($TL_n(\delta)$) actions** on directed path spaces and cycle-cover modules of `QFree(q)`, computing exact **Kazhdan–Lusztig cells**, **character traces**, and **exact operadic substitution laws** on arbitrary heterogeneous substitutions $G[H_1, \dots, H_m]$!
+3. **Combinatorial Soergel Bimodules, Local Intersection Forms & Directed Hodge–Riemann Relations:**
+   - Define the **combinatorial directed Soergel / Bott–Samelson local intersection forms** on short-walk resolution graphs of `QFree(q)`, computing exact signature/positivity bounds and relating their trace/rank invariants directly to the weighted score game $v_q(D)$!
+4. **At Least TWO Genuinely New Weighted All-$q$ CH Criteria from KLS / Hecke / Intersection-Form Structure ($\forall q \ge 2$):**
+   - Prove at least TWO genuinely new, explicit, natively all-$q$ ($q \ge 2$) weighted CH sufficiency criteria (`v_q(D) <= 1`) arising authentically from KLS $P$/$Z$-polynomial positivity, Hecke/Temperley–Lieb trace or cell-module bounds, or Bott–Samelson local intersection-form signatures — with **exact positive-equality rigidity characterizations**!
+   - Prove **strict separations** on explicit infinite families of **strong, prime, two-sided irregular, nonnormal `QFree(q)` digraphs** (comparing cleanly against uniform duals, Pillar 34 Hopf/chromatic, Pillar 50 Yang–Baxter/quandles, Pillar 80 immanants/exterior powers, and separating your two criteria from each other in BOTH directions!).
+5. **Exact KLS-Polynomial & Hecke-Cell Blindness + Minimal Recovery Theorems ($\forall q \ge 2$):**
+   - Construct an explicit all-$q$ family of non-isomorphic, non-opposite **strong `QFree(q)` digraphs** sharing identical KLS $P$- and $Z$-polynomials across all window intervals and identical Hecke-trace/cell spectra while strictly separating $v_q(D^+)$ vs. $v_q(D^-)$, AND prove the exact minimal extra Hecke/KLS/intersection-form datum that recovers $v_q(D)$!
+
+## Deliverables
+Write all outputs into `research/dag_ch/astra_datg86_directed_hecke_kazhdan_lusztig_soergel_allq/`:
+1. `report.md` — clean, publication-grade pure mathematics monograph with numbered equations, complete proofs, explicit tables, and honest scope statements.
+2. `verify_astra_datg86.py` — standalone exact-arithmetic (`Fraction`/int only, zero floats) verifier passing with exit code `0`, `0` warnings, `0` `__pycache__`.
+3. Concise summary saved to `final_msg.md` with headline theorems, file links, and verification stats.
