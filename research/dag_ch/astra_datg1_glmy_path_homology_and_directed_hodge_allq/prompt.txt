@@ -1,0 +1,42 @@
+You are Astra 6.3 Ultra operating autonomously on the Directed Algebraic & Topological Graph Theory (DATG) & All-$q$ Caccetta-Haggkvist (CH) research repository `/mnt/c/Users/briel/OneDrive/Documents/lean-ch`.
+
+### Mission — Pure DATG Pillar 1: GLMY Directed Path Homology, Directed Hodge-Laplacians, & Acyclic Euler-Poincare Theory for All-$q$ `QFree(q)` Digraphs
+
+**MANDATORY STRATEGIC FOCUS (PURE DATG + ALL-$q$ CH ONLY!):**
+- We are building **DATG (Directed Algebraic & Topological Graph Theory)** as a sovereign, deep mathematical successor to Algebraic & Topological Graph Theory (ATG), with **full ALL-$q$ Caccetta-Haggkvist (`LiteralAllQCH q`: every finite nonempty $q$-free digraph has $n \ge q\delta^+ + 1$, and its weighted form $\min_v(w_v + q w(O(v))) \le \sum w_i$ for EVERY $q \ge 2$)** as its flagship target!
+- **STRICTLY FORBIDDEN:** Do NOT drift into ad-hoc `q=3` or `q=4` non-Eulerian micro-casework, decimal-chasing constant tweaks, or single-rung climbing ($d \to d+1$, $\kappa \to \kappa-1$, $q \to q+1$). Every theorem, invariant, construction, and obstruction must be **natively ALL-$q$ ($q \ge 2$ or $q \ge 3$)** and **genuinely algebraic/topological**.
+
+### Mathematical Core: GLMY Path Homology & Directed Hodge Theory on `QFree(q)`
+Recall Grigor'yan-Lin-Muranov-Yau (GLMY) path homology for a finite simple oriented graph $D = (V, E)$:
+- An **elementary $p$-path** is a sequence $(v_0, v_1, \dots, v_p) \in V^{p+1}$; it is **regular** if $v_k \ne v_{k+1}$ and **allowed** ($\mathcal{A}_p(D)$) if $v_k \to v_{k+1}$ for every $0 \le k < p$.
+- The boundary operator $\partial_p : \Lambda_p \to \Lambda_{p-1}$ is $\partial_p(v_0,\dots,v_p) = \sum_{k=0}^p (-1)^k (v_0,\dots,\widehat{v_k},\dots,v_p)$ (modulo non-regular paths).
+- The **$\partial$-invariant chain space** is $\Omega_p(D) = \{u \in \mathcal{A}_p(D) : \partial_p u \in \mathcal{A}_{p-1}(D)\}$, giving a genuine chain complex $(\Omega_\bullet(D), \partial_\bullet)$ with homology $H_p(D) = \ker \partial_p / \operatorname{im} \partial_{p+1}$ and **Directed Hodge-Laplacians** $L_p = \partial_{p+1}\partial_{p+1}^* + \partial_p^*\partial_p$ on $\Omega_p(D)$ (with $\ker L_p \cong H_p(D)$)!
+- **WHY `QFree(q)` IS SPECIAL IN GLMY HOMOLOGY:**
+  - When $D$ is $q$-free (no directed cycle of length $\le q$), **EVERY allowed $p$-path for $0 \le p \le q-1$ is automatically SIMPLE (injective vertices!)** and its endpoints satisfy $v_0 \ne v_p$ (in fact no short return $v_p \to v_0$ exists for $p \le q-1$)!
+  - Even better: compare standard GLMY $\Omega_p(D)$ with the **girth-filtered / reach-filtered chain complexes** (e.g., flag-path complexes, $k$-step reach cochain complexes, and weighted inner-product Hodge-Laplacians $L_p^w$ weighted by vertex probabilities $w_v$ or stationary laws $\mu_v$)!
+
+### Concrete Pure-DATG & All-$q$ Research Targets
+
+**Target 1 — Exact GLMY Path Homology & Directed Hodge Spectrum of Extremal All-$q$ `QFree(q)` Families:**
+- Compute and **PROVE** for ALL $q \ge 2$ and ALL $d \ge 1$ the exact dimensions $\dim \Omega_p(D)$, Betti numbers $\beta_p(D) = \dim H_p(D)$, truncated Euler characteristic $\chi_{\le k}(D)$, and Hodge spectra of:
+  1. The tight Caccetta-Haggkvist extremal circulants $C_{qd+1}^{1,\dots,d}$ (and general interval circulants $C_n^{1,\dots,d}$),
+  2. Blowups / lexicographic substitutions $G[H_1,\dots,H_m]$ (prove a genuine **Kunneth / Substitution Formula for GLMY Path Homology & $\Omega_p$** under directed lexicographic substitution — recall ATG's spectral formulas for lexicographic products!),
+  3. Directed $(q+1)$-cycles, tight cycle-module substitutions $C_{qt+1}^{1..t}[C_{q+1}]$, and high-girth `QFree(q)` digraphs!
+
+**Target 2 — All-$q$ Homological / Hodge-Spectral Bounds Connecting $\Omega_\bullet(D)$, $H_\bullet(D)$, and $n \ge q\delta^+ + 1$:**
+- Investigate systematically what GLMY path homology, directed Hodge-Laplacians $L_p$, directed Morse inequalities, and **weighted / twisted path homology** (e.g., $\partial_p^{(t)}$ or $\mathbb{Z}_m$-twisted / stationary-weighted $\partial_p^\mu$) force on a `QFree(q)` digraph of minimum out-degree $d$:
+  - **2A (Homological Obstructions to CH Violation & Acyclic Classes):** Prove clean, sovereign **all-$q$ theorems** showing that vanishing (or boundedness) of specific path homology / $\Omega_p$ invariants, or spectral gaps of $L_0, L_1, \dots, L_p$, or directed Hodge decomposition of the flow/arc space $\mathcal{A}_1(D)$ implies **all-$q$ Caccetta-Haggkvist** ($n \ge q\delta^+ + 1$ or weighted all-$q$ CH)!
+  - **2B (Honest Structural Obstructions):** Test rigorously whether raw GLMY Betti numbers $\beta_p$ alone (or $\Omega_p$ dimensions alone) can distinguish `QFree(q)` graphs with $n > qd$ from hypothetical violations, or whether a **specific directed cohomological/Hodge pairing** (e.g. pairing $L_1$ harmonic 1-forms with the shift operator $A$, or Cup/Cap products in GLMY cohomology $H^\bullet(D)$!) is required!
+  - **2C (Novel Directed Homology Invariants for `QFree(q)`):** If standard GLMY $\Omega_p$ has a blind spot (e.g., on TT-free graphs where $\Omega_2$ only sees squares/commuting diamonds!), **INVENT & PROVE** the exact right **DATG chain complex** tailored to `QFree(q)` (e.g., **Distance-Filtered / Return-Barrier Chain Complex**, **Directed Cup-Length / Lusternik-Schnirelmann Category**, or **Weighted Hodge-Markov Complex**) that genuinely sees all-$q$ cycle exclusion!
+
+### Deliverables & Strict Hygiene
+1. Write a deep, publication-grade mathematical report (ready to become a centerpiece chapter of the DATG Monograph!) to:
+   `research/dag_ch/astra_datg1_glmy_path_homology_and_directed_hodge_allq/report.md`
+2. Write a standalone, deterministic, exact-arithmetic (integer / `fractions.Fraction`, exact rational linear algebra for $\dim\Omega_p$, $\beta_p$, Hodge ranks, zero float-only proofs) verification script to:
+   `research/dag_ch/astra_datg1_glmy_path_homology_and_directed_hodge_allq/verify_astra_datg1.py`
+3. **Mandatory runtime & memory discipline:**
+   - Run verification with:
+     `OMP_NUM_THREADS=1 /home/brielms/.venvs/dag_ch/bin/python -u -B -W error research/dag_ch/astra_datg1_glmy_path_homology_and_directed_hodge_allq/verify_astra_datg1.py`
+   - Keep peak Python memory usage strictly under **600 MB**.
+   - Must exit with code `0`, `0` warnings, and no `__pycache__`.
+4. **Brutal honesty:** Distinguish clearly between all-$q$ mathematical proofs, exact finite computations, genuine homological blind spots, and open conjectures.
