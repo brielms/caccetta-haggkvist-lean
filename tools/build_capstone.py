@@ -158,6 +158,7 @@ def entry_files() -> list[str]:
         "checkpoints/gate6/MissedTargetReplayTest.lean",
         "checkpoints/subdiagonal/SubdiagonalAll.lean",
         "checkpoints/ch3_through_47/PublicCH3Through47.lean",
+        "LeanCH/CFZ/PublicCFZ.lean",
     ]
     reg_path = ROOT / here / "check_regressions.sh"
     if reg_path.exists():
